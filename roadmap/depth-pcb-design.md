@@ -65,6 +65,7 @@ flowchart LR
 
 ### 推荐读什么
 - Horowitz & Hill, *The Art of Electronics*（3rd ed., Cambridge University Press, 2015）第 1 章 — 电路基础的经典教材；先读直流电路、分压器、RC 电路几节
+- [Ohmwork 交互式电子电路学堂](../wiki/entities/ohmwork.md) — 先手算并调参数看伏安曲线与 RC 截止频率，再到面包板实测。
 - [Tinkercad](../wiki/entities/tinkercad.md) 与 [Wokwi](../wiki/entities/wokwi.md) — 浏览器里先把电路搭起来、仿真看现象，不怕烧器件
 - [TTL 串行逻辑电平](../wiki/concepts/ttl-serial-logic-level.md) — 第一次理解"3.3 V 和 5 V 器件不能随便直连"
 - [UKMARSBOT](../wiki/entities/ukmarsbot.md) 与 [Micromouse](../wiki/concepts/micromouse.md) — 开源入门机器人，Gerber / BOM 齐全，适合当第一个"照着焊、照着读"的完整电路
