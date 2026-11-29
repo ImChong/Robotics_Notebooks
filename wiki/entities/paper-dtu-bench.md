@@ -101,6 +101,7 @@ flowchart LR
 
 - [具身智能体评测](../methods/embodied-agent-benchmarking.md) · [具身评测基准选型闭环](../overview/hub-embodied-eval-benchmark.md)
 - [LIBERO](libero-benchmark.md) · [LIBERO-VPro](paper-libero-vpro.md)
+- [视觉语言动作模型](../methods/vla.md)：区分策略在固定观测条件下的动作生成与运行时任务切换。
 - [具身评测纵深路线](../../roadmap/depth-embodied-eval.md)
 
 ## 参考来源
