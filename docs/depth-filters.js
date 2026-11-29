@@ -1,6 +1,6 @@
 /*
  * 路线视图（Depth Filters）单一事实源。
- * 包含主路线 roadmap/motion-control.md + 策展的 32 条 roadmap/depth-*.md 纵深路线；
+ * 包含主路线 roadmap/motion-control.md + 策展的 34 条 roadmap/depth-*.md 纵深路线；
  * 由 graph.html（路线筛选）、detail.html（「所属路线」）与 roadmap.html（「路线视图」徽标）共享。
  *
  * 命中优先级（与 graph.html nodeMatchesDepth 一致）：
@@ -20,7 +20,7 @@
 (function (global) {
   'use strict';
 
-  /* 主路线置顶，其后与首页 / roadmap/README 一致的纵深历史顺序（32 条）。 */
+  /* 主路线置顶，其后与首页 / roadmap/README 一致的纵深历史顺序（34 条）。 */
   var DEPTH_ORDER = [
     'motion-control',
     'pcb-design',
@@ -41,7 +41,9 @@
     'loco-manipulation',
     'humanoid-soccer',
     'motion-retargeting',
+    'car-racing',
     'humanoid-swarm-performance',
+    'drone-racing',
     'cross-embodiment',
     'sim2real',
     'humanoid-boxing',
@@ -77,7 +79,9 @@
     'loco-manipulation': 'roadmap/depth-loco-manipulation.md',
     'humanoid-soccer': 'roadmap/depth-humanoid-soccer.md',
     'motion-retargeting': 'roadmap/depth-motion-retargeting.md',
+    'car-racing': 'roadmap/depth-car-racing.md',
     'humanoid-swarm-performance': 'roadmap/depth-humanoid-swarm-performance.md',
+    'drone-racing': 'roadmap/depth-drone-racing.md',
     'cross-embodiment': 'roadmap/depth-cross-embodiment.md',
     'sim2real': 'roadmap/depth-sim2real.md',
     'humanoid-boxing': 'roadmap/depth-humanoid-boxing.md',
@@ -625,6 +629,64 @@
         'wiki/comparisons/ctde-vs-decentralized-marl.md'
       ])
     },
+    'car-racing': {
+      excludeSegments: new Set(['driftworld', 'drifting-action-head']),
+      segments: new Set([
+        'car-racing', 'f1tenth', 'drifting', 'drift-drl', 'xcar-rlgpu',
+        'gt-sophy', 'barc', 'mppi', 'tire-dynamics', 'friction-circle',
+        'autorally', 'carla', 'racer'
+      ]),
+      ids: mergeIds('car-racing', [
+        'wiki/tasks/autonomous-car-racing.md',
+        'wiki/concepts/vehicle-tire-dynamics-friction-circle.md',
+        'wiki/concepts/autonomous-drifting-control.md',
+        'wiki/comparisons/grip-racing-vs-drifting-control.md',
+        'wiki/entities/paper-gt-sophy.md',
+        'wiki/overview/racing-drift-rl-open-source-landscape.md',
+        'wiki/entities/f1tenth-gym.md',
+        'wiki/entities/barc.md',
+        'wiki/entities/drift-drl.md',
+        'wiki/entities/xcar-rlgpu.md',
+        'wiki/entities/carla.md',
+        'wiki/entities/paper-racer-residual-adaptive-wheeled-quadruped-racing.md',
+        'wiki/methods/mppi.md',
+        'wiki/methods/time-optimal-path-parameterization.md',
+        'wiki/overview/autonomous-driving-core-algorithms-series.md',
+        'wiki/entities/paper-diffusion-planner-autonomous-driving.md',
+        'wiki/entities/acados.md',
+        'wiki/entities/osqp.md',
+        'wiki/methods/nonlinear-model-predictive-control.md',
+        'wiki/methods/sac.md'
+      ])
+    },
+    'drone-racing': {
+      segments: new Set([
+        'drone-racing', 'quadrotor', 'multirotor', 'flightmare',
+        'pybullet-drones', 'betaflight', 'px4', 'monorace',
+        'diffdreamer', 'swift-drone', 'swarmnxt', 'crazyswarm', 'quad-swarm'
+      ]),
+      ids: mergeIds('drone-racing', [
+        'wiki/tasks/autonomous-drone-racing.md',
+        'wiki/concepts/quadrotor-differential-flatness.md',
+        'wiki/entities/paper-swift-drone-racing.md',
+        'wiki/entities/paper-monorace-champion-level-drone-racing.md',
+        'wiki/entities/paper-diffdreamer-quadrotor.md',
+        'wiki/entities/paper-rl-vs-gc.md',
+        'wiki/comparisons/rl-vs-geometric-control.md',
+        'wiki/entities/flightmare.md',
+        'wiki/entities/gym-pybullet-drones.md',
+        'wiki/entities/betaflight.md',
+        'wiki/entities/px4-autopilot.md',
+        'wiki/entities/paper-mighty-hermite-spline-trajectory-planning.md',
+        'wiki/entities/paper-swarmnxt.md',
+        'wiki/entities/paper-sa-2603-06228-low-latency-event-based-object-detection-with.md',
+        'wiki/entities/paper-flap-fov-active-perception-3d-navigation.md',
+        'wiki/overview/multirotor-simulation-planning-control-stack.md',
+        'wiki/entities/ego-planner-swarm.md',
+        'wiki/entities/crazyswarm2.md',
+        'wiki/entities/quad-swarm-rl.md'
+      ])
+    },
     'sim2real': {
       segments: new Set([
         'sim2real', 'sim-to-real', 'domain', 'randomization', 'system-id',
@@ -1031,11 +1093,23 @@
       wikiPath: DEPTH_HUB_IDS['motion-retargeting'],
       description: '把人体/动物参考动作映射到异构机器人可执行轨迹。'
     },
+    'car-racing': {
+      icon: 'car-racing',
+      label: 'AI 竞速赛车（Autonomous Car Racing）',
+      wikiPath: DEPTH_HUB_IDS['car-racing'],
+      description: '轮胎摩擦圆与 TOPP-RA/MPCC/LMPC 抓地竞速，到 MARTY/NMPC/MPPI/DRL 极限漂移与 GT Sophy 博弈。'
+    },
     'humanoid-swarm-performance': {
       icon: 'swarm',
       label: '人形群控展演（Swarm Performance）',
       wikiPath: DEPTH_HUB_IDS['humanoid-swarm-performance'],
       description: '群舞同步、编队走位与群体特技的多机协同展演。'
+    },
+    'drone-racing': {
+      icon: 'drone-racing',
+      label: 'AI 竞速无人机（Autonomous Drone Racing）',
+      wikiPath: DEPTH_HUB_IDS['drone-racing'],
+      description: '17 维动力学与微分平坦极限、高速 VIO/事件视觉、CPC/Hermite 规划到 Swift/MonoRace 冠军 RL。'
     },
     'cross-embodiment': {
       icon: 'arm-link',

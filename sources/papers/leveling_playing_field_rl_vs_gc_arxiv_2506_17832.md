@@ -11,6 +11,8 @@
 - **代码：** <https://github.com/PratikKunapuli/rl-vs-gc> — 归档见 [`sources/repos/rl-vs-gc.md`](../repos/rl-vs-gc.md)
 - **作者：** Pratik Kunapuli、Jake Welde、Dinesh Jayaraman、Vijay Kumar
 - **机构：** 宾夕法尼亚大学（UPenn）GRASP Lab
+- **核对范围：** 全文通读（arXiv:2506.17832v1 §I–§VI、Table I–VII：三条不对称消融、Optuna 8-gain SE(3) GC vs Isaac Lab 4096-env PPO、Lissajous / Ball Catching / 域随机化 / 一阶电机饱和实验）
+- **通读：** 已完成
 - **入库日期：** 2026-08-26
 - **一句话说明：** 在四旋翼与固定臂空中机械臂轨迹跟踪上，指出先前 RL vs 几何控制（GC）对比常把目标函数、任务对齐数据与前馈参考三项不对称地只给 RL；对称后两类控制器差距远小于文献宣称，GC 稳态更好、RL 瞬态更好。
 

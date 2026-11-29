@@ -9,20 +9,25 @@ tags:
   - low-latency
   - perception
   - tsinghua
+  - uzh
 status: complete
-updated: 2026-09-15
+updated: 2026-11-30
 arxiv: "2603.06228"
 venue: "ECCV 2026"
 code: https://github.com/haohq19/ssla
 related:
+  - ../tasks/autonomous-drone-racing.md
   - ./paper-microsaccade-inspired-event-camera.md
   - ./paper-simple-evrgb-cal.md
   - ../queries/robot-perception-stack-selection-loop.md
   - ../overview/sun-awesome-ego-technology-map.md
+  - ../../roadmap/depth-drone-racing.md
 sources:
   - ../../sources/papers/ssla_arxiv_2603_06228.md
   - ../../sources/repos/ssla.md
   - ../../sources/repos/eva.md
+original:
+  - ../../sources/papers/ssla_arxiv_2603_06228.md
 summary: "SSLA-Det（arXiv:2603.06228，ECCV 2026）：Spatially-Sparse Linear Attention + MOS 异步事件检测；Gen1 0.375 mAP、N-Caltech101 0.515 mAP；per-event 计算较最强异步基线 >20× ↓；代码 haohq19/ssla 已开源。"
 ---
 
@@ -163,7 +168,8 @@ sequenceDiagram
 
 - **精度–效率权衡：** 相对 EVA，Gen1 mAP 数字更低但计算更省——论文结论绑定 **异步 + 线性注意力** 设定，换同步帧基线不可直接比。
 - **数据准备：** Gen1 体积大；N-Caltech101 依赖 DAGR 预处理，路径错配会导致 silent 失败。
-- **机构覆盖：** UZH-RPG 尚未入 `institutions.json` 注册表；引用请以论文 affiliation 为准。
+- **机构覆盖：** 同时关联清华大学（`tsinghua`）与苏黎世大学（`uzh` / UZH-RPG）机构词条。
+- **竞速与敏捷飞行意义：** 在 [AI 竞速无人机纵深路线（depth-drone-racing）Stage 1](../../roadmap/depth-drone-racing.md) 中，10 µs 级单事件推理延迟为高动态门框与移动障碍避让提供了低运动模糊感知候选组件。
 - **许可：** 仓库未在 ingest 日显式标注 SPDX；商用前请读 GitHub 默认许可与数据集协议。
 
 ## 关联页面

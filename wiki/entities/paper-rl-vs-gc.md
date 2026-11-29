@@ -2,25 +2,30 @@
 type: entity
 tags: [paper, quadrotor, uav, geometric-control, reinforcement-learning, empirical-study, sim2real, isaac-lab, rss, upenn]
 status: complete
-updated: 2026-11-06
+updated: 2026-11-30
 arxiv: "2506.17832"
 venue: RSS 2025
 code: https://github.com/PratikKunapuli/rl-vs-gc
 related:
+  - ../tasks/autonomous-drone-racing.md
   - ../comparisons/rl-vs-geometric-control.md
   - ../comparisons/mpc-vs-rl.md
   - ../comparisons/wbc-vs-rl.md
   - ../overview/multirotor-simulation-planning-control-stack.md
+  - ../concepts/quadrotor-differential-flatness.md
   - ./isaac-lab.md
   - ./gym-pybullet-drones.md
   - ./flightmare.md
   - ../methods/reinforcement-learning.md
   - ../concepts/sim2real.md
   - ../concepts/domain-randomization.md
+  - ../../roadmap/depth-drone-racing.md
 sources:
   - ../../sources/papers/leveling_playing_field_rl_vs_gc_arxiv_2506_17832.md
   - ../../sources/sites/pratikkunapuli-rl-vs-gc.md
   - ../../sources/repos/rl-vs-gc.md
+original:
+  - ../../sources/papers/leveling_playing_field_rl_vs_gc_arxiv_2506_17832.md
 summary: "RL vs GC（arXiv:2506.17832，RSS 2025）：UPenn GRASP 在四旋翼与固定臂空中机械臂上对称比较 PPO 与 SE(3) 几何控制；纠正目标/数据/前馈三项不对称后差距远小于文献宣称。GC 稳态更好，RL 瞬态更好。Isaac Lab 实现已开源，评测为仿真。"
 ---
 

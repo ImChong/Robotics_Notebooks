@@ -249,6 +249,8 @@ flowchart LR
   - [机器人建模与数字孪生](depth-robot-modeling-digital-twin.md) — 上游正向建模与 V&V 标定底座（Stage 1 执行器与模型对齐直接消费其标定资产）
   - [具身测评](depth-embodied-eval.md) — sim↔real 校准与评测 gap
   - [力矩电机设计](depth-torque-motor-design.md) — 执行器层 gap 的硬件源头
+  - [AI 竞速无人机](depth-drone-racing.md) — 残差气动辨识 + 感知延迟分布对齐实操（Swift / MonoRace）
+  - [AI 竞速赛车](depth-car-racing.md) — CMA-ES 轮胎刚度/摩擦辨识（F1TENTH `TunerCar`）与低秩残差过弯适配（RACER）
 
 ## 参考来源
 

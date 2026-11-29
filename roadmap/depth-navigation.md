@@ -278,6 +278,8 @@ flowchart LR
   - [VLA](depth-vla.md) — 导航 VLA / VLN 的模型侧展开
   - [Loco-Manipulation](depth-loco-manipulation.md) — 到点之后还要动手
   - [WAM](depth-wam.md) — 出动作前预知场景如何变
+  - [AI 竞速赛车](depth-car-racing.md) — 赛道化极端抓地/漂移控制与轮胎摩擦极限展开
+  - [AI 竞速无人机](depth-drone-racing.md) — 高速机载视觉门框估计与 5g 级三维时间最优穿障展开
 
 ## 参考来源
 

@@ -9,6 +9,8 @@
 - **项目页：** http://www.barc-project.com/ → [`sources/sites/barc_project_com.md`](../sites/barc_project_com.md)
 - **Stars：** ~227（2026-08-23）
 - **许可证：** MIT
+- **核对范围：** 官方仓库 `README.md`、`workspace/src/barc/src/{control,estimation}` 实车/仿真控制与 EKF 节点目录核对，结合 Rosolia & Borrelli LMPC 原论文核验
+- **通读：** 已完成
 - **入库日期：** 2026-08-23
 - **一句话说明：** 1/10 RC 自主赛车全栈开源平台：ROS 控制、Arduino 执行器接口、CAD/BOM、MATLAB 后处理与 Dator 云数据；目标漂移、换道与避障等极限机动。
 - **代码：** https://github.com/MPC-Berkeley/barc（**已开源**）
