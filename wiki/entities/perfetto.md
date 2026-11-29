@@ -74,7 +74,7 @@ sequenceDiagram
   participant SDK as Tracing SDK / TrackEvent
   participant Session as TracingSession / in-process backend
   participant File as example.pftrace
-  App->>SDK: Initialize kInProcessBackend; Register TrackEvent
+  App->>SDK: Initialize kInProcessBackend and register TrackEvent
   App->>SDK: NewTrace
   SDK-->>App: TracingSession
   App->>Session: Setup 1024 KiB buffer and rendering category
