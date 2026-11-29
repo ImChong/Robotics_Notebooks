@@ -128,6 +128,7 @@ flowchart LR
 - LQR / iLQR 和 MPC 是什么关系
 
 ### 推荐读什么
+- [μMPC](../wiki/entities/paper-micrompc.md) — 离线编译 Koopman 提升动态的控制到输出映射，分开比较优化器与整机时延。
 - [Model Predictive Control (MPC)](../wiki/methods/model-predictive-control.md)
 - [Nonlinear MPC](../wiki/methods/nonlinear-model-predictive-control.md)
 - [SRBD + 凸 MPC + WBC](../wiki/concepts/srbd-convex-mpc-wbc.md) — 单刚体近似质心运动的凸 MPC 分层架构，人形实时行走的工程主流折中

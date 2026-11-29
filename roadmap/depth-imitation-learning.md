@@ -122,6 +122,7 @@ flowchart LR
 - 观察迁移后动作的可行性（关节限位、自碰撞、地面穿透）
 
 ### 推荐读什么
+- [DexLink](../wiki/entities/paper-dexlink-chained-hand-object-poses.md) — 从稀疏手物模板重定向并串接参考，残差学习负责闭环修正。
 - [Motion Retargeting](../wiki/concepts/motion-retargeting.md) 与 [Motion Retargeting Pipeline](../wiki/concepts/motion-retargeting-pipeline.md)
 - [GMR vs NMR vs ReACTOR 重定向方案对比](../wiki/comparisons/gmr-vs-nmr-vs-reactor.md)
 - [人形参考动作数据集对比](../wiki/comparisons/humanoid-reference-motion-datasets.md)

@@ -2,7 +2,7 @@
 type: method
 tags: [robotics, simulation, data]
 status: complete
-updated: 2026-11-26
+updated: 2026-11-29
 summary: "将布局、资产、语义和任务约束编译为可重置、可执行、可复核的仿真场景。"
 sources:
   - ../../sources/papers/robocasa_scene_generation_reading_arxiv_2406_02523.md
@@ -57,6 +57,10 @@ flowchart LR
 碰撞与接触检查不能证明真机动力学一致；基于语言描述生成任务也不能代替明确定义成功条件。保真与生成速度需按目标任务选型。
 
 ## 关联页面
+
+- [OneOcean](../entities/paper-oneocean-marine-robotics-benchmark.md)：用同一时空海洋数据产品给多个任务和执行后端提供环境。
+
+- [DemoFoundry](../entities/paper-demofoundry-photorealistic-robot-data.md)：以物理仿真提供动作监督，再用生成渲染补外观；对照仅仿真示范的训练效果。
 
 - [WorldBridge 稀疏参考三维生成](../entities/paper-worldbridge-scattered-views.md) — 从标定参考补出可漫游的 RGB 与点图；物理可用性仍要单独验收。
 

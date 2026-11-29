@@ -84,6 +84,7 @@ flowchart LR
 - 拿一个公开数据集跑 FAST-LIO 与 ORB-SLAM3，各自记录漂移与失效场景
 
 ### 推荐读什么
+- [MERLoc](../wiki/entities/paper-merloc.md) — 预渲染可通行空间的 3DGS 参考视图，以空间姿态近邻替代纯外观检索。
 - [lidar_slam：点云制作与跨会话地图维护](../wiki/entities/rsasaki-lidar-slam.md) — 对照 rosbag → Autoware 地图包、长时地图冷启动与变化更新的实验边界。
 - [LiDAR / LIO / VIO 开源选型对比](../wiki/comparisons/lidar-slam-lio-vio-selection.md) — 选型主入口
 - [SLAM Toolbox](../wiki/entities/slam-toolbox.md)、[Cartographer](../wiki/entities/cartographer.md)、[FAST-LIO](../wiki/entities/fast-lio.md)、[ORB-SLAM3](../wiki/entities/orb-slam3.md)
@@ -199,6 +200,7 @@ flowchart LR
 - 按四范式路径挑一条复现（推荐从模块化 VLFM 一系入手），记录每步的工程坑
 
 ### 推荐读什么
+- [AlphaNav](../wiki/entities/paper-alphanav-route-bearing-vln.md) — 小模型直接输出机身方位并用策略访问样本训练，不要求路点落在画面内。
 
 - [Xbotics 第17讲：VLN 理论](../wiki/entities/xbotics-handbook-lecture-17.md)、[第18讲：VLN 实操与评测](../wiki/entities/xbotics-handbook-lecture-18.md) — 对照任务协议、导航执行与评测指标。
 
@@ -234,6 +236,7 @@ flowchart LR
 - Stage 4 内容
 
 **方向 A：语义地图与 3D 场景图**
+- [Memory Is Not Ground Truth](../wiki/entities/paper-memory-is-not-ground-truth.md) — 把语义记忆是否可信与是否仍适合做导航目标分开，避免重复漏检被当成独立证据。
 - 从占据栅格到"知道那是什么"的地图表示
 - 关键词：[vS-Graphs](../wiki/entities/paper-vs-graphs-visual-slam-scene-graph.md)、[3D 空间 VQA](../wiki/concepts/3d-spatial-vqa.md)
 

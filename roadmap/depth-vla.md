@@ -123,6 +123,7 @@ flowchart LR
 - 用 LoRA 把一个小 VLA 微调到自己的数据上，记录数据量–成功率曲线
 
 ### 推荐读什么
+- [ELMO](../wiki/entities/paper-elmo-dynamic-action-chunking.md) — 按语义动态分段动作，观察条件解码器与高层计划联合训练。
 
 
 - [Xbotics 第11讲：VLA 模型导览](../wiki/entities/xbotics-handbook-lecture-11.md) — 配合第 8 讲的闭环例子，按动作接口和评测口径比较 OpenVLA 与 π₀ 家族。

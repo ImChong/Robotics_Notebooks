@@ -2,7 +2,7 @@
 type: task
 tags: [manipulation, il, diffusion-policy, humanoid]
 status: complete
-updated: 2026-11-28
+updated: 2026-11-29
 related:
   - ../entities/paper-behavior-spatial.md
   - ../entities/paper-recova.md
@@ -593,6 +593,10 @@ Manipulation 不是单个「抓取策略」，而是感知 → 抓取 → 接触
 - [DreamTrue：动作保真的机器人世界模型](../entities/paper-dreamtrue-action-faithful-world-model.md) — 研究机器人操作视频的动作保真预测及反事实交互后训练。
 
 ## 关联页面
+
+- [DexLink](../entities/paper-dexlink-chained-hand-object-poses.md)：从稀疏手物模板重定向并串接参考，残差学习负责闭环修正。
+
+- [M²AdaptVLA](../entities/paper-m2adaptvla.md)：联合视觉与力觉记忆，并用力矩预测误差适应接触变化。
 
 - [RoboInF](../entities/paper-roboinf.md) — 配对同初态指令，用终态和过程约束分开量化成功率。
 

@@ -2,7 +2,7 @@
 type: method
 tags: [control, mpc, optimization, locomotion, humanoid]
 status: complete
-updated: 2026-11-25
+updated: 2026-11-29
 related:
   - ../comparisons/robot-control-eight-paradigms-taxonomy.md
   - ../overview/robot-control-paradigm-receding-horizon-ilc.md
@@ -345,6 +345,8 @@ print("apply control:", u.ravel())
 - **ingest 档案：** [sources/papers/mpc.md](../../sources/papers/mpc.md)、[lqr_ilqr_primary_refs.md](../../sources/papers/lqr_ilqr_primary_refs.md)（LQR 与 MPC 关系）
 
 ## 关联页面
+
+- [μMPC](../entities/paper-micrompc.md)：离线编译 Koopman 提升动态的控制到输出映射，分开比较优化器与整机时延。
 
 - [TimesFM 3.0](../entities/timesfm-3.md) — 零样本运营时序预测可作为负荷/产能规划的外部需求先验；与 MPC 的动作条件动力学预测不同，不能直接替代控制器或系统模型。
 

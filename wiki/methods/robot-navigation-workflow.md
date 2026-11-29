@@ -2,7 +2,7 @@
 type: method
 tags: [navigation, robotics, planning]
 status: complete
-updated: 2026-11-26
+updated: 2026-11-29
 summary: "将目标、环境感知、路径规划和运动控制连接为可验证的机器人导航流程。"
 sources:
   - ../../sources/sites/methods-primary-robot-navigation-workflow-2026-11-26.md
@@ -64,6 +64,8 @@ flowchart LR
 二维占用与膨胀半径不能刻画台阶、坡面和可跨越体积，不应视为复杂地形上的可通行性证明。规划器输出也不能替代硬件急停与安全层。
 
 ## 关联页面
+
+- [Nav4Manip](../entities/paper-nav4manip.md)：用下游操作反馈细化接近姿态，避免将进入目标区域等同于末端可操作。
 
 - [四足分层导航](../concepts/hierarchical-quadruped-navigation-stack.md)
 - [机器人状态估计](robot-state-estimation-workflow.md)

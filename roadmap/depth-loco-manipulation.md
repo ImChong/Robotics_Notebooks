@@ -195,6 +195,7 @@ flowchart LR
 - 用一个开源 VLA 在移动操作仿真基准（RoboCasa 类）上跑评测，记录失败模式
 
 ### 推荐读什么
+- [Nav4Manip](../wiki/entities/paper-nav4manip.md) — 用下游操作反馈细化接近姿态，避免将进入目标区域等同于末端可操作。
 
 - [WAM-Policy：四足前腿世界动作模型](../wiki/entities/paper-wam-policy.md) — 机械臂 WAM 跨形态迁移并经在线蒸馏和 RL 专家改进。
 - [PGX：物理谓词阶段编排 + VLA 技能 + WCL](../wiki/entities/paper-pgx-2611-26596.md) — Stage 4 的分层执行对照：保持 VLA 权重不变，用真实物理事件守卫任务阶段并在世界系稳定站位/接触点；注意其不替代低层 WBC。
