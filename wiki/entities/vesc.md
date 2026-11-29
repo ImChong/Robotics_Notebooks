@@ -2,7 +2,7 @@
 type: entity
 tags: [hardware, actuator, motor-control, foc, bldc, open-source, vesc]
 status: complete
-updated: 2026-11-18
+updated: 2026-11-29
 related:
   - ../comparisons/open-source-qdd-actuator-projects.md
   - ./opentorque-actuator.md
@@ -83,6 +83,7 @@ flowchart LR
 
 ## 关联页面
 
+- [Phobia 电机控制器](./phobia-motor-controller.md) — 可运行于文档列出的部分 VESC 板型；独立实现控制固件并提供自己的 REV5 原理图和 PCB。
 - [开源 QDD 执行器项目对比](../comparisons/open-source-qdd-actuator-projects.md)
 - [OpenTorque Actuator](./opentorque-actuator.md)
 - [moteus](./moteus.md)
