@@ -107,6 +107,7 @@ test('diagram content loads mermaid once and then renders the nodes', async () =
   assert.deepEqual(h.appended, [MERMAID_JS]);
   assert.equal(h.runs.length, 1);
   assert.equal(h.runs[0].nodes[0], node, 'the existing .mermaid nodes are handed to the renderer');
+  assert.equal(h.configs[0].fontFamily, h.configs[0].themeVariables.fontFamily, 'label measurement and painting share a font');
   await h.context.renderDetailMermaid(withDiagram(node));
   assert.equal(h.appended.length, 1);
   assert.equal(h.runs.length, 2, 'rendering continues with the loaded component');
@@ -184,6 +185,29 @@ test('in-flight diagrams retry with the current theme before the next render sta
   await Promise.all([inlineRender, previewRender]);
   assert.deepEqual(themes, [['light', 14], ['dark', 14], ['dark', 25]]);
   assert.deepEqual(calls, Array(3).fill('graph TD; A-->B'));
+});
+
+test('Mermaid HTML labels inherit the layout wrap mode in the page and the lightbox', () => {
+  const css = readFileSync(resolve(__dirname, '../docs/style.css'), 'utf8');
+  const diagram = (whiteSpace) => `<svg>
+    <foreignObject>
+      <div style="white-space: ${whiteSpace}"><p>(c) Contact-conditioned RL</p></div>
+    </foreignObject>
+  </svg>`;
+  const { window } = new JSDOM(`<style>${css}</style>
+    <p>Article text</p>
+    <div class="mermaid">${diagram('nowrap')}</div>
+    <div class="mermaid-lightbox-body">${diagram('break-spaces')}</div>`);
+  try {
+    const paragraphs = [...window.document.querySelectorAll('p')];
+    const modes = paragraphs.map((p) => window.getComputedStyle(p).getPropertyValue('text-wrap'));
+    assert.deepEqual(modes, ['pretty', 'nowrap', 'wrap']);
+    for (const box of window.document.querySelectorAll('foreignObject')) {
+      assert.equal(window.getComputedStyle(box).overflow, 'visible');
+    }
+  } finally {
+    window.close();
+  }
 });
 
 test('sequence backgrounds are tinted in dark mode, including in the lightbox', () => {
