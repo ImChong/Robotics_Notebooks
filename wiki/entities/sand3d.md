@@ -5,14 +5,16 @@ project: https://sandflow.ai/sand3d/
 code: https://github.com/Sandflow-ai/sand3d
 tags: [3d-assets, cad, parametric-modeling, procedural-modeling, llm, dataset, urdf, usd, articulated-objects, robotics, open-source]
 status: complete
-updated: 2026-11-08
-summary: "Sandflow Sand3D 以统一 Python 程序重写 106,094 件硬表面 3D 对象（含 10,456 可关节对象），支持具名零件、参数、装配与关节，以及 GLB/URDF/USDA 导出；库 Apache-2.0、数据 CC BY 4.0 并继承来源许可。"
+updated: 2026-11-29
+summary: "Sandflow Sand3D 把具名零件、参数与关节写成可执行 Python 程序；首发 106,094 件重建对象中 10,456 件可关节，后增 10,057 件 Nature 静态资产。v1.7.0 提供有机建模、导出追踪和 IFC；URDF/USDA 导出不是完整仿真物理资产。"
 original:
   - ../../sources/blogs/sandflow_sand3d_release_2026_11_05.md
+  - ../../sources/datasets/sand3d-nature.md
 sources:
   - ../../sources/blogs/sandflow_sand3d_release_2026_11_05.md
   - ../../sources/sites/sandflow-sand3d.md
   - ../../sources/repos/sandflow-sand3d.md
+  - ../../sources/datasets/sand3d-nature.md
 related:
   - ./articraft.md
   - ../comparisons/3d-as-code-to-robot-simulation.md
@@ -23,9 +25,9 @@ related:
   - ./paper-physforge-physics-grounded-3d-assets.md
 ---
 
-# Sand3D: 106,094 个可编辑 3D-as-Code 资产 · 用 Python 统一描述几何与关节
+# Sand3D：用 Python 描述几何、关节与有机外形｜3D Modeling in Python for LLMs
 
-**Sand3D: 106,094 3D Objects in One Code Substrate for Language Models / Sand3D：面向语言模型的十万级可编辑 3D 程序资产库**。由 Sandflow 发布的 [Python 建模库](https://github.com/Sandflow-ai/sand3d)与 [五类 HF 数据集](https://huggingface.co/collections/Sandflow/sand3d)组成；官方完整说明发表于 **2026-11-05**。这是 **资产重建后的代码数据集 + 通用建模 API**，不是已公开权重的端到端文本生成 3D 基座模型。
+**Sand3D: 106,094 3D Objects in One Code Substrate for Language Models / Sand3D：面向语言模型的十万级可编辑 3D 程序资产库**。由 Sandflow 发布的 [Python 建模库](https://github.com/Sandflow-ai/sand3d)与 [HF 数据集合](https://huggingface.co/collections/Sandflow/sand3d)组成；**2026-11-05** 首发五类重建数据，**2026-11-24** 加入 Nature 静态资产。这是 **程序化资产数据集 + 建模 API**，不是已公开权重的端到端文本生成 3D 基座模型。
 
 ## 一句话定义
 
@@ -44,6 +46,7 @@ related:
 
 ## 为什么重要
 
+- **有机外形有了单独的建模与数据路径**：v1.7.0 公开隐式场、变形器、有种子的散布和分枝等 API。Nature 从提示词生成程序，用于自然场景和视觉布局原型，不应当作生物形态精度或接触物性的证据。
 - **给模型提供同一种“可写的结构”**：原始 Objaverse 三角网格、CAD 零件、Articraft 关节机构、AutoMate 装配和 SimReady 资产被编译成同一种 Python API，能按“部件函数 + 参数 + 装配入口”编辑，而非直接操作顶点。
 - **面向机器人资产工程**：关节轴和运动限位是代码中的显式定义；可导出 `URDF` 或 `USDA` 作为 ROS/MuJoCo/Isaac 的几何与关节起点。
 - **将数据与生成模型分开看**：106K 是可读取的重建资产，不是 106K 个在线实时生成结果；自动重建 agent 的完整训练/推理流水线没有在本次开放范围中发布。
@@ -54,18 +57,19 @@ related:
 |------|--------------|
 | 发布方 | Sandflow（作者：Thibault Neveu、Andréa Loy；仓库 CITATION.cff） |
 | 主要发布 | [作者文章，2026-11-05](https://huggingface.co/blog/Sandflow/sand3d-106094-3d-objects-in-one-code-substrate-for) |
-| 规模 | **106,094 对象**，**10,456 articulated** |
+| 首发规模 | **106,094 对象**，其中 **10,456 articulated** |
 | 子集 1 | Objaverse：**66,887**（日常/硬表面对象） |
 | 子集 2 | CAD：**24,495**（Zero-To-CAD 16,766 + CADFS 7,729） |
 | 子集 3 | Articraft：**9,209**（可关节对象） |
 | 子集 4 | AutoMate：**3,169**（872 assemblies + 2,297 parts） |
 | 子集 5 | NVIDIA SimReady：**2,334** |
+| 后增子集 6 | Nature：**10,057**（train 9,533 / validation 524），全部静态 |
 | 每行资产 | `program`（Python）、`entry`、`render`、`usda_path`、`n_joints`、`f_score`、`source_license`、`attribution` 等（以具体卡为准） |
 | 环境 | `pip install sand3d`；Python 3.11/3.13 + Blender `bpy` |
-| 许可证 | 库 **Apache-2.0**；数据集 **CC BY 4.0**，**每个对象仍保留原资产许可** |
+| 许可证 | 库 **Apache-2.0**；数据 **CC BY 4.0**。首发重建对象还需核查上游许可；Nature 从文字提示起步，依其数据卡署名 Sandflow |
 | 开源状态 | 建模库与数据已开放；作者所用迭代重建 agent 管线待进一步公开 |
 
-五子集数目合计恰好为 106,094；子集内部数据质量阈值各异，不能将“数量多”直接理解为所有模型可直接用于真实机器人仿真。
+首发五子集恰好合计 106,094，Nature 另计，六子集按发布行数合计 116,151（非跨库去重数）；10,456 可关节是首发口径。Nature 的 subject 不跨训练／验证集；其 `semantic_score` 是自动视觉审阅分，而非首发重建的 F-score。
 
 ## 核心原理
 
@@ -83,6 +87,10 @@ related:
 
 博客称 **30 个 CAD 零件**上的人工 sand3d 代码对比 LLM 所写 Blender Python 代码 **token 少约 3.8 倍**；该数据是小样本作者测量，**不是模型成功率、重建精度或推理速度提升 3.8 倍**。
 
+### 3. 有机资产与 v1.7.0
+
+Nature 的行含生成提示词、构建程序、渲染图和三角化 USDA；没有关节、蒙皮或运动学。库 v1.7.0 用隐式场组合连续形体，用表面贴合、分枝和固定随机种子的散布构造自然形态。与已有的代码化硬表面资产共用 Python 执行入口，但不共用几何重建评分。
+
 ## 流程总览
 
 ```mermaid
@@ -94,8 +102,11 @@ flowchart TD
   mesh --> usd["执行程序并导出 USDA"]
   usd --> compare["对原始模型计算几何 F-score<br/>按子集阈值筛选"]
   compare --> dataset["五子集共 106,094 件<br/>program + USDA + render"]
+  prompt["Nature：文字提示"] --> nature["程序 + 三角化 USDA + 渲染<br/>另计 10,057 件静态资产"]
+  nature --> visual["自动视觉审阅：semantic_score"]
+  nature --> py
   py --> export["用户修改参数后重执行<br/>s3d.export"]
-  export --> formats["GLB / URDF+OBJ / USDA / OBJ / STL"]
+  export --> formats["GLB / URDF+OBJ / USDA / OBJ / STL / IFC<br/>可选 trace JSON"]
 ```
 
 图为作者发布稿给出的**资产重建、筛选、公开与重用流程**；不臆造尚未发布的重建 agent 内部模型和训练步骤。
@@ -131,6 +142,9 @@ sequenceDiagram
     USD->>URDF: Mechanism(root)
     USD-->>User: USDA (UsdGeom / UsdPhysics)
   end
+  opt 显式请求 trace
+    Asm-->>User: 另写几何、零件和关节 JSON
+  end
 ```
 
 官方实现：`assembly.export` 按后缀分派；`write_urdf` 创建运动树并写 OBJ 网格；`write_usda` 复用 `urdf.Mechanism`。项目**没有**发布可核验的“重建 Agent”完整源码入口，因此图仅覆盖**已开源的构造/导出运行时**。
@@ -157,15 +171,18 @@ s3d.export(bracket(), "bracket.glb")
 | URDF + OBJ | link/joint 结构、axis 与 limits、初始 rest pose | **不含惯量/质量、碰撞几何与有效 effort/velocity 驱动参数** |
 | USDA | OpenUSD 文本几何与 UsdPhysics joints | **未自动补 mass、drive、collider**；不是完整 sim-ready 物理资产 |
 | OBJ / STL | 当前姿态网格 | 不保留可动结构 |
+| IFC | v1.7.0 支持的交换格式；上游文档提示 Revit 场景使用 IFC 路径 | 不能从扩展名推定生成原生 RVT 数据 |
 | USD/USDC/USDZ | 需从 USDA 用官方 USD 工具转换 | **不能直接调用 s3d.export 写二进制 USD** |
+
+`export(..., trace=True)` 可在输出旁写 `*.trace.json`，用于检查具名零件、包围盒与关节；默认不写。
 
 **机器人使用建议（仿真适配就绪度）：** 可将 Sand3D 用作合成场景几何、可关节柜门/抽屉、机械件或 URDF 初稿；导入 MuJoCo、Isaac Sim、ROS 前需补质量与惯量、碰撞近似、驱动/关节限制、接触材质并完成工具级实测。此建议基于源码导出内容的工程推论，**不是作者宣称已经验证的仿真 benchmark**。
 
 ## 局限与风险
 
-1. **适用域**：以家具、工具、机械、家电等硬表面对象为主；人物、动物、复杂有机外形尚缺相应 API 表达。
+1. **适用域**：首发以硬表面资产为主。Nature 扩展到植物、岩石、地表、珊瑚、真菌与简单动物等静态外观，未提供生物学或物理精度测量。
 2. **重建损失**：0.70/0.90 是官方按来源设定的几何筛选底线，不代表完全复刻小零件、拓扑与物理属性。
-3. **数据许可是双层**：库 Apache-2.0 + 数据 CC BY 4.0，但源资产许可与署名仍需逐项核查数据列 `source_license` 和 `attribution`；**开源可商用 ≠ 无限制复用全部素材**。
+3. **数据许可是双层**：库 Apache-2.0 + 数据 CC BY 4.0；首发重建对象要逐项核查 `source_license` 和 `attribution`。Nature 的这两列为空，仍须按 CC BY 4.0 署名 Sandflow。
 4. **无需夸大“生成式”**：10 万多对象是离线重建公布的数据，不代表开放了可从任意文本实时生成的模型权重或原始 agentic reconstruction pipeline。
 5. **机器人导出不等于 dynamics-ready**：官方导出没有质量、驱动与碰撞设定；不可在未补足与实测前把 URDF/USDA 直接用于接触仿真或控制评测。
 
@@ -186,10 +203,12 @@ s3d.export(bracket(), "bracket.glb")
 - [Sandflow 官方技术博客（已通读归档）](../../sources/blogs/sandflow_sand3d_release_2026_11_05.md)
 - [Sand3D 官方主页核查](../../sources/sites/sandflow-sand3d.md)
 - [Sand3D GitHub 与源码入口核查](../../sources/repos/sandflow-sand3d.md)
-- [五个官方 Hugging Face 数据集](https://huggingface.co/collections/Sandflow/sand3d)
+- [Sand3D Nature 数据卡归档](../../sources/datasets/sand3d-nature.md)
+- [六个官方 Hugging Face 数据集](https://huggingface.co/collections/Sandflow/sand3d)
 
 ## 推荐继续阅读
 
 - [官方 API 文档](https://github.com/Sandflow-ai/sand3d/blob/main/docs/api.md) 与 [建模规范八条](https://github.com/Sandflow-ai/sand3d/blob/main/docs/guidelines.md)
 - [washing_machine.py — 四关节模型示例](https://github.com/Sandflow-ai/sand3d/blob/main/programs/washing_machine.py)
+- [Real2Sim 纵深：物性、接触与关节化补全](../../roadmap/depth-real2sim.md) — 把几何来源与物理验收分开。
 - [官方 Explorer 在线浏览程序与 USDA](https://huggingface.co/spaces/Sandflow/sand3d-explorer)
