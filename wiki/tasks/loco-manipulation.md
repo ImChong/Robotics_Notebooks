@@ -3,7 +3,7 @@ type: task
 tags: [loco-manipulation, humanoid, whole-body, manipulation, locomotion]
 status: complete
 summary: "Loco-Manipulation 关注机器人边移动边操作的全身协调问题。2025-2026 年的趋势正从分层控制扩展到生成模型、VLA 与触觉增强的统一全身感知控制。"
-updated: 2026-11-28
+updated: 2026-11-29
 original:
   - ../../sources/papers/humanoid_loco_manipulation_survey_reading_arxiv_2501_02116.md
 sources:
@@ -387,6 +387,7 @@ flowchart TD
 - [EgoLoAF](../entities/paper-egoloaf.md) — 用胸前手机收集人体示范，从同一记录生成躯干/双手动作与手物相对位姿，训练与真机评测分开核对。
 
 - [PushMimic](../entities/paper-pushmimic.md) — 从一条名义参考生成动力学可行的接触变体，以奖励解耦学习在不同箱重与坡度下调整姿态。
+- [人形机器人重箱支点交替搬运](../entities/paper-pivot-walking-heavy-box-transport.md) — 不抬箱，利用地面支点和全身步态连续前进；区分仿真支撑角测力与真机短程迁移。
 
 - [Functionally Compliant Humanoid Whole-Body Manipulation｜功能性柔顺的人形机器人全身操作](../entities/paper-learning-functional-compliance.md) — WBC² 通过 IK 柔顺参考、力和平衡估计，实现全身协调与任务级标量刚度调节。
 
