@@ -13,6 +13,8 @@ related:
   - ./figure-ai.md
   - ./mimic-wearable-u1.md
   - ../tasks/teleoperation.md
+  - ../methods/imitation-learning.md
+  - ../methods/robot-learning-data-pipelines.md
   - ../concepts/motion-retargeting.md
   - ../../roadmap/depth-teleoperation.md
   - ../../roadmap/depth-embodied-data.md
@@ -60,6 +62,7 @@ summary: "Figure 披露可随人移动的关节臂采集装置，测得上肢动
 ```mermaid
 flowchart LR
     Human["操作员活动"] --> Sense["关节传感器及可选 IMU、手套"]
+    Sense --> Store
     Sense --> Pose["几何变换、传感融合与腕位姿估计"]
     Pose --> Store["示教留存、筛选与训练"]
     Pose --> Gate["遥操作目标与暂停开关"]
@@ -82,7 +85,7 @@ flowchart LR
 - 记录同步时间、左右臂与躯干坐标、标定版本、暂停事件，以及由人产生的测量、重定向目标和真机实际执行三个独立通道；不要把目标当作实际执行值。
 - 将延迟拆成采样到发包、网络到达、控制器响应、反馈回传；分别测量并标出时钟基准和丢帧/重连情况。仅看权利要求中的一个时间区间不足以给闭环装置选型。
 - 单独验证作业视野、手指和接触模态、穿戴工作空间及长时漂移；表示腕位姿不意味着测全身关节、地面反力或接触状态。
-- **开放范围：** 可访问专利原件和附图；截至 2026-11-29，未找到对应的运行源码、制造包或公开演示数据集。应用文本不是设备商的交付承诺。
+- **开放范围：** 可访问专利原件和附图；截至 2026-11-29，未找到对应的运行源码、制造包或公开演示数据集。申请文本不是设备商的交付承诺。
 
 ## 局限与风险
 
@@ -102,6 +105,8 @@ flowchart LR
 
 - [Figure AI](./figure-ai.md)
 - [机器人遥操作](../tasks/teleoperation.md)
+- [模仿学习](../methods/imitation-learning.md) — 由示教轨迹生成训练监督，不把人体传感量直接当机器人执行标签。
+- [机器人学习数据管线](../methods/robot-learning-data-pipelines.md) — 将采集、重定向和真机执行按不同通道归档。
 - [动作重定向](../concepts/motion-retargeting.md)
 - [遥操作纵深路线](../../roadmap/depth-teleoperation.md) · [具身数据纵深路线](../../roadmap/depth-embodied-data.md)
 
