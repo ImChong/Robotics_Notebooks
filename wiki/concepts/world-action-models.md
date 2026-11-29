@@ -2,7 +2,7 @@
 type: concept
 tags: [world-action-models, wam, vla, world-models, embodied-ai, survey]
 status: complete
-updated: 2026-11-28
+updated: 2026-11-29
 summary: "World Action Models（WAM）把环境前向预测与可执行动作生成耦合在同一具身策略里，以联合分布 p(o',a|o,l) 为对象，区别于纯反应式 VLA 与单独的世界模型；含 DreamWAM、FACT、Flex-π、LAWA、Dyna-2 与 Riemann-1.0（全因果动作优先）等实例。"
 related:
   - ../entities/paper-ar-wam.md
@@ -194,7 +194,7 @@ sources:
 
 **MAWAM**（[论文详情](../entities/paper-mawam-coordinated-manipulation.md)，arXiv:2611.25105）将 Joint WAM 从单个机器人扩展到固定多机器人团队，通过跨代理注意力在同一生成样本中联合预测每台机器人的动作与私有相机未来，并用身份/角色分离保留控制器归属；适合与单机器人联合 WAM 的表征和部署边界对照。
 
-**Phoenix-MWA** 是将 WAM 用于真实机器人操作的系统实例：它把未来视频与动作联合预测、运动—触觉接触表征，以及在学习到的视觉触觉模型中进行策略优化接在一条训练链路上；实现与开放边界见 [Phoenix 实体页](../entities/phoenix-mwa.md)。
+**[Phoenix-MWA](../entities/paper-phoenix-mwa.md)** 将双教师蒸馏后的场景结构潜变量与 Wan VAE 外观拼接，再由视频与动作专家联合去噪。阅读时分清表征训练数据池和 WAM 的机器人子集，以及主论文和独立的接触/交互后训练工作。
 
 ## 英文缩写速查
 
