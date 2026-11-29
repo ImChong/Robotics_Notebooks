@@ -2,11 +2,12 @@
 type: concept
 tags: [transformer, recurrent-depth, world-model, inference]
 status: complete
-updated: 2026-11-25
+updated: 2026-11-29
 summary: "区分沿时间、网络深度、生成 token 和潜状态的循环，比较固定轮数、可学习停机与固定点，并对照 LoopWM、GLM-5.4 和 Loop Behind 的证据边界。"
 related:
   - ./recurrent-neural-network.md
   - ../entities/paper-loop-behind.md
+  - ../entities/paper-ponderlm-2.md
   - ../../roadmap/depth-model-architecture.md
   - ../entities/paper-sa-2606-18208-looped-world-models.md
   - ../methods/generative-world-models.md
@@ -89,6 +90,8 @@ flowchart LR
 同是循环深度，[Ouro（2025）](https://arxiv.org/abs/2510.25741) 从 token 嵌入开始循环整栈，[Huginn（2025）](https://arxiv.org/abs/2502.05171) 只循环中段并每轮再注入前置编码。固定轮数可估算执行预算；[ACT](https://arxiv.org/abs/1603.08983) 学习停止决策并以计算代价约束使用的轮数；DEQ 则以迭代残差、求解容差和预算判断是否已近似找到固定点。输入每轮注入与提前停止是独立设计，均不自动保证第 N 轮比第 N−1 轮好。
 
 [Loop Behind](../entities/paper-loop-behind.md) 对应一个相关但不同的解码调度问题：把位置较早的 token 的额外循环移到读出后，更新后续位置读取的 KV；不是把上一位置顶层状态当作下一位置的输入嵌入。论文在 Ouro 的缓存干预中发现跨轮键不易兼容，未直接部署后置循环，不能以「共享循环」一个标签概括两类骨干。
+
+[PonderLM-2](../entities/paper-ponderlm-2.md) 在读出之前插入连续潜槽，训练用 Jacobi 并行更新，解码仍逐真实 token 推进。两者应分开比较前缀时间、每步延迟和缓存槽数。
 
 针对具身系统，先确认是在固定观测下细化一次动作预测，还是把动作送向外部并得到新观测，或仅在模型中展开多步虚拟状态。三者的时间与安全语义不同。
 
