@@ -2066,7 +2066,7 @@ flowchart TB
 
 ### 推荐读什么
 - 导出与推理：[ONNX](../wiki/entities/onnx.md)（[onnx.ai](https://onnx.ai/)）· [ONNX Runtime](../wiki/entities/onnxruntime.md)（[onnxruntime.ai](https://onnxruntime.ai/)）· [TensorRT](../wiki/entities/tensorrt.md)（[官方](https://developer.nvidia.com/tensorrt)）· [推理引擎对比](../wiki/comparisons/onnxruntime-vs-mnn-vs-tensorrt.md)
-- 中间件与控制器：[ROS2 基础](../wiki/concepts/ros2-basics.md)（[ROS 2 文档](https://docs.ros.org/en/rolling/)）· [ros2_control](../wiki/entities/ros2-control.md)（[control.ros.org](https://control.ros.org/)）· [实时控制中间件指南](../wiki/queries/real-time-control-middleware-guide.md)
+- 中间件与控制器：[ROS2 基础](../wiki/concepts/ros2-basics.md)（[ROS 2 文档](https://docs.ros.org/en/rolling/)）· [ros2_control](../wiki/entities/ros2-control.md)（[control.ros.org](https://control.ros.org/)）· [实时控制中间件指南](../wiki/queries/real-time-control-middleware-guide.md) · [Perfetto](../wiki/entities/perfetto.md)（从应用切片和内核调度分辨偶发超期）
 - 算力：[NVIDIA Jetson](../wiki/entities/nvidia-jetson.md) · [部署开发板选型](../wiki/comparisons/robot-policy-deployment-dev-board-selection.md)
 - 实时系统：[PREEMPT_RT（Linux Foundation Realtime wiki）](https://wiki.linuxfoundation.org/realtime/start)
 - 总线与驱动：[EtherCAT](../wiki/concepts/ethercat-protocol.md) · [CAN](../wiki/concepts/can-bus-protocol.md) · [CAN vs EtherCAT](../wiki/comparisons/can-vs-ethercat-joint-bus.md) · [电机驱动固件与总线协议](../wiki/overview/motor-drive-firmware-bus-protocols.md)
