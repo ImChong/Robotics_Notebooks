@@ -527,6 +527,8 @@ op: ingest
 - **关键节点：** 独立报告节点 [OpenAI 科研加速](../wiki/entities/openai-research-acceleration-jagged-frontier.md)，源记录 [官方报告归档](../sources/sites/openai-research-acceleration-jagged-frontier-2026.md)，与 RSI/Auto-Research 概念页交叉引用，挂载 RSI 纵深 Stage 5。
 - **评估视角：** 人机混合研究闭环仍是现状；内部观察数据不能外推为独立因果或机器人研究测评。
 
+## [2026-11-29] ingest | 收录 Ohmwork 中文交互电路课程与 PCB 入门实践
+
 ## [2026-11-29] ingest | 核验 CyberBeast 关节驱动资源与 YHorizon-JM 电流环数据
 
 ## [2026-11-29] ingest | Phoenix：全文核验场景结构世界–动作模型并更新开放资源
