@@ -23,6 +23,10 @@
 - `将设备接为 USB CDC 后打开 SLCAN 串口`
 - `S6 (500k) → O (打开) → t/T/d/D/b/B 发送帧`
 
+## 2026-11-29 双分支核对
+
+- 上游实际默认分支 [main @ 775d3b4](https://github.com/cyberbeast0829/canable2-fw-n32/tree/775d3b46ae2f76e1f9a5eafdc68c9ac1be117588) 提供 USB CDC-ACM 文本 SLCAN；[candlelight @ 700862b](https://github.com/cyberbeast0829/canable2-fw-n32/tree/700862b28f7eb302ff27ced508fb436bf8d34339) 的 README 写明二进制 gs_usb，Linux 可绑定 SocketCAN，对应工具与串口 SLCAN 不同。支持范围来自作者说明，未构建或接入适配器验证。
+
 ## 工程边界
 
 本页说明 main 分支 SLCAN 实现；PORTING_PLAN 中部分引脚是规划建议而非最终硬件定版，必须按实际 PCB 校核；USB CDC/ASCII 具有额外时延，不可自动等同硬实时 SocketCAN。

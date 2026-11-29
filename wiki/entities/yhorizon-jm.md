@@ -5,7 +5,7 @@ project: https://yhorizon.tech/jm/
 code: https://github.com/YHorizon-Robot/YHorizon-JM
 tags: [platform, hardware, actuator, motor-control, foc, can-bus]
 status: complete
-updated: 2026-11-25
+updated: 2026-11-29
 summary: "YHorizon-JM 将 8:1 行星减速、双 MT6701 游标和 GD32F303 驱动集成于 57 mm 关节，发布机械与 PCB 设计、固件 1.6、Rust 上位机及 Classic CAN SDK；标称参数和许可证口径需分开核验。"
 original:
   - ../../sources/repos/yhorizon-jm.md
@@ -92,6 +92,10 @@ sequenceDiagram
 
 固件组运动支持 1～16 轴。主机为每轴预装目标、等待就绪，再广播开始和节拍。固件在 4 kHz 外环本地插值五次位置参考及速度前馈，名义节拍 200 Hz，反馈错开时隙；源码在无有效节拍计数达到 120 个外环 tick 时停止组运动（名义约 30 ms），另有状态与跟踪误差检查。它不是每个轴以 4 kHz 在 CAN 上收发，也不等于经测量的同步精度或独立急停。
 
+## 作者公开的电流环台架记录
+
+README 新增的曲线图注将台架记录标为**固件 1.5**，正文另将 **425 Hz** 标为固件 1.6 的默认 PI 设计带宽。空载 JM1 上，350 Hz 和 425 Hz 档各做 12 次 ±0.28 A 的 d 轴阶跃，20 kHz 采样；10%–90% 上升时间约 0.92 ms 与 0.34 ms。425 Hz 档前 3 ms 超调约 8.2%，以 1 ms 分组平均后，稳态反馈波动标准差中位数由 14.3 降至 12.3 mA。这是作者的小信号、空载数据，不能外推到负载、q 轴或闭环实测带宽，亦非本次独立复测。
+
 ## 工程实践
 
 - 先检查同一提交的机械与电控 BOM、STEP、原理图和 Gerber，避免按 README 的旧 STEP 名称找文件。还应检查加工公差、齿隙、接口与采购电机的相电阻/电感；默认电流环参数不应直接用于未知电机。
@@ -102,6 +106,10 @@ sequenceDiagram
 
 - 没有独立编译、烧录、复刻、台架或多轴同步实测；代码所示的限幅/超时不是功能安全等级。
 - 固定仓库 LICENSE 划分软件 GPL-3.0-only 与机械电控 CERN-OHL-S-2.0，写明遵守义务时可商用，项目页却写禁止商用。本页只记录差异，不认定最终授权；商用或闭源集成前向权利人核对，并留存对应版本与书面条款。
+
+## 与其他工作对比
+
+[CyberBeast 关节软件栈](../overview/cyberbeast-joint-software-stack.md) 是不同平台的驱动实例。选型时分别验证接口、帧协议、反馈和电流环条件；没有证据表明两套固件或 SDK 可以互换。
 
 ## 关联页面
 

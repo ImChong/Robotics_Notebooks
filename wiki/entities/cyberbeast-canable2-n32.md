@@ -3,7 +3,7 @@ type: entity
 title: "CyberBeast canable2-fw-n32：N32H473 USB-CAN 桥接固件 / USB-to-CAN Firmware"
 summary: "将 CANable2 SLCAN 固件移植到 N32H473 的 USB CDC-to-CAN/CAN-FD 桥接程序，支持标准及扩展帧 ASCII 命令。"
 status: complete
-updated: 2026-11-22
+updated: 2026-11-29
 project_id: cyberbeast-canable2-n32
 code: https://github.com/cyberbeast0829/canable2-fw-n32
 tags: [cyberbeast, motor-driver, joint-control, firmware, open-source]
@@ -67,6 +67,8 @@ sequenceDiagram
 上图根据官方 README 的运行命令和源码入口整理，描述模块间的关键调用/传输路径；未进行实机测量，不将示例 tick、文档标称频率解读为交付性能。
 
 ## 工程实践
+
+- 先区分固件分支：`main` 是 USB CDC 串口与 ASCII SLCAN；[candlelight](https://github.com/cyberbeast0829/canable2-fw-n32/tree/700862b28f7eb302ff27ced508fb436bf8d34339) 换成二进制 gs_usb，Linux 端经 SocketCAN 使用。以下源码图与 SLCAN 命令只适用于 `main`，切换后端不意味着具备确定性时延。上游声明支持 CAN FD，仍需核对主机驱动、总线速率和实际回环。
 
 **先按官方入口完成离线/构建检查，再接实际硬件：**
 
