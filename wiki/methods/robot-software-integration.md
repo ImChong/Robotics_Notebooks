@@ -2,7 +2,7 @@
 type: method
 tags: [robotics, software, integration]
 status: complete
-updated: 2026-11-26
+updated: 2026-11-29
 summary: "将传感、通信、控制和应用模块连接为可运行、可诊断的机器人软件系统。"
 sources:
   - ../../sources/repos/awesome-agentic-robots-survey-index.md
@@ -51,6 +51,8 @@ flowchart LR
 ## 工程实践
 
 建立话题/服务/动作接口表，记录消息、时间基准、单位、坐标和超期策略。离线回放检查对应时刻的 TF 与 QoS 匹配，随后在仿真测试启动次序、节点重启。接真机后独立测试断连、反馈过期、慢消费者和安全降级。
+
+当真机仍偶发超期时，用 [Perfetto 系统追踪](../entities/perfetto.md) 在非硬实时边界记录接收、推理、入队的时间，并与线程调度对照，区分业务耗时与唤醒后的排队等待。
 
 ## 局限与风险
 
