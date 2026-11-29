@@ -2616,9 +2616,7 @@ button.home-wiki-heatmap-cell.is-active {
 :root[data-theme="dark"] svg[aria-roledescription="sequence"] rect.rect {
   fill-opacity: 0.18;
 }
-.detail-markdown-body .mermaid foreignObject,
-.selftest-answers .mermaid foreignObject,
-.roadmap-markdown-body .mermaid foreignObject {
+:is(.mermaid, .mermaid-lightbox-body) foreignObject {
   overflow: visible;
 }
 .detail-markdown-body .mermaid .nodeLabel,
@@ -2626,6 +2624,10 @@ button.home-wiki-heatmap-cell.is-active {
 .roadmap-markdown-body .mermaid .nodeLabel {
   display: inline-block;
   line-height: 1.35;
+}
+/* Keep Mermaid's wrap mode so labels fit the foreignObject measured during layout. */
+:is(.mermaid, .mermaid-lightbox-body) foreignObject p {
+  text-wrap: inherit;
 }
 /* Mermaid emits label breaks as newlines in a flex row when the label contains math. */
 :is(.mermaid, .mermaid-lightbox-body) :is(.nodeLabel, .edgeLabel) > div:has(> .katex > math) {

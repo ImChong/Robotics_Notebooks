@@ -2837,6 +2837,8 @@
     window.mermaid.initialize({
       startOnLoad: false,
       theme: 'base',
+      // Use the same font in Mermaid's measurement container and the final SVG.
+      fontFamily: colors.fontFamily,
       themeVariables: Object.assign(colors, {
         sequenceNumberColor: colors.primaryColor,
         activationBorderColor: colors.lineColor
