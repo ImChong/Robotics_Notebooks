@@ -383,6 +383,8 @@ flowchart TD
 
 ## 关联页面
 
+- [Language-Forcing](../entities/paper-language-forcing.md) — 对齐动作条件下的未来视觉特征与短窗任务进度；对照 G1 真机闭环和 SONIC 命令接口。
+
 - [FineDex](../entities/paper-finedex.md)：从手–物交互生成到含灵巧手的人形仿真预演，真机仍是固定摆放的开环执行。
 
 - [协同物体搬运](../concepts/collaborative-object-transport.md) 与 [双/多机器人协作纵深路线](../../roadmap/depth-multi-robot-collaboration.md) — 从单机移动操作拓展至双/多机共同承重搬运与异步交接。
