@@ -11,6 +11,9 @@ related:
   - ../concepts/field-oriented-control.md
   - ./vesc.md
   - ./moteus.md
+  - ../methods/pid-control.md
+  - ../methods/joint-actuator-parameter-identification.md
+  - ../queries/actuator-drive-chain-selection-loop.md
   - ../../roadmap/depth-torque-motor-design.md
 sources:
   - ../../sources/repos/phobia-motor-controller.md
@@ -100,6 +103,9 @@ README 中的 5–52 V 和最高 120 A 是作者对特定 REV5 条件的标称�
 - [磁场定向控制（FOC）](../concepts/field-oriented-control.md) — 电流调节与转矩的理论关系。
 - [VESC](./vesc.md) — 部分板型可承载 PMC，但两套固件和协议并非同一项目。
 - [moteus](./moteus.md) — 对照关节驱动的控制接口和用途。
+- [PID 控制](../methods/pid-control.md) — 分清内层电流 PI、速度调节与位置外环，分别设定带宽与限制。
+- [关节执行器参数辨识](../methods/joint-actuator-parameter-identification.md) — 将电机探测的电阻、电感与惯量同装上减速器后的整关节参数分开验收。
+- [执行器驱动链选型闭环](../queries/actuator-drive-chain-selection-loop.md) — 对照驱动板、采样、固件和总线能力的验收项。
 - [扭矩电机与驱动纵深路线](../../roadmap/depth-torque-motor-design.md) — Stage 3/4 的控制路径和 PCB 实例。
 
 ## 参考来源
