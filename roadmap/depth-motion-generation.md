@@ -149,6 +149,7 @@ flowchart LR
 ### 推荐读什么
 - [PhysDiff](../wiki/entities/paper-notebook-physdiff-physics-guided-human-motion-diffusion-m.md) — 物理引导扩散
 - [PhyGile](../wiki/entities/paper-phygile.md) — robot-native 生成 + GMT 闭环
+- [AGLR](../wiki/entities/paper-aglr.md) — 机器人空间短时参考的局部属性编辑，再由独立跟踪器执行；缓存编辑延迟不等于流式控制。
 - [Gen2Humanoid](../wiki/entities/gen2humanoid.md) — 生成 → 重定向端到端管线
 - [SONIC](../wiki/entities/nvidia-sonic.md) 与 [Whole-Body Tracking Pipeline](../wiki/concepts/whole-body-tracking-pipeline.md) — 跟踪侧消费者
 - [合成视频人形任务生成（NCKU）](../wiki/entities/paper-synthetic-video-humanoid-tasks.md) — 文本提示 → Veo 生成视频 → SMPL-X/GMR 重定向 → motion stitching → DeepMimic 式 RL 跟踪，全程无真机、无 MoCap 示范即可在仿真里学多样人形任务；确认未开源
