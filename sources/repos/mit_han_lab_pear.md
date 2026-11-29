@@ -41,6 +41,10 @@
 - [`7054599`](https://github.com/mit-han-lab/pear/commit/70545994c09c97ff2ba02f8c140bddd2fe64ab90) 让站点在单次会话使用一个客户端；例如 `VLLMClient` 构造一次 `AsyncOpenAI`，各轮请求通过该实例开启流并保留会话历史。[`31fd1cf`](https://github.com/mit-han-lab/pear/commit/31fd1cf2052c6fc989579ee77c8046d47fc0a5eb) 改进基于相机录制生成的视频及任务导出轨迹页；与控制动作接口和论文性能测量区分。
 - 官方模型集合另列 [DFlash2 辅助 drafter](https://huggingface.co/mit-han-lab/Qwen3.8-27B-PEAR-DFlash2)，不是独立策略权重，也不同于附录 A 使用的内置 MTP。未下载权重、启动模型服务器或进行真机测试。
 
+## 2026-11-29 回访：续训时的快照保留
+
+- 固定源码 [b941485](https://github.com/mit-han-lab/pear/commit/b941485c0b95f70169598d36f546888e7e10f6be) 更新了 veRL FSDP 检查点补丁。静态检查显示，历史快照登记移到首次保存、检查容量之前，仅登记输出目录中低于本次步号的同角色快照。作者附带同目录有历史步、跨目录初始化等 CPU 回归用例；本次未运行 FSDP 或复测论文指标。
+
 ## 对 wiki 的映射
 
 - [PEAR / RURL](../../wiki/entities/paper-pear-robot-use-rl.md)

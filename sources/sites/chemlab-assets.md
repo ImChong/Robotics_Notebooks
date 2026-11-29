@@ -8,8 +8,8 @@
 - **代码：** https://github.com/mbzuai-nlp/ChemLab-Assets
 - **开放状态：** 代码 MIT；三维资产与数据 CC BY-NC 4.0，商用须单独核对。1.5.0（2026-10）发布。
 - **入库日期：** 2026-11-24
-- **核对范围：** 已打开项目主页；核查公开资源与结果，尚未完成所有关联原文的阅读。
-- **通读：** 未完成
+- **核对范围：** 通读网站的资产概览、两种使用入口、结构样例、统计、面板、来源限制和引用；核对公开资源可达性，未逐项运行资产。
+- **通读：** 已完成
 - **对应知识页：** [chemlab-assets](../../wiki/entities/chemlab-assets.md)
 
 ## 资料要点
@@ -28,4 +28,4 @@
 ## 对 wiki 的映射
 
 - [chemlab-assets 独立实体](../../wiki/entities/chemlab-assets.md)
-- [关联归档](../repos/chemlab-assets.md)
+- [关联归档](../repos/chemlab-assets.md) · [固定版资产目录](../datasets/chemlab-assets.md)

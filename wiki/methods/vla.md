@@ -2,7 +2,7 @@
 type: method
 tags: [vla, vision-language-action, foundation-policy, manipulation, rt2, pi0, pi07, vam]
 status: complete
-updated: 2026-11-28
+updated: 2026-11-29
 summary: "VLA（Vision-Language-Action）把语言、视觉和动作统一进一个多模态策略模型，是 manipulation、loco-manipulation 与端到端驾驶等任务上最具代表性的 foundation policy 实例化路径，使机器人能够直接从自然语言与图像条件生成控制动作；真机部署受推理延迟约束，常以 action chunk 异步执行衔接低层控制器。"
 related:
   - ../entities/paper-vla-delta.md
@@ -493,6 +493,8 @@ VLA 通常不是高频底层控制器，真机上常见 50ms 以上推理延迟�
 
 ## 部署经验后训练（post-training from experience）
 
+[Dobot Nexus](../entities/dobot-nexus.md) 提供同一训练仓内的 BC、RECAP/ACP 与部署 Artifact，可用来核对策略配置、归一化统计及本体接口是否成套导出。
+
 离线 SFT / BC 往往不足以覆盖真机 **分布偏移** 与 **接触/精细操作** 长尾失败。近年路线在预训练 VLA 之上，用 **自主 rollout + 人类干预 + 价值/优势信号** 做迭代提纯：
 
 - **臂部为主：** RECAP、π\*0.6 等将部署轨迹转为 advantage-conditioned 微调；**[STEAM](../entities/paper-steam-advantage-modeling.md)**（arXiv:2606.29834）用 **专家帧对自监督时序偏移 + worst-of-N ensemble** 无标签估计帧级 advantage，再经 **CFGRL** 提纯 **π₀**，真机四任务较 BC **+16.2%–59%** 绝对成功率，[RLinf](https://github.com/RLinf/RLinf) 提供 LeRobot 三阶段管线；
@@ -851,6 +853,8 @@ VLA 通常不是高频底层控制器，真机上常见 50ms 以上推理延迟�
 - [Liber-0：从人类经验学习机器人操作](../entities/liber-0.md) — 联合视觉预测与动作监督的世界动作模型。
 
 ## 故障监测与控制先验补充
+
+[Cairn](../entities/paper-cairn-frozen-vla-object-trajectory.md) 将物体中心三维轨迹重投影给冻结 VLA，用于几何绕障；分别核对已抓住物体和完整抓放的结果。
 
 - [VLA-Tug](../entities/paper-vla-tug.md)：从骨干特征预测故障起点与模式；分开评估 early detection、校准和干预能力。
 - [Latent RL Priors](../entities/paper-latent-rl-priors.md)：把特权 RL 经验蒸馏为冻结动作先验，以动作监督适配视觉接口；仿真中的示范效率提升不代表总计算效率或真机验证。

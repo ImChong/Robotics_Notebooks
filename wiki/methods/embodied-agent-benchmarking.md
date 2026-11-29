@@ -2,7 +2,7 @@
 type: method
 tags: [robotics, evaluation, benchmark]
 status: complete
-updated: 2026-11-28
+updated: 2026-11-29
 summary: "固定任务与预算做可复现回归，或用配对盲测比较开放式真机表现；两类评测分别报告成功、进度与失效。"
 sources:
   - ../../sources/papers/roboarena_arxiv_2506_18123.md
@@ -88,6 +88,7 @@ RoboArena 的实证覆盖单一 DROID 类配置及其策略池；不能直接推
 - [具身评测选择闭环](../queries/embodied-eval-benchmark-selection-loop.md)
 - [AI Agent 评测](../concepts/ai-agent-evaluation.md)
 - [RoboArena：真机配对评测实例](./roboarena.md)
+- [DTU-Bench](../entities/paper-dtu-bench.md)：从同一物理中间状态对照旧/新指令，拆开中途切换、短期达标与终态。
 
 ## 参考来源
 

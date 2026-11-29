@@ -8,7 +8,8 @@
 - **代码：** https://github.com/mbzuai-nlp/ChemLab-Assets
 - **开放状态：** 代码 MIT；三维资产与数据 CC BY-NC 4.0，商用须单独核对。1.5.0（2026-10）发布。
 - **入库日期：** 2026-11-24
-- **核对范围：** 官方 README、chemlab 使用文档与通风柜 quickstart、gserve 入口；未逐项测试全部仪器。
+- **版本：** [v1.5.0](https://github.com/mbzuai-nlp/ChemLab-Assets/tree/abee1cc5c38ed856979e13736417e3bfbd124d17)，提交 `abee1cc5c38ed856979e13736417e3bfbd124d17`。
+- **核对范围：** 发布 README、CLI 使用文档、契约和能力协议、示例入口、天平行为核心及其单元测试；未逐项测试全部仪器。
 - **通读：** 已完成
 - **对应知识页：** [chemlab-assets](../../wiki/entities/chemlab-assets.md)
 
@@ -39,4 +40,9 @@
 ## 对 wiki 的映射
 
 - [chemlab-assets 独立实体](../../wiki/entities/chemlab-assets.md)
-- [关联归档](../sites/chemlab-assets.md)
+- [关联归档](../sites/chemlab-assets.md) · [固定版资产目录](../datasets/chemlab-assets.md)
+
+## 固定版补核（2026-11-29）
+
+- 执行 `python tests/test_balance_runtime.py`，9 项通过。测试直接给定合成载荷与步长，验证天平状态机；这不等于仿真器碰撞、画面渲染或真机传感性能已复现。按下按键的应答、模拟显示的内容和可访问的评估器结构化状态是三个不同接口。
+- 作者报告 Matterix 转换运行覆盖 203 台，面板仿真验证覆盖 106 台，其中 97 个面板接受仿真机械臂按键或触屏。完整机器人场景和真机验证均不在本次发布。

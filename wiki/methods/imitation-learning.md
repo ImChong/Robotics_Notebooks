@@ -2,7 +2,7 @@
 type: method
 tags: [il, behavior-cloning, diffusion-policy, sim2real]
 status: complete
-updated: 2026-11-22
+updated: 2026-11-29
 related:
   - ../concepts/embodied-data-collection-four-layers-taxonomy.md
   - ../concepts/robot-data-supervision-signal-types.md
@@ -248,6 +248,8 @@ WM 无需针对特定任务进行微调，且能在不同环境配置（如不�
 - **技能组合**：如何把多个独立技能串成复杂长序列
 
 ## 关联页面
+
+- [RePace](../entities/paper-repace-demonstration-speedup.md)：离线重定时保留关键交互段，应将任务成功和步数变化一起报告。
 
 ### 先读：定位与对照
 
