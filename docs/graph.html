@@ -3005,6 +3005,13 @@
         </div>
 
         <div class="slider-row">
+          <label class="physics-toggle" for="check-terrain-contours" title="显示 2D 平面图中的等高线">
+            <input type="checkbox" id="check-terrain-contours" checked />
+            <span><svg class="ui-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" aria-hidden="true"><path d="M2.5 12.5c2-3.5 4.5-1.5 6.5-4.5 1.5-2.3 3-2.5 4.5-2M2.5 8.5c2-3 4.5-1.5 6-4.5M7 13c2.5-.8 3-3.5 6.5-3.5"/></svg>显示地平线</span>
+          </label>
+        </div>
+
+        <div class="slider-row">
           <label class="physics-toggle" for="check-community-labels" id="community-labels-toggle"
                  title="显示各社区名称，并在 2D 图中显示社区虚线边界（仅「按社区」筛选/着色时可用）">
             <input type="checkbox" id="check-community-labels" checked />
@@ -3951,6 +3958,7 @@
     const created2DLabels = [];
     const checkNodeLabelsEl = document.getElementById('check-node-labels');
     const checkShowEdgesEl = document.getElementById('check-show-edges');
+    const checkTerrainContoursEl = document.getElementById('check-terrain-contours');
     // 社区聚类中心漂浮标签：默认开启；仅「按社区」着色/筛选时可勾选，其余模式下勾选框置灰
     let showCommunityLabels = true;
     const checkCommunityLabelsEl = document.getElementById('check-community-labels');
@@ -4096,6 +4104,10 @@
       syncViewBtnPair(viewMode3dBtn, typeof toolbarView3dBtn !== 'undefined' ? toolbarView3dBtn : null, in3d);
       if (typeof perspectiveControlsEl !== 'undefined' && perspectiveControlsEl) {
         perspectiveControlsEl.hidden = !inPersp;
+      }
+      if (typeof checkTerrainContoursEl !== 'undefined' && checkTerrainContoursEl) {
+        checkTerrainContoursEl.disabled = !in2d;
+        checkTerrainContoursEl.closest('label').classList.toggle('is-disabled', !in2d);
       }
     }
 
@@ -5913,6 +5925,7 @@
     const contourLevels2D = terrainApi?.DEFAULTS_BY_TIER.full.contours ?? 16;
     const contourPath2D = d3.geoPath();
     const boundaryPath2D = d3.line().curve(d3.curveLinearClosed);
+    let showTerrainContours2D = true;
     let terrainFrame2D = 0;
     let lastTerrainBuild2D = -Infinity;
 
@@ -5932,7 +5945,7 @@
     function renderTerrain2D() {
       const activeIds = hasActiveGraphFilter() ? visibleNodeIds : null;
       const activeNodes = activeIds ? nodes.filter(d => activeIds.has(d.id)) : nodes;
-      const drawContours = activeNodes.some(d => d._degree > 0);
+      const drawContours = showTerrainContours2D && activeNodes.some(d => d._degree > 0);
       const gridSize = drawContours ? (LOW_END_DEVICE ? 96 : 144) : 32;
       const field = terrainApi.computeTerrainField(nodes, terrainDegreeInfo, {
         activeIds, gridSize, skipOverlapResolve: true,
@@ -8451,6 +8464,14 @@
         if (perspectiveController && isPerspectiveView()) {
           perspectiveController.syncData(false);
         }
+      });
+    }
+
+    if (checkTerrainContoursEl) {
+      checkTerrainContoursEl.checked = showTerrainContours2D;
+      checkTerrainContoursEl.addEventListener('change', ev => {
+        showTerrainContours2D = ev.target.checked;
+        scheduleTerrain2D(true);
       });
     }
 
