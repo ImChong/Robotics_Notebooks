@@ -64,6 +64,7 @@ flowchart LR
 - [模型推理与服务部署](ai-model-serving-inference.md)
 - [视觉骨干](../concepts/vision-backbones.md)
 - [推理显存估算](../concepts/llm-inference-vram-estimation.md)
+- [QDA 闭环量化配方搜索](../entities/paper-qda-closed-loop-llm-quantization.md)：固定服务格式后，用输出 KL 筛选配方、长生成发现失稳，再做独立终测。
 
 ## 参考来源
 
