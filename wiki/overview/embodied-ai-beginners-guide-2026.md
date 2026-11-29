@@ -105,3 +105,5 @@ flowchart LR
 
 - [本站主路线：从运动控制到 Physical AI](../../roadmap/motion-control.md)
 - [原文全文（Embodied Global）](https://embodiedglobal.com/en/article/what-is-embodied-ai-beginners-guide-2026)
+
+- [Datawhale 动手学具身智能](../entities/course-datawhale-dive-into-embodied-ai.md)：先在网页中观察控制闭环，再按算力与硬件条件做四足、双臂或真机项目。
