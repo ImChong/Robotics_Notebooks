@@ -19,7 +19,7 @@ tags:
 status: complete
 original:
   - ../../sources/papers/pear_robot_use_rl_mit_2026.md
-updated: 2026-11-26
+updated: 2026-11-29
 related:
   - ../methods/vla.md
   - ./paper-harness-vla.md
@@ -31,7 +31,7 @@ sources:
 summary: "MIT HAN Lab PEAR（Post-training Engine for Agentic Robotics）：用 Robot-Use RL 在仿真中训练 Qwen3.8-27B 多轮视觉推理与末端位姿决策，不用机器人示范轨迹；LIBERO 1.6%→74.4%，真实 YAM 18/30（60%），作者报告。官方训练、评测、模型权重及 YAM/SO-101 部署代码已公开。"
 ---
 
-# PEAR：在仿真中训练推理模型原生使用真实机器人（Robot-Use RL）
+# PEAR：在仿真中训练推理模型原生使用真实机器人 / Training Reasoning Models in Simulation to Natively Use Real Robots
 
 **英文论文：** *Training Reasoning Models in Simulation to Natively Use Real Robots*。MIT HAN Lab 等团队的 **PEAR（Post-training Engine for Agentic Robotics，面向智能体机器人的后训练引擎）**，提出 **Robot-Use Reinforcement Learning（RURL，机器人使用强化学习）**，让通用推理模型在仿真中靠任务完成奖励学习与机器人的交互，而不是从示范轨迹中模仿动作。论文、[官方博客](https://mit-han-lab.github.io/pear-blog/)和[源码](https://github.com/mit-han-lab/pear)都已发布。
 
@@ -139,6 +139,7 @@ sequenceDiagram
 
 - **v2 新增的是 rollout 工程数据，不是新的策略成功率。** 对照 [v1](https://arxiv.org/pdf/2611.18562v1) 与 [v2 附录 A](https://arxiv.org/html/2611.18562v2#A1)，作者报告当前 PEAR 在 8×H100 或 4×GB300 的单节点上约 **11,000 tokens/s**；用冻结的模型内置 MTP（Multi-Token Prediction）层作为 drafter，每步草拟 3 token，平均接受长度 2.4。原模型由未启用 MTP 的训练版本得到，作者报告实际约 **50,000 H100 等效 GPU 小时**；**30,000 是按新版推算，非重训实测**。此吞吐也不是机械臂控制频率。
 - **站点代码独立演进。** 北京时间 11 月 25 日 05:23 的 [`31fd1cf`](https://github.com/mit-han-lab/pear/commit/31fd1cf2052c6fc989579ee77c8046d47fc0a5eb) 调整录制渲染与导出轨迹页；同日 [`7054599`](https://github.com/mit-han-lab/pear/commit/70545994c09c97ff2ba02f8c140bddd2fe64ab90) 让站点的模型客户端在一次会话内重用 HTTP 连接。这两项不是 LIBERO 或 YAM 重跑结果。
+- **续训检查点的保留边界。** 官方 [b941485](https://github.com/mit-han-lab/pear/commit/b941485c0b95f70169598d36f546888e7e10f6be) 的 veRL 补丁将历史快照登记移到首次保存时，从本次运行的**保存目录**扫描较早的同角色快照，不再按恢复来源目录登记。用已有快照初始化新任务时，分开输入快照与输出目录并确认保留策略。这一修订不涉及论文评测或发布权重。
 - **权重区分。** [官方模型集合](https://huggingface.co/collections/mit-han-lab/pear) 分列标准版、LIBERO-only、NVFP4 和用于推理的 DFlash2 drafter。DFlash2 不是附录 A 的训练 rollout MTP，量化推理吞吐也不能当成论文 BF16 成功率或闭环延时。代码许可为 [Apache-2.0](https://github.com/mit-han-lab/pear/blob/31fd1cf2052c6fc989579ee77c8046d47fc0a5eb/LICENSE)，不以此替代逐个模型及依赖的许可检查。
 
 ## 实验与评测
@@ -154,7 +155,7 @@ sequenceDiagram
 | 真机 YAM 双臂 | 基座 **0/30**、LIBERO-only **7/30**、最终模型 **18/30（60%）** | 10 次积木对齐与 20 次抓取；总体样本量有限 |
 | 通用推理/代码/视觉九项均值 | **81.64** → **81.49** | 各项差异置信区间涵盖零；不等于能力完全没有变化 |
 
-## 对比
+## 与其他工作对比
 
 | 路线 | 训练与动作接口 | PEAR 的区别 |
 |---|---|---|

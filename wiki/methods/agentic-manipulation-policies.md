@@ -8,7 +8,7 @@ tags:
   - code-as-policy
   - apple
 status: complete
-updated: 2026-11-12
+updated: 2026-11-29
 original:
   - ../../sources/papers/apple_amp1_arxiv_2611_09892.md
 related:
@@ -121,6 +121,8 @@ Apple 的 RoboLab-120 实验同时变更了模型与 harness，报告 AMP1 + Gem
 - **任务覆盖：** 静态桌面操作的高成功率不能外推出复杂动态操作、非刚体接触或开放世界安全部署。
 
 ## 关联页面
+
+- [SOLVE](../entities/paper-solve-sparse-keyposes.md)：用稀疏有序关键位姿连接视觉语言推理、技能选择与控制。
 
 - [Boundary-Aware Policy Learning](../entities/paper-bapl-boundary-aware-policy-learning.md) — 训练接触段策略并显式规定交接条件，再用成功轨迹把可接管时点前移。
 

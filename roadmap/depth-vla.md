@@ -224,6 +224,7 @@ flowchart LR
 - [Embo-Harness: Towards Understanding Frontier-Model-as-Policy Harness](../wiki/entities/paper-embo-harness.md) — 模型直接作为策略时，比较视觉输入、动作接口和辅助 VLA 的贡献。
 
 - [intrinsic-core](../wiki/entities/intrinsic-core.md) — 本地运行时、硬件抽象和工业部署接口的工程参考。
+- [Dobot Nexus](../wiki/entities/dobot-nexus.md) — 对照 π0/π0.5 训练、Artifact 导出与 14 维部署接口；不要把路线图中的 WAM 当成现有运行能力。
 - [PGX：人形长程任务的物理接地执行](../wiki/entities/paper-pgx-2611-26596.md) — 对照「单个 VLA 承担全任务」：谓词 FSM 负责阶段与恢复，WCL 负责位置精度，同权重 GR00T 咖啡任务 C0 35%→80%；源码暂无公开入口。
 - [H-VLA（关键动作→规划）](../wiki/entities/paper-h-vla.md) — 统一双臂相机坐标、关键末端目标与连续规划接口；关注相机标定和阶段间失效。
 - [Co-VLA（双臂协同 SAE/LAC）](../wiki/entities/paper-co-vla.md) — 共享/残差双臂结构加执行期修正，逐项对照 Handover 与 OOD 任务的正负增益。
@@ -235,6 +236,7 @@ flowchart LR
 - [nanoAstra：原生文本语义步与流式执行](../wiki/entities/paper-nanoastra.md) — **Stage 4 执行接口**：状态/进度 + 双臂原语，前缀续写隐藏部分推理等待；比较 paused、blocking、streaming 的不同成功率口径。
 - [ActionCodec2](../wiki/entities/paper-actioncodec2-streaming-action-tokenizer.md) — Stage 4 动作端低延迟：误差反馈量化 + Set-BPE 逐步解码；流式 token 输出与实际闭环执行需分别验证
 - [JustRUA](../wiki/entities/paper-justrua-robot-use-agents.md) — RoboDojo 受控对照：实测状态、估深、短运动步进与 Coding Actor
+- [SOLVE](../wiki/entities/paper-solve-sparse-keyposes.md) — 将语言推理落到少量有序关键位姿，与直接输出整个轨迹的策略对照。
 - [ACE-CaP-0](../wiki/entities/paper-ace-cap-0.md) — 开发期按需示范/仿真，冻结代码策略在执行期脱离编码 Agent
 - [Reins](../wiki/entities/paper-reins-robot-harness.md) — 多模态 Agent 通过三维感知、条件化动作链与并行旁白驱动真机
 - [Uni-Robot-Agent / OpenRUA](../wiki/entities/paper-uni-robot-agent.md) — Stage 4 统一 Tool/环境适配器、带回执的执行与资源调度；同一 Qwen 在 RoboDojo 的 1.90→31.39 是跨 harness 比较而非新权重训练。工程侧可对照已发布 ARX ONE 与仅源码可用的 Piper-X；复现实验应区分 Score/SR、相机标定、深度输入和真机安全条件。
@@ -250,6 +252,7 @@ flowchart LR
 - [EventVLA](../wiki/entities/paper-eventvla-visual-evidence-memory.md) — 稀疏视觉证据记忆端到端 VLA，用基础锚点 + 前瞻式关键帧预测解决长程操作的记忆瓶颈，是行为树编排之外的模型内记忆路线
 - [RoboTTT](../wiki/entities/paper-robottt-test-time-training-vla-context.md) — 在 VLA 层内嵌测试时训练，将 visuomotor 上下文压缩进固定大小 fast weights，扩到约 8K 步且支持部署后在线自纠偏
 - [WACO](../wiki/entities/paper-waco-pose-robust-vla.md) — 少样本 VLA 的部署坐标检查：用机械臂与空场双锚点分辨相机和基座偏移，在 LIBERO-PoseShift 与 UR5e 上验证分通道补偿。
+- [Cairn](../wiki/entities/paper-cairn-frozen-vla-object-trajectory.md) — 部署时给冻结 VLA 提供几何绕障建议，不改权重，勿将已持物评测当作完整抓放。
 - [ActFovea](../wiki/entities/paper-actfovea.md) — 不重训、不改权重的 VLA 运行时防护层，用动作条件中央凹 + 时空视觉–动作一致性检测扰动；LIBERO 40 任务上把视觉叠加攻击下的成功率从 49.3% 拉回 90.3%，2000 次重放试验 100% 及时安全失败
 - [RoboHarness](../wiki/entities/paper-robo-harness.md) — 把 VLA / RL / TAMP 等异构策略封装为 agentic skills，用理解/记忆/自进化辅助技能做能力边界路由，Memory Bridge 稳定交接；LIBERO-LoHo 成绩与协议见 v3 实体记录；官方仓暂为项目页镜像
 - [RTCF](../wiki/entities/paper-rtcf.md) — 免训练测试时纠偏（**⚠️ v3 于 2026-10-28 由作者以实验证据暂不足撤稿；归档核对 v2 全文**）：Progressive Memory Alignment 按执行历史对齐成功轨迹，将低频运动残差转移给冻结 PI-FAST；LIBERO 86.4%→88.4%，LIBERO-Long 61.6%→68.6%，CPU 侧约 11 ms/chunk 额外开销；无公开代码
@@ -264,6 +267,8 @@ flowchart LR
 - [TipDex-VTLA](../wiki/entities/paper-tipdex-vtla.md) — 2 Hz 慢端上下文与 30 Hz 快触觉细化，按执行时间保护已提交动作；适合接触丰富操作的可靠性闭环。
 
 ### 加速方法与闭环延迟选型
+
+- [RePace](../wiki/entities/paper-repace-demonstration-speedup.md) — 离线重新分配示范速度，使策略少走步；不同于推理提速，需同时读成功率及成功步数。
 
 - [FastRoverVLA](../wiki/entities/paper-fastrovervla.md) — 免训练动作缓存、每步速度–曲率对齐与写回；对照冻结预测重放和串行实际请求，尚无闭环驾驶验证。
 
@@ -294,6 +299,7 @@ flowchart LR
 - 关键词：[ENPIRE](../wiki/methods/enpire.md)、[安全真机 RL 微调](../wiki/concepts/safe-real-world-rl-fine-tuning.md)、[STEAM](../wiki/entities/paper-steam-advantage-modeling.md)（自监督时序 advantage 离线提纯 π₀，已集成于官方 `RLinf`）、[WCM](../wiki/entities/paper-wcm-world-critic-model.md)（世界模型 critic 修正 VLA RL 单帧价值估计错配，4 基准 149 任务提升显著；`sylvestf/WCM` 已 MIT 开源 critic，RL 策略代码待发）、[TEMPO](../wiki/entities/paper-tempo.md)（语义 projection 低频 / action expert 高频双 TD3；CALVIN SR5 81.7%，匿名页 404 且未开源）、[AutoIntervene](../wiki/entities/paper-autointervene.md)（chunk 策略视觉–动作支持校准接管，选择性 DAgger；算法未开源，同名仓为静态页镜像）、[Prism-GRPO](../wiki/entities/paper-prism-grpo.md)（success+quality 打破 Binary GRPO 同结果组退化，RoboTwin rollout 最多 −56%；独立补丁未开源）
 
 **方向 B：世界模型融合**
+- [Foresight Forcing](../wiki/entities/paper-foresight-forcing.md) — 通过未来空间表征监督辅助动作学习；对照训练中学习预测与部署时生成视频的接口差别。
 - [WEVO：视频世界模型驱动全身 VLA 后训练](../wiki/entities/paper-wevo-world-model-enabled-vla-loco-manipulation.md) — LEGS 合成演示初始化 + 每任务 20 条留存自主真机轨迹对齐 DreamDojo，SARM 密集奖励和 DICE-RL 在 WM 中迭代优化；G1 三任务平均真机成功率 23.3%→75.0%，与 VLAW 的成功想象轨迹 BC 对比。
 - [HyWorldVLA：自动驾驶 VLA 的像素–潜变量混合世界建模](../wiki/entities/paper-hyworldvla.md) — 预训练时联合未来像素 token 与 latent 监督，规划时仅预测未来 latent；NAVSIM v1 PDMS 90.59、v2 EPDMS 89.71。**驾驶域**案例，非桌面操作策略。
 - 把"预测未来"并入策略训练或推理时预演——完整 Stage 路径见 [WAM 纵深路线](depth-wam.md)

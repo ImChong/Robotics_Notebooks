@@ -2,7 +2,7 @@
 type: method
 tags: [world-models, generative-ai, simulation, video-generation, driving]
 status: complete
-updated: 2026-11-24
+updated: 2026-11-29
 related:
   - ../entities/paper-worldtrace-addressable-memory-video-world-models.md
   - ../entities/paper-lejepa.md
@@ -527,6 +527,8 @@ flowchart LR
 [World-T³](../entities/paper-world-t3.md) 以位姿索引的测试时训练记忆保存历史视觉特征，在有界上下文之外改善场景重访一致性；作者在 B200 上报告实时生成。
 
 ## 关联页面
+
+- [Foresight Forcing](../entities/paper-foresight-forcing.md)：训练中使用未来空间监督的操作策略；不是推理时先渲染视频。
 
 - [X-World 1.6](../entities/paper-xworld-1-6.md) — 动作条件七视角视频作为独立驾驶策略的闭环环境；区分时空一致性与失败行为复现。
 

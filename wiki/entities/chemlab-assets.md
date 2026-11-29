@@ -5,134 +5,125 @@ project: https://mbzuai-nlp.github.io/ChemLab-Assets/
 code: https://github.com/mbzuai-nlp/ChemLab-Assets
 tags: [repo, simulation, assets, manipulation, real2sim, mbzuai]
 status: complete
-updated: 2026-11-24
+updated: 2026-11-29
 related:
   - ./nvidia-simready-central.md
   - ./visloc-rs.md
   - ../../roadmap/depth-real2sim.md
   - ../tasks/manipulation.md
   - ../methods/crisp-real2sim.md
+  - ../methods/robot-model-description-workflow.md
 sources:
   - ../../sources/sites/chemlab-assets.md
   - ../../sources/repos/chemlab-assets.md
+  - ../../sources/datasets/chemlab-assets.md
 original:
   - ../../sources/repos/chemlab-assets.md
-summary: "将实验设备几何、可动关节、面板、行为模型与机器可读契约打包，支持机器人仿真及命令行智能体操作。"
+  - ../../sources/datasets/chemlab-assets.md
+summary: "为 203 台实验设备提供可动部件、机器可读行为契约和仿真运行时；可分别测试机器人面板操作、仪器行为与智能体的状态可见性。"
 ---
 
-# ChemLab-Assets：可仿真化学实验室设备资产（Simulation-Ready Chemistry Laboratory Instruments）
+# ChemLab-Assets：可仿真实验设备资产 / Simulation-Ready Lab Instrument Assets
 
 ## 一句话定义
 
-将实验设备几何、可动关节、面板、行为模型与机器可读契约打包，支持机器人仿真及命令行智能体操作。
+把有活动部件的三维设备模型、可执行行为和接口契约配成一套，让同一设备行为可用于三维机器人仿真和纯软件智能体评测。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
 |---|---|---|
-| URDF | Unified Robot Description Format | 关节、连杆和碰撞几何 |
-| GLB | Binary glTF | 三维可视化资产 |
-| CLI | Command-Line Interface | chemlab 命令入口 |
-| SI | International System of Units | 契约状态的度量单位 |
+| URDF | Unified Robot Description Format | 描述连杆、关节限位与碰撞几何 |
+| GLB | Binary glTF | 查看零件级可视几何，注意目录给出的上轴 |
+| CLI | Command-Line Interface | 面向智能体的 `chemlab` 命令接口 |
+| SI | International System of Units | 契约为状态和能力参数声明单位 |
 
 ## 为什么重要
 
-零件级关节、行为契约与可操作仿真资产。将其作为可比较的独立研究或工程入口，而不是仅记录热度。
+门的几何可以做得很像，但打开门后，仪器读数稳定性是否改变，是另一层验收。这个项目把动作几何、可观察反馈、内部评测真值分开，便于判断失败来自机器人接触、仪器行为模型还是策略误读。
 
 ## 核心信息
 
 | 字段 | 内容 |
 |---|---|
 | 机构 | 穆罕默德·本·扎耶德人工智能大学（MBZUAI） |
-| 开放状态 | 代码 MIT；三维资产与数据 CC BY-NC 4.0，商用须单独核对。1.5.0（2026-10）发布。 |
+| 版本 | GitHub v1.5.0 和相应 Hugging Face 数据发布，2026-10-25 |
+| 开放状态 | 代码 MIT；三维资产、契约和数据 CC BY-NC 4.0，第三方数据单独看 `NOTICE.md` |
 
 ## 核心原理与流程总览
 
-每台设备提供 GLB/URDF/OBJ/Blender 几何、asset.contract.json 和可执行行为模型。契约定义关节、单位、状态可见性、能力参数及错误；机器人可经仿真器操作，语言智能体可经 chemlab 调用相同设备能力。仿真时钟、可观察状态与评估器隐藏真值分离，任务检查器读取执行后的状态。
-
-### 行为契约与调用边界
-
-- 契约将部件绑定至网格和碰撞体，状态槽区分设定值、传感值、推导值及过程真值；每项能力记录 JSON Schema 参数、前置条件、状态变化、错误及 process/host/scene/robot/hardware 验证级别。通风柜示例通过 session.invoke、read、describe 演示角色隔离；gserve 为通用实验室 CLI 服务入口。
-- 资产的 GLB、URDF、Blender 与碰撞代理服务于不同环节；CLI 行为模型与仿真器接触执行并非同一验证层。
-
-以下为根据原文整理的概念流程。
+1. **几何和接口分开。** GLB 用于浏览，URDF 附连杆、关节及碰撞代理，OBJ/Blender 提供零件资产；`asset.contract.json` 将部件、状态与能力绑定，并标注单位、校验与错误。目录坐标和目标查看器坐标需要分别核对。
+2. **两条入口共享行为模型，不共享动作难度。** 三维场景中的机器人要实际做接触或触屏动作；CLI 惯用命令由适配器转换为模拟设备能力。CLI 的全局虚拟时钟由显式等待推进（包含带等待的复合命令），不是墙钟。文本命令成功不证明手爪、视角和接触处理成功。
+3. **观测和评分真值分开。** 面板动作返回是否接受，屏显图像仍要识别；结构化屏幕页面状态可限定为评估器可见。任务检查器能查内部状态、调用日志或指定文件，避免只靠智能体自报通过。
 
 ```mermaid
-flowchart TD
-    A["公开设备规格与手册"]
-    B["几何及关节资产"]
-    C["契约与行为模型"]
-    D["机器人仿真或 chemlab"]
-    E["状态与可观察结果"]
-    F["任务检查器"]
-    A --> B
-    B --> C
-    C --> D
-    D --> E
-    E --> F
+flowchart LR
+  A["厂商规格和公开资料"] --> B["GLB / URDF：零件与关节"]
+  A --> C["设备契约：单位、可见性、能力"]
+  B --> D["仿真器：接触和面板动作"]
+  C --> E["设备行为运行时"]
+  D --> E
+  F["CLI：适配后调用模拟能力"] --> E
+  E --> G["策略可观察：读数或屏显"]
+  E --> H["评估器真值与检查器"]
 ```
 
 ## 源码运行时序图
 
-`examples/quickstart_fume_hood.py` 读取 `asset_runtime.esco_efa5uduvw`，调用 session.invoke/read/describe；运行 `python examples/quickstart_fume_hood.py`。`chemlab/chemlab/gserve.py` 另提供 `GenericLab(...).start()` 入口。
+下图来自 [OHAUS 天平行为核心](https://github.com/mbzuai-nlp/ChemLab-Assets/blob/abee1cc5c38ed856979e13736417e3bfbd124d17/scripts/balance_runtime.py)与[官方测试](https://github.com/mbzuai-nlp/ChemLab-Assets/blob/abee1cc5c38ed856979e13736417e3bfbd124d17/tests/test_balance_runtime.py)，只展示 PX224E 的合成载荷测试。调用者直接给定力值，不模拟机器人接触。
 
 ```mermaid
 sequenceDiagram
-    autonumber
-    participant U as quickstart_fume_hood.py
-    participant R as EscoEfa5uduvwRuntime
-    participant S as lab / robot sessions
-    U->>R: 创建 hood_01 并注册 principal
-    U->>S: session.invoke 调用契约能力
-    S-->>U: status / result
-    U->>S: session.read 查询 agent 可见状态
-    S-->>U: observations
-    U->>S: session.describe
+  autonumber
+  participant H as 官方单元测试
+  participant B as Balance
+  participant O as 状态断言
+  H->>B: for_model 然后 press zero 上电
+  H->>B: update 输入合成载荷和模型时间
+  B->>B: 检查载荷变化和环境门控
+  B-->>H: read 返回净重及稳定状态
+  H->>B: update 保持载荷并模拟开门
+  B->>B: 重置稳定计时
+  B-->>H: 状态为 UNSTABLE，净重仍保留
+  H->>O: 分别断言读数与状态
 ```
 
 ## 工程实践
 
-代码 MIT；三维资产与数据 CC BY-NC 4.0，商用须单独核对。1.5.0（2026-10）发布。 复现入口与版本依赖见参考来源。本次未执行训练、推理或仿真复现。
+- 固定 GitHub v1.5.0 与 Hugging Face 同版目录；两端目录哈希一致。导入时先核对关节限位、碰撞代理和局部坐标，再验证行为契约及可观察权限；`glb_up` 逐项记录为 186 台 Z-up、17 台 Y-up。
+- 抽查 CHEM-001（METTLER TOLEDO XPR204E）URDF，找到 8 个移动、4 个转动和 20 个固定关节。目录的 12 个关节指活动关节，不能用 XML 元素总数代替。这个样例与上图的 OHAUS 行为单测是两台不同设备。
+- 在固定源码上实际运行 `python tests/test_balance_runtime.py`，9 项全过，包括门开启使读数不稳定但不会清零、关门后需重新稳定。该用例不测试渲染、碰撞、CLI 隔离或真机计量精度。
+- 对照 [NVIDIA SimReady Central](./nvidia-simready-central.md) 的多来源 OpenUSD 资产发现入口，ChemLab-Assets 的特色是专用设备的可执行接口与评分真值；对照 [CRISP Real2Sim](../methods/crisp-real2sim.md)，这里是预制的型号级资产，而不是从现场数据重建并校正接触一致性。
 
 ## 实验与评测
 
-官方 1.5.0 报告 203 套设备、119 家厂商、16 个领域，106 个设备带工作菜单；提供 276 个可自动检查任务。官方展示 Isaac Sim 机器人场景以及命令行交互；Matterix 仿真场景本身不在本次发布范围。
-
-### 验收与限制
-
-- 1.5.0 发布 203 台设备、119 家厂商、16 类领域、276 项可自动检查任务。README 明确 787 项能力声明但不支持，未声称任何能力通过真机或机器人接触验证。代码 MIT，资产、契约与数据 CC BY-NC 4.0，部分数据受原来源单独条款约束。验收须同时检查几何、行为、权限与实际应用许可。
-
-## 结论
-
-将实验设备几何、可动关节、面板、行为模型与机器可读契约打包，支持机器人仿真及命令行智能体操作。 工程选型时应同时验证指标口径及使用边界。
-
-- 资产验收同时检查关节、碰撞、行为和契约。
-- 区分仿真设备可见状态与评估器真值。
-- 需要商业应用或真机化学实验时重新核查许可与物理校准。
+公开目录含 **203 台设备、16 域**，作者汇总为 **119 家厂商**；目录原始 `maker` 文本有 121 种，不能直接等同于厂商实体。106 台有可交互面板（58 触屏、28 文本菜单、20 参数轮询式面板）。作者报告 203 台转为 USD 在 Matterix 中运行，106 个面板做过仿真检查，其中 97 个面板接受过仿真机械臂按键或触屏；另提供 276 个自动检查任务。目录和这些作者演示是不同层级的证据，不是机器人真机完成率。
 
 ## 局限与风险
 
-模型根据公开手册和文献构建，并非原厂 CAD，未用实体设备标定；行为模型不是任意化学过程的真实精度保证。资产非商业许可与代码 MIT 不可混淆。
+- 6,823 项声明能力中有 787 项标记不支持；区分能力未实现、调用被拒和评测失败。模型基于公开资料而非制造商 CAD，未用实体设备标定，也未发布配套 Matterix 机器人场景。此页仅归纳仿真资产及验证接口。
+- 开放软件许可不覆盖所有资产用法：模型、契约、目录、数据适用非商业许可，第三方材料另看原条款。
 
-**核对状态：** 已完成所列原文核对（官方 README、chemlab 使用文档与通风柜 quickstart、gserve 入口；未逐项测试全部仪器。）；未执行训练或实机复现。
+## 结论
+
+它提供可重复的软件行为模型和关节化设备，而不是经真机校准的数字孪生。
+
+- 导入资产先验单位、坐标和活动关节，再验状态反馈与前置条件。
+- 软件真值、仿真机器人接触和真实设备精度需分别验证。
+- 训练或部署前按用途审查数据许可，不用源码 MIT 代替资产许可。
 
 ## 关联页面
 
-- [nvidia-simready-central](./nvidia-simready-central.md)
-- [visloc-rs](./visloc-rs.md)
-- [相关纵深路线](../../roadmap/depth-real2sim.md)
-
-- [机器人操作任务](../tasks/manipulation.md) — 设备面板和可动部件提供操作对象。
-- [CRISP Real2Sim](../methods/crisp-real2sim.md) — 对照实景重建和已有可操作资产两条路线。
+- [机器人模型描述和资产接入](../methods/robot-model-description-workflow.md) · [机器人的操作任务](../tasks/manipulation.md)
+- [NVIDIA SimReady Central](./nvidia-simready-central.md) · [CRISP Real2Sim](../methods/crisp-real2sim.md)
+- [visloc-rs](./visloc-rs.md) · [Real2Sim 纵深路线](../../roadmap/depth-real2sim.md)
 
 ## 参考来源
 
-- [sites：chemlab-assets](../../sources/sites/chemlab-assets.md)
-- [repos：chemlab-assets](../../sources/repos/chemlab-assets.md)
+- [GitHub 源码与运行核对](../../sources/repos/chemlab-assets.md)
+- [项目官网归档](../../sources/sites/chemlab-assets.md)
+- [Hugging Face 资产固定版核对](../../sources/datasets/chemlab-assets.md)
 
 ## 推荐继续阅读
 
-- [官方项目页](https://mbzuai-nlp.github.io/ChemLab-Assets/)
-- [官方源码](https://github.com/mbzuai-nlp/ChemLab-Assets)
-- [资产数据集](https://huggingface.co/datasets/MBZUAI/ChemLab-Assets)
-- [3D 浏览器](https://huggingface.co/spaces/MBZUAI/ChemLab-Assets-Explorer)
+- [官方项目页](https://mbzuai-nlp.github.io/ChemLab-Assets/) · [3D 浏览器](https://huggingface.co/spaces/MBZUAI/ChemLab-Assets-Explorer)
