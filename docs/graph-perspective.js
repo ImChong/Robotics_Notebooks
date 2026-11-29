@@ -962,6 +962,35 @@
     return out;
   }
 
+  function buildCommunityHullRing(points, pad) {
+    if (points.length < 3) return [];
+    var cx = 0;
+    var cy = 0;
+    for (var i = 0; i < points.length; i++) {
+      cx += points[i][0];
+      cy += points[i][1];
+    }
+    cx /= points.length;
+    cy /= points.length;
+
+    // 裁掉最外 12% 的离群点，避免少数偏远节点把边界拉得过大。
+    var ranked = points.map(function (point) {
+      return { point: point, distance: Math.hypot(point[0] - cx, point[1] - cy) };
+    }).sort(function (a, b) { return a.distance - b.distance; });
+    var core = ranked.slice(0, Math.max(3, Math.floor(points.length * 0.88)))
+      .map(function (entry) { return entry.point; });
+    var hull = convexHull2D(core);
+    if (hull.length < 3) return [];
+
+    var padded = hull.map(function (point) {
+      var dx = point[0] - cx;
+      var dy = point[1] - cy;
+      var distance = Math.hypot(dx, dy) || 1;
+      return [point[0] + dx / distance * pad, point[1] + dy / distance * pad];
+    });
+    return chaikinSmoothLoop(chaikinSmoothLoop(padded));
+  }
+
   function buildCommunityHullSegments(nodes3d, communityMeta, field, heightAmp, activeCommunityId, hoveredCommunityId) {
     if (!field || !communityMeta || !communityMeta.length || !nodes3d || !nodes3d.length) {
       return { positions: [], colors: [], hullCount: 0 };
@@ -995,39 +1024,8 @@
     for (var cIdx = 0; cIdx < cap; cIdx++) {
       var id = cids[cIdx];
       var members = byComm[id];
-      var sx = 0;
-      var sz = 0;
-      for (i = 0; i < members.length; i++) {
-        sx += members[i].wx;
-        sz += members[i].wz;
-      }
-      var cx = sx / members.length;
-      var cz = sz / members.length;
-
-      // 裁掉最外 12% 极端引用离群点，避免单篇偏远节点把边界拉成覆盖半张图的三角形
-      var ptsWithR = [];
-      for (i = 0; i < members.length; i++) {
-        var m = members[i];
-        ptsWithR.push({ wx: m.wx, wz: m.wz, r: Math.hypot(m.wx - cx, m.wz - cz) });
-      }
-      ptsWithR.sort(function (a, b) { return a.r - b.r; });
-      var keepCount = Math.max(3, Math.floor(ptsWithR.length * 0.88));
-      var corePts = [];
-      for (i = 0; i < keepCount; i++) {
-        corePts.push([ptsWithR[i].wx, ptsWithR[i].wz]);
-      }
-      var hull = convexHull2D(corePts);
-      if (hull.length < 3) continue;
-
-      var pad = 0.042;
-      var padded = [];
-      for (i = 0; i < hull.length; i++) {
-        var dx = hull[i][0] - cx;
-        var dz = hull[i][1] - cz;
-        var d = Math.hypot(dx, dz) || 1;
-        padded.push([hull[i][0] + (dx / d) * pad, hull[i][1] + (dz / d) * pad]);
-      }
-      var ring = chaikinSmoothLoop(chaikinSmoothLoop(padded));
+      var ring = buildCommunityHullRing(members.map(function (m) { return [m.wx, m.wz]; }), 0.042);
+      if (!ring.length) continue;
       var samples = [];
       for (i = 0; i < ring.length; i++) {
         var p0 = ring[i];
@@ -5028,6 +5026,7 @@
     resolveSphereOverlaps3D: resolveSphereOverlaps3D,
     evalForceMotionXZ: evalForceMotionXZ,
     computeReboundPullBack: computeReboundPullBack,
+    buildCommunityHullRing: buildCommunityHullRing,
     buildCommunityHullSegments: buildCommunityHullSegments,
     createController: createController,
   };
