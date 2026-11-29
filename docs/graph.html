@@ -3006,7 +3006,7 @@
 
         <div class="slider-row">
           <label class="physics-toggle" for="check-community-labels" id="community-labels-toggle"
-                 title="在各社区聚类的中心点漂浮显示社区名称（仅「按社区」筛选/着色时可用；默认开启，可在此关闭）">
+                 title="显示各社区名称，并在 2D 图中显示社区虚线边界（仅「按社区」筛选/着色时可用）">
             <input type="checkbox" id="check-community-labels" checked />
             <span><svg class="ui-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2.5 13.5 5.6 8 8.7 2.5 5.6 8 2.5ZM2.5 8.6 8 11.7l5.5-3.1M2.5 11.4 8 14.3l5.5-2.9"/></svg>显示社区标签</span>
           </label>
@@ -3187,8 +3187,8 @@
     </div>
 
     <div id="graph-hint-2d" class="graph-hint">
-      <span class="hint-desktop">滚轮缩放<span class="hint-sep" aria-hidden="true">·</span>拖拽平移<span class="hint-sep" aria-hidden="true">·</span>点击节点查看详情<span class="hint-sep" aria-hidden="true">·</span>点击社区标签筛选</span>
-      <span class="hint-touch">双指缩放<span class="hint-sep" aria-hidden="true">·</span>单指拖拽<br>轻触节点查看详情<span class="hint-sep" aria-hidden="true">·</span>轻触社区标签筛选</span>
+      <span class="hint-desktop">滚轮缩放<span class="hint-sep" aria-hidden="true">·</span>拖拽平移<span class="hint-sep" aria-hidden="true">·</span>点击节点查看详情<span class="community-filter-hint"><span class="hint-sep" aria-hidden="true">·</span>点击社区标签筛选</span></span>
+      <span class="hint-touch">双指缩放<span class="hint-sep" aria-hidden="true">·</span>单指拖拽<br>轻触节点查看详情<span class="community-filter-hint"><span class="hint-sep" aria-hidden="true">·</span>轻触社区标签筛选</span></span>
     </div>
     <div id="graph-hint-perspective" class="graph-hint" hidden>
       <span class="hint-desktop">点击节点/社区聚焦<span class="hint-sep" aria-hidden="true">·</span>拖节点移山<span class="hint-sep" aria-hidden="true">·</span>拖空白旋转<span class="hint-sep" aria-hidden="true">·</span>滚轮指向缩放<span class="hint-sep" aria-hidden="true">·</span>右键平移</span>
@@ -6120,6 +6120,7 @@
     /* ── 社区聚类中心漂浮标签层（2D，置于节点层之上）── */
     const gCommunityLabels = gRoot.append('g').attr('class', 'community-labels');
     let communityLabelZoom = edgeTransform.k;
+    const communityFilterHints = graphHint2dEl.querySelectorAll('.community-filter-hint');
 
     function positionCommunityLabels(k) {
       communityLabelZoom = k;
@@ -6234,6 +6235,10 @@
     function updateCommunityLabels() {
       if (spatialViewMode !== '2d') return;
       const data = communityLabelsVisible() ? computeCommunityCentroids() : [];
+      const hideFilterHint = data.length === 0;
+      for (const hint of communityFilterHints) {
+        if (hint.hidden !== hideFilterHint) hint.hidden = hideFilterHint;
+      }
       const sizeRange = communityLabelSizeRange();
       const sel = gCommunityLabels.selectAll('g.community-label')
         .data(data, d => d.id)
