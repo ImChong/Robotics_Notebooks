@@ -354,6 +354,8 @@
 
     var svg = d3.select(miniSvg);
     var g = svg.append('g');
+    var contourLayer = g.append('g').attr('class', 'graph-2d-contours').attr('aria-hidden', 'true');
+    var renderContours = window.RNGraphPerspective?.createPreviewContours?.(contourLayer, d3, nodes, edges);
     var lineLayer = g.append('g');
     var nodeLayer = g.append('g');
 
@@ -478,7 +480,7 @@
       if (nodeG) nodeG.select('circle').attr('r', nodeRadius);
       if (label) label.attr('opacity', null);
       if (line) line.attr('stroke-opacity', null);
-      renderPositions();
+      renderPositions(true);
     }
 
     line = lineLayer.selectAll('line').data(edges).join('line')
@@ -657,17 +659,18 @@
       attributeFilter: ['data-theme', 'data-ui']
     });
 
-    function renderPositions() {
+    function renderPositions(forceContours) {
       line
         .attr('x1',function(d){ return d.source.x; }).attr('y1',function(d){ return d.source.y; })
         .attr('x2',function(d){ return d.target.x; }).attr('y2',function(d){ return d.target.y; });
       nodeG.attr('transform', function(d){ return 'translate('+d.x+','+d.y+')'; });
+      if (renderContours && !entranceActive && previewMode === '2d') renderContours(forceContours);
     }
 
     sim.on('tick', renderPositions);
     sim.on('end', function() {
       window.RNGraphNodeSize.resolveOverlaps2D(nodes, nodeRadius, { padding: 5, maxPasses: 24 });
-      renderPositions();
+      renderPositions(true);
     });
 
     // 布局离屏算到收敛（预热 + 0.7 开场，tick 数与原先实时模拟一致，终态相同）：
@@ -751,7 +754,7 @@
       var reduceMotion = false;
       try { reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (_e) { /* ignore */ }
       if (reduceMotion || typeof IntersectionObserver === 'undefined') {
-        renderPositions();
+        renderPositions(true);
         return;
       }
       var maxDist = 1;
@@ -801,7 +804,7 @@
             n._fx = null;
             n._fy = null;
           });
-          renderPositions();
+          renderPositions(true);
           label.attr('opacity', null);
           line.attr('stroke-opacity', null);
           if (hoveredNode2d || pinnedNode) apply2dHoverState(hoveredNode2d || pinnedNode);
@@ -999,7 +1002,7 @@
       });
       window.RNGraphNodeSize.resolveOverlaps2D(nodes, nodeRadius, { padding: 5, maxPasses: dirtyFrom3dDrag ? 60 : 24 });
       dirtyFrom3dDrag = false;
-      renderPositions();
+      renderPositions(true);
     }
 
     if (btn2d && btn3d) {

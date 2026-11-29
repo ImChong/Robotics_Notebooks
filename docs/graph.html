@@ -1138,26 +1138,12 @@
        fill-opacity / r / opacity 都会同时启动上万个动画并整树重算样式；被交互的单个节点的动效
        由 d3 transition 按需做（时序显现等已如此） */
 
-    /* 2D 连接度地形与社区虚线边界 */
-    .graph-2d-terrain {
-      --contour-minor: rgba(126, 174, 225, .28);
-      --contour-major: rgba(126, 174, 225, .52);
-      --contour-summit: rgba(237, 190, 127, .58);
-      pointer-events: none;
-    }
-    [data-theme="light"] .graph-2d-terrain {
-      --contour-minor: rgba(54, 91, 146, .24);
-      --contour-major: rgba(54, 91, 146, .44);
-      --contour-summit: rgba(153, 84, 39, .52);
-    }
-    .graph-2d-contour, .graph-2d-community-boundary {
+    .graph-2d-terrain { pointer-events: none; }
+    .graph-2d-community-boundary {
       fill: none;
       vector-effect: non-scaling-stroke;
       stroke-linejoin: round;
     }
-    .graph-2d-contour { stroke: var(--contour-minor); stroke-width: .8px; }
-    .graph-2d-contour.is-major { stroke: var(--contour-major); stroke-width: 1.15px; }
-    .graph-2d-contour.is-summit { stroke: var(--contour-summit); }
     .graph-2d-community-boundary {
       stroke-dasharray: 5 4;
       stroke-opacity: .72;
@@ -5918,19 +5904,18 @@
 
     /* ── 2D 俯视地形：复用 3D 高度场与社区凸包，随节点共享 SVG 缩放变换 ── */
     const terrain2D = gRoot.append('g').attr('class', 'graph-2d-terrain').attr('aria-hidden', 'true');
-    const contours2D = terrain2D.append('g');
+    const contours2D = terrain2D.append('g').attr('class', 'graph-2d-contours');
     const boundaries2D = terrain2D.append('g');
     const terrainApi = window.RNGraphPerspective;
     const terrainDegreeInfo = { counts: degreeMap, maxDegree: graphMaxDegree };
     const contourLevels2D = terrainApi?.DEFAULTS_BY_TIER.full.contours ?? 16;
-    const contourPath2D = d3.geoPath();
     const boundaryPath2D = d3.line().curve(d3.curveLinearClosed);
     let showTerrainContours2D = true;
     let terrainFrame2D = 0;
     let lastTerrainBuild2D = -Infinity;
 
     function scheduleTerrain2D(force = false) {
-      if (spatialViewMode !== '2d' || !terrainApi?.buildCommunityHullRing) return;
+      if (spatialViewMode !== '2d' || !terrainApi?.renderPlanarContours) return;
       terrain2D.style('display', timelineAnimating ? 'none' : null);
       if (timelineAnimating || terrainFrame2D
         || (!force && performance.now() - lastTerrainBuild2D < 240)) return;
@@ -5950,19 +5935,8 @@
       const field = terrainApi.computeTerrainField(nodes, terrainDegreeInfo, {
         activeIds, gridSize, skipOverlapResolve: true,
       });
-      const { x, y, halfSpan, coreSpan } = field.center;
-      const worldScale = halfSpan / coreSpan;
-      const cell = worldScale * 2 * field.extent / (gridSize - 1);
-      // d3.contours 的第一个采样点位于 (0.5, 0.5)。
-      const offset = field.extent * worldScale + cell * 0.5;
-      contours2D.attr('transform', `translate(${x - offset},${y - offset}) scale(${cell})`);
-      const contours = drawContours ? d3.contours().size([gridSize, gridSize])
-        .thresholds(d3.range(1, contourLevels2D).map(level => level / contourLevels2D))(field.heights) : [];
-      contours2D.selectAll('path').data(contours, d => d.value).join('path')
-        .attr('class', 'graph-2d-contour')
-        .classed('is-major', d => Math.round(d.value * contourLevels2D) % 4 === 0)
-        .classed('is-summit', d => d.value >= 0.75)
-        .attr('d', contourPath2D);
+      const worldScale = field.center.halfSpan / field.center.coreSpan;
+      terrainApi.renderPlanarContours(contours2D, d3, drawContours ? field : null, contourLevels2D);
 
       const communities = new Map();
       if (communityLabelsVisible()) {

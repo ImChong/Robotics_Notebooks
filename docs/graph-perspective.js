@@ -657,6 +657,38 @@
     return fieldObj;
   }
 
+  function renderPlanarContours(layer, d3, field, levels) {
+    var contours = [];
+    if (field) {
+      var center = field.center;
+      var worldScale = center.halfSpan / center.coreSpan;
+      var cell = worldScale * 2 * field.extent / (field.gridSize - 1);
+      // d3.contours 的第一个采样点位于 (0.5, 0.5)。
+      var offset = field.extent * worldScale + cell * 0.5;
+      layer.attr('transform', 'translate(' + (center.x - offset) + ',' + (center.y - offset) + ') scale(' + cell + ')');
+      contours = d3.contours().size([field.gridSize, field.gridSize])
+        .thresholds(d3.range(1, levels).map(function (level) { return level / levels; }))(field.heights);
+    }
+    layer.selectAll('path').data(contours, function (d) { return d.value; }).join('path')
+      .attr('class', 'graph-2d-contour')
+      .classed('is-major', function (d) { return Math.round(d.value * levels) % 4 === 0; })
+      .classed('is-summit', function (d) { return d.value >= 0.75; })
+      .attr('d', d3.geoPath());
+  }
+
+  function createPreviewContours(layer, d3, nodes, edges) {
+    var degreeInfo = computeNodeDegrees(nodes, edges);
+    if (!nodes.some(function (node) { return degreeInfo.counts[node.id] > 0; })) return null;
+    var lastRender = -Infinity;
+    return function (force) {
+      var now = performance.now();
+      if (!force && now - lastRender < 180) return;
+      lastRender = now;
+      var field = computeTerrainField(nodes, degreeInfo, { gridSize: 72, skipOverlapResolve: true });
+      renderPlanarContours(layer, d3, field, 12);
+    };
+  }
+
   function sampleTerrainHeight(field, wx, wz) {
     if (!field || !field.heights) return 0;
     var G = field.gridSize;
@@ -5017,6 +5049,8 @@
     computeSphereRadius3D: computeSphereRadius3D,
     computeNodeElevationY: computeNodeElevationY,
     computeTerrainField: computeTerrainField,
+    renderPlanarContours: renderPlanarContours,
+    createPreviewContours: createPreviewContours,
     sampleTerrainHeight: sampleTerrainHeight,
     sampleFootprintMaxHeight: sampleFootprintMaxHeight,
     buildCameraMatrices: buildCameraMatrices,
