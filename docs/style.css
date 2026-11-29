@@ -2627,6 +2627,16 @@ button.home-wiki-heatmap-cell.is-active {
   display: inline-block;
   line-height: 1.35;
 }
+/* Mermaid emits label breaks as newlines in a flex row when the label contains math. */
+:is(.mermaid, .mermaid-lightbox-body) :is(.nodeLabel, .edgeLabel) > div:has(> .katex > math) {
+  display: block !important;
+  white-space: pre-line !important;
+}
+:is(.mermaid, .mermaid-lightbox-body) :is(.nodeLabel, .edgeLabel) .katex:has(> math) {
+  display: inline-block;
+  font: inherit;
+  vertical-align: middle;
+}
 .detail-markdown-body .mermaid.mermaid-zoomable {
   cursor: zoom-in;
   position: relative;
@@ -2659,6 +2669,15 @@ button.home-wiki-heatmap-cell.is-active {
 .detail-markdown-body .mermaid.mermaid-zoomable:hover::after,
 .detail-markdown-body .mermaid.mermaid-zoomable:focus-visible::after {
   opacity: 1;
+}
+@media (hover: none) {
+  .detail-markdown-body .mermaid.mermaid-zoomable::after {
+    content: '轻触放大流程图';
+    position: static;
+    display: table;
+    margin: .25rem auto 0;
+    opacity: 1;
+  }
 }
 .mermaid-lightbox[hidden] {
   display: none !important;

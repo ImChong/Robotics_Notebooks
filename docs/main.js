@@ -2805,49 +2805,6 @@
     return isDark ? darkThemeVars : lightThemeVars;
   }
 
-  function isSafariBrowser() {
-    var ua = navigator.userAgent;
-    var isWebKit = /AppleWebKit/i.test(ua);
-    var isChrome = /Chrome|CriOS|Chromium/i.test(ua);
-    var isAndroid = /Android/i.test(ua);
-    return isWebKit && !isChrome && !isAndroid;
-  }
-
-  function degradeLatexToPlainText(latex) {
-    var s = String(latex || '').trim();
-    s = s.replace(/\\(text|mathrm|mathsf|mathbf|boldsymbol)\{([^}]*)\}/g, '$2');
-    s = s.replace(/\\t?frac\{([^}]*)\}\{([^}]*)\}/g, '$1/$2');
-    s = s.replace(/\\ddot\{([^}]*)\}/g, '$1̈');
-    s = s.replace(/\\dot\{([^}]*)\}/g, '$1̇');
-    s = s.replace(/\^\{([^}]*)\}/g, '^$1');
-    s = s.replace(/_\{([^}]*)\}/g, '_$1');
-    var latexSymbols = [
-      ['\\epsilon', 'ε'],
-      ['\\Delta', 'Δ'],
-      ['\\tau', 'τ'],
-      ['\\omega', 'ω'],
-      ['\\xi', 'ξ'],
-      ['\\exp', 'exp'],
-      ['\\log', 'log'],
-      ['\\big', ''],
-      ['\\!', ''],
-      ['\\,', ' '],
-      ['\\;', ' ']
-    ];
-    latexSymbols.forEach(function (pair) {
-      s = s.split(pair[0]).join(pair[1]);
-    });
-    s = s.replace(/\\([a-zA-Z]+)/g, '$1');
-    return s.replace(/\s+/g, ' ').trim();
-  }
-
-  function degradeMermaidMathToPlainText(source) {
-    if (!source) return source;
-    return String(source).replace(/\$\$([\s\S]*?)\$\$/g, function (_, latex) {
-      return degradeLatexToPlainText(latex);
-    });
-  }
-
   /**
    * Mermaid flowchart htmlLabels 认 HTML（b/em/br），不认 Markdown **bold**。
    * 纵深「路线一览」等曾混用 **Stage N** 与 <br/>，会把 ** 原样画进节点；渲染前统一换成 <b>。
@@ -2857,9 +2814,21 @@
     return String(source).replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>');
   }
 
-  function mermaidSourceForCurrentBrowser(source) {
-    var normalized = normalizeMermaidMarkdownEmphasis(source);
-    return isSafariBrowser() ? degradeMermaidMathToPlainText(normalized) : normalized;
+  /** Match within one label line; Mermaid's KaTeX parser uses paired double dollars. */
+  function normalizeMermaidSource(source) {
+    var delimiters = /^[ \t]*%%.*$|\$\$([^\r\n]*?)\$\$|\\\(([^"\r\n]+?)\\\)|\\\[([^"\r\n]+?)\\\]|\\[\\$]|\$((?:\\.|[^\\$"\r\n])+?)\$(?![$\w{])/gm;
+    return normalizeMermaidMarkdownEmphasis(source).replace(delimiters, function (match, native, inline, display, dollars) {
+      if (dollars && isCurrencyDollarPair(dollars)) return match;
+      var latex = (native || inline || display || dollars || '').trim();
+      // Mermaid sanitizes labels as HTML before parsing TeX.
+      latex = latex.replace(/\\[\\>]|[<>]|&(?:lt|gt);/g, function (symbol) {
+        if (symbol === '\\>') return '\\:';
+        if (symbol === '<' || symbol === '&lt;') return '\\lt ';
+        if (symbol === '>' || symbol === '&gt;') return '\\gt ';
+        return symbol;
+      });
+      return latex ? '$$' + latex + '$$' : match;
+    });
   }
 
   function initializeMermaidRenderer(fontSizePx) {
@@ -2873,7 +2842,8 @@
         activationBorderColor: colors.lineColor
       }),
       securityLevel: 'strict',
-      forceLegacyMathML: !isSafariBrowser(),
+      // Native MathML avoids positioning KaTeX HTML inside WebKit's SVG foreignObject.
+      legacyMathML: true,
       flowchart: {
         useMaxWidth: false,
         htmlLabels: true,
@@ -2886,8 +2856,15 @@
   }
 
   /** htmlLabels 下 foreignObject 常比 nodeLabel 略窄且 overflow:hidden，补扩节点框避免裁切。 */
-  function fixMermaidForeignObjectOverflow(svg) {
+  function fixMermaidSvgLabels(svg) {
     if (!svg) return;
+    // Some WebKit math fonts give KaTeX's overbar glyphs zero width. Use a
+    // macron where the formula fits but the original accent is missing.
+    Array.from(svg.querySelectorAll('.katex > math mover[accent="true"] > mo:last-child')).forEach(function (accent) {
+      if (accent.textContent !== '\u02c9' && accent.textContent !== '\u203e') return;
+      if (accent.getBoundingClientRect().width || !accent.parentElement.getBoundingClientRect().width) return;
+      accent.textContent = '\u00af';
+    });
     Array.from(svg.querySelectorAll('.node')).forEach(function (node) {
       var fo = node.querySelector('foreignObject');
       if (!fo) return;
@@ -2917,9 +2894,9 @@
     });
   }
 
-  function patchMermaidSvgLabelOverflow(container) {
+  function patchMermaidSvgLabels(container) {
     if (!container) return;
-    Array.from(container.querySelectorAll('.mermaid svg')).forEach(fixMermaidForeignObjectOverflow);
+    Array.from(container.querySelectorAll('.mermaid svg')).forEach(fixMermaidSvgLabels);
   }
 
   // 图谱节点浮窗（graph-tooltip.js / mini-graph.js / graph.html）复用正文同一套公式渲染：
@@ -2980,14 +2957,18 @@
     return promise;
   }
 
+  function ensureKatexStylesLoaded() {
+    return loadExternalAsset({
+      url: KATEX_CDN_BASE + 'katex.min.css',
+      style: true,
+      integrity: 'sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+'
+    });
+  }
+
   function ensureKatexLoaded() {
     if (typeof window.renderMathInElement === 'function') return Promise.resolve();
     return Promise.all([
-      loadExternalAsset({
-        url: KATEX_CDN_BASE + 'katex.min.css',
-        style: true,
-        integrity: 'sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+'
-      }),
+      ensureKatexStylesLoaded(),
       // auto-render 依赖 katex 全局，必须排在 katex.min.js 之后
       loadExternalAsset({
         url: KATEX_CDN_BASE + 'katex.min.js',
@@ -3016,7 +2997,7 @@
         source = node.textContent || '';
         node.setAttribute('data-mermaid-source', source);
       }
-      return mermaidSourceForCurrentBrowser(source);
+      return normalizeMermaidSource(source);
     });
     function run() {
       var root = document.documentElement;
@@ -3031,7 +3012,11 @@
         if (theme !== root.getAttribute('data-theme') || ui !== root.getAttribute('data-ui')) return run();
       });
     }
-    var render = mermaidRenderQueue.then(run);
+    var needsKatexStyles = typeof window.MathMLElement === 'undefined' && sources.some(function (source) {
+      return /\$\$.+?\$\$/.test(source);
+    });
+    var stylesReady = needsKatexStyles ? ensureKatexStylesLoaded().catch(function () {}) : Promise.resolve();
+    var render = mermaidRenderQueue.then(function () { return stylesReady; }).then(run);
     mermaidRenderQueue = render.catch(function () {});
     return render;
   }
@@ -3151,7 +3136,7 @@
       if (typeof window.mermaid === 'undefined') { markDone(); return; }
       return runThemedMermaid(nodes, getMermaidFontSizePx()).then(function () {
         markDone();
-        patchMermaidSvgLabelOverflow(container);
+        patchMermaidSvgLabels(container);
         enhanceMermaidZoomTargets(container);
         bindMermaidZoom(container);
       });
@@ -3455,7 +3440,7 @@
     var hiFontPx = Math.round(getMermaidFontSizePx() * MERMAID_LIGHTBOX_FONT_SCALE);
     return runThemedMermaid([node], hiFontPx).catch(function () {}).then(function () {
       var hiSvg = node.querySelector('svg');
-      if (hiSvg) fixMermaidForeignObjectOverflow(hiSvg);
+      if (hiSvg) fixMermaidSvgLabels(hiSvg);
       if (sandbox.parentNode) document.body.removeChild(sandbox);
       if (hiSvg) return cloneMermaidSvgForLightbox(hiSvg);
       return inlineSvg ? cloneMermaidSvgForLightbox(inlineSvg) : null;

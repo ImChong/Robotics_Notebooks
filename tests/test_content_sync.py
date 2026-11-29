@@ -94,15 +94,16 @@ console.log('ok');
         """Depth roadmap overview used **Stage N**; htmlLabels need <b>, not literal asterisks."""
         content = MAIN_JS.read_text(encoding="utf-8")
         self.assertIn("function normalizeMermaidMarkdownEmphasis(source)", content)
-        self.assertIn("normalizeMermaidMarkdownEmphasis(source)", content)
+        self.assertIn("return normalizeMermaidSource(source);", content)
         node = r"""
 const fs = require('fs');
 const content = fs.readFileSync(process.argv[2], 'utf8');
 const start = content.indexOf('function normalizeMermaidMarkdownEmphasis(source)');
-const end = content.indexOf('function mermaidSourceForCurrentBrowser', start);
+const end = content.indexOf('function initializeMermaidRenderer(fontSizePx)', start);
+if (start < 0 || end <= start) throw new Error('Could not locate Mermaid source normalization');
 eval(content.slice(start, end));
 const sample = 'S0["**Stage 0**<br/>全景与前置<br/><em>BFM</em>"]';
-const out = normalizeMermaidMarkdownEmphasis(sample);
+const out = normalizeMermaidSource(sample);
 if (out.includes('**')) throw new Error('markdown ** must be removed: ' + out);
 if (!out.includes('<b>Stage 0</b>')) throw new Error('expected <b>Stage 0</b>: ' + out);
 if (!out.includes('<br/>') || !out.includes('<em>BFM</em>')) {
@@ -140,8 +141,8 @@ console.log('ok');
             "function cloneMermaidSvgForLightbox(svg)",
             "function openMermaidLightbox(host)",
             "function bindMermaidZoom(container)",
-            "function fixMermaidForeignObjectOverflow(svg)",
-            "function patchMermaidSvgLabelOverflow(container)",
+            "function fixMermaidSvgLabels(svg)",
+            "function patchMermaidSvgLabels(container)",
             "MERMAID_LABEL_OVERFLOW_PAD",
             "function bindMermaidLightboxWheel(body)",
             "function bindMermaidLightboxGestures(body)",
