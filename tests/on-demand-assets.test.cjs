@@ -7,6 +7,10 @@ const vm = require('node:vm');
 const { JSDOM } = require('jsdom');
 
 const source = readFileSync(resolve(__dirname, '../docs/main.js'), 'utf8');
+const themeStart = source.indexOf('  var MERMAID_FONT_SIZE_PX =');
+const themeEnd = source.indexOf('  /** htmlLabels 下 foreignObject');
+const currencyStart = source.indexOf('  function isCurrencyDollarPair(');
+const currencyEnd = source.indexOf('  function renderInlineMarkdown(');
 const loaderStart = source.indexOf('  // ── 公式与图表组件按内容加载（编号 9）──');
 const loaderEnd = source.indexOf('  var mermaidLightboxEl = null;');
 const mathStart = source.indexOf('  function renderDetailMath(container) {');
@@ -24,6 +28,7 @@ const flush = () => new Promise(setImmediate);
 function harness(options = {}) {
   const failing = new Set(options.failing || []);
   const appended = [];
+  const configs = [];
   const runs = [];
   const head = {
     appendChild(el) {
@@ -31,7 +36,10 @@ function harness(options = {}) {
       appended.push(url);
       setImmediate(() => {
         if (failing.has(url)) { el.onerror(); return; }
-        if (url === MERMAID_JS) context.window.mermaid = { run: (arg) => { runs.push(arg); return Promise.resolve(); } };
+        if (url === MERMAID_JS) context.window.mermaid = {
+          initialize: (config) => configs.push(config),
+          run: (arg) => { runs.push(arg); return Promise.resolve(); },
+        };
         if (url === KATEX_AUTO) context.window.renderMathInElement = (el2, opts) => runs.push({ math: el2, opts });
         el.onload();
       });
@@ -41,30 +49,35 @@ function harness(options = {}) {
   };
   const context = vm.createContext({
     Promise, Array, console: { warn() {} },
-    window: {},
+    window: options.legacyMath ? {} : { MathMLElement: function MathMLElement() {} },
     document: {
       documentElement: { getAttribute: () => 'dark' },
       createElement: () => ({ onload: null, onerror: null, parentNode: null }),
       head,
       body: { appendChild() {}, removeChild() {} },
     },
-    mermaidSourceForCurrentBrowser: (s) => s,
-    initializeMermaidRenderer() {},
-    getMermaidFontSizePx: () => 14,
-    patchMermaidSvgLabelOverflow() {},
+    patchMermaidSvgLabels() {},
     enhanceMermaidZoomTargets() {},
     bindMermaidZoom() {},
   });
+  vm.runInContext(source.slice(currencyStart, currencyEnd), context);
+  vm.runInContext(source.slice(themeStart, themeEnd), context);
   vm.runInContext(source.slice(loaderStart, loaderEnd), context);
   vm.runInContext(source.slice(mathStart, mathEnd), context);
-  return { context, appended, runs };
+  return { context, appended, configs, runs };
 }
 
 const plain = () => ({ textContent: '纯文字页面，没有公式', querySelectorAll: () => [] });
 const withMath = () => ({ textContent: '推导：$$a^2 + b^2 = c^2$$', querySelectorAll: () => [] });
-const mermaidNode = () => ({
-  getAttribute: () => null, setAttribute() {}, removeAttribute() {}, textContent: 'graph TD; A-->B',
-});
+function mermaidNode(textContent = 'graph TD; A-->B') {
+  const attributes = new Map();
+  return {
+    getAttribute: (name) => attributes.get(name) ?? null,
+    setAttribute: (name, value) => attributes.set(name, value),
+    removeAttribute: (name) => attributes.delete(name),
+    textContent,
+  };
+}
 const withDiagram = (node) => ({
   textContent: '流程图',
   querySelectorAll: (selector) => (selector === '.mermaid' ? [node] : []),
@@ -97,6 +110,47 @@ test('diagram content loads mermaid once and then renders the nodes', async () =
   await h.context.renderDetailMermaid(withDiagram(node));
   assert.equal(h.appended.length, 1);
   assert.equal(h.runs.length, 2, 'rendering continues with the loaded component');
+});
+
+test('Mermaid normalizes formula labels before layout and preserves the source for previews', async () => {
+  const h = harness();
+  const diagram = [
+    'flowchart LR',
+    '  A["**输入** $\\bar{q}_{1:T}$ + $p_t$"] -->|"$$r^{lm}$$"| B["\\(x\\) + \\[\\frac{a}{b}\\]"]',
+    '  D["$t_{\\text{left}}>0$ 和 $$x<y$$"]',
+    '  C["预算 $20–$50，路径 $HOME 与 $PATH，转义 \\$5"]',
+    '  %% 注释中的 $z$',
+  ];
+  const original = diagram.join('\n');
+  const expected = [
+    diagram[0],
+    '  A["<b>输入</b> $$\\bar{q}_{1:T}$$ + $$p_t$$"] -->|"$$r^{lm}$$"| B["$$x$$ + $$\\frac{a}{b}$$"]',
+    '  D["$$t_{\\text{left}}\\gt 0$$ 和 $$x\\lt y$$"]',
+    ...diagram.slice(3),
+  ].join('\n');
+  const inline = mermaidNode(original);
+  await h.context.renderDetailMermaid(withDiagram(inline));
+  assert.equal(inline.textContent, expected);
+  assert.equal(inline.getAttribute('data-mermaid-source'), original);
+  assert.deepEqual(h.appended, [MERMAID_JS], 'native MathML needs no separate KaTeX assets');
+  assert.equal(h.configs[0].securityLevel, 'strict');
+  assert.ok(!h.configs[0].forceLegacyMathML, 'prefer native MathML when the browser supports it');
+
+  const preview = mermaidNode();
+  preview.setAttribute('data-mermaid-source', inline.getAttribute('data-mermaid-source'));
+  await h.context.runThemedMermaid([preview], 25);
+  assert.equal(preview.textContent, expected);
+  assert.equal(h.configs[1].themeVariables.fontSize, '25px');
+});
+
+test('Mermaid only loads the KaTeX stylesheet for formula diagrams without native MathML', async () => {
+  const h = harness({ legacyMath: true });
+  await h.context.renderDetailMermaid(withDiagram(mermaidNode()));
+  assert.deepEqual(h.appended, [MERMAID_JS]);
+
+  await h.context.renderDetailMermaid(withDiagram(mermaidNode('flowchart LR\n  A["$x_t$"]')));
+  assert.deepEqual(h.appended, [MERMAID_JS, KATEX_CSS]);
+  assert.equal(h.configs.at(-1).legacyMathML, true);
 });
 
 test('in-flight diagrams retry with the current theme before the next render starts', async () => {
