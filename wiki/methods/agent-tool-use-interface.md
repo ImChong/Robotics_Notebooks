@@ -2,7 +2,7 @@
 type: method
 tags: [agent, tools, interfaces]
 status: complete
-updated: 2026-11-26
+updated: 2026-11-29
 summary: "为智能体访问外部程序、数据或服务定义可调用接口和结果反馈。"
 sources:
   - ../../sources/sites/method-agent-tool-use-interface-primary-20261126.md
@@ -60,6 +60,7 @@ flowchart LR
 
 ## 关联页面
 
+- [PraisonAI](../entities/praisonai.md)：本地推理不自动约束工具出站，仍需逐个验证工具端点和权限。
 - [智能体技能封装](agent-skill-packaging.md)
 - [Agent Skill 封装 vs MCP 工具契约 vs CLI/SDK 调用接口](../comparisons/agent-skill-packaging-vs-mcp-cli-tool-interfaces.md)
 - [验证闭环](coding-agent-verification-loops.md)
