@@ -2,7 +2,7 @@
 type: concept
 tags: [mechanistic-interpretability, neural-networks, ai-safety, robotics]
 status: complete
-updated: 2026-11-23
+updated: 2026-11-29
 summary: "机制可解释性通过分析神经元、电路和因果干预理解模型计算；Goodfire 的原生神经元证据值得跟进，但不能推出所有网络已安全或完全可解释。"
 related:
   - ./research-distillation-public-explanations.md
@@ -72,6 +72,11 @@ flowchart LR
 - **与随机方向比较**：作者实验中，原生神经元的下游读取更具特异性，且少量神经元能恢复比同数随机方向更多的计算功能。
 
 具体方法、限制及开放状态见[配套研究实体页](../entities/paper-neurons-as-interpretable-basis.md)。随笔提出的“神经网络已经干净”仍是研究者的概括判断，不能当作“AI 黑箱问题已经解决”的定论。
+
+### Anthropic：从方向读出到防御审计
+
+- [理论篇：重验三项质疑](../entities/paper-anthropic-neuron-basis-theory.md)用 J-lens、消融和跨层注入区分输入多义、输出符号及事实的多条路径；它与 Goodfire 的 MoE 子电路方法互补，而非同一实验的复现。
+- [应用篇：用神经元做安全研究](../entities/paper-anthropic-neuron-basis-applications.md)检验无需目标标签的探针、引导和权重辅助审计；结果应按留出集、基线与失败场景解读，不能用来替代机器人闭环验证。
 
 ## 工程实践：与机器人策略的联系
 
