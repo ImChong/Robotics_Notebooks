@@ -3,7 +3,7 @@ type: overview
 title: "CyberBeast 关节电机软件栈 / Joint Motor Software Stack"
 summary: "将 N32H473 40 kHz FOC 固件、500 kbit/s CAN Bootloader、纯 C99 JointSDK、ROS 2 JointROS 与 USB-CAN SLCAN 适配器按职责分层，并单独标记 Motor Wizard Windows 上位机。"
 status: complete
-updated: 2026-11-22
+updated: 2026-11-29
 project_id: cyberbeast-joint-software-stack
 tags: [cyberbeast, actuator, can-fd, ros2, firmware, motor-driver]
 original:
@@ -50,8 +50,8 @@ CyberBeast 的关节电机工程栈把 **N32H473 裸机 FOC**、**CAN IAP/OTA**�
 | 引导程序 | [OpenBootloader](../entities/cyberbeast-openbootloader.md) | CAN 500 kbit/s Classic CAN，32 KB @ 0x08000000 | APP 从 0x08008000 起 |
 | 协议层 | [JointSDK](../entities/cyberbeast-jointsdk.md) | C99、默认无堆、调用者拥有循环 | 端点 ID 来自运行时 JSON |
 | ROS 2 | [JointROS](../entities/cyberbeast-jointros.md) | lifecycle、joint_states、ros2_control 与 JTC | 默认示例 tick 1 kHz |
-| USB-CAN | [canable2-fw-n32](../entities/cyberbeast-canable2-n32.md) | N32H473 USB CDC ↔ SLCAN ↔ FDCAN | 不作实时性保证 |
-| Windows 工具 | Motor Wizard | 厂家手册的 Windows 可执行程序 | 下载/版本/31 MB 尚未核实 |
+| USB-CAN | [canable2-fw-n32](../entities/cyberbeast-canable2-n32.md) | main：USB CDC / SLCAN；candlelight：Linux gs_usb / SocketCAN | 分支与主机接口不同；不作实时性保证 |
+| Windows 工具 | Motor Wizard | 厂家手册的 Windows 可执行程序 | HEAD：HTTP 200，约 32.0 MiB；未下载、未验证程序版本 |
 
 ### 端到端分层图
 
@@ -102,7 +102,12 @@ sequenceDiagram
 
 - 40 kHz（MCU FOC）、1 kHz（ROS 默认 tick）、500 kbit/s（Bootloader）分属不同层级，**不能据此推算端到端控制性能**。
 - 设备 endpoint ID 会随固件描述符变化，不能固定写“端点 0”；高频控制必须检查总线预算、看门狗、反馈 age 与安全退出。
-- 此汇总基于官方 README 与指定源码入口；未进行交叉版本整套实机集成验证；Motor Wizard 安装包大小及现时可用性未知。
+- 此汇总基于官方 README 与指定源码入口；未进行交叉版本整套实机集成验证；Motor Wizard 只核到下载端点响应；新的飞书手册须登录；未把旧 PDF 小节的内容当成飞书全文。
+
+## 与其他关节驱动对比
+
+- [YHorizon-JM](../entities/yhorizon-jm.md) 提供 GD32F303 驱动、机械与电控制造文件、Classic CAN SDK 和板级实测；CyberBeast 的此套资料覆盖 N32H473 驱动固件、Bootloader、CAN/CAN-FD 访问层及 ROS 2。两者是并列的关节参考，不是同一固件或可互换协议；未在双方官方资料中找到互兼容声明。
+- YHorizon-JM 这次的空载 d 轴小阶跃数据衡量闭环响应；CyberBeast 40 kHz 是控制循环速率，不可将二者直接比较为带宽。
 
 ## 关联页面
 

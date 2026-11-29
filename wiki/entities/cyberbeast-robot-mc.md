@@ -3,7 +3,7 @@ type: entity
 title: "CyberBeast robot_mc：N32H473 裸机 FOC 关节固件 / Bare-Metal Joint FOC Firmware"
 summary: "基于 Ben Katz mini-cheetah motorcontrol 移植的 N32H473CE 三相 FOC 固件，40 kHz 中断控制、CAN/CAN-FD 参数访问与双页 TLV 持久化。"
 status: complete
-updated: 2026-11-22
+updated: 2026-11-29
 project_id: cyberbeast-robot-mc
 code: https://github.com/cyberbeast0829/robot_mc
 tags: [cyberbeast, motor-driver, joint-control, firmware, open-source]
@@ -72,6 +72,8 @@ sequenceDiagram
 上图根据官方 README 的运行命令和源码入口整理，描述模块间的关键调用/传输路径；未进行实机测量，不将示例 tick、文档标称频率解读为交付性能。
 
 ## 工程实践
+
+固定源码 `3f7abc0` 增加默认关闭的 MTPA（每安培最大转矩）。固件在转矩指令进入 FOC 前给凸极电机分配 d/q 轴电流，执行次序在齿槽补偿之后、弱磁之前；主循环按参数更新查表。这里的收益取决于电机参数与标定，未实测。上游 `make hosttest` 的 10 个主机测试程序通过，含 `test_mtpa`，不代表已烧录或跑电机。
 
 **先按官方入口完成离线/构建检查，再接实际硬件：**
 

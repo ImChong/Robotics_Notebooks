@@ -24,6 +24,10 @@ ATIM1 触发 ADC 注入采样，SPI1 + DMA2 读取编码器，控制中断运行
 - `make hosttest`
 - `python tools/mc_ep.py --can tree`
 
+## 2026-11-29 增量核对
+
+- [固定提交 3f7abc0](https://github.com/cyberbeast0829/robot_mc/commit/3f7abc0c58fc5ab8d3fd7fb7182b8f21c21eecb1) 增加 MTPA；对照 `Core/Src/main.c` 默认开关、`Core/Inc/foc.h` 数据流与 `Core/Inc/mtpa_law.h`。使用主机 GCC 执行 `make hosttest`，10 个测试程序均成功，含 MTPA；未验证 MCU 构建和真机响应。
+
 ## 工程边界
 
 40 kHz 是固件内部控制环频率，不等于主站可达到 40 kHz 的总线指令刷新率；量程、引脚与标定参数以具体板卡和固件版本为准。
