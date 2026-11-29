@@ -233,6 +233,9 @@ flowchart TD
 - **代表作**：[VisualMimic](../entities/paper-notebook-visualmimic.md) (Stanford, 2025, arXiv:2509.20322) — 真机零样本 **push / lift / kick / dribble**；**3.8 kg** 大箱全身 push 与 **户外** 泛化；相对 [TWIST](../entities/paper-twist.md) 补视觉、[VideoMimic](../entities/videomimic.md) 补 loco-manip、[VIRAL](../entities/paper-viral-humanoid-visual-sim2real.md) 走 **关键点+深度** 而非 RGB 大规模蒸馏。
 - **世界模型辅助蒸馏对照**：[DreamMimic](../entities/paper-dreammimic.md) (Independent / 清华, IROS 2026, arXiv:2608.22278) — RSSM 潜对齐 + PCG 把 InterMimic 特权教师蒸成深度+分割学生；OMOMO Succ. **92.2%**；**无真机、代码 Coming soon**。与 VisualMimic 的差别是 **关键点分层 vs 端到端 RSSM 学生**。
 
+#### 身体图式上的视觉模仿（BSP）
+- [BSP](../entities/paper-body-schema-policy.md) 将关节与连杆布置在机器人运动学树上，各身体部位读取视觉 patch 后去噪自身动作；仍用独立低层执行。和 VLA 对照时应区分任务专用模仿与通用语义能力，也要核对低层命令是否保留关节语义。
+
 #### 残差与自适应学习 (Residual & Adaptive)
 - **核心**：在 **预训练全身先验**（GMT、WBC 等）或高层规划输出之上，用轻量 RL 学习 **残差修正**，注入物体条件、地形或扰动补偿，避免每条任务从零学平衡与步态。
 - **代表作**：[ResMimic](../entities/paper-resmimic.md) (Amazon FAR, 2025, arXiv:2510.05070) — **GMT 预训练 + 物体条件残差**、点云/接触奖励与虚拟力课程，G1 真机 **4.5–5.5 kg** 全身接触搬运；[SteadyTray](../entities/paper-notebook-steadytray.md) (UCSD, 2026, arXiv:2603.10306) — **ReST-RL 托盘残差平衡**，G1 真机零样本 sim-to-real，**已开源**；[LocoWM](../entities/paper-locowm.md) (CASIA 等, 2026, arXiv:2609.39179) — **WM 预测 substate 的 preactive 残差**，主实验 **Go2-W** 背载平台真机三类精度任务，附录 G1 托盘仿真 **94.1%**，**已开源**；SEEC (2025)。 [ResGAC](../entities/paper-resgac-precise-se3-end-effector-tracking.md) (UC Berkeley / Amazon FAR / CMU, 2026, arXiv:2610.09479) — **几何导纳控制 + 残差 RL** 联合跟踪双手 SE(3)，以 G1 真机验证站立、移动基座与行走干扰下的精度；项目页未提供公开代码。

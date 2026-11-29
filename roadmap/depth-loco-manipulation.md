@@ -159,6 +159,7 @@ flowchart LR
 - [PushMimic：自适应人形推箱](../wiki/entities/paper-pushmimic.md) — 动态参考增强与单阶段蒸馏；跑台验证仍需动捕与改装平掌。
 - [重箱支点交替搬运](../wiki/entities/paper-pivot-walking-heavy-box-transport.md) — 对照推滑：地面承重、进度相位训练与无箱体观测部署；真机步态迁移不等于能受控停车。
 - [ResMimic](../wiki/entities/paper-resmimic.md) 与 [VisualMimic](../wiki/entities/paper-notebook-visualmimic.md)
+- [BSP：身体图式连接视觉与高效移动操作](../wiki/entities/paper-body-schema-policy.md) — 关节与连杆 token 分部位查询图像并条件化动作去噪，再交给独立低层；用 SIMPLE 三难度、G1 真机对照及单种子消融理解关节空间接口的取舍。
 - [SUGARv2：合成参考 → 特权教师 → 视觉学生](../wiki/entities/paper-sugarv2-humanoid-interaction-reference.md) — 以共同的 reference-based mimic 奖励连接教师训练、蒸馏和 PPO；注意五任务策略分别训练（论文 §3.3、§4.1）
 - [CWI](../wiki/entities/paper-cwi-composite-humanoid-whole-body-imitation.md) 与 [CoorDex](../wiki/entities/paper-coordex-dexterous-humanoid-loco-manipulation.md)
 - [SplitAdapter](../wiki/entities/paper-splitadapter-load-aware-loco-manipulation.md)
