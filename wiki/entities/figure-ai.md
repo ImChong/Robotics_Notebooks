@@ -3,7 +3,7 @@
 type: entity
 tags: [hardware, humanoid, industry, vla, figure-ai]
 status: complete
-updated: 2026-11-21
+updated: 2026-11-29
 original:
   - ../../sources/repos/figure-ai.md
   - ../../sources/sites/figure-helix-models.md
@@ -88,6 +88,7 @@ flowchart LR
 
 ## 关联页面
 
+- [Figure 穿戴式示教数据采集申请](./patent-figure-portable-data-collection-us20260364774a1.md) — 区分上肢传感量、机器人控制目标与真机回读；勿与 Index 的众包视频混为一谈。
 - [人形机器人](./humanoid-robot.md)
 - [VLA](../methods/vla.md)
 - [1X Technologies](./1x-technologies.md)

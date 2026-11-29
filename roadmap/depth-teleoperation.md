@@ -91,6 +91,7 @@ flowchart LR
 
 - [SO-ARM102 开源领从机械臂](../wiki/entities/so-arm102-robonine.md) — LeRobot、平行夹爪及硬件配电的低成本示教硬件实例。
 - [数据手套 vs 视觉遥操作（对比）](../wiki/comparisons/data-gloves-vs-vision-teleop.md) — 采集通道选型主入口
+- [Figure 穿戴式示教数据采集申请](../wiki/entities/patent-figure-portable-data-collection-us20260364774a1.md) — 机械关节链与腕/躯干传感器测上肢，再映射为遥操作目标；20 ms 是发指令前的权利要求条件，不是闭环实测。
 - [诺亦腾机器人 · Adam-U](../wiki/entities/noitom-robotics.md) — 查看动捕输入如何经 ROS 2 重定向到机器人关节状态，并区分头显双目回传与录制数据。
 - [XRoboToolkit](../wiki/entities/paper-xrobotoolkit.md) — OpenXR 跨平台 XR 遥操作中间层（PICO/Quest）
 - [ACE 跨平台视觉外骨骼系统（论文笔记）](../wiki/entities/paper-notebook-ace-a-cross-platform-visual-exoskeletons-system.md) 与 [NuExo 上肢外骨骼（论文笔记）](../wiki/entities/paper-notebook-nuexo-a-wearable-exoskeleton-covering-all-upper.md) — 外骨骼 cockpit
