@@ -4,7 +4,7 @@ project_id: zecice-so101-pingpong-balance
 code: https://github.com/zecice/so101-pingpong-balance
 tags: [tool, robot-arm, sim2real, ppo, visual-servoing, independent-maintainer]
 status: complete
-updated: 2026-11-27
+updated: 2026-11-29
 summary: "在 MuJoCo 中训练 SO-101 保持球在拍面上，实机用腕部相机位置估计和相同速度差分；两项成功率均为仿真，真机只查到演示。"
 original:
   - ../../sources/repos/zecice-so101-pingpong-balance.md
@@ -105,6 +105,7 @@ sequenceDiagram
 
 ## 关联页面
 
+- [Asimov 1 持拍平衡](./asimov-pingpong-balance.md)：作者明确引用 SO-101，并改用头部相机与采集时刻回放的卡尔曼预测；公开了真机累计与连续平衡时长。
 - [视觉伺服](../methods/visual-servoing.md)
 - [PPO](../methods/ppo.md)
 - [LeRobot](./lerobot.md)
