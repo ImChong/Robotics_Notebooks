@@ -102,6 +102,7 @@ flowchart LR
 - [视觉语言导航](../tasks/vision-language-navigation.md)：将语义目标推理与移动执行分开。
 - [零样本目标导航](../tasks/zero-shot-object-navigation.md)：比较目标核验和语义前沿探索。
 - [导航工作流](../methods/robot-navigation-workflow.md)：高层目标、路径规划和控制接口的职责边界。
+- [机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md)：当感知输出被用作导航目标的核验依据时，单独测量漏检及重复观测的相关性。
 - [导航纵深路线](../../roadmap/depth-navigation.md)
 
 ## 参考来源
