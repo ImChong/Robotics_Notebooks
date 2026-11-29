@@ -1,35 +1,27 @@
-# Anyverse-Dynamics/Phoenix-MWA（机器人世界动作模型）
+# Anyverse-Dynamics/Phoenix-MWA
 
-> 来源归档
-
-- **标题：** Phoenix-MWA — Learning Generalizable World–Action Models with Structural and Semantic Representations
 - **类型：** repo / robot-manipulation / world-action-model
-- **来源：** Anyverse Dynamics
 - **链接：** <https://github.com/Anyverse-Dynamics/Phoenix-MWA>
-- **项目页：** <https://openphoenix-team.github.io/Phoenix-pages/index_zh.html>
+- **项目页：** [官方项目页归档](../sites/phoenix-mwa.md)
+- **论文：** [Phoenix-MWA arXiv v2](../papers/phoenix_arxiv_2611_24938.md)
 - **模型入口：** <https://huggingface.co/AnyverseDynamics>
-- **入库日期：** 2026-10-24
-- **一句话说明：** Phoenix-MWA 官方预训练代码；以多视角观测、语言、机器人状态和本体提示为条件，通过视频专家与动作专家联合预测未来视觉状态及动作。
-- **沉淀到 wiki：** [Phoenix-MWA](../../wiki/entities/phoenix-mwa.md)
+- **首次入库：** 2026-10-24
+- **本次核对：** 2026-11-29
+- **沉淀到 wiki：** [Phoenix-MWA](../../wiki/entities/paper-phoenix-mwa.md)
 
-## 代码范围
+## 分支与真实入口
 
-当前 main 分支 README 将本仓库定位为 Phoenix-MWA 的**预训练实现**，主要包括模型、视觉 codec、数据集和训练 runtime。README 指向 post-train 分支作为后训练与基准评测入口；encoder 预训练、数据处理与真实机器人 RTC 异步部署分支仍标注为 coming soon。
+| 分支快照 | 已核对内容 | 范围 |
+|----------|----------|------|
+| [main @ b624f34](https://github.com/Anyverse-Dynamics/Phoenix-MWA/tree/b624f34d12431e7786c6f86a7259d08f5ba06d38) | `scripts/pretrain.sh`、`configs/phoenix_pretrain.yaml`、`scripts/pretrain.py`、`src/wam/runtime.py`、`src/wam/trainer.py`、`src/wam/training/{module,losses}.py` | Joint96 预训练；训练 wrapper 调用损失，并非基础 `WAM` 自行提供仿真 rollout |
+| [encoder-pretrain @ fa35b1f](https://github.com/Anyverse-Dynamics/Phoenix-MWA/tree/fa35b1f448827644c54fe7748011530a9bcfd4fd) | `docs/encoder_pretrain/README.md`、`src/wam/encoder_pretrain/__main__.py`；以 `wam.encoder_pretrain` 做预检/训练启动 | 双教师训练，教师代码和权重在外部；未核实独立 CS-VAE 训练入口 |
+| [post-train @ ceaa571](https://github.com/Anyverse-Dynamics/Phoenix-MWA/tree/ceaa5712419f5ff5d6f5baadac7192b24cc88fdd) | `scripts/eval_libero_plus.sh`、LIBERO-Pro / RoboCasa / RoboTwin 评测脚本和对应设置 | README 仍将 Bench2Dex、RoboDojo 的 benchmark 支持列为待发布 |
+| [prometheus @ 83137af](https://github.com/Anyverse-Dynamics/Phoenix-MWA/tree/83137af111d04b45b15f9afc2f675775189d8f22) | `run.sh`、`docs/PHOENIX_RTC.md`、`phoenix/client.py`、环境及采集链路 | 集成示例，需相应 ROS2、机器人 SDK、权重与硬件，不能替代全部论文评测 |
 
-训练需要另外准备 `resources/`：Wan 初始化权重、Phoenix Encoder、CS-VAE、数据 manifest 和文本缓存不随 Git 克隆提供；原始视频与数值轨迹存放于外部共享存储。因此当前仓库并非完整数据和部署包。
+`main` 顶层代码许可为 MIT，第三方模块与权重另见许可证。训练在离线环境读取本地 Wan 初始化权重、视觉编码器、缓存文本、manifest 和外部轨迹，克隆不会完整补齐 resources。
 
-## 关键入口
+## 权重与数据
 
-| 路径 | 用途 |
-|------|------|
-| `src/wam/` | 模型、冻结视觉 codec、数据集和训练 runtime |
-| `configs/phoenix_pretrain.yaml` | 预训练配方 |
-| `scripts/pretrain.sh` | 预训练启动脚本 |
-| `tools/` | 数据集与多视角数据准备工具 |
-| `docs/` | 资源准备和训练说明 |
-
-## 对 wiki 的映射
-
-- 实体页：[Phoenix-MWA](../../wiki/entities/phoenix-mwa.md)
-- 方法背景：[World Action Models](../../wiki/concepts/world-action-models.md)
-- 项目页：[Phoenix 项目页](../sites/phoenix-mwa.md)
+- [Phoenix-Pretrain](https://huggingface.co/AnyverseDynamics/Phoenix-Pretrain) 列有 `pretrain_256013.pt`，[Phoenix-Encoders](https://huggingface.co/AnyverseDynamics/Phoenix-Encoders) 列有 `dino110k.pt`、`csvae.pt`。
+- 独立下游策略文件见 [LIBERO](https://huggingface.co/AnyverseDynamics/Phoenix-LIBERO)、[RoboCasa](https://huggingface.co/AnyverseDynamics/Phoenix-RoboCasa)、[RoboTwin](https://huggingface.co/AnyverseDynamics/Phoenix-RoboTwin)。不能直接继承源码许可；例如 RoboCasa 模型文件列表另含 CC BY-NC 4.0。
+- 公开组织的 Hugging Face 数据集目录本次未列出 Phoenix 整合数据集；论文图 S7 标明含非公开来源，不能据摘要中的开放说明认定全部原始视频及轨迹已发布。
