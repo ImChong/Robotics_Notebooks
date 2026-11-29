@@ -271,6 +271,40 @@ test('computeNodeDegrees and computeTerrainField elevate high-degree hubs and di
   assert.ok(cornerH <= 0.05, `expected near-zero perimeter terrain height, got ${cornerH}`);
 });
 
+test('planar terrain retains the full height field and builds the same community boundary in isolation', () => {
+  const d3 = require('../docs/vendor/d3.min.js');
+  const nodes = [
+    { id: 'a', x: 0, y: 0, _degree: 40, community: 'control' },
+    { id: 'b', x: 80, y: 40, _degree: 6, community: 'control' },
+    { id: 'c', x: -30, y: 60, _degree: 4, community: 'control' },
+    { id: 'd', x: 180, y: 120, _degree: 12, community: 'vision' },
+  ];
+  const degrees = perspectiveApi.computeNodeDegrees(nodes, []);
+  const activeIds = new Set(['a', 'b', 'c']);
+  const options = { gridSize: 96, activeIds };
+  const full = perspectiveApi.computeTerrainField(nodes, degrees, options);
+  const planar = perspectiveApi.computeTerrainField(nodes, degrees, { ...options, heightsOnly: true });
+  assert.deepEqual(planar.center, full.center);
+  assert.deepEqual(planar.heights, full.heights);
+  assert.equal(planar.grads, undefined);
+  assert.equal(planar.nodeMeta, undefined);
+
+  const overlays = { ...options, levels: 16, communityIds: new Set(['control', 'vision']), boundaries: true };
+  const both = perspectiveApi.computePlanarOverlays(d3, nodes, degrees, { ...overlays, contours: true });
+  const boundaryOnly = perspectiveApi.computePlanarOverlays(d3, nodes, degrees, { ...overlays, contours: false });
+  assert.equal(both.contours.paths.length, 15);
+  assert.equal(both.boundaries.length, 1);
+  assert.equal(both.boundaries[0].id, 'control');
+  assert.deepEqual(boundaryOnly.boundaries, both.boundaries);
+  assert.equal(boundaryOnly.contours, null);
+
+  const empty = perspectiveApi.computePlanarOverlays(d3, nodes, degrees, {
+    ...overlays, activeIds: new Set(), contours: true,
+  });
+  assert.deepEqual(empty.contours.paths, []);
+  assert.deepEqual(empty.boundaries, []);
+});
+
 test('camera projection places world origin inside viewport across oblique and top-down terrain views', () => {
   const oblique = perspectiveApi.buildCameraMatrices({ pitch: 36, yaw: -18 }, { distance: 1.72 }, 16 / 9);
   const topDown = perspectiveApi.buildCameraMatrices(perspectiveApi.TOP_VIEW_PARAMS, { distance: 1.72 }, 16 / 9);
@@ -684,8 +718,6 @@ test('homepage mini-graph preview renders WebGL 3D terrain on 3D toggle with sea
   w.eval(readFileSync(resolve(__dirname, '../docs/graph-perspective.js'), 'utf8'));
   w.eval(miniGraphJs);
 
-  await new Promise((r) => setTimeout(r, 80));
-
   const wrap = w.document.getElementById('mini-graph-wrap');
   const stage = w.document.getElementById('mini-graph-perspective-stage');
   const svg = w.document.getElementById('mini-graph-svg');
@@ -693,6 +725,9 @@ test('homepage mini-graph preview renders WebGL 3D terrain on 3D toggle with sea
   const btn3d = w.document.getElementById('miniGraphMode3d');
   const expand = w.document.getElementById('mini-graph-expand');
 
+  for (let attempt = 0; attempt < 40 && !svg.querySelector('.graph-2d-contour[d]'); attempt++) {
+    await new Promise(resolve => setTimeout(resolve, 25));
+  }
   assert.ok(svg.querySelector('.graph-2d-contour[d]'));
   assert.ok(!stage.contains(svg), 'mini-graph SVG sits cleanly alongside WebGL terrain stage');
   assert.equal(stage.hidden, true);

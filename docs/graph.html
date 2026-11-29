@@ -510,10 +510,11 @@
       /* 不给 right 加过渡：过渡期间 SVG / 边层 canvas 会被 CSS 挤压而位图不重绘，
          连线先被推偏、过渡结束后图再平移，画面错位一瞬。侧栏开合由 JS 同帧重新取景。 */
     }
-    /* 边层 canvas 在最底、承载节点与交互的 SVG 在其上；两层都绝对定位以固定叠放次序。
+    /* 边、地形、节点与交互从底到顶叠放，使用同一视口。
        #graph-wrap::before 的点阵与 #graph-canvas-3d / #graph-perspective-stage 的 z-index 不变。
        3D 地形 WebGL 舞台与 --persp-* 主题变量统一由 style.css 提供，此处保留图谱页专有适配规则。 */
     #graph-edge-canvas,
+    #graph-terrain-canvas,
     #graph-canvas {
       position: absolute;
       inset: 0;
@@ -521,6 +522,12 @@
       display: block;
     }
     #graph-edge-canvas { pointer-events: none; }
+    #graph-terrain-canvas {
+      pointer-events: none;
+      /* 独立合成层让开关只重绘地形和边界，不重绘整张节点 SVG。 */
+      transform: translateZ(0);
+    }
+    #graph-terrain-canvas[hidden] { display: none; }
     #graph-canvas { cursor: grab; touch-action: none; }
     .nodes .node-g { cursor: pointer; }
     /* O(deg) 悬停与侧栏聚焦淡化：通过父组 class 配合 CSS 选择器批量降不透明度，避免每次 hover/点击重写 8k 个 SVG 节点属性 */
@@ -1138,7 +1145,6 @@
        fill-opacity / r / opacity 都会同时启动上万个动画并整树重算样式；被交互的单个节点的动效
        由 d3 transition 按需做（时序显现等已如此） */
 
-    .graph-2d-terrain { pointer-events: none; }
     .graph-2d-community-boundary {
       fill: none;
       vector-effect: non-scaling-stroke;
@@ -2935,6 +2941,7 @@
       </div>
     </div>
     <canvas id="graph-edge-canvas" aria-hidden="true"></canvas>
+    <svg id="graph-terrain-canvas" aria-hidden="true"></svg>
     <svg id="graph-canvas"></svg>
     <div id="graph-perspective-stage" class="graph-perspective-stage" hidden aria-label="3D 地形知识图谱"></div>
     <div id="graph-canvas-3d" hidden aria-label="3D 知识图谱"></div>
@@ -4024,6 +4031,7 @@
     let perspectiveController = null;
     const perspectiveStageEl = document.getElementById('graph-perspective-stage');
     const graphCanvas3d = document.getElementById('graph-canvas-3d');
+    const graphTerrainSvgEl = document.getElementById('graph-terrain-canvas');
     const viewMode2dBtn = document.getElementById('view-mode-2d');
     const viewModePerspectiveBtn = document.getElementById('view-mode-perspective');
     const viewMode3dBtn = document.getElementById('view-mode-3d');
@@ -4090,6 +4098,9 @@
       syncViewBtnPair(viewMode3dBtn, typeof toolbarView3dBtn !== 'undefined' ? toolbarView3dBtn : null, in3d);
       if (typeof perspectiveControlsEl !== 'undefined' && perspectiveControlsEl) {
         perspectiveControlsEl.hidden = !inPersp;
+      }
+      if (typeof graphTerrainSvgEl !== 'undefined' && graphTerrainSvgEl) {
+        graphTerrainSvgEl.toggleAttribute('hidden', !in2d);
       }
       if (typeof checkTerrainContoursEl !== 'undefined' && checkTerrainContoursEl) {
         checkTerrainContoursEl.disabled = !in2d;
@@ -5251,6 +5262,7 @@
     /* ── SVG 尺寸（移动端首屏 clientHeight 可能为 0，需延后 fit）── */
     const wrap = document.getElementById('graph-wrap');
     const svg = d3.select('#graph-canvas');
+    const terrainSvg = d3.select(graphTerrainSvgEl);
     const GRAPH_TOOLBAR_BAND_PX = 46;
     let W = 0;
     let H = 0;
@@ -5552,6 +5564,7 @@
         W = nextW;
         H = nextH;
         svg.attr('width', W).attr('height', H);
+        terrainSvg.attr('width', W).attr('height', H);
         resizeEdgeCanvas();
         if (perspectiveController) perspectiveController.syncViewport();
       }
@@ -5593,10 +5606,12 @@
     const GRAPH_ZOOM_MIN = 0.08;
     const GRAPH_ZOOM_MAX = 5;
     const gRoot = svg.append('g');
+    const terrain2D = terrainSvg.append('g').attr('class', 'graph-2d-terrain');
     const zoom = d3.zoom()
       .scaleExtent([GRAPH_ZOOM_MIN, GRAPH_ZOOM_MAX])
       .on('zoom', ev => {
         gRoot.attr('transform', ev.transform);
+        terrain2D.attr('transform', ev.transform);
         // 边层不在 SVG 里，缩放/平移需要同一变换并重绘（按帧合并，避免一次手势多次重绘）
         edgeTransform = ev.transform;
         scheduleEdgeDraw();
@@ -5605,7 +5620,9 @@
         if (ev.sourceEvent) userGestureZoom2D = true;
         // 标签可见性只随缩放比例变，纯平移不重算；全隐藏态下 sync 本身也只写一次
         if (lastLabelSyncK === null || ev.transform.k !== lastLabelSyncK) sync2DNodeLabels();
-        if (ev.transform.k !== communityLabelZoom) positionCommunityLabels(ev.transform.k);
+        if (communityLabelsVisible() && ev.transform.k !== communityLabelZoom) {
+          positionCommunityLabels(ev.transform.k);
+        }
       });
     svg.call(zoom);
 
@@ -5615,6 +5632,7 @@
       W = 1200;
       H = 800;
       svg.attr('width', W).attr('height', H);
+      terrainSvg.attr('width', W).attr('height', H);
       resizeEdgeCanvas();
     }
 
@@ -5903,58 +5921,128 @@
     drawEdges();
 
     /* ── 2D 俯视地形：复用 3D 高度场与社区凸包，随节点共享 SVG 缩放变换 ── */
-    const terrain2D = gRoot.append('g').attr('class', 'graph-2d-terrain').attr('aria-hidden', 'true');
     const contours2D = terrain2D.append('g').attr('class', 'graph-2d-contours');
     const boundaries2D = terrain2D.append('g');
     const terrainApi = window.RNGraphPerspective;
     const terrainDegreeInfo = { counts: degreeMap, maxDegree: graphMaxDegree };
+    const terrainCommunityIds = new Set([...communityMetaMap.keys()].filter(isFloatingCommunityLabelId));
     const contourLevels2D = terrainApi?.DEFAULTS_BY_TIER.full.contours ?? 16;
-    const boundaryPath2D = d3.line().curve(d3.curveLinearClosed);
     let showTerrainContours2D = true;
+    let terrainRevision2D = 0;
+    let terrainFilterRevision2D = 0;
+    let contourRevision2D = -1;
+    let boundaryRevision2D = -1;
     let terrainFrame2D = 0;
+    let terrainWorker2D;
+    let terrainJob2D = null;
+    let forceTerrainBuild2D = false;
     let lastTerrainBuild2D = -Infinity;
 
-    function scheduleTerrain2D(force = false) {
-      if (spatialViewMode !== '2d' || !terrainApi?.renderPlanarContours) return;
+    function syncTerrainVisibility2D() {
       terrain2D.style('display', timelineAnimating ? 'none' : null);
-      if (timelineAnimating || terrainFrame2D
-        || (!force && performance.now() - lastTerrainBuild2D < 240)) return;
-      terrainFrame2D = requestAnimationFrame(() => {
-        terrainFrame2D = 0;
-        if (spatialViewMode !== '2d' || timelineAnimating) return;
-        lastTerrainBuild2D = performance.now();
-        renderTerrain2D();
-      });
+      contours2D.style('display', showTerrainContours2D ? null : 'none');
+      boundaries2D.style('display', communityLabelsVisible() ? null : 'none');
+    }
+
+    function scheduleTerrain2D(force = false) {
+      if (spatialViewMode !== '2d' || timelineAnimating || !terrainApi?.computePlanarOverlays) return;
+      const needsContours = showTerrainContours2D && contourRevision2D !== terrainRevision2D;
+      const needsBoundaries = communityLabelsVisible() && boundaryRevision2D !== terrainRevision2D;
+      if (!needsContours && !needsBoundaries) return;
+
+      forceTerrainBuild2D ||= force;
+      if (terrainFrame2D || terrainJob2D
+        || (!forceTerrainBuild2D && performance.now() - lastTerrainBuild2D < 240)) return;
+      terrainFrame2D = requestAnimationFrame(renderTerrain2D);
+    }
+
+    function commitTerrain2D(job, geometry) {
+      // 布局移动时可沿用最近完成的帧，筛选切换后丢弃旧筛选的结果。
+      if (spatialViewMode === '2d' && !timelineAnimating && job.filterRevision === terrainFilterRevision2D) {
+        if (geometry.contours) {
+          terrainApi.paintPlanarContours(contours2D, geometry.contours);
+          contourRevision2D = job.revision;
+        }
+        if (geometry.boundaries) {
+          boundaries2D.selectAll('path').data(geometry.boundaries, d => d.id).join('path')
+            .attr('class', 'graph-2d-community-boundary')
+            .classed('is-active', d => d.id === focusedCommunityId)
+            .attr('stroke', d => communityColorMap.get(d.id) || COMMUNITY_COLORS[9])
+            .attr('d', d => d.path);
+          boundaryRevision2D = job.revision;
+        }
+      }
+      scheduleTerrain2D();
+    }
+
+    function getTerrainWorker2D() {
+      if (terrainWorker2D !== undefined) return terrainWorker2D;
+      terrainWorker2D = null;
+      if (typeof Worker !== 'function') return null;
+
+      try {
+        const worker = new Worker('graph-terrain-worker.js');
+        terrainWorker2D = worker;
+        worker.onmessage = ({ data }) => {
+          const job = terrainJob2D;
+          terrainJob2D = null;
+          commitTerrain2D(job, data);
+        };
+        worker.onerror = ev => {
+          ev.preventDefault();
+          worker.terminate();
+          terrainWorker2D = null;
+          terrainJob2D = null;
+          scheduleTerrain2D(true);
+        };
+        worker.postMessage({
+          type: 'init',
+          nodes: nodes.map(({ id, community }) => ({ id, community })),
+          degreeInfo: terrainDegreeInfo,
+          communityIds: terrainCommunityIds,
+        });
+      } catch (_err) {
+        terrainWorker2D?.terminate();
+        terrainWorker2D = null;
+      }
+      return terrainWorker2D;
     }
 
     function renderTerrain2D() {
-      const activeIds = hasActiveGraphFilter() ? visibleNodeIds : null;
-      const activeNodes = activeIds ? nodes.filter(d => activeIds.has(d.id)) : nodes;
-      const drawContours = showTerrainContours2D && activeNodes.some(d => d._degree > 0);
-      const gridSize = drawContours ? (LOW_END_DEVICE ? 96 : 144) : 32;
-      const field = terrainApi.computeTerrainField(nodes, terrainDegreeInfo, {
-        activeIds, gridSize, skipOverlapResolve: true,
-      });
-      const worldScale = field.center.halfSpan / field.center.coreSpan;
-      terrainApi.renderPlanarContours(contours2D, d3, drawContours ? field : null, contourLevels2D);
+      terrainFrame2D = 0;
+      if (spatialViewMode !== '2d' || timelineAnimating) return;
+      const options = {
+        activeIds: hasActiveGraphFilter() ? visibleNodeIds : null,
+        gridSize: LOW_END_DEVICE ? 96 : 144,
+        levels: contourLevels2D,
+        contours: showTerrainContours2D && contourRevision2D !== terrainRevision2D,
+        boundaries: communityLabelsVisible() && boundaryRevision2D !== terrainRevision2D,
+      };
+      if (!options.contours && !options.boundaries) return;
 
-      const communities = new Map();
-      if (communityLabelsVisible()) {
-        for (const node of activeNodes) {
-          const id = node.community;
-          if (!isFloatingCommunityLabelId(id) || !communityMetaMap.has(id)) continue;
-          if (!communities.has(id)) communities.set(id, []);
-          communities.get(id).push([node.x, node.y]);
+      const job = { revision: terrainRevision2D, filterRevision: terrainFilterRevision2D };
+      forceTerrainBuild2D = false;
+      lastTerrainBuild2D = performance.now();
+      const worker = getTerrainWorker2D();
+      if (worker) {
+        // 坐标用原精度的可转移缓冲；节点 ID、社区和度数只在初始化时发送。
+        const positions = new Float64Array(nodes.length * 2);
+        for (let i = 0; i < nodes.length; i++) {
+          positions[i * 2] = nodes[i].x;
+          positions[i * 2 + 1] = nodes[i].y;
+        }
+        try {
+          worker.postMessage({ positions, options }, [positions.buffer]);
+          terrainJob2D = job;
+          return;
+        } catch (_err) {
+          worker.terminate();
+          terrainWorker2D = null;
         }
       }
-      const boundaries = Array.from(communities, ([id, points]) => ({
-        id, ring: terrainApi.buildCommunityHullRing(points, worldScale * 0.042),
-      })).filter(d => d.ring.length);
-      boundaries2D.selectAll('path').data(boundaries, d => d.id).join('path')
-        .attr('class', 'graph-2d-community-boundary')
-        .classed('is-active', d => d.id === focusedCommunityId)
-        .attr('stroke', d => communityColorMap.get(d.id) || COMMUNITY_COLORS[9])
-        .attr('d', d => boundaryPath2D(d.ring));
+      commitTerrain2D(job, terrainApi.computePlanarOverlays(d3, nodes, terrainDegreeInfo, {
+        ...options, communityIds: terrainCommunityIds,
+      }));
     }
 
     /* ── 渲染节点（模板 cloneNode + 事件委托 + 懒挂载 <text> 标签）── */
@@ -6107,6 +6195,8 @@
     /* ── 社区聚类中心漂浮标签层（2D，置于节点层之上）── */
     const gCommunityLabels = gRoot.append('g').attr('class', 'community-labels');
     let communityLabelZoom = edgeTransform.k;
+    let communityLabelRevision = -1;
+    let communityLabelFocusId = null;
     const communityFilterHints = graphHint2dEl.querySelectorAll('.community-filter-hint');
 
     function positionCommunityLabels(k) {
@@ -6221,11 +6311,23 @@
 
     function updateCommunityLabels() {
       if (spatialViewMode !== '2d') return;
-      const data = communityLabelsVisible() ? computeCommunityCentroids() : [];
-      const hideFilterHint = data.length === 0;
+      const show = communityLabelsVisible();
+      const group = gCommunityLabels.node();
+      const visibility = show ? '' : 'hidden';
+      if (group.style.visibility !== visibility) group.style.visibility = visibility;
+      const needsUpdate = show && (communityLabelRevision !== terrainRevision2D
+        || communityLabelFocusId !== focusedCommunityId);
+      const data = needsUpdate ? computeCommunityCentroids() : null;
+      const hideFilterHint = !show || (data ? !data.length : !group.childElementCount);
       for (const hint of communityFilterHints) {
         if (hint.hidden !== hideFilterHint) hint.hidden = hideFilterHint;
       }
+      if (!needsUpdate) {
+        if (show && communityLabelZoom !== edgeTransform.k) positionCommunityLabels(edgeTransform.k);
+        return;
+      }
+      communityLabelRevision = terrainRevision2D;
+      communityLabelFocusId = focusedCommunityId;
       const sizeRange = communityLabelSizeRange();
       const sel = gCommunityLabels.selectAll('g.community-label')
         .data(data, d => d.id)
@@ -6500,6 +6602,7 @@
       // 边层按全量 edges 重绘（含被筛掉的暗边）：原先只更新力模拟子集内的边，
       // 一端被筛掉的边会留在旧坐标上，这里改为始终跟随两端当前位置。
       drawEdges();
+      terrainRevision2D++;
       updateCommunityLabels();
       scheduleTerrain2D(forceTerrain);
     }
@@ -6558,6 +6661,7 @@
         if (opts.precomputed) {
           // DOM transform 已在创建节点时按 precomputed 坐标写入；此处仅同步视口边画布与社区漂浮标签
           drawEdges();
+          if (!preSettled) terrainRevision2D++;
           updateCommunityLabels();
           scheduleTerrain2D(true);
         } else {
@@ -7560,6 +7664,7 @@
       const hasFilter = hasActiveGraphFilter();
       visibleNodeIds.clear();
       let visible = 0;
+      let membershipChanged = false;
 
       for (let i = 0; i < nodes.length; i++) {
         const d = nodes[i];
@@ -7571,6 +7676,7 @@
 
         const hub = isCurrentTopicHub(d);
         const wasHub = !!d.__filterHub;
+        if (ok !== (d.__filterOk !== false)) membershipChanged = true;
         d.__filterOk = ok;
         d.__filterHub = hub;
         if (wasHub !== hub) el.classList.toggle('node-depth-hub', hub);
@@ -7596,8 +7702,14 @@
         if (d._vCircleStrokeW !== sw) { d._vCircleStrokeW = sw; parts.circle.setAttribute('stroke-width', sw); }
         if (parts.label && wasHub !== hub) parts.label.style.fontWeight = hub ? '700' : '';
       }
+      if (membershipChanged) {
+        terrainRevision2D++;
+        terrainFilterRevision2D++;
+      }
       sync2DNodeLabels();
       updateCommunityLabels();
+      syncTerrainVisibility2D();
+      boundaries2D.selectAll('path').classed('is-active', d => d.id === focusedCommunityId);
       scheduleTerrain2D(true);
 
       // 边的显隐由边层 canvas 在绘制时按 visibleNodeIds 现算（两端都命中 → 亮批，
@@ -7983,7 +8095,7 @@
       }
       invalidateNodeVisualCache();
       updateCommunityLabels();         // 时序模式下隐藏社区漂浮标签（退出时由 applyFilters 恢复）
-      scheduleTerrain2D(true);
+      syncTerrainVisibility2D();
       setEdgePaintMode('timeline');   // 显现集为空 → 边层此刻不画任何边
       syncTimelineSimulation();
       simulation.stop();
@@ -8037,7 +8149,7 @@
       simulation.alpha(0);
       simulation.stop();
       for (const n of simulation.nodes()) { n.vx = 0; n.vy = 0; }
-      syncGraphDomFromSimulation();
+      syncGraphDomFromSimulation(true);
       if (isPerspectiveView()) {
         if (perspectiveController) perspectiveController.syncData(true);
         return;
@@ -8445,6 +8557,7 @@
       checkTerrainContoursEl.checked = showTerrainContours2D;
       checkTerrainContoursEl.addEventListener('change', ev => {
         showTerrainContours2D = ev.target.checked;
+        syncTerrainVisibility2D();
         scheduleTerrain2D(true);
       });
     }
@@ -8456,6 +8569,7 @@
         showCommunityLabels = !!ev.target.checked;
         syncCommunityLabelsCheckbox();
         updateCommunityLabels();
+        syncTerrainVisibility2D();
         scheduleTerrain2D(true);
         if (graph3dView && typeof graph3dView.syncLabels === 'function') {
           graph3dView.syncLabels();
