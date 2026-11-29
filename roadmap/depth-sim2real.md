@@ -156,6 +156,7 @@ flowchart LR
 
 ### 推荐读什么
 - [SO-101 持拍平衡](../wiki/entities/so101-pingpong-balance.md) — 腕部视觉估计、差分速度和随机化延迟；区分无图像状态、完整相机仿真与真机演示。
+- [Asimov 1 持拍平衡](../wiki/entities/asimov-pingpong-balance.md) — 对照头部相机与旧观测回放；用公开真机日志区分累计时间、连续时间和仿真成功率。
 - [MolmoB0T（大规模合成轨迹与视觉先验的零样本迁移）](../wiki/entities/paper-molmobot.md) — Stage 3 视觉 Sim2Real 案例：机器人策略纯仿真轨迹训练，但 Molmo2-4B 骨干已有真实图像/视频预训练，须分清训练数据边界。
 - [GR00T-VisualSim2Real](../wiki/entities/gr00t-visual-sim2real.md) — PPO Teacher + DAgger RGB Student，G1 零样本
 - [LadderMan](../wiki/entities/paper-ladderman-humanoid-perceptive-ladder-climbing.md) — 真机用 VFM 深度替代重度 depth randomization
