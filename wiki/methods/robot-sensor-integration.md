@@ -2,7 +2,7 @@
 type: method
 tags: [robotics, sensors, integration]
 status: complete
-updated: 2026-11-26
+updated: 2026-11-29
 summary: "将相机、激光雷达、触觉等传感器数据接入机器人系统并核对时间与坐标。"
 sources:
   - ../../sources/blogs/wechat_realxiaoze_robot_simulation_stack_2026-09-20.md
@@ -67,5 +67,6 @@ flowchart LR
 
 ## 推荐继续阅读
 
+- [Ohmwork 交互式电子电路学堂](../entities/ohmwork.md)：先用 RC、ADC 和 I²C 教学实验补齐板级信号链直觉，再做实际采样率和时序验证。
 - [REP 103 原规范](https://github.com/ros-infrastructure/rep/blob/master/rep-0103.rst)
 - [Image.msg 原消息定义](https://github.com/ros2/common_interfaces/blob/humble/sensor_msgs/msg/Image.msg)
