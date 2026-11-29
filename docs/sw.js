@@ -38,6 +38,7 @@ const OPTIONAL_ASSETS = [
   'graph-node-size.js',
   'graph-force-params.js',
   'graph-perspective.js',
+  'graph-terrain-worker.js',
   'graph-3d.js',
   'depth-filters.js',
   'mini-graph.js',

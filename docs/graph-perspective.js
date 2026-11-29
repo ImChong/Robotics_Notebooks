@@ -392,6 +392,45 @@
     return drivers;
   }
 
+  function computeTerrainBounds(nodes, activeIds, fixedBounds) {
+    var emptySelection = activeIds && activeIds.size === 0;
+    var xs = [];
+    var ys = [];
+    for (var i = 0; !emptySelection && i < nodes.length; i++) {
+      var node = nodes[i];
+      if (!node || node.x == null || node.y == null || (activeIds && !activeIds.has(node.id))) continue;
+      xs.push(node.x);
+      ys.push(node.y);
+    }
+    if (!xs.length && activeIds && !emptySelection) {
+      return computeTerrainBounds(nodes, null, fixedBounds);
+    }
+
+    var center;
+    if (fixedBounds && isFinite(fixedBounds.x) && isFinite(fixedBounds.y) && fixedBounds.halfSpan > 0) {
+      var coreSpan = fixedBounds.coreSpan;
+      if (!coreSpan || (!emptySelection && !(coreSpan > 0))) coreSpan = 0.78;
+      center = {
+        x: fixedBounds.x,
+        y: fixedBounds.y,
+        halfSpan: fixedBounds.halfSpan,
+        coreSpan: coreSpan,
+      };
+    } else if (emptySelection) {
+      center = { x: 0, y: 0, halfSpan: 100, coreSpan: 0.78 };
+    } else {
+      var xB = quantileBounds(xs, 0.02, 0.98);
+      var yB = quantileBounds(ys, 0.02, 0.98);
+      center = {
+        x: (xB[0] + xB[1]) / 2,
+        y: (yB[0] + yB[1]) / 2,
+        halfSpan: Math.max(40, Math.max(xB[1] - xB[0], yB[1] - yB[0]) * 0.55),
+        coreSpan: 0.78,
+      };
+    }
+    return { center: center, activeCount: xs.length };
+  }
+
   function computeTerrainField(nodes, degreeInfo, opts) {
     opts = opts || {};
     var G = Math.max(32, Math.min(254, opts.gridSize || 168));
@@ -401,58 +440,22 @@
     var degCounts = (degreeInfo && degreeInfo.counts) || {};
     var maxDeg = Math.max(2, (degreeInfo && degreeInfo.maxDegree) || 2);
     var logDen = Math.log(1 + maxDeg);
-
-    var xs = [];
-    var ys = [];
+    var bounds = computeTerrainBounds(list, activeSet, opts.fixedBounds);
+    var center = bounds.center;
+    var cx = center.x;
+    var cy = center.y;
+    var halfSpan = center.halfSpan;
+    var coreSpan = center.coreSpan;
     var i;
-    var activeList = [];
-    for (i = 0; i < list.length; i++) {
-      var nd = list[i];
-      if (!nd || nd.x == null || nd.y == null) continue;
-      if (activeSet && !activeSet.has(nd.id)) continue;
-      activeList.push(nd);
-      xs.push(nd.x);
-      ys.push(nd.y);
-    }
-    if (!activeList.length) {
-      if (activeSet && activeSet.size === 0) {
-        var emptyB = (opts.fixedBounds && isFinite(opts.fixedBounds.x) && isFinite(opts.fixedBounds.y) && opts.fixedBounds.halfSpan > 0)
-          ? { x: opts.fixedBounds.x, y: opts.fixedBounds.y, halfSpan: opts.fixedBounds.halfSpan, coreSpan: opts.fixedBounds.coreSpan || 0.78 }
-          : { x: 0, y: 0, halfSpan: 100, coreSpan: 0.78 };
-        return {
-          gridSize: G,
-          extent: extent,
-          heights: new Float32Array(G * G),
-          grads: new Float32Array(G * G * 2),
-          maxDegree: maxDeg,
-          nodeMeta: Object.create(null),
-          center: emptyB,
-        };
-      }
-      for (i = 0; i < list.length; i++) {
-        var n2 = list[i];
-        if (!n2 || n2.x == null || n2.y == null) continue;
-        activeList.push(n2);
-        xs.push(n2.x);
-        ys.push(n2.y);
-      }
-    }
 
-    var cx;
-    var cy;
-    var halfSpan;
-    var coreSpan = 0.78;
-    if (opts.fixedBounds && isFinite(opts.fixedBounds.x) && isFinite(opts.fixedBounds.y) && opts.fixedBounds.halfSpan > 0) {
-      cx = opts.fixedBounds.x;
-      cy = opts.fixedBounds.y;
-      halfSpan = opts.fixedBounds.halfSpan;
-      if (opts.fixedBounds.coreSpan > 0) coreSpan = opts.fixedBounds.coreSpan;
-    } else {
-      var xB = quantileBounds(xs, 0.02, 0.98);
-      var yB = quantileBounds(ys, 0.02, 0.98);
-      cx = (xB[0] + xB[1]) / 2;
-      cy = (yB[0] + yB[1]) / 2;
-      halfSpan = Math.max(40, Math.max(xB[1] - xB[0], yB[1] - yB[0]) * 0.55);
+    if (activeSet && activeSet.size === 0) {
+      var empty = { gridSize: G, extent: extent, heights: new Float32Array(G * G), center: center };
+      if (!opts.heightsOnly) {
+        empty.grads = new Float32Array(G * G * 2);
+        empty.maxDegree = maxDeg;
+        empty.nodeMeta = Object.create(null);
+      }
+      return empty;
     }
 
     var nodeMeta = Object.create(null);
@@ -474,7 +477,7 @@
         degNorm: degNorm0,
         active: isIncluded0,
       };
-      nodeMeta[ndMap.id] = entry;
+      if (!opts.heightsOnly) nodeMeta[ndMap.id] = entry;
       metaEntries.push(entry);
       if (isIncluded0) activeRadials.push(Math.hypot(wx0, wz0));
     }
@@ -508,7 +511,7 @@
       broadBuf[(gz0 + 1) * G + gx0 + 1] += broadW * tx * tz;
     }
 
-    var isPreviewField = activeList.length <= 180;
+    var isPreviewField = bounds.activeCount <= 180;
     var baseSigma = Math.max(1.8, G * (isPreviewField ? 0.038 : 0.022));
     var drivers = selectPeakDrivers(metaEntries, extent);
     var dx;
@@ -526,6 +529,7 @@
       var gxC = Math.round(dGxF);
       var gzC = Math.round(dGzF);
       var peakAmp = Math.pow(dContrib, 1.38);
+      if (peakAmp < 0.015) continue;
       for (dz = -rCells; dz <= rCells; dz++) {
         var pz = gzC + dz;
         if (pz < 0 || pz >= G) continue;
@@ -570,9 +574,10 @@
         var pNorm = peakBuf[idx] / maxPeak;
         var radial = Math.hypot(wxCell, wzCell);
         var envMask = 1 - smoothstep(extent * 0.70, extent * 0.94, radial);
+        if (envMask === 0) continue;
         var baseH = Math.min(1, Math.max(0, 0.14 * Math.pow(bNorm, 1.05) + 0.86 * Math.pow(pNorm, 1.04)));
         var keepNoise = (1 - smoothstep(0.05, 0.24, baseH)) * (1 - smoothstep(extent * 0.48, extent * 0.86, radial));
-        var plainFbm = (cpuFbmPlains(wxCell, wzCell) - 0.35) * 0.042 * Math.max(0, keepNoise);
+        var plainFbm = keepNoise > 0 ? (cpuFbmPlains(wxCell, wzCell) - 0.35) * 0.042 * keepNoise : 0;
         heights[idx] = Math.max(0, Math.pow(baseH, 1.12) + plainFbm) * envMask;
       }
     }
@@ -592,6 +597,9 @@
     if (maxH > 0) {
       for (i = 0; i < G * G; i++) heights[i] = Math.min(1, heights[i] / maxH);
     }
+
+    // 2D 只读取高度；梯度、球体避让及节点贴地采样由 3D 渲染使用。
+    if (opts.heightsOnly) return { gridSize: G, extent: extent, heights: heights, center: center };
 
     var cellStep = (2 * extent) / (G - 1);
     var grads = new Float32Array(G * G * 2);
@@ -616,7 +624,7 @@
       grads: grads,
       maxDegree: maxDeg,
       nodeMeta: nodeMeta,
-      center: { x: cx, y: cy, halfSpan: halfSpan, coreSpan: coreSpan },
+      center: center,
     };
 
     var ids = Object.keys(nodeMeta);
@@ -657,23 +665,63 @@
     return fieldObj;
   }
 
-  function renderPlanarContours(layer, d3, field, levels) {
-    var contours = [];
-    if (field) {
-      var center = field.center;
-      var worldScale = center.halfSpan / center.coreSpan;
-      var cell = worldScale * 2 * field.extent / (field.gridSize - 1);
-      // d3.contours 的第一个采样点位于 (0.5, 0.5)。
-      var offset = field.extent * worldScale + cell * 0.5;
-      layer.attr('transform', 'translate(' + (center.x - offset) + ',' + (center.y - offset) + ') scale(' + cell + ')');
-      contours = d3.contours().size([field.gridSize, field.gridSize])
-        .thresholds(d3.range(1, levels).map(function (level) { return level / levels; }))(field.heights);
-    }
-    layer.selectAll('path').data(contours, function (d) { return d.value; }).join('path')
+  function planarContourPaths(d3, field, levels) {
+    if (!field) return { transform: null, paths: [] };
+    var center = field.center;
+    var worldScale = center.halfSpan / center.coreSpan;
+    var cell = worldScale * 2 * field.extent / (field.gridSize - 1);
+    // d3.contours 的第一个采样点位于 (0.5, 0.5)。
+    var offset = field.extent * worldScale + cell * 0.5;
+    var pathOf = d3.geoPath();
+    var paths = d3.contours().size([field.gridSize, field.gridSize])
+      .thresholds(d3.range(1, levels).map(function (level) { return level / levels; }))(field.heights)
+      .map(function (d) {
+        return { value: d.value, path: pathOf(d), major: Math.round(d.value * levels) % 4 === 0 };
+      });
+    return {
+      transform: 'translate(' + (center.x - offset) + ',' + (center.y - offset) + ') scale(' + cell + ')',
+      paths: paths,
+    };
+  }
+
+  function paintPlanarContours(layer, geometry) {
+    layer.attr('transform', geometry.transform);
+    layer.selectAll('path').data(geometry.paths, function (d) { return d.value; }).join('path')
       .attr('class', 'graph-2d-contour')
-      .classed('is-major', function (d) { return Math.round(d.value * levels) % 4 === 0; })
+      .classed('is-major', function (d) { return d.major; })
       .classed('is-summit', function (d) { return d.value >= 0.75; })
-      .attr('d', d3.geoPath());
+      .attr('d', function (d) { return d.path; });
+  }
+
+  function renderPlanarContours(layer, d3, field, levels) {
+    paintPlanarContours(layer, planarContourPaths(d3, field, levels));
+  }
+
+  function computePlanarOverlays(d3, nodes, degreeInfo, opts) {
+    var active = opts.activeIds ? nodes.filter(function (node) { return opts.activeIds.has(node.id); }) : nodes;
+    var field = opts.contours && active.some(function (node) { return degreeInfo.counts[node.id] > 0; })
+      ? computeTerrainField(nodes, degreeInfo, { activeIds: opts.activeIds, gridSize: opts.gridSize, heightsOnly: true })
+      : null;
+    var result = { contours: opts.contours ? planarContourPaths(d3, field, opts.levels) : null, boundaries: null };
+
+    if (opts.boundaries) {
+      var communities = new Map();
+      active.forEach(function (node) {
+        var id = node.community;
+        if (!opts.communityIds.has(id)) return;
+        if (!communities.has(id)) communities.set(id, []);
+        communities.get(id).push([node.x, node.y]);
+      });
+      var center = field ? field.center : computeTerrainBounds(active, null, null).center;
+      var pad = (center.halfSpan / center.coreSpan) * 0.042;
+      var pathOf = d3.line().curve(d3.curveLinearClosed);
+      result.boundaries = [];
+      communities.forEach(function (points, id) {
+        var ring = buildCommunityHullRing(points, pad);
+        if (ring.length) result.boundaries.push({ id: id, path: pathOf(ring) });
+      });
+    }
+    return result;
   }
 
   function createPreviewContours(layer, d3, nodes, edges) {
@@ -684,7 +732,7 @@
       var now = performance.now();
       if (!force && now - lastRender < 180) return;
       lastRender = now;
-      var field = computeTerrainField(nodes, degreeInfo, { gridSize: 72, skipOverlapResolve: true });
+      var field = computeTerrainField(nodes, degreeInfo, { gridSize: 72, heightsOnly: true });
       renderPlanarContours(layer, d3, field, 12);
     };
   }
@@ -5050,6 +5098,8 @@
     computeNodeElevationY: computeNodeElevationY,
     computeTerrainField: computeTerrainField,
     renderPlanarContours: renderPlanarContours,
+    paintPlanarContours: paintPlanarContours,
+    computePlanarOverlays: computePlanarOverlays,
     createPreviewContours: createPreviewContours,
     sampleTerrainHeight: sampleTerrainHeight,
     sampleFootprintMaxHeight: sampleFootprintMaxHeight,
