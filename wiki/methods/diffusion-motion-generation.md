@@ -2,7 +2,7 @@
 type: method
 tags: [locomotion, diffusion, generative-model, humanoid]
 status: complete
-updated: 2026-11-22
+updated: 2026-11-29
 related:
   - ../entities/kimodo.md
   - ../entities/kimodo-cpp.md
@@ -197,6 +197,8 @@ flowchart LR
 - 操作域对照：[Diffusion Policy](./diffusion-policy.md)
 
 ## 关联页面
+
+- [AGLR](../entities/paper-aglr.md) — 用源潜变量残差编辑局部几何，区分文本生成、缓存细化与下游物理跟踪。
 - [T2M Mamba](../entities/paper-t2m-mamba.md) — 周期与关键帧显著性耦合的 Mamba 动作扩散，侧重人体文本生成稳定性。
 - [扩散模型（概念）](../concepts/diffusion-model.md) — 通用扩散机制、调度/采样器与机器人迁移要点
 - [Learning Whole-Body Humanoid Locomotion（ETH G1）](../entities/paper-hrl-stack-27-learning-whole-body-humanoid-locomot.md) — 地形条件扩散规划 + RL 全身跟踪，真机验证
