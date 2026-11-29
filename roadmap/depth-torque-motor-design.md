@@ -139,6 +139,7 @@ flowchart LR
 - [ODrive Firmware 0.5.6 模块架构](../wiki/concepts/odrive-firmware-module-architecture.md) — Stage 3 进阶：从 Axis 状态机与 Controller→Motor→FOC 端口连接读懂驱动器实时控制流水线
 - [CyberBeast N32H473 关节软件栈](../wiki/overview/cyberbeast-joint-software-stack.md) — 从裸机 40 kHz FOC 到 CAN Bootloader、JointSDK 与 ROS 2 tick 的真实开源分层实例
 - [CyberBeast robot_mc 裸机 FOC 固件](../wiki/entities/cyberbeast-robot-mc.md) — N32H473 电流采样、FOC 和参数持久化实现
+- [Phobia 电机控制器](../wiki/entities/phobia-motor-controller.md) — 从 PWM 同步采样、ADC/EXTI 中断追到 FOC 与占空比更新，附数值台架验证。
 - [ODrive v3 Firmware 0.5.6：RTOS 与双轴 FOC](../wiki/entities/odrive-v3-firmware-rtos-foc.md) — 从 TIM8/ADC 控制中断、125 μs 双轴 deadline 到 FreeRTOS 状态机的完整源码时序
 - [moteus](../wiki/entities/moteus.md) · [Tinymovr](../wiki/entities/tinymovr.md) — 关节向开源驱动（PCB + FOC + CAN/CAN-FD）
 - [开源 QDD 执行器项目对比](../wiki/comparisons/open-source-qdd-actuator-projects.md) — SimpleFOC → moteus/Tinymovr → OpenTorque → ODRI 的开源学习阶梯
@@ -165,6 +166,7 @@ flowchart LR
 
 ### 推荐读什么
 - [KiCad（开源 PCB EDA）](../wiki/entities/kicad.md) — 原理图 → layout → Gerber 的零许可成本工具链；[10.0 中文文档](https://docs.kicad.org/10.0/zh/) 与 `kicad-cli` 适合团队版控与打样前 DRC
+- [Phobia REV5A/REV5B](../wiki/entities/phobia-motor-controller.md) — 对照 KiCad、Gerber、BOM 与固件板型，区分在线分流、功率级和散热约束。
 - [Altium Designer](../wiki/entities/altium-designer.md) — 商业 EDA 官方文档（原理图 → 规则驱动 layout → OutJob/制造发布、ECAD-MCAD 协同）；量产向自研驱动板的常用工具链
 - [SimpleFOC（Arduino-FOC 生态）](../wiki/entities/simplefoc.md) "硬件：SimpleFOCBoards" 一节 — 原理图与制板指南开源，低功率参考设计的起点；更高功率参考 ODrive / VESC / [moteus](../wiki/entities/moteus.md)
 - [开源人形机器人硬件](../wiki/entities/open-source-humanoid-hardware.md) — 自研关节驱动板的开源整机参考（ODRI Solo、Berkeley Humanoid Lite 等）
