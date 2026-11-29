@@ -527,6 +527,8 @@ op: ingest
 - **关键节点：** 独立报告节点 [OpenAI 科研加速](../wiki/entities/openai-research-acceleration-jagged-frontier.md)，源记录 [官方报告归档](../sources/sites/openai-research-acceleration-jagged-frontier-2026.md)，与 RSI/Auto-Research 概念页交叉引用，挂载 RSI 纵深 Stage 5。
 - **评估视角：** 人机混合研究闭环仍是现状；内部观察数据不能外推为独立因果或机器人研究测评。
 
+## [2026-11-29] ingest | 收录 PonderLM-2：区分连续潜槽、Jacobi 训练与推理 KV 成本
+
 ## [2026-11-29] ingest | 收录 AGLR 属性引导动作编辑，核对缓存计时与真机跟踪边界。
 
 ## [2026-11-29] ingest | 收录 Language-Forcing 全文与实验协议，区分离线语义对齐、G1 闭环部署和未核实开放资源。
