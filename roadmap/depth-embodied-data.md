@@ -212,6 +212,7 @@ flowchart LR
 - [Dex-X Force：力标签仿真抓举轨迹](../wiki/entities/dataset-dexx-force.md) — 仿真策略生成五指三维接触力；区分目标物体与桌面接触，并按父参考和物体划分数据。
 - [RoboTryOn：人类视频合成带动作标签的灵巧机器人示范](../wiki/entities/paper-robotryon.md) — Stage 4 人视频→机器人数据的生成式路线；重点验收视频真实性、IDM 动作回放、腕部 IK 与数据成本（训练仍需本体机器人数据）。
 - [Generative Data Augmentation](../wiki/methods/generative-data-augmentation.md) — 长尾与罕见物理交互的低成本合成
+- [Physicl Scenes：人工场景与移动取放](../wiki/entities/paper-physicl-scenes.md) — 从度量资产、碰撞与部件标注生成闭环专家示范；区分场景数量和动作覆盖，数据发布状态以官方页为准。
 - [Spatial Foundry：空间智能多模态数据集](../wiki/entities/paper-spatial-foundry.md) — 以可编辑住宅场景控制相机路径和对象状态，提供对齐的 RGB-D、几何与视频监督；完整数据须核实访问许可，不当作机器人动作演示。
 - [VBot Exo2Ego Policy](../wiki/entities/paper-vbot-exo2ego-policy.md) — 第三人称操作视频经 MiniMax-H3/LoRA 生成第一视角 RGB；训练期几何退火与手–物监督，推理无需目标相机标定；使用前须验证合成接触/动作的真实性
 - [ARSTAG](../wiki/entities/paper-arstag.md) — 单图与任务指令经场景重建、专家生成和扩增产出仿真示范，归合成数据支路，不当作实机采集装置
