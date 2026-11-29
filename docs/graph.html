@@ -1138,9 +1138,30 @@
        fill-opacity / r / opacity 都会同时启动上万个动画并整树重算样式；被交互的单个节点的动效
        由 d3 transition 按需做（时序显现等已如此） */
 
-    /* 社区聚类中心漂浮标签（2D 画布）：胶囊卡片 = 社区色圆角底 + 亮度自适应文字
-       2D 字号 8–28px；3D 另用 8–16px（排除「其他」兜底社区），此处仅作 2D 兜底 */
-    .community-label { pointer-events: none; user-select: none; }
+    .graph-2d-terrain { pointer-events: none; }
+    .graph-2d-community-boundary {
+      fill: none;
+      vector-effect: non-scaling-stroke;
+      stroke-linejoin: round;
+    }
+    .graph-2d-community-boundary {
+      stroke-dasharray: 5 4;
+      stroke-opacity: .72;
+      stroke-width: 1.2px;
+    }
+    .graph-2d-community-boundary.is-active { stroke-opacity: 1; stroke-width: 1.8px; }
+    /* 2D 社区胶囊标签 */
+    .community-label { cursor: pointer; user-select: none; }
+    .community-label-bg { pointer-events: visiblePainted; }
+    .community-label-text { pointer-events: none; }
+    .community-label:hover .community-label-bg,
+    .community-label:focus-visible .community-label-bg,
+    .community-label[aria-pressed="true"] .community-label-bg {
+      fill-opacity: 1;
+      stroke: var(--bg, #0a0b0d);
+      stroke-width: 2px;
+      vector-effect: non-scaling-stroke;
+    }
     .community-label-bg {
       filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.35));
     }
@@ -2970,8 +2991,15 @@
         </div>
 
         <div class="slider-row">
+          <label class="physics-toggle" for="check-terrain-contours" title="显示 2D 平面图中的等高线">
+            <input type="checkbox" id="check-terrain-contours" checked />
+            <span><svg class="ui-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" aria-hidden="true"><path d="M2.5 12.5c2-3.5 4.5-1.5 6.5-4.5 1.5-2.3 3-2.5 4.5-2M2.5 8.5c2-3 4.5-1.5 6-4.5M7 13c2.5-.8 3-3.5 6.5-3.5"/></svg>显示地平线</span>
+          </label>
+        </div>
+
+        <div class="slider-row">
           <label class="physics-toggle" for="check-community-labels" id="community-labels-toggle"
-                 title="在各社区聚类的中心点漂浮显示社区名称（仅「按社区」筛选/着色时可用；默认开启，可在此关闭）">
+                 title="显示各社区名称，并在 2D 图中显示社区虚线边界（仅「按社区」筛选/着色时可用）">
             <input type="checkbox" id="check-community-labels" checked />
             <span><svg class="ui-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2.5 13.5 5.6 8 8.7 2.5 5.6 8 2.5ZM2.5 8.6 8 11.7l5.5-3.1M2.5 11.4 8 14.3l5.5-2.9"/></svg>显示社区标签</span>
           </label>
@@ -3152,8 +3180,8 @@
     </div>
 
     <div id="graph-hint-2d" class="graph-hint">
-      <span class="hint-desktop">滚轮缩放<span class="hint-sep" aria-hidden="true">·</span>拖拽平移<span class="hint-sep" aria-hidden="true">·</span>点击节点查看详情</span>
-      <span class="hint-touch">双指缩放<span class="hint-sep" aria-hidden="true">·</span>单指拖拽<br>轻触节点查看详情</span>
+      <span class="hint-desktop">滚轮缩放<span class="hint-sep" aria-hidden="true">·</span>拖拽平移<span class="hint-sep" aria-hidden="true">·</span>点击节点查看详情<span class="community-filter-hint"><span class="hint-sep" aria-hidden="true">·</span>点击社区标签筛选</span></span>
+      <span class="hint-touch">双指缩放<span class="hint-sep" aria-hidden="true">·</span>单指拖拽<br>轻触节点查看详情<span class="community-filter-hint"><span class="hint-sep" aria-hidden="true">·</span>轻触社区标签筛选</span></span>
     </div>
     <div id="graph-hint-perspective" class="graph-hint" hidden>
       <span class="hint-desktop">点击节点/社区聚焦<span class="hint-sep" aria-hidden="true">·</span>拖节点移山<span class="hint-sep" aria-hidden="true">·</span>拖空白旋转<span class="hint-sep" aria-hidden="true">·</span>滚轮指向缩放<span class="hint-sep" aria-hidden="true">·</span>右键平移</span>
@@ -3916,6 +3944,7 @@
     const created2DLabels = [];
     const checkNodeLabelsEl = document.getElementById('check-node-labels');
     const checkShowEdgesEl = document.getElementById('check-show-edges');
+    const checkTerrainContoursEl = document.getElementById('check-terrain-contours');
     // 社区聚类中心漂浮标签：默认开启；仅「按社区」着色/筛选时可勾选，其余模式下勾选框置灰
     let showCommunityLabels = true;
     const checkCommunityLabelsEl = document.getElementById('check-community-labels');
@@ -4061,6 +4090,10 @@
       syncViewBtnPair(viewMode3dBtn, typeof toolbarView3dBtn !== 'undefined' ? toolbarView3dBtn : null, in3d);
       if (typeof perspectiveControlsEl !== 'undefined' && perspectiveControlsEl) {
         perspectiveControlsEl.hidden = !inPersp;
+      }
+      if (typeof checkTerrainContoursEl !== 'undefined' && checkTerrainContoursEl) {
+        checkTerrainContoursEl.disabled = !in2d;
+        checkTerrainContoursEl.closest('label').classList.toggle('is-disabled', !in2d);
       }
     }
 
@@ -4325,7 +4358,7 @@
           else hideTooltip();
           svg.style('display', 'block');
           if (edgeCanvas) edgeCanvas.style.display = 'block';
-          syncGraphDomFromSimulation();
+          syncGraphDomFromSimulation(true);
           resumeSimulation2D();
           fitToScreen();
           sync2DNodeLabels();
@@ -4346,7 +4379,7 @@
         if (mode === 'perspective') {
           if (typeof pauseSimulation2D === 'function') pauseSimulation2D();
         } else if (prevMode === 'perspective' && !needsFull2DRestore) {
-          syncGraphDomFromSimulation();
+          syncGraphDomFromSimulation(true);
           if (typeof resumeSimulation2D === 'function') resumeSimulation2D();
           if (typeof labelsSettled2D !== 'undefined' && !labelsSettled2D && typeof fitToScreen === 'function') {
             fitToScreen({ duration: 0 });
@@ -5572,6 +5605,7 @@
         if (ev.sourceEvent) userGestureZoom2D = true;
         // 标签可见性只随缩放比例变，纯平移不重算；全隐藏态下 sync 本身也只写一次
         if (lastLabelSyncK === null || ev.transform.k !== lastLabelSyncK) sync2DNodeLabels();
+        if (ev.transform.k !== communityLabelZoom) positionCommunityLabels(ev.transform.k);
       });
     svg.call(zoom);
 
@@ -5868,6 +5902,61 @@
     setLoadingProgress(88);   // 开始挂载节点 DOM
     drawEdges();
 
+    /* ── 2D 俯视地形：复用 3D 高度场与社区凸包，随节点共享 SVG 缩放变换 ── */
+    const terrain2D = gRoot.append('g').attr('class', 'graph-2d-terrain').attr('aria-hidden', 'true');
+    const contours2D = terrain2D.append('g').attr('class', 'graph-2d-contours');
+    const boundaries2D = terrain2D.append('g');
+    const terrainApi = window.RNGraphPerspective;
+    const terrainDegreeInfo = { counts: degreeMap, maxDegree: graphMaxDegree };
+    const contourLevels2D = terrainApi?.DEFAULTS_BY_TIER.full.contours ?? 16;
+    const boundaryPath2D = d3.line().curve(d3.curveLinearClosed);
+    let showTerrainContours2D = true;
+    let terrainFrame2D = 0;
+    let lastTerrainBuild2D = -Infinity;
+
+    function scheduleTerrain2D(force = false) {
+      if (spatialViewMode !== '2d' || !terrainApi?.renderPlanarContours) return;
+      terrain2D.style('display', timelineAnimating ? 'none' : null);
+      if (timelineAnimating || terrainFrame2D
+        || (!force && performance.now() - lastTerrainBuild2D < 240)) return;
+      terrainFrame2D = requestAnimationFrame(() => {
+        terrainFrame2D = 0;
+        if (spatialViewMode !== '2d' || timelineAnimating) return;
+        lastTerrainBuild2D = performance.now();
+        renderTerrain2D();
+      });
+    }
+
+    function renderTerrain2D() {
+      const activeIds = hasActiveGraphFilter() ? visibleNodeIds : null;
+      const activeNodes = activeIds ? nodes.filter(d => activeIds.has(d.id)) : nodes;
+      const drawContours = showTerrainContours2D && activeNodes.some(d => d._degree > 0);
+      const gridSize = drawContours ? (LOW_END_DEVICE ? 96 : 144) : 32;
+      const field = terrainApi.computeTerrainField(nodes, terrainDegreeInfo, {
+        activeIds, gridSize, skipOverlapResolve: true,
+      });
+      const worldScale = field.center.halfSpan / field.center.coreSpan;
+      terrainApi.renderPlanarContours(contours2D, d3, drawContours ? field : null, contourLevels2D);
+
+      const communities = new Map();
+      if (communityLabelsVisible()) {
+        for (const node of activeNodes) {
+          const id = node.community;
+          if (!isFloatingCommunityLabelId(id) || !communityMetaMap.has(id)) continue;
+          if (!communities.has(id)) communities.set(id, []);
+          communities.get(id).push([node.x, node.y]);
+        }
+      }
+      const boundaries = Array.from(communities, ([id, points]) => ({
+        id, ring: terrainApi.buildCommunityHullRing(points, worldScale * 0.042),
+      })).filter(d => d.ring.length);
+      boundaries2D.selectAll('path').data(boundaries, d => d.id).join('path')
+        .attr('class', 'graph-2d-community-boundary')
+        .classed('is-active', d => d.id === focusedCommunityId)
+        .attr('stroke', d => communityColorMap.get(d.id) || COMMUNITY_COLORS[9])
+        .attr('d', d => boundaryPath2D(d.ring));
+    }
+
     /* ── 渲染节点（模板 cloneNode + 事件委托 + 懒挂载 <text> 标签）── */
     const gNodes = gRoot.append('g').attr('class', 'nodes');
     const gNodesEl = gNodes.node();
@@ -6016,9 +6105,43 @@
     }
 
     /* ── 社区聚类中心漂浮标签层（2D，置于节点层之上）── */
-    const gCommunityLabels = gRoot.append('g')
-      .attr('class', 'community-labels')
-      .attr('pointer-events', 'none');
+    const gCommunityLabels = gRoot.append('g').attr('class', 'community-labels');
+    let communityLabelZoom = edgeTransform.k;
+    const communityFilterHints = graphHint2dEl.querySelectorAll('.community-filter-hint');
+
+    function positionCommunityLabels(k) {
+      communityLabelZoom = k;
+      const labels = gCommunityLabels.selectAll('.community-label').nodes();
+      labels.sort((a, b) => b.__data__.n - a.__data__.n);
+      const placed = [];
+      for (const el of labels) {
+        const { x, y, fontSize } = el.__data__;
+        const screenFontSize = Math.max(11, Math.min(24, fontSize * k));
+        const scale = screenFontSize / fontSize;
+        const [width, height] = el.__labelSize;
+        const left = x * k - width * scale / 2;
+        const right = x * k + width * scale / 2;
+        const halfHeight = height * scale / 2;
+        const rowHeight = halfHeight * 2 + 3;
+        const centerY = y * k;
+        let labelY = centerY;
+        // 同一屏幕区域内优先保留大社区的位置，其余标签在质心上下寻找空位。
+        const overlaps = (cy) => placed.some(box =>
+          box.left < right + 3 && box.right > left - 3
+          && box.top < cy + halfHeight + 3 && box.bottom > cy - halfHeight - 3);
+        for (let row = 1; overlaps(labelY); row++) {
+          const above = centerY - row * rowHeight;
+          labelY = overlaps(above) ? centerY + row * rowHeight : above;
+        }
+        placed.push({ left, right, top: labelY - halfHeight, bottom: labelY + halfHeight });
+        el.setAttribute('transform', `translate(${x},${labelY / k})`);
+        const cardScale = scale / k;
+        if (el.__labelScale !== cardScale) {
+          el.firstElementChild.setAttribute('transform', `scale(${cardScale})`);
+          el.__labelScale = cardScale;
+        }
+      }
+    }
 
     // 画布上漂浮的标签用简称：剥掉括号英文与末尾「社区」，避免长串在聚类中心互相重叠
     function shortCommunityLabel(id) {
@@ -6097,13 +6220,30 @@
     }
 
     function updateCommunityLabels() {
+      if (spatialViewMode !== '2d') return;
       const data = communityLabelsVisible() ? computeCommunityCentroids() : [];
+      const hideFilterHint = data.length === 0;
+      for (const hint of communityFilterHints) {
+        if (hint.hidden !== hideFilterHint) hint.hidden = hideFilterHint;
+      }
       const sizeRange = communityLabelSizeRange();
       const sel = gCommunityLabels.selectAll('g.community-label')
         .data(data, d => d.id)
         .join(
           enter => {
-            const g = enter.append('g').attr('class', 'community-label');
+            const g = enter.append('g').attr('class', 'community-label')
+              .attr('role', 'button')
+              .attr('tabindex', 0)
+              .on('click', (ev, d) => {
+                ev.stopPropagation();
+                toggleCommunityFocus(d.id);
+              })
+              .on('keydown', (ev, d) => {
+                if (ev.key !== 'Enter' && ev.key !== ' ') return;
+                ev.preventDefault();
+                ev.stopPropagation();
+                if (!ev.repeat) toggleCommunityFocus(d.id);
+              });
             const card = g.append('g').attr('class', 'community-label-card');
             card.append('rect').attr('class', 'community-label-bg');
             card.append('text')
@@ -6115,13 +6255,15 @@
           update => update,
           exit => exit.remove()
         );
+      sel.each(d => {
+        const count = communityMetaMap.get(d.id)?.size ?? d.n;
+        d.fontSize = communityLabelFontSize2D(count, sizeRange.min, sizeRange.max);
+      })
+        .attr('aria-label', d => communityLabelMap.get(d.id) || d.id)
+        .attr('aria-pressed', d => String(d.id === focusedCommunityId));
       sel.select('text.community-label-text')
         .text(d => shortCommunityLabel(d.id))
-        .attr('font-size', d => {
-          const meta = communityMetaMap.get(d.id);
-          const count = (meta && meta.size != null) ? meta.size : d.n;
-          return communityLabelFontSize2D(count, sizeRange.min, sizeRange.max) + 'px';
-        })
+        .style('font-size', d => d.fontSize + 'px')
         .attr('fill', d => communityLabelTextColor(communityColorMap.get(d.id)));
       sel.select('rect.community-label-bg')
         .attr('fill', d => communityColorMap.get(d.id) || COMMUNITY_COLORS[9])
@@ -6131,16 +6273,13 @@
       sel.each(function (d) {
         const textEl = this.querySelector('text.community-label-text');
         if (!textEl) return;
-        const meta = communityMetaMap.get(d.id);
-        const count = (meta && meta.size != null) ? meta.size : d.n;
-        const fontSize = communityLabelFontSize2D(count, sizeRange.min, sizeRange.max);
-        const sizedKey = shortCommunityLabel(d.id) + '|' + fontSize.toFixed(2);
+        const sizedKey = shortCommunityLabel(d.id) + '|' + d.fontSize.toFixed(2);
         if (this.__labelSizedKey === sizedKey) return;
         pendingBBoxes.push({
           gEl: this,
           textEl,
           rectEl: this.querySelector('rect.community-label-bg'),
-          scale: fontSize / 13,
+          scale: d.fontSize / 13,
           sizedKey,
         });
       });
@@ -6157,13 +6296,15 @@
           const h = bb.height + padY * 2;
           item.rectEl.setAttribute('x', bb.x - padX);
           item.rectEl.setAttribute('y', bb.y - padY);
-          item.rectEl.setAttribute('width', bb.width + padX * 2);
+          const w = bb.width + padX * 2;
+          item.rectEl.setAttribute('width', w);
           item.rectEl.setAttribute('height', h);
           item.rectEl.setAttribute('rx', h / 2);
+          item.gEl.__labelSize = [w, h];
         }
         item.gEl.__labelSizedKey = item.sizedKey;
       }
-      sel.attr('transform', d => `translate(${d.x},${d.y})`);
+      positionCommunityLabels(edgeTransform.k);
     }
 
     let entered3dOnLoad = false;
@@ -6350,7 +6491,7 @@
     // 只为「正在参与力模拟」的节点/边写坐标：不在模拟里的成员位置根本不会变，
     // 重写属性等于白写。取值直接问 simulation，因此筛选子图、时序子集与全图三条
     // 路径共用同一口径，不需要各自维护一份成员表。
-    function syncGraphDomFromSimulation() {
+    function syncGraphDomFromSimulation(forceTerrain = false) {
       const simNodes = simulation.nodes();
       for (let i = 0; i < simNodes.length; i++) {
         const n = simNodes[i];
@@ -6360,6 +6501,7 @@
       // 一端被筛掉的边会留在旧坐标上，这里改为始终跟随两端当前位置。
       drawEdges();
       updateCommunityLabels();
+      scheduleTerrain2D(forceTerrain);
     }
 
     let initialLayoutSettled = false;
@@ -6417,6 +6559,7 @@
           // DOM transform 已在创建节点时按 precomputed 坐标写入；此处仅同步视口边画布与社区漂浮标签
           drawEdges();
           updateCommunityLabels();
+          scheduleTerrain2D(true);
         } else {
           syncGraphDomFromSimulation();
         }
@@ -6437,7 +6580,8 @@
           simulation.alpha(0);
           simulation.stop();
           pendingAutoFit2D = false;
-          if (!hasActiveGraphFilter()) {
+          // 触屏首屏默认带连接数 Top N，仍需先把预计算布局缩放到视口。
+          if (!hasActiveGraphFilter() || (COARSE_POINTER && topDegreeIds)) {
             whenGraphViewportReady(() => fitToScreen({ duration: 0 }));
           }
           finishSimulationLoad();
@@ -6540,7 +6684,7 @@
         }
         return;
       }
-      syncGraphDomFromSimulation();
+      syncGraphDomFromSimulation(true);
       if (timelineAnimating || is3DView()) return;   // 时序动画 / 3D 期间不触发整图标签渐显 / 自适应
       finishSimulationLoad();
     });
@@ -7193,6 +7337,16 @@
       setFilterPanelOpen(filterPanel.hidden);
     });
 
+    function toggleCommunityFocus(cid) {
+      if (areFiltersLocked() || colorMode !== 'community' || !cid) return;
+      focusedCommunityId = focusedCommunityId === cid ? null : cid;
+      renderLegend();
+      renderFilterPanel();
+      applyFilters();
+      updateFilterCount();
+      syncGraphUrlParams();
+    }
+
     // V17: 社区高亮功能 / V22: 扩展支持类型与健康度筛选 / 开源筛选
     graphLegend.addEventListener('click', (ev) => {
       if (areFiltersLocked()) return;
@@ -7205,8 +7359,10 @@
       const health = row.getAttribute('data-health');
 
       if (cid) {
-        focusedCommunityId = (focusedCommunityId === cid) ? null : cid;
-      } else if (type) {
+        toggleCommunityFocus(cid);
+        return;
+      }
+      if (type) {
         focusedType = (focusedType === type) ? null : type;
       } else if (opensource) {
         focusedOpensource = (focusedOpensource === opensource) ? null : opensource;
@@ -7442,6 +7598,7 @@
       }
       sync2DNodeLabels();
       updateCommunityLabels();
+      scheduleTerrain2D(true);
 
       // 边的显隐由边层 canvas 在绘制时按 visibleNodeIds 现算（两端都命中 → 亮批，
       // 否则暗批），不再逐边写 DOM 属性；这里只需把上色模式切回 filter。
@@ -7826,6 +7983,7 @@
       }
       invalidateNodeVisualCache();
       updateCommunityLabels();         // 时序模式下隐藏社区漂浮标签（退出时由 applyFilters 恢复）
+      scheduleTerrain2D(true);
       setEdgePaintMode('timeline');   // 显现集为空 → 边层此刻不画任何边
       syncTimelineSimulation();
       simulation.stop();
@@ -8283,6 +8441,14 @@
       });
     }
 
+    if (checkTerrainContoursEl) {
+      checkTerrainContoursEl.checked = showTerrainContours2D;
+      checkTerrainContoursEl.addEventListener('change', ev => {
+        showTerrainContours2D = ev.target.checked;
+        scheduleTerrain2D(true);
+      });
+    }
+
     /* 显示社区标签（仅「按社区」筛选/着色时可勾选，其余模式置灰；2D / 3D 聚类中心胶囊显示） */
     if (checkCommunityLabelsEl) {
       syncCommunityLabelsCheckbox();
@@ -8290,6 +8456,7 @@
         showCommunityLabels = !!ev.target.checked;
         syncCommunityLabelsCheckbox();
         updateCommunityLabels();
+        scheduleTerrain2D(true);
         if (graph3dView && typeof graph3dView.syncLabels === 'function') {
           graph3dView.syncLabels();
         }
@@ -8435,16 +8602,7 @@
         },
         isLabelsVisible: () => !timelineAnimating,
         isEdgesVisible: () => showEdges,
-        onCommunityClick: (cid) => {
-          if (areFiltersLocked() || !cid) return;
-          focusedCommunityId = (focusedCommunityId === cid) ? null : cid;
-          if (colorMode !== 'community') setColorMode('community');
-          renderLegend();
-          renderFilterPanel();
-          applyFilters();
-          updateFilterCount();
-          syncGraphUrlParams();
-        },
+        onCommunityClick: toggleCommunityFocus,
         onNodeHover: (d, pointerEv) => {
           if (timelineAnimating || isTouchInteraction(pointerEv) || pinnedNode) return;
           if (sidebarFocusIds) {

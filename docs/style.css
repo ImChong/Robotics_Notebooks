@@ -863,6 +863,26 @@ a.hero-stat-num:focus-visible {
   margin-top: 18px;
 }
 /* 搜索联动：输入关键词时背景图谱高亮相关节点、其余淡出 */
+.graph-2d-contours {
+  --contour-minor: rgba(126, 174, 225, .28);
+  --contour-major: rgba(126, 174, 225, .52);
+  --contour-summit: rgba(237, 190, 127, .58);
+  pointer-events: none;
+}
+[data-theme="light"] .graph-2d-contours {
+  --contour-minor: rgba(54, 91, 146, .24);
+  --contour-major: rgba(54, 91, 146, .44);
+  --contour-summit: rgba(153, 84, 39, .52);
+}
+.graph-2d-contour {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+  stroke: var(--contour-minor);
+  stroke-width: .8px;
+}
+.graph-2d-contour.is-major { stroke: var(--contour-major); stroke-width: 1.15px; }
+.graph-2d-contour.is-summit { stroke: var(--contour-summit); }
 .mini-graph-node { transition: opacity var(--transition); }
 .mini-graph-node.mini-node-dim { opacity: .15; }
 .mini-graph-node.mini-node-hover-dim { opacity: .22; }

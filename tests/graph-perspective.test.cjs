@@ -562,7 +562,7 @@ test('createController isolates persist:false defaults and accepts degree-terrai
   }
 });
 
-test('detail mini-graph loads 3D on demand, retries a failed load and separates nodes on return to 2D', async (t) => {
+test('detail mini-graph retries terrain loading, initializes WebGL on demand and restores 2D contours', async (t) => {
   const { window: w } = new JSDOM(readDoc('detail.html'), {
     url: 'https://example.test/detail.html?id=demo', runScripts: 'outside-only',
   });
@@ -588,7 +588,7 @@ test('detail mini-graph loads 3D on demand, retries a failed load and separates 
     detailBridgeHighlightBody() {},
     loadExternalAsset: async ({ url }) => {
       loads++;
-      if (loads === 1) throw new Error('network offline');
+      if (loads < 3) throw new Error('network offline');
       w.eval(readDoc(url));
       const createController = w.RNGraphPerspective.createController;
       w.RNGraphPerspective.createController = options => {
@@ -609,7 +609,9 @@ test('detail mini-graph loads 3D on demand, retries a failed load and separates 
   const stage = dom.getElementById('detailMiniMapPerspective');
   const neighbors = [...dom.querySelectorAll('#detailMiniMapSvg g.mini-node')];
   assert.equal(neighbors.length, 2);
-  assert.equal(loads, 0);
+  assert.equal(loads, 1);
+  assert.equal(mock.stats.drawCalls, 0);
+  assert.equal(dom.querySelectorAll('#detailMiniMapSvg .graph-2d-contour').length, 0);
   assert.equal(stage.hidden, true);
 
   perspective.click();
@@ -621,7 +623,7 @@ test('detail mini-graph loads 3D on demand, retries a failed load and separates 
 
   perspective.click();
   await new Promise(setImmediate);
-  assert.equal(loads, 2);
+  assert.equal(loads, 3);
   assert.equal(stage.hidden, false);
   assert.equal(perspective.getAttribute('aria-pressed'), 'true');
   assert.ok(mock.stats.drawCalls > 0);
@@ -635,6 +637,7 @@ test('detail mini-graph loads 3D on demand, retries a failed load and separates 
   assert.equal(stage.hidden, true);
   const radiusSum = neighbors.reduce((sum, el) => sum + Number(el.querySelector('circle').getAttribute('r')), 0);
   assert.ok(Math.hypot(a.x - b.x, a.y - b.y) >= radiusSum);
+  assert.ok(dom.querySelector('#detailMiniMapSvg .graph-2d-contour[d]'));
 });
 
 test('homepage mini-graph preview renders WebGL 3D terrain on 3D toggle with search highlight linkage', async () => {
@@ -690,6 +693,7 @@ test('homepage mini-graph preview renders WebGL 3D terrain on 3D toggle with sea
   const btn3d = w.document.getElementById('miniGraphMode3d');
   const expand = w.document.getElementById('mini-graph-expand');
 
+  assert.ok(svg.querySelector('.graph-2d-contour[d]'));
   assert.ok(!stage.contains(svg), 'mini-graph SVG sits cleanly alongside WebGL terrain stage');
   assert.equal(stage.hidden, true);
   assert.equal(w.RNMiniGraph.getMode(), '2d');

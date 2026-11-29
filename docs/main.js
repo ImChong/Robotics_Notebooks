@@ -7509,6 +7509,8 @@
 
       var svg = d3.select(svgEl);
       var panRoot = svg.append('g').attr('class', 'detail-mini-map-pan');
+      var contourLayer = panRoot.append('g').attr('class', 'graph-2d-contours').attr('aria-hidden', 'true');
+      var renderContours;
       var lineLayer = panRoot.append('g');
       var nodeLayer = panRoot.append('g');
 
@@ -7645,11 +7647,18 @@
         .style('fill', 'var(--text-muted)')
         .attr('pointer-events', 'none');
 
-      function renderPositions() {
+      function renderPositions(forceContours) {
         line
           .attr('x1', function (d) { return d.source.x; }).attr('y1', function (d) { return d.source.y; })
           .attr('x2', function (d) { return d.target.x; }).attr('y2', function (d) { return d.target.y; });
         nodeG.attr('transform', function (d) { return 'translate(' + d.x + ',' + d.y + ')'; });
+        if (renderContours && !inPerspective) renderContours(forceContours);
+      }
+
+      function initFlatContours() {
+        if (renderContours || !edges.length || !window.RNGraphPerspective?.createPreviewContours) return;
+        renderContours = window.RNGraphPerspective.createPreviewContours(contourLayer, d3, nodes, edges);
+        if (renderContours && !inPerspective) renderContours(true);
       }
 
       sim.on('tick', function () {
@@ -7659,7 +7668,7 @@
       sim.on('end', function () {
         if (inPerspective) return;
         nodeSize.resolveOverlaps2D(nodes, detailMiniNodeRadius);
-        renderPositions();
+        renderPositions(true);
       });
 
       function fitFlatView() {
@@ -7684,6 +7693,11 @@
       renderPositions();
       fitFlatView();
       setGraphHint(flatHint);
+      if (edges.length && !window.RNGraphPerspective) {
+        loadExternalAsset({ url: 'graph-perspective.js' }).then(initFlatContours).catch(function () {});
+      } else {
+        initFlatContours();
+      }
 
       if (flatButton && perspectiveButton && stage) {
         var wantsPerspective = false;
@@ -7700,7 +7714,7 @@
             setGraphHint('拖动节点 · 拖拽空白处旋转');
           } else {
             nodeSize.resolveOverlaps2D(nodes, detailMiniNodeRadius);
-            renderPositions();
+            renderPositions(true);
             fitFlatView();
             setGraphHint(flatHint);
           }
@@ -7721,6 +7735,7 @@
             if (!window.RNGraphPerspective) {
               setGraphHint('正在加载 3D 视角…');
               await loadExternalAsset({ url: 'graph-perspective.js' });
+              initFlatContours();
             }
             if (!wantsPerspective) return;
             if (!perspective) {
