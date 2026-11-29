@@ -87,6 +87,7 @@ flowchart LR
 - 用 SAGE 式重放对齐给自己的平台做一份执行器 gap 画像
 
 ### 推荐读什么
+- [Webots 的 ROS 2 闭环接入](../wiki/entities/webots.md) — 用差速小车逐层核对马达单位、消息类型、TF 与仿真时钟；连接口不等于对齐物理。
 - [System Identification](../wiki/concepts/system-identification.md)
 - [MuJoCo SysID（官方系统辨识工具箱）](../wiki/entities/mujoco-sysid.md) — Stage 1 动力学对齐实操入口：真机日志 + MjSpec + 有界最小二乘，检查惯量/阻尼/摩擦拟合与可辨识性
 - [Implicit / Explicit 执行器建模](../wiki/concepts/implicit-explicit-actuator-modeling.md) · [Armature 建模](../wiki/concepts/armature-modeling.md)

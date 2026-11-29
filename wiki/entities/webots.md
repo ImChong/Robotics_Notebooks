@@ -1,111 +1,124 @@
 ---
 type: entity
+project_id: webots
+code: https://github.com/cyberbotics/webots
+title_en: "Webots: 3D Robot Simulation and ROS 2 Closed-Loop Integration"
 tags: [sim2real, tooling, deployment, hmi-opensource-table, repo, linux-foundation]
-status: draft
-updated: 2026-11-18
-summary: "Webots：以桌面级三维仿真、传感器模型、控制器插件和多语言接口服务机器人原型验证，支持将同一控制程序连接模拟或真实设备；交互式场景编辑和较低部署门槛适合教育与系统联调。"
+status: complete
+updated: 2026-11-29
+summary: "桌面三维机器人仿真器；用 Webots 世界、设备和控制器搭建闭环，并借助独立的 webots_ros2 驱动让仿真与真机共享上层 ROS 2 接口。"
 related:
   - ../concepts/sim2real.md
-  - ../entities/isaac-lab.md
-  - ../entities/humanoid-motion-intelligence.md
+  - ./ros2-control.md
+  - ./isaac-lab.md
+  - ./humanoid-motion-intelligence.md
   - ../queries/hmi-opensource-projects-coverage.md
-  - ../entities/omnisim.md
+  - ./omnisim.md
   - ./tita-rl.md
 sources:
   - ../../sources/repos/webots.md
+  - ../../sources/repos/webots_ros2.md
+  - ../../sources/blogs/guyueju_webots_ros2_2026_11_29.md
   - ../../sources/repos/humanoid-motion-intelligence.md
   - ../../sources/repos/omnisim.md
+original:
+  - ../../sources/repos/webots.md
+  - ../../sources/repos/webots_ros2.md
+  - ../../sources/blogs/guyueju_webots_ros2_2026_11_29.md
 ---
 
-# Webots
-
-[Webots](https://github.com/cyberbotics/webots) 收录于具身智能研究室 [开源项目主表](https://github.com/RealXiaoze/humanoid-motion-intelligence/blob/main/%E8%AE%BA%E6%96%87%E4%B8%8E%E9%A1%B9%E7%9B%AE/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E4%B8%BB%E8%A1%A8.md) 的「工程与实机部署」分组，是本库为该入口建立的独立详情节点。
+# Webots：三维机器人仿真与 ROS 2 闭环接入
 
 ## 一句话定义
 
-以桌面级三维仿真、传感器模型、控制器插件和多语言接口服务机器人原型验证，支持将同一控制程序连接模拟或真实设备；交互式场景编辑和较低部署门槛适合教育与系统联调。
+Webots 是可交互编辑世界、传感器和控制器的三维仿真器；`webots_ros2` 是独立维护的 ROS 2 桥，能让上层导航或控制节点通过明确接口连接仿真设备。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| Sim2Real | Simulation to Real | 仿真到真机部署主线 |
-| RL | Reinforcement Learning | 训练与评测常用框架 |
-| API | Application Programming Interface | 仿真/中间件编程接口 |
-| SDK | Software Development Kit | 真机与工具链开发套件 |
+| --- | --- | --- |
+| ROS | Robot Operating System | 消息、服务与工具链 |
+| URDF | Unified Robot Description Format | 机器人结构、惯性、视觉和碰撞描述 |
+| TF | Transform Framework | 带时间戳的坐标系变换 |
+| RTF | Real-Time Factor | 仿真时间相对墙钟的推进倍率 |
 
 ## 为什么重要
 
-- **主表工程定位清晰**：该条目被放在「工程与实机部署」下，说明它服务的是这条人形运动智能问题链上的具体环节，而不是泛泛的链接收藏。
-- **可对照开源边界**：主表已概括其可复现范围（训练/推理/部署或仅方法页）；选型时应先读本页「开源状态」，再回官方 README / 项目页核对许可证与平台支持。
-- **便于知识库交叉引用**：独立节点让路线图、对比页与 ingest 日志可以稳定链接，避免只在策展列表里「点名」却无法下钻。
+同一个[导航方法](../methods/a-star.md)可以接仿真或物理底盘，前提是约定输入和输出，而不是依赖特定模拟器的轮子 API。仿真先隔离话题、坐标、控制方向等集成错误，再按 [Sim2Real](../concepts/sim2real.md) 核对真实延迟、滑移与传感器偏差。
 
-## 核心原理
+## 主要技术路线（核心机制）
 
-### 在技术路线中的位置
+- **场景与设备分离。** `.wbt` 包含世界、`Robot`、`Solid` 和马达/传感器；视觉外观与 `boundingObject` 碰撞几何分开。URDF 可用于导入或挂接驱动描述，但要复核关节轴、碰撞与惯性，转换不等于模型已对齐。
+- **闭环接口由插件定义。** 以官方 TurtleBot3 示例为例，桥接 URDF 配置雷达的 `/scan`，启动文件配置差速控制器的命令和里程计重映射。该工程通过 [ros2_control](./ros2-control.md) 驱动速度接口，不要求上层回调直接访问模拟马达。
+- **区分不同周期。** 世界 `basicTimeStep` 是仿真步进尺度；控制更新率、传感器采样、ROS 2 定时器和墙钟 RTF 是不同量。调试时用 `/clock`、`use_sim_time` 和消息时间戳确认实际刷新。
 
-| 字段 | 内容 |
-|------|------|
-| 主表分组 | 工程与实机部署 |
-| 官方入口 | https://github.com/cyberbotics/webots |
-| 开源状态（据主表） | 已开源（以官方仓库 README 为准） |
-
-主表给出的技术定位可压缩为：
-
-> 以桌面级三维仿真、传感器模型、控制器插件和多语言接口服务机器人原型验证，支持将同一控制程序连接模拟或真实设备；交互式场景编辑和较低部署门槛适合教育与系统联调。
-
-阅读时建议抓住三点：**(1) 输入是什么数据或观测；(2) 输出是参考轨迹、策略、数据还是中间件能力；(3) 公开材料能否支撑训练/部署复现。**
-
-### 流程直觉（对照主表叙事）
+### 流程总览
 
 ```mermaid
 flowchart LR
-  A["上游数据 / 观测 / 配置"] --> B["Webots"]
-  B --> C["下游策略 / 部署 / 评测"]
+    WORLD["世界与机器人：关节、碰撞、传感器"] --> BRIDGE["Webots 驱动与插件"]
+    BRIDGE --> OBS["激光、里程计和 TF"]
+    OBS --> CTRL["ROS 2 导航或控制节点"]
+    CTRL --> CMD["速度命令"]
+    CMD --> BRIDGE
+    BRIDGE --> MOTOR["轮关节速度接口"]
+    MOTOR --> WORLD
 ```
 
-具体模块边界以官方文档为准；本页不替代 README。
+## 源码运行时序图
+
+以下对齐 [固定版本的官方 TurtleBot3 实现](../../sources/repos/webots_ros2.md)，不是公众号片段的运行路径。
+
+```mermaid
+sequenceDiagram
+    participant L as robot_launch.py
+    participant W as WebotsLauncher 与世界
+    participant D as WebotsController 与 WebotsNode
+    participant C as ros2_control 与差速控制器
+    participant N as ROS 2 上层节点
+    L->>W: 启动 turtlebot3_burger_example.wbt 与 Supervisor
+    L->>D: 连接 TurtleBot3Burger 并提供 URDF 与控制参数
+    D-->>L: 控制器连接后启动差速控制器和关节状态广播
+    loop 仿真步进
+        D->>W: wb_robot_step
+        W-->>D: 更新传感器及关节状态
+        D-->>N: 雷达插件发布 scan
+        N->>C: 发送重映射的速度命令
+        D->>C: 控制插件执行周期门控的 read、update、write
+        C->>W: 通过硬件接口写轮关节速度
+        C-->>N: 反馈里程计和控制器配置的 TF
+    end
+```
 
 ## 工程实践
 
-1. **先核入口类型**：若是 GitHub/Gitee 仓库，从 README 的安装、训练与部署章节入手；若是项目页/论文，先确认是否已挂代码或权重。
-2. **对齐本体与接口**：人形项目需核对关节顺序、控制频率、观测契约与仿真后端（Isaac / MuJoCo 等）是否与本机栈一致。
-3. **按主表定位做消融**：主表强调的可分拆实验切口（例如只换重定向约束、只换部署层）应优先验证，避免一上来全链路重训。
-4. **记录开源边界**：若仅有权重、Sim2Sim 或说明文档，不要假设训练管线可复现。
-
-| 检查项 | 建议 |
-|--------|------|
-| 许可与星标时效 | 以官方仓库页面为准 |
-| 支持机器人 / 仿真 | 读 assets 与 task 配置 |
-| 真机入口 | 查找 SDK、ROS、ONNX/JIT 导出说明 |
-
-独立 fork：[OmniSim](./omnisim.md)（OmniLink，Apache-2.0）在 Webots 世界/控制器树上换成 **Newton 唯一物理** 与 HTTP/MCP 代理面；不隶属 Cyberbotics。选型时把「教育/联调桌面仿真」留在本页，「编码代理驱动场景」看 OmniSim。
+1. **先跑官方差速包。** 在匹配的 ROS 2 与 Webots 环境安装示例包后执行 `ros2 launch webots_ros2_turtlebot robot_launch.py`。用 `ros2 topic info /cmd_vel` 确认实际类型，再检查 `/scan`、`/odom`、`/clock` 和 TF；按发行版与配置区分 `Twist` 和 `TwistStamped`，不要仅凭话题名判断。
+2. **先验方向再闭环。** 若自行实现差速控制，轮半径为 r、轮距为 L 时，左右轮角速度分别是 (v−ωL/2)/r 和 (v+ωL/2)/r。前半式的分子是 m/s，不是马达 `setVelocity` 要的 rad/s。还需核对左/右轮关节方向与限速。
+3. **排查无数据与坐标错误。** 检查设备名、enable、参数和订阅条件。例如示例雷达设有 `alwaysOn=false`，不能把无订阅的空闲状态直接判成驱动失效；检查雷达 frame、odom 至机身的 TF、时间戳与重复发布者。
+4. **区分启用和可运行。** 古月居的 Python 片段仅算差速并打印，马达调用为注释，不能作为完整驱动。本文核对官方运行链路和配置，未在本次入库实际启动 ROS 2/Webots。
+5. **开源状态。** Webots 主仓与 ROS 2 桥均公开，具体支持版本和安装方式以各自官方文档为准。
 
 ## 局限与风险
 
-- **主表是策展摘要**：细节、指标与许可以一手来源为准；本页只做知识库节点与导航。
-- **开源状态可能变化**：标为待发布的项目后续可能放码；已开源仓库也可能拆分或迁移路径。
-- **不要与同名论文页混淆**：若本库另有 `paper-*` 深读页，以论文页承载方法细节，本实体页侧重工程入口与选型。
+- 话题名称相同并不保证消息类型、单位、坐标和 QoS 一致。迁移实机还要单独校准轮半径、有效轮距、电机响应、传感器位置及噪声。
+- 简化碰撞几何可减轻计算负担，但可能改变接触或稳定性。不要用更高渲染帧率推断控制更快。
+- [OmniSim](./omnisim.md) 是 Webots 的独立 fork，以 Newton 和 HTTP/MCP 为重点，不等同于 Cyberbotics 的 ROS 2 接入方案。
 
 ## 关联页面
 
-- [sim2real](../concepts/sim2real.md)
-- [isaac-lab](../entities/isaac-lab.md)
-- [Humanoid Motion Intelligence](./humanoid-motion-intelligence.md)
-- [开源主表覆盖索引](../queries/hmi-opensource-projects-coverage.md)
-- [OmniSim](./omnisim.md) — Webots 独立 fork：Newton + HTTP/MCP
-- [tita_rl](./tita-rl.md) — TITA 官方 RL 的 Webots sim2sim 下游仓
-- [PID Control（比例-积分-微分控制）](../methods/pid-control.md) — 用可解释的反馈控制原型检查模拟与真实设备的响应差异。
-- [A* 全局路径规划](../methods/a-star.md) — 在移动机器人场景中，可用网格路径搜索验证地图到导航控制的接口。
+- [Sim2Real](../concepts/sim2real.md) · [Sim2Real 纵深 Stage 1](../../roadmap/depth-sim2real.md)
+- [ros2_control](./ros2-control.md) · [PID 控制](../methods/pid-control.md)
+- [Isaac Lab](./isaac-lab.md) · [tita_rl 的 Webots 仿真链路](./tita-rl.md)
+- [Humanoid Motion Intelligence](./humanoid-motion-intelligence.md) · [开源主表覆盖索引](../queries/hmi-opensource-projects-coverage.md)
 
 ## 参考来源
 
-- [Webots 来源归档](../../sources/repos/webots.md)
-- [Humanoid Motion Intelligence 仓库归档](../../sources/repos/humanoid-motion-intelligence.md)
-- [OmniSim 仓库归档](../../sources/repos/omnisim.md) — Webots 独立 fork
-- [开源项目主表（上游）](https://github.com/RealXiaoze/humanoid-motion-intelligence/blob/main/%E8%AE%BA%E6%96%87%E4%B8%8E%E9%A1%B9%E7%9B%AE/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E4%B8%BB%E8%A1%A8.md)
+- [Webots 官方仓与历史策展归档](../../sources/repos/webots.md)
+- [Webots ROS 2 官方源码](../../sources/repos/webots_ros2.md)
+- [古月居 ROS 2 仿真实战正文核对](../../sources/blogs/guyueju_webots_ros2_2026_11_29.md)
+- [OmniSim 独立来源归档](../../sources/repos/omnisim.md)
 
 ## 推荐继续阅读
 
-- [官方入口](https://github.com/cyberbotics/webots)
-- [Humanoid Motion Intelligence 知识库实体页](./humanoid-motion-intelligence.md)
+- [ROS 2 Humble Webots 入门（官方文档源）](https://github.com/ros2/ros2_documentation/blob/humble/source/Tutorials/Advanced/Simulators/Webots/Setting-Up-Simulation-Webots-Basic.rst)
+- [Webots ROS 2 官方源码与文档索引](https://github.com/cyberbotics/webots_ros2)
