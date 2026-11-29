@@ -207,6 +207,7 @@ flowchart LR
 - 挑一类长尾失败（滑脱、遮挡、错抓），用生成式增强补 200 条，验证补的是不是模型真正缺的分布
 
 ### 推荐读什么
+- [DemoFoundry](../wiki/entities/paper-demofoundry-photorealistic-robot-data.md) — 以物理仿真提供动作监督，再用生成渲染补外观；对照仅仿真示范的训练效果。
 - [TouchTwin：真实触觉约束的数据增广](../wiki/entities/paper-touchtwin-2611-17619.md)：同步真实触觉与 MuJoCo 物理回放，扩充有力标签的示范。
 - [Dex-X Force：力标签仿真抓举轨迹](../wiki/entities/dataset-dexx-force.md) — 仿真策略生成五指三维接触力；区分目标物体与桌面接触，并按父参考和物体划分数据。
 - [RoboTryOn：人类视频合成带动作标签的灵巧机器人示范](../wiki/entities/paper-robotryon.md) — Stage 4 人视频→机器人数据的生成式路线；重点验收视频真实性、IDM 动作回放、腕部 IK 与数据成本（训练仍需本体机器人数据）。

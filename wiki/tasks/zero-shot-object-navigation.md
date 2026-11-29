@@ -2,7 +2,7 @@
 type: task
 tags: [task, objectnav, zero-shot, navigation, embodied-ai, open-vocabulary, habitat, vln]
 status: complete
-updated: 2026-11-22
+updated: 2026-11-29
 related:
   - ./vision-language-navigation.md
   - ../entities/paper-travexplorer.md
@@ -141,6 +141,8 @@ flowchart TB
 - **开源参差：** TravExplorer / ZONDA 等方法页需核对代码是否真正可跑。
 
 ## 关联页面
+
+- [Memory Is Not Ground Truth](../entities/paper-memory-is-not-ground-truth.md)：把语义记忆是否可信与是否仍适合做导航目标分开，避免重复漏检被当成独立证据。
 
 - [视觉–语言导航](./vision-language-navigation.md)
 - [TravExplorer](../entities/paper-travexplorer.md)

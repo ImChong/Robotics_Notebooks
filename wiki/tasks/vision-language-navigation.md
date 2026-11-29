@@ -2,7 +2,7 @@
 type: task
 tags: [vln, navigation, embodied-ai, vision-language, matterport]
 summary: "视觉–语言导航（VLN）要求智能体在三维环境中依据自然语言指令执行一系列离散或连续动作到达目标，是连接语言理解与空间运动规划的基准任务。"
-updated: 2026-11-26
+updated: 2026-11-29
 status: complete
 related:
   - ../entities/paper-agentic-2609-27720.md
@@ -300,6 +300,8 @@ flowchart LR
 [SuperMap](../entities/paper-supermap.md)（CMU AirLab，RSS 2026）用高频几何 SLAM 与异步开放词汇感知维护物体身份、空间关系和时间历史，为语言导航提供查询式 4D 场景图。截至 2026-10-02，官方仓库已公开，但可运行源码待发布。
 
 ## 关联页面
+
+- [AlphaNav](../entities/paper-alphanav-route-bearing-vln.md)：小模型直接输出机身方位并用策略访问样本训练，不要求路点落在画面内。
 
 - [Query：具身大模型分类学选型闭环知识链](../queries/embodied-fm-taxonomy-loop.md) — VLN 是五层选型闭环的 **② 空间导航层**：在 VLM 语义之上加空间移动分支（`VLN ⊂ VLA`），仅底盘导航、无力控/操作，任务只需移动时比整套 VLA 更省更可解释
 - [Habitat-Sim](../entities/habitat-sim.md) — Meta 高速具身仿真宿主（HM3D/MP3D ObjectNav、VLN-CE 等；MIT；v0.3.4 后不再官方主动维护）
