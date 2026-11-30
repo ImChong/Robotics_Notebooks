@@ -2,7 +2,7 @@
 type: method
 tags: [sim2real, simulation, robotics]
 status: complete
-updated: 2026-11-26
+updated: 2026-11-30
 summary: "将仿真中的感知模型或控制策略接入真实系统，逐项测量、缩小并验证实际迁移误差。"
 sources:
   - ../../sources/papers/tan_quadruped_sim2real_reading_arxiv_1804_10332.md
@@ -69,5 +69,7 @@ flowchart LR
 - [Tan 等人的四足 Sim2Real 一手资料归档](../../sources/papers/tan_quadruped_sim2real_reading_arxiv_1804_10332.md)
 
 ## 推荐继续阅读
+
+- [Vedder：机器人学习的最后一项研究议程](../entities/article-vedder-end-of-robot-learning.md)：比较三类后训练环境的采样与复位成本；研究观点需要真机留出集检验。
 
 - [Tan 等人的四足 Sim2Real 原文](https://arxiv.org/html/1804.10332v2)

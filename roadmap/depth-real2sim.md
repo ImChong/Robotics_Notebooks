@@ -227,6 +227,8 @@ flowchart LR
 **方向 A：像素世界模型 vs 物理引擎孪生**
 - [视频即仿真（Video-as-Simulation）](../wiki/concepts/video-as-simulation.md) 用交互式视频预测器代替刚体引擎做像素级反事实演练，与本路线的**物理引擎孪生**是两条不同范式；[Agentic Real2Sim](../wiki/entities/paper-agentic-real2sim.md) 的产物是**物理引擎 episode**，不是像素 rollout——勿混谈
 
+- [Vedder：机器人学习的最后一项研究议程](../wiki/entities/article-vedder-end-of-robot-learning.md) 用同初态复位、接触可信度与迁移验收对照真机、学习型模拟器和传统物理引擎。它是研究观点，不是统一评测排名。
+
 **方向 B：三组核心选型**
 - 接触动力学 vs 光真实感：[CRISP vs GS-Playground](../wiki/comparisons/crisp-vs-gs-playground-real2sim.md)（可串联）
 - 场景孪生 vs episode 孪生：[SimFoundry](../wiki/entities/paper-simfoundry-real2sim-scene-generation.md)（场景+cousins+Pearson/MMRV）vs [Agentic Real2Sim](../wiki/entities/paper-agentic-real2sim.md)（episode twin+VLM 编排+回放成功）
