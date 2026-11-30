@@ -278,6 +278,7 @@
     var customMeshesInstalled = false;
     var meshInstallScheduled = false;
     var pendingFirstShowKick = false;
+    var initialFrameFitted = false;
     var initialFitDone = false;
     // 引擎 tick 计数（每次 graphData / reheat 后由库从 alpha=1 重新衰减，这里只用于首次取景与标签就绪）
     var engineTicks = 0;
@@ -524,6 +525,11 @@
         engineTicks += 1;
         engineRunning = true;
         if (idlePaused) wakeRender();
+        // 首个 tick 会把继承自 2D 画布的坐标移到 3D 力中心。此时按节点坐标取景，
+        // 相机和随后绘制的首帧使用同一组坐标，避免节点群滑进左下角。
+        if (!initialFrameFitted && !initialFitDone && !container.hidden && !timelineActive()) {
+          initialFrameFitted = zoomFitToNodes(0, { centerOnNodes: true });
+        }
         // 慢设备上引擎每帧只跑 1 tick，等 alpha 自然衰减到阈值可能要一两分钟；
         // 跑够 INITIAL_FIT_TICKS 时布局骨架已成型，先取景，不等停机。
         if (!initialFitDone && engineTicks >= INITIAL_FIT_TICKS && initialFitRunner) initialFitRunner();
@@ -1784,54 +1790,51 @@
     }
 
     function bboxFromNodeData(nodeFilter) {
-      var filterFn = nodeFilter || function () { return true; };
+      var visible = hasActiveFilter() ? getVisibleNodeIds() : null;
       var minX = Infinity;
       var maxX = -Infinity;
       var minY = Infinity;
       var maxY = -Infinity;
       var minZ = Infinity;
       var maxZ = -Infinity;
+      var sumX = 0;
+      var sumY = 0;
+      var sumZ = 0;
       var count = 0;
-      nodes3d.forEach(function (n) {
-        if (!filterFn(n) || n.x == null || n.y == null || n.z == null) return;
-        var r = sphereRadiusFor(n) + 4;
-        count += 1;
+      graph.graphData().nodes.forEach(function (n) {
+        if ((visible && !visible.has(n.id)) || (nodeFilter && !nodeFilter(n))) return;
+        if (!Number.isFinite(n.x) || !Number.isFinite(n.y) || !Number.isFinite(n.z)) return;
+        var r = sphereRadiusFor(n) + 12;
         minX = Math.min(minX, n.x - r);
         maxX = Math.max(maxX, n.x + r);
         minY = Math.min(minY, n.y - r);
         maxY = Math.max(maxY, n.y + r);
         minZ = Math.min(minZ, n.z - r);
         maxZ = Math.max(maxZ, n.z + r);
+        sumX += n.x;
+        sumY += n.y;
+        sumZ += n.z;
+        count += 1;
       });
-      if (!count || !isFinite(minX)) return null;
-      return { x: [minX, maxX], y: [minY, maxY], z: [minZ, maxZ] };
-    }
-
-    function bboxSpan(bbox) {
-      if (!bbox) return 0;
-      var halfX = (bbox.x[1] - bbox.x[0]) / 2;
-      var halfY = (bbox.y[1] - bbox.y[0]) / 2;
-      var halfZ = (bbox.z[1] - bbox.z[0]) / 2;
-      return Math.sqrt(halfX * halfX + halfY * halfY + halfZ * halfZ);
-    }
-
-    function inflateBbox(bbox) {
-      // bbox 已含节点半径；仅留极小呼吸空间，避免与 fitCameraToBbox 的边距重复叠加。
-      var pad = 8;
+      if (!count) return null;
       return {
-        x: [bbox.x[0] - pad, bbox.x[1] + pad],
-        y: [bbox.y[0] - pad, bbox.y[1] + pad],
-        z: [bbox.z[0] - pad, bbox.z[1] + pad],
+        x: [minX, maxX], y: [minY, maxY], z: [minZ, maxZ],
+        centroid: { x: sumX / count, y: sumY / count, z: sumZ / count },
       };
     }
 
-    function fitCameraToBbox(bbox, duration) {
-      if (!graph || !bbox) return false;
-      var cx = (bbox.x[0] + bbox.x[1]) / 2;
-      var cy = (bbox.y[0] + bbox.y[1]) / 2;
-      var cz = (bbox.z[0] + bbox.z[1]) / 2;
-      var halfX = Math.max((bbox.x[1] - bbox.x[0]) / 2, 8);
-      var halfY = Math.max((bbox.y[1] - bbox.y[0]) / 2, 8);
+    function fitCameraToBbox(bbox, duration, centerOnNodes) {
+      var lookAt = centerOnNodes ? bbox.centroid : {
+        x: (bbox.x[0] + bbox.x[1]) / 2,
+        y: (bbox.y[0] + bbox.y[1]) / 2,
+        z: (bbox.z[0] + bbox.z[1]) / 2,
+      };
+      var cx = lookAt.x;
+      var cy = lookAt.y;
+      var cz = lookAt.z;
+      // 首次取景把节点群的质心放在画面中央，并按较远一侧留足空间。
+      var halfX = Math.max(cx - bbox.x[0], bbox.x[1] - cx);
+      var halfY = Math.max(cy - bbox.y[0], bbox.y[1] - cy);
 
       var view = measureContainerSize(container);
       var cam3d = graph.camera();
@@ -1845,7 +1848,6 @@
       var distH = (halfX + pad) / Math.tan(hFov / 2);
       var dist = Math.max(distV, distH, 32);
 
-      var lookAt = { x: cx, y: cy, z: cz };
       var cur = graph.cameraPosition();
       var dx = cur.x - cur.lookAt.x;
       var dy = cur.y - cur.lookAt.y;
@@ -1872,33 +1874,15 @@
         invalidateCommunityLabelScaleCache();
         syncCommunityLabelPositions();
       }
-      return true;
     }
 
-    function zoomFitToNodes(duration, nodeFilter) {
-      if (!graph) return;
-      var filterFn = nodeFilter || function () { return true; };
-      var sceneBbox = graph.getGraphBbox(filterFn);
-      var dataBbox = bboxFromNodeData(filterFn);
-      var bbox = dataBbox || sceneBbox;
-      if (sceneBbox && dataBbox) {
-        var sceneSpan = bboxSpan(sceneBbox);
-        var dataSpan = bboxSpan(dataBbox);
-        // 力模拟首帧前三维对象常堆在原点；数据坐标已展开时优先信 scene bbox。
-        if (sceneSpan >= dataSpan * 0.25) bbox = sceneBbox;
-        else bbox = dataBbox;
-      }
-      if (bbox) bbox = inflateBbox(bbox);
-      if (!fitCameraToBbox(bbox, duration)) {
-        var durationMs = duration == null ? 650 : duration;
-        beginFitLabelZoomLock(null, durationMs);
-        graph.zoomToFit(durationMs, graphFitPadPx() / 2, filterFn);
-        if (durationMs <= 0) {
-          captureBaselineCameraDist();
-          invalidateCommunityLabelScaleCache();
-          syncCommunityLabelPositions();
-        }
-      }
+    function zoomFitToNodes(duration, opts) {
+      if (!graph) return false;
+      // onEngineTick 执行时，场景对象的位置仍是上一帧。
+      var bbox = bboxFromNodeData(opts && opts.nodeFilter);
+      if (!bbox) return false;
+      fitCameraToBbox(bbox, duration, opts && opts.centerOnNodes);
+      return true;
     }
 
     function scheduleInitialFit(ms) {
@@ -1907,11 +1891,9 @@
       if (initialFitDone) return;
       var duration = ms == null ? 450 : ms;
       function runFit() {
-        if (!graph || initialFitDone) return;
+        if (!graph || container.hidden || initialFitDone || timelineActive()) return;
+        if (!zoomFitToNodes(duration, { centerOnNodes: true })) return;
         initialFitDone = true;
-        // 用基于节点数据坐标的安全 fit：库自带 zoomToFit 在场景对象尚未生成时
-        // （getGraphBbox 返回 null）会静默 no-op，首次切换易停在未取景的相机上。
-        zoomFitToNodes(duration);
         // 等相机飞行动画结束再记基线，否则社区标签 scale 会相对「半路距离」漂移
         window.setTimeout(function () {
           markLabelsLayoutReady();
@@ -2167,11 +2149,8 @@
           if (!graph) return;
           reheatAfterGraphData();
           syncViewport();
-          // 首次进入时先框住初始布局，便于观看力模拟震荡收敛全过程；收敛完成（onEngineStop）
-          // 后由 scheduleInitialFit 再适配一次最终结果。仅首次，re-entry/交互不触发。
-          if (!initialFitDone) zoomFitToNodes(0);
-          // 首帧取景后立刻记下基线，社区标签即可随后续滚轮缩放（不等 onEngineStop）
-          captureBaselineCameraDist();
+          // 返回 3D 时继续使用原相机，社区标签沿用当前相机距离作为缩放基线。
+          if (initialFitDone) captureBaselineCameraDist();
           // 默认渲染把 nodeOpacity 当标量，传入函数会得到 NaN 不透明度（节点全透明不可见）。
           // 装上自定义 mesh 后由 createNodeMesh / updateNodeMeshes 写入逐节点数值不透明度。
           scheduleCustomMeshInstall(function () {
@@ -2272,7 +2251,9 @@
       timelineFit: function (ms) {
         if (timelineRevealedIds === null) return;
         // beginFitLabelZoomLock 在 fitCameraToBbox 内处理基线与飞行期锁定
-        zoomFitToNodes(ms == null ? 500 : ms, function (n) { return timelineRevealedIds.has(n.id); });
+        zoomFitToNodes(ms == null ? 500 : ms, {
+          nodeFilter: function (n) { return timelineRevealedIds.has(n.id); },
+        });
         syncLabels();
       },
 
@@ -2341,7 +2322,9 @@
 
       fitToVisible: function (ms) {
         var visible = getVisibleNodeIds();
-        zoomFitToNodes(ms == null ? 650 : ms, function (n) { return visible.has(n.id); });
+        zoomFitToNodes(ms == null ? 650 : ms, {
+          nodeFilter: function (n) { return visible.has(n.id); },
+        });
       },
 
       focusNode: function (node, ms) {
