@@ -32,6 +32,6 @@
   global.OrgRouteOrder = {
     date: routeDate,
     compare: compare,
-    sort: function (orgs) { return (orgs || []).slice().sort(compare); }
+    sort: function (orgs) { return (orgs || []).toSorted(compare); }
   };
 })(window);

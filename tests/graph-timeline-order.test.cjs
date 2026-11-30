@@ -5,9 +5,9 @@ const { resolve } = require('node:path');
 const { test } = require('node:test');
 const vm = require('node:vm');
 
-const source = readFileSync(resolve(__dirname, '../docs/graph.html'), 'utf8');
-const start = source.indexOf('    // 时序时钟：默认 git 首次加入日（added）');
-const end = source.indexOf('    // 同步进度文本 + 进度条 + 顶部计数', start);
+const source = readFileSync(resolve(__dirname, '../docs/graph-page.js'), 'utf8');
+const start = source.indexOf('// 时序时钟：默认 git 首次加入日（added）');
+const end = source.indexOf('// 同步进度文本 + 进度条 + 顶部计数', start);
 assert.ok(start >= 0 && end > start, 'timeline sort helpers are located');
 
 function loadSort(recencyIncludeMaintained) {
@@ -92,10 +92,10 @@ test('graph.html no longer sorts the timeline by frontmatter/mtime recency', () 
 
 test('teardown interrupts node-circle pop-in so fill-opacity cannot snap back to 0', () => {
   const teardown = source.slice(
-    source.indexOf('    function teardownTimelineMode()'),
-    source.indexOf('    function exitTimelineMode()')
+    source.indexOf('function teardownTimelineMode()'),
+    source.indexOf('function exitTimelineMode()')
   );
   assert.match(teardown, /node\.select\('\.node-circle'\)\.interrupt\(\)/);
   assert.match(teardown, /syncGraphDomFromSimulation\(\)/);
-  assert.match(source, /function enterTimelineMode\(\) \{\n {6}if \(timelineAnimating\) return;/);
+  assert.match(source, /function enterTimelineMode\(\) \{\n {4}if \(timelineAnimating\) return;/);
 });

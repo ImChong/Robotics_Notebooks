@@ -28,17 +28,50 @@ const tick = () => new Promise(setImmediate);
 function harness(fetcher, runtime = false) {
   const calls = [], timers = new Map(), renders = [];
   let timerId = 0;
+  function setMockTimeout(fn) {
+    const id = ++timerId;
+    timers.set(id, () => {
+      timers.delete(id);
+      fn();
+    });
+    return id;
+  }
+  function clearMockTimeout(id) {
+    timers.delete(id);
+  }
+  const MockAbortSignal = {
+    timeout(ms) {
+      const ac = new AbortController();
+      const tid = setMockTimeout(() => {
+        const err = new Error('The operation timed out.');
+        err.name = 'TimeoutError';
+        ac.abort(err);
+      }, ms);
+      ac.signal._mockTimeoutId = tid;
+      return ac.signal;
+    },
+  };
   const button = { disabled: false, addEventListener(_event, fn) { this.click = fn; } };
-  const summary = { innerHTML: '', querySelector: () => button };
-  const elements = { detailTitle: {}, detailSummary: summary, detailContent: { innerHTML: '' } };
+  const summary = { innerHTML: '', replaceChildren() { this.innerHTML = ''; }, querySelector: () => button };
+  const elements = {
+    detailTitle: { innerHTML: '', replaceChildren() { this.innerHTML = ''; } },
+    detailSummary: summary,
+    detailContent: { innerHTML: '', replaceChildren() { this.innerHTML = ''; } },
+  };
   const context = vm.createContext({
-    Map, URLSearchParams, AbortController,
+    Map, URLSearchParams, AbortController, AbortSignal: MockAbortSignal,
     window: {
       location: { search: '?id=entity-demo', hash: '' },
-      setTimeout: (fn) => { timers.set(++timerId, fn); return timerId; },
-      clearTimeout: (id) => timers.delete(id),
+      setTimeout: setMockTimeout,
+      clearTimeout: clearMockTimeout,
     },
-    fetch: async (url, options) => { calls.push(url); return fetcher(url, options, calls); },
+    fetch: (url, options) => {
+      calls.push(url);
+      const tid = options && options.signal && options.signal._mockTimeoutId;
+      return Promise.resolve(fetcher(url, options, calls)).finally(() => {
+        if (tid) clearMockTimeout(tid);
+      });
+    },
     document: { getElementById: (id) => elements[id] || null },
     removeLoadingState() {}, escapeHtml: (s) => s,
     renderDetailPage: (data) => renders.push(data),

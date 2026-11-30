@@ -6,12 +6,13 @@ const vm = require('node:vm');
 const { JSDOM } = require('jsdom');
 
 const page = readFileSync(resolve(__dirname, '../docs/star-history.html'), 'utf8');
+const starHistoryJs = readFileSync(resolve(__dirname, '../docs/star-history.js'), 'utf8');
 const tooltip = readFileSync(resolve(__dirname, '../docs/graph-tooltip.js'), 'utf8');
 const typeLabels = readFileSync(resolve(__dirname, '../docs/wiki-type-labels.js'), 'utf8');
-const loaderStart = page.indexOf('      function getJSON(');
-const loaderEnd = page.indexOf('      var touch =', loaderStart);
+const loaderStart = starHistoryJs.indexOf('function getJSON(');
+const loaderEnd = starHistoryJs.indexOf('var touch =', loaderStart);
 assert.ok(loaderStart >= 0 && loaderEnd > loaderStart, 'star-history loader slice markers missing');
-const loaders = page.slice(loaderStart, loaderEnd);
+const loaders = starHistoryJs.slice(loaderStart, loaderEnd);
 
 const graph = {
   nodes: [
@@ -239,8 +240,7 @@ function bootTrendDom(url, days) {
   w.eval(readFileSync(resolve(__dirname, '../docs/depth-filters.js'), 'utf8'));
   w.eval(readFileSync(resolve(__dirname, '../docs/org-route-order.js'), 'utf8'));
   w.eval(typeLabels);
-  const scripts = Array.from(w.document.querySelectorAll('script:not([src])'));
-  w.eval(scripts.at(-1).textContent);
+  w.eval(starHistoryJs);
   return { w, plotCalls };
 }
 

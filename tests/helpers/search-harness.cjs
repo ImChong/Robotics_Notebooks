@@ -14,6 +14,7 @@ function element() {
   return {
     value: '', innerHTML: '', handlers: {},
     addEventListener(name, fn) { this.handlers[name] = fn; },
+    replaceChildren() { this.innerHTML = ''; },
     querySelectorAll() { return []; }, focus() {}, scrollIntoView() {},
   };
 }
@@ -23,8 +24,29 @@ function searchHarness(fetchIndex, fetchCommunity = async () => response({ nodes
   const timers = new Map();
   const idleCallbacks = [];
   let timerId = 0;
+  function setMockTimeout(fn, delay) {
+    const id = ++timerId;
+    timers.set(id, { fn, delay });
+    return id;
+  }
+  function clearMockTimeout(id) {
+    timers.delete(id);
+  }
+  const MockAbortSignal = {
+    timeout(ms) {
+      const ac = new AbortController();
+      const tid = setMockTimeout(() => {
+        timers.delete(tid);
+        const err = new Error('The operation timed out.');
+        err.name = 'TimeoutError';
+        ac.abort(err);
+      }, ms);
+      ac.signal._mockTimeoutId = tid;
+      return ac.signal;
+    },
+  };
   const context = vm.createContext({
-    AbortController, URLSearchParams, Map, console,
+    AbortController, AbortSignal: MockAbortSignal, URLSearchParams, Map, console,
     searchInput: element(), searchResults: element(), communityFilter: element(),
     document: { addEventListener() {}, getElementById() { return null; } },
     window: {
@@ -33,12 +55,17 @@ function searchHarness(fetchIndex, fetchCommunity = async () => response({ nodes
       // 社区下拉经 main.js 的共享 link-graph 加载器取数（与首页 mini-graph 同一份）
       RNLinkGraph: { ensure: () => fetchCommunity().then((r) => r.json()) },
     },
-    setTimeout(fn, delay) { timers.set(++timerId, { fn, delay }); return timerId; },
-    clearTimeout(id) { timers.delete(id); },
+    setTimeout: setMockTimeout,
+    clearTimeout: clearMockTimeout,
     fetch(url, fetchOptions) {
-      if (url === 'search-index-lite.json') return fetchIndex(fetchOptions);
-      if (url === 'search-index.json') return (options.fetchFull || fetchIndex)(fetchOptions);
-      return fetchCommunity(fetchOptions);
+      const tid = fetchOptions && fetchOptions.signal && fetchOptions.signal._mockTimeoutId;
+      const p = url === 'search-index-lite.json'
+        ? fetchIndex(fetchOptions)
+        : url === 'search-index.json'
+          ? (options.fetchFull || fetchIndex)(fetchOptions)
+          : fetchCommunity(fetchOptions);
+      if (!tid) return p;
+      return Promise.resolve(p).finally(() => clearMockTimeout(tid));
     },
     escapeHtml: (s) => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;'),
     isRoadmapPageId: () => false, wikiTypeLabel: () => '概念',

@@ -213,7 +213,7 @@
     var communityLabelMap = {};
     var hasColorMap = Object.keys(communityFill).length > 0;
     var namedColorIdx = 0;
-    (gd.communities || []).slice().sort(function (a, b) {
+    (gd.communities || []).toSorted(function (a, b) {
       if (a.id === 'community-other') return 1;
       if (b.id === 'community-other') return -1;
       var sizeDiff = (b.size || 0) - (a.size || 0);
@@ -285,7 +285,7 @@
         return false;
       }
 
-      var ranked = gd.nodes.slice().sort(function (a, b) {
+      var ranked = gd.nodes.toSorted(function (a, b) {
         return (degreeMap[b.id] || 0) - (degreeMap[a.id] || 0);
       });
       var topIds = new Set(

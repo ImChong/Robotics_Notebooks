@@ -232,11 +232,8 @@
 }
 
 /* 全站弹窗 / 抽屉遮罩：统一透明度、色调和模糊，底色为不支持 backdrop-filter 的回退 */
-.sponsor-dialog-backdrop,
-.mermaid-lightbox-backdrop,
 .sidebar-overlay,
 .home-nav-overlay,
-.roadmap-ltree-map-backdrop,
 #graph-legend-scrim,
 #filter-panel-scrim {
   background: var(--modal-backdrop-bg);
@@ -453,28 +450,41 @@ p { text-wrap: pretty; }
 .js-graph-btn .ui-icon {
   vertical-align: middle;
 }
-body.sponsor-dialog-open {
-  overflow: hidden;
-}
-.sponsor-dialog[hidden] {
-  display: none !important;
-}
 .sponsor-dialog {
   position: fixed;
   inset: 0;
+  margin: auto;
+  padding: 0;
+  width: min(calc(100vw - 48px), 340px);
+  height: fit-content;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 32px);
+  border: none;
+  background: transparent;
+  color: inherit;
   z-index: 1000;
+  overflow: visible;
+  opacity: 0;
+  transform: translateY(6px) scale(0.98);
+  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease), overlay 0.2s, display 0.2s;
+  transition-behavior: allow-discrete;
+}
+.sponsor-dialog[open] {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  opacity: 1;
+  transform: none;
 }
-.sponsor-dialog-backdrop {
-  position: absolute;
-  inset: 0;
+@starting-style {
+  .sponsor-dialog[open] {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
 }
 .sponsor-dialog-card {
   position: relative;
-  width: min(100%, 340px);
+  width: 100%;
   background: var(--surface-strong);
   border: 1px solid var(--border);
   border-radius: calc(var(--radius) + 4px);
@@ -1897,14 +1907,27 @@ button.home-wiki-heatmap-cell.is-active {
   color: var(--text);
 }
 .home-org-panel {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 10px;
   flex: 1;
 }
-.home-org-panel[hidden] { display: none; }
+.home-org-panel[hidden]:not([hidden="until-found"]) { display: none; }
+.home-org-panel[hidden="until-found"] {
+  position: absolute;
+  inset: 0 auto auto 0;
+  inline-size: 0;
+  block-size: 0;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  pointer-events: none;
+}
 .home-org-panel > h3 { margin: 0; line-height: 1.35; }
 .home-entry-route-links {
+  position: relative;
   display: grid;
   /* 高度动画只裁切外层卡片，不压缩列表；否则短列表会临时出现滚动条，
      胶囊列宽先缩小再恢复。收起时也不让 auto 外边距把已有按钮推向下方。 */
@@ -1955,8 +1978,21 @@ button.home-wiki-heatmap-cell.is-active {
   scrollbar-width: thin;
   scrollbar-color: color-mix(in srgb, var(--text-muted) 48%, transparent) transparent;
 }
-/* 折叠态的路线按钮必须真正隐藏（btn-secondary 的 display 会覆盖 UA 的 [hidden] 样式） */
-.home-entry-route-links a[hidden] { display: none; }
+/* 折叠态的路线按钮在视觉上折叠但不加 display:none/visibility:hidden，以支持 hidden="until-found" 站内 Ctrl+F 直达 */
+.home-entry-route-links a[hidden]:not([hidden="until-found"]) { display: none; }
+.home-entry-card .home-entry-route-links a.btn-secondary[hidden="until-found"] {
+  position: absolute;
+  inset: 0 auto auto 0;
+  inline-size: 0;
+  block-size: 0;
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
 /* 展开/收起按钮：复用 home-entry-link 的文字样式，去掉 button 默认外观并保持底部紧凑 */
 .home-route-toggle {
   align-self: flex-start;
@@ -2654,6 +2690,7 @@ button.home-wiki-heatmap-cell.is-active {
 }
 .detail-markdown-body .mermaid.mermaid-zoomable::after {
   content: '点击放大 · 滚轮/双指缩放 · 拖拽平移';
+  content: '点击放大 · 滚轮/双指缩放 · 拖拽平移' / '';
   position: absolute;
   right: 8px;
   bottom: 8px;
@@ -2675,38 +2712,50 @@ button.home-wiki-heatmap-cell.is-active {
 @media (hover: none) {
   .detail-markdown-body .mermaid.mermaid-zoomable::after {
     content: '轻触放大流程图';
+    content: '轻触放大流程图' / '';
     position: static;
     display: table;
     margin: .25rem auto 0;
     opacity: 1;
   }
 }
-.mermaid-lightbox[hidden] {
-  display: none !important;
-}
 .mermaid-lightbox {
   position: fixed;
   inset: 0;
+  margin: auto;
+  padding: 0;
+  width: min(92vw, 1200px);
+  height: min(88vh, calc(100dvh - 2.5rem));
+  max-width: calc(100vw - 1rem);
+  max-height: calc(100dvh - 1rem);
+  border: none;
+  background: transparent;
+  color: inherit;
   z-index: 10010;
+  box-sizing: border-box;
+  opacity: 0;
+  transform: scale(0.985);
+  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease), overlay 0.2s, display 0.2s;
+  transition-behavior: allow-discrete;
+}
+.mermaid-lightbox[open] {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.25rem;
-  box-sizing: border-box;
-  pointer-events: none;
+  opacity: 1;
+  transform: none;
 }
-.mermaid-lightbox-backdrop {
-  position: absolute;
-  inset: 0;
-  pointer-events: auto;
+@starting-style {
+  .mermaid-lightbox[open] {
+    opacity: 0;
+    transform: scale(0.985);
+  }
 }
 .mermaid-lightbox-panel {
   position: relative;
   z-index: 1;
-  width: min(92vw, 1200px);
-  height: min(88vh, calc(100dvh - 2.5rem));
-  max-width: 92vw;
-  max-height: 88vh;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
   margin: 0;
   padding: 3.25rem 1rem 1rem;
@@ -2829,9 +2878,6 @@ button.home-wiki-heatmap-cell.is-active {
 }
 @media (min-width: 900px) {
   .mermaid-lightbox {
-    padding: 0.5rem;
-  }
-  .mermaid-lightbox-panel {
     width: min(98vw, calc(100vw - 1rem));
     height: min(96vh, calc(100dvh - 1rem));
     max-width: calc(100vw - 1rem);
@@ -3684,6 +3730,18 @@ button.home-wiki-heatmap-cell.is-active {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   contain: inline-size;
+  background:
+    linear-gradient(to right, var(--surface-strong) 30%, transparent) left center,
+    linear-gradient(to left, var(--surface-strong) 30%, transparent) right center,
+    radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--shadow-tint) 22%, transparent), transparent) left center,
+    radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--shadow-tint) 22%, transparent), transparent) right center;
+  background-repeat: no-repeat;
+  background-size: 24px 100%, 24px 100%, 12px 100%, 12px 100%;
+  background-attachment: local, local, scroll, scroll;
+}
+.detail-markdown-body .table-scroll:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
 }
 .detail-markdown-body .table-scroll-hint {
   display: none;
@@ -3711,6 +3769,11 @@ button.home-wiki-heatmap-cell.is-active {
 .detail-markdown-body .table-scroll th {
   background: var(--bg-alt);
   font-weight: 600;
+}
+.detail-markdown-body .table-scroll thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
 }
 /* Inline code in tables: keep tokens on one line; wrapper scroll handles overflow */
 .detail-markdown-body .table-scroll th code,
@@ -4082,22 +4145,35 @@ button.home-wiki-heatmap-cell.is-active {
   min-width: 0;
 }
 /* 全局总览浮窗：全屏弹框 + 缩放/拖动视口，兼容鼠标拖滚、触屏单指平移/双指捏合与键盘导航 */
-body.roadmap-ltree-map-open {
-  overflow: hidden;
-}
-.roadmap-ltree-map[hidden] {
-  display: none;
-}
 .roadmap-ltree-map {
   position: fixed;
   inset: 0;
+  margin: auto;
+  padding: 0;
+  width: calc(100vw - 32px);
+  height: calc(100dvh - 32px);
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 32px);
+  border: none;
+  background: transparent;
+  color: inherit;
+  overflow: visible;
   z-index: 9500;
-  display: flex;
-  padding: 16px;
+  opacity: 0;
+  transform: scale(0.99);
+  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease), overlay 0.2s, display 0.2s;
+  transition-behavior: allow-discrete;
 }
-.roadmap-ltree-map-backdrop {
-  position: fixed;
-  inset: 0;
+.roadmap-ltree-map[open] {
+  display: flex;
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  .roadmap-ltree-map[open] {
+    opacity: 0;
+    transform: scale(0.99);
+  }
 }
 .roadmap-ltree-map-panel {
   position: relative;
@@ -4323,7 +4399,10 @@ body.roadmap-ltree-map-open {
 }
 @media (max-width: 640px) {
   .roadmap-ltree-map {
-    padding: 0;
+    width: 100vw;
+    height: 100dvh;
+    max-width: 100vw;
+    max-height: 100dvh;
   }
   .roadmap-ltree-map-panel {
     height: 100%;
@@ -6030,6 +6109,7 @@ a.card:active { transform: translateY(-1px); }
 }
 .kb-chat-md-body .mermaid.mermaid-zoomable::after {
   content: '点击放大';
+  content: '点击放大' / '';
   position: absolute;
   right: 6px;
   bottom: 6px;
@@ -6059,6 +6139,18 @@ a.card:active { transform: translateY(-1px); }
 .kb-chat-md-table-wrap {
   width: 100%;
   overflow-x: auto;
+  background:
+    linear-gradient(to right, var(--surface-strong) 30%, transparent) left center,
+    linear-gradient(to left, var(--surface-strong) 30%, transparent) right center,
+    radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--shadow-tint) 22%, transparent), transparent) left center,
+    radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--shadow-tint) 22%, transparent), transparent) right center;
+  background-repeat: no-repeat;
+  background-size: 20px 100%, 20px 100%, 10px 100%, 10px 100%;
+  background-attachment: local, local, scroll, scroll;
+}
+.kb-chat-md-table-wrap:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
 }
 .kb-chat-md-table {
   width: 100%;
@@ -6075,6 +6167,11 @@ a.card:active { transform: translateY(-1px); }
 .kb-chat-md-table th {
   font-weight: 600;
   background: var(--surface);
+}
+.kb-chat-md-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
 }
 .kb-chat-md-link {
   color: var(--accent);
@@ -6231,6 +6328,7 @@ a.kb-chat-citation-title:hover {
 }
 .kb-chat-citation-meta-item + .kb-chat-citation-meta-item::before {
   content: "·";
+  content: "·" / "";
   margin-right: 5px;
   opacity: 0.55;
 }
@@ -6331,9 +6429,11 @@ a.kb-chat-citation-passage:hover {
 }
 .kb-chat-citations.is-snippets-open .kb-chat-citation-passage:has(.kb-chat-citation-snippet) .kb-chat-citation-heading::after {
   content: "：";
+  content: "：" / "";
 }
 .kb-chat-citations.is-snippets-open[data-lang="en"] .kb-chat-citation-passage:has(.kb-chat-citation-snippet) .kb-chat-citation-heading::after {
   content: ": ";
+  content: ": " / "";
 }
 .kb-chat-citations.is-snippets-open .kb-chat-citation-snippet {
   display: inline;
@@ -8736,3 +8836,140 @@ body.page-discovery #discovery-hero.section {
     background-color: var(--accent-soft);
   }
 }
+
+/* ── Modern Web Guidance Tier A & B (#10, #11, #12, #18B) ──────────────────────── */
+.detail-markdown-body .skip-to-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 8px;
+  margin: 0.9rem 0 1.1rem;
+}
+.detail-markdown-body .skip-to-buttons .btn-secondary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 10px;
+  text-align: center;
+}
+.detail-markdown-body .skip-to-buttons .btn-secondary span {
+  font-size: 0.72rem;
+  opacity: 0.78;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: var(--modal-backdrop-bg);
+  -webkit-backdrop-filter: var(--modal-backdrop-blur);
+  backdrop-filter: var(--modal-backdrop-blur);
+}
+.sponsor-dialog::backdrop,
+.mermaid-lightbox::backdrop,
+.roadmap-ltree-map::backdrop {
+  opacity: 0;
+  transition: opacity 0.2s var(--ease), overlay 0.2s, display 0.2s;
+  transition-behavior: allow-discrete;
+}
+.sponsor-dialog[open]::backdrop,
+.mermaid-lightbox[open]::backdrop,
+.roadmap-ltree-map[open]::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  .sponsor-dialog[open]::backdrop,
+  .mermaid-lightbox[open]::backdrop,
+  .roadmap-ltree-map[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sponsor-dialog,
+  .mermaid-lightbox,
+  .roadmap-ltree-map,
+  .sponsor-dialog::backdrop,
+  .mermaid-lightbox::backdrop,
+  .roadmap-ltree-map::backdrop {
+    transition: none;
+    transform: none;
+  }
+}
+
+@property --btt-progress {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@keyframes rn-scroll-progress {
+  from { --btt-progress: 0; }
+  to { --btt-progress: 1; }
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .back-to-top,
+    .fab-main-toggle {
+      animation: rn-scroll-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+    .fab-stack-right .back-to-top.is-visible {
+      animation: fabSlideLeft 0.18s var(--ease) backwards, rn-scroll-progress linear both;
+      animation-timeline: auto, scroll(root block);
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .site-header,
+  .home-entry-card,
+  .home-hub-tab,
+  .home-org-tab,
+  .btn-primary,
+  .btn-secondary,
+  .sponsor-dialog-card,
+  .mermaid-lightbox-panel,
+  .roadmap-ltree-map-panel,
+  .kb-chat-panel,
+  .discovery-detail-popover,
+  .back-to-top,
+  .fab-main-toggle,
+  .kb-chat-toggle,
+  .table-wrapper,
+  .kb-chat-md-table-wrap,
+  .table-scroll th,
+  .table-scroll td,
+  .kb-chat-md-table th,
+  .kb-chat-md-table td {
+    forced-color-adjust: auto;
+    border-color: CanvasText;
+  }
+  .home-hub-tab[aria-selected="true"],
+  .home-org-tab.is-active,
+  .co-tab.is-active,
+  .roadmap-ltree-tab[aria-pressed="true"],
+  .btn-primary {
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+  .back-to-top::before,
+  .fab-main-toggle::before {
+    border: 2px solid ButtonText;
+    background: ButtonFace;
+  }
+  .table-scroll:focus-visible,
+  .kb-chat-md-table-wrap:focus-visible,
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+

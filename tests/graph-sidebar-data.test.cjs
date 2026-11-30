@@ -5,9 +5,9 @@ const { resolve } = require('node:path');
 const { test } = require('node:test');
 const vm = require('node:vm');
 
-const source = readFileSync(resolve(__dirname, '../docs/graph.html'), 'utf8');
-const start = source.indexOf('    const NOTEBOOK_SITE_PREFIXES = [');
-const end = source.indexOf('    /* ── 悬停高亮 ── */', start);
+const source = readFileSync(resolve(__dirname, '../docs/graph-page.js'), 'utf8');
+const start = source.indexOf('const NOTEBOOK_SITE_PREFIXES = [');
+const end = source.indexOf('/* ── 悬停高亮 ── */', start);
 assert.ok(start >= 0 && end > start, 'sidebar link helpers are located');
 
 const context = vm.createContext({ Set, String, Array });
@@ -41,8 +41,8 @@ test('an item with no link fields renders no notebook section', () => {
 });
 
 test('sidebar link sections come from the selected page body, fetched once per page', () => {
-  const sidebarStart = source.indexOf('    function loadSidebarItemLinks(');
-  const sidebarEnd = source.indexOf('    function renderSidebarItemLinks(', sidebarStart);
+  const sidebarStart = source.indexOf('function loadSidebarItemLinks(');
+  const sidebarEnd = source.indexOf('function renderSidebarItemLinks(', sidebarStart);
   assert.ok(sidebarStart >= 0 && sidebarEnd > sidebarStart, 'lazy sidebar link loader is located');
   const calls = [], rendered = [];
   const ctx = vm.createContext({

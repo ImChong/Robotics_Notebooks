@@ -4,8 +4,8 @@ const { resolve } = require('node:path');
 const { test } = require('node:test');
 const vm = require('node:vm');
 
-const html = readFileSync(resolve(__dirname, '../docs/star-history.html'), 'utf8');
-const loaders = html.slice(html.indexOf('      function getJSON('), html.indexOf('      var touch ='));
+const starHistoryJs = readFileSync(resolve(__dirname, '../docs/star-history.js'), 'utf8');
+const loaders = starHistoryJs.slice(starHistoryJs.indexOf('function getJSON('), starHistoryJs.indexOf('var touch ='));
 const plain = (value) => JSON.parse(JSON.stringify(value));
 const modes = ['community', 'type', 'opensource', 'health'];
 const viewIds = ['communities', 'type-nodes', 'opensource-nodes', 'health-nodes'];

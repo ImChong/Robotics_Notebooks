@@ -19,7 +19,7 @@ const readDoc = (file) => readFileSync(resolve(__dirname, '../docs', file), 'utf
 const mainSource = readDoc('main.js');
 const chatSource = readDoc('kb-chat.js');
 const styleSource = readDoc('style.css');
-const starHistoryHtml = readDoc('star-history.html');
+const starHistorySource = readDoc('star-history.js');
 
 const ALL_HTML_PAGES = [
   '404.html',
@@ -176,7 +176,7 @@ test('#2 HTML scripts avoid head-of-line priority inversions while deferring non
   for (const file of DEFERRED_CONTENT_PAGES) {
     const scripts = parseExternalScripts(readDoc(file));
     const bottomScripts = scripts.filter(
-      (s) => s.src !== 'theme-init.js' && !s.src.startsWith('sponsor.js'),
+      (s) => s.src !== 'theme-init.js' && s.src !== 'hero-count-init.js' && !s.src.startsWith('sponsor.js'),
     );
     assert.ok(bottomScripts.length > 0, `${file} has bottom external scripts`);
     for (const s of bottomScripts) {
@@ -372,8 +372,8 @@ test('#4 content-visibility: auto pairs with contain-intrinsic-size on offscreen
 
 test('#5 Mermaid/Plotly SRI hashes match vendored bundles and external subresources enforce Referrer-Policy', async () => {
   const plotlySha = 'sha384-' + crypto.createHash('sha384').update(readDoc('vendor/plotly.min.js')).digest('base64');
-  const starIntegrityMatch = starHistoryHtml.match(/var PLOTLY_CDN_INTEGRITY = '([^']+)'/);
-  assert.ok(starIntegrityMatch, 'PLOTLY_CDN_INTEGRITY declared in star-history.html');
+  const starIntegrityMatch = starHistorySource.match(/var PLOTLY_CDN_INTEGRITY = '([^']+)'/);
+  assert.ok(starIntegrityMatch, 'PLOTLY_CDN_INTEGRITY declared in star-history.js');
   assert.equal(starIntegrityMatch[1], plotlySha, 'Plotly CDN integrity matches docs/vendor/plotly.min.js');
 
   const mermaidLocalPath = resolve(__dirname, '../node_modules/mermaid/dist/mermaid.min.js');
@@ -426,9 +426,9 @@ test('#5 Mermaid/Plotly SRI hashes match vendored bundles and external subresour
   assert.ok(localEl);
   assert.equal(localEl.referrerPolicy, undefined, 'same-origin script does not force no-referrer');
 
-  // Test star-history.html ensurePlotly fallback onto CDN with SRI + crossOrigin + referrerPolicy
-  const plotlyStart = starHistoryHtml.indexOf('      var plotlyPromise = null;');
-  const plotlyEnd = starHistoryHtml.indexOf('      function esc(s) {', plotlyStart);
+  // Test star-history.js ensurePlotly fallback onto CDN with SRI + crossOrigin + referrerPolicy
+  const plotlyStart = starHistorySource.indexOf('var plotlyPromise = null;');
+  const plotlyEnd = starHistorySource.indexOf('function esc(s) {', plotlyStart);
   assert.ok(plotlyStart >= 0 && plotlyEnd > plotlyStart);
   const starScripts = [];
   const starCtx = vm.createContext({
@@ -452,7 +452,7 @@ test('#5 Mermaid/Plotly SRI hashes match vendored bundles and external subresour
       },
     },
   });
-  vm.runInContext(starHistoryHtml.slice(plotlyStart, plotlyEnd), starCtx);
+  vm.runInContext(starHistorySource.slice(plotlyStart, plotlyEnd), starCtx);
   const plotlyApi = await starCtx.ensurePlotly();
   assert.ok(plotlyApi);
   assert.equal(starScripts.length, 2);

@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="text-scale" content="scale" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self'; worker-src 'self' blob:; frame-src https://challenges.cloudflare.com; connect-src 'self' data: blob: https://cdn.jsdelivr.net https://challenges.cloudflare.com https://*.workers.dev; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'inline-speculation-rules' https://cdn.jsdelivr.net https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self'; worker-src 'self' blob:; frame-src https://challenges.cloudflare.com; connect-src 'self' data: blob: https://cdn.jsdelivr.net https://challenges.cloudflare.com https://*.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="description" id="metaDescription" content="Robotics Notebooks 知识详情页：阅读机器人概念、方法、项目、论文与技术路线的结构化内容。" />
   <meta name="keywords" content="Robotics Notebooks, 机器人知识库, 人形机器人, 运动控制, 强化学习" />
   <meta name="author" content="Chong Liu" />
@@ -200,26 +201,6 @@
   </button>
   <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-  <script>
-    (function() {
-      var toggle = document.getElementById('sidebarToggle');
-      var overlay = document.getElementById('sidebarOverlay');
-      var sidebar = document.querySelector('.detail-toc-panel');
-      if (!toggle || !sidebar) { if (toggle) toggle.style.display = 'none'; return; }
-      function syncToggle() { toggle.hidden = sidebar.hasAttribute('hidden'); }
-      syncToggle();
-      new MutationObserver(syncToggle).observe(sidebar, { attributes: true, attributeFilter: ['hidden'] });
-      function open() { sidebar.classList.add('open'); overlay.classList.add('show'); }
-      function close() { sidebar.classList.remove('open'); overlay.classList.remove('show'); }
-      toggle.addEventListener('click', function(e) { e.stopPropagation(); sidebar.classList.contains('open') ? close() : open(); });
-      if (overlay) overlay.addEventListener('click', close);
-      sidebar.addEventListener('click', function(e) {
-        if (e.target.tagName === 'A' || e.target.closest('a')) {
-          close(); // Close immediately to allow hash jump
-        }
-      });
-    })();
-  </script>
 
   <footer class="footer">
     <div class="container footer-stack">
@@ -233,6 +214,8 @@
   <script defer src="graph-tooltip.js"></script>
   <script defer src="graph-node-size.js"></script>
   <script defer src="depth-filters.js"></script>
+  <script defer src="toc-sidebar.js"></script>
+  <script defer src="html-sanitizer.js"></script>
   <script defer fetchpriority="high" src="main.js"></script>
 </body>
 </html>

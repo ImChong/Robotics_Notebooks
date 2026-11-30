@@ -1227,18 +1227,27 @@
   var _bodyCache = new Map();
   var _turnstileScriptPromise = null;
 
+  function nowMs() {
+    return typeof performance !== 'undefined' && typeof performance.now === 'function'
+      ? performance.now()
+      : Date.now();
+  }
+
+  function yieldToMain() {
+    var g = typeof window !== 'undefined' ? window : globalThis;
+    if (g && g.scheduler && typeof g.scheduler.yield === 'function') {
+      return g.scheduler.yield();
+    }
+    return new Promise(function (resolve) {
+      setTimeout(resolve, 0);
+    });
+  }
+
   function fetchJsonWithTimeout(url, timeoutMs) {
-    var controller = new AbortController();
-    var timer = setTimeout(function () {
-      controller.abort();
-    }, timeoutMs || 15000);
-    return fetch(url, { signal: controller.signal })
+    return fetch(url, { signal: AbortSignal.timeout(timeoutMs || 15000) })
       .then(function (resp) {
         if (!resp.ok) throw new Error('HTTP ' + resp.status);
         return resp.json();
-      })
-      .finally(function () {
-        clearTimeout(timer);
       });
   }
 
@@ -1789,117 +1798,107 @@
     }
   }
 
-  function rankCandidateDocsWithMeta(docs, question, currentId) {
-    if (!Array.isArray(docs) || docs.length === 0) {
-      return { docs: [], fuzzyMatches: [] };
-    }
-    var vocab = ensureLiteVocab(docs);
-    var expanded = expandQueryFuzzy(question, vocab);
-    var exactTokens = expanded.exactTokens;
-    var fuzzyTokens = expanded.fuzzyTokens;
-    if (!exactTokens.length && !fuzzyTokens.length) {
-      return { docs: [], fuzzyMatches: [] };
+  function scoreCandidateDoc(doc, exactTokens, fuzzyTokens, currentId) {
+    if (!doc || !doc.id) return null;
+    var all = doc._kbAll;
+    if (all === undefined) {
+      var title = String(doc.title || '').toLowerCase();
+      var summary = String(doc.summary || '').toLowerCase();
+      var tags = Array.isArray(doc.tags) ? doc.tags.join(' ').toLowerCase() : '';
+      var aliases = Array.isArray(doc.search_aliases) ? doc.search_aliases.join(' ').toLowerCase() : '';
+      var path = String(doc.path || '').toLowerCase();
+      doc._kbTitle = title;
+      doc._kbSummary = summary;
+      doc._kbTags = tags;
+      doc._kbAliases = aliases;
+      doc._kbPath = path;
+      doc._kbCompact = (aliases + ' ' + title + ' ' + tags + ' ' + path)
+        .replace(/[-_.+\s]+/g, '')
+        .replace(/π/g, 'pi');
+      all = doc._kbAll = aliases + '\n' + title + '\n' + tags + '\n' + summary + '\n' + path;
     }
 
-    var TOP_K = 6;
-    var top = [];
-    for (var i = 0; i < docs.length; i += 1) {
-      var doc = docs[i];
-      if (!doc || !doc.id) continue;
-      var all = doc._kbAll;
-      if (all === undefined) {
-        var title = String(doc.title || '').toLowerCase();
-        var summary = String(doc.summary || '').toLowerCase();
-        var tags = Array.isArray(doc.tags) ? doc.tags.join(' ').toLowerCase() : '';
-        var aliases = Array.isArray(doc.search_aliases) ? doc.search_aliases.join(' ').toLowerCase() : '';
-        var path = String(doc.path || '').toLowerCase();
-        doc._kbTitle = title;
-        doc._kbSummary = summary;
-        doc._kbTags = tags;
-        doc._kbAliases = aliases;
-        doc._kbPath = path;
-        doc._kbCompact = (aliases + ' ' + title + ' ' + tags + ' ' + path)
-          .replace(/[-_.+\s]+/g, '')
-          .replace(/π/g, 'pi');
-        all = doc._kbAll = aliases + '\n' + title + '\n' + tags + '\n' + summary + '\n' + path;
+    var dAliases = doc._kbAliases;
+    var dTitle = doc._kbTitle;
+    var dTags = doc._kbTags;
+    var dSummary = doc._kbSummary;
+    var dPath = doc._kbPath;
+    var dCompact = doc._kbCompact;
+
+    var anyHit = false;
+    for (var t0 = 0; t0 < exactTokens.length; t0 += 1) {
+      if (containsTokenMatch(all, exactTokens[t0])) {
+        anyHit = true;
+        break;
       }
-
-      var dAliases = doc._kbAliases;
-      var dTitle = doc._kbTitle;
-      var dTags = doc._kbTags;
-      var dSummary = doc._kbSummary;
-      var dPath = doc._kbPath;
-      var dCompact = doc._kbCompact;
-
-      var anyHit = false;
-      for (var t0 = 0; t0 < exactTokens.length; t0 += 1) {
-        if (containsTokenMatch(all, exactTokens[t0])) {
+    }
+    if (!anyHit && fuzzyTokens.length > 0) {
+      for (var f0 = 0; f0 < fuzzyTokens.length; f0 += 1) {
+        var ft0 = fuzzyTokens[f0];
+        if (
+          containsTokenMatch(all, ft0.token) ||
+          (ft0.isCompact && dCompact && dCompact.indexOf(ft0.token) >= 0)
+        ) {
           anyHit = true;
           break;
         }
       }
-      if (!anyHit && fuzzyTokens.length > 0) {
-        for (var f0 = 0; f0 < fuzzyTokens.length; f0 += 1) {
-          var ft0 = fuzzyTokens[f0];
-          if (
-            containsTokenMatch(all, ft0.token) ||
-            (ft0.isCompact && dCompact && dCompact.indexOf(ft0.token) >= 0)
-          ) {
-            anyHit = true;
-            break;
-          }
-        }
-      }
-      if (!anyHit) continue;
+    }
+    if (!anyHit) return null;
 
-      var score = 0;
-      for (var t = 0; t < exactTokens.length; t += 1) {
-        var tok = exactTokens[t];
-        var w = tok.length >= 2 ? (tok.length >= 4 ? 3 : 2) : 0.4;
-        if (containsTokenMatch(dAliases, tok)) score += w * 4.5;
-        if (containsTokenMatch(dTitle, tok)) score += w * 4;
-        if (containsTokenMatch(dTags, tok)) score += w * 2.5;
-        if (containsTokenMatch(dSummary, tok)) score += w * 2;
-        if (containsTokenMatch(dPath, tok)) score += w * 1.5;
-      }
+    var score = 0;
+    for (var t = 0; t < exactTokens.length; t += 1) {
+      var tok = exactTokens[t];
+      var w = tok.length >= 2 ? (tok.length >= 4 ? 3 : 2) : 0.4;
+      if (containsTokenMatch(dAliases, tok)) score += w * 4.5;
+      if (containsTokenMatch(dTitle, tok)) score += w * 4;
+      if (containsTokenMatch(dTags, tok)) score += w * 2.5;
+      if (containsTokenMatch(dSummary, tok)) score += w * 2;
+      if (containsTokenMatch(dPath, tok)) score += w * 1.5;
+    }
 
-      var matchedIndices = null;
-      for (var f = 0; f < fuzzyTokens.length; f += 1) {
-        var ft = fuzzyTokens[f];
-        var fTok = ft.token;
-        var fw = (fTok.length >= 2 ? (fTok.length >= 4 ? 3 : 2) : 0.4) * ft.weightFactor;
-        var fScore = 0;
-        if (containsTokenMatch(dAliases, fTok)) fScore += fw * 4.5;
-        if (containsTokenMatch(dTitle, fTok)) fScore += fw * 4;
-        if (containsTokenMatch(dTags, fTok)) fScore += fw * 2.5;
-        if (containsTokenMatch(dSummary, fTok)) fScore += fw * 2;
-        if (containsTokenMatch(dPath, fTok)) fScore += fw * 1.5;
-        if (fScore === 0 && ft.isCompact && dCompact && dCompact.indexOf(fTok) >= 0) {
-          fScore += fw * 3.5;
-        }
-        if (fScore > 0) {
-          score += fScore;
-          if (ft.matchIdx >= 0) {
-            if (!matchedIndices) matchedIndices = new Set();
-            matchedIndices.add(ft.matchIdx);
-          }
-        }
+    var matchedIndices = null;
+    for (var f = 0; f < fuzzyTokens.length; f += 1) {
+      var ft = fuzzyTokens[f];
+      var fTok = ft.token;
+      var fw = (fTok.length >= 2 ? (fTok.length >= 4 ? 3 : 2) : 0.4) * ft.weightFactor;
+      var fScore = 0;
+      if (containsTokenMatch(dAliases, fTok)) fScore += fw * 4.5;
+      if (containsTokenMatch(dTitle, fTok)) fScore += fw * 4;
+      if (containsTokenMatch(dTags, fTok)) fScore += fw * 2.5;
+      if (containsTokenMatch(dSummary, fTok)) fScore += fw * 2;
+      if (containsTokenMatch(dPath, fTok)) fScore += fw * 1.5;
+      if (fScore === 0 && ft.isCompact && dCompact && dCompact.indexOf(fTok) >= 0) {
+        fScore += fw * 3.5;
       }
-
-      if (currentId && doc.id === currentId && score > 0) {
-        score += 3;
-      }
-      if (score >= 1.5) {
-        if (top.length === TOP_K && score <= top[TOP_K - 1].score) continue;
-        var pos = top.length;
-        while (pos > 0 && top[pos - 1].score < score) pos -= 1;
-        if (pos < TOP_K) {
-          top.splice(pos, 0, { doc: doc, score: score, matchedIndices: matchedIndices });
-          if (top.length > TOP_K) top.pop();
+      if (fScore > 0) {
+        score += fScore;
+        if (ft.matchIdx >= 0) {
+          if (!matchedIndices) matchedIndices = new Set();
+          matchedIndices.add(ft.matchIdx);
         }
       }
     }
 
+    if (currentId && doc.id === currentId && score > 0) {
+      score += 3;
+    }
+    if (score < 1.5) return null;
+    return { doc: doc, score: score, matchedIndices: matchedIndices };
+  }
+
+  function insertTopCandidate(top, topK, candidate) {
+    if (!candidate) return;
+    if (top.length === topK && candidate.score <= top[topK - 1].score) return;
+    var pos = top.length;
+    while (pos > 0 && top[pos - 1].score < candidate.score) pos -= 1;
+    if (pos < topK) {
+      top.splice(pos, 0, candidate);
+      if (top.length > topK) top.pop();
+    }
+  }
+
+  function finalizeRankedCandidates(top, expanded) {
     var outDocs = new Array(top.length);
     var appliedIndices = new Set();
     for (var k = 0; k < top.length; k += 1) {
@@ -1921,6 +1920,52 @@
       docs: outDocs,
       fuzzyMatches: sanitizeFuzzyMatches(appliedRaw),
     };
+  }
+
+  function prepareCandidateRanking(docs, question) {
+    if (!Array.isArray(docs) || docs.length === 0) return null;
+    var vocab = ensureLiteVocab(docs);
+    var expanded = expandQueryFuzzy(question, vocab);
+    if (!expanded.exactTokens.length && !expanded.fuzzyTokens.length) return null;
+    return expanded;
+  }
+
+  function rankCandidateDocsWithMeta(docs, question, currentId) {
+    var expanded = prepareCandidateRanking(docs, question);
+    if (!expanded) return { docs: [], fuzzyMatches: [] };
+
+    var TOP_K = 6;
+    var top = [];
+    for (var i = 0; i < docs.length; i += 1) {
+      insertTopCandidate(
+        top,
+        TOP_K,
+        scoreCandidateDoc(docs[i], expanded.exactTokens, expanded.fuzzyTokens, currentId)
+      );
+    }
+    return finalizeRankedCandidates(top, expanded);
+  }
+
+  async function rankCandidateDocsWithMetaAsync(docs, question, currentId) {
+    var expanded = prepareCandidateRanking(docs, question);
+    if (!expanded) return { docs: [], fuzzyMatches: [] };
+
+    var TOP_K = 6;
+    var CHUNK_BUDGET_MS = 50;
+    var top = [];
+    var deadline = nowMs() + CHUNK_BUDGET_MS;
+    for (var i = 0; i < docs.length; i += 1) {
+      insertTopCandidate(
+        top,
+        TOP_K,
+        scoreCandidateDoc(docs[i], expanded.exactTokens, expanded.fuzzyTokens, currentId)
+      );
+      if (i > 0 && (i & 255) === 0 && nowMs() >= deadline) {
+        await yieldToMain();
+        deadline = nowMs() + CHUNK_BUDGET_MS;
+      }
+    }
+    return finalizeRankedCandidates(top, expanded);
   }
 
   function rankCandidateDocs(docs, question, currentId) {
@@ -2145,10 +2190,8 @@
 
   function renderStarters() {
     if (!state.startersEl) return;
-    while (state.startersEl.firstChild) {
-      state.startersEl.removeChild(state.startersEl.firstChild);
-    }
     var starters = (COPY[state.lang] || COPY.zh).starters || [];
+    var buttons = [];
     for (var i = 0; i < starters.length; i += 1) {
       var qText = starters[i];
       var btn = document.createElement('button');
@@ -2163,8 +2206,9 @@
           submitQuestion(promptText);
         };
       })(qText));
-      state.startersEl.appendChild(btn);
+      buttons.push(btn);
     }
+    state.startersEl.replaceChildren.apply(state.startersEl, buttons);
   }
 
   function updateCounter() {
@@ -2828,12 +2872,16 @@
         }
         var tableWrap = document.createElement('div');
         tableWrap.className = 'kb-chat-md-table-wrap';
+        tableWrap.tabIndex = 0;
+        tableWrap.setAttribute('role', 'region');
+        tableWrap.setAttribute('aria-label', state.lang === 'en' ? 'Scrollable data table' : '可滚动数据表格');
         var table = document.createElement('table');
         table.className = 'kb-chat-md-table';
         var thead = document.createElement('thead');
         var headTr = document.createElement('tr');
         for (var h = 0; h < headers.length; h += 1) {
           var th = document.createElement('th');
+          th.scope = 'col';
           appendInlineMarkdown(th, headers[h], citationsByIndex);
           headTr.appendChild(th);
         }
@@ -3360,10 +3408,6 @@
   function runCloudRequest(cfg, question, contentHashes) {
     return acquireTurnstileToken(cfg.turnstileSiteKey).then(
       function (turnstileToken) {
-        var controller = new AbortController();
-        var timer = setTimeout(function () {
-          controller.abort();
-        }, cfg.requestTimeoutMs);
         return fetch(cfg.endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -3373,15 +3417,12 @@
             turnstileToken: turnstileToken,
             contentHashes: contentHashes,
           }),
-          signal: controller.signal,
+          signal: AbortSignal.timeout(cfg.requestTimeoutMs),
         })
           .then(function (resp) {
             return resp.json().then(function (data) {
               return { status: resp.status, ok: resp.ok, data: data };
             });
-          })
-          .finally(function () {
-            clearTimeout(timer);
           });
       },
       function (err) {
@@ -3930,7 +3971,13 @@
         var liteIndex = results[0];
         var catalog = results[1];
         var currentId = currentPageContextId(catalog);
-        var rankResult = rankCandidateDocsWithMeta(liteIndex.docs, question, currentId);
+        return rankCandidateDocsWithMetaAsync(liteIndex.docs, question, currentId).then(function (rankResult) {
+          return { catalog: catalog, rankResult: rankResult };
+        });
+      })
+      .then(function (rankedState) {
+        var catalog = rankedState.catalog;
+        var rankResult = rankedState.rankResult;
         var candidateDocs = rankResult.docs;
         var docFuzzyMatches = rankResult.fuzzyMatches;
 
@@ -4094,6 +4141,7 @@
     inputEl.className = 'kb-chat-input';
     inputEl.rows = 1;
     inputEl.maxLength = cfg.maxQuestionLength;
+    inputEl.setAttribute('enterkeyhint', 'send');
     inputEl.addEventListener('input', updateCounter);
     inputEl.addEventListener('keydown', function (event) {
       if (event.key === 'Enter' && !event.shiftKey) {

@@ -37,11 +37,11 @@ function harness(failure) {
     syncTimeline3DState() {}, syncMagneticCheckbox() {}, updateForces() {},
     ensureGraph3DView: () => { context.graph3dView = failure === 'create' ? null : view; },
   });
-  const source = readFileSync(resolve(__dirname, '../docs/graph.html'), 'utf8');
-  const controls = source.indexOf('    function is3DView()');
-  const controlsEnd = source.indexOf('    function colorModeClusterKey');
-  const transition = source.indexOf('    function setSpatialViewMode(');
-  const transitionEnd = source.indexOf('    function syncTimeline3DState(');
+  const source = readFileSync(resolve(__dirname, '../docs/graph-page.js'), 'utf8');
+  const controls = source.indexOf('function is3DView()');
+  const controlsEnd = source.indexOf('function colorModeClusterKey');
+  const transition = source.indexOf('function setSpatialViewMode(');
+  const transitionEnd = source.indexOf('function syncTimeline3DState(');
   assert.ok(controls >= 0 && controlsEnd > controls && transition >= 0 && transitionEnd > transition);
   // Run production transition and button/hint rendering; mock only external renderer/DOM APIs.
   vm.runInContext(source.slice(controls, controlsEnd), context);

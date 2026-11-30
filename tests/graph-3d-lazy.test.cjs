@@ -5,9 +5,9 @@ const { resolve } = require('node:path');
 const { test } = require('node:test');
 const vm = require('node:vm');
 
-const source = readFileSync(resolve(__dirname, '../docs/graph.html'), 'utf8');
-const start = source.indexOf('    /* ── 3D 库懒加载（编号 9）──');
-const end = source.indexOf('    function setSpatialViewMode(', start);
+const source = readFileSync(resolve(__dirname, '../docs/graph-page.js'), 'utf8');
+const start = source.indexOf('/* ── 3D 库懒加载（编号 9）──');
+const end = source.indexOf('function setSpatialViewMode(', start);
 assert.ok(start >= 0 && end > start, 'lazy 3D loader is located');
 
 const BUNDLE = 'vendor/3d-force-graph.min.js';
