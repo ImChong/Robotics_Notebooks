@@ -57,6 +57,7 @@ flowchart LR
 碰撞与接触检查不能证明真机动力学一致；基于语言描述生成任务也不能代替明确定义成功条件。保真与生成速度需按目标任务选型。
 
 ## 关联页面
+- [FIRE3D](../entities/paper-fire3d.md) — 用前馈实例分解与批量网格补全取得可编辑几何；导入后仍需碰撞和物理验收。
 
 - [NeoWorld-3](../entities/paper-neoworld-3.md) 与 [NeoWorld-Pro](../entities/paper-neoworld-pro.md) — 分层程序树多视角拟合与单图两级物理优化对照。
 - [NeoWorld-10K](../entities/dataset-neoworld-10k.md) 与 [NeoWorld Studio](../entities/neoworld-studio-web.md) — 分开查询可下载资产、许可证和工具开放边界。
