@@ -126,7 +126,7 @@ self.addEventListener('fetch', (event) => {
   const putTarget = isHtml && url.search ? url.pathname : event.request;
 
   // 目录优先读网络，离线再用缓存；正文哈希 URL 与目录版本配套。
-  if (url.pathname.endsWith('/sponsor.js') || url.pathname.endsWith('/site-catalog-v1.json')) {
+  if (url.pathname.endsWith('/site-catalog-v1.json')) {
     event.respondWith(
       fetch(event.request)
         .then((resp) => {

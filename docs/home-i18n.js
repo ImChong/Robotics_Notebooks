@@ -248,5 +248,8 @@
     apply(document); syncNavigation();
   }
   observeMounts();
+  document.addEventListener('rn:i18n-refresh', function (event) {
+    apply((event && event.detail) || document);
+  });
   document.addEventListener('DOMContentLoaded', function () { setTimeout(observeMounts, 0); }, { once: true });
 })();

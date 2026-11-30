@@ -115,6 +115,21 @@ test('catalog prefers a fresh response while an immutable cached body needs no n
   }
 });
 
+test('online sponsor.js aligns with style.css and main.js on SWR instead of leading via network-first', async () => {
+  const fresh = { status: 200, clone() { return this; } };
+  for (const asset of ['sponsor.js', 'style.css', 'main.js']) {
+    const h = harness(fresh);
+    let result;
+    h.handlers.fetch({
+      request: { url: `https://imchong.github.io/Robotics_Notebooks/${asset}`, method: 'GET' },
+      respondWith: (p) => { result = p; },
+    });
+    assert.equal(await result, h.ownResponse, `${asset} returns cached response first under SWR`);
+    await new Promise(setImmediate);
+    assert.equal(h.fetched.length, 1, `${asset} revalidates in background`);
+  }
+});
+
 test('installation caches the offline shell and skips the largest data files', async () => {
   const h = harness();
   let completion;

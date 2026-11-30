@@ -3400,6 +3400,26 @@
     mermaidLightboxPanState = null;
     mermaidLightboxPinchState = null;
     mermaidLightboxPointers = null;
+    hideClosedDialog(mermaidLightboxEl);
+  }
+
+  function hideClosedDialog(dialogEl) {
+    if (!dialogEl || dialogEl.hidden || dialogEl.open || dialogEl.hasAttribute('open')) return;
+    if (typeof window.getComputedStyle === 'function') {
+      void window.getComputedStyle(dialogEl).opacity;
+    }
+    var anims = typeof dialogEl.getAnimations === 'function' ? dialogEl.getAnimations() : [];
+    if (!anims.length || typeof Promise === 'undefined' || typeof Promise.allSettled !== 'function') {
+      dialogEl.hidden = true;
+      return;
+    }
+    Promise.allSettled(
+      anims.map(function (anim) {
+        return anim.finished;
+      })
+    ).then(function () {
+      if (!dialogEl.open && !dialogEl.hasAttribute('open')) dialogEl.hidden = true;
+    });
   }
 
   /** Watch dialog [open] removal too, because Chromium can skip 'close' on Esc mid-transition. */
@@ -3424,6 +3444,7 @@
     mermaidLightboxEl.className = 'mermaid-lightbox';
     mermaidLightboxEl.setAttribute('closedby', 'any');
     mermaidLightboxEl.setAttribute('aria-label', '流程图放大预览');
+    mermaidLightboxEl.hidden = true;
     mermaidLightboxEl.innerHTML = [
       '<div class="mermaid-lightbox-panel">',
       '  <button type="button" class="mermaid-lightbox-close" data-mermaid-lightbox-dismiss aria-label="关闭放大预览">×</button>',
@@ -3538,6 +3559,7 @@
     var box = ensureMermaidLightbox();
     var body = box.querySelector('.mermaid-lightbox-body');
     if (!body) return;
+    box.hidden = false;
     body.innerHTML = '<p class="mermaid-lightbox-status" role="status">正在生成高清预览…</p>';
     box.classList.add('mermaid-lightbox-loading');
     if (!box.open) {
@@ -4517,6 +4539,7 @@
     mapEl.className = 'roadmap-ltree-map';
     mapEl.setAttribute('closedby', 'any');
     mapEl.setAttribute('aria-labelledby', 'roadmap-ltree-map-title');
+    mapEl.hidden = true;
     document.body.appendChild(mapEl);
     var tooltipHome = null;
     var mapOpenActive = false;
@@ -4956,6 +4979,7 @@
         tooltipHome = { parent: tooltipNode.parentNode, nextSibling: tooltipNode.nextSibling };
         mapEl.appendChild(tooltipNode);
       }
+      mapEl.hidden = false;
       if (!mapEl.open) {
         if (typeof mapEl.showModal === 'function') {
           mapEl.showModal();
@@ -4980,6 +5004,7 @@
       if (!keepFocus && typeof mapEl.showModal !== 'function' && mapState.opener && typeof mapState.opener.focus === 'function') {
         mapState.opener.focus();
       }
+      hideClosedDialog(mapEl);
     }
 
     function closeMap(keepFocus) {

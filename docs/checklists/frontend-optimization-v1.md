@@ -388,5 +388,9 @@
 - [x] 对照 [`GoogleChrome/modern-web-guidance`](https://github.com/GoogleChrome/modern-web-guidance)（全量 206 篇指南 + `legacy-scan`）输出按 ROI 排序的全站可优化项清单，已归档至 [`modern-web-guidance-optimization-v1.md`](modern-web-guidance-optimization-v1.md)（Issue [#4311](https://github.com/ImChong/Robotics_Notebooks/issues/4311)）。
 - [x] 落地全部 **Tier S（#1–#7）**：IME 组字回车防误提交/误跳转（`kb-chat.js` / `main.js`）、`sponsor.js` 改为 `async fetchpriority="low"` 防阻塞 `defer` 队列、非图谱页底部静态脚本 `defer` 与 `fetchpriority`/`priority: 'low'` 调度、MPA Speculation Rules 悬停预取、屏下重区块 `content-visibility: auto`、Mermaid/Plotly CDN SRI + 全站 `Referrer-Policy`、`.kb-chat-input` `field-sizing: content` 自动增高，以及与主题切换圆形动画隔离的 `@view-transition` 跨文档视图过渡。
 
+## 2026-11-30 赞助弹窗旧缓存样式错配首屏误弹修复
+
+- [x] 修复 PR #4392（`#10` 原生 `<dialog>` 迁移）上线后，回访用户在 Service Worker 命中旧缓存 `style.css` + 网络拉取最新 `sponsor.js` 时首屏左上角弹出无二维码赞助窗的问题：`docs/sponsor.js` 改为点击 `#sponsorToggle` 时懒挂载 `<dialog>`、显隐同步 `dialog.hidden`（含 `getAnimations()` 离场过渡完成再隐藏）、`!('closedBy' in dialog)` 使用 `pointerdown`/`pointerup` 矩形边界判定、并在挂载后派发 `rn:i18n-refresh` 通知 `docs/home-i18n.js` 翻译；同步加固 `docs/main.js` 中 `#mermaidLightbox` 与 `#roadmap-ltree-map` 的 `hidden` 状态同步；将 `docs/sw.js` 中 `sponsor.js` 与 `style.css` 对齐为 stale-while-revalidate 缓存策略（保留 `CACHE_NAME` 不变）；新增 `tests/sponsor-dialog-startup.test.cjs` 与更新 `tests/cache-isolation.test.cjs`，并通过 headless Chrome（含旧 `style.css` 错配复现）验证。
+
 
 
