@@ -463,7 +463,7 @@ flowchart TD
 - [VLA](../methods/vla.md)
 - [Gemini Robotics](../entities/gemini-robotics.md) — DeepMind GR2：闭源全身 VLA + ER 编排的产业对照（权重未开源）
 - [Helix 2.5](../entities/helix-25.md) — Figure Index 预训练 + 30 家庭零样本 locomanipulation（整理/叠毛巾/铺床；Index ablation 9%→56%，2026-09 博客）
-- [FetchMan（论文实体）](../entities/paper-fetchman.md) — MolmoSpaces 15 万场景 BC+Flow-GRPO；G1 真机 loco-manip 73.3% zero-shot（arXiv:2608.17027；GitHub 占位仓，2026-09-01 前补代码）
+- [FetchMan（论文实体）](../entities/paper-fetchman.md) — MolmoSpaces 15 万场景 BC+Flow-GRPO；G1 真机 loco-manip 73.3% zero-shot（arXiv:2608.17027；仿真源码、公开数据与固定 reset 基准已发布）
 - [Flexion Reflect v1.0](../entities/flexion-reflect-v1.md) — 产业长程自主栈：Reflect-VLM mission + VLA/RL 运动 + Reflex WBC + FlexComm（2026-06 博客）
 - [OpenHLM（论文实体）](../entities/paper-loco-manip-161-154-openhlm.md) — 全身原生人形 VLA 经验配方（arXiv:2606.22174，已开源）
 - [HAF（论文实体）](../entities/paper-haf-humanoid-vla-adaptation.md) — 三阶段 action flow + DCT 潜空间 SAC 适配通才 VLA 到天工家庭 loco-manipulation（arXiv:2608.16837，未开源）
