@@ -233,6 +233,7 @@ sequenceDiagram
 
 ## 关联页面
 
+- [SuperMimic Speedrun](./metacircle-supermimic-speedrun.md) — MetaCircle AI 基于独立复现和 BONES-SEED 固定任务的单 H100 竞速；计时、动作库和失败计数不沿用原论文口径。
 - [Trust What Repeats](./paper-trust-what-repeats.md) — 基于同代码重实现诊断并抑制极端动作梯度；29-DoF G1 在 BONES-SEED 留出动作上报告更好的尾部回报。
 
 - [Agentic Robotics 六条研究路线对照](../comparisons/agentic-robotics-six-paths-2026.md) — 区分系统验收、推理后训练、VLA、全身跟踪、触觉与 Real2Sim 的接口和评测边界。
