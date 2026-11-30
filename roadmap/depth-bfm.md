@@ -128,6 +128,7 @@ flowchart LR
 - [HumanTracker](../wiki/entities/paper-humantracker.md) — 四族光学跟踪基准 + HumanScore，把参考表示/rollout 记账/终止准则钉死统一评测 GMT/TWIST2/SONIC/Humanoid-GPT；族均衡对齐率 90.83%，比最强单条解析诊断高约 6.8 点；评测代码已开源，153h/25K 数据集待发布
 - [GigaBrain-WBC-0.5](../wiki/entities/paper-gigabrain-wbc-0-5.md) — 首个 humanoid Behavior World Model：因果 Transformer 联合预测 action/state/next-command GMM，自动 3D terrain 标注 + 在线 Mahalanobis retract；Terrain SR 81.3%、Fall recovery 99.3%；官方代码 [open-gigaai/giga-brain-wbc](https://github.com/open-gigaai/giga-brain-wbc) 已开源（Apache-2.0，含 G1 29-DoF / Maker L01 训练、ONNX 导出与 MuJoCo 评测）
 - [SuperMimic](../wiki/entities/paper-supermimic.md) — 动作跟踪策略与可微世界模型联合训练，短时想象 rollout + 解析梯度降低大规模人形全身控制的训练算力
+- [InstantTrack](../wiki/entities/instanttrack.md) — G1 全身动作跟踪的单卡吞吐优化；用 40 段同集评估区分每秒迭代、连续达标与未见动作泛化。
 - [Trust What Repeats](../wiki/entities/paper-trust-what-repeats.md) — 用同起点复抽与仿真差分检查梯度，区分逐轨迹限幅、起点加权和难例重置；比较 BONES-SEED 留出动作的尾部与达到同一回报的墙钟时间。
 - [PartyMimic](../wiki/entities/partymimic.md) — Stage 2 全库跟踪：G1/RP1 用在线世界模型和 32 步可微想象，分别看 41 小时未见集、LAFAN 同集速度与训练侧命令滞后；区分项目页配方与部署默认。
 - [MorphMimic](../wiki/entities/paper-morphmimic.md) — 在 SuperMimic 路线上加规范化人形接口与形态条件化，G1 / X2 Ultra / T2 共用一个世界模型与一套跟踪策略
