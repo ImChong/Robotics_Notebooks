@@ -527,6 +527,8 @@ op: ingest
 - **关键节点：** 独立报告节点 [OpenAI 科研加速](../wiki/entities/openai-research-acceleration-jagged-frontier.md)，源记录 [官方报告归档](../sources/sites/openai-research-acceleration-jagged-frontier-2026.md)，与 RSI/Auto-Research 概念页交叉引用，挂载 RSI 纵深 Stage 5。
 - **评估视角：** 人机混合研究闭环仍是现状；内部观察数据不能外推为独立因果或机器人研究测评。
 
+## [2026-11-30] ingest | 收录 Beszel 的主机与容器监测，区分长期指标与实时控制 trace
+
 ## [2026-11-30] lint | 全路线知识审查：校准依赖拓扑/跨路线 Stage 引用/五处过时开源状态/主路线站内锚点与阅读顺序，补齐 4 条零入链纵深互链与精选 3/3 遗漏节点
 
 ## [2026-11-30] ingest | 收录 TT-RSI 的测试时迭代、权重蒸馏与评测口径
