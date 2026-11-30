@@ -4,8 +4,8 @@
 > 数据来自实际 Stage 链接与 `generate_link_graph.compute_health`、
 > `compute_roadmap_health`，不改分值规则；同一 wiki 节点全局只计一次。
 
-- 路线：**34**；关联唯一 wiki 节点：**1514**
-- Wiki 健康度：**3/3 1512**，**2/3 2**，**1/3 0**，**0/3 0**，缺失文件 **0**
+- 路线：**34**；关联唯一 wiki 节点：**1517**
+- Wiki 健康度：**3/3 1515**，**2/3 2**，**1/3 0**，**0/3 0**，缺失文件 **0**
 - 待推进：**2**（含缺失文件）
 
 ## 路线进度（从最新主题向前）
@@ -13,13 +13,13 @@
 | 纵深路线 | 路线健康度 | Stage | 唯一 wiki | 3/3 | 2/3 | 1/3 | 0/3 | 缺失 | 待办 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | [`roadmap/depth-wam.md`](../../roadmap/depth-wam.md) | 3/3 | 6 | 118 | 118 | 0 | 0 | 0 | 0 | 0 |
-| [`roadmap/depth-embodied-data.md`](../../roadmap/depth-embodied-data.md) | 3/3 | 6 | 78 | 78 | 0 | 0 | 0 | 0 | 0 |
+| [`roadmap/depth-embodied-data.md`](../../roadmap/depth-embodied-data.md) | 3/3 | 6 | 79 | 79 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-real2sim.md`](../../roadmap/depth-real2sim.md) | 3/3 | 6 | 60 | 60 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-vla.md`](../../roadmap/depth-vla.md) | 3/3 | 6 | 146 | 146 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-robotics-diffusion-dit-flow.md`](../../roadmap/depth-robotics-diffusion-dit-flow.md) | 3/3 | 8 | 13 | 13 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-motion-generation.md`](../../roadmap/depth-motion-generation.md) | 3/3 | 6 | 43 | 43 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-perceptive-locomotion.md`](../../roadmap/depth-perceptive-locomotion.md) | 3/3 | 5 | 47 | 46 | 1 | 0 | 0 | 0 | 1 |
-| [`roadmap/depth-embodied-eval.md`](../../roadmap/depth-embodied-eval.md) | 3/3 | 7 | 97 | 97 | 0 | 0 | 0 | 0 | 0 |
+| [`roadmap/depth-embodied-eval.md`](../../roadmap/depth-embodied-eval.md) | 3/3 | 7 | 98 | 98 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-bfm.md`](../../roadmap/depth-bfm.md) | 3/3 | 6 | 66 | 66 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-icl.md`](../../roadmap/depth-icl.md) | 3/3 | 6 | 35 | 35 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-humanoid-boxing.md`](../../roadmap/depth-humanoid-boxing.md) | 3/3 | 6 | 22 | 22 | 0 | 0 | 0 | 0 | 0 |
@@ -39,7 +39,7 @@
 | [`roadmap/depth-contact-manipulation.md`](../../roadmap/depth-contact-manipulation.md) | 3/3 | 4 | 60 | 60 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-rsi.md`](../../roadmap/depth-rsi.md) | 3/3 | 6 | 50 | 50 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-safe-control.md`](../../roadmap/depth-safe-control.md) | 3/3 | 5 | 34 | 34 | 0 | 0 | 0 | 0 | 0 |
-| [`roadmap/depth-robot-modeling-digital-twin.md`](../../roadmap/depth-robot-modeling-digital-twin.md) | 3/3 | 7 | 62 | 62 | 0 | 0 | 0 | 0 | 0 |
+| [`roadmap/depth-robot-modeling-digital-twin.md`](../../roadmap/depth-robot-modeling-digital-twin.md) | 3/3 | 7 | 63 | 63 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-humanoid-hardware-design.md`](../../roadmap/depth-humanoid-hardware-design.md) | 3/3 | 7 | 64 | 64 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-classical-control.md`](../../roadmap/depth-classical-control.md) | 3/3 | 5 | 50 | 50 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-torque-motor-design.md`](../../roadmap/depth-torque-motor-design.md) | 3/3 | 7 | 71 | 71 | 0 | 0 | 0 | 0 | 0 |
@@ -202,7 +202,7 @@
 | [`wiki/entities/paper-sc3-eval.md`](../../wiki/entities/paper-sc3-eval.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-harnesseval-w.md`](../../wiki/entities/paper-harnesseval-w.md) | 3/3 | complete | — |
 
-### roadmap/depth-embodied-data.md（路线 3/3，节点 3/3: 78/78）
+### roadmap/depth-embodied-data.md（路线 3/3，节点 3/3: 79/79）
 
 #### Stage 0 数据口径与金字塔分层：先钉死什么算"具身数据"
 
@@ -254,11 +254,12 @@
 | [`wiki/entities/humannet.md`](../../wiki/entities/humannet.md) | 3/3 | complete | — |
 | [`wiki/methods/auto-labeling-pipelines.md`](../../wiki/methods/auto-labeling-pipelines.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-data-pyramid-embodied-manipulation.md`](../../wiki/entities/paper-data-pyramid-embodied-manipulation.md) | 3/3 | complete | — |
+| [`wiki/concepts/motion-data-quality.md`](../../wiki/concepts/motion-data-quality.md) | 3/3 | complete | — |
+| [`wiki/queries/dexterous-manipulation-data-pipeline.md`](../../wiki/queries/dexterous-manipulation-data-pipeline.md) | 3/3 | complete | — |
+| [`wiki/entities/dexgem-anneal.md`](../../wiki/entities/dexgem-anneal.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-hidden-variables-real-robot-data-quality-2611-22388.md`](../../wiki/entities/paper-hidden-variables-real-robot-data-quality-2611-22388.md) | 3/3 | complete | — |
 | [`wiki/entities/spl-hockey-goalie-3d.md`](../../wiki/entities/spl-hockey-goalie-3d.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-tacclaw-infinity.md`](../../wiki/entities/paper-tacclaw-infinity.md) | 3/3 | complete | — |
-| [`wiki/queries/dexterous-manipulation-data-pipeline.md`](../../wiki/queries/dexterous-manipulation-data-pipeline.md) | 3/3 | complete | — |
-| [`wiki/concepts/motion-data-quality.md`](../../wiki/concepts/motion-data-quality.md) | 3/3 | complete | — |
 
 #### Stage 3 格式、数据集与跨具身聚合：让数据能被别人（和明天的自己）读懂
 
@@ -818,7 +819,7 @@
 | [`wiki/entities/paper-proof-loco.md`](../../wiki/entities/paper-proof-loco.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-notebook-vb-com-learning-vision-blind-composite-humanoid.md`](../../wiki/entities/paper-notebook-vb-com-learning-vision-blind-composite-humanoid.md) | 3/3 | complete | — |
 
-### roadmap/depth-embodied-eval.md（路线 3/3，节点 3/3: 97/97）
+### roadmap/depth-embodied-eval.md（路线 3/3，节点 3/3: 98/98）
 
 #### Stage 0 评测目的与四层闭环边界
 
@@ -949,6 +950,7 @@
 | [`wiki/concepts/simulation-evaluation-infrastructure.md`](../../wiki/concepts/simulation-evaluation-infrastructure.md) | 3/3 | complete | — |
 | [`wiki/overview/agibot-release-category-02-sim-training-eval.md`](../../wiki/overview/agibot-release-category-02-sim-training-eval.md) | 3/3 | complete | — |
 | [`wiki/entities/paw-agent-native-cern.md`](../../wiki/entities/paw-agent-native-cern.md) | 3/3 | complete | — |
+| [`wiki/entities/obscura-browser.md`](../../wiki/entities/obscura-browser.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-roboscope-kit.md`](../../wiki/entities/paper-roboscope-kit.md) | 3/3 | complete | — |
 | [`wiki/entities/robodojo.md`](../../wiki/entities/robodojo.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-robosynchallenge.md`](../../wiki/entities/paper-robosynchallenge.md) | 3/3 | complete | — |
@@ -2665,7 +2667,7 @@
 | [`wiki/concepts/model-versioning-ota.md`](../../wiki/concepts/model-versioning-ota.md) | 3/3 | complete | — |
 | [`wiki/queries/robot-policy-debug-playbook.md`](../../wiki/queries/robot-policy-debug-playbook.md) | 3/3 | complete | — |
 
-### roadmap/depth-robot-modeling-digital-twin.md（路线 3/3，节点 3/3: 62/62）
+### roadmap/depth-robot-modeling-digital-twin.md（路线 3/3，节点 3/3: 63/63）
 
 #### Stage 0 建模目标与数字孪生分层：先钉死“拿模型干什么”
 
@@ -2743,6 +2745,7 @@
 | [`wiki/entities/omnigraph.md`](../../wiki/entities/omnigraph.md) | 3/3 | complete | — |
 | [`wiki/entities/pinocchio.md`](../../wiki/entities/pinocchio.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-oneocean-marine-robotics-benchmark.md`](../../wiki/entities/paper-oneocean-marine-robotics-benchmark.md) | 3/3 | complete | — |
+| [`wiki/entities/ryan-sael-periodic-table-3d.md`](../../wiki/entities/ryan-sael-periodic-table-3d.md) | 3/3 | complete | — |
 
 #### Stage 5 模型验证、标定与 V&V：让仿真跟真机“物理对账”
 

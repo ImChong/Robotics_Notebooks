@@ -63,10 +63,22 @@
         "stably-ai"
       ]
     },
+    "obscura-project": {
+      "label": "开源项目维护团队（Obscura Project）",
+      "aliases": [
+        "obscura-project"
+      ]
+    },
     "siliconjungle": {
       "label": "开源项目维护者（Silicon Jungle）",
       "aliases": [
         "siliconjungle"
+      ]
+    },
+    "ryan-sael": {
+      "label": "独立交互作品作者（Ryan Sael）",
+      "aliases": [
+        "ryan-sael"
       ]
     },
     "commaai": {
@@ -1930,6 +1942,13 @@
       "aliases": [
         "abac-industry",
         "abac"
+      ]
+    },
+    "dexgem-lab": {
+      "label": "灵巧通用具身操作实验室（DexGEM Lab）",
+      "aliases": [
+        "dexgem-lab",
+        "dexgem"
       ]
     },
     "dexmal": {

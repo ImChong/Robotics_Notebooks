@@ -156,11 +156,12 @@ roadmap/depth-embodied-data.md,Stage 2 清洗、质量与标注：把脏数据�
 roadmap/depth-embodied-data.md,Stage 2 清洗、质量与标注：把脏数据变成专家轨迹,wiki/entities/humannet.md,3,complete,—
 roadmap/depth-embodied-data.md,Stage 2 清洗、质量与标注：把脏数据变成专家轨迹,wiki/methods/auto-labeling-pipelines.md,3,complete,—
 roadmap/depth-embodied-data.md,Stage 2 清洗、质量与标注：把脏数据变成专家轨迹,wiki/entities/paper-data-pyramid-embodied-manipulation.md,3,complete,—
+roadmap/depth-embodied-data.md,Stage 2 清洗、质量与标注：把脏数据变成专家轨迹,wiki/concepts/motion-data-quality.md,3,complete,—
+roadmap/depth-embodied-data.md,Stage 2 清洗、质量与标注：把脏数据变成专家轨迹,wiki/queries/dexterous-manipulation-data-pipeline.md,3,complete,—
+roadmap/depth-embodied-data.md,Stage 2 清洗、质量与标注：把脏数据变成专家轨迹,wiki/entities/dexgem-anneal.md,3,complete,—
 roadmap/depth-embodied-data.md,Stage 2 清洗、质量与标注：把脏数据变成专家轨迹,wiki/entities/paper-hidden-variables-real-robot-data-quality-2611-22388.md,3,complete,—
 roadmap/depth-embodied-data.md,Stage 2 清洗、质量与标注：把脏数据变成专家轨迹,wiki/entities/spl-hockey-goalie-3d.md,3,complete,—
 roadmap/depth-embodied-data.md,Stage 2 清洗、质量与标注：把脏数据变成专家轨迹,wiki/entities/paper-tacclaw-infinity.md,3,complete,—
-roadmap/depth-embodied-data.md,Stage 2 清洗、质量与标注：把脏数据变成专家轨迹,wiki/queries/dexterous-manipulation-data-pipeline.md,3,complete,—
-roadmap/depth-embodied-data.md,Stage 2 清洗、质量与标注：把脏数据变成专家轨迹,wiki/concepts/motion-data-quality.md,3,complete,—
 roadmap/depth-embodied-data.md,Stage 3 格式、数据集与跨具身聚合：让数据能被别人（和明天的自己）读懂,wiki/concepts/open-x-embodiment.md,3,complete,—
 roadmap/depth-embodied-data.md,Stage 3 格式、数据集与跨具身聚合：让数据能被别人（和明天的自己）读懂,wiki/entities/paper-open-x-embodiment.md,3,complete,—
 roadmap/depth-embodied-data.md,Stage 3 格式、数据集与跨具身聚合：让数据能被别人（和明天的自己）读懂,wiki/entities/lerobot.md,3,complete,—
@@ -634,6 +635,7 @@ roadmap/depth-embodied-eval.md,Stage 6 评测工程化、榜单治理与进阶�
 roadmap/depth-embodied-eval.md,Stage 6 评测工程化、榜单治理与进阶方向,wiki/concepts/simulation-evaluation-infrastructure.md,3,complete,—
 roadmap/depth-embodied-eval.md,Stage 6 评测工程化、榜单治理与进阶方向,wiki/overview/agibot-release-category-02-sim-training-eval.md,3,complete,—
 roadmap/depth-embodied-eval.md,Stage 6 评测工程化、榜单治理与进阶方向,wiki/entities/paw-agent-native-cern.md,3,complete,—
+roadmap/depth-embodied-eval.md,Stage 6 评测工程化、榜单治理与进阶方向,wiki/entities/obscura-browser.md,3,complete,—
 roadmap/depth-embodied-eval.md,Stage 6 评测工程化、榜单治理与进阶方向,wiki/entities/paper-roboscope-kit.md,3,complete,—
 roadmap/depth-embodied-eval.md,Stage 6 评测工程化、榜单治理与进阶方向,wiki/entities/robodojo.md,3,complete,—
 roadmap/depth-embodied-eval.md,Stage 6 评测工程化、榜单治理与进阶方向,wiki/entities/paper-robosynchallenge.md,3,complete,—
@@ -1783,6 +1785,7 @@ roadmap/depth-robot-modeling-digital-twin.md,Stage 4 仿真三层分工、传感
 roadmap/depth-robot-modeling-digital-twin.md,Stage 4 仿真三层分工、传感器建模与场景拼装,wiki/entities/omnigraph.md,3,complete,—
 roadmap/depth-robot-modeling-digital-twin.md,Stage 4 仿真三层分工、传感器建模与场景拼装,wiki/entities/pinocchio.md,3,complete,—
 roadmap/depth-robot-modeling-digital-twin.md,Stage 4 仿真三层分工、传感器建模与场景拼装,wiki/entities/paper-oneocean-marine-robotics-benchmark.md,3,complete,—
+roadmap/depth-robot-modeling-digital-twin.md,Stage 4 仿真三层分工、传感器建模与场景拼装,wiki/entities/ryan-sael-periodic-table-3d.md,3,complete,—
 roadmap/depth-robot-modeling-digital-twin.md,Stage 5 模型验证、标定与 V&V：让仿真跟真机“物理对账”,wiki/entities/prime-system-id.md,3,complete,—
 roadmap/depth-robot-modeling-digital-twin.md,Stage 5 模型验证、标定与 V&V：让仿真跟真机“物理对账”,wiki/entities/mujoco-sysid.md,3,complete,—
 roadmap/depth-robot-modeling-digital-twin.md,Stage 5 模型验证、标定与 V&V：让仿真跟真机“物理对账”,wiki/concepts/robot-dynamics-simulation-vs-calibration.md,3,complete,—
