@@ -8,7 +8,8 @@
 - **原始链接：** https://typesafe.ai/blog/introducing-system-one-models-and-jev
 - **发表日期：** 2026-09-15
 - **入库日期：** 2026-09-19
-- **抓取方式：** WebFetch（typesafe.ai）
+- **抓取方式：** 官方博客；2026-11-30 再核原文与网关文档。
+- **通读：** 已完成
 - **一句话说明：** 发布 **System One Models** 新模型类与首个公开模型 **Jev**——面向软件自动化的 **并行采样、类型安全、校准概率** 结构化决策，训练算法 **RLCD**（Reinforcement Learning for Calibrated Decisions）；相对 LLM 在 System One 任务上宣称 **40–200× 延迟**、**两个数量级** 成本优势。
 - **沉淀到 wiki：** [`wiki/entities/typesafe-jev.md`](../../wiki/entities/typesafe-jev.md)
 
