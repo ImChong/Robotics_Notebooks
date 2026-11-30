@@ -57,6 +57,12 @@
         "stably-ai"
       ]
     },
+    "obscura-project": {
+      "label": "开源项目维护团队（Obscura Project）",
+      "aliases": [
+        "obscura-project"
+      ]
+    },
     "siliconjungle": {
       "label": "开源项目维护者（Silicon Jungle）",
       "aliases": [

@@ -60,6 +60,7 @@ flowchart LR
 
 ## 关联页面
 
+- [Obscura](../entities/obscura-browser.md)：浏览器作为 Agent 工具运行时，需分别核对协议接口和真实页面行为。
 - [PraisonAI](../entities/praisonai.md)：本地推理不自动约束工具出站，仍需逐个验证工具端点和权限。
 - [智能体技能封装](agent-skill-packaging.md)
 - [Agent Skill 封装 vs MCP 工具契约 vs CLI/SDK 调用接口](../comparisons/agent-skill-packaging-vs-mcp-cli-tool-interfaces.md)
