@@ -528,6 +528,8 @@ flowchart LR
 
 ## 关联页面
 
+- [PLAN4D](../entities/paper-plan4d.md)预测可度量的四维未来；[Graph Anchors](../entities/paper-graph-anchors.md)用经验图为冻结世界模型提供可达子目标。
+
 - [DIAMOND：扩散世界模型与 Atari](../entities/paper-sa-2405-12399-diamond-diffusion-for-world-modeling-visual-deta.md) — 从动作条件像素生成到想象策略训练，区分画质、游戏控制得分与推演成本。
 
 - [Foresight Forcing](../entities/paper-foresight-forcing.md)：训练中使用未来空间监督的操作策略；不是推理时先渲染视频。
