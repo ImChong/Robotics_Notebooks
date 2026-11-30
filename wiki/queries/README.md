@@ -56,6 +56,7 @@ flowchart LR
 
 | 文件 | 触发问题 | 综合来源 |
 |------|---------|---------|
+| [humanoid-loco-manipulation-benchmark-selection](./humanoid-loco-manipulation-benchmark-selection.md) | 人形机器人有哪些 Loco-Manipulation Benchmark，如何按评测目标和 Sim2Sim 复现条件选型？ | SkillBench、HumanoidBench、HumanoidArena、FetchMan-Bench、LocoManiLab、SIMPLE、HumanoidMimicGen、Zero-HLM-Bench、BiGym 2.0、Fiatlux |
 | [mpc-wbc-integration](../concepts/mpc-wbc-integration.md) | MPC 和 WBC 在人形机器人 locomotion 里是怎么配合工作的？ | MPC、WBC、Locomotion、Optimal Control |
 | [rl-algorithm-selection](./rl-algorithm-selection.md) | 在足式/人形机器人里，PPO / SAC / TD3 怎么选？ | RL、Policy Optimization、Locomotion、Sim2Real |
 | [sim2real-checklist](./sim2real-checklist.md) | 从仿真到真机部署，有哪些必须检查的工程事项？（含快速部署检查） | Sim2Real、Domain Randomization、SysID、Privileged Training |
