@@ -6,7 +6,7 @@ project: https://kaiknower.github.io/RoboEvo2/
 code: https://github.com/kaiknower/RoboEvo2
 tags: [paper, robot-learning, continual-learning, hku, zju, sustech, cuhk-sz, cityu-hk]
 status: complete
-updated: 2026-11-27
+updated: 2026-11-30
 summary: "RoboEvo² 用当前策略失败驱动代码智能体并行修复，再用已验证的纠错轨迹与同起点偏好对训练策略；八轮 LIBERO-PRO 独立成功率 11.0%→84.1%。"
 original:
   - ../../sources/papers/roboevo2-2611-34675.md
@@ -14,6 +14,7 @@ sources:
   - ../../sources/papers/roboevo2-2611-34675.md
   - ../../sources/sites/roboevo2-2611-34675.md
   - ../../sources/repos/roboevo2-2611-34675.md
+  - ../../sources/models/roboevo2-libero-pro-weights.md
 related:
   - ../tasks/manipulation.md
   - ../methods/action-chunking.md
@@ -63,13 +64,13 @@ flowchart LR
 
 | 设置 | 作者报告 | 边界 |
 |---|---|---|
-| LIBERO-PRO，八轮 | 独立 11.0%→84.1%，混合 30.4%→90.5% | 区分是否启用执行框架 |
+| LIBERO-PRO，八轮 | 独立 11.0%→84.1%，混合 30.4%→90.5% | 800 个留出回合/模式；另行 PPO 精调的 94.8% / 96.8% 不是八轮主结果 |
 | RoboTwin C2R，五轮 | 独立 46.0%→77.5%，混合终点 87.4% | 方法用 7.5K 轨迹匹配常规训练 27.5K 轨迹的报告成绩 |
-| Unitree G1-D 真机 | 仿真演进框架采集 120 条示范训练后独立 85.0%，200 条人工示范基线 80.0%，固定框架混合 95.0% | 是特定操作协议，不是开箱跨本体成功率 |
+| Unitree G1-D 真机 | 每个条件 4 项 × 10 次：120 条生成示范训练的策略独立 34/40（85.0%），混合 38/40（95.0%），200 条人工示范基线 32/40（80.0%），冻结 Code 框架 19/40（47.5%） | 单项每种方法仅 10 次，不是开箱跨本体成功率 |
 
 ## 源码运行时序图
 
-将训练、开发和测试用例分开，并记录任务、初始状态、修复路线与成功判定，使偏好对可追溯。源码核对的是开源轮级编排入口，不代表已跑通训练、实机或 API。
+将训练、开发和测试用例分开，并记录任务、初始状态、修复路线与成功判定，使偏好对可追溯。源码核对的是公开轮级编排入口。上游 `evolution.run --check` 已在 CPU 验证示例配置，无模型调用，未跑仿真、训练或实机。
 
 ```mermaid
 sequenceDiagram
@@ -90,9 +91,11 @@ sequenceDiagram
 
 实施时分开记录开发集的候选选择、留出集的运行模式和实际示范成本。横向比较应区分纯策略运行与保留上层 Agent 的混合运行。
 
+[官方权重](../../sources/models/roboevo2-libero-pro-weights.md) 的公开目录列出 LIBERO-PRO 共演进 checkpoint 与七组条件 PPO 权重，下载受研究用途申请限制，模型卡标注 `upstream-pi05-gemma`。这不是 G1-D 权重。源码没有仓库级许可证文件，局部第三方许可证也不适用于全仓；原生运行仍需配套运行时、资产和自接的模型客户端。
+
 ## 局限
 
-固定原语与感知工具仍限制可发现技能，如力控接触、手内重抓；任务成功判据若不可信，错误修复可能进入训练。无需额外人工示范不等于没有用过人工数据，也不等于无需仿真、验证工具或模型调用。
+固定原语与感知工具仍限制可发现技能，如力控接触、手内重抓；任务成功判据若不可信，错误修复可能进入训练。无需额外人工示范不等于没有用过人工数据，也不等于无人干预：按 §4.4，真机每任务先由冻结 Code 路线采 10 条成功示范，再收集 20 条成功修复；采集时策略失败后，操作者大致恢复机器人和场景到失败前状态，但不遥操作纠正动作。
 
 ## 与相关工作对比
 

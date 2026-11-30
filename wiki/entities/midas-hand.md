@@ -96,7 +96,7 @@ flowchart LR
 
 ## DeepHand 中文社区复刻
 
-[DeepHand 原始仓库归档](../../sources/repos/deephand-community.md) 明确将自己定位为 MIDAS Hand 的中文社区复刻，而非 UCLA 另发新硬件。复刻仓库保留板卡、API、MuJoCo、重定向与 MediaPipe 遥操作资源；技术对比以同一硬件设计为一条记录，社区文档和软件入口单独标注。关节校准、触觉帧同步与实物控制仍需分别验证。
+[DeepHand 原始仓库归档](../../sources/repos/deephand-community.md) 明确将自己定位为 MIDAS Hand 的中文社区复刻，而非 UCLA 另发新硬件。复刻仓库保留板卡、API、MuJoCo、重定向与 MediaPipe 遥操作资源；技术对比以同一硬件设计为一条记录，社区文档和软件入口单独标注。关节校准、触觉帧同步与实物控制仍需分别验证。 社区仓四个软件子目录保留 MIT，整仓与通信板不能一概套用；上游设计文件另按 CERN-OHL-P-2.0 授权。
 
 ## 流程总览
 
