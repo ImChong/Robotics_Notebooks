@@ -7,6 +7,8 @@
 
 ## 一、 视觉降噪 (Visual De-cluttering)
 
+- [x] 统一搜索摘要提取与展示：优先使用清洗后的独立摘要，跳过结构标题与代码块，路线首屏导读提取真实学习对象与路径；搜索卡片统一最多三行，按真实溢出显示展开按钮，保留详情页 Markdown。新增摘要提取回归测试。
+
 - [x] AI 聊天窗口与 Worker 段落打分增加模糊搜索支持（2026-11-28）：在 `docs/kb-chat.js`、`docs/style.css` 与 `workers/kb-chat/src/index.mjs` 中同步实现零外部依赖、零索引体积膨胀的前后端一致模糊检索能力——扩展中英机器人术语同义词词表至约 45 组，支持 ASCII 分隔符/紧凑形态归一化（`sim 2 real` / `sim to real` / `isaac lab` / `open vla` / `ros 2` / `pi 0` / `π 0`）、有界 Damerau-Levenshtein 编辑距离（英文拼写容错，含相邻字母换位与长度/首字母/4 字母纯换位防误触守卫）以及中文 1 字错别字与跳字有序子序列匹配（含问句/虚词切分、DP 精确词覆盖防误判与 `df` 过滤）；问答卡片头部新增无 `innerHTML` 的 `.kb-chat-fuzzy-note` 模糊匹配提示条（`.kb-chat-fuzzy-chip`，适配瑞士工程风与暗/亮主题，并写入 `localStorage` 历史持久化），对精确提问与无关查询保持零误触发；同时保持云端 Worker `POST /chat` schema、10ms CPU 预算与防刷安全边界不变，并兼容未重新部署的旧版 Worker 自动回退本地模糊检索。
 
 - [x] 顶栏/抽屉「榜单 → 枢纽」命名统一（2026-11-27）：将首页与 `discovery.html` 顶栏 `.main-nav` 及移动端抽屉 `#mobileNavSheet` 中的 2 字导航项由「榜单（Rankings）」统一为「枢纽（Hubs）」，与首页 Hero 及区块 04「核心枢纽（Core Hubs）」保持「修饰词 + 2 字核心词」一致结构（保留正文中「查看完整榜单」「论文跟踪榜单」不动），并同步 `docs/home-i18n.js`、`docs/discovery.js` 与 `tests/discovery-page.test.cjs`。

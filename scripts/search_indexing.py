@@ -95,18 +95,96 @@ def extract_title(body: str, fallback: str = "") -> str:
     return re.sub(r"\\([\\`*_{}\[\]()#+\-.!|])", r"\1", title)
 
 
+_SUMMARY_LABELS = {
+    "首屏导读",
+    "核心概念",
+    "学习目标",
+    "一句话定义",
+    "一句话总结",
+    "概述",
+    "简介",
+    "导读",
+    "overview",
+    "introduction",
+    "summary",
+}
+
+
+def _plain_summary(line: str) -> str:
+    """Remove Markdown presentation while retaining visible link and inline-code text."""
+    line = re.sub(r"^\s*(?:>\s*)+", "", line)
+    line = re.sub(r"^\s*(?:[-+*]|\d+[.)])\s+", "", line)
+    line = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", line)
+    line = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", line)
+    line = re.sub(r"\[([^\]]+)\]\[[^\]]*\]", r"\1", line)
+    line = re.sub(r"(\x60+)(.+?)\1", r"\2", line)
+    line = re.sub(r"(\*\*|__|~~)(.+?)\1", r"\2", line)
+    line = re.sub(r"(?<![\w\\])([*_])(?=\S)(.+?)(?<=\S)\1(?!\w)", r"\2", line)
+    line = re.sub(r"\\([\\`*_{}\[\]()#+\-.!|])", r"\1", line)
+    return re.sub(r"\s+", " ", line).strip()
+
+
+def _is_summary_label(text: str) -> bool:
+    return (
+        not text
+        or text.endswith(("：", ":"))
+        or text.rstrip("：:").strip().lower() in _SUMMARY_LABELS
+        or bool(re.fullmatch(r"type:\s*[\w-]+[。.]?", text, re.IGNORECASE))
+    )
+
+
 def extract_summary(body: str, fm: dict | None = None) -> str:
     fm = fm or {}
-    raw_summary = fm.get("summary") or fm.get("description") or ""
-    summary = raw_summary.strip() if isinstance(raw_summary, str) else ""
-    if summary:
-        return summary
-    lines = [line.strip() for line in body.splitlines()]
-    for line in lines:
-        if not line or line.startswith("#"):
+    for key in ("summary", "description"):
+        raw = fm.get(key)
+        if isinstance(raw, str):
+            summary = _plain_summary(raw)
+            if not _is_summary_label(summary):
+                return summary
+
+    fence = ""
+    in_comment = False
+    in_guide = False
+    guide_items: list[str] = []
+    for raw_line in body.splitlines():
+        line = raw_line.strip()
+        if in_comment or line.startswith("<!--"):
+            in_comment = "-->" not in line
             continue
-        return re.sub(r"\s+", " ", line)[:180]
-    return ""
+        marker = re.match(r"^(\x60{3,}|~{3,})", line)
+        if marker:
+            if not fence:
+                fence = marker.group()
+            elif line.startswith(fence) and not line[len(fence) :].strip(fence[0]).strip():
+                fence = ""
+            continue
+        if fence or not line:
+            continue
+        if (
+            in_guide
+            and guide_items
+            and (line.startswith("#") or not line.startswith(("- ", "* ", "+ ")))
+        ):
+            break
+        if line.startswith(("#", "|")) or re.fullmatch(r"[-*_]{3,}", line):
+            continue
+        summary = _plain_summary(line)
+        if summary.rstrip("：:") == "首屏导读":
+            in_guide = True
+            continue
+        if _is_summary_label(summary):
+            continue
+        if in_guide:
+            # The roadmap's audience and learning path form a useful standalone preview.
+            if summary.startswith(("为谁：", "为谁:", "路径：", "路径:")):
+                guide_items.append(re.split(r"[：:]", summary, maxsplit=1)[1].strip())
+                if len(guide_items) == 2:
+                    break
+                continue
+            if guide_items:
+                break
+        return summary[:180]
+    return " ".join(guide_items)[:180]
 
 
 def normalize_token(token: str) -> str:
