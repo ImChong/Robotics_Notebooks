@@ -3,9 +3,10 @@ type: entity
 project_id: racer-residual-adaptive-wheeled-quadruped-racing
 tags: [paper, quadruped, wheel-legged, mppi, residual-dynamics, lora, sim2real, unitree-go2-w, racing, berkeley, caltech]
 status: complete
-updated: 2026-10-12
+updated: 2026-11-30
 arxiv: "2610.07409"
 related:
+  - ../tasks/autonomous-car-racing.md
   - ../overview/frontier-humanoid-quadruped-2026-10-05-10-09.md
   - ../tasks/hybrid-locomotion.md
   - ../concepts/wheel-legged-quadruped.md
@@ -14,9 +15,12 @@ related:
   - ../concepts/sim2real.md
   - ../entities/robot-lab.md
   - ./paper-mujica-wheel-legged-multi-skill.md
+  - ../../roadmap/depth-car-racing.md
 sources:
   - ../../sources/papers/racer_arxiv_2610_07409.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
+original:
+  - ../../sources/papers/racer_arxiv_2610_07409.md
 summary: "RACER（arXiv:2610.07409，UC Berkeley/Caltech）：Go2-W 轮足竞速的分层框架，MPPI 在独轮车名义模型上叠加学习式闭环残差预测 RL 速度跟踪器行为，LoRRA 用约 1000 万仿真转移预训练、约 400 条实机转移低秩适配；3.2 m/s 上限下 3 圈全无碰撞而 Naive 独轮车为 0；无代码。"
 ---
 

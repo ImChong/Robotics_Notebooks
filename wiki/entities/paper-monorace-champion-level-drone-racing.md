@@ -3,16 +3,21 @@ type: entity
 project_id: monorace
 tags: [paper, autonomous-drone, drone-racing, monocular-vision, state-estimation, reinforcement-learning, control]
 status: complete
-updated: 2026-10-25
+updated: 2026-11-30
 arxiv: "2601.15222"
 doi: "10.1126/scirobotics.aee9250"
 related:
+  - ../tasks/autonomous-drone-racing.md
+  - ./paper-swift-drone-racing.md
   - ../concepts/state-estimation.md
   - ../methods/reinforcement-learning.md
   - ./gym-pybullet-drones.md
+  - ../../roadmap/depth-drone-racing.md
 sources:
   - ../../sources/papers/monorace_arxiv_2601_15222.md
   - ../../sources/sites/tudelft-monorace.md
+original:
+  - ../../sources/papers/monorace_arxiv_2601_15222.md
 summary: "MonoRace 用单目滚动快门相机、IMU 与无人机模型完成高速状态估计，并由 500 Hz 小型神经网络直接输出电机命令；论文报告其赢得 2025 年 A2RL 自主无人机竞速赛。"
 ---
 
@@ -70,14 +75,19 @@ flowchart LR
 
 ## 实验与评测
 
-TU Delft 报道与论文摘要给出的主要实机结果如下：
+论文报告的实飞与消融结果如下：
 
-- 系统赢得 2025 年 Abu Dhabi Autonomous Drone Racing Competition（A2RL）。
-- 在直接淘汰赛中超过其他自主竞速队伍和三位人类世界冠军飞手。
-- 论文报告赛道最高速度约 100 km/h，并展示对相机干扰与 IMU 饱和的鲁棒性。
-- 机载神经网络以 500 Hz 生成电机命令；系统不使用 GPS 或外部运动捕捉。
+- 在 2025 年 4 月 **Abu Dhabi Autonomous Racing League（A2RL）** 76 × 18 × 5.4 m 室内赛场淘汰赛中夺冠，击败全部对手 AI 战队及三位人类 FPV 世界冠军飞手。
+- 全自主机载飞行最快速度达到 **28.23 m/s（~101.6 km/h）**，完全依托单目滚动快门相机（如 MIPI 接口 CMOS）与 IMU，全程无 GPS 或外部动捕。
+- **离线自监督相机外参校准：** 基于已知门框地图将滤波状态重投影后与门框分割掩码计算 IoU，经 **40 次贝叶斯优化迭代**，真机实飞样本平均 IoU 从 **0.64 提升至 0.78**，俯仰/滚转/偏航外参角精度恢复至约 1° 以内。
+- **IMU 饱和容错：** 极端 Split-S 等 7g 级机动下加速度计频繁触及 16g 饱和上限导致状态发散；改用动力模型预测加速度替补饱和读数并放大滤波协方差后，冠军模型 M17 的实飞成功率由 **50%（2/4）提升至 100%（3/3）**。
+- **MIPI 电磁干扰容错：** 即使 8%–75% 帧因电源布线弯曲受损，分割网络 + 2D 仿射先验 RANSAC + 卡尔曼门控协同过滤使机体仍可继续稳定穿越门框。
 
-具体指标与实验条件应以论文全文为准；报道中的“世界最快”属于新闻标题表述，阅读时应以竞赛设置和论文评测口径判断。
+## 工程实践
+
+- **撞机后赛道内免标定板快速恢复：** TPU 云台擦碰偏折后，不需要拆机重走 Kalibr 棋盘格，只需用较保守的策略网络慢速巡飞一圈收集门框分割与 EKF 日志，离线跑 40 轮掩码 IoU 贝叶斯优化即可重置外参。
+- **高过载机体防 IMU 饱和策略：** 选用或标定高速竞速机时务必监控机体系加速度峰值；一旦 IMU 实测与模型推力偏差超过阈值，立即以残差气动模型预测递推状态并调高视觉位置观测信任度，防止滤波器在 Split-S 弯底直接发散撞门。
+- **抗 MIPI/SSD 电磁串扰：** 将长柔性 MIPI 相机排线远离开关电源与大电流 SSD 主线，并在端到端门框检测器之后强制加入 2D 仿射变换 RANSAC 离群点剔除。
 
 ## 结论
 

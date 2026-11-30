@@ -2,16 +2,28 @@
 type: entity
 tags: [entity, autonomous-driving, drift, reinforcement-learning, carla, paper]
 status: complete
-updated: 2026-09-15
+updated: 2026-11-30
+arxiv: "2001.01377"
+code: https://github.com/caipeide/drift_drl
 related:
+  - ../tasks/autonomous-car-racing.md
+  - ../concepts/autonomous-drifting-control.md
+  - ../comparisons/grip-racing-vs-drifting-control.md
   - ../overview/racing-drift-rl-open-source-landscape.md
   - ./carla.md
+  - ./xcar-rlgpu.md
+  - ../methods/sac.md
   - ../methods/reinforcement-learning.md
   - ../concepts/sim2real.md
+  - ../../roadmap/depth-car-racing.md
 sources:
   - ../../sources/repos/drift_drl.md
+  - ../../sources/papers/cai_2020_drift_drl.md
   - ../../sources/sites/drift_drl_google_sites.md
   - ../../sources/papers/racing_drift_rl_open_source_landscape.md
+original:
+  - ../../sources/papers/cai_2020_drift_drl.md
+  - ../../sources/repos/drift_drl.md
 summary: "ICRA 2020 经典工作：CARLA 定制仿真上深度 RL 实现高速自主漂移；七地图分阶段训练，开源代码需配合作者 CARLA 0.9.5 build。"
 ---
 
@@ -38,12 +50,12 @@ summary: "ICRA 2020 经典工作：CARLA 定制仿真上深度 RL 实现高速�
 2. **CARLA 漂移范式先驱**：影响后续 CARLA 0.9.14 障碍漂移等研究。
 3. **项目页与代码齐全**：[Google Sites](https://sites.google.com/view/autonomous-drifting-with-drl) 链到 GitHub（**已开源 MIT**）。
 
-## 核心结构/机制
+## 核心原理
 
-- **环境：** `conda env create -f environment_drift.yaml` → `drift`
-- **仿真：** 作者 Google Drive 提供的 **CARLA 0.9.5 build**（非 `pip install carla` 主线）
-- **训练阶段：** traj_0 对应 map(a) 一阶段；traj_1–5 对应 map(b–f) 二阶段；traj_6 评测 map(g)
-- **论文：** https://arxiv.org/abs/2001.01377
+- **42 维误差 + 向量场前瞻状态表达：** 摒弃全局世界坐标，将当前横向追踪误差 `cte`、向量场导向角偏差（VFG）`hea`、车身侧偏角 \(\beta\)、横摆角速度及前方多步赛道曲率点编码为 42 维局部相对观测（ICRA 2020 论文消融证明相对 30 维简化版本大幅降低急弯出界方差）。
+- **SAC 训练与非对称动作平滑滤波：** 在 `code/train_sac.py` + `code/SACAgent.py` 架构中对输出动作施加低通平滑滤波矩阵 \(\mathbf{K}_1 = \operatorname{diag}(0.1, 0.3),\; \mathbf{K}_2 = \operatorname{diag}(0.9, 0.7)\)，大幅抑制油门/前轮反打振荡；同时提供无专家目标侧偏角参考的自发漂移变体 **SAC-APP**（`code/environment_app.py` / `code/test_sac_app.py`）。
+- **核心泛化实测指标：** 在 6 张曲线图训练后，于未见测试图 (g) 上 Audi A2 最高速度达 **103.71 km/h**、侧偏角 **29.23°**；零样本迁移至未见车型（BMW GrandTourer、Jeep 等）与未知路面摩擦，稳定漂移最高达到 **128.07 km/h**、**45.03°** 侧偏角。
+- **环境与源码栈：** `conda env create -f environment_drift.yaml` + CARLA 0.9.5 定制 build；`traj_0` 至 `traj_6` 控制地图 (a–g) 分阶段课程与泛化测试；详见 [arXiv:2001.01377](https://arxiv.org/abs/2001.01377)。
 
 ## 源码运行时序图
 

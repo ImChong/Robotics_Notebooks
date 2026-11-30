@@ -197,6 +197,8 @@ flowchart LR
   - [RL 运动控制](depth-rl-locomotion.md) — 与 model-based 主干对照、可组合
   - [力矩电机设计](depth-torque-motor-design.md) — WBC 输出的关节力矩由这条路线的力矩闭环兑现
   - [整机硬件设计](depth-humanoid-hardware-design.md) — 质心高度、摆动惯量与力矩延迟这些模型参数由那里定
+  - [AI 竞速赛车](depth-car-racing.md) — NMPC/MPCC 轮廓控制与平衡流形漂移中的实时优化对照
+  - [AI 竞速无人机](depth-drone-racing.md) — $SE(3)$ 几何跟踪（DFBC）、NMPC 与 RL 的高推重比空中对照
 - 关联知识页：
   - [Optimal Control](../wiki/concepts/optimal-control.md)
   - [LIP / ZMP](../wiki/concepts/lip-zmp.md)

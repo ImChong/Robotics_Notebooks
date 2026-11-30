@@ -9,6 +9,8 @@
 - **文档：** https://f1tenth-gym.readthedocs.io
 - **Stars：** ~246（2026-08-23）
 - **许可证：** MIT
+- **核对范围：** 官方仓库 `README.md`、`gym/f110_gym/envs/f110_env.py`（默认 Traxxas/F1TENTH 参数）及 `dynamic_models.py`（CommonRoad 单轨滑移+`v_switch` 模型）核对
+- **通读：** 已完成
 - **入库日期：** 2026-08-23
 - **一句话说明：** F1TENTH 1/10 竞速官方 Python Gym 环境：轻量单车动力学仿真、waypoint follow 示例与 Docker GUI；大量 RL/MPC 赛车工作的默认仿真后端。
 - **代码：** https://github.com/f1tenth/f1tenth_gym（**已开源**）

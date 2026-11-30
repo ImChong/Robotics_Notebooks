@@ -2,16 +2,23 @@
 type: entity
 tags: [entity, hardware, autonomous-driving, racing, drift, ros, berkeley]
 status: complete
-updated: 2026-09-15
+updated: 2026-11-30
 related:
+  - ../tasks/autonomous-car-racing.md
   - ../overview/racing-drift-rl-open-source-landscape.md
   - ./f1tenth-gym.md
   - ../methods/model-predictive-control.md
+  - ../concepts/autonomous-drifting-control.md
   - ../concepts/sim2real.md
+  - ../../roadmap/depth-car-racing.md
 sources:
   - ../../sources/repos/barc.md
+  - ../../sources/papers/rosolia_2018_lmpc_iterative_tasks.md
   - ../../sources/sites/barc_project_com.md
   - ../../sources/papers/racing_drift_rl_open_source_landscape.md
+original:
+  - ../../sources/papers/rosolia_2018_lmpc_iterative_tasks.md
+  - ../../sources/repos/barc.md
 summary: "加州大学伯克利 BARC：1/10 RC 自主赛车开源硬件与 ROS 全栈，面向漂移、换道、避障与云数据闭环教学研究。"
 ---
 
@@ -38,17 +45,23 @@ summary: "加州大学伯克利 BARC：1/10 RC 自主赛车开源硬件与 ROS �
 2. **极限机动目标**：官方定位包含 **漂移、换道、避障**，区别于仅循迹的入门小车。
 3. **云数据维度**：Dator 服务标准化实验记录，利于班课与可重复研究。
 
-## 核心结构/机制
+## 核心原理
 
 | 子系统 | 路径 | 作用 |
 |--------|------|------|
-| ROS 控制 | `workspace/` | 感知、规划、控制节点 |
+| ROS 控制 | `workspace/src/barc/src/control/` | 含 `lateral_PID.py`、`pid.py`、`low_level.py` 及 LMPC 迭代控制接入 |
+| 状态估计 | `workspace/src/barc/src/estimation/` | 含 `ekf_Dyn.py` / `ekf_Kin.py` 融合轮速编码器与 IMU |
 | 嵌入式 | `arduino/` | ESC/舵机 + 编码器/超声 |
 | 机械 | `CAD/` | 底盘与传感器支架 |
-| 数据 | `Dator/` | 云端实验记录 |
-| 后处理 | `MATLAB/` | ROS bag 分析脚本 |
+| 数据 | `Dator/` & `MATLAB/` | 云端实验记录与 ROS bag 轨迹后处理 |
 
-**开源状态（2026-08-23 项目页核查）：** [barc-project.com](http://www.barc-project.com/) 指向 GitHub；仓库 **MIT 已开源**，硬件按 BOM 自建。
+- **LMPC 实验验证底座：** Rosolia & Borrelli（IEEE TAC 2018）即以 BARC 作为代表实验体系，在迭代多圈中构造样本安全集 \(SS^j\) 与凸包松弛终端价值 \(Q^j(x)\)，让小车贴近摩擦圆边界并保持递归可行性。
+- **开源状态（2026-08-23 项目页核查）：** [barc-project.com](http://www.barc-project.com/) 指向 GitHub；仓库 **MIT 已开源**，硬件按 BOM 自建。
+
+## 工程实践
+
+- **动态 vs 运动学 EKF 切换检查：** 使用 `ekf_Dyn.py` 进行高速过弯或微漂移估计前，务必用编码器标定低速轮速脉冲系数；轮速打滑瞬间纯依靠后轮编码器推算纵速会明显高估真实车速，须与 IMU/视觉或动捕交叉校验。
+- **作为 LMPC 与经典闭环实车试验台：** 先在 `workspace/` 用保守 `pid.py` + `lateral_PID.py` 安全跑通 1–2 圈构建初版可行历史轨迹集 \(SS^0\)，再切入迭代 LMPC 压缩单圈耗时（见 [AI 竞速赛车纵深路线](../../roadmap/depth-car-racing.md) Stage 3 & Stage 6）。
 
 ## 源码运行时序图
 

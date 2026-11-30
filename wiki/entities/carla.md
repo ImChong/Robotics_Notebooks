@@ -4,12 +4,13 @@ type: entity
 tags: [entity, simulator, autonomous-driving, carla, urban, sensor-simulation, microsoft, curated-index, awesome-sim2real, awesome-world-action-models-rcl]
 status: complete
 arxiv: "1711.03938"
-updated: 2026-11-18
+updated: 2026-11-30
 related:
+  - ../tasks/autonomous-car-racing.md
+  - ../overview/racing-drift-rl-open-source-landscape.md
   - ./unreal-engine-5.md
   - ./airsim.md
   - ./drift-drl.md
-  - ../overview/racing-drift-rl-open-source-landscape.md
   - ../concepts/sim2real.md
   - ../overview/sim-platforms-decade-technology-map.md
   - ../entities/awesome-sim2real.md
@@ -21,7 +22,9 @@ related:
   - ../overview/rcl-awesome-wam-technology-map.md
   - ../methods/generative-world-models.md
   - ../methods/vla.md
+  - ../../roadmap/depth-car-racing.md
 sources:
+  - ../../sources/papers/carla_arxiv_1711_03938.md
   - ../../sources/blogs/wechat_shenlan_sim_platforms_top8_decade.md
   - ../../sources/repos/carla.md
   - ../../sources/papers/racing_drift_rl_open_source_landscape.md
@@ -31,6 +34,8 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_ref_75baf2ba00d451202231_carla-an-open-urban-driving-simulator.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+original:
+  - ../../sources/papers/carla_arxiv_1711_03938.md
 summary: "面向自动驾驶的开源城市仿真平台：Unreal Engine 驱动的高保真城市场景、多传感器套件与交通参与者，是 AD 感知–规划–控制闭环与 Sim2Real 研究的经典基础设施；亦是多条 CARLA 系漂移 RL 研究的仿真宿主。"
 ---
 
@@ -61,11 +66,16 @@ summary: "面向自动驾驶的开源城市仿真平台：Unreal Engine 驱动�
 
 深蓝具身智能 [十年盘点](../../sources/blogs/wechat_shenlan_sim_platforms_top8_decade.md) 在文尾将其与具身平台并列，强调 **各垂直方向的基础设施价值**。
 
-## 核心结构/机制
+## 核心原理
 
-- **UE 渲染**：城市地图、建筑与动态对象。
-- **Python API**：同步/异步模式控制 ego 车辆与传感器流。
-- **Scenario Runner**：可复现交通场景脚本。
+- **UE4/UE5 服务器–客户端解耦（LibCarla）：** 服务端负责 UE 场景渲染与 PhysX 物理步进；Python 客户端通过同步 `world.tick()` 或异步回调接收 RGB/语义/深度/LiDAR 数据并下发 `[throttle, steer, brake]` 控制命令。
+- **PhysicsControl 可调极限动力学：** 暴露单轮摩擦曲线、质心偏移、发动机扭矩曲线与悬挂参数，使 [drift_drl](./drift-drl.md) 等项目能够在弯道中激发大侧偏角可控漂移（详见 [CoRL 2017 原论文归档](../../sources/papers/carla_arxiv_1711_03938.md) 与 [AI 竞速赛车纵深路线](../../roadmap/depth-car-racing.md)）。
+- **Scenario Runner：** 可复现多交通参与者对抗、18 档天气预设与极端切入场景脚本。
+
+## 工程实践
+
+- **漂移/竞速研究务必开启同步模式 + 固定仿真步长：** 在 `apply_settings()` 中打开 `synchronous_mode = True` 与固定 `fixed_delta_seconds`（如 `0.02 s` / `0.05 s`），否则客户端感知帧与 PhysX 步进错拍会直接破坏 RL 马尔可夫性。
+- **按需求切换无视觉/有视觉实验：** 做纯状态竞速/漂移算法消融优先在 [F1TENTH Gym](./f1tenth-gym.md) 或 [xcar-rlgpu](./xcar-rlgpu.md) 跑通，再把已收敛构型迁回 CARLA 测试强光、天气与动态 NPC 避撞（并核对 custom build 依赖版本，如 `drift_drl` 锁定 0.9.5）。
 
 ## 常见误区或局限
 

@@ -8,6 +8,8 @@
 - **链接：** https://github.com/zhou-yh19/xcar-rlgpu
 - **Stars：** ~33（2026-08-23）
 - **许可证：** MIT
+- **核对范围：** 官方仓库 `README.md`、主运行入口 `run.py` 与 4-IWD 单车动力学 `IWDCarDynamics.py`（Pacejka 联合滑移公式 `(B,C,D,E)` 与 `[delta, omega_fr, omega_fl, omega_rr, omega_rl]` 控制接口）通读
+- **通读：** 已完成
 - **入库日期：** 2026-08-23
 - **一句话说明：** PyTorch GPU 向量化单车动力学 + rl_games，训练独立轮驱（IWD）自主漂移策略；含域随机化、多轨迹漂移任务与 Sim2Real 导向分析工具。
 - **代码：** https://github.com/zhou-yh19/xcar-rlgpu（**已开源**）

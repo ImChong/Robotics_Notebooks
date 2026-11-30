@@ -12,21 +12,25 @@ tags:
   - epfl
   - hkust
 status: complete
-updated: 2026-09-16
+updated: 2026-11-30
 arxiv: "2609.11382"
 venue: arXiv 2026
 related:
+  - ../tasks/autonomous-drone-racing.md
   - ../overview/multirotor-simulation-planning-control-stack.md
   - ./crazyswarm2.md
   - ./ego-planner-swarm.md
   - ./px4-autopilot.md
   - ./mavsdk.md
   - ./quad-swarm-rl.md
+  - ../../roadmap/depth-drone-racing.md
 sources:
   - ../../sources/papers/swarmnxt_arxiv_2609_11382.md
   - ../../sources/repos/swarm_nxt.md
   - ../../sources/repos/omninxt.md
   - ../../sources/sites/swarm-nxt-lis-epfl.md
+original:
+  - ../../sources/papers/swarmnxt_arxiv_2609_11382.md
 summary: "SwarmNxt（arXiv:2609.11382）：EPFL LIS + HKUST 开源蜂群平台——OmniNxt 机体 + Ansible fleet 编排 + ROS 2 栈（HDSM 去中心化规划、自适应 MPC、S2M2 深度）；室内动捕验证 6 机高速互避碰与 4 机障碍集体飞行。"
 ---
 

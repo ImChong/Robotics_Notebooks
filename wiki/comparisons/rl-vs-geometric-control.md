@@ -2,8 +2,10 @@
 type: comparison
 tags: [rl, geometric-control, quadrotor, uav, control, comparison, engineering-selection, upenn]
 status: complete
-updated: 2026-09-15
+updated: 2026-11-30
 related:
+  - ../tasks/autonomous-drone-racing.md
+  - ../concepts/quadrotor-differential-flatness.md
   - ../entities/paper-rl-vs-gc.md
   - ./mpc-vs-rl.md
   - ./wbc-vs-rl.md
@@ -14,10 +16,13 @@ related:
   - ../concepts/domain-randomization.md
   - ../entities/isaac-lab.md
   - ../entities/gym-pybullet-drones.md
+  - ../../roadmap/depth-drone-racing.md
 sources:
   - ../../sources/papers/leveling_playing_field_rl_vs_gc_arxiv_2506_17832.md
   - ../../sources/sites/pratikkunapuli-rl-vs-gc.md
   - ../../sources/repos/rl-vs-gc.md
+original:
+  - ../../sources/papers/leveling_playing_field_rl_vs_gc_arxiv_2506_17832.md
 summary: "RL vs 几何控制：先把目标函数、任务数据和前馈参考对称，再比方法。对称后 GC 更稳、RL 更快；敏捷与模型不确定选 RL，慢跟踪与可解释内环选 GC。"
 ---
 

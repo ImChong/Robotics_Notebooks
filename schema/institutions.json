@@ -4580,6 +4580,14 @@
       "aliases": [
         "isoft"
       ]
+    },
+    "uzh": {
+      "label": "苏黎世大学（University of Zurich）",
+      "aliases": [
+        "uzh",
+        "university-of-zurich",
+        "uzh-rpg"
+      ]
     }
   }
 }

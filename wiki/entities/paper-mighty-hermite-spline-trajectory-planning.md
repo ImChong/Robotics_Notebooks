@@ -12,19 +12,24 @@ tags:
   - mit-acl
   - mit
 status: complete
-updated: 2026-10-17
+updated: 2026-11-30
 arxiv: "2511.10822"
 venue: IEEE RA-L 2026
 code: https://github.com/mit-acl/mighty
 related:
+  - ../tasks/autonomous-drone-racing.md
+  - ../concepts/quadrotor-differential-flatness.md
   - ../overview/multirotor-simulation-planning-control-stack.md
   - ./ego-planner-swarm.md
   - ./px4-autopilot.md
   - ./mavsdk.md
   - ./flightmare.md
+  - ../../roadmap/depth-drone-racing.md
 sources:
   - ../../sources/papers/mighty_arxiv_2511_10822.md
   - ../../sources/repos/mighty.md
+original:
+  - ../../sources/papers/mighty_arxiv_2511_10822.md
 summary: "MIGHTY（arXiv:2511.10822 · RA-L 2026）：MIT ACL 的五次 Hermite 样条软约束 UAV 规划器——单次 NLP 联合优化 knot 位姿/速度/加速度与段时长；相对 EGO-Planner/MINCO 仿真计算 −9.3%、飞行 −13.1%；真机 clutter 最高 6.7 m/s；ROS 2 Humble 开源。"
 ---
 
@@ -90,6 +95,12 @@ flowchart LR
 - **仿真**：静态复杂场景相对此前最优基线 **计算时间 −9.3%**、**飞行时间 −13.1%**，**成功率 100%**；动态障碍场景验证安全行为。
 - **真机**：LiDAR 感知定位；静态 clutter **最高 6.7 m/s**；长航时与 **在线新增动态障碍** 实验（见项目视频）。
 - **复现**：Ubuntu 22.04 + ROS 2 Humble；`docker/make run-interactive` 或 `setup.sh` + `run_sim.py`（细节见 [sources/repos/mighty.md](../../sources/repos/mighty.md)）。
+
+## 工程实践
+
+- **开启节点高阶导数缩放重参数化（Scaled Knot Derivatives）：** 按论文 §III-D 与 §IV-E 消融，直接和段长 \(T_s\) 共同优化原始 \(\mathbf{v}_i, \mathbf{a}_i\) 会因梯度 \(1/T_s, 1/T_s^2\) 量纲失衡拖慢收敛；采用基于局部相邻均值 \(\bar{T}_i\) 的缩放变量 \(\hat{\mathbf{v}}_i = \bar{T}_i \mathbf{v}_i,\; \hat{\mathbf{a}}_i = \bar{T}_i^2 \mathbf{a}_i\) 可把求解时间再提速约 **2×** 且显著压低 Jerk 震荡。
+- **按平滑–激进目标旋钮调节 \(w_{\text{smooth}}\) 与软安全边距 \(C_{\text{SFC}}\)：** 论文表明将 \(w_{\text{smooth}}\) 从 `1e-5` 提高到 `1e2` 即可让 MIGHTY 的积分 Jerk 匹配 GCOPTER（MINCO），同时仍保住短耗时与更快计算；面向密集森林或竞速穿障时搭配 `C_SFC = 0.2 m` 安全边距和 `w_dyn` 动态障碍斥力项可兼顾高速（6.7–7.0 m/s 真机）与无碰成功率。
+- **与竞速纵深路线衔接：** 详见 [AI 竞速无人机纵深路线（depth-drone-racing）Stage 2](../../roadmap/depth-drone-racing.md) —— 对比 MIGHTY 平坦样条重规划与 CPC 非凸门框规划各自适用阶段。
 
 ## 结论
 

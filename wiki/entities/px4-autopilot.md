@@ -3,8 +3,11 @@
 type: entity
 tags: [repo, autopilot, px4, mavlink, uav, multirotor, open-source, linux-foundation]
 status: complete
-updated: 2026-11-18
+updated: 2026-11-30
 related:
+  - ../tasks/autonomous-drone-racing.md
+  - ./paper-swarmnxt.md
+  - ./paper-mighty-hermite-spline-trajectory-planning.md
   - ../overview/multirotor-simulation-planning-control-stack.md
   - ../concepts/sim2real.md
   - ../concepts/can-bus-protocol.md
@@ -16,15 +19,22 @@ related:
   - ./crazyflie-firmware.md
   - ./betaflight.md
   - ./project-quiver.md
+  - ../../roadmap/depth-drone-racing.md
 sources:
   - ../../sources/repos/px4_autopilot.md
   - ../../sources/sites/cia_dronecan_uavcan.md
+original:
+  - ../../sources/repos/px4_autopilot.md
 summary: "PX4 是 Dronecode 生态的开源自动驾驶仪：多机型飞控固件、EKF 估计、任务/Offboard 模式、SITL 与 MAVLink，常与 QGroundControl、MAVSDK、Gazebo/AirSim 仿真组合。"
 ---
 
 # PX4 Autopilot
 
-**PX4**（[PX4/PX4-Autopilot](https://github.com/PX4/PX4-Autopilot)）是面向多旋翼、固定翼、VTOL 等的 **开源飞控固件**，通过 **MAVLink** 与地面站、伴机、仿真器通信，是民用与研究无人机领域最常见的基础栈之一。
+**PX4**（[PX4/PX4-Autopilot](https://github.com/PX4/PX4-Autopilot)）是面向多旋翼、固定翼、VTOL 等的 **开源飞控固件**，通过 **MAVLink** 与 Micro XRCE-DDS 连接地面站、伴机（如 [SwarmNxt](./paper-swarmnxt.md) / [MIGHTY](./paper-mighty-hermite-spline-trajectory-planning.md)）和仿真器，是自主航行与集群竞速领域最常见的基础栈之一（见 [AI 竞速无人机纵深路线](../../roadmap/depth-drone-racing.md)）。
+
+## 一句话定义
+
+> Dronecode 维护的模块化实时开源自动驾驶固件，基于 uORB 消息总线组织 EKF2 多传感器融合、级联位置–姿态–角速度控制器、Offboard/Mission 状态机与 Gazebo SITL 仿真。
 
 ## 英文缩写速查
 
@@ -40,7 +50,7 @@ summary: "PX4 是 Dronecode 生态的开源自动驾驶仪：多机型飞控固�
 - **生态完整**：QGroundControl 校准、**SITL** 软件在环、ROS2 `px4_ros_com`、大量硬件支持包。
 - 与仓库 [多旋翼栈总览](../overview/multirotor-simulation-planning-control-stack.md) 中 XTDrone、EGO-Planner、AirSim 等均为 **执行层锚点**。
 
-## 核心结构/机制
+## 核心原理
 
 | 组件 | 说明 |
 |------|------|
@@ -48,12 +58,17 @@ summary: "PX4 是 Dronecode 生态的开源自动驾驶仪：多机型飞控固�
 | **EKF2** | 多传感器融合（IMU、GPS、视觉、光流等） |
 | **MC/FW 控制器** | 多旋翼姿态/速率/位置；固定翼横向/纵向 |
 | **Navigator** | 任务、返航、降落状态机 |
-| **MAVLink** | 地面站、Offboard 设定点、参数读写 |
+| **MAVLink / XRCE-DDS** | 地面站、Offboard 设定点、ROS 2 伴机低延迟控制接口 |
 | **SITL** | 无硬件在 PC 上跑完整飞控栈 |
 
-**Offboard 模式**：伴机以一定频率发送位置/速度/姿态设定点，PX4 内环跟踪——与 [EGO-Planner](https://github.com/ZJU-FAST-Lab/ego-planner-swarm) 等规划器对接的标准方式。
+**Offboard 模式**：伴机以一定频率发送位置/速度/姿态或 `vehicle_rates_setpoint` 推力角速度设定点，PX4 内环跟踪——与 [EGO-Planner](./ego-planner-swarm.md)、[MIGHTY](./paper-mighty-hermite-spline-trajectory-planning.md) 与 [SwarmNxt](./paper-swarmnxt.md) 等自主栈对接的标准方式。
 
 外设 **ESC、GPS** 等可走 [DroneCAN](../../sources/sites/cia_dronecan_uavcan.md)（见 [电机协议总览](../overview/motor-drive-firmware-bus-protocols.md) 中 DroneCAN 行）。
+
+## 工程实践
+
+- **敏捷飞行优选 `vehicle_rates_setpoint` + `uXRCE-DDS`：** 做高速穿越或 [MIGHTY](./paper-mighty-hermite-spline-trajectory-planning.md) / MPC 外环控制（如 SwarmNxt 100 Hz acados MPC → PX4）时，应直接走 Micro XRCE-DDS 发送集体推力与三轴角速度（CTBR）而非慢速位置环，避免 PX4 自带位置环截断平坦前馈加速度；同时务必保留心跳 Failsafe，当 MPC 单次超时（如 SwarmNxt worst-case 40.4 ms）由 PX4 稳住前一设定点并随时接受安全接管。
+- **SITL—HITL—实机三段对齐：** 先以 `make px4_sitl gz_x500` 跑通 Offboard 时序与状态机安全切换逻辑，再用 **ULog + [PlotJuggler](./plotjuggler.md)** 逐帧比对机载 EKF2 延迟与推力映射曲线后再解绑安全绳。
 
 ## 常见误区或局限
 

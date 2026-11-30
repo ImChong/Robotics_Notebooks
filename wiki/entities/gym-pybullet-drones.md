@@ -3,8 +3,9 @@
 type: entity
 tags: [repo, simulation, reinforcement-learning, pybullet, gymnasium, quadcopter, multi-agent, mit]
 status: complete
-updated: 2026-11-18
+updated: 2026-11-30
 related:
+  - ../tasks/autonomous-drone-racing.md
   - ./pybullet.md
   - ../overview/multirotor-simulation-planning-control-stack.md
   - ./paper-rl-vs-gc.md
@@ -16,15 +17,23 @@ related:
   - ../concepts/sim2real.md
   - ./mujoco.md
   - ./gymnasium.md
+  - ../../roadmap/depth-drone-racing.md
 sources:
   - ../../sources/repos/gym_pybullet_drones.md
+  - ../../sources/papers/gym_pybullet_drones_arxiv_2103_02142.md
   - ../../sources/papers/leveling_playing_field_rl_vs_gc_arxiv_2506_17832.md
+original:
+  - ../../sources/papers/gym_pybullet_drones_arxiv_2103_02142.md
 summary: "gym-pybullet-drones 是 UTIAS DSL 的 PyBullet + Gymnasium 四旋翼 RL 环境：单/多机、多种控制接口，广泛用于四旋翼强化学习论文复现与教学。"
 ---
 
 # gym-pybullet-drones
 
-**gym-pybullet-drones**（[utiasDSL/gym-pybullet-drones](https://github.com/utiasDSL/gym-pybullet-drones)）将四旋翼动力学封装为 **Gymnasium 标准环境**，是 **空中 RL** 领域引用最广的开源基准之一。
+**gym-pybullet-drones**（[utiasDSL/gym-pybullet-drones](https://github.com/utiasDSL/gym-pybullet-drones)，IROS 2021）将四旋翼动力学封装为 **Gymnasium 标准环境**，是 **空中 RL** 领域引用最广的开源基准之一（详见 [AI 竞速无人机纵深路线](../../roadmap/depth-drone-racing.md)）。
+
+## 一句话定义
+
+> 基于 PyBullet 与 Crazyflie 2.x 真实惯量参数构建的轻量单机/多智能体四旋翼 Gymnasium 环境，内建寄生阻力、地面效应与多机下洗气流近似模型，服务教学与快速控制/RL 基线验证。
 
 ## 英文缩写速查
 
@@ -41,17 +50,22 @@ summary: "gym-pybullet-drones 是 UTIAS DSL 的 PyBullet + Gymnasium 四旋翼 R
 - **API 清晰**：`CtrlAviary`、`VisionAviary` 等变体覆盖 **RPM / PID / 一步 RL 动作**。
 - 与腿式 [MuJoCo](./mujoco.md) RL 栈互补：本仓专精 **多旋翼**，不混用地面机器人环境。
 
-## 核心结构/机制
+## 核心原理
 
 | 环境类型 | 特点 |
 |----------|------|
-| **CtrlAviary** | 动力学 + 低级控制接口 |
-| **VisionAviary** | 叠加视觉观测 |
-| **多机** | 多 quad 同场景交互 |
+| **CtrlAviary / BaseAviary** | 暴露单机转速 RPM、PID 位置/姿态目标及一体 RL 动作接口 |
+| **VisionAviary** | 叠加 RGB / 深度 / 语义分割视角渲染 |
+| **多机与空气动力效应** | 支持多 quad 同场景交互，建模二次寄生阻力、近地效应（ground effect）与上下穿越下洗气流（downwash） |
 
 支持 **CF2X、HB** 等机型参数；可选 Crazyflie 尺度与 [Betaflight](./betaflight.md) 风格参数（见上游文档）。
 
 **与 PX4 关系**：本环境 **不运行** [PX4](./px4-autopilot.md) SITL；策略上真机需 **接口转换 + Sim2Real**（见 [Sim2Real](../concepts/sim2real.md)）。
+
+## 工程实践
+
+- **动作空间与物理步频配合：** PyBullet 物理积分步频（如 240 Hz）与外环控制步频（如 48 Hz）解耦；用于高速机动前应优先测试 `ActionType.PID` 与 `ActionType.RPM` 之间的稳态追踪延迟差。
+- **用作算法轻量对照台，而非高竞速空气动力学真理源：** 超过 10 m/s 敏捷飞越或百万并发视觉训练建议迁移至 [Flightmare](./flightmare.md) 或 Isaac Lab（[RL vs GC](./paper-rl-vs-gc.md)），并接入真机系统辨识模型。
 
 ## 常见误区或局限
 

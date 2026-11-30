@@ -12,6 +12,8 @@
 - **项目页：** <https://lis-epfl.github.io/swarm-nxt/>
 - **代码：** <https://github.com/lis-epfl/swarm-nxt>
 - **硬件基座：** [OmniNxt](https://github.com/HKUST-Aerial-Robotics/OmniNxt)（IROS 2024 Oral，HKUST Aerial Robotics）
+- **核对范围：** 全文通读（arXiv:2609.11382v1 §I–§VI：~2300 CHF 硬件、Ansible 4 阶段编排、ROS 2 domain_bridge、S2M2 7 Hz / HDSM 10 Hz / acados MPC 100 Hz worst-case 40.4 ms 与 6 机/4 机零碰撞长航时实测）
+- **通读：** 已完成
 - **入库日期：** 2026-09-16
 - **一句话说明：** EPFL LIS + HKUST 提出 **SwarmNxt**——基于开源 **OmniNxt** 机体与 **ROS 2** 的端到端空中蜂群研究平台：Ansible 并行部署/更新、HDSM 去中心化规划 + 自适应 MPC + S2M2 机载深度估计，在 8×8×4 m 动捕室内验证 6 机高速互避碰与 4 机障碍环境集体飞行。
 

@@ -127,10 +127,27 @@ const cases = [
   ['multi-robot-collaboration', 'wiki/concepts/multi-robot-collaboration.md'],
   ['multi-robot-collaboration', 'wiki/concepts/collaborative-object-transport.md'],
   ['multi-robot-collaboration', 'wiki/entities/paper-decentralized-multi-humanoid-pickup.md'],
+  ['car-racing', 'wiki/tasks/autonomous-car-racing.md'],
+  ['car-racing', 'wiki/concepts/vehicle-tire-dynamics-friction-circle.md'],
+  ['car-racing', 'wiki/concepts/autonomous-drifting-control.md'],
+  ['car-racing', 'wiki/comparisons/grip-racing-vs-drifting-control.md'],
+  ['car-racing', 'wiki/entities/paper-gt-sophy.md'],
+  ['car-racing', 'wiki/entities/f1tenth-gym.md'],
+  ['drone-racing', 'wiki/tasks/autonomous-drone-racing.md'],
+  ['drone-racing', 'wiki/concepts/quadrotor-differential-flatness.md'],
+  ['drone-racing', 'wiki/entities/paper-swift-drone-racing.md'],
+  ['drone-racing', 'wiki/entities/paper-monorace-champion-level-drone-racing.md'],
 ];
 const failed = [];
 for (const [depth, id] of cases) {
   if (!DF.matches({ id }, depth)) failed.push({ depth, id });
+}
+const negatives = [
+  ['car-racing', 'wiki/entities/driftworld.md'],
+  ['car-racing', 'wiki/concepts/drifting-action-head.md'],
+];
+for (const [depth, id] of negatives) {
+  if (DF.matches({ id }, depth)) failed.push({ depth, id, expected: false });
 }
 console.log(JSON.stringify({ failed }));
 """
