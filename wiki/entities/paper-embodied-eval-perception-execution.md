@@ -15,6 +15,7 @@ related:
   - ../methods/embodied-agent-benchmarking.md
   - ../tasks/manipulation.md
   - ../concepts/sim-vs-real-eval-gap.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
   - ./paper-simplerenv-real2sim-eval.md
 ---
 
@@ -83,6 +84,7 @@ flowchart LR
 
 ## 关联页面
 
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 在认知/预测/策略执行与 sim↔real 校准四层框架中定位静态与真机分级评测
 - [具身智能体评测](../methods/embodied-agent-benchmarking.md)
 - [机器人操作任务](../tasks/manipulation.md) — 对照拾取、放置、按压、拉与推的动作执行。
 - [仿真与真机评测差距](../concepts/sim-vs-real-eval-gap.md)

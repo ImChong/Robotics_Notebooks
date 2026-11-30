@@ -15,6 +15,7 @@ sources:
 related:
   - ../methods/embodied-agent-benchmarking.md
   - ../tasks/manipulation.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
   - ./paper-manipulation-benchmark-audit.md
 ---
 
@@ -89,6 +90,7 @@ sequenceDiagram
 
 ## 关联页面
 
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 对比过程时序违例密度与任务终态成功率的选型口径
 - [具身智能体评测](../methods/embodied-agent-benchmarking.md)
 - [机器人操作](../tasks/manipulation.md)
 

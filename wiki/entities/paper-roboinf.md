@@ -17,6 +17,7 @@ sources:
 related:
   - ../tasks/manipulation.md
   - ../methods/vla.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
   - ./robotwin.md
   - ./libero-benchmark.md
 ---
@@ -122,6 +123,7 @@ sequenceDiagram
 
 ## 关联页面
 
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 在策略评测层区分终态完成率与过程指令约束保真度
 - [操作任务](../tasks/manipulation.md)
 - [视觉语言动作模型](../methods/vla.md)
 - [具身评测纵深 Stage 3](../../roadmap/depth-embodied-eval.md)

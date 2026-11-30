@@ -23,6 +23,7 @@ related:
   - ./hybrid-force-position-control.md
   - ./contact-dynamics.md
   - ./whole-body-control.md
+  - ../queries/contact-wrench-closed-loop.md
   - ../entities/paper-decentralized-multi-humanoid-pickup.md
   - ../entities/paper-robocompiler-humanoids-composable-dynamics.md
   - ../../roadmap/depth-multi-robot-collaboration.md
@@ -105,6 +106,7 @@ flowchart TB
 - [多机器人协同架构对比](../comparisons/multi-robot-coordination-architectures.md) — 集中式 / CTDE / 去中心化工程架构取舍
 - [Loco-Manipulation](../tasks/loco-manipulation.md) — 行进间操作的控制与规划核心
 - [阻抗控制（Impedance Control）](./impedance-control.md) & [力位混合控制](./hybrid-force-position-control.md) — 消除闭链内力冲突的底层力控规律
+- [接触力旋量闭环知识链](../queries/contact-wrench-closed-loop.md) — 从接触感知、力旋量分配到柔顺力控的四层闭环选型枢纽
 - [接触动力学（Contact Dynamics）](./contact-dynamics.md) & [Whole-Body Control](./whole-body-control.md) — 摩擦锥与多支撑动力学底座
 - [decMHT](../entities/paper-decentralized-multi-humanoid-pickup.md) · [RoboCompiler-Humanoids](../entities/paper-robocompiler-humanoids-composable-dynamics.md) · [SAI](../entities/paper-sai-sequential-asymmetric-imitation.md) · [CALM](../entities/paper-calm-decentralized-aerial-manipulation.md)
 - [多机器人协作纵深路线](../../roadmap/depth-multi-robot-collaboration.md) — 收录于 Stage 1–3 核心主干
