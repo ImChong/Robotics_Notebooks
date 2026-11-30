@@ -41,6 +41,13 @@ Embodied Chain of Action Reasoning 的人形机器人学习论文条目，当前
 | 深读状态 | 待撰写（[progress.json](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/progress.json)） |
 | 计划文件夹 | `papers/04_Loco-Manipulation_and_WBC/[website],Embodied_Chain_of_Action_Reasoning_with_Multi-Modal_Foundation_Model_f` |
 
+```mermaid
+flowchart LR
+  IDX["Paper Notebooks progress.json<br/>(待深读队列)"] --> CAT["04_Loco-Manipulation_and_WBC<br/>分类目录"]
+  CAT --> ENTRY["Embodied Chain of Action Reasoning<br/>(多模态动作链推理 · 待深读)"]
+  ENTRY --> REL["关联延伸阅读<br/>Loco-Manipulation · VLA"]
+```
+
 ## 实验与评测
 
 - 深读笔记尚未完成；量化 benchmark、消融与实机指标待笔记撰写后补充。

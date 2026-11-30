@@ -12,6 +12,7 @@ tags:
 status: complete
 updated: 2026-11-22
 related:
+- ../concepts/mjcf.md
 - ../overview/sim-platforms-decade-technology-map.md
 - ./paper-draft-parametric-robot-design.md
 - ./mujoco-wasm.md
@@ -185,6 +186,7 @@ sequenceDiagram
 图依据：google-deepmind/mujoco_menagerie@98a70c5，`python/src/mujoco_menagerie/__main__.py`、`__init__.py`、`_registry.py`、`_cache.py`、`_archive.py`、`pyproject.toml`、`README.md`；未运行代码。
 
 ## 关联页面
+- [MJCF（MuJoCo XML 模型格式）](../concepts/mjcf.md) — 嵌套 `<body>`、`<default>` 继承、执行器与软接触参数的原生建模规范
 - [Draft：参数化机器人设计探索工具](./paper-draft-parametric-robot-design.md) — 参数化规格编译为 MJCF，并用 MuJoCo/mjlab 评测设计取舍。
 - [ADAMS（Automatic Dynamic Analysis of Mechanical Systems）](./adams.md) — 工业 MBD 程序谱系原点（Orlandea 1973/1977）；与开源 RL 引擎分工不同
 - [MuJoCo WASM（浏览器绑定）](./mujoco-wasm.md) — 官方 `@mujoco/mujoco` 与社区 demo（zalo/mujoco_wasm）生态

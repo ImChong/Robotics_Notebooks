@@ -23,6 +23,7 @@ related:
   - ./ctde-vs-decentralized-marl.md
   - ../methods/marl.md
   - ../methods/robot-control-architecture.md
+  - ../queries/embodied-fm-taxonomy-loop.md
   - ../entities/paper-chorus.md
   - ../entities/paper-calm-decentralized-aerial-manipulation.md
   - ../../roadmap/depth-multi-robot-collaboration.md
@@ -108,6 +109,7 @@ flowchart LR
 - [多机器人协作（Multi-Robot Collaboration）](../concepts/multi-robot-collaboration.md) — 上层概念枢纽
 - [协同物体搬运（Collaborative Object Transport）](../concepts/collaborative-object-transport.md) — 力学分解与载荷分担机理
 - [CTDE vs 去中心化 MARL](./ctde-vs-decentralized-marl.md) — 从 RL 训练算法视角切入对比 CTDE 与完全去中心化学习
+- [具身大模型分类学选型闭环](../queries/embodied-fm-taxonomy-loop.md) — 在 VLM / VLN / VLA / VLX / World-Model 五层谱系中定位集中式与去中心化 VLA 策略的输入输出与延迟边界
 - [ROS 2 vs LCM](../comparisons/ros2-vs-lcm.md) 与 [时钟同步算法](../concepts/clock-synchronization-algorithms.md) — 混合与集中式架构的底层通信基石
 - [CHORUS](../entities/paper-chorus.md) · [Rhythm](../entities/paper-rhythm-dual-humanoid-interaction.md) · [CALM](../entities/paper-calm-decentralized-aerial-manipulation.md) · [RoboCompiler-Humanoids](../entities/paper-robocompiler-humanoids-composable-dynamics.md)
 - [多机器人协作纵深路线](../../roadmap/depth-multi-robot-collaboration.md) — Stage 0 与 Stage 3–4 架构选型交叉页

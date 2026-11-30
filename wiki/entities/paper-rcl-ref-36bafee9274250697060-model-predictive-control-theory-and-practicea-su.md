@@ -59,6 +59,16 @@ RCL Awesome WAM 清单收录（Foundational work）；细节以原文 PDF / 项�
 
 本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
 
+### 清单定位与阅读导航
+
+```mermaid
+flowchart LR
+  LIST["RCL Awesome WAM (167/564)<br/>分组: Foundational work<br/>理论与规划 · 综述与技术资源 · 不适用"] --> NODE["Model predictive control<br/>(Automatica)<br/>(清单索引 · 细节以原文为准)"]
+  NODE --> MAP["RCL WAM 技术地图"]
+  NODE --> REL["WAM / 生成式世界模型"]
+  NODE --> ORIG["原文 / 项目页<br/>(方法与实验核对入口)"]
+```
+
 ## 评测与指标
 
 - 本页 **没有搬运** 原文的量化 benchmark 与实机指标。

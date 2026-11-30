@@ -3,7 +3,7 @@ type: comparison
 tags: [real2sim, sim2real, 3dgs, monocular-video, contact, humanoid, visual-rl, selection]
 status: complete
 original: ../../sources/papers/crisp_real2sim_iclr2026.md
-updated: 2026-06-02
+updated: 2026-11-30
 related:
   - ../methods/crisp-real2sim.md
   - ../entities/gs-playground.md
@@ -12,6 +12,7 @@ related:
 sources:
   - ../../sources/papers/crisp_real2sim_iclr2026.md
   - ../../sources/sites/crisp-real2sim-project-github-io.md
+  - ../../sources/repos/crisp_real2sim_repo.md
   - ../../sources/repos/gs_playground.md
 summary: "CRISP 与 GS-Playground 是两条互补的 Real2Sim 路线：前者从单目视频用凸平面原语 + 接触补全 + RL 人形闭环还原『接触动力学可仿真』的运动与场景，后者用批量 3DGS 把真实外观渲成『光真实感视觉观测』供视觉 RL；选型取决于瓶颈在接触物理还是视觉 domain gap。"
 ---
@@ -55,7 +56,7 @@ summary: "CRISP 与 GS-Playground 是两条互补的 Real2Sim 路线：前者从
 | 物理/控制耦合 | **RL 人形控制器**做物理一致性闭环 | 速度冲量求解器 + Rigid-Link Gaussian Kinematics（视觉随刚体） |
 | 主要观测产物 | 物理可行的运动 + 可仿真场景几何 | RGB + Depth（峰值约 **10^4 FPS**） |
 | 招牌指标 | 跟踪失败率 **55.2% → 6.9%**，RL 吞吐约 **+43%** | 渲染 **10,000 FPS** @ 640×480 |
-| 成熟度 | 论文 + 项目页/仓库索引 | 早期预览（核心 Simulator API / Real2Sim 工具链规划中） |
+| 成熟度 | 论文 + 项目页 + 官方开源实现（`Z1hanW/CRISP-Real2Sim`，含 `scripts/` 1–8 与 `MotionTracking/`） | 早期预览（含 benchmark 与 replay/locomotion demo；核心 Simulator API / Real2Sim 工具链规划中） |
 
 ## 何时优先 CRISP
 
@@ -93,7 +94,7 @@ flowchart LR
 
 - **都不是端到端「真实世界进、策略出」**：仍依赖重建质量、视角覆盖与下游训练设定。
 - **指标不可直接横比**：CRISP 报跟踪失败率/仿真吞吐，GS-Playground 报渲染 FPS，关注维度正交。
-- **成熟度均偏早期**：CRISP 为论文阶段，GS-Playground 核心 API 与 Real2Sim 工具链尚未发布。
+- **工程接口仍有边界**：CRISP 已开源重建与 `MotionTracking/` 桥接脚本（`Z1hanW/CRISP-Real2Sim`），但高动态片段 HMR 仍可能失败；GS-Playground 核心 Simulator API 与 Real2Sim 工具链尚未发布。
 
 ## 关联页面
 
@@ -107,6 +108,7 @@ flowchart LR
 
 - [CRISP（ICLR 2026）论文摘录](../../sources/papers/crisp_real2sim_iclr2026.md)
 - [CRISP 项目页归档](../../sources/sites/crisp-real2sim-project-github-io.md)
+- [CRISP-Real2Sim 官方仓库归档](../../sources/repos/crisp_real2sim_repo.md)
 - [GS-Playground 仓库归档](../../sources/repos/gs_playground.md)
 
 ## 推荐继续阅读

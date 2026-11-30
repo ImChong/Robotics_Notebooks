@@ -15,6 +15,7 @@ related:
   - ../concepts/simulation-evaluation-infrastructure.md
   - ../tasks/manipulation.md
   - ../tasks/loco-manipulation.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
   - ./embodied-first-exam.md
   - ./rle-bench.md
 ---
@@ -85,6 +86,7 @@ flowchart LR
 
 ## 关联页面
 
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 定位长程职业流程与多物理终态验收在策略评测层中的位置
 - [仿真评测基础设施](../concepts/simulation-evaluation-infrastructure.md)
 - [操作任务](../tasks/manipulation.md)
 - [移动操作](../tasks/loco-manipulation.md)

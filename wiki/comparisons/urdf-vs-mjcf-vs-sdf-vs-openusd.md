@@ -18,6 +18,7 @@ sources:
   - ../../sources/courses/nvidia_learn_openusd.md
 related:
   - ../concepts/urdf-robot-description.md
+  - ../concepts/mjcf.md
   - ../queries/wheeled-dual-arm-humanoid-urdf-workflow.md
   - ../queries/urdf-link-inertia-real-robot-check.md
   - ./3d-as-code-to-robot-simulation.md
@@ -103,6 +104,7 @@ flowchart LR
 
 - [机器人建模与数字孪生纵深路线](../../roadmap/depth-robot-modeling-digital-twin.md) — 本对比页所属的纵深路线（Stage 2 核心选型）
 - [URDF（统一机器人描述格式）](../concepts/urdf-robot-description.md) — URDF 语法与运动学树基础
+- [MJCF（MuJoCo XML 模型格式）](../concepts/mjcf.md) — 嵌套 `<body>`、`<default>` 类继承与 MuJoCo 接触/执行器配置专页
 - [轮式双臂人形 URDF 建模与工具链](../queries/wheeled-dual-arm-humanoid-urdf-workflow.md) — 从 CAD 零位到多格式交付的七步实操
 - [URDF 连杆惯量对照真机检查](../queries/urdf-link-inertia-real-robot-check.md) — `<inertial>` 符号、物理一致性与真机回归五层检查
 - [3D-as-Code、网格与机器人仿真描述](./3d-as-code-to-robot-simulation.md) — 程序化几何代码与 URDF/USDA 的边界

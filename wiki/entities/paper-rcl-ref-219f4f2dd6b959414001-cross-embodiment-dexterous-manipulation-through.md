@@ -59,6 +59,16 @@ RCL Awesome WAM 清单收录（WAMs）；细节以原文 PDF / 项目页为准�
 
 本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
 
+### 清单定位与阅读导航
+
+```mermaid
+flowchart LR
+  LIST["RCL Awesome WAM (297/564)<br/>分组: WAMs<br/>三维多视角建模 · 泛化与动作对齐 · 待核实"] --> NODE["Cross-Embodiment Dexterous Manipulation through…<br/>(CoRL 2025 Workshop on Learning to Simulate…)<br/>(清单索引 · 细节以原文为准)"]
+  NODE --> MAP["RCL WAM 技术地图"]
+  NODE --> REL["WAM / 生成式世界模型"]
+  NODE --> ORIG["原文 / 项目页<br/>(方法与实验核对入口)"]
+```
+
 ## 评测与指标
 
 - 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
