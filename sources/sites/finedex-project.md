@@ -9,4 +9,6 @@
 
 - 官方站展示生成的指定手指动作及其仿真、实机应用。固定仓库只有 README，标注代码将发布；未列可执行脚本、权重、FingerBench 下载或标注发布链接。原始 ARCTIC 是独立上游数据集，不等于 FineDex 的标注与基准已经发布。
 
+- **复核（2026-11-30）：** 项目页仍链接同一作者仓库，默认分支仍是上述提交且仅有 README，GitHub Releases 为空。
+
 - **Wiki：** [FineDex](../../wiki/entities/paper-finedex.md)
