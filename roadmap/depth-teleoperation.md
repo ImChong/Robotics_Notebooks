@@ -244,6 +244,7 @@ flowchart LR
 
 ### 推荐读什么
 
+- [RoboOH 2.0](../wiki/entities/robooh.md) — Stage 5 系统集成案例：从遥操作录制、LeRobot 数据转换到板端策略推理，分别核对软件契约与板卡验证。
 - [Hebbian RUA：语言到机器人工具执行](../wiki/entities/hebbian-rua.md) — 将观测、模型工具调用、运行时与电机控制分层。
 - [Imitation Learning](../wiki/methods/imitation-learning.md) 与 [Diffusion Policy](../wiki/methods/diffusion-policy.md) — 遥操作数据的主要消费者
 - [BifrostUMI](../wiki/entities/paper-bifrost-umi.md) 与 [HALOMI](../wiki/entities/paper-halomi-humanoid-loco-manipulation.md) — 无机器人示范 → 人形全身 visuomotor

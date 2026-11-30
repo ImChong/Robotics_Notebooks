@@ -59,6 +59,7 @@ flowchart LR
 可靠消息不承诺硬实时，也不应让过期命令重新有效。ROS 2 是示例；换用其他中间件仍需要同样的时间和失效契约。
 
 ## 关联页面
+- [RoboOH 2.0](../entities/robooh.md)：开源鸿蒙的参考发行版，区分本体运行时、模型推理、中间件与板级适配。
 
 - [ROS 2 基础](../concepts/ros2-basics.md)
 - [机器人控制架构](robot-control-architecture.md)
