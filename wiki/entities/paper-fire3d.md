@@ -100,6 +100,7 @@ sequenceDiagram
 ## 关联页面
 
 - [机器人仿真场景生成](../methods/robot-simulation-scene-generation.md)：从视觉资产补齐碰撞、关节和成功判据。
+- [视觉三维重建流程](../methods/visual-3d-reconstruction.md)：对照从相机定姿和深度估计到场景与对象表示的完整几何链路。
 - [DecomVoxel](./paper-decomvoxel.md)：比较遮挡下基于原位去噪与显式占据证据的对象重建。
 
 ## 参考来源
