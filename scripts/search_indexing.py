@@ -160,8 +160,10 @@ def extract_summary(body: str, fm: dict | None = None) -> str:
             continue
         if fence or not line:
             continue
-        if in_guide and guide_items and (
-            line.startswith("#") or not line.startswith(("- ", "* ", "+ "))
+        if (
+            in_guide
+            and guide_items
+            and (line.startswith("#") or not line.startswith(("- ", "* ", "+ ")))
         ):
             break
         if line.startswith(("#", "|")) or re.fullmatch(r"[-*_]{3,}", line):
@@ -183,6 +185,7 @@ def extract_summary(body: str, fm: dict | None = None) -> str:
                 break
         return summary[:180]
     return " ".join(guide_items)[:180]
+
 
 def normalize_token(token: str) -> str:
     return token.strip().lower()

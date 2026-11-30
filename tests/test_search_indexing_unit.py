@@ -114,7 +114,9 @@ class TestSearchIndexingText(unittest.TestCase):
         self.assertEqual(extract_summary("# 标题\n**首屏导读**：\n"), "")
 
     def test_extract_summary_preserves_technical_symbols(self) -> None:
-        self.assertEqual(extract_summary(r"A\* 与 ros2_control、$x^2$"), "A* 与 ros2_control、$x^2$")
+        self.assertEqual(
+            extract_summary(r"A\* 与 ros2_control、$x^2$"), "A* 与 ros2_control、$x^2$"
+        )
 
     def test_tokenize_text_synonym_expansion(self) -> None:
         toks = tokenize_text("强化学习")
