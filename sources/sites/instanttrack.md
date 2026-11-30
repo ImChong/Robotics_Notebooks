@@ -1,14 +1,11 @@
 # InstantTrack 项目页
 
-> 来源归档
-
 - **类型：** site
 - **URL：** <https://huy-quang-dao.github.io/instantTrack/>
-- **代码：** <https://github.com/Huy-Quang-Dao/instantTrack>（[源码归档](../repos/instanttrack.md)）
-- **入库日期：** 2026-10-29
+- **页面源码：** [instanttrack-page 分支快照 1f48db9](https://github.com/Huy-Quang-Dao/instantTrack/tree/1f48db9ed4ed5a185c9ebdc69d31e2daa58c7217)
+- **代码：** [InstantTrack 源码归档](../repos/instanttrack.md)
+- **入库日期：** 2026-10-29；2026-11-30 复核
 
-项目 README 指向此项目页并公开代码；本次项目页无法访问，开放状态依据仓库本身核查。相关动作和 G1 资产需另行下载。
+当前页面可访问，标题为 InstantTrack，主要展示 v1.3 的三分钟粗粒度对照，在问答补充 v1.4 的细粒度结果与统计边界。InstantGMT 有独立页面分支，不把其训练和评测混入 InstantTrack。页面视频派生自 LAFAN1，不适用仓库代码的 MIT 许可。
 
-## 对 wiki 的映射
-
-- [InstantTrack](../../wiki/entities/instanttrack.md)
+- **知识节点：** [InstantTrack](../../wiki/entities/instanttrack.md)
