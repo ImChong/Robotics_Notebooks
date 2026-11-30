@@ -8,11 +8,11 @@ const { JSDOM } = require('jsdom');
 const readDoc = (file) => readFileSync(resolve(__dirname, '../docs', file), 'utf8');
 
 test('graph.html showTooltip keeps .hidden until rAF sets left/top and stays idempotent on same-node moves', async () => {
-  const html = readDoc('graph.html');
-  const scriptStart = html.indexOf("    const tooltip = document.getElementById('graph-tooltip');");
-  const start = html.indexOf('    function tooltipSummary(raw) {', scriptStart);
-  const end = html.indexOf('    // 移动端 tooltip 内链接点击：先跳转', start);
-  assert.ok(scriptStart > 0 && start > scriptStart && end > start, 'tooltip section found in graph.html');
+  const script = readDoc('graph-page.js');
+  const scriptStart = script.indexOf("const tooltip = document.getElementById('graph-tooltip');");
+  const start = script.indexOf('function tooltipSummary(raw) {', scriptStart);
+  const end = script.indexOf('// 移动端 tooltip 内链接点击：先跳转', start);
+  assert.ok(scriptStart > 0 && start > scriptStart && end > start, 'tooltip section found in graph-page.js');
 
   const dom = new JSDOM('<!doctype html><html><body><div id="graph-tooltip" class="hidden" role="tooltip"></div></body></html>', {
     url: 'https://example.test/graph.html',
@@ -63,7 +63,7 @@ test('graph.html showTooltip keeps .hidden until rAF sets left/top and stays ide
       TYPE_FALLBACK: '',
     });
 
-    vm.runInContext(html.slice(start, end), context);
+    vm.runInContext(script.slice(start, end), context);
     context.isTouchInteraction = () => false;
 
     const recordSnapshot = (label) => {

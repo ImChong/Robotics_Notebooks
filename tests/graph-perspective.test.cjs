@@ -7,6 +7,7 @@ const { JSDOM } = require('jsdom');
 
 const perspectiveApi = require('../docs/graph-perspective.js');
 const graphHtml = readFileSync(resolve(__dirname, '../docs/graph.html'), 'utf8');
+const graphPageJs = readFileSync(resolve(__dirname, '../docs/graph-page.js'), 'utf8');
 const styleCss = readFileSync(resolve(__dirname, '../docs/style.css'), 'utf8');
 const indexHtml = readFileSync(resolve(__dirname, '../docs/index.html'), 'utf8');
 const miniGraphJs = readFileSync(resolve(__dirname, '../docs/mini-graph.js'), 'utf8');
@@ -392,11 +393,11 @@ test('camera projection places world origin inside viewport across oblique and t
 });
 
 test('graph.html supports 3-way mutual exclusion across 2D, 3D Terrain, and WebGL 3D without lazy-loading 3D bundle', () => {
-  const controlsStart = graphHtml.indexOf('    function is3DView()');
-  const controlsEnd = graphHtml.indexOf('    function colorModeClusterKey');
-  const lazyStart = graphHtml.indexOf('    /* ── 3D 库懒加载（编号 9）──');
-  const transitionStart = graphHtml.indexOf('    function setSpatialViewMode(');
-  const transitionEnd = graphHtml.indexOf('    function syncTimeline3DState(');
+  const controlsStart = graphPageJs.indexOf('function is3DView()');
+  const controlsEnd = graphPageJs.indexOf('function colorModeClusterKey');
+  const lazyStart = graphPageJs.indexOf('/* ── 3D 库懒加载（编号 9）──');
+  const transitionStart = graphPageJs.indexOf('function setSpatialViewMode(');
+  const transitionEnd = graphPageJs.indexOf('function syncTimeline3DState(');
   assert.ok(controlsStart >= 0 && controlsEnd > controlsStart);
   assert.ok(lazyStart >= 0 && transitionStart > lazyStart && transitionEnd > transitionStart);
 
@@ -461,9 +462,9 @@ test('graph.html supports 3-way mutual exclusion across 2D, 3D Terrain, and WebG
     syncPerspectivePresentation: (on) => { perspectiveCalls.push(!!on); return true; },
   });
 
-  vm.runInContext(graphHtml.slice(controlsStart, controlsEnd), context);
-  vm.runInContext(graphHtml.slice(lazyStart, transitionStart), context);
-  vm.runInContext(graphHtml.slice(transitionStart, transitionEnd), context);
+  vm.runInContext(graphPageJs.slice(controlsStart, controlsEnd), context);
+  vm.runInContext(graphPageJs.slice(lazyStart, transitionStart), context);
+  vm.runInContext(graphPageJs.slice(transitionStart, transitionEnd), context);
 
   // 1) 2D -> 3D 地形 (perspective): no 3D-force-graph download, pauses 2D ticks, reveals WebGL terrain stage
   context.requestSpatialViewMode('perspective');
@@ -554,14 +555,14 @@ test('graph.html and style.css define borderless WebGL terrain stage, light/dark
   assert.ok(perspectiveSrc.includes('vMeshRadial') && perspectiveSrc.includes('riseVis'), 'top-down entry fades terrain edge by unscaled mesh radial with zero bounded square grid floor');
   assert.ok(!perspectiveSrc.includes('horizonSheen'), 'far-side atmospheric blue haze removed from terrain fragment shader');
   assert.ok(perspectiveSrc.includes('stepReboundAnim') && perspectiveSrc.includes('rebounding: !!reboundAnim'), '3D node drag includes spring-force rebound simulation');
-  assert.ok(graphHtml.includes('perspectiveSimActive') && graphHtml.includes('reseed: true'), '3D terrain layout refresh randomizes nodes and restarts force simulation');
-  assert.ok(graphHtml.includes('getRouteBadges:') && perspectiveSrc.includes('function focusNode('), '3D terrain supports route step-by-step focus and numbered route badges');
-  assert.ok(graphHtml.includes('--depth-banner-chat-shift') && graphHtml.includes('syncDepthBannerChatOffset'), 'route stepper banner shifts cleanly to avoid open chat panel');
-  assert.ok(graphHtml.includes('function resolveNodeOverlaps2D('), 'graph.html includes 2D spatial-hash non-overlap solver');
+  assert.ok(graphPageJs.includes('perspectiveSimActive') && graphPageJs.includes('reseed: true'), '3D terrain layout refresh randomizes nodes and restarts force simulation');
+  assert.ok(graphPageJs.includes('getRouteBadges:') && perspectiveSrc.includes('function focusNode('), '3D terrain supports route step-by-step focus and numbered route badges');
+  assert.ok(graphPageJs.includes('--depth-banner-chat-shift') && graphPageJs.includes('syncDepthBannerChatOffset'), 'route stepper banner shifts cleanly to avoid open chat panel');
+  assert.ok(graphPageJs.includes('function resolveNodeOverlaps2D('), 'graph-page.js includes 2D spatial-hash non-overlap solver');
   const graph3dJs = readFileSync(resolve(__dirname, '../docs/graph-3d.js'), 'utf8');
   assert.ok(graph3dJs.includes('function create3DCollisionForce(') && graph3dJs.includes('function resolveNodeOverlaps3D('), 'graph-3d.js includes 3D sphere collision force and settle overlap solver');
   assert.ok(miniGraphJs.includes('d3.drag()') && miniGraphJs.includes('nodeDrag2d'), 'homepage mini-graph preview binds 2D node mouse dragging');
-  assert.ok(graphHtml.includes('getCommunityLabels:') && perspectiveSrc.includes('communityLabelCount'), '3D terrain renders floating community cluster capsules');
+  assert.ok(graphPageJs.includes('getCommunityLabels:') && perspectiveSrc.includes('communityLabelCount'), '3D terrain renders floating community cluster capsules');
   assert.ok(perspectiveSrc.includes('uHeightScale') && perspectiveSrc.includes('uGlintPhase') && perspectiveSrc.includes('startCameraTransition'), 'top-down to oblique entry swoop and horizon glint present');
   assert.ok(styleCss.includes('[data-theme="light"]'));
   assert.ok(styleCss.includes('var(--accent)'));
@@ -920,7 +921,7 @@ test('homepage mini-graph preview renders WebGL 3D terrain on 3D toggle with sea
     'graph view hub sphere floats cleanly above terrain peak even at minimum height=20'
   );
   assert.ok(styleCss.includes('#mini-graph-svg { position: relative; display: block; touch-action: none; }'), 'homepage 2D SVG sets touch-action: none');
-  assert.ok(graphHtml.includes('function isTouchInteraction('), 'graph.html supports hybrid touch floating-card detection');
+  assert.ok(graphPageJs.includes('function isTouchInteraction('), 'graph-page.js supports hybrid touch floating-card detection');
   assert.ok(
     graphHtml.includes('.graph-hint {\n      position: absolute;\n      left: 50%;'),
     'graph.html centers bottom hint capsule symmetrically between bottom FABs'
@@ -1347,7 +1348,7 @@ test('graph.html ships direct top-bar 3-mode switcher, terrain legend strip, sid
   assert.ok(graphHtml.includes('id="toolbar-view-perspective"'), 'top toolbar includes 3D terrain direct trigger button');
   assert.ok(graphHtml.includes('id="graph-terrain-legend"'), 'graph.html includes compact terrain legend strip');
   assert.ok(graphHtml.includes('id="sb-metrics"'), 'sidebar includes node degree/date metrics bar');
-  assert.ok(graphHtml.includes('function syncGraphUrlParams('), 'graph.html syncs view/focus/community params to URL');
+  assert.ok(graphPageJs.includes('function syncGraphUrlParams('), 'graph-page.js syncs view/focus/community params to URL');
   assert.ok(graphHtml.includes('#graph-wrap.is-perspective-mode.sidebar-open'), '3D terrain keeps full-bleed canvas width behind open sidebar');
 });
 

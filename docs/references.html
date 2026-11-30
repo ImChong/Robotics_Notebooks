@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="text-scale" content="scale" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'inline-speculation-rules' https://cdn.jsdelivr.net https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self'; worker-src 'self' blob:; frame-src https://challenges.cloudflare.com; connect-src 'self' data: blob: https://cdn.jsdelivr.net https://challenges.cloudflare.com https://*.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="description" content="论文导航入口已调整；正在为你跳转到运动控制技术路线指南。" />
   <title>论文导航 | Robotics Notebooks</title>
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon-refs.svg" />
@@ -20,8 +22,6 @@
     <p><a class="btn-primary" href="roadmap.html?id=roadmap-motion-control">打开运动控制技术路线指南</a></p>
     <p class="data-meta" style="margin-top:2rem">若未自动跳转，请点击上方按钮。</p>
   </main>
-  <script>
-    window.location.replace('roadmap.html?id=roadmap-motion-control');
-  </script>
+  <script defer src="references-redirect.js"></script>
 </body>
 </html>

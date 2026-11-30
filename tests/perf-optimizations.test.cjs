@@ -13,15 +13,16 @@ const readDoc = (file) => readFileSync(resolve(__dirname, '../docs', file), 'utf
 
 test('star-history.html does not block head on plotly.min.js and keeps wiki-activity lazy', () => {
   const html = readDoc('star-history.html');
+  const script = readDoc('star-history.js');
   const headMatch = html.match(/<head>([\s\S]*?)<\/head>/i);
   assert.ok(headMatch, 'star-history.html contains <head>');
   const head = headMatch[1];
   assert.ok(!/<script[^>]+vendor\/plotly\.min\.js/i.test(head), '<head> 不应包含阻塞的 plotly.min.js <script>');
   assert.ok(/<link[^>]+rel="preload"[^>]+href="vendor\/plotly\.min\.js"/i.test(head), '<head> 应预加载 plotly.min.js');
-  assert.ok(html.includes('function ensurePlotly()'), '按需动态加载 Plotly');
-  assert.ok(html.includes('Promise.all([view.load(), ensurePlotly()])'), '视图数据与 Plotly 并行加载');
+  assert.ok(script.includes('function ensurePlotly()'), '按需动态加载 Plotly');
+  assert.ok(script.includes('Promise.all([view.load(), ensurePlotly()])'), '视图数据与 Plotly 并行加载');
   assert.ok(
-    html.includes('function addedNodes()') && html.includes('addedNodesPromise || (addedNodesPromise ='),
+    script.includes('function addedNodes()') && script.includes('addedNodesPromise || (addedNodesPromise ='),
     'wiki-activity.json 仅在访问节点视图时惰性请求',
   );
 });
@@ -80,19 +81,19 @@ test('company-roadmap.js renders timeline before RNLinkGraph settles and hydrate
 });
 
 test('graph.html skips startup overlap pass when layout_resolved and batches community bbox reads', () => {
-  const html = readDoc('graph.html');
+  const script = readDoc('graph-page.js');
   assert.ok(
-    html.includes('const precomputedResolved2D = !!(precomputedLayout && graphData.layout_resolved && nodeScale === 1);'),
+    script.includes('const precomputedResolved2D = !!(precomputedLayout && graphData.layout_resolved && nodeScale === 1);'),
     '检测预计算已消重叠标记',
   );
-  assert.ok(html.includes('if (!precomputedResolved2D) {'), '预计算未消重叠时才在前端重算');
-  const bboxIdx = html.indexOf('const measuredBoxes = new Array(pendingBBoxes.length);');
-  const readIdx = html.indexOf('pendingBBoxes[i].textEl.getBBox()', bboxIdx);
-  const writeIdx = html.indexOf("item.rectEl.setAttribute('x'", readIdx);
+  assert.ok(script.includes('if (!precomputedResolved2D) {'), '预计算未消重叠时才在前端重算');
+  const bboxIdx = script.indexOf('const measuredBoxes = new Array(pendingBBoxes.length);');
+  const readIdx = script.indexOf('pendingBBoxes[i].textEl.getBBox()', bboxIdx);
+  const writeIdx = script.indexOf("item.rectEl.setAttribute('x'", readIdx);
   assert.ok(bboxIdx > 0 && readIdx > bboxIdx && writeIdx > readIdx, '社区标签 getBBox 读取集中在属性写入之前');
-  assert.ok(html.includes('function ensure2DNodeLabel('), '2D 节点标签按单节点懒挂载，避免点击或缩放时一次创建 8k+ <text>');
-  assert.ok(html.includes('incidentEdges2D') && html.includes('is-dim-sidebar'), '悬停与侧栏聚焦采用 O(deg) CSS 类与邻接边索引');
-  assert.ok(html.includes('lastAppVh') && html.includes('tooltipMoveRaf'), '视口 CSS 变量写入与 hover tooltip 定位均做缓存与 rAF 节流');
+  assert.ok(script.includes('function ensure2DNodeLabel('), '2D 节点标签按单节点懒挂载，避免点击或缩放时一次创建 8k+ <text>');
+  assert.ok(script.includes('incidentEdges2D') && script.includes('is-dim-sidebar'), '悬停与侧栏聚焦采用 O(deg) CSS 类与邻接边索引');
+  assert.ok(script.includes('lastAppVh') && script.includes('tooltipMoveRaf'), '视口 CSS 变量写入与 hover tooltip 定位均做缓存与 rAF 节流');
 });
 
 test('change-log mounts only initial fold window and appends rows incrementally', () => {

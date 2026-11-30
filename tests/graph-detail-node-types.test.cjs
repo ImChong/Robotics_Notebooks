@@ -85,13 +85,13 @@ test('wiki-type-labels and graph-tooltip expose reference_page and tech_map_node
 });
 
 test('graph.html supports reference_page and tech_map_node colors, legend order, and detail URLs', () => {
-  const html = fs.readFileSync(path.join(ROOT, 'docs/graph.html'), 'utf8');
+  const graphPageJs = fs.readFileSync(path.join(ROOT, 'docs/graph-page.js'), 'utf8');
   const snippet = [
     'const indexItemByKey = new Map();',
-    extractBlock(html, 'const TYPE_COLOR ='),
-    extractStatement(html, 'const TYPE_LEGEND_ORDER ='),
-    extractBlock(html, 'function toDetailId(path)'),
-    extractBlock(html, 'function pageUrlForNode(d)'),
+    extractBlock(graphPageJs, 'const TYPE_COLOR ='),
+    extractStatement(graphPageJs, 'const TYPE_LEGEND_ORDER ='),
+    extractBlock(graphPageJs, 'function toDetailId(path)'),
+    extractBlock(graphPageJs, 'function pageUrlForNode(d)'),
     'this.__exports = { TYPE_COLOR, TYPE_LEGEND_ORDER, pageUrlForNode };',
   ].join('\n');
 

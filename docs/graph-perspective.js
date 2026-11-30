@@ -276,7 +276,7 @@
       if (mn === mx) return [mn - 1, mx + 1];
       return [mn, mx];
     }
-    var sorted = values.slice().sort(function (a, b) { return a - b; });
+    var sorted = values.toSorted(function (a, b) { return a - b; });
     var loIdx = Math.max(0, Math.floor((sorted.length - 1) * loQ));
     var hiIdx = Math.min(sorted.length - 1, Math.ceil((sorted.length - 1) * hiQ));
     var lo = sorted[loIdx];
@@ -378,7 +378,7 @@
         drivers.push(picked);
       }
     }
-    var sorted = metaEntries.slice().sort(function (a, b) {
+    var sorted = metaEntries.toSorted(function (a, b) {
       var sa = a.degNorm * (a.active ? 1.0 : 0.08);
       var sb = b.degNorm * (b.active ? 1.0 : 0.08);
       return sb - sa;
@@ -1007,7 +1007,7 @@
 
   function convexHull2D(pts) {
     if (!pts || pts.length < 3) return pts ? pts.slice() : [];
-    var sorted = pts.slice().sort(function (a, b) {
+    var sorted = pts.toSorted(function (a, b) {
       return a[0] !== b[0] ? a[0] - b[0] : a[1] - b[1];
     });
     function cross(o, a, b) {
@@ -2342,7 +2342,7 @@
       }
 
       var stemCap = isLite ? 55 : (isPreview ? cachedNodes3d.length : 170);
-      var ranked = cachedNodes3d.slice().sort(function (a, b) {
+      var ranked = cachedNodes3d.toSorted(function (a, b) {
         if (a.focused !== b.focused) return a.focused ? -1 : 1;
         if (a.neighbor !== b.neighbor) return a.neighbor ? -1 : 1;
         if (a.visible !== b.visible) return a.visible ? -1 : 1;
@@ -2749,7 +2749,7 @@
           var cn = cachedNodes3d[i];
           if (cn.node && cn.node.id) node3dById[cn.node.id] = cn;
         }
-        var orderedBadges = routeBadges.slice().sort(function (a, b) {
+        var orderedBadges = routeBadges.toSorted(function (a, b) {
           return (a.state === 'current' ? 1 : 0) - (b.state === 'current' ? 1 : 0);
         });
         labelCtx.textAlign = 'center';

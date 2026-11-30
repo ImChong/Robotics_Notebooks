@@ -31,6 +31,32 @@
   root.setAttribute('data-ui', savedUi === 'classic' ? 'classic' : 'tech');
   syncThemeMeta();
 
+  function nowMs() {
+    return typeof performance !== 'undefined' && typeof performance.now === 'function'
+      ? performance.now()
+      : Date.now();
+  }
+
+  function yieldToMain() {
+    if (typeof window !== 'undefined' && window.scheduler && typeof window.scheduler.yield === 'function') {
+      return window.scheduler.yield();
+    }
+    return new Promise(function (resolve) {
+      window.setTimeout(resolve, 0);
+    });
+  }
+
+  function setSafeMarkdownHtml(el, html) {
+    if (!el) return el;
+    var raw = String(html == null ? '' : html);
+    if (typeof window !== 'undefined' && window.RNSanitize && typeof window.RNSanitize.setMarkdownHtml === 'function') {
+      window.RNSanitize.setMarkdownHtml(el, raw);
+      return el;
+    }
+    el.innerHTML = raw;
+    return el;
+  }
+
   function updateThemeToggle() {
     if (!themeToggle) return;
     const isDark = root.getAttribute('data-theme') === 'dark';
@@ -696,7 +722,7 @@
         !homeCommunityFilter.getAttribute('data-communities-populated')) {
       homeCommunityFilter.setAttribute('data-communities-populated', '1');
       var preservedCommunity = homeCommunityFilter.value;
-      var sortedCommunities = graphStats.communities.slice().sort(function (a, b) {
+      var sortedCommunities = graphStats.communities.toSorted(function (a, b) {
         if (a.id === 'community-other') return 1;
         if (b.id === 'community-other') return -1;
         return (b.size || 0) - (a.size || 0);
@@ -1471,7 +1497,7 @@
 
   // 非零日计数的四分位阈值：档位对离群的批量维护日保持稳健
   function homeHeatmapThresholds(counts) {
-    var sorted = counts.slice().sort(function (a, b) { return a - b; });
+    var sorted = counts.toSorted(function (a, b) { return a - b; });
     function pick(ratio) {
       var idx = Math.min(sorted.length - 1, Math.floor(ratio * sorted.length));
       return sorted[idx];
@@ -3093,7 +3119,10 @@
       var batch = queue.splice(0, MERMAID_LAZY_BATCH_SIZE);
       return renderMermaidNodes(container, batch).then(function () {
         if (!queue.length) return undefined;
-        return new Promise(function (resolve) { window.setTimeout(resolve, 0); }).then(next);
+        return (typeof yieldToMain === 'function'
+          ? yieldToMain()
+          : new Promise(function (resolve) { window.setTimeout(resolve, 0); })
+        ).then(next);
       });
     }
     return next();
@@ -3103,7 +3132,7 @@
     if (!container) return Promise.resolve();
     var nodes = Array.from(container.querySelectorAll('.mermaid'));
     if (!nodes.length) return Promise.resolve();
-    if (!mermaidLazySupported()) return renderMermaidNodes(container, nodes);
+    if (!mermaidLazySupported()) return renderMermaidNodesInBatches(container, nodes);
     var observer = mermaidLazyObserver();
     var immediate = [];
     for (var i = 0; i < nodes.length; i++) {
@@ -3119,7 +3148,7 @@
       }
     }
     if (!immediate.length) return Promise.resolve();
-    return renderMermaidNodes(container, immediate);
+    return renderMermaidNodesInBatches(container, immediate);
   }
 
   /** 实际渲染：加载组件、恢复源码、mermaid.run，再补做标签溢出修正与放大绑定。 */
@@ -3280,7 +3309,7 @@
     if (!body || body.getAttribute('data-mermaid-wheel-bound') === '1') return;
     body.setAttribute('data-mermaid-wheel-bound', '1');
     body.addEventListener('wheel', function (ev) {
-      if (!mermaidLightboxEl || mermaidLightboxEl.hidden) return;
+      if (!mermaidLightboxEl || !mermaidLightboxEl.open) return;
       var stage = body.querySelector('.mermaid-lightbox-stage');
       if (!stage) return;
       ev.preventDefault();
@@ -3295,7 +3324,7 @@
     body.addEventListener('pointerdown', function (ev) {
       if (ev.button !== 0) return;
       if (ev.target.closest('.mermaid-lightbox-close')) return;
-      if (!mermaidLightboxEl || mermaidLightboxEl.hidden) return;
+      if (!mermaidLightboxEl || !mermaidLightboxEl.open) return;
       var stage = body.querySelector('.mermaid-lightbox-stage');
       if (!stage) return;
       if (!mermaidLightboxPointers) mermaidLightboxPointers = {};
@@ -3358,16 +3387,45 @@
     body.addEventListener('pointercancel', endMermaidLightboxPointer);
   }
 
+  function cleanupMermaidLightbox() {
+    if (!mermaidLightboxEl) return;
+    mermaidLightboxHost = null;
+    mermaidLightboxRequest = null;
+    mermaidLightboxEl.classList.remove('mermaid-lightbox-loading');
+    var body = mermaidLightboxEl.querySelector('.mermaid-lightbox-body');
+    if (body) {
+      body.replaceChildren();
+      body.classList.remove('mermaid-lightbox-dragging');
+    }
+    mermaidLightboxPanState = null;
+    mermaidLightboxPinchState = null;
+    mermaidLightboxPointers = null;
+  }
+
+  /** Watch dialog [open] removal too, because Chromium can skip 'close' on Esc mid-transition. */
+  function observeModalDialogClose(dialogEl, onClose) {
+    if (!dialogEl || typeof onClose !== 'function') return function () {};
+    dialogEl.addEventListener('close', onClose);
+    var mo = typeof MutationObserver === 'function'
+      ? new MutationObserver(function () {
+          if (!dialogEl.open) onClose();
+        })
+      : null;
+    if (mo) mo.observe(dialogEl, { attributes: true, attributeFilter: ['open'] });
+    return function () {
+      if (mo) mo.disconnect();
+    };
+  }
+
   function ensureMermaidLightbox() {
     if (mermaidLightboxEl) return mermaidLightboxEl;
-    mermaidLightboxEl = document.createElement('div');
+    mermaidLightboxEl = document.createElement('dialog');
     mermaidLightboxEl.id = 'mermaidLightbox';
     mermaidLightboxEl.className = 'mermaid-lightbox';
-    mermaidLightboxEl.hidden = true;
-    mermaidLightboxEl.setAttribute('aria-hidden', 'true');
+    mermaidLightboxEl.setAttribute('closedby', 'any');
+    mermaidLightboxEl.setAttribute('aria-label', '流程图放大预览');
     mermaidLightboxEl.innerHTML = [
-      '<div class="mermaid-lightbox-backdrop" data-mermaid-lightbox-dismiss tabindex="-1" aria-hidden="true"></div>',
-      '<div class="mermaid-lightbox-panel" role="dialog" aria-modal="true" aria-label="流程图放大预览">',
+      '<div class="mermaid-lightbox-panel">',
       '  <button type="button" class="mermaid-lightbox-close" data-mermaid-lightbox-dismiss aria-label="关闭放大预览">×</button>',
       '  <p class="mermaid-lightbox-hint">拖拽平移 · 滚轮/双指缩放 · Esc 关闭</p>',
       '  <div class="mermaid-lightbox-body" aria-live="polite"></div>',
@@ -3375,11 +3433,15 @@
     ].join('');
     document.body.appendChild(mermaidLightboxEl);
     mermaidLightboxEl.addEventListener('click', function (ev) {
-      if (ev.target.closest('[data-mermaid-lightbox-dismiss]')) closeMermaidLightbox();
+      if (ev.target.closest('[data-mermaid-lightbox-dismiss]')) {
+        closeMermaidLightbox();
+        return;
+      }
+      if (!('closedBy' in mermaidLightboxEl) && ev.target === mermaidLightboxEl) {
+        closeMermaidLightbox();
+      }
     });
-    document.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Escape' && mermaidLightboxEl && !mermaidLightboxEl.hidden) closeMermaidLightbox();
-    });
+    observeModalDialogClose(mermaidLightboxEl, cleanupMermaidLightbox);
     var body = mermaidLightboxEl.querySelector('.mermaid-lightbox-body');
     bindMermaidLightboxWheel(body);
     bindMermaidLightboxGestures(body);
@@ -3459,8 +3521,8 @@
 
   function mountMermaidLightboxSvg(stage, body, svgClone) {
     if (!stage || !body || !svgClone) return;
-    body.innerHTML = '';
-    stage.innerHTML = '';
+    body.replaceChildren();
+    stage.replaceChildren();
     stage.className = 'mermaid-lightbox-stage mermaid-lightbox-stage-pending';
     stage.appendChild(svgClone);
     body.appendChild(stage);
@@ -3478,9 +3540,13 @@
     if (!body) return;
     body.innerHTML = '<p class="mermaid-lightbox-status" role="status">正在生成高清预览…</p>';
     box.classList.add('mermaid-lightbox-loading');
-    box.hidden = false;
-    box.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('mermaid-lightbox-open');
+    if (!box.open) {
+      if (typeof box.showModal === 'function') {
+        box.showModal();
+      } else {
+        box.setAttribute('open', '');
+      }
+    }
     mermaidLightboxHost = host;
     updateMermaidLightbox(host);
     var closeBtn = box.querySelector('.mermaid-lightbox-close');
@@ -3507,21 +3573,13 @@
   }
 
   function closeMermaidLightbox() {
-    if (!mermaidLightboxEl || mermaidLightboxEl.hidden) return;
-    mermaidLightboxHost = null;
-    mermaidLightboxRequest = null;
-    mermaidLightboxEl.hidden = true;
-    mermaidLightboxEl.setAttribute('aria-hidden', 'true');
-    mermaidLightboxEl.classList.remove('mermaid-lightbox-loading');
-    var body = mermaidLightboxEl.querySelector('.mermaid-lightbox-body');
-    if (body) {
-      body.innerHTML = '';
-      body.classList.remove('mermaid-lightbox-dragging');
+    if (!mermaidLightboxEl || !mermaidLightboxEl.open) return;
+    if (typeof mermaidLightboxEl.close === 'function') {
+      mermaidLightboxEl.close();
+    } else {
+      mermaidLightboxEl.removeAttribute('open');
+      cleanupMermaidLightbox();
     }
-    mermaidLightboxPanState = null;
-    mermaidLightboxPinchState = null;
-    mermaidLightboxPointers = null;
-    document.body.classList.remove('mermaid-lightbox-open');
   }
 
   function enhanceMermaidZoomTargets(container) {
@@ -4054,7 +4112,7 @@
 
   function clearRoadmapStandaloneFlowSection() {
     var flowRoot = document.getElementById('roadmapFlowMermaidRoot');
-    if (flowRoot) flowRoot.innerHTML = '';
+    if (flowRoot) flowRoot.replaceChildren();
     setRoadmapFlowChromeVisible(false);
   }
 
@@ -4079,7 +4137,7 @@
     var stages = Array.isArray(roadmapPage.stages) ? roadmapPage.stages : [];
     if (!flowRoot || stages.length < 2) {
       setRoadmapFlowChromeVisible(false);
-      if (flowRoot) flowRoot.innerHTML = '';
+      if (flowRoot) flowRoot.replaceChildren();
       return;
     }
     setRoadmapFlowChromeVisible(true);
@@ -4160,7 +4218,7 @@
     var stages = Array.isArray(roadmapPage.stages) ? roadmapPage.stages : [];
     if (stages.length < 2) {
       wrap.hidden = true;
-      treeEl.innerHTML = '';
+      treeEl.replaceChildren();
       return;
     }
     var columns = [];
@@ -4454,14 +4512,14 @@
     treeEl.innerHTML = parts.join('');
     if (metaEl) metaEl.textContent = columns.length + ' 个阶段 · ' + total + ' 个知识节点';
 
-    var mapEl = document.createElement('div');
+    var mapEl = document.createElement('dialog');
     mapEl.id = 'roadmap-ltree-map';
     mapEl.className = 'roadmap-ltree-map';
-    mapEl.setAttribute('role', 'dialog');
-    mapEl.setAttribute('aria-modal', 'true');
+    mapEl.setAttribute('closedby', 'any');
     mapEl.setAttribute('aria-labelledby', 'roadmap-ltree-map-title');
-    mapEl.hidden = true;
     document.body.appendChild(mapEl);
+    var tooltipHome = null;
+    var mapOpenActive = false;
 
     var root = treeEl.firstChild;
     var mapBuilt = false;
@@ -4685,7 +4743,6 @@
     function buildOverviewMap() {
       if (mapBuilt) return;
       var mapParts = [
-        '<div class="roadmap-ltree-map-backdrop" data-map-close></div>',
         '<div class="roadmap-ltree-map-panel">',
           '<div class="roadmap-ltree-map-bar">',
             '<h2 id="roadmap-ltree-map-title" class="roadmap-ltree-map-title">',
@@ -4768,39 +4825,22 @@
       });
       mapViewport.addEventListener('scroll', hideMapTooltip, { passive: true });
       mapPanel.addEventListener('keydown', function (ev) {
-        if (ev.key !== 'Tab') {
-          if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
-          var key = ev.key;
-          if (key === '+' || key === '=') {
-            zoomMapTo(mapState.scale * MAP_ZOOM_STEP);
-          } else if (key === '-' || key === '_') {
-            zoomMapTo(mapState.scale / MAP_ZOOM_STEP);
-          } else if (key === '0') {
-            resetMapView();
-          } else if (MAP_PAN_KEYS[key] && mapViewport.contains(ev.target)) {
-            var step = ev.shiftKey ? 240 : 60;
-            mapViewport.scrollLeft += MAP_PAN_KEYS[key][0] * step;
-            mapViewport.scrollTop += MAP_PAN_KEYS[key][1] * step;
-          } else {
-            return;
-          }
-          ev.preventDefault();
+        if (ev.key === 'Tab' || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+        var key = ev.key;
+        if (key === '+' || key === '=') {
+          zoomMapTo(mapState.scale * MAP_ZOOM_STEP);
+        } else if (key === '-' || key === '_') {
+          zoomMapTo(mapState.scale / MAP_ZOOM_STEP);
+        } else if (key === '0') {
+          resetMapView();
+        } else if (MAP_PAN_KEYS[key] && mapViewport.contains(ev.target)) {
+          var step = ev.shiftKey ? 240 : 60;
+          mapViewport.scrollLeft += MAP_PAN_KEYS[key][0] * step;
+          mapViewport.scrollTop += MAP_PAN_KEYS[key][1] * step;
+        } else {
           return;
         }
-        var focusables = Array.prototype.filter.call(
-          mapPanel.querySelectorAll('a[href], button:not([hidden]):not([disabled]), [tabindex="0"]'),
-          function (item) { return item.offsetParent !== null; }
-        );
-        if (!focusables.length) return;
-        var first = focusables[0];
-        var last = focusables[focusables.length - 1];
-        if (ev.shiftKey && document.activeElement === first) {
-          ev.preventDefault();
-          last.focus();
-        } else if (!ev.shiftKey && document.activeElement === last) {
-          ev.preventDefault();
-          first.focus();
-        }
+        ev.preventDefault();
       });
 
       (function bindMapPanZoom() {
@@ -4894,24 +4934,63 @@
       })();
     }
 
+    function restoreMapTooltip() {
+      if (!tooltipHome || !tooltipHome.parent) return;
+      var tooltipNode = document.getElementById('detail-inline-link-tooltip');
+      if (tooltipNode && tooltipNode.parentNode === mapEl) {
+        if (tooltipHome.nextSibling && tooltipHome.nextSibling.parentNode === tooltipHome.parent) {
+          tooltipHome.parent.insertBefore(tooltipNode, tooltipHome.nextSibling);
+        } else {
+          tooltipHome.parent.appendChild(tooltipNode);
+        }
+      }
+      tooltipHome = null;
+    }
+
     function openMap() {
       buildOverviewMap();
       mapState.opener = document.activeElement;
       mapState.reading = false;
-      mapEl.hidden = false;
-      document.body.classList.add('roadmap-ltree-map-open');
+      var tooltipNode = document.getElementById('detail-inline-link-tooltip');
+      if (tooltipNode && tooltipNode.parentNode !== mapEl) {
+        tooltipHome = { parent: tooltipNode.parentNode, nextSibling: tooltipNode.nextSibling };
+        mapEl.appendChild(tooltipNode);
+      }
+      if (!mapEl.open) {
+        if (typeof mapEl.showModal === 'function') {
+          mapEl.showModal();
+        } else {
+          mapEl.setAttribute('open', '');
+        }
+      }
+      mapOpenActive = true;
       hideMapTooltip();
       fitMap();
       mapClose.focus();
     }
 
-    function closeMap(keepFocus) {
-      if (mapEl.hidden) return;
-      mapEl.hidden = true;
-      document.body.classList.remove('roadmap-ltree-map-open');
+    function cleanupMapOnClose() {
+      if (!mapOpenActive) return;
+      mapOpenActive = false;
+      var keepFocus = Boolean(mapState.keepFocusOnClose);
+      mapState.keepFocusOnClose = false;
       hideMapTooltip();
       clearAllTraces();
-      if (!keepFocus && mapState.opener && typeof mapState.opener.focus === 'function') mapState.opener.focus();
+      restoreMapTooltip();
+      if (!keepFocus && typeof mapEl.showModal !== 'function' && mapState.opener && typeof mapState.opener.focus === 'function') {
+        mapState.opener.focus();
+      }
+    }
+
+    function closeMap(keepFocus) {
+      if (!mapEl.open) return;
+      mapState.keepFocusOnClose = Boolean(keepFocus);
+      if (typeof mapEl.close === 'function') {
+        mapEl.close();
+      } else {
+        mapEl.removeAttribute('open');
+        cleanupMapOnClose();
+      }
     }
 
     function select(stage) {
@@ -5018,6 +5097,10 @@
         closeMap();
         return;
       }
+      if (!('closedBy' in mapEl) && ev.target === mapEl) {
+        closeMap();
+        return;
+      }
       var ovHead = ev.target.closest ? ev.target.closest('.roadmap-ltree-ov-head') : null;
       if (ovHead) {
         var stage = Number(ovHead.getAttribute('data-stage'));
@@ -5036,6 +5119,7 @@
       clearAllTraces();
       hideMapTooltip();
     });
+    var disconnectMapCloseObserver = observeModalDialogClose(mapEl, cleanupMapOnClose);
 
     function onDocPointerDown(ev) {
       lastPointer = ev.pointerType || '';
@@ -5047,12 +5131,9 @@
     function onDocPointerMove(ev) {
       if (ev.pointerType && ev.pointerType !== 'touch') lastPointer = ev.pointerType;
     }
-    function onDocKeyDown(ev) {
-      if (ev.key === 'Escape' && !mapEl.hidden) closeMap();
-    }
     var refitQueued = false;
     function onWinResize() {
-      if (refitQueued || mapEl.hidden) return;
+      if (refitQueued || !mapEl.open) return;
       refitQueued = true;
       requestAnimationFrame(function () {
         refitQueued = false;
@@ -5063,13 +5144,14 @@
     }
     document.addEventListener('pointerdown', onDocPointerDown, true);
     document.addEventListener('pointermove', onDocPointerMove, true);
-    document.addEventListener('keydown', onDocKeyDown);
     window.addEventListener('resize', onWinResize);
     mapEl._destroy = function () {
-      document.body.classList.remove('roadmap-ltree-map-open');
+      disconnectMapCloseObserver();
+      restoreMapTooltip();
+      mapOpenActive = false;
+      if (mapEl.open && typeof mapEl.close === 'function') mapEl.close();
       document.removeEventListener('pointerdown', onDocPointerDown, true);
       document.removeEventListener('pointermove', onDocPointerMove, true);
-      document.removeEventListener('keydown', onDocKeyDown);
       window.removeEventListener('resize', onWinResize);
       if (resize && typeof resize.disconnect === 'function') resize.disconnect();
     };
@@ -5268,7 +5350,7 @@
       return;
     }
 
-    container.innerHTML = renderDetailTocList(buildDetailTocTree(headings), markdownContext);
+    setSafeMarkdownHtml(container, renderDetailTocList(buildDetailTocTree(headings), markdownContext));
     removeLoadingState(container);
   }
 
@@ -5744,9 +5826,8 @@
     function flushTable() {
       if (!tableLines.length) return;
 
-      // ⚡ Bolt Optimization: Replace .map.join with standard for loop
-      // Expected impact: Eliminates function closure allocation and invocation overhead in hot text parsing loops.
-      let htmlRows = '';
+      let headHtml = '';
+      let bodyRows = '';
       for (let i = 0; i < tableLines.length; i++) {
         const row = tableLines[i];
         const isHeader = i === 0;
@@ -5757,15 +5838,22 @@
 
         let rowHtml = '<tr>';
         for (let j = 0; j < cells.length; j++) {
-          rowHtml += '<' + tag + '>' + renderMathBlocks(renderInlineMarkdown(cells[j], context)) + '</' + tag + '>';
+          const openTag = isHeader ? '<' + tag + ' scope="col">' : '<' + tag + '>';
+          rowHtml += openTag + renderMathBlocks(renderInlineMarkdown(cells[j], context)) + '</' + tag + '>';
         }
         rowHtml += '</tr>';
-        htmlRows += rowHtml;
+        if (isHeader) {
+          headHtml = '<thead>' + rowHtml + '</thead>';
+        } else {
+          bodyRows += rowHtml;
+        }
       }
 
       blocks.push(
         '<div class="table-wrapper">'
-        + '<div class="table-scroll"><table>' + htmlRows + '</table></div>'
+        + '<div class="table-scroll" tabindex="0" role="region" aria-label="可滚动数据表格"><table>'
+        + headHtml + '<tbody>' + bodyRows + '</tbody>'
+        + '</table></div>'
         + '<span class="table-scroll-hint" aria-hidden="true">↔ 左右滑动查看更多</span>'
         + '</div>'
       );
@@ -6820,7 +6908,7 @@
     if (!row) return;
     if (!valueHtml) {
       row.hidden = true;
-      row.innerHTML = '';
+      row.replaceChildren();
       return;
     }
     row.innerHTML = '<strong>' + escapeHtml(label) + '：</strong>' + valueHtml;
@@ -7492,7 +7580,7 @@
         return { _degree: 0 };
       }
 
-      svgEl.innerHTML = '';
+      svgEl.replaceChildren();
 
       var svg = d3.select(svgEl);
       var panRoot = svg.append('g').attr('class', 'detail-mini-map-pan');
@@ -7840,7 +7928,7 @@
         removeLoadingState(summaryEl);
       }
       if (metaEl) {
-        metaEl.innerHTML = '';
+        metaEl.replaceChildren();
         removeLoadingState(metaEl);
       }
       renderDetailMetaSource(null);
@@ -7850,7 +7938,7 @@
       renderDetailMetaItemRow('detailMetaInstitution', '所属机构', '');
       if (tocSectionEl) tocSectionEl.hidden = true;
       if (tocEl) {
-        tocEl.innerHTML = '';
+        tocEl.replaceChildren();
         removeLoadingState(tocEl);
       }
       if (contentSectionEl) contentSectionEl.hidden = true;
@@ -7899,10 +7987,10 @@
       const summaryText = detailPage.summary || '';
       if (summaryText && !isMetadataOnlySummary(summaryText)) {
         summaryEl.hidden = false;
-        summaryEl.innerHTML = renderMathBlocks(renderInlineMarkdown(summaryText, {
+        setSafeMarkdownHtml(summaryEl, renderMathBlocks(renderInlineMarkdown(summaryText, {
           currentPath: detailPage.path || '',
           routeIndex: markdownRouteIndex
-        }));
+        })));
         renderDetailMath(summaryEl);
       } else {
         summaryEl.hidden = true;
@@ -7960,7 +8048,10 @@
       contentSectionEl.hidden = !contentMarkdown;
     }
     if (contentEl) {
-      contentEl.innerHTML = contentMarkdown ? renderMarkdownContent(contentMarkdown, detailHeadings, detailMarkdownContext) : '<p>这篇知识页暂无正文。</p>';
+      setSafeMarkdownHtml(
+        contentEl,
+        contentMarkdown ? renderMarkdownContent(contentMarkdown, detailHeadings, detailMarkdownContext) : '<p>这篇知识页暂无正文。</p>'
+      );
       removeLoadingState(contentEl);
       renderDetailMath(contentEl);
       detailMermaidPromise = renderDetailMermaid(contentEl);
@@ -8079,17 +8170,17 @@
         removeLoadingState(summaryEl);
       }
       if (metaEl) {
-        metaEl.innerHTML = '';
+        metaEl.replaceChildren();
         removeLoadingState(metaEl);
       }
       if (breadcrumb) removeLoadingState(breadcrumb);
       setRoadmapFlowChromeVisible(false);
       setRoadmapContentChromeVisible(false);
       var flowRootEmpty = document.getElementById('roadmapFlowMermaidRoot');
-      if (flowRootEmpty) flowRootEmpty.innerHTML = '';
+      if (flowRootEmpty) flowRootEmpty.replaceChildren();
       var contentRootEmpty = document.getElementById('roadmapContent');
       if (contentRootEmpty) {
-        contentRootEmpty.innerHTML = '';
+        contentRootEmpty.replaceChildren();
         removeLoadingState(contentRootEmpty);
       }
       renderDetailMetaSource(null, 'roadmapContentSourceLink');
@@ -8174,7 +8265,7 @@
       setRoadmapContentChromeVisible(false);
       renderDetailMetaSource(null, 'roadmapContentSourceLink');
       if (contentEl) {
-        contentEl.innerHTML = '';
+        contentEl.replaceChildren();
         removeLoadingState(contentEl);
       }
       if (tocEl) removeLoadingState(tocEl);
@@ -8198,7 +8289,7 @@
     renderRoadmapTocSubtitle(headings);
     renderDetailMetaSource(detail, 'roadmapContentSourceLink');
     if (contentEl) {
-      contentEl.innerHTML = renderMarkdownContent(contentMarkdown, headings, roadmapMarkdownContext);
+      setSafeMarkdownHtml(contentEl, renderMarkdownContent(contentMarkdown, headings, roadmapMarkdownContext));
       removeLoadingState(contentEl);
       renderDetailMath(contentEl);
       enhanceDetailHeadings(contentEl);
@@ -8243,9 +8334,10 @@
 
   function requestPageJson(url, validate, noCache) {
     if (pageDataRequests.has(url)) return pageDataRequests.get(url);
-    var controller = new AbortController();
-    var timer = window.setTimeout(function () { controller.abort(); }, 30000);
-    var request = fetch(url, { signal: controller.signal, cache: noCache ? 'no-cache' : 'default' })
+    var request = fetch(url, {
+      signal: AbortSignal.timeout(30000),
+      cache: noCache ? 'no-cache' : 'default'
+    })
       .then(function (response) {
         if (!response.ok) {
           var error = new Error('HTTP ' + response.status);
@@ -8261,8 +8353,7 @@
       .catch(function (error) {
         pageDataRequests.delete(url);
         throw error;
-      })
-      .finally(function () { window.clearTimeout(timer); });
+      });
     pageDataRequests.set(url, request);
     return request;
   }
@@ -8327,7 +8418,7 @@
     for (var i = 0; i < ids.length; i++) {
       var element = document.getElementById(ids[i]);
       if (!element) continue;
-      element.innerHTML = '';
+      element.replaceChildren();
       removeLoadingState(element);
       if (!first) continue;
       first = false;
@@ -8470,6 +8561,14 @@
   }
 
   // ── 首页路线预览：桌面 8 个、窄屏 4 个，纵深路线优先展示最新里程碑 ──────
+  function setUntilFoundHidden(el, hide) {
+    if (!el) return;
+    if (hide) {
+      el.setAttribute('hidden', 'until-found');
+    } else {
+      el.removeAttribute('hidden');
+    }
+  }
   var homePreviewMedia = null;
   try {
     homePreviewMedia = window.matchMedia('(max-width: 860px)');
@@ -8512,7 +8611,7 @@
         tabs[oti].tabIndex = on ? 0 : -1;
         var panel = document.getElementById(tabs[oti].getAttribute('aria-controls'));
         if (panel) {
-          panel.hidden = !on;
+          setUntilFoundHidden(panel, !on);
           if (on) {
             if (name === 'lab' && typeof setHomeLabsExpanded === 'function') {
               setHomeLabsExpanded(labToggle ? labToggle.getAttribute('aria-expanded') === 'true' : false);
@@ -8616,7 +8715,7 @@
     for (var pi = 0; pi < items.length; pi++) {
       var extra = latest ? pi < items.length - count : pi >= count;
       items[pi].toggleAttribute(attribute, extra);
-      items[pi].hidden = extra && !expanded;
+      setUntilFoundHidden(items[pi], extra && !expanded);
     }
     return links.querySelectorAll('[' + attribute + ']');
   }
@@ -8956,6 +9055,36 @@
       animateHomeLinksToggle(labRoutesCard, function () {
         setHomeLabsExpanded(expanded);
       }, expanded, labLinks.querySelectorAll('[data-lab-extra]'));
+    });
+  }
+
+  if (routeLinks) {
+    routeLinks.addEventListener('beforematch', function () {
+      setHomeRoutesExpanded(true);
+    });
+  }
+  if (companyLinks) {
+    companyLinks.addEventListener('beforematch', function () {
+      setHomeCompaniesExpanded(true);
+    });
+  }
+  if (labLinks) {
+    labLinks.addEventListener('beforematch', function () {
+      setHomeLabsExpanded(true);
+    });
+  }
+  if (orgRoutesCard) {
+    orgRoutesCard.addEventListener('beforematch', function (event) {
+      var target = event.target;
+      var panel = target && target.closest ? target.closest('.home-org-panel') : null;
+      if (!panel) return;
+      if (panel.id === 'home-lab-routes') {
+        showOrgTab('lab');
+        setHomeLabsExpanded(true);
+      } else if (panel.id === 'home-company-routes') {
+        showOrgTab('company');
+        setHomeCompaniesExpanded(true);
+      }
     });
   }
 
@@ -9339,7 +9468,7 @@
       _communitySelectPopulated = true;
       var preserved = communityFilter.value;
       var opts = ['<option value="">全部社区</option>'];
-      var sorted = (communities || []).slice().sort(function (a, b) {
+      var sorted = (communities || []).toSorted(function (a, b) {
         if (a.id === 'community-other') return 1;
         if (b.id === 'community-other') return -1;
         return (b.size || 0) - (a.size || 0);
@@ -9405,9 +9534,7 @@
     var SEARCH_INDEX_FULL_URL = 'search-index.json';
 
     function fetchSearchIndexFile(url, fetchOpts) {
-      var controller = new AbortController();
-      var timeout = setTimeout(function () { controller.abort(); }, 30000);
-      var reqInit = { signal: controller.signal };
+      var reqInit = { signal: AbortSignal.timeout(30000) };
       if (fetchOpts && fetchOpts.priority) {
         reqInit.priority = fetchOpts.priority;
       }
@@ -9415,9 +9542,6 @@
         .then(function(r) {
           if (!r.ok) throw new Error('HTTP ' + r.status);
           return r.json();
-        })
-        .finally(function () {
-          clearTimeout(timeout);
         });
     }
 
@@ -9827,10 +9951,10 @@
       var q = query.trim();
       var communityVal = communityFilter ? communityFilter.value : '';
       // 空查询：结果区留白（热门词入口是搜索框下方常驻的 tag-chip 行）
-      if (!q && !communityVal) { searchResults.innerHTML = ''; miniGraphHighlight('', []); return; }
+      if (!q && !communityVal) { searchResults.replaceChildren(); miniGraphHighlight('', []); return; }
       searchResults.innerHTML = '<p style="color:var(--text-muted);grid-column:1/-1">加载离线搜索索引中…</p>';
       Promise.all([ensureSearchIndex(), ensureGraphNodeByPath()])
-        .then(function(results) {
+        .then(async function(results) {
           if (generation !== _searchGeneration) return;
           var indexData = results[0];
           var graphNodeMap = results[1] || new Map();
@@ -9848,9 +9972,22 @@
           var liteIndexData = searchIndexIsLite(indexData) ? indexData : null;
 
           var SEARCH_TOP_K = 10;
+          var CHUNK_BUDGET_MS = 50;
+          var getNow = typeof nowMs === 'function' ? nowMs : function () {
+            return typeof performance !== 'undefined' && typeof performance.now === 'function' ? performance.now() : Date.now();
+          };
+          var waitYield = typeof yieldToMain === 'function' ? yieldToMain : function () {
+            return new Promise(function (resolve) { setTimeout(resolve, 0); });
+          };
+          var deadline = getNow() + CHUNK_BUDGET_MS;
           var top = [];
           var hasQuery = queryTokens.length > 0;
           for (var i = 0; i < docs.length; i++) {
+            if (i > 0 && (i & 255) === 0 && getNow() >= deadline) {
+              await waitYield();
+              if (generation !== _searchGeneration) return;
+              deadline = getNow() + CHUNK_BUDGET_MS;
+            }
             var doc = docs[i];
             var graphNode = graphNodeMap.get(doc.path);
             if (communityVal && (!graphNode || graphNode.community !== communityVal)) continue;
@@ -9992,7 +10129,7 @@
         clearTimeout(_searchTimer);
         ++_searchGeneration;
         searchInput.value = '';
-        searchResults.innerHTML = '';
+        searchResults.replaceChildren();
         _selectedIndex = -1;
         if (communityFilter) communityFilter.value = '';
         miniGraphHighlight('', []);
@@ -10431,17 +10568,29 @@
       }
     });
 
+    function usesCssScrollProgress() {
+      if (typeof window.ScrollTimeline !== 'function') return false;
+      if (typeof window.CSS === 'undefined' || typeof window.CSS.supports !== 'function') return false;
+      try {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+      } catch (_err) { /* ignore */ }
+      return window.CSS.supports('animation-timeline', 'scroll()');
+    }
+    var cssScrollProgress = usesCssScrollProgress();
+
     function update() {
       var doc = document.documentElement;
       var scrolled = window.pageYOffset || doc.scrollTop || 0;
       var scrollable = doc.scrollHeight - window.innerHeight;
-      var progress = scrollable > 0 ? Math.min(1, Math.max(0, scrolled / scrollable)) : 0;
-      // 量化到 1% 再写回样式，避免每帧都触发进度环重绘
-      var rounded = Math.round(progress * 100) / 100;
-      if (rounded !== lastProgress) {
-        lastProgress = rounded;
-        btn.style.setProperty('--btt-progress', String(rounded));
-        mainBtn.style.setProperty('--btt-progress', String(rounded));
+      if (!cssScrollProgress) {
+        var progress = scrollable > 0 ? Math.min(1, Math.max(0, scrolled / scrollable)) : 0;
+        // 量化到 1% 再写回样式，避免每帧都触发进度环重绘
+        var rounded = Math.round(progress * 100) / 100;
+        if (rounded !== lastProgress) {
+          lastProgress = rounded;
+          btn.style.setProperty('--btt-progress', String(rounded));
+          mainBtn.style.setProperty('--btt-progress', String(rounded));
+        }
       }
       // 出现阈值：默认 0.6 屏，但对本身就不长的页面（如 hubs.html 可滚约 570px）
       // 按可滚距离的 35% 提前放出，否则按钮只会在最后几十像素里闪一下；

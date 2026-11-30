@@ -57,7 +57,7 @@ test('3D first paint frames the visible nodes after the force step and re-entry 
     performance,
     document: {
       documentElement: { getAttribute: () => null },
-      createElement: () => ({ style: {}, setAttribute() {} }),
+      createElement: () => ({ style: {}, setAttribute() {}, replaceChildren() {} }),
     },
   });
   const view = window.RNGraph3D.create({

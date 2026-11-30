@@ -394,7 +394,7 @@
       routeBadgeEls.clear();
       invalidateCommunityCentroids3D();
       nodeLabelsRendered = false;
-      layer.innerHTML = '';
+      layer.replaceChildren();
       syncLabelStyles();
     }
 
@@ -1465,6 +1465,12 @@
     var engineRunning = false;
     var renderHoldUntil = 0;
     var engineStopListeners = [];
+    var pageHidden = typeof document !== 'undefined' && document.visibilityState === 'hidden';
+    var contentAutoHidden = false;
+    var contentVisibilityObserver = null;
+    function isBackgroundPaused() {
+      return pageHidden || contentAutoHidden || !!container.hidden;
+    }
     var lastInputAt = 0;
     var lastChangeCamPos = null;
     // TrackballControls 的阻尼尾巴会以亚像素位移持续派发 change；只有位移可见或刚有输入才唤醒
@@ -1479,7 +1485,7 @@
 
     function tryIdlePause() {
       idlePauseTimer = 0;
-      if (!graph || container.hidden || idlePaused) return;
+      if (!graph || isBackgroundPaused() || idlePaused) return;
       if (engineRunning || performance.now() < renderHoldUntil || timelinePopRaf != null || hubBlinkRaf) {
         scheduleIdlePause();
         return;
@@ -1490,7 +1496,7 @@
 
     /** 唤醒渲染环；holdMs > 0 表示至少持续渲染这么久（相机飞行等）。 */
     function wakeRender(holdMs) {
-      if (!graph || container.hidden) return;
+      if (!graph || isBackgroundPaused()) return;
       if (holdMs) renderHoldUntil = Math.max(renderHoldUntil, performance.now() + holdMs);
       if (idlePaused) {
         idlePaused = false;
@@ -1509,7 +1515,7 @@
     function resumeRenderLoop() {
       // show() 排队的回调（afterGraphDataApplied / 自定义 mesh 安装）可能在用户已切回 2D 后才到达，
       // 此前没有 hidden 守卫 → 隐藏的 3D 继续跑整轮力模拟并每帧渲染 6 万对象
-      if (!graph || container.hidden) return;
+      if (!graph || isBackgroundPaused()) return;
       // 3d-force-graph 在 kapsule 的防抖 digest 里才创建 WebGL renderer 并由 init 自启渲染环。
       // 主线程繁忙时本函数（经 afterGraphDataApplied 调度）可能早于该 digest 跑完，
       // 此刻 renderer 尚未就绪；若仍 resumeAnimation，会让库内部 _animationCycle 在对象未就绪时
@@ -1539,7 +1545,7 @@
     // 因为抛错时 animationFrameRequestId 仍为 null，resumeRenderLoop 在 renderer 就绪后即可重启。
     var renderLoopHealAttempts = 0;
     function reviveRenderLoopOnError(ev) {
-      if (!graph || container.hidden) return;
+      if (!graph || isBackgroundPaused()) return;
       var fname = (ev && ev.filename) || '';
       if (fname.indexOf('3d-force-graph') === -1) return;
       var msg = (ev && ev.message) || (ev && ev.error && ev.error.message) || '';
@@ -1551,7 +1557,7 @@
 
   /** graphData 更新完成后再 reheat / resume，避免 layout 未就绪时 tick 抛错中断 rAF。 */
     function reheatAfterGraphData() {
-      if (!graph || container.hidden) return;
+      if (!graph || isBackgroundPaused()) return;
       if (typeof graph.d3ReheatSimulation === 'function') graph.d3ReheatSimulation();
       resumeRenderLoop();
     }
@@ -1944,6 +1950,35 @@
     container.addEventListener('touchstart', onContainerInput, { passive: true });
     window.addEventListener('error', reviveRenderLoopOnError);
 
+    function syncBackgroundPauseState() {
+      if (isBackgroundPaused()) {
+        pauseRenderLoop();
+      } else if (graph && !container.hidden) {
+        wakeRender(160);
+      }
+    }
+    function onVisibilityChange() {
+      pageHidden = typeof document !== 'undefined' && document.visibilityState === 'hidden';
+      syncBackgroundPauseState();
+    }
+    function onContentVisibilityAutoStateChange(ev) {
+      contentAutoHidden = Boolean(ev && ev.skipped);
+      syncBackgroundPauseState();
+    }
+    if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+      document.addEventListener('visibilitychange', onVisibilityChange);
+    }
+    if ('oncontentvisibilityautostatechange' in container || typeof window.ContentVisibilityAutoStateChangeEvent === 'function') {
+      container.addEventListener('contentvisibilityautostatechange', onContentVisibilityAutoStateChange);
+    } else if (typeof window.IntersectionObserver === 'function') {
+      contentVisibilityObserver = new window.IntersectionObserver(function (entries) {
+        if (!entries || !entries.length) return;
+        contentAutoHidden = !entries[0].isIntersecting;
+        syncBackgroundPauseState();
+      });
+      contentVisibilityObserver.observe(container);
+    }
+
     var graph = null;
 
     function afterGraphDataApplied(fn) {
@@ -2120,12 +2155,12 @@
       if (!pendingFirstShowKick) return;
       pendingFirstShowKick = false;
       window.setTimeout(function () {
-        if (!graph || container.hidden) return;
+        if (!graph || isBackgroundPaused()) return;
         syncViewport();
         // 只做尺寸抖动：恢复空白的本质是 drawing buffer 重建 + 合成层重绘，
         // 此前这里还重跑一次 graphData（第三次全量重建连线），对恢复无帮助。
         afterGraphDataApplied(function () {
-          if (!graph || container.hidden) return;
+          if (!graph || isBackgroundPaused()) return;
           forceRendererResize();
         });
       }, 250);
@@ -2134,6 +2169,7 @@
     return {
       show: function () {
         container.hidden = false;
+        contentAutoHidden = false;
         showLabelLayer();
         syncPositionsFromSource();
         ensureGraph();
@@ -2146,7 +2182,7 @@
         pauseRenderLoop();
         graph.graphData(filteredGraphData());
         afterGraphDataApplied(function () {
-          if (!graph) return;
+          if (!graph || isBackgroundPaused()) return;
           reheatAfterGraphData();
           syncViewport();
           // 返回 3D 时继续使用原相机，社区标签沿用当前相机距离作为缩放基线。
@@ -2513,6 +2549,14 @@
         if (subsetRebuildTimer) { window.clearTimeout(subsetRebuildTimer); subsetRebuildTimer = null; }
         if (contextLostTimer) { window.clearTimeout(contextLostTimer); contextLostTimer = 0; }
         window.removeEventListener('error', reviveRenderLoopOnError);
+        if (typeof document !== 'undefined' && typeof document.removeEventListener === 'function') {
+          document.removeEventListener('visibilitychange', onVisibilityChange);
+        }
+        container.removeEventListener('contentvisibilityautostatechange', onContentVisibilityAutoStateChange);
+        if (contentVisibilityObserver) {
+          contentVisibilityObserver.disconnect();
+          contentVisibilityObserver = null;
+        }
         if (fitLabelZoomUnlockTimer) {
           window.clearTimeout(fitLabelZoomUnlockTimer);
           fitLabelZoomUnlockTimer = 0;

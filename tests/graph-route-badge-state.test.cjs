@@ -5,9 +5,9 @@ const { resolve } = require('node:path');
 const { test } = require('node:test');
 const vm = require('node:vm');
 
-const source = readFileSync(resolve(__dirname, '../docs/graph.html'), 'utf8');
-const start = source.indexOf("    // null | 'all' | 'done' | 'current' | 'todo'");
-const end = source.indexOf('    function updateRouteStepper()', start);
+const source = readFileSync(resolve(__dirname, '../docs/graph-page.js'), 'utf8');
+const start = source.indexOf("// null | 'all' | 'done' | 'current' | 'todo'");
+const end = source.indexOf('function updateRouteStepper()', start);
 assert.ok(start >= 0 && end > start, 'route badge helpers are located');
 
 function load(order, step) {

@@ -73,9 +73,9 @@ test('legacy activity payloads pass through untouched', () => {
 });
 
 test('the pages that fetch these files on their own run the same expansion', () => {
-  const graphPage = readFileSync(resolve(__dirname, '../docs/graph.html'), 'utf8');
+  const graphPage = readFileSync(resolve(__dirname, '../docs/graph-page.js'), 'utf8');
   assert.ok(graphPage.includes('window.RNExportFormats.expandLinkGraph(graphData)'));
-  const trendPage = readFileSync(resolve(__dirname, '../docs/star-history.html'), 'utf8');
+  const trendPage = readFileSync(resolve(__dirname, '../docs/star-history.js'), 'utf8');
   assert.ok(trendPage.includes("expandExport('expandLinkGraph'") && trendPage.includes("expandExport('expandWikiActivity'"));
   assert.ok(source.includes("window.RNExportFormats = { expandLinkGraph: expandLinkGraph, expandWikiActivity: expandWikiActivity };"));
 });

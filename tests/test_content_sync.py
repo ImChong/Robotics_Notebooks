@@ -38,7 +38,8 @@ class DetailContentSyncTests(unittest.TestCase):
         expected_snippets = [
             "function stripYamlFrontmatter(markdown)",
             "function renderMarkdownContent(markdown, headings, markdownContext)",
-            "contentEl.innerHTML = contentMarkdown ? renderMarkdownContent(contentMarkdown, detailHeadings, detailMarkdownContext)",
+            "setSafeMarkdownHtml(",
+            "contentMarkdown ? renderMarkdownContent(contentMarkdown, detailHeadings, detailMarkdownContext) : '<p>这篇知识页暂无正文。</p>'",
             "blocks.push('<hr>');",
             "function renderCodeBlock(code, lang)",
             "function escapeMermaidForInnerHtml(text)",

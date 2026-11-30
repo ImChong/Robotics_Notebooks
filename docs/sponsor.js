@@ -10,17 +10,29 @@
     if (qr && !qr.getAttribute('src') && qr.getAttribute('data-src')) {
       qr.setAttribute('src', qr.getAttribute('data-src'));
     }
-    dialog.hidden = false;
-    document.body.classList.add('sponsor-dialog-open');
+    if (!dialog.open) {
+      if (typeof dialog.showModal === 'function') {
+        dialog.showModal();
+      } else {
+        dialog.setAttribute('open', '');
+      }
+    }
     var closeBtn = dialog.querySelector('.sponsor-dialog-close');
     if (closeBtn) closeBtn.focus();
   }
 
   function closeDialog(dialog) {
-    dialog.hidden = true;
-    document.body.classList.remove('sponsor-dialog-open');
-    var toggle = document.getElementById('sponsorToggle');
-    if (toggle) toggle.focus();
+    if (dialog.open) {
+      if (typeof dialog.close === 'function') {
+        dialog.close();
+      } else {
+        dialog.removeAttribute('open');
+      }
+    }
+    if (typeof dialog.showModal !== 'function') {
+      var toggle = document.getElementById('sponsorToggle');
+      if (toggle) toggle.focus();
+    }
   }
 
   function init() {
@@ -44,22 +56,19 @@
 
     headerRight.appendChild(toggle);
 
-    var dialog = document.createElement('div');
+    var dialog = document.createElement('dialog');
     dialog.id = 'sponsorDialog';
     dialog.className = 'sponsor-dialog';
-    dialog.setAttribute('role', 'dialog');
-    dialog.setAttribute('aria-modal', 'true');
+    dialog.setAttribute('closedby', 'any');
     dialog.setAttribute('aria-labelledby', 'sponsorDialogTitle');
-    dialog.hidden = true;
     dialog.innerHTML =
-      '<div class="sponsor-dialog-backdrop" data-sponsor-close tabindex="-1"></div>' +
       '<div class="sponsor-dialog-card">' +
         '<div class="sponsor-dialog-header">' +
           '<h2 id="sponsorDialogTitle" class="sponsor-dialog-title">赞助我</h2>' +
           '<p class="sponsor-dialog-hint">微信扫一扫，赞助支持作者</p>' +
         '</div>' +
         '<div class="sponsor-dialog-body">' +
-          // 二维码 206 KB，弹窗默认隐藏：点开时再赋 src，不随每个页面首屏下载
+          // 二维码 206 KB，弹窗默认关闭：点开时再赋 src，不随每个页面首屏下载
           '<img class="sponsor-qr" data-src="' + assetBase + 'sponsor/wechat-pay.png" alt="微信收款码" width="260" height="352" />' +
         '</div>' +
         '<div class="sponsor-dialog-actions">' +
@@ -75,11 +84,9 @@
     dialog.addEventListener('click', function (event) {
       if (event.target.closest('[data-sponsor-close]')) {
         closeDialog(dialog);
+        return;
       }
-    });
-
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && !dialog.hidden) {
+      if (!('closedBy' in dialog) && event.target === dialog) {
         closeDialog(dialog);
       }
     });
