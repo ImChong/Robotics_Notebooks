@@ -527,6 +527,8 @@ op: ingest
 - **关键节点：** 独立报告节点 [OpenAI 科研加速](../wiki/entities/openai-research-acceleration-jagged-frontier.md)，源记录 [官方报告归档](../sources/sites/openai-research-acceleration-jagged-frontier-2026.md)，与 RSI/Auto-Research 概念页交叉引用，挂载 RSI 纵深 Stage 5。
 - **评估视角：** 人机混合研究闭环仍是现状；内部观察数据不能外推为独立因果或机器人研究测评。
 
+## [2026-11-30] ingest | 复核 FineDex 原文与开放状态，补充指级消融及数字孪生演练预算
+
 ## [2026-11-30] ingest | 复核 Skild S1 官方评测，区分人工恢复逐步得分与无人整任务成功率
 
 ## [2026-11-30] ingest | 收录 FIRE3D：核对 v3 实例重建、计时边界、代码与资产许可
