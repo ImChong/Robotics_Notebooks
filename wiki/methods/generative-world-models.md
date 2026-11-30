@@ -2,7 +2,7 @@
 type: method
 tags: [world-models, generative-ai, simulation, video-generation, driving]
 status: complete
-updated: 2026-11-29
+updated: 2026-11-30
 related:
   - ../entities/paper-worldtrace-addressable-memory-video-world-models.md
   - ../entities/paper-lejepa.md
@@ -660,6 +660,11 @@ flowchart LR
 - [nopeworld](../entities/paper-nopeworld.md) — 冻结视频生成器的物理约束与动作筛选边界。
 
 ## 参考来源
+
+- 延伸阅读：[Can Visual World Models See Force?](../entities/paper-visual-world-models-see-force.md)。用冻结视觉表征与轻量探针，分开测试有没有接触、力随时间怎么变以及力到底多大。
+- 延伸阅读：[Aegis-VLA: Reliability-Gated Action Refinement via a Trajectory World Model for Dynamic Object Manipulation](../entities/paper-aegis-vla.md)。用目标和末端轨迹预测提出有限动作修正，再以可靠性门控决定是否应用。
+- 延伸阅读：[Rehearse in 3D, Render in 2D: Physically Consistent and Editable Robot World Models](../entities/paper-rehearsalworld.md)。先获得满足物体结构、抓持记忆和接触约束的 3D 交互轨迹，再把其投影用作 2D 视频生成条件。
+- 延伸阅读：[WorldPhy: Benchmarking Fine-Grained Physical Plausibility of World Models in Robotics](../entities/paper-worldphy.md)。对首帧与指令生成的机器人视频，分项预测物理和指令遵从分数及理由。
 
 - [Ropedia W0 原文、动作接口与开放状态复核](../../sources/papers/ropedia_w0_arxiv_2610_26855.md)
 - [机器人论文阅读笔记：Generative World Modelling for Humanoids](https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/11_Simulation_Benchmark/Generative_World_Modelling_for_Humanoids__1X_World_Model_Challenge_Technical_Report/Generative_World_Modelling_for_Humanoids__1X_World_Model_Challenge_Technical_Report.html)

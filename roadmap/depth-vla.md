@@ -220,6 +220,8 @@ flowchart LR
 
 ### 推荐读什么
 
+- [用最优传输让 VLA 执行中换指令](../wiki/entities/paper-wormhole-instruction-black-hole.md)：当固定策略被当前物理状态锁在旧任务时，不仅换文字，还把末端转移到新任务可接管的状态。
+
 
 - [Xbotics 第12讲：VLA 微调实战](../wiki/entities/xbotics-handbook-lecture-12.md) — 结合仿真与硬件部署检查数据和模型输出，而非只看训练损失。
 - [Embo-Harness: Towards Understanding Frontier-Model-as-Policy Harness](../wiki/entities/paper-embo-harness.md) — 模型直接作为策略时，比较视觉输入、动作接口和辅助 VLA 的贡献。

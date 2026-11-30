@@ -2,7 +2,7 @@
 type: method
 tags: [il, behavior-cloning, diffusion-policy, sim2real]
 status: complete
-updated: 2026-11-29
+updated: 2026-11-30
 related:
   - ../concepts/embodied-data-collection-four-layers-taxonomy.md
   - ../concepts/robot-data-supervision-signal-types.md
@@ -376,6 +376,8 @@ WM 无需针对特定任务进行微调，且能在不同环境配置（如不�
 - [skild_s1_in_context_learning.md](../../sources/blogs/skild_s1_in_context_learning.md) — 视频 ICL 预训练，未见长程操作（闭源）
 
 ## 推荐继续阅读
+
+- 延伸阅读：[FailPoint-X: A Policy-Matched, Failure-Anchored Benchmark for Offline VLA Post-Training from Human Takeovers](../entities/paper-failpoint-x.md)。用同一个策略生成失败并初始化后训练，固定留出的失败状态起点比较人类接管学习。
 
 - [Imitation Learning 论文导航](../../references/papers/imitation-learning.md)
 - [Diffusion Policy (Blog)](https://diffusion-policy.cs.columbia.edu/)（当前 IL 方向最活跃的生成式路线）

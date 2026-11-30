@@ -2,7 +2,7 @@
 type: method
 tags: [rl, locomotion, policy-optimization, model-free]
 status: complete
-updated: 2026-11-25
+updated: 2026-11-30
 related:
   - ../entities/paper-cl1-biological-neural-platform-kagan-2025.md
   - ../entities/paper-kamino.md
@@ -397,3 +397,6 @@ flowchart LR
 - [Value-Based RL](./value-based-reinforcement-learning.md) / [Model-Based RL](./model-based-rl.md) — 另两条主线
 - [深度 RL Off/On-policy 技术地图](../overview/deep-rl-off-on-policy-evolution.md)
 - [Humanoid RL Cookbook](../queries/humanoid-rl-cookbook.md)
+
+
+- [Effect-Driven Skill Abstractions](../entities/paper-effect-driven-skill-abstractions.md)：比较按可达状态效果量化的离散技能与基于重建的技能，用于长时目标条件离线 RL。
