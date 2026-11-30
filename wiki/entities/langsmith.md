@@ -2,7 +2,7 @@
 type: entity
 tags: [entity, llm-agents, observability, evals, langsmith, commercial-saas]
 status: complete
-updated: 2026-10-03
+updated: 2026-11-30
 summary: "LangSmith 是 LangChain 公司的 agent 评测、tracing、调试与部署平台（smith.langchain.com）；OSS 框架可独立运行，生产可观测常选用此商业层。"
 related:
   - ./langchain.md
@@ -10,18 +10,20 @@ related:
   - ./deep-agents.md
   - ./langchain-ai.md
   - ../concepts/ai-auto-research.md
+original:
+  - ../../sources/sites/langsmith.md
 sources:
   - ../../sources/sites/langsmith.md
   - ../../sources/sites/langchain-com-ecosystem.md
 ---
 
-# LangSmith
+# LangSmith · 智能体观测、评测与工程平台
 
 **LangSmith**（[langchain.com/langsmith](https://www.langchain.com/langsmith)，控制台 [smith.langchain.com](https://smith.langchain.com/)）是 LangChain 生态的 **商业** 平台：**evals、tracing、调试可视化**，以及文档中的 **agent deployment** 路径。LangChain / LangGraph / Deep Agents **不依赖** LangSmith 即可开发，但官方文档将 **复杂 agent 排障与上线** 强关联到此产品。
 
 ## 一句话定义
 
-**给 LangGraph/LangChain agent 用的「实验记录 + 线上 trace + 评测」托管面，不是开源运行时本身。**
+**不限定智能体框架的观测、评测与工程平台；它不等同于开源 LangGraph 运行时。**
 
 ## 英文缩写速查
 
@@ -67,6 +69,17 @@ flowchart TD
 | Deployment | 长时 stateful agent 托管（商业） |
 | 文档 | [docs.langchain.com/langsmith](https://docs.langchain.com/langsmith/home) |
 
+## Agent Lake 组件
+
+| 组件 | 用来回答什么问题 |
+|---|---|
+| [Agent Lake](./agent-lake.md) 与 [SmithDB](./smithdb.md) | 轨迹怎么存、怎样与可观测结果对应？ |
+| [AI Search](./langsmith-ai-search.md) | 哪些具体会话发生了这个行为？ |
+| [Insights](./langsmith-insights.md) | 这样的行为是否在抽样流量中变多？ |
+| [Engine](./langsmith-engine.md) | 哪些重复失败值得处理，如何验证候选修复？ |
+| [SmithTune](./smithtune.md) | 改完流程后仍反复出错时，能否用合规的优质轨迹微调？ |
+| [Jev / 网关决策模型](./typesafe-jev.md) | 能否用有可校准阈值的分类结果筛选轨迹？ |
+
 ## 工程实践
 
 | 场景 | 做法 |
@@ -79,7 +92,7 @@ flowchart TD
 ## 局限与风险
 
 - **商业锁定风险：** trace/eval/deployment 深度用 LangSmith 后，迁移成本高于纯 OSS 栈。
-- **≠ 训练平台：** 不负责 RL 训练或机器人 sim；只做 **LLM/agent 应用** 观测。
+- **训练边界：** SmithTune 可编排第三方 SFT；LangSmith 不等于本地训练器或机器人仿真平台。
 
 ## 关联页面
 

@@ -22,3 +22,11 @@
 ## 对 wiki 的映射
 
 - [`wiki/entities/langsmith.md`](../../wiki/entities/langsmith.md)
+
+
+## 2026-11-30 平台复核
+
+- **原文：** [LangSmith Platform](https://www.langchain.com/langsmith-platform)
+- **通读：** 已完成
+
+产品页覆盖观测、运行与治理，不依赖单一框架。平台功能与各个开源项目和客户端的许可证分别核对；Agent Lake 是 LangChain 对轨迹存储与分析闭环的设计概括。

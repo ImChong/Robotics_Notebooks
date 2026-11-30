@@ -2,7 +2,7 @@
 type: entity
 tags: [typesafe-ai, jev, system-one-model, llm-agents, agent-infrastructure, open-source, decision-api]
 status: complete
-updated: 2026-11-22
+updated: 2026-11-30
 related:
   - ./valen.md
   - ./laya.md
@@ -17,7 +17,11 @@ related:
   - ./dimensionalos-dimos.md
   - ../tasks/vision-language-navigation.md
   - ./paper-so-arena.md
+original:
+  - ../../sources/blogs/typesafe_ai_introducing_system_one_models_jev.md
+  - ../../sources/sites/langsmith-decision-models.md
 sources:
+  - ../../sources/sites/langsmith-decision-models.md
   - ../../sources/blogs/typesafe_ai_introducing_system_one_models_jev.md
   - ../../sources/sites/typesafe-ai.md
   - ../../sources/repos/typesafe-sdk-js.md
@@ -194,7 +198,14 @@ sequenceDiagram
 - **Workflow 偏差：** 公开 workflow 由 TypeSafe 能力团队编写，可能存在选择偏差（博客自述）。
 - **与具身 VLA 关系：** Jev **不输出关节/action chunk**；长距导航 **SPL 仍弱于规划/tool**（见 [Can Jev Nav?](./dimensional-can-jev-nav-benchmark.md)）。适合 **短程 drive 分支、VLN waypoint 选择（NavJev）** 或与 **A\*/Nav2/Dimcode** 分层。
 
+## LangSmith 网关接入
+
+[官方决策模型文档](https://docs.langchain.com/langsmith/llm-gateway-decision-models)将 Jev 接入 System One API，使用工作区范围的 LangSmith 密钥及 TypeSafe 供应商凭据。输入是状态和带名称的问题，输出按问题为真假概率、有限选项或评分。OpenAI Decisions 是另一个 API，不能照搬请求格式。结构化输出符合类型不代表判定正确；用人工标签校验阈值和误报，再用于产品决策。
+
 ## 关联页面
+
+- [LangSmith 平台](./langsmith.md)与 [Agent Lake](./agent-lake.md)：用结构化判定筛查行为，和其他评测证据结合。
+
 
 - [Valen（万澜 · 多模态 System One）](./valen.md) — Apache 2.0 + Qwen3.5 视觉决策头；受 Jev 启发，权重与 100k 数据开源
 - [Laya（开源 System One 对照）](./laya.md) — Apache 2.0 权重自托管；README 含与 Jev 的公开 benchmark 对照
