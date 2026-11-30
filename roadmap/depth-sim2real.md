@@ -196,6 +196,7 @@ flowchart LR
 - [处理器在环 Sim2Real](../wiki/concepts/processor-in-the-loop-sim2real.md)
 - [Software-in-the-Loop](../wiki/concepts/software-in-the-loop.md) 与 [Hardware-in-the-Loop](../wiki/concepts/hardware-in-the-loop.md) — 把上一条补成 SIL → PIL → HIL 的完整在环阶梯：哪些环节可以留在纯软件回归（仿真机器人 + ROS 2 bridge），哪些必须把真实控制器 / 驱动 / 总线接进实时闭环再上整机；含 OPAL-RT 与 RHILS 的一手工程口径，并与同缩写的 Hybrid Imitation Learning 消歧
 - [Query：RL 策略真机调试 Playbook](../wiki/queries/robot-policy-debug-playbook.md)
+- [Beszel：轻量自托管主机监控](../wiki/entities/beszel.md) — 给训练、仿真与推理主机补资源历史和告警；控制周期仍用独立时间戳或 trace 验收。
 - [ONNX](../wiki/entities/onnx.md) · [ONNX Runtime vs MNN vs TensorRT](../wiki/comparisons/onnxruntime-vs-mnn-vs-tensorrt.md)
 - [Open Duck Mini](../wiki/entities/open-duck-mini.md) — 低成本平台全链路 sim2real 公开参考
 - [NVIDIA Isaac Lab · Spot Locomotion Sim2Real](../wiki/entities/nvidia-isaac-lab-spot-locomotion-sim2real.md) — 官方教程：Isaac-Velocity-Flat-Spot-v0 训平地速度跟踪，Jetson Orin 上 ONNX 推理 + Spot SDK 零样本部署

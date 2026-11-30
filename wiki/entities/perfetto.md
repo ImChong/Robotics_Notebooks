@@ -128,5 +128,7 @@ ORDER BY name;
 
 ## 推荐继续阅读
 
+- [Beszel：主机资源趋势与告警](./beszel.md) — 先用主机历史指标缩小故障时间窗，再用 Perfetto 判断具体线程在算、在等还是未获调度。
+
 - [Linux 调度阻塞诊断案例](https://perfetto.dev/docs/case-studies/scheduling-blockages)
 - [PerfettoSQL 入门](https://perfetto.dev/docs/analysis/perfetto-sql-getting-started)
