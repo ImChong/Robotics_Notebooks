@@ -187,6 +187,7 @@ flowchart LR
 - **零后端浏览器轻量孪生可视化**：何时使用 [robot-viewer](../wiki/entities/robot-viewer.md) 或 [mjswan](../wiki/entities/mjswan.md)（MuJoCo WASM + ONNX）做跨团队评审、在线交互施力与模型巡检
 
 ### 推荐读什么
+- [Ryan Sael 三维周期表](../wiki/entities/ryan-sael-periodic-table-3d.md) — Stage 4 网页观察层案例：总览、参数切换、三维点选，不用教学可视化代替物理模型。
 - [OneOcean](../wiki/entities/paper-oneocean-marine-robotics-benchmark.md) — 用同一时空海洋数据产品给多个任务和执行后端提供环境。
 - [机器人仿真三层分工（Physics / Platform / Learning）](../wiki/concepts/robot-simulation-three-layers.md) — 厘清求解器、仿真平台、学习框架三层边界
 - [Locomotion RL 仿真器选型指南](../wiki/queries/simulator-selection-guide.md) — 主流开源/工业仿真引擎横向选型与生态坐标
