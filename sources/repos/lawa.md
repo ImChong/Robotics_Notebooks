@@ -21,7 +21,7 @@
 | 权重 | **无** |
 | README | API 返回 404（无根 README） |
 
-与 [FetchMan 占位仓](fetchman.md) 同类：有 GitHub URL ≠ 已开源。复现请等作者发布训练分支。
+有 GitHub URL 不等于源代码或权重已发布；以当前项目的实际文件与发布时间为准。
 
 ## 对 wiki 的映射
 
