@@ -527,6 +527,13 @@ op: ingest
 - **关键节点：** 独立报告节点 [OpenAI 科研加速](../wiki/entities/openai-research-acceleration-jagged-frontier.md)，源记录 [官方报告归档](../sources/sites/openai-research-acceleration-jagged-frontier-2026.md)，与 RSI/Auto-Research 概念页交叉引用，挂载 RSI 纵深 Stage 5。
 - **评估视角：** 人机混合研究闭环仍是现状；内部观察数据不能外推为独立因果或机器人研究测评。
 
+## [2026-11-30] query | humanoid loco-manipulation | 人形移动操作 Benchmark 如何选型？
+
+- Q: 人形移动操作有哪些基准，如何选可复现的 Sim2Sim 策略？
+- A: 按全身控制、分层接口、视觉任务、泛化、数据和长程接触选型；对比十项基准，区分环境、权重与完整任务可复现性。
+- 写回：`wiki/queries/humanoid-loco-manipulation-benchmark-selection.md`（新页面）。
+- 涉及页面：SkillBlender、HumanoidBench、HumanoidArena、FetchMan、LocoManiLab、SIMPLE、HumanoidMimicGen、Zero-HLM、BiGym 2.0、Fiatlux。
+
 ## [2026-11-30] ingest | 核验 FetchMan v2 与已发布仿真源码、数据权重和固定 reset 基准，保持详情满分
 
 ## [2026-11-30] ingest | 依据 DINOv3 论文、官方实现和许可整理原节点，核对稠密特征接口与评测口径
