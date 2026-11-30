@@ -132,6 +132,7 @@ flowchart LR
 - [Nonlinear MPC](../wiki/methods/nonlinear-model-predictive-control.md)
 - [SRBD + 凸 MPC + WBC](../wiki/concepts/srbd-convex-mpc-wbc.md) — 单刚体近似质心运动的凸 MPC 分层架构，人形实时行走的工程主流折中
 - [Centroidal NMPC + WBC 栈](../wiki/methods/centroidal-nmpc-wbc-stack.md) — 质心动力学 + 非线性 MPC，比凸 SRBD-MPC 更高保真的传统控制顶层
+- [磁场感知四足控制](../wiki/entities/paper-magnet-aware-legged-control.md) — 将姿态相关外力旋量同时纳入质心 MPC 和 WBC，对照完整物理仿真与 HIL 数值注入的证据边界。
 - [LQR / iLQR](../wiki/methods/lqr-ilqr.md)
 - [MPC vs RL](../wiki/comparisons/mpc-vs-rl.md)
 - [Query：MPC 求解器选型](../wiki/queries/mpc-solver-selection.md) 与 [Query：MPC 调参指南](../wiki/queries/mpc-tuning-guide.md)
