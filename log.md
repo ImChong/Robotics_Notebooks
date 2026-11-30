@@ -527,6 +527,8 @@ op: ingest
 - **关键节点：** 独立报告节点 [OpenAI 科研加速](../wiki/entities/openai-research-acceleration-jagged-frontier.md)，源记录 [官方报告归档](../sources/sites/openai-research-acceleration-jagged-frontier-2026.md)，与 RSI/Auto-Research 概念页交叉引用，挂载 RSI 纵深 Stage 5。
 - **评估视角：** 人机混合研究闭环仍是现状；内部观察数据不能外推为独立因果或机器人研究测评。
 
+## [2026-11-30] ingest | 收录 PLAN4D 与 Graph Anchors 独立节点
+
 ## [2026-11-30] ingest | 收录 SALMONN-duo 全双工语音智能体，核验委派成本与评测边界
 
 ## [2026-11-30] ingest | 收录 Kimera-Multi 与 D²SLAM，区分语义地图校正、近场定位与远场一致性
