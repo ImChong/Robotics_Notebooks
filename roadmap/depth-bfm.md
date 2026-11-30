@@ -88,6 +88,7 @@ flowchart LR
 - [AMASS](../wiki/entities/amass.md) 与 [人形参考动作数据集对比](../wiki/comparisons/humanoid-reference-motion-datasets.md)
 - [Humanoid-X](../wiki/entities/dataset-bfm-humanoid-x.md) 等 dataset-bfm 系列
 - [Reward 设计](../wiki/concepts/reward-design.md)
+- [InstantAMP](../wiki/entities/instantamp.md) — 用速度跟踪和起身任务练习两路 AMP 风格奖励，分读数据重定向、世界模型内梯度与仿真 PPO。
 
 ### 学完输出什么
 - 一条能从动捕数据走到仿真参考轨迹的完整数据管线
@@ -195,6 +196,7 @@ flowchart LR
 - [ReactiveBFM](../wiki/entities/paper-reactivebfm.md)
 - [让全身执行误差训练人形 VLA](../wiki/entities/paper-diffgroot.md)：用可微的动作条件世界模型替代训练期不可微仿真，将真实执行意图对应的身体误差反传给高层 VLA。
 - [SuperGPC](../wiki/entities/supergpc.md) — 同一 G1 先验上的摇杆与躺倒适配器；用此案例区分 tracker、先验和单任务的训练时间。
+- [instantACP](../wiki/entities/instantacp.md) — 地形扫描 → 接触规划 → 条件全身跟踪；用参考与预测接触的独立评估理解分层接口。
 - [S-BFM（arXiv:2611.27552）](../wiki/entities/paper-s-bfm.md) — Stage 4 稀疏时空目标接口：指定姿态、世界位置、朝向和到达时间，由低层生成过渡；高层 VLA/WAM 集成尚待验证。
 - [ILA：接口级柔顺适配器](../wiki/entities/paper-ila-interface-level-adapter.md) — 在已有冻结 WBT 策略前修正上肢参考运动；与微调/内部特征适配形成接口层对照（MT、MimicLite、Sonic 三种 tracker 验证）。
 - [ECHO：上下文行为基础模型（arXiv:2611.25778）](../wiki/entities/paper-echo-bfm.md) — 冻结通用 ECHO-PRE，用状态—动作历史编码物性，再用残差策略适配负载与动力学；无需推理时梯度更新。
