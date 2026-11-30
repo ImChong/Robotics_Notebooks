@@ -7,7 +7,7 @@ tags:
   - cmu
   - stanford
 status: complete
-updated: 2026-11-12
+updated: 2026-11-30
 arxiv: "2610.25785"
 project_id: distilled-tree-search-multi-object-rearrangement
 project: https://distilled-search.github.io

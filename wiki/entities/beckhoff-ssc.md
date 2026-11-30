@@ -41,6 +41,13 @@ summary: "Beckhoff SSC (EtherCAT Slave Stack Code)：倍福官方 EtherCAT 从�
 - 文章称需搭配 ESC 芯片，商用项目首选。
 - 文章明确：非 GitHub 公开仓库，需在 ETG 官网申请。
 
+```mermaid
+flowchart LR
+  ETG["ETG 官网会员申请<br/>(非 GitHub 公开仓库)"] --> SSC["Beckhoff SSC<br/>(C 官方从站协议栈源码)"]
+  SSC --> ESC["ESC 硬件芯片<br/>(ET1100 / LAN9252 / ET1815)"]
+  ESC --> TEST["量产从站与一致性测试<br/>(原型阶段可先用 SOES)"]
+```
+
 ## 工程实践
 
 - 适用场景：要通过 EtherCAT 一致性测试或做量产从站时的主流选择；原型阶段可先用 [SOES](./soes.md)。

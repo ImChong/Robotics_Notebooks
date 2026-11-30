@@ -575,6 +575,8 @@ roadmap/depth-embodied-eval.md,Stage 3 ③ 策略成功率评测：结果指标�
 roadmap/depth-embodied-eval.md,Stage 3 ③ 策略成功率评测：结果指标、过程指标与成功判据,wiki/entities/robolab.md,3,complete,—
 roadmap/depth-embodied-eval.md,Stage 3 ③ 策略成功率评测：结果指标、过程指标与成功判据,wiki/entities/paper-robocolosseum.md,3,complete,—
 roadmap/depth-embodied-eval.md,Stage 3 ③ 策略成功率评测：结果指标、过程指标与成功判据,wiki/entities/paper-robochallenge-zero.md,3,complete,—
+roadmap/depth-embodied-eval.md,Stage 3 ③ 策略成功率评测：结果指标、过程指标与成功判据,wiki/entities/paw-reality-check.md,3,complete,—
+roadmap/depth-embodied-eval.md,Stage 3 ③ 策略成功率评测：结果指标、过程指标与成功判据,wiki/entities/paw-agentic-robotics-fable.md,3,complete,—
 roadmap/depth-embodied-eval.md,Stage 3 ③ 策略成功率评测：结果指标、过程指标与成功判据,wiki/entities/behavior-challenge-2026.md,3,complete,—
 roadmap/depth-embodied-eval.md,Stage 3 ③ 策略成功率评测：结果指标、过程指标与成功判据,wiki/entities/paper-manipulation-benchmark-audit.md,3,complete,—
 roadmap/depth-embodied-eval.md,Stage 3 ③ 策略成功率评测：结果指标、过程指标与成功判据,wiki/entities/paper-roboinf.md,3,complete,—
@@ -631,6 +633,7 @@ roadmap/depth-embodied-eval.md,Stage 5 ④ sim↔real 评测 gap 校准：排名
 roadmap/depth-embodied-eval.md,Stage 6 评测工程化、榜单治理与进阶方向,wiki/entities/xpolicylab.md,3,complete,—
 roadmap/depth-embodied-eval.md,Stage 6 评测工程化、榜单治理与进阶方向,wiki/concepts/simulation-evaluation-infrastructure.md,3,complete,—
 roadmap/depth-embodied-eval.md,Stage 6 评测工程化、榜单治理与进阶方向,wiki/overview/agibot-release-category-02-sim-training-eval.md,3,complete,—
+roadmap/depth-embodied-eval.md,Stage 6 评测工程化、榜单治理与进阶方向,wiki/entities/paw-agent-native-cern.md,3,complete,—
 roadmap/depth-embodied-eval.md,Stage 6 评测工程化、榜单治理与进阶方向,wiki/entities/paper-roboscope-kit.md,3,complete,—
 roadmap/depth-embodied-eval.md,Stage 6 评测工程化、榜单治理与进阶方向,wiki/entities/robodojo.md,3,complete,—
 roadmap/depth-embodied-eval.md,Stage 6 评测工程化、榜单治理与进阶方向,wiki/entities/paper-robosynchallenge.md,3,complete,—
@@ -1746,6 +1749,7 @@ roadmap/depth-robot-modeling-digital-twin.md,Stage 2 描述格式与资产管线
 roadmap/depth-robot-modeling-digital-twin.md,Stage 2 描述格式与资产管线：URDF / MJCF / SDF / OpenUSD,wiki/entities/stackforce.md,3,complete,—
 roadmap/depth-robot-modeling-digital-twin.md,Stage 2 描述格式与资产管线：URDF / MJCF / SDF / OpenUSD,wiki/entities/robot-descriptions-py.md,3,complete,—
 roadmap/depth-robot-modeling-digital-twin.md,Stage 2 描述格式与资产管线：URDF / MJCF / SDF / OpenUSD,wiki/comparisons/urdf-vs-mjcf-vs-sdf-vs-openusd.md,3,complete,—
+roadmap/depth-robot-modeling-digital-twin.md,Stage 2 描述格式与资产管线：URDF / MJCF / SDF / OpenUSD,wiki/concepts/mjcf.md,3,complete,—
 roadmap/depth-robot-modeling-digital-twin.md,Stage 2 描述格式与资产管线：URDF / MJCF / SDF / OpenUSD,wiki/methods/robot-model-description-workflow.md,3,complete,—
 roadmap/depth-robot-modeling-digital-twin.md,Stage 2 描述格式与资产管线：URDF / MJCF / SDF / OpenUSD,wiki/queries/wheeled-dual-arm-humanoid-urdf-workflow.md,3,complete,—
 roadmap/depth-robot-modeling-digital-twin.md,Stage 2 描述格式与资产管线：URDF / MJCF / SDF / OpenUSD,wiki/entities/nvidia-learn-openusd.md,3,complete,—
@@ -1985,6 +1989,7 @@ roadmap/depth-torque-motor-design.md,Stage 6 台架验收与关节模组交付,w
 roadmap/depth-torque-motor-design.md,Stage 6 台架验收与关节模组交付,wiki/methods/actuator-network.md,3,complete,—
 roadmap/depth-torque-motor-design.md,Stage 6 台架验收与关节模组交付,wiki/concepts/implicit-explicit-actuator-modeling.md,3,complete,—
 roadmap/depth-torque-motor-design.md,Stage 6 台架验收与关节模组交付,wiki/concepts/armature-modeling.md,3,complete,—
+roadmap/depth-torque-motor-design.md,Stage 6 台架验收与关节模组交付,wiki/entities/infrabot-h7c.md,3,complete,—
 roadmap/depth-torque-motor-design.md,Stage 6 台架验收与关节模组交付,wiki/entities/motorfit.md,3,complete,—
 roadmap/depth-torque-motor-design.md,Stage 6 台架验收与关节模组交付,wiki/entities/yhorizon-jm.md,3,complete,—
 roadmap/depth-torque-motor-design.md,Stage 6 台架验收与关节模组交付,wiki/entities/paper-neuralactuator-neural-actuation-modeling.md,3,complete,—
@@ -2099,6 +2104,7 @@ roadmap/depth-teleoperation.md,Stage 4 手指与灵巧手遥操作,wiki/entities
 roadmap/depth-teleoperation.md,Stage 4 手指与灵巧手遥操作,wiki/entities/midas-hand.md,3,complete,—
 roadmap/depth-teleoperation.md,Stage 4 手指与灵巧手遥操作,wiki/entities/handroid.md,3,complete,—
 roadmap/depth-teleoperation.md,Stage 4 手指与灵巧手遥操作,wiki/entities/paper-coordex-dexterous-humanoid-loco-manipulation.md,3,complete,—
+roadmap/depth-teleoperation.md,Stage 5 下游闭环与进阶方向,wiki/entities/robooh.md,3,complete,—
 roadmap/depth-teleoperation.md,Stage 5 下游闭环与进阶方向,wiki/entities/hebbian-rua.md,3,complete,—
 roadmap/depth-teleoperation.md,Stage 5 下游闭环与进阶方向,wiki/methods/imitation-learning.md,3,complete,—
 roadmap/depth-teleoperation.md,Stage 5 下游闭环与进阶方向,wiki/methods/diffusion-policy.md,3,complete,—

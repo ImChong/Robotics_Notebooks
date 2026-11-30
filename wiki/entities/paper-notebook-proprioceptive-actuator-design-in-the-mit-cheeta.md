@@ -44,6 +44,14 @@ Proprioceptive actuator design in the MIT Cheetah 的人形机器人学习论文
 | 深读状态 | 待撰写（[PROGRESS.md](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/papers/PROGRESS.md)） |
 | 计划文件夹 | `papers/12_Hardware_Design/proprioceptive-actuator-design-in-the-mit-cheeta` |
 
+```mermaid
+flowchart LR
+  IDX["Paper Notebooks PROGRESS.md<br/>(待深读队列)"] --> CAT["12_Hardware_Design<br/>分类目录"]
+  CAT --> ENTRY["MIT Cheetah 本体感受执行器<br/>(冲击缓解与高带宽交互 · 待深读)"]
+  ENTRY --> KATZ["配对落地：Katz 2018 Thesis<br/>(COTS 电机 + 6:1 行星)"]
+  ENTRY --> REL["关联延伸阅读<br/>关节参数辨识 · 足式运动"]
+```
+
 
 ## 实验与评测
 

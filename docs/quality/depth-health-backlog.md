@@ -4,8 +4,8 @@
 > 数据来自实际 Stage 链接与 `generate_link_graph.compute_health`、
 > `compute_roadmap_health`，不改分值规则；同一 wiki 节点全局只计一次。
 
-- 路线：**34**；关联唯一 wiki 节点：**1508**
-- Wiki 健康度：**3/3 1506**，**2/3 2**，**1/3 0**，**0/3 0**，缺失文件 **0**
+- 路线：**34**；关联唯一 wiki 节点：**1514**
+- Wiki 健康度：**3/3 1512**，**2/3 2**，**1/3 0**，**0/3 0**，缺失文件 **0**
 - 待推进：**2**（含缺失文件）
 
 ## 路线进度（从最新主题向前）
@@ -19,7 +19,7 @@
 | [`roadmap/depth-robotics-diffusion-dit-flow.md`](../../roadmap/depth-robotics-diffusion-dit-flow.md) | 3/3 | 8 | 13 | 13 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-motion-generation.md`](../../roadmap/depth-motion-generation.md) | 3/3 | 6 | 43 | 43 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-perceptive-locomotion.md`](../../roadmap/depth-perceptive-locomotion.md) | 3/3 | 5 | 47 | 46 | 1 | 0 | 0 | 0 | 1 |
-| [`roadmap/depth-embodied-eval.md`](../../roadmap/depth-embodied-eval.md) | 3/3 | 7 | 94 | 94 | 0 | 0 | 0 | 0 | 0 |
+| [`roadmap/depth-embodied-eval.md`](../../roadmap/depth-embodied-eval.md) | 3/3 | 7 | 97 | 97 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-bfm.md`](../../roadmap/depth-bfm.md) | 3/3 | 6 | 66 | 66 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-icl.md`](../../roadmap/depth-icl.md) | 3/3 | 6 | 35 | 35 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-humanoid-boxing.md`](../../roadmap/depth-humanoid-boxing.md) | 3/3 | 6 | 22 | 22 | 0 | 0 | 0 | 0 | 0 |
@@ -39,12 +39,12 @@
 | [`roadmap/depth-contact-manipulation.md`](../../roadmap/depth-contact-manipulation.md) | 3/3 | 4 | 60 | 60 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-rsi.md`](../../roadmap/depth-rsi.md) | 3/3 | 6 | 50 | 50 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-safe-control.md`](../../roadmap/depth-safe-control.md) | 3/3 | 5 | 34 | 34 | 0 | 0 | 0 | 0 | 0 |
-| [`roadmap/depth-robot-modeling-digital-twin.md`](../../roadmap/depth-robot-modeling-digital-twin.md) | 3/3 | 7 | 61 | 61 | 0 | 0 | 0 | 0 | 0 |
+| [`roadmap/depth-robot-modeling-digital-twin.md`](../../roadmap/depth-robot-modeling-digital-twin.md) | 3/3 | 7 | 62 | 62 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-humanoid-hardware-design.md`](../../roadmap/depth-humanoid-hardware-design.md) | 3/3 | 7 | 64 | 64 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-classical-control.md`](../../roadmap/depth-classical-control.md) | 3/3 | 5 | 50 | 50 | 0 | 0 | 0 | 0 | 0 |
-| [`roadmap/depth-torque-motor-design.md`](../../roadmap/depth-torque-motor-design.md) | 3/3 | 7 | 70 | 70 | 0 | 0 | 0 | 0 | 0 |
+| [`roadmap/depth-torque-motor-design.md`](../../roadmap/depth-torque-motor-design.md) | 3/3 | 7 | 71 | 71 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-rocket-landing.md`](../../roadmap/depth-rocket-landing.md) | 3/3 | 7 | 38 | 38 | 0 | 0 | 0 | 0 | 0 |
-| [`roadmap/depth-teleoperation.md`](../../roadmap/depth-teleoperation.md) | 3/3 | 6 | 84 | 84 | 0 | 0 | 0 | 0 | 0 |
+| [`roadmap/depth-teleoperation.md`](../../roadmap/depth-teleoperation.md) | 3/3 | 6 | 85 | 85 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-pcb-design.md`](../../roadmap/depth-pcb-design.md) | 3/3 | 8 | 38 | 38 | 0 | 0 | 0 | 0 | 0 |
 
 ## Stage → 节点 → 分值 → 缺项（保留重复引用关系）
@@ -818,7 +818,7 @@
 | [`wiki/entities/paper-proof-loco.md`](../../wiki/entities/paper-proof-loco.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-notebook-vb-com-learning-vision-blind-composite-humanoid.md`](../../wiki/entities/paper-notebook-vb-com-learning-vision-blind-composite-humanoid.md) | 3/3 | complete | — |
 
-### roadmap/depth-embodied-eval.md（路线 3/3，节点 3/3: 94/94）
+### roadmap/depth-embodied-eval.md（路线 3/3，节点 3/3: 97/97）
 
 #### Stage 0 评测目的与四层闭环边界
 
@@ -875,6 +875,8 @@
 | [`wiki/entities/robolab.md`](../../wiki/entities/robolab.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-robocolosseum.md`](../../wiki/entities/paper-robocolosseum.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-robochallenge-zero.md`](../../wiki/entities/paper-robochallenge-zero.md) | 3/3 | complete | — |
+| [`wiki/entities/paw-reality-check.md`](../../wiki/entities/paw-reality-check.md) | 3/3 | complete | — |
+| [`wiki/entities/paw-agentic-robotics-fable.md`](../../wiki/entities/paw-agentic-robotics-fable.md) | 3/3 | complete | — |
 | [`wiki/entities/behavior-challenge-2026.md`](../../wiki/entities/behavior-challenge-2026.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-manipulation-benchmark-audit.md`](../../wiki/entities/paper-manipulation-benchmark-audit.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-roboinf.md`](../../wiki/entities/paper-roboinf.md) | 3/3 | complete | — |
@@ -946,6 +948,7 @@
 | [`wiki/entities/xpolicylab.md`](../../wiki/entities/xpolicylab.md) | 3/3 | complete | — |
 | [`wiki/concepts/simulation-evaluation-infrastructure.md`](../../wiki/concepts/simulation-evaluation-infrastructure.md) | 3/3 | complete | — |
 | [`wiki/overview/agibot-release-category-02-sim-training-eval.md`](../../wiki/overview/agibot-release-category-02-sim-training-eval.md) | 3/3 | complete | — |
+| [`wiki/entities/paw-agent-native-cern.md`](../../wiki/entities/paw-agent-native-cern.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-roboscope-kit.md`](../../wiki/entities/paper-roboscope-kit.md) | 3/3 | complete | — |
 | [`wiki/entities/robodojo.md`](../../wiki/entities/robodojo.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-robosynchallenge.md`](../../wiki/entities/paper-robosynchallenge.md) | 3/3 | complete | — |
@@ -2662,7 +2665,7 @@
 | [`wiki/concepts/model-versioning-ota.md`](../../wiki/concepts/model-versioning-ota.md) | 3/3 | complete | — |
 | [`wiki/queries/robot-policy-debug-playbook.md`](../../wiki/queries/robot-policy-debug-playbook.md) | 3/3 | complete | — |
 
-### roadmap/depth-robot-modeling-digital-twin.md（路线 3/3，节点 3/3: 61/61）
+### roadmap/depth-robot-modeling-digital-twin.md（路线 3/3，节点 3/3: 62/62）
 
 #### Stage 0 建模目标与数字孪生分层：先钉死“拿模型干什么”
 
@@ -2696,6 +2699,7 @@
 | [`wiki/entities/stackforce.md`](../../wiki/entities/stackforce.md) | 3/3 | complete | — |
 | [`wiki/entities/robot-descriptions-py.md`](../../wiki/entities/robot-descriptions-py.md) | 3/3 | complete | — |
 | [`wiki/comparisons/urdf-vs-mjcf-vs-sdf-vs-openusd.md`](../../wiki/comparisons/urdf-vs-mjcf-vs-sdf-vs-openusd.md) | 3/3 | complete | — |
+| [`wiki/concepts/mjcf.md`](../../wiki/concepts/mjcf.md) | 3/3 | complete | — |
 | [`wiki/methods/robot-model-description-workflow.md`](../../wiki/methods/robot-model-description-workflow.md) | 3/3 | complete | — |
 | [`wiki/queries/wheeled-dual-arm-humanoid-urdf-workflow.md`](../../wiki/queries/wheeled-dual-arm-humanoid-urdf-workflow.md) | 3/3 | complete | — |
 | [`wiki/entities/nvidia-learn-openusd.md`](../../wiki/entities/nvidia-learn-openusd.md) | 3/3 | complete | — |
@@ -2944,7 +2948,7 @@
 | [`wiki/entities/paper-g1-confined-space-wbp.md`](../../wiki/entities/paper-g1-confined-space-wbp.md) | 3/3 | complete | — |
 | [`wiki/entities/drake.md`](../../wiki/entities/drake.md) | 3/3 | complete | — |
 
-### roadmap/depth-torque-motor-design.md（路线 3/3，节点 3/3: 70/70）
+### roadmap/depth-torque-motor-design.md（路线 3/3，节点 3/3: 71/71）
 
 #### Stage 0 电机学地基与读图能力
 
@@ -3056,6 +3060,7 @@
 | [`wiki/methods/actuator-network.md`](../../wiki/methods/actuator-network.md) | 3/3 | complete | — |
 | [`wiki/concepts/implicit-explicit-actuator-modeling.md`](../../wiki/concepts/implicit-explicit-actuator-modeling.md) | 3/3 | complete | — |
 | [`wiki/concepts/armature-modeling.md`](../../wiki/concepts/armature-modeling.md) | 3/3 | complete | — |
+| [`wiki/entities/infrabot-h7c.md`](../../wiki/entities/infrabot-h7c.md) | 3/3 | complete | — |
 | [`wiki/entities/motorfit.md`](../../wiki/entities/motorfit.md) | 3/3 | complete | — |
 | [`wiki/entities/yhorizon-jm.md`](../../wiki/entities/yhorizon-jm.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-neuralactuator-neural-actuation-modeling.md`](../../wiki/entities/paper-neuralactuator-neural-actuation-modeling.md) | 3/3 | complete | — |
@@ -3137,7 +3142,7 @@
 | [`wiki/comparisons/mpc-vs-rl.md`](../../wiki/comparisons/mpc-vs-rl.md) | 3/3 | complete | — |
 | [`wiki/concepts/control-barrier-function.md`](../../wiki/concepts/control-barrier-function.md) | 3/3 | complete | — |
 
-### roadmap/depth-teleoperation.md（路线 3/3，节点 3/3: 84/84）
+### roadmap/depth-teleoperation.md（路线 3/3，节点 3/3: 85/85）
 
 #### Stage 0 遥操作全景与定位
 
@@ -3239,6 +3244,7 @@
 
 | 节点 | 分值 | 状态 | 缺项原因 |
 |---|---:|---|---|
+| [`wiki/entities/robooh.md`](../../wiki/entities/robooh.md) | 3/3 | complete | — |
 | [`wiki/entities/hebbian-rua.md`](../../wiki/entities/hebbian-rua.md) | 3/3 | complete | — |
 | [`wiki/methods/imitation-learning.md`](../../wiki/methods/imitation-learning.md) | 3/3 | complete | — |
 | [`wiki/methods/diffusion-policy.md`](../../wiki/methods/diffusion-policy.md) | 3/3 | complete | — |

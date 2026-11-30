@@ -53,6 +53,16 @@ An Affordance Keypoint Detection Network for Robot Manipulation——在清单�
 
 清单只给出标题、出处与分类标签，**没有**方法摘要。本页不凭标题推测网络结构或训练细节；需要机制与实验请读 [原文](https://sites.google.com/view/affordancekp/home)。
 
+### 清单定位与阅读导航
+
+```mermaid
+flowchart LR
+  LIST["Awesome-Affordance-Learning 清单<br/>分组: Perception · Scope: Object；Perception Subcategory:…"] --> NODE["AffKp<br/>(RA-L with ICRA2021)<br/>(清单索引 · 细节以原文为准)"]
+  NODE --> MAP["Affordance 技术地图 · 综述页"]
+  NODE --> REL["manipulation / vla 延伸阅读"]
+  NODE --> ORIG["原文 / 项目页<br/>(方法与实验核对入口)"]
+```
+
 ## 评测与指标
 
 - 本页没有搬运原文的 benchmark 与实机指标；评测口径以 [原文](https://sites.google.com/view/affordancekp/home) 为准。

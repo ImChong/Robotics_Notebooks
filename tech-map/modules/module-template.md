@@ -10,6 +10,14 @@
 ## 核心内容
 - 
 
+```mermaid
+flowchart LR
+  PRE["前置依赖"] --> CORE["核心内容"]
+  CORE --> OUT["学完应该会什么"]
+  OUT --> TASK["最小落地任务"]
+  TASK --> REL["相关模块"]
+```
+
 ## 学完应该会什么
 - 
 

@@ -58,6 +58,16 @@ LongchaoDa AwesomeSim2Real 收录；分组 Other Benchmarks。 本页是清单�
 
 本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
 
+### 清单定位与阅读导航
+
+```mermaid
+flowchart LR
+  LIST["AwesomeSim2Real 清单 (066/139)<br/>分组: Other Benchmarks"] --> NODE["EnergyPlus<br/>(Energy and Buildings)<br/>(清单索引 · 细节以原文为准)"]
+  NODE --> MAP["AwesomeSim2Real 技术地图"]
+  NODE --> REL["Sim2Real / RL / 运动与操作"]
+  NODE --> ORIG["原文 / 项目页<br/>(方法与实验核对入口)"]
+```
+
 ## 评测与指标
 
 - 本页 **没有搬运** 原文的量化 benchmark 与实机指标。

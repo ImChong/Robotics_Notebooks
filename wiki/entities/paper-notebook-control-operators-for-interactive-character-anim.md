@@ -41,6 +41,13 @@ summary: "把「控制输入 → 神经网络」这件原本需要 ML 专家手�
 | 分类 | 14_Human_Motion |
 | 深读笔记 | <https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/14_Human_Motion/Control_Operators_for_Interactive_Character_Animation/Control_Operators_for_Interactive_Character_Animation.html> |
 
+```mermaid
+flowchart LR
+  CONCEPT["设计师直观控制概念<br/>(轨迹 / 目标朝向 / 摇杆速度 / 时刻到点)"] --> OP["语义控制算子编码<br/>(Control Operator 固定编码结构)"]
+  OP --> COMPOSE["多算子拼接组合"]
+  COMPOSE --> MODEL["学习型角色控制器<br/>(Learned Motion Matching / 流匹配自回归模型)"]
+```
+
 ## 实验与评测
 
 - 本页为 **策展清单索引** 摘要；量化 benchmark、消融与实机指标以 **深读笔记与论文 PDF** 为准（链接见 [参考来源](#参考来源)）。

@@ -58,6 +58,16 @@ The Ego4D dataset (3,670 hours, 931 participants, 9 countries) adopts **strict p
 
 本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
 
+### 清单定位与阅读导航
+
+```mermaid
+flowchart LR
+  LIST["Awesome Egocentric Vision (005/249)<br/>分组: 2102 Anonymization & Data Deidentification"] --> NODE["Ego4D Privacy & Ethics Framework<br/>(Ego4D Dataset Documentation)<br/>要点: The Ego4D dataset (3,670 hours, 931 participants, 9 cou…"]
+  NODE --> MAP["Egocentric Vision 技术地图"]
+  NODE --> REL["VLA / 模仿学习 / 操作与遥操作"]
+  NODE --> ORIG["原文 / 项目页<br/>(方法与实验核对入口)"]
+```
+
 ## 评测与指标
 
 - 本页 **没有搬运** 原文的量化 benchmark 与实机指标。

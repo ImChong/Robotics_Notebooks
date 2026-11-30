@@ -527,6 +527,12 @@ op: ingest
 - **关键节点：** 独立报告节点 [OpenAI 科研加速](../wiki/entities/openai-research-acceleration-jagged-frontier.md)，源记录 [官方报告归档](../sources/sites/openai-research-acceleration-jagged-frontier-2026.md)，与 RSI/Auto-Research 概念页交叉引用，挂载 RSI 纵深 Stage 5。
 - **评估视角：** 人机混合研究闭环仍是现状；内部观察数据不能外推为独立因果或机器人研究测评。
 
+## [2026-11-30] ingest | 收录 InfraBot H7C，并核查 RoboEvo²、BAPL、DeepHand 与 SequenceLink
+
+## [2026-11-30] ingest | 收录 Poke & Wiggle 三章：真机配对评测、论文复现与代码技能
+
+## [2026-11-30] ingest | 收录 RoboOH 2.0 官方发布、源码运行时序与板卡验证边界
+
 ## [2026-11-30] ingest | 收录 Any2Act 异源示范上下文学习，区分未见任务、技能扩展与来源适配
 
 ## [2026-11-30] ingest | 收录 Kyle Vedder 机器人学习研究议程，区分作者判断、实验案例与三类训练环境

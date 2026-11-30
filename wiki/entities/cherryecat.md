@@ -42,6 +42,13 @@ summary: "CherryECAT：面向 MCU + RTOS 裁剪的轻量 EtherCAT 主站，文�
 - 文章称专为 MCU RTOS（FreeRTOS / RT-Thread）裁剪，轻量化。
 - 文章仓库栏仅写「RT-Thread 社区」，未给 URL。
 
+```mermaid
+flowchart LR
+  IGH["IgH EtherCAT Master<br/>(上游参考，文章声明)"] --> CHERRY["CherryECAT<br/>(C 轻量 EtherCAT 主站)"]
+  CHERRY --> RTOS["MCU + RTOS<br/>(FreeRTOS / RT-Thread)"]
+  RTOS --> BUS["EtherCAT 现场总线<br/>(具体仓库待核实)"]
+```
+
 ## 工程实践
 
 - 适用场景：想在 MCU 上直接做 EtherCAT 主站（无 Linux）时的候选；与 [IgH](./igh-ethercat-master.md) 的血缘关系见上。

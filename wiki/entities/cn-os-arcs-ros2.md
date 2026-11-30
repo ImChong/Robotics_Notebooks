@@ -44,6 +44,12 @@ institutions:
 | 类别 | 工程与工具 |
 | 官方组织 | https://github.com/AuboRobot、https://gitee.com/aubo-nxrobo |
 
+```mermaid
+flowchart LR
+  ARCS["AUBO ARCS 控制系统"] <--> ROS["arcs_ros2<br/>(ROS 2 硬件接口 · 描述 · 轨迹示例)"]
+  ROS --> INT["控制系统架构与软件系统集成"]
+```
+
 ## 工程实践
 
 1. 从官方 GitHub/Gitee 组织检索 `arcs_ros2` 仓库并核对 README 许可与依赖。

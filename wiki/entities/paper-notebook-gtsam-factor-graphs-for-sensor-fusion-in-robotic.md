@@ -41,6 +41,13 @@ GTSAM 的人形机器人学习论文条目，当前处于 Paper Notebooks 阅读
 | 深读状态 | 待撰写（[PROGRESS.md](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/papers/PROGRESS.md)） |
 | 计划文件夹 | `papers/09_State_Estimation/gtsam-factor-graphs-for-sensor-fusion-in-robotic` |
 
+```mermaid
+flowchart LR
+  IDX["Paper Notebooks PROGRESS.md<br/>(待深读队列)"] --> CAT["09_State_Estimation<br/>分类目录"]
+  CAT --> ENTRY["GTSAM 因子图传感融合<br/>(待补充实现与实验)"]
+  ENTRY --> REL["关联延伸阅读<br/>机器人状态估计与定位 · 传感器接口与集成"]
+```
+
 
 ## 实验与评测
 

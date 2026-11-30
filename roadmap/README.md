@@ -8,6 +8,21 @@
 - 当前切入口：机器人运动控制算法工程师
 - 当前重点：运动控制、强化学习、模仿学习、人形机器人
 
+```mermaid
+flowchart LR
+  MAIN["主路线：运动控制 → 物理智能全栈<br/>(motion-control.md · L-1 至 L12)"]
+  HW["硬件与建模底座<br/>PCB · 电机 · 整机硬件 · 建模与数字孪生"]
+  CTRL["经典控制与安全<br/>LIP/ZMP/MPC/WBC · CLF/CBF/Safe RL · 火箭回收"]
+  SKILL["运动、操作与多机<br/>RL Locomotion · 感知越障 · 接触操作 · 移动操作 · 多机协作 · 遥操作"]
+  LEARN["学习范式与生成<br/>模仿学习 · 动作重定向 · 扩散/流匹配 · 动作生成 · ICL · BFM · RSI"]
+  FM["大模型、仿真与数据<br/>VLA · WAM · Real2Sim · Sim2Real · 具身数据 · 具身测评"]
+  MAIN --> HW
+  MAIN --> CTRL
+  MAIN --> SKILL
+  MAIN --> LEARN
+  MAIN --> FM
+```
+
 ## 主路线（核心）
 
 - **[主路线：运动控制 → 物理智能全栈成长路线](motion-control.md)**（Physical AI & Robot Learning）  

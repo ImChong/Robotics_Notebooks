@@ -122,6 +122,7 @@ Apple 的 RoboLab-120 实验同时变更了模型与 harness，报告 AMP1 + Gem
 
 ## 关联页面
 
+- [Poke & Wiggle 代码技能对比](../entities/paw-agentic-robotics-fable.md)：同布局比较写技能与端到端策略的成功、恢复和耗时。
 - [SOLVE](../entities/paper-solve-sparse-keyposes.md)：用稀疏有序关键位姿连接视觉语言推理、技能选择与控制。
 
 - [Boundary-Aware Policy Learning](../entities/paper-bapl-boundary-aware-policy-learning.md) — 训练接触段策略并显式规定交接条件，再用成功轨迹把可接管时点前移。

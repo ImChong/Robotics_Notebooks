@@ -84,6 +84,7 @@ RoboArena 的实证覆盖单一 DROID 类配置及其策略池；不能直接推
 
 ## 关联页面
 
+- [PAW-GEN-10 真机评测](../entities/paw-reality-check.md)：同布局复位对比策略，分开记录终态、首子任务和保护停机。
 - [具身智能评测与基准总览](../overview/hub-embodied-eval-benchmark.md)
 - [具身评测选择闭环](../queries/embodied-eval-benchmark-selection-loop.md)
 - [AI Agent 评测](../concepts/ai-agent-evaluation.md)

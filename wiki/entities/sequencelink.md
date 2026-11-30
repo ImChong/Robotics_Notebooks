@@ -7,6 +7,7 @@ license: Apache-2.0
 tags: [robot-learning, inference, action-chunking, vla, deployment, networking, open-source]
 status: complete
 date: 2026-11-28
+updated: 2026-11-30
 original:
   - ../../sources/repos/sequence-ai.md
   - ../../sources/papers/gs-wan-scaling-robot-policies.md
@@ -42,9 +43,14 @@ SequenceLink 是 General Sequences 的开源策略推理与网络库：机器人
 | 项目 | 内容 |
 |---|---|
 | 机构 | General Sequences |
-| 代码版本 | `sequence-ai` 0.66.3，固定提交见[源码归档](../../sources/repos/sequence-ai.md) |
-| 开放边界 | Apache-2.0 的推理服务与网络客户端可自托管；资源路由、托管任务和计费控制面不在此开源包 |
+| 代码版本 | `sequence-ai` 0.67.2，固定提交见[源码归档](../../sources/repos/sequence-ai.md) |
+| 开放边界 | Apache-2.0 的推理服务与网络客户端可自托管；托管控制面不开放。支持的平台上安装会携带专有客户端 `sequence-cloud`，不能与仓库的 Apache-2.0 混为一谈 |
 | 策略入口 | 自定义类通过 `@seq.policy` 声明播放参数、`@seq.sample` 准备样例、`@seq.infer` 返回动作；官方列有 openpi、LeRobot、GR00T、Octo 的接入方式，不等于换模型可免除观测/动作对齐 |
+
+## 0.67.2 更新与迁移
+
+- Git 标签为 `v0.67.2`（北京时间 11 月 30 日 03:43），[PyPI wheel](https://pypi.org/project/sequence-ai/0.67.2/) 的发布时间是同日 03:36。此版新增 `sequence_ai.transcribe()` / `sequence transcribe` 语音转文字入口，属于托管语音能力，不是机器人策略推理提速。
+- 从 0.66.3 升级时，0.67.1 的控制端变化更直接：CLI 首选 `sequence`（保留 `seq` 别名），自托管 CLI 服务默认生成访问令牌，机器人用 `connect(token=...)` 或 `SEQ_SERVE_TOKEN` 提供。`sequence_ai.network.play()` 和遥操作功能已移除；用 `connect()` 自行实现播放和本地保护。0.67.0 移除了 `sequence_ai.network.openpi`、`.lerobot` 两个专用快捷模块，这与通过适配文档接入这些策略是两回事。
 
 ## 为什么重要
 
@@ -76,14 +82,14 @@ flowchart LR
 ```mermaid
 sequenceDiagram
     autonumber
-    participant C as seq serve
+    participant C as sequence serve
     participant S as SequenceLink 推理服务
     participant P as QuickstartPolicy
     participant R as quickstart_robot 控制循环
     C->>P: 加载策略类并读取 sample() 的观测
     C->>S: 注册策略调用与播放参数
     S->>P: 用样例观测预热
-    R->>S: connect() 并等待服务就绪
+    R->>S: connect() 提供自托管令牌并等待就绪
     R->>S: observe() 更新图像和关节状态
     R->>S: act() 请求首个动作块
     S->>P: infer(observation)
@@ -92,7 +98,7 @@ sequenceDiagram
         R->>S: 连续 observe()；在重规划点后台 act()
         S->>P: 对当前观测执行下一次推理
         P-->>R: 经服务返回下一动作块
-        R->>R: 按经过时间跳过已过期步，再衔接播放
+        R->>R: 跳过过期步；失败或整块过期时调用 hold() 再取新块
     end
 ```
 
@@ -123,4 +129,4 @@ sequenceDiagram
 
 ## 推荐继续阅读
 
-- [官方 Slack 调度文档](https://github.com/General-Sequences/sequence-ai/blob/05fec493005f7d76708afb00deca73c59e1ca87e/docs/slack.md)
+- [官方 Slack 调度文档](https://github.com/General-Sequences/sequence-ai/blob/f7ea8c3d5e447fef8ddab680037e8e27905a320e/docs/slack.md)

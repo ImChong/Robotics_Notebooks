@@ -3,7 +3,7 @@ type: entity
 project_id: physicl-scenes
 title_en: "Physicl Scenes: An Artist-created 3D Dataset for Learning Perception and Action"
 status: complete
-updated: 2026-11-29
+updated: 2026-11-30
 arxiv: "2611.33137"
 project: https://liu115.github.io/physicl-scenes/
 tags: [paper, dataset, simulation, mobile-manipulation, tum]
@@ -45,6 +45,8 @@ Physicl Scenes 把艺术家建模的室内外场景、可控光照和物体部�
 | 场景 | 6,499 个：4,999 个住宅房间、1,300 个公共室内空间、200 个户外空间 |
 | 资产与实例 | 约 115,000 个不同 3D 资产、1,600 类、567,506 个摆放实例（表 1） |
 | 物理交互示范 | 30,084 个成功仿真示范，约 1,000 万帧、139.9 模拟小时；只覆盖 1,155 个场景和 2,052 个目标物体 |
+| 许可证 | 未公开（截至 2026-11-29 官方项目页数据区为 Coming soon，未见研究数据与资产公开使用许可） |
+| 重定向就绪度 | 暂未就绪（完整资产尚待发布；论文示范面向 Franka 平行夹爪与给定移动底盘，跨形态迁移须按目标机器人重新核对观测、动作定义与 GLB 米制坐标） |
 
 同一资产的材质、几何和位姿可服务[视觉 3D 重建](../methods/visual-3d-reconstruction.md)，其碰撞形状和部件标注则服务[机器人操作](../tasks/manipulation.md)。箱体、外壳或花梗能不能被夹起，与它是不是任务想要的抓取部位，是两个不同的问题。
 

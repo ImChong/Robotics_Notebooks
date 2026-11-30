@@ -47,6 +47,14 @@ PARC 的人形机器人学习论文条目，当前处于 Paper Notebooks 阅读�
 | 深读状态 | 待撰写（[PROGRESS.md](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/papers/PROGRESS.md)） |
 | 计划文件夹 | `papers/13_Physics-Based_Animation/parc-physics-based-augmentation-with-reinforceme` |
 
+```mermaid
+flowchart LR
+  INIT["14 分钟初始移动数据<br/>(待深读条目)"] --> GEN["生成器产生新运动片段"]
+  GEN --> TRK["物理仿真跟踪器反馈筛选"]
+  TRK -->|"迭代数据增强"| GEN
+  TRK --> DATA["扩增至 900+ 分钟物理可行数据<br/>(涌现攀爬等新技能)"]
+```
+
 
 ## 实验与评测
 

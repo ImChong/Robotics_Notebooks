@@ -142,6 +142,7 @@ flowchart TD
 
 ## 关联页面
 
+- [Poke & Wiggle 真机复现](../entities/paw-agent-native-cern.md)：方法与基线配对复测，先审查会改变原主张的实现偏差。
 - [Gemini 4 Neon 多 Agent 团队教程](../entities/movez-gemini-4-neon-agent-team.md)：共享看板上的分工、只读验收与返工案例。
 
 - [Agent 工程小书](../entities/little-book-agent-engineering.md)：从工具拒绝、停止条件到终态评分的最小教学例子。

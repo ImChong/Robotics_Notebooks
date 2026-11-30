@@ -7,7 +7,7 @@ tags:
   - flow-matching
   - manipulation
 status: complete
-updated: 2026-11-19
+updated: 2026-11-30
 summary: π₀（Pi-Zero）通用机器人动作策略的方法架构、条件流匹配连续动作生成机制、家族变体路线及 openpi 工程落地边界。
 sources:
   - ../../sources/papers/pi0_arxiv_2410_24164.md

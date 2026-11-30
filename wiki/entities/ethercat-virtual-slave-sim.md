@@ -42,6 +42,12 @@ summary: "EtherCAT 虚拟从站仿真（EtherCAT Master Sim / ethercat-master-si
 - 文章条目二「ethercat-master-sim」：虚拟 EtherCAT 从站，用于 PC 端开发测试。
 - 两条描述功能重合、均未给仓库地址。
 
+```mermaid
+flowchart LR
+  MASTER["EtherCAT 主站代码<br/>(如 KickCAT)"] <--> VSIM["PC 端软件虚拟从站<br/>(无需真实 ESC 硬件)"]
+  VSIM -. "仅功能联调，上真机仍需实物验证" .-> REAL["实物从站校验<br/>(DC 同步与通信抖动)"]
+```
+
 ## 工程实践
 
 - 适用场景：没有硬件时先用 [KickCAT](./kickcat.md) 的模拟从站联调主站逻辑；上真机后仍需用实物验证 DC 与抖动。

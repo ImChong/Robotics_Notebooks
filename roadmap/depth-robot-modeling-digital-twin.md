@@ -125,7 +125,7 @@ flowchart LR
 
 ### 推荐读什么
 - [URDF vs MJCF vs SDFormat vs OpenUSD：机器人描述格式横向对比](../wiki/comparisons/urdf-vs-mjcf-vs-sdf-vs-openusd.md) — **本阶段核心选型页**（逐条对齐一手官方规范）
-- [URDF（统一机器人描述格式）](../wiki/concepts/urdf-robot-description.md) 与 [机器人模型描述与资产接入](../wiki/methods/robot-model-description-workflow.md) — `<link>`/`<joint>`/`<inertial>`/`visual`/`collision` 核心结构
+- [URDF（统一机器人描述格式）](../wiki/concepts/urdf-robot-description.md) · [MJCF（MuJoCo XML 模型格式）](../wiki/concepts/mjcf.md) 与 [机器人模型描述与资产接入](../wiki/methods/robot-model-description-workflow.md) — `<link>`/`<joint>`/`<inertial>`、嵌套 `<body>` 与 `<default>` 继承机制
 - [轮式双臂人形 URDF 建模与工具链](../wiki/queries/wheeled-dual-arm-humanoid-urdf-workflow.md) — 从 CAD 零位、xacro 分层到跨仿真器转换的七步实操细节（含惯性 `rpy` 与 `mimic` 陷阱）
 - [step2urdf](../wiki/entities/step2urdf.md) · [URDF-Studio](../wiki/entities/urdf-studio.md) · [StackForce](../wiki/entities/stackforce.md) — 浏览器端与工作站级 CAD→URDF/MJCF/USD 转换工具链
 - [NVIDIA Learn OpenUSD](../wiki/entities/nvidia-learn-openusd.md) — OpenUSD Stage / LIVERPS / Asset Structure / Validation 官方自学路径

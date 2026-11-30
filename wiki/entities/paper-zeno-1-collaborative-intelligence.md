@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, collaborative-intelligence, multi-robot, decentralized, foundation-model, whole-body, memory, world-model, closed-source, zeno-ai]
 status: complete
-updated: 2026-09-15
+updated: 2026-11-30
 venue: "Zeno AI Research Report 2026-09"
 related:
   - ../methods/imitation-learning.md

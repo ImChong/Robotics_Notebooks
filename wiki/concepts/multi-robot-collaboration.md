@@ -23,6 +23,7 @@ related:
   - ../tasks/loco-manipulation.md
   - ../methods/marl.md
   - ../comparisons/ctde-vs-decentralized-marl.md
+  - ../queries/contact-wrench-closed-loop.md
   - ../../roadmap/depth-multi-robot-collaboration.md
 sources:
   - ../../sources/papers/khatib_1996_multiple_mobile_manipulators.md
@@ -109,6 +110,7 @@ flowchart LR
 - [多机器人协同架构对比](../comparisons/multi-robot-coordination-architectures.md)：横向权衡集中优化、CTDE/有通信半去中心化与纯局部零通信反应式架构。
 - [人形多机协调（Humanoid Multi-Robot Coordination）](./humanoid-multi-robot-coordination.md)：聚焦人形双足平衡限制下的协调模式与通信带宽分析。
 - [Loco-Manipulation](../tasks/loco-manipulation.md)：双臂/多机在移动行走的同时维持接触与力交互的基础任务界定。
+- [接触力旋量闭环知识链](../queries/contact-wrench-closed-loop.md)：物理接触闭链下「接触估计 → 6D 力旋量映射 → 阻抗/力位控制 → 策略分阶段」的底层力控闭环枢纽。
 - [多智能体强化学习（MARL）](../methods/marl.md) 与 [CTDE vs 去中心化 MARL](../comparisons/ctde-vs-decentralized-marl.md)：学习侧核心算法与训练范式分歧。
 - [Control Barrier Function（CBF）](./control-barrier-function.md) 与 [Safety Filter](./safety-filter.md)：多机群防碰撞与接触安全滤波底座。
 - [多机器人协作纵深路线](../../roadmap/depth-multi-robot-collaboration.md)：本知识库第 32 条纵深学习路线入口（Stage 0–6 完整知识图）。
