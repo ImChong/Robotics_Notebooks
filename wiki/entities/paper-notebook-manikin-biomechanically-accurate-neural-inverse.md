@@ -53,6 +53,14 @@ MANIKIN 要：**精确对齐输入末端**、**物理/生物力学可信**、且
 
 方法拆解（深读笔记小节）：生物力学约束的 SMPL；基于摆转角的神经-解析 IK；结果；🧭 整体流程（mermaid）。
 
+```mermaid
+flowchart LR
+  SPARSE["头 + 手稀疏末端观测<br/>(MR 实时追踪输入)"] --> NEURAL["神经预测摆转角<br/>(swivel angle)"]
+  NEURAL --> ANALYTIC["解析 IK 求解<br/>(精确对齐输入末端)"]
+  BIO["生物力学约束 SMPL<br/>(解剖约束 + 自由度缩减)"] --> ANALYTIC
+  ANALYTIC --> POSE["物理可信全身姿态<br/>(避免地面穿插)"]
+```
+
 ## 核心信息
 
 | 字段 | 内容 |

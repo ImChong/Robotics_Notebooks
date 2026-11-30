@@ -41,6 +41,13 @@ Is imitation learning the route to humanoid robots? 的人形机器人学习论�
 | 深读状态 | 待撰写（[PROGRESS.md](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/papers/PROGRESS.md)） |
 | 计划文件夹 | `papers/06_Manipulation/is-imitation-learning-the-route-to-humanoid-robo` |
 
+```mermaid
+flowchart LR
+  IDX["Paper Notebooks PROGRESS.md<br/>(待深读队列)"] --> CAT["06_Manipulation<br/>分类目录"]
+  CAT --> ENTRY["Is Imitation Learning the Route...<br/>(待补充论证与实验)"]
+  ENTRY --> REL["关联延伸阅读<br/>模仿学习 · 操作任务"]
+```
+
 
 ## 实验与评测
 

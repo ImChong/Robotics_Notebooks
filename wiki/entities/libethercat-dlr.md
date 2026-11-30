@@ -42,6 +42,12 @@ summary: "libethercat（DLR）：德国宇航中心（DLR）的 EtherCAT C 库�
 - 文章称面向机器人领域、用于空间机电控制，偏科研。
 - 文章未给仓库地址。
 
+```mermaid
+flowchart LR
+  DLR["德国宇航中心 DLR<br/>(科研背景，文章声明)"] --> LIB["libethercat<br/>(EtherCAT C 主站库)"]
+  LIB --> APP["空间机电控制应用<br/>(官方仓库与许可待核实)"]
+```
+
 ## 工程实践
 
 - 适用场景：仅作为「科研机构自研主站」的线索；工程选型前必须先定位官方仓库。

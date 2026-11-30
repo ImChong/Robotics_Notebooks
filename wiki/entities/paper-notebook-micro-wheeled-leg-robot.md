@@ -43,6 +43,13 @@ Micro-Wheeled_leg-Robot 的人形机器人学习论文条目，当前处于 Pape
 | 深读状态 | 待撰写（[PROGRESS.md](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/papers/PROGRESS.md)） |
 | 计划文件夹 | `papers/12_Hardware_Design/micro-wheeled-leg-robot` |
 
+```mermaid
+flowchart LR
+  IDX["Paper Notebooks PROGRESS.md<br/>(待深读队列)"] --> CAT["12_Hardware_Design<br/>分类目录"]
+  CAT --> ENTRY["Micro-Wheeled_leg-Robot<br/>(待补充结构设计与实验)"]
+  ENTRY --> REL["关联延伸阅读<br/>混合运动 · 控制系统架构"]
+```
+
 
 ## 实验与评测
 

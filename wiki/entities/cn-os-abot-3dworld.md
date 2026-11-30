@@ -44,6 +44,12 @@ institutions:
 | 类别 | 世界模型 |
 | 官方组织 | https://github.com/amap-cvlab、https://github.com/alibaba-damo-academy |
 
+```mermaid
+flowchart LR
+  ORG["阿里巴巴 / amap-cvlab<br/>(国内开源全景 第四层)"] --> REPO["ABot-3DWorld 仓库<br/>(静态项目主页 + 外部 Studio 入口)"]
+  REPO --> REL["关联知识主线<br/>生成式世界模型 · 视觉表征学习"]
+```
+
 ## 源码运行时序图
 
 **不适用。** 经核查 [amap-cvlab/ABot-3DWorld](https://github.com/amap-cvlab/ABot-3DWorld)（`main` 分支，共 20 个文件），仓库仅包含 `.gitignore`、`index.html`、`css/style.css`、`js/main.js` 及 `assets/imgs/`、`assets/video/demo.mp4` 等静态项目主页资源（页面提供 Tech Report 与 `https://abot-world.amap.com/plaza` Studio 外部入口）；仓库内不包含 3D 世界模型推理/训练源码、Spatial Generative Primitive (SGP) 实现或可执行脚本入口，无法绘制基于源码的运行时序图。

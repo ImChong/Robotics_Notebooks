@@ -44,6 +44,12 @@ institutions:
 | 类别 | 本体模型资产 |
 | 官方组织 | https://github.com/AgibotTech、https://github.com/AimRT、https://github.com/OpenDriveLab |
 
+```mermaid
+flowchart LR
+  ORG["智元机器人 AgibotTech<br/>(国内开源全景 第一层)"] --> ASSET["agibot_x1_hardware<br/>(URDF / MJCF / USD 本体资产)"]
+  ASSET --> USE["仿真、训练与部署引用<br/>(模型描述流程 · 软件系统集成)"]
+```
+
 ## 工程实践
 
 1. 从官方 GitHub/Gitee 组织检索 `agibot_x1_hardware` 仓库并核对 README 许可与依赖。

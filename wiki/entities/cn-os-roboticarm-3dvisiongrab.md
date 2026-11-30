@@ -44,6 +44,12 @@ institutions:
 | 类别 | 工程与工具 |
 | 官方组织 | https://github.com/ti5robot |
 
+```mermaid
+flowchart LR
+  ORG["钛虎机器人 ti5robot<br/>(国内开源全景 第一层)"] --> GRAB["RoboticArm-3DVisionGrab<br/>(机械臂 3D 视觉抓取示例)"]
+  GRAB --> REL["机器人操作任务与末端执行器系统"]
+```
+
 ## 工程实践
 
 1. 从官方 GitHub/Gitee 组织检索 `RoboticArm-3DVisionGrab` 仓库并核对 README 许可与依赖。

@@ -44,6 +44,12 @@ institutions:
 | 类别 | 工程与工具 |
 | 官方组织 | https://github.com/ti5robot |
 
+```mermaid
+flowchart LR
+  ORG["钛虎机器人 ti5robot<br/>(国内开源全景 第一层)"] --> SOLVER["RightArmMotionSolver<br/>(人形右手运动学解算器)"]
+  SOLVER --> REL["机器人控制系统架构与操作任务"]
+```
+
 ## 工程实践
 
 1. 从官方 GitHub/Gitee 组织检索 `RightArmMotionSolver` 仓库并核对 README 许可与依赖。

@@ -59,6 +59,16 @@ RCL Awesome WAM 清单收录（Major category not recorded）；细节以原文 
 
 本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
 
+### 清单定位与阅读导航
+
+```mermaid
+flowchart LR
+  LIST["RCL Awesome WAM (189/564)<br/>分组: Major category not recorded<br/>综述与技术资源 · 不适用"] --> NODE["Advances and applications of occupancy models<br/>(Methods in Ecology and Evolution 5(12), 2014)<br/>(清单索引 · 细节以原文为准)"]
+  NODE --> MAP["RCL WAM 技术地图"]
+  NODE --> REL["WAM / 生成式世界模型"]
+  NODE --> ORIG["原文 / 项目页<br/>(方法与实验核对入口)"]
+```
+
 ## 评测与指标
 
 - 本页 **没有搬运** 原文的量化 benchmark 与实机指标。

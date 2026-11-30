@@ -58,6 +58,16 @@ Survey-style work on formal verification approaches for RL controllers.
 
 本页不复述论文公式与完整实验表；工程落地请回到原文 / 项目页，并对照站内 VLA、Sim2Real 或任务页。
 
+### 清单定位与阅读导航
+
+```mermaid
+flowchart LR
+  LIST["awesome-physical-ai (326/384)<br/>分组: Safety & Robustness"] --> NODE["Verifiable Reinforcement Learning (DeepMind)<br/>要点: Survey-style work on formal verification approaches for…"]
+  NODE --> MAP["Physical AI 技术地图"]
+  NODE --> REL["VLA / Sim2Real / 评测方法"]
+  NODE --> ORIG["原文 / 项目页<br/>(方法与实验核对入口)"]
+```
+
 ## 评测与指标
 
 - 本页 **没有搬运** 原文的量化 benchmark 与实机指标。

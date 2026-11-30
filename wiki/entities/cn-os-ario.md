@@ -44,6 +44,12 @@ institutions:
 | 类别 | 本体模型资产 |
 | 官方组织 | https://github.com/agilexrobotics |
 
+```mermaid
+flowchart LR
+  ORG["松灵机器人 agilexrobotics<br/>(国内开源全景 第五层)"] --> ASSET["ARIO 仓库<br/>(URDF / MJCF / USD 本体模型资产)"]
+  ASSET --> USE["仿真、训练与部署引用<br/>(模型描述流程 · 软件系统集成)"]
+```
+
 ## 工程实践
 
 1. 从官方 GitHub/Gitee 组织检索 `ARIO` 仓库并核对 README 许可与依赖。

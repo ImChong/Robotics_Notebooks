@@ -42,6 +42,13 @@ Unitree H1 是全球首款能够完成原地后空翻的全尺寸电驱动人形
 | 分类 | 12_Hardware_Design |
 | 深读笔记 | <https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/12_Hardware_Design/Unitree_H1_Whitepaper/Unitree_H1_Whitepaper.html> |
 
+```mermaid
+flowchart LR
+  HW["自研高扭矩密度电机 + 机载算力<br/>(12_Hardware_Design 清单入口)"] --> H1["Unitree H1 全尺寸电驱人形平台<br/>(可完成原地后空翻)"]
+  H1 --> SDK["unitree_sdk2 控制与状态接口"]
+  SDK --> TASK["人形运动控制与控制系统架构研究"]
+```
+
 ## 实验与评测
 
 - 本页为 **策展清单索引** 摘要；量化 benchmark、消融与实机指标以 **深读笔记与论文 PDF** 为准（链接见 [参考来源](#参考来源)）。

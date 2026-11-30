@@ -41,6 +41,13 @@ Adapting Humanoid Locomotion over Challenging Terrain via Two-Phase Training 的
 | 深读状态 | 待撰写（[PROGRESS.md](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/papers/PROGRESS.md)） |
 | 计划文件夹 | `papers/03_High_Impact_Selection/adapting-humanoid-locomotion-over-challenging-te` |
 
+```mermaid
+flowchart LR
+  IDX["Paper Notebooks PROGRESS.md<br/>(待深读队列)"] --> CAT["03_High_Impact_Selection<br/>分类目录"]
+  CAT --> ENTRY["Adapting Humanoid Locomotion<br/>(待补充方法与实验)"]
+  ENTRY --> REL["关联延伸阅读<br/>腿足运动控制 · 人形运动控制"]
+```
+
 
 ## 实验与评测
 
