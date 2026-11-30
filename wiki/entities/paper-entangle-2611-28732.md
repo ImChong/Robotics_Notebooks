@@ -5,7 +5,7 @@ arxiv: "2611.28732"
 project: https://entangle-robotics.github.io/
 tags: [paper, wam, flow-matching, tsinghua, shengshu]
 status: complete
-updated: 2026-11-27
+updated: 2026-11-30
 summary: "Entangle 从时间对齐的人类视频和机器人轨迹学习示范跟随，在不进行任务专属微调下联合预测未来视觉与动作；Astribot S1 六项未见任务均分 83.5/100。"
 original:
   - ../../sources/papers/entangle-2611-28732.md
@@ -97,5 +97,7 @@ flowchart LR
 - [项目站归档](../../sources/sites/entangle-2611-28732.md)。
 
 ## 推荐继续阅读
+
+- [Any2Act](paper-any2act.md)：同本体配对预训练、异源示范转换和冻结主干适配的对照路线，不直接与本文跨平台比成功率。
 
 - 论文第 3.3、5.4、5.6 节及附录 12：数据对齐、消融、情境泛化与复现条件。
