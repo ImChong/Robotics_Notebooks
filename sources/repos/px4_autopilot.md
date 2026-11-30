@@ -6,6 +6,8 @@
 - **类型：** repo
 - **链接：** https://github.com/PX4/PX4-Autopilot
 - **Stars / Forks：** ~11.8k / —（2026-05）
+- **核对范围：** 官方仓库 `README.md`、uORB/EKF2/mc_pos_control/mc_att_control/mc_rate_control/MAVLink/uxrce_dds 主线模块核对
+- **通读：** 已完成
 - **入库日期：** 2026-05-27
 - **一句话说明：** 开源多旋翼/固定翼/VTOL 自动驾驶仪：模块化飞行栈、MAVLink 生态、SITL/HITL 与 QGroundControl 配套。
 - **沉淀到 wiki：** [px4-autopilot](../../wiki/entities/px4-autopilot.md)、[multirotor-simulation-planning-control-stack](../../wiki/overview/multirotor-simulation-planning-control-stack.md)

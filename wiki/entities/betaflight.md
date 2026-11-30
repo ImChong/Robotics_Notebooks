@@ -3,23 +3,33 @@
 type: entity
 tags: [repo, firmware, fpv, multirotor, uav, open-source, flight-controller, linux-foundation]
 status: complete
-updated: 2026-11-18
+updated: 2026-11-30
 related:
+  - ../tasks/autonomous-drone-racing.md
+  - ./paper-swift-drone-racing.md
+  - ./paper-diffdreamer-quadrotor.md
   - ../overview/multirotor-simulation-planning-control-stack.md
   - ./px4-autopilot.md
   - ./gym-pybullet-drones.md
   - ./crazyflie-firmware.md
   - ./wtfos.md
   - ./project-quiver.md
+  - ../../roadmap/depth-drone-racing.md
 sources:
   - ../../sources/repos/betaflight.md
   - ../../sources/sites/betaflight-com.md
+original:
+  - ../../sources/repos/betaflight.md
 summary: "Betaflight 是 FPV 竞速/自由式多旋翼的开源飞控固件：低延迟姿态环、DShot 电调、Blackbox 与内置 OSD；经 Betaflight App 配置，走 MSP 生态而非 MAVLink/Offboard 自主栈。"
 ---
 
 # Betaflight
 
-**Betaflight**（[betaflight/betaflight](https://github.com/betaflight/betaflight)）是面向 **FPV 手飞、竞速与自由式** 的 **开源飞控固件**，优化摇杆跟踪与扰动响应；与 [PX4](./px4-autopilot.md) 的 **自主导航 / MAVLink / SITL** 属于多旋翼生态中的 **不同赛道**。
+**Betaflight**（[betaflight/betaflight](https://github.com/betaflight/betaflight)）是面向 **FPV 手飞、竞速与自由式** 的 **开源飞控固件**，优化摇杆跟踪与扰动响应；与 [PX4](./px4-autopilot.md) 的 **自主导航 / MAVLink / SITL** 属于多旋翼生态中的 **不同赛道**，同时也是 [Swift](./paper-swift-drone-racing.md)、[DiffDreamer](./paper-diffdreamer-quadrotor.md) 等自主竞速无人机实机最常用的底层角速度执行内环。
+
+## 一句话定义
+
+> 围绕 4–8 kHz 陀螺仪滤波、低延迟角速度 PID、DShot 数字电调协议与 Blackbox 日志优化的开源 FPV 竞速飞控固件，负责把人工摇杆或伴机下发的 CTBR/RC 目标转化为毫秒级四桨混控推力。
 
 ## 英文缩写速查
 
@@ -39,14 +49,14 @@ summary: "Betaflight 是 FPV 竞速/自由式多旋翼的开源飞控固件：�
 - **可观测性**：**Blackbox** 飞行日志与内置 **OSD** 便于调参与事故复盘；与 [gym-pybullet-drones](./gym-pybullet-drones.md) 中可选的 Betaflight 风格参数可对照理解真机 PID 行为。
 - 在多旋翼栈中补齐 **「手飞 FPV 飞控层」**，避免与 PX4 混为同一工具链（见 [多旋翼栈总览](../overview/multirotor-simulation-planning-control-stack.md)）。
 
-## 核心结构/机制
+## 核心原理
 
 | 组件 | 说明 |
 |------|------|
 | **姿态 / 速率环** | 多模式（Acro/Angle 等）；飞行中可调 PID、rate profile 与滤波器滑块 |
 | **电机输出** | DShot / Multishot / Oneshot 等数字或模拟 PWM 协议 |
 | **接收机链路** | SBus、CRSF、PPM 等；内置 failsafe 与解锁安全检查 |
-| **MSP** | 与 [Betaflight App](https://app.betaflight.com) 及外设通信；**非 MAVLink** |
+| **MSP** | 与 [Betaflight App](https://app.betaflight.com) 及伴机通信；**非 MAVLink** |
 | **Blackbox** | 记录陀螺仪、设定点、电机输出等到板载 Flash 或 SD |
 | **OSD** | 电量、速度、高度、模式等叠加进模拟图传，无需独立 OSD 芯片固件；经 **MSP** 亦可由 [wtfOS](./wtfos.md) 社区包（如 msp-osd）送入 **DJI 数字图传** |
 | **目标硬件** | STM32 F4/G4/F7/H7 等；由社区维护 `target` 配置 |
@@ -55,8 +65,8 @@ summary: "Betaflight 是 FPV 竞速/自由式多旋翼的开源飞控固件：�
 
 ```mermaid
 flowchart LR
-  PILOT["FPV 手飞\n摇杆 / 图传"]
-  RX["接收机\nSBus / CRSF"]
+  PILOT["FPV 手飞 / 伴机桥接\n摇杆 / SBUS-CRSF CTBR"]
+  RX["接收机 / MSP\nSBus / CRSF / UART"]
   BF["Betaflight\n姿态环 + 混控"]
   ESC["电调\nDShot"]
   MOT["电机"]
@@ -67,6 +77,11 @@ flowchart LR
   APP -.->|MSP| BF
   BF --> BB
 ```
+
+## 工程实践
+
+- **科研自主竞速机接入做法：** 与其重写全套底层电调与双陀螺滤波器，[Swift](./paper-swift-drone-racing.md) 与 [DiffDreamer](./paper-diffdreamer-quadrotor.md) 等系统通常保留 Betaflight 的 **Acro 角速度内环**，由 Jetson 等机载伴机通过高波特率串口 / SBUS / CRSF 下发 CTBR 指令，并通过真实 Blackbox 日志辨识一阶内环相位滞后（见 CPC 论文针对 Betaflight 滤波滞后的延迟分析）。
+- **必须先做 Blackbox 阶跃与转速陷波调校：** 高推重比（TWR > 3）机架若直接采用激进外环前馈，低通滤波过重会引入致命控制延迟，而滤波不足则触发结构共振烧毁电调；应以双向 DShot 转速滤波 + Blackbox 扫频验证后再跑闭环策略（参见 [AI 竞速无人机纵深路线](../../roadmap/depth-drone-racing.md)）。
 
 ## 常见误区或局限
 

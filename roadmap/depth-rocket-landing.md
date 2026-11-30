@@ -248,6 +248,7 @@ flowchart LR
   - [安全控制](depth-safe-control.md) — CBF / CLF 给控制器加可证明约束，可对照凸优化制导的约束保证
   - [Sim2Real](depth-sim2real.md) — 仿真到真机、蒙特卡洛与执行器建模
   - [RL 运动控制](depth-rl-locomotion.md) — Stage 6 学习型方法的通用背景
+  - [AI 竞速无人机](depth-drone-racing.md) — 同样面向有限时间/高推重比 6-DoF 敏捷飞行的 CPC 规划与 RL 端到端控制对照
 - 关联知识页：
   - [动力下降制导](../wiki/concepts/powered-descent-guidance.md) · [无损凸化](../wiki/methods/lossless-convexification.md) · [序列凸化](../wiki/methods/successive-convexification.md)
   - [轨迹优化](../wiki/methods/trajectory-optimization.md) · [机器人凸松弛](../wiki/methods/convex-relaxation-robotics.md) · [控制建模与求解](../wiki/concepts/modeling-and-solving-for-control.md)

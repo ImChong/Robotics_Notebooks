@@ -3,22 +3,32 @@
 type: entity
 tags: [repo, simulation, uav, unity, reinforcement-learning, rpg, agile-flight, eth]
 status: complete
-updated: 2026-11-18
+updated: 2026-11-30
 related:
+  - ../tasks/autonomous-drone-racing.md
+  - ./paper-swift-drone-racing.md
   - ../overview/multirotor-simulation-planning-control-stack.md
   - ./airsim.md
   - ./unity-engine.md
   - ./gym-pybullet-drones.md
   - ./paper-rl-vs-gc.md
   - ./ego-planner-swarm.md
+  - ../../roadmap/depth-drone-racing.md
 sources:
   - ../../sources/repos/flightmare.md
+  - ../../sources/papers/flightmare_arxiv_2009_00563.md
+original:
+  - ../../sources/papers/flightmare_arxiv_2009_00563.md
 summary: "Flightmare 是 UZH RPG 的灵活四旋翼仿真器：Unity 渲染与可配置动力学后端，面向敏捷飞行、感知与 RL 的高并行研究基线。"
 ---
 
 # Flightmare
 
-**Flightmare**（[uzh-rpg/flightmare](https://github.com/uzh-rpg/flightmare)）是苏黎世大学 **Robotics and Perception Group** 开源的 **四旋翼研究仿真器**，强调 **渲染与物理后端分离**、**多环境并行** 与敏捷机动实验。
+**Flightmare**（[uzh-rpg/flightmare](https://github.com/uzh-rpg/flightmare)）是苏黎世大学 **Robotics and Perception Group** 开源的 **四旋翼研究仿真器**，强调 **渲染与物理后端分离**、**多环境并行** 与敏捷机动实验（见 [CoRL 2020 论文归档](../../sources/papers/flightmare_arxiv_2009_00563.md) 与 [AI 竞速无人机纵深路线](../../roadmap/depth-drone-racing.md)）。
+
+## 一句话定义
+
+> 通过 ZeroMQ 把 C++/Eigen 高并行多旋翼物理后端与 Unity 高保真渲染前端彻底解耦（物理高达 200,000 Hz、图像渲染可达 230 Hz），让研究团队能在高速 RL 采样与逼真视觉敏捷飞行之间按需组合。
 
 ## 英文缩写速查
 
@@ -33,12 +43,16 @@ summary: "Flightmare 是 UZH RPG 的灵活四旋翼仿真器：Unity 渲染与�
 - 适合验证 **端到端策略、避障、敏捷机动** 在仿真中的样本效率。
 - 与 [EGO-Planner Swarm](./ego-planner-swarm.md) 等规划器可在不同仿真器间做 **算法迁移** 对照。
 
-## 核心结构/机制
+## 核心原理
 
-- **渲染客户端**：[Unity Engine](./unity-engine.md) 场景与传感器合成  
-- **仿真后端**：四旋翼动力学与多机实例  
-- **API**：重置、控制、状态与图像获取（以仓库当前文档为准）  
-- **并行**：支持多 quad 同时 rollout，服务 RL 训练吞吐  
+- **渲染客户端：** [Unity Engine](./unity-engine.md) 场景与传感器合成（RGB、精确深度、语义分割及 PLY 三维点云导出，最高约 **230 Hz**），按需以 `--render 1` 通过 ZeroMQ 连接，不影响纯动力学高并发训练。
+- **物理后端（Flightlib）：** 基于 C++/Eigen/OpenMP 的向量化四旋翼动力学（含电机一阶响应与气动阻力），多环境聚合可达 **`200,000 Hz`** 级采样吞吐，暴露标准 Python/pybind11 Gym API 供 PPO 等强化学习与规划算法使用。
+
+## 工程实践
+
+- **纯动力学 RL 与视觉数据集两条通道分离运行：** 训练门框竞速外环或恢复机动策略时先关闭 Unity 渲染（仅用 `VecEnv` + 状态观测跑通上百万步）；需要生成门框分割训练集或视觉逃逸点云后再按需连入 Unity 后端。
+- **真机迁移需补残差气动与延迟建模：** Flightlib 默认标称动力学适合入门；突破 15–20 m/s 敏捷机动前应在真机采集遥测日志并校准空气动力阻力和端到端图像延迟（参见 [Swift](./paper-swift-drone-racing.md) 路线）。
+- **构建与环境管理：** 建议统一使用官方说明的 Ubuntu + conda + GCC 版本锁定的 ROS/pybind11 编译流，避免系统 Eigen/Python 头文件冲突。
 
 ## 常见误区或局限
 

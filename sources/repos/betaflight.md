@@ -8,6 +8,8 @@
 - **链接：** https://github.com/betaflight/betaflight
 - **官网：** https://betaflight.com/
 - **Stars：** ~11.1k（2026-06）
+- **核对范围：** 官方仓库 `README.md` 与主要飞控模块入口（调度/PID/滤波器/DShot/MSP/Blackbox 源码职责架构）核对
+- **通读：** 已完成
 - **入库日期：** 2026-06-17
 - **许可证：** GPLv3
 - **一句话说明：** 面向 **FPV 竞速 / 自由式 / 特技** 多旋翼（及固定翼）的 **开源飞控固件**：极致姿态环性能、DShot/Oneshot 电调协议、Blackbox 日志、内置 OSD、MSP 串口生态；与 PX4 的 **自主导航 / MAVLink** 路线不同。

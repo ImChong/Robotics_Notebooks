@@ -3,7 +3,9 @@
 - **论文：** Fanxing Li, Yuxiang Huang, Shengyang Wang, Fangyu Sun, Shuyu Wu, Tianbao Zhang, Dexin Zuo, Yan Yufei, Danping Zou, Wenxian Yu, *DiffDreamer: Coupling World Models with Differentiable Simulation for Agile Quadrotor Control*。
 - **原文：** [arXiv:2610.31617v1](https://arxiv.org/pdf/2610.31617v1)，2026-10-22；已核对全文方法、实验和局限。
 - **来源状态：** PDF 页眉为 IEEE Robotics and Automation Letters；正式发表信息以出版方记录为准。
-- **源码：** 截至 2026-11-03 未找到可确认的官方 DiffDreamer 实现。
+- **源码：** 截至 2026-11-03 未找到可确认的官方 DiffDreamer 实现（**未开源**）。
+- **核对范围：** 全文通读（arXiv:2610.31617v1 §I–§V：RSSM 外部动态世界模型与 VisFly 可微四旋翼刚体物理混合展开、Stop-Gradient 解耦、100+ Hz Jetson Orin NX + Betaflight 动捕实飞）
+- **通读：** 已完成
 
 ## 资料摘录与映射
 

@@ -50,6 +50,7 @@ roadmap/depth-wam.md,Stage 2 Cascaded WAM：先计划未来，再解码动作,wi
 roadmap/depth-wam.md,Stage 2 Cascaded WAM：先计划未来，再解码动作,wiki/overview/robot-world-models-action-consequence-technology-map.md,3,complete,—
 roadmap/depth-wam.md,Stage 3 Joint WAM：共享骨干下联合预测未来与动作,wiki/entities/paper-eponax.md,3,complete,—
 roadmap/depth-wam.md,Stage 3 Joint WAM：共享骨干下联合预测未来与动作,wiki/entities/paper-hog-wam.md,3,complete,—
+roadmap/depth-wam.md,Stage 3 Joint WAM：共享骨干下联合预测未来与动作,wiki/entities/paper-language-forcing.md,3,complete,—
 roadmap/depth-wam.md,Stage 3 Joint WAM：共享骨干下联合预测未来与动作,wiki/entities/paper-entangle-2611-28732.md,3,complete,—
 roadmap/depth-wam.md,Stage 3 Joint WAM：共享骨干下联合预测未来与动作,wiki/entities/paper-ar-wam.md,3,complete,—
 roadmap/depth-wam.md,Stage 3 Joint WAM：共享骨干下联合预测未来与动作,wiki/entities/cloudrobo-wm.md,3,complete,—
@@ -60,6 +61,7 @@ roadmap/depth-wam.md,Stage 3 Joint WAM：共享骨干下联合预测未来与动
 roadmap/depth-wam.md,Stage 3 Joint WAM：共享骨干下联合预测未来与动作,wiki/entities/paper-dit4dit-video-action-model.md,3,complete,—
 roadmap/depth-wam.md,Stage 3 Joint WAM：共享骨干下联合预测未来与动作,wiki/entities/paper-motionwam-humanoid-loco-manipulation-wam.md,3,complete,—
 roadmap/depth-wam.md,Stage 3 Joint WAM：共享骨干下联合预测未来与动作,wiki/entities/paper-internw0-delta.md,3,complete,—
+roadmap/depth-wam.md,Stage 3 Joint WAM：共享骨干下联合预测未来与动作,wiki/entities/paper-phoenix-mwa.md,3,complete,—
 roadmap/depth-wam.md,Stage 3 Joint WAM：共享骨干下联合预测未来与动作,wiki/entities/paper-lds-wam-instruction-following.md,3,complete,—
 roadmap/depth-wam.md,Stage 3 Joint WAM：共享骨干下联合预测未来与动作,wiki/entities/paper-abot-m05-mobile-manipulation-wam.md,3,complete,—
 roadmap/depth-wam.md,Stage 3 Joint WAM：共享骨干下联合预测未来与动作,wiki/entities/dexmal-dw05.md,3,complete,—
@@ -135,6 +137,7 @@ roadmap/depth-embodied-data.md,Stage 1 采集范式与装置选型：谁来产�
 roadmap/depth-embodied-data.md,Stage 1 采集范式与装置选型：谁来产生这些物理量,wiki/entities/cn-os-panthera-ht-main.md,3,complete,—
 roadmap/depth-embodied-data.md,Stage 1 采集范式与装置选型：谁来产生这些物理量,wiki/entities/paper-halo-2611-16439.md,3,complete,—
 roadmap/depth-embodied-data.md,Stage 1 采集范式与装置选型：谁来产生这些物理量,wiki/entities/ymate-robogene-data-collection.md,3,complete,—
+roadmap/depth-embodied-data.md,Stage 1 采集范式与装置选型：谁来产生这些物理量,wiki/entities/patent-figure-portable-data-collection-us20260364774a1.md,3,complete,—
 roadmap/depth-embodied-data.md,Stage 1 采集范式与装置选型：谁来产生这些物理量,wiki/entities/nimo-robotics-contact-intelligence.md,3,complete,—
 roadmap/depth-embodied-data.md,Stage 1 采集范式与装置选型：谁来产生这些物理量,wiki/entities/itw-ego-plus.md,3,complete,—
 roadmap/depth-embodied-data.md,Stage 1 采集范式与装置选型：谁来产生这些物理量,wiki/entities/genrobot-das-2-0.md,3,complete,—
@@ -173,9 +176,11 @@ roadmap/depth-embodied-data.md,Stage 4 扩增与合成：用便宜的数据换�
 roadmap/depth-embodied-data.md,Stage 4 扩增与合成：用便宜的数据换贵的数据,wiki/entities/paper-simfoundry-real2sim-scene-generation.md,3,complete,—
 roadmap/depth-embodied-data.md,Stage 4 扩增与合成：用便宜的数据换贵的数据,wiki/methods/generative-data-augmentation.md,3,complete,—
 roadmap/depth-embodied-data.md,Stage 4 扩增与合成：用便宜的数据换贵的数据,wiki/entities/perceptron-isaac-05.md,3,complete,—
+roadmap/depth-embodied-data.md,Stage 4 扩增与合成：用便宜的数据换贵的数据,wiki/entities/paper-demofoundry-photorealistic-robot-data.md,3,complete,—
 roadmap/depth-embodied-data.md,Stage 4 扩增与合成：用便宜的数据换贵的数据,wiki/entities/paper-touchtwin-2611-17619.md,3,complete,—
 roadmap/depth-embodied-data.md,Stage 4 扩增与合成：用便宜的数据换贵的数据,wiki/entities/dataset-dexx-force.md,3,complete,—
 roadmap/depth-embodied-data.md,Stage 4 扩增与合成：用便宜的数据换贵的数据,wiki/entities/paper-robotryon.md,3,complete,—
+roadmap/depth-embodied-data.md,Stage 4 扩增与合成：用便宜的数据换贵的数据,wiki/entities/paper-physicl-scenes.md,3,complete,—
 roadmap/depth-embodied-data.md,Stage 4 扩增与合成：用便宜的数据换贵的数据,wiki/entities/paper-spatial-foundry.md,3,complete,—
 roadmap/depth-embodied-data.md,Stage 4 扩增与合成：用便宜的数据换贵的数据,wiki/entities/paper-vbot-exo2ego-policy.md,3,complete,—
 roadmap/depth-embodied-data.md,Stage 4 扩增与合成：用便宜的数据换贵的数据,wiki/entities/paper-arstag.md,3,complete,—
@@ -218,6 +223,7 @@ roadmap/depth-real2sim.md,Stage 1 几何与外观重建：接触动力学 vs 光
 roadmap/depth-real2sim.md,Stage 1 几何与外观重建：接触动力学 vs 光真实感,wiki/entities/paper-worldbridge-scattered-views.md,3,complete,—
 roadmap/depth-real2sim.md,Stage 1 几何与外观重建：接触动力学 vs 光真实感,wiki/entities/paper-decomvoxel.md,3,complete,—
 roadmap/depth-real2sim.md,Stage 1 几何与外观重建：接触动力学 vs 光真实感,wiki/entities/paper-depthgs.md,3,complete,—
+roadmap/depth-real2sim.md,Stage 1 几何与外观重建：接触动力学 vs 光真实感,wiki/entities/colmap.md,3,complete,—
 roadmap/depth-real2sim.md,Stage 1 几何与外观重建：接触动力学 vs 光真实感,wiki/entities/visloc-rs.md,3,complete,—
 roadmap/depth-real2sim.md,Stage 1 几何与外观重建：接触动力学 vs 光真实感,wiki/entities/paper-i3dgs-immediate-3dgs-unordered.md,3,complete,—
 roadmap/depth-real2sim.md,Stage 1 几何与外观重建：接触动力学 vs 光真实感,wiki/entities/paper-skyfall-gs.md,3,complete,—
@@ -228,6 +234,7 @@ roadmap/depth-real2sim.md,"Stage 2 物性、接触与关节化补全：从""看�
 roadmap/depth-real2sim.md,"Stage 2 物性、接触与关节化补全：从""看得见""到""能碰撞""",wiki/entities/articraft.md,3,complete,—
 roadmap/depth-real2sim.md,"Stage 2 物性、接触与关节化补全：从""看得见""到""能碰撞""",wiki/methods/reinforcement-learning.md,3,complete,—
 roadmap/depth-real2sim.md,"Stage 2 物性、接触与关节化补全：从""看得见""到""能碰撞""",wiki/entities/chemlab-assets.md,3,complete,—
+roadmap/depth-real2sim.md,"Stage 2 物性、接触与关节化补全：从""看得见""到""能碰撞""",wiki/entities/sand3d.md,3,complete,—
 roadmap/depth-real2sim.md,"Stage 2 物性、接触与关节化补全：从""看得见""到""能碰撞""",wiki/entities/lightwheel-simready.md,3,complete,—
 roadmap/depth-real2sim.md,"Stage 2 物性、接触与关节化补全：从""看得见""到""能碰撞""",wiki/entities/nvidia-simready-central.md,3,complete,—
 roadmap/depth-real2sim.md,"Stage 2 物性、接触与关节化补全：从""看得见""到""能碰撞""",wiki/entities/paper-neuido-neural-intrinsic-dynamics-operator.md,3,complete,—
@@ -282,6 +289,7 @@ roadmap/depth-vla.md,Stage 1 模仿学习策略基座,wiki/methods/bc-with-trans
 roadmap/depth-vla.md,Stage 1 模仿学习策略基座,wiki/methods/diffusion-policy.md,3,complete,—
 roadmap/depth-vla.md,Stage 1 模仿学习策略基座,wiki/concepts/diffusion-model.md,3,complete,—
 roadmap/depth-vla.md,Stage 1 模仿学习策略基座,wiki/methods/imitation-learning.md,3,complete,—
+roadmap/depth-vla.md,Stage 2 VLA 主线：从 RT 系列到 π0,wiki/entities/paper-elmo-dynamic-action-chunking.md,3,complete,—
 roadmap/depth-vla.md,Stage 2 VLA 主线：从 RT 系列到 π0,wiki/entities/xbotics-handbook-lecture-11.md,3,complete,—
 roadmap/depth-vla.md,Stage 2 VLA 主线：从 RT 系列到 π0,wiki/entities/paper-stereovlm.md,3,complete,—
 roadmap/depth-vla.md,Stage 2 VLA 主线：从 RT 系列到 π0,wiki/entities/wall-oss-1-0.md,3,complete,—
@@ -339,6 +347,7 @@ roadmap/depth-vla.md,Stage 3 数据与 Scaling,wiki/entities/spirit-ai.md,3,comp
 roadmap/depth-vla.md,Stage 4 部署与系统整合,wiki/entities/xbotics-handbook-lecture-12.md,3,complete,—
 roadmap/depth-vla.md,Stage 4 部署与系统整合,wiki/entities/paper-embo-harness.md,3,complete,—
 roadmap/depth-vla.md,Stage 4 部署与系统整合,wiki/entities/intrinsic-core.md,3,complete,—
+roadmap/depth-vla.md,Stage 4 部署与系统整合,wiki/entities/dobot-nexus.md,3,complete,—
 roadmap/depth-vla.md,Stage 4 部署与系统整合,wiki/entities/paper-pgx-2611-26596.md,3,complete,—
 roadmap/depth-vla.md,Stage 4 部署与系统整合,wiki/entities/paper-h-vla.md,3,complete,—
 roadmap/depth-vla.md,Stage 4 部署与系统整合,wiki/entities/paper-co-vla.md,3,complete,—
@@ -350,6 +359,7 @@ roadmap/depth-vla.md,Stage 4 部署与系统整合,wiki/entities/paper-hitch.md,
 roadmap/depth-vla.md,Stage 4 部署与系统整合,wiki/entities/paper-nanoastra.md,3,complete,—
 roadmap/depth-vla.md,Stage 4 部署与系统整合,wiki/entities/paper-actioncodec2-streaming-action-tokenizer.md,3,complete,—
 roadmap/depth-vla.md,Stage 4 部署与系统整合,wiki/entities/paper-justrua-robot-use-agents.md,3,complete,—
+roadmap/depth-vla.md,Stage 4 部署与系统整合,wiki/entities/paper-solve-sparse-keyposes.md,3,complete,—
 roadmap/depth-vla.md,Stage 4 部署与系统整合,wiki/entities/paper-ace-cap-0.md,3,complete,—
 roadmap/depth-vla.md,Stage 4 部署与系统整合,wiki/entities/paper-reins-robot-harness.md,3,complete,—
 roadmap/depth-vla.md,Stage 4 部署与系统整合,wiki/entities/paper-uni-robot-agent.md,3,complete,—
@@ -366,6 +376,7 @@ roadmap/depth-vla.md,Stage 4 部署与系统整合,wiki/entities/paper-gap-graph
 roadmap/depth-vla.md,Stage 4 部署与系统整合,wiki/entities/paper-eventvla-visual-evidence-memory.md,3,complete,—
 roadmap/depth-vla.md,Stage 4 部署与系统整合,wiki/entities/paper-robottt-test-time-training-vla-context.md,3,complete,—
 roadmap/depth-vla.md,Stage 4 部署与系统整合,wiki/entities/paper-waco-pose-robust-vla.md,3,complete,—
+roadmap/depth-vla.md,Stage 4 部署与系统整合,wiki/entities/paper-cairn-frozen-vla-object-trajectory.md,3,complete,—
 roadmap/depth-vla.md,Stage 4 部署与系统整合,wiki/entities/paper-actfovea.md,3,complete,—
 roadmap/depth-vla.md,Stage 4 部署与系统整合,wiki/entities/paper-robo-harness.md,3,complete,—
 roadmap/depth-vla.md,Stage 4 部署与系统整合,wiki/entities/paper-rtcf.md,3,complete,—
@@ -377,6 +388,7 @@ roadmap/depth-vla.md,Stage 4 部署与系统整合,wiki/entities/paper-flashvla.
 roadmap/depth-vla.md,Stage 4 部署与系统整合,wiki/entities/paper-legato.md,3,complete,—
 roadmap/depth-vla.md,Stage 4 部署与系统整合,wiki/queries/manipulation-vla-architecture-selection.md,3,complete,—
 roadmap/depth-vla.md,Stage 4 部署与系统整合,wiki/entities/paper-tipdex-vtla.md,3,complete,—
+roadmap/depth-vla.md,Stage 4 部署与系统整合,wiki/entities/paper-repace-demonstration-speedup.md,3,complete,—
 roadmap/depth-vla.md,Stage 4 部署与系统整合,wiki/entities/paper-fastrovervla.md,3,complete,—
 roadmap/depth-vla.md,Stage 4 部署与系统整合,wiki/comparisons/vla-acceleration-25-methods-2026.md,3,complete,—
 roadmap/depth-vla.md,Stage 5 进阶方向,wiki/overview/embodied-trends-2026-11-h1.md,3,complete,—
@@ -395,6 +407,7 @@ roadmap/depth-vla.md,Stage 5 进阶方向,wiki/entities/paper-wcm-world-critic-m
 roadmap/depth-vla.md,Stage 5 进阶方向,wiki/entities/paper-tempo.md,3,complete,—
 roadmap/depth-vla.md,Stage 5 进阶方向,wiki/entities/paper-autointervene.md,3,complete,—
 roadmap/depth-vla.md,Stage 5 进阶方向,wiki/entities/paper-prism-grpo.md,3,complete,—
+roadmap/depth-vla.md,Stage 5 进阶方向,wiki/entities/paper-foresight-forcing.md,3,complete,—
 roadmap/depth-vla.md,Stage 5 进阶方向,wiki/entities/paper-wevo-world-model-enabled-vla-loco-manipulation.md,3,complete,—
 roadmap/depth-vla.md,Stage 5 进阶方向,wiki/entities/paper-hyworldvla.md,3,complete,—
 roadmap/depth-vla.md,Stage 5 进阶方向,wiki/entities/paper-rcl-2602-12063-vlaw-iterative-co-improvement-of-vision-language.md,3,complete,—
@@ -440,6 +453,7 @@ roadmap/depth-motion-generation.md,Stage 2 生成骨干主线：从 MDM 到规�
 roadmap/depth-motion-generation.md,Stage 2 生成骨干主线：从 MDM 到规模化三线,wiki/entities/paper-notebook-flexible-motion-in-betweening-with-diffusion-mod.md,3,complete,—
 roadmap/depth-motion-generation.md,Stage 3 物理化落地：从运动学输出到机器人可执行,wiki/entities/paper-notebook-physdiff-physics-guided-human-motion-diffusion-m.md,3,complete,—
 roadmap/depth-motion-generation.md,Stage 3 物理化落地：从运动学输出到机器人可执行,wiki/entities/paper-phygile.md,3,complete,—
+roadmap/depth-motion-generation.md,Stage 3 物理化落地：从运动学输出到机器人可执行,wiki/entities/paper-aglr.md,3,complete,—
 roadmap/depth-motion-generation.md,Stage 3 物理化落地：从运动学输出到机器人可执行,wiki/entities/gen2humanoid.md,3,complete,—
 roadmap/depth-motion-generation.md,Stage 3 物理化落地：从运动学输出到机器人可执行,wiki/entities/nvidia-sonic.md,3,complete,—
 roadmap/depth-motion-generation.md,Stage 3 物理化落地：从运动学输出到机器人可执行,wiki/concepts/whole-body-tracking-pipeline.md,3,complete,—
@@ -569,6 +583,8 @@ roadmap/depth-embodied-eval.md,Stage 3 ③ 策略成功率评测：结果指标�
 roadmap/depth-embodied-eval.md,Stage 3 ③ 策略成功率评测：结果指标、过程指标与成功判据,wiki/entities/paper-imitator-game.md,3,complete,—
 roadmap/depth-embodied-eval.md,Stage 3 ③ 策略成功率评测：结果指标、过程指标与成功判据,wiki/entities/paper-softvtbench.md,3,complete,—
 roadmap/depth-embodied-eval.md,Stage 3 ③ 策略成功率评测：结果指标、过程指标与成功判据,wiki/entities/paper-libero-vpro.md,3,complete,—
+roadmap/depth-embodied-eval.md,Stage 3 ③ 策略成功率评测：结果指标、过程指标与成功判据,wiki/entities/paper-dtu-bench.md,3,complete,—
+roadmap/depth-embodied-eval.md,Stage 3 ③ 策略成功率评测：结果指标、过程指标与成功判据,wiki/entities/paper-x-harness.md,3,complete,—
 roadmap/depth-embodied-eval.md,Stage 3 ③ 策略成功率评测：结果指标、过程指标与成功判据,wiki/entities/paper-packlab.md,3,complete,—
 roadmap/depth-embodied-eval.md,Stage 3 ③ 策略成功率评测：结果指标、过程指标与成功判据,wiki/entities/paper-reflexvla.md,3,complete,—
 roadmap/depth-embodied-eval.md,Stage 3 ③ 策略成功率评测：结果指标、过程指标与成功判据,wiki/entities/dexbench.md,3,complete,—
@@ -739,6 +755,7 @@ roadmap/depth-humanoid-boxing.md,Stage 5 进阶方向,wiki/entities/unitree-g1.m
 roadmap/depth-sim2real.md,Stage 0 域差画像与方法三分：先钉死 gap 从哪来,wiki/concepts/sim2real.md,3,complete,—
 roadmap/depth-sim2real.md,Stage 0 域差画像与方法三分：先钉死 gap 从哪来,wiki/comparisons/sim2real-approaches.md,3,complete,—
 roadmap/depth-sim2real.md,Stage 0 域差画像与方法三分：先钉死 gap 从哪来,wiki/queries/sim2real-gap-reduction.md,3,complete,—
+roadmap/depth-sim2real.md,Stage 1 资产与执行器对齐：把仿真拉向真机,wiki/entities/webots.md,3,complete,—
 roadmap/depth-sim2real.md,Stage 1 资产与执行器对齐：把仿真拉向真机,wiki/concepts/system-identification.md,3,complete,—
 roadmap/depth-sim2real.md,Stage 1 资产与执行器对齐：把仿真拉向真机,wiki/entities/mujoco-sysid.md,3,complete,—
 roadmap/depth-sim2real.md,Stage 1 资产与执行器对齐：把仿真拉向真机,wiki/concepts/implicit-explicit-actuator-modeling.md,3,complete,—
@@ -761,6 +778,7 @@ roadmap/depth-sim2real.md,Stage 2 训练期鲁棒化：DR · 课程 · 特权蒸
 roadmap/depth-sim2real.md,Stage 2 训练期鲁棒化：DR · 课程 · 特权蒸馏 · 在线适应,wiki/entities/paper-mujica-wheel-legged-multi-skill.md,3,complete,—
 roadmap/depth-sim2real.md,Stage 2 训练期鲁棒化：DR · 课程 · 特权蒸馏 · 在线适应,wiki/entities/paper-actuator-constrained-rl-high-speed-quadruped-locomotion.md,3,complete,—
 roadmap/depth-sim2real.md,Stage 3 感知与视觉 Sim2Real,wiki/entities/so101-pingpong-balance.md,3,complete,—
+roadmap/depth-sim2real.md,Stage 3 感知与视觉 Sim2Real,wiki/entities/asimov-pingpong-balance.md,3,complete,—
 roadmap/depth-sim2real.md,Stage 3 感知与视觉 Sim2Real,wiki/entities/paper-molmobot.md,3,complete,—
 roadmap/depth-sim2real.md,Stage 3 感知与视觉 Sim2Real,wiki/entities/gr00t-visual-sim2real.md,3,complete,—
 roadmap/depth-sim2real.md,Stage 3 感知与视觉 Sim2Real,wiki/entities/paper-ladderman-humanoid-perceptive-ladder-climbing.md,3,complete,—
@@ -848,6 +866,51 @@ roadmap/depth-cross-embodiment.md,Stage 5 新本体快速适配与验收,wiki/en
 roadmap/depth-cross-embodiment.md,Stage 5 新本体快速适配与验收,wiki/entities/paper-morphact.md,3,complete,—
 roadmap/depth-cross-embodiment.md,Stage 5 新本体快速适配与验收,wiki/entities/gemini-robotics.md,3,complete,—
 roadmap/depth-cross-embodiment.md,Stage 5 新本体快速适配与验收,wiki/concepts/whole-body-tracking-pipeline.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 0 四旋翼动力学、微分平坦与执行器极限,wiki/concepts/quadrotor-differential-flatness.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 0 四旋翼动力学、微分平坦与执行器极限,wiki/formalizations/unit-quaternion-so3.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 0 四旋翼动力学、微分平坦与执行器极限,wiki/comparisons/so3-rotation-representations.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 0 四旋翼动力学、微分平坦与执行器极限,wiki/formalizations/lie-group-rigid-body-motions.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 0 四旋翼动力学、微分平坦与执行器极限,wiki/overview/multirotor-simulation-planning-control-stack.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 1 高速视觉–惯性感知、门框检测与事件相机,wiki/entities/paper-monorace-champion-level-drone-racing.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 1 高速视觉–惯性感知、门框检测与事件相机,wiki/entities/paper-sa-2603-06228-low-latency-event-based-object-detection-with.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 1 高速视觉–惯性感知、门框检测与事件相机,wiki/concepts/state-estimation.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 1 高速视觉–惯性感知、门框检测与事件相机,wiki/concepts/sensor-fusion.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 1 高速视觉–惯性感知、门框检测与事件相机,wiki/concepts/imu-principles-algorithms-camera-sync.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 1 高速视觉–惯性感知、门框检测与事件相机,wiki/formalizations/ekf.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 1 高速视觉–惯性感知、门框检测与事件相机,wiki/entities/orb-slam3.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 1 高速视觉–惯性感知、门框检测与事件相机,wiki/entities/paper-flap-fov-active-perception-3d-navigation.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 2 时间最优轨迹规划与非凸推力边界,wiki/entities/ego-planner-swarm.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 2 时间最优轨迹规划与非凸推力边界,wiki/entities/paper-mighty-hermite-spline-trajectory-planning.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 2 时间最优轨迹规划与非凸推力边界,wiki/methods/trajectory-optimization.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 2 时间最优轨迹规划与非凸推力边界,wiki/concepts/optimal-control.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 3 高速轨迹跟踪：几何控制、NMPC 与 RL 的边界,wiki/entities/acados.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 3 高速轨迹跟踪：几何控制、NMPC 与 RL 的边界,wiki/entities/paper-rl-vs-gc.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 3 高速轨迹跟踪：几何控制、NMPC 与 RL 的边界,wiki/methods/pid-control.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 3 高速轨迹跟踪：几何控制、NMPC 与 RL 的边界,wiki/formalizations/lqr.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 3 高速轨迹跟踪：几何控制、NMPC 与 RL 的边界,wiki/methods/model-predictive-control.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 3 高速轨迹跟踪：几何控制、NMPC 与 RL 的边界,wiki/methods/nonlinear-model-predictive-control.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 3 高速轨迹跟踪：几何控制、NMPC 与 RL 的边界,wiki/comparisons/rl-vs-geometric-control.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 3 高速轨迹跟踪：几何控制、NMPC 与 RL 的边界,wiki/comparisons/mpc-vs-rl.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 4 深度 RL 与冠军级端到端竞速,wiki/entities/paper-swift-drone-racing.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 4 深度 RL 与冠军级端到端竞速,wiki/entities/paper-monorace-champion-level-drone-racing.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 4 深度 RL 与冠军级端到端竞速,wiki/entities/paper-diffdreamer-quadrotor.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 4 深度 RL 与冠军级端到端竞速,wiki/tasks/autonomous-drone-racing.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 4 深度 RL 与冠军级端到端竞速,wiki/methods/reinforcement-learning.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 4 深度 RL 与冠军级端到端竞速,wiki/methods/ppo.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 5 仿真器、飞控软件栈与真机 Sim2Real,wiki/entities/flightmare.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 5 仿真器、飞控软件栈与真机 Sim2Real,wiki/entities/gym-pybullet-drones.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 5 仿真器、飞控软件栈与真机 Sim2Real,wiki/entities/betaflight.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 5 仿真器、飞控软件栈与真机 Sim2Real,wiki/entities/px4-autopilot.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 5 仿真器、飞控软件栈与真机 Sim2Real,wiki/concepts/system-identification.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 5 仿真器、飞控软件栈与真机 Sim2Real,wiki/concepts/domain-randomization.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 5 仿真器、飞控软件栈与真机 Sim2Real,wiki/concepts/sim2real.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 5 仿真器、飞控软件栈与真机 Sim2Real,wiki/formalizations/control-loop-latency-modeling.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 5 仿真器、飞控软件栈与真机 Sim2Real,wiki/queries/sim2real-checklist.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 6 多机竞速、动态避障与安全边界,wiki/entities/paper-swarmnxt.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 6 多机竞速、动态避障与安全边界,wiki/entities/quad-swarm-rl.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 6 多机竞速、动态避障与安全边界,wiki/entities/crazyswarm2.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 6 多机竞速、动态避障与安全边界,wiki/concepts/control-barrier-function.md,3,complete,—
+roadmap/depth-drone-racing.md,Stage 6 多机竞速、动态避障与安全边界,wiki/methods/safe-rl.md,3,complete,—
 roadmap/depth-humanoid-swarm-performance.md,Stage 0 全景与前置：展演任务谱系与两大范式,wiki/tasks/locomotion.md,3,complete,—
 roadmap/depth-humanoid-swarm-performance.md,Stage 0 全景与前置：展演任务谱系与两大范式,wiki/methods/imitation-learning.md,3,complete,—
 roadmap/depth-humanoid-swarm-performance.md,Stage 0 全景与前置：展演任务谱系与两大范式,wiki/concepts/humanoid-multi-robot-coordination.md,3,complete,—
@@ -889,6 +952,61 @@ roadmap/depth-humanoid-swarm-performance.md,Stage 5 进阶方向,wiki/entities/c
 roadmap/depth-humanoid-swarm-performance.md,Stage 5 进阶方向,wiki/entities/quad-swarm-rl.md,3,complete,—
 roadmap/depth-humanoid-swarm-performance.md,Stage 5 进阶方向,wiki/concepts/humanoid-multi-robot-coordination.md,3,complete,—
 roadmap/depth-humanoid-swarm-performance.md,Stage 5 进阶方向,wiki/entities/paper-amp-survey-17-teamhoi.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 0 车辆运动学、轮胎非线性与摩擦圆极限,wiki/tasks/autonomous-car-racing.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 0 车辆运动学、轮胎非线性与摩擦圆极限,wiki/concepts/vehicle-tire-dynamics-friction-circle.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 0 车辆运动学、轮胎非线性与摩擦圆极限,wiki/overview/autonomous-driving-core-algorithms-series.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 0 车辆运动学、轮胎非线性与摩擦圆极限,wiki/entities/python-robotics.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 1 高速定位、赛道感知与状态估计,wiki/concepts/state-estimation.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 1 高速定位、赛道感知与状态估计,wiki/concepts/sensor-fusion.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 1 高速定位、赛道感知与状态估计,wiki/formalizations/kalman-filter.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 1 高速定位、赛道感知与状态估计,wiki/formalizations/ekf.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 1 高速定位、赛道感知与状态估计,wiki/entities/fast-lio.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 1 高速定位、赛道感知与状态估计,wiki/comparisons/lidar-slam-lio-vio-selection.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 1 高速定位、赛道感知与状态估计,wiki/formalizations/control-loop-latency-modeling.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 2 全局赛车线与时间最优速度规划,wiki/methods/time-optimal-path-parameterization.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 2 全局赛车线与时间最优速度规划,wiki/entities/paper-diffusion-planner-autonomous-driving.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 2 全局赛车线与时间最优速度规划,wiki/methods/trajectory-optimization.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 2 全局赛车线与时间最优速度规划,wiki/concepts/optimal-control.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 3 抓地竞速（不漂移）控制栈：MPCC / NMPC / LMPC,wiki/entities/acados.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 3 抓地竞速（不漂移）控制栈：MPCC / NMPC / LMPC,wiki/methods/nonlinear-model-predictive-control.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 3 抓地竞速（不漂移）控制栈：MPCC / NMPC / LMPC,wiki/methods/pid-control.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 3 抓地竞速（不漂移）控制栈：MPCC / NMPC / LMPC,wiki/formalizations/lqr.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 3 抓地竞速（不漂移）控制栈：MPCC / NMPC / LMPC,wiki/methods/lqr-ilqr.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 3 抓地竞速（不漂移）控制栈：MPCC / NMPC / LMPC,wiki/methods/model-predictive-control.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 3 抓地竞速（不漂移）控制栈：MPCC / NMPC / LMPC,wiki/entities/osqp.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 3 抓地竞速（不漂移）控制栈：MPCC / NMPC / LMPC,wiki/queries/mpc-solver-selection.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 3 抓地竞速（不漂移）控制栈：MPCC / NMPC / LMPC,wiki/queries/mpc-tuning-guide.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 4 极限漂移控制与“抓地 ↔ 漂移”统一切换,wiki/methods/mppi.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 4 极限漂移控制与“抓地 ↔ 漂移”统一切换,wiki/entities/drift-drl.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 4 极限漂移控制与“抓地 ↔ 漂移”统一切换,wiki/entities/xcar-rlgpu.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 4 极限漂移控制与“抓地 ↔ 漂移”统一切换,wiki/concepts/autonomous-drifting-control.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 4 极限漂移控制与“抓地 ↔ 漂移”统一切换,wiki/comparisons/grip-racing-vs-drifting-control.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 4 极限漂移控制与“抓地 ↔ 漂移”统一切换,wiki/overview/racing-drift-rl-open-source-landscape.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 5 强化学习、超人博弈与多车对抗竞速,wiki/entities/paper-gt-sophy.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 5 强化学习、超人博弈与多车对抗竞速,wiki/concepts/privileged-training.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 5 强化学习、超人博弈与多车对抗竞速,wiki/comparisons/trajectory-opt-vs-rl.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 5 强化学习、超人博弈与多车对抗竞速,wiki/methods/residual-policy-learning.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 5 强化学习、超人博弈与多车对抗竞速,wiki/methods/reinforcement-learning.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 5 强化学习、超人博弈与多车对抗竞速,wiki/methods/sac.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 5 强化学习、超人博弈与多车对抗竞速,wiki/methods/ppo.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 5 强化学习、超人博弈与多车对抗竞速,wiki/comparisons/ppo-vs-sac.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 5 强化学习、超人博弈与多车对抗竞速,wiki/comparisons/mpc-vs-rl.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 5 强化学习、超人博弈与多车对抗竞速,wiki/concepts/curriculum-learning.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 5 强化学习、超人博弈与多车对抗竞速,wiki/methods/behavior-cloning.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 5 强化学习、超人博弈与多车对抗竞速,wiki/methods/dagger.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 5 强化学习、超人博弈与多车对抗竞速,wiki/entities/f1tenth-gym.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 6 仿真器、实车测试床、安全边界与 Sim2Real,wiki/entities/f1tenth-gym.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 6 仿真器、实车测试床、安全边界与 Sim2Real,wiki/entities/barc.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 6 仿真器、实车测试床、安全边界与 Sim2Real,wiki/entities/carla.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 6 仿真器、实车测试床、安全边界与 Sim2Real,wiki/entities/paper-racer-residual-adaptive-wheeled-quadruped-racing.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 6 仿真器、实车测试床、安全边界与 Sim2Real,wiki/concepts/control-barrier-function.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 6 仿真器、实车测试床、安全边界与 Sim2Real,wiki/queries/simulator-selection-guide.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 6 仿真器、实车测试床、安全边界与 Sim2Real,wiki/concepts/system-identification.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 6 仿真器、实车测试床、安全边界与 Sim2Real,wiki/concepts/domain-randomization.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 6 仿真器、实车测试床、安全边界与 Sim2Real,wiki/concepts/sim2real.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 6 仿真器、实车测试床、安全边界与 Sim2Real,wiki/concepts/processor-in-the-loop-sim2real.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 6 仿真器、实车测试床、安全边界与 Sim2Real,wiki/queries/sim2real-checklist.md,3,complete,—
+roadmap/depth-car-racing.md,Stage 6 仿真器、实车测试床、安全边界与 Sim2Real,wiki/methods/safe-rl.md,3,complete,—
 roadmap/depth-motion-retargeting.md,Stage 0 重定向全景与前置,wiki/concepts/motion-retargeting.md,3,complete,—
 roadmap/depth-motion-retargeting.md,Stage 0 重定向全景与前置,wiki/overview/hub-motion-retargeting.md,3,complete,—
 roadmap/depth-motion-retargeting.md,Stage 0 重定向全景与前置,wiki/concepts/character-animation-vs-robotics.md,3,complete,—
@@ -1047,8 +1165,10 @@ roadmap/depth-loco-manipulation.md,Stage 2 数据入口：遥操作、无机器�
 roadmap/depth-loco-manipulation.md,Stage 2 数据入口：遥操作、无机器人示范与合成数据,wiki/entities/paper-halomi-humanoid-loco-manipulation.md,3,complete,—
 roadmap/depth-loco-manipulation.md,Stage 2 数据入口：遥操作、无机器人示范与合成数据,wiki/entities/paper-halo-2611-16439.md,3,complete,—
 roadmap/depth-loco-manipulation.md,Stage 3 全身技能学习：跟踪 + 残差与视觉分层,wiki/entities/paper-pushmimic.md,3,complete,—
+roadmap/depth-loco-manipulation.md,Stage 3 全身技能学习：跟踪 + 残差与视觉分层,wiki/entities/paper-pivot-walking-heavy-box-transport.md,3,complete,—
 roadmap/depth-loco-manipulation.md,Stage 3 全身技能学习：跟踪 + 残差与视觉分层,wiki/entities/paper-resmimic.md,3,complete,—
 roadmap/depth-loco-manipulation.md,Stage 3 全身技能学习：跟踪 + 残差与视觉分层,wiki/entities/paper-notebook-visualmimic.md,3,complete,—
+roadmap/depth-loco-manipulation.md,Stage 3 全身技能学习：跟踪 + 残差与视觉分层,wiki/entities/paper-body-schema-policy.md,3,complete,—
 roadmap/depth-loco-manipulation.md,Stage 3 全身技能学习：跟踪 + 残差与视觉分层,wiki/entities/paper-sugarv2-humanoid-interaction-reference.md,3,complete,—
 roadmap/depth-loco-manipulation.md,Stage 3 全身技能学习：跟踪 + 残差与视觉分层,wiki/entities/paper-cwi-composite-humanoid-whole-body-imitation.md,3,complete,—
 roadmap/depth-loco-manipulation.md,Stage 3 全身技能学习：跟踪 + 残差与视觉分层,wiki/entities/paper-coordex-dexterous-humanoid-loco-manipulation.md,3,complete,—
@@ -1060,6 +1180,8 @@ roadmap/depth-loco-manipulation.md,Stage 3 全身技能学习：跟踪 + 残差�
 roadmap/depth-loco-manipulation.md,Stage 3 全身技能学习：跟踪 + 残差与视觉分层,wiki/entities/paper-resgac-precise-se3-end-effector-tracking.md,3,complete,—
 roadmap/depth-loco-manipulation.md,Stage 3 全身技能学习：跟踪 + 残差与视觉分层,wiki/entities/paper-roboduet-loco-manipulation.md,3,complete,—
 roadmap/depth-loco-manipulation.md,Stage 3 全身技能学习：跟踪 + 残差与视觉分层,wiki/entities/paper-wholebodymem.md,3,complete,—
+roadmap/depth-loco-manipulation.md,Stage 4 统一模型：生成式、VLA 与 WAM,wiki/entities/paper-finedex.md,3,complete,—
+roadmap/depth-loco-manipulation.md,Stage 4 统一模型：生成式、VLA 与 WAM,wiki/entities/paper-nav4manip.md,3,complete,—
 roadmap/depth-loco-manipulation.md,Stage 4 统一模型：生成式、VLA 与 WAM,wiki/entities/paper-wam-policy.md,3,complete,—
 roadmap/depth-loco-manipulation.md,Stage 4 统一模型：生成式、VLA 与 WAM,wiki/entities/paper-pgx-2611-26596.md,3,complete,—
 roadmap/depth-loco-manipulation.md,Stage 4 统一模型：生成式、VLA 与 WAM,wiki/entities/paper-awaken-hi.md,3,complete,—
@@ -1068,6 +1190,7 @@ roadmap/depth-loco-manipulation.md,Stage 4 统一模型：生成式、VLA 与 WA
 roadmap/depth-loco-manipulation.md,Stage 4 统一模型：生成式、VLA 与 WAM,wiki/overview/loco-manip-161-category-09-vla-world-models.md,3,complete,—
 roadmap/depth-loco-manipulation.md,Stage 4 统一模型：生成式、VLA 与 WAM,wiki/entities/paper-motionwam-humanoid-loco-manipulation-wam.md,3,complete,—
 roadmap/depth-loco-manipulation.md,Stage 4 统一模型：生成式、VLA 与 WAM,wiki/entities/paper-abot-m05-mobile-manipulation-wam.md,3,complete,—
+roadmap/depth-loco-manipulation.md,Stage 4 统一模型：生成式、VLA 与 WAM,wiki/entities/paper-language-forcing.md,3,complete,—
 roadmap/depth-loco-manipulation.md,Stage 4 统一模型：生成式、VLA 与 WAM,wiki/entities/rhoda-direct-video-action.md,3,complete,—
 roadmap/depth-loco-manipulation.md,Stage 4 统一模型：生成式、VLA 与 WAM,wiki/entities/paper-omega-0.md,3,complete,—
 roadmap/depth-loco-manipulation.md,Stage 4 统一模型：生成式、VLA 与 WAM,wiki/entities/paper-champ-2611-30449.md,3,complete,—
@@ -1141,6 +1264,7 @@ roadmap/depth-imitation-learning.md,Stage 1 模仿学习核心概念,wiki/method
 roadmap/depth-imitation-learning.md,Stage 1 模仿学习核心概念,wiki/methods/dagger.md,3,complete,—
 roadmap/depth-imitation-learning.md,Stage 1 模仿学习核心概念,wiki/methods/inverse-reinforcement-learning.md,3,complete,—
 roadmap/depth-imitation-learning.md,Stage 1 模仿学习核心概念,wiki/comparisons/rl-vs-il.md,3,complete,—
+roadmap/depth-imitation-learning.md,Stage 2 Motion Retargeting（动作迁移）,wiki/entities/paper-dexlink-chained-hand-object-poses.md,3,complete,—
 roadmap/depth-imitation-learning.md,Stage 2 Motion Retargeting（动作迁移）,wiki/concepts/motion-retargeting.md,3,complete,—
 roadmap/depth-imitation-learning.md,Stage 2 Motion Retargeting（动作迁移）,wiki/concepts/motion-retargeting-pipeline.md,3,complete,—
 roadmap/depth-imitation-learning.md,Stage 2 Motion Retargeting（动作迁移）,wiki/comparisons/gmr-vs-nmr-vs-reactor.md,3,complete,—
@@ -1311,6 +1435,7 @@ roadmap/depth-model-architecture.md,Stage 4 多模态基座：VLA / WAM 的结�
 roadmap/depth-model-architecture.md,Stage 5 规模、效率与部署：让结构活在时延预算里,wiki/entities/paper-wepm-hierarchical-conflict-reconciliation.md,3,complete,—
 roadmap/depth-model-architecture.md,Stage 5 规模、效率与部署：让结构活在时延预算里,wiki/entities/paper-inner-thinking-transformer.md,3,complete,—
 roadmap/depth-model-architecture.md,Stage 5 规模、效率与部署：让结构活在时延预算里,wiki/entities/paper-variable-width-transformers.md,3,complete,—
+roadmap/depth-model-architecture.md,Stage 5 规模、效率与部署：让结构活在时延预算里,wiki/entities/paper-ponderlm-2.md,3,complete,—
 roadmap/depth-model-architecture.md,Stage 5 规模、效率与部署：让结构活在时延预算里,wiki/entities/paper-loop-behind.md,3,complete,—
 roadmap/depth-model-architecture.md,Stage 5 规模、效率与部署：让结构活在时延预算里,wiki/methods/yolo26-edge-model-optimization.md,3,complete,—
 roadmap/depth-model-architecture.md,Stage 5 规模、效率与部署：让结构活在时延预算里,wiki/entities/nvidia-robotics-chatgpt-moment-deepu-talla-2026.md,3,complete,—
@@ -1332,6 +1457,7 @@ roadmap/depth-navigation.md,Stage 0 全景与前置：导航栈分层与 ROS 2,w
 roadmap/depth-navigation.md,Stage 0 全景与前置：导航栈分层与 ROS 2,wiki/concepts/ros2-basics.md,3,complete,—
 roadmap/depth-navigation.md,Stage 0 全景与前置：导航栈分层与 ROS 2,wiki/entities/python-robotics.md,3,complete,—
 roadmap/depth-navigation.md,Stage 0 全景与前置：导航栈分层与 ROS 2,wiki/concepts/hierarchical-quadruped-navigation-stack.md,3,complete,—
+roadmap/depth-navigation.md,Stage 1 SLAM 与状态估计,wiki/entities/paper-merloc.md,3,complete,—
 roadmap/depth-navigation.md,Stage 1 SLAM 与状态估计,wiki/entities/rsasaki-lidar-slam.md,3,complete,—
 roadmap/depth-navigation.md,Stage 1 SLAM 与状态估计,wiki/comparisons/lidar-slam-lio-vio-selection.md,3,complete,—
 roadmap/depth-navigation.md,Stage 1 SLAM 与状态估计,wiki/entities/slam-toolbox.md,3,complete,—
@@ -1379,6 +1505,7 @@ roadmap/depth-navigation.md,Stage 3 学习型导航,wiki/entities/paper-x-navdp.
 roadmap/depth-navigation.md,Stage 3 学习型导航,wiki/entities/paper-humembr.md,3,complete,—
 roadmap/depth-navigation.md,Stage 3 学习型导航,wiki/entities/paper-nav-ps-balance.md,3,complete,—
 roadmap/depth-navigation.md,Stage 3 学习型导航,wiki/overview/paper-notebook-category-08-navigation.md,3,complete,—
+roadmap/depth-navigation.md,Stage 4 VLN 主线：从 R2R 到导航 VLA,wiki/entities/paper-alphanav-route-bearing-vln.md,3,complete,—
 roadmap/depth-navigation.md,Stage 4 VLN 主线：从 R2R 到导航 VLA,wiki/entities/xbotics-handbook-lecture-17.md,3,complete,—
 roadmap/depth-navigation.md,Stage 4 VLN 主线：从 R2R 到导航 VLA,wiki/entities/xbotics-handbook-lecture-18.md,3,complete,—
 roadmap/depth-navigation.md,Stage 4 VLN 主线：从 R2R 到导航 VLA,wiki/entities/paper-budget-vln-2611-17442.md,3,complete,—
@@ -1403,6 +1530,7 @@ roadmap/depth-navigation.md,Stage 4 VLN 主线：从 R2R 到导航 VLA,wiki/enti
 roadmap/depth-navigation.md,Stage 4 VLN 主线：从 R2R 到导航 VLA,wiki/entities/paper-mcp-spatial-semantic-navigation.md,3,complete,—
 roadmap/depth-navigation.md,Stage 4 VLN 主线：从 R2R 到导航 VLA,wiki/entities/paper-compass-1-navigation.md,3,complete,—
 roadmap/depth-navigation.md,Stage 4 VLN 主线：从 R2R 到导航 VLA,wiki/entities/paper-evolvingnav.md,3,complete,—
+roadmap/depth-navigation.md,Stage 5 进阶方向,wiki/entities/paper-memory-is-not-ground-truth.md,3,complete,—
 roadmap/depth-navigation.md,Stage 5 进阶方向,wiki/entities/paper-vs-graphs-visual-slam-scene-graph.md,3,complete,—
 roadmap/depth-navigation.md,Stage 5 进阶方向,wiki/concepts/3d-spatial-vqa.md,3,complete,—
 roadmap/depth-navigation.md,Stage 5 进阶方向,wiki/entities/paper-flap-fov-active-perception-3d-navigation.md,3,complete,—
@@ -1441,6 +1569,7 @@ roadmap/depth-contact-manipulation.md,Stage 2 模仿学习用于操作,wiki/enti
 roadmap/depth-contact-manipulation.md,Stage 2 模仿学习用于操作,wiki/entities/dexbench.md,3,complete,—
 roadmap/depth-contact-manipulation.md,Stage 2 模仿学习用于操作,wiki/entities/paper-imitation-learning-contact-rich-tasks-survey.md,3,complete,—
 roadmap/depth-contact-manipulation.md,Stage 2 模仿学习用于操作,wiki/entities/paper-handson.md,3,complete,—
+roadmap/depth-contact-manipulation.md,Stage 3 Contact-Rich 策略进阶,wiki/entities/paper-m2adaptvla.md,3,complete,—
 roadmap/depth-contact-manipulation.md,Stage 3 Contact-Rich 策略进阶,wiki/entities/paper-avail-dexterous-manipulation-from-images.md,3,complete,—
 roadmap/depth-contact-manipulation.md,Stage 3 Contact-Rich 策略进阶,wiki/entities/paper-pyrua-dex.md,3,complete,—
 roadmap/depth-contact-manipulation.md,Stage 3 Contact-Rich 策略进阶,wiki/entities/mjlab-hand.md,3,complete,—
@@ -1606,6 +1735,7 @@ roadmap/depth-robot-modeling-digital-twin.md,Stage 4 仿真三层分工、传感
 roadmap/depth-robot-modeling-digital-twin.md,Stage 4 仿真三层分工、传感器建模与场景拼装,wiki/entities/lightwheel-simready.md,3,complete,—
 roadmap/depth-robot-modeling-digital-twin.md,Stage 4 仿真三层分工、传感器建模与场景拼装,wiki/entities/robot-viewer.md,3,complete,—
 roadmap/depth-robot-modeling-digital-twin.md,Stage 4 仿真三层分工、传感器建模与场景拼装,wiki/entities/mjswan.md,3,complete,—
+roadmap/depth-robot-modeling-digital-twin.md,Stage 4 仿真三层分工、传感器建模与场景拼装,wiki/entities/paper-oneocean-marine-robotics-benchmark.md,3,complete,—
 roadmap/depth-robot-modeling-digital-twin.md,Stage 4 仿真三层分工、传感器建模与场景拼装,wiki/concepts/robot-simulation-three-layers.md,3,complete,—
 roadmap/depth-robot-modeling-digital-twin.md,Stage 4 仿真三层分工、传感器建模与场景拼装,wiki/queries/simulator-selection-guide.md,3,complete,—
 roadmap/depth-robot-modeling-digital-twin.md,Stage 4 仿真三层分工、传感器建模与场景拼装,wiki/methods/robot-simulation-integration.md,3,complete,—
@@ -1715,6 +1845,7 @@ roadmap/depth-classical-control.md,Stage 2 Centroidal 动力学与轨迹优化,w
 roadmap/depth-classical-control.md,Stage 2 Centroidal 动力学与轨迹优化,wiki/entities/paper-se3-tangent-to.md,3,complete,—
 roadmap/depth-classical-control.md,Stage 2 Centroidal 动力学与轨迹优化,wiki/entities/paper-ahmp.md,3,complete,—
 roadmap/depth-classical-control.md,Stage 2 Centroidal 动力学与轨迹优化,wiki/entities/crocoddyl.md,3,complete,—
+roadmap/depth-classical-control.md,Stage 3 MPC 实时规划,wiki/entities/paper-micrompc.md,3,complete,—
 roadmap/depth-classical-control.md,Stage 3 MPC 实时规划,wiki/methods/model-predictive-control.md,3,complete,—
 roadmap/depth-classical-control.md,Stage 3 MPC 实时规划,wiki/methods/nonlinear-model-predictive-control.md,3,complete,—
 roadmap/depth-classical-control.md,Stage 3 MPC 实时规划,wiki/concepts/srbd-convex-mpc-wbc.md,3,complete,—
@@ -1773,12 +1904,14 @@ roadmap/depth-torque-motor-design.md,Stage 3 驱动硬件与电流环：力矩�
 roadmap/depth-torque-motor-design.md,Stage 3 驱动硬件与电流环：力矩闭环的物理底座,wiki/concepts/odrive-firmware-module-architecture.md,3,complete,—
 roadmap/depth-torque-motor-design.md,Stage 3 驱动硬件与电流环：力矩闭环的物理底座,wiki/overview/cyberbeast-joint-software-stack.md,3,complete,—
 roadmap/depth-torque-motor-design.md,Stage 3 驱动硬件与电流环：力矩闭环的物理底座,wiki/entities/cyberbeast-robot-mc.md,3,complete,—
+roadmap/depth-torque-motor-design.md,Stage 3 驱动硬件与电流环：力矩闭环的物理底座,wiki/entities/phobia-motor-controller.md,3,complete,—
 roadmap/depth-torque-motor-design.md,Stage 3 驱动硬件与电流环：力矩闭环的物理底座,wiki/entities/odrive-v3-firmware-rtos-foc.md,3,complete,—
 roadmap/depth-torque-motor-design.md,Stage 3 驱动硬件与电流环：力矩闭环的物理底座,wiki/entities/moteus.md,3,complete,—
 roadmap/depth-torque-motor-design.md,Stage 3 驱动硬件与电流环：力矩闭环的物理底座,wiki/entities/tinymovr.md,3,complete,—
 roadmap/depth-torque-motor-design.md,Stage 3 驱动硬件与电流环：力矩闭环的物理底座,wiki/comparisons/open-source-qdd-actuator-projects.md,3,complete,—
 roadmap/depth-torque-motor-design.md,Stage 3 驱动硬件与电流环：力矩闭环的物理底座,wiki/overview/humanoid-actuator-102-thermal-and-control.md,3,complete,—
 roadmap/depth-torque-motor-design.md,Stage 4 电机驱动 PCB 设计：把电流环装进自己的板子,wiki/entities/kicad.md,3,complete,—
+roadmap/depth-torque-motor-design.md,Stage 4 电机驱动 PCB 设计：把电流环装进自己的板子,wiki/entities/phobia-motor-controller.md,3,complete,—
 roadmap/depth-torque-motor-design.md,Stage 4 电机驱动 PCB 设计：把电流环装进自己的板子,wiki/entities/altium-designer.md,3,complete,—
 roadmap/depth-torque-motor-design.md,Stage 4 电机驱动 PCB 设计：把电流环装进自己的板子,wiki/entities/simplefoc.md,3,complete,—
 roadmap/depth-torque-motor-design.md,Stage 4 电机驱动 PCB 设计：把电流环装进自己的板子,wiki/entities/moteus.md,3,complete,—
@@ -1859,6 +1992,7 @@ roadmap/depth-teleoperation.md,Stage 0 遥操作全景与定位,wiki/queries/dem
 roadmap/depth-teleoperation.md,Stage 0 遥操作全景与定位,wiki/entities/paper-rove-humanoid-vla-intervention.md,3,complete,—
 roadmap/depth-teleoperation.md,Stage 1 输入接口与硬件通道,wiki/entities/so-arm102-robonine.md,3,complete,—
 roadmap/depth-teleoperation.md,Stage 1 输入接口与硬件通道,wiki/comparisons/data-gloves-vs-vision-teleop.md,3,complete,—
+roadmap/depth-teleoperation.md,Stage 1 输入接口与硬件通道,wiki/entities/patent-figure-portable-data-collection-us20260364774a1.md,3,complete,—
 roadmap/depth-teleoperation.md,Stage 1 输入接口与硬件通道,wiki/entities/noitom-robotics.md,3,complete,—
 roadmap/depth-teleoperation.md,Stage 1 输入接口与硬件通道,wiki/entities/paper-xrobotoolkit.md,3,complete,—
 roadmap/depth-teleoperation.md,Stage 1 输入接口与硬件通道,wiki/entities/paper-notebook-ace-a-cross-platform-visual-exoskeletons-system.md,3,complete,—
@@ -1940,6 +2074,7 @@ roadmap/depth-teleoperation.md,Stage 5 下游闭环与进阶方向,wiki/entities
 roadmap/depth-teleoperation.md,Stage 5 下游闭环与进阶方向,wiki/entities/rek.md,3,complete,—
 roadmap/depth-teleoperation.md,Stage 5 下游闭环与进阶方向,wiki/entities/urkl.md,3,complete,—
 roadmap/depth-teleoperation.md,Stage 5 下游闭环与进阶方向,wiki/entities/paper-humanoid-surgeon-in-vivo-laparoscopy.md,3,complete,—
+roadmap/depth-pcb-design.md,Stage 0 电路零基础：先会看、会量、会焊,wiki/entities/ohmwork.md,3,complete,—
 roadmap/depth-pcb-design.md,Stage 0 电路零基础：先会看、会量、会焊,wiki/entities/tinkercad.md,3,complete,—
 roadmap/depth-pcb-design.md,Stage 0 电路零基础：先会看、会量、会焊,wiki/entities/wokwi.md,3,complete,—
 roadmap/depth-pcb-design.md,Stage 0 电路零基础：先会看、会量、会焊,wiki/concepts/ttl-serial-logic-level.md,3,complete,—

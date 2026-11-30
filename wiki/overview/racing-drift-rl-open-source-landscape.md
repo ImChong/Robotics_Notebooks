@@ -2,8 +2,11 @@
 type: overview
 tags: [autonomous-driving, racing, drift, reinforcement-learning, mpc, f1tenth, carla, open-source]
 status: complete
-updated: 2026-09-29
+updated: 2026-11-30
 related:
+  - ../tasks/autonomous-car-racing.md
+  - ../concepts/autonomous-drifting-control.md
+  - ../comparisons/grip-racing-vs-drifting-control.md
   - ../methods/reinforcement-learning.md
   - ../methods/model-predictive-control.md
   - ../entities/open-source-games.md
@@ -19,8 +22,10 @@ related:
   - ../concepts/sim2real.md
   - ../overview/sim-platforms-decade-technology-map.md
   - ../overview/autonomous-driving-core-algorithms-series.md
+  - ../../roadmap/depth-car-racing.md
 sources:
   - ../../sources/papers/racing_drift_rl_open_source_landscape.md
+  - ../../sources/papers/betz_2022_autonomous_racing_survey.md
   - ../../sources/repos/xcar_rlgpu.md
   - ../../sources/repos/drift_drl.md
   - ../../sources/repos/learning_mpc.md
@@ -35,6 +40,9 @@ sources:
   - ../../sources/repos/nordschleife_racer.md
   - ../../sources/repos/starter_kit_racing.md
   - ../../sources/repos/selfdriving-car.md
+original:
+  - ../../sources/papers/racing_drift_rl_open_source_landscape.md
+  - ../../sources/papers/betz_2022_autonomous_racing_survey.md
 summary: "赛车/漂移与纽北驾驶开源景观：RL/MPC/F1TENTH 训练栈 + 浏览器 Three.js 驾驶引擎（drive-game、nordschleife-racer、starter-kit-racing）+ 2D Neuroevolution 教学仿真（ApexDrive AI），按仿真后端与控制范式分组选型。"
 ---
 
@@ -42,9 +50,9 @@ summary: "赛车/漂移与纽北驾驶开源景观：RL/MPC/F1TENTH 训练栈 + 
 
 > **本页定位：** 将用户指定的 10 个 GitHub 仓库整理为可按 **复现目标** 检索的地图；**不**替代各仓 README，也**不**固化 star 数。
 
-## 一句话总结
+## 一句话定义
 
-赛车漂移研究的工程分叉主要在三层：**用什么仿真**（轻量 f1tenth_gym vs 高保真 CARLA vs ROS/Gazebo 全栈 vs **浏览器自研物理**）、**用什么控制**（端到端 RL vs 学习 MPC vs 显式轮胎模型 NMPC）、**是否上真机**（BARC / F1TENTH / 自研 1:10）。先选对层，再选仓库。
+> 赛车与漂移研究的工程分叉主要在三层：**用什么仿真**（轻量 f1tenth_gym vs 高保真 CARLA vs ROS/Gazebo 全栈 vs **浏览器自研物理**）、**用什么控制**（端到端 RL vs 学习 MPC vs 显式轮胎模型 NMPC）、**是否上真机**（BARC / F1TENTH / 自研 1:10）。先选对层，再选仓库（完整学习路线见 [AI 竞速赛车纵深路线](../../roadmap/depth-car-racing.md)）。
 
 ## 英文缩写速查
 
@@ -59,7 +67,12 @@ summary: "赛车/漂移与纽北驾驶开源景观：RL/MPC/F1TENTH 训练栈 + 
 | SB3 | Stable-Baselines3 | Gym-Khana 默认 RL 库 |
 | Sim2Real | Simulation to Real | 仿真策略迁移真车 |
 
-## 景观总览
+## 为什么重要
+
+- **避免选错版本与后端：** 漂移与竞速 GitHub 仓库常常强绑定特定 CARLA 自定义包（如 `drift_drl` 锁定 0.9.5、`DOA` 锁定 0.9.14）或特定 ROS 发行版，缺乏全局地图时很容易反复踩环境构建坑。
+- **连通「不漂移抓地」与「极限漂移」生态：** 同一批测试床既支撑 `LearningMPC` / `f1tenth_gym` 这类抓地最小圈速优化，也覆盖 `xcar-rlgpu` / `drift_drl` / `Gym-Khana` 等大侧偏角稳定控制。
+
+## 核心原理：仿真后端与控制范式分层 landscape
 
 ```mermaid
 flowchart TB
@@ -155,7 +168,20 @@ flowchart LR
 - **BARC** 更偏 **教学/研究全栈**：漂移只是能力之一，价值在硬件、数据闭环与 ROS 工程习惯。
 - **浏览器引擎**（drive-game、nordschleife-racer、starter-kit-racing）提供 **轮胎/街机物理** 的可读实现与可玩 demo，适合对照直觉或快速 Web 原型，但需自行封装才适合 RL 训练。
 
-## 与其他页面的关系
+## 工程实践
+
+- **起步顺序建议：** 纯代码/RL 初学者从 [F1TENTH Gym](../entities/f1tenth-gym.md)（抓地）或 [xcar-rlgpu](../entities/xcar-rlgpu.md)（GPU 漂移）开始；真机科研教学团队优先选 [BARC](../entities/barc.md) 或 F1TENTH 硬件平台；有视觉/交通参与者需求再搭建 [CARLA](../entities/carla.md)（注意版本锁定）。
+- **切勿跨仓混比圈速：** 不同仿真器的轮胎模型（Pacejka vs CommonRoad Single-Track vs PhysX）、时间步长与摩擦上限不同，只能在同一个固定配置环境（或同一真车赛道）内做抓地 vs 漂移对照。
+
+## 局限与风险
+
+- **版本碎片化严重：** 部分经典论文仓长期未跟随 Ubuntu 22.04/24.04、ROS 2 或最新版 CARLA 升级（如 `drift_drl` 仍停留在 CARLA 0.9.5 时期），工业复用时应借鉴其状态/奖励结构而非强绑旧运行库。
+- **从纯仿真漂移到真机仍缺少标准执行器力矩对齐：** 大多数轻量仿真默认前轮转向角速度与电机扭矩响应理想，真实 1:10 RC 舵机或全尺寸 ADAS EPS（~30 Nm 上限）在连续反打切换时会成为第一物理瓶颈。
+
+## 关联页面
+
+- [AI 竞速赛车纵深路线（depth-car-racing）](../../roadmap/depth-car-racing.md) — Stage 0–6 全景导航
+- [自主赛车竞速（任务页）](../tasks/autonomous-car-racing.md) · [自主漂移控制](../concepts/autonomous-drifting-control.md) · [抓地竞速 vs 漂移控制](../comparisons/grip-racing-vs-drifting-control.md)
 
 - [强化学习](../methods/reinforcement-learning.md) — 通用 RL 范式；本页是其 **轮式极限驾驶** 垂直切片
 - [MPC](../methods/model-predictive-control.md) — LMPC/NMPC 理论基础

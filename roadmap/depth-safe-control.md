@@ -186,6 +186,8 @@ flowchart LR
   - [RL 运动控制](depth-rl-locomotion.md) — Stage 3 Safe RL 的策略训练侧
   - [接触操作](depth-contact-manipulation.md) — 接触力边界是另一类安全约束
   - [双/多机器人协作](depth-multi-robot-collaboration.md) — 多机协同防碰、机间内力限制与团队安全状态机互锁
+  - [AI 竞速赛车](depth-car-racing.md) — 赛道边界护栏 CBF 滤波与两车高速超车椭圆包线保护
+  - [AI 竞速无人机](depth-drone-racing.md) — 多机穿门互避与失稳接管安全约束
 - 关联知识页：
   - [Lyapunov 稳定性](../wiki/formalizations/lyapunov.md)
   - [Control Lyapunov Function](../wiki/formalizations/control-lyapunov-function.md)

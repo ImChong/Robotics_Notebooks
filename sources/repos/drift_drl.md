@@ -10,6 +10,8 @@
 - **项目页：** https://sites.google.com/view/autonomous-drifting-with-drl → [`sources/sites/drift_drl_google_sites.md`](../sites/drift_drl_google_sites.md)
 - **Stars：** ~140（2026-08-23）
 - **许可证：** MIT
+- **核对范围：** 官方仓库 `README.md`、`code/` 全目录结构及入口 `code/train_sac.py`、`code/environment.py`、`code/test_sac_app.py` 核对，并完成对应 ICRA 2020 原论文（arXiv:2001.01377）全文通读
+- **通读：** 已完成
 - **入库日期：** 2026-08-23
 - **一句话说明：** 经典 CARLA 0.9.5 定制仿真 + 深度 RL 高速漂移控制器；七张地图分阶段训练，含参考轨迹与评测脚本。
 - **代码：** https://github.com/caipeide/drift_drl（**已开源**）

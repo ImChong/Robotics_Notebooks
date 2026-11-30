@@ -283,6 +283,8 @@ flowchart LR
   - [人形足球](depth-humanoid-soccer.md) — 多智能体高动态对抗博弈与去中心化/集中战术决策场景特化
   - [模仿学习](depth-imitation-learning.md) — 为 Stage 2 中的 SAI 与 CHORUS 提供单机行为克隆与 VLA 基石
   - [安全控制（Safe Control）](depth-safe-control.md) — 为 Stage 5–6 的 CBF 防碰与车队级急停护栏提供严谨控制理论依据
+  - [AI 竞速无人机](depth-drone-racing.md) — `SwarmNxt` 多机 10 m/s 级去中心化规划与防碰实飞基础设施对照
+  - [AI 竞速赛车](depth-car-racing.md) — 极速贴身多车对抗超车（GT Sophy / F1TENTH）与动态博弈走廊对照
 
 ## 参考来源
 

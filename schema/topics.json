@@ -405,7 +405,9 @@
         "wiki/comparisons/lidar-slam-lio-vio-selection.md",
         "wiki/overview/multirotor-simulation-planning-control-stack.md",
         "wiki/overview/paper-notebook-category-08-navigation.md",
-        "roadmap/depth-navigation.md"
+        "roadmap/depth-navigation.md",
+        "roadmap/depth-car-racing.md",
+        "roadmap/depth-drone-racing.md"
       ],
       "tags": [
         "navigation",
