@@ -4,8 +4,8 @@
 > 数据来自实际 Stage 链接与 `generate_link_graph.compute_health`、
 > `compute_roadmap_health`，不改分值规则；同一 wiki 节点全局只计一次。
 
-- 路线：**34**；关联唯一 wiki 节点：**1517**
-- Wiki 健康度：**3/3 1515**，**2/3 2**，**1/3 0**，**0/3 0**，缺失文件 **0**
+- 路线：**34**；关联唯一 wiki 节点：**1518**
+- Wiki 健康度：**3/3 1516**，**2/3 2**，**1/3 0**，**0/3 0**，缺失文件 **0**
 - 待推进：**2**（含缺失文件）
 
 ## 路线进度（从最新主题向前）
@@ -37,7 +37,7 @@
 | [`roadmap/depth-model-architecture.md`](../../roadmap/depth-model-architecture.md) | 3/3 | 6 | 90 | 90 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-navigation.md`](../../roadmap/depth-navigation.md) | 3/3 | 6 | 91 | 90 | 1 | 0 | 0 | 0 | 1 |
 | [`roadmap/depth-contact-manipulation.md`](../../roadmap/depth-contact-manipulation.md) | 3/3 | 4 | 60 | 60 | 0 | 0 | 0 | 0 | 0 |
-| [`roadmap/depth-rsi.md`](../../roadmap/depth-rsi.md) | 3/3 | 6 | 50 | 50 | 0 | 0 | 0 | 0 | 0 |
+| [`roadmap/depth-rsi.md`](../../roadmap/depth-rsi.md) | 3/3 | 6 | 51 | 51 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-safe-control.md`](../../roadmap/depth-safe-control.md) | 3/3 | 5 | 34 | 34 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-robot-modeling-digital-twin.md`](../../roadmap/depth-robot-modeling-digital-twin.md) | 3/3 | 7 | 63 | 63 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-humanoid-hardware-design.md`](../../roadmap/depth-humanoid-hardware-design.md) | 3/3 | 7 | 64 | 64 | 0 | 0 | 0 | 0 | 0 |
@@ -2516,7 +2516,7 @@
 | [`wiki/entities/paper-berkeley-quad-hand.md`](../../wiki/entities/paper-berkeley-quad-hand.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-codance.md`](../../wiki/entities/paper-codance.md) | 3/3 | complete | — |
 
-### roadmap/depth-rsi.md（路线 3/3，节点 3/3: 50/50）
+### roadmap/depth-rsi.md（路线 3/3，节点 3/3: 51/51）
 
 #### Stage 0 判别边界：四层标准与 artifact 维度
 
@@ -2554,6 +2554,7 @@
 | [`wiki/concepts/embodied-scaling-laws.md`](../../wiki/concepts/embodied-scaling-laws.md) | 3/3 | complete | — |
 | [`wiki/concepts/bitter-lesson.md`](../../wiki/concepts/bitter-lesson.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-spin-self-play-fine-tuning.md`](../../wiki/entities/paper-spin-self-play-fine-tuning.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-tt-rsi-2611-30965.md`](../../wiki/entities/paper-tt-rsi-2611-30965.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-motus2.md`](../../wiki/entities/paper-motus2.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-weightcode.md`](../../wiki/entities/paper-weightcode.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-cortex-parametric-memory.md`](../../wiki/entities/paper-cortex-parametric-memory.md) | 3/3 | complete | — |
