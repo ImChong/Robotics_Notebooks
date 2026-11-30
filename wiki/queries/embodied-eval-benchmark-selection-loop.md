@@ -231,6 +231,7 @@ flowchart TD
 
 ## 关联页面
 
+- [人形移动操作 Benchmark 全景与选型指南](./humanoid-loco-manipulation-benchmark-selection.md) — 面向全身控制、接触接口和端到端移动操作，按被测能力与 Sim2Sim 复现条件选择基准。
 - [运控模型评测指标](../concepts/motion-control-policy-evaluation-metrics.md) — 本链 ③ 层在 **运控模型**（locomotion / whole-body tracking / MPC-WBC）这一被测对象上的展开
 
 - 所属路线：[具身评测基准选型闭环（知识链汇总）](../overview/hub-embodied-eval-benchmark.md) — 四层评测基准的统一入口与图谱纵深枢纽
