@@ -527,6 +527,8 @@ op: ingest
 - **关键节点：** 独立报告节点 [OpenAI 科研加速](../wiki/entities/openai-research-acceleration-jagged-frontier.md)，源记录 [官方报告归档](../sources/sites/openai-research-acceleration-jagged-frontier-2026.md)，与 RSI/Auto-Research 概念页交叉引用，挂载 RSI 纵深 Stage 5。
 - **评估视角：** 人机混合研究闭环仍是现状；内部观察数据不能外推为独立因果或机器人研究测评。
 
+## [2026-11-30] ingest | 更新现有 ManiLadder 节点：核验公开源码与基线、补源码时序与复测边界
+
 ## [2026-11-30] ingest | 收录 11 月 30 日热榜的 9 篇论文，并在 MIDAS Hand 节点核对 DeepHand 社区复刻
 
 ## [2026-11-30] structural | 新增 AI 竞速无人机（depth-drone-racing）与 AI 竞速赛车（depth-car-racing，覆盖抓地与漂移）两条纵深路线，补齐核心实体/概念/对比页并将全部挂载节点提升至 3/3 满分健康度
