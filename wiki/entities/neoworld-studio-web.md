@@ -2,7 +2,7 @@
 type: entity
 project_id: neoworld-studio-web
 project: https://doxibot.com/
-tags: [simulation, 3d, tool]
+tags: [simulation, 3d, tool, doxi-ai]
 status: complete
 updated: 2026-11-30
 summary: "NeoWorld Studio 的在线登录入口；区分产品入口、研究论文、数据集和自部署代码。"

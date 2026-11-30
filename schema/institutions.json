@@ -3961,6 +3961,10 @@
         "mechmind"
       ]
     },
+    "doxi-ai": {
+      "label": "场景重建团队（Doxi AI）",
+      "aliases": ["doxi-ai", "doxi"]
+    },
     "modelbest": {
       "label": "面壁智能（ModelBest）",
       "aliases": [
