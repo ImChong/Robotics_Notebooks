@@ -113,19 +113,19 @@ flowchart LR
 - 对比"单片段模仿"与"全库跟踪"策略在未见动作上的表现
 
 ### 推荐读什么
-- [XMimic & XSoma（arXiv:2611.20452）](../wiki/entities/paper-xmimic-xsoma-2611-20452.md) — 用可微世界模型和 JAX 多卡缩短 G1 参考跟踪 / 地形速度跟踪达标时间；与原 [XMimic 独立工作](../wiki/entities/paper-xmimic-jax.md) 区分论文版本与训练目标。
-- [MacMimic](../wiki/entities/macmimic.md) — Apple Silicon 上的本地跟踪训练；区分 LAFAN1 同集阈值、独立动作泛化与真机闭环。
 - 谱系锚点：[DeepMimic](../wiki/methods/deepmimic.md)、[ASE](../wiki/methods/ase.md)、[PHC](../wiki/entities/phc.md)、[MaskedMimic](../wiki/entities/paper-bfm-17-maskedmimic.md)、[HOVER](../wiki/entities/paper-bfm-14-hover.md)
 - [SONIC](../wiki/entities/nvidia-sonic.md) 与 [BeyondMimic](../wiki/methods/beyondmimic.md) — 工程可用的跟踪基座
+- [Whole-Body Tracking Pipeline](../wiki/concepts/whole-body-tracking-pipeline.md)
+- [Query：人形动作跟踪方法选型](../wiki/queries/humanoid-motion-tracking-method-selection.md)
 - [2026 人形 WBC 12 项开源路线对照](../wiki/comparisons/humanoid-wbc-open-source-12-2026.md) — 按 tracking、跨模态生成、无监督技能和任务级 VLA/移动操作分层，帮助确定 Stage 2 低层控制与后续 Stage 3–4 的接口边界。
-- [MoViC（arXiv:2611.19998）](../wiki/entities/paper-movic-monocular-video-whole-body-control.md) — 局部重建 DFM 形成 320-D θ 时间上下文 + 下一步显式参考，PPO Transformer 跟踪 PM01；仿真消融 SR 99%，视觉参考 10→50 Hz 异步外推
 - [Teacher-Student 多动作 BFM 学习](../wiki/methods/teacher-student-multi-skill-bfm.md) — BFM 三线之一：特权教师在仿真中学多参考动作跟踪，再蒸馏为单一可部署学生
+- [XMimic & XSoma（arXiv:2611.20452）](../wiki/entities/paper-xmimic-xsoma-2611-20452.md) — 用可微世界模型和 JAX 多卡缩短 G1 参考跟踪 / 地形速度跟踪达标时间；与原 [XMimic 独立工作](../wiki/entities/paper-xmimic-jax.md) 区分论文版本与训练目标。
+- [MacMimic](../wiki/entities/macmimic.md) — Apple Silicon 上的本地跟踪训练；区分 LAFAN1 同集阈值、独立动作泛化与真机闭环。
+- [MoViC（arXiv:2611.19998）](../wiki/entities/paper-movic-monocular-video-whole-body-control.md) — 局部重建 DFM 形成 320-D θ 时间上下文 + 下一步显式参考，PPO Transformer 跟踪 PM01；仿真消融 SR 99%，视觉参考 10→50 Hz 异步外推
 - [PFM-HR](../wiki/entities/paper-pfm-hr.md) — 无序姿态 Flow Matching 先验 + Pose Geometry Score 调制跟踪奖励，冻结挂载 ADD/BeyondMimic 不改部署栈；高动态技能（Backflip、Double Kong 等）样本效率相对 PDF-HR 提升 14–29%，LaFAN1 通用跟踪位置误差相对 ADD/PDF-HR 均降约 8–10%；代码仓占位待开放
 - [ZEST](../wiki/entities/paper-zest.md)（Science Robotics 2026，RAI Institute × Boston Dynamics）— 用 ViCap（视频到动捕）当天出参考、极简观测/奖励配方跨 100 kg Atlas / 35 kg G1 / 12-DoF Spot 复用；全尺寸 Atlas 首次稳定做出膝/肘/躯干贴地多接触技能（爬行、前滚、地板舞）；确认未开源
 - [HumanTracker](../wiki/entities/paper-humantracker.md) — 四族光学跟踪基准 + HumanScore，把参考表示/rollout 记账/终止准则钉死统一评测 GMT/TWIST2/SONIC/Humanoid-GPT；族均衡对齐率 90.83%，比最强单条解析诊断高约 6.8 点；评测代码已开源，153h/25K 数据集待发布
-- [GigaBrain-WBC-0.5](../wiki/entities/paper-gigabrain-wbc-0-5.md) — 首个 humanoid Behavior World Model：因果 Transformer 联合预测 action/state/next-command GMM，自动 3D terrain 标注 + 在线 Mahalanobis retract；Terrain SR 81.3%、Fall recovery 99.3%；代码 coming soon
-- [Whole-Body Tracking Pipeline](../wiki/concepts/whole-body-tracking-pipeline.md)
-- [Query：人形动作跟踪方法选型](../wiki/queries/humanoid-motion-tracking-method-selection.md)
+- [GigaBrain-WBC-0.5](../wiki/entities/paper-gigabrain-wbc-0-5.md) — 首个 humanoid Behavior World Model：因果 Transformer 联合预测 action/state/next-command GMM，自动 3D terrain 标注 + 在线 Mahalanobis retract；Terrain SR 81.3%、Fall recovery 99.3%；官方代码 [open-gigaai/giga-brain-wbc](https://github.com/open-gigaai/giga-brain-wbc) 已开源（Apache-2.0，含 G1 29-DoF / Maker L01 训练、ONNX 导出与 MuJoCo 评测）
 - [SuperMimic](../wiki/entities/paper-supermimic.md) — 动作跟踪策略与可微世界模型联合训练，短时想象 rollout + 解析梯度降低大规模人形全身控制的训练算力
 - [Trust What Repeats](../wiki/entities/paper-trust-what-repeats.md) — 用同起点复抽与仿真差分检查梯度，区分逐轨迹限幅、起点加权和难例重置；比较 BONES-SEED 留出动作的尾部与达到同一回报的墙钟时间。
 - [PartyMimic](../wiki/entities/partymimic.md) — Stage 2 全库跟踪：G1/RP1 用在线世界模型和 32 步可微想象，分别看 41 小时未见集、LAFAN 同集速度与训练侧命令滞后；区分项目页配方与部署默认。
@@ -198,6 +198,7 @@ flowchart LR
 - [ILA：接口级柔顺适配器](../wiki/entities/paper-ila-interface-level-adapter.md) — 在已有冻结 WBT 策略前修正上肢参考运动；与微调/内部特征适配形成接口层对照（MT、MimicLite、Sonic 三种 tracker 验证）。
 - [ECHO：上下文行为基础模型（arXiv:2611.25778）](../wiki/entities/paper-echo-bfm.md) — 冻结通用 ECHO-PRE，用状态—动作历史编码物性，再用残差策略适配负载与动力学；无需推理时梯度更新。
 - [ALERT：通用 Motion Tracker 的轻量主动避人适配](../wiki/entities/paper-alert-human-avoidance.md) — Stage 4 轻量适配案例：冻结 SONIC/TWIST2/BFM-Zero 的原生参考编码与动作主干，在动作层用 LiDAR 人体势场和条件 LoRA 学局部避让；并区分习得避障与形式化安全约束。
+- [PERA：面向持续全身控制的可插拔动作专家](../wiki/entities/paper-pera-plugin-experts.md) — 冻结预训练 MoE 全身策略，以约 1.03% 参数插件专家学新任务且关闭即可无损恢复旧动作路径。
 
 ### 学完输出什么
 - 能为"人形 + 语言任务"设计一套分层方案，并说清接口选型的取舍
@@ -212,7 +213,7 @@ flowchart LR
 
 **方向 A：感知增强**
 - 让 BFM 带上环境感知，从"闭眼跟踪"走向"看着环境协调全身"
-- 关键词：[Perceptive BFM](../wiki/entities/paper-perceptive-bfm.md)、[P-BFM](../wiki/entities/paper-p-bfm.md)、[感知越障纵深路线](depth-perceptive-locomotion.md)
+- 关键词：[Perceptive BFM](../wiki/entities/paper-perceptive-bfm.md)、[感知越障纵深路线](depth-perceptive-locomotion.md)
 - [P-BFM](../wiki/entities/paper-p-bfm.md)：用 FB latent 表达地形无关意图、用深度感知策略适配执行，并以 ERI 补充全局朝向/速度指令
 
 **方向 B：RL 微调与自改进**
@@ -250,6 +251,8 @@ flowchart LR
   - [RL 运动控制](depth-rl-locomotion.md) — 跟踪/技能常作 locomotion 先验
   - [人形拳击](depth-humanoid-boxing.md) — 潜空间技能与对抗的产品向展开
   - [模型架构](depth-model-architecture.md) — 横切视角：基座骨干、技能潜空间与动作头的结构选型
+  - [跨本体迁移](depth-cross-embodiment.md) — 异构人形共用行为基座与形态接口适配
+  - [扩散与流匹配策略](depth-robotics-diffusion-dit-flow.md) — 扩散与流匹配动作头在全身策略与人形机载控制中的演进
 
 ## 参考来源
 

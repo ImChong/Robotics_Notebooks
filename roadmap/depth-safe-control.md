@@ -91,10 +91,10 @@ flowchart LR
 - Safety filter 和 MPC safety constraint 有什么区别
 
 ### 推荐读什么
-- [Can I Join You?：群体 MPC + CBF 过滤](../wiki/entities/paper-social-force-mpc-cbf-group.md) — 局部碰撞规避与社交队形的受限人形群体实验。
 - [Safety Filter](../wiki/concepts/safety-filter.md)
 - [Whole-Body Control](../wiki/concepts/whole-body-control.md)
 - [Query：CLF+CBF 在 WBC/MPC 中联合使用](../wiki/queries/clf-cbf-in-wbc.md)
+- [Can I Join You?：群体 MPC + CBF 过滤](../wiki/entities/paper-social-force-mpc-cbf-group.md) — 局部碰撞规避与社交队形的受限人形群体实验。
 - Zeng et al., *Safety-Critical Model Predictive Control* (2021)
 
 ### 推荐做什么
@@ -145,6 +145,7 @@ flowchart LR
 - [Sim2Real 工程 Checklist](../wiki/queries/sim2real-checklist.md) — 阶段 4「真机初次部署」：吊绳 / 急停 / 力矩上限 / 站立先行
 - [机器人安全状态机](../wiki/concepts/robot-safety-state-machine.md) 与 [wbc_fsm](../wiki/entities/wbc-fsm.md)（Passive / Loco / WBC 模式切换实例）
 - [Fail-Passive Gap](../wiki/entities/paper-fail-passive-gap.md) — ISO 13849 断电即安全 vs 双足主动平衡；外部链可评 PL，机侧反应链评不了
+- [全尺寸人形运行时安全与分级力权限](../wiki/entities/paper-runtime-safety-graduated-force-authority.md) — H1-2 实机案例：独立安全限幅或急停直接断力会破坏平衡导致摔倒，论证分级力权限交接边界
 - [Safe-Stop](../wiki/entities/paper-safe-stop-humanoid.md) — 急停建模为 reach-avoid，双 stoppability 估计一致才停，否则 damping fallback
 - [ResSafe](../wiki/entities/paper-ressafe.md) / [SafeWBC](../wiki/entities/paper-motion-cerebellum-safewbc.md) — 学习型 / CBF 型安全层接在策略或 WBC 输出之后
 - [人形机器人电气开关遥操作](../wiki/entities/paper-humanoid-electrical-switching-runtime-filter.md) — 感知提供场景约束、CBF-QP 检查遥操作指令；用断电台架对照截止时间和保持恢复，不能外推到带电现场。
@@ -188,6 +189,7 @@ flowchart LR
   - [双/多机器人协作](depth-multi-robot-collaboration.md) — 多机协同防碰、机间内力限制与团队安全状态机互锁
   - [AI 竞速赛车](depth-car-racing.md) — 赛道边界护栏 CBF 滤波与两车高速超车椭圆包线保护
   - [AI 竞速无人机](depth-drone-racing.md) — 多机穿门互避与失稳接管安全约束
+  - [火箭回收控制](depth-rocket-landing.md) — 推力锥/倾角硬约束无损凸化与着陆安全中止域触发对照
 - 关联知识页：
   - [Lyapunov 稳定性](../wiki/formalizations/lyapunov.md)
   - [Control Lyapunov Function](../wiki/formalizations/control-lyapunov-function.md)

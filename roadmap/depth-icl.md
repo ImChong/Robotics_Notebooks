@@ -216,6 +216,7 @@ flowchart LR
 - [S1（Skild）](../wiki/entities/skild-s1.md) — 显式 ICL 预训练；未见长程操作（闭源自报）
 - [Machenta Instant Robot Learning](../wiki/entities/machenta-instant-robot-learning.md) — 纯仿真元学习 + 一次真机示范作为 VDA 上下文，跨本体演示为公司自报、源码未公开。
 - [ICL Emergence: Context and Diversity Matter](../wiki/entities/paper-sa-2509-22353-icl-emergence-context-and-diversity-matter-the-e.md) — 世界模型侧的涌现条件研究
+- [ICLWorld](../wiki/entities/paper-iclworld.md) — 跨数字与物理世界（仿真统计）的情境学习基准：从文本或演示视频学习现场规则并结合屏幕状态与动作完成任务
 - [具身缩放律](../wiki/concepts/embodied-scaling-laws.md) · [数据飞轮](../wiki/concepts/data-flywheel.md) — 规模与数据循环侧的背景
 - [具身模型测评纵深](depth-embodied-eval.md) — 未见集划分与成功率之外的过程指标
 
@@ -245,6 +246,8 @@ flowchart LR
   - [WAM](depth-wam.md) — 显式预知后果 vs 上下文里隐式适应
   - [遥操作](depth-teleoperation.md) — 一条示范从哪里来
   - [模型架构](depth-model-architecture.md) — 横切视角：上下文长度与 token 预算怎么进骨干
+  - [跨具身迁移](depth-cross-embodiment.md) — 上下文推理期适应新本体的互补机制对照
+  - [RSI（递归自我改进）](depth-rsi.md) — 上下文不改权重的在线适应 vs 跨迭代自我改进闭环
 
 ## 参考来源
 

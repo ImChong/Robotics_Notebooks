@@ -46,10 +46,9 @@ flowchart LR
 - 刚性抓取和顺应性控制分别适合什么场景
 
 ### 推荐读什么
-
-- [ForceHarness｜冻结多模态模型的力觉物理接口](../wiki/entities/paper-forceharness-2611-21099.md) — ForceHarness 为不更新权重的多模态模型提供自终止力控制原语和带不确定性的力觉物理量摘要，让接触阶段由快速局部控制闭环完成，再由慢速模型进行任务规划。（原文 arXiv:2611.21099；详见开放和实测边界）。
 - [Manipulation](../wiki/tasks/manipulation.md)
 - [Contact-Rich Manipulation](../wiki/concepts/contact-rich-manipulation.md)
+- [Affordance（功能可供性 / 可交互性）](../wiki/concepts/affordance.md) — 把场景里的物体与部位映射为可施动的交互机会与约束
 - [TIPO / VISTA](../wiki/entities/paper-tipo-physical-transformation-tracking.md) — 从装拆视频提取部件状态图，可为装配步骤提供候选视觉证据，不替代力觉与到位确认。
 - Mason, *Mechanics of Robotic Manipulation* — Chapter 1-2
 
@@ -123,26 +122,28 @@ flowchart LR
 - 有哪些专门针对 contact-rich 的学习方法
 
 ### 推荐读什么
+- [触觉与力觉（知识链汇总）](../wiki/overview/hub-tactile.md) — 本阶段的触觉与力觉闭环枢纽入口
+- [Tactile Sensing](../wiki/concepts/tactile-sensing.md) 与 [视触融合](../wiki/concepts/visuo-tactile-fusion.md)
+- [触觉 Scaling：跨硬件接触经验如何复用](../wiki/comparisons/tactile-scaling-data-infrastructure-2026.md) — 先检查六类传感器的物理可观测性、标定/时序/安装与数据事件覆盖，再选择 FTP-1、LingBot-Touch 等表征及 T-Rex 高频反馈路线。
+- [视觉触觉智能综述（VBTS Survey，arXiv:2608.15490）](../wiki/entities/paper-vision-based-tactile-intelligence.md) — 以传感器硬件三轴、触觉学习层次、数据/仿真和 Sim2Real 为地图，先选接触观测需求，再选传感器与策略结构
+- [触觉阻抗控制](../wiki/methods/tactile-impedance-control.md) 与 [In-Hand Reorientation](../wiki/methods/in-hand-reorientation.md)
+- [UHAS 统一手部动作空间](../wiki/methods/uhas-unified-hand-action-space.md) — 规范球几何形变动作表示 + 级联 IK，单一 PPO 策略跨 Allegro / LEAP / Shadow 零样本迁移
+- [Query：接触丰富操作实践指南](../wiki/queries/contact-rich-manipulation-guide.md)
+- [Query：RL 中的触觉反馈](../wiki/queries/tactile-feedback-in-rl.md)
+- [Demo Data Collection Guide](../wiki/queries/demo-data-collection-guide.md)
+- [ForceHarness｜冻结多模态模型的力觉物理接口](../wiki/entities/paper-forceharness-2611-21099.md) — ForceHarness 为不更新权重的多模态模型提供自终止力控制原语和带不确定性的力觉物理量摘要，让接触阶段由快速局部控制闭环完成，再由慢速模型进行任务规划。（原文 arXiv:2611.21099；详见开放和实测边界）。
+- [Contact Harness｜VLM 智能体的局部柔顺力控闭环](../wiki/entities/paper-contact-harness.md) — 冻结 VLM 秒级决策阶段并由本地柔顺控制用实时力反馈修正位姿，附 Contact-4 仿真基准
 - [M²AdaptVLA](../wiki/entities/paper-m2adaptvla.md) — 联合视觉与力觉记忆，并用力矩预测误差适应接触变化。
-
 - [AVAIL｜用视觉里程碑引导真机灵巧操作](../wiki/entities/paper-avail-dexterous-manipulation-from-images.md) — 在四指手上把抓取、掉落后重抓与接触操作分成可反复练习的子技能，对照固定顺序与观测驱动切换。
 - [PyRUA-Dex](../wiki/entities/paper-pyrua-dex.md) — 把编码 Agent 的任务探索转为可独立执行的双手程序策略；当前 dex 分支仅提供介绍与示意图。
 - [mjlab_hand｜六种灵巧手的 RL 操作任务与 ContactExplorer](../wiki/entities/mjlab-hand.md) — 可从抓取与手内旋转开始，进一步对照双手交接、保定球、转盘、三球杂耍；README 提供训练、回放和分类评测入口，注意任务间指标不直接可比。
 - [PSR（预测式接触感觉运动表征）](../wiki/entities/paper-psr-vla.md) — 先预测 F/T、关节 effort 与位移，再跨层注入 π0.5；核对六类真机任务与传感同步。
 - [Co-VLA（双臂协同）](../wiki/entities/paper-co-vla.md) — 用共享/残差动作分解与 LAC 处理交接同步；与接触动力学感知 PSR 互补。
 - [XHAND 1 Pro-U：DexUMI 兼容灵巧手](../wiki/entities/xhand-1-pro-u.md)：对齐外骨骼示教关节与五指手动作映射。
-- [Query：接触丰富操作实践指南](../wiki/queries/contact-rich-manipulation-guide.md)
 - [Diffusion-Based Impedance Learning｜扩散式阻抗学习](../wiki/entities/paper-diffusion-based-impedance-learning-2509-19696.md) — 由外力条件扩散模型重建 sZFT，再按能量与任务方向在线调刚度，比较圆柱/方/星形 peg-in-hole 的接触泛化。
 - [Functionally Compliant Humanoid Whole-Body Manipulation｜功能性柔顺的人形机器人全身操作](../wiki/entities/paper-learning-functional-compliance.md) — WBC² 与力反馈标量刚度函数；比较 G1 接触任务及刚度范围。
-- [Demo Data Collection Guide](../wiki/queries/demo-data-collection-guide.md)
-- [Tactile Sensing](../wiki/concepts/tactile-sensing.md) 与 [视触融合](../wiki/concepts/visuo-tactile-fusion.md)
-- [触觉 Scaling：跨硬件接触经验如何复用](../wiki/comparisons/tactile-scaling-data-infrastructure-2026.md) — 先检查六类传感器的物理可观测性、标定/时序/安装与数据事件覆盖，再选择 FTP-1、LingBot-Touch 等表征及 T-Rex 高频反馈路线。
-- [视觉触觉智能综述（VBTS Survey，arXiv:2608.15490）](../wiki/entities/paper-vision-based-tactile-intelligence.md) — 以传感器硬件三轴、触觉学习层次、数据/仿真和 Sim2Real 为地图，先选接触观测需求，再选传感器与策略结构
-- [触觉阻抗控制](../wiki/methods/tactile-impedance-control.md) 与 [In-Hand Reorientation](../wiki/methods/in-hand-reorientation.md)
 - [𝒩₀-Foundation](../wiki/entities/paper-n0-foundation.md) — 连接 TacUMI/真机多本体视触觉采集、NeoForce 三轴力场表征与 NeoReal/NeoSim 接触评测；适合开展触觉数据到策略的完整链路实践。
-- [Query：RL 中的触觉反馈](../wiki/queries/tactile-feedback-in-rl.md)
 - [ContactMimic](../wiki/entities/paper-contactmimic.md) — 在 keypoint tracking 外显式跟踪 per-body 接触指令，G1 真机验证 contact controllability，无需任务专用奖励即可搬箱
-- [UHAS 统一手部动作空间](../wiki/methods/uhas-unified-hand-action-space.md) — 规范球几何形变动作表示 + 级联 IK，单一 PPO 策略跨 Allegro / LEAP / Shadow 零样本迁移
 - [FastGrasp](../wiki/entities/paper-fastgrasp-mobile-dexterous-grasping.md) — CVAE 点云抓取引导 + 全身 RL + 二值触觉反馈的移动高速灵巧抓取 sim2real
 - [TipDex-VTLA](../wiki/entities/paper-tipdex-vtla.md) — 以光照敏感性估计视觉可靠性，联合时间与命令一致的触觉核验，修正尚未执行动作。
 - [TouchWorld](../wiki/entities/paper-touchworld-tactile-foundation-dexterous-manipulation.md) — 预测–反应式触觉基础模型：触觉世界模型预测接触子目标 + TRT 高频残差，人形长程六任务真机成功率 65.0%（干净）/ 53.7%（人为扰动）

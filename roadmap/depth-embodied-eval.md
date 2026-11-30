@@ -66,13 +66,13 @@ flowchart LR
 - 写一页"我要回答的评测问题"：给谁看（自己迭代 / 对外发版 / 论文投稿）、能承受多少真机 rollout 成本、可接受多大的外推风险
 
 ### 推荐读什么
-- [具身智能模型评测：从感知到执行](../wiki/entities/paper-embodied-eval-perception-execution.md) — 从静态筛查到仿真和真机验收；对照实验厘清静态分数可代理哪些动作误差。
-- [具身评测六份原文入口](../wiki/methods/embodied-agent-benchmarking.md#六篇原文的互补读法) — 将真机零样本、审计、过程安全、世界模型效用和仿真校准分开。
-- [OpenAI 机器人团队重组：通用模型与专用策略的证据审计](../wiki/entities/openai-robotics-reorganization-aiwang-2026.md) — Stage 0 反例：一次团队调整与 RoboLab 仿真分数不能证明专用 VLA/WAM 必然消失；先核对时延、成本和真机协议。
 - [具身评测基准选型闭环（知识链汇总）](../wiki/overview/hub-embodied-eval-benchmark.md) — 本路线的枢纽页
 - [Query：具身大模型评测基准选型闭环](../wiki/queries/embodied-eval-benchmark-selection-loop.md) — 四层决策树与逐层误判速查
 - [仿真评测可复现性 ↔ 真实代表性取舍](../wiki/concepts/sim-vs-real-eval-gap.md) — 这条 gap 的物理根因
 - [Query：具身大模型家族分类学闭环](../wiki/queries/embodied-fm-taxonomy-loop.md) — 姊妹链：先选模型家族，再回本路线做验收
+- [具身智能模型评测：从感知到执行](../wiki/entities/paper-embodied-eval-perception-execution.md) — 从静态筛查到仿真和真机验收；对照实验厘清静态分数可代理哪些动作误差。
+- [具身评测六份原文入口](../wiki/methods/embodied-agent-benchmarking.md#六篇原文的互补读法) — 将真机零样本、审计、过程安全、世界模型效用和仿真校准分开。
+- [OpenAI 机器人团队重组：通用模型与专用策略的证据审计](../wiki/entities/openai-robotics-reorganization-aiwang-2026.md) — Stage 0 反例：一次团队调整与 RoboLab 仿真分数不能证明专用 VLA/WAM 必然消失；先核对时延、成本和真机协议。
 - [Bloomberg Primer：人形机器人热度与真实落地差距](../wiki/entities/bloomberg-primer-humanoid-hype-reality-2026.md) — 把视频演示、遥操作、数据缺口与 GXO 仓库试点的错误/人工介入拆成可验收证据
 
 ### 学完输出什么
@@ -171,16 +171,17 @@ flowchart LR
 - 把失败 rollout 按模式聚类（抓取失败 / 子任务切换失败 / 超时 / 过压），而不是只报一个均值
 
 ### 推荐读什么
-
+- [RoboDojo](../wiki/entities/robodojo.md) — 统一 sim-and-real 评测：42 仿真五维任务 + 18 真机任务，Isaac 异构并行 + RealEval 云真机；verified 上榜须开源训推与权重
+- [RoboLab-120（NVIDIA）](../wiki/entities/robolab.md) — 120 项桌面通用操作任务，聚焦真机训练策略零样本仿真评测、成功率/子任务得分/执行事件与语言、视觉扰动；与 RoboDojo 的 sim+real 协议互补。
+- [RoboColosseum](../wiki/entities/paper-robocolosseum.md) — 跨 124 站点的真实机器人开放配对评测 + 同示范预算微调赛道，按本体报告 DCR / SR / PS 与不确定性，避免把单次真机成功率当通用能力
+- [RoboChallenge Zero](../wiki/entities/paper-robochallenge-zero.md) — 按月增换真机操作任务，严格零样本复测固定系统版本；首发 11 个 Agent、6 任务 330 次执行，需将完整成功率、部分进度和效率分开解释
+- [2026 BEHAVIOR Challenge](../wiki/entities/behavior-challenge-2026.md) — 100 项长程家务任务的赛事协议：主排名 Q-score 是末状态 BDDL 谓词部分完成度，不等于 full-task success；同时核对 RGB-D+proprio 观测限制与公开/隐藏实例划分
+- [机器人操作基准审计](../wiki/entities/paper-manipulation-benchmark-audit.md) — 检查语言捷径、统计显著性、测试条件过拟合与训练数据来源，作为解释 LIBERO/CALVIN 等高分的对照读物
 - [RoboInF：操作指令保真度](../wiki/entities/paper-roboinf.md) — 同场景更换指令，比较任务达成与全部过程约束联合通过；清晰和随机外观用同一批案例。
-
 - [Robots’ Last Exam：长程职业流程仿真评测](../wiki/entities/robots-last-exam.md) — 分开测单步与整链交付，比较两类执行约束，验收交付物、相关过程和稳定性。
 - [Embodied First Exam 失败分析](../wiki/entities/embodied-first-exam.md) — **Stage 3 过程指标实例**：用配对模式、阶段图和独立判据分开观察权限、重试、时序与失败归因；提示消融与策略榜单不使用同一分母。
-
 - [Benchmarking Physical Agency (WorldLeague)](../wiki/entities/paper-worldleague.md) — 以轨迹目标项与完整物理条件评测，区分问答、动作完成及最终目标。
-
 - [agentrobocritic](../wiki/entities/paper-agentrobocritic.md) — 从回合成功率深入局部意图、动作失败和恢复诊断。
-
 - [2026 顶会论文：通用能力五条技术路径](../wiki/comparisons/robotics-2026-awards-five-capability-paths.md) — 区分单步成功、完整任务完成、失败恢复与部署节拍，按现场瓶颈选型。
 - [RoboEval 冠军方案](../wiki/entities/paper-roboeval-solution.md) — 从阶段成功、过程质量到 RDS 奖励，区分作者独立测试、公布种子和主办方复评。
 - [Mind2Act World：认知、物理执行与组合能力诊断](../wiki/entities/paper-mind2act-world.md) — Stage 3 分层诊断：30 项操作任务的 Mind／Act／Mind2Act 三视角、物理谓词成功判据、事件阶段失败卡；核对 Agent 与端到端策略不同预算，并避免把仿真暂停推理误读成真机实时能力。
@@ -188,19 +189,15 @@ flowchart LR
 - [首届蚂蚁灵波具身大模型挑战赛（2026）](../wiki/entities/robbyant-embodied-ai-challenge-2026.md) — Stage 3 的标准化 50 任务赛事案例：统一 LingBot-VLA 2.0，仅 clean 训练、clean/randomized 双设置测试；线下真机决赛与仿真成绩分开记账。
 - [RoboPRO](../wiki/entities/paper-robopro-2611-26971.md) — 80 项双臂任务，按危险接触区分 SR、CR 与 HSR，系统检查障碍密度及视觉、语言、物体扰动。
 - [ManiLadder](../wiki/entities/paper-maniladder-manipulation-benchmark.md) — Stage 3 将 112 项操作任务按四难度级及任务族校准，用 AL@50 暴露平均成功率无法体现的能力短板（官方项目代码待核实）
-- [RoboLab-120（NVIDIA）](../wiki/entities/robolab.md) — 120 项桌面通用操作任务，聚焦真机训练策略零样本仿真评测、成功率/子任务得分/执行事件与语言、视觉扰动；与 RoboDojo 的 sim+real 协议互补。
-- [RoboDojo](../wiki/entities/robodojo.md) — 统一 sim-and-real 评测：42 仿真五维任务 + 18 真机任务，Isaac 异构并行 + RealEval 云真机；verified 上榜须开源训推与权重
 - [RoboWild（XLANG Lab）](../wiki/entities/paper-robowild.md) — Stage 3 的 VLM-工具调用长程操作压力测试：38 个复杂仿真场景、341 个任务–本体组合，区分 ReAct 加权成功率与抓取/接触恢复和安全副作用；官方论文 PDF 尚待读，非真机成绩。
-- [RoboColosseum](../wiki/entities/paper-robocolosseum.md) — 跨 124 站点的真实机器人开放配对评测 + 同示范预算微调赛道，按本体报告 DCR / SR / PS 与不确定性，避免把单次真机成功率当通用能力
-- [RoboChallenge Zero](../wiki/entities/paper-robochallenge-zero.md) — 按月增换真机操作任务，严格零样本复测固定系统版本；首发 11 个 Agent、6 任务 330 次执行，需将完整成功率、部分进度和效率分开解释
-- [2026 BEHAVIOR Challenge](../wiki/entities/behavior-challenge-2026.md) — 100 项长程家务任务的赛事协议：主排名 Q-score 是末状态 BDDL 谓词部分完成度，不等于 full-task success；同时核对 RGB-D+proprio 观测限制与公开/隐藏实例划分
-- [机器人操作基准审计](../wiki/entities/paper-manipulation-benchmark-audit.md) — 检查语言捷径、统计显著性、测试条件过拟合与训练数据来源，作为解释 LIBERO/CALVIN 等高分的对照读物
 - [Harness VLA](../wiki/entities/paper-harness-vla.md) · [StarVLA-α](../wiki/entities/paper-starvla-alpha.md) — 分别核对记忆条件、任务覆盖与聚合权重，以及单基准/联合训练、成功率/进度分的区别。
 - [PRM-as-a-Judge](../wiki/entities/paper-prm-as-a-judge.md) — 把 rollout 视频打成进度曲线做过程评测（OPD / FNS / DRR / SQS），在 RoboDojo 上**打乱了 SR 排名**
 - [NimCritic：动作感知长程进度建模](../wiki/entities/paper-nimcritic.md) — 对操作中的有效推进/失败尝试/破坏回撤显式记账；结合 VLM 物体分段和视频-进度联合 critic 产生曲线与完成判断，适合 Stage 3 的过程评分与 rollout 筛选
 - [Imitator Game](../wiki/entities/paper-imitator-game.md) — L0–L3 意图级模仿基准：成功判据改为**目标等价而非轨迹相似**，L3 功能替代崩溃、未见任务零样本 <13%
 - [SoftVTBench](../wiki/entities/paper-softvtbench.md) — 可变形视触觉任务同时报 Goal Success 与 Safety Success，只看 Goal 会掩盖过压
+- [SafeManip：过程时序安全属性评测](../wiki/entities/paper-safemanip.md) — 在仿真操作轨迹中验证每次被触发的过程安全义务，补齐「只看终态成功」的安全盲区
 - [LIBERO-VPro](../wiki/entities/paper-libero-vpro.md) — 在执行时扰动视觉证据（缺失、延迟、多视角矛盾、场景变化），做 LIBERO 上的闭环视觉鲁棒性基准。
+- [RoboDojo-Mirror：镜面反射干扰对照基准](../wiki/entities/paper-robodojo-mirror.md) — 固定目标与评分接口，用有镜面与非反射挡板对照排除视觉感知失效与直接碰撞混淆
 - [DTU-Bench](../wiki/entities/paper-dtu-bench.md) — 同场景中途改目标；把更新递送、短期满足、终态和副作用分别计分。
 - [X-Harness](../wiki/entities/paper-x-harness.md) — 大规模模拟试验比较 harness 配置；复核配对条件、筛选和复测，而非只看汇总峰值。
 - [PackLab](../wiki/entities/paper-packlab.md) — 把仿真平台、专用多模态模型和分难度评测连在一起，让模型随箱内状态更新选择物体与落点。
@@ -274,13 +271,13 @@ flowchart LR
 - 真机样本不足时，用下注式方法给出区间而不是点估计
 
 ### 推荐读什么
-- [SIMPLE：人形全身移动操作仿真基准](../wiki/entities/paper-loco-manip-161-075-simple.md) — Stage 5 的人形策略 sim↔real 对照；须区分论文 v2 的 16 项与官网的 60 项口径，并核对有限任务的真机迁移证据。
-- [World Models as Unit Tests：代码世界模型做控制程序回归测试](../wiki/entities/world-models-as-unit-tests.md) — 34 个程序的模型内成功率与原模拟器相关 r=0.974，但绝对成功率偏乐观，**尚无物理真机 sim↔real 校准**；作为 Stage 5 的反例边界读。
 - [仿真 vs 真机评测 gap](../wiki/concepts/sim-vs-real-eval-gap.md) — 可复现性 ↔ 代表性代价表与缩小 gap 的三条工程路线
 - [仿真评测基础设施](../wiki/concepts/simulation-evaluation-infrastructure.md) — 把评测当可扩展闭环基建，把迭代速度从墙钟瓶颈换成算力瓶颈的前提条件
 - [Bet4Sim2Real](../wiki/entities/paper-bet4sim2real.md) — 仿真库逐次下注换 anytime-valid 真机性能证书，平均收窄 51.6%；G1/NIST/Go2 回放已开源
 - [RoboLab-120（NVIDIA）](../wiki/entities/robolab.md) — arXiv v4 报告跨策略仿真与 RoboArena 真机排名 Spearman ρ=0.94；它是聚合排名相关，不意味着逐任务或绝对 SR 的可迁移性。
 - [RoboDojo](../wiki/entities/robodojo.md) 的 RealEval 云真机— 标准化真机侧的一种现成答案
+- [SIMPLE：人形全身移动操作仿真基准](../wiki/entities/paper-loco-manip-161-075-simple.md) — Stage 5 的人形策略 sim↔real 对照；须区分论文 v2 的 16 项与官网的 60 项口径，并核对有限任务的真机迁移证据。
+- [World Models as Unit Tests：代码世界模型做控制程序回归测试](../wiki/entities/world-models-as-unit-tests.md) — 34 个程序的模型内成功率与原模拟器相关 r=0.974，但绝对成功率偏乐观，**尚无物理真机 sim↔real 校准**；作为 Stage 5 的反例边界读。
 - [Sim-to-Real 迁移下的策略评测](../wiki/entities/paper-sa-2508-11117-robot-policy-evaluation-for-sim-to-real-transfer.md) · [高斯重建做 real-to-sim 策略评测](../wiki/entities/paper-sa-2511-04665-real-to-sim-robot-policy-evaluation-with-gaussia.md)
 - [Sim2Real 纵深](depth-sim2real.md) · [Real2Sim 纵深](depth-real2sim.md) — 迁移侧与资产侧的展开版
 
@@ -336,6 +333,7 @@ flowchart LR
   - [VLA](depth-vla.md) — 认知/操作成功率评测的主要对象
   - [RL 运动控制](depth-rl-locomotion.md) — 运控指标与跟踪评测
   - [模型架构](depth-model-architecture.md) — 架构改动要靠分层评测证伪，别只看单一成功率
+  - [RSI（递归自我改进）](depth-rsi.md) — 评测基准与不可作弊回归是自改进系统上线前的止损闸门
 
 ## 参考来源
 

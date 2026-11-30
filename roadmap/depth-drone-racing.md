@@ -221,7 +221,7 @@ flowchart LR
 | 真机进入 Split-S 大俯仰角时滤波瞬间发散撞门 | 机体系高频震动叠加高推力打满 IMU 量程上限（~16g） | 加入 [MonoRace](../wiki/entities/paper-monorace-champion-level-drone-racing.md) 式模型预测加速度替补与位置方差膨胀机制 |
 | 轻微擦碰后同一视觉算法突然连串漏门 | TPU 云台偏斜数度导致已知门框地图重投影错位 | 运行基于分割掩码 IoU 的 40 步贝叶斯外参在线微调 |
 | 仿真里跑极快但上真机高频震荡甚至炸电调 | 训练中未建电机一阶滞后、Betaflight 滤波延迟或直接用刚体 Bang-Bang 动作 | 参见 [RL vs GC](../wiki/entities/paper-rl-vs-gc.md) 一阶电机模型与 [Betaflight](../wiki/entities/betaflight.md) Blackbox 调参 |
-| 比较经典几何控制时觉得它远逊 RL，换高前馈轨迹还是跟不住 | 未向几何控制器下发平坦四阶导数前馈 \(\ddot{\mathbf{p}}_d, \boldsymbol{\omega}_d\) 或仍用悬停手调 PD | 参见 [四旋翼微分平坦](../wiki/concepts/quadrotor-differential-flatness.md) 与 [RL vs 几何控制对比](../wiki/comparisons/rl-vs-geometric-control.md) |
+| 比较经典几何控制时觉得它远逊 RL，换高前馈轨迹还是跟不住 | 未向几何控制器下发基于微分平坦性的高阶前馈 \(\ddot{\mathbf{p}}_d, \boldsymbol{\omega}_d, \dot{\boldsymbol{\omega}}_d\)（对应加速度、Jerk 与 Snap）或仍用悬停手调 PD | 参见 [四旋翼微分平坦](../wiki/concepts/quadrotor-differential-flatness.md) 与 [RL vs 几何控制对比](../wiki/comparisons/rl-vs-geometric-control.md) |
 
 ---
 
@@ -246,6 +246,8 @@ flowchart LR
   - [传统模型控制](depth-classical-control.md) — MPC、LQR 与非线性最优控制通用底座
   - [Sim2Real](depth-sim2real.md) — 系统辨识、域随机化与执行器延迟校准深度展开
   - [安全控制](depth-safe-control.md) — CBF 与安全滤波器保障硬安全边界
+  - [导航（Navigation）](depth-navigation.md) — 未知环境 SLAM 与通用局部规划对照
+  - [双/多机器人协作](depth-multi-robot-collaboration.md) — Stage 6 多机竞速避碰（SwarmNxt / Quad-Swarm-RL / Crazyswarm2）的多主体协作底座
 
 ## 参考来源
 

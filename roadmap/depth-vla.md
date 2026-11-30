@@ -55,8 +55,6 @@ flowchart LR
 - 用 [LeRobot](../wiki/entities/lerobot.md) 跑通一个现成策略的推理 demo（只推理、不训练）
 
 ### 推荐读什么
-
-- [Robot Weight Debugging｜让语言模型直接稀疏编辑机器人策略权重](../wiki/entities/paper-robot-weight-debugging-2611-09376.md) — 该研究以语言模型驱动的稀疏词嵌入行编辑，在不进行梯度再训练、也不补充机器人示范的前提下改善已掌握技能与不同指令措辞的匹配。（原文 arXiv:2611.09376；详见开放和实测边界）。
 - [VLM / VLN / VLA / VLX / 世界模型分类学](../wiki/comparisons/vlm-vln-vla-vlx-world-model-taxonomy.md)
 - [VLA 全生命周期综述（2611.18372）](../wiki/entities/paper-vla-lifecycle-survey-2611-18372.md) — Stage 0 先用模型四轴、训练两轴、部署一轴统一选型语言，并核对成功率、鲁棒性与硬件时延口径。
 - [Foundation Policy](../wiki/concepts/foundation-policy.md) — VLA 的母概念页
@@ -91,7 +89,6 @@ flowchart LR
 - 同一任务上对比 ACT 与 Diffusion Policy 的成功率与推理延迟
 
 ### 推荐读什么
-
 - [Robot Policies：从模仿学习到 Token VLA](../wiki/overview/robot-policies-il-to-token-vla.md) — 从观测闭环、BC/ACT/PPO 到动作 token 与连续动作头的前置串讲（课件全文待核读）。
 - [Action Chunking](../wiki/methods/action-chunking.md) 与 [BC with Transformer](../wiki/methods/bc-with-transformer.md)
 - [Diffusion Policy](../wiki/methods/diffusion-policy.md) 与 [Diffusion Model](../wiki/concepts/diffusion-model.md)
@@ -123,20 +120,17 @@ flowchart LR
 - 用 LoRA 把一个小 VLA 微调到自己的数据上，记录数据量–成功率曲线
 
 ### 推荐读什么
-- [ELMO](../wiki/entities/paper-elmo-dynamic-action-chunking.md) — 按语义动态分段动作，观察条件解码器与高层计划联合训练。
-
-
-- [Xbotics 第11讲：VLA 模型导览](../wiki/entities/xbotics-handbook-lecture-11.md) — 配合第 8 讲的闭环例子，按动作接口和评测口径比较 OpenVLA 与 π₀ 家族。
-
-- [stereovlm](../wiki/entities/paper-stereovlm.md) — 标定双目几何与视觉语言骨干的空间推理。
-- [WALL-OSS-1.0：原生 VLA 预训练与多分支动作生成](../wiki/entities/wall-oss-1-0.md) — 自变量 Qwen3.5 原生语言/视觉/动作预训练，Action Expert + RTC、Lite/Nano/Gen/AR 家族；区分 312 项零样本真机 55.1% 与 X2Real 仿真 67.55 分，API 可申请但 1.0 代码/权重未核实。
-- [BiCAT：双臂协调动作分词](../wiki/entities/paper-bicat.md) — 共享 token 原语、跨臂注意力与两块动作预测，补齐离散动作接口。
 - [VLA](../wiki/methods/vla.md) 与 [VLA 知识链汇总](../wiki/overview/hub-vla.md) — 主线索引页
 - [VLA / 世界模型 14 篇阅读路线](../wiki/overview/vla-wm-reading-roadmap-14-papers-technology-map.md) — CLIP→RT→OpenVLA→π₀ + 四篇 WM，每篇独立 `paper-*`
 - [Robotics Transformer（RT 系列）](../wiki/methods/robotics-transformer-rt-series.md)、[RT-1](../wiki/entities/paper-rt-1.md)、[RT-2](../wiki/entities/paper-rt-2.md)、[OpenVLA](../wiki/entities/paper-openvla.md)、[Octo](../wiki/entities/paper-octo.md)
 - [π0](../wiki/entities/paper-pi0.md) 与 [π0.7](../wiki/methods/pi07-policy.md)
 - [StarVLA-α](../wiki/entities/paper-starvla-alpha.md) — 强 VLM 加轻量动作头的受控基线，区分 specialist、generalist 与不同本体的评测协议。
 - [SayCan](../wiki/entities/paper-saycan.md) 与 [DIAL 指令增强](../wiki/methods/dial-instruction-augmentation.md)
+- [Xbotics 第11讲：VLA 模型导览](../wiki/entities/xbotics-handbook-lecture-11.md) — 配合第 8 讲的闭环例子，按动作接口和评测口径比较 OpenVLA 与 π₀ 家族。
+- [ELMO](../wiki/entities/paper-elmo-dynamic-action-chunking.md) — 按语义动态分段动作，观察条件解码器与高层计划联合训练。
+- [stereovlm](../wiki/entities/paper-stereovlm.md) — 标定双目几何与视觉语言骨干的空间推理。
+- [WALL-OSS-1.0：原生 VLA 预训练与多分支动作生成](../wiki/entities/wall-oss-1-0.md) — 自变量 Qwen3.5 原生语言/视觉/动作预训练，Action Expert + RTC、Lite/Nano/Gen/AR 家族；区分 312 项零样本真机 55.1% 与 X2Real 仿真 67.55 分，API 可申请但 1.0 代码/权重未核实。
+- [BiCAT：双臂协调动作分词](../wiki/entities/paper-bicat.md) — 共享 token 原语、跨臂注意力与两块动作预测，补齐离散动作接口。
 - [InternVLA-A1.5](../wiki/entities/paper-internvla-a15-unified-vla.md) — 2026 主线前沿对照：统一理解 + 潜式前瞻 + flow matching 动作的单一 MoT 框架，组合泛化与长程执行显著超 π₀.₅；`InternRobotics/InternVLA-A1` `main` 分支与 HF `InternRobotics/internvla-a15` 已开源（CC BY-NC-SA 4.0）
 - [LingBot-VLA](../wiki/entities/lingbot-vla.md) — Qwen2.5-VL-3B + flow 动作头，2 万小时双臂真机预训练；开源 4B 权重与 LeRobot v3.0 后训练栈，RoboTwin 仿真领先 π₀.₅
 - [KUAVO-VLA-1.0](../wiki/entities/kuavo-vla-1.md) — 乐聚基于 LingBot-VLA-2.0（6B）在 680 h / 100 任务上重训的工业人形垂域模型，25 任务评测达 48.3% SR / 74.5% PS；`LeTools-Learning` 已开源，24 页技术报告与官网已公开，HF 模型与数据 `gated: auto` 需申请审核
@@ -179,20 +173,20 @@ flowchart LR
 - 对比"有 / 无人类视频预训练"的下游微调差距（读论文实验即可）
 
 ### 推荐读什么
-- [PI 人视频到机器人迁移 / π₀.₅ + ego](../wiki/entities/paper-pi-human-to-robot.md) — 50:50 人机共微调；预训练多样性决定人类示范能否迁移，四任务细分评测指标；本文实验未开源。
-- [Awaken-HI：全身人类经验扩展人形 VLA](../wiki/entities/paper-awaken-hi.md) — 50K h 人体视觉与全身运动共同监督共享动作专家；在固定 T800 后训练后验证 Scaling 与移动操作，注意 HF 只公开样例、代码/权重待发布。
-- [ScaleVLA：552B 视觉语言骨干的动作化](../wiki/entities/paper-scalevla-2611-21607.md) — 对照十条演示 LIBERO-Goal 87.8%、LIBERO-PRO 45.1% 与单动作块 216 ms，分别核查规模、少样本与推理硬件。
-- [SALA](../wiki/entities/paper-sala-latent-actions.md) — 人类视频潜在动作的无配对语义对齐，连接机器人控制锚点与预/后训练扩展
 - [VLA 开源复现全景 2025](../wiki/overview/vla-open-source-repro-landscape-2025.md)
 - [具身数据金字塔综述](../wiki/entities/paper-data-pyramid-embodied-manipulation.md) — 五层数据生态 × 六维属性的类目级坐标系；「该补哪一层数据」的选型框架
 - [EgoScale](../wiki/methods/egoscale.md)、[HumanNet](../wiki/entities/humannet.md)、[mimic-video](../wiki/methods/mimic-video.md)
 - [World Action Models（WAM）](../wiki/concepts/world-action-models.md) 与 [Pelican-Unified 1.0](../wiki/methods/pelican-unified-1.md)
 - [DeFI](../wiki/methods/defi-decoupled-dynamics-vla.md) 与 [具身 Scaling Laws](../wiki/concepts/embodied-scaling-laws.md)
+- [PI 人视频到机器人迁移 / π₀.₅ + ego](../wiki/entities/paper-pi-human-to-robot.md) — 50:50 人机共微调；预训练多样性决定人类示范能否迁移，四任务细分评测指标；本文实验未开源。
+- [Awaken-HI：全身人类经验扩展人形 VLA](../wiki/entities/paper-awaken-hi.md) — 50K h 人体视觉与全身运动共同监督共享动作专家；在固定 T800 后训练后验证 Scaling 与移动操作，注意 HF 只公开样例、代码/权重待发布。
+- [ScaleVLA：552B 视觉语言骨干的动作化](../wiki/entities/paper-scalevla-2611-21607.md) — 对照十条演示 LIBERO-Goal 87.8%、LIBERO-PRO 45.1% 与单动作块 216 ms，分别核查规模、少样本与推理硬件。
+- [SALA](../wiki/entities/paper-sala-latent-actions.md) — 人类视频潜在动作的无配对语义对齐，连接机器人控制锚点与预/后训练扩展
 - [Xiaomi-Robotics-1](../wiki/entities/xiaomi-robotics-1.md) — 10 万小时 embodiment-free UMI 预训练 + 跨本体后训练，验证数据/模型规模双向可预测 scaling；`XiaomiRobotics/Xiaomi-Robotics-1`（Apache-2.0）已开源 5B 权重与评测/后训练代码，10 万小时预训练管线未公开
 - [JoyAI-RA 0.5](../wiki/entities/paper-joyai-ra-05.md) — VLWA：latent-action 隐式对齐吃无标签人视频 + 130-D 规范动作显式对齐吃可靠轨迹，双通道监督把人视频当主缩放轴；AgiBot G1 真机 seen 92.0/unseen 75.5 大幅超 π₀.₅（74.0），人视频缩放在最大测试规模仍未见饱和；确认未开源
 - [ACE-Data-0](../wiki/entities/paper-ace-data-0.md) — 真实家居双尺度同步度量 HOI/HSI（ego/exo/运动/物体/音频/触觉）；150 h 中规模高保真人类演示层，与 EgoScale/RekaDaily「拼小时」互补；HF 数据集 API 已设为公开非门控（`gated: false`，约 22.18 TB），README 仍留旧 Coming Soon 标记；训练代码未见
 - [RoboEdit](../wiki/entities/paper-roboedit.md) — 把人类操作 RGB 视频编辑为物理 plausible 机器人视频 + 3D hand states，自动构造 14M 帧 RoboEdit-14M（7 种本体）；编辑 SOTA + 真机 Franka 下游控制；`v4` 增补项目页 `roboedit.github.io`，仍无公开代码/数据仓
-- [Ego2Robot](../wiki/entities/paper-ego2robot.md) — 第一人称人视频经重定向 + 臂合成 + 三级质检，合成 15 形态 18,561 h 机器人数据；与真机共训提升 RoboTwin 解耦 OOD；管线未开源
+- [Ego2Robot](../wiki/entities/paper-ego2robot.md) — 第一人称人视频经重定向 + 臂合成 + 三级质检，合成 15 形态 18,561 h 机器人数据；与真机共训提升 RoboTwin 解耦 OOD；合成管线、LeRobot 转换与 RoboTwin 评测代码已在官方仓开源，完整 18,561 h 合成数据与权重仍未公开
 - [Spirit-v1.5](../wiki/entities/cn-os-spirit-v1-5.md) — [千寻智能](../wiki/entities/spirit-ai.md)开源操作基础模型（`Qwen3-VL-4B` + 18 层 `BaseDiT`，MIT 代码 / Apache-2.0 HF 权重）；主打非脚本 Open-Ended Diverse Collection 替代 Clean Data，微调未见任务所需迭代步数减少 40% 并曾登 RoboChallenge Table30 榜首（预训练全量语料未公开）
 
 ### 学完输出什么
@@ -219,11 +213,8 @@ flowchart LR
 - 用行为树把 2–3 个 VLA 技能串成一个长时程任务，观察失败恢复逻辑
 
 ### 推荐读什么
-
-
 - [Xbotics 第12讲：VLA 微调实战](../wiki/entities/xbotics-handbook-lecture-12.md) — 结合仿真与硬件部署检查数据和模型输出，而非只看训练损失。
 - [Embo-Harness: Towards Understanding Frontier-Model-as-Policy Harness](../wiki/entities/paper-embo-harness.md) — 模型直接作为策略时，比较视觉输入、动作接口和辅助 VLA 的贡献。
-
 - [intrinsic-core](../wiki/entities/intrinsic-core.md) — 本地运行时、硬件抽象和工业部署接口的工程参考。
 - [Dobot Nexus](../wiki/entities/dobot-nexus.md) — 对照 π0/π0.5 训练、Artifact 导出与 14 维部署接口；不要把路线图中的 WAM 当成现有运行能力。
 - [PGX：人形长程任务的物理接地执行](../wiki/entities/paper-pgx-2611-26596.md) — 对照「单个 VLA 承担全任务」：谓词 FSM 负责阶段与恢复，WCL 负责位置精度，同权重 GR00T 咖啡任务 C0 35%→80%；源码暂无公开入口。
@@ -263,16 +254,14 @@ flowchart LR
 - [ReflexVLA](../wiki/entities/paper-reflexvla.md) — ReflexBench 六任务延迟感知评测 + 1B VLA（冻结 DINOv3 未来预测 + 时序融合骨干 + CUDA Graph）；均值 50.4%、LIBERO 97.2%；`LxRoboticsLab/ReflexBench` 基准与数据已开源（BSD-3），策略代码录用后开放
 - [FlashVLA](../wiki/entities/paper-flashvla.md)（UCSD/MIT）— 给流匹配 VLA 接上交错噪声缓冲 + chunk 级因果注意力，稳态每步吐一块动作，同时压低逐步延迟与异步观测错配；LIBERO 异步 2.43×（96.9%→97.8%）；`z-lab/flashvla` 算法/仿真评测与 HF `π₀.₅` 权重已开源（不含 Franka 实机驱动与 Gello 数据）
 - [Legato](../wiki/entities/paper-legato.md)（RSS 2026 · 上交/千寻/清华等）— 训练期以动作–噪声混合与重塑速度场目标学会三段调度动作延续，异步部署时无需推理期 VJP 反向传播、真机 $\pi_{0.5}$ / GR00T N1.6 抑制块间模态切换并缩短执行时间（MIT 仅开源 `Legato-kinetix` 2D 仿真实现）
+- [SequenceLink](../wiki/entities/sequencelink.md) — 面向广域网的机器人策略推理数据面，公开端侧观测上传、远端推理与按剩余动作时间约束的多机批处理
 - [Query：操作 VLA 架构选型](../wiki/queries/manipulation-vla-architecture-selection.md)
-
 - [TipDex-VTLA](../wiki/entities/paper-tipdex-vtla.md) — 2 Hz 慢端上下文与 30 Hz 快触觉细化，按执行时间保护已提交动作；适合接触丰富操作的可靠性闭环。
 
 ### 加速方法与闭环延迟选型
 
 - [RePace](../wiki/entities/paper-repace-demonstration-speedup.md) — 离线重新分配示范速度，使策略少走步；不同于推理提速，需同时读成功率及成功步数。
-
 - [FastRoverVLA](../wiki/entities/paper-fastrovervla.md) — 免训练动作缓存、每步速度–曲率对齐与写回；对照冻结预测重放和串行实际请求，尚无闭环驾驶验证。
-
 - [VLA 加速 25 法：模型内部、异步执行、动作头与云边协同](../wiki/comparisons/vla-acceleration-25-methods-2026.md) — 按耗时位置选择优化层，保留硬件、动作可用延迟、任务完成时间与成功率的可比口径（Turing Post 2026-11-22 原文策展）。
 
 ### 学完输出什么
@@ -283,13 +272,13 @@ flowchart LR
 
 ## Stage 5 进阶方向
 
-- [2026年11月上半月具身智能九篇技术地图](../wiki/overview/embodied-trends-2026-11-h1.md) — 按原语规划、视角鲁棒、动力学表征与遮挡推演选读；统计仅援引原作者。
-
-
 ### 前置知识
 - Stage 4 内容
 
 **方向 A：RL 微调与自改进**
+- [2026年11月上半月具身智能九篇技术地图](../wiki/overview/embodied-trends-2026-11-h1.md) — 按原语规划、视角鲁棒、动力学表征与遮挡推演选读；统计仅援引原作者。
+- [Agentic Robotics 六条研究路线对照](../wiki/comparisons/agentic-robotics-six-paths-2026.md) — 将决策层、策略学习、全身控制、触觉与 Real2Sim 六项成果按接口与开放边界横向定位。
+- [Robot Weight Debugging｜让语言模型直接稀疏编辑机器人策略权重](../wiki/entities/paper-robot-weight-debugging-2611-09376.md) — 事后推理/调试对照：语言模型驱动稀疏词嵌入行编辑，在不进行梯度再训练、也不补充示范的前提下改善已掌握技能与不同指令措辞的匹配（原文 arXiv:2611.09376；详见开放和实测边界）。
 - [CLARE：VLA 适配器持续学习](../wiki/entities/paper-clare-continual-vla.md) — 对照以分阶段示范而非 RL 学习新技能的路线：保留旧参数与按观测切换，分别评估新任务学习、旧任务遗忘和路由额外耗时。
 - [RoboEval 冠军方案：离策略 RL 与在线推理调优](../wiki/entities/paper-roboeval-solution.md) — RDS 评分优势、共享 critic、Thompson 调参及失败恢复；仿真八项双臂任务的后训练实例。
 - [π*₀.₆ / RECAP：VLA 从自主经验中学习](../wiki/entities/paper-rcl-2511-14759-0-6-a-vla-that-learns-from-experience.md) — 离线 RL 预训练 + 真机 rollout/人工纠正 + 分布式价值函数与优势条件；用成功率及每小时成功次数同时衡量专精效果（官方完整训练代码未开放）。
@@ -338,6 +327,9 @@ flowchart LR
   - [具身数据](depth-embodied-data.md) — 跨具身语料与配比
   - [ICL](depth-icl.md) — 不动权重的上下文适应
   - [模型架构](depth-model-architecture.md) — 横切视角：token 化方案、动作头形式与时延预算怎么选
+  - [扩散与流匹配策略](depth-robotics-diffusion-dit-flow.md) — DP / DiT / Flow Matching 动作生成演进专题
+  - [跨本体迁移](depth-cross-embodiment.md) — 统一动作–状态接口与多本体混训机制
+  - [RSI 递归自我改进](depth-rsi.md) — 真机部署后的持续自改进与验证锚闭环
 
 ## 参考来源
 

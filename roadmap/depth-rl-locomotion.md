@@ -118,13 +118,13 @@ flowchart LR
 - 调一调 reward weight 看看对步态的影响
 
 ### 推荐读什么
-- [XSoma：可微世界模型的 G1 粗糙地形速度跟踪](../wiki/entities/paper-xmimic-xsoma-2611-20452.md) — 联合论文中的 locomotion 部分，四卡 H100 训练约 0.77 分钟达 Holosoma 指标；不包含启动/编译与真机部署。
 - "Emergence of Locomotion Behaviours in Rich Environments" (Heess et al., 2017)
 - [legged_gym](../wiki/entities/legged-gym.md) 与 [Isaac Lab](../wiki/entities/isaac-lab.md)（实体页 + 官方代码）
 - [RSL-RL](../wiki/entities/rsl-rl.md)（ETH RSL × NVIDIA）— legged_gym / Isaac Lab / mjlab 默认后端的那一份 GPU PPO 实现，PPO 与蒸馏共用同一套 runner 抽象；读它才知道训练脚本里几行 runner 配置到底在做什么，可选 BF16 autocast 单次 update 2.39×、显存 −33%；BSD-3-Clause 已开源
 - [Reward Design](../wiki/concepts/reward-design.md)
 - [Query：locomotion reward 设计指南](../wiki/queries/locomotion-reward-design-guide.md)
 - [Query：Humanoid RL Cookbook](../wiki/queries/humanoid-rl-cookbook.md) — 观测/动作空间、超参与训练技巧速查
+- [XSoma：可微世界模型的 G1 粗糙地形速度跟踪](../wiki/entities/paper-xmimic-xsoma-2611-20452.md) — 联合论文中的 locomotion 部分，四卡 H100 训练约 0.77 分钟达 Holosoma 指标；不包含启动/编译与真机部署。
 - [FDDC](../wiki/entities/paper-fddc.md) — 把 capture point 改写成支撑足相对、机载可重构的动态 CoM 观测直接进 actor，配人体科学奖励（MoS/TTB/踝→膝 rate）；单腿平衡基准 Perfect 95.6%，八个通用 SOTA（含 SONIC）均 0%，去掉动态 CoM 观测掉 40 pt；G1 无蒸馏部署，宣称开源但入库日无 URL
 - [SGS（Success-Guided Sampling）](../wiki/entities/paper-sgs-2610-12465.md) — PPO 外层按配置近期成功率自适应 reset 采样，聚焦策略能力前沿（四足多地形）
 - [HuMBLE](../wiki/entities/paper-humble-human-motion-driven-behavior.md) — 人体步态蒸馏为本体感知 + SE(2) 速度指令策略，再双任务 RL 扩展全向可控；Atlas / G1 验证
@@ -247,6 +247,7 @@ flowchart LR
 | Stage 2 | RL + locomotion 方法 | [Reinforcement Learning](../wiki/methods/reinforcement-learning.md) |
 | Stage 3 | RL + 控制组合 | [Whole-Body Control](../wiki/concepts/whole-body-control.md) |
 | Stage 4 | Sim2Real | [Sim2Real](../wiki/concepts/sim2real.md) |
+| Stage 5 | 进阶方向 | [楼梯与障碍 Locomotion](../wiki/tasks/stair-obstacle-perceptive-locomotion.md) · [Loco-Manipulation](../wiki/tasks/loco-manipulation.md) |
 
 ## 和其他页面的关系
 

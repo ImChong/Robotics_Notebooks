@@ -19,7 +19,7 @@ flowchart LR
   S6["<b>Stage 6</b><br/>仿真、实车、安全与落地<br/><em>F1TENTH / BARC / CBF / Sim2Real</em>"]
 
   S0 --> S1 --> S2 --> S3 --> S5 --> S6
-  S0 --> S4 --> S5
+  S1 --> S4 --> S5
   S3 <-->|附着极限判别与平滑过渡| S4
   S6 -.->|实测轮胎与摩擦系数校准| S0
 
@@ -247,6 +247,7 @@ flowchart LR
   - [导航（Navigation）](depth-navigation.md) — 户外移动定位、SLAM 与一般局部规划对照
   - [Sim2Real](depth-sim2real.md) — 从仿真系统辨识、延迟对齐到硬件在环上线清单
   - [安全控制](depth-safe-control.md) — CBF 与安全过滤层设计
+  - [双/多机器人协作](depth-multi-robot-collaboration.md) — 多车对抗超车博弈走廊与群体协调安全边界对照
 
 ## 参考来源
 

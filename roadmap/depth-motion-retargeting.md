@@ -167,19 +167,19 @@ flowchart LR
 - 四足方向：先做空间重定向（足端 + 基座关键点，按腿长比例缩放），检查 trot / pace 的接触相位是否被保留，再用时间缩放把峰值关节速度压回机器人可执行范围——把 STMR 的 SMR/TMR 拆解亲手走一遍
 
 ### 推荐读什么
-- [MotionSkill：单视频跨机体运动参考](../wiki/entities/paper-motionskill-cross-embodiment.md) — 区分共享参考与逐机体训练的低层策略。
-- [单图场景接触引导重定向](../wiki/entities/paper-rgb-scene-contact-retargeting.md) — 在人体源端和机器人足底两次修正接触几何。
 - [GMR](../wiki/methods/motion-retargeting-gmr.md)、[NMR](../wiki/methods/neural-motion-retargeting-nmr.md)、[ReActor](../wiki/methods/reactor-physics-aware-motion-retargeting.md) — 三条代表路线
 - [GMR vs NMR vs ReActor 选型对比](../wiki/comparisons/gmr-vs-nmr-vs-reactor.md) — 谱系主入口
 - [DynaRetarget / SBTO](../wiki/methods/dynaretarget-sbto-motion-retargeting.md) 与 [SPIDER](../wiki/methods/spider-physics-informed-dexterous-retargeting.md) — 物理感知扩展
+- [MotionSkill：单视频跨机体运动参考](../wiki/entities/paper-motionskill-cross-embodiment.md) — 区分共享参考与逐机体训练的低层策略。
+- [单图场景接触引导重定向](../wiki/entities/paper-rgb-scene-contact-retargeting.md) — 在人体源端和机器人足底两次修正接触几何。
 - [Contact-Anchored Retargeting](../wiki/entities/paper-contact-anchored-retargeting-residual-dexterous.md) — 先用物理残差学习补全人类示范接触，再按接触位置和顺序重定向到机器人手，最后修复动力学可行性。
 - [KDMR](../wiki/entities/paper-kdmr.md) — GRF 锚定多接触全身轨迹优化（CasADi + Pinocchio），把 heel–toe 接触日程与动力学/无滑约束一并写进 NLP；相对 GMR 下游跟踪误差降约 27–47%（Walk/Twister），G1 零样本部署；宣称发表时开源，截至入库日无官方代码
 - [SPARK](../wiki/entities/paper-spark-skeleton-aligned-retargeting.md) — 先校准 human URDF 骨架再 IK，再经 KTO→ID→KDTO 渐进轨迹优化补力矩监督；多机型 IK 误差相对 GMR 降 65–83%，G1 side flip 上 KDTO+T 显著加速 BeyondMimic 收敛；未开源
 - [Shooting for Contact / DSMS](../wiki/entities/paper-shooting-for-contact.md) — 接触隐式直接仿真多重打靶，无需预设接触时刻表即可把运动学参考精炼为动力学可行轨迹；backflip 落地成功率与 DynaRetarget 同档（98.7%），较 OmniRetarget（9.3%）高一个数量级，G1 零样本爬行/180° 跳转；trajopt/MPC 已开源
-- [CoRe](../wiki/entities/paper-core.md) 与 [RMR](../wiki/entities/paper-rmr.md)（Humanoids 2025 / IROS 2025）— CoRe 用"几何映射→接触感知精炼→RL 跟踪"三段分工把脚滑/浮空/过加速当参考层问题处理；RMR 提供"先统一源骨架、再映射"的上游两段式，支撑 RGB 视频实时闭环，其实现并入 CoRe v0.1.0 的 DMR 模块；软件 [core-retarget v0.1.0](../wiki/entities/paper-core.md) 部分开源（Apache-2.0，重定向+精炼可跑，T2M 与 RL 训练未随仓发布）
+- [CoRe](../wiki/entities/paper-core.md) 与 [RMR](../wiki/entities/paper-rmr.md)（Humanoids 2025 / IROS 2025）— CoRe 用"几何映射→接触感知精炼→RL 跟踪"三段分工把脚滑/浮空/过加速当参考层问题处理；RMR 提供"先统一源骨架、再映射"的上游两段式，支撑 RGB 视频实时闭环，其实现并入 CoRe v0.1.0 的 DMR 模块；软件 `core-retarget v0.1.0` 部分开源（Apache-2.0，重定向+精炼可跑，T2M 与 RL 训练未随仓发布）
 - [OmniRetarget](../wiki/entities/paper-hrl-stack-03-omniretarget.md) 与 [Retargeting Matters](../wiki/entities/paper-hrl-stack-01-retargeting-matters.md) — 交互保留与重定向质量对下游的影响
 - [WARP](../wiki/entities/paper-warp-whole-body-retargeting.md)（Georgia Tech）— 闭式 c-SEW + lazy mobile-base，把 Meta Quest 离线人类全身演示转为精确、一致、可开环回放的动作，支撑 RB-Y1 零样本全身移动操作 BC；代码未列
-- [UMR](../wiki/entities/paper-umr-unified-motion-retargeting.md)（HKUST-GZ / 诺亦腾 / 汉阳大学）— 把人–机对应从"手写关键点表"改成规范 T-pose 上学到的稠密点云索引对应，同一套点对同时传表面位姿与接触向量，换源换机主要复用对应而非重画映射；LAFAN1 全局体段误差低于 GMR，接触任务关节误差相对 OmniRetarget 约 −40–56%，G1 真机旋踢/捡球/爬楼；代码待发布
+- [UMR](../wiki/entities/paper-umr-unified-motion-retargeting.md)（HKUST-GZ / 诺亦腾 / 汉阳大学）— 把人–机对应从"手写关键点表"改成规范 T-pose 上学到的稠密点云索引对应，同一套点对同时传表面位姿与接触向量，换源换机主要复用对应而非重画映射；LAFAN1 全局体段误差低于 GMR，接触任务关节误差相对 OmniRetarget 约 −40–56%，G1 真机旋踢/捡球/爬楼；官方代码（[hanyang9/UMR](https://github.com/hanyang9/UMR)）与 UMR Studio 已开源
 - [STMR 四足时空重定向](../wiki/entities/stmr-quadruped-retargeting.md) — 四足支线主入口，见下节
 - [DTMR｜面向腿式机器人的稠密时间动作重定向](../wiki/entities/paper-dense-temporal-motion-retargeting.md) — SoMa-RT 动作参考后接 GPU 并行 MPPI，在每个控制步联合优化关节控制与参考相位；对照 STMR 的分段时序优化，适合高动态跳跃和时间局部伸缩。
 - [STR](../wiki/entities/paper-str-spatiotemporal-retargeting.md) — 时空重定向：把重定向精度集中分配给任务关键帧、关键身体部位与物体接触，再训练接触感知人形控制
@@ -349,6 +349,7 @@ flowchart LR
   - [动作生成](depth-motion-generation.md) — 合成动作再折算到本体
   - [BFM](depth-bfm.md) — 跟踪与行为先验依赖重定向质量
   - [具身数据](depth-embodied-data.md) — 数据金字塔里「人 → 本体」的折算段
+  - [跨本体迁移](depth-cross-embodiment.md) — 人→机迁移与跨形态复用依赖重定向的动作与接触接口
 
 ## 参考来源
 

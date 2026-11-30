@@ -130,7 +130,7 @@ flowchart LR
 
 ### 前置知识
 - Stage 1–2 内容
-- [模仿学习纵深](depth-imitation-learning.md) Stage 0–1 水平（知道参考动作怎么进 RL）
+- [模仿学习纵深](depth-imitation-learning.md) Stage 0–2 与 Stage 4 水平（知道参考动作经重定向与对抗技能学习进入 RL）
 
 ### 核心问题
 - 闭环踢球 vs 预设轨迹踢球：接近过程中球在动，出脚时机与力度怎么在线修正

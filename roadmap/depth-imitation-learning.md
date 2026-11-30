@@ -122,10 +122,10 @@ flowchart LR
 - 观察迁移后动作的可行性（关节限位、自碰撞、地面穿透）
 
 ### 推荐读什么
-- [DexLink](../wiki/entities/paper-dexlink-chained-hand-object-poses.md) — 从稀疏手物模板重定向并串接参考，残差学习负责闭环修正。
 - [Motion Retargeting](../wiki/concepts/motion-retargeting.md) 与 [Motion Retargeting Pipeline](../wiki/concepts/motion-retargeting-pipeline.md)
 - [GMR vs NMR vs ReACTOR 重定向方案对比](../wiki/comparisons/gmr-vs-nmr-vs-reactor.md)
 - [人形参考动作数据集对比](../wiki/comparisons/humanoid-reference-motion-datasets.md)
+- [DexLink](../wiki/entities/paper-dexlink-chained-hand-object-poses.md) — 从稀疏手物模板重定向并串接参考，残差学习负责闭环修正。
 - "ASE: Adversarial Skill Embeddings" (Peng et al., 2022) — 有 retargeting pipeline 描述
 
 ### 学完输出什么
@@ -266,6 +266,7 @@ flowchart LR
 | Stage 3 | Diffusion Policy | [Diffusion Policy](../wiki/methods/diffusion-policy.md) |
 | Stage 4 | Skill Embedding | [ASE](../wiki/methods/ase.md) |
 | Stage 5 | Sim2Real | [Sim2Real](../wiki/concepts/sim2real.md) |
+| Stage 6 | 进阶方向 | [Mimic-Video](../wiki/methods/mimic-video.md) · [BeyondMimic](../wiki/methods/beyondmimic.md) |
 
 ## 和其他页面的关系
 
@@ -277,6 +278,8 @@ flowchart LR
   - [具身数据](depth-embodied-data.md) — 示范清洗、聚合与配比
   - [接触操作](depth-contact-manipulation.md) — IL 在精细接触任务上的主战场
   - [模型架构](depth-model-architecture.md) — 横切视角：动作头从单步回归到 chunk 与扩散的选型
+  - [扩散与流匹配策略](depth-robotics-diffusion-dit-flow.md) — Action Chunking + DiT / Flow Matching 动作头深入
+  - [双/多机器人协作](depth-multi-robot-collaboration.md) — 双臂与多机协调模仿及交接
 
 ## 参考来源
 

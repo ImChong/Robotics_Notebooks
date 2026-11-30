@@ -88,24 +88,22 @@ flowchart LR
 - 搭一个最小采集台账：每条 episode 记录操作者、场景、本体、失败原因，为 Stage 2 的过滤留下依据
 
 ### 推荐读什么
-
-- [Xbotics 第9讲：操作数据闭环](../wiki/entities/xbotics-handbook-lecture-09.md) — 从 SO-101 遥操作到 LeRobot episode 及回放质检。
-
-- [机器人训练数据市场：2027 展望](../wiki/comparisons/robotics-training-data-market-2027.md) — 从访谈价格、设备证据到试采验收，明确有效小时和闭环收益。
 - [Query：人形机器人数据采集产业地图](../wiki/queries/humanoid-robot-data-collection-landscape.md) — 六条范式，提到的项目/论文各有一页；本阶段的全景页
 - [操作任务演示数据收集指南](../wiki/queries/demo-data-collection-guide.md) · [灵巧操作数据采集指南](../wiki/queries/dexterous-data-collection-guide.md) — 硬件选型、质量保障与常见陷阱
+- [数据手套 vs 视觉遥操作](../wiki/comparisons/data-gloves-vs-vision-teleop.md) — 灵巧采集的选型对照
+- [Xbotics 第9讲：操作数据闭环](../wiki/entities/xbotics-handbook-lecture-09.md) — 从 SO-101 遥操作到 LeRobot episode 及回放质检。
+- [EgoScale](../wiki/methods/egoscale.md) · [EgoMimic](../wiki/entities/paper-ego-03-egomimic.md) — 第一视角人视频作为可缩放监督源
+- [机器人训练数据市场：2027 展望](../wiki/comparisons/robotics-training-data-market-2027.md) — 从访谈价格、设备证据到试采验收，明确有效小时和闭环收益。
 - [Panthera-HT 六轴主从遥操平台](../wiki/entities/cn-os-panthera-ht-main.md) — Stage 1 的硬件与 LeRobot 数据采集实例，可观察关节/相机时间对齐与有效样本率
 - [HALO：人机对齐的全身移动操作示教](../wiki/entities/paper-halo-2611-16439.md) — Stage 1 直接牵引与自然步行的机器人在环采集：2.3 N 低阻力平台 + 后处理部署对齐；与 UMI 等无机器人示教的动作映射成本对照
 - [YMate RoboGene：FZMotion 多模态数据采集系统](../wiki/entities/ymate-robogene-data-collection.md) — 商用多工位同步采集与清洗验收入库；动作重定向及仿真策略训练属于配套 RoboMaster，公开网页未给可运行源码
 - [Figure 穿戴式示教数据采集申请](../wiki/entities/patent-figure-portable-data-collection-us20260364774a1.md) — 用一套穿戴接口支持无机器人记录和在环遥操，分别记录原始人动作、映射目标和真机反馈。
 - [Nimo Robotics N1 Glove / D1 Hand](../wiki/entities/nimo-robotics-contact-intelligence.md) — 匹配运动学的专家示教与视觉/触觉/声音接触操作数据思路；数据采样率与开放性尚待官方原文证实。
-- [数据手套 vs 视觉遥操作](../wiki/comparisons/data-gloves-vs-vision-teleop.md) — 灵巧采集的选型对照
 - [ITW-Ego Plus：真实场景按需采集模态](../wiki/entities/itw-ego-plus.md) — Sol 第一视角配 Body/Wrist/Exo/Touch/Sound 选配，按遮挡、全身运动和接触监督缺口选型；未公布完整 schema / 许可，勿把 HiPHI 规模当作 Plus 规模
 - [GenRobot DAS 2.0](../wiki/entities/genrobot-das-2-0.md) — 按任务选择头戴视觉、腕部近景和手部触觉；先核对设备代际与实际输出字段，不把新硬件规格套到旧版 [Gen-HumanEgo](../wiki/entities/gen-human-ego-dataset.md) 公开 MCAP 数据
 - [HandUMI](../wiki/entities/handumi.md) · [BifrostUMI](../wiki/entities/paper-bifrost-umi.md) — 无机器人示教接口的夹爪侧与人形全身侧两种形态
 - [ACE-Data-0](../wiki/entities/paper-ace-data-0.md) — 把真实家居做成时空校准录制工作室（150 h / 17M 帧 / 75k episodes）的场景化采集样本
 - [HumanCOIN：注视/肌电/脑电分层采集](../wiki/entities/paper-humancoin-human-intent-egocentric-manipulation.md) — L1 10,000 h 估计注视、L2 2,000 h 实测肌电、L3 500 h 实测脑电；按真实模态覆盖选择采集与建模方案。
-- [EgoScale](../wiki/methods/egoscale.md) · [EgoMimic](../wiki/entities/paper-ego-03-egomimic.md) — 第一视角人视频作为可缩放监督源
 - [VBot Exo2Ego Policy](../wiki/entities/paper-vbot-exo2ego-policy.md) — 双 iPhone EGO/EXO 配对 RGB-D + 单视角众包采集，区分真实视角与生成视角；尚非带机器人动作真值的示教数据
 
 ### 学完输出什么
@@ -281,6 +279,8 @@ flowchart LR
   - [VLA](depth-vla.md) — 大规模跨具身数据的主要训练出口
   - [具身测评](depth-embodied-eval.md) — 飞轮的验收侧
   - [模型架构](depth-model-architecture.md) — 数据供给撑住的容量上限最终落在结构选型上
+  - [跨具身迁移](depth-cross-embodiment.md) — Stage 3 多本体数据聚合、重加权与配比的直接上游
+  - [RSI（递归自我改进）](depth-rsi.md) — 数据飞轮向元层面策略与采集管线自迭代扩展
 
 ## 参考来源
 

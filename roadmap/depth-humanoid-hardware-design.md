@@ -118,6 +118,8 @@ flowchart LR
 - [动力学仿真驱动的人形下肢衍生式设计](../wiki/entities/paper-humanoid-leg-generative-design-dynamics.md) — 跳跃工况 → 衍生式连杆 → FEA/疲劳/模态/重仿真闭环
 - [机器人结构模态分析](../wiki/concepts/robot-structural-modal-analysis.md) — 固有频率 / 振型 / 阻尼比三件套：串联悬臂构型的低阶模态常落在 10 Hz 量级且随姿态漂移，比静强度更早卡死轨迹精度与力控带宽；试验 FRF 与仿真 MAC 怎么对账、激励–模态频率如何在设计期分离
 - [机器人结构静刚度与末端变形预算](../wiki/concepts/robot-structural-static-stiffness-deformation-check.md) — 从 TCP 精度反推零件/关节/结合面静变形预算，手算 + FEA + 实测对账；含悬臂梁案例的数量级勘误。
+- [Query：机器人结构 FEM/FEA 仿真何时该上、如何做收敛与可信度验证](../wiki/queries/engineering-fem-fea-simulation-selection.md) — 区分手算足够与必须上 FEA 的工程临界线、网格收敛与试验对账步骤
+- [机器人关节轴承选型](../wiki/concepts/robot-joint-bearing-selection.md) 与 [机器人关节模组轻量化设计](../wiki/concepts/robot-joint-module-lightweight-design.md) — 关节交变冲击下的交叉滚子/角接触轴承选型与模组结构–热减重权衡
 - [Actuator 102 · 06：工业执行器陷阱](../wiki/overview/humanoid-actuator-102-industrial-actuator-trap.md) — 货架件按平方律失效的机械原因
 - ISO 1101 / ASME Y14.5（几何公差）、ISO 286 / ISO 2768（配合与未注公差）— [ISO 检索入口](https://www.iso.org/search.html?q=1101)
 
@@ -273,6 +275,7 @@ flowchart LR
   - [遥操作](depth-teleoperation.md) — 整机通信延迟与力反馈接口的下游用户
   - [Sim2Real](depth-sim2real.md) — 执行器与整机参数如何进仿真
   - [机器人建模与数字孪生](depth-robot-modeling-digital-twin.md) — 直接消费本路线 Stage 1/6 的 CAD 装配体与实测参数，完成 URDF/MJCF/USD 管线、V&V 与 SIL/HIL 孪生闭环
+  - [PCB 设计](depth-pcb-design.md) — Stage 3/4 配电板、PDU 与通信/驱动载板的原理图、Layout 与 EMC 落板上游基础
 - 关联知识页：
   - [Humanoid Hardware 101：七类子系统技术地图](../wiki/overview/humanoid-hardware-101-technology-map.md)
   - [Humanoid 执行器 102：八章技术地图](../wiki/overview/humanoid-actuator-102-technology-map.md)

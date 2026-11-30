@@ -160,6 +160,7 @@ flowchart LR
 - [Asimov 1 持拍平衡](../wiki/entities/asimov-pingpong-balance.md) — 对照头部相机与旧观测回放；用公开真机日志区分累计时间、连续时间和仿真成功率。
 - [MolmoB0T（大规模合成轨迹与视觉先验的零样本迁移）](../wiki/entities/paper-molmobot.md) — Stage 3 视觉 Sim2Real 案例：机器人策略纯仿真轨迹训练，但 Molmo2-4B 骨干已有真实图像/视频预训练，须分清训练数据边界。
 - [GR00T-VisualSim2Real](../wiki/entities/gr00t-visual-sim2real.md) — PPO Teacher + DAgger RGB Student，G1 零样本
+- [Know Your Camera（视角与 Plücker 射线几何条件）](../wiki/entities/paper-know-your-camera.md) — 将相机内外参与每像素 Plücker 射线显式编码进策略，减弱对特定训练机位与背景的过拟合
 - [LadderMan](../wiki/entities/paper-ladderman-humanoid-perceptive-ladder-climbing.md) — 真机用 VFM 深度替代重度 depth randomization
 - [SRU](../wiki/entities/paper-sru-spatially-enhanced-recurrent-memory.md) — 合成深度预训练 + 深度噪声增强的零样本导航
 - [LEGS](../wiki/entities/paper-legs-embodied-gaussian-splatting-vla.md) · [OASIS](../wiki/entities/paper-loco-manip-04-oasis.md) — 3DGS / 路径追踪视觉 DR 合成数据
@@ -251,6 +252,8 @@ flowchart LR
   - [力矩电机设计](depth-torque-motor-design.md) — 执行器层 gap 的硬件源头
   - [AI 竞速无人机](depth-drone-racing.md) — 残差气动辨识 + 感知延迟分布对齐实操（Swift / MonoRace）
   - [AI 竞速赛车](depth-car-racing.md) — CMA-ES 轮胎刚度/摩擦辨识（F1TENTH `TunerCar`）与低秩残差过弯适配（RACER）
+  - [跨具身迁移](depth-cross-embodiment.md) — 同本体动力学/视觉对齐与跨本体策略迁移的边界对照
+  - [火箭回收控制](depth-rocket-landing.md) — 质心/气动参数辨识与半实物全剖面迁移对照
 
 ## 参考来源
 
