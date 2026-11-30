@@ -193,6 +193,7 @@ flowchart LR
 - [RoboPRO](../wiki/entities/paper-robopro-2611-26971.md) — 80 项双臂任务，按危险接触区分 SR、CR 与 HSR，系统检查障碍密度及视觉、语言、物体扰动。
 - [ManiLadder](../wiki/entities/paper-maniladder-manipulation-benchmark.md) — Stage 3 将 112 项操作任务按四难度级及任务族校准，用 AL@50 暴露平均成功率无法体现的能力短板（官方项目代码待核实）
 - [RoboLab-120（NVIDIA）](../wiki/entities/robolab.md) — 120 项桌面通用操作任务，聚焦真机训练策略零样本仿真评测、成功率/子任务得分/执行事件与语言、视觉扰动；与 RoboDojo 的 sim+real 协议互补。
+- [Poke & Wiggle 第 1 章：PAW-GEN-10](../wiki/entities/paw-reality-check.md) · [第 3 章：代码技能 vs 端到端](../wiki/entities/paw-agentic-robotics-fable.md) — Stage 3 同布局真机配对，分别核对成功、恢复、耗时与练习预算。
 - [RoboDojo](../wiki/entities/robodojo.md) — 统一 sim-and-real 评测：42 仿真五维任务 + 18 真机任务，Isaac 异构并行 + RealEval 云真机；verified 上榜须开源训推与权重
 - [RoboWild（XLANG Lab）](../wiki/entities/paper-robowild.md) — Stage 3 的 VLM-工具调用长程操作压力测试：38 个复杂仿真场景、341 个任务–本体组合，区分 ReAct 加权成功率与抓取/接触恢复和安全副作用；官方论文 PDF 尚待读，非真机成绩。
 - [RoboColosseum](../wiki/entities/paper-robocolosseum.md) — 跨 124 站点的真实机器人开放配对评测 + 同示范预算微调赛道，按本体报告 DCR / SR / PS 与不确定性，避免把单次真机成功率当通用能力
@@ -302,6 +303,7 @@ flowchart LR
 **方向 A：评测基建与集成成本**
 - N 个策略 × M 个环境的集成爆炸怎么收敛成 O(N+M)；统一策略–环境契约与依赖隔离 serving 长什么样
 - 关键词：[XPolicyLab](../wiki/entities/xpolicylab.md)（同一 adapter 服务 RoboTwin / RoboDojo-sim / RoboDojo-real）、[仿真评测基础设施](../wiki/concepts/simulation-evaluation-infrastructure.md)、[AgiBot 仿真训练与评测分类](../wiki/overview/agibot-release-category-02-sim-training-eval.md)
+- [Poke & Wiggle 第 2 章：Agent 真机复现](../wiki/entities/paw-agent-native-cern.md) — Stage 6 按原始主张锁住基线语义，并用同布局复测与人工复核判断差异。
 - [RoboScope Kit：统一 Policy 接口与评测进程池](../wiki/entities/paper-roboscope-kit.md) — 对比 XPolicyLab 的侧重：保持原生 benchmark 规则，针对 K/g 独立调度、动作块边界渲染、并发搜索和总耗时审计；选型时分清同硬件提速与多卡增益
 
 **方向 B：榜单治理与可复现性**

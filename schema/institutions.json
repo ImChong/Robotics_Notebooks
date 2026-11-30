@@ -1006,6 +1006,12 @@
         "nju"
       ]
     },
+    "poke-and-wiggle": {
+      "label": "机器人实验团队（Poke & Wiggle）",
+      "aliases": [
+        "poke-and-wiggle"
+      ]
+    },
     "huawei": {
       "label": "华为（Huawei）",
       "aliases": [
