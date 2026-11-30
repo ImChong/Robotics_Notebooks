@@ -2,7 +2,7 @@
 type: method
 tags: [agent, tools, interfaces]
 status: complete
-updated: 2026-11-29
+updated: 2026-11-30
 summary: "为智能体访问外部程序、数据或服务定义可调用接口和结果反馈。"
 sources:
   - ../../sources/sites/method-agent-tool-use-interface-primary-20261126.md
@@ -59,6 +59,8 @@ flowchart LR
 工具注解不是可靠的授权证明；外部返回是数据而非指令。客户端应限制细粒度超时和副作用，写入结果不确定时先查询状态，不盲目重试。
 
 ## 关联页面
+
+- [SALMONN-duo](../entities/paper-salmonn-duo.md)：全双工语音前端持续互动，异步后端按需执行工具任务。
 
 - [Obscura](../entities/obscura-browser.md)：浏览器作为 Agent 工具运行时，需分别核对协议接口和真实页面行为。
 - [PraisonAI](../entities/praisonai.md)：本地推理不自动约束工具出站，仍需逐个验证工具端点和权限。
