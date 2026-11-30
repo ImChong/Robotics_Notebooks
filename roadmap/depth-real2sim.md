@@ -134,6 +134,7 @@ flowchart LR
 
 - [chemlab-assets](../wiki/entities/chemlab-assets.md) — 零件级关节、行为契约与可操作仿真资产。
 - [SimFoundry（模块化 Real2Sim 场景生成）](../wiki/entities/paper-simfoundry-real2sim-scene-generation.md) — Extraction/Generation/Augmentation 三阶段，物性与关节化的完整工程参考
+- [NeoWorld-Pro](../wiki/entities/paper-neoworld-pro.md)、[NeoWorld-3](../wiki/entities/paper-neoworld-3.md) 与 [NeoWorld-10K](../wiki/entities/dataset-neoworld-10k.md) — 用单体关节、场景碰撞和实际发布资产分层验收；物性估计不等于实测。
 - [CRISP（Contact-guided Real2Sim）](../wiki/methods/crisp-real2sim.md) — 接触引导遮挡补全 + RL 物理一致性闭环
 - [PhysX-Omni](../wiki/entities/physx-omni.md) · [Articraft](../wiki/entities/articraft.md) — sim-ready 资产的生成式与 agentic 程序化两条路线
 - [Sand3D](../wiki/entities/sand3d.md) — 从可编辑程序取得物件几何、关节初稿和 Nature 静态场景资产；用导出追踪核对构型，再单独补碰撞、惯量与物理属性。

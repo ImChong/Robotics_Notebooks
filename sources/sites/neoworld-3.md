@@ -1,15 +1,8 @@
 # NeoWorld-3 项目页
 
-> 来源归档（site）
-
-- **标题：** NeoWorld-3: From Pixels to Code-Defined Physical Worlds
 - **类型：** site
-- **链接：** https://neoworldproject.github.io/Studio/
-- **arXiv：** <https://arxiv.org/abs/2610.27690>
-- **入库日期：** 2026-10-31
-- **一句话说明：** NeoWorld-3将几何、关节和物理检查封装为工具，由代码代理迭代重建；物体、场景及双臂迁移实验展示价值，隐含质量与摩擦仍难从图像确定。
-- **沉淀到 wiki：** [`wiki/entities/paper-neoworld-3.md`](../../wiki/entities/paper-neoworld-3.md)
-
-## 开源状态
-
-- **部分开源**（步骤 2.5 核查，2026-10-31）：公众号未给代码链接；项目页链接的 NeoWorldProject/NeoWorldStudio 经 git ls-remote 可达，但页面 GitHub 卡片与 Hugging Face 均标 Coming soon，不能当作已完整开源。
+- **链接：** <https://neoworldproject.github.io/Studio/>
+- **核对日期：** 2026-11-30
+- **关联论文：** [NeoWorld-3 v2](../papers/neoworld_3_arxiv_2610_27690.md)
+- **开放范围：** [Studio 文档仓](https://github.com/NeoWorldProject/NeoWorldStudio/tree/d95e12937e4270c78f9c0d1848799fcf97f21e8f) 和 [NeoSDK 文档仓](https://github.com/NeoWorldProject/NeoSDK/tree/a8d5709c0399aaf3e22afd63574b8b0122d51192) 的固定版本均明确不含实现或可安装包；资产另行公开。展示页的运动学互动不等于物理仿真。
+- **对应节点：** [NeoWorld-3](../../wiki/entities/paper-neoworld-3.md)

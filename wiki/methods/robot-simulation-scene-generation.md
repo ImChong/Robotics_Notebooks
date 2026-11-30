@@ -58,6 +58,9 @@ flowchart LR
 
 ## 关联页面
 
+- [NeoWorld-3](../entities/paper-neoworld-3.md) 与 [NeoWorld-Pro](../entities/paper-neoworld-pro.md) — 分层程序树多视角拟合与单图两级物理优化对照。
+- [NeoWorld-10K](../entities/dataset-neoworld-10k.md) 与 [NeoWorld Studio](../entities/neoworld-studio-web.md) — 分开查询可下载资产、许可证和工具开放边界。
+
 - [OneOcean](../entities/paper-oneocean-marine-robotics-benchmark.md)：用同一时空海洋数据产品给多个任务和执行后端提供环境。
 
 - [DemoFoundry](../entities/paper-demofoundry-photorealistic-robot-data.md)：以物理仿真提供动作监督，再用生成渲染补外观；对照仅仿真示范的训练效果。
