@@ -528,6 +528,8 @@ flowchart LR
 
 ## 关联页面
 
+- [DIAMOND：扩散世界模型与 Atari](../entities/paper-sa-2405-12399-diamond-diffusion-for-world-modeling-visual-deta.md) — 从动作条件像素生成到想象策略训练，区分画质、游戏控制得分与推演成本。
+
 - [Foresight Forcing](../entities/paper-foresight-forcing.md)：训练中使用未来空间监督的操作策略；不是推理时先渲染视频。
 
 - [X-World 1.6](../entities/paper-xworld-1-6.md) — 动作条件七视角视频作为独立驾驶策略的闭环环境；区分时空一致性与失败行为复现。
