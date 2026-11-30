@@ -122,6 +122,7 @@ Avalon-M1 采用 CEO 可招募和解雇专家的先验组织结构，且 Agent �
 
 ## 关联页面
 
+- [TT-RSI](../entities/paper-tt-rsi-2611-30965.md)：竞赛数学中按生成 token 对照迭代重解与独立采样投票；区分推理与权重更新。
 - [Multi-Agent Reinforcement Learning（MARL）](./marl.md) — 更广义的多智能体协作与竞争；RLCR 给出共享奖励与时延驱动的具体激励读法。
 - [Reinforcement Learning](./reinforcement-learning.md) — 策略梯度与奖励设计的基础。
 - [Generalized Advantage Estimation（GAE）](./gae.md) — 原文指出有偏优势估计超参可能压短推理链，进而改变预期训练行为。
