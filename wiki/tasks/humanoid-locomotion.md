@@ -127,6 +127,7 @@ flowchart LR
 - [ACP：注意力式接触规划人形移动](../entities/paper-acp-humanoid-mobility.md) — 用接触规划与条件跟踪器连接动作先验和强化学习地形适应（arXiv:2610.31608）
 - [instantACP](../entities/instantacp.md) — 以可微世界模型训练全身接触跟踪与目标地形规划；给出拆分的仿真指标和复现边界。
 - [InstantAMP](../entities/instantamp.md) — G1 平地速度跟踪与跌倒起身使用两路 AMP 风格奖励；分开计量编译、训练和评测。
+- [DynaMimic](../entities/paper-dynamimic.md) — 预测接触力旋量并积分刚体动力学；阅读同地形输入对照和 A3 真机展示边界。
 - [SOLO 长程感知行走](../entities/paper-solo.md) — QR 逐格高程 + TA-MSE；天工 Omni 单胸深相机零样本 **1.5 km**（未开源）
 - [FootQuery 深度历史触地检索](../entities/paper-footquery-perceptive-humanoid-locomotion.md) — per-foot 下一触地点 query 深度历史；G1 户外/室内楼梯·平台·沟；arXiv:2609.21447（无官方代码）
 - [CReF 深度条件融合行走](../entities/paper-cref.md) — 无 2.5D 中间层的单阶段 raw 深度；本体查询注意 + GRU highway + 可支撑落脚奖励；X2 Ultra 零样本
