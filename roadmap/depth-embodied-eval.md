@@ -135,6 +135,8 @@ flowchart LR
 - 造一组 off-expert 动作序列喂进 WM，检查视觉是否仍有效、末端是否跟随指令
 
 ### 推荐读什么
+
+- [机器人世界模型的细粒度物理合理性评测](../wiki/entities/paper-worldphy.md)：对首帧与指令生成的机器人视频，分项预测物理和指令遵从分数及理由。
 - [EWMBench](../wiki/entities/ewmbench.md) — Agibot-World 子集统一初始化后三轴打分，数据与评测代码开源
 - [GigaWorld-1 策略评估](../wiki/entities/paper-gigaworld-1-policy-evaluation.md) — WMBench + 7 类视频 WM、4 种动作编码、32.4 万+ rollout；核心结论是**长时序动作忠实 rollout 比短时视觉逼真更决定评估质量**
 - [WorldEcho / WorldSync](../wiki/entities/paper-worldecho-worldsync.md) — 视觉门控 + \(\mathrm{SE}(3)\) NDTW 专测 off-expert 动作跟随
@@ -171,6 +173,8 @@ flowchart LR
 - 把失败 rollout 按模式聚类（抓取失败 / 子任务切换失败 / 超时 / 过压），而不是只报一个均值
 
 ### 推荐读什么
+
+- [从人类接管学习失败恢复](../wiki/entities/paper-failpoint-x.md)：用同一个策略生成失败并初始化后训练，固定留出的失败状态起点比较人类接管学习。
 
 - [RoboInF：操作指令保真度](../wiki/entities/paper-roboinf.md) — 同场景更换指令，比较任务达成与全部过程约束联合通过；清晰和随机外观用同一批案例。
 

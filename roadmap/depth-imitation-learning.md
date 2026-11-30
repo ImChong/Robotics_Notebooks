@@ -185,6 +185,8 @@ flowchart LR
 - 在能找到的开源代码上跑一个 two-skill interpolation 实验
 
 ### 推荐读什么
+
+- [按状态变化划分离线强化学习技能](../wiki/entities/paper-effect-driven-skill-abstractions.md)：动作片段按可区分的状态效果量化为离散技能，再由底层控制器执行。
 - [ASE](../wiki/methods/ase.md) 与 [AMP Reward](../wiki/methods/amp-reward.md)
 - [Inverse Reinforcement Learning](../wiki/methods/inverse-reinforcement-learning.md) — MaxEnt / GAIL / AIRL，对抗模仿的理论前身
 - [Learning from Play (LMP)](../wiki/methods/learning-from-play-lmp.md)

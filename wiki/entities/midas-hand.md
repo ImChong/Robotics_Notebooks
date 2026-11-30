@@ -2,7 +2,7 @@
 type: entity
 tags: [manipulation, dexterous-hand, hardware, open-source, direct-drive, tactile-sensing, teleoperation, ucla]
 status: complete
-updated: 2026-11-15
+updated: 2026-11-30
 related:
   - ../tasks/manipulation.md
   - ../tasks/teleoperation.md
@@ -19,6 +19,7 @@ sources:
   - ../../sources/papers/midas_hand_arxiv_2607_14487.md
   - ../../sources/repos/midas-hand-org.md
   - ../../sources/sites/midas-hand-com.md
+  - ../../sources/repos/deephand-community.md
 summary: "MIDAS Hand（UCLA）：开源直驱低阻抗仿人触觉灵巧手，16/13 DoF、283 三轴 taxel、~700 g、BOM <3K USD；全栈发布 CAD/BOM、Python API、MuJoCo、重定向与 MediaPipe 遥操作。"
 ---
 
@@ -92,6 +93,39 @@ flowchart LR
 
 - **已开源：** 控制/仿真/重定向/遥操作 **四个 Python 仓库**、通信板 PCB 文档、静态站源码；CAD/BOM/装配文档与下载在 **midas-hand.com**。
 - **边界：** 完整可编辑 CAD 在 **Onshape**（非 Git monorepo）；触觉模组与 Dynamixel 为 **商业现货**；论文明确触觉 **尚未用于闭环控制**，当前为传感与演示级集成。
+
+## DeepHand 中文社区复刻
+
+[DeepHand 原始仓库归档](../../sources/repos/deephand-community.md) 明确将自己定位为 MIDAS Hand 的中文社区复刻，而非 UCLA 另发新硬件。复刻仓库保留板卡、API、MuJoCo、重定向与 MediaPipe 遥操作资源；技术对比以同一硬件设计为一条记录，社区文档和软件入口单独标注。关节校准、触觉帧同步与实物控制仍需分别验证。
+
+## 流程总览
+
+```mermaid
+flowchart LR
+  A["MIDAS 原始设计与社区 BOM"] --> B
+  B["装配与舵机标定"] --> C
+  C["校准控制 API"] --> D
+  D["接入触觉与遥操作"] --> E
+  E["保存动作与触觉数据"]
+```
+
+## 源码运行时序图
+
+以 DeepHand 公开 CLI 的正常控制路径为例，非实机运行报告。
+
+```mermaid
+sequenceDiagram
+  actor U as 操作者
+  participant C as deephand-hand / main
+  participant H as DeepHand / HandConfig
+  participant D as Dynamixel 总线
+  U->>C: 提供串口与校准配置
+  C->>H: 加载配置并打开连接
+  H->>D: 初始化并读取关节状态
+  D-->>H: 电机反馈
+  H-->>C: 状态与退出收尾
+```
+
 
 ## 工程实践
 

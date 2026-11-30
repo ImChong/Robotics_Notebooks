@@ -189,6 +189,8 @@ flowchart LR
 - 在仿真里把一个语言指令 pipeline 接到动作跟踪低层（哪怕先用有限状态机中转）
 
 ### 推荐读什么
+
+- [让全身执行误差训练人形 VLA](../wiki/entities/paper-diffgroot.md)：用可微的动作条件世界模型替代训练期不可微仿真，将真实执行意图对应的身体误差反传给高层 VLA。
 - 适应两线分类页：[Adaptation](../wiki/overview/bfm-category-04-adaptation.md) 与 [Hierarchical](../wiki/overview/bfm-category-05-hierarchical-control.md)
 - [LangWBC](../wiki/entities/paper-bfm-37-langwbc.md) 与 [LeVERB](../wiki/entities/paper-bfm-36-leverb.md)
 - [GR00T-WholeBodyControl](../wiki/entities/gr00t-wholebodycontrol.md) 与 [Humanoid-VLA](../wiki/entities/paper-loco-manip-161-121-humanoid-vla.md)
