@@ -1089,6 +1089,8 @@ flowchart TD
 2. Gymnasium 玩具环境 + PPO，熟悉 on-policy API。
 3. Isaac Lab 人形并行训练（见 L5.2）。
 
+**无本地训练环境时的可选预习：** [Datawhale 动手学具身智能（Dive into Embodied AI）](../wiki/entities/course-datawhale-dive-into-embodied-ai.md) 提供浏览器仿真入口。先观察运动指令、关节控制和状态反馈，改变 PD 增益并记录响应，再回到上面的最小闭环实验，区分已有策略推理与自主训练。网页演示不替代 PPO 训练、Sim2Sim 回归或真机验收；进阶实战按算力和硬件条件选择四足、双臂或 SO-101 项目（课程仍处 Alpha 阶段）。
+
 深蓝具身智能《具身智能基础》专栏第 4 篇对以上脉络有面向初学者的展开，与 L0–L4 的几何 / 控制主线互补，见 [专栏地图](../wiki/overview/shenlan-embodied-ai-fundamentals-series.md)。
 
 <a id="l5-1-rl-basics"></a>
