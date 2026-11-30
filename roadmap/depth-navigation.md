@@ -84,12 +84,12 @@ flowchart LR
 - 拿一个公开数据集跑 FAST-LIO 与 ORB-SLAM3，各自记录漂移与失效场景
 
 ### 推荐读什么
-- [MERLoc](../wiki/entities/paper-merloc.md) — 预渲染可通行空间的 3DGS 参考视图，以空间姿态近邻替代纯外观检索。
-- [lidar_slam：点云制作与跨会话地图维护](../wiki/entities/rsasaki-lidar-slam.md) — 对照 rosbag → Autoware 地图包、长时地图冷启动与变化更新的实验边界。
 - [LiDAR / LIO / VIO 开源选型对比](../wiki/comparisons/lidar-slam-lio-vio-selection.md) — 选型主入口
 - [SLAM Toolbox](../wiki/entities/slam-toolbox.md)、[Cartographer](../wiki/entities/cartographer.md)、[FAST-LIO](../wiki/entities/fast-lio.md)、[ORB-SLAM3](../wiki/entities/orb-slam3.md)
 - [LiDAR 与深度相机选型及融合](../wiki/comparisons/lidar-depth-camera-selection.md) — 从失效覆盖、量程和同步误差确定感知配置。
 - [State Estimation](../wiki/concepts/state-estimation.md) 与 [Sensor Fusion](../wiki/concepts/sensor-fusion.md)
+- [MERLoc](../wiki/entities/paper-merloc.md) — 预渲染可通行空间的 3DGS 参考视图，以空间姿态近邻替代纯外观检索。
+- [lidar_slam：点云制作与跨会话地图维护](../wiki/entities/rsasaki-lidar-slam.md) — 对照 rosbag → Autoware 地图包、长时地图冷启动与变化更新的实验边界。
 - [GN10 PointCloud Localization](../wiki/entities/gn10-pointcloud-localization.md) — 已有静态地图上的 ESDF + CUDA 3D 纹理扫描匹配；从无手动初始位姿到丢失后的全局重定位，区别于 FAST-LIO 的连续里程计 / 建图。
 - [lidar_localization_ros2](../wiki/entities/lidar-localization-ros2.md) — 预建 PCD/PLY 地图中的 BBS 全局初始化 + NDT/GICP scan-to-map，支持无 GPS / 无手动首位姿的 ROS 2 定位，另需警惕对称地图误匹配；与上条 GN10 的 ESDF/CUDA 实现互补。
 - [Ultra-Fusion](../wiki/entities/paper-ultra-fusion-multi-sensor-slam.md) — 韧性多传感器融合前沿
@@ -173,7 +173,7 @@ flowchart LR
 - [X-NavDP](../wiki/entities/paper-x-navdp.md) — NavDP + GQRM 跨本体 RL 后训练（Isaac Lab）；仿真 SR 84.28%、真机 hard case ~65%；**已开源** `NavDP/baselines/x-navdp` + HF 权重（arXiv:2607.28560）
 - [HUMEMBR](../wiki/entities/paper-humembr.md) — **身份感知多日记忆** + LLM 工具检索的 PersonEQA / Spot 例行找人（代码已开源；COBD 数据暂私有）
 - [接近–安全跟随](../wiki/entities/paper-nav-ps-balance.md)（IROS 2026）— 把人群跟随拆成稀疏奖励 + 独立 cost 阈值（PPO-Lagrangian + DtACI），不再把跟紧和防撞塞进同一个 reward；ID 成功率 78.08%，代码已开源
-- [Paper Notebooks · Navigation 分类](../wiki/overview/paper-notebook-category-08-navigation.md) — 深读论文全景入口 |
+- [Paper Notebooks · Navigation 分类](../wiki/overview/paper-notebook-category-08-navigation.md) — 深读论文全景入口
 
 ### 学完输出什么
 - 一个"经典全局 + 学习局部"的混合导航 demo
@@ -200,16 +200,15 @@ flowchart LR
 - 按四范式路径挑一条复现（推荐从模块化 VLFM 一系入手），记录每步的工程坑
 
 ### 推荐读什么
-- [AlphaNav](../wiki/entities/paper-alphanav-route-bearing-vln.md) — 小模型直接输出机身方位并用策略访问样本训练，不要求路点落在画面内。
-
-- [Xbotics 第17讲：VLN 理论](../wiki/entities/xbotics-handbook-lecture-17.md)、[第18讲：VLN 实操与评测](../wiki/entities/xbotics-handbook-lecture-18.md) — 对照任务协议、导航执行与评测指标。
-
-- [Racing the Clock：动作预算条件下目标搜索](../wiki/entities/paper-budget-vln-2611-17442.md)：部分可观测房间级 Bellman 教师与 VLN 学生对齐。
 - [视觉–语言导航（VLN）任务页](../wiki/tasks/vision-language-navigation.md) — 主线索引页
+- [零样本目标导航（Zero-Shot Object Navigation）](../wiki/tasks/zero-shot-object-navigation.md) — VLM 语义推理、Frontier 探索与无需任务训练的开放词汇导航主线
 - [七类 VLN 基准、开源框架及评测方法](../wiki/comparisons/vln-seven-benchmarks-frameworks-evaluation.md) — R2R / R4R / VLN-CE / CVDN / HANNA / SOON / REVERIE 的官方入口和可比性边界。
 - [VLN 10 篇论文技术地图](../wiki/overview/vln-10-papers-technology-map.md) 与 [VLN 开源复现四范式](../wiki/overview/vln-open-source-repro-paradigms.md)
 - [Matterport3D Simulator](../wiki/entities/matterport3d-simulator.md) 与 [Habitat-Sim](../wiki/entities/habitat-sim.md)
+- [Xbotics 第17讲：VLN 理论](../wiki/entities/xbotics-handbook-lecture-17.md)、[第18讲：VLN 实操与评测](../wiki/entities/xbotics-handbook-lecture-18.md) — 对照任务协议、导航执行与评测指标。
 - [NaVILA](../wiki/entities/paper-notebook-navila-legged-robot-vision-language-action-model.md) 与 [Qwen-RobotNav](../wiki/entities/qwen-robot-nav.md) — 腿式 / 通才导航 VLA 锚点
+- [AlphaNav](../wiki/entities/paper-alphanav-route-bearing-vln.md) — 小模型直接输出机身方位并用策略访问样本训练，不要求路点落在画面内。
+- [Racing the Clock：动作预算条件下目标搜索](../wiki/entities/paper-budget-vln-2611-17442.md)：部分可观测房间级 Bellman 教师与 VLN 学生对齐。
 - [ROAM（野外语义风险图 → RL 腿式导航）](../wiki/entities/paper-roam-open-world-legged-navigation.md) — Science Robotics 2026；10.1 km/2.38 km 真机远距离测试，补足低频 VLM 语义与高频运动策略协同的实例。
 - [HumanoidVLN](../wiki/entities/paper-humanoidvln.md) — Isaac Sim 首个人形物理 VLN 平台与基准，四本体 RL+PD/MPC、87 场景≥100 m²；JanusVLN 平均 SR 43.55%，G1 DualVLN 20 条 sim–real r=0.935
 - [NavVerse](../wiki/entities/paper-navverse.md) — UMich CURLY，Isaac Sim 室内–户外连通导航基准，10k episode（ObjNav/PlaceNav/VLN）+ SR/SPL/CE/安全指标；零样本 VLA 完成率最高、模块化方法最安全，专测"出门后还会不会走"的 transition 失败

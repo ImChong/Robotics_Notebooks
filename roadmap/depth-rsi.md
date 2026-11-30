@@ -93,17 +93,15 @@ flowchart LR
 - 机器人侧做一次技能库实验：把一个调通的控制程序参数化存起来，换一个近邻任务，统计 token 与试错次数是否下降
 
 ### 推荐读什么
-
-- [SEEK](../wiki/entities/paper-seek.md) — 固定多模态模型，持久积累执行动作及其效果以改进程序策略。
-
-- [ReMe：动态程序性记忆](../wiki/entities/paper-reme-procedural-memory.md) — 成功/失败轨迹提炼经验，按场景检索并按使用成效淘汰；仅外部记忆级改进，论文无机器人真机评测
-- [STRATA：三层结构化经验图](../wiki/entities/paper-strata-experience-graphs.md) — 成功/失败经验归纳、压力式遗忘与反向任务负迁移；只改变外部经验，不改变权重
-- [Kytheros Strata MCP 记忆](../wiki/entities/kytheros-strata-mcp-memory.md) — 质量门控的跨会话技术决策和故障复用
-- [Jeremy Kamber Strata Memory](../wiki/entities/jeremykamber-strata-tiered-memory.md) — 按时间/访问频率将记忆在热/温/冷层间迁移，学习规则式维护与可恢复归档
 - [ASPIRE](../wiki/methods/aspire.md) — 逐原语多模态 trace + 进化搜索 + 技能库蒸馏；LIBERO-Pro / Robosuite / BEHAVIOR-1K 上超 CaP-Agent0 与 VLA 基线
 - [RSI 四层标准与五次边界推进](../wiki/queries/rsi-four-tier-five-pushes.md) 第一次推进— Reflexion 谱系与"参数不变"的边界
 - [karpathy/autoresearch](../wiki/entities/karpathy-autoresearch.md) — 三文件最小闭环：固定预算 + 固定 metric 的 keep/discard，人类迭代 program.md 作为可读技能层
 - [数据飞轮](../wiki/concepts/data-flywheel.md) — 经验留存的数据侧同构机制
+- [SEEK](../wiki/entities/paper-seek.md) — 固定多模态模型，持久积累执行动作及其效果以改进程序策略。
+- [ReMe：动态程序性记忆](../wiki/entities/paper-reme-procedural-memory.md) — 成功/失败轨迹提炼经验，按场景检索并按使用成效淘汰；仅外部记忆级改进，论文无机器人真机评测
+- [STRATA：三层结构化经验图](../wiki/entities/paper-strata-experience-graphs.md) — 成功/失败经验归纳、压力式遗忘与反向任务负迁移；只改变外部经验，不改变权重
+- [Kytheros Strata MCP 记忆](../wiki/entities/kytheros-strata-mcp-memory.md) — 质量门控的跨会话技术决策和故障复用
+- [Jeremy Kamber Strata Memory](../wiki/entities/jeremykamber-strata-tiered-memory.md) — 按时间/访问频率将记忆在热/温/冷层间迁移，学习规则式维护与可恢复归档
 
 ### 学完输出什么
 - 一条跑得起来的 propose–eval–persist 最小闭环（可回滚、有日志）
@@ -131,14 +129,14 @@ flowchart LR
 - 做一次坍缩检查：把第 N 轮模型放回原始 held-out 集，看是否出现"自评分涨、外部分跌"
 
 ### 推荐读什么
-- [TT-RSI](../wiki/entities/paper-tt-rsi-2611-30965.md) — Stage 2 语言模型对照：相邻解答经冻结教师蒸馏，比较无标签适配、未见题迁移与纠错/破坏率，无真机结论。
-- [SPIN：Self-Play Fine-Tuning](../wiki/entities/paper-spin-self-play-fine-tuning.md) — ICML 2024 的语言模型有界权重迭代基线：旧模型生成负例、SFT 参考数据作外部锚、SPINTrainer 对比优化；非机器人自博弈实验
-- [Motus2](../wiki/entities/paper-motus2.md) — 真机权重级有界闭环的代表；五任务宏平均 84%，MBRL+Planning 75%；截至入库日未开源
 - [LWD](../wiki/methods/lwd.md) — 车队级 offline-to-online：异构部署经验 → 单一通用策略持续改进
-- [WeightCode：可执行权重程序与留出验证](../wiki/entities/paper-weightcode.md) — 冻结 LLM 生成可迁移参数编辑并进行受限候选筛选；作为**权重改造与验证方法的对照**，论文并未证明递归自我改进或机器人真机能力。
-- [Cortex：把上下文巩固进参数](../wiki/entities/paper-cortex-parametric-memory.md) — FFN 参数记忆、前瞻查询与 CR/RR 测评的对照材料；论文主要研究文本 LLM，**不是**机器人真机自改进或完整 RSI 闭环
 - [RSI 四层标准与五次边界推进](../wiki/queries/rsi-four-tier-five-pushes.md) 第二次推进— STaR / SPIN 与"目标分布仍人类"的边界
 - [具身规模法则](../wiki/concepts/embodied-scaling-laws.md) · [Bitter Lesson](../wiki/concepts/bitter-lesson.md) — 规模与结构之争的背景读法
+- [SPIN：Self-Play Fine-Tuning](../wiki/entities/paper-spin-self-play-fine-tuning.md) — ICML 2024 的语言模型有界权重迭代基线：旧模型生成负例、SFT 参考数据作外部锚、SPINTrainer 对比优化；非机器人自博弈实验
+- [TT-RSI](../wiki/entities/paper-tt-rsi-2611-30965.md) — Stage 2 语言模型对照：相邻解答经冻结教师蒸馏，比较无标签适配、未见题迁移与纠错/破坏率，无真机结论。
+- [Motus2](../wiki/entities/paper-motus2.md) — 真机权重级有界闭环的代表；五任务宏平均 84%，MBRL+Planning 75%；官方 GitHub 仓与 HF 主页已公开，截至核查仓内仅占位 README、可运行代码与权重尚未发布
+- [WeightCode：可执行权重程序与留出验证](../wiki/entities/paper-weightcode.md) — 冻结 LLM 生成可迁移参数编辑并进行受限候选筛选；作为**权重改造与验证方法的对照**，论文并未证明递归自我改进或机器人真机能力。
+- [Cortex：把上下文巩固进参数](../wiki/entities/paper-cortex-parametric-memory.md) — FFN 参数记忆、前瞻查询与 CR/RR 测评的对照材料；论文主要研究文本 LLM，**不是**机器人真机自改进或完整 RSI 闭环
 
 ### 学完输出什么
 - 一份有界闭环实验记录：边界定义（谁冻结了什么）+ 每轮增益 + 坍缩检查结论
@@ -205,7 +203,10 @@ flowchart LR
 - 机器人侧：把"改控制程序"当 harness 搜索做一遍，对照 ASPIRE 的进化搜索设定
 
 ### 推荐读什么
-
+- [Agent-first 软件工厂与 Harness Engineering](../wiki/concepts/agentic-software-factory-harness.md) — 梳理任务→CI→评审→预览 QA→回滚闭环及其向机器人栈迁移的可验证条件
+- [MetaRSI-v1 / RSI-Harness](../wiki/entities/paper-metarsi-v1.md) — Data / Harness / Model 三算子与两轴优化器，无外部 teacher 验证；Harness-RSI 官方实现为 RSI-Harness（Genome 配置层 + GEE）
+- [HarnessBank](../wiki/entities/paper-harnessbank.md) — 冻结模型下的语义归档与门控式 harness 自进化
+- [SoL-Pi](../wiki/entities/sol-pi.md) — auto-research 环筛效率扩展；先把 harness 做省再谈 scale
 - [RoboEvo²](../wiki/entities/paper-roboevo2-2611-34675.md) — 一起演化上层训练与执行 harness 和下层策略，作为只改提示或仅写入记忆的对照。
 - [Agnes Harness 系统与 RSI 技术报告](../wiki/entities/paper-agnes-harness-rsi-technical-report.md) — 账本主权、双系统及仅配置级 Playbook RSI；sealed twin-simulation 和人工门控，不可当真机证据。
 - [Agnes Sys1 1.0 决策模型技术报告](../wiki/entities/paper-agnes-sys1-decision-model-technical-report.md) — 区分结构化决策概率与待验证的 TTT 计划，不把它当权重级 RSI 的已测成果。
@@ -215,13 +216,9 @@ flowchart LR
 - [Hyperagents（DGM-H）](../wiki/entities/paper-hyperagents.md) — 将任务 Agent 与元级改进者放入同一可编辑程序；Genesis Go2 奖励设计属于仿真实验，不等于真机策略自修改
 - [SIM：Self-Improvement Memory / 持续递归自改进记忆](../wiki/entities/paper-self-improvement-memory-crsi.md) — 对改进根因、编辑预测和评测结果做跨模型/跨数据集延续；含独立编程配对和单次 Workspace 对照，警惕迁移退化与内存成本。
 - [AIDE²：AI 研究智能体递归自改进](../wiki/entities/paper-aide2-recursive-self-improvement-ai-research-agents.md) — 在固定预算与隐藏评分下迭代改写 harness；独立 benchmark 迁移与 prompt 压缩，不代表底座权重提升。
-- [MetaRSI-v1](../wiki/entities/paper-metarsi-v1.md) — Data / Harness / Model 三算子与两轴优化器；无外部 teacher 的验证设定
-- [RSI-Harness](../wiki/entities/paper-metarsi-v1.md) — Genome 配置层与 GEE（从 session 生成 Genome）；Harness-RSI 官方实现
-- [HarnessBank](../wiki/entities/paper-harnessbank.md) — 冻结模型下的语义归档与门控式 harness 自进化
 - [Motubrain 2.0 技术报告](../wiki/entities/paper-motubrain-2.md) — 冻结 WAM 与规划 VLM，按真机日志修改工具、技能和指令；受控十任务 31/71→45/71，同表核对耗时与 token 代价。
 - [HandRSI：具身感知的 Harness + 权重联合 RSI](../wiki/entities/paper-handrsi-recursive-self-improvement-hand-pose.md) — 从 ACE-Ego-Hand 到十指标门控、选择性蒸馏、重验证及 20.7–41.1 FPS 分层；注意初轮人工干预和 HOI4D 退化
 - [RRSI](../wiki/entities/paper-rrsi-2609-24972.md) — 通过 proposal 与 selection 正则化，降低 harness 搜索对演化基准的过拟合
-- [SoL-Pi](../wiki/entities/sol-pi.md) — auto-research 环筛效率扩展；先把 harness 做省再谈 scale
 - [Awesome RSI Methods 页](https://prism-shadow.github.io/awesome-rsi/#methods)（外链）— 按 artifact 筛选同类工作
 - [COAP（Embodied Turing Machines）](../wiki/entities/paper-coap-embodied-turing-machines.md) — 机器人策略写成显式维护环境状态的可读程序，coding agent 仅离线迭代代码、运行时不调用 VLM/VLA
 
@@ -252,12 +249,12 @@ flowchart LR
 - 若做机器人：把 [真机 autoresearch harness 指南](../wiki/queries/real-robot-policy-autoresearch-harness.md) 的选型表填完，确认自己缺的是环境、评估还是改进范式
 
 ### 推荐读什么
+- [递归自改进（宏观）](../wiki/concepts/recursive-self-improvement.md) — 三情景、Amdahl 瓶颈与"怎么读内部数字"对照表
+- [AI Auto-Research](../wiki/concepts/ai-auto-research.md) — 人机共治、分层验证与跨阶段溯源
+- [From AGI to ASI](../wiki/entities/paper-from-agi-to-asi.md) — DeepMind 的四条能力路径与六类瓶颈；与 RSI 机制勿混读
 - [A Society of AI Scientists（2026-11）](../wiki/entities/paper-society-of-ai-scientists.md) — 35 个实验室、936 个科研 Agent 的观察性社区研究：公开纠错、负结果、可执行审稿和新颖性瓶颈；**不是 ignition 或机器人实验成功的证据**。
 - [OpenAI Research acceleration: The jagged frontier（2026-11）](../wiki/entities/openai-research-acceleration-jagged-frontier.md) — 观察性输入/过程/产出测量：2–4 小时任务零干预成功率 23%→46%，但 79% 训练监控与 25% 推理服务栈编码显示能力边界；活动数据不是完全 RSI 的因果证据。
-- [递归自改进（宏观）](../wiki/concepts/recursive-self-improvement.md) — 三情景、Amdahl 瓶颈与"怎么读内部数字"对照表
-- [From AGI to ASI](../wiki/entities/paper-from-agi-to-asi.md) — DeepMind 的四条能力路径与六类瓶颈；与 RSI 机制勿混读
 - [AIDE²（arXiv:2609.26457v1）](../wiki/entities/paper-aide2-recursive-self-improvement-ai-research-agents.md) — 七次被接受的元层 harness 改写、四项 held-out 检验；3×50 步 ignition 对照结果不显著，尚不能声称递归加速。
-- [AI Auto-Research](../wiki/concepts/ai-auto-research.md) — 人机共治、分层验证与跨阶段溯源
 - [Motubrain 2.0 官方公开动态](../wiki/entities/motubrain-2-live.md) — 11-13 失败后调试**代码**再测、11-14 RSI highlights；仅展示过程，不能当权重级持久改进的外部验证
 - [Datawhale RSI 科普综述（2026-09-19）](https://mp.weixin.qq.com/s/rlfTKyWhALsNONhAwGih1A) — 五次推进叙事与 2026 夏信号
 - [When AI builds itself（Anthropic Institute）](https://www.anthropic.com/institute/recursive-self-improvement) — 宏观论述原文

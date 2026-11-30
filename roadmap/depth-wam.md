@@ -61,6 +61,7 @@ flowchart LR
 ### 推荐读什么
 - [World Action Models（WAM）](../wiki/concepts/world-action-models.md) — 概念枢纽
 - [VLM / VLN / VLA / VLX / 世界模型分类学](../wiki/comparisons/vlm-vln-vla-vlx-world-model-taxonomy.md)
+- [视频生成工作流 vs 交互式世界模型（技术边界）](../wiki/comparisons/video-generation-workflow-vs-interactive-world-models.md) — 区分训练期视频增扩工具链与推理/联合建模的交互式世界–动作模型
 - [Query：具身大模型家族分类学闭环](../wiki/queries/embodied-fm-taxonomy-loop.md) — WAM 对应五层闭环的 **⑤ 推演层 · 联合建模**
 - Wang et al., *World Action Models* — [arXiv:2605.12090](https://arxiv.org/abs/2605.12090)
 - Lu et al., *World-Action Models for Robot Learning and Control: A Survey* — [arXiv:2609.16074](https://arxiv.org/abs/2609.16074) · 站内 [RCL 综述实体](../wiki/entities/paper-rcl-wam-robot-learning-control-survey.md) + [Awesome 564 条](../wiki/entities/paper-rcl-wam-robot-learning-control-survey.md)
@@ -89,31 +90,28 @@ flowchart LR
 - 在纸上画出一条 Cascaded 管线的信息流：观测 → 未来表征 → IDM / 动作头 → 控制
 
 ### 推荐读什么
-
-- [WorldReforge](../wiki/entities/paper-worldreforge.md) — 用仿真失败轨迹校准动作条件未来预测，区分视频观感、可见点运动与动作响应。
-
-- [Xbotics 第20讲：世界模型与数据飞轮](../wiki/entities/xbotics-handbook-lecture-20.md) — 区分观测预测、动作条件模型和 WAM，走读 checkpoint 评测。
-
-- [WorldFlow：联合视频与 3D 运动预测](../wiki/entities/paper-worldflow.md) — **Stage 1 世界侧/几何预测对照**：MoT 联合生成视频和查询点 3D 位移，轨迹可作为下游操作规划参考，但不直接输出 robot action，故不是 Joint WAM；官方训练/推理代码待发布。
+- [Generative World Models](../wiki/methods/generative-world-models.md) · [Model-Based RL](../wiki/methods/model-based-rl.md)
+- [机器人世界模型训练闭环 taxonomy](../wiki/overview/robot-world-models-training-loop-taxonomy.md)
 - [2026 开源世界模型 11 项技术对照](../wiki/comparisons/open-source-world-models-11-2026.md) — Stage 1 的横向选型入口；区分可玩视频、可执行引擎、3D 世界资产与 latent 想象模型，避免把视觉生成当作物理控制。
+- [V-JEPA 2 / 2-AC](../wiki/entities/paper-vjepa2.md) — 视频表征预训练、机器人动作条件后训练与图像目标 CEM 规划的分阶段基座；不是仅凭视频预训练即可直接控制机器人。
+- [Xbotics 第20讲：世界模型与数据飞轮](../wiki/entities/xbotics-handbook-lecture-20.md) — 区分观测预测、动作条件模型和 WAM，走读 checkpoint 评测。
+- [WorldReforge](../wiki/entities/paper-worldreforge.md) — 用仿真失败轨迹校准动作条件未来预测，区分视频观感、可见点运动与动作响应。
+- [WorldFlow：联合视频与 3D 运动预测](../wiki/entities/paper-worldflow.md) — **Stage 1 世界侧/几何预测对照**：MoT 联合生成视频和查询点 3D 位移，轨迹可作为下游操作规划参考，但不直接输出 robot action，故不是 Joint WAM；官方训练/推理代码待发布。
 - [Doppel：渲染机器人再预测未来](../wiki/entities/paper-doppel.md) — Stage 1 世界侧对照：输入相机对齐渲染与配置轨迹，输出视频而非动作；先核对外参方向，再分开读整帧、运动物体区和策略闭环指标。
 - [JEPA4R：单深度点云 4D 潜空间规划](../wiki/entities/paper-jepa4r-2611-19771.md) — 以公制点云和 action-conditioned JEPA 预测构建空间世界模型；训练/规划使用几何潜状态，不等于视频生成式 Joint WAM。
 - [PixVid：逐帧像素视频生成](../wiki/entities/paper-pixvid-back-to-pixels.md) — 作为视频世界模型的**逐帧渲染架构对照**：像素 patch + 因果 detailer 消除时空 VAE 的块级动作等待；测的是相机控制到屏幕延迟，不是机器人动作头或物理一致性。
 - [X-World 1.6](../wiki/entities/paper-xworld-1-6.md) — 驾驶策略在七相机生成环境中做闭环失败复现；世界模型接收动作、输出观测，不是 Joint WAM。
 - [T2-z：测试时环境潜变量](../wiki/entities/paper-t2-z-environment-latents.md) — 冻结视频世界模型，用独立交互拟合 32 维 z，再评价候选动作；区分仿真与真机结果，以及适配与视频生成开销。
-- [Generative World Models](../wiki/methods/generative-world-models.md)
-- [Model-Based RL](../wiki/methods/model-based-rl.md)
-- [V-JEPA 2 / 2-AC](../wiki/entities/paper-vjepa2.md) — 视频表征预训练、机器人动作条件后训练与图像目标 CEM 规划的分阶段基座；不是仅凭视频预训练即可直接控制机器人。
 - [SADL：JEPA 表征坍塌的供需几何](../wiki/entities/paper-sadl-2611-21596.md) — Stage 1 训练稳定性：以 H 的激励和传输供给匹配 Z 的需求，补足 BN projector 的上游坍塌盲区；并非独立 WAM 动作头。
 - [LpWM](../wiki/entities/paper-lpwm.md) · [INTACT](../wiki/entities/paper-intact.md) — 分别审计稀疏潜码与意图到动作读出，比较表示、搜索预算与因果历史协议，避免将所有 latent 世界模型视为同一种控制接口。
 - [LeWM](../wiki/entities/paper-lewm.md) 与 [LG-DKGP](../wiki/entities/paper-lg-dkgp.md) — 动作条件潜空间世界模型 + CEM 规划的对照支路；后者学习连续动作提议先验，不能因使用世界模型便自动归为 Cascaded/Joint WAM
 - [SLIM-0.5B](../wiki/entities/paper-slim-05b.md) — 边界对照：Stage-1 IDM/FDM 塑形预测槽，Stage-2 与推理不显式预测未来观测；按本文 Stage 0 的判据，不作为 `future plan → action` 的直接示例。受控 H100 模型推理为 60.6 ms / 增量峰值 4.26 GiB，不能与网页端到端部署数字混用
-- [机器人世界模型训练闭环 taxonomy](../wiki/overview/robot-world-models-training-loop-taxonomy.md)
 - [τ₀-World Model（τ0-WM）](../wiki/entities/tau0-world-model.md) — 联合预测 + 测试时修订的对照实例
 - [PhysisForcing](../wiki/entities/paper-physisforcing.md) — 训练期分层物理对齐（像素级轨迹 + 语义级 token 关系），推理零额外开销："视频保真 ≠ 物理可信"的正面解法
 - [PhysMani](../wiki/entities/paper-physmani-dynamic-manipulation-world-model.md) — 在线学习的无散度 3D Gaussian 速度场世界模型与 future-aware 策略并行耦合，面向快速动态目标操作（ECCV 2026）
 - [Xiaomi-Robotics-U0](../wiki/entities/xiaomi-robotics-u0.md) — 38B 统一自回归世界基础模型：T2I/X2I 与多视角具身场景生成/迁移/操纵视频共训，不内置策略头，作为下游 VLA 的合成数据引擎——「视觉逼真≠动作可推断」的直接例证
 - [Looped World Models（循环世界模型）](../wiki/entities/paper-sa-2606-18208-looped-world-models.md) — **Stage 1 世界侧架构对照**：同一动作步内共享 Transformer 迭代细化潜状态、延迟解码末态；原文主要验证文本世界预测，非已部署机器人 Joint WAM。
+- [Loop4D：4D VAE + 循环扩散 Transformer](../wiki/entities/paper-loop4d.md) — **Stage 1 几何视频预测对照**：接收首帧 RGB-D 与语言指令联合预测未来 RGB 与相机系 XYZ 点图，循环发生在单步去噪内部，不包含机器人动作头
 - [ODEWorld](../wiki/entities/paper-odeworld.md) — PT-Flow 在物理时间上学 latent ODE 速度场，JVP 一阶监督 + 动力学解耦缓解 JEPA 坍塌；LIBERO 长程视频 PSNR 19.46，AgileX+X-VLA 55%→80%；推理与权重已开源
 - [Hydra-0](../wiki/entities/paper-hydra-0.md) — 用图像平面稀疏 action flow 作跨具身 WM 条件，robot EPE −90.4%、RoboLab 开环 r=0.96；2,202 h 训练；确认未开源
 - [CausalWM](../wiki/entities/paper-causalwm.md) — Aether AI 具身世界模型：按「光流 → XYZ 点图 → 未来 RGB」显式因果链生成
@@ -184,7 +182,12 @@ flowchart LR
 - 对照 ABot-M0.5 的 Dream Forcing：解释自生成视频 latent 上训逆动力学在对齐什么
 
 ### 推荐读什么
-
+- [DiT4DiT（双 DiT 联合 VAM）](../wiki/entities/paper-dit4dit-video-action-model.md)
+- [MotionWAM（人形 loco-manip · 实时 WAM）](../wiki/entities/paper-motionwam-humanoid-loco-manipulation-wam.md)
+- [ABot-M0.5（移动操作 · latent action + Dream Forcing）](../wiki/entities/paper-abot-m05-mobile-manipulation-wam.md)
+- [Being-H0.7（第一视角预训练隐式 WAM）](../wiki/methods/being-h07.md) — 训练期未来观测后验对齐可学习 Latent Queries，推理期 3–4 ms/step、零像素生成
+- [Cosmos 3](../wiki/entities/cosmos-3.md) — 平台级 Joint / 多任务 I/O 对照
+- [FoveaWAM：角色感知 4D 动态操作 WAM](../wiki/entities/paper-foveawam.md) — **Stage 3 空间聚焦 Joint WAM**：精细预测留给目标物体执行位姿、周围预测稀疏 3D 流、静态背景沿用当前帧
 - [EponaX：真实道路驾驶 WAM](../wiki/entities/paper-eponax.md) — 六相机与结构化导航共享表征，未来视觉/深度/语义只作训练监督，车端仅解码轨迹；对照 NAVSIM 与实车人工干预。
 - [HOG-WAM](../wiki/entities/paper-hog-wam.md) — 以未来帧方向梯度直方图作为训练期结构监督，部署时保留动作路径。
 - [Language-Forcing](../wiki/entities/paper-language-forcing.md) — 对齐动作条件的未来视觉 token 与离线任务进度语义，部署保留 action-only；对比正确配对和跨轨迹打乱。
@@ -195,16 +198,12 @@ flowchart LR
 - [WATO：可微优化训练联合 WAM](../wiki/entities/paper-wato-2611-17626.md)：通过世界模型动力学约束优化回传任务目标，区分训练求解与推理采样。
 - [MAWAM：多智能体联合世界–动作模型](../wiki/entities/paper-mawam-coordinated-manipulation.md) — **Stage 3 多机器人扩展**：共享跨智能体注意力联合生成各机器人私有未来视图与动作；分开核对角色归属、团队未来监督、四臂交接消融和推理时延。
 - [星海图 G0.7](../wiki/entities/paper-galaxea-g07.md) — **Stage 3 长上下文 Joint WAM**：联合训练、真实观测滑窗 KV、同检查点 Fast/IDM；用 BF16 同配置拆开推理路径和 FP8 优化收益。
-- [DiT4DiT（双 DiT 联合 VAM）](../wiki/entities/paper-dit4dit-video-action-model.md)
-- [MotionWAM（人形 loco-manip · 实时 WAM）](../wiki/entities/paper-motionwam-humanoid-loco-manipulation-wam.md)
 - [InternW0-Δ（Causal Imprint / 20K+ h 异构数据）](../wiki/entities/paper-internw0-delta.md) — Joint MoT（视频专家 + 动作专家），训练期 future-feature + Track4World 监督、部署期 action-only 去噪；代码与四类权重已公开，跨本体仍需 adapter 和 post-training。
 - [Phoenix：学习场景结构表征的 Joint WAM](../wiki/entities/paper-phoenix-mwa.md) — **Stage 3 场景／外观分工**：双教师蒸馏、CS-VAE 因果压缩与 96 通道联合预测；对照固定 WAM 预训练状态的消融以及目标基准后训练。
 - [LDS：增强世界动作模型的指令跟随](../wiki/entities/paper-lds-wam-instruction-following.md) — **Stage 3 表征监督对照**：首帧反事实定位塑形中间 token，保留原生 FM 和部署接口；对照选对目标、物理完成与原任务保留。
-- [ABot-M0.5（移动操作 · latent action + Dream Forcing）](../wiki/entities/paper-abot-m05-mobile-manipulation-wam.md)
 - [Dexmal DW05（OpenDW）](../wiki/entities/dexmal-dw05.md) — Wan 骨干 + MoT 三专家头联合视频/动作/价值的开源 Joint WAM，含训练/推理全栈与 RoboTwin 2.0 微调评测包
 - [Lumo-2（Latent World-Action Model）](../wiki/entities/lumo-2.md) — Qwen3.5-4B 潜空间世界–动作模型，三阶段渐进模态预对齐 + BAR 块解码，真机 22 项挑战全面超 π₀.₅/Fast-WAM
 - [Pelican-Unified 1.0](../wiki/methods/pelican-unified-1.md)、[Kairos](../wiki/entities/paper-kairos-native-world-model-stack.md)
-- [Cosmos 3](../wiki/entities/cosmos-3.md) — 平台级 Joint / 多任务 I/O 对照
 - [LingBot-VA / Robbyant](../wiki/entities/robbyant.md) — MoT 交错视频–动作建模 + 闭环 rollout + 异步推理；同公司 World（世界模拟）与 VLA（前馈策略）可并排对照三种输出形态
 - [WorldScape Policy 2.0](../wiki/entities/paper-worldscape-policy-2.md) — 事件级 VLM 记忆（三视图检索 + 门控）与视觉短期记忆双通路分工，semantic forcing 对齐；RoboTwin 2.0 94.3%，v3 clean-only 训练下 C2R 63.3%（clean/randomized 均值，Fast-WAM 39.9%），真机跨本体迁移 10–20%→60–70%；代码与预训/后训检查点已公开
 - [ω-0](../wiki/entities/paper-omega-0.md) — Wan 未来视觉 latent 监督 + SONIC 全身动作 latent 扩散的人形并发 loco-manip Joint WAM；ω-HOME 40h+/4827 episodes，G1 上 11 任务 Omni 成功率 81.8%，对照 ψ-0 为 44.5%；代码、数据与预训练检查点入口已公开
@@ -246,24 +245,20 @@ flowchart LR
 - 为自己的场景选一类部署接口，写清输入输出与是否冻结基础 VLA
 
 ### 推荐读什么
-
-- [先排演三维交互，再生成视频](../wiki/entities/paper-rehearsalworld.md)：先获得满足物体结构、抓持记忆和接触约束的 3D 交互轨迹，再把其投影用作 2D 视频生成条件。
-
-- [只在预测可靠时修正动作](../wiki/entities/paper-aegis-vla.md)：用目标和末端轨迹预测提出有限动作修正，再以可靠性门控决定是否应用。
-
-- [nopeworld](../wiki/entities/paper-nopeworld.md) — 冻结视频生成器的物理约束与动作筛选边界。
-
-- [AFFECT：动作响应忠实度训练](../wiki/entities/paper-affect-action-effect-matching.md) — 区分生成逼真与真实动作后果，适合作为执行前模型评估。
-- [WAM-Policy：四足生成策略适配与加速](../wiki/entities/paper-wam-policy.md) — OPSD/M-OPD 让生成式策略进入四足全身控制，注意仿真与 Go2 真机落差。
-- [GAC：通用动作评审器](../wiki/entities/paper-generalist-action-critic.md) — **Stage 4 部署前筛选边界对照**：仅在拒绝原选时重排固定候选，不生成动作；区分 NAVSIM 恢复、原高分退化和等待评审的 HUGSIM 仿真。
-- [ThinkWAM：提议—再思考—精炼](../wiki/entities/paper-thinkwam-2611-21258.md) — 执行前以预测未来与动作残差重新生成动作；两遍推理的真机 101.2 ms 与 LIBERO 153.48 ms 不同口径。
-- [SANA-Robot：混合记忆与异步执行](../wiki/entities/paper-sana-robot-2611-28943.md) — 对照有状态策略如何按相位缓冲历史；区分 115 ms/块、30 Hz 真机执行和低位量化折中。
 - [动作后果技术地图（2026-07 策展）](../wiki/overview/robot-world-models-action-consequence-technology-map.md)
 - [DSWAM](../wiki/entities/paper-dswam-dual-system-wam.md) · [DynaWM](../wiki/entities/paper-dynawm-vla-online-correction.md) · [DreamSteer](../wiki/entities/paper-dreamsteer-vla-deployment-steering.md)
 - **训练期蒸馏的低延迟对照：** [W2A](../wiki/entities/paper-w2a-world-priors-action-models.md) — 用 Cosmos-Predict2 中间层世界先验监督 action DiT，推理时不再运行视频模型；LIBERO 95.9%、A100 预测 55 ms（论文报告）。它不属于部署时执行/修正/筛选三种显式 WAM 接口，适合用来比较「世界知识内化在权重中」与「上线保留世界模型」的延迟及泛化边界；官方算法代码尚未公开（2026-11-16 核查）。
 - [VT-WAM](../wiki/entities/paper-vt-wam-visuotactile-contact-rich.md) · [MECo-WAM](../wiki/entities/paper-meco-wam-4d-geometry-cotraining.md)
 - [VTAM v2](../wiki/entities/paper-sa-2603-23481-vtam-video-tactile-action-models-for-complex-phy.md) — Stage I 训练视触觉未来预测、Stage II 训练动作专家；推理跳过完整视频去噪，适合比较触觉世界监督与部署延迟。
 - [DexTacWAM](../wiki/entities/paper-dextacwam.md) — 十指触觉以手指/姿态感知压缩为双手 latent 并预测未来接触演化；对照仅触觉条件化的消融。
+- [先排演三维交互，再生成视频](../wiki/entities/paper-rehearsalworld.md)：先获得满足物体结构、抓持记忆和接触约束的 3D 交互轨迹，再把其投影用作 2D 视频生成条件。
+- [只在预测可靠时修正动作](../wiki/entities/paper-aegis-vla.md)：用目标和末端轨迹预测提出有限动作修正，再以可靠性门控决定是否应用。
+- [nopeworld](../wiki/entities/paper-nopeworld.md) — 冻结视频生成器的物理约束与动作筛选边界。
+- [AFFECT：动作响应忠实度训练](../wiki/entities/paper-affect-action-effect-matching.md) — 区分生成逼真与真实动作后果，适合作为执行前模型评估。
+- [WAM-Policy：四足生成策略适配与加速](../wiki/entities/paper-wam-policy.md) — OPSD/M-OPD 让生成式策略进入四足全身控制，注意仿真与 Go2 真机落差。
+- [GAC：通用动作评审器](../wiki/entities/paper-generalist-action-critic.md) — **Stage 4 部署前筛选边界对照**：仅在拒绝原选时重排固定候选，不生成动作；区分 NAVSIM 恢复、原高分退化和等待评审的 HUGSIM 仿真。
+- [ThinkWAM：提议—再思考—精炼](../wiki/entities/paper-thinkwam-2611-21258.md) — 执行前以预测未来与动作残差重新生成动作；两遍推理的真机 101.2 ms 与 LIBERO 153.48 ms 不同口径。
+- [SANA-Robot：混合记忆与异步执行](../wiki/entities/paper-sana-robot-2611-28943.md) — 对照有状态策略如何按相位缓冲历史；区分 115 ms/块、30 Hz 真机执行和低位量化折中。
 - [接触操作纵深](depth-contact-manipulation.md) — 力 / 触觉工程侧展开
 
 ### 学完输出什么

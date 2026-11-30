@@ -85,13 +85,12 @@ flowchart LR
 - 复现一条端到端"扫描 → 数字孪生 → 仿真训练"的公开管线，记录重建质量对下游策略的影响
 
 ### 推荐读什么
-
-- [无需全局初值的三维重建](../wiki/entities/paper-initfree-sfm.md)：联合求相机位姿和三维结构不必先得到一套全局位姿初值；前提是学习深度和跨图对应提供足够的度量几何约束。
 - [CRISP vs GS-Playground：Real2Sim 路线选型（接触动力学 vs 光真实感）](../wiki/comparisons/crisp-vs-gs-playground-real2sim.md) — 本阶段的核心选型页
 - [CRISP（Contact-guided Real2Sim）](../wiki/methods/crisp-real2sim.md) · [GS-Playground](../wiki/entities/gs-playground.md) — 两条维度的代表实现
 - [Flexion × Niantic × NVIDIA RGB Sim2Real 管线](../wiki/entities/flexion-niantic-nvidia-rgb-sim2real-pipeline.md) — 360° 扫描 → 3DGS+碰撞 mesh 的 NuRec 数字孪生 → Isaac Lab RGB 导航零样本真机
 - [NVIDIA Omniverse NuRec](../wiki/entities/nvidia-nurec.md) — 官方 USDZ 体积与 Isaac / AV 两条重建入口
 - [Instant NuRec](../wiki/entities/paper-instant-nurec.md) — 驾驶日志单次前向 3DGS（~1.5 s），作逐场景 NuRec 种子；办公室扫描不要套这条 CLI
+- [无需全局初值的三维重建](../wiki/entities/paper-initfree-sfm.md)：联合求相机位姿和三维结构不必先得到一套全局位姿初值；前提是学习深度和跨图对应提供足够的度量几何约束。
 - [π⁴（Pi4）：4D 场景几何与运动基础模型](../wiki/entities/paper-pi4-4d-scene-geometry-motion.md) — 未标定单图/图集/视频的场景点图、相机尺度、轨迹与动态掩码；作为 Stage 1 感知上游，**不包含**可直接物理仿真的碰撞/物性资产。
 - [MoGe-4D：双坐标点图的稠密四维重建](../wiki/entities/paper-moge-4d.md) — 从 RGB 恢复相机和物体运动，补充动态感知选型；米制尺度须另验，输出不等于碰撞、惯量和关节资产。
 - [Tripo Studio](../wiki/entities/tripo-studio.md) — 将照片变成视觉道具原型，用来对照生成外观与测量几何的差别；实物尺寸、接触及关节仍须另核验。
@@ -169,14 +168,14 @@ flowchart LR
 - 用 object/scene/task cousins 对一个基础场景做一次可控扩增，验证 held-out 物体/布局上的泛化
 
 ### 推荐读什么
-
+- [Query：机器人仿真场景生成有哪些路线？如何验收物理可用性与防泄漏切分](../wiki/queries/robot-simulation-scene-generation-routes.md) — 从单景重建到多场景生成的物理可碰撞验收与切分边界
+- [Agentic Real2Sim（VLM Agent 编排的物理 Real2Sim）](../wiki/entities/paper-agentic-real2sim.md) — episode 孪生 + 可换 VLM 后端 + 确定性工具解耦
+- [SimFoundry](../wiki/entities/paper-simfoundry-real2sim-scene-generation.md) — 场景孪生 + 三类数字表亲的完整增扩管线
+- [SceneAgent](../wiki/entities/paper-sceneagent-real2sim-capture-physics.md) — 3DGS/摄影测量/LiDAR → 预测物理 USD + **digital sisters** + demonstration factory（Harvard；代码待发布）
 - [FAB](../wiki/entities/paper-fab.md) — 单目视频的人体与静态场景联合尺度对齐、接触及G1轨迹生成；仅仿真跟踪验证。
 - [RoboSkills：机器人 Agent / Real2Sim 工作流](../wiki/entities/roboskills.md) — 官方视频重建→物理仿真工具链，按工具阶段核查 SAM/MoGe/HaWoR/CoACD/MuJoCo；与单篇 Real2Sim 算法论文分工不同。
 - [LiteReality-Agent](../wiki/entities/litereality-agent.md) — RGB-D 房间扫描改写为可编辑的场景程序，区分静态、自由与关节物体；导入 MuJoCo 不等于任务/真实动力学验证。
-- [Agentic Real2Sim（VLM Agent 编排的物理 Real2Sim）](../wiki/entities/paper-agentic-real2sim.md) — episode 孪生 + 可换 VLM 后端 + 确定性工具解耦
 - [RoboUniverse-10K](../wiki/entities/paper-robouniverse-10k.md) — 将真实视频扩展成可复位、独立 QA 验证的 10,807 个物理任务，支持留出评测和后训练。
-- [SimFoundry](../wiki/entities/paper-simfoundry-real2sim-scene-generation.md) — 场景孪生 + 三类数字表亲的完整增扩管线
-- [SceneAgent](../wiki/entities/paper-sceneagent-real2sim-capture-physics.md) — 3DGS/摄影测量/LiDAR → 预测物理 USD + **digital sisters** + demonstration factory（Harvard；代码待发布）
 - [COINS](../wiki/entities/paper-coins-compositional-human-scene-interaction.md) · [DIMOS](../wiki/entities/paper-dimos-human-scene-motion-synthesis.md) — 人–场景交互的正向合成对照
 - [动作生成纵深](depth-motion-generation.md) · [动作重定向纵深](depth-motion-retargeting.md) — "人体运动进场景"的表征邻接路线
 
@@ -227,8 +226,7 @@ flowchart LR
 - Stage 4 内容
 
 **方向 A：像素世界模型 vs 物理引擎孪生**
-- [视频即仿真（Video-as-Simulation）](../wiki/concepts/video-as-simulation.md) 用交互式视频预测器代替刚体引擎做像素级反事实演练，与本路线的**物理引擎孪生**是两条不同范式；[Agentic Real2Sim](../wiki/entities/paper-agentic-real2sim.md) 的产物是**物理引擎 episode**，不是像素 rollout——勿混谈
-
+- [视频即仿真（Video-as-Simulation）](../wiki/concepts/video-as-simulation.md) 用交互式视频预测器代替刚体引擎做像素级反事实演练，与本路线的**物理引擎孪生**是两条不同范式；[Agentic Real2Sim](../wiki/entities/paper-agentic-real2sim.md) 的产物是**物理引擎 episode**，不是像素 rollout——勿混谈（范式边界对照：[视频生成工作流 vs 交互式世界模型](../wiki/comparisons/video-generation-workflow-vs-interactive-world-models.md)）
 - [Vedder：机器人学习的最后一项研究议程](../wiki/entities/article-vedder-end-of-robot-learning.md) 用同初态复位、接触可信度与迁移验收对照真机、学习型模拟器和传统物理引擎。它是研究观点，不是统一评测排名。
 
 **方向 B：三组核心选型**

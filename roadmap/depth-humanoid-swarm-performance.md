@@ -71,7 +71,7 @@ flowchart LR
 
 ### 前置知识
 - Stage 0 内容
-- [动作重定向纵深](depth-motion-retargeting.md) Stage 0–2 水平：能把人体动捕/视频动作转成机器人参考轨迹
+- [动作重定向纵深](depth-motion-retargeting.md) Stage 0–3 水平：能把人体动捕/视频动作转成机器人参考轨迹
 
 ### 核心问题
 - 舞蹈动作的来源管线：动捕 / 视频估计 → 重定向 → 物理可行化，与 [动作重定向](../wiki/concepts/motion-retargeting.md) 通用管线的差异在于**节拍对齐**与**风格保持**
@@ -181,6 +181,7 @@ flowchart LR
 - [ASAP](../wiki/entities/paper-notebook-asap-aligning-simulation-and-real-world-physics.md) — 高动态技能的仿真-真机对齐
 - [TeamHOI](../wiki/entities/paper-amp-survey-17-teamhoi.md) 与 [TeamPlay](../wiki/entities/paper-bfm-23-teamplay.md) — 多机物理协作前沿
 - [SMPLOlympics](../wiki/entities/smplolympics.md) — 高动态技能的仿真基准
+- [节庆视频到人形机器人长时舞台表演的 Sim2Real 阶梯](../wiki/entities/paper-festival-video-stage-dance.md) — 拆解仿真跟踪与真机长时演出的落差：ONNX 元数据、状态估计漂移与控制器增益切换
 
 ### 学完输出什么
 - 一段 4 机以上、含至少一个高动态技能的群体节目仿真 demo，附失败传播分析
@@ -198,7 +199,7 @@ flowchart LR
 - 关键词：[GENMO / GEM](../wiki/methods/genmo.md) 或 [AHEADance](../wiki/entities/paper-aheadance.md)（音乐→参考运动）、[SONIC](../wiki/entities/nvidia-sonic.md)（运动参考→机器人跟踪）；单机音乐条件生成之外，仍需 Stage 2 的多机时间轴与同步
 
 **方向 B：学习式多机协调**
-- 用 [MARL](../wiki/methods/marl.md) 学走位与协作，替代手工指派与规则容错；对照 [CTDE vs 去中心化](../wiki/comparisons/ctde-vs-decentralized-marl.md) 的训练拓扑选型
+- 用 MARL 学走位与协作，替代手工指派与规则容错；对照 [CTDE vs 去中心化](../wiki/comparisons/ctde-vs-decentralized-marl.md) 的训练拓扑选型
 - 关键词：[MARL](../wiki/methods/marl.md)、[TeamPlay](../wiki/entities/paper-bfm-23-teamplay.md)
 
 **方向 C：异构群展演**

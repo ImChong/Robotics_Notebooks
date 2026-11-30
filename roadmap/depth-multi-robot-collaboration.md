@@ -19,6 +19,7 @@ flowchart LR
   S6["<b>Stage 6</b><br/>多机安全与车队级部署<br/><em>CBF 护栏 · 云边 VLA 调度 · LWD 车队</em>"]
 
   S0 --> S1 --> S2 --> S3 --> S4 --> S5 --> S6
+  S0 -. "机群通信与调度分支" .-> S4
   S3 -. "仿真交互数据与约束建模反馈" .-> S2
   S6 -. "通信降级 / 硬件故障回流" .-> S4
   S6 -. "重构角色分配与队形切换" .-> S0
@@ -234,7 +235,7 @@ flowchart LR
 **实验室 2 台能跑通只是开始，真正在工厂和空中大规模铺开时，面临三大工程墙：全队永不误放行的安全运行时验证、数十台共用 GPU 集群的 VLA 实时 SLO 调度，以及 16→1024 机规模下的分布式在线进化。**
 
 ### 前置知识
-- 完成 Stage 0–5 全脉络，熟悉真机安全调试常规或大型推理/ROS 2 集群架构
+- 完成 Stage 0 及对应支线（物理共载方向读 Stage 1–3；车队通信与调度方向读 Stage 4–5），熟悉真机安全调试常规或大型推理/ROS 2 集群架构
 
 ### 核心问题
 - **通信失联或黑盒大模型发疯时，系统如何守住物理安全底线？** [Control Barrier Function](../wiki/concepts/control-barrier-function.md) 与 [Safety Filter](../wiki/concepts/safety-filter.md) 如何做运动学实时拦截；`RV-Fabric` 为什么严格区分“安全合规”与“通信丢包导致未收到告警”，杜绝把失联误判为无违规放行
@@ -248,6 +249,7 @@ flowchart LR
 - **车队云边 VLA 服务调度**：
   - [Armory（多机器人批处理动作分块调度）](../wiki/entities/paper-agentic-2608-00337.md) — 10 臂集群云端推理MDP调度
   - [Robion（机器人工厂多卡 VLA 服务与 SLO 管理）](../wiki/entities/paper-agentic-2609-12075.md) — 4 卡 64 机 98% SLO 达标调度系统
+  - [SequenceLink（机器人策略广域网推理数据面）](../wiki/entities/sequencelink.md) — 端侧回传观测、远端 GPU 推理与按剩余动作时间约束的多机批处理调度
 - **真机车队进化与千机尺度外推**：
   - [LWD（Learning While Deploying 方法总览）](../wiki/methods/lwd.md) 与 [LWD 16 机真机车队级 RL](../wiki/entities/paper-lwd-fleet-scale-rl.md) — 机队在线采集、分布式价值学习与流策略真机后训练
   - [Crazyswarm2](../wiki/entities/crazyswarm2.md) — ROS 2 真实集群实验平台标配
@@ -275,14 +277,14 @@ flowchart LR
 
 ## 和其他页面的关系
 
-- 完整成长路线参考：[主路线：运动控制 → 物理智能全栈成长路线](motion-control.md)（本路线是主路线之外专门聚焦多主体协同的独立第 32 条纵深支线）
+- 完整成长路线参考：[主路线：运动控制 → 物理智能全栈成长路线](motion-control.md)（本路线是主路线之外专门聚焦多主体协同的独立纵深支线）
 - 姊妹与上下游纵深路线（完整目录见 [路线总览](motion-control.md#depth-optional-index)）：
   - [移动操作（Loco-Manipulation）](depth-loco-manipulation.md) — 单机移动行走+上肢作业基础，本路线将其扩展至跨机闭链共载与协同交接
   - [接触丰富操作（Contact-Rich Manipulation）](depth-contact-manipulation.md) — 柔顺接触、力控与力位混合基础，本路线把内力分解边界拓展至多机器人共享负载
   - [人形集群舞蹈与协同表演](depth-humanoid-swarm-performance.md) — 多机群体编排在舞台齐步同步上的垂直特化场景
   - [人形足球](depth-humanoid-soccer.md) — 多智能体高动态对抗博弈与去中心化/集中战术决策场景特化
-  - [模仿学习](depth-imitation-learning.md) — 为 Stage 2 中的 SAI 与 CHORUS 提供单机行为克隆与 VLA 基石
-  - [安全控制（Safe Control）](depth-safe-control.md) — 为 Stage 5–6 的 CBF 防碰与车队级急停护栏提供严谨控制理论依据
+  - [模仿学习](depth-imitation-learning.md) — 为本路线 Stage 2 中的 SAI 与 CHORUS 提供单机行为克隆与 VLA 基石
+  - [安全控制（Safe Control）](depth-safe-control.md) — 为本路线 Stage 5–6 的 CBF 防碰与车队级急停护栏提供严谨控制理论依据
   - [AI 竞速无人机](depth-drone-racing.md) — `SwarmNxt` 多机 10 m/s 级去中心化规划与防碰实飞基础设施对照
   - [AI 竞速赛车](depth-car-racing.md) — 极速贴身多车对抗超车（GT Sophy / F1TENTH）与动态博弈走廊对照
 

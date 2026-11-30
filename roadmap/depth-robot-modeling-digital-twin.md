@@ -187,13 +187,13 @@ flowchart LR
 - **零后端浏览器轻量孪生可视化**：何时使用 [robot-viewer](../wiki/entities/robot-viewer.md) 或 [mjswan](../wiki/entities/mjswan.md)（MuJoCo WASM + ONNX）做跨团队评审、在线交互施力与模型巡检
 
 ### 推荐读什么
-- [Ryan Sael 三维周期表](../wiki/entities/ryan-sael-periodic-table-3d.md) — Stage 4 网页观察层案例：总览、参数切换、三维点选，不用教学可视化代替物理模型。
-- [OneOcean](../wiki/entities/paper-oneocean-marine-robotics-benchmark.md) — 用同一时空海洋数据产品给多个任务和执行后端提供环境。
 - [机器人仿真三层分工（Physics / Platform / Learning）](../wiki/concepts/robot-simulation-three-layers.md) — 厘清求解器、仿真平台、学习框架三层边界
 - [Locomotion RL 仿真器选型指南](../wiki/queries/simulator-selection-guide.md) — 主流开源/工业仿真引擎横向选型与生态坐标
-- [机器人仿真环境集成](../wiki/methods/robot-simulation-integration.md) · [机器人传感器接口与集成](../wiki/methods/robot-sensor-integration.md) · [机器人仿真场景生成](../wiki/methods/robot-simulation-scene-generation.md) — 控制插件挂载、REP-103/光学帧对齐与场景重置检查
+- [机器人仿真环境集成](../wiki/methods/robot-simulation-integration.md) · [机器人传感器接口与集成](../wiki/methods/robot-sensor-integration.md) · [机器人仿真场景生成](../wiki/methods/robot-simulation-scene-generation.md) · [场景生成路线与验收 Query](../wiki/queries/robot-simulation-scene-generation-routes.md) — 控制插件挂载、REP-103/光学帧对齐与场景物理可用性验收
 - [NVIDIA Omniverse](../wiki/entities/nvidia-omniverse.md) · [OmniGraph](../wiki/entities/omnigraph.md) · [NVIDIA SimReady Central](../wiki/entities/nvidia-simready-central.md) · [光轮 SimReady](../wiki/entities/lightwheel-simready.md) — OpenUSD 底座、可视化逻辑图与物理校验资产库
 - [Pinocchio](../wiki/entities/pinocchio.md) · [robot-viewer](../wiki/entities/robot-viewer.md) · [mjswan](../wiki/entities/mjswan.md) — 运动学动力学解算对比及浏览器轻量化模型预览/互动栈
+- [OneOcean](../wiki/entities/paper-oneocean-marine-robotics-benchmark.md) — 用同一时空海洋数据产品给多个任务和执行后端提供环境（特种场景实例）。
+- [Ryan Sael 三维周期表](../wiki/entities/ryan-sael-periodic-table-3d.md) — Stage 4 网页观察层案例：总览、参数切换、三维点选，不用教学可视化代替物理模型。
 
 ### 推荐做什么
 - 用同一个机器人模型搭建“机器 + 操作台/楼梯场景 + RGB-D + IMU + 接触传感器”，对比其在 MuJoCo 与 Isaac Sim（或 Gazebo）下的传感器坐标系、步长与实时因子（RTF）

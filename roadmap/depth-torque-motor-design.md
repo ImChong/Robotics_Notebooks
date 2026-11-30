@@ -173,7 +173,6 @@ flowchart LR
 - [开源 QDD 执行器项目对比](../wiki/comparisons/open-source-qdd-actuator-projects.md) — ODRI / BHL / Internal Cycloidal / OpenTorque 等完整关节与电机本体开源清单
 - [Humanoid Hardware 101 · 05：能源与计算电子](../wiki/overview/humanoid-hardware-101-power-compute-electronics.md) — PCB/BMS 的模块复用与 DFM 降本视角
 - [CAN 总线协议](../wiki/concepts/can-bus-protocol.md) 与 [CAN vs EtherCAT 关节总线对比](../wiki/comparisons/can-vs-ethercat-joint-bus.md) — 总线接口硬件（收发器、隔离、终端电阻）在画原理图时就要定
-
 - [Actuator 2.0（自研行星减速关节）](../wiki/entities/the5439workshop-actuator-2.md) — 对照其 Gerber、BOM 与 ESP32-S3/SimpleFOC 驱动示例学习一体关节 bring-up；注意它尚不是完整电流闭环或寿命验收方案。
 
 ### 推荐做什么
@@ -203,6 +202,7 @@ flowchart LR
 - [关节执行器参数辨识](../wiki/methods/joint-actuator-parameter-identification.md) — 台架上估 $I_a$ 与库仑/粘滞的算法选型
 - [Actuator 102 · 05：柔顺与感知反馈](../wiki/overview/humanoid-actuator-102-compliance-sensing.md) — 力/力矩感知与柔顺路线
 - [Impedance Control（阻抗控制）](../wiki/concepts/impedance-control.md) — 力矩模式之上最常用的关节级接口
+- [MIT 模式模拟 CSP：前馈优先的内环整定](../wiki/methods/mit-mode-csp-emulation-tuning.md) — 高 Kp、临界阻尼 Kd 与完整前馈 τff 的位置伺服模拟内环及 τff → Kp → Kd 整定顺序
 - [SEA 谐振抑制 / Series Elastic Actuator Resonance Suppression](../wiki/concepts/sea-resonance-suppression.md) — 弹性模态扫频辨识、相位裕度与阻尼/陷波/DOB 的力控带宽取舍
 
 ### 推荐做什么
@@ -227,6 +227,7 @@ flowchart LR
 - [电机测功机（Dynamometer）](../wiki/concepts/motor-dynamometer.md) — 磁滞/涡流/磁粉吸收 vs 电力对拖；GB/T 43200 与 IEC 效率试验入口
 - [电机设计流程](../wiki/overview/motor-design-workflow.md) 步骤 6–8（台架 → FOC 验证 → 模组验收）
 - [自研关节模组开发流程](../wiki/concepts/joint-module-self-development-workflow.md) — 传动构型、五件套、装配一致性与四层测试矩阵（本 Stage 交付物的全栈上下文）
+- [机器人关节轴承选型](../wiki/concepts/robot-joint-bearing-selection.md) 与 [机器人关节模组轻量化设计](../wiki/concepts/robot-joint-module-lightweight-design.md) — 整模组机械接口、热–结构协同减重与承载裕度验证
 - [电机驱动器底软通信协议总览](../wiki/overview/motor-drive-firmware-bus-protocols.md)
 - [3D 打印开源腿式执行器论文（Urs et al.）](../wiki/entities/paper-3d-printed-open-source-actuators-legged.md) — 热限力矩、效率、背隙与 42 万步态循环验收范例
 - [ODRI 执行器硬件](../wiki/entities/odri-solo-and-bolt.md) · [Berkeley Humanoid Lite](../wiki/entities/berkeley-humanoid-lite.md) — 开源关节/整机验收与装配测试参照
@@ -267,6 +268,7 @@ flowchart LR
 - 工序主干总览：[电机设计流程（规格 → 仿真 → 样机 → 控制）](../wiki/overview/motor-design-workflow.md)；本路线是其学习顺序展开版
 - 相关纵深路线（按主题邻近，完整目录见 [路线总览](motion-control.md#depth-optional-index)）：
   - [整机硬件设计](depth-humanoid-hardware-design.md) — 关节模组之上的整机功率/延迟预算与总线拓扑
+  - [PCB 设计](depth-pcb-design.md) — Stage 4 关节驱动板功率级、相电流采样与隔离 CAN 收发器画板与带电调试底座
   - [传统模型控制](depth-classical-control.md) — Stage 4 WBC 输出的关节力矩由本路线的力矩闭环兑现
   - [Sim2Real](depth-sim2real.md) — 执行器建模与真机对齐的下游
   - [接触操作](depth-contact-manipulation.md) — 阻抗/力控接口建立在本路线的力矩模式之上

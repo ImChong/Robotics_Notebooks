@@ -70,7 +70,7 @@
 - 想 **完整路线**：按 L−1 → L0 → … → L7 依次阅读，再进入 L8–L12 的 Physical AI 扩展。
 - 想 **先看 Physical AI 全栈地图 / 时间有限只走核心路径**：跳到 [Physical AI 全栈视图](#physical-ai-full-stack-view) 与 [Physical AI Core Path](#physical-ai-core-path)。
 - 看到 **新模型 / 新论文不知道要不要学**：先用 [How to filter new Physical AI work](#physical-ai-signal-vs-noise) 过一遍。
-- 想 **直接走某个方向**：跳到 [可选纵深](#depth-optional-index)，三十条独立路线页各自标了适合谁、从主线哪一层衔接。
+- 想 **直接走某个方向**：跳到 [可选纵深](#depth-optional-index)，三十四条独立路线页各自标了适合谁、从主线哪一层衔接。
 
 ---
 
@@ -201,9 +201,13 @@ flowchart TB
 
 ---
 
+<a id="l1-序言机器人技术栈全景--怎么读这条路线"></a>
+
 ## L−1 序言：机器人技术栈全景 & 怎么读这条路线
 
 **这一节是给完全没看过机器人的读者准备的"软着陆台阶"。** 资深读者可以直接跳到 [L0 数学与编程基础](#l0-数学与编程基础) 或 [最小可执行学习路径](#最小可执行学习路径90-天版本)。
+
+<a id="30-秒看懂一台机器人在干嘛"></a>
 
 ### 30 秒看懂"一台机器人在干嘛"
 
@@ -304,6 +308,8 @@ flowchart LR
 
 > 各 L 层正文前还有**该层专用**缩写表；外行先扫本表建立「听到能对上号」的肌肉记忆即可。
 
+<a id="一本贯穿全程的教材modern-robotics"></a>
+
 ### 一本贯穿全程的教材：Modern Robotics
 
 [Modern Robotics（Lynch & Park）](../wiki/entities/modern-robotics-book.md) 是本路线 L0–L4 的"语法书"。**它不教人形 locomotion，但它把'位姿 / 速度 / 力 / 动力学'用统一的 twist / screw / wrench 语言讲清楚了。** 后面每一层下面的"推荐读什么"里会指给你具体章节，这里先说一遍它在全程的位置，避免每一层重复引用：
@@ -321,6 +327,8 @@ flowchart LR
 **官方资源**：[项目页](https://modernrobotics.northwestern.edu/) · [书 PDF 与视频（Northwestern wiki）](https://hades.mech.northwestern.edu/index.php/Modern_Robotics) · [配套代码 NxRLab/ModernRobotics](https://github.com/NxRLab/ModernRobotics)。**不要求读完整本书**——对 Physical AI 路线，重点吃透 **SE(3)、FK / IK、Jacobian、Dynamics** 四块（上表 Ch 2–6、Ch 8）即可。
 
 ---
+
+<a id="最小可执行学习路径90-天版本"></a>
 
 ## 最小可执行学习路径（90 天版本）
 
@@ -789,6 +797,8 @@ flowchart LR
 - 下半（PPO 起）= learning-based，通常补 model-based 难处理的部分（高维、难显式建模、风格化）
 - 实际系统通常 **混合使用**：MPC + WBC + RL 策略 prior + IL 数据初始化
 
+<a id="l41-lip--zmp"></a>
+
 ### L4.1 LIP / ZMP
 
 > **场景隐喻：** 想象你在走钢丝——身体重心必须始终在脚下不大的支撑面内才不会摔倒。LIP/ZMP 就是把这件事数学化。
@@ -853,6 +863,8 @@ flowchart TD
 
 ---
 
+<a id="l42-centroidal-dynamics"></a>
+
 ### L4.2 Centroidal Dynamics
 
 > **场景隐喻：** LIP 把人形当成一根"会走路的杆子"。但实际上挥手、扭腰、抬腿都会产生角动量，杆子模型解释不了——L4.2 给你一个"既不太重又不太轻"的中间模型。
@@ -911,6 +923,8 @@ flowchart LR
 </details>
 
 ---
+
+<a id="l43-trajectory-optimization--mpc"></a>
 
 ### L4.3 Trajectory Optimization / MPC
 
@@ -1349,6 +1363,8 @@ flowchart TD
 
 ---
 
+<a id="l54-动作重定向"></a>
+
 ### L5.4 动作重定向
 
 > **场景隐喻：** 动捕里那具"人"和你的机器人不是同一副骨架——腿长比例不同、关节更少、限位更严。把人的关节角直接抄过去，机器人会脚滑、穿地、姿态扭曲。L5.4 就是这道"翻译闸"：把人的动作译成机器人**能执行**的参考轨迹。
@@ -1539,6 +1555,8 @@ flowchart TD
 </details>
 
 ---
+
+<a id="l7-出口从运动控制看整个机器人技术栈"></a>
 
 ## L7 出口：从运动控制看整个机器人技术栈
 

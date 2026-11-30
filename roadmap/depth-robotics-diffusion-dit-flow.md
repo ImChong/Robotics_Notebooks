@@ -176,6 +176,26 @@ flowchart TB
 
 ---
 
+## Stage 8 · PredActor（⑧ ★★★★★ · 人形扩散策略机载控制专题）
+
+### 核心问题
+
+- 联合预测未来状态与动作，如何让未来状态只作为**内部 steering surface**，同时把动作直接交给机器人？
+- **Classifier guidance（CG）+ classifier-free guidance（CFG）** 如何在同一策略中支持目标引导与文本行为条件？
+- rolling denoising 与运行时优化怎样满足 **Jetson Orin NX 上 50 Hz** 控制周期？
+
+### 推荐读什么
+
+- [PredActor 实体](../wiki/entities/paper-predactor.md)
+- 项目页：<https://masteryip.github.io/predactor.github.io/> · 官方发布仓：<https://github.com/MasterYip/PredActor> · arXiv：<https://arxiv.org/abs/2609.24840>
+- **复现边界（2026-11-19）：** 公开仓（MIT）已开放 MuJoCo Web UI 评测、数据采集染色、离线 BC 训练（`train.py`）与 Unitree G1 LibTorch C++ 部署代码，HF 发布对应 checkpoint；目前仅 DAgger 模块尚未开放。详见 PredActor 实体页及[评测代码](https://github.com/MasterYip/PredActor)。
+
+### 学完输出什么
+
+- 能解释 joint state–action diffusion 与 action-only diffusion 的差别，并判断完整 callback 的 p95 是否满足 20 ms 预算。
+
+---
+
 ## 机制演进（一图串记）
 
 ```mermaid
@@ -194,28 +214,10 @@ flowchart LR
 | ② | Ingredients / DiT-Block | [paper-robotic-dit-ingredients-dit-block-policy](../wiki/entities/paper-robotic-dit-ingredients-dit-block-policy.md) |
 | ③ | RDT-1B | [paper-rdt-1b](../wiki/entities/paper-rdt-1b.md) |
 | ④ | π₀ | [paper-pi0](../wiki/entities/paper-pi0.md) |
-| ⑤ | GR00T N1 | [paper-hrl-stack-34-gr00t_n1](../wiki/entities/paper-hrl-stack-34-gr00t-n1.md) |
+| ⑤ | GR00T N1 | [paper-hrl-stack-34-gr00t-n1](../wiki/entities/paper-hrl-stack-34-gr00t-n1.md) |
 | ⑥ | GR00T N1.5 | [paper-gr00t-n1-5](../wiki/entities/paper-gr00t-n1-5.md) |
 | ⑦ | Dita | [paper-dita-scaling-diffusion-transformer-vla](../wiki/entities/paper-dita-scaling-diffusion-transformer-vla.md) |
 | ⑧ | PredActor（人形机载控制专题） | [paper-predactor](../wiki/entities/paper-predactor.md) |
-
-## Stage 8 · PredActor（⑧ ★★★★★ · 人形扩散策略机载控制专题）
-
-### 核心问题
-
-- 联合预测未来状态与动作，如何让未来状态只作为**内部 steering surface**，同时把动作直接交给机器人？
-- **Classifier guidance（CG）+ classifier-free guidance（CFG）** 如何在同一策略中支持目标引导与文本行为条件？
-- rolling denoising 与运行时优化怎样满足 **Jetson Orin NX 上 50 Hz** 控制周期？
-
-### 推荐读什么
-
-- [PredActor 实体](../wiki/entities/paper-predactor.md)
-- 项目页：<https://masteryip.github.io/predactor.github.io/> · 官方发布仓：<https://github.com/MasterYip/PredActor> · arXiv：<https://arxiv.org/abs/2609.24840>
-- **复现边界（2026-10-08）：** 公开仓已提供 Python 3.10 / uv 的 MuJoCo evaluation path，HF 发布 PDP051 与 G1 MotionCLIP checkpoint；训练/采集、DAgger 与真机部署仍未开放。见[实体页](../wiki/entities/paper-predactor.md)及[评测代码](https://github.com/MasterYip/PredActor)。
-
-### 学完输出什么
-
-- 能解释 joint state–action diffusion 与 action-only diffusion 的差别，并判断完整 callback 的 p95 是否满足 20 ms 预算。
 
 ## 和其他页面的关系
 

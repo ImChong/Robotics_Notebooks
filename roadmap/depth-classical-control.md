@@ -128,7 +128,6 @@ flowchart LR
 - LQR / iLQR 和 MPC 是什么关系
 
 ### 推荐读什么
-- [μMPC](../wiki/entities/paper-micrompc.md) — 离线编译 Koopman 提升动态的控制到输出映射，分开比较优化器与整机时延。
 - [Model Predictive Control (MPC)](../wiki/methods/model-predictive-control.md)
 - [Nonlinear MPC](../wiki/methods/nonlinear-model-predictive-control.md)
 - [SRBD + 凸 MPC + WBC](../wiki/concepts/srbd-convex-mpc-wbc.md) — 单刚体近似质心运动的凸 MPC 分层架构，人形实时行走的工程主流折中
@@ -136,6 +135,8 @@ flowchart LR
 - [LQR / iLQR](../wiki/methods/lqr-ilqr.md)
 - [MPC vs RL](../wiki/comparisons/mpc-vs-rl.md)
 - [Query：MPC 求解器选型](../wiki/queries/mpc-solver-selection.md) 与 [Query：MPC 调参指南](../wiki/queries/mpc-tuning-guide.md)
+- [可捕获性约束的安全走廊足步规划](../wiki/entities/paper-capturability-footstep-mpc.md) — 针对狭窄动态走廊的双足安全足步规划，比较线性可达集 / MIP 与可捕获性感知 MPC 的算力与可行域权衡
+- [μMPC](../wiki/entities/paper-micrompc.md) — 离线编译 Koopman 提升动态的控制到输出映射，分开比较优化器与整机时延。
 - Di Carlo et al., *Dynamic Locomotion in the MIT Cheetah 3 Through Convex Model-Predictive Control* (2018)
 
 ### 推荐做什么
@@ -199,14 +200,16 @@ flowchart LR
   - [整机硬件设计](depth-humanoid-hardware-design.md) — 质心高度、摆动惯量与力矩延迟这些模型参数由那里定
   - [AI 竞速赛车](depth-car-racing.md) — NMPC/MPCC 轮廓控制与平衡流形漂移中的实时优化对照
   - [AI 竞速无人机](depth-drone-racing.md) — $SE(3)$ 几何跟踪（DFBC）、NMPC 与 RL 的高推重比空中对照
+  - [机器人建模与数字孪生](depth-robot-modeling-digital-twin.md) — 刚体动力学、Pinocchio / URDF / MuJoCo 物理建模与辨识底座
+  - [火箭回收控制](depth-rocket-landing.md) — 推力矢量化 6-DoF 在线凸规划 / SCP 与控制障壁安全滤波的同源对照
 - 关联知识页：
   - [Optimal Control](../wiki/concepts/optimal-control.md)
   - [LIP / ZMP](../wiki/concepts/lip-zmp.md)
   - [Centroidal Dynamics](../wiki/concepts/centroidal-dynamics.md)
   - [Model Predictive Control](../wiki/methods/model-predictive-control.md)
-- [Whole-Body Control](../wiki/concepts/whole-body-control.md)
-- [零空间控制](../wiki/concepts/null-space-control.md)
-- [WBC vs RL 对比](../wiki/comparisons/wbc-vs-rl.md)
+  - [Whole-Body Control](../wiki/concepts/whole-body-control.md)
+  - [零空间控制](../wiki/concepts/null-space-control.md)
+  - [WBC vs RL 对比](../wiki/comparisons/wbc-vs-rl.md)
 
 ## 参考来源
 

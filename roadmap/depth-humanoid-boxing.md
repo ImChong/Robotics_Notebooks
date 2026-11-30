@@ -42,7 +42,7 @@ flowchart LR
 
 ### 前置知识
 - 主路线 [L5.1（RL 基础）](motion-control.md#l5-1-rl-basics)与 [L5.3（模仿学习）](motion-control.md#l5-3-imitation-learning)水平
-- [模仿学习纵深](depth-imitation-learning.md) Stage 0–2：知道参考动作怎么变成可跟踪的策略
+- [模仿学习纵深](depth-imitation-learning.md) Stage 0–2 与 Stage 4（重定向 + 技能嵌入/对抗式学习）：知道参考动作如何经重定向与技能学习变成可跟踪策略
 
 ### 核心问题
 - 拳击为什么难：对手构成非平稳环境、拳拳到肉的接触不可回避、观众还要求动作像人
@@ -72,7 +72,7 @@ flowchart LR
 
 ### 前置知识
 - Stage 0 内容
-- [动作重定向纵深](depth-motion-retargeting.md) Stage 0–2 水平（知道 GMR 类重定向管线怎么跑）
+- [动作重定向纵深](depth-motion-retargeting.md) Stage 0–3 水平（知道 GMR 类重定向管线怎么跑）
 
 ### 核心问题
 - 拳击 MoCap 的特殊性：出拳速度快、重心转移剧烈、上下肢强耦合，重定向误差直接毁掉发力链
