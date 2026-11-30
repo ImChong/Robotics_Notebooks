@@ -1926,6 +1926,13 @@
         "abac"
       ]
     },
+    "dexgem-lab": {
+      "label": "灵巧通用具身操作实验室（DexGEM Lab）",
+      "aliases": [
+        "dexgem-lab",
+        "dexgem"
+      ]
+    },
     "dexmal": {
       "label": "原力灵机（Dexmal）",
       "aliases": [
