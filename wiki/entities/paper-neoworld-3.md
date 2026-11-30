@@ -1,112 +1,97 @@
 ---
 type: entity
 project_id: neoworld-3
-tags:
-  - paper
-  - world-model
-  - simulation
-status: complete
-updated: 2026-10-31
 arxiv: "2610.27690"
 project: https://neoworldproject.github.io/Studio/
-related:
-  - ../concepts/world-action-models.md
-  - ../methods/generative-world-models.md
-  - ../concepts/simulation-evaluation-infrastructure.md
-  - ../overview/embodied-station-2026-10-31-50-papers-technology-map.md
+code: https://github.com/NeoWorldProject/NeoWorldStudio
+code_scope: "Studio 与 NeoSDK 当前仅公开说明文档，未公开端到端实现。"
+tags: [paper, sjtu, world-model, simulation]
+status: complete
+updated: 2026-11-30
+summary: "用分层场景程序树、并行 GPU 拟合和物理检查构建可编辑的场景；同节点补全 v2 实验、资产和开放边界。"
+original:
+  - ../../sources/papers/neoworld_3_arxiv_2610_27690.md
 sources:
   - ../../sources/papers/neoworld_3_arxiv_2610_27690.md
   - ../../sources/sites/neoworld-3.md
-  - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
-summary: "NeoWorld-3（arXiv:2610.27690）：NeoWorld-3将几何、关节和物理检查封装为工具，由代码代理迭代重建；物体、场景及双臂迁移实验展示价值，隐含质量与摩擦仍难从图像确定。"
+  - ../../sources/datasets/neoworld-10k.md
+related:
+  - ../methods/robot-simulation-scene-generation.md
+  - ./dataset-neoworld-10k.md
+  - ../tasks/bimanual-manipulation.md
+  - ./paper-neoworld-pro.md
 ---
 
-# NeoWorld-3（arXiv:2610.27690）
-
-**NeoWorld-3**（*NeoWorld-3: From Pixels to Code-Defined Physical Worlds*，[arXiv:2610.27690](https://arxiv.org/abs/2610.27690)，[项目页](https://neoworldproject.github.io/Studio/)）来自 [具身智能小站 2026-10-31 盘点](../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md)，属「世界模型与仿真重建」组。
+# NeoWorld-3：从图像到代码定义的物理世界 | From Pixels to Code-Defined Physical Worlds
 
 ## 一句话定义
 
-**NeoWorld-3将几何、关节和物理检查封装为工具，由代码代理迭代重建；物体、场景及双臂迁移实验展示价值，隐含质量与摩擦仍难从图像确定。**
+NeoWorld-3 将观测重建为可编辑物体及场景程序，显式保留部件、关节、参数和位姿，再用视觉与物理证据修正。
 
 ## 英文缩写速查
 
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| NeoWorld-3 | NeoWorld-3: From Pixels to Code-Defined Physical Worlds | 本文方法 / 基准的简称 |
+| 缩写 | 英文全称 | 含义 |
+|---|---|---|
+| USD | Universal Scene Description | 场景及物理数据的交换表示 |
+| URDF | Unified Robot Description Format | 刚体、碰撞和关节描述 |
+| CEM | Cross-Entropy Method | 从较好候选更新采样分布 |
+| RGB-D | Red, Green, Blue and Depth | 颜色与深度的观测 |
 
 ## 为什么重要
 
-- 把交互世界重建成可修改程序。
-- 开源结论：**部分开源**（步骤 2.5，2026-10-31）。公众号未给代码链接；项目页链接的 NeoWorldProject/NeoWorldStudio 经 git ls-remote 可达，但页面 GitHub 卡片与 Hugging Face 均标 Coming soon，不能当作已完整开源。
-- 同期同组工作见 [单图重建仿真、VLA 适配评测与跨形态世界模型：具身智能小站 10-31 期 50 篇阅读坐标](../overview/embodied-station-2026-10-31-50-papers-technology-map.md)。
+区别于只重投影视觉相似度的重建，机器人需要可碰撞、能沿关节限位运动的孪生场景。[仿真场景生成](../methods/robot-simulation-scene-generation.md) 和 [双臂操作](../tasks/bimanual-manipulation.md) 因此需要分开验证几何质量、物理一致性及任务闭环。
 
-## 流程总览
+## 核心原理与方法
+
+- 场景协调器管理视角、身份和共享坐标系，把对象子树分给代理；按可见证据接纳或回退变更。
+- 程序暴露可编辑的几何形状参数、部件连接和位姿；NeoSDK 在 GPU 张量孪生中批量拟合轮廓、掩码与深度，之后用原生生成和渲染复核候选。
+- NeoMCP 把测量、编辑和修复暴露给代理；网格连通及闭合、关节姿态采样与布局碰撞检查形成第二反馈环。
 
 ```mermaid
-flowchart TD
-  IN["输入：多视角图像 + 可选辅助证据<br/>需要时由 MoGe-3 提供深度估计"] --> COORD["场景协调器 scene agent<br/>管理观测、相机、物体身份与全局布局"]
-  COORD -->|"分配视角与已有构造程序"| SUB["物体子智能体 object subagent<br/>NeoMCP 工具调用：视觉检查、代码编辑、多视角渲染"]
-  SUB --> PROG["可调程序原型 P = (S, θ, T)<br/>Python 构造程序 S + 参数 θ + 位姿 T，几何 G = S(θ)"]
-  PROG --> CMP["渲染与真实观测对比"]
-  CMP -->|"视觉反馈：结构编辑 / 参数更新 / 位姿调整"| PROG
-  PROG --> DIFF["可微程序空间细化：经 S 优化 θ，而非直接优化网格顶点"]
-  PROG --> ART["添加部件与关节<br/>NeoSDK 检查网格连通性、修复接缝、关节扫掠与运动学一致性"]
-  DIFF --> ACC
-  ART --> ACC["协调器验证并接受/拒绝物体更新<br/>整合进场景，全场景渲染引导继续细化"]
-  ACC --> SIMW["仿真就绪的交互式场景"]
-  SIMW --> RSR["Real-Sim-Real：腕部相机扫描 → MuJoCo 孪生并经手眼标定配准<br/>在孪生中求解并校验抓取/轨迹 → 双臂机器人执行，电机电流估计接触力做闭环补偿"]
-  RSI["RSI：执行轨迹与反馈 → 候选辅助函数 → 一致性/扰动/任务评测 → 版本化工具库"] -.-> SUB
+flowchart LR
+  A["视觉与可选深度"] --> B["场景树和对象分工"]
+  B --> C["参数化程序"]
+  C --> D["GPU 拟合与原生核对"]
+  D --> E["网格和关节检查"]
+  E -->|发现问题| C
+  E --> F["交互资产或孪生场景"]
 ```
 
-图依据：论文 §3.1–3.4、§4.6 与 Fig. 2 / Fig. 4。
+## 工程实践
 
-## 核心机制
-
-| 项 | 内容 |
-|----|------|
-| **arXiv** | [2610.27690](https://arxiv.org/abs/2610.27690) |
-| **开源** | **部分开源** |
-| **要点** | NeoWorld-3将几何、关节和物理检查封装为工具，由代码代理迭代重建；物体、场景及双臂迁移实验展示价值，隐含质量与摩擦仍难从图像确定。 |
-| **文内指标** | 公众号未给具体数字，本页不引用。 |
-
-## 源码运行时序图
-
-**部分开源** — 公众号未给代码链接；项目页链接的 NeoWorldProject/NeoWorldStudio 经 git ls-remote 可达，但页面 GitHub 卡片与 Hugging Face 均标 Coming soon，不能当作已完整开源。 待可运行代码公开后补图。
+先验收单位、坐标轴、关节与原生程序输出，再看碰撞、关节组合和任务进度。静态稳定不保证接触力、质量分布或摩擦准确。Studio 与 NeoSDK 固定版本都是文档仓，无公开运行时可画；[NeoWorld-10K](./dataset-neoworld-10k.md) 另有资产发布。
 
 ## 实验与评测
 
-- 公众号未给具体数字，本页不引用。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+v2 表 2 的 3DCodeBench 报告 Framed IoU 0.7310、闭合面积比例 99.1%；除执行率外，指标在成功执行资产上统计。表 3 选定 PartNet-Mobility 资产的关节类型准确率为 91.45%。表 5 的四项桌面真机任务各 10 布局，成功数为 21/40，两个基线 5/40 与 3/40；没有任务示教，但研究者事先上机打磨过程序，不代表首次上机泛化。
 
-## 与其他工作对比
+## 对比
 
-- 横向索引见 [单图重建仿真、VLA 适配评测与跨形态世界模型：具身智能小站 10-31 期 50 篇阅读坐标](../overview/embodied-station-2026-10-31-50-papers-technology-map.md)；同 arXiv 不重复造页。
+[NeoWorld-Pro](./paper-neoworld-pro.md) 是单图 Blender→URDF/USD 加两级物理修复的独立论文；这里采用多视角证据与分层程序树，并另设 MuJoCo 双臂迁移评测。不能拿 Pro 的仿真指标和本论文真机成功率直接对比。
+
+## 局限
+
+从被动图像难以识别隐藏质心、摩擦、关节极限及不可见结构；采样检查也不能证明全范围无穿模。原文的工作流和线上 [Studio](./neoworld-studio-web.md) 登录入口不等于可自部署训练栈。
 
 ## 结论
 
-**把交互世界重建成可修改程序：NeoWorld-3将几何、关节和物理检查封装为工具，由代码代理迭代重建；物体、场景及双臂迁移实验展示价值，隐含质量与摩擦仍难从图像确定。**
-
-1. 开源边界：**部分开源** — 公众号未给代码链接；项目页链接的 NeoWorldProject/NeoWorldStudio 经 git ls-remote 可达，但页面 GitHub 卡片与 Hugging Face 均标 Coming soon，不能当作已完整开源。
-2. 核心机制：NeoWorld-3将几何、关节和物理检查封装为工具，由代码代理迭代重建；物体、场景及双臂迁移实验展示价值，隐含质量与摩擦仍难从图像确定。
-3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
+- 编辑程序和调连续参数应在同一结构内进行。
+- 图像指标、网格闭合和真机任务成功要分别读。
+- 数据资产、在线工具和完整实现的开放程度不同。
 
 ## 关联页面
 
-- [双臂操作](../tasks/bimanual-manipulation.md) — 延伸阅读，对照双臂协调任务。
-- [world-action-models](../concepts/world-action-models.md)
-- [generative-world-models](../methods/generative-world-models.md)
-- [simulation-evaluation-infrastructure](../concepts/simulation-evaluation-infrastructure.md)
-- [embodied-station-2026-10-31-50-papers-technology-map](../overview/embodied-station-2026-10-31-50-papers-technology-map.md)
+- [仿真场景生成](../methods/robot-simulation-scene-generation.md)
+- [NeoWorld-10K](./dataset-neoworld-10k.md)
+- [双臂操作](../tasks/bimanual-manipulation.md)
+- [NeoWorld-Pro](./paper-neoworld-pro.md)
 
 ## 参考来源
 
-- [neoworld_3_arxiv_2610_27690.md](../../sources/papers/neoworld_3_arxiv_2610_27690.md)
-- [wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md](../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md)
-- [arXiv:2610.27690](https://arxiv.org/abs/2610.27690)
-- [arXiv PDF](https://arxiv.org/pdf/2610.27690)：已通读方法部分（实验与附录以略读为准）：§3 方法（可调程序原型、分层智能体重建、可微细化、关节验证与修复）、§4 实验（含 §4.6 Real-Sim-Real）
+- [一手资料：neoworld_3_arxiv_2610_27690](../../sources/papers/neoworld_3_arxiv_2610_27690.md)
+- [一手资料：neoworld-3](../../sources/sites/neoworld-3.md)
+- [一手资料：neoworld-10k](../../sources/datasets/neoworld-10k.md)
 
 ## 推荐继续阅读
 
-- [arXiv PDF](https://arxiv.org/pdf/2610.27690)
-- [项目页](https://neoworldproject.github.io/Studio/)
+先看 [Real2Sim 纵深路线](../../roadmap/depth-real2sim.md)，再按任务检查比例、关节、接触和仿真器的可移植性。
