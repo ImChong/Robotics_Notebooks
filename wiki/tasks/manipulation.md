@@ -594,6 +594,8 @@ Manipulation 不是单个「抓取策略」，而是感知 → 抓取 → 接触
 
 ## 关联页面
 
+- [LEAP：Lean 动作规格与执行前核验](../entities/paper-leap-lean-as-policy.md) — 分开任务约束、候选生成与执行准入；核对证书适用范围。
+
 - [DexLink](../entities/paper-dexlink-chained-hand-object-poses.md)：从稀疏手物模板重定向并串接参考，残差学习负责闭环修正。
 
 - [M²AdaptVLA](../entities/paper-m2adaptvla.md)：联合视觉与力觉记忆，并用力矩预测误差适应接触变化。
