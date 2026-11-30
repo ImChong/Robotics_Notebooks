@@ -93,6 +93,7 @@ flowchart LR
 - **VLM 幻觉与细粒度盲区**：对遮挡下的微米级装配成败或力控滑移，纯视觉 VLM 仍易误判，关键节点需保留人工质检。
 
 ## 关联页面
+- [Anneal](../entities/dexgem-anneal.md)：从同一第一视角窗口联合标注双手、米制相机轨迹与子任务文本，分别审计几何和语义输出。
 - [具身规模法则 (Scaling Laws)](../concepts/embodied-scaling-laws.md)
 - [VLA (Vision-Language-Action Models)](./vla.md)
 - [SceneVerse++（互联网 3D 场景数据）](../entities/sceneverse-pp.md)
