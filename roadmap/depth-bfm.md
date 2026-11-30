@@ -193,6 +193,7 @@ flowchart LR
 - [LangWBC](../wiki/entities/paper-bfm-37-langwbc.md) 与 [LeVERB](../wiki/entities/paper-bfm-36-leverb.md)
 - [GR00T-WholeBodyControl](../wiki/entities/gr00t-wholebodycontrol.md) 与 [Humanoid-VLA](../wiki/entities/paper-loco-manip-161-121-humanoid-vla.md)
 - [ReactiveBFM](../wiki/entities/paper-reactivebfm.md)
+- [让全身执行误差训练人形 VLA](../wiki/entities/paper-diffgroot.md)：用可微的动作条件世界模型替代训练期不可微仿真，将真实执行意图对应的身体误差反传给高层 VLA。
 - [SuperGPC](../wiki/entities/supergpc.md) — 同一 G1 先验上的摇杆与躺倒适配器；用此案例区分 tracker、先验和单任务的训练时间。
 - [S-BFM（arXiv:2611.27552）](../wiki/entities/paper-s-bfm.md) — Stage 4 稀疏时空目标接口：指定姿态、世界位置、朝向和到达时间，由低层生成过渡；高层 VLA/WAM 集成尚待验证。
 - [ILA：接口级柔顺适配器](../wiki/entities/paper-ila-interface-level-adapter.md) — 在已有冻结 WBT 策略前修正上肢参考运动；与微调/内部特征适配形成接口层对照（MT、MimicLite、Sonic 三种 tracker 验证）。

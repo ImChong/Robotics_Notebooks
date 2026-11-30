@@ -189,6 +189,7 @@ flowchart LR
 - [Inverse Reinforcement Learning](../wiki/methods/inverse-reinforcement-learning.md) — MaxEnt / GAIL / AIRL，对抗模仿的理论前身
 - [Learning from Play (LMP)](../wiki/methods/learning-from-play-lmp.md)
 - [人形 AMP / Motion Prior 综述地图](../wiki/overview/humanoid-amp-motion-prior-survey.md) — AMP 家族全景
+- [按状态变化划分离线强化学习技能](../wiki/entities/paper-effect-driven-skill-abstractions.md)：动作片段按可区分的状态效果量化为离散技能，再由底层控制器执行。
 - [CMP](../wiki/entities/paper-cmp.md) — 用高优势 rollout + demo 锚定的相关度，把 AMP/SMP 的任务无关先验软重权成上下文条件适配器；五任务回报与样本效率双升，参考失衡场景下 AMP 掉点 11.5% 而 CMP 仅 2.8%；截至 2026-08-18 无官方代码
 - "Learning Latent Plans from Play" (Lynch et al., 2020)
 

@@ -2,7 +2,7 @@
 type: method
 tags: [vla, vision-language-action, foundation-policy, manipulation, rt2, pi0, pi07, vam]
 status: complete
-updated: 2026-11-29
+updated: 2026-11-30
 summary: "VLA（Vision-Language-Action）把语言、视觉和动作统一进一个多模态策略模型，是 manipulation、loco-manipulation 与端到端驾驶等任务上最具代表性的 foundation policy 实例化路径，使机器人能够直接从自然语言与图像条件生成控制动作；真机部署受推理延迟约束，常以 action chunk 异步执行衔接低层控制器。"
 related:
   - ../entities/paper-vla-delta.md
@@ -808,6 +808,9 @@ VLA 通常不是高频底层控制器，真机上常见 50ms 以上推理延迟�
 - [SO-101 光照基准（arXiv:2611.13810）](../entities/paper-so101-lighting.md) — 自动曝光掩盖环境照度变化，应同时测量摄像头真实输入的亮度分布
 
 ## 推荐继续阅读
+
+- 延伸阅读：[DiffGR00T: Execution-Aware Differentiable Training for Humanoid Whole-Body Vision-Language-Action Models](../entities/paper-diffgroot.md)。用可微的动作条件世界模型替代训练期不可微仿真，将真实执行意图对应的身体误差反传给高层 VLA。
+- 延伸阅读：[Escaping the Instruction Black Hole of Vision-Language-Action Policies via Optimal-Transport Wormholes](../entities/paper-wormhole-instruction-black-hole.md)。当固定策略被当前物理状态锁在旧任务时，不仅换文字，还把末端转移到新任务可接管的状态。
 
 - [RoboHarn-Evo](../entities/paper-roboharn-evo.md) — 双层外置物理知识随交互反馈演化；RMBench 主表最高提升 24.2 个百分点（arXiv:2609.37583；代码已开源）
 - [William Theisen AI 学习枢纽](../entities/williamtheisen-ai-learning.md) — 浏览器交互可视化补课 Transformer/RL/CNN 等 ML 基础（非机器人专用）

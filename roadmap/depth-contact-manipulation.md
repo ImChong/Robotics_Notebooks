@@ -74,6 +74,7 @@ flowchart LR
 - [Impedance Control](../wiki/concepts/impedance-control.md) 与 [力位混合控制](../wiki/concepts/hybrid-force-position-control.md)
 - [Whole-Body Control](../wiki/concepts/whole-body-control.md)
 - Hogan, *Impedance Control* (1985)
+- [视觉世界模型看得出力吗](../wiki/entities/paper-visual-world-models-see-force.md)：用冻结视觉表征与轻量探针，分开测试有没有接触、力随时间怎么变以及力到底多大。
 
 ### 推荐做什么
 - 在 MuJoCo 或 Isaac Sim 中实现一个 impedance controller，完成推箱子任务

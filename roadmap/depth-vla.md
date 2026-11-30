@@ -245,6 +245,7 @@ flowchart LR
 - [RoboTTT](../wiki/entities/paper-robottt-test-time-training-vla-context.md) — 在 VLA 层内嵌测试时训练，将 visuomotor 上下文压缩进固定大小 fast weights，扩到约 8K 步且支持部署后在线自纠偏
 - [WACO](../wiki/entities/paper-waco-pose-robust-vla.md) — 少样本 VLA 的部署坐标检查：用机械臂与空场双锚点分辨相机和基座偏移，在 LIBERO-PoseShift 与 UR5e 上验证分通道补偿。
 - [Cairn](../wiki/entities/paper-cairn-frozen-vla-object-trajectory.md) — 部署时给冻结 VLA 提供几何绕障建议，不改权重，勿将已持物评测当作完整抓放。
+- [用最优传输让 VLA 执行中换指令](../wiki/entities/paper-wormhole-instruction-black-hole.md)：当固定策略被当前物理状态锁在旧任务时，不仅换文字，还把末端转移到新任务可接管的状态。
 - [ActFovea](../wiki/entities/paper-actfovea.md) — 不重训、不改权重的 VLA 运行时防护层，用动作条件中央凹 + 时空视觉–动作一致性检测扰动；LIBERO 40 任务上把视觉叠加攻击下的成功率从 49.3% 拉回 90.3%，2000 次重放试验 100% 及时安全失败
 - [RoboHarness](../wiki/entities/paper-robo-harness.md) — 把 VLA / RL / TAMP 等异构策略封装为 agentic skills，用理解/记忆/自进化辅助技能做能力边界路由，Memory Bridge 稳定交接；LIBERO-LoHo 成绩与协议见 v3 实体记录；官方仓暂为项目页镜像
 - [RTCF](../wiki/entities/paper-rtcf.md) — 免训练测试时纠偏（**⚠️ v3 于 2026-10-28 由作者以实验证据暂不足撤稿；归档核对 v2 全文**）：Progressive Memory Alignment 按执行历史对齐成功轨迹，将低频运动残差转移给冻结 PI-FAST；LIBERO 86.4%→88.4%，LIBERO-Long 61.6%→68.6%，CPU 侧约 11 ms/chunk 额外开销；无公开代码

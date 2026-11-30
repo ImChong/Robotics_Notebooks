@@ -98,6 +98,8 @@ roadmap/depth-wam.md,Stage 4 部署职责三分：执行 · 修正 · 筛选（+
 roadmap/depth-wam.md,Stage 4 部署职责三分：执行 · 修正 · 筛选（+ 接触 / 几何）,wiki/entities/paper-meco-wam-4d-geometry-cotraining.md,3,complete,—
 roadmap/depth-wam.md,Stage 4 部署职责三分：执行 · 修正 · 筛选（+ 接触 / 几何）,wiki/entities/paper-sa-2603-23481-vtam-video-tactile-action-models-for-complex-phy.md,3,complete,—
 roadmap/depth-wam.md,Stage 4 部署职责三分：执行 · 修正 · 筛选（+ 接触 / 几何）,wiki/entities/paper-dextacwam.md,3,complete,—
+roadmap/depth-wam.md,Stage 4 部署职责三分：执行 · 修正 · 筛选（+ 接触 / 几何）,wiki/entities/paper-rehearsalworld.md,3,complete,—
+roadmap/depth-wam.md,Stage 4 部署职责三分：执行 · 修正 · 筛选（+ 接触 / 几何）,wiki/entities/paper-aegis-vla.md,3,complete,—
 roadmap/depth-wam.md,Stage 4 部署职责三分：执行 · 修正 · 筛选（+ 接触 / 几何）,wiki/entities/paper-nopeworld.md,3,complete,—
 roadmap/depth-wam.md,Stage 4 部署职责三分：执行 · 修正 · 筛选（+ 接触 / 几何）,wiki/entities/paper-affect-action-effect-matching.md,3,complete,—
 roadmap/depth-wam.md,Stage 4 部署职责三分：执行 · 修正 · 筛选（+ 接触 / 几何）,wiki/entities/paper-wam-policy.md,3,complete,—
@@ -219,6 +221,7 @@ roadmap/depth-real2sim.md,Stage 1 几何与外观重建：接触动力学 vs 光
 roadmap/depth-real2sim.md,Stage 1 几何与外观重建：接触动力学 vs 光真实感,wiki/entities/flexion-niantic-nvidia-rgb-sim2real-pipeline.md,3,complete,—
 roadmap/depth-real2sim.md,Stage 1 几何与外观重建：接触动力学 vs 光真实感,wiki/entities/nvidia-nurec.md,3,complete,—
 roadmap/depth-real2sim.md,Stage 1 几何与外观重建：接触动力学 vs 光真实感,wiki/entities/paper-instant-nurec.md,3,complete,—
+roadmap/depth-real2sim.md,Stage 1 几何与外观重建：接触动力学 vs 光真实感,wiki/entities/paper-initfree-sfm.md,3,complete,—
 roadmap/depth-real2sim.md,Stage 1 几何与外观重建：接触动力学 vs 光真实感,wiki/entities/paper-pi4-4d-scene-geometry-motion.md,3,complete,—
 roadmap/depth-real2sim.md,Stage 1 几何与外观重建：接触动力学 vs 光真实感,wiki/entities/paper-moge-4d.md,3,complete,—
 roadmap/depth-real2sim.md,Stage 1 几何与外观重建：接触动力学 vs 光真实感,wiki/entities/tripo-studio.md,3,complete,—
@@ -271,6 +274,7 @@ roadmap/depth-real2sim.md,Stage 4 Real2Sim2Real 闭环：回训、real-to-sim �
 roadmap/depth-real2sim.md,Stage 5 前沿、口径与选型：像素世界模型 vs 物理孪生,wiki/concepts/video-as-simulation.md,3,complete,—
 roadmap/depth-real2sim.md,Stage 5 前沿、口径与选型：像素世界模型 vs 物理孪生,wiki/entities/paper-agentic-real2sim.md,3,complete,—
 roadmap/depth-real2sim.md,Stage 5 前沿、口径与选型：像素世界模型 vs 物理孪生,wiki/comparisons/video-generation-workflow-vs-interactive-world-models.md,3,complete,—
+roadmap/depth-real2sim.md,Stage 5 前沿、口径与选型：像素世界模型 vs 物理孪生,wiki/entities/article-vedder-end-of-robot-learning.md,3,complete,—
 roadmap/depth-real2sim.md,Stage 5 前沿、口径与选型：像素世界模型 vs 物理孪生,wiki/comparisons/crisp-vs-gs-playground-real2sim.md,3,complete,—
 roadmap/depth-real2sim.md,Stage 5 前沿、口径与选型：像素世界模型 vs 物理孪生,wiki/entities/paper-simfoundry-real2sim-scene-generation.md,3,complete,—
 roadmap/depth-real2sim.md,Stage 5 前沿、口径与选型：像素世界模型 vs 物理孪生,wiki/comparisons/sim2real-vs-real2sim-fine-tuning.md,3,complete,—
@@ -382,6 +386,7 @@ roadmap/depth-vla.md,Stage 4 部署与系统整合,wiki/entities/paper-eventvla-
 roadmap/depth-vla.md,Stage 4 部署与系统整合,wiki/entities/paper-robottt-test-time-training-vla-context.md,3,complete,—
 roadmap/depth-vla.md,Stage 4 部署与系统整合,wiki/entities/paper-waco-pose-robust-vla.md,3,complete,—
 roadmap/depth-vla.md,Stage 4 部署与系统整合,wiki/entities/paper-cairn-frozen-vla-object-trajectory.md,3,complete,—
+roadmap/depth-vla.md,Stage 4 部署与系统整合,wiki/entities/paper-wormhole-instruction-black-hole.md,3,complete,—
 roadmap/depth-vla.md,Stage 4 部署与系统整合,wiki/entities/paper-actfovea.md,3,complete,—
 roadmap/depth-vla.md,Stage 4 部署与系统整合,wiki/entities/paper-robo-harness.md,3,complete,—
 roadmap/depth-vla.md,Stage 4 部署与系统整合,wiki/entities/paper-rtcf.md,3,complete,—
@@ -556,6 +561,7 @@ roadmap/depth-embodied-eval.md,Stage 2 ② 世界模型预测保真度评测：�
 roadmap/depth-embodied-eval.md,Stage 2 ② 世界模型预测保真度评测：视觉逼真 ≠ 动作忠实,wiki/entities/paper-gigaworld-1-policy-evaluation.md,3,complete,—
 roadmap/depth-embodied-eval.md,Stage 2 ② 世界模型预测保真度评测：视觉逼真 ≠ 动作忠实,wiki/entities/paper-worldecho-worldsync.md,3,complete,—
 roadmap/depth-embodied-eval.md,Stage 2 ② 世界模型预测保真度评测：视觉逼真 ≠ 动作忠实,wiki/entities/paper-worldscore.md,3,complete,—
+roadmap/depth-embodied-eval.md,Stage 2 ② 世界模型预测保真度评测：视觉逼真 ≠ 动作忠实,wiki/entities/paper-worldphy.md,3,complete,—
 roadmap/depth-embodied-eval.md,Stage 2 ② 世界模型预测保真度评测：视觉逼真 ≠ 动作忠实,wiki/entities/paper-worldtrace-addressable-memory-video-world-models.md,3,complete,—
 roadmap/depth-embodied-eval.md,Stage 2 ② 世界模型预测保真度评测：视觉逼真 ≠ 动作忠实,wiki/entities/paper-harnesseval-w.md,3,complete,—
 roadmap/depth-embodied-eval.md,Stage 2 ② 世界模型预测保真度评测：视觉逼真 ≠ 动作忠实,wiki/entities/paper-uranus.md,3,complete,—
@@ -576,6 +582,7 @@ roadmap/depth-embodied-eval.md,Stage 3 ③ 策略成功率评测：结果指标�
 roadmap/depth-embodied-eval.md,Stage 3 ③ 策略成功率评测：结果指标、过程指标与成功判据,wiki/entities/embodied-first-exam.md,3,complete,—
 roadmap/depth-embodied-eval.md,Stage 3 ③ 策略成功率评测：结果指标、过程指标与成功判据,wiki/entities/paper-worldleague.md,3,complete,—
 roadmap/depth-embodied-eval.md,Stage 3 ③ 策略成功率评测：结果指标、过程指标与成功判据,wiki/entities/paper-agentrobocritic.md,3,complete,—
+roadmap/depth-embodied-eval.md,Stage 3 ③ 策略成功率评测：结果指标、过程指标与成功判据,wiki/entities/paper-failpoint-x.md,3,complete,—
 roadmap/depth-embodied-eval.md,Stage 3 ③ 策略成功率评测：结果指标、过程指标与成功判据,wiki/comparisons/robotics-2026-awards-five-capability-paths.md,3,complete,—
 roadmap/depth-embodied-eval.md,Stage 3 ③ 策略成功率评测：结果指标、过程指标与成功判据,wiki/entities/paper-roboeval-solution.md,3,complete,—
 roadmap/depth-embodied-eval.md,Stage 3 ③ 策略成功率评测：结果指标、过程指标与成功判据,wiki/entities/paper-mind2act-world.md,3,complete,—
@@ -686,6 +693,7 @@ roadmap/depth-bfm.md,Stage 4 适应与整合：微调、层次化与双栈,wiki/
 roadmap/depth-bfm.md,Stage 4 适应与整合：微调、层次化与双栈,wiki/entities/gr00t-wholebodycontrol.md,3,complete,—
 roadmap/depth-bfm.md,Stage 4 适应与整合：微调、层次化与双栈,wiki/entities/paper-loco-manip-161-121-humanoid-vla.md,3,complete,—
 roadmap/depth-bfm.md,Stage 4 适应与整合：微调、层次化与双栈,wiki/entities/paper-reactivebfm.md,3,complete,—
+roadmap/depth-bfm.md,Stage 4 适应与整合：微调、层次化与双栈,wiki/entities/paper-diffgroot.md,3,complete,—
 roadmap/depth-bfm.md,Stage 4 适应与整合：微调、层次化与双栈,wiki/entities/supergpc.md,3,complete,—
 roadmap/depth-bfm.md,Stage 4 适应与整合：微调、层次化与双栈,wiki/entities/paper-s-bfm.md,3,complete,—
 roadmap/depth-bfm.md,Stage 4 适应与整合：微调、层次化与双栈,wiki/entities/paper-ila-interface-level-adapter.md,3,complete,—
@@ -729,6 +737,7 @@ roadmap/depth-icl.md,Stage 4 机制选型与推理预算：零梯度上下文 vs
 roadmap/depth-icl.md,Stage 4 机制选型与推理预算：零梯度上下文 vs 快权重 TTT vs 记忆增强,wiki/entities/paper-gated-memory-policy.md,3,complete,—
 roadmap/depth-icl.md,Stage 5 规模涌现、评测与产业对照,wiki/entities/generalist-gen15-one-shot.md,3,complete,—
 roadmap/depth-icl.md,Stage 5 规模涌现、评测与产业对照,wiki/entities/skild-s1.md,3,complete,—
+roadmap/depth-icl.md,Stage 5 规模涌现、评测与产业对照,wiki/entities/paper-any2act.md,3,complete,—
 roadmap/depth-icl.md,Stage 5 规模涌现、评测与产业对照,wiki/entities/machenta-instant-robot-learning.md,3,complete,—
 roadmap/depth-icl.md,Stage 5 规模涌现、评测与产业对照,wiki/entities/paper-sa-2509-22353-icl-emergence-context-and-diversity-matter-the-e.md,3,complete,—
 roadmap/depth-icl.md,Stage 5 规模涌现、评测与产业对照,wiki/entities/paper-iclworld.md,3,complete,—
@@ -1295,6 +1304,7 @@ roadmap/depth-imitation-learning.md,Stage 4 技能嵌入与对抗式学习,wiki/
 roadmap/depth-imitation-learning.md,Stage 4 技能嵌入与对抗式学习,wiki/methods/amp-reward.md,3,complete,—
 roadmap/depth-imitation-learning.md,Stage 4 技能嵌入与对抗式学习,wiki/methods/learning-from-play-lmp.md,3,complete,—
 roadmap/depth-imitation-learning.md,Stage 4 技能嵌入与对抗式学习,wiki/overview/humanoid-amp-motion-prior-survey.md,3,complete,—
+roadmap/depth-imitation-learning.md,Stage 4 技能嵌入与对抗式学习,wiki/entities/paper-effect-driven-skill-abstractions.md,3,complete,—
 roadmap/depth-imitation-learning.md,Stage 4 技能嵌入与对抗式学习,wiki/entities/paper-cmp.md,3,complete,—
 roadmap/depth-imitation-learning.md,Stage 5 仿真到真实迁移,wiki/concepts/sim2real.md,3,complete,—
 roadmap/depth-imitation-learning.md,Stage 5 仿真到真实迁移,wiki/concepts/domain-randomization.md,3,complete,—
@@ -1575,6 +1585,7 @@ roadmap/depth-contact-manipulation.md,Stage 1 接触力建模与控制,wiki/conc
 roadmap/depth-contact-manipulation.md,Stage 1 接触力建模与控制,wiki/concepts/impedance-control.md,3,complete,—
 roadmap/depth-contact-manipulation.md,Stage 1 接触力建模与控制,wiki/concepts/hybrid-force-position-control.md,3,complete,—
 roadmap/depth-contact-manipulation.md,Stage 1 接触力建模与控制,wiki/concepts/whole-body-control.md,3,complete,—
+roadmap/depth-contact-manipulation.md,Stage 1 接触力建模与控制,wiki/entities/paper-visual-world-models-see-force.md,3,complete,—
 roadmap/depth-contact-manipulation.md,Stage 2 模仿学习用于操作,wiki/methods/imitation-learning.md,3,complete,—
 roadmap/depth-contact-manipulation.md,Stage 2 模仿学习用于操作,wiki/methods/behavior-cloning.md,3,complete,—
 roadmap/depth-contact-manipulation.md,Stage 2 模仿学习用于操作,wiki/methods/diffusion-policy.md,3,complete,—

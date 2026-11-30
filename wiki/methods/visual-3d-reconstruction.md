@@ -2,7 +2,7 @@
 type: method
 tags: [3d, vision, reconstruction]
 status: complete
-updated: 2026-11-29
+updated: 2026-11-30
 summary: "从图像、视频或深度观测恢复可用于测量、渲染或仿真的三维场景表示。"
 sources:
   - ../../sources/sites/methods-primary-visual-3d-reconstruction-2026-11-26.md
@@ -74,5 +74,7 @@ flowchart LR
 - [方法一手资料与核对范围](../../sources/sites/methods-primary-visual-3d-reconstruction-2026-11-26.md)
 
 ## 推荐继续阅读
+
+- 延伸阅读：[InitFree-SfM: When Initialization-Free Bundle Adjustment Meets Learned Structure-from-Motion](../entities/paper-initfree-sfm.md)。联合求相机位姿和三维结构不必先得到一套全局位姿初值；前提是学习深度和跨图对应提供足够的度量几何约束。
 
 - [COLMAP Tutorial](https://colmap.github.io/tutorial.html)
