@@ -57,6 +57,7 @@ flowchart LR
 
 ## 关联页面
 
+- [InfraBot H7C](../entities/infrabot-h7c.md)：区分板端关节循环、CAN FD 电机总线和以太网主机接口的开源实例。
 - [全身控制](../concepts/whole-body-control.md)
 - [机器人软件系统集成](robot-software-integration.md)
 - [轨迹优化](trajectory-optimization.md)
