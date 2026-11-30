@@ -150,6 +150,8 @@ Renderer 吃动作吐观测；Planner 吃观测吐动作。中间缺 **状态**�
 
 ## 关联页面
 
+- [只换架构，世界模型还能强多少？](../entities/metacircle-better-world-models.md) — 控制、视频表征与生成的三类架构案例；属于按实验角色组织的案例，不替代功能分类。
+
 - [世界模型定义与路线图（上海人工智能实验室）](../entities/paper-sa-2607-06401-a-definition-and-roadmap-for-world-models.md) — 压缩定义、二维 taxonomy、倒金字塔与三阶段路线
 - [Generative World Models](../methods/generative-world-models.md) — 像素/视频生成式仿真工具箱；多数条目落在 Renderer 或 observation-level
 - [World Action Models（WAM）](./world-action-models.md) — Planner 侧联合建模；定义文不把它列为第四架构

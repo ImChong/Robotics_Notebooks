@@ -230,6 +230,7 @@ flowchart LR
 - 选型参考：[Query：跨形态迁移策略](../wiki/queries/cross-embodiment-transfer-strategy.md)
 
 ### 推荐读什么
+- [SuperMimic Speedrun：单卡 H100 全身跟踪竞速](../wiki/entities/metacircle-supermimic-speedrun.md) — 固定 BONES-SEED、任务与全库回报门槛，分开比较固定预算训练时间和失败动作。
 - [ReLoco：统一行走、跌倒起身与继续任务](../wiki/entities/paper-reloco-unified-locomotion-fall-recovery.md) — Stage 5 恢复闭环：仿真精炼人体动作 + 姿态条件双头 AMP，以单策略在天工 3.0 恢复行走；明确区分硬件保护事件与有效恢复。
 - [BlinkMimic：可微世界模型 + CUDA Graph 的分钟级训练](../wiki/entities/blinkmimic.md) — 对照 SuperMimic/InstantTrack 的仿真训练时间与失败片段清除机制。
 - [NDM Gym：可微状态动力学与训练计时](../wiki/entities/ndm-gym.md) — 在同一仿真管线上比较 SuperTrack / SuperMimic，区分达到回报阈值、单步推理与规划耗时。
