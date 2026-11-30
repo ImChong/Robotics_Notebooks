@@ -301,6 +301,8 @@ flowchart LR
 
 ## 关联页面
 
+- [LeadVLA](../entities/paper-leadvla.md) — 将给定路线和指定人的响应分开，补足领路任务的距离、队形与同伴完成评测。
+
 - [AlphaNav](../entities/paper-alphanav-route-bearing-vln.md)：小模型直接输出机身方位并用策略访问样本训练，不要求路点落在画面内。
 
 - [Query：具身大模型分类学选型闭环知识链](../queries/embodied-fm-taxonomy-loop.md) — VLN 是五层选型闭环的 **② 空间导航层**：在 VLM 语义之上加空间移动分支（`VLN ⊂ VLA`），仅底盘导航、无力控/操作，任务只需移动时比整套 VLA 更省更可解释
