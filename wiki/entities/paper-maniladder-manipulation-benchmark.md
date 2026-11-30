@@ -1,21 +1,23 @@
 ---
 type: entity
 project_id: maniladder-2611-16374
-tags: [paper, benchmark, manipulation, evaluation, difficulty, sim2real]
+tags: [paper, benchmark, manipulation, evaluation, difficulty, sim2real, nus, ntu, nju, sjtu, pku, hkust]
 status: complete
-updated: 2026-11-16
+updated: 2026-11-30
 arxiv: "2611.16374"
 project: https://maniladder-benchmark.github.io/
+code: https://github.com/HeegerGao/ManiLadder-Benchmark
 original:
   - ../../sources/papers/maniladder-arxiv-2611-16374.md
 sources:
   - ../../sources/papers/maniladder-arxiv-2611-16374.md
   - ../../sources/sites/maniladder-project.md
+  - ../../sources/repos/maniladder-benchmark.md
 related:
   - ./paper-manipulation-benchmark-audit.md
   - ./libero-benchmark.md
   - ./paper-justrua-robot-use-agents.md
-summary: "ManiLadder 用参考策略与一致训练预算校准 112 个操作任务的四级难度，提出按等级和覆盖率判断能力的 AL@50；项目代码开放状态待核实。"
+summary: "ManiLadder 用参考策略与一致训练预算校准 112 个操作任务的四级难度，提出按等级和覆盖率判断能力的 AL@50；官方实现、数据与基线模型已公开。"
 ---
 
 # ManiLadder: Benchmarking Robot Manipulation Through a Categorized and Multi-Difficulty Level Task Ladder｜ManiLadder：操作难度阶梯基准
@@ -45,12 +47,13 @@ summary: "ManiLadder 用参考策略与一致训练预算校准 112 个操作任
 | 项目 | [ManiLadder](https://maniladder-benchmark.github.io/)（已核对项目页，开放数据集与模型入口） |
 | 范围 | **112 项**操作任务，**4 级**难度 |
 | 真机 | **8 项**对应任务，每项 **50 次** |
-| 可运行代码 | 项目页有 Dataset / Models 链接，但未列可核实的 Code 入口 |
+| 官方资源 | [MIT 源码](https://github.com/HeegerGao/ManiLadder-Benchmark) · [原始数据](https://huggingface.co/datasets/Linslab/ManiLadder_Dataset) · [基线模型](https://huggingface.co/Linslab/ManiLadder_Models) |
+| 机构 | 新加坡国立大学、南洋理工大学、多伦多大学、华中科技大学、南京大学、瑞典皇家理工学院、上海交通大学、北京大学、香港科技大学 |
 
 ## 核心原理
 
 1. 在不同操作任务类型及机器人形态下组织基准，采用同一参考策略和受控数据/训练预算校准任务难度。
-2. 通过任务成功率与学习曲线划分四个相对难度级别；**等级依赖校准策略和预算**，不能当成任务本身独立于算法的绝对属性。
+2. 每任务 20 条示范、40k 训练步，每 5k 步以 50 回合评测。用小型流匹配参考策略的峰值成功率分 L1–L4（60%–100%、24%–58%、6%–22%、0%–4%），不合区间则修改任务再标定。**难度依赖参考策略和预算**。
 3. 评测新策略时按任务类别、难度级别统计成功率与覆盖率。AL@50 定义：只有目标级和所有更低级的每一级中，至少 **80%** 的任务成功率达到 **50%**，才算达成目标等级。
 
 ### 流程总览
@@ -68,11 +71,36 @@ flowchart TD
   F --> J["选择 8 个对应真机任务对照"]
 ```
 
-这是论文的研究与基准流程，并非未核验代码仓库中的脚本执行流程。
-
 ## 源码运行时序图
 
-**不适用（项目代码待核实）：** 已核对 https://maniladder-benchmark.github.io/，其导航提供 Dataset / Models，但未提供可核实的官方代码入口，故不能编造 `sequenceDiagram` 或断言未开源。
+按 [官方源码归档](../../sources/repos/maniladder-benchmark.md) 核对公开脚本；图示为静态核验，不是运行日志。
+
+```mermaid
+sequenceDiagram
+  actor U as 使用者
+  participant S as scripts/run_pipeline.sh
+  participant D as generate_demos.py
+  participant P as preprocess_for_il 与 extract_radio_features
+  participant T as flow_matching.train
+  participant E as flow_matching.evaluate
+  participant G as Gymnasium 与 Genesis
+  U->>S: 指定任务 ID、示范量和评测回合数
+  S->>D: 采集专家示范
+  D->>G: 注册任务并执行专家动作
+  D-->>P: 轨迹 H5
+  S->>P: 预处理并提取 RADIO 特征
+  P-->>T: 规范化数据及统计
+  S->>T: 训练流匹配策略
+  T-->>S: 最终检查点
+  S->>E: 传入检查点和评测配置
+  loop 每回合
+    E->>G: reset 后执行预测动作块
+    G-->>E: 观测、终止和任务 success
+  end
+  E-->>U: 逐回合记录和平均成功率
+```
+
+命令默认回合数不是论文协议。复测要明确设 `EVAL_EPISODES=50` 或独立脚本的 `EPISODES=50`，并固定评测种子；分级校准使用峰值，不能把默认最终检查点的分数直接当论文级别。任务目录与注册表静态交叉核验均含 112 个唯一 ID，每级 28；`ReorientPen-v1` 是仓库测试注明的遥操作例外。
 
 ## 工程实践
 
@@ -84,7 +112,9 @@ flowchart TD
 ## 实验与评测
 
 - **112 个任务、四级难度：** 参考策略在受控预算下校准分层，后续同协议比较不同策略。
-- **AL@50：** 50% 任务成功率阈值与 80% 任务覆盖率阈值均须满足，且每个更易等级均需满足。
+- **AL@50 和 AL@80：** 保持覆盖率 80%，分别要求每任务 50 回合至少成功 25 次和 40 次；每级 28 个任务至少 23 个过线，且所有更易等级也须过线。
+- **重复性：** 表 III 重采三种子的平均 Spearman 相关 0.958、等级一致率 96.4%；换成 π₀.₅ 或 Astra 分别降至 73.3% 和 60.9% 的等级一致率。Astra 还有最多 20 个探索回合（D20-E20），不能把不同设定的差异归为纯模型容量。
+- **联合训练：** 作者在 π₀.₅ 设定下，112 任务联合微调的全体平均 8.6%，逐任务 33.5%；不是泛指任意多任务架构都会退化。
 - **真机：** 八个对应操作任务各评测 50 次，难度相对顺序基本保留；不能推出全部仿真任务都有同等现实可迁移性。
 
 ## 结论
@@ -95,7 +125,7 @@ flowchart TD
 2. 准确计算 AL@50 的低层连续覆盖，不把它误作均值。
 3. 把训练/示教预算作为难度定义的一部分公开。
 4. 将真机结果理解为有限对应场景的验证，不能外推全部形态。
-5. 后续若作者发布可运行代码，再核对真实入口补充源码时序图。
+5. 使用固定版本和同初态测试；区分脚本默认回合数、峰值检查点和最终检查点。
 
 ## 与其他工作对比
 
@@ -107,7 +137,7 @@ flowchart TD
 
 ## 局限与风险
 
-任务难度是参考策略与训练资源条件化的测量，等级跨策略/跨本体不必相同。真机只验证八个对应任务。项目页现公开 Dataset / Models 链接，官方可运行源码尚未核实；**论文解读完成不意味着官方实现已验证或已复现**。
+任务难度是参考策略与训练资源条件化的测量，等级跨策略/跨本体不必相同。真机只验证八个对应任务。仓库依赖作者的 Genesis CUDA 分支；本次仅静态核对代码、数据布局与发布范围，未完成 GPU 重跑。模型卡报告小型流匹配只覆盖 111 项检查点，不能据此宣称所有基线均覆盖 112 项。
 
 ## 关联页面
 
@@ -127,6 +157,7 @@ flowchart TD
 
 - [论文正文核读归档](../../sources/papers/maniladder-arxiv-2611-16374.md)
 - [官网开放状态核对记录](../../sources/sites/maniladder-project.md)
+- [官方代码和发布归档](../../sources/repos/maniladder-benchmark.md)
 
 ## 推荐继续阅读
 
