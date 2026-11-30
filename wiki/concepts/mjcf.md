@@ -19,6 +19,7 @@ related:
   - ./armature-modeling.md
   - ./humanoid-parallel-joint-kinematics.md
   - ../entities/g1-pushrod-ankle-closed-loop-modeling.md
+  - ../queries/simulation-physics-fidelity.md
   - ../../roadmap/depth-robot-modeling-digital-twin.md
 summary: "MJCF（MuJoCo XML Format）是 MuJoCo 生态原生的模型与物理配置描述格式，采用嵌套 body 运动学树、CSS 式 default 继承及原生闭链/肌腱/软接触/执行器参数化，将运动学几何与高精度动力学求解设置统一在同一份可编译模型定义中。"
 ---
@@ -88,6 +89,7 @@ flowchart LR
 - [URDF vs MJCF vs SDFormat vs OpenUSD](../comparisons/urdf-vs-mjcf-vs-sdf-vs-openusd.md) — 四大机器人描述格式在拓扑、惯量、执行器、传感器与碰撞约定上的全维选型对比
 - [连杆与转子惯量（Robot Link and Rotor Inertia）](./robot-link-and-rotor-inertia.md) 与 [Armature 建模](./armature-modeling.md) — MJCF 惯量与 `armature` 物理分账原则
 - [人形机器人并联关节解算](./humanoid-parallel-joint-kinematics.md) 与 [G1 推杆踝闭链 MuJoCo 建模](../entities/g1-pushrod-ankle-closed-loop-modeling.md) — `<equality>` 与 `<tendon>` 闭链建模实战
+- [仿真物理保真度知识链](../queries/simulation-physics-fidelity.md) — 在「几何/惯量 → 刚体动力学 → 接触/摩擦 → 执行器」四层物理保真度链路中定位 MJCF 的参数建模边界
 - [机器人建模与数字孪生纵深路线](../../roadmap/depth-robot-modeling-digital-twin.md#stage-2-描述格式与资产管线urdf--mjcf--sdf--openusd) — Stage 2 描述格式与 Stage 3 闭链/执行器主线
 
 ## 参考来源
