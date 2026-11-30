@@ -87,6 +87,35 @@ class TestSearchIndexingText(unittest.TestCase):
         body = "# T\n\nHello  world.\n"
         self.assertEqual(extract_summary(body, {}), "Hello world.")
 
+    def test_extract_summary_cleans_metadata_and_uses_description(self) -> None:
+        fm = {"summary": "**首屏导读**：", "description": "**PPO** [策略](ppo.md)"}
+        self.assertEqual(extract_summary("ignored", fm), "PPO 策略")
+
+    def test_extract_summary_skips_structure_and_code(self) -> None:
+        body = (
+            "# 标题\n\n**学习目标**：\n\n\x60\x60\x60mermaid\nflowchart LR\n\x60\x60\x60\n"
+            "| 字段 | 内容 |\n\n- **学习** [控制](control.md) 与 \x60RL\x60。\n"
+        )
+        self.assertEqual(extract_summary(body), "学习 控制 与 RL。")
+
+    def test_extract_summary_roadmap_guide(self) -> None:
+        body = (
+            "# 感知越障\n\n**首屏导读**：\n\n"
+            "- **为谁**：想让机器人看着地形上楼梯、跨障碍、跑酷的人。\n"
+            "- **路径**：盲走基线 → 感知与地形表征 → 真机整合。\n"
+            "- **纵深路线**：[运动控制](motion-control.md)\n"
+        )
+        self.assertEqual(
+            extract_summary(body),
+            "想让机器人看着地形上楼梯、跨障碍、跑酷的人。 盲走基线 → 感知与地形表征 → 真机整合。",
+        )
+
+    def test_extract_summary_no_content(self) -> None:
+        self.assertEqual(extract_summary("# 标题\n**首屏导读**：\n"), "")
+
+    def test_extract_summary_preserves_technical_symbols(self) -> None:
+        self.assertEqual(extract_summary(r"A\* 与 ros2_control、$x^2$"), "A* 与 ros2_control、$x^2$")
+
     def test_tokenize_text_synonym_expansion(self) -> None:
         toks = tokenize_text("强化学习")
         self.assertIn("强化学习", toks)

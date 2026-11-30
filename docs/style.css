@@ -3796,9 +3796,11 @@ button.home-wiki-heatmap-cell.is-active {
 .result-summary.is-clamped {
   display:-webkit-box;
   -webkit-box-orient:vertical;
-  -webkit-line-clamp:2;
+  -webkit-line-clamp:3;
   overflow:hidden;
+  overflow-wrap:anywhere;
 }
+.result-preview-toggle[hidden] { display:none; }
 .result-preview-toggle {
   margin-top:6px;
   padding:0;

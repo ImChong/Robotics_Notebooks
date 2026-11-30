@@ -9639,13 +9639,10 @@
         + 'style="font-size:.75rem;opacity:.6;margin-left:8px;text-decoration:none" '
         + 'title="查看图谱邻居" tabindex="-1">' + graphLinkIcon + '图谱</a>';
       var fullSummary = item.summary || '';
-      var needsPreview = fullSummary.length > 120;
       var summaryHtml = fullSummary
-        ? '<p class="result-summary' + (needsPreview ? ' is-clamped' : '') + '">'
+        ? '<p class="result-summary is-clamped">'
           + escapeHtml(fullSummary) + '</p>'
-          + (needsPreview
-            ? '<button type="button" class="result-preview-toggle" aria-expanded="false">预览全文</button>'
-            : '')
+          + '<button type="button" class="result-preview-toggle" aria-expanded="false" hidden>预览全文</button>'
         : '';
       return '<article class="card" data-result-url="' + escapeHtml(detailUrl) + '">'
         + '<p class="card-meta" style="font-size:.75rem;margin-bottom:.25rem">'
@@ -9658,6 +9655,18 @@
         + '</article>';
     }
 
+    // Show the preview control only when the rendered summary actually overflows.
+    // Character counts cannot account for CJK text, viewport width or font size.
+    function updateSummaryPreviewToggles() {
+      searchResults.querySelectorAll('.result-preview-toggle').forEach(function(button) {
+        var summary = button.previousElementSibling;
+        if (summary && summary.classList.contains('is-clamped')) {
+          button.hidden = summary.scrollHeight <= summary.clientHeight;
+        }
+      });
+    }
+    if (window.addEventListener) window.addEventListener('resize', updateSummaryPreviewToggles);
+
     function renderCards(matched, queryTokens) {
       if (!matched.length) return;
       if (!queryTokens || !queryTokens.length) {
@@ -9666,6 +9675,7 @@
           noQueryHtml += buildResultCardHtml(matched[mi], queryTokens);
         }
         searchResults.innerHTML = noQueryHtml;
+        updateSummaryPreviewToggles();
         return;
       }
       // ⚡ Bolt Optimization: Replace exact/potential intermediate arrays with single-pass HTML concatenation
@@ -9693,6 +9703,7 @@
           + ' <span class="data-meta">· ' + potentialCount + ' 项</span></h4>' + potentialHtml;
       }
       searchResults.innerHTML = html;
+      updateSummaryPreviewToggles();
     }
 
     function bm25Score(doc, queryTokens, avgdl, k1, b, idfOf, k1_plus_1) {

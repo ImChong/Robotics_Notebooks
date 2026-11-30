@@ -92,3 +92,11 @@ test('legacy full indexes that still carry idf keep scoring', async () => {
   assert.match(h.searchResults.innerHTML, /detail\.html\?id=ppo/);
   assert.doesNotMatch(h.searchResults.innerHTML, /search-full-text/, 'an index without tier=lite is treated as full');
 });
+
+test('search summaries are clamped independently of character count', async () => {
+  const { h } = tiered();
+  h.searchInput.value = 'PPO'; h.triggerSearch();
+  await flush();
+  assert.match(h.searchResults.innerHTML, /class="result-summary is-clamped">策略优化/);
+  assert.match(h.searchResults.innerHTML, /class="result-preview-toggle" aria-expanded="false" hidden/);
+});
