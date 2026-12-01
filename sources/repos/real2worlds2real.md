@@ -1,5 +1,7 @@
 # Real2Worlds2Real 官方源码
 
+- **后续公开资料（2026-12-01 核对）：** [2dd0341 的 Titanic 仿真演示示例](https://github.com/real2worlds2real/real2worlds2real/tree/2dd0341306a1910fa1190f1bba4f7dc457b2a85b/examples/titanic)。与原核验提交对比，核心编排及策略代码未变；新增示例不是论文操作任务的真机 worker，也不改变上次 CPU 验证范围。
+
 - **仓库：** <https://github.com/real2worlds2real/real2worlds2real>
 - **固定版本：** [576cbd5](https://github.com/real2worlds2real/real2worlds2real/tree/576cbd561ad1853ee90b9a4c331d3029ee499687)
 - **项目页：** <https://real2worlds2real.github.io/> · [归档](../sites/real2worlds2real.md)

@@ -7,10 +7,11 @@ code: https://github.com/real2worlds2real/real2worlds2real
 institutions: [berkeley, nvidia, uiuc, cmu]
 tags: [paper, real2sim, sim2real, digital-twin, agentic, manipulation, berkeley, nvidia, uiuc, cmu]
 status: complete
-updated: 2026-11-27
+updated: 2026-12-01
 summary: "Real2Worlds2Real 用渲染和物理执行反馈修正数字孪生，验收保留任务可供性的数字表亲，并把有效的建景和策略开发步骤存为可复用技能。"
-original: ../../sources/papers/real2worlds2real_arxiv_2611_31098.md
+original: ../../sources/papers/real2worlds2real_arxiv_2611_31098_v2.md
 sources:
+  - ../../sources/papers/real2worlds2real_arxiv_2611_31098_v2.md
   - ../../sources/papers/real2worlds2real_arxiv_2611_31098.md
   - ../../sources/sites/real2worlds2real.md
   - ../../sources/repos/real2worlds2real.md
@@ -49,7 +50,7 @@ related:
 | 字段 | 内容 |
 |---|---|
 | 机构 | 加州大学伯克利分校（UC Berkeley）、英伟达（NVIDIA）、伊利诺伊大学厄巴纳-香槟分校（UIUC）、卡内基梅隆大学（CMU） |
-| 原文 | [arXiv:2611.31098v1](https://arxiv.org/abs/2611.31098v1)，2026-11-23 |
+| 原文 | [arXiv:2611.31098v2](https://arxiv.org/abs/2611.31098v2)，2026-11-26 修订（v1：11-23） |
 | 真实硬件 | Dexmate、Sharpa 灵巧手、Orbbec RGB-D，相同方法每任务 30 次真机试验 |
 | 核验过的源码 | [公共仓库 576cbd5](https://github.com/real2worlds2real/real2worlds2real/tree/576cbd561ad1853ee90b9a4c331d3029ee499687) |
 
@@ -104,6 +105,8 @@ sequenceDiagram
 
 ## 实验与评测
 
+v2 保留正文的训练世界扩展与真机主结果，新增附录的物性指标细节：参数误差先在任务内按有效试验取中位数，再在任务间平均；留出预测使用同对象、同表面的其他试验估计值。不同基线的可用数据和任务覆盖不完全相同，不能把表 3 汇总值当作严格同分母比较。
+
 | 论文证据 | 固定条件 | 结果与边界 |
 |---|---|---|
 | [图 4b：训练世界多样性](https://arxiv.org/html/2611.31098v1#S4.F4) | 叠杯；相同 Diffusion Policy 配置、1,000 条训练示范；在 100 个未见仿真场景评估 | 10 / 100 / 200 / 500 / 1,000 个训练世界对应 17 / 46 / 57 / 64 / 71% 成功。只证明这个任务与配置的仿真泛化趋势。 |
@@ -145,6 +148,8 @@ sequenceDiagram
 - [操作任务](../tasks/manipulation.md) · [残差策略学习](../methods/residual-policy-learning.md) · [Diffusion Policy](../methods/diffusion-policy.md)
 
 ## 参考来源
+
+- [arXiv v2 完整论文与修订核对](../../sources/papers/real2worlds2real_arxiv_2611_31098_v2.md)
 
 - [arXiv v1 完整论文归档](../../sources/papers/real2worlds2real_arxiv_2611_31098.md)
 - [作者项目页](../../sources/sites/real2worlds2real.md) · [官方仓库与代码核验](../../sources/repos/real2worlds2real.md)
