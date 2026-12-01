@@ -3,12 +3,14 @@ type: entity
 status: complete
 updated: 2026-12-01
 project_id: wiser-rl
+project: https://baaiy0610.github.io/WISER-RL/
 arxiv: "2611.34043"
 tags: [paper, manipulation, reinforcement-learning, imitation-learning, hku, hkust, huawei, sustech]
 original:
   - ../../sources/papers/wiser_rl_arxiv_2611_34043.md
 sources:
   - ../../sources/papers/wiser_rl_arxiv_2611_34043.md
+  - ../../sources/sites/wiser-rl.md
 related:
   - ../methods/diffusion-policy.md
   - ../methods/ppo.md
@@ -96,7 +98,7 @@ flowchart TD
 
 ## 与其他工作对比
 
-论文的 RL100 对照不调用 GPT，真机以每项 20 条人工示范启动，再用自身轨迹扩充；WISER-RL 用 1 条人工示范再由 GPT 补采，二者起始人力和外部模型成本不同。与始终调用 VLM 的代理相比，WISER-RL 的 VLM 不在最终动作环里。
+论文的 RL100 对照不调用 GPT，真机以每项 20 条人工示范启动，再用自身轨迹扩充；WISER-RL 用 1 条人工示范再由 GPT 补采，每项真机任务在启动阶段额外采集 20 条轨迹（图 7），后续仍有策略采集和在线交互；二者起始人力和外部模型成本不同。与始终调用 VLM 的代理相比，WISER-RL 的 VLM 不在最终动作环里。
 
 ## 局限与风险
 
@@ -112,6 +114,7 @@ flowchart TD
 ## 参考来源
 
 - [WISER-RL v1 来源归档](../../sources/papers/wiser_rl_arxiv_2611_34043.md)
+- [官方项目页与评测演示归档](../../sources/sites/wiser-rl.md)
 
 ## 推荐继续阅读
 

@@ -4,10 +4,10 @@ project_id: leap-lean-as-policy
 arxiv: "2611.36564"
 project: https://lean-as-policy.github.io/
 code: https://github.com/WeichenFan/LEAP
-code_scope: "官方占位仓，截至 2026-11-30 仅 README 和演示资产，无可运行实现或代码许可证。"
+code_scope: "官方占位仓，截至 2026-12-01 仅 README 和演示资产，无可运行实现或代码许可证。"
 tags: [paper, ntu, manipulation, planning, safety, benchmark]
 status: complete
-updated: 2026-11-30
+updated: 2026-12-01
 summary: "LEAP 用 Lean 4 动作族描述机器人操作任务的硬约束与不确定性，再优化选解并在执行前核验；证书只覆盖形式化模型和明确检查的点。"
 original:
   - ../../sources/papers/leap_lean_as_policy_arxiv_2611_36564.md
@@ -69,7 +69,7 @@ flowchart LR
 
 - 调试时分别记录每行规格、信念出处、容差、验证级别与真实执行反馈。先识别[运动学可行与动力学可行的差别](../concepts/kinematic-vs-dynamic-feasibility.md)，不要把末端到位当成接触安全。
 - 论文 §4 描述了 `observe → instance → compose → solve → execute` 的接口。求解、核验和执行不需要语言模型生成关节数值；规划生成失败时先看导致不准入的行或信念范围，再决定是否补观测。
-- 截至 2026-11-30，官方仓库仍是文档和视频占位，未公开可运行 Lean 库、部署适配器或许可证。因此上图依据论文，不把它标成源码运行时序图。
+- 截至 2026-12-01，官方仓库仍是文档和视频占位，未公开可运行 Lean 库、部署适配器或许可证。因此源码运行时序图不适用，上图只描述论文方法。
 - §5.4 的 AgiBot 转换把观测及未完成子任务生成 Lean 目标，记录动作只用于核验；阈值校准、记录错误和跨物体变化会影响接纳率，拒绝不等于原任务做失败。
 
 ## 实验与评测
@@ -79,7 +79,7 @@ flowchart LR
 | LIBERO-PRO | 直接 EEF 48.0%；PyRUA-Lean 87.0%；LEAP 开环 61.5%、一次重规划 95.0% | 四个 swap 套件，共 200 实例；同用 Claude Opus 5.5，但输出接口、程序与策略组件不同 |
 | [RoboDojo-Sim](./robodojo.md) | 73.8% | 42 任务 × 10 回合、单种子；仅放行 kernel 认证计划，弃权计失败；榜单基线未重跑 |
 | [RoboCasa365](./paper-notebook-robocasa365-a-large-scale-simulation-framework-f.md) | 全部 90.1%，未见组合任务 84.0% | 50 个目标任务，每项 50 回合；仍在预训练厨房环境，不能当成未见场景泛化 |
-| 桌面真机 | LEAP 13/15，直接 GPT-6 Astra 5/15 | 三种球，先放入碗后移动碗；每项 5 回合 |
+| 桌面真机 | LEAP 13/15，直接 GPT-6 Astra 5/15 | AgileX PiPER；三种球，先放入碗后移动碗，每项 5 回合；两组真机系统的模型不同 |
 | 轨迹判别与人形演示 | 30/30 对 2/30；Marvin 双臂有定性案例 | 判别样本每任务一半成功，不是任务执行率；Marvin 未报告成功率 |
 
 ## 对比

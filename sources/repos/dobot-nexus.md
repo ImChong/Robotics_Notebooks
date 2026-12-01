@@ -3,6 +3,7 @@
 - **类型：** repo
 - **官方仓库：** <https://github.com/dobotwam/dobot-nexus>
 - **固定版本：** [a45fa2c（v1.0.0 合并，2026-11-24）](https://github.com/dobotwam/dobot-nexus/tree/a45fa2cb9aa5b8e0ab97d3383b06147549f09d47)
+- **正式发布：** [v1.0.0](https://github.com/dobotwam/dobot-nexus/releases/tag/v1.0.0)，北京时间 2026-11-24 18:26；标签指向 `29385e9`，与此前核对的 `a45fa2c` 文件树相同。
 - **机构：** 越疆科技（Dobot）
 - **许可：** Apache-2.0；上游权重、数据及机器人 SDK 各自适用其许可。
 - **核对范围：** 官方 README、数据/训练/推理/部署起步文档、RECAP、Memory、WM 设计，及源码训练入口、Artifact、推理、14D 双臂桥接与 CPU 契约测试。核对日期 2026-11-29。
