@@ -3,7 +3,7 @@ type: entity
 project_id: herdr
 project: https://herdr.dev/
 code: https://github.com/herdrdev/herdr
-tags: [coding-agents, software-engineering, agent-infrastructure, cli, tool]
+tags: [coding-agents, software-engineering, agent-infrastructure, cli, tool, herdrdev]
 topic: [ai-agents]
 status: complete
 updated: 2026-12-01
