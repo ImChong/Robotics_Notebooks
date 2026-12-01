@@ -199,6 +199,7 @@ flowchart LR
 - [World Action Models（WAM）](../wiki/concepts/world-action-models.md) 与 [VLA](../wiki/methods/vla.md)
 - [人形 Loco-Manip 161 篇技术地图](../wiki/overview/humanoid-loco-manip-161-papers-technology-map.md) — 十类能力形成顺序全景
 - [MotionWAM](../wiki/entities/paper-motionwam-humanoid-loco-manipulation-wam.md) 与 [ABot-M0.5](../wiki/entities/paper-abot-m05-mobile-manipulation-wam.md)
+- [Embo Cortex：35B 统一人形策略](../wiki/entities/embo-cortex.md) — 对照云端姿态生成与机载传感闭环、低层平衡控制的接口；40+ 项真机任务和扩展规律为公司内部报告。
 - [FineDex](../wiki/entities/paper-finedex.md) — 从细粒度手物交互生成进入人形仿真预演和真机示例，注意固定摆放与开环边界。
 - [Nav4Manip](../wiki/entities/paper-nav4manip.md) — 用下游操作反馈细化接近姿态，避免将进入目标区域等同于末端可操作。
 - [WAM-Policy：四足前腿世界动作模型](../wiki/entities/paper-wam-policy.md) — 机械臂 WAM 跨形态迁移并经在线蒸馏和 RL 专家改进。

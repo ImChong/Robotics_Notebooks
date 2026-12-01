@@ -3,7 +3,7 @@ type: task
 tags: [loco-manipulation, humanoid, whole-body, manipulation, locomotion]
 status: complete
 summary: "Loco-Manipulation 关注机器人边移动边操作的全身协调问题。2025-2026 年的趋势正从分层控制扩展到生成模型、VLA 与触觉增强的统一全身感知控制。"
-updated: 2026-11-29
+updated: 2026-12-01
 original:
   - ../../sources/papers/humanoid_loco_manipulation_survey_reading_arxiv_2501_02116.md
 sources:
@@ -385,6 +385,8 @@ flowchart TD
 | **人类协作** | 共同搬运物体、人机交互 | Human-Humanoid Interaction (2026) |
 
 ## 关联页面
+
+- [Embo Cortex](../entities/embo-cortex.md)：35B 模型生成姿态目标、System 0 兜底平衡；厂商视频展示移动、家务组合与扰动后恢复，尚无公开可复现资产。
 
 - [Language-Forcing](../entities/paper-language-forcing.md) — 对齐动作条件下的未来视觉特征与短窗任务进度；对照 G1 真机闭环和 SONIC 命令接口。
 
