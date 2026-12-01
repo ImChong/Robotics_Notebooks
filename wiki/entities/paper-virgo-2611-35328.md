@@ -88,6 +88,8 @@ Progress 是检测到首个失败前完成的参考比例，**0.828 不是 82.8%
 
 ## 与其他方法对比
 
+- [HumiAct](./paper-humiact-2611-37799.md) 对照语言子任务到全身参考的统一生成路线；VIRGO 则从给定运动参考出发，用点云跟踪和纠偏。
+
 - [OmniRetarget](./paper-hrl-stack-03-omniretarget.md) 保留人体与场景的几何关系，是 VIRGO 的上游参考生成方法之一。VIRGO 在重定向后再学习执行期反馈，不把运动学参考直接当控制器。
 - [SONIC](./nvidia-sonic.md) 是论文中的通用跟踪对照，对已见坐姿更强；VIRGO 则用前景三维几何反馈帮助维持物体交互，二者不能只凭单项排名判断。
 - [VIRAL](./paper-viral-humanoid-visual-sim2real.md) 同样用特权教师和 BC/DAgger，但使用 RGB 学生与分层执行配方；VIRGO 的学生以外部运动参考及点云为条件，直接输出关节动作。两篇论文不是同一项目。
