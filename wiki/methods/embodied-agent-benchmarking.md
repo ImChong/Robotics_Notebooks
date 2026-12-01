@@ -2,7 +2,7 @@
 type: method
 tags: [robotics, evaluation, benchmark]
 status: complete
-updated: 2026-11-29
+updated: 2026-12-01
 summary: "固定任务与预算做可复现回归，或用配对盲测比较开放式真机表现；两类评测分别报告成功、进度与失效。"
 sources:
   - ../../sources/papers/roboarena_arxiv_2506_18123.md
@@ -83,6 +83,8 @@ RoboArena 的实证覆盖单一 DROID 类配置及其策略池；不能直接推
 - [RoboChallenge Zero](../entities/paper-robochallenge-zero.md)：报告版本、真机成功、部分进度与执行代价。
 
 ## 关联页面
+
+- [RoboElo](../entities/paper-roboelo-embodied-ai-progress.md)：用共同策略在四个仿真榜单间联结逐任务尺度；与同场景盲测不同，它复用已有试验并验证留出基准的预测误差。
 
 - [PAW-GEN-10 真机评测](../entities/paw-reality-check.md)：同布局复位对比策略，分开记录终态、首子任务和保护停机。
 - [具身智能评测与基准总览](../overview/hub-embodied-eval-benchmark.md)
