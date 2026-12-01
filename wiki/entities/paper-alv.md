@@ -47,8 +47,10 @@ summary: "先用跟踪器执行验证的全身运动学习动作词表，再加�
 | 项目 | 内容 |
 |---|---|
 | 英文标题 | ALV: Advancing Whole-Body Intelligence in Reverse, from Action to Language to Vision |
+| 作者 | Zhuo Cao、Yingsheng Zhang、Zekun Qi、Xuchuan Chen、Zekai Li、Dairu Liu、Ruixi Yu、Luyang Niu、He Wang、Li Yi。前三位贡献相同、署名顺序随机决定；He Wang、Li Yi 为通讯作者。 |
 | 机构 | 清华大学、北京大学、银河通用 |
-| 原文 | [arXiv:2611.37854 v1](https://arxiv.org/abs/2611.37854) / [PDF](https://arxiv.org/pdf/2611.37854v1) |
+| 原文 | [arXiv:2611.37854 v1](https://arxiv.org/abs/2611.37854v1) / [PDF](https://arxiv.org/pdf/2611.37854v1) / [HTML](https://arxiv.org/html/2611.37854v1) |
+| 官方入口 | [项目页](https://galaxygeneralrobotics.github.io/alv/) / [公开代码 b0b34b1](https://github.com/GalaxyGeneralRobotics/ALV/tree/b0b34b19facd1275bef50e32c227d5a4751f6c03) |
 | 首次提交 | 2026-11-27 |
 
 ## 核心原理
