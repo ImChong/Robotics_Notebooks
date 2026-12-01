@@ -140,6 +140,8 @@ flowchart TB
 
 ## 关联页面
 
+- [PINN 原论文](../entities/paper-raissi-pinn-2019.md) — 物理残差联合拟合连续场与未知参数；用作方法对照，不能代替机器人台架可辨识性验证。
+
 - [SSRM（稳态响应法）](./ssrm-steady-state-response-method.md) — 恒速/恒扭矩先拆 $B,T_c,T_{\mathrm{bias}}$，再进动态段
 - [关节动力学辨识实验设计](./sim2real-joint-sysid-experiment-design.md) — 可辨识性与分级实验（延迟→摩擦→惯量→柔性）
 - [System Identification](../concepts/system-identification.md) — 更宽的 SysID 层级（刚体 / 执行器 / 接触）
