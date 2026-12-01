@@ -1,18 +1,22 @@
 ---
 type: overview
 tags: [agentic-robots, literature-index]
-status: draft
-updated: 2026-11-16
-summary: "Awesome Agentic Robots 固定快照 330 条记录的独立节点导航；优先覆盖入口，stub 不代表论文已读完。"
+status: complete
+updated: 2026-12-01
+summary: "Awesome Agentic Robots 固定快照 330 条记录的独立节点导航；按四域十七类组织阅读；索引核读不等于全部论文已读。"
+original:
+  - ../../sources/repos/awesome-agentic-robots-survey-index.md
 sources:
   - ../../sources/repos/awesome-agentic-robots-survey-index.md
 ---
 
 # Awesome Agentic Robots：独立项目节点导航
 
+*Awesome Agentic Robots: Canonical Research Node Index*
+
 ## 一句话定义
 
-将官方清单中的每条记录映射到唯一的独立实体，当前允许 stub，供后续逐篇补读。
+把作者固定快照的 330 条记录映射到 Robotics Notebooks 的独立详情页，并将文献入口覆盖和逐篇内容核读分开。
 
 ## 英文缩写速查
 
@@ -26,7 +30,28 @@ sources:
 
 固定 Awesome 提交 `56f77326c08b9cc5918d50d379f2c35955bcc2a5`，同时读取 `papers.yaml` 的 307 条与 `additional_papers.yaml` 的 23 条，共 **330 条**。之前 307 条计数仅覆盖主清单，现已修正。
 
-用户要求本阶段先建 stub 和地址，不以健康度或通读为准。已有节点复用，不降级其状态；新节点明确标记 stub。链接来自官方清单、arXiv 摘要/Comments、必要的 HTML 链接及已有来源，并不代表逐站验证或内容审计。
+## 为什么重要
+
+作者在原目录中允许一项工作跨类别出现。本页按作品保留单一详情入口，适合从论文、项目地址或研究主题定位同一工作，避免把类别表重复展示、不同论文版本和实际作品数混为一谈。
+
+## 核心原理
+
+| 功能域 | 原目录的非互斥分类 | 选读时先问 |
+|---|---|---|
+| Model（模型） | 训练、感知、规划、机器人控制、适配 | 输出是计划、约束、位姿还是可执行动作？ |
+| Data（数据） | 采集、标注、精炼 | 数据来源和验证条件是否与部署任务一致？ |
+| Environment（环境） | 重建、任务生成、基准评测 | 场景、任务分布、终局指标和扰动是否可重建？ |
+| Harness（执行框架） | 编排、记忆、监控与恢复、技能、基础设施、分层系统 | 何时调用策略，失败由谁检测和恢复？ |
+
+作者验证器对本快照报告 **330 项作品、17 张类别列表、410 个展示条目**。410 包含跨类别重复展示，以作品 ID 计数仍为 330。此处的目标是核实作者清单到本地详情的映射，而非复制上游展示表。
+
+## 工程实践
+
+1. 从[综述](../entities/paper-towards-agentic-robots-survey.md)找功能域，再用[作者的分类导航](https://github.com/chonghanqin/Awesome-Agentic-Robots/blob/56f77326c08b9cc5918d50d379f2c35955bcc2a5/README.md#taxonomy)缩小范围；回本页查独立详情。
+2. 比较方法时分别读论文原文、官方项目页和代码入口；项目页链接存在，不代表训练、评测代码或权重可取得。
+3. 更新条目先按规范 arXiv、DOI 或官方项目身份查重，再就地补已有节点。缺少独立项目页时保留「待核实」，不把论文地址重复列成项目页。
+
+**2026-12-01 核对：** 上游 YAML 的 330 个唯一 ID 与覆盖台账顺序一致，台账和本页的 330 个独立详情路径逐项一致且文件均存在；本页仍有 86 条独立项目/发布入口待核实。所链接详情在本次检查的仓库快照中，运行站点同一评分函数得 **215 页 3/3、14 页 2/3、101 页 1/3**。这是详情页各自的分数，不是本索引的健康度，也不等同台账的历史深读批次。
 
 ## 项目节点
 
@@ -365,19 +390,19 @@ sources:
 
 ## 局限与待办
 
-没有 arXiv 编号的条目保留 DOI、出版方、报告或项目原始地址；未找到独立项目入口的条目标为待核实，不能将论文地址冒充项目页。清单题名和后续 arXiv 标题可能存在差异，stub 阶段未完成对应性审计。方法、实验及源码后续逐项核读。
+没有 arXiv 编号的条目保留 DOI、出版方、报告或项目原始地址；未找到独立项目入口的条目标为待核实，不能将论文地址冒充项目页。清单题名和后续 arXiv 标题可能存在差异。索引原文通读仅指固定版本的目录与分类，不表示已逐一验证外链、逐篇通读或复现；具体证据以对应详情和论文为准。
 
-## 架构与路线图
+## 流程总览
 
 ```mermaid
 flowchart LR
     Repo["Awesome-Agentic-Robots 快照 (56f7732)"] --> P1["papers.yaml (307 条)"]
     Repo --> P2["additional_papers.yaml (23 条)"]
-    P1 --> Merge["合并去重映射 (共 330 条独立节点)"]
+    P1 --> Merge["合并与身份去重 · 330 条记录"]
     P2 --> Merge
     Merge --> Reuse["复用已有详情节点 (保持原状态)"]
-    Merge --> Stub["新建 stub 节点 (标明 arXiv / DOI 与项目入口)"]
-    Reuse --> Audit["后续逐项通读方法、实验与源码"]
+    Merge --> Stub["复用或补建独立入口"]
+    Reuse --> Audit["逐项核对论文、实验与源码"]
     Stub --> Audit
 ```
 
@@ -385,8 +410,14 @@ flowchart LR
 
 - [Agentic Robots 综述](../entities/paper-towards-agentic-robots-survey.md)
 - [VLA](../methods/vla.md)
+- [机器人智能体执行框架](../methods/robot-agent-harness.md)：对照策略接口、编排与恢复边界。
 
 ## 参考来源
 
 - [官方清单来源归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [固定快照](https://github.com/chonghanqin/Awesome-Agentic-Robots/tree/56f77326c08b9cc5918d50d379f2c35955bcc2a5)
+
+## 推荐继续阅读
+
+- [综述 arXiv v1 全文](https://arxiv.org/html/2610.20442v1)：引用原论文定义、分类与结论，不把动态清单新条目追溯为论文引用。
+- [作者仓库的贡献与元数据约定](https://github.com/chonghanqin/Awesome-Agentic-Robots/blob/56f77326c08b9cc5918d50d379f2c35955bcc2a5/CONTRIBUTING.md)：核对首次公开日期、分类与代码入口的标记规则。
