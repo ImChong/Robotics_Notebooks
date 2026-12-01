@@ -2,7 +2,7 @@
 type: method
 tags: [world-models, generative-ai, simulation, video-generation, driving]
 status: complete
-updated: 2026-11-30
+updated: 2026-12-01
 related:
   - ../entities/paper-worldtrace-addressable-memory-video-world-models.md
   - ../entities/paper-lejepa.md
@@ -527,6 +527,8 @@ flowchart LR
 [World-T³](../entities/paper-world-t3.md) 以位姿索引的测试时训练记忆保存历史视觉特征，在有界上下文之外改善场景重访一致性；作者在 B200 上报告实时生成。
 
 ## 关联页面
+
+- [Beyond Pose Control](../entities/paper-beyond-pose-control-ultrasound.md)：显式群体先验填补未扫平面，三维记忆约束回访；测的是观察生成，不是闭环探头控制。
 
 - [反事实世界模型](../entities/paper-counterfactual-wm-2611-24778.md)：已知一次事实后继后再查询同一事件的候选动作，区分反事实与直接采样可能未来。
 
