@@ -5,9 +5,10 @@ project: https://github.com/MetaCircleAI/supermimic-speedrun
 code: https://github.com/MetaCircleAI/supermimic-speedrun
 tags: [metacircle-ai, humanoid, motion-tracking, model-based-rl, benchmark, training-efficiency]
 status: complete
-updated: 2026-11-30
+updated: 2026-12-01
 summary: MetaCircle AI 固定 Unitree G1 跟踪任务、BONES-SEED 和评测器，比较单 H100 从头训练时间；公开 Joint policy 的 Adam 与 Muon 配方、权重和可查验记录。
 related:
+  - ../queries/embodied-eval-benchmark-selection-loop.md
   - ./metacircle-better-world-models.md
   - ./paper-supermimic.md
   - ./blinkmimic.md
@@ -97,8 +98,9 @@ sequenceDiagram
 
 训练动作库的覆盖不是未见动作泛化，也不等同于真机可靠性、机载推理时延或含部署的总用时。单 seed 纪录与冷启动跨硬件性能不可互推。原论文的库规模、训练实现和报告基线与此速跑并非同一实验；博客的 26.6 分钟是另一个对照口径。
 
-## 关联
+## 关联页面
 
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 定位固定任务合同、单卡墙钟竞速与长尾失败分布拆分在评测分层中的位置。
 - [原版 SuperMimic](./paper-supermimic.md) · [三种世界模型架构案例](./metacircle-better-world-models.md)
 - [BlinkMimic](./blinkmimic.md)：另一条工程加速路线，不做跨规则速度榜。
 - [RL Locomotion 路线](../../roadmap/depth-rl-locomotion.md)

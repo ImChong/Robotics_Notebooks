@@ -4,13 +4,14 @@ project_id: paw-agentic-robotics-fable
 project: https://pokeandwiggle.com/blog/agentic-robotics
 tags: [poke-and-wiggle, robotics, evaluation, technical-blog]
 status: complete
-updated: 2026-11-30
+updated: 2026-12-01
 summary: "Poke & Wiggle 在同一真机布局上比较 Agent 编写并迭代的 Python 技能与端到端策略，分别考察成功、泛化、恢复、耗时和成本。"
 original:
   - ../../sources/blogs/paw-agentic-robotics-fable.md
 sources:
   - ../../sources/blogs/paw-agentic-robotics-fable.md
 related:
+  - ../queries/embodied-eval-benchmark-selection-loop.md
   - ../methods/agentic-manipulation-policies.md
   - ../methods/agent-planning-feedback.md
 ---
@@ -66,6 +67,7 @@ flowchart LR
 
 ## 关联页面
 
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 在策略执行与真实世界泛化/恢复成本口径中对照代码技能与端到端策略。
 - [智能体式操作策略](../methods/agentic-manipulation-policies.md)
 - [规划与反馈](../methods/agent-planning-feedback.md)
 - [第 1 章：配对真机评测](paw-reality-check.md) · [第 2 章：真机复现基础设施](paw-agent-native-cern.md)

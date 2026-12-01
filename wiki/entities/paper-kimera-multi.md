@@ -6,13 +6,14 @@ venue: "IEEE Transactions on Robotics, 2022"
 code: https://github.com/MIT-SPARK/Kimera-Multi
 tags: [paper, slam, multi-robot, mit, semantic-slam]
 status: complete
-updated: 2026-11-30
+updated: 2026-12-01
 summary: "机器人各自进行视觉惯性估计和局部建图；重连时经鲁棒分布式位姿图优化对齐轨迹，再校正语义网格。"
 sources:
   - ../../sources/papers/kimera-multi-arxiv-2106-14386.md
 original:
   - ../../sources/papers/kimera-multi-arxiv-2106-14386.md
 related:
+  - ../queries/robot-perception-stack-selection-loop.md
   - ../methods/robot-state-estimation-workflow.md
   - ../methods/visual-3d-reconstruction.md
   - ./paper-d2slam.md
@@ -80,6 +81,7 @@ sequenceDiagram
 
 ## 关联页面
 
+- [机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md)：定位分布式度量语义网格建图与下游导航/任务消费边界。
 - [机器人状态估计与定位](../methods/robot-state-estimation-workflow.md)：区分本地估计与多机约束优化。
 - [视觉三维重建](../methods/visual-3d-reconstruction.md)：对比轨迹校正与地图产物。
 - [D²SLAM](./paper-d2slam.md)：同类协作定位与建图对照。

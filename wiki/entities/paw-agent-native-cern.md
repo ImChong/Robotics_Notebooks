@@ -4,7 +4,7 @@ project_id: paw-agent-native-cern
 project: https://pokeandwiggle.com/blog/agent-native-cern-of-ai-robotics
 tags: [poke-and-wiggle, robotics, evaluation, technical-blog]
 status: complete
-updated: 2026-11-30
+updated: 2026-12-01
 summary: "Poke & Wiggle 将数据、训练与带人工复位和标注的真机评测接入智能体实验工作流，并用 DSD 案例展示复现偏差。"
 original:
   - ../../sources/blogs/paw-agent-native-cern.md
@@ -12,6 +12,7 @@ sources:
   - ../../sources/blogs/paw-agent-native-cern.md
   - ../../sources/repos/paw-paper-replications.md
 related:
+  - ../queries/embodied-eval-benchmark-selection-loop.md
   - ../methods/coding-agent-verification-loops.md
   - ../methods/robot-agent-harness.md
 ---
@@ -76,6 +77,7 @@ sequenceDiagram
 
 ## 关联页面
 
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 在认知/预测/策略与 sim↔real 校准四层体系中定位智能体驱动的真机配对复现评测。
 - [编码智能体验证闭环](../methods/coding-agent-verification-loops.md)
 - [机器人 Agent Harness](../methods/robot-agent-harness.md)
 - [第 1 章：配对真机评测](paw-reality-check.md) · [第 3 章：代码技能对比](paw-agentic-robotics-fable.md)

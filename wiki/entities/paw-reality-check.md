@@ -4,13 +4,14 @@ project_id: paw-reality-check
 project: https://pokeandwiggle.com/blog/introducing-paw-10
 tags: [poke-and-wiggle, robotics, evaluation, technical-blog]
 status: complete
-updated: 2026-11-30
+updated: 2026-12-01
 summary: "Poke & Wiggle 以 FR3 Duo 上的可配对初始场景评估双臂策略，区分示范数量、空间泛化和真机故障。"
 original:
   - ../../sources/blogs/paw-reality-check.md
 sources:
   - ../../sources/blogs/paw-reality-check.md
 related:
+  - ../queries/embodied-eval-benchmark-selection-loop.md
   - ../methods/embodied-agent-benchmarking.md
   - ../methods/ai-benchmark-evaluation.md
 ---
@@ -60,6 +61,7 @@ flowchart LR
 
 ## 关联页面
 
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 在真机策略评测与复位协议层定位 PAW-GEN-10 配对初始场景评测。
 - [具身 Agent 基准评测](../methods/embodied-agent-benchmarking.md)
 - [AI 基准评测](../methods/ai-benchmark-evaluation.md)
 - [第 2 章：真机复现基础设施](paw-agent-native-cern.md) · [第 3 章：代码技能对比](paw-agentic-robotics-fable.md)
