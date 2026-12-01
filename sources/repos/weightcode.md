@@ -4,8 +4,9 @@
 - **论文：** https://arxiv.org/abs/2611.25476
 - **项目主页：** https://gen-verse.github.io/WeightCode/
 - **数据与会话记录：** https://huggingface.co/datasets/Boom5426/WeightCode
-- **开源状态：** 已开源；仓库含实际运行 CLI、模型/程序重放、补丁校验、受限编辑器、Agent Skill 和测试。pyproject 标记 MIT 许可；发表数据需遵循各上游数据集许可。
-- **核对日期：** 2026-11-21
+- **开源状态：** 已开源；仓库含实际运行 CLI、模型/程序重放、补丁校验、受限编辑器、Agent Skill 和测试。固定提交的根目录 LICENSE 为 MIT；发表数据需遵循各上游数据集许可。
+- **核对提交：** [297c24db4b63c09a78d3552ac5f90865eaf95c9a](https://github.com/Gen-Verse/WeightCode/tree/297c24db4b63c09a78d3552ac5f90865eaf95c9a)
+- **核对日期：** 2026-12-01
 - **核对范围：** README.md、README.zh-CN.md、pyproject.toml、skills/weightcode/SKILL.md、weightcode/application/cli.py、application/runtime.py、examples/scan.py、examples/replay.py、patch/executor.py、sandbox/program.py 的可见实现与官方使用步骤；未逐文件审计全部研究实验脚本，也未运行在线下载的复现实验。
 - **通读：** 已完成
 
@@ -29,7 +30,7 @@ uv run weightcode reproduce scan
 
 - Linux x86-64 与 uv；上述 SCAN 路径按 README 不要求 GPU 或 API Key，但需要下载公开发布的模型、会话及 SCAN 数据。
 - 不传沙箱时，`reproduce scan` 核对发布程序 SHA-256 后直接执行该程序；可通过 `--sandbox-python` 指定 bubblewrap 沙箱执行。**不要直接运行来源未知的权重程序**。
-- ImageNet 复现还需 `--extra train --extra t03`、Hugging Face ImageNet 使用授权、更多数据下载；README 的默认 500 张评测仅是完整论文 38000 张留出图像的子集，且该命令读取发布的检查点而非重跑原生成程序。
+- ImageNet 复现还需 `--extra train --extra t03`、Hugging Face ImageNet 使用授权、更多数据下载；README 的默认 500 张评测仅是完整论文 38000 张留出图像的子集；只核查两个高斯噪声检查点，不包含 v2 表 8 整张对照表，也不重新生成程序。
 - Agent Skill 的生成程序流程要求 bubblewrap 0.8+，并依赖外部受控代码编辑器；不保证所有编辑被接纳，报告可能是 accepted / base-kept / final-rejected。
 - 本次仅核验文档及核心源码路径，**未声称本地复现成功**。
 

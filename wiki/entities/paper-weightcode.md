@@ -4,9 +4,9 @@ project_id: weightcode
 arxiv: "2611.25476"
 project: https://gen-verse.github.io/WeightCode/
 code: https://github.com/Gen-Verse/WeightCode
-tags: [paper, llm, model-editing, weight-programming, machine-learning]
+tags: [paper, llm, model-editing, weight-programming, machine-learning, umac, nus, cuhk, sysu, scu, pku, oxford, stanford]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-01
 summary: "WeightCode 由冻结语言模型合成可执行权重程序，在有限检查与保留旧能力的门槛下为网络安装新技能；研究已验证跨权重重运行及接续编辑，尚无真机证据。"
 related:
   - weight-space-programming.md
@@ -21,7 +21,7 @@ original:
   - ../../sources/papers/weightcode_arxiv_2611_25476.md
 ---
 
-# WeightCode: Installing New Capabilities into Neural Networks via Weight Programming / WeightCode：通过权重编程为神经网络安装新能力
+# WeightCode: Installing New Capabilities into Neural Networks via Weight-Space Programming / WeightCode：通过权重编程为神经网络安装新能力
 
 ## 一句话定义
 
@@ -42,11 +42,12 @@ original:
 
 | 项目 | 内容 |
 |------|------|
-| 研究 | WeightCode: Installing New Capabilities into Neural Networks via Weight Programming |
-| 论文 | [arXiv:2611.25476v1](https://arxiv.org/html/2611.25476v1)，预印本 |
+| 研究 | WeightCode: Installing New Capabilities into Neural Networks via Weight-Space Programming |
+| 论文 | [arXiv:2611.25476v2](https://arxiv.org/abs/2611.25476v2)（2026-11-26 预印本修订），[HTML](https://arxiv.org/html/2611.25476v2) · [PDF](https://arxiv.org/pdf/2611.25476v2) |
+| 作者与机构 | Bo Li 与 Taoyong Cui 同等贡献，Taoyong Cui 为项目负责人。论文列出澳门大学、新加坡国立大学、香港中文大学、中山大学、四川大学、北京医科大学（原文：Beijing Medical University）、北京大学、牛津大学、斯坦福大学；完整 v2 署名见[归档](../../sources/papers/weightcode_arxiv_2611_25476.md)。 |
 | 项目 / 代码 | [项目主页](https://gen-verse.github.io/WeightCode/) · [Gen-Verse/WeightCode](https://github.com/Gen-Verse/WeightCode) |
 | 发布材料 | [项目论文 PDF](https://github.com/Gen-Verse/WeightCode/blob/main/assets/WeightCode.pdf) · [数据和会话记录](https://huggingface.co/datasets/Boom5426/WeightCode) |
-| 开放状态 | 代码、CLI、复现脚本、技能文件及部分公开数据已发布；仓库 pyproject 标明 MIT |
+| 开放状态 | 代码、CLI、复现脚本、技能文件及部分公开数据已发布；官方仓库 `LICENSE` 为 MIT；代码与实验数据许可分开核对 |
 | 归档与核查 | [论文摘录](../../sources/papers/weightcode_arxiv_2611_25476.md) · [代码路径核查](../../sources/repos/weightcode.md) |
 
 ## 为什么重要
@@ -129,7 +130,7 @@ sequenceDiagram
 |------|----------------|
 | 最小复现 | Linux x86-64，安装 uv；`git clone https://github.com/Gen-Verse/WeightCode.git` → `uv sync --locked` → `uv run weightcode reproduce scan` |
 | 论文 SCAN 结果 | 读取仓库代码和公开 HF 发布物，重跑**已发布**程序；对照原模型、编辑模型与已发布 SHA-256；无 GPU/API Key 要求 |
-| ImageNet 复现 | `uv sync --locked --extra train --extra t03`，登录并取得 ImageNet-1k 数据授权，`uv run weightcode reproduce imagenet`；默认仅检查 500 张留出图像并读取已发布编辑权重，不能等同完整训练重演 |
+| ImageNet 复现 | `uv sync --locked --extra train --extra t03`，登录并取得 ImageNet-1k 数据授权，`uv run weightcode reproduce imagenet`；默认仅检查 500 张留出图像并读取已发布编辑权重，只覆盖高斯噪声示例，不等同于论文完整评测或重新合成程序 |
 | 用户模型 | CLI 的 import-model → prepare-data → prepare-task → apply/synthesize；公开 Agent Skill **首批**仅支持 FP32 torchvision ResNet-18，需三组互不重叠的 experience/selection/final 数据 |
 | 程序安全 | synthesize 使用 bubblewrap 隔离（要求 0.8+）；apply 无沙箱执行需要预先信任并指定程序 SHA-256，哈希校验不能代替沙箱 |
 | 验收状态 | 以实际 `final/report.json` 为准：accepted 表示达到所设验证门槛，base-kept/final-rejected 交付原网络；不要仅凭生成器文本宣布成功 |
@@ -141,10 +142,10 @@ sequenceDiagram
 |------|---------------|----------|
 | SCAN / jump 组合 | 2568 个新命令 0.0% → 99.8%；1000 个旧命令 99.6% → 99.6%；257 / 803975 个权重变化 | 特定序列模型及命令分布的精确匹配测试 |
 | BabyAI | 8 个示范下，新任务 0% → 98.4%；旧任务约 +0.4 个百分点 | 语言导航模拟任务，非实体机器人 |
-| ImageNet ResNet-18 / 高斯噪声 | 64+64 标注样本；两程序净增益 +10.47 / +17.62 pt，八种微调方法最优 +8.67 pt | 相同示例预算与干净准确率约束下的比较；净增益同时计入原条件变化 |
+| ImageNet ResNet-18 / 高斯噪声 | 64+64 标注样本；两程序净增益 +10.47 / +17.62 pt，八种微调方法最优 +8.67 pt；对比度降低时两程序 +8.84 / +14.26 pt，微调最优 +3.38 pt | 同一示例预算、每会话 8 次外部检查及保留旧能力约束；净增益为扰动准确率变化与干净准确率变化之和 |
 | CIFAR-10-C / ViT-Lite 门控 | 移去主要噪声门控，净增益 +31.75 → +10.05 pt | 论文分析集的机制消融，非所有视觉任务通用结果 |
-| 跨网络复用 | 同程序重新运行于 5 个独立训练网络，原增益保留约 83–110%；简单复制编辑增量失败 | 结构兼容及研究所选网络条件下，证明的是“程序复算”而非数值差分普适 |
-| 接续编辑 | 第二轮新增收益约 +5.2 至 +14.5 pt，先前能力变化 ≤0.23 pt | 有限组次与条件；不是无限递归自改进 |
+| 跨网络复用 | 10 个程序各在 5 个独立训练的 ViT-Lite 上复算，平均保留源增益的 83–110%；共享预训练起点的 ResNet-18，直接复制差分则保留复算增益的 96% / 87% | 少量同架构网络，不是任意模型迁移；后两个比例是选择集结果 |
+| 接续编辑 | 先加高斯噪声鲁棒性再加对比度鲁棒性：六次后者收益 +5.23 至 +14.50 pt，其中四次达到 10 pt；前者变动 −0.17 至 +0.23 pt | ViT-Lite 持出测试、相对已编辑网络；把针对原模型写的对比度编辑直接套在已编辑模型上，可能破坏先装的功能 |
 | 失败案例 | 合成操作组合实验约 5.95%；CIFAR-100 增量五类 17.20% vs 简单对照 21.70% | 应同时记录失败实验，避免只按最佳结果外推 |
 
 其中 pt 指百分点，非相对百分比；所有数字为论文与官方代码材料中的报告值，本次未执行独立复现。
@@ -164,7 +165,7 @@ sequenceDiagram
 | 对比维度 / 对象 | WeightCode 方案与表现 | 基线与相邻权重编程 / 编辑工作对照 |
 |------|------|------|
 | **梯度微调基线（ImageNet ResNet-18 高斯噪声）** | 在 64 噪声 + 64 干净样本与干净准确率约束下，两个无梯度权重程序取得 **`+10.47` / `+17.62 pt`** 净增益；CIFAR-10-C ViT-Lite 噪声门控实验净增益 `+31.75 pt` | 同预算下八种常规微调方法最优为 **`+8.67 pt`**；但在 **CIFAR-100 增量五类**上 WeightCode 为 `17.20%`，低于简单对照 `21.70%` |
-| **直接数值权重差分迁移** | 在 5 个独立训练的同类网络上**重新执行权重程序 $p$**，保留原增益约 **`83–110%`** | 将一个网络算出的数值差分 $W'-W$ 原样相加到另一网络在主要迁移设置下失败 |
+| **直接数值权重差分迁移** | 在 5 个独立训练的 ViT-Lite 上**重新执行权重程序 $p$**，保留原增益约 **`83–110%`** | 将一个网络算出的数值差分 $W'-W$ 原样相加到另一网络在独立训练的主要设置中几乎无收益，但共享初始化的 ResNet-18 是例外 |
 | **[Sparks of Weight-Space Programming](weight-space-programming.md) / [iWSP](./paper-interpretable-weight-space-programming.md)** | 冻结 LLM 合成可重放参数更新程序，配合留出验收门控与 SHA-256 校验安装新能力（不要求透明模型结构） | Sparks 为 MIT 同期直接权重编程早期探索；iWSP 聚焦透明 Transformer 与脑响应模型的可解释权重空间编程 |
 | **[Robotics Weight Editing](robotics-weight-editing.md) / [CapVector](./paper-capvector-capability-vectors-vla.md)** | 目前仅在 SCAN、BabyAI、ImageNet/CIFAR 等基准完成验证，尚无真实机器人策略部署 | 前者面向机器人控制策略权重编辑，后者通过能力向量/权重差分实现 VLA 能力迁移；证据域与部署闭环不同 |
 
@@ -190,7 +191,7 @@ sequenceDiagram
 
 - [论文一手归档及限定条件](../../sources/papers/weightcode_arxiv_2611_25476.md)
 - [官方仓库可运行入口及部署边界](../../sources/repos/weightcode.md)
-- [原论文 arXiv v1 全文](https://arxiv.org/html/2611.25476v1)
+- [修订版 arXiv v2 全文](https://arxiv.org/html/2611.25476v2)
 
 ## 推荐继续阅读
 
