@@ -527,6 +527,8 @@ op: ingest
 - **关键节点：** 独立报告节点 [OpenAI 科研加速](../wiki/entities/openai-research-acceleration-jagged-frontier.md)，源记录 [官方报告归档](../sources/sites/openai-research-acceleration-jagged-frontier-2026.md)，与 RSI/Auto-Research 概念页交叉引用，挂载 RSI 纵深 Stage 5。
 - **评估视角：** 人机混合研究闭环仍是现状；内部观察数据不能外推为独立因果或机器人研究测评。
 
+## [2026-12-01] ingest | 收录 DexMimicAnything：手物协同跟踪、局部几何与灵巧手真机工具实验；数据待发布
+
 ## [2026-12-01] ingest | 收录 Amazon FAR Holosoma-Tracker 技术报告：核对 Local/Global 控制与 G1 实测，记录公开代码、ONNX 资产与许可边界
 
 ## [2026-12-01] ingest | 收录 RoboElo：四个仿真操作基准的共用刻度、留出验证与饱和趋势；拟合源码待发布
