@@ -187,6 +187,7 @@ flowchart LR
 - **零后端浏览器轻量孪生可视化**：何时使用 [robot-viewer](../wiki/entities/robot-viewer.md) 或 [mjswan](../wiki/entities/mjswan.md)（MuJoCo WASM + ONNX）做跨团队评审、在线交互施力与模型巡检
 
 ### 推荐读什么
+- [Awesome Robotics Libraries](../wiki/entities/painode-281-awesomeroboticslibraries.md) — 先区分动力学库、接触物理引擎与仿真应用，再到具体项目核对版本与后端。
 - [机器人仿真三层分工（Physics / Platform / Learning）](../wiki/concepts/robot-simulation-three-layers.md) — 厘清求解器、仿真平台、学习框架三层边界
 - [Locomotion RL 仿真器选型指南](../wiki/queries/simulator-selection-guide.md) — 主流开源/工业仿真引擎横向选型与生态坐标
 - [机器人仿真环境集成](../wiki/methods/robot-simulation-integration.md) · [机器人传感器接口与集成](../wiki/methods/robot-sensor-integration.md) · [机器人仿真场景生成](../wiki/methods/robot-simulation-scene-generation.md) · [场景生成路线与验收 Query](../wiki/queries/robot-simulation-scene-generation-routes.md) — 控制插件挂载、REP-103/光学帧对齐与场景物理可用性验收
