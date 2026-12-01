@@ -7,7 +7,7 @@ tags: [coding-agents, software-engineering, agent-infrastructure, cli, tool]
 topic: [ai-agents]
 institutions: [stablyai]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-01
 summary: "Orca 用 Git worktree 组织并行开发会话；执行端可在本地、SSH 主机、自托管 Orca Server 或自带云账户的工作区环境，移动端用于查看与接续。模型认证、用量和执行权限没有被 Orca 的开源许可替代。"
 sources:
   - ../../sources/repos/stablyai_orca.md
@@ -88,6 +88,10 @@ sequenceDiagram
 
 在机器人仓库中，先把文档、测试和仿真回归分到各自分支，指定测试场景及产物，再人工核对 diff 与运行日志。不要把获得一个 Agent 会话当成已有可合并改动，更不等于已完成真机验收。
 
+### Chat 与终端不是同一种切换
+
+官方文档区分两类会话：终端承载的聊天视图可切回同一终端；原生结构化 Chat 转 CLI（或受支持的 CLI 历史转 Chat）通常以会话副本打开新标签，保留原标签。直接 SSH 且没有配套 Orca runtime 的工作区不支持这类历史续接，配对服务器也须具备对应能力。因此不能将产品简介中的「切换」理解为任意 Agent、主机和会话均可原地无损互换。
+
 ## 局限与风险
 
 - README 将 Claude Code、Codex、Grok、Antigravity 等列为 CLI 示例；终端可运行不等于它们均有相同的原生聊天、Bot 支持或会话恢复能力。
@@ -97,6 +101,7 @@ sequenceDiagram
 
 ## 关联页面
 
+- [Herdr](./herdr.md)：把客户端离线时的 PTY 生存与工作区审查分开看。
 - [编码智能体编排与人工监督](../concepts/coding-agent-orchestration-and-cognitive-oversight.md)
 - [Agent-first 软件工厂](../concepts/agentic-software-factory-harness.md)
 - [编码 Agent 的验证闭环](../methods/coding-agent-verification-loops.md) · [ENPIRE](../methods/enpire.md)

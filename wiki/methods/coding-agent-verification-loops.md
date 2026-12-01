@@ -8,7 +8,7 @@ tags:
   - testing
   - human-in-the-loop
 status: complete
-updated: 2026-11-28
+updated: 2026-12-01
 summary: "Coding Agent 验证闭环将 E2E、属性测试、差分测试和独立评审组成有证据的交付门禁；强调在真实系统运行、按 diff 触发可靠性检查、隔离审查规则，并用事故反例持续校准验证器。"
 related:
   - ../concepts/coding-agent-orchestration-and-cognitive-oversight.md
@@ -139,6 +139,14 @@ flowchart TD
 ### 从功能验收延伸到人类体验偏好
 
 [3D GameDev Arena（arXiv:2611.24073）](../entities/paper-3d-gamedev-arena.md) 将从零构建浏览器游戏的功能规则、代理试玩和人类盲选分成三层；说明功能测试通过与真正的用户体验偏好不能等同。该研究**不是机器人现场安全测试**。
+
+### 并行编码工作区与会话接力
+
+这些工具主要解决并发、重连和审查，并不代替测试或审批。用同一基线与验证命令比较结果。
+
+- [Orca](../entities/stablyai-orca.md) 与 [Paradev](../entities/paradev-agent-workspace.md)：按工作区组织分支与差异审查。Git worktree 不隔离进程，合并仍需处理冲突。
+- [Herdr](../entities/herdr.md)：终端常驻与重连。进程可继续的前提不要与界面可恢复混用。
+- [Paseo](../entities/paseo-agent-workspace.md) 与 [Happy](../entities/happy-agent-sync.md)：对比自托管客户端链路与加密会话同步，分别核对中继、可见元数据与服务权益。
 
 ## 关联页面
 

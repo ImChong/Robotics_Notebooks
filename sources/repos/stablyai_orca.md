@@ -14,3 +14,8 @@
 - [agent-launch.ts](https://github.com/stablyai/orca/blob/5ae71836b832c3e259b35f0e24ffcb585ccc2030/src/main/runtime/rpc/methods/agent-launch/agent-launch.ts) 将调用交给主机侧启动流程；[agent-launch-executor.ts](https://github.com/stablyai/orca/blob/5ae71836b832c3e259b35f0e24ffcb585ccc2030/src/main/agent-launch/agent-launch-executor.ts) 先准备工作区，再根据已协商模式建立聊天会话或终端。此处仅为静态调用关系。
 - README 所列 Claude Code、Codex、Grok、Antigravity 等为可用 CLI 示例；原生聊天、Bot 集成、恢复能力不等同于整个 CLI 列表。执行端需有可用客户端／账号；自付模型用量，不承诺不限额或实现订阅共享。
 - **映射：** [Orca Wiki 节点](../../wiki/entities/stablyai-orca.md)。
+
+## 2026-12-01 增量核对
+
+- 核对 [固定提交 643c181](https://github.com/stablyai/orca/tree/643c1812d3c25c82c88e383a1d54311206cd056a) 的 README、package.json 与 [Native Chat 文档](https://github.com/stablyai/orca/blob/643c1812d3c25c82c88e383a1d54311206cd056a/docs/site/content/docs/agents/native-chat.mdx)。已有源码时序仍按前次固定提交解释，不外推为全部当前运行模式。
+- 文档把原生 Chat、终端承载的聊天视图及 CLI 分开：原生 Chat 与终端续接可复制会话到新标签，而终端承载的视图是同一终端；远端能力依服务器，直接 SSH 工作区不等于配对 Orca Server。
