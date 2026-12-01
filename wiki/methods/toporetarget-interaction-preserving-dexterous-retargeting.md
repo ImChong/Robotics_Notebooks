@@ -3,7 +3,7 @@ type: method
 tags: [robotics, motion-retargeting, dexterous-manipulation, reinforcement-learning, contact-rich-manipulation, sim2real]
 status: complete
 date: 2026-06-17
-updated: 2026-11-22
+updated: 2026-12-01
 related:
   - ../concepts/motion-retargeting.md
   - ../concepts/motion-retargeting-pipeline.md
@@ -155,6 +155,8 @@ sequenceDiagram
 - **公开范围：** 重定向实现与转笔示例已公开；公开数据集和 MANO 需按各自许可自行获取。转笔适配器的对象、手型和频率有上述限制。
 
 ## 关联页面
+
+- [DexMimicAnything](../entities/paper-dexmimicanything.md)：将重定向后的手物轨迹用作训练参考，闭环修正手指目标，区分重定向误差与物体实际跟踪。
 
 - [Motion Retargeting（动作重定向）](../concepts/motion-retargeting.md) — 灵巧手场景下的交互保留分支。
 - [Motion Retargeting Pipeline（动作重定向流水线）](../concepts/motion-retargeting-pipeline.md) — 「演示 → 参考 → RL 跟踪」段的一种 Laplacian mesh 落点。
