@@ -3,7 +3,7 @@ type: entity
 project_id: holosoma
 tags: [repo, humanoid, rl, motion-retargeting, whole-body-tracking, locomotion, amazon-far, isaacgym, isaacsim, mujoco, unitree-g1, booster-t1]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-01
 code: https://github.com/amazon-far/holosoma
 code_scope: "全仓人形 RL 与推理部署框架（src/holosoma/、src/holosoma_inference/ 与 src/holosoma_retargeting/ 总览）"
 project_distinction: "Amazon FAR 开源人形全身强化学习与重定向框架总实体；独立的 OmniRetarget HF 数据集见 omniretarget-dataset，15 分钟 FastSAC locomotion 论文（arXiv:2512.01996）见 paper-notebook-learning-sim-to-real-humanoid-locomotion-in-15-m。"
@@ -138,6 +138,8 @@ sequenceDiagram
 - **桥接传输开销：** 在 `run_sim.py` 中开启 SDK bridge 会给每个物理仿真步带来额外传输开销，需按 `bridge/README.md` 调优步频与通信参数。
 
 ## 关联页面
+
+- [Holosoma-Tracker 技术报告](./paper-holosoma-tracker.md)：同框架下独立发布的 Local / Global G1 跟踪器及其固定评测。
 
 - [PPO（Proximal Policy Optimization）](../methods/ppo.md) — 全身 RL 栈中的 PPO 路线需对齐仿真后端、参考动作与采样配置。
 - [SAC（Soft Actor-Critic）](../methods/sac.md) — 理解框架所列 FastSAC 的离策略、回放与熵正则背景，具体实现差异以框架版本为准。

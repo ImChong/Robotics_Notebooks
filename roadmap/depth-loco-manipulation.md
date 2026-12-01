@@ -156,6 +156,7 @@ flowchart LR
 
 ### 推荐读什么
 - [Whole-Body Tracking Pipeline](../wiki/concepts/whole-body-tracking-pipeline.md)
+- [Holosoma-Tracker：G1 局部与世界系全身跟踪](../wiki/entities/paper-holosoma-tracker.md) — 用同一评测协议对照局部参考与根位姿反馈；先做仿真，再分别验收真机漂移、腕姿和完成率。
 - [ResMimic](../wiki/entities/paper-resmimic.md) 与 [VisualMimic](../wiki/entities/paper-notebook-visualmimic.md)
 - [SUGARv2：合成参考 → 特权教师 → 视觉学生](../wiki/entities/paper-sugarv2-humanoid-interaction-reference.md) — 以共同的 reference-based mimic 奖励连接教师训练、蒸馏和 PPO；注意五任务策略分别训练（论文 §3.3、§4.1）
 - [BSP：身体图式连接视觉与高效移动操作](../wiki/entities/paper-body-schema-policy.md) — 关节与连杆 token 分部位查询图像并条件化动作去噪，再交给独立低层；用 SIMPLE 三难度、G1 真机对照及单种子消融理解关节空间接口的取舍。
