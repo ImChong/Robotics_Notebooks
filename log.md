@@ -527,6 +527,8 @@ op: ingest
 - **关键节点：** 独立报告节点 [OpenAI 科研加速](../wiki/entities/openai-research-acceleration-jagged-frontier.md)，源记录 [官方报告归档](../sources/sites/openai-research-acceleration-jagged-frontier-2026.md)，与 RSI/Auto-Research 概念页交叉引用，挂载 RSI 纵深 Stage 5。
 - **评估视角：** 人机混合研究闭环仍是现状；内部观察数据不能外推为独立因果或机器人研究测评。
 
+## [2026-12-01] ingest | 新增 SuperNav-1.5，补充 WISER-RL、LEAP、Dobot Nexus 与 Datawhale 的一手资料
+
 ## [2026-12-01] ingest | 收录 HanaAgent（OpenHanako），核对个人智能体记忆、会话与后台调度
 
 ## [2026-12-01] ingest | 通读 Understand Anything 官方文档与核心源码，完善构图与增量核验
