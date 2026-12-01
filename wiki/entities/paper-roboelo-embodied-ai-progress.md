@@ -68,7 +68,7 @@ flowchart LR
 
 **不适用。** 截至 2026-12-01，[官方项目页](https://lalayang123456-ctrl.github.io/roboelo-web/)的 Code 按钮仍禁用。页面及其图表资源可读，但未核验到作者发布的拟合、划分与重采样实现或完整输入矩阵，不能把展示前端当作论文复现入口。
 
-## 实验结果与对照
+## 实验结果与对比
 
 | 问题 | 论文结果 | 如何读 |
 |---|---|---|
@@ -99,6 +99,8 @@ flowchart LR
 - 四个基准的数据均为仿真。RoboDojo 真机赛道未合入刻度；近期斜率来自短窗口，换时间窗口预测日期会移动。
 
 ## 关联页面
+
+- [具身评测基准选择闭环](../queries/embodied-eval-benchmark-selection-loop.md)：需要实测时，按目标选用仿真回归或真机评测协议，而不是直接移植 Elo 名次。
 
 - [具身智能体评测方法](../methods/embodied-agent-benchmarking.md) · [双臂操作](../tasks/bimanual-manipulation.md)
 - [RoboDojo](./robodojo.md) · [RoboTwin](./robotwin.md) · [SIMPLER](./paper-simplerenv-real2sim-eval.md)
