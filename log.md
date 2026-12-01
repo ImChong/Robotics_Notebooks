@@ -527,6 +527,8 @@ op: ingest
 - **关键节点：** 独立报告节点 [OpenAI 科研加速](../wiki/entities/openai-research-acceleration-jagged-frontier.md)，源记录 [官方报告归档](../sources/sites/openai-research-acceleration-jagged-frontier-2026.md)，与 RSI/Auto-Research 概念页交叉引用，挂载 RSI 纵深 Stage 5。
 - **评估视角：** 人机混合研究闭环仍是现状；内部观察数据不能外推为独立因果或机器人研究测评。
 
+## [2026-12-01] ingest | sources/repos/pai_awesome_list_281_awesome-robotics-libraries.md — 升级机器人软件库目录原有节点，核对选型分类与生成链
+
 ## [2026-12-01] ingest | 收录 12 月 1 日机器人热榜十项：传感器接入、闭环策略与人形控制，核对实现与真机证据
 
 ## [2026-12-01] ingest | sources/papers/worldlatent_arxiv_2611_31209.md — 收录 WorldLatent 统一 4D 潜表示、零样本感知和深度条件重渲染，标明复现边界
