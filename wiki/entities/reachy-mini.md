@@ -25,6 +25,8 @@ related:
   - ../comparisons/awesome-physical-ai-curated-lists.md
   - ../methods/vla.md
   - ../concepts/sim2real.md
+original:
+  - ../../sources/repos/reachy_mini.md
 sources:
   - ../../sources/repos/reachy_mini.md
   - ../../sources/blogs/wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md
@@ -59,7 +61,7 @@ summary: "Reachy Mini 是 Pollen Robotics（与 Hugging Face 合作）的开源�
 - 将头部 Stewart 平台、天线表情运动与 Python / LLM 对话应用接进统一 WebSocket 守护进程架构，并原生附带 MuJoCo 仿真开发后端。
 - 说明：文章标价（约 $399）与 awesome-physical-ai 条目简述（`from $299`）反映不同时间与配置/文章引用口径，实际价格与发售配置以官方页面为准。
 
-## 核心信息
+## 核心机制与机型
 
 | 项 | 内容 |
 |----|------|
@@ -125,12 +127,18 @@ sequenceDiagram
 
 图依据：pollen-robotics/reachy_mini@25756e7，实际读过 `README.md`、`pyproject.toml`（`[project.scripts]`）、`examples/minimal_demo.py`、`src/reachy_mini/reachy_mini.py`（`__init__` 签名、`_initialize_client`、`_connect_single`、`set_target`）、`src/reachy_mini/io/ws_client.py`（连接 URI、`send_command`）、`src/reachy_mini/io/ws_server.py`（`handle_client`、`_handle_command`）、`src/reachy_mini/daemon/app/routers/sdk_ws.py`（`/ws/sdk`）、`src/reachy_mini/daemon/app/main.py`（`create_app` 片段）、`src/reachy_mini/daemon/daemon.py`（`start`、`_setup_backend` 分支条件）、`src/reachy_mini/daemon/backend/abstract.py`（`process_command` 中 `SetFullTargetCmd` 分支）、`src/reachy_mini/daemon/backend/robot/backend.py`（`run`、`_update`）；`goto_target` 的插值与 `wake_up` 未画；未运行代码。
 
+## 工程实践
+
+先选 [官方 SDK 快速开始](https://huggingface.co/docs/reachy_mini/SDK/quickstart) 对应平台，优先用 MuJoCo 检查动作范围。官方软件 Apache-2.0；官方 README 将硬件设计文件列为 CC 非商用、署名、相同方式共享，不能沿用软件许可判断硬件再发布。
+
 ## 局限与风险
 
 - 不要把策展清单摘要当成硬件采购或合规结论；价格、供货与各版本（Lite / Wireless）硬件差异以官方页面为准。
 - 命名差异：策展文章将其归类在「开源人形」清单，但本体形态主要是桌面级头部与躯干旋转表现平台，不含双足行走与双臂操作能力。
 
 ## 关联页面
+
+- [DIY Reachy Mini 社区复刻](./diy-reachy-mini.md)：通用舵机、RP2040 与笔记本部署；非官方版本。
 
 - [humanoid-robot](../entities/humanoid-robot.md)
 - [open-source-humanoid-hardware](../entities/open-source-humanoid-hardware.md)

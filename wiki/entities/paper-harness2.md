@@ -11,6 +11,8 @@ related:
   - ../concepts/recursive-self-improvement.md
   - ../entities/paper-metarsi-v1.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
+original:
+  - ../../sources/papers/harness2_arxiv_2610_14224.md
 sources:
   - ../../sources/papers/harness2_arxiv_2610_14224.md
   - ../../sources/sites/harness2.md
@@ -132,6 +134,8 @@ sequenceDiagram
 GLM-5 + Harness² 的 75.7 高于 Gemini 3.5 Flash + base harness 的 72.4。该比较跨模型与 harness 配置，只能说明某个较弱模型在该基准上的新配置超过另一较强模型的旧配置，不能归因于单独的 harness 因果效应。
 
 ## 与其他工作对比
+
+同名的 [机器人 Harness²](./paper-harness2-robotic-2611-41846.md) 是 arXiv:2611.41846，由外层智能体在仿真训练定位器与低层操作技能，与本篇的软件任务 harness 论文不同。
 
 论文 Table 1 在 WorkBuddy-Bench 上与三类 harness 改进基线同表比较（三域宏平均，三次运行均值）：
 

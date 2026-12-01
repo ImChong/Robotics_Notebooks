@@ -118,9 +118,13 @@ sequenceDiagram
 
 ## 工程实践
 
+官方 [模型组织页](https://huggingface.co/RoboHarness-RL) 有 RoboTwin 与 LIBERO-Pro 两组任务权重；LIBERO-Pro 的八个 Task/Swap 条件各 100 回合。不要跨基准混用检查点或把仓库许可扩展到第三方依赖。
+
 先运行无模型依赖的冒烟，再用官方任务和种子表评测对应模型。给 [Robot Agent Harness](../methods/robot-agent-harness.md) 记录工具名、耗时、结构化回执、重试与 [操作任务](../tasks/manipulation.md) 的终局判定，并保持基础工具和初始状态固定。仿真 SDK、感知模型与规划后端需独立配置，不把 Linux CPU 冒烟当作完整评测。
 
 ## 与其他工作对比
+
+[RoboAgentLab](./paper-roboagentlab.md) 提供 Pi 上的接口与实验记录；RoboHarness-RL 则固定 LiteHarness，比较同底座 SFT 与 RL。
 
 [RoboHarness](./paper-robo-harness.md) 是 2607.18060，编排多个异构学习技能；这里由一个微调 VLM 调用 LiteHarness 基础工具。与 [AgenticRoboRL](./paper-agentic-roborl.md) 的 VLA 辅助控制相比，本工作不需要学习型低层执行器；论文跨系统比较并非同接口同预算消融。
 

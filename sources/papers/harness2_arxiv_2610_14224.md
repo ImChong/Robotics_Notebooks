@@ -1,5 +1,8 @@
 # Harness² 论文来源归档
 
+- **核对范围：** arXiv v1 正文及附录，复核 P–P–C、跨任务经验库、职业基准与论文局限；2026-12-01。
+- **通读：** 已完成
+
 ## 元数据
 
 - **题目：** Harness²: Recursive Agent Harnessing for an Open World
