@@ -527,6 +527,8 @@ op: ingest
 - **关键节点：** 独立报告节点 [OpenAI 科研加速](../wiki/entities/openai-research-acceleration-jagged-frontier.md)，源记录 [官方报告归档](../sources/sites/openai-research-acceleration-jagged-frontier-2026.md)，与 RSI/Auto-Research 概念页交叉引用，挂载 RSI 纵深 Stage 5。
 - **评估视角：** 人机混合研究闭环仍是现状；内部观察数据不能外推为独立因果或机器人研究测评。
 
+## [2026-12-01] ingest | 收录 Nestor 嵌套稀疏 Transformer，核对计算预算、持续预训练与公开实现
+
 ## [2026-12-01] ingest | sources/repos/multica-ai-multica.md — 收录 Multica 共享议题调度、运行机和许可边界
 
 ## [2026-12-01] ingest | 复核 Awesome Agentic Robots 固定索引 330 条映射及目录健康度，保留逐篇核读边界
