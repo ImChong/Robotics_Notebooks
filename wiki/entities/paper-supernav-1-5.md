@@ -17,6 +17,7 @@ sources:
 related:
   - ./paper-supernav-agentic-navigation.md
   - ../tasks/vision-language-navigation.md
+  - ../methods/a-star.md
   - ../overview/navigation-slam-autonomy-stack.md
 ---
 
@@ -82,6 +83,10 @@ flowchart TD
 | Habitat-GS 跨时段 | 同一新起点，无记忆／有记忆：SR 78.00%／82.00%，SPL 0.4364／0.5022 | 150 个单目标回合；复用前未知初始位姿 |
 | Go2 | 展示重访、顺序多目标和需求驱动导航 | 定性示例，不是统计成功率 |
 
+## 与其他方法对比
+
+SuperNav v1 主要让智能体依靠交互历史选视觉目标；v1.5 则把目标与记忆绑定到几何地图，能在对齐后直接规划返回。在 Habitat-GS 的适配实验中，作者也比较了使用同一占用图的 HarnessVLN 事件记忆；这是同框架的记忆设计对照，不是完整上游系统之间的直接排名。
+
 ## 结论
 
 主要增益出现在有序多目标与跨时段复用，而非平均分布在所有导航任务。
@@ -123,6 +128,7 @@ sequenceDiagram
 
 - [SuperNav v1](./paper-supernav-agentic-navigation.md)：对照视觉点接口与工具层。
 - [视觉–语言导航](../tasks/vision-language-navigation.md)：把文本目标转成可执行的移动目标。
+- [A* 路径搜索](../methods/a-star.md)：仿真中在占用代价栅格内求全局路径，随后再转换为离散动作。
 - [SLAM](../overview/navigation-slam-autonomy-stack.md)：定位与建图是空间记忆的底座。
 - [导航纵深路线](../../roadmap/depth-navigation.md)：从语义地图读到跨时段目标复用。
 
