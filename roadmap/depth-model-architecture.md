@@ -245,6 +245,7 @@ flowchart LR
 - 选一条压缩路径（蒸馏或量化）做一次 A/B：记录成功率、动作平滑度与最坏时延三项，而不是只看平均时延
 
 ### 推荐读什么
+- [Nestor](../wiki/entities/paper-nestor-nested-sparsity.md) — 注意力列与前馈专家的嵌套路由；区分等 FLOPs 的预训练结果和实际设备吞吐。
 - [DIAMOND：实际测量扩散步数与闭环回报](../wiki/entities/paper-sa-2405-12399-diamond-diffusion-for-world-modeling-visual-deta.md) — 以 Atari 受限样本实验区分视觉细节、推演开销和原环境策略得分。
 - [只换架构，世界模型还能强多少？](../wiki/entities/metacircle-better-world-models.md) — 按控制、表征与生成分别设计信息交互，区分消融、达到回报门槛与实机时延。
 - [具身规模法则](../wiki/concepts/embodied-scaling-laws.md) — 数据 / 参数 / 泛化的幂律关系与边界
