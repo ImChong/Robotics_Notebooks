@@ -527,6 +527,8 @@ op: ingest
 - **关键节点：** 独立报告节点 [OpenAI 科研加速](../wiki/entities/openai-research-acceleration-jagged-frontier.md)，源记录 [官方报告归档](../sources/sites/openai-research-acceleration-jagged-frontier-2026.md)，与 RSI/Auto-Research 概念页交叉引用，挂载 RSI 纵深 Stage 5。
 - **评估视角：** 人机混合研究闭环仍是现状；内部观察数据不能外推为独立因果或机器人研究测评。
 
+## [2026-12-01] ingest | 收录 HumiAct：共享全身 VLA 的人形导航与操作
+
 ## [2026-12-01] ingest | 收录机器人 Harness²、RoboAgentLab 和 DIY Reachy Mini，更新 Real2Worlds2Real 与 RoboHarness-RL
 
 ## [2026-12-01] ingest | 收录 VIRGO 全身视觉运动策略及真机证据
