@@ -142,6 +142,8 @@ flowchart LR
 
 ## 关联页面
 
+- [HanaAgent（OpenHanako）](../entities/openhanako.md)：桌面智能体实例，区分同步会话、摘要与事实存储，以及后台记忆处理。
+
 - [You don't need long context：短上下文与语义状态](../entities/paper-you-dont-need-long-context.md) — 同一任务内以有损交接状态控制活动上下文；与跨任务记忆、后台 dreaming 不同，必要时仍需回查原始历史。
 
 - [Self-Improvement Memory（SIM / CRSI）](../entities/paper-self-improvement-memory-crsi.md) — 面向 harness 优化器（proposer/selector）的过程改进记忆，与本页任务执行记忆互补
