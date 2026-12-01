@@ -646,17 +646,36 @@
       transform: translate3d(-50%, -50%, 0);
       will-change: transform;
       white-space: nowrap;
+      font-family: inherit;
       font-size: 13px;
       font-weight: 700;
+      line-height: 1.2;
       letter-spacing: .02em;
       padding: 5px 11px;
+      margin: 0;
+      border: 0;
       border-radius: 999px;
+      appearance: none;
       box-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
       user-select: none;
       pointer-events: none;
-      transition: opacity .15s;
+      transition: opacity .15s, box-shadow .15s;
       opacity: 0;
       visibility: hidden;
+    }
+    .graph-3d-community-label.is-clickable {
+      pointer-events: auto;
+      cursor: pointer;
+    }
+    .graph-3d-community-label.is-clickable:hover,
+    .graph-3d-community-label.is-clickable:focus-visible,
+    .graph-3d-community-label[aria-pressed="true"] {
+      box-shadow: 0 0 0 2px var(--bg, #0a0b0d), 0 0 0 3.5px rgba(255, 255, 255, 0.88), 0 2px 10px rgba(0, 0, 0, 0.45);
+      z-index: 1;
+    }
+    .graph-3d-community-label.is-clickable:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
     }
     @media (max-width: 768px), ((hover: none) and (pointer: coarse)) {
       .graph-3d-community-label {
@@ -667,6 +686,21 @@
     }
     [data-theme="light"] .graph-3d-community-label {
       box-shadow: 0 1px 6px rgba(0, 0, 0, 0.18);
+    }
+    [data-theme="light"] .graph-3d-community-label.is-clickable:hover,
+    [data-theme="light"] .graph-3d-community-label.is-clickable:focus-visible,
+    [data-theme="light"] .graph-3d-community-label[aria-pressed="true"] {
+      box-shadow: 0 0 0 2px var(--bg, #f7f6f3), 0 0 0 3.5px rgba(15, 23, 42, 0.72), 0 2px 8px rgba(0, 0, 0, 0.22);
+    }
+    @media (pointer: coarse) {
+      .graph-3d-community-label.is-clickable::after {
+        content: '';
+        position: absolute;
+        inset: -6px -4px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .graph-3d-community-label { transition: none; }
     }
 
     /* dot-grid overlay (CSS only) */
@@ -3253,8 +3287,8 @@
       <span class="hint-touch">单指旋转/拖节点<span class="hint-sep" aria-hidden="true">·</span>双指缩放<br>高度即连接数<span class="hint-sep" aria-hidden="true">·</span>轻触节点/社区聚焦</span>
     </div>
     <div id="graph-hint-3d" class="graph-hint" hidden>
-      <span class="hint-desktop">拖拽旋转<span class="hint-sep" aria-hidden="true">·</span>滚轮缩放<span class="hint-sep" aria-hidden="true">·</span>点击节点查看详情</span>
-      <span class="hint-touch">单指旋转<span class="hint-sep" aria-hidden="true">·</span>双指缩放<br>轻触节点查看详情</span>
+      <span class="hint-desktop">拖拽旋转<span class="hint-sep" aria-hidden="true">·</span>滚轮缩放<span class="hint-sep" aria-hidden="true">·</span>点击节点查看详情<span class="community-filter-hint"><span class="hint-sep" aria-hidden="true">·</span>点击社区标签筛选</span></span>
+      <span class="hint-touch">单指旋转<span class="hint-sep" aria-hidden="true">·</span>双指缩放<br>轻触节点查看详情<span class="community-filter-hint"><span class="hint-sep" aria-hidden="true">·</span>轻触社区标签筛选</span></span>
     </div>
     <div id="graph-terrain-legend" class="graph-terrain-legend" hidden aria-label="3D 地形编码图例">
       <span>▲ 山高 = 连接度</span>
