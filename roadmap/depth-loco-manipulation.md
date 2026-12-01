@@ -204,6 +204,7 @@ flowchart LR
 - [Embo Cortex：35B 统一人形策略](../wiki/entities/embo-cortex.md) — 对照云端姿态生成与机载传感闭环、低层平衡控制的接口；40+ 项真机任务和扩展规律为公司内部报告。
 - [FineDex](../wiki/entities/paper-finedex.md) — 从细粒度手物交互生成进入人形仿真预演和真机示例，注意固定摆放与开环边界。
 - [Nav4Manip](../wiki/entities/paper-nav4manip.md) — 用下游操作反馈细化接近姿态，避免将进入目标区域等同于末端可操作。
+- [HumiAct：导航与操作共享全身 VLA](../wiki/entities/paper-humiact-2611-37799.md) — 把接近、站位和接触放进同一控制栈；对照配对路线的视觉干预、完整组合任务与少量真机试验。
 - [WAM-Policy：四足前腿世界动作模型](../wiki/entities/paper-wam-policy.md) — 机械臂 WAM 跨形态迁移并经在线蒸馏和 RL 专家改进。
 - [PGX：物理谓词阶段编排 + VLA 技能 + WCL](../wiki/entities/paper-pgx-2611-26596.md) — Stage 4 的分层执行对照：保持 VLA 权重不变，用真实物理事件守卫任务阶段并在世界系稳定站位/接触点；注意其不替代低层 WBC。
 - [Awaken-HI：原人体运动 + 机器人动作共享专家](../wiki/entities/paper-awaken-hi.md) — Stage 4 的全身 40D VLA：50K h 人类预训练 + 150 h T800 后训练、八任务均值 93.75%（作者报告）；目前无可运行代码/权重。
