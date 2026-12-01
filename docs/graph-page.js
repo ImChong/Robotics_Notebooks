@@ -1758,7 +1758,10 @@
       applyDegreeTopCoalesced(ev.target.value);
     });
     slDegreeTop.addEventListener('change', () => {
-      if (topDegreeIds) fitToScreen();
+      if (topDegreeIds) {
+        if (visibleNodeIds.size > 0) fitToVisibleNodes();
+        else fitToScreen();
+      }
     });
   }
 
@@ -2966,41 +2969,290 @@
   /* ── 社区聚类中心漂浮标签层（2D，置于节点层之上）── */
   const gCommunityLabels = gRoot.append('g').attr('class', 'community-labels');
   let communityLabelZoom = edgeTransform.k;
+  let communityLabelViewportW = W;
+  let communityLabelViewportH = H;
   let communityLabelRevision = -1;
   let communityLabelFocusId = null;
 
-  function positionCommunityLabels(k) {
-    communityLabelZoom = k;
-    const labels = gCommunityLabels.selectAll('.community-label').nodes();
-    labels.sort((a, b) => b.__data__.n - a.__data__.n);
+  // 2D 社区标签布局算法（纯函数，供单测直接加载）
+  function layoutCommunityLabels2D(items, opts) {
+    if (!Array.isArray(items) || !items.length) return [];
+    const safeOpts = opts || {};
+    const safeK = Math.max(1e-4, Number(safeOpts.k) || 1);
+    const vw = Math.max(240, Number(safeOpts.viewportW) || 1200);
+    const vh = Math.max(240, Number(safeOpts.viewportH) || 800);
+    const compactRatio = Math.max(0, Math.min(1, (768 - vw) / (768 - 360)));
+
+    const sorted = items.toSorted((a, b) => {
+      const fDiff = (b.focused ? 1 : 0) - (a.focused ? 1 : 0);
+      if (fDiff !== 0) return fDiff;
+      const nDiff = (Number(b.n) || 0) - (Number(a.n) || 0);
+      if (nDiff !== 0) return nDiff;
+      const aId = String(a.id || '');
+      const bId = String(b.id || '');
+      return aId < bId ? -1 : (aId > bId ? 1 : 0);
+    });
+
+    let sumW = 0;
+    let sumX = 0;
+    let sumY = 0;
+    let minSx = Infinity;
+    let maxSx = -Infinity;
+    let minSy = Infinity;
+    let maxSy = -Infinity;
+    for (let i = 0; i < sorted.length; i++) {
+      const item = sorted[i];
+      const sx = (Number(item.x) || 0) * safeK;
+      const sy = (Number(item.y) || 0) * safeK;
+      const w = Math.max(1, Number(item.n) || 0);
+      sumW += w;
+      sumX += sx * w;
+      sumY += sy * w;
+      if (sx < minSx) minSx = sx;
+      if (sx > maxSx) maxSx = sx;
+      if (sy < minSy) minSy = sy;
+      if (sy > maxSy) maxSy = sy;
+    }
+    const cloudCx = sumX / sumW;
+    const cloudCy = sumY / sumW;
+    const spanX = maxSx - minSx;
+    const spanY = maxSy - minSy;
+
+    const gapX = 5 + 4 * compactRatio;
+    const gapY = 4 + 5 * compactRatio;
+    const maxDispX = (1 - compactRatio) * Math.min(200, Math.max(110, spanX * 0.30))
+      + compactRatio * Math.min(vw * 0.30, Math.max(64, spanX * 0.45));
+    const maxDispY = (1 - compactRatio) * Math.min(130, Math.max(70, spanY * 0.25))
+      + compactRatio * Math.min(vh * 0.085, Math.max(38, spanY * 0.24));
+
+    const enforceXBound = sorted.length > 1 && spanX < vw * 0.95;
+    const enforceYBound = sorted.length > 1 && spanY < vh * 0.85;
+    const cloudHorizPad = Math.min(48 - 10 * compactRatio, Math.max(24, spanX * 0.16));
+    const cloudVertPad = Math.min(48 - 10 * compactRatio, Math.max(22, spanY * 0.18));
+    const anchorCx = (cloudCx + (minSx + maxSx) / 2) / 2;
+    const anchorCy = (cloudCy + (minSy + maxSy) / 2) / 2;
+    const boundMinX = Math.max(anchorCx - (vw / 2 - 12), minSx - cloudHorizPad);
+    const boundMaxX = Math.min(anchorCx + (vw / 2 - 12), maxSx + cloudHorizPad);
+    const boundMinY = Math.max(anchorCy - vh * 0.35, minSy - cloudVertPad);
+    const boundMaxY = Math.min(anchorCy + vh * 0.35, maxSy + cloudVertPad);
+
+    const floorLo = 10.5 - 1.0 * compactRatio;
+    const floorHi = 13.5 - 2.0 * compactRatio;
+    const maxFs = 24 - 6 * compactRatio;
+    const maxPillW = Math.max(88, vw * (0.42 + 0.18 * (1 - compactRatio)));
+
     const placed = [];
-    for (const el of labels) {
-      const { x, y, fontSize } = el.__data__;
-      const screenFontSize = Math.max(11, Math.min(24, fontSize * k));
-      const scale = screenFontSize / fontSize;
-      const [width, height] = el.__labelSize;
-      const left = x * k - width * scale / 2;
-      const right = x * k + width * scale / 2;
-      const halfHeight = height * scale / 2;
-      const rowHeight = halfHeight * 2 + 3;
-      const centerY = y * k;
-      let labelY = centerY;
-      // 同一屏幕区域内优先保留大社区的位置，其余标签在质心上下寻找空位。
-      const overlaps = (cy) => placed.some(box =>
-        box.left < right + 3 && box.right > left - 3
-        && box.top < cy + halfHeight + 3 && box.bottom > cy - halfHeight - 3);
-      for (let row = 1; overlaps(labelY); row++) {
-        const above = centerY - row * rowHeight;
-        labelY = overlaps(above) ? centerY + row * rowHeight : above;
+    let placedMinX = Infinity;
+    let placedMaxX = -Infinity;
+    let placedMinY = Infinity;
+    let placedMaxY = -Infinity;
+    const results = [];
+
+    const RINGS = 6;
+    const ANGLES = 16;
+
+    for (let i = 0; i < sorted.length; i++) {
+      const item = sorted[i];
+      const rawFontSize = Math.max(1, Number(item.fontSize) || 13);
+      const sizeNorm = Math.max(0, Math.min(1, (rawFontSize - 8) / 20));
+      const minFs = floorLo + sizeNorm * (floorHi - floorLo);
+      const targetScreenFs = Math.max(minFs, Math.min(maxFs, rawFontSize * safeK));
+      const baseScale = targetScreenFs / rawFontSize;
+      const rawW = Math.max(1, Number(item.width) || 60);
+      const rawH = Math.max(1, Number(item.height) || 24);
+      const scale = rawW * baseScale > maxPillW ? maxPillW / rawW : baseScale;
+      const screenFontSize = scale * rawFontSize;
+      const cardScale = scale / safeK;
+      const hw = (rawW * scale) / 2;
+      const hh = (rawH * scale) / 2;
+
+      const ax = (Number(item.x) || 0) * safeK;
+      const ay = (Number(item.y) || 0) * safeK;
+      const itemMinX = spanX >= 80
+        ? boundMinX
+        : Math.max(anchorCx - (vw / 2 - 12), minSx - Math.max(cloudHorizPad, hw + 12));
+      const itemMaxX = spanX >= 80
+        ? boundMaxX
+        : Math.min(anchorCx + (vw / 2 - 12), maxSx + Math.max(cloudHorizPad, hw + 12));
+      const itemMinY = spanY >= 60
+        ? boundMinY
+        : Math.max(anchorCy - vh * 0.35, minSy - Math.max(cloudVertPad, hh + 12));
+      const itemMaxY = spanY >= 60
+        ? boundMaxY
+        : Math.min(anchorCy + vh * 0.35, maxSy + Math.max(cloudVertPad, hh + 12));
+
+      const inBounds = (cx, cy) => {
+        if (enforceXBound && (cx - hw < itemMinX || cx + hw > itemMaxX)) return false;
+        if (enforceYBound && (cy - hh < itemMinY || cy + hh > itemMaxY)) return false;
+        return true;
+      };
+      const overlaps = (cx, cy) => {
+        for (let p = 0; p < placed.length; p++) {
+          const box = placed[p];
+          if (box.left < cx + hw + gapX && box.right > cx - hw - gapX
+            && box.top < cy + hh + gapY && box.bottom > cy - hh - gapY) {
+            return true;
+          }
+        }
+        return false;
+      };
+      const recordPlaced = (cx, cy) => {
+        const box = { left: cx - hw, right: cx + hw, top: cy - hh, bottom: cy + hh };
+        placed.push(box);
+        if (box.left < placedMinX) placedMinX = box.left;
+        if (box.right > placedMaxX) placedMaxX = box.right;
+        if (box.top < placedMinY) placedMinY = box.top;
+        if (box.bottom > placedMaxY) placedMaxY = box.bottom;
+        return box;
+      };
+
+      if (!overlaps(ax, ay) && (item.focused || inBounds(ax, ay))) {
+        const box = recordPlaced(ax, ay);
+        results.push({
+          id: item.id,
+          visible: true,
+          x: ax / safeK,
+          y: ay / safeK,
+          cardScale,
+          screenFontSize,
+          left: box.left,
+          right: box.right,
+          top: box.top,
+          bottom: box.bottom,
+        });
+        continue;
       }
-      placed.push({ left, right, top: labelY - halfHeight, bottom: labelY + halfHeight });
-      el.setAttribute('transform', `translate(${x},${labelY / k})`);
-      const cardScale = scale / k;
-      if (el.__labelScale !== cardScale) {
-        el.firstElementChild.setAttribute('transform', `scale(${cardScale})`);
-        el.__labelScale = cardScale;
+
+      const outDx = ax - cloudCx;
+      const outDy = ay - cloudCy;
+      const hasOutVec = Math.hypot(outDx, outDy) > 1e-3;
+      const outAngle = hasOutVec ? Math.atan2(outDy, outDx) : 0;
+
+      let bestCx = null;
+      let bestCy = null;
+      let bestCost = Infinity;
+
+      for (let ring = 1; ring <= RINGS; ring++) {
+        const frac = ring / RINGS;
+        for (let s = 0; s < ANGLES; s++) {
+          const angle = outAngle + (s / ANGLES) * Math.PI * 2;
+          const dx = Math.cos(angle) * maxDispX * frac;
+          const dy = Math.sin(angle) * maxDispY * frac;
+          const cx = ax + dx;
+          const cy = ay + dy;
+          if (!item.focused && !inBounds(cx, cy)) continue;
+          if (overlaps(cx, cy)) continue;
+
+          const outPen = hasOutVec ? (1 - Math.cos(angle - outAngle)) * 0.16 : 0;
+          let aspectPen = 0;
+          if (placed.length >= 2) {
+            const nextW = Math.max(placedMaxX, cx + hw) - Math.min(placedMinX, cx - hw);
+            const nextH = Math.max(placedMaxY, cy + hh) - Math.min(placedMinY, cy - hh);
+            if (nextH > nextW * 1.15) {
+              aspectPen = (nextH / Math.max(1, nextW) - 1.15) * 0.45;
+            }
+          }
+          const cost = (dx / maxDispX) ** 2 + 1.35 * (dy / maxDispY) ** 2 + outPen + aspectPen;
+          if (cost < bestCost) {
+            bestCost = cost;
+            bestCx = cx;
+            bestCy = cy;
+          }
+        }
+      }
+
+      if (bestCx !== null) {
+        const box = recordPlaced(bestCx, bestCy);
+        results.push({
+          id: item.id,
+          visible: true,
+          x: bestCx / safeK,
+          y: bestCy / safeK,
+          cardScale,
+          screenFontSize,
+          left: box.left,
+          right: box.right,
+          top: box.top,
+          bottom: box.bottom,
+        });
+      } else if (item.focused) {
+        const box = recordPlaced(ax, ay);
+        results.push({
+          id: item.id,
+          visible: true,
+          x: Number(item.x) || 0,
+          y: Number(item.y) || 0,
+          cardScale,
+          screenFontSize,
+          left: box.left,
+          right: box.right,
+          top: box.top,
+          bottom: box.bottom,
+        });
+      } else {
+        results.push({
+          id: item.id,
+          visible: false,
+          x: Number(item.x) || 0,
+          y: Number(item.y) || 0,
+          cardScale,
+          screenFontSize,
+        });
       }
     }
+
+    return results;
+  }
+  // 2D 社区标签布局算法结束
+
+  function positionCommunityLabels(k) {
+    communityLabelZoom = k;
+    communityLabelViewportW = W;
+    communityLabelViewportH = H;
+    const labelNodes = gCommunityLabels.selectAll('.community-label').nodes();
+    if (!labelNodes.length) {
+      setCommunityFilterHintsHidden(true);
+      return;
+    }
+    const items = [];
+    const elById = new Map();
+    for (const el of labelNodes) {
+      const d = el.__data__;
+      const [width, height] = el.__labelSize || [60, 24];
+      elById.set(d.id, el);
+      items.push({
+        id: d.id,
+        x: d.x,
+        y: d.y,
+        n: d.n,
+        fontSize: d.fontSize,
+        width,
+        height,
+        focused: d.id === focusedCommunityId,
+      });
+    }
+    const laidOut = layoutCommunityLabels2D(items, {
+      k,
+      viewportW: W,
+      viewportH: H,
+    });
+    let visibleCount = 0;
+    for (const res of laidOut) {
+      const el = elById.get(res.id);
+      if (!el) continue;
+      if (!res.visible) {
+        if (el.style.display !== 'none') el.style.display = 'none';
+        continue;
+      }
+      visibleCount += 1;
+      if (el.style.display !== '') el.style.display = '';
+      el.setAttribute('transform', `translate(${res.x},${res.y})`);
+      if (el.__labelScale !== res.cardScale) {
+        el.firstElementChild.setAttribute('transform', `scale(${res.cardScale})`);
+        el.__labelScale = res.cardScale;
+      }
+    }
+    setCommunityFilterHintsHidden(!communityLabelsVisible() || visibleCount === 0);
   }
 
   // 画布上漂浮的标签用简称：剥掉括号英文与末尾「社区」，避免长串在聚类中心互相重叠
@@ -3105,7 +3357,11 @@
     const hideFilterHint = !show || (data ? !data.length : !group.childElementCount);
     setCommunityFilterHintsHidden(hideFilterHint);
     if (!needsUpdate) {
-      if (show && communityLabelZoom !== edgeTransform.k) positionCommunityLabels(edgeTransform.k);
+      if (show && (communityLabelZoom !== edgeTransform.k
+        || communityLabelViewportW !== W
+        || communityLabelViewportH !== H)) {
+        positionCommunityLabels(edgeTransform.k);
+      }
       return;
     }
     communityLabelRevision = terrainRevision2D;
@@ -3466,9 +3722,11 @@
         simulation.alpha(0);
         simulation.stop();
         pendingAutoFit2D = false;
-        // 触屏首屏默认带连接数 Top N，仍需先把预计算布局缩放到视口。
-        if (!hasActiveGraphFilter() || (COARSE_POINTER && topDegreeIds)) {
+        // 触屏首屏默认带连接数 Top N，优先围绕当前可见的核心子图居中缩放，避免外圈节点把可见集群缩成小岛。
+        if (!hasActiveGraphFilter()) {
           whenGraphViewportReady(() => fitToScreen({ duration: 0 }));
+        } else if (COARSE_POINTER && topDegreeIds && visibleNodeIds.size > 0) {
+          whenGraphViewportReady(() => fitToVisibleNodes({ duration: 0 }));
         }
         finishSimulationLoad();
         return;
@@ -5131,7 +5389,7 @@
     t.call(zoom.transform, transform);
   }
 
-  function fitToVisibleNodes() {
+  function fitToVisibleNodes(transitionOpts) {
     if (is3DView() && graph3dView) {
       graph3dView.fitToVisible();
       return;
@@ -5148,7 +5406,7 @@
         minScale: isMobile ? GRAPH_ZOOM_MIN : 0.4,
       }
     );
-    applyGraphFitTransform(transform);
+    applyGraphFitTransform(transform, transitionOpts);
   }
 
   /* ── 适配屏幕到所有节点 ── */
@@ -5213,12 +5471,20 @@
     if (isMobile) {
       // 触屏上键盘弹出 / 浏览器底栏收起只改高度：不重适配（会丢掉用户缩放），
       // 画布尺寸已由 measureGraphViewport 同步；只在宽度变化（横竖屏、分屏）时 refit
-      if (W === prevW) return;
-      if (currentDepth !== 'all') fitToVisibleNodes();
-      else fitToScreen();
+      if (W === prevW) {
+        if (communityLabelsVisible()) positionCommunityLabels(edgeTransform.k);
+        return;
+      }
+      if (currentDepth !== 'all' || (COARSE_POINTER && topDegreeIds && visibleNodeIds.size > 0)) {
+        fitToVisibleNodes();
+      } else {
+        fitToScreen();
+      }
+      if (communityLabelsVisible()) positionCommunityLabels(edgeTransform.k);
       return;
     }
     recenterAfterViewportChange(prevW, prevH);
+    if (communityLabelsVisible()) positionCommunityLabels(edgeTransform.k);
   }
   function onGraphViewportResize() {
     // 双 rAF：等浏览器把 innerHeight / visualViewport 都更新完再量壳层

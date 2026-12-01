@@ -394,5 +394,9 @@
 
 - [x] 修复 PR #4392（`#10` 原生 `<dialog>` 迁移）上线后，回访用户在 Service Worker 命中旧缓存 `style.css` + 网络拉取最新 `sponsor.js` 时首屏左上角弹出无二维码赞助窗的问题：`docs/sponsor.js` 改为点击 `#sponsorToggle` 时懒挂载 `<dialog>`、显隐同步 `dialog.hidden`（含 `getAnimations()` 离场过渡完成再隐藏）、`!('closedBy' in dialog)` 使用 `pointerdown`/`pointerup` 矩形边界判定、并在挂载后派发 `rn:i18n-refresh` 通知 `docs/home-i18n.js` 翻译；同步加固 `docs/main.js` 中 `#mermaidLightbox` 与 `#roadmap-ltree-map` 的 `hidden` 状态同步；将 `docs/sw.js` 中 `sponsor.js` 与 `style.css` 对齐为 stale-while-revalidate 缓存策略（保留 `CACHE_NAME` 不变）；新增 `tests/sponsor-dialog-startup.test.cjs` 与更新 `tests/cache-isolation.test.cjs`，并通过 headless Chrome（含旧 `style.css` 错配复现）验证。
 
+## 2026-12-01 图谱页移动端 2D 社区标签布局与首屏取景优化
+
+- [x] 修复移动端 `docs/graph.html` 2D 视图下社区胶囊标签仅沿纵轴无界堆叠导致挤成一条长竖列、飘出点云并遮挡底部提示条的问题：`docs/graph-page.js` 新增 `layoutCommunityLabels2D(items, opts)`，结合视口紧凑度按社区规模保留字号层级、以椭圆多环外扩搜索双向避让（含长宽比惩罚防止纵向拉长）、将总览阶段标签约束在点云包络与视口内并随缩放自动释放次级社区标签（选中社区始终保留）；同步在 `runStabilizedLayout2D` 触屏默认连接数 Top N 首屏及窄屏缩放/滑块回调中优先调用 `fitToVisibleNodes`，并在视口尺寸变化时重算 2D 社区标签位置。新增 `tests/graph-2d-community-labels.test.cjs`，并通过 headless Chrome 验证 390×844 / 375×667 移动端深浅色（默认 Top-500 17/20 标签、全图 11/20、放大 20/20，零重叠、零溢出）与 1440×900 桌面端（20/20 标签、零重叠）。
+
 
 
