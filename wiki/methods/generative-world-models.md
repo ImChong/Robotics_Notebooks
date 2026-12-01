@@ -528,6 +528,8 @@ flowchart LR
 
 ## 关联页面
 
+- [反事实世界模型](../entities/paper-counterfactual-wm-2611-24778.md)：已知一次事实后继后再查询同一事件的候选动作，区分反事实与直接采样可能未来。
+
 - [PLAN4D](../entities/paper-plan4d.md)预测可度量的四维未来；[Graph Anchors](../entities/paper-graph-anchors.md)用经验图为冻结世界模型提供可达子目标。
 
 - [DIAMOND：扩散世界模型与 Atari](../entities/paper-sa-2405-12399-diamond-diffusion-for-world-modeling-visual-deta.md) — 从动作条件像素生成到想象策略训练，区分画质、游戏控制得分与推演成本。
