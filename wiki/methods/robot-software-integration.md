@@ -2,7 +2,7 @@
 type: method
 tags: [robotics, software, integration]
 status: complete
-updated: 2026-11-29
+updated: 2026-12-01
 summary: "将传感、通信、控制和应用模块连接为可运行、可诊断的机器人软件系统。"
 sources:
   - ../../sources/repos/awesome-agentic-robots-survey-index.md
@@ -59,6 +59,7 @@ flowchart LR
 可靠消息不承诺硬实时，也不应让过期命令重新有效。ROS 2 是示例；换用其他中间件仍需要同样的时间和失效契约。
 
 ## 关联页面
+- [Multica](../entities/multica.md)：为研发仓库分派并审计编码任务的工作台，独立于机器人通信和真机控制层。
 - [RoboOH 2.0](../entities/robooh.md)：开源鸿蒙的参考发行版，区分本体运行时、模型推理、中间件与板级适配。
 
 - [ROS 2 基础](../concepts/ros2-basics.md)
