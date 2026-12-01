@@ -2,7 +2,7 @@
 type: method
 tags: [imitation-learning, vla, action-chunking, latency, transformers, deployment]
 status: complete
-updated: 2026-11-29
+updated: 2026-12-01
 summary: "Action Chunking 让策略一次输出未来多步动作序列，以降低长时序误差并缓解高延迟模型与高频控制器之间的时域错配；机制上可拆为延迟观测条件化与隐式集成，部署不必等于播放整段 chunk；长 open-loop 执行多因短上下文模仿非马尔可夫专家。"
 sources:
   - ../../sources/papers/discrete_forcing_arxiv_2609_39526.md
@@ -257,6 +257,8 @@ VLA 推理常有 50ms 以上延迟，因此不适合直接做高频闭环。更�
 覆盖核对见 [HMI 开源项目主表覆盖索引](../queries/hmi-opensource-projects-coverage.md)。
 
 ## 关联页面
+
+- [SAVE-WAM](../entities/paper-save-wam.md)：把异步长块视作草稿，只提交验收过的短段，失败时撤销未执行后缀。
 
 - [ELMO](../entities/paper-elmo-dynamic-action-chunking.md)：按语义动态分段动作，观察条件解码器与高层计划联合训练。
 

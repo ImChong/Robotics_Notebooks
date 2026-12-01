@@ -5,7 +5,7 @@ status: complete
 original:
   - ../../sources/papers/diffusion_policy_reading_arxiv_2303_04137.md
 summary: "Diffusion Policy 用多步去噪生成动作序列，擅长处理多模态和长时序的机器人操作行为。"
-updated: 2026-11-22
+updated: 2026-12-01
 related:
   - ../entities/paper-flow-grpo.md
   - ../overview/ai-architecture-map.md
@@ -189,6 +189,8 @@ Diffusion Policy 通常预测一段动作序列（Action Chunk），而不是单
 - **ingest 档案：** [sources/papers/spd_corl_2026.md](../../sources/papers/spd_corl_2026.md) — SPD：历史条件 DiT + 仿真预训练（CoRL 2026）
 
 ## 关联页面
+
+- [WISER-RL](../entities/paper-wiser-rl.md)：从单条人工示范启动，通过外部模型接管补采、冲突样本降权与离线/在线强化学习改进生成策略。
 
 - [AI 架构地图](../overview/ai-architecture-map.md)
 - [DiT](../concepts/diffusion-transformer.md)

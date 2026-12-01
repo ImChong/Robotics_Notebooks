@@ -15,7 +15,7 @@ tags:
 - dataset
 - simulation
 status: complete
-updated: 2026-11-22
+updated: 2026-12-01
 summary: LIBERO：用一百三十个机械臂任务控制对象、布局、目标和语言变化，专门评估终身学习与迁移中的分布偏移；固定任务套件和数据接口便于比较策略是记住训练场景还是获得可迁移能力。
 related:
 - ../concepts/sim2real.md
@@ -256,6 +256,8 @@ LIBERO-100 在基准设置中进一步划分为 **LIBERO-90**（用于预训练�
 - 本文是 2023 年提出的基准工作。后续如使用更新的仓库版本或扩展套件，应注明版本，避免将新增设置归到原论文。
 
 ## 关联页面
+
+- [Metric-VLA](./paper-metric-vla.md)：在另设的 LIBERO-Pose 上显式跟踪物体位姿与目标残差，分数不可与标准 LIBERO 套件混用。
 
 - [sim2real](../concepts/sim2real.md)
 - [isaac-lab](../entities/isaac-lab.md)

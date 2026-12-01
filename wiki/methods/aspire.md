@@ -2,7 +2,7 @@
 type: method
 tags: [coding-agents, skill-library, continual-learning, code-as-policy, nvidia-gear, manipulation, sim2real, evolutionary-search, nvidia]
 status: complete
-updated: 2026-10-18
+updated: 2026-12-01
 original:
   - ../../sources/papers/aspire_nvidia_gear_2026.md
 date: 2026-06-30
@@ -209,6 +209,8 @@ flowchart TB
 - **Verifier 门控与可复用技能库沉淀：** Actor agent 发现失败轨迹并合成程序修补后，必须经过独立 Verifier agent 复现验证并用 `lint_skills.py` 校验格式，才能由协调器合入 `.claude/skills/iterative-debugging/skills/` 复利给后续新任务。
 
 ## 关联页面
+
+- [Skeptic](../entities/paper-skeptic.md)：从执行证据做故障诊断，再经技能候选门槛与执行验证维护技能库。
 
 - [ENPIRE](./enpire.md) — GEAR 真机策略 autoresearch 姊妹工作
 - [VLA](./vla.md) — 端到端策略路线对照
