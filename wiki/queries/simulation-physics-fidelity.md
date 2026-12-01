@@ -3,7 +3,7 @@ title: 仿真物理保真度链路选型指南
 type: query
 status: complete
 created: 2026-06-25
-updated: 2026-11-28
+updated: 2026-12-01
 summary: 从几何/URDF 精度 → 刚体动力学算法（ABA/RNEA）→ 接触/摩擦模型 → 执行器模型四层物理保真度的端到端取舍决策树，覆盖每层对 sim2real gap 的贡献、建模成本与典型失败模式。
 tags: [simulation, sim2real, physics, dynamics, contact, friction, fidelity]
 original:
@@ -120,7 +120,7 @@ URDF 的连杆几何、碰撞体、质量、质心与惯量张量是后三层的
 - 纵深汇总：[仿真物理保真度（知识链汇总）](../overview/hub-physics-fidelity.md)
 - 因果概念页：[Physics Fidelity ↔ Sim2Real Gap](../concepts/physics-fidelity-sim2real-gap.md)
 - 工程主线：[Sim2Real](../concepts/sim2real.md)
-- 各层入口：[URDF 描述](../concepts/urdf-robot-description.md)、[URDF 连杆惯量对照真机检查](./urdf-link-inertia-real-robot-check.md)、[ABA/RNEA](../formalizations/articulated-body-algorithms.md)、[Contact Dynamics](../concepts/contact-dynamics.md)、[Joint Friction Models](../concepts/joint-friction-models.md)、[Friction Compensation](../concepts/friction-compensation.md)、[Differentiable Simulation](../concepts/differentiable-simulation.md)
+- 各层入口：[URDF 描述](../concepts/urdf-robot-description.md)、[URDF 连杆惯量对照真机检查](./urdf-link-inertia-real-robot-check.md)、[ABA/RNEA](../formalizations/articulated-body-algorithms.md)、[Contact Dynamics](../concepts/contact-dynamics.md)、[solref 软约束参数](../concepts/solref.md)、[Joint Friction Models](../concepts/joint-friction-models.md)、[Friction Compensation](../concepts/friction-compensation.md)、[Differentiable Simulation](../concepts/differentiable-simulation.md)
 - 浮动基/质心动力学：[Floating Base Dynamics](../concepts/floating-base-dynamics.md)、[Centroidal Dynamics](../concepts/centroidal-dynamics.md)
 
 ## 参考来源

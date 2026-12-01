@@ -3,7 +3,7 @@ type: formalization
 tags: [safe-rl, lora, fine-tuning, sim2real, optimization, projection, math]
 status: complete
 created: 2026-06-03
-updated: 2026-06-03
+updated: 2026-12-01
 related:
   - ../concepts/safe-real-world-rl-fine-tuning.md
   - ../entities/paper-slowrl-safe-lora-locomotion-sim2real.md

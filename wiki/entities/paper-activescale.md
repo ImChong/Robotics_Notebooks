@@ -3,8 +3,10 @@ type: entity
 project_id: activescale
 tags: [paper, vla, active-perception, manipulation, cmu, hkust-gz, flow-matching]
 status: complete
-updated: 2026-10-10
+updated: 2026-12-01
 arxiv: "2609.18514"
+original:
+  - ../../sources/papers/activescale_arxiv_2609_18514.md
 project: https://active-scale.github.io/
 code: https://github.com/ShuaiZhou302/ActiveScale
 related:

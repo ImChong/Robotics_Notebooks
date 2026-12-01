@@ -14,7 +14,7 @@ sources:
   - ../../sources/papers/contact_dynamics.md
   - ../../sources/papers/gentlehumanoid_upper_body_compliance.md
 summary: "Contact Dynamics 研究接触力 (Contact Force)、摩擦锥 (Friction Cone) 和物理约束如何改变机器人动力学，是 locomotion 与操作控制的核心物理基础。"
-updated: 2026-11-22
+updated: 2026-12-01
 ---
 
 # Contact Dynamics
@@ -336,6 +336,7 @@ flowchart TD
 
 ## 关联页面
 
+- [solref（MuJoCo 约束参考加速度与软硬度参数）](./solref.md) — MuJoCo 凸软接触与等式约束的弹簧–阻尼参考与阻抗 `solimp` 参数化
 - [Floating Base Dynamics](./floating-base-dynamics.md) — 接触力作用的整机动力学
 - [Centroidal Dynamics](./centroidal-dynamics.md) — 接触力决定动量变化
 - [接触力旋量锥](../formalizations/contact-wrench-cone.md) — 面接触的 6 维凸约束

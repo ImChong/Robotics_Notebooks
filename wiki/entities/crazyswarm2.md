@@ -3,7 +3,7 @@
 type: entity
 tags: [repo, swarm, crazyflie, ros2, motion-capture, multirotor, bitcraze]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-01
 related:
   - ../overview/multirotor-simulation-planning-control-stack.md
   - ./crazyflie-firmware.md

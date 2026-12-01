@@ -622,14 +622,18 @@ MISSING_CONCEPT_STOPWORDS: set[str] = {
     # 小写合并造成的多义碰撞 token（非单一概念）：
     #   map   → 混合 mAP 指标、ROS `map` 坐标系、MAP 池化与 Map 算子
     #   s1    → 混合 Skild/Archon S1 模型、状态 s1 与场景编号 S1
+    #   a1    → 混合 Unitree A1 四足平台、论文先验假设 A1 与 rollout 候选 a1
     #   l2    → 混合 L2 范数/硬件 L2 缓存、L2 级测试与手柄 L2 键
     #   core  → 混合 `core` 目录模块与 CORE/CoRE 论文缩写
     #   scope → 混合 Scope 表格/字段与 SCOPE 论文实体
+    # read：POSIX `read`/`write` 系统调用或脚本/CLI 只读子命令（与 exec/start 同类代码 token）
     "map",
     "s1",
+    "a1",
     "l2",
     "core",
     "scope",
+    "read",
 }
 
 # 高频术语但「已在 entities/ 或非同名 stem 的 methods 页有恰当归属」，
@@ -1219,6 +1223,7 @@ MISSING_CONCEPT_COVERED_ELSEWHERE: set[str] = {
     #   harness       → methods/robot-agent-harness.md + concepts/agentic-software-factory-harness.md
     #   agentic       → methods/agentic-manipulation-policies.md + concepts/agentic-coding-software-fundamentals.md
     #   mimic         → overview/mimic-control-evolution-lineage.md + methods/whole-body-motion-tracking.md
+    #   solimp        → concepts/solref.md（与 solref 成对控制 MuJoCo 软约束阻抗 d 与可微性）
     "grasp",
     "adaln",
     "ik",
@@ -1230,6 +1235,7 @@ MISSING_CONCEPT_COVERED_ELSEWHERE: set[str] = {
     "harness",
     "agentic",
     "mimic",
+    "solimp",
 }
 
 # 仅用于信息提示、不计入 lint 失败总数的检查 key

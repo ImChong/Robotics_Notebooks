@@ -2,7 +2,7 @@
 type: entity
 tags: [entity, racing, driving-game, three-js, open-source]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-01
 related:
   - ./nordschleife-racer.md
   - ./starter-kit-racing.md

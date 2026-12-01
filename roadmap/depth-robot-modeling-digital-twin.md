@@ -160,7 +160,7 @@ flowchart LR
 - [连杆与转子惯量（Robot Link and Rotor Inertia）](../wiki/concepts/robot-link-and-rotor-inertia.md) 与 [Armature 建模](../wiki/concepts/armature-modeling.md) — 连杆 10 参数与转子折算惯量的严格边界
 - [人形机器人并联关节解算](../wiki/concepts/humanoid-parallel-joint-kinematics.md) 与 [Closing the Loop：G1 推杆踝闭链 MuJoCo 建模](../wiki/entities/g1-pushrod-ankle-closed-loop-modeling.md) — 真机联合限位、空间腱/实体杆闭链与非恒定传动比的实战样本
 - [Implicit / Explicit 执行器建模](../wiki/concepts/implicit-explicit-actuator-modeling.md) 与 [关节摩擦模型](../wiki/concepts/joint-friction-models.md) — 执行器延迟、力矩饱和与摩擦谱系
-- [Contact Dynamics](../wiki/concepts/contact-dynamics.md) 与 [Differentiable Simulation](../wiki/concepts/differentiable-simulation.md) — 接触求解机制、滑移成因与可微物理路线
+- [Contact Dynamics](../wiki/concepts/contact-dynamics.md) · [solref（MuJoCo 软约束参数）](../wiki/concepts/solref.md) 与 [Differentiable Simulation](../wiki/concepts/differentiable-simulation.md) — 接触求解机制、MuJoCo 软接触参数化与可微物理路线
 
 ### 推荐做什么
 - 在 MuJoCo 中开启等效惯量盒（equivalent inertia box）与接触点可视化，检查自己机器人的每个 link 惯量盒是否包裹在真实几何内部，移除所有占位单位阵
