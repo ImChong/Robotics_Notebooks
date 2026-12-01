@@ -95,6 +95,7 @@ flowchart LR
 - [2026 开源世界模型 11 项技术对照](../wiki/comparisons/open-source-world-models-11-2026.md) — Stage 1 的横向选型入口；区分可玩视频、可执行引擎、3D 世界资产与 latent 想象模型，避免把视觉生成当作物理控制。
 - [V-JEPA 2 / 2-AC](../wiki/entities/paper-vjepa2.md) — 视频表征预训练、机器人动作条件后训练与图像目标 CEM 规划的分阶段基座；不是仅凭视频预训练即可直接控制机器人。
 - [Xbotics 第20讲：世界模型与数据飞轮](../wiki/entities/xbotics-handbook-lecture-20.md) — 区分观测预测、动作条件模型和 WAM，走读 checkpoint 评测。
+- [Beyond Pose Control](../wiki/entities/paper-beyond-pose-control-ultrasound.md) — 超声世界侧对照：用探头平面几何与显式解剖先验生成观察，不输出控制；区分重访此前内容和复现真实解剖。
 - [WorldReforge](../wiki/entities/paper-worldreforge.md) — 用仿真失败轨迹校准动作条件未来预测，区分视频观感、可见点运动与动作响应。
 - [WorldFlow：联合视频与 3D 运动预测](../wiki/entities/paper-worldflow.md) — **Stage 1 世界侧/几何预测对照**：MoT 联合生成视频和查询点 3D 位移，轨迹可作为下游操作规划参考，但不直接输出 robot action，故不是 Joint WAM；官方训练/推理代码待发布。
 - [Doppel：渲染机器人再预测未来](../wiki/entities/paper-doppel.md) — Stage 1 世界侧对照：输入相机对齐渲染与配置轨迹，输出视频而非动作；先核对外参方向，再分开读整帧、运动物体区和策略闭环指标。
