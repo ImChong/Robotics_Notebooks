@@ -10,7 +10,7 @@ tags:
   - karpathy-llm-wiki
   - open-source
 status: complete
-updated: 2026-09-15
+updated: 2026-12-01
 related:
   - ./graphify.md
   - ./cli-anything.md
@@ -23,10 +23,12 @@ related:
 sources:
   - ../../sources/repos/understand-anything.md
   - ../../sources/sites/understand-anything.md
+original:
+  - ../../sources/repos/understand-anything.md
 summary: "Understand Anything（Egonex，MIT）：多平台 coding agent 插件，用 Tree-sitter + LLM 多代理管线把代码库或 Karpathy 式 wiki 编译成交互知识图（结构 + 业务域 + tour），产出 .ua/knowledge-graph.json 与可团队共享的 dashboard。"
 ---
 
-# Understand Anything（Egonex）
+# Understand Anything｜代码库交互知识图谱
 
 **Understand Anything**（[Egonex-AI/Understand-Anything](https://github.com/Egonex-AI/Understand-Anything)，MIT，[官网](https://understand-anything.com) / [Demo](https://understand-anything.com/demo/)）是 **Egonex** 开源的 **代码库 / 知识库可视化** 插件与技能集：在 Claude Code、Codex、Cursor、Copilot、Gemini CLI、OpenCode、Hermes 等宿主里运行 `/understand`，用 **Tree-sitter 确定性解析 + LLM 语义标注** 的多代理管线生成 **可探索、可搜索、可问答** 的知识图，并打开交互 dashboard——强调 **「教会你代码在做什么」**，而非只展示依赖 hairball。
 
@@ -42,7 +44,7 @@ summary: "Understand Anything（Egonex，MIT）：多平台 coding agent 插件�
 | LLM | Large Language Model | 生成摘要、分层、业务域与 tour 的语义通道 |
 | CLI | Command-Line Interface | 各平台 `/understand` 或 Codex `$understand` 技能入口 |
 | JSON | JavaScript Object Notation | 图落盘为 `.ua/knowledge-graph.json` |
-| MCP | Model Context Protocol | 部分宿主通过 plugin/skill 暴露；本工具核心是图 + dashboard |
+| MCP | Model Context Protocol | 一种工具接入协议；这里核对的主入口是宿主的插件或技能 |
 | REPL | Read-Eval-Print Loop | 对话式 `/understand-chat` 查询图内知识 |
 
 ## 为什么重要（对本知识库读者）
@@ -66,9 +68,9 @@ summary: "Understand Anything（Egonex，MIT）：多平台 coding agent 插件�
 
 | 层次 | 内容 |
 |------|------|
-| **结构通道** | Tree-sitter：import/export、调用、继承；`importMap` 预解析；指纹增量检测 |
+| **结构通道** | Tree-sitter 及格式解析插件：提取可识别的符号和结构边；扫描阶段预解析导入；指纹用于判断增量范围 |
 | **语义通道** | LLM：英文/多语言摘要、架构层、业务域、语言概念注解、tour |
-| **多代理** | scanner → file-analyzer（并行）→ architecture / tour / reviewer；domain 与 knowledge 另起 analyzer |
+| **多代理** | scanner → file-analyzer（并行）→ 架构分层与 tour → 图完整性校验；默认内联校验，`--review` 可另用模型审核 |
 | **视图** | 结构图 + **业务域水平图**（domains / flows / steps） |
 | **协作** | 提交 `.ua/*.json`；`--auto-update` post-commit；`npx …viewer.tgz` 只读本地浏览 |
 
@@ -85,7 +87,7 @@ flowchart TB
     FILE[file-analyzer × N]
     ARCH[architecture-analyzer]
     TOUR[tour-builder]
-    REV[graph-reviewer]
+    REV["图校验（默认内联）"]
     DOM[domain-analyzer]
     ART[article-analyzer]
   end
@@ -103,31 +105,31 @@ flowchart TB
 
 ## 源码运行时序图
 
-节点对齐 [`sources/repos/understand-anything.md`](../../sources/repos/understand-anything.md) 与 README Quick Start。
+图示按[固定提交的主技能与源码](../../sources/repos/understand-anything.md#2026-12-01-源码核验)整理，描述全量分析和独立浏览，不代表本次已运行插件。
 
 ```mermaid
 sequenceDiagram
     autonumber
     actor Dev as 开发者
     participant Host as Coding Agent<br/>Claude / Cursor / Codex …
-    participant UA as Understand Anything<br/>plugin / skill
-    participant TS as Tree-sitter 扫描
-    participant LLM as LLM 语义代理
-    participant FS as .ua/knowledge-graph.json
-    participant UI as Dashboard / Viewer
-    Dev->>Host: /understand（或 $understand）
-    Host->>UA: 启动多代理管线
-    UA->>TS: 解析 AST、importMap、变更指纹
-    TS-->>UA: 结构节点与边
-    UA->>LLM: 并行 file-analyzer 批处理
-    LLM-->>UA: 摘要、分层、标签
-    UA->>UA: tour-builder + graph-reviewer
-    UA->>FS: 写入/增量合并知识图
-    Dev->>Host: /understand-dashboard
-    Host->>UI: 打开交互图（层着色、搜索、tour）
-    Note over Dev,UI: 团队只读：npx viewer.tgz <project>（无 LLM）
-    Dev->>Host: /understand-chat 支付流程怎么走？
-    Host->>FS: 查询图 + 对话
+    participant UA as understand 主技能
+    participant TS as 扫描和结构提取脚本
+    participant LLM as 批次分析与导览代理
+    participant FS as 本地知识图 JSON
+    participant UI as 独立 Viewer
+    Dev->>Host: /understand
+    Host->>UA: 启动全量分析
+    UA->>TS: 扫描文件、解析导入并划分批次
+    TS-->>UA: 文件清单及各批次导入信息
+    UA->>LLM: 并行启动 file-analyzer
+    LLM->>TS: 调用 extract-structure 获取结构结果
+    TS-->>LLM: 可提取的符号与结构
+    LLM-->>UA: 写出批次节点、边及语义说明
+    UA->>UA: 合并批次、生成分层与导览、校验
+    UA->>FS: 发布知识图并记录指纹基线
+    Dev->>UI: 打开已有图
+    UI->>FS: 从项目目录只读加载
+    UI-->>Dev: 提供本机交互页面（无需模型调用）
 ```
 
 - **最短路径（Claude Code）：** marketplace 安装 → `/understand` → `/understand-dashboard`。
@@ -150,7 +152,8 @@ sequenceDiagram
 - **Token 成本：** 初次全库分析在大型项目上显著；依赖增量与本地模型缓解。
 - **语义层非形式验证：** LLM 生成的业务域/摘要可能漂移，需人工 spot-check 关键路径。
 - **非机器人专用：** 不解析 USD/URDF 语义或仿真时钟；工程价值在 **研发 harness 与代码库认知**。
-- **与 Karpathy wiki 分工：** `/understand-knowledge` 是 **探索视图**；本库 ingest 仍要求人工写回 `wiki/` 与 `sources/`。
+- **Wiki 链接约定不同：** 原技能识别 `index.md` 与双中括号式维基链接；本库以标准 Markdown 内链和 lint 为准。试用时比对已知节点与链接覆盖，不把解析结果当作本站图谱的替代品。
+- **增量不是盲目拼接：** 上游会验证曾存在的符号；无法辨明符号遗漏或删除时会保留诊断，而不是推进已发布图。
 
 ## 与其他工具对比
 
