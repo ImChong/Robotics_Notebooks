@@ -93,6 +93,7 @@ flowchart LR
 - [无需全局初值的三维重建](../wiki/entities/paper-initfree-sfm.md)：联合求相机位姿和三维结构不必先得到一套全局位姿初值；前提是学习深度和跨图对应提供足够的度量几何约束。
 - [π⁴（Pi4）：4D 场景几何与运动基础模型](../wiki/entities/paper-pi4-4d-scene-geometry-motion.md) — 未标定单图/图集/视频的场景点图、相机尺度、轨迹与动态掩码；作为 Stage 1 感知上游，**不包含**可直接物理仿真的碰撞/物性资产。
 - [MoGe-4D：双坐标点图的稠密四维重建](../wiki/entities/paper-moge-4d.md) — 从 RGB 恢复相机和物体运动，补充动态感知选型；米制尺度须另验，输出不等于碰撞、惯量和关节资产。
+- [WorldLatent：共享 4D 潜空间](../wiki/entities/paper-worldlatent.md) — 同一模型估几何、合成短片和按深度重渲染；适合读视觉外观/几何对齐的取舍，不替代碰撞与物性建模。
 - [Tripo Studio](../wiki/entities/tripo-studio.md) — 将照片变成视觉道具原型，用来对照生成外观与测量几何的差别；实物尺寸、接触及关节仍须另核验。
 - [LingBot-Map 2.0](../wiki/entities/paper-lingbot-map-v2.md) — 连续 RGB 的相机轨迹和深度可作场景扫描上游；未知尺度点云仍需度量校准和碰撞资产制作。
 - [GenSfM：生成式结构与相机联合恢复](../wiki/entities/paper-gensfm.md) — 2–4 张未标定物体前景视图联合生成 mesh / 3DGS 与相机；论文量化评测采用四视图，适合物体级稀疏重建，不负责碰撞、摩擦和关节化。

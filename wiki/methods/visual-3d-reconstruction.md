@@ -2,7 +2,7 @@
 type: method
 tags: [3d, vision, reconstruction]
 status: complete
-updated: 2026-11-30
+updated: 2026-12-01
 summary: "从图像、视频或深度观测恢复可用于测量、渲染或仿真的三维场景表示。"
 sources:
   - ../../sources/sites/methods-primary-visual-3d-reconstruction-2026-11-26.md
@@ -64,6 +64,7 @@ flowchart LR
 - [Physicl Scenes](../entities/paper-physicl-scenes.md) — 用艺术家建模的场景提供重建监督；对比 ScanNet++ 与 Replica 的 8 视图重建时，仅对输入可见区域计分。
 
 - [MoGe-4D](../entities/paper-moge-4d.md)：从无位姿 RGB 用双坐标点图联合恢复稠密动态几何与相机轨迹。
+- [WorldLatent](../entities/paper-worldlatent.md)：对照用同一扩散潜空间估深度、相机，并把预测深度用作外观重渲染条件；对齐后的几何指标不证明免标定的绝对尺度。
 
 - [具身感知空间表示](../concepts/embodied-perception-six-spatial-representations.md)
 - [视觉表征学习](visual-representation-learning.md)
