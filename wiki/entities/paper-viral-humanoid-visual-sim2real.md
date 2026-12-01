@@ -150,6 +150,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [VIRGO](./paper-virgo-2611-35328.md)：同样使用 BC 与在线 DAgger 蒸馏，在给定运动参考下改用机载点云，并覆盖搬物、攀爬与坐姿转换。
+
 - [GR00T-VisualSim2Real](./gr00t-visual-sim2real.md) — NVlabs 开源实现与 DoorMan 姊妹工作
 - [DoorMan（论文实体）](./paper-doorman-opening-sim2real-door.md) — arXiv:2512.01061，铰接 loco-manipulation 与 GRPO 自举
 - [LEGS（论文实体）](./paper-legs-embodied-gaussian-splatting-vla.md) — 同为 G1 loco-manip 数据路线：VIRAL 走 RL 蒸馏，LEGS 走 3DGS 合成 IL 微调 VLA（arXiv:2606.01458）
