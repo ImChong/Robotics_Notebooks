@@ -208,6 +208,7 @@
     // 社区聚类中心胶囊标签（HTML overlay，投影自 3D 质心）
     var areCommunityLabelsVisible = opts.areCommunityLabelsVisible || function () { return false; };
     var getCommunityLabelDescriptors = opts.getCommunityLabelDescriptors || function () { return []; };
+    var onCommunityClick = typeof opts.onCommunityClick === 'function' ? opts.onCommunityClick : null;
 
     function getCommunityLabelCanvasShortSide() {
       var w = (container && container.clientWidth) || window.innerWidth || 1440;
@@ -378,7 +379,6 @@
       if (labelLayer) return labelLayer;
       labelLayer = document.createElement('div');
       labelLayer.className = 'graph-3d-labels';
-      labelLayer.setAttribute('aria-hidden', 'true');
       container.appendChild(labelLayer);
       return labelLayer;
     }
@@ -408,6 +408,7 @@
       if (!src) return null;
       el = document.createElement('div');
       el.className = 'graph-3d-label';
+      el.setAttribute('aria-hidden', 'true');
       applyLabelStaticStyle(el, src, getNodeLabelColor());
       layer.appendChild(el);
       labelEls.set(id, el);
@@ -633,12 +634,54 @@
       getCommunityLabelDescriptors().forEach(function (desc) {
         var el = communityLabelEls.get(desc.id);
         if (!el) {
-          el = document.createElement('div');
-          el.className = 'graph-3d-community-label';
+          if (onCommunityClick) {
+            var communityId = desc.id;
+            el = document.createElement('button');
+            el.type = 'button';
+            el.className = 'graph-3d-community-label is-clickable';
+            el.setAttribute('data-community-id', communityId);
+            el.addEventListener('click', function (ev) {
+              ev.stopPropagation();
+              if (timelineActive() || container.hidden) return;
+              setHoverNode(null);
+              if (onNodeHover) onNodeHover(null, ev);
+              onCommunityClick(communityId, ev);
+            });
+            el.addEventListener('pointerenter', function (ev) {
+              if (lastPointerType === 'touch') return;
+              if (!sidebarNodeId) setHoverNode(null);
+              if (onNodeHover) onNodeHover(null, ev);
+            });
+            el.addEventListener('wheel', function (ev) {
+              var renderer = graph && typeof graph.renderer === 'function' ? graph.renderer() : null;
+              var canvas = renderer && renderer.domElement;
+              if (!canvas || typeof window.WheelEvent !== 'function') return;
+              ev.preventDefault();
+              ev.stopPropagation();
+              canvas.dispatchEvent(new window.WheelEvent('wheel', {
+                deltaX: ev.deltaX,
+                deltaY: ev.deltaY,
+                deltaZ: ev.deltaZ,
+                deltaMode: ev.deltaMode,
+                clientX: ev.clientX,
+                clientY: ev.clientY,
+                bubbles: true,
+                cancelable: true,
+              }));
+            }, { passive: false });
+          } else {
+            el = document.createElement('div');
+            el.className = 'graph-3d-community-label';
+            el.setAttribute('aria-hidden', 'true');
+          }
           layer.appendChild(el);
           communityLabelEls.set(desc.id, el);
         }
         el.textContent = desc.label;
+        if (onCommunityClick) {
+          el.setAttribute('aria-label', desc.ariaLabel || desc.label);
+          el.setAttribute('aria-pressed', desc.active ? 'true' : 'false');
+        }
         el.style.background = desc.color;
         el.style.color = desc.textColor;
         // 字号：graph.html 按社区节点数给出 3D 基准 8–16px，再乘视口短边比例并绝对钳制
@@ -774,6 +817,7 @@
         if (!badge) return;
         var el = document.createElement('div');
         el.className = 'graph-3d-route-badge is-' + badge.state;
+        el.setAttribute('aria-hidden', 'true');
         el.textContent = String(badge.index);
         layer.appendChild(el);
         routeBadgeEls.set(d.id, el);

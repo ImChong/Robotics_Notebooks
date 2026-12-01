@@ -803,6 +803,14 @@
   const graphHint2dEl = document.getElementById('graph-hint-2d');
   const graphHintPerspectiveEl = document.getElementById('graph-hint-perspective');
   const graphHint3dEl = document.getElementById('graph-hint-3d');
+  const communityFilterHints = document.querySelectorAll(
+    '#graph-hint-2d .community-filter-hint, #graph-hint-3d .community-filter-hint'
+  );
+  function setCommunityFilterHintsHidden(hide) {
+    for (const hint of communityFilterHints) {
+      if (hint.hidden !== hide) hint.hidden = hide;
+    }
+  }
   const graphTerrainLegendEl = document.getElementById('graph-terrain-legend');
   const graphNoticeEl = document.getElementById('graph-notice');
   let graphNoticeTimer = 0;
@@ -938,6 +946,8 @@
             return {
               id: community.id,
               label: shortCommunityLabel(community.id),
+              ariaLabel: communityLabelMap.get(community.id) || community.id,
+              active: community.id === focusedCommunityId,
               color,
               textColor: communityLabelTextColor(color),
               count,
@@ -945,6 +955,7 @@
             };
           });
       },
+      onCommunityClick: toggleCommunityFocus,
       onNodeClick: (d, ev) => {
         if (timelinePlaying) return;
         if (isTouchInteraction(ev)) {
@@ -1102,6 +1113,7 @@
         graph3dView.show();
         graph3dView.syncFilters();
         graph3dView.syncRouteBadges();
+        if (typeof updateCommunityLabels === 'function') updateCommunityLabels();
         // 3D 侧自持 sidebarNodeId：进入时按当前侧栏 / 固定卡片状态重放或清除，
         // 否则「3D 选中 → 2D 关侧栏 → 回 3D」会停在全图淡化且 hover 失效的陈旧高亮
         const focusNodeForView = sidebarNode || pinnedNode;
@@ -2956,7 +2968,6 @@
   let communityLabelZoom = edgeTransform.k;
   let communityLabelRevision = -1;
   let communityLabelFocusId = null;
-  const communityFilterHints = graphHint2dEl.querySelectorAll('.community-filter-hint');
 
   function positionCommunityLabels(k) {
     communityLabelZoom = k;
@@ -3016,6 +3027,17 @@
     return out;
   }
 
+  function hasVisibleFloatingCommunity() {
+    if (!communityLabelsVisible()) return false;
+    const hasFilter = hasActiveGraphFilter();
+    for (const d of nodes) {
+      if (!isFloatingCommunityLabelId(d.community)) continue;
+      if (hasFilter && !visibleNodeIds.has(d.id)) continue;
+      return true;
+    }
+    return false;
+  }
+
   // 漂浮标签字号：2D / 3D 分开。2D 8–28px 便于分辨大小社区；3D 另叠加相机 scale，字号收窄为 8–16px
   const COMMUNITY_LABEL_FONT_MIN_2D = 8;
   const COMMUNITY_LABEL_FONT_MAX_2D = 28;
@@ -3069,7 +3091,10 @@
   }
 
   function updateCommunityLabels() {
-    if (spatialViewMode !== '2d') return;
+    if (spatialViewMode !== '2d') {
+      setCommunityFilterHintsHidden(!hasVisibleFloatingCommunity());
+      return;
+    }
     const show = communityLabelsVisible();
     const group = gCommunityLabels.node();
     const visibility = show ? '' : 'hidden';
@@ -3078,9 +3103,7 @@
       || communityLabelFocusId !== focusedCommunityId);
     const data = needsUpdate ? computeCommunityCentroids() : null;
     const hideFilterHint = !show || (data ? !data.length : !group.childElementCount);
-    for (const hint of communityFilterHints) {
-      if (hint.hidden !== hideFilterHint) hint.hidden = hideFilterHint;
-    }
+    setCommunityFilterHintsHidden(hideFilterHint);
     if (!needsUpdate) {
       if (show && communityLabelZoom !== edgeTransform.k) positionCommunityLabels(edgeTransform.k);
       return;
@@ -4935,6 +4958,7 @@
     timelineAnimating = true;
     timelineIdx = 0;
     timelineLastFit = 0;
+    updateCommunityLabels();
 
     timelineBatchSize = timelineTotal > 400 ? 4 : (timelineTotal > 180 ? 2 : 1);
     timelineStepMs = Math.min(90, Math.max(14,
@@ -4996,6 +5020,7 @@
     timelineIdx = 0;
     timelineTotal = 0;
     if (graph3dView) graph3dView.timelineEnd();   // 还原进入前布局、恢复完整图并重排
+    updateCommunityLabels();
     updateCount(hasActiveGraphFilter() ? visibleNodeIds.size : nodes.length);  // 复位工具栏计数文案
     updateTimelineControls();
   }
