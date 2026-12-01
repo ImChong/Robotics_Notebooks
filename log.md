@@ -527,6 +527,8 @@ op: ingest
 - **关键节点：** 独立报告节点 [OpenAI 科研加速](../wiki/entities/openai-research-acceleration-jagged-frontier.md)，源记录 [官方报告归档](../sources/sites/openai-research-acceleration-jagged-frontier-2026.md)，与 RSI/Auto-Research 概念页交叉引用，挂载 RSI 纵深 Stage 5。
 - **评估视角：** 人机混合研究闭环仍是现状；内部观察数据不能外推为独立因果或机器人研究测评。
 
+## [2026-12-01] ingest | 收录 PINN 原论文、配套预印本与 Burgers 代码路径
+
 ## [2026-12-01] ingest | 收录解剖一致超声视频生成：解剖先验、三维潜记忆与回访评测，代码权重待发布
 
 ## [2026-12-01] ingest | 更新 WeightCode 论文 v2 署名、匹配预算评测与复现范围
