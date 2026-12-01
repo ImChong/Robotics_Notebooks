@@ -237,6 +237,7 @@ flowchart LR
 - Stage 4 内容
 
 **方向 A：语义地图与 3D 场景图**
+- [SuperNav-1.5](../wiki/entities/paper-supernav-1-5.md) — 给二维占用图加可检索的语义节点，通过几何重定位复用旧地图；用换起点的配对回合衡量收益。
 - [Memory Is Not Ground Truth](../wiki/entities/paper-memory-is-not-ground-truth.md) — 把语义记忆是否可信与是否仍适合做导航目标分开，避免重复漏检被当成独立证据。
 - 从占据栅格到"知道那是什么"的地图表示
 - 关键词：[vS-Graphs](../wiki/entities/paper-vs-graphs-visual-slam-scene-graph.md)、[3D 空间 VQA](../wiki/concepts/3d-spatial-vqa.md)

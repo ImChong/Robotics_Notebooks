@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, navigation, vln, objectnav, pointnav, agentic, embodied-ai, mobile-robot, unitree-go2, zju, szu]
 status: complete
-updated: 2026-11-21
+updated: 2026-12-01
 arxiv: "2610.12126"
 project_id: supernav-agentic-navigation-any-task-any-scene
 project: https://zju3dv.github.io/SuperNav/
@@ -183,6 +183,8 @@ flowchart TD
 - [仓库归档](../../sources/repos/zju3dv-supernav-code.md)
 
 ## 关联页面
+
+- [SuperNav-1.5](./paper-supernav-1-5.md)：同系列的独立论文，在几何执行框架上加分区占用图、坐标化记忆和跨时段重定位。
 
 - [视觉–语言导航](../tasks/vision-language-navigation.md)
 - [Qwen-RobotNav](./qwen-robot-nav.md) — 多任务导航模型及可控观测协议。

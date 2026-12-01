@@ -5,7 +5,7 @@ repo: https://github.com/dobotwam/dobot-nexus
 code: https://github.com/dobotwam/dobot-nexus
 tags: [dobot, vla, imitation-learning, offline-rl, robot-learning, deployment]
 status: complete
-updated: 2026-11-29
+updated: 2026-12-01
 summary: "Dobot Nexus 用统一 Artifact 串联 π0/π0.5 训练、离线评估、策略服务与机器人桥接，已实现 BC、Memory 和 RECAP；Wan2.2 世界模型仍是设计。"
 original:
   - ../../sources/repos/dobot-nexus.md
@@ -82,6 +82,8 @@ sequenceDiagram
 ```
 
 ## 工程实践
+
+[v1.0.0 发布说明](https://github.com/dobotwam/dobot-nexus/releases/tag/v1.0.0) 明确了新增的 ATOM D/W、XTrainer 配置与推理示例；多机型支持应按各自配置与硬件接口分别核对，不把双臂示例的动作维度套给其他机型。发布包不随附训练数据或预训练权重。
 
 先用离线 Artifact 检查相机槽位、裁剪、色彩顺序、归一化、姿态起点和动作字段。官方样例分别覆盖 14D 双臂、18D ATOM 部署，以及独立的 24D ATOM DH 字段规范；策略内部向量宽度不是硬件动作规格，不能用填零或截断替代控制适配。先做离线检查和人工监护下的 dry-run，并保留急停和模式交接；dry-run 仍会初始化设备、读取状态。本次实测通过 18 个配置和本地协议测试，不构成实机验证。
 

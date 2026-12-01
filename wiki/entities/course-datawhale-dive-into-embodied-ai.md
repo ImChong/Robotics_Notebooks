@@ -5,7 +5,7 @@ project: https://datawhalechina.github.io/dive-into-embodied-ai/
 code: https://github.com/datawhalechina/dive-into-embodied-ai
 tags: [course, datawhale, simulation, robot-learning]
 status: complete
-updated: 2026-11-29
+updated: 2026-12-01
 summary: "Datawhale 的具身智能开放课程，把导论、理论基础、浏览器 Sim2Sim 演示和仿真／真机项目接成一条学习路径。"
 original:
   - ../../sources/courses/datawhale-dive-into-embodied-ai.md
@@ -89,6 +89,11 @@ sequenceDiagram
 ```
 
 源码回归入口是 `npm run check:simulation`；其中 Go2 检查观测向量、动作推理次数、稳定性和指令方向。网页试用无需自己训练策略；本地站点预览的媒体资源需按仓库说明获取 Git LFS 对象。
+
+### 巡检与故障恢复实战
+
+- [Pupper 巡检练习](https://github.com/datawhalechina/dive-into-embodied-ai/tree/df90034981c9e1d3c35b922f67fe2cfcab89e979/codes/practices/quadruped/cs123/exercises/inspection_harness) 把已有步态与机载相机接成导航、取证与回放链路；用带时间戳的观测区分过期图像和真到站，注入里程计漂移比较停步、定位恢复与继续执行。
+- [Quaddle Robot Harness](https://datawhalechina.github.io/dive-into-embodied-ai/docs/practices/quadruped/quaddle-mujoco/robot-harness) 把同一类验收思想移到四舵机平台。现有结果是指定工况的 MuJoCo 试验；文档另列真机适配、校准和验收方案，不能当成已完成的 Sim2Real 实测。
 
 ## 局限
 
