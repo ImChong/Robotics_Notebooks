@@ -219,6 +219,7 @@ flowchart LR
 
 **方向 B：Real2Sim 与数字孪生**
 - 从单目/真机视频构造接触动力学可信的仿真资产与 digital cousins，反向补齐仿真侧；本方向的完整展开见 [Real2Sim 纵深](depth-real2sim.md)（本路线的反向补集）
+- [EVA：从虚拟练习到真机经验回流](../wiki/entities/paper-eva-self-improving-embodied-agents.md) — 阶段 5 的综述参考；对照冷启动证据和上线后的仿真再校准，不把概念路线当成已验证部署协议。
 - 关键词：[CRISP](../wiki/methods/crisp-real2sim.md)、[SimFoundry](../wiki/entities/paper-simfoundry-real2sim-scene-generation.md)、[PhysX-Omni](../wiki/entities/physx-omni.md)
 
 **方向 C：评测基础设施与 sim-vs-real 评测 gap**
