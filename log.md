@@ -527,6 +527,8 @@ op: ingest
 - **关键节点：** 独立报告节点 [OpenAI 科研加速](../wiki/entities/openai-research-acceleration-jagged-frontier.md)，源记录 [官方报告归档](../sources/sites/openai-research-acceleration-jagged-frontier-2026.md)，与 RSI/Auto-Research 概念页交叉引用，挂载 RSI 纵深 Stage 5。
 - **评估视角：** 人机混合研究闭环仍是现状；内部观察数据不能外推为独立因果或机器人研究测评。
 
+## [2026-12-01] ingest | 收录反事实世界模型，核对残差搬运的物理条件、仿真对照与官方代码入口
+
 ## [2026-12-01] ingest | ALV：补齐 v1 署名、项目页版权与代码复现入口
 
 ## [2026-12-01] ingest | sources/papers/ego2wrist_arxiv_2611_29850.md — 收录 Ego2Wrist 双腕视角、选样自训练与许可边界
