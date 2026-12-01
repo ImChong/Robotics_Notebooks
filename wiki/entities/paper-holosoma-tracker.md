@@ -116,7 +116,7 @@ sequenceDiagram
 | 真机遥操作，四名操作者 | Local 跪取、双手分拣、四罐依次放置成功率为 72.6%、77.2%、85.2%，均为该对照最高，但不在所有任务上最快。 |
 | 实验训练配方 | Local 约 6,000 L40S GPU-hours；单卡 MuJoCo Warp SuperMimic 约 36 GPU-hours，MD-168 身体误差更低但 HumanTracker 完成率仅 84.9%。 |
 
-### 与其他工作对比
+## 与其他工作对比
 
 - **对 SONIC v1.1：** 四段真机重放的平均根误差为 0.65 m，Local 的 0.59 m 接近该基线；明显的根漂移差异主要出现在带位置反馈的 Global。报告中的 SONIC 同时有 G1 关节与人体 SMPL 两种遥操作接口，比较时不要混读前视和输入。
 - **对 Humanoid-GPT：** HumanTracker 上两者完成率相近（Local 90.3%、Humanoid-GPT 90.7%）；后者关节误差更低、人类相似性评分更高。不要以单套数据中某项最优指标代替应用选型。
