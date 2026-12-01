@@ -305,6 +305,7 @@ flowchart LR
 **方向 B：榜单治理与可复现性**
 - verified 上榜要不要强制开源训推与权重、公布评测视频；合成训练 + 仅真实评测的挑战赛协议怎么设计
 - 关键词：[RoboDojo](../wiki/entities/robodojo.md) 公益榜规则、[RoboSynChallenge](../wiki/entities/paper-robosynchallenge.md)（合成 state-action 训练 / 仅真机评测）、[VLA SOTA Leaderboard](../wiki/entities/vla-sota-leaderboard.md)
+- [RoboElo：具身操作跨基准元分析](../wiki/entities/paper-roboelo-embodied-ai-progress.md) — 用共同策略校准四个仿真榜单，区分榜单饱和、逐任务难度与跨本体外推边界。
 
 **方向 C：评测即后训练信号（评测–训练飞轮）**
 - 把评测结论回灌训练：失败模式 → 数据补采 → 再评测；世界模型评估器与后训练如何耦合
