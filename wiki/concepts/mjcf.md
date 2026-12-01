@@ -3,7 +3,7 @@ type: concept
 tags: [mjcf, mujoco, simulation, modeling, xml, robotics]
 topic: [simulation]
 status: complete
-updated: 2026-11-30
+updated: 2026-12-01
 original:
   - ../../sources/papers/mujoco_reading_official_docs_computation_overview.md
 sources:
@@ -13,6 +13,7 @@ sources:
   - ../../sources/repos/robot-descriptions-py.md
 related:
   - ../entities/mujoco.md
+  - ./solref.md
   - ./urdf-robot-description.md
   - ../comparisons/urdf-vs-mjcf-vs-sdf-vs-openusd.md
   - ./robot-link-and-rotor-inertia.md
@@ -85,6 +86,7 @@ flowchart LR
 ## 关联页面
 
 - [MuJoCo（物理引擎）](../entities/mujoco.md) — 消费 MJCF 的物理引擎、求解器管线与 MJX / Warp / Menagerie 生态入口
+- [solref（MuJoCo 约束参考加速度与软硬度参数）](./solref.md) — MJCF 接触与等式约束的弹簧–阻尼参考与阻抗 `solimp` 混合规则
 - [URDF（统一机器人描述格式）](./urdf-robot-description.md) — ROS 生态单树描述格式及与 MJCF 的互转入口
 - [URDF vs MJCF vs SDFormat vs OpenUSD](../comparisons/urdf-vs-mjcf-vs-sdf-vs-openusd.md) — 四大机器人描述格式在拓扑、惯量、执行器、传感器与碰撞约定上的全维选型对比
 - [连杆与转子惯量（Robot Link and Rotor Inertia）](./robot-link-and-rotor-inertia.md) 与 [Armature 建模](./armature-modeling.md) — MJCF 惯量与 `armature` 物理分账原则
