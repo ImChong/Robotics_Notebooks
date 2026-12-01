@@ -173,6 +173,7 @@ flowchart LR
 - 对比"有 / 无人类视频预训练"的下游微调差距（读论文实验即可）
 
 ### 推荐读什么
+- [CogACT2](../wiki/entities/paper-cogact2.md) — 相机系对齐与 ImageAct 静态图像合成监督；公开的是推理和评测组件、部分微调权重，不是完整预训练管线。
 - [VLA 开源复现全景 2025](../wiki/overview/vla-open-source-repro-landscape-2025.md)
 - [具身数据金字塔综述](../wiki/entities/paper-data-pyramid-embodied-manipulation.md) — 五层数据生态 × 六维属性的类目级坐标系；「该补哪一层数据」的选型框架
 - [EgoScale](../wiki/methods/egoscale.md)、[HumanNet](../wiki/entities/humannet.md)、[mimic-video](../wiki/methods/mimic-video.md)
@@ -213,6 +214,9 @@ flowchart LR
 - 用行为树把 2–3 个 VLA 技能串成一个长时程任务，观察失败恢复逻辑
 
 ### 推荐读什么
+- [ALV](../wiki/entities/paper-alv.md) — 从全身动作接口经语言训练到视觉重规划；公开实现未覆盖完整视觉阶段。
+- [RoboHarness-RL](../wiki/entities/paper-roboharness-rl.md) — 观察任务执行框架、策略和长程评测之间的边界。
+- [Metric-VLA](../wiki/entities/paper-metric-vla.md) — RGB-D 与运动学更新物体六自由度状态，用目标残差闭合动作块执行回路。
 - [Xbotics 第12讲：VLA 微调实战](../wiki/entities/xbotics-handbook-lecture-12.md) — 结合仿真与硬件部署检查数据和模型输出，而非只看训练损失。
 - [Embo-Harness: Towards Understanding Frontier-Model-as-Policy Harness](../wiki/entities/paper-embo-harness.md) — 模型直接作为策略时，比较视觉输入、动作接口和辅助 VLA 的贡献。
 - [intrinsic-core](../wiki/entities/intrinsic-core.md) — 本地运行时、硬件抽象和工业部署接口的工程参考。

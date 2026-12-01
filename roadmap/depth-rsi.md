@@ -129,6 +129,7 @@ flowchart LR
 - 做一次坍缩检查：把第 N 轮模型放回原始 held-out 集，看是否出现"自评分涨、外部分跌"
 
 ### 推荐读什么
+- [WISER-RL](../wiki/entities/paper-wiser-rl.md) — 单条人工示范启动，借助冻结外部模型补采，再把经验写入可独立执行的策略；注意人工复位和外部模型预算。
 - [LWD](../wiki/methods/lwd.md) — 车队级 offline-to-online：异构部署经验 → 单一通用策略持续改进
 - [RSI 四层标准与五次边界推进](../wiki/queries/rsi-four-tier-five-pushes.md) 第二次推进— STaR / SPIN 与"目标分布仍人类"的边界
 - [具身规模法则](../wiki/concepts/embodied-scaling-laws.md) · [Bitter Lesson](../wiki/concepts/bitter-lesson.md) — 规模与结构之争的背景读法
@@ -165,6 +166,7 @@ flowchart LR
 - 真机侧：挑一个任务把 reset 与 verify 完全自动化，统计一次 eval 的墙钟与人工介入次数
 
 ### 推荐读什么
+- [Skeptic](../wiki/entities/paper-skeptic.md) — 以执行日志验证故障原因与候选技能，区别诊断得分和实际任务通过。
 - [Agent 驱动的混沌压测与修复闭环](../wiki/methods/agent-driven-chaos-testing-loop.md) — Claude Docs 上线前的 staging 压测→遥测→修复→重测案例；关注不变量、人类审批与生产证据，**不是权重级 RSI**。
 - [Self-Rewarding Language Models（自奖励语言模型）](../wiki/entities/paper-self-rewarding-language-models.md) — ICML 2024，M1→M3 用自身评分构造偏好对并迭代 DPO；用于辨别“自评也变强”的证据与缺乏独立验证锚的风险
 - [Meta-Rewarding Language Models：元评委训练](../wiki/entities/paper-meta-rewarding-language-models.md) — EMNLP 2025：同一模型 Actor/Judge/Meta-Judge 生成回答与判断双偏好对；AlpacaEval 2 LC 胜率提高，但 Judge 高分饱和与位置偏差使后两轮停用元评委偏好训练，提示外部验证锚不可省

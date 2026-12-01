@@ -185,6 +185,7 @@ flowchart LR
 - 在能找到的开源代码上跑一个 two-skill interpolation 实验
 
 ### 推荐读什么
+- [PDM](../wiki/entities/paper-pdm-legged-robots.md) — 对照并行策略辅助的对抗分布匹配与单一判别器式运动先验。
 - [ASE](../wiki/methods/ase.md) 与 [AMP Reward](../wiki/methods/amp-reward.md)
 - [Inverse Reinforcement Learning](../wiki/methods/inverse-reinforcement-learning.md) — MaxEnt / GAIL / AIRL，对抗模仿的理论前身
 - [Learning from Play (LMP)](../wiki/methods/learning-from-play-lmp.md)

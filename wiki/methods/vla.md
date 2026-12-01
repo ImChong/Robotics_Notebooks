@@ -2,7 +2,7 @@
 type: method
 tags: [vla, vision-language-action, foundation-policy, manipulation, rt2, pi0, pi07, vam]
 status: complete
-updated: 2026-11-30
+updated: 2026-12-01
 summary: "VLA（Vision-Language-Action）把语言、视觉和动作统一进一个多模态策略模型，是 manipulation、loco-manipulation 与端到端驾驶等任务上最具代表性的 foundation policy 实例化路径，使机器人能够直接从自然语言与图像条件生成控制动作；真机部署受推理延迟约束，常以 action chunk 异步执行衔接低层控制器。"
 related:
   - ../entities/paper-vla-delta.md
@@ -627,6 +627,8 @@ VLA 通常不是高频底层控制器，真机上常见 50ms 以上推理延迟�
 - [VioLA：从人类数据学习人形通用控制](../entities/paper-viola-human-data-control.md) — human/robot 共享动作潜空间，预测身体与手部潜变量并由冻结控制器执行。
 
 ## 关联页面
+
+- [CogACT2](../entities/paper-cogact2.md)：用相机坐标统一异构机器人示范，并以静态图像几何生成动作预训练监督。
 
 - [CLARE：VLA 持续学习](../entities/paper-clare-continual-vla.md) — 冻结基座，按观测逐层路由；分开评估初学与遗忘。
 

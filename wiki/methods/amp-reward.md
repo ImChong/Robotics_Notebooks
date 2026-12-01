@@ -2,7 +2,7 @@
 type: method
 tags: [rl, imitation-learning, gan, motion-prior, humanoid]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-01
 related:
   - ../overview/jason-peng-flexible-motion-skill-learning.md
   - ../entities/mimickit.md
@@ -162,6 +162,8 @@ $$
 - [CMP（arXiv:2608.03234）](../../sources/papers/cmp_arxiv_2608_03234.md) — 上下文相关度软重权 AMP/SMP 参考监督。
 
 ## 关联页面
+
+- [PDM](../entities/paper-pdm-legged-robots.md)：用并行生成的策略轨迹补充早期判别器的专家样本，并区分跟踪任务与无参考运动。
 
 - [Query：人形运动跟踪方法选型](../queries/humanoid-motion-tracking-method-selection.md)
 - [CMP 上下文感知运动先验](../entities/paper-cmp.md)、[SD-AMP 统一走跑起身](../entities/paper-unified-walk-run-recovery-sdamp.md)、[ADP 对抗动力学先验](../entities/paper-adp.md)、[MoRE 复杂地形多步态 AMP](../entities/paper-amp-survey-08-more.md)、[TRAMP 地形相关 AMP + 单阶段深度](../entities/paper-tramp-vision-assisted-bipedal-locomotion.md)、[SPRINT 竞技冲刺频谱先验](../entities/paper-sprint-humanoid-athletic-sprints.md)、[Heracles 扩散中间件](../entities/paper-heracles-humanoid-diffusion.md)
