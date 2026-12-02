@@ -79,6 +79,8 @@ SayCan 是“技能提议与可行性结合”的论文实例：对同一技能�
 
 ## 关联页面
 
+- [WB-RSI](../entities/paper-wb-rsi.md)：回合内执行受检技能与观测，跨部署轮次整合经实测验证的片段和失败防护。
+
 - [EVA 自我改进综述](../entities/paper-eva-self-improving-embodied-agents.md)：将运行时恢复与跨轮保留的框架更新分开；严格递归需额外验证改进过程本身。
 
 - [RoboHarness-RL](../entities/paper-roboharness-rl.md)：经 LiteHarness 调用感知、规划和控制工具；用仿真交互改进工具调用策略，而不是训练低层 VLA。
