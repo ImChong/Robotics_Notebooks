@@ -2,7 +2,7 @@
 type: method
 tags: [humanoid, motion, control]
 status: complete
-updated: 2026-12-01
+updated: 2026-12-02
 summary: "使人形机器人在动态和接触约束下追踪时间对齐的参考全身运动，而非只重放关节角。"
 sources:
   - ../../sources/papers/beyondmimic_reading_arxiv_2508_08241.md
@@ -58,6 +58,8 @@ flowchart LR
 锚点相对指标可能掩盖全局航迹漂移；可跟踪若干动作不等于能零样本完成任意技能。BeyondMimic 的部分导航与避障会用动捕定位，不能解释为纯本体感知。
 
 ## 关联页面
+
+- [HoloMotion-1.5](../entities/paper-holomotion-1-5.md)：共享通才与残差专家的训练预算、参考库覆盖及三个跟踪评测口径。
 
 - [ALV](../entities/paper-alv.md)：用全身跟踪器检查动作词表的可执行性，再以语言与视觉训练流式重规划。
 
