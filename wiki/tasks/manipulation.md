@@ -594,6 +594,8 @@ Manipulation 不是单个「抓取策略」，而是感知 → 抓取 → 接触
 
 ## 关联页面
 
+- [Sequential Dexterity / SeqDex](../entities/paper-sequential-dexterity.md)：用下游技能的可行性反向调节抓取等上游技能的终态，并把该评分用于执行时的技能切换。
+
 - [LEAP：Lean 动作规格与执行前核验](../entities/paper-leap-lean-as-policy.md) — 分开任务约束、候选生成与执行准入；核对证书适用范围。
 
 - [DexLink](../entities/paper-dexlink-chained-hand-object-poses.md)：从稀疏手物模板重定向并串接参考，残差学习负责闭环修正。
