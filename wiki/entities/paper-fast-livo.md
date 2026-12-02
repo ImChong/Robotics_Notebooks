@@ -159,6 +159,7 @@ flowchart TD
 
 - [FAST-LIO](./fast-lio.md)：本文 LIO 子系统的来源（FAST-LIO2 直接法，另见 FAST-LIO）。
 - [FAST-LIVO2 节点](./paper-rcl-2408-14035-fast-livo2-fast-direct-lidar-inertial-visual-odo.md)：后续独立论文。
+- [FAST-LIVO-RS](./paper-fast-livo-rs.md)：顺序融合架构上的后续独立论文，处理卷帘快门的逐行曝光几何。
 - [LVI-SAM](./paper-lvi-sam.md)：论文列为对比对象的因子图式 LIVO 路线。
 - [LIO-SAM](./lio-sam.md)、[LeGO-LOAM](./lego-loam.md)、[Cartographer](./cartographer.md)、[Point-LIO](./point-lio-unilidar.md)：同一领域的其他 SLAM 节点。
 - [传感器融合](../concepts/sensor-fusion.md)、[状态估计](../concepts/state-estimation.md)、[LiDAR 感知](../concepts/lidar-sensing.md)。
