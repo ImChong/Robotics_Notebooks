@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-02] ingest | 收录 HoloMotion-1.5 与三阶段全身跟踪评测口径
+
 ## [2026-12-02] ingest | 收录 OpenAI 张量渐近谱的欧几里得几何，区分共享位价格、证明路线及 Lean 形式化范围
 
 ## [2026-12-02] ingest | 收录 VLM 记忆综述 v3：四维分类、生命周期、评测边界与具身应用
