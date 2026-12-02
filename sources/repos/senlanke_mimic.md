@@ -5,6 +5,8 @@
 - **标题：** SMP / CMoE / AME: Unitree G1 Motion-Control Reproductions and Ports
 - **类型：** repo
 - **链接：** https://github.com/senlanke/mimic
+- **通读：** 已完成
+- **核对范围：** 2026-12-02 通读作者英文 README（Git blob `90c72770a7ded7f6b29d1ebff29f5f983f4cd919`），核对 59 维窗口特征、乘性奖励、GSI、任务和权重适用范围；区分 CMoE 移植和未验证的 AME。本次未运行训练或仿真。
 - **默认分支：** `master`
 - **机构：** 清华大学 SUZ 课题组课程项目向移植（作者 GitHub: senlanke；SMP 同系 [SUZ-tsinghua/smp](https://github.com/SUZ-tsinghua/smp)）
 - **入库日期：** 2026-08-25

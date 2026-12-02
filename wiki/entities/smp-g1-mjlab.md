@@ -2,7 +2,7 @@
 type: entity
 tags: [repo, smp, cmoe, ame, score-matching, diffusion, mixture-of-experts, perceptive-locomotion, mjlab, unitree, humanoid, locomotion, tsinghua, fudan]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-02
 related:
   - ./paper-smp.md
   - ../methods/smp.md
@@ -16,6 +16,8 @@ related:
   - ../methods/amp-reward.md
   - ../tasks/locomotion.md
   - ../tasks/stair-obstacle-perceptive-locomotion.md
+original:
+  - ../../sources/repos/senlanke_mimic.md
 sources:
   - ../../sources/repos/senlanke_mimic.md
   - ../../sources/repos/smp_suz_tsinghua.md
