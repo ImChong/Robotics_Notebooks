@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-02] ingest | 收录 FAST-LIVO-RS：逐行曝光几何、自适应克隆与评测边界
+
 ## [2026-12-02] ingest | 复核 RoboUniverse-10K 官方评测代码、公开模型与 500 项留出清单
 
 ## [2026-12-02] ingest | 收录 WB-RSI：人形全身操作的经验复用、主动感知和视觉预测
