@@ -2,7 +2,7 @@
 type: method
 tags: [score-matching, diffusion, generative-prior, humanoid, unitree-g1, paper, amp, motion-prior, sfu, nvidia, sony, stanford]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-02
 venue: arXiv
 related:
   - ../entities/paper-smp.md
@@ -13,6 +13,7 @@ related:
   - ../entities/mimickit.md
   - ../entities/smp-g1-mjlab.md
   - ../entities/protomotions.md
+  - ../entities/paper-fmp-humanoid.md
   - ./amp-reward.md
   - ./ase.md
   - ../entities/unitree-g1.md
@@ -20,6 +21,8 @@ related:
   - ../entities/amp-mjlab.md
   - ../entities/paper-cmp.md
   - ../entities/paper-pfm-hr.md
+original:
+  - ../../sources/papers/smp.md
 sources:
   - ../../sources/papers/smp.md
   - ../../sources/sites/smp-project.md
@@ -31,12 +34,14 @@ sources:
   - ../../sources/papers/motion_cerebellum_64_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md
   - ../../sources/papers/pfm_hr_arxiv_2608_03227.md
-summary: "SMP (Score-Matching Motion Priors) 通过预训练扩散模型作为“冻结奖励器”，实现了高效、可组合且无需原始数据的运动模仿学习。"
+summary: "SMP (Score-Matching Motion Priors) 通过预训练扩散模型作为“冻结奖励器”，用于可复用的运动风格奖励与生成式初始化；只有先验训练完成后的下游强化学习不再依赖原始动作库。"
 ---
 
-# SMP: 基于得分匹配的可复用运动先验
+# SMP：基于得分匹配的可复用运动先验 | Reusable Score-Matching Motion Priors
 
-**SMP** 代表了从对抗模仿学习（如 [AMP](./amp-reward.md)）向生成式先验引导学习的范式演进。它将复杂的运动分布建模为一个连续的得分场（Score Field），并以此指导 RL 策略。
+## 一句话定义
+
+SMP 将预训练后冻结的运动扩散模型变成风格奖励和初态生成器。训练先验需要动作数据；下游策略训练无需再次读取原始动作库，部署时只运行策略。
 
 ## 英文缩写速查
 
@@ -50,6 +55,10 @@ summary: "SMP (Score-Matching Motion Priors) 通过预训练扩散模型作为�
 | ADD | Adversarial Differential Discriminator | 差分判别、减少碎片化 reward 的 AMP 演进 |
 | Sim2Real | Simulation to Real | 把仿真中学到的策略迁移落地真机的工程主线 |
 
+## 为什么重要
+
+同一个先验可以为若干任务评估动作风格，不必每换任务都重训判别器或指定一条参考轨迹。解耦的是先验训练和策略训练，并不是去掉任务奖励、动力学约束或数据依赖。
+
 ## Survey 坐标（策展索引）
 
 ### 在 AMP 运动先验专题 19 篇中
@@ -60,21 +69,20 @@ summary: "SMP (Score-Matching Motion Priors) 通过预训练扩散模型作为�
 | 分组 | 01 分布约束与先验组件化 |
 | 索引来源 | [具身智能研究室 · AMP 运动先验专题长文](https://mp.weixin.qq.com/s/YZsm3855iP3TNTTt1aou7w) |
 
-## 核心技术路线
+## 核心原理与技术路线
 
 ### 1. 冻结的扩散模型作为奖励
 与 AMP 不同，SMP 不需要判别器与策略共同训练。
 - **预训练**：在动作数据集上预训练一个扩散模型。
 - **冻结奖励**：在 RL 阶段，扩散模型被冻结，不再需要原始数据集。
 
-### 2. SDS (Score Distillation Sampling)
-SMP 借鉴了文本转图像领域的 SDS 技术：
-- 策略生成的动作片段被添加噪声，然后输入扩散模型。
-- 扩散模型预测噪声，其预测值与实际添加噪声的差异被转化为奖励：
-  $$r_{SMP} = -\mathbb{E}_{t, \epsilon} [ \| \epsilon - \epsilon_\theta(x_t; t) \|^2 ]$$
+### 2. 从 SDS 误差到标量奖励
 
-### 3. ESM (Ensemble Score-Matching)
-通过在多个噪声水平上聚合评估结果，降低奖励方差。
+SDS（Score Distillation Sampling）的去噪误差是代理量，不是最终奖励。冻结网络在加噪后的策略运动窗口上预测噪声；用预测噪声与实际噪声的平方差作为误差。SMP 对误差作负指数映射，使风格奖励落在 0 到 1 之间，再与任务奖励组合。策略通过 PPO 更新，不对冻结先验反传。
+
+### 3. ESM（Ensemble Score-Matching）与自适应归一化
+
+使用同一个网络在一组固定噪声步上推理，而不是训练多个模型。论文默认选择 8、15、22；自适应归一化用各步误差的运行均值消除不同噪声步的尺度差，再聚合。论文表 5 中，后空翻的位置跟踪误差由单随机噪声步的 0.195 m 降至集合评估的 0.069 m，但跑步未改善。这是仿真消融，不是真机数据。
 
 ### 4. GSI (Generative State Initialization)
 利用冻结 prior 采样 motion window 作为 reset 初态，并 priming 在线运动特征缓冲，使 SDS 奖励从第一步起有效；RL 阶段无需再访问原始 MoCap 轨迹库。
@@ -86,15 +94,33 @@ flowchart TD
   A["MoCap / 动作 CSV"] --> B["窗口化 + 归一化"]
   B --> C["DDPM 预训练 ε-预测器"]
   C --> D["冻结 prior checkpoint"]
-  D --> E["PPO + SDS 引导 r_smp"]
+  D --> E["固定噪声步去噪误差 → 归一化 → 风格奖励"]
+  D --> I["GSI 采样初态与预填运动窗口"]
+  I --> E
   F["下游 task 奖励"] --> G["组合：加性 MimicKit<br/>或乘性 G1 复现"]
   E --> G
   G --> H["自然且完成任务的行为"]
 ```
 
-## G1 + mjlab 工程复现
+## 工程实践：G1 + mjlab 复现
 
-[MimicKit](../entities/mimickit.md) 提供论文级 SMP **官方**参考实现，但 **未内置 Unitree G1**。[senlanke/mimic](https://github.com/senlanke/mimic)（归档于 [sources/repos/senlanke_mimic.md](../../sources/repos/senlanke_mimic.md)，枢纽页 [smp-g1-mjlab](../entities/smp-g1-mjlab.md)）与 [SUZ-tsinghua/smp](https://github.com/SUZ-tsinghua/smp) 在 [mjlab](../entities/mjlab.md) 上补齐 G1 特征维度（59-d/帧）、四套任务（Forward / Steering / Location / Getup）与三套 **预置 prior**；奖励采用 **乘性** `r = task × r_smp`，避免 MimicKit 加性形式中 `task_reward_weight : smp_reward_weight` 的敏感手调。同仓 2026-08-29 起还挂 **CMoE-G1**（移植完成）与 **AME-G1\***（未验证），不要和 SMP 任务混用。论文实体页见 [paper-smp](../entities/paper-smp.md)。与 [AMP_mjlab](../entities/amp-mjlab.md) 对照时：前者是 **生成式冻结先验**，后者是 **对抗判别器 + 参考 clip**。
+[MimicKit](../entities/mimickit.md) 提供论文级 SMP **官方**参考实现，但 **未内置 Unitree G1**。[senlanke/mimic](https://github.com/senlanke/mimic)（归档于 [sources/repos/senlanke_mimic.md](../../sources/repos/senlanke_mimic.md)，枢纽页 [smp-g1-mjlab](../entities/smp-g1-mjlab.md)）与 [SUZ-tsinghua/smp](https://github.com/SUZ-tsinghua/smp) 在 [mjlab](../entities/mjlab.md) 上补齐 G1 特征维度（59-d/帧）、四套任务（Forward / Steering / Location / Getup）与三套 **预置 prior**；奖励采用 **乘性** `r = task × r_smp`，与论文和官方实现的加权相加口径不同；乘性也改变了低任务奖励时的风格奖励信号，不能直接横比。同仓 2026-08-29 起还挂 **CMoE-G1**（移植完成）与 **AME-G1\***（未验证），不要和 SMP 任务混用。论文实体页见 [paper-smp](../entities/paper-smp.md)。与 [AMP_mjlab](../entities/amp-mjlab.md) 对照时：前者是 **生成式冻结先验**，后者是 **对抗判别器 + 参考 clip**。
+
+## 与其他工作对比
+
+| 方法 | 风格信号 | 下游训练与部署的区别 |
+|---|---|---|
+| [AMP](./amp-reward.md) | 判别器分数 | 常见设定是判别器与策略共同训练 |
+| SMP | 冻结扩散模型的去噪误差 | 不构造显式跟踪参考；部署不运行扩散模型 |
+| [FMP](../entities/paper-fmp-humanoid.md) | 对当前运动窗做条件流投影，再跟踪显式参考 | 可检查具体动作偏差；与 SMP 同样只在训练时用先验 |
+
+## 局限与风险
+
+不同先验的训练分布、时间窗口和噪声调度会影响风格奖励。先核对动作重定向、特征顺序和历史窗口，再用相同任务奖励比较训练。论文中特定 HighKnees 任务的 600M 样本训练约 11.5 小时，AMP 约 6.2 小时；其先验模型大小不同，不能外推成固定倍率。真机部署不运行先验不等于所有仿真技能都做过真机验证。
+
+## 结论
+
+SMP 的复用单位是冻结的运动先验，不是已经训练好的控制策略。工程上应分开验证去噪奖励、初始化覆盖度和真实任务表现。
 
 ## 主要技术路线
 | 阶段 | 关键技术 | 说明 |
@@ -121,6 +147,13 @@ flowchart TD
 - [sources/sites/smp-project.md](../../sources/sites/smp-project.md)
 - [sources/repos/senlanke_mimic.md](../../sources/repos/senlanke_mimic.md)
 - [sources/repos/smp_suz_tsinghua.md](../../sources/repos/smp_suz_tsinghua.md)
-- Mu et al., *SMP: Reusable Score-Matching Motion Priors for Physics-Based Character Control*, 2026.
+- [Mu 等：SMP 论文 v3，§5、§9–11 与附录 F–G](https://arxiv.org/html/2512.03028v3)。
 - [CMP（arXiv:2608.03234）](../../sources/papers/cmp_arxiv_2608_03234.md) — 上下文条件适配扩展到 SMP。
 - 原始抓取：[wechat_humanoid_amp_19_survey_2026-05-26.md](../../sources/raw/wechat_humanoid_amp_19_survey_2026-05-26.md)
+
+
+## 推荐继续阅读
+
+- [SMP 论文实体页](../entities/paper-smp.md)：原文实验和官方训练源码时序。
+- [G1 mjlab 复现](../entities/smp-g1-mjlab.md)：核对机器人特征和奖励组合。
+- [FMP](../entities/paper-fmp-humanoid.md)：比较标量风格奖励与显式动作参考。
