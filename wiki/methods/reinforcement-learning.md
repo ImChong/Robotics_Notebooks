@@ -358,6 +358,7 @@ flowchart LR
 - [DiscoRL：发现最先进的强化学习算法](../entities/paper-discorl.md) — 学习更新规则而非现成动作策略；游戏基准与机器人迁移边界见统一论文节点
 - [PyBullet](../entities/pybullet.md) — 轻量入门仿真器
 - [Gymnasium](../entities/gymnasium.md) — 单智能体 RL 环境 API 标准（`reset` / `step` / `spaces`）
+- [强化学习工程实践：环境、训练、调参与 ROS 2 落地](../overview/guyueju-rl-engineering-ros2.md)：从环境接口自检、独立评估到真机只读推理的工程清单。
 - [HydroGym（论文实体）](../entities/paper-hydrogym.md) — *Nature* 2026 流控 RL 基准平台；Gymnasium 接口 + 通道→翼型零样本迁移（arXiv:2512.17534，已开源）
 - [Cartpole 问题](../concepts/cartpole.md) — Actor–Critic 实验原点与 Gym / Isaac 教学环境对照
 - [赛车漂移 RL 开源景观](../overview/racing-drift-rl-open-source-landscape.md) — f1tenth_gym / CARLA / GPU 向量化等 **轮式极限驾驶** RL 开源入口
