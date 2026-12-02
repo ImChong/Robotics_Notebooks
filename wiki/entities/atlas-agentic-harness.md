@@ -1,11 +1,13 @@
 ---
 type: entity
+arxiv: "2611.39194"
 project_id: atlas-humanoid-agentic-harness
 project: https://atlas-humanoid.github.io/
 tags: [humanoid, loco-manipulation, agentic-robotics, model-based-rl, online-learning, bptt, motion-tracking, vision-language-model, berkeley, nvidia, hku, stanford]
 status: complete
-updated: 2026-11-14
+updated: 2026-12-02
 original:
+  - ../../sources/papers/atlas_arxiv_2611_39194.md
   - ../../sources/blogs/atlas_humanoid_early_release.md
 related:
   - ../tasks/loco-manipulation.md
@@ -13,10 +15,11 @@ related:
   - ./paper-supermimic.md
   - ../concepts/whole-body-control.md
 sources:
+  - ../../sources/papers/atlas_arxiv_2611_39194.md
   - ../../sources/sites/atlas-humanoid.md
   - ../../sources/repos/atlas-humanoid-website.md
   - ../../sources/blogs/atlas_humanoid_early_release.md
-summary: "ATLAS 用一次人类视频示范与指令，经 VLM 任务规格、SAM 3 + RGB-D 几何接地和冻结 ScaleBFM 跟踪，在真机在线训练末端残差并原地重试；2026-11-13 官网仅有早期技术长文，未见 ATLAS 源码或独立论文 PDF。"
+summary: "ATLAS 用一次人类视频示范与指令，经 VLM 任务规格、SAM 3 + RGB-D 几何接地和冻结 ScaleBFM 跟踪，在真机在线训练末端残差并原地重试；正式技术报告 arXiv:2611.39194 已发布，未见完整 ATLAS 控制实现。"
 ---
 
 # ATLAS：基于人类视频与 Agentic Harness 的人形全身智能（Agentic Harness for Whole-Body Intelligence from Human Video）
@@ -44,7 +47,7 @@ summary: "ATLAS 用一次人类视频示范与指令，经 VLM 任务规格、SA
 | 项 | 原文可核实内容 |
 |---|---|
 | 机构 | 加州大学伯克利分校（UC Berkeley）、英伟达（NVIDIA）、香港大学（HKU）；作者还含斯坦福大学（Stanford） |
-| 原始资料 | [项目主页](https://atlas-humanoid.github.io/) / [官方技术长文（2026 Early release）](https://atlas-humanoid.github.io/blog/)；截至 2026-11-13 无独立论文 PDF / arXiv 链接 |
+| 原始资料 | [项目主页](https://atlas-humanoid.github.io/) / [官方技术长文（2026 Early release）](https://atlas-humanoid.github.io/blog/) / [正式技术报告 arXiv:2611.39194v1](https://arxiv.org/abs/2611.39194v1) |
 | 输入 | 人与物体交互的单段视频、语言指令；机器人依赖自身观测执行 |
 | System 2 | VLM 编写步骤、末端选择、接触 affordance、SAM 3 查找提示词、完成判据，并在会话中审查改写 |
 | System 0 | 冻结 ScaleBFM 全身动作跟踪策略，50 Hz；步行与抓取使用同一 tracker |
@@ -135,6 +138,10 @@ flowchart TD
 
 ## 实验与评测
 
+**正式报告：** SIMPLE 的 XMovePick、XMoveBendPick、BendPick 分别为 29/30、28/30、30/30，属于仿真。真机三类地面物体的在线模型式强化学习共 38/60（每类 20 次计分）；投入垃圾桶 11/11 只计已拾起的样本，抬箱 17/20；写字是一段连续十次尝试中最后六次完整，不能记作十次全成功。不同数据集的基线和口径不要混算。
+
+**下表是早期技术博客的独立实验口径，不混入正式表格。**
+
 | 作者报告的实验 | 结果 | 解释边界 |
 |---|---|---|
 | 真实机器人拾取垃圾的单会话在线学习 | 38 次尝试，最近 8 次成功率从 0% 升到 88% | 不是跨任务整体成功率 |
@@ -152,13 +159,15 @@ flowchart TD
 
 ## 局限与风险
 
-- **技术资料状态：** 截至 2026-11-14，有官方项目页、Early release 技术长文及**网页源代码**，但没有可核验的独立 PDF、arXiv 或 ATLAS 在线学习/真机控制实现；实验数字是作者报告。
+- **技术资料状态：** 项目页、早期长文和正式报告公开；网页源码不等于 ATLAS 在线学习或真机控制实现；实验数字是作者报告。
 - **能力边界：** 目前在线残差主要修正伸手/抓取接触点；作者将持续接触与跨任务记忆列为下一步，尚不能视为已实现。
 - **环境依赖：** 系统依赖预训练 ScaleBFM、人体动作恢复/重定向和头部视觉；一些平地实验另有外部定位，不能把所有实验都笼统说成完全零外部追踪。
 - **部署风险：** VLM、SAM 3、在线 learner 更新运行于外部 PC；通信延迟、分割误差、接触安全和长程鲁棒性缺乏可复现源码与完整公开评测协议支持。
 - **任务特定学习措辞：** 不需任务专用仿真预训练 ≠ 不做任何学习；快速系统确实在真机每会话在线优化。
 
 ## 关联页面
+
+- [视觉语言动作模型](../methods/vla.md) 与 [基于模型的强化学习](../methods/model-based-rl.md)：上层推理与在线残差的两个比较维度。
 
 - [模仿学习](../methods/imitation-learning.md) — 延伸阅读，理解示范数据如何用于策略训练。
 - [Loco-Manipulation 任务地图](../tasks/loco-manipulation.md)
@@ -167,6 +176,8 @@ flowchart TD
 - [Whole-Body Control](../concepts/whole-body-control.md)
 
 ## 参考来源
+
+- [正式技术资料 arXiv:2611.39194v1](../../sources/papers/atlas_arxiv_2611_39194.md)
 
 - [ATLAS 官方技术长文原文阅读归档](../../sources/blogs/atlas_humanoid_early_release.md)
 - [ATLAS 项目主页来源归档](../../sources/sites/atlas-humanoid.md)

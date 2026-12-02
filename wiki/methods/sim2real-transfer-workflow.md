@@ -70,6 +70,8 @@ flowchart LR
 
 ## 推荐继续阅读
 
+- [SimScale](../entities/paper-simscale-agentic.md)：用类别级资产生成器和一条仿真人工示范生成多几何、多姿态的双臂训练数据。
+
 - [Vedder：机器人学习的最后一项研究议程](../entities/article-vedder-end-of-robot-learning.md)：比较三类后训练环境的采样与复位成本；研究观点需要真机留出集检验。
 
 - [Tan 等人的四足 Sim2Real 原文](https://arxiv.org/html/1804.10332v2)

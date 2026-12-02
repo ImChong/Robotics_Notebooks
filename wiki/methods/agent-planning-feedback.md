@@ -76,4 +76,6 @@ flowchart LR
 
 ## 推荐继续阅读
 
+- [VimRobo](../entities/paper-vimrobo.md)：以视觉和运动索引保留长时录制，在回答时按空间或时间锚重排证据并动态构造场景关系。
+
 - [Anthropic：Building effective agents](https://www.anthropic.com/research/building-effective-agents)

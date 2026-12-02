@@ -528,6 +528,8 @@ flowchart LR
 
 ## 关联页面
 
+- [Gravis](../entities/paper-gravis-world-action-model.md)：先从真实交互视频学习物理视觉先验，再用统一动作和显式形态条件对齐人体、机器人与便携示教数据。
+
 - [Beyond Pose Control](../entities/paper-beyond-pose-control-ultrasound.md)：显式群体先验填补未扫平面，三维记忆约束回访；测的是观察生成，不是闭环探头控制。
 
 - [反事实世界模型](../entities/paper-counterfactual-wm-2611-24778.md)：已知一次事实后继后再查询同一事件的候选动作，区分反事实与直接采样可能未来。

@@ -258,6 +258,8 @@ VLA 推理常有 50ms 以上延迟，因此不适合直接做高频闭环。更�
 
 ## 关联页面
 
+- [减少跨专家融合仍能保持动作性能](../entities/paper-less-fusion-same-action.md)：下游适配时保留浅层跨专家注意力，探索机器人策略能否以更少融合维持近似性能。
+
 - [SAVE-WAM](../entities/paper-save-wam.md)：把异步长块视作草稿，只提交验收过的短段，失败时撤销未执行后缀。
 
 - [ELMO](../entities/paper-elmo-dynamic-action-chunking.md)：按语义动态分段动作，观察条件解码器与高层计划联合训练。

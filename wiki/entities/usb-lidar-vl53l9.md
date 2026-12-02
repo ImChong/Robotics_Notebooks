@@ -2,7 +2,7 @@
 type: entity
 tags: [lidar, imu, embedded, usb, open-source]
 status: complete
-updated: 2026-12-01
+updated: 2026-12-02
 project_id: usb-lidar-vl53l9
 code: https://github.com/RemiFM/USB-LiDAR-VL53L9
 original:
@@ -73,7 +73,7 @@ sequenceDiagram
 
 ## 工程实践
 
-从固件手册的 `stream_check.py` 检查帧率、CRC 与序号缺口，再用 Chrome 或 Edge 的 Web Serial 连接查看器。浏览器支持保存并回放原始二进制包；回放与实时流共用数据处理入口。本次核对在 Node 24 上通过应用 `npm run build`，未连接硬件或刷写固件。接机器人时还需另行验证时钟映射、安装外参和实际距离误差。
+从固件手册的 `stream_check.py` 检查帧率、CRC 与序号缺口，再用 Chrome 或 Edge 的 Web Serial 连接查看器。浏览器支持保存并回放原始二进制包；回放与实时流共用数据处理入口。本次核对在 Node 24 上通过应用 `npm run build`，未连接硬件或刷写固件。接机器人时还需另行验证时钟映射、安装外参和实际距离误差。建议用已知距离的哑光与反光目标分开检查无效区及距离偏差，同时在移动平台上记录雷达与 IMU 各自的时间戳、丢帧和同步误差；USB 接通不等于具备导航精度。
 
 ## 局限与风险
 
