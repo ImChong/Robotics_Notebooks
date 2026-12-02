@@ -2,7 +2,7 @@
 type: concept
 tags: [motor-control, embedded, bldc, stepper, actuators, firmware]
 status: complete
-updated: 2026-11-19
+updated: 2026-12-02
 related:
   - ../entities/paper-lunadrive.md
   - ../formalizations/field-oriented-control-derivation.md
@@ -124,6 +124,8 @@ flowchart LR
 - [SimpleFOC — Coordinate Transformations in FOC](https://docs.simplefoc.com/foc_theory)（外部理论页）
 
 ## 关联页面
+
+- [KRC Actuator 四足关节](../entities/krc-actuator.md)：从 CAN 阻抗命令追到 STM32 的电流采样、FOC 与摆线关节输出。
 
 - [ODrive v3 Firmware 0.5.6：RTOS 与双轴 FOC 实现](../entities/odrive-v3-firmware-rtos-foc.md) — TIM8/ADC/中断实现双轴 8 kHz 控制；RTOS 只管理状态机与通信等任务
 
