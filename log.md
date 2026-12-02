@@ -559,6 +559,10 @@ op: ingest
 
 - 新增 [Sequential Dexterity](../wiki/entities/paper-sequential-dexterity.md) 论文节点，对照 CoRL 定稿与官方源码，区分论文机制、公开仿真入口和真机证据。
 
+# [2026-12-02] ingest | Amazon Ergo：开放权重编程 MoE
+
+- 新增 [Amazon Ergo](../wiki/entities/amazon-ergo.md) 模型详情与官方资料归档，区分活跃参数、权重存储、部署预算与许可范围。
+
 ## [2026-12-02] ingest | 收录具身探索、动作修正与仿真迁移论文，更新 ATLAS、TGI、MIDAS Hand 和 USB-LiDAR
 
 ## [2026-12-01] ingest | 收录 HumiAct：共享全身 VLA 的人形导航与操作
