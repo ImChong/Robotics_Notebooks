@@ -551,6 +551,10 @@ op: ingest
 
 - 更新 [SMP 方法页](../wiki/methods/smp.md)，以论文 v3 补齐奖励、初始化、工程边界和阅读结构，并链接 FMP 对照。
 
+# [2026-12-02] docs | 补齐 SMP 直接关联节点健康度
+
+- 核对 [SMP 方法页](../wiki/methods/smp.md) 的直接关联节点，补齐 6 页阅读结构或原文证据，不改节点身份与关联范围。
+
 ## [2026-12-02] ingest | 收录具身探索、动作修正与仿真迁移论文，更新 ATLAS、TGI、MIDAS Hand 和 USB-LiDAR
 
 ## [2026-12-01] ingest | 收录 HumiAct：共享全身 VLA 的人形导航与操作
