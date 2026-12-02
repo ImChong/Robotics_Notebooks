@@ -527,6 +527,10 @@ op: ingest
 - **关键节点：** 独立报告节点 [OpenAI 科研加速](../wiki/entities/openai-research-acceleration-jagged-frontier.md)，源记录 [官方报告归档](../sources/sites/openai-research-acceleration-jagged-frontier-2026.md)，与 RSI/Auto-Research 概念页交叉引用，挂载 RSI 纵深 Stage 5。
 - **评估视角：** 人机混合研究闭环仍是现状；内部观察数据不能外推为独立因果或机器人研究测评。
 
+# [2026-12-02] ingest | ROBOCON 2027 足式机器人搬运仿真
+
+- 收录 [ROBOCON-Legged-Map](../wiki/entities/robocon-legged-map.md)，记录 CPU GLIM、双臂取放与网页时序；严格区分注入真值的 8 箱叠放回放和早期 CPU GLIM 全链记录。
+
 ## [2026-12-02] ingest | 收录具身探索、动作修正与仿真迁移论文，更新 ATLAS、TGI、MIDAS Hand 和 USB-LiDAR
 
 ## [2026-12-01] ingest | 收录 HumiAct：共享全身 VLA 的人形导航与操作
