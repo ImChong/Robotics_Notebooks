@@ -79,3 +79,9 @@
 
 - 更新 [`wiki/entities/roboto-origin.md`](../../wiki/entities/roboto-origin.md)：补充参数表、开源范围、RPO 命名。
 - 交叉：[`wiki/entities/open-source-humanoid-hardware.md`](../../wiki/entities/open-source-humanoid-hardware.md)、[`wiki/entities/roboparty.md`](../../wiki/entities/roboparty.md)
+
+## 2026-12-02 官方资料复核
+
+- [Quick Start](https://roboparty.com/documents/roboto-origin?doc=quick-start&lang=en)：核对硬件版本选择、RDK X5 / Orange Pi 5 Plus 路线、悬挂与物理急停前置条件、聚合仓和模块入口。
+- [安装手册下载页](https://roboparty.com/documents/roboto-origin?doc=feishu-resource-roboparty-roboto-origin-product-manual20260528pdf&lang=en)和[备件清单下载页](https://roboparty.com/documents/roboto-origin?doc=feishu-resource-roboparty-roboto-origin-spare-parts-list-v113&lang=en)：核对了官方入口，不据此声称实物装配或核价。
+- [rpo_hardware](https://github.com/Roboparty/rpo_hardware)：V1.0 与 V2.0 结构和接口不兼容；V2.0 机械/板卡目录分开，自有硬件源材料标注 CERN-OHL-W-2.0。核心软件许可另见[官方协议](https://roboparty.com/documents/roboto-origin?doc=feishu-article-roboparty-roboto-origin-prototype-open-source-license-and-secondary-development-agreement-v102&lang=en)。

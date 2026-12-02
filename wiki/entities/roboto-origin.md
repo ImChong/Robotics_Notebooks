@@ -3,7 +3,7 @@
 type: entity
 tags: [humanoid, hardware, open-source, ros2, isaac-lab, roboparty]
 status: complete
-updated: 2026-11-21
+updated: 2026-12-02
 original:
   - ../../sources/repos/roboto_origin.md
   - ../../sources/sites/roboparty_com_roboto_origin_doc.md
@@ -38,7 +38,7 @@ sources:
 summary: "Roboto Origin（萝博头原型机 / RPO）是 RoboParty 发布的开源人形机器人基线：聚合 rpo_* / roboparty_* 子仓库，提供从硬件到训练再到部署的可复现工程路径（约 1.25 m、23 DOF）。"
 ---
 
-# Roboto Origin（开源人形机器人基线）
+# Roboto Origin（RPO）：开源双足人形原型 | Open-source Bipedal Humanoid Prototype
 
 ## 一句话定义
 
@@ -102,6 +102,23 @@ Roboto Origin 的仓库体系可理解为「五段模块化流水线 + 聚合快
 
 Roboto Origin（RPO）是独立于 RP1 的已开放人形项目；[RoboParty Lab / Party OS](./party-os.md) 进一步沉淀 **训练、控制与数据工具链基础设施**（[MimicLite](./mimiclite.md)、[UFO](./roboparty-ufo.md)、[hhtools](./human-humanoid-tools.md)）。RoboParty 后续推出 [RP1（ROBOTO 01）](./roboparty-rp1.md)，两者有各自的本体配置、模型和代码路径，不能混用参数或把一个项目的实测结果转用到另一个。RP1 当前的模块入口与开放/许可边界见[官方核查归档](../../sources/sites/roboparty_rp1_official.md)和[仓库索引](../../sources/repos/roboparty_rp1.md)；2026-10-15 的状态快照保留为历史记录。详见 [技术地图](../overview/roboparty-lab-party-os-technology-map.md)。
 
+## V2.0 复刻入口与版本边界
+
+RPO 是 RoboParty 的早期开源原型，不是后续 RP1（ROBOTO 01）的另一种叫法。若现在开始复刻，官方[快速开始](https://roboparty.com/documents/roboto-origin?doc=quick-start&lang=en)推荐 **V2.0**；V1.0 面向已有设备维护。两版结构与硬件接口不兼容。V2.0 新增结构补强、集成板、腰部限位与销定位标定等改动，不要混采购清单或用旧图纸替换。
+
+| 要找什么 | 官方入口 | 核对边界 |
+|---|---|---|
+| 机械、PCB 与制造资料 | [rpo_hardware](https://github.com/Roboparty/rpo_hardware) | V2.0 机械目录含装配图与 STL，PCB 目录含原理图和 Gerber。硬件自有设计标注 CERN-OHL-W-2.0，第三方材料另按标注。 |
+| 物料与装配 | [备件清单](https://roboparty.com/documents/roboto-origin?doc=feishu-resource-roboparty-roboto-origin-spare-parts-list-v113&lang=en) · [安装手册](https://roboparty.com/documents/roboto-origin?doc=feishu-resource-roboparty-roboto-origin-product-manual20260528pdf&lang=en) | 官网提供下载入口。版本、数量及加工图逐项对照，不把备件清单自动当成已核价的整机采购单。 |
+| 训练、模型、部署与固件 | [项目聚合 README](https://github.com/Roboparty/roboto_origin) · [部署仓](https://github.com/Roboparty/roboparty_deploy) | 聚合快照用于导航；实际开发在子仓库。部署需使用对应 RPO 模型、配置及控制器，不套用 RP1。 |
+| 外观 | [rpo_appearance](https://github.com/Roboparty/rpo_appearance) | 聚合 README 将该部分注明为原型外观／静态展示，不把外壳设计当承力件或默认可打印套件。 |
+
+[快速开始](https://roboparty.com/documents/roboto-origin?doc=quick-start&lang=en)列出 RDK X5 与 Orange Pi 5 Plus 两条主控路线，推荐新用户优先走 RDK X5；两条路线的实时内核与镜像要求不同。首次零位标定、复位或运行策略之前，按官方清单核对悬挂、零位与实体急停；不具备这些条件时不要进入真机推理测试。公开材料不等于全部子仓同许可证；[聚合项目许可说明](https://roboparty.com/documents/roboto-origin?doc=feishu-article-roboparty-roboto-origin-prototype-open-source-license-and-secondary-development-agreement-v102&lang=en)单独标明核心代码 GPLv3。
+
+## 与其他工作对比
+
+[RPO 与 RP1](./roboparty-rp1.md)按本体、版本和部署配置选用。RPO 的增量价值是有可查的原型机械、电气和部署材料；RP1 使用自己的硬件和策略配置，不能用 RP1 的性能或验收替代 RPO。选开放人形平台时，同时看[硬件方案对比](./open-source-humanoid-hardware.md)中的加工与控制器门槛，而不只看代码仓数量。
+
 ## 工程实践
 
 | 阶段 | 工程落地要点（基于 `roboto_origin@d94afba` 与官方文档） |
@@ -118,6 +135,10 @@ Roboto Origin（RPO）是独立于 RP1 的已开放人形项目；[RoboParty Lab
 - **误区 2：认为开源即开箱即用。**
   项目仍需要较强的 Linux/ROS2/硬件调试能力。
 - **局限：** 当前公开资料更偏“原型复现与社区协作”，对工业级可靠性（长期运行、认证、安全冗余）覆盖有限。
+
+## 结论
+
+复刻先锁定 **RPO V2.0** 和适配的控制器，再对照同版本图纸、物料和软件。当前可证实的是官方资料开放和复刻路径，并非本次完成实物装配或独立测得性能。
 
 ## 源码运行时序图
 
