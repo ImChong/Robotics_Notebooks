@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-model, robotics, evaluation, brown, nyu, ami-labs]
 status: complete
-updated: 2026-12-01
+updated: 2026-12-02
 project_id: counterfactual-wm
 arxiv: "2611.24778"
 code: https://github.com/galilai-group/counterfactual-WM
@@ -16,6 +16,7 @@ related:
   - ../tasks/manipulation.md
   - ../concepts/world-action-models.md
   - ./paper-vjepa2.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
 ---
 
 # 反事实世界模型：用 JEPA 推断「如果刚才换个动作」 / Counterfactual World Models: JEPAs That Reason About “What If”
@@ -119,6 +120,7 @@ sequenceDiagram
 - [机器人操作任务](../tasks/manipulation.md)：接触模式切换正是残差搬运的关键反例。
 - [V-JEPA 2 / 2-AC](./paper-vjepa2.md)：同为动作条件潜空间预测，后者比较的是目标规划能力。
 - [WAM 纵深 Stage 1](../../roadmap/depth-wam.md#stage-1-世界模型与动力学基座)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 评估世界模型反事实残差搬运与同事件事后规划时，需区分固定扰动下的反事实 R² / 事后规划与无真实后继信息的在线前馈规划成功率。
 
 ## 参考来源
 

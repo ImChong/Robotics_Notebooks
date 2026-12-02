@@ -7,7 +7,7 @@ project: https://adonis-galaxy.github.io/Ego2Wrist/
 code: https://github.com/Adonis-galaxy/Ego2Wrist
 tags: [paper, egocentric-vision, video-generation, synthetic-data, yale, google-deepmind, brown, nvidia]
 status: complete
-updated: 2026-12-01
+updated: 2026-12-02
 summary: "Ego2Wrist 把头部视频和语言作为条件，用共享潜变量面板生成同步双腕视角，再以手中心跨视角一致性筛选头部单视角视频的合成标签，迭代训练生成器。"
 original:
   - ../../sources/papers/ego2wrist_arxiv_2611_29850.md
@@ -89,7 +89,7 @@ sequenceDiagram
 
 真实腕图只在该配对评测路径用于对照，生成阶段仅将头列作为已知视频条件。详见[源码归档](../../sources/repos/ego2wrist.md)。
 
-## 实验与结果
+## 实验结果与对比
 
 | 设置 | 作者报告 | 边界 |
 |---|---|---|

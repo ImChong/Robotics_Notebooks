@@ -3,7 +3,7 @@ type: comparison
 tags: [sim2real, real2sim, fine-tuning, real-world-rl, safe-rl, lora, residual-adaptation, crisp, slowrl, comparison, engineering-selection]
 status: complete
 original: ../../sources/papers/slowrl_arxiv_2603_17092.md
-updated: 2026-06-04
+updated: 2026-12-02
 sources:
   - ../../sources/papers/slowrl_arxiv_2603_17092.md
   - ../../sources/papers/crisp_real2sim_iclr2026.md
