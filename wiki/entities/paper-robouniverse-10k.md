@@ -17,7 +17,7 @@ tags:
   - ucl
   - unc-chapel-hill
 status: complete
-updated: 2026-11-24
+updated: 2026-12-02
 related:
   - ./paper-robowild.md
   - ./paper-agentic-real2sim.md
@@ -36,7 +36,7 @@ summary: "RoboUniverse-10K：从真实示教视频构建 10,807 个可复位、�
 
 # RoboUniverse-10K（通过真实到仿真环境迈向智能体机器人的规模化时代）
 
-**RoboUniverse-10K: Toward the Scaling Era of Agentic Robotics via Real-to-Sim Environments**（arXiv:2611.31002v1，2026）。[PDF](https://arxiv.org/pdf/2611.31002) · [HTML](https://arxiv.org/html/2611.31002v1) · [项目页](https://lab.einsia.ai/robo-universe/) · [代码](https://github.com/Einsia/RoboUniverse-10K)。
+**RoboUniverse-10K: Toward the Scaling Era of Agentic Robotics via Real-to-Sim Environments**（arXiv:2611.31002v1，2026）。[PDF](https://arxiv.org/pdf/2611.31002v1) · [HTML](https://arxiv.org/html/2611.31002v1) · [项目页](https://lab.einsia.ai/robo-universe/) · [评测代码](https://github.com/Einsia/RoboUniverse-10K) · [环境数据](https://huggingface.co/datasets/Einsia/RoboUniverse-10K) · [模型权重](https://huggingface.co/Einsia/RoboUniverse-35B-A3B)。
 
 ## 一句话定义
 
@@ -102,19 +102,27 @@ flowchart TD
 sequenceDiagram
     autonumber
     participant U as 用户
-    participant E as evaluate.py
+    participant E as evaluate.py 或 inference.py
+    participant M as SGLang 模型服务
     participant D as catalog.csv / ZIP
     participant H as Harbor / Docker Compose
     participant A as Coding Agent / roboenv_client
     participant S as Isaac Sim sidecar
     participant V as 独立 verifier
     U->>E: run --data --case 或 --split
+    opt 使用发布模型
+        E->>M: 确认服务暴露了指定模型
+    end
     E->>D: 读取任务与校验 SHA256
     E->>E: materialize 解包并配置容器
     E->>H: subprocess.run harbor run
     H->>S: 启动场景并复位
     H->>A: 指令与公开接口
     loop 预算内闭环
+        opt 使用发布模型
+            A->>M: 带观测的对话请求
+            M-->>A: 命令与工具调用
+        end
         A->>S: observe 或 step_chunk
         S-->>A: RGB 与关节状态
     end
@@ -131,12 +139,12 @@ sequenceDiagram
 |---|---|
 | 最佳被测闭源模型 | 85.8%（GPT-6.2 Astra） |
 | Claude Opus 5.5 | 76.8% |
-| 四个开源基线范围 | 2.6%–10.0% |
+| 表 2 四个开放权重基线范围 | 2.6%–10.0%（不含 §4 的 SFT 前基座） |
 | SFT 数据 | 约 17K 多轮轨迹、0.79B tokens；GPT-6 Astra Medium |
 | 总体成功率 | Qwen3.6-35B-A3B 0.8% → RoboUniverse-35B-A3B 21.2% |
 | 单臂 / 双臂 | 2.0%→40.5% / 0→8.3% |
 
-Table 2 与 3 的口径为 500 个留出任务。弱模型在需要抓取时尤其困难；前沿模型约八成失败发生于接触之后，柔性布料仍难解决。盖子任务中 6 mm 偏心、5.6° 倾角超过 2 mm/4° 阈值，说明视觉近似完成不等于物理达标。SFT 学到建模、修正、验证程序，双臂仍受空间感知与协调限制。
+Table 2 与 3 的口径为 500 个留出任务。§4.1 的全参数 SFT 指语言主干；视觉编码器和对齐层冻结。弱模型在需要抓取时尤其困难；前沿模型约八成失败发生于接触之后，柔性布料仍难解决。盖子任务中 6 mm 偏心、5.6° 倾角超过 2 mm/4° 阈值，说明视觉近似完成不等于物理达标。SFT 学到建模、修正、验证程序，双臂仍受空间感知与协调限制。
 
 ## 结论
 
@@ -159,7 +167,9 @@ Table 2 与 3 的口径为 500 个留出任务。弱模型在需要抓取时尤�
 
 ## 工程实践
 
-先按官方 README 安装 Python 3.12、Harbor、Docker 与 Isaac Sim 镜像，准备数据包和模型服务；用 `python evaluate.py list --data "$DATA" --split heldout500` 检查任务选择，再选择单任务运行。评测异常与任务失败应分开计数；不要把 oracle 参考解成绩当作代理成绩。
+- **先验数据再跑仿真。** 固定数据 revision `0775b4832b70997eb9b138072566cff5d13b254a`，校验官方 README 的两个 CSV 哈希。用 `python evaluate.py list --data "$DATA" --split heldout500` 实测得到 500 条唯一任务（Franka 200、AgileX 300）。完整目录实数为 10,807；数据浏览器的 CSV 只是索引，单任务 ZIP 才包含场景和执行文件。
+- **模型评测走专用入口。** 评测仓提交 `532745c834b3f1d3e798d7a9646f9742a24ce95e` 的 `inference.py run` 在任务准备后调用 Harbor 0.25.0 的 Claude Code 适配器，固定客户端 2.1.283 并关闭 thinking。仿真侧需要支持 RTX 的 GPU；SGLang 模型服务可以放另一台主机。这里仅运行 CLI 与清单检查，没有拉取模型权重或启动仿真。
+- **两个分母分别报告。** 正式留出集报告成功数 / 500，同时列出成功、失败、缺失、异常；脚本的 `success_rate_among_scored` 只以成功和失败为分母。参考控制器是环境自检，不计为智能体成绩。
 
 附录 C.1–C.3（PDF pp. 26–29）补充了实现约束：执行代理应先读取动作规格，分块控制须检查反馈，重复请求需去重，结束不会额外推进物理；构建代理必须依赖真实接触与关节驱动；独立 QA 必须检查判定分支，构造失败与有效替代解的回归案例，并在修复后重跑参考轨迹及复位回放。
 
@@ -167,7 +177,7 @@ Table 2 与 3 的口径为 500 个留出任务。弱模型在需要抓取时尤�
 
 - 论文 §6 明确复杂关节物体的闩锁、摩擦及接触动力学难从视频恢复，场景仍简化。
 - 当前主要为短原子操作，长程任务覆盖有限。RL-ready 不等于已经证明在线 RL 收益。
-- 已发布评测源码、环境数据及模型入口；完整自动生成和训练流水线尚未核实公开。
+- 评测源码及模型卡声明 Apache-2.0；数据卡未列统一数据许可证，第三方资产依原条款。公开的是评测代码、任务包与 SFT 权重，不能推定原始示教视频、完整 Builder 或训练流水线也已发布。
 - 已补读 PDF 附录 C 的全部已公开提示词摘录（第 26–29 页）；论文仅披露摘录，完整内部构建配置与 GPU 复现仍未验证。
 
 ## 关联页面
@@ -190,4 +200,5 @@ Table 2 与 3 的口径为 500 个留出任务。弱模型在需要抓取时尤�
 
 - [原文 HTML](https://arxiv.org/html/2611.31002v1)
 - [官方评测实现](https://github.com/Einsia/RoboUniverse-10K)
-- [环境数据](https://huggingface.co/datasets/Einsia/RoboUniverse-10K)
+- [环境数据与目录](https://huggingface.co/datasets/Einsia/RoboUniverse-10K/tree/0775b4832b70997eb9b138072566cff5d13b254a)
+- [RoboUniverse-35B-A3B 固定模型版本](https://huggingface.co/Einsia/RoboUniverse-35B-A3B/tree/c62098b3c2b7dc53648ecb1072f5af85083348ef)
