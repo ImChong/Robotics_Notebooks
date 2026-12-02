@@ -543,6 +543,10 @@ op: ingest
 
 - 更新[既有节点](../wiki/entities/paper-hybrid-particle-voxel-dynamics.md)，基于论文、固定源码和 Hub 文件清单替换旧的二手索引与推断时序。
 
+# [2026-12-02] ingest | Roboto Origin V2.0 复刻入口复核
+
+- 更新 [RPO 既有节点](../wiki/entities/roboto-origin.md)：补官方图纸、物料、安装、固件与部署入口，记载 V1/V2 不兼容、主控选择及许可分层。
+
 ## [2026-12-02] ingest | 收录具身探索、动作修正与仿真迁移论文，更新 ATLAS、TGI、MIDAS Hand 和 USB-LiDAR
 
 ## [2026-12-01] ingest | 收录 HumiAct：共享全身 VLA 的人形导航与操作
