@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-02] ingest | 收录 Maco-RL：核对 arXiv v2 全文与官方展示仓库，新增混合任务强化学习详情，区分环境配额、三缓冲区实例采样与评测口径。
+
 ## [2026-12-02] ingest | 收录具身探索、动作修正与仿真迁移论文，更新 ATLAS、TGI、MIDAS Hand 和 USB-LiDAR
 
 ## [2026-12-01] ingest | 收录 HumiAct：共享全身 VLA 的人形导航与操作
