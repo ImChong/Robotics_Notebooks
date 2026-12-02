@@ -13,6 +13,8 @@
 - **G1 复现代码：** [senlanke/mimic](https://github.com/senlanke/mimic) — 归档见 [`sources/repos/senlanke_mimic.md`](../repos/senlanke_mimic.md)
 - **期刊标注：** ACM TOG（预印本阶段以 arXiv 为主）
 - **入库日期：** 2026-04-28（初版）；2026-05-27（扩写完整摘录）
+- **原文复核：** arXiv v3；额外核对 §5.1–5.2、表 5–6、§9–11 与附录 F–G，区分奖励形式、仿真消融与真机范围。
+- **通读：** 已完成
 - **一句话说明：** 在无任务耦合的 MoCap 上预训练**运动扩散模型**并冻结，用 **SDS** 把 ε-预测误差变成可复用的 **SMP 奖励**；下游 RL **不再需要原始数据集**，并可经 **风格条件 / 组合** 派生百种风格先验，质量对标 **AMP** 类对抗模仿。
 
 ## 作者与机构
@@ -103,7 +105,7 @@ r^{\mathrm{smp}} = \exp\left(- w_s \|\hat{\epsilon} - \epsilon\|_2^2 \right)
 - **单 clip 模仿 benchmark（§8.6）：** 无 \(r^g\) 时与 AMP / ASE 等对比。
 - **与 AMP 对比（§8.1 等）：** 多任务上 **normalized return** 与运动质量相当；纯任务奖励（\(w^g=1\)）基线明显更不自然。
 
-## 机器人部署（§11 / Fig. 11）
+## 机器人部署（§9 与附录 F / Fig. 11）
 
 - **Unitree G1** 人形：在仿真训练的控制器经适配后上真机，复现自然 locomotion 类行为（细节与 sim2real 修改见论文 **Robotic Deployment** 与附录）。
 - 知识库工程向复现另见：[smp_suz_tsinghua.md](../repos/smp_suz_tsinghua.md) → [SMP on G1（mjlab）](../../wiki/entities/smp-g1-mjlab.md)。
