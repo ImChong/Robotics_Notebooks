@@ -5,14 +5,16 @@
 - **标题：** HoloMotion-1 Technical Report
 - **缩写：** **HoloMotion-1**
 - **类型：** paper / humanoid motion foundation model / zero-shot whole-body motion tracking
-- **arXiv：** <https://arxiv.org/abs/2605.15336>（HTML：<https://arxiv.org/html/2605.15336v1>）
-- **PDF：** <https://arxiv.org/pdf/2605.15336>
+- **arXiv：** <https://arxiv.org/abs/2605.15336>（[HTML v2](https://arxiv.org/html/2605.15336v2)）
+- **PDF：** <https://arxiv.org/pdf/2605.15336v2>
 - **作者：** Maiyue Chen, Kaihui Wang, Bo Zhang, Xihan Ma, Zhiyuan Yang, Yi Ren, Qijun Huang, Zihao Zhu, Yucheng Wang, Zhizhong Su（Horizon Robotics）
 - **入库日期：** 2026-05-18
-- **再核日期：** 2026-08-20
+- **版本：** arXiv:2605.15336v2，2026-05-19。
+- **核对范围：** 2026-12-02 对照 20 页 PDF 与 HTML v2 全文：背景、§3 任务与模型及序列级优化、§4 系统管线、§5 数据/仿真评测/效率/真机演示、§6–7 结论与展望。未运行原文实验。
+- **通读：** 已完成
 - **一句话说明：** 面向 **零样本全身运动跟踪** 的人形 **运动基础模型**：以 **野外视频重建动作为主、MoCap 与自采动作为辅** 的混合语料规模化训练；策略为 **稀疏 MoE Transformer + KV-cache 推理** 与 **序列级 PPO**，在未见数据集上泛化并在 **无任务特化微调** 下迁移真机。
 
-## 摘要级要点（与 abs 一致）
+## 原文要点
 
 - **数据范式：** **大规模混合运动语料**——**野外视频重建运动**提供主要 **多样性**，**精选 MoCap + 室内自采** 提供 **高保真监督与部署向覆盖**；相对纯 MoCap 训练显著拓宽行为、视角与风格覆盖，但引入重建噪声、域失配与质量不均。
 - **建模：** **大容量时序建模**；**稀疏激活 MoE Transformer**，推理端 **KV-cache** 以满足 **实时闭环** 延迟；**序列级训练策略** 提升长片段上的学习效率（论文报告相对基线在效率与跟踪误差上的大幅改进，具体数字以原文为准）。
