@@ -2,9 +2,10 @@
 type: entity
 project_id: eva-self-improving-embodied-agents
 project: https://roboprobe.org/blog/self-improving-embodied-agents/
+venue: "RoboProbe 官网综述 (2026-11)"
 tags: [embodied-ai, sim2real, tsinghua, pku, hkust-gz, adelaide]
 status: complete
-updated: 2026-12-01
+updated: 2026-12-02
 summary: "EVA 是一套从虚拟智能体走向真机的综述框架：先离线扩展仿真并验证冷启动，再把真机经验反馈给仿真和智能体；论文不宣称已跑通全闭环。"
 related:
   - ../methods/robot-agent-harness.md

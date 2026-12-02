@@ -2,7 +2,7 @@
 type: concept
 tags: [recursive-self-improvement, ai-auto-research, llm-agents, governance, anthropic, scaling]
 status: complete
-updated: 2026-11-21
+updated: 2026-12-02
 related:
   - ../entities/openai-research-acceleration-jagged-frontier.md
   - ../../roadmap/depth-rsi.md
