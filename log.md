@@ -531,6 +531,10 @@ op: ingest
 
 - 收录 [ROBOCON-Legged-Map](../wiki/entities/robocon-legged-map.md)，记录 CPU GLIM、双臂取放与网页时序；严格区分注入真值的 8 箱叠放回放和早期 CPU GLIM 全链记录。
 
+# [2026-12-02] ingest | FMP 人形流匹配运动先验
+
+- 收录 [FMP](../wiki/entities/paper-fmp-humanoid.md)：区分训练期条件投影、网球仿真表和 G1 真机展示；项目页有可交互仿真，尚未释出训练代码。
+
 ## [2026-12-02] ingest | 收录具身探索、动作修正与仿真迁移论文，更新 ATLAS、TGI、MIDAS Hand 和 USB-LiDAR
 
 ## [2026-12-01] ingest | 收录 HumiAct：共享全身 VLA 的人形导航与操作
