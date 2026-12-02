@@ -7,7 +7,7 @@
 
 ## 一、 视觉降噪 (Visual De-cluttering)
 
-- [x] 首页 Hero 英文大标题精简（2026-12-02）：统一为 Title Case「For Humanoid Robots / From Motion Control to Physical AI」，保留原有中文、换行和强调样式；同步补充 `tests/ui-tech-redesign.test.cjs` 中英标题断言。README 不变。
+- [x] 首页 Hero 英文大标题精简（2026-12-02）：统一为 Title Case「Humanoid Robotics / From Motion Control to Physical AI」，保留原有中文、换行和强调样式；同步补充 `tests/ui-tech-redesign.test.cjs` 中英标题断言。README 不变。
 
 - [x] 统一搜索摘要提取与展示：优先使用清洗后的独立摘要，跳过结构标题与代码块，路线首屏导读提取真实学习对象与路径；搜索卡片统一最多三行，按真实溢出显示展开按钮，保留详情页 Markdown。新增摘要提取回归测试。
 
