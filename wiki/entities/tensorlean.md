@@ -5,7 +5,7 @@ project: https://tensorlean.ai/
 code: https://github.com/TensorLean/TensorLean
 tags: [columbia, gpu, ai-infra, formal-verification, lean, ptx, flashattention, deepseek]
 status: complete
-updated: 2026-11-23
+updated: 2026-12-02
 original:
   - ../../sources/sites/tensorlean-certik-announcement.md
   - ../../sources/repos/tensorlean.md
@@ -115,6 +115,8 @@ flowchart TD
 - **阅读覆盖：** 本页健康度“原文已读”仅指已公开、已归档的 CertiK 公告与官方 README，不表示尚未发布的论文与验证器代码已经读完。
 
 ## 关联页面
+
+- [张量渐近谱中的欧几里得几何](./paper-euclidean-tensor-spectrum.md)：选定代数定理的 Lean 证明与可执行 GPU 算子的正确性验证是不同对象。
 
 - [FlashProve：大模型可证明推理](./flashprove.md) — 证明**推理结果与权重承诺的一致性**，而 TensorLean 针对**GPU Kernel 执行正确性**；保证对象不同。
 - [hello-gpu：Profiling 与算子优化](./hello-gpu.md) — 从算子测速与优化走向正确性证据。
