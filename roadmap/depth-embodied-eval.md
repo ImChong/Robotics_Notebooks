@@ -191,6 +191,7 @@ flowchart LR
 - [GM-100（The Great March 100）](../wiki/entities/paper-gm-100.md) — RHOS AI 100 项真实双臂长尾细粒度任务；用 SR/PSR 拆解完整成功与子目标进度，注意 Cobot Magic 100 项与 Xtrainer 前 10 项的本体/协议差别。
 - [首届蚂蚁灵波具身大模型挑战赛（2026）](../wiki/entities/robbyant-embodied-ai-challenge-2026.md) — Stage 3 的标准化 50 任务赛事案例：统一 LingBot-VLA 2.0，仅 clean 训练、clean/randomized 双设置测试；线下真机决赛与仿真成绩分开记账。
 - [RoboPRO](../wiki/entities/paper-robopro-2611-26971.md) — 80 项双臂任务，按危险接触区分 SR、CR 与 HSR，系统检查障碍密度及视觉、语言、物体扰动。
+- [LADDER](../wiki/entities/paper-ladder-long-horizon-benchmark.md) — 同场景内子目标 1–10 级长程压力测试；分开记录完整成功与部分进度，并区分按回合聚合的论文总分和三套件等权榜单。与按四难度级校准的 ManiLadder 不同。
 - [ManiLadder](../wiki/entities/paper-maniladder-manipulation-benchmark.md) — Stage 3 将 112 项操作任务按四难度级及任务族校准，用 AL@50 暴露平均成功率无法体现的能力短板（[官方代码](https://github.com/HeegerGao/ManiLadder-Benchmark) MIT 开源，依赖 `genesis-maniladder` CUDA 分支，与 HF 数据/模型均已公开，复测须对齐 50 回合与峰值口径）
 - [RoboWild（XLANG Lab）](../wiki/entities/paper-robowild.md) — Stage 3 的 VLM-工具调用长程操作压力测试：38 个复杂仿真场景、341 个任务–本体组合，区分 ReAct 加权成功率与抓取/接触恢复和安全副作用；官方论文 PDF 尚待读，非真机成绩。
 - [Harness VLA](../wiki/entities/paper-harness-vla.md) · [StarVLA-α](../wiki/entities/paper-starvla-alpha.md) — 分别核对记忆条件、任务覆盖与聚合权重，以及单基准/联合训练、成功率/进度分的区别。
