@@ -6835,6 +6835,23 @@ a.kb-chat-citation-passage:hover {
   color: var(--ink-muted);
 }
 
+@media (max-width: 1420px) {
+  :root[lang="en"]:not([data-ui="classic"]) .kbd-hint {
+    display: none;
+  }
+  :root[lang="en"]:not([data-ui="classic"]) .header-start {
+    gap: 14px;
+  }
+  :root[lang="en"]:not([data-ui="classic"]) .main-nav a {
+    padding: 0 7px;
+    font-size: 0.8125rem;
+  }
+  :root[lang="en"]:not([data-ui="classic"]) .main-nav a::after {
+    left: 7px;
+    right: 7px;
+  }
+}
+
 @media (max-width: 1320px) {
   :root:not([data-ui="classic"]) .kbd-hint {
     display: none;
@@ -6845,10 +6862,17 @@ a.kb-chat-citation-passage:hover {
   :root[lang="en"]:not([data-ui="classic"]) .mobile-menu-toggle {
     display: inline-flex;
   }
+  :root[lang="en"]:not([data-ui="classic"]) .site-title {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }
 @media (min-width: 1321px) {
-  :root[lang="en"]:not([data-ui="classic"]) .mobile-nav-sheet,
-  :root[lang="en"]:not([data-ui="classic"]) .mobile-nav-sheet.is-open {
+  :root[lang="en"]:not([data-ui="classic"]) .site-header:not(.is-nav-collapsed) ~ .mobile-nav-sheet,
+  :root[lang="en"]:not([data-ui="classic"]) .site-header:not(.is-nav-collapsed) ~ .mobile-nav-sheet.is-open {
     display: none;
   }
 }
@@ -6886,10 +6910,27 @@ a.kb-chat-citation-passage:hover {
   }
 }
 @media (min-width: 1121px) {
-  :root:not([lang="en"]):not([data-ui="classic"]) .mobile-nav-sheet,
-  :root:not([lang="en"]):not([data-ui="classic"]) .mobile-nav-sheet.is-open {
+  :root:not([lang="en"]):not([data-ui="classic"]) .site-header:not(.is-nav-collapsed) ~ .mobile-nav-sheet,
+  :root:not([lang="en"]):not([data-ui="classic"]) .site-header:not(.is-nav-collapsed) ~ .mobile-nav-sheet.is-open {
     display: none;
   }
+}
+
+:root:not([data-ui="classic"]) .site-header.is-nav-measuring * {
+  transition: none !important;
+}
+:root:not([data-ui="classic"]) .site-header.is-nav-collapsed .main-nav {
+  display: none;
+}
+:root:not([data-ui="classic"]) .site-header.is-nav-collapsed .mobile-menu-toggle {
+  display: inline-flex;
+}
+:root:not([data-ui="classic"]) .site-header.is-nav-collapsed .site-title {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 @media (max-width: 767px) {

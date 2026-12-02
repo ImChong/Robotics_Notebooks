@@ -400,5 +400,13 @@
 
 - [x] 修复移动端 `docs/graph.html` 2D 视图下社区胶囊标签仅沿纵轴无界堆叠导致挤成一条长竖列、飘出点云并遮挡底部提示条的问题：`docs/graph-page.js` 新增 `layoutCommunityLabels2D(items, opts)`，结合视口紧凑度按社区规模保留字号层级、以椭圆多环外扩搜索双向避让（含长宽比惩罚防止纵向拉长）、将总览阶段标签约束在点云包络与视口内并随缩放自动释放次级社区标签（选中社区始终保留）；同步在 `runStabilizedLayout2D` 触屏默认连接数 Top N 首屏及窄屏缩放/滑块回调中优先调用 `fitToVisibleNodes`，并在视口尺寸变化时重算 2D 社区标签位置。新增 `tests/graph-2d-community-labels.test.cjs`，并通过 headless Chrome 验证 390×844 / 375×667 移动端深浅色（默认 Top-500 17/20 标签、全图 11/20、放大 20/20，零重叠、零溢出）与 1440×900 桌面端（20/20 标签、零重叠）。
 
+## 2026-12-02 英文版顶栏窄屏防重叠修复
+
+- [x] 修复英文版（`html[lang="en"]`）默认 Tech 样式顶栏在窄桌面视口（`1321px–1400px`）下 `.main-nav` 末项 `Discovery` 与 `.header-right` 首个 `GitHub` 链接重叠（原实测 `1321px` 重叠 `-75px`、`1360px` 重叠 `-36px`、`1390px` 重叠 `-6px`）及放大根字号场景下固定断点无法保护的问题：
+  - 统一精简英文主导航首项为 `Gateways`（`docs/home-i18n.js` 与 `docs/discovery.js`），与 `01 / GATEWAYS`、`Explore Gateways` 及中文版两字导航对齐；
+  - `docs/style.css` 新增 `@media (max-width: 1420px)` 英文紧凑档（隐藏 `.kbd-hint`、收紧 `.header-start` 与 `.main-nav a` 间距及字号），并在 `@media (max-width: 1320px)` 补齐 `.site-title` 省略号截断，同时支持 `.site-header.is-nav-collapsed` / `.is-nav-measuring` 与抽屉联动；
+  - `docs/main.js` 的 `setupMobileNavSheet()` 接入基于 `ResizeObserver(.header-inner)` 与 `MutationObserver`（`lang`/`data-ui`/异步 `#sponsorToggle`/导航文本）的内联行溢出与碰撞兜底守卫（`MIN_NAV_GAP = 12`），在窄宽或放大字号（如 `18px`）导致导航无法容纳时自动折叠为汉堡菜单并在回宽后关闭已开抽屉；
+  - 新增 `tests/en-header-narrow-layout.test.cjs` 并同步 `tests/discovery-page.test.cjs`；通过 `npm run lint:js`、`npm run test:frontend`（301/301）及 headless Chrome 覆盖 `360px–1500px`（`index.html` 与 `discovery.html` 中英双语 × Tech/Classic 零重叠、`Discovery`→`GitHub` 间距 `58px–168px`）及 `18px` 根字号自动折叠验证。
+
 
 

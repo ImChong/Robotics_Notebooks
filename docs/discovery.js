@@ -71,7 +71,7 @@
       main_nav_aria: 'Main navigation',
       mobile_nav_aria: 'Mobile navigation',
       nav_top: 'Top',
-      nav_start: 'Starting points',
+      nav_start: 'Gateways',
       nav_search: 'Search',
       nav_latest: 'Latest',
       nav_hubs: 'Hubs',
