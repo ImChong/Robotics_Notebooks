@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-02] ingest | LingBot-Navi：收录跨请求空间记忆与场景导航
+
 ## [2026-12-02] lint | 修复 LingBot-Map 方法页健康度：补齐已通读一手论文及阅读骨架，校正缓存增长和硬件性能口径，区分初版与 2.0
 
 ## [2026-12-02] ingest | 收录 Maco-RL：核对 arXiv v2 全文与官方展示仓库，新增混合任务强化学习详情，区分环境配额、三缓冲区实例采样与评测口径。
