@@ -2,9 +2,10 @@
 type: method
 tags: [3d-reconstruction, foundation-model, transformer, slam, streaming-perception]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-02
 related:
   - ../entities/paper-lingbot-map.md
+  - ../entities/paper-lingbot-map-v2.md
   - ../entities/paper-sure-map.md
   - ../queries/robot-perception-stack-selection-loop.md
   - ../concepts/state-estimation.md
@@ -14,6 +15,8 @@ related:
   - ../entities/sceneverse-pp.md
   - ../entities/paper-glob3r.md
   - ../entities/paper-slamformer-infinity.md
+original:
+  - ../../sources/papers/lingbot_map_arxiv_2604_14141.md
 sources:
   - ../../sources/repos/lingbot-map.md
   - ../../sources/papers/lingbot_map_arxiv_2604_14141.md
@@ -21,16 +24,16 @@ sources:
   - ../../sources/sites/lingbot-map-github-io.md
   - ../../sources/sites/businesswire-lingbot-map-2026-04-16.md
   - ../../sources/papers/sure_map_arxiv_2609_15795.md
-summary: "LingBot-Map 是面向流式单目视频的前馈 3D 基础模型：Geometric Context Attention 用锚点接地、局部稠密窗口与轨迹记忆统一长程几何一致性，Paged KV（FlashInfer）支撑万帧级近似常数每帧推理。"
+summary: "LingBot-Map 是面向流式单目视频的前馈 3D 基础模型：Geometric Context Attention 用锚点接地、局部稠密窗口与轨迹记忆统一长程几何一致性，在论文测试中，Paged KV（FlashInfer）支撑万帧级流式推理；保留的轨迹 token 仍随历史增长。"
 ---
 
-# LingBot-Map (Streaming 3D Reconstruction Foundation Model)
+# LingBot-Map：流式三维重建（Streaming 3D Reconstruction）
 
 **LingBot-Map** 是一种新型的 3D 基础模型，旨在解决从连续视频流中进行高效、鲁棒的**流式 3D 重建**问题。
 
 ## 一句话定义
 
-LingBot-Map 采用前馈式 Transformer 架构，在单一框架内用 **Geometric Context Attention（GCA）** 显式维护 **锚点上下文、位姿参考窗口、轨迹记忆**，将坐标接地、局部稠密几何与长程漂移校正统一到可学习的注意力掩码中；推理侧结合 **Paged KV Cache（FlashInfer）**，在官方设定下报告约 **20 FPS**（518×378）并支持 **>10,000 帧** 量级的稳定流式推理（仍受训练时视频 RoPE 长度与工程 keyframe/window 策略约束）。
+第一代 LingBot-Map 用前馈式 Transformer 从连续单目图像估计相机位姿与稠密几何。几何上下文注意力（GCA）把起始锚点、最近的稠密观测与更早的紧凑轨迹记忆分开保存，配合分页 KV 缓存降低长序列推理开销。
 
 ## 英文缩写速查
 
@@ -102,14 +105,20 @@ flowchart LR
 - **Pose-reference window**：保留最近若干帧的**完整 image token**，提供稠密视觉重叠以稳定局部配准；训练中对窗口内帧对施加**相对位姿损失**以强化局部轨迹一致。
 - **Trajectory memory**：对更早帧丢弃高维 image token，仅保留少量与位姿/轨迹相关的紧凑 token，并施加时序位置编码，用于**抑制长程漂移**。
 
-**Paged KV Cache**：GCA 将每帧新增 token 量控制在远小于「因果全历史 attention」的增长率；实现上采用 **FlashInfer** 的 paged 布局，减少滑动窗口与轨迹淘汰导致的整块缓存重分配开销（论文 §3.4 给出与 PyTorch 基线的 FPS 对比叙述）。
+**历史状态不会严格恒定。** [论文 v3 §3.2](https://arxiv.org/html/2604.14141v3#S3.SS2) 的复杂度模型中，设锚点数为 $n$、局部窗为 $k$、每帧图像 token 为 $M$、总帧数为 $T$，则上下文为 $(n+k)M+6T$。窗口外不再保留全部图像 token，但每个仍保留在记忆中的历史帧有 6 个上下文 token。FlashInfer 的分页管理降低缓存操作开销，不改变这个增长项。
 
-## 工程部署要点与局限（以官方 README 为准）
+## 工程实践
 
-- **训练 RoPE 与 KV 长度**：README 说明训练使用约 **320** 个视图上的 video RoPE；当 KV 缓存中存留的视图超过该范围时，质量可能下降，需通过 **`--keyframe_interval`** 仅缓存关键帧，或切换到 **`--mode windowed`** 滑动窗口（并配合 **`--overlap_keyframes`** 保持跨窗对齐）。
-- **最远距离与状态重置**：方法默认不做状态重置；超过训练分布中最长距离时可能需要显式重置或窗口化，若出现位姿坍塌应优先尝试 windowed / 调整 keyframe。
-- **依赖栈**：交互 demo 依赖 **PyTorch**；推荐组合与 **NVIDIA Kaolin** 预编译轮绑定（README 强调 **torch 2.8.0 + cu128** 以简化离线渲染管线）；长序列 demo 数据集见 Hugging Face **`robbyant/lingbot-map-demo`**。
-- **媒体通稿数字**：第三方新闻稿中的倍数对比应以**论文表格与官方基准脚本**复核，避免单独依赖 PR 叙述。
+- **帧数与缓存视图数分开看。** 官方 README 说明视频 RoPE 训练覆盖 320 个视图。流式 `--keyframe_interval` 会让非关键帧继续输出预测、但不进入持续缓存；和 `--stride` 在输入侧直接跳帧不同。
+- **长序列先测流式，再试窗口。** 先按目标帧率固定输入采样与关键帧间隔；出现位姿坍塌，再对比 `--mode windowed`，用 `--overlap_keyframes` 配置重叠参考。记录每窗的 ATE、显存峰值、丢帧与接缝处位姿跳变。
+- **性能数字带条件。** [论文 v3 表 9](https://arxiv.org/html/2604.14141v3#S6.T9) 的 Oxford Spires 在 518×378、8 锚点和 64 局部窗设定下，为 H800 约 20 FPS、RTX 4090 约 12 FPS。这是该评测设置的推理速度，不是相机采集到点云发布的端到端时延。本次未运行 GPU。
+- 官方 `demo.py` 提供 Viser 交互，`demo_render/batch_demo.py` 用于批量渲染。源码调用图与 FlashInfer/SDPA 分支见[初版论文实体页](../entities/paper-lingbot-map.md#源码运行时序图)。
+
+## 局限与风险
+
+- 默认流式模式不做状态重置。万帧演示不代表任意距离、任意场景或几何退化条件下稳定；跨窗对齐也不等于全局回环优化。
+- 没有在初版中引入主动回写历史关键帧的 **Geometric Context Reconsolidation**。这一机制属于 [LingBot-Map 2.0](../entities/paper-lingbot-map-v2.md)，不要把两版结果或运行入口混用。
+- 单目估计的位姿与尺度应用到机器人之前，应与可靠参考对齐，并单独检查遮挡和快速运动时的漂移；点云可视化不能替代定位和避障验收。
 
 ## 与其他方法的关系
 
@@ -152,6 +161,7 @@ flowchart LR
 
 - [Robbyant（蚂蚁灵波）](../entities/robbyant.md) — 发布方公司页：Map 在 LingBot 栈中的空间智能层
 - [LingBot-Map（论文实体页）](../entities/paper-lingbot-map.md) — arXiv:2604.14141 / ECCV 2026 oral
+- [LingBot-Map 2.0（论文实体页）](../entities/paper-lingbot-map-v2.md) — 上层可双向重整合选定历史关键帧；不是初版 GCA 的运行开关。
 - [Glob3R（全局 SfM + 3D 基础模型）](../entities/paper-glob3r.md) — 离线高精度对照
 - [VGG-T³（线性时间离线 VGGT）](../entities/paper-vgg-ttt.md) — 千图级前馈 pointmap / 查询定位对照
 - [R³（相对回归流式重建）](../entities/paper-r3-relative-regression.md) — DA3 + 成对相对位姿 + keyframe bank 对照
@@ -176,7 +186,7 @@ flowchart LR
 ## 推荐继续阅读
 
 - [LingBot-Map 论文实体页](../entities/paper-lingbot-map.md)
-- [Geometric Context Transformer for Streaming 3D Reconstruction（arXiv:2604.14141）](https://arxiv.org/abs/2604.14141)
+- [Geometric Context Transformer for Streaming 3D Reconstruction（arXiv v3 全文）](https://arxiv.org/html/2604.14141v3)
 - [LingBot-Map 项目页](https://technology.robbyant.com/lingbot-map)（主站；[github.io 镜像](https://robbyant.github.io/lingbot-map/) 截至 2026-09-11 404）
 - [Robbyant/lingbot-map（官方代码）](https://github.com/Robbyant/lingbot-map)
 - [robbyant/lingbot-map（HF 权重）](https://huggingface.co/robbyant/lingbot-map)
