@@ -555,6 +555,10 @@ op: ingest
 
 - 核对 [SMP 方法页](../wiki/methods/smp.md) 的直接关联节点，补齐 6 页阅读结构或原文证据，不改节点身份与关联范围。
 
+# [2026-12-02] ingest | Sequential Dexterity：长程灵巧操作的技能交接
+
+- 新增 [Sequential Dexterity](../wiki/entities/paper-sequential-dexterity.md) 论文节点，对照 CoRL 定稿与官方源码，区分论文机制、公开仿真入口和真机证据。
+
 ## [2026-12-02] ingest | 收录具身探索、动作修正与仿真迁移论文，更新 ATLAS、TGI、MIDAS Hand 和 USB-LiDAR
 
 ## [2026-12-01] ingest | 收录 HumiAct：共享全身 VLA 的人形导航与操作
