@@ -26,7 +26,7 @@ sources:
   - ../../sources/blogs/wechat_pinkrobot_off_on_policy_rl_evolution_2026-09-15.md
   - ../overview/deep-rl-off-on-policy-evolution.md
 summary: "Policy Optimization 汇总 PPO、SAC、TD3 等主流策略更新方法，是机器人 RL 的算法核心。"
-updated: 2026-11-22
+updated: 2026-12-02
 ---
 
 # Policy Optimization
@@ -218,6 +218,8 @@ SAC 常用于：
 - **ingest 档案：** [sources/papers/intentional_streaming_rl.md](../../sources/papers/intentional_streaming_rl.md)
 
 ## 关联页面
+
+- [Maco-RL](../entities/paper-maco-rl.md)：软件智能体长期交互的跨域策略优化，按环境配额混合更新，并独立按任务掌握程度分配采样预算。
 
 - [稳定 LLM 强化学习：MiniRL / IS / MoE Routing Replay](../entities/paper-stabilizing-rl-with-llms.md) — 训练—推理分布偏差与策略陈旧的另一种形式化；论文验证对象是语言模型数学推理而非机器人运控。
 - [PPO（Proximal Policy Optimization）](./ppo.md) — clip 代理目标的 on-policy 主力算法
