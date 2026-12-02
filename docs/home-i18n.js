@@ -50,7 +50,7 @@
     '03 / 近期变更': '03 / LATEST',
     '04 / 核心枢纽': '04 / HUBS',
     '持续更新的机器人技术栈地图': 'An evolving robotics knowledge map',
-    '面向人形机器人': 'Humanoid Robotics', '运动控制的知识入口': 'humanoid motion control',
+    '面向人形机器人': 'For Humanoid Robots', '运动控制的知识入口': 'humanoid motion control',
     '从运动控制到': 'From Motion Control to ', '物理智能': 'Physical AI',
     '先选一个入口，沿': 'Choose a starting point and explore',
     '路线、图谱、模块、论文': 'roadmaps, graphs, modules and papers', '逐步深入。': 'step by step.',
