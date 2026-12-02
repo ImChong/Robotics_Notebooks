@@ -138,6 +138,7 @@ test('homepage and discovery share unified 2-char header/mobile nav links, i18n,
   discoveryDom.window.close();
 
   const homeI18n = readDoc('home-i18n.js');
+  assert.ok(homeI18n.includes("'入口': 'Gateways'"));
   assert.ok(homeI18n.includes("'研究发现': 'Discovery'"));
   assert.ok(homeI18n.includes("'发现': 'Discovery'"));
   assert.ok(homeI18n.includes("'枢纽': 'Hubs'"));
@@ -246,8 +247,8 @@ test('ledger rows, hover/focus detail popover, inline drawer, category filters, 
   assert.equal(w.document.getElementById('discovery-sources-heading').textContent, 'Recommended Websites');
   assert.equal(w.document.getElementById('uiStyleToggle').textContent, 'Classic');
   assert.deepEqual(
-    Array.from(w.document.querySelectorAll('.site-header .main-nav a')).slice(-4).map((a) => a.textContent.trim()),
-    ['Hubs', 'Graph', 'Trends', 'Discovery'],
+    Array.from(w.document.querySelectorAll('.site-header .main-nav a')).map((a) => a.textContent.trim()),
+    ['Gateways', 'Search', 'Latest', 'Hubs', 'Graph', 'Trends', 'Discovery'],
   );
   assert.match(w.document.querySelector('footer.footer').textContent, /Chong Liu/);
   dom.window.close();
