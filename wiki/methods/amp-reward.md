@@ -4,6 +4,7 @@ tags: [rl, imitation-learning, gan, motion-prior, humanoid]
 status: complete
 updated: 2026-12-01
 related:
+  - ../entities/paper-fmp-humanoid.md
   - ../overview/jason-peng-flexible-motion-skill-learning.md
   - ../entities/mimickit.md
   - ../entities/protomotions.md
@@ -149,6 +150,8 @@ $$
 其中 $c_j$ 是第 $j$ 个身体部位的接触状态（0 或 1）。该项强制机器人在特定的动作阶段（如搬箱子的抓取瞬间）保持与专家一致的物理接触。
 
 ## 参考来源
+
+- [FMP](../entities/paper-fmp-humanoid.md)：冻结流匹配模型，把策略运动投影成显式跟踪参考，可与 AMP 的判别器奖励对照。
 
 - [sources/papers/motion_control_projects.md](../../sources/papers/motion_control_projects.md) — 飞书公开文档《开源运动控制项目》总结。
 - [wechat_human_five_jason_peng_flexible_motion_skills.md](../../sources/blogs/wechat_human_five_jason_peng_flexible_motion_skills.md) — Peng 对对抗 IL 任务/风格分解与组合泛化的讲者归纳
