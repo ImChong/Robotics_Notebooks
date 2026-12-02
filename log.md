@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-02] lint | 修复 HoloMotion 现有节点健康度：通读初代报告 v2，补齐阅读骨架及 1 / 1.5 / 2 的版本边界
+
 ## [2026-12-02] ingest | 收录 HoloMotion-1.5 与三阶段全身跟踪评测口径
 
 ## [2026-12-02] ingest | 收录 OpenAI 张量渐近谱的欧几里得几何，区分共享位价格、证明路线及 Lean 形式化范围
