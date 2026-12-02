@@ -563,6 +563,10 @@ op: ingest
 
 - 新增 [Amazon Ergo](../wiki/entities/amazon-ergo.md) 模型详情与官方资料归档，区分活跃参数、权重存储、部署预算与许可范围。
 
+# [2026-12-02] ingest | Latent Forcing：双调度像素扩散
+
+- 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
+
 ## [2026-12-02] ingest | 收录具身探索、动作修正与仿真迁移论文，更新 ATLAS、TGI、MIDAS Hand 和 USB-LiDAR
 
 ## [2026-12-01] ingest | 收录 HumiAct：共享全身 VLA 的人形导航与操作
