@@ -409,7 +409,7 @@ test('homepage Hero tech actions follow ordered anchors and translate in English
   dom.window.localStorage.setItem('robotics-home-language', 'en');
   dom.window.eval(homeI18nJs);
 
-  assert.equal(title.childNodes[0].nodeValue, 'Humanoid Robotics');
+  assert.equal(title.childNodes[0].nodeValue, 'For Humanoid Robots');
   assert.equal(title.querySelector('br').nextSibling.nodeValue, 'From Motion Control to ');
   assert.equal(title.querySelector('span').textContent, 'Physical AI');
   assert.equal(links[0].querySelector('span[data-home-copy]')?.textContent.trim(), 'Explore Gateways');
