@@ -69,7 +69,7 @@ HoloMotion 是地平线的人形全身控制栈。本页以 [HoloMotion-1 技术
 |---|---|---|
 | HoloMotion-1 | [技术报告 v2](https://arxiv.org/html/2605.15336v2) | 本页模型、主要结果与初代系统流程的原文；论文修订号 v2 不是 HoloMotion-2。 |
 | HoloMotion-1.5 | [独立报告](https://arxiv.org/abs/2611.39976) | 扩大动作语料并降低跟踪模型的训练成本；不要套用到初版的五数据集评测口径。 |
-| HoloMotion-2 | [独立报告](https://arxiv.org/abs/2611.41643) | 统一单点、多点与全身指令。报告已公开；官方仓仍将新版 SuperMimic 训练实现标作待发布，不等于没有旧版公开组件。 |
+| HoloMotion-2 | [HoloMotion-2 论文详情](./paper-holomotion-2.md) | 统一单点、多点与全身指令。报告已公开；官方仓仍将新版 SuperMimic 训练实现标作待发布，不等于没有旧版公开组件。 |
 
 ## 核心机制（提炼）
 

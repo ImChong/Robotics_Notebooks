@@ -127,6 +127,7 @@ flowchart LR
 - [ZEST](../wiki/entities/paper-zest.md)（Science Robotics 2026，RAI Institute × Boston Dynamics）— 用 ViCap（视频到动捕）当天出参考、极简观测/奖励配方跨 100 kg Atlas / 35 kg G1 / 12-DoF Spot 复用；全尺寸 Atlas 首次稳定做出膝/肘/躯干贴地多接触技能（爬行、前滚、地板舞）；确认未开源
 - [HumanTracker](../wiki/entities/paper-humantracker.md) — 四族光学跟踪基准 + HumanScore，把参考表示/rollout 记账/终止准则钉死统一评测 GMT/TWIST2/SONIC/Humanoid-GPT；族均衡对齐率 90.83%，比最强单条解析诊断高约 6.8 点；评测代码已开源，153h/25K 数据集待发布
 - [GigaBrain-WBC-0.5](../wiki/entities/paper-gigabrain-wbc-0-5.md) — 首个 humanoid Behavior World Model：因果 Transformer 联合预测 action/state/next-command GMM，自动 3D terrain 标注 + 在线 Mahalanobis retract；Terrain SR 81.3%、Fall recovery 99.3%；官方代码 [open-gigaai/giga-brain-wbc](https://github.com/open-gigaai/giga-brain-wbc) 已开源（Apache-2.0，含 G1 29-DoF / Maker L01 训练、ONNX 导出与 MuJoCo 评测）
+- [HoloMotion-2](../wiki/entities/paper-holomotion-2.md) — 同一执行器兼容稀疏与稠密定时位姿；对比蒸馏与可微世界模型闭环更新，并区分 v2.0 可运行预览和 v2.1 报告。
 - [SuperMimic](../wiki/entities/paper-supermimic.md) — 动作跟踪策略与可微世界模型联合训练，短时想象 rollout + 解析梯度降低大规模人形全身控制的训练算力
 - [DynaMimic](../wiki/entities/paper-dynamimic.md) — 以接触力监督和刚体积分替代直接状态转移，对比分离的全局与根相对误差。
 - [InstantTrack](../wiki/entities/instanttrack.md) — G1 全身动作跟踪的单卡吞吐优化；用 40 段同集评估区分每秒迭代、连续达标与未见动作泛化。
