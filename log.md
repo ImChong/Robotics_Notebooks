@@ -567,6 +567,12 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-02] ingest | 复核 RoboUniverse-10K 官方评测代码、公开模型与 500 项留出清单
+
+## [2026-12-02] ingest | 收录 WB-RSI：人形全身操作的经验复用、主动感知和视觉预测
+
+## [2026-12-02] ingest | 补齐 ScientistTwo 论文原文、实验分母与公开材料核验
+
 ## [2026-12-02] ingest | 收录 Nex-N3-266B-Base 官方架构规格与待发布边界
 
 ## [2026-12-02] ingest | 收录古月居强化学习工程实践：环境契约、训练验收与 ROS 2 安全接入
