@@ -2,7 +2,7 @@
 type: task
 tags: [vln, navigation, embodied-ai, vision-language, matterport]
 summary: "视觉–语言导航（VLN）要求智能体在三维环境中依据自然语言指令执行一系列离散或连续动作到达目标，是连接语言理解与空间运动规划的基准任务。"
-updated: 2026-11-29
+updated: 2026-12-02
 status: complete
 related:
   - ../entities/paper-agentic-2609-27720.md
@@ -300,6 +300,8 @@ flowchart LR
 [SuperMap](../entities/paper-supermap.md)（CMU AirLab，RSS 2026）用高频几何 SLAM 与异步开放词汇感知维护物体身份、空间关系和时间历史，为语言导航提供查询式 4D 场景图。截至 2026-10-02，官方仓库已公开，但可运行源码待发布。
 
 ## 关联页面
+
+- [LingBot-Navi](../entities/paper-lingbot-navi.md)：局部重建块上的 3D 视觉 token 复用，区分目标预测、路点生成与运动执行，以及请求和整段的成功率。
 
 - [LeadVLA](../entities/paper-leadvla.md) — 将给定路线和指定人的响应分开，补足领路任务的距离、队形与同伴完成评测。
 
