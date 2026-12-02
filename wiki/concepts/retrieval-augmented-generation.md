@@ -2,7 +2,7 @@
 type: concept
 tags: [rag, retrieval, llm, grounding, knowledge-base, agent, vlm, nlp]
 status: complete
-updated: 2026-11-23
+updated: 2026-12-02
 summary: "RAG（Retrieval-Augmented Generation）在生成前从外部知识库检索相关片段再条件生成，用可更新、可溯源的非参数记忆补足 LLM 参数化知识，是 agent grounding、VLM 约束与 LLM Wiki 对照范式的共同基座。"
 original:
   - ../../sources/papers/lewis_rag_neurips_2020.md
@@ -129,6 +129,8 @@ flowchart LR
 - **与 LLM Wiki 的分工：** RAG 适合 **大语料、低频更新、 ad-hoc 问答**；本库 wiki 适合 **高频交叉引用、综合洞见、强制溯源**——二者可组合（wiki 作 RAG 索引源，且质量高于 raw chunk）。
 
 ## 关联页面
+
+- [VLM 记忆综述](../entities/paper-memory-in-vision-language-models.md)：把多模态 RAG 放到记忆检索这一操作中，区分存储位置、跨会话复用与动作执行结果。
 
 - [LLM Wiki（Karpathy 模式）](../concepts/llm-wiki-karpathy.md) — 预编译知识 vs 查询时 RAG
 - [幻觉作为计算边界（AAAI 2026）](../entities/paper-hallucination-computational-boundary.md) — 理想 Oracle 只证明特定形式化构造的零误差；实际 RAG 仍须验证检索质量、事实正确性与生成忠实度
