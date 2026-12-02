@@ -14,6 +14,9 @@ sources:
 related:
   - ../concepts/field-oriented-control.md
   - ../concepts/can-bus-protocol.md
+  - ../methods/mit-joint-impedance-mode-tuning.md
+  - ../methods/joint-actuator-parameter-identification.md
+  - ../queries/actuator-drive-chain-selection-loop.md
   - ../comparisons/open-source-qdd-actuator-projects.md
   - ./internal-cycloidal-actuator.md
 ---
@@ -90,6 +93,9 @@ sequenceDiagram
 ## 关联页面
 
 - [磁场定向控制](../concepts/field-oriented-control.md)；[CAN 总线协议](../concepts/can-bus-protocol.md)
+- [MIT 关节阻抗模式参数整定](../methods/mit-joint-impedance-mode-tuning.md)：理解位置、速度误差和前馈力矩如何共同形成关节力矩目标；不直接照搬其他电机的参数。
+- [关节执行器参数辨识](../methods/joint-actuator-parameter-identification.md)：从单点峰值演示进一步区分摩擦、反射惯量与传动影响；KRC 本次未做这些辨识。
+- [执行器驱动链选型闭环](../queries/actuator-drive-chain-selection-loop.md)：按负载、温升和可靠性约束比较驱动链方案。
 - [开源 QDD 执行器对比](../comparisons/open-source-qdd-actuator-projects.md)
 - [力矩电机设计纵深路线 Stage 6](../../roadmap/depth-torque-motor-design.md)：从裸电机试验进入整关节台架验收。
 
