@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-02] ingest | 收录 Nex-N3-266B-Base 官方架构规格与待发布边界
+
 ## [2026-12-02] ingest | 收录古月居强化学习工程实践：环境契约、训练验收与 ROS 2 安全接入
 
 ## [2026-12-02] ingest | 收录 HoloMotion-2 技术报告：稀疏至稠密全身执行、可微世界模型后训练与 v2.1 发布边界
