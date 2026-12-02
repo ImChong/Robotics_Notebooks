@@ -2,141 +2,149 @@
 type: entity
 tags: [paper, benchmark, long-horizon, manipulation, orchestration, vlm-agent, simpler-env, widowx, franka, nvidia]
 status: complete
-updated: 2026-10-17
+updated: 2026-12-02
 project_id: ladder-long-horizon-benchmark
 arxiv: "2610.18053"
 code: https://github.com/insait-institute/ladder
-project: https://ladder.insait.ai/
+project: https://ladderrobotics.ai/research
+original:
+  - ../../sources/papers/ladder_arxiv_2610_18053.md
 related:
   - ../concepts/simulation-evaluation-infrastructure.md
   - ../concepts/sim-vs-real-eval-gap.md
   - ../methods/hierarchical-reinforcement-learning.md
   - ../methods/vla.md
+  - ./paper-maniladder-manipulation-benchmark.md
 sources:
   - ../../sources/papers/ladder_arxiv_2610_18053.md
   - ../../sources/sites/ladder-project.md
   - ../../sources/repos/ladder-insait.md
-summary: "LADDER（arXiv:2610.18053）：同一环境内子目标数 1 到 10 递增的长程操作基准，145 任务、三个仿真套件、WidowX/Franka 两种本体；低层策略单子目标 85.4%、5 子目标 0%，编排后总体最高约 62%，主要瓶颈在低层执行而非高层规划；项目页列出代码与 HF，但 GitHub 链接实测 404。"
+summary: "LADDER（arXiv:2610.18053）在三个桌面仿真套件构建 145 项任务，按 1–10 个子目标观察长程衰减，并区分子目标进度、完整任务成功与高层编排代价；代码、Bridge 基线和评测回合公开。"
 ---
 
-# LADDER：把「任务长度」单独拎出来的长程操作基准
+# LADDER：长程机器人操作基准（A Long-Horizon Robot Manipulation Benchmark）
 
-**LADDER 在同一环境里让任务的子目标数从 1 逐级增到 10，把"horizon"作为唯一变量，用来比较学习型低层策略与高层编排（文本子目标、工具选择）到底是规划还是执行在拖后腿。**
+## 一句话定义
 
-论文 *LADDER*（[arXiv:2610.18053](https://arxiv.org/abs/2610.18053)，[项目页](https://ladder.insait.ai/)，[代码](https://github.com/insait-institute/ladder)）。
+LADDER 在相同场景和任务类别中逐级增加子目标，检验低层策略接收完整指令、接收分步子目标或由高层智能体直接编排工具时，完整成功率与部分进度如何随任务变长而变化。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| VLM | Vision-Language Model | 充当高层编排器，分解指令并判断子目标是否完成 |
-| PSP-Agent | （全称未核实） | 作者提出的工具选择编排 agent，论文对照系统之一 |
-| LADDER-Lite | LADDER 精简子集 | 10 任务子集，用于比较更多闭源模型 |
-
-## 为什么重要
-
-- 现有基准没有把 horizon 隔离成变量；同一环境里逐步加物体后，能直接读出「成功率随长度掉多快」。
-- 低层策略 1 个子目标 85.4%、5 个子目标 0.0%，说明长程失败是组合性的，不是单步能力不够。
-- 把 VLM 规划与执行拆开评估，对做分层系统（见 [分层 RL](../methods/hierarchical-reinforcement-learning.md)）的人给出可操作的瓶颈定位。
+|---|---|---|
+| VLM | Vision-Language Model | 做任务分解、场景跟踪及子目标验证 |
+| VLA | Vision-Language-Action | 该基准的学习型低层执行器类别 |
+| PSP-Agent | Plan-See-Pick Agent | 作者实现的工具选择编排系统 |
+| SR | Success Rate | 完成全部目标和约束的回合比例 |
 
 ## 核心信息
 
 | 项 | 内容 |
-|----|------|
-| **机构** | INSAIT（Institute for Computer Science, Artificial Intelligence and Technology）；NVIDIA（Jonathan Tremblay），项目页署名 |
-| **平台** | 三个仿真套件 SimplerEnv-Long、RobotArena-∞-Long、RoboLab-Long；WidowX 与 Franka；真机为 Franka 与 WidowX |
-| **规模** | 145 任务、八类、1–10 子目标、每系统 2,024 个仿真 episode；LADDER-Lite 为 10 任务子集 |
-| **开源** | **宣称已开放但仓库内容未核实**（2026-10-17）：项目页列出 GitHub、Hugging Face 集合与排行榜指南；WebFetch 访问 GitHub 仓库返回 404，HF 集合未打开核验 |
+|---|---|
+| 作者 | Petko Petkov、Giuliano Albanese、Nikolay Nikolov、Luc Van Gool、Jonathan Tremblay、Danda Pani Paudel |
+| 机构 | 计算机科学、人工智能与技术研究所（INSAIT）、英伟达（NVIDIA） |
+| 版本 | arXiv:2610.18053v1，2026-10-13 |
+| 规模 | 145 项任务、八类、1–10 子目标、每系统 2,024 个仿真回合；LADDER-Lite 是 10 项任务子集 |
+| 本体 | SimplerEnv-Long 与 RobotArena-∞-Long 用 WidowX；RoboLab-Long 用 Franka。论文另选少量场景做两种真机对照 |
+| 发布 | 官方代码、Bridge 基线、仿真套件、回合日志视频及离线 VLM 基准均有公开入口 |
+
+## 为什么重要
+
+单步抓放是必要条件，但每多一次抓放、目标切换或重试就多一次失败机会。整回合成功不知道卡在哪一步；部分进度又可能忽略顺序错误或误动排除物。LADDER 将两个指标及失效类型分别记录，适合诊断高层系统与执行器之间的接口。
 
 ## 核心原理
 
-### 流程总览
+- **按长度分层。** 138/145 项任务是同场景、同类别短任务的增量版本。长任务保留原有子目标，增加目标物及相应容器容量；并非像素、物体数量和时间预算都相同。八类任务覆盖单目的地、多目的地、转移、中继、重访、排除、严格顺序和重复物体。
+- **切换与执行拆开。** 低层基线直接收整条指令，文本编排方案逐个给策略发子目标；周期、本体感知、视觉或特权状态可触发切换或验证。工具选择方案使用几何和预定义操作原语，不复用同一学习型执行器；比较不能简单归因于高层 VLM，特权验证器也不是可部署方法。
+- **分开记录。** 模拟器程序化检查各目标，只有满足全部子目标及任务约束才计整回合成功。另报子目标进度、回撤和失败原因。WidowX 每子目标 100 步（5 Hz），RoboLab-Long 每回合 900–4,950 步（15 Hz）；仿真在系统计算时暂停，步数预算不等于墙钟时间。
 
 ```mermaid
 flowchart TB
-  task["长程任务<br/>1 到 10 个子目标"]
-  orch["高层编排<br/>文本子目标 或 工具选择"]
-  low["低层执行<br/>学习型策略 或 规划工具"]
-  sim["仿真套件<br/>SimplerEnv / RobotArena / RoboLab"]
-  check["最终状态检查<br/>所有物体到位才算成功"]
-  real["真机复核<br/>WidowX / Franka"]
-  task --> orch --> low --> sim --> check
-  low --> real
-  check --> orch
+  task["同场景任务系列：1 到 10 个子目标"] --> orch["直接指令、文本子目标或工具编排"]
+  orch --> exec["学习型策略或操作原语"]
+  exec --> sim["仿真推进并返回观测"]
+  sim --> decide["按方法选择切换、检查或重试"]
+  decide --> orch
+  sim --> eval["独立判据：目标、顺序、排除约束"]
+  eval --> logs["完整成功、部分进度与失败日志"]
 ```
-
-- **任务类别：** single destination、transfer、split destination、relay、revisit、exclusion、ordered、duplicates。
-- **系统分两族：** 学习型（低层策略 + 周期 / 本体 / 特权触发或本体验证器）和工具选择型（CaP-X、TiPToP、PSP-Agent、GPT-Policy）。
-- **步数预算：** WidowX 套件每子目标 100 步（5 Hz）；RoboLab-Long 900 至 4,950 步。
 
 ## 源码运行时序图
 
-**不适用**：项目页列出的 GitHub 仓库在 2026-10-17 核查时返回 404，无法确认可运行入口，不对其目录结构做推断。
+基于官方固定版本的 SimplerEnv-Long 路径。该图不将另外两个仿真套件或真机运行假设成同一拓扑。
 
-## 与其他工作对比
-
-| 维度 | LADDER（本文） | [SimplerEnv](./paper-simplerenv-real2sim-eval.md) | [RoboLab](./robolab.md) | [BATON](./paper-baton-long-horizon-manipulation.md) |
-|------|------|------|------|------|
-| 定位 | 长程基准：同一环境内子目标数 1–10 作唯一变量 | real-to-sim 评测，验证仿真与真机分数相关 | Isaac Lab 高保真评测，RoboLab-120 任务库 | 长程方法：冻结 VLA + LLM 规划 + transition-aware 记忆 |
-| 任务长度 | 1–10 子目标，145 任务 | 本库页未强调长程 | 平均 2.02 子任务 / 任务 | RoboMemArena 长程记忆任务 |
-| 本体 | WidowX、Franka | Google Robot、Bridge WidowX | 默认 DROID 形态单臂 Franka | 本库页未列 |
-| sim–real 证据 | 两种本体上仿真与真机系统排序一致（系统数少） | 约 1500 episode paired eval，Pearson 强相关 | 与 RoboArena 真机排名 Spearman ρ=0.94 | 不适用（方法论文） |
-
-- **相对 SimplerEnv / RoboLab：** LADDER 的 SimplerEnv-Long、RoboLab-Long 套件从命名看对应这两个评测环境的长程版本；后两者主要回答「仿真能否代理真机排序」，LADDER 回答「horizon 增长时成功率掉多快、瓶颈在规划还是执行」。
-- **相对 BATON：** BATON 是靠编排与记忆提升长程成功率的方法；LADDER 的结果（低层 85.4% → 0%，编排后最高约 62%）提示这类编排方法的上限受低层执行制约，可作其评测场。
-- 各基准的任务集、本体与成功判定不同，数字不可横比。
-
-## 工程实践
-
-| 项 | 建议 |
-|----|------|
-| 先看什么 | 用低层策略单独跑一遍，看 1 / 2 / 5 子目标的掉点曲线，再加编排对比 |
-| 验证器 | 无验证时 32.6%–43.4% 的子目标因编排器提前推进失败，加验证后降到 3.4% |
-| 成本 | 项目页报告 GPT-6 Astra 每完成任务约 6.49 美元，PSP-Agent（Gemini 3.7 Flash）约 0.33 美元 |
-| 提交 | 项目页列出排行榜提交指南（`leaderboard/README.md`），内容未核实 |
-| 开源状态 | GitHub 实测 404；入库日期 2026-10-17，后续复查 |
+```mermaid
+sequenceDiagram
+  participant E as scripts/eval.sh
+  participant L as vlam_simpler_bridge.sh
+  participant Z as simpler_server
+  participant R as run_model
+  participant O as results.yaml
+  E->>L: 选择任务与方法配置并启动
+  L->>L: Bazel 生成启动脚本
+  L->>Z: 启动仿真 ZMQ 服务
+  Z-->>L: 就绪
+  L->>R: 启动模型客户端并传入仿真端口
+  loop 回合步数预算内
+    R->>Z: 发送动作请求
+    Z-->>R: 返回观测和进度反馈
+  end
+  R->>O: 写入评测输出
+  L-->>E: 等待进程结束
+  E->>O: 核对每项任务存在成功字段
+```
 
 ## 实验与评测
 
-- **按 horizon（低层策略）：** 1 子目标 85.4%，2 子目标 26.9%，5 子目标 0.0%，8–10 子目标 0.5%。
-- **总体（arXiv HTML）：** 低层策略 11.0%；最佳学习型（特权验证器）29.6%；CaP-X 25.0%；TiPToP 9.4%；PSP-Agent 40.1%；GPT-Policy 62.0%。项目页给出最佳模型 63.3%、8–10 物体 34.8%，与 HTML 数字略有出入，口径差异未核实。
-- **规划 vs 执行：** 离线 VLM 指令分解最高 93.1%，场景状态跟踪最高 70.8%；剩余瓶颈主要是低层未能操作到目标物体，TiPToP 在 50.9% 子目标上无规划。
-- **真机：** 低层策略多子目标 WidowX 1.2%、Franka 5.6%；Franka 5 子目标 0.0 / 8.3 / 25.0%（低层 / 本体验证器 / PSP-Agent）；仿真与真机系统排序一致。
+| 方法 | 论文表 3 Overall | 官网 Suite mean |
+|---|---:|---:|
+| 低层策略直接接整条指令 | 11.0% | 13.1% |
+| 本体验证器 | 25.0% | 25.0% |
+| VoLo | 25.3% | 25.3% |
+| 特权验证器 | 29.6% | 29.8% |
+| PSP-Agent | 40.1% | 42.8% |
+| GPT-Policy | 62.0% | 63.3% |
+
+Overall 是合并三个套件的全部回合；Suite mean 是三个套件的成功率等权，网站榜单采用后者。两列不是模型版本差异，LADDER-Lite 也不能混入全量分数。低层策略单子目标 85.4%，两子目标 26.9%，五子目标 0.0%。离线 VLM 的最佳分解精确匹配率为 93.1%、最佳场景状态跟踪全对率为 70.8%；这些不是闭环成功率。
+
+真机图 7 对三种系统每项任务各跑 12 回合。表 10 所列多子目标任务聚合成功率为 WidowX 1.2%／31.0%／76.2%，Franka 5.6%／58.3%／75.0%（低层／本体验证器／PSP-Agent）；该范围内排序与仿真一致。Franka 五子目标单目的地的 0.0%／8.3%／25.0% 不在同一步数预算下，且 PSP-Agent 首次 0/12 的重跑前成绩未纳入。
 
 ## 结论
 
-**LADDER 表明长程失败主要由低层执行的逐步衰减造成，高层编排能挽回一部分但远不够。**
+这个基准适合分辨「规划器接着往下走」与「机器人真的完成了当前动作」，不宜只读总榜分数。
 
-1. **看 horizon 曲线** — 低层策略 85.4% 到 0.0%，单子目标指标会严重高估长任务能力。
-2. **验证比换更强规划器更便宜** — 提前推进导致的子目标失败从至多 43.4% 降到 3.4%。
-3. **瓶颈在执行** — 即便编排后总体仍仅 29.6%（学习型最佳），失败集中在接近目标物体。
-4. **工具选择型更强但更贵** — GPT-Policy 62.0% 对应约 6.49 美元 / 任务，成本与成功率需一起读。
-5. **口径要对齐** — 项目页与 arXiv HTML 的总体数字略有差异，引用时注明来源。
+1. 首先按子目标数看完整成功率，再看进度与回撤；否则单步高分会掩盖长程衰减。
+2. 固定同一个低层策略对比切换和验证，才能判断提前推进是否为主要原因。
+3. 将模拟器特权验证与普通视觉验证分开，不能把模拟真值当成真机可用观测。
+4. 对报告同时注明聚合分母、模型与步数预算，并将整回合完成、成本与实际运行时间分开。
+
+## 与其他工作对比
+
+- [ManiLadder](./paper-maniladder-manipulation-benchmark.md)（arXiv:2611.16374）是另一个基准，按参考策略校准 112 项任务的四级难度，并用 AL@50 看覆盖；本页 LADDER 重点是同场景内增长的任务链和过程诊断。
+- [SimplerEnv](./paper-simplerenv-real2sim-eval.md) 与 [RoboLab](./robolab.md) 是其两条仿真基础；LADDER 进一步设置长程组合任务与判据，不能把它的分数直接与基础套件横比。
+- [BATON](./paper-baton-long-horizon-manipulation.md) 是长程操作策略及编排方法，而不是这套 INSAIT/NVIDIA 评测协议。
+
+## 工程实践
+
+可先读 [公开回合](https://huggingface.co/datasets/INSAIT-Institute/LADDER-Evaluation-Episodes) 的日志和视频，再用官方 `scripts/eval.sh` 对单个场景跑基线。README 的 `--task lite` 为快速验证，不表示已跑正式全量套件。按发布卡片，主表有 20,240 个日志与视频回合；另有 145 个场景样例和 562 帧的[离线 VLM 基准](https://huggingface.co/datasets/INSAIT-Institute/LADDER-Offline-VLM-Benchmark)。已验证固定版本的入口语法与帮助，不声称已启动模拟器或复现实验。
 
 ## 局限与风险
 
-- 评测用的闭源模型命名（GPT-6 Astra 等）取自项目页，版本不可独立核对。
-- 基准为"移动物体到位置"类任务，不覆盖灵巧或接触密集长程任务（推测，论文页未直接声明）。
-- 代码仓库实测 404，复现与排行榜提交路径未核实。
-- 真机只有两种本体，系统排序一致性基于少量系统。
+- 侧重桌面抓放，论文明确不评推、滑和关节物体。工具式方法在仿真用真值深度，不能视为与低层视觉策略同输入的纯模型对照。
+- 官网页面估算 GPT-Policy 每成功回合 6.49 美元、PSP-Agent 0.33 美元，只计托管 VLM API，不含模拟器和低层 GPU；估算基于作者记账，并非当前报价。
+- 真机任务、方法数量有限；附录 E 明示 PSP-Agent 与其他系统相隔一个月测试。对齐布局参考并不消除试验条件、预算或重跑影响。
 
 ## 关联页面
 
-- [仿真评测基础设施](../concepts/simulation-evaluation-infrastructure.md) — 基准构建背景
-- [sim-vs-real 评测差距](../concepts/sim-vs-real-eval-gap.md) — 仿真与真机排序一致性
-- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — LADDER 属「策略任务成功率」层的长程基准，其 sim↔real 排序证据对应第四层校准
-- [分层 RL](../methods/hierarchical-reinforcement-learning.md) — 编排与低层分工
-- [VLA](../methods/vla.md) — 低层学习策略所属范式
-- [BATON 长程操作](paper-baton-long-horizon-manipulation.md) — 另一条长程操作工作
+- [仿真评测基础设施](../concepts/simulation-evaluation-infrastructure.md) · [sim-vs-real 评测差距](../concepts/sim-vs-real-eval-gap.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) · [具身模型测评 Stage 3](../../roadmap/depth-embodied-eval.md)
+- [分层强化学习](../methods/hierarchical-reinforcement-learning.md) · [VLA](../methods/vla.md)
 
 ## 参考来源
 
-- [ladder_arxiv_2610_18053.md](../../sources/papers/ladder_arxiv_2610_18053.md) — 论文摘录与开源核查
-- [ladder-project.md](../../sources/sites/ladder-project.md) — 项目页归档
-- [ladder-insait.md](../../sources/repos/ladder-insait.md) — 仓库核查记录
-- [arXiv:2610.18053](https://arxiv.org/abs/2610.18053) — 原文
+- [论文 v1 归档](../../sources/papers/ladder_arxiv_2610_18053.md) · [项目页归档](../../sources/sites/ladder-project.md) · [官方源码核查](../../sources/repos/ladder-insait.md)
 
 ## 推荐继续阅读
 
-- [LADDER 项目页](https://ladder.insait.ai/)
-- [arXiv HTML 全文](https://arxiv.org/html/2610.18053)
+- [论文 v1 全文](https://arxiv.org/html/2610.18053v1)：先读表 3，再对照附录 E 的真机试验约束。
+- [官方研究页](https://ladderrobotics.ai/research)：对照两种总体口径、按长度曲线及代价分解。

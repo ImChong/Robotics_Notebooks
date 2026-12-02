@@ -1,31 +1,10 @@
-# LADDER 项目页（ladder.insait.ai）
+# LADDER 官方研究页
 
-> 来源归档
-
-- **标题：** LADDER: A Long-Horizon Robot Manipulation Benchmark
-- **类型：** site（项目页）
-- **URL：** <https://ladder.insait.ai/>
-- **论文：** <https://arxiv.org/abs/2610.18053>（归档：[ladder_arxiv_2610_18053.md](../papers/ladder_arxiv_2610_18053.md)）
-- **代码：** <https://github.com/insait-institute/ladder>（页面列出；2026-10-17 WebFetch 返回 404，内容未核实，见 [ladder-insait.md](../repos/ladder-insait.md)）
-- **数据集 / 模型：** Hugging Face 集合 <https://huggingface.co/collections/INSAIT-Institute/ladder-6abbbddc46691080f5d954c8>（页面列出，未打开核验）
-- **入库日期：** 2026-10-17
-- **一句话说明：** 145 个任务、1–10 个物体 / 子目标的长程操作基准；最佳系统约 6 成任务完成，8–10 物体仅 34.8%。
-
-## 页面结构
-
-| 区块 | 内容要点 |
-|------|----------|
-| 设计 | 每个额外物体多一次失败机会；任务仅在全部物体到位才算成功 |
-| 排行 | GPT-6 Astra 63.3%；8–10 物体 34.8%；成本 6.49 美元 / 完成任务；PSP-Agent 经 Gemini 3.7 Flash 42.8% / 0.33 美元 |
-| LADDER-Lite | 10 任务子集，三个模型对比 |
-| 真机 | Franka 与 WidowX；与仿真排序一致 |
-| 资源 | 论文、GitHub、HF 集合、排行榜提交指南、details.html |
-
-## 开源核查结论
-
-截至 2026-10-17：页面列出 GitHub 与 HF 集合，但 GitHub 链接实测 404，状态按"宣称已开放、未核实"处理。
-
-## 对 wiki 的映射
-
-- [wiki/entities/paper-ladder-long-horizon-benchmark.md](../../wiki/entities/paper-ladder-long-horizon-benchmark.md)
-- [sources/papers/ladder_arxiv_2610_18053.md](../papers/ladder_arxiv_2610_18053.md)
+- **类型：** site
+- **项目页：** <https://ladderrobotics.ai/> · [研究细节](https://ladderrobotics.ai/research)；论文早期入口为 <https://ladder.insait.ai/>。
+- **论文：** [arXiv:2610.18053v1](https://arxiv.org/abs/2610.18053v1) · [论文归档](../papers/ladder_arxiv_2610_18053.md)。
+- **源码：** [insait-institute/ladder](https://github.com/insait-institute/ladder) · [仓库核查](../repos/ladder-insait.md)。
+- **模型与数据：** [作者 Hugging Face 集合](https://huggingface.co/collections/INSAIT-Institute/ladder-6abbbddc46691080f5d954c8)；另见 [回合记录](https://huggingface.co/datasets/INSAIT-Institute/LADDER-Evaluation-Episodes)、[离线 VLM 基准](https://huggingface.co/datasets/INSAIT-Institute/LADDER-Offline-VLM-Benchmark)、[Bridge 策略权重](https://huggingface.co/INSAIT-Institute/LADDER-Bridge-Policy)。
+- **开放核验：** 2026-12-02 已核验官网、GitHub 固定版本与三份 HF 卡片，未下载完整视频或模型。公开的仿真套件、评测代码、Bridge 基线及日志与预印本的未来发布措辞应按实际发布区分。
+- **成绩读法：** 研究页同时列 Overall（合并三套件回合）和 Suite mean（三套件等权，网站榜单口径）；GPT-Policy 分别为 62.0% 和 63.3%。LADDER-Lite 只有 10 个任务，不提供与全榜相同口径的 Overall。官网成本只计托管 VLM API，不含仿真器和低层策略 GPU。
+- **知识节点：** [LADDER](../../wiki/entities/paper-ladder-long-horizon-benchmark.md)。
