@@ -1,15 +1,6 @@
-# Hybrid Particle-Voxel Dynamics 官方仓库
+# 3D World Simulator 官方仓库与物料
 
-> 来源归档（repo）
-
-- **标题：** Hybrid Particle-Voxel Dynamics for Multimodal 3D World Simulation
-- **类型：** repo
-- **链接：** https://github.com/jwang771/3d-world-simulator
-- **arXiv：** <https://arxiv.org/abs/2611.04492>
-- **入库日期：** 2026-11-04
-- **一句话说明：** 以粒子与体素混合表示建立动作条件世界模型，联合描述物体形变、触觉与多视角观测；面向操作任务，重点关注长时预测的物理一致性。
-- **沉淀到 wiki：** [`wiki/entities/paper-hybrid-particle-voxel-dynamics.md`](../../wiki/entities/paper-hybrid-particle-voxel-dynamics.md)
-
-## 开源状态
-
-- **已开源**：仓库可达（git ls-remote）。项目页 HTTP 200。 仓库内容以 README 与 release 为准（本次仅用 `git ls-remote` 核实可达，未逐个阅读 README）。
+- **源代码：** [jwang771/3d-world-simulator](https://github.com/jwang771/3d-world-simulator)（MIT），核对提交 [e17a08a](https://github.com/jwang771/3d-world-simulator/tree/e17a08a20ce91561cfac6052410301c48a7a5456)。
+- **实物料：** [Hugging Face 固定快照](https://huggingface.co/datasets/jwang771/3d-world-simulator/tree/86c6dde19734f77f9f538538f195d4327144cfe0)，2026-12-02 查目录。四个任务均列出 `vae.pth`、`dynamics.pth`、演示种子和配置；处理后 HDF5 分别为 assembly 210、cloth 210、pusht 210、box 112 集。文件清单不是下载完整性、许可或复跑证明。
+- **范围：** [GitHub Releases](https://github.com/jwang771/3d-world-simulator/releases) 无正式发行；README 指向 Hub 而非此处。附带 Deform360 脚本，但四任务权重不证明开放论文全部六任务或 Deform360 预训练权重。代码 MIT 不替代数据与权重许可。
+- **源码入口：** `processing/README.md`、`scripts/train_vae.py`、`scripts/export_latents.py`、`scripts/train_dynamics.py`、`demo/server_fast.py`、`demo/session.py`、`docs/data.md`。只核验代码与文件清单，未运行 GPU 演示。
