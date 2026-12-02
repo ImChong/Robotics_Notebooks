@@ -362,6 +362,10 @@ test('homepage Hero tech actions follow ordered anchors and translate in English
     runScripts: 'outside-only',
   });
   const doc = dom.window.document;
+  const title = doc.querySelector('#hero .hero-title');
+  assert.equal(title.childNodes[0].nodeValue, '面向人形机器人');
+  assert.equal(title.querySelector('br').nextSibling.nodeValue, '从运动控制到');
+  assert.equal(title.querySelector('span').textContent, '物理智能');
   const links = Array.from(doc.querySelectorAll('#hero .hero-actions.tech-only a'));
 
   assert.equal(links.length, 6, 'Hero .hero-actions.tech-only renders 6 action links');
@@ -405,6 +409,9 @@ test('homepage Hero tech actions follow ordered anchors and translate in English
   dom.window.localStorage.setItem('robotics-home-language', 'en');
   dom.window.eval(homeI18nJs);
 
+  assert.equal(title.childNodes[0].nodeValue, 'Humanoid Robotics');
+  assert.equal(title.querySelector('br').nextSibling.nodeValue, 'From Motion Control to ');
+  assert.equal(title.querySelector('span').textContent, 'Physical AI');
   assert.equal(links[0].querySelector('span[data-home-copy]')?.textContent.trim(), 'Explore Gateways');
   assert.equal(links[1].textContent.trim(), 'Knowledge Search');
   assert.equal(links[2].textContent.trim(), 'Latest Updates');
