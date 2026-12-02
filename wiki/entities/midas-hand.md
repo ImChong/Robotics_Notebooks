@@ -2,7 +2,7 @@
 type: entity
 tags: [manipulation, dexterous-hand, hardware, open-source, direct-drive, tactile-sensing, teleoperation, ucla]
 status: complete
-updated: 2026-11-30
+updated: 2026-12-02
 related:
   - ../tasks/manipulation.md
   - ../tasks/teleoperation.md
@@ -96,7 +96,7 @@ flowchart LR
 
 ## DeepHand 中文社区复刻
 
-[DeepHand 原始仓库归档](../../sources/repos/deephand-community.md) 明确将自己定位为 MIDAS Hand 的中文社区复刻，而非 UCLA 另发新硬件。复刻仓库保留板卡、API、MuJoCo、重定向与 MediaPipe 遥操作资源；技术对比以同一硬件设计为一条记录，社区文档和软件入口单独标注。关节校准、触觉帧同步与实物控制仍需分别验证。 社区仓四个软件子目录保留 MIT，整仓与通信板不能一概套用；上游设计文件另按 CERN-OHL-P-2.0 授权。
+[DeepHand 原始仓库归档](../../sources/repos/deephand-community.md) 明确将自己定位为 MIDAS Hand 的中文社区复刻，而非 UCLA 另发新硬件。复刻仓库保留板卡、API、MuJoCo、重定向与 MediaPipe 遥操作资源；技术对比以同一硬件设计为一条记录，社区文档和软件入口单独标注。关节校准、触觉帧同步与实物控制仍需分别验证。复刻前宜先核材料清单、打印机尺寸、上游 CAD 与装配指南，再分阶段做单指驱动和触觉采集；文档完整度及社区关注度不是复刻件性能验收。社区仓四个软件子目录保留 MIT，整仓与通信板不能一概套用；上游设计文件另按 CERN-OHL-P-2.0 授权。
 
 ## 流程总览
 

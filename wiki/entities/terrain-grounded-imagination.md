@@ -1,11 +1,12 @@
 ---
 type: entity
+arxiv: "2611.41771"
 project_id: terrain-grounded-imagination
 code: https://github.com/leggedrobotics/terrain-grounded-imagination
 institutions: [ethz]
 tags: [world-model, locomotion, quadruped, humanoid, reinforcement-learning, isaac-lab, ethz]
 status: complete
-updated: 2026-11-27
+updated: 2026-12-02
 summary: "Terrain-Grounded Imagination 用仿真器转移拟合接触动力学，但保留可微地形查询；用短想象轨迹更新 Unitree G1 和 ANYmal-D 的行走策略。"
 related:
   - ./anymal.md
@@ -15,8 +16,9 @@ related:
   - ../methods/model-based-rl.md
   - ../tasks/stair-obstacle-perceptive-locomotion.md
 sources:
+  - ../../sources/papers/terrain_grounded_imagination_arxiv_2611_41771.md
   - ../../sources/repos/terrain-grounded-imagination.md
-original: ../../sources/repos/terrain-grounded-imagination.md
+original: ../../sources/papers/terrain_grounded_imagination_arxiv_2611_41771.md
 ---
 
 # 地形约束下的想象训练｜Terrain-Grounded Imagination（TGI）
@@ -104,9 +106,10 @@ sequenceDiagram
 |---|---|---|
 | ANYmal-D / 3D | 4,096 并行环境、30,000 迭代；官方报告 RTX PRO 6000 约 5.6 小时 | 任务是 8 秒回合内到达目标；评测脚本按地形与等级分组，回合末距目标小于默认 0.5 m 才计为成功，并记录膝、胫、躯干触地及终止构成。 |
 | Unitree G1 / 2D | 8,192 环境、40,000 迭代；同款 GPU 约 7.5 小时 | 是另一机器人、任务和预算，不能用两行耗时互算加速；仓库提供导出与 MuJoCo 仿真迁移入口。 |
-| ANYmal-D「约 6 倍」 | 作者发布帖对模拟 PPO 收敛速度的表述 | 核查版本未提供同条件曲线、阈值、随机种子和单位，不能判定它指墙钟、环境步数或迭代，也不能推广到 G1、真机或其他地形。 |
+| 正式报告 §IV-A：同 GPU、同迭代墙钟 | G1：4.9 h 对 29.9 h，约 6.1 倍（40,000 迭代）；ANYmal-D：5.0 h 对 24.4 h，约 4.9 倍（30,000 迭代） | 不是同成功阈值收敛速度；ANYmal-D 对照使用默认 PPO 设置。源码 README 两条耗时是另一口径。 |
+| G1 真机与仿真边界 | G1 论文真机展示楼梯与两层叠放床垫；有安全绳，未报告硬件成功次数 | 这是 G1 定性展示，不等同于 ANYmal-D 真机训练。G1 仿真稀疏地形更容易摔倒，即使成功率更高。 |
 
-## 与相关工作对比
+## 与其他工作对比
 
 - [SuperMimic](paper-supermimic.md) 提供「仿真采样 → 学习动力学 → 想象轨迹反传」思路，目标为参考动作跟踪；TGI 优化速度跟踪或到达目标，并在想象中反复查询环境几何。[Watch Your Step](paper-watch-your-step.md) 则是 FPM 局部感知与 G1 测试环境的来源，不是 3D 接触动力学模型。
 - [PPO](../methods/ppo.md) 的策略更新依赖模拟器直接采样，不穿过学习动力学反传；TGI 属于[基于模型的强化学习](../methods/model-based-rl.md)。严格比较应固定环境、奖励、课程、网络容量及评估成功阈值，把环境交互量与墙钟分开报告。
@@ -117,10 +120,10 @@ sequenceDiagram
 - 在 `tgi_anymal/` 使用 `python scripts/train.py --log_dir logs/anymal_tgi`，再运行 `python scripts/anymal_term_level.py logs/anymal_tgi/ckpt_030000.pt`。官方环境为 Linux、Isaac Lab 3.0.0、Isaac Sim 6.1、Newton 1.6.1、PyTorch 2.11。
 - 复现时按墙侧接触、石沿与软地面分别记录模型/模拟器力误差及非足部承重召回率。先对齐几何分辨率、碰撞球覆盖、执行器、终止和采样预算，才比较目标成功率；不要用总误差掩盖稀有碰撞。
 
-## 局限
+## 局限与风险
 
 - 柱体来自向下射线扫描，不能一般性表示悬空层、同一 XY 上多层表面或真实可变形地面；体积和接触力预测还受碰撞球近似及训练数据覆盖约束。
-- 演示或训练回放不能替代真机测试。本次仅核对开发者发布的代码及评测定义，未重训、未复现加速或真机效果。
+- 演示或训练回放不能替代真机测试。本次核对论文、开发者发布的代码及评测定义，未重训、未复现加速或真机效果。
 
 ## 结论
 
@@ -133,6 +136,8 @@ TGI 值得借鉴的不是一个未经复现的倍率，而是把已知地形几�
 - [感知越障纵深路线 · Stage 2](../../roadmap/depth-perceptive-locomotion.md#stage-2-感知策略训练teacher-student--地形课程)：把可微想象与常见感知策略训练方案对照。
 
 ## 参考来源
+
+- [正式技术资料 arXiv:2611.41771v1](../../sources/papers/terrain_grounded_imagination_arxiv_2611_41771.md)
 
 - [官方 README（固定版本）](https://github.com/leggedrobotics/terrain-grounded-imagination/blob/a64911fea91848189f4863af8ae004c2e376836c/README.md)
 - [源码归档与核查范围](../../sources/repos/terrain-grounded-imagination.md)

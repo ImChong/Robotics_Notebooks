@@ -76,6 +76,8 @@ flowchart LR
 
 ## 推荐继续阅读
 
+- [RIFT](../entities/paper-rift-interactive-world-reconstruction.md)：用单张室内照片检验重建场景能否重建、渲染、按正确的关节运动，并支持接触操作。
+
 - 延伸阅读：[InitFree-SfM: When Initialization-Free Bundle Adjustment Meets Learned Structure-from-Motion](../entities/paper-initfree-sfm.md)。联合求相机位姿和三维结构不必先得到一套全局位姿初值；前提是学习深度和跨图对应提供足够的度量几何约束。
 
 - [COLMAP Tutorial](https://colmap.github.io/tutorial.html)

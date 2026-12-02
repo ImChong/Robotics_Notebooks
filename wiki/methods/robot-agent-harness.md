@@ -98,4 +98,8 @@ SayCan 是“技能提议与可行性结合”的论文实例：对同一技能�
 
 ## 推荐继续阅读
 
+- [EmbodiedExploreGym](../entities/paper-embodied-explore-gym.md)：将主动探索、状态记忆与任务完成放在同一 UnrealZoo 回合中评测；仿真工具负责路径落地，而非由模型输出底层控制量。
+- [EmbodiedBrain](../entities/paper-embodiedbrain-3d-visual-harness.md)：让冻结的视觉语言模型在统一三维空间内主动写记忆，并通过俯视图选择可执行的导航目标。
+- [RoMA](../entities/paper-roma-vlm-policy.md)：编码智能体先批量构建带可验证成功判据的环境，再把视觉语言模型后训练成能按反馈输出操作原语的策略。
+
 - [SayCan v2 原文](https://arxiv.org/html/2204.01691v2)

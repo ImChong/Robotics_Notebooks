@@ -160,6 +160,9 @@ $$a_t = a_t^{\text{base}} + \Delta a_t,\qquad \Delta a_t \sim \pi_\theta(\cdot \
 
 ## 推荐继续阅读
 
+- [ReSOP](../entities/paper-resop-sharing-corrections.md)：在冻结机器人策略上叠加跨任务共享的残差编辑器，成对记录救回和破坏的回合来量化正负迁移。
+- [RoboPSer](../entities/paper-robopser.md)：将真机失败诊断、学习式接触补偿仿真和真机残差强化学习串起来，逐步校正高动态指间换位。
+
 - RPL 项目页与视频：<https://k-r-allen.github.io/residual-policy-learning/>
 - Residual RL 项目页（真机装配视频）：<https://residualrl.github.io/>
 - RFC 项目页（芭蕾/空翻演示）：<https://www.ye-yuan.com/rfc>
