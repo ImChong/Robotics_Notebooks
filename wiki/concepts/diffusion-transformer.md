@@ -81,6 +81,8 @@ flowchart LR
 
 ## 关联页面
 
+- [Latent Forcing](../entities/paper-latent-forcing.md)：对视觉潜表征与像素分别调度去噪，用生成的表征引导 RGB 输出。
+
 - [多模态生成图解](../entities/article-visual-multimodal-generation.md)：图像、音频、视频与语言模型融合的教程。
 
 - [DiT 论文实体（ICCV 2023）](../entities/paper-dit-scalable-diffusion-transformers.md)
