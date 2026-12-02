@@ -6,6 +6,8 @@
 - **类型：** repo
 - **来源：** ccrpRepo（GitHub 个人项目）
 - **链接：** https://github.com/ccrpRepo/AMP_mjlab
+- **通读：** 已完成
+- **核对范围：** 2026-12-02 通读作者英文 README（Git blob `778528b6b74a3de2cfcbfa2688d562305952bf3d`），核对延迟重置、参考动作分区、训练日志说明与 ONNX 导出。源码时序核对版本见实体页；本次未运行仿真或真机。
 - **入库日期：** 2026-04-29（2026-09-20 与 SD-AMP 论文交叉标注）
 - **关联论文：** [Unified Walking, Running, and Recovery…（arXiv:2605.18611）](../papers/unified_walk_run_recovery_sdamp_arxiv_2605_18611.md) — **工程侧对照**，非官方实现
 - **一句话说明：** 基于 mjlab + rsl_rl 的 Unitree G1 统一 AMP 策略，用单个 actor-critic + **单判别器** 同时学习 locomotion 与 fall-recovery；**未实现** SD-AMP 的 **双判别器 + 重力门控**，但覆盖同类 walk/run/get-up 工程目标。

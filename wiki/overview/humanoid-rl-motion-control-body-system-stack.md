@@ -2,7 +2,7 @@
 type: overview
 tags: [humanoid, rl, motion-control, survey, body-system-stack, vla, world-model]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-02
 related:
   - ./humanoid-motion-control-30-papers-technology-map.md
   - ../entities/paper-hrl-stack-35-dreamdojo.md
@@ -38,7 +38,7 @@ related:
   - ../entities/gr00t-wholebodycontrol.md
   - ../comparisons/zest-vs-sonic-vs-vision-soccer.md
 original:
-  - ../../sources/sites/wechat_embodied_ai_lab_humanoid_rl_motion_survey_reading_hrl_stack.md
+  - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_rl_motion_survey.md
 sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_rl_motion_survey.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md

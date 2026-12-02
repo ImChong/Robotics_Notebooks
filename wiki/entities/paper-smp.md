@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, motion-prior, diffusion, score-matching, amp, sfu, nvidia, sony, stanford, snap, unitree-g1, siggraph]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-02
 arxiv: "2512.03028"
 venue: "ACM TOG (SIGGRAPH 2026)"
 related:
@@ -20,6 +20,8 @@ related:
   - ../overview/humanoid-amp-motion-prior-survey.md
   - ../overview/humanoid-rl-motion-control-body-system-stack.md
   - ../queries/humanoid-motion-tracking-method-selection.md
+original:
+  - ../../sources/papers/smp.md
 sources:
   - ../../sources/papers/smp.md
   - ../../sources/sites/smp-project.md

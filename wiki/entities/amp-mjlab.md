@@ -2,7 +2,7 @@
 type: entity
 tags: [repo, amp, imitation-learning, mjlab, rsl-rl, unitree, humanoid, locomotion, recovery]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-02
 related:
   - ../concepts/neural-feedback-controller.md
   - ../methods/amp-reward.md
@@ -15,6 +15,8 @@ related:
   - ../tasks/locomotion.md
   - ./paper-unified-walk-run-recovery-sdamp.md
   - ./paper-pac-man-perceptive-cbf-rl.md
+original:
+  - ../../sources/repos/amp_mjlab.md
 sources:
   - ../../sources/repos/amp_mjlab.md
   - ../../sources/papers/unified_walk_run_recovery_sdamp_arxiv_2605_18611.md
@@ -23,7 +25,9 @@ sources:
 summary: "AMP_mjlab 是基于 mjlab + rsl_rl 的 Unitree G1 统一 AMP 策略实现，用单一 actor-critic + 判别器同时覆盖 locomotion 与 fall-recovery，消除模式切换断裂。"
 ---
 
-# AMP_mjlab (G1 统一 AMP 策略)
+# AMP_mjlab：G1 统一 AMP 策略 | Unified AMP Policy for G1
+
+## 一句话定义
 
 **AMP_mjlab** 是一个针对 **Unitree G1** 人形机器人的强化学习训练框架，建立在 **mjlab**（MuJoCo 并行仿真）和 **rsl_rl**（RSL PPO 训练库）之上，核心贡献在于用一个统一策略同时学习正常行走（locomotion）与跌倒恢复（fall-recovery）。
 
@@ -67,7 +71,7 @@ flowchart TD
     I["真机部署 Unitree G1\nwbc_fsm / MJAmpState 集成 (50 Hz)\n语义: default_pos + 0.25 × action → PD\n上线顺序: 吊架 → 限速 → 全速"]
 ```
 
-## 从零理解 AMP_mjlab
+## 核心机制：从零理解 AMP_mjlab
 
 下面用**从零理解**的方式讲解这个项目。
 
@@ -229,7 +233,7 @@ flowchart TD
 4. `src/tasks/amp_loco/amp_env_cfg.py`
 5. `src/tasks/amp_loco/config/g1/rl_cfg.py`
 6. `scripts/train.py` & `play.py`
-## 操作指南
+## 工程实践：训练与部署
 
 ### 1. 训练启动命令
 
@@ -398,6 +402,10 @@ sequenceDiagram
 
 图依据：AMP_mjlab@6c7a294，读过 `README.md`、`scripts/train.py`、`src/tasks/amp_loco/config/g1/__init__.py`、`src/tasks/amp_loco/rl/runner.py`、`rsl_rl/runners/amp_on_policy_runner.py`（init、rollout 与 learn 段）、`rsl_rl/algorithms/amp_ppo.py`（act / process_env_step / update 段）；`rsl_rl/utils/motion_loader.py`、`rsl_rl/modules/discriminator.py` 仅检索了类与函数定义。未运行代码。恢复窗口 reset 的具体事件未画入（见 `src/tasks/amp_loco/mdp/events.py`）。
 
+## 局限与风险
+
+作者 README 的约 20k 迭代是其训练中观察到的恢复行为转折，不是通用收敛阈值。比较不同配置时，应分别记录速度跟踪、倒地起身成功和恢复时间。与 [SMP](../methods/smp.md) 不同，AMP_mjlab 的判别器在训练中使用参考动作数据；ONNX 导出只说明部署入口，不代表这些工况均已在真机验证。
+
 ## 关联页面
 
 - [AMP & HumanX 方法](../methods/amp-reward.md) — AMP 方法本体
@@ -417,7 +425,7 @@ sequenceDiagram
 - [ccrpRepo/AMP_mjlab GitHub Repo](https://github.com/ccrpRepo/AMP_mjlab)
 - 源码核对（2026-11-02）：ccrpRepo/AMP_mjlab@6c7a294，读过 `README.md`、`scripts/train.py`、`src/tasks/amp_loco/config/g1/__init__.py`、`src/tasks/amp_loco/rl/runner.py`、`rsl_rl/runners/amp_on_policy_runner.py`、`rsl_rl/algorithms/amp_ppo.py`；时序图依据以上文件，未运行代码。
 
-## 源码阅读建议顺序
+## 推荐继续阅读：源码阅读建议顺序
 
 按以下顺序阅读源码，可以最快理解项目结构与训练逻辑：
 

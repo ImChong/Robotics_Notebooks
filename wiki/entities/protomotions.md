@@ -2,7 +2,7 @@
 type: entity
 tags: [framework, simulation, humanoid, sim2real, nvidia, newton, mujoco, isaac-gym]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-02
 related:
   - ./amass.md
   - ./kimodo.md
@@ -16,13 +16,17 @@ related:
   - ./paper-gentrack.md
   - ./paper-bfm-17-maskedmimic.md
   - ./paper-loco-manip-161-097-harmon.md
+original:
+  - ../../sources/repos/protomotions.md
 sources:
   - ../../sources/repos/protomotions.md
   - ../../sources/sites/maskedmimic-nvidia-par.md
 summary: "ProtoMotions3 是 NVIDIA 开源的 GPU 加速人形仿真与学习框架，强调多后端、大规模动捕数据管线、模块化任务拼装与 ONNX 化 Sim2Real 部署。"
 ---
 
-# ProtoMotions: 大规模人形机器人仿真框架
+# ProtoMotions：大规模人形机器人仿真框架 | Scalable Humanoid Simulation and Learning
+
+## 一句话定义
 
 **ProtoMotions**（当前主线为 **ProtoMotions3**）是 NVIDIA Labs 维护的 **GPU 加速仿真 + 强化学习训练** 框架：面向 **动画角色** 与 **人形机器人** 的通用运动技能学习，并把「海量参考动作 → 并行物理 rollout → 可导出策略」收敛到同一套代码组织里。官方定位为跨 **动画 / 机器人 / RL** 社区的 **快速原型平台**，Apache-2.0 许可。
 
@@ -54,7 +58,7 @@ summary: "ProtoMotions3 是 NVIDIA 开源的 GPU 加速人形仿真与学习框�
 - **GPC 训练底座**：[GPC](./paper-gpc-generative-pretrained-controllers.md)（SIGGRAPH 2026，arXiv:2606.29148）在 Isaac Gym 上基于本框架完成 **>600 h** FSQ 跟踪与 GPT 式生成式控制器训练（BONES 主实验 24×A100），是 **大规模离散运动 token 预训练** 的近期文献实例。
 - **公开 checkpoint 后训练**：[GenTrack](./paper-gentrack.md)（AAAI 2027）把本框架的 AMP/PPO tracker 与 SONIC 并列，做 robot-native 生成器–跟踪器在线互训；ProtoMotions 支主要抬 Wild-G1 覆盖与 MPJPE，不是全面碾压。
 
-## 核心能力栈（从 README 与官方文档归纳）
+## 核心机制：能力栈（从 README 与官方文档归纳）
 
 | 方向 | 要点 |
 |------|------|
@@ -65,7 +69,7 @@ summary: "ProtoMotions3 是 NVIDIA 开源的 GPU 加速人形仿真与学习框�
 | 任务 | 以 **MDP 组件** 拼装控制逻辑、观测核、任务奖励与实验配置，避免单体式巨型 `Env` 类。 |
 | 部署 | 以 **Unitree G1** 为主叙事，结合 **RoboJuDo** 与 ONNX 导出做端到端教程。 |
 
-## 从原始资料到可跑策略：工程流水线
+## 工程实践：从原始资料到可跑策略
 
 下图概括官方文档反复出现的 **数据准备 → 并行学习 → 引擎侧验证 →（可选）真机** 路径；具体脚本与 YAML 以 [官方文档](https://protomotions.github.io/) 为准。
 
