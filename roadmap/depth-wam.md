@@ -60,6 +60,7 @@ flowchart LR
 
 ### 推荐读什么
 - [World Action Models（WAM）](../wiki/concepts/world-action-models.md) — 概念枢纽
+- [TOVS：仅训练时使用未来视频监督](../wiki/entities/paper-training-only-video-supervision.md) — 训练学习未来、部署只生成动作的对照案例。
 - [VLM / VLN / VLA / VLX / 世界模型分类学](../wiki/comparisons/vlm-vln-vla-vlx-world-model-taxonomy.md)
 - [视频生成工作流 vs 交互式世界模型（技术边界）](../wiki/comparisons/video-generation-workflow-vs-interactive-world-models.md) — 区分训练期视频增扩工具链与推理/联合建模的交互式世界–动作模型
 - [Query：具身大模型家族分类学闭环](../wiki/queries/embodied-fm-taxonomy-loop.md) — WAM 对应五层闭环的 **⑤ 推演层 · 联合建模**
