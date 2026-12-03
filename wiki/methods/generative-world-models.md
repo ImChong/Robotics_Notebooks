@@ -2,7 +2,7 @@
 type: method
 tags: [world-models, generative-ai, simulation, video-generation, driving]
 status: complete
-updated: 2026-12-01
+updated: 2026-12-03
 related:
   - ../entities/paper-worldtrace-addressable-memory-video-world-models.md
   - ../entities/paper-lejepa.md
@@ -620,6 +620,8 @@ flowchart LR
 - [ODEWorld](../entities/paper-odeworld.md) — **物理时间 latent ODE**：任意时刻/反向预测 + 子目标策略（arXiv:2607.27924）。
 
 ### 评测、校准与闭环模拟器
+
+- [TensorOrbit](../entities/tensororbit.md) — 动作条件模拟器以三视角预测为控制程序提供闭环反馈；公司报告区分训练、真机部署和建场耗时。
 
 - [EWMBench](../entities/ewmbench.md) — 具身视频世界模型生成质量的多维基准与开源工具链。
 - [WorldScore](../entities/paper-worldscore.md) — 3D/4D/I2V/T2V **多场景世界生成** 统一评测（ICCV 2025；HF 活榜）。
