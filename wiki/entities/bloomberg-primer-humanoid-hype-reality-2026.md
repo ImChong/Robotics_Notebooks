@@ -131,6 +131,8 @@ flowchart TD
 
 ## 关联页面
 
+- [Core Matter 2026 年物理智能产业报告](./core-matter-state-of-physical-ai-2026.md)：用部署阶段、零部件成本与每项任务成本的口径补充产业试点观察。
+
 - [Physical AI 全景](../overview/physical-ai.md) — 物理世界感知、决策和执行闭环
 - [遥操作](../tasks/teleoperation.md) — 控制权和示教数据的真实记录链
 - [模仿学习](../methods/imitation-learning.md) — 如何利用示教数据学习动作策略
