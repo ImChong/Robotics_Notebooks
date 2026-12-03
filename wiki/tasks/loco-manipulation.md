@@ -386,6 +386,8 @@ flowchart TD
 
 ## 关联页面
 
+- [PoolBot](../entities/paper-poolbot.md) 将人形机器人站位纳入击球规划，并把行走与接触控制分开训练；全桌清台结果目前仅在仿真中验证。
+
 - [Embo Cortex](../entities/embo-cortex.md)：35B 模型生成姿态目标、System 0 兜底平衡；厂商视频展示移动、家务组合与扰动后恢复，尚无公开可复现资产。
 
 - [Language-Forcing](../entities/paper-language-forcing.md) — 对齐动作条件下的未来视觉特征与短窗任务进度；对照 G1 真机闭环和 SONIC 命令接口。
