@@ -528,6 +528,8 @@ flowchart LR
 
 ## 关联页面
 
+- [WASD](../entities/paper-wasd-writing-agents-steer-dreams.md) 以运行中改写未来视频潜变量的方式给冻结 WAM 纠偏，应与重新训练策略、仅追加语言指令分别对照。
+
 - [Gravis](../entities/paper-gravis-world-action-model.md)：先从真实交互视频学习物理视觉先验，再用统一动作和显式形态条件对齐人体、机器人与便携示教数据。
 
 - [Beyond Pose Control](../entities/paper-beyond-pose-control-ultrasound.md)：显式群体先验填补未扫平面，三维记忆约束回访；测的是观察生成，不是闭环探头控制。
