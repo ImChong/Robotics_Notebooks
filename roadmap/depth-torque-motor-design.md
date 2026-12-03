@@ -224,6 +224,7 @@ flowchart LR
 - 交付给控制/RL 团队时，执行器的可仿真模型（摩擦、延迟、饱和）怎么从台架数据来
 
 ### 推荐读什么
+- [KRC Actuator 四足关节](../wiki/entities/krc-actuator.md)：对比裸电机与 9:1 摆线减速后的台架结果，区分峰值演示、连续输出和整机验收。
 - [电机测功机（Dynamometer）](../wiki/concepts/motor-dynamometer.md) — 磁滞/涡流/磁粉吸收 vs 电力对拖；GB/T 43200 与 IEC 效率试验入口
 - [电机设计流程](../wiki/overview/motor-design-workflow.md) 步骤 6–8（台架 → FOC 验证 → 模组验收）
 - [自研关节模组开发流程](../wiki/concepts/joint-module-self-development-workflow.md) — 传动构型、五件套、装配一致性与四层测试矩阵（本 Stage 交付物的全栈上下文）
