@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-03] ingest | 收录 LightNav-0.5：程序化环境扩展与通用导航
+
 ## [2026-12-03] ingest | 收录 HSI / HOI 人形全身接触控制六条技术路线
 
 ## [2026-12-03] ingest | 收录 ζ0：人形世界动作模型的场景与身体联合前瞻
