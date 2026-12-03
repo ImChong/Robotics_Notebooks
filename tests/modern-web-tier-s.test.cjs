@@ -407,7 +407,8 @@ test('#5 Mermaid/Plotly SRI hashes match vendored bundles and external subresour
   vm.runInContext(mainSource.slice(loaderStart, loaderEnd), assetCtx);
 
   await assetCtx.ensureMermaidLoaded();
-  const mermaidEl = appendedEls.find((e) => String(e.src).includes('mermaid@12.3.0'));
+  const mermaidVersion = require('../package.json').devDependencies.mermaid;
+  const mermaidEl = appendedEls.find((e) => String(e.src).includes(`mermaid@${mermaidVersion}/dist/mermaid.min.js`));
   assert.ok(mermaidEl);
   assert.equal(mermaidEl.integrity, mermaidIntegrityMatch[1]);
   assert.equal(mermaidEl.crossOrigin, 'anonymous');

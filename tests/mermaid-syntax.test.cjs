@@ -58,8 +58,10 @@ test('rejects tilde fences and placeholders that the site cannot render', async 
 test('site and parser use the same exact Mermaid version', () => {
   const version = require('../package.json').devDependencies.mermaid;
   assert.match(version, /^\d+\.\d+\.\d+$/);
-  const site = readFileSync(resolve(__dirname, '../docs/main.js'), 'utf8');
-  assert.ok(site.includes(`mermaid@${version}/dist/mermaid.min.js`));
+  for (const file of ['main.js', 'kb-chat.js']) {
+    const site = readFileSync(resolve(__dirname, '../docs', file), 'utf8');
+    assert.ok(site.includes(`mermaid@${version}/dist/mermaid.min.js`), `${file} must load Mermaid ${version}`);
+  }
 });
 
 test('CLI exits nonzero and annotates invalid Mermaid for GitHub Actions', () => {
