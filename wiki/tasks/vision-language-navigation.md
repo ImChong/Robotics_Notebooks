@@ -301,6 +301,8 @@ flowchart LR
 
 ## 关联页面
 
+- [NavBrain-VLN](../entities/paper-navbrain-vln.md)：按物理路线分歧重加权训练，并分开验证仿真协同与无外援单视角真机导航。
+
 - [LingBot-Navi](../entities/paper-lingbot-navi.md)：局部重建块上的 3D 视觉 token 复用，区分目标预测、路点生成与运动执行，以及请求和整段的成功率。
 
 - [LeadVLA](../entities/paper-leadvla.md) — 将给定路线和指定人的响应分开，补足领路任务的距离、队形与同伴完成评测。
