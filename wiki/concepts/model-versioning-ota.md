@@ -2,7 +2,7 @@
 type: concept
 tags: [systems-engineering, ota, mlops, model-registry, deployment, security]
 status: complete
-updated: 2026-07-21
+updated: 2026-12-03
 related:
   - ./software-security-basics.md
   - ./edge-cloud-robotics.md
@@ -72,6 +72,8 @@ stateDiagram-v2
 - 只更新权重不更新预处理器/归一化参数会导致静默性能崩塌。
 
 ## 关联页面
+
+- [后量子密码迁移](post-quantum-cryptography-migration.md)：把更新通道的密钥建立与机载制品验签分开迁移和验收。
 
 - [软件安全基础](./software-security-basics.md)
 - [边缘–云端协同](./edge-cloud-robotics.md)
