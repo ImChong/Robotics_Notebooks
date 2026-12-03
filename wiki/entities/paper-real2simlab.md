@@ -3,7 +3,7 @@ type: entity
 project_id: real2simlab
 tags: [paper, real2sim, evaluation, benchmark, open-source, pku, hku]
 status: complete
-updated: 2026-11-27
+updated: 2026-12-03
 arxiv: "2611.34849"
 project: https://real2simhub.github.io/Real2SimLab/
 code: https://github.com/Real2SimHub/Real2SimLab
@@ -14,6 +14,7 @@ sources:
   - ../../sources/papers/real2simlab_arxiv_2611_34849.md
   - ../../sources/sites/real2simlab.md
   - ../../sources/repos/real2simlab.md
+  - ../../sources/repos/real2simhub-awesome-real2sim.md
 related:
   - ../concepts/simulation-evaluation-infrastructure.md
   - ../concepts/system-identification.md
@@ -96,6 +97,8 @@ sequenceDiagram
 
 ## 实验与评测
 
+本次在固定提交 `1c36025` 的发布代码上，用 CPU 跑通官方 `r2s demo` 的两个内置合成任务：弹跳球和摆。5 种基线或脚本在 10 个构建后生成报告；重演技能为 oracle 1.000、静止 0.000、匀速 0.536、脚本 0.926（刻意失败的脚本为 0.000）。仅使用项目自带程序，没有调用外部模型。环境回退到不隔离的 local 后端，故这只验证本机合成评测入口，不是沙箱安全或真实基准复现。
+
 - 论文接入 47 个 Harbor 编程智能体（其中 5 个亦有直连）和 5 个非智能体方法；适配 Physics-IQ、Video2World、4DCodeBench、PhysCodeGym、PhySimCode、IRIS 六个既有基准，另有合成套件，不能把数字解读为完成了全面横评。
 - 五个既有基准保留原生评分，IRIS 只覆盖八类中的落球类，由视频提取轨迹后按重演技能评分。Physics-IQ 适配输出与官方同视频分数一致，Video2World 的 Push-T 参考包复现其记录分数，合成数据生成程序的重演技能为 1。
 - 重演技能定义为 1 减去程序误差与静止场景误差之比；0 是与静止基线持平，负值表示更差。该值与其他基准原生分数不作直接排序。
@@ -131,6 +134,12 @@ Real2SimLab 的贡献在于让交付和验证可复用，不在于训练出一�
 
 - [Sim2Real 关节系统辨识实验设计](../methods/sim2real-joint-sysid-experiment-design.md)：用受控实测信号验证参数，补足基准运行接口本身不保证的物理可辨识性。
 
+## 官方入口与分工
+
+- [论文原文](https://arxiv.org/abs/2611.34849v1) 与 [Real2SimLab 源码](https://github.com/Real2SimHub/Real2SimLab) 对应本页的评测平台。
+- [Awesome-Real2Sim 研究地图](real2simhub-awesome-real2sim.md) 负责按交付物与评价方式导航；地图收录不等于评测平台已提供相应适配器。
+- [Real2SimHub 社区](https://real2simhub.github.io/) 汇集论文、文档、研究地图和贡献入口，不是另一份代码发布。
+
 ## 参考来源
 
 - [论文原文归档](../../sources/papers/real2simlab_arxiv_2611_34849.md)
@@ -139,4 +148,4 @@ Real2SimLab 的贡献在于让交付和验证可复用，不在于训练出一�
 
 ## 推荐继续阅读
 
-- [Awesome-Real2Sim](https://github.com/Real2SimHub/Awesome-Real2Sim)：按动机或交付形式梳理不同重建路线。
+- [Awesome-Real2Sim](real2simhub-awesome-real2sim.md)：按交付形式、物理范围和评测信号定位工作。

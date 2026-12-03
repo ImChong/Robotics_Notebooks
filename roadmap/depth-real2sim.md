@@ -55,6 +55,8 @@ flowchart LR
 - 给自己的目标任务判定需要的产物粒度（物体 / 场景 / episode），并写清各自要保留哪些物理量
 
 ### 推荐读什么
+
+- [Awesome-Real2Sim 研究地图](../wiki/entities/real2simhub-awesome-real2sim.md) — 先区分物性孪生、仿真资产、场景、程序和学习式模拟器，再选择对应评测；不把研究地图视作排行榜。
 - [Sim2Real](../wiki/concepts/sim2real.md) — Real2Sim 资产与迁移总图的概念枢纽
 - [Sim2Real 残差适配 vs Real2Sim 真机回放 vs 真机直接微调](../wiki/comparisons/sim2real-vs-real2sim-fine-tuning.md) — 把 Real2Sim 放进"gap 在哪被消化"的三分谱系
 - [物理保真度 ↔ sim2real gap](../wiki/concepts/physics-fidelity-sim2real-gap.md) — 几何/刚体/接触/执行器四层因果
