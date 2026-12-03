@@ -17,3 +17,10 @@
 - [ANYmal-D 训练入口](https://github.com/leggedrobotics/terrain-grounded-imagination/blob/a64911fea91848189f4863af8ae004c2e376836c/tgi_anymal/scripts/train.py)与[按地形等级评测脚本](https://github.com/leggedrobotics/terrain-grounded-imagination/blob/a64911fea91848189f4863af8ae004c2e376836c/tgi_anymal/scripts/anymal_term_level.py)分别负责训练与检查点评估；G1 使用独立的 `tgi/` 训练入口。
 - 仓库列出两种默认训练配方及运行耗时；未给出可重算 ANYmal-D「约 6 倍」的 PPO 训练曲线、收敛阈值与比较单位。该数字不是 README 中 5.6 小时与另一公开数字的比值。
 - README 演示描述包含 MuJoCo 中的 ANYmal-D；仓库提供的 ANYmal-D 训练及上述评测则用 Isaac Lab / Newton。这不能当作真机验证。本次未重训或复现对照。
+
+## 2026-12-03：论文配套代码复核
+
+- **新增核对版本：** [ac75a32](https://github.com/leggedrobotics/terrain-grounded-imagination/tree/ac75a3233f4fcdffb9d677be9d7284fb801a7619)，含 [60971c4 的 G1 3D 发布](https://github.com/leggedrobotics/terrain-grounded-imagination/commit/60971c46cadb11350f523b4d8229701d998f65f9)。上面的旧提交保留为 ANYmal-D 时序图的历史依据。
+- **三条实现：** `tgi/` 是 G1 2.5D 高程图，`tgi_g1_3d/` 是 G1 3D 体素感知，`tgi_anymal/` 是 ANYmal-D 3D 接触。核对该版本 README、训练循环、感知入口、环境后端配置及评测脚本；未运行 Isaac Lab、训练或真机复现。
+- **源码关系：** `policy_io.build_mdp` 用地面高程与悬空结构构造距离查询，并给策略接入 `LidarVoxels`；`Trainer.policy_update` 在回放起点重建扫描历史，短想象中按步重投射。深度感知不是由世界模型直接生成。
+- **口径：** 论文 §IV-D 的 G1 3D 使用 PhysX；发布包的 `env_cfg.py` 配置 Newton MJWarp。README 的 2,048 回合不含推扰。该分支避让展示与使用高程图的 G1 真机展示分开，不能把论文中的仿真成绩视作硬件表现。

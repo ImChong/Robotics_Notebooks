@@ -6,7 +6,7 @@ code: https://github.com/leggedrobotics/terrain-grounded-imagination
 institutions: [ethz]
 tags: [world-model, locomotion, quadruped, humanoid, reinforcement-learning, isaac-lab, ethz]
 status: complete
-updated: 2026-12-02
+updated: 2026-12-03
 summary: "Terrain-Grounded Imagination 用仿真器转移拟合接触动力学，但保留可微地形查询；用短想象轨迹更新 Unitree G1 和 ANYmal-D 的行走策略。"
 related:
   - ./anymal.md
@@ -25,7 +25,7 @@ original: ../../sources/papers/terrain_grounded_imagination_arxiv_2611_41771.md
 
 ## 一句话定义
 
-**Terrain-Grounded Imagination** 是 ETH Zürich 的 Matthias Heyrman 与 Marco Hutter 发布的足式移动训练方法：用仿真转移拟合机器人动力学和接触力，保留显式地形几何，在短想象轨迹中反传策略梯度。官方源码同时提供 Unitree G1 的 2D 高度图分支与 ANYmal-D 的 3D 接触分支。
+**Terrain-Grounded Imagination** 是 ETH Zürich 的 Matthias Heyrman 与 Marco Hutter 发布的足式移动训练方法：用仿真转移拟合机器人动力学和接触力，保留显式地形几何，在短想象轨迹中反传策略梯度。官方源码提供三套配方：G1 2.5D 高程图、G1 3D 体素感知和 ANYmal-D 3D 接触。
 
 ## 英文缩写速查
 
@@ -100,14 +100,39 @@ sequenceDiagram
   end
 ```
 
+### G1 3D 分支：仿真采样和想象使用同一种感知接口
+
+与 G1 2.5D 的速度跟踪不同，`tgi_g1_3d/` 要求走到目标并能低头通过悬空障碍。策略输入是双躯干 LiDAR 的 5 cm 体素网格（32 × 32 × 40），世界模型和奖惩则查询地面近表层与悬空结构组成的距离场；两者不是同一个输入。公开代码在想象起点以同回合回放状态重建扫描历史，之后由预测姿态按扫描节奏更新体素；射线扫描在不求梯度的路径上执行，不把它当作可微传感器。
+
+```mermaid
+sequenceDiagram
+  participant T as G1 3D Trainer
+  participant B as 回放缓冲区
+  participant G as 地形查询 / LiDAR
+  participant W as 世界模型
+  participant P as 策略 / Critic
+  T->>B: 采样想象起点和同回合状态历史
+  T->>G: 重投射历史扫描并恢复缓冲
+  loop 短想象轨迹
+    G-->>P: 延迟的体素观测
+    P->>W: 依据本体状态与体素生成动作
+    W-->>T: 预测接触和下一状态
+    T->>G: 重查几何；到扫描步时无梯度投射
+  end
+  T->>P: 按回报更新策略和 Critic
+```
+
+固定版本入口：[训练循环](https://github.com/leggedrobotics/terrain-grounded-imagination/blob/ac75a3233f4fcdffb9d677be9d7284fb801a7619/tgi_g1_3d/src/tgi_g1_3d/training/trainer.py)、[感知接口](https://github.com/leggedrobotics/terrain-grounded-imagination/blob/ac75a3233f4fcdffb9d677be9d7284fb801a7619/tgi_g1_3d/src/tgi_g1_3d/policy_io.py)、[评测脚本](https://github.com/leggedrobotics/terrain-grounded-imagination/blob/ac75a3233f4fcdffb9d677be9d7284fb801a7619/tgi_g1_3d/scripts/eval.py)。
+
 ## 实验与评测
 
 | 设置 | 官方默认配方 | 可核验边界 |
 |---|---|---|
 | ANYmal-D / 3D | 4,096 并行环境、30,000 迭代；官方报告 RTX PRO 6000 约 5.6 小时 | 任务是 8 秒回合内到达目标；评测脚本按地形与等级分组，回合末距目标小于默认 0.5 m 才计为成功，并记录膝、胫、躯干触地及终止构成。 |
-| Unitree G1 / 2D | 8,192 环境、40,000 迭代；同款 GPU 约 7.5 小时 | 是另一机器人、任务和预算，不能用两行耗时互算加速；仓库提供导出与 MuJoCo 仿真迁移入口。 |
-| 正式报告 §IV-A：同 GPU、同迭代墙钟 | G1：4.9 h 对 29.9 h，约 6.1 倍（40,000 迭代）；ANYmal-D：5.0 h 对 24.4 h，约 4.9 倍（30,000 迭代） | 不是同成功阈值收敛速度；ANYmal-D 对照使用默认 PPO 设置。源码 README 两条耗时是另一口径。 |
-| G1 真机与仿真边界 | G1 论文真机展示楼梯与两层叠放床垫；有安全绳，未报告硬件成功次数 | 这是 G1 定性展示，不等同于 ANYmal-D 真机训练。G1 仿真稀疏地形更容易摔倒，即使成功率更高。 |
+| Unitree G1 / 2.5D | 8,192 环境、40,000 迭代；同款 GPU 约 7.5 小时 | 是另一机器人、任务和预算，不能用两行耗时互算加速；仓库提供导出与 MuJoCo 仿真迁移入口。 |
+| G1 / 3D：低横杆、低顶和悬沿 | 论文 §IV-D 报告成功 99.7%、跌倒 0.15%，训练迭代吞吐约为 PPO 的 5.9 倍 | 论文使用 PhysX、未比较两种策略；公开实现默认 Newton，README 也报告 99.7%（无推扰、2,048 回合）。按各自后端和协议记录，不推定可复现相同回合。 |
+| 正式报告 §IV-A：同 GPU、同迭代墙钟 | G1：4.9 h 对 29.9 h，约 6.1 倍（40,000 迭代）；ANYmal-D：5.0 h 对 24.4 h，约 4.9 倍（30,000 迭代） | 不是达到同一成功率所需的时间；ANYmal-D 对照使用默认 PPO 设置。源码 README 两条耗时是另一口径。 |
+| G1 真机与仿真边界 | 使用 FPM 高程感知的 G1 真机展示楼梯与两层叠放床垫；有安全绳，未报告硬件成功次数 | 这是 G1 定性展示，不等同于 ANYmal-D 真机训练。G1 仿真稀疏地形更容易摔倒，即使成功率更高。 |
 
 ## 与其他工作对比
 
@@ -118,6 +143,7 @@ sequenceDiagram
 ## 工程实践
 
 - 在 `tgi_anymal/` 使用 `python scripts/train.py --log_dir logs/anymal_tgi`，再运行 `python scripts/anymal_term_level.py logs/anymal_tgi/ckpt_030000.pt`。官方环境为 Linux、Isaac Lab 3.0.0、Isaac Sim 6.1、Newton 1.6.1、PyTorch 2.11。
+- G1 3D 使用 `tgi_g1_3d/scripts/train.py`，再由同包的 `scripts/eval.py --ckpt <checkpoint>` 核对终止类型、目标达成和低头行为。G1 2.5D 的 `isaac_eval.sh` 是快测，不能代替表 II 正式协议；正式成功判据为不跌倒且沿指令覆盖至少 70% 的指令距离。
 - 复现时按墙侧接触、石沿与软地面分别记录模型/模拟器力误差及非足部承重召回率。先对齐几何分辨率、碰撞球覆盖、执行器、终止和采样预算，才比较目标成功率；不要用总误差掩盖稀有碰撞。
 
 ## 局限与风险
@@ -139,7 +165,7 @@ TGI 值得借鉴的不是一个未经复现的倍率，而是把已知地形几�
 
 - [正式技术资料 arXiv:2611.41771v1](../../sources/papers/terrain_grounded_imagination_arxiv_2611_41771.md)
 
-- [官方 README（固定版本）](https://github.com/leggedrobotics/terrain-grounded-imagination/blob/a64911fea91848189f4863af8ae004c2e376836c/README.md)
+- [论文配套 README（固定版本）](https://github.com/leggedrobotics/terrain-grounded-imagination/blob/ac75a3233f4fcdffb9d677be9d7284fb801a7619/README.md)
 - [源码归档与核查范围](../../sources/repos/terrain-grounded-imagination.md)
 
 ## 推荐继续阅读
