@@ -5,6 +5,10 @@
 - **链接：** <https://github.com/https-deeplearning-ai/sc-spec-driven-development-files>
 - **课程页：** <https://www.deeplearning.ai/courses/spec-driven-development-with-coding-agents/>
 - **入库日期：** 2026-09-27
+- **核查日期：** 2026-12-03
+- **固定版本：** [4a9c2ac8](https://github.com/https-deeplearning-ai/sc-spec-driven-development-files/tree/4a9c2ac8cdac38a6689b65512461dde614487650)
+- **核对范围：** 根 README 全文（逐节快照、目录、依赖）和 Video08 的 [requirements](https://github.com/https-deeplearning-ai/sc-spec-driven-development-files/blob/4a9c2ac8cdac38a6689b65512461dde614487650/Video08_Feature_Validation/specs/2026-03-30-hello-hono/requirements.md)、[validation](https://github.com/https-deeplearning-ai/sc-spec-driven-development-files/blob/4a9c2ac8cdac38a6689b65512461dde614487650/Video08_Feature_Validation/specs/2026-03-30-hello-hono/validation.md) 全文；不是逐行代码审计或运行验证。
+- **通读：** 已完成
 - **一句话说明：** AgentClinic 示例项目按视频分文件夹快照；含 constitution/spec 模板、逐视频 prompts、changelog 与 feature-spec **agent skills**。
 
 ## 为什么值得保留
@@ -23,9 +27,9 @@
 
 **建议跟做：** 从 Video 5 起顺序构建；或 `cp -r VideoNN_* my-agentclinic && npm install` 跳章。
 
-## 开源状态
+## 公开状态与许可
 
-- **已开源**（GitHub 公开；API 未返回 SPDX license 字段，以仓库为准）。
+- **公开可读。** 固定版本未见 LICENSE / COPYING 文件，未核实允许复制、再分发或商用的许可。
 
 ## 对 wiki 的映射
 

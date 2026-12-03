@@ -1,9 +1,11 @@
 # Agile Alliance：Acceptance Test-Driven Development
 
 - **类型：** 权威实践词条
-- **链接：** https://agilealliance.org/agile101/agile-glossary/
+- **链接：** https://agilealliance.org/glossary/atdd/
 - **条目：** Acceptance Test-Driven Development（ATDD）
-- **核查日期：** 2026-10-13
+- **核查日期：** 2026-12-03
+- **核对范围：** 官方 ATDD 词条正文，覆盖定义、相近术语、预期收益、陷阱、起源与延伸阅读入口。
+- **通读：** 已完成
 - **一句话说明：** Agile Alliance 将 ATDD 描述为客户、开发者、测试人员等从不同视角协作，在功能实现前定义验收测试的团队实践。
 
 ## 词条要点
@@ -20,5 +22,5 @@
 
 ## 参考来源
 
-- [Agile Alliance Glossary](https://agilealliance.org/agile101/agile-glossary/)
+- [Agile Alliance: Acceptance Test Driven Development](https://agilealliance.org/glossary/atdd/)
 - [Agile Alliance: Lean-Agile Acceptance Test-Driven Development](https://agilealliance.org/resources/books/lean-agile-acceptance-test-driven-development/)
