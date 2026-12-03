@@ -84,6 +84,8 @@ RoboArena 的实证覆盖单一 DROID 类配置及其策略池；不能直接推
 
 ## 关联页面
 
+- [RoboLiveMem](../entities/paper-robolivemem.md)：配对暂停、持续和可见对照，区分动作晚于变化、使用过时观测和跟丢不可见目标。
+
 - [RoboEscape](../entities/paper-roboescape.md) 用程序判据和物理执行验证多房间逃脱任务；定位瓶颈时应区分整关逃脱、局部进度和不可逆失败。
 
 - [RoboElo](../entities/paper-roboelo-embodied-ai-progress.md)：用共同策略在四个仿真榜单间联结逐任务尺度；与同场景盲测不同，它复用已有试验并验证留出基准的预测误差。
