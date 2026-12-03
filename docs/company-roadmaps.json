@@ -2262,6 +2262,16 @@
           "date_source": "https://github.com/lightorigins/Light-INSIGHT-Bench/commit/4cf6f94ec357c9a4b8906e81329434975b6f3f37"
         },
         {
+          "date": "2026-12",
+          "title": "LightNav-0.5",
+          "track": "导航",
+          "desc": "用程序化场景扩大 Real2Sim2Real 导航后训练规模；公开主模型权重与推理代码（Light License），端侧 Flash 尚未发布。",
+          "id": "entity-lightnav-0-5",
+          "url": "https://www.lightorigins.com/en/blog/lightnav-0.5",
+          "date_note": "对应 2026-12-03 官方技术发布，与 2026-09 的 LightNav-0 分开。",
+          "date_source": "https://www.lightorigins.com/en/blog/lightnav-0.5"
+        },
+        {
           "date": "",
           "title": "Light Origins 公司与全栈",
           "track": "公司",

@@ -201,6 +201,7 @@ flowchart LR
 - 按四范式路径挑一条复现（推荐从模块化 VLFM 一系入手），记录每步的工程坑
 
 ### 推荐读什么
+- [LightNav-0.5](../wiki/entities/lightnav-0-5.md) — 对照程序化场景扩展、全景与针孔输入，以及公开航点服务和不可复现的自建评测边界。
 - [视觉–语言导航（VLN）任务页](../wiki/tasks/vision-language-navigation.md) — 主线索引页
 - [零样本目标导航（Zero-Shot Object Navigation）](../wiki/tasks/zero-shot-object-navigation.md) — VLM 语义推理、Frontier 探索与无需任务训练的开放词汇导航主线
 - [七类 VLN 基准、开源框架及评测方法](../wiki/comparisons/vln-seven-benchmarks-frameworks-evaluation.md) — R2R / R4R / VLN-CE / CVDN / HANNA / SOON / REVERIE 的官方入口和可比性边界。

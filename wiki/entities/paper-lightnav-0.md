@@ -16,6 +16,7 @@ original:
   - ../../sources/papers/lightnav0_reading_arxiv_2608_30935_ln0r.md
 code: https://github.com/lightorigins/LightNav-0
 related:
+  - ./lightnav-0-5.md
   - ../queries/lightnav-0-blog-references-deep-read.md
   - ./light-origins.md
   - ./lightnav-er.md
@@ -41,6 +42,8 @@ summary: "LightNav-0（arXiv:2608.30935，Light Origins）：dual-channel pointi
 ---
 
 # LightNav-0：激发 VLM 空间智能的通用具身导航
+
+后续版本见 [LightNav-0.5](./lightnav-0-5.md)。它新增程序化场景扩展与不同的权重许可，不沿用本页论文编号。
 
 **LightNav-0**（*Eliciting VLM Spatial Intelligence for Generalist Embodied Navigation*，[arXiv:2608.30935](https://arxiv.org/abs/2608.30935)，[项目页](https://www.lightorigins.com/en/blog/lightnav-0)，[代码](https://github.com/lightorigins/LightNav-0)）由 **亮源新创（Light Origins）** 提出：通过 **统一 token 接口** 对齐预训练 **VLM** 的空间智能——**dual-channel pointing** 表达任务、场景与本体无关的空间意图，**residual vector-quantized action tokenizer** 映射为精确轨迹。
 
