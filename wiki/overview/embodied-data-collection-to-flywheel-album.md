@@ -98,5 +98,7 @@ flowchart TB
 
 ## 推荐继续阅读
 
+- [机器人策略到底需要多少数据？](./voxel51-robot-policy-training-data.md)：将失败阶段、场景覆盖和等预算复测用于判断下一批该补的数据。
+
 - Wang et al., *Data Pyramid for Embodied Manipulation: A Survey* — [arXiv:2607.24744](https://arxiv.org/abs/2607.24744)
 - Physical Intelligence, *π*0.6: a VLA That Learns From Experience — RECAP 闭环样本
