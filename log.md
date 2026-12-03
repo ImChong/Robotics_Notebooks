@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-03] ingest | 收录 RoboEscape、PoolBot 并更新 RoMA：核对官方论文、实现与评测边界
+
 ## [2026-12-02] ingest | 收录 FAST-LIVO-RS：逐行曝光几何、自适应克隆与评测边界
 
 ## [2026-12-02] ingest | 复核 RoboUniverse-10K 官方评测代码、公开模型与 500 项留出清单
