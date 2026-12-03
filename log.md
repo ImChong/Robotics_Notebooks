@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-03] ingest | SimScale：补齐官方仿真基础设施、公开数据与真机评分口径
+
 ## [2026-12-03] ingest | 复用 Real2SimLab 论文节点，核对社区入口与合成 demo，增加独立的 Awesome-Real2Sim 研究地图
 
 ## [2026-12-03] ingest | Koshiro KRC-Leg 和滚珠丝杠单腿独立入库，交叉链接已有 KRC Actuator
