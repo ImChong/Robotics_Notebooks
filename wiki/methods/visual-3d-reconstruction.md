@@ -62,6 +62,8 @@ flowchart LR
 
 ## 关联页面
 
+- [鸟类头戴全景相机户外行为重建](../entities/paper-voit-2026-bird-flight-reconstruction.md)：先建立场地三维地图，再用双广角视频里的已知地标恢复头姿；独立参考用于检验融合后位置。
+
 - [Jojo4D](../entities/paper-jojo4d.md)：同步多机动态重建，先用轨迹约束优化相机，再用固定相机三角化并补全。
 
 - [Physicl Scenes](../entities/paper-physicl-scenes.md) — 用艺术家建模的场景提供重建监督；对比 ScanNet++ 与 Replica 的 8 视图重建时，仅对输入可见区域计分。
