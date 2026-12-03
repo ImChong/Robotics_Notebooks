@@ -8,7 +8,7 @@ fs.mkdirSync(OUT_DIR, { recursive: true });
 
 // 覆盖第1幕colorize扫色(25)、落稳(110)、第2幕Logo+KPI(450)、第3幕去噪3D旋转+侧栏(1020)、
 // 第4幕3D瀑布流(1450)、第5幕3段FisheyeFocus特写(1790/1935/2065)、第6幕CTA(2340)
-const FRAMES = [1745, 1865, 2020];
+const FRAMES = [110, 1450, 1865, 2340];
 const CHROME = process.env.CHROME || process.env.CHROME_PATH || '/usr/bin/google-chrome';
 
 const serveUrl = await bundle({ entryPoint: path.resolve('src/index.tsx') });

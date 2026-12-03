@@ -41,8 +41,8 @@ export const RulerProgressHud: React.FC<RulerProgressHudProps> = ({
       style={{
         position: 'absolute',
         top: 214,
-        left: 52,
-        right: 112,
+        left: 60,
+        right: 60,
         display: 'flex',
         flexDirection: 'column',
         gap: 10,

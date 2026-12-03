@@ -14,7 +14,7 @@ export const PromoCover: React.FC = () => {
   return (
     <AbsoluteFill
       style={{
-        background: `radial-gradient(960px 680px at 48% 34%, #17243d 0%, #0b101c 56%, ${COLORS.bgDeep} 100%)`,
+        background: `radial-gradient(960px 680px at 50% 34%, #17243d 0%, #0b101c 56%, ${COLORS.bgDeep} 100%)`,
         fontFamily: FONTS.sans,
         color: COLORS.text,
         overflow: 'hidden',
@@ -36,8 +36,8 @@ export const PromoCover: React.FC = () => {
         style={{
           position: 'absolute',
           top: 118,
-          left: 56,
-          right: 100,
+          left: 60,
+          right: 60,
           display: 'flex',
           alignItems: 'center',
           gap: 14,
@@ -78,8 +78,8 @@ export const PromoCover: React.FC = () => {
         style={{
           position: 'absolute',
           top: 210,
-          left: 56,
-          right: 90,
+          left: 60,
+          right: 60,
         }}
       >
         <div
@@ -125,8 +125,8 @@ export const PromoCover: React.FC = () => {
         style={{
           position: 'absolute',
           top: 495,
-          left: 52,
-          right: 88,
+          left: 60,
+          right: 60,
           height: 675,
           borderRadius: 28,
           overflow: 'hidden',
@@ -187,8 +187,8 @@ export const PromoCover: React.FC = () => {
         style={{
           position: 'absolute',
           top: 1212,
-          left: 52,
-          right: 88,
+          left: 60,
+          right: 60,
           padding: '24px 30px',
           borderRadius: 24,
           background: 'linear-gradient(135deg, rgba(255, 209, 102, 0.16), rgba(56, 189, 248, 0.12))',
@@ -213,8 +213,8 @@ export const PromoCover: React.FC = () => {
         style={{
           position: 'absolute',
           top: 1470,
-          left: 52,
-          right: 88,
+          left: 60,
+          right: 60,
           textAlign: 'center',
           fontSize: 26,
           fontFamily: FONTS.mono,

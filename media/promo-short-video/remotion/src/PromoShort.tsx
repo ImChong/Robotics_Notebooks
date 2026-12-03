@@ -775,8 +775,8 @@ export const PromoShort: React.FC = () => {
           style={{
             position: 'absolute',
             top: 1292,
-            left: 48,
-            right: 112,
+            left: 60,
+            right: 60,
             height: 138,
             display: 'flex',
             alignItems: 'center',

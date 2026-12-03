@@ -23,7 +23,7 @@ export const FONTS = {
 
 export const SAFE_BOX: React.CSSProperties = {
   position: 'absolute',
-  left: 52,
-  right: 112,
+  left: 60,
+  right: 60,
   fontFamily: FONTS.sans,
 };
