@@ -122,6 +122,8 @@ Apple 的 RoboLab-120 实验同时变更了模型与 harness，报告 AMP1 + Gem
 
 ## 关联页面
 
+- [STRING](../entities/paper-string-schema-thinking-robot-agent.md)：从多物理接触日志归纳带失败证据的图式，仿真排练后用真机三维观测重绑角色并逐阶段验证。
+
 - [Innata-0](../entities/paper-innata-0.md)：将世界动作模型与任务记忆、核验及恢复结合。
 
 - [Poke & Wiggle 代码技能对比](../entities/paw-agentic-robotics-fable.md)：同布局比较写技能与端到端策略的成功、恢复和耗时。
