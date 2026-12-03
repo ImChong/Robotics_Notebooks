@@ -25,7 +25,7 @@
   var RAW_URL_RE = /\b(?:https?:\/\/|javascript:|data:|vbscript:)[^\s)\]<>"']+/gi;
   var TURNSTILE_SCRIPT_URL = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
   var KATEX_CDN_BASE = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
-  var MERMAID_CDN_URL = 'https://cdn.jsdelivr.net/npm/mermaid@12.3.0/dist/mermaid.min.js';
+  var MERMAID_CDN_URL = 'https://cdn.jsdelivr.net/npm/mermaid@12.4.0/dist/mermaid.min.js';
   var CHAT_HISTORY_KEY = 'rn_kb_chat_history_v1';
   var MAX_STORED_MESSAGES = 40;
   var MAX_STORED_BYTES = 120000;
