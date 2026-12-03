@@ -1,6 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, Img, staticFile } from 'remotion';
 import { COLORS, FONTS } from './styles';
+import { BrandLogoMotion } from './components/BrandLogoMotion';
 
 const DOMAIN_CHIPS = [
   { label: '运动控制 · MPC / WBC', color: COLORS.cyan },
@@ -30,11 +31,11 @@ export const PromoCover: React.FC = () => {
         }}
       />
 
-      {/* Top kicker inside 3:4 top-crop safe zone (y = 0..1440) */}
+      {/* Top kicker + official geometric mark inside 3:4 top-crop safe zone */}
       <div
         style={{
           position: 'absolute',
-          top: 120,
+          top: 118,
           left: 56,
           right: 100,
           display: 'flex',
@@ -42,13 +43,14 @@ export const PromoCover: React.FC = () => {
           gap: 14,
         }}
       >
+        <BrandLogoMotion size={48} animate={false} />
         <span
           style={{
             background: COLORS.gold,
             color: '#090b10',
             fontWeight: 900,
-            fontSize: 28,
-            padding: '10px 22px',
+            fontSize: 27,
+            padding: '10px 21px',
             borderRadius: 999,
             letterSpacing: 1,
           }}
@@ -62,8 +64,8 @@ export const PromoCover: React.FC = () => {
             color: COLORS.cyan,
             fontFamily: FONTS.mono,
             fontWeight: 700,
-            fontSize: 26,
-            padding: '10px 20px',
+            fontSize: 25,
+            padding: '10px 18px',
             borderRadius: 999,
           }}
         >
@@ -75,7 +77,7 @@ export const PromoCover: React.FC = () => {
       <div
         style={{
           position: 'absolute',
-          top: 215,
+          top: 210,
           left: 56,
           right: 90,
         }}
@@ -122,7 +124,7 @@ export const PromoCover: React.FC = () => {
       <div
         style={{
           position: 'absolute',
-          top: 500,
+          top: 495,
           left: 52,
           right: 88,
           height: 675,
@@ -184,7 +186,7 @@ export const PromoCover: React.FC = () => {
       <div
         style={{
           position: 'absolute',
-          top: 1218,
+          top: 1212,
           left: 52,
           right: 88,
           padding: '24px 30px',

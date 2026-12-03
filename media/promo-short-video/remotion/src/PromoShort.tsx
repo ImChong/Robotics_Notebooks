@@ -7,13 +7,16 @@ import {
   OffthreadVideo,
   Sequence,
   interpolate,
-  spring,
   staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
 import timelineData from './timeline.json';
 import { COLORS, FONTS, SAFE_BOX } from './styles';
+import { BrandLogoMotion } from './components/BrandLogoMotion';
+import { RoadmapTicker3D } from './components/RoadmapTicker3D';
+import { RulerProgressHud } from './components/RulerProgressHud';
+import { impactPulse, momentumSceneStyle, staggeredPop } from './components/motion';
 
 interface SceneInfo {
   id: string;
@@ -42,21 +45,13 @@ const TL = timelineData as {
   subtitles: SubInfo[];
 };
 
-const DEPTH_ROWS = [
-  ['PCB 设计', '力矩电机 FOC', '传统控制 MPC/WBC', '安全控制 CLF/CBF', '接触操作', 'SLAM 导航', '人形整机硬件', '数字孪生'],
-  ['RL 运动控制', '动作重定向', 'Sim2Real', '跨本体迁移', '扩散与流匹配', 'VLA 模型', 'Real2Sim', '世界动作模型 WAM'],
-];
-
 const MAIN_STEPS = ['L-1 基础', 'MPC/WBC', 'RL / IL', 'Sim2Real', 'VLA', '世界模型'];
 
-const SceneFade: React.FC<{ durFrames: number; children: React.ReactNode }> = ({ durFrames, children }) => {
+const MomentumWrapper: React.FC<{ durFrames: number; children: React.ReactNode }> = ({ durFrames, children }) => {
   const frame = useCurrentFrame();
-  const fadeIn = interpolate(frame, [0, 8], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const fadeOut = interpolate(frame, [Math.max(0, durFrames - 8), durFrames], [1, 0], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-  return <AbsoluteFill style={{ opacity: Math.min(fadeIn, fadeOut) }}>{children}</AbsoluteFill>;
+  const { fps } = useVideoConfig();
+  const st = momentumSceneStyle(frame, durFrames, fps);
+  return <AbsoluteFill style={st}>{children}</AbsoluteFill>;
 };
 
 const Pill: React.FC<{
@@ -67,10 +62,15 @@ const Pill: React.FC<{
 }> = ({ text, delayFrames, accent = COLORS.cyan, strike = false }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const p = spring({ frame: Math.max(0, frame - delayFrames), fps, config: { damping: 16, stiffness: 150 } });
+  const pop = staggeredPop(frame, delayFrames, fps);
   const strikeProgress = strike
-    ? interpolate(frame, [delayFrames + 14, delayFrames + 26], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
+    ? interpolate(frame, [delayFrames + 12, delayFrames + 24], [0, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+        easing: Easing.out(Easing.cubic),
+      })
     : 0;
+
   return (
     <div
       style={{
@@ -78,16 +78,16 @@ const Pill: React.FC<{
         display: 'inline-flex',
         alignItems: 'center',
         gap: 10,
-        padding: '12px 22px',
+        padding: '11px 21px',
         borderRadius: 999,
         background: 'rgba(13, 18, 32, 0.92)',
         border: `1.5px solid ${accent}`,
         color: COLORS.text,
-        fontSize: 28,
+        fontSize: 27,
         fontWeight: 700,
-        transform: `translateY(${(1 - p) * 20}px) scale(${0.92 + 0.08 * p})`,
-        opacity: p,
-        boxShadow: '0 8px 24px rgba(0, 0, 0, 0.4)',
+        transform: `translateY(${pop.translateY}px) scale(${pop.scale})`,
+        opacity: pop.opacity,
+        boxShadow: '0 8px 24px rgba(0, 0, 0, 0.42)',
       }}
     >
       <span style={{ width: 10, height: 10, borderRadius: '50%', background: accent, flexShrink: 0 }} />
@@ -123,7 +123,7 @@ const BrowserFrame: React.FC<{
       overflow: 'hidden',
       background: '#050810',
       border: `2px solid ${glow}`,
-      boxShadow: '0 22px 58px rgba(0, 0, 0, 0.65)',
+      boxShadow: '0 22px 58px rgba(0, 0, 0, 0.68)',
       display: 'flex',
       flexDirection: 'column',
     }}
@@ -147,7 +147,7 @@ const BrowserFrame: React.FC<{
         style={{
           marginLeft: 10,
           fontFamily: FONTS.mono,
-          fontSize: 21,
+          fontSize: 20,
           color: COLORS.textMuted,
           whiteSpace: 'nowrap',
           overflow: 'hidden',
@@ -164,18 +164,19 @@ const BrowserFrame: React.FC<{
 const Scene1Hook: React.FC<{ durFrames: number }> = ({ durFrames }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const titlePop = spring({ frame, fps, config: { damping: 16, stiffness: 140 } });
-  const zoom = interpolate(frame, [0, durFrames], [1.05, 1.15]);
+  const titlePop = staggeredPop(frame, 4, fps);
+  const zoom = interpolate(frame, [0, durFrames], [1.03, 1.13]);
+
   return (
-    <SceneFade durFrames={durFrames}>
-      <div style={{ ...SAFE_BOX, top: 320 }}>
+    <MomentumWrapper durFrames={durFrames}>
+      <div style={{ ...SAFE_BOX, top: 315 }}>
         <div
           style={{
-            fontSize: 25,
+            fontSize: 24,
             fontWeight: 700,
             color: COLORS.gold,
             letterSpacing: 1.5,
-            marginBottom: 10,
+            marginBottom: 8,
             fontFamily: FONTS.mono,
           }}
         >
@@ -183,28 +184,29 @@ const Scene1Hook: React.FC<{ durFrames: number }> = ({ durFrames }) => {
         </div>
         <div
           style={{
-            fontSize: 56,
+            fontSize: 55,
             fontWeight: 900,
             lineHeight: 1.2,
             color: COLORS.text,
-            transform: `translateY(${(1 - titlePop) * 24}px)`,
-            opacity: titlePop,
+            transform: `translateY(${titlePop.translateY}px)`,
+            opacity: titlePop.opacity,
           }}
         >
           学机器人
           <span style={{ color: COLORS.gold }}>不知道从哪下手？</span>
         </div>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, marginTop: 24, marginBottom: 26 }}>
-          <Pill text="资料太散" delayFrames={12} accent={COLORS.redSoft} strike />
-          <Pill text="论文追不完" delayFrames={28} accent={COLORS.redSoft} strike />
-          <Pill text="收藏夹吃灰" delayFrames={44} accent={COLORS.redSoft} strike />
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 22, marginBottom: 24 }}>
+          <Pill text="资料太散" delayFrames={10} accent={COLORS.redSoft} strike />
+          <Pill text="论文追不完" delayFrames={22} accent={COLORS.redSoft} strike />
+          <Pill text="收藏夹吃灰" delayFrames={34} accent={COLORS.redSoft} strike />
         </div>
 
-        <BrowserFrame label="imchong.github.io/Robotics_Notebooks/graph.html" height={600} glow={COLORS.borderGold}>
+        {/* colorize 黑白旋焦 -> 彩色扫入觉醒开场 */}
+        <BrowserFrame label="graph.html · 3D 地形知识图谱" height={605} glow={COLORS.borderGold}>
           <OffthreadVideo
-            src={staticFile('captures/graph_3d_spin.mp4')}
-            startFrom={60}
+            src={staticFile('captures/graph_3d_hook_colorized.mp4')}
+            startFrom={0}
             muted
             style={{
               width: '100%',
@@ -217,12 +219,12 @@ const Scene1Hook: React.FC<{ durFrames: number }> = ({ durFrames }) => {
             style={{
               position: 'absolute',
               inset: 0,
-              background: 'linear-gradient(180deg, rgba(7,9,15,0.1) 0%, transparent 30%, rgba(7,9,15,0.5) 100%)',
+              background: 'linear-gradient(180deg, rgba(7,9,15,0.08) 0%, transparent 25%, rgba(7,9,15,0.45) 100%)',
             }}
           />
         </BrowserFrame>
       </div>
-    </SceneFade>
+    </MomentumWrapper>
   );
 };
 
@@ -235,12 +237,14 @@ const KpiCard: React.FC<{
 }> = ({ target, suffix = '', label, color, delayFrames }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const pop = spring({ frame: Math.max(0, frame - delayFrames), fps, config: { damping: 18, stiffness: 130 } });
-  const countProgress = interpolate(frame, [delayFrames, delayFrames + 42], [0, 1], {
+  const pop = staggeredPop(frame, delayFrames, fps);
+  const countDur = 36;
+  const countProgress = interpolate(frame, [delayFrames, delayFrames + countDur], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
     easing: Easing.out(Easing.cubic),
   });
+  const pulse = impactPulse(frame, delayFrames + countDur, fps);
   const val = Math.round(target * countProgress).toLocaleString('en-US');
 
   return (
@@ -250,16 +254,17 @@ const KpiCard: React.FC<{
         background: COLORS.bgCard,
         border: `1.5px solid ${color}`,
         borderRadius: 20,
-        padding: '18px 16px',
-        transform: `translateY(${(1 - pop) * 20}px)`,
-        opacity: pop,
+        padding: '17px 15px',
+        transform: `translateY(${pop.translateY}px) scale(${(pop.scale * pulse).toFixed(4)})`,
+        opacity: pop.opacity,
+        boxShadow: pulse > 1.01 ? `0 0 24px ${color}44` : 'none',
       }}
     >
-      <div style={{ fontFamily: FONTS.mono, fontSize: 44, fontWeight: 900, color, lineHeight: 1.1 }}>
+      <div style={{ fontFamily: FONTS.mono, fontSize: 43, fontWeight: 900, color, lineHeight: 1.1 }}>
         {val}
         {suffix}
       </div>
-      <div style={{ fontSize: 24, fontWeight: 700, color: COLORS.textSoft, marginTop: 6 }}>{label}</div>
+      <div style={{ fontSize: 23, fontWeight: 700, color: COLORS.textSoft, marginTop: 6 }}>{label}</div>
     </div>
   );
 };
@@ -267,90 +272,99 @@ const KpiCard: React.FC<{
 const Scene2Reveal: React.FC<{ durFrames: number }> = ({ durFrames }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const headPop = spring({ frame, fps, config: { damping: 16, stiffness: 140 } });
+  const headPop = staggeredPop(frame, 4, fps);
+  const framePop = staggeredPop(frame, 0, fps);
   const imgScale = interpolate(frame, [0, durFrames], [1.0, 1.07]);
   const imgY = interpolate(frame, [0, durFrames], [0, -18]);
 
   return (
-    <SceneFade durFrames={durFrames}>
-      <div style={{ ...SAFE_BOX, top: 315 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10 }}>
-          <span
-            style={{
-              background: COLORS.gold,
-              color: '#090b10',
-              fontSize: 22,
-              fontWeight: 900,
-              padding: '6px 14px',
-              borderRadius: 999,
-            }}
-          >
-            MIT 开源项目
-          </span>
-          <span style={{ fontFamily: FONTS.mono, fontSize: 24, color: COLORS.cyan }}>
-            ImChong/Robotics_Notebooks
-          </span>
+    <MomentumWrapper durFrames={durFrames}>
+      <div style={{ ...SAFE_BOX, top: 312 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 12 }}>
+          <BrandLogoMotion size={54} startFrame={2} />
+          <div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <span
+                style={{
+                  background: COLORS.gold,
+                  color: '#090b10',
+                  fontSize: 20,
+                  fontWeight: 900,
+                  padding: '4px 12px',
+                  borderRadius: 999,
+                }}
+              >
+                MIT 开源项目
+              </span>
+              <span style={{ fontFamily: FONTS.mono, fontSize: 22, color: COLORS.cyan }}>
+                ImChong/Robotics_Notebooks
+              </span>
+            </div>
+            <div
+              style={{
+                fontSize: 49,
+                fontWeight: 900,
+                lineHeight: 1.18,
+                marginTop: 6,
+                opacity: headPop.opacity,
+                transform: `translateY(${headPop.translateY * 0.5}px)`,
+              }}
+            >
+              机器人全栈可交互<span style={{ color: COLORS.gold }}>知识网络</span>
+            </div>
+          </div>
         </div>
 
-        <div
-          style={{
-            fontSize: 52,
-            fontWeight: 900,
-            lineHeight: 1.2,
-            opacity: headPop,
-            transform: `translateY(${(1 - headPop) * 18}px)`,
-          }}
-        >
-          机器人全栈可交互<span style={{ color: COLORS.gold }}>知识网络</span>
+        <div style={{ display: 'flex', gap: 14, marginTop: 18, marginBottom: 22 }}>
+          <KpiCard target={8738} label="知识节点" color={COLORS.cyan} delayFrames={16} />
+          <KpiCard target={79178} label="技术互链" color={COLORS.gold} delayFrames={32} />
+          <KpiCard target={100} suffix="%" label="原始文献溯源" color={COLORS.emerald} delayFrames={48} />
         </div>
 
-        <div style={{ display: 'flex', gap: 14, marginTop: 22, marginBottom: 24 }}>
-          <KpiCard target={8738} label="知识节点" color={COLORS.cyan} delayFrames={18} />
-          <KpiCard target={79178} label="技术互链" color={COLORS.gold} delayFrames={36} />
-          <KpiCard target={100} suffix="%" label="原始文献溯源" color={COLORS.emerald} delayFrames={54} />
+        <div style={{ transform: `translateY(${framePop.translateY * 0.4}px)` }}>
+          <BrowserFrame label="imchong.github.io/Robotics_Notebooks" height={572}>
+            <Img
+              src={staticFile('captures/home_hero.png')}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                objectPosition: 'center top',
+                transform: `scale(${imgScale}) translateY(${imgY}px)`,
+              }}
+            />
+          </BrowserFrame>
         </div>
-
-        <BrowserFrame label="imchong.github.io/Robotics_Notebooks" height={575}>
-          <Img
-            src={staticFile('captures/home_hero.png')}
-            style={{
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              objectPosition: 'center top',
-              transform: `scale(${imgScale}) translateY(${imgY}px)`,
-            }}
-          />
-        </BrowserFrame>
       </div>
-    </SceneFade>
+    </MomentumWrapper>
   );
 };
 
 const Scene3Terrain3D: React.FC<{ durFrames: number }> = ({ durFrames }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const headPop = spring({ frame, fps, config: { damping: 16, stiffness: 140 } });
+  const headPop = staggeredPop(frame, 4, fps);
 
   return (
-    <SceneFade durFrames={durFrames}>
-      <div style={{ ...SAFE_BOX, top: 315 }}>
-        <div style={{ fontFamily: FONTS.mono, fontSize: 24, color: COLORS.cyan, marginBottom: 8 }}>
+    <MomentumWrapper durFrames={durFrames}>
+      <div style={{ ...SAFE_BOX, top: 312 }}>
+        <div style={{ fontFamily: FONTS.mono, fontSize: 23, color: COLORS.cyan, marginBottom: 6 }}>
           03 / 2D · 3D TERRAIN · 3D GRAPH
         </div>
         <div
           style={{
-            fontSize: 52,
+            fontSize: 51,
             fontWeight: 900,
             lineHeight: 1.18,
-            opacity: headPop,
+            opacity: headPop.opacity,
+            transform: `translateY(${headPop.translateY * 0.6}px)`,
           }}
         >
           3D 地形图谱：<span style={{ color: COLORS.gold }}>山峰越高越核心</span>
         </div>
 
-        <div style={{ marginTop: 20, marginBottom: 22 }}>
-          <BrowserFrame label="graph.html · 3D 地形知识图谱实录" height={640} glow={COLORS.borderGlow}>
+        <div style={{ marginTop: 18, marginBottom: 20 }}>
+          <BrowserFrame label="graph.html · 3D 地形交互与节点关联" height={640} glow={COLORS.borderGlow}>
             <OffthreadVideo
               src={staticFile('captures/graph_3d_spin.mp4')}
               startFrom={0}
@@ -364,56 +378,55 @@ const Scene3Terrain3D: React.FC<{ durFrames: number }> = ({ durFrames }) => {
           </BrowserFrame>
         </div>
 
+        {/* 按主画面 -> 延迟错峰弹出特性胶囊 */}
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <Pill text="20 大技术社区筛选" delayFrames={75} accent={COLORS.cyan} />
-          <Pill text="自由旋转 / 缩放探索" delayFrames={150} accent={COLORS.gold} />
-          <Pill text="点开节点看前置知识与论文" delayFrames={265} accent={COLORS.emerald} />
+          <Pill text="20 大技术社区筛选" delayFrames={80} accent={COLORS.cyan} />
+          <Pill text="自由旋转 / 缩放探索" delayFrames={155} accent={COLORS.gold} />
+          <Pill text="点开节点看前置知识与论文" delayFrames={275} accent={COLORS.emerald} />
         </div>
       </div>
-    </SceneFade>
+    </MomentumWrapper>
   );
 };
 
 const Scene4Roadmaps: React.FC<{ durFrames: number }> = ({ durFrames }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const headPop = spring({ frame, fps, config: { damping: 16, stiffness: 140 } });
-  const shiftRow1 = interpolate(frame, [0, durFrames], [0, -420]);
-  const shiftRow2 = interpolate(frame, [0, durFrames], [-380, 0]);
+  const headPop = staggeredPop(frame, 4, fps);
   const activeStep = Math.min(MAIN_STEPS.length - 1, Math.floor((frame / Math.max(1, durFrames)) * MAIN_STEPS.length));
 
   return (
-    <SceneFade durFrames={durFrames}>
-      <div style={{ ...SAFE_BOX, top: 315 }}>
-        <div style={{ fontFamily: FONTS.mono, fontSize: 24, color: COLORS.gold, marginBottom: 8 }}>
+    <MomentumWrapper durFrames={durFrames}>
+      <div style={{ ...SAFE_BOX, top: 312 }}>
+        <div style={{ fontFamily: FONTS.mono, fontSize: 23, color: COLORS.gold, marginBottom: 6 }}>
           04 / FULL-STACK & 34 DEPTH ROADMAPS
         </div>
-        <div style={{ fontSize: 50, fontWeight: 900, lineHeight: 1.18, opacity: headPop }}>
+        <div
+          style={{
+            fontSize: 50,
+            fontWeight: 900,
+            lineHeight: 1.18,
+            opacity: headPop.opacity,
+            transform: `translateY(${headPop.translateY * 0.5}px)`,
+          }}
+        >
           <span style={{ color: COLORS.cyan }}>1 条</span>全栈主路线 +{' '}
           <span style={{ color: COLORS.gold }}>34 条</span>纵深路线
         </div>
 
-        {/* Animated Main Ladder */}
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: 10,
-            marginTop: 18,
-            marginBottom: 18,
-          }}
-        >
+        {/* 主路线渐进阶梯 */}
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 16, marginBottom: 16 }}>
           {MAIN_STEPS.map((st, idx) => {
             const hot = idx <= activeStep;
             return (
               <div
                 key={st}
                 style={{
-                  padding: '9px 15px',
+                  padding: '8px 14px',
                   borderRadius: 12,
-                  fontSize: 23,
+                  fontSize: 22,
                   fontWeight: 800,
-                  background: hot ? 'rgba(56, 189, 248, 0.2)' : 'rgba(15, 20, 34, 0.85)',
+                  background: hot ? 'rgba(56, 189, 248, 0.22)' : 'rgba(15, 20, 34, 0.85)',
                   border: `1.5px solid ${hot ? COLORS.cyan : COLORS.borderSubtle}`,
                   color: hot ? '#ffffff' : COLORS.textMuted,
                 }}
@@ -424,7 +437,7 @@ const Scene4Roadmaps: React.FC<{ durFrames: number }> = ({ durFrames }) => {
           })}
         </div>
 
-        <BrowserFrame label="roadmap.html?id=roadmap-motion-control" height={495}>
+        <BrowserFrame label="roadmap.html?id=roadmap-motion-control" height={455}>
           <Img
             src={staticFile('captures/roadmap_main.png')}
             style={{
@@ -436,106 +449,64 @@ const Scene4Roadmaps: React.FC<{ durFrames: number }> = ({ durFrames }) => {
           />
         </BrowserFrame>
 
-        {/* Scrolling 34 Depth Roadmap Pills */}
-        <div
-          style={{
-            marginTop: 20,
-            overflow: 'hidden',
-            borderRadius: 18,
-            background: 'rgba(12, 16, 28, 0.85)',
-            border: `1px solid ${COLORS.borderSubtle}`,
-            padding: '16px 0',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 12,
-          }}
-        >
-          <div style={{ display: 'flex', gap: 12, whiteSpace: 'nowrap', transform: `translateX(${shiftRow1}px)` }}>
-            {[...DEPTH_ROWS[0], ...DEPTH_ROWS[0]].map((item, i) => (
-              <span
-                key={`r1-${i}`}
-                style={{
-                  padding: '8px 18px',
-                  borderRadius: 999,
-                  background: 'rgba(56, 189, 248, 0.12)',
-                  border: `1px solid ${COLORS.borderGlow}`,
-                  fontSize: 24,
-                  fontWeight: 700,
-                  color: COLORS.text,
-                  flexShrink: 0,
-                }}
-              >
-                {item}
-              </span>
-            ))}
-          </div>
-          <div style={{ display: 'flex', gap: 12, whiteSpace: 'nowrap', transform: `translateX(${shiftRow2}px)` }}>
-            {[...DEPTH_ROWS[1], ...DEPTH_ROWS[1]].map((item, i) => (
-              <span
-                key={`r2-${i}`}
-                style={{
-                  padding: '8px 18px',
-                  borderRadius: 999,
-                  background: 'rgba(255, 209, 102, 0.12)',
-                  border: `1px solid ${COLORS.borderGold}`,
-                  fontSize: 24,
-                  fontWeight: 700,
-                  color: COLORS.gold,
-                  flexShrink: 0,
-                }}
-              >
-                {item}
-              </span>
-            ))}
-          </div>
+        {/* remotion-3d-ticker：3 列 3D 倾斜反向瀑布流展示 34 条纵深路线与历史年份 */}
+        <div style={{ marginTop: 16 }}>
+          <RoadmapTicker3D height={272} />
         </div>
       </div>
-    </SceneFade>
+    </MomentumWrapper>
   );
 };
 
 const Scene5Toolbox: React.FC<{ durFrames: number }> = ({ durFrames }) => {
   const frame = useCurrentFrame();
-  const beat1End = Math.round(durFrames * 0.34);
-  const beat2End = Math.round(durFrames * 0.68);
+  const beat1End = Math.round(durFrames * 0.24);
+  const beat2End = Math.round(durFrames * 0.57);
   const beatIndex = frame < beat1End ? 0 : frame < beat2End ? 1 : 2;
 
   const beats = [
     {
-      tag: '① 站内秒搜 + AI 带引用问答',
+      tag: '① 站内秒搜 + AI 带引用问答（推镜聚焦引用出处）',
+      tab: '秒搜 + AI 问答',
       url: 'index.html#wiki-search · 实时检索与一手文献引用',
-      img: 'captures/search_and_ai.png',
+      video: 'captures/fisheye_beat1.mp4',
       accent: COLORS.cyan,
+      from: 0,
+      dur: beat1End,
     },
     {
-      tag: '② 论文页：架构流程图 + 源码时序图',
-      url: 'detail.html?id=entity-paper-pi0 · Mermaid 架构与时序分析',
-      img: 'captures/detail_mermaid.png',
+      tag: '② 论文页：Mermaid 架构图 + 源码时序图（推镜特写）',
+      tab: '架构 + 时序图',
+      url: 'detail.html?id=entity-paper-pi0 · π₀ 流匹配架构全览',
+      video: 'captures/fisheye_beat2.mp4',
       accent: COLORS.gold,
+      from: beat1End,
+      dur: beat2End - beat1End,
     },
     {
       tag: '③ 39 家公司 & 7 大实验室技术路线对比',
-      url: 'company.html · 全球具身产业与实验室对标看板',
-      img: 'captures/company_roadmap.png',
+      tab: '39 公司 & 7 实验室',
+      url: 'company.html · 全球具身公司与实验室时间轴对标',
+      video: 'captures/fisheye_beat3.mp4',
       accent: COLORS.emerald,
+      from: beat2End,
+      dur: durFrames - beat2End,
     },
   ];
   const cur = beats[beatIndex];
-  const beatLocalFrame = beatIndex === 0 ? frame : beatIndex === 1 ? frame - beat1End : frame - beat2End;
-  const imgZoom = interpolate(beatLocalFrame, [0, 120], [1.0, 1.06], { extrapolateRight: 'clamp' });
 
   return (
-    <SceneFade durFrames={durFrames}>
-      <div style={{ ...SAFE_BOX, top: 315 }}>
-        <div style={{ fontFamily: FONTS.mono, fontSize: 24, color: COLORS.emerald, marginBottom: 8 }}>
+    <MomentumWrapper durFrames={durFrames}>
+      <div style={{ ...SAFE_BOX, top: 312 }}>
+        <div style={{ fontFamily: FONTS.mono, fontSize: 23, color: COLORS.emerald, marginBottom: 6 }}>
           05 / RESEARCH & ENGINEERING TOOLKIT
         </div>
-        <div style={{ fontSize: 50, fontWeight: 900, lineHeight: 1.18, marginBottom: 18 }}>
+        <div style={{ fontSize: 50, fontWeight: 900, lineHeight: 1.18, marginBottom: 16 }}>
           研工提效<span style={{ color: COLORS.gold }}>三大核心功能</span>
         </div>
 
-        {/* 3-Tab Beat Indicator */}
-        <div style={{ display: 'flex', gap: 10, marginBottom: 20 }}>
+        {/* 3-Tab Indicator */}
+        <div style={{ display: 'flex', gap: 10, marginBottom: 18 }}>
           {beats.map((b, idx) => {
             const active = idx === beatIndex;
             return (
@@ -545,7 +516,7 @@ const Scene5Toolbox: React.FC<{ durFrames: number }> = ({ durFrames }) => {
                   flex: 1,
                   padding: '10px 12px',
                   borderRadius: 14,
-                  background: active ? 'rgba(255, 255, 255, 0.1)' : 'rgba(15, 20, 34, 0.72)',
+                  background: active ? 'rgba(255, 255, 255, 0.11)' : 'rgba(15, 20, 34, 0.72)',
                   border: `1.5px solid ${active ? b.accent : COLORS.borderSubtle}`,
                   color: active ? '#ffffff' : COLORS.textMuted,
                   fontSize: 22,
@@ -553,33 +524,34 @@ const Scene5Toolbox: React.FC<{ durFrames: number }> = ({ durFrames }) => {
                   textAlign: 'center',
                 }}
               >
-                {idx === 0 ? '秒搜 + AI 问答' : idx === 1 ? '架构 + 时序图' : '39 公司 & 7 实验室'}
+                {b.tab}
               </div>
             );
           })}
         </div>
 
+        {/* 预渲染 fisheye-motion WebGL 鱼眼推镜 + 摩尔纹 + 弯曲高光扫入片段 */}
         <BrowserFrame label={cur.url} height={635} glow={cur.accent}>
-          <Img
-            src={staticFile(cur.img)}
-            style={{
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              objectPosition: 'center top',
-              transform: `scale(${imgZoom})`,
-            }}
-          />
+          {beats.map((b) => (
+            <Sequence key={b.video} from={b.from} durationInFrames={Math.max(1, b.dur)}>
+              <OffthreadVideo
+                src={staticFile(b.video)}
+                startFrom={0}
+                muted
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              />
+            </Sequence>
+          ))}
         </BrowserFrame>
 
         <div
           style={{
             marginTop: 18,
-            padding: '14px 22px',
+            padding: '13px 20px',
             borderRadius: 16,
-            background: 'rgba(12, 16, 28, 0.9)',
+            background: 'rgba(12, 16, 28, 0.92)',
             border: `1.5px solid ${cur.accent}`,
-            fontSize: 28,
+            fontSize: 26,
             fontWeight: 800,
             color: cur.accent,
           }}
@@ -587,19 +559,19 @@ const Scene5Toolbox: React.FC<{ durFrames: number }> = ({ durFrames }) => {
           {cur.tag}
         </div>
       </div>
-    </SceneFade>
+    </MomentumWrapper>
   );
 };
 
 const Scene6Cta: React.FC<{ durFrames: number }> = ({ durFrames }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const cardPop = spring({ frame, fps, config: { damping: 16, stiffness: 135 } });
-  const pulse = 1 + Math.sin(frame * 0.14) * 0.015;
+  const cardPop = staggeredPop(frame, 0, fps);
+  const pulse = 1 + Math.sin(frame * 0.14) * 0.014;
 
   return (
-    <SceneFade durFrames={durFrames}>
-      <div style={{ ...SAFE_BOX, top: 325 }}>
+    <MomentumWrapper durFrames={durFrames}>
+      <div style={{ ...SAFE_BOX, top: 320 }}>
         <div
           style={{
             position: 'relative',
@@ -607,10 +579,10 @@ const Scene6Cta: React.FC<{ durFrames: number }> = ({ durFrames }) => {
             overflow: 'hidden',
             border: `2px solid ${COLORS.borderGold}`,
             background: 'rgba(11, 16, 28, 0.94)',
-            boxShadow: '0 28px 80px rgba(0, 0, 0, 0.75), 0 0 48px rgba(255, 209, 102, 0.18)',
-            padding: '44px 36px',
-            transform: `scale(${0.94 + 0.06 * cardPop})`,
-            opacity: cardPop,
+            boxShadow: '0 28px 80px rgba(0, 0, 0, 0.78), 0 0 48px rgba(255, 209, 102, 0.18)',
+            padding: '38px 36px',
+            transform: `scale(${0.95 + 0.05 * cardPop.progress})`,
+            opacity: cardPop.opacity,
           }}
         >
           <Img
@@ -626,14 +598,14 @@ const Scene6Cta: React.FC<{ durFrames: number }> = ({ durFrames }) => {
             }}
           />
           <div style={{ position: 'relative' }}>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginBottom: 22 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginBottom: 20 }}>
               <span
                 style={{
                   background: COLORS.emerald,
                   color: '#06120e',
-                  fontSize: 24,
+                  fontSize: 23,
                   fontWeight: 900,
-                  padding: '8px 18px',
+                  padding: '7px 17px',
                   borderRadius: 999,
                 }}
               >
@@ -644,9 +616,9 @@ const Scene6Cta: React.FC<{ durFrames: number }> = ({ durFrames }) => {
                   background: 'rgba(56, 189, 248, 0.18)',
                   border: `1px solid ${COLORS.cyan}`,
                   color: COLORS.cyan,
-                  fontSize: 24,
+                  fontSize: 23,
                   fontWeight: 800,
-                  padding: '8px 18px',
+                  padding: '7px 17px',
                   borderRadius: 999,
                 }}
               >
@@ -654,16 +626,21 @@ const Scene6Cta: React.FC<{ durFrames: number }> = ({ durFrames }) => {
               </span>
             </div>
 
-            <div style={{ fontSize: 60, fontWeight: 900, lineHeight: 1.15, color: COLORS.text }}>
-              Robotics_Notebooks
-            </div>
-            <div style={{ fontSize: 30, color: COLORS.textSoft, marginTop: 12 }}>
-              机器人研究与工程全栈知识图谱
+            <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
+              <BrandLogoMotion size={72} startFrame={6} />
+              <div>
+                <div style={{ fontSize: 56, fontWeight: 900, lineHeight: 1.12, color: COLORS.text }}>
+                  Robotics_Notebooks
+                </div>
+                <div style={{ fontSize: 28, color: COLORS.textSoft, marginTop: 6 }}>
+                  机器人研究与工程全栈知识图谱
+                </div>
+              </div>
             </div>
 
             <div
               style={{
-                marginTop: 34,
+                marginTop: 32,
                 padding: '24px 28px',
                 borderRadius: 20,
                 background: 'linear-gradient(135deg, #ffd166 0%, #fbbf24 100%)',
@@ -671,21 +648,21 @@ const Scene6Cta: React.FC<{ durFrames: number }> = ({ durFrames }) => {
                 transform: `scale(${pulse})`,
               }}
             >
-              <div style={{ fontSize: 24, fontWeight: 800, opacity: 0.8 }}>GitHub 直接搜索</div>
-              <div style={{ fontFamily: FONTS.mono, fontSize: 42, fontWeight: 900, marginTop: 4 }}>
+              <div style={{ fontSize: 23, fontWeight: 800, opacity: 0.8 }}>GitHub 直接搜索</div>
+              <div style={{ fontFamily: FONTS.mono, fontSize: 41, fontWeight: 900, marginTop: 4 }}>
                 ImChong/Robotics_Notebooks
               </div>
             </div>
 
             <div
               style={{
-                marginTop: 22,
-                padding: '16px 22px',
+                marginTop: 20,
+                padding: '15px 22px',
                 borderRadius: 16,
                 background: 'rgba(15, 23, 42, 0.85)',
                 border: `1px solid ${COLORS.borderSubtle}`,
                 fontFamily: FONTS.mono,
-                fontSize: 26,
+                fontSize: 25,
                 color: COLORS.cyan,
               }}
             >
@@ -694,11 +671,11 @@ const Scene6Cta: React.FC<{ durFrames: number }> = ({ durFrames }) => {
 
             <div
               style={{
-                marginTop: 28,
+                marginTop: 24,
                 display: 'flex',
                 flexWrap: 'wrap',
                 gap: 14,
-                fontSize: 26,
+                fontSize: 25,
                 fontWeight: 700,
                 color: COLORS.gold,
               }}
@@ -710,13 +687,13 @@ const Scene6Cta: React.FC<{ durFrames: number }> = ({ durFrames }) => {
               <span>34 条纵深路线</span>
             </div>
 
-            <div style={{ marginTop: 24, fontSize: 32, fontWeight: 900, color: COLORS.text }}>
+            <div style={{ marginTop: 20, fontSize: 30, fontWeight: 900, color: COLORS.text }}>
               欢迎先收藏当地图查 · 点个 Star 一起完善
             </div>
           </div>
         </div>
       </div>
-    </SceneFade>
+    </MomentumWrapper>
   );
 };
 
@@ -759,10 +736,9 @@ export const PromoShort: React.FC = () => {
         overflow: 'hidden',
       }}
     >
-      {/* Audio Track (Sample 06: Yunxi + Tech Ambient BGM) */}
       <Audio src={staticFile('master_audio.mp3')} />
 
-      {/* Subtle architectural grid backdrop */}
+      {/* Subtle blueprint dot grid */}
       <div
         style={{
           position: 'absolute',
@@ -773,65 +749,18 @@ export const PromoShort: React.FC = () => {
         }}
       />
 
-      {/* Top Progress HUD (y = 225..290, inside vertical platform safe zone) */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 225,
-          left: 52,
-          right: 112,
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 12,
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <span style={{ width: 10, height: 10, borderRadius: '50%', background: COLORS.gold }} />
-            <span style={{ fontFamily: FONTS.mono, fontSize: 24, fontWeight: 700, color: COLORS.textSoft }}>
-              Robotics_Notebooks
-            </span>
-          </div>
-          <span style={{ fontFamily: FONTS.mono, fontSize: 22, color: COLORS.textMuted }}>
-            {String(activeSceneIdx + 1).padStart(2, '0')} / {String(TL.scenes.length).padStart(2, '0')}
-          </span>
-        </div>
-        <div style={{ display: 'flex', gap: 8 }}>
-          {TL.scenes.map((sc, idx) => {
-            const pct =
-              t >= sc.end
-                ? 1
-                : t <= sc.start
-                  ? 0
-                  : Math.min(1, Math.max(0, (t - sc.start) / Math.max(0.01, sc.end - sc.start)));
-            return (
-              <div
-                key={sc.id}
-                style={{
-                  flex: 1,
-                  height: 5,
-                  borderRadius: 999,
-                  background: 'rgba(148, 163, 184, 0.22)',
-                  overflow: 'hidden',
-                }}
-              >
-                <div
-                  style={{
-                    width: `${pct * 100}%`,
-                    height: '100%',
-                    background: idx === activeSceneIdx ? COLORS.gold : COLORS.cyan,
-                  }}
-                />
-              </div>
-            );
-          })}
-        </div>
-      </div>
+      {/* Precision Ruler Caliper HUD (ruler-progress-render inspired) */}
+      <RulerProgressHud
+        scenes={TL.scenes}
+        currentTime={t}
+        totalDuration={TL.total_duration}
+        activeSceneIdx={activeSceneIdx}
+      />
 
-      {/* Main Scenes */}
-      {TL.scenes.map((sc) => {
-        const startFrame = Math.round(sc.start * fps);
-        const endFrame = Math.round(sc.end * fps);
+      {/* Main Scenes with 6-frame momentum overlap on non-video transitions */}
+      {TL.scenes.map((sc, idx) => {
+        const startFrame = Math.max(0, Math.round(sc.start * fps) - (idx > 0 ? 4 : 0));
+        const endFrame = Math.min(TL.total_frames, Math.round(sc.end * fps) + (idx < TL.scenes.length - 1 ? 4 : 0));
         const durFrames = Math.max(1, endFrame - startFrame);
         return (
           <Sequence key={sc.id} from={startFrame} durationInFrames={durFrames}>
@@ -840,7 +769,7 @@ export const PromoShort: React.FC = () => {
         );
       })}
 
-      {/* Safe-Zone Burned-in Subtitles (y = 1295..1430, strictly <= 1440) */}
+      {/* Safe-Zone Burned-in Subtitles (y = 1292..1430, strictly <= 1440) */}
       {currentSub && (
         <div
           style={{

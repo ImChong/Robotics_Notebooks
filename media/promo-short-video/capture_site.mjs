@@ -105,20 +105,24 @@ async function setupPerspectiveGraph(page, baseUrl) {
     },
     { timeout: 45000 }
   );
+  // 隐藏悬停 tooltip，避免录屏时鼠标路径经过节点触发杂项浮窗
+  await page.addStyleTag({
+    content: '#graph-tooltip, .graph-hover-tooltip { display: none !important; opacity: 0 !important; }',
+  });
   // 等待等高线山峰渐显、标签排布稳定
   await page.waitForTimeout(2200);
 }
 
-async function captureGraphHeroAndSpin(browser, baseUrl) {
-  console.log('1) Capturing graph_3d_hero.png ...');
-  {
+async function captureGraphHeroAndSpin(browser, baseUrl, skipHero = false) {
+  if (!skipHero) {
+    console.log('1) Capturing graph_3d_hero.png ...');
     const { context, page } = await openContext(browser, { width: 1080, height: 1000 }, 2);
     await setupPerspectiveGraph(page, baseUrl);
     await page.screenshot({ path: path.join(OUT_DIR, 'graph_3d_hero.png') });
     await context.close();
   }
 
-  console.log('2) Recording graph_3d_spin.mp4 (18s / 270 keyframes @ 15fps -> blended 30fps) ...');
+  console.log('2) Recording clean tooltip-free graph_3d_spin.mp4 (18s / 270 keyframes @ 15fps -> blended 30fps) ...');
   {
     const { context, page } = await openContext(browser, { width: 840, height: 580 }, 1);
     await setupPerspectiveGraph(page, baseUrl);
@@ -163,10 +167,11 @@ async function captureGraphHeroAndSpin(browser, baseUrl) {
       { stdio: ['pipe', 'inherit', 'inherit'] }
     );
 
-    const cx = 420;
-    const cy = 300;
-    let curX = cx;
-    let curY = cy;
+    // 始终从左上角工具栏下方空白黑幕区（x=75..360, y=135）起手拖拽，确保只触发 orbit 而不碰到中心山峰节点
+    const startX = 75;
+    const skyY = 135;
+    let curX = startX;
+    let curY = skyY;
     await page.mouse.move(curX, curY);
     await page.mouse.down();
 
@@ -176,21 +181,21 @@ async function captureGraphHeroAndSpin(browser, baseUrl) {
     for (let i = 0; i < totalFrames; i++) {
       if (i < 145) {
         // 前 ~9.7s：连续环绕旋转 + 轻微俯仰变化 + 缓慢推近
-        const stepX = 3.2;
-        const stepY = Math.sin(i * 0.06) * 0.85;
+        const stepX = 3.1;
+        const stepY = Math.sin(i * 0.06) * 0.65;
         curX += stepX;
-        curY += stepY;
-        if (curX > 720) {
+        curY = Math.max(122, Math.min(165, curY + stepY));
+        if (curX > 380) {
           await page.mouse.up();
-          curX = 240;
-          curY = cy;
+          curX = startX;
+          curY = skyY;
           await page.mouse.move(curX, curY);
           await page.mouse.down();
         } else {
           await page.mouse.move(curX, curY);
         }
         if (i > 20 && i < 80 && i % 4 === 0) {
-          await page.mouse.wheel(0, -55);
+          await page.mouse.wheel(0, -50);
         }
       } else if (i === 145 && !sidebarOpened) {
         await page.mouse.up();
@@ -203,18 +208,18 @@ async function captureGraphHeroAndSpin(browser, baseUrl) {
           }
         });
         await page.waitForTimeout(400);
-        curX = 280;
-        curY = 300;
+        curX = startX;
+        curY = skyY;
         await page.mouse.move(curX, curY);
         await page.mouse.down();
       } else {
-        // 打开侧栏后继续在左侧空白区慢速绕飞
+        // 打开侧栏后继续在左上空白区慢速绕飞
         curX += 1.7;
-        curY += Math.cos(i * 0.05) * 0.4;
-        if (curX > 500) {
+        curY = Math.max(122, Math.min(160, curY + Math.cos(i * 0.05) * 0.35));
+        if (curX > 320) {
           await page.mouse.up();
-          curX = 220;
-          curY = 300;
+          curX = startX;
+          curY = skyY;
           await page.mouse.move(curX, curY);
           await page.mouse.down();
         } else {
@@ -419,18 +424,21 @@ async function main() {
 
   try {
     const forceGraph = process.argv.includes('--force-graph');
+    const graphOnly = process.argv.includes('--graph-only');
     const hasGraphHero = fs.existsSync(path.join(OUT_DIR, 'graph_3d_hero.png'));
     const hasGraphSpin = fs.existsSync(path.join(OUT_DIR, 'graph_3d_spin.mp4'));
-    if (forceGraph || !hasGraphHero || !hasGraphSpin) {
-      await captureGraphHeroAndSpin(browser, url);
+    if (graphOnly || forceGraph || !hasGraphHero || !hasGraphSpin) {
+      await captureGraphHeroAndSpin(browser, url, graphOnly && hasGraphHero);
     } else {
       console.log('Skipping graph_3d_hero.png & graph_3d_spin.mp4 (already captured; pass --force-graph to redo).');
     }
-    await captureHomeHero(browser, url);
-    await captureRoadmapMain(browser, url);
-    await captureSearchAndAi(browser, url);
-    await captureDetailMermaid(browser, url);
-    await captureCompanyRoadmap(browser, url);
+    if (!graphOnly) {
+      await captureHomeHero(browser, url);
+      await captureRoadmapMain(browser, url);
+      await captureSearchAndAi(browser, url);
+      await captureDetailMermaid(browser, url);
+      await captureCompanyRoadmap(browser, url);
+    }
     console.log('All site captures finished cleanly in', OUT_DIR);
   } finally {
     await browser.close();
