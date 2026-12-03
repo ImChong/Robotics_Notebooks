@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-03] ingest | 收录 Core Matter 2026 年物理智能产业报告
+
 ## [2026-12-03] ingest | 补齐 Watch Your Step 论文通读、足点感知实验与源码时序
 
 ## [2026-12-03] ingest | 收录 NavBrain-VLN：动态训练与按需求助的视觉语言导航
