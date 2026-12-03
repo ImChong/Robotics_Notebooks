@@ -2,14 +2,18 @@
 type: entity
 project_id: x-harness-robot-use-agents
 arxiv: "2611.34778"
+project: https://google-research.github.io/x-as-policies/
+code: https://github.com/google-research/x-as-policies
 tags: [paper, robotics, agentic, manipulation, vla, google]
 status: complete
-updated: 2026-11-29
+updated: 2026-12-03
 summary: "通过 8 个仿真基准和 7 项控制研究比较机器人执行框架设计；X-Harness 冻结模型权重，演化闭环代码，并只在必要时触发多轮恢复。"
 original:
   - ../../sources/papers/x_harness_arxiv_2611_34778.md
 sources:
   - ../../sources/papers/x_harness_arxiv_2611_34778.md
+  - ../../sources/sites/x_harness.md
+  - ../../sources/repos/x_as_policies.md
 related:
   - ../methods/robot-agent-harness.md
   - ../methods/agentic-manipulation-policies.md
@@ -37,7 +41,7 @@ related:
 | 项目 | 内容 |
 |---|---|
 | 机构 | 谷歌（Google）、埃默里大学、南加州大学、佛罗里达大学、芝加哥大学、加州大学圣塔芭芭拉分校、俄亥俄州立大学、阿拉巴马大学伯明翰分校 |
-| 资料 | [arXiv:2611.34778v1](https://arxiv.org/abs/2611.34778)，2026-11-25 |
+| 资料 | [arXiv:2611.34778v1](https://arxiv.org/abs/2611.34778v1)，2026-11-25；[官方项目页](https://google-research.github.io/x-as-policies/) · [官方参考实现（固定提交）](https://github.com/google-research/x-as-policies/tree/29737ac01459f2101ffd262fbf590317013e798e) |
 | 规模 | 8 个仿真基准、267 个任务、6 个主要云端 VLM、15 个 VLA/WAM 检查点；4,025 个设置记录 489,380 次 rollout |
 
 ## 为什么重要
@@ -69,12 +73,41 @@ flowchart LR
 
 | 对照 | 作者报告 | 对应口径 |
 |---|---:|---|
-| RoboMME，MME-VLA | 50.0% → 89.7% | 表 2 受控重跑基线到 Opus Offline，记忆任务 |
+| RoboMME，MME-VLA | 50.0% → 89.7% | 表 2 的 Rerun 用记忆版 MME-VLA；Harness 调用的是支持子目标标记的变体，不是只改框架的同检查点对照 |
 | VLABench，π0.5 | 25.5% → 68.3% | +42.8 个百分点是该组结果，不是八个基准平均 |
 | 标准 LIBERO，π0.5 | 97.2% → 96.1% | 高基线的域内任务没有获得提升，比较口径同上 |
 | RoboCasa365，Awomo-0.5I | 65.6% → 77.3% | 同三模型池的 Offline 到故障触发多轮恢复；表 2 另以 64.4% 官方分数作参考 |
 
 可先在同一动作基座、相同的留出种子和任务条件上做「无框架／闭环代码／按需恢复」三臂比较，再看任务成功是否值得等待时间、模型调用和误触发。测试时不要把仿真真值姿态、标签或掩码当感知输出。
+
+## 源码运行时序图
+
+代码按 Apache-2.0 发布。可先用 CPU `mock` 套件复测闭环，再考虑外部仿真或真机接口。公开产物包括部分任务表、[论文汇总 JSON](https://github.com/google-research/x-as-policies/blob/29737ac01459f2101ffd262fbf590317013e798e/results/paper_tables.json)、示例策略和项目页的配对回放。它们不是论文覆盖的完整逐回合日志或策略档案。固定提交的 CPU smoke 中，`button_unmask_swap` 在默认训练种子 1000–1009 上，纯策略 0/10、闭环参考程序 10/10（每回合 3 步）；这是自带合成环境的功能检查，不是论文仿真或真机结果。
+
+[运行器](https://github.com/google-research/x-as-policies/blob/29737ac01459f2101ffd262fbf590317013e798e/x_harness/harness/runner.py) 和 [Program 接口](https://github.com/google-research/x-as-policies/blob/29737ac01459f2101ffd262fbf590317013e798e/x_harness/program/contract.py) 表明：`set_task` 在回合开始调用，`get_action` 返回的动作需通过结构校验，`update_step` 接收动作结果和新观测。Semi-online 的恢复模块可继续交还控制；Offline 没有这条在线 VLM 路径。Full-online 走独立的逐轮调用路径，不是给下图的程序增加一个额外调用。
+
+```mermaid
+sequenceDiagram
+  participant R as Runner
+  participant P as ProgramHost
+  participant E as Episode
+  participant W as Rescue
+  R->>E: observe
+  R->>P: set_task（指令、初始观测、视觉工具）
+  loop 回合未结束且有预算
+    R->>P: get_action
+    P-->>R: 动作字典
+    R->>R: 校验动作结构
+    R->>E: execute 和 observe
+    E-->>R: 执行结果和新观测
+    R->>P: update_step
+    opt Semi-online 且满足触发条件
+      R->>W: take_over
+      W->>E: 按预算执行恢复动作并观察
+      W-->>R: 交还控制或结束回合
+    end
+  end
+```
 
 ## 与其他工作对比
 
@@ -85,7 +118,7 @@ flowchart LR
 
 - 大规模结果主要是仿真；双臂 YAM 补充实验仅两项，双箱记忆指标含离线回放，数灯舀豆才有现场完整运行示例。不能把动作块验证数当真机任务成功率。
 - 训练布局仍要支持分任务代码修订；无权重更新不是零样本新任务。高成功仿真结果也不代表安全控制或接触鲁棒性得到验证。
-- **源码运行时序图：不适用。** 作者声明的代码与日志地址截至核对时未能公开访问，不把论文中的示例代码当可运行的完整仓库。
+- 完整日志、模型权重、外部仿真器和 YAM 硬件桥或策略服务未随仓库提供。官方说明仅 `mock` 在自带 CPU 套件里端到端运行；RoboDojo 提供协议规格，不是内置评测环境。`ProgramHost` 的接口保护不是操作系统级隔离。
 
 ## 结论
 
@@ -104,6 +137,9 @@ flowchart LR
 
 - [论文全文归档与发布状态](../../sources/papers/x_harness_arxiv_2611_34778.md)
 
+- [官方项目页归档](../../sources/sites/x_harness.md) · [官方源码与复现范围](../../sources/repos/x_as_policies.md)
+
 ## 推荐继续阅读
 
 - [论文 §3–6、附录 J](https://arxiv.org/html/2611.34778v1)
+- [官方实现的开放范围和评测限制](https://github.com/google-research/x-as-policies/blob/29737ac01459f2101ffd262fbf590317013e798e/docs/results.md#scope-and-limitations)
