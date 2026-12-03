@@ -6,6 +6,7 @@ updated: 2026-07-22
 original:
   - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
 related:
+  - ./humanoid-hsi-hoi-six-contact-routes.md
   - ./loco-manip-contact-category-01-contact-data.md
   - ./loco-manip-contact-category-02-contact-representation.md
   - ./loco-manip-contact-category-03-generative-data.md
@@ -111,6 +112,8 @@ flowchart TB
 - 技术地图基于 2026-07 综述梳理 36 篇代表文献的横切分类，并非闭源行业方案的全景统计；实际部署仍须结合平台控制器与传感硬件实测验证。
 
 ## 关联页面
+
+- [HSI 与 HOI 六条技术路线](./humanoid-hsi-hoi-six-contact-routes.md)：从示范、规划与奖励，延伸到技能调用、调力和动作后果预测。
 
 - [Loco-Manipulation 任务页](../tasks/loco-manipulation.md)
 - [接触丰富操作](../concepts/contact-rich-manipulation.md)
