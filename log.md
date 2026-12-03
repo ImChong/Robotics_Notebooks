@@ -567,6 +567,10 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-03] ingest | 收录 CodingDINO：从渲染反馈学习将图像与视频表示为代码
+
+## [2026-12-03] ingest | 收录 STRING：从多物理交互经验学习可复用的操作图式
+
 ## [2026-12-03] ingest | 收录头戴全景相机的鸟类户外行为重建论文
 
 ## [2026-12-03] ingest | 收录 LightNav-0.5：程序化环境扩展与通用导航
