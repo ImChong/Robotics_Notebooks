@@ -4,9 +4,10 @@
 - **机构：** 谷歌（Google）、埃默里大学、南加州大学、佛罗里达大学、芝加哥大学、加州大学圣塔芭芭拉分校、俄亥俄州立大学、阿拉巴马大学伯明翰分校
 - **版本：** arXiv:2611.34778v1；arXiv 记录提交日期 2026-11-25（稿件首页日期 2026-11-26）。
 - **原文：** [摘要](https://arxiv.org/abs/2611.34778) · [PDF](https://arxiv.org/pdf/2611.34778v1) · [HTML](https://arxiv.org/html/2611.34778v1)
-- **复现状态：** 作者在 PDF 首页和结论指向 [x-as-policies](https://github.com/google-research/x-as-policies)；2026-11-29 未确认公开访问（GitHub 网页、REST API 与 raw 地址均返回 404）。该链接是作者声明的发布位置，不是已核验的代码、日志或复现入口。
+- **复现状态（2026-12-03）：** 作者的 [官方项目页](https://google-research.github.io/x-as-policies/) 与 [x-as-policies 参考实现](https://github.com/google-research/x-as-policies/tree/29737ac01459f2101ffd262fbf590317013e798e) 已公开，代码为 Apache-2.0。上次核查（2026-11-29）仓库不可访问。论文提到发布完整日志，当前仓库的 [开放范围](https://github.com/google-research/x-as-policies/blob/29737ac01459f2101ffd262fbf590317013e798e/docs/results.md#scope-and-limitations) 明确不含完整逐回合日志或评测程序档案；已公开 [论文汇总数据](https://github.com/google-research/x-as-policies/blob/29737ac01459f2101ffd262fbf590317013e798e/results/paper_tables.json)、部分任务表、示例程序和部分配对回放。
 - **核对范围：** v1 正文 §1–7，图 1–10、表 1–2，附录基准、运行量与成本、实验协议、示例策略和 YAM 真机补充。未重跑评测。
 - **通读：** 已完成
+- **关联归档：** [官方项目](../sites/x_harness.md) · [官方仓库](../repos/x_as_policies.md)
 
 ## 方法与证据
 
