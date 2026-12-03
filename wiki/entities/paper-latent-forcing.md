@@ -1,7 +1,7 @@
 ---
 type: entity
 status: complete
-updated: 2026-12-02
+updated: 2026-12-03
 project_id: latent-forcing
 arxiv: "2602.11401"
 venue: "ICML 2026"
@@ -19,6 +19,7 @@ related:
   - ../methods/diffusion-policy.md
   - ../methods/diffusion-motion-generation.md
   - ./paper-dit-scalable-diffusion-transformers.md
+  - ./paper-sa-2407-01392-diffusion-forcing-next-token-prediction-meets-fu.md
 summary: "Latent Forcing 在同一扩散 Transformer 内分别调度视觉潜表征与 RGB 像素，先形成语义条件再生成细节，采样结束直接输出像素。"
 ---
 
@@ -67,6 +68,18 @@ ICML 定稿表 11，ImageNet 256×256、200 epoch、FID-50K（越低越好）：
 
 作者的 SOTA 主张限于其算力尺度下 **Transformer 像素生成**。同一张表中，像素扩散 SiD2 的有引导 FID 为 1.73，潜扩散 RAE 为 1.13；训练规模与设置不同，不支持「所有像素扩散或图像生成第一」。表 9、10 为 80 epoch 实验，不与表 11 混用。
 
+## 与其他工作对比
+
+对照 ICML 2026 定稿 §1–2、§4、§5.5–5.7 及表 9–11，Latent Forcing 与主要相关路线的差异如下：
+
+| 对比路线 | 代表工作 | 信息顺序 / 表示形式 | 无损像素重建（PSNR） | ImageNet 256×256 代表结果（FID-50K↓） | 核心差异与定位 |
+|---|---|---|---|---|---|
+| 像素扩散 Transformer | JiT-L | 仅像素直接 $x$-预测 | 是（$\infty$，0 解码器参数） | 80 ep: 25.18 (U) / 5.64 (G)；200 ep: 16.21 (U) / 2.79 (G) | 沿用 JiT 预测目标，但加入语义潜表征先生成顺序，80 ep 无引导降 2.5× |
+| 像素扩散 + 表征蒸馏 | JiT+REPA | 像素去噪 + 编码器特征对齐损失 | 是（$\infty$，0 解码器参数） | 80 ep: 18.60 (U) / 4.57 (G)；无条件 35.04 (U) / 24.40 (G) | REPA 仅作训练期对齐且后期收益减弱；LF 在推理时显式先生成潜表征条件（80 ep 无引导 9.76 vs 18.60） |
+| 潜空间扩散 | SD-VAE / RAE / REPA-E | 经有损编码器压缩至潜空间再解码 | 否（PSNR 18.09–32.48，需 41M–415M 解码器） | RAE 800 ep: 1.51 (U) / 1.13 (G)；REPA-E 1480 ep: 1.69 (U) / 1.12 (G) | 潜扩散收敛与绝对 FID 仍占优，但有编码信息损失；LF 以零解码器损失换取端到端像素输出（200 ep: 7.20 / 2.48） |
+| 多时间自回归扩散 | [Diffusion Forcing](./paper-sa-2407-01392-diffusion-forcing-next-token-prediction-meets-fu.md) | 时序序列独立噪声级 + 编解码 | 视编解码器而定 | —（面向序列/视频） | DF 面向时序自回归与 token 空间；LF 将双时间变量用于单图内确定性特征+原始像素联合去噪 |
+| 联合图文/特征空间 | ReDi / RCG | DINOv2+VAE 联合分布 / 仅生成 `[CLS]` | 否（ReDi 依赖 VAE） | — | LF 建模确定性特征与像素（$P(Y\|X)=1$），直接优化像素分布 $P(X)$ 且生成全空间 $16\times 16$ 特征网格 |
+
 ## 工程实践
 
 作者公开了 [MIT 代码](https://github.com/AlanBaade/LatentForcing)和[检查点](https://huggingface.co/AlanBaade/LatentForcing/tree/main)。复现时区分默认 AutoGuidance 与系统级对比的 Interval CFG；锁定检查点、调度、求解步数及 50,000 张样本，再比较 FID。README 的 Interval CFG 复跑为 2.4500，是作者公开代码的独立结果，不覆盖论文表 11 的 2.48。
@@ -103,6 +116,7 @@ sequenceDiagram
 ## 关联页面
 
 - [扩散 Transformer](../concepts/diffusion-transformer.md)：对照标准 DiT 的时间条件。
+- [Diffusion Forcing](./paper-sa-2407-01392-diffusion-forcing-next-token-prediction-meets-fu.md)：对照多时间变量在时序自回归与非自回归单图空间中的不同用法。
 - [Diffusion Policy](../methods/diffusion-policy.md) 与 [扩散运动生成](../methods/diffusion-motion-generation.md)：对照动作或运动里的输出空间；不是本文已验证的用例。
 
 ## 参考来源
