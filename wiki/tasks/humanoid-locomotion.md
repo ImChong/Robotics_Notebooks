@@ -242,6 +242,7 @@ flowchart LR
 
 ## 关联页面
 
+- [MOZI 墨子桌面双足机器人](../entities/mozi-desktop-biped.md) — 对比走路、起身与动作模仿的不同策略合同，在接入实机前先做 MuJoCo 回放。
 - [Locomotion](./locomotion.md)
 - [楼梯与障碍感知移动](./stair-obstacle-perceptive-locomotion.md) — 带/不带感知的上下楼梯与越障挂接点
 - [人形机器人运控策略的观测输入](../concepts/humanoid-policy-observation-inputs.md) — 主流运控策略输入的五类划分与获取链路
