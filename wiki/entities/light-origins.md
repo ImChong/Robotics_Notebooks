@@ -2,13 +2,14 @@
 type: entity
 tags: [physical-ai, foundation-model, humanoid, china-embodied, light-origins, company]
 status: complete
-updated: 2026-11-21
+updated: 2026-12-03
 original:
   - ../../sources/sites/lightorigins-about.md
 related:
   - ./light-o1.md
   - ./light-react.md
   - ./paper-lightnav-0.md
+  - ./lightnav-0-5.md
   - ./insight-bench.md
   - ./paper-light-loco-parkour.md
   - ../concepts/robot-in-context-learning.md
@@ -63,15 +64,16 @@ summary: "亮源新创（Light Origins，2024）：Physical AI 基础模型公�
 亮源新创以 **Intelligence-first** 组织研发，将具身基础模型演进拆解为三个依次递进且形成数据回流闭环的规模化范式：
 
 1. **规模化预训练（Scalable Pre-training）：** 从海量互联网人类视频恢复 3D 动作并离散化，预训练可迁移人类动作先验（代表成果：[Light-O1](./light-o1.md)，验证跨本体 Transfer Scaling Law）。
-2. **规模化对齐（Scalable Alignment）：** 依托 Real2Sim2Real 数据引擎将 2,000+ 真实场景转化为 4,000+ 小时交互经验，经 ER 中期训练、SFT 与在线 RL 对齐空间智能与多本体导航（代表成果：[LightNav-0](./paper-lightnav-0.md)、[LightNav-ER](./lightnav-er.md)、[INSIGHT-Bench](./insight-bench.md)）。
+2. **规模化对齐（Scalable Alignment）：** 依托 Real2Sim2Real 数据引擎将 2,000+ 真实场景转化为 4,000+ 小时交互经验，经 ER 中期训练、SFT 与在线 RL 对齐空间智能与多本体导航（代表成果：[LightNav-0](./paper-lightnav-0.md)、[LightNav-ER](./lightnav-er.md)、[INSIGHT-Bench](./insight-bench.md)）。后续版本 [LightNav-0.5](./lightnav-0-5.md) 用程序化场景扩展后训练环境，与前代版本分别收录。
 3. **规模化部署（Scalable Deployment）：** 以全身韧性控制与紧凑机载策略应对真实运行中的外力扰动、硬件失效与接触丰富地形，持续收集真实反馈反哺预训练与对齐（代表成果：[Light REACT](./light-react.md)、[Light-Loco-Parkour](./paper-light-loco-parkour.md)、[Lightbot 0](./lightbot-0.md)）。
 
-## 公开技术成果（截至 2026-09-21）
+## 公开技术成果与版本边界
 
 | 阶段 | 代表成果 | 站内页 | 开源（摘要） |
 |------|----------|--------|--------------|
 | 规模化预训练 | Light-O1 | [light-o1](./light-o1.md) | Preview 推理 + HF 权重 **已开源** |
 | 规模化对齐 | LightNav-0 + LightNav-ER + INSIGHT-Bench | [paper-lightnav-0](./paper-lightnav-0.md) · [lightnav-er](./lightnav-er.md) · [insight-bench](./insight-bench.md) | LightNav-0 代码+权重、INSIGHT-Bench **已开源** |
+| 规模化对齐（2026-12-03） | LightNav-0.5 | [lightnav-0-5](./lightnav-0-5.md) | 主模型权重与推理代码已公开，采用 Light License；Flash 尚未发布 |
 | 规模化部署 | Light REACT | [light-react](./light-react.md) | 截至入库日 **未开源** |
 | 全身跑酷 / 平台 | Light-Loco-Parkour + Lightbot 0 | [paper-light-loco-parkour](./paper-light-loco-parkour.md) · [lightbot-0](./lightbot-0.md) | **未开源** |
 
@@ -120,4 +122,5 @@ flowchart LR
 - [Light Origins About 页归档](../../sources/sites/lightorigins-about.md)
 - [Light-O1 项目页归档](../../sources/sites/light-o1.md)
 - [LightNav-0 项目页归档](../../sources/sites/lightnav-0.md)
+- [LightNav-0.5 官方发布全文归档](../../sources/blogs/lightorigins_lightnav_0_5_2026-12-03.md)
 - [Light REACT 发布归档](../../sources/sites/light-react.md)
