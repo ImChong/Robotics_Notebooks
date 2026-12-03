@@ -705,13 +705,85 @@ async function recordS4Graph(browser, baseUrl) {
 }
 
 /**
- * S5 Beat 1: roadmap.html 沿主路线 30fps 无重影平滑滚动（~6.2s = 186 frames @ 30fps）
- * 采用 1140x430 宽幅视口（2.65:1），严丝合缝铺满 Beat 1 浏览窗（956x360）无左右黑边。
+ * S5 Beat 1: 从首页点击「探索入口」-> 展开「更多路线」全部 30+ 条纵深路线 -> 点进 VLA 纵深路线页（~11.8s = 354 frames @ 30fps）
  */
 async function recordS5Roadmap(browser, baseUrl) {
   console.log('Recording flow_s5_roadmap.mp4 ...');
-  const { context, page } = await openContext(browser, { width: 1140, height: 430 }, 1);
-  await page.goto(baseUrl + 'roadmap.html?id=roadmap-motion-control', { waitUntil: 'domcontentloaded' });
+  const { context, page } = await openContext(browser, VP, 1);
+  await page.goto(baseUrl + 'index.html', { waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(
+    () => {
+      const n = document.getElementById('heroNodeCount')?.textContent?.replace(/,/g, '') || '';
+      const toggle = document.getElementById('homeRouteToggle');
+      return Number(n) >= 8000 && toggle;
+    },
+    { timeout: 35000 }
+  );
+  await page.waitForTimeout(1000);
+  await installCursorOverlay(page);
+
+  const rec = createFrameRecorder(page, path.join(OUT_DIR, 'flow_s5_roadmap.mp4'), 30, 30);
+  await rec.setCursor(320, 340);
+  await rec.snap(20);
+
+  // 1. 点击 Hero 主按钮「探索入口 →」滚至路线矩阵区（从零主路线 + 更多路线纵深入口）
+  const ctaPos = (await getCenter(page, 'a.hero-cta')) || { x: 112, y: 396 };
+  await rec.moveTo(ctaPos.x, ctaPos.y, 18);
+  await rec.clickAt(ctaPos.x, ctaPos.y, 8, true);
+  for (let i = 0; i < 34; i++) {
+    await rec.snap(1, 20);
+  }
+  await page.evaluate(() => {
+    const startSec = document.getElementById('home-start');
+    if (startSec) {
+      const top = startSec.getBoundingClientRect().top + window.scrollY - 64;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
+  });
+  await rec.snap(24, 15);
+
+  // 2. 光标划过搜索框再点击「展开全部 34 条纵深路线 ↓」铺开所有纵深路线按钮
+  const routeSearchPos = await getCenter(page, '#homeRouteSearch');
+  if (routeSearchPos) {
+    await rec.moveTo(routeSearchPos.x, routeSearchPos.y, 14);
+    await rec.snap(10);
+  }
+  await page.evaluate(() => {
+    const btn = document.getElementById('homeRouteToggle');
+    if (btn) btn.scrollIntoView({ behavior: 'instant', block: 'center' });
+  });
+  await rec.snap(6);
+  const togglePos = await getCenter(page, '#homeRouteToggle');
+  if (togglePos) {
+    await rec.moveTo(togglePos.x, togglePos.y, 18);
+    await rec.clickAt(togglePos.x, togglePos.y, 12, true);
+  }
+
+  // 轻微居中对齐「更多路线」卡片让整片展开的 30+ 条纵深路线按钮同框展示
+  await page.evaluate(() => {
+    const card = document.getElementById('home-more-routes');
+    if (card) {
+      const top = card.getBoundingClientRect().top + window.scrollY - 78;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+    }
+  });
+  await rec.snap(38); // ~1.3s 清晰浏览铺开的 30+ 纵深路线按钮阵列
+
+  // 3. 选中「视觉-语言-动作模型（VLA）」纵深路线卡片并点击跳转进入详情页
+  await page.evaluate(() => {
+    const vlaLink = document.querySelector('#homeRouteLinks a[href*="roadmap-depth-vla"]');
+    if (vlaLink) vlaLink.scrollIntoView({ behavior: 'instant', block: 'center' });
+  });
+  await rec.snap(8);
+  const vlaPos = await getCenter(page, '#homeRouteLinks a[href*="roadmap-depth-vla"]');
+  if (!vlaPos) throw new Error('Cannot find roadmap-depth-vla link in #homeRouteLinks');
+  await rec.moveTo(vlaPos.x, vlaPos.y, 18);
+  await rec.clickAt(vlaPos.x, vlaPos.y, 4, false);
+  await Promise.all([
+    page.waitForNavigation({ waitUntil: 'domcontentloaded' }),
+    page.mouse.click(vlaPos.x, vlaPos.y),
+  ]);
+
   await page.waitForFunction(
     () => {
       const h1 = document.getElementById('roadmapTitle')?.textContent || '';
@@ -720,26 +792,17 @@ async function recordS5Roadmap(browser, baseUrl) {
     },
     { timeout: 35000 }
   );
-  await page.waitForTimeout(800);
+  await page.waitForTimeout(550);
   await installCursorOverlay(page);
+  await rec.setCursor(vlaPos.x, Math.min(340, vlaPos.y));
+  await rec.snap(28);
 
-  await page.evaluate(() => {
-    const mapWrap = document.getElementById('roadmapKnowledgeMapWrap');
-    if (mapWrap) {
-      window.scrollTo({ top: Math.max(0, mapWrap.getBoundingClientRect().top + window.scrollY - 64), behavior: 'instant' });
-    }
-  });
-  await page.waitForTimeout(250);
-
-  const rec = createFrameRecorder(page, path.join(OUT_DIR, 'flow_s5_roadmap.mp4'), 30, 30);
-  await rec.setCursor(380, 250);
-  await rec.snap(30);
-  for (let i = 0; i < 126; i++) {
+  // 4. 在 VLA 纵深路线页面平稳滚览阶段导图
+  for (let i = 0; i < 66; i++) {
     await page.evaluate(() => window.scrollBy(0, 4.5));
-    if (i === 52) await rec.setCursor(520, 370);
     await rec.snap(1);
   }
-  const remain = Math.max(15, 186 - rec.frames);
+  const remain = Math.max(15, 354 - rec.frames);
   await rec.snap(remain);
   await rec.finish();
   await context.close();
@@ -899,6 +962,8 @@ async function main() {
       await recordS5Company(browser, url);
     } else if (run('s5_detail')) {
       await recordS5Detail(browser, url);
+    } else if (run('s5_roadmap')) {
+      await recordS5Roadmap(browser, url);
     } else if (run('s5_polish')) {
       await recordS5Roadmap(browser, url);
       await recordS5Detail(browser, url);

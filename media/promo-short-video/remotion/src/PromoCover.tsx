@@ -4,7 +4,7 @@ import { COLORS, FONTS } from './styles';
 import { BrandLogoMotion } from './components/BrandLogoMotion';
 
 const DOMAIN_CHIPS = [
-  { label: '运动控制 · MPC / WBC', color: COLORS.cyan },
+  { label: '运动控制 · MPC/WBC', color: COLORS.cyan },
   { label: 'RL · Sim2Real', color: COLORS.emerald },
   { label: 'VLA · 扩散策略', color: COLORS.gold },
   { label: '世界模型 · WAM', color: '#a78bfa' },
@@ -155,24 +155,29 @@ export const PromoCover: React.FC = () => {
         <div
           style={{
             position: 'absolute',
-            left: 22,
-            right: 22,
+            left: 20,
+            right: 20,
             bottom: 20,
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: 12,
+            display: 'grid',
+            gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
+            gap: 10,
           }}
         >
           {DOMAIN_CHIPS.map((c) => (
             <span
               key={c.label}
               style={{
-                background: 'rgba(9, 13, 24, 0.88)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                textAlign: 'center',
+                whiteSpace: 'nowrap',
+                background: 'rgba(9, 13, 24, 0.90)',
                 border: `1.5px solid ${c.color}`,
                 color: '#ffffff',
-                fontSize: 24,
+                fontSize: 20,
                 fontWeight: 700,
-                padding: '8px 16px',
+                padding: '10px 6px',
                 borderRadius: 999,
               }}
             >

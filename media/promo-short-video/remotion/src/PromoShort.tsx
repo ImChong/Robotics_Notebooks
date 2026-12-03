@@ -14,7 +14,6 @@ import {
 import timelineData from './timeline.json';
 import { COLORS, FONTS, SAFE_BOX } from './styles';
 import { BrandLogoMotion } from './components/BrandLogoMotion';
-import { RoadmapTicker3D } from './components/RoadmapTicker3D';
 import { RulerProgressHud } from './components/RulerProgressHud';
 import { impactPulse, momentumSceneStyle, staggeredPop } from './components/motion';
 
@@ -466,16 +465,16 @@ const Scene4Step3Graph: React.FC<{ durFrames: number }> = ({ durFrames }) => {
 
 const Scene5Step4DeepDive: React.FC<{ durFrames: number }> = ({ durFrames }) => {
   const frame = useCurrentFrame();
-  // 按 timeline.json 中 S5 三条分句字幕（39% / 66%）精准对齐 Beat 切换
-  const beat1End = Math.round(durFrames * 0.39);
-  const beat2End = Math.round(durFrames * 0.66);
+  // 按新 timeline.json 中 S5 分句字幕比例精准切分：Beat1(0..56.2%) / Beat2(56.2%..75.4%) / Beat3(75.4%..100%)
+  const beat1End = Math.round(durFrames * 0.562);
+  const beat2End = Math.round(durFrames * 0.754);
   const beatIndex = frame < beat1End ? 0 : frame < beat2End ? 1 : 2;
 
   const beats = [
     {
-      tab: '1 主路线 + 30+ 纵深',
-      tag: '① 顺着 1 条全栈主路线 + 30+ 条纵深路线系统推进',
-      url: 'roadmap.html?id=roadmap-motion-control · 全栈主路线与纵深路线',
+      tab: '探索入口 → 30+ 纵深',
+      tag: '① 首页点「探索入口」→「更多路线」展开 / 搜索 30+ 条纵深路线',
+      url: 'index.html#home-start → roadmap.html?id=roadmap-depth-vla · 纵深路线直达',
       video: 'captures/flow_s5_roadmap.mp4',
       accent: COLORS.cyan,
       from: 0,
@@ -509,7 +508,7 @@ const Scene5Step4DeepDive: React.FC<{ durFrames: number }> = ({ durFrames }) => 
           STEP 4 / 4 · ROADMAPS · PAPERS · LANDSCAPE
         </div>
         <div style={{ fontSize: 47, fontWeight: 900, lineHeight: 1.18, marginBottom: 14 }}>
-          沿路线深入：<span style={{ color: COLORS.gold }}>论文图解与产业对标</span>
+          沿路线深入：<span style={{ color: COLORS.gold }}>纵深路线、论文与产业对标</span>
         </div>
 
         {/* 3-Tab Indicator */}
@@ -537,48 +536,24 @@ const Scene5Step4DeepDive: React.FC<{ durFrames: number }> = ({ durFrames }) => 
           })}
         </div>
 
-        {beatIndex === 0 ? (
-          <>
-            <BrowserFrame
-              label={cur.url}
-              stepBadge="STEP 4/4"
-              stepColor={cur.accent}
-              height={410}
-              glow={cur.accent}
-            >
-              <Sequence from={0} durationInFrames={Math.max(1, beat1End)}>
-                <OffthreadVideo
-                  src={staticFile(beats[0].video)}
-                  startFrom={0}
-                  muted
-                  style={{ width: '100%', height: '100%', objectFit: 'contain' }}
-                />
-              </Sequence>
-            </BrowserFrame>
-            <div style={{ marginTop: 14 }}>
-              <RoadmapTicker3D height={265} />
-            </div>
-          </>
-        ) : (
-          <BrowserFrame
-            label={cur.url}
-            stepBadge="STEP 4/4"
-            stepColor={cur.accent}
-            height={689}
-            glow={cur.accent}
-          >
-            {beats.slice(1).map((b) => (
-              <Sequence key={b.video} from={b.from} durationInFrames={Math.max(1, b.dur)}>
-                <OffthreadVideo
-                  src={staticFile(b.video)}
-                  startFrom={0}
-                  muted
-                  style={{ width: '100%', height: '100%', objectFit: 'contain' }}
-                />
-              </Sequence>
-            ))}
-          </BrowserFrame>
-        )}
+        <BrowserFrame
+          label={cur.url}
+          stepBadge="STEP 4/4"
+          stepColor={cur.accent}
+          height={689}
+          glow={cur.accent}
+        >
+          {beats.map((b) => (
+            <Sequence key={b.video} from={b.from} durationInFrames={Math.max(1, b.dur)}>
+              <OffthreadVideo
+                src={staticFile(b.video)}
+                startFrom={0}
+                muted
+                style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+              />
+            </Sequence>
+          ))}
+        </BrowserFrame>
 
         <div
           style={{
@@ -587,7 +562,7 @@ const Scene5Step4DeepDive: React.FC<{ durFrames: number }> = ({ durFrames }) => 
             borderRadius: 15,
             background: 'rgba(12, 16, 28, 0.92)',
             border: `1.5px solid ${cur.accent}`,
-            fontSize: 24,
+            fontSize: 23,
             fontWeight: 800,
             color: cur.accent,
           }}
