@@ -567,6 +567,10 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-03] ingest | 核对 TANGO v2 全文、真实导航评测与公开状态
+
+## [2026-12-03] ingest | 收录 RoboLiveMem：不暂停世界的机器人记忆评测
+
 ## [2026-12-03] ingest | 收录 CodingDINO：从渲染反馈学习将图像与视频表示为代码
 
 ## [2026-12-03] ingest | 收录 STRING：从多物理交互经验学习可复用的操作图式
