@@ -9,6 +9,7 @@ import os
 import re
 import ssl
 import subprocess
+import sys
 from pathlib import Path
 
 import edge_tts
@@ -153,6 +154,10 @@ def write_srt(subtitles: list[dict], srt_path: Path) -> None:
 
 
 async def main() -> None:
+    force = "--force" in sys.argv
+    if force:
+        for old_file in SEG_DIR.glob("s*.*"):
+            old_file.unlink(missing_ok=True)
     scene_records = []
     subtitles_all = []
     concat_inputs: list[Path] = []
@@ -190,7 +195,7 @@ async def main() -> None:
         raw_wav = SEG_DIR / f"{sc['id']}.wav"
         trimmed_wav = SEG_DIR / f"{sc['id']}_trim.wav"
 
-        if not raw_mp3.exists():
+        if force or not raw_mp3.exists():
             boundaries = await synth_scene(sc["narration"], raw_mp3)
         else:
             boundaries = []

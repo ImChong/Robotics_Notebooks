@@ -69,7 +69,7 @@ export const PromoCover: React.FC = () => {
             borderRadius: 999,
           }}
         >
-          928+ Stars
+          900+ Stars
         </span>
       </div>
 
@@ -114,9 +114,9 @@ export const PromoCover: React.FC = () => {
             letterSpacing: 0.5,
           }}
         >
-          <span style={{ color: COLORS.cyan, fontFamily: FONTS.mono }}>8,738</span> 节点 ·{' '}
-          <span style={{ color: COLORS.cyan, fontFamily: FONTS.mono }}>79,178</span> 互链 ·{' '}
-          <span style={{ color: COLORS.gold, fontFamily: FONTS.mono }}>34</span> 条纵深路线
+          <span style={{ color: COLORS.cyan, fontFamily: FONTS.mono }}>8,700+</span> 节点 ·{' '}
+          <span style={{ color: COLORS.cyan, fontFamily: FONTS.mono }}>79,000+</span> 互链 ·{' '}
+          <span style={{ color: COLORS.gold, fontFamily: FONTS.mono }}>30+</span> 条纵深路线
         </div>
       </div>
 
