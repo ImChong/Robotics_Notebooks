@@ -9,7 +9,7 @@ tags:
   - autonomous-experimentation
   - research-automation
 status: complete
-updated: 2026-11-21
+updated: 2026-12-03
 related:
   - ./andrej-karpathy.md
   - ./darwin-skill.md

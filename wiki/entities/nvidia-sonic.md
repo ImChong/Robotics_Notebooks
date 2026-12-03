@@ -4,7 +4,7 @@ project_id: nvidia-sonic-humanoid-wbc-2026
 tags: [paper, humanoid, imitation-learning, motion-tracking, whole-body-control, foundation-model, reinforcement-learning, nvidia, vla, teleoperation, bfm, behavior-foundation-model, loco-manipulation, body-system-stack, loco-manip-161-survey, unitree-g1]
 status: complete
 date: 2026-05-14
-updated: 2026-11-22
+updated: 2026-12-03
 arxiv: "2511.07820"
 doi: "10.1126/scirobotics.aed4592"
 venue: "Science Robotics 2026"

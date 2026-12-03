@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, ai-auto-research, multi-agent, google, autonomous-discovery]
 status: complete
-updated: 2026-12-02
+updated: 2026-12-03
 arxiv: "2609.19644"
 project_id: scientisttwo
 project: https://scientist-two.github.io/

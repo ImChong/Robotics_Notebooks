@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, motion-prior, diffusion, score-matching, amp, sfu, nvidia, sony, stanford, snap, unitree-g1, siggraph]
 status: complete
-updated: 2026-12-02
+updated: 2026-12-03
 arxiv: "2512.03028"
 venue: "ACM TOG (SIGGRAPH 2026)"
 related:

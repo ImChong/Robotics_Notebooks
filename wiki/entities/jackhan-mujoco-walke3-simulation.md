@@ -3,7 +3,7 @@ type: entity
 title: Mujoco-WalkerE3-Simulation（Walker 泰山手柄仿真）
 tags: [mujoco, humanoid, pytorch, gamepad, locomotion, jackhan-sdu, walke3]
 summary: "MuJoCo 中加载 E3 场景与预训练 PyTorch 策略，用手柄发送平面速度指令，支持行走/跑步/扰动测试与相机跟踪；README 同时列出 MuJoCo 接触与静立打滑的已知局限。"
-updated: 2026-06-05
+updated: 2026-12-03
 status: complete
 related:
   - ./jackhan-walke3-e3-ecosystem.md
@@ -20,7 +20,8 @@ sources:
 
 本仓库在 MuJoCo 中加载 E3 地形与预训练 PyTorch 策略，用手柄发送速度指令，支持行走、跑步与扰动测试模式。
 
-**定位**：面向「可立即运行」的 MuJoCo 人形演示——仓库内置 **Walker 泰山** 预训练策略（`.pt`）、`e3.yaml` 与手柄标定脚本，强调速度指令跟踪、楼梯与扰动模式切换。
+**定位**：面向「可立即运行」的 MuJoCo 人形演示——仓库内置 **行者泰山（Walker 泰山）** 预训练策略（`.pt`）、`e3.yaml` 与手柄标定脚本，强调速度指令跟踪、楼梯与扰动模式切换。
+> 2026-12-03 复核：对照上游 `main` 分支最新提交（`5439e1e`，2025-12-05）核对 `README_CN.md` 与 `configs/e3.yaml`，仿真步长、观测/动作维度（72/21）及策略入口均与下文一致，无上游结构变更。
 
 ## 英文缩写速查
 

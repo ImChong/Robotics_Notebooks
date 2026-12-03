@@ -89,6 +89,7 @@ sequenceDiagram
 - [机器人智能体框架](../methods/robot-agent-harness.md)
 - [基准评测](../methods/ai-benchmark-evaluation.md)
 - [视觉语言导航](../tasks/vision-language-navigation.md)
+- [具身大模型评测基准选型闭环](../overview/hub-embodied-eval-benchmark.md)
 
 ## 参考来源
 
