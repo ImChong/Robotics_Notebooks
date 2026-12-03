@@ -54,6 +54,7 @@ flowchart LR
 - 读任务页把 2024–2026 技术路线（分层 / 生成式 / VLA / 残差 / 触觉增强）过一遍，画一张自己的分类表
 
 ### 推荐读什么
+- [HSI 与 HOI 六条全身接触路线](../wiki/overview/humanoid-hsi-hoi-six-contact-routes.md) — 按目标来源、技能接口与反馈/预测区分方法，适合先建立任务分类坐标。
 - [Loco-Manipulation 任务页](../wiki/tasks/loco-manipulation.md) — 本路线的任务地图与技术路线总入口
 - [Whole-Body Control](../wiki/concepts/whole-body-control.md) 与 [Whole-Body Coordination](../wiki/concepts/whole-body-coordination.md)
 - [Manipulation 任务地图](../wiki/tasks/manipulation.md) 与 [Humanoid Locomotion](../wiki/tasks/humanoid-locomotion.md)
