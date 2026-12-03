@@ -1,0 +1,23 @@
+{
+  "name": "promo-short-remotion",
+  "private": true,
+  "scripts": {
+    "check": "tsc --noEmit",
+    "studio": "remotion studio src/index.tsx"
+  },
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "5.3.0",
+    "@fontsource/noto-sans-sc": "5.3.0",
+    "@remotion/bundler": "4.0.542",
+    "@remotion/cli": "4.0.542",
+    "@remotion/renderer": "4.0.542",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.542"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "typescript": "5.9.3"
+  }
+}

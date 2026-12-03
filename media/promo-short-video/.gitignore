@@ -1,0 +1,11 @@
+out/
+node_modules/
+.venv/
+remotion/node_modules/
+remotion/public/
+remotion/src/timeline.json
+remotion/.remotion/
+remotion/out/
+*.mp4
+*.wav
+*.mp3
