@@ -125,6 +125,7 @@ flowchart LR
 - [Teleoperation 任务页](../wiki/tasks/teleoperation.md)
 - [数据与遥操作（loco-manip 161 分类）](../wiki/overview/loco-manip-161-category-07-data-teleop.md) 与 [Loco-Manip 8 篇数据入口技术地图](../wiki/overview/loco-manip-8-papers-technology-map.md)
 - [HumanoidMimicGen](../wiki/entities/paper-humanoidmimicgen.md) 与 [LEGS](../wiki/entities/paper-legs-embodied-gaussian-splatting-vla.md)
+- [RobotMover](../wiki/entities/paper-robotmover.md) — 无机器人示范分支：从人—物动捕抽取交互链，在仿真学 Spot 已抓持后的大件移动，不包含自主抓取。
 - [EgoLoAF](../wiki/entities/paper-egoloaf.md) — 从胸前手机视频重建躯干与手部动作，无需穿戴式运动跟踪；查看动作监督、显式手物条件与人时对照的边界。
 - [HumanX：XGen + XMimic](../wiki/entities/paper-hrl-stack-05-humanx.md) — 从单目人类视频重定向并合成锚点-物体交互数据，基于 PPO/DAggerBC 学全身交互；官方有 XGen 编辑器与 XMimic 仿真代码，完整真机部署仍需自建。
 - [VIRGO：按参考执行的全身视觉扩散策略](../wiki/entities/paper-virgo-2611-35328.md) — 对照分组 PPO 教师、混合 BC/DAgger 和 G1 机载点云；区分轨迹进度与完整成功率。
