@@ -6,6 +6,7 @@ updated: 2026-11-21
 original:
   - ../../sources/repos/party_os.md
 related:
+  - ./paper-robohome.md
   - ./roboparty.md
   - ../overview/roboparty-lab-party-os-technology-map.md
   - ./mimiclite.md
@@ -123,6 +124,8 @@ flowchart TB
 - **知识入口：** README 直接列出[运动控制 Know-How 飞书文档](https://roboparty.feishu.cn/wiki/GvUxwKVeNiGa7kku6vEcvqfKn87)，本次重试已读取目录与部分正文，未确认新增章节；见[来源归档](../../sources/sites/roboparty_motion_control_knowhow.md)；完整研发文档与阅读坐标见[现有技术地图](../overview/roboparty-lab-party-os-technology-map.md)。
 
 ## 关联页面
+
+- [RoboHome](./paper-robohome.md)：官方项目表列为 Infra 数据生成模块；公开全屋场景代码，论文的长程专家轨迹流水线另有发布边界。
 
 - [RoboParty Lab / Party OS 技术地图](../overview/roboparty-lab-party-os-technology-map.md)
 - [MimicLite](./mimiclite.md)
