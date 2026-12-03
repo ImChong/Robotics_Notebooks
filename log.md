@@ -567,6 +567,12 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-03] ingest | 收录 WASD 与 Relate2Act：核对官方论文、实现与评测边界
+
+## [2026-12-02] ingest | 更新 X-Harness 官方参考实现、结果汇总与可复现范围；复用原论文节点
+
+## [2026-12-02] ingest | 收录四足摆线关节一手资料、台架数据与 CAN/FOC 时序
+
 ## [2026-12-03] ingest | 收录 RoboEscape、PoolBot 并更新 RoMA：核对官方论文、实现与评测边界
 
 ## [2026-12-02] ingest | 收录 FAST-LIVO-RS：逐行曝光几何、自适应克隆与评测边界
