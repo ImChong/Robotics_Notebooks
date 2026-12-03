@@ -2,7 +2,7 @@
 type: method
 tags: [ai, inference, serving]
 status: complete
-updated: 2026-11-27
+updated: 2026-12-03
 summary: "将训练好的模型接入推理运行时或服务，并评估延迟、吞吐和资源使用。"
 sources:
   - ../../sources/sites/method-ai-model-serving-inference-primary-20261126.md
@@ -61,6 +61,8 @@ flowchart LR
 [Amazon Ergo-1.0](../entities/amazon-ergo.md) 的 55B 活跃参数与 MXFP4 权重下载 626 GB 是两个口径；自托管预算不能只按活跃参数算，还需留出缓存、并发和通信开销。
 
 [Nex-N3-266B-Base](../entities/nex-n3-266b-base.md) 把长上下文、总参数和活跃参数的规格一并公布，但权重仍待发布，可作为区分计算规模与存储预算的规格案例。
+
+[LightningMoBA](../entities/paper-lightningmoba.md) 是长上下文预填充优化的例子：区分稀疏路由与 CSC、完整注意力设备路径、完整生成循环三个计时口径，不能用其中任一替代线上尾延迟。
 
 ## 局限与风险
 
