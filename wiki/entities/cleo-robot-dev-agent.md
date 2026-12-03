@@ -3,12 +3,13 @@ type: entity
 project_id: cleo-robot-dev-agent
 project: https://cleo.blog/
 status: complete
-updated: 2026-12-02
+updated: 2026-12-03
 tags: [robot-learning, sim2real, manipulation, coding-agent, imitation-learning]
 summary: "Cléo 让编程智能体在开发阶段重建仿真、生成教师示范并迭代蒸馏，让快策略而不是开发智能体留在真机控制回路。"
 original:
   - ../../sources/blogs/cleo-robot-dev-agents.md
 sources:
+  - ../../sources/sites/guanya-shi-agentic-sim2real-2026-12-02.md
   - ../../sources/blogs/cleo-robot-dev-agents.md
 related:
   - ../methods/robot-policy-learning.md
@@ -86,6 +87,8 @@ Cléo 的关键是把通用模型的搜索能力转化为可重复执行的快�
 - [RoboAgentLab 的角色划分](./paper-roboagentlab.md)
 
 ## 参考来源
+
+- [石冠亚对 Agentic Sim2Real 的补充说明](../../sources/sites/guanya-shi-agentic-sim2real-2026-12-02.md)：把开发期的搜索和在线的快速反馈分开，路线对照见 [Sim2Real](../concepts/sim2real.md#从在线求解到开发期搜索agentic-sim2real)。
 
 - [团队官方技术博客、图表与任务视频](https://cleo.blog/)
 - [一手资料归档](../../sources/blogs/cleo-robot-dev-agents.md)
