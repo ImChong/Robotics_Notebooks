@@ -105,6 +105,7 @@ flowchart TD
 - [移动操作（Loco-Manipulation）](../tasks/loco-manipulation.md)：导航、姿态与接触共同受约束的任务类型。
 - [RAX](./rax-scaling-online-exploration.md)：比较在线交互如何沉淀成经验资源。
 - [HITCH](./paper-hitch.md)：比较高层任务执行与冻结全身控制之间的接口。
+- [机器人视觉感知栈选型闭环知识链](../queries/robot-perception-stack-selection-loop.md)：感知与世界模型表征在视觉感知栈中的位置。
 
 ## 参考来源
 

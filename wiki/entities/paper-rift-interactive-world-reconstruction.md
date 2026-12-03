@@ -89,6 +89,7 @@ sequenceDiagram
 - [视觉三维重建](../methods/visual-3d-reconstruction.md)
 - [基准评测](../methods/ai-benchmark-evaluation.md)
 - [机器人操作](../tasks/manipulation.md)
+- [具身大模型评测基准选型闭环](../overview/hub-embodied-eval-benchmark.md)
 
 ## 参考来源
 

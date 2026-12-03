@@ -3,7 +3,7 @@
 type: entity
 tags: [framework, rl, motion-imitation, isaac-gym, isaac-lab, newton, xbpeng, nvidia, berkeley, stanford, sfu]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-03
 related:
   - ../methods/deepmimic.md
   - ../methods/amp-reward.md

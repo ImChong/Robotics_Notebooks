@@ -2,7 +2,7 @@
 type: method
 tags: [rl, imitation-learning, gan, motion-prior, humanoid]
 status: complete
-updated: 2026-12-01
+updated: 2026-12-03
 related:
   - ../entities/paper-fmp-humanoid.md
   - ../overview/jason-peng-flexible-motion-skill-learning.md

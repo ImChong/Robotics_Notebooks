@@ -2,7 +2,7 @@
 type: overview
 tags: [humanoid, amp, motion-prior, adversarial-imitation, locomotion, survey, rl]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-03
 related:
   - ./mimic-control-evolution-lineage.md
   - ./humanoid-rl-motion-control-body-system-stack.md

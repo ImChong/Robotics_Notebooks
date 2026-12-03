@@ -3,7 +3,7 @@ type: entity
 tags: [repo, humanoid, motion-tracking, foundation-model, horizon-robotics, transformer, mixture-of-experts, ppo, zero-shot, teleoperation, imitation-learning]
 status: complete
 arxiv: "2605.15336"
-updated: 2026-12-02
+updated: 2026-12-03
 related:
   - ./egalahad-sim2real.md
   - ../overview/humanoid-motion-cerebellum-technology-map.md
