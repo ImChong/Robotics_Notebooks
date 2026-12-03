@@ -1,120 +1,109 @@
 ---
 type: overview
 tags: [physical-ai, embodied-ai, robotics, world-models]
-status: draft
-updated: 2026-10-21
+status: complete
+updated: 2026-12-03
+summary: "从感知、决策、执行到反馈理解 Physical AI；区分快速控制、任务恢复与部署后迭代，并用真实任务验收闭环。"
 related:
   - ../concepts/world-action-models.md
   - ../concepts/sim2real.md
   - ../methods/reinforcement-learning.md
-  - ../overview/robot-world-models-action-consequence-technology-map.md
-summary: "Physical AI 是在真实约束下，通过持续反馈感知、建模并作用于物理世界的智能系统；本文按闭环和技术栈整理其定义、能力组成与部署挑战。"
+  - ./robot-world-models-action-consequence-technology-map.md
+  - ../entities/core-matter-state-of-physical-ai-2026.md
+original:
+  - ../../sources/sites/nvidia-physical-ai-glossary.md
+  - ../../sources/sites/core-matter-state-of-physical-ai-2026.md
 sources:
+  - ../../sources/sites/nvidia-physical-ai-glossary.md
+  - ../../sources/sites/core-matter-state-of-physical-ai-2026.md
   - ../../sources/papers/physical_ai_concepts_techniques_challenges_arxiv_2610_27045.md
 ---
 
-# Physical AI（物理智能）
+# Physical AI（物理智能）｜Physical AI: From Model Outputs to Physical Outcomes
 
-**一句话定义：** Physical AI 是在真实世界约束下，依靠持续反馈感知、建模、决策并执行物理动作的人工智能系统。
+## 一句话定义
+
+Physical AI 是让人工系统根据对物理环境的观测做决定、通过物理接口采取动作，并利用动作反馈调整行为；核心证据是实际效果，而不只是模型输出。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| AI | Artificial Intelligence | 本页讨论的智能系统基础概念 |
-| AGI | Artificial General Intelligence | 综述讨论的更通用智能目标；Physical AGI 强调物理世界能力 |
-| VLA | Vision-Language-Action | 将视觉、语言指令与动作生成联系起来的具身模型路线 |
-| WAM | World Action Model | 将世界状态预测与动作生成耦合的模型范式 |
-| RFM | Robot Foundation Model | 面向机器人任务与具身数据训练的基础模型 |
-| Sim2Real | Simulation to Real | 将仿真训练或验证结果迁移到真实系统 |
+|---|---|---|
+| CPS | Cyber-Physical System | 计算、通信与物理过程耦合的系统 |
+| VLA | Vision-Language-Action | 根据视觉和语言条件生成动作的一类策略 |
+| WAM | World Action Model | 将世界状态预测与动作生成关联建模 |
+| RFM | Robot Foundation Model | 面向机器人任务的一类基础模型 |
+| Sim2Real | Simulation to Real | 将仿真中的策略或结论迁移到真实系统 |
+| AGI | Artificial General Intelligence | 更通用的能力目标，不等于现有的实用闭环 |
 
 ## 为什么重要
 
-数字模型的输出通常停留在信息空间；Physical AI 的输出会改变真实环境。机器人因此必须同时处理传感器噪声、接触与动力学不确定性、实时响应、执行器限制和安全后果。只看模型在静态数据上的准确率，不能说明它能否在闭环中稳定完成任务。
+同一条移动命令可能因延迟、接触、动力学或执行器限制而产生不同结果。只看识别准确率、动作预测误差或仿真成功率，无法判断系统在真实工位能否持续工作、何时需要干预、失败能否安全收尾。总览以 [NVIDIA 官方生命周期说明](../../sources/sites/nvidia-physical-ai-glossary.md)和 [Core Matter 现场部署追踪](../../sources/sites/core-matter-state-of-physical-ai-2026.md)为依据：前者解释怎么开发，后者提供部署阶段的观察，不替代独立技术验证。
 
-这篇综述的价值在于把 Physical AI 作为一个完整系统来讨论：连接感知、物理建模、预测、决策、控制、执行和适应，而不是把单一模型结构当作全部问题。
+## 核心原理
 
-## 概念边界
-
-arXiv 综述明确把 Physical AI 与数字 AI、具身 AI、信息物理系统（CPS）和数字孪生区分讨论。可先用下表把握阅读角度；它是便于工程沟通的工作性区分，不代表这些领域之间不存在重叠。
-
-| 概念 | 主要关注点 | 与 Physical AI 的关系 |
-|------|------------|-----------------------|
-| 数字 AI | 在数字数据或软件环境中完成预测、生成或推理 | Physical AI 进一步要求智能系统与物理环境交互 |
-| 具身 AI | 智能体通过身体和环境交互形成能力 | 与 Physical AI 高度重叠；本文更强调物理约束、闭环和落地系统 |
-| 信息物理系统（CPS） | 计算、通信与物理过程的耦合系统 | 提供系统工程视角；Physical AI 进一步聚焦其中的感知、学习、推理与自主行动 |
-| 数字孪生 | 对实体或过程的数字化表示及同步应用 | 可支持建模、仿真与评估，但本身不等同于能自主行动的 Physical AI |
-
-## 核心闭环
-
-将综述摘要中的统一框架转成系统视图，可以写成：
-
-物理环境 → 感知 → 状态/世界建模 → 预测与决策 → 控制和执行 → 新观测与反馈
+**快环在物理世界闭合，慢环用现场证据改系统。** 传感器观测环境和机器自身，控制器把目标约束成动作，执行结果回到状态估计；任务层判断是否继续、重试、转交或停止；更慢的工程迭代用日志改数据、仿真、策略或系统接口，再验证后部署。慢环不要求机器人在线更新模型权重。
 
 ```mermaid
 flowchart LR
-  E["物理环境"] --> P["多模态感知"]
-  P --> M["状态与物理建模"]
-  M --> D["预测与决策"]
-  D --> A["控制与物理动作"]
-  A --> E
+  W["物理环境和机器状态"] --> P["感知与状态估计"]
+  P --> D["任务决策和约束检查"]
+  D --> C["实时控制与执行"]
+  C --> W
+  P --> V["检查实际结果与异常"]
+  V --> D
+  V --> L["运行证据与失败日志"]
+  L --> S["数据、训练、仿真与验证"]
+  S -.-> D
 ```
 
-闭环的关键是动作会改变下一时刻的观测与状态，因此评估对象不应只有单次预测或离线动作分数，还应包括闭环任务表现、可靠性、实时性和安全性。这里的系统视图是对综述摘要主线的编译，不是论文提出的新算法。
+### 技术版图与部署接口
 
-## 技术版图
+| 组成 | 解决的问题 | 必须核对的接口 |
+|---|---|---|
+| 感知与状态估计 | 从有噪、可能过期的传感数据判断机器人与环境状态 | 时间戳、标定、观测失效与不确定性 |
+| 世界建模、任务策略与规划 | 估计干预后果、选择动作和任务步骤 | 假设或适用域、动作语义、超时及回退 |
+| 实时控制与执行 | 将命令变为实际运动或接触 | 执行周期、饱和、接触或停止反馈 |
+| 数据、仿真与验证 | 产生或覆盖真实不易采到的条件，诊断与改善策略 | 随机化范围、场景覆盖、仿真和现场差异 |
 
-| 技术层 | 综述涉及的主题 | 在闭环中的作用 |
-|--------|----------------|----------------|
-| 基础理论 | 物理学、控制、认知、学习与推理 | 约束系统如何表示状态、解释动态并选择行为 |
-| 感知与数据 | 多模态感知、物理数据 | 从视觉及其他传感输入形成对环境和任务的可用表示 |
-| 建模与训练 | 仿真、世界模型、具身基础模型 | 学习或预测物理变化，并为策略训练、规划与验证提供支持 |
-| 行动与协同 | 运动控制、多智能体协调 | 把决策转成可执行动作，并协调多个系统或角色 |
-| 系统实现 | 软硬件协同设计 | 让模型、算力、传感器、执行器和控制时序满足真实部署要求 |
+[NVIDIA 三计算框架](../../sources/sites/nvidia-physical-ai-glossary.md)把职责分为训练/微调、仿真/验证、真实机器运行。这是开发和部署的职责划分，不是三个必须分开的物理设备，也不等于上图的运行时控制回路。
 
-这些主题并非互相替代的模型类别。比如世界模型可提供动作后果预测，具身基础模型可以融合多模态语义和动作，低层控制则处理带宽、稳定性与执行约束；系统需要根据任务把它们组合起来。
+### 概念边界
 
-## 应用范围与关键挑战
+以下沿用 [Zhang 等专著 §1.2–1.3](https://arxiv.org/html/2610.27045v1#S1.SS2) 的工作性区分，而非通用定义：
 
-综述列出的应用包括机器人、制造、基础设施、科学实验和自主服务。不同场景的设备和指标不同，但落地时常共同面对以下问题：
+| 概念 | 如何区分 |
+|---|---|
+| 数字 AI | 文本或视频生成可以是组件，但单独生成内容不产生可验证的物理干预。 |
+| 具身 AI | 强调身体怎样约束感知和动作，也包括模拟具身智能体；Physical AI 在这里强调真实作用与反馈，也可以由分布式设备实现。 |
+| 信息物理系统（CPS） | 描述计算和物理过程的集成；Physical AI 描述该系统用观测、推断或适应作物理干预的能力，并非所有有反馈的控制器都展示了高级自主性。 |
+| 数字孪生、世界模型 | 前者关联特定实体或过程并更新数字表征，后者用于推演世界变化；两者可以支持仿真或规划，但不等于能执行和验收任务的完整系统。 |
 
-- **仿真到现实：** 仿真中的物理、传感器和任务分布与部署环境存在差异。
-- **可靠性与安全：** 错误动作可能带来实体损坏或人身风险，需要在训练和运行阶段处理。
-- **实时执行：** 感知、推理、规划与控制必须满足端到端时限及硬件资源限制。
-- **评测：** 单一任务分数不足以描述泛化、故障恢复、长期运行和跨平台表现。
-- **持续适应与治理：** 长期部署会遇到环境和任务变化，还需考虑系统更新、责任边界与安全治理。
+## 工程实践：怎样判断真的能部署
 
-## 工程实践：把框架变成检查项
-
-下面是依据综述框架整理的工程检查清单，不是该综述宣称已经验证的统一 recipe：
-
-1. **定义任务闭环：** 写清传感器输入、动作输出、环境反馈、成功判据和不可违反的安全约束。
-2. **逐层拆分误差：** 分开检查感知/状态估计、动力学与接触、策略决策、控制执行和通信时序。
-3. **让训练条件贴近部署：** 记录仿真假设、真实硬件约束与数据覆盖范围，明确需要哪些迁移和校准步骤。
-4. **用闭环指标验收：** 同时观察任务成功率、失败类型、恢复能力、端到端延迟、运行稳定性与安全事件。
-5. **规划部署后的监控：** 对分布变化、硬件状态和策略版本保留日志，并定义降级、停止和人工接管条件。
-
-具体到仿真迁移，可继续看 [Sim2Real](../concepts/sim2real.md)；关注前向预测与动作的统一建模，可看 [World Action Models（WAM）](../concepts/world-action-models.md)。
+1. **定义工况和边界。** 固定工件、任务和允许变化，写清接触限制、超时、人工介入与停机判据。
+2. **分开记计划、命令和物理结果。** 例如搬运任务同时记规划放置位姿、发送动作和真实放置误差，以及人工复位、重试和周期时间。仿真回放、受控真机、一段现场运行应分别记分。
+3. **先验证能否长时间工作，再验证能否搬到下一处。** 原报告 p.13 在其 25 个有日期的具名项目中列出 6 个常态使用、3 个扩张或续约；这是发布方样本的状态分类，不是行业部署比例。p.43–44 还把任务代价、人工干预和跨站点复用分开。验收至少保留成功/失败数、每小时干预、周期分布、故障恢复与地点变化。
 
 ## 局限与风险
 
-- 本页依据 arXiv 摘要和论文元数据整理，尚未逐章核对 12 章内容；章节级分类、对比和论据需要进一步精读原文。
-- 综述提供领域框架，不意味着 Physical AI 已形成统一定义或统一评测标准；摘要本身也指出该领域尚未就定义、技术版图和核心挑战达成共识。
-- “通用 Physical AI / Physical AGI”是研究方向，不应解读成现有系统已经具备跨环境、跨本体的通用能力。
-- 工程检查清单是从闭环框架推导出的实践建议，部署仍需按具体机器人、任务和风险等级验证。
+- 术语页是 NVIDIA 对自身开发方法的说明；产业报告是发布方的追踪样本。两者都不能替任何给定设备承诺安全、实时性或泛化。
+- 388 页专著只核对了总览所引用的定义、闭环与评测段落和章节导航，没有标为全文通读；各领域的证明和实验仍需回到相应一手材料。
+- 仿真有诊断和覆盖价值，但不能替代真机对照、线上监控或现场安全验收。
 
 ## 关联页面
 
-- [World Action Models（WAM）](../concepts/world-action-models.md) — 关注世界预测与动作生成如何在策略中耦合。
-- [Sim2Real](../concepts/sim2real.md) — 关注仿真训练策略如何迁移并在真机闭环中验证。
-- [机器人世界模型技术地图](../overview/robot-world-models-action-consequence-technology-map.md) — 梳理世界状态、动作后果与规划相关路线。
-- [Reinforcement Learning](../methods/reinforcement-learning.md) — 物理智能系统中常用的策略学习方法之一。
+- [World Action Models](../concepts/world-action-models.md) 与[机器人世界模型技术地图](robot-world-models-action-consequence-technology-map.md)：动作后果如何进入预测和规划。
+- [Sim2Real](../concepts/sim2real.md) 与 [Reinforcement Learning](../methods/reinforcement-learning.md)：怎么建立训练和物理验证的对应。
+- [State of Physical AI 2026](../entities/core-matter-state-of-physical-ai-2026.md)：产业证据、部署口径及其限制。
 
 ## 参考来源
 
-- [Physical AI: Concepts, Techniques, and Challenges（arXiv:2610.27045）来源归档](../../sources/papers/physical_ai_concepts_techniques_challenges_arxiv_2610_27045.md)
+- [NVIDIA：Physical AI 官方说明全文归档](../../sources/sites/nvidia-physical-ai-glossary.md)
+- [Core Matter：State of Physical AI 2026 公开阅读版归档](../../sources/sites/core-matter-state-of-physical-ai-2026.md)
+- [Physical AI: Concepts, Techniques, and Challenges：定义、闭环和评估章节核查](../../sources/papers/physical_ai_concepts_techniques_challenges_arxiv_2610_27045.md)
 
 ## 推荐继续阅读
 
-- [arXiv 摘要页](https://arxiv.org/abs/2610.27045) — 原文定义、覆盖范围、作者与版本信息。
-- [arXiv PDF](https://arxiv.org/pdf/2610.27045) — 12 章、388 页综述全文。
+- 看 [NVIDIA 原文](https://www.nvidia.com/en-us/glossary/generative-physical-ai/) 的三个开发阶段，再用[专著 §11.1](https://arxiv.org/html/2610.27045v1#S11.SS1) 区分策略输出、实际动作和物理结果。
+- 看 [Core Matter 报告](https://stateofphysical.ai/reports/state-of-physical-ai-2026/explore) p.13、43–44，练习区分演示、试点、常态部署和可跨地点复用的证据。
