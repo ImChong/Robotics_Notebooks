@@ -1,10 +1,14 @@
 ---
 type: entity
-tags: [paper, humanoid, vla, vision-language-navigation, whole-body, unitree-g1, corl-2026, pku, berkeley, princeton, google-deepmind]
+project_id: tango-whole-body-vla-navigation
+tags: [paper, humanoid, vla, vision-language-navigation, whole-body, unitree-g1, corl-2026]
 status: complete
-updated: 2026-11-04
+updated: 2026-12-03
 arxiv: "2609.09158"
-venue: "CoRL 2026"
+venue: "CoRL 2026 Spotlight"
+project: https://tango-vla.github.io/
+original:
+  - ../../sources/papers/tango_arxiv_2609_09158.md
 related:
   - ../methods/vla.md
   - ../tasks/vision-language-navigation.md
@@ -14,128 +18,88 @@ related:
   - ./paper-humanoidvln.md
   - ./paper-fwbc-vla.md
   - ./paper-fsd-vln.md
+  - ./nvidia-sonic.md
 sources:
   - ../../sources/papers/tango_arxiv_2609_09158.md
   - ../../sources/sites/tango-vla.md
-summary: "TANGO（arXiv:2609.09158，CoRL 2026）：首个全身 VLA 语言导航——仿真合成路径规划→全身运动→障碍编辑→RL tracking 监督 29-DoF 动作；G1 零样本 cluttered 真机；截至入库日代码未开源。"
+summary: "TANGO 在仿真合成通过障碍的全身参考动作，用视觉语言策略预测 G1 的 29 维关节目标与基座朝向，由 SONIC 执行；v2 报告仿真与真机对照。"
 ---
 
-# TANGO：杂乱室内的人形全身 VLA 导航
-
-**TANGO**（*Humanoid Navigation in Cluttered Environments with a Whole-Body Vision-Language-Action Model*，[arXiv:2609.09158](https://arxiv.org/abs/2609.09158)，[项目页](https://tango-vla.github.io/tango-vla.github.io)，CoRL 2026）由 **北京大学** Anqi Li、Yuxin Chen 等与 **加州大学伯克利分校** Masayoshi Tomizuka、**普林斯顿大学 / Google DeepMind** Dhruv Shah 等提出：杂乱室内人形导航不能降维成 **2D 路径规划**——需要连续几何感知的 **全身适应**（摆臂过障、躯干侧倾、步态调制）。TANGO 是首个 **全身 VLA**：自然语言 + 第一人称 RGB → 直接预测 **29-DoF 关节动作**。
+# TANGO：全身视觉–语言–动作模型驱动的杂乱环境人形导航 / Humanoid Navigation in Cluttered Environments with a Whole-Body Vision-Language-Action Model
 
 ## 一句话定义
 
-**语言导航对人形不是「走格子」，而是端到端学全身如何通过 3D 障碍——且监督全部在仿真里合成。**
+TANGO 用语言、前视与下视 RGB 历史和本体感知预测全身动作片段，将侧身、下蹲和跨越纳入导航决策，再交给运动跟踪器执行。
 
 ## 英文缩写速查
 
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| TANGO | Whole-Body VLA Navigation | 本文框架简称 |
-| VLA | Vision-Language-Action | 视觉–语言–动作策略 |
-| VLN | Vision-Language Navigation | 语言条件导航任务族 |
-| WBC | Whole-Body Control | 低层全身控制；TANGO 输出关节目标 |
-| DoF | Degree of Freedom | G1 全身 29 维关节动作 |
-| RL | Reinforcement Learning | 仿真管线末段 tracking 监督 |
+| 缩写 | 英文全称 | 在本文中的含义 |
+|---|---|---|
+| VLA | Vision-Language-Action | 由视觉、语言等条件生成动作 |
+| VLN | Vision-Language Navigation | 语言引导导航 |
+| PET | Plan, Edit, Track | 离线规划、编辑、跟踪筛选流程 |
+| RTC | Real-Time Chunking | 减少相邻动作块切换不连续 |
+| WBC | Whole-Body Control | 执行全身参考的控制环节 |
+| CR | Collision Rate | 仿真中至少发生一次碰撞的回合比例 |
 
 ## 为什么重要
 
-- **问题设定升级：** 把 VLN 从轮式/平面抽象拉到 **人形 3D 穿越**，与 [HumanoidVLN](./paper-humanoidvln.md)、[FSD-VLN](./paper-fsd-vln.md) 等同导航线但强调 **全身关节输出**。
-- **仿真数据闭环：** 不依赖真机导航数据——路径规划、全身运动生成、障碍编辑、RL tracking 全自动合成 **动力学可行** 监督。
-- **零样本 G1：** 项目页展示长视界导航与侧身/下蹲/跨步等 **几何感知穿越**；无真机导航 fine-tune。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 北京大学；UC Berkeley（Tomizuka）；Princeton / Google DeepMind（Dhruv Shah）等 |
-| **会议** | CoRL 2026 |
-| **平台** | Unitree G1，29 DoF 关节动作 |
-| **输入** | 自然语言指令 + 第一人称 RGB |
-| **训练** | **全程仿真**；无真机导航数据 |
-| **开源** | **截至 2026-09-10 未开源**（项目页无 GitHub） |
-
-## 流程总览
-
-```mermaid
-flowchart LR
-  lang[语言指令] --> vla[TANGO VLA]
-  rgb[第一人称 RGB] --> vla
-  vla --> joints[29-DoF 关节动作]
-  joints --> wbc[下游全身控制 / G1]
-  subgraph sim["仿真监督合成（训练）"]
-    plan[全局路径规划]
-    kin[运动学全身运动生成]
-    edit[障碍感知运动编辑]
-    track[RL tracking]
-    plan --> kin --> edit --> track
-    track --> sup[动作监督]
-  end
-  sup -.-> vla
-```
+一条平面路径可通行，并不意味着人形机器人的肩、手臂、躯干和摆动脚都能通过。TANGO 让上层策略预测全身参考而不是只输出平面速度或航点；这仍是高层策略加低层跟踪，并非由大模型直接闭环驱动关节电机。
 
 ## 核心原理
 
-1. **全身动作空间：** 输出关节级命令而非 $(v,\omega)$ 或 footstep 离散集，使手臂与躯干成为 **主动避障自由度**。
-2. **合成管线四段：** 全局规划保证可达 → 运动学全身轨迹保证形态可行 → **障碍感知编辑** 插入侧身/抬臂等 → **RL tracking** 把参考变成动力学可行、可学习的动作序列。
-3. **语言条件：** 同一 VLA 骨干处理指令与视觉；仿真中配对多样 cluttered 场景与语言目标。
-4. **零样本迁移：** 依赖仿真多样性覆盖真实几何；真机不做 navigation 域适应（论文主张）。
+1. **合成监督。** 从 VLNVerse 和 SAGE-3D 筛出 578 个源场景，沿轨迹增加侧向、地面和头顶障碍。PET 先规划路线并生成全身步态，再结合障碍几何修改姿态、落脚点和抬脚间隙；SONIC 在物理仿真中筛除跟踪失败或碰撞的案例，通过后用于监督的是编辑后的**参考**动作，不是跟踪实际动作。共生成 64,633 条轨迹；表 6 的 211 RTX PRO 6000 GPU 小时是 PET 与渲染合计，不是模型训练成本。
+2. **从观察预测块。** System 2 用 InternVLA-N1 权重初始化 Qwen2.5-VL-7B，按预算抽取前视、下视视频历史；System 1 的流匹配动作专家结合本体状态，滚动产生 29 维目标关节角与 6D 基座旋转表示。6D 表示是旋转编码，不是额外六个关节。
+3. **云边分层。** 服务器跑 System 2/1；Jetson Orin NX 跑 System 0 的 [SONIC](./nvidia-sonic.md)。真机每 0.5 秒推理一次，每段 15 个 30 Hz 动作，重采样到 50 Hz 跟踪，底层约 200 Hz。论文约 20 ms 指观测传输，不是端到端控制延迟。
 
-## 源码运行时序图
-
-**不适用** — 截至 **2026-09-10** 无官方仓库或可运行训练/部署入口。
-
-## 实验与评测
-
-- **仿真：** 语言引导导航 SOTA；显著优于模块化强基线（路径规划 + 局部避障 + 跟踪类组合，以论文表格为准）。
-- **真机：** G1 在真实 cluttered 场景 **零样本**；项目页含长视界、侧身过门、下蹲、跨步等 demo。
-- **读数边界：** 全身 VLA 的失败模式包括 **接触不稳定** 与 **指令–几何对齐** 错误，不能只看终点到达率。
-
-## 与其他工作对比
-
-| 对照路线 | 差异 |
-|----------|------|
-| 模块化导航栈（全局规划 + 局部避障 + 跟踪） | 论文报告仿真中显著优于该类强基线；模块化易调试但难做全身协调，TANGO 赌端到端几何一致（表格以原文为准）。 |
-| 2D 速度/footstep 动作空间的 VLN | 输出 $(v,\omega)$ 或离散落脚点，手臂与躯干不参与避障；TANGO 直接出 **29-DoF 关节命令**，摆臂/侧倾成为主动自由度。 |
-| [HumanoidVLN](./paper-humanoidvln.md) / [FSD-VLN](./paper-fsd-vln.md) | 同属人形语言导航线，落点在导航策略与场景理解；TANGO 的差别在把监督放到 **全身关节空间** 并整套在仿真里合成。 |
-| [FWBC-VLA](./paper-fwbc-vla.md) 等 loco-manip VLA | 同为全身输出但服务 **操作/力交互** 域；TANGO 是导航域，两者分层互补。 |
-| 真机 navigation 数据微调路线 | TANGO 不做真机 nav 域适应，零样本完全靠仿真多样性覆盖——代价是真实几何 OOD 仍是风险点。 |
-
-## 结论
-
-**TANGO 证明人形 cluttered VLN 可以直接在关节空间用 VLA 学，但训练监督必须来自「规划→全身运动→编辑→RL」的仿真合成链，而不是 2D 导航数据集。**
-
-1. **全身自由度是特性不是噪声** — 摆臂/躯干是过窄通道的合法策略，不是 tracking 误差。
-2. **仿真管线的瓶颈在编辑+tracking** — 仅有 kinematic 轨迹不够，RL tracking 提供动力学可行标签。
-3. **零样本靠仿真覆盖** — 无真机 nav 数据意味着真实几何 OOD 仍是风险点。
-4. **与操作 VLA 分层** — TANGO 是导航域全身输出；与 [FWBC-VLA](./paper-fwbc-vla.md) 等 loco-manip 线互补。
-5. **复现待代码** — CoRL 2026 论文可引用；工程复现需等官方发布。
+```mermaid
+flowchart LR
+  scenes["仿真场景与沿路线加障"] --> p["Plan：路径与全身参考步态"]
+  p --> e["Edit：侧身、下蹲与跨越"]
+  e --> t["Track：物理跟踪与碰撞筛选"]
+  t --> data["通过筛选的参考动作与观察"]
+  data -.-> expert
+  obs["语言、双视角 RGB、本体状态"] --> vl["System 2：视觉语言上下文"]
+  vl --> expert["System 1：流匹配与实时动作分块"]
+  expert --> tracker["System 0：SONIC 跟踪"]
+  tracker --> g1["Unitree G1"]
+```
 
 ## 工程实践
 
-| 项 | 建议 |
-|----|------|
-| 何时引用 | 语言条件 **人形 3D 穿越**、关节级 VLA 导航 |
-| 与模块化对比 | 模块化易调试但难协调全身；TANGO 赌端到端几何一致 |
-| 部署 | 需可靠低层 WBC/tracking 执行 29-DoF 命令 |
-| 开源跟进 | 盯 [项目页](https://tango-vla.github.io/tango-vla.github.io) |
+- 复现实验应分开记录到达、碰撞、跟踪与重规划延迟；先在仿真核对动作顺序、基座旋转表示和 30→50 Hz 重采样，再对照 [全身动作跟踪管线](../concepts/whole-body-tracking-pipeline.md)。
+- 现场验证时把指令是否明示通过方式作为独立实验变量；不要把明示「侧身／下蹲／跨越」的结果当作仅凭目标描述自主选动作的成功率。
+- 尚未核实官方代码、权重或完整训练数据公开，图为论文系统流程，不是源码运行时序。
+
+## 实验与评测
+
+- **常规仿真 VLNVerse（表 1）：** TANGO 只在本文比较中启用全身物理执行，其他方法按原协议瞬移；SR 与路径效率 SPL 必须分别阅读，不能当完全同条件排名。
+- **杂乱仿真（表 2）：** 与微调 InternVLA-N1 + HumanoidPF 对照，SR 41.88%→43.75%，SPL 29.49→31.83，CR 15.81%→9.90%；该对照跟踪器另用 LiDAR。去掉 RTC 后 SR 降至 10.94%；去掉运动编辑后 CR 升至 20.60%（表 5）。
+- **G1 真机（表 3）：** 短程约 10 米、长程约 30 米、单个难障碍三类，每种方法每类 3 个场景 × 5 次。TANGO 对微调 InternVLA-N1 + Unitree WBC 的成功次数分别为 12/15 对 11/15、8/15 对 6/15、10/15 对 6/15；平均碰撞分别 0.40 对 1.40、1.07 对 3.47、0.73 对 1.93 次/试验，不是仿真 CR。杂乱组指令明确告诉机器人应采取哪类穿越行为。
+
+## 对比
+
+[HumanoidVLN](./paper-humanoidvln.md) 可用于比较人形导航中的低层物理执行；[FSD-VLN](./paper-fsd-vln.md) 属视觉语言导航近邻；TANGO 的差异在于将上下肢协调写进全身参考输出，并通过仿真动作编辑补足挤窄通道、越障和避让头顶障碍的训练监督。
+
+## 局限与风险
+
+仿真训练的 TANGO 可零样本部署，但继承导航基座与通用跟踪器，不能理解为整个系统从零训练。真机比较仅覆盖少数场景；楼梯、低照度与视觉歧义仍是论文所列限制，不能把有限对照外推为环境无关的安全保证。
+
+## 结论
+
+论文支持语言导航通过关节级参考来协调全身；其中人体形态带来的通行约束必须在监督生成、动作块衔接与跟踪器能力三处同时处理。
 
 ## 关联页面
 
-- [VLA](../methods/vla.md)
-- [视觉–语言导航（VLN）](../tasks/vision-language-navigation.md)
-- [Unitree G1](./unitree-g1.md)
-- [HumanoidVLN](./paper-humanoidvln.md)
+- [VLA](../methods/vla.md) · [视觉–语言导航](../tasks/vision-language-navigation.md)
+- [Unitree G1](./unitree-g1.md) · [SONIC](./nvidia-sonic.md) · [FWBC-VLA](./paper-fwbc-vla.md)
 
 ## 参考来源
 
-- [`tango_arxiv_2609_09158.md`](../../sources/papers/tango_arxiv_2609_09158.md)
-- [`tango-vla.md`](../../sources/sites/tango-vla.md)
-- [arXiv:2609.09158](https://arxiv.org/abs/2609.09158)
+- [arXiv v2 原文归档](../../sources/papers/tango_arxiv_2609_09158.md)
+- [官方项目页归档](../../sources/sites/tango-vla.md)
 
 ## 推荐继续阅读
 
+- [TANGO v2 正文](https://arxiv.org/html/2609.09158v2) · [作者项目与演示](https://tango-vla.github.io/)
 - [机器人论文阅读笔记：TANGO](https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/08_Navigation/TANGO__Whole-Body_Vision-Language_Navigation_in_Cluttered_Environments/TANGO__Whole-Body_Vision-Language_Navigation_in_Cluttered_Environments.html)
-- [TANGO 项目页](https://tango-vla.github.io/tango-vla.github.io)
-- [原文 PDF](https://arxiv.org/pdf/2609.09158)
