@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-03] ingest | sources/papers/training-only-video-supervision.md — 收录 TOVS v4，区分训练视频监督与部署动作路径；官方实现待发布
+
 ## [2026-12-03] ingest | 收录 MOZI 墨子双足机器人：模型、行走与模仿训练及回放边界
 
 ## [2026-12-03] ingest | 补齐 BDD / ATDD 概念和关联 SDD 短课原文与验收示例
