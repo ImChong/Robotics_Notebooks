@@ -2,7 +2,7 @@
 type: concept
 tags: [sim2real, rl, domain-randomization, deployment]
 status: complete
-updated: 2026-11-30
+updated: 2026-12-03
 related:
   - ../entities/paper-gamma-art-smart.md
   - ../entities/egalahad-sim2real.md
@@ -90,10 +90,12 @@ related:
   - ../entities/cosmos-transfer.md
   - ../entities/cosmos-cookbook.md
 original:
+  - ../../sources/sites/guanya-shi-agentic-sim2real-2026-12-02.md
   - ../../sources/papers/sim2real_survey_zhao_reading_arxiv_2009_13303.md
   - ../../sources/papers/domain_randomization_tobin_reading_arxiv_1703_06907.md
 summary: "Sim2Real 关注如何把仿真中学到的策略稳定迁移到真实机器人，是机器人学习落地的核心鸿沟。"
 sources:
+  - ../../sources/sites/guanya-shi-agentic-sim2real-2026-12-02.md
   - ../../sources/repos/egalahad-sim2real.md
   - ../../sources/sites/egalahad-sim2real-docs.md
   - ../../sources/sites/egalahad-sim2real-leaderboard.md
@@ -216,6 +218,22 @@ Sim2Real 应对 domain gap 的路线可按 **仿真端随机化（DR）**、**�
 
 当失效主要来自 **固件调度、总线语义与传感器融合实现** 而非刚体参数本身时，可在仿真中运行**未改动的生产固件**，并用 I2C/CAN 等外设仿真注入寄存器级数据流与请求–响应抖动，使 RL 策略与底层栈在同一闭环里被联合测试。工程动机与管线拆分见 [处理器在环 Sim2Real](./processor-in-the-loop-sim2real.md)。
 
+### 从在线求解到开发期搜索：Agentic Sim2Real
+
+石冠亚在 [2025 年演讲](https://opendrivelab.github.io/CVPR2025/Guangya_Shi_From_Sim2Real_1.0_to_4.0_for_Humanoid_Whole-Body_Control.pdf) 及 [2026 年补充原帖](https://x.com/GuanyaShi/status/2127958681845113319) 提出一个读法：比较**主要计算发生在什么时候**，而不是把编号当作标准或性能排名。旧演讲把 4.0 描述为改进模型、离线训练与在线推理的组合；新帖的配图把 Agentic Sim2Real 放到了 4.0。
+
+| 路线 | 主要计算与数据流 |
+|---|---|
+| 1.0／1.5：在线 MPC | 用降阶或全阶模型在部署时滚动求解；模型、状态估计和实时预算限制每次求解。 |
+| 2.0：仿真强化学习 | 在训练时搜索大量状态与动作，将结果摊销为部署时快速推理的策略。 |
+| 3.0：Real2Sim 与结构化强化学习 | 用真机数据校准仿真、补偿模型误差，再将任务结构或物理先验引入策略训练。 |
+| 4.0（新帖）：Agentic Sim2Real | [Cléo](../entities/cleo-robot-dev-agent.md) 让智能体在开发时建仿真、设计教师和补数据，将搜索成果交给学生策略；真机回放可反馈到下一轮开发，高频动作不必等开发智能体在线推理。 |
+
+按这条线做工程评估时，应分别记录离线开发预算、真机回合延迟和失败后是否需要重新开发。“自上而下”指用开发目标驱动技能设计，不排斥用行为克隆训练学生，也不同于让通用智能体逐步遥控硬件。
+
+
+从训练全链路理解这些分工，可参见[仿真为何重新成为机器人训练场](../overview/embodied-epoch-simulation-comeback.md)，其中另区分建场、物理保真、反馈和吞吐量。
+
 ## 常见误区
 
 - **以为仿真越逼真越好**：太精确的仿真不一定更好，domain randomization 可能更 robust
@@ -301,6 +319,8 @@ Sim2Real 应对 domain gap 的路线可按 **仿真端随机化（DR）**、**�
 - **域适应假设**：综述指出多数域适应方法假设源 / 目标特征空间同构，实际未必成立。
 
 ## 参考来源
+
+- [石冠亚：Agentic Sim2Real 原帖与演讲对照](../../sources/sites/guanya-shi-agentic-sim2real-2026-12-02.md)
 - [KungFuAthleteBot](../entities/paper-kungfuathlete-humanoid-martial-arts-tracking.md) — G1 真机高动态武术 tracking（[source](../../sources/papers/kung_fu_athlete_bot.md)）
 - [KungfuBot](../entities/paper-notebook-kungfubot-physics-based-humanoid-whole-body-cont.md) — IsaacGym→MuJoCo→G1 高动态 WBT sim2real（[PBHC](../../sources/repos/pbhc.md)）
 - Tobin et al. 2017, *Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World* — domain randomization 奠基论文
