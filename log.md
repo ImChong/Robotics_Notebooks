@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-03] ingest | 深蓝AI 十篇 RSI 论文一手资料去重入库：研究自动化、改进谱系、记忆技能和缩放定律
+
 ## [2026-12-03] ingest | 收录后量子密码迁移联合声明、CIRG 初评与机器人 OTA 迁移边界
 
 ## [2026-12-03] ingest | 补齐 Physical AI 总览阅读骨架与原文证据，增补训练、仿真、部署与现场验收接口
