@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-03] ingest | Koshiro KRC-Leg 和滚珠丝杠单腿独立入库，交叉链接已有 KRC Actuator
+
 ## [2026-12-03] ingest | 收录具身纪元仿真访谈，核对石冠亚新版 Sim2Real 4.0 配图
 
 ## [2026-12-03] ingest | 归档石冠亚 Agentic Sim2Real 原帖，在 Sim2Real 与既有 Cléo 节点补齐开发和运行计算分工
