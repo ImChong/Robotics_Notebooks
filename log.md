@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-03] ingest | 收录 Jojo4D：同步多视角动态场景的束调整与点云重建
+
 ## [2026-12-03] ingest | 收录 WASD 与 Relate2Act：核对官方论文、实现与评测边界
 
 ## [2026-12-02] ingest | 更新 X-Harness 官方参考实现、结果汇总与可复现范围；复用原论文节点
