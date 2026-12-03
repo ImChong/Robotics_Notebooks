@@ -2,12 +2,16 @@
 type: concept
 tags: [software-engineering, behavior-driven-development, acceptance-testing, requirements-engineering]
 status: complete
-updated: 2026-10-13
+updated: 2026-12-03
 related:
   - ./specification-driven-development.md
   - ./test-driven-development.md
   - ../comparisons/sdd-tdd-bdd-development-methods.md
   - ../entities/course-spec-driven-development-coding-agents.md
+original:
+  - ../../sources/blogs/dan-north-introducing-bdd.md
+  - ../../sources/sites/cucumber-bdd-docs.md
+  - ../../sources/sites/agile-alliance-atdd.md
 sources:
   - ../../sources/blogs/dan-north-introducing-bdd.md
   - ../../sources/sites/cucumber-bdd-docs.md
@@ -16,6 +20,8 @@ summary: "BDD 与 ATDD 用具体场景和跨角色协作澄清用户可观察行
 ---
 
 # 行为驱动与验收测试驱动开发（BDD / ATDD）
+
+## 一句话定义
 
 **行为驱动开发（Behavior-Driven Development, BDD）** 通过共享领域语言和具体例子，让业务、产品与技术团队对系统行为形成共同理解；**验收测试驱动开发（Acceptance Test-Driven Development, ATDD）** 则突出在实现前由客户、开发者和测试人员协作写出验收测试。两者历史与实践高度重叠，但不应简化成“某一种 Gherkin 语法”。
 
@@ -29,7 +35,11 @@ summary: "BDD 与 ATDD 用具体场景和跨角色协作澄清用户可观察行
 | Ubiquitous Language | Domain language shared by stakeholders and code | 团队与代码共用的领域词汇 |
 | E2E | End-to-End | 从外部观察完整产品流程的测试层级 |
 
-## 先例子，再自动化
+## 为什么重要
+
+“拒绝非法目标点”没有交代非法的具体条件，也没说明拒绝后是否应该继续旧目标。让产品、开发和测试先判断同一个例子，比等到实现后才争论日志模板或按钮状态更容易发现需求分歧。对机器人，还要事先约定用哪个环境和哪类证据判定。
+
+## 核心原理：先例子，再自动化
 
 1. **挑具体例子：** 说明谁在什么条件下做了什么，系统应该产生什么可观察结果。
 2. **检查分歧：** 产品/客户、开发和测试人员对同一个例子能否给出相同判定？如不能，继续澄清规则与例外。
@@ -61,7 +71,23 @@ flowchart LR
 
 不同社区与团队对两个词的范围有不同解释。落地时应说明**参与者、先写什么、验证在哪层运行**，比争论标签更有用。
 
-## 工程实践与常见失效模式
+## 工程实践
+
+以下是**假设性导航接口示例**，不是实际机器人验证结果。假定规格约定：空闲时拒绝越界请求，并且不改变任务状态。若系统正在执行其他导航任务，需要另写场景约定是否继续，不从本例推断。
+
+```gherkin
+Feature: Navigation goal admission
+
+  Scenario: Reject a goal outside the operating area while idle
+    Given the navigation service is idle and an operating area is configured
+    When a client submits a goal outside the operating area
+    Then the client receives the documented out-of-bounds error
+    And the navigation status stays idle with no active goal
+```
+
+先在稳定的服务接口验证返回结果与可查询导航状态，重叠和坐标系边界交给参数化组件测试。若规格还要求真机不移动，则另在仿真、HIL 或受控真机验收中按各自条件记录位姿变化、测量误差与观察窗口；不能把服务接口通过等同于真机安全。对同一规则，明确可自动化的断言与仍须现场复核的证据。
+
+## 局限与常见失效模式
 
 - **好的 GWT：** Given-When-Then 描述业务可观察状态，例如“当机器人收到无效目标点时，应拒绝本次动作并保持安全状态”，不写按钮 CSS 或内部方法名称。
 - **避免功能文件即 UI 脚本：** 将每个场景绑定像素位置、点击顺序，会导致业务说明和测试都难维护；优先选稳定 API / 服务边界。
@@ -95,4 +121,4 @@ flowchart LR
 ## 推荐继续阅读
 
 - [Cucumber BDD documentation](https://cucumber.io/docs/bdd/)
-- [Agile Alliance: Acceptance Testing / ATDD](https://agilealliance.org/agile101/agile-glossary/)
+- [Agile Alliance: Acceptance Test-Driven Development](https://agilealliance.org/glossary/atdd/)

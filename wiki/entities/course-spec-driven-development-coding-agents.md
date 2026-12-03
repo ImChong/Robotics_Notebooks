@@ -2,7 +2,7 @@
 type: entity
 tags: [course, coding-agents, software-engineering, vibe-coding, jetbrains, deeplearning-ai, agent-skills]
 status: complete
-updated: 2026-09-27
+updated: 2026-12-03
 related:
   - ../concepts/agentic-coding-software-fundamentals.md
   - ../entities/mattpocock-skills.md
@@ -11,11 +11,14 @@ related:
   - ../queries/real-robot-policy-autoresearch-harness.md
   - ../methods/enpire.md
   - ../concepts/llm-wiki-karpathy.md
+original:
+  - ../../sources/sites/deeplearning-ai-spec-driven-development-course.md
+  - ../../sources/repos/sc-spec-driven-development-files.md
 sources:
   - ../../sources/courses/deeplearning_ai_spec_driven_development_coding_agents.md
   - ../../sources/sites/deeplearning-ai-spec-driven-development-course.md
   - ../../sources/repos/sc-spec-driven-development-files.md
-summary: "DeepLearning.AI×JetBrains 短课：constitution + feature spec 驱动 coding agent，plan-implement-verify 与 legacy/MVP/skill 打包；伴学仓 AgentClinic 按视频快照已开源。"
+summary: "DeepLearning.AI×JetBrains 短课：constitution + feature spec 驱动 coding agent，plan-implement-verify 与 legacy/MVP/skill 打包；伴学仓 AgentClinic 按视频快照公开。"
 ---
 
 # Spec-Driven Development with Coding Agents（DeepLearning.AI 短课）
@@ -97,12 +100,14 @@ flowchart LR
 | **Prompts** | 根目录 `prompts/` 与各视频 `prompts.md` |
 | **社区** | [Course materials 讨论帖](https://community.deeplearning.ai/t/course-materials/891543) |
 
+**课堂验证实例（Video08 的 Hello Hono 规格）：** `validation.md` 分开规定类型检查通过、服务启动，以及请求 `/` 返回 HTTP 200 和带 AgentClinic 标题的 HTML；锁定 Hono 版本和 TypeScript strict 则检查配置。这个阶段明确不要求自动化测试或浏览器渲染检查。和 [BDD / ATDD](../concepts/behavior-and-acceptance-driven-development.md) 对照时，可以用同一规格记录系统可观察结果，但不应把依赖版本和类型检查都写成用户行为，更不能把课堂的人工步骤误称为已自动化的验收套件。
+
 ## 局限与风险
 
-- **平台绑定：** 视频在 DeepLearning.AI；离线学习依赖 GitHub 快照与自写 spec，无官方完整文字讲义导出。
+- **核查边界：** 通读的是 DeepLearning.AI 公开大纲和伴学仓说明，另对照了 Video08 的需求与验收文档；未逐节观看教学视频或运行示例。
 - **示例域：** AgentClinic 为 Web 应用，不是机器人 sim/real 栈；迁移到 [wiki 维护](../../schema/ingest-workflow.md) 时需自己写 **validation**（如 `make ci-preflight`）。
 - **不是架构课：** constitution 不替代 [Archify](../entities/archify.md) 的服务边界图；spec 要人仍会写 **取舍**（见 Ng 软件基础文）。
-- **License：** GitHub API 未标注 SPDX；商用 fork 前读仓库 LICENSE 文件。
+- **许可：** 固定版本未见 LICENSE / COPYING 文件；公开可阅读不等于获得复用或分发许可。
 
 ## 关联页面
 
