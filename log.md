@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-03] ingest | 收录 NavBrain-VLN：动态训练与按需求助的视觉语言导航
+
 ## [2026-12-03] ingest | 补齐 Terrain-Grounded Imagination 官方 G1 三维感知分支
 
 ## [2026-12-03] ingest | 收录 Voxel51 机器人策略训练数据：覆盖、采集质量与接管
