@@ -2,7 +2,7 @@
 type: entity
 title: "KRC Actuator：四足机器人摆线关节执行器 / DIY Cycloidal Actuator for Quadrupeds"
 status: complete
-updated: 2026-12-02
+updated: 2026-12-03
 project_id: krc-actuator
 code: https://github.com/KoshiroRobot/KRC-Actuator
 tags: [hardware, actuator, quadruped, cycloidal, foc, can]
@@ -91,6 +91,8 @@ sequenceDiagram
 - 台架演示未给出连续力矩、热降额曲线、量化背隙、寿命或测量不确定度。选型应区分峰值与持续输出；本页没有独立复现实测。
 
 ## 关联页面
+
+- [KRC Leg](krc-leg.md)：视频同款单腿的 STEP、膝连杆运动映射与单腿集成口径；与本页的执行器台架结果分开。
 
 - [磁场定向控制](../concepts/field-oriented-control.md)；[CAN 总线协议](../concepts/can-bus-protocol.md)
 - [MIT 关节阻抗模式参数整定](../methods/mit-joint-impedance-mode-tuning.md)：理解位置、速度误差和前馈力矩如何共同形成关节力矩目标；不直接照搬其他电机的参数。
