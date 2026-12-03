@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-03] ingest | 收录 Voxel51 机器人策略训练数据：覆盖、采集质量与接管
+
 ## [2026-12-03] ingest | 收录 RoboHome 全屋仿真与长程移动操作数据
 
 ## [2026-12-03] ingest | 收录 LocoMan 全身人形移动操作数据与评测
