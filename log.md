@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-03] ingest | 收录后量子密码迁移联合声明、CIRG 初评与机器人 OTA 迁移边界
+
 ## [2026-12-03] ingest | 补齐 Physical AI 总览阅读骨架与原文证据，增补训练、仿真、部署与现场验收接口
 
 ## [2026-12-03] ingest | sources/papers/lightningmoba-arxiv-2611-26268.md — 收录动态块稀疏注意力和公开 SM90 路径
