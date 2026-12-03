@@ -6,6 +6,8 @@
 - **类型：** repo
 - **来源：** ETH Zürich, Robotic Systems Lab
 - **链接：** <https://github.com/leggedrobotics/foothold-prediction-model>
+- **核验版本：** [`284555b`](https://github.com/leggedrobotics/foothold-prediction-model/tree/284555bddc9ef4817d82be0a3f6491fbe7a32af4)，2026-12-03 核对。
+- **许可：** 仓库 MIT；第三方 G1 资产沿用 BSD-3-Clause，见仓库许可目录。
 - **项目页：** <https://leggedrobotics.github.io/watch-your-step/>
 - **论文：** arXiv:[2610.29612](https://arxiv.org/abs/2610.29612) — 归档见 [论文摘录](../papers/watch_your_step_arxiv_2610_29612.md)
 - **入库日期：** 2026-10-23
@@ -33,7 +35,7 @@
 
 ## 最小运行信息（README）
 
-依赖 Isaac Sim 5.1、Isaac Lab 2.3.0 和 `rsl-rl-lib==3.3.0)。在 Isaac Lab Python 环境中安装仓库后，可运行：
+依赖 Isaac Sim 5.1、Isaac Lab 2.3.0 和 `rsl-rl-lib==3.3.0`。在 Isaac Lab Python 环境中安装仓库后，可运行：
 
 ```bash
 pip install -e .
@@ -44,8 +46,8 @@ python scripts/train.py --headless --seed 1
 
 ## 开源边界
 
-- **已开源：** 仓库含训练、播放、验证代码、环境配置和 demo 权重；可复现仿真侧主要流程。
-- **真机复现实验：** 论文摘要报告 Unitree G1 零样本迁移；仓库 README 描述训练与评估实现。具体真机运行依赖及实验流程以项目页和论文为准。
+- **已开源：** 仓库含训练、播放、验证代码、环境配置和 demo 权重；覆盖仿真侧主要流程；README 明确说明 demo 权重不是最终训练策略。
+- **真机复现实验：** 论文 §IV-C 报告 Unitree G1 零样本迁移；仓库 README 描述训练与评估实现。具体真机运行依赖及实验流程以项目页和论文为准。
 - **项目页：** 仓库 README 链接至项目页，项目页与论文及本归档相互关联。
 
 ## 对 wiki 的映射
