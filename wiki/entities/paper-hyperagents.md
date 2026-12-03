@@ -3,10 +3,11 @@ type: entity
 project_id: hyperagents
 title: "Hyperagents / 超智能体：可自修改元改进过程的智能体"
 arxiv: "2603.19461"
+venue: "NeurIPS 2026"
 code: https://github.com/facebookresearch/Hyperagents
 tags: [paper, rsi, self-improvement, metacognition, llm-agents, robotics-reward-design]
 status: complete
-updated: 2026-11-16
+updated: 2026-12-03
 summary: "DGM-H 让任务 Agent 与负责修改它的 Meta Agent 同处可编辑程序，借可继承代码补丁、外部评测与开放档案探索元级改进；Go2 实验是 Genesis 仿真奖励设计而非真机部署。"
 related:
   - paper-darwin-godel-machine.md
@@ -118,7 +119,7 @@ sequenceDiagram
 | Polyglot | 编码 Agent 的任务表现 | DGM-H 由 0.084 → 0.267（与原始 DGM 的设置及起点应分开比较） |
 | 论文评审 | 对论文内容进行质量相关判断 | 初始 0.000 → DGM-H 0.710 |
 | **Genesis / Unitree Go2** | 自动编写奖励，训练仿真运动策略并评估新任务 | **初始 0.060 → DGM-H 0.372**；定制版 DGM 0.348，论文没有证实 DGM-H 对定制版有显著优势 |
-| 奥赛数学判分 | 从其他领域迁移演化过的元 Agent，再执行改进过程 | 支持元层改动可跨域复用的证据；特定模型、任务与预算限制推广 |
+| 奥赛数学判分 | 从其他领域迁移演化过的元 Agent，再执行改进过程 | 图 3 的跨域复用：迁移任务与元智能体时，50 轮的测试集改进中位数为 0.630（95% bootstrap CI 0.540–0.630）；特定模型、任务与预算限制推广 |
 
 ### Go2 实验读法
 
@@ -139,6 +140,7 @@ Go2 训练任务涉及速度跟踪，测试任务涉及跳跃/躯干高度；Tas
 | 方法 | 可修改对象 | 决定性区别 |
 |---|---|---|
 | [Darwin Gödel Machine](paper-darwin-godel-machine.md) | 编码任务 Agent 自身 | DGM 的外层产生改进过程主要固定；Hyperagents 也可编辑 Meta Agent |
+| [Huxley-Gödel Machine](paper-huxley-godel-machine.md) | 谱系搜寻调度 | HGM 研究如何分配扩展与评测；Hyperagents 研究可继承的元改进程序。两者非同一作品 |
 | [MetaRSI-v1](paper-metarsi-v1.md) | 数据、harness、模型等不同算子 | 强调多类 RSI 算子编排；DGM-H 主要聚焦任务/元 Agent 程序共同可编辑 |
 | [SelfImprove-Bench](paper-selfimprove-bench.md) | 用跨任务泛化层级评测多个自修改系统 | 评测研究而非 Hyperagents 机制本身；不能混同两者的实验设置 |
 
@@ -165,7 +167,7 @@ Go2 训练任务涉及速度跟踪，测试任务涉及跳跃/躯干高度；Tas
 - [递归自我改进](../concepts/recursive-self-improvement.md) — 从持久自改到可信外部验证的层级边界。
 - [RSI 纵深路线（Stage 4）](../../roadmap/depth-rsi.md) — 同类 harness / 元层演化的学习顺序。
 - [Agent Planning and Feedback Loops · 智能体规划与反馈执行](../methods/agent-planning-feedback.md)：Hyperagents 通过开放档案采样、元智能体改写代码库与外部评测反馈形成可迭代的元级改进执行闭环。
-- [PPO（Proximal Policy Optimization）](../methods/ppo.md)：在 Go2 机器人奖励设计实验中，Meta Agent 生成的奖励函数通过 Genesis 仿真中的 PPO 强化学习训练并获得适应度反馈。
+- [PPO（Proximal Policy Optimization）](../methods/ppo.md)：在 Go2 机器人奖励设计实验中，任务 Agent 生成的奖励函数通过 Genesis 仿真中的 PPO 强化学习训练并获得适应度反馈。
 
 ## 参考来源
 

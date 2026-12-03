@@ -4,8 +4,9 @@ project_id: darwin-godel-machine
 title: "Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents / 达尔文哥德尔机：自我改进智能体的开放式进化"
 tags: [paper, self-improvement, recursive-self-improvement, coding-agent, open-endedness, evolutionary-search, llm-agents]
 status: complete
-updated: 2026-11-10
+updated: 2026-12-03
 arxiv: "2505.22954"
+venue: "ICLR 2026 Poster"
 project: https://sakana.ai/dgm/
 code: https://github.com/jennyzzt/dgm
 original:
@@ -163,6 +164,7 @@ SWE-bench Verified 原始 Agent 为 **20.0%**，进化后最好为 **50.0%**。�
 | 方向 | 修改对象与机制 | 差异 |
 |---|---|---|
 | 理论 Gödel Machine | 以形式证明驱动程序自修改 | DGM 用编程基准经验评测，不具备全局收益证明 |
+| [Huxley-Gödel Machine](paper-huxley-godel-machine.md) | 按谱系聚合后代证据，扩展和评测拆分 | DGM 的父代采样偏向当前成绩和探索度，HGM 用后代结果估计长期潜力；各论文报告不同基准子集与预算，不直比最高分 |
 | [HarnessBank](./paper-harnessbank.md) | 语义基因库 + 显著性门控的 harness 进化 | DGM 更重视自修改代码、开放搜索与可退步的祖先档案 |
 | [Hyperagents（DGM-H）](./paper-hyperagents.md) | 任务 Agent 与 Meta Agent 共同位于可修改代码库 | DGM 主要进化任务编码 Agent，DGM-H 还允许修改后续产生改进的元层程序；其 Go2 奖励设计仅在仿真中评测 |
 | [Darwin Skill](./darwin-skill.md) | SKILL.md 文件级技能优化 | DGM 进化编码 Agent 自身的更广泛代码 |
@@ -193,6 +195,7 @@ SWE-bench Verified 原始 Agent 为 **20.0%**，进化后最好为 **50.0%**。�
 - [DGM v3 全文阅读归档](../../sources/papers/dgm_arxiv_2505_22954v3.md) — 正文、附录、实验数据及安全案例
 - [DGM 官方代码归档](../../sources/repos/darwin-godel-machine.md) — 实际源码入口和文件结构
 - [Sakana AI 官网归档](../../sources/sites/dgm-sakana-ai.md) — 原作者发布资料
+- [ICLR 2026 正式论文](https://openreview.net/pdf?id=pUpzQZTvGY)
 - [arXiv v3 原始正文](https://arxiv.org/html/2505.22954v3)
 
 ## 推荐继续阅读

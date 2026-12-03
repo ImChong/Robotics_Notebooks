@@ -2,7 +2,7 @@
 type: concept
 tags: [recursive-self-improvement, ai-auto-research, llm-agents, governance, anthropic, scaling]
 status: complete
-updated: 2026-12-02
+updated: 2026-12-03
 related:
   - ../entities/openai-research-acceleration-jagged-frontier.md
   - ../../roadmap/depth-rsi.md
@@ -189,6 +189,8 @@ flowchart LR
 - **加速未覆盖部分更危险。** 代码变多而理解变少（文内员工引言）；真机上这会变成不可复现的危险策略。
 
 ## 关联页面
+
+- [十篇 RSI 论文阅读索引](../overview/rsi-ten-papers-2026.md) — 横向核对科研执行、程序进化、元级改进、技能记忆和外推验证。
 
 - [AIDE²：AI 研究智能体的递归自我改进](../entities/paper-aide2-recursive-self-improvement-ai-research-agents.md) — 固定预算、私有 held-out 评分下迭代改写研究 agent 的 harness；七次候选通过门控，但 ignition test 未证实递归加速，不能外推为真机机器人自主进化。
 
