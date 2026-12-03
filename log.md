@@ -567,6 +567,12 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-03] ingest | 收录具身纪元仿真访谈，核对石冠亚新版 Sim2Real 4.0 配图
+
+## [2026-12-03] ingest | 归档石冠亚 Agentic Sim2Real 原帖，在 Sim2Real 与既有 Cléo 节点补齐开发和运行计算分工
+
+## [2026-12-03] ingest | 收录 TensorOrbit 官方技术博客：动作条件预测、闭环控制程序迭代与真机验收
+
 ## [2026-12-03] ingest | 深蓝AI 十篇 RSI 论文一手资料去重入库：研究自动化、改进谱系、记忆技能和缩放定律
 
 ## [2026-12-03] ingest | 收录后量子密码迁移联合声明、CIRG 初评与机器人 OTA 迁移边界
