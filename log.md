@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-04] ingest | sources/papers/pivot_arxiv_2611_36906.md — 收录 PIVOT 双人形机器人受限通道协同搬运，补充移动操作关联
+
 ## [2026-12-04] ingest | 收录 LoEI v1：具身智能 L0–L5、部署期匹配对照与公开审计边界，挂载 RSI 纵深路线
 
 ## [2026-12-04] ingest | 收录 Atari DQN 两篇原作、GTA V DDQN 论文及深蓝AI 换道教程，升级 HighwayEnv 官方文档与源码入口
