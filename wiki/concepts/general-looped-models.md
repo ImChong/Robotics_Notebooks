@@ -107,6 +107,8 @@ flowchart LR
 
 ## 关联页面
 
+- [LoopTitan](../entities/paper-looptitan.md)：在循环 MoE 上以同计算深度的独立层为对照，分开检验权重共享、形状改变、优化器和额外计算的贡献。
+
 - [Looped World Models（循环世界模型）](../entities/paper-sa-2606-18208-looped-world-models.md)
 - [Loop Behind：循环语言模型的后置循环解码](../entities/paper-loop-behind.md)：对 Huginn 式架构分别干预当前读出深度和历史 KV 深度；用于对比文本解码与世界模型内循环，不是同一个项目。
 - [生成式世界模型](../methods/generative-world-models.md)
