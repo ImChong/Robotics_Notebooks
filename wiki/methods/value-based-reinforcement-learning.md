@@ -7,17 +7,26 @@ tags:
   - q-learning
   - discrete-control
 status: complete
-updated: 2026-07-18
+updated: 2026-12-04
 summary: "离散动作 RL：Q-Learning → DQN → Double/Dueling 变体。"
 related:
   - ../overview/robot-control-paradigm-rl-intelligent-control.md
   - ./reinforcement-learning.md
   - ./policy-optimization.md
   - ../formalizations/mdp.md
+  - ../entities/paper-playing-atari-deep-reinforcement-learning.md
+  - ../entities/paper-human-level-control-deep-reinforcement-learning.md
+  - ../entities/paper-as-131-highway-env-an-environment-for-autonomous-drivin.md
+  - ../entities/paper-ddqn-faster-rcnn-driving.md
 sources:
   - ../../sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
+  - ../../sources/blogs/deepblue-ai-dqn-driving-2026-12-04.md
+  - ../../sources/papers/playing-atari-drl-2013.md
+  - ../../sources/papers/human-level-control-drl-2015.md
+original:
+  - ../../sources/papers/playing-atari-drl-2013.md
+  - ../../sources/papers/human-level-control-drl-2015.md
 ---
-
 
 # Value-based Reinforcement Learning（基于值函数的强化学习）
 
@@ -61,7 +70,18 @@ flowchart LR
 
 文内代表实现路径；详见 [关联概念/形式化](../formalizations/mdp.md)。
 
-### 2. 与相邻体系融合
+### 2. 从 Atari 到战术换道：四个证据口径
+
+| 资料 | 能回答的问题 |
+| --- | --- |
+| [2013 Atari 预印本](../entities/paper-playing-atari-deep-reinforcement-learning.md) | 原始像素能否支撑离散价值学习；算法用回放，不能把 2015 版独立目标网络追写到这一版。 |
+| [2015 Nature DQN](../entities/paper-human-level-control-deep-reinforcement-learning.md) | 经验回放和定期同步的目标网络如何形成可扩展的 Atari 训练；不是一个通用驾驶策略。 |
+| [HighwayEnv 官方实现](../entities/paper-as-131-highway-env-an-environment-for-autonomous-drivin.md) | 可复现战术驾驶接口：先选离散元动作，再由低层控制跟踪。 |
+| [Sensors DDQN + Faster R-CNN](../entities/paper-ddqn-faster-rcnn-driving.md) | 在 GTA V 里组合视觉检测与离散决策；检测准确率不等于避撞率。 |
+
+[深蓝AI 的换道教程](../../sources/blogs/deepblue-ai-dqn-driving-2026-12-04.md)用 Q 值、回放和目标网络串起这个例子。教程中的车流和曲线是讲解，不是独立可复现实验。[SAE 2022-01-0084](https://doi.org/10.4271/2022-01-0084)则是另一项 PreScan 与实车研究，只核到出版方摘要，不能把它或 GTA V 的结果算到 HighwayEnv 名下。
+
+### 3. 与相邻体系融合
 
 常与 [八大机器人控制体系分类](../comparisons/robot-control-eight-paradigms-taxonomy.md) 中相邻类别 **级联或并联**（如 CTC+SMC、MPC+ILC、NN 补偿+PID）。
 
@@ -77,6 +97,8 @@ flowchart LR
 
 ## 参考来源
 
+- [深蓝AI DQN 换道教程](../../sources/blogs/deepblue-ai-dqn-driving-2026-12-04.md)
+- [2013 Atari 原文](../../sources/papers/playing-atari-drl-2013.md) · [2015 Nature 原文](../../sources/papers/human-level-control-drl-2015.md)
 - [wechat_shenlan_robot_control_eight_paradigms.md](../../sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md) — 深蓝具身智能《机器人控制算法八大体系详解：从 PID 到强化学习》（<https://mp.weixin.qq.com/s/Kp12BMBiC7YiIiDPi_P8-g>）
 
 ## 推荐继续阅读

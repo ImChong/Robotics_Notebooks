@@ -189,6 +189,7 @@ flowchart LR
 - 实车电调 PWM—轮速死区、舵机转向速率饱和与控制端到端时延如何通过系统辨识（TunerCar CMA-ES）、域随机化以及处理器在环测试彻底扫清？如何利用 [CBF](../wiki/concepts/control-barrier-function.md) 给高速赛道边界与两车包线加上不可突破的安全滤子？
 
 ### 推荐读什么
+- [HighwayEnv](../wiki/entities/paper-as-131-highway-env-an-environment-for-autonomous-drivin.md) — 将战术换道的离散决策测试与高速极限动力学、实车安全验证分开，不用于替代后两者。
 - [F1TENTH Gym](../wiki/entities/f1tenth-gym.md) · [BARC](../wiki/entities/barc.md) · [CARLA](../wiki/entities/carla.md) · [仿真器选型指南](../wiki/queries/simulator-selection-guide.md)
 - [RACER（轮足高速过弯 MPPI + LoRRA 残差）](../wiki/entities/paper-racer-residual-adaptive-wheeled-quadruped-racing.md)
 - [系统辨识](../wiki/concepts/system-identification.md) · [域随机化](../wiki/concepts/domain-randomization.md) · [Sim2Real](../wiki/concepts/sim2real.md) · [处理器在环 Sim2Real](../wiki/concepts/processor-in-the-loop-sim2real.md) · [Sim2Real 检查清单](../wiki/queries/sim2real-checklist.md)
