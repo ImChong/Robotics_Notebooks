@@ -25,6 +25,7 @@ interface SceneInfo {
   speech_start: number;
   speech_end: number;
   duration: number;
+  markers?: Record<string, number>;
   on_screen_badges: string[];
 }
 
@@ -400,12 +401,18 @@ const Scene3Step2Qa: React.FC<{ durFrames: number }> = ({ durFrames }) => {
   );
 };
 
-const Scene4Step3Graph: React.FC<{ durFrames: number }> = ({ durFrames }) => {
+const Scene4Step3Graph: React.FC<{ durFrames: number; markers?: Record<string, number> }> = ({
+  durFrames,
+  markers,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const headPop = staggeredPop(frame, 4, fps);
   const pct = frame / Math.max(1, durFrames);
-  const is3dPhase = pct >= 0.58;
+  // 序幕在 Sequence 内提前 4 帧过渡入场，故相对 scene.start 的 marker 秒数加 4 帧对齐真实开口切点
+  const switchFrame =
+    markers?.['3d_switch'] != null ? Math.round(markers['3d_switch'] * fps) + 4 : Math.round(durFrames * 0.62);
+  const is3dPhase = frame >= switchFrame;
 
   return (
     <MomentumWrapper durFrames={durFrames}>
@@ -463,11 +470,17 @@ const Scene4Step3Graph: React.FC<{ durFrames: number }> = ({ durFrames }) => {
   );
 };
 
-const Scene5Step4DeepDive: React.FC<{ durFrames: number }> = ({ durFrames }) => {
+const Scene5Step4DeepDive: React.FC<{ durFrames: number; markers?: Record<string, number> }> = ({
+  durFrames,
+  markers,
+}) => {
   const frame = useCurrentFrame();
-  // 按新 timeline.json 中 S5 分句字幕比例精准切分：Beat1(0..56.2%) / Beat2(56.2%..75.4%) / Beat3(75.4%..100%)
-  const beat1End = Math.round(durFrames * 0.562);
-  const beat2End = Math.round(durFrames * 0.754);
+  const { fps } = useVideoConfig();
+  // 基于 WordBoundary 真实人声开口时间戳对齐 Beat 2（论文页）与 Beat 3（公司路线）切点
+  const beat1End =
+    markers?.['beat2'] != null ? Math.round(markers['beat2'] * fps) + 4 : Math.round(durFrames * 0.52);
+  const beat2End =
+    markers?.['beat3'] != null ? Math.round(markers['beat3'] * fps) + 4 : Math.round(durFrames * 0.73);
   const beatIndex = frame < beat1End ? 0 : frame < beat2End ? 1 : 2;
 
   const beats = [
@@ -717,7 +730,7 @@ export const PromoShort: React.FC = () => {
     0,
     TL.scenes.findIndex((s) => t >= s.start && t < s.end)
   );
-  const currentSub = TL.subtitles.find((sub) => t >= sub.start && t <= sub.end);
+  const currentSub = TL.subtitles.find((sub) => t >= sub.start && t < sub.end);
 
   const renderScene = (sc: SceneInfo, durFrames: number) => {
     switch (sc.id) {
@@ -728,9 +741,9 @@ export const PromoShort: React.FC = () => {
       case 's3_step2_qa':
         return <Scene3Step2Qa durFrames={durFrames} />;
       case 's4_step3_graph':
-        return <Scene4Step3Graph durFrames={durFrames} />;
+        return <Scene4Step3Graph durFrames={durFrames} markers={sc.markers} />;
       case 's5_step4_deepdive':
-        return <Scene5Step4DeepDive durFrames={durFrames} />;
+        return <Scene5Step4DeepDive durFrames={durFrames} markers={sc.markers} />;
       case 's6_cta':
         return <Scene6Cta durFrames={durFrames} />;
       default:
@@ -800,7 +813,7 @@ export const PromoShort: React.FC = () => {
               background: 'rgba(7, 9, 15, 0.88)',
               border: '1.5px solid rgba(255, 209, 102, 0.42)',
               borderRadius: 18,
-              padding: '14px 26px',
+              padding: '14px 22px',
               boxShadow: '0 10px 30px rgba(0, 0, 0, 0.65)',
               maxWidth: '100%',
               textAlign: 'center',
@@ -808,12 +821,12 @@ export const PromoShort: React.FC = () => {
           >
             <span
               style={{
-                fontSize: 40,
+                fontSize: 38,
                 fontWeight: 900,
                 lineHeight: 1.32,
                 color: '#ffffff',
                 textShadow: '0 2px 10px rgba(0, 0, 0, 0.9)',
-                letterSpacing: 0.4,
+                letterSpacing: 0.3,
               }}
             >
               {currentSub.text}

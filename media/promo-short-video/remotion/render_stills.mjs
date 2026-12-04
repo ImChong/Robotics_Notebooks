@@ -3,11 +3,12 @@ import path from 'node:path';
 import { bundle } from '@remotion/bundler';
 import { openBrowser, renderStill, selectComposition } from '@remotion/renderer';
 
-const OUT_DIR = path.resolve('../out/qa_stills_v3');
+const OUT_DIR = path.resolve('../out/qa_stills_sync');
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
-// 聚焦检验最新更新的 S5（探索入口展开30+纵深路线 / 点进VLA纵深路线 / 论文Mermaid / 公司对标）及 S6 CTA
-const FRAMES = [2110, 2270, 2410, 2520, 2780];
+// 覆盖逐字同步版关键发声帧：
+// 345 (11.5s S1 8,700+) / 1080 (36.0s S3 示例问题) / 1680 (56.0s S4 最长19字句) / 2274 (75.8s S5 纵深路线) / 2433 (81.1s S5 论文时序图)
+const FRAMES = [345, 1080, 1680, 2274, 2433];
 const CHROME = process.env.CHROME || process.env.CHROME_PATH || '/usr/bin/google-chrome';
 
 const serveUrl = await bundle({ entryPoint: path.resolve('src/index.tsx') });
@@ -24,7 +25,7 @@ try {
 
   for (const frame of FRAMES) {
     const clamped = Math.min(composition.durationInFrames - 1, Math.max(0, frame));
-    const outPath = path.join(OUT_DIR, `v3_s5_${clamped}.png`);
+    const outPath = path.join(OUT_DIR, `sync_${clamped}.png`);
     await renderStill({
       composition,
       serveUrl,
@@ -33,7 +34,7 @@ try {
       puppeteerInstance: browser,
       browserExecutable: CHROME,
     });
-    console.log('Rendered QA still:', outPath);
+    console.log('Rendered sync QA still:', outPath);
   }
 } finally {
   await browser.close({ silent: true });

@@ -1,7 +1,7 @@
-"""合成 6 幕完整中文旁白 + 06 号轻科技感 BGM，并输出 timeline.json 与 promo_short.srt。
+"""合成 6 幕完整中文旁白 + 06 号轻科技感 BGM，并基于 WordBoundary 输出逐字同步的 timeline.json 与 promo_short.srt。
 
 运行方式（在 media/promo-short-video/ 下）：
-    .venv/bin/python build_audio.py
+    .venv/bin/python build_audio.py [--force]
 """
 import asyncio
 import json
@@ -37,27 +37,36 @@ _CA_BUNDLE = os.environ.get("SSL_CERT_FILE") or os.environ.get("TTS_CA_BUNDLE")
 if _CA_BUNDLE:
     edge_tts.communicate._SSL_CTX = ssl.create_default_context(cafile=_CA_BUNDLE)
 
-PROTECTED_TOKEN_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.,/%+-]*")
+NORM_CHAR_RE = re.compile(r"[0-9A-Za-z\u4e00-\u9fff]")
 
 
-async def synth_scene(text: str, mp3_path: Path, tries: int = 4) -> list[dict]:
-    """合成单幕旁白并返回 SentenceBoundary 时间事件（秒）。"""
+def norm_chars(text: str) -> str:
+    return "".join(NORM_CHAR_RE.findall(text)).lower()
+
+
+async def synth_scene(text: str, mp3_path: Path, bounds_path: Path, tries: int = 4) -> list[dict]:
+    """合成单幕旁白并捕获全部 WordBoundary 词级时间戳（秒）持久化到 JSON。"""
     for attempt in range(tries):
         try:
-            comm = edge_tts.Communicate(text, VOICE, rate=RATE, boundary="SentenceBoundary")
+            comm = edge_tts.Communicate(text, VOICE, rate=RATE, boundary="WordBoundary")
             boundaries: list[dict] = []
             with open(mp3_path, "wb") as fh:
                 async for chunk in comm.stream():
                     if chunk["type"] == "audio":
                         fh.write(chunk["data"])
-                    elif chunk["type"] == "SentenceBoundary":
+                    elif chunk["type"] == "WordBoundary":
+                        offset_s = chunk["offset"] / 1e7
+                        dur_s = chunk["duration"] / 1e7
                         boundaries.append(
                             {
-                                "start": chunk["offset"] / 1e7,
-                                "duration": chunk["duration"] / 1e7,
+                                "start": round(offset_s, 6),
+                                "end": round(offset_s + dur_s, 6),
                                 "text": chunk["text"],
                             }
                         )
+            if not boundaries:
+                raise RuntimeError(f"No WordBoundary events returned for {mp3_path.name}")
+            bounds_path.write_text(json.dumps(boundaries, ensure_ascii=False, indent=2), encoding="utf-8")
             return boundaries
         except Exception as exc:
             if attempt == tries - 1:
@@ -66,75 +75,93 @@ async def synth_scene(text: str, mp3_path: Path, tries: int = 4) -> list[dict]:
     return []
 
 
-def split_subtitle_chunks(raw_text: str, max_units: int = 17) -> list[str]:
-    """将幕内字幕切分为短句块（<= ~17 视觉字宽），不断开英文词组与数字。"""
-    # 先按换行与强标点分句
-    raw_lines = [ln.strip() for ln in raw_text.splitlines() if ln.strip()]
-    clauses: list[str] = []
-    for ln in raw_lines:
-        parts = re.split(r"(?<=[，。；：！？])|——|｜", ln)
-        for p in parts:
-            s = p.strip(" ，。；：！？·｜")
-            if s:
-                clauses.append(s)
+def align_clauses_to_word_boundaries(
+    scene_id: str,
+    clauses: list[dict],
+    boundaries: list[dict],
+    speech_start: float,
+    trim_start: float,
+    speech_dur: float,
+) -> tuple[list[dict], dict[str, float]]:
+    """把每条分句的 speak 文本逐字符精确映射到 WordBoundary 真实人声时间区间。"""
+    char_times: list[tuple[str, float, float]] = []
+    for wb in boundaries:
+        chars = norm_chars(wb["text"])
+        if not chars:
+            continue
+        w_start = speech_start + (wb["start"] - trim_start)
+        w_end = speech_start + (wb["end"] - trim_start)
+        if w_end <= w_start:
+            w_end = w_start + 0.04
+        n = len(chars)
+        for k, ch in enumerate(chars):
+            c_s = w_start + (w_end - w_start) * (k / n)
+            c_e = w_start + (w_end - w_start) * ((k + 1) / n)
+            char_times.append((ch, c_s, c_e))
 
-    def visual_len(s: str) -> float:
-        total = 0.0
-        for ch in s:
-            total += 0.55 if ord(ch) < 128 else 1.0
-        return total
+    pos = 0
+    raw_items: list[dict] = []
+    markers_abs: dict[str, float] = {}
+    speech_end_limit = speech_start + speech_dur
 
-    def split_long_clause(s: str) -> list[str]:
-        if visual_len(s) <= max_units + 2:
-            return [s]
-        # 保护英文/数字连续 token，不从中间切断
-        protected = set()
-        for m in PROTECTED_TOKEN_RE.finditer(s):
-            for idx in range(m.start() + 1, m.end()):
-                protected.add(idx)
-        # 额外保护斜杠、箭头的紧凑短语
-        for m in re.finditer(r"2D\s*/\s*3D|MPC\s*/\s*WBC|RL\s*/\s*IL|L-1\s*→\s*L12", s):
-            for idx in range(m.start() + 1, m.end()):
-                protected.add(idx)
+    for clause in clauses:
+        speak_norm = norm_chars(clause["speak"])
+        if not speak_norm:
+            continue
+        end_pos = pos + len(speak_norm)
+        if end_pos > len(char_times):
+            raise RuntimeError(
+                f"[{scene_id}] WordBoundary char pool exhausted before clause '{clause['speak']}' "
+                f"(need {end_pos}, have {len(char_times)})"
+            )
+        slice_times = char_times[pos:end_pos]
+        slice_str = "".join(item[0] for item in slice_times)
+        if slice_str != speak_norm:
+            raise RuntimeError(
+                f"[{scene_id}] WordBoundary alignment mismatch on '{clause['speak']}': "
+                f"expected '{speak_norm}', got '{slice_str}'"
+            )
+        c_start = max(speech_start, slice_times[0][1])
+        c_end = min(speech_end_limit, slice_times[-1][2])
+        if c_end <= c_start:
+            c_end = min(speech_end_limit, c_start + 0.08)
 
-        mid = len(s) // 2
-        candidates = [
-            i
-            for i in range(1, len(s))
-            if i not in protected and (s[i] in " 、·" or s[i - 1] in " 、·")
-        ]
-        if not candidates:
-            candidates = [i for i in range(2, len(s) - 1) if i not in protected]
-        cut = min(candidates, key=lambda idx: abs(idx - mid)) if candidates else mid
-        left = s[:cut].strip(" 、·")
-        right = s[cut:].strip(" 、·")
-        out: list[str] = []
-        if left:
-            out.extend(split_long_clause(left) if visual_len(left) > max_units + 3 else [left])
-        if right:
-            out.extend(split_long_clause(right) if visual_len(right) > max_units + 3 else [right])
-        return out
+        if clause.get("marker"):
+            markers_abs[clause["marker"]] = c_start
+        raw_items.append({"start": c_start, "end": c_end, "text": clause["display"]})
+        pos = end_pos
 
-    final_chunks: list[str] = []
-    for cl in clauses:
-        final_chunks.extend(split_long_clause(cl))
-    return final_chunks
+    if pos != len(char_times):
+        leftover = "".join(item[0] for item in char_times[pos:])
+        raise RuntimeError(f"[{scene_id}] Unconsumed WordBoundary chars after alignment: '{leftover}'")
 
+    # 平滑极短标点停顿（<=0.35s 延展至下句前 5ms 防闪烁），保持下句真实开口起始时间绝对不变
+    aligned: list[dict] = []
+    for idx, item in enumerate(raw_items):
+        s_t = item["start"]
+        e_t = item["end"]
+        if idx > 0 and s_t < aligned[-1]["end"]:
+            s_t = aligned[-1]["end"]
+        if idx < len(raw_items) - 1:
+            next_start = raw_items[idx + 1]["start"]
+            gap = next_start - e_t
+            if 0 < gap <= 0.35:
+                e_t = min(e_t + 0.14, next_start - 0.005)
+            elif gap < 0:
+                e_t = max(s_t + 0.05, next_start)
+        s_r = round(s_t, 3)
+        e_r = round(max(s_r + 0.05, e_t), 3)
+        if idx > 0 and s_r < aligned[-1]["end"]:
+            s_r = aligned[-1]["end"]
+            e_r = round(max(s_r + 0.05, e_r), 3)
+        aligned.append({"start": s_r, "end": e_r, "text": item["text"]})
 
-def allocate_subtitles(chunks: list[str], speech_start: float, speech_dur: float) -> list[dict]:
-    """按字符权重把分句字幕精确分配到该幕有效语音区间。"""
-    if not chunks:
-        return []
-    weights = [max(2.0, sum(0.6 if ord(c) < 128 else 1.0 for c in ch)) for ch in chunks]
-    total_w = sum(weights)
-    cursor = speech_start
-    items: list[dict] = []
-    for idx, (ch, w) in enumerate(zip(chunks, weights)):
-        dur = speech_dur * (w / total_w)
-        end = speech_start + speech_dur if idx == len(chunks) - 1 else cursor + dur
-        items.append({"start": round(cursor, 3), "end": round(end, 3), "text": ch})
-        cursor = end
-    return items
+    # 确保所有分句严格单调不重叠
+    for idx in range(len(aligned) - 1):
+        if aligned[idx]["end"] > aligned[idx + 1]["start"]:
+            aligned[idx]["end"] = aligned[idx + 1]["start"]
+
+    return aligned, markers_abs
 
 
 def format_srt_ts(sec: float) -> str:
@@ -192,14 +219,16 @@ async def main() -> None:
 
     for idx, sc in enumerate(SCENES):
         raw_mp3 = SEG_DIR / f"{sc['id']}.mp3"
+        bounds_json = SEG_DIR / f"{sc['id']}.boundaries.json"
         raw_wav = SEG_DIR / f"{sc['id']}.wav"
         trimmed_wav = SEG_DIR / f"{sc['id']}_trim.wav"
 
-        if force or not raw_mp3.exists():
-            boundaries = await synth_scene(sc["narration"], raw_mp3)
+        if force or not raw_mp3.exists() or not bounds_json.exists():
+            boundaries = await synth_scene(sc["narration"], raw_mp3, bounds_json)
         else:
-            boundaries = []
-        # 转 48kHz mono 并裁掉末尾过长静音拖尾，保证节奏紧凑
+            boundaries = json.loads(bounds_json.read_text(encoding="utf-8"))
+
+        # 转 48kHz mono 并按首个/末尾 WordBoundary 做确定性切片，避免盲 silenceremove 产生时间漂移
         subprocess.run(
             [
                 "ffmpeg",
@@ -218,6 +247,9 @@ async def main() -> None:
             ],
             check=True,
         )
+        raw_dur = probe_duration(raw_wav)
+        trim_start = max(0.0, boundaries[0]["start"] - 0.03)
+        trim_end = min(raw_dur, boundaries[-1]["end"] + 0.14)
         subprocess.run(
             [
                 "ffmpeg",
@@ -226,8 +258,10 @@ async def main() -> None:
                 "error",
                 "-i",
                 str(raw_wav),
-                "-af",
-                "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.04,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08,areverse",
+                "-ss",
+                f"{trim_start:.6f}",
+                "-to",
+                f"{trim_end:.6f}",
                 "-c:a",
                 "pcm_s16le",
                 str(trimmed_wav),
@@ -236,17 +270,21 @@ async def main() -> None:
         )
 
         speech_dur = probe_duration(trimmed_wav)
-        if speech_dur < 1.0:
-            trimmed_wav = raw_wav
-            speech_dur = probe_duration(trimmed_wav)
-
         scene_start = 0.0 if idx == 0 else cursor - SCENE_GAP * 0.5
         speech_start = cursor
         speech_end = cursor + speech_dur
         scene_end = speech_end + (OUTRO_TAIL if idx == len(SCENES) - 1 else SCENE_GAP * 0.5)
 
-        chunks = split_subtitle_chunks(sc["subtitle"])
-        subtitles_all.extend(allocate_subtitles(chunks, speech_start, speech_dur))
+        aligned_subs, markers_abs = align_clauses_to_word_boundaries(
+            sc["id"],
+            sc["clauses"],
+            boundaries,
+            speech_start,
+            trim_start,
+            speech_dur,
+        )
+        subtitles_all.extend(aligned_subs)
+        markers_rel = {k: round(v - scene_start, 3) for k, v in markers_abs.items()}
 
         scene_records.append(
             {
@@ -257,6 +295,8 @@ async def main() -> None:
                 "speech_start": round(speech_start, 3),
                 "speech_end": round(speech_end, 3),
                 "duration": round(scene_end - scene_start, 3),
+                "trim_start": round(trim_start, 4),
+                "markers": markers_rel,
                 "on_screen_badges": sc["on_screen_badges"],
                 "boundary_count": len(boundaries),
             }
@@ -344,7 +384,10 @@ async def main() -> None:
     print(f"Master audio ready: {master_mp3} ({actual_dur:.2f}s, {timeline['total_frames']} frames)")
     print(f"Volume: mean={master_vol.get('mean_db', 0):.1f}dB, max={master_vol.get('max_db', 0):.1f}dB")
     for s in scene_records:
-        print(f"  {s['id']:14s}: {s['start']:6.2f}s -> {s['end']:6.2f}s ({s['duration']:.2f}s)")
+        print(
+            f"  {s['id']:17s}: {s['start']:6.2f}s -> {s['end']:6.2f}s ({s['duration']:.2f}s) "
+            f"| words={s['boundary_count']} | markers={s['markers']}"
+        )
     print(f"Subtitles count: {len(subtitles_all)}")
 
 
