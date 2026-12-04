@@ -4,6 +4,7 @@ tags: [humanoid, loco-manipulation, vla, vlm, reinforcement-learning, whole-body
 status: complete
 updated: 2026-11-21
 related:
+  - ./flexion-fuse.md
   - ../queries/robot-perception-stack-selection-loop.md
   - ./flexion-niantic-nvidia-rgb-sim2real-pipeline.md
   - ../methods/vla.md
@@ -33,6 +34,8 @@ summary: "Flexion Reflect v1.0（2026-06）是人形长程自主智能平台：R
 | **发布** | 2026-06-29 |
 
 **Reflect** 是 **Flexion** 面向「人类尺度建筑内长程家务式任务」的 **机器人智能平台**：把 **任务级 VLM 推理**、**VLA/RL 运动技能**、**实时全身控制** 与 **生产级运行时** 组合成可跨时间推进、可中途改指令、可局部恢复与重规划的 **mission-capable** 系统。
+
+后续：Flexion 于 2026-12-03 宣布首个由 [FUSE 技能后训练引擎](./flexion-fuse.md) 支撑的模型版本 Reflect v1.5。本文的 v1.0 架构与成绩不应与 FUSE 的训练和真机评估数字混用。
 
 ## 一句话定义
 
