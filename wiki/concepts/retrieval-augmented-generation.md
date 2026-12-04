@@ -130,6 +130,8 @@ flowchart LR
 
 ## 关联页面
 
+- [RAGFlow](../entities/ragflow.md)：从文档解析、混合检索到引用回溯的可部署实现，适合按阶段验收。
+
 - [VLM 记忆综述](../entities/paper-memory-in-vision-language-models.md)：把多模态 RAG 放到记忆检索这一操作中，区分存储位置、跨会话复用与动作执行结果。
 
 - [LLM Wiki（Karpathy 模式）](../concepts/llm-wiki-karpathy.md) — 预编译知识 vs 查询时 RAG
