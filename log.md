@@ -567,6 +567,15 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-04] ingest | Kiln：在不重做整个网格的前提下局部生成与修复
+
+- 通读 arXiv v1（含附录 A–G），新增独立 Kiln 节点与原文归档，接入仿真场景生成。
+- 区分顶点软预算、局部接缝、非流形边率与仿真行为验收；互动样例不等于模型或源码发布。
+
+## [2026-12-04] ingest | 收录 Flexion FUSE 技能后训练与跨本体迁移
+
+## [2026-12-04] ingest | ReHarness：收录严格在线的反思修订、溯源与归一化评测
+
 ## [2026-12-04] ingest | SOLE Searching：收录模拟落足监督、G1 真机及网页 ONNX 复验
 
 ## [2026-12-04] ingest | RoMA：更新官方 27B 权重、部署与训练配方及 CPU 闭环验证
