@@ -386,6 +386,8 @@ flowchart TD
 
 ## 关联页面
 
+- [RAPID](../entities/paper-rapid-humanoid-post-training.md)：用黑箱教师训练轻量全身学生并经人工纠正精炼；区分 LimX Oli 真机结果和仿真跨教师验证。
+
 - [PoolBot](../entities/paper-poolbot.md) 将人形机器人站位纳入击球规划，并把行走与接触控制分开训练；全桌清台结果目前仅在仿真中验证。
 
 - [Embo Cortex](../entities/embo-cortex.md)：35B 模型生成姿态目标、System 0 兜底平衡；厂商视频展示移动、家务组合与扰动后恢复，尚无公开可复现资产。
