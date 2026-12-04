@@ -145,6 +145,8 @@ flowchart LR
 
 ## 关联页面
 
+- [Realtime-Venus：全双工语音与异步委派](../entities/paper-realtime-venus.md)：将前台听说、后台执行与实际播报确认分开。
+
 - [大模型赋能人形](../overview/large-model-empowered-humanoids.md)
 - [Vision-Language Navigation](../tasks/vision-language-navigation.md)
 - [NaVid](../entities/paper-vln-10-navid.md)
