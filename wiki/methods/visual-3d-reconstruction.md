@@ -2,13 +2,14 @@
 type: method
 tags: [3d, vision, reconstruction]
 status: complete
-updated: 2026-12-01
+updated: 2026-12-04
 summary: "从图像、视频或深度观测恢复可用于测量、渲染或仿真的三维场景表示。"
 sources:
   - ../../sources/sites/methods-primary-visual-3d-reconstruction-2026-11-26.md
 original:
   - ../../sources/sites/methods-primary-visual-3d-reconstruction-2026-11-26.md
 related:
+  - ../entities/paper-world-tracing.md
   - ../entities/paper-jojo4d.md
   - ../concepts/embodied-perception-six-spatial-representations.md
   - visual-representation-learning.md
@@ -61,6 +62,8 @@ flowchart LR
 镜面、透明、弱纹理和运动物体挑战同视角一致性；可注册相机、低重投影误差和视觉清晰不是几何完整性保证。仿真还需要材质、质量和接触属性。
 
 ## 关联页面
+
+- [World Tracing](../entities/paper-world-tracing.md)：同一像素的多层点图；可见面与遮挡生成须分别验证。
 
 - [鸟类头戴全景相机户外行为重建](../entities/paper-voit-2026-bird-flight-reconstruction.md)：先建立场地三维地图，再用双广角视频里的已知地标恢复头姿；独立参考用于检验融合后位置。
 
