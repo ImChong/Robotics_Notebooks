@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-04] ingest | 收录 DriveStreamBench 驾驶视频流式告警基准，核对论文、数据发布与离线评分
+
 ## [2026-12-04] ingest | sources/papers/looptitan_arxiv_2611_34821.md — 收录 LoopTitan 循环 MoE 等预算对照与 17 个模型
 
 ## [2026-12-04] ingest | sources/papers/memrsi_arxiv_2611_36706.md — 收录 MemRSI 记忆策略与训练框架共演化，区分系统与递归增益
