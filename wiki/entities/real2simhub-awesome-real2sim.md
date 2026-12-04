@@ -3,7 +3,7 @@ type: entity
 project_id: real2simhub-awesome-real2sim
 project: https://github.com/Real2SimHub/Awesome-Real2Sim
 status: complete
-updated: 2026-12-03
+updated: 2026-12-04
 tags: [real2sim, literature-map, simulation, evaluation, pku]
 summary: "Real2SimHub 官方研究地图，按交付物组织从现实观测构造可运行仿真的方法，以及各自的基准与评价。"
 original:
@@ -84,6 +84,7 @@ sequenceDiagram
 - [机器人仿真场景生成](../methods/robot-simulation-scene-generation.md)
 - [工程仿真工作流](../methods/engineering-simulation-workflow.md)
 - [Real2Sim 纵深路线](../../roadmap/depth-real2sim.md)
+- [具身大模型评测基准选型闭环](../overview/hub-embodied-eval-benchmark.md)
 
 ## 参考来源
 

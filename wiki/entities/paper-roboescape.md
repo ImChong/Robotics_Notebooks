@@ -5,7 +5,7 @@ arxiv: "2612.02012"
 project: https://fudancvl.github.io/robotics/roboescape/
 code: https://github.com/FudanCVL/RoboEscape
 status: complete
-updated: 2026-12-03
+updated: 2026-12-04
 tags: [paper, benchmark, agent, manipulation, fudan, tsinghua, meituan]
 summary: "把可复用机关组合成逃生室，先求符号解、再在 Isaac Sim 中验证，最后用仿真状态评估机器人智能体的长程完成度和失败原因。"
 original:
@@ -123,6 +123,7 @@ sequenceDiagram
 - [具身智能体评测](../methods/embodied-agent-benchmarking.md)
 - [机器人智能体执行框架](../methods/robot-agent-harness.md)
 - [机器人操作任务](../tasks/manipulation.md)
+- [具身大模型评测基准选型闭环](../overview/hub-embodied-eval-benchmark.md)
 
 ## 参考来源
 

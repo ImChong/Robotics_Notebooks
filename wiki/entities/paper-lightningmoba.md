@@ -5,7 +5,7 @@ arxiv: "2611.26268"
 code: https://github.com/Tencent/LightningMoBA
 tags: [paper, sparse-attention, inference, llm, cuda, gpu]
 status: complete
-updated: 2026-12-03
+updated: 2026-12-04
 summary: "用动态块选择、按 KV 列组织任务与 Hopper 流水线协同加速长上下文稀疏预填充。"
 related:
   - ../methods/ai-model-serving-inference.md
@@ -71,7 +71,7 @@ flowchart LR
 | 表 3–4，受控设备计时 | Top-32 完整注意力设备路径 2.16–2.56×；Top-64 路由 + CSC 6.99–11.25× | 只在对应的捕获张量和消融协议下成立，不能套作整模型加速。 |
 | 表 2，Qwen3-4B | Top-16/32/64 分别 0.996×、1.225×、1.602× | 单次 100 步、同优化执行后端、适配的反向；不是公开默认前向 API 直接支持训练。 |
 
-### 方法对比
+## 方法对比
 
 FlashMoBA 用固定 Top-K 和按 Q 范围分配；同后端对照显示 Top-16 的主要加速来自执行改造，不是阈值单独带来的。高预算才更明显地受益于避免维护固定候选集。[FlashAttention](paper-2205-14135-flashattention.md) 提供分块在线 softmax 的对照，不等同于选择稀疏块。
 

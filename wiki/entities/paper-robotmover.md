@@ -7,7 +7,7 @@ venue: IEEE Transactions on Robotics
 project: https://easypapersniper.github.io/projects/robotMover/robotMover.html
 tags: [paper, loco-manipulation, imitation-learning, sim2real, quadruped, spot]
 status: complete
-updated: 2026-12-03
+updated: 2026-12-04
 summary: "把人类动捕示范转为人—物交互链，用接触门控的模仿奖励训练 Spot 在稳定抓持后移动椅子、桌子和立式物体。"
 related:
   - ../tasks/loco-manipulation.md
@@ -72,7 +72,7 @@ flowchart LR
 | 系统演示 | 垃圾车运输由操作员发物体速度；三把椅子重排用 2 Hz 启发式给速度 | 椅子位置用末端位置近似，假定路径无障碍，每次抓下一把仍需遥操作。 |
 | 双臂示范 | 单 Spot 仿真把两链取中点，对称 0.66 ± 0.10、非对称 0.35 ± 0.07；双单臂机器人协同 0.70 ± 0.14 | 两臂角色不对称时不宜纯取平均；未验证双机器人真机。 |
 
-### 方法对比
+## 方法对比
 
 RL-EE 只用末端参考，仿真部分设置接近本法，但真机可能出现不合适的臂姿。RL-IK 的局部末端目标没有直接约束物体的全局移动。简化后的交互图 RL-IG 更密集，而 RobotMover 只保留主要接触链；结果不能证明所有稠密图表示都更差。
 

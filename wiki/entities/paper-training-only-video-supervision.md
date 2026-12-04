@@ -6,7 +6,7 @@ project: https://training-only-video-supervision.pages.dev/
 code: https://github.com/QINGkaka/training-only-video-supervision
 tags: [paper, vla, world-model, robot-learning, manipulation, flow-matching]
 status: complete
-updated: 2026-12-03
+updated: 2026-12-04
 summary: "用演示的未来视频对预训练 π₀.₅ 做辅助监督；两个损失更新共享表征，部署去掉整个视频分支。"
 related:
   - ./paper-pi05-open-world-vla.md
@@ -74,7 +74,7 @@ flowchart LR
 | 标准 LIBERO / LIBERO Plus | 96.85% → 98.05% / 84.66% → 85.15% | 标准 LIBERO 对照为公开参考；Plus 对照为作者评测，按 10,030 个场景汇总。 |
 | AgileX ALOHA 双臂 | 34/80 → 49/80，即 42.50% → 61.25% | 四项任务，每项 100 条演示、每策略评 20 次，同训练预算、指令与测试条件。30 秒内无人工干预完成才算成功；挂杯仅 2/20 → 3/20。 |
 
-### 视频专家对比与 WAM 消融
+## 视频专家对比与 WAM 消融
 
 轻量随机 Transformer 的 Clean 达 85.22%，略高于随机 DiT-2.2B；预训练 DiT-5B 在五种专家变体中 Plus 最高（85.97%）。补充 §5 的 FastWAM/OpenWAM 实验另有训练与评测协议，标准或 Clean 条件有收益，所报告 Random 消融却均下降。
 

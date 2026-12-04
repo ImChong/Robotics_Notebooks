@@ -5,7 +5,7 @@ arxiv: "2611.40817"
 project: https://skywalker-yqz.github.io/CodingDINO/
 code: https://github.com/Skywalker-yqz/CodingDINO
 status: complete
-updated: 2026-12-03
+updated: 2026-12-04
 tags: [paper, vision-to-code, agentic-rl, 3d-reconstruction, visual-representation]
 summary: "CodingDINO 让视觉语言模型经由写代码、执行渲染、对照目标与修订的多轮强化学习重建图像和视频，并用可编辑程序表达重建结果。"
 original:
@@ -88,7 +88,7 @@ sequenceDiagram
   A-->>R: 返回回合与产物
 ```
 
-## 实验结果
+## 实验结果与对比
 
 论文在 3DHarnessBench、CC-HARD、VFIG-Bench、AnimWeb-Bench、Code2Video-Compass 和 DrawAI-Bench 各选两项指标，12 项中 10 项列首且 3D 基准是主要例外。AnimWeb 的静态 CLIP 和速度指标分别为 0.915、0.371，对照 GPT-6 Astra 为 0.880、0.304。Single 平均保留多轮分数的 85.4%，这是分数比而非正确率。固定 90 对样本中，四次渲染预算平均 0.528M 对教师 2.635M token，不能换算为端到端时延。
 
