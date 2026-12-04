@@ -4,7 +4,7 @@ project_id: robopser
 arxiv: "2611.41908"
 project: https://robopser.pages.dev/
 status: complete
-updated: 2026-12-02
+updated: 2026-12-04
 tags: [paper, dexterous-hand, sim2real, reinforcement-learning]
 summary: "将真机失败诊断、学习式接触补偿仿真和真机残差强化学习串起来，逐步校正高动态指间换位。"
 original:
@@ -51,9 +51,15 @@ flowchart LR
 
 十项名义任务在两种手平台上直接迁移为 0%，完整流程平均 98%、各项至少 90%，每任务 50 次单回合评估（图 2、附录 S2）；连续旋转的中断前累计角度是另一组实验。
 
+### 项目页演示怎么读
+
+- [项目页](https://robopser.pages.dev/)把名义任务、长时间旋转、零样本换物体、额外真机适配和人为扰动分开展示。LEAP 手掌向下的四指传递为 48/50；长时间旋转的 30+ 分钟、268π 弧度是另一项超出常规转笔的持续实验，不是所有任务的平均时长。
+- 交互可视化展示实测与目标手部姿态以及物体初始位姿分布。掌心向上的 Triangle Pass 展示 59 条、Pass V-R 展示 93 条记录；这些展示数不是论文每任务 50 次的正式评估分母。
+- 零样本展示包含形状、摩擦和顺应性变化，不能用代表影片代替成功率。追加真机适配按 v2 表 S24 记 250–500 条训练 rollout；项目页该节标题写 200–500，不混用两个口径。
+
 ## 与其他工作对比
 
-[对照：DexMimicAnything](paper-dexmimicanything.md)。DexMimicAnything 追求多工具共用的手内控制技能；RoboPSer 重点覆盖高动态换指时序与具体任务的真机修正。两者目标和成功标准不同。
+[对照：DexMimicAnything](paper-dexmimicanything.md)。DexMimicAnything 追求多工具共用的手内控制技能；RoboPSer 重点覆盖高动态换指时序与具体任务的真机修正。两者目标和成功标准不同。另有独立的 [ADEPT](paper-adept-dexterity.md)，用通用物体重定位策略预训练再后训练，不是 RoboPSer 的另一版本。
 
 ## 工程实践
 
@@ -61,7 +67,7 @@ flowchart LR
 
 ## 局限与风险
 
-训练显式利用真机交互和人工引导，不是纯零样本迁移。动作捕捉和装置条件限制外推；所引用的手 SDK 或仿真仓不是本文的完整发布。
+训练显式利用真机交互和人工引导，不是纯零样本迁移。动作捕捉和装置条件限制外推；项目页 Code 按钮标记待发布，未验证训练代码、权重或完整数据包；交互可视化与所引用的手 SDK 均不等同于研究完整发布。
 
 ## 结论
 
@@ -76,7 +82,9 @@ flowchart LR
 ## 参考来源
 
 - [原文与核对归档](../../sources/papers/robopser_arxiv_2611_41908.md)
-- [arXiv 摘要](https://arxiv.org/abs/2611.41908v1) · [PDF](https://arxiv.org/pdf/2611.41908v1) · [原文 HTML](https://arxiv.org/html/2611.41908v1) · [项目主页](https://robopser.pages.dev/)
+- [arXiv 摘要](https://arxiv.org/abs/2611.41908v2) · [PDF](https://arxiv.org/pdf/2611.41908v2) · [原文 HTML](https://arxiv.org/html/2611.41908v2) · [项目主页](https://robopser.pages.dev/)
+
+项目页顶部 arXiv 按钮当前指向 ADEPT（2608.19182），不是 RoboPSer。核对原文请使用上方作者匹配的 RoboPSer v2（2611.41908）。
 
 ## 推荐继续阅读
 
