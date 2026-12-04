@@ -2,7 +2,7 @@
 type: entity
 tags: [home-robot, mobile-manipulation, foundation-model, deformable-manipulation, laundry-folding, sunday-robotics, solve-standard, post-training]
 status: complete
-updated: 2026-07-27
+updated: 2026-12-04
 related:
   - ../concepts/robotics-solve-standard.md
   - ../tasks/manipulation.md
@@ -16,6 +16,8 @@ sources:
   - ../../sources/blogs/sunday_act2_preview.md
   - ../../sources/sites/sunday-robotics.md
   - ../../sources/sites/xyzcorp-deux.md
+original:
+  - ../../sources/blogs/sunday_act2_preview.md
 summary: "ACT-2（Sunday Robotics, 2026-07）为 Memo 移动家用机器人的第二代基础模型：人类 sensorized 预训练缩小 in/out-domain 泛化鸿沟，使少量 in-house 后训练可跨未见家庭迁移；叠衣 Solve 报告 99.1%（785 次、零部署适配）与单示范 SFT 新折法泛化。"
 ---
 
@@ -86,7 +88,7 @@ flowchart TB
   GAP -->|"鸿沟足够小"| deploy
 ```
 
-## 核心结构
+## 核心原理
 
 ### ACT-2 Recipe（三洞察）
 
@@ -124,6 +126,8 @@ flowchart TB
 
 ## 工程实践
 
+[2026 年 12 月公开的 Memo 家庭 Beta](sunday-memo-home-beta.md) 是单独的部署报告。其 99.8% 指任务时长中未受遥操作控制的比例，不能与本页 785 次叠衣尝试的 99.1% 成功率直接比较。
+
 - **评测协议可借鉴：** 固定 **5 星折痕 rubric**（过折/错位/未折元素/堆叠错误各扣 1 星；2 inch 阈值）；**双轮 annotator + review lead**；rubric **评测前锁定**。
 - **机队飞轮：** 同一 base 多任务共训；博客主张每完成一个 Solve，共享行为（抓取、整理、全身协调）反哺下一任务。
 - **选型对照：** 需要 **可复现开源栈** 时优先 [TidyBot2](./tidybot2.md)、[LeRobot](./lerobot.md)（含 `folding_latest` 示范）；评估 **闭源家用可靠性主张** 时必读 **Solve 边界** 而非 headline SR；另一三指移动服务样本见韩国 [DEUX](./xyz-deux.md)（真店采数 + Glove X，**无** 公开 Solve 定量）。
@@ -155,6 +159,8 @@ flowchart TB
 - Wired 报道（ACT-1 时代）：[This Home Robot Clears Tables and Loads the Dishwasher](https://www.wired.com/)（博客 Recent entries 链接）
 
 ## 参考来源
+
+- [Memo 家庭 Beta 技术报告归档](../../sources/blogs/sunday_memo_beta_deployment_2026-12-03.md)
 
 - [sunday_act2_preview.md](../../sources/blogs/sunday_act2_preview.md)
 - [sunday-robotics.md](../../sources/sites/sunday-robotics.md)
