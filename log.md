@@ -567,6 +567,10 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-04] ingest | 更新 RoboPSer 项目页索引、v2 论文与演示证据边界
+
+## [2026-12-04] ingest | 收录 Sunday Memo 家庭 Beta 部署并更新 ACT-2 评估边界
+
 ## [2026-12-04] ingest | 收录 Realtime-Venus v3 全双工交互与异步委派系统
 
 ## [2026-12-04] ingest | 收录深蓝具身智能 MuZero 技术解读，补全原始论文及真机规划证据边界
