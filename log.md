@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-04] ingest | sources/papers/looptitan_arxiv_2611_34821.md — 收录 LoopTitan 循环 MoE 等预算对照与 17 个模型
+
 ## [2026-12-04] ingest | sources/papers/memrsi_arxiv_2611_36706.md — 收录 MemRSI 记忆策略与训练框架共演化，区分系统与递归增益
 
 ## [2026-12-04] ingest | sources/papers/pivot_arxiv_2611_36906.md — 收录 PIVOT 双人形机器人受限通道协同搬运，补充移动操作关联
