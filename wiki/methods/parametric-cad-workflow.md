@@ -57,6 +57,8 @@ flowchart LR
 
 ## 关联页面
 
+- [runout](../entities/runout-axial-compute.md)：在装配中独立核对间隙与干涉，避免把 CAD 检查结果混同于仿真接触验证。
+
 - [工程仿真建模与验证](engineering-simulation-workflow.md)
 - [文本到 CAD](../concepts/text-to-cad.md)
 

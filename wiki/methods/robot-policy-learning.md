@@ -72,6 +72,8 @@ flowchart TD
 离线误差低不保证能从自生成的偏差状态恢复；仿真评价也可能遗漏真实摩擦、控制延迟和传感遮挡。真机成功率依赖任务口径、样本量、底层执行与安全约束，不能跨不同实验直接比较。
 
 ## 关联页面
+
+- [DexScale](../entities/paper-dexscale.md)：分离持续在线训练的数据、环境与策略进程，奖励改版与任务性能应分开验收。
 - [Cléo](../entities/cleo-robot-dev-agent.md)：将编程智能体放在开发阶段，仿真生成示范后蒸馏真机快策略。
 
 - [行为克隆](./behavior-cloning.md)、[模仿学习](./imitation-learning.md)与[强化学习](./reinforcement-learning.md)：按训练信号选路线。

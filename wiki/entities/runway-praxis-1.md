@@ -1,11 +1,12 @@
 ---
 type: entity
 project_id: runway-praxis-1
+arxiv: "2612.04352"
 project: https://runway.com/research/praxis-1-video-pretraining-to-robot-control
 code: https://github.com/runwayml/praxis-1-oss
 tags: [runway, praxis-1, robot-learning, video-pretraining, world-action-models, wam, vla, manipulation, flow-matching, open-source]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-04
 summary: "Runway Praxis-1 以大规模视频生成预训练为基础，经具身视频与视频—动作联合中训练、机器人本体适配，把未来视频预测和动作块预测耦合到统一策略；官方已发布模型与推理/微调源码。"
 related:
   - ../concepts/world-action-models.md
@@ -43,6 +44,7 @@ sources:
 
 视频比带精确动作标签的机器人轨迹更容易大规模获得。Praxis-1 以视频生成能力作为物理动态先验，并通过机器人动作监督将这种先验转为操控策略。这里的关键不是单独预测视频再做逆动力学，而是**同一去噪窗口内联合生成未来视频与动作**，动作专家读取视频骨干的多层特征。
 
+- **预印本：** [arXiv:2612.04352v1（2026-12-02）](https://arxiv.org/abs/2612.04352v1) · [PDF](https://arxiv.org/pdf/2612.04352v1)。与 11 月已收录报告是同一项目，不新建节点。
 - **研究原文：** [Runway — Praxis-1: From Video Pretraining to Robot Control](https://runway.com/research/praxis-1-video-pretraining-to-robot-control)（2026-11）
 - **官方代码：** [runwayml/praxis-1-oss](https://github.com/runwayml/praxis-1-oss)
 - **官方模型：** [Runway Praxis-1 权重集合](https://huggingface.co/collections/runwayml/praxis-1)
@@ -146,11 +148,16 @@ sequenceDiagram
 | 评测场景 | 报告结果 | 阅读边界 |
 |---|---:|---|
 | RoboLab-120 | **555/1200（46.2%）** | 120 个任务，每任务 10 次；与同一基准下对照比较 |
+| MolmoSpaces 竞赛设定 | **147/320（45.9%）** | 194 个不同任务、配对固定回合；部分榜单基线相机与服务配置未核实，不等同总榜第一 |
 | 真机 Franka 操作 | **88/100** | 报告对照 FLUX 3 Action 为 80/100，十项任务各十次 |
 | RT-1 / SimplerEnv | **80.0%** | 本体适配后仿真评测，非 RT-1 真实部署证明 |
 | Noble Machines 场景适配 | 15/15 已知布局；6/10 陌生仓储布局 | 基于 29 分钟示教的**仿真**结果 |
 | YAM RTC 与分块运行 | 24/30 vs 28/30 | RTC 更快但在该具体任务上成功次数减少 |
 | NVFP4 量化感知微调 | 279/600 vs bf16 287/600 | 属该组测试，不能推广到所有低精度/硬件配置 |
+
+### arXiv 版补充的误差拆解
+
+图 7 在 32 个留出的 DROID 窗口中，取第 2–4 块动作的末端 XYZ 误差：同一单臂发布权重，输入真实未来为 **1.14 cm**，联合预测的想象未来为 **5.71 cm**。在较早的微调版本中，冻结想象视频重新读动作，误差变化小于 0.15 cm。这说明该离线协议下差距主要来自预测到哪个未来，不单是动作专家怎样读取它；不等同于定位了所有真机失效。附录 C 还单独检查了相机和动作所用坐标变换，复验动作误差前应先对齐帧定义。
 
 ## 与其他工作对比
 
