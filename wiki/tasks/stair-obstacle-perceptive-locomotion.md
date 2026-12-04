@@ -269,6 +269,8 @@ flowchart TB
 
 ## 关联页面
 
+- [SOLE Searching](../entities/paper-sole-searching.md)：用仿真落足结果监督机载感知，区分高度与实际脚部承载。
+
 - [感知越障纵深路线](../../roadmap/depth-perceptive-locomotion.md) — Stage 3 楼梯/跑酷系统学习路径；本页为论文全景挂接枢纽
 - [Locomotion](./locomotion.md) — 运动任务层总览
 - [Humanoid Locomotion](./humanoid-locomotion.md) — 人形高程图与障碍反应
