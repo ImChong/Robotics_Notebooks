@@ -5,7 +5,7 @@ project: https://rsasaki0109.github.io/visloc-rs/
 code: https://github.com/rsasaki0109/visloc-rs
 tags: [repo, rust, slam, visual-inertial, sfm, 3dgs, gaussian-splatting, mapping, navigation, independent-maintainer]
 status: complete
-updated: 2026-11-28
+updated: 2026-12-04
 related:
   - ./rigvis.md
   - ./orb-slam3.md
@@ -164,6 +164,8 @@ sequenceDiagram
 | OpenLORIS rig 地图定位 | 1,250 held-out 帧中 98.96% 定位，median 2.9 mm | 特定地图/数据划分，不代表所有机器人定位都达毫米级 |
 | Nav2 仿真闭环 | 公寓 5/5 goals、3.8 cm RMSE；Gazebo 场景也报告 5/5 | **仿真结果**；作者尚未报告真机上用 Nav2 驱动导航 |
 
+**12 月 3 日（北京时间）文档更新：** 上游将各项细表集中到 [docs/results.md](https://github.com/rsasaki0109/visloc-rs/blob/5e86186341aa8468f54df6f15b6763aa5e7ee019/docs/results.md)，README 保留速查表。其 Project Aria 的 LaMAria `sequence_1_19` 示例为约 1 km、15 分钟步行，双 SLAM 相机 + IMU、未启用回环。按官方评估器作 Sim(3) 对齐到伪真值后，visloc-rs 得 50.0，数据集示例附带的 OpenVINS 估计得 49.9。这个 0.1 分差只描述单条序列，不是可泛化的胜率，也不是未对齐的绝对误差。
+
 官方还报告 LaMAria test 五赛道 mean score 57.8、排第六；部分 GPU SfM 场景 COLMAP 更准、更多帧成功注册。请勿将不同数据集 ATE、PSNR、重定位成功率做跨任务横比。
 
 ## 工程实践
@@ -220,7 +222,7 @@ visloc-rs 值得作为 **视觉定位 + 几何外观重建** 的单仓多模块�
 
 ## 参考来源
 
-- [官方 GitHub README / 源码及运行时序核对](../../sources/repos/visloc-rs.md) — 2026-11-28 核对 `e2f416f`，含 MVS 新增核验及此前评测的固定版记录。
+- [官方 GitHub README / 源码及运行时序核对](../../sources/repos/visloc-rs.md) — 2026-11-28 核对 `e2f416f`，含 MVS 核验及此前评测；另记录 12 月 3 日文档重整与 LaMAria 测量口径。
 - [官方项目站点与 Web 演示核对](../../sources/sites/visloc-rs.md) — SfM / VIO / 3DGS 页面。
 - [官方源码：gsplat_photos](https://github.com/rsasaki0109/visloc-rs/blob/e2f416f3cf8e6a069d532c46c8296ec00c0f5fad/crates/gsplat-train/examples/gsplat_photos.rs)
 - [官方 MVS 入口](https://github.com/rsasaki0109/visloc-rs/blob/e2f416f3cf8e6a069d532c46c8296ec00c0f5fad/crates/mvs/examples/mvs.rs) · [算法与 ETH3D 评测](https://github.com/rsasaki0109/visloc-rs/blob/e2f416f3cf8e6a069d532c46c8296ec00c0f5fad/docs/mvs.md)

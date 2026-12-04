@@ -84,6 +84,8 @@ RoboArena 的实证覆盖单一 DROID 类配置及其策略池；不能直接推
 
 ## 关联页面
 
+- [EmbodiVerse](../entities/paper-embodiverse.md)：将跨本体适应、故障扰动与任务评测分开，公开 100 项基础任务，不把它当成完整研究基准。
+
 - [RoboLiveMem](../entities/paper-robolivemem.md)：配对暂停、持续和可见对照，区分动作晚于变化、使用过时观测和跟丢不可见目标。
 
 - [RoboEscape](../entities/paper-roboescape.md) 用程序判据和物理执行验证多房间逃脱任务；定位瓶颈时应区分整关逃脱、局部进度和不可逆失败。

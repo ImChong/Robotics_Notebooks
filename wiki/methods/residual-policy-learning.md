@@ -140,6 +140,8 @@ $$a_t = a_t^{\text{base}} + \Delta a_t,\qquad \Delta a_t \sim \pi_\theta(\cdot \
 
 ## 关联页面
 
+- [Reward-Tilted Noise](../entities/paper-reward-tilted-noise.md)：在去噪输入分布上学习改进，保留与直接动作残差的区别。
+
 - [Reinforcement Learning](./reinforcement-learning.md)
 - [Imitation Learning](./imitation-learning.md)
 - [DeepMimic](./deepmimic.md)

@@ -528,6 +528,9 @@ flowchart LR
 
 ## 关联页面
 
+- [WAMderer](../entities/paper-wamderer.md)：用相机射线与深度约束生成视频和轨迹一致性，指标不等同真机导航。
+- [MemE-WAM](../entities/paper-meme-wam.md)：高分辨保留近帧、压缩远帧，训练时监督历史表示以降低长程记忆开销。
+
 - [WASD](../entities/paper-wasd-writing-agents-steer-dreams.md) 以运行中改写未来视频潜变量的方式给冻结 WAM 纠偏，应与重新训练策略、仅追加语言指令分别对照。
 
 - [Gravis](../entities/paper-gravis-world-action-model.md)：先从真实交互视频学习物理视觉先验，再用统一动作和显式形态条件对齐人体、机器人与便携示教数据。

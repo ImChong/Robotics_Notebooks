@@ -242,6 +242,8 @@ flowchart LR
 
 ## 关联页面
 
+- [小小白 Xiaoxiaobai](../entities/xiaoxiaobai.md)：桌面级行走与轮滑项目，公开打印件、训练和板端推理，可检查部署契约。
+
 - [MOZI 墨子桌面双足机器人](../entities/mozi-desktop-biped.md) — 对比走路、起身与动作模仿的不同策略合同，在接入实机前先做 MuJoCo 回放。
 - [Locomotion](./locomotion.md)
 - [楼梯与障碍感知移动](./stair-obstacle-perceptive-locomotion.md) — 带/不带感知的上下楼梯与越障挂接点

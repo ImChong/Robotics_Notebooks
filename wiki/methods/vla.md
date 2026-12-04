@@ -630,6 +630,8 @@ VLA 通常不是高频底层控制器，真机上常见 50ms 以上推理延迟�
 
 ## 关联页面
 
+- [LongContextVLA](../entities/paper-longcontextvla.md)：缓存历史帧特征并监督显式时间推理；长上下文时延与真机成绩分别测量。
+
 - [CogACT2](../entities/paper-cogact2.md)：用相机坐标统一异构机器人示范，并以静态图像几何生成动作预训练监督。
 
 - [CLARE：VLA 持续学习](../entities/paper-clare-continual-vla.md) — 冻结基座，按观测逐层路由；分开评估初学与遗忘。
