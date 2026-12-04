@@ -1,7 +1,9 @@
 # RoMA 官方 GitHub 发布物 / RoMA Official Release Repository
 
-- **仓库：** [vlm-as-policy/RoMA](https://github.com/vlm-as-policy/RoMA/tree/36dc4882c550b235c953d0fa787b7068df2e03f8)，2026-12-03 核对。
-- **许可：** Apache-2.0（仓库许可文件；不推及尚未发布的权重、数据或第三方素材）。
-- **现有：** README、结果表、方法图和演示 GIF。
-- **未核实发布：** 5,000 个环境程序、6,835 条轨迹、训练和推理源码、模拟器接口、权重。论文所指 [模型集合](https://huggingface.co/collections/h-siyuan/roma) 查询时没有公开条目。
+- **仓库：** [vlm-as-policy/RoMA 固定提交 ba319ba](https://github.com/vlm-as-policy/RoMA/tree/ba319ba89e96b3c39543cf869662906fdf916d01)，2026-12-04 核对；[前次快照 36dc488](https://github.com/vlm-as-policy/RoMA/tree/36dc4882c550b235c953d0fa787b7068df2e03f8) 主要为说明和演示。
+- **许可：** 仓库与权重模型卡各标 Apache-2.0，不自动适用于第三方素材或假定未发布数据的许可。
+- **权重：** [RoMA-27B 固定版本 3360862](https://huggingface.co/h-siyuan/RoMA-27B/tree/336086278fe11521dac72adc2f524754b34a742c)。官方模型 API 显示公开、无需申请，索引列有 20 个 safetensors 分片；未下载完整权重或实测模型。
+- **部署与训练：** 查看 [HTTP 模拟器契约](https://github.com/vlm-as-policy/RoMA/blob/ba319ba89e96b3c39543cf869662906fdf916d01/docs/simulator.md)、[闭环 runner](https://github.com/vlm-as-policy/RoMA/blob/ba319ba89e96b3c39543cf869662906fdf916d01/roma/deploy/runner.py)、[vLLM 部署](https://github.com/vlm-as-policy/RoMA/tree/ba319ba89e96b3c39543cf869662906fdf916d01/examples/models/qwen3_8_27b_roma/deploy)及 [ms-swift SFT、veRL GRPO](https://github.com/vlm-as-policy/RoMA/tree/ba319ba89e96b3c39543cf869662906fdf916d01/examples/models/qwen3_8_27b_roma/train) 配方。另有经过补丁的 veRL 入口、动作解析和数据处理工具。
+- **数据与接口边界：** 样例是 2 条 SFT JSONL 和 4 条 RL 任务配置，后者为两种参考立方体任务的不同种子。未核实论文所用 5,000 个 SAPIEN 环境程序、6,835 条训练轨迹、生成管线或完整正式 benchmark 适配器已经可下载。
+- **本地验证：** 普通 Python（Pillow 13.0.0）执行原仓 `test_simulator_and_deploy.py`（5 项）及 `test_protocol.py`（6 项），均通过。其中用本地脚本模拟 OpenAI 兼容接口，两轮闭环完成参考抓放，不调用远程模型；没复跑论文、GPU 推理、训练或硬件。
 - **关联：** [项目页](../sites/roma.md) · [论文归档](../papers/roma_vlm_policy_arxiv_2611_41797.md)
