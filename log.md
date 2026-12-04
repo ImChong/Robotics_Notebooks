@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-04] ingest | SOLE Searching：收录模拟落足监督、G1 真机及网页 ONNX 复验
+
 ## [2026-12-04] ingest | RoMA：更新官方 27B 权重、部署与训练配方及 CPU 闭环验证
 
 ## [2026-12-04] ingest | RAGFlow：收录 v1.0.0 文档解析、混合检索与引用链路
