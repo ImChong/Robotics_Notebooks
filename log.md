@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-04] ingest | 收录 Realtime-Venus v3 全双工交互与异步委派系统
+
 ## [2026-12-04] ingest | 收录深蓝具身智能 MuZero 技术解读，补全原始论文及真机规划证据边界
 
 ## [2026-12-04] ingest | 收录 DriveStreamBench 驾驶视频流式告警基准，核对论文、数据发布与离线评分
