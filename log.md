@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-04] ingest | 收录 Atari DQN 两篇原作、GTA V DDQN 论文及深蓝AI 换道教程，升级 HighwayEnv 官方文档与源码入口
+
 ## [2026-12-04] ingest | 收录 Xiaomi-Robotics-U1 v2、三视角数据增强评测与官方权重
 
 ## [2026-12-04] ingest | World Tracing：核验论文、12 月推理配置及受限权重，挂载 Real2Sim 几何重建
