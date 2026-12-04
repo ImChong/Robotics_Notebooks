@@ -5,7 +5,7 @@ arxiv: "2611.41797"
 project: https://vlm-as-policy.github.io/RoMA
 code: https://github.com/vlm-as-policy/RoMA
 status: complete
-updated: 2026-12-03
+updated: 2026-12-04
 tags: [paper, simulation, vlm, robot-policy, ntu]
 summary: "编码智能体先批量构建带可验证成功判据的环境，再把视觉语言模型后训练成能按反馈输出操作原语的策略。"
 original:
@@ -76,13 +76,31 @@ LIBERO-Pro 从 100 扩至 5,000 个训练环境时由 11.07% 至 56.07%；RoboLa
 
 复现时把检验器与生成器分离，用边界和失败样例检查目标谓词；部署前校验相机标定、坐标约定及操作原语的运动限位。
 
+## 公开实现与源码运行时序
+
+官方固定提交 [ba319ba](https://github.com/vlm-as-policy/RoMA/tree/ba319ba89e96b3c39543cf869662906fdf916d01) 已提供推理服务、闭环评测、SFT/GRPO 配方和 CPU 参考仿真器；[RoMA-27B](https://huggingface.co/h-siyuan/RoMA-27B/tree/336086278fe11521dac72adc2f524754b34a742c) 模型 API 列 20 个可公开访问的权重分片。下图是发布的闭环客户端调用路径，不是论文 SAPIEN 环境生成器。
+
+```mermaid
+sequenceDiagram
+    participant R as roma-eval runner
+    participant S as HTTP SimulatorClient
+    participant M as OpenAI 兼容视觉模型端
+    R->>S: reset 任务、种子与轮数上限
+    S-->>R: 标定系统提示、观测文本和 JPEG
+    loop 直到任务结束或轮数上限
+        R->>M: predict 文本与两路图片
+        M-->>R: 归一化后的说明与操作原语
+        R->>S: step 回传回复
+        S-->>R: 执行反馈、新观测与结束原因
+    end
+    R->>S: close 释放回合
+```
+
+本次用本地模拟模型响应完成官方两轮抓放测试，接口与协议共 11 项通过。参考仿真器是运动学桌面模型，不代表 SAPIEN 的接触验证，也没有加载 27B 权重。
+
 ## 局限与风险
 
-官方仓库已公开 README、结果表和演示素材，许可文件为 Apache-2.0。固定版本未含环境生成、训练、服务或评测实现；模型集合公开 API 返回空项目列表。计划中的数据、权重或模拟器接口不能视为已发布。23/30 真机结果来自十项任务各三次，不等于跨机型稳定性。
-
-### 源码运行时序图
-
-不适用：官方仓库只发布文档和展示素材；上图是论文方法，不是可运行代码。
+公开例程只包含 2 条 SFT 样例与 4 条 RL 任务配置；未核实 5,000 个环境、6,835 条训练轨迹或完整环境生成与正式基准适配器已发布。23/30 真机结果来自十项任务各三次，不等于跨机型稳定性。权重和代码公开不等同于可重建原始训练过程。
 
 ## 结论
 
