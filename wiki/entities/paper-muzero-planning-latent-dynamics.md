@@ -1,8 +1,10 @@
 ---
 type: entity
-tags: [paper, world-models, survey-curated, embodied-wm-six-routes]
+project_id: muzero-planning-latent-dynamics
+doi: 10.1038/s41586-020-03051-4
+tags: [deepmind, paper, world-models, survey-curated, embodied-wm-six-routes]
 status: complete
-updated: 2026-08-25
+updated: 2026-12-04
 arxiv: "1911.08265"
 related:
   - ../overview/embodied-wm-six-routes-technology-map.md
@@ -11,12 +13,12 @@ related:
   - ../concepts/world-action-models.md
 sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
+original:
+  - ../../sources/papers/muzero_arxiv_1911_08265.md
 summary: "MuZero（具身世界模型六路线专题）：只学树搜索需要的奖励/策略/价值，不必还原真实画面。"
 ---
 
-# MuZero
-
-**MuZero** 收录于 [具身智能研究室 · 具身世界模型六路线综述](https://mp.weixin.qq.com/s/mmIJRp9g6NqblMCjd9D5GQ) **规划主导型** 段。本页为知识库 **策展编译** 详情节点；量化指标以原文 PDF / 项目页为准。
+# MuZero：用学习到的模型规划 Atari、围棋、国际象棋与将棋 / Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model
 
 ## 一句话定义
 
@@ -26,7 +28,8 @@ summary: "MuZero（具身世界模型六路线专题）：只学树搜索需要�
 
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
-| WM | World Model | 根据状态与动作预测未来观测/状态 |
+| MCTS | Monte Carlo Tree Search | 在潜状态中展开候选、估值并回传 |
+| VE | Value Equivalence | 比较指定策略和函数集合上的 Bellman 更新 |
 | WAM | World Action Model | 联合未来与动作生成的具身策略 |
 | MPC | Model Predictive Control | 滚动时域优化选动作 |
 | VLA | Vision-Language-Action | 视觉–语言–动作策略 |
@@ -57,10 +60,37 @@ flowchart TD
 
 图依据：论文 §3 / Fig.1
 
+### 作者伪代码的执行时序
+
+```mermaid
+sequenceDiagram
+  participant Game as 真实环境
+  participant Driver as play_game
+  participant Search as run_mcts
+  participant Net as 隐模型
+  Game-->>Driver: 当前观测与根节点合法动作
+  Driver->>Net: initial_inference
+  Net-->>Driver: 根隐状态和动作先验
+  Driver->>Search: 按预算搜索
+  loop 每次模拟
+    Search->>Search: 按价值、先验和访问数走到叶子
+    Search->>Net: recurrent_inference
+    Net-->>Search: 下一状态、奖励、策略与价值
+    Search->>Search: 扩展叶子并回传价值
+  end
+  Search-->>Driver: 根动作访问统计
+  Driver->>Game: 执行所选动作
+  Driver->>Driver: 保存搜索统计用于训练
+```
+
+时序按 arXiv 源包的 `anc/pseudocode.py` 核对；网络与环境中有占位实现，不是可直接复现论文的训练仓库。
+
 ## 核心信息
 
 | 项 | 内容 |
 |----|------|
+| 机构 | 谷歌 DeepMind（Google DeepMind） |
+| 作者 | Julian Schrittwieser、Ioannis Antonoglou、Thomas Hubert 等 |
 | **路线** | 规划主导型 |
 | **出处** | [arXiv:1911.08265](https://arxiv.org/abs/1911.08265) |
 | **文内角色** | 只学树搜索需要的奖励/策略/价值，不必还原真实画面。 |
@@ -75,17 +105,28 @@ flowchart TD
 
 ## 实验与评测
 
-- **本页无量化数字**：六路线综述只给出该工作在 taxonomy 中的定位，未转述实验表格；成功率、消融与实机协议以 [arXiv:1911.08265](https://arxiv.org/abs/1911.08265) 为准。
-- **该路线该看的指标**：任务成功率、规划时延与 rollout 步数、模型误差随预测时域的放大速度。
-- **综述的评价取向**：按文内判断「评价从画质转向行动效用」，读实验时先问预测是否改善了真实执行，再看画面观感（见 [六路线技术地图](../overview/embodied-wm-six-routes-technology-map.md)）。
+- **Atari（§4、表 S1）：** 57 个游戏中，按作者协议在 42 个上超过 R2D2。论文默认每次决策搜索 50 次并重复执行选定动作 4 帧；这是指定预算的游戏结果，不是样本受限的真机结果。
+- **棋类（图 2）：** 报告与 AlphaZero 相当的棋类表现；棋类比较默认每步 800 次模拟。真实环境仍可提供根节点合法动作，后续树内转移、价值和终局处理不调用精确规则模拟器。
+- **预算消融（图 3）：** 增加搜索预算在围棋和 Atari 的收益不同，不能假设减小预算时性能必然平滑下降。
+- **后续实证：** He 等人在 Cart Pole、确定性 Lunar Lander 和 Atari Breakout 上发现模型对训练策略不常访问的分支评价较弱，策略先验有助于减少此类搜索；这不是对所有任务的理论不可能性结果。
 
 ## 与其他工作对比
 
 - **同路线邻接工作**（综述 **规划主导型** 段）：[PlaNet](./paper-planet-latent-dynamics.md)、[TD-MPC2](./paper-td-mpc2.md)、[Visual Foresight](./paper-visual-foresight-latent-mpc.md)。
-- **对照要点**：MuZero 放弃重建观测，只保留 **树搜索会消费的量**；重建式路线保留画面，代价是把建模预算花在与决策无关的像素细节上。
+- **对照要点**：MuZero 不以观测重建为训练目标；重建可能占用模型容量，也可能保留遮挡、接触或迁移到新目标所需的信息。应针对下游任务对比，不以有无重建判断优劣。
 - **跨路线区分**：规划主导型的闭环职责是「执行时预测后果、由外部规划或验证裁决动作」；与其他路线的分界是 **预测结果被谁消费**，不是模型架构或参数量。定量对照回到各自原文，本页不做跨论文数字拼接。
 
+## 工程实践
+
+复现时先固定动作空间和训练数据量，再分别改变执行期搜索预算与训练期搜索预算；单记总分会混淆这两类收益。若迁移到机器人，先用回放对照直接策略与有限预算搜索，检查候选排序是否在未见初始状态上仍可靠，另测最坏周期和超时回退。用同一底层闭环控制器做比较，不把搜索本身当作接触控制器。
+
+## 局限与风险
+
+奖励、价值和策略的训练目标不保证还原接触、几何或状态转移。形式上的价值等价只约束指定集合上的 Bellman 更新，不是任意未见轨迹的回报保证。原论文没有真机实验，迁移时要把执行时延、合法性与安全验收视为独立问题。
+
 ## 关联页面
+
+- [深蓝具身智能：从 MuZero 到机器人搜索规划](article-shenlan-muzero-embodied-planning.md)
 
 - [具身世界模型六路线技术地图](../overview/embodied-wm-six-routes-technology-map.md)
 - [规划主导型 分类 hub](../overview/embodied-wm-route-planning.md)
@@ -96,8 +137,10 @@ flowchart TD
 ## 参考来源
 
 - [wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md](../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md)
-- [arXiv PDF](https://arxiv.org/pdf/1911.08265)：已通读方法部分（实验与附录以略读为准）：§3 方法、§4 实验
+- [arXiv v2 一手论文核读归档](../../sources/papers/muzero_arxiv_1911_08265.md)
 
 ## 推荐继续阅读
 
 - [arXiv:1911.08265](https://arxiv.org/abs/1911.08265)
+- [价值等价原论文](https://arxiv.org/abs/2011.03506)
+- [What model does MuZero learn?](https://arxiv.org/abs/2306.00840)
