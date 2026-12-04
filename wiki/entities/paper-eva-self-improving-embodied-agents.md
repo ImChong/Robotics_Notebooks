@@ -12,6 +12,7 @@ related:
   - ../methods/sim2real-transfer-workflow.md
   - ../methods/embodied-agent-benchmarking.md
   - ./paper-real2worlds2real.md
+  - ./paper-levels-of-embodied-intelligence.md
   - ./paper-roboevo2-2611-34675.md
 sources:
   - ../../sources/papers/eva_self_improving_embodied_agents.md
@@ -97,6 +98,7 @@ EVA 的用途是定义下一步该补什么证据，而不是为某个已部署�
 
 ## 关联页面
 
+- [LoEI 具身智能分级](./paper-levels-of-embodied-intelligence.md)：以冻结更新的匹配对照区分仿真扩展、运行中适配和部署后的持久学习。
 - [机器人智能体执行框架](../methods/robot-agent-harness.md)：把提议、硬件控制与完成验证分离。
 - [Sim2Real 迁移工作流](../methods/sim2real-transfer-workflow.md)：将冷启动拆成可诊断的迁移门槛。
 - [具身智能体评测方法](../methods/embodied-agent-benchmarking.md)：设计外部成功判据、复测和比较预算。
