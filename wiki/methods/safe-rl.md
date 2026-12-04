@@ -108,7 +108,8 @@ CPO 是一种更为严谨的自然梯度法。它在每次更新策略参数 $\t
 - 算法级期望安全约束无法替代功能安全级硬保护（参见 Fail-Passive Gap）；域随机化外推失败时仍需要独立保护策略接管。
 
 ## 关联页面
-- [Reinforcement Learning](./reinforcement-learning.md)
+
+- [SAE DQN 换道决策（摘要核验）](../entities/paper-sae-lane-change-dqn-2022.md)：公开摘要提到台架和实车，不能据此推出安全保证。- [Reinforcement Learning](./reinforcement-learning.md)
 - [Control Barrier Function](../concepts/control-barrier-function.md)
 - [Safety Filter](../concepts/safety-filter.md)
 - [Constrained MDP](../formalizations/cmdp.md)
