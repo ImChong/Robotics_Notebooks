@@ -150,10 +150,22 @@ RAW_SCENES = [
     },
 ]
 
+def gemini_speak_text(clauses: list[dict]) -> str:
+    """将面向 edge-tts 的字母分词空格还原为适合 Gemini TTS 的自然中英混读文本。"""
+    raw = "".join(c["speak"] for c in clauses)
+    return (
+        raw.replace("V L A", "VLA")
+        .replace("2 D", "2D")
+        .replace("3 D", "3D")
+        .replace("M I T", "MIT")
+    )
+
+
 SCENES = [
     {
         **scene,
         "narration": "".join(c["speak"] for c in scene["clauses"]),
+        "narration_gemini": gemini_speak_text(scene["clauses"]),
         "subtitle": "\n".join(c["display"] for c in scene["clauses"]),
     }
     for scene in RAW_SCENES

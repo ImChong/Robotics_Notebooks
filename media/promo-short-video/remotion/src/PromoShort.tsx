@@ -45,6 +45,12 @@ const TL = timelineData as {
   subtitles: SubInfo[];
 };
 
+const fitPlaybackRate = (clipDurSec: number, slotFrames: number, fps: number): number => {
+  const slotSec = Math.max(0.5, slotFrames / Math.max(1, fps));
+  const raw = (clipDurSec - 0.12) / slotSec;
+  return Number(Math.min(1.25, Math.max(0.82, raw)).toFixed(4));
+};
+
 const MomentumWrapper: React.FC<{ durFrames: number; children: React.ReactNode }> = ({ durFrames, children }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -290,6 +296,7 @@ const Scene1HookHome: React.FC<{ durFrames: number }> = ({ durFrames }) => {
               <OffthreadVideo
                 src={staticFile('captures/flow_s1_home.mp4')}
                 startFrom={0}
+                playbackRate={fitPlaybackRate(15.5, durFrames - handoffStart, fps)}
                 muted
                 style={{ width: '100%', height: '100%', objectFit: 'contain' }}
               />
@@ -336,6 +343,7 @@ const Scene2Step1Search: React.FC<{ durFrames: number }> = ({ durFrames }) => {
           <OffthreadVideo
             src={staticFile('captures/flow_s2_search.mp4')}
             startFrom={0}
+            playbackRate={fitPlaybackRate(12.2, durFrames, fps)}
             muted
             style={{ width: '100%', height: '100%', objectFit: 'contain' }}
           />
@@ -386,6 +394,7 @@ const Scene3Step2Qa: React.FC<{ durFrames: number }> = ({ durFrames }) => {
           <OffthreadVideo
             src={staticFile('captures/flow_s3_qa.mp4')}
             startFrom={0}
+            playbackRate={fitPlaybackRate(14.8, durFrames, fps)}
             muted
             style={{ width: '100%', height: '100%', objectFit: 'contain' }}
           />
@@ -455,6 +464,7 @@ const Scene4Step3Graph: React.FC<{ durFrames: number; markers?: Record<string, n
           <OffthreadVideo
             src={staticFile('captures/flow_s4_graph.mp4')}
             startFrom={0}
+            playbackRate={fitPlaybackRate(23.8, durFrames, fps)}
             muted
             style={{ width: '100%', height: '100%', objectFit: 'contain' }}
           />
@@ -489,6 +499,7 @@ const Scene5Step4DeepDive: React.FC<{ durFrames: number; markers?: Record<string
       tag: '① 首页点「探索入口」→「更多路线」展开 / 搜索 30+ 条纵深路线',
       url: 'index.html#home-start → roadmap.html?id=roadmap-depth-vla · 纵深路线直达',
       video: 'captures/flow_s5_roadmap.mp4',
+      clipDur: 11.8,
       accent: COLORS.cyan,
       from: 0,
       dur: beat1End,
@@ -498,6 +509,7 @@ const Scene5Step4DeepDive: React.FC<{ durFrames: number; markers?: Record<string
       tag: '② 论文页配齐 Mermaid 架构流程图与源码运行时序图',
       url: 'detail.html?id=entity-paper-pi0 · 论文架构与源码时序图实录',
       video: 'captures/flow_s5_detail.mp4',
+      clipDur: 4.8,
       accent: COLORS.gold,
       from: beat1End,
       dur: beat2End - beat1End,
@@ -507,6 +519,7 @@ const Scene5Step4DeepDive: React.FC<{ durFrames: number; markers?: Record<string
       tag: '③ 35+ 家机器人公司 & 7+ 顶级实验室技术路线对比',
       url: 'company.html · 全球具身公司与实验室时间轴切换',
       video: 'captures/flow_s5_company.mp4',
+      clipDur: 5.5,
       accent: COLORS.emerald,
       from: beat2End,
       dur: durFrames - beat2End,
@@ -561,6 +574,7 @@ const Scene5Step4DeepDive: React.FC<{ durFrames: number; markers?: Record<string
               <OffthreadVideo
                 src={staticFile(b.video)}
                 startFrom={0}
+                playbackRate={fitPlaybackRate(b.clipDur, b.dur, fps)}
                 muted
                 style={{ width: '100%', height: '100%', objectFit: 'contain' }}
               />
