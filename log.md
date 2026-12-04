@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-04] ingest | RAPID：收录黑箱教师蒸馏、干预引导精炼及人形真机评测
+
 ## [2026-12-04] ingest | 机器人晨榜两批去重收录：EmbodiVerse、Neso、DuoRT 等 13 项
 
 ## [2026-12-03] ingest | SimScale：补齐官方仿真基础设施、公开数据与真机评分口径
