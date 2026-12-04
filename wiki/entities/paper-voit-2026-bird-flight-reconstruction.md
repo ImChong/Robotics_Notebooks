@@ -5,7 +5,7 @@ doi: "10.1038/s41592-026-03281-w"
 project: https://www.nature.com/articles/s41592-026-03281-w
 code: https://zenodo.org/records/22106816
 status: complete
-updated: 2026-12-03
+updated: 2026-12-04
 tags: [paper, perception, reconstruction, localization, sensor-fusion]
 summary: "用头戴双广角视频、预建三维地标地图与 IMU 离线重建自由飞行鸟类的头部位姿。"
 original:
@@ -96,6 +96,7 @@ sequenceDiagram
 - [视觉三维重建](../methods/visual-3d-reconstruction.md)：这里先建环境，后在固定地图里求头姿。
 - [机器人视觉感知](../methods/robot-visual-perception.md)：区分相机位姿、场景几何和视觉观测。
 - [COLMAP](./colmap.md)：多视图场景建模的工程对照，不是论文使用的软件。
+- [机器人视觉感知栈选型闭环知识链](../queries/robot-perception-stack-selection-loop.md)：已知地标视觉定位与多源惯性融合在感知栈中的对照。
 
 ## 参考来源
 

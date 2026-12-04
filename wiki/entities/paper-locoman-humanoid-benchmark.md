@@ -4,7 +4,7 @@ project_id: locoman-humanoid-benchmark
 arxiv: "2612.01678"
 project: https://zhutengjie.github.io/LocoMan_page/
 status: complete
-updated: 2026-12-03
+updated: 2026-12-04
 tags: [paper, humanoid, loco-manipulation, benchmark, dataset, sim2real]
 summary: "LocoMan 用仿真全身遥操作构建 121 项 G1 移动操作任务和 14,510 条演示，分别研究能力、控制器兼容、虚实迁移与未见任务。"
 original:
@@ -92,6 +92,7 @@ flowchart LR
 - [人形参考运动与操作数据集选型](../comparisons/humanoid-reference-motion-datasets.md)
 - [LocoManiLab](./paper-locomanilab.md)：不同团队、不同基准，不能混用任务和实现。
 - [LocoMan 四足平台（2024）](https://arxiv.org/abs/2403.18197)：同名但不是本论文的数据集。
+- [具身大模型评测基准选型闭环](../overview/hub-embodied-eval-benchmark.md)
 
 ## 结论
 

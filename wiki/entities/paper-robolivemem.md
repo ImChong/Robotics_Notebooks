@@ -5,7 +5,7 @@ arxiv: "2611.30047"
 project: https://robolivemem.github.io/
 code: https://github.com/RoboLiveMem/RoboLiveMem
 status: complete
-updated: 2026-12-03
+updated: 2026-12-04
 tags: [paper, benchmark, memory, manipulation]
 summary: "RoboLiveMem 让同一组记忆任务在暂停和继续运行的世界中成对复测，区分推理延迟、观测过时与跟踪隐藏状态的记忆失效。"
 original:
@@ -99,6 +99,7 @@ sequenceDiagram
 
 - [具身智能体评测方法](../methods/embodied-agent-benchmarking.md)
 - [机器人操作任务](../tasks/manipulation.md)
+- [具身大模型评测基准选型闭环](../overview/hub-embodied-eval-benchmark.md)
 
 ## 参考来源
 
