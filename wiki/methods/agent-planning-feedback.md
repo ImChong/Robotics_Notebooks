@@ -64,6 +64,8 @@ flowchart LR
 
 ## 关联页面
 
+- [ReHarness](../entities/paper-reharness.md)：把当前执行反馈回传给被检索的旧记忆，限制修订只能使用原轨迹证据。
+
 - [智能体工具调用接口](agent-tool-use-interface.md)
 - [智能体规划反馈循环 vs 确定性工作流 vs 机器人执行框架](../comparisons/agent-planning-feedback-vs-deterministic-workflow.md)
 - [验证闭环](coding-agent-verification-loops.md)
