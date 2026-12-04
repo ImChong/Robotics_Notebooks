@@ -79,6 +79,8 @@ SayCan 是“技能提议与可行性结合”的论文实例：对同一技能�
 
 ## 关联页面
 
+- [MemRSI](../entities/paper-memrsi.md)：在离线续训中迭代记忆写入的奖励归因与更新规则，保留固定读出评估；证据来自对话记忆，不等于真机 Harness 会自行改写。
+
 - [WB-RSI](../entities/paper-wb-rsi.md)：回合内执行受检技能与观测，跨部署轮次整合经实测验证的片段和失败防护。
 
 - [EVA 自我改进综述](../entities/paper-eva-self-improving-embodied-agents.md)：将运行时恢复与跨轮保留的框架更新分开；严格递归需额外验证改进过程本身。
