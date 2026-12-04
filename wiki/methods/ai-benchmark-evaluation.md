@@ -58,6 +58,8 @@ flowchart LR
 
 [Mood Recognition 的网页交互评测](../entities/libraries-dev-mood-recognition.md) 是分母不能混用的例子：分别汇报预设障碍的检出次数与平静时间的误标占比，两者不能合并成一个准确率。
 
+[DriveStreamBench](../entities/paper-drivestreambench.md) 则把流式告警的首次适时命中和负例全程静默分开计量。复用这类协议时，固定允许的输入时点与解析规则，不让后续正确响应掩盖首次误报。
+
 ## 局限与风险
 
 训练集污染、任务覆盖偏窄和评分规则错位都可抬高分数。榜单值不是机器人部署验收；具身任务还需要控制相机、本体、动作接口和场景。
