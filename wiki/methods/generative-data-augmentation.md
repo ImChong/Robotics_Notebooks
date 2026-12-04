@@ -2,8 +2,9 @@
 type: method
 tags: [data, generative-ai, simulation, long-tail, manipulation]
 status: complete
-updated: 2026-12-01
+updated: 2026-12-04
 related:
+  - ../entities/paper-xiaomi-robotics-u1.md
   - ../concepts/embodied-data-cleaning.md
   - ../methods/generative-world-models.md
   - ../queries/demo-data-collection-guide.md
@@ -78,6 +79,8 @@ flowchart LR
 - **叠加物理清洗**：生成样本入库前必须经过与真机数据相同的几何/动作对齐校验，防止视觉合理但动作不可行的样本污染策略。
 
 ## 关联页面
+
+- [Xiaomi-Robotics-U1](../entities/paper-xiaomi-robotics-u1.md)：同步编辑头部和双腕画面；仅当动作语义与接触未变时复用标签。
 
 - [Ego2Wrist](../entities/paper-ego2wrist.md)：从头戴视频合成双腕视角，用 HCC 筛选续训片段；视频质量与触觉、动作及下游策略需要分别验证。
 - [具身数据清洗 (Data Cleaning)](../concepts/embodied-data-cleaning.md)
