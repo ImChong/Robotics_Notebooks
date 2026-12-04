@@ -14,6 +14,8 @@ related:
   - ./paper-compounding-physical-rsi.md
   - ../concepts/recursive-self-improvement.md
   - ../methods/embodied-agent-benchmarking.md
+  - ../methods/enpire.md
+  - ../overview/hub-embodied-eval-benchmark.md
 sources:
   - ../../sources/papers/loei_arxiv_2612_05701.md
   - ../../sources/sites/roban-ai-loei.md
@@ -105,6 +107,10 @@ sequenceDiagram
 
 附录 F 的 **24 个样本**以 2026-10-13 公开证据为初始审计窗口：**0 完整通过、23 候选、1 个设置未满足审计条件**。85 个系统与 17 个组件是另一个口径；基准成绩汇编也不是长期实验。AutoRT 收集 7 个月与后续策略在挑选、擦拭测试上的成绩不是同一个观察窗口；HIL-SERL 的小时级真机增益也不证明跨周保留。不能把证据不足解释成系统一定没有能力，更不能外推出截至今日全行业没有 L3。
 
+## 对比：真机自练与部署期持续学习
+
+[ENPIRE](../methods/enpire.md) 展示自动复位、结果验证和真机策略迭代能怎样接起来；LoEI 附录 F 将它列为 L3 候选。作者的审计指出，小时级的真机改进尚不能验证跨班次保留；还需有冻结被检验更新的匹配对照。两者回答的是「怎么做」和「什么证据算数」两个不同的问题。
+
 ## 结论
 
 LoEI 最有用的是把“部署后自己变好”变成能被对照实验检验的说法，而不是再做一张通用机器人排行榜。
@@ -130,6 +136,7 @@ LoEI 最有用的是把“部署后自己变好”变成能被对照实验检验
 - [EVA：从虚拟到现实的具身智能体](./paper-eva-self-improving-embodied-agents.md)：EVA 讨论虚实循环怎么搭，LoEI 讨论部署后更新该怎样验。
 - [Compounding Physical RSI](./paper-compounding-physical-rsi.md)：对照特定训练方案的累积增益与 LoEI 的运行期证据边界。
 - [具身智能体评测](../methods/embodied-agent-benchmarking.md)：补充独立成功判据与评测接口。
+- [具身大模型评测基准选型闭环](../overview/hub-embodied-eval-benchmark.md)：区分单次基准成绩、真机回归与部署期增益归因。
 - [RSI 纵深路线](../../roadmap/depth-rsi.md)：在边界判别阶段引入部署时间轴、可归因对照与人工预算。
 
 ## 参考来源
