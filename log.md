@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-04] ingest | World Tracing：核验论文、12 月推理配置及受限权重，挂载 Real2Sim 几何重建
+
 ## [2026-12-04] ingest | wiki/entities/paper-solve-sparse-keyposes.md — 固定 SOLVE v1，补齐官方 Agent 榜规则、RoboProbe 与 DROID 对照
 
 ## [2026-12-04] ingest | Kiln：在不重做整个网格的前提下局部生成与修复
