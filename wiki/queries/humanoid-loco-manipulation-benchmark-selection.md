@@ -189,6 +189,8 @@ flowchart LR
 
 ## 关联页面
 
+- [HUMANO](../entities/paper-humano-benchmark.md)：适合用固定的 SONIC 执行接口比较仿真 ID 与七类 OOD。论文榜单使用每套件独立检查点，不能与单一联合策略的结果直接对比。
+
 - [Loco-Manipulation 任务](../tasks/loco-manipulation.md)
 - [具身大模型评测基准选型闭环](./embodied-eval-benchmark-selection-loop.md)
 - [具身评测基准入口](../overview/hub-embodied-eval-benchmark.md)
