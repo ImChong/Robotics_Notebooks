@@ -12,6 +12,9 @@
 - **原始抓取落盘：** [`sources/raw/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md`](../raw/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md)
 - **一句话说明：** 本期主线是让仿真与评测经得起真实机器人检验：SceneRig 把物理验证放进重建循环，VLA-Retain 把适配收益与非目标退化分开，Ropedia W0 用人类视频补跨形态世界模型；其余覆盖触觉安全、策略可靠性、人形交互与移动控制。深读 SceneRig，跟进 VLA-Retain 与 Ropedia W0。 共 50 篇；**50/50 独立详情节点**（本 ingest **新建 34**、**复用 16**）。
 
+- **核对范围：** 从仓库保存的公众号原始抓取文本核对读序、SceneRig 深读、两篇跟进和 47 项短评；仅指这篇导览原文，不表示通读其引用的 50 篇论文。
+- **通读：** 已完成
+
 ## 50 篇 → 本库节点
 
 | # | 组 | 论文 | arXiv | 开源结论 | wiki |
@@ -42,7 +45,7 @@
 | 24 | 策略学习与 VLA | VLDA | [2610.25874](https://arxiv.org/abs/2610.25874) | **已开源** | [paper-vlda](../../wiki/entities/paper-vlda.md) |
 | 25 | 触觉与精细操作 | Touch-JEPA | [2610.28519](https://arxiv.org/abs/2610.28519) | **部分开源** | [paper-touch-jepa](../../wiki/entities/paper-touch-jepa.md) |
 | 26 | 世界模型与仿真重建 | NeoWorld-3 | [2610.27690](https://arxiv.org/abs/2610.27690) | **部分开源** | [paper-neoworld-3](../../wiki/entities/paper-neoworld-3.md) |
-| 27 | 世界模型与仿真重建 | Physical Words | [2610.26854](https://arxiv.org/abs/2610.26854) | **已开源** | [paper-physical-words-latent-reasoning-manipulation](../../wiki/entities/paper-physical-words-latent-reasoning-manipulation.md)（**复用**） |
+| 27 | 世界模型与仿真重建 | Physical Words | [2610.26854](https://arxiv.org/abs/2610.26854) | **项目页标注代码待发（2026-12-05 复核）** | [paper-physical-words-latent-reasoning-manipulation](../../wiki/entities/paper-physical-words-latent-reasoning-manipulation.md)（**复用**） |
 | 28 | 评测、基准与可靠性 | Runtime Safety Check Robot Loops | [2610.27350](https://arxiv.org/abs/2610.27350) | **已开源** | [paper-runtime-safety-check-robot-loops](../../wiki/entities/paper-runtime-safety-check-robot-loops.md) |
 | 29 | 触觉与精细操作 | GPT-6 Astra Visuo-Tactile Policy | [2610.26846](https://arxiv.org/abs/2610.26846) | **已开源** | [paper-tactalent-gpt-6-astra-visuo-tactile](../../wiki/entities/paper-tactalent-gpt-6-astra-visuo-tactile.md) |
 | 30 | 数据采集与示范迁移 | Fast Motion Retargeting | [2610.28470](https://arxiv.org/abs/2610.28470) | **已开源** | [paper-fast-motion-retargeting-pipeline-humanoid](../../wiki/entities/paper-fast-motion-retargeting-pipeline-humanoid.md)（**复用**） |

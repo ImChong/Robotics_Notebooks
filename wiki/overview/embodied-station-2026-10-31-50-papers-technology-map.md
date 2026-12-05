@@ -2,13 +2,15 @@
 type: overview
 tags: [overview, survey, embodied-ai, vla, world-model, benchmark, technology-map, wechat]
 status: complete
-updated: 2026-10-31
+updated: 2026-12-05
 related:
   - ../entities/paper-scenerig.md
   - ../entities/paper-vla-retain.md
   - ../entities/paper-ropedia-w0.md
   - ../methods/vla.md
   - ../concepts/world-action-models.md
+original:
+  - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
 sources:
   - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
 summary: "具身智能小站 2026-10-31 盘点：SceneRig 单图可操作仿真重建（深读）、VLA-Retain 适配评测、Ropedia W0 跨形态世界模型，以及触觉与精细操作、策略可靠性评测、人形交互与移动控制等 50 篇；50/50 独立节点（新建 34 / 复用 16）。"
@@ -18,7 +20,7 @@ summary: "具身智能小站 2026-10-31 盘点：SceneRig 单图可操作仿真�
 
 > **本页定位**：为 [具身智能小站 · 一张照片变成仿真场景，机器人真能用吗？｜附代码与项目入口](https://mp.weixin.qq.com/s/qUVNn3FiT89CDRzqmfN-0Q)（2026-10-31）提供按研究方向组织的阅读坐标；50 篇全部有独立详情节点。
 
-## 一句话观点
+## 一句话定义
 
 **本期主线是让仿真与评测经得起真实机器人检验：SceneRig 把物理验证放进重建循环，VLA-Retain 把适配收益与非目标退化分开，Ropedia W0 用人类视频补跨形态世界模型；其余覆盖触觉安全、策略可靠性、人形交互与移动控制。深读 SceneRig，跟进 VLA-Retain 与 Ropedia W0。**
 
@@ -30,7 +32,7 @@ summary: "具身智能小站 2026-10-31 盘点：SceneRig 单图可操作仿真�
 | WAM | World Action Model | 世界–动作联合模型 |
 | VLM | Vision-Language Model | 视觉语言模型 |
 
-## 为什么单独做这张地图
+## 为什么重要
 
 - 公众号一次列出 50 篇（1 深读 + 2 跟进 + 47 扫读）、方向跨度大，需要横切面索引；每篇只保留一个判断，细节在各节点。
 - 节点内的数字为公众号转述，未核验原文表格；开源结论为入库日核查结果，见各节点「为什么重要」。
@@ -61,7 +63,7 @@ flowchart TB
 | Plausible Future, Wrong Choice | [paper-plausible-future-wrong-choice](../entities/paper-plausible-future-wrong-choice.md) | 项目页未列 GitHub |
 | TrajWAM | [paper-trajwam](../entities/paper-trajwam.md) | 已开源 |
 | NeoWorld-3 | [paper-neoworld-3](../entities/paper-neoworld-3.md) | 部分开源 |
-| Physical Words | [paper-physical-words-latent-reasoning-manipulation](../entities/paper-physical-words-latent-reasoning-manipulation.md)（复用） | 已开源 |
+| Physical Words | [paper-physical-words-latent-reasoning-manipulation](../entities/paper-physical-words-latent-reasoning-manipulation.md)（复用） | 项目页标注代码待发（2026-12-05 复核） |
 
 ### 评测、基准与可靠性（11 篇）
 
@@ -135,6 +137,14 @@ flowchart TB
 | SkateNav | [paper-skatenav-passive-wheel-quadruped-skating](../entities/paper-skatenav-passive-wheel-quadruped-skating.md)（复用） | 已开源 |
 | SWAP | [paper-swap-humanoid-collision-avoidance](../entities/paper-swap-humanoid-collision-avoidance.md)（复用） | 已开源 |
 | Spot Bricklaying | [paper-autonomous-bricklaying-boston-dynamics-spot](../entities/paper-autonomous-bricklaying-boston-dynamics-spot.md)（复用） | 已开源 |
+
+## 工程实践
+
+从对应领域进入论文节点，优先查论文版本、指标分母和运行工件；例如 PhysWord 的仿真和真机成功率不能互换。
+
+## 局限与风险
+
+本页原文是 50 篇阅读导览，不是对 50 篇论文全文的统一复审；除有明确核验日期的条目，开放状态保留原入库快照。
 
 ## 关联页面
 
