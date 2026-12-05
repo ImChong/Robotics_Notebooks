@@ -17,7 +17,6 @@ from pathlib import Path
 
 import edge_tts
 import edge_tts.communicate
-
 from script_author import AUDITION_SUBTITLE, AUDITION_TEXT, AUDITION_TEXT_KOKORO
 
 HERE = Path(__file__).resolve().parent
