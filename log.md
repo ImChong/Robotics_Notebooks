@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-05] ingest | sources/blogs/jiaxin_zhang_where_training_data_comes_from.md — 收录训练数据六阶段、验证及蒸馏，连接具身数据清洗与合成。
+
 ## [2026-12-05] ingest | sources/papers/apollo_world_2611_36445.md — 收录百度 Apollo World，核对反应式交通、同步生成与闭环仿真评测
 
 ## [2026-12-05] ingest | 气液两相流 VOF：界面输运与分层验收（原文待补）
