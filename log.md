@@ -567,6 +567,11 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-05] ingest | VelvetVoice：收录英语流式语音合成并核验测速
+
+- 独立节点区分一步潜变量采样、描述检索式音色设计和参考录音克隆。
+- 记录低层 benchmark 的批量 32、单条与热身首块，分列代码和模型许可。
+
 ## [2026-12-05] ingest | 通读 PhysWord 原文与附录，复核代码开放状态和关联健康度
 
 ## [2026-12-05] ingest | 归档物理训练环境解读并复核 RoboFinals RL-Env
