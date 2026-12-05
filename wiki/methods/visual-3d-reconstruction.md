@@ -9,6 +9,7 @@ sources:
 original:
   - ../../sources/sites/methods-primary-visual-3d-reconstruction-2026-11-26.md
 related:
+  - ../entities/paper-apollo-world.md
   - ../entities/paper-world-tracing.md
   - ../entities/paper-jojo4d.md
   - ../concepts/embodied-perception-six-spatial-representations.md
@@ -62,6 +63,8 @@ flowchart LR
 镜面、透明、弱纹理和运动物体挑战同视角一致性；可注册相机、低重投影误差和视觉清晰不是几何完整性保证。仿真还需要材质、质量和接触属性。
 
 ## 关联页面
+
+- [Apollo World](../entities/paper-apollo-world.md)：用相机与 LiDAR 联合监督道路场景的高斯重建，再按路段融合为连续驾驶仿真提供几何条件。
 
 - [Agentic Geometric Perception](../entities/paper-agentic-geometric-perception.md)：按输入与目标动态选择几何模块并检查中间结果，可与固定的位姿、点跟踪和重建流程对照。
 
