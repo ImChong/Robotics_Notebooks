@@ -91,3 +91,7 @@ sequenceDiagram
 
 - [官方离线入口](https://github.com/YanjieZe/GMR/blob/25f56db79ac411258b377b6d4ccba0c8ff3372ac/scripts/smplx_to_robot.py)
 - [官方求解器](https://github.com/YanjieZe/GMR/blob/25f56db79ac411258b377b6d4ccba0c8ff3372ac/general_motion_retargeting/motion_retarget.py)
+
+## 接触感知重定向实现
+
+- [EMR](../entities/paper-emr-motion-retargeting.md)：离线预计算几何代理，在 CPU 上统一处理行走、灵巧手与全身物体交互。

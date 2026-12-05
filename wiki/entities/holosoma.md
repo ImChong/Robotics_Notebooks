@@ -3,7 +3,7 @@ type: entity
 project_id: holosoma
 tags: [repo, humanoid, rl, motion-retargeting, whole-body-tracking, locomotion, amazon-far, isaacgym, isaacsim, mujoco, unitree-g1, booster-t1]
 status: complete
-updated: 2026-12-01
+updated: 2026-12-05
 code: https://github.com/amazon-far/holosoma
 code_scope: "全仓人形 RL 与推理部署框架（src/holosoma/、src/holosoma_inference/ 与 src/holosoma_retargeting/ 总览）"
 project_distinction: "Amazon FAR 开源人形全身强化学习与重定向框架总实体；独立的 OmniRetarget HF 数据集见 omniretarget-dataset，15 分钟 FastSAC locomotion 论文（arXiv:2512.01996）见 paper-notebook-learning-sim-to-real-humanoid-locomotion-in-15-m。"
@@ -27,7 +27,7 @@ sources:
   - ../../sources/papers/omniretarget_arxiv_2509_26633.md
 ---
 
-# holosoma（Amazon FAR 人形 RL + 重定向框架）
+# Holosoma：Amazon FAR 人形强化学习与动作重定向 | Holosoma: Humanoid RL and Motion Retargeting Framework
 
 **holosoma**（<https://github.com/amazon-far/holosoma>，Apache-2.0）是 Amazon FAR 发布的 **人形机器人全身强化学习** 开源框架，名称取自希腊语「全身」。它将 **[OmniRetarget](./paper-hrl-stack-03-omniretarget.md)** 的 interaction-mesh 重定向与 **locomotion / whole-body tracking（WBT）** 训练、**sim-to-sim / sim-to-real** 推理统一在同一仓库，是论文承诺的 **代码与可复现管线入口**。
 
@@ -51,7 +51,7 @@ sources:
 ## 为什么重要
 
 - **论文落地入口：** OmniRetarget 的 `holosoma_retargeting` 子包实现交互保留重定向；下游 **5 reward + 4 DR** 的 WBT 训练与真机部署脚本同仓发布。
-- **多仿真器覆盖：** 训练侧支持 **IsaacGym、IsaacSim、MJWarp**；推理侧支持 **MuJoCo** 与真机，降低「只训不配」的摩擦。
+- **多仿真器覆盖：** 当前训练侧支持 **IsaacSim、MJWarp**；推理侧支持 **MuJoCo** 与真机，降低「只训不配」的摩擦。
 - **端到端 Demo：** 官方 `demo_omomo_wb_tracking.sh` / `demo_lafan_wb_tracking.sh` 串联 **数据下载 → 重定向 → 转换 → WBT 训练**，适合作为人形模仿学习工程样板。
 - **与公开数据配套：** HuggingFace **[OmniRetarget 数据集](./omniretarget-dataset.md)** 提供 `.npz` 轨迹；LAFAN1 因许可需用本仓库自行重定向。
 
@@ -138,6 +138,8 @@ sequenceDiagram
 - **桥接传输开销：** 在 `run_sim.py` 中开启 SDK bridge 会给每个物理仿真步带来额外传输开销，需按 `bridge/README.md` 调优步频与通信参数。
 
 ## 关联页面
+
+- [Safety-Conditioned Motion Tracking](./paper-safety-conditioned-motion-tracking.md)：Amazon FAR 参与的独立论文与源码，基于 BeyondMimic 的训练配方，不应把该独立仓库视作 Holosoma 自带功能。
 
 - [Holosoma-Tracker 技术报告](./paper-holosoma-tracker.md)：同框架下独立发布的 Local / Global G1 跟踪器及其固定评测。
 

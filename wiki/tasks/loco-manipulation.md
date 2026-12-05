@@ -648,3 +648,7 @@ flowchart TD
 ## 显式力命令接口
 
 - [Ctrl-F](../entities/paper-ctrl-f.md)：无物体反向力训练低层，高层以物体反馈在线调力；G1验证推踢与增载适应，尚不支持未见动作直接泛化。
+
+## 双人形协同搬运案例
+
+- [EgoCo](../entities/paper-egoco-collaborative-carrying.md)：以共享物体为中心，在双 G1 上用机载 LiDAR 与无线共识过门搬箱。

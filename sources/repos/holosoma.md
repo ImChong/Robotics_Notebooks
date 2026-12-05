@@ -78,6 +78,11 @@ bash demo_scripts/demo_lafan_wb_tracking.sh
 
 ---
 
+## 2026-12-05 复核
+
+- [当前固定版本 8c8ed46](https://github.com/amazon-far/holosoma/tree/8c8ed46b8abaec7677576dcb2dbcd181430f821e)：README 仍以 IsaacSim、MuJoCo Warp 为训练后端，MuJoCo 用于推理。以下 IsaacGym 命令是历史资料，不能直接用于当前主线。
+- 本次复核 README 与最新提交说明；未运行 CPU/GPU 策略或真机。
+
 ## 与 OmniRetarget 的关系
 
 - **论文实现载体：** OmniRetarget 的 interaction-mesh 重定向与下游 **5 reward + 4 DR** 的 WBT 训练均在此仓库发布。
