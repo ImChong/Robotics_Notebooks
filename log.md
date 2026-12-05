@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-05] ingest | 收录 Amazon FAR-1：快速感知、离散多模态推理与评测开放边界
+
 ## [2026-12-05] ingest | 收录 Library of Hands：冻结世界模型，辨识并复用部署时的动作接口映射
 
 ## [2026-12-05] ingest | 收录 InSync：训练期世界状态验证与轮级强化学习归因；区分仿真评测、跨策略迁移和真机演示。
