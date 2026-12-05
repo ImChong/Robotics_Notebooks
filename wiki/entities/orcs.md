@@ -2,7 +2,11 @@
 type: entity
 tags: [repo, whole-body-control, humanoid, privileged-training, lora, sonic, post-training, mjlab, usc, unitree-g1]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-06
+project_id: orcs
+code: https://github.com/lok-i/orcs
+original:
+  - ../../sources/repos/lok_i_orcs.md
 related:
   - ./paper-vibe.md
   - ./nvidia-sonic.md
@@ -13,22 +17,23 @@ related:
   - ./unitree-g1.md
 sources:
   - ../../sources/repos/lok_i_orcs.md
-summary: "ORCS（Oracle Robot Control Synthesis，lok-i/orcs）：在冻结 SONIC 基座上 LoRA 后训练特权人形全身控制器；含 Dodge / PerLoco / UOLM 任务与 SMPL 重定向；HF v0.1.0 公开 4 个 AdaptSonic checkpoint。BSD-3-Clause；ViBe 视觉蒸馏仍在 roadmap。"
+summary: "ORCS v0.1.2：在冻结的 SONIC 或 SuperMimic 上做特权 LoRA 后训练，包含重定向与四个任务族；公开六份 checkpoint，不等于 ViBe 视觉后训练或可部署学生。"
 ---
 
-# ORCS（Oracle Robot Control Synthesis）
+# ORCS（Optimize, Retarget, Control Suite）
 
-**ORCS**（*Optimize, Retarget, Control Suite*，[GitHub](https://github.com/lok-i/orcs)，[HF 权重](https://huggingface.co/lkrajan/orcs)）是 USC **Lokesh Krishna** 团队发布的 **任务后训练人形全身控制器工具包**：在 **冻结 [SONIC](./nvidia-sonic.md)** 运动跟踪基座上挂 **零初始化 LoRA 适配器**，用 mjlab + RSL-RL PPO 训练 **特权 oracle 策略**（全仿真状态 critic + 任务条件 augmentation），并附带 **SMPL 运动学重定向** 与三类示范任务。工程上为 [ViBe](./paper-vibe.md) 研究线配套；**可部署 student 蒸馏仍在 roadmap**。
+**ORCS**（[GitHub](https://github.com/lok-i/orcs)，[HF 权重](https://huggingface.co/lkrajan/orcs)）是南加州大学 Lokesh Krishna 等发布的特权人形控制工具链。用 mjlab 与 RSL-RL PPO，在冻结 SONIC 或 SuperMimic 后训练任务适配器；与 ViBe 论文的直接视觉后训练是相关但不同的路径。
+
 
 ## 一句话定义
 
-**先训看得见的 oracle，再（计划）蒸馏给机载感知 student——ORCS 把「在 SONIC 上 LoRA 后训练特权全身任务」做成可 `play` / `train` 的任务包与数据管线。**
+**先训看得见的 oracle，再（计划）蒸馏给机载感知 student——ORCS 把「在 SONIC 或 SuperMimic 上 LoRA 后训练特权全身任务」做成可 `play` / `train` 的任务包与数据管线。**
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
-| ORCS | Oracle Robot Control Synthesis | 本工具包全称 |
+| ORCS | Optimize, Retarget, Control Suite | 本工具包全称 |
 | SONIC | Supersizing Motion Tracking… | 冻结运动跟踪基座（AdaptSonic 任务） |
 | LoRA | Low-Rank Adaptation | 任务适配器；零初始化时应复现基座 |
 | PPO | Proximal Policy Optimization | 默认 on-policy 训练算法 |
@@ -48,17 +53,17 @@ summary: "ORCS（Oracle Robot Control Synthesis，lok-i/orcs）：在冻结 SONI
 |----|------|
 | **机构** | 南加州大学（USC） |
 | **代码** | [lok-i/orcs](https://github.com/lok-i/orcs) — **BSD-3-Clause** |
-| **权重** | [lkrajan/orcs](https://huggingface.co/lkrajan/orcs) `v0.1.0`（含 SONIC 权重；**NVIDIA Open Model License**） |
-| **仿真** | mjlab 1.4 + MuJoCo 3.8；Python **≥3.11** |
+| **权重** | [lkrajan/orcs](https://huggingface.co/lkrajan/orcs) `v0.1.2`（含 SONIC 权重；**NVIDIA Open Model License**） |
+| **仿真** | mjlab 1.4.0 + MuJoCo / MuJoCo Warp 3.8.1；Python **≥3.11** |
 | **机器人** | Unitree G1 形态（任务资产与 SONIC 契约） |
-| **开源边界** | **已开源** 代码 + 4 个 release checkpoint；ViBe 视觉与 student 蒸馏 **未发布** |
+| **开源边界** | **已开源** 代码 + 6 个 release checkpoint；ViBe 视觉与 student 蒸馏 **未发布** |
 
 ## 流程总览
 
 ```mermaid
 flowchart TB
   subgraph base [冻结基座]
-    S[SONIC WBC<br/>motion tracking]
+    S[冻结 SONIC 或 SuperMimic]
   end
   subgraph adapt [ORCS 后训练]
     L[零初始化 LoRA adapter]
@@ -80,6 +85,7 @@ flowchart TB
   L --> P
   R --> tasks
   P --> tasks
+  P --> BK[BicycleKick 仿真任务]
   tasks -.->|roadmap| ST[Student 蒸馏<br/>机载感知]
 ```
 
@@ -87,8 +93,8 @@ flowchart TB
 
 ### 1. Adapt, don't retrain
 
-- 每个任务在构造时 **bit-exact** 复现冻结 SONIC（`play <task> --agent initial` 可验）。
-- PPO 只更新 **LoRA adapter**；`policy` / `tokenizer` 通道保持 SONIC 契约。
+- 每个任务在构造时 按作者设计以零初始化 adapter 复现所选冻结基座（`play <task> --agent initial` 可验）。
+- PPO 更新任务适配器而非基座；SONIC 和 SuperMimic 分别使用各自的观测/动作 profile，critic 仍训练。
 
 ### 2. 特权放在哪里
 
@@ -105,6 +111,8 @@ flowchart TB
 | `Orcs-Dodge-AdaptSonic` | 全身躲球 | 生成 nominal stand（**无外部运动集**） |
 | `Orcs-PerLoco-*-AdaptSonic` | 地形高度扫描 locomotion | GRAIL / OmniRetarget |
 | `Orcs-Uolm-AdaptSonic` | 物体 loco-manipulation | 重建人体-物体运动 |
+| `Orcs-PerLoco-EgoHtr-AdaptSonic` | 地形动作 | EgoHTR → UMR 重定向 |
+| `Orcs-BicycleKick-AdaptSuperMimic` | 仿真翻身踢球 | 需单独取得 BONES-SEED 参考片段 |
 | `*-Smpl` 变体 | SMPL command space | `orcs-pseudo-retarget` seed |
 
 缺数据时任务 **优雅跳过**：检查 `orcs.SKIP_REASON`。
@@ -115,38 +123,28 @@ flowchart TB
 sequenceDiagram
     autonumber
     actor U as 开发者
-    participant Setup as scripts/setup/<br/>sync_dependencies.sh
-    participant HF as HF lkrajan/orcs
+    participant Setup as sync_deps.sh 与 sync_data.sh
+    participant CLI as mjlab play 或 train
     participant Reg as orcs.registration
-    participant Play as play CLI
-    participant Train as train CLI
-    participant MJ as mjlab env
-    participant RL as RSL-RL PPO
-    U->>Setup: uv pip install -e . + 钉死 mocke/rsl_rl
-    U->>Reg: import orcs（检查 SKIP_REASON）
-    opt release 试玩
-        U->>HF: download_released_models.sh
-        U->>Play: play Orcs-Dodge-AdaptSonic --agent release
-        Play->>MJ: 加载 SonicWithAdapterModel actor
-        MJ-->>U: native viewer rollout
+    participant Core as core/bases.py 与 core/rl.py
+    participant HF as release.json 与 Hugging Face
+    U->>Setup: 按任务准备依赖与参考运动
+    U->>CLI: 选择任务与 agent 配置
+    CLI->>Reg: 通过 mjlab.tasks 插件注册任务
+    Reg->>Core: 按任务行选 profile 与适配器
+    opt play 使用 release
+        CLI->>HF: 核对版本和兼容性后取 checkpoint
     end
-    opt 训练
-        U->>Train: train Orcs-Uolm-AdaptSonic --env.scene.num-envs 4096
-        Train->>RL: 不对称 actor-critic + LoRA
-        RL->>MJ: 并行仿真步
-        MJ-->>Train: checkpoint.pt
-    end
+    CLI->>Core: rollout 或 PPO 训练
+    Core-->>U: 仿真回放或保存 checkpoint
 ```
 
 ## 工程实践
 
-| 项 | 要点 |
-|----|------|
-| **安装顺序** | `sync_dependencies.sh` 必须 **最后** 执行，否则 PyPI 会覆盖 `mocke`/`rsl_rl` fork → `SonicWithAdapterModel` 丢失 |
-| **快速试玩** | `play Orcs-Dodge-AdaptSonic --agent release --viewer native`（无需 PerLoco 数据） |
-| **PerLoco** | `uv pip install -e ".[perloco]"` + `perceptive_locomotion.sh`；需 **SMPL-X 许可** 模型 |
-| **路径** | `ORCS_DATA_ROOT` / `ORCS_DEPS_ROOT` / `ORCS_RELEASE_ROOT` 覆盖数据与 HF 缓存 |
-| **许可** | 代码 BSD-3；**公开发布 ckpt 含 SONIC → NVIDIA Open Model License** |
+- 固定 [代码提交](https://github.com/lok-i/orcs/tree/5e2fbab94fe59e96336470ea97ab769fbf2d080b) 与 [v0.1.2 权重修订](https://huggingface.co/lkrajan/orcs/tree/8d981569b20e09178d687faa8b2eed5d2a3fb96c)。当前 README 用 `sync_deps.sh` 与 `sync_data.sh`，不沿用历史安装命令。低依赖路径可选 `--no-smpl`，不保证全部任务可用。
+- 选择不需要外部运动集的 `play Orcs-Dodge-AdaptSonic --agent release --viewer native` 作为上游仿真入口。有数据才能注册的任务，按 `orcs.registration.SKIP_REASON` 和任务文档排查。SuperMimic 有 robot-space 任务变体；`-Smpl` 变体仍用 SONIC。
+- 同 rank 不等于同容量：作者文档的 r16 对照约为 SONIC 23 万、SuperMimic 12.4 万 LoRA 参数。在比较基座时还要固定场景、种子、奖励和探索噪声。
+- 代码为 BSD-3-Clause；权重中含不同上游模型，SONIC、SuperMimic 和参考运动按各自许可证，不以代码许可证覆盖。仅静态核对源码入口/清单，未加载权重、训练或上机。
 
 ## 局限与风险
 
@@ -176,5 +174,5 @@ sequenceDiagram
 ## 推荐继续阅读
 
 - [ORCS ethos（设计哲学）](https://github.com/lok-i/orcs/blob/main/docs/ethos.md)
-- [Perceptive locomotion 设置](https://github.com/lok-i/orcs/blob/main/docs/perceptive_locomotion.md)
+- [Perceptive locomotion 设置](https://github.com/lok-i/orcs/blob/5e2fbab94fe59e96336470ea97ab769fbf2d080b/docs/tasks/perloco.md)
 - [ViBe arXiv:2609.09918](https://arxiv.org/abs/2609.09918)

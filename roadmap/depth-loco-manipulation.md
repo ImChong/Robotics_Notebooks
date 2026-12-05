@@ -87,6 +87,8 @@ flowchart LR
 - 对比"上身固定 / 上身随机动作"两种课程下，下身策略的抗扰能力
 
 ### 推荐读什么
+
+- [ORCS](../wiki/entities/orcs.md) — 在 SONIC 或 SuperMimic 冻结基座上做特权 LoRA 后训练，核对仿真真值与部署观测的边界。
 - [运动基座与全身跟踪（loco-manip 161 分类）](../wiki/overview/loco-manip-161-category-01-motion-base-wbt.md) 与 [上身接口](../wiki/overview/loco-manip-161-category-02-upper-body-interface.md)
 - [MPC-WBC 集成](../wiki/concepts/mpc-wbc-integration.md)
 - [HOMIE](../wiki/entities/paper-loco-manip-161-040-homie.md) 与 [FALCON](../wiki/entities/paper-loco-manip-161-109-falcon.md) — 上下身解耦锚点
