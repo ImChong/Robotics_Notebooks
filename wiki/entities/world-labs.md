@@ -16,6 +16,7 @@ related:
   - ../concepts/video-as-simulation.md
   - ./nvidia-omniverse.md
   - ../comparisons/spark-vs-aholo-web-3dgs-renderers.md
+original: ../../sources/sites/worldlabs-ai.md
 sources:
   - ../../sources/sites/worldlabs-ai.md
   - ../../sources/sites/worldlabs-docs.md
@@ -23,7 +24,7 @@ sources:
   - ../../sources/blogs/worldlabs_functional_taxonomy_world_models.md
   - ../../sources/blogs/worldlabs_atlas_omni_world_model.md
   - ../../sources/blogs/worldlabs_spark_2_0_streaming_3dgs.md
-summary: "World Labs 是公开以「空间智能」与三维世界模型为主线的公司与产品团队：首款产品 Marble（2025-11 GA，文档+World API）从多模态输入生成可导出 3D 世界；2026 年发布 omni 底座 Atlas（早期访问）；并开源 Spark（Web 端 3DGS 渲染栈）。"
+summary: "World Labs 是公开以「空间智能」与三维世界模型为主线的公司与产品团队：首款产品 Marble（2025-11 GA，文档+World API）从多模态输入生成可导出 3D 世界；2026 年发布 omni 底座 Atlas（附 Web 应用与云端 API）；并开源 Spark（Web 端 3DGS 渲染栈）。"
 ---
 
 # World Labs（空间智能与世界生成）
@@ -39,7 +40,7 @@ summary: "World Labs 是公开以「空间智能」与三维世界模型为主�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | Marble | Marble world model | 首款产品：多模态生成持久 3D 世界（SaaS + API） |
-| Atlas | Atlas omni world model | 2026-09 公开的多模态自回归扩散底座（早期访问） |
+| Atlas | Atlas omni world model | 2026-09 公开的多模态自回归扩散底座（附 Web 应用与云端 API） |
 | Spark | Spark 3DGS renderer | 开源 Web 3DGS 栈；Marble 站点与导出推荐运行时 |
 | 3DGS | 3D Gaussian Splatting | Marble / Atlas 的高保真场景表征 |
 | API | Application Programming Interface | World API（platform.worldlabs.ai）付费生成 |
@@ -56,23 +57,27 @@ summary: "World Labs 是公开以「空间智能」与三维世界模型为主�
 |------|------|------|
 | **Marble** | 浏览器产品 + World API | 2025-11-12 GA。文/图/多图/视频/Chisel → 可编辑世界；导出 SPZ/PLY、collider、HQ mesh。能力与门禁见 [Marble 实体页](./marble-world-model.md) 与 [docs.worldlabs.ai](https://docs.worldlabs.ai/) |
 | **Marble Labs** | 教程与案例站 | Showcase、生产向案例与文档/教程入口 |
-| **Atlas** | omni 世界模型 | **多模态自回归扩散 Transformer**；统一相机可控生成、稀疏 3D 重建、时空仿真与 Real-to-Sim 机器人传感器 rollout；**早期访问**，详见 [Atlas 实体页](./atlas-world-model.md) |
+| **Atlas** | omni 世界模型 | **多模态自回归扩散 Transformer**；统一相机可控生成、稀疏 3D 重建、时空仿真与 Real-to-Sim 机器人传感器 rollout；Web 应用包括 Viewfinder，另有云端 API；详见 [Atlas 实体页](./atlas-world-model.md) |
 | **Spark** | 开源 3DGS 渲染器 | 基于 **THREE.js** 与 **WebGL2**；2.0 的 LoD splat 树、**.RAD** 流式与 splat 分页见 [Spark 实体页](./spark-3dgs-renderer.md) 与 [Spark 2.0 博客归档](../../sources/blogs/worldlabs_spark_2_0_streaming_3dgs.md) |
 
 ## 团队背景（仅记录公开 About 页表述）
 
 公开 **About** 页列出的联合创始人包括 **Fei-Fei Li、Justin Johnson、Christoph Lassner、Ben Mildenhall**（姓名与顺序以官网为准）。融资与商业条款以官方新闻稿与监管披露为准，本页不作摘录。
 
-## 机制与架构图
+## 核心原理与架构图
 
 ```mermaid
 flowchart LR
     Input["多模态输入 (文 / 图 / 多图 / 视频 / Chisel)"] --> Marble["Marble (浏览器产品 + World API + Marble Labs)"]
-    Input --> Atlas["Atlas (omni 多模态自回归扩散 Transformer, 早期访问)"]
+    Input --> Atlas["Atlas (omni 多模态自回归扩散 Transformer, 云端产品与 API)"]
     Marble -->|"导出 SPZ / PLY / collider / HQ mesh"| Render["Spark (开源 Web 3DGS 渲染器: THREE.js + WebGL2 + LoD + .RAD 流式)"]
     Atlas -->|"相机可控生成 / 稀疏 3D 重建 / Real-to-Sim rollout"| Render
     Render --> Media["可编辑、可组合、可导出的 3D 空间媒介"]
 ```
+
+## 工程实践
+
+- Viewfinder 交互、Atlas API 开发和 Spark 浏览分别对应编辑、生成与渲染。接机器人仿真前按任务验证尺度、碰撞几何和物性，不把导出可见资产当成物理校准。
 
 ## 常见误区或局限
 

@@ -18,6 +18,7 @@ related:
   - ./paper-sa-2607-06401-a-definition-and-roadmap-for-world-models.md
   - ../concepts/video-as-simulation.md
   - ../concepts/sim2real.md
+original: ../../sources/blogs/worldlabs_marble_world_model.md
 sources:
   - ../../sources/blogs/worldlabs_marble_world_model.md
   - ../../sources/blogs/worldlabs_functional_taxonomy_world_models.md
@@ -30,6 +31,10 @@ summary: "Marble 是 World Labs 首款多模态世界模型产品（2025-11-12 G
 # Marble（World Labs 多模态世界模型）
 
 **Marble** 是 [World Labs](./world-labs.md) 的首款产品：用多模态世界模型从文本、图像、视频或粗 3D 布局生成 **可编辑、可扩展、可组合** 的持久 3D 世界，再导出高斯 splat / mesh / 视频。2025-11-12 [GA 博客](https://www.worldlabs.ai/blog/marble-world-model) 起对全员开放；创作者走 [marble.worldlabs.ai](https://marble.worldlabs.ai/)，说明走 [docs.worldlabs.ai](https://docs.worldlabs.ai/)。
+
+## 一句话定义
+
+Marble 把多模态输入生成可编辑的三维外观资产，可分别导出高斯场景与网格。
 
 ## 英文缩写速查
 

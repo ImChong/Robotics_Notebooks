@@ -3,7 +3,11 @@
 type: entity
 tags: [world-models, spatial-intelligence, generative-ai, 3dgs, 3d-reconstruction, real-to-sim, diffusion, transformer]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-05
+original:
+  - ../../sources/blogs/worldlabs_atlas_omni_world_model.md
+  - ../../sources/sites/worldlabs-atlas-viewfinder.md
+  - ../../sources/repos/worldlabs-atlas-skills.md
 related:
   - ./world-labs.md
   - ./marble-world-model.md
@@ -15,10 +19,12 @@ related:
   - ./paper-phi-wm-acteffect.md
   - ./paper-lpwm.md
 sources:
+  - ../../sources/sites/worldlabs-atlas-viewfinder.md
+  - ../../sources/repos/worldlabs-atlas-skills.md
   - ../../sources/blogs/worldlabs_atlas_omni_world_model.md
   - ../../sources/sites/worldlabs-ai.md
   - ../../sources/blogs/wechat_tencent_world_model_questions_2026-09-05.md
-summary: "Atlas 是 World Labs 2026 年发布的 omni 世界模型：多模态自回归扩散 Transformer，以 3D spatial context 统一相机可控生成、稀疏视角重建、时空仿真与文生图；将驱动 Marble 等产品，截至入库日为合作伙伴早期访问、未公开权重。"
+summary: "Atlas 是 World Labs 2026 年发布的 omni 世界模型：多模态自回归扩散 Transformer，以 3D spatial context 统一相机可控生成、稀疏视角重建、时空仿真与文生图；将驱动 Marble 等产品，提供 Viewfinder 与云端 API，未公开权重。"
 ---
 
 # Atlas（World Labs omni 世界模型）
@@ -41,7 +47,7 @@ summary: "Atlas 是 World Labs 2026 年发布的 omni 世界模型：多模态�
 
 - **「世界模型」的 3D omni 样本**：与仓库内大量 **像素视频 rollout** 或 **状态动力学 RWM** 不同，Atlas 把 **相机几何、深度图与 splat 点云** 放进同一序列生成框架，是观察 **空间智能 + 生成式重建/仿真合一** 的产业参照。腾讯科技 2026-09-05 访谈把它与 [LpWM](./paper-lpwm.md) / [ActEffect](./paper-phi-wm-acteffect.md) 并列，说明同一词下产品、稀疏 JEPA 与训练反馈器并不互替。
 - **机器人 Real-to-Sim 叙事**：博客展示用手机短视频重建大场景，再沿规划路径生成 **机载 RGB+depth**；与 [Video-as-Simulation](../concepts/video-as-simulation.md) 共享「用生成模型补观测」动机，但强调 **显式 3D 与传感器一致 rollout**。
-- **与 Marble / Spark 产品链闭合**：重建输出为 **3D Gaussian splats**，与 [Spark](./spark-3dgs-renderer.md) 渲染栈及 Marble 资产格式对齐；Atlas 定位为 **未来 Marble 等产品的模型底座**（早期访问阶段）。
+- **与 Marble / Spark 产品链闭合**：重建输出为 **3D Gaussian splats**，与 [Spark](./spark-3dgs-renderer.md) 渲染栈及 Marble 资产格式对齐；Atlas 定位为 **未来 Marble 等产品的模型底座**。
 
 ## 流程总览
 
@@ -93,17 +99,60 @@ flowchart TB
 
 ## 工程实践
 
-| 项目 | 状态（截至 2026-09-02） |
+| 项目 | 状态（截至 2026-12-05） |
 |------|-------------------------|
-| **公开 API / 权重** | 博客 **early access**，需向 World Labs 申请；**无** GitHub / HF 链接 |
+| **公开 API / 权重** | Web 应用和云端 API 已有公开入口；需登录或配置项目凭证；无模型权重 |
 | **输出格式** | 2D 帧/视频；**点云**；**3D Gaussian splats**（与 Marble 一致） |
 | **重建输入** | 普通手机视频即可（博客示例 24 帧重建大场景）；多机位 reframing 约 3–5 相机 |
 | **评测** | 相机跟随：第三方人工偏好；重建：多 benchmark 对专用开源模型 **更低误差**（见博客图表） |
 | **Scaling** | 官方称随预训练算力提升持续改进 |
 
+### Viewfinder：单图空间外扩到可浏览资产
+
+[Viewfinder](https://atlas.worldlabs.ai/workflows/viewfinder/new) 是 Atlas 的交互工作流，不是新论文或独立模型。先估计照片的相机与深度，在可见空地里摆放新相机；Atlas 沿新相机生成图像和深度，操作者可以剔除视图间不一致的结果，再扩展下一轮。最后可以渲染相机路径，也可以把保留的带位姿 RGBD 帧重建成 SPZ。官方 [陶艺工作室例子](../../sources/repos/worldlabs-atlas-skills.md) 用原图加九个生成视角输出 200 万个 splat，拟合约 18 分钟；不是截图实例的测速。
+
+```mermaid
+flowchart LR
+    img["原始照片"] --> pose["估计相机与深度"]
+    pose --> novel["选目标相机，生成新视角 RGBD"]
+    novel --> check["检查视图重叠、深度和冲突"]
+    check -->|"补覆盖面"| novel
+    check --> video["相机路径渲染"]
+    check --> splat["拟合 SPZ 高斯场景"]
+    splat --> view["浏览器渲染外观"]
+    splat --> mesh["可选网格和碰撞代理"]
+```
+
+**渲染与碰撞分开验收。** 3DGS 表示外观，并不自带碰撞；Atlas 网格任务从可见表面提取网格，也可另输出拟合碰撞盒 GLB。先用源图、补拍图或量测检查坐标尺度、地面连续性、窄口净空和碰撞代理边界，再考虑导入仿真。挡住相机的门后区域是推断，不是已扫描或可安全通行的空间。浏览器渲染已导出场景和 Frameboy 云端生成实时预览也不是同一条链路。
+
+### 官方客户端示例时序
+
+对应官方 `atlas-splats` 的 CLI 调用与请求 JSON；不推测 Viewfinder 私有实现。下图未在本次实际发起生成或下载。
+
+```mermaid
+sequenceDiagram
+    participant User as 编辑者
+    participant CLI as World Labs CLI
+    participant API as Atlas API
+    participant Render as 浏览器或 Blender
+    User->>CLI: 提供一张参考图
+    CLI->>API: 上传后提交 images2PosedRGBD
+    API-->>CLI: 带位姿的 RGBD 资产
+    loop 分轮增加视角
+        CLI->>API: atlasGenerate 加目标相机与现有帧
+        API-->>CLI: 新视图与深度
+        User->>CLI: 保留一致的帧
+    end
+    CLI->>API: 提交 posedImages2Splats
+    API-->>CLI: 返回 operation ID
+    CLI->>API: 等待成功并下载产物
+    API-->>CLI: SPZ
+    CLI-->>Render: 加载导出的场景资产
+```
+
 ## 局限与风险
 
-- **未开源**：截至入库日无法复现训练或本地推理；商业与学术对比只能依赖博客披露与后续发布。
+- **开放边界**：官方客户端工作流、示例请求和 Spark 渲染器可查；未见 Atlas 模型权重、训练实现或 Viewfinder 应用源码。
 - **想象 vs 忠实**：少视角时模型用世界知识 **补全不可见区域**，不适合需要 **毫米级测绘** 的工业场景而不加足够观测。
 - **物理与接触**：生成式 RGB/depth/splat **不保证** 可执行动力学、接触约束或可证明安全；机器人训练仍须与解析仿真或真机闭环校验。
 - **与 Boston Dynamics Atlas 机器人无关**：本页指 World Labs **世界模型** 产品名，勿与 [人形硬件选型](../queries/humanoid-hardware-selection.md) 中的 Atlas 平台混淆。
@@ -122,6 +171,9 @@ flowchart TB
 - [GS-Playground（3DGS × 并行仿真）](./gs-playground.md)
 
 ## 参考来源
+
+- [Atlas Viewfinder 与 API 文档归档](../../sources/sites/worldlabs-atlas-viewfinder.md)
+- [官方客户端示例归档](../../sources/repos/worldlabs-atlas-skills.md)
 
 - [Atlas 技术博客归档](../../sources/blogs/worldlabs_atlas_omni_world_model.md)
 - [World Labs 官方站点归档](../../sources/sites/worldlabs-ai.md)

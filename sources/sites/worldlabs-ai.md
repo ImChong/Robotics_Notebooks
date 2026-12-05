@@ -5,6 +5,8 @@
 - **标题：** World Labs
 - **类型：** site / company / research product
 - **官方入口：** <https://www.worldlabs.ai/>
+- **核对范围：** 2026-12-05 官网首页及 About 正文，Atlas 产品页与官方产品和渲染器入口；表中较早的品牌材料为历史记录。
+- **通读：** 已完成
 - **入库日期：** 2026-05-16
 - **一句话说明：** 自称「空间智能（spatial intelligence）」公司与前沿 **世界模型** 研发方；公开叙事强调模型可 **感知、生成、推理并与 3D 世界交互**，覆盖叙事、设计到仿真类用例；首款面向创作者的产品为 **Marble**（浏览器内生成可漫游、可编辑的持久 3D 世界），并维护开源 **Spark** 3D Gaussian Splatting（3DGS）Web 渲染器（THREE.js + WebGL2）。
 - **与本次 ingest 的关系：** 作为 [`wiki/entities/world-labs.md`](../../wiki/entities/world-labs.md) 的原始资料锚点；与仓库内 [生成式世界模型](../../wiki/methods/generative-world-models.md)、[GS-Playground](../../wiki/entities/gs-playground.md) 等主题相邻（三维世界表征与 3DGS 管线），但 **Marble 侧重生成式 3D 内容与交互编辑**，不等同于具身论文里常见的「像素视频世界模型」定义。

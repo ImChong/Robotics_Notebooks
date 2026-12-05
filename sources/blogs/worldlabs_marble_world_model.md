@@ -4,6 +4,8 @@
 
 - **标题：** Marble: A Multimodal World Model
 - **类型：** blog
+- **核对范围：** 2026-12-05 复核官方 GA 正文，包括文图与视频输入、场景编辑、Chisel、扩展和组合、导出与产品入口。
+- **通读：** 已完成
 - **URL：** <https://www.worldlabs.ai/blog/marble-world-model>
 - **机构：** World Labs
 - **日期：** 2025-11-12（文内标注；GA 发布日）
