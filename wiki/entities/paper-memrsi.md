@@ -5,7 +5,7 @@ arxiv: "2611.36706"
 project: https://litong-liu.github.io/MemRSI/
 tags: [agent-memory, recursive-self-improvement, reinforcement-learning, meta, gatech, uiuc, stanford, nus]
 status: complete
-updated: 2026-12-04
+updated: 2026-12-05
 summary: "MemRSI 让多模态记忆管理器根据失败日志提出反馈与优化规则的修改，在固定读出评估下共同筛选继续训练后的策略和训练框架。"
 original:
   - ../../sources/papers/memrsi_arxiv_2611_36706.md
@@ -71,7 +71,9 @@ flowchart TD
 
 ## 实验与评测
 
-### 基线对比与消融
+以下汇总论文在 Mem-Gallery、MemEye、LoCoMo 及七个未见迁移设置上的报告结果（未核实训练源码，未复跑）。
+
+## 基线对比与消融
 
 | 比较 | 作者报告 | 解读 |
 |---|---|---|

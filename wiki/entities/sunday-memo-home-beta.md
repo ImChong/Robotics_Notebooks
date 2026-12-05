@@ -4,7 +4,7 @@ project_id: sunday-memo-home-beta
 project: https://www.sunday.ai/blog/beta
 tags: [sunday-robotics, home-robot, mobile-manipulation, laundry-folding, evaluation]
 status: complete
-updated: 2026-12-04
+updated: 2026-12-05
 summary: "Sunday Memo 家庭 Beta 将 ACT-2 叠衣与分类部署到 20 户家庭，披露任务时间口径的自主占比、人类接管、家庭偏好和整机评估流程。"
 original:
   - ../../sources/blogs/sunday_memo_beta_deployment_2026-12-03.md
@@ -67,6 +67,7 @@ flowchart LR
 - [机器人操作](../tasks/manipulation.md)
 - [AI 模型与智能体基准评测](../methods/ai-benchmark-evaluation.md)
 - [Robotics Solve 标准](../concepts/robotics-solve-standard.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)
 
 ## 参考来源
 

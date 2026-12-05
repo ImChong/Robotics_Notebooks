@@ -6,7 +6,7 @@ project: https://datamllab.github.io/LoopTitan/
 code: https://github.com/datamllab/LoopTitan
 tags: [mixture-of-experts, looped-models, llm, shanghai-ai-lab]
 status: complete
-updated: 2026-12-04
+updated: 2026-12-05
 summary: "LoopTitan 用独立参数的等预算深层对照拆解循环 MoE，区分参数复用、网络形状、优化器与额外计算对测试损失的贡献。"
 original:
   - ../../sources/papers/looptitan_arxiv_2611_34821.md
@@ -94,7 +94,9 @@ sequenceDiagram
 
 ## 实验与评测
 
-### 基线对比与消融
+以下汇总论文在 1.3B / 5B token 三项预算对齐、额外计算组及 LoopTitan-Base 对照上的测试集 BPB 结果（未复跑训练或权重推理）。
+
+## 基线对比与消融
 
 | 条件 | 论文结果 | 应如何解读 |
 |---|---|---|

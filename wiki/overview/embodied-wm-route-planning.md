@@ -2,7 +2,7 @@
 type: overview
 tags: [world-models, category-hub, survey, embodied-wm-six-routes]
 status: complete
-updated: 2026-08-25
+updated: 2026-12-05
 summary: "具身世界模型六路线 · 规划主导型 — 执行时在模型中试走，外部规划/验证裁决动作。"
 related:
   - ./embodied-wm-six-routes-technology-map.md

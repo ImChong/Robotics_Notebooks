@@ -5,12 +5,13 @@ doi: "10.3390/s21041468"
 venue: "Sensors 21(4):1468"
 tags: [autonomous-driving, reinforcement-learning, object-detection]
 status: complete
-updated: 2026-12-04
+updated: 2026-12-05
 summary: "Sensors 2021 把 Faster R-CNN 的障碍检测与 DDQN 的离散驾驶决策结合，在 GTA V 测试导航策略；94.06% 是图像分类准确率，不是驾驶成功率。"
 related:
   - ../methods/object-detection.md
   - ../methods/value-based-reinforcement-learning.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
+  - ../queries/robot-perception-stack-selection-loop.md
 sources:
   - ../../sources/papers/ddqn_faster_rcnn_driving_sensors_2021.md
 original:
@@ -92,6 +93,7 @@ flowchart LR
 - [目标检测](../methods/object-detection.md)：理解分类与边框的评价口径。
 - [基于价值的强化学习](../methods/value-based-reinforcement-learning.md)：对照 DQN、Double DQN 的目标计算。
 - [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：区分组件指标和任务指标。
+- [机器人视觉感知栈选型闭环知识链](../queries/robot-perception-stack-selection-loop.md)：对照 2D 目标检测与下游策略消费接口。
 
 ## 参考来源
 

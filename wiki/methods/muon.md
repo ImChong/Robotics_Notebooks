@@ -2,7 +2,7 @@
 type: method
 tags: [deep-learning, optimization, muon, orthogonalization, llm-training, transformer, moonshot]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-05
 summary: "Muon 对隐藏层 2D 权重先做 SGD-momentum，再用 Newton–Schulz 迭代近似正交化更新方向；原始提出为博客+代码，Moonshot 在 arXiv:2502.16982 证明其可扩展至 Billion-scale LLM 并约 2× 计算效率。"
 related:
   - ./adamw.md
@@ -15,6 +15,7 @@ related:
   - ../concepts/transformer.md
   - ../concepts/deep-learning-foundations.md
   - ../concepts/feature-space-gradient-descent.md
+  - ../entities/paper-looptitan.md
 sources:
   - ../../sources/blogs/muon_keller_jordan_2024.md
   - ../../sources/blogs/kexue_fm_momentum_feature_gradient_descent_11875.md
@@ -140,6 +141,7 @@ flowchart LR
 - [karpathy/autoresearch](../entities/karpathy-autoresearch.md)
 - [Transformer](../concepts/transformer.md)
 - [Feature-Space Gradient Descent](../concepts/feature-space-gradient-descent.md)
+- [LoopTitan](../entities/paper-looptitan.md) — 循环 MoE 预算对齐对照（在 AdamW 与 Muon 下拆分残差缩放、网络形状与参数复用贡献）
 
 ## 参考来源
 

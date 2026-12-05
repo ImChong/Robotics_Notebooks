@@ -2,7 +2,7 @@
 type: method
 tags: [imitation-learning, privileged-training, dagger, teacher-student, sim2real]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-05
 summary: "飞书 Know-How 模块：Teacher-Student 用仿真特权信息训练教师，再蒸馏或 DAgger 聚合数据训练可部署学生，缓解 BC 分布偏移与 sim2real 观测差距。"
 related:
   - ./multi-expert-distillation.md
@@ -15,6 +15,7 @@ related:
   - ../overview/humanoid-rl-motion-control-methods.md
   - ../entities/paper-humanoid-touch-dream.md
   - ../entities/paper-cts-concurrent-teacher-student-locomotion.md
+  - ../entities/paper-pivot-cooperative-humanoid-transport.md
 original:
   - ../../sources/papers/dagger_reading_arxiv_1011_0686.md
   - ../../sources/papers/learning_by_cheating_arxiv_1912_12294.md
@@ -126,6 +127,7 @@ flowchart LR
 - [HTD 解耦 WBC](../entities/paper-humanoid-touch-dream.md) — 开源 BC 250k → DAgger 至 600k 的 G1 下肢蒸馏日程
 - [CTS 并发 Teacher–Student](../entities/paper-cts-concurrent-teacher-student-locomotion.md) — 单阶段 PPO 联合优化（Legbot Lab 工程扩展）
 - [Fault-Tolerant Locomotion](../entities/paper-fault-tolerant-locomotion.md) — 单阶段非对称 actor–critic + latent-alignment（对照两阶段蒸馏）
+- [PIVOT](../entities/paper-pivot-cooperative-humanoid-transport.md) — 双人形机器人协同搬运：特权 PPO 教师 + DAgger 蒸馏、VR 物理重放与真机遥操作联合训练视觉学生
 
 ## 参考来源
 
