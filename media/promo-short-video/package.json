@@ -1,0 +1,9 @@
+{
+  "name": "promo-short-video",
+  "private": true,
+  "type": "module",
+  "description": "Robotics_Notebooks 竖屏宣传短视频脚本、配音试听与实站素材采集工程",
+  "dependencies": {
+    "playwright-core": "1.63.0"
+  }
+}
