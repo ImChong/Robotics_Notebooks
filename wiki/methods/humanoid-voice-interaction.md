@@ -20,6 +20,7 @@ related:
   - ../entities/humanoid-system-curriculum.md
   - ../queries/humanoid-voice-interaction-pipeline.md
   - ../entities/voicestudio.md
+  - ../entities/velvetvoice.md
 original:
   - ../../sources/papers/moshi-arxiv-2410-00037.md
   - ../../sources/papers/pace_persona_arxiv_2607_15579.md
@@ -116,7 +117,7 @@ flowchart LR
 |------|----------|
 | ASR | Whisper / 云 API；多说话人 **全场** 可用 [MOSS Transcribe Diarize](../entities/paper-moss-transcribe-diarize.md)（SATS）；**只听示教者/操作者**（有 ref 声纹）可用 [Xiaomi-CocktailASR-1](../entities/paper-xiaomi-cocktailasr-1.md)（TS-ASR + 拒识）；**长时会议/示教录音**（≤60 min 单次、联合转写 + 说话人 + 时间戳，MIT）可用 [Microsoft VibeVoice-ASR](../entities/microsoft-vibevoice.md)，偏离线整理而非 <1 s 短指令 |
 | NLU | 正则槽位 或 小 LLM |
-| TTS | 本地 eng/中文 TTS（如 Piper）；多引擎试验与 MCP 可对照 [VoiceStudio](../entities/voicestudio.md) |
+| TTS | 本地 eng/中文 TTS（如 Piper）；英语流式输出可对照 [VelvetVoice](../entities/velvetvoice.md) 的单路首包与批量吞吐；多引擎试验与 MCP 可对照 [VoiceStudio](../entities/voicestudio.md) |
 | 总线 | ROS 2 action / 宇树 SDK 服务 |
 | 状态机 | idle → listening → acting → speaking |
 
