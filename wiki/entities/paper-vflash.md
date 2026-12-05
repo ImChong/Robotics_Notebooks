@@ -4,10 +4,12 @@ title: "VFlash: Fast, Accurate Visual Planning via Flash Primitive Decoding / VF
 project_id: vflash
 arxiv: '2611.08449'
 project: https://research.nvidia.com/labs/lpr/vflash/
+code: https://github.com/NVlabs/Eagle/tree/main/Embodied/eaglevl/model/vflash
+code_scope: "Eagle Embodied 内的 VFlash 生成、训练和评测模块，不是 LocateAnything 对应子目录。"
 venue: "NVIDIA Technical Report 2026 / arXiv:2611.08449v1"
 tags: [paper, nvidia, visual-planning, robotics, autonomous-driving]
 status: complete
-updated: 2026-11-09
+updated: 2026-12-05
 related:
   - ./paper-locateanything.md
   - ../concepts/world-action-models.md
@@ -19,7 +21,7 @@ sources:
 summary: "VFlash 将完整视觉图元并行解码，并用视觉计划条件化机器人操作与驾驶策略。"
 ---
 
-# VFlash：通过闪速图元解码实现快速精准的视觉规划
+# VFlash：通过闪速图元解码实现快速精准的视觉规划 | VFlash: Fast, Accurate Visual Planning via Flash Primitive Decoding
 
 ## 一句话定义
 
@@ -97,7 +99,7 @@ flowchart TD
 - 框：不加回退时 Dense200 平均 F1 约降 20 点，IoU 0.95 处 F1 低于 AR。
 - 稠密点运动：WorldTrack FDE 增 15%，PWT 低 7–12%；约 25 倍仅为 H100 单次 rollout 的初步测量。
 - 延迟不含完整闭环；论文评测集中在仿真（MolmoSpaces、LIBERO 家族）和离线驾驶基准（NAVSIM、Waymo），未报告真机结果；条件编码不同使 62.6% → 70.2% 不能单归因于解码速度。
-- 仍需目标模型处理接受的图元以更新缓存和提取特征；代码与权重截至核对日未见专属入口。
+- 仍需目标模型处理接受的图元以更新缓存和提取特征；推理、训练和评测实现已公开，但官方说明目标模型与配套草稿模型的检查点待发布，不能直接复现论文的 GPU 与 Jetson 时延。
 
 ## 与其他工作对比
 
@@ -121,7 +123,26 @@ flowchart TD
 
 ## 源码运行时序图
 
-不适用：截至 2026-11-06，项目页代码按钮指向 Eagle/Embodied，该目录 README 是 LocateAnything，未找到可核实的 VFlash 专属运行入口或权重，不能用相关项目的流程替代源码分析。
+以 [Eagle Embodied 固定版本](https://github.com/NVlabs/Eagle/tree/06edcff802dbdd167d196c7a1c5b44929e07d951/Embodied) 的 VFlash Python 入口为准。该时序只描述公开视觉规划解码实现，论文专用 TensorRT 与下游 WAM 端到端环境未运行。
+
+```mermaid
+sequenceDiagram
+    participant U as 评测请求
+    participant M as 目标 VLM
+    participant D as 匹配的 VFlash drafter
+    participant S as 图元结构校验
+    U->>M: 加载目标模型和输入图像指令
+    M->>D: 绑定草稿检查点并核对权重和分词器指纹
+    M->>D: 提供视觉文本上下文
+    D-->>M: 草拟短文本块
+    M->>M: 验证文本块
+    M->>D: 确定图元类型及长度后请求整块坐标
+    D->>S: 一次生成所有坐标位置
+    S-->>M: 提交结构合法图元或按配置回退
+    M-->>U: 更新缓存并返回计划和生成统计
+```
+
+公开仓库提供训练脚本、结构化推理和机器人 3D 评测入口；官方文档仍标注 target 与 drafter 检查点待发布。CPU 验证只覆盖图元调用解析（4 个合成输入通过），没有跑 GPU 推理、仿真操作或真机。
 
 ## 参考来源
 

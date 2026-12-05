@@ -9,6 +9,11 @@
 - **通读：** 已完成
 - **核对范围：** 2026-11-06 下载 PDF 并用 pdftotext 通读正文（摘要、§1 引言、§2 方法、§3 实验含表 1–8 与图 3–5、§4 相关工作、§5 结论）及附录 A–F 的设置与延迟统计；图中的纯数值标注以正文和表格文字为准，未逐像素核对图。
 
+## 2026-12-05 复核
+
+- 核对 [28 页 arXiv v1 PDF](https://arxiv.org/pdf/2611.08449v1) 表 6–7 和延迟图；Jetson Thor 3,552.7 → 703.3 ms 为批大小 1 的模型流水线，70.2% 为 MolmoSpaces 四套件仿真等权成功率。
+- 公开源码见 [Eagle Embodied 固定版本](https://github.com/NVlabs/Eagle/tree/06edcff802dbdd167d196c7a1c5b44929e07d951/Embodied/document/vflash)，target/drafter 权重仍待发布，分别记录实现公开和权重公开。
+
 ## 核心摘录
 
 1. §1：DFlash 式轻量块扩散草稿模型一次前向预测整段 token，但贪心验证只接受到第一个与目标不一致处，`τ_ver` 常远低于块长；VFlash 以“结构合法即直接接受”取代该验证（式 2），文本仍保留目标验证。
