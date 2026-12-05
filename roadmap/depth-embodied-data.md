@@ -207,6 +207,7 @@ flowchart LR
 - 挑一类长尾失败（滑脱、遮挡、错抓），用生成式增强补 200 条，验证补的是不是模型真正缺的分布
 
 ### 推荐读什么
+- [训练数据从哪里来](../wiki/concepts/training-data-supervision-across-stack.md) — 语言模型数据工程的对照阅读：将候选生成、独立验收与留出评估分离；实验配方不直接迁移到机器人。
 - [Ego2Wrist](../wiki/entities/paper-ego2wrist.md) — 头戴视频到双腕视频与 HCC 筛选：验证合成视觉增量，同时保留真实数据流；尚无下游策略结果。
 - [DemoFoundry](../wiki/entities/paper-demofoundry-photorealistic-robot-data.md) — 以物理仿真提供动作监督，再用生成渲染补外观；对照仅仿真示范的训练效果。
 - [TouchTwin：真实触觉约束的数据增广](../wiki/entities/paper-touchtwin-2611-17619.md)：同步真实触觉与 MuJoCo 物理回放，扩充有力标签的示范。
