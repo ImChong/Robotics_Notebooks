@@ -408,5 +408,15 @@
   - `docs/main.js` 的 `setupMobileNavSheet()` 接入基于 `ResizeObserver(.header-inner)` 与 `MutationObserver`（`lang`/`data-ui`/异步 `#sponsorToggle`/导航文本）的内联行溢出与碰撞兜底守卫（`MIN_NAV_GAP = 12`），在窄宽或放大字号（如 `18px`）导致导航无法容纳时自动折叠为汉堡菜单并在回宽后关闭已开抽屉；
   - 新增 `tests/en-header-narrow-layout.test.cjs` 并同步 `tests/discovery-page.test.cjs`；通过 `npm run lint:js`、`npm run test:frontend`（301/301）及 headless Chrome 覆盖 `360px–1500px`（`index.html` 与 `discovery.html` 中英双语 × Tech/Classic 零重叠、`Discovery`→`GitHub` 间距 `58px–168px`）及 `18px` 根字号自动折叠验证。
 
+## 2026-12-05 路线章节收起留白（WebKit `<details>` + `content-visibility: auto`）修复与全站折叠排查
+
+- [x] **根因定位（WebKit 2.50.4 / Safari 26 同代引擎实测复现）**：`docs/style.css` 原在 `.roadmap-major-section:not([open])` 上设置 `content-visibility: auto; contain-intrinsic-size: auto 56px;`。原生 `<details>` 的折叠内容（`::details-content`）在关闭态已由浏览器 UA 默认以 `content-visibility: hidden` 跳过绘制；再对 `<details>` 自身在 `:not([open])` 切换 `content-visibility: auto`，在 WebKit 引擎下会导致章节展开后（如「这条路径怎么用」`1754px`）再次收起时，内容不再绘制但 `<details>` 盒子高度仍停留在展开前高度（`1754px` 而非 `47px`），在界面上表现为大块空黑占位并把后续阶段挤出视口，同时使「↑ 收起本章」滚动定位偏移。
+- [x] **修复与全站排查**：
+  - 移除 `docs/style.css` 中 `.roadmap-major-section:not([open])` 的 `content-visibility: auto` 与 `contain-intrinsic-size` 规则；
+  - 全局排查全站 12 个页面全部 `content-visibility`、`contain-intrinsic-size`、`<details>` 与自定义折叠组件：将 `.home-hub-row`（`<=860px`）、`.updates-day-list`、`.co-node-card` 3 处双值 `contain-intrinsic-size: auto <height>` 统一为 `auto none auto <height>`，避免离线状态约束行内宽度；
+  - 修复 `docs/main.js` 目录与 hash 跳转：`scrollToDetailHashTarget` 改用 `expandAncestorDetails(target)` 以覆盖嵌套 `<details>`（如 `selftest-answers`），`bindDetailTocEntryNavigation` 为 `.toc-entry[data-href]` 与同 hash `<a href="#...">` 再次点击补充祖先 `<details>` 展开与平滑定位；
+  - 新增 `tests/roadmap-collapse-layout.test.cjs`（禁止 `<details>` 及其派生物使用 `content-visibility: auto`、约束全站 `contain-intrinsic-size` 格式、JSDOM 验证目录/hash 展开与同 hash 重击），并更新 `docs/checklists/modern-web-guidance-optimization-v1.md`。
+- [x] **验证**：WebKit 2.50.4 实测 `roadmap.html` 章节点击 `<summary>` 与「↑ 收起本章」均可立即回缩至 `47px`（`1900px -> 47px` / `1849px -> 47px`），全站 `change-log.html`、`graph.html`、`index.html`、`hubs.html`、`discovery.html` 与 `detail.html` 折叠/展开在 WebKit 2.50.4 与 headless Chrome 均表现正常；通过 `npm run lint:js`、`npm run test:frontend`、`pytest` 与 `make ci-preflight`。
+
 
 

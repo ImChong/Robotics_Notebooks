@@ -1304,7 +1304,7 @@ a.hero-stat-num:focus-visible {
     padding-bottom: 10px;
     border-bottom: 1px solid var(--border);
     content-visibility: auto;
-    contain-intrinsic-size: auto 72px;
+    contain-intrinsic-size: auto none auto 72px;
   }
   .home-hub-row:last-child { border-bottom: none; padding-bottom: 0; }
   .home-hub-row-rank, .home-hub-row-type, .home-hub-row-degree { font-size: .78rem; }
@@ -1365,7 +1365,7 @@ a.hero-stat-num:focus-visible {
   padding: 0;
   --updates-badge-col-width: 3.25rem;
   content-visibility: auto;
-  contain-intrinsic-size: auto 280px;
+  contain-intrinsic-size: auto none auto 280px;
 }
 /* 超量日：预览 10 条；交互含再展开/展开全部/收起，视觉沿用 PR#1245 箭头+文案（非 btn-secondary） */
 .updates-day-actions {
@@ -4824,10 +4824,8 @@ button.home-wiki-heatmap-cell.is-active {
   /* 底部「收起本章」收起后 scrollIntoView 回到标题行，与全站锚点跳转同款头部避让 */
   scroll-margin-top: 96px;
 }
-.roadmap-major-section:not([open]) {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 56px;
-}
+/* 勿对 <details> 设 content-visibility: auto：关闭态 ::details-content 本身已由 UA 以 content-visibility: hidden 跳过绘制，
+   在 :not([open]) 上切换 content-visibility: auto 会触发 WebKit/Safari 收起后高度不回缩、残留大块空白的布局缺陷。 */
 .roadmap-major-section-summary {
   display: flex;
   align-items: center;
@@ -5396,7 +5394,7 @@ button.home-wiki-heatmap-cell.is-active {
   border-radius: 10px;
   background: var(--bg-alt);
   content-visibility: auto;
-  contain-intrinsic-size: auto 110px;
+  contain-intrinsic-size: auto none auto 110px;
 }
 .co-node-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
 .co-node-title { margin: 0; font-size: 1rem; line-height: 1.35; }

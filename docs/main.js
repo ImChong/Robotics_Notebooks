@@ -5488,21 +5488,46 @@
   function bindDetailTocEntryNavigation(tocContainer) {
     if (!tocContainer || tocContainer.dataset.tocEntryNavBound === '1') return;
     tocContainer.dataset.tocEntryNavBound = '1';
+    function decodeFragment(raw) {
+      if (!raw) return '';
+      try {
+        return decodeURIComponent(raw);
+      } catch {
+        return raw;
+      }
+    }
     tocContainer.addEventListener('click', function (event) {
       const innerLink = event.target.closest('a[href]');
       if (innerLink) {
         const href = innerLink.getAttribute('href') || '';
-        if (href && href.charAt(0) !== '#') return;
+        if (!href || href.charAt(0) !== '#') return;
+        const targetId = decodeFragment(href.slice(1));
+        const linkTarget = targetId ? document.getElementById(targetId) : null;
+        if (linkTarget) {
+          expandAncestorDetails(linkTarget);
+          const currentHash = decodeFragment(window.location.hash.replace(/^#/, ''));
+          if (currentHash === targetId) {
+            event.preventDefault();
+            if (typeof linkTarget.scrollIntoView === 'function') {
+              linkTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            notifyTocSpyScrollSync();
+          }
+        }
+        return;
       }
       const entry = event.target.closest('.toc-entry[data-href]');
       if (!entry) return;
       const sectionHref = entry.getAttribute('data-href') || '';
       if (!sectionHref || sectionHref.charAt(0) !== '#') return;
       event.preventDefault();
-      const targetId = sectionHref.slice(1);
-      const target = document.getElementById(targetId);
-      if (target && typeof target.scrollIntoView === 'function') {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const targetId = decodeFragment(sectionHref.slice(1));
+      const target = targetId ? document.getElementById(targetId) : null;
+      if (target) {
+        expandAncestorDetails(target);
+        if (typeof target.scrollIntoView === 'function') {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       }
       history.replaceState({}, '', sectionHref);
       notifyTocSpyScrollSync();
@@ -5628,9 +5653,7 @@
       node.classList.remove('detail-hash-target');
     });
     target.classList.add('detail-hash-target');
-    var roadmapFold =
-      typeof target.closest === 'function' ? target.closest('details.roadmap-major-section') : null;
-    if (roadmapFold) roadmapFold.open = true;
+    expandAncestorDetails(target);
     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     window.setTimeout(function () {
       target.classList.remove('detail-hash-target');

@@ -10,7 +10,7 @@
 
 - `star-history.html`：已移出阻塞 `<head>` 的 `vendor/plotly.min.js`，改为 `<link rel="preload" as="script">` + `ensurePlotly()` 按需加载，`wiki-activity.json` 延后至节点视图获取。
 - `sponsor.js?v=2`：全站 11 个含顶栏页面已启用 `defer`。
-- `style.css`：已应用 `color-scheme`、`color-mix()`、同文档 `document.startViewTransition()`、`scrollbar-gutter: stable`、`scrollbar-color` / `scrollbar-width`、`text-wrap: balance/pretty`、`:where(...) :focus-visible`、`prefers-reduced-motion`、`100dvh`、4 处 `content-visibility: auto`（`.home-hub-row` 窄屏、`.updates-day-list`、`.roadmap-major-section:not([open])`、`.co-node-card`）。
+- `style.css`：已应用 `color-scheme`、`color-mix()`、同文档 `document.startViewTransition()`、`scrollbar-gutter: stable`、`scrollbar-color` / `scrollbar-width`、`text-wrap: balance/pretty`、`:where(...) :focus-visible`、`prefers-reduced-motion`、`100dvh`、5 处 `content-visibility: auto`（`#home-hub-section`、`#detail-related` 等详情屏下区块、`.home-hub-row` 窄屏、`.updates-day-list`、`.co-node-card`，统一配 `contain-intrinsic-size: auto none auto <height>`；已移除 `.roadmap-major-section:not([open])` 以避免 WebKit/Safari `<details>` 收起后高度冻结留白）。
 - `manifest.json` & `theme-init.js`：图标全部自托管至 `docs/assets/icons/`；`theme-init.js` 与 `main.js` 按暗/亮/UI 风格动态同步 `<meta name="theme-color">`。
 - `graph.html`：搜索框 `#graph-search` 已处理 `compositionstart` / `compositionend` / `ev.isComposing`。
 - `kb-chat.js`：保持 0 处 `innerHTML`，全部 DOM 节点采用安全构建。
