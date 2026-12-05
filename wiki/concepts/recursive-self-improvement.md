@@ -241,3 +241,7 @@ flowchart LR
 - Kong et al., *AI for Auto-Research* — [arXiv:2605.18661](https://arxiv.org/abs/2605.18661)
 - Chen et al., *Recursive Self-Improvement in AI* — [arXiv:2607.07663](https://arxiv.org/abs/2607.07663) · [语料仓库](https://github.com/deepgrounding/recursive-self-improvement)
 - [Awesome RSI Methods 页](https://prism-shadow.github.io/awesome-rsi/#methods) — 按 artifact 筛选 agent 自进化文献
+
+## 视觉智能体：区分适配、资源留存与更新器改进
+
+[Vision in the Era of Agents](../entities/paper-vision-era-agents-rsi.md) 把任务内修订设为 L1，固定更新器带来的模型/框架资源留存设为 L2，把后轮实际使用修订后的更新器定义为 L3。这里的 L3 不要求元改写程序自身变化，亦不证明递归加速；因果判断需要匹配经验、计算预算和留出验证。
