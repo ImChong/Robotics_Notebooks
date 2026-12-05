@@ -567,6 +567,11 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-05] ingest | 气液两相流 VOF：界面输运与分层验收（原文待补）
+
+- 记录自由度FreeDof 教程的已核对部分，引用 Hysing 基准和 Basilisk 回归示例。
+- 微信全文未取得，缓存截止 §6.1；不作为全文收录完成。
+
 ## [2026-12-05] ingest | Atlas Viewfinder：单图空间外扩、SPZ 与碰撞代理
 
 - 复用已有 Atlas 节点，核对产品、API 和官方客户端案例，不重复建项。
