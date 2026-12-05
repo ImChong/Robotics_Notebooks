@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-05] ingest | 通读 PhysWord 原文与附录，复核代码开放状态和关联健康度
+
 ## [2026-12-05] ingest | 归档物理训练环境解读并复核 RoboFinals RL-Env
 
 ## [2026-12-05] ingest | 收录 Agentic Data Curation 与教师演示的数据闭环
