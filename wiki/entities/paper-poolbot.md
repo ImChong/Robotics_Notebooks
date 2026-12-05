@@ -6,7 +6,7 @@ project: https://alice-in-oven.github.io/PoolBot/
 code: https://github.com/Alice-in-oven/PoolBot
 tags: [paper, pku, humanoid, loco-manipulation, reinforcement-learning]
 status: complete
-updated: 2026-12-03
+updated: 2026-12-05
 summary: "PoolBot 把击球和站位联合规划，用行走策略到位后复检，再由残差策略执行击球；模拟 G1 清空 405/512 局。"
 original:
   - ../../sources/papers/poolbot_arxiv_2612_01696.md
@@ -69,23 +69,24 @@ flowchart TD
 
 ## 源码运行时序图
 
-官方 [`eval_heldout.sh`](https://github.com/Alice-in-oven/PoolBot/blob/56d3b7aec41f3d1e37160814834f4952be9f54be/scripts/eval_heldout.sh) 先执行 CPU 单测，再调用 [`run_rack8.py`](https://github.com/Alice-in-oven/PoolBot/blob/56d3b7aec41f3d1e37160814834f4952be9f54be/poolbot/run_rack8.py)；后者的仿真分支仍需未发布的权重。
+以 [官方固定版本的 `scripts/play.py`](https://github.com/Alice-in-oven/PoolBot/blob/3304f6880504e5b3c6db6a0c18b749951e193755/scripts/play.py) 为准。当前入口先启动 Isaac Lab，再加载游戏配置、三个策略检查点以及带前臂球杆的 G1 场景。进入仿真后由 `Game.step()` 推进各局状态，退出时先保存结果。旧版 `eval_heldout.sh` 并非当前版本入口。
 
 ```mermaid
 sequenceDiagram
-  participant S as eval_heldout.sh
-  participant T as test_rack8.py
-  participant R as run_rack8.py
+  participant P as scripts/play.py
   participant I as Isaac Lab
-  S->>T: CPU 检查规划器与场景驱动
-  T-->>S: 返回测试结果
-  S->>R: 指定三个检查点和留出起始编号
-  R->>I: 初始化仿真和随机球局
-  loop 各局并行推进
-    R->>I: 读状态并推进行走或击球
-    I-->>R: 反馈机器人和球状态
+  participant G as Game.step
+  participant R as 规划器
+  P->>I: 启动仿真并初始化 G1 与球桌
+  P->>G: 传入三份演员权重和有种子的布局
+  loop 直到所有局结束
+    P->>G: 推进控制步
+    G->>R: 按当前球位选球路及站位
+    G->>I: 走位并从实到姿态复检后执行击球
+    I-->>G: 返回物理状态并检测球稳定
   end
-  R-->>S: 写入 COMPLETED.json
+  G-->>P: 返回分局结果和逐杆记录
+  P->>P: 写入 result.json 与 shots.json，有轨迹则写 trajectory.npz
 ```
 
 ## 工程实践与评测
@@ -103,7 +104,7 @@ sequenceDiagram
 - 相比只用脚本击球，残差让闭环更准确；相比只学最终出球奖励，脚本先提供能稳定触球的轨迹。论文不证明任意桌具或硬件上的泛化。
 - 99 局因丢白球结束，其中 56 局出现在白球靠近台边、向台边击打的情况。直接改白球初速度的仿真对照漏掉了真实接触序列中的夹球现象。
 - 所有数据来自仿真真值和简化规则，无开球、可任意顺序进球、无对手；球杆固定于右前臂，只击白球中心，无真机或视觉闭环验证。
-- 发布评测代码、配置和结果记录，仓库代码为 MIT；尚未公开训练实现与三个策略权重，不能直接复跑 512 局。见[官方仓库归档](../../sources/repos/poolbot.md)。
+- 已公开 MIT 训练与整局评测代码、仿真配置和结果记录；[官方模型归档](https://huggingface.co/whatever2003/PoolBot/tree/43bad13af749b310ebec77c9922f268ecbc81a9d) 列出三份权重与两份击球起始状态。官方整局复现依赖 NVIDIA GPU、Isaac Sim 4.5.0、Isaac Lab 2.1.1；公开不等于本次已复跑。见[官方仓库归档](../../sources/repos/poolbot.md)。
 
 ## 结论
 
@@ -112,7 +113,7 @@ sequenceDiagram
 - 先做候选运动学筛选，实际到位后再复核。
 - 分开报告单次动作误差、整局成功和失败事件。
 - 用成对布局做模块消融，优先建模会触发不可逆失败的接触。
-- 将 CPU 合同检查与需要权重、物理环境的完整评测分开。
+- 较早版本的 CPU 接口检查不等于当前版本的 GPU 整局复现实验。先用少量布局核对记录，再跑四个 128 局批次。
 
 ## 关联页面
 
@@ -124,6 +125,7 @@ sequenceDiagram
 - [论文全文归档](../../sources/papers/poolbot_arxiv_2612_01696.md)
 - [官方项目页](../../sources/sites/poolbot.md)
 - [官方仓库](../../sources/repos/poolbot.md)
+- [官方预训练策略与起始状态](https://huggingface.co/whatever2003/PoolBot/tree/43bad13af749b310ebec77c9922f268ecbc81a9d)
 
 ## 推荐继续阅读
 
