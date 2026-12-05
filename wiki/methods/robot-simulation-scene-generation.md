@@ -2,7 +2,7 @@
 type: method
 tags: [robotics, simulation, data]
 status: complete
-updated: 2026-11-29
+updated: 2026-12-05
 summary: "将布局、资产、语义和任务约束编译为可重置、可执行、可复核的仿真场景。"
 sources:
   - ../../sources/papers/robocasa_scene_generation_reading_arxiv_2406_02523.md
@@ -57,6 +57,8 @@ flowchart LR
 碰撞与接触检查不能证明真机动力学一致；基于语言描述生成任务也不能代替明确定义成功条件。保真与生成速度需按目标任务选型。
 
 ## 关联页面
+- [USDCraft v2](../entities/paper-usdcraft-v2.md)：把对象部件的物理类型和连接编成可编辑程序，用 PhysX 动作测试区分仿真稳定与实际可交互。
+
 - [Kiln](../entities/paper-kiln.md)：用顶点预算与局部异步流整理视觉网格；关节、碰撞体及交互行为仍需独立验收。
 - [SimSure](../entities/paper-simsure.md)：将可导入、物性交付和针对机器人交互的行为验收分开，保留失败诊断与跨引擎验证口径。
 - [CodingDINO](../entities/paper-codingdino.md) — 用执行渲染反馈学习可编辑图形程序；适合作为视觉资产草案，仍需单独校验物理属性。

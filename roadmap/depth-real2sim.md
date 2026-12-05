@@ -87,6 +87,7 @@ flowchart LR
 - 复现一条端到端"扫描 → 数字孪生 → 仿真训练"的公开管线，记录重建质量对下游策略的影响
 
 ### 推荐读什么
+- [Agentic Geometric Perception](../wiki/entities/paper-agentic-geometric-perception.md)：检查按样本选工具与固定重建流程如何在三维几何上分工，后续物性和碰撞仍须验收。
 - [CRISP vs GS-Playground：Real2Sim 路线选型（接触动力学 vs 光真实感）](../wiki/comparisons/crisp-vs-gs-playground-real2sim.md) — 本阶段的核心选型页
 - [CRISP（Contact-guided Real2Sim）](../wiki/methods/crisp-real2sim.md) · [GS-Playground](../wiki/entities/gs-playground.md) — 两条维度的代表实现
 - [Flexion × Niantic × NVIDIA RGB Sim2Real 管线](../wiki/entities/flexion-niantic-nvidia-rgb-sim2real-pipeline.md) — 360° 扫描 → 3DGS+碰撞 mesh 的 NuRec 数字孪生 → Isaac Lab RGB 导航零样本真机
@@ -138,6 +139,7 @@ flowchart LR
 
 ### 推荐读什么
 
+- [USDCraft v2](../wiki/entities/paper-usdcraft-v2.md)：部件级物理类型与耦合、生成规则复用以及动作验收；不是单用视觉相似度判断资产质量。
 - [chemlab-assets](../wiki/entities/chemlab-assets.md) — 零件级关节、行为契约与可操作仿真资产。
 - [SimFoundry（模块化 Real2Sim 场景生成）](../wiki/entities/paper-simfoundry-real2sim-scene-generation.md) — Extraction/Generation/Augmentation 三阶段，物性与关节化的完整工程参考
 - [NeoWorld-Pro](../wiki/entities/paper-neoworld-pro.md)、[NeoWorld-3](../wiki/entities/paper-neoworld-3.md) 与 [NeoWorld-10K](../wiki/entities/dataset-neoworld-10k.md) — 用单体关节、场景碰撞和实际发布资产分层验收；物性估计不等于实测。

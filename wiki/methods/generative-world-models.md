@@ -2,7 +2,7 @@
 type: method
 tags: [world-models, generative-ai, simulation, video-generation, driving]
 status: complete
-updated: 2026-12-03
+updated: 2026-12-05
 related:
   - ../entities/paper-worldtrace-addressable-memory-video-world-models.md
   - ../entities/paper-lejepa.md
@@ -527,6 +527,10 @@ flowchart LR
 [World-T³](../entities/paper-world-t3.md) 以位姿索引的测试时训练记忆保存历史视觉特征，在有界上下文之外改善场景重访一致性；作者在 B200 上报告实时生成。
 
 ## 关联页面
+
+- [ABot-World-0.5](../entities/paper-abot-world-05.md)：对照视频世界模型在局部接触、多主体响应和长程记忆上随数据与容量变化的表现；不把逼真视频当成实机验证。
+
+- [Seoul World Model 2](../entities/paper-seoul-world-model-2.md)：按问题和地理资料选择街面或空中视角，生成情景视频；不构成物理仿真验证。
 
 - [WAMderer](../entities/paper-wamderer.md)：用相机射线与深度约束生成视频和轨迹一致性，指标不等同真机导航。
 - [MemE-WAM](../entities/paper-meme-wam.md)：高分辨保留近帧、压缩远帧，训练时监督历史表示以降低长程记忆开销。

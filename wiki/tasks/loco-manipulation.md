@@ -3,7 +3,7 @@ type: task
 tags: [loco-manipulation, humanoid, whole-body, manipulation, locomotion]
 status: complete
 summary: "Loco-Manipulation 关注机器人边移动边操作的全身协调问题。2025-2026 年的趋势正从分层控制扩展到生成模型、VLA 与触觉增强的统一全身感知控制。"
-updated: 2026-12-03
+updated: 2026-12-05
 original:
   - ../../sources/papers/humanoid_loco_manipulation_survey_reading_arxiv_2501_02116.md
 sources:
@@ -387,6 +387,8 @@ flowchart TD
 | **人类协作** | 共同搬运物体、人机交互 | Human-Humanoid Interaction (2026) |
 
 ## 关联页面
+
+- [ADLIB](../entities/paper-adlib.md)：快模块先修正当前全身动作，局部不再可行才让高层重选技能。
 
 - [RAPID](../entities/paper-rapid-humanoid-post-training.md)：用黑箱教师训练轻量全身学生并经人工纠正精炼；区分 LimX Oli 真机结果和仿真跨教师验证。
 

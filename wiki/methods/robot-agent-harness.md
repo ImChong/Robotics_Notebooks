@@ -79,6 +79,8 @@ SayCan 是“技能提议与可行性结合”的论文实例：对同一技能�
 
 ## 关联页面
 
+- [EviPilot](../entities/paper-evipilot.md)：用可执行工具与持久工作区复核视觉证据，区分静态问答后训练与闭环迁移评估。
+
 - [MemRSI](../entities/paper-memrsi.md)：在离线续训中迭代记忆写入的奖励归因与更新规则，保留固定读出评估；证据来自对话记忆，不等于真机 Harness 会自行改写。
 
 - [WB-RSI](../entities/paper-wb-rsi.md)：回合内执行受检技能与观测，跨部署轮次整合经实测验证的片段和失败防护。

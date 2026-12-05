@@ -2,7 +2,7 @@
 type: concept
 tags: [world-action-models, wam, vla, world-models, embodied-ai, survey]
 status: complete
-updated: 2026-11-29
+updated: 2026-12-05
 summary: "World Action Models（WAM）把环境前向预测与可执行动作生成耦合在同一具身策略里，以联合分布 p(o',a|o,l) 为对象，区别于纯反应式 VLA 与单独的世界模型；含 DreamWAM、FACT、Flex-π、LAWA、Dyna-2 与 Riemann-1.0（全因果动作优先）等实例。"
 related:
   - ../entities/paper-zeta0.md
@@ -534,6 +534,8 @@ flowchart TB
 - [DreamTrue：动作保真的机器人世界模型](../entities/paper-dreamtrue-action-faithful-world-model.md) — 用图像空间动作几何校准、反事实后训练和具身视频奖励改善动作—视频一致性。
 
 ## 关联页面
+
+- [SpecWAM](../entities/paper-specwam.md)：动作块整段起草后，在一次教师调用中同时算纠偏与重绘；应分开计算法和推理引擎的延迟收益。
 
 - [HOG-WAM](../entities/paper-hog-wam.md) — 以未来帧方向梯度直方图作为训练期结构监督，部署时保留动作路径。
 - [Entangle](../entities/paper-entangle-2611-28732.md) — 用人类示范视频作为上下文，对照跨任务与跨上下文的世界–动作联合泛化。
