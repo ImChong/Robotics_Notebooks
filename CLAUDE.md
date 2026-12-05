@@ -111,13 +111,13 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 - 静态站详情页渲染正常
 
 ## 节点健康度（ingest / wiki 改动必填）
-<`python3 scripts/report_health.py --changed` 的输出表格；未到 3 分须写缺项原因>
+<`python3 scripts/report_health.py --changed` 与显式直接关联 wiki 页路径的实测表格（含未改动关联页）；未到 3 分须写具体缺项原因>
 
 ## 验证截图
 <img alt="..." src=".cursor-artifacts/screenshots/<page>.png" />
 ```
 
-**ingest PR 必须在正文汇报每个涉及 wiki 页的健康度**（规范见 [ingest-workflow.md 步骤 8.5](schema/ingest-workflow.md)）。
+**ingest PR 必须在正文汇报入库页、变更页及全部直接关联 wiki 页的健康度**（含未改动页）；目标均为 3/3，低分须尽力修复，无法满分须逐页说明原因（规范见 [ingest-workflow.md 步骤 8.5](schema/ingest-workflow.md)）。
 
 ### 5.3 与 AGENTS.md / cloud-agent-pr-workflow.md 的关系
 

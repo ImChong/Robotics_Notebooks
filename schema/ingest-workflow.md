@@ -221,16 +221,25 @@ make ci-test       # 镜像 .github/workflows/tests.yml（含 pytest）
 
 ### 步骤 8.5：汇报节点健康度（ingest PR 必做）
 
-每个 ingest PR（新增 / 改写 wiki 页）的**正文必须列出本次涉及的每个 wiki 页的最终健康度**（0–3，判据见 `generate_link_graph.compute_health_score`：元数据 + 阅读骨架 + 原文通读，draft/stub 封顶）：
+每个 ingest PR（新增 / 改写 wiki 页）的**目标是入库页、本次改动的 wiki 页及入库页的所有直接关联 wiki 页均达到 3/3，正文必须逐页汇报最终健康度**（0–3，判据见 `generate_link_graph.compute_health_score`：元数据 + 阅读骨架 + 原文通读，draft/stub 封顶）。
+
+**直接关联页验收（每次 ingest 必做）：**
+
+- 以本次入库的主 wiki 页为起点（多篇入库则逐篇），收集其 frontmatter `related` 和正文「关联页面」中指向 `wiki/` 的实际页面，以及步骤 5 本次建立或更新的直接关联 wiki 页；按真实文件路径去重。未改动的存量关联页也必须检查，不因其未进入 git diff 而豁免。仅检查一跳直接关系，不递归扩展到关联页的关联页；外部链接、来源归档、路线和索引不属于本条的关联 wiki 页范围。
+- 先实测全部相关页面，凡低于 3/3 的页，须尽可能在同一 PR 内依据一手资料补齐缺项（包括必要的原文通读、阅读骨架和元数据），随后重跑；已经满分的页无需制造无意义的改动。不得删除有效关联、虚标通读或 status、编造内容来凑分。
+- 确实无法达到 3/3 时，在 PR 正文对应页面的「缺项」列写清实际缺项、具体阻碍（例如原文链接失效或全文不可访问）及已尝试的核对/修复；不得仅写「历史页」「未修改」或笼统的「待补充」。无法实测时明确列出未验证页面及原因，不得填猜测分数；未验证不等于达标。主入库页原文未读完仍须遵守步骤 1.6 的草稿要求。
+
+使用现有脚本实测，`--changed` 与显式路径分开运行：
 
 ```bash
-python3 scripts/report_health.py --changed   # 或显式列出页面路径
+python3 scripts/report_health.py --changed   # 本次变更页
+python3 scripts/report_health.py wiki/entities/<关联页>.md wiki/methods/<关联页>.md  # 替换为全部直接关联页实际路径（含未改动页）
 ```
 
-- 把输出的表格原样贴进 PR 正文「节点健康度」小节；
+- 把两次输出的表格合并、去重后贴进 PR 正文「节点健康度」小节，保留脚本输出的真实分数；标明哪些是未改动的直接关联页（可在表格外注明），未满分行补充具体原因；没有关联 wiki 页时明确说明；
 - 未到 3 分的页必须在「缺项」里说明原因（如原文无法获取），不得隐瞒或把 status 虚标为 complete；
 - 汇报的分数以提交前最后一次运行结果为准，后续改页须重跑。
-- **CI 强制**：Wiki Lint 会对本 PR 新增 / 改动 / 重命名的 wiki 页自行运行同一脚本（`report_health.py --check-pr-body`），比对正文表格。缺页、健康度单元格不是脚本输出的 `N/3`（如「预计 3/3」「未运行」）、分数与实测不符、未满分的行缺项列没写原因，都会失败；日志与 Step Summary 给出实测表格可直接粘贴，改 PR 正文会自动重跑。
+- **CI 强制**：Wiki Lint 会对本 PR 新增 / 改动 / 重命名的 wiki 页自行运行同一脚本（`report_health.py --check-pr-body`），比对正文表格。缺页、健康度单元格不是脚本输出的 `N/3`（如「预计 3/3」「未运行」）、分数与实测不符、未满分的行缺项列没写原因，都会失败；日志与 Step Summary 给出实测表格可直接粘贴，改 PR 正文会自动重跑。现有 CI 不自动扩展到未改动的关联页；其完整清单和实测结果仍是 ingest 必须提交的人工/agent 验收项，不能以 CI 通过代替。
 
 ### 步骤 9：记录日志到 `log.d/` 碎片（叙事，可选但推荐）
 
@@ -390,6 +399,7 @@ make log OP=ingest DESC="sources/papers/xxx.md — 简述覆盖的 wiki 页面�
 - 不要为了收集而收集 — 优先服务学习与研究主线
 - 不要在 ingest 时一次性做太多事 — 一次一条资料，深度到位再推进
 - **有项目页必先查源码是否开放**（步骤 2.5），再写 wiki 开源表述与 `sources/repos/` 归档
+- **每次 ingest 须检查入库页及全部直接关联 wiki 页健康度**（步骤 8.5）：目标均为 3/3，未满分须尽力修复并说明原因，未改动的关联页也须实测汇报。
 - **每次新 ingest 须核对已有纵深路线**（步骤 5.5）：对照 [`roadmap/README.md`](../roadmap/README.md) 确认是否符合 `roadmap/depth-*.md` 内容，符合则挂载到对应 Stage，无匹配则略过
 - 每次 ingest 用 `make log` 写一条 `log.d/` 碎片，不要遗漏；**不要**在 PR 里改 `catalog.md` / `log.md`
 - 提交前务必 `make ci-preflight` 做本地检查（派生 JSON 不入库）
