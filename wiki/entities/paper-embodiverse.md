@@ -5,7 +5,7 @@ arxiv: "2612.04362"
 project: https://embodiverse.github.io/
 code: https://github.com/MirroS-Lab/EmbodiVerse
 status: complete
-updated: 2026-12-04
+updated: 2026-12-05
 tags: [paper, benchmark, simulation, embodied-ai]
 summary: "以 143 种机器人形态、1,000 项仿真任务及部署扰动评测模型对陌生具身的适应能力。"
 original:
@@ -16,6 +16,7 @@ related:
   - ../methods/embodied-agent-benchmarking.md
   - ../methods/robot-policy-learning.md
   - ../concepts/simulation-evaluation-infrastructure.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
 ---
 
 # EmbodiVerse：面向开放世界机器人形态的通用物理智能评测 | EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments
@@ -97,6 +98,7 @@ sequenceDiagram
 - [具身智能体基准评测](../methods/embodied-agent-benchmarking.md)
 - [机器人策略学习](../methods/robot-policy-learning.md)
 - [仿真评测基础设施](../concepts/simulation-evaluation-infrastructure.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)
 
 ## 参考来源
 

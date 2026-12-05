@@ -5,7 +5,7 @@ arxiv: "2611.40972"
 code: https://github.com/AMAP-ML/DriveStreamBench
 tags: [amap, autonomous-driving, benchmark, video, vlm]
 status: complete
-updated: 2026-12-04
+updated: 2026-12-05
 summary: "DriveStreamBench 评测视觉语言模型能否在只看到当前及过去驾驶视频的条件下，按用户要求及时告警，并在事件未发生时保持静默。"
 original:
   - ../../sources/papers/drivestreambench_arxiv_2611_40972.md
@@ -116,6 +116,7 @@ sequenceDiagram
 - [AI 模型与智能体基准评测](../methods/ai-benchmark-evaluation.md)
 - [机器人视觉感知](../methods/robot-visual-perception.md)
 - [Generalist Action Critic](paper-generalist-action-critic.md)：驾驶候选动作评价，区别于本论文的监测输出。
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：对照具身与物理世界 VLM 的分层感知与流式评测口径。
 
 ## 参考来源
 

@@ -2,7 +2,7 @@
 type: method
 tags: [rl, model-based, planning, locomotion, sample-efficiency, horizon-robotics]
 status: complete
-updated: 2026-11-27
+updated: 2026-12-05
 related:
   - ./mbpo.md
   - ../concepts/bptt.md
@@ -22,6 +22,7 @@ related:
   - ../entities/paper-td-mpc2.md
   - ../entities/paper-lucid.md
   - ../entities/paper-motus2.md
+  - ../entities/paper-muzero-planning-latent-dynamics.md
 sources:
   - ../../sources/blogs/wechat_senlanke_supermimic_model_based_bptt_review_2026-10-29.md
   - ../../sources/papers/world-model-consultation-study.md
@@ -341,6 +342,7 @@ MBRL 的共同骨架是「真实交互 → 拟合模型 → 在模型里规划�
 - [Motus2](../entities/paper-motus2.md) — 共享参数 WAM 内嵌 DiffusionNFT MBRL + Best-of-N 灵巧操作
 - [PointCast](../entities/paper-pointcast-point-set-world-model.md) — 冻结 **19.8M** 点集 WM + 采样 MPC；rigid/deformable/articulated 四任务（arXiv:2609.28393）
 - [WCM](../entities/paper-wcm-world-critic-model.md) — 反例式对照：世界模型只做 **critic 表征的辅助监督**，不参与想象 rollout 或规划
+- [MuZero](../entities/paper-muzero-planning-latent-dynamics.md) — 潜空间动力学、奖励与价值联合训练驱动 MCTS 规划，树内无需环境规则模拟
 
 ### 长程预测的理论边界
 
