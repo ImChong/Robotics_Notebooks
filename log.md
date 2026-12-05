@@ -567,6 +567,11 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-05] ingest | Atlas Viewfinder：单图空间外扩、SPZ 与碰撞代理
+
+- 复用已有 Atlas 节点，核对产品、API 和官方客户端案例，不重复建项。
+- 区分生成盲区与真值、浏览器渲染与 Frameboy、外观与碰撞；挂载 Real2Sim Stage 1。
+
 ## [2026-12-05] ingest | VelvetVoice：收录英语流式语音合成并核验测速
 
 - 独立节点区分一步潜变量采样、描述检索式音色设计和参考录音克隆。
