@@ -70,7 +70,7 @@
 - 想 **完整路线**：按 L−1 → L0 → … → L7 依次阅读，再进入 L8–L12 的 Physical AI 扩展。
 - 想 **先看 Physical AI 全栈地图 / 时间有限只走核心路径**：跳到 [Physical AI 全栈视图](#physical-ai-full-stack-view) 与 [Physical AI Core Path](#physical-ai-core-path)。
 - 看到 **新模型 / 新论文不知道要不要学**：先用 [How to filter new Physical AI work](#physical-ai-signal-vs-noise) 过一遍。
-- 想 **直接走某个方向**：跳到 [可选纵深](#depth-optional-index)，三十四条独立路线页各自标了适合谁、从主线哪一层衔接。
+- 想 **直接走某个方向**：跳到 [可选纵深](#depth-optional-index)，三十五条独立路线页各自标了适合谁、从主线哪一层衔接。
 
 ---
 
@@ -2118,7 +2118,7 @@ flowchart TB
 
 ## 可选纵深（独立路线页）
 
-主路线偏向"先稳住一条主干"，但真正做研究或做项目时，总要往某个子方向深挖。下面三十四条纵深路径**各自是独立的路线页**，从主路线的某个阶段衔接出去（按各方向起点里程碑的时间先后排列）：
+主路线偏向"先稳住一条主干"，但真正做研究或做项目时，总要往某个子方向深挖。下面三十五条纵深路径**各自是独立的路线页**，从主路线的某个阶段衔接出去（按各方向起点里程碑的时间先后排列）：
 
 | 纵深路径 | 适合谁 | 主线衔接点 |
 |---------|------|-----------|
@@ -2150,6 +2150,7 @@ flowchart TB
 | [如果目标是 BFM（人形行为基础模型）](depth-bfm.md) | 想用一个 checkpoint 控住人形全身 | L5.3 之后 |
 | [如果目标是具身模型测评（认知 → 世界模型 → 策略成功率 → 运控指标 → sim↔real 校准）](depth-embodied-eval.md) | 想证明/证伪一个具身模型（含运控模型）到底好不好 | L2–L5 的验收侧，L6 / L7 的出具结论环节 |
 | [如果目标是感知越障（Perceptive Locomotion）](depth-perceptive-locomotion.md) | 想让机器人看着地形上楼梯、跨障碍、跑酷 | L5 之后 |
+| [如果目标是智能体机器人（Agentic Robotics：S2/Harness 契约 → 编程/编排/计算图 → 核验恢复 → 后训练与实时评测）](depth-agentic-robotics.md) | 想让机器人用基础模型 + 执行框架自主规划、编写/调用技能、核验物理结果并恢复 | L5 之后 / L8–L12 之上（与 VLA / WAM / RSI 并行）|
 | [如果目标是动作生成（文本/多模态 → 人形动作）](depth-motion-generation.md) | 想用生成模型造出人体/人形动作 | L5.3 之后 |
 | [如果目标是扩散与流匹配策略（Diffusion Policy → DiT → Flow Matching VLA）](depth-robotics-diffusion-dit-flow.md) | 想按动作去噪机制演进读 DP / DiT-Block / RDT / π₀ / GR00T / Dita | L5.3 之后（L9 动作生成的展开版）|
 | [如果目标是 VLA（视觉-语言-动作模型）](depth-vla.md) | 想让机器人听懂指令干活 | L5.3 之后 |

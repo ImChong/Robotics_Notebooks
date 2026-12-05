@@ -2,7 +2,10 @@
 type: concept
 tags: [automation, industrial-robotics, manipulation, agentic-robotics, task-taxonomy, vla, nvidia, berkeley]
 status: complete
-updated: 2026-11-06
+updated: 2026-12-05
+original:
+  - ../../sources/papers/gap_arxiv_2607_05369_full_reading_2026_11_15.md
+  - ../../sources/papers/vabar_arxiv_2611_06881.md
 related:
   - ../entities/paper-gap-graph-as-policy.md
   - ../entities/paper-vabar-variational-automation-benchmark.md
@@ -14,6 +17,7 @@ related:
   - ../entities/ken-goldberg-agentic-robotics-goosebumps.md
 sources:
   - ../../sources/papers/gap_arxiv_2607_05369.md
+  - ../../sources/papers/gap_arxiv_2607_05369_full_reading_2026_11_15.md
   - ../../sources/sites/gap-graph-robots-project.md
   - ../../sources/blogs/ken_goldberg_agentic_robotics_goosebumps_2026-09-18.md
   - ../../sources/papers/vabar_arxiv_2611_06881.md
@@ -46,7 +50,9 @@ summary: "变体自动化（VA）是介于固定自动化与通才机器人之�
 - **解释 VLA 在工业场景的失效模式：** 同一 VLA 在 LIBERO 小变化上可达 **0.96**，在 VA 大位姿变化列可跌至 **~0.20**；VA 是讨论 **可靠性 gap** 的合适任务刻度（见 [GaP 实验](../entities/paper-gap-graph-as-policy.md)）。
 - **与 code-as-policy / 计算图路线对齐：** VA 的长期执行偏好 **模块化图 + edge 解释器**，而非每次推理都调用 frontier LLM——[GaP](../entities/paper-gap-graph-as-policy.md) 与 [ASPIRE](../methods/aspire.md) 同属 agentic 编程谱，但 GaP 强调 **ROS 式图** 与 **仿真排练自学习**。
 
-## 任务谱：FA → VA → GR
+## 核心机制
+
+### 任务谱：FA → VA → GR
 
 ```mermaid
 flowchart LR
@@ -97,13 +103,21 @@ VA 任务可写为 tuple $\mathcal{T}=\langle\mathcal{L},\mathcal{E},\mathcal{R}
 - **任务与实现：** 分拣工具、挂工具、齿轮啮合、注射器装箱、线缆插接、线缆布线六类任务，每类两档难度；Franka 与双臂 YAM；Newton 与 Isaac Lab Arena 两套仿真实现；33 项技能（相对 GaP 技能库新增 25、沿用 8）。
 - **基线结论：** 同一技能栈下，GaP 自动生成的计算图在 Newton 上 12 个条件 **全部低于** 人工编写的参考图；不带机器人 harness 与技能库的通用编码 agent（Claude Code）几乎为零（如齿轮啮合 L1：人工图 100.0 / GaP 70.0 / Claude Code 0.0）。说明在 VA 上「结构化 harness + 技能库」有效，但自动组图仍未追上人工工程。
 
-## 常见误区
+## 工程实践
+
+- **工位假设与技能库先于模型编排：** VA 假设已知静止工位 $\mathcal{E}$、固定机器人/传感器配置 $\mathcal{R}$ 与可复用对象几何模型 $\mathcal{O}$；工程上应先把相机外参标定、碰撞网格与类型检查技能接口（如 MORSL 33 项技能中的感知/抓取/运动/验证原语）固化，再交给上层编码 agent 组合。
+- **结构化骨架 + 局部学习动作的混合切分：** 对长时程中需要精确定位或稳态保持的阶段，用确定性计算图/技能完成 staging；仅在分布内接触密集段交由 VLA 等学习策略接管，避免纯端到端策略在工位变化增大时断崖失效。
+- **用受控种子和分层失败日志验收：** 上线前在独立仿真（如 Newton / Isaac Lab-Arena）中按固定种子采样 $p_O$，分别统计感知、抓取与运动规划三类失败占比，并对比人工参考图与自动生成图的周期时间与吞吐差距。
+
+## 局限与常见误区
+
+- **能力边界：** VA 并不能取代开放家庭通才机器人（GR），其可靠性收益依赖「工位固定、变化分布有界、可用对象几何已知」的前提；且 VABAR 显示当前自动生成的计算图在 12 个仿真条件上仍系统性低于人工参考图，自动编排尚不能直接替代工程审校。
 
 - **误区 1：「VA = 小扰动 LIBERO。」** LIBERO / LIBERO-Pro 位姿变化仍偏小；GaP 的 **X-Y 20×20、basket_swap、permutation** 等列刻意拉大变化，VLA 与 TAMP 基线在此分化。
 - **误区 2：「VA 只需更大 VLA 数据。」** 论文显示纯 VLA 在 VA 列 **可靠性断崖**；**GaP staging**（先图式感知/相机位姿再 handoff VLA）可把 π₀.₅ 成功率 **>2×**，说明 **结构 + 学习** 而非单一路线。
 - **误区 3：「VA 等于传统 FA 加一点随机。」** FA **不适应** 实例变化；VA 要求 **每个新实例** 在策略/图层面吸收变化，且 **长期运行**（小时/月级），对 **吞吐、成本、安全** 有 FA 同级要求。
 
-## 与其他页面的关系
+## 关联页面
 
 - [GaP（Graph-as-Policy）](../entities/paper-gap-graph-as-policy.md) — VA 任务类的 flagship 系统与 benchmark
 - [VABAR](../entities/paper-vabar-variational-automation-benchmark.md) — VA 的可复现仿真基准（六类任务 × 两档难度，GaP 与通用编码 agent 为基线）
@@ -123,5 +137,6 @@ VA 任务可写为 tuple $\mathcal{T}=\langle\mathcal{L},\mathcal{E},\mathcal{R}
 ## 参考来源
 
 - [GaP 论文归档](../../sources/papers/gap_arxiv_2607_05369.md)
+- [GaP 原文与实现通读复核](../../sources/papers/gap_arxiv_2607_05369_full_reading_2026_11_15.md)
 - [GaP 项目页归档](../../sources/sites/gap-graph-robots-project.md)
 - [VABAR 论文归档](../../sources/papers/vabar_arxiv_2611_06881.md)

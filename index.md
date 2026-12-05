@@ -39,6 +39,7 @@
 | 想做人形全身行为基础模型 | [BFM 纵深路线](roadmap/depth-bfm.md) |
 | 想证明/证伪一个具身模型（含运控模型）到底好不好 | [具身模型测评纵深路线](roadmap/depth-embodied-eval.md) |
 | 想让机器人看地形越障 | [感知越障纵深路线](roadmap/depth-perceptive-locomotion.md) |
+| 想让机器人用基础模型 + 执行框架自主规划、调用技能、核验物理结果与恢复 | [智能体机器人纵深路线](roadmap/depth-agentic-robotics.md) |
 | 想用生成模型造人形动作 | [动作生成纵深路线](roadmap/depth-motion-generation.md) |
 | 想沿 Diffusion Policy → DiT → Flow → GR00T 读动作生成演进 | [扩散与流匹配策略（Diffusion & Flow Matching）](roadmap/depth-robotics-diffusion-dit-flow.md) |
 | 想让机器人听懂指令干活 | [VLA 纵深路线](roadmap/depth-vla.md) |

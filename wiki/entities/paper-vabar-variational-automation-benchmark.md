@@ -15,7 +15,9 @@ tags:
   - berkeley
   - siemens
 status: complete
-updated: 2026-11-06
+updated: 2026-12-05
+original:
+  - ../../sources/papers/vabar_arxiv_2611_06881.md
 arxiv: "2611.06881"
 project: https://berkeleyautomation.github.io/vabar-website/
 code: https://github.com/BerkeleyAutomation/VABAR
@@ -191,6 +193,12 @@ flowchart TD
 - 难度档确实有区分度：CI 在 Newton 上 86.7 → 30.0，SP 87.0 → 63.0（人工图）；TH 与 CR（Newton 人工图）两档接近。
 - 跨实现差异不可忽略：同一人工图在 ILA 上 CI L1 达 97.5（高于 Newton 的 86.7），SP 周期时间 939.0 / 1810.0 s 远大于 Newton 的 228.8 / 472.3 s；两实现资产、光照、机器人均不同，**不应把 ILA 与 Newton 数字当同一口径**。
 - 复现前提：仓库按项目页标注 Nov 9 公开，截至 2026-11-06 未能获取；公开后需核对仿真器版本、实例集与评测脚本是否与论文数字一致。
+
+## 工程实践
+
+- **按协议固定变化分布与随机种子：** 使用 VABAR 口径对照 agentic 系统时，应显式记录五条变化边界约束（任务不变性、物理可行、机器人可行、难度可控、技能保持）及随机种子，区分 Level 1 与 Level 2 的容差区间，避免把无约束场景随机化当成同口径评测。
+- **保留四类执行证据用于失败归因：** 记录特权物理状态 $s_t$、观测与状态估计 $o_t \to \hat{s}_t$、动作 $a_t$、接触结果 $(s_{t+1}, C_t)$ 与验证事件 $e_{t+1}$，将失败明确映射至「感知 / 状态估计、决策 / 技能选择、物理交互、验证与恢复」，而非只保留终局成功率。
+- **统一技能栈后再比较 Harness：** 在对比通用编码 agent 与结构化图/编排框架时，需在相同底层模型与同一套 33 项技能（感知/抓取/运动/验证）边界下消融；不得混用 Newton 与 Isaac Lab-Arena 两组资产、光照及机器人实现下的绝对分数。
 
 ## 局限
 

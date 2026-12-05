@@ -186,6 +186,7 @@ flowchart LR
   - [Sim2Real](depth-sim2real.md) — Stage 4 真机安全部署的迁移侧（辨识、DR、上机流程）
   - [RL 运动控制](depth-rl-locomotion.md) — Stage 3 Safe RL 的策略训练侧
   - [接触操作](depth-contact-manipulation.md) — 接触力边界是另一类安全约束
+  - [智能体机器人（Agentic Robotics）](depth-agentic-robotics.md) — Stage 3 并发安全门控、Z3 任务安全契约与开放世界在线 CBF 护栏的智能体系统上层接入
   - [双/多机器人协作](depth-multi-robot-collaboration.md) — 多机协同防碰、机间内力限制与团队安全状态机互锁
   - [AI 竞速赛车](depth-car-racing.md) — 赛道边界护栏 CBF 滤波与两车高速超车椭圆包线保护
   - [AI 竞速无人机](depth-drone-racing.md) — 多机穿门互避与失稳接管安全约束
