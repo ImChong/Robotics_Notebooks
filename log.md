@@ -567,6 +567,10 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-05] ingest | 复用 Holosoma，收录安全条件化跟踪、EMR 与 EgoCo
+
+- 补齐三篇论文各自的一手资料归档与独立详情，注明仿真与真机口径。
+
 ## [2026-12-04] ingest | 更新 RoboPSer 项目页索引、v2 论文与演示证据边界
 
 ## [2026-12-04] ingest | 收录 Sunday Memo 家庭 Beta 部署并更新 ACT-2 评估边界
