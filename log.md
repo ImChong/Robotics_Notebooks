@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-05] structural | roadmap/depth-agentic-robotics.md — 新增第 35 条纵深路线「智能体机器人（Agentic Robotics）」并接入全站入口、路线视图与健康度台账
+
 ## [2026-12-05] ingest | 收录 Amazon FAR-1：快速感知、离散多模态推理与评测开放边界
 
 ## [2026-12-05] ingest | 收录 Library of Hands：冻结世界模型，辨识并复用部署时的动作接口映射
