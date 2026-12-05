@@ -567,6 +567,10 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-05] ingest | wiki/formalizations/inverse-kinematics.md — 核对机械臂伸直奇异、纠正退化方向并补离线轨迹验收
+
+## [2026-12-05] ingest | sources/papers/cats_arxiv_2611_38632.md — 收录 CaTS 的示范阶段编译与本地触觉监督
+
 ## [2026-12-05] ingest | 收录视觉智能体递归自我改进综述：区分任务内适配、持久资源更新与更新器改进；官方仓是文献索引。
 
 ## [2026-12-05] ingest | wiki/entities/paper-poolbot.md — 更新官方训练代码、策略权重与整局复现入口
