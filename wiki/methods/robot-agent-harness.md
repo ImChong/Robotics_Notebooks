@@ -2,7 +2,7 @@
 type: method
 tags: [agentic, robotics, planning]
 status: complete
-updated: 2026-12-01
+updated: 2026-12-05
 summary: "以技能契约、执行状态和限额恢复连接任务规划与机器人控制；模型提议技能，调度器和控制层分别守住执行边界。"
 sources:
   - ../../sources/papers/saycan_arxiv_2204_01691.md
@@ -93,6 +93,8 @@ SayCan 是“技能提议与可行性结合”的论文实例：对同一技能�
 - [X-Harness](../entities/paper-x-harness.md)：固定策略模型时对照感知、动作与重试设计，将搜索阶段和重跑证据分开。
 - [具身智能体评测方法](./embodied-agent-benchmarking.md)
 - [SayCan 论文实体](../entities/paper-saycan.md)
+
+- [CaTS](../entities/paper-cats-tactile-supervisor.md)：单条 RGB-D 示范只用于编排与编译，以运行时的触觉接触模式触发本地有界修正和阶段转移。
 
 ## 参考来源
 

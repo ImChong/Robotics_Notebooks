@@ -123,6 +123,7 @@ flowchart LR
 - 有哪些专门针对 contact-rich 的学习方法
 
 ### 推荐读什么
+- [CaTS](../wiki/entities/paper-cats-tactile-supervisor.md) — 对照示范提供的阶段计划、共享的触觉模式和运行时监督规则，逐层定位接触失败。
 - [DexMimicAnything](../wiki/entities/paper-dexmimicanything.md) — 学单一手物跟踪器，将局部接触几何与可微世界模型用于未见工具；先分清预录跟踪与在线遥操。
 - [触觉与力觉（知识链汇总）](../wiki/overview/hub-tactile.md) — 本阶段的触觉与力觉闭环枢纽入口
 - [Tactile Sensing](../wiki/concepts/tactile-sensing.md) 与 [视触融合](../wiki/concepts/visuo-tactile-fusion.md)
