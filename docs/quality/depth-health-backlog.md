@@ -4,8 +4,8 @@
 > 数据来自实际 Stage 链接与 `generate_link_graph.compute_health`、
 > `compute_roadmap_health`，不改分值规则；同一 wiki 节点全局只计一次。
 
-- 路线：**35**；关联唯一 wiki 节点：**1665**
-- Wiki 健康度：**3/3 1663**，**2/3 2**，**1/3 0**，**0/3 0**，缺失文件 **0**
+- 路线：**35**；关联唯一 wiki 节点：**1666**
+- Wiki 健康度：**3/3 1664**，**2/3 2**，**1/3 0**，**0/3 0**，缺失文件 **0**
 - 待推进：**2**（含缺失文件）
 
 ## 路线进度（从最新主题向前）
@@ -15,7 +15,7 @@
 | [`roadmap/depth-wam.md`](../../roadmap/depth-wam.md) | 3/3 | 6 | 127 | 127 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-embodied-data.md`](../../roadmap/depth-embodied-data.md) | 3/3 | 6 | 80 | 80 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-real2sim.md`](../../roadmap/depth-real2sim.md) | 3/3 | 6 | 72 | 72 | 0 | 0 | 0 | 0 | 0 |
-| [`roadmap/depth-vla.md`](../../roadmap/depth-vla.md) | 3/3 | 6 | 151 | 151 | 0 | 0 | 0 | 0 | 0 |
+| [`roadmap/depth-vla.md`](../../roadmap/depth-vla.md) | 3/3 | 6 | 152 | 152 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-robotics-diffusion-dit-flow.md`](../../roadmap/depth-robotics-diffusion-dit-flow.md) | 3/3 | 8 | 13 | 13 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-motion-generation.md`](../../roadmap/depth-motion-generation.md) | 3/3 | 6 | 43 | 43 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-agentic-robotics.md`](../../roadmap/depth-agentic-robotics.md) | 3/3 | 6 | 114 | 114 | 0 | 0 | 0 | 0 | 0 |
@@ -451,7 +451,7 @@
 | [`wiki/entities/articraft.md`](../../wiki/entities/articraft.md) | 3/3 | complete | — |
 | [`wiki/entities/physx-omni.md`](../../wiki/entities/physx-omni.md) | 3/3 | complete | — |
 
-### roadmap/depth-vla.md（路线 3/3，节点 3/3: 151/151）
+### roadmap/depth-vla.md（路线 3/3，节点 3/3: 152/152）
 
 #### Stage 0 具身基础模型全景与前置
 
@@ -566,6 +566,7 @@
 | [`wiki/entities/paper-pear-robot-use-rl.md`](../../wiki/entities/paper-pear-robot-use-rl.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-towards-agentic-robots-survey.md`](../../wiki/entities/paper-towards-agentic-robots-survey.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-hitch.md`](../../wiki/entities/paper-hitch.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-insync-2612-04415.md`](../../wiki/entities/paper-insync-2612-04415.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-nanoastra.md`](../../wiki/entities/paper-nanoastra.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-actioncodec2-streaming-action-tokenizer.md`](../../wiki/entities/paper-actioncodec2-streaming-action-tokenizer.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-justrua-robot-use-agents.md`](../../wiki/entities/paper-justrua-robot-use-agents.md) | 3/3 | complete | — |
