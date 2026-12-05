@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-05] ingest | 收录 InSync：训练期世界状态验证与轮级强化学习归因；区分仿真评测、跨策略迁移和真机演示。
+
 ## [2026-12-05] ingest | 收录 EwokOS 微内核源码、QEMU 启动与 VFS IPC，区分板卡移植和控制链路验证。
 
 ## [2026-12-05] ingest | 收录 OpenAI 对齐评测、系统卡、行为差距、披露框架与部署模拟
