@@ -388,6 +388,8 @@ flowchart TD
 
 ## 关联页面
 
+- [SomaWAM](../entities/paper-somawam.md)：训练期双视角力矩骨架和接触关系监督；对照 SIMPLE 成功率与 G1 分阶段进度。
+
 - [ADLIB](../entities/paper-adlib.md)：快模块先修正当前全身动作，局部不再可行才让高层重选技能。
 
 - [RAPID](../entities/paper-rapid-humanoid-post-training.md)：用黑箱教师训练轻量全身学生并经人工纠正精炼；区分 LimX Oli 真机结果和仿真跨教师验证。

@@ -201,6 +201,7 @@ flowchart LR
 
 ### 推荐读什么
 
+- [SomaWAM](../wiki/entities/paper-somawam.md)：以力矩着色骨架和结构化接触关系建模全身交互；只在训练时预测骨架，真机以任务进度评估。
 - [ζ0](../wiki/entities/paper-zeta0.md)：在 Ψ0 与 GR00T N1.7 上加入场景和身体前瞻，另可对照 G1 采集、训练及 RTC 部署接口。
 - [VLA 与世界模型（loco-manip 161 分类）](../wiki/overview/loco-manip-161-category-09-vla-world-models.md)
 - [World Action Models（WAM）](../wiki/concepts/world-action-models.md) 与 [VLA](../wiki/methods/vla.md)
