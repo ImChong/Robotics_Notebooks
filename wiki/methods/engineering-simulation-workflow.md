@@ -56,6 +56,8 @@ flowchart LR
 
 ## 关联页面
 
+- [用 VOF 求解气液两相流](./two-phase-cfd-volume-of-fluid.md) — 用相输运、静态压差与上升气泡三类算例分层验证。
+
 - [Ryan Sael 的三维周期表](../entities/ryan-sael-periodic-table-3d.md)：作为可视化教学的对照，区分图形交互、物理求解和工程验证。
 - [参数化 CAD](parametric-cad-workflow.md)
 - [结构、公差与仿真工具链](../concepts/structure-tolerance-simulation-toolchain.md)
