@@ -96,3 +96,7 @@
 - [RoboFinals RL-Env 训练环境](../../wiki/entities/lightwheel-robofinals-rl-env.md)
 - [RoboFinals 评测平台](../../wiki/entities/lightwheel-robofinals.md)
 - [Lightwheel 公司](../../wiki/entities/lightwheel.md)
+
+## 2026-12-05 复查
+
+复查官方产品页正文及图注、[Early Access](https://lightwheel.ai/robofinals-rl-env/early-access)。官网仍指向候补申请；没有在这两页找到专属 SDK、训练任务下载或公开可复跑基线。并读的[具身纪元解读](../blogs/embodied_epoch_physical_world_post_training_2026_12_05.md)只作背景，不改变一手证据边界。

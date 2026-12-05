@@ -1,11 +1,11 @@
 ---
 type: entity
-title: "RoboFinals RL Environments（光轮智能强化学习仿真训练环境）"
+title: "RoboFinals RL Environments | 光轮智能强化学习仿真训练环境"
 tags: [entity, lightwheel, reinforcement-learning, simulation, newton, manipulation, sim2real, industrial, robot-learning]
 project_id: lightwheel-robofinals-rl-env
 project: https://lightwheel.ai/robofinals-rl-env
 status: complete
-updated: 2026-11-14
+updated: 2026-12-05
 institutions: [lightwheel]
 related:
   - ./lightwheel.md
@@ -17,6 +17,7 @@ related:
   - ./isaac-lab-arena.md
 sources:
   - ../../sources/sites/lightwheel_robofinals_rl_env.md
+  - ../../sources/blogs/embodied_epoch_physical_world_post_training_2026_12_05.md
 original:
   - ../../sources/sites/lightwheel_robofinals_rl_env.md
 summary: "RoboFinals RL Environments（2026-11）把 EgoSuite 真实任务经 Agent 拆解、SimReady OpenUSD 场景重建与测量/CAE 标定，转为 Newton-native 强化学习环境；刚体、可变形、颗粒体在同一时间步耦合，光轮专家分阶段审查；训练与 RoboFinals 共享任务定义。官方产品技术页已全文核实；Early Access 申请中，专属训练代码、任务包与定量 Sim2Real 结果未公开。"
@@ -126,6 +127,8 @@ flowchart LR
 
 ## 工程实践
 
+**汽车维修验收示例（工程建议，非厂商成绩）：** 把工序状态、物理响应、策略表现分开验收。先检查紧固件是否真的退出及下一阶段能否读到该状态；再用未参与拟合的牵拉测试核查软管弯曲和回弹；最后报告端到端完成率、人工干预次数与复位成本。官网的校准图和公众号的长程演示不是这三项的验收结果。
+
 - **对接训练接口前：** 向 Early Access 团队询问 Gymnasium/Isaac Lab 兼容性、obs/action/reward/reset 接口、可训练机器人配置、并行实例上限和是否支持自定义任务，官网暂未公布这些参数。
 - **物理精度验收：** 索取 Figure 4 的软管实测/仿真误差与统计区间、CAE 验收阈值、摩擦/刚度/阻尼标定数据和求解器版本；不能仅凭图示宣称可迁移。
 - **训练和评测分离：** 即使任务定义一致，也要核实 train/test 环境版本、随机种子、资产与任务拆分、评测成功标准，避免同场景记忆被误读成泛化。
@@ -159,6 +162,8 @@ flowchart LR
 - [产品技术页全文核验归档](../../sources/sites/lightwheel_robofinals_rl_env.md)
 - [官方 LinkedIn 发布公告](https://cn.linkedin.com/company/lightwheel2026)
 - [官方 X 发布](https://x.com/LightwheelAI/status/2120350216679493836)
+
+- [具身纪元 2026-12-05 解读归档](../../sources/blogs/embodied_epoch_physical_world_post_training_2026_12_05.md)（二手背景；未用作产品性能证据）
 
 ## 推荐继续阅读
 
