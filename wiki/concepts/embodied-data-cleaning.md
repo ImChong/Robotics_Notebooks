@@ -4,6 +4,7 @@ tags: [data, machine-learning, manipulation, teleoperation, simulation]
 status: complete
 updated: 2026-11-19
 related:
+  - ./training-data-supervision-across-stack.md
   - ../queries/contact-wrench-closed-loop.md
   - ../tasks/manipulation.md
   - ../queries/demo-data-collection-guide.md
@@ -91,6 +92,8 @@ flowchart LR
 - **阈值依赖任务域**：关节速度、加速度与接触力阈值随机器人本体和任务类型变化，跨本体复用时需重新标定。
 
 ## 关联页面
+
+- [训练数据从哪里来](./training-data-supervision-across-stack.md)：先按训练目标定义样本与验收，再设计清洗。
 - [Query：接触力旋量闭环知识链](../queries/contact-wrench-closed-loop.md) — 接触丰富操作示范的数据清洗质量，直接影响力控/触觉标签可用性
 - [仿真物理保真度链路选型指南](../queries/simulation-physics-fidelity.md) — 本页所述物理/仿真要素在保真度链路（建模 ① → 数值 ② → 接触 ③ → 随机化 ④）中的定位
 - [Manipulation 任务](../tasks/manipulation.md)
