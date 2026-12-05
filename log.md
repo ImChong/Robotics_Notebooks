@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-05] ingest | 收录 HUMANO 人形移动操作基准与官方评测接口
+
 ## [2026-12-05] ingest | 收录 Hugging Face Transformers：模型加载、推理时序与机器人部署边界
 
 ## [2026-12-05] structural | roadmap/depth-agentic-robotics.md — 新增第 35 条纵深路线「智能体机器人（Agentic Robotics）」并接入全站入口、路线视图与健康度台账
