@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-05] ingest | 收录视觉智能体递归自我改进综述：区分任务内适配、持久资源更新与更新器改进；官方仓是文献索引。
+
 ## [2026-12-05] ingest | wiki/entities/paper-poolbot.md — 更新官方训练代码、策略权重与整局复现入口
 
 ## [2026-12-05] ingest | 复用 VFlash 节点并更新 NVIDIA 公开实现
