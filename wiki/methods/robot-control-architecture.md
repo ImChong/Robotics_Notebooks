@@ -57,6 +57,8 @@ flowchart LR
 
 ## 关联页面
 
+- [EwokOS 微内核](../entities/project-ewokos.md)：参照其用户态设备服务和目标镜像划分；不视为已验证的硬实时控制平台。
+
 - [InfraBot H7C](../entities/infrabot-h7c.md)：区分板端关节循环、CAN FD 电机总线和以太网主机接口的开源实例。
 - [全身控制](../concepts/whole-body-control.md)
 - [机器人软件系统集成](robot-software-integration.md)

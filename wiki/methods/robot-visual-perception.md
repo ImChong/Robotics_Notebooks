@@ -75,3 +75,7 @@ flowchart LR
 
 - [ROS 2 sensor_msgs CameraInfo](https://github.com/ros2/common_interfaces/blob/rolling/sensor_msgs/msg/CameraInfo.msg)
 - [ROS image_geometry PinholeCameraModel](https://github.com/ros-perception/vision_opencv/blob/rolling/image_geometry/src/pinhole_camera_model.cpp)
+
+## 机器人原生多模态底座
+
+- [Amazon FAR-1](../entities/paper-amazon-far-1.md)：快速路径输出分割及几何信息，复杂任务走离散自回归主干；底座评测不代表闭环策略性能。

@@ -82,3 +82,11 @@ flowchart LR
 ## 训练指标与实际能力
 
 - [Anthropic：如何衡量模型能力以调节前沿研发节奏](../entities/anthropic-measuring-capabilities-pacing-frontier.md)：区分预训练损失、后训练能力和专门的风险评估。
+
+## 对齐评测与部署证据
+
+- [OpenAI 如何衡量模型对齐](../entities/openai-how-we-measure-alignment.md)
+- [GPT-6.2 ChatGPT 系统卡](../entities/openai-gpt-6-2-chatgpt-system-card.md)
+- [智能体安全的评测与生产行为差距](../entities/paper-openai-eval-production-behavior-gap.md)
+- [OpenAI 模型不对齐事件披露框架](../entities/openai-model-misalignment-reporting-framework.md)
+- [用部署模拟在发布前评估模型安全行为](../entities/paper-openai-deployment-simulation.md)

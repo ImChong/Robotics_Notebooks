@@ -207,3 +207,7 @@ sequenceDiagram
 
 - [arXiv:2603.19312v3（HTML 全文）](https://arxiv.org/html/2603.19312v3)
 - [项目页](https://le-wm.github.io/)
+
+## 部署时动作接口校准
+
+- [Library of Hands](./paper-library-of-hands.md)：冻结世界模型，仅辨识并复用命令到实际动作的映射；适用边界是接口漂移而非物理动力学变化。
