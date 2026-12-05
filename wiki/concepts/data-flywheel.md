@@ -4,7 +4,7 @@ status: complete
 title: Data Flywheel (具身数据飞轮)
 tags: [data-cycle, robot-learning, scaling, automation]
 summary: "数据飞轮通过“采集-清洗-训练-部署”的自动化闭环，利用 Scaling Law 实现机器人策略性能与场景覆盖的持续自我强化。"
-updated: 2026-11-22
+updated: 2026-12-05
 related:
   - ../comparisons/self-improving-agents-embodied-lifelong-learning.md
   - ./embodied-data-flywheel-minimal-closed-loop.md
@@ -121,6 +121,8 @@ flowchart LR
 - [S1 博客归档](../../sources/blogs/skild_s1_in_context_learning.md) — ICL 分钟级部署作为飞轮转速约束
 
 ## 关联页面
+
+- [LoopEngine](../entities/paper-loopengine.md)：用同任务成败对比跨轮复用部署轨迹，以区分仅模仿成功样本与利用失败。
 
 - [飞轮最小闭环（避免空转）](./embodied-data-flywheel-minimal-closed-loop.md) — 最短信息链：执行→反馈→更新→回归
 - [监督信号分流](./robot-data-supervision-signal-types.md) — 示范/rollout/接管/Ego 各教什么

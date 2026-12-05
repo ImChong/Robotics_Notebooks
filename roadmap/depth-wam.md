@@ -59,6 +59,7 @@ flowchart LR
 - 从 [Awesome-WAM](../wiki/concepts/world-action-models.md) / OpenMOSS 列表挑 3 篇，各用一句话归入 Cascaded 或 Joint
 
 ### 推荐读什么
+- [Seoul World Model 2](../wiki/entities/paper-seoul-world-model-2.md) 与 [ABot-World-0.5](../wiki/entities/paper-abot-world-05.md)：前者用地理资料编排观察路径，后者评视频交互的一致性，均可用于区分视频世界模型与可执行机器人 WAM。
 - [World Action Models（WAM）](../wiki/concepts/world-action-models.md) — 概念枢纽
 - [TOVS：仅训练时使用未来视频监督](../wiki/entities/paper-training-only-video-supervision.md) — 训练学习未来、部署只生成动作的对照案例。
 - [VLM / VLN / VLA / VLX / 世界模型分类学](../wiki/comparisons/vlm-vln-vla-vlx-world-model-taxonomy.md)
@@ -251,6 +252,7 @@ flowchart LR
 - 为自己的场景选一类部署接口，写清输入输出与是否冻结基础 VLA
 
 ### 推荐读什么
+- [SpecWAM](../wiki/entities/paper-specwam.md)：同一动作草稿用批量教师步骤修正或重绘；定量比较时分开原始基线、算法和执行引擎。
 - [SAVE-WAM](../wiki/entities/paper-save-wam.md) — 执行层段级校验，区分成功率恢复、推理重叠与真实回合时长。
 - [动作后果技术地图（2026-07 策展）](../wiki/overview/robot-world-models-action-consequence-technology-map.md)
 - [DSWAM](../wiki/entities/paper-dswam-dual-system-wam.md) · [DynaWM](../wiki/entities/paper-dynawm-vla-online-correction.md) · [DreamSteer](../wiki/entities/paper-dreamsteer-vla-deployment-steering.md)

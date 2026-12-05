@@ -2,7 +2,7 @@
 type: method
 tags: [vision, robotics, perception]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-05
 summary: "把视觉观测转换为机器人可使用的对象、空间或场景信息。"
 sources:
   - ../../sources/sites/methods-primary-robot-visual-perception-2026-11-26.md
@@ -60,6 +60,8 @@ flowchart LR
 单帧高置信检测不构成距离、法向或姿态可靠性。对运动物体，使用当前 TF 配准旧图像会引入随速度增加的误差。
 
 ## 关联页面
+
+- [Rethinking Active Perception](../entities/paper-rethinking-active-perception.md)：用冻结 VLM 比较先找证据再作答与只看起始视角，分开仿真和真机问答。
 
 - [感知坐标后处理](../concepts/perception-coordinate-postprocessing.md)
 - [视觉表征学习](visual-representation-learning.md)

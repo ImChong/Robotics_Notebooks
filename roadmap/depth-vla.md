@@ -173,6 +173,7 @@ flowchart LR
 - 对比"有 / 无人类视频预训练"的下游微调差距（读论文实验即可）
 
 ### 推荐读什么
+- [LoopEngine](../wiki/entities/paper-loopengine.md)：从部署轨迹同时学习成败，只需二值任务反馈；区分任务内提升和未见任务泛化。
 - [CogACT2](../wiki/entities/paper-cogact2.md) — 相机系对齐与 ImageAct 静态图像合成监督；公开的是推理和评测组件、部分微调权重，不是完整预训练管线。
 - [VLA 开源复现全景 2025](../wiki/overview/vla-open-source-repro-landscape-2025.md)
 - [具身数据金字塔综述](../wiki/entities/paper-data-pyramid-embodied-manipulation.md) — 五层数据生态 × 六维属性的类目级坐标系；「该补哪一层数据」的选型框架

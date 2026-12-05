@@ -2,7 +2,7 @@
 type: method
 tags: [navigation, robotics, planning]
 status: complete
-updated: 2026-11-29
+updated: 2026-12-05
 summary: "将目标、环境感知、路径规划和运动控制连接为可验证的机器人导航流程。"
 sources:
   - ../../sources/sites/methods-primary-robot-navigation-workflow-2026-11-26.md
@@ -65,6 +65,8 @@ flowchart LR
 二维占用与膨胀半径不能刻画台阶、坡面和可跨越体积，不应视为复杂地形上的可通行性证明。规划器输出也不能替代硬件急停与安全层。
 
 ## 关联页面
+
+- [RoboLINE](../entities/paper-roboline.md)：把朝向当前说话者的时机从目标导航中拆开，并用人类第一视角音视频学习；导航评测不等同真机部署。
 
 - [ROBOCON-Legged-Map](../entities/robocon-legged-map.md)：从激光与 IMU 位姿守卫，到自主四足搬运、路径重规划和仿真计分的开源可读案例。
 
