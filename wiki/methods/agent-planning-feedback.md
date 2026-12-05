@@ -71,6 +71,8 @@ flowchart LR
 - [验证闭环](coding-agent-verification-loops.md)
 - [智能体软件工厂 Harness](../concepts/agentic-software-factory-harness.md)
 
+- [InSync](../entities/paper-insync-2612-04415.md)：用训练期世界状态核查定位规划错误轮，冻结低层执行器；区分推理和离线评分。
+
 ## 参考来源
 
 - [Anthropic：Building effective agents 核读归档](../../sources/sites/method-agent-planning-feedback-primary-20261126.md)
