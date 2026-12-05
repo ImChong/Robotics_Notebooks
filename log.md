@@ -567,6 +567,17 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-05] ingest | 收录 SpecWAM、RoboLINE、ADLIB、LoopEngine
+
+- 补齐四个独立论文页和 arXiv v1 归档，区分仿真、真机演示、训练成本和推理时延。
+- 固定 LoopEngine 公开仿真源码，加入可核对的运行时序及 CPU 验证边界。
+
+## [2026-12-05] ingest | 收录 USDCraft v2、冻结 VLM 主动感知与 ABot-World-0.5
+
+- 区分仿真资产功能验证、主动感知问答正确率与视频世界模型物理一致性；各关联固定源码。
+
+## [2026-12-05] ingest | 收录城市视频推演、智能体几何感知与 EviPilot
+
 ## [2026-12-05] ingest | wiki/formalizations/inverse-kinematics.md — 核对机械臂伸直奇异、纠正退化方向并补离线轨迹验收
 
 ## [2026-12-05] ingest | sources/papers/cats_arxiv_2611_38632.md — 收录 CaTS 的示范阶段编译与本地触觉监督
