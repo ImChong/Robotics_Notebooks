@@ -87,6 +87,8 @@ flowchart LR
 - 复现一条端到端"扫描 → 数字孪生 → 仿真训练"的公开管线，记录重建质量对下游策略的影响
 
 ### 推荐读什么
+
+- [3DGS 压缩综述](../wiki/entities/paper-3dgs-compression-survey.md) — 对照剪枝、量化与结构化编码；分开验收视觉渲染、显存和几何。
 - [Agentic Geometric Perception](../wiki/entities/paper-agentic-geometric-perception.md)：检查按样本选工具与固定重建流程如何在三维几何上分工，后续物性和碰撞仍须验收。
 - [CRISP vs GS-Playground：Real2Sim 路线选型（接触动力学 vs 光真实感）](../wiki/comparisons/crisp-vs-gs-playground-real2sim.md) — 本阶段的核心选型页
 - [CRISP（Contact-guided Real2Sim）](../wiki/methods/crisp-real2sim.md) · [GS-Playground](../wiki/entities/gs-playground.md) — 两条维度的代表实现
