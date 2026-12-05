@@ -78,3 +78,7 @@ flowchart LR
 ## 推荐继续阅读
 
 - [Anthropic：Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
+
+## 训练指标与实际能力
+
+- [Anthropic：如何衡量模型能力以调节前沿研发节奏](../entities/anthropic-measuring-capabilities-pacing-frontier.md)：区分预训练损失、后训练能力和专门的风险评估。
