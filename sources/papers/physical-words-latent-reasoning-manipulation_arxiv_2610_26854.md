@@ -13,17 +13,15 @@
 - **入库日期：** 2026-10-26
 - **一句话说明：** 物理词汇：用于组织机器人操作潜在推理的词汇体系。
 
-## 开源状态
+- **核对范围：** arXiv v1 PDF 24 页，SHA-256 `3b6ff590e08d1d468e52460bf315bf4e6987502368a2b29b7f3cf6bd0fb6d4ca`；§1–5、附录 A–G，核对方法、数据、仿真协议、真机设置、额外消融、失败、运行时延与成功判据。
+- **通读：** 已完成
 
-- 截至 2026-10-29，项目页显示代码即将发布，未列出代码、数据或权重下载链接。
+## 核对要点
 
-## 核心摘录
+- §3：用 16 个原子动作标签锚定视觉／触觉隐藏状态；词标签预测与未来感知 latent 直接对齐。未来真实观测只作训练目标；词按时间块自回归，动作使用 flow matching。
+- §4 表 1：UniVTAC 90.3%（每任务独立模型），LIBERO-Long 99.6%（同一联合模型）。正文对 UniVTAC 说明 PhysWord-feedback 89.0%。
+- 表 2：四项真机平均 71.7%；两项任务在未见背景、物件及位置下为 63.3%。表 9 的长程延伸和表 10 的触觉反馈各有独立协议。
+- 附录 A 合计 7,400+ 小时；附录 F 的 H100 batch=1 推理延迟不是传感器到执行器周期。附录 E 示例显示纸滑落和手指闭合不足仍可失败。
+- 2026-12-05 复核 [NVIDIA 项目页](https://nvidia-isaac.github.io/video_to_data/physicalword/)，仍显示 Code coming soon；未确认可运行代码、权重或完整训练包。未复跑实验。
 
-1. **策展来源：** [【10.19-10.23前沿论文动态】Manipulation 37篇](../blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md)
-2. **周报所述问题：** 语言推理能够描述机器人任务的语义目标，但难以表达细粒度物理变化；潜在状态推理能够预测未来，却缺少可复用的语义结构。
-3. **周报所述创新点：** 提出 PhysWord，以原子动作词汇作为语义锚点，将动作词的隐藏状态与未来观测提取的潜在表示对齐。模型自回归预测未来的 Physical Words，并通过视觉或触觉条件表达不同操作阶段的状态变化。在 UniVTAC 和 LIBERO-Long 上分别达到 90.3% 和 99.6% 成功率，并在真实双臂夹爪与灵巧手任务中验证。
-4. **arXiv 摘要（英文节选）：** Multimodal reasoning provides robotic foundation models with predictive context needed for reliable action generation. However, language-based reasoning captures task semantics but struggles to express fine-grained physical dynamics, while latent reasoning models future state evolution but offers limited structure for organizing these dynamics into reusable reasoning primitives. To bridge this gap, we introduce PhysWord, a reasoning-before-acting foundation model built on Physical Words, which use atomic action verbs as shared semantic anchors for continuous representations of physical dynamics.
-
-**对 wiki 的映射**
-
-- [paper-physical-words-latent-reasoning-manipulation](../../wiki/entities/paper-physical-words-latent-reasoning-manipulation.md)
+[详情节点](../../wiki/entities/paper-physical-words-latent-reasoning-manipulation.md)。

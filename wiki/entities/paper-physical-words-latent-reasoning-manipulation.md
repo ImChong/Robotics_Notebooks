@@ -1,12 +1,16 @@
 ---
 type: entity
+title: "Physical Words: A Vocabulary for Structuring Latent Reasoning in Robot Manipulation | 用物理词组织机器人操作的潜在推理"
+venue: arXiv
 tags:
   - paper
   - vla
   - manipulation
   - nvidia
+  - pku
+  - berkeley
 status: complete
-updated: 2026-10-31
+updated: 2026-12-05
 arxiv: "2610.26854"
 project_id: physical-words-latent-reasoning-manipulation
 project: https://nvidia-isaac.github.io/video_to_data/physicalword/
@@ -15,6 +19,8 @@ related:
   - ../tasks/manipulation.md
   - ../methods/vla.md
   - ../overview/embodied-station-2026-10-31-50-papers-technology-map.md
+original:
+  - ../../sources/papers/physical-words-latent-reasoning-manipulation_arxiv_2610_26854.md
 sources:
   - ../../sources/sites/physword.md
   - ../../sources/papers/physical-words-latent-reasoning-manipulation_arxiv_2610_26854.md
@@ -23,13 +29,13 @@ sources:
 summary: "PhysWord：物理词汇：用于组织机器人操作潜在推理的词汇体系（arXiv:2610.26854）：提出 PhysWord，以原子动作词汇作为语义锚点，将动作词的隐藏状态与未来观测提取的潜在表示对齐。模型自回归预测未来的 Physical Words，并通过视觉或触觉条件表达不同操作阶段的状态变化。"
 ---
 
-# PhysWord：物理词汇：用于组织机器人操作潜在推理的词汇体系
+# Physical Words: A Vocabulary for Structuring Latent Reasoning in Robot Manipulation | 用物理词组织机器人操作的潜在推理
 
-**PhysWord**（*Physical Words: A Vocabulary for Structuring Latent Reasoning in Robot Manipulation*，[arXiv:2610.26854](https://arxiv.org/abs/2610.26854)）收录于 senlanke「具身运控lab」10-19–10-23 前沿论文动态（Manipulation）。本页依据项目主页与 arXiv 摘要整理，流程图依据论文方法部分（见参考来源），未逐页核对实验数字；指标与结论以论文为准。
+本文按 [arXiv v1](https://arxiv.org/abs/2610.26854v1) 正文与附录核对。截图标题所指论文于 2026-10-19 提交。
 
 ## 一句话定义
 
-**PhysWord：物理词汇：用于组织机器人操作潜在推理的词汇体系——提出 PhysWord，以原子动作词汇作为语义锚点，将动作词的隐藏状态与未来观测提取的潜在表示对齐。模型自回归预测未来的 Physical Words，并通过视觉或触觉条件表达不同操作阶段的状态变化。在 UniVTAC 和 LIBERO-Long 上分别达到 90.3% 和 99.6% 成功率，并在真实双臂夹爪与灵巧手任务中验证。**
+PhysWord 用 16 个原子动作词锚定上下文隐藏状态，让这些状态预测未来视觉或触觉变化，再据此生成连续动作。
 
 ## 英文缩写速查
 
@@ -41,13 +47,13 @@ summary: "PhysWord：物理词汇：用于组织机器人操作潜在推理的�
 
 ## 为什么重要
 
-- 周报所述待解决的问题：语言推理能够描述机器人任务的语义目标，但难以表达细粒度物理变化；潜在状态推理能够预测未来，却缺少可复用的语义结构。
+词给出当前要完成哪类动作，隐藏状态保留接触、几何和时序细节。两者配对，既不像纯文字计划那样丢掉物理变化，也不把相同操作完全埋进不可命名的潜变量。
 
 ## 流程总览
 
 ```mermaid
 flowchart TD
-  IN["输入：语言指令 + 多视角图像历史 + 触觉（T3 encoder）"] --> TP["时序感知分支 Temporal perception branch<br/>Cosmos 初始化，预测未来 H 帧视频潜变量"]
+  IN["输入：语言指令 + 多视角图像历史 + 可选触觉（T3 encoder）"] --> TP["时序感知分支 Temporal perception branch<br/>Cosmos 初始化，预测未来 H 帧视频潜变量"]
   IN --> RA["推理与动作分支 Reasoning-and-action branch<br/>Qwen3-VL-2B 初始化"]
   TP <-->|"Shared attention：token 级 QKV 拼接"| RA
   RA --> PW["自回归生成 Physical Words<br/>每 s 步一块，共 K=H/s 块，左右末端分别生成 _v / _t 变体"]
@@ -66,40 +72,35 @@ flowchart TD
 | **作者（arXiv）** | Jiaming Liu, Xinghao Zhu, Yiming Zhang, Shanghang Zhang, Yinxi Wang, Yichu Yang, Zhuoyang Liu, Dantong Niu, Soha Pouya, Juekun Li, Yan Chang |
 | **机构** | 英伟达（NVIDIA）、北京大学、加州大学伯克利分校 |
 | **arXiv 评论栏** | （无） |
-| **开源** | 项目页标注代码即将发布；截至 2026-10-29 未列代码、数据或权重下载链接。 |
-| **周报所述创新点** | 提出 PhysWord，以原子动作词汇作为语义锚点，将动作词的隐藏状态与未来观测提取的潜在表示对齐。模型自回归预测未来的 Physical Words，并通过视觉或触觉条件表达不同操作阶段的状态变化。在 UniVTAC 和 LIBERO-Long 上分别达到 90.3% 和 99.6% 成功率，并在真实双臂夹爪与灵巧手任务中验证。 |
+| **开源** | 项目页标注代码即将发布；截至 2026-12-05 未列代码、数据或权重下载链接。 |
+| **预训练数据** | 附录 A 表 3 合计 7,400+ 小时，包含人手、DROID、OpenNeoData 和 Sharpa 数据；不是全部带触觉。 |
 
-### arXiv 摘要节选（英文原文）
-
-> Multimodal reasoning provides robotic foundation models with predictive context needed for reliable action generation. However, language-based reasoning captures task semantics but struggles to express fine-grained physical dynamics, while latent reasoning models future state evolution but offers limited structure for organizing these dynamics into reusable reasoning primitives.
-
-### 方法流程
-
-项目页描述：输入视觉历史、当前图像、语言指令及可选触觉；模型自回归预测未来时刻的动作词，其隐藏状态同时对齐未来视觉或触觉潜在表示；随后以这些上下文条件化 flow matching 动作生成。项目页列出 16 个原子动作词与约 7000 小时预训练演示。
+视觉、触觉使用同一动作标签的不同 token 变体。训练时标签交叉熵保留动作语义，隐藏状态与对应未来感知 latent 做余弦对齐；未来真值只在训练中作监督。推理时从当前及历史观测开始，按块自回归生成词，再用 flow matching 解码动作。纯视觉任务不生成触觉词。
 
 ## 源码运行时序图
 
-**不适用**：截至 2026-10-29 项目页标注代码即将发布，未提供可运行实现。
+项目页显示代码待发，无法据源码绘制运行时序。上图是依据论文 §3 的模型结构图。
 
-## 实验与评测
+## 评测与对比
 
-- 项目页报告：视触觉 UniVTAC 成功率 90.3%，纯视觉 LIBERO-Long 成功率 99.6%；真机实验涵盖双臂夹爪和灵巧手。项目页说明真机任务汇总结果按每任务 3 轮、每轮 30 次试验评估。
-- 读法：先对齐任务设定、传感器与成功定义（仿真/真机），再解读 headline 数字，勿跨论文直接比较。
+| 结果 | 作者报告 | 适用边界 |
+|---|---|---|
+| UniVTAC / LIBERO-Long | 90.3% / 99.6% | 仿真；前者 8 个任务分别训练，后者 10 个任务联合训练。两者每任务 50 条训练示范，评估每任务 3 轮 × 100 回合。 |
+| 真机，表 2(a) | 四任务平均 71.7%，π0.5 45.8%，FTP-1 55.0% | 包括夹爪和灵巧手；不同基线触觉输入不同，不是同传感器条件下的纯算法比较。 |
+| 真机未见配置，表 2(b) | 两任务平均 63.3% | 新背景、物体或位置，不代表未见任务或跨本体泛化。 |
+| 预测触觉反馈，表 10 | 无在线触觉的捡纸／插羽毛球为 90.0%／56.7%，实测触觉输入为 93.3%／60.0% | 同一触觉训练检查点，使用训练示范起始帧初始化；不是从未使用过触觉数据。 |
 
-## 与其他工作对比
+## 工程实践
 
-| 维度 | 读法 |
-|------|------|
-| **同周对照** | 见 [Manipulation周报技术地图](../overview/senlanke-weekly-2026-10-19-23-manipulation-technology-map.md)，按方向浏览同期论文 |
-| **开源状态** | 项目页显示代码即将发布；具体复现能力待代码、权重和数据发布后确认。 |
+按当前感知、预测 latent 和动作执行分别记录时间戳；只在目标时刻回馈对应预测。做触觉退化验收时应分别比对实测触觉、潜变量反馈及完全不使用触觉训练的模型，不混用结果。附录 F 的单 H100、batch=1 中位推理延迟 94.6 ms（优化前 205.4 ms）是推理管线，不等于传感器到电机的闭环延迟。
+
+## 局限与风险
+
+当前词汇不覆盖爬楼梯等全身控制；两项触觉反馈试验不能推广为所有工具操作都不需要在线触觉。官方项目页仍显示代码待发，未找到专属代码、权重或完整训练语料的公开下载入口。本次未运行仿真或真机。
 
 ## 结论
 
-**PhysWord：物理词汇：用于组织机器人操作潜在推理的词汇体系。**
-
-1. 本页是入库级摘要，复现前请核对论文正文、附录与代码仓库。
-2. 指标须连同实验条件解读。
-3. 关注 arXiv 版本更新与代码发布。
+PhysWord 的可复用对象是带物理上下文的动作语义，不是固定动作轨迹。论文最有说服力的对照在操作阶段切换和触觉反馈，而不是把两个仿真平均分直接当成真机部署上限。
 
 ## 关联页面
 
@@ -114,7 +115,7 @@ flowchart TD
 - [physical-words-latent-reasoning-manipulation_arxiv_2610_26854.md](../../sources/papers/physical-words-latent-reasoning-manipulation_arxiv_2610_26854.md)
 - [wechat_senlanke_weekly_manipulation_2026-10-19_23.md](../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md)
 - [arXiv:2610.26854](https://arxiv.org/abs/2610.26854)
-- [arXiv PDF](https://arxiv.org/pdf/2610.26854)：已通读方法部分（实验与附录以略读为准）：§3 方法（架构、Physical Words、时序结构空间、训练目标）、§4 实验
+- [arXiv v1 PDF](https://arxiv.org/pdf/2610.26854v1)：正文与附录 A–G。
 
 ## 推荐继续阅读
 
