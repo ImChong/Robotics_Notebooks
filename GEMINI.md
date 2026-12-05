@@ -40,6 +40,7 @@ Every interaction must adhere to the workflows defined in `schema/ingest-workflo
 4. **Mandatory Section:** Every wiki page **MUST** have a `## 参考来源` (References) section linking back to `sources/`.
 5. **Catalog:** `catalog.md` is gitignored (use `make catalog` for local preview only; online browsing uses `docs/hubs.html`).
 6. **Log Change:** Run `make log OP=ingest DESC="..."` (writes a `log.d/` fragment; never edit `log.md` directly — `export.yml` folds fragments into `log.md` and archives old quarters into `docs/plans/archive/` on `main`).
+7. **Health Check:** Target 3/3 for ingested, changed, and all directly related wiki pages, including unchanged ones. Run `scripts/report_health.py` with `--changed` and separately with explicit related page paths; fix gaps where possible and report actual scores and specific reasons for any remaining gaps in the PR body. Follow `schema/ingest-workflow.md` step 8.5.
 
 ### 2. Query (Answering & Synthesis)
 1. **Search:** Use `make search Q=...` or semantic search scripts.
