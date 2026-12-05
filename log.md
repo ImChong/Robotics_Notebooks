@@ -567,6 +567,14 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-05] ingest | 复用 VFlash 节点并更新 NVIDIA 公开实现
+
+- 固定 Eagle Embodied 源码，补运行时序和权重状态，注明模型时延与仿真成功率口径。
+
+## [2026-12-05] ingest | 收录 Anthropic 前沿模型能力测量与节奏治理
+
+- 归档官方文章及三张图的比较口径，补充独立详情节点。
+
 ## [2026-12-05] ingest | 收录 Science Robotics 2026 机器人重大挑战综述
 
 - 独立归档十周年全文与十项挑战，并区分 2018 年前序论文。
