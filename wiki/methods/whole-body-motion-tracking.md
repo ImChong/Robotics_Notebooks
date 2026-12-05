@@ -75,3 +75,7 @@ flowchart LR
 ## 推荐继续阅读
 
 - [BeyondMimic 原文](https://arxiv.org/html/2508.08241v4)
+
+## 障碍与工作区约束
+
+- [Safety-Conditioned Motion Tracking](../entities/paper-safety-conditioned-motion-tracking.md)：从普通动作追踪器继续训练，显式输入障碍近接信息。
