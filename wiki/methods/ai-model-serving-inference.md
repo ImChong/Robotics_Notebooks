@@ -2,7 +2,7 @@
 type: method
 tags: [ai, inference, serving]
 status: complete
-updated: 2026-12-03
+updated: 2026-12-05
 summary: "将训练好的模型接入推理运行时或服务，并评估延迟、吞吐和资源使用。"
 sources:
   - ../../sources/sites/method-ai-model-serving-inference-primary-20261126.md
@@ -10,6 +10,7 @@ sources:
 original:
   - ../../sources/sites/method-ai-model-serving-inference-primary-20261126.md
 related:
+  - ../entities/huggingface-transformers.md
   - ./ai-model-compression.md
   - ../concepts/control-inference-frequency-decoupling.md
   - ../concepts/vision-backbones.md
@@ -65,6 +66,8 @@ flowchart LR
 [LightningMoBA](../entities/paper-lightningmoba.md) 是长上下文预填充优化的例子：区分稀疏路由与 CSC、完整注意力设备路径、完整生成循环三个计时口径，不能用其中任一替代线上尾延迟。
 
 [MiniMax-M4](../entities/paper-minimax-m4.md) 展示了提前筛选稀疏 KV 块和 SSD 异步预取如何配合。报告将每用户输出速度与每芯片聚合吞吐分别计量；跨模型、跨设备的结果不能替代同条件容量测试。
+
+[Hugging Face Transformers](../entities/huggingface-transformers.md) 可作核对模型定义、处理器和任务输出的参考实现。迁移到专用服务引擎时，先核对检查点、模板和生成参数，再比较尾延迟与吞吐。
 
 ## 局限与风险
 
