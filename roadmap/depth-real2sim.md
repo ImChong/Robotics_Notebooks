@@ -186,6 +186,7 @@ flowchart LR
 - [RoboSkills：机器人 Agent / Real2Sim 工作流](../wiki/entities/roboskills.md) — 官方视频重建→物理仿真工具链，按工具阶段核查 SAM/MoGe/HaWoR/CoACD/MuJoCo；与单篇 Real2Sim 算法论文分工不同。
 - [LiteReality-Agent](../wiki/entities/litereality-agent.md) — RGB-D 房间扫描改写为可编辑的场景程序，区分静态、自由与关节物体；导入 MuJoCo 不等于任务/真实动力学验证。
 - [CodingDINO](../wiki/entities/paper-codingdino.md) — 由图像或视频生成可编辑 Three.js / Blender 程序；适合做视觉资产草案，碰撞、关节及物性仍须另验。
+- [Apollo World](../wiki/entities/paper-apollo-world.md) — 驾驶对照：路段级高斯孪生加反应式交通，以相机和 LiDAR 合成观测接入连续驾驶闭环。
 - [RoboUniverse-10K](../wiki/entities/paper-robouniverse-10k.md) — 将真实视频扩展成可复位、独立 QA 验证的 10,807 个物理任务，支持留出评测和后训练。
 - [COINS](../wiki/entities/paper-coins-compositional-human-scene-interaction.md) · [DIMOS](../wiki/entities/paper-dimos-human-scene-motion-synthesis.md) — 人–场景交互的正向合成对照
 - [动作生成纵深](depth-motion-generation.md) · [动作重定向纵深](depth-motion-retargeting.md) — "人体运动进场景"的表征邻接路线
