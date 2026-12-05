@@ -287,6 +287,7 @@ flowchart LR
   - [安全控制（Safe Control）](depth-safe-control.md) — 为本路线 Stage 5–6 的 CBF 防碰与车队级急停护栏提供严谨控制理论依据
   - [AI 竞速无人机](depth-drone-racing.md) — `SwarmNxt` 多机 10 m/s 级去中心化规划与防碰实飞基础设施对照
   - [AI 竞速赛车](depth-car-racing.md) — 极速贴身多车对抗超车（GT Sophy / F1TENTH）与动态博弈走廊对照
+  - [智能体机器人（Agentic Robotics）](depth-agentic-robotics.md) — 与 Stage 5 单机异步多编码智能体（ACAP）、产线多机协同规划（IMR-LLM）及编排框架汇合
 
 ## 参考来源
 

@@ -32,7 +32,7 @@
     document: '<path d="M4.2 2.5h5.2l2.6 2.6v8.4H4.2V2.5Z"/><path d="M9.4 2.5v2.6H12M6 8h4M6 10.6h3"/>',
     'code-repo': '<path d="M5.5 4.8L2.5 8l3 3.2M10.5 4.8L13.5 8l-3 3.2M9 3.6L7 12.4"/>',
 
-    // 35 Depth roadmap topic icons (E3)
+    // 36 Depth roadmap topic icons (E3)
     pcb: '<rect x="5" y="5" width="6" height="6" rx="1"/><path d="M6.8 2.5V5M9.2 2.5V5M6.8 11v2.5M9.2 11v2.5M2.5 6.8H5M2.5 9.2H5M11 6.8h2.5M11 9.2h2.5"/>',
     gamepad: '<rect x="2.2" y="5" width="11.6" height="6.6" rx="3.1"/><path d="M5.6 7v2.6M4.3 8.3h2.6"/><circle cx="10.4" cy="7.7" r="0.7" fill="currentColor" stroke="none"/><circle cx="11.7" cy="9" r="0.7" fill="currentColor" stroke="none"/>',
     rocket: '<path d="M9.8 2.5c1.8.2 3.5 1.9 3.7 3.7l-3.9 3.9-3.7-3.7 3.9-3.9Z"/><path d="M5.9 6.4 3.4 7l2 2M9.6 10.1l-.6 2.5-2-2M3.3 12.7l1.8-1.8"/><circle cx="9.8" cy="6.2" r="0.9" fill="currentColor" stroke="none"/>',
@@ -60,6 +60,7 @@
     brain: '<path d="M8 3.2v9.6M8 4.4a2.3 2.3 0 0 0-4.2 1.2 2.2 2.2 0 0 0-.5 3.8 2.2 2.2 0 0 0 4.7 1.2M8 4.4a2.3 2.3 0 0 1 4.2 1.2 2.2 2.2 0 0 1 .5 3.8 2.2 2.2 0 0 1-4.7 1.2"/>',
     'bar-chart': '<path d="M2.5 13h11M4.6 13V8.6M8 13V4.4M11.4 13V6.6"/>',
     'eye-step': '<path d="M2.2 7.4S4.4 4 8 4s5.8 3.4 5.8 3.4S11.6 10.8 8 10.8 2.2 7.4 2.2 7.4Z"/><circle cx="8" cy="7.4" r="1.5"/><path d="M3 13h3.5v-1.4h3.5V13H13"/>',
+    'agent-loop': '<circle cx="8" cy="8" r="2.2"/><path d="M8 2.3v2.3M8 11.4v2.3M2.3 8h2.3M11.4 8h2.3"/><path d="M12.3 5a5.1 5.1 0 0 0-8.6 0M3.7 11a5.1 5.1 0 0 0 8.6 0"/>',
     sparkles: '<path d="M8 2.4 9.1 5.9 12.6 7 9.1 8.1 8 11.6 6.9 8.1 3.4 7l3.5-1.1L8 2.4ZM12.3 10.5l.5 1.4 1.4.5-1.4.5-.5 1.4-.5-1.4-1.4-.5 1.4-.5.5-1.4Z"/>',
     flow: '<path d="M2.5 5.4c1.8-2 3.7-2 5.5 0s3.7 2 5.5 0M2.5 8.6c1.8-2 3.7-2 5.5 0s3.7 2 5.5 0M2.5 11.8c1.8-2 3.7-2 5.5 0s3.7 2 5.5 0"/>',
     'vla-eye': '<path d="M2.2 6.8S4.4 3.5 8 3.5s5.8 3.3 5.8 3.3S11.6 10.1 8 10.1 2.2 6.8 2.2 6.8Z"/><circle cx="8" cy="6.8" r="1.4" fill="currentColor" stroke="none"/><path d="M5 12.6h6M9.4 11l1.6 1.6-1.6 1.6"/>',
@@ -98,6 +99,7 @@
     bfm: 'brain',
     'embodied-eval': 'bar-chart',
     'perceptive-locomotion': 'eye-step',
+    'agentic-robotics': 'agent-loop',
     'motion-generation': 'sparkles',
     'robotics-diffusion-dit-flow': 'flow',
     vla: 'vla-eye',

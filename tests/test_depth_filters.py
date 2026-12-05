@@ -137,6 +137,14 @@ const cases = [
   ['drone-racing', 'wiki/concepts/quadrotor-differential-flatness.md'],
   ['drone-racing', 'wiki/entities/paper-swift-drone-racing.md'],
   ['drone-racing', 'wiki/entities/paper-monorace-champion-level-drone-racing.md'],
+  ['agentic-robotics', 'wiki/entities/paper-envisioning-agentic-robotics.md'],
+  ['agentic-robotics', 'wiki/entities/paper-towards-agentic-robots-survey.md'],
+  ['agentic-robotics', 'wiki/methods/robot-agent-harness.md'],
+  ['agentic-robotics', 'wiki/entities/paper-apple-amp1.md'],
+  ['agentic-robotics', 'wiki/entities/paper-gap-graph-as-policy.md'],
+  ['agentic-robotics', 'wiki/entities/paper-pear-robot-use-rl.md'],
+  ['agentic-robotics', 'wiki/entities/paper-saycan.md'],
+  ['agentic-robotics', 'wiki/entities/paper-agentic-2603-22435.md'],
 ];
 const failed = [];
 for (const [depth, id] of cases) {
@@ -145,6 +153,7 @@ for (const [depth, id] of cases) {
 const negatives = [
   ['car-racing', 'wiki/entities/driftworld.md'],
   ['car-racing', 'wiki/concepts/drifting-action-head.md'],
+  ['agentic-robotics', 'wiki/concepts/agentic-coding-trust-pyramid.md'],
 ];
 for (const [depth, id] of negatives) {
   if (DF.matches({ id }, depth)) failed.push({ depth, id, expected: false });

@@ -335,6 +335,7 @@ flowchart LR
   - [模型架构](depth-model-architecture.md) — 横切视角：token 化方案、动作头形式与时延预算怎么选
   - [扩散与流匹配策略](depth-robotics-diffusion-dit-flow.md) — DP / DiT / Flow Matching 动作生成演进专题
   - [跨本体迁移](depth-cross-embodiment.md) — 统一动作–状态接口与多本体混训机制
+  - [智能体机器人（Agentic Robotics）](depth-agentic-robotics.md) — 在 S2/Harness 中调度、编排、监控并验证冻结 VLA 技能（本路线提供 S1 动作策略，Agentic Robotics 负责任务编排与恢复）
   - [RSI 递归自我改进](depth-rsi.md) — 真机部署后的持续自改进与验证锚闭环
 
 ## 参考来源

@@ -5,6 +5,7 @@
 - **类型：** paper
 - **arXiv：** <https://arxiv.org/abs/2611.06881>（核对时仅有 v1）
 - **PDF：** <https://arxiv.org/pdf/2611.06881>（9 页，已用 pdftotext 通读全文，Fig. 4 技能库为图片，另渲染读图）
+- **通读：** 已完成
 - **版本 / 日期：** v1，2026-11-04（cs.RO）
 - **作者：** Shuangyu Xie*, Kaiyuan Chen, Uksang Yoo, Xinyue Zhu, Meadow Shen, Jaimyn Drake, Eugen Solowjow, Lionel Gulich, Alexander Millane, Rafael Cathomen, Tuur Stuyck, Sangeeta Subramanian, Yichao Pan, Bruce McGowan, Michael Benedict, Linxi Fan, Yuke Zhu, Spencer Huang, Ken Goldberg（* 共同一作）
 - **机构：** Siemens（Solowjow）、NVIDIA（Gulich 等 10 位）、UC Berkeley（前 6 位与 Goldberg）

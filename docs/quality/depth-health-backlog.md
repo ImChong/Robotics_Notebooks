@@ -4,58 +4,62 @@
 > 数据来自实际 Stage 链接与 `generate_link_graph.compute_health`、
 > `compute_roadmap_health`，不改分值规则；同一 wiki 节点全局只计一次。
 
-- 路线：**34**；关联唯一 wiki 节点：**1518**
-- Wiki 健康度：**3/3 1516**，**2/3 2**，**1/3 0**，**0/3 0**，缺失文件 **0**
+- 路线：**35**；关联唯一 wiki 节点：**1665**
+- Wiki 健康度：**3/3 1663**，**2/3 2**，**1/3 0**，**0/3 0**，缺失文件 **0**
 - 待推进：**2**（含缺失文件）
 
 ## 路线进度（从最新主题向前）
 
 | 纵深路线 | 路线健康度 | Stage | 唯一 wiki | 3/3 | 2/3 | 1/3 | 0/3 | 缺失 | 待办 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| [`roadmap/depth-wam.md`](../../roadmap/depth-wam.md) | 3/3 | 6 | 118 | 118 | 0 | 0 | 0 | 0 | 0 |
-| [`roadmap/depth-embodied-data.md`](../../roadmap/depth-embodied-data.md) | 3/3 | 6 | 79 | 79 | 0 | 0 | 0 | 0 | 0 |
-| [`roadmap/depth-real2sim.md`](../../roadmap/depth-real2sim.md) | 3/3 | 6 | 60 | 60 | 0 | 0 | 0 | 0 | 0 |
-| [`roadmap/depth-vla.md`](../../roadmap/depth-vla.md) | 3/3 | 6 | 146 | 146 | 0 | 0 | 0 | 0 | 0 |
+| [`roadmap/depth-wam.md`](../../roadmap/depth-wam.md) | 3/3 | 6 | 127 | 127 | 0 | 0 | 0 | 0 | 0 |
+| [`roadmap/depth-embodied-data.md`](../../roadmap/depth-embodied-data.md) | 3/3 | 6 | 80 | 80 | 0 | 0 | 0 | 0 | 0 |
+| [`roadmap/depth-real2sim.md`](../../roadmap/depth-real2sim.md) | 3/3 | 6 | 72 | 72 | 0 | 0 | 0 | 0 | 0 |
+| [`roadmap/depth-vla.md`](../../roadmap/depth-vla.md) | 3/3 | 6 | 151 | 151 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-robotics-diffusion-dit-flow.md`](../../roadmap/depth-robotics-diffusion-dit-flow.md) | 3/3 | 8 | 13 | 13 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-motion-generation.md`](../../roadmap/depth-motion-generation.md) | 3/3 | 6 | 43 | 43 | 0 | 0 | 0 | 0 | 0 |
-| [`roadmap/depth-perceptive-locomotion.md`](../../roadmap/depth-perceptive-locomotion.md) | 3/3 | 5 | 47 | 46 | 1 | 0 | 0 | 0 | 1 |
-| [`roadmap/depth-embodied-eval.md`](../../roadmap/depth-embodied-eval.md) | 3/3 | 7 | 98 | 98 | 0 | 0 | 0 | 0 | 0 |
-| [`roadmap/depth-bfm.md`](../../roadmap/depth-bfm.md) | 3/3 | 6 | 66 | 66 | 0 | 0 | 0 | 0 | 0 |
+| [`roadmap/depth-agentic-robotics.md`](../../roadmap/depth-agentic-robotics.md) | 3/3 | 6 | 114 | 114 | 0 | 0 | 0 | 0 | 0 |
+| [`roadmap/depth-perceptive-locomotion.md`](../../roadmap/depth-perceptive-locomotion.md) | 3/3 | 5 | 48 | 47 | 1 | 0 | 0 | 0 | 1 |
+| [`roadmap/depth-embodied-eval.md`](../../roadmap/depth-embodied-eval.md) | 3/3 | 7 | 100 | 100 | 0 | 0 | 0 | 0 | 0 |
+| [`roadmap/depth-bfm.md`](../../roadmap/depth-bfm.md) | 3/3 | 6 | 71 | 71 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-icl.md`](../../roadmap/depth-icl.md) | 3/3 | 6 | 35 | 35 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-humanoid-boxing.md`](../../roadmap/depth-humanoid-boxing.md) | 3/3 | 6 | 22 | 22 | 0 | 0 | 0 | 0 | 0 |
-| [`roadmap/depth-sim2real.md`](../../roadmap/depth-sim2real.md) | 3/3 | 6 | 58 | 58 | 0 | 0 | 0 | 0 | 0 |
+| [`roadmap/depth-sim2real.md`](../../roadmap/depth-sim2real.md) | 3/3 | 6 | 60 | 60 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-cross-embodiment.md`](../../roadmap/depth-cross-embodiment.md) | 3/3 | 6 | 55 | 55 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-drone-racing.md`](../../roadmap/depth-drone-racing.md) | 3/3 | 7 | 44 | 44 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-humanoid-swarm-performance.md`](../../roadmap/depth-humanoid-swarm-performance.md) | 3/3 | 6 | 33 | 33 | 0 | 0 | 0 | 0 | 0 |
-| [`roadmap/depth-car-racing.md`](../../roadmap/depth-car-racing.md) | 3/3 | 7 | 54 | 54 | 0 | 0 | 0 | 0 | 0 |
+| [`roadmap/depth-car-racing.md`](../../roadmap/depth-car-racing.md) | 3/3 | 7 | 55 | 55 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-motion-retargeting.md`](../../roadmap/depth-motion-retargeting.md) | 3/3 | 7 | 85 | 85 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-humanoid-soccer.md`](../../roadmap/depth-humanoid-soccer.md) | 3/3 | 6 | 30 | 30 | 0 | 0 | 0 | 0 | 0 |
-| [`roadmap/depth-loco-manipulation.md`](../../roadmap/depth-loco-manipulation.md) | 3/3 | 6 | 73 | 72 | 1 | 0 | 0 | 0 | 1 |
-| [`roadmap/depth-rl-locomotion.md`](../../roadmap/depth-rl-locomotion.md) | 3/3 | 6 | 48 | 48 | 0 | 0 | 0 | 0 | 0 |
-| [`roadmap/depth-imitation-learning.md`](../../roadmap/depth-imitation-learning.md) | 3/3 | 7 | 41 | 41 | 0 | 0 | 0 | 0 | 0 |
+| [`roadmap/depth-loco-manipulation.md`](../../roadmap/depth-loco-manipulation.md) | 3/3 | 6 | 81 | 80 | 1 | 0 | 0 | 0 | 1 |
+| [`roadmap/depth-rl-locomotion.md`](../../roadmap/depth-rl-locomotion.md) | 3/3 | 6 | 50 | 50 | 0 | 0 | 0 | 0 | 0 |
+| [`roadmap/depth-imitation-learning.md`](../../roadmap/depth-imitation-learning.md) | 3/3 | 7 | 42 | 42 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-multi-robot-collaboration.md`](../../roadmap/depth-multi-robot-collaboration.md) | 3/3 | 7 | 68 | 68 | 0 | 0 | 0 | 0 | 0 |
-| [`roadmap/depth-model-architecture.md`](../../roadmap/depth-model-architecture.md) | 3/3 | 6 | 90 | 90 | 0 | 0 | 0 | 0 | 0 |
-| [`roadmap/depth-navigation.md`](../../roadmap/depth-navigation.md) | 3/3 | 6 | 91 | 90 | 1 | 0 | 0 | 0 | 1 |
-| [`roadmap/depth-contact-manipulation.md`](../../roadmap/depth-contact-manipulation.md) | 3/3 | 4 | 60 | 60 | 0 | 0 | 0 | 0 | 0 |
-| [`roadmap/depth-rsi.md`](../../roadmap/depth-rsi.md) | 3/3 | 6 | 51 | 51 | 0 | 0 | 0 | 0 | 0 |
+| [`roadmap/depth-model-architecture.md`](../../roadmap/depth-model-architecture.md) | 3/3 | 6 | 95 | 95 | 0 | 0 | 0 | 0 | 0 |
+| [`roadmap/depth-navigation.md`](../../roadmap/depth-navigation.md) | 3/3 | 6 | 95 | 94 | 1 | 0 | 0 | 0 | 1 |
+| [`roadmap/depth-contact-manipulation.md`](../../roadmap/depth-contact-manipulation.md) | 3/3 | 4 | 63 | 63 | 0 | 0 | 0 | 0 | 0 |
+| [`roadmap/depth-rsi.md`](../../roadmap/depth-rsi.md) | 3/3 | 6 | 56 | 56 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-safe-control.md`](../../roadmap/depth-safe-control.md) | 3/3 | 5 | 34 | 34 | 0 | 0 | 0 | 0 | 0 |
-| [`roadmap/depth-robot-modeling-digital-twin.md`](../../roadmap/depth-robot-modeling-digital-twin.md) | 3/3 | 7 | 63 | 63 | 0 | 0 | 0 | 0 | 0 |
+| [`roadmap/depth-robot-modeling-digital-twin.md`](../../roadmap/depth-robot-modeling-digital-twin.md) | 3/3 | 7 | 65 | 65 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-humanoid-hardware-design.md`](../../roadmap/depth-humanoid-hardware-design.md) | 3/3 | 7 | 64 | 64 | 0 | 0 | 0 | 0 | 0 |
-| [`roadmap/depth-classical-control.md`](../../roadmap/depth-classical-control.md) | 3/3 | 5 | 50 | 50 | 0 | 0 | 0 | 0 | 0 |
-| [`roadmap/depth-torque-motor-design.md`](../../roadmap/depth-torque-motor-design.md) | 3/3 | 7 | 71 | 71 | 0 | 0 | 0 | 0 | 0 |
+| [`roadmap/depth-classical-control.md`](../../roadmap/depth-classical-control.md) | 3/3 | 5 | 51 | 51 | 0 | 0 | 0 | 0 | 0 |
+| [`roadmap/depth-torque-motor-design.md`](../../roadmap/depth-torque-motor-design.md) | 3/3 | 7 | 73 | 73 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-rocket-landing.md`](../../roadmap/depth-rocket-landing.md) | 3/3 | 7 | 38 | 38 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-teleoperation.md`](../../roadmap/depth-teleoperation.md) | 3/3 | 6 | 85 | 85 | 0 | 0 | 0 | 0 | 0 |
 | [`roadmap/depth-pcb-design.md`](../../roadmap/depth-pcb-design.md) | 3/3 | 8 | 38 | 38 | 0 | 0 | 0 | 0 | 0 |
 
 ## Stage → 节点 → 分值 → 缺项（保留重复引用关系）
 
-### roadmap/depth-wam.md（路线 3/3，节点 3/3: 118/118）
+### roadmap/depth-wam.md（路线 3/3，节点 3/3: 127/127）
 
 #### Stage 0 边界与族谱：什么是 / 不是 WAM
 
 | 节点 | 分值 | 状态 | 缺项原因 |
 |---|---:|---|---|
 | [`wiki/concepts/world-action-models.md`](../../wiki/concepts/world-action-models.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-seoul-world-model-2.md`](../../wiki/entities/paper-seoul-world-model-2.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-abot-world-05.md`](../../wiki/entities/paper-abot-world-05.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-training-only-video-supervision.md`](../../wiki/entities/paper-training-only-video-supervision.md) | 3/3 | complete | — |
 | [`wiki/comparisons/vlm-vln-vla-vlx-world-model-taxonomy.md`](../../wiki/comparisons/vlm-vln-vla-vlx-world-model-taxonomy.md) | 3/3 | complete | — |
 | [`wiki/comparisons/video-generation-workflow-vs-interactive-world-models.md`](../../wiki/comparisons/video-generation-workflow-vs-interactive-world-models.md) | 3/3 | complete | — |
 | [`wiki/queries/embodied-fm-taxonomy-loop.md`](../../wiki/queries/embodied-fm-taxonomy-loop.md) | 3/3 | complete | — |
@@ -71,10 +75,12 @@
 | [`wiki/comparisons/open-source-world-models-11-2026.md`](../../wiki/comparisons/open-source-world-models-11-2026.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-vjepa2.md`](../../wiki/entities/paper-vjepa2.md) | 3/3 | complete | — |
 | [`wiki/entities/xbotics-handbook-lecture-20.md`](../../wiki/entities/xbotics-handbook-lecture-20.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-beyond-pose-control-ultrasound.md`](../../wiki/entities/paper-beyond-pose-control-ultrasound.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-worldreforge.md`](../../wiki/entities/paper-worldreforge.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-worldflow.md`](../../wiki/entities/paper-worldflow.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-doppel.md`](../../wiki/entities/paper-doppel.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-jepa4r-2611-19771.md`](../../wiki/entities/paper-jepa4r-2611-19771.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-counterfactual-wm-2611-24778.md`](../../wiki/entities/paper-counterfactual-wm-2611-24778.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-pixvid-back-to-pixels.md`](../../wiki/entities/paper-pixvid-back-to-pixels.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-xworld-1-6.md`](../../wiki/entities/paper-xworld-1-6.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-t2-z-environment-latents.md`](../../wiki/entities/paper-t2-z-environment-latents.md) | 3/3 | complete | — |
@@ -88,6 +94,7 @@
 | [`wiki/entities/paper-physisforcing.md`](../../wiki/entities/paper-physisforcing.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-physmani-dynamic-manipulation-world-model.md`](../../wiki/entities/paper-physmani-dynamic-manipulation-world-model.md) | 3/3 | complete | — |
 | [`wiki/entities/xiaomi-robotics-u0.md`](../../wiki/entities/xiaomi-robotics-u0.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-xiaomi-robotics-u1.md`](../../wiki/entities/paper-xiaomi-robotics-u1.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-sa-2606-18208-looped-world-models.md`](../../wiki/entities/paper-sa-2606-18208-looped-world-models.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-loop4d.md`](../../wiki/entities/paper-loop4d.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-odeworld.md`](../../wiki/entities/paper-odeworld.md) | 3/3 | complete | — |
@@ -121,6 +128,7 @@
 
 | 节点 | 分值 | 状态 | 缺项原因 |
 |---|---:|---|---|
+| [`wiki/entities/paper-zeta0.md`](../../wiki/entities/paper-zeta0.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-dit4dit-video-action-model.md`](../../wiki/entities/paper-dit4dit-video-action-model.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-motionwam-humanoid-loco-manipulation-wam.md`](../../wiki/entities/paper-motionwam-humanoid-loco-manipulation-wam.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-abot-m05-mobile-manipulation-wam.md`](../../wiki/entities/paper-abot-m05-mobile-manipulation-wam.md) | 3/3 | complete | — |
@@ -165,6 +173,8 @@
 |---|---:|---|---|
 | [`wiki/queries/sonic-gr00t2-wam-humanoid-dual-brain.md`](../../wiki/queries/sonic-gr00t2-wam-humanoid-dual-brain.md) | 3/3 | complete | — |
 | [`wiki/overview/wm-action-consequence-category-01-wam-action-prediction.md`](../../wiki/overview/wm-action-consequence-category-01-wam-action-prediction.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-specwam.md`](../../wiki/entities/paper-specwam.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-save-wam.md`](../../wiki/entities/paper-save-wam.md) | 3/3 | complete | — |
 | [`wiki/overview/robot-world-models-action-consequence-technology-map.md`](../../wiki/overview/robot-world-models-action-consequence-technology-map.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-dswam-dual-system-wam.md`](../../wiki/entities/paper-dswam-dual-system-wam.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-dynawm-vla-online-correction.md`](../../wiki/entities/paper-dynawm-vla-online-correction.md) | 3/3 | complete | — |
@@ -202,7 +212,7 @@
 | [`wiki/entities/paper-sc3-eval.md`](../../wiki/entities/paper-sc3-eval.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-harnesseval-w.md`](../../wiki/entities/paper-harnesseval-w.md) | 3/3 | complete | — |
 
-### roadmap/depth-embodied-data.md（路线 3/3，节点 3/3: 79/79）
+### roadmap/depth-embodied-data.md（路线 3/3，节点 3/3: 80/80）
 
 #### Stage 0 数据口径与金字塔分层：先钉死什么算"具身数据"
 
@@ -291,6 +301,7 @@
 | [`wiki/entities/paper-simfoundry-real2sim-scene-generation.md`](../../wiki/entities/paper-simfoundry-real2sim-scene-generation.md) | 3/3 | complete | — |
 | [`wiki/methods/generative-data-augmentation.md`](../../wiki/methods/generative-data-augmentation.md) | 3/3 | complete | — |
 | [`wiki/entities/perceptron-isaac-05.md`](../../wiki/entities/perceptron-isaac-05.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-ego2wrist.md`](../../wiki/entities/paper-ego2wrist.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-demofoundry-photorealistic-robot-data.md`](../../wiki/entities/paper-demofoundry-photorealistic-robot-data.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-touchtwin-2611-17619.md`](../../wiki/entities/paper-touchtwin-2611-17619.md) | 3/3 | complete | — |
 | [`wiki/entities/dataset-dexx-force.md`](../../wiki/entities/dataset-dexx-force.md) | 3/3 | complete | — |
@@ -321,7 +332,7 @@
 | [`wiki/overview/hub-embodied-eval-benchmark.md`](../../wiki/overview/hub-embodied-eval-benchmark.md) | 3/3 | complete | — |
 | [`wiki/queries/humanoid-robot-data-collection-landscape.md`](../../wiki/queries/humanoid-robot-data-collection-landscape.md) | 3/3 | complete | — |
 
-### roadmap/depth-real2sim.md（路线 3/3，节点 3/3: 60/60）
+### roadmap/depth-real2sim.md（路线 3/3，节点 3/3: 72/72）
 
 #### Stage 0 定位与"可仿真"判据：先钉死什么叫"能仿真"
 
@@ -330,6 +341,7 @@
 | [`wiki/entities/mujoco.md`](../../wiki/entities/mujoco.md) | 3/3 | complete | — |
 | [`wiki/entities/isaac-gym-isaac-lab.md`](../../wiki/entities/isaac-gym-isaac-lab.md) | 3/3 | complete | — |
 | [`wiki/concepts/sim2real.md`](../../wiki/concepts/sim2real.md) | 3/3 | complete | — |
+| [`wiki/entities/real2simhub-awesome-real2sim.md`](../../wiki/entities/real2simhub-awesome-real2sim.md) | 3/3 | complete | — |
 | [`wiki/comparisons/sim2real-vs-real2sim-fine-tuning.md`](../../wiki/comparisons/sim2real-vs-real2sim-fine-tuning.md) | 3/3 | complete | — |
 | [`wiki/concepts/physics-fidelity-sim2real-gap.md`](../../wiki/concepts/physics-fidelity-sim2real-gap.md) | 3/3 | complete | — |
 | [`wiki/methods/crisp-real2sim.md`](../../wiki/methods/crisp-real2sim.md) | 3/3 | complete | — |
@@ -343,18 +355,23 @@
 | [`wiki/entities/paper-simfoundry-real2sim-scene-generation.md`](../../wiki/entities/paper-simfoundry-real2sim-scene-generation.md) | 3/3 | complete | — |
 | [`wiki/entities/spark-3dgs-renderer.md`](../../wiki/entities/spark-3dgs-renderer.md) | 3/3 | complete | — |
 | [`wiki/entities/aholo-viewer.md`](../../wiki/entities/aholo-viewer.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-geometric-perception.md`](../../wiki/entities/paper-agentic-geometric-perception.md) | 3/3 | complete | — |
 | [`wiki/comparisons/crisp-vs-gs-playground-real2sim.md`](../../wiki/comparisons/crisp-vs-gs-playground-real2sim.md) | 3/3 | complete | — |
 | [`wiki/entities/flexion-niantic-nvidia-rgb-sim2real-pipeline.md`](../../wiki/entities/flexion-niantic-nvidia-rgb-sim2real-pipeline.md) | 3/3 | complete | — |
 | [`wiki/entities/nvidia-nurec.md`](../../wiki/entities/nvidia-nurec.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-instant-nurec.md`](../../wiki/entities/paper-instant-nurec.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-initfree-sfm.md`](../../wiki/entities/paper-initfree-sfm.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-pi4-4d-scene-geometry-motion.md`](../../wiki/entities/paper-pi4-4d-scene-geometry-motion.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-jojo4d.md`](../../wiki/entities/paper-jojo4d.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-moge-4d.md`](../../wiki/entities/paper-moge-4d.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-world-tracing.md`](../../wiki/entities/paper-world-tracing.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-worldlatent.md`](../../wiki/entities/paper-worldlatent.md) | 3/3 | complete | — |
 | [`wiki/entities/tripo-studio.md`](../../wiki/entities/tripo-studio.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-lingbot-map-v2.md`](../../wiki/entities/paper-lingbot-map-v2.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-gensfm.md`](../../wiki/entities/paper-gensfm.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-worldbridge-scattered-views.md`](../../wiki/entities/paper-worldbridge-scattered-views.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-decomvoxel.md`](../../wiki/entities/paper-decomvoxel.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-fire3d.md`](../../wiki/entities/paper-fire3d.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-depthgs.md`](../../wiki/entities/paper-depthgs.md) | 3/3 | complete | — |
 | [`wiki/entities/colmap.md`](../../wiki/entities/colmap.md) | 3/3 | complete | — |
 | [`wiki/entities/visloc-rs.md`](../../wiki/entities/visloc-rs.md) | 3/3 | complete | — |
@@ -371,7 +388,11 @@
 | [`wiki/entities/physx-omni.md`](../../wiki/entities/physx-omni.md) | 3/3 | complete | — |
 | [`wiki/entities/articraft.md`](../../wiki/entities/articraft.md) | 3/3 | complete | — |
 | [`wiki/methods/reinforcement-learning.md`](../../wiki/methods/reinforcement-learning.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-usdcraft-v2.md`](../../wiki/entities/paper-usdcraft-v2.md) | 3/3 | complete | — |
 | [`wiki/entities/chemlab-assets.md`](../../wiki/entities/chemlab-assets.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-neoworld-pro.md`](../../wiki/entities/paper-neoworld-pro.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-neoworld-3.md`](../../wiki/entities/paper-neoworld-3.md) | 3/3 | complete | — |
+| [`wiki/entities/dataset-neoworld-10k.md`](../../wiki/entities/dataset-neoworld-10k.md) | 3/3 | complete | — |
 | [`wiki/entities/sand3d.md`](../../wiki/entities/sand3d.md) | 3/3 | complete | — |
 | [`wiki/entities/lightwheel-simready.md`](../../wiki/entities/lightwheel-simready.md) | 3/3 | complete | — |
 | [`wiki/entities/nvidia-simready-central.md`](../../wiki/entities/nvidia-simready-central.md) | 3/3 | complete | — |
@@ -393,6 +414,7 @@
 | [`wiki/entities/paper-fab.md`](../../wiki/entities/paper-fab.md) | 3/3 | complete | — |
 | [`wiki/entities/roboskills.md`](../../wiki/entities/roboskills.md) | 3/3 | complete | — |
 | [`wiki/entities/litereality-agent.md`](../../wiki/entities/litereality-agent.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-codingdino.md`](../../wiki/entities/paper-codingdino.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-robouniverse-10k.md`](../../wiki/entities/paper-robouniverse-10k.md) | 3/3 | complete | — |
 
 #### Stage 4 Real2Sim2Real 闭环：回训、real-to-sim 评测与真机回放
@@ -408,6 +430,7 @@
 | [`wiki/comparisons/sim2real-vs-real2sim-fine-tuning.md`](../../wiki/comparisons/sim2real-vs-real2sim-fine-tuning.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-real2simlab.md`](../../wiki/entities/paper-real2simlab.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-real2worlds2real.md`](../../wiki/entities/paper-real2worlds2real.md) | 3/3 | complete | — |
+| [`wiki/entities/tensororbit.md`](../../wiki/entities/tensororbit.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-simplerenv-real2sim-eval.md`](../../wiki/entities/paper-simplerenv-real2sim-eval.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-simfoundry-real2sim-scene-generation.md`](../../wiki/entities/paper-simfoundry-real2sim-scene-generation.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-ego2sim2humanoid.md`](../../wiki/entities/paper-ego2sim2humanoid.md) | 3/3 | complete | — |
@@ -428,7 +451,7 @@
 | [`wiki/entities/articraft.md`](../../wiki/entities/articraft.md) | 3/3 | complete | — |
 | [`wiki/entities/physx-omni.md`](../../wiki/entities/physx-omni.md) | 3/3 | complete | — |
 
-### roadmap/depth-vla.md（路线 3/3，节点 3/3: 146/146）
+### roadmap/depth-vla.md（路线 3/3，节点 3/3: 151/151）
 
 #### Stage 0 具身基础模型全景与前置
 
@@ -501,6 +524,8 @@
 
 | 节点 | 分值 | 状态 | 缺项原因 |
 |---|---:|---|---|
+| [`wiki/entities/paper-loopengine.md`](../../wiki/entities/paper-loopengine.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-cogact2.md`](../../wiki/entities/paper-cogact2.md) | 3/3 | complete | — |
 | [`wiki/overview/vla-open-source-repro-landscape-2025.md`](../../wiki/overview/vla-open-source-repro-landscape-2025.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-data-pyramid-embodied-manipulation.md`](../../wiki/entities/paper-data-pyramid-embodied-manipulation.md) | 3/3 | complete | — |
 | [`wiki/methods/egoscale.md`](../../wiki/methods/egoscale.md) | 3/3 | complete | — |
@@ -526,6 +551,9 @@
 
 | 节点 | 分值 | 状态 | 缺项原因 |
 |---|---:|---|---|
+| [`wiki/entities/paper-alv.md`](../../wiki/entities/paper-alv.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-roboharness-rl.md`](../../wiki/entities/paper-roboharness-rl.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-metric-vla.md`](../../wiki/entities/paper-metric-vla.md) | 3/3 | complete | — |
 | [`wiki/entities/xbotics-handbook-lecture-12.md`](../../wiki/entities/xbotics-handbook-lecture-12.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-embo-harness.md`](../../wiki/entities/paper-embo-harness.md) | 3/3 | complete | — |
 | [`wiki/entities/intrinsic-core.md`](../../wiki/entities/intrinsic-core.md) | 3/3 | complete | — |
@@ -744,7 +772,153 @@
 | [`wiki/entities/paper-dimos-human-scene-motion-synthesis.md`](../../wiki/entities/paper-dimos-human-scene-motion-synthesis.md) | 3/3 | complete | — |
 | [`wiki/tasks/loco-manipulation.md`](../../wiki/tasks/loco-manipulation.md) | 3/3 | complete | — |
 
-### roadmap/depth-perceptive-locomotion.md（路线 3/3，节点 3/3: 46/47）
+### roadmap/depth-agentic-robotics.md（路线 3/3，节点 3/3: 114/114）
+
+#### Stage 0 边界、全景与范式定位
+
+| 节点 | 分值 | 状态 | 缺项原因 |
+|---|---:|---|---|
+| [`wiki/concepts/llm-os-karpathy.md`](../../wiki/concepts/llm-os-karpathy.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-envisioning-agentic-robotics.md`](../../wiki/entities/paper-envisioning-agentic-robotics.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-towards-agentic-robots-survey.md`](../../wiki/entities/paper-towards-agentic-robots-survey.md) | 3/3 | complete | — |
+| [`wiki/comparisons/agentic-robotics-six-paths-2026.md`](../../wiki/comparisons/agentic-robotics-six-paths-2026.md) | 3/3 | complete | — |
+| [`wiki/overview/awesome-agentic-robots-node-index.md`](../../wiki/overview/awesome-agentic-robots-node-index.md) | 3/3 | complete | — |
+| [`wiki/concepts/variational-automation.md`](../../wiki/concepts/variational-automation.md) | 3/3 | complete | — |
+| [`wiki/concepts/embodied-three-layer-control-architecture.md`](../../wiki/concepts/embodied-three-layer-control-architecture.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-levels-of-embodied-intelligence.md`](../../wiki/entities/paper-levels-of-embodied-intelligence.md) | 3/3 | complete | — |
+| [`wiki/queries/embodied-fm-taxonomy-loop.md`](../../wiki/queries/embodied-fm-taxonomy-loop.md) | 3/3 | complete | — |
+| [`wiki/comparisons/vlm-vln-vla-vlx-world-model-taxonomy.md`](../../wiki/comparisons/vlm-vln-vla-vlx-world-model-taxonomy.md) | 3/3 | complete | — |
+
+#### Stage 1 Harness 底座与技能接口契约
+
+| 节点 | 分值 | 状态 | 缺项原因 |
+|---|---:|---|---|
+| [`wiki/methods/robot-agent-harness.md`](../../wiki/methods/robot-agent-harness.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-saycan.md`](../../wiki/entities/paper-saycan.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-pai-2209-07753-codeaspolicies.md`](../../wiki/entities/paper-pai-2209-07753-codeaspolicies.md) | 3/3 | complete | — |
+| [`wiki/concepts/llm-robotics-control-interfaces.md`](../../wiki/concepts/llm-robotics-control-interfaces.md) | 3/3 | complete | — |
+| [`wiki/concepts/behavior-tree-vla-orchestration.md`](../../wiki/concepts/behavior-tree-vla-orchestration.md) | 3/3 | complete | — |
+| [`wiki/comparisons/agent-planning-feedback-vs-deterministic-workflow.md`](../../wiki/comparisons/agent-planning-feedback-vs-deterministic-workflow.md) | 3/3 | complete | — |
+| [`wiki/comparisons/agent-skill-packaging-vs-mcp-cli-tool-interfaces.md`](../../wiki/comparisons/agent-skill-packaging-vs-mcp-cli-tool-interfaces.md) | 3/3 | complete | — |
+| [`wiki/methods/agent-tool-use-interface.md`](../../wiki/methods/agent-tool-use-interface.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2603-26997.md`](../../wiki/entities/paper-agentic-2603-26997.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2603-11558.md`](../../wiki/entities/paper-agentic-2603-11558.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2605-26637.md`](../../wiki/entities/paper-agentic-2605-26637.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2602-04157.md`](../../wiki/entities/paper-agentic-2602-04157.md) | 3/3 | complete | — |
+
+#### Stage 2 三大执行范式选型：在线编程 / 技能与 VLA 编排 / 离线编译计算图
+
+| 节点 | 分值 | 状态 | 缺项原因 |
+|---|---:|---|---|
+| [`wiki/methods/agentic-manipulation-policies.md`](../../wiki/methods/agentic-manipulation-policies.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-apple-amp1.md`](../../wiki/entities/paper-apple-amp1.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2603-22435.md`](../../wiki/entities/paper-agentic-2603-22435.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2603-04466.md`](../../wiki/entities/paper-agentic-2603-04466.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2606-16458.md`](../../wiki/entities/paper-agentic-2606-16458.md) | 3/3 | complete | — |
+| [`wiki/entities/paw-agentic-robotics-fable.md`](../../wiki/entities/paw-agentic-robotics-fable.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-harness-vla.md`](../../wiki/entities/paper-harness-vla.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2606-10267.md`](../../wiki/entities/paper-agentic-2606-10267.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-robo-harness.md`](../../wiki/entities/paper-robo-harness.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-contact-harness.md`](../../wiki/entities/paper-contact-harness.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-x-harness.md`](../../wiki/entities/paper-x-harness.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-hi-robot.md`](../../wiki/entities/paper-hi-robot.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2606-07723.md`](../../wiki/entities/paper-agentic-2606-07723.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2603-07892.md`](../../wiki/entities/paper-agentic-2603-07892.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-cats-tactile-supervisor.md`](../../wiki/entities/paper-cats-tactile-supervisor.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2602-13193.md`](../../wiki/entities/paper-agentic-2602-13193.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-lfp-vla-language-steering.md`](../../wiki/entities/paper-lfp-vla-language-steering.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-solve-sparse-keyposes.md`](../../wiki/entities/paper-solve-sparse-keyposes.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-bapl-boundary-aware-policy-learning.md`](../../wiki/entities/paper-bapl-boundary-aware-policy-learning.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2605-02600.md`](../../wiki/entities/paper-agentic-2605-02600.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2606-10577.md`](../../wiki/entities/paper-agentic-2606-10577.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-gap-graph-as-policy.md`](../../wiki/entities/paper-gap-graph-as-policy.md) | 3/3 | complete | — |
+| [`wiki/methods/aspire.md`](../../wiki/methods/aspire.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-hiphys-rsi.md`](../../wiki/entities/paper-hiphys-rsi.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-pyrua-dex.md`](../../wiki/entities/paper-pyrua-dex.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-string-schema-thinking-robot-agent.md`](../../wiki/entities/paper-string-schema-thinking-robot-agent.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2603-02623.md`](../../wiki/entities/paper-agentic-2603-02623.md) | 3/3 | complete | — |
+
+#### Stage 3 物理核验、记忆、故障归因与并发安全恢复
+
+| 节点 | 分值 | 状态 | 缺项原因 |
+|---|---:|---|---|
+| [`wiki/entities/paper-agentic-robotics-controlled-study.md`](../../wiki/entities/paper-agentic-robotics-controlled-study.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2603-05185.md`](../../wiki/entities/paper-agentic-2603-05185.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2605-11951.md`](../../wiki/entities/paper-agentic-2605-11951.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2602-12281.md`](../../wiki/entities/paper-agentic-2602-12281.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2606-18247.md`](../../wiki/entities/paper-agentic-2606-18247.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2602-21198.md`](../../wiki/entities/paper-agentic-2602-21198.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2604-07395.md`](../../wiki/entities/paper-agentic-2604-07395.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2603-13528.md`](../../wiki/entities/paper-agentic-2603-13528.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-evipilot.md`](../../wiki/entities/paper-evipilot.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-innata-0.md`](../../wiki/entities/paper-innata-0.md) | 3/3 | complete | — |
+| [`wiki/concepts/agent-memory-and-dreaming.md`](../../wiki/concepts/agent-memory-and-dreaming.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2602-20323.md`](../../wiki/entities/paper-agentic-2602-20323.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-robolivemem.md`](../../wiki/entities/paper-robolivemem.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2605-10921.md`](../../wiki/entities/paper-agentic-2605-10921.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-embodiedbrain-3d-visual-harness.md`](../../wiki/entities/paper-embodiedbrain-3d-visual-harness.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-eventvla-visual-evidence-memory.md`](../../wiki/entities/paper-eventvla-visual-evidence-memory.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2603-12939.md`](../../wiki/entities/paper-agentic-2603-12939.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2604-18271.md`](../../wiki/entities/paper-agentic-2604-18271.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2602-22474.md`](../../wiki/entities/paper-agentic-2602-22474.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2602-19983.md`](../../wiki/entities/paper-agentic-2602-19983.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2604-05427.md`](../../wiki/entities/paper-agentic-2604-05427.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2606-05395.md`](../../wiki/entities/paper-agentic-2606-05395.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2602-13591.md`](../../wiki/entities/paper-agentic-2602-13591.md) | 3/3 | complete | — |
+
+#### Stage 4 后训练、环境自举与真机闭环进化
+
+| 节点 | 分值 | 状态 | 缺项原因 |
+|---|---:|---|---|
+| [`wiki/entities/paper-pear-robot-use-rl.md`](../../wiki/entities/paper-pear-robot-use-rl.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-harbor.md`](../../wiki/entities/paper-harbor.md) | 3/3 | complete | — |
+| [`wiki/methods/enpire.md`](../../wiki/methods/enpire.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-roboharness-rl.md`](../../wiki/entities/paper-roboharness-rl.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-neso.md`](../../wiki/entities/paper-neso.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-guava-harness.md`](../../wiki/entities/paper-guava-harness.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-roma-vlm-policy.md`](../../wiki/entities/paper-roma-vlm-policy.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2605-13119.md`](../../wiki/entities/paper-agentic-2605-13119.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-eureka-llm-reward-design.md`](../../wiki/entities/paper-eureka-llm-reward-design.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2606-01672.md`](../../wiki/entities/paper-agentic-2606-01672.md) | 3/3 | complete | — |
+| [`wiki/entities/robosimstudio.md`](../../wiki/entities/robosimstudio.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2602-09153.md`](../../wiki/entities/paper-agentic-2602-09153.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2602-10116.md`](../../wiki/entities/paper-agentic-2602-10116.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2605-09423.md`](../../wiki/entities/paper-agentic-2605-09423.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-robolineage.md`](../../wiki/entities/paper-robolineage.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-enpire.md`](../../wiki/entities/paper-enpire.md) | 3/3 | complete | — |
+| [`wiki/queries/real-robot-policy-autoresearch-harness.md`](../../wiki/queries/real-robot-policy-autoresearch-harness.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-roboevo2-2611-34675.md`](../../wiki/entities/paper-roboevo2-2611-34675.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-seek.md`](../../wiki/entities/paper-seek.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-wb-rsi.md`](../../wiki/entities/paper-wb-rsi.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-eva-self-improving-embodied-agents.md`](../../wiki/entities/paper-eva-self-improving-embodied-agents.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-rcl-2511-14759-0-6-a-vla-that-learns-from-experience.md`](../../wiki/entities/paper-rcl-2511-14759-0-6-a-vla-that-learns-from-experience.md) | 3/3 | complete | — |
+
+#### Stage 5 公平归因评测、实时边缘部署与 L3–L4 多机前沿
+
+| 节点 | 分值 | 状态 | 缺项原因 |
+|---|---:|---|---|
+| [`wiki/entities/paper-agentic-2602-18397.md`](../../wiki/entities/paper-agentic-2602-18397.md) | 3/3 | complete | — |
+| [`wiki/methods/embodied-agent-benchmarking.md`](../../wiki/methods/embodied-agent-benchmarking.md) | 3/3 | complete | — |
+| [`wiki/concepts/ai-agent-evaluation.md`](../../wiki/concepts/ai-agent-evaluation.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-vabar-variational-automation-benchmark.md`](../../wiki/entities/paper-vabar-variational-automation-benchmark.md) | 3/3 | complete | — |
+| [`wiki/entities/robolab.md`](../../wiki/entities/robolab.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2604-25788.md`](../../wiki/entities/paper-agentic-2604-25788.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2602-13081.md`](../../wiki/entities/paper-agentic-2602-13081.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-embodied-explore-gym.md`](../../wiki/entities/paper-embodied-explore-gym.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-dtu-bench.md`](../../wiki/entities/paper-dtu-bench.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-roboescape.md`](../../wiki/entities/paper-roboescape.md) | 3/3 | complete | — |
+| [`wiki/entities/paw-reality-check.md`](../../wiki/entities/paw-reality-check.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2603-14371.md`](../../wiki/entities/paper-agentic-2603-14371.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2603-20711.md`](../../wiki/entities/paper-agentic-2603-20711.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2606-08094.md`](../../wiki/entities/paper-agentic-2606-08094.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-real-time-chunking.md`](../../wiki/entities/paper-real-time-chunking.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-acap.md`](../../wiki/entities/paper-acap.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2602-21670.md`](../../wiki/entities/paper-agentic-2602-21670.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2603-02669.md`](../../wiki/entities/paper-agentic-2603-02669.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2604-11975.md`](../../wiki/entities/paper-agentic-2604-11975.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-agentic-2606-13578.md`](../../wiki/entities/paper-agentic-2606-13578.md) | 3/3 | complete | — |
+
+### roadmap/depth-perceptive-locomotion.md（路线 3/3，节点 3/3: 47/48）
 
 #### Stage 0 盲走基线（本体感知 locomotion）
 
@@ -812,6 +986,7 @@
 
 | 节点 | 分值 | 状态 | 缺项原因 |
 |---|---:|---|---|
+| [`wiki/entities/paper-roboline.md`](../../wiki/entities/paper-roboline.md) | 3/3 | complete | — |
 | [`wiki/concepts/hierarchical-quadruped-navigation-stack.md`](../../wiki/concepts/hierarchical-quadruped-navigation-stack.md) | 3/3 | complete | — |
 | [`wiki/methods/smooth-navigation-path-generation.md`](../../wiki/methods/smooth-navigation-path-generation.md) | 3/3 | complete | — |
 | [`wiki/concepts/sim2real.md`](../../wiki/concepts/sim2real.md) | 3/3 | complete | — |
@@ -819,7 +994,7 @@
 | [`wiki/entities/paper-proof-loco.md`](../../wiki/entities/paper-proof-loco.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-notebook-vb-com-learning-vision-blind-composite-humanoid.md`](../../wiki/entities/paper-notebook-vb-com-learning-vision-blind-composite-humanoid.md) | 3/3 | complete | — |
 
-### roadmap/depth-embodied-eval.md（路线 3/3，节点 3/3: 98/98）
+### roadmap/depth-embodied-eval.md（路线 3/3，节点 3/3: 100/100）
 
 #### Stage 0 评测目的与四层闭环边界
 
@@ -892,6 +1067,7 @@
 | [`wiki/entities/paper-gm-100.md`](../../wiki/entities/paper-gm-100.md) | 3/3 | complete | — |
 | [`wiki/entities/robbyant-embodied-ai-challenge-2026.md`](../../wiki/entities/robbyant-embodied-ai-challenge-2026.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-robopro-2611-26971.md`](../../wiki/entities/paper-robopro-2611-26971.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-ladder-long-horizon-benchmark.md`](../../wiki/entities/paper-ladder-long-horizon-benchmark.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-maniladder-manipulation-benchmark.md`](../../wiki/entities/paper-maniladder-manipulation-benchmark.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-robowild.md`](../../wiki/entities/paper-robowild.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-harness-vla.md`](../../wiki/entities/paper-harness-vla.md) | 3/3 | complete | — |
@@ -955,6 +1131,7 @@
 | [`wiki/entities/robodojo.md`](../../wiki/entities/robodojo.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-robosynchallenge.md`](../../wiki/entities/paper-robosynchallenge.md) | 3/3 | complete | — |
 | [`wiki/entities/vla-sota-leaderboard.md`](../../wiki/entities/vla-sota-leaderboard.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-roboelo-embodied-ai-progress.md`](../../wiki/entities/paper-roboelo-embodied-ai-progress.md) | 3/3 | complete | — |
 | [`wiki/overview/wm-action-consequence-category-04-eval-posttrain.md`](../../wiki/overview/wm-action-consequence-category-04-eval-posttrain.md) | 3/3 | complete | — |
 | [`wiki/overview/embodied-wm-route-evaluation.md`](../../wiki/overview/embodied-wm-route-evaluation.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-h2r-bench.md`](../../wiki/entities/paper-h2r-bench.md) | 3/3 | complete | — |
@@ -962,7 +1139,7 @@
 | [`wiki/entities/paper-notebook-teleopbench-a-simulator-centric-benchmark-for-du.md`](../../wiki/entities/paper-notebook-teleopbench-a-simulator-centric-benchmark-for-du.md) | 3/3 | complete | — |
 | [`wiki/overview/paper-notebook-category-11-simulation-benchmark.md`](../../wiki/overview/paper-notebook-category-11-simulation-benchmark.md) | 3/3 | complete | — |
 
-### roadmap/depth-bfm.md（路线 3/3，节点 3/3: 66/66）
+### roadmap/depth-bfm.md（路线 3/3，节点 3/3: 71/71）
 
 #### Stage 0 行为基础模型全景与前置
 
@@ -984,6 +1161,7 @@
 | [`wiki/comparisons/humanoid-reference-motion-datasets.md`](../../wiki/comparisons/humanoid-reference-motion-datasets.md) | 3/3 | complete | — |
 | [`wiki/entities/dataset-bfm-humanoid-x.md`](../../wiki/entities/dataset-bfm-humanoid-x.md) | 3/3 | complete | — |
 | [`wiki/concepts/reward-design.md`](../../wiki/concepts/reward-design.md) | 3/3 | complete | — |
+| [`wiki/entities/instantamp.md`](../../wiki/entities/instantamp.md) | 3/3 | complete | — |
 
 #### Stage 2 跟踪主线：从 DeepMimic 到 HOVER
 
@@ -1008,7 +1186,10 @@
 | [`wiki/entities/paper-zest.md`](../../wiki/entities/paper-zest.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-humantracker.md`](../../wiki/entities/paper-humantracker.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-gigabrain-wbc-0-5.md`](../../wiki/entities/paper-gigabrain-wbc-0-5.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-holomotion-2.md`](../../wiki/entities/paper-holomotion-2.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-supermimic.md`](../../wiki/entities/paper-supermimic.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-dynamimic.md`](../../wiki/entities/paper-dynamimic.md) | 3/3 | complete | — |
+| [`wiki/entities/instanttrack.md`](../../wiki/entities/instanttrack.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-trust-what-repeats.md`](../../wiki/entities/paper-trust-what-repeats.md) | 3/3 | complete | — |
 | [`wiki/entities/partymimic.md`](../../wiki/entities/partymimic.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-morphmimic.md`](../../wiki/entities/paper-morphmimic.md) | 3/3 | complete | — |
@@ -1042,6 +1223,7 @@
 | [`wiki/entities/paper-reactivebfm.md`](../../wiki/entities/paper-reactivebfm.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-diffgroot.md`](../../wiki/entities/paper-diffgroot.md) | 3/3 | complete | — |
 | [`wiki/entities/supergpc.md`](../../wiki/entities/supergpc.md) | 3/3 | complete | — |
+| [`wiki/entities/instantacp.md`](../../wiki/entities/instantacp.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-s-bfm.md`](../../wiki/entities/paper-s-bfm.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-ila-interface-level-adapter.md`](../../wiki/entities/paper-ila-interface-level-adapter.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-echo-bfm.md`](../../wiki/entities/paper-echo-bfm.md) | 3/3 | complete | — |
@@ -1190,7 +1372,7 @@
 | [`wiki/entities/urkl.md`](../../wiki/entities/urkl.md) | 3/3 | complete | — |
 | [`wiki/entities/unitree-g1.md`](../../wiki/entities/unitree-g1.md) | 3/3 | complete | — |
 
-### roadmap/depth-sim2real.md（路线 3/3，节点 3/3: 58/58）
+### roadmap/depth-sim2real.md（路线 3/3，节点 3/3: 60/60）
 
 #### Stage 0 域差画像与方法三分：先钉死 gap 从哪来
 
@@ -1257,6 +1439,7 @@
 | [`wiki/concepts/software-in-the-loop.md`](../../wiki/concepts/software-in-the-loop.md) | 3/3 | complete | — |
 | [`wiki/concepts/hardware-in-the-loop.md`](../../wiki/concepts/hardware-in-the-loop.md) | 3/3 | complete | — |
 | [`wiki/queries/robot-policy-debug-playbook.md`](../../wiki/queries/robot-policy-debug-playbook.md) | 3/3 | complete | — |
+| [`wiki/entities/beszel.md`](../../wiki/entities/beszel.md) | 3/3 | complete | — |
 | [`wiki/entities/onnx.md`](../../wiki/entities/onnx.md) | 3/3 | complete | — |
 | [`wiki/comparisons/onnxruntime-vs-mnn-vs-tensorrt.md`](../../wiki/comparisons/onnxruntime-vs-mnn-vs-tensorrt.md) | 3/3 | complete | — |
 | [`wiki/entities/open-duck-mini.md`](../../wiki/entities/open-duck-mini.md) | 3/3 | complete | — |
@@ -1272,6 +1455,7 @@
 | [`wiki/entities/paper-fada-humanoid.md`](../../wiki/entities/paper-fada-humanoid.md) | 3/3 | complete | — |
 | [`wiki/entities/lift-humanoid.md`](../../wiki/entities/lift-humanoid.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-splitadapter-load-aware-loco-manipulation.md`](../../wiki/entities/paper-splitadapter-load-aware-loco-manipulation.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-eva-self-improving-embodied-agents.md`](../../wiki/entities/paper-eva-self-improving-embodied-agents.md) | 3/3 | complete | — |
 | [`wiki/methods/crisp-real2sim.md`](../../wiki/methods/crisp-real2sim.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-simfoundry-real2sim-scene-generation.md`](../../wiki/entities/paper-simfoundry-real2sim-scene-generation.md) | 3/3 | complete | — |
 | [`wiki/entities/physx-omni.md`](../../wiki/entities/physx-omni.md) | 3/3 | complete | — |
@@ -1525,7 +1709,7 @@
 | [`wiki/concepts/humanoid-multi-robot-coordination.md`](../../wiki/concepts/humanoid-multi-robot-coordination.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-amp-survey-17-teamhoi.md`](../../wiki/entities/paper-amp-survey-17-teamhoi.md) | 3/3 | complete | — |
 
-### roadmap/depth-car-racing.md（路线 3/3，节点 3/3: 54/54）
+### roadmap/depth-car-racing.md（路线 3/3，节点 3/3: 55/55）
 
 #### Stage 0 车辆运动学、轮胎非线性与摩擦圆极限
 
@@ -1609,6 +1793,7 @@
 | [`wiki/entities/carla.md`](../../wiki/entities/carla.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-racer-residual-adaptive-wheeled-quadruped-racing.md`](../../wiki/entities/paper-racer-residual-adaptive-wheeled-quadruped-racing.md) | 3/3 | complete | — |
 | [`wiki/concepts/control-barrier-function.md`](../../wiki/concepts/control-barrier-function.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-as-131-highway-env-an-environment-for-autonomous-drivin.md`](../../wiki/entities/paper-as-131-highway-env-an-environment-for-autonomous-drivin.md) | 3/3 | complete | — |
 | [`wiki/queries/simulator-selection-guide.md`](../../wiki/queries/simulator-selection-guide.md) | 3/3 | complete | — |
 | [`wiki/concepts/system-identification.md`](../../wiki/concepts/system-identification.md) | 3/3 | complete | — |
 | [`wiki/concepts/domain-randomization.md`](../../wiki/concepts/domain-randomization.md) | 3/3 | complete | — |
@@ -1813,12 +1998,13 @@
 | [`wiki/methods/table-tennis-strategy-skill-learning.md`](../../wiki/methods/table-tennis-strategy-skill-learning.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-adapt.md`](../../wiki/entities/paper-adapt.md) | 3/3 | complete | — |
 
-### roadmap/depth-loco-manipulation.md（路线 3/3，节点 3/3: 72/73）
+### roadmap/depth-loco-manipulation.md（路线 3/3，节点 3/3: 80/81）
 
 #### Stage 0 全景与前置：行走 × 操作的耦合问题
 
 | 节点 | 分值 | 状态 | 缺项原因 |
 |---|---:|---|---|
+| [`wiki/overview/humanoid-hsi-hoi-six-contact-routes.md`](../../wiki/overview/humanoid-hsi-hoi-six-contact-routes.md) | 3/3 | complete | — |
 | [`wiki/tasks/loco-manipulation.md`](../../wiki/tasks/loco-manipulation.md) | 3/3 | complete | — |
 | [`wiki/concepts/whole-body-control.md`](../../wiki/concepts/whole-body-control.md) | 3/3 | complete | — |
 | [`wiki/concepts/whole-body-coordination.md`](../../wiki/concepts/whole-body-coordination.md) | 3/3 | complete | — |
@@ -1854,8 +2040,10 @@
 | [`wiki/overview/loco-manip-8-papers-technology-map.md`](../../wiki/overview/loco-manip-8-papers-technology-map.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-humanoidmimicgen.md`](../../wiki/entities/paper-humanoidmimicgen.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-legs-embodied-gaussian-splatting-vla.md`](../../wiki/entities/paper-legs-embodied-gaussian-splatting-vla.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-robotmover.md`](../../wiki/entities/paper-robotmover.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-egoloaf.md`](../../wiki/entities/paper-egoloaf.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-hrl-stack-05-humanx.md`](../../wiki/entities/paper-hrl-stack-05-humanx.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-virgo-2611-35328.md`](../../wiki/entities/paper-virgo-2611-35328.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-sugarv2-humanoid-interaction-reference.md`](../../wiki/entities/paper-sugarv2-humanoid-interaction-reference.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-halomi-humanoid-loco-manipulation.md`](../../wiki/entities/paper-halomi-humanoid-loco-manipulation.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-halo-2611-16439.md`](../../wiki/entities/paper-halo-2611-16439.md) | 3/3 | complete | — |
@@ -1864,7 +2052,9 @@
 
 | 节点 | 分值 | 状态 | 缺项原因 |
 |---|---:|---|---|
+| [`wiki/entities/paper-adlib.md`](../../wiki/entities/paper-adlib.md) | 3/3 | complete | — |
 | [`wiki/concepts/whole-body-tracking-pipeline.md`](../../wiki/concepts/whole-body-tracking-pipeline.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-holosoma-tracker.md`](../../wiki/entities/paper-holosoma-tracker.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-resmimic.md`](../../wiki/entities/paper-resmimic.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-notebook-visualmimic.md`](../../wiki/entities/paper-notebook-visualmimic.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-sugarv2-humanoid-interaction-reference.md`](../../wiki/entities/paper-sugarv2-humanoid-interaction-reference.md) | 3/3 | complete | — |
@@ -1885,14 +2075,17 @@
 
 | 节点 | 分值 | 状态 | 缺项原因 |
 |---|---:|---|---|
+| [`wiki/entities/paper-zeta0.md`](../../wiki/entities/paper-zeta0.md) | 3/3 | complete | — |
 | [`wiki/overview/loco-manip-161-category-09-vla-world-models.md`](../../wiki/overview/loco-manip-161-category-09-vla-world-models.md) | 3/3 | complete | — |
 | [`wiki/concepts/world-action-models.md`](../../wiki/concepts/world-action-models.md) | 3/3 | complete | — |
 | [`wiki/methods/vla.md`](../../wiki/methods/vla.md) | 3/3 | complete | — |
 | [`wiki/overview/humanoid-loco-manip-161-papers-technology-map.md`](../../wiki/overview/humanoid-loco-manip-161-papers-technology-map.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-motionwam-humanoid-loco-manipulation-wam.md`](../../wiki/entities/paper-motionwam-humanoid-loco-manipulation-wam.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-abot-m05-mobile-manipulation-wam.md`](../../wiki/entities/paper-abot-m05-mobile-manipulation-wam.md) | 3/3 | complete | — |
+| [`wiki/entities/embo-cortex.md`](../../wiki/entities/embo-cortex.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-finedex.md`](../../wiki/entities/paper-finedex.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-nav4manip.md`](../../wiki/entities/paper-nav4manip.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-humiact-2611-37799.md`](../../wiki/entities/paper-humiact-2611-37799.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-wam-policy.md`](../../wiki/entities/paper-wam-policy.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-pgx-2611-26596.md`](../../wiki/entities/paper-pgx-2611-26596.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-awaken-hi.md`](../../wiki/entities/paper-awaken-hi.md) | 3/3 | complete | — |
@@ -1919,12 +2112,13 @@
 | [`wiki/entities/flexion-reflect-v1.md`](../../wiki/entities/flexion-reflect-v1.md) | 3/3 | complete | — |
 | [`wiki/entities/current-robotics-curr0.md`](../../wiki/entities/current-robotics-curr0.md) | 3/3 | complete | — |
 
-### roadmap/depth-rl-locomotion.md（路线 3/3，节点 3/3: 48/48）
+### roadmap/depth-rl-locomotion.md（路线 3/3，节点 3/3: 50/50）
 
 #### Stage 0 RL 基础准备
 
 | 节点 | 分值 | 状态 | 缺项原因 |
 |---|---:|---|---|
+| [`wiki/overview/guyueju-rl-engineering-ros2.md`](../../wiki/overview/guyueju-rl-engineering-ros2.md) | 3/3 | complete | — |
 | [`wiki/entities/xbotics-handbook-lecture-14.md`](../../wiki/entities/xbotics-handbook-lecture-14.md) | 3/3 | complete | — |
 | [`wiki/entities/hands-on-rl-book.md`](../../wiki/entities/hands-on-rl-book.md) | 3/3 | complete | — |
 | [`wiki/methods/reinforcement-learning.md`](../../wiki/methods/reinforcement-learning.md) | 3/3 | complete | — |
@@ -1994,12 +2188,13 @@
 | [`wiki/methods/beyondmimic.md`](../../wiki/methods/beyondmimic.md) | 3/3 | complete | — |
 | [`wiki/entities/nvidia-sonic.md`](../../wiki/entities/nvidia-sonic.md) | 3/3 | complete | — |
 | [`wiki/queries/cross-embodiment-transfer-strategy.md`](../../wiki/queries/cross-embodiment-transfer-strategy.md) | 3/3 | complete | — |
+| [`wiki/entities/metacircle-supermimic-speedrun.md`](../../wiki/entities/metacircle-supermimic-speedrun.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-reloco-unified-locomotion-fall-recovery.md`](../../wiki/entities/paper-reloco-unified-locomotion-fall-recovery.md) | 3/3 | complete | — |
 | [`wiki/entities/blinkmimic.md`](../../wiki/entities/blinkmimic.md) | 3/3 | complete | — |
 | [`wiki/entities/ndm-gym.md`](../../wiki/entities/ndm-gym.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-collapse-retreat-hybrid-terrain.md`](../../wiki/entities/paper-collapse-retreat-hybrid-terrain.md) | 3/3 | complete | — |
 
-### roadmap/depth-imitation-learning.md（路线 3/3，节点 3/3: 41/41）
+### roadmap/depth-imitation-learning.md（路线 3/3，节点 3/3: 42/42）
 
 #### Stage 0 深度学习与时序建模基础
 
@@ -2046,6 +2241,7 @@
 | 节点 | 分值 | 状态 | 缺项原因 |
 |---|---:|---|---|
 | [`wiki/methods/inverse-reinforcement-learning.md`](../../wiki/methods/inverse-reinforcement-learning.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-pdm-legged-robots.md`](../../wiki/entities/paper-pdm-legged-robots.md) | 3/3 | complete | — |
 | [`wiki/methods/ase.md`](../../wiki/methods/ase.md) | 3/3 | complete | — |
 | [`wiki/methods/amp-reward.md`](../../wiki/methods/amp-reward.md) | 3/3 | complete | — |
 | [`wiki/methods/learning-from-play-lmp.md`](../../wiki/methods/learning-from-play-lmp.md) | 3/3 | complete | — |
@@ -2183,7 +2379,7 @@
 | [`wiki/entities/paper-agentic-2609-28247.md`](../../wiki/entities/paper-agentic-2609-28247.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-agentic-2609-18520.md`](../../wiki/entities/paper-agentic-2609-18520.md) | 3/3 | complete | — |
 
-### roadmap/depth-model-architecture.md（路线 3/3，节点 3/3: 90/90）
+### roadmap/depth-model-architecture.md（路线 3/3，节点 3/3: 95/95）
 
 #### Stage 0 选型判据：从控制回路反推函数族
 
@@ -2229,6 +2425,7 @@
 | [`wiki/entities/paper-raev2-improved-representation-autoencoders.md`](../../wiki/entities/paper-raev2-improved-representation-autoencoders.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-volt.md`](../../wiki/entities/paper-volt.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-vino.md`](../../wiki/entities/paper-vino.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-rcl-2508-10104-dinov3.md`](../../wiki/entities/paper-rcl-2508-10104-dinov3.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-segment-anything.md`](../../wiki/entities/paper-segment-anything.md) | 3/3 | complete | — |
 | [`wiki/entities/ov-sam3d.md`](../../wiki/entities/ov-sam3d.md) | 3/3 | complete | — |
 | [`wiki/entities/ovo-semantic-mapping.md`](../../wiki/entities/ovo-semantic-mapping.md) | 3/3 | complete | — |
@@ -2283,6 +2480,10 @@
 
 | 节点 | 分值 | 状态 | 缺项原因 |
 |---|---:|---|---|
+| [`wiki/entities/paper-lightningmoba.md`](../../wiki/entities/paper-lightningmoba.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-nestor-nested-sparsity.md`](../../wiki/entities/paper-nestor-nested-sparsity.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-sa-2405-12399-diamond-diffusion-for-world-modeling-visual-deta.md`](../../wiki/entities/paper-sa-2405-12399-diamond-diffusion-for-world-modeling-visual-deta.md) | 3/3 | complete | — |
+| [`wiki/entities/metacircle-better-world-models.md`](../../wiki/entities/metacircle-better-world-models.md) | 3/3 | complete | — |
 | [`wiki/concepts/embodied-scaling-laws.md`](../../wiki/concepts/embodied-scaling-laws.md) | 3/3 | complete | — |
 | [`wiki/concepts/embodied-fm-latency-generalization-tradeoff.md`](../../wiki/concepts/embodied-fm-latency-generalization-tradeoff.md) | 3/3 | complete | — |
 | [`wiki/comparisons/onnxruntime-vs-mnn-vs-tensorrt.md`](../../wiki/comparisons/onnxruntime-vs-mnn-vs-tensorrt.md) | 3/3 | complete | — |
@@ -2306,7 +2507,7 @@
 | [`wiki/entities/paper-qda-closed-loop-llm-quantization.md`](../../wiki/entities/paper-qda-closed-loop-llm-quantization.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-macaq.md`](../../wiki/entities/paper-macaq.md) | 3/3 | complete | — |
 
-### roadmap/depth-navigation.md（路线 3/3，节点 3/3: 90/91）
+### roadmap/depth-navigation.md（路线 3/3，节点 3/3: 94/95）
 
 #### Stage 0 全景与前置：导航栈分层与 ROS 2
 
@@ -2321,6 +2522,7 @@
 
 | 节点 | 分值 | 状态 | 缺项原因 |
 |---|---:|---|---|
+| [`wiki/entities/usb-lidar-vl53l9.md`](../../wiki/entities/usb-lidar-vl53l9.md) | 3/3 | complete | — |
 | [`wiki/comparisons/lidar-slam-lio-vio-selection.md`](../../wiki/comparisons/lidar-slam-lio-vio-selection.md) | 3/3 | complete | — |
 | [`wiki/entities/slam-toolbox.md`](../../wiki/entities/slam-toolbox.md) | 3/3 | complete | — |
 | [`wiki/entities/cartographer.md`](../../wiki/entities/cartographer.md) | 3/3 | complete | — |
@@ -2384,6 +2586,7 @@
 
 | 节点 | 分值 | 状态 | 缺项原因 |
 |---|---:|---|---|
+| [`wiki/entities/lightnav-0-5.md`](../../wiki/entities/lightnav-0-5.md) | 3/3 | complete | — |
 | [`wiki/tasks/vision-language-navigation.md`](../../wiki/tasks/vision-language-navigation.md) | 3/3 | complete | — |
 | [`wiki/tasks/zero-shot-object-navigation.md`](../../wiki/tasks/zero-shot-object-navigation.md) | 3/3 | complete | — |
 | [`wiki/comparisons/vln-seven-benchmarks-frameworks-evaluation.md`](../../wiki/comparisons/vln-seven-benchmarks-frameworks-evaluation.md) | 3/3 | complete | — |
@@ -2404,6 +2607,7 @@
 | [`wiki/entities/paper-embodied-navigator-tamp-nav.md`](../../wiki/entities/paper-embodied-navigator-tamp-nav.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-supernav-agentic-navigation.md`](../../wiki/entities/paper-supernav-agentic-navigation.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-agentvln.md`](../../wiki/entities/paper-agentvln.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-leadvla.md`](../../wiki/entities/paper-leadvla.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-navmcp-long-horizon-navigation.md`](../../wiki/entities/paper-navmcp-long-horizon-navigation.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-agentic-2609-27526.md`](../../wiki/entities/paper-agentic-2609-27526.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-agentic-2609-27720.md`](../../wiki/entities/paper-agentic-2609-27720.md) | 3/3 | complete | — |
@@ -2415,6 +2619,7 @@
 
 | 节点 | 分值 | 状态 | 缺项原因 |
 |---|---:|---|---|
+| [`wiki/entities/paper-supernav-1-5.md`](../../wiki/entities/paper-supernav-1-5.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-memory-is-not-ground-truth.md`](../../wiki/entities/paper-memory-is-not-ground-truth.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-vs-graphs-visual-slam-scene-graph.md`](../../wiki/entities/paper-vs-graphs-visual-slam-scene-graph.md) | 3/3 | complete | — |
 | [`wiki/concepts/3d-spatial-vqa.md`](../../wiki/concepts/3d-spatial-vqa.md) | 3/3 | complete | — |
@@ -2434,7 +2639,7 @@
 | [`wiki/entities/paper-commnav.md`](../../wiki/entities/paper-commnav.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-mosu2.md`](../../wiki/entities/paper-mosu2.md) | 3/3 | complete | — |
 
-### roadmap/depth-contact-manipulation.md（路线 3/3，节点 3/3: 60/60）
+### roadmap/depth-contact-manipulation.md（路线 3/3，节点 3/3: 63/63）
 
 #### Stage 0 操作基础
 
@@ -2477,6 +2682,8 @@
 
 | 节点 | 分值 | 状态 | 缺项原因 |
 |---|---:|---|---|
+| [`wiki/entities/paper-cats-tactile-supervisor.md`](../../wiki/entities/paper-cats-tactile-supervisor.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-dexmimicanything.md`](../../wiki/entities/paper-dexmimicanything.md) | 3/3 | complete | — |
 | [`wiki/overview/hub-tactile.md`](../../wiki/overview/hub-tactile.md) | 3/3 | complete | — |
 | [`wiki/concepts/tactile-sensing.md`](../../wiki/concepts/tactile-sensing.md) | 3/3 | complete | — |
 | [`wiki/concepts/visuo-tactile-fusion.md`](../../wiki/concepts/visuo-tactile-fusion.md) | 3/3 | complete | — |
@@ -2493,6 +2700,7 @@
 | [`wiki/entities/paper-m2adaptvla.md`](../../wiki/entities/paper-m2adaptvla.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-avail-dexterous-manipulation-from-images.md`](../../wiki/entities/paper-avail-dexterous-manipulation-from-images.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-pyrua-dex.md`](../../wiki/entities/paper-pyrua-dex.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-leap-lean-as-policy.md`](../../wiki/entities/paper-leap-lean-as-policy.md) | 3/3 | complete | — |
 | [`wiki/entities/mjlab-hand.md`](../../wiki/entities/mjlab-hand.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-psr-vla.md`](../../wiki/entities/paper-psr-vla.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-co-vla.md`](../../wiki/entities/paper-co-vla.md) | 3/3 | complete | — |
@@ -2516,12 +2724,15 @@
 | [`wiki/entities/paper-berkeley-quad-hand.md`](../../wiki/entities/paper-berkeley-quad-hand.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-codance.md`](../../wiki/entities/paper-codance.md) | 3/3 | complete | — |
 
-### roadmap/depth-rsi.md（路线 3/3，节点 3/3: 51/51）
+### roadmap/depth-rsi.md（路线 3/3，节点 3/3: 56/56）
 
 #### Stage 0 判别边界：四层标准与 artifact 维度
 
 | 节点 | 分值 | 状态 | 缺项原因 |
 |---|---:|---|---|
+| [`wiki/entities/paper-levels-of-embodied-intelligence.md`](../../wiki/entities/paper-levels-of-embodied-intelligence.md) | 3/3 | complete | — |
+| [`wiki/overview/rsi-ten-papers-2026.md`](../../wiki/overview/rsi-ten-papers-2026.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-vision-era-agents-rsi.md`](../../wiki/entities/paper-vision-era-agents-rsi.md) | 3/3 | complete | — |
 | [`wiki/queries/rsi-four-tier-five-pushes.md`](../../wiki/queries/rsi-four-tier-five-pushes.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-envisioning-agentic-robotics.md`](../../wiki/entities/paper-envisioning-agentic-robotics.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-limit-of-rlvr.md`](../../wiki/entities/paper-limit-of-rlvr.md) | 3/3 | complete | — |
@@ -2549,6 +2760,7 @@
 
 | 节点 | 分值 | 状态 | 缺项原因 |
 |---|---:|---|---|
+| [`wiki/entities/paper-wiser-rl.md`](../../wiki/entities/paper-wiser-rl.md) | 3/3 | complete | — |
 | [`wiki/methods/lwd.md`](../../wiki/methods/lwd.md) | 3/3 | complete | — |
 | [`wiki/queries/rsi-four-tier-five-pushes.md`](../../wiki/queries/rsi-four-tier-five-pushes.md) | 3/3 | complete | — |
 | [`wiki/concepts/embodied-scaling-laws.md`](../../wiki/concepts/embodied-scaling-laws.md) | 3/3 | complete | — |
@@ -2563,6 +2775,7 @@
 
 | 节点 | 分值 | 状态 | 缺项原因 |
 |---|---:|---|---|
+| [`wiki/entities/paper-skeptic.md`](../../wiki/entities/paper-skeptic.md) | 3/3 | complete | — |
 | [`wiki/methods/agent-driven-chaos-testing-loop.md`](../../wiki/methods/agent-driven-chaos-testing-loop.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-self-rewarding-language-models.md`](../../wiki/entities/paper-self-rewarding-language-models.md) | 3/3 | complete | — |
 | [`wiki/entities/paper-meta-rewarding-language-models.md`](../../wiki/entities/paper-meta-rewarding-language-models.md) | 3/3 | complete | — |
@@ -2668,7 +2881,7 @@
 | [`wiki/concepts/model-versioning-ota.md`](../../wiki/concepts/model-versioning-ota.md) | 3/3 | complete | — |
 | [`wiki/queries/robot-policy-debug-playbook.md`](../../wiki/queries/robot-policy-debug-playbook.md) | 3/3 | complete | — |
 
-### roadmap/depth-robot-modeling-digital-twin.md（路线 3/3，节点 3/3: 63/63）
+### roadmap/depth-robot-modeling-digital-twin.md（路线 3/3，节点 3/3: 65/65）
 
 #### Stage 0 建模目标与数字孪生分层：先钉死“拿模型干什么”
 
@@ -2720,6 +2933,7 @@
 | [`wiki/concepts/implicit-explicit-actuator-modeling.md`](../../wiki/concepts/implicit-explicit-actuator-modeling.md) | 3/3 | complete | — |
 | [`wiki/concepts/joint-friction-models.md`](../../wiki/concepts/joint-friction-models.md) | 3/3 | complete | — |
 | [`wiki/concepts/contact-dynamics.md`](../../wiki/concepts/contact-dynamics.md) | 3/3 | complete | — |
+| [`wiki/concepts/solref.md`](../../wiki/concepts/solref.md) | 3/3 | complete | — |
 | [`wiki/concepts/differentiable-simulation.md`](../../wiki/concepts/differentiable-simulation.md) | 3/3 | complete | — |
 
 #### Stage 4 仿真三层分工、传感器建模与场景拼装
@@ -2736,6 +2950,7 @@
 | [`wiki/entities/lightwheel-simready.md`](../../wiki/entities/lightwheel-simready.md) | 3/3 | complete | — |
 | [`wiki/entities/robot-viewer.md`](../../wiki/entities/robot-viewer.md) | 3/3 | complete | — |
 | [`wiki/entities/mjswan.md`](../../wiki/entities/mjswan.md) | 3/3 | complete | — |
+| [`wiki/entities/painode-281-awesomeroboticslibraries.md`](../../wiki/entities/painode-281-awesomeroboticslibraries.md) | 3/3 | complete | — |
 | [`wiki/concepts/robot-simulation-three-layers.md`](../../wiki/concepts/robot-simulation-three-layers.md) | 3/3 | complete | — |
 | [`wiki/queries/simulator-selection-guide.md`](../../wiki/queries/simulator-selection-guide.md) | 3/3 | complete | — |
 | [`wiki/methods/robot-simulation-integration.md`](../../wiki/methods/robot-simulation-integration.md) | 3/3 | complete | — |
@@ -2875,7 +3090,7 @@
 | [`wiki/overview/hub-systems-engineering.md`](../../wiki/overview/hub-systems-engineering.md) | 3/3 | complete | — |
 | [`wiki/concepts/humanoid-mass-production-engineering.md`](../../wiki/concepts/humanoid-mass-production-engineering.md) | 3/3 | complete | — |
 
-### roadmap/depth-classical-control.md（路线 3/3，节点 3/3: 50/50）
+### roadmap/depth-classical-control.md（路线 3/3，节点 3/3: 51/51）
 
 #### Stage 0 动力学与优化基础
 
@@ -2924,6 +3139,7 @@
 | [`wiki/methods/nonlinear-model-predictive-control.md`](../../wiki/methods/nonlinear-model-predictive-control.md) | 3/3 | complete | — |
 | [`wiki/concepts/srbd-convex-mpc-wbc.md`](../../wiki/concepts/srbd-convex-mpc-wbc.md) | 3/3 | complete | — |
 | [`wiki/methods/centroidal-nmpc-wbc-stack.md`](../../wiki/methods/centroidal-nmpc-wbc-stack.md) | 3/3 | complete | — |
+| [`wiki/entities/paper-magnet-aware-legged-control.md`](../../wiki/entities/paper-magnet-aware-legged-control.md) | 3/3 | complete | — |
 | [`wiki/methods/lqr-ilqr.md`](../../wiki/methods/lqr-ilqr.md) | 3/3 | complete | — |
 | [`wiki/comparisons/mpc-vs-rl.md`](../../wiki/comparisons/mpc-vs-rl.md) | 3/3 | complete | — |
 | [`wiki/queries/mpc-solver-selection.md`](../../wiki/queries/mpc-solver-selection.md) | 3/3 | complete | — |
@@ -2952,7 +3168,7 @@
 | [`wiki/entities/paper-g1-confined-space-wbp.md`](../../wiki/entities/paper-g1-confined-space-wbp.md) | 3/3 | complete | — |
 | [`wiki/entities/drake.md`](../../wiki/entities/drake.md) | 3/3 | complete | — |
 
-### roadmap/depth-torque-motor-design.md（路线 3/3，节点 3/3: 71/71）
+### roadmap/depth-torque-motor-design.md（路线 3/3，节点 3/3: 73/73）
 
 #### Stage 0 电机学地基与读图能力
 
@@ -3050,6 +3266,8 @@
 
 | 节点 | 分值 | 状态 | 缺项原因 |
 |---|---:|---|---|
+| [`wiki/entities/krc-actuator.md`](../../wiki/entities/krc-actuator.md) | 3/3 | complete | — |
+| [`wiki/entities/krc-leg.md`](../../wiki/entities/krc-leg.md) | 3/3 | complete | — |
 | [`wiki/concepts/motor-dynamometer.md`](../../wiki/concepts/motor-dynamometer.md) | 3/3 | complete | — |
 | [`wiki/overview/motor-design-workflow.md`](../../wiki/overview/motor-design-workflow.md) | 3/3 | complete | — |
 | [`wiki/concepts/joint-module-self-development-workflow.md`](../../wiki/concepts/joint-module-self-development-workflow.md) | 3/3 | complete | — |

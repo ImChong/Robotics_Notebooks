@@ -340,6 +340,7 @@ flowchart LR
   - [VLA](depth-vla.md) — 认知/操作成功率评测的主要对象
   - [RL 运动控制](depth-rl-locomotion.md) — 运控指标与跟踪评测
   - [模型架构](depth-model-architecture.md) — 架构改动要靠分层评测证伪，别只看单一成功率
+  - [智能体机器人（Agentic Robotics）](depth-agentic-robotics.md) — 模型 vs Harness 独立归因、Paused vs Live 实时掉分与 VA 基准（VABAR）评测场景展开
   - [RSI（递归自我改进）](depth-rsi.md) — 评测基准与不可作弊回归是自改进系统上线前的止损闸门
 
 ## 参考来源

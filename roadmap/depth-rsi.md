@@ -288,6 +288,7 @@ flowchart LR
   - [具身测评](depth-embodied-eval.md) — 未见集划分与过程指标，是验证器锚的展开
   - [具身数据](depth-embodied-data.md) — 飞轮与配比是数据侧的自改进同构
   - [VLA](depth-vla.md) — 真机策略自改进闭环最常见的改进对象
+  - [智能体机器人（Agentic Robotics）](depth-agentic-robotics.md) — 机器人侧执行框架、物理 Verifier 与真机策略/Harness 有界自改进的落地载体
   - [ICL](depth-icl.md) — 权重不动的另一条改进路径，用来对照 RSI 边界
 
 ## 参考来源

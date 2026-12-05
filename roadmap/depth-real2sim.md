@@ -273,6 +273,7 @@ flowchart LR
   - [机器人建模与数字孪生](depth-robot-modeling-digital-twin.md) — 正向 CAD→仿真本体建模镜像路线，在 OpenUSD/SimReady 场景拼装处与本路线汇合
   - [具身数据](depth-embodied-data.md) — 仿真侧资产供给，在扩增阶段汇合
   - [具身测评](depth-embodied-eval.md) — 孪生场景用来回训和评测
+  - [智能体机器人（Agentic Robotics）](depth-agentic-robotics.md) — 为 Stage 4 智能体造环境（SceneSmith / SAGE / RoboSimStudio）与离线排练提供场景孪生支撑
   - [接触操作](depth-contact-manipulation.md) — 「接触可信」判据的任务侧
 
 ## 参考来源

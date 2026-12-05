@@ -321,6 +321,7 @@ flowchart LR
 - 完整成长路线参考：[主路线：运动控制 → 物理智能全栈成长路线](motion-control.md)
 - 相关纵深路线（按主题邻近，完整目录见 [路线总览](motion-control.md#depth-optional-index)）：
   - [VLA](depth-vla.md) — 直接出动作的对照范式
+  - [智能体机器人（Agentic Robotics）](depth-agentic-robotics.md) — 任务级代理闭环、物理 Verifier 与技能编排（WAM 可作反事实推演或规划组件接入）
   - [ICL](depth-icl.md) — 上下文适应 vs 显式世界–动作联合
   - [动作生成](depth-motion-generation.md) — 未来视频/动作的生成侧
   - [具身测评](depth-embodied-eval.md) — 世界模型保真与策略成功率
