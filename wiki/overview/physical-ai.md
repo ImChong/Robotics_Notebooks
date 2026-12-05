@@ -107,3 +107,7 @@ flowchart LR
 
 - 看 [NVIDIA 原文](https://www.nvidia.com/en-us/glossary/generative-physical-ai/) 的三个开发阶段，再用[专著 §11.1](https://arxiv.org/html/2610.27045v1#S11.SS1) 区分策略输出、实际动作和物理结果。
 - 看 [Core Matter 报告](https://stateofphysical.ai/reports/state-of-physical-ai-2026/explore) p.13、43–44，练习区分演示、试点、常态部署和可跨地点复用的证据。
+
+## 机器人研究议程
+
+- [机器人领域不断演进的重大挑战（Science Robotics 2026）](../entities/paper-evolving-grand-challenges-of-robotics.md)：从基础科学、使能技术与应用约束看物理 AI 与机器人系统。
