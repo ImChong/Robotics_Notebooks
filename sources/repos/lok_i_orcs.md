@@ -4,11 +4,20 @@
 - **类型：** repo
 - **机构：** 南加州大学（USC）— Lokesh Krishna 等（ViBe 论文团队）
 - **归档日期：** 2026-09-15
-- **全称：** **O**racle **R**obot **C**ontrol **S**ynthesis（Optimize, Retarget, Control Suite）
+- **全称：** Optimize, Retarget, Control Suite
 - **许可证：** ORCS 代码与文档 **BSD-3-Clause**；公开发布 checkpoint 含 **SONIC** 权重，受 **NVIDIA Open Model License** 约束
 - **权重：** <https://huggingface.co/lkrajan/orcs>（`v0.1.0`，SHA-256 见 `src/orcs/release.json`）
 
-## 一句话说明
+## 2026-12-06 更新：v0.1.2
+
+- **固定源码：** https://github.com/lok-i/orcs/tree/5e2fbab94fe59e96336470ea97ab769fbf2d080b
+- **权重：** https://huggingface.co/lkrajan/orcs/tree/8d981569b20e09178d687faa8b2eed5d2a3fb96c
+- **核对范围：** 当前 README、ethos、安装与任务文档，及任务注册、观察/基座/训练配置、重定向入口、发布清单与 HF 文件目录；下文旧记录为 2026-09 的历史版本。
+- **通读：** 已完成
+
+当前版本新增 SuperMimic 冻结基座、BicycleKick 与 EgoHTR 任务路径。清单列 6 份权重（原四项加 PerLoco-EgoHtr-AdaptSonic、BicycleKick-AdaptSuperMimic），逐文件与固定修订的 HF 列表比对；未下载或反序列化。三种许可层次是仓库代码、发布模型的上游权重、参考动作数据。当前 README 入口为 `sync_deps.sh` / `sync_data.sh`；部署学生不是这次发布物。
+
+## 2026-09 历史归档
 
 **ORCS** 是面向 **任务后训练（post-training）特权人形全身控制器** 的工具包：在 **冻结 SONIC** 运动跟踪基座上挂 **零初始化 LoRA 适配器**，用 **不对称 actor-critic（特权 critic + 任务条件 augmentation）** 在 mjlab 中 PPO 训练；附带 **SMPL 运动学重定向** 与 **PerLoco / UOLM / Dodge** 三类任务脚手架。为 [ViBe](https://arxiv.org/abs/2609.09918) 研究线配套工程栈。
 
