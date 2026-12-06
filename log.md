@@ -567,6 +567,10 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-06] ingest | GNN 与时序目录：待全文核验条目
+
+- 保留可核对的一手来源和独立草稿节点。
+
 ## [2026-12-06] ingest | GNN 与时序目录：全文已核验条目
 
 - 按论文身份建立独立节点，从 AI 架构地图连接到时空图预测方法。
