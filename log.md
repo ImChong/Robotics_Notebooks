@@ -567,6 +567,11 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-06] ingest | Duopra：全双工语音中的任务发起与执行
+
+- 主节点：wiki/entities/paper-duopra.md
+- 原文：sources/papers/duopra_arxiv_2611_25773.md
+
 ## [2026-12-06] ingest | BAVO-Bench：主动视角恢复与操作成功
 
 - 主节点：wiki/entities/paper-bavo-bench.md
