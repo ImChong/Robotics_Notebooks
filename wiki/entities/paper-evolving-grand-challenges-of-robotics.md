@@ -4,7 +4,7 @@ project_id: evolving-grand-challenges-of-robotics-2026
 doi: "10.1126/scirobotics.aej7050"
 venue: Science Robotics
 status: complete
-updated: 2026-12-05
+updated: 2026-12-06
 tags: [paper, survey, physical-ai, sjtu]
 summary: "Science Robotics 十周年综述，将机器人领域的十项挑战重新组织为基础科学、使能技术和综合应用问题。"
 original:
@@ -65,6 +65,10 @@ flowchart LR
 ## 与 2018 年版本对比
 
 2026 年并非为每个旧主题简单更名。可持续机器人和极端环境机器人单列；早期的导航与探索部分并入极端环境及 AI 自主，人机社会互动则分布在脑机接口、人机共生和其他主题。文章强调不同主题的权重与类型并不相同。
+
+## 评测与实证边界
+
+本文为观点型共识综述，原文未设立统一实验协议、基准测试集或量化排行榜；其对评测议题的讨论集中在要求把受控演示与未见环境下的故障检测、适应、安全恢复及长期部署验证分开考察。
 
 ## 工程实践
 

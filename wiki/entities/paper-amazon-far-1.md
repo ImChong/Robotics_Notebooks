@@ -6,7 +6,7 @@ project: https://far.amazon/blog/far-1-base/
 venue: "Amazon FAR Technical Report"
 tags: [paper, amazon, robot-perception, world-model, multimodal, moe]
 status: complete
-updated: 2026-12-05
+updated: 2026-12-06
 summary: "Amazon FAR 的 62B 机器人多模态底座，以快速视觉路径和离散 MoE 推理兼顾感知、语言理解与世界模型预测。"
 original:
   - ../../sources/papers/far_1_amazon_technical_report_2026_12_04.md
@@ -20,6 +20,7 @@ related:
   - ../methods/visual-3d-reconstruction.md
   - ../methods/vla.md
   - ./painode-294-amazonrobotics.md
+  - ../queries/robot-perception-stack-selection-loop.md
 ---
 
 # FAR-1: a robotics-native omni-model | 面向机器人的原生多模态底座
@@ -84,6 +85,7 @@ FAR-1 把高速感知和较慢的多模态推理放在同一底座里，是有�
 
 - [机器人视觉感知](../methods/robot-visual-perception.md) · [生成式世界模型](../methods/generative-world-models.md)
 - [视觉三维重建](../methods/visual-3d-reconstruction.md) · [VLA](../methods/vla.md) · [Amazon Robotics](./painode-294-amazonrobotics.md)
+- [机器人视觉感知栈选型闭环知识链](../queries/robot-perception-stack-selection-loop.md)：对照快速视觉分割/几何解码路径与高延迟推理路径的分层选型。
 
 ## 参考来源
 

@@ -3,7 +3,7 @@ type: entity
 project_id: anthropic-measuring-capabilities-pacing-frontier
 project: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
 status: complete
-updated: 2026-12-05
+updated: 2026-12-06
 tags: [blog, anthropic, evaluation, scaling-laws]
 summary: "Jared Kaplan 发布 Anthropic 的预训练损失曲线，并主张将其作为早期能力信号而非唯一的治理阈值。"
 original:
@@ -14,6 +14,7 @@ related:
   - ../methods/ai-benchmark-evaluation.md
   - ../methods/embodied-agent-benchmarking.md
   - ./paper-scaling-laws-neural-language-models.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
 ---
 
 # 如何衡量模型能力以调节前沿研发节奏 | Measuring model capabilities for pacing the frontier
@@ -75,6 +76,7 @@ flowchart LR
 - [AI 基准评估](../methods/ai-benchmark-evaluation.md)
 - [具身智能体基准评测](../methods/embodied-agent-benchmarking.md)
 - [神经语言模型缩放定律](./paper-scaling-laws-neural-language-models.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：对照代理训练指标与闭环能力验收边界。
 
 ## 参考来源
 

@@ -2,8 +2,11 @@
 type: concept
 tags: [rl, training-loop, runner, on-policy, off-policy, imitation, distillation, marl, model-based]
 status: complete
-updated: 2026-08-28
+updated: 2026-12-06
+original:
+  - ../../sources/personal/rl_runner_types.md
 related:
+  - ./trainer.md
   - ./embodied-rl-minimal-closed-loop.md
   - ../methods/reinforcement-learning.md
   - ../methods/ppo.md
@@ -85,7 +88,7 @@ flowchart TB
 | 算法 | 目标函数、网络结构、优化器 | 几个进程在采、要不要跑环境 |
 | Runner | 数据从哪来、用几次、何时 eval | 关节 PD 增益、奖励权重 |
 
-行业命名对照：`Runner`（rsl_rl）、`Trainer`、`Algorithm`（RLlib）、`Collector` + `Learner`（Tianshou / IMPALA）。看到这些词，先问数据来源和核心循环，再问具体损失。
+行业命名对照：`Runner`（rsl_rl）、[Trainer](./trainer.md)、`Algorithm`（RLlib）、`Collector` + `Learner`（Tianshou / IMPALA）。看到这些词，先问数据来源和核心循环，再问具体损失。
 
 ### 按数据来源划分的十类循环
 
@@ -194,6 +197,7 @@ flowchart TD
 
 ## 关联页面
 
+- [Trainer（训练器）](./trainer.md) — 监督微调与分布式 RL/VLA 栈中负责批次更新与 checkpoint 的训练执行抽象，与本页编排职责互补
 - [AlphaGo Zero](../entities/paper-alphago-zero.md) — 围棋规则驱动的纯自博弈训练实例
 
 - [具身 RL 最小闭环](./embodied-rl-minimal-closed-loop.md) — 环境侧 `S–A–R–P` 循环；本页是其外包编排

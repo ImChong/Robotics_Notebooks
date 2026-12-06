@@ -5,8 +5,9 @@ project: https://verl-vla.readthedocs.io/en/latest/
 code: https://github.com/verl-project/verl-vla
 tags: [repo, vla, reinforcement-learning, post-training, teleoperation, distributed-training, human-in-the-loop, bytedance]
 status: complete
-updated: 2026-11-14
+updated: 2026-12-06
 related:
+  - ../concepts/trainer.md
   - ../methods/vla.md
   - ./paper-hy-embodied-05-vla.md
   - ./vla-evaluation-harness.md
@@ -42,7 +43,7 @@ VLA 的真机后训练通常跨训练卡、模拟器、硬件机器人和遥操�
 ## 核心原理
 
 - **Workflow**：编排采集、训练、rollout、评测和 checkpoint 同步的阶段顺序。
-- **Trainer**：实现 SFT / SAC、TD3+BC、FPO、DSRL、RECAP 等算法/配方，不将这些算法与硬件部署混为一体。
+- **[Trainer](../concepts/trainer.md)**：实现 SFT / SAC、TD3+BC、FPO、DSRL、RECAP 等算法/配方，不将这些算法与硬件部署混为一体。
 - **TrainCluster**：把 actor、rollout、environment、recording、checkpoint workers 按角色分布在训练机、模拟器和机器人侧。
 - **人介入**：浏览器/键盘/XR 等遥操作可以记录演示，在 rollout 失败时收集纠正动作，再进入后训练流程。
 
@@ -111,6 +112,7 @@ Quick Start 的 teleoperation CLI 能通过控制台启动数据采集界面，*
 
 ## 关联页面
 
+- [Trainer（训练器）](../concepts/trainer.md) — 分布式后训练栈中将训练执行与集群调度解耦的概念对照
 - [模仿学习](../methods/imitation-learning.md) — 延伸阅读，理解示范数据如何用于策略训练。
 - [VLA](../methods/vla.md)
 - [Hy-VLA](./paper-hy-embodied-05-vla.md)

@@ -6,7 +6,7 @@ project: https://openai.com/index/deployment-simulation/
 arxiv: "2607.07184"
 tags: [paper, openai, evaluation, alignment]
 status: complete
-updated: 2026-12-05
+updated: 2026-12-06
 summary: "固定脱敏的历史会话前缀，用候选模型重新采样下一条回复，再与上线后的汇总结果比较。"
 original:
   - ../../sources/papers/openai-deployment-simulation.md
@@ -17,6 +17,7 @@ related:
   - ../methods/embodied-agent-benchmarking.md
   - ./openai-how-we-measure-alignment.md
   - ./paper-openai-eval-production-behavior-gap.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
 ---
 
 # 用部署模拟在发布前评估模型安全行为 | Predicting LLM Safety Before Release by Simulating Deployment
@@ -68,6 +69,7 @@ flowchart LR
 - [具身智能体评测](../methods/embodied-agent-benchmarking.md)
 - [OpenAI 如何衡量模型对齐](./openai-how-we-measure-alignment.md)
 - [智能体安全的评测与生产行为差距](./paper-openai-eval-production-behavior-gap.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：对照代表性回放校准与离线基准的外推边界。
 
 ## 参考来源
 
