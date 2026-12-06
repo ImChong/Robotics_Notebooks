@@ -88,6 +88,7 @@ flowchart LR
 
 ### 推荐读什么
 
+- [HABI-12K](../wiki/entities/paper-habi-12k.md) — 在留出室内全景场景中按相机条件与视图预算对比视觉几何；不作为碰撞或接触标定。
 - [MEMS-HEC](../wiki/entities/paper-mems-hec.md) — 利用日常动作、多视图与相对位姿图做免标靶手眼标定。
 - [3DGS 压缩综述](../wiki/entities/paper-3dgs-compression-survey.md) — 对照剪枝、量化与结构化编码；分开验收视觉渲染、显存和几何。
 - [Agentic Geometric Perception](../wiki/entities/paper-agentic-geometric-perception.md)：检查按样本选工具与固定重建流程如何在三维几何上分工，后续物性和碰撞仍须验收。
