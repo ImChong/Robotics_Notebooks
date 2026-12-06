@@ -528,6 +528,10 @@ flowchart LR
 
 ## 关联页面
 
+- [SIP](../entities/paper-sip-self-imagination-post-training.md)：用想象轨迹自训练 WAM，检验世界预测到动作的可执行性。
+
+- [RoboMo](../entities/paper-robomo.md)：用运动跟踪器引导可微世界模型，连接动作生成与全身控制。
+
 - [ABot-World-0.5](../entities/paper-abot-world-05.md)：对照视频世界模型在局部接触、多主体响应和长程记忆上随数据与容量变化的表现；不把逼真视频当成实机验证。
 
 - [Seoul World Model 2](../entities/paper-seoul-world-model-2.md)：按问题和地理资料选择街面或空中视角，生成情景视频；不构成物理仿真验证。

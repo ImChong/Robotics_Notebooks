@@ -87,6 +87,8 @@ flowchart LR
 - 复现一条端到端"扫描 → 数字孪生 → 仿真训练"的公开管线，记录重建质量对下游策略的影响
 
 ### 推荐读什么
+
+- [MEMS-HEC](../wiki/entities/paper-mems-hec.md) — 利用日常动作、多视图与相对位姿图做免标靶手眼标定。
 - [Agentic Geometric Perception](../wiki/entities/paper-agentic-geometric-perception.md)：检查按样本选工具与固定重建流程如何在三维几何上分工，后续物性和碰撞仍须验收。
 - [CRISP vs GS-Playground：Real2Sim 路线选型（接触动力学 vs 光真实感）](../wiki/comparisons/crisp-vs-gs-playground-real2sim.md) — 本阶段的核心选型页
 - [CRISP（Contact-guided Real2Sim）](../wiki/methods/crisp-real2sim.md) · [GS-Playground](../wiki/entities/gs-playground.md) — 两条维度的代表实现
@@ -178,6 +180,8 @@ flowchart LR
 - 用 object/scene/task cousins 对一个基础场景做一次可控扩增，验证 held-out 物体/布局上的泛化
 
 ### 推荐读什么
+
+- [Proxy2Policy](../wiki/entities/paper-proxy2policy.md) — 把交互物理与渲染外观拆给两份代理场景，合成训练数据。
 - [Query：机器人仿真场景生成有哪些路线？如何验收物理可用性与防泄漏切分](../wiki/queries/robot-simulation-scene-generation-routes.md) — 从单景重建到多场景生成的物理可碰撞验收与切分边界
 - [Agentic Real2Sim（VLM Agent 编排的物理 Real2Sim）](../wiki/entities/paper-agentic-real2sim.md) — episode 孪生 + 可换 VLM 后端 + 确定性工具解耦
 - [SimFoundry](../wiki/entities/paper-simfoundry-real2sim-scene-generation.md) — 场景孪生 + 三类数字表亲的完整增扩管线

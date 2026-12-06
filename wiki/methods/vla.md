@@ -630,6 +630,14 @@ VLA 通常不是高频底层控制器，真机上常见 50ms 以上推理延迟�
 
 ## 关联页面
 
+- [ARISE](../entities/paper-arise.md)：用 AR 在执行前预览并修正策略动作，形成干预数据。
+
+- [WAX](../entities/paper-wax.md)：共享末端动作空间并分本体适配，核对跨本体评测划分。
+
+- [SageVLA-A2](../entities/paper-sagevla-a2.md)：统一长视觉历史、推理与动作，并以流匹配解码控制。
+
+- [Anvil-1](../entities/anvil-rt.md)：Jetson 上的 π₀.₅ 量化推理；区分单动作块和完整闭环延迟。
+
 - [LongContextVLA](../entities/paper-longcontextvla.md)：缓存历史帧特征并监督显式时间推理；长上下文时延与真机成绩分别测量。
 
 - [CogACT2](../entities/paper-cogact2.md)：用相机坐标统一异构机器人示范，并以静态图像几何生成动作预训练监督。
