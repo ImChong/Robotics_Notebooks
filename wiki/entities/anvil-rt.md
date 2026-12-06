@@ -1,6 +1,7 @@
 ---
 type: entity
 project_id: anvil-rt
+institutions: [independent-maintainer]
 tags: [repo, vla, edge-inference, quantization]
 status: complete
 updated: 2026-12-06
@@ -34,6 +35,8 @@ related:
 | RTC | Real-Time Chunking | 运行时提供的动作块连续衔接接口 |
 
 ## 为什么重要
+
+此项目由独立维护者 Aryan Dhawan 开发，不是 Physical Intelligence 官方运行时。
 
 边缘端的难点不只是每次前向耗时，还包括统一内存、显存分配和模拟器或驱动是否同机运行。这里把纯推理、共机仿真以及跨任务配对回归分开，有利于判断优化值得迁移到哪一层。
 
