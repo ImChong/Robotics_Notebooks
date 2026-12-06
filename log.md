@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-05] ingest | 收录 HABI-12K 室内全景与 HABI-Bench；核对视图预算、几何真值、读取器及受限数据发布。
+
 ## [2026-12-06] ingest | 收录 Lumine 2：双时间尺度上下文、像素到键鼠的实时运行时、以及长篇游戏的作者评测条件。
 
 ## [2026-12-06] ingest | NavGPT-3：补核 arXiv v2 与 Go2 真机运行时评测
