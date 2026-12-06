@@ -4,6 +4,7 @@ tags: [locomotion, stairs, obstacle, perception, blind-locomotion, parkour, huma
 status: complete
 updated: 2026-11-22
 related:
+  - ../entities/paper-visir-parkour.md
   - ../entities/paper-terrain-traversal-without-motion-priors.md
   - ../entities/paper-dawn.md
   - ../entities/paper-cref.md
@@ -268,6 +269,8 @@ flowchart TB
 4. **把本页当论文深读** — 单篇机制细节见各 **entity** 页与 [Robot_Learning_Paper_Notebooks](https://github.com/ImChong/Robot_Learning_Paper_Notebooks)；本页只做 **挂接与对照**。
 
 ## 关联页面
+
+- [ViSiR-Parkour](../entities/paper-visir-parkour.md)：单一教师、地形重分配课程和双目深度辅助零样本真机迁移。
 
 - [SOLE Searching](../entities/paper-sole-searching.md)：用仿真落足结果监督机载感知，区分高度与实际脚部承载。
 
