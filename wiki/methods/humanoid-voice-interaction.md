@@ -2,7 +2,7 @@
 type: method
 tags: [speech, hri, humanoid, asr, tts, llm, vln, interaction]
 status: complete
-updated: 2026-11-19
+updated: 2026-12-06
 related:
   - ../overview/large-model-empowered-humanoids.md
   - ../tasks/vision-language-navigation.md
@@ -145,6 +145,8 @@ flowchart LR
 - 隐私：云 ASR 上传音频需合规。
 
 ## 关联页面
+
+- [Duopra](../entities/paper-duopra.md)：把语音听说控制与私有工具动作统一训练，用调用覆盖率和完整任务成功率分别判断问题出在何处。
 
 - [Realtime-Venus：全双工语音与异步委派](../entities/paper-realtime-venus.md)：将前台听说、后台执行与实际播报确认分开。
 
