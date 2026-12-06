@@ -9,6 +9,12 @@
       "label": "新加坡管理大学（Singapore Management University）",
       "aliases": ["singapore-management-university"]
     },
+    "phybot": {
+      "label": "动易科技（Phybot Technology）",
+      "aliases": [
+        "phybot"
+      ]
+    },
     "herdrdev": {
       "label": "赫德尔项目（Herdr）",
       "aliases": [
