@@ -75,6 +75,8 @@ flowchart LR
 
 ## 关联页面
 
+- [Lumine 2：实时游戏推理服务](../entities/paper-lumine2-2612-02332.md)：对照动作轮次、推理轮次和同机运行的资源竞争，案例不代表真机性能。
+
 - [模型压缩与推理优化](ai-model-compression.md)
 - [控制与推理频率解耦](../concepts/control-inference-frequency-decoupling.md)
 - [视觉骨干](../concepts/vision-backbones.md)
