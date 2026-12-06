@@ -567,6 +567,10 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-06] ingest | SpatialDex：补齐论文全文、开源和真机口径
+
+- 复用 arXiv:2610.29716 的独立节点，不更改详情路径。
+
 ## [2026-12-06] ingest | Thor2：对齐运动—力先验的人形全身控制
 
 - 通读 arXiv:2612.05666v1，拆分带载跟踪、受控真机拉车与仿真自主推拉的证据。
