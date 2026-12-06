@@ -567,6 +567,10 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-06] ingest | Lil’Log 作者技术博客阅读索引
+
+- 新建站点阅读入口，复用站内方法与主题。
+
 ## [2026-12-06] ingest | GNN 与时序目录：待全文核验条目
 
 - 保留可核对的一手来源和独立草稿节点。
