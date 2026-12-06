@@ -567,6 +567,11 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-06] ingest | 收录轮式与双足人形机器人部署选型
+
+- 来源：sources/blogs/wechat_zane_hub_wheeled_vs_biped_deployment_2026-12-06.md
+- 页面：wiki/comparisons/wheeled-vs-biped-humanoid-deployment.md
+
 ## [2026-12-06] ingest | 收录 Beyond Hitting：三类 AMP 击球先验、任务条件化选招与定向回球，独立记录仿真与真机落区表现。
 
 ## [2026-12-05] ingest | 收录 HABI-12K 室内全景与 HABI-Bench；核对视图预算、几何真值、读取器及受限数据发布。
