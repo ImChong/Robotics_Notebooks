@@ -567,6 +567,11 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-06] ingest | 收录 Tacinf 统一触觉基础设施
+
+- 来源：sources/papers/tacinf_arxiv_2611_29240.md
+- 页面：wiki/entities/paper-tacinf.md
+
 ## [2026-12-06] ingest | Duopra：全双工语音中的任务发起与执行
 
 - 主节点：wiki/entities/paper-duopra.md
