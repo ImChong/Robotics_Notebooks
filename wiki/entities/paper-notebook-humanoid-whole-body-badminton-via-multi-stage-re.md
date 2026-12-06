@@ -216,3 +216,5 @@ flowchart TB
 
 - 项目页：<https://humanoid-badminton.github.io/Humanoid-Whole-Body-Badminton-via-Multi-Stage-Reinforcement-Learning/>
 - [LHBS：拟人羽毛球 Imitation-to-Interaction](./paper-notebook-learning-human-like-badminton-skills-for-humanoi.md)
+
+后续正式论文：[Beyond Hitting（arXiv:2612.03794）](./paper-beyond-hitting-2612-03794.md) 将三个独立运动先验、任务条件化选招和落区奖励合入同一系统；其真机对打与五区回球是不同评测。
