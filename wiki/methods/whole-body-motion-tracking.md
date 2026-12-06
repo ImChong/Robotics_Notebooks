@@ -2,7 +2,7 @@
 type: method
 tags: [humanoid, motion, control]
 status: complete
-updated: 2026-12-02
+updated: 2026-12-06
 summary: "使人形机器人在动态和接触约束下追踪时间对齐的参考全身运动，而非只重放关节角。"
 sources:
   - ../../sources/papers/beyondmimic_reading_arxiv_2508_08241.md
@@ -58,6 +58,8 @@ flowchart LR
 锚点相对指标可能掩盖全局航迹漂移；可跟踪若干动作不等于能零样本完成任意技能。BeyondMimic 的部分导航与避障会用动捕定位，不能解释为纯本体感知。
 
 ## 关联页面
+
+- [Thor2：对齐运动—力先验的人形全身控制](../entities/paper-thor2.md)：在动作跟踪中区分无载精度、外载抗扰和持续接触补偿。
 
 - [StyleWarp](../entities/paper-stylewarp.md)：由少量周期步态构造相位对齐、速度可控的运动参考。
 
