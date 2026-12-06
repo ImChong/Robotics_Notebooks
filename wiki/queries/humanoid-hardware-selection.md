@@ -4,7 +4,7 @@ title: 人形机器人硬件选型指南
 type: query
 status: complete
 created: 2026-04-14
-updated: 2026-11-25
+updated: 2026-12-06
 original:
   - ../../sources/raw/wechat_humanoid_hardware_101_2026-06-01.md
   - ../../sources/sites/unitree_g1_product_page_reading_g1spec.md
@@ -187,6 +187,8 @@ flowchart TD
 ---
 
 ## 关联页面
+
+- [轮式与双足人形机器人部署选型](../comparisons/wheeled-vs-biped-humanoid-deployment.md)：在比较具体平台前，先用现场通行、满载作业包络和故障恢复条件筛构型。
 
 - [Humanoid Hardware 101 技术地图](../overview/humanoid-hardware-101-technology-map.md) — 部件级 BOM、执行器与供应链（与本文整机选型互补）
 - [Locomotion](../tasks/locomotion.md) — 平台选择直接影响 locomotion 任务的难度和方案
