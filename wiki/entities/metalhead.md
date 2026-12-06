@@ -2,8 +2,9 @@
 type: entity
 tags: [repo, quadruped, amp, unitree-a1, legged-gym]
 status: complete
-updated: 2026-06-08
+updated: 2026-12-06
 summary: "inspirai/MetalHead 在 Unitree A1 上用 AMP 实现自然行走、跳跃与跌倒恢复，基于 AMP_for_hardware + Isaac Gym + legged_gym。"
+original: ../../sources/repos/metalhead.md
 related:
   - ./amp-for-hardware.md
   - ./legged-gym.md
@@ -15,7 +16,9 @@ sources:
 
 # MetalHead
 
-**MetalHead**（<https://github.com/inspirai/MetalHead>）在 **Unitree A1** 四足上实现 **walk / run / jump / recovery** 等自然运动，核心算法为 **AMP**，代码基于 [AMP_for_hardware](./amp-for-hardware.md) 与 [legged_gym](./legged-gym.md)，仿真后端为 **Isaac Gym**。
+## 一句话定义
+
+**MetalHead**（<https://github.com/inspirai/MetalHead>）是 INSPIR.AI 开源的 Unitree A1 四足高动态控制仓库（BSD-3-Clause），基于 [AMP_for_hardware](./amp-for-hardware.md) 与 [legged_gym](./legged-gym.md) 在 **Isaac Gym** 中实现自然行走、跑动、指令跳跃与摔倒恢复。
 
 ## 英文缩写速查
 
@@ -23,17 +26,24 @@ sources:
 |------|----------|----------|
 | AMP | Adversarial Motion Prior | 从参考运动库学习风格约束 |
 | A1 | Unitree A1 Quadruped | 宇树四足科研平台 |
-| RL | Reinforcement Learning | PPO + 风格判别器 |
-| Sim2Real | Simulation to Real | 论文/项目强调真机可迁移调参 |
+| RL | Reinforcement Learning | PPO + 风格判别器联合训练 |
+| PD | Proportional-Derivative Control | 位置 PD 目标驱动（`set_dof_position_target_tensor`） |
+| Sim2Real | Simulation to Real | 论文/项目强调 PD 与梯度惩罚对真机迁移的影响 |
 
 ## 为什么重要
 
-- **四足 AMP 工程样板**：展示如何把动物/参考运动风格迁移到 A1 并处理高动态技能（跳跃、恢复）的超参与奖励权衡。
-- 与纯几何重定向不同，重点在 **仿真内可跟踪 + 判别器风格匹配**。
+- **四足 AMP 高动态工程样板**：展示如何将 [AMP_for_hardware](./amp-for-hardware.md) 从常规平地步态扩展到跳跃（`a1_amp_jump`、`a1_amp_jump_cmd`）与摔倒自恢复，并量化关键超参对高动态动作收敛的影响。
+- **判别器梯度惩罚与任务插值权衡**：明确指出高动态动捕（跳跃）需降低判别器梯度惩罚（`disc_grad_penalty = 0.01`）并平衡任务与风格权重（`amp_task_reward_lerp = 0.3`）。
+
+## 核心机制
+
+- **扩展观测与剥离式 AMP 输入（`README.md`、`a1_amp_jump_cmd_config.py`）**：策略观测扩展至 51 维，新增基座高度 `root_h`、基座横滚/俯仰角 `root_euler[:, :2]`、四足端相对坐标 `flat_local_key_pos` 与跳跃触发信号 `jump_sig`；`amp_policy_obs` 则从策略观测中去掉 `commands` 与 `jump_sig`，避免判别器受指令信号干扰。
+- **位置 PD 控制与摔倒恢复初始化**：动作改为位置 PD 控制（`set_dof_position_target_tensor`，物理仿真 200 Hz / `decimation=6` 即策略约 33.3 Hz，`all_stiffness=80.0`、`all_damping=1.0`、`action_scale=0.75`）；引入 `recovery_init_prob = 0.15` 与 `_reset_root_states_rec` 在三轴欧拉角随机采样摔倒初态，配合 `_reward_jump_up` 训练跳跃起跳。
+- **动捕加权与任务注册（`envs/__init__.py`）**：注册 `a1`、`a1_amp_locomotion`、`a1_amp_jump`、`a1_amp_jump_cmd` 与 `a1_amp_jump_cmd_play`（`LeggedRobotV2`）；`datasets/mocap_motions_jump_cmd/` 中跳跃片段权重设为 `1.5`，`gallop`/`trot`/`turn` 设为 `0.5`。
 
 ## 源码运行时序图
 
-入口：按 AMP_for_hardware 配置好 Isaac Gym 后，运行 `python legged_gym/scripts/train.py --task=a1_amp_jump_cmd --headless True`（推理演示为 `legged_gym/scripts/play.py`）
+入口：按 `AMP_for_hardware` 配置好 Isaac Gym 后，运行 `python legged_gym/scripts/train.py --task=a1_amp_jump_cmd --headless True`（推理演示为 `legged_gym/scripts/play.py`）。
 
 ```mermaid
 sequenceDiagram
@@ -71,7 +81,19 @@ sequenceDiagram
     R->>R: log，save model_迭代数.pt
 ```
 
-图依据：inspirai/MetalHead@1f55679，实际读过 README.md、legged_gym/scripts/train.py、legged_gym/envs/__init__.py（任务注册）、legged_gym/envs/a1/a1_amp_jump_cmd_config.py（runner_class_name）、legged_gym/envs/base/legged_robot.py（step 与 post_physics_step 调用顺序）、legged_gym/utils/task_registry.py（make_env、make_alg_runner）、rsl_rl/rsl_rl/runners/amp_on_policy_runner.py、rsl_rl/rsl_rl/algorithms/amp_ppo.py（act、update 结构）、rsl_rl/rsl_rl/algorithms/amp_discriminator.py（predict_amp_reward 签名）；未运行代码。
+图依据：`inspirai/MetalHead@1f55679`（2026-12-06 核对上游仍停留在同一提交），读过 `README.md`、`LICENSE`、`legged_gym/envs/__init__.py`、`legged_gym/envs/a1/a1_amp_jump_cmd_config.py` 及上述时序涉及的 `legged_gym` 与 `rsl_rl` 模块；未运行仿真或真机。
+
+## 工程实践
+
+- **配置敏感超参**：README 强调 `action_scale=0.75`（`a1_amp_jump_cmd_config.py` 中仍带 `# TODO` 注释）、`all_stiffness=80.0` / `all_damping=1.0`、`resampling_time=2.`、`episode_length_s=10.` 对指令跳跃与恢复表现高度敏感。
+- **恢复模式终止条件**：`A1AMPJumpCMDCfg` 将 `penalize_contacts_on` 与 `terminate_after_contacts_on` 均置为空列表 `[]`，允许躯干触地后继续自恢复，而常规行走配置仍开启触地终止。
+- **回放视角追踪**：`play.py` 在 `MOVE_CAMERA` 模式下以固定相对位姿与偏航角跟随机器人根部，便于观察跳跃与恢复轨迹。
+
+## 局限与风险
+
+- **上游栈停更且依赖旧版 Isaac Gym**：最后提交为 `2023-05-12`（`@1f55679`），绑定旧版 Isaac Gym Preview 3、Python 3.8 与早期 `rsl_rl`，未提供 Isaac Lab 或 MuJoCo 实现。
+- **高动态安全与实机迁移风险**：跳跃配置关闭了触地终止（`terminate_after_contacts_on=[]`）并将 `action_scale` 放大至 `0.75`，若直接迁移真机 A1 需额外校验关节力矩上限（`all_effort`）与落地冲击保护；部分扩展说明放在外部 GitHub Wiki 与演示 PPT。
+- **验证边界**：本文基于仓库静态源码与 README 核对整理，未运行 Isaac Gym 训练、回放或 Unitree A1 真机测试。
 
 ## 关联页面
 
@@ -82,9 +104,9 @@ sequenceDiagram
 
 ## 参考来源
 
-- [MetalHead 仓库归档](../../sources/repos/metalhead.md)
-- 源码核对（2026-11-02）：inspirai/MetalHead@1f55679，读过 README.md、legged_gym/scripts/train.py、legged_gym/envs/__init__.py、legged_gym/envs/a1/a1_amp_jump_cmd_config.py、legged_gym/envs/base/legged_robot.py、legged_gym/utils/task_registry.py、rsl_rl/rsl_rl/runners/amp_on_policy_runner.py、rsl_rl/rsl_rl/algorithms/amp_ppo.py、rsl_rl/rsl_rl/algorithms/amp_discriminator.py；时序图依据以上文件，未运行代码。
+- [MetalHead 仓库归档](../../sources/repos/metalhead.md)（含 2026-12-06 上游状态与一手源码通读核对：`inspirai/MetalHead@1f55679`）
 
 ## 推荐继续阅读
 
 - GitHub：<https://github.com/inspirai/MetalHead>
+- MetalHead GitHub Wiki：<https://github.com/inspirai/MetalHead/wiki>
