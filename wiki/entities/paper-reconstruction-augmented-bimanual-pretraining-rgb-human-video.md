@@ -1,128 +1,117 @@
 ---
 type: entity
-tags:
-  - paper
-  - bimanual
-  - manipulation
+tags: [paper, bimanual, manipulation, rgbd, visuomotor-pretraining]
 status: complete
-updated: 2026-10-29
+updated: 2026-12-06
 arxiv: "2610.29716"
 project_id: reconstruction-augmented-bimanual-pretraining-rgb-human-video
-project: https://spatial-dex.github.io/
+project: "https://spatial-dex.github.io/"
+code: "https://github.com/grillab/SpatialDex"
+original:
+  - ../../sources/papers/reconstruction-augmented-bimanual-pretraining-rgb-human-video_arxiv_2610_29716.md
 related:
   - ../overview/senlanke-weekly-2026-10-19-23-manipulation-technology-map.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
   - ../overview/embodied-station-2026-10-29-58-papers-technology-map.md
+  - ../tasks/bimanual-manipulation.md
 sources:
   - ../../sources/papers/reconstruction-augmented-bimanual-pretraining-rgb-human-video_arxiv_2610_29716.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md
   - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
-summary: "Recon-Augmented Bimanual Pretrain：利用三维重建增强的视觉运动预训练，从纯 RGB 人类视频学习双臂灵巧操作（arXiv:2610.29716）：将三维重建引入视觉运动预训练，使模型能够利用纯 RGB 视频中的三维操作信息学习双臂灵巧能力。"
+summary: "SpatialDex 从 RGB 人类视频重建并对齐三维场景与手部运动，通过几何条件和未来几何监督预训练，再用目标机器人 RGB-D 示范微调双臂手腕与手指策略。"
 ---
 
-# Recon-Augmented Bimanual Pretrain：利用三维重建增强的视觉运动预训练，从纯 RGB 人类视频学习双臂灵巧操作
+# SpatialDex：用 RGB 人类视频重建预训练双臂灵巧操作（Reconstruction-Augmented Visuomotor Pre-Training of 3D-Grounded Bimanual Dexterity from RGB-Only Human Videos）
 
-**Recon-Augmented Bimanual Pretrain**（*Reconstruction-Augmented Visuomotor Pre-Training of 3D-Grounded Bimanual Dexterity from RGB-Only Human Videos*，[arXiv:2610.29716](https://arxiv.org/abs/2610.29716)）收录于 senlanke「具身运控lab」10-19–10-23 前沿论文动态（Manipulation）。本页依据**周报条目 + arXiv 摘要页**整理，流程图依据论文方法部分（见参考来源），未逐页核对实验数字；指标与结论以论文为准。
+Xingyi He、Zhiwen Qiu、Adhitya Polavaram、Yunhao Cao 等（康奈尔大学），[arXiv:2610.29716v1](https://arxiv.org/abs/2610.29716v1)。
 
 ## 一句话定义
 
-**Recon-Augmented Bimanual Pretrain：利用三维重建增强的视觉运动预训练，从纯 RGB 人类视频学习双臂灵巧操作——将三维重建引入视觉运动预训练，使模型能够利用纯 RGB 视频中的三维操作信息学习双臂灵巧能力。**
+只需 RGB 的是预训练所用的**人类视频**。SpatialDex 从视频重建深度与手部动作，预训练后仍用目标机器人的示范适配，在部署时读取 RGB-D、指令和本体状态。
 
 ## 英文缩写速查
 
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| VLA | Vision-Language-Action | 视觉–语言–动作模型 |
-| IL | Imitation Learning | 模仿学习 |
+| 缩写 | 英文全称 | 本文含义 |
+|---|---|---|
+| VLM | Vision-Language Model | 为视觉分块和语言提供共享表示 |
+| MANO | Model with Articulated and Non-rigid defOrmations | 三维人手形状及姿态的参数化模型 |
+| RGB-D | RGB and Depth | 真机策略使用彩色和深度观测 |
 
 ## 为什么重要
 
-- 周报所述待解决的问题：人类 RGB 视频缺少机器人动作标签和直接可用的三维操作状态，限制了双臂策略从大规模人类视频中学习。
+同一段视频既能给出手如何移动，也能提示手在接触什么。论文消融用相同视频、动作与预训练预算，比较仅手部运动与增加重建几何的预训练，随后在相同的 RGB-D 机器人设置里微调，避免把几何预训练与部署改了传感器混在一起。
 
-## 流程总览
+## 核心原理与方法
+
+1. **对齐几何与动作。** VGGT-Ω 重建场景及相机；HaWoR 和 MANO 估计手腕及手网格。用手大小先验在整段视频共享一个尺度，再逐帧求刚体变换，建立同一坐标下的深度、动作与未来几何监督。
+2. **融合观测并分层出动作。** 几何点经 Sonata 编码对齐回视觉分块，与 PaliGemma 初始化的视觉 token 做双门控残差融合。手腕专家先输出两侧轨迹，手指专家再以双腕计划为条件出动作。辅助头训练时预测未来几何，推理时移除。
+3. **用目标构型适配。** 人体与机械手不能直接共享关节命令，机器人阶段重新处理对应的动作投影和归一化。论文模型输出 16 步，执行前 8 步后重规划；公开 Wuji 仿真循环按任务的帧间隔插值，不把物理子步频率等同于模型频率。
 
 ```mermaid
-flowchart TD
-    subgraph 数据["数据管线: RGB-only 人类视频"]
-        V[RGB-only 人类视频] --> H[现成手部估计器<br/>3D 手部 mesh 与手腕轨迹]
-        V --> S[单目重建<br/>场景点云与相机位姿, 尺度未知]
-        H --> K[手部尺度标定<br/>手部点与 MANO mesh 对齐<br/>求整段视频共享尺度 + 逐帧刚体变换]
-        S --> K
-        K --> C[坐标系对齐<br/>未来几何与手腕轨迹变换到当前相机系]
-        C --> T[对齐后的深度观测<br/>手腕/手指动作目标<br/>未来几何目标]
-    end
-    subgraph 策略["3D-Grounded 策略 PaliGemma 初始化"]
-        R[RGB 图像块特征 x] --> F
-        D[深度按图像块采样并反投影<br/>Sonata 联合编码, 池化回图像块得几何网格 g] --> F[渐进式双门控残差融合<br/>f = x + λ·Po α⊙x + β⊙g<br/>λ 从 0 线性 warm-up 到 1]
-        F --> X[共享 VLM 上下文 c<br/>融合特征 + 语言指令 + 本体状态]
-        X --> W[Wrist Expert 扩散 Transformer<br/>预测双手腕轨迹]
-        W --> G[Finger Expert 扩散 Transformer<br/>以手腕计划与 c 为条件预测手指动作]
-        X --> P[Geometry Predictor 仅训练时使用<br/>预测未来几何, Chamfer 损失]
-    end
-    T --> R
-    T --> D
-    T -. 监督 .-> W
-    T -. 监督 .-> G
-    T -. 目标 .-> P
-    G --> A[预训练 100 万人类视频片段<br/>少量机器人示范微调<br/>传感器深度走同一几何编码器]
-    A --> Y[部署: 当前 RGB-D + 指令 + 机器人状态<br/>输出双臂动作块, 移除前向预测头]
+flowchart LR
+  V["RGB 人体视频"] --> G["场景重建与相机估计"]
+  V --> H["3D 手部估计"]
+  G --> A["跨帧共享尺度与逐帧对齐"]
+  H --> A
+  A --> T["以深度、手动作和未来几何预训练"]
+  T --> R["目标机器人 RGB-D 示范微调"]
+  R --> W["预测双腕计划"]
+  W --> F["以双腕为条件预测手指"]
 ```
 
-图依据：论文 §III-A–C / Fig.2 / Fig.3 / 式(1)–(5)
+## 工程实践
 
-## 核心机制
+官方 [grillab/SpatialDex](https://github.com/grillab/SpatialDex/tree/d8355fd458690055448c295cd9452a8668914b10) 提供预训练和任务检查点入口、Wuji–Tianji 的 MuJoCo 模型与三项仿真微调/评测，以及六项 DexJoCo 仿真评测；没有据此宣称公开了六项真机部署链或完整预训练流水线。Wuji 任务权重需匹配任务归一化统计。
 
-| 项 | 内容 |
-|----|------|
-| **arXiv** | [2610.29716](https://arxiv.org/abs/2610.29716) · [PDF](https://arxiv.org/pdf/2610.29716) |
-| **作者（arXiv）** | Xingyi He, Zhiwen Qiu, Adhitya Polavaram, Yunhao Cao, Cory Fan, Julius Samwer, Saleh Kalantari, Kuan Fang |
-| **机构（周报所述，未逐条核实）** | 待核实（作者：Xingyi He、Zhiwen Qiu、Kuan Fang 等）。 |
-| **arXiv 评论栏** | Project page: this https URL |
-| **开源** | arXiv 摘要页/评论给出项目页或外链（https://spatial-dex.github.io/）；未发现代码仓库链接（2026-10-26） |
-| **周报所述创新点** | 将三维重建引入视觉运动预训练，使模型能够利用纯 RGB 视频中的三维操作信息学习双臂灵巧能力。 |
+公开 Wuji 仿真 [run.py](https://github.com/grillab/SpatialDex/blob/d8355fd458690055448c295cd9452a8668914b10/spatialdex/eval/wuji/run.py) 与 [policy.py](https://github.com/grillab/SpatialDex/blob/d8355fd458690055448c295cd9452a8668914b10/spatialdex/eval/wuji/policy.py) 的调用链：
 
-### arXiv 摘要节选（英文原文）
+```mermaid
+sequenceDiagram
+  participant E as 仿真评测入口
+  participant S as MuJoCo 场景
+  participant P as WujiPolicy
+  participant M as SpatialDex 模型
+  E->>S: 加载评测场景
+  loop 分块闭环
+    S-->>E: RGB-D、内外参、双手状态
+    E->>P: 提交观测与逐手指令
+    P->>M: 相机坐标系的状态和有效性掩码
+    M-->>P: 归一化手腕与手指动作块
+    P-->>E: 反归一化并将腕部增量转回世界系
+    E->>S: 插值下发目标、推进仿真
+  end
+  S-->>E: 返回任务成功判定
+```
 
-> We present SpatialDex, a framework that learns 3D-grounded bimanual dexterity from RGB-only human videos through reconstruction-augmented visuomotor pre-training. The central idea is to learn human behavior together with its spatial context.
+本地运行了 4 个合成输入 CPU 检查：Wuji 与 Allegro 的 MANO 布局打包／解包、Wuji 的相机／世界系往返、零腕部增量下保持手腕锚点并保留绝对手指目标。未运行权重、GPU、整段仿真或真机。
 
-## 源码运行时序图
+## 评测与对比
 
-**不适用**：arXiv 摘要页/评论给出项目页或外链（https://spatial-dex.github.io/）；未发现代码仓库链接，无可对齐的官方代码流程。
+| 作者报告 | SpatialDex | 可比对照与条件 |
+|---|---|---|
+| 六项真机任务 | 49/60（81.7%） | π0.5 为 26/60（43.3%）；双 Wuji–Tianji，每项 50 条遥操作训练示范、每方法每项 10 次评测。以计数算为 38.3 个百分点 |
+| 两种构型九项仿真 | 76.3% | π0.5 为 59.8%；每项 100 条训练示范。不是每项均胜，例如 Pick Bucket 为 79.3% 对 84.0% |
+| 六任务受控预训练消融 | 73.1% | 只用手动作预训练 58.9%，差 14.2 个百分点；这是仿真子集，不能与九任务 76.3% 或真机相减 |
 
-## 实验与评测
+## 局限与风险
 
-- 周报与摘要给出的数字/场景已写入上表「创新点」与摘要节选；其余实验细节、基线与成功率定义请回到论文正文。
-- 读法：先对齐任务设定、传感器与成功定义（仿真/真机），再解读 headline 数字，勿跨论文直接比较。
-
-## 与其他工作对比
-
-| 维度 | 读法 |
-|------|------|
-| **同周对照** | 见 [Manipulation周报技术地图](../overview/senlanke-weekly-2026-10-19-23-manipulation-technology-map.md)，按方向浏览同期论文 |
-| **开源状态** | arXiv 摘要页/评论给出项目页或外链（https://spatial-dex.github.io/）；未发现代码仓库链接 |
-
-## 结论
-
-**Recon-Augmented Bimanual Pretrain：利用三维重建增强的视觉运动预训练，从纯 RGB 人类视频学习双臂灵巧操作。**
-
-1. 本页是入库级摘要，复现前请核对论文正文、附录与代码仓库。
-2. 指标须连同实验条件解读。
-3. 关注 arXiv 版本更新与代码发布。
+- 共享尺度不能修复所有手姿及相机运动估计错误；部署要求可靠的深度传感，且迁移到新构型仍要示范。
+- [数据卡](https://huggingface.co/datasets/grillab/spatialdex)列 1,155,175 段、31,740,090 帧重建产物；文件门控，不附原始视频，RGB 需按各原数据集条件另取。约百万预训练片段不能说成百万段独立原视频。
+- 仓库根代码是 MIT；[NOTICE](https://github.com/grillab/SpatialDex/blob/d8355fd458690055448c295cd9452a8668914b10/NOTICE)列明第三方例外和 Gemma 权重条款，数据为 CC BY-NC 4.0。三者不能以根许可证统称可商用。
 
 ## 关联页面
 
-- [senlanke-weekly-2026-10-19-23-manipulation-technology-map](../overview/senlanke-weekly-2026-10-19-23-manipulation-technology-map.md)
-- [manipulation](../tasks/manipulation.md)
-- [vla](../methods/vla.md)
+- [双臂协调操作](../tasks/bimanual-manipulation.md)：比较交接角色与跨腕条件。
+- [机器人操作](../tasks/manipulation.md)：区分单任务数据覆盖与末端执行成功。
+- [VLA](../methods/vla.md)：对照几何编码、控制表示和目标构型微调。
+- [Manipulation 周报技术地图](../overview/senlanke-weekly-2026-10-19-23-manipulation-technology-map.md) 与[多来源示范技术地图](../overview/embodied-station-2026-10-29-58-papers-technology-map.md)：保留原有策展入口。
 
 ## 参考来源
 
-- [reconstruction-augmented-bimanual-pretraining-rgb-human-video_arxiv_2610_29716.md](../../sources/papers/reconstruction-augmented-bimanual-pretraining-rgb-human-video_arxiv_2610_29716.md)
-- [wechat_senlanke_weekly_manipulation_2026-10-19_23.md](../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md)
-- [arXiv:2610.29716](https://arxiv.org/abs/2610.29716)
-- [arXiv PDF](https://arxiv.org/pdf/2610.29716)：已通读方法部分（实验与附录以略读为准）：摘要、§I 引言、§II 相关工作、§III 方法（A–C）、§IV-A 实验设定开头
+- [论文、作者项目及发布核对记录](../../sources/papers/reconstruction-augmented-bimanual-pretraining-rgb-human-video_arxiv_2610_29716.md)。
+- [论文 v1](https://arxiv.org/html/2610.29716v1) · [作者项目](https://spatial-dex.github.io/) · [数据卡](https://huggingface.co/datasets/grillab/spatialdex)。
 
 ## 推荐继续阅读
 
-- [arXiv PDF](https://arxiv.org/pdf/2610.29716)
+先读式 (1)–(5) 和表 II、III，区分共享尺度、几何监督与硬件评测；再从仓库的仿真任务和配套归一化文件开始核对，不直接把人类视频映射到真机命令。
