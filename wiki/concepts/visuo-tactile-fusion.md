@@ -2,8 +2,9 @@
 type: concept
 tags: [perception, manipulation, contact-rich, multimodal, tactile-sensing, fusion]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-06
 related:
+  - ../entities/paper-tacinf.md
   - ../queries/robot-perception-stack-selection-loop.md
   - ./tactile-sensing.md
   - ./contact-rich-manipulation.md
@@ -257,6 +258,8 @@ flowchart LR
 - RL 视角的具体实现 → [在 RL 中利用触觉反馈](../queries/tactile-feedback-in-rl.md)
 
 ## 关联页面
+
+- [Tacinf](../entities/paper-tacinf.md)：对照触觉适配、目标力监督与低层反馈，以配对仿真／实物协议分别验证。
 
 - [触觉多模态融合综述](../entities/paper-tactile-multimodal-fusion-survey.md) — 从数据、方法、硬件与评测维度组织触觉视觉语言融合；用于区分语义对齐与接触控制证据。
 
