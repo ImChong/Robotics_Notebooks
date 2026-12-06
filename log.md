@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-06] ingest | sources/papers/3dgs_compression_survey_2502_19457.md — 收录 3DGS 压缩综述及 Real2Sim 选型边界
+
 ## [2026-12-06] ingest | sources/papers/somawam_2612_04358.md — 核对双视角力矩骨架、关系码及 G1 评测，接入移动操作路线
 
 ## [2026-12-05] ingest | sources/blogs/jiaxin_zhang_where_training_data_comes_from.md — 收录训练数据六阶段、验证及蒸馏，连接具身数据清洗与合成。
