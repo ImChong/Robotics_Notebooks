@@ -130,6 +130,8 @@ flowchart LR
 - 人形和四足在感知越障上的差异（质心高、视野盲区、双足支撑域小）
 
 ### 推荐读什么
+
+- [ViSiR-Parkour](../wiki/entities/paper-visir-parkour.md) — 对照地形重分配、双目度量深度和 A2 真机定量评测，另读野外演示边界。
 - [楼梯与障碍感知 locomotion 任务枢纽](../wiki/tasks/stair-obstacle-perceptive-locomotion.md) — 本方向论文全景入口
 - [FastStair](../wiki/entities/paper-faststair-humanoid-stair-ascent.md) — 机载高程图 + GPU 并行 DCM 落脚点作训练监督；人形 **高速上楼梯**（LimX Oli ~1.65 m/s）；规划引导 + 分速专家 LoRA 融合
 - [Explicit Stair Geometry](../wiki/entities/paper-explicit-stair-geometry-humanoid-locomotion.md) — 与 FastStair 对照：BEV 点云 → 低维几何 token 条件化 PPO，强调 OOD 踢面与 G1 户外长楼梯
