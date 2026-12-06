@@ -567,6 +567,9 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-06] ingest | NavGPT-3：补核 arXiv v2 与 Go2 真机运行时评测
+- 复用现有 NavGPT-3 节点，补全全文与项目页、公开仿真评测链路，以及路线修正、保护停机和恢复指标的评测边界。
+
 ## [2026-12-06] ingest | 12 月 6 日机器人热榜十项，补独立节点、官方来源及路线链接
 
 ## [2026-12-06] ingest | sources/papers/visir_parkour_2611_39105.md — 收录零样本四足视觉跑酷及真机评测
