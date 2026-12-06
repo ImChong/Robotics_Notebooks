@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-06] ingest | sources/papers/visir_parkour_2611_39105.md — 收录零样本四足视觉跑酷及真机评测
+
 ## [2026-12-06] ingest | sources/repos/lok_i_orcs.md — 更新 ORCS v0.1.2，复核 ViBe 与特权工具边界
 
 ## [2026-12-06] ingest | sources/papers/3dgs_compression_survey_2502_19457.md — 收录 3DGS 压缩综述及 Real2Sim 选型边界
