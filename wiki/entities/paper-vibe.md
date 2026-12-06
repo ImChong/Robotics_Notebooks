@@ -2,7 +2,9 @@
 type: entity
 tags: [paper, humanoid, vision, motion-tracking, sim2real, unitree-g1, lora, post-training, usc]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-06
+original:
+  - ../../sources/papers/vibe_arxiv_2609_09918.md
 arxiv: "2609.09918"
 related:
   - ../methods/beyondmimic.md
@@ -139,6 +141,14 @@ flowchart TB
 3. **分层友好：** Repose Cube 证明 **简单 planner + ViBe 控制器** 可解目标导向任务。
 4. **开源边界（2026-09-15）：** **部分开源** — [ORCS](./orcs.md) 覆盖特权 LoRA 后训练与公开 checkpoint；**视觉后训练与可部署 student 仍待发布**。
 5. **与 tracking 生态：** 可与 [BeyondMimic](../methods/beyondmimic.md)、[SONIC](./nvidia-sonic.md)、[ORCS](./orcs.md) 等跟踪/后训练栈对照。
+
+## 工程实践
+
+ViBe 本体直接用视觉反馈做后训练，评测按同任务比较视觉策略和特权策略，不把后者当作部署输入。ORCS v0.1.2 的公开路径可验证特权控制接口，但不能替代 ViBe 视觉实验；本次未运行两者。
+
+## 局限与风险
+
+§4.1 的 89.6% / 95.5% / 90.3% / 94.7% 是四任务视觉策略相对特权基线的性能比，不是真机成功率。动态干扰可能触发误动作，论文的规则规划器与控制器也并非闭环联合训练。ORCS 发布未包含 ViBe 视觉训练与部署学生。
 
 ## 关联页面
 
