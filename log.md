@@ -567,6 +567,10 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-06] ingest | GNN 与时序目录：全文已核验条目
+
+- 按论文身份建立独立节点，从 AI 架构地图连接到时空图预测方法。
+
 ## [2026-12-06] ingest | 收录 Tacinf 统一触觉基础设施
 
 - 来源：sources/papers/tacinf_arxiv_2611_29240.md
