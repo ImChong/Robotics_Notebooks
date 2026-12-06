@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-06] ingest | 12 月 6 日机器人热榜十项，补独立节点、官方来源及路线链接
+
 ## [2026-12-06] ingest | sources/papers/visir_parkour_2611_39105.md — 收录零样本四足视觉跑酷及真机评测
 
 ## [2026-12-06] ingest | sources/repos/lok_i_orcs.md — 更新 ORCS v0.1.2，复核 ViBe 与特权工具边界
