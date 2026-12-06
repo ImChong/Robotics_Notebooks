@@ -15,6 +15,8 @@ related:
   - ../concepts/tactile-sensing.md
   - ../concepts/visuo-tactile-fusion.md
   - ../concepts/contact-rich-manipulation.md
+  - ../methods/vla.md
+  - ../methods/tactile-impedance-control.md
 summary: "Tacinf 用统一触觉、动作与力接口连接 Tabero 仿真、VTLA 后训练、Tacumi 手持示教及 Taco 配对 Sim2Real 评测，区分任务成功、目标力和测量力。"
 ---
 
@@ -40,7 +42,7 @@ Tacinf 将视触觉观测、语言和目标力纳入统一接口：策略同时�
 
 同样成功放入篮子，可能是轻夹，也可能挤坏物体。数据、训练和部署对齐抓手、时间、坐标后，才能区分策略没预测出合适的力与执行端没追上预测的力。
 
-## 核心原理
+## 核心原理与方法
 
 ```mermaid
 flowchart LR
@@ -82,7 +84,7 @@ sequenceDiagram
 
 论文报告基础动作及触觉闭环 20 Hz，推理约 150–200 ms；公开客户端另有 100 Hz 插值发送路径，不能视作触觉闭环或模型推理频率。先确认标定、力坐标、动作表示与检查点配置；本文未运行 GPU 仿真、权重或真机。
 
-## 局限与风险
+## 评测与对比
 
 | 论文结果 | 不应混淆 |
 |---|---|
@@ -91,13 +93,21 @@ sequenceDiagram
 | 四个高成功率策略在三个任务的仿真与真机中，实测 AG 均满足紧夹高于轻夹（表 5） | 指令排序正确不等于精确追踪目标力；表 4 比较预测力与遥操标签。 |
 | 同时随机位置与物体时，遥操单源 20%，遥操＋仿真＋手持 1:5:1 达 60%（表 6） | 数据覆盖与规模均变化，不是等数据量因果对照；只随机位置时最佳配方是遥操＋手持。 |
 
+## 局限与风险
+
 实验限于所列任务与单臂部署，没有证明双臂或大规模训练通用性。此处 **Taco** 是 Tacinf 的配对评测模块，不是另外两篇同名触觉论文。
+
+## 结论
+
+Tacinf 的价值是沿同一套接口检查策略目标、实际接触力和任务结果。仿真可用于筛选策略，仍需用目标工位的实测力与成功率验收。
 
 ## 关联页面
 
 - [触觉传感](../concepts/tactile-sensing.md)：理解 Xense 指尖输入与力测量的边界。
 - [视触觉融合](../concepts/visuo-tactile-fusion.md)：比较触觉图、标记点与双指力。
 - [接触丰富操作](../concepts/contact-rich-manipulation.md)：把任务完成与接触质量分别验收。
+- [视觉语言动作模型](../methods/vla.md)：对照 VTLA 在常规动作输出上增加目标力监督的做法。
+- [基于触觉反馈的阻抗控制](../methods/tactile-impedance-control.md)：对照把触觉用于执行层闭环的设计；不将 TacInf 的位置补偿等同于在线调整阻抗参数。
 
 ## 参考来源
 
