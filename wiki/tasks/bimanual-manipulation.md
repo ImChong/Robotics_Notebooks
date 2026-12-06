@@ -2,7 +2,7 @@
 type: task
 tags: [manipulation, bimanual, humanoid, dual-arm, whole-body, imitation-learning, teleoperation]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-06
 summary: "双臂协调操作（Bimanual Manipulation）要求两只手臂在力学和时序上协同完成单臂无法完成的任务，是人形机器人操作能力的核心挑战之一。"
 sources:
   - ../../sources/papers/flash_aloha_icra2026.md
@@ -225,6 +225,8 @@ flowchart LR
 [FlowDPG（CoRL 2026）](../entities/paper-flowdpg.md) 用单步 Critic 梯度蒸馏优化 Flow Matching 策略，在两台 Franka 机械臂的 AirPods 八阶段装配上使整任务成功率由 BC 64% 升至离线 88%、在线 92%；YAM 双臂炒蛋的 85.8% 是十四阶段离线 rubric，**不是整任务成功率**。SARM 进度奖励与真机在线轨迹支持失败恢复，推理仍为多步 ODE（[原文](../../sources/papers/flowdpg_arxiv_2606_22303.md)）。目前项目页未列可核实官方源码。
 
 ## 关联系统/方法
+
+- [BAVO-Bench](../entities/paper-bavo-bench.md)：在交接、叠块等操作中插入外部遮挡，将相机运动恢复的可见性与最终操作成功分开评分。
 
 - [Manipulation](./manipulation.md) — 双臂操作的理论基础
 - [Loco-Manipulation](./loco-manipulation.md) — 双臂操作 + 移动的扩展
