@@ -2,6 +2,8 @@
 
 - **类型**：`personal`（图示/教学表整理，非正式出版物）
 - **日期**：2026-08-16
+- **核对范围：** 2026-12-06 核对全文原表转写、读法边界与 wiki 映射，确认与 [RL Runner](../../wiki/concepts/rl-runner.md) 及 [Trainer](../../wiki/concepts/trainer.md) 术语边界一致。
+- **通读：** 已完成
 - **原始形态**：用户提供的 Runner 分类表（深色背景教学图）
 - **用途**：为 [RL Runner（训练循环编排）](../../wiki/concepts/rl-runner.md) 提供可追溯编译来源；正文以 wiki 页为准，本文件只保留图中原表与读法边界。
 
@@ -36,6 +38,7 @@
 | 要点 | 目标页 |
 |------|--------|
 | 十类 Runner 定义、核心循环、选型 | `wiki/concepts/rl-runner.md`（本资料升格页） |
+| Trainer 与 Runner/Algorithm 的职责对照 | `wiki/concepts/trainer.md` |
 | 环境最小闭环（对照：Runner 是其外包编排） | `wiki/concepts/embodied-rl-minimal-closed-loop.md` |
 | On-policy 算法与 GAE | `wiki/methods/ppo.md`、`wiki/methods/gae.md` |
 | Off-policy Replay Buffer | `wiki/methods/sac.md`、`wiki/comparisons/online-vs-offline-rl.md` |

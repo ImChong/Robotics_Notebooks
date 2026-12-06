@@ -8,13 +8,14 @@ tags:
   - testing
   - reproducibility
 status: complete
-updated: 2026-11-09
+updated: 2026-12-06
 arxiv: "2611.08144"
 related:
   - ../methods/ppo.md
   - ../methods/reinforcement-learning.md
   - ../concepts/reward-design.md
   - ../concepts/rl-runner.md
+  - ../concepts/trainer.md
   - ../concepts/sim2real.md
   - ../entities/gymnasium.md
   - ../entities/stable-baselines3.md
@@ -138,6 +139,7 @@ flowchart LR
 - [强化学习](../methods/reinforcement-learning.md)
 - [奖励设计](../concepts/reward-design.md)：奖励故障改变被记录的回报
 - [RL Runner](../concepts/rl-runner.md)
+- [Trainer（训练器）](../concepts/trainer.md) — 训练器端在跨进程/跨机器解耦架构中的职责与边界契约
 - [Sim2Real](../concepts/sim2real.md)：环境搬到远端或真机时同样面对边界问题
 - [Gymnasium](../entities/gymnasium.md)：Sec. IV 中 SAME_STEP 统计问题的出处
 - [Stable-Baselines3](../entities/stable-baselines3.md)

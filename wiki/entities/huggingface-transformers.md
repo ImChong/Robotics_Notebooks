@@ -6,13 +6,14 @@ project: https://huggingface.co/docs/transformers/index
 code: https://github.com/huggingface/transformers
 tags: [huggingface, deep-learning, inference, multimodal]
 status: complete
-updated: 2026-12-05
+updated: 2026-12-06
 summary: "面向文本、视觉、音频和多模态任务的模型定义框架，提供任务相关 Auto 类、预处理、Pipeline 推理和 Trainer 训练入口。"
 original:
   - ../../sources/repos/huggingface-transformers.md
 sources:
   - ../../sources/repos/huggingface-transformers.md
 related:
+  - ../concepts/trainer.md
   - ../methods/ai-model-serving-inference.md
   - ../methods/vla.md
   - ./paper-transformer-transformer.md
@@ -48,7 +49,7 @@ Transformers 把模型架构、任务头和输入处理组织成可复用的 PyT
 1. 模型配置描述结构，`AutoModelForCausalLM` 等任务类按配置映射到具体实现并加载检查点。基础模型和带任务头的模型不是同一个接口。
 2. 文本通常由 tokenizer 处理；图文模型可用 `AutoProcessor` 同时处理聊天模板、文字和视觉输入。模板和前处理也应随检查点固定版本。
 3. `Pipeline` 把预处理、设备放置、模型执行、结果后处理组合起来；遇到自定义输入或诊断输出，需要下沉到 processor 和模型 API。
-4. `Trainer` 接收模型、训练参数、数据和 collator；collator 把样本组装成批，模型与数据仍须定义适合任务的标签与损失。它不替代机器人采样器、环境复位或控制循环。
+4. [Trainer](../concepts/trainer.md) 接收模型、训练参数、数据和 collator；collator 把样本组装成批，模型与数据仍须定义适合任务的标签与损失。它不替代机器人采样器、环境复位或控制循环。
 
 ```mermaid
 flowchart LR
@@ -98,6 +99,7 @@ sequenceDiagram
 
 ## 关联页面
 
+- [Trainer（训练器）](../concepts/trainer.md) — 对照单机 SFT Trainer 与具身/分布式 RL 栈的边界
 - [AI 模型推理与服务部署](../methods/ai-model-serving-inference.md)
 - [视觉语言动作模型](../methods/vla.md)
 - [Transformer 原论文](./paper-transformer-transformer.md)
