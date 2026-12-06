@@ -2,7 +2,7 @@
 type: method
 tags: [robotics, localization, estimation]
 status: complete
-updated: 2026-11-30
+updated: 2026-12-06
 summary: "融合机器人传感器和运动信息，估计位置、姿态、速度及其不确定性。"
 sources:
   - ../../sources/sites/methods-primary-robot-state-estimation-workflow-2026-11-26.md
@@ -63,6 +63,16 @@ flowchart LR
 滤波器输出频率不等于真实新增信息速率。量测超时后的纯预测可维持输出，误差仍会随时间增大；未标定、不同步或高度相关的输入可能导致看似稳定但有偏的结果。
 
 ## 关联页面
+
+
+### 跨领域时序建模：待阅读全文的来源
+
+以下资料用于对比传感时序、变量关系和预测评估，不是当前状态估计方法，原文核验进度见各独立草稿。
+
+- [高速公路短时流量预测的 Transformer–GNN 混合架构](../entities/paper-transformer-gnn-highway-traffic-forecasting.md)
+- [地铁扶梯传感器时序异常检测](../entities/paper-gnn-transformer-escalator-anomaly.md)
+- [利用时空相关性的 GNN–Transformer 城市 PM2.5 预测](../entities/paper-pm25-gnn-transformer.md)
+- [DDGCT：动态图卷积与增强 Transformer 的 IoT 时序异常检测](../entities/paper-ddgct-iot-anomaly.md)
 
 - [Kimera-Multi](../entities/paper-kimera-multi.md) 与 [D²SLAM](../entities/paper-d2slam.md)：分别看稠密语义地图校正、近场相对位姿与远场轨迹一致性。
 
