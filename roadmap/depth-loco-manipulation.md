@@ -160,6 +160,8 @@ flowchart LR
 - 逐项消融：去掉预训练先验、去掉残差、去掉物体观测，记录哪个环节掉点最狠
 
 ### 推荐读什么
+
+- [RoboMo](../wiki/entities/paper-robomo.md) — 用运动跟踪器引导可微世界模型，连接动作生成与全身控制。
 - [ADLIB](../wiki/entities/paper-adlib.md)：以运动库、快速感知适配和按需重规划为三层，对照持续调用上层与局部纠偏的代价。
 - [Whole-Body Tracking Pipeline](../wiki/concepts/whole-body-tracking-pipeline.md)
 - [Holosoma-Tracker：G1 局部与世界系全身跟踪](../wiki/entities/paper-holosoma-tracker.md) — 用同一评测协议对照局部参考与根位姿反馈；先做仿真，再分别验收真机漂移、腕姿和完成率。

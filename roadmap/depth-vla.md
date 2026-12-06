@@ -120,6 +120,8 @@ flowchart LR
 - 用 LoRA 把一个小 VLA 微调到自己的数据上，记录数据量–成功率曲线
 
 ### 推荐读什么
+
+- [SageVLA-A2](../wiki/entities/paper-sagevla-a2.md) — 统一长视觉历史、推理与动作，并以流匹配解码控制。
 - [VLA](../wiki/methods/vla.md) 与 [VLA 知识链汇总](../wiki/overview/hub-vla.md) — 主线索引页
 - [VLA / 世界模型 14 篇阅读路线](../wiki/overview/vla-wm-reading-roadmap-14-papers-technology-map.md) — CLIP→RT→OpenVLA→π₀ + 四篇 WM，每篇独立 `paper-*`
 - [Robotics Transformer（RT 系列）](../wiki/methods/robotics-transformer-rt-series.md)、[RT-1](../wiki/entities/paper-rt-1.md)、[RT-2](../wiki/entities/paper-rt-2.md)、[OpenVLA](../wiki/entities/paper-openvla.md)、[Octo](../wiki/entities/paper-octo.md)
@@ -173,6 +175,8 @@ flowchart LR
 - 对比"有 / 无人类视频预训练"的下游微调差距（读论文实验即可）
 
 ### 推荐读什么
+
+- [WAX](../wiki/entities/paper-wax.md) — 共享末端动作空间并分本体适配，核对跨本体评测划分。
 - [LoopEngine](../wiki/entities/paper-loopengine.md)：从部署轨迹同时学习成败，只需二值任务反馈；区分任务内提升和未见任务泛化。
 - [CogACT2](../wiki/entities/paper-cogact2.md) — 相机系对齐与 ImageAct 静态图像合成监督；公开的是推理和评测组件、部分微调权重，不是完整预训练管线。
 - [VLA 开源复现全景 2025](../wiki/overview/vla-open-source-repro-landscape-2025.md)
@@ -215,6 +219,8 @@ flowchart LR
 - 用行为树把 2–3 个 VLA 技能串成一个长时程任务，观察失败恢复逻辑
 
 ### 推荐读什么
+
+- [Anvil-1](../wiki/entities/anvil-rt.md) — Jetson 上的 π₀.₅ 量化推理；区分单动作块和完整闭环延迟。
 - [ALV](../wiki/entities/paper-alv.md) — 从全身动作接口经语言训练到视觉重规划；公开实现未覆盖完整视觉阶段。
 - [RoboHarness-RL](../wiki/entities/paper-roboharness-rl.md) — 观察任务执行框架、策略和长程评测之间的边界。
 - [Metric-VLA](../wiki/entities/paper-metric-vla.md) — RGB-D 与运动学更新物体六自由度状态，用目标残差闭合动作块执行回路。
@@ -296,6 +302,8 @@ flowchart LR
 - 关键词：[ENPIRE](../wiki/methods/enpire.md)、[安全真机 RL 微调](../wiki/concepts/safe-real-world-rl-fine-tuning.md)、[STEAM](../wiki/entities/paper-steam-advantage-modeling.md)（自监督时序 advantage 离线提纯 π₀，已集成于官方 `RLinf`）、[WCM](../wiki/entities/paper-wcm-world-critic-model.md)（世界模型 critic 修正 VLA RL 单帧价值估计错配，4 基准 149 任务提升显著；`sylvestf/WCM` 已 MIT 开源 critic，RL 策略代码待发）、[TEMPO](../wiki/entities/paper-tempo.md)（语义 projection 低频 / action expert 高频双 TD3；CALVIN SR5 81.7%，匿名页 404 且未开源）、[AutoIntervene](../wiki/entities/paper-autointervene.md)（chunk 策略视觉–动作支持校准接管，选择性 DAgger；算法未开源，同名仓为静态页镜像）、[Prism-GRPO](../wiki/entities/paper-prism-grpo.md)（success+quality 打破 Binary GRPO 同结果组退化，RoboTwin rollout 最多 −56%；独立补丁未开源）
 
 **方向 B：世界模型融合**
+
+- [SIP](../wiki/entities/paper-sip-self-imagination-post-training.md) — 用想象轨迹自训练 WAM，检验世界预测到动作的可执行性。
 - [Foresight Forcing](../wiki/entities/paper-foresight-forcing.md) — 通过未来空间表征监督辅助动作学习；对照训练中学习预测与部署时生成视频的接口差别。
 - [WEVO：视频世界模型驱动全身 VLA 后训练](../wiki/entities/paper-wevo-world-model-enabled-vla-loco-manipulation.md) — LEGS 合成演示初始化 + 每任务 20 条留存自主真机轨迹对齐 DreamDojo，SARM 密集奖励和 DICE-RL 在 WM 中迭代优化；G1 三任务平均真机成功率 23.3%→75.0%，与 VLAW 的成功想象轨迹 BC 对比。
 - [HyWorldVLA：自动驾驶 VLA 的像素–潜变量混合世界建模](../wiki/entities/paper-hyworldvla.md) — 预训练时联合未来像素 token 与 latent 监督，规划时仅预测未来 latent；NAVSIM v1 PDMS 90.59、v2 EPDMS 89.71。**驾驶域**案例，非桌面操作策略。

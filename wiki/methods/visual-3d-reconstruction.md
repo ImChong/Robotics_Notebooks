@@ -65,6 +65,9 @@ flowchart LR
 
 ## 关联页面
 
+- [Proxy2Policy](../entities/paper-proxy2policy.md)：把交互物理与渲染外观拆给两份代理场景，合成训练数据。
+
+- [MEMS-HEC](../entities/paper-mems-hec.md)：利用日常动作、多视图与相对位姿图做免标靶手眼标定。
 - [3DGS 压缩综述](../entities/paper-3dgs-compression-survey.md)：分别测量存储、解码、渲染与重建质量。
 
 - [Apollo World](../entities/paper-apollo-world.md)：用相机与 LiDAR 联合监督道路场景的高斯重建，再按路段融合为连续驾驶仿真提供几何条件。

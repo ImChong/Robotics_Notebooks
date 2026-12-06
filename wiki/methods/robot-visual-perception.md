@@ -61,6 +61,8 @@ flowchart LR
 
 ## 关联页面
 
+- [SeeingTouch](../entities/paper-seeingtouch.md)：触觉映射到相机可观测的接触表示；区分任务内评测和跨传感器迁移。
+
 - [Rethinking Active Perception](../entities/paper-rethinking-active-perception.md)：用冻结 VLM 比较先找证据再作答与只看起始视角，分开仿真和真机问答。
 
 - [感知坐标后处理](../concepts/perception-coordinate-postprocessing.md)

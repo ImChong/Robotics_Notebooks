@@ -93,6 +93,8 @@ flowchart LR
 - ACT 和 Diffusion Policy 各适合什么场景
 
 ### 推荐读什么
+
+- [SeeingTouch](../wiki/entities/paper-seeingtouch.md) — 触觉映射到相机可观测的接触表示；区分任务内评测和跨传感器迁移。
 - [Imitation Learning](../wiki/methods/imitation-learning.md)
 - [Behavior Cloning](../wiki/methods/behavior-cloning.md)
 - [Diffusion Policy](../wiki/methods/diffusion-policy.md) 与 [Action Chunking](../wiki/methods/action-chunking.md)

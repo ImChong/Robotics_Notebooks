@@ -59,6 +59,8 @@ flowchart LR
 
 ## 关联页面
 
+- [StyleWarp](../entities/paper-stylewarp.md)：由少量周期步态构造相位对齐、速度可控的运动参考。
+
 - [HoloMotion-1.5](../entities/paper-holomotion-1-5.md)：共享通才与残差专家的训练预算、参考库覆盖及三个跟踪评测口径。
 
 - [ALV](../entities/paper-alv.md)：用全身跟踪器检查动作词表的可执行性，再以语言与视觉训练流式重规划。
