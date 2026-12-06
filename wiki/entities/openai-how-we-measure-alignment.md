@@ -5,7 +5,7 @@ title: "OpenAI 如何衡量模型对齐 | How we measure alignment"
 project: https://openai.com/index/how-we-measure-alignment/
 tags: [blog, openai, evaluation, alignment]
 status: complete
-updated: 2026-12-05
+updated: 2026-12-06
 summary: "把已知风险的可重复测试、接近部署的行为观察和主动寻找未知失效组合成发布证据。"
 original:
   - ../../sources/blogs/openai-how-we-measure-alignment.md
@@ -18,6 +18,7 @@ related:
   - ./paper-openai-eval-production-behavior-gap.md
   - ./openai-model-misalignment-reporting-framework.md
   - ./paper-openai-deployment-simulation.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
 ---
 
 # OpenAI 如何衡量模型对齐 | How we measure alignment
@@ -71,6 +72,7 @@ flowchart LR
 - [智能体安全的评测与生产行为差距](./paper-openai-eval-production-behavior-gap.md)
 - [OpenAI 模型不对齐事件披露框架](./openai-model-misalignment-reporting-framework.md)
 - [用部署模拟在发布前评估模型安全行为](./paper-openai-deployment-simulation.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：对照静态回归评测、外部效度校准与部署审计层次。
 
 ## 参考来源
 

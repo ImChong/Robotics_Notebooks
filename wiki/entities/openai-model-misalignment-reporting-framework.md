@@ -5,7 +5,7 @@ title: "OpenAI 模型不对齐事件披露框架 | Our framework for reporting m
 project: https://openai.com/index/model-misalignment-reporting-framework/
 tags: [blog, openai, evaluation, alignment]
 status: complete
-updated: 2026-12-05
+updated: 2026-12-06
 summary: "把异常行为的发现、调查分流和公开报告分开，使读者能区分确认事实、解释和仍待调查的问题。"
 original:
   - ../../sources/blogs/openai-model-misalignment-reporting-framework.md
@@ -16,6 +16,7 @@ related:
   - ../methods/embodied-agent-benchmarking.md
   - ./openai-how-we-measure-alignment.md
   - ./paper-openai-deployment-simulation.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
 ---
 
 # OpenAI 模型不对齐事件披露框架 | Our framework for reporting model misalignment
@@ -67,6 +68,7 @@ flowchart LR
 - [具身智能体评测](../methods/embodied-agent-benchmarking.md)
 - [OpenAI 如何衡量模型对齐](./openai-how-we-measure-alignment.md)
 - [用部署模拟在发布前评估模型安全行为](./paper-openai-deployment-simulation.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：对照个案异常披露与统计评测口径的边界。
 
 ## 参考来源
 

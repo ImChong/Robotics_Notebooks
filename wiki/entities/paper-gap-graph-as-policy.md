@@ -13,7 +13,7 @@ tags:
 status: complete
 original:
   - ../../sources/papers/gap_arxiv_2607_05369_full_reading_2026_11_15.md
-updated: 2026-11-15
+updated: 2026-12-06
 arxiv: "2607.05369"
 code: https://github.com/graph-robots/graph-as-policy
 project: https://graph-robots.github.io/gap/
@@ -28,6 +28,7 @@ related:
   - ../queries/real-robot-policy-autoresearch-harness.md
   - ./paper-robo-harness.md
   - ./ken-goldberg-agentic-robotics-goosebumps.md
+  - ../../roadmap/depth-agentic-robotics.md
 sources:
   - ../../sources/papers/gap_arxiv_2607_05369.md
   - ../../sources/papers/robo_harness_arxiv_2607_18060.md
@@ -236,6 +237,7 @@ sequenceDiagram
 
 ## 关联页面
 
+- [Agentic Robotics 纵深路线](../../roadmap/depth-agentic-robotics.md)
 - [VLA 纵深路线](../../roadmap/depth-vla.md)
 
 - [变体自动化（VA）](../concepts/variational-automation.md) — FA/VA/GR 任务谱与形式化

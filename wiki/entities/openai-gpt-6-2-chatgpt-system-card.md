@@ -5,7 +5,7 @@ title: "GPT-6.2 ChatGPT 系统卡 | GPT-6.2 in ChatGPT System Card"
 project: https://deploymentsafety.openai.com/gpt-6-2-chatgpt
 tags: [system-card, openai, evaluation, alignment]
 status: complete
-updated: 2026-12-05
+updated: 2026-12-06
 summary: "记录 11 月 23 日 ChatGPT 聊天版本的风险评估、防护和行为测试，明确模型能力和部署后的受约束行为是两类证据。"
 original:
   - ../../sources/sites/openai-gpt-6-2-chatgpt-system-card.md
@@ -16,6 +16,7 @@ related:
   - ../methods/embodied-agent-benchmarking.md
   - ./openai-how-we-measure-alignment.md
   - ./paper-openai-deployment-simulation.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
 ---
 
 # GPT-6.2 ChatGPT 系统卡 | GPT-6.2 in ChatGPT System Card
@@ -67,6 +68,7 @@ flowchart LR
 - [具身智能体评测](../methods/embodied-agent-benchmarking.md)
 - [OpenAI 如何衡量模型对齐](./openai-how-we-measure-alignment.md)
 - [用部署模拟在发布前评估模型安全行为](./paper-openai-deployment-simulation.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：对照离线能力评估与部署环境约束验证边界。
 
 ## 参考来源
 

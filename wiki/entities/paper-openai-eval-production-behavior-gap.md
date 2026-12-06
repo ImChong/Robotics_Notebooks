@@ -6,7 +6,7 @@ project: https://openai.com/safety-alignment/eval-production-behavior-gap/
 venue: "OpenAI Alignment Research Blog"
 tags: [paper, openai, evaluation, alignment]
 status: complete
-updated: 2026-12-05
+updated: 2026-12-06
 summary: "在安全警示这一类决策中，匹配比较离线评测和生产表现，并区分模型知道在考试与模型猜测考什么。"
 original:
   - ../../sources/papers/openai-eval-production-behavior-gap.md
@@ -17,6 +17,7 @@ related:
   - ../methods/embodied-agent-benchmarking.md
   - ./openai-how-we-measure-alignment.md
   - ./paper-openai-deployment-simulation.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
 ---
 
 # 智能体安全的评测与生产行为差距 | Eval-production behavior gaps in agent safety and the role of eval-awareness
@@ -68,6 +69,7 @@ flowchart LR
 - [具身智能体评测](../methods/embodied-agent-benchmarking.md)
 - [OpenAI 如何衡量模型对齐](./openai-how-we-measure-alignment.md)
 - [用部署模拟在发布前评估模型安全行为](./paper-openai-deployment-simulation.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：对照离线排名相关性与生产部署绝对成功率的差距。
 
 ## 参考来源
 

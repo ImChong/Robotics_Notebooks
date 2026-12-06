@@ -8,7 +8,7 @@ code: https://github.com/Symbiosis-Robotics/HUMANO
 venue: arXiv
 tags: [paper, symbiosis-robotics, humanoid, benchmark, loco-manipulation, sim2real]
 status: complete
-updated: 2026-12-05
+updated: 2026-12-06
 summary: "以统一 SONIC 动作接口比较六种策略，在 100 项人形任务上分别测 ID、七类 OOD、长程组合与初步虚实迁移。"
 original:
   - ../../sources/papers/humano_arxiv_2611_41337.md
@@ -19,6 +19,7 @@ related:
   - ../tasks/loco-manipulation.md
   - ../methods/embodied-agent-benchmarking.md
   - ../queries/humanoid-loco-manipulation-benchmark-selection.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
 ---
 
 # HUMANO: A Large-Scale Benchmark for Generalist Humanoid Loco-Manipulation | 通用人形移动操作大规模基准
@@ -107,6 +108,7 @@ HUMANO 适合在共享全身控制栈内区分分布变化、长程执行与多�
 - [移动操作](../tasks/loco-manipulation.md)
 - [具身智能体评测](../methods/embodied-agent-benchmarking.md)
 - [人形移动操作 Benchmark 选型](../queries/humanoid-loco-manipulation-benchmark-selection.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：对照第三层策略成功率评测与第四层 sim↔real 校准。
 
 ## 参考来源
 

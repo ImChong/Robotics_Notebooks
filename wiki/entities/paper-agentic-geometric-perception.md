@@ -7,7 +7,7 @@ project: https://agentic-geometric-perception.github.io/
 tags: [paper, nvidia, umich, purdue, kaist, 3d-reconstruction, geometric-perception]
 status: complete
 date: 2026-12-03
-updated: 2026-12-05
+updated: 2026-12-06
 summary: "让现成编码智能体在测试时按样本构造程序，选择、组合并核验深度、匹配、位姿和轨迹等几何工具，再输出数值结果。"
 original:
   - ../../sources/papers/agentic_geometric_perception_arxiv_2612_06322.md
@@ -18,6 +18,7 @@ sources:
 related:
   - ../methods/visual-3d-reconstruction.md
   - ../methods/agent-tool-use-interface.md
+  - ../queries/robot-perception-stack-selection-loop.md
 ---
 
 # 智能体式几何感知：为每个输入搜索推断程序 / Agentic Geometric Perception
@@ -93,6 +94,7 @@ flowchart TD
 
 - [视觉三维重建](../methods/visual-3d-reconstruction.md)
 - [智能体工具接口](../methods/agent-tool-use-interface.md)
+- [机器人视觉感知栈选型闭环知识链](../queries/robot-perception-stack-selection-loop.md)：对照深度、匹配、位姿等几何感知工具在感知栈中的组合与离线/在线预算边界。
 
 ## 参考来源
 
