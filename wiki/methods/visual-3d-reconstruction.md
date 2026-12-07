@@ -2,13 +2,14 @@
 type: method
 tags: [3d, vision, reconstruction]
 status: complete
-updated: 2026-12-05
+updated: 2026-12-07
 summary: "从图像、视频或深度观测恢复可用于测量、渲染或仿真的三维场景表示。"
 sources:
   - ../../sources/sites/methods-primary-visual-3d-reconstruction-2026-11-26.md
 original:
   - ../../sources/sites/methods-primary-visual-3d-reconstruction-2026-11-26.md
 related:
+  - ../entities/paper-4k4world.md
   - ../entities/paper-3dgs-compression-survey.md
   - ../entities/paper-apollo-world.md
   - ../entities/paper-world-tracing.md
@@ -64,6 +65,8 @@ flowchart LR
 镜面、透明、弱纹理和运动物体挑战同视角一致性；可注册相机、低重投影误差和视觉清晰不是几何完整性保证。仿真还需要材质、质量和接触属性。
 
 ## 关联页面
+
+- [4K4World](../entities/paper-4k4world.md)：用固定稀疏视锥聚合多视图，并逐级恢复 4K 外观细节；不等同于度量重建。
 
 - [MeGAS](../entities/paper-megas-2606-23455.md)：区分从图像恢复的外观与随后在仿真中演化的温度、相变和拓扑。
 - [TTT-Drive](../entities/paper-ttt-drive.md)：同刻跨相机匹配，跨时间由快权重记忆积累动态街景。
