@@ -89,6 +89,8 @@ flowchart LR
 
 ### 推荐读什么
 
+- [Unified Teleop XR](../wiki/entities/unified-teleop-xr.md) — 读头显和手柄姿态，再校验设备能力、坐标与发布有效性。
+
 - [SO-ARM102 开源领从机械臂](../wiki/entities/so-arm102-robonine.md) — LeRobot、平行夹爪及硬件配电的低成本示教硬件实例。
 - [数据手套 vs 视觉遥操作（对比）](../wiki/comparisons/data-gloves-vs-vision-teleop.md) — 采集通道选型主入口
 - [Figure 穿戴式示教数据采集申请](../wiki/entities/patent-figure-portable-data-collection-us20260364774a1.md) — 机械关节链与腕/躯干传感器测上肢，再映射为遥操作目标；20 ms 是发指令前的权利要求条件，不是闭环实测。

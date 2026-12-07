@@ -70,6 +70,8 @@ flowchart LR
 
 ## 关联页面
 
+- [ESpaDa](../entities/espada.md)：区分单帧空间标注、人工审核与机器人动作监督。
+
 - [机器人数据监督信号](../concepts/robot-data-supervision-signal-types.md)与[遥操作](../tasks/teleoperation.md)：理解不同采集方式提供什么监督。
 - [Open X-Embodiment](../concepts/open-x-embodiment.md)与[LeRobotDataset v3](../concepts/lerobot-dataset-v3.md)：比较跨源混合和可定位 episode 的存储设计。
 - [机器人策略学习流程](./robot-policy-learning.md)：从可追溯样本到闭环评估。

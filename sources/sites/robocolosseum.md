@@ -28,3 +28,7 @@
 ## 注意区分
 
 此项目是 **RoboColosseum**（双 s，真机分布式物理智能评测）。[RoboColiseum](../../wiki/entities/robocoliseum.md)（单 s，智元 Genie Sim）是完全不同的仿真竞技场。原始 2026-11-04 的“未列 GitHub”历史判断已于本次源码核查中更新。
+
+## 2026-12-07 数据更新
+
+- [RoboColosseum 25K 独立发布](https://huggingface.co/datasets/RoboColosseum/RoboColosseum-25K)；以[数据卡归档](../datasets/robocolosseum-25k.md)中的固定版本统计为准。该批是评测轨迹，不是统一格式的训练示范。

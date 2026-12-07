@@ -88,6 +88,8 @@ flowchart LR
 
 ### 推荐读什么
 
+- [TTT-Drive](../wiki/entities/paper-ttt-drive.md) — 按同刻几何融合、跨时场景记忆组织街景重建，别把渲染评测当可交互孪生。
+
 - [HABI-12K](../wiki/entities/paper-habi-12k.md) — 在留出室内全景场景中按相机条件与视图预算对比视觉几何；不作为碰撞或接触标定。
 - [MEMS-HEC](../wiki/entities/paper-mems-hec.md) — 利用日常动作、多视图与相对位姿图做免标靶手眼标定。
 - [3DGS 压缩综述](../wiki/entities/paper-3dgs-compression-survey.md) — 对照剪枝、量化与结构化编码；分开验收视觉渲染、显存和几何。
@@ -143,6 +145,8 @@ flowchart LR
 - 复现一次接触引导补全（如坐姿推断椅面），对比补全前后"能否坐稳/站起"
 
 ### 推荐读什么
+
+- [RealMobility-117K](../wiki/entities/paper-realmobility-117k.md) — 跨状态视频对齐提取可动关节，人工验收结构，物性估计仍需真实校准。
 
 - [USDCraft v2](../wiki/entities/paper-usdcraft-v2.md)：部件级物理类型与耦合、生成规则复用以及动作验收；不是单用视觉相似度判断资产质量。
 - [chemlab-assets](../wiki/entities/chemlab-assets.md) — 零件级关节、行为契约与可操作仿真资产。
