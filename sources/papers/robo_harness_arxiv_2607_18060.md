@@ -7,18 +7,19 @@
 - **来源：** arXiv abs / PDF；项目页与 GitHub 交叉核对
 - **原始链接：**
   - <https://arxiv.org/abs/2607.18060>（最新 v3，2026-09-29；旧版 v2 为 2026-07-28）
-  - PDF：<https://arxiv.org/pdf/2607.18060>
+  - PDF：<https://arxiv.org/pdf/2607.18060v3>；HTML：<https://arxiv.org/html/2607.18060v3>
   - 项目页：<https://www.robo-harness.com/>（CNAME / 静态站；apex `robo-harness.com` 部分环境可能失败）
   - 代码仓：<https://github.com/markli1hoshipu/RoboHarness>
-- **作者：** Jinbang Huang, Yuanzhao Hu\*, Zhiyuan Li\*, Ran Qi\*, Yixin Xiao, Zhanguang Zhang, Mark Coates, Tongtong Cao, Yingxue Zhang（\*实习期间于华为诺亚方舟实验室完成）
+- **作者：** Jinbang Huang, Zhiyuan Li\*, Yuanzhao Hu\*, Ran Qi\*, Yixin Xiao, Mark Coates, Tongtong Cao, Zhanguang Zhang, Yingxue Zhang（\*实习期间于华为诺亚方舟实验室完成）
 - **机构：** 华为诺亚方舟实验室（Huawei Noah’s Ark Lab）、英属哥伦比亚大学（UBC）、多伦多大学（University of Toronto）、麦吉尔大学（McGill）、二零一二实验室基础模型部（Department of Foundation Model, 2012 Labs）
 - **入库日期：** 2026-08-03
+- **获奖：** [arXiv v3 Comments](https://arxiv.org/abs/2607.18060v3) 由作者注明 ECCV 2026「Agent in World」Workshop Best Paper Award；[ECCV 官方日程](https://eccv.ecva.net/Conferences/2026/Workshops) 用于核对工作坊名称，日程本身不作为获奖证据。
 - **历史版本说明：** 以下早期摘要的 LIBERO-Plus 93.2% 与 LIBERO-LoHo 95.2% 为此前 v2 记载；v3 口径在下方增补，不能混作同一次评测。
 - **一句话说明：** 将 **独立开发的异构机器人策略**（VLA / RL / TAMP 等）封装为可调用 agentic skills，用 **理解 / 记忆 / 自进化** 三类辅助技能做能力边界感知的任务分解与路由，并以 **Memory Bridge** 在策略交接处把机器人引导到下一策略的 in-distribution 状态区——无需联合重训；LIBERO-LoHo 平均成功率 **95.2%**（单策略 π₀.₅ 仅 **6.4%**），LIBERO-Plus 平均 **93.2%**，另含 500 定制任务消融与 135 次真机试验。
 
-## 开源状态（项目页核查 2026-08-03）
+## 发布状态（2026-12-08 复核）
 
-- **部分开源（占位仓）：** 项目页 Code 按钮链到 [`markli1hoshipu/RoboHarness`](https://github.com/markli1hoshipu/RoboHarness)；仓内主要为 **项目页静态资源**（`docs/` HTML / 图 / 演示视频）与 README，**无可辨识的训练 / 推理 / 部署 CLI 或 `train.py` / `eval.py` 入口**。
+- **公开项目站及展示素材，未发布机器人实现：** 项目页 Code 按钮链到 [`markli1hoshipu/RoboHarness`](https://github.com/markli1hoshipu/RoboHarness)；仓内主要为 **项目页静态资源**（`docs/` HTML / 图 / 演示视频）与 README，**无可辨识的训练 / 推理 / 部署 CLI 或 `train.py` / `eval.py` 入口**。
 - **底层策略权重另开源：** 仿真实验使用的 π₀.₅（[`Physical-Intelligence/openpi`](https://github.com/Physical-Intelligence/openpi)）与 OpenVLA-OFT GRPO checkpoint（Hugging Face `RLinf/RLinf-OpenVLAOFT-GRPO-LIBERO-90`）可公开获取；**编排 harness 本身尚无可运行实现**。
 - **互指：** [`sources/sites/robo-harness-com.md`](../sites/robo-harness-com.md) · [`sources/repos/robo-harness.md`](../repos/robo-harness.md)
 

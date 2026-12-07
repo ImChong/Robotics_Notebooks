@@ -16,7 +16,7 @@ tags:
   - mcgill
   - 2012-labs
 status: complete
-updated: 2026-11-15
+updated: 2026-12-08
 arxiv: "2607.18060"
 project_id: roboharness-heterogeneous-policies
 original:
@@ -39,7 +39,7 @@ sources:
 summary: "RoboHarness（arXiv:2607.18060，华为诺亚 / UBC / 多伦多大学 / McGill / 2012 Labs）：将 VLA、RL、TAMP 等异构策略封装为 agentic skills，用理解/记忆/自进化辅助技能做能力边界感知路由，Memory Bridge 稳定交接；LIBERO-LoHo 96.0% 成功（v3）（π₀.₅ 仅 6.4%）；官方仓暂为项目页镜像。"
 ---
 
-# RoboHarness（异构策略编排 · arXiv:2607.18060）
+# RoboHarness｜记忆驱动的异构机器人策略编排与长程规划
 
 **RoboHarness**（*Memory-Driven Orchestration of Heterogeneous Robot Policies for Long-Horizon Planning*，[arXiv:2607.18060](https://arxiv.org/abs/2607.18060)，[项目页](https://www.robo-harness.com/)，[代码仓](https://github.com/markli1hoshipu/RoboHarness)；华为诺亚方舟实验室 / UBC / 多伦多大学 / 麦吉尔大学 / 2012 Labs）提出 **策略无关** 的 agentic harness：把独立开发的机器人控制系统封装为可调用 skills，用多模态执行记忆与在线证据刻画 **动态能力边界**，并在策略交接处用 **Memory Bridge** 把机器人引导到下一策略的 in-distribution 区域——**无需联合重训或共享动作表示**。
 
@@ -64,15 +64,16 @@ summary: "RoboHarness（arXiv:2607.18060，华为诺亚 / UBC / 多伦多大学 
 |------|------|
 | **机构** | 华为（Huawei Noah’s Ark Lab）；英属哥伦比亚大学（UBC）；多伦多大学（University of Toronto）；麦吉尔大学（McGill）；二零一二实验室（2012 Labs） |
 | **arXiv** | [2607.18060](https://arxiv.org/abs/2607.18060)（本页核对 v3，2026-09-29；旧页面部分实验数值来自 v2） |
-| **开源** | **部分开源（占位仓）** — [`markli1hoshipu/RoboHarness`](https://github.com/markli1hoshipu/RoboHarness) 为项目页镜像；harness **无可运行训练/推理入口**；底层 π₀.₅ / OpenVLA-OFT 权重另开源 |
+| **获奖** | ECCV 2026「Agent in World」Workshop 最佳论文奖（[作者在 arXiv v3 的 Comments](https://arxiv.org/abs/2607.18060v3)；非 ECCV 主会奖） |
+| **发布状态** | **仅项目站及展示素材公开** — [`markli1hoshipu/RoboHarness`](https://github.com/markli1hoshipu/RoboHarness) 公开站点文件和生成器；harness **无可运行训练、推理或评测入口**；底层 π₀.₅ / OpenVLA-OFT 权重另开源 |
 | **规划器** | Coding agent：Codex + GPT-5.5（论文实现） |
-| **仿真策略库** | π₀.₅（openpi `pi05_libero`）+ OpenVLA-OFT（RLinf GRPO）+ PDDLStream/FF TAMP |
+| **仿真策略库** | 因基准而异：四类策略配置包含 π₀.₅、RLinf-OpenVLA、Faster-WAM 与 TAMP，见附录 D.1 |
 | **真机** | UR5e；TAMP + 抽屉开合微调 π₀.₅；135 次试验 |
 
 ## 为什么重要
 
 - **问题换档：** 从「选哪个最强模型」转向「如何按能力边界组织多种模型」——与 [Harness VLA](./paper-harness-vla.md)（冻结单族 VLA + 固定原语）互补，本文强调 **跨策略族** 编排。
-- **长时程硬证据：** LIBERO-LoHo 上单策略几乎无法收官（π₀.₅ 成功 **6.4%**），RoboHarness 在 v3 达 **96.0%**；说明增益来自 **组合 + 交接**，而非单一 checkpoint。
+- **长时程硬证据：** LIBERO-LoHo 上单策略几乎无法收官（π₀.₅ 成功 **6.4%**），RoboHarness 在 v3 达 **96.0%**；表明该系统在这五项长程仿真任务上优于单策略；不能仅凭此对比分离各组件贡献。
 - **交接可插拔：** Memory Bridge 不改底层权重、不要求共享动作空间，对工程集成现有 VLA/TAMP/RL 栈有直接暗示。
 - **路由可检验：** LIBERO-Plus 上 VLA 调用比例与其独立成功率正相关，证明不是固定脚本切换。
 
@@ -123,9 +124,21 @@ flowchart TB
 
 arXiv v3（2026-09-29）包含 **LIBERO / LIBERO-Plus / LIBERO-LoHo / RMBench / BEHAVIOR-1K** 五类公开基准，其中 BEHAVIOR-1K **仅取 6 个任务**，另有 500 个定制任务和 135 次 UR5e 真机试验。v3 新增 Faster-WAM 策略族，已与早期 v2 指标分开。v3 的 LIBERO-Plus 整体 **91.9%**、LIBERO-LoHo 进度/成功 **98.2% / 96.0%**；旧 v2 则报告 93.2% 与 97.5% / 95.2%。其他口径不能直接混合。
 
-## 源码运行时序图
+## 源码运行时序图（仅项目站生成）
 
-**不适用**（截至 2026-08-03：官方仓 [`markli1hoshipu/RoboHarness`](https://github.com/markli1hoshipu/RoboHarness) 仅为项目页静态资源与 README，**无可对齐的训练 / 推理 / 评测入口**；底层 openpi / HF checkpoint 可单独复现，但不构成完整 harness 运行时）。
+机器人系统的运行时序未公开，不把论文流程图当作源码时序。下图描述 [固定提交的站点生成器](https://github.com/markli1hoshipu/RoboHarness/blob/0732234f9f15fefb00cfa3be598474fd65dc3379/gen_lang_pages.py)，与机器人无关。
+
+```mermaid
+sequenceDiagram
+    participant P as gen_lang_pages.py
+    participant S as docs/index.html
+    participant O as 项目站文件
+    P->>O: 检查 CNAME 和框架图存在
+    P->>S: 读取双语源页面并移除旧元数据
+    P->>S: 写回根页语言和引文元数据
+    P->>O: 生成 en 和 zh 页面并重写相对资源路径
+    P->>O: 更新 sitemap.xml 与 robots.txt
+```
 
 ## 工程实践
 
@@ -163,7 +176,7 @@ arXiv v3（2026-09-29）包含 **LIBERO / LIBERO-Plus / LIBERO-LoHo / RMBench / 
 
 **异构策略编排的真增益来自能力边界感知路由 + 分布相容交接；不是把更多模型串起来。v3 的成功率、基准范围和系统开销需一并报告。**
 
-1. **长时程用成功率，不要只看进度** — LIBERO-LoHo 上 π₀.₅ 进度 55.3% 但成功仅 6.4%；RoboHarness v3 达到 96.0%，证明瓶颈在组合与 handoff。
+1. **长时程用成功率，不要只看进度** — LIBERO-LoHo 上 π₀.₅ 进度 55.3% 但成功仅 6.4%；RoboHarness v3 达到 96.0%，表明局部进度不等于完成整项任务。
 2. **Memory Bridge 是全成功的关键杠杆** — 去掉后全成功 86.0%→60.4%，进度仍高；交接 OOD 是独立失败模式。
 3. **路由应随扰动变** — VLA 调用比例与独立成功率正相关；固定脚本切换无法解释 LIBERO-Plus 结果。
 4. **Understanding 优先于堆策略** — 消融中去掉理解技能损伤最大；无可靠场景/指令/质量证据，分解与指派都会错。
@@ -179,7 +192,7 @@ arXiv v3（2026-09-29）包含 **LIBERO / LIBERO-Plus / LIBERO-LoHo / RMBench / 
 | 交接机制 | **Memory Bridge**（状态分布） | 原语级重试 / 重绑定 | 图边解释器 / staging | `STOP`→复位→`RESUME` |
 | 记忆 | 按策略的多模态轨迹银行 | Task / Global Memory | 图拓扑 + 仿真排练 | 树结构本身（弱记忆） |
 | 联合训练 | **不需要** | 不微调 VLA | 图在仿真中自学习 | 不需要 |
-| 开源可跑性（入库日） | 占位仓 | **RPent 可跑** | 见 GaP 页 | Cyclo 等开源锚点 |
+| 开源可跑性（入库日） | 项目站与演示；无机器人实现 | **RPent 可跑** | 见 GaP 页 | Cyclo 等开源锚点 |
 
 ## 局限与风险
 
