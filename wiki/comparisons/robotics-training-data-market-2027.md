@@ -2,9 +2,10 @@
 type: comparison
 tags: [robot-learning, embodied-data, egocentric-video, teleoperation, tactile, data-acquisition]
 status: complete
-updated: 2026-11-26
-summary: "以 Sam Padilla 的 2026 年 11 月行业访谈为起点，区分采购样本与 2027 年判断，比较单目、双目、手持示教、真机遥操作和触觉；用有效小时成本和下游闭环实验决定是否扩量。"
+updated: 2026-12-07
+summary: "以 Sam Padilla 的 2026 年 11 月市场文章及 12 月访谈为起点，区分采购样本与 2027 年判断，比较单目、双目、手持示教、真机遥操作和触觉；用有效小时成本和下游闭环实验决定是否扩量。"
 sources:
+  - ../../sources/blogs/autonomous-sam-padilla-robotics-data-deployment-2026-12.md
   - ../../sources/blogs/sam-padilla-state-of-robotics-data-2027.md
   - ../../sources/sites/roboticsmap-org.md
   - ../../sources/papers/trex_arxiv_2606_17055.md
@@ -61,6 +62,7 @@ flowchart LR
   Spec --> Pilot["同任务试采不同方案"]
   Pilot --> QA["抽验同步、标定、失败标签和可用率"]
   QA --> Eval["固定训练预算与留出集，测真机闭环"]
+  Scale -.->|上线后的失败与人工介入| Need
   Eval --> Decision{"任务收益和有效成本达标？"}
   Decision -->|是| Scale["锁定验收件、授权和供给节奏并扩量"]
   Decision -->|否| Need
@@ -69,6 +71,14 @@ flowchart LR
 1. **对齐验收件。** 固定任务分布和留出场景；写清原始数据与派生字段、设备代际、时钟/坐标、动作接口、质检阈值、复采处理和训练使用权。使用独家权前分清期限、地区、衍生模型和可再分发权。
 2. **算有效成本而非报价。** 用 `含硬件摊销、人员、处理、返工的总成本 ÷ 最终验收小时数`。例如试采全成本每录制小时 30 美元、验收通过率 60%，则平均是每验收小时 50 美元。这只是算例，不是市场估价；采购合同已按验收小时计价时不要重复除以通过率。
 3. **测有没有学到。** 在相同目标任务、训练预算和测试环境下，对比加与不加新数据；第一视角先检跨场景泛化，触觉优先测接触失败和恢复。补齐留出场景，避免只在采集同源场景评测。
+
+## 访谈补充：把采集纳入部署流程
+
+[2026 年 12 月的 AUTONOMOUS 访谈](../../sources/blogs/autonomous-sam-padilla-robotics-data-deployment-2026-12.md)与上文的 11 月市场文章是两个来源。根据 SourceMind 的中文访谈整理，Padilla 用 Eidon 说明：从硬件支持、复采和质检到成交渠道，决定交付的不是摄像头录了多久，而是多少记录可验收、能否收到实际用户反馈。[Eidon 官方档案](https://www.eidon.ai/)可核实停运与资产公开，不验证文中商业估算。
+
+- **选要补的真实信号，而不是赌某种模态。** 将第一视角视频视为场景和动作先验；压力、剪切力或接触时序的增量价值，按目标工位和传感器逐项验证。难以高保真仿真是选题线索，不等于触觉一概无法仿真，也不是售价结论。
+- **区分任务适配与持续部署。** 在首个工位固定验收条件，记录操作者介入、停机、复位、故障恢复、工装和材料变化；再到第二个工位复测，决定购买跨场景示教还是采本地长尾数据。此为工程归纳，不是 Eidon 试验结论。
+- **不要把口述案例当成基准。** 整理稿记载 Padilla 提到 52 分钟推理换得约 14 秒的 MuJoCo 骑行，以及另一个无固定装置的绕桩任务失败。没有公开实验协议与日志，不能据此推断 Astra 或 Fable 的通用实时控制能力，也不能从访谈推知模型训练数据规模。
 
 ## 局限与常见误区
 
@@ -91,6 +101,7 @@ flowchart LR
 
 ## 参考来源
 
+- [AUTONOMOUS 访谈出处、中文整理及一手旁证](../../sources/blogs/autonomous-sam-padilla-robotics-data-deployment-2026-12.md)
 - [Sam Padilla 原文归档、首发和同 ID 可读镜像](../../sources/blogs/sam-padilla-state-of-robotics-data-2027.md)
 - [By Crux：作者采集指南](https://bycrux.com/resources/robot-training-data)
 - [T-Rex 作者版论文 v2，§3、§4.3](https://arxiv.org/html/2606.17055v2)
