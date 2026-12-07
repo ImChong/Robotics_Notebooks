@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-08] ingest | 收录 JoyAI-Sim：真机、仿真与人类演示的双向转换
+
 ## [2026-12-08] ingest | 基于 NVIDIA 一手资料补齐 GR00T-Dreams 蓝图与源码时序
 
 ## [2026-12-08] ingest | 添加大语言模型类人认知偏差论文书目与题库核查（草稿）
