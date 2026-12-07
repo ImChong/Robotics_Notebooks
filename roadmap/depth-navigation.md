@@ -247,6 +247,7 @@ flowchart LR
 - 关键词：[vS-Graphs](../wiki/entities/paper-vs-graphs-visual-slam-scene-graph.md)、[3D 空间 VQA](../wiki/concepts/3d-spatial-vqa.md)
 
 **方向 B：主动感知与无先验地图导航**
+- [DisasterWorld](../wiki/entities/paper-disasterworld.md) — 隔离评估真值，在固定预算下衡量多机发现时间与团队路径效率；代码和场景包待公开。
 - 视场受限时"为看见而行动"的规划
 - 关键词：[FLAP](../wiki/entities/paper-flap-fov-active-perception-3d-navigation.md)、[HiPAN](../wiki/methods/hipan.md)
 - 长期具身问答：[Mind Palace Exploration](../wiki/entities/paper-mind-palace-laeqa.md) — 用跨月场景图与 VoI 把历史检索、主动寻视角和时序问答闭成一条链
