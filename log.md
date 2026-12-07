@@ -567,6 +567,14 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-07] ingest | Sage-Interaction：全双工交互与异步任务委派
+
+- 收录 Sage-Interaction 独立节点，核对论文、语音演示源码、SFT 入口和模型权重；区分交互质量、提醒延迟及后台任务完成。
+
+## [2026-12-07] ingest | InJePA：意图优先的视觉导航规划
+
+- 新建 InJePA 独立论文节点；核对 v2 的仿真与 Lite3 真机对照、公开 Clean150/E12 及权重条款，补方法图和源码时序图。
+
 ## [2026-12-07] ingest | MeGAS：热力耦合的动态高斯与相变场景编辑
 
 - 核对 ECCV 论文和作者补充材料、官方仿真代码与 Viewer 入口；区分主观视觉排名、同边界仿真几何对照与实物物性。
