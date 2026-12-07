@@ -144,6 +144,8 @@ flowchart LR
 
 ### 推荐读什么
 
+- [MeGAS](../wiki/entities/paper-megas-2606-23455.md) — 把可编辑热边界与相变本构引入动态高斯；将渲染、仿真参考和实物材料测量分开。
+
 - [USDCraft v2](../wiki/entities/paper-usdcraft-v2.md)：部件级物理类型与耦合、生成规则复用以及动作验收；不是单用视觉相似度判断资产质量。
 - [chemlab-assets](../wiki/entities/chemlab-assets.md) — 零件级关节、行为契约与可操作仿真资产。
 - [SimFoundry（模块化 Real2Sim 场景生成）](../wiki/entities/paper-simfoundry-real2sim-scene-generation.md) — Extraction/Generation/Augmentation 三阶段，物性与关节化的完整工程参考
