@@ -2,7 +2,7 @@
 type: entity
 tags: [repo, sim2real, isaac-lab, isaac-sim, actuator, system-identification, humanoid, unitree, dataset]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-07
 original:
   - ../../sources/repos/sage-sim2real-actuator-gap.md
 related:
@@ -120,6 +120,44 @@ flowchart LR
 
 - [sources/repos/sage-sim2real-actuator-gap.md](../../sources/repos/sage-sim2real-actuator-gap.md)
 - [NVIDIA SO-101 Sim2Real 课程](../../sources/courses/nvidia_sim_to_real_so101_isaac.md) — Strategy 4：SAGE + GapONet 教学模块
+
+## 源码运行时序图
+
+入口命令：`${ISAACSIM_PATH}/python.sh scripts/run_simulation.py --robot-name h1_2 --motion-source amass --motion-files motion_files/h1_2/amass --valid-joints-file configs/h1_2_valid_joints.txt --output-folder output --fix-root --control-freq 50 --kp 100 --kd 2 --headless`，真机侧 `python scripts/run_real.py --robot-name {g1|h12|realman|so101} --motion-files ... --output-folder ...`，最后 `python scripts/run_analysis.py --robot-name h1_2 --motion-source amass --motion-names "*" --output-folder output`。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 用户命令行
+  participant RS as run_simulation.py
+  participant JB as JointMotionBenchmark
+  participant ISA as Isaac Sim World与Articulation
+  participant RR as run_real.py
+  participant COL as 厂商collector_main
+  participant RA as run_analysis.py
+  participant CMP as RobotDataComparator
+  U->>RS: 传入robot-name motion-files kp kd control-freq
+  RS->>JB: 启动SimulationApp后构造JointMotionBenchmark
+  JB->>ISA: _setup_simulation 加载USD与地面 建立Articulation
+  loop 每个motion文件
+    RS->>JB: set_motion 读取首行关节名并按valid_joints过滤
+    JB->>ISA: _config_controller 用set_gains写入kp与kd
+    JB->>ISA: run_benchmark 先5秒线性插值到起始姿态
+    loop 每个控制步
+      JB->>ISA: set_joint_position_targets 后world.step
+      JB->>JB: _log_state 追加output/sim下control.csv与state_motor.csv
+    end
+  end
+  U->>RR: 同一motion文件上真机
+  RR->>COL: 按robot-name分派unitree realman so101的collector_main
+  COL-->>RR: 写出output/real下control state_motor与event.csv
+  U->>RA: 指定output-folder与valid-joints-file
+  RA->>CMP: visualize_all_comparisons与analyze_all_data
+  CMP->>CMP: align_data 按MOTION_START对齐并线性重采样
+  CMP-->>RA: calculate_metrics 输出RMSE MAPE相关与余弦的xlsx和曲线图
+```
+
+图依据：`isaac-sim2real/sage@5b31cfa`（2026-12-07 核对），通读了 `README.md` 运行步骤、`scripts/run_simulation.py`、`scripts/run_real.py`、`scripts/run_analysis.py`、`sage/simulation.py`（`JointMotionBenchmark`）、`sage/analysis.py`（`RobotDataComparator.align_data` / `calculate_metrics`）及 so101 / unitree collector 的入口与存盘函数；未安装 Isaac Sim、未连接真机、未实际运行（USD 资产为 Git LFS，克隆时未拉取），页内流程图中的「成对 NPZ」下游仅在 README 数据格式节有描述，`scripts/` 三个入口中未见对应生成步骤，故未入图。
 
 ## 工程实践
 

@@ -3,7 +3,7 @@ type: entity
 title: Robot Viewer
 tags: [utility, simulation, mujoco, xacro]
 summary: "Robot Viewer 是支持多格式（URDF/MJCF/USD/Xacro）的 Web 机器人模型查看器，集成 MuJoCo WASM 支持浏览器内物理仿真。"
-updated: 2026-11-22
+updated: 2026-12-07
 status: complete
 sources:
   - ../../sources/repos/robot-viewer.md
@@ -51,6 +51,41 @@ related:
 
 - **轻量级 Xacro 处理**：它是目前少数几个能够在 Web 端独立完成 Xacro 逻辑（宏、条件判断、数学运算）解析的工具。
 - **调试利器**：非常适合算法工程师快速检查模型结构、碰撞体定义以及惯性参数是否正确。
+
+## 源码运行时序图
+
+入口命令：`pnpm install && pnpm run dev`（Vite 开发服务器，浏览器打开 `index.html` 后由 `src/main.js` 启动），随后在页面中拖入模型文件夹并点击 Simulate。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as 用户浏览器
+    participant M as main.js App
+    participant FH as FileHandler
+    participant MLF as ModelLoaderFactory
+    participant AD as MJCFAdapter
+    participant SM as SceneManager
+    participant SIM as MujocoSimulationManager
+    participant RT as MujocoRuntime WASM
+    U->>M: 加载 index.html 后 app.init 创建 SceneManager 与 FileHandler 等
+    U->>FH: 拖入模型文件夹 handleDrop 填充 fileMap
+    FH->>MLF: loadFile 后 detectFileType 与 loadModel
+    MLF->>AD: loadMJCF 调用 MJCFAdapter.parse 展开 include 与 default
+    AD-->>FH: 返回 UnifiedRobotModel 含关节与 Three 对象
+    FH->>M: onModelLoaded 回调 handleModelLoaded 加入场景并显示 Simulate 按钮
+    M->>SM: addModel 后由 animate 循环 renderIfNeeded 渲染
+    U->>M: 点击 Simulate 触发 handleMujocoToggleSimulate
+    M->>SIM: loadScene 传入 xml 文本与 fileMap
+    SIM->>RT: getMujocoRuntime 动态加载 mujoco_wasm 并写入 /working 虚拟文件系统
+    SIM->>RT: Model.load_from_xml 后创建 State 与 Simulation 并 forward
+    loop 每个 requestAnimationFrame
+        M->>SIM: update 按时间差循环 simulation.step
+        SIM->>SM: 读取 xpos 与 xquat 写回 Three body 变换
+        M->>SM: redraw 后 renderIfNeeded
+    end
+```
+
+图依据：`fan-ziqi/robot_viewer@80047f4`（2026-12-07 核对），通读了 `README.md`、`package.json`、`src/main.js`、`src/controllers/FileHandler.js`、`src/utils/MujocoRuntime.js` 与 `src/renderer/MujocoSimulationManager.js` 的 `loadScene` / `update`，并浏览了 `ModelLoaderFactory.js` 与 `MJCFAdapter.js` 的入口方法；本图以 MJCF 路径为例（URDF / Xacro / USD 分别走 URDFAdapter / XacroAdapter / USDAdapter），未在浏览器中实际运行。
 
 ## 工程实践：技术架构
 

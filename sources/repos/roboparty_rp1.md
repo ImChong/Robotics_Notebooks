@@ -8,25 +8,34 @@
 - **链接：** https://github.com/Roboparty/RP1
 - **官方产品页：** https://roboparty.com/products/RP1
 - **技术文档：** https://roboparty.com/documents/roboto-01
-- **入库日期：** 2026-10-27
+- **入库日期：** 2026-10-27（2026-12-07 复核 `310a5c1`）
 - **许可证：** 总览仓库 GPL-3.0；子仓库各自维护许可证。硬件仓库声明 CERN-OHL-W-2.0，文档 CC BY-SA 4.0。
 - **一句话说明：** RP1（ROBOTO 01）是 RoboParty 的开放式人形机器人平台；总览仓库导航到机械电气、关节模组、模型、固件、ROS 2 部署与训练等独立仓库。
 - **沉淀到 wiki：** 是（`wiki/entities/roboparty-rp1.md`）
+- **核对范围：** 通读 `/tmp/seq-repos/roboparty-rp1/`（`Roboparty/RP1`@`310a5c1`）全仓 15 个文件，包括 `README.md`、`README.zh-CN.md`、`LICENSE`（GPL-3.0）、`CITATION.cff` 及 `assets/architecture.svg` / `architecture-en.svg` 架构图文本
+- **通读：** 已完成
 
 ## 官方仓库职责
 
 | 仓库 | 官方说明 |
 |---|---|
-| [RP1](https://github.com/Roboparty/RP1) | 全栈平台总览；索引各模块，具体版本、配置与贡献入口以子仓库为准 |
-| [rp1_hardware](https://github.com/Roboparty/rp1_hardware) | 机械源文件、电子设计、PCB、线束、BOM、测试与装配 SOP |
-| [ROMOMO](https://github.com/Roboparty/ROMOMO) | 关节模组规格、图纸、文档与测试资料（不含软件/固件源码） |
-| [RP1_description](https://github.com/Roboparty/RP1_description) | URDF、MJCF、网格与机器人配置 |
-| [roboparty_deploy](https://github.com/Roboparty/roboparty_deploy) | RPO / RP1 ROS 2 部署框架、驱动与推理；README 当前将 RP1 部署指南标为 Coming soon |
-| [RP1_firmware](https://github.com/Roboparty/RP1_firmware) | Linux BSP、USB-CAN bridge、底层 SDK 与软件包 |
-| [roboparty_train](https://github.com/Roboparty/roboparty_train) | Isaac Lab 训练工作区；总览说明主要写 RPO locomotion policies，RP1 任务应核对实际配置 |
-| [RP1_TEST](https://github.com/Roboparty/rp1_test) | RP1 整机测试 |
-| [roboparty_joystick](https://github.com/Roboparty/roboparty_joystick) | 手柄与 Android App 控制接口 |
-| [RP Hand](https://github.com/Roboparty/rp_dexhand) | 灵巧手文档、接线、CAD、机器人模型与 SDK 入口 |
+| [RP1](https://github.com/Roboparty/RP1) | 全栈平台总览；索引各模块，具体版本、配置与贡献入口以子仓库为准（本仓仅含 README/LICENSE/CITATION/assets，不含业务代码） |
+| [rp1_hardware](https://github.com/Roboparty/rp1_hardware) | 机械源文件、电气拓扑、原理图、PCB 走线、Gerber、线束、热管理、测试与 SOP 装配指南 |
+| [ROMOMO](https://github.com/Roboparty/ROMOMO) | 关节模组：驱动器原理图、PCB 走线、Gerber、固件与上位机 |
+| [RP1_description](https://github.com/Roboparty/RP1_description) | URDF、MJCF 模型、3D 网格资源及机器人与 RP Hand 配置（README 列出 24 / 28 / 30 / 42 DoF 构型表，实际以描述仓发布为准） |
+| [roboparty_deploy](https://github.com/Roboparty/roboparty_deploy) | 面向 RPO 与 RP1 的部署框架，提供 `imu`、`motor`、`inference`、`camera` 等 C++ / Python SDK；README 当前仍标 Coming soon，但文档与子仓已落地 `rp1_24dof` |
+| [RP1_firmware](https://github.com/Roboparty/RP1_firmware) | Linux 底层 BSP、HPM USB-CAN 桥、底层 SDK 与软件包源 |
+| [roboparty_train](https://github.com/Roboparty/roboparty_train) | 基于 Isaac Lab 的运动策略训练工作区（总览文字写 RPO locomotion policies，涵盖 AMP、BeyondMimic、Parkour 与 RSL-RL/动作重定向；子仓已包含 RP1 24 轴任务） |
+| [RP1_TEST](https://github.com/Roboparty/rp1_test) | RP1 整机测试相关内容 |
+| [roboparty_joystick](https://github.com/Roboparty/roboparty_joystick) | RoboParty 手柄与 Android App 控制接口 |
+| [RP Hand](https://github.com/Roboparty/rp_dexhand) | 灵巧手文档、接线、配套软件、CAD 与模型，提供 C++ / Python / ROS 2 SDK 入口 |
+
+## 控制架构与 Demo / 论文索引（取自 `README.zh-CN.md` 与 `architecture.svg`）
+
+- **四层控制架构**：输入/感知（XR 动捕、手柄、急停；IMU、相机、雷达）→ 运控基座（运动重定向 `GMR · SOMA · HHTools`；运动策略 `BeyondMimic · MimicLite · UFO · IBFM · PBFM`）→ 实时控制（动作解码与串联解算，**控制 500 Hz**）→ 整机执行（`ROMOMO` 关节模组、`RP-hand` 灵巧手）及高频反馈闭环与急停链路。
+- **Demo 索引**：`robolab` 内 AMP / BeyondMimic / Parkour、MimicLite、UFO、PBFM；IBFM、PredActor、INTACT-JEPA 均标注 *(即将支持 RP1)*。
+- **Related papers**：P-BFM（`2610.15833`）、I-BFM（`2610.06129`）、PredActor（`2609.24840`）、From Hitter to Player（`2610.14067`）、INTACT（`2607.26056`）、VIStream。
+- **生态卡片**：`ROMOMO`、`Party_OS`、`roboto_origin`、`human-humanoid-tools`。
 
 ## 可复现入口
 

@@ -12,7 +12,7 @@ tags:
   - mit-acl
   - mit
 status: complete
-updated: 2026-11-30
+updated: 2026-12-07
 arxiv: "2511.10822"
 venue: IEEE RA-L 2026
 code: https://github.com/mit-acl/mighty
@@ -95,6 +95,39 @@ flowchart LR
 - **仿真**：静态复杂场景相对此前最优基线 **计算时间 −9.3%**、**飞行时间 −13.1%**，**成功率 100%**；动态障碍场景验证安全行为。
 - **真机**：LiDAR 感知定位；静态 clutter **最高 6.7 m/s**；长航时与 **在线新增动态障碍** 实验（见项目视频）。
 - **复现**：Ubuntu 22.04 + ROS 2 Humble；`docker/make run-interactive` 或 `setup.sh` + `run_sim.py`（细节见 [sources/repos/mighty.md](../../sources/repos/mighty.md)）。
+
+## 源码运行时序图
+
+入口：仿真统一启动 `python3 src/mighty/scripts/run_sim.py --mode interactive -s ~/code/mighty_ws/install/setup.bash`（或 `--mode gazebo`），单机规划与仿真节点由 `launch/onboard_mighty.launch.py` 拉起。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant CLI as scripts/run_sim.py
+  participant Node as mighty_node.cpp MIGHTY_NODE
+  participant Core as mighty.cpp MIGHTY
+  participant HGP as hgp_manager.cpp HGPManager
+  participant Solver as lbfgs_solver.cpp SolverLBFGS
+  participant Sim as fake_sim.cpp FakeSim
+
+  CLI->>Node: 通过 onboard_mighty.launch.py 启动规划节点与 FakeSim
+  Sim->>Node: stateCallback 接收 state 初始化位姿并复位 timer_goal_
+  Node->>Core: mapCallback 调用 updateMap 且 occupancyMapCallback 调用 updateOccupancyMap 更新地图
+  Node->>Core: terminalGoalCallbackImpl 写入 G_term 并触发 timer_replanning_
+  loop replanCallback 重规划周期
+    Node->>Core: 调用 MIGHTY::replan 执行全局前端与局部样条重规划
+    Core->>HGP: generateGlobalPath 调用 setupHGPPlanner 与 solveHGP
+    HGP-->>Core: 返回前端路径 global_path 并经 getSafeCorridor 构建安全走廊
+    Core->>Solver: prepareSolverForReplan 打包五次 Hermite 决策向量 z0
+    Solver->>Solver: optimize 调用 evaluateObjectiveAndGradientFused 执行 L-BFGS
+    Solver-->>Core: reconstructPVATCPopt 导出设定点并经 appendToPlan 更新 plan_
+    Node->>Node: publishOwnTraj 共享 /trajs 且 publishTrajectory 发布 /trajectory
+  end
+  Node->>Sim: timer_goal_ 触发 publishGoal 读取 getNextGoal 下发 /goal 设定点
+  Sim->>Sim: goalCallback 解算推力姿态并在 pubCallback 更新 state 与 Gazebo 位姿
+```
+
+图依据：`mit-acl/mighty@a21dcd5`（2026-12-07 核对），通读了 `README.md`、`scripts/run_sim.py`、`launch/onboard_mighty.launch.py`、`launch/base_mighty.launch.py`、`src/mighty/mighty_node.cpp`、`src/mighty/mighty.cpp`、`src/hgp/hgp_manager.cpp`、`src/mighty/lbfgs_solver.cpp` 与 `src/mighty/fake_sim.cpp`；未构建 ROS 2 工作区或运行 Gazebo / FakeSim 仿真（本规划器无预训练权重下载项）。
 
 ## 工程实践
 

@@ -7,7 +7,7 @@ tags:
   - flow-matching
   - manipulation
 status: complete
-updated: 2026-11-30
+updated: 2026-12-07
 summary: π₀（Pi-Zero）通用机器人动作策略的方法架构、条件流匹配连续动作生成机制、家族变体路线及 openpi 工程落地边界。
 sources:
   - ../../sources/papers/pi0_arxiv_2410_24164.md
@@ -108,6 +108,39 @@ flowchart TD
 | **π₀.₅ + [Knowledge Insulation](../entities/paper-knowledge-insulation.md)** | VLM 同时预测高阶语义/FAST 动作，Action Expert 连续出动作 | `stop_gradient` 阻断流匹配损失反传进 VLM 权重 | 兼顾多任务开放世界泛化、保留 VLM 高级语义与连续低层精度 |
 | **工程强化后继（[χ₀ / Kai0](../entities/paper-kai0.md)、[π₀.₇](pi07-policy.md) 等）** | 复用 π₀/π₀.₅ 流匹配主干，叠加阶段优势加权、Model Arithmetic 与 RTC | 面向真机稳健性的微调调度、DAgger 纠错与时间平滑控制 | 把基础策略从“能演示成功”推进到长程高鲁棒真机闭环 |
 | **纯视觉 [Diffusion Policy](diffusion-policy.md)** | UNet / Transformer DDIM 去噪（无大型 VLM 骨干） | 从零训练轻量视觉编码器 | 单一固定工作台、小样本从零起步（无多模态语言泛化需求） |
+
+## 源码运行时序图
+
+入口命令（先起策略服务，再由机器人 / 仿真客户端连接）：`uv run scripts/serve_policy.py policy:checkpoint --policy.config=pi0_aloha_sim --policy.dir=gs://openpi-assets/checkpoints/pi0_aloha_sim`，客户端例如 `python examples/aloha_sim/main.py`。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as scripts/serve_policy.py
+    participant PC as policy_config.create_trained_policy
+    participant SRV as WebsocketPolicyServer
+    participant CLI2 as examples/aloha_sim/main.py
+    participant POL as policies/policy.py Policy
+    participant M as models/pi0.py Pi0
+
+    CLI->>PC: main 经 create_policy 调用 get_config 取 pi0_aloha_sim 配置
+    PC->>PC: 载入 params 与 checkpoint/assets 的 norm stats 并组装输入输出 transforms
+    PC-->>CLI: 返回 Policy
+    CLI->>SRV: WebsocketPolicyServer 加 serve_forever 监听 8000 端口
+    CLI2->>SRV: WebsocketClientPolicy 连接并收取 metadata
+    loop 每 50 Hz 控制步 由 ActionChunkBroker 每 action_horizon 步才真正请求一次
+        CLI2->>SRV: msgpack 打包 images state prompt 发送
+        SRV->>POL: _handler 调用 policy.infer
+        POL->>POL: 输入 transforms 与 Normalize 并加 batch 维
+        POL->>M: sample_actions num_steps 默认 10
+        M->>M: embed_prefix 填充图像与语言 KV cache 后从 t=1 到 t=0 欧拉积分 embed_suffix 与 action_out_proj 得 v_t
+        M-->>POL: 返回 50 步动作块
+        POL-->>SRV: Unnormalize 与输出 transforms 后返回 actions
+        SRV-->>CLI2: msgpack 回传 actions 与 server_timing
+    end
+```
+
+图依据：`Physical-Intelligence/openpi@215abfb`（2026-12-07 核对），通读了 `README.md` 的训练与服务命令、`scripts/serve_policy.py`、`src/openpi/policies/policy_config.py`、`policy.py`、`src/openpi/serving/websocket_policy_server.py`、`src/openpi/models/pi0.py` 的 `sample_actions`，以及 `examples/aloha_sim/main.py` 与 `openpi_client` 的 `ActionChunkBroker` 和 `WebsocketClientPolicy`。未下载权重、未运行训练或推理。
 
 ## 工程实践
 

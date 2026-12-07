@@ -11,7 +11,7 @@ tags:
   - berkeley
   - cmu
 status: complete
-updated: 2026-11-25
+updated: 2026-12-07
 original:
   - ../../sources/papers/rma_arxiv_2107_04034.md
 arxiv: "2107.04034"
@@ -131,6 +131,43 @@ flowchart TB
 | [antonilo/rl_locomotion](https://github.com/antonilo/rl_locomotion) | **RaiSim** + `raisimGymTorch`；`rsg_a1_task` 环境；~4K iter 训练；亦用于 **CMS（ICRA 2023）** 特权阶段 |
 | [vision_locomotion](https://github.com/antonilo/vision_locomotion) | 同作者 **真机视觉** 部署栈（与本文代码分工） |
 | Isaac / legged_gym 生态 | 后续 Extreme Parkour 等走 **Isaac Gym** 栈，但 **ROA / 历史估计** 思路同源 |
+
+## 源码运行时序图
+
+官方仓库 [antonilo/rl_locomotion](https://github.com/antonilo/rl_locomotion) 是 RMA 在 RaiSim 上的改版训练栈（服务 CMS 论文，Phase 2 为 DAgger 式历史编码器蒸馏，与原文 RMA 并非逐行一致）。入口命令：`cd raisimGymTorch/env/envs/rsg_a1_task && python runner.py --name random --gpu 1 --exptid 1`（特权策略），再 `cd ../dagger_a1 && python dagger.py --name cms_dagger --exptid 1 --loadpth ../../../../data/rsg_a1_task/EXPT_ID --loadid PRIV_POLICY_ID --gpu 1`（历史编码器蒸馏）。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 用户命令行
+  participant R as runner.py
+  participant V as RaisimGymVecEnv
+  participant P as ppo.PPO
+  participant D as dagger.py
+  participant T as DaggerTrainer
+  U->>R: python runner.py --name --gpu --exptid
+  R->>V: 读 cfg.yaml 并创建 rsg_a1_task.RaisimGymEnv
+  R->>R: 加载 data/base_policy 的 full_22000.pt 与 Steps_Expert 作演示策略
+  loop 每次迭代 n_steps
+    R->>V: observe 取观测
+    R->>P: ppo.observe 采样动作
+    R->>V: step 动作 返回 reward 与 dones
+    R->>P: ppo.step 存入 storage
+  end
+  R->>P: ppo.update 按 rl_coeff 混合 PPO 与模仿损失
+  R->>R: 保存 full_N.pt 与 policy_N.pt 及 mean var csv
+  U->>D: python dagger.py --loadpth --loadid
+  D->>T: DaggerExpert 载入 policy_N.pt 冻结 prop_encoder 与 geom_encoder
+  loop 每次迭代 n_steps
+    D->>T: dagger.observe 由 StateHistoryEncoder 与 MLP 给出学生动作
+    D->>V: step 学生动作
+    D->>T: dagger.step 存特权观测与专家 latent
+  end
+  D->>T: dagger.update 对专家 latent 做 MSE 回归
+  D->>D: 保存 prop_encoder_N.pt 与 mlp_N.pt
+```
+
+图依据：`antonilo/rl_locomotion@f71db81`（2026-12-07 核对），通读了 README、`env/envs/rsg_a1_task/runner.py`、`env/envs/dagger_a1/dagger.py`、`algo/ppo/dagger.py`、`algo/ppo/module.py`（`StateHistoryEncoder`）及 `ppo.py` 的 `rl_coeff` 相关部分，并核对了 `Environment.hpp` 中 `step` 与 `setPdTarget` / `world_->integrate()` 的位置；未安装 RaiSim、未运行训练，真机部署位于另一仓库 `antonilo/vision_locomotion`，未阅读，故图中不画。
 
 ## 结论
 

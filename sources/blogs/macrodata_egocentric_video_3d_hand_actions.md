@@ -10,12 +10,14 @@
 - **作者/机构：** Macrodata Labs
 - **发布日期：** 2026-08-06
 - **入库日期：** 2026-08-07
+- **核对范围：** 通读官方博客全文（<https://macrodata.co/blog/turning-egocentric-video-into-3d-hand-actions>，40 min read，覆盖 TL;DR、Why egocentric video、Action targets / Trajectory representation / World-space fusion、HOT3D 与 Action MPJPE 定义、HaWoR 基线与运行剖析、Part 1–4 消融实验、Final system、Shapley 误差归因、客户部署失败模式与参考文献）；并核对文首注明的 2026-11-10 后续更新链接（MacroHands）。
+- **通读：** 已完成
 - **一句话说明：** 用 **RGB-only** 开源组件管线把 egocentric 视频变成 **度量世界系双手 21 关节轨迹**（可作机器人动作监督）；在 10 段 HOT3D Aria episode 上以 **Action MPJPE** + ≥75% 直接覆盖 + ≥15 FPS@H100 为门槛，最终 **52.04 mm / 81.23% / 15.53 FPS**。
 
-## 开源状态（步骤 2.5）
+## 开源状态（步骤 2.5，2026-12-07 复核）
 
-- **博客配方：** **部分可复现** — 组件均为公开上游（WiLoR、HaWoR、VGGT-Omega 等），但 Macrodata **未**发布其端到端编排仓与专有检测器。
-- **产品侧：** **确认未开源** — 文中声明另有 proprietary hand-tracking；入口为 Contact / 免费样例标注。详见 [macrodata-co.md](../sites/macrodata-co.md)。
+- **博客配方：** **部分可复现** — 组件均为公开上游（WiLoR、HaWoR、VGGT-Omega 等），但 Macrodata **未**发布其端到端编排仓与专有检测器；GitHub 组织 `macrodata-labs` 仅公开数据框架 `refiner` 等通用工具。
+- **产品侧：** **确认未开源** — 文中声明另有 proprietary hand-tracking（后续于 2026-11-10 发布专有模型家族 **MacroHands** 的 Mono/Stereo 评测博客）；入口为 Contact / 免费样例标注。详见 [macrodata-co.md](../sites/macrodata-co.md)。
 
 ## 核心摘录
 

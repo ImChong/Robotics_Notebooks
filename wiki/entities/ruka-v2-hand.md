@@ -3,7 +3,7 @@
 type: entity
 tags: [manipulation, dexterous-hand, hardware, open-source, tendon-driven, teleoperation, imitation-learning, nyu]
 status: complete
-updated: 2026-11-15
+updated: 2026-12-07
 related:
   - ../tasks/manipulation.md
   - ../tasks/teleoperation.md
@@ -81,6 +81,38 @@ flowchart LR
 - **遥操作：** **OpenTeach** + **Oculus VR**；Franka 臂末端轨迹由 OpenTeach IK，手部经上述控制器。
 - **模仿学习：** **BAKU**；观测 **23D proprio**（7 臂 + 16 手）+ 固定相机 **RGB**；收集时对关节加噪声以包含 **恢复行为**。
 - **安装：** `git clone --recurse-submodules` → Conda `ruka_hand` → `pip install -e .`（详见 [sources/repos/ruka-v2.md](../../sources/repos/ruka-v2.md)）。
+
+## 源码运行时序图
+
+入口：电机标定 `python calibrate_motors.py --hand-type <left|right>`；回零测试 `python scripts/reset_motors.py --hand_type <right|left>`；MediaPipe 遥操作 `python teleop_mediapipe.py`（Oculus VR 遥操作控制器见 `ruka_hand/control/controller_retarget.py`）。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Cal as calibrate_motors.py HandCalibrator
+  participant MP as teleop_mediapipe.py main
+  participant Handler as DexRukav2Handler
+  participant Retarget as dex_retargeting 与 PyBullet
+  participant Hand as ruka_hand.control.hand Hand
+  participant DXL as DynamixelClient 串口总线
+
+  Cal->>Hand: 初始化 Hand 并连接 USB_PORTS 对应串口
+  Hand->>DXL: 配置电流位置混合模式 5、PID 增益并使能扭矩
+  Cal->>DXL: 逐个电机键盘微调并保存 curl_limits 标定文件
+  MP->>Handler: 实例化 DexRukav2Handler 并加载标定限位
+  Handler->>Retarget: 读取 dex_retarget.yml 与 robot.urdf 建立手掌坐标系
+  loop 60 Hz 遥操作循环
+    MP->>MP: cv2 采集图像并由 MediaPipe Hands 提取 21 点世界坐标
+    MP->>Handler: 调用 get_command 传入 3D 关键点
+    Handler->>Retarget: 计算腕部姿态角并调用 retarget 优化指关节角
+    Handler->>Handler: compute_motor_pos 将关节角线性映射至张紧与弯曲限位
+    Handler-->>MP: 返回限幅后的 16 维目标电机位置
+    MP->>Hand: 读取当前位置并经 move_to_pos 线性插值轨迹
+    Hand->>DXL: 调用 set_pos 向 Dynamixel 电机下发目标位置
+  end
+```
+
+图依据：`ruka-hand-v2/RUKA-v2@f198188`（2026-12-07 核对），通读了 `README.md`、`calibrate_motors.py`、`scripts/reset_motors.py`、`teleop_mediapipe.py`、`retargeting/dex_retarget_controller_mp.py`、`ruka_hand/control/controller_retarget.py`、`ruka_hand/control/hand.py`、`ruka_hand/utils/trajectory.py`、`ruka_hand/utils/dynamixel_util.py` 与 `assets/dex_retarget.yml`；未连接 Dynamixel 硬件或运行实机与子模块（`franka-teach-single`、`franka-teach-bimanual`、`BAKU`）。
 
 ## 工程实践
 - **复刻路径**：仓库为 `ruka-hand-v2`（与 v1 独立）；`git clone --recurse-submodules`，Conda 环境 `ruka_hand`，`pip install -e .`，另需 3D 打印与腱张紧经验。

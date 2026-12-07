@@ -9,10 +9,14 @@
 - **论文：** https://arxiv.org/abs/2605.03269
 - **项目页：** https://rlwrld.ai/rldx-1
 - **模型集合：** https://huggingface.co/collections/RLWRLD/rldx-1
+- **v1.1 模型集合：** https://huggingface.co/collections/RLWRLD/rldx-11
 - **Stars / Forks：** ~131 / 0（2026-05，以 GitHub 页面为准）
 - **入库日期：** 2026-05-11
+- **复核日期：** 2026-12-07（核对 `RLWRLD/RLDX-1@021f776` / `v1.1.0`）
+- **核对范围：** `RLWRLD/RLDX-1@021f776`（`v1.1.0`）的 `README.md`、`docs/architecture.md`、`docs/training.md`、`docs/inference_server.md`、`docs/optimization.md`、`docs/evaluation.md`，以及 `rldx/experiment/launch_train.py`、`rldx/model/core/rldx.py`、`rldx/eval/run_rldx_server.py`、`rldx/serving/policy.py` 核心源码。
+- **通读：** 已完成
 - **一句话说明：** 面向类人灵巧操作的 Vision-Language-Action（VLA）开源实现，在 Qwen3-VL 与 GR00T N1.7 训练范式之上引入 MSAT 动作头、运动感知 / 长时记忆 / 物理传感三能力与三阶段训练，并配套图捕获与 RTC 的低延迟推理栈。
-- **沉淀到 wiki：** [RLDX-1](../../wiki/entities/rldx-1.md)
+- **沉淀到 wiki：** [RLDX-1](../../wiki/entities/rldx-1.md) · [论文归档](../papers/rldx_1_arxiv_2605_03269.md)
 
 ---
 
@@ -53,11 +57,13 @@
 
 | 维度 | 要点 |
 |------|------|
-| 环境 | Python 3.10、CUDA 12.x、`uv` 包管理 |
-| 数据 | LeRobot v2.1；`EmbodimentTag` 选择 per-robot MLP 槽位 |
-| 训练 CLI | `rldx/experiment/launch_train.py`，`--use-memory` / `--use-motion` / `--use-physics` 等开关 |
-| 推理 | `RLDXPolicy` 进程内；`run_rldx_server.py` ZeroMQ；`--compile`、`--rtc-inference-mode` |
-| 许可证 | 代码 Apache 2.0；权重为 RLWRLD 非商用许可（见 HF 上各 checkpoint） |
+| 环境 | Python 3.10、CUDA 12.x、`uv` 包管理；训练与仿真环境按进程隔离（`torch==2.7 + flash-attn` vs `mujoco/robosuite`） |
+| 数据 | LeRobot v2.1 + 必需的 `meta/modality.json`（切片 `state`/`action` 与映射视频键）；`EmbodimentTag` 选择 36 个 per-robot MLP 槽位（`max_state_dim=64`, `max_action_dim=64`） |
+| 模型规模 | 6.6B 参数（基础版，bf16）或 7.8B 参数（开启 memory + motion + physics）；MSAT 默认 4 层 Double/TripleStreamBlock + 8 层 SingleStreamBlock（24 头 × 64 维，`output_dim=1024`，SwiGLU 隐藏宽度 10922 在 v1.1 加载时零填充至 10928 对齐 Tensor Core） |
+| 训练 CLI | `rldx/experiment/launch_train.py`（`tyro` 子命令：`data:paths`/`data:mix`、`memory:on`、`motion:on`、`physics:on`、`action-model-lora:on`、`backbone-lora:on`） |
+| 推理与 RTC | `RLDXPolicy`/`RLDXMemoryPolicy`（`rldx.serving.policy.load_policy`）；`run_rldx_server.py` ZeroMQ REP；`--runtime-profile`（`compile`/`eager`/`any:bf16`/`any:fp8`/`thor:nvfp4*`/`gb10:nvfp4*`）；`rtc:guided` 或 `rtc:trained`（与 memory 检查点互斥） |
+| v1.1 演进 | `v1.1.0` 新增 `mask_padded_action_dims=True`（低自由度抖动降 33%–57%）、宿主侧输入规划（`rldx/planner/`）、异步 H2D 传输（`rldx/transport/`）、选择性视频解码、微批路由与 FP8/NVFP4 量化（RTX 5090 推理降至 20.2 ms，训练吞吐 2.27×） |
+| 许可证与边界 | 代码 Apache 2.0；权重为 RLWRLD 非商用许可；论文中的 ALLEX/FR3 自采传感器数据集与合成数据生成管线脚本未随仓库公开 |
 
 ---
 

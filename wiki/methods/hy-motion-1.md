@@ -2,7 +2,7 @@
 type: method
 tags: [human-motion, text-to-motion, flow-matching, diffusion-transformer, smpl-h, preference-optimization, digital-human]
 status: complete
-updated: 2026-11-20
+updated: 2026-12-07
 related:
   - ./diffusion-motion-generation.md
   - ./dart-control.md
@@ -130,6 +130,42 @@ flowchart TB
   GRPO -->|"结构化 prompt\n+ 期望时长"| DIT
   FM --> OUT["SMPL-H 运动序列"]
 ```
+
+## 源码运行时序图
+
+官方推理入口命令：`python3 local_infer.py --model_path ckpts/tencent/HY-Motion-1.0`（可加 `--device_ids 0,1 --input_text_dir examples/example_prompts/`）。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant CLI as local_infer.py main
+  participant RT as T2MRuntime
+  participant PR as PromptRewriter
+  participant PL as MotionFlowMatching
+  participant TE as HYTextModel
+  participant DiT as motion_transformer
+  participant OUT as save_visualization_data 与 SMPLH2WoodFBX
+
+  CLI->>RT: 读取 config.yml 与 latest.ckpt 并构造 T2MRuntime
+  RT->>PL: load_object 构建 pipeline 并 load_in_demo 载入权重与文本编码器
+  CLI->>CLI: process_input_file 解析 json 或 txt 为任务列表并用线程池并发
+  loop 每条 prompt
+    opt 未同时关闭改写与时长估计
+      CLI->>RT: rewrite_text_and_infer_time
+      RT->>PR: rewrite_prompt_and_infer_time 返回时长与 short_caption
+    end
+    CLI->>RT: generate_motion 传入文本 种子列表 时长 cfg_scale
+    RT->>PL: generate 并在 _acquire_pipeline 占用的 GPU 上执行
+    PL->>TE: encode_text 得到句向量与 LLM 上下文特征
+    PL->>DiT: torchdiffeq.odeint 积分速度场 每步带 CFG 无条件与条件两路
+    DiT-->>PL: 末态隐变量 经反归一化与 _decode_o6dp 解码为 SMPL-H 运动
+    RT->>OUT: save_visualization_data 落盘 npz 与元信息
+    OUT-->>CLI: 装有 FBX SDK 时 convert_npz_to_fbx 导出 fbx 与 txt
+  end
+  CLI->>CLI: save_batch_results 写出汇总结果
+```
+
+图依据：`Tencent-Hunyuan/HY-Motion-1.0@c71ea6c`（2026-12-07 核对），通读了 `README.md` 运行步骤、`local_infer.py`、`hymotion/utils/t2m_runtime.py`、`hymotion/pipeline/motion_diffusion.py` 的 `load_in_demo` / `encode_text` / `generate`，以及 `hymotion/prompt_engineering/prompt_rewrite.py` 的 `rewrite_prompt_and_infer_time`。未下载权重、未实际运行。
 
 ## 工程实践
 

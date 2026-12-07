@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, humanoid, loco-manipulation, visual-rl, sim2real, hierarchical-control, teacher-student, dagger, ppo, keypoint-tracking, depth, humanoid-paper-notebooks, stanford]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-07
 original:
   - ../../sources/papers/humanoid_pnb_visualmimic.md
   - ../../sources/papers/visualmimic_arxiv_2509_20322.md
@@ -151,6 +151,38 @@ flowchart TB
 - **深度而非 RGB：** 学生策略依赖 **depth**；更换传感模态需重新做 visual gap 处理，与 [VIRAL](./paper-viral-humanoid-visual-sim2real.md) 的 RGB 大规模蒸馏路线不同。
 - **低层先验边界：** HMS clip 假设高层探索应留在人类动作统计内；极端非人形接触策略可能被抑制。
 - **代码未全开源：** 截至入库日仅 Sim2Sim + checkpoint；复现完整训练链需等待后续发布。
+
+## 源码运行时序图
+
+入口命令（官方仅开源 Sim2Sim 推理管线，README 写 `--task`，代码实际参数为 `--task_name`）：`cd sim2sim && python sim2sim.py --task_name kick_ball`（可选 `kick_box` / `push_box` / `lift_box`，加 `--record_video` 录制 mp4）。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant CLI as sim2sim.py main_sim
+  participant Ctl as RealTimePolicyController
+  participant Pol as TorchScript 策略 checkpoints
+  participant Cam as update_depth_buffer
+  participant Mj as MuJoCo MjModel MjData
+  participant View as mujoco.viewer 被动窗口
+  CLI->>Ctl: 按 task_name 构造控制器
+  Ctl->>Pol: torch.jit.load checkpoints/task_name.pt
+  Ctl->>Mj: 加载 asset/g1/task_name.xml 并设 timestep 0.001
+  Ctl->>View: launch_passive 并 reset 到默认状态
+  loop 每个仿真步 1 kHz
+    Ctl->>Mj: extract_data 读关节位姿 速度 与 IMU 传感器
+    Ctl->>Cam: 每 5 步渲染 d435_camera 深度并缩放到 80x45
+    Cam-->>Ctl: 返回 2 帧深度缓冲 取最新一帧
+    opt 每 20 步 即 50 Hz 策略步
+      Ctl->>Pol: 拼接 深度 + 高层本体历史 + 低层本体历史 前向
+      Pol-->>Ctl: 输出 18 维高层关键点命令 + 23 维低层关节动作
+    end
+    Ctl->>Mj: 低层动作 x0.5 + 默认姿态 经 PD 算力矩并截断 写入 data.ctrl 后 mj_step
+  end
+  Ctl->>View: sync 相机跟随 pelvis 并可写 mp4
+```
+
+图依据：`visualmimic/VisualMimic@57643cc`（2026-12-07 核对），通读了 `README.md` 与唯一的代码文件 `sim2sim/sim2sim.py`（`RealTimePolicyController`、`update_depth_buffer`、`process_depth_image`），并核对了仓库文件清单（含 `checkpoints/*.pt` 与 `asset/g1/*.xml`）。仓库未含低层 / 高层训练代码与 Sim2Real 管线（README Release Progress 未勾选），故图只描绘 Sim2Sim 推理；本次未下载运行权重，部署于真机的路径不在此图内。
 
 ## 工程实践
 

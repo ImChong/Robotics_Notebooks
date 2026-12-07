@@ -3,7 +3,7 @@ type: method
 tags: [egocentric, hand-pose, 3d-vision, data-engine, manipulation, imitation-learning, vla, macrodata, wilor, hawor]
 title: Macrodata Egocentric Hand-Action Pipeline
 summary: "Macrodata Labs 工程博客给出的 RGB-only 开源配方：保守 WiLoR 检测 + 时序 HaWoR 手重建 + 窗口化 VGGT-Omega 度量相机轨迹与窄后处理，把 egocentric 视频变成世界系 21 关节度量手轨迹；HOT3D Action MPJPE 52.04 mm、81.23% 覆盖、15.53 FPS@H100。"
-updated: 2026-09-28
+updated: 2026-12-07
 status: complete
 related:
   - ./wilor.md
@@ -27,6 +27,9 @@ sources:
   - ../../sources/repos/hawor.md
   - ../../sources/repos/wilor.md
   - ../../sources/papers/hand_visibility_detector_arxiv_2608_11574.md
+original:
+  - ../../sources/blogs/macrodata_egocentric_video_3d_hand_actions.md
+  - ../../sources/sites/macrodata-co.md
 ---
 
 # Macrodata Egocentric Hand-Action Pipeline
@@ -53,8 +56,19 @@ sources:
 ## 为什么重要
 
 - **填「像素多、动作少」的缺口：** 遥操作给干净 state–action，但难扩到 \(10^7\)–\(10^8\) h 量级 egocentric 语料；要把人视频当监督，必须先恢复 **度量手运动** 并去掉 **头动混入手动**。
-- **把开源栈放到同一工程标尺上：** 不只报单帧手姿态，而用 **Action MPJPE + 覆盖 + 吞吐** 同时卡质量与成本（约 ≤2 H100·h / 视频小时）。
+- **把开源栈放到同一工程标尺上：** 不只报单帧手姿态，而用 **Action MPJPE + 覆盖 + 吞吐** 同时卡质量与成本（30 FPS 视频对应 ≤2 H100·h / 视频小时、约 <$10/h）。
 - **误差诊断可行动：** Shapley 归因显示剩余误差主要由 **相机系手（尤其腕深）** 贡献，而非相机轨迹——指导下一步该换检测/手模型还是几何模块。
+
+## 核心原理
+
+- **输入与输出：** 输入单目 egocentric RGB 视频（如有内参标定则利用，推理不使用实测深度、LiDAR、双目或 IMU）；输出固定共享世界系下每手 **21 个度量 3D 关节**（1 腕 + 20 指），并按起始帧 \(t\) 切片为 **1 秒未来 action chunk**（变回 \(t\) 时刻相机系以对齐 VLA 策略接口）。
+- **世界系融合（解耦头动与手动）：** 先分别估计相机系手部关节 \(\mathbf p^C_{t,h,j}\)（时序 HaWoR 预测腕位姿、MANO 形状与指姿后经前向运动学解码）与度量相机外参 \((R^{C\to W}_t, \mathbf t^{C\to W}_t)\)，再统一映射到首帧定义的共享世界系：
+  \[\mathbf p^W_{t,h,j} = R^{C\to W}_t \mathbf p^C_{t,h,j} + \mathbf t^{C\to W}_t\]
+- **Action MPJPE 评测标尺：** 对每个合格起点–手对 \((t,h)\in\mathcal C\)，将预测与真值的未来 1 秒轨迹分别锚定到各自 \(t\) 时刻相机系，**不做 Procrustes 对齐或尺度归一化**，直接在可见未来帧 \(\mathcal V_{t,h}\) 与 21 关节上求平均欧氏距离（mm）：
+  \[E_{\mathrm{action}} = \operatorname*{mean}_{(t,h)\in\mathcal C}\left[\operatorname*{mean}_{i\in\mathcal V_{t,h},\, j\in\{1,\ldots,21\}} \|\hat{\mathbf p}_{t,h,i,j} - \mathbf p_{t,h,i,j}\|_2\right]\]
+  缺失帧先按分段线性插值 / 首尾边界外推填密后再算分，确保「只报简单帧」不会拉高覆盖外误差。
+- **窗口化 VGGT-Omega 的 depth-derived \(\mathrm{Sim}(3)\) 拼接：** 顺序 SLAM（DROID-SLAM + Metric3D）占基线 **61.7%** 耗时；改用前馈 VGGT-Omega 以 **200 帧窗 / 40 帧重叠 / 416 px** 分窗推理。对相邻窗 \(A,B\) 的重叠帧，利用各自预测深度与内参反投影得到配对 3D 场景点，拟合均匀尺度相似变换 \(\mathrm{Sim}(3)\)（\(s,\mathbf R,\mathbf q\)）将 \(B\) 变换至 \(A\) 坐标系，并在重叠帧做线性融合。
+- **保持 2D 投影不变的窄后处理：** (1) 对相机平移做 3 帧二项滤波 \(\tilde{\mathbf c}_t = (\mathbf c_{t-1} + 2\mathbf c_t + \mathbf c_{t+1})/4\)（旋转不变）；(2) 按 clip 均值骨长做 \(\pm 3.5\%\) 有界缩放，并沿原相机射线同步调整腕深以保持物理投影一致；(3) 沿原相机射线优化每条连续轨迹的腕深，平衡「贴近 HaWoR 原始预测（由归一化至 \([0.5, 1.5]\) 后取 8 次方的检测置信度加权）」与「世界系三帧二阶差分加速度惩罚（\(\lambda=0.2\)）」，不改变 2D 重投影与手指屈伸。
 
 ## 主要技术路线
 
@@ -97,6 +111,10 @@ flowchart TB
 | 缺口填充 | learned motion infiller | 导出保留显式缺失；评测用线性插值 |
 | 后处理 | — | 相机平移轻滤波 + 骨长/腕深窄修正；**拒**关节平滑 |
 
+## 源码运行时序图
+
+**不适用**：本页主体是 Macrodata Labs 博客给出的「WiLoR 检测 + HaWoR 手重建 + 窗口化 VGGT-Omega 拼接 + 窄后处理」组合配方，而 Macrodata 自家端到端编排仓、专有检测器与权重均未开源（见 [sources/sites/macrodata-co.md](../../sources/sites/macrodata-co.md)），不存在可对照的官方入口。核对上游组件仓库：`ThunderVVV/HaWoR@66c7d41` 的入口是 `python demo.py --video_path ./example/video_0.mp4 --vis_mode world`，内部仍用 masked DROID-SLAM 做相机轨迹，`rolpotamias/WiLoR@fcb9113` 只是检测与单帧重建 `demo.py`；两仓（2026-12-07 核对，grep 全部 `.py` 与 `.md`）均无 VGGT-Omega 窗口化、depth-derived Sim(3) 拼接与投影一致后处理的实现，因此画任何「本页配方」的源码时序图都会臆造调用关系。各上游组件的运行入口见 [HaWoR 源码归档](../../sources/repos/hawor.md) 与 [WiLoR](./wilor.md)。
+
 ## 工程实践
 
 ### 端到端数字（10× HOT3D Aria episode）
@@ -111,28 +129,29 @@ flowchart TB
 
 ### 关键旋钮（博客消融摘要）
 
-- **几何窗：** 更长窗 / 更大重叠持续降 Action MPJPE；选定 200/40 仍清 15 FPS。
-- **检测阈值：** 并非越严越好——过高覆盖掉线，过低引入坏框；0.75 为质量–覆盖拐点。
-- **激进 tracker（ByteTrack/SAM2 等）：** 覆盖↑但难帧进入 HaWoR 后 3D 误差↑，前沿不优于保守规则。
-- **后处理原则：** 只改 **不破坏 2D 投影** 的量（尺度/射线深度/相机平移）；直接关节平滑会「抹掉真运动」。
+- **几何窗与拼接：** 30 帧重叠下，Camera-center `Sim(3)` 会崩到 125.46 mm，而 **depth-derived `Sim(3)`** + 线性融合降至 62.96 mm（`SE(3)` 为 66.78 mm；只保前窗为 66.92 mm）。扩大窗长/重叠（60→200 帧、30→40 重叠）并把输入桶调到 416 px 后，相机阶段降至 **55.60 mm**（仍 ≥15 FPS）。
+- **检测阈值与短间隙：** 并非越严越好——阈值 0.80 覆盖掉至 70.87%（误差升至 57.69 mm），0.25 引入过多坏框（61.44 mm）；**0.75** 为拐点（53.75 mm / 78.71%）。同侧 ≤4 帧间隙内按线性插值框 IoU ≥ **0.20** 放行 0.10–0.75 提议，将覆盖拉回 **81.23%** 且误差略降至 53.7503 mm。
+- **激进 tracker（ByteTrack / BoT-SORT / SAM2 / EdgeTAM）：** 覆盖虽可升至 83.7%–84.4%，但难帧进入 HaWoR 后 3D 误差反而退化至 54.35–54.61 mm，前沿不优于保守规则。
+- **后处理（45 组消融）：** 直接对关节做均值/高斯平滑会把加速度误差降到 4.90 mm/frame²，却抬高 Action MPJPE（53.70 → 54.02–54.66 mm）；仅对 **不破坏 2D 投影** 的量（3 帧相机二项滤波 + clip 均值骨长 ±3.5% + 射线腕深 \(\lambda=0.2\)）做窄修正，Action MPJPE 降至 **52.07 mm**、加速度误差降至 **7.22 mm/frame²**。
 
 ### 开源与产品边界
 
-| 层级 | 状态（截至 2026-08-07） |
+| 层级 | 状态（2026-12-07 复核） |
 |------|------------------------|
 | 博客公开的组件配方 | **可按上游复现**（WiLoR / [HaWoR](../../sources/repos/hawor.md) / VGGT-Omega 等） |
-| Macrodata 端到端编排仓 / 专有检测 | **确认未开源**；官网 [Contact](https://macrodata.co/contact) / 免费样例标注 |
-| 评测数据 | [HOT3D](https://huggingface.co/datasets/projectaria/hot3d)（非 Macrodata 资产） |
+| Macrodata 端到端编排仓 / 专有模型 | **确认未开源**；后续于 2026-11-10 推出闭源托管模型 **MacroHands**（Mono/Stereo），GitHub 组织仅公开通用框架 `refiner`，仍通过 [Contact](https://macrodata.co/contact) / 免费样例标注提供服务 |
+| 评测数据 | [HOT3D](https://huggingface.co/datasets/projectaria/hot3d)（非 Macrodata 资产，10 段完整 Aria episode 共 19,350 帧 @30 Hz） |
 
 详情见 [sources/sites/macrodata-co.md](../../sources/sites/macrodata-co.md)。
 
 ## 局限与风险
 
-- **覆盖代价：** 选定配方直接覆盖 **81.23%**，低于原 HaWoR 的 87%——质量换「少报难帧」，部署仍需处理显式缺失。
-- **误差地板在手，不在相机：** 直接子集上相机系手贡献约 **32/39 mm**；深度轴约占 **43%**；大头动时相机误差仍会跳升。
-- **HOT3D ≠ 客户域：** 手套、腕机、非穿戴者手等会使 WiLoR 失效；博客承认为此自研检测器。
+- **覆盖代价：** 选定配方直接覆盖 **81.23%**，低于原 HaWoR 的 87.11%——质量换「少报难帧」，且导出结果保留显式缺失，部署仍需下游策略或插值器处理缺失帧（博客评测显示 HaWoR / EgoInfinity 的 learned infiller 均未稳定优于线性插值）。
+- **误差地板在手，不在相机：** 直接预测子集（总计 39.20 mm）上的 Shapley 归因显示，相机系手预测占 **32.35 mm**（腕平移 18.08 mm、掌/腕朝向 8.71 mm、指关节屈伸 3.58 mm、手尺度 1.98 mm），而相机轨迹仅占 **6.86 mm**；按坐标轴拆解，深度 z 轴贡献 **16.82 mm**（约 **43%**），高于 x（11.52 mm）与 y（10.86 mm）。
+- **大头动与窗边界敏感：** 相机平移 >10 cm 时相机相关误差由 <2 cm 的 5.74 mm 跳升至 **25.09 mm**；旋转 >10° 时由 <2° 的 5.79 mm 升至 **16.50 mm**（跨 VGGT 窗边界本身仅 13.29 mm vs 12.42 mm）。
+- **HOT3D ≠ 客户域：** 手套、腕部相机、非穿戴者手（或赤脚误检）等场景会使 WiLoR 失效；博客承认为此自研专有检测器。
 - **非完整人→机闭环：** 重建轨迹可当 co-embodiment 监督；**本体 retarget / IK / 控制** 未评测。勿与 [EgoScale](./egoscale.md) 的「人数据预训练 VLA」或 [Perceptron Egocentric](../entities/perceptron-egocentric.md) 的「子任务语义分段」混为一谈。
-- **复现风险：** 无官方 Macrodata 编排仓时，窗拼接与后处理细节需严格按博客消融复刻，否则易回到 ~90 mm 的断裂轨迹区。
+- **复现风险：** 无官方 Macrodata 编排仓时，窗拼接与后处理细节需严格按博客消融复刻，否则易回到 ~90.73 mm 的断裂轨迹区。
 
 ## 关联页面
 

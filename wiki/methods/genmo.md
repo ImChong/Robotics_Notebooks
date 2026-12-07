@@ -2,7 +2,7 @@
 type: method
 tags: [human-motion, diffusion, smpl, perception, video-to-control, nvidia]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-07
 related:
   - ../queries/robot-perception-stack-selection-loop.md
   - ./hy-motion-1.md
@@ -147,6 +147,42 @@ flowchart LR
   - 去掉 estimation-guided 2D 监督 → 野外动作生成多样性下降；
   - 去掉 multi-text 注意力 → 多段文本条件下出现时间错位。
 - **鲁棒性**：生成先验在遮挡 / 截断帧上明显提升估计质量，验证「生成 ↔ 估计」双向收益。
+
+## 源码运行时序图
+
+官方多模态推理入口：`python scripts/demo/demo_smpl.py --input_list video1.mp4 "text:a person acting like a monkey" video2.mp4 --ckpt_path inputs/pretrained/gem_smpl.ckpt`（可选 `--static_cam`、`--text_length`、`--no_render`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as demo_smpl.py main
+    participant PRE as demo_utils 预处理
+    participant ASM as assemble_mixed_data
+    participant GEM as gem.gem.GEM
+    participant PIPE as Pipeline
+    participant DIF as GEMDiffusion
+    participant OUT as render_results_mixed
+
+    CLI->>CLI: parse_input_list 解析 mp4 与 text 片段
+    loop 每个视频片段
+        CLI->>PRE: preprocess_video_segment
+        PRE-->>CLI: bbx_xys 与 kp2d 与 HMR2 特征 f_imgseq 与静态相机量
+    end
+    CLI->>PRE: create_text_segment 生成文本片段占位条件
+    CLI->>ASM: 沿时间拼接并生成 has_2d_mask 与 multi_text_data
+    ASM-->>CLI: data 与 segment_info
+    CLI->>GEM: load_model 与 load_pretrained_model 加载 GEM-SMPL 权重
+    CLI->>GEM: run_inference 调用 predict
+    GEM->>GEM: encode_text 编码各文本片段并写入 condition_mask
+    GEM->>PIPE: pipeline.forward
+    PIPE->>DIF: denoiser3d 的 forward_test 做 DDIM 采样
+    DIF-->>PIPE: pred_x 运动向量
+    PIPE-->>GEM: endecoder.decode 得到 SMPL 参数并做静态关节与 IK 后处理
+    GEM-->>CLI: body_params_global 与 body_params_incam
+    CLI->>OUT: 保存 smpl_params.pt 并渲染 1_incam 2_global 3_incam_global_horiz
+```
+
+图依据：`NVlabs/GENMO@16bebf4`（2026-12-07 核对），通读了 `README.md`、`scripts/demo/demo_smpl.py`、`scripts/demo/demo_utils.py`、`gem/gem.py`（`predict`）、`gem/pipeline/gem_pipeline.py`（`forward`）、`gem/network/gem_diffusion.py`（`forward_test`）与 `configs/` 中的目标类；视频片段预处理内部依次为 `detect_and_track`（YOLOv8 检测与跟踪）、`CocoPoseExtractor`（COCO-17 关键点）、`get_image_features`（HMR2 特征）、`get_camera_static`。未下载权重、未实际运行；训练入口 `python scripts/train.py exp=gem_smpl` 未纳入本图。
 
 ## 工程实践
 

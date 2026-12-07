@@ -7,18 +7,20 @@
 - **官方入口：** <https://macrodata.co/>
 - **博客：** <https://macrodata.co/blog>
 - **联系 / 样例标注：** <https://macrodata.co/contact>
-- **Discord：** <https://discord.gg/S8kZtmBR2x>
+- **GitHub / HF / Discord：** <https://github.com/macrodata-labs> · <https://huggingface.co/macrodata> · <https://discord.gg/S8kZtmBR2x>
 - **入库日期：** 2026-08-07
+- **核对范围：** 通读官网主页（<https://macrodata.co/>，含 MacroHands / Subtask Annotation / Face Blurring 三大服务与 FAQ），核查页脚 GitHub 组织 `macrodata-labs`（`refiner`、`vllm`、`vla-toolkit`）及 Hugging Face `macrodata`（`WGO-Bench`、`pnw-subtask-benchmark`、`armnet-subtask-benchmark`），并核对 2026-11-10 MacroHands 博客更新。
+- **通读：** 已完成
 - **一句话说明：** Macrodata Labs 面向机器人学习提供 **具身数据智能**：把机器人与 egocentric 录像转为 **自动 QA、时间戳子任务标注** 与 **度量 3D 手部轨迹**；公开叙事强调「无需新硬件」的 RGB 管线，并对客户样例提供免费试标。
 
-## 开源状态（步骤 2.5，截至 2026-08-07）
+## 开源状态（步骤 2.5，2026-12-07 复核）
 
 | 项 | 结论 |
 |----|------|
-| **公司专有手部跟踪 / 标注产品** | **确认未开源** — 首页与手部博客均引导 **Contact / Talk to us**；明确写明在开源组件评测之外另有 **proprietary hand-tracking** |
-| **工程博客复现基线** | **部分可复现（开源组件组合）** — [Turning Egocentric Video into 3D Hand Actions](https://macrodata.co/blog/turning-egocentric-video-into-3d-hand-actions) 公开评测配方：WiLoR + HaWoR + windowed VGGT-Omega 等；**未**提供 Macrodata 自家完整仓库/权重 |
-| **代码链接** | 项目页 **无** 官方 GitHub / Hugging Face 产品仓；组件需各自上游（见下方） |
-| **数据** | 评测用 [HOT3D](https://huggingface.co/datasets/projectaria/hot3d)（Project Aria / Meta）；非 Macrodata 发布数据集 |
+| **公司专有手部跟踪 / 标注产品** | **确认未开源** — 首页、FAQ 与手部博客均明确以 **fully managed service**（按处理视频小时数计费）交付，提供免费样例试标；专有模型 **MacroHands**（Mono/Stereo）与手部管线均未开源 |
+| **工程博客复现基线** | **部分可复现（开源组件组合）** — [Turning Egocentric Video into 3D Hand Actions](https://macrodata.co/blog/turning-egocentric-video-into-3d-hand-actions) 公开评测配方：WiLoR + HaWoR + windowed VGGT-Omega 等；**未**提供 Macrodata 自家完整手部编排仓库/权重 |
+| **代码与基准链接** | GitHub 组织 [macrodata-labs](https://github.com/macrodata-labs) 公开 `refiner`（ML 大规模数据处理框架）等仓库，Hugging Face [macrodata](https://huggingface.co/macrodata) 公开 `WGO-Bench` 等子任务分割基准；**无**手部 3D 动作提取仓或 MacroHands 权重 |
+| **数据** | 博客手动作评测用 [HOT3D](https://huggingface.co/datasets/projectaria/hot3d)（Project Aria / Meta）；非 Macrodata 发布数据集 |
 
 ## 产品叙事（官网摘要）
 

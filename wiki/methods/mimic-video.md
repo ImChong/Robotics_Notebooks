@@ -2,7 +2,7 @@
 type: method
 tags: [vam, video-action-model, imitation-learning, vla, flow-matching, manipulation, cosmos, inverse-dynamics]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-07
 date: 2026-05-17
 summary: "mimic-video 提出 Video-Action Model（VAM）：用语义–动力学一体的互联网规模视频扩散骨干在潜空间形成视觉计划，再以流匹配动作解码器作逆动力学模型输出机器人动作块，从而把大量样本效率压力从纯 VLA 式静态先验转移到视频表征质量。"
 related:
@@ -114,6 +114,42 @@ flowchart LR
   obs --> dec
   dec --> act
 ```
+
+## 源码运行时序图
+
+官方（mimic 团队）暂未在本页来源中给出可运行仓库，下图依据社区非官方实现 [lucidrains/mimic-video](../../sources/repos/lucidrains_mimic_video.md)：无独立 CLI，入口为 `pip install "mimic-video[libero]"` 后按 README「LIBERO training」运行的 Python 脚本（`LiberoDataset` 加 `MimicVideo` 训练循环），推理调用 `MimicVideo.sample`。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as README训练脚本
+    participant D as LiberoDataset
+    participant M as MimicVideo
+    participant W as CosmosPredictWrapper
+    participant T as 视频DiT transformer
+    participant A as 动作塔 cross_attn与attn层
+
+    U->>D: LiberoDataset(repo_id) 经 snapshot_download 取 LeRobot parquet 与视频
+    D-->>U: get_dataloader 产出 video joint_state actions prompts
+    U->>M: model(**batch) 训练前向
+    M->>W: video_predict_wrapper(video 带 timestep 与 prompts)
+    W->>W: VAE 编码为潜变量 并以 lerp 加噪到随机视频噪声时刻
+    W->>T: transformer(noisy_latents encoder_hidden_states timestep)
+    T-->>W: hook 缓存的第 extract_layer 层隐状态
+    W-->>M: video_hiddens
+    M->>A: 动作 token 与本体 token 对 video_hiddens 做 cross_attn
+    A-->>M: 预测流 pred_flow
+    M-->>U: 流匹配 MSE 损失 loss
+    U->>M: loss.backward 后 optimizer 仅更新 action_parameters
+    loop 推理 sample 的 Euler 步 默认 16 步
+        M->>W: 取 video_hiddens 前缀帧干净 未来帧置最高噪声 sample_flow_trajectory 默认单次前向
+        M->>A: forward(actions time) 得 pred_flow
+        M->>M: denoised 加 delta 乘 pred_flow
+    end
+    M-->>U: 反归一化后的动作块 actions
+```
+
+图依据：`lucidrains/mimic-video@dfb1133`（2026-12-07 核对），通读了 `README.md`、`mimic_video/mimic_video.py`（`forward` / `sample` / `_flow_ode_solve`）、`mimic_video/cosmos_predict.py`（`CosmosPredictWrapper.forward`）与 `mimic_video/libero.py`；未下载权重、未运行，且该 sha 的 `mimic_video/__init__.py` 导入了仓库中未提交的 `mimic_video.q_planning`，直接 `import mimic_video` 可能失败，需以 PyPI 发布版或后续提交为准。
 
 ## 工程实践
 

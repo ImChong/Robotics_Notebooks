@@ -8,19 +8,23 @@
 - **代码：** <https://github.com/Kairos-HomeWorld/HomeWorld>
 - **论文：** <https://arxiv.org/abs/2606.06390>
 - **项目页：** <https://kairos-homeworld.github.io/>
-- **入库日期：** 2026-06-05
-- **一句话说明：** HomeWorld 技术报告与项目入口；项目页与 GitHub 均标注 **代码与数据集 Coming Soon**（ingest 时以 arXiv + 项目页 demo 为主）。
+- **入库日期：** 2026-06-05（2026-12-07 核对 `@8e5ca62` 开源版本）
+- **核对范围：** 通读 `Kairos-HomeWorld/HomeWorld@8e5ca62` 的 `README.md`、`floorplan/inference_qwen3.sh`、`scripts/create_top_view_generation.sh`、`furniture/revise_layout/README.md`、`furniture/room_furnish/README.md`、`object/extract_surface_info.py` 与 `utils/convert_glb_to_usd.py`。
+- **通读：** 已完成
+- **一句话说明：** HomeWorld（ECCV 2026）官方代码与资产入口：含四阶段场景生成脚本、LLaMA-Factory K-D tree 平面图推理包装、Blender 4.5 渲染/USD 导出工具，以及 Hugging Face 上的 FloorPlan 模型/数据与 184 个 `.glb` 家具资产；5K 全屋 3D 数据集暂未在 README 给出下载链接。
 - **沉淀到 wiki：** [HomeWorld（全屋 sim-ready 场景生成）](../../wiki/entities/paper-homeworld-whole-home-scene-generation.md)
 
 ---
 
-## 仓库状态（项目页 / GitHub，ingest 快照）
+## 仓库状态（`@8e5ca62`，2026-12-07 核对）
 
 | 项 | 状态 |
 |----|------|
-| Technical Report | 已发布（arXiv:2606.06390；项目页 mini PDF） |
-| 代码 | Coming Soon |
-| 数据集（300K floorplan + 5K furnished homes） | Coming Soon |
+| Technical Report | 已发布（arXiv:2606.06390；ECCV 2026, pp. 40–58） |
+| 代码 | 已开源（`floorplan/`、`dataset_floorplan_utils/`、`furniture/`、`object/`、`scripts/`、`utils/`） |
+| FloorPlan 模型与数据集 | 已开源（`Wenbo-huggingface/HomeWorld-FloorPlan-Gen`、`Wenbo-huggingface/HomeWorld-Floorplan`） |
+| 家具 GLB 资产库 | 已开源（`Wenbo-huggingface/HouseHold-Assets`，184 个 `.glb`，CC-BY-NC-SA-4.0） |
+| 5K 全屋 furnished 3D 数据集 | README 暂未附下载链接 |
 | 具身交互 demo 视频 | 项目页可播放 / 下载 |
 
 ## 与本仓库知识的关系

@@ -3,8 +3,11 @@
 type: entity
 tags: [paper, vla, humanoid, multi-embodiment, flow-matching, behavior-cloning, reinforcement-learning, manipulation, bimanual, data-curation, sber-robotics, google]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-07
 arxiv: "2602.00919"
+code: "https://github.com/greenvla/GreenVLA"
+original:
+  - ../../sources/papers/greenvla_arxiv_2602_00919.md
 related:
   - ../methods/vla.md
   - ../methods/behavior-cloning.md
@@ -57,18 +60,19 @@ summary: "Green-VLA（arXiv:2602.00919，Sber Robotics Center）五阶段 VLA：
 - **flow-VLA 的 RL 落地：** R2 不直接对 flow 做 PPO/GRPO，而用 **Q 梯度轨迹修正回灌** 与 **初始噪声 actor**——对 [VLA](../methods/vla.md) 后训练选型是具体参照。
 - **人形上身真机闭环：** 同一 checkpoint 覆盖单臂到 **32 DoF 双手灵巧**；配合冻结 **GigaVision** 任务规划器，展示 **慢规划 + 快 VLA** 的可部署分层。
 
-## 方法
+## 核心原理
 
-| 模块 | 作用 |
+Green-VLA 将通用操作策略拆解为 **「数据清洗与对齐 + 语义统一动作空间 + 五阶段渐进课程 + 推理引导/安全 + 保守 RL 后训练」** 五层协同体系（[arXiv:2602.00919v2](https://arxiv.org/html/2602.00919)）：
+
+| 模块 | 核心机制与关键公式/参数 |
 |------|------|
-| **L0–L1** | 底座 VLM + **24M** 网页 VQA/指向/空间/多视角数据补物理与 affordance 先验 |
-| **R0** | **>3000 h** 跨本体掩码 BC；**184M** 机器人域样本；64×H100 **>10⁵** 步 |
-| **R1** | 目标本体高质量 SFT；SDPA、减 denoising 步等 **实时部署** 调优 |
-| **R2** | **IQL** 轨迹优化 + **源噪声分布 RL**；不改 base flow 权重梯度 |
-| **$\mathcal{A}_u$** | 64 维语义槽；$c_e$ 控制臂数/手型/关节或笛卡尔/移动底座等 |
-| **DataQA** | 过滤低质段；DINOv3 视觉多样性；轨迹平滑与光流重采样 |
-| **推理辅助** | Episode progress、GMM **OOD**、**JPM + ΠGDM** 精确抓取点 |
-| **任务规划** | 冻结 **GigaVision** 分解子任务、episode-end 与 VLM 反馈重规划 |
+| **L0–L1（语义与物理先验）** | 基于现成 VLM（**Qwen3-VL-4B-Instruct**，总参数 ~5B；早期 **PaliGemma 3B** ~4B）在 **24M** 非机器人网页多模态样本（RefSpatial、AgiBot VQA/像素轨迹、RoboPoint、ShareRobot、Robo2VLM、PixMo-Points、MS COCO、A-OKVQA、OpenSpaces、Sun RGB-D 2D 子集）上学习空间指代、2D 点指认与物理 affordance。 |
+| **R0（多本体预训练）** | 在 **184M** 机器人样本（**>3000 h**，含 AgiBotWorld、DROID、Galaxea、ActionNet、Fractal、Bridge、RDT、BiPlay、RoboMind 人形子集及自采 Green Humanoid 48h/ALOHA any_pick 11.2h）上于 **64×H100** 训练 **>10⁵** 步；对 Green 人形采用 **左右对称镜像翻转** 与 **仅限物理可逆任务（pick/handover 等）的时间反转** 将 48h 扩至 **167h**。 |
+| **R1（目标本体 SFT）** | 使用目标本体高质量子集微调，配合 SDPA 注意力、轻量头与减少去噪步数满足实时控制；R0/R1 以速度因子 $v$ 对动作专家隐藏状态做 RMSNorm 调制：$\hat{h}_t = \gamma(v)\,\mathrm{RMSNorm}(h_t) + \beta(v)$，推理时可调节精度与长程速度权衡。 |
+| **R2（保守 RL 对齐）** | 两条不直接将 RL 梯度回传穿过 flow 模型的路线：① **IQL 轨迹优化 + 重微调**：训练离线 critic $(L_V, L_Q)$，沿归一化动作梯度 $a \leftarrow a + \eta \frac{\nabla_a Q(s,a)}{\|\nabla_a Q(s,a)\|}$ 迭代 $N$ 步，**经环境重放验证有效后才回灌数据**，再从 R0 权重重启 R1 式 SFT；② **源分布优化**：在线训练小 actor $\pi_{\theta_{\text{noise}}}(\epsilon\|s)$ 学习 flow 初始噪声分布 $p_0'$，使生成轨迹留在 BC 流形附近安全探索。 |
+| **$\mathcal{A}_u$（统一动作空间）** | 固定 **64 维语义槽** $\mathcal{A}_u \subset \mathbb{R}^{64}$，通过映射 $\Phi_e: \mathcal{A}_e \to \mathcal{A}_u$ 与二值掩码 $m_e \in \{0,1\}^{64}$ 对齐各本体，掩码 BC 损失 $\mathcal{L}_{\text{uni}} = \mathbb{E}[\|m_e \odot (\pi_\theta(x_t^e,c_e) - \Phi_e(a_t^e))\|_2^2]$ 消除 padding 在 $(1-m_e)$ 上产生的虚假梯度；同时将源噪声局部化为 $\tilde{\epsilon} = m_e \odot \text{embed}(\epsilon_e)$，并输入结构化控制提示 $c_e = (\text{\#arms}, \text{\#hands}, \text{gripper/dex-hand}, \text{joint/cartesian}, \text{mobile/static}, \text{slots used})$ 与运动学 retargeting。 |
+| **DataQA 与采样课程** | 过滤缺失帧/异常时长/夹爪模式错误（如 pick-place 须满足 open-closed-open），用抖动 $S_{\text{tremble}}$、拉普拉斯清晰度 $S_{\text{sharp}} = \text{median}(\text{MaxPool}(\text{std}_{\text{block}}(\nabla^2 I)))$、DINOv3 视觉多样性 $D_{\text{vis}}$ 与状态协方差迹 $D_{\text{state}}=\sqrt{\text{tr}(\text{Cov}(s))}$ 评估并赋权；腕部光流幅度估计速度后做 **单调三次样条重采样**；混合采样权重随 $W_i^{(t)} \propto w_i^{\alpha_t}$（$\alpha_0=0 \to \alpha_T=1$）退火，防高动量优化器（$\beta_1=0.95\text{--}0.98$）早期坍缩至单一大数据集。 |
+| **推理辅助与规划** | 预测归一化进度 $\hat{\rho}_t \in [0,1]$（$>0.98$ 触发高层核验）；用训练集状态 **GMM OOD 检测**，当 $p_{\text{train}}(s) < \tau_{\text{ood}}$ 时沿 $s + \alpha\nabla p_{\text{train}}(s)$（$\alpha=0.2$）修正；**JPM + ΠGDM**：VLM 指向 2D $(u,v)$ → 深度反投影 $p^\star = T_c^w [d(u,v)K^{-1}[u,v,1]^\top, 1]^\top$ → IK 求 $q^\star$ → 免训练伪逆引导流场；顶层挂载冻结 **GigaVision**（基于 GigaChat）将语言分解为原子子任务并闭环重规划。 |
 
 ### 流程总览
 
@@ -104,15 +108,67 @@ flowchart TB
 
 ## 实验要点（归纳）
 
-| 设置 | 要点 |
+| 设置 | 关键量化结果与论文核对结论 |
 |------|------|
-| 规模 | 约 **5B**（Qwen3-VL-4B + action expert）；早期 PaliGemma 3B 约 **4B** |
-| ALOHA 清理桌 R0 | First-item SR **69.5%**；均时 **1m35s**（π₀ 35.6% / 2m59s） |
-| Simpler WidowX | R0→R1→R2 递进；R2 avg success **79.1%**（+24% vs R1） |
-| Simpler Google Robot | Qwen3-VL R1 平均 **71.8%** |
-| CALVIN ABC→D | R2 显著提升 **ACL** 与组合泛化 |
-| 电商货架 | JPM 在 **SKU 级** 与 **OOD 包装** 上大幅提升 |
-| Green 人形 | pick/place/handover/水果分拣/清理；**OOD 布局** 仍任务跟随 |
+| 模型规模与预训练 | 主配置约 **5B**（**Qwen3-VL-4B-Instruct** + action expert；早期 **PaliGemma 3B** 约 4B）；R0 在 **64×H100** 上训练 **>10⁵** 步（约 3000 h 统一机器人数据 vs π₀ >10k h） |
+| ALOHA Cobot Magic 清理桌（R0 零微调，Table 2） | First-item SR **69.5%**、平均清理 **1m35s**（Tape 83.1 / Screwdrivers 52.1 / Pliers 63.7）；显著优于 π₀（**35.6% / 2m59s**）、AgiBot GO-1（**38.4% / 3m57s**）、GR00T N1（**33.2% / >5m**）与 WALL-OSS（**12.1% / >5m**） |
+| SimplerEnv Google Robot（Table 3） | PaliGemma 3B 递进：R0 **45.1%** → R1 **48.1%** → R2 **57.3%**（VM 52.4 / VA 62.3）；**Qwen3-VL-4B R1** 平均 **71.8%**（VM **77.0%** / VA **66.7%**），高于 π₀（42.6%）、π₀.₅（53.6%）、GR00T-N1.6（60.5%）、X-VLA（63.8%）、EO-1（69.8%）；依赖 EEP 终止头防到达后无效晃动 |
+| SimplerEnv WidowX Bridge（Table 4） | PaliGemma 3B 递进：R0 **45.0%** → R1 **55.2%** → R2 **79.1%**（**+24%** 绝对成功率，Pick Grasp 91.7%）；**Qwen3-VL-4B** 从 R1 **72.9%**（Grasp 89.6%）→ **R2 80.5%**（Grasp **94.6%**，Spoon 80.2 / Cubes 70.8 / Eggplant 94.8 / Carrot 76.1） |
+| CALVIN ABC→D（§5.2 / Fig. 14b） | R1 与微调 π₀ 持平，R2 显著提升 **ACL** 与组合长程任务（官方仓库公布 R2 stride-4 checkpoint **ACL = 4.57**）；论文注明 CALVIN 评测**未启用统一动作空间** |
+| 电商货架 JPM + R2（§5.1–5.2） | JPM 在 ID-Coarse、**ID-SKU（精确口味/规格）** 与 **OOD 新包装** 上大幅提升 top-1（Fig. 11）；R2 针对饼干、洗发水、柔性宠物粮袋等难抓物提升接触几何与成功率（Fig. 14a） |
+| Green 人形真机（§5.1, Fig. 12–13） | 覆盖 32 DoF 上身控制（含左/右手抓放、篮中取物、臂间交接、递送给用户、水果分拣、ACL≤4 复合链与清理桌用时），在 **OOD 场景布局** 下仍保持精确手部指定与指令跟随 |
+
+## 源码运行时序图
+
+微调入口：`accelerate launch --num_processes=8 --config_file <accelerate_config> lerobot/scripts/train_with_validation.py --config-name=finetune_greenvla_bridge`（需先 `accelerate launch lerobot/scripts/compute_dataset_stats.py --data-config <name> --assets-dir <dir>` 生成归一化统计）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as accelerate launch
+    participant T as train_with_validation.py
+    participant D as train_utils 与 create_dataloader
+    participant P as GreenVLAPolicy
+    participant M as GreenVLAPolicyModel
+    participant O as update_policy
+    U->>T: 启动 hydra_train 并读取 finetune_greenvla_bridge.yaml
+    T->>D: instantiate_data_config 构建 robotics_dataset 工厂
+    T->>D: create_train_val_datasets_distributed 或 create_lerobot_dataset_by_config
+    D-->>T: 数据集与 norm_stats
+    T->>P: hydra instantiate 策略并 load_safetensors_weights 载入 pretrained_path
+    loop 每个 micro step
+        T->>T: next dl_iter 取批次并 torch_preprocess_dict 做图像增强
+        T->>O: update_policy 传入 batch
+        O->>P: policy batch 即 forward
+        P->>M: forward_flow_matching 前缀 KV 缓存加动作专家去噪损失
+        M-->>O: loss
+        O->>O: accelerator.backward 梯度裁剪 optimizer.step
+    end
+    opt 每 val_freq 步
+        T->>D: evaluate_policy 计算 val_loss 与 val_action_mse
+    end
+    T->>T: save_checkpoint 并 update_last_checkpoint
+```
+
+推理路径（`examples/example_inference_bridge.py`）：`load_pretrained_policy(model, data_config_name="bridge")` 返回 `policy, input_transforms, output_transforms` → `input_transforms(raw_obs)` → `torch_preprocess_dict_inference` / `move_dict_to_batch_for_inference` → `policy.select_action(batch)`（flow_matching 模式下进入 `sample_actions`：`encode_vlm_prefix_with_kv_cache` 后在 `denoise_step` 上从 t=1 积分到 0）→ `output_transforms` 反归一化并把增量转绝对动作。示例使用随机构造的假观测，不连接真机或仿真器。
+
+图依据：`greenvla/GreenVLA@2a2439c`（2026-12-07 核对），通读了 README、`docs/FINE_TUNING.md`、`docs/INFERENCE.md`、`lerobot/scripts/train_with_validation.py`、`lerobot/common/utils/train_utils.py` 的 `update_policy` / 数据构建部分、`policies/factory.py`、`modeling_greenvla_policy.py` 与 `finetune_greenvla_bridge.yaml`。未下载权重、未运行；仓库内未检索到 DataQA、IQL（R2）、JPM、GigaVision 的实现（仅发布 R1/R2 checkpoint 与 BC/flow 微调与推理代码），故图中不含这些模块。
+
+## 工程实践
+
+- **开源边界（部分开源，截至 `greenvla/GreenVLA@2a2439c`）：**
+  - **已开源**：2B/5B Base（`stride-1` 与 `stride-4`）及 Bridge / Fractal / CALVIN 的 R1/R2 权重（Hugging Face `SberRoboticsCenter/greenvla`），以及基于 LeRobot/OpenPI/StarVLA 改写的 **BC/flow-matching 微调与推理管线**。
+  - **未开源**：DataQA 清洗与光流对齐脚本、L1/R0 大规模预训练管线、R2 IQL/噪声 actor 训练代码、JPM+ΠGDM 与 GigaVision 规划器实现，以及 Green 人形专有数据与硬件部署栈。
+- **架构变体与硬件开销选型（仓库实测）：**
+  - `stride-1`（action expert 层数 = VLM 36 层）：推理显存 **~12.5 GB**，80 GB GPU（3×448²、`tokenizer_max_length=640`）训练 `batch_size=5`；4B 代理前向耗时 **0.273 s**（`torch.compile` 后 **0.181 s**），适合高容量微调与 Bridge/CALVIN。
+  - `stride-4`（`expert_block_stride: 4`，动作专家层数减至 1/4）：推理显存 **~11.1 GB**，训练 `batch_size=6`，前向耗时 **0.124 s**（编译后 **0.098 s**），适合低延迟部署与 Fractal R1。
+- **微调落地关键配置（`lerobot/conf/policy/greenvla_policy.yaml` & `finetune_greenvla_bridge.yaml`）：**
+  - **前置统计与数据组织**：必须先用 `compute_dataset_stats.py --max-samples 400000` 生成 `norm_stats`；R1 微调推荐使用 `normalization_mode: mean_std`（基础默认 `quantile`），优先采用 `mixture/<dataset>` 配置以在多进程间切分数据。
+  - **接口与动作参数**：开源实现中 `max_state_dim: 48`、`max_action_dim: 48`（论文统一空间为 64 维概念槽，代码默认配置 48 维），三视角固定 `[base_0_rgb, left_wrist_0_rgb, right_wrist_0_rgb]`（`image_shape: [448, 448]`）；`n_action_steps: 10`、`num_steps: 10`，并开启 `mask_padded_actions: true`、`add_control_mode: true`、`add_embodiment_name: true`。
+  - **训练稳定性与注意力后端**：配置明确要求 `attention_implementation: sdpa`（**`flash_attention_2` 不支持 `flow_matching` / `mixed` 模式**）；采用 `suffix_attention_mask: block`、`action_head_batch_multiplier: 4`、状态噪声 `state_noise_amplitude: 0.1`、可学习层组合 `enable_learnable_layer_combination: true`（`identity` 初始化）；Bridge 微调采用 AdamW（`lr: 1e-4`, `betas: [0.9, 0.95]`, `grad_clip_norm: 1.0`）配 WSD 调度器（1000 warmup / 34000 stable / 15000 decay）。
+- **推理与 SimplerEnv 复现注意事项（`docs/INFERENCE.md`）：**
+  - 使用 `load_pretrained_policy(model_or_path, data_config_name="bridge")` 自动载入权重、前后处理变换与归一化统计；SimplerEnv Bridge (WidowX) 评测使用 `action_horizon=2`。
+  - 官方提示 Bridge 基准不同轮次间存在最高 **±6%** 的波动，对比实验需多次评测取均值。
 
 ## 结论
 

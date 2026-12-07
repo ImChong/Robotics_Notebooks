@@ -12,7 +12,7 @@ tags:
   - huggingface
 status: complete
 original: ../../sources/papers/physx_omni_arxiv_2605_21572.md
-updated: 2026-11-15
+updated: 2026-12-07
 arxiv: "2605.21572"
 related:
   - ./paper-physforge-physics-grounded-3d-assets.md
@@ -83,6 +83,43 @@ flowchart LR
 
 - **多模态物理属性推理**：结合几何结构与视觉语义，为 3D 资产预测部件级物理参数（质量、摩擦、弹性、关节限位）。
 - **仿真就绪输出**：将推理结果写回统一物理描述格式，使生成资产可直接接入 Isaac Sim / MuJoCo 等物理引擎。
+
+## 源码运行时序图
+
+入口：权重拉取 `python download.py`；三段式推理 `python 1vlm_demo.py --imagepath demo --modelpath pretrain`、`python 2infer_geo.py --outputpath ./ours_demo`、`python 3jsongen_update.py --basepath ./ours_demo`；微调入口 `cd qwen-vl-finetune && sbatch scripts/train_physx.sh`（经 `torchrun` 调用 `qwenvl/train/train_qwen.py`）。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Tr as train_physx.sh + train_qwen.py
+  participant VLM as 1vlm_demo.py Qwen2_5_VL
+  participant RLE as 1vlm_demo.py RLE解码器
+  participant Infer as 2infer_geo.py + decoder_each.py
+  participant Trellis as TrellisImageTo3DPipeline
+  participant Gen as 3jsongen_update.py
+  participant Out as 输出目录 ours_demo
+
+  opt 多卡监督微调阶段
+    Tr->>Tr: 加载 physxverse64/physxnet64/physxmobility64 与 DeepSpeed Zero3 微调 Qwen2.5-VL
+  end
+  VLM->>VLM: 载入 pretrain 权重与 512x512 条件图及 RLE 提示模板
+  VLM->>Out: generate_save 生成全局与部件物理描述 basic_info.txt
+  loop 遍历每个部件 l_0..l_n
+    VLM->>VLM: addmessage 追加多轮问答并生成文本 coord_i.txt
+    VLM->>RLE: string_to_runs_by_z_lossless_robust 与 decode_voxel_2drle_by_z
+    RLE-->>Out: 写入部件体素 ind_i.npy 与合并坐标 allind.npy
+  end
+  Infer->>Trellis: 读取 cond_img.png 与 allind.npy 调用 run_decoder
+  Trellis->>Trellis: sample_slat 采样并按部件切片执行 decode_slat
+  Trellis-->>Out: postprocessing_utils.to_glb 导出部件网格 glb 与旋转 obj
+  Gen->>Out: 解析 basic_info.txt 与组关系写入 basic_info.json
+  opt args.process 为真
+    Gen->>Gen: generate_allcandidate 对齐关节轴心与候选边界
+  end
+  Gen-->>Out: 构建运动学树写入 basic.urdf 并调用 generate_mjcf 生成 basic.xml
+```
+
+图依据：`physx-omni/PhysX-Omni@46fa1cd`（2026-12-07 核对），通读了 `README.md`、`download.py`、`1vlm_demo.py`、`2infer_geo.py`、`decoder_each.py`、`3jsongen_update.py`、`trellis/pipelines/trellis_image_to_3d.py`、`qwen-vl-finetune/scripts/train_physx.sh`、`qwen-vl-finetune/qwenvl/train/train_qwen.py` 与 `benchmark/README.md`；未下载 Hugging Face 权重或实际运行训练与推理。
 
 ## 工程实践
 

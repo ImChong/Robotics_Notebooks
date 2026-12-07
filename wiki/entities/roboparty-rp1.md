@@ -5,7 +5,7 @@ project: https://roboparty.com/products/RP1
 code: https://github.com/Roboparty/RP1
 tags: [humanoid, hardware, open-source, ros2, roboparty]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-07
 related:
   - ./roboto-origin.md
   - ./roboparty.md
@@ -13,6 +13,9 @@ related:
   - ./open-source-humanoid-hardware.md
   - ../tasks/locomotion.md
 sources:
+  - ../../sources/sites/roboparty_rp1_official.md
+  - ../../sources/repos/roboparty_rp1.md
+original:
   - ../../sources/sites/roboparty_rp1_official.md
   - ../../sources/repos/roboparty_rp1.md
 summary: "RP1（ROBOTO 01）是 RoboParty 面向研究与开发的人形机器人平台，官方公开硬件、机器人描述、固件、部署和训练等模块入口；各模块开放状态与许可证需按仓库核验。"
@@ -36,14 +39,21 @@ RP1（ROBOTO 01）是 RoboParty 发布的人形机器人开发平台，目标是
 | URDF | Unified Robot Description Format | 机器人运动学与仿真描述格式 |
 | MJCF | MuJoCo XML Format | MuJoCo 场景和模型描述格式 |
 | ROS 2 | Robot Operating System 2 | 部署文档采用的机器人软件中间件 |
+| CAN FD | Controller Area Network Flexible Data-rate | 关节驱动器与主控板之间的高速总线 |
+| MCU | Microcontroller Unit | 主控板内负责运动调度、电源时序与急停的 480 MHz 实时单元 |
 
 ## 为什么重要
 
-开源机器人硬件常见的断点是 CAD、驱动、仿真模型和策略部署分别散落，导致开发者很难确认一份策略对应哪台本体、哪组关节和哪套 I/O。RP1 的官方仓库总览把这些模块放在同一项目入口，并配套产品配置、仿真模型与初次部署文档，便于按模块检查和扩展。
+开源机器人硬件常见的断点是 CAD、驱动、仿真模型和策略部署分别散落，导致开发者很难确认一份策略对应哪台本体、哪组关节和哪套 I/O。RP1 的官方仓库总览与技术文档把这些模块放在同一项目入口，使训练模型、导出策略与真机电机映射共享同一套关节定义，并配套产品配置、仿真模型与分路线快速开始文档，便于按模块检查和扩展。
 
-## 核心结构
+## 核心原理
 
-RP1 是一组相互衔接的仓库和产品配置，而不是单一代码仓。总览仓库（`Roboparty/RP1`）本身只有 README、许可证和图片（14 个文件，2026-10-27 核查），不含任何工程代码；每个子项目在本库有独立详情节点：
+RP1 是一组相互衔接的仓库和产品配置，而不是单一代码仓。总览仓库（`Roboparty/RP1`@`310a5c1`，2026-12-07 核查）本身只有 README、许可证、引用文件和图片（共 15 个文件），不含任何工程代码；其核心设计把全栈平台组织为**三层开放结构与四层软件/控制栈**：
+
+- **电气与实时分离架构**（文档《简介》《电气系统与硬件设计》）：整机含 14 块板卡；主控板 `RBE-MAIN-RK3588S`（V1.6.1pro）采用应用处理器与实时控制分离设计——`RK3588`（6 TOPS NPU、8 GB LPDDR4x、32 GB eMMC）负责视觉、语音与推理，`480 MHz` 实时 MCU 负责运动调度、电源时序与硬线/433 MHz 独立急停（直接切断电机使能，不经过操作系统）。电源采用 48 V 主锂电池组 + 30 V 热插拔备用小电池双支路；背部接口板 `RBE_PWR_BACKHUB` 通过 USB 3.0 FPC 与千兆以太网连主控，并预留 Jetson Orin NX 16G 扩展位。
+- **控制闭环与数据流**（总览 `architecture.svg` 与文档《简介》）：输入/感知（XR 动捕、手柄、急停、IMU、相机/雷达）→ 运控基座（`GMR` / `SOMA` / `HHTools` 动作重定向，与 `BeyondMimic` / `MimicLite` / `UFO` / `IBFM` / `PBFM` 运动策略）→ 实时控制（动作解码与并联踝串联解算，架构图标注控制 500 Hz；默认 24 轴部署步长 4 ms / 250 Hz、每 5 步 50 Hz 推理，单帧 81 维 × 3 帧 = 243 维输入，输出 24 维关节目标偏移 × 0.25 缩放）→ 整机执行（5 路 CAN-FD 接 `ROMOMO` 关节模组内置本地电流/速度/位置环，以及 `RP Hand` 灵巧手）。
+
+每个子项目在本库有独立详情节点：
 
 ### 硬件与工具
 
@@ -84,19 +94,34 @@ RP1 是一组相互衔接的仓库和产品配置，而不是单一代码仓。�
 
 ## 官方规格与配置
 
-RoboParty 产品页目前列出 1.35 m 高、24 DoF 的 RP1 与 30 DoF 的 RP1 Pro；重量约 39 kg / 41 kg（含电池和末端），10 Ah 电池标称约 3 小时运行时间，100 mm 关节模组峰值扭矩标注 160 N·m。页面也说明实际运动性能和续航受负载、地形、电池状态及软件配置影响。这些数字应视为厂商规格，不能代替统一负载和工况下的实测。
+RoboParty 产品页与文档《简介》列出 1.35 m 高（站立尺寸 1350 × 450 × 200 mm，大腿 250 mm、小腿 300 mm）、24 主动自由度的 RP1（单臂 500 mm、约 39 kg）与 30 主动自由度的 RP1 Pro（单臂 670 mm、约 41 kg，含电池和末端）。整机负载 3 kg、最高跑步速度 ≤4 m/s、爬坡 30°、最大台阶跨越 50 mm，100 mm 外径关节模组峰值扭矩标注 160 N·m（四款自研双级行星内转子模组）；采用 **6 Ah** 电池（48 V 主电池 + 30 V 热插拔备用小电池双电池设计，140 W USB-C 快充与磁吸充电，1.5 h 充电、标称约 3 h 续航）。1.3 版结构将髋关节 Pitch 电机上移、缩小双腿间距、手部电机改为串联方案并把关节截面改为圆形。
+
+自由度统计口径需区分**身体运动关节**与**整机主动自由度**：
+
+| 配置口径 | 身体运动关节（腿 + 腰 + 臂） | 头部 / 末端附加自由度 | 说明与仓库状态 |
+|---|---|---|---|
+| **24 轴**（`rp1_24dof`） | 6×2 + 2 + 5×2 = 24 | 头部 0（运控头）/ 假手 | 当前训练、Sim2Sim 与部署唯一完整贯通的配置 |
+| **28 轴**（`rp1`） | 6×2 + 2 + 7×2 = 28（每臂腕部多 Yaw/Pitch 2 轴） | 头部 0 / 假手 | `RP1_description` 含模型，`roboparty_deploy` 仅有配置但缺 `policy.onnx` |
+| **30 DoF**（RP1 Pro） | 28 身体关节 | + 2 自由度头部 | 产品页标配交互头、单目 RGB 与 6 自由度 RP Hand（11 机械自由度）；暂无公开训练/部署链路 |
+| **42 DoF** | 28 身体关节 | + 2 头部 + 双 RP Hand（6×2） | 仅在 `RP1` 总览 README 配置表中列出，暂无完整资源 |
+
+页面同时说明实际运动性能和续航受负载、地形、电池状态及软件配置影响；这些数字应视为厂商规格，不能代替统一负载和工况下的实测。
+
+## 源码运行时序图
+
+**不适用**：`Roboparty/RP1`@`310a5c1`（2026-12-07 核对）是总览仓库，仅含 `README.md`、`README.zh-CN.md`、`LICENSE`、`CITATION.cff` 与 `assets/` 下的图片，共 15 个文件，没有训练、推理、部署脚本或 CLI 入口，README 也没有可执行的运行步骤，只列出各子仓库的链接，所以没有可画的运行时调用关系。可运行的入口在各子仓库，请看对应详情节点，例如 [roboparty_deploy](./roboparty-deploy.md)、[roboparty_train](./roboparty-train.md)、[RP1 Firmware](./rp1-firmware.md)。
 
 ## 工程实践
 
-官方快速开始把流程串成“模型 → 训练 → 导出 → Sim2Sim → 真机”：
+官方《快速上手》与《部署流程》把开发路径拆成三条路线并最终汇入“模型 → 训练 → 导出 → Sim2Sim → 真机”：
 
-1. **先核对版本和 DoF**：选择与实体机器人一致的 URDF/MJCF、执行器映射和控制配置。官方文档示例包含 24 轴真机路径，而产品页还列出 30 DoF 配置。
-2. **先做仿真检查**：按文档使用 MuJoCo 打开模型，确认关节、执行器和场景，再运行训练/验证工作流。
-3. **检查部署仓库状态**：[roboparty_deploy](./roboparty-deploy.md) 主 README 仍把 RP1 专用部署指南标为 Coming soon，但仓库 `docs/operation.md` 已有 `rp1_24dof` 的启动命令，推理子仓 `robots/rp1_24dof/` 带 6 份策略配置与 ONNX；28 轴 `rp1` 只有一份 `default.yaml`、无 `models/`，不能开箱运行（据 2026-10-27 仓库核查）。实施前按当前代码、配置和固件版本确认可用路径。
-4. **真机分阶段验证**：首次归零和推理可能突然输出力矩。官方文档要求使用承重保护架、清空工作区并保证实体急停可触及；Sim2Sim 通过不能视为真机安全或稳定的保证。
-5. **逐仓检查许可**：产品的“全栈开放”定位不意味着所有子仓、第三方代码、模型或资产共享同一许可。
+1. **先核对版本和 DoF**：选择与实体机器人一致的 URDF/MJCF、执行器映射和控制配置。目前仅 **24 轴**（`rp1_24dof`）具备完整的“训练 → `play.py` 导出 `policy.pt` / `policy.onnx` → MuJoCo Sim2Sim（`sim2sim_rp1.3.py` / `sim2sim_rp1.3_bm.py`）→ 真机部署”链路；注意 `RP1_description` 的 `mjcf/rp1_flat.xml` 引用 28 轴 `robot.xml`，而训练仓同名的 `rp1_flat.xml` 引用 24 轴 `robot_24dof.xml`，切勿混用。
+2. **先做仿真与训练核对**：无真机时可先按路线 A 安装 `mujoco` 运行 `RP1_description` 中的 `mjcf/rp1_flat.xml` 或官方 `rp1_hold_demo.py`（固定机身并用 PD 驱动双肩摆动）。训练侧《强化学习训练》文档的固定基线为 Python 3.11 + Isaac Sim 5.1.0 + Isaac Lab 2.3.2（`roboparty_train@613193a725`，任务名 `RP1.3-Flat`/`Rough`/`AMP`/`BeyondMimic`），而 [roboparty_train](./roboparty-train.md) 仓库 HEAD 已演进到 Isaac Lab 3.0 + RSL-RL 5.5.1 + Newton/MJWarp（任务名 `RP1-Flat` 等）；复现时须严格锁定源码提交与环境依赖。
+3. **检查部署仓库状态与真机入口**：[roboparty_deploy](./roboparty-deploy.md) 主 README 仍把 RP1 专用部署指南标为 Coming soon，但文档与推理子仓 `robots/rp1_24dof/` 已落地配置与 ONNX，运行环境为 Ubuntu 22.04 + ROS 2 Humble（需在 `/etc/security/limits.conf` 开放 `rtprio 98` 与 `memlock unlimited`），上电后需确认 `can0–can3` 与 `can_hipnuc` 接口在线、用 `scripts/set_zero.py` 标零并执行 `./tools/start_robot.sh --robot rp1_24dof --policy default`（或 `beyondmimic`；未指定 `--robot` 时默认会加载 `rpo`）。`rp1_24dof/ufo` 缺 `FBcprAuxModel.onnx` 与 `latents/zs_66.npz`，28 轴 `rp1/default` 缺 `models/policy.onnx`，均不可直接启动。
+4. **真机分阶段验证与急停边界**：标零、复位和首次推理可能突然输出力矩。官方文档要求使用承重保护架、清空工作区并保证物理急停可随手触及（手柄 X 键与 `/stop_inference` 仅属软件停止，不能替代物理急停）；Sim2Sim 通过不能视为真机安全或稳定的保证。
+5. **逐仓检查许可**：产品的“全栈开放”定位不意味着所有子仓、第三方代码、模型或资产共享同一许可。文档《简介》明确硬件设计为 `CERN-OHL-W-2.0`、硬件文档为 `CC BY-SA 4.0`、固件与部署软件为 `GPL-3.0`、训练代码为 `BSD-3-Clause`，实施前仍须逐仓核对 `LICENSE` 与 `LICENSES.md`。
 
-官方产品页标注 24/30 DoF；GitHub 总览另外列出部分支持配置。购买、组装或移植策略前，应以目标 Release 的 BOM、模型与驱动配置为准。
+购买、组装或移植策略前，应以目标 Release 的 BOM、模型、标定文件与驱动配置为准。
 
 ## 机制与架构图
 
@@ -111,10 +136,10 @@ flowchart LR
 ## 局限与风险
 
 - **与 RPO 区分**：[Roboto Origin](./roboto-origin.md) 是 RoboParty 的另一套开源本体项目。不能把 RPO 参数、模型或策略训练结果直接当作 RP1 的属性。
-- **训练支持需要按配置核实**：训练仓总览仍以 RPO locomotion 为定位，但其 `robolab` 子模块已注册 `RP1-Flat`、`RP1-Rough`、`RP1-AMP`、`RP1-BeyondMimic`、`RP1-Interrupt` 等任务（仅见 `RP1_24DOF_CFG`，即 24 DoF）；RP1 Parkour 未注册，与 README 的 “coming soon” 一致。详见 [roboparty_train](./roboparty-train.md)。30 / 42 DoF 的模型文件在 [RP1 Description](./rp1-description.md) 中未找到，支持范围以实际文件为准。
-- **官方资料同步存在差异**：RP1 文档已给出 24 轴真机快速开始，而部署仓库 README 仍把 RP1 部署文档标为 Coming soon。引用时注明所依据的文档版本。
+- **训练与部署配置存在缺口**：训练仓仅见 24 轴训练配置（文档对应 `RP1.3-*`，最新仓对应 `RP1-*`），RP1 Parkour 仍未注册；部署端 `rp1_24dof/ufo` 缺 `FBcprAuxModel.onnx` 与 `latents/zs_66.npz`，28 轴 `rp1/default` 缺 `models/policy.onnx`，30 / 42 DoF 暂无可用模型、训练与部署链路。详见 [roboparty_train](./roboparty-train.md) 与 [RP1 Description](./rp1-description.md)。
+- **文档与代码版本存在漂移**：文档站仍以 Isaac Sim 5.1.0 / Isaac Lab 2.3.2（`@613193a725`）为基线，而 `roboparty_train` HEAD 已迁至 Isaac Lab 3.0 + RSL-RL 5.5.1 + Newton/MJWarp；部署仓 README 仍将 RP1 部署标为 Coming soon；此外文档站 `RP1 White Paper`（`tech-report`）页面当前尚无正文或可下载 PDF。引用时须注明具体 commit 与文档页面。
 - **规格不是独立测评**：峰值扭矩、速度、爬坡和续航为厂商页面指标，工况与持续时间会影响结果。
-- **许可是多仓分立的**：RP1 总览仓库与硬件仓库的许可不同，第三方文件亦保留自己的条款。
+- **许可是多仓分立的**：RP1 总览仓库、硬件仓库、训练仓库与固件/部署仓库各自适用不同开源协议，第三方文件及部分二进制固件亦保留各自条款。
 
 ## 关联页面
 

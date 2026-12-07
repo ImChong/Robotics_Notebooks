@@ -2,7 +2,7 @@
 type: method
 tags: [rl, policy-optimization, sac, off-policy, maximum-entropy, locomotion, sim2real, humanoid, kaist, darmstadt, dfki]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-07
 summary: "FlashSAC 在 SAC 上引入 scaling 式少更新+大模型+高吞吐，并联合权重/特征/梯度范数约束与统一熵+噪声重复探索，使高维机器人 off-policy RL 在墙钟与渐近性能上同时超越 PPO，G1 盲行走 sim-to-real 可从小时级压到分钟级。"
 related:
   - ../entities/paper-flashsac.md
@@ -113,6 +113,42 @@ FlashSAC 仍优化 SAC 的 **最大熵** off-policy 目标，但针对机器人 
 
 - **Unified entropy target：** 用固定 $\sigma_{\mathrm{tgt}}=0.15$ 导出目标熵 $\bar{\mathcal{H}}$，不同 DoF/机体无需 per-task 调温度。
 - **Noise repetition：** 动作噪声向量保持 $k$ 步（$k$ 服从 Zeta 分布），以极低开销获得 **时间相关** 轨迹探索。
+
+## 源码运行时序图
+
+入口：训练 `uv run python train.py`（可通过 `--overrides env=dmc --overrides env.env_name='humanoid-walk'` 切换任务）；IsaacLab 回放 `uv run python play_isaaclab.py --checkpoint_path 'models/.../step24400' --overrides env=isaaclab ...`。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Tr as train.py run
+  participant Env as flash_rl/envs create_envs
+  participant Ag as FlashSACAgent
+  participant Buf as TorchUniformBuffer
+  participant Upd as update.py 更新函数
+  participant Eval as evaluation.py + Logger
+  participant Play as play_isaaclab.py play
+
+  Tr->>Env: create_envs 按 env_type 创建 train/eval/record 环境
+  Tr->>Ag: create_agent 初始化 Actor/DoubleCritic/Temperature 与缓冲
+  opt 指定 agent_load_path 或 buffer_load_path
+    Tr->>Ag: agent.load 与 load_replay_buffer 恢复检查点状态
+  end
+  loop 每个 interaction_step
+    Ag-->>Tr: sample_actions 前向 Actor 并按 Zeta 分布重复探索噪声
+    Tr->>Env: train_env.step 推进仿真并补全终止帧 final_obs
+    Tr->>Buf: process_transition 写入 n-step 转移并更新奖励统计
+    opt can_start_training 且 update_counter 达标
+      Ag->>Buf: sample 采样训练批次并经 RewardNormalizer 归一化奖励
+      Ag->>Upd: 按周期执行 update_actor/update_temperature 与 update_critic/EMA
+    end
+    Tr->>Eval: 定期 evaluate、record_video、log_metric 与 agent.save
+  end
+  Play->>Env: make_isaaclab_env 启动渲染环境并 agent.load 载入权重
+  Play->>Ag: 非训练模式确定性采样动作并循环 env.step 回放
+```
+
+图依据：`Holiday-Robot/FlashSAC@87edc90`（2026-12-07 核对），通读了 `README.md`、`train.py`、`play_isaaclab.py`、`configs/flashSAC_base.yaml`、`configs/agent/flashSAC.yaml`、`flash_rl/envs/__init__.py`、`flash_rl/agents/flashSAC/{agent,update,network}.py`、`flash_rl/buffers/torch_buffer.py`、`flash_rl/evaluation.py` 与 `flash_rl/common/logger.py`；未安装可选仿真器依赖或实际运行训练与回放。
 
 ## 工程实践
 

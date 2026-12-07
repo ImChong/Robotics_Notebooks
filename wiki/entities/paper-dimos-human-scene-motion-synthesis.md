@@ -4,7 +4,7 @@ type: entity
 tags: [paper, human-scene-interaction, character-animation, reinforcement-learning, motion-synthesis, iccv2023, eth, google]
 status: complete
 original: ../../sources/papers/dimos_arxiv_2305_12411.md
-updated: 2026-11-15
+updated: 2026-12-07
 arxiv: "2305.12411"
 venue: "2023 · ICCV"
 code: https://github.com/zkf1997/DIMOS
@@ -124,6 +124,41 @@ flowchart TB
 - 主要局限是运动学范式本身：**人–场景穿透仍存在**，躺姿数据不足；这类问题不会随奖励调参消失。
 - 「不需要任何场景数据」不成立 — interaction 策略训练仍用 **PROX 静态交互 retarget 到 ShapeNet**，marker 目标来自 [COINS](./paper-coins-compositional-human-scene-interaction.md)。
 - 与 [PhysHSI](./paper-amp-survey-15-physhsi.md) 任务重叠但 **平台与物理层级不同**；输出是 SMPL-X marker 轨迹，上机器人需重定向与接触/平衡约束，与 [CRISP](../methods/crisp-real2sim.md) 构成互补的上下游而非竞争。
+
+## 源码运行时序图
+
+入口：串联演示 `python synthesize/demo_loco_inter.py`（纯导航 `python synthesize/demo_locomotion.py`、纯交互 `python synthesize/demo_interaction.py`、交替长程 `python synthesize/demo_chain.py`）；可视化回放 `python vis_gen.py --seq_path 'results/.../results_ssm2_67_condi_marker_*.pkl'`；策略训练 `python exp_GAMMAPrimitive/train_GAMMAPolicy_collision.py` 与 `python exp_GAMMAPrimitive/train_GAMMAPolicy_marker.py`。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Demo as synthesize/demo_loco_inter.py
+  participant Nav as test_navmesh.py
+  participant Loco as synthesize/gen_locomotion_unify.py
+  participant Inter as synthesize/gen_interaction_unify.py
+  participant Env as environments.py BatchGenerator
+  participant Core as GAMMAPrimitiveComboGenOP / GAMMAPolicy
+  participant Vis as vis_gen.py
+
+  Demo->>Nav: 读取 room.ply 与目标 goal.pkl，调用 create_navmesh 与 path_find 规划路点 wpath
+  Demo->>Loco: 保存 waypoints/*.pkl 并启动导航生成
+  Loco->>Env: BatchGeneratorSceneTest.next_body 加载 navmesh、wpath 与初始 SMPL-X 姿态
+  loop expand_tree 树搜索步进至目标路点
+    Loco->>Core: gen_motion_one_step 调用 generate_ppo 与 GAMMAPolicy 采样潜变量并解码 marker
+    Core-->>Loco: 返回预测 marker、MoshRegressor 回归的 SMPL-X 参数与潜动作
+    Loco->>Loco: SMPLXParser 重投影并按 get_map 可走性图与 get_rewards 筛选分支
+  end
+  Loco-->>Demo: 写入 results/locomotion/.../results_ssm2_67_condi_marker_map_0.pkl
+  Demo->>Inter: 传入 last_motion_path 与 target_body_path 启动交互生成
+  Inter->>Env: BatchGeneratorInteractionTest.next_body 加载或经 mesh_to_sdf 生成物体 SDF 网格
+  loop expand_tree 交互树搜索
+    Inter->>Core: get_feature 计算目标距离与 calc_sdf 梯度，调用 generate_ppo 合成坐起动作
+    Core-->>Inter: 返回候选基元并按穿模 SDF、VPoser 与足地接触奖励排序
+  end
+  Inter-->>Vis: 写入 results_ssm2_67_condi_marker_inter_0.pkl 交 smplx 与 pyrender 渲染
+```
+
+图依据：`zkf1997/DIMOS@9b1b077`（2026-12-07 核对），通读 `README.md`、`test_navmesh.py`、`synthesize/demo_locomotion.py`、`synthesize/demo_interaction.py`、`synthesize/demo_loco_inter.py`、`synthesize/demo_chain.py`、`synthesize/gen_locomotion_unify.py`、`synthesize/gen_interaction_unify.py`、`vis_gen.py`、`models/models_GAMMA_primitive.py`、`models/models_policy.py`、`exp_GAMMAPrimitive/utils/environments.py` 与 `exp_GAMMAPrimitive/train_GAMMAPolicy_collision.py`、`exp_GAMMAPrimitive/train_GAMMAPolicy_marker.py`；未下载外部 Google Drive 权重与 SMPL-X 数据或运行推理与渲染。
 
 ## 工程实践
 

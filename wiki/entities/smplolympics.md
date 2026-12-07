@@ -3,7 +3,7 @@
 type: entity
 tags: [benchmark, humanoid, simulation, smpl, sports, reinforcement-learning, isaac-gym, cmu, nvidia]
 status: complete
-updated: 2026-11-21
+updated: 2026-12-07
 arxiv: "2407.00187"
 original: ../../sources/papers/smplolympics_arxiv_2407_00187.md
 related:
@@ -85,6 +85,41 @@ flowchart LR
 - **PULSE** 在跨栏、跳高（可自发 Fosbury 式过杆）等田赛上最类人；无专项 MoCap 时长距离受限。
 - **PULSE + AMP + 视频示范** 在乒乓球上 **连续回球数** 最佳；纯 AMP 易忽视落点精度。
 - **课程学习** 对跳高 1.5 m 杆与 110 m 跨栏完赛必不可少。
+
+## 源码运行时序图
+
+入口：训练通过 `scripts/run_*.sh` 调用 `python phc/run_hydra.py learning=pulse env=env_amp_z env.task=HumanoidHighjumpZ env.motion_file=./sample_data/amass_isaac_simple_run_upright_slim.pkl`（可切换 `learning=ppo` / `amp` / `pulse_amp` / `amp_z_self_play`）；评测在命令末尾追加 `no_virtual_display=True epoch=-1 test=True env.num_envs=1 headless=False`。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Hydra as phc/run_hydra.py main
+  participant Task as parse_task + HumanoidAMPZ
+  participant Motion as MotionLibSMPL + network_loader
+  participant Agent as AMPAgent / AMPSelfPlayAgent
+  participant Net as AMPBuilder / AMPZBuilder
+  participant Sim as Humanoid.step + IsaacGym
+  participant Player as AMPPlayerContinuous
+
+  Hydra->>Agent: build_alg_runner 注册算法与网络并执行 runner.run
+  Hydra->>Task: RLGPUEnv 经 parse_task 构建任务与 VecTaskPythonWrapper
+  Task->>Motion: _load_motion 载入 .pkl 动捕与 SMPL 模型
+  opt PULSE 任务 HumanoidAMPZ
+    Task->>Motion: load_z_decoder 与 load_z_encoder 载入预训练隐空间权重
+  end
+  loop 每个训练 epoch 的 play_steps 与梯度更新
+    Agent->>Net: get_action_values 生成关节动作或隐变量 action_z
+    Agent->>Sim: env_step 经 HumanoidAMPZ.step 解码并执行 pre_physics_step
+    Sim->>Sim: gym.simulate 步进仿真并 post_physics_step 计算奖励与观测
+    Agent->>Agent: 采样 amp_obs_demo 并调用 calc_gradients 更新 PPO 与判别器
+  end
+  opt 评测模式 test=True
+    Hydra->>Player: restore 载入检查点权重与观测归一化统计
+    Player->>Sim: run 循环执行 get_action 与 env.render 可视化回放
+  end
+```
+
+图依据：`SMPLOlympics/SMPLOlympics@9bba1fc`（2026-12-07 核对），通读了 `README.MD`、`scripts/run_highjump.sh`、`scripts/run_tabletennis.sh`、`scripts/run_boxing.sh`、`scripts/run_soccer.sh`、`phc/run_hydra.py`、`phc/utils/parse_task.py`、`phc/learning/amp_agent.py`、`phc/learning/amp_self_play_agent.py`、`phc/learning/amp_players.py`、`phc/learning/amp_network_z_builder.py`、`phc/env/tasks/humanoid_amp.py`、`phc/env/tasks/humanoid_amp_z.py` 与 `phc/env/tasks/humanoid.py`；未下载 SMPL 模型或预训练权重，也未实际运行 Isaac Gym 训练或评测。
 
 ## 工程实践
 

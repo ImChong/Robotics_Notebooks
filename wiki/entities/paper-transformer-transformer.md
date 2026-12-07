@@ -19,7 +19,7 @@ tags:
   - stanford
   - columbia
 status: complete
-updated: 2026-11-12
+updated: 2026-12-07
 arxiv: "2607.25798"
 code: https://github.com/real-stanford/transformer-transformer
 related:
@@ -106,6 +106,45 @@ flowchart TB
   ROBOT --> VAL[同模型控制或 oracle 仿真验证]
   VAL --> OUT[跟踪误差 力矩 尺寸等回报]
 ```
+
+## 源码运行时序图
+
+入口：训练 `python scripts/train.py hardware_dataset_path=$hardware_dataset`（联合训练可追加 `ctrl_dataset_path=...`）；跨具身控制评测 `python scripts/evaluate_ctrl.py evals/ctrl@eval_fn=wheeled_bimanual ckpt_path=checkpoints/wheeled_bimanual/z4454nxj/045.pt`；共设计评测 `python scripts/evaluate_hardware_opt.py --config-name=evaluate_hardware_opt_bimanual ckpt_path=checkpoints/wheeled_bimanual/mgoc83ra/035.pt`。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Tr as scripts/train.py main
+  participant DS as T2Dataset 与 DataLoader
+  participant T2M as T2 与 MultiModalDiffusionTask
+  participant EC as evaluate_ctrl.py 与 policy_server
+  participant EO as evaluate_hardware_opt.py
+  participant HO as HardwareOptimizer 与 GuidedDiffusion
+  participant Sim as robotok 与 MinkEnvRunner
+
+  Tr->>DS: 打开 Zarr T2Dataset 并计算或加载 .norm.pt 归一化统计
+  Tr->>T2M: 实例化 T2 骨干 DiT 与任务头并绑定归一化参数
+  loop 每个 epoch 与 batch
+    DS-->>Tr: 采样 batch 并执行 batch_process_fn 增强
+    Tr->>T2M: T2.forward 调用 MultiModalDiffusionTask 计算扩散损失
+    Tr->>Tr: accelerator.backward 与 AdamW/EMA 更新并保存 .pt 与 cfg.pkl
+  end
+  EC->>T2M: setup_decoder 载入 ckpt 与 EMA 权重生成 DecoderBundle
+  loop Ray 跨具身控制闭环
+    Sim->>EC: RemoteTrackEnvRunner 将环境 obs 推入 obs_queue
+    EC->>T2M: env_obs_to_batch 后调用 decode 采样 5 步动作
+    EC-->>Sim: 回传 ctrl/target_qpos 驱动 MuJoCo 并汇总 ctrl_eval_summary.zarr
+  end
+  EO->>T2M: setup_decoder 初始化 hardware_generator
+  EO->>HO: HardwareOptimizer.optimize 准备目标轨迹 batch 与缓存检查
+  opt 启用 guided_diffusion 时注入 DSG 梯度
+    HO->>T2M: ObjectiveGuidedDiffusion 计算可微奖励梯度引导 100 步去噪
+  end
+  HO-->>EO: 按预测回报选最优候选并写入 hardware_cache
+  EO->>Sim: deserialize 与 detokenize 转成 MJCF 后用 MinkEnvRunner 仿真并输出 hardware_opt_summary.zarr
+```
+
+图依据：`real-stanford/transformer-transformer@30fb79e`（2026-12-07 核对），通读了 `README.md`、`docs/starter.md`、`docs/training.md`、`scripts/train.py`、`scripts/evaluate_ctrl.py`、`scripts/evaluate_hardware_opt.py`、`t2/model/t2.py`、`t2/model/task/task.py`、`t2/eval/ctrl.py`、`t2/eval/hardware_optimization.py`、`t2/eval/diffusion_guidance.py`、`t2/data/dataset.py` 与 `t2/env/mink_runner.py`；未下载外部权重或运行训练与仿真评测。
 
 ## 工程实践
 
