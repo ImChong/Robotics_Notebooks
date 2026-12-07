@@ -171,6 +171,7 @@ flowchart LR
 - 何时该退回盲走模式（感知失效检测与降级策略）
 
 ### 推荐读什么
+- [Click-and-Traverse（CAT）](../wiki/entities/cn-os-click-and-traverse.md) — 用局部目标、LiDAR / OctoMap 与全身势场接通 G1 感知越障；对照建图刷新、ONNX 策略周期及部署限制。
 - [RoboLINE](../wiki/entities/paper-roboline.md)：从第一视角多模态数据学习与人交互时的导航，把说话者朝向与走到目标拆开，先看仿真评测口径。
 - [分层四足导航栈](../wiki/concepts/hierarchical-quadruped-navigation-stack.md)
 - [平滑导航路径生成](../wiki/methods/smooth-navigation-path-generation.md)
