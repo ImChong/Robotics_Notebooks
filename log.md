@@ -567,6 +567,10 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-07] ingest | MeGAS：热力耦合的动态高斯与相变场景编辑
+
+- 核对 ECCV 论文和作者补充材料、官方仿真代码与 Viewer 入口；区分主观视觉排名、同边界仿真几何对照与实物物性。
+
 ## [2026-12-07] ingest | DiffusionPOND：少步扩散模型在线强化学习
 
 - 新建 DiffusionPOND 独立节点，核对四步 VBench、Gemini 评分与图像蒸馏对照；记录公开 LoRA、算法流程及运行时序。
