@@ -567,6 +567,12 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-07] ingest | 收录 DisasterWorld 灾后多机器人幸存者搜寻基准，核对指标与资源开放状态
+
+## [2026-12-07] ingest | 收录 FlashRobo：核验技术报告与 256k 附录，补充推理加速和评测运行时序
+
+## [2026-12-07] ingest | AgentGarten：复核 arXiv v2、流式神经渲染源码和公开边界，补齐相关页健康度
+
 ## [2026-12-07] ingest | 补录 Click-and-Traverse 官方项目页，复核 arXiv v2 与 G1 部署时序，区分公开权重和论文实验范围
 
 ## [2026-12-07] lint | 复核第三批 100 个高入链节点的一手资料，补齐 54 页健康度
