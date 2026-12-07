@@ -88,6 +88,8 @@ flowchart LR
 
 ### 推荐读什么
 
+- [TTT-Drive](../wiki/entities/paper-ttt-drive.md) — 按同刻几何融合、跨时场景记忆组织街景重建，别把渲染评测当可交互孪生。
+
 - [HABI-12K](../wiki/entities/paper-habi-12k.md) — 在留出室内全景场景中按相机条件与视图预算对比视觉几何；不作为碰撞或接触标定。
 - [MEMS-HEC](../wiki/entities/paper-mems-hec.md) — 利用日常动作、多视图与相对位姿图做免标靶手眼标定。
 - [3DGS 压缩综述](../wiki/entities/paper-3dgs-compression-survey.md) — 对照剪枝、量化与结构化编码；分开验收视觉渲染、显存和几何。
@@ -145,10 +147,13 @@ flowchart LR
 ### 推荐读什么
 
 - [MeGAS](../wiki/entities/paper-megas-2606-23455.md) — 把可编辑热边界与相变本构引入动态高斯；将渲染、仿真参考和实物材料测量分开。
+- [RealMobility-117K](../wiki/entities/paper-realmobility-117k.md) — 跨状态视频对齐提取可动关节，人工验收结构，物性估计仍需真实校准。
 
 - [USDCraft v2](../wiki/entities/paper-usdcraft-v2.md)：部件级物理类型与耦合、生成规则复用以及动作验收；不是单用视觉相似度判断资产质量。
 - [chemlab-assets](../wiki/entities/chemlab-assets.md) — 零件级关节、行为契约与可操作仿真资产。
 - [SimFoundry（模块化 Real2Sim 场景生成）](../wiki/entities/paper-simfoundry-real2sim-scene-generation.md) — Extraction/Generation/Augmentation 三阶段，物性与关节化的完整工程参考
+- [SimSure](../wiki/entities/paper-simsure.md) — 通过接触物理和行为门槛检验并修复刚体、铰接 3D 资产（`sjauhri/simsure` 已开源）
+- [Kiln](../wiki/entities/paper-kiln.md) — 在空间锚点上用异步流匹配生成或局部重构结构化三角/原生四边形网格（几何资产上限对照）
 - [NeoWorld-Pro](../wiki/entities/paper-neoworld-pro.md)、[NeoWorld-3](../wiki/entities/paper-neoworld-3.md) 与 [NeoWorld-10K](../wiki/entities/dataset-neoworld-10k.md) — 用单体关节、场景碰撞和实际发布资产分层验收；物性估计不等于实测。
 - [CRISP（Contact-guided Real2Sim）](../wiki/methods/crisp-real2sim.md) — 接触引导遮挡补全 + RL 物理一致性闭环
 - [PhysX-Omni](../wiki/entities/physx-omni.md) · [Articraft](../wiki/entities/articraft.md) — sim-ready 资产的生成式与 agentic 程序化两条路线
@@ -226,6 +231,8 @@ flowchart LR
 ### 推荐读什么
 
 - [Real2SimLab](../wiki/entities/paper-real2simlab.md) — 以可执行仿真程序为共通交付物，连接数据重建、冻结重跑和原生评分。
+- [RIFT](../wiki/entities/paper-rift-interactive-world-reconstruction.md) — 用单张室内照片检验重建场景的几何、渲染、关节运动与接触操作保真度（`JunhaoWu7/RIFT` 已开源）
+- [SimScale](../wiki/entities/paper-simscale-agentic.md) — 用智能体按类别资产生成器与单条仿真示范扩展双臂训练数据并迁移至真机（`ARISE-Initiative/simscale` 已开源）
 - [Real2Worlds2Real](../wiki/entities/paper-real2worlds2real.md) — 对照数字表亲多样性、有限真实示范与孪生内残差精炼，区分未见仿真场景与真机结果。
 - [TensorOrbit](../wiki/entities/tensororbit.md) — 不先重建显式孪生；用动作条件预测迭代控制程序，并把真机成功率与建场、学习和执行耗时分开核对。
 - [仿真评测基础设施](../wiki/concepts/simulation-evaluation-infrastructure.md) · [Sim vs Real 评测 gap](../wiki/concepts/sim-vs-real-eval-gap.md) — real-to-sim 评测的方法与口径
@@ -247,6 +254,7 @@ flowchart LR
 - Stage 4 内容
 
 **方向 A：像素世界模型 vs 物理引擎孪生**
+- [仿真为何重新成为机器人训练场](../wiki/overview/embodied-epoch-simulation-comeback.md) — 从自动建场、物理建模、交互评测和训练系统四层拆解仿真回潮的可信度边界
 - [视频即仿真（Video-as-Simulation）](../wiki/concepts/video-as-simulation.md) 用交互式视频预测器代替刚体引擎做像素级反事实演练，与本路线的**物理引擎孪生**是两条不同范式；[Agentic Real2Sim](../wiki/entities/paper-agentic-real2sim.md) 的产物是**物理引擎 episode**，不是像素 rollout——勿混谈（范式边界对照：[视频生成工作流 vs 交互式世界模型](../wiki/comparisons/video-generation-workflow-vs-interactive-world-models.md)）
 - [Vedder：机器人学习的最后一项研究议程](../wiki/entities/article-vedder-end-of-robot-learning.md) 用同初态复位、接触可信度与迁移验收对照真机、学习型模拟器和传统物理引擎。它是研究观点，不是统一评测排名。
 

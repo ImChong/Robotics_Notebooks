@@ -225,6 +225,9 @@ flowchart LR
 - [MCP 空间与语义推理导航](../wiki/entities/paper-mcp-spatial-semantic-navigation.md) — Stage 4 模块化 LLM 目标推理：米制栅格图像 + YAML 语义路点，复用 Cartographer/Nav2；仿真建图覆盖率 97.83%/99.78%，专用源码未发现公开入口。
 - [Compass 1](../wiki/entities/paper-compass-1-navigation.md) — 单目 RGB + 稀疏关键帧 / HRM + 三类 VQA，持续历史回溯与 Cosmos3-Edge 视频-动作生成（Go2 真机 254/320，代码待开放）
 - [EvolvingNav](../wiki/entities/paper-evolvingnav.md) — 带时间戳 3D 历史转为「到达时刻」世界的预测式 4D 信念，行动→证据→信念修正→记忆更新闭环（云深处 + 浙大）
+- [LingBot-Navi](../wiki/entities/paper-lingbot-navi.md) — 蚂蚁 Robbyant：局部重建 3D 视觉 token 复用空间记忆，联合目标定位、重定位与流匹配场景级路径预测（`Robbyant/lingbot-navi` 已开源）
+- [NavGPT-3](../wiki/entities/paper-navgpt-3.md) — 分层线程运行时连接 LLM 规划与导航 VLA，含 VLN-CE 仿真与 Go2 真机运行时评测（`metacognitionai/NavGPT-3` 仿真与权重公开）
+- [NavBrain-VLN](../wiki/entities/paper-navbrain-vln.md) — 执行反馈重标难例并按需请求冻结 VLM 纠错的自演化导航，真机跑无外援独立策略
 
 ### 学完输出什么
 - 一次标准 VLN 基准上的复现与评测记录
@@ -255,7 +258,7 @@ flowchart LR
 **方向 D：导航世界模型与新载体**
 - 用 WAM 联合预测未来观测与动作；空中 VLN 等新设定
 - [VLN-AR：机载分层空中视觉–语言导航](../wiki/entities/paper-vln-ar-aerial-navigation.md) — Stage 5 空中载体工程对照：2 Hz 高层语义与 >200 Hz 几何轨迹专家异步分层、3DGS + GRPO、记忆式长任务；Jetson Orin NX 机载 91/101 次真实飞行任务成功，官方代码尚未开放
-- 关键词：[OpenNWM（潜动作预训练的导航世界模型）](../wiki/entities/paper-opennwm.md)、[NavWAM](../wiki/entities/paper-navwam-goal-conditioned-visual-navigation-wam.md)、[WorldVLN](../wiki/entities/paper-worldvln-aerial-vln-wam.md)、[PanoWorld（真实世界全景可控生成）](../wiki/entities/paper-panoworld-real-world-panoramic-generation.md)、[社会导航](../wiki/entities/paper-notebook-learning-social-navigation-from-positive-and-neg.md)、[iCrowdNav](../wiki/entities/paper-icrowdnav.md)、[SPLC](../wiki/entities/paper-splc.md)、[CommNav](../wiki/entities/paper-commnav.md)
+- 关键词：[OpenNWM（潜动作预训练的导航世界模型）](../wiki/entities/paper-opennwm.md)、[NavWAM](../wiki/entities/paper-navwam-goal-conditioned-visual-navigation-wam.md)、[WorldVLN](../wiki/entities/paper-worldvln-aerial-vln-wam.md)、[WAMderer](../wiki/entities/paper-wamderer.md)（像素对齐相机射线联合生成走行视频与相机轨迹，`cvlab-kaist/WAMderer` 已开源）、[PanoWorld（真实世界全景可控生成）](../wiki/entities/paper-panoworld-real-world-panoramic-generation.md)、[社会导航](../wiki/entities/paper-notebook-learning-social-navigation-from-positive-and-neg.md)、[iCrowdNav](../wiki/entities/paper-icrowdnav.md)、[SPLC](../wiki/entities/paper-splc.md)、[CommNav](../wiki/entities/paper-commnav.md)
 
 **方向 E：户外社会与交通情境导航**
 - [MOSU2：可检索局部地图 + 按需两阶段 VLM 导航](../wiki/entities/paper-mosu2.md) — GPS 子目标、LiDAR+SAM3 物理可通行候选先筛选，再查询车辆/行人位置速度处理路口、礼让和临时施工；与 Stage 4 按语言指令导航的 VLN 区分，注意 3.83 s 平均云端决策延迟。

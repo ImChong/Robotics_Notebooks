@@ -4667,6 +4667,14 @@
         "university-of-zurich",
         "uzh-rpg"
       ]
+    },
+    "sber-ai": {
+      "label": "俄罗斯联邦储蓄银行人工智能（Sber AI）",
+      "aliases": [
+        "sber-ai",
+        "sber ai",
+        "frontier-ai-next"
+      ]
     }
   }
 }

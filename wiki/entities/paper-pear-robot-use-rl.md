@@ -19,7 +19,8 @@ tags:
 status: complete
 original:
   - ../../sources/papers/pear_robot_use_rl_mit_2026.md
-updated: 2026-11-29
+  - ../../sources/repos/mit_han_lab_pear.md
+updated: 2026-12-07
 related:
   - ../methods/vla.md
   - ./paper-harness-vla.md
@@ -108,8 +109,8 @@ sequenceDiagram
   actor U as 研究者
   participant R as Ray 集群
   participant SH as run_stage1.sh
-  participant T as pear.trainer.main
-  participant A as vLLM + AgentLoop
+  participant T as pear.trainer.main / VeOmni actor
+  participant A as vLLM + LMCache + AgentLoop
   participant E as LIBERO / MuJoCo
   U->>R: scripts/start_ray_node.sh trainer / rollout
   U->>SH: 启动 Stage 1
@@ -141,6 +142,14 @@ sequenceDiagram
 - **站点代码独立演进。** 北京时间 11 月 25 日 05:23 的 [`31fd1cf`](https://github.com/mit-han-lab/pear/commit/31fd1cf2052c6fc989579ee77c8046d47fc0a5eb) 调整录制渲染与导出轨迹页；同日 [`7054599`](https://github.com/mit-han-lab/pear/commit/70545994c09c97ff2ba02f8c140bddd2fe64ab90) 让站点的模型客户端在一次会话内重用 HTTP 连接。这两项不是 LIBERO 或 YAM 重跑结果。
 - **续训检查点的保留边界。** 官方 [b941485](https://github.com/mit-han-lab/pear/commit/b941485c0b95f70169598d36f546888e7e10f6be) 的 veRL 补丁将历史快照登记移到首次保存时，从本次运行的**保存目录**扫描较早的同角色快照，不再按恢复来源目录登记。用已有快照初始化新任务时，分开输入快照与输出目录并确认保留策略。这一修订不涉及论文评测或发布权重。
 - **权重区分。** [官方模型集合](https://huggingface.co/collections/mit-han-lab/pear) 分列标准版、LIBERO-only、NVFP4 和用于推理的 DFlash2 drafter。DFlash2 不是附录 A 的训练 rollout MTP，量化推理吞吐也不能当成论文 BF16 成功率或闭环延时。代码许可为 [Apache-2.0](https://github.com/mit-han-lab/pear/blob/31fd1cf2052c6fc989579ee77c8046d47fc0a5eb/LICENSE)，不以此替代逐个模型及依赖的许可检查。
+
+### 2026-12-05 回访：训练后端与采样引擎迁移
+
+- [官方提交 `dfcd661`](https://github.com/mit-han-lab/pear/commit/dfcd661046bc4407b98760c41b2fc4356484fbed)（北京时间 12 月 5 日 17:55）把 Qwen3.8-27B 的训练 actor 默认切换到 VeOmni；默认选择见固定版 [base.yaml](https://github.com/mit-han-lab/pear/blob/dfcd661046bc4407b98760c41b2fc4356484fbed/pear/configs/base.yaml)。PEAR 在 VeOmni 模型代码上接入定制 kernel，保留 verl 的 Ulysses 序列并行；视觉图像按整张分片，FP32 视觉塔在前向后重新分片。VeOmni 更新策略参数，vLLM 负责运行并行采样，两者不要混为一种推理引擎。
+- 采样引擎由 vLLM 0.34 改为上游 main 固定提交 `3c5c1dcc9`，同批切换 LMCache 0.5.9 和 CUDA 13.2；新接口为每个请求分配一个 Gated DeltaNet 状态槽。旧 verl FSDP 快照迁移到 VeOmni 时，补丁在布局兼容的前提下按当前参数网格重建已保存的模型与优化器 DTensor，不代表任意并行拓扑间均可直接续训。
+- **源码更新不等于新模型版本。** 提交说明写的是为 Qwen4 支持作准备；不将其记录为已支持 Qwen4。[GitHub Releases](https://github.com/mit-han-lab/pear/releases) 未列版本包；[官方 HF 集合](https://huggingface.co/collections/mit-han-lab/pear)仍列标准、LIBERO-only、NVFP4 和 DFlash2（辅助草拟器，非独立策略），没有看到与该次提交绑定的新权重或撤回公告。截至 12 月 7 日，论文仍为 v2。只核对原始代码提交与公开发布记录，未下载权重、迁移检查点或重跑训练、基准和真机。
+
+- **PEAR-Fast 权重状态：** 12 月 3 日的[官方变更 `88675f7`](https://github.com/mit-han-lab/pear/commit/88675f7f3)明确撤回 Qwen3.8-27B-PEAR-Fast 供重新训练；12 月 5 日变更未恢复该权重。 不要与官方集合仍列出的 NVFP4 或 DFlash2 条目混为一谈。
 
 ## 实验与评测
 

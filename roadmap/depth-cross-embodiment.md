@@ -274,6 +274,9 @@ flowchart LR
 - [Any2Any](../wiki/entities/paper-any2any-cross-embodiment-wbt.md) — 运动学对齐 + 动力学 LoRA，约 1% 成本迁新人形
 - [SONIC-Transfer](../wiki/entities/paper-sonic-transfer.md) · [TRACE](../wiki/entities/paper-trace-humanoid-transfer.md) — 近亲骨架冻结迁移与 G1→H2 两阶段课程
 - [MorphAct](../wiki/entities/paper-morphact.md) — 按情境生成低秩参数更新的共享 VLA
+- [ReSOP](../wiki/entities/paper-resop-sharing-corrections.md) — 跨任务共享冻结策略的残差动作编辑器，成对记录救回与破坏回合以量化正负迁移
+- [EmbodiVerse](../wiki/entities/paper-embodiverse.md) — 143 种机器人形态、1,000 项实景来源仿真任务及部署扰动的陌生本体适应基准（`MirroS-Lab/EmbodiVerse` 已开源）
+- [Flexion FUSE](../wiki/entities/flexion-fuse.md) — 跨本体复用训练环境、任务目标与评估资产，替换新本体后在仿真并行 RL 重训（商业闭源管线参考）
 - [Gemini Robotics](../wiki/entities/gemini-robotics.md) — On-Device 快速跨本体适配（闭源自报）
 - [Whole-Body Tracking Pipeline](../wiki/concepts/whole-body-tracking-pipeline.md) — 跨具身迁移在 WBT 全流水线中的位置
 - [具身模型测评纵深](depth-embodied-eval.md) — 留出集划分与 sim↔real 校准

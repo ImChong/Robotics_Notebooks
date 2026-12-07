@@ -130,6 +130,8 @@ flowchart LR
 - [SGS（Success-Guided Sampling）](../wiki/entities/paper-sgs-2610-12465.md) — PPO 外层按配置近期成功率自适应 reset 采样，聚焦策略能力前沿（四足多地形）
 - [HuMBLE](../wiki/entities/paper-humble-human-motion-driven-behavior.md) — 人体步态蒸馏为本体感知 + SE(2) 速度指令策略，再双任务 RL 扩展全向可控；Atlas / G1 验证
 - [Push the Limit](../wiki/entities/paper-push-the-limit-humanoid-sprinting.md) — 人形高速跑步：因果多头注意力 + 航向方向奖励 + 技能条件 Multi-AMP 解决时序估计、转弯奖励与技能塌缩（CoRL 2026）
+- [DexScale](../wiki/entities/paper-dexscale.md) — NVIDIA：解耦仿真采样、GPU 经验缓存与学习器，支持作业运行中热改奖励、任务与扩缩容并明确状态保留边界
+- [MOZI 墨子桌面双足](../wiki/entities/mozi-desktop-biped.md) 与 [小小白桌面双足](../wiki/entities/xiaoxiaobai.md) — 低成本开源桌面双足 RL 学习样本：`mozi_rl` 公开 19 关节 MuJoCo 模仿/RL；小小白以 MjLab 训练行走/轮滑并在树莓派运行 ONNX
 
 ### 学完输出什么
 - 一个能在平地上稳定行走的人形 RL 策略（仿真内）
@@ -195,6 +197,7 @@ flowchart LR
 - [Fault-Tolerant Locomotion](../wiki/entities/paper-fault-tolerant-locomotion.md) — 执行器功率损失下的非对称 actor–critic + 可学习步态频率；KYON 68 kg 真机平地（未开源）
 - [FlashSAC](../wiki/methods/flashsac.md) — scaling 式 off-policy SAC 改进：少更新 + 大模型 + 范数约束，G1 盲行走 sim2real 训练由小时级压到约 20 分钟
 - [PACE（足式系统化 Sim2Real）](../wiki/entities/paper-pace-sim2real-legged-robots.md) — chirp 悬空数据辨识紧凑关节动力学参数 + 四项物理能量 reward，无需动力学域随机化即可零样本部署
+- [Flexion FUSE](../wiki/entities/flexion-fuse.md) — Real2Sim 场景变体 + 定制 Newton 高吞吐并行 RL + 真机评估与跨本体重训闭环的商业工程管线参考
 - [Query：Sim2Real 部署检查清单](../wiki/queries/sim2real-checklist.md)
 - [Query：腿式/人形 RL 的 PD 增益设置](../wiki/queries/legged-humanoid-rl-pd-gain-setting.md)
 

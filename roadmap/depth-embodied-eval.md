@@ -135,6 +135,8 @@ flowchart LR
 - 造一组 off-expert 动作序列喂进 WM，检查视觉是否仍有效、末端是否跟随指令
 
 ### 推荐读什么
+
+- [WBench-Long](../wiki/entities/paper-wbench-long.md) — 用动作反演与回访验证长时空间一致性，不把画面延续当记忆保真。
 - [EWMBench](../wiki/entities/ewmbench.md) — Agibot-World 子集统一初始化后三轴打分，数据与评测代码开源
 - [GigaWorld-1 策略评估](../wiki/entities/paper-gigaworld-1-policy-evaluation.md) — WMBench + 7 类视频 WM、4 种动作编码、32.4 万+ rollout；核心结论是**长时序动作忠实 rollout 比短时视觉逼真更决定评估质量**
 - [WorldEcho / WorldSync](../wiki/entities/paper-worldecho-worldsync.md) — 视觉门控 + \(\mathrm{SE}(3)\) NDTW 专测 off-expert 动作跟随
@@ -174,7 +176,7 @@ flowchart LR
 ### 推荐读什么
 - [RoboDojo](../wiki/entities/robodojo.md) — 统一 sim-and-real 评测：42 仿真五维任务 + 18 真机任务，Isaac 异构并行 + RealEval 云真机；verified 上榜须开源训推与权重
 - [RoboLab-120（NVIDIA）](../wiki/entities/robolab.md) — 120 项桌面通用操作任务，聚焦真机训练策略零样本仿真评测、成功率/子任务得分/执行事件与语言、视觉扰动；与 RoboDojo 的 sim+real 协议互补。
-- [RoboColosseum](../wiki/entities/paper-robocolosseum.md) — 跨 124 站点的真实机器人开放配对评测 + 同示范预算微调赛道，按本体报告 DCR / SR / PS 与不确定性，避免把单次真机成功率当通用能力
+- [RoboColosseum](../wiki/entities/paper-robocolosseum.md) — 跨 124 站点的真实机器人开放配对评测 + 同示范预算微调赛道，按本体报告 DCR / SR / PS 与不确定性，避免把单次真机成功率当通用能力；另有 [25K 公开轨迹](../sources/datasets/robocolosseum-25k.md)可复查成功、失败与人工进度，不能当作成功示范。
 - [RoboChallenge Zero](../wiki/entities/paper-robochallenge-zero.md) — 按月增换真机操作任务，严格零样本复测固定系统版本；首发 11 个 Agent、6 任务 330 次执行，需将完整成功率、部分进度和效率分开解释
 - [Poke & Wiggle 第 1 章：PAW-GEN-10](../wiki/entities/paw-reality-check.md) · [第 3 章：代码技能 vs 端到端](../wiki/entities/paw-agentic-robotics-fable.md) — Stage 3 同布局真机配对，分别核对成功、恢复、耗时与练习预算。
 - [2026 BEHAVIOR Challenge](../wiki/entities/behavior-challenge-2026.md) — 100 项长程家务任务的赛事协议：主排名 Q-score 是末状态 BDDL 谓词部分完成度，不等于 full-task success；同时核对 RGB-D+proprio 观测限制与公开/隐藏实例划分
@@ -204,9 +206,15 @@ flowchart LR
 - [RoboDojo-Mirror：镜面反射干扰对照基准](../wiki/entities/paper-robodojo-mirror.md) — 固定目标与评分接口，用有镜面与非反射挡板对照排除视觉感知失效与直接碰撞混淆
 - [DTU-Bench](../wiki/entities/paper-dtu-bench.md) — 同场景中途改目标；把更新递送、短期满足、终态和副作用分别计分。
 - [X-Harness](../wiki/entities/paper-x-harness.md) — 大规模模拟试验比较 harness 配置；复核配对条件、筛选和复测，而非只看汇总峰值。
+- [Pi-RUA](../wiki/entities/pi-rua.md) — 用同一份实验配置对照机器人智能体运行时，分别记录按基准等权和按回合等权的成功率。
 - [PackLab](../wiki/entities/paper-packlab.md) — 把仿真平台、专用多模态模型和分难度评测连在一起，让模型随箱内状态更新选择物体与落点。
 - [ReflexVLA / ReflexBench](../wiki/entities/paper-reflexvla.md) — 延迟感知的动态任务评测
 - [DexBench](../wiki/entities/dexbench.md) — 工业灵巧规格（OSC 六轴 / 18 任务），主张 breakdown curve 而非单一 SR；注意其评测仓仍标 coming soon，是**规格页而非可跑仿真榜**
+- [HUMANO](../wiki/entities/paper-humano-benchmark.md) — 100 项人形移动操作大规模基准，统一 64D SONIC 接口测 ID / 七类 OOD / 长程组合与 G1 真机迁移（`Symbiosis-Robotics/HUMANO` 已开源）
+- [LocoMan](../wiki/entities/paper-locoman-humanoid-benchmark.md) — 121 项仿真 G1 全身移动操作任务与 14,510 条演示基准
+- [Query：人形 Loco-Manip Benchmark 选型指南](../wiki/queries/humanoid-loco-manipulation-benchmark-selection.md) — 五视角对比十个人形移动操作基准与 G1 Sim2Sim 复现门槛
+- [BAVO-Bench](../wiki/entities/paper-bavo-bench.md) — 操作过程中插入外部遮挡的主动视觉基准，分离相机运动可见性增益与任务成功（`HCPLab-SYSU/BAVO-Bench` 已开源）
+- [Tacinf / Taco](../wiki/entities/paper-tacinf.md) — 配对 Sim2Real 触觉力评测基准，区分任务成功、目标力与测量力（`xiangixn/Taco` 已开源）
 - [ManiSkill-HAB](../wiki/entities/paper-notebook-maniskill-hab-a-benchmark-for-low-level-manipula.md) · [Mimicking-Bench](../wiki/entities/paper-notebook-mimicking-bench-a-benchmark-for-generalizable-hu.md) — 低层操作 / 人形模仿套件
 - [VLA SOTA Leaderboard](../wiki/entities/vla-sota-leaderboard.md) — 桌面 VLA 相对位次的外部索引（分数摘自论文，注意协议差异）
 
@@ -313,7 +321,7 @@ flowchart LR
 - 关键词：[动作后果分类 04 · 评估与后训练](../wiki/overview/wm-action-consequence-category-04-eval-posttrain.md)、[具身世界模型六路线 · 评估路线](../wiki/overview/embodied-wm-route-evaluation.md)、[WAM 纵深](depth-wam.md) Stage 5 方向 C
 
 **方向 D：专用域评测**
-- 跨本体生成评测（[H2R-Bench](../wiki/entities/paper-h2r-bench.md)）、人机协作物理一致性（[Physics-Consistent HRC Benchmark](../wiki/entities/paper-physics-consistent-hrc-benchmark.md)）、双臂遥操作（[TeleopBench](../wiki/entities/paper-notebook-teleopbench-a-simulator-centric-benchmark-for-du.md)）
+- 跨本体开放评测（[EmbodiVerse](../wiki/entities/paper-embodiverse.md) — 143 种机器人形态、1,000 项实景来源仿真任务及部署扰动，`MirroS-Lab/EmbodiVerse` 已开源）、跨本体生成评测（[H2R-Bench](../wiki/entities/paper-h2r-bench.md)）、人机协作物理一致性（[Physics-Consistent HRC Benchmark](../wiki/entities/paper-physics-consistent-hrc-benchmark.md)）、双臂遥操作（[TeleopBench](../wiki/entities/paper-notebook-teleopbench-a-simulator-centric-benchmark-for-du.md)）
 - 仿真与基准的整体谱系见 [论文笔记分类 11 · 仿真与基准](../wiki/overview/paper-notebook-category-11-simulation-benchmark.md)
 
 ---

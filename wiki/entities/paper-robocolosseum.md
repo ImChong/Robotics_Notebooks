@@ -3,7 +3,7 @@ type: entity
 project_id: robocolosseum
 tags: [paper, benchmark, evaluation, vla, manipulation, lerobot]
 status: complete
-updated: 2026-11-21
+updated: 2026-12-07
 arxiv: "2611.02497"
 project: https://robocolosseum.ai/
 related:
@@ -19,12 +19,14 @@ original:
   - ../../sources/papers/robocolosseum_arxiv_2611_02497.md
   - ../../sources/sites/robocolosseum.md
   - ../../sources/repos/robocolosseum-client-policy-server.md
+  - ../../sources/datasets/robocolosseum-25k.md
 sources:
   - ../../sources/papers/robocolosseum_arxiv_2611_02497.md
   - ../../sources/sites/robocolosseum.md
   - ../../sources/repos/robocolosseum-client-policy-server.md
+  - ../../sources/datasets/robocolosseum-25k.md
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
-summary: "RoboColosseum（arXiv:2611.02497）：124 站点 / 5,699 组匿名真机 A/B，Open Track 的 DCR 任务难度校准排名与 Fine-tune Track 的 100 示范 / 25 次试验补充评价；公开 Client、Policy Server 与 LeRobot 试验数据。"
+summary: "RoboColosseum（arXiv:2611.02497）：124 站点 / 5,699 组匿名真机 A/B，Open Track 的 DCR 任务难度校准排名与 Fine-tune Track 的 100 示范 / 25 次试验补充评价；公开 Client、Policy Server 与 26,472 条真机评测轨迹。"
 ---
 
 # RoboColosseum：在真实环境中规模化评测物理智能
@@ -161,6 +163,15 @@ sequenceDiagram
 - **提交评测：** 官网申请后由团队确认机器人与接口，可在自有服务器托管策略，或提交 checkpoint 由现场推理机运行；不等于任何用户无需审核就能远程直接控制真机。
 - **安全与证据：** 客户端对动作 chunk、步号/超时等进行检查；风险停止试验按失败处理；高分必须报告相应本体、任务、次数及统计置信度。
 
+### RoboColosseum 25K：12 月单独发布的评测轨迹
+
+| 赛道 | 发布快照 | 适合用来核对 |
+|---|---|---|
+| Open Track | 23,996 条：Franka 10,907、双臂 YAM 10,535、SO-101 2,554 | 按试验配对、人工任务进度与偏好做离线误差分析；有些配对只公开一侧 |
+| Fine-tune Track | 2,476 条：Franka 613、双臂 YAM 585、SO-101 625、G1 653 | 复查同任务不同微调策略的执行过程；G1 本包未包含逐试验得分 |
+
+该 [25K 发布](https://huggingface.co/datasets/RoboColosseum/RoboColosseum-25K)包含成功、失败与部分进展，不是额外的 26,472 条专家示范，也不改动 11 月原论文的配对统计。按实际运行时间分析，应优先读 `observation.capture_timestamp`，不把按固定帧率生成的 `timestamp` 当闭环时间。对齐本体、`action_space` 与采样口径后才合并轨迹；发送给电机的动作指令不是实测位移。发布卡标明 Apache-2.0，并说明自动人脸模糊可能漏检。
+
 ## 局限与风险
 
 1. **覆盖有限：** 论文只是特定日期的初始 8 个模型与四本体快照；可复现不代表所有机构或任务的外推有效。
@@ -201,6 +212,7 @@ sequenceDiagram
 
 - [论文 v1 精读归档](../../sources/papers/robocolosseum_arxiv_2611_02497.md)
 - [项目官网核对](../../sources/sites/robocolosseum.md)
+- [RoboColosseum 25K 数据卡与固定版本](../../sources/datasets/robocolosseum-25k.md)
 - [官方源码精读归档](../../sources/repos/robocolosseum-client-policy-server.md)
 - [arXiv 原文 HTML](https://arxiv.org/html/2611.02497)
 - [LeRobot 官方集成](https://huggingface.co/docs/lerobot/main/en/robocolosseum)

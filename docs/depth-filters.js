@@ -382,7 +382,6 @@
         'wiki/methods/enpire.md',
         'wiki/methods/lwd.md',
         'wiki/entities/awesome-rsi.md',
-        'wiki/entities/rsi-harness.md',
         'wiki/entities/karpathy-autoresearch.md',
         'wiki/entities/paper-metarsi-v1.md',
         'wiki/entities/paper-rsi-survey-2607-07663.md',

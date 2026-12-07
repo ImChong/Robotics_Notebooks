@@ -183,6 +183,7 @@ flowchart LR
 - [STMR 四足时空重定向](../wiki/entities/stmr-quadruped-retargeting.md) — 四足支线主入口，见下节
 - [DTMR｜面向腿式机器人的稠密时间动作重定向](../wiki/entities/paper-dense-temporal-motion-retargeting.md) — SoMa-RT 动作参考后接 GPU 并行 MPPI，在每个控制步联合优化关节控制与参考相位；对照 STMR 的分段时序优化，适合高动态跳跃和时间局部伸缩。
 - [STR](../wiki/entities/paper-str-spatiotemporal-retargeting.md) — 时空重定向：把重定向精度集中分配给任务关键帧、关键身体部位与物体接触，再训练接触感知人形控制
+- [EMR](../wiki/entities/paper-emr-motion-retargeting.md) — 预计算几何代理 + 固定预算约束筛选，在 CPU 上统一处理人形行走、灵巧手与全身人–物重定向（`Beat-in-our-hearts/EMR` 已开源）
 
 ### 四足支线：动物 / 视频关键点 → 四足参考
 
@@ -323,7 +324,7 @@ flowchart LR
 **方向 D：重定向即数据引擎**
 - 大规模重定向管线为 BFM / 全身跟踪基座批量生产训练数据
 - 关键词：[OmniRetarget 数据集](../wiki/entities/omniretarget-dataset.md)、[Query：人形训练数据管线](../wiki/queries/humanoid-training-data-pipeline.md)、[BFM 纵深路线](depth-bfm.md)
-- [BeyondRetarget Plus：互联网视频到人形参考动作](../wiki/entities/paper-beyondretarget-monocular-humanoid.md#beyondretarget-plus2026-11-22-扩展) — Stage 6 离线数据引擎案例：移动相机/全局轨迹、冻结 TRAM/VIMO 与 C-RC1 后处理；与 base 实时遥操作能力分开验证。
+- [BeyondRetarget Plus：互联网视频到人形参考动作](../wiki/entities/paper-beyondretarget-monocular-humanoid.md#beyondretarget-plus-2026-11-22-扩展) — Stage 6 离线数据引擎案例：移动相机/全局轨迹、冻结 TRAM/VIMO 与 C-RC1 后处理；与 base 实时遥操作能力分开验证。
 
 ---
 

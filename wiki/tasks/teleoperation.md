@@ -335,6 +335,8 @@ NVIDIA **SONIC** 项目页（[GEAR-SONIC](https://nvlabs.github.io/GEAR-SONIC/)�
 
 ## 关联页面
 
+- [Unified Teleop XR](../entities/unified-teleop-xr.md)：将 OpenXR 追踪直接送至 ROS 2，作为重定向与安全门控之前的输入。
+
 - [YOCO](../entities/paper-yoco.md) — 少样本免微调的动捕手部标定，用于灵巧遥操作
 
 ### 先读：上游任务与概念

@@ -580,6 +580,16 @@
           "url": "https://github.com/Roboparty/human-humanoid-tools",
           "date_note": "GitHub Release：0.1.0(beta) / HHTools 0.1.0 Preview，2026-09-24 published_at；是 GUI 预览版本，不是首批工具链首发。",
           "date_source": "https://github.com/Roboparty/human-humanoid-tools/releases/tag/0.1.0(beta)"
+        },
+        {
+          "date": "2026-11",
+          "title": "RoboHome",
+          "track": "全屋仿真与数据",
+          "desc": "真实户型约束生成可通行、可交互全屋场景，并以视频参考、仿真真值与可回滚专家程序产生长程移动操作轨迹；公开仓含场景构建/审计入口。",
+          "id": "entity-paper-robohome",
+          "url": "https://roboparty.github.io/RoboHome/",
+          "date_note": "arXiv:2611.37700 v1 提交于 2026-11-28。",
+          "date_source": "https://arxiv.org/abs/2611.37700"
         }
       ]
     }

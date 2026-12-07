@@ -118,6 +118,8 @@ flowchart LR
 ### 推荐读什么
 - **人形多人形搬运与互作用**：
   - [decMHT（去中心化多人形拾取与搬运）](../wiki/entities/paper-decentralized-multi-humanoid-pickup.md) — 物体局部附着 + 冻结下层行走，零样本 1→10 机搬运与 Digit V3 真机
+  - [EgoCo（自视角感知双人形协同搬运）](../wiki/entities/paper-egoco-collaborative-carrying.md) — 双 G1 用机载 LiDAR、物体几何与无线提议共识，在无预建地图/动捕房间搬运长物体
+  - [PIVOT（狭窄空间双人形协同移动操作）](../wiki/entities/paper-pivot-cooperative-humanoid-transport.md) — 共享载荷坐标系融合双 G1 RGB/LiDAR，单一策略联动规划载荷与双机通过受限通道
   - [Heave-Ho（语音与时间格同步多人形）](../wiki/entities/paper-heave-ho-2611-22275.md) — 共享 SONIC + 残差 MAPPO 配合视觉规划与无网络广播语音同步
   - [Rhythm（双人形全身交互与真机 G1 部署）](../wiki/entities/paper-rhythm-dual-humanoid-interaction.md) — IAMR 解耦重定向消穿透 + IGRL 图奖励 + G1 拥抱共舞实机
   - [TeamHOI（2–8 人协同交互统一策略）](../wiki/entities/paper-amp-survey-17-teamhoi.md) — 队友 token + masked AMP 实现人数变化零重训搬运
@@ -190,6 +192,7 @@ flowchart LR
 - [CREG（证据驱动共享信念基准）](../wiki/entities/paper-creg-evidence-grounded-shared-belief.md) — 跨互联机器人的语义证据融合与实体对齐诊断
 - [CoRelNav（多机空间关系语义导航）](../wiki/entities/paper-agentic-2609-27720.md) 与 [AGOS-Bench / AGOS-Agent（空地协同目标搜索）](../wiki/entities/paper-agentic-2609-08402.md) — 异构/跨机视角证据合并与事件驱动协同探索
 - [人形足球群体智能（UDP + ACO + Flocking）](../wiki/entities/paper-humanoid-soccer-swarm-intelligence.md) vs [ARTEMIS 分层冠军系统](../wiki/entities/paper-notebook-a-hierarchical-model-based-system-for-high-perfo.md) — 去中心化轻通信与集中规划对照样本
+- [D²SLAM](../wiki/entities/paper-d2slam.md)（IEEE T-RO 2024）与 [Kimera-Multi](../wiki/entities/paper-kimera-multi.md)（IEEE T-RO 2022）— 分别代表分布式协同视觉惯性 SLAM（近场 D²VINS + 远场 D²PGO，`HKUST-Aerial-Robotics/D2SLAM` 已开源）与分布式多机度量语义 SLAM（`MIT-SPARK/Kimera-Multi` 已开源）
 - [ROS 2 基础](../wiki/concepts/ros2-basics.md) · [DDS 通信与 QoS](../wiki/concepts/dds-communication.md) · [ROS 2 vs LCM 对比](../wiki/comparisons/ros2-vs-lcm.md) · [时钟同步算法](../wiki/concepts/clock-synchronization-algorithms.md) — 多机硬件联调工程必考基础设施
 
 ### 推荐做什么

@@ -148,6 +148,7 @@ flowchart LR
 - [全尺寸人形运行时安全与分级力权限](../wiki/entities/paper-runtime-safety-graduated-force-authority.md) — H1-2 实机案例：独立安全限幅或急停直接断力会破坏平衡导致摔倒，论证分级力权限交接边界
 - [Safe-Stop](../wiki/entities/paper-safe-stop-humanoid.md) — 急停建模为 reach-avoid，双 stoppability 估计一致才停，否则 damping fallback
 - [ResSafe](../wiki/entities/paper-ressafe.md) / [SafeWBC](../wiki/entities/paper-motion-cerebellum-safewbc.md) — 学习型 / CBF 型安全层接在策略或 WBC 输出之后
+- [Safety-Conditioned Motion Tracking](../wiki/entities/paper-safety-conditioned-motion-tracking.md) — Amazon FAR/Stanford/UCB/NVIDIA：先学无障碍跟踪，再零初始化引入 10 球最近障碍距离/变化率/梯度观测与概率终止训练 G1 避障，对照经典 CBF 安全滤器（`amazon-far/safe_motion_tracking` 已开源）
 - [人形机器人电气开关遥操作](../wiki/entities/paper-humanoid-electrical-switching-runtime-filter.md) — 感知提供场景约束、CBF-QP 检查遥操作指令；用断电台架对照截止时间和保持恢复，不能外推到带电现场。
 - [SafeFall](../wiki/entities/paper-hrl-stack-41-safefall.md) 与 [Balance Recovery](../wiki/tasks/balance-recovery.md) — 摔倒预测 + 减损策略，平时 dormant
 - [Hardware-in-the-Loop](../wiki/concepts/hardware-in-the-loop.md) / [人形测试流程 L0–L5](../wiki/concepts/humanoid-testing-workflow.md) — 上机前的逐级验证

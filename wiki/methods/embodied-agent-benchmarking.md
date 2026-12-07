@@ -84,6 +84,8 @@ RoboArena 的实证覆盖单一 DROID 类配置及其策略池；不能直接推
 
 ## 关联页面
 
+- [Pi-RUA](../entities/pi-rua.md)：把模型、任务、工具协议和运行时版本分别固定，再做同协议对照，保留可复核轨迹。
+
 - [EmbodiVerse](../entities/paper-embodiverse.md)：将跨本体适应、故障扰动与任务评测分开，公开 100 项基础任务，不把它当成完整研究基准。
 
 - [RoboLiveMem](../entities/paper-robolivemem.md)：配对暂停、持续和可见对照，区分动作晚于变化、使用过时观测和跟丢不可见目标。

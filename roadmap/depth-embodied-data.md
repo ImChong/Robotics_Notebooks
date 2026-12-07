@@ -134,6 +134,8 @@ flowchart LR
 
 ### 推荐读什么
 
+- [ESpaDa](../wiki/entities/espada.md) — 第一视角单帧生成空间标注，再由独立模型审校；不直接提供动作标签。
+
 - [ARISE](../wiki/entities/paper-arise.md) — 用 AR 在执行前预览并修正策略动作，形成干预数据。
 - [Embodied Data Cleaning（具身数据清洗）](../wiki/concepts/embodied-data-cleaning.md) — 时序对齐 / 异常过滤 / 重定向修复 / 分段剪辑四步管线，本阶段的核心页
 - [Motion Data Quality](../wiki/concepts/motion-data-quality.md) — 用四轴口径给清洗结果打分
@@ -225,8 +227,11 @@ flowchart LR
 - [Real2Sim 纵深](depth-real2sim.md) 与 [SimFoundry](../wiki/entities/paper-simfoundry-real2sim-scene-generation.md) — 仿真侧资产供给的姊妹路线
 - [Movens-Zero / Movens-5M](../wiki/entities/paper-movens-zero.md) — Stage 4 视频→机器人动作的规模化数据实例：15M 人类序列经修复、G1 重定向、闭环跟踪筛选为论文报告的 5M 可执行轨迹；分清 HF 预览与全量 tar shards 及 `other` 许可
 - [PHUMA](../wiki/entities/dataset-bfm-phuma.md) 与 [动作重定向纵深](depth-motion-retargeting.md) — 人 → 本体折算的物理可靠性侧
-- [BeyondRetarget Plus（单目人体视频 → 多机运动数据）](../wiki/entities/paper-beyondretarget-monocular-humanoid.md#beyondretarget-plus2026-11-22-扩展) — Stage 4 海量离线人视频折算：移动相机/世界轨迹 + C-RC1，须量化失败片段与许可证
+- [BeyondRetarget Plus（单目人体视频 → 多机运动数据）](../wiki/entities/paper-beyondretarget-monocular-humanoid.md#beyondretarget-plus-2026-11-22-扩展) — Stage 4 海量离线人视频折算：移动相机/世界轨迹 + C-RC1，须量化失败片段与许可证
 - [SoftMimicGen](../wiki/entities/paper-softmimicgen.md) — 少量遥操作示范 + 子任务标注 + 自动轨迹生成，批量合成毛巾 / 绳索 / 毛绒玩具等可变形物体操作数据（ICRA 2026）
+- [Agentic Data Curation](../wiki/entities/paper-agentic-data-curation.md) — 编码智能体追踪学生 rollout 失败并反查特权 GaP 教师节点，迭代修订演示生成程序与配比（`XinyueZhuXY/agentic-data-curation` 已开源）
+- [SimScale](../wiki/entities/paper-simscale-agentic.md) — 类别级资产生成器 + 单条仿真示范扩展多几何、多姿态双臂训练数据并迁真机（`ARISE-Initiative/simscale` 已开源）
+- [RoboHome](../wiki/entities/paper-robohome.md) — 真实户型约束全屋生成 + 回滚重放验证移动操作轨迹（`Roboparty/RoboHome` 公开场景流水线，轨迹生成与评测脚本分开）
 
 ### 学完输出什么
 - 一张自己场景的"便宜数据 → 有效真机样本"折算率表
@@ -241,6 +246,7 @@ flowchart LR
 - 了解 [具身规模法则](../wiki/concepts/embodied-scaling-laws.md) 的基本读法
 
 **方向 A：混合配比是配方问题，不是加总问题**
+- [机器人策略到底需要多少数据？（Voxel51 综述）](../wiki/overview/voxel51-robot-policy-training-data.md) — 把数据预算拆解为场景覆盖、关键动作质量、失败恢复与留出闭环收益，而非用总小时数预测成功率
 - 五层金字塔的取点即配方：[Data Pyramid](../wiki/entities/paper-data-pyramid-embodied-manipulation.md) 从数据配方视角分析具身脑 / VLA / WAM 三类基础模型，说明同一批数据对不同模型族的价值并不相同
 - 跨形态混合训练常优于单一形态，且**多样性往往比单任务高精度更重要**（[Embodied Scaling Laws](../wiki/concepts/embodied-scaling-laws.md) 核心观察 1–2）；但混合比例本身是超参，需要自己的消融
 
