@@ -567,6 +567,10 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-07] ingest | ReEnact：从人类视频任务语义编译人形机器人示范
+
+- 通读 arXiv v2 与附录，区分作者仿真通过率、同配方 SIMPLE 对照和多视角实验，未将其记为真机结果。
+
 ## [2026-12-07] lint | 每周审查 36 条路线、39 家公司与 7 个实验室 JSON 及筛选配置；修复 3 处锚点、1 处重复链、1 处死链与 1 处主路线回链，并挂载近期 3/3 完备节点（1748 唯一节点，3/3 1746）
 
 ## [2026-12-07] ingest | 收录 Pi-RUA 并更新 PEAR 训练与采样栈
