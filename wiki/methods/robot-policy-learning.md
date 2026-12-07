@@ -2,7 +2,7 @@
 type: method
 tags: [robotics, policy, learning]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-07
 summary: "明确机器人策略的观测和动作契约，按可获得的示范或奖励选择训练方法，以目标场景的闭环实验验证。"
 sources:
   - ../../sources/papers/robot-policy-learning-primary.md
@@ -59,6 +59,12 @@ flowchart TD
 - **训练策略**：演示稳定且采集成本可接受时，先跑 BC 基线。若同一观测对应多个合理的未来动作，连续确定性回归可能平均不同模式；[Diffusion Policy](../entities/paper-diffusion-policy.md) 将动作序列分布建模成条件去噪。当任务有可验证奖励时，RL 才有可用的比较目标；奖励应与独立任务验收对照，以发现策略只满足代理指标的问题。
 - **适配接口**：先冻结观测字典、控制类型与坐标系，再决定共享初始化或新训练。以 [Octo](../entities/paper-octo.md) 为例，要把预训练分布内的开箱表现和用目标演示做的跨接口微调分开判断；传感模态、动作维度或归一化改变需要明确适配。
 - **运行闭环**：记录观测长度、预测动作长度和执行前缀长度三个不同量。缩短执行前缀通常提高观测刷新频率，但增加推理负担；需要同时考虑端到端时延、通信和底层控制周期，而非只看模型吞吐。
+
+## 源码运行时序图
+
+**不适用**。README 将策略框架与论文作为独立资源索引。未发布一套可从该仓启动的策略训练和推理实现，训练细节随条目对应项目而异。
+
+> 核对依据（2026-12-07，静态阅读）：[`chonghanqin/Awesome-Agentic-Robots@6a4038a3`](https://github.com/chonghanqin/Awesome-Agentic-Robots/tree/6a4038a38d19e9b5331b9d5e62a4360866db8c8c) 的 [`README.md`](https://github.com/chonghanqin/Awesome-Agentic-Robots/blob/6a4038a38d19e9b5331b9d5e62a4360866db8c8c/README.md)。
 
 ## 工程实践
 

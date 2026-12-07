@@ -7,6 +7,8 @@
 - **链接：** https://github.com/Nate711/pupperv3-monorepo/tree/main
 - **入库日期：** 2026-06-04
 - **一句话说明：** Pupper v3 机载软件 monorepo：ROS 2 工作区与运行时代码，与 [官方文档](https://pupper-v3-documentation.readthedocs.io/en/latest/development/modifying_code.html) 中的 `~/pupperv3-monorepo` 路径一致。
+- **核对范围：** 2026-12-07 通读 [Pupper v3 官方开发指南](https://pupper-v3-documentation.readthedocs.io/en/latest/development/modifying_code.html) 与 `6f96c5e7` 的仓库 README、Neural Controller 和控制板硬件接口 README，静态检查 `neural_controller.cpp` 的生命周期和 update 路径。
+- **通读：** 已完成
 
 ## 为什么值得保留
 

@@ -14,7 +14,7 @@ tags:
 - sun254667-wm
 status: complete
 venue: curated
-updated: 2026-11-14
+updated: 2026-12-07
 related:
 - ../concepts/world-action-models.md
 - ../methods/imitation-learning.md
@@ -35,6 +35,7 @@ related:
 - ../methods/model-based-rl.md
 - ../tasks/locomotion.md
 sources:
+- ../../sources/repos/egowam.md
 - ../../sources/papers/egowam_arxiv_2607_08436.md
 - ../../sources/papers/egowam.md
 - ../../sources/papers/egosteer_arxiv_2607_09701.md
@@ -46,6 +47,7 @@ summary: EgoWAM（Georgia Tech RL²，arXiv:2607.08436）：固定 HPT 骨干、
 project_id: egowam-egocentric-human-wam-co-training
 original: ../../sources/papers/egowam_arxiv_2607_08436.md
 arxiv: '2607.08436'
+code: https://github.com/GaTech-RL2/EgoWAM
 ---
 
 # EgoWAM（野外 Egocentric 人数据 · World Action Model 协同训练）
@@ -116,6 +118,30 @@ flowchart TB
 
 **联合训练（§4.3）：** L = L_action(机器人 + 人) + λ(L_world(机器人) + L_world(人))，λ=1；每步 32 条机器人 + 32 条人样本。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as trainHydra.py
+  participant H as Hydra 配置
+  participant D as 数据模块
+  participant T as Lightning Trainer
+  participant P as 策略 LightningModule
+  U->>H: 读取模型、数据集与 trainer 配置
+  U->>D: 实例化训练和验证数据集
+  U->>P: 装配选定的策略 variant
+  U->>T: fit 传入模型、数据与可选恢复路径
+  T->>D: 为当前训练步骤取批次
+  D->>T: 返回混合采样后的训练样本
+  T->>P: 调用训练步，计算动作及所配置的世界预测损失
+  P->>T: 返回训练损失与指标
+```
+
+以 EgoWAM 官方 Hydra 训练入口为例，具体动作头和世界预测目标由所选 variant 决定。项目页已链接公开实现。
+
+> 核对依据（2026-12-07，静态阅读）：[`GaTech-RL2/EgoWAM@c87617fe`](https://github.com/GaTech-RL2/EgoWAM/tree/c87617fe37a6ed6a951e6b176ad552200c425c93) 的 [`egowam/trainHydra.py`](https://github.com/GaTech-RL2/EgoWAM/blob/c87617fe37a6ed6a951e6b176ad552200c425c93/egowam/trainHydra.py)、[`egowam/pl_utils/pl_model.py`](https://github.com/GaTech-RL2/EgoWAM/blob/c87617fe37a6ed6a951e6b176ad552200c425c93/egowam/pl_utils/pl_model.py)。
+
 ## 工程实践
 
 - **平台（§5.1，附录 C.1）：** 两条直立 ARX5 6-DoF 臂，Aria 眼镜头戴，两个腕部 RealSense D405，Quest 3 遥操作，Mink IK 执行。
@@ -157,7 +183,7 @@ EgoWAM 说明世界预测目标会改变人类视频共训练的收益，现有�
 - 摘要中的「最高 4×」「20–30%」未在正文给出明确的计算口径（比率还是点数、哪个任务），本页对此未能复核。
 - 未对齐消融（图 8）只在 bag-grocery 做、只比 BC 与 3D flow；对齐消融（图 9）只在 cup-on-saucer 做，未对每个世界目标做完整对称消融。
 - RoboTwin 的 stack 任务评测物体外观被意外改变（作者标 †），数字不宜当标准基准成绩。
-- 论文未给出代码仓库地址；本页不写 `code:`。
+- 项目页于 2026-12-07 核对已链接官方训练仓。[源码归档](../../sources/repos/egowam.md)记录了 quickstart 与各配置的依赖边界。
 
 ## 关联页面
 
@@ -184,6 +210,7 @@ EgoWAM 说明世界预测目标会改变人类视频共训练的收益，现有�
 ## 参考来源
 
 - [EgoWAM 论文通读归档（arXiv:2607.08436）](../../sources/papers/egowam_arxiv_2607_08436.md)
+- [EgoWAM 官方源码归档](../../sources/repos/egowam.md)
 - [EgoWAM 项目页摘录](../../sources/papers/egowam.md)
 - [EgoSteer 论文摘录（对照）](../../sources/papers/egosteer_arxiv_2607_09701.md)
 - [EgoVerse 论文摘录](../../sources/papers/egoverse_arxiv_2604_07607.md)

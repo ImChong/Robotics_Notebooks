@@ -19,7 +19,7 @@ tags:
 status: complete
 arxiv: "2607.06988"
 venue: arxiv
-updated: 2026-11-22
+updated: 2026-12-07
 original: ../../sources/papers/wam_ttt_arxiv_2607_06988.md
 related:
   - ../concepts/world-action-models.md
@@ -114,6 +114,12 @@ flowchart TB
 | L_vg^human | 人视频（无动作） | 标准 LDA 视频预测损失，驱动快权重吸收视觉动力学 |
 | L_KVM^(ℓ) | 人 token 的 K/V | 结构化写入，使 f_W(K_h)≈V_h |
 | L_WAM^robot | 机器人视频 + 动作 | 仅外环：让 TTT 残差后的表示仍产生可执行控制 |
+
+## 源码运行时序图
+
+**不适用**。核对论文与官方项目页，项目页公开了演示视频和引用信息，未提供 WAM-TTT 在线引导或控制的代码入口。Awesome World Models 的条目仅作索引。
+
+> 核对依据（2026-12-07，静态阅读）：<https://wam-ttt.github.io/>、<https://arxiv.org/html/2607.06988>。
 
 ## 工程实践
 

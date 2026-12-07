@@ -2,7 +2,7 @@
 type: method
 tags: [robotics, software, integration]
 status: complete
-updated: 2026-12-01
+updated: 2026-12-07
 summary: "将传感、通信、控制和应用模块连接为可运行、可诊断的机器人软件系统。"
 sources:
   - ../../sources/repos/awesome-agentic-robots-survey-index.md
@@ -47,6 +47,12 @@ flowchart LR
     N4["硬件联调与故障验收"]
     N0 --> N1 --> N2 --> N3 --> N4
 ```
+
+## 源码运行时序图
+
+**不适用**。本页讨论机器人软件集成的接口和诊断边界，README 只汇编相关案例链接，未提供可启动的统一集成运行时。
+
+> 核对依据（2026-12-07，静态阅读）：[`chonghanqin/Awesome-Agentic-Robots@6a4038a3`](https://github.com/chonghanqin/Awesome-Agentic-Robots/tree/6a4038a38d19e9b5331b9d5e62a4360866db8c8c) 的 [`README.md`](https://github.com/chonghanqin/Awesome-Agentic-Robots/blob/6a4038a38d19e9b5331b9d5e62a4360866db8c8c/README.md)。
 
 ## 工程实践
 

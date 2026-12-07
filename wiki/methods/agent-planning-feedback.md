@@ -2,7 +2,7 @@
 type: method
 tags: [agent, planning, feedback]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-07
 summary: "将任务分解、行动选择和环境反馈组织为可检查的智能体执行循环。"
 sources:
   - ../../sources/sites/method-agent-planning-feedback-primary-20261126.md
@@ -53,6 +53,33 @@ flowchart LR
   N4 --> N1
   K -->|阻塞或超限| Stop["暂停并报告"]
 ```
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant N as Jupyter notebook
+  participant L as ChatOpenAI
+  participant H as message_history
+  loop 最多三轮
+    N->>H: 读取任务及可用的上一轮评论
+    N->>L: invoke 生成或修订候选代码
+    L->>N: 返回候选文本
+    N->>H: 追加生成结果
+    N->>L: 另发审阅角色提示、原任务与候选代码
+    L->>N: 返回评论或 CODE_IS_PERFECT
+    alt 审阅满足停止条件
+      N->>N: 退出循环并打印最终候选
+    else 仍需修订
+      N->>H: 保存评论供下一轮使用
+    end
+  end
+```
+
+该 notebook 以阶乘函数为练习，生成与审阅都调用同一个 ChatOpenAI 实例。退出条件是审阅文本的约定标志或达到轮数上限，代码质量由示例中的文字审阅判断。
+
+> 核对依据（2026-12-07，静态阅读）：[`evoiz/Agentic-Design-Patterns@e11e6fbd`](https://github.com/evoiz/Agentic-Design-Patterns/tree/e11e6fbd9d3d1d747edbf1f151d32f58480b55fc) 的 [`chapter_notebooks/Chapter_04_Reflection_(Iterative_Loop).ipynb`](https://github.com/evoiz/Agentic-Design-Patterns/blob/e11e6fbd9d3d1d747edbf1f151d32f58480b55fc/chapter_notebooks/Chapter_04_Reflection_%28Iterative_Loop%29.ipynb)。
 
 ## 工程实践
 

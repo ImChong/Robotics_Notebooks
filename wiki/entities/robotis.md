@@ -2,7 +2,7 @@
 type: entity
 tags: [robotis, hardware, dynamixel, physical-ai, ros2, open-source, cyclo, humanoid, manipulator]
 status: complete
-updated: 2026-09-28
+updated: 2026-12-07
 summary: "乐百机器人（ROBOTIS）官方开源组织 ROBOTIS-GIT（154 仓）：Dynamixel、TurtleBot3/OP3、Cyclo Physical AI（Isaac cyclo_lab + mjlab cyclo_mjlab、physical_ai_tools、cyclo_intelligence）与 Zenoh×LeRobot 桥接。"
 related:
   - ./robotis-ai-worker.md
@@ -27,11 +27,14 @@ related:
   - ../tasks/manipulation.md
   - ../tasks/teleoperation.md
 sources:
+  - ../../sources/repos/dynamixel_sdk.md
   - ../../sources/repos/robotis-git.md
   - ../../sources/repos/cyclo_control.md
   - ../../sources/repos/cyclo_mjlab.md
   - ../../sources/repos/zenoh_ros2_sdk.md
   - ../../sources/blogs/wechat_human_five_robotis_humanoid_skills_nvidia_stack_2026-09-28.md
+original:
+  - ../../sources/repos/dynamixel_sdk.md
 ---
 
 # ROBOTIS（乐百机器人）
@@ -117,6 +120,28 @@ flowchart TB
 
 `cyclo_manager`、`soma-retargeter` 等：在组织归档与本 hub 导航；深度细节见对应 `sources/repos/`。HX Friends 设计与 URDF 见 [独立实体页](./robotis-hx-friends.md) 和 [项目归档](../../sources/repos/robotis-hx-friends.md)。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as read_write.py
+  participant P as PortHandler
+  participant H as Protocol2PacketHandler
+  participant D as DYNAMIXEL
+  U->>P: openPort 并配置波特率
+  U->>H: read4ByteTxRx 读取 Present Position
+  H->>P: 发送读请求并等待状态包
+  P->>D: 串口传输读请求
+  D->>P: 返回位置状态包
+  P->>H: 交付收到的字节
+  H->>U: 返回位置值、通信结果和设备错误码
+```
+
+公司总览以官方 DynamixelSDK 的串口示例界定一条公开运行路径，图只展示其位置回读部分。
+
+> 核对依据（2026-12-07，静态阅读）：[`ROBOTIS-GIT/DynamixelSDK@c1eb0e82`](https://github.com/ROBOTIS-GIT/DynamixelSDK/tree/c1eb0e82500a7fc58ace0cc9c2a56685ccef8079) 的 [`python/tests/protocol2_0/read_write.py`](https://github.com/ROBOTIS-GIT/DynamixelSDK/blob/c1eb0e82500a7fc58ace0cc9c2a56685ccef8079/python/tests/protocol2_0/read_write.py)、[`python/src/dynamixel_sdk/port_handler.py`](https://github.com/ROBOTIS-GIT/DynamixelSDK/blob/c1eb0e82500a7fc58ace0cc9c2a56685ccef8079/python/src/dynamixel_sdk/port_handler.py)、[`python/src/dynamixel_sdk/protocol2_packet_handler.py`](https://github.com/ROBOTIS-GIT/DynamixelSDK/blob/c1eb0e82500a7fc58ace0cc9c2a56685ccef8079/python/src/dynamixel_sdk/protocol2_packet_handler.py)。
+
 ## 工程实践
 
 1. **先定产品线**：教学轮式 → TurtleBot3 eManual；桌面臂 → OpenMANIPULATOR / OMY；半人形操作 → AI Worker + [ai.robotis.com](https://ai.robotis.com/)；人形 K1 → AI Sapiens docs。
@@ -145,6 +170,8 @@ flowchart TB
 - [Unitree（厂商对照）](./unitree.md)
 
 ## 参考来源
+
+- [一手资料归档](../../sources/repos/dynamixel_sdk.md)
 
 - [sources/repos/robotis-git.md](../../sources/repos/robotis-git.md)
 - [sources/repos/cyclo.md](../../sources/repos/cyclo.md)

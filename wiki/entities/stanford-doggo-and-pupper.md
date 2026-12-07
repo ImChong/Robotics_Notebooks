@@ -2,7 +2,7 @@
 type: entity
 tags: [quadruped, open-source, stanford, legged, education, research, pupper, ros2, vlm]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-07
 related:
   - ./quadruped-robot.md
   - ./easy-quadruped.md
@@ -28,6 +28,9 @@ sources:
   - ../../sources/blogs/wechat_githubstore_18_open_source_robot_projects.md
   - ../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md
 summary: "Stanford Doggo 与 Pupper 开源四足生态：Doggo 偏高动态跳跃（QDD 同步带 + ODrive）；Pupper 从教学版演进至 v3 伴侣平台（~$2000 自组、Pi 5 + GIM4305、仿真 RL、VLM/语音、ROS 2 monorepo 与 CS 123 课程）。"
+original:
+  - ../../sources/repos/pupperv3_monorepo.md
+  - ../../sources/repos/stanford_doggo_project.md
 ---
 
 # Stanford Doggo / Pupper（开源四足）
@@ -107,6 +110,34 @@ flowchart LR
   SAFE --> OP
 ```
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant M as ros2_control
+  participant C as NeuralController
+  participant I as 状态接口
+  participant P as 神经策略
+  participant O as 命令接口
+  M->>C: 调用 update
+  C->>I: 读取关节状态及 IMU 观测
+  C->>P: 组装当前观测并运行策略
+  P->>C: 返回各关节动作
+  C->>C: 限幅并检查动作有效性
+  C->>O: 写入关节命令
+  M->>O: 通过硬件组件消费命令
+```
+
+以 Pupper v3 的神经控制器路径为例。控制板写出由 ros2_control 硬件层处理，早期 Stanford Doggo 的 Teensy 与 ODrive 使用另一套固件。
+
+> 核对依据（2026-12-07，静态阅读）：[`Nate711/pupperv3-monorepo@6f96c5e7`](https://github.com/Nate711/pupperv3-monorepo/tree/6f96c5e79faa05492992c19918f8cd90b9243281) 的 [`ros2_ws/src/neural_controller/README.md`](https://github.com/Nate711/pupperv3-monorepo/blob/6f96c5e79faa05492992c19918f8cd90b9243281/ros2_ws/src/neural_controller/README.md)、[`ros2_ws/src/neural_controller/src/neural_controller.cpp`](https://github.com/Nate711/pupperv3-monorepo/blob/6f96c5e79faa05492992c19918f8cd90b9243281/ros2_ws/src/neural_controller/src/neural_controller.cpp)、[`ros2_ws/src/control_board_hardware_interface/README.md`](https://github.com/Nate711/pupperv3-monorepo/blob/6f96c5e79faa05492992c19918f8cd90b9243281/ros2_ws/src/control_board_hardware_interface/README.md)。
+
+## 工程实践
+
+- Pupper v3 的开发入口是 monorepo 的 `ros2_ws`。需要调试控制器时，先对照官方开发指南里的 launch 配置，确认当前加载的策略与硬件接口。先模拟验证 ROS 2 接口，再接控制板。
+- 复查 Doggo 时分别定位 Teensy 状态逻辑和 ODrive 的腿级控制器。两处的控制周期、坐标参数和固件入口分别由各自仓库说明。
+
 ## 开源与文档入口
 
 | 类型 | 链接 |
@@ -118,7 +149,7 @@ flowchart LR
 | 早期聚合 / CAD（微信策展） | [Nate711](https://github.com/Nate711)、[StanfordPupper](https://github.com/stanfordroboticsclub/StanfordPupper) — 链路易变，以 v3 文档为准 |
 | Doggo 高动态参考 | 俱乐部历史仓库与文献；见 [四足](./quadruped-robot.md) 页 RL 举例 |
 
-## 常见误区
+## 局限与常见误区
 
 1. **把 v3 与 easy_quadruped 当成同一套栈** — easy_quadruped 承接 **StanfordQuadruped 模型控制 + MuJoCo**；v3 走 **GIM4305 + ROS 2 monorepo + RL/VLM**，勿混用 BOM 与代码路径。
 2. **忽略安全章节** — v3 面向人旁使用（含儿童），须读文档 [Safety](https://pupper-v3-documentation.readthedocs.io/en/latest/using_pupper/safety.html)（E-STOP、勿抓线缆抬机、电机高温等）。

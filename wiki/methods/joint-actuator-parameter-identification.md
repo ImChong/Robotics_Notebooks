@@ -2,7 +2,7 @@
 type: method
 tags: [system-identification, actuator, friction, armature, sim2real, identification]
 status: complete
-updated: 2026-11-17
+updated: 2026-12-07
 related:
   - ./ssrm-steady-state-response-method.md
   - ../concepts/system-identification.md
@@ -104,6 +104,29 @@ flowchart TB
 - 库仑：$Y_c$ 第 $i$ 列是 $\mathrm{sign}(\dot q_i)$（零速要死区，否则矩阵病态）
 
 浮动基不要把这三列写进基座行——基座方程看不到关节摩擦（Ayusawa 2014）。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 操作者
+  participant X as excite.py
+  participant D as 测量数据
+  participant I as identifier.py
+  participant P as Identification
+  U->>X: 按机器人模型和配置生成或执行激励
+  X->>D: 采集路径写入关节运动与力矩测量
+  U->>I: 传入配置、URDF 和测量文件
+  I->>D: 读入训练测量序列
+  I->>P: 初始化模型与辨识数据
+  P->>P: 构造回归矩阵并估计惯性参数
+  P->>I: 返回参数拟合与力矩重构结果
+```
+
+以 FloBaRoID 的离线辨识为例。激励轨迹生成和数据采集属于前段，辨识输入是已记录的测量文件。
+
+> 核对依据（2026-12-07，静态阅读）：[`kjyv/FloBaRoID@268749d4`](https://github.com/kjyv/FloBaRoID/tree/268749d46e24d29247371df797e305ebae4db2b1) 的 [`excite.py`](https://github.com/kjyv/FloBaRoID/blob/268749d46e24d29247371df797e305ebae4db2b1/excite.py)、[`identifier.py`](https://github.com/kjyv/FloBaRoID/blob/268749d46e24d29247371df797e305ebae4db2b1/identifier.py)。
 
 ## 工程实践
 

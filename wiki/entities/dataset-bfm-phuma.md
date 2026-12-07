@@ -2,7 +2,7 @@
 type: entity
 tags: [dataset, bfm, behavior-foundation-model, human-motion, humanoid-locomotion, unitree-g1, physisink, awesome-bfm-papers]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-07
 summary: "DAVIAN/KAIST 物理可信人形 locomotion 集：PhySINK 重定向后的 G1/H1-2 轨迹约 73 h；Hugging Face 一键下载，ProtoMotions 原生支持，真机 G1 tracking 优于 AMASS 同管线。"
 related:
   - ../concepts/behavior-foundation-model.md
@@ -71,6 +71,29 @@ flowchart LR
   real[Unitree G1 真机]
   src --> cur --> phys --> out --> rl --> real
 ```
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 数据准备调用者
+  participant B as preprocess_smplx_folder.py
+  participant D as SMPL-X 模型
+  participant O as 输出目录
+  U->>B: 指定输入目录和筛选参数
+  B->>D: 加载模型并读取脚部顶点配置
+  loop 每条动作文件
+    B->>D: 从姿态参数逐帧求关节与顶点
+    D->>B: 返回几何以估计地面和足部接触
+    B->>B: 切窗并按接触、jerk 等条件过滤
+    B->>O: 写出通过条件的 NPY 片段
+  end
+```
+
+图展示 PHUMA 官方源码发布的 SMPL-X 数据质检入口。公开的机器人动作数据也可按 README 直接下载。
+
+> 核对依据（2026-12-07，静态阅读）：[`davian-robotics/PHUMA@2faf15b5`](https://github.com/davian-robotics/PHUMA/tree/2faf15b52a3498bfcc3352ecb443dc0b5cd642ac) 的 [`download_phuma.sh`](https://github.com/davian-robotics/PHUMA/blob/2faf15b52a3498bfcc3352ecb443dc0b5cd642ac/download_phuma.sh)、[`src/curation/preprocess_smplx.py`](https://github.com/davian-robotics/PHUMA/blob/2faf15b52a3498bfcc3352ecb443dc0b5cd642ac/src/curation/preprocess_smplx.py)、[`src/curation/preprocess_smplx_folder.py`](https://github.com/davian-robotics/PHUMA/blob/2faf15b52a3498bfcc3352ecb443dc0b5cd642ac/src/curation/preprocess_smplx_folder.py)。
 
 ## 工程实践
 

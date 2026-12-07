@@ -2,7 +2,7 @@
 type: method
 tags: [perception, grasping, manipulation, point-cloud, rgbd, 6dof, deep-learning]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-07
 related:
   - ../entities/paper-f2g-pose.md
   - ../queries/robot-perception-stack-selection-loop.md
@@ -139,6 +139,30 @@ flowchart LR
 - **Top-K 成功率**（仿真物理执行）：抓起最优 K 个候选的实际成功率，是 AP 的物理化补充。
 - **MPPH (Mean Picks Per Hour)**：bin clearing 场景下的 **吞吐**，AnyGrasp 等 SDK 常报。
 - **抓取稳定性**：执行后保持时长、滑移率（结合触觉反馈，参见 [Contact-Rich Manipulation](../concepts/contact-rich-manipulation.md)）。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as demo.py
+  participant D as RGB-D 文件
+  participant G as GraspDetector
+  participant V as Open3D
+  U->>G: 构造并检查 detector
+  U->>D: load_point_cloud 读深度、颜色和相机内参
+  D->>U: 形成相机坐标系点云与颜色
+  U->>G: 传入点云及 workspace 或 steering 配置
+  G->>U: 返回抓取候选
+  U->>U: 对稀疏候选做 NMS 和分数排序
+  opt 启用可视化
+    U->>V: 显示点云与抓取夹爪几何
+  end
+```
+
+以 AnyGrasp 公布的 Python 检测示例为例。模型推理封装在 GraspDetector SDK 中，图覆盖可见的输入、调用与可视化边界。
+
+> 核对依据（2026-12-07，静态阅读）：[`graspnet/anygrasp_sdk@b8eaafc9`](https://github.com/graspnet/anygrasp_sdk/tree/b8eaafc9eca7babd5208e7a5ade3c561060be4c5) 的 [`grasp_detection/demo.py`](https://github.com/graspnet/anygrasp_sdk/blob/b8eaafc9eca7babd5208e7a5ade3c561060be4c5/grasp_detection/demo.py)、[`grasp_detection/README.md`](https://github.com/graspnet/anygrasp_sdk/blob/b8eaafc9eca7babd5208e7a5ade3c561060be4c5/grasp_detection/README.md)。
 
 ## 工程实践
 

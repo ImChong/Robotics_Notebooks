@@ -2,7 +2,7 @@
 type: entity
 tags: [roboparty, humanoid, open-source, hardware, infrastructure]
 status: complete
-updated: 2026-10-27
+updated: 2026-12-07
 related:
   - ./roboto-origin.md
   - ./roboparty-rp1.md
@@ -134,6 +134,12 @@ RoboParty 的 GitHub 组织入口为 [github.com/Roboparty](https://github.com/R
 |------|--------------|--------------|
 | RPO / Roboto Origin | 完整项目已开放；详见 [Roboto Origin 来源归档](../../sources/repos/roboto_origin.md) | [代码组织](https://github.com/Roboparty) · [官方文档](https://roboparty.com/roboto_origin/doc) |
 | RP1 | 硬件文件、固件、仿真模型、训练工具按路线图分批发布；各模块开放状态可能不同 | [GitHub 组织](https://github.com/Roboparty) · [RoboParty 官网](https://roboparty.com/) |
+
+## 源码运行时序图
+
+**不适用**。公司总览没有一条覆盖 RPO、RP1 及全部硬件和软件的可运行入口。核对 [roboparty_train](./roboparty-train.md) 对应训练聚合仓，其发布以 robolab 和 rsl_rl 子模块分别提供环境、脚本与算法。真机侧是独立的 [roboparty_deploy](./roboparty-deploy.md)。各子项目在自身页面核查与展示。
+
+> 核对依据（2026-12-07，静态阅读）：[`Roboparty/roboparty_train@c18e152b`](https://github.com/Roboparty/roboparty_train/tree/c18e152b72a7e52f36522b24c49ff13fd9c76429) 的 [`README.md`](https://github.com/Roboparty/roboparty_train/blob/c18e152b72a7e52f36522b24c49ff13fd9c76429/README.md)。
 
 ## 工程实践
 

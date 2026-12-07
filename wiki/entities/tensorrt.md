@@ -5,7 +5,7 @@ date: 2026-06-25
 tags: [framework, deployment, tensorrt, inference, nvidia, jetson, gpu]
 status: complete
 summary: "NVIDIA TensorRT 是将 ONNX/PyTorch 等模型编译为 GPU 专属 engine 的推理加速 SDK（当前 11.4.x，强类型网络为默认），通过融合、量化与 kernel 调优在 Jetson 与 dGPU 上实现机器人感知与策略的毫秒级 onboard 推理；引擎绑定 GPU 与版本，重建后须验证数值。"
-updated: 2026-11-07
+updated: 2026-12-07
 original:
   - ../../sources/repos/tensorrt-official.md
 sources:
@@ -71,6 +71,33 @@ builder 靠计时选 kernel，会受 GPU 上其他负载和时钟波动影响，
 | Full（默认） | `libnvinfer` / `tensorrt` | 算子最全，体积最大 |
 | Lean | `libnvinfer_lean` / `tensorrt_lean` | 体积小，须 version-compatible 引擎，算子实现少，可能更慢 |
 | Dispatch | `libnvinfer_dispatch` | 跨版本加载 lean 运行时的垫片 |
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as sampleOnnxMNIST
+  participant P as ONNX parser
+  participant B as IBuilder
+  participant R as IRuntime
+  participant C as IExecutionContext
+  participant M as BufferManager
+  U->>P: parseFromFile 载入 ONNX 图
+  P->>B: 填入网络定义
+  U->>B: buildSerializedNetwork 生成 plan
+  U->>R: deserializeCudaEngine 反序列化 plan
+  R->>U: 返回 ICudaEngine
+  U->>C: 创建 context 并绑定张量地址
+  U->>M: 预处理图像后 copyInputToDevice
+  U->>C: executeV2 运行设备推理
+  U->>M: copyOutputToHost
+  M->>U: 回传输出供 verifyOutput
+```
+
+以官方 sampleOnnxMNIST C++ 样例为例。该版本用 executeV2 同步执行，推理前后分别进行主机与设备缓冲搬运。
+
+> 核对依据（2026-12-07，静态阅读）：[`NVIDIA/TensorRT@029427dd`](https://github.com/NVIDIA/TensorRT/tree/029427ddb9d7e7be42c61f38acb592c2104f3154) 的 [`samples/sampleOnnxMNIST/sampleOnnxMNIST.cpp`](https://github.com/NVIDIA/TensorRT/blob/029427ddb9d7e7be42c61f38acb592c2104f3154/samples/sampleOnnxMNIST/sampleOnnxMNIST.cpp)。
 
 ## 工程实践
 

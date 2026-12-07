@@ -3,7 +3,7 @@ type: entity
 tags: [curated-list, physical-ai, embodied-ai, vla, world-models, sim2real, robotics-foundation-models]
 topic: [ecosystem]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-07
 related:
   - ../methods/vla.md
   - ../concepts/sim2real.md
@@ -70,6 +70,12 @@ summary: "natnew 维护的工程导向 Physical AI 资源地图：14 canonical �
 - **两层结构：** 14 个 canonical 类别按「栈层」排列（Simulators → Datasets → Benchmarks → Evaluation → RFM / World Models → Manipulation / Locomotion → Sim-to-Real → Safety / Governance / Production → Courses / Companies），附录补书籍、教程、关键论文、综述、硬件、会议、社区。
 - **路线路由：** Get Started 的 Choose your route 把读者分到 Foundations / Robot Learning / Foundation Models / Evaluation & Safety / Hardware 五条路线。
 - **规模快照（推断）：** 上游 README 页首（2026-11-1）标注 257 条，本页正文的 ~229 条为 2026-09 快照，数字以上游为准。
+
+## 源码运行时序图
+
+**不适用**。本仓是 NatNew 的 Physical AI 资源目录，README 将仓库、课程和工具按主题归类。条目中的机器人应用分别由外部项目实现，清单本身没有对应执行入口。
+
+> 核对依据（2026-12-07，静态阅读）：[`natnew/awesome-physical-ai@57063b67`](https://github.com/natnew/awesome-physical-ai/tree/57063b67b096a42b4e64bf624f409b0749b0a271) 的 [`README.md`](https://github.com/natnew/awesome-physical-ai/blob/57063b67b096a42b4e64bf624f409b0749b0a271/README.md)。
 
 ## 工程实践
 

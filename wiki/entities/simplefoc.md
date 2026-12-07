@@ -3,7 +3,7 @@
 type: entity
 tags: [repo, framework, motor-control, foc, bldc, embedded, open-source, simplefoc]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-07
 related:
   - ../queries/actuator-drive-chain-selection-loop.md
   - ../comparisons/open-source-qdd-actuator-projects.md
@@ -99,6 +99,30 @@ flowchart TB
   CAN --> LIB
   LIB --> MCU --> DRV --> MOT
 ```
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as angle_control.ino
+  participant M as FOCMotor
+  participant E as Encoder
+  participant B as BLDCMotor
+  participant D as 驱动器
+  U->>M: setup 绑定传感器和驱动器，执行 initFOC
+  loop Arduino loop
+    U->>M: loopFOC 推进低层闭环
+    M->>E: 更新角度与电角度
+    M->>B: setPhaseVoltage 写入相电压
+    B->>D: setPwm 更新三相 PWM
+    U->>M: move 用角度目标更新外环控制
+  end
+```
+
+以编码器位置控制 Arduino 示例说明调用顺序。loopFOC 和 move 在当前版本由 FOCMotor 基类提供，BLDCMotor 实现电压施加。
+
+> 核对依据（2026-12-07，静态阅读）：[`simplefoc/Arduino-FOC@b3d8f393`](https://github.com/simplefoc/Arduino-FOC/tree/b3d8f3931342ae68a980d0140e24b9048eba098b) 的 [`examples/motion_control/position_motion_control/encoder/angle_control/angle_control.ino`](https://github.com/simplefoc/Arduino-FOC/blob/b3d8f3931342ae68a980d0140e24b9048eba098b/examples/motion_control/position_motion_control/encoder/angle_control/angle_control.ino)、[`src/common/base_classes/FOCMotor.cpp`](https://github.com/simplefoc/Arduino-FOC/blob/b3d8f3931342ae68a980d0140e24b9048eba098b/src/common/base_classes/FOCMotor.cpp)、[`src/BLDCMotor.cpp`](https://github.com/simplefoc/Arduino-FOC/blob/b3d8f3931342ae68a980d0140e24b9048eba098b/src/BLDCMotor.cpp)。
 
 ## 常见误区或局限
 

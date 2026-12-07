@@ -3,7 +3,7 @@ type: entity
 tags: [curated-list, physical-ai, embodied-ai, vla, edge-ai, ros]
 topic: [ecosystem]
 status: complete
-updated: 2026-11-17
+updated: 2026-12-07
 related:
   - ./awesome-physical-ai-natnew.md
   - ./robotics-map.md
@@ -49,6 +49,12 @@ summary: "aichr 组织维护的 Physical AI 策展清单：VLA、3D 视觉、仿
 - **组织方式：** README 以 12 个主题章节平铺（Contents 列出），章内再分小节（如 VLA 分 Industry Models / Academic Papers），条目为「名称 + 链接 — 一句话说明」，无打分或分类标签体系。
 - **图例（Legend）：** 📄 Paper、🎬 Demo Video、💻 Open Source Code、🤖 Hardware-Verified；其中 🤖 表示「硬件验证」，并非泛指机器人条目。
 - **与 natnew 版的结构差异（推断）：** 本清单约 250 行、章节少、偏资源入口；natnew 版有 14 类 taxonomy 与更长注释。
+
+## 源码运行时序图
+
+**不适用**。aichr 的资源分组导航提供外部论文、平台与产品入口，README 与仓库文件不提供可运行的 Physical AI 训练或部署管线。
+
+> 核对依据（2026-12-07，静态阅读）：[`aichr/awesome-physical-ai@7dc6a692`](https://github.com/aichr/awesome-physical-ai/tree/7dc6a6923506887a536b754b63ac66c7aad378a4) 的 [`README.md`](https://github.com/aichr/awesome-physical-ai/blob/7dc6a6923506887a536b754b63ac66c7aad378a4/README.md)。
 
 ## 工程实践
 

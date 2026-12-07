@@ -2,7 +2,7 @@
 type: method
 tags: [vla, vision-language-action, foundation-policy, manipulation, rt2, pi0, pi07, vam]
 status: complete
-updated: 2026-12-03
+updated: 2026-12-07
 summary: "VLA（Vision-Language-Action）把语言、视觉和动作统一进一个多模态策略模型，是 manipulation、loco-manipulation 与端到端驾驶等任务上最具代表性的 foundation policy 实例化路径，使机器人能够直接从自然语言与图像条件生成控制动作；真机部署受推理延迟约束，常以 action chunk 异步执行衔接低层控制器。"
 related:
   - ../entities/paper-vla-delta.md
@@ -523,6 +523,32 @@ VLA 通常不是高频底层控制器，真机上常见 50ms 以上推理延迟�
 - **固定 VLM 代理 ICL：** [GPT-Policy](../entities/paper-gpt-policy.md)（arXiv:2609.19138）context compiler + 约束 Cartesian adapter；GPT-6 Astra 真机十任务 in-context ablation；[cheng-haha/GPT-Policy](https://github.com/cheng-haha/GPT-Policy) 已开源。
 
 选型时区分：**数据采集质量**（见 [Teleoperation](../tasks/teleoperation.md)）与 **后训练如何从次优经验中提取策略**（见 [Online vs Offline RL](../comparisons/online-vs-offline-rl.md)）。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant C as 机器人客户端
+  participant S as serve_policy.py
+  participant K as create_trained_policy
+  participant W as WebsocketPolicyServer
+  participant P as Policy
+  participant M as 模型
+  S->>K: 解析配置并加载检查点，装配输入输出变换
+  K->>S: 返回 Policy
+  S->>W: 注册策略并启动服务
+  C->>W: 发送图像、状态和任务文本
+  W->>P: 解包消息并调用 infer
+  P->>M: 输入变换后调用 sample_actions
+  M->>P: 返回动作块
+  P->>W: 反归一化并返回动作
+  W->>C: 打包并发送推理结果
+```
+
+以 OpenPI 的 WebSocket 推理为例，机器人端怎样执行动作取决于客户端，图截至服务端返回动作。
+
+> 核对依据（2026-12-07，静态阅读）：[`Physical-Intelligence/openpi@215abfb2`](https://github.com/Physical-Intelligence/openpi/tree/215abfb217dbac7d5f1273282331b9b1866c0479) 的 [`scripts/serve_policy.py`](https://github.com/Physical-Intelligence/openpi/blob/215abfb217dbac7d5f1273282331b9b1866c0479/scripts/serve_policy.py)、[`src/openpi/policies/policy_config.py`](https://github.com/Physical-Intelligence/openpi/blob/215abfb217dbac7d5f1273282331b9b1866c0479/src/openpi/policies/policy_config.py)、[`src/openpi/serving/websocket_policy_server.py`](https://github.com/Physical-Intelligence/openpi/blob/215abfb217dbac7d5f1273282331b9b1866c0479/src/openpi/serving/websocket_policy_server.py)、[`src/openpi/policies/policy.py`](https://github.com/Physical-Intelligence/openpi/blob/215abfb217dbac7d5f1273282331b9b1866c0479/src/openpi/policies/policy.py)。
 
 ## 常见误区
 

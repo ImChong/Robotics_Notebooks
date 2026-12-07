@@ -2,7 +2,7 @@
 type: method
 tags: [localization, lidar, odometry, sensor-fusion, slam, navigation, ekf]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-07
 related:
   - ../concepts/sensor-fusion.md
   - ../formalizations/ekf.md
@@ -24,6 +24,8 @@ sources:
   - ../../sources/papers/kilvo_arxiv_2608_05647.md
   - ../../sources/repos/kilvo.md
 summary: "里程计与激光雷达融合定位：高频 odom 预测 + 激光 scan-to-map/LIO 校正漂移；课程 3.4 节，覆盖 2D EKF/AMCL 与 3D LIO，以及人形 KILVO 多传感器 ESIKF 对照。"
+original:
+  - ../../sources/repos/fast_lio.md
 ---
 
 # 里程计与激光雷达融合定位
@@ -92,6 +94,32 @@ flowchart LR
 | 人形特点 | 足式 odom 抖动大 | 需外参与时间同步更严 |
 
 更广的传感器叙事见 [传感器融合](../concepts/sensor-fusion.md)。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant S as 雷达和 IMU
+  participant L as laserMapping
+  participant I as ImuProcess
+  participant K as 迭代滤波器
+  participant M as ikd-Tree
+  participant R as ROS 订阅者
+  S->>L: 回调把预处理扫描和 IMU 数据送入缓冲
+  L->>L: sync_packages 按扫描结束时间配对
+  L->>I: Process 传播状态并对点云去畸变
+  I->>L: 返回去畸变点云
+  L->>K: update_iterated_dyn_share_modified
+  K->>M: 查询地图邻域以构造匹配残差
+  K->>L: 提交修正状态
+  L->>R: publish_odometry 发布位姿
+  L->>M: map_incremental 插入筛选点
+```
+
+FAST-LIO 的 ROS 1 建图路径示例。先按扫描的时间边界配对 IMU，再用去畸变点云与局部地图的匹配量修正状态。
+
+> 核对依据（2026-12-07，静态阅读）：[`hku-mars/FAST_LIO@7cc4175d`](https://github.com/hku-mars/FAST_LIO/tree/7cc4175de6f8ba2edf34bab02a42195b141027e9) 的 [`src/laserMapping.cpp`](https://github.com/hku-mars/FAST_LIO/blob/7cc4175de6f8ba2edf34bab02a42195b141027e9/src/laserMapping.cpp)、[`src/IMU_Processing.hpp`](https://github.com/hku-mars/FAST_LIO/blob/7cc4175de6f8ba2edf34bab02a42195b141027e9/src/IMU_Processing.hpp)、[`src/preprocess.cpp`](https://github.com/hku-mars/FAST_LIO/blob/7cc4175de6f8ba2edf34bab02a42195b141027e9/src/preprocess.cpp)。
 
 ## 工程实践
 

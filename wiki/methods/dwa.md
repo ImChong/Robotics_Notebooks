@@ -2,7 +2,7 @@
 type: method
 tags: [path-planning, local-planning, obstacle-avoidance, navigation, mobile-robot]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-07
 related:
   - ./a-star.md
   - ../entities/python-robotics.md
@@ -18,6 +18,8 @@ sources:
   - ../../sources/repos/python_robotics.md
   - ../../sources/repos/navigation2.md
 summary: "DWA 局部路径规划：在加速度与障碍约束的速度窗口内采样 (v,ω) 轨迹并多目标打分；Nav2 DWB 为其工程继承，课程 4.3 与 A* 组成两层导航。"
+original:
+  - ../../sources/repos/python_robotics.md
 ---
 
 # DWA（Dynamic Window Approach）局部路径规划
@@ -92,6 +94,32 @@ flowchart LR
 
 - 输入：全局路径（或局部路径段）、当前位姿、costmap。
 - 输出：本周期速度；下一控制周期 **完全重规划**（反应式，无长时域承诺）。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as main
+  participant D as dwa_control
+  participant W as calc_dynamic_window
+  participant C as calc_control_and_trajectory
+  participant S as motion
+  loop 未达到目标
+    U->>D: 传入当前状态、目标和障碍坐标
+    D->>W: 按速度与加速度约束求动态窗口
+    D->>C: 在窗口内采样线速度和角速度
+    C->>S: 用 predict_trajectory 滚动预测各候选
+    S->>C: 返回候选轨迹
+    C->>C: 累加朝向、速度与障碍代价
+    C->>U: 返回最佳速度指令和预测轨迹
+    U->>S: 应用本周期控制并更新状态
+  end
+```
+
+以 PythonRobotics 的 DWA 示例为例。圆形或矩形碰撞几何由配置选择，输出只有本周期速度，下一周期重新求解。
+
+> 核对依据（2026-12-07，静态阅读）：[`AtsushiSakai/PythonRobotics@ef64608c`](https://github.com/AtsushiSakai/PythonRobotics/tree/ef64608ceb0012f2a0b3d532fddc80243e807cfa) 的 [`PathPlanning/DynamicWindowApproach/dynamic_window_approach.py`](https://github.com/AtsushiSakai/PythonRobotics/blob/ef64608ceb0012f2a0b3d532fddc80243e807cfa/PathPlanning/DynamicWindowApproach/dynamic_window_approach.py)。
 
 ## 工程实践
 

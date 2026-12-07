@@ -2,7 +2,7 @@
 type: method
 tags: [il, behavior-cloning, diffusion-policy, sim2real]
 status: complete
-updated: 2026-12-03
+updated: 2026-12-07
 related:
   - ../concepts/embodied-data-collection-four-layers-taxonomy.md
   - ../concepts/robot-data-supervision-signal-types.md
@@ -226,6 +226,30 @@ flowchart TD
 2. **失重机制 (Weightlessness Mechanism, WM)**：通过网络输出动态决定哪些关节需要放松以及放松的程度（即输出 PD 增益的调节系数），从而在执行目标运动时实现有效的环境交互。
 
 WM 无需针对特定任务进行微调，且能在不同环境配置（如不同高度的椅子、不同倾角的床）中展现出强泛化能力。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 训练调用者
+  participant T as imitate_episodes.py
+  participant D as EpisodicDataset
+  participant P as ACTPolicy
+  participant M as DETRVAE
+  U->>T: 指定任务、种子和训练配置
+  T->>D: load_data 加载 HDF5 集并拆分训练与验证
+  D->>T: 返回相机帧、关节状态、动作片段及 is_pad
+  T->>P: forward_pass 调用带示教目标的策略
+  P->>M: 从图像、关节状态与示范动作预测动作序列
+  M->>P: 返回动作、掩码预测和潜变量统计
+  P->>T: 返回掩码 L1 和 KL 损失
+  T->>T: 优化参数并保存检查点
+```
+
+以 ACT 的监督模仿训练为例。动作目标来自同一条演示中当前时刻起的有效片段，padding 位置通过掩码排除。
+
+> 核对依据（2026-12-07，静态阅读）：[`tonyzhaozh/act@742c753c`](https://github.com/tonyzhaozh/act/tree/742c753c0d4a5d87076c8f69e5628c79a8cc5488) 的 [`imitate_episodes.py`](https://github.com/tonyzhaozh/act/blob/742c753c0d4a5d87076c8f69e5628c79a8cc5488/imitate_episodes.py)、[`utils.py`](https://github.com/tonyzhaozh/act/blob/742c753c0d4a5d87076c8f69e5628c79a8cc5488/utils.py)、[`policy.py`](https://github.com/tonyzhaozh/act/blob/742c753c0d4a5d87076c8f69e5628c79a8cc5488/policy.py)、[`detr/models/detr_vae.py`](https://github.com/tonyzhaozh/act/blob/742c753c0d4a5d87076c8f69e5628c79a8cc5488/detr/models/detr_vae.py)。
 
 ## 工程实践
 

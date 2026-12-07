@@ -12,6 +12,8 @@
 - **一句话说明：** 斯坦福开源四足 Doggo：QDD 同步带执行器、ODrive 电流控制、绝对位置测量与高动态跳跃；机械/电气/软件公开。
 - **开源状态：** **已开源**
 - **沉淀到 wiki：** [stanford-doggo-and-pupper](../../wiki/entities/stanford-doggo-and-pupper.md)
+- **核对范围：** 2026-12-07 通读 Stanford Doggo 官方 README（机械构型、硬件、软件、控制、运动学、里程计与问题）与可用的入口说明，对照早期 Pupper 的 `stanfordroboticsclub/StanfordQuadruped` README 确认项目边界。Doggo 仓库版本 `ce5716b5`。
+- **通读：** 已完成
 
 ---
 

@@ -2,7 +2,7 @@
 type: method
 tags: [path-planning, search, navigation, graph-search, mobile-robot]
 status: complete
-updated: 2026-11-10
+updated: 2026-12-07
 related:
   - ./rrt.md
   - ./dwa.md
@@ -23,6 +23,8 @@ sources:
   - ../../sources/sites/micromouseonline-com.md
   - ../../sources/papers/offroad_global_nav_arxiv_2607_23743.md
 summary: "A* 全局路径规划：在栅格或图上用 f=g+h 启发搜索最优路径；课程第 4.2 节与 Nav2/PythonRobotics 全局层基线，需与 DWA 局部避障分层配合。"
+original:
+  - ../../sources/repos/python_robotics.md
 ---
 
 # A* 全局路径规划
@@ -94,6 +96,31 @@ flowchart TB
 | Dijkstra | \(0\) | 均匀扩展，最优但慢 |
 | 贪心最佳优先 | 只用 \(h\) | 快但不保证最优 |
 | A\* | \(g+h\) | 在可采纳 \(h\) 下最优且更少扩展 |
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as main
+  participant A as AStarPlanner
+  participant G as 障碍地图
+  participant Q as open_set 和 closed_set
+  U->>A: 构造规划器并请求起终点路径
+  A->>G: 建图并标记机器人半径内障碍
+  A->>Q: 加入起点
+  loop 存在可展开节点
+    A->>Q: 取 cost 加 calculate_heuristic 最小的节点
+    A->>G: verify_node 检查邻居边界与碰撞
+    A->>Q: 更新可行邻居的代价和父节点
+  end
+  A->>Q: calc_final_path 沿父链回溯
+  A->>U: 返回 rx 和 ry
+```
+
+以 PythonRobotics 的二维栅格 A* 为例。搜索无可展开节点时走代码自带的终止分支，调用方仍需独立核验是否成功到达目标。
+
+> 核对依据（2026-12-07，静态阅读）：[`AtsushiSakai/PythonRobotics@ef64608c`](https://github.com/AtsushiSakai/PythonRobotics/tree/ef64608ceb0012f2a0b3d532fddc80243e807cfa) 的 [`PathPlanning/AStar/a_star.py`](https://github.com/AtsushiSakai/PythonRobotics/blob/ef64608ceb0012f2a0b3d532fddc80243e807cfa/PathPlanning/AStar/a_star.py)。
 
 ## 工程实践
 

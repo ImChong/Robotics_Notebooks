@@ -2,7 +2,7 @@
 type: entity
 tags: [software, simulation, physics-engine, nvidia, realtime, metaverse]
 status: complete
-updated: 2026-11-28
+updated: 2026-12-07
 related:
   - ./blender.md
   - ./mujoco.md
@@ -83,7 +83,9 @@ flowchart TB
 
 ## 源码运行时序图
 
-**说明（部分闭源平台底座，总图按平台边界标记）：** NVIDIA Omniverse 的核心运行时 **Omniverse Kit、RTX 光追渲染器（`ovrtx`）与底层商业插件** 以闭源二进制形式随工作站/容器安装包分发，仓内未包含 Omniverse Kit 完整可运行源码入口，因此本总览页不虚构 Kit 主引擎内部源码调用链。已公开可运行源码的独立组件请参见各自实体页的源码运行时序图：[Isaac Sim](./isaac-sim.md)、[OmniGraph](./omnigraph.md) 与 [NVIDIA USD BRep / SMLib](./nvidia-usd-brep-smlib.md)。
+**不适用**。本页主题是 Omniverse 平台，Kit 核心运行时和 RTX 底座以二进制分发。Isaac Sim 公开仓的 README 说明该仓提供仿真组件与扩展，其源码时序见 [Isaac Sim](./isaac-sim.md)。其他公开组件见 [OmniGraph](./omnigraph.md) 和 [NVIDIA USD BRep / SMLib](./nvidia-usd-brep-smlib.md)。
+
+> 核对依据（2026-12-07，静态阅读）：[`isaac-sim/IsaacSim@9160c0e9`](https://github.com/isaac-sim/IsaacSim/tree/9160c0e95d85da98cb3906402f5784b6ad2bc33f) 的 [`README.md`](https://github.com/isaac-sim/IsaacSim/blob/9160c0e95d85da98cb3906402f5784b6ad2bc33f/README.md)。
 
 ## 前沿代理辅助仿真应用构建
 

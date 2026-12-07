@@ -2,7 +2,7 @@
 type: entity
 tags: [sim2real, tooling, deployment, hmi-opensource-table, repo, open-robotics, ros2, realtime]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-07
 original:
   - ../../sources/repos/ros2-control.md
 related:
@@ -91,6 +91,33 @@ flowchart TB
 ### 错误与限位
 
 `read()` / `write()` 返回 ERROR 会触发 `on_error`；进入 FINALIZED 后**不可恢复，只能重新加载整个插件，CM 目前没有对应服务**。`enforce_command_limits`（默认 true）把越限命令钳到限位内，可在 URDF 里按关节或按接口关闭；控制器 update 失败时可自动切到 `fallback_controllers`（文档警告应先在仿真验证）。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant N as ros2_control_node
+  participant C as ControllerManager
+  participant R as ResourceManager
+  participant H as 硬件组件
+  participant P as 活动控制器
+  loop 每个控制周期
+    N->>C: read 读取当前状态
+    C->>R: 调用资源管理器 read
+    R->>H: 刷新状态接口
+    N->>C: update 运行当前控制器
+    C->>P: 根据状态接口计算命令
+    P->>C: 更新命令接口
+    N->>C: write 提交命令
+    C->>R: 调用资源管理器 write
+    R->>H: 把命令传给硬件组件
+  end
+```
+
+以标准 ros2_control_node 的控制线程为例。设备状态和命令通过硬件插件导出的接口传递，多控制器切换由 ControllerManager 管理。
+
+> 核对依据（2026-12-07，静态阅读）：[`ros-controls/ros2_control@a63bba88`](https://github.com/ros-controls/ros2_control/tree/a63bba8875eda71831a54024a582b8ddad220fe2) 的 [`controller_manager/src/ros2_control_node.cpp`](https://github.com/ros-controls/ros2_control/blob/a63bba8875eda71831a54024a582b8ddad220fe2/controller_manager/src/ros2_control_node.cpp)、[`controller_manager/src/controller_manager.cpp`](https://github.com/ros-controls/ros2_control/blob/a63bba8875eda71831a54024a582b8ddad220fe2/controller_manager/src/controller_manager.cpp)、[`hardware_interface/src/resource_manager.cpp`](https://github.com/ros-controls/ros2_control/blob/a63bba8875eda71831a54024a582b8ddad220fe2/hardware_interface/src/resource_manager.cpp)。
 
 ## 工程实践
 

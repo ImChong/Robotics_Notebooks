@@ -2,7 +2,7 @@
 type: method
 tags: [robotics, data, learning]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-07
 summary: "把原始机器人记录转换为语义一致、时间对齐、可复现的 episode 和训练窗口，并隔离评测分布。"
 sources:
   - ../../sources/sites/robot-learning-data-pipelines-primary.md
@@ -54,6 +54,12 @@ flowchart LR
 1. **采集层保留事实**：分别记录图像采样、状态测量、命令发送时间；保留来自遥操作、专家策略、脚本或仿真的标签。不要把收到数据包的时刻当采样时刻，也不要混用发出命令和真实执行量。
 2. **规范层保留语义**：记录动作单位、坐标系、旋转表示、控制模式、关节顺序及夹爪开闭极性；区分传感器缺失与观测数值等于零。RLDS 约定了 episode 结束标记及最后一步字段有效性；LeRobotDataset v3 则把多 episode 装入共享文件，用元数据恢复边界。容器选择不免除接口映射。
 3. **采样层隔离泄漏**：先按 episode、采集会话或目标泛化轴划分，再切观察历史与动作块。若目标是新场景泛化，同一场景不能只随机拆帧到训练与评测；统计量、过滤规则及版本写入发布清单。
+
+## 源码运行时序图
+
+**不适用**。README 的 Data 分类链接到不同数据集与采集工作。没有将这些条目串接为可执行的一条采集、清洗、分发流水线。
+
+> 核对依据（2026-12-07，静态阅读）：[`chonghanqin/Awesome-Agentic-Robots@6a4038a3`](https://github.com/chonghanqin/Awesome-Agentic-Robots/tree/6a4038a38d19e9b5331b9d5e62a4360866db8c8c) 的 [`README.md`](https://github.com/chonghanqin/Awesome-Agentic-Robots/blob/6a4038a38d19e9b5331b9d5e62a4360866db8c8c/README.md)。
 
 ## 工程实践
 

@@ -17,6 +17,8 @@
 - **一句话说明：** ROS 2 直接消费 Unitree DDS 消息的官方包；v0.3.0 把 G1 双臂 / Dex3 / 高层 Arm SDK 示例补齐，并把 `unitree_hg` 手部 msg 对齐 SDK2。
 - **沉淀到 wiki：** 是 → [`wiki/entities/unitree-ros2.md`](../../wiki/entities/unitree-ros2.md)
 - **组织地图：** [`sources/repos/unitree.md`](unitree.md)
+- **核对范围：** 2026-12-07 核对 `668d1ec5`，通读官方 README 的准备、安装、网络、状态接收、控制示例和 RViz 章节，检查 `read_low_state.cpp` 与 `read_low_state_hg.cpp`。下文发布记录仍以 v0.3.0 为版本锚点。
+- **通读：** 已完成
 
 ---
 

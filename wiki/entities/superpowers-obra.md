@@ -8,7 +8,7 @@ tags:
   - software-engineering
   - methodology
 status: complete
-updated: 2026-09-15
+updated: 2026-12-07
 related:
   - ./paper-wikiskill.md
   - ./ponytail.md
@@ -90,6 +90,27 @@ flowchart TD
 ## 流程总览（README 七步）
 
 `brainstorming` → `using-git-worktrees` → `writing-plans` → `subagent-driven-development` / `executing-plans` → `test-driven-development` → `requesting-code-review`（Critical 级问题阻断）→ `finishing-a-development-branch`；各步自动触发，图见上文「流程总览（概念级）」。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant C as Claude Code
+  participant J as hooks.json
+  participant H as run-hook.cmd 和 session-start
+  participant K as using-superpowers
+  C->>J: 读取 SessionStart 注册项
+  C->>H: 启动 hook
+  H->>K: 读取 SKILL.md 并转义文本
+  K->>H: 返回技能说明
+  H->>C: 输出 hookSpecificOutput.additionalContext
+  C->>C: 将指引加入当前会话上下文
+```
+
+以 Claude Code 插件的 SessionStart 为例。hook 负责注入使用指引，具体技能由宿主读取和执行。
+
+> 核对依据（2026-12-07，静态阅读）：[`obra/superpowers@22f0b463`](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7) 的 [`hooks/hooks.json`](https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/hooks/hooks.json)、[`hooks/run-hook.cmd`](https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/hooks/run-hook.cmd)、[`hooks/session-start`](https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/hooks/session-start)、[`skills/using-superpowers/SKILL.md`](https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/using-superpowers/SKILL.md)。
 
 ## 工程实践
 
