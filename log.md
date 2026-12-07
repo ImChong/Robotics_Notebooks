@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-08] ingest | 添加大语言模型类人认知偏差论文书目与题库核查（草稿）
+
 ## [2026-12-08] ingest | 将 JoyAI-RA 0.1 策展节点补齐为原文核验的论文详情
 
 ## [2026-12-08] ingest | 复核 RoboHarness v3、ECCV 工作坊奖项与官方仓发布范围
