@@ -2,8 +2,9 @@
 type: overview
 tags: [humanoid, motion-control, motion-cerebellum, survey, whole-body-control, loco-manipulation, foundation-model]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 related:
+  - ./humanoid-control-foundation-model-training-invocation.md
   - ../entities/humanoid-motion-intelligence.md
   - ./motion-cerebellum-category-01-locomotion-base.md
   - ./motion-cerebellum-category-02-motion-imitation.md
@@ -176,6 +177,8 @@ flowchart TB
 - 原文部分条目机构标注「待核对」，64 篇的具体方法描述以各论文原文为准。
 
 ## 关联页面
+
+- [人形运控基模：训练、调用与纠偏](./humanoid-control-foundation-model-training-invocation.md)：按底层训练、上层接口与修正时机对照较新的项目。
 
 - [Humanoid Motion Intelligence 知识库](../entities/humanoid-motion-intelligence.md) — 同策展方 GitHub 总仓（六条路线 + 开源主表）
 - [人形 RL 身体系统栈](./humanoid-rl-motion-control-body-system-stack.md) — 42 篇姊妹篇（八层管线）
