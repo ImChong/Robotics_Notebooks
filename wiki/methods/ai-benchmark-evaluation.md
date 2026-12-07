@@ -35,6 +35,8 @@ related:
 
 [Gemini 蒸馏服务](../entities/google-gemini-distillation-service.md) 是托管文本调优的例子：用同一留出集比较基座学生、蒸馏学生和教师，并将质量、耗时、成本分别汇报。
 
+[大语言模型认知偏差论文与题库](../entities/paper-llm-human-like-cognitive-bias-patterns.md) 是静态推理题库的例子；题目正确率不能直接替代经过输入对照检验的偏差指标。
+
 ## 主要技术路线（核心机制）
 
 固定模型、工具集、外部环境和调用预算，把资源限制也视为可比较条件。程序验证可测工件和最终状态，开放质量再用明确量表和人类抽查；同一任务重复尝试不跨 trial 继承状态。
