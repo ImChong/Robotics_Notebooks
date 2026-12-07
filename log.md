@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-07] ingest | 收录 4K4World：稀疏视锥体素、4K 前馈重建和推理发布边界
+
 ## [2026-12-07] ingest | 收录具身智能研究室人形运控基模综述，区分训练、调用与纠偏
 
 ## [2026-12-07] ingest | 核对 NVIDIA CUDA 小版本兼容性与 deviceQuery，补机载闭环计时说明
