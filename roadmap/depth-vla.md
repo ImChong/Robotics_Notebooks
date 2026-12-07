@@ -269,6 +269,7 @@ flowchart LR
 - [Neural Introspection Gating](../wiki/entities/paper-neural-introspection-gating.md)（IROS 2026）— 训练无关、可插拔的 VLA 推理调度层：用上一步动作 token logit margin 当免费不确定性信号，门控 VLA-Cache 静态 patch 复用，在保留约 80% 算力节省（1.54 vs 1.43 TFLOPs）的同时收回盲缓存在 LIBERO-Long 上的掉点；已开源 Apache-2.0 实现（`zjw4321/gated-vla-cache`）适配 OpenVLA/OpenVLA-OFT
 - [VLAQuantBench](../wiki/entities/paper-vlaquantbench.md) — 统一量化格式与作用范围，在闭环任务上比较 VLA 的训练后量化（独立层组与联合量化），把成功率、校准条件与真实算子延迟一并检查（`jiuyixu25/VLAQuantBench` MIT 已开源）。
 - [vla.simd](../wiki/entities/paper-vla-simd.md) — 用 SIMD 内核与计算复用加速 CPU 推理，并把查询延迟和动作块长度一起分析（项目页当前仅挂双盲匿名仓库，实名代码与权重录用后公开）。
+- [FlashRobo](../wiki/entities/paper-flashrobo.md) — 单位姿 VLM 策略的短推理后训练、草稿解码和双卡融合；把回放计时、仿真成功率和真机控制频率分开核对。
 - [ReflexVLA](../wiki/entities/paper-reflexvla.md) — ReflexBench 六任务延迟感知评测 + 1B VLA（冻结 DINOv3 未来预测 + 时序融合骨干 + CUDA Graph）；均值 50.4%、LIBERO 97.2%；`LxRoboticsLab/ReflexBench` 基准与数据已开源（BSD-3），策略代码录用后开放
 - [FlashVLA](../wiki/entities/paper-flashvla.md)（UCSD/MIT）— 给流匹配 VLA 接上交错噪声缓冲 + chunk 级因果注意力，稳态每步吐一块动作，同时压低逐步延迟与异步观测错配；LIBERO 异步 2.43×（96.9%→97.8%）；`z-lab/flashvla` 算法/仿真评测与 HF `π₀.₅` 权重已开源（不含 Franka 实机驱动与 Gello 数据）
 - [Legato](../wiki/entities/paper-legato.md)（RSS 2026 · 上交/千寻/清华等）— 训练期以动作–噪声混合与重塑速度场目标学会三段调度动作延续，异步部署时无需推理期 VJP 反向传播、真机 $\pi_{0.5}$ / GR00T N1.6 抑制块间模态切换并缩短执行时间（MIT 仅开源 `Legato-kinetix` 2D 仿真实现）
