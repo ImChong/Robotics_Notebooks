@@ -2,7 +2,7 @@
 type: method
 tags: [imitation-learning, vla, action-chunking, latency, transformers, deployment]
 status: complete
-updated: 2026-12-01
+updated: 2026-12-07
 summary: "Action Chunking 让策略一次输出未来多步动作序列，以降低长时序误差并缓解高延迟模型与高频控制器之间的时域错配；机制上可拆为延迟观测条件化与隐式集成，部署不必等于播放整段 chunk；长 open-loop 执行多因短上下文模仿非马尔可夫专家。"
 sources:
   - ../../sources/papers/discrete_forcing_arxiv_2609_39526.md
@@ -195,6 +195,31 @@ VLA 推理常有 50ms 以上延迟，因此不适合直接做高频闭环。更�
 - 低速回零
 - 打开夹爪 / 撤退
 - 用上一段 chunk 的最后安全姿态继续执行
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant E as 环境
+  participant R as eval_bc
+  participant P as ACTPolicy
+  participant B as all_time_actions
+  loop 每个控制步
+    E->>R: 返回当前关节状态和相机帧
+    R->>P: 推理当前时刻起的动作块
+    P->>R: 返回 all_actions
+    R->>B: 把本次预测写到对应的未来时间列
+    R->>B: 取所有覆盖当前时刻的预测
+    B->>R: 返回重叠动作候选
+    R->>R: 指数加权聚合并反归一化
+    R->>E: step 执行当前单步目标
+  end
+```
+
+ACT 评测中开启 temporal_agg 时每步查询策略并重叠融合。同时支持按 query_frequency 查询的非聚合路径，图只画前者。
+
+> 核对依据（2026-12-07，静态阅读）：[`tonyzhaozh/act@742c753c`](https://github.com/tonyzhaozh/act/tree/742c753c0d4a5d87076c8f69e5628c79a8cc5488) 的 [`imitate_episodes.py`](https://github.com/tonyzhaozh/act/blob/742c753c0d4a5d87076c8f69e5628c79a8cc5488/imitate_episodes.py)、[`policy.py`](https://github.com/tonyzhaozh/act/blob/742c753c0d4a5d87076c8f69e5628c79a8cc5488/policy.py)。
 
 ## 常见误区
 

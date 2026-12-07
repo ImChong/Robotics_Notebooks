@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-list, world-models, wam, vla, model-based-rl, embodied-ai, autonomous-driving]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-07
 related:
   - ../overview/vla-wm-reading-roadmap-14-papers-technology-map.md
   - ./paper-sa-2607-07534-infinite-worlds-with-versatile-interactions-ling.md
@@ -80,6 +80,12 @@ summary: "sun254667 维护的 Awesome World Models：覆盖范式分册、WAM/VL
 5. **收尾（§13–§14）**：相关清单与「关键研究挑战」——持久状态核心、物理落地、指令泄漏、反事实可控性、模型失配下的重规划、反应能力评估、模态感知蒸馏、可验证性。
 
 清单收录标准偏好顶会顶刊；许可 CC0 1.0。
+
+## 源码运行时序图
+
+**不适用**。这是世界模型论文、数据、仿真平台和评测的策展索引，README 的实现链接指向各作者仓库。清单本身没有世界模型训练或推理入口。
+
+> 核对依据（2026-12-07，静态阅读）：[`sun254667/awesome-world-models@863e9720`](https://github.com/sun254667/awesome-world-models/tree/863e9720da6a760bf2f8a1b5bc69cd5cb2f672fa) 的 [`README.md`](https://github.com/sun254667/awesome-world-models/blob/863e9720da6a760bf2f8a1b5bc69cd5cb2f672fa/README.md)。
 
 ## 工程实践（怎么用这份清单）
 

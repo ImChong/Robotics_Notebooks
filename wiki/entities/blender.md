@@ -3,7 +3,7 @@
 type: entity
 tags: [software, dcc, 3d-creation, animation, open-source, asset-pipeline, visualization, blender-foundation]
 status: complete
-updated: 2026-11-15
+updated: 2026-12-07
 related:
   - ./freecad.md
   - ./nvidia-omniverse.md
@@ -106,6 +106,27 @@ flowchart LR
 ## 核心机制
 
 Blender 通过统一的数据块（Mesh/Armature/Action/Scene）与内置 Python API（`bpy`）连接上游动捕与下游仿真：在骨骼绑定与动作编辑后，可将轨迹导出为 BVH/FBX/USD 供 Isaac/MuJoCo 等仿真器消费。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 资产处理调用者
+  participant C as Blender creator
+  participant A as creator_args
+  participant P as 嵌入式 Python
+  U->>C: 启动后台 Blender，传入 blend 文件和 Python 脚本
+  C->>A: 按参数阶段处理后台模式和文件操作
+  A->>C: 装载指定 blend 文件并准备上下文
+  A->>P: 执行 --python 路径指向的脚本
+  P->>C: 脚本通过 bpy 访问场景并调用操作
+  P->>A: 返回执行状态
+```
+
+以 Blender 的后台 Python 作业为例，适用于机器人资产的离线处理脚本。具体导出格式和几何变换由调用者脚本选择。
+
+> 核对依据（2026-12-07，静态阅读）：[`blender/blender@b5471030`](https://github.com/blender/blender/tree/b5471030cab8e1e7eb1baf1fb73138e39e2a218b) 的 [`source/creator/creator.cc`](https://github.com/blender/blender/blob/b5471030cab8e1e7eb1baf1fb73138e39e2a218b/source/creator/creator.cc)、[`source/creator/creator_args.cc`](https://github.com/blender/blender/blob/b5471030cab8e1e7eb1baf1fb73138e39e2a218b/source/creator/creator_args.cc)、[`source/blender/python/intern/bpy_interface.cc`](https://github.com/blender/blender/blob/b5471030cab8e1e7eb1baf1fb73138e39e2a218b/source/blender/python/intern/bpy_interface.cc)。
 
 ## 工程实践
 

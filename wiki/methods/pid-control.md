@@ -2,7 +2,7 @@
 type: method
 tags: [control, pid, classical-control, joint-control, quadruped]
 status: complete
-updated: 2026-11-24
+updated: 2026-12-07
 original:
   - ../../sources/books/modern_robotics_ch11_robot_control_reading.md
 related:
@@ -105,6 +105,29 @@ $$
 $$
 
 四足 RL 部署典型栈：**RL 输出 $q^*, \dot{q}^*$ 或 $\tau$** → PD 转力矩 → 电机。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant I as Timer2 ISR
+  participant E as 编码器
+  participant P as 运动 profile
+  participant W as 墙距传感
+  participant M as 电机控制
+  I->>E: update_encoders 锁存轮步进
+  I->>P: 分别更新 forward 和 rotation
+  I->>W: update_wall_sensors 并计算横向偏差
+  W->>I: 返回转向修正所需误差
+  I->>M: update_motor_controllers 传入修正
+  M->>M: 更新轮侧控制并写入输出
+  I->>W: start_sensor_cycle 发起下一次测量
+```
+
+UKMARS MazeRunner 的固定周期闭环示例。中断先锁存编码器，前进与转向的运动目标再和墙面修正一起进入电机控制。
+
+> 核对依据（2026-12-07，静态阅读）：[`ukmars/ukmarsbot-mazerunner@78caee13`](https://github.com/ukmars/ukmarsbot-mazerunner/tree/78caee13328d85d1abfd42fc58340f0eda453063) 的 [`mazerunner/systick.cpp`](https://github.com/ukmars/ukmarsbot-mazerunner/blob/78caee13328d85d1abfd42fc58340f0eda453063/mazerunner/systick.cpp)、[`mazerunner/motors.cpp`](https://github.com/ukmars/ukmarsbot-mazerunner/blob/78caee13328d85d1abfd42fc58340f0eda453063/mazerunner/motors.cpp)、[`mazerunner/encoders.cpp`](https://github.com/ukmars/ukmarsbot-mazerunner/blob/78caee13328d85d1abfd42fc58340f0eda453063/mazerunner/encoders.cpp)。
 
 ## 工程实践：整定要点（衔接 Sim2Real）
 

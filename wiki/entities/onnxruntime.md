@@ -5,7 +5,7 @@ date: 2026-06-25
 tags: [framework, deployment, onnxruntime, inference, edge-ai, microsoft, cpp]
 status: complete
 summary: "ONNX Runtime 是微软主导的生产级 ONNX 推理引擎：Session + 可插拔 Execution Provider 把同一 .onnx 跑到 CPU/CUDA/TensorRT 等后端；1.27 起 GPU 包默认 CUDA 13 并另发 CUDA 12.8 包，最新版 1.31.1（2026-10-26），是人形机器人 C++ 机载策略推理的主流运行时之一。"
-updated: 2026-11-07
+updated: 2026-12-07
 original:
   - ../../sources/repos/onnxruntime-official.md
 sources:
@@ -75,6 +75,34 @@ sources:
 | **破坏性清理** | SkipLayerNorm strict mode 废弃；CUDA EP 移除 TensorRT fused causal attention kernels 等 |
 
 **机载选型口诀**：新 CUDA 13 / 瘦镜像优先评估 **cuda13 包 + 可选 cuDNN**；仍钉 JetPack/CUDA 12 栈则继续 **`cuda12` 资产**，并做全链路回归后再升 1.28。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 官方示例
+  participant F as ONNX 模型文件
+  participant S as Python InferenceSession
+  participant B as C.InferenceSession 绑定
+  participant P as CPUExecutionProvider
+  U->>F: get_example 确定示例模型路径
+  U->>S: 创建会话并显式选择 CPU provider
+  S->>B: _create_inference_session 传入模型路径
+  B->>F: 加载模型
+  S->>B: initialize_session 配置 provider
+  U->>S: get_inputs 和 get_outputs 读取张量名称
+  U->>S: run 提供输出名和输入 NumPy 数组
+  S->>B: 校验输入名称并调用 _sess.run
+  B->>P: 在 CPU 上执行会话分派的计算
+  P->>B: 返回结果
+  B->>S: 交付绑定层输出
+  S->>U: 返回预测数组
+```
+
+以 ONNX Runtime 官方 Python 预测示例为例，显式选用 CPUExecutionProvider。静态核对了 1.32.0 官方 wheel 中的 Python 会话源码，图覆盖绑定入口，底层 C++ 调度按公开接口表述。
+
+> 核对依据（2026-12-07，静态阅读）：<https://onnxruntime.ai/docs/api/python/auto_examples/plot_load_and_predict.html>、[onnxruntime 1.32.0](https://pypi.org/project/onnxruntime/1.32.0/) wheel 内的 `onnxruntime/capi/onnxruntime_inference_collection.py`。
 
 ## 工程实践
 

@@ -2,7 +2,7 @@
 type: method
 tags: [rl, model-based, planning, locomotion, sample-efficiency, horizon-robotics]
 status: complete
-updated: 2026-12-05
+updated: 2026-12-07
 related:
   - ./mbpo.md
   - ../concepts/bptt.md
@@ -299,6 +299,32 @@ MBRL 的共同骨架是「真实交互 → 拟合模型 → 在模型里规划�
 - **回报下界**：η[π] ≥ η̂[π] − C(ε_m, ε_π)，模型泛化误差 ε_m 与策略偏移 ε_π 共同决定"模型里的改进能否在真环境兑现"；完整 rollout 下误差随 1/(1−γ) 二次放大。
 - **分支短 rollout**：从真实 replay 状态出发、只在模型里走 k 步（Dyna 是 k=1 特例）。保守常数下理论界会得出"别用模型"，加入经验测得的"数据越多、模型越耐策略偏移"后才得到 k*>0——即 **有限且非零的模型使用** 是合理折中。
 - **不确定性处理**：概率网络集成（偶然不确定性）+ bootstrap（认知不确定性），降低策略利用模型漏洞的风险。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant R as replay 批次
+  participant A as Agent.train
+  participant W as RSSM
+  participant P as 策略 head
+  participant O as 优化器
+  R->>A: 提供观测和动作序列
+  A->>W: 编码观测并估计动力学后验
+  W->>A: 返回轨迹特征与起始潜状态
+  A->>W: imagine 从起始状态滚动
+  loop 想象步
+    W->>P: 从想象特征采样动作
+    P->>W: 返回潜动力学的动作输入
+  end
+  W->>A: 返回想象特征与动作
+  A->>O: 对模型和 imag_loss 相关目标执行梯度更新
+```
+
+以官方 DreamerV3 为例。策略学习使用想象轨迹，已发生的环境转移仍从 replay 读取。
+
+> 核对依据（2026-12-07，静态阅读）：[`danijar/dreamerv3@e01491fa`](https://github.com/danijar/dreamerv3/tree/e01491fad6434b2245a3b8ca201dd7faedcc458c) 的 [`dreamerv3/main.py`](https://github.com/danijar/dreamerv3/blob/e01491fad6434b2245a3b8ca201dd7faedcc458c/dreamerv3/main.py)、[`dreamerv3/agent.py`](https://github.com/danijar/dreamerv3/blob/e01491fad6434b2245a3b8ca201dd7faedcc458c/dreamerv3/agent.py)。
 
 ## 工程实践
 

@@ -2,7 +2,7 @@
 type: method
 tags: [world-models, generative-ai, simulation, video-generation, driving]
 status: complete
-updated: 2026-12-05
+updated: 2026-12-07
 related:
   - ../entities/paper-worldtrace-addressable-memory-video-world-models.md
   - ../entities/paper-lejepa.md
@@ -189,6 +189,30 @@ flowchart LR
 2. **预测**：GAIA-1 用 6.5B 自回归 Transformer 预测下一图像 token，再由 2.6B 视频扩散解码器还原并时间上采样；UniSim 用 5.6B 视频扩散直接预测 p(o_t | h_{t-1}, a_{t-1})。两者都用 classifier-free guidance 加强条件。
 3. **长程**：通过滑窗或自回归 rollout 拼接；UniSim 消融显示条件取近期 4 帧优于 1 帧，过远历史反而变差。
 4. **用法**：策略外评估 / 数据合成、hindsight relabeling、模型内 RL；是否进入策略内部见「WAM 与潜空间」一节。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant D as 潜序列数据
+  participant T as train_dynamics.py
+  participant F as shortcut_forcing_step
+  participant M as Dynamics
+  participant G as generation.py
+  T->>D: 读取潜帧、动作和有效位掩码
+  T->>F: 传入切分后的潜帧和动作上下文
+  F->>M: 预测加噪潜帧对应的流或 shortcut 目标
+  M->>F: 返回预测
+  F->>T: 返回损失，梯度更新动力学
+  G->>M: next_latent 用历史潜帧和动作迭代去噪
+  M->>G: 提供下一潜帧的预测
+  G->>G: next_frame 解码为像素，或 latent_rollout 继续滚动
+```
+
+以 Open Dreamer 的动作条件视频为例，本路径采用预先 token 化的数据，生成阶段用同一潜动力学按给定动作外推。
+
+> 核对依据（2026-12-07，静态阅读）：[`next-state/open-dreamer@797e41f0`](https://github.com/next-state/open-dreamer/tree/797e41f052b5996740938fd2fe8161f1866de3a2) 的 [`scripts/train_dynamics.py`](https://github.com/next-state/open-dreamer/blob/797e41f052b5996740938fd2fe8161f1866de3a2/scripts/train_dynamics.py)、[`dreamer/training.py`](https://github.com/next-state/open-dreamer/blob/797e41f052b5996740938fd2fe8161f1866de3a2/dreamer/training.py)、[`dreamer/generation.py`](https://github.com/next-state/open-dreamer/blob/797e41f052b5996740938fd2fe8161f1866de3a2/dreamer/generation.py)。
 
 ## 工程实践
 

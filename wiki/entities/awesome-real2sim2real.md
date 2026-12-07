@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-list, sim2real, real2sim, real2sim2real, domain-randomization, gaussian-splatting, embodied-ai]
 status: complete
-updated: 2026-11-25
+updated: 2026-12-07
 related:
   - ./paper-sa-2510-20808-the-reality-gap-in-robotics-challenges-solutions.md
   - ../overview/sun-awesome-r2s2r-technology-map.md
@@ -75,6 +75,12 @@ summary: "sun254667 维护的 Awesome-Real2Sim2Real：按 Sim2Real → Real2Sim 
 ## 方法栈（清单的分组逻辑）
 
 按 upstream README 的目录，条目沿「Sim-to-Real（RL 迁移 / 零样本 / 域随机化与适配 / 基础模型增强）→ Real-to-Sim（视频 / 操作与交互）→ Real2Sim2Real 闭环（Gaussian Splatting 框架 / 仿真框架与流水线）→ 基准」排布；每条给出出处、要点与论文链接，末尾附研究挑战表与相关清单（仅 AwesomeSim2Real）。README 把现实差距、高保真仿真成本、泛化、数据稀缺列为四个通用挑战。
+
+## 源码运行时序图
+
+**不适用**。此仓是 Real2Sim2Real 论文与项目清单，流程中的建模、仿真和部署由引用的项目各自完成，README 没有贯通这些步骤的本仓入口。
+
+> 核对依据（2026-12-07，静态阅读）：[`sun254667/Awesome-Real2Sim2Real@e0bb09b3`](https://github.com/sun254667/Awesome-Real2Sim2Real/tree/e0bb09b3aa9d755147cb6eb5e127b60284b8824a) 的 [`README.md`](https://github.com/sun254667/Awesome-Real2Sim2Real/blob/e0bb09b3aa9d755147cb6eb5e127b60284b8824a/README.md)。
 
 ## 工程实践
 

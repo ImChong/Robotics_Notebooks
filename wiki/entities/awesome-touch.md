@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-list, tactile, visuo-tactile, vla, world-models, wam, contact-rich, sim2real]
 status: complete
-updated: 2026-11-06
+updated: 2026-12-07
 related:
   - ../overview/sun-awesome-touch-technology-map.md
   - ../overview/hub-tactile.md
@@ -71,6 +71,12 @@ summary: "sun254667 维护的 Awesome Touch：2025–2026 触觉操作精选集�
 - **按"触觉如何进入决策"分层**：VLA 直接融合（TacFiLM、AT-VLA 的自适应注入）→ 视触觉 WM 先预测后决策 → WAM 联合预测与动作 → 策略学习 / 仿真 / 硬件 / 数据作支撑。
 - **快慢分工是反复出现的模式**：如 TacMamba 的 100Hz 触觉编码器（System 1）+ 按需查询压缩触觉历史的 VLA（System 2）；OmniVTA 的 60Hz 反射控制器。
 - **README 自述的关键挑战**：Tactile Pollution、Modality Collapse、数据稀缺、预测与执行的时序错位、传感器泛化（推断：选型时可逐条对照论文是否处理）。
+
+## 源码运行时序图
+
+**不适用**。清单按触觉硬件、数据和感知方法分组。与传感器驱动、记录、推理相关的链接都需要回到具体项目核查，清单自身没有对应入口。
+
+> 核对依据（2026-12-07，静态阅读）：[`sun254667/awesome-touch@ac4c3312`](https://github.com/sun254667/awesome-touch/tree/ac4c33125477fff9c531249d034a5dbd75aef87c) 的 [`README.md`](https://github.com/sun254667/awesome-touch/blob/ac4c33125477fff9c531249d034a5dbd75aef87c/README.md)。
 
 ## 工程实践
 

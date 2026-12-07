@@ -2,7 +2,7 @@
 type: entity
 tags: [software, eda, pcb, hardware, open-source, embedded, manufacturing, kicad]
 status: complete
-updated: 2026-11-16
+updated: 2026-12-07
 related:
   - ../queries/actuator-drive-chain-selection-loop.md
   - ../overview/humanoid-hardware-101-power-compute-electronics.md
@@ -108,6 +108,28 @@ flowchart TB
   ELEC --> SYS
   FW --> SYS
 ```
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 文件调用者
+  participant K as KiCad 应用初始化
+  participant P as PCB 编辑器
+  participant L as PCB IO
+  participant S as S-expression parser
+  U->>K: 打开项目对应的 PCB 编辑入口
+  K->>P: 通过 OpenProjectFiles 传入目标路径
+  P->>L: 根据板文件类型调度装载
+  L->>S: 原生格式走 PCB_IO_KICAD_SEXPR
+  S->>L: 解析板级结构和对象
+  L->>P: 返回 BOARD 给编辑器
+```
+
+以读取 KiCad 原生 PCB 文件的编辑器分派为例。ERC、DRC 和制造输出各有单独入口。
+
+> 核对依据（2026-12-07，静态阅读）：[`KiCad/kicad-source-mirror@1849c928`](https://github.com/KiCad/kicad-source-mirror/tree/1849c92858594da9f869a4baff0bd628380bc381) 的 [`kicad/kicad.cpp`](https://github.com/KiCad/kicad-source-mirror/blob/1849c92858594da9f869a4baff0bd628380bc381/kicad/kicad.cpp)、[`pcbnew/pcbnew.cpp`](https://github.com/KiCad/kicad-source-mirror/blob/1849c92858594da9f869a4baff0bd628380bc381/pcbnew/pcbnew.cpp)、[`pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.cpp`](https://github.com/KiCad/kicad-source-mirror/blob/1849c92858594da9f869a4baff0bd628380bc381/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr.cpp)。
 
 ## 工程实践
 

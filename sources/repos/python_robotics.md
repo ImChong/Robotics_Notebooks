@@ -11,6 +11,8 @@
 - **入库日期：** 2026-06-09
 - **一句话说明：** 面向自主导航算法入门的高星 Python 代码集 + Sphinx 在线教材：定位、建图、SLAM、路径规划、路径跟踪、机械臂与无人机示例，依赖极少、动画直观。
 - **沉淀到 wiki：** [python-robotics](../../wiki/entities/python-robotics.md)、[navigation-slam-autonomy-stack](../../wiki/overview/navigation-slam-autonomy-stack.md)
+- **核对范围：** 2026-12-07 核对 `ef64608c`。通读官方 Grid Based Search 教材的 A* 节、Dynamic Window Approach 教材页及所对应的 `PathPlanning/AStar/a_star.py`、`PathPlanning/DynamicWindowApproach/dynamic_window_approach.py`，覆盖地图离散化、搜索终止、速度采样、轨迹积分及碰撞代价。核对限定于这两个独立示例，未运行可视化。
+- **通读：** 已完成
 
 ---
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [repo, unitree, unitreerobotics, ros2, dds, sdk, humanoid, quadruped, g1, dex3]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-07
 related:
   - ./unitree.md
   - ./unitree-sdk2.md
@@ -22,6 +22,8 @@ sources:
   - ../../sources/repos/cyclonedds.md
   - ../../sources/sites/cyclonedds-io.md
 summary: "unitree_ros2 让 ROS 2 直接使用 Unitree DDS 消息控制 Go2/B2/H1/G1，无需再包一层 SDK 调用。v0.3.0 补齐 G1 双臂、Dex3 与 Arm SDK 示例，并把 unitree_hg 手部 msg 对齐 SDK2（破坏性变更）。推荐 Ubuntu 22.04 + Humble。"
+original:
+  - ../../sources/repos/unitree_ros2.md
 ---
 
 # unitree_ros2
@@ -98,6 +100,27 @@ README 引言仍写「Supports Go2, B2, and H1」——**以 Release 与 `exampl
 | `PressSensorState` | 追加 `lost`、`reserve` |
 
 上游明确：**没有推荐迭代方法**。只按旧字段顺序 memcpy / 手写反序列化的桥会 **静默错位**（压感与 IMU 对调），而不是编译失败。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as read_low_state
+  participant R as rclcpp
+  participant D as Cyclone DDS
+  participant S as Unitree 状态发布端
+  U->>R: 创建 LowStateSuber 后 spin
+  R->>D: 为 LowState 注册订阅
+  S->>D: 发布关节与 IMU 状态
+  D->>R: 交付 LowState 消息
+  R->>U: 触发 topic_callback
+  U->>U: 解析并打印状态字段
+```
+
+以官方只读状态例程说明 ROS 2 与 Unitree DDS 的边界。unitree_go 与 unitree_hg 分别有对应的消息定义和订阅示例。
+
+> 核对依据（2026-12-07，静态阅读）：[`unitreerobotics/unitree_ros2@668d1ec5`](https://github.com/unitreerobotics/unitree_ros2/tree/668d1ec5a05d1c38d3306bdca7d59f2ba3581a88) 的 [`example/src/src/read_low_state.cpp`](https://github.com/unitreerobotics/unitree_ros2/blob/668d1ec5a05d1c38d3306bdca7d59f2ba3581a88/example/src/src/read_low_state.cpp)、[`example/src/src/read_low_state_hg.cpp`](https://github.com/unitreerobotics/unitree_ros2/blob/668d1ec5a05d1c38d3306bdca7d59f2ba3581a88/example/src/src/read_low_state_hg.cpp)。
 
 ## 工程实践
 

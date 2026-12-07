@@ -2,7 +2,7 @@
 type: method
 tags: [agentic, robotics, planning]
 status: complete
-updated: 2026-12-06
+updated: 2026-12-07
 summary: "以技能契约、执行状态和限额恢复连接任务规划与机器人控制；模型提议技能，调度器和控制层分别守住执行边界。"
 sources:
   - ../../sources/papers/saycan_arxiv_2204_01691.md
@@ -64,6 +64,12 @@ SayCan 是“技能提议与可行性结合”的论文实例：对同一技能�
 - **固定流程：** 已知且稳定的任务可直接用状态机或行为树约束转移和故障回退。
 - **技能排序：** 对开放指令先由模型给候选，再用已声明的接口和可行性约束选择。
 - **混合调度：** 用确定性执行器守住资源与恢复边界，只在确实需要重规划时回到模型。
+
+## 源码运行时序图
+
+**不适用**。README 的 Harness 分类按能力归档论文和外链。此处的 harness 指跨项目的系统架构，清单未实现统一的智能体调度器或机器人执行入口。
+
+> 核对依据（2026-12-07，静态阅读）：[`chonghanqin/Awesome-Agentic-Robots@6a4038a3`](https://github.com/chonghanqin/Awesome-Agentic-Robots/tree/6a4038a38d19e9b5331b9d5e62a4360866db8c8c) 的 [`README.md`](https://github.com/chonghanqin/Awesome-Agentic-Robots/blob/6a4038a38d19e9b5331b9d5e62a4360866db8c8c/README.md)。
 
 ## 工程实践
 

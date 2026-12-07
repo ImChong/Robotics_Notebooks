@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-list, egocentric, ego-vision, vla, world-models, hand-object-interaction, wearable]
 status: complete
-updated: 2026-11-15
+updated: 2026-12-07
 related:
   - ../overview/sun-awesome-ego-technology-map.md
   - ../overview/ego-9-papers-technology-map.md
@@ -68,6 +68,12 @@ summary: "sun254667 维护的 Awesome Egocentric Vision：第一人称视觉与�
 ## 核心原理
 
 清单的组织逻辑是 **「任务 → 数据 → 迁移」**（据 README 结构归纳）：2.1–2.6 为感知任务（动作、手物、VLM、长视频、注视、3D/4D），2.7–2.8 把感知接到策略与世界模型，2.9–2.10 覆盖助手与隐私。README 末尾「关键挑战」给出四个通用难点：视野窄/自遮挡/抖动、数据稀缺与隐私、跨人分布偏移、超长序列建模；Ego-VLA 一栏另列人机具身差距与动作空间错位。
+
+## 源码运行时序图
+
+**不适用**。该仓组织第一视角论文、数据与基准。数据集或演示链接属于被索引的独立项目，清单没有自身的第一视角推理或数据生产入口。
+
+> 核对依据（2026-12-07，静态阅读）：[`sun254667/awesome-egocentric-vision@eed2a6c1`](https://github.com/sun254667/awesome-egocentric-vision/tree/eed2a6c1d135e8d45159b90028e4b4c9744ac069) 的 [`README.md`](https://github.com/sun254667/awesome-egocentric-vision/blob/eed2a6c1d135e8d45159b90028e4b4c9744ac069/README.md)。
 
 ## 工程实践
 

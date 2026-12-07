@@ -12,7 +12,7 @@ sources:
   - ../../sources/courses/nvidia_getting_started_isaac_lab.md
   - ../../sources/papers/simulation_tools.md
 summary: "Isaac Gym / Isaac Sim / Isaac Lab 三代 NVIDIA 仿真与学习产品总览：Gym 为 legacy GPU RL；Sim 为 Omniverse 仿真底座；Lab 为当前官方学习框架。"
-updated: 2026-11-22
+updated: 2026-12-07
 tags: [nvidia]
 ---
 
@@ -149,6 +149,29 @@ flowchart LR
 ### 和 Domain Randomization 的关系
 
 Gym 时代就强调大规模随机化；Lab / Sim 延续并扩展到视觉与传感器。见：[Domain Randomization](../concepts/domain-randomization.md)
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 教程 CLI
+  participant L as AppLauncher
+  participant A as SimulationApp
+  participant S as SimulationContext
+  U->>L: 以命令行参数加载应用
+  L->>A: 启动 Isaac Sim 应用
+  U->>S: 创建 SimulationCfg 和 SimulationContext
+  U->>S: reset 初始化仿真
+  loop simulation_app.is_running
+    U->>S: step 推进并渲染
+  end
+  U->>A: close 关闭应用
+```
+
+以 Isaac Lab 的空场景教程定位应用生命周期。其配置用 Isaac Sim，本图仅覆盖教程入口与 Python 层。
+
+> 核对依据（2026-12-07，静态阅读）：[`isaac-sim/IsaacLab@b3948171`](https://github.com/isaac-sim/IsaacLab/tree/b394817136b0411788b3498fe132b548298e7e73) 的 [`scripts/tutorials/00_sim/create_empty.py`](https://github.com/isaac-sim/IsaacLab/blob/b394817136b0411788b3498fe132b548298e7e73/scripts/tutorials/00_sim/create_empty.py)、[`source/isaaclab/isaaclab/app/app_launcher.py`](https://github.com/isaac-sim/IsaacLab/blob/b394817136b0411788b3498fe132b548298e7e73/source/isaaclab/isaaclab/app/app_launcher.py)、[`source/isaaclab/isaaclab/sim/simulation_context.py`](https://github.com/isaac-sim/IsaacLab/blob/b394817136b0411788b3498fe132b548298e7e73/source/isaaclab/isaaclab/sim/simulation_context.py)。
 
 ## 常见误区
 

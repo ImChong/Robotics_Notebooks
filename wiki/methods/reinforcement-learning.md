@@ -2,7 +2,7 @@
 type: method
 tags: [rl, locomotion, policy-optimization, model-free]
 status: complete
-updated: 2026-11-30
+updated: 2026-12-07
 related:
   - ../entities/paper-cl1-biological-neural-platform-kagan-2025.md
   - ../entities/paper-kamino.md
@@ -101,6 +101,34 @@ summary: "Reinforcement Learning（强化学习）通过与环境交互优化长
 - **信赖域 / 近端思想**：TRPO 用 KL 约束限制单次更新幅度；PPO 改用概率比裁剪 L^CLIP = E[min(rÂ, clip(r,1−ε,1+ε)Â)]（ε 常取 0.2），一阶优化即可近似同样的保守更新（原文 §2.2、§3）。
 - **Actor-Critic 训练循环**：N 个并行 actor 各采 T 步，用学习到的价值函数估计优势（截断 GAE），再对数据做 K epoch 小批量优化，总目标含价值误差项与熵奖励（原文 §5）。
 - 上述与本页 MDP、分类与 Model-Free/Model-Based 小节的关系：PPO 属 on-policy、model-free 的策略梯度族；off-policy 与 model-based 路线见各自页面（推断性归纳，非原文表述）。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant T as train_off_policy_agent
+  participant E as Gym 环境
+  participant A as agent
+  participant R as ReplayBuffer
+  T->>E: reset 获取初始状态
+  loop 直到本回合 done
+    T->>A: take_action 采样动作
+    A->>T: 返回动作
+    T->>E: step 执行动作
+    E->>T: 返回后继状态、奖励和结束标志
+    T->>R: add 保存 transition
+    opt 缓冲区大小超过 minimal_size
+      T->>R: sample 随机采样
+      R->>T: 返回训练批次
+      T->>A: update 更新参数
+    end
+  end
+```
+
+以《动手学强化学习》的离策略训练辅助函数为例，算法更新由调用者传入的 agent 实现，仓内这个函数负责编排交互与回放。
+
+> 核对依据（2026-12-07，静态阅读）：[`boyu-ai/Hands-on-RL@4a151a4b`](https://github.com/boyu-ai/Hands-on-RL/tree/4a151a4bfeafd3061c0e0ef59bece25ca8fb2bf8) 的 [`rl_utils.py`](https://github.com/boyu-ai/Hands-on-RL/blob/4a151a4bfeafd3061c0e0ef59bece25ca8fb2bf8/rl_utils.py)。
 
 ## 工程实践
 

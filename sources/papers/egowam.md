@@ -7,7 +7,7 @@
 - **类型：** paper / world-action-model / egocentric-human-data / human-robot-co-training
 - **项目页：** <https://gatech-rl2.github.io/egowam.github.io/>
 - **arXiv：** 截至 ingest **尚未在 arXiv 检索到**（项目页提供 Paper / arXiv 入口，待官方公布 ID 后补链）
-- **代码：** 项目页标注 **Coming soon**
+- **代码：** 项目页截至 2026-12-07 已链接 <https://github.com/GaTech-RL2/EgoWAM>，见[源码归档](../repos/egowam.md)。
 - **数据集：** [EgoVerse](https://egoverse.ai/)（野外 egocentric 人示教；见本库 [egoverse_arxiv_2604_07607.md](./egoverse_arxiv_2604_07607.md) / [wiki/entities/paper-egoverse.md](../../wiki/entities/paper-egoverse.md)）
 - **作者：** Baoyu Li\*、Xinchen Yin\*、Mengying Lin、Yixin Zhang、Danfei Xu（\*Equal contribution）
 - **机构：** 佐治亚理工学院（Georgia Tech）· Robot Learning and Reasoning Lab（RL²）

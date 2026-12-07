@@ -2,7 +2,7 @@
 type: entity
 tags: [unitree, hardware, sdk, sim2real, humanoid, quadruped]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-07
 sources:
   - ../../sources/repos/unitree.md
   - ../../sources/sites/unitree-g1-official.md
@@ -346,6 +346,31 @@ Unitree 的意义之一就是：
 
 ### 3. 人形线把影响力继续往上推
 从四足扩到人形之后，Unitree 的影响已经不只是“狗机器人平台”，而是当前人形研究生态的重要参与者。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as train.py
+  participant T as TaskRegistry
+  participant E as LeggedRobot
+  participant R as OnPolicyRunner
+  participant S as Isaac Gym
+  U->>T: make_env 解析 task 和 env_cfg
+  T->>E: 创建任务对应的向量化环境
+  U->>T: make_alg_runner 装配训练配置和日志
+  T->>R: 构造 runner
+  U->>R: learn 启动训练
+  R->>E: step 传入批量策略动作
+  E->>S: 循环施加关节扭矩并推进仿真
+  S->>E: 刷新状态
+  E->>R: 返回观测、奖励和结束标志
+```
+
+以 Unitree 官方 unitree_rl_gym 的 Isaac Gym 训练入口为例。实机和 MuJoCo 由独立部署脚本启动。
+
+> 核对依据（2026-12-07，静态阅读）：[`unitreerobotics/unitree_rl_gym@276801e4`](https://github.com/unitreerobotics/unitree_rl_gym/tree/276801e46c5d433564f24658bac64f254b7d2d4b) 的 [`legged_gym/scripts/train.py`](https://github.com/unitreerobotics/unitree_rl_gym/blob/276801e46c5d433564f24658bac64f254b7d2d4b/legged_gym/scripts/train.py)、[`legged_gym/utils/task_registry.py`](https://github.com/unitreerobotics/unitree_rl_gym/blob/276801e46c5d433564f24658bac64f254b7d2d4b/legged_gym/utils/task_registry.py)、[`legged_gym/envs/base/legged_robot.py`](https://github.com/unitreerobotics/unitree_rl_gym/blob/276801e46c5d433564f24658bac64f254b7d2d4b/legged_gym/envs/base/legged_robot.py)。
 
 ## 常见误区
 

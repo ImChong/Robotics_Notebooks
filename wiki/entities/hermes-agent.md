@@ -10,7 +10,7 @@ tags:
   - persistent-memory
   - messaging-gateway
 status: complete
-updated: 2026-12-03
+updated: 2026-12-07
 related:
   - ./linger-simplexai.md
   - ./ankole.md
@@ -130,6 +130,25 @@ flowchart TB
 - **自注册与松耦合：** 工具文件 import 时 `registry.register()` 自注册；MCP、插件、记忆提供者、RL 环境经 registry 与 `check_fn` 门控接入，非硬依赖。
 - **学习闭环：** 记忆策展 + 周期 nudge + 复杂任务后自主建技能 + 技能自改进 + FTS5 召回与摘要。
 - **可观测与可中断：** 每次工具调用经回调可见，API 调用与工具执行可中途取消；Cron 任务每次用无历史的新 `AIAgent`。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as Python 调用方
+  participant A as AIAgent
+  participant L as 对话后端
+  U->>A: 构造实例，配置模型和服务地址
+  U->>A: run_conversation 传入用户问题
+  A->>L: 提交组装后的对话请求
+  L->>A: 返回助手消息
+  A->>U: 交付本轮结果
+```
+
+以官方 README 支持的 Python 接口为例，图定位到一次普通对话。命令行的 hermes 另由 pyproject 注册到 hermes_cli.main。
+
+> 核对依据（2026-12-07，静态阅读）：[`NousResearch/hermes-agent@84028f9c`](https://github.com/NousResearch/hermes-agent/tree/84028f9c0e367cd83ae5d5bc0552bf58dfff5ee5) 的 [`pyproject.toml`](https://github.com/NousResearch/hermes-agent/blob/84028f9c0e367cd83ae5d5bc0552bf58dfff5ee5/pyproject.toml)、[`hermes_cli/main.py`](https://github.com/NousResearch/hermes-agent/blob/84028f9c0e367cd83ae5d5bc0552bf58dfff5ee5/hermes_cli/main.py)、[`run_agent.py`](https://github.com/NousResearch/hermes-agent/blob/84028f9c0e367cd83ae5d5bc0552bf58dfff5ee5/run_agent.py)。
 
 ## 工程实践
 

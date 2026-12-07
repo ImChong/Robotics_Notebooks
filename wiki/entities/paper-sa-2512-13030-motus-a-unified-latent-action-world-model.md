@@ -2,10 +2,11 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-07
 arxiv: "2512.13030"
+code: https://github.com/thu-ml/Motus
 venue: "arXiv 2025"
-summary: "Unified latent action world model."
+summary: "Motus 用共享注意力连接视觉理解、视频生成与动作专家，通过光流潜动作和分阶段训练统一建模视频、动作与机器人控制。"
 related:
   - ../entities/awesome-world-models.md
   - ../overview/sun-awesome-wm-technology-map.md
@@ -16,18 +17,22 @@ related:
   - ./paper-motubrain.md
   - ./paper-motus2.md
 sources:
+  - ../../sources/repos/thu-ml-motus.md
+  - ../../sources/papers/motus_arxiv_2512_13030.md
   - ../../sources/papers/sun_awesome_wm_2512_13030_motus-a-unified-latent-action-world-mode.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original:
+  - ../../sources/papers/motus_arxiv_2512_13030.md
 ---
 
 # Motus
 
-**Motus: A Unified Latent Action World Model** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 203/571** 篇，分组 **62 Joint WAM & Unified VLA-World Models**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+**Motus: A Unified Latent Action World Model** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 203/571** 篇，分组 **62 Joint WAM & Unified VLA-World Models**。以下以 arXiv v2 为准，保留该策展清单的索引位置。
 
 ## 一句话定义
 
-Unified latent action world model.
+Motus 用同一组理解、生成和动作专家建模视觉与动作，通过更换推理时固定的条件，支持策略、世界模型、逆动力学、视频生成与联合预测。
 
 ## 英文缩写速查
 
@@ -40,7 +45,7 @@ Unified latent action world model.
 
 ## 为什么重要
 
-- Unified latent action world model.
+- 光流潜动作让无动作标注的视频也能用于动作专家预训练，目标机器人仍使用自己的动作轨迹微调。
 - 想横向对照同一分组的其他工作，可以从 [Awesome World Models 技术地图](../overview/sun-awesome-wm-technology-map.md) 逐条展开。
 - 顺着列表实体 [Awesome World Models](../entities/awesome-world-models.md) 与下方关联的方法 / 任务页，可以接回对应的学习主线。
 
@@ -75,36 +80,66 @@ flowchart TD
 
 ## 核心机制（归纳）
 
-### 策展导读要点
+视频和动作在训练时各有噪声时间步。推理固定动作时生成未来视觉，即世界模型模式。给定视觉转移时可以估计动作，即逆动力学模式。VLA 只需输出动作块，联合模式同时生成未来视觉与动作。
 
-Unified latent action world model.
+## 工程实践
 
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
+- 使用有标签轨迹时，分别追踪不同机器人本体的动作维度和量纲。光流监督对应视觉运动，目标本体微调阶段才使用真实控制标签。
+- 分开复核两类评估。附录的世界模型画质和逆动力学误差用于评价对应预测接口，闭环任务还需要观察实际任务成功率。
 
 ## 评测与指标
 
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://arxiv.org/abs/2512.13030) 为准。
+- 表 2 的 RoboTwin 2.0 平均成功率为 clean **88.66%**、randomized **87.02%**。无预训练对照为 **72.80%**、**77.00%**。
+- 表 3 的 AC-One 与 Agilex-Aloha-2 指标按子任务给部分分，与 RoboTwin 2.0 的完整任务成功率分别解读。
 - 横向对照请回到 [技术地图](../overview/sun-awesome-wm-technology-map.md) 同分组条目。
 
 ## 与其他工作对比
 
 - 本页 **不做** 与具体基线的逐项数值对比；同分组的横向对照请回到 [技术地图](../overview/sun-awesome-wm-technology-map.md) 的 **62 Joint WAM & Unified VLA-World Models** 分组逐条展开。
-- 如果站内已经有这篇的深读页（含机构、实验表与源码运行时序图），请以那一页为准；本页只保留清单要点。
 - 与清单内相邻条目孰优孰劣，本页不下结论：Awesome Highlights 可能滞后于论文最新版本，差异应以各自原文的问题设定与评测口径为准。
 
 ## 结论
 
-**这一页能给你的是「Motus」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
+**Motus 的实验支持用视频与潜动作预训练增强目标机器人策略，同时用一组专家提供多种预测接口。**
 
-- 可确证的只有清单坐标：分组 **62 Joint WAM & Unified VLA-World Models**，以及 Highlights 点出的问题设定；本页不自行推导新结论。
-- 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
-- 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
+- 比较策略时保留 clean 与 randomized 的评测条件。
+- 对无标注视频追踪动作表示来源，对目标本体复现追踪真实动作标注。
+- 阅读实机结果时核对部分得分和完整成功的定义。
 
-## 常见误区
+## 源码运行时序图
 
-1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
-2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as inference_example.py
+  participant C as Motus 检查点
+  participant M as Motus.inference_step
+  participant V as Wan 视频模块
+  participant A as 动作专家
+  participant Q as 理解模块与联合注意力
+  U->>C: 从 YAML 建模并载入指定检查点
+  U->>M: 传入首帧、零状态、T5 嵌入和 VLM 输入
+  M->>V: encode_video 将首帧固定为条件潜变量
+  M->>M: 初始化视频与动作噪声
+  loop 去噪步
+    M->>Q: 提取理解特征并与视频、动作 token 交互
+    Q->>M: 返回三模态交互后的 token
+    M->>V: 从视频 token 计算速度场
+    M->>A: 从动作 token 解码动作速度场
+    M->>M: 用 Euler 更新视频与动作，并恢复首帧条件
+  end
+  M->>V: decode_video 解码未来帧
+  M->>U: 返回预测帧和动作块
+  U->>U: 保存帧网格并打印动作
+```
+
+以 Motus 官方单图联合推理示例为例。该脚本在没有机器人环境时构造零状态，保存预测帧拼图并打印动作样例。
+
+> 核对依据（2026-12-07，静态阅读）：[`thu-ml/Motus@88f6fe30`](https://github.com/thu-ml/Motus/tree/88f6fe30c62af033874b0a2e48ad1cbdaf12cfdf) 的 [`INFERENCE.md`](https://github.com/thu-ml/Motus/blob/88f6fe30c62af033874b0a2e48ad1cbdaf12cfdf/INFERENCE.md)、[`inference/real_world/Motus/inference_example.py`](https://github.com/thu-ml/Motus/blob/88f6fe30c62af033874b0a2e48ad1cbdaf12cfdf/inference/real_world/Motus/inference_example.py)、[`inference/real_world/Motus/models/motus.py`](https://github.com/thu-ml/Motus/blob/88f6fe30c62af033874b0a2e48ad1cbdaf12cfdf/inference/real_world/Motus/models/motus.py)。
+
+## 局限
+
+论文的跨平台结果依赖目标机器人微调。光流潜动作记录的是图像中的运动证据，可能混入视角变化或背景运动。复核报告时，分别对照不同预测模式的数据和指标。
 
 ## 关联页面
 
@@ -114,6 +149,10 @@ Unified latent action world model.
 - 后继演进：[Motus2](./paper-motus2.md)（GWM 三接口 + MBRL）；产品级 WAM：[Motubrain](./paper-motubrain.md)
 
 ## 参考来源
+
+- [Motus 官方源码归档](../../sources/repos/thu-ml-motus.md)
+
+- [一手资料归档](../../sources/papers/motus_arxiv_2512_13030.md)
 
 - [`sources/papers/sun_awesome_wm_2512_13030_motus-a-unified-latent-action-world-mode.md`](../../sources/papers/sun_awesome_wm_2512_13030_motus-a-unified-latent-action-world-mode.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_wm_catalog.md`](../../sources/papers/sun_awesome_wm_catalog.md) — 列表总表

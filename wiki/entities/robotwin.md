@@ -14,9 +14,10 @@ tags:
 - awesome-world-action-models-rcl
 - rcl-wam-catalog
 summary: RoboTwin 2.0 是专为双臂机器人设计的自动数据生成与仿真平台，基于 SAPIEN 引擎，支持大规模高质量专家数据合成。
-updated: 2026-11-26
+updated: 2026-12-07
 project_id: robotwin
 sources:
+- ../../sources/repos/robotwin-2.md
 - ../../sources/papers/rcl_awesome_wam_2506_18088_robotwin-2-0-a-scalable-data-generator-a.md
 - ../../sources/papers/rcl_awesome_wam_catalog.md
 - ../../sources/repos/awesome-world-action-models-rcl.md
@@ -108,6 +109,30 @@ flowchart TD
     D --> P["VLA / WAM / ACT / RDT 训练与 Sim2Real 验证"]
 ```
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as collect_data.sh
+  participant C as collect_data.py
+  participant E as 任务环境
+  participant F as 采集目录
+  U->>C: 传入任务名、配置名和 GPU 选择
+  C->>E: setup_demo 用候选种子初始化
+  C->>E: play_once 跑专家演示并检查成功
+  C->>F: 写入成功种子列表，环境保存成功轨迹数据
+  C->>F: 加载可复用的成功种子
+  loop 每条待采集演示
+    C->>E: 按种子重建环境并回放采集
+    E->>F: 保存 XPolicyLab 轨迹 HDF5
+  end
+```
+
+以当前 RoboTwin 官方数据采集入口为例，随机种子搜索和 HDF5 采集分阶段执行。
+
+> 核对依据（2026-12-07，静态阅读）：[`RoboTwin-Platform/RoboTwin@11702113`](https://github.com/RoboTwin-Platform/RoboTwin/tree/11702113eb0ef07d57222e2de88770d020b925c5) 的 [`collect_data.sh`](https://github.com/RoboTwin-Platform/RoboTwin/blob/11702113eb0ef07d57222e2de88770d020b925c5/collect_data.sh)、[`scripts/collect_data.py`](https://github.com/RoboTwin-Platform/RoboTwin/blob/11702113eb0ef07d57222e2de88770d020b925c5/scripts/collect_data.py)。
+
 ## 工程实践
 
 - **赛事协议示例：** [蚂蚁灵波具身大模型挑战赛（2026）](./robbyant-embodied-ai-challenge-2026.md)使用 Aloha-AgileX 50 任务的每任务 50 条 **clean** 数据训练 LingBot-VLA 2.0，**禁止 randomized 训练**；clean 和 randomized **各评测每任务 100 次**。该限制来自赛事规则，不等同于 RoboTwin 原论文的一般研究建议。
@@ -154,7 +179,8 @@ flowchart TD
 - [赛事一手规则与赛题归档](../../sources/sites/robbyant-embodied-ai-challenge-2026.md) — 50 任务 clean 训练、clean/randomized 测试协议
 - [Embodied-AI-Guide](../../sources/repos/embodied-ai-guide.md)
 - [Lumina 官网归档](../../sources/sites/lumina-embodied-ai.md)
-- [RoboTwin 官方仓库](https://github.com/msc-robotwin/robotwin)
+- [RoboTwin 官方源码归档](../../sources/repos/robotwin-2.md)
+- [RoboTwin 官方仓库](https://github.com/RoboTwin-Platform/RoboTwin)
 
 - [`sources/papers/rcl_awesome_wam_2506_18088_robotwin-2-0-a-scalable-data-generator-a.md`](../../sources/papers/rcl_awesome_wam_2506_18088_robotwin-2-0-a-scalable-data-generator-a.md) — 本条目策展摘录
 - [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — 列表总表

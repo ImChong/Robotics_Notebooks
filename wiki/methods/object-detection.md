@@ -7,7 +7,7 @@ tags:
   - real-time
   - robotics
 status: complete
-updated: 2026-11-23
+updated: 2026-12-07
 related:
   - ../entities/transformer-cv-curriculum.md
   - ../queries/robot-perception-stack-selection-loop.md
@@ -134,6 +134,28 @@ YOLO v1 误差分析（相对 Fast R-CNN）：
 ## 方法栈
 
 按「提议方式 → 预测头 → 后处理」三层归纳上文路线：两阶段（RPN 提议 + RoI 分类回归，NMS 后处理）、单阶段（网格/密集回归，NMS 或无 NMS 双头）、集合预测 Transformer（Hungarian 匹配，无 NMS）。Faster R-CNN 原文（arXiv:1506.01497）的核心是 RPN 与检测网共享卷积特征，使提议开销约 10 ms；详细对比见上文「主要技术路线」。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as YOLO CLI
+  participant M as Model.predict
+  participant P as DetectionPredictor
+  participant B as AutoBackend
+  U->>M: 解析 model、source 与 task 并调用 predict
+  M->>P: 初始化或更新预测器，CLI 进入 predict_cli
+  P->>P: setup_source 加载图像流并 preprocess
+  P->>B: inference 送入图像张量
+  B->>P: 返回检测头原始输出
+  P->>P: postprocess 执行 NMS 并恢复原图坐标
+  P->>M: 流式产生 Results
+```
+
+以 Ultralytics 的 detect predict 任务为例，缩放后的框会映射回各自原图坐标。
+
+> 核对依据（2026-12-07，静态阅读）：[`ultralytics/ultralytics@5e726e9c`](https://github.com/ultralytics/ultralytics/tree/5e726e9c57209907d7a0d2dd91307c1863a18268) 的 [`ultralytics/cfg/__init__.py`](https://github.com/ultralytics/ultralytics/blob/5e726e9c57209907d7a0d2dd91307c1863a18268/ultralytics/cfg/__init__.py)、[`ultralytics/engine/model.py`](https://github.com/ultralytics/ultralytics/blob/5e726e9c57209907d7a0d2dd91307c1863a18268/ultralytics/engine/model.py)、[`ultralytics/engine/predictor.py`](https://github.com/ultralytics/ultralytics/blob/5e726e9c57209907d7a0d2dd91307c1863a18268/ultralytics/engine/predictor.py)、[`ultralytics/models/yolo/detect/predict.py`](https://github.com/ultralytics/ultralytics/blob/5e726e9c57209907d7a0d2dd91307c1863a18268/ultralytics/models/yolo/detect/predict.py)。
 
 ## 工程实践
 

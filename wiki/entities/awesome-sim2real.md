@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-list, sim2real, reinforcement-learning, domain-randomization, foundation-models, survey, arizona-state]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-07
 related:
   - ../overview/lc-awesome-sim2real-technology-map.md
   - ../overview/hub-sim2real.md
@@ -71,6 +71,12 @@ summary: "LongchaoDa 维护的 AwesomeSim2Real：按 MDP 四要素与领域分�
 - **Transition（动力学 gap）：** DR、Domain Adaptation、Grounding（Grounded Action Transformation 系列）、LLM 增强（Prompt to Transfer）。
 - **Reward：** Reward Shaping、LLM 奖励设计。
 - 另有 Surveys 与 Environments/Benchmarks 两大块，按机器人、交通、推荐系统、其他分域。
+
+## 源码运行时序图
+
+**不适用**。清单收录系统辨识、随机化、状态估计和策略迁移等工作。README 的代码链接通向各项目，仓内无统一 Sim2Real 训练或部署入口。
+
+> 核对依据（2026-12-07，静态阅读）：[`LongchaoDa/AwesomeSim2Real@8bad5c35`](https://github.com/LongchaoDa/AwesomeSim2Real/tree/8bad5c35a21b424ed67ede97c1f605e814d340b7) 的 [`README.md`](https://github.com/LongchaoDa/AwesomeSim2Real/blob/8bad5c35a21b424ed67ede97c1f605e814d340b7/README.md)。
 
 ## 工程实践
 

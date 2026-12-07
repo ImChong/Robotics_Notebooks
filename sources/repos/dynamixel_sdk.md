@@ -12,6 +12,8 @@
 - **入库日期：** 2026-08-07
 - **一句话说明：** Dynamixel 舵机官方多语言 SDK（C/C++/Python/C#/Java/MATLAB/LabVIEW/Arduino 等），覆盖 Protocol 1.0/2.0 报文通信与控制表读写。
 - **沉淀到 wiki：** [dynamixel-sdk](../../wiki/entities/dynamixel-sdk.md)
+- **核对范围：** 2026-12-07 通读 ROBOTIS e-Manual 的 DYNAMIXEL SDK Overview（协议、平台和客户端语言）及 `c1eb0e82` 的 README 与 `python/tests/protocol2_0/read_write.py`，核对 `port_handler.py`、`protocol2_packet_handler.py` 的读回接口。范围为 SDK 及其协议 2.0 Python 示例。
+- **通读：** 已完成
 
 ---
 

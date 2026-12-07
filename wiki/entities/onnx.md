@@ -5,7 +5,7 @@ date: 2026-06-25
 tags: [framework, deployment, onnx, model-export, interoperability, linux-foundation]
 status: complete
 summary: "ONNX 是开放神经网络交换格式（IR）：用统一计算图、算子集与 .onnx 文件衔接训练框架与推理引擎，模型须声明所需 opset，是机器人策略从 PyTorch/JAX 导出到机载 C++ 的常见中间契约。"
-updated: 2026-11-07
+updated: 2026-12-07
 original:
   - ../../sources/repos/onnx-official.md
 sources:
@@ -74,6 +74,32 @@ sources:
 | TensorRT 11.x 的 ONNX parser | ONNX 1.20.0，**最大 opset 25，向后兼容到 opset 9** | TensorRT 文档 Opset Guide |
 | ORT 的 opset 支持 | 支持最新发布 ONNX 规范的全部 opset，且至少 opset 7 以上 | ORT Compatibility 页 |
 | main 分支算子集 | 已有 opset 28 的条目 | `docs/Operators.md` |
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as Python 调用方
+  participant L as onnx.load
+  participant K as onnx.checker
+  participant R as ReferenceEvaluator
+  participant O as OpRun 节点
+  U->>L: 读取并反序列化模型
+  L->>U: 返回 ModelProto
+  U->>K: check_model 核验模型结构
+  U->>R: 初始化图、initializer 与算子实现
+  U->>R: run 传入按名称映射的输入张量
+  loop 依次执行图节点
+    R->>O: 用前序张量作为输入调用 run
+    O->>R: 返回节点输出并按名字保存
+  end
+  R->>U: 按 output_names 返回结果
+```
+
+以 ONNX 仓库自带的 NumPy ReferenceEvaluator 说明格式验证与参考运算。机载部署时所用的 ONNX Runtime 或 TensorRT 有独立运行入口。
+
+> 核对依据（2026-12-07，静态阅读）：[`onnx/onnx@61522139`](https://github.com/onnx/onnx/tree/615221393072e06da03faec0fd01862767d3ff58) 的 [`onnx/reference/reference_evaluator.py`](https://github.com/onnx/onnx/blob/615221393072e06da03faec0fd01862767d3ff58/onnx/reference/reference_evaluator.py)、[`onnx/checker.py`](https://github.com/onnx/onnx/blob/615221393072e06da03faec0fd01862767d3ff58/onnx/checker.py)、[`onnx/__init__.py`](https://github.com/onnx/onnx/blob/615221393072e06da03faec0fd01862767d3ff58/onnx/__init__.py)。
 
 ## 工程实践
 

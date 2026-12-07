@@ -2,7 +2,7 @@
 type: method
 tags: [data, generative-ai, simulation, long-tail, manipulation]
 status: complete
-updated: 2026-12-04
+updated: 2026-12-07
 related:
   - ../entities/paper-xiaomi-robotics-u1.md
   - ../concepts/embodied-data-cleaning.md
@@ -63,6 +63,32 @@ flowchart LR
 
 - **打破 10x 数据瓶颈**：获取真实机器人演示的成本是每小时数百美金。生成式增强允许我们以计算成本（每小时数美金）将 100 条真实轨迹扩增为 10,000 条高质量的多样化样本。
 - **提升边缘案例安全性**：通过大量合成“接近失败”的数据，模型可以学会更稳健的闭环纠错（Recovery）策略，而不是一旦发生微小偏移就陷入崩溃。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant C as 数据增强客户端
+  participant S as PromptServer
+  participant Q as PromptQueue
+  participant W as prompt_worker
+  participant E as PromptExecutor
+  participant N as 输出可达节点
+  C->>S: POST prompt 提交增强工作流
+  S->>E: validate_prompt 检查图和目标输出
+  S->>Q: 有效任务入队并返回 prompt_id
+  W->>Q: 取出待执行任务
+  W->>E: execute 进入图执行
+  E->>N: 按依赖调度可达节点并复用缓存
+  N->>E: 返回图像、UI 输出或节点结果
+  E->>S: 发送执行消息
+  S->>C: WebSocket 通知进度与结果
+```
+
+以 ComfyUI API 提交一个自带输出节点的增强工作流为例。采样、解码和写图是由提交的 JSON 图选择的节点。
+
+> 核对依据（2026-12-07，静态阅读）：[`Comfy-Org/ComfyUI@237920dc`](https://github.com/Comfy-Org/ComfyUI/tree/237920dcce5b5c100e91789f9058c486ceeb60cc) 的 [`main.py`](https://github.com/Comfy-Org/ComfyUI/blob/237920dcce5b5c100e91789f9058c486ceeb60cc/main.py)、[`server.py`](https://github.com/Comfy-Org/ComfyUI/blob/237920dcce5b5c100e91789f9058c486ceeb60cc/server.py)、[`execution.py`](https://github.com/Comfy-Org/ComfyUI/blob/237920dcce5b5c100e91789f9058c486ceeb60cc/execution.py)。
 
 ## 局限性与风控
 

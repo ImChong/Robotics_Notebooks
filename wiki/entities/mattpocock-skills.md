@@ -9,7 +9,7 @@ tags:
   - software-engineering
   - agent-infrastructure
 status: complete
-updated: 2026-11-18
+updated: 2026-12-07
 related:
   - ./code-review-skill.md
   - ./find-skills-skill.md
@@ -104,6 +104,12 @@ flowchart TD
 ## 核心机制
 
 上游 README 的组织逻辑是 **四类失败模式 → 技能**：没对齐（grilling）、太啰嗦（共享术语文档）、代码不对（TDD / 诊断反馈环）、泥球架构（深模块与架构巡检）。上述日常工程环见前文「流程总览」。
+
+## 源码运行时序图
+
+**不适用**。README 说明技能安装后由宿主编码代理按任务加载。grill-me 是给宿主的交互指令，仓内脚本还服务于技能管理及个别模板，未见供整套 skills 独立执行的运行时。
+
+> 核对依据（2026-12-07，静态阅读）：[`mattpocock/skills@3744ea92`](https://github.com/mattpocock/skills/tree/3744ea927a04433bce380acf70dcb4e7aa18c217) 的 [`README.md`](https://github.com/mattpocock/skills/blob/3744ea927a04433bce380acf70dcb4e7aa18c217/README.md)、[`skills/productivity/grill-me/SKILL.md`](https://github.com/mattpocock/skills/blob/3744ea927a04433bce380acf70dcb4e7aa18c217/skills/productivity/grill-me/SKILL.md)、[`scripts/list-skills.sh`](https://github.com/mattpocock/skills/blob/3744ea927a04433bce380acf70dcb4e7aa18c217/scripts/list-skills.sh)。
 
 ## 工程实践
 

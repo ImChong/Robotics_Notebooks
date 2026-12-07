@@ -2,7 +2,7 @@
 type: method
 tags: [cad, engineering, geometry]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-07
 summary: "通过几何约束、参数和可编辑操作历史构造并检查工程模型。"
 sources:
   - ../../sources/repos/multi-agent-cad.md
@@ -46,6 +46,30 @@ flowchart LR
     N4["导出与下游复核"]
     N0 --> N1 --> N2 --> N3 --> N4
 ```
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as hinged_box.py
+  participant B as BuildPart
+  participant S as BuildSketch
+  participant O as 建模操作
+  participant K as 几何内核
+  U->>B: 打开零件建模上下文
+  U->>S: 定义截面轮廓
+  S->>B: 把完成的草图面传给外层上下文
+  U->>O: extrude 等操作读取待处理几何
+  O->>K: 生成实体并运算
+  K->>O: 返回几何结果
+  O->>B: 合并或从当前实体扣除几何
+  B->>U: 暴露建成的 part
+```
+
+以 build123d 的教程为例。这里的参数更新来自重新执行 Python 建模逻辑，BuildPart 提供实体组合和局部操作上下文。
+
+> 核对依据（2026-12-07，静态阅读）：[`gumyr/build123d@1b820007`](https://github.com/gumyr/build123d/tree/1b820007eaee1987a752bbec9afe87cee37e9ee6) 的 [`docs/tutorials/hinged_box.py`](https://github.com/gumyr/build123d/blob/1b820007eaee1987a752bbec9afe87cee37e9ee6/docs/tutorials/hinged_box.py)、[`src/build123d/build_part.py`](https://github.com/gumyr/build123d/blob/1b820007eaee1987a752bbec9afe87cee37e9ee6/src/build123d/build_part.py)、[`src/build123d/operations_part.py`](https://github.com/gumyr/build123d/blob/1b820007eaee1987a752bbec9afe87cee37e9ee6/src/build123d/operations_part.py)。
 
 ## 工程实践
 
