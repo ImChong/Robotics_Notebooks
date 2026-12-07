@@ -3,7 +3,7 @@ type: entity
 project_id: seeingtouch
 arxiv: "2612.06044"
 status: complete
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [paper, tactile, manipulation, open-source, purdue, texas-am]
 project: https://seeingtouch.github.io/
 code: https://github.com/ZhangZhiyuanZhang/SeeingTouch
@@ -84,7 +84,7 @@ sequenceDiagram
 - 策略在 30 Hz 下预测 50 步、先执行 30 步后重规划；论文 8 ms 左右是 GPU 的动作块推理时间，不含摄像与执行耗时。
 - 保持 LED 在视野内，验证遮挡与照明；公开代码可离线评估，真机适配不代替控制器与机械安全验收。
 
-## 实验与评测
+## 评测与对比
 
 - 1,400 次真机试验合计包括六任务主表 840、跨传感器 480 和控制项 80，不是单一模型独立运行次数。
 - 六任务平均：SeeingTouch 52.5%，SeeingTouch-WAM 68.3%（95% CI 60.8–75.0），AnyTouch2 49.2%；相应部署参数量 14.9M 对比 102.6M。

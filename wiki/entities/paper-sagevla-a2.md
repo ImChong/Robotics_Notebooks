@@ -3,7 +3,7 @@ type: entity
 project_id: sagevla-a2
 arxiv: "2612.06090"
 status: complete
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [paper, vla, manipulation, shlab]
 project: https://sage-physicalai.github.io/sagevla-a2/
 code: https://github.com/Sage-PhysicalAI/SageVLA-A-series
@@ -86,7 +86,7 @@ sequenceDiagram
 - 推理先对比 text、none 与 text_image 模式，分开记录模型动作块时间、机器人控制循环时间和任务成功。
 - 公开源码有实机和开环入口；README 将部分基准脚本和专项微调脚本标成待发布，不凭已发布权重推断训练全链路齐全。
 
-## 实验与评测
+## 评测与对比
 
 - 作者使用约 18,000 小时机器人演示及 300 万多模态问答。真机零样本指在预训练中已见过的平台 ARX-ACONE / ARX-LIFT2 上，无目标任务 SFT；不是新本体零样本。
 - 图 9 的目标抓取成功率为 85.7%，关闭文本推理为 47.6%；三明治的 70.0% 对 10.0% 是平均步骤进度；倒液关闭文字由 82.2% 升至 91.1%。

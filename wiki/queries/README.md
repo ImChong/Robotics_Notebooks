@@ -144,6 +144,7 @@ flowchart LR
 | [sim2real-closed-loop-engineering](./sim2real-closed-loop-engineering.md) | 为什么说 Sim2Real 不是训完之后才考虑的事？工程上如何从系统辨识做到在线适应与安全部署？ | Sim2Real、System Identification、Domain Randomization、Privileged Training、RMA、Sim2Real Checklist、Gap 缩减指南；叙述骨架编译自 深蓝具身智能公众号文（2026-07-28）。 |
 | [simulation-physics-fidelity](./simulation-physics-fidelity.md) | 我要在仿真里训一个腿式/操作策略，**从几何/URDF 精度到执行器模型这几层物理保真度，分别该投到什么程度、各自补的是哪一种 sim2real gap、代价是什么？** | Physics Fidelity ↔ Sim2Real Gap、Sim2Real、Contact Dynamics |
 | [soccer-visual-field-localization-pipeline](./soccer-visual-field-localization-pipeline.md) | 足球机器人只有相机，如何从场地白线一路做到抗抖的 (x,y,θ) 位姿？检测、线匹配、EKF 三步怎么串、各环怎么选型、坑在哪？ | 场线/交点检测（课程 6.4）、线匹配定位（课程 7.2）、线特征 EKF 融合（课程 7.3）。 |
+| [spatiotemporal-graph-forecasting-selection](./spatiotemporal-graph-forecasting-selection.md) | 面对多节点时序预测或跨传感故障预警任务，何时该用 GNN + 时序模型、图边怎么建、先空间后时间还是先时间后空间、与纯时序或持久基线怎么公平对照，迁移到机器人传感与状态估计时边界在哪？ | 时空图预测建模、基于深度学习的时间序列预测模型综述、ST-HGT、物理引导 GNN–Transformer、THGNN、云端时空 GNN–Transformer、GenTrap、GNN。 |
 | [table-tennis-hierarchical-skill-learning-guide](./table-tennis-hierarchical-skill-learning-guide.md) | 物理乒乓球动画里技能 mode collapse 严重、又要支持双智能体对打与 VR 人–机，该走单 ASE 还是分层专家 + 策略？ | Table Tennis Strategy & Skill Learning、SMPLOlympics、ASE |
 | [tactile-feedback-in-rl](./tactile-feedback-in-rl.md) | 在强化学习抓取和操作任务中，如何有效地加入触觉反馈？怎么解决视触觉多模态融合以及 Sim2Real 差距的问题？ | Tactile Sensing、Contact-Rich Manipulation |
 | [vla-with-low-level-controller](./vla-with-low-level-controller.md) | VLA 如何与低级关节控制器（MPC/WBC）融合？有哪些架构？ | VLA、Whole-Body Control、MPC、VLA 真机部署指南 |

@@ -4,7 +4,8 @@ tags: [paper, time-series, forecasting, transformer]
 status: draft
 project_id: transformer-gnn-highway-traffic-forecasting
 doi: "10.1504/IJRIS.2026.152190"
-updated: 2026-12-06
+venue: "International Journal of Reasoning-based Intelligent Systems 18(9):38–50 (2026)"
+updated: 2026-12-07
 summary: "将动态道路图和延迟感知的时序模型结合，预测未来 15–60 分钟流量。"
 original:
   - ../../sources/papers/transformer-gnn-highway-traffic-forecasting.md

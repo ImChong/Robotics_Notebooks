@@ -4,7 +4,8 @@ tags: [paper, time-series, forecasting, transformer]
 status: complete
 project_id: st-hgt-renewable-energy-forecasting
 doi: "10.35833/MPCE.2025.000504"
-updated: 2026-12-06
+venue: "Journal of Modern Power Systems and Clean Energy 14(4):1348–1360 (2026)"
+updated: 2026-12-07
 summary: "用距离和相关性的站点图、图注意力和四个并行时序专家预测次日风电与光伏发电量。"
 original:
   - ../../sources/papers/st-hgt-renewable-energy-forecasting.md
@@ -12,6 +13,7 @@ sources:
   - ../../sources/papers/st-hgt-renewable-energy-forecasting.md
 related:
   - ../methods/spatiotemporal-graph-forecasting.md
+  - ../queries/spatiotemporal-graph-forecasting-selection.md
   - ../methods/robot-sensor-integration.md
 ---
 
@@ -68,6 +70,7 @@ flowchart LR
 ## 关联页面
 
 - [《时空图预测建模》](../methods/spatiotemporal-graph-forecasting.md)：对比节点建图、时间窗口、外部特征和样本外验证。
+- [《时空图预测建模架构选型与防泄漏验收指南》](../queries/spatiotemporal-graph-forecasting-selection.md)：对照先空间后时间路线与单站非图基线的消融边界。
 - [《机器人传感器集成》](../methods/robot-sensor-integration.md)：对齐传感输入、时间戳与缺失值；不把下游预测当作传感器融合本身。
 
 ## 参考来源

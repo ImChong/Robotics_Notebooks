@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, locomotion, humanoid, reinforcement-learning, sim2real]
 status: complete
-updated: 2026-12-06
+updated: 2026-12-07
 project_id: stylewarp
 arxiv: "2612.06111"
 related:
@@ -52,7 +52,7 @@ flowchart TD
     G --> E
 ```
 
-## 实验与评测
+## 评测与对比
 
 - 表 VI 仿真跟踪：StyleWarp 线速度误差 2.0 ± 1.6 cm/s，RBF+DTW 策略 2.9 ± 2.0 cm/s，ReGAIL 4.6 ± 3.3 cm/s；接触一致性分别 95.9%、94.3%、93.5%。不是所有重建子指标都领先 RBF+DTW。
 - BDX、Olaf 与四足是论文报告的三个硬件部署，论文用视频展示迁移；100STYLE 的 SMPL 人形只在仿真验证，不等同于真实通用人形平台。

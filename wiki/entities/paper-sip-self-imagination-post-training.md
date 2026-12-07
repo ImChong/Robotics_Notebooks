@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-model, wam, manipulation]
 status: complete
-updated: 2026-12-06
+updated: 2026-12-07
 project_id: sip-self-imagination-post-training
 arxiv: "2612.06153"
 project: https://bofangjia.github.io/SIP/
@@ -57,7 +57,7 @@ flowchart LR
     H --> B
 ```
 
-## 实验与评测
+## 评测与对比
 
 - 表 1：FastWAM-IDM 在 LIBERO-Plus 全部 10,030 变体的总成功率从 76.08% 到 80.15%；SIP 只在 LIBERO 做后训练，且不是每一扰动类别都改善。
 - 表 2：RoboTwin 2.0 的 clean/randomized 均值，FlowWAM 91.79% → 93.51%、Long-WAM 94.31% → 94.85%；仅 InternW0 用 clean 采集，故不能把所有 randomized 数字都叫零样本。

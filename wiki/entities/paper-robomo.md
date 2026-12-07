@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-model, whole-body-control, humanoid]
 status: complete
-updated: 2026-12-06
+updated: 2026-12-07
 project_id: robomo
 arxiv: "2612.06159"
 project: https://robo-mo.github.io/
@@ -52,7 +52,7 @@ flowchart LR
     C --> F["部署时交给全身动作跟踪器"]
 ```
 
-## 实验与评测
+## 评测与对比
 
 | 比较（作者报告） | 无物理引导 → RoboMo |
 | --- | --- |

@@ -4,7 +4,8 @@ tags: [paper, time-series, forecasting, transformer]
 status: complete
 project_id: deep-learning-time-series-forecasting-review
 doi: "10.1109/ACCESS.2025.3602791"
-updated: 2026-12-06
+venue: "IEEE Access 13:153696–153712 (2025)"
+updated: 2026-12-07
 summary: "按输入的时间结构、变量关系和计算约束梳理 CNN、循环网络、Transformer、GNN 与混合模型的适用条件。"
 original:
   - ../../sources/papers/deep-learning-time-series-forecasting-review.md
@@ -12,6 +13,7 @@ sources:
   - ../../sources/papers/deep-learning-time-series-forecasting-review.md
 related:
   - ../methods/spatiotemporal-graph-forecasting.md
+  - ../queries/spatiotemporal-graph-forecasting-selection.md
   - ../methods/bc-with-transformer.md
 ---
 
@@ -68,6 +70,7 @@ flowchart LR
 ## 关联页面
 
 - [《时空图预测建模》](../methods/spatiotemporal-graph-forecasting.md)：对比节点建图、时间窗口、外部特征和样本外验证。
+- [《时空图预测建模架构选型与防泄漏验收指南》](../queries/spatiotemporal-graph-forecasting-selection.md)：在纯时序基线与三条时空图路线之间做选型与防泄漏核对。
 - [《基于 Transformer 的行为克隆》](../methods/bc-with-transformer.md)：仅比较历史窗口的注意力编码，不将监督预测等同于策略学习。
 
 ## 参考来源

@@ -6,7 +6,7 @@ project_id: tacinf
 arxiv: "2611.29240"
 project: "https://tacinf.github.io/"
 code: "https://github.com/xiangixn/Taco"
-updated: 2026-12-06
+updated: 2026-12-07
 original:
   - ../../sources/papers/tacinf_arxiv_2611_29240.md
 sources:
@@ -17,6 +17,7 @@ related:
   - ../concepts/contact-rich-manipulation.md
   - ../methods/vla.md
   - ../methods/tactile-impedance-control.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
 summary: "Tacinf 用统一触觉、动作与力接口连接 Tabero 仿真、VTLA 后训练、Tacumi 手持示教及 Taco 配对 Sim2Real 评测，区分任务成功、目标力和测量力。"
 ---
 
@@ -108,6 +109,7 @@ Tacinf 的价值是沿同一套接口检查策略目标、实际接触力和任�
 - [接触丰富操作](../concepts/contact-rich-manipulation.md)：把任务完成与接触质量分别验收。
 - [视觉语言动作模型](../methods/vla.md)：对照 VTLA 在常规动作输出上增加目标力监督的做法。
 - [基于触觉反馈的阻抗控制](../methods/tactile-impedance-control.md)：对照把触觉用于执行层闭环的设计；不将 TacInf 的位置补偿等同于在线调整阻抗参数。
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：对照第三层策略任务成功率与第四层 sim↔real 配对校准（Taco 的 MMRV 与实测力排序检验）。
 
 ## 参考来源
 
