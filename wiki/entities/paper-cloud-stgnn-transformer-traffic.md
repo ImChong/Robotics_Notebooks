@@ -4,7 +4,7 @@ tags: [paper, time-series, forecasting, transformer]
 status: complete
 project_id: cloud-stgnn-transformer-traffic
 arxiv: "2510.27039"
-updated: 2026-12-06
+updated: 2026-12-07
 summary: "在道路有向图上聚合空间信号，以 Transformer 建模时间，再加入天气、节假日和事故等上下文预测流量。"
 original:
   - ../../sources/papers/cloud-stgnn-transformer-traffic.md
@@ -12,6 +12,7 @@ sources:
   - ../../sources/papers/cloud-stgnn-transformer-traffic.md
 related:
   - ../methods/spatiotemporal-graph-forecasting.md
+  - ../queries/spatiotemporal-graph-forecasting-selection.md
   - ../methods/robot-sensor-integration.md
 ---
 
@@ -68,6 +69,7 @@ flowchart LR
 ## 关联页面
 
 - [《时空图预测建模》](../methods/spatiotemporal-graph-forecasting.md)：对比节点建图、时间窗口、外部特征和样本外验证。
+- [《时空图预测建模架构选型与防泄漏验收指南》](../queries/spatiotemporal-graph-forecasting-selection.md)：对照先空间后时间路线与云端端到端延迟验收。
 - [《机器人传感器集成》](../methods/robot-sensor-integration.md)：对齐传感输入、时间戳与缺失值；不把下游预测当作传感器融合本身。
 
 ## 参考来源

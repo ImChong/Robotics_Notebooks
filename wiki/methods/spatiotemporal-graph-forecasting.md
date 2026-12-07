@@ -2,12 +2,13 @@
 type: method
 tags: [time-series, forecasting, graph-neural-network, transformer]
 status: complete
-updated: 2026-12-06
+updated: 2026-12-07
 summary: "选择谁和谁传递信息、历史窗口如何编码，以及预测结果用什么切分和基线验证。区分跨节点关联、跨时间依赖和外部因素。"
 original:
   - ../../sources/papers/thgnn-equity-correlations.md
   - ../../sources/papers/deep-learning-time-series-forecasting-review.md
 related:
+  - ../queries/spatiotemporal-graph-forecasting-selection.md
   - ../concepts/transformer.md
   - ../entities/paper-st-hgt-renewable-energy-forecasting.md
   - ../entities/paper-physics-guided-track-slab-fatigue.md
@@ -68,6 +69,7 @@ flowchart LR
 
 ## 关联页面
 
+- [时空图预测建模架构选型与防泄漏验收指南](../queries/spatiotemporal-graph-forecasting-selection.md)：按图边语义、时间–空间耦合顺序与防泄漏基线对照三条路线。
 - [ST-HGT：可再生能源预测的时空混合图 Transformer](../entities/paper-st-hgt-renewable-energy-forecasting.md)：用距离和相关性的站点图、图注意力和四个并行时序专家预测次日风电与光伏发电量。
 - [物理引导 GNN–Transformer：高铁混凝土轨道板多尺度疲劳寿命](../entities/paper-physics-guided-track-slab-fatigue.md)：用混凝土孔隙结构图和车轨耦合应力时序同时估计轨道板寿命、损伤扩展和残余强度。
 - [混合 Transformer 与图神经网络预测股票相关性](../entities/paper-thgnn-equity-correlations.md)：估计未来十日股票对的相关性，并把历史相关性作为基线，在 Fisher z 空间预测修正量。

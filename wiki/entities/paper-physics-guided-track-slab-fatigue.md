@@ -13,6 +13,7 @@ sources:
   - ../../sources/papers/physics-guided-track-slab-fatigue.md
 related:
   - ../methods/spatiotemporal-graph-forecasting.md
+  - ../queries/spatiotemporal-graph-forecasting-selection.md
   - ../methods/robot-sensor-integration.md
 ---
 
@@ -69,6 +70,7 @@ flowchart LR
 ## 关联页面
 
 - [《时空图预测建模》](../methods/spatiotemporal-graph-forecasting.md)：对比节点建图、时间窗口、外部特征和样本外验证。
+- [《时空图预测建模架构选型与防泄漏验收指南》](../queries/spatiotemporal-graph-forecasting-selection.md)：定位异构/双路融合路线与按板/工况分组防泄漏划分。
 - [《机器人传感器集成》](../methods/robot-sensor-integration.md)：对齐传感输入、时间戳与缺失值；不把下游预测当作传感器融合本身。
 
 ## 参考来源

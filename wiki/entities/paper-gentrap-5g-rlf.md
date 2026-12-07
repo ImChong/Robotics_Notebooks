@@ -5,7 +5,7 @@ status: complete
 project_id: gentrap-5g-rlf
 doi: "10.1109/TMLCN.2025.3575368"
 arxiv: "2407.05197"
-updated: 2026-12-06
+updated: 2026-12-07
 summary: "将链路 KPI 与附近气象站组合，按候选站聚合时间特征，并预测次日链路故障。"
 original:
   - ../../sources/papers/gentrap-5g-rlf.md
@@ -13,6 +13,7 @@ sources:
   - ../../sources/papers/gentrap-5g-rlf.md
 related:
   - ../methods/spatiotemporal-graph-forecasting.md
+  - ../queries/spatiotemporal-graph-forecasting-selection.md
   - ../methods/robot-sensor-integration.md
 ---
 
@@ -69,6 +70,7 @@ Turkcell 城市与乡村约 260 万 KPI 点。定稿最佳 F1 分别为乡村 0.
 ## 关联页面
 
 - [《时空图预测建模》](../methods/spatiotemporal-graph-forecasting.md)：对比节点建图、时间窗口、外部特征和样本外验证。
+- [《时空图预测建模架构选型与防泄漏验收指南》](../queries/spatiotemporal-graph-forecasting-selection.md)：对照异构双路融合路线与稀疏事件故障的跨拓扑留出验收。
 - [《机器人传感器集成》](../methods/robot-sensor-integration.md)：对齐传感输入、时间戳与缺失值；不把下游预测当作传感器融合本身。
 
 ## 参考来源

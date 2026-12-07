@@ -2,7 +2,7 @@
 type: overview
 tags: [architecture, deep-learning, mlp, moe, cnn, vit, transformer, mamba, diffusion, dit, gnn, vla, technology-map]
 status: complete
-updated: 2026-12-06
+updated: 2026-12-07
 summary: "按数据几何把神经网络分成前馈、空间、序列、生成、图与机器人决策六支，对照 MLP/MoE、CNN/ResNet/U-Net/ViT、RNN–Mamba、VAE/GAN/Diffusion/DiT、GNN 与五类策略骨干，服务选型而不是罗列模型名。"
 related:
   - ../concepts/gru.md
@@ -12,6 +12,8 @@ related:
   - ../comparisons/rnn-cnn-transformer-mamba.md
   - ../methods/vla.md
   - ../methods/diffusion-policy.md
+  - ../methods/spatiotemporal-graph-forecasting.md
+  - ../queries/spatiotemporal-graph-forecasting-selection.md
   - ./hub-vision-backbone.md
   - ./hub-learning.md
   - ./hub-vla.md
@@ -180,8 +182,7 @@ flowchart TB
 ## 关联页面
 
 - [时空图预测建模](../methods/spatiotemporal-graph-forecasting.md)：用独立论文对照图关系、时间窗口与多步样本外评估。
-
-- [时空图预测建模](../methods/spatiotemporal-graph-forecasting.md)：用独立论文对照图关系、时间窗口与多步样本外评估。
+- [时空图预测建模架构选型与防泄漏验收指南](../queries/spatiotemporal-graph-forecasting-selection.md)：对比先空间后时间、先时间后空间与异构双路融合三条路线及机器人传感迁移边界。
 
 - [具身智能 2026 入门导读](./embodied-ai-beginners-guide-2026.md) — 感知—认知—行动的整体系统视角
 - [深度学习基础](../concepts/deep-learning-foundations.md)

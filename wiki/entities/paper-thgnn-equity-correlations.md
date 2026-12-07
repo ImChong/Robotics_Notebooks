@@ -5,7 +5,7 @@ status: complete
 project_id: thgnn-equity-correlations
 arxiv: "2601.04602"
 code: "https://github.com/flywiththetide/Forecasting-Equity-Correlations-with-Hybrid-Transformer-Graph-Neural-Network"
-updated: 2026-12-06
+updated: 2026-12-07
 summary: "估计未来十日股票对的相关性，并把历史相关性作为基线，在 Fisher z 空间预测修正量。"
 original:
   - ../../sources/papers/thgnn-equity-correlations.md
@@ -13,6 +13,7 @@ sources:
   - ../../sources/papers/thgnn-equity-correlations.md
 related:
   - ../methods/spatiotemporal-graph-forecasting.md
+  - ../queries/spatiotemporal-graph-forecasting-selection.md
   - ../methods/bc-with-transformer.md
 ---
 
@@ -80,6 +81,7 @@ sequenceDiagram
 ## 关联页面
 
 - [《时空图预测建模》](../methods/spatiotemporal-graph-forecasting.md)：对比节点建图、时间窗口、外部特征和样本外验证。
+- [《时空图预测建模架构选型与防泄漏验收指南》](../queries/spatiotemporal-graph-forecasting-selection.md)：对照先时间后空间路线与重叠窗口隔离（Purge/Embargo）验收。
 - [《基于 Transformer 的行为克隆》](../methods/bc-with-transformer.md)：仅比较历史窗口的注意力编码，不将监督预测等同于策略学习。
 
 ## 参考来源
