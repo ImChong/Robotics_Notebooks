@@ -93,6 +93,7 @@ flowchart LR
 
 ### 推荐读什么
 - [Parametric CAD Workflow · 参数化 CAD 建模流程](../wiki/methods/parametric-cad-workflow.md) — 约束参数、特征再生与 STEP/STL 导出复核规范
+- [runout（Axial Compute）](../wiki/entities/runout-axial-compute.md) — CAD 装配三角网格的间隙、碰撞、拆装路径与壁厚验收库，并可把指定网格接入 MuJoCo Warp 接触计算（`Axial-Compute/runout` 已开源）
 - [FreeCAD](../wiki/entities/freecad.md) 与 [NVIDIA USD BRep / SMLib](../wiki/entities/nvidia-usd-brep-smlib.md) — 开源参数化 CAD 与开源 B-rep 内核到网格细分转换机制
 - [文字生成 CAD（Text-to-CAD）](../wiki/concepts/text-to-cad.md) · [CAD Skills](../wiki/entities/cad-skills.md) — 参数化脚本生成与自然语言建草稿的适用范围
 - [3D-as-Code、网格与机器人仿真描述](../wiki/comparisons/3d-as-code-to-robot-simulation.md) — 程序化建模、网格与物理资产三层边界
@@ -128,6 +129,7 @@ flowchart LR
 - [URDF（统一机器人描述格式）](../wiki/concepts/urdf-robot-description.md) · [MJCF（MuJoCo XML 模型格式）](../wiki/concepts/mjcf.md) 与 [机器人模型描述与资产接入](../wiki/methods/robot-model-description-workflow.md) — `<link>`/`<joint>`/`<inertial>`、嵌套 `<body>` 与 `<default>` 继承机制
 - [轮式双臂人形 URDF 建模与工具链](../wiki/queries/wheeled-dual-arm-humanoid-urdf-workflow.md) — 从 CAD 零位、xacro 分层到跨仿真器转换的七步实操细节（含惯性 `rpy` 与 `mimic` 陷阱）
 - [step2urdf](../wiki/entities/step2urdf.md) · [URDF-Studio](../wiki/entities/urdf-studio.md) · [StackForce](../wiki/entities/stackforce.md) — 浏览器端与工作站级 CAD→URDF/MJCF/USD 转换工具链
+- [SimSure](../wiki/entities/paper-simsure.md) — 通过接触物理和行为门槛检验并修复刚体与铰接 3D 资产（`sjauhri/simsure` 已开源）
 - [NVIDIA Learn OpenUSD](../wiki/entities/nvidia-learn-openusd.md) — OpenUSD Stage / LIVERPS / Asset Structure / Validation 官方自学路径
 - [机器人描述目录选型](../wiki/comparisons/robot-description-catalogs.md) · [URDD（Beyond URDF）](../wiki/entities/paper-urdd-universal-robot-description-directory.md) — 开源模型目录与标准化预处理目录
 

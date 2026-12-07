@@ -359,6 +359,26 @@
           "url": "https://blogs.nvidia.com/blog/robotics-simulation-advancements-corl/",
           "date_note": "2026-11-09 CoRL 官方公告；此处记录联合展示事件，不推定所有资产同日开放。",
           "date_source": "https://blogs.nvidia.com/blog/robotics-simulation-advancements-corl/"
+        },
+        {
+          "date": "2026-11",
+          "title": "Tacinf",
+          "track": "触觉基础设施",
+          "desc": "NVIDIA × HKUST-GZ × Cambridge 统一触觉–动作–力接口，连接 Tabero 仿真、VTLA 后训练、Tacumi 示教与 Taco Sim2Real 评测（Apache-2.0）。",
+          "id": "entity-paper-tacinf",
+          "url": "https://tacinf.github.io/",
+          "date_note": "arXiv:2611.29240 v1 提交于 2026-11-22。",
+          "date_source": "https://arxiv.org/abs/2611.29240"
+        },
+        {
+          "date": "2026-12",
+          "title": "DexScale",
+          "track": "分布式 RL",
+          "desc": "将仿真采样、GPU 经验缓存与学习器解耦，支持在作业运行中热改奖励/任务并明确状态保留边界；源码按钮仍标 Coming soon。",
+          "id": "entity-paper-dexscale",
+          "url": "https://dex-scale-framework.github.io/",
+          "date_note": "arXiv:2612.04162 v1 提交于 2026-12-02。",
+          "date_source": "https://arxiv.org/abs/2612.04162"
         }
       ]
     },
@@ -849,6 +869,26 @@
           "url": "https://xpeng-robotics.github.io/ironmind/"
         },
         {
+          "date": "2026-11",
+          "title": "X-World 1.6",
+          "track": "世界模型仿真",
+          "desc": "动作、交通条件与地点参考解耦的同步七相机闭环世界模型；配对失败复现 19% 改善，1.6 源码与权重未公开。",
+          "id": "entity-paper-xworld-1-6",
+          "url": "https://xworld16.github.io/",
+          "date_note": "arXiv:2611.00596 v2 修订于 2026-11-21（v1 为 2026-11）。",
+          "date_source": "https://arxiv.org/abs/2611.00596"
+        },
+        {
+          "date": "2026-11",
+          "title": "WorldGPT",
+          "track": "WAM",
+          "desc": "跨车、船、无人机、单/双臂与人形六类本体的云端共享教师 WAM 预览，提出按本体蒸馏端侧学生；技术报告与源码待发布。",
+          "id": "entity-project-xpeng-worldgpt",
+          "url": "https://worldgpt-1.github.io/",
+          "date_note": "小鹏官方发布于 2026-11-24（页面评测快照 2026-11-12）。",
+          "date_source": "https://www.xpeng.com/pressroom/news/01a20bcf44b3a1e838d68a02a2110153"
+        },
+        {
           "date": "",
           "title": "IRON 54 项专利",
           "track": "整机",
@@ -1057,6 +1097,16 @@
           "desc": "小米具身智能 × 澳门大学：共享相机系腕 / 抓取锚点几何 + 几何条件翻译器，单 checkpoint 跨 LIBERO / RoboTwin / RoboCasa；代码待发布。",
           "id": "entity-paper-ucag-p",
           "url": "https://public-bots.github.io/UCAG-P"
+        },
+        {
+          "date": "2026-12",
+          "title": "Xiaomi-Robotics-U1",
+          "track": "多视角视觉生成",
+          "desc": "34B 自回归模型，按状态生成或按指令编辑头部和双腕三路图像以离线增强 XR-1；Apache-2.0 代码已公开。",
+          "id": "entity-paper-xiaomi-robotics-u1",
+          "url": "https://robotics.xiaomi.com/xiaomi-robotics-u1.html",
+          "date_note": "arXiv:2612.01730 提交于 2026-12-02。",
+          "date_source": "https://arxiv.org/abs/2612.01730"
         }
       ]
     },
@@ -2375,6 +2425,16 @@
           "url": "https://technology.robbyant.com/lingbot-video"
         },
         {
+          "date": "2026-11",
+          "title": "LingBot-Navi",
+          "track": "空间记忆导航",
+          "desc": "以局部重建 3D 视觉 token 复用探索记忆，联合目标定位、重定位与流匹配场景级路径预测；推理/评测代码与权重已公开（Apache-2.0）。",
+          "id": "entity-paper-lingbot-navi",
+          "url": "https://technology.robbyant.com/lingbot-navi",
+          "date_note": "arXiv:2611.35914 v1 提交于 2026-11-26。",
+          "date_source": "https://arxiv.org/abs/2611.35914"
+        },
+        {
           "date": "",
           "title": "LingBot 全栈",
           "track": "公司",
@@ -2552,6 +2612,26 @@
           "url": "https://ladderman-robot.github.io/",
           "date_note": "日期按已归档论文的 arXiv v1 月份；会议发表与代码发布另计。",
           "date_source": "https://arxiv.org/abs/2606.05873"
+        },
+        {
+          "date": "2026-12",
+          "title": "FAR-1",
+          "track": "原生多模态底座",
+          "desc": "62B 机器人原生多模态底座：快速视觉解码路径 + 60B 离散 MoE 推理与条件未来帧展示；主要证明感知理解，权重/源码未公开。",
+          "id": "entity-paper-amazon-far-1",
+          "url": "https://far.amazon/blog/far-1-base/",
+          "date_note": "官方技术报告发布于 2026-12-04。",
+          "date_source": "https://far.amazon/FAR_1_tech_report.pdf"
+        },
+        {
+          "date": "2026-12",
+          "title": "Safety-Conditioned Motion Tracking",
+          "track": "避障全身跟踪",
+          "desc": "Amazon FAR × Stanford × UCB × NVIDIA：先学无障碍跟踪再引入 10 球近接观测与概率终止，实现 G1 避障全身跟踪（Apache-2.0）。",
+          "id": "entity-paper-safety-conditioned-motion-tracking",
+          "url": "https://amazon-far.github.io/safe_motion_tracking/",
+          "date_note": "arXiv:2612.03087 v1 提交于 2026-12-03（核对页面 2026-12-05）。",
+          "date_source": "https://arxiv.org/abs/2612.03087"
         },
         {
           "date": "",
@@ -2897,6 +2977,16 @@
           "url": "https://arxiv.org/abs/2611.22625",
           "date_note": "arXiv:2611.22625 v1 提交于 2026-11-17；Spirit AI、牛津大学、国科大与清华合作。",
           "date_source": "https://arxiv.org/abs/2611.22625"
+        },
+        {
+          "date": "2026-12",
+          "title": "MemE-WAM",
+          "track": "WAM",
+          "desc": "清华 × Spirit AI 等：按远近压缩视觉历史，训练期以过去/未来潜在转移监督整形表示，推理只运行 5 步流匹配动作专家；项目页仓库仅静态站。",
+          "id": "entity-paper-meme-wam",
+          "url": "https://thu-wangmx.github.io/MemE-WAM/",
+          "date_note": "arXiv:2612.03426 v1 提交于 2026-12-02。",
+          "date_source": "https://arxiv.org/abs/2612.03426"
         }
       ]
     },
@@ -3007,6 +3097,16 @@
           "url": "https://github.com/Roboparty/human-humanoid-tools",
           "date_note": "GitHub Release：0.1.0(beta) / HHTools 0.1.0 Preview，2026-09-24 published_at；是 GUI 预览版本，不是首批工具链首发。",
           "date_source": "https://github.com/Roboparty/human-humanoid-tools/releases/tag/0.1.0(beta)"
+        },
+        {
+          "date": "2026-11",
+          "title": "RoboHome",
+          "track": "全屋仿真与数据",
+          "desc": "真实户型约束生成可通行、可交互全屋场景，并以视频参考、仿真真值与可回滚专家程序产生长程移动操作轨迹；公开仓含场景构建/审计入口。",
+          "id": "entity-paper-robohome",
+          "url": "https://roboparty.github.io/RoboHome/",
+          "date_note": "arXiv:2611.37700 v1 提交于 2026-11-28。",
+          "date_source": "https://arxiv.org/abs/2611.37700"
         },
         {
           "date": "",
@@ -3435,6 +3535,16 @@
           "desc": "去掉中间运动接口 Zt（以冻结 SONIC 为靶），Symbiotic Attention 耦合感知与控制；仅定性真机演示，无成功率表。",
           "id": "entity-paper-dpc",
           "url": "https://symbiosis-robotics.com/research/dpc/en/"
+        },
+        {
+          "date": "2026-11",
+          "title": "HUMANO",
+          "track": "移动操作基准",
+          "desc": "100 项人形移动操作任务大规模基准，统一 64D SONIC 全身接口测 ID / 七类 OOD / 长程组合与 G1 真机迁移；代码与配置已公开。",
+          "id": "entity-paper-humano-benchmark",
+          "url": "https://symbiosis-robotics.github.io/HUMANO/",
+          "date_note": "arXiv:2611.41337 v1 提交于 2026-11-30。",
+          "date_source": "https://arxiv.org/abs/2611.41337"
         }
       ]
     },

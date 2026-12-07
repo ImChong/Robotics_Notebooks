@@ -181,6 +181,8 @@ flowchart LR
 - [ResGAC](../wiki/entities/paper-resgac-precise-se3-end-effector-tracking.md) — 几何导纳控制（GAC）的 SE(3) 末端跟踪先验 + 残差 RL，G1 上协调手臂/腿/腰；站立插孔成功率 90%
 - [RoboDuet](../wiki/entities/paper-roboduet-loco-manipulation.md) — locomotion 与 arm 两个协作策略控制带臂四足，移动中追踪末端 6D 位姿，并验证跨相近四足平台零样本迁移
 - [WholeBodyMem](../wiki/entities/paper-wholebodymem.md) — 给人形 VLA 加对象引导的关键帧记忆，保留目标达成前事件，服务动态 loco-manipulation
+- [PoolBot](../wiki/entities/paper-poolbot.md) — 站位与击球联合规划 + 行走策略到位复检 + 残差击球，仿真 G1 连续清台（`Alice-in-oven/PoolBot` 已开源）
+- [RAPID](../wiki/entities/paper-rapid-humanoid-post-training.md) — 与教师架构无关的后训练：黑箱教师 BC → 学生访问状态蒸馏 → 人工纠正引导的块级 IQL 精炼全身操作策略
 
 ### 学完输出什么
 - 一个能在仿真里完成"走近 + 全身接触搬运"的技能策略
@@ -224,7 +226,7 @@ flowchart LR
 - [WEVO：G1 全身 VLA 的部署域视频 WM 后训练](../wiki/entities/paper-wevo-world-model-enabled-vla-loco-manipulation.md) — 用仿真初始化、接触/行走 play 与少量真实自主轨迹校准 WM，SONIC–MuJoCo 执行全身目标；DICE-RL 在视频 WM 中后训练，三任务真机平均成功率 75.0%。
 - [DiPLO：自蒸馏扩散全身搬运规划](../wiki/entities/paper-diplo-self-distilled-diffusion-planning.md) — 先用 SBTO 动态可行轨迹训练 DiT + RL 跟踪器，再经 SD:DPO 去除 IK 先验依赖、DA:PPO 对齐物体目标；Stage 4 的生成式全身规划代表。
 - [Language-Forcing](../wiki/entities/paper-language-forcing.md) — 全身 WAM 的离线语义监督；用 35D 参考动作和 SONIC 对照仿真与 G1 的闭环成功率。
-- [Rhoda Mobile DVA](../wiki/entities/rhoda-direct-video-action.md#mobile-dva2026-11-03-统一移动与操作扩展) — 非人形移动底盘 + 机械臂共享因果视觉未来并统一解码动作的产业样本；公司自报短数据迁移与目标桌混淆失效，未提供代码/权重。
+- [Rhoda Mobile DVA](../wiki/entities/rhoda-direct-video-action.md#mobile-dva-2026-11-03-统一移动与操作扩展) — 非人形移动底盘 + 机械臂共享因果视觉未来并统一解码动作的产业样本；公司自报短数据迁移与目标桌混淆失效，未提供代码/权重。
 - [ω-0](../wiki/entities/paper-omega-0.md) — 潜空间未来观测 embedding 驱动的人形并发 loco-manipulation Joint WAM，G1 上 11 任务 Omni 成功率 81.8%；代码、数据与预训练检查点入口已公开，运行仍依赖外部模型资产（[官方 README](https://github.com/gentlefress/Omega-0/tree/2ca35a3ff9363c54c9c206ca101cdf58028824cb)）
 - [CHAMP：全身运动先验与跨层动作专家](../wiki/entities/paper-champ-2611-30449.md) — 异构身体/手部运动预训练，SONIC 闭环回放接地后微调 CAE；读 §4.4 区分运动先验、控制接口与特征选层的作用。
 - [Kimodo-Policy](../wiki/entities/paper-kimodo-policy.md) — 运动学生成骨干接视觉条件与实测历史，再由 SONIC 执行的 VLA 路线；与 WAM 对比时先检查是否显式预测世界后果，参见 [动作生成 Stage 4](depth-motion-generation.md)
@@ -232,6 +234,10 @@ flowchart LR
 - [RoboReact](../wiki/entities/paper-roboreact.md) — 单帧 egocentric RGB-D + 语言生成人类交互视频并编译成物体中心关键帧技能，测试时去掉 VLM 靠再接地 + HOMIE 执行；G1 长程双臂操作四任务均值 SR 81.3%
 - [HAF](../wiki/entities/paper-haf-humanoid-vla-adaptation.md) — 三阶段层次 action flow + DCT 频谱潜空间 SAC，把通才 flow-matching VLA 适配到天工全身 loco-manipulation；均分 70.5%，超 π₀.₅（53.3%）与 GR00T N1.7（38.1%）
 - [VioLA](../wiki/entities/paper-viola-human-data-control.md) — 配对 human/robot 动作编码器建共享潜空间，策略预测身体与手部运动潜变量、冻结控制器执行（G1 locomotion 100%、manipulation 88.6%）
+- [HUMANO](../wiki/entities/paper-humano-benchmark.md) — 共生知行 100 项人形移动操作大规模基准，统一 64D SONIC 接口测 ID / 七类 OOD / 长程组合与 G1 真机迁移（`Symbiosis-Robotics/HUMANO` 已开源）
+- [LocoMan](../wiki/entities/paper-locoman-humanoid-benchmark.md) — 121 项仿真 G1 全身移动操作任务与 14,510 条演示，分开检验能力、控制器兼容与虚实迁移
+- [RoboHome](../wiki/entities/paper-robohome.md) — RoboParty 真实户型约束全屋仿真与回滚验证多本体移动操作数据（`Roboparty/RoboHome` 已开源场景管线）
+- [Query：人形 Loco-Manip Benchmark 选型指南](../wiki/queries/humanoid-loco-manipulation-benchmark-selection.md) — 从全身控制、分层接口、视觉移动操作、综合泛化与长程接触五视角对比十个基准，给出 G1 Sim2Sim 复现门槛与统一评测协议
 
 ### 学完输出什么
 - 能画出"分层 / 生成式 / VLA / WAM"四条路线的架构对比图
@@ -258,7 +264,7 @@ flowchart LR
 
 **方向 D：产业级长程自主栈**
 - 跟踪工业界把移动操作串成长时程任务的整机方案
-- 关键词：[Flexion Reflect v1.0](../wiki/entities/flexion-reflect-v1.md)、[Curr-0](../wiki/entities/current-robotics-curr0.md)
+- 关键词：[Flexion Reflect v1.0](../wiki/entities/flexion-reflect-v1.md)、[Curr-0](../wiki/entities/current-robotics-curr0.md)、[ACT-2（Sunday Robotics）](../wiki/entities/sunday-robotics-act2.md)、[Sunday Memo 家庭 Beta](../wiki/entities/sunday-memo-home-beta.md)（20 户真实家庭叠衣试点与自主占比/接管口径）
 
 ---
 
