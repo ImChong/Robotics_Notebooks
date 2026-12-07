@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-07] structural | 延续 #4572 按入链数补齐 50 个源码时序图待办节点（35 篇新增时序图、15 篇核查不适用，补齐 8 篇原文归档或阅读骨架，50 篇健康度 3/3）
+
 ## [2026-12-07] ingest | 补充 Sam Padilla 访谈：数据交付供应链、采集与部署反馈
 
 ## [2026-12-07] ingest | 收录 4K4World：稀疏视锥体素、4K 前馈重建和推理发布边界
