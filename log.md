@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-07] ingest | 收录具身智能研究室人形运控基模综述，区分训练、调用与纠偏
+
 ## [2026-12-07] ingest | 核对 NVIDIA CUDA 小版本兼容性与 deviceQuery，补机载闭环计时说明
 
 ## [2026-12-07] structural | 为链接度最高的 50 个有源码 wiki 节点补齐源码运行时序图（44 篇新增 sequenceDiagram、6 篇核实后标不适用），并通读一手原文补齐 25 篇未满分节点的阅读骨架与 `original:`（50/50 健康度全部达 3/3）
