@@ -2,7 +2,7 @@
 type: entity
 tags: [software, visualization, experiment-tracking, pytorch, tensorflow, reinforcement-learning, offline, google]
 status: complete
-updated: 2026-06-25
+updated: 2026-12-07
 related:
   - ./weights-and-biases.md
   - ../comparisons/wandb-vs-tensorboard.md
@@ -15,6 +15,8 @@ related:
 sources:
   - ../../sources/repos/tensorboard.md
 summary: "TensorBoard 是离线优先的 ML 实验可视化套件：从本地 events 文件读取标量、直方图、计算图与 profiler；RSL-RL / mjlab / MimicKit 等机器人 RL 栈默认用它监控 mean_reward、分项 reward 与 PPO/AMP loss。"
+original:
+  - ../../sources/repos/tensorboard.md
 ---
 
 # TensorBoard
@@ -44,7 +46,7 @@ summary: "TensorBoard 是离线优先的 ML 实验可视化套件：从本地 ev
 - **离线 / 内网友好**：上游 README 明确设计为 **无需互联网** 即可运行——适合保密项目、HPC 登录节点端口转发场景。
 - **零协作开销**：个人或小团队快速迭代时，比配置 W&B 项目/密钥更轻；与 [Weights & Biases](./weights-and-biases.md) 可并行启用。
 
-## 核心结构 / 机制
+## 核心原理
 
 ### 数据流
 
@@ -98,6 +100,28 @@ tensorboard --logdir logs/rsl_rl
 | MimicKit | `logger_type="tb"` |
 | TensorFlow | `tf.summary.scalar` + `FileWriter` |
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as tensorboard CLI
+  participant B as TensorBoard 主程序
+  participant C as WSGI 应用
+  participant D as 数据插件
+  participant E as 浏览器
+  A->>B: 配置 logdir 和服务参数
+  B->>C: 建立应用及可用插件
+  C->>D: 注册数据和前端路由
+  B->>C: 启动 HTTP 服务
+  E->>C: 请求插件页面或数据
+  C->>D: 分派匹配请求
+```
+
+图覆盖 Python TensorBoard 服务启动和插件路由。
+
+> 核对依据（2026-12-07）：[`tensorflow/tensorboard@bb17c687`](https://github.com/tensorflow/tensorboard/tree/bb17c6879072b4d23fbb2d1574ce31c90ddde90d) 的 [`README.md`](https://github.com/tensorflow/tensorboard/blob/bb17c6879072b4d23fbb2d1574ce31c90ddde90d/README.md)、[`tensorboard/main.py`](https://github.com/tensorflow/tensorboard/blob/bb17c6879072b4d23fbb2d1574ce31c90ddde90d/tensorboard/main.py)、[`tensorboard/program.py`](https://github.com/tensorflow/tensorboard/blob/bb17c6879072b4d23fbb2d1574ce31c90ddde90d/tensorboard/program.py)、[`tensorboard/backend/application.py`](https://github.com/tensorflow/tensorboard/blob/bb17c6879072b4d23fbb2d1574ce31c90ddde90d/tensorboard/backend/application.py)。
+
 ## 常见误区或局限
 
 - **不是团队协作中心**：event 文件在本地磁盘，跨机器对比需自行同步 `logs/` 或使用 [W&B](./weights-and-biases.md)。
@@ -122,6 +146,16 @@ tensorboard --logdir logs/rsl_rl
 - [TensorFlow — TensorBoard 官方介绍](https://www.tensorflow.org/tensorboard)
 - [TensorBoard GitHub](https://github.com/tensorflow/tensorboard)
 - [PyTorch SummaryWriter 文档](https://pytorch.org/docs/stable/tensorboard.html)
+
+## 工程实践
+
+**对照一手 FAQ：** 遇到断点续训后曲线交叠，先用 `tensorboard --inspect --logdir <路径>` 查 step 范围；检查多个 writer 是否写入同一子目录。界面采样后的点数不能作为实际训练步数。
+
+把不同实验写入不同 run 目录，先检查标量发布频率和标签，再比较学习曲线。
+
+## 关联页面
+
+可结合 [强化学习](../methods/reinforcement-learning.md) 的训练循环定位记录点，并用 [Stable-Baselines3](./stable-baselines3.md) 作为常见训练端。
 
 ## 参考来源
 

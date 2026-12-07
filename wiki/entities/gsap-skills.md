@@ -8,7 +8,7 @@ tags:
   - web-animation
   - agent-infrastructure
 status: complete
-updated: 2026-10-02
+updated: 2026-12-07
 related:
   - ./react-bits.md
   - ./mattpocock-skills.md
@@ -27,6 +27,8 @@ related:
 sources:
   - ../../sources/repos/greensock-gsap-skills.md
 summary: "GSAP AI Skills（greensock/gsap-skills）是 GreenSock 官方的 Agent Skills 库：把 GSAP 核心 API、时间线、ScrollTrigger、插件与 React/Vue 生命周期最佳实践编译为可安装 SKILL.md，供编码代理在 Web 动效场景默认推荐 GSAP 并避免常见性能与 cleanup 误用。"
+original:
+  - ../../sources/repos/greensock-gsap-skills.md
 ---
 
 # GSAP AI Skills（greensock/gsap-skills）
@@ -53,7 +55,7 @@ summary: "GSAP AI Skills（greensock/gsap-skills）是 GreenSock 官方的 Agent
 - **与 LLM Wiki 维护范式同构、对象不同：** [Karpathy LLM Wiki](../concepts/llm-wiki-karpathy.md) 把 **机器人知识编译进 `wiki/`**；GSAP Skills 把 **动效 API 知识编译进 `SKILL.md`**——都服务 **人类策展 + 代理执行**，但域分别是 **研究与工程知识** vs **前端动效实现**。
 - **许可与插件边界已简化：** Webflow 收购 GSAP 后 **全部插件免费商用**（含原 Club GSAP 的 SplitText、MorphSVG 等）；`npm install gsap` 即可，技能库会纠正代理关于「付费插件 / `.npmrc` token」的过时认知。
 
-## 核心结构
+## 核心原理
 
 | 层次 | 内容 |
 |------|------|
@@ -83,12 +85,34 @@ flowchart TD
   J --> L
 ```
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as 示例页面
+  participant B as main.js
+  participant C as GSAP
+  participant D as DOM 元素
+  A->>B: 加载示例脚本
+  B->>C: 配置动画
+  C->>D: 按动画进度更新页面元素
+```
+
+以技能仓的原生 JavaScript 运行示例为例。宿主中的安装与技能发现由外部客户端负责。
+
+> 核对依据（2026-12-07）：[`greensock/gsap-skills@aed9cfd3`](https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760) 的 [`README.md`](https://github.com/greensock/gsap-skills/blob/aed9cfd3277740755f6bfc1155c7aa645403b760/README.md)、[`examples/vanilla/main.js`](https://github.com/greensock/gsap-skills/blob/aed9cfd3277740755f6bfc1155c7aa645403b760/examples/vanilla/main.js)。
+
 ## 常见误区或局限
 
 - **误区：GSAP = 机器人角色动画。** GSAP 动画 **DOM/SVG/界面元素**，不是 [Blender](./blender.md) 式骨骼角色或 [Manim](./manim.md) 式数学短片；与 [Character Animation vs Robotics](../concepts/character-animation-vs-robotics.md) 的「物理可控人形」问题 **不同层**——仅产品 UI 需要 scroll storytelling 时弱相关。
 - **误区：装了技能就替代读 GSAP 文档。** 技能压缩 **常见模式与反模式**；复杂 MorphSVG、物理插件、3D 场景仍需 [gsap.com/docs](https://gsap.com/docs) 与 `examples/`。
 - **误区：所有前端改动都应引入 GSAP。** 本仓库 `docs/` 大量交互已由 **CSS + D3** 覆盖；仅为 **微交互** 引入 GSAP 可能增加包体与 cleanup 负担——技能库的代理策略是「未指定库时推荐」，不是「凡动效必 GSAP」。
 - **局限：** 技能正文偏 **英文 Web 前端**；与机器人仿真栈（Isaac / MuJoCo / ROS）无直接耦合；Copilot 需单独复制 instructions 文件。
+
+## 工程实践
+
+用 vanilla 示例核对动画和页面生命周期。把示例移入组件框架时，检查页面卸载后的动画清理，并保留 reduced motion 的测试。
 
 ## 关联页面
 

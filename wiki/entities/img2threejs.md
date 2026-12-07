@@ -14,7 +14,7 @@ tags:
   - frontend
   - agent-infrastructure
 status: complete
-updated: 2026-10-22
+updated: 2026-12-07
 related:
   - ./cad-skills.md
   - ./articraft.md
@@ -31,9 +31,13 @@ sources:
   - ../../sources/sites/img2threejs-io.md
   - ../../sources/sites/img2threejs-showcase.md
 summary: "img2threejs（img2threejs/img2threejs，v2.0.0）是面向 Claude Code、Codex、OpenCode 与 Hermes 的开源 Agent Skill：将单张参考图经规格、逐阶段 TypeScript 生成和渲染评审重建为程序化 Three.js 模型；输出适用于 Web 3D 与外观原型，不等同于物理校准的机器人仿真资产。"
+original:
+  - ../../sources/repos/img2threejs.md
 ---
 
 # img2threejs
+
+## 一句话定义
 
 **img2threejs**（[官方主仓](https://github.com/img2threejs/img2threejs)，官方演示：[img2threejs.io](https://img2threejs.io/)，当前 Skill 版本 2.0.0）是一个开源 Agent Skill：从单张参考图出发，经结构化规格、逐阶段 TypeScript 生成和渲染评审，构建可编辑的程序化 Three.js 模型。它主张 **reconstruction-by-code**，而不是摄影测量或网格提取。
 
@@ -72,6 +76,28 @@ flowchart LR
 主要输出为组件、材质、重复结构、连接点等信息组成的 `ObjectSculptSpec`，以及返回 `THREE.Group` 的 TypeScript 工厂。交付可包含渲染图和分阶段的参考图对照证据；角色路线还可构造骨架与 skinning。主仓 `SKILL.md` 将状态文件作为单次重建的进度依据，要求每轮按状态检查下一步。
 
 v2.0 将域知识扩展成单独插件体系。基础技能、`img2` harness 和插件分开安装；如角色、CS2 等特定域的工作流由相应插件提供。README 还列出可选 `img2glb` 插件，它通过托管 TRELLIS 路径生成 GLB，不能与基础的程序化代码重建混为一谈。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as 宿主
+  participant B as run_vision_adapter.py
+  participant C as 视觉适配器
+  participant D as 工作目录
+  participant E as run_gates.py
+  A->>B: 传入阶段参数
+  B->>C: 构造并运行适配器子进程
+  C->>D: 交付视觉处理结果
+  A->>E: 对已建资产发起校验
+  E->>D: 读取工作区与插件输出
+  E->>A: 返回门禁状态
+```
+
+该图覆盖 Forge 的两个可调用阶段。完整编排由宿主协调，阶段间通过工作区交换结果。
+
+> 核对依据（2026-12-07）：[`img2threejs/img2threejs@0c0c49bc`](https://github.com/img2threejs/img2threejs/tree/0c0c49bc168e648dbaf9c8c080474de0b3a941b6) 的 [`docs/ARCHITECTURE.md`](https://github.com/img2threejs/img2threejs/blob/0c0c49bc168e648dbaf9c8c080474de0b3a941b6/docs/ARCHITECTURE.md)、[`forge/stage1_intake/run_vision_adapter.py`](https://github.com/img2threejs/img2threejs/blob/0c0c49bc168e648dbaf9c8c080474de0b3a941b6/forge/stage1_intake/run_vision_adapter.py)、[`forge/stage3_build/run_gates.py`](https://github.com/img2threejs/img2threejs/blob/0c0c49bc168e648dbaf9c8c080474de0b3a941b6/forge/stage3_build/run_gates.py)。
 
 ## 工程实践
 

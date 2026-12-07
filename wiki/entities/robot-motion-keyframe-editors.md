@@ -3,7 +3,7 @@
 type: entity
 tags: [tooling, motion-editing, keyframes, urdf, mujoco, imitation-learning, data-pipeline, nvidia, stanford]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-07
 related:
   - ./blender.md
   - ./mujoco.md
@@ -77,6 +77,27 @@ flowchart LR
   X --> L
   U2 --> N
 ```
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as 浏览器用户
+  participant B as RobotKeyframeEditor
+  participant C as 机器人模型
+  participant D as 轨迹文件
+  A->>B: 加载模型并编辑关节状态
+  B->>C: 更新三维姿态预览
+  A->>B: 记录关键帧并设置帧率
+  B->>B: 生成轨迹采样
+  A->>B: 选择导出
+  B->>D: 构造并下载轨迹数据
+```
+
+以 cyoahs 的网页编辑器为例。另两套编辑器有各自的输入与导出格式。
+
+> 核对依据（2026-12-07）：[`cyoahs/robot_motion_editor@48ee549e`](https://github.com/cyoahs/robot_motion_editor/tree/48ee549e25042c9d4859139ef4ddb03f7b332701) 的 [`README.md`](https://github.com/cyoahs/robot_motion_editor/blob/48ee549e25042c9d4859139ef4ddb03f7b332701/README.md)、[`src/main.js`](https://github.com/cyoahs/robot_motion_editor/blob/48ee549e25042c9d4859139ef4ddb03f7b332701/src/main.js)、[`src/baseController.js`](https://github.com/cyoahs/robot_motion_editor/blob/48ee549e25042c9d4859139ef4ddb03f7b332701/src/baseController.js)。
 
 ## 工程实践与选型提示
 

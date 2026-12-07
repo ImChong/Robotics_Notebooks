@@ -2,7 +2,7 @@
 type: entity
 tags: [manipulator, open-source, hardware, seeed, desktop-arm, lerobot, ros2, embodied-ai, teleoperation, damiao, robstride]
 status: complete
-updated: 2026-07-21
+updated: 2026-12-07
 related:
   - ../tasks/manipulation.md
   - ../tasks/teleoperation.md
@@ -18,6 +18,8 @@ sources:
   - ../../sources/repos/rebot-devarm.md
   - ../../sources/sites/rebot-devarm-seeed-wiki.md
 summary: "Seeed reBot-DevArm（B601-DM/RS）：全栈开源桌面六轴臂（CERN-OHL-W-2.0 硬件 + Apache-2.0 软件），双电机版本同外观；STEP/BOM/组装与 Motorbridge、ROS2、LeRobot、Pinocchio、Isaac Sim 生态已适配，面向具身智能学习与桌面操作实验。"
+original:
+  - ../../sources/repos/rebot-devarm.md
 ---
 
 # reBot-DevArm（Seeed reBot Arm B601）
@@ -57,7 +59,7 @@ summary: "Seeed reBot-DevArm（B601-DM/RS）：全栈开源桌面六轴臂（CER
 | 负载 | **1.5 kg** | **2.5 kg** |
 | 最大臂展（README EN） | 767 mm | 754 mm |
 | 自重 | ≈ 4.5 kg | ≈ 6.7 kg |
-| 重复定位精度 | < 0.2 mm（宣称） | < 0.2 mm（宣称） |
+| 重复定位精度（官方英文 README，未独立验证） | < ±0.2 mm | < ±0.1 mm |
 | 自由度 | 6 DoF + 1 夹爪 | 6 DoF + 1 夹爪 |
 
 > 规格以官方 README / 产品页为准；中英文 README 臂展数字曾有不一致，工程引用前请核对当前仓内表格。
@@ -99,6 +101,25 @@ flowchart TB
 - **仓内路径：** `hardware/reBot_B601_DM/`、`hardware/reBot_B601_RS/`（打印件、金属件、外购件、组装、性能测试）。
 - **Leader 臂：** 可选 [Star Arm 102](https://github.com/servodevelop/Star-Arm-102)；亦可用 SO-ARM101 的 12 V 电源给 Leader 供电（README 说明）。
 - **可选外设：** 腕部相机支架（D435i / D405 / Gemini 等 STEP）、柔性手指、reSpeaker 语音阵、Jetson 边缘机。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as Isaac Sim receiver
+  participant B as 外部关节消息
+  participant C as 仿真机器人
+  participant D as World
+  A->>C: 初始化仿真实例
+  B->>A: 交付关节目标或状态样本
+  A->>C: 更新对应关节
+  A->>D: step 推进并渲染世界
+```
+
+以 reBot-DevArm 官方 Isaac Sim 子仓的关节接收示例为例，机械和装配资料由主仓维护。
+
+> 核对依据（2026-12-07）：[`Seeed-Projects/reBot-Isaacsim@399a0293`](https://github.com/Seeed-Projects/reBot-Isaacsim/tree/399a0293198baff67188acf9f67762198b27e4c5) 的 [`reBotArm_Isaacsim/isaacsim_joint_receiver.py`](https://github.com/Seeed-Projects/reBot-Isaacsim/blob/399a0293198baff67188acf9f67762198b27e4c5/reBotArm_Isaacsim/isaacsim_joint_receiver.py)。
 
 ## 工程实践
 

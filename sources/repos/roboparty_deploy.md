@@ -11,6 +11,8 @@
 - **一句话说明：** C++17 / ROS 2（Humble、Jazzy）部署框架，经 5 个 Git 子模块提供电机（DM / EVO / LRO / RP / XYN）、IMU（HIPNUC / MCT7123）、ONNX 推理与 RealSense 深度感知，并含 Python SDK、归零脚本与实时内核资源。
 - **沉淀到 wiki：** 是（[`wiki/entities/roboparty-deploy.md`](../../wiki/entities/roboparty-deploy.md)，`project_id: roboparty-deploy`）
 - **旧来源：** [国内具身开源全景](../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md)
+- **核对范围：** 2026-12-07，版本 `c356ad51`。通读官方 README 的 RPO/RP1 支持、模块分工、部署指南目录和许可证说明，核对 start_robot.sh 对外部推理组件的启动边界。
+- **通读：** 已完成
 
 ## 开源状态
 

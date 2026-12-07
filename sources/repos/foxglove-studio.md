@@ -11,6 +11,8 @@
 - **开源状态（据主表）：** 已开源（以官方仓库 README 为准）
 - **策展入口：** [开源项目主表](https://github.com/RealXiaoze/humanoid-motion-intelligence/blob/main/%E8%AE%BA%E6%96%87%E4%B8%8E%E9%A1%B9%E7%9B%AE/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E4%B8%BB%E8%A1%A8.md)
 - **沉淀到 wiki：** 是 → [`wiki/entities/foxglove-studio.md`](../../wiki/entities/foxglove-studio.md)
+- **核对范围：** 2026-12-07，版本 `a8a589b8`。通读官方 Studio 仓 README 中安装、文档、支持和许可说明，核查默认分支及 v2.9.0 标签的文件清单。
+- **通读：** 已完成
 
 ## 为什么值得保留
 
@@ -20,3 +22,7 @@
 
 - [Foxglove](../../wiki/entities/foxglove-studio.md)
 - [Humanoid Motion Intelligence](../../wiki/entities/humanoid-motion-intelligence.md)
+
+## 2026-12-07 一手资料复核
+
+通读固定版本产品 README 及官方 [本地回放](https://docs.foxglove.dev/docs/visualization/connecting/local-data)、[实时连接](https://docs.foxglove.dev/docs/visualization/connecting/live) 文档。本地同格式分片可合成为单一数据源；若要保留独立数据源则用 Comparison mode。旧 ROS 2 db3 不含消息定义，官方建议先转自包含 MCAP。ROS 设备可走 Bridge；直连 WebSocket 要求客户端可达，而 Remote access 经平台建立连接。未运行桌面程序。

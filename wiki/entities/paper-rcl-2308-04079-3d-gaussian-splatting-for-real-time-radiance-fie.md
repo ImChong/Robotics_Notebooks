@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-22
+updated: 2026-12-07
 arxiv: "2308.04079"
 venue: "ACM Transactions on Graphics 42(4), 2023"
 summary: "RCL Awesome WAM 清单收录（Components of WAMs）；细节以原文 PDF / 项目页为准。"
@@ -14,10 +14,13 @@ related:
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
 sources:
+  - ../../sources/repos/gaussian-splatting-graphdeco.md
   - ../../sources/papers/rcl_awesome_wam_2308_04079_3d-gaussian-splatting-for-real-time-radi.md
   - ../../sources/papers/3d_gaussian_splatting_arxiv_2308_04079.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+original:
+  - ../../sources/papers/3d_gaussian_splatting_arxiv_2308_04079.md
 ---
 
 # 3D Gaussian Splatting for Real-Time Radiance Field Rendering
@@ -103,10 +106,39 @@ RCL Awesome WAM 清单收录（Components of WAMs）；细节以原文 PDF / 项
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as train.py
+  participant B as Scene
+  participant C as GaussianModel
+  participant D as 渲染器
+  A->>B: 从相机标定与数据装配场景
+  B->>C: 准备高斯初始化
+  A->>D: 按训练相机渲染
+  D->>A: 返回 RGB 和梯度所需统计
+  A->>A: 由重建损失反向传播
+  A->>C: 迭代优化并调节点密度
+```
+
+以原版 3D Gaussian Splatting 训练为例。
+
+> 核对依据（2026-12-07）：[`graphdeco-inria/gaussian-splatting@54c035f7`](https://github.com/graphdeco-inria/gaussian-splatting/tree/54c035f7834b564019656c3e3fcc3646292f727d) 的 [`README.md`](https://github.com/graphdeco-inria/gaussian-splatting/blob/54c035f7834b564019656c3e3fcc3646292f727d/README.md)、[`train.py`](https://github.com/graphdeco-inria/gaussian-splatting/blob/54c035f7834b564019656c3e3fcc3646292f727d/train.py)、[`scene/__init__.py`](https://github.com/graphdeco-inria/gaussian-splatting/blob/54c035f7834b564019656c3e3fcc3646292f727d/scene/__init__.py)、[`gaussian_renderer/__init__.py`](https://github.com/graphdeco-inria/gaussian-splatting/blob/54c035f7834b564019656c3e3fcc3646292f727d/gaussian_renderer/__init__.py)。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 工程实践
+
+按官方管线准备图像和相机位姿，保留训练视角、渲染分辨率和高斯密度控制设置。
+
+## 局限
+
+论文评测的是给定场景的视图合成与实时渲染。对动态、遮挡严重或未观测区域，需要另外检查重建质量。
 
 ## 关联页面
 
@@ -115,6 +147,8 @@ RCL Awesome WAM 清单收录（Components of WAMs）；细节以原文 PDF / 项
 - 方法/任务：[generative-world-models.md](../methods/generative-world-models.md)、[manipulation.md](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [3D Gaussian Splatting 官方实现](../../sources/repos/gaussian-splatting-graphdeco.md)
 
 - [`sources/papers/rcl_awesome_wam_2308_04079_3d-gaussian-splatting-for-real-time-radi.md`](../../sources/papers/rcl_awesome_wam_2308_04079_3d-gaussian-splatting-for-real-time-radi.md) — 本条目策展摘录
 - [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — 列表总表

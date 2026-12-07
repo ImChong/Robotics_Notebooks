@@ -2,7 +2,7 @@
 type: entity
 tags: [tooling, urdf, ros2, isaac-sim, humanoid, manipulator, quadruped, repo, fiveages]
 status: complete
-updated: 2026-08-17
+updated: 2026-12-07
 summary: "fiveages-sim/robot_descriptions 把国内常见人形、轮式人形、四足与单臂整理成 ROS 2 description 包，多数 Blender 重绘；姊妹仓提供 ros2_control 与 Isaac Sim USD。主仓 Apache-2.0，Agibot G2 子模块未公开。"
 related:
   - ../comparisons/robot-description-catalogs.md
@@ -15,6 +15,8 @@ related:
 sources:
   - ../../sources/repos/fiveages-sim-robot-descriptions.md
   - ../../sources/repos/robot-descriptions-py.md
+original:
+  - ../../sources/repos/fiveages-sim-robot-descriptions.md
 ---
 
 # fiveages-sim/robot_descriptions
@@ -74,6 +76,12 @@ flowchart TB
 
 - [arms_ros2_control](https://github.com/fiveages-sim/arms_ros2_control) — 单臂 / 双臂 / 轮式人形的 ROS 2 Control（Apache-2.0，已开源）
 - [robot_usds](https://github.com/fiveages-sim/robot_usds) — Isaac Sim USD（Apache-2.0，已开源）
+
+## 源码运行时序图
+
+**不适用**。主仓按型号分发 URDF、描述包及网格，说明中把控制接到独立的 arms_ros2_control 仓。本页所对应的描述集合没有独立控制运行时。
+
+> 核对依据（2026-12-07）：[`fiveages-sim/robot_descriptions@bd491829`](https://github.com/fiveages-sim/robot_descriptions/tree/bd491829961a8562306515001103af3b3737fbc7) 的 [`README.md`](https://github.com/fiveages-sim/robot_descriptions/blob/bd491829961a8562306515001103af3b3737fbc7/README.md)。
 
 ## 工程实践
 

@@ -5,6 +5,8 @@
 - **主体**：Epic Games, Inc.
 - **收录日期**：2026-07-14
 - **抓取说明**：直连返回 Cloudflare 安全校验；以 **2026-07-14** 经 Jina Reader 镜像抓取首页公开文案，并与 [State of Unreal 2026](https://www.unrealengine.com/news/state-of-unreal-2026-top-news-from-the-show) 新闻稿交叉核对。
+- **通读：** 已完成
+- **核对范围：** [官方 UE5 代际导览](https://www.unrealengine.com/unreal-engine-5?lang=en-US)、[5.8 发布技术说明](https://www.unrealengine.com/news/unreal-engine-5-8-is-now-available)及 [Pixel Streaming Infrastructure README 全文](https://github.com/EpicGames/PixelStreamingInfrastructure/blob/master/README.md)；主引擎内部未阅读。
 
 ## 一句话
 
@@ -74,3 +76,7 @@
 - <https://www.unrealengine.com/download>
 - <https://www.unrealengine.com/news/state-of-unreal-2026-top-news-from-the-show>
 - <https://www.unrealengine.com/news/unreal-engine-5-8-is-now-available>
+
+## 2026-12-07 一手资料复核
+
+5.8 发布说明分别标注 Lumen Lite 的目标平台、Fast Geometry Streaming 的实验状态及 Chaos Dataflow 的成熟度。Pixel Streaming Infrastructure 的公开部分是信令服务器、SFU 和浏览器前端；版本文档明确提示跨引擎版本可能有不兼容变更。UE 工程内插件属于另一边界，画质或浏览器串流都不能替代物理真实性、固定步长或传感器时序校验。

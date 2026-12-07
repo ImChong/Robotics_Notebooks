@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-07
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -10,16 +10,18 @@ related:
 sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/lightwheel-ycb.md
-summary: "光轮智能 开源项目 Lightwheel-YCB（仿真环境）：提供刚体、关节体和柔性物体的仿真就绪YCB资产，并同时提供MJCF与USD格式。…"
+summary: "光轮智能 开源项目 Lightwheel-YCB（仿真环境）：提供刚体、关节体和柔性物体的仿真就绪YCB资产，123 个资产同时支持 MJCF 与 USD，另有 2 个柔性资产仅支持 USD。"
 institutions:
   - lightwheel
+original:
+  - ../../sources/repos/lightwheel-ycb.md
 ---
 
 # Lightwheel-YCB
 
 ## 一句话定义
 
-**Lightwheel-YCB** 是 [光轮智能](https://github.com/LightwheelAI) 公开的 **仿真环境** 开源项目：提供刚体、关节体和柔性物体的仿真就绪YCB资产，并同时提供MJCF与USD格式。
+**Lightwheel-YCB** 是 [光轮智能](https://github.com/LightwheelAI) 公开的 **仿真环境** 开源项目：提供 125 个仿真就绪 YCB 资产：123 个同时支持 MJCF 与 USD，2 个柔性资产仅支持 USD。
 
 ## 英文缩写速查
 
@@ -60,6 +62,12 @@ flowchart LR
   QA --> MJCF["123 个 MJCF 资产 (MuJoCo; 2 个柔性仅 USD)"]
 ```
 
+## 源码运行时序图
+
+**不适用**。Lightwheel-YCB 发布物体资产和使用说明，当前版本仅包含 README。用于训练的任务构建及控制运行依赖使用者的仿真环境。
+
+> 核对依据（2026-12-07）：[`LightwheelAI/Lightwheel-YCB@03312c5d`](https://github.com/LightwheelAI/Lightwheel-YCB/tree/03312c5d12b75e70c692fa341d683f5aabab1d99) 的 [`README.md`](https://github.com/LightwheelAI/Lightwheel-YCB/blob/03312c5d12b75e70c692fa341d683f5aabab1d99/README.md)。
+
 ## 工程实践
 
 1. 从官方 GitHub/Gitee 组织检索 `Lightwheel-YCB` 仓库并核对 README 许可与依赖。
@@ -69,7 +77,7 @@ flowchart LR
 ## 局限与风险
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+- **获取与许可**：资产下载由官网分发，官方 README 标注 CC BY-NC 4.0；本次复核未下载资产或执行跨版本仿真。README 所述遥操测试不能视作每个引擎版本的兼容认证。
 
 ## 关联页面
 

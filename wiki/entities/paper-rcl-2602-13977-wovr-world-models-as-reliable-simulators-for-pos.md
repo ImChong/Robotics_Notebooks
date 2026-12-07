@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog, vla, world-model, reinforcement-learning, grpo, libero, tsinghua, casia, ucas, zhongguancun-academy, infinigence]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-07
 arxiv: "2602.13977"
 venue: "2026"
 code: https://github.com/RLinf/RLinf
@@ -84,6 +84,28 @@ flowchart TD
 3. **奖励（式 8）**：对世界模型生成的下一帧，由轻量分类器给成功概率，阈值 0.5 得到二值奖励，沿用 HiL-SERL 做法，BCE 训练。
 4. **KIR 与 masked GRPO（§4.2）**：一部分 rollout 从关键帧（尤其是当前策略遇到的失败状态）开始；组内相对优势（式 10 为回报减组均值，未除标准差）；首次成功之后的步骤 mask 掉，并按有效步数归一化，使短而关键的片段在梯度中占比更大。
 5. **PACE（§4.3）**：先用基策略轨迹训 WM_Base，第一阶段优化后用演化策略的少量新轨迹得到 WM_Evo；作者强调只做一次或极低频，区别于高频更新动力学的经典 model-based RL。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as run_embodiment.sh
+  participant B as 训练配置
+  participant C as rollout worker
+  participant D as WorldModelEnv
+  participant E as Wan backend
+  A->>B: 装配 spatial 配置及检查点
+  A->>C: 启动具身训练工作负载
+  C->>D: 交付当前动作块
+  D->>E: 以动作与已有状态生成下一段视觉
+  E->>D: 交付生成观测
+  D->>C: 返还 rollout 观测和评估信号
+```
+
+以 RLinf 文档链接的 Wan LIBERO Spatial 运行配置为例。图覆盖该版公开 rollout 边界。
+
+> 核对依据（2026-12-07）：[`RLinf/RLinf@c554a1a7`](https://github.com/RLinf/RLinf/tree/c554a1a7e8616b5070a3133a5823ea1713d607d9) 的 [`docs/source-en/rst_source/examples/embodied/wan.rst`](https://github.com/RLinf/RLinf/blob/c554a1a7e8616b5070a3133a5823ea1713d607d9/docs/source-en/rst_source/examples/embodied/wan.rst)、[`examples/embodiment/run_embodiment.sh`](https://github.com/RLinf/RLinf/blob/c554a1a7e8616b5070a3133a5823ea1713d607d9/examples/embodiment/run_embodiment.sh)、[`examples/embodiment/config/wan_libero_spatial_grpo_openvlaoft.yaml`](https://github.com/RLinf/RLinf/blob/c554a1a7e8616b5070a3133a5823ea1713d607d9/examples/embodiment/config/wan_libero_spatial_grpo_openvlaoft.yaml)、[`rlinf/envs/sim/world_model/env.py`](https://github.com/RLinf/RLinf/blob/c554a1a7e8616b5070a3133a5823ea1713d607d9/rlinf/envs/sim/world_model/env.py)。
 
 ## 工程实践
 

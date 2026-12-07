@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 arxiv: "2408.14035"
 venue: "IEEE Transactions on Robotics"
 code: https://github.com/hku-mars/FAST-LIVO2
@@ -15,9 +15,12 @@ related:
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
 sources:
+  - ../../sources/repos/fast-livo2-official.md
   - ../../sources/papers/rcl_awesome_wam_2408_14035_fast-livo2-fast-direct-lidar-inertial-vi.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+original:
+  - ../../sources/papers/rcl_awesome_wam_2408_14035_fast-livo2-fast-direct-lidar-inertial-vi.md
 ---
 
 # FAST-LIVO2
@@ -104,10 +107,39 @@ RCL Awesome WAM 清单收录（Related resources）；细节以原文 PDF / 项�
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as main.cpp
+  participant B as LIVMapper
+  participant C as 同步测量缓存
+  participant D as IMU 传播及地图匹配
+  participant E as ROS 输出
+  A->>B: 初始化 ROS 和映射器
+  B->>C: 抽取同步后的雷达、IMU 与相机数据
+  B->>D: 传播状态并执行当前传感器更新
+  D->>B: 提交更新后的状态
+  B->>E: 发布里程计和地图相关输出
+```
+
+以 FAST-LIVO2 的 ROS 1 融合主循环为例。
+
+> 核对依据（2026-12-07）：[`hku-mars/FAST-LIVO2@0d2c0346`](https://github.com/hku-mars/FAST-LIVO2/tree/0d2c0346107b75b59934975adec9a6eeeb913c64) 的 [`README.md`](https://github.com/hku-mars/FAST-LIVO2/blob/0d2c0346107b75b59934975adec9a6eeeb913c64/README.md)、[`src/main.cpp`](https://github.com/hku-mars/FAST-LIVO2/blob/0d2c0346107b75b59934975adec9a6eeeb913c64/src/main.cpp)、[`src/LIVMapper.cpp`](https://github.com/hku-mars/FAST-LIVO2/blob/0d2c0346107b75b59934975adec9a6eeeb913c64/src/LIVMapper.cpp)、[`src/IMU_Processing.cpp`](https://github.com/hku-mars/FAST-LIVO2/blob/0d2c0346107b75b59934975adec9a6eeeb913c64/src/IMU_Processing.cpp)。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 工程实践
+
+播放数据前核对雷达、相机、IMU 时间戳及外参，分别检查融合里程计和地图输出。
+
+## 局限
+
+传感器缺失、照明变化和运动退化会改变更新质量。比较轨迹误差时固定数据集与标定条件。
 
 ## 关联页面
 
@@ -116,6 +148,8 @@ RCL Awesome WAM 清单收录（Related resources）；细节以原文 PDF / 项�
 - 方法/任务：[generative-world-models.md](../methods/generative-world-models.md)、[manipulation.md](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [FAST-LIVO2 官方实现](../../sources/repos/fast-livo2-official.md)
 
 - [`sources/papers/rcl_awesome_wam_2408_14035_fast-livo2-fast-direct-lidar-inertial-vi.md`](../../sources/papers/rcl_awesome_wam_2408_14035_fast-livo2-fast-direct-lidar-inertial-vi.md) — 本条目策展摘录
 - [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — 列表总表

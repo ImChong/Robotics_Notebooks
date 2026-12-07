@@ -2,7 +2,7 @@
 type: entity
 tags: [motion-retargeting, humanoid, smpl-x, mocap, mink, mujoco, engineering]
 status: complete
-updated: 2026-08-15
+updated: 2026-12-07
 summary: "ccrpRepo robot_retargeter：SMPL-X 或源机器人 CSV 经 mink+MuJoCo IK 重定向到 G1/H2/T800 等多人形，内置连杆缩放、接触检测与足端滑动抑制，并支持 BONES-SEED 格式转换与多机并排可视化。"
 related:
   - ../concepts/motion-retargeting.md
@@ -92,6 +92,26 @@ flowchart LR
 - **膝部**：两段骨 IK + 可配置 `knee_angle_offset_degrees`（文档常用约 15°）重建膝位置，提升下肢构型可达性。
 - **接触**：手脚以 **低速度 ∧ 低高度** 判定支撑；对支撑足在 IK 中加入 **固定 FrameTask**（`contact_pos_fixed_factor`）抑制 foot sliding。
 - **斜胯机型**：类似众擎 T800 建议在髋部增加额外映射点，稳定骨盆倾斜表达（README 配图说明）。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as robot_retarget.py
+  participant B as 源动作
+  participant C as 目标机器人与重定向器
+  participant D as 序列输出
+  A->>B: 加载源动作并按帧读取
+  A->>C: 初始化目标模型及约束
+  B->>C: 为每个时刻提供参考动作
+  C->>A: 返回求解出的目标机器人姿态
+  A->>D: 写出重定向轨迹
+```
+
+以 robot_retargeter 的命令行重定向路径为例。
+
+> 核对依据（2026-12-07）：[`ccrpRepo/robot_retargeter@f1418972`](https://github.com/ccrpRepo/robot_retargeter/tree/f1418972319287c1b93af0f7a3b445f613cff5e4) 的 [`README.md`](https://github.com/ccrpRepo/robot_retargeter/blob/f1418972319287c1b93af0f7a3b445f613cff5e4/README.md)、[`scripts/robot_retarget.py`](https://github.com/ccrpRepo/robot_retargeter/blob/f1418972319287c1b93af0f7a3b445f613cff5e4/scripts/robot_retarget.py)。
 
 ## 工程实践：数据与许可注意
 

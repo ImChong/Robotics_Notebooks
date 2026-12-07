@@ -10,7 +10,7 @@ tags:
 - awesome-world-models
 - sun254667-wm
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 related:
 - ./qwen-robot-suite.md
 - ../methods/generative-world-models.md
@@ -31,6 +31,8 @@ summary: Qwen-RobotWorld 是通义具身世界模型：以自然语言统一操�
 project_id: qwen-robot-world
 arxiv: '2606.17030'
 venue: arXiv 2026
+original:
+  - ../../sources/papers/sun_awesome_wm_2606_17030_qwen-robotworld-unifying-embodied-world.md
 ---
 
 # Qwen-RobotWorld
@@ -63,7 +65,7 @@ venue: arXiv 2026
 - **MLLM 作动作编码器 load-bearing：** 相对 T5/CLIP，**Qwen2.5-VL** 带入 **刚性/流体/落体** 等 **内化物理常识**，约束 **不可物理的未来**。
 - **Scene2Robot + Multi-view：** 既作 **训练数据引擎**（人演示→14 机形态），也服务 **sim 数据 / 多相机策略训练** 的 **几何正则**。
 
-## 核心结构/机制
+## 核心原理
 
 ```mermaid
 flowchart TB
@@ -104,11 +106,21 @@ flowchart TB
 - 对比 **Sora2 / Veo3 / Cosmos / LVP** 等：**HSD 0.566**、场景一致 **0.914**、**GR1-Object IF 0.878**。
 - **改一词即改未来**（对象/动词/目的地）；**多步长指令**；**驾驶（Waymo 等）与 VLNVerse 室内导航** 生成展示 **跨 morphology**。
 
+## 源码运行时序图
+
+**不适用**。论文公开架构、训练策略和实验设置，正文中的 LTX-Video 链接属于实验基线。该页的策展清单未给出 Qwen-RobotWorld 自身训练或推理入口。
+
+> 核对依据（2026-12-07）：<https://arxiv.org/html/2606.17030>。
+
 ## 常见误区或局限
 
 - **误区：RobotWorld = 可直接闭环控制机器人。** 主输出是 **预测视频**；下游 VLA 训练/评测是 **应用场景**，非端到端替代 [Qwen-RobotManip](./qwen-robot-manip.md)。
 - **误区：与 Qwen-VLA 重复。** VLA 输出 **动作轨迹**；World 输出 **视觉后果**，互补于 [Qwen-Robot Suite](./qwen-robot-suite.md) **三件套**。
 - **局限：** 博客 **未链公开推理仓库**；benchmark 数字需以 **PDF 技术报告** 为准。
+
+## 工程实践
+
+先明确输入是文字、视频示教还是显式动作。评估结果时分开记录图像质量、轨迹跟随和动作条件一致性。
 
 ## 参考来源
 

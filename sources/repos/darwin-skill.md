@@ -2,7 +2,9 @@
 
 > 来源归档
 
-- **标题：** 达尔文.skill（Darwin Skill）2.0
+- **通读：** 已完成
+- **本次通读范围（2026-12-07）：** [官方项目说明全文](https://github.com/alchaincyf/darwin-skill/blob/98268639d3eda4ac3c51479187218d08318c0498/README.md)；结合该页锁定的源码入口静态核查，未安装执行。
+- **标题：** 达尔文.skill（Darwin Skill）3.0（下列早期笔记保留 2.x 背景）
 - **类型：** repo
 - **作者：** 花叔 Huashu
 - **链接：** https://github.com/alchaincyf/darwin-skill
@@ -47,3 +49,7 @@
 
 - autoresearch 源归档：[karpathy-autoresearch.md](karpathy-autoresearch.md)
 - 姊妹生态：[nuwa-skill.md](nuwa-skill.md)、[cangjie-skill.md](cangjie-skill.md)
+
+## 固定版本的一手资料复核（2026-12-07）
+
+v3.0 的 9 维读评用于诊断，去留以盲评任务产物为准；开发集与留出集分离，平局仅在新版更短时保留。作者公开的样例仅两条合成开发任务，未跑留出集、未验证报告输出。

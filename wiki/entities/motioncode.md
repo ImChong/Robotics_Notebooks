@@ -4,7 +4,7 @@ type: entity
 tags: [industry, motion-capture, dataset, humanoid, sim2real, motioncode]
 status: complete
 date: 2026-05-07
-updated: 2026-11-04
+updated: 2026-12-07
 related:
   - ../concepts/motion-retargeting.md
   - ./humanoid-robot.md
@@ -42,7 +42,7 @@ summary: "MotionCode 是宣称专注人体运动数字化的公司，公开分�
 - **跨行业资产复用**：同一套运动数据同时进入影视游戏管线与人形训练叙事，有助于理解 **动画资产与机器人参考轨迹** 之间的工程衔接（通常仍需 [Motion Retargeting](../concepts/motion-retargeting.md) 与动力学一致化）。
 - **叙事样本**：「Teaching machines to move like us」与 **embodied AI + RL** 的表述，是观察产业如何把 **自然度** 与 **可训练性** 打包对外沟通的样例。
 
-## 核心结构（据官网归纳）
+## 核心原理（据官网归纳）
 
 | 线 | 角色 |
 |----|------|
@@ -62,11 +62,21 @@ flowchart LR
     Prep --> Sim["仿真训练兼容目标 (Isaac / MuJoCo 策略学习)"]
 ```
 
+## 源码运行时序图
+
+**待核对**。官网入口可访问，当前抓取返回前端壳。尚未找到可核对 MotionCode 平台运行路径的官方源码或接口文档。
+
+> 核对依据（2026-12-07）：<https://motioncode.ai/>。
+
 ## 常见误区或局限
 
 - **营销页 ≠ 技术规格书**：当前公开页面以定位与案例叙述为主，**缺乏可复现的论文、数据字典或开放基准**；写综述或做选型时应单独核实接口、许可与交付形态。
 - **「最先进」类措辞**：属于品牌表述，**不能替代** 同行评审证据或第三方基准对比。
 - **从人体运动到机器人**：即使数据质量高，仍通常需要 **骨架差异处理、接触相位、动力学可行性** 等步骤，不能等同于「即插即用策略」。
+
+## 工程实践
+
+以官网能确认的功能说明为边界，工程复现需要平台导出的资产、动作格式及运行入口。
 
 ## 关联页面
 

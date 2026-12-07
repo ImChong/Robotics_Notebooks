@@ -3,7 +3,7 @@ type: entity
 project_id: sdpg-visual-rl-stochastic-decoupled
 tags: [paper, repo, reinforcement-learning, visual-rl, sim2real, locomotion, manipulation, genesis, yale, sjtu, usyd, unitree-go2, on-policy]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-07
 arxiv: "2605.26478"
 venue: "arXiv 2026"
 code: https://github.com/HaoxiangYou/SDPG
@@ -103,6 +103,26 @@ flowchart TB
 - 演员–评论家：评论家吃低维特权状态，演员吃真机可得观测（§4.1、E.1）；短 horizon 段（Table 6 里 H 取 16–64）。
 - 学习探索因子 δ（式 10，log δ 参数化）、熵正则与温度自整定（C.2）；推荐配置为状态无关的探索因子加演员端熵正则（C.2 Recommendations）。
 - 动作经 tanh，前置裁剪以免饱和（C.4）；因果回报与资格迹被报告为「影响可忽略」（C.3），但 C.5 与 E.2 又说默认开启，二者并存，本页不展开解释。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as run.py
+  participant B as 配置
+  participant C as 视觉仿真任务
+  participant D as SDPG agent
+  A->>B: 解析 task 与 agent
+  A->>C: 创建任务环境
+  A->>D: 构建 agent 及运行组件
+  D->>C: 按任务定义采样视觉交互
+  D->>D: 按训练配置更新策略
+```
+
+以 SDPG 默认 Hydra 训练入口为例。
+
+> 核对依据（2026-12-07）：[`HaoxiangYou/SDPG@d596472d`](https://github.com/HaoxiangYou/SDPG/tree/d596472d2c2c19073bad1e5f3d9b7cd36dc551cd) 的 [`README.md`](https://github.com/HaoxiangYou/SDPG/blob/d596472d2c2c19073bad1e5f3d9b7cd36dc551cd/README.md)、[`scripts/run.py`](https://github.com/HaoxiangYou/SDPG/blob/d596472d2c2c19073bad1e5f3d9b7cd36dc551cd/scripts/run.py)、[`scripts/replay.py`](https://github.com/HaoxiangYou/SDPG/blob/d596472d2c2c19073bad1e5f3d9b7cd36dc551cd/scripts/replay.py)。
 
 ## 工程实践
 

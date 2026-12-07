@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 arxiv: "2604.08995"
 venue: "arXiv 2026"
 code: https://github.com/SkyworkAI/Matrix-Game/tree/main/Matrix-Game-3
@@ -15,14 +15,17 @@ related:
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
 sources:
+  - ../../sources/repos/matrix-game-3-skywork.md
   - ../../sources/papers/sun_awesome_wm_2604_08995_matrix-game-3-0-real-time-and-streaming.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original:
+  - ../../sources/papers/sun_awesome_wm_2604_08995_matrix-game-3-0-real-time-and-streaming.md
 ---
 
 # Matrix-Game 3.0
 
-**Matrix-Game 3.0: Real-Time and Streaming Interactive World Model with Long-Horizon Memory** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 178/571** 篇，分组 **52 Game & Open-World Exploration Application**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+**Matrix-Game 3.0: Real-Time and Streaming Interactive World Model with Long-Horizon Memory** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 178/571** 篇，分组 **52 Game & Open-World Exploration Application**。下文补充作者原文的机制、实验和复现边界。
 
 ## 一句话定义
 
@@ -81,28 +84,55 @@ Real-time and streaming interactive world model with long-horizon memory.
 
 ## 评测与指标
 
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
+- 关键实验和局限见下文「原文复核」。
 - 评测口径与具体数值以 [原文 / 项目页](https://arxiv.org/abs/2604.08995) 为准。
 - 横向对照请回到 [技术地图](../overview/sun-awesome-wm-technology-map.md) 同分组条目。
 
 ## 与其他工作对比
 
 - 本页 **不做** 与具体基线的逐项数值对比；同分组的横向对照请回到 [技术地图](../overview/sun-awesome-wm-technology-map.md) 的 **52 Game & Open-World Exploration Application** 分组逐条展开。
-- 如果站内已经有这篇的深读页（含机构、实验表与源码运行时序图），请以那一页为准；本页只保留清单要点。
 - 与清单内相邻条目孰优孰劣，本页不下结论：Awesome Highlights 可能滞后于论文最新版本，差异应以各自原文的问题设定与评测口径为准。
 
 ## 结论
 
-**这一页能给你的是「Matrix-Game 3.0」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
+下文「原文复核」保留 Matrix-Game 3.0 的关键结果及其测试口径；完整实验表与补充材料以论文为准。
 
-- 可确证的只有清单坐标：分组 **52 Game & Open-World Exploration Application**，以及 Highlights 点出的问题设定；本页不自行推导新结论。
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as generate.py
+  participant B as 配置与权重
+  participant C as MatrixGame3InteractivePipeline
+  participant D as 交互条件
+  participant E as 视频输出
+  A->>B: 解析交互标志和模型路径
+  A->>C: 装配交互管线并调用 generate
+  D->>C: 提供动作或相机条件
+  C->>C: 推进潜空间生成及解码
+  C->>E: 交付生成帧
+```
+
+以 Matrix-Game-3 分支的交互生成入口为例。
+
+> 核对依据（2026-12-07）：[`SkyworkAI/Matrix-Game@51913b2b`](https://github.com/SkyworkAI/Matrix-Game/tree/51913b2bfa78a6d54de912b8348b1d318f4d36e2) 的 [`Matrix-Game-3/README.md`](https://github.com/SkyworkAI/Matrix-Game/blob/51913b2bfa78a6d54de912b8348b1d318f4d36e2/Matrix-Game-3/README.md)、[`Matrix-Game-3/generate.py`](https://github.com/SkyworkAI/Matrix-Game/blob/51913b2bfa78a6d54de912b8348b1d318f4d36e2/Matrix-Game-3/generate.py)、[`Matrix-Game-3/pipeline/inference_interactive_pipeline.py`](https://github.com/SkyworkAI/Matrix-Game/blob/51913b2bfa78a6d54de912b8348b1d318f4d36e2/Matrix-Game-3/pipeline/inference_interactive_pipeline.py)。
 
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
-2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+2. 不要将指定评测设置下的结论外推至未验证场景。
+
+## 工程实践
+
+按 Matrix-Game-3 目录配置生成入口和检查点。测试交互时保存输入帧、动作序列、分辨率与推理步数。
+
+## 局限
+
+平台交互帧率和动作一致性取决于所选版本及推理硬件。不同代际的模型不要混用配置。
 
 ## 关联页面
 
@@ -110,7 +140,16 @@ Real-time and streaming interactive world model with long-horizon memory.
 - 技术地图：[Awesome World Models 技术地图](../overview/sun-awesome-wm-technology-map.md)
 - 方法/任务：[generative-world-models.md](../methods/generative-world-models.md)、[manipulation.md](../tasks/manipulation.md)
 
+## 原文复核
+
+- §2–4：视频、位姿、动作和提示组成训练数据；训练时重注入预测残差模拟推理误差，以相机位姿线索检索旧帧，然后用多段自回归 DMD 蒸馏及异步解码完成流式部署。
+- §5.2.3 表 1：作者报告 5B、720p 的完整推理在异步 8+1 GPU 设置可达约 40 FPS；移除 INT8、轻量 VAE、GPU 检索分别为 27.38、25.79、6.60 FPS。该数值是特定并行设置的吞吐，不是单卡或键鼠到画面的端到端延迟。
+
+详见[作者原文归档](../../sources/papers/sun_awesome_wm_2604_08995_matrix-game-3-0-real-time-and-streaming.md)。
+
 ## 参考来源
+
+- [Matrix-Game-3 官方实现](../../sources/repos/matrix-game-3-skywork.md)
 
 - [`sources/papers/sun_awesome_wm_2604_08995_matrix-game-3-0-real-time-and-streaming.md`](../../sources/papers/sun_awesome_wm_2604_08995_matrix-game-3-0-real-time-and-streaming.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_wm_catalog.md`](../../sources/papers/sun_awesome_wm_catalog.md) — 列表总表

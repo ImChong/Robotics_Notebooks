@@ -7,11 +7,13 @@ tags:
 - planning
 - manipulation
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-07
 project_id: agentic-2209-11302
 arxiv: '2209.11302'
 project_page: http://progprompt.github.io
 sources:
+- ../../sources/papers/progprompt-original.md
+- ../../sources/repos/progprompt-vh.md
 - ../../sources/repos/awesome-agentic-robots-survey-index.md
 related:
 - ./paper-saycan.md
@@ -19,6 +21,8 @@ related:
 - ../concepts/llm-robotics-control-interfaces.md
 - ./paper-towards-agentic-robots-survey.md
 summary: ProgPrompt 将机器人任务规划构造成 Python 风格程序补全提示（含动作原语 import、场景对象列表、自然语言注释与 assert/else 断言恢复），在不进行模型微调的前提下生成受环境状态与机器人能力约束的可执行任务计划。
+original:
+  - ../../sources/papers/progprompt-original.md
 ---
 
 # ProgPrompt: Generating Situated Robot Task Plans using Large Language Models
@@ -58,7 +62,7 @@ ProgPrompt 是一种面向大语言模型（LLM）的程序化提示框架，通
 2. **绕开组合动作空间枚举瓶颈**：相比 SayCan 需要在每一步枚举并评分所有可行动作-参数组合，ProgPrompt 直接由 LLM 自回归生成完整结构化程序，在物体数量与动作组合爆炸的家庭环境中更易扩展。
 3. **显式融入情景状态反馈（Situated Awareness）**：通过 `assert(...)` 前置条件检查与 `else:` 恢复分支，使线性计划具备简单的条件分支与错误恢复能力，同时利用 Python `#` 注释触发类似思维链（Chain-of-Thought）的子任务分解。
 
-## 核心方法
+## 核心原理 · 核心方法
 
 ProgPrompt 将任务规划形式化为元组 $\langle O, P, A, T, I, G, t \rangle$（物体集 $O$、物体属性 $P$、可执行动作集 $A$、转移模型 $T$、初态 $I$、目标集 $G$ 与高层自然语言指令 $t$）。核心设计分为三部分：
 
@@ -147,6 +151,26 @@ flowchart TD
 | 状态反馈机制 | 开环生成完整计划后再执行 | 基于价值函数（affordance）重排 | 回合级文本描述与成功检测反馈 | **`assert/else` 前置条件检查与局部状态图查询** |
 | 可扩展性 | 不依赖枚举，但可执行性低（Exec 0.36–0.45） | 组合动作空间下枚举成本高 | 依赖场景文本摘要器 | **无须枚举组合空间，且 VH 上 Exec 达 0.84–0.90** |
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as run_eval.py
+  participant B as 示例与场景物体
+  participant C as 语言模型
+  participant D as VirtualHome 执行器
+  A->>B: 读取场景和程序示例
+  A->>C: 构造带目标任务的提示请求
+  C->>A: 返回程序式计划
+  A->>D: 解析并提交动作计划
+  D->>A: 返回可执行性与结果
+```
+
+以 ProgPrompt 的 VirtualHome 评测为例。
+
+> 核对依据（2026-12-07）：[`NVlabs/progprompt-vh@56e65510`](https://github.com/NVlabs/progprompt-vh/tree/56e65510747dff809c1b0bac9318508da9d9a2d4) 的 [`README.md`](https://github.com/NVlabs/progprompt-vh/blob/56e65510747dff809c1b0bac9318508da9d9a2d4/README.md)、[`scripts/run_eval.py`](https://github.com/NVlabs/progprompt-vh/blob/56e65510747dff809c1b0bac9318508da9d9a2d4/scripts/run_eval.py)、[`scripts/utils_execute.py`](https://github.com/NVlabs/progprompt-vh/blob/56e65510747dff809c1b0bac9318508da9d9a2d4/scripts/utils_execute.py)。
+
 ## 常见误区或局限
 
 1. **真机并未实现闭环断言恢复**：由于现实场景存在感知与抓取不确定性，作者在物理机械臂实验中明确关闭了 `assert` 状态检查与闭环恢复，仅验证了开环程序化提示的可执行性（`Exec=1`）与语义分类能力。
@@ -163,6 +187,14 @@ flowchart TD
 3. **断言机制（`assert/else`）适合局部前置纠错，但不等于完整闭环监控**：它能修正未靠近或未开门等局部状态偏差，但遇到长时程状态漂移或真机执行失败时仍需外部视觉/状态监测（后续如 REFLECT、DoReMi 进一步补足了这一环）。
 4. **代码预训练模型显著收益**：在同一提示结构下，Codex 的 SR（0.40）和 Exec（0.90）均高于基础 GPT-3（0.34 / 0.84），工程落地优先选用强代码能力模型。
 
+## 工程实践
+
+用 VirtualHome 的任务及对象表构造输入，分别检查计划生成与执行成功率。
+
+## 推荐继续阅读
+
+[ProgPrompt 项目页](https://progprompt.github.io/)提供论文、实验说明与公开评测入口。
+
 ## 关联页面
 
 - [SayCan 论文节点](paper-saycan.md)
@@ -176,6 +208,10 @@ flowchart TD
 
 ## 参考来源
 
+- [ProgPrompt 官方评测](../../sources/repos/progprompt-vh.md)
+
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2209.11302v1 论文页面](https://arxiv.org/abs/2209.11302)（[PDF 原文](https://arxiv.org/pdf/2209.11302)）
 - [ProgPrompt 官方项目页](http://progprompt.github.io)
+
+- [论文全文复核与实验口径](../../sources/papers/progprompt-original.md)

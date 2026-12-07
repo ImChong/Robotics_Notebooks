@@ -2,7 +2,7 @@
 type: entity
 tags: [software, unreal-engine, epic-games, simulation, rendering, game-engine, photorealistic]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 related:
   - ./unity-engine.md
   - ./redot-engine.md
@@ -19,6 +19,7 @@ related:
   - ../overview/sim-platforms-decade-technology-map.md
   - ./paper-panolog-ggps.md
 sources:
+  - ../../sources/repos/epicgames-pixel-streaming-infrastructure.md
   - ../../sources/sites/unreal-engine-5-com.md
   - ../../sources/sites/unreal-engine-5-8-docs.md
   - ../../sources/sites/unreal-mcp-in-unreal-editor.md
@@ -26,9 +27,13 @@ sources:
   - ../../sources/repos/epicgames-github-org.md
   - ../../sources/repos/unrealengine-github.md
 summary: "Epic Unreal Engine 5 是跨游戏、影视与仿真的实时 3D 引擎：Nanite/Lumen/World Partition 支撑大规模高保真世界，Chaos 提供物理与破坏，5.8 起 MCP 插件连接 agentic AI；机器人栈中常作 AirSim/CARLA/SPEAR/MetaHuman/MATRiX 的视觉与场景宿主。"
+original:
+  - ../../sources/sites/unreal-engine-5-com.md
 ---
 
 # Unreal Engine 5（Epic 实时 3D 引擎）
+
+## 一句话定义
 
 **Unreal Engine 5（UE5）** 是 **Epic Games** 的 **下一代实时 3D 创作与运行时平台**，面向游戏、影视、建筑、汽车与 **仿真 / 数字孪生** 等行业。在机器人研究与工程中，UE5 更常作为 **高保真视觉、场景编辑与数字人表演** 的 **宿主引擎**，由 [AirSim](./airsim.md)、[CARLA](./carla.md)、[SPEAR](./spear-sim.md)、[MetaHuman](./metahuman.md)、[MATRiX](./matrix-simulation-platform.md) 等上层栈挂载具体机器人 API 或训练闭环，而非默认替代 [MuJoCo](./mujoco.md) / [Isaac Lab](./isaac-gym-isaac-lab.md) 的 **控制级、万并行 RL 物理后端**。
 
@@ -44,13 +49,13 @@ summary: "Epic Unreal Engine 5 是跨游戏、影视与仿真的实时 3D 引擎
 | Chaos | Chaos Physics | UE 内置物理求解器（刚体、布料、破坏等） |
 | GT | Ground Truth | 仿真标注真值；SPEAR 等库在 UE 上导出深度/语义等 |
 
-## 为什么对机器人栈重要
+## 为什么重要（对机器人栈）
 
 1. **光真实感仿真宿主**：大量 **视觉 Sim2Real**、合成数据与 SLAM 工作流选择 UE 作渲染后端——[AirSim](./airsim.md)（UAV/AD）、[CARLA](./carla.md)（城市驾驶）、[SPEAR](./spear-sim.md)（通用 UE 反射 + 高速 GT）均建立在此之上。
 2. **人类参考与数字孪生可视化**：[MetaHuman](./metahuman.md) 提供写实数字人；[MATRiX](./matrix-simulation-platform.md) 将 **MuJoCo 物理** 与 **UE5 渲染** 联合，体现「控制物理 vs 视觉」分工。
 3. **大世界与传感器丰富度**：**World Partition** 流式加载、**Lumen/Nanite** 动态光照与几何细节、**Niagara/Sequencer** 与 **Mass** 框架，支撑户外场景、人群与多相机采集——适合 **域随机化** 与演示级数字孪生。
 4. **工程可扩展性**：C++ 模块、Blueprint、Python 脚本（项目/插件级）与 **Chaos Dataflow** 使研究者能定制传感器插件、物理与场景；**5.8 [Unreal MCP](./unreal-mcp.md)** 把 **agentic 场景编辑** 嵌进编辑器进程（本机 HTTP Tools）。
-5. **获取形态清晰**：日常研发可用 **Launcher 二进制**（当前公开里程碑 **5.8**）；深度定制需 Epic 账号关联 GitHub 访问私有 [UnrealEngine 源码](https://github.com/EpicGames/UnrealEngine/tree/ue5-main)（见 [sources](../../sources/repos/unrealengine-github.md)）。
+5. **获取形态清晰**：日常研发可用 **Launcher 二进制**（本文的版本复核口径为 **5.8**）；深度定制需 Epic 账号关联 GitHub 访问私有 [UnrealEngine 源码](https://github.com/EpicGames/UnrealEngine/tree/ue5-main)（见 [sources](../../sources/repos/unrealengine-github.md)）。
 
 ## 核心结构/机制
 
@@ -110,6 +115,26 @@ flowchart TB
   ue_host --> OUT[合成图像 / 演示 / Sim2Real 视觉]
 ```
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as UE 像素流组件
+  participant B as SignallingWebServer
+  participant C as 浏览器 WebRtcPlayer
+  participant D as WebRTC 会话
+  A->>B: 连接 streamer 端口
+  C->>B: 连接 player 端口并选择 streamer
+  B->>C: 转发协商阶段的信令
+  C->>D: 创建并建立同伴连接
+  D->>C: 交付实时画面
+```
+
+以 Epic 公开的 Pixel Streaming 组件为例，图覆盖信令与浏览器边界。UE5 主引擎需账号授权访问，其运行内部未核对。
+
+> 核对依据（2026-12-07）：[`EpicGames/PixelStreamingInfrastructure@16e50646`](https://github.com/EpicGames/PixelStreamingInfrastructure/tree/16e50646ad80e4ff5df9e067b2ddb2eab3e68b09) 的 [`README.md`](https://github.com/EpicGames/PixelStreamingInfrastructure/blob/16e50646ad80e4ff5df9e067b2ddb2eab3e68b09/README.md)、[`SignallingWebServer/README.md`](https://github.com/EpicGames/PixelStreamingInfrastructure/blob/16e50646ad80e4ff5df9e067b2ddb2eab3e68b09/SignallingWebServer/README.md)、[`SignallingWebServer/src/index.ts`](https://github.com/EpicGames/PixelStreamingInfrastructure/blob/16e50646ad80e4ff5df9e067b2ddb2eab3e68b09/SignallingWebServer/src/index.ts)、[`Frontend/library/src/WebRtcPlayer/WebRtcPlayerController.ts`](https://github.com/EpicGames/PixelStreamingInfrastructure/blob/16e50646ad80e4ff5df9e067b2ddb2eab3e68b09/Frontend/library/src/WebRtcPlayer/WebRtcPlayerController.ts)。
+
 ## 常见误区或局限
 
 - **误区：UE5 = 机器人仿真器** — 原生强项是 **实时 3D 内容与渲染**；足式/操作 **RL 训练** 默认仍看 [Isaac Lab](./isaac-gym-isaac-lab.md)、[MuJoCo](./mujoco.md) 等；UE 系工具需通过 AirSim/CARLA/SPEAR 等 **暴露机器人 API**。
@@ -117,6 +142,10 @@ flowchart TB
 - **局限：栈重量** — 编辑器、着色器编译与 GPU 显存要求高；CI 与 headless 批量训练成本高于轻量 Python 仿真。
 - **局限：许可与源码** — 商业发行需遵守 Epic [EULA](https://www.unrealengine.com/eula)；修改引擎核心需源码授权流程。
 - **局限：版本节奏** — 5.8 后主线向 UE6 过渡；长期项目应锁定 **引擎小版本** 并跟踪上层栈（SPEAR、MetaHuman 插件）兼容性。
+
+## 工程实践
+
+用官方版本文档定位渲染或仿真接口。对照第三方机器人集成时记录引擎版本与外部插件的依赖。
 
 ## 关联页面
 
@@ -137,6 +166,8 @@ flowchart TB
 - [Robot Simulation Integration · 机器人仿真环境集成](../methods/robot-simulation-integration.md)：作为 AirSim、CARLA、SPEAR 与 MATRiX 等仿真器的视觉与场景宿主，接入机器人控制与物理引擎闭环。
 
 ## 参考来源
+
+- [Epic Pixel Streaming 公开配套实现](../../sources/repos/epicgames-pixel-streaming-infrastructure.md)
 
 - [sources/sites/unreal-engine-5-com.md](../../sources/sites/unreal-engine-5-com.md)
 - [sources/sites/unreal-engine-5-8-docs.md](../../sources/sites/unreal-engine-5-8-docs.md)

@@ -3,7 +3,7 @@
 type: method
 tags: [rl, isaac-gym, booster-t1, soccer, locomotion, booster]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-07
 related:
   - ../tasks/humanoid-soccer.md
   - ../entities/booster-robocup-demo.md
@@ -60,6 +60,27 @@ flowchart LR
 - **基础引擎**：使用 NVIDIA **Isaac Gym** 实现大规模并行训练，可在数分钟内完成基础步态学习。
 - **跨仿真验证**：支持将训练好的模型在 **MuJoCo** 环境中进行独立验证，以减少 Sim-to-Real 的鸿沟。
 - **Streamlit 调试工具**：提供了一个名为 `obs_editor` 的 Web 界面，开发者可以实时拉动滑块调整训练参数或观察策略表现。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as train.py
+  participant B as 任务环境
+  participant C as Runner
+  participant D as 策略
+  A->>B: 加载任务及环境配置
+  A->>C: 创建训练运行器
+  C->>D: 从观测采样动作
+  C->>B: 执行动作并采集新状态
+  B->>C: 返回训练反馈
+  C->>D: 根据训练批次更新策略
+```
+
+以 HTWK Gym 的训练入口为例。
+
+> 核对依据（2026-12-07）：[`NaoHTWK/htwk-gym@cbb4f519`](https://github.com/NaoHTWK/htwk-gym/tree/cbb4f51942d3e2b1f0be0127ebf1030146b5455d) 的 [`README.md`](https://github.com/NaoHTWK/htwk-gym/blob/cbb4f51942d3e2b1f0be0127ebf1030146b5455d/README.md)、[`train.py`](https://github.com/NaoHTWK/htwk-gym/blob/cbb4f51942d3e2b1f0be0127ebf1030146b5455d/train.py)、[`utils/runner.py`](https://github.com/NaoHTWK/htwk-gym/blob/cbb4f51942d3e2b1f0be0127ebf1030146b5455d/utils/runner.py)。
 
 ## 工程实践
 

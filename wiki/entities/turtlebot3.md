@@ -2,7 +2,7 @@
 type: entity
 tags: [mobile-robot, education, ros, robotis, turtlebot]
 status: complete
-updated: 2026-09-05
+updated: 2026-12-07
 related:
   - ./robotis.md
   - ./dynamixel-sdk.md
@@ -12,10 +12,13 @@ related:
   - ../concepts/ros2-basics.md
   - ../overview/robot-open-source-wechat-githubstore-18-projects.md
 sources:
+  - ../../sources/repos/turtlebot3-robotis.md
   - ../../sources/blogs/wechat_jixie_robot_open_source_treasury_issue01_10_robots.md
   - ../../sources/repos/robotis-git.md
   - ../../sources/blogs/wechat_githubstore_18_open_source_robot_projects.md
 summary: "TurtleBot3：ROBOTIS 与社区推动的 ROS 教育轮式移动平台，含 Burger/Waffle 等型号；eManual 与 turtlebot3 仓库为主入口。"
+original:
+  - ../../sources/repos/turtlebot3-robotis.md
 ---
 
 # TurtleBot3
@@ -37,7 +40,7 @@ summary: "TurtleBot3：ROBOTIS 与社区推动的 ROS 教育轮式移动平台�
 - **ROS 学习事实标准之一**：大量 SLAM / navigation 教程仍以 TurtleBot3 为硬件参照。
 - **型号分叉**：Burger / Waffle / Waffle Pi 在算力与传感器配置上不同，采购前需对照 eManual。
 
-## 开源入口（策展摘录）
+## 核心原理 · 开源入口（策展摘录）
 
 | 类型 | 链接 |
 |------|------|
@@ -53,6 +56,33 @@ flowchart LR
     Stack --> Tasks["典型任务与仿真 (SLAM 建图导航 / 移动操作 / MuJoCo Menagerie)"]
 ```
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as ros2 launch
+  participant B as robot.launch.py
+  participant C as robot_state_publisher
+  participant D as TurtleBot3 驱动节点
+  A->>B: 读取型号、端口及命名空间
+  B->>C: 包含机器人描述发布入口
+  B->>D: 启动配置对应的底盘节点
+  D->>C: 提供关节与设备状态
+```
+
+以 TurtleBot3 ROS 2 bringup 入口为例。
+
+> 核对依据（2026-12-07）：[`ROBOTIS-GIT/turtlebot3@c5b08c4e`](https://github.com/ROBOTIS-GIT/turtlebot3/tree/c5b08c4e58327617071a9438c8dca7d289fe480a) 的 [`README.md`](https://github.com/ROBOTIS-GIT/turtlebot3/blob/c5b08c4e58327617071a9438c8dca7d289fe480a/README.md)、[`turtlebot3_bringup/launch/robot.launch.py`](https://github.com/ROBOTIS-GIT/turtlebot3/blob/c5b08c4e58327617071a9438c8dca7d289fe480a/turtlebot3_bringup/launch/robot.launch.py)。
+
+## 工程实践
+
+先按底盘和 ROS 2 发行版选择 bringup 配置，随后核对串口、TF 和上层导航节点。
+
+## 局限
+
+Burger、Waffle 和附加传感器的硬件结构、话题和参数可能不同。迁移配置时检查型号文档。
+
 ## 关联页面
 
 - [ROBOTIS 组织 hub](./robotis.md)
@@ -67,6 +97,8 @@ flowchart LR
 - [ROBOTIS eManual 下载中心](https://en.robotis.com/service/downloadpage.php?ca_id=7070)（硬件图纸与固件，以官网为准）
 
 ## 参考来源
+
+- [ROBOTIS TurtleBot3](../../sources/repos/turtlebot3-robotis.md)
 
 - [wechat_jixie_robot_open_source_treasury_issue01_10_robots.md](../../sources/blogs/wechat_jixie_robot_open_source_treasury_issue01_10_robots.md)
 - [sources/repos/robotis-git.md](../../sources/repos/robotis-git.md)

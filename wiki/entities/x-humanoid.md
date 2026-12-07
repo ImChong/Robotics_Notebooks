@@ -2,7 +2,7 @@
 type: entity
 tags: [humanoid, open-source, x-humanoid, tienkung, vla, robomind, sim2real, hardware]
 status: complete
-updated: 2026-10-24
+updated: 2026-12-07
 related:
   - ./tienkung-humanoid-open-source.md
   - ./open-source-humanoid-hardware.md
@@ -25,6 +25,8 @@ sources:
   - ../../sources/papers/dpl_arxiv_2510_07152.md
   - ../../sources/papers/solo_arxiv_2608_26583.md
 summary: "北京人形机器人创新中心（X-Humanoid）：官网 + 天工造物开源社区 + Open-X-Humanoid 三入口；天工本体开源、RoboMIND 数据、TienKung-Lab RL、HEX/XR-1/Pelican 模型栈。"
+original:
+  - ../../sources/sites/x-humanoid.md
 ---
 
 # X-Humanoid（北京人形机器人创新中心）
@@ -136,7 +138,29 @@ flowchart TB
 |------|------|------|
 | BICMap | [BICMap](https://github.com/Open-X-Humanoid/BICMap)、[文档](https://bicmap.x-humanoid-cloud.com/) | WebGL SLAM/点云/导航可视化；npm `@x-humanoid-cloud/bic-map` |
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as train.py
+  participant B as Isaac Lab
+  participant C as 任务注册与配置
+  participant D as RSL-RL runner
+  A->>B: 创建仿真应用
+  A->>C: 按任务名取得环境及 agent 配置
+  A->>B: 构建并包装腿式训练环境
+  A->>D: 装配 runner
+  D->>B: learn 采样环境交互并更新策略
+```
+
+以 X-Humanoid 发布的 TienKung-Lab 训练入口为例。
+
+> 核对依据（2026-12-07）：[`Open-X-Humanoid/TienKung-Lab@e09a70b6`](https://github.com/Open-X-Humanoid/TienKung-Lab/tree/e09a70b6b5144ba5d2dca64f891cb093a0c15ee0) 的 [`README.md`](https://github.com/Open-X-Humanoid/TienKung-Lab/blob/e09a70b6b5144ba5d2dca64f891cb093a0c15ee0/README.md)、[`legged_lab/scripts/train.py`](https://github.com/Open-X-Humanoid/TienKung-Lab/blob/e09a70b6b5144ba5d2dca64f891cb093a0c15ee0/legged_lab/scripts/train.py)。
+
 ## 工程实践
+
+按所持型号分别核对 Lite / Pro 的 URDF、STEP 和 SDK。TienKung-Lab 的动作可视化文件与 AMP 专家文件字段不同，只把后者配置给训练入口；MuJoCo 跨仿真复验不能代替真机验证。
 
 1. **先定入口再下钻**：要规格与手册 → 社区文档中心 / `TienKung_Docs`；要训练代码 → `Open-X-Humanoid`；要品牌叙事 → 官网。不要只收藏微信转载网盘。
 2. **运控最小路径**：按 TienKung-Lab README 安装 Isaac Lab → `pip install -e .` → `train.py --task=walk`；Sim2Sim 与真机见同仓 TODO / [Deploy_Tienkung](https://github.com/Open-X-Humanoid/Deploy_Tienkung)。

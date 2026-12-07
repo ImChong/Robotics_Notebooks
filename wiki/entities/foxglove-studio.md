@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [sim2real, tooling, deployment, hmi-opensource-table, repo, linux-foundation]
-status: draft
-updated: 2026-08-10
+status: complete
+updated: 2026-12-07
 summary: "Foxglove：汇集实时话题、MCAP日志、三维场景和自定义面板，用于远程观察机器人状态与复盘异常；统一数据视图有助于把策略输出、传感器时序和安全事件放到同一时间轴上。"
 related:
   - ../concepts/sim2real.md
@@ -14,6 +14,8 @@ related:
 sources:
   - ../../sources/repos/foxglove-studio.md
   - ../../sources/repos/humanoid-motion-intelligence.md
+original:
+  - ../../sources/repos/foxglove-studio.md
 ---
 
 # Foxglove
@@ -65,12 +67,18 @@ flowchart LR
 
 具体模块边界以官方文档为准；本页不替代 README。
 
+## 源码运行时序图
+
+**不适用**。官方 Studio 默认分支和唯一公开的 v2.9.0 标签均指向同一 README 快照，其中只提供安装、文档和支持链接。该版本未附 desktop 应用源码。
+
+> 核对依据（2026-12-07）：[`foxglove/studio@a8a589b8`](https://github.com/foxglove/studio/tree/a8a589b801d1ad04915f4f22868989e222668f5e) 的 [`README.md`](https://github.com/foxglove/studio/blob/a8a589b801d1ad04915f4f22868989e222668f5e/README.md)。
+
 ## 工程实践
 
-1. **先核入口类型**：若是 GitHub/Gitee 仓库，从 README 的安装、训练与部署章节入手；若是项目页/论文，先确认是否已挂代码或权重。
+1. **分开回放与实时链路**：先用本地 MCAP 核对话题、消息时间和 TF，再视网络与权限选择直连 Foxglove Bridge 或经平台的远程访问。ROS 2 旧 db3 缺少消息定义时，按官方文档先转自包含 MCAP。
 2. **对齐本体与接口**：人形项目需核对关节顺序、控制频率、观测契约与仿真后端（Isaac / MuJoCo 等）是否与本机栈一致。
 3. **按主表定位做消融**：主表强调的可分拆实验切口（例如只换重定向约束、只换部署层）应优先验证，避免一上来全链路重训。
-4. **记录开源边界**：若仅有权重、Sim2Sim 或说明文档，不要假设训练管线可复现。
+4. **区分产品文档和源码**：Studio 当前公开仓核对的是安装与支持说明，不是桌面应用实现；不要以桥接组件可用推断整个桌面端可从当前公开仓构建。
 
 | 检查项 | 建议 |
 |--------|------|

@@ -2,7 +2,7 @@
 type: entity
 tags: [robotis, ai-worker, physical-ai, ros2, humanoid, ffw, teleoperation, open-source]
 status: complete
-updated: 2026-09-28
+updated: 2026-12-07
 summary: "ROBOTIS AI Worker（FFW）官方 ROS 2 包 ai_worker：描述、bringup、导航、遥操作与 Docker；对接 Physical AI Tools / cyclo_lab / MuJoCo；可选 Isaac ROS cuMotion 碰撞感知双臂规划（cyclo_solution）。"
 related:
   - ./robotis-ai-worker-isaac-cumotion.md
@@ -22,6 +22,8 @@ sources:
   - ../../sources/repos/ai_worker.md
   - ../../sources/sites/robotis_aiworker_isaac_cumotion_technical_story.md
   - ../../sources/blogs/wechat_human_five_robotis_humanoid_skills_nvidia_stack_2026-09-28.md
+original:
+  - ../../sources/repos/ai_worker.md
 ---
 
 # ROBOTIS AI Worker（ai_worker）
@@ -73,6 +75,26 @@ flowchart LR
   LAB -->|Sim2Real DDS / 策略| AW
   INT --> AW
 ```
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as ROS 2 launch
+  participant B as Gazebo
+  participant C as 状态发布器
+  participant D as ros2_control spawner
+  participant E as 消息桥
+  A->>B: 包含 Gazebo launch 并生成模型
+  A->>C: 用机器人描述启动 robot_state_publisher
+  A->>D: 启动关节状态及机器人控制器
+  A->>E: 配置 Gazebo 与 ROS 2 桥接
+```
+
+以 AI Worker 的 SG2 Gazebo launch 为例。
+
+> 核对依据（2026-12-07）：[`ROBOTIS-GIT/ai_worker@d243ae12`](https://github.com/ROBOTIS-GIT/ai_worker/tree/d243ae12c2b83f94803cfa7bb0b9d2c57efeefb9) 的 [`README.md`](https://github.com/ROBOTIS-GIT/ai_worker/blob/d243ae12c2b83f94803cfa7bb0b9d2c57efeefb9/README.md)、[`ffw_bringup/launch/ffw_sg2_follower_ai_gazebo.launch.py`](https://github.com/ROBOTIS-GIT/ai_worker/blob/d243ae12c2b83f94803cfa7bb0b9d2c57efeefb9/ffw_bringup/launch/ffw_sg2_follower_ai_gazebo.launch.py)。
 
 ## 工程实践
 

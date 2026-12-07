@@ -2,7 +2,7 @@
 type: method
 tags: [robotics, motion-retargeting, humanoid, trajectory-optimization, contact-implicit, multiple-shooting, contact-rich, sim2real, caltech, depaul]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-07
 related:
   - ../entities/paper-shooting-for-contact.md
   - ../concepts/motion-retargeting.md
@@ -21,6 +21,8 @@ sources:
   - ../../sources/sites/shooting-for-contact-github-io.md
   - ../../sources/repos/shooting-for-contact.md
 summary: "DSMS：用可微仿真器离散转移作多重打靶 NLP 动力学，接触隐式解析，把运动学参考转为全身动力学可行轨迹并支持任意路径约束；开源于 sesteban951/shooting-for-contact。"
+original:
+  - ../../sources/papers/shooting_for_contact_arxiv_2608_03116.md
 ---
 
 # DSMS（接触隐式直接仿真多重打靶）
@@ -87,6 +89,26 @@ flowchart LR
   ipopt --> feas[动力学可行轨迹]
   feas --> rl[Motion-imitation / 命令策略]
 ```
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as G1 squat 入口
+  participant B as 配置及机器人模型
+  participant C as 多重打靶求解器
+  participant D as 仿真器
+  A->>B: 加载机器人、目标与时间跨度
+  A->>C: 组装优化问题并求解
+  C->>A: 交付当前可用控制
+  A->>D: 执行当前步并更新状态
+  D->>A: 返回用于再求解的状态
+```
+
+以 Shooting for Contact 的 G1 下蹲 MPC 示例为例。
+
+> 核对依据（2026-12-07）：[`sesteban951/shooting-for-contact@8b1bd4c5`](https://github.com/sesteban951/shooting-for-contact/tree/8b1bd4c5faaa4ac45a3dc1a3371e025f825e567f) 的 [`README.md`](https://github.com/sesteban951/shooting-for-contact/blob/8b1bd4c5faaa4ac45a3dc1a3371e025f825e567f/README.md)、[`examples/g1_squat_mpc/g1_squat_mpc.py`](https://github.com/sesteban951/shooting-for-contact/blob/8b1bd4c5faaa4ac45a3dc1a3371e025f825e567f/examples/g1_squat_mpc/g1_squat_mpc.py)。
 
 ## 工程实践
 

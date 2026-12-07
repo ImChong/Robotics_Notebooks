@@ -8,7 +8,7 @@ tags:
   - software-engineering
   - control-theory
 status: complete
-updated: 2026-10-09
+updated: 2026-12-07
 related:
   - ./superpowers-obra.md
   - ./mattpocock-skills.md
@@ -25,6 +25,8 @@ sources:
   - ../../sources/repos/humanlayer-skills.md
   - ../../sources/blogs/humanlayer-show-me-skill.md
 summary: "humanlayer/skills 是 HumanLayer 公开的 Claude Code 技能插件集：用 <important if> 提升 harness 指令遵从、React 类型收窄与可视化讲解，并把控制论的 sensor–controller–actuator 隐喻落成可本地运行、GitHub Actions 调度的迭代代理维护环。"
+original:
+  - ../../sources/repos/humanlayer-skills.md
 ---
 
 # HumanLayer Skills
@@ -51,7 +53,7 @@ summary: "humanlayer/skills 是 HumanLayer 公开的 Claude Code 技能插件集
 - **与 Superpowers / mattpocock 的分工：** [Superpowers](superpowers-obra.md) 强调 **单次交付管线**（brainstorm → worktree → TDD → 评审）；[mattpocock/skills](mattpocock-skills.md) 强调 **日常对齐与反馈环**；HumanLayer 更聚焦 **把重复维护任务托管给定时 agent**，并用 PR 标签 **限流未审 PR**（默认每 loop 最多 1 个 open PR）。
 - **对本仓库 harness 的直接价值：** [AGENTS.md](../../AGENTS.md) 与 Claude Code 的 `CLAUDE.md` 同构；`improve-claude-md` 的 `<important if>` 模式可降低「长规约被模型整体忽略」的风险——对 ingest、派生文件同步、截图验证等 **条件触发** 段落尤其有用。
 
-## 核心结构
+## 核心原理
 
 | 层次 | 内容 |
 |------|------|
@@ -88,6 +90,12 @@ flowchart TD
 | `design-control-loop` | 需要按仓库定制维护闭环 | 本地 sensor/controller 脚本 + actuator skill + GHA |
 | `show-me` | 需要快速可视化架构或数据流 | 图/树/HTML，少叙述 |
 
+## 源码运行时序图
+
+**不适用**。本页核心是面向宿主的技能提示与参考示例。以 improve-claude-md 为例，其主体是 SKILL.md 指令，仓内测试和脚手架不构成技能套件的独立运行时。
+
+> 核对依据（2026-12-07）：[`humanlayer/skills@4d69d20f`](https://github.com/humanlayer/skills/tree/4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329) 的 [`README.md`](https://github.com/humanlayer/skills/blob/4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329/README.md)、[`plugins/improve-claude-md/skills/improve-claude-md/SKILL.md`](https://github.com/humanlayer/skills/blob/4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329/plugins/improve-claude-md/skills/improve-claude-md/SKILL.md)。
+
 ## 常见误区或局限
 
 - **误区：stars 高 = 适合机器人仿真栈开箱即用。** 技能正文与示例偏 **Web/TS 工程** 与 **GHA**；迁移到 Isaac / MuJoCo / ROS 时需重写 sensor（如 `make lint`、仿真回归）与 validation 命令。
@@ -98,6 +106,10 @@ flowchart TD
 ## show-me：把解释转成图示
 
 HumanLayer 的 [配套文章](../../sources/blogs/humanlayer-show-me-skill.md) 说明，`show-me` 的关键不是固定采用一种画法，而是先识别读者要理解的关系，再选择简短、聚焦的表示：调用顺序用栈/序列图，组件或目录关系用树，布局/交互概念可用 HTML mockup。它可输出静态 Mermaid，也可生成 HTML artifact；图表应服务解释，不应成为装饰。它属于提示型 Skill，不能代替实际运行与视觉/无障碍验收。
+
+## 工程实践
+
+用具体技能的 SKILL.md 核对宿主约定、作用范围和输出，再决定是否采用参考模板。
 
 ## 关联页面
 

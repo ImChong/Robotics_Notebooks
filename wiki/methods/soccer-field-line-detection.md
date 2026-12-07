@@ -2,7 +2,7 @@
 type: method
 tags: [computer-vision, soccer, perception, yolo, geometry, humanoid, robocup]
 status: complete
-updated: 2026-09-05
+updated: 2026-12-07
 related:
   - ../queries/robot-perception-stack-selection-loop.md
   - ../methods/object-detection.md
@@ -24,6 +24,8 @@ sources:
   - ../../sources/repos/roboflow_sports.md
   - ../../sources/repos/tennis-vision.md
 summary: "球门与足球场线交点检测：YOLO 检球/门 + 线几何或关键点回归得到场地结构特征，为线匹配定位供观测；课程 6.4 与 YOLO11 实践。"
+original:
+  - ../../sources/repos/roboflow_sports.md
 ---
 
 # 足球场线与球门检测
@@ -92,6 +94,27 @@ flowchart TB
 | T | 三向 | 禁区/中线常见 |
 | X | 交叉 | 较少但很强 |
 | 圆弧近似 | 中圈 | 需专门模型 |
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as run_pitch_detection
+  participant B as 视频帧迭代器
+  participant C as YOLO pitch 模型
+  participant D as VertexLabelAnnotator
+  A->>B: 构建逐帧输入源
+  B->>A: 提供当前视频帧
+  A->>C: 执行点位预测
+  C->>A: 返回 Ultralytics 结果
+  A->>A: 转成监督库 KeyPoints
+  A->>D: 按点位和配置标签标注帧
+```
+
+以 Roboflow Sports 的球场点位检测示例为例。
+
+> 核对依据（2026-12-07）：[`roboflow/sports@e9335901`](https://github.com/roboflow/sports/tree/e93359011b2b968a5ef0465613bf6a34f098c885) 的 [`README.md`](https://github.com/roboflow/sports/blob/e93359011b2b968a5ef0465613bf6a34f098c885/README.md)、[`examples/soccer/main.py`](https://github.com/roboflow/sports/blob/e93359011b2b968a5ef0465613bf6a34f098c885/examples/soccer/main.py)。
 
 ## 工程实践
 

@@ -12,6 +12,8 @@
 - **一句话说明：** NVIDIA Brev 官方 CLI：在终端创建/管理多云 GPU 实例、`brev login`/`brev create`/`brev ls`，并内置供编码 agent 使用的 **agent-skill**（自然语言管理 GPU）。
 - **代码：** https://github.com/brevdev/brev-cli（**已开源** MIT）
 - **沉淀到 wiki：** [`wiki/entities/nvidia-brev.md`](../../wiki/entities/nvidia-brev.md)
+- **核对范围：** 2026-12-07，版本 `40209e37`。通读官方 Brev CLI README 的平台安装、账号初始化、实例命令与文档入口，并核对 main.go 的命令分派。
+- **通读：** 已完成
 
 ---
 

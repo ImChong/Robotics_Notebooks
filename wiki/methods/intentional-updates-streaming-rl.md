@@ -3,7 +3,7 @@ type: method
 tags: [rl, streaming-rl, optimization, td-learning, policy-gradient, eligibility-traces]
 status: complete
 date: 2026-05-10
-updated: 2026-09-15
+updated: 2026-12-07
 related:
   - ./reinforcement-learning.md
   - ./policy-optimization.md
@@ -17,6 +17,8 @@ sources:
   - ../../sources/papers/intentional_streaming_rl.md
   - ../../sources/repos/intentional_rl.md
 summary: "意图更新（Intentional Updates）在 batch=1、无 replay 的流式深度 RL 中，用输出空间上的目标变化反解每步步长，稳定 Intentional TD/Q 与策略梯度，常与带 replay 的基线性能接近。"
+original:
+  - ../../sources/papers/intentional_streaming_rl.md
 ---
 
 # Intentional Updates for Streaming RL（意图更新与流式强化学习）
@@ -110,6 +112,25 @@ flowchart LR
 
 与 [LWD](./lwd.md) 等 **offline-to-online** 框架不同：LWD 仍依赖（车队级）replay；本文聚焦 **完全不存 transition** 的极端流式设定，解决的是优化器层面的每步尺度问题，而不是数据飞轮工程。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as 环境
+  participant B as Intentional Actor-Critic
+  participant C as 优化器
+  participant D as 策略参数
+  A->>B: 提供单步转移与奖励
+  B->>B: 从当前样本计算 TD 更新与策略反馈
+  B->>C: 提交当前梯度与更新幅度约束
+  C->>D: 更新参数供下一次在线决策
+```
+
+以 Intentional Actor-Critic 的流式更新为例。
+
+> 核对依据（2026-12-07）：[`sharifnassab/Intentional_RL@e86e26fd`](https://github.com/sharifnassab/Intentional_RL/tree/e86e26fd8613ac212e9a52c3fed8a01d0a31f685) 的 [`README.md`](https://github.com/sharifnassab/Intentional_RL/blob/e86e26fd8613ac212e9a52c3fed8a01d0a31f685/README.md)、[`intentional_ac.py`](https://github.com/sharifnassab/Intentional_RL/blob/e86e26fd8613ac212e9a52c3fed8a01d0a31f685/intentional_ac.py)、[`optimizer.py`](https://github.com/sharifnassab/Intentional_RL/blob/e86e26fd8613ac212e9a52c3fed8a01d0a31f685/optimizer.py)。
+
 ## 常见误区
 
 - **误区：意图更新替换了 TD 或策略梯度的方向。** 实际上只替换**标量步长**；方向仍由半梯度 TD、likelihood-ratio PG、trace 与 RMSProp 预条件决定。
@@ -120,6 +141,14 @@ flowchart LR
 - **仿真主训**：多数团队仍用并行环境与 replay；意图更新不是默认替换项，而是 **流式 / 极低内存 / 理论对照** 场景的工具箱。
 - **边部署边学**：若系统约束禁止存 replay（隐私、存储、硬实时），可参考该线的**步长构造**与 **clip + 对角预条件** 实践。
 - **与 Sim2Real**：不直接解决域隙，但降低「单步更新炸掉价值/策略头」的风险，有利于长程在线微调稳定性（需与任务层保守探索与安全滤波配合）。
+
+## 工程实践
+
+验证流式设定时记录每次环境交互和每次参数更新，分别报告样本效率和计算开销。
+
+## 局限
+
+论文中的流式设置和辅助归一化影响结果。把算法用于机器人数据前，需要核对观测、奖励与控制频率的变化。
 
 ## 参考来源
 

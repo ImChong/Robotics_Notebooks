@@ -2,7 +2,7 @@
 type: entity
 tags: [hardware, actuator, motor-control, foc, bldc, open-source, vesc]
 status: complete
-updated: 2026-11-29
+updated: 2026-12-07
 related:
   - ../comparisons/open-source-qdd-actuator-projects.md
   - ./opentorque-actuator.md
@@ -65,6 +65,26 @@ flowchart LR
 
 - 固件侧：多电机模式、电流/速度/位置类控制、丰富传感器与通信选项（以当前文档为准）。
 - 硬件侧：从早期自研 ESC 演进到多代功率板；适合精读母线电容、分流采样与功率环路布局。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as main.c
+  participant B as mc_interface
+  participant C as FOC 驱动
+  participant D as 采样和 PWM
+  A->>B: 配置电机接口
+  B->>C: 按电机类型启动 FOC
+  D->>C: 提供同步反馈采样
+  C->>C: 执行 FOC 控制
+  C->>D: 更新 PWM 输出
+```
+
+以 VESC FOC 初始化及控制边界为例。
+
+> 核对依据（2026-12-07）：[`vedderb/bldc@fac9bbe9`](https://github.com/vedderb/bldc/tree/fac9bbe9ae3473e1548ba99b3806b00cc237e585) 的 [`README.md`](https://github.com/vedderb/bldc/blob/fac9bbe9ae3473e1548ba99b3806b00cc237e585/README.md)、[`main.c`](https://github.com/vedderb/bldc/blob/fac9bbe9ae3473e1548ba99b3806b00cc237e585/main.c)、[`motor/mc_interface.c`](https://github.com/vedderb/bldc/blob/fac9bbe9ae3473e1548ba99b3806b00cc237e585/motor/mc_interface.c)、[`motor/mcpwm_foc.c`](https://github.com/vedderb/bldc/blob/fac9bbe9ae3473e1548ba99b3806b00cc237e585/motor/mcpwm_foc.c)。
 
 ## 工程实践
 

@@ -8,7 +8,7 @@ tags:
   - agent-infrastructure
   - vercel
 status: complete
-updated: 2026-10-07
+updated: 2026-12-07
 related:
   - ./vercel-agent-browser-skill.md
   - ./anthropic-frontend-design-skill.md
@@ -27,6 +27,8 @@ sources:
   - ../../sources/repos/vercel-labs-skills.md
   - ../../sources/sites/skills-sh-find-skills.md
 summary: "find-skills 是 vercel-labs/skills CLI 内置的元技能：当用户寻找可安装能力时，引导查 skills.sh 排行榜、npx skills find，并按安装量与来源声誉验证后再推荐 npx skills add。"
+original:
+  - ../../sources/repos/vercel-labs-skills.md
 ---
 
 # find-skills（Vercel Labs 元技能）
@@ -51,7 +53,7 @@ summary: "find-skills 是 vercel-labs/skills CLI 内置的元技能：当用户�
 - **与 Karpathy Wiki 对照：** [LLM Wiki](../concepts/llm-wiki-karpathy.md) 解决 **知识编译进 wiki**；skills 解决 **工程习惯编译进 SKILL.md** — find-skills 解决 **第三层：如何发现他人已编译的技能**。
 - **维护本库时：** ingest 新工具、前端清单、浏览器验证（[agent-browser](vercel-agent-browser-skill.md)）前，可先 `npx skills find <query>` 避免重复造 skill。
 
-## 核心结构
+## 核心原理
 
 | 步骤 | 行为 |
 |------|------|
@@ -78,11 +80,36 @@ flowchart TD
   I -->|否| END[结束]
 ```
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as 用户
+  participant B as skills CLI
+  participant C as runSearchPrompt
+  participant D as 技能索引
+  A->>B: 运行 skills find
+  B->>C: 分派交互式查找
+  A->>C: 输入并更新搜索词
+  C->>D: 提交查询
+  D->>C: 交付可选技能
+  A->>C: 选择条目或退出
+```
+
+以技能内引用的交互式查找命令为例，图截至用户确认选项。
+
+> 核对依据（2026-12-07）：[`vercel-labs/skills@fc1cc73b`](https://github.com/vercel-labs/skills/tree/fc1cc73bceaeba2ffa1d1d8f8a0096663f504c6b) 的 [`README.md`](https://github.com/vercel-labs/skills/blob/fc1cc73bceaeba2ffa1d1d8f8a0096663f504c6b/README.md)、[`skills/find-skills/SKILL.md`](https://github.com/vercel-labs/skills/blob/fc1cc73bceaeba2ffa1d1d8f8a0096663f504c6b/skills/find-skills/SKILL.md)、[`src/cli.ts`](https://github.com/vercel-labs/skills/blob/fc1cc73bceaeba2ffa1d1d8f8a0096663f504c6b/src/cli.ts)、[`src/commands/find.ts`](https://github.com/vercel-labs/skills/blob/fc1cc73bceaeba2ffa1d1d8f8a0096663f504c6b/src/commands/find.ts)。
+
 ## 常见误区或局限
 
 - **误区：find 结果等于安全。** 技能是 **提示级规约**，仍须读 SKILL 来源与仓库许可；高 installs 降低风险但不等于审计通过。
 - **误区：替代具体领域 skill。** find-skills 不教 React/机器人仿真；只找已有包。
 - **局限：** 排行榜与索引以 skills.sh 为准；私有 Git 技能需 `skills add` 凭据流程（见 vercel-labs/skills README）。
+
+## 工程实践
+
+先查看搜索结果的来源仓和技能名，再按目标宿主确认安装范围和是否需要固定版本。
 
 ## 关联页面
 

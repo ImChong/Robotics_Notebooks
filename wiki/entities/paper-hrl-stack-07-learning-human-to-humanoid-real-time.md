@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, rl, motion-control, body-system-stack, cmu]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 arxiv: "2403.04436"
 venue: curated
 summary: "H2O 的完整名字是 Human-to-Humanoid。它要解决的问题很直接：能不能让一个人通过自己的身体动作，实时驱动一个人形机器人做全身动作，而不是只控制手臂或轮式底盘。"
@@ -13,11 +13,14 @@ related:
   - ../overview/awesome-physical-ai-technology-map.md
   - ./awesome-physical-ai-natnew.md
 sources:
+  - ../../sources/repos/human2humanoid-lecar.md
   - ../../sources/papers/humanoid_rl_stack_07_learning_human_to_humanoid_real_time_whole_body.md
   - ../../sources/papers/humanoid_rl_stack_42_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_rl_motion_survey.md
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
+original:
+  - ../../sources/papers/humanoid_rl_stack_07_learning_human_to_humanoid_real_time_whole_body.md
 ---
 
 # Learning Human-to-Humanoid Real-Time Whole-Body Teleoperation
@@ -104,6 +107,26 @@ H2O 的完整名字是 Human-to-Humanoid。它要解决的问题很直接：能�
 - 在同栈里的位置很清楚：HumanX / HDMI 解决「从人类视频生产可训练交互技能」，H2O 更进一步把这条转换做成 **实时系统**。
 - 边界：重定向 / 遥操作不是训练前脚本，参考质量上限往往早于 RL 策略决定；本页为策展编译，量化 benchmark 与实机指标以原文 / 项目页为准。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as train_hydra.py
+  participant B as Hydra 配置
+  participant C as H1 模拟环境
+  participant D as 学习 runner
+  A->>B: 组合 config_teleop 和任务覆盖
+  A->>C: 据任务配置创建环境
+  A->>D: 创建并配置训练器
+  D->>C: 采样动作并读取训练观测
+  D->>D: 用 rollout 进行策略更新
+```
+
+以论文团队公开的 OmniH2O 教师训练入口为例。
+
+> 核对依据（2026-12-07）：[`LeCAR-Lab/human2humanoid@750f1fa0`](https://github.com/LeCAR-Lab/human2humanoid/tree/750f1fa052641f0fde43669d50cb4e407dabe6c8) 的 [`README.md`](https://github.com/LeCAR-Lab/human2humanoid/blob/750f1fa052641f0fde43669d50cb4e407dabe6c8/README.md)、[`legged_gym/legged_gym/scripts/train_hydra.py`](https://github.com/LeCAR-Lab/human2humanoid/blob/750f1fa052641f0fde43669d50cb4e407dabe6c8/legged_gym/legged_gym/scripts/train_hydra.py)。
+
 ## 常见误区
 
 1. 重定向/遥操作不是「训练前脚本」——参考质量上限往往 **早于** RL 策略决定。
@@ -120,12 +143,22 @@ H2O 的完整名字是 Human-to-Humanoid。它要解决的问题很直接：能�
 - 语音高层 locomotion（非全身动捕）对照：[Immersive Social VR+LLM](./paper-immersive-social-vr-llm-humanoids.md)
 - 原始 source：[humanoid_rl_stack_07_learning_human_to_humanoid_real_time_whole_body.md](../../sources/papers/humanoid_rl_stack_07_learning_human_to_humanoid_real_time_whole_body.md)
 
+## 工程实践
+
+区分教师可用的特权观测与学生上线后可用的传感器状态，记录使用了哪套 checkpoint 与目标轨迹。
+
+## 局限
+
+论文的实机迁移依赖演示、动作重定向和本体的观测接口。推广到其他机器人需要复查这些条件。
+
 ## 关联页面
 
 - [模仿学习](../methods/imitation-learning.md)：对照示范数据与策略训练。
 - [GMR 动作重定向](../methods/motion-retargeting-gmr.md)：对照跨本体运动映射。
 
 ## 参考来源
+
+- [OmniH2O 官方实现](../../sources/repos/human2humanoid-lecar.md)
 
 - [humanoid_rl_stack_07_learning_human_to_humanoid_real_time_whole_body.md](../../sources/papers/humanoid_rl_stack_07_learning_human_to_humanoid_real_time_whole_body.md) — 42 篇栈策展摘录
 - [humanoid_rl_stack_42_catalog.md](../../sources/papers/humanoid_rl_stack_42_catalog.md) — 总表

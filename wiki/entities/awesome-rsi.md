@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-list, recursive-self-improvement, llm-agents, agent-harness, self-evolution, benchmarks]
 status: complete
-updated: 2026-10-17
+updated: 2026-12-07
 original:
   - ../../sources/repos/awesome-rsi.md
 related:
@@ -81,6 +81,12 @@ flowchart LR
 | 最小实验环 / 训练脚本自改 | [karpathy/autoresearch](./karpathy-autoresearch.md) |
 | Harness 效率再 scale | [SoL-Pi](./sol-pi.md) |
 | 宏观 RSI 与具身跟随 | [递归自改进](../concepts/recursive-self-improvement.md) · [四层×五次 query](../queries/rsi-four-tier-five-pushes.md) |
+
+## 源码运行时序图
+
+**不适用**。Awesome-RSI 组织论文与基准，仓内用于策展和站点构建的脚本与论文中的机器人自改进实现各自独立。
+
+> 核对依据（2026-12-07）：[`Prism-Shadow/awesome-rsi@dd0d9634`](https://github.com/Prism-Shadow/awesome-rsi/tree/dd0d96347df7b04bf54b9a3706a34ad86a4d8398) 的 [`README.md`](https://github.com/Prism-Shadow/awesome-rsi/blob/dd0d96347df7b04bf54b9a3706a34ad86a4d8398/README.md)。
 
 ## 常见误区或局限
 - **清单滞后**：awesome 依赖社区 PR；以 arXiv / 官方仓为准。

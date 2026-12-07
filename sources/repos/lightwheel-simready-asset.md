@@ -10,6 +10,8 @@
 - **入库日期：** 2026-09-06（2026-10-10 依 raw README 补核）
 - **一句话说明：** 光轮智能 开源项目 Lightwheel-simready-asset（本体模型资产），见 [国内具身开源全景](../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md)。
 - **沉淀到 wiki：** [`wiki/entities/cn-os-lightwheel-simready-asset.md`](../../wiki/entities/cn-os-lightwheel-simready-asset.md)；所属体系 [`wiki/entities/lightwheel-simready.md`](../../wiki/entities/lightwheel-simready.md)
+- **核对范围：** 2026-12-07，版本 `c5f0feec`。通读官方 README 的资产分类、USD 规格、许可、交互与下载说明，核查默认分支的文件清单。
+- **通读：** 已完成
 
 ## 开源状态
 

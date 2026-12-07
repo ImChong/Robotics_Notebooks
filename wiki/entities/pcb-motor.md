@@ -2,7 +2,7 @@
 type: entity
 tags: [hardware, motor, axial-flux, pcb, open-source, kicad, pmsm, bldc]
 status: complete
-updated: 2026-11-16
+updated: 2026-12-07
 related:
   - ../comparisons/open-source-torque-motor-em-design.md
   - ./axfluxmdo.md
@@ -71,6 +71,12 @@ flowchart LR
 ```
 
 轴向磁通主磁路穿过气隙沿轴向闭合；力矩半径由 PCB 外径决定，适合扁薄包络，但铜截面与散热路径不同于槽满率漆包线电机。
+
+## 源码运行时序图
+
+**不适用**。项目提供 PCB 电机拓扑、绕组和转子的设计资料，当前树中未提供控制固件或仿真源码入口。
+
+> 核对依据（2026-12-07）：[`ziteh/pcb-motor@dafc018e`](https://github.com/ziteh/pcb-motor/tree/dafc018e6b77dd2d10211f0d1bc417b4f86c06b2) 的 [`README.md`](https://github.com/ziteh/pcb-motor/blob/dafc018e6b77dd2d10211f0d1bc417b4f86c06b2/README.md)。
 
 ## 工程实践
 

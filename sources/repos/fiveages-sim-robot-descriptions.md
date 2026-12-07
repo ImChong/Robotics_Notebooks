@@ -14,6 +14,7 @@
 - **开源状态：** **已开源、可克隆**（需 `--recursive`）。下游 [arms_ros2_control](https://github.com/fiveages-sim/arms_ros2_control)、[robot_usds](https://github.com/fiveages-sim/robot_usds) 亦 Apache-2.0 公开。**G2 子模块未公开。**
 - **沉淀到 wiki：** [fiveages-sim robot_descriptions](../../wiki/entities/fiveages-sim-robot-descriptions.md)
 - **选型对照：** [机器人描述目录选型](../../wiki/comparisons/robot-description-catalogs.md)
+- **通读：** 已完成
 
 ## 步骤 2.5：源码开放核查
 
@@ -51,3 +52,7 @@
 - [URDF](../../wiki/concepts/urdf-robot-description.md)
 - [Isaac Sim](../../wiki/entities/isaac-sim.md)
 - [robot_descriptions.py](../../wiki/entities/robot-descriptions-py.md)
+
+## 2026-12-07 一手资料复核
+
+通读官方 README 的获取入口、分类、子模块和姊妹仓，并对照 [.gitmodules](https://github.com/fiveages-sim/robot_descriptions/blob/bd491829961a8562306515001103af3b3737fbc7/.gitmodules)。父仓固定子模块提交；维护者文档的 --remote 用于推进版本，不适合不加记录的复现。当前配置有独立 quadruped、Galbot、FiveAges W 系列组件；Agibot G2 私有，不影响对已公开描述包的独立阅读，但不能声称全量子模块可匿名拉取。

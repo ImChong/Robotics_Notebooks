@@ -14,6 +14,8 @@
 - **一句话说明：** 中国首个聚焦人形机器人核心技术、产品研发与应用生态的创新中心官网；产品叙事分 **本体（天工 / 天轶）**、**智能平台（慧思开物 / WoW / Pelican）**、**数据服务（RoboMIND 等）** 三层，并链到开源社区与 GitHub。
 - **开源状态：** **已开源（多入口）** — 本体 URDF/STEP/SDK/ROS、训练工具链、RL 运控、VLA/VLM、数据集与可视化 SDK 等分散在官网开源页、云端社区与 `Open-X-Humanoid` 组织；以各仓 LICENSE / README 为准。
 - **沉淀到 wiki：** 是 → [`wiki/entities/x-humanoid.md`](../../wiki/entities/x-humanoid.md)
+- **通读：** 已完成
+- **核对范围：** [中心官方开放资源页](https://www.x-humanoid.com/opensource.html)全文及 [TienKung-Lab 维护者 README 全文](https://github.com/Open-X-Humanoid/TienKung-Lab/blob/e09a70b6b5144ba5d2dca64f891cb093a0c15ee0/README.md)；聚焦本体资产和研究工作流，不等于每项关联研究均重跑。
 
 ---
 
@@ -73,3 +75,7 @@
 
 - 升格 [`wiki/entities/x-humanoid.md`](../../wiki/entities/x-humanoid.md)：三入口导航 + 开源栈矩阵 + 与 OpenLoong / 商业平台对照。
 - 交叉更新 [`wiki/entities/tienkung-humanoid-open-source.md`](../../wiki/entities/tienkung-humanoid-open-source.md)、[`wiki/entities/open-source-humanoid-hardware.md`](../../wiki/entities/open-source-humanoid-hardware.md)。
+
+## 2026-12-07 一手资料复核
+
+官方页把 Lite / Pro 的 URDF、STEP 图纸、手册和 SDK 分列，不能把型号间 SDK 等同。TienKung-Lab 的对应版本用 Isaac Sim 4.5.0 / Isaac Lab 2.1.0；GMR 转换后的播放文件含根部位姿及速度，AMP 专家文件则用关节状态和末端位置，二者不可互换。公开 MuJoCo 复验入口与另仓的真机部署是两条验证路径。未运行训练或真机。

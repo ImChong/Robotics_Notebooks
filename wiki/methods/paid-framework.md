@@ -2,7 +2,7 @@
 type: method
 tags: [rl, imitation-learning, perception, soccer, humanoid, unitree-g1]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-07
 related:
   - ../queries/robot-perception-stack-selection-loop.md
   - ../tasks/humanoid-soccer.md
@@ -91,6 +91,26 @@ flowchart LR
 - 高达 90% 以上的稳健踢球成功率。
 - 动态调整踢球方向和力度以射门或传球。
 - 在受到轻微外部扰动时仍能维持平衡并完成动作。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as RSL-RL train
+  participant B as 足球任务配置
+  participant C as 仿真环境
+  participant D as 训练器
+  A->>B: 选择 agent 和足球任务
+  A->>C: 装配带目标及观测的任务环境
+  A->>D: 创建 runner
+  D->>C: 采样足球技能的训练回合
+  D->>D: 按 rollout 更新并保存策略
+```
+
+以 PAiD 对应的 HumanoidSoccer 基础训练命令为例。学生策略和部署另有入口。
+
+> 核对依据（2026-12-07）：[`TeleHuman/HumanoidSoccer@e72e4702`](https://github.com/TeleHuman/HumanoidSoccer/tree/e72e470230047dedaf66df0983f1d0ab746faeb5) 的 [`README.md`](https://github.com/TeleHuman/HumanoidSoccer/blob/e72e470230047dedaf66df0983f1d0ab746faeb5/README.md)、[`scripts/rsl_rl/train.py`](https://github.com/TeleHuman/HumanoidSoccer/blob/e72e470230047dedaf66df0983f1d0ab746faeb5/scripts/rsl_rl/train.py)。
 
 ## 工程实践
 

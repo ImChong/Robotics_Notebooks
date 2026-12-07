@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 arxiv: "2510.13626"
 venue: "2025"
 summary: "RCL Awesome WAM 清单收录（Benchmarks & simulators）；细节以原文 PDF / 项目页为准。"
@@ -14,9 +14,12 @@ related:
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
 sources:
+  - ../../sources/repos/libero-plus-official.md
   - ../../sources/papers/rcl_awesome_wam_2510_13626_libero-plus-in-depth-robustness-analysis.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+original:
+  - ../../sources/papers/rcl_awesome_wam_2510_13626_libero-plus-in-depth-robustness-analysis.md
 ---
 
 # LIBERO-Plus
@@ -98,10 +101,40 @@ RCL Awesome WAM 清单收录（Benchmarks & simulators）；细节以原文 PDF 
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as render_single_task.py
+  participant B as Benchmark 注册表
+  participant C as OffScreenRenderEnv
+  participant D as HDF5 示教
+  participant E as OpenCV
+  A->>B: 按套件名和任务 ID 读取初始状态
+  A->>C: 按 BDDL 初始化并执行空动作
+  C->>A: 返回初始 agentview 图像
+  A->>D: 读取示教最后状态
+  A->>C: 设置结束状态并抓取画面
+  A->>E: 拼图并写入 PNG
+```
+
+以 LIBERO-Plus 的任务渲染验收脚本为例。该路径用于检查任务初末画面，策略基准评测另有步骤。
+
+> 核对依据（2026-12-07）：[`sylvestf/LIBERO-plus@4976dc30`](https://github.com/sylvestf/LIBERO-plus/tree/4976dc30028e805ff8094b55501d532c48fec182) 的 [`README.md`](https://github.com/sylvestf/LIBERO-plus/blob/4976dc30028e805ff8094b55501d532c48fec182/README.md)、[`benchmark_scripts/render_single_task.py`](https://github.com/sylvestf/LIBERO-plus/blob/4976dc30028e805ff8094b55501d532c48fec182/benchmark_scripts/render_single_task.py)、[`libero/libero/envs/env_wrapper.py`](https://github.com/sylvestf/LIBERO-plus/blob/4976dc30028e805ff8094b55501d532c48fec182/libero/libero/envs/env_wrapper.py)。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 工程实践
+
+先用任务渲染脚本检查所选扰动下的初始场景。比较策略分数时保留相同任务和扰动协议。
+
+## 局限
+
+任务渲染只说明环境可以呈现对应初末状态。策略鲁棒性仍要由相同协议的 rollout 评测。
 
 ## 关联页面
 
@@ -110,6 +143,8 @@ RCL Awesome WAM 清单收录（Benchmarks & simulators）；细节以原文 PDF 
 - 方法/任务：[generative-world-models.md](../methods/generative-world-models.md)、[manipulation.md](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [LIBERO-Plus 官方实现](../../sources/repos/libero-plus-official.md)
 
 - [`sources/papers/rcl_awesome_wam_2510_13626_libero-plus-in-depth-robustness-analysis.md`](../../sources/papers/rcl_awesome_wam_2510_13626_libero-plus-in-depth-robustness-analysis.md) — 本条目策展摘录
 - [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — 列表总表

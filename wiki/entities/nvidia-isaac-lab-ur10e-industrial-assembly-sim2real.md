@@ -2,7 +2,7 @@
 type: entity
 tags: [nvidia, isaac-lab, sim2real, manipulation, assembly, ur10e, universal-robots, industreal, isaac-ros, impedance-control, reinforcement-learning]
 status: complete
-updated: 2026-08-30
+updated: 2026-12-07
 original:
   - ../../sources/blogs/nvidia_isaac_lab_ur10e_industrial_assembly_sim2real.md
 related:
@@ -74,6 +74,26 @@ flowchart TD
   end
   sim -->|零样本权重| pol
 ```
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as Isaac Lab 训练命令
+  participant B as UR10e 任务注册
+  participant C as 训练环境
+  participant D as 学习后端
+  A->>B: 解析齿轮装配任务及配置
+  A->>C: 构建装配状态、动作、随机化与奖励
+  A->>D: 调用配置所选学习器
+  D->>C: 采集训练轨迹
+  D->>D: 更新策略并保存训练产物
+```
+
+以 Isaac Lab 的 UR10e 齿轮装配策略训练为例，部署由另一个 ROS 2 管线接入。
+
+> 核对依据（2026-12-07）：[`isaac-sim/IsaacLab@b3948171`](https://github.com/isaac-sim/IsaacLab/tree/b394817136b0411788b3498fe132b548298e7e73) 的 [`docs/source/policy_deployment/02_gear_assembly/gear_assembly_policy.rst`](https://github.com/isaac-sim/IsaacLab/blob/b394817136b0411788b3498fe132b548298e7e73/docs/source/policy_deployment/02_gear_assembly/gear_assembly_policy.rst)、[`source/isaaclab_tasks/isaaclab_tasks/contrib/deploy/gear_assembly/config/ur_10e/__init__.py`](https://github.com/isaac-sim/IsaacLab/blob/b394817136b0411788b3498fe132b548298e7e73/source/isaaclab_tasks/isaaclab_tasks/contrib/deploy/gear_assembly/config/ur_10e/__init__.py)、[`scripts/reinforcement_learning/train.py`](https://github.com/isaac-sim/IsaacLab/blob/b394817136b0411788b3498fe132b548298e7e73/scripts/reinforcement_learning/train.py)。
 
 ## 工程实践
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [entity, tooling, cloud, gpu, nvidia, devops, physical-ai]
 status: complete
-updated: 2026-09-06
+updated: 2026-12-07
 related:
   - ./nvidia-physical-ai-learning.md
   - ./nvidia-getting-started-isaac-lab.md
@@ -17,6 +17,8 @@ sources:
   - ../../sources/repos/brev_cli.md
   - ../../sources/repos/isaac_launchable.md
 summary: "NVIDIA Brev 是跨云商的 GPU 开发平台：预配置驱动/CUDA/Docker/Jupyter 实例、Launchables 一键环境、VS Code SSH 与 brev CLI；Isaac Launchable / COMPASS 等 Physical AI 教程的无本地 GPU 入口。"
+original:
+  - ../../sources/repos/brev_cli.md
 ---
 
 # NVIDIA Brev
@@ -45,7 +47,7 @@ summary: "NVIDIA Brev 是跨云商的 GPU 开发平台：预配置驱动/CUDA/Do
 - **COMPASS 等重栈友好：** [COMPASS](./compass.md) Docker + Isaac Lab 3.0 beta 可在 Brev 大显存实例上跑 smoke test 与残差 RL，避免本机驱动/容器摩擦。
 - **Agent 可编程：** [brev-cli](https://github.com/brevdev/brev-cli) 提供 **`brev agent-skill`**，让编码 agent 用自然语言创建/搜索 GPU 实例。
 
-## 核心结构
+## 核心原理
 
 ```mermaid
 flowchart TB
@@ -62,6 +64,26 @@ flowchart TB
 | **Environment** | 预装 AI/ML 工具链的镜像层 |
 | **Brev CLI** | `brev login` / `create` / `ls`；MIT 开源 |
 | **NIM 部署** | 高级文档：在实例上跑推理微服务 |
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as 用户
+  participant B as main.go
+  participant C as Cobra 命令树
+  participant D as 所选子命令
+  A->>B: 传入命令和参数
+  B->>C: 创建根命令并执行解析
+  C->>D: 分派 login、create 或 ls 等命令
+  D->>C: 返回结果或错误
+  C->>B: 由程序入口处理错误退出
+```
+
+以 Brev CLI 的程序入口为例，云端资源操作由所选子命令负责。
+
+> 核对依据（2026-12-07）：[`brevdev/brev-cli@40209e37`](https://github.com/brevdev/brev-cli/tree/40209e37797d6db560b173f6e44ed841f2a8323b) 的 [`README.md`](https://github.com/brevdev/brev-cli/blob/40209e37797d6db560b173f6e44ed841f2a8323b/README.md)、[`main.go`](https://github.com/brevdev/brev-cli/blob/40209e37797d6db560b173f6e44ed841f2a8323b/main.go)。
 
 ## 工程实践
 

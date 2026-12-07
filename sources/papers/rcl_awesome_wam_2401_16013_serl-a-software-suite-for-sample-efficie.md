@@ -30,3 +30,10 @@
 
 - 实体页：[`wiki/entities/paper-rcl-2401-16013-serl-a-software-suite-for-sample-efficient-robot.md`](../../wiki/entities/paper-rcl-2401-16013-serl-a-software-suite-for-sample-efficient-robot.md)
 - 列表实体：[`wiki/entities/paper-rcl-wam-robot-learning-control-survey.md`](../../wiki/entities/paper-rcl-wam-robot-learning-control-survey.md)
+
+## 原文复核（2026-12-07）
+
+- **通读：** 已完成
+- **原文版本：** [arXiv:2401.16013v4 PDF](https://arxiv.org/pdf/2401.16013v4)（14 页）
+- **方法、实验和局限：** 方法与实现章节将真机 actor 和 learner 解耦；RLPD 将示范与在线经验写入不同 replay，再以视觉编码、分类奖励和前向/反向策略覆盖近似可逆任务。表 1 的 PCB 插入为 20 条示范、20 分钟训练及 100% 成功，在设备/初始位姿扰动设定内成立；图 6 为每项 100 次试验结果，不代表跨任务泛化。结论明确提醒分类奖励与前向/反向复位不适用所有设定。
+- **复核边界：** 仅核对论文报告与附录，不代表重跑了实验。

@@ -11,6 +11,8 @@
 - **一句话说明：** 薄包装工作区：仅含 `pyproject.toml` / `uv.lock` 与两个子模块（`robolab` Isaac Lab 扩展、`rsl_rl` 5.5.1 分支），提供 RPO 与 RP1 的 Flat / Rough / AMP / BeyondMimic / Interrupt（及 RPO 独有 Parkour、Getup）训练、回放与 ONNX 导出。
 - **沉淀到 wiki：** 是（[`wiki/entities/roboparty-train.md`](../../wiki/entities/roboparty-train.md)，`project_id: roboparty-train`）
 - **旧来源：** [国内具身开源全景](../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md)
+- **核对范围：** 2026-12-07，版本 `3b165768`。通读官方 README 的后端、依赖、训练与回放、运动数据和故障排查章节，对照 robolab 子模块锁定版本的训练脚本。
+- **通读：** 已完成
 
 ## 开源状态
 

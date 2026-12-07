@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, humanoid, amp, motion-prior, teleoperation, whole-body-control, motion-tracking, transformer, sim2real, pndbotics-adam-pro, shanghai-ai-lab, sjtu]
 status: complete
-updated: 2026-11-15
+updated: 2026-12-07
 arxiv: "2602.15060"
 venue: "arXiv"
 code: https://github.com/zhutengjie/CLOT
@@ -109,6 +109,26 @@ flowchart TB
 - **Transformer** 对各分量 token 化后 self-attention；大 pre-shift 下 **MLP 难收敛**。
 - **复合奖励** $r=\lambda_{\text{style}} r_{\text{amp}}+\lambda_{\text{task}} r_{\text{task}}$：任务跟踪 + 对抗运动先验抑制不自然行为。
 - 训练约 **1300 GPU 小时**；自采 **20 h** 人体数据（严格排除踮脚、过大 CoM 偏移等不稳定模式）。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as play.py
+  participant B as 任务及配置
+  participant C as 仿真环境
+  participant D as 策略检查点
+  A->>B: 解析任务及回放选项
+  A->>C: 创建并加载仿真环境
+  A->>D: 恢复训练后的策略
+  C->>D: 提供当前观测
+  D->>C: 提交控制动作并推进
+```
+
+以 CLOT 的 mjlab 回放入口为例，其他训练后端单独启动。
+
+> 核对依据（2026-12-07）：[`zhutengjie/CLOT@efcea1cf`](https://github.com/zhutengjie/CLOT/tree/efcea1cf252d4164ece4d90b6d0e3211b5f1814f) 的 [`README.md`](https://github.com/zhutengjie/CLOT/blob/efcea1cf252d4164ece4d90b6d0e3211b5f1814f/README.md)、[`mjlab/scripts/play.py`](https://github.com/zhutengjie/CLOT/blob/efcea1cf252d4164ece4d90b6d0e3211b5f1814f/mjlab/scripts/play.py)。
 
 ## 工程实践
 

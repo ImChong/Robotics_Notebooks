@@ -10,7 +10,7 @@ tags:
   - data-analysis
   - sensenova
 status: complete
-updated: 2026-08-03
+updated: 2026-12-07
 related:
   - ./sensenova-u1-5.md
   - ./hermes-agent.md
@@ -23,6 +23,8 @@ related:
 sources:
   - ../../sources/repos/sensenova-skills.md
 summary: "SenseNova-Skills 是 OpenSenseNova 发布的 Agent Skills 办公技能库：分层编排信息图、PPT、Excel 分析与可恢复深度研究，推荐与 Hermes/OpenClaw 及 SenseNova API 组合；对机器人研究者有行业调研与报告产出参照价值。"
+original:
+  - ../../sources/repos/sensenova-skills.md
 ---
 
 # SenseNova-Skills（OpenSenseNova）
@@ -49,7 +51,7 @@ summary: "SenseNova-Skills 是 OpenSenseNova 发布的 Agent Skills 办公技能
 - **机器人/具身侧触点：** 仓库示例 [`examples/embodied-ai-deep-research`](https://github.com/OpenSenseNova/SenseNova-Skills/tree/main/examples/embodied-ai-deep-research) 展示 **行业维度规划 → 分源取证 → 合成报告** 的标准化写法，与 ingest 前的 **外部资料消化** 流程相近；不替代仿真/控制栈，但可降低 **调研型 ingest** 的重复劳动。
 - **与 Agent Reach 的分工：** [Agent Reach](agent-reach.md) 解决 **渠道化读搜安装**；SenseNova 内置 **学术/代码/社交搜索子技能** 并嵌入 **sn-deep-research** 编排，更适合 **已选定主题后的结构化报告**，而非单次 URL 抓取。
 
-## 核心结构
+## 核心原理
 
 | 域 | 入口 / 代表技能 | 要点 |
 |----|-----------------|------|
@@ -83,12 +85,36 @@ flowchart LR
 
 也可通过 [**Raccoon**](https://office.xiaohuanxiong.com/home) 使用打包套件（零配置 SaaS），与本站 **自托管开源路径** 并行记录。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as serve_project.py
+  participant B as 工作目录
+  participant C as HTTP 服务
+  participant D as 预览浏览器
+  A->>B: 解析要预览的项目路径
+  A->>C: 配置本地静态服务
+  D->>C: 请求动画项目页面
+  C->>B: 读取项目资源
+  C->>D: 返回预览所需内容
+```
+
+以 SenseNova Skills 的 sn-motion-html 本地预览脚本为例。
+
+> 核对依据（2026-12-07）：[`OpenSenseNova/SenseNova-Skills@7a75377f`](https://github.com/OpenSenseNova/SenseNova-Skills/tree/7a75377faf20577645bdf5f91adc782d8ff790f5) 的 [`README.md`](https://github.com/OpenSenseNova/SenseNova-Skills/blob/7a75377faf20577645bdf5f91adc782d8ff790f5/README.md)、[`skills/sn-motion-html/scripts/serve_project.py`](https://github.com/OpenSenseNova/SenseNova-Skills/blob/7a75377faf20577645bdf5f91adc782d8ff790f5/skills/sn-motion-html/scripts/serve_project.py)。
+
 ## 常见误区或局限
 
 - **误区：stars 高 = 机器人仿真开箱即用。** 技能默认服务 **办公场景**（PPT/Excel/行业报告）；迁移到 **Isaac / ROS / 真机** 需另建技能或仅借用 **研究编排** 模式，不能替代控制/仿真 wiki。
 - **误区：可替代本仓库 `schema/ingest-workflow.md`。** ingest 要求 **sources → wiki 提炼、`make ci-preflight`、交叉引用**；SenseNova 产出的是 **办公文件**，不会自动更新本站图谱或 lint。
 - **误区：与 [mattpocock/skills](mattpocock-skills.md) 二选一。** 前者偏 **办公产出与多模态生成**；后者偏 **对齐/TDD/架构卫生**；在同一 Hermes/OpenClaw 实例上可 **并存多技能目录**。
 - **局限：** 依赖 SenseNova API 与部分 Python/Node 环境；中文社交搜索等渠道需 cookie；技能列表与 Raccoon 产品能力迭代快，以 GitHub `main` 为准。
+
+## 工程实践
+
+按技能选择本地脚本或宿主提示。检查动态网页等产物时，先用技能自身的预览命令核对实际文件。
 
 ## 关联页面
 

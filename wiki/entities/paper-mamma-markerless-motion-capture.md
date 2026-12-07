@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, motion-capture, markerless, smpl-x, multi-view, dense-landmarks, cvpr-2026, human-motion, eth, max-planck]
 status: complete
-updated: 2026-10-25
+updated: 2026-12-07
 arxiv: "2506.13040"
 venue: "2026 · CVPR Oral"
 code: https://github.com/cuevhv/mamma
@@ -23,9 +23,13 @@ sources:
   - ../../sources/sites/mamma-tue-mpg-de.md
   - ../../sources/repos/mamma.md
 summary: "MAMMA（CVPR 2026 Oral）：多视角 markerless 管线，用 MammaNet 预测 512 稠密体表 landmark（含可见性/不确定性/接触）并优化 SMPL-X，专攻双人近距离交互；精度对标商业 Vicon，开源推理与训练。"
+original:
+  - ../../sources/papers/mamma_arxiv_2506_13040.md
 ---
 
 # MAMMA：无标记多视角多人 SMPL-X 动作捕捉
+
+## 一句话定义
 
 **MAMMA**（*Markerless Accurate Multi-person Motion Acquisition*，arXiv:2506.13040，CVPR 2026 Oral，[项目页](https://mamma.is.tue.mpg.de/)，[代码](https://github.com/cuevhv/mamma)）提出一套 **全自动 markerless motion capture 管线**：从 **同步多视角视频**（棚拍 32 相机或 **4 台 iPhone**）恢复 **一至两人** 每帧的 **SMPL-X** 姿态与体型，在 **近距离交互、手部细节与重度遮挡** 场景下仍保持与 **商业 marker-based Vicon** 可比的重建质量。
 
@@ -141,6 +145,25 @@ flowchart TB
 - 输出是 SMPL-X 运动学序列而非关节指令，上机器人必须经 [Motion Retargeting](../concepts/motion-retargeting.md) 与 [GMR](../methods/motion-retargeting-gmr.md) 及接触/平衡筛选。
 - 生态定位：相对 [GVHMR](./gvhmr.md) 的单目便捷、[EasyMocap](./easymocap.md) 的多视角 SMPL 工具箱与 [AMASS](./amass.md) 的大库离线，MAMMA 占「现场采集 + 研究级精度 + 双人交互」这一格；与 [FreeMoCap](./freemocap.md) 的低成本教学取向在许可与硬件假设上都不重叠。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as python -m inference run
+  participant B as 配置与视频输入
+  participant C as 推断阶段
+  participant D as 结果目录
+  A->>B: 解析视图及推理参数
+  A->>C: 启动所选多视图流程
+  C->>B: 读取已同步输入及相机相关信息
+  C->>D: 写出人体运动重建结果
+```
+
+以 MAMMA 的多摄像头运行子命令为例，图涵盖 CLI 对推断输入和输出的编排。
+
+> 核对依据（2026-12-07）：[`cuevhv/mamma@588492f1`](https://github.com/cuevhv/mamma/tree/588492f18876e2ed6888b2d26929047cb6b575e7) 的 [`README.md`](https://github.com/cuevhv/mamma/blob/588492f18876e2ed6888b2d26929047cb6b575e7/README.md)、[`inference/cli/run.py`](https://github.com/cuevhv/mamma/blob/588492f18876e2ed6888b2d26929047cb6b575e7/inference/cli/run.py)。
+
 ## 常见误区
 
 1. **MAMMA = 单目手机 HMR：** 核心是 **同步多视角**（虽可用 4 iPhone，但仍需标定与几何一致）；与 [GVHMR](./gvhmr.md) 单目深度歧义问题不同。
@@ -156,6 +179,18 @@ flowchart TB
 - **动捕数据生态：** [AMASS](./amass.md) — 统一 SMPL 大库；MAMMA 提供 **现场采集** 到 SMPL-X 的替代 Vicon 路径。
 - **MPI 人体捕获纵深：** [SOMA（肌肉解剖）](./paper-soma-surface-observations-muscle-anatomy.md) — 同机构多视角人体线，但输出 **内层肌肉形变** 而非 SMPL-X 关节轨迹。
 - **论文笔记索引：** [Human Motion 分类](../overview/paper-notebook-category-14-human-motion.md)
+
+## 工程实践
+
+先确认摄像头输入同步、标定格式与模型权重，再检查各人物轨迹的时间一致性。
+
+## 局限
+
+多人遮挡和标定误差会传导至全身重建。示例输入的工作条件以作者文档为准。
+
+## 关联页面
+
+可结合 [WHAM](./wham-world-human-motion.md) 对照从视频到人体三维运动的不同输入条件。
 
 ## 参考来源
 

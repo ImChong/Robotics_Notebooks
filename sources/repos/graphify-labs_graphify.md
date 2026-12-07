@@ -2,13 +2,15 @@
 
 > 来源归档
 
+- **通读：** 已完成
+- **本次通读范围（2026-12-07）：** [官方项目说明全文](https://github.com/Graphify-Labs/graphify/blob/da1245e367935c31d41d6ec99d9d9b6f6f213134/README.md)；结合该页锁定的源码入口静态核查，未安装执行。
 - **标题：** graphify
 - **类型：** repo
 - **作者 / 组织：** Graphify Labs（GitHub Organization）
 - **代码：** <https://github.com/Graphify-Labs/graphify>
 - **官网：** <https://www.graphify.com>
 - **PyPI：** `graphifyy`（包名暂为双 y；CLI 命令仍为 `graphify`）
-- **许可：** MIT
+- **许可：** Apache-2.0（本次固定版本）
 - **默认分支：** `v8`（以克隆时为准）
 - **入库日期：** 2026-07-16
 - **一句话说明：** 面向 20+ 编码代理 harness 的可安装 **Agent Skill + CLI**：把任意文件夹（代码、SQL schema、文档、PDF、图片、音视频等）编译成可查询的 **知识图**（非向量 RAG）；代码走 tree-sitter AST 全本地零 LLM，语义资料可走 IDE 会话或 headless API；输出 `graph.json`、`GRAPH_REPORT.md` 与交互 `graph.html`。
@@ -75,3 +77,7 @@ README 将 graphify 定位为 Karpathy 式 **`/raw` 资料夹** 的「结构化�
 ## 对 wiki 的映射
 
 - 沉淀 **[`wiki/entities/graphify.md`](../../wiki/entities/graphify.md)**；安装命令与版本矩阵以克隆时上游 README 为准（此处不固化易变 shell）。
+
+## 固定版本的一手资料复核（2026-12-07）
+
+代码解析在本地，混合资料的语义提取取决于选择的后端；查询文本默认写入本地日志。作者 LOCOMO（n=300）分别报告 recall@10 0.497、QA 准确率 45.3%，召回不等于答对。固定版本 LICENSE 为 Apache-2.0。

@@ -10,6 +10,7 @@
 - **入库日期：** 2026-07-27
 - **最后更新：** 2026-07-27
 - **一句话说明：** 面向具身智能研究者与新人的中文社区门户：Talks 回放、活动、Embodied-AI-Guide / Isaac Sim 教程博客、Lumina Call 岗位对接，以及 EAI-100 等策展活动。
+- **通读：** 已完成
 
 ## 为什么值得保留
 
@@ -95,3 +96,7 @@ HKU、清华、北大、复旦、上交、浙大、深大、西交、港中文�
 - 主升格：[`wiki/entities/lumina-embodied.md`](../../wiki/entities/lumina-embodied.md)
 - 交叉：[`wiki/entities/waytoagi.md`](../../wiki/entities/waytoagi.md)、[`wiki/entities/robotwin.md`](../../wiki/entities/robotwin.md)、[`wiki/entities/isaac-sim.md`](../../wiki/entities/isaac-sim.md)、[`wiki/methods/vla.md`](../../wiki/methods/vla.md)、[`wiki/entities/openlet.md`](../../wiki/entities/openlet.md)
 - 已有百科映射保持：[`sources/repos/embodied-ai-guide.md`](../repos/embodied-ai-guide.md)
+
+## 2026-12-07 一手资料复核
+
+通读 [官网首页目录](https://lumina-embodied.ai/) 的八组入口：具身观察、Talks、社区活动、人才招聘、荣誉榜单、核心团队、加入与商业合作。官网是持续更新的导航入口，岗位与活动记录需回看各自原始页；首页目录核对不表示所有讲座、历史岗位或外链教程均已读。

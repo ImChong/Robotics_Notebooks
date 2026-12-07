@@ -2,7 +2,7 @@
 type: entity
 tags: [leaderboard, benchmark, vla, dexterous-manipulation, open-source, sjtu, evomind, meta-world, libero, calvin, robotwin]
 status: complete
-updated: 2026-11-21
+updated: 2026-12-07
 code: https://github.com/MINT-SJTU/Evo-SOTA.io
 original:
   - ../../sources/sites/sota-evomind-tech.md
@@ -79,6 +79,26 @@ flowchart LR
 | [FabriVLA](./paper-fabrivla.md) | **90.0** | 开源区 rank 1（入库日） |
 | LA4VLA-1B | 87.53 | 同榜前列 |
 | [Evo-1](./paper-evo1-lightweight-vla.md) | **80.6** | 同维护生态代表作 |
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as npm prebuild
+  participant B as build-dex-data.mjs
+  participant C as 源工作簿
+  participant D as 站点数据
+  A->>B: 执行 build:dex-data
+  B->>C: 通过 XLSX 读取表格
+  C->>B: 返回 benchmark 和模型字段
+  B->>B: 整理模型标识与展示元数据
+  B->>D: 写入榜单及模型搜索 JSON
+```
+
+以灵巧操作榜单的数据构建为例。
+
+> 核对依据（2026-12-07）：[`MINT-SJTU/Evo-SOTA.io@1ebb7d64`](https://github.com/MINT-SJTU/Evo-SOTA.io/tree/1ebb7d64e30f981a93fc9e97fe92772e0edbc88a) 的 [`package.json`](https://github.com/MINT-SJTU/Evo-SOTA.io/blob/1ebb7d64e30f981a93fc9e97fe92772e0edbc88a/package.json)、[`scripts/build-dex-data.mjs`](https://github.com/MINT-SJTU/Evo-SOTA.io/blob/1ebb7d64e30f981a93fc9e97fe92772e0edbc88a/scripts/build-dex-data.mjs)。
 
 ## 工程实践
 

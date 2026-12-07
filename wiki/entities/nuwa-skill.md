@@ -8,7 +8,7 @@ tags:
   - cognitive-frameworks
   - agent-infrastructure
 status: complete
-updated: 2026-07-07
+updated: 2026-12-07
 related:
   - ./cangjie-skill.md
   - ./darwin-skill.md
@@ -20,6 +20,8 @@ related:
 sources:
   - ../../sources/repos/nuwa-skill.md
 summary: "女娲.skill（alchaincyf/nuwa-skill）从公开信息蒸馏任意人物的认知操作系统（心智模型、决策启发式、表达 DNA、反模式与诚实边界）为可运行 Agent Skill；非角色扮演，经六路采集、三重验证与保真度盲测，与仓颉（蒸馏书）、达尔文（进化）构成造 skill 三角。"
+original:
+  - ../../sources/repos/nuwa-skill.md
 ---
 
 # Nuwa Skill（女娲.skill）
@@ -45,7 +47,7 @@ summary: "女娲.skill（alchaincyf/nuwa-skill）从公开信息蒸馏任意人�
 - **与 LLM Wiki 互补：** [Karpathy LLM Wiki](../concepts/llm-wiki-karpathy.md) 维护 **持久结构化知识**；女娲维护 **可对话的认知透镜** — 适合「用芒格视角审这笔投资」类问题，但不替代 ingest 溯源与 `make ci-preflight`。
 - **生态三角：** **女娲** 造 skill → [Cangjie Skill](cangjie-skill.md) 从书/长视频造方法论 skill → [Darwin Skill](darwin-skill.md) 棘轮进化；女娲 Phase 5 双 agent 精炼内置达尔文评估思路。
 
-## 核心结构
+## 核心原理
 
 | 层次 | 内容 |
 |------|------|
@@ -70,12 +72,35 @@ flowchart TD
   O --> E[可选: Darwin 进化]
 ```
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as merge_research.py
+  participant B as 各路调研文件
+  participant C as 合并逻辑
+  participant D as 汇总文档
+  A->>B: 读取准备好的调研材料
+  B->>C: 交付各来源文本
+  C->>C: 按来源整理文本
+  C->>D: 生成合并后的输入供后续审阅
+```
+
+以女娲技能公开的本地调研合并辅助脚本为例。
+
+> 核对依据（2026-12-07）：[`alchaincyf/nuwa-skill@03081bf8`](https://github.com/alchaincyf/nuwa-skill/tree/03081bf8e090319ab871d8289ef09cc12a42a119) 的 [`README.md`](https://github.com/alchaincyf/nuwa-skill/blob/03081bf8e090319ab871d8289ef09cc12a42a119/README.md)、[`scripts/merge_research.py`](https://github.com/alchaincyf/nuwa-skill/blob/03081bf8e090319ab871d8289ef09cc12a42a119/scripts/merge_research.py)。
+
 ## 常见误区或局限
 
 - **误区：女娲 = 角色扮演。** 目标是 **认知架构提取** — 用框架推断立场，不是模仿口癖凑热闹。
 - **误区：可替代 wiki 实体页。** 人物 wiki 页记录 **作品、机构、与本库主题关系**；女娲 skill 记录 **启发式与表达 DNA** — 宜交叉引用，不宜混为一页。
 - **误区：蒸馏等于复制真实想法。** README 明确 **公开表达 ≠ 内心**；每个 skill 须写 **诚实边界**（直觉、突变、隐私不可得）。
 - **局限：** `SKILL.md` 核心不接受外部 PR（issue 驱动）；基于调研截止时间快照；英文为主文档、部分人物偏中文语境。
+
+## 工程实践
+
+保留调研条目的来源与原文片段，再运行合并脚本。回查相互矛盾的事实，并区分实证和人物推断。
 
 ## 关联页面
 

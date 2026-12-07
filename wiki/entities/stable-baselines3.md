@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [sim2real, tooling, deployment, hmi-opensource-table, repo, linux-foundation]
-status: draft
-updated: 2026-11-18
+status: complete
+updated: 2026-12-07
 summary: "Stable-Baselines3：提供经过测试的常用深度强化学习算法、Gymnasium接口和标准化训练API，便于快速建立非机器人专用对照；在人形项目中更适合验证算法假设和小规模环境，而非替代专用并行训练栈。"
 related:
   - ../concepts/sim2real.md
@@ -15,6 +15,8 @@ sources:
   - ../../sources/personal/rl_runner_types.md
   - ../../sources/repos/stable-baselines3.md
   - ../../sources/repos/humanoid-motion-intelligence.md
+original:
+  - ../../sources/repos/stable-baselines3.md
 ---
 
 # Stable-Baselines3
@@ -66,18 +68,33 @@ flowchart LR
 
 具体模块边界以官方文档为准；本页不替代 README。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as PPO.learn
+  participant B as OnPolicyAlgorithm
+  participant C as VecEnv
+  participant D as RolloutBuffer
+  participant E as PPO.train
+  A->>B: 进入共享训练循环
+  B->>C: 采集观测、动作与奖励
+  B->>D: 保存 rollout 并计算优势
+  B->>E: 调用 PPO 参数更新
+  E->>D: 遍历采样批次
+  E->>E: 更新 actor 与 critic
+```
+
+以 Stable-Baselines3 自带 PPO 为例。
+
+> 核对依据（2026-12-07）：[`DLR-RM/stable-baselines3@95a40163`](https://github.com/DLR-RM/stable-baselines3/tree/95a40163c78037363c0390263869236a85814dc8) 的 [`README.md`](https://github.com/DLR-RM/stable-baselines3/blob/95a40163c78037363c0390263869236a85814dc8/README.md)、[`stable_baselines3/ppo/ppo.py`](https://github.com/DLR-RM/stable-baselines3/blob/95a40163c78037363c0390263869236a85814dc8/stable_baselines3/ppo/ppo.py)、[`stable_baselines3/common/on_policy_algorithm.py`](https://github.com/DLR-RM/stable-baselines3/blob/95a40163c78037363c0390263869236a85814dc8/stable_baselines3/common/on_policy_algorithm.py)。
+
 ## 工程实践
 
-1. **先核入口类型**：若是 GitHub/Gitee 仓库，从 README 的安装、训练与部署章节入手；若是项目页/论文，先确认是否已挂代码或权重。
-2. **对齐本体与接口**：人形项目需核对关节顺序、控制频率、观测契约与仿真后端（Isaac / MuJoCo 等）是否与本机栈一致。
-3. **按主表定位做消融**：主表强调的可分拆实验切口（例如只换重定向约束、只换部署层）应优先验证，避免一上来全链路重训。
-4. **记录开源边界**：若仅有权重、Sim2Sim 或说明文档，不要假设训练管线可复现。
+先用官方 README 的 CartPole/PPO 示例验证环境与训练，再用 `check_env` 检查自定义 Gymnasium 环境。对照实验固定环境版本、观测与动作空间、随机种子和评估回合数；环境若使用 VecNormalize，应保存训练统计量并在评估时冻结更新。
 
-| 检查项 | 建议 |
-|--------|------|
-| 许可与星标时效 | 以官方仓库页面为准 |
-| 支持机器人 / 仿真 | 读 assets 与 task 配置 |
-| 真机入口 | 查找 SDK、ROS、ONNX/JIT 导出说明 |
+SB3 的 VecEnv 和 Gymnasium 原生 API 不同：`step` 返回 `obs, rewards, dones, infos`。回合结束会自动重置，原回合最后观测应取 `infos[i]["terminal_observation"]`，不可用重置后的观测做 bootstrap。循环式 PPO、动作掩码 PPO 在 SB3-Contrib；不要把外部扩展当作核心包功能。
 
 ## 局限与风险
 

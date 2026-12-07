@@ -2,6 +2,8 @@
 
 > 来源归档
 
+- **通读：** 已完成
+- **本次通读范围（2026-12-07）：** [官方项目说明全文](https://github.com/AmmarkoV/SAM3DBody-cpp/blob/873367622bc37da3ad57371758401c9ce1010287/README.md)；结合该页锁定的源码入口静态核查，未安装执行。
 - **标题：** SAM3DBody-cpp — Standalone C++ inference for SAM-3D-Body
 - **类型：** repo
 - **作者：** AmmarkoV 等社区实现
@@ -37,3 +39,7 @@
 - 主实体页：**`wiki/entities/sam3dbody-cpp.md`**
 - 方法背景：**`wiki/entities/sam-3d-body.md`**
 - 论文：**`sources/papers/sam_3d_body_arxiv_2602_15989.md`**
+
+## 固定版本的一手资料复核（2026-12-07）
+
+社区项目的在线 C++ 二进制支持摄像头等输入，离线多遍 BVH 只接受视频文件；插值、跟踪和零相位平滑不是单帧推理能力。仓库还给出将 BVH 与 MHR 自身髋部相对关键点对比的方法，这检查导出一致性而非真实动作精度。

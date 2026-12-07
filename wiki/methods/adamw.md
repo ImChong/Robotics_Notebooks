@@ -2,7 +2,7 @@
 type: method
 tags: [deep-learning, optimization, adamw, weight-decay, training, transformer]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-07
 summary: "AdamW 将权重衰减从 Adam 的梯度自适应更新中解耦，按参数幅度独立收缩权重，是 Transformer 预训练与 VLA 大模型微调的事实标准优化器。"
 related:
   - ./adam.md
@@ -16,6 +16,8 @@ sources:
   - ../../sources/papers/deep_learning_optimizers.md
   - ../../sources/books/udl_book.md
   - ../../sources/repos/pytorch-official.md
+original:
+  - ../../sources/papers/deep_learning_optimizers.md
 ---
 
 # AdamW（Adam with Decoupled Weight Decay）
@@ -36,7 +38,7 @@ sources:
 | LR | Learning Rate | 常与 warmup + cosine 联用 |
 | VLA | Vision-Language-Action | 大模型微调常用 AdamW |
 
-## 主要技术路线
+## 主要技术路线与核心原理
 
 ### 1. 解耦更新的含义
 
@@ -85,6 +87,34 @@ $$
 - **VLA / 扩散策略预训练**：π0、OpenVLA 类模型微调默认 AdamW。
 - **Transformer 动作头**：与 [Transformer](../concepts/transformer.md) 编码器联合训练。
 - **从仿真 RL 到大模型**：仿真中小网络可用 Adam；部署前视觉-语言 backbone 微调几乎总是 AdamW。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as 训练循环
+  participant B as AdamW
+  participant C as Adam 更新内核
+  participant D as 参数与矩缓存
+  A->>B: 配置 AdamW 并执行 step
+  B->>C: 传入解耦权重衰减配置
+  C->>D: 直接缩放参数以施加衰减
+  C->>D: 独立用梯度更新矩估计
+  C->>D: 执行自适应参数更新
+```
+
+以 PyTorch AdamW 的解耦衰减为例。它复用 Adam 实现并开启 decoupled_weight_decay。
+
+> 核对依据（2026-12-07）：[`pytorch/pytorch@dedc4fe2`](https://github.com/pytorch/pytorch/tree/dedc4fe2e16c7bdb585e04431705fb0d2ede810e) 的 [`torch/optim/adamw.py`](https://github.com/pytorch/pytorch/blob/dedc4fe2e16c7bdb585e04431705fb0d2ede810e/torch/optim/adamw.py)、[`torch/optim/adam.py`](https://github.com/pytorch/pytorch/blob/dedc4fe2e16c7bdb585e04431705fb0d2ede810e/torch/optim/adam.py)。
+
+## 为什么重要
+
+解耦衰减直接作用于参数，使其系数与 Adam 的自适应梯度归一化分别指定。
+
+## 工程实践
+
+对比 Adam 或 AdamW 时，跟踪是否使用解耦衰减以及哪些参数组实际接收 weight_decay。
 
 ## 关联页面
 

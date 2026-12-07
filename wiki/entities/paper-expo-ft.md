@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, reinforcement-learning, fine-tuning, online-rl, manipulation, stanford, corl2026]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-07
 arxiv: "2605.25477"
 venue: "CoRL 2026"
 code: https://github.com/pd-perry/expo-ft
@@ -78,6 +78,26 @@ flowchart TB
   upd["learner 更新 VLA 本体 edit 与 Q"]
   sft --> prop --> edit --> q --> act --> buf --> upd --> prop
 ```
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as collect_data.sh
+  participant B as collect_data.py
+  participant C as 环境和控制器
+  participant D as 采集目录
+  A->>B: 传入任务和收集配置
+  B->>C: 启动当前轨迹并交换观测与动作
+  C->>B: 返回路径及成功相关信息
+  B->>B: 按回合结果路由
+  B->>D: 写入采集产物
+```
+
+以 EXPO-FT 的抓取采集路径为例，数据可供后续策略微调。
+
+> 核对依据（2026-12-07）：[`pd-perry/expo-ft@88e9219c`](https://github.com/pd-perry/expo-ft/tree/88e9219cb307eef56fd9f36bf66a2d1f20a9570a) 的 [`README.md`](https://github.com/pd-perry/expo-ft/blob/88e9219cb307eef56fd9f36bf66a2d1f20a9570a/README.md)、[`scripts/pick/collect_data.sh`](https://github.com/pd-perry/expo-ft/blob/88e9219cb307eef56fd9f36bf66a2d1f20a9570a/scripts/pick/collect_data.sh)、[`client/collect_data.py`](https://github.com/pd-perry/expo-ft/blob/88e9219cb307eef56fd9f36bf66a2d1f20a9570a/client/collect_data.py)。
 
 ## 工程实践
 

@@ -9,6 +9,8 @@
 - **入库日期：** 2026-05-17
 - **一句话说明：** 官方 ROS1 仿真与描述包集合：多机型 URDF/xacro、Gazebo8 世界与关节控制器（力矩/位置/角速度），README 明确 Gazebo 不提供高层行走；真机 ROS 控制需配合 `unitree_ros_to_real` 与 `unitree_legged_msgs`。
 - **沉淀到 wiki：** 是 → [`wiki/entities/unitree-ros.md`](../../wiki/entities/unitree-ros.md)
+- **核对范围：** 2026-12-07，版本 `de7f712a`。核读 README 的机器人模型表、ROS 1 包结构、catkin 构建、Gazebo 和 Z1 示例，并核对 normal.launch 的声明与控制器装配。
+- **通读：** 已完成
 
 ## README 要点（编译自上游 master）
 

@@ -14,6 +14,8 @@
 - **一句话说明：** Unitree 当前主推的 C++ SDK v2（CycloneDDS），新机型真机控制与自定义部署的默认底层入口。
 - **沉淀到 wiki：** 是 → [`wiki/entities/unitree-sdk2.md`](../../wiki/entities/unitree-sdk2.md)
 - **组织地图：** [`sources/repos/unitree.md`](unitree.md)
+- **核对范围：** 2026-12-07，版本 `b7fec602`。通读官方 README 的环境、安装、编译、示例与 CMake 接口，并核对 SDK2 的无线控制器状态接收样例。
+- **通读：** 已完成
 
 ---
 

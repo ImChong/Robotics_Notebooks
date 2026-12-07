@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, reinforcement-learning, unsupervised-rl, bfm, behavior-foundation-model, motion-tracking, contrastive-learning, temporal-distance, whole-body-control, unitree-g1, roboparty, mjlab]
 status: complete
-updated: 2026-11-21
+updated: 2026-12-07
 venue: "2026 · RoboParty Lab"
 code: https://github.com/Roboparty/UFO
 summary: "TeCH：RoboParty Lab 基于 TLDR 对比时间距离表征的无监督人形全身控制；隐空间密集进度奖励 + off-policy 训练，零样本跟踪/目标到达；G1 上跟踪精度对标 SONIC(TER.) 且 GPU 小时降近两个数量级，真机抗扰与跌倒恢复优于监督跟踪基线。"
@@ -107,6 +107,28 @@ flowchart TB
 | **轨迹跟踪** | 前瞻窗口加权聚合 $\phi(s_{t'})$ | 比 FB 更紧的逐步跟踪行为 |
 
 > TeCH **不提供** FB 式统一值函数奖励优化接口；优势在 **时间可达性显式编码** 带来的跟踪紧致性。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as run_inference.sh
+  participant B as 统一推断 CLI
+  participant C as tracking_inference
+  participant D as mjlab 环境
+  participant E as 策略检查点
+  A->>B: 调用 python -m ufo.inference
+  B->>C: 根据 tracking 子命令导入入口
+  C->>D: 根据训练配置建立环境和动作库
+  C->>E: 从训练目录装载模型
+  D->>C: 返回跟踪观测
+  C->>D: 执行动作并更新仿真状态
+```
+
+以 UFO 的 tracking 回放命令为例，reward 和 goal 是同一 CLI 下的独立入口。
+
+> 核对依据（2026-12-07）：[`Roboparty/UFO@f88ada15`](https://github.com/Roboparty/UFO/tree/f88ada15fcb39df3ea6b68f4a23c1a265a6570d9) 的 [`README.md`](https://github.com/Roboparty/UFO/blob/f88ada15fcb39df3ea6b68f4a23c1a265a6570d9/README.md)、[`run_inference.sh`](https://github.com/Roboparty/UFO/blob/f88ada15fcb39df3ea6b68f4a23c1a265a6570d9/run_inference.sh)、[`ufo/inference/__main__.py`](https://github.com/Roboparty/UFO/blob/f88ada15fcb39df3ea6b68f4a23c1a265a6570d9/ufo/inference/__main__.py)、[`ufo/inference/tracking_inference.py`](https://github.com/Roboparty/UFO/blob/f88ada15fcb39df3ea6b68f4a23c1a265a6570d9/ufo/inference/tracking_inference.py)、[`ufo/inference/runtime.py`](https://github.com/Roboparty/UFO/blob/f88ada15fcb39df3ea6b68f4a23c1a265a6570d9/ufo/inference/runtime.py)。
 
 ## 工程实践
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub, curated-index, awesome-world-action-models-rcl]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 arxiv: "2406.02523"
 related:
   - ../overview/paper-notebook-category-11-simulation-benchmark.md
@@ -14,11 +14,15 @@ related:
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
 sources:
+  - ../../sources/papers/robocasa_scene_generation_reading_arxiv_2406_02523.md
+  - ../../sources/repos/robocasa-official.md
   - ../../sources/papers/humanoid_pnb_robocasa.md
   - ../../sources/papers/rcl_awesome_wam_ref_685493265d49d3ee589a_robocasa-large-scale-simulation-of-every.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
 summary: "AI 的进展很大程度由规模化驱动，但机器人受限于缺乏海量机器人数据集。本文主张用逼真物理仿真来规模化机器人学习的环境、任务与数据。RoboCasa 是一个面向日常环境训练通才机器人的大规模仿真框架，以厨房为核心，提供逼真多样的场景、跨 150+ 物体类别的数千 3D 资产与数十种可交互家具家电。它用生成式 AI（文本生 3D 资产、文本生图像纹理）增强真实与多样性；设计 100 个任务用于系统评测，含由大模型引导生成的复合任务。为便于学习，提供高质量人类演示并集成自动轨迹生成以最小人力大幅扩充数据集。实验显示：用合成生成的机器人数据做大规模模仿学习有清晰的规模化趋势，且在真实任务上前景可观。"
+original:
+  - ../../sources/papers/robocasa_scene_generation_reading_arxiv_2406_02523.md
 ---
 
 # RoboCasa
@@ -120,12 +124,44 @@ RoboCasa 要：用**逼真仿真 + 生成式 AI + 自动轨迹生成**，把环�
 - 与相邻 VLA / 仿真 / 数据生成页交叉阅读，避免重复造页。
 - 若仅有笔记摘要，部署前必须回一手 README。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as demo_tasks.py
+  participant B as 任务配置
+  participant C as RoboCasa 环境
+  participant D as 渲染输出
+  A->>B: 选择厨房任务和布局
+  A->>C: 创建环境并 reset
+  A->>C: 按演示循环推进环境
+  C->>A: 交付当前观测
+  A->>D: 展示任务场景
+```
+
+以 RoboCasa 当前公开的任务演示入口为例。
+
+> 核对依据（2026-12-07）：[`robocasa/robocasa@8471065f`](https://github.com/robocasa/robocasa/tree/8471065f52d088a0070d310c0d6ed599d099089e) 的 [`README.md`](https://github.com/robocasa/robocasa/blob/8471065f52d088a0070d310c0d6ed599d099089e/README.md)、[`robocasa/demos/demo_tasks.py`](https://github.com/robocasa/robocasa/blob/8471065f52d088a0070d310c0d6ed599d099089e/robocasa/demos/demo_tasks.py)。
+
+## 工程实践
+
+先用 demo 核对任务、布局和资产，再固定场景种子与机器人配置用于比较。
+
+## 局限
+
+受仿真厨房的任务和资产分布限制。任务成功率与跨场景迁移都需要在明确的布局和示范条件下解读。
+
 ## 关联页面
 
 - [模仿学习](../methods/imitation-learning.md)：了解从示范中学习策略。
 - [移动操作](../tasks/loco-manipulation.md)：了解移动与操作协同。
 
 ## 参考来源
+
+- [原始资料归档](../../sources/papers/robocasa_scene_generation_reading_arxiv_2406_02523.md)
+
+- [RoboCasa 官方实现](../../sources/repos/robocasa-official.md)
 
 - [humanoid_pnb_robocasa.md](../../sources/papers/humanoid_pnb_robocasa.md)
 - 深读笔记：<https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/11_Simulation_Benchmark/RoboCasa__Large-Scale_Simulation_of_Everyday_Tasks_for_Generalist_Robots/RoboCasa__Large-Scale_Simulation_of_Everyday_Tasks_for_Generalist_Robots.html>

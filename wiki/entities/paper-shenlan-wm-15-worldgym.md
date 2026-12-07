@@ -11,7 +11,7 @@ tags:
 - awesome-world-action-models-rcl
 - rcl-wam-catalog
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 arxiv: '2506.00613'
 venue: —
 summary: WM 作策略评估虚拟靶场；VLM 奖励 + MC 模拟，与真机排名高度相关。
@@ -28,6 +28,7 @@ related:
 - ../tasks/manipulation.md
 - ../tasks/locomotion.md
 sources:
+- ../../sources/repos/worldgym-web-client.md
 - ../../sources/papers/shenlan_wm_survey_15_worldgym.md
 - ../../sources/papers/shenlan_world_models_15_reference_catalog.md
 - ../../sources/blogs/wechat_shenlan_world_models_15_open_source_2026.md
@@ -35,6 +36,8 @@ sources:
 - ../../sources/papers/rcl_awesome_wam_catalog.md
 - ../../sources/repos/awesome-world-action-models-rcl.md
 project_id: shenlan-wm-15-worldgym
+original:
+  - ../../sources/papers/shenlan_wm_survey_15_worldgym.md
 ---
 
 # WorldGym
@@ -99,6 +102,26 @@ flowchart LR
 - 与 [DriftWorld](./paper-driftworld.md) 可对照：后者走 1-step drifting 快评估 / 推理时搜索的路径。
 - 本页为清单索引条目（引用 13，2026-06-02 策展）；量化 benchmark、消融与实机指标以原文 PDF / 项目页为准。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as 交互页面
+  participant B as 浏览器 WebSocket
+  participant C as 演示后端
+  participant D as 画面容器
+  A->>B: 连接并监听服务消息
+  B->>C: 发送对应的交互按键
+  C->>B: 返回画面与会话状态
+  B->>A: 分派消息
+  A->>D: 更新画面和排队状态
+```
+
+以官方提供的网页交互客户端为例。论文给出的评测与服务端模型内部不在这一路径内。
+
+> 核对依据（2026-12-07）：[`world-model-eval/world-model-eval.github.io@dd9132a7`](https://github.com/world-model-eval/world-model-eval.github.io/tree/dd9132a75a73290825cae71a8c236caaabf7dabd) 的 [`index.html`](https://github.com/world-model-eval/world-model-eval.github.io/blob/dd9132a75a73290825cae71a8c236caaabf7dabd/index.html)。
+
 ## 常见误区
 
 1. 开源 WM 项目的引用量与 **控制一致性/下游任务增益** 无简单线性关系；复现前需核对 License 与权重。
@@ -115,7 +138,24 @@ flowchart LR
 - 外延对照：[DriftWorld](./paper-driftworld.md) — 1-step drifting 快评估 / 推理时搜索
 - 原始 source：[shenlan_wm_survey_15_worldgym.md](../../sources/papers/shenlan_wm_survey_15_worldgym.md)
 
+## 工程实践
+
+网页演示便于检查交互输入与生成画面的关系。复核论文里的策略排名时，另对照实验任务、动作接口及评价模型。
+
+## 局限
+
+网页只公开客户端路径。评测与物理一致性的结论以论文场景和误差统计为边界。
+
+## 原文复核
+
+- §2–3：动作条件自回归视频模型作为环境，被测策略读生成帧并回送动作，VLM 读取轨迹和语言指令给成功判定；附录 A/B 分别给视频模型及 VLM 提示与误差分析。
+- §4 图 4a：对论文测试范围内的真机任务与模型评估，Pearson r=0.78；不是两者成功率相同，也不支持给任意策略排序。附录 C–E 分列视频预测／扩散策略及 Bridge、Google Robot、OOD 初始图和干扰物实验。
+
+详见[作者原文归档](../../sources/papers/shenlan_wm_survey_15_worldgym.md)。
+
 ## 参考来源
+
+- [WorldGym 官方交互演示](../../sources/repos/worldgym-web-client.md)
 
 - [shenlan_wm_survey_15_worldgym.md](../../sources/papers/shenlan_wm_survey_15_worldgym.md)
 - [shenlan_world_models_15_reference_catalog.md](../../sources/papers/shenlan_world_models_15_reference_catalog.md)

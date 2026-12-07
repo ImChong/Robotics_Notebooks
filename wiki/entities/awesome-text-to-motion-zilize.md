@@ -3,7 +3,7 @@
 type: entity
 tags: [repo, curated-list, text-to-motion, human-motion, smpl, dataset, survey, linux-foundation]
 status: complete
-updated: 2026-11-20
+updated: 2026-12-07
 related:
   - ../methods/diffusion-motion-generation.md
   - ../methods/hy-motion-1.md
@@ -55,6 +55,12 @@ summary: "Zilize 维护的 awesome-text-to-motion：文本驱动单人人体运�
 | Surveys | 生成范式总览、多模态 LLM 路线、文本驱动综述与 TPAMI 长综述 | `survey` 标记、`backbone_tags` |
 | Datasets | 从经典 HumanML3D / KIT-ML 到 MotionMillion、SnapMoGen、FineMotion 等 | `dataset` 标记、数据集链接 |
 | Models | 扩散、自回归、流匹配、检索增强、偏好对齐等实现条目 | `approach_tags`、`page`、`repo` |
+
+## 源码运行时序图
+
+**不适用**。该清单按论文、数据集和模型导航。仓内脚本生成策展数据与 README，动作生成训练和推理由被链接项目实现。
+
+> 核对依据（2026-12-07）：[`Zilize/awesome-text-to-motion@1702d9a5`](https://github.com/Zilize/awesome-text-to-motion/tree/1702d9a5e5f1194a13938e492e7e33a78e76db01) 的 [`README.md`](https://github.com/Zilize/awesome-text-to-motion/blob/1702d9a5e5f1194a13938e492e7e33a78e76db01/README.md)。
 
 ## 工程实践
 

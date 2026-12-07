@@ -11,6 +11,7 @@
 - **门控：** HF **ungated**（截至 2026-08-17）
 - **入库日期：** 2026-08-17
 - **一句话说明：** Kuavo 4 Pro（及轮式变体）真机多场景操作集：多视角 RGB-D、关节、夹爪/灵巧手，带原子技能时间轴标注；面向 IL / VLA 后训练。
+- **通读：** 已完成
 
 ## 访问与规模快照（截至 2026-08-17）
 
@@ -55,3 +56,7 @@ Labelled 示例任务：快递扫码称重入库（`single_scan_code_for_weighin
 - 社区策展：[openlet-let-base-dataset.md](../repos/openlet-let-base-dataset.md)（AtomGit）
 - 产品站：[letools-lejurobot.md](../sites/letools-lejurobot.md)
 - Wiki：[wiki/entities/let-base-dataset.md](../../wiki/entities/let-base-dataset.md)
+
+## 2026-12-07 一手资料复核
+
+通读 [官方数据卡](https://huggingface.co/datasets/LejuRobotics/LET-Base-Dataset/blob/main/README.md) 的硬件、转换、语义标签、统计、目录、格式、示例、访问和许可章节。目录示例按 real/sim 再按 Labelled/Unlabelled 组织，这些不是作者划定的训练/测试集。标签 JSON 与数据文件同名，marks 内记录起止时刻、相对位置、原子技能和中英文动作描述；数据卡描述 rosbag 与 HDF5，不应假定各镜像完整同步。许可证 CC BY-NC-SA-4.0，未下载或抽验媒体数据。
