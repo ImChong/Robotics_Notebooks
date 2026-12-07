@@ -196,6 +196,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [FlashRobo](./paper-flashrobo.md)：在 PEAR-27B 与其评测框架基础上缩短推理，并对照草稿解码和双卡融合；只报告仿真任务结果。
+
 - [Agentic Robotics 六条研究路线对照](../comparisons/agentic-robotics-six-paths-2026.md) — 区分系统验收、推理后训练、VLA、全身跟踪、触觉与 Real2Sim 的接口和评测边界。
 
 - [VLA 方法](../methods/vla.md) — 与视觉语言动作策略、动作块推理和动作空间对照
