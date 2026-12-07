@@ -10,7 +10,7 @@ tags:
   - mirros
   - open-source
 status: complete
-updated: 2026-10-12
+updated: 2026-12-07
 arxiv: "2608.27549"
 venue: "Preprint, 2026"
 code: https://github.com/MirroS-Lab/Code-as-World
@@ -26,6 +26,8 @@ sources:
   - ../../sources/papers/code_as_world_arxiv_2608_27549.md
   - ../../sources/sites/code-as-world-project.md
   - ../../sources/repos/code-as-world.md
+original:
+  - ../../sources/papers/code_as_world_arxiv_2608_27549.md
 summary: "Code-as-World（arXiv:2608.27549，MirroS）：可执行代码表示物理世界 + agentic propose–execute–render–verify 发现环；Code-as-World-VL 4B/9B 文内报告 QuantiPhy 最高分；GitHub 推理/eval 已开源。"
 ---
 
@@ -53,9 +55,9 @@ summary: "Code-as-World（arXiv:2608.27549，MirroS）：可执行代码表示�
 - **ontology vs evidence：** 像素/视频是 **evidence**；机制（状态、参数、动力学）需 **explicit、可检验** 表示 — 与纯 VLM 描述性物理推理划界。
 - **四性质可运维：** **Abstraction**（概念级实体/关系）、**Compositionality**（对象/环境/动力学可重组）、**Executability**（simulator 可跑）、**Controllability**（参数/初值/规则可编辑做 counterfactual）。
 - **Agentic discovery 可扩展监督：** 自动 propose–verify 降低人工写物理场景成本，为 **Code-as-World-VL** 提供大规模 **quantitative** 训练信号。
-- **QuantiPhy 文内最高分 + 开源权重：** 4B/9B HF 权重与官方 eval 脚本降低复现门槛；规模 4B→9B→27B MRA **50.6→55.4→58.6** 显示 scaling。
+- **QuantiPhy 文内最高分 + 开源权重：** 4B/9B HF 权重与官方 eval 脚本降低复现门槛；4B/9B 直接作答 MRA **50.6 / 55.4**，另设的 27B 推理版为 **58.6**。
 
-## 核心方法结构
+## 核心原理与方法结构
 
 | 模块 | 作用 |
 |------|------|
@@ -125,6 +127,8 @@ sequenceDiagram
 | **开源状态** | **已开源（推理/eval）** — 见下节 |
 
 ## 局限与风险
+
+- **27B 不属于受控同设置缩放对照。** v2 Table 1 的 4B/9B 为直接作答，27B 先生成推理再给数值；它的 58.6 是 159 条 QuantiPhy 验证集按四类宏平均的 MRA，不能单独归因于推理或参数规模。此实验不涉及机器人闭环执行。
 
 ### 开源状态（步骤 2.5，2026-09-21）
 
