@@ -567,6 +567,10 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-07] ingest | 补齐 DDGCT 与 GNN–Transformer PM2.5 的两份作者全文
+
+- 更新原详情节点，分别核对评测口径和官方实现，不新增重复实体。
+
 ## [2026-12-06] ingest | SpatialDex：补齐论文全文、开源和真机口径
 
 - 复用 arXiv:2610.29716 的独立节点，不更改详情路径。
