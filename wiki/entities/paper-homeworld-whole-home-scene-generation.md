@@ -13,7 +13,7 @@ tags:
   - llm
   - cuhk
 status: complete
-updated: 2026-11-14
+updated: 2026-12-07
 arxiv: "2606.06390"
 code: https://github.com/Kairos-HomeWorld/HomeWorld
 related:
@@ -97,6 +97,40 @@ flowchart TB
   LOOP -->|通过或达上限| SURF --> SIM
   LOOP -->|未通过| EG
 ```
+
+## 源码运行时序图
+
+入口：平面图推理 `bash floorplan/inference_qwen3.sh <ckpt> demo_data homeworld_predictions.jsonl`（在 LLaMA-Factory 根目录调 `scripts/vllm_infer.py`）；数据准备依次执行 `dataset_floorplan_utils/` 下的 `filter_data.py`、`0_extract_data_v2.py`、`classify.py`；顶视软装 `bash scripts/create_top_view_generation.sh`；中心视重建 `python furniture/center_view_generation_openai/main.py --room_path ... --furniture_path ... --output_dir ...`；布局修正 `bash furniture/revise_layout/run_revise.sh`；台面小物先运行 `python object/extract_surface_info.py --layout_json ... --glb_dir ... --output_path ...`，再接 `object/generate_image/`、`object/parse/` 与 `object/merge/`。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant FP as floorplan/inference_qwen3.sh
+  participant DP as dataset_floorplan_utils
+  participant TV as create_top_view_generation.sh
+  participant CV as center_view/main.py
+  participant RL as revise_layout/run_revise_layout.py
+  participant OB as object/extract_surface_info.py
+  participant IO as Blender 4.5 与资产输出
+
+  FP->>DP: 调 LLaMA-Factory vllm_infer.py 输出 jsonl 并经 kdtree2topology 转拓扑
+  DP->>IO: filter_data 与 0_extract_data_v2 及 classify 按房型输出房间 JSON
+  TV->>IO: 0_top_view_render.py 调 Blender 渲染空房顶视图 0_render_raw.png
+  TV->>TV: 1_inpainting 修图，4_top_view_recognize 识别家具并由 5_sam3 分割掩码
+  TV->>TV: 6_top_view_alignment 对齐，7_top_view_bbox 系列用 VLM 修正包围盒与朝向
+  TV->>IO: 8_organize_json_file 匹配 GLB 资产，9_object_placement 渲染终图
+  loop 每个覆盖优化相机视角
+    CV->>IO: camera_poses 规划机位并调 load_blender_scene_render.py 渲染视角图
+    CV->>CV: run_nano_banana 修复，run_sam 与 run_sam_3d 重建并 run_glb_alignment 对齐
+  end
+  CV->>CV: analyze_layout 与 furniture_json_revision 执行两轮检查与修正
+  RL->>RL: geometric_issues 预检与 draw_layout 绘图并调 vertex_client call_llm
+  RL->>IO: 房型 fixtures 补件后写入 4_furniture_layout_revise.json 与报告
+  OB->>IO: 解析家具 GLB 向上支撑平面输出 table_info.json
+  OB->>IO: generate_image 合成台面图，parse 识别小物并经 merge 合并 JSON
+```
+
+图依据：`Kairos-HomeWorld/HomeWorld@8e5ca62`（2026-12-07 核对），通读了 `README.md`、`floorplan/inference_qwen3.sh`、`floorplan/kdtree2topology/kdtree2topology.py`、`dataset_floorplan_utils/0_extract_data_v2.py`、`scripts/create_top_view_generation.sh`、`furniture/center_view_generation_openai/main.py`、`furniture/revise_layout/run_revise_layout.py` 与 `object/extract_surface_info.py`（及 `object/generate_image/generate_countertop.py`、`object/parse/parse_countertop.py`、`object/merge/merge_countertop.py`）；未下载 Hugging Face 权重与 GLB 资产、未配置 API 密钥或实际运行 Blender 与模型推理。
 
 ## 数据集（计划发布）
 

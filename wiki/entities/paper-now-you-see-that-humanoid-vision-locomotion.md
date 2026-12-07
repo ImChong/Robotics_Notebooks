@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, humanoid, locomotion, perception, depth, end-to-end-vision, privileged-distillation, multi-critic, amp, sim2real, stairs, parkour, dagger, ppo, hit, honor-robotics, rss-2026, unitree]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-07
 arxiv: "2602.06382"
 venue: "RSS 2026"
 related:
@@ -123,6 +123,10 @@ flowchart TB
 - **DAgger 式** 在线：student 用增广深度与环境交互，teacher 用 clean height scan 给监督。
 - $\mathcal{L}_{total}=\mathcal{L}_{behavior}+\lambda_{denoise}\mathcal{L}_{denoise}+\lambda_{kl}\mathcal{L}_{kl}$（$\lambda=0.1$）。
 - **去噪目标** 约束同一帧干净/增广深度的编码一致；**KL** 防表征坍缩。
+
+## 源码运行时序图
+
+**不适用**：官方 GitHub 仓库 `Hellod035/Now_You_See_That@70613d0`（2026-12-07 核对）当前仅包含 `README.md`（方法概述、arXiv/项目页/视频链接与 BibTeX 引用）和 `assets/promo_cover.jpg`，尚未发布任何训练、蒸馏、深度增广或真机部署源码与权重，无实际可运行代码入口。
 
 ## 常见误区
 

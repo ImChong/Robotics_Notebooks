@@ -2,7 +2,7 @@
 type: entity
 tags: [repo, reinforcement-learning, genesis, locomotion, wheel-legged, rsl-rl, sim2sim, independent-maintainer]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-07
 related:
   - ./genesis-sim.md
   - ./rsl-rl.md
@@ -64,6 +64,40 @@ flowchart LR
   D --> E[JIT policy.pt]
   E --> F[MuJoCo gs2mj.py / C++]
 ```
+
+## 源码运行时序图
+
+入口：训练 `python locomotion/wheel_legged_train.py`（或 `pdm run locomotion/wheel_legged_train.py`）；评估与 JIT 导出 `python locomotion/wheel_legged_eval.py`；MuJoCo sim2sim `cd sim2sim && python gs2mj.py`（C++ 入口为 `sim2sim/cpp/gs2mj`）。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Tr as wheel_legged_train.py
+  participant Env as WheelLeggedEnv
+  participant Run as OnPolicyRunner + PPO
+  participant Ev as wheel_legged_eval.py
+  participant MJ as sim2sim gs2mj.py + MuJoCo
+
+  Tr->>Env: gs.init 后加载地形 PNG 与 CJ-003 URDF 构建并行场景
+  Tr->>Tr: 序列化配置至 logs/exp_name/cfgs.pkl
+  Tr->>Run: 实例化 OnPolicyRunner 并调用 runner.learn
+  loop 每次迭代采集 25 步并更新 PPO
+    Run->>Env: alg.act 后执行 env.step 下发腿 PD 与轮速并步进 scene.step
+    Env-->>Run: 返回历史拼接观测、课程奖励与重置标记
+    Run->>Run: alg.compute_returns 与 alg.update 并保存 model_*.pt
+  end
+  Ev->>Env: 读取 cfgs.pkl 构建单环境评估实例
+  Ev->>Ev: runner.load 载入权重并 torch.jit.script 导出 policy.pt
+  loop 评估遥操循环
+    Ev->>Env: 加载 policy.pt 推理动作并注入 gamepad 指令后 env.step
+  end
+  MJ->>MJ: 加载 scence.xml、cfgs.pkl 与 policy.pt
+  loop MuJoCo 100 Hz 控制循环
+    MJ->>MJ: 读取传感器拼接历史观测，推理后写入 d.ctrl 并执行 5 次 mj_step
+  end
+```
+
+图依据：`Albusgive/wheel_legged_genesis@d34f4a1`（2026-12-07 核对），通读 `README.md`、`locomotion/wheel_legged_train.py`、`locomotion/wheel_legged_eval.py`、`locomotion/wheel_legged_env.py`、`rsl_rl/rsl_rl/runners/on_policy_runner.py`、`rsl_rl/rsl_rl/algorithms/ppo.py`、`sim2sim/README.md`、`sim2sim/gs2mj.py` 与 `sim2sim/cpp/gs2mj.cpp`；未下载/加载预训练权重，未运行 Genesis 训练或 MuJoCo 仿真。
 
 ## 工程实践
 

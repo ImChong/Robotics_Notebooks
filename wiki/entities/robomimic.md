@@ -6,7 +6,7 @@ code: https://github.com/ARISE-Initiative/robomimic
 arxiv: "2108.03298"
 tags: [robot-learning, imitation-learning, offline-rl, manipulation, dataset, stanford, ut-austin]
 status: complete
-updated: 2026-10-17
+updated: 2026-12-07
 summary: "robomimic 是机器人示范学习与离线强化学习框架，提供统一的数据集格式、算法实现、训练评测工具和可复现实验；原始 CoRL 研究揭示示范质量、历史信息、观测选择与策略评估对结果的影响。"
 related:
   - ../methods/imitation-learning.md
@@ -92,6 +92,41 @@ CoRL 研究使用 Lift、Can、Square、Tool Hang、Transport 等多阶段操作
 3. **验证损失不能代替策略回放：** 训练目标和任务成功率不同；检查点选择最好结合环境执行评估。
 4. **观测设计会显著影响表现：** 例如腕部相机观察对操作任务可能很关键；图像视角和超参数应作为实验变量记录。
 5. **仿真结论有迁移价值但不覆盖所有真机难点：** 论文的真实 Tool Hang 结果明显低于仿真，说明仿真任务成功不等于真实任务已解决。
+
+## 源码运行时序图
+
+官方入口命令（取自仓库 `docs/introduction/getting_started.md`）：`python robomimic/scripts/train.py --config robomimic/exps/templates/bc.json --dataset datasets/lift/ph/low_dim_v141.hdf5 --debug`，训练得到的检查点再用 `python robomimic/scripts/run_trained_agent.py --agent <ckpt> ...` 回放评估。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as 用户命令行
+    participant T as scripts/train.py
+    participant F as utils/file_utils.py
+    participant D as utils/dataset.py SequenceDataset
+    participant A as algo/bc.py BC
+    participant E as envs/env_robosuite.py EnvRobosuite
+    participant R as run_trained_agent.py
+    U->>T: 传入 config json 与 HDF5 数据集路径
+    T->>T: config_factory 读取并更新配置
+    T->>F: get_env_metadata_from_dataset 读取环境元数据
+    T->>D: TrainUtils.load_data_for_training 构建训练集与验证集
+    T->>A: algo_factory 创建算法模型
+    loop 每个 epoch
+        T->>D: DataLoader 取出序列批数据
+        T->>A: process_batch_for_training 与 train_on_batch
+        opt 满足 rollout.rate 条件
+            T->>E: create_env_from_metadata 创建的环境 reset 与 step
+            E-->>T: 观测 奖励 成功标志
+        end
+        T->>T: TrainUtils.save_model 写出检查点
+    end
+    U->>R: 传入 --agent 检查点路径
+    R->>F: policy_from_checkpoint 与 env_from_checkpoint
+    R->>E: rollout 循环中 policy 产生动作并 env.step
+```
+
+图依据：`ARISE-Initiative/robomimic@d309eae`（2026-12-07 核对），通读了 `robomimic/scripts/train.py`、`robomimic/scripts/run_trained_agent.py`、`robomimic/utils/train_utils.py`（`load_data_for_training` / `run_epoch` / `run_rollout`）、`robomimic/algo/algo.py`（`RolloutPolicy`）与 `robomimic/envs/env_robosuite.py`，并核对了 `robomimic/utils/dataset.py` 与 `algo/bc.py` 的相关接口；未下载数据集与权重，也未实际运行训练。
 
 ## 工程实践
 

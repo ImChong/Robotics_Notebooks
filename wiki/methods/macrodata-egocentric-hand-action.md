@@ -3,7 +3,7 @@ type: method
 tags: [egocentric, hand-pose, 3d-vision, data-engine, manipulation, imitation-learning, vla, macrodata, wilor, hawor]
 title: Macrodata Egocentric Hand-Action Pipeline
 summary: "Macrodata Labs 工程博客给出的 RGB-only 开源配方：保守 WiLoR 检测 + 时序 HaWoR 手重建 + 窗口化 VGGT-Omega 度量相机轨迹与窄后处理，把 egocentric 视频变成世界系 21 关节度量手轨迹；HOT3D Action MPJPE 52.04 mm、81.23% 覆盖、15.53 FPS@H100。"
-updated: 2026-09-28
+updated: 2026-12-07
 status: complete
 related:
   - ./wilor.md
@@ -96,6 +96,10 @@ flowchart TB
 | 世界几何 | DROID-SLAM + Metric3D | **VGGT-Omega** 窗 + depth-derived **Sim(3)** |
 | 缺口填充 | learned motion infiller | 导出保留显式缺失；评测用线性插值 |
 | 后处理 | — | 相机平移轻滤波 + 骨长/腕深窄修正；**拒**关节平滑 |
+
+## 源码运行时序图
+
+**不适用**：本页主体是 Macrodata Labs 博客给出的「WiLoR 检测 + HaWoR 手重建 + 窗口化 VGGT-Omega 拼接 + 窄后处理」组合配方，而 Macrodata 自家端到端编排仓、专有检测器与权重均未开源（见 [sources/sites/macrodata-co.md](../../sources/sites/macrodata-co.md)），不存在可对照的官方入口。核对上游组件仓库：`ThunderVVV/HaWoR@66c7d41` 的入口是 `python demo.py --video_path ./example/video_0.mp4 --vis_mode world`，内部仍用 masked DROID-SLAM 做相机轨迹，`rolpotamias/WiLoR@fcb9113` 只是检测与单帧重建 `demo.py`；两仓（2026-12-07 核对，grep 全部 `.py` 与 `.md`）均无 VGGT-Omega 窗口化、depth-derived Sim(3) 拼接与投影一致后处理的实现，因此画任何「本页配方」的源码时序图都会臆造调用关系。各上游组件的运行入口见 [HaWoR 源码归档](../../sources/repos/hawor.md) 与 [WiLoR](./wilor.md)。
 
 ## 工程实践
 

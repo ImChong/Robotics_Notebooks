@@ -3,7 +3,7 @@
 type: entity
 tags: [world-models, model-based-rl, isaac-lab, anymal, eth-rsl, open-source, dynamics-model, offline-rl, eth]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-07
 related:
   - ../overview/wam-motion-control-five-paths.md
   - ../methods/model-based-rl.md
@@ -88,6 +88,44 @@ flowchart TB
 | **离线想象训练** | ✅ `model_based/train.py` | ✅ `scripts/train.py` |
 | **依赖** | 需安装 **leggedrobotics/rsl_rl_rwm** 替换默认 RSL-RL | Conda + `pip install -e .`（README） |
 | **典型用途** | 论文级复现、可视化、与 Isaac 任务注册表联调 | 快速对齐 **离线 MBRL** 行为、Colab 体验 |
+
+## 源码运行时序图
+
+阶段二（想象训练）入口命令：`uv run isaaclab train --rl_library rsl_rl --task RoboticWorldModel-Velocity-Flat-AnymalD-Imagination --checkpoint src/robotic_world_model/assets/data/anymal_d/world_model.pt`；纯离线入口为 `uv run isaaclab -p scripts/train_offline.py --task RoboticWorldModel-Velocity-Flat-AnymalD-Imagination`。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant CLI as isaaclab train
+  participant Reg as 任务注册 anymal_d/__init__.py
+  participant Run as OnPolicyRunner.learn
+  participant Env as ManagerBasedRLEnv 仿真
+  participant Alg as MBPOPPO
+  participant Dyn as RecurrentDynamics
+  participant Task as VelocityTrackingTask
+
+  CLI->>Reg: 按任务名取 env_cfg 与 AnymalDFlatImaginationRunnerCfg
+  CLI->>Run: 构建 runner 并加载 checkpoint 中的世界模型
+  loop 每个学习迭代的 num_steps_per_env 步
+    Run->>Alg: act(obs) 采样动作
+    Run->>Env: step(actions) 仅少量仿真机器人
+    Run->>Alg: process_env_step(obs, rewards, dones, extras)
+    Alg->>Dyn: observe 与 advance 写入回放缓冲
+  end
+  Run->>Alg: update()
+  Alg->>Dyn: compute_loss 拟合集成 RNN 并执行优化器步
+  loop horizon 个想象步
+    Alg->>Dyn: step(rollout, actions) 自回归预测下一状态
+    Dyn->>Task: post_dynamics 与 reward 与 termination_prob
+    Dyn-->>Alg: 奖励 终止概率 集成不确定性
+    Alg->>Alg: 奖励加 uncertainty_penalty_weight 乘不确定性
+  end
+  Alg->>Alg: PPO 更新 联合真实与想象 rollout 存储
+```
+
+离线分支：`scripts/train_offline.py` 用 `DatasetEnv` 读取 `state_action_data_0.csv` 并按段回放，`step` 忽略动作，不接仿真；`AnymalDFlatOfflineRunnerCfg` 经 `create_rsl_rl_runner` 构建 runner 后调用 `runner.learn`，想象 rollout 起点来自数据集状态。可视化入口是 `...-Visualize` 任务：`ManagerBasedVisualizeEnv` 成对放置仿真机器人与由 `VisualizeRunner` 注入的 `dynamics` 自回归预测机器人。
+
+图依据：`leggedrobotics/robotic_world_model@1a603a1` 与其依赖的 `leggedrobotics/rsl_rl_rwm@56a06d5`（2026-12-07 核对），通读了 README、`scripts/train_offline.py`、`envs/dataset_env.py`、`envs/visualize_env.py`、`rsl_rl/rwm_cfg.py`、ANYmal D 任务注册与 `rsl_rl_rwm_cfg.py`，以及 `rsl_rl_rwm` 的 `on_policy_runner.py` 学习循环、`mbpo_ppo.py` 与 `recurrent_dynamics.py`；未安装 Isaac Lab、未下载 LFS 权重与数据、未运行训练，`isaaclab train` 命令内部实现未展开。注意：该仓 README 于 2026-12-07 已发布 v2.0（Isaac Lab 3.1、RSL-RL 6，含 Unitree G1，旧版保留在 `legacy` 分支），与本页前文基于 v1 的表述有差异；Lite 仓未纳入本图。
 
 ## 常见误区或局限
 

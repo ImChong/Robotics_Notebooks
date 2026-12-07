@@ -2,7 +2,7 @@
 type: method
 tags: [coding-agents, skill-library, continual-learning, code-as-policy, nvidia-gear, manipulation, sim2real, evolutionary-search, nvidia]
 status: complete
-updated: 2026-12-01
+updated: 2026-12-07
 original:
   - ../../sources/papers/aspire_nvidia_gear_2026.md
 date: 2026-06-30
@@ -203,6 +203,48 @@ flowchart TB
 - [sources/papers/aspire_nvidia_gear_2026.md](../../sources/papers/aspire_nvidia_gear_2026.md)
 - [sources/sites/nvidia-research-aspire.md](../../sources/sites/nvidia-research-aspire.md)
 - Lu et al., *ASPIRE: Agentic /Skills Discovery for Robotics*, NVIDIA GEAR 等, 2026. <https://research.nvidia.com/labs/gear/aspire/>
+
+## 源码运行时序图
+
+入口：先按 `.claude/skills/iterative-debugging/SKILL.md` 用 `python3 .claude/skills/iterative-debugging/scripts/init_run.py --tasks <tasks.json>` 建立 campaign，再由 Actor 子代理反复执行单回合 `cap-harness run --benchmark libero-pro --suite libero_object_swap --task-id 0 --seed 1 --program examples/libero/object_swap_seed1.py --output-root outputs`，最后由协调器用 `run_validation.py` 做留出集验证。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Coord as 协调器 coding agent
+    participant Init as scripts/init_run.py
+    participant Wkr as Actor 子代理
+    participant CLI as cli.py run
+    participant Run as run.py run_program
+    participant Ad as LiberoAdapter
+    participant Api as CapApi 与 Providers
+    participant Exec as runtime.py ProgramExecutor
+    participant Rec as artifacts.py RunRecorder
+    participant Val as scripts/run_validation.py
+    participant Ver as Verifier 子代理
+    Coord->>Init: 读 SKILL.md 后写 tasks.json 并初始化 RUN_ROOT
+    Coord->>Wkr: 按 subagent-prompt.md 为每个 pending 任务派发
+    loop 在开发种子上按失败模式迭代
+        Wkr->>CLI: cap-harness run 执行当前 Python 控制程序
+        CLI->>Run: run_program 解析 benchmark suite task seed
+        Run->>Ad: 创建适配器并 reset 到指定种子场景
+        Run->>Api: 装配 SAM3 ContactGraspNet PyRoKi CuRobo 并注册工具
+        Run->>Exec: execute_program 做 AST 校验后 exec 程序
+        Exec->>Api: 程序调用感知 抓取 IK 轨迹规划等工具
+        Api->>Ad: step 与 execute_trajectory 推进 20Hz 仿真
+        Exec->>Rec: 逐工具调用写 span 关键帧 overlay 与视频
+        Run->>Ad: check_success 判定任务成败
+        Run->>Rec: finalize 写 outcome.json 与 run.json
+        Wkr->>Rec: 读取运行目录 trace 定位失败原语后改写程序
+    end
+    Coord->>Val: 对选定程序跑留出种子
+    Val->>CLI: 每个种子起新进程执行 cap-harness run
+    Val->>Val: 读 outcome.json 的 task_success 汇总
+    Coord->>Ver: 有技能提案时派发 verifier-prompt.md 复现修复
+    Ver-->>Coord: verified 才由协调器并入 skills 并跑 lint_skills.py
+```
+
+图依据：`NVlabs/ASPIRE@fa00f0e`（2026-12-07 核对），通读了 `README.md`、`docs/libero-pro.md`、`.claude/skills/iterative-debugging/` 的 `SKILL.md` 与 `subagent-prompt.md` 及 `main-agent-prompt.md` 相关段、`scripts/run_validation.py`、`src/cap_harness/cli.py` / `run.py` / `runtime.py` / `artifacts.py` 与 `libero/adapter.py` 的接口。未下载 SAM3 等权重、未运行任何仿真或 coding agent，协调器 / Actor / Verifier 的循环由 Skill 提示词驱动，并非单一 Python 主程序，进化搜索（`evosearch`）分支未单独画出。
 
 ## 工程实践
 

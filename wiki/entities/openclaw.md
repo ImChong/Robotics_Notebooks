@@ -2,7 +2,7 @@
 type: entity
 tags: [entity, llm-agents, agent-infrastructure, skills, messaging-gateway, voice, openclaw, embodied-ai]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-07
 related:
   - ./rosclaw.md
   - ./roboclaw.md
@@ -74,6 +74,39 @@ flowchart LR
 | **控制平面** | 意图、长期记忆、技能选择、确认与安全话术 |
 | **技能** | 声明式 `SKILL.md` 能力包（办公、检索、机器人相关自定义） |
 | **执行** | 本机工具，或经 Gateway 调用导航/操作服务 |
+
+## 源码运行时序图
+
+入口命令：`openclaw onboard --install-daemon` 完成配置后，运行 `openclaw gateway`（`openclaw.mjs` → `src/entry.ts` → `src/cli/gateway-cli/run.ts`）启动 Gateway，再由 IM 通道插件或 `openclaw agent` 驱动一轮对话。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 用户 IM 或 CLI
+  participant E as openclaw.mjs 与 src/entry.ts
+  participant G as gateway-cli/run.ts 与 server-start.ts
+  participant CH as 通道插件 extensions/telegram 等
+  participant D as auto-reply/dispatch.ts
+  participant R as reply/get-reply.ts 与 agent-runner
+  participant A as embedded-agent-runner/run-orchestrator.ts
+  participant S as skills/runtime/embedded-run-entries.ts
+  U->>E: openclaw gateway
+  E->>G: runCli 后 runGatewayLoop 调用 startGatewayServer 默认端口 18789
+  G->>CH: 网关启动后各通道监听入站消息
+  U->>CH: 发送文本或语音消息
+  CH->>D: dispatchInboundMessage 带 MsgContext 与回复调度器
+  D->>R: dispatchReplyFromConfig 经 getReplyFromConfig 进入 runPreparedReply
+  R->>S: resolveEmbeddedRunSkillEntries 加载工作区技能快照
+  R->>A: runReplyAgent 调用 runEmbeddedAgent
+  loop 模型推理与工具调用
+    A->>A: subscribeEmbeddedAgentSession 订阅流式助手文本与工具事件
+  end
+  A-->>R: 返回回复载荷与用量
+  R-->>CH: 回复调度器投递
+  CH-->>U: 通道回复消息
+```
+
+图依据：`openclaw/openclaw@927fb5a5f`（2026-12-07 核对），通读了 README 快速开始与 `docs/concepts/agent-loop.md`，并核对 `openclaw.mjs`、`src/entry.ts`、`src/cli/gateway-cli/run.ts`、`src/gateway/server-start.ts`、`src/auto-reply/dispatch.ts`、`src/auto-reply/reply/` 下 dispatch-from-config、get-reply、agent-runner-embedded-candidate、`src/agents/embedded-agent-runner/run-orchestrator.ts` 与 `src/skills/runtime/embedded-run-entries.ts` 的入口与调用关系；仓库体量很大（约 6.9 万文件），工具执行、记忆、沙箱与各通道细节未逐一展开；未安装、未配置模型密钥、未实际运行。机器人接入（Philia 或 RosClaw）属于外部插件与网关，不在本仓库的该调用链内，故图中未画。
 
 ## 工程实践
 

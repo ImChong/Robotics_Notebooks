@@ -2,7 +2,7 @@
 type: method
 tags: [score-matching, diffusion, generative-prior, humanoid, unitree-g1, paper, amp, motion-prior, sfu, nvidia, sony, stanford]
 status: complete
-updated: 2026-12-03
+updated: 2026-12-07
 venue: arXiv
 related:
   - ../entities/paper-smp.md
@@ -101,6 +101,41 @@ flowchart TD
   E --> G
   G --> H["自然且完成任务的行为"]
 ```
+
+## 源码运行时序图
+
+入口命令：`uv run scripts/train.py Smp-Forward-G1 --env.scene.num-envs=4096`（先验可用 `uv run scripts/pretrain.py --data-dir datasets/npz/forward/ ...` 自训，也可直接用仓库内置 checkpoint）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CSV as csv_to_npz.py
+    participant Norm as compute_norm_stats.py
+    participant Pre as pretrain.py
+    participant Train as scripts/train.py
+    participant Env as mjlab ManagerBasedRlEnv
+    participant Evt as events.py init_smp_state 与 gsi_reset
+    participant Rew as rewards.py task_smp_product
+    participant Prior as 冻结 DiffusionDenoiser
+    participant PPO as mjlab RSL-RL PPO
+
+    CSV->>Norm: LAFAN G1 CSV 重放 FK 后切成 59 维窗口 NPZ
+    Norm->>Pre: 全库 q01 与 q99 写入 norm_stats.npz
+    Pre->>Prior: DDPM 加噪 + L1 预测噪声 保存 pretrained_*.pt
+    Train->>Env: import smp.rl.tasks 注册 Smp-Forward-G1 并交给 mjlab train main
+    Env->>Evt: startup 事件 load_denoiser 冻结先验并预采样 GSI 窗口池
+    Evt->>Env: reset 事件 gsi_reset 写入末帧状态并预填 MotionFeatureBuffer
+    loop 每个控制步
+        PPO->>Env: 动作
+        Env->>Rew: 回传仿真状态
+        Rew->>Prior: 在固定步 8 15 22 加噪当前窗口并预测噪声
+        Prior-->>Rew: 噪声误差 经 DiffNormalizer 归一化
+        Rew-->>PPO: 奖励 = 任务项 x exp(-ws x 误差)
+    end
+    Evt-->>Env: 每 2400 步 gsi_refresh 用 DDPM 采样替换池内窗口
+```
+
+图依据：`SUZ-tsinghua/smp@28d1dfd`（2026-12-07 核对），通读了 `README.md`、`scripts/train.py`、`scripts/pretrain.py`、`scripts/csv_to_npz.py`、`scripts/compute_norm_stats.py`、`src/smp/rl/events.py`、`rewards.py`、`rl_cfg.py`、`utils.py` 及 `tasks/steering/forward_env_cfg.py`。PPO 本体来自 mjlab 依赖，未单独读其源码；未下载数据集、未运行训练。此为 mjlab 上的 G1 复现，论文作者的官方实现见 [MimicKit](../entities/mimickit.md)。
 
 ## 工程实践：G1 + mjlab 复现
 

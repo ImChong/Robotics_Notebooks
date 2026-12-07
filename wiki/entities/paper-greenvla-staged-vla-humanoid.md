@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, vla, humanoid, multi-embodiment, flow-matching, behavior-cloning, reinforcement-learning, manipulation, bimanual, data-curation, sber-robotics, google]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-07
 arxiv: "2602.00919"
 related:
   - ../methods/vla.md
@@ -113,6 +113,42 @@ flowchart TB
 | CALVIN ABC→D | R2 显著提升 **ACL** 与组合泛化 |
 | 电商货架 | JPM 在 **SKU 级** 与 **OOD 包装** 上大幅提升 |
 | Green 人形 | pick/place/handover/水果分拣/清理；**OOD 布局** 仍任务跟随 |
+
+## 源码运行时序图
+
+微调入口：`accelerate launch --num_processes=8 --config_file <accelerate_config> lerobot/scripts/train_with_validation.py --config-name=finetune_greenvla_bridge`（需先 `accelerate launch lerobot/scripts/compute_dataset_stats.py --data-config <name> --assets-dir <dir>` 生成归一化统计）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as accelerate launch
+    participant T as train_with_validation.py
+    participant D as train_utils 与 create_dataloader
+    participant P as GreenVLAPolicy
+    participant M as GreenVLAPolicyModel
+    participant O as update_policy
+    U->>T: 启动 hydra_train 并读取 finetune_greenvla_bridge.yaml
+    T->>D: instantiate_data_config 构建 robotics_dataset 工厂
+    T->>D: create_train_val_datasets_distributed 或 create_lerobot_dataset_by_config
+    D-->>T: 数据集与 norm_stats
+    T->>P: hydra instantiate 策略并 load_safetensors_weights 载入 pretrained_path
+    loop 每个 micro step
+        T->>T: next dl_iter 取批次并 torch_preprocess_dict 做图像增强
+        T->>O: update_policy 传入 batch
+        O->>P: policy batch 即 forward
+        P->>M: forward_flow_matching 前缀 KV 缓存加动作专家去噪损失
+        M-->>O: loss
+        O->>O: accelerator.backward 梯度裁剪 optimizer.step
+    end
+    opt 每 val_freq 步
+        T->>D: evaluate_policy 计算 val_loss 与 val_action_mse
+    end
+    T->>T: save_checkpoint 并 update_last_checkpoint
+```
+
+推理路径（`examples/example_inference_bridge.py`）：`load_pretrained_policy(model, data_config_name="bridge")` 返回 `policy, input_transforms, output_transforms` → `input_transforms(raw_obs)` → `torch_preprocess_dict_inference` / `move_dict_to_batch_for_inference` → `policy.select_action(batch)`（flow_matching 模式下进入 `sample_actions`：`encode_vlm_prefix_with_kv_cache` 后在 `denoise_step` 上从 t=1 积分到 0）→ `output_transforms` 反归一化并把增量转绝对动作。示例使用随机构造的假观测，不连接真机或仿真器。
+
+图依据：`greenvla/GreenVLA@2a2439c`（2026-12-07 核对），通读了 README、`docs/FINE_TUNING.md`、`docs/INFERENCE.md`、`lerobot/scripts/train_with_validation.py`、`lerobot/common/utils/train_utils.py` 的 `update_policy` / 数据构建部分、`policies/factory.py`、`modeling_greenvla_policy.py` 与 `finetune_greenvla_bridge.yaml`。未下载权重、未运行；仓库内未检索到 DataQA、IQL（R2）、JPM、GigaVision 的实现（仅发布 R1/R2 checkpoint 与 BC/flow 微调与推理代码），故图中不含这些模块。
 
 ## 结论
 

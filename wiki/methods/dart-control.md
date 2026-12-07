@@ -2,7 +2,7 @@
 type: method
 tags: [human-motion, text-to-motion, diffusion, autoregressive, spatial-control, smpl-x, real-time, eth-zurich]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-07
 related:
   - ./diffusion-motion-generation.md
   - ./hy-motion-1.md
@@ -117,6 +117,43 @@ flowchart TB
     roll --> phc
   end
 ```
+
+## 源码运行时序图
+
+入口：训练原语 VAE 与潜去噪器 `python -m mld.train_mvae ...` 与 `python -m mld.train_mld ...`；离线与交互文本 rollout `source ./demos/rollout.sh`（`mld.rollout_mld`）与 `source ./demos/run_demo.sh`（`mld.rollout_demo`）；潜噪声优化 `source ./demos/inbetween_babel.sh`（`mld.optim_mld`）与 `source ./demos/scene.sh`（`mld.optim_scene_mld`）；RL 路点控制 `python -m control.train_reach_location_mld ...` 与 `source ./demos/goal_reach.sh`（`control.test_reach_location_mld`）；回放渲染 `python -m visualize.vis_seq --seq_path ...`。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant DS as data_loaders/dataset.py
+  participant MVAE as model/mld_vae.py AutoMldVae
+  participant MLD as mld/train_mld.py Trainer
+  participant Roll as mld/rollout_mld.py / rollout_demo.py
+  participant Diff as ClassifierFreeWrapper + SpacedDiffusion
+  participant Optim as mld/optim_mld.py / optim_scene_mld.py
+  participant RL as control/train_reach_location_mld.py + EnvReachLocationMLD
+  participant Vis as visualize/vis_seq.py
+
+  MLD->>DS: get_batch 加载 AMASS/BABEL 或 HML3D 原语序列
+  MLD->>MVAE: 冻结 encode 将未来帧压入紧凑潜向量
+  MLD->>Diff: q_sample 加噪并训练 DenoiserMLP 或 DenoiserTransformer
+  opt stage2 与 stage3 scheduled training
+    MLD->>Diff: p_sample_loop 采样自回归 rollout 历史替代真值
+  end
+  Roll->>DS: SinglePrimitiveDataset 载入种子历史并 encode_text 编码文本
+  loop 逐原语自回归 rollout
+    Roll->>Diff: p_sample_loop 或 ddim_sample_loop 结合 CFG 采样潜向量
+    Diff->>MVAE: decode 解码未来帧并 transform_primitive_to_world
+    Roll->>DS: get_blended_feature 规范化末 H 帧更新历史条件
+  end
+  opt 潜噪声优化或 RL 路点控制
+    Optim->>Diff: ddim_sample_loop_full_chain 反传关节与 SDF 损失优化 noise
+    RL->>Diff: PolicyReachLocation 输出潜噪声动作交 env.step 评估奖励
+  end
+  Roll->>Vis: 保存 sample_0.pkl 与 smplx.npz 供 pyrender 或 Blender 渲染
+```
+
+图依据：`zkf1997/DART@bb67ae1`（2026-12-07 核对），通读了 `README.md`、`demos/*.sh`、`mld/train_mvae.py`、`mld/train_mld.py`、`mld/rollout_mld.py`、`mld/rollout_demo.py`、`mld/optim_mld.py`、`mld/optim_scene_mld.py`、`control/train_reach_location_mld.py`、`control/test_reach_location_mld.py`、`control/env/env_reach_location_mld.py`、`model/mld_vae.py`、`model/mld_denoiser.py` 与 `visualize/vis_seq.py`；未下载 Google Drive 权重与数据集，未实际运行训练或推理。
 
 ## 常见误区或局限
 

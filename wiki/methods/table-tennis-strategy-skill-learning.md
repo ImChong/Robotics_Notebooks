@@ -2,7 +2,7 @@
 type: method
 tags: [character-animation, table-tennis, hierarchical-rl, ase, vr, multi-agent, mode-collapse]
 status: complete
-updated: 2026-11-21
+updated: 2026-12-07
 arxiv: "2407.16210"
 original: ../../sources/papers/table_tennis_strategy_skill_arxiv_2407_16210.md
 related:
@@ -82,6 +82,10 @@ flowchart TB
 ## 与 SMPLOlympics 的关系
 
 [SMPLOlympics](../entities/smplolympics.md) 在同一作者群生态中提供 **乒乓球练习环境** 与 **PULSE+AMP 基线**（Avg Hits 1.83）；本工作专注 **多技能 + 策略 + 人–机 VR**，是专项深化而非替代 benchmark。
+
+## 源码运行时序图
+
+**不适用**：官方仓库 `jiashunwang/PhysicsPingPong@b4557f6`（2026-12-07 核对）仅包含 `README.md`，仅提供 Google Drive 上的处理后动作数据（ASE 格式）与 mocap 数据链接，未公开发布可运行的训练、推理或仿真源码实现（README 说明原始代码需邮件联系作者获取）。
 
 ## 工程实践
 

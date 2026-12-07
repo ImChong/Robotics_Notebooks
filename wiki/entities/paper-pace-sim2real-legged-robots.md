@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, repo, sim2real, system-identification, actuator, locomotion, isaac-lab, anymal, quadruped, energy-efficiency, eth, ppo]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-07
 arxiv: "2509.06342"
 venue: IJRR (submitted)
 code: https://github.com/leggedrobotics/pace-sim2real
@@ -135,6 +135,40 @@ flowchart TB
 - **能效指标：** ANYmal 全流程 **CoT 1.27**，相对原文所述先前工作 **降低 32%**，且 **未做动力学参数随机化**——支撑「辨识对齐优于盲目随机化」的核心论点。
 - **自下而上验证（三层）：** 单驱动器高带宽力矩跟踪 → 悬空整机 joint-delta 相位图对比（无模型 / Actuator Network / PACE，论文 Fig.1）→ 地面 locomotion 跟踪与长时能效。
 - **奖励精简消融：** 在动力学对齐后，仅 **四项** 奖励（速度跟踪、能量、碰撞、足端触地）即可支撑稳定 locomotion，验证 reward 与物理对齐的充分性。
+
+## 源码运行时序图
+
+入口命令（README「Running an Example: ANYmal D」）：`python scripts/pace/data_collection.py` 生成 `data/anymal_d_sim/chirp_data.pt`，再 `python scripts/pace/fit.py` 做 CMA-ES 拟合并写入 `logs/pace/anymal_d_sim/`。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 用户
+  participant DC as scripts/pace/data_collection.py
+  participant Env as Isaac-Pace-Anymal-D-v0 环境
+  participant Act as PaceDCMotor
+  participant Fit as scripts/pace/fit.py
+  participant CMA as CMAESOptimizer
+  U->>DC: 运行数据采集脚本
+  DC->>Env: gym.make 并写入固定的 armature 阻尼 摩擦 偏置 延迟
+  DC->>Act: update_time_lags 与 update_encoder_bias
+  loop 线性 chirp 0.1 到 10 Hz 共 20 秒
+    DC->>Env: env.step 关节位置目标
+    Env-->>DC: joint_pos 与 joint_pos_target
+  end
+  DC-->>U: torch.save chirp_data.pt 含 time dof_pos des_dof_pos
+  U->>Fit: 运行参数拟合脚本
+  Fit->>CMA: 读取 chirp_data.pt 并创建 CMAESOptimizer
+  CMA->>Env: update_simulator 把种群参数写入 4096 个并行环境
+  loop 直到 finished
+    Fit->>CMA: tell 累加仿真与真实关节位置的平方误差
+    Fit->>Env: env.step 回放 des_dof_pos
+    Fit->>CMA: 轨迹结束后调用 evolve 更新 CMA 分布
+  end
+  CMA-->>U: 写出 best_trajectory.pt mean_NNN.pt 与 TensorBoard 日志
+```
+
+图依据：`leggedrobotics/pace-sim2real@7ad0f45`（2026-12-07 核对），通读了 `README.md`、`scripts/pace/data_collection.py`、`scripts/pace/fit.py`、`optim/cma_es.py`、`utils/pace_actuator.py` 及任务注册与环境配置；未安装 Isaac Sim、未实际运行。该仓库公开的是悬空 chirp 采集与 CMA-ES 辨识管线，ANYmal 任务未注册 RL 训练入口（`scripts/rsl_rl/train.py` 为通用脚本，仅模板任务带 `rsl_rl_cfg_entry_point`），论文中的四项物理能量 reward 与 PPO 训练、真机部署未见于该仓库，因此图中不含这一段。
 
 ## 工程实践
 

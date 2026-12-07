@@ -2,7 +2,7 @@
 type: method
 tags: [humanoid, tactile-sensing, visuo-tactile, imitation-learning, behavior-cloning, loco-manipulation, transformer]
 status: complete
-updated: 2026-11-15
+updated: 2026-12-07
 related:
   - ../entities/paper-humanoid-touch-dream.md
   - ./imitation-learning.md
@@ -89,6 +89,39 @@ flowchart LR
 | Tactile latent dream expert | 未来触觉 latent | EMA tactile tokenizer + cosine / magnitude loss | 学习空间接触结构，降低 raw tactile 噪声影响 |
 
 EMA tactile tokenizer 的作用类似慢速 teacher：它不反传梯度，只提供稳定 latent target，避免 student tokenizer 和 tactile detokenizer 共同塌缩到无信息表示。
+
+## 源码运行时序图
+
+入口：训练在 `htd_policy/` 运行 `python train_mxt.py --touch_dreaming --dataset_dir /path/to/processed/my_task --ckpt_dir ../runs/run --task_name my_task --min_val_num 1`；硬件推理在 `robot_control/` 先启动 `python hand_drivers/inspire_dftp.py` 与 `python g1_inspire_wb_controller.py --g1_type 0 --hand_type dftp`，再于 `policy_rollout/` 运行 `OMP_NUM_THREADS=1 python policy_rollout.py --model_path ../runs/run_my_task_HTD --policy_class MXT --embodiment g1_inspire_wb --inspire_hand_type dftp --use_wrist_camera True --embodiment_config_path ../htd_policy/configs/htd/dftp_nonwalk_latent16.yaml --trunk_config_path ../htd_policy/configs/htd/trunk_nonwalk.yaml`。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Tr as train_mxt.py
+  participant DS as mxt_utils.py load_data
+  participant Pol as policy.py MXTPolicy
+  participant Net as detr_vae.py CrossTransformer
+  participant RO as policy_rollout.py HTDPolicyRollout
+  participant WBC as g1_inspire_wb_controller.py
+  participant G1 as g1_wholebody.py + G1
+
+  Tr->>DS: load_data 读取处理后 HDF5 与归一化统计
+  Tr->>Pol: make_policy 构建 MXTPolicy 与 CrossTransformer
+  loop 训练步 num_steps
+    Tr->>Net: compute_loss 编码多模态观测并前向 Transformer
+    Net-->>Tr: action_heads 损失与 EMA dream_heads 损失求和
+    Tr->>Pol: optimizer step 后调用 post_step 更新 EMA teacher
+  end
+  Tr-->>RO: 保存 policy_last.ckpt、all_configs.json 与 dataset_stats.pkl
+  RO->>RO: 相机线程与 DDS 订阅更新图像、本体与触觉缓存
+  loop 控制步 control_freq
+    RO->>Net: 按推理间隔调用 forward 仅解码动作块
+    RO->>WBC: publish_wb_teleop_data 通过 DDS 发布 TeleopDataWB
+    WBC->>G1: ctrl_whole_body_from_cmds 求解臂 IK 与下肢 JIT 策略
+  end
+```
+
+图依据：`chrisyrniu/humanoid-touch-dream@557bdeb`（2026-12-07 核对），通读 `README.md`、`htd_policy/README.md`、`htd_policy/train_mxt.py`、`htd_policy/mxt_utils.py`、`htd_policy/policy.py`、`htd_policy/detr/models/detr_vae.py`、`policy_rollout/README.md`、`policy_rollout/policy_rollout.py`、`robot_control/README.md`、`robot_control/g1_inspire_wb_controller.py` 与 `robot_control/g1_wholebody.py`；未下载 Hugging Face 数据集或实机运行训练与推理。
 
 ## 工程实践
 - **部署只保留动作头**：Dream heads 仅在训练中提供辅助 loss，推理链路不增加复杂度。

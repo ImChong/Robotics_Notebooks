@@ -14,7 +14,7 @@ tags:
   - tsinghua
   - shanghai-pil
 status: complete
-updated: 2026-11-22
+updated: 2026-12-07
 project_id: heft
 arxiv: "2607.02332"
 original: ../../sources/papers/heft_arxiv_2607_02332.md
@@ -141,6 +141,42 @@ flowchart TB
 - Teacher：$z_t=E_p(S_{\mathrm{clean},t},S_{\mathrm{priv},t})$。
 - Adapter：$\hat z_t=E_a(S_{\mathrm{prop},t},S_{\mathrm{raw},t})$，最小化 $\|\hat z_t-z_t\|_2^2$。
 - 部署仅保留 **student + adapter**；重建参考、窗上界、负载与仿真特权全部移除。
+
+## 源码运行时序图
+
+入口：训练三阶段串联 `bash train.sh`（内部以 `uv run torchrun` 调用 `scripts/train.py`），导出与评测 `uv run python scripts/eval.py --run_path <wandb_run> -p --export`；部署侧在 `sim2real` 分支依次启动 `uv run src/sim2sim.py --robot g1`（或 `l7` / `g1_sim2real` C++ bridge）、可选 `uv run python serve_xrobot_teleop.py --robot g1` 与 `uv run src/deploy.py --robot g1`。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant SH as train.sh
+  participant TR as scripts/train.py
+  participant EV as SimpleEnv
+  participant PO as PPOPolicy
+  participant EX as eval.py 与 play.py
+  participant VR as serve_xrobot_teleop.py
+  participant DP as deploy.py Controller
+  participant IO as sim2sim.py 与 g1_udp_bridge
+
+  SH->>TR: torchrun 依次串联 +exp=train、+exp=adapt 与 +exp=finetune
+  TR->>EV: make_env_policy 构建 SimpleEnv、MotionTrackingCommand 与 window_cap_hand_load
+  EV->>EV: 加载 vr_paired clean/raw 切片并初始化 WindowLoadCapacityLookup
+  loop 每个迭代采样 train_every 步后更新参数
+    TR->>PO: get_rollout_policy 按阶段选择 encoder_priv+actor_teacher 或 adapt_module+actor_student
+    TR->>EV: step_and_maybe_reset 步进 mjlab 仿真与 5 s 窗双手腕负载
+    EV-->>TR: 返回 student raw 观测、teacher clean 目标及奖励
+    TR->>PO: train_op 执行 _train_ppo 与 _train_estimator 对齐潜变量
+  end
+  EX->>PO: eval.py --export 载入检查点并用 ObsNorm.from_vecnorm 固化归一化
+  EX-->>DP: export_onnx 导出 policy.onnx、policy.pt 与 policy.json
+  opt sim2real 分支 VR 实时遥操作与低层 PD 控制
+    IO-->>DP: UDPRobotHigh 回传关节状态 q/dq 与 IMU 姿态角速度
+    VR->>DP: XRobotRetargetWorkerRuntime 经 ZMQ 向 TrackingPolicyRaw 发送重定向姿态
+    DP->>IO: ONNXModule 推理动作并下发关节目标 q_des、kp、kd
+  end
+```
+
+图依据：`Axellwppr/motion_tracking@731c3c4`（`main` 分支）与 `Axellwppr/motion_tracking@0d5ba31`（`sim2real` 分支，2026-12-07 核对），通读两分支 `README.md`、`train.sh`、`scripts/train.py`、`scripts/eval.py`、`scripts/utils/helpers.py`、`scripts/utils/play.py`、`active_adaptation/envs/base.py`、`active_adaptation/envs/locomotion.py`、`active_adaptation/envs/mdp/commands/motion_tracking/core.py`、`active_adaptation/envs/mdp/randomizations/core.py`、`active_adaptation/utils/window_load_capacity.py`、`active_adaptation/learning/ppo/ppo.py`、`active_adaptation/utils/export.py`、`sim2real/src/deploy.py`、`sim2real/src/sim2sim.py`、`sim2real/src/runtime/policy.py` 与 `sim2real/teleop/serve_xrobot_teleop.py`；未下载外部数据集或运行训练与真机部署。
 
 ## 真机演示（项目页公开）
 

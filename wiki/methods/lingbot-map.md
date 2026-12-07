@@ -2,7 +2,7 @@
 type: method
 tags: [3d-reconstruction, foundation-model, transformer, slam, streaming-perception]
 status: complete
-updated: 2026-12-02
+updated: 2026-12-07
 related:
   - ../entities/paper-lingbot-map.md
   - ../entities/paper-lingbot-map-v2.md
@@ -106,6 +106,39 @@ flowchart LR
 - **Trajectory memory**：对更早帧丢弃高维 image token，仅保留少量与位姿/轨迹相关的紧凑 token，并施加时序位置编码，用于**抑制长程漂移**。
 
 **历史状态不会严格恒定。** [论文 v3 §3.2](https://arxiv.org/html/2604.14141v3#S3.SS2) 的复杂度模型中，设锚点数为 $n$、局部窗为 $k$、每帧图像 token 为 $M$、总帧数为 $T$，则上下文为 $(n+k)M+6T$。窗口外不再保留全部图像 token，但每个仍保留在记忆中的历史帧有 6 个上下文 token。FlashInfer 的分页管理降低缓存操作开销，不改变这个增长项。
+
+## 源码运行时序图
+
+入口命令：`python demo.py --model_path /path/to/lingbot-map.pt --image_folder example/courthouse --mask_sky`（默认 `--mode streaming`，浏览器打开 `http://localhost:8080` 的 viser 查看器）。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 用户
+  participant D as demo.py main
+  participant L as load_and_preprocess_images
+  participant G as GCTStream
+  participant A as AggregatorStream
+  participant H as 相机头与深度点云头
+  participant V as PointCloudViewer
+
+  U->>D: 运行 demo.py 并指定 model_path 与 image_folder
+  D->>L: load_images 读取图像或按 fps 抽帧并裁剪到 518 宽
+  D->>G: load_model 构建 GCTStream 并 load_state_dict 载入 pt 权重
+  D->>G: inference_streaming(images, num_scale_frames, keyframe_interval)
+  G->>G: clean_kv_cache 清空聚合器与相机头缓存
+  G->>A: 阶段一 forward 一次处理前 num_scale_frames 个尺度帧
+  loop 阶段二 逐帧因果推理
+    G->>A: forward 单帧 num_frame_per_block 为 1 并读写 KV 缓存
+    A->>H: 多层 token 送入 camera_head 与 depth_head 和 point_head
+    H-->>G: pose_enc 与 depth 与 world_points 及置信度
+  end
+  G-->>D: 拼接各帧预测 pose_enc depth world_points frame_type
+  D->>D: postprocess 把 pose_enc 解码为外参内参并转 CPU
+  D->>V: PointCloudViewer(...).run() 启动 viser 服务显示点云与轨迹
+```
+
+> 图依据：`Robbyant/lingbot-map@d35a78c`（2026-12-07 核对），通读了 `README.md` 快速开始、`demo.py`、`lingbot_map/models/gct_stream.py`（`inference_streaming`、`clean_kv_cache`、`_set_skip_append`）、`gct_base.py`（`forward` 与 `_predict_*`）及 `aggregator/stream.py` 的 FlashInfer/SDPA 分支入口，并浏览了 `vis/point_cloud_viewer.py`；未下载权重、未实际运行。非关键帧（`--keyframe_interval` 大于 1）只参与注意力而不写入 KV，`--mode windowed` 改走 `gct_stream_window.py` 的 `inference_windowed`，图中未展开。
 
 ## 工程实践
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, standing-up, fall-recovery, unitree-g1, ppo, sim2real, whole-body-control, isaac-gym, multi-critic]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-07
 arxiv: "2502.08378"
 related:
   - ../tasks/balance-recovery.md
@@ -99,6 +99,42 @@ flowchart TB
 - **观测：** IMU 角速度、roll/pitch、关节位/速、上步动作、当前 $\beta$；叠加 **5 帧历史** 以增强接触丰富阶段的隐式接触感知。
 - **动作：** 关节位置增量 → PD 力矩（仿真 200 Hz，真机 500 Hz）；策略 **50 Hz**。
 - **域随机化：** 躯干/连杆质量、CoM 偏移、摩擦与恢复系数、PD 增益、力矩 RFI、控制延迟、初始关节扰动等（详见论文 Table II）。
+
+## 源码运行时序图
+
+训练入口：`python legged_gym/scripts/train.py --task g1_ground --run_name test_g1`（`g1_ground` 可换为 `platform` / `slope` / `wall`），回放用 `play.py --checkpoint_path`，评测用 `scripts/eval/eval_ground.py`。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as 用户命令行
+    participant T as train.py
+    participant R as task_registry
+    participant E as host_ground.LeggedRobot
+    participant P as OnPolicyRunner与PPO
+    participant S as RolloutStorage
+    U->>T: train.py --task g1_ground --run_name
+    T->>R: make_env 按注册名取配置与环境类
+    R->>E: 创建 Isaac Gym 仿真并注册多地形环境
+    T->>R: make_alg_runner 构建 ActorCritic 与 PPO
+    T->>P: learn 12000 次迭代
+    loop 每次迭代的 rollout
+        P->>E: step 传入策略动作
+        E->>E: 动作乘 action_rescale 后算 PD 力矩并 simulate
+        E->>E: 满足姿态条件时对 base 施加竖直拉力
+        E->>E: compute_reward 分组 task style regu post
+        E-->>P: obs 与分组奖励 与 dones
+        P->>S: 存入 transition
+    end
+    P->>S: compute_returns 逐 critic 算优势并按组权重加权
+    P->>P: PPO 更新 含策略与价值平滑正则
+    P->>E: reset_idx 达高度阈值时降低拉力与 action_rescale
+    P-->>U: 定期保存 model_N.pt
+    U->>T: play.py 或 eval_ground.py 加载 checkpoint_path
+    T->>E: 以 get_inference_policy 回放或评测
+```
+
+图依据：`InternRobotics/HoST@70bb580`（2026-12-07 核对），通读了 README、`legged_gym/scripts/train.py|play.py|eval/eval_ground.py`、`envs/__init__.py`、`utils/task_registry.py`、`envs/base/host_ground.py`（`step` / `reset_idx` / `compute_reward` / `update_force_curriculum`）及 `rsl_rl` 下的 `on_policy_runner.py`、`ppo.py`、`rollout_storage.py`；依赖 Isaac Gym 与 GPU，未下载权重、未实际运行。
 
 ## 结论
 

@@ -2,7 +2,7 @@
 type: method
 tags: [imitation-learning, character-animation, parkour, heading-control, amp, motion-tracking, human-scene-interaction, tog, cmu, nvidia, sfu]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-07
 related:
   - ../entities/paper-hil-hybrid-imitation-learning.md
   - ./deepmimic.md
@@ -90,6 +90,10 @@ flowchart LR
 
 - **官方 TOG 实现确认未开源**（[项目页](https://jiashunwang.github.io/HIL/) 无 GitHub）。
 - 一作 [Hybrid-Motion-Imitation](https://github.com/jiashunwang/Hybrid-Motion-Imitation) 是 **非官方** G1 箱攀/搬箱扩展（Holosoma + Isaac Sim），README 写明不是官方代码，且 **没有 AMP 判别器**。时序图见实体页。
+
+## 源码运行时序图
+
+**不适用**：HIL（TOG 2026）官方角色动画实现未开源，[项目页](https://jiashunwang.github.io/HIL/) 未列出代码仓库，因此没有可核对的官方入口可画。唯一相关的公开仓库 [Hybrid-Motion-Imitation](https://github.com/jiashunwang/Hybrid-Motion-Imitation)（`jiashunwang/Hybrid-Motion-Imitation@c353731`，2026-12-07 核对）在 README 中自述为基于 Holosoma 的**非官方**实现，面向 29-DoF Unitree G1 箱攀与搬箱，训练入口为 `python src/holosoma/holosoma/train_agent.py exp:g1-29dof-wbt-hybrid-climb`（或 `...-hybrid-object`），评测入口为 `src/holosoma/holosoma/eval_agent.py`。该仓只复用「actor 不见逐步参考、先 track 再按 `track-ratio=0.5` 混合」的日程，代码中没有 AMP 判别器（`src` 下含 discriminator 字样的文件仅为 logger / video 配置），与本页的 tracking + 场景条件 AMP 方法不对应，故不在本方法页画时序图，其运行路径见 [HIL 论文实体](../entities/paper-hil-hybrid-imitation-learning.md) 的「源码运行时序图」节。
 
 ## 常见误区
 

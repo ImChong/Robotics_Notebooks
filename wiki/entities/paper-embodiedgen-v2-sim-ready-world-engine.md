@@ -10,7 +10,7 @@ tags:
   - open-source
   - china-embodied-opensource
 status: complete
-updated: 2026-09-16
+updated: 2026-12-07
 arxiv: "2607.07459"
 related:
   - ../overview/wm-action-consequence-category-03-geometry-4d.md
@@ -109,6 +109,41 @@ flowchart TB
 | **Sim-to-real** | **21.7% → 75.0%** 真机 SR |
 | **场景类型** | 操作 / 导航 / 移动操作 / **多房间大场景** |
 | **开源** | [GitHub](https://github.com/HorizonRobotics/EmbodiedGen) · [文档](https://horizonrobotics.github.io/EmbodiedGen/docs/) · [数据集](https://huggingface.co/datasets/HorizonRobotics/EmbodiedGenData) |
+
+## 源码运行时序图
+
+入口命令：`layout-cli --task_descs "Put the cup on the wooden tray on the desk" --bg_list outputs/example_gen_scenes/scene_part_list.txt --output_root outputs/layouts_gen --insert_robot`（即 `embodied_gen.scripts.gen_layout:entrypoint`），随后可用 `sim-cli --layout_path .../layout.json` 单独重放。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as 用户 layout-cli
+    participant GL as gen_layout.py
+    participant LY as models/layout.py
+    participant T3 as textto3d.py
+    participant I3 as imageto3d.py
+    participant UG as URDFGenerator
+    participant GE as utils/geometry.py
+    participant SS as simulate_sapien.py
+    U->>GL: tyro 解析 LayoutGenConfig 并进入 entrypoint
+    GL->>LY: build_scene_layout 调 GPT 拆解任务并生成 scene_tree.jpg
+    LY-->>GL: 返回 LayoutInfo 含场景树与各物体描述
+    loop 每个非背景物体
+        GL->>T3: text_to_3d 传入物体描述
+        T3->>T3: text_to_image 生成候选图并过 SEMANTIC_CHECKER 与 SEG_CHECKER
+        T3->>I3: imageto3d_api 分割后调 image3d_model_infer 得 3DGS 与 mesh
+        I3->>UG: URDFGenerator 生成 URDF 并做凸分解与物理属性估计
+        I3-->>T3: 质检后写入 result 目录
+        T3-->>GL: 返回 generation_log 含 assets 与 quality
+    end
+    GL->>GL: SemanticMatcher 从 bg_list 检索背景场景并复制到 background
+    GL->>GE: bfs_placement 按场景树做 BFS 摆放并写 layout.json
+    GL->>SS: sim_cli 传入 layout_path 与 insert_robot
+    SS->>SS: SapienSceneManager 加载资产与 Franka 机器人并 scene.step
+    SS-->>U: FrankaPandaGrasper 计算抓取动作并渲染 Iscene.mp4
+```
+
+图依据：`HorizonRobotics/EmbodiedGen@f012419`（2026-12-07 核对），通读了 `pyproject.toml` 的 `[project.scripts]`、README 运行步骤、`embodied_gen/scripts/gen_layout.py`、`imageto3d.py`、`simulate_sapien.py`、`textto3d.py` 关键段、`models/layout.py` 的 `build_scene_layout` 及 `utils/inference.py` 的 `image3d_model_infer`；未下载权重、未配置 GPT 后端、未实际运行，`URDFGenerator` 内部与 `text_to_image` 所用扩散模型仅按调用点标注，未展开。
 
 ## 工程实践
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [repo, direct-drive-tech, ddt, reinforcement-learning, isaac-gym, locomotion, wheel-legged, np3o, sim2real, tita]
 status: complete
-updated: 2026-08-28
+updated: 2026-12-07
 related:
   - ./ddt-lab.md
   - ../concepts/wheel-legged-biped.md
@@ -64,6 +64,38 @@ flowchart LR
   E --> W[Webots sim2sim]
   E --> R[TITA 真机 ROS 2]
 ```
+
+## 源码运行时序图
+
+入口：训练 `python train.py --task=tita_constraint --headless`；评估与导出 `python simple_play.py --task=tita_constraint`；引擎转换 `/usr/src/tensorrt/bin/trtexec --onnx=test.onnx --saveEngine=model_gn.engine`；下游部署 `ros2 launch locomotion_bringup sim_bringup.launch.py`。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Tr as train.py
+  participant Reg as TaskRegistry
+  participant Env as LeggedRobot
+  participant Run as OnConstraintPolicyRunner
+  participant Alg as NP3O / ActorCriticBarlowTwins
+  participant Pl as simple_play.py
+  participant Dep as trtexec / tita_rl_sim2sim2real
+
+  Tr->>Reg: register("tita_constraint") 并调用 make_env 与 make_alg_runner
+  Reg->>Env: 构建 4096 并发 Isaac Gym 环境并加载 tita_description.urdf
+  Reg->>Run: 初始化 Runner，构建 NP3O、ActorCriticBarlowTwins 与 RolloutStorageWithCost
+  loop 训练迭代 max_iterations=10000，每轮收集 24 步
+    Run->>Alg: act() 采样动作并计算 value 与 cost_value
+    Alg->>Env: step() 执行 decimation=4 步 PD 力矩仿真并调用 post_physics_step()
+    Env-->>Run: 返回 obs、rewards、6 维 costs 与 dones
+    Run->>Alg: process_env_step() 入库，随后 compute_returns 与 update() 更新网络
+  end
+  Run->>Run: save() 周期保存 logs/tita_constraint/*/model_*.pt
+  Pl->>Alg: 加载根目录 tita_example_10000.pt 并调用 save_torch_jit_policy() 导出 model.pt 与 test.onnx
+  Pl->>Env: 循环调用 act_teacher(obs) 与 env.step(actions) 评估并统计指标
+  Pl->>Dep: trtexec 将 test.onnx 编译为 model_gn.engine，FSMState_RL.cpp 载入后经 ROS 2 驱动 Webots 或真机
+```
+
+图依据：`DDTRobot/tita_rl@77abbc3` 与 `DDTRobot/tita_rl_sim2sim2real@0667dab`（2026-12-07 核对），通读两仓 `README.md`、`train.py`、`simple_play.py`、`utils/task_registry.py`、`runner/on_constraint_policy_runner.py`、`algorithm/np3o.py`、`modules/actor_critic.py`、`envs/legged_robot.py`、`configs/tita_constraint_config.py` 与 `sim2sim2real.repos`；未在 Isaac Gym、Webots 或真机环境中实际运行训练与部署脚本。
 
 ## 工程实践
 

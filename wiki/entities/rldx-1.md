@@ -4,7 +4,7 @@ type: entity
 tags: [vla, manipulation, lerobot, diffusion, qwen3-vl, tactile, action-chunking, repo, huggingface]
 status: complete
 arxiv: "2605.03269"
-updated: 2026-09-15
+updated: 2026-12-07
 related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
@@ -80,6 +80,41 @@ flowchart TB
   MSAT --> DEC
   DEC --> A[动作 chunk / 流匹配输出]
 ```
+
+## 源码运行时序图
+
+入口：训练 `uv run torchrun --nproc_per_node=<N_GPUS> rldx/experiment/launch_train.py --base-model-path RLWRLD/RLDX-1.1-PT data:paths --data.paths <PATH> --modality-config-path <MODALITY_CFG>`；推理服务 `uv run python rldx/eval/run_rldx_server.py --model-path RLWRLD/RLDX-1.1-FT-ROBOCASA --embodiment-tag GENERAL_EMBODIMENT`；仿真评测 `python rldx/eval/rollout_policy.py --policy-client-host 127.0.0.1 --policy-client-port 5555 --env-name <ENV_ID>`。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant LT as launch_train.py
+  participant Exp as experiment.py run
+  participant DF as DatasetFactory
+  participant TR as TrainingRuntime
+  participant Mod as RLDX + MSAT
+  participant Srv as run_rldx_server.py + PolicyServer
+  participant Pol as RLDXPolicy + InferenceRuntime
+  participant Sim as rollout_policy.py + GymEnv
+
+  LT->>Exp: 解析 TrainArgs 与 modality.json 后调用 run
+  Exp->>DF: build 构造 LeRobotShardSource 与 ShardedMixtureDataset
+  DF-->>Exp: 返回 ShardedMixtureDataset
+  loop 每个训练 step
+    TR->>Mod: RLDX.forward 经 VTCQwen3VLBackbone 与 MSAT 计算流匹配损失
+    Mod-->>TR: 返回 TrainingOutput 并执行反向传播与检查点保存
+  end
+  Srv->>Pol: load_policy 载入 RLDX.from_pretrained 与 InferenceRuntime
+  Srv->>Srv: 绑定 ZeroMQ REP 并按需执行 warm_up 图捕获
+  loop 每个仿真回合步
+    Sim->>Srv: PolicyClient.get_action 发送观测与 RTC 或 memory 选项
+    Srv->>Pol: 分发至 RLDXPolicy.get_action 与 execute
+    Pol->>Mod: RLDX.get_action 运行骨干与多步 Euler 或引导去噪
+    Mod-->>Sim: 返回动作 chunk 经 env.step 执行并写 mp4 与 CSV
+  end
+```
+
+图依据：`RLWRLD/RLDX-1@021f776`（2026-12-07 核对），通读 `README.md`、`docs/training.md`、`docs/inference_server.md`、`docs/evaluation.md`、`rldx/experiment/launch_train.py`、`rldx/experiment/experiment.py`、`rldx/data/dataset/factory.py`、`rldx/runtime/training.py`、`rldx/eval/run_rldx_server.py`、`rldx/serving/policy.py`、`rldx/serving/server.py`、`rldx/runtime/inference.py`、`rldx/model/core/rldx.py` 与 `rldx/eval/rollout_policy.py`（上游已演进至 RLDX-1.1，兼容加载 RLDX-1 检查点）；未下载权重或运行训练与仿真评测。
 
 ## 训练管线
 

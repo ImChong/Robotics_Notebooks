@@ -3,7 +3,7 @@ type: entity
 tags: [perception, human-mesh-recovery, mhr, foundation-model, meta, single-image, promptable, open-source, motion-capture]
 status: complete
 arxiv: "2602.15989"
-updated: 2026-11-24
+updated: 2026-12-07
 related:
   - ./paper-fab.md
   - ./instanthmr.md
@@ -85,6 +85,44 @@ flowchart LR
   MHR --> MESH[网格顶点 / 70 关键点]
   MESH --> DOWN[下游：BVH / GMR / 标注 / IL]
 ```
+
+## 源码运行时序图
+
+官方推理入口（README 快速开始）：`python demo.py --image_folder <path_to_images> --output_folder <path_to_output> --checkpoint_path ./checkpoints/sam-3d-body-dinov3/model.ckpt --mhr_path ./checkpoints/sam-3d-body-dinov3/assets/mhr_model.pt`（可加 `--detector_name sam3`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant D as demo.py
+    participant B as build_models.load_sam_3d_body
+    participant E as SAM3DBodyEstimator
+    participant T as tools.HumanDetector和FOVEstimator
+    participant M as SAM3DBody
+    participant V as tools.vis_utils
+
+    D->>B: 读 model_config.yaml 并加载 model.ckpt 和 mhr_model.pt
+    B-->>D: 返回 model 与 model_cfg
+    D->>T: 按参数构建 vitdet 检测器、sam2 分割器、moge2 FOV 估计器
+    D->>E: 用 model 与可选模块构造 SAM3DBodyEstimator
+    loop 文件夹内每张图片
+        D->>E: process_one_image 传入 image_path 与 bbox_thr
+        E->>T: run_human_detection 得到人体框
+        opt use_mask 为真且分割器可用
+            E->>T: run_sam 由框生成 mask
+        end
+        E->>E: prepare_batch 做 TopdownAffine 裁剪
+        E->>T: get_cam_intrinsics 估计相机内参
+        E->>M: run_inference 的 full 模式
+        M->>M: body 解码器出初始 MHR 与手框，左手翻转后再用 hand 解码器各跑一次
+        M->>M: 以腕和肘 2D 关键点为提示再跑 body 解码器，并按阈值替换手部参数
+        M-->>E: 返回 MHR 的 pred_vertices、pred_keypoints_3d、pred_cam_t 等
+        E-->>D: 每个人一个输出字典
+        D->>V: visualize_sample_together 渲染网格
+        D->>D: cv2.imwrite 保存渲染图到 output_folder
+    end
+```
+
+图依据：`facebookresearch/sam-3d-body@b5c765a`（2026-12-07 核对），通读了 `README.md` 运行步骤、`demo.py`、`sam_3d_body/build_models.py`、`sam_3d_body/sam_3d_body_estimator.py`、`sam_3d_body/models/meta_arch/sam3d_body.py` 的 `forward_pose_branch` / `run_inference` / `run_keypoint_prompt`，以及 `tools/` 下检测、分割、FOV 构建器的入口签名；未下载权重（需 Hugging Face 申请访问）、未实际运行。
 
 ## 工程实践：与 WiLoR、GENMO 的关系
 

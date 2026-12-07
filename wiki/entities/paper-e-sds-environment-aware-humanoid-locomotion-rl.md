@@ -11,7 +11,7 @@ tags:
   - isaac-lab
   - unitree
 status: complete
-updated: 2026-09-15
+updated: 2026-12-07
 arxiv: "2512.16446"
 related:
   - ../queries/robot-perception-stack-selection-loop.md
@@ -97,6 +97,10 @@ flowchart TB
   out[输出：精炼后的感知策略 π]
   pick --> out
 ```
+
+## 源码运行时序图
+
+**不适用**：截至 2026-12-07 核对，E-SDS（`arXiv:2512.16446v1`）论文与 [RPL-CS-UCL 组织仓库](https://github.com/orgs/RPL-CS-UCL/repositories) 均未公开 E-SDS（Unitree G1 人形 + Isaac Lab + 环境分析智能体 + 高度图/LiDAR 奖励生成）的官方实现代码；页面 `sources` 所引的 [RPL-CS-UCL/SDS](https://github.com/RPL-CS-UCL/SDS)（`RPL-CS-UCL/SDS@753331b`，2026-12-07 核对 `README.md`、`SDS/sds.py`、`SDS/agents.py`、`SDS/evaluator.py`、`SDS/cfg/config.yaml` 与 `SDS/envs/forward_locomotion_sds.py`）仅包含前序四足 **SDS**（`arXiv:2410.11571`，IsaacGym + Unitree Go1 四足步态，入口 `python sds.py task=[run,hop,pace,trot]` 调用 `forward_locomotion_sds/scripts/train.py` 与 `play.py`）实现，不含 E-SDS 的人形与环境感知分支，故本页不以四足上游代码替代绘制。
 
 ## 结论
 

@@ -13,7 +13,7 @@ tags:
   - raisim
   - purdue
 status: complete
-updated: 2026-09-15
+updated: 2026-12-07
 doi: "10.1038/s42256-025-01065-z"
 venue: "Nature Machine Intelligence 2025"
 related:
@@ -118,6 +118,43 @@ flowchart TB
   end
   se --> bgs
 ```
+
+## 源码运行时序图
+
+入口：按 `README.md` 用 `colcon build` 编译并 `source install/setup.bash`，在另一终端启动 RaiSim 可视化器（如 `raisimUnity`）后执行 `python3 src/learning_to_adapt/scripts/run_demo.py /configs/loco_bio_gs_unified.yaml <demo_name>`（`<demo_name>` 可选 `sprint` / `sprint_terr` / `stresstest` / `stresstest_terr` / `planks` / `allgaits` / `allgaits_terr`；该仓仅含推理与演示代码及预训练权重，不含 RL 训练脚本）。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Demo as scripts/run_demo.py main
+  participant Sim as EngineInterface / RaiSimWrapper
+  participant BGS as learning_to_adapt_pywrap GaitScheduler
+  participant Obs as ObsManager
+  participant PiL as PolicyManager pi_loco
+  participant PiG as PolicyManager pi_gs
+  participant PD as Robot / JointController
+
+  Demo->>Sim: load_yaml 后构建 RaiSimWrapper、add_robot 与地形
+  Demo->>BGS: 创建 UserCommand 与 GaitScheduler 并初始化摆腿轨迹
+  Demo->>PiL: 载入 policies/pi_loco/full.pt 与 mean/var 统计量
+  Demo->>PiG: 载入 policies/pi_gs/full.pt 与 mean/var 统计量
+  loop 每个 0.002s 仿真步
+    Demo->>Sim: update_robot_states 读取关节、IMU 与足端接触
+    Demo->>BGS: step 依据期望速度与足高计算参考步态数据
+    Demo->>Obs: updateAllObs 汇总本体与调度器观测字典
+    Obs->>PiL: generateObsArray 生成 69 维观测并调用 get_action
+    PiL-->>Demo: 推理并反归一化输出 12 维目标关节角
+    opt 每 0.01s 步态选择周期
+      Obs->>PiG: generateObsArray 生成 66 维观测并经 Categorical 采样
+      PiG-->>BGS: 非过渡期更新 user_cmd.gait_type 切换步态
+    end
+    Demo->>PD: set_next_action 经 convert_to_torque 计算限幅 PD 力矩
+    PD->>Sim: step 执行 setGeneralizedForce 与物理世界积分
+  end
+  Demo->>Sim: 结束或中断时调用 shutdown 关闭 RaisimServer
+```
+
+图依据：`ihcr/learning_to_adapt@2066cbc`（2026-12-07 核对；原 `README.md` 所列子仓库 `ihcr/bio_gait` 当前返回 404，其 C++ 源码已内置于本仓 `src/` 与 `srcpy/`），通读了 `README.md`、`configs/loco_bio_gs_unified.yaml`、`scripts/run_demo.py`、`python/learning_to_adapt/`（`engine_interface.py`、`obs_manager.py`、`policy_manager.py`、`raisim.py`、`robot.py`、`joint_controller_simple_PD.py`、`network_module.py`）、`srcpy/learning_to_adapt/module.cpp` 与 `src/learning_to_adapt/gait_scheduler.cpp`；仓内已附带 `policies/pi_loco` 与 `policies/pi_gs` 权重，本次仅做静态源码核对，未编译 RaiSim 或实际运行 demo。
 
 ## 实验要点（归纳）
 

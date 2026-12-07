@@ -11,7 +11,7 @@ tags:
   - ai2
   - uw
 status: complete
-updated: 2026-11-22
+updated: 2026-12-07
 arxiv: "1506.02640"
 venue: "CVPR 2016"
 code: https://github.com/pjreddie/darknet
@@ -89,6 +89,44 @@ flowchart LR
 - Pascal VOC 2007：**YOLO 63.4 mAP @ 45 FPS**；**Fast YOLO 52.7 mAP @ 155 FPS**（Titan X）。
 - VOC 2012 leaderboard：与 **当时领先的两阶段方法** 对比见论文 Table 3；**Fast R-CNN + YOLO** 组合 **70.7 mAP**。
 - 跨域：在 **artwork** 上泛化优于 DPM / R-CNN。
+
+## 源码运行时序图
+
+入口：训练 `./darknet yolo train cfg/yolov1.cfg [权重]`；单图推理 `./darknet yolo test cfg/yolov1.cfg yolov1.weights data/dog.jpg`；摄像头 `./darknet yolo demo cfg/yolov1.cfg yolov1.weights`。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Main as examples/darknet.c main
+  participant Y as examples/yolo.c run_yolo
+  participant P as src/parser.c parse_network_cfg
+  participant D as src/data.c load_data_region
+  participant N as src/network.c train_network 与 network_predict
+  participant L as src/detection_layer.c
+  participant B as src/box.c do_nms_sort
+
+  Main->>Y: argv[1] 为 yolo 时调用 run_yolo
+  Y->>P: train_yolo 或 test_yolo 内 load_network 读取 yolov1.cfg 与权重
+  P-->>Y: 构建 conv local connected 与 detection 层
+  opt train 子命令
+    loop 直到 max_batches
+      Y->>D: load_data_in_thread REGION_DATA 读取 train.txt 图像与 labels
+      D-->>Y: 缩放抖动后的图像与 S x S 网格真值
+      Y->>N: train_network 前向反向与更新
+      N->>L: forward_detection_layer 按 IOU 选责任框并计算损失
+      Y->>Y: 定期 save_weights 到 backup 目录
+    end
+  end
+  opt test 子命令
+    Y->>N: load_image_color 与 resize_image 后 network_predict
+    N->>L: forward_detection_layer 输出 7x7x30 张量
+    Y->>L: get_network_boxes 经 get_detection_detections 解码框与类别分数
+    Y->>B: do_nms_sort 阈值 0.4
+    Y->>Y: draw_detections 并 save_image 写出 predictions
+  end
+```
+
+图依据：`pjreddie/darknet@f6afaab`（2026-12-07 核对），通读了 `examples/darknet.c`、`examples/yolo.c`、`src/detection_layer.c`、`cfg/yolov1.cfg` 及 `src/data.c` / `src/parser.c` / `src/network.c` 中相关入口。`train_yolo` 内训练列表 `/data/voc/train.txt` 与备份目录 `/home/pjreddie/backup/` 为硬编码路径，复现需先改源码并用 `scripts/voc_label.py` 生成标签；未下载权重、未编译运行；仓库 README 当前已改写为 YOLOv7 指引，v1 路径仅依据代码与 cfg。
 
 ## 结论
 

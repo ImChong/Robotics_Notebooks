@@ -3,7 +3,7 @@ type: method
 tags: [robotics, motion-retargeting, humanoid, loco-manipulation, trajectory-optimization, sampling-based-optimization, imitation-learning, contact-rich-manipulation]
 status: complete
 date: 2026-06-17
-updated: 2026-11-15
+updated: 2026-12-07
 related:
   - ../concepts/motion-retargeting.md
   - ../concepts/motion-retargeting-pipeline.md
@@ -106,6 +106,42 @@ flowchart LR
 | OmniRetarget 285 motions | **37.9%** success | **76.8%**（SBTO_skip） |
 
 成功判据：物体平均位置误差 <10 cm 且旋转误差 <25°。论文的有效视距分析中，某案例 SBTO 的有效视距约 **3.4 s**（SPIDER 固定视距 1.2 s），主要由 $\sigma_{\min}$ 决定；直接在全时域上一次性优化（不做增量）在测试案例上系统性失败。
+
+## 源码运行时序图
+
+官方入口为 `python3 sbto/main.py solver=cem task.cfg_ref.motion_path=datasets/robot-object/sub10_largebox_000_original.npz`（Hydra 默认 `warm_start=incremental`，即增量时域 SBTO）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as 用户 CLI
+    participant M as sbto/main.py
+    participant H as utils/hydra.py
+    participant T as TaskMjRef 与 ReferenceMotion
+    participant O as run/optimize.py
+    participant S as CEM 求解器
+    participant R as SimMjRollout
+    participant D as data/save.py
+
+    U->>M: 运行 main.py 并传入 Hydra 覆盖参数
+    M->>H: instantiate_from_cfg 实例化 sim task solver
+    H->>T: 构造任务并由 ReferenceMotion 读取 OmniRetarget npz 的 qpos 与 fps
+    M->>H: get_warm_start_state_solver 用参考关节角反缩放得到 PD knot 初值
+    M->>H: optimize_and_save_data 按 warm_start 选择 optimize_incremental_opt
+    loop 逐步增加参与优化的 knot 数 N_knots_to_opt
+        loop 直到协方差对角最大值低于 min_std_next 或达到 N_max_incr
+            O->>S: get_samples 采样 PD 目标 knot
+            O->>R: rollout_t_steps 插值后调用 mujoco.rollout 并行仿真到 t_end
+            R-->>O: 返回状态轨迹与 sensordata 观测
+            O->>T: task.cost 计算跟踪与接触等代价
+            O->>S: update 取精英样本更新均值与协方差
+        end
+    end
+    O-->>D: 返回最终求解器状态与最优样本
+    D-->>U: save_results 重放最优 knot 并写出 best_trajectory.npz 与配置
+```
+
+图依据：`Atarilab/sbto@cbed4ed`（2026-12-07 核对），通读了 `README.md`、`sbto/main.py`、`sbto/utils/hydra.py`、`sbto/run/optimize.py`、`sbto/solvers/{solver_base,cem}.py`、`sbto/sim/{sim_base,sim_mj_rollout}.py`、`sbto/tasks/{task_mj_ref,g1/robot_object_ref}.py`、`sbto/utils/extract_ref.py`、`sbto/data/save.py` 与 `conf/config.yaml`；未下载 OmniRetarget 数据集、未实际运行。`SimMjRollout._update_steps_to_skip` 通过 `first_divergence_index_numba` 跳过各样本共享的控制前缀，对应前缀缓存（SBTO_skip）。仓库只含 SBTO 优化器，不含 IK 前端、PPO 训练与真机部署。
 
 ## 工程实践
 

@@ -11,7 +11,7 @@ tags:
   - skeleton-conditioning
   - nvidia
 status: complete
-updated: 2026-11-22
+updated: 2026-12-07
 arxiv: "2606.04463"
 related:
   - ../queries/embodied-eval-benchmark-selection-loop.md
@@ -128,6 +128,42 @@ flowchart TB
 | **Skeleton（OSCAR）** | **0.571** | **+0.750** | +0.852 | **1.73** |
 
 评测对象：π₀-flow、π₀-FAST、PG-flow、PG-FSQ、PG-FAST、PG-FAST+、PG-Bin 等 **DROID 通用策略**；相机标定用 MoGe-v2 + CtRNet-X；成功判定与配对排序用 **GPT-5**（协议对齐 SIMPLER / WorldGym / WorldEval 系）。
+
+## 源码运行时序图
+
+入口：推理 `bash scripts/run_inference.sh agibot_465`（底层调用 `torchrun --nproc_per_node=1 inference/inference_oscar.py`）或调用 `OSCARDiffusersPipeline` / `OSCARDiffSynthPipeline`；CPU 骨架渲染示例 `python demo/render_skeleton.py`。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Demo as demo/render_skeleton.py
+  participant Sh as scripts/run_inference.sh
+  participant CLI as inference/inference_oscar.py
+  participant Loader as worldsim model_loader.py
+  participant Core as inference/_core.py
+  participant Model as CosmosI2VControlModel
+  participant DiT as MinimalV1LVGDiT
+
+  opt 独立 CPU 骨架渲染示例
+    Demo->>Demo: 读取 episode_meta.npz 经 yourdfpy FK 与投影输出 skeleton.mp4
+  end
+  Sh->>CLI: 提取首帧 PNG 与 caption 后 torchrun 启动 main
+  CLI->>Loader: load_model_from_checkpoint 加载 cosmos2_robot_plus_human_v2_70f
+  Loader-->>CLI: 返回加载 DCP 分片后的 CosmosI2VControlModel
+  CLI->>Core: load_first_frame_np 与 load_video_np 读取首帧和骨架视频
+  CLI->>Core: 调用 run_inference 传入视频帧、条件帧与 prompt
+  Core->>Model: prepare_batch_skeleton 并在线计算 Cosmos-Reason1-7B 文本嵌入
+  Core->>Model: get_data_and_condition 经 Wan2pt1 VAE 编码首帧与骨架条件
+  Model->>DiT: generate_samples_from_batch 构造 CFG velocity_fn
+  loop num_steps 步 FlowUniPC 去噪采样
+    DiT->>DiT: forward 拼接条件掩码与骨架 latent 经 additional_x_embedder 融合
+    DiT-->>Model: sample_scheduler.step 迭代更新 latents
+  end
+  Model-->>Core: model.decode 通过 Wan2pt1 VAE 解码视频张量
+  Core-->>CLI: 返回张量并由 save_img_or_video 写入 outputs 下 MP4 文件
+```
+
+图依据：`wuzy2115/oscar-public@4dea2f6`（2026-12-07 核对），通读 `README.md`、`demo/README.md`、`demo/render_skeleton.py`、`scripts/run_inference.sh`、`inference/inference_oscar.py`、`inference/_core.py`、`oscar_diffusers/pipeline.py`、`oscar_diffsynth/pipeline.py` 与 `worldsim/_src/` 相关模型/配置代码（该公开仓为推理与骨架渲染示例发布，不含训练入口）；未下载 `OSCAR-2B` 权重或运行 GPU 推理。
 
 ## 结论
 

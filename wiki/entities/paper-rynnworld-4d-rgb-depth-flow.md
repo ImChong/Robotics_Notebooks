@@ -11,7 +11,7 @@ tags:
   - open-source
   - china-embodied-opensource
 status: complete
-updated: 2026-11-22
+updated: 2026-12-07
 arxiv: "2607.06559"
 related:
   - ../overview/wm-action-consequence-category-03-geometry-4d.md
@@ -103,6 +103,40 @@ flowchart TB
 | $\pi_0$ | 88.57 | 94.29 | 2.86 | 91.43 | 34.29 | 51.43 |
 | $\pi_{0.5}$ | 94.29 | 100.00 | 0.00 | 94.29 | 37.14 | 42.86 |
 | **RynnWorld-4D-Policy** | **94.29** | **97.14** | **28.57** | **97.14** | **65.71** | **65.71** |
+
+## 源码运行时序图
+
+入口：世界模型训练 `bash scripts/rynnworld4d-stage1.sh`（及 `stage2`/`stage3` 调用 `finetune_rynnworld4d.py`）；世界模型推理 `python inference-sft.py --model_path ./pretrained/Wan2.2-TI2V-5B-Diffusers --checkpoint_path <ckpt>`；策略训练 `bash scripts/rynnworld4d-policy.sh`（调用 `rynnworld4d_policy/train.py`）；策略真机服务 `cd rynnworld4d_policy && python serve_rynnworld4d_policy.py --port 8099 --checkpoint <policy_ckpt>`。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant FT as finetune_rynnworld4d.py
+  participant TR as RynnWorld4DTrainer
+  participant DS as RynnWorld4DDataset
+  participant INF as inference-sft.py
+  participant PT as rynnworld4d_policy/train.py
+  participant VP as VPP_Policy 与 WanFeatureExtractor
+  participant FM as FlowMatchingPolicy
+  participant SV as serve_rynnworld4d_policy.py
+
+  FT->>TR: parse_args 后调用 get_model_cls 并执行 trainer.fit
+  TR->>DS: prepare_dataset 加载预编码 RGB 与 depth/flow 潜变量
+  loop 三阶段世界模型训练
+    TR->>TR: compute_loss 注入共享噪声并运行三分支 DiT 前向与 MSE 反传
+  end
+  INF->>INF: load_sft_checkpoint 载入权重并在 RynnWorld4DInferencePipeline 多步去噪
+  INF-->>INF: VAE 解码并通过 export_to_video 输出 rgb.mp4、depth.mp4 与 flow.mp4
+  PT->>VP: hydra 实例化 VPP_Policy 并冻结加载 WanFeatureExtractor
+  loop 策略训练循环
+    PT->>VP: 喂入 TianjiVideoDataset 样本并提取单步 4D 块特征经 Video_Former 压缩
+    VP->>FM: 传入条件特征与关节本体状态计算 FlowMatchingPolicy.loss
+  end
+  SV->>VP: 接收 OpenPI WebSocket 图像与状态并调用 eval_forward 单步提特征
+  VP->>FM: sample 执行 4 步 Euler ODE 采样生成动作块并反归一化返回
+```
+
+图依据：`alibaba-damo-academy/RynnWorld-4D@2c74853`（2026-12-07 核对），通读了 `README.md`、`scripts/rynnworld4d-stage1.sh`、`scripts/rynnworld4d-stage3.sh`、`scripts/rynnworld4d-policy.sh`、`finetune_rynnworld4d.py`、`core/finetune/models/wan_i2v/rynnworld4d_trainer.py`、`inference-sft.py`、`rynnworld4d_policy/README.md`、`rynnworld4d_policy/train.py`、`rynnworld4d_policy/serve_rynnworld4d_policy.py`、`rynnworld4d_policy/policy_models/vpp_policy.py`、`rynnworld4d_policy/policy_models/module/wan_feature_extractor.py` 与 `rynnworld4d_policy/policy_models/edm_diffusion/flow_matching.py`；未下载预训练权重或运行训练、推理与真机服务。
 
 ## 实验要点
 

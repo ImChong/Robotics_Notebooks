@@ -2,7 +2,7 @@
 type: entity
 tags: [repo, framework, reinforcement-learning, isaac-lab, unitree, sim2real]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-07
 related:
   - ../concepts/wheel-legged-quadruped.md
   - ../concepts/wheel-legged-biped.md
@@ -72,6 +72,38 @@ flowchart LR
   end
   A --> G --> E --> R --> C --> S --> H
 ```
+
+## 源码运行时序图
+
+入口命令（CusRL 路径，脚本在本仓内完整可读）：`uv run --extra importers --extra cusrl python scripts/reinforcement_learning/cusrl/train.py --task RobotLab-Isaac-Velocity-Flat-Unitree-Go2-v0 --viz none physics=newton_mjwarp`。RSL-RL 路径为 `uv run --extra importers isaaclab train --rl_library rsl_rl --task ... --viz none physics=newton_mjwarp`。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as 用户命令行
+    participant T as cusrl/train.py
+    participant RT as robot_lab.tasks
+    participant GY as gym 注册表
+    participant IL as isaaclab_tasks 与 launch_simulation
+    participant ENV as ManagerBasedRLEnv
+    participant TR as cusrl.Trainer
+    U->>T: 运行 train.py 并传入 --task 与 physics 覆盖项
+    T->>RT: import robot_lab.tasks
+    RT->>GY: import_packages 递归导入并 gym.register 各任务 id
+    T->>IL: setup_preset_cli 解析参数 并 resolve_task_config
+    IL-->>T: 返回 env_cfg 与 agent_cfg 即 TrainerCfg
+    T->>IL: launch_simulation 启动仿真后端
+    T->>ENV: gym.make 任务 id 并传入 env_cfg
+    T->>TR: 用 IsaacLabEnvAdapter 包装环境并构造 Trainer
+    loop 训练迭代 max_iterations
+        TR->>ENV: 策略动作 step 并收集 rollout
+        TR->>TR: PPO 更新 并按 save_interval 存 checkpoint
+    end
+    TR-->>U: 日志写入 logs/cusrl/实验名/时间戳 供 TensorBoard 查看
+    T->>ENV: env.close
+```
+
+图依据：`fan-ziqi/robot_lab@26acb22`（2026-12-07 核对），通读了 `README.md` 的 Train 与 CusRL 章节、`scripts/reinforcement_learning/train.py`、`rsl_rl/train.py`、`cusrl/train.py`、`robot_lab/tasks/__init__.py`、Go2 任务的 `__init__.py` 注册、`flat_env_cfg.py` 与 `agents/rsl_rl_ppo_cfg.py`。`resolve_task_config`、`run_train_cli`、`cusrl.Trainer` 内部属上游 Isaac Lab / CusRL 依赖、不在本仓内，图中只画到调用边界；未安装 Isaac Lab、未下载资产、未运行训练。注意该版本（pyproject `3.0.0`）已改用 `uv` 与 Newton/MJWarp 物理后端，与上文「版本与安装要点」中的 `v2.3.2` 分支描述不同；BeyondMimic 与 AMP 任务在 README 中仍直接配置 Isaac Sim PhysX。
 
 ## 关键特性
 

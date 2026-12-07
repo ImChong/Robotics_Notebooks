@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, motion-capture, monocular-video, biomechanics, opensim, clinical, human-motion, wham, university-of-utah, upstream]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-07
 arxiv: "2603.24733"
 venue: "2026 · arXiv preprint"
 code: https://github.com/utahmobl/opencap-monocular
@@ -98,6 +98,38 @@ flowchart TB
 - 精炼 SMPL 网格顶点作 **虚拟 marker** → **OpenSim IK** → 标准 `.trc`/`.mot`。
 - **行走 GRF：** 云端/离线可用混合 **机器学习 + 仿真**（[opencap-processing-grf](https://github.com/opencap-org/opencap-processing-grf)）。
 - **其他活动动力学：** [opencap-processing](https://github.com/opencap-org/opencap-processing) 离线管线。
+
+## 源码运行时序图
+
+入口：离线调试运行 `python run_mono_standalone.py`（调用 `initialize_wham()` 与 `run_mono_standalone()`），或以 `python mono_api.py` 启动 FastAPI 服务并向 `POST /run_mono` 提交任务。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Entry as run_mono_standalone.py / mono_api.py
+  participant Prep as utilsCameraPy3 / convert_to_avi
+  participant WHAM as WHAM/demo.py main_wham
+  participant Optim as optimization.py run_optimization
+  participant Form as optimization_formulations.py
+  participant OS as utils_opensim.py SMPL_to_Opensim
+  participant Viz as visualization/utils.py
+
+  Entry->>Prep: 调用 getVideoRotation 检测视频方向，MOV 时调用 convert_to_avi 转码
+  Entry->>WHAM: 调用 initialize_wham 与 main_wham 加载 WHAM 与 ViTPose 模型
+  loop 逐帧 2D 关键点跟踪与特征提取
+    WHAM->>WHAM: DetectionModel.track 与 tracking_filters 过滤并由 FeatureExtractor 提特征
+  end
+  WHAM->>WHAM: CustomDataset 封装并推理 network 与 TemporalSMPLify，保存 wham_output.pkl
+  Entry->>Optim: 调用 run_optimization 载入 WHAM 结果与设备相机内参
+  Optim->>Optim: detectGait 与 predict_activity_from_video 判定动作并加载参数
+  Optim->>Form: 调用 OptimizeExtrinsics.optimize 求解相机外参与体型 beta
+  Optim->>Form: 调用 OptimizePose.optimize 联合优化 SMPL 姿态、根平移与相机参数
+  Optim->>OS: 实例化 SMPL_to_Opensim 依次执行 smpl_to_trc、scale_model 与 run_ik
+  OS-->>Optim: 输出 .trc、*_scaled.osim 与 .mot 运动学文件
+  Entry->>Viz: 调用 generateVisualizerJson 读取缩放模型与 .mot 生成 mono.json
+```
+
+图依据：`utahmobl/opencap-monocular@48e9456`（2026-12-07 核对），通读了 `README.md`、`installation/INSTALL_SLIM.md`、`run_mono_standalone.py`、`mono_api.py`、`WHAM/demo.py`、`optimization.py`、`utils/optimization_formulations.py` 与 `utils/opensim/utils_opensim.py`；未下载 WHAM/ViTPose/SMPL 权重或运行推理。
 
 ## 实验与评测
 

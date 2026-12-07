@@ -2,7 +2,7 @@
 type: method
 tags: [deep-learning, optimization, muon, orthogonalization, llm-training, transformer, moonshot]
 status: complete
-updated: 2026-12-05
+updated: 2026-12-07
 summary: "Muon 对隐藏层 2D 权重先做 SGD-momentum，再用 Newton–Schulz 迭代近似正交化更新方向；原始提出为博客+代码，Moonshot 在 arXiv:2502.16982 证明其可扩展至 Billion-scale LLM 并约 2× 计算效率。"
 related:
   - ./adamw.md
@@ -104,6 +104,41 @@ flowchart LR
 - **退化关系：** 输入各向同性时 $Z\approx \sigma^2 I$，或 $\lambda\to\infty$，均退化为标准 Muon
 
 详见 [Feature-Space Gradient Descent](../concepts/feature-space-gradient-descent.md) 与 [kexue.fm/11875 解读](../../sources/blogs/kexue_fm_momentum_feature_gradient_descent_11875.md)。
+
+## 源码运行时序图
+
+入口：安装 `pip install git+https://github.com/KellerJordan/Muon` 后，在训练脚本中通过 `from muon import MuonWithAuxAdam` 构造 `MuonWithAuxAdam(param_groups)` 并于每步调用 `optimizer.step()`（单卡无需分布式通信时使用 `SingleDeviceMuonWithAuxAdam` 或 `SingleDeviceMuon`）。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Train as 训练脚本
+  participant MuonOpt as muon.py MuonWithAuxAdam
+  participant MuonFn as muon.py muon_update
+  participant NS as muon.py zeropower_via_newtonschulz5
+  participant Dist as torch.distributed
+  participant AdamFn as muon.py adam_update
+
+  Train->>MuonOpt: 按参数维度拆分 param_groups 并初始化优化器
+  Train->>MuonOpt: 反向传播后调用 optimizer.step
+  loop 遍历 self.param_groups
+    alt group 为 use_muon 且启用分布式
+      MuonOpt->>MuonFn: 按 rank 取分片参数传入 p.grad 与 momentum_buffer
+      MuonFn->>MuonFn: 动量 lerp_ 更新并在 4D 权重时展平为 2D
+      MuonFn->>NS: 转 bfloat16 归一化后执行 5 步五次 Newton-Schulz 迭代
+      NS-->>MuonFn: 返回近似正交矩阵并按矩阵高宽比缩放
+      MuonFn-->>MuonOpt: 返回正交化更新矩阵 update
+      MuonOpt->>MuonOpt: 执行解耦 weight_decay 并按 lr 更新参数 p
+      MuonOpt->>Dist: 调用 dist.all_gather 同步各卡分片参数
+    else use_muon 为 False 的标量与首尾层参数
+      MuonOpt->>AdamFn: 传入 exp_avg、exp_avg_sq 与步数 step
+      AdamFn-->>MuonOpt: 返回一二阶矩偏置校正后的更新量
+      MuonOpt->>MuonOpt: 执行解耦 weight_decay 并按 lr 更新参数 p
+    end
+  end
+```
+
+图依据：`KellerJordan/Muon@f98f1ca`（2026-12-07 核对），通读 `README.md`、`setup.py` 与 `muon.py`（含 `Muon`、`SingleDeviceMuon`、`MuonWithAuxAdam`、`SingleDeviceMuonWithAuxAdam` 及 `muon_update` / `zeropower_via_newtonschulz5` / `adam_update`）；本仓为纯优化器库未附带训练数据与权重，本次仅作源码静态通读，未实际运行训练脚本。
 
 ## 工程实践
 

@@ -5,7 +5,7 @@ project: https://roboparty.com/products/RP1
 code: https://github.com/Roboparty/RP1
 tags: [humanoid, hardware, open-source, ros2, roboparty]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-07
 related:
   - ./roboto-origin.md
   - ./roboparty.md
@@ -85,6 +85,10 @@ RP1 是一组相互衔接的仓库和产品配置，而不是单一代码仓。�
 ## 官方规格与配置
 
 RoboParty 产品页目前列出 1.35 m 高、24 DoF 的 RP1 与 30 DoF 的 RP1 Pro；重量约 39 kg / 41 kg（含电池和末端），10 Ah 电池标称约 3 小时运行时间，100 mm 关节模组峰值扭矩标注 160 N·m。页面也说明实际运动性能和续航受负载、地形、电池状态及软件配置影响。这些数字应视为厂商规格，不能代替统一负载和工况下的实测。
+
+## 源码运行时序图
+
+**不适用**：`Roboparty/RP1`@`310a5c1`（2026-12-07 核对）是总览仓库，仅含 `README.md`、`README.zh-CN.md`、`LICENSE`、`CITATION.cff` 与 `assets/` 下的图片，共 15 个文件，没有训练、推理、部署脚本或 CLI 入口，README 也没有可执行的运行步骤，只列出各子仓库的链接，所以没有可画的运行时调用关系。可运行的入口在各子仓库，请看对应详情节点，例如 [roboparty_deploy](./roboparty-deploy.md)、[roboparty_train](./roboparty-train.md)、[RP1 Firmware](./rp1-firmware.md)。
 
 ## 工程实践
 

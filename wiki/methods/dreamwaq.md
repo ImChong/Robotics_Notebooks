@@ -3,7 +3,7 @@ type: method
 tags: [locomotion, blind-locomotion, reinforcement-learning, quadruped, terrain-imagination]
 status: complete
 original: ../../sources/papers/dreamwaq_arxiv_2301_10602.md
-updated: 2026-11-20
+updated: 2026-12-07
 summary: "DreamWaQ（ICRA 2023）四足盲走单阶段 RL：CENet 从本体历史想象隐式地形并估计体速，非对称 Actor–Critic 实现无外感知的鲁棒行走，是 DreamWaQ++ 与飞书「盲走一阶段」模块的基线。"
 related:
   - ../entities/dreamwaq-plus.md
@@ -87,13 +87,76 @@ flowchart LR
 | 多模态扩展 | [DreamWaQ++](../entities/dreamwaq-plus.md) | 点云外感知 |
 | 单阶段视觉 | [PIE](./pie-perceptive-locomotion.md) | 隐式–显式估计 |
 
+## 源码运行时序图
+
+原论文（arXiv:2301.10602）未公布官方代码仓库，本页统一收敛的两个可运行社区/工程实现分别为四足 Isaac Gym 复现（[Manaro-Alpha/DreamWaQ](https://github.com/Manaro-Alpha/DreamWaQ)）与 Unitree G1 Isaac Lab 实现（[chaomingsanhua/legged_lab](https://gitee.com/chaomingsanhua/legged_lab) `dev/dwaq` 分支，归档见 [legged-lab-dwaq.md](../../sources/repos/legged-lab-dwaq.md)）。
+
+### 四足社区实现（Manaro-Alpha/DreamWaQ）
+
+入口命令：训练 `python3 legged_gym/scripts/train.py --task=go1`（或 `a1`）、评估导出 `python3 legged_gym/scripts/play.py --task=go1`、Go1 真机部署 `python deploy_policy.py`（位于 `go1_gym_deploy/scripts/`）。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant T as train.py / play.py
+  participant Reg as task_registry.py TaskRegistry
+  participant Env as legged_robot.py LeggedRobot
+  participant Run as on_policy_runner.py OnPolicyRunner
+  participant Alg as ppo.py PPO
+  participant AC as actor_critic_DWAQ.py ActorCritic_DWAQ
+  participant Dep as deploy_policy.py / DeploymentRunner
+
+  T->>Reg: make_env 与 make_alg_runner 按 task 构建环境与算法
+  Reg->>Env: 初始化 Isaac Gym 仿真、45 维本体观测与 5 帧历史缓冲
+  Reg->>Run: 构建 OnPolicyRunner 与含 19 维 CENet 的 ActorCritic_DWAQ
+  loop 训练迭代与 rollout 步
+    Run->>Alg: act 调用 ActorCritic_DWAQ.act 编码历史并采样动作
+    Alg->>AC: cenet_forward 经 encoder 与重参数化输出体速与潜变量
+    Run->>Env: step 执行 4 次 decimation PD 力矩并刷新历史与特权观测
+    Run->>Alg: update 单次 Adam 联合反向传播 PPO 损失与 autoenc_loss
+  end
+  T->>AC: play.py 调用 export_policy_as_jit_actor 与 encoder 导出 TorchScript
+  Dep->>Dep: StateEstimator 与 LCMAgent 经 HistoryWrapper 推理并发布 pd_plustau_targets
+```
+
+图依据：`Manaro-Alpha/DreamWaQ@c8a6709`（2026-12-07 核对），通读了 `readme.md`、`legged_gym/legged_gym/scripts/train.py`、`play.py`、`utils/task_registry.py`、`utils/helpers.py`、`envs/base/legged_robot.py`、`rsl_rl-1.0.2/rsl_rl/runners/on_policy_runner.py`、`algorithms/ppo.py`、`modules/actor_critic_DWAQ.py` 及 `go1_gym_deploy/scripts/deploy_policy.py`；该仓未实现 AdaBoot（且 `cenet_forward` 中 `logvar_vel` 误调 `encode_mean_vel`），未运行训练或真机部署。
+
+### 人形 G1 实现（chaomingsanhua/legged_lab dev/dwaq 分支）
+
+入口命令：训练 `python scripts/rsl_rl/train.py --task LeggedLab-Isaac-DWAQ-Unitree-G1-v0 --headless`、评估 `python scripts/rsl_rl/play.py --task LeggedLab-Isaac-DWAQ-Unitree-G1-Play-v0 --checkpoint <path>`、TorchScript 导出 `python scripts/rsl_rl/export_dwaq_policy.py --checkpoint <path>`。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant CLI as train.py / play.py
+  participant Env as G1DwaqEnvCfg / RslRlVecEnvWrapper
+  participant Run as dwaq_runner.py DWAQRunner
+  participant AC as actor_critic_dwaq.py ActorCriticDWAQ
+  participant VAE as context_vae.py ContextVAE
+  participant Alg as dwaq_ppo.py DWAQPPO
+  participant Exp as export_dwaq_policy.py DWAQPolicyExporter
+
+  CLI->>Env: 启动 AppLauncher 并经 gym.make 与 RslRlVecEnvWrapper 构建 G1 环境
+  Env-->>Run: 返回 policy、critic、obs_history 5 帧与 velocity 观测组
+  Run->>AC: 构建 ActorCriticDWAQ 与 RolloutStorage 及 DWAQPPO
+  AC->>VAE: 初始化 ContextVAE 含 encoder 与 mean/logvar 双分支
+  loop 每次迭代与 rollout 步
+    Run->>Alg: act 调用 ActorCriticDWAQ.act 经 ContextVAE.encode 拼接 code 后采样
+    Run->>Env: env.step 推进仿真并写入 RolloutStorage
+    Alg->>Alg: update 第一遍反向传播 PPO 损失并步进 RL optimizer
+    Alg->>VAE: update 第二遍计算速度、重建与 KL 损失并步进 vae_optimizer
+  end
+  Run->>Run: save 保存含 RL 与 VAE 优化器状态的 model_*.pt 检查点
+  CLI->>Exp: play.py 推理评估或 export_dwaq_policy.py 追踪导出 exported/dwaq_policy.pt
+```
+
+图依据：`chaomingsanhua/legged_lab@c84fdf5`（`dev/dwaq` 分支，2026-12-07 核对），通读了 `scripts/rsl_rl/train.py`、`play.py`、`export_dwaq_policy.py`、`rsl_rl/rsl_rl/runners/dwaq_runner.py`、`algorithms/dwaq_ppo.py`、`modules/actor_critic_dwaq.py`、`modules/context_vae.py` 及 `source/legged_lab/legged_lab/tasks/locomotion/dwaq/config/g1/`；该分支未实现 AdaBoot 与真机部署链路，未下载 Git LFS 资产或运行 Isaac Lab 训练。
+
 ## 工程实践
 
 - 论文训练设置：Isaac Gym、4096 并行环境、1000 iter，PPO clip 0.2 / GAE 0.95 / γ 0.99 / lr 1e-3；策略 50 Hz，PD（Kp=28, Kd=0.7）200 Hz。
 - 在 Isaac Gym / Legged Gym 生态复现时，对齐 **历史帧长、控制频率、域随机** 与 critic 特权观测列表。
 - 评估时区分 **平地盲走** vs **楼梯/缺口**：后者通常需 [DreamWaQ++](../entities/dreamwaq-plus.md) 或 [PIE](./pie-perceptive-locomotion.md)。
-
-## 工程实践
 
 ## 飞书 Know-How 补充
 
@@ -126,7 +189,7 @@ flowchart LR
 - AdaBoot 在推扰测试中把存活率从 90.71% 提到 95.23%，复现时别省略。
 - 对比 Baseline 存活率仅 20.51%，说明地形隐式估计对鲁棒性贡献很大。
 - 局限是无前瞻，需外感知扩展（DreamWaQ++、PIE）。
-- 官方源码：论文未给出仓库，本页未读源码，故不含源码运行时序图（社区/G1 实现见上表，非官方）。
+- 源码核对：原论文未给出官方源码仓库；上表收敛的社区四足实现（`Manaro-Alpha/DreamWaQ@c8a6709`）与 G1 Isaac Lab 实现（`chaomingsanhua/legged_lab@c84fdf5` `dev/dwaq` 分支）均已核对并补充运行时序图，两者均未实现 AdaBoot。
 
 ## 关联页面
 

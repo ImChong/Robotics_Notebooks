@@ -2,7 +2,7 @@
 type: method
 tags: [stereo-matching, depth-estimation, computer-vision, foundation-model, robotics-perception, benchmark]
 status: complete
-updated: 2026-09-17
+updated: 2026-12-07
 related:
   - ../entities/paper-nbs-no-bias-stereo.md
   - ../entities/paper-dinov2.md
@@ -117,6 +117,41 @@ flowchart LR
   FS --> R2S
   FS --> MANIP
 ```
+
+## 源码运行时序图
+
+以 FoundationStereo 为例（本页唯一已开源且有官方推理入口的主体），官方推理入口命令：`python scripts/run_demo.py --left_file ./assets/left.png --right_file ./assets/right.png --ckpt_dir ./pretrained_models/23-51-11/model_best_bp2.pth --out_dir ./test_outputs/`。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 用户命令行
+  participant D as scripts/run_demo.py
+  participant M as core/foundation_stereo.py FoundationStereo
+  participant F as core/extractor.py Feature 与 ContextNetDino
+  participant G as core/geometry.py Combined_Geo_Encoding_Volume
+  participant UP as core/update.py 更新块
+  participant O as out_dir 输出
+  U->>D: 传入左右图 ckpt_dir valid_iters scale
+  D->>D: 读取 ckpt 同目录 cfg.yaml 并与命令行参数合并
+  D->>M: 构造 FoundationStereo 并 load_state_dict 后 cuda eval
+  D->>D: imageio 读左右图 按 scale 缩放 InputPadder 补齐到 32 的倍数
+  D->>M: forward(img0, img1, iters, test_mode=True)
+  M->>F: 左右图拼批 提取多尺度特征与 ViT 特征
+  M->>M: 构建 gwc 体与 concat 体 经 corr_stem 与 hourglass 代价聚合
+  M->>M: classifier 加 softmax 与 disparity_regression 得初始视差
+  loop 迭代 valid_iters 次
+    M->>G: 按当前视差采样几何编码特征
+    M->>UP: update_block 输出 delta_disp 并累加
+  end
+  M-->>D: upsample_disp 上采样后的视差图
+  D->>O: 保存 vis.png 并按 K.txt 的焦距与基线算 depth_meter.npy
+  opt get_pc 为 1
+    D->>O: 写出 cloud.ply 与去噪 cloud_denoise.ply
+  end
+```
+
+图依据：`NVlabs/FoundationStereo@6e88068`（2026-12-07 核对），通读了 `readme.md` 运行步骤、`scripts/run_demo.py` 与 `core/foundation_stereo.py` 的 `forward` 流程，`extractor.py` / `geometry.py` / `update.py` 仅按 `forward` 中的调用关系标注、未逐行通读；未下载权重、未实际运行。另有 `scripts/run_demo_batch.py`、`make_onnx.py` 与 `run_demo_tensorrt.py` 的 ONNX / TensorRT 部署路径未在图中展开；本页其余方法（NBS 待发布，S²M² 等）未纳入此图。
 
 ## 工程实践
 
