@@ -2,7 +2,7 @@
 type: entity
 tags: [hardware, actuator, motor-control, foc, can, open-source, motionlayer]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-07
 related:
   - ./moteus.md
   - ./vesc.md
@@ -69,6 +69,26 @@ flowchart TB
 | `studio/` | 上位机与客户端库 |
 | `docs/` | Sphinx 文档源 |
 | 根目录 | `ARCHITECTURE.md`、`SAFETY.md`、`AVLOS_GUIDE.md` 等开发者文档 |
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as 固件启动
+  participant B as 硬件外设
+  participant C as 控制器
+  participant D as 电机驱动
+  A->>B: 初始化传感器、通信与驱动资源
+  A->>C: 初始化控制状态
+  B->>C: 提供反馈量
+  C->>C: 按模式计算控制输出
+  C->>D: 更新电机驱动状态
+```
+
+以 Tinymovr 的固件控制周期为例。
+
+> 核对依据（2026-12-07）：[`motionlayer/Tinymovr@52519558`](https://github.com/motionlayer/Tinymovr/tree/52519558b567ea1d2597784d4d3f249dac540668) 的 [`README.md`](https://github.com/motionlayer/Tinymovr/blob/52519558b567ea1d2597784d4d3f249dac540668/README.md)、[`firmware/src/main.c`](https://github.com/motionlayer/Tinymovr/blob/52519558b567ea1d2597784d4d3f249dac540668/firmware/src/main.c)、[`firmware/src/controller/controller.c`](https://github.com/motionlayer/Tinymovr/blob/52519558b567ea1d2597784d4d3f249dac540668/firmware/src/controller/controller.c)。
 
 ## 工程实践
 

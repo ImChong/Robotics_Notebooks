@@ -2,7 +2,7 @@
 type: method
 tags: [generative-model, wbc, humanoid, motion-synthesis, gr00t, nvidia, paper, amp, motion-prior, motion-generation, eth, ut-austin, groot]
 status: complete
-updated: 2026-11-20
+updated: 2026-12-07
 related:
   - ../overview/humanoid-rl-motion-control-body-system-stack.md
   - ../overview/humanoid-amp-motion-prior-survey.md
@@ -96,6 +96,26 @@ summary: "MotionBricks（SIGGRAPH 2026 / NVlabs/motionbricks）是 NVIDIA 的实
   -> Refinement Decoder 生成全身轨迹
   -> WBC / SONIC / 仿真或真机控制器执行
 ```
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as generate_once.py
+  participant B as 动作窗口
+  participant C as 推理引擎
+  participant D as 输出缓冲
+  A->>B: 采样上下文与目标姿态
+  A->>C: 更新两个输入对象并生成动作
+  C->>D: 写入姿态与有效帧数
+  A->>C: 等待 synchronize
+  A->>D: 读取有效帧并保存末段作为新上下文
+```
+
+以 MotionBricks 的离线单次生成示例为例。下一段的上下文取自上一段实际输出的末帧。
+
+> 核对依据（2026-12-07）：[`NVlabs/motionbricks@54fc563a`](https://github.com/NVlabs/motionbricks/tree/54fc563aeaaf819a753d72cc9fdc6713989cdd43) 的 [`README.md`](https://github.com/NVlabs/motionbricks/blob/54fc563aeaaf819a753d72cc9fdc6713989cdd43/README.md)、[`docs/examples/generate_once.py`](https://github.com/NVlabs/motionbricks/blob/54fc563aeaaf819a753d72cc9fdc6713989cdd43/docs/examples/generate_once.py)。
 
 ## 工程实践与运行时架构
 

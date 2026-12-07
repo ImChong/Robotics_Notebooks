@@ -2,7 +2,7 @@
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
 status: draft
-updated: 2026-09-06
+updated: 2026-12-07
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -13,6 +13,8 @@ sources:
 summary: "光轮智能 开源项目 Lightwheel-YCB（仿真环境）：提供刚体、关节体和柔性物体的仿真就绪YCB资产，并同时提供MJCF与USD格式。…"
 institutions:
   - lightwheel
+original:
+  - ../../sources/repos/lightwheel-ycb.md
 ---
 
 # Lightwheel-YCB
@@ -59,6 +61,12 @@ flowchart LR
   QA --> USD["125 个 USD 资产 (Isaac Sim / Isaac Lab)"]
   QA --> MJCF["123 个 MJCF 资产 (MuJoCo; 2 个柔性仅 USD)"]
 ```
+
+## 源码运行时序图
+
+**不适用**。Lightwheel-YCB 发布物体资产和使用说明，当前版本仅包含 README。用于训练的任务构建及控制运行依赖使用者的仿真环境。
+
+> 核对依据（2026-12-07）：[`LightwheelAI/Lightwheel-YCB@03312c5d`](https://github.com/LightwheelAI/Lightwheel-YCB/tree/03312c5d12b75e70c692fa341d683f5aabab1d99) 的 [`README.md`](https://github.com/LightwheelAI/Lightwheel-YCB/blob/03312c5d12b75e70c692fa341d683f5aabab1d99/README.md)。
 
 ## 工程实践
 

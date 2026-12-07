@@ -12,6 +12,8 @@
 - **入库日期：** 2026-08-07
 - **一句话说明：** ROBOTIS AI Worker（FFW 系列）官方 ROS 2 包：描述、bringup、导航、遥操作与 Docker；对接 Physical AI Tools / LeRobot。
 - **沉淀到 wiki：** [robotis-ai-worker](../../wiki/entities/robotis-ai-worker.md)
+- **核对范围：** 2026-12-07，版本 `d243ae12`。通读官方 README 并核对 SG2 仿真 launch 的机器人描述、节点与控制器装配。
+- **通读：** 已完成
 
 ---
 

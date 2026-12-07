@@ -2,7 +2,7 @@
 type: entity
 tags: [repo, ros1, gazebo, unitree, urdf, simulation, deployment, quadruped, humanoid]
 status: complete
-updated: 2026-07-24
+updated: 2026-12-07
 related:
   - ./unitree.md
   - ./unitree-ros2.md
@@ -16,6 +16,8 @@ sources:
   - ../../sources/repos/unitree_ros.md
   - ../../sources/repos/unitree_ros_to_real.md
 summary: "unitree_ros 是 Unitree 官方 ROS1（Melodic/Kinetic）+ Gazebo8 的机器人描述与关节级仿真栈；真机 ROS 控制依赖 unitree_ros_to_real 与 unitree_legged_msgs。README 明确 Gazebo 侧不做高层行走，与 MuJoCo 上的 unitree_rl_mjlab 形成并行官方路线。"
+original:
+  - ../../sources/repos/unitree_ros.md
 ---
 
 # unitree_ros（Unitree 官方 ROS1 / Gazebo 栈）
@@ -76,6 +78,25 @@ flowchart LR
 | `unitree_gazebo` | 世界与 launch；`normal.launch` 的 `rname` / `wname` 选择机器人与世界 |
 | `unitree_ros_to_real` | 独立仓库：消息定义 + `real.launch` 的 high/low level 切换与示例 walk / state 订阅 |
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as roslaunch
+  participant B as gazebo_ros
+  participant C as 控制器管理器
+  participant D as robot_state_publisher
+  A->>B: 加载 empty_world 并提交 URDF 生成模型
+  A->>C: 启动关节控制器
+  A->>D: 启动机器人状态发布
+  A->>A: 包含 unitree_controller 的 set_ctrl.launch
+```
+
+以 ROS 1 的 Gazebo 整机仿真启动文件为例。
+
+> 核对依据（2026-12-07）：[`unitreerobotics/unitree_ros@de7f712a`](https://github.com/unitreerobotics/unitree_ros/tree/de7f712acbe0b9dde77ca4e1c35183396c2a9b82) 的 [`README.md`](https://github.com/unitreerobotics/unitree_ros/blob/de7f712acbe0b9dde77ca4e1c35183396c2a9b82/README.md)、[`unitree_gazebo/launch/normal.launch`](https://github.com/unitreerobotics/unitree_ros/blob/de7f712acbe0b9dde77ca4e1c35183396c2a9b82/unitree_gazebo/launch/normal.launch)。
+
 ## 常见误区或局限
 
 - **把 Gazebo 当成完整 locomotion 仿真器**：上游 README 写明 Gazebo **不能**做高层行走仿真；策略级 locomotion 需换用 MuJoCo、Isaac 等环境或自研控制器。
@@ -87,6 +108,10 @@ flowchart LR
 - [unitreerobotics/unitree_ros README（raw）](https://raw.githubusercontent.com/unitreerobotics/unitree_ros/master/README.md)
 - [unitreerobotics/unitree_ros_to_real README（raw）](https://raw.githubusercontent.com/unitreerobotics/unitree_ros_to_real/master/README.md)
 - [unitreerobotics/unitree_mujoco](https://github.com/unitreerobotics/unitree_mujoco) — 与官方 MuJoCo 仿真验证链路常一起出现（参见 [unitree_rl_mjlab](./unitree-rl-mjlab.md) 部署叙述）
+
+## 工程实践
+
+先在 ROS 1 仿真中核对机器人型号、world 参数和各关节控制器名称，再决定是否接入实机通信包。
 
 ## 参考来源
 

@@ -11,6 +11,8 @@
 - **入库日期：** 2026-08-07
 - **一句话说明：** ROBOTIS 官方 MuJoCo XML/资产集：AI Worker（FFW-SH5/SG2/BG2）、OMY/OMX、OpenMANIPULATOR-X、OP3、TurtleBot3 等，供仿真与 LeRobot 教程。
 - **沉淀到 wiki：** [robotis-mujoco-menagerie](../../wiki/entities/robotis-mujoco-menagerie.md)
+- **核对范围：** 2026-12-07，版本 `d8344c0d`。通读官方 README 的模型列表、MuJoCo 用例及各模型目录的许可边界，并核对仓库资产清单。
+- **通读：** 已完成
 
 ---
 

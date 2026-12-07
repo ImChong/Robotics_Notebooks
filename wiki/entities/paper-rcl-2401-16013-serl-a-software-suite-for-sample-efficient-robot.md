@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-28
+updated: 2026-12-07
 arxiv: "2401.16013"
 venue: "ICRA 2024"
 code: https://github.com/rail-berkeley/serl
@@ -16,6 +16,7 @@ related:
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
 sources:
+  - ../../sources/repos/serl-official.md
   - ../../sources/papers/rcl_awesome_wam_2401_16013_serl-a-software-suite-for-sample-efficie.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
@@ -113,10 +114,41 @@ RCL Awesome WAM 清单收录（Foundational work）；细节以原文 PDF / 项�
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as 仿真 actor
+  participant B as Gym 环境
+  participant C as TrainerClient 与 TrainerServer
+  participant D as replay buffer
+  participant E as learner
+  A->>B: 按当前策略采样环境转移
+  A->>C: 上传采集数据
+  C->>D: 写入 actor_env data store
+  E->>D: 从回放迭代器采样
+  E->>E: 更新 DrQ agent
+  E->>C: 发布参数
+  C->>A: 回调替换 actor 参数
+```
+
+以 SERL 的仿真 DrQ 双进程路径为例。
+
+> 核对依据（2026-12-07）：[`rail-berkeley/serl@1fa2af74`](https://github.com/rail-berkeley/serl/tree/1fa2af7496be042e43d36120a7c8d1b71f1bfb59) 的 [`README.md`](https://github.com/rail-berkeley/serl/blob/1fa2af7496be042e43d36120a7c8d1b71f1bfb59/README.md)、[`examples/async_drq_sim/async_drq_sim.py`](https://github.com/rail-berkeley/serl/blob/1fa2af7496be042e43d36120a7c8d1b71f1bfb59/examples/async_drq_sim/async_drq_sim.py)、[`examples/async_drq_sim/run_actor.sh`](https://github.com/rail-berkeley/serl/blob/1fa2af7496be042e43d36120a7c8d1b71f1bfb59/examples/async_drq_sim/run_actor.sh)、[`examples/async_drq_sim/run_learner.sh`](https://github.com/rail-berkeley/serl/blob/1fa2af7496be042e43d36120a7c8d1b71f1bfb59/examples/async_drq_sim/run_learner.sh)。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 工程实践
+
+把 actor 的环境步与 learner 的参数步分别记录。对照启动脚本核对 actor 与 learner 使用同一任务、端口和缓存定义。
+
+## 局限
+
+仿真快速开始支持复查进程编排。真实机器人成功率依赖任务设计、奖励和干预数据，需在论文的实验设置下解读。
 
 ## 关联页面
 
@@ -126,6 +158,8 @@ RCL Awesome WAM 清单收录（Foundational work）；细节以原文 PDF / 项�
 - 方法/任务：[generative-world-models.md](../methods/generative-world-models.md)、[manipulation.md](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [SERL 官方实现](../../sources/repos/serl-official.md)
 
 - [`sources/papers/rcl_awesome_wam_2401_16013_serl-a-software-suite-for-sample-efficie.md`](../../sources/papers/rcl_awesome_wam_2401_16013_serl-a-software-suite-for-sample-efficie.md) — 本条目策展摘录
 - [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — 列表总表

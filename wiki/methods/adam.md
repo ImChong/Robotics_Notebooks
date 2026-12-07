@@ -2,7 +2,7 @@
 type: method
 tags: [deep-learning, optimization, adam, adaptive, training]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-07
 summary: "Adam 结合梯度一阶矩与平方梯度二阶矩的偏差校正估计，为每个参数提供自适应步长，是深度学习与机器人 RL 最常用的默认优化器之一。"
 related:
   - ./adamw.md
@@ -37,7 +37,7 @@ sources:
 | RL | Reinforcement Learning | PPO/SAC 等常用 Adam |
 | LR | Learning Rate | 全局 $\eta$，默认常 1e-3 ~ 3e-4 |
 
-## 主要技术路线
+## 主要技术路线与核心原理
 
 ### 1. 更新规则
 
@@ -89,6 +89,34 @@ $$
 - **PPO / SAC 策略-价值网络**：Isaac Lab、legged_gym 等默认 `torch.optim.Adam`。
 - **模仿学习 / VLA 微调**：除大模型预训练外，中小规模策略头常用 Adam。
 - **扩散策略 / ACT**：动作头与编码器联合训练的典型选择。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as 训练循环
+  participant B as Adam.step
+  participant C as 参数状态
+  participant D as 参数
+  A->>B: 反向传播后提交 step
+  B->>C: 初始化或读取一阶及二阶矩
+  B->>C: 更新指数移动平均和步计数
+  B->>B: 计算偏置校正和分母
+  B->>D: 就地更新参数
+```
+
+以 PyTorch Adam 的单张量路径为例，foreach 与 fused 后端另由配置选择。
+
+> 核对依据（2026-12-07）：[`pytorch/pytorch@dedc4fe2`](https://github.com/pytorch/pytorch/tree/dedc4fe2e16c7bdb585e04431705fb0d2ede810e) 的 [`torch/optim/adam.py`](https://github.com/pytorch/pytorch/blob/dedc4fe2e16c7bdb585e04431705fb0d2ede810e/torch/optim/adam.py)。
+
+## 为什么重要
+
+Adam 为每个参数维护独立的一阶和二阶矩，梯度尺度不同的参数可具有不同的有效步长。
+
+## 工程实践
+
+报告实验所用学习率、两个 beta、epsilon 和梯度裁剪。恢复训练时，模型检查点与优化器动量状态需配套。
 
 ## 关联页面
 

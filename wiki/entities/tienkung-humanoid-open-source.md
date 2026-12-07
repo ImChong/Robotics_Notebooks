@@ -2,7 +2,7 @@
 type: entity
 tags: [humanoid, hardware, open-source, tienkung, x-humanoid]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-07
 related:
   - ./x-humanoid.md
   - ./humanoid-robot.md
@@ -11,6 +11,7 @@ related:
   - ./paper-notebook-dpl-depth-only-perceptive-humanoid-locomotion-vi.md
   - ../overview/robot-open-source-wechat-issue01-curator.md
 sources:
+  - ../../sources/repos/deploy-tienkung.md
   - ../../sources/sites/x-humanoid.md
   - ../../sources/sites/x-humanoid-opensource-cloud.md
   - ../../sources/repos/open-x-humanoid.md
@@ -19,6 +20,8 @@ sources:
   - ../../sources/repos/tienkung-lab.md
   - ./tienkung-lab.md
 summary: "北京人形机器人创新中心「天工」Lite/Pro：URDF、STEP、ROS、SDK 与二次开发说明分散在门户站与 TienKung_Docs 仓库，需分清主入口。"
+original:
+  - ../../sources/repos/deploy-tienkung.md
 ---
 
 # 天工 Lite / Pro（开源人形）
@@ -76,6 +79,28 @@ flowchart TD
     RL --> Deploy
 ```
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as rl.launch.py
+  participant B as 组件容器
+  participant C as RLControlNewPlugin
+  participant D as 状态订阅
+  participant E as 命令发布
+  A->>B: 解析配置并加载插件
+  B->>C: 创建控制组件
+  C->>D: 订阅肢体状态与 IMU
+  D->>C: 回调更新反馈
+  C->>C: 周期执行 rlControl
+  C->>E: 发布肢体命令
+```
+
+以 Deploy_Tienkung 的 ROS 2 控制插件为例。
+
+> 核对依据（2026-12-07）：[`Open-X-Humanoid/Deploy_Tienkung@1f2b8b80`](https://github.com/Open-X-Humanoid/Deploy_Tienkung/tree/1f2b8b8071398d65bc2b085570b2520449b633e9) 的 [`rl_control_new/README.md`](https://github.com/Open-X-Humanoid/Deploy_Tienkung/blob/1f2b8b8071398d65bc2b085570b2520449b633e9/rl_control_new/README.md)、[`rl_control_new/launch/rl.launch.py`](https://github.com/Open-X-Humanoid/Deploy_Tienkung/blob/1f2b8b8071398d65bc2b085570b2520449b633e9/rl_control_new/launch/rl.launch.py)、[`rl_control_new/src/plugins/rl_control_new/src/RLControlNewPlugin.cpp`](https://github.com/Open-X-Humanoid/Deploy_Tienkung/blob/1f2b8b8071398d65bc2b085570b2520449b633e9/rl_control_new/src/plugins/rl_control_new/src/RLControlNewPlugin.cpp)。
+
 ## 工程实践
 
 1. 先读 [文档中心](https://opensource.x-humanoid-cloud.com/plugin.php?id=zhanmishu_doc:index) 或 `TienKung_Docs` 对应 Lite/Pro PDF，再下载 URDF/STEP。
@@ -107,6 +132,8 @@ flowchart TD
 - [Open-X-Humanoid 组织](https://github.com/Open-X-Humanoid)
 
 ## 参考来源
+
+- [天工 ROS 2 部署源码](../../sources/repos/deploy-tienkung.md)
 
 - [TienKung-Lab 源码归档](../../sources/repos/tienkung-lab.md)（<https://github.com/Open-X-Humanoid/TienKung-Lab>）
 

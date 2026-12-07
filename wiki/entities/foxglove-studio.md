@@ -2,7 +2,7 @@
 type: entity
 tags: [sim2real, tooling, deployment, hmi-opensource-table, repo, linux-foundation]
 status: draft
-updated: 2026-08-10
+updated: 2026-12-07
 summary: "Foxglove：汇集实时话题、MCAP日志、三维场景和自定义面板，用于远程观察机器人状态与复盘异常；统一数据视图有助于把策略输出、传感器时序和安全事件放到同一时间轴上。"
 related:
   - ../concepts/sim2real.md
@@ -14,6 +14,8 @@ related:
 sources:
   - ../../sources/repos/foxglove-studio.md
   - ../../sources/repos/humanoid-motion-intelligence.md
+original:
+  - ../../sources/repos/foxglove-studio.md
 ---
 
 # Foxglove
@@ -64,6 +66,12 @@ flowchart LR
 ```
 
 具体模块边界以官方文档为准；本页不替代 README。
+
+## 源码运行时序图
+
+**不适用**。官方 Studio 默认分支和唯一公开的 v2.9.0 标签均指向同一 README 快照，其中只提供安装、文档和支持链接。该版本未附 desktop 应用源码。
+
+> 核对依据（2026-12-07）：[`foxglove/studio@a8a589b8`](https://github.com/foxglove/studio/tree/a8a589b801d1ad04915f4f22868989e222668f5e) 的 [`README.md`](https://github.com/foxglove/studio/blob/a8a589b801d1ad04915f4f22868989e222668f5e/README.md)。
 
 ## 工程实践
 

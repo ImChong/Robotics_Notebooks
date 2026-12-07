@@ -10,7 +10,7 @@ tags:
   - imitation-learning
   - openatom
 status: complete
-updated: 2026-08-17
+updated: 2026-12-07
 related:
   - ./openlet.md
   - ./leju-robotics.md
@@ -22,6 +22,7 @@ related:
   - ../tasks/teleoperation.md
   - ../methods/imitation-learning.md
 sources:
+  - ../../sources/repos/kuavo-data-challenge-let.md
   - ../../sources/datasets/let-base-dataset.md
   - ../../sources/repos/openlet-let-base-dataset.md
   - ../../sources/sites/openlet-openatom.md
@@ -77,6 +78,25 @@ flowchart LR
   tele --> robot --> bag --> cvt --> pol
 ```
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as CvtRosbag2Lerobot
+  participant B as Hydra 配置
+  participant C as rosbag 处理
+  participant D as LeRobotDataset
+  A->>B: 解析源数据和目标目录
+  A->>C: 读取并按 episode 处理机器人记录
+  C->>A: 提供对齐样本
+  A->>D: 累积帧并调用 save_episode
+```
+
+以数据卡指向的 Kuavo 官方转换工具为例。数据发布仓保存归档，训练前按需通过独立仓的转换器处理 rosbag。
+
+> 核对依据（2026-12-07）：[`LejuRobotics/kuavo_data_challenge@c0ca6a48`](https://github.com/LejuRobotics/kuavo_data_challenge/tree/c0ca6a48047e1396e02ac1d83df2cd8b6ede17cd) 的 [`README.md`](https://github.com/LejuRobotics/kuavo_data_challenge/blob/c0ca6a48047e1396e02ac1d83df2cd8b6ede17cd/README.md)、[`kuavo_data/CvtRosbag2Lerobot.py`](https://github.com/LejuRobotics/kuavo_data_challenge/blob/c0ca6a48047e1396e02ac1d83df2cd8b6ede17cd/kuavo_data/CvtRosbag2Lerobot.py)、[`kuavo_data/common/ros_handler.py`](https://github.com/LejuRobotics/kuavo_data_challenge/blob/c0ca6a48047e1396e02ac1d83df2cd8b6ede17cd/kuavo_data/common/ros_handler.py)。
+
 ## 工程实践
 
 1. 按任务目录增量拉 bag（全量 3 万级文件，不适合一次性 `git clone` 当数据集）。
@@ -91,6 +111,10 @@ flowchart LR
 - **不是全身运控全集：** 精细触觉见 OpenLET **LET-Dex**，行走下蹲见 **LET-Body**。
 - **标注笔误与 schema 不稳：** `loaction`、viewer 失败说明工程上要自写 parser。
 
+## 核心原理
+
+每个样本需要共同保留任务标注、视觉观测与机器人状态。数据版本和采集配置决定动作字段如何解释。
+
 ## 关联页面
 
 - [OpenLET](./openlet.md) — 数据集社区与三仓分工
@@ -101,6 +125,8 @@ flowchart LR
 - [Manipulation](../tasks/manipulation.md) / [Teleoperation](../tasks/teleoperation.md)
 
 ## 参考来源
+
+- [LET 官方数据转换工具](../../sources/repos/kuavo-data-challenge-let.md)
 
 - [let-base-dataset.md](../../sources/datasets/let-base-dataset.md) — HF 数据卡与文件计数
 - [openlet-let-base-dataset.md](../../sources/repos/openlet-let-base-dataset.md) — AtomGit 社区旗舰仓

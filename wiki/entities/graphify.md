@@ -10,7 +10,7 @@ tags:
   - agent-infrastructure
   - mcp
 status: complete
-updated: 2026-09-15
+updated: 2026-12-07
 related:
   - ./superpowers-obra.md
   - ./agent-reach.md
@@ -55,7 +55,7 @@ PyPI 包名暂为 **`graphifyy`**（双 y），CLI 与技能命令仍为 **`grap
 - **Cursor 用户路径明确：** `graphify cursor install` 写入 `.cursor/rules/graphify.mdc`（`alwaysApply: true`），与维护本仓库的 Cloud Agent / 本地 Cursor 工作流直接相关。
 - **同类工具对照：** [Understand Anything](./understand-anything.md) 同样做代码库 → 知识图，但强调 **业务域视图、引导 tour、团队 viewer** 与 Claude/Cursor 插件分发；graphify 更偏 **混合语料 + MCP 查询 + token 节省**。
 
-## 核心结构
+## 核心原理
 
 | 层次 | 内容 |
 |------|------|
@@ -81,12 +81,35 @@ flowchart TD
   G --> H[编码代理\n优先图遍历而非读全文]
 ```
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as graphify CLI
+  participant B as 查询命令
+  participant C as 图文件
+  participant D as 邻域或路径
+  A->>B: 分派用户查询
+  B->>C: 读取已有节点及边
+  B->>B: 解析用户标签并选择匹配节点
+  B->>D: 输出查询所得关联
+```
+
+以 Graphify CLI 的已有图查询为例，源码抽取由单独步骤生成图产物。
+
+> 核对依据（2026-12-07）：[`Graphify-Labs/graphify@da1245e3`](https://github.com/Graphify-Labs/graphify/tree/da1245e367935c31d41d6ec99d9d9b6f6f213134) 的 [`README.md`](https://github.com/Graphify-Labs/graphify/blob/da1245e367935c31d41d6ec99d9d9b6f6f213134/README.md)、[`graphify/__main__.py`](https://github.com/Graphify-Labs/graphify/blob/da1245e367935c31d41d6ec99d9d9b6f6f213134/graphify/__main__.py)、[`graphify/cli.py`](https://github.com/Graphify-Labs/graphify/blob/da1245e367935c31d41d6ec99d9d9b6f6f213134/graphify/cli.py)。
+
 ## 常见误区或局限
 
 - **误区：等价于本仓库 LLM Wiki。** graphify 自动生成 **结构图与报告**，不保证 **面向研究的归纳质量、机构标签、`make ci-preflight` 门禁**；机器人论文仍应走本站 `sources/` → `wiki/` ingest，而非只跑 graphify。
 - **误区：纯向量 RAG。** 上游明确 **不用 embedding 向量库** 作主索引；优势在 **可解释路径** 与 **代码 AST 确定性边**，语义边仍依赖模型质量。
 - **误区：所有内容都离网。** **仅代码（与本地转写）** 可完全离线；PDF/图像语义通道会调用配置的模型 API（除非自托管 Ollama）。
 - **局限：** PyPI 包名 `graphifyy` 易与冒名包混淆；大仓库 HTML 可视化可能过重（可用 `--no-viz`）；具体命令与 harness 矩阵以克隆时 [官方 README](https://github.com/Graphify-Labs/graphify/blob/v8/README.md) 为准。
+
+## 工程实践
+
+给图谱建立明确的源码快照与排除目录。查询所得的节点和边可以导航到源码核对。
 
 ## 关联页面
 

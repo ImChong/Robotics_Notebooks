@@ -2,7 +2,7 @@
 type: entity
 tags: [community, embodied-ai, lumina, talks, curation, jobs, isaac-sim, vla]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-07
 related:
   - ../overview/embodied-ai-guide-wechat-album-curator.md
   - ./embodied-interview-qa.md
@@ -46,7 +46,7 @@ summary: "Lumina 具身智能社区（lumina-embodied.ai）是中文具身研究
 2. **与本库已有节点强耦合**：社区百科 [Embodied-AI-Guide](../../sources/repos/embodied-ai-guide.md) 已映射到 [RoboTwin](./robotwin.md) / [SAPIEN](./sapien.md) / [ALOHA](./aloha.md) / [VLA](../methods/vla.md)；官网是持续更新的前端。
 3. **Talks 可当「待 ingest 雷达」**：标题覆盖 GuidedVLA、WholeBodyVLA、RoboTwin 2.0、RLinf、PointWorld 等，适合扫一遍再决定是否升格，而不是把回放当教材。
 
-## 核心结构
+## 核心原理
 
 ```mermaid
 flowchart TB
@@ -92,6 +92,12 @@ flowchart TB
 | 双臂 / 操作数据生成叙事 | [ALOHA](./aloha.md) · [SAPIEN](./sapien.md) |
 
 未建实体的 Talk（如某场专场 Lab）只作雷达，不在本页展开深读。
+
+## 源码运行时序图
+
+**不适用**。LuminaEAI 公开仓是具身智能岗位清单，仓内条目按领域收录招聘信息，未提供单一训练或机器人部署入口。
+
+> 核对依据（2026-12-07）：[`Lumina-EAI/Awesome-EmbodiedAI-Jobs@de882b87`](https://github.com/Lumina-EAI/Awesome-EmbodiedAI-Jobs/tree/de882b87c1fc58c1c8444fecd431daab971d5eca) 的 [`README.md`](https://github.com/Lumina-EAI/Awesome-EmbodiedAI-Jobs/blob/de882b87c1fc58c1c8444fecd431daab971d5eca/README.md)。
 
 ## 工程实践
 

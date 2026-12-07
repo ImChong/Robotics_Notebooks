@@ -3,7 +3,7 @@
 type: entity
 tags: [framework, robot-learning, vla, teleoperation, real-time, open-source, cross-embodiment, nvidia, cmu]
 status: complete
-updated: 2026-11-13
+updated: 2026-12-07
 related:
   - ../methods/vla.md
   - ../tasks/teleoperation.md
@@ -84,6 +84,27 @@ flowchart LR
   REC --> EXP
   PW --> MW
 ```
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as policy_inference.py
+  participant B as RIO 环境
+  participant C as PolicyInterface
+  participant D as 策略后端
+  A->>B: 初始化或重置交互环境
+  B->>A: 返回观测
+  A->>C: 按接口请求动作
+  C->>D: 将观测交给配置中的策略
+  C->>A: 返回动作结果
+  A->>B: 应用本次动作
+```
+
+以 RIO 的策略推断样例为例，策略实现可通过配置替换。
+
+> 核对依据（2026-12-07）：[`robot-i-o/rio@7c60b690`](https://github.com/robot-i-o/rio/tree/7c60b69065d0c226be55cf91770e0b5c34964bc3) 的 [`README.md`](https://github.com/robot-i-o/rio/blob/7c60b69065d0c226be55cf91770e0b5c34964bc3/README.md)、[`examples/policy_inference.py`](https://github.com/robot-i-o/rio/blob/7c60b69065d0c226be55cf91770e0b5c34964bc3/examples/policy_inference.py)、[`rio/policies/policy_interface.py`](https://github.com/robot-i-o/rio/blob/7c60b69065d0c226be55cf91770e0b5c34964bc3/rio/policies/policy_interface.py)。
 
 ## 工程实践
 - **按 station 配置落地**：用单一 dataclass 描述设备、相机与臂/夹爪组合，业务代码只面向 proxy API；换硬件优先改配置而非主循环。

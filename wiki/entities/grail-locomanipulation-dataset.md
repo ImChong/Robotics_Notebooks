@@ -3,7 +3,7 @@ type: entity
 title: GRAIL Loco-Manipulation Dataset（G1 合成轨迹）
 tags: [dataset, humanoid, loco-manipulation, synthetic-data, unitree-g1, huggingface, nvidia, sonic]
 summary: "Hugging Face 上的 GRAIL 公开集：约 22k 条物理可行的 Unitree G1 loco-manipulation 轨迹（video + 4D HOI recon + robot/objects pkl + USD），按 pickup/sitting/terrain 分目录；Apache 2.0（子资产许可各异）。"
-updated: 2026-11-18
+updated: 2026-12-07
 status: complete
 related:
   - ./paper-grail.md
@@ -19,6 +19,8 @@ sources:
 ---
 
 # GRAIL Loco-Manipulation Dataset（G1 合成轨迹）
+
+## 一句话定义
 
 **PhysicalAI-Robotics-Locomanipulation-GRAIL**（<https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-Locomanipulation-GRAIL>）是 NVIDIA 为 **[GRAIL](./paper-grail.md)** 论文发布的 **Unitree G1 人形 loco-manipulation 合成轨迹集**。每条运动是 GRAIL 五阶段管线（3D 资产 → VFM 合成视频 → 4D HOI 重建 → GMR 重定向 → **SONIC task-general tracking**）的确定性输出；发布的 `robot/` 与 `objects/` 轨迹为 **Isaac Lab 仿真中经接触动力学后物理可行** 的 post-RL 结果，而非纯运动学重定向。
 
@@ -89,6 +91,26 @@ flowchart LR
   asset --> usd
 ```
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as 用户
+  participant B as agentic_kinematic
+  participant C as 清单模块
+  participant D as 清单文件
+  A->>B: 选择 init、verify、register 或 select
+  B->>C: 根据子命令创建、校验或更新清单
+  C->>B: 返回更新内容或校验结果
+  B->>D: 在写入型子命令中保存新清单
+  B->>A: 打印 JSON 结果
+```
+
+以 GRAIL 公开的运动筛选工具为例。容器脚本只提供运行环境，运动基准的清单操作由 Python 子命令处理。
+
+> 核对依据（2026-12-07）：[`NVlabs/GRAIL@8bca6fd8`](https://github.com/NVlabs/GRAIL/tree/8bca6fd82aea2d20eb4eed45c5a1fe5edffc9b72) 的 [`README.md`](https://github.com/NVlabs/GRAIL/blob/8bca6fd82aea2d20eb4eed45c5a1fe5edffc9b72/README.md)、[`grail/agentic_kinematic/__main__.py`](https://github.com/NVlabs/GRAIL/blob/8bca6fd82aea2d20eb4eed45c5a1fe5edffc9b72/grail/agentic_kinematic/__main__.py)、[`scripts/docker/run_grail.sh`](https://github.com/NVlabs/GRAIL/blob/8bca6fd82aea2d20eb4eed45c5a1fe5edffc9b72/scripts/docker/run_grail.sh)。
+
 ## 许可与局限
 
 - **主许可：** GRAIL 原创轨迹与元数据为 **Apache 2.0**；RoboCasa / ComAsset 衍生物体须遵守 **CC BY 4.0 / ODC-By** 署名要求。
@@ -111,6 +133,14 @@ flowchart LR
 - 数据集：<https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-Locomanipulation-GRAIL>
 - 论文：<https://arxiv.org/abs/2606.05160>
 - 代码：<https://github.com/NVlabs/GRAIL>
+
+## 工程实践
+
+按发布子集选择数据，保留场景、对象与人体姿态的配对关系。重定向时复查接触与几何对齐。
+
+## 关联页面
+
+对照 [OMOMO](./omomo-dataset.md) 的物体运动条件与 [机器人重定向](./robot-retargeter.md) 的姿态输出边界。
 
 ## 参考来源
 

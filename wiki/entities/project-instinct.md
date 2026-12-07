@@ -4,7 +4,7 @@ type: entity
 tags: [humanoid, rl, sim2real, perception, whole-body-control, research-program, shanghai-pil, tsinghua]
 status: complete
 date: 2026-05-12
-updated: 2026-10-15
+updated: 2026-12-07
 related:
   - ../queries/robot-perception-stack-selection-loop.md
   - ./paper-amp-survey-19-embrace-collisions.md
@@ -136,11 +136,35 @@ flowchart TD
   Pol --> Real
 ```
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as train.py
+  participant B as 任务配置
+  participant C as Isaac Lab 环境
+  participant D as Instinct-RL runner
+  A->>B: 解析环境与 agent 配置
+  A->>C: 创建任务并适配向量环境
+  A->>D: 加载 runner 与历史检查点配置
+  A->>D: 调用 learn
+  D->>C: 执行 rollout 交互
+```
+
+以 InstinctLab 的训练入口为例，覆盖仿真学习链。
+
+> 核对依据（2026-12-07）：[`project-instinct/InstinctLab@de6b92f0`](https://github.com/project-instinct/InstinctLab/tree/de6b92f01eb155d51f30e8ed1ea7aecd2eb1f057) 的 [`README.md`](https://github.com/project-instinct/InstinctLab/blob/de6b92f01eb155d51f30e8ed1ea7aecd2eb1f057/README.md)、[`scripts/instinct_rl/train.py`](https://github.com/project-instinct/InstinctLab/blob/de6b92f01eb155d51f30e8ed1ea7aecd2eb1f057/scripts/instinct_rl/train.py)。
+
 ## 常见误区或局限
 
 - **项目页 ≠ 论文全文**：动画与标题突出 **能力展示**；奖励设计、观测归一化、域随机化细节必须以 **arXiv / proceedings PDF** 为准。
 - **「开源代码」需单独核验**：Hiking 子页宣称开放训推代码，**许可证、硬件改动量与复现门槛** 以 GitHub 仓库 README 为准，本页不替官方承诺可复现性。
 - **In Submission 状态会变化**：Deep Whole-Body Parkour 在抓取时标注为投稿中，后续录用信息需人工更新。
+
+## 工程实践
+
+先对齐 InstinctLab 与 Instinct-RL 所用的版本和配置，再从任务的仿真入口检查观测、动作和最终部署适配。
 
 ## 关联页面
 

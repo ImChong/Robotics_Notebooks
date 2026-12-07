@@ -7,7 +7,7 @@ tags:
   - legged-robot
   - nvidia
 status: complete
-updated: 2026-11-06
+updated: 2026-12-07
 arxiv: "2504.17857"
 venue: "arXiv 2025"
 related:
@@ -21,10 +21,13 @@ related:
   - ./patent-boston-dynamics-legged-control-stack.md
   - ./nvidia-isaac-lab-spot-locomotion-sim2real.md
 sources:
+  - ../../sources/papers/spot_rl_distributional_sim2real_reading_arxiv_2504_17857_q1.md
   - ../../sources/papers/spot_rl_distributional_sim2real_arxiv_2504_17857.md
   - ../../sources/blogs/nvidia_isaac_lab_spot_locomotion_sim2real.md
   - ../../sources/repos/spot_rl_example.md
 summary: "Spot RL Researcher Kit 低层 API 上端到端 RL 部署；Wasserstein/MMD 度量 sim2real 分布差，CMA-ES 优化仿真参数，Isaac Lab 训练实现 >5.2 m/s 多步态。"
+original:
+  - ../../sources/papers/spot_rl_distributional_sim2real_reading_arxiv_2504_17857_q1.md
 ---
 
 # Spot 高性能 RL（分布距离 Sim2Real 标定）
@@ -109,11 +112,38 @@ flowchart LR
 - **vs 手工 Domain Randomization：** 传统 DR 靠经验设定随机范围；本文以 **分布距离评分 + 进化策略** 系统化标定难测参数，可重复性更强。
 - **vs 同平台任务级自主：** 本页聚焦 **低层 locomotion**；同一 Spot 平台的 **任务级探索自主** 见 [Autonomous Spot / NeBula](./paper-autonomous-spot-nebula-exploration.md)。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as spot_rl_demo.py
+  participant B as 配置与 ONNX 策略
+  participant C as 状态回调
+  participant D as 命令生成器
+  participant E as Spot 或 MockSpot
+  A->>B: 从模型目录定位配置及权重
+  A->>C: 创建共享上下文和状态处理器
+  A->>D: 构建 ONNX 命令生成器
+  A->>E: 建立状态流
+  E->>C: 交付状态
+  A->>E: 按事件分频启动命令流
+  E->>D: 请求当期控制输出
+```
+
+以作者公开的 Spot 策略部署程序为例，代码提供模拟后端供同一接口使用。
+
+> 核对依据（2026-12-07）：[`boston-dynamics/spot-rl-example@3572c194`](https://github.com/boston-dynamics/spot-rl-example/tree/3572c194b70a960294809c7cb43d0ae1584a0711) 的 [`README.md`](https://github.com/boston-dynamics/spot-rl-example/blob/3572c194b70a960294809c7cb43d0ae1584a0711/README.md)、[`python/spot_rl_demo.py`](https://github.com/boston-dynamics/spot-rl-example/blob/3572c194b70a960294809c7cb43d0ae1584a0711/python/spot_rl_demo.py)。
+
 ## 常见误区或局限
 
 - **误区：「BD 官方步态已被 RL 全面替代」。** 论文为 **研究演示**；产品默认控制器与 SDK 能力边界不同。
 - **局限：** **分布匹配** 依赖采集覆盖与特征选择；极端地形或未建模动态仍可能失效。
 - **与专利栈关系：** 低层 **电机—控制器一体化** 硬件见 [BD 专利栈](./patent-boston-dynamics-legged-control-stack.md)；**在线轨迹优化** 为经典 BD 控制路线，与本 RL 路线 **可并存或分层**。
+
+## 工程实践
+
+可先走 MockSpot 路径核对模型文件、状态字段和分频接口，再逐项核验系统环境与真机适配。
 
 ## 关联页面
 
@@ -129,6 +159,8 @@ flowchart LR
 - [BD 足式控制专利栈](./patent-boston-dynamics-legged-control-stack.md)
 
 ## 参考来源
+
+- [原始资料归档](../../sources/papers/spot_rl_distributional_sim2real_reading_arxiv_2504_17857_q1.md)
 
 - [Spot RL 论文摘录（arXiv:2504.17857）](../../sources/papers/spot_rl_distributional_sim2real_arxiv_2504_17857.md)
 - [NVIDIA 博客：Spot locomotion Sim2Real](../../sources/blogs/nvidia_isaac_lab_spot_locomotion_sim2real.md)

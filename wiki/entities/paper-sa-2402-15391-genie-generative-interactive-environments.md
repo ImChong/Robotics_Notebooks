@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 arxiv: "2402.15391"
 venue: "arXiv 2024"
 summary: "Google DeepMind's generative interactive environments."
@@ -103,10 +103,24 @@ Google DeepMind's generative interactive environments.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
+## 源码运行时序图
+
+**不适用**。官方项目页展示 Genie 的交互生成结果，未链接该论文实现的可运行代码。策展目录只提供论文与示例索引。
+
+> 核对依据（2026-12-07）：<https://sites.google.com/view/genie-2024>、<https://arxiv.org/abs/2402.15391>。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 工程实践
+
+把 Genie 作为交互视频生成的论文基线。复核时对照动作表示来源、可控性实验与上下文长度。
+
+## 局限
+
+论文展示采取受限场景和数据设定，视觉可控性需要与物理状态的可验证性分别评估。
 
 ## 关联页面
 

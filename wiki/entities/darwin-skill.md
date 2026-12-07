@@ -9,7 +9,7 @@ tags:
   - autonomous-experimentation
   - agent-infrastructure
 status: complete
-updated: 2026-11-22
+updated: 2026-12-07
 related:
   - ./paper-wikiskill.md
   - ./karpathy-autoresearch.md
@@ -50,7 +50,7 @@ summary: "达尔文.skill（alchaincyf/darwin-skill）受 karpathy/autoresearch 
 - **闭合女娲 / 仓颉生态：** [Nuwa](nuwa-skill.md) 与 [Cangjie](cangjie-skill.md) **制造** skill；**达尔文** **维护与进化** skill — 与本库「ingest 新页 + lint 健康体检」形成 **创建 / 优化** 对照。
 - **学术与工业互证：** v2.0 吸收 SkillLens（73.8% rubric 药方、LLM 自评准确率 46.4%）与 SkillOpt（validation-gated edits）；SkillOpt 官方仓库将 darwin-skill 列入集成名单。
 
-## 核心结构
+## 核心原理
 
 | 层次 | 内容 |
 |------|------|
@@ -93,12 +93,36 @@ flowchart LR
 | 人的角色 | 迭代 `program.md` | Phase checkpoint 确认 | curator 审 ingest |
 | 自主度 | 高（夜间循环） | 中（阶段间暂停） | 低（提交前 preflight） |
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as darwin.py CLI
+  participant B as cmd_check
+  participant C as 技能目录
+  participant D as 检查报告
+  A->>B: 解析 check 与输入路径
+  B->>C: 枚举 SKILL.md 及相邻测试文件
+  C->>B: 交付技能文本与元数据
+  B->>B: 核对结构及测试输入
+  B->>D: 输出检查结果
+```
+
+以达尔文技能的离线静态检查子命令为例。评审生成与模型调用由其他路径提供。
+
+> 核对依据（2026-12-07）：[`alchaincyf/darwin-skill@98268639`](https://github.com/alchaincyf/darwin-skill/tree/98268639d3eda4ac3c51479187218d08318c0498) 的 [`README.md`](https://github.com/alchaincyf/darwin-skill/blob/98268639d3eda4ac3c51479187218d08318c0498/README.md)、[`scripts/darwin.py`](https://github.com/alchaincyf/darwin-skill/blob/98268639d3eda4ac3c51479187218d08318c0498/scripts/darwin.py)。
+
 ## 常见误区或局限
 
 - **误区：达尔文可全自动替代人工审 skill。** v2.0 刻意 **HITL** — Skill 好坏比 validation loss 更微妙；SkillOpt 全自动 vs 达尔文 checkpoint 是设计分野。
 - **误区：9 维高分 = 任务一定更好。** 分数约束 **结构与 rubric**；领域任务（机器人 sim、真机安全）仍需 **本仓库 CI 与领域测试**。
 - **误区：与 autoresearch 完全等价。** 映射是 **方法论类比**；达尔文不改 GPU 训练代码，autoresearch 不维护 `SKILL.md` rubric。
 - **局限：** 多样 skill 批量优化耗时长；评委 agent 成本；rubric 偏通用 agent skill，垂直域（CAD、仿真）需自建 test-prompts。
+
+## 工程实践
+
+先运行静态 check 固定待评估的技能文件和测试提示。比较不同版本时保留同一组用例与评分条件。
 
 ## 关联页面
 

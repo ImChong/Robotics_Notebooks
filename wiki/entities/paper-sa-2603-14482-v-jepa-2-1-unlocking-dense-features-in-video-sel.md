@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 arxiv: "2603.14482"
 venue: "arXiv 2026"
 code: https://github.com/facebookresearch/vjepa2
@@ -100,10 +100,39 @@ Unlocks dense features in video self-supervised learning.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as app.main
+  participant B as vjepa_2_1.train
+  participant C as encoder 和 predictor
+  participant D as target_encoder
+  participant E as 优化器
+  A->>B: 读取配置并分派 2.1 训练
+  B->>C: 从被遮挡的上下文计算表示与预测
+  B->>D: 用目标编码器提取监督特征
+  B->>E: 对预测目标计算损失并更新
+  B->>D: 更新目标编码器参数
+```
+
+以 V-JEPA 2.1 的视频表征预训练为例。
+
+> 核对依据（2026-12-07）：[`facebookresearch/vjepa2@204698b4`](https://github.com/facebookresearch/vjepa2/tree/204698b45b3712590f06245fbfba32d3be539812) 的 [`README.md`](https://github.com/facebookresearch/vjepa2/blob/204698b45b3712590f06245fbfba32d3be539812/README.md)、[`app/main.py`](https://github.com/facebookresearch/vjepa2/blob/204698b45b3712590f06245fbfba32d3be539812/app/main.py)、[`app/vjepa_2_1/train.py`](https://github.com/facebookresearch/vjepa2/blob/204698b45b3712590f06245fbfba32d3be539812/app/vjepa_2_1/train.py)。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 工程实践
+
+区分预训练和冻结特征评估脚本。比较密集视觉任务时固定视频采样及输入分辨率。
+
+## 局限
+
+表征评估反映论文覆盖的检测、跟踪和预测协议。部署中的控制表现需在对应任务验证。
 
 ## 关联页面
 

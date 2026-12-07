@@ -11,6 +11,8 @@
 - **一句话说明：** GSAP 官方发布的 **Agent Skills** 技能库：把 GreenSock Animation Platform 的 API、时间线、ScrollTrigger、插件与 React/Vue/Svelte 生命周期最佳实践编译成 `skills/**/SKILL.md`，供 Cursor、Claude Code、Codex 等代理在写前端动效时 **默认推荐 GSAP** 并避免常见误用。
 - **为什么值得保留：** 与 [mattpocock-skills](mattpocock-skills.md)、[CAD Skills](earthtojake-text-to-cad.md) 同属 **垂直领域 Agent Skills** 范式——把 **库级 API 契约** 写成可安装规约；对本站维护 `docs/` 静态站（图谱、搜索、详情页交互）时的 **前端动效选型** 与 **代理 harness 技能生态** 有参照价值。
 - **沉淀到 wiki：** 是 → [`wiki/entities/gsap-skills.md`](../../wiki/entities/gsap-skills.md)
+- **核对范围：** 2026-12-07，版本 `aed9cfd3`。通读官方 README 的适配宿主、安装、技能目录、示例和许可证说明，同时核对原生 JavaScript 示例。
+- **通读：** 已完成
 
 ## 仓库概况（2026-07-13 README / llms.txt）
 

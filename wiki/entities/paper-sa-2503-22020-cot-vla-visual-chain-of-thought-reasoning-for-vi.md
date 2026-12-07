@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 arxiv: "2503.22020"
 venue: "arXiv 2025"
 summary: "Visual chain-of-thought reasoning for VLAs."
@@ -98,10 +98,24 @@ Visual chain-of-thought reasoning for VLAs.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
+## 源码运行时序图
+
+**不适用**。核对 CoT-VLA 原论文项目页，页面公开了方法演示。站内引用的 ACoT-VLA 对应另一篇动作思维链工作，不能据该实现绘制本论文时序。
+
+> 核对依据（2026-12-07）：<https://cot-vla.github.io/>、<https://arxiv.org/abs/2503.22020>。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 工程实践
+
+评估模型时分别记录中间视觉预测和最终执行成功率，按论文给出的任务类别解读。
+
+## 局限
+
+预测画面的监督来自训练数据。中间视觉正确与动作执行成功需要分别验证。
 
 ## 关联页面
 

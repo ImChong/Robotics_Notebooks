@@ -3,7 +3,7 @@ type: entity
 tags: [repo, body-model, smpl, human-motion, nvidia, gpu, motion-retargeting, warp]
 status: complete
 arxiv: "2603.16858"
-updated: 2026-10-25
+updated: 2026-12-07
 summary: "SOMA-X 是 NVIDIA 开源的统一参数化人体表示：以 SOMA canonical topology 桥接 SMPL/SMPL-X、MHR、Anny 等异构身份模型，在 Warp 上可微 GPU 前向与 PoseInversion 转换，支撑 SEED、Kimodo、GEM 与 SOMA Retargeter 人形数据管线。"
 related:
   - ../concepts/motion-retargeting.md
@@ -20,6 +20,8 @@ sources:
 ---
 
 # SOMA-X（统一参数化人体模型）
+
+## 一句话定义
 
 **SOMA-X**（[NVlabs/SOMA-X](https://github.com/NVlabs/SOMA-X)，PyPI `py-soma-x`，[arXiv:2603.16858](https://arxiv.org/abs/2603.16858)）实现 **SOMA**——**Standardized Open Motion Avatar** 的 canonical **body topology and rig**，作为 SMPL、SMPL-X、MHR、Anny、GarmentMeasurements 等异构参数化人体的 **统一枢纽**：不替换各身份模型，而是把多样 **rest shape** 映射到 **单一共享表示**，使 **身份来源与姿态数据在推理时可自由组合**，全管线在 **NVIDIA Warp** 上 **端到端可微、GPU 加速**。
 
@@ -40,7 +42,7 @@ sources:
 - **NVIDIA 人形数据栈的表示底座**：与 [GENMO](../methods/genmo.md)/GEM、[Kimodo](./kimodo.md)、[BONES-SEED](https://huggingface.co/datasets/bones-studio/seed)、[SOMA Retargeter](./soma-retargeter.md)、[ProtoMotions](./protomotions.md)、SONIC 形成 **「估计/生成 → 统一骨架 → 重定向/仿真」** 闭环。
 - **工程可落地**：`pip install py-soma-x` 即可用；配套 **SMPL/MHR/AMASS→SOMA** 转换与 **Analytical PoseInversion**（单序列可达 **千帧/秒** 量级），适合批量资产管线而非仅论文演示。
 
-## 核心结构
+## 核心原理
 
 | 模块 | 作用 |
 |------|------|
@@ -100,17 +102,40 @@ flowchart TB
 
 输出 NPZ 通常含 `poses`、`root_translation`、`joint_names`、`identity_coeffs`、`scale_params` 等，可直接进入 SEED 生态或 [SOMA Retargeter](./soma-retargeter.md)。
 
-## 工程要点
+## 工程实践
 
 - **安装**：`pip install py-soma-x`；SMPL 需 `pip install "py-soma-x[smpl]"` 与单独下载 `SMPL_NEUTRAL.pkl`；开发克隆需 **Git LFS** 拉取 `assets/`。
 - **文档**：API-first 站点 [nvlabs.github.io/SOMA-X/stable](https://nvlabs.github.io/SOMA-X/stable/) 与仓库 `docs/` 同步。
 - **许可分层**：代码 Apache-2.0；SMPL/SMPL-X **模型资产** 受 Max Planck 等第三方许可约束，不可随仓库再分发。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as demo_soma_vis.py
+  participant B as 身份与身体参数
+  participant C as SOMA 网格层
+  participant D as 查看器
+  A->>B: 准备选定身份模型与姿态
+  A->>C: 传入形状和姿态参数
+  C->>A: 得到网格与骨架结果
+  A->>D: 更新网格显示
+```
+
+以 SOMA-X 的全身可视化 demo 为例，所选身份模型由配置提供。
+
+> 核对依据（2026-12-07）：[`NVlabs/SOMA-X@01ab5b5c`](https://github.com/NVlabs/SOMA-X/tree/01ab5b5c0876058bd27d34b1607d74b2e55e0cf4) 的 [`README.md`](https://github.com/NVlabs/SOMA-X/blob/01ab5b5c0876058bd27d34b1607d74b2e55e0cf4/README.md)、[`tools/demo_soma_vis.py`](https://github.com/NVlabs/SOMA-X/blob/01ab5b5c0876058bd27d34b1607d74b2e55e0cf4/tools/demo_soma_vis.py)。
 
 ## 常见误区
 
 - **SOMA ≠ 重定向工具**：SOMA-X 解决 **人体表示统一**；机器人关节轨迹需 [SOMA Retargeter](./soma-retargeter.md)、[CoRe](paper-core.md) 或 GMR 等 **下游** 模块。
 - **不等于替换 SMPL**：现有 SMPL 数据与工具链仍可用；SOMA 提供 **枢纽层** 而非废弃 SMPL。
 - **Pose Correctives 仍为 Beta**：跨模型 correctives 能力在迭代中，集成前宜核对版本 changelog。
+
+## 局限
+
+模型身份、输入姿态和骨架定义约束可互换性。运行示例只确认软件接口，动作质量需要用目标任务评估。
 
 ## 关联页面
 

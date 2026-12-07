@@ -2,7 +2,7 @@
 type: entity
 tags: [repo, unitree, unitreerobotics, sdk, dds, sim2real, humanoid, quadruped]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-07
 related:
   - ./unitree.md
   - ./unitree-ros2.md
@@ -20,6 +20,8 @@ sources:
   - ../../sources/repos/unitree_ros2.md
   - ../../sources/repos/unitree.md
 summary: "unitree_sdk2 是宇树当前主推的 C++ SDK（CycloneDDS）；配套 unitree_sdk2_python 提供同语义 Python 接口。新机型真机控制、自定义部署与 Sim2Sim 同构验证的默认底层入口；旧代 UDP SDK 见 unitree_legged_sdk。"
+original:
+  - ../../sources/repos/unitree_sdk2.md
 ---
 
 # unitree_sdk2（含 Python 绑定）
@@ -68,6 +70,25 @@ flowchart LR
 | 周边仓（不单独成页） | `unitree_dds_wrapper` 薄封装；`unitree_actuator_sdk` 电机/执行器调试 |
 
 **预构建环境（上游 README）**：Ubuntu 20.04 LTS；CPU aarch64 / x86_64；gcc 9.4.0；CMake ≥ 3.10。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as wireless_controller
+  participant B as ChannelFactory
+  participant C as DDS 订阅
+  participant D as 回调
+  A->>B: 初始化 SDK 通道
+  A->>C: 订阅遥控器状态
+  C->>D: 每次收到新状态触发处理
+  D->>D: 解析遥控器按键及摇杆数据
+```
+
+以 SDK2 的遥控器 DDS 订阅样例为例。
+
+> 核对依据（2026-12-07）：[`unitreerobotics/unitree_sdk2@b7fec602`](https://github.com/unitreerobotics/unitree_sdk2/tree/b7fec6020eb93d4c059a6edf19905e12a75a8d3d) 的 [`README.md`](https://github.com/unitreerobotics/unitree_sdk2/blob/b7fec6020eb93d4c059a6edf19905e12a75a8d3d/README.md)、[`example/wireless_controller/main.cpp`](https://github.com/unitreerobotics/unitree_sdk2/blob/b7fec6020eb93d4c059a6edf19905e12a75a8d3d/example/wireless_controller/main.cpp)。
 
 ## 工程实践
 

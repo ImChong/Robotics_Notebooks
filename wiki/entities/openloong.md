@@ -2,7 +2,7 @@
 type: entity
 tags: [humanoid, hardware, open-source, openloong, mpc, wbc, ethercat, sim2real]
 status: complete
-updated: 2026-07-21
+updated: 2026-12-07
 related:
   - ../overview/navigation-slam-autonomy-stack.md
   - ./open-source-humanoid-hardware.md
@@ -147,7 +147,7 @@ flowchart TB
 - **协议栈层**：主 README 另述 **EthanCat** 分布式总线数据通讯协议栈——读者应区分 **物理总线（EtherCAT）** 与 **项目级消息/协议品牌（EthanCat）**，以各子系统文档为准。
 - **胸腔布置**：主控固定件、电池、云盒、环视与网络设备支架（TA00-04）体现「** onboard 运控实时 + 云端/边缘重感知**」的典型工业人形布局，可与 [开源人形机器人“大脑”选型](./open-source-humanoid-brains.md) 对照。
 
-## 软件架构（具身小脑）
+## 核心原理 · 软件架构（具身小脑）
 
 OpenLoong 软件以 **`loongOpen` GitHub 组织** 与 **AtomGit `openloong` 组织** 为多仓生态；逻辑层级为 **系统集 → 子系统 → 软件包**，可按场景裁剪。
 
@@ -230,6 +230,27 @@ OpenLoong 软件以 **`loongOpen` GitHub 组织** 与 **AtomGit `openloong` 组�
 
 运营主体（README / 开放原子）：**人形机器人（上海）有限公司**、**国家地方共建人形机器人创新中心**、**开放原子开源基金会**。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as walk_mpc_wbc
+  participant B as MuJoCo
+  participant C as 机器人数据总线
+  participant D as MPC 与 WBC
+  participant E as 关节控制
+  A->>B: 执行 mj_step 推进当前仿真步
+  A->>C: 更新模型、传感与机器人状态
+  A->>D: 按周期求解 MPC 并计算全身控制指令
+  D->>C: 写回控制结果
+  A->>E: 形成关节输出并提交仿真 IO
+```
+
+以 OpenLoong 动力学仓的 MuJoCo 步行示例为例。
+
+> 核对依据（2026-12-07）：[`loongOpen/OpenLoong-Dyn-Control@4dd7a7e4`](https://github.com/loongOpen/OpenLoong-Dyn-Control/tree/4dd7a7e42a9cfd588afc78f3e429998ed8a30f4e) 的 [`README.md`](https://github.com/loongOpen/OpenLoong-Dyn-Control/blob/4dd7a7e42a9cfd588afc78f3e429998ed8a30f4e/README.md)、[`demo/walk_mpc_wbc.cpp`](https://github.com/loongOpen/OpenLoong-Dyn-Control/blob/4dd7a7e42a9cfd588afc78f3e429998ed8a30f4e/demo/walk_mpc_wbc.cpp)。
+
 ## 常见误区或局限
 
 - **误区：OpenLoong = 只有 Dyn-Control。** 实机部署应同时理解 Framework 多仓与 `loong_deployment`；Dyn-Control 是 MuJoCo 研究入口，不是唯一 onboard 栈。
@@ -245,6 +266,10 @@ OpenLoong 软件以 **`loongOpen` GitHub 组织** 与 **AtomGit `openloong` 组�
 | 运控范式 | MPC+WBC + 自研 C++ 框架 | [whole-body-control](../concepts/whole-body-control.md)、[运动控制主路线](../../roadmap/motion-control.md) |
 | 仿真迁移 | MuJoCo / 全链 sim SDK | [sim2real](../concepts/sim2real.md)、[mujoco](./mujoco.md) |
 | 国内同类 | 天工、灵犀 X1、傅利叶 N1 | [天工](./tienkung-humanoid-open-source.md)、[灵犀 X1](./agibot-lingxi-x1.md) |
+
+## 工程实践
+
+从 MuJoCo 步行例程核对 MPC/WBC 与关节接口，再对比真机仓的控制频率和硬件反馈。
 
 ## 关联页面
 

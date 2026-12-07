@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-07
 venue: "ICLR 2026"
 summary: "Spatial Forcing（ICLR 2026）：仅在训练期将 VLA 中间层视觉 token 与冻结 VGGT 的 3D 几何表征做余弦对齐（推理零开销、无需深度传感器），在 LIBERO 达 98.5% 平均成功率并实现 3.8× 训练加速与 5.9× 数据提效。"
 related:
@@ -13,6 +13,7 @@ related:
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
 sources:
+  - ../../sources/repos/spatial-forcing-official.md
   - ../../sources/papers/rcl_awesome_wam_ref_0f2536c81a1992e3c3b8_spatial-forcing-implicit-spatial-represe.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
@@ -114,6 +115,27 @@ flowchart LR
 - **相比 2D 估深辅助 VLA（SpatialVLA、Evo-0）**：避免测试期运行深度估计器带来的延迟与误差传递，仅用训练期表征监督即大幅领先 SpatialVLA（**98.5%** vs. **78.1%**）。
 - **相比像素重建类监督（ROSS、ReconVLA）**：不强迫重建冗余背景纹理，而是借由 VGGT 全局注意力直接约束多视角几何流形结构，同时 t-SNE（Fig. 5(c)）表明对齐后 VLA 视觉特征保持了与 VGGT 同构的流形几何却不坍缩至同一聚类中心（保留自身视觉-语言模态语义）。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as train_align.py
+  participant B as 对齐训练配置
+  participant C as 输入数据及参考特征
+  participant D as 对齐模型
+  participant E as 优化器
+  A->>B: 解析数据与训练配置
+  A->>C: 加载当前对齐批次
+  A->>D: 执行表征计算
+  D->>A: 返回对齐目标所需预测
+  A->>E: 更新参数并保存训练产物
+```
+
+以发布的 SLA 对齐训练脚本为例，另一阶段的策略训练有独立入口。
+
+> 核对依据（2026-12-07）：[`OpenHelix-Team/Spatial-Forcing@d283b75a`](https://github.com/OpenHelix-Team/Spatial-Forcing/tree/d283b75ab2b92c45a043c8f17cdf57be2d294b2b) 的 [`readme.md`](https://github.com/OpenHelix-Team/Spatial-Forcing/blob/d283b75ab2b92c45a043c8f17cdf57be2d294b2b/readme.md)、[`SLA/scripts/train_align.py`](https://github.com/OpenHelix-Team/Spatial-Forcing/blob/d283b75ab2b92c45a043c8f17cdf57be2d294b2b/SLA/scripts/train_align.py)。
+
 ## 常见误区或局限
 
 1. **「推理零开销」不等于「训练零开销」**：测试阶段确实完全移除 VGGT，但训练阶段仍需在线前向运行冻结的 VGGT 提取 3D 目标特征，增加了训练显存与计算成本。
@@ -129,6 +151,10 @@ flowchart LR
 3. **最大工程红利在于收敛提速与抗伪特征**：3.8× 训练加速、5.9× 数据效率以及透明玻璃杯光照鲁棒性（62.5% vs. 15.0%）使其极适合真机少样本微调场景。
 4. **控制超参红线**：实际复现时将 $\alpha$ 锚定在 $0.5$ 左右，切勿盲目放大对齐权重以免压垮动作回归梯度。
 
+## 工程实践
+
+从官方脚本区分空间表征对齐与动作策略训练，保留用于初始化及监督的模型配置。
+
 ## 关联页面
 
 - 列表实体：[Awesome World-Action Models（RCL）](paper-rcl-wam-robot-learning-control-survey.md)
@@ -137,6 +163,8 @@ flowchart LR
 - 后续工作：[SLA（空间-语言-动作模型持续预训练）](paper-sla-spatial-language-action.md) — 同一官方仓（OpenHelix-Team/Spatial-Forcing）下的 SLA 以 π0.5 为主干、用冻结 OmniVGGT 作空间教师做持续预训练对齐；其论文在 LIBERO-Plus、RoboTwin 2.0 等基准上以 Spatial Forcing 为对照（作者报告，见[SLA 论文摘录](../../sources/papers/sla_spatial_language_action_arxiv_2611_08373.md)）
 
 ## 参考来源
+
+- [Spatial Forcing 官方实现](../../sources/repos/spatial-forcing-official.md)
 
 - [`sources/papers/rcl_awesome_wam_ref_0f2536c81a1992e3c3b8_spatial-forcing-implicit-spatial-represe.md`](../../sources/papers/rcl_awesome_wam_ref_0f2536c81a1992e3c3b8_spatial-forcing-implicit-spatial-represe.md) — 本条目策展摘录
 - [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — 列表总表

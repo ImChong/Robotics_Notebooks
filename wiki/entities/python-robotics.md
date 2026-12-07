@@ -3,7 +3,7 @@
 type: entity
 tags: [repo, education, autonomous-navigation, path-planning, slam, localization, python, textbook, mit]
 status: complete
-updated: 2026-11-21
+updated: 2026-12-07
 related:
   - ../overview/navigation-slam-autonomy-stack.md
   - ../overview/autonomous-driving-core-algorithms-series.md
@@ -89,6 +89,27 @@ flowchart LR
 | **Arm / Aerial / Bipedal** | 机械臂 IK、四旋翼轨迹、倒立摆步态 | 与移动导航主线弱耦合，作扩展阅读 |
 
 **依赖与许可：** MIT；运行依赖极少（以 NumPy、SciPy、Matplotlib、cvxpy 等标准科学计算库为主）；CI 覆盖 Linux/macOS/Windows。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as main
+  participant B as AStarPlanner
+  participant C as 开放与关闭节点
+  participant D as 绘图
+  A->>B: 从障碍坐标构造离散地图
+  A->>B: 提交起点与终点
+  B->>C: 按代价和启发值展开候选
+  B->>C: 按父索引回溯
+  B->>A: 返回路径坐标
+  A->>D: 绘制求得的网格路径
+```
+
+以 PythonRobotics 教学库的 A* 示例说明单个算法脚本的执行方式。
+
+> 核对依据（2026-12-07）：[`AtsushiSakai/PythonRobotics@ef64608c`](https://github.com/AtsushiSakai/PythonRobotics/tree/ef64608ceb0012f2a0b3d532fddc80243e807cfa) 的 [`README.md`](https://github.com/AtsushiSakai/PythonRobotics/blob/ef64608ceb0012f2a0b3d532fddc80243e807cfa/README.md)、[`PathPlanning/AStar/a_star.py`](https://github.com/AtsushiSakai/PythonRobotics/blob/ef64608ceb0012f2a0b3d532fddc80243e807cfa/PathPlanning/AStar/a_star.py)、[`PathPlanning/DynamicWindowApproach/dynamic_window_approach.py`](https://github.com/AtsushiSakai/PythonRobotics/blob/ef64608ceb0012f2a0b3d532fddc80243e807cfa/PathPlanning/DynamicWindowApproach/dynamic_window_approach.py)。
 
 ## 工程实践
 

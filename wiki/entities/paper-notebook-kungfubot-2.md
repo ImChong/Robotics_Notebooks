@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, motion-tracking, reinforcement-learning, unitree-g1, sim2real, teleai, sjtu, omoe, icra-2026]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-07
 arxiv: "2509.16638"
 venue: "ICRA 2026"
 related:
@@ -121,6 +121,26 @@ flowchart TB
 - **架构消融（OMoE vs 标准 MoE / MLP）：** 相比标准 MoE 与 MLP，正交混合专家（OMoE）带来更低跟踪误差与更好泛化；专家路由随动作复杂度自适应组合（重复步态激活少数专家，多变舞蹈激活更多专家）。
 - **vs 前作 [KungfuBot v1](./paper-notebook-kungfubot-physics-based-humanoid-whole-body-cont.md)：** v1 侧重物理约束 motion 清洗 + 双层自适应容差课程下的高动态单技能学习；KungfuBot 2（VMS）则面向单策略覆盖多技能与分钟级长序列（混合局部-全局跟踪目标 + OMoE + 段级未来窗口奖励），对应 PBHC 仓库 2025-10 起的 `general motion tracking` 分支。
 - **vs 姊妹工作 [KungFuAthleteBot](./paper-kungfuathlete-humanoid-martial-arts-tracking.md)：** KungFuAthleteBot 侧重运动员级武术数据集统计与 tracking + 跌倒 recovery 整合；KungfuBot 2 侧重多技能统一控制、长序列防漂移以及作为 text-to-motion 高层规划器的低层执行底座。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as eval_agent.py
+  participant B as 训练配置与 checkpoint
+  participant C as HumanoidVerse 环境
+  participant D as 策略
+  A->>B: 恢复训练配置与检查点
+  A->>C: 创建任务、加载参考动作
+  A->>D: 恢复策略并进入评测
+  C->>D: 提供对齐的环境观测
+  D->>C: 执行策略动作并推进仿真
+```
+
+以 PBHC 仿真评测入口为例。
+
+> 核对依据（2026-12-07）：[`TeleHuman/PBHC@ffac5cde`](https://github.com/TeleHuman/PBHC/tree/ffac5cded61fe78b39b051f09ac2ed0f6a1ccea0) 的 [`README.md`](https://github.com/TeleHuman/PBHC/blob/ffac5cded61fe78b39b051f09ac2ed0f6a1ccea0/README.md)、[`humanoidverse/eval_agent.py`](https://github.com/TeleHuman/PBHC/blob/ffac5cded61fe78b39b051f09ac2ed0f6a1ccea0/humanoidverse/eval_agent.py)。
 
 ## 工程实践
 

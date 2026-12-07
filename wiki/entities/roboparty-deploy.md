@@ -4,7 +4,7 @@ project_id: roboparty-deploy
 code: https://github.com/Roboparty/roboparty_deploy
 tags: [humanoid, deployment, ros2, onnx, can-fd, sim2real, open-source, roboparty]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-07
 related:
   - ./roboparty-rp1.md
   - ./roboparty.md
@@ -21,9 +21,13 @@ sources:
   - ../../sources/repos/roboparty_deploy.md
   - ../../sources/repos/atom01_deploy.md
 summary: "roboparty_deploy（原 atom01_deploy）是 RPO/RP1 的 ROS 2 部署框架：5 个 Git 子模块分别提供电机、IMU、ONNX 推理、RealSense 深度与 AP 工具；RP1 的 24 轴 LRO/CAN FD 配置与 6 个策略已在 inference 子仓落地，但主 README 仍标 RP1 部署文档 Coming soon。"
+original:
+  - ../../sources/repos/roboparty_deploy.md
 ---
 
 # roboparty_deploy（RPO / RP1 ROS 2 部署框架，原 atom01_deploy）
+
+## 一句话定义
 
 **roboparty_deploy** 是 RoboParty 把训练好的 ONNX 策略送上真机的 **ROS 2（Humble / Jazzy）C++17 部署框架**：主仓库只有文档、脚本与资源文件，运行时代码全部来自 5 个 Git 子模块。旧名 `atom01_deploy` 已更名为本仓（2026-10-27 `git ls-remote` 核对 HEAD 同为 `c4d8b87`），本页为其唯一详情节点。
 
@@ -44,7 +48,7 @@ summary: "roboparty_deploy（原 atom01_deploy）是 RPO/RP1 的 ROS 2 部署框
 - **同一框架覆盖两款本体**：`robots/rpo`（23 电机，DM / CAN）与 `robots/rp1_24dof`（24 电机，LRO / CAN FD）、`robots/rp1`（28 电机）共用接口，换机器人只换 `--robot` 目录。
 - **README 与代码状态有出入，值得单独记录**：见下文「RP1 开放状态」。
 
-## 核心结构
+## 核心原理
 
 ```mermaid
 flowchart LR
@@ -78,6 +82,25 @@ flowchart LR
 | 控制节拍 | `dt 0.002`、`decimation 10` → 50 Hz | `dt 0.004`、`decimation 5` → 50 Hz |
 | 策略配置 | `default`、`beyondmimic`、`amp`、`interrupt`、`rough`、`ufo`；`models/` 含 6 个 ONNX（`policy_ufo.onnx` 约 33.8 MB，其余约 0.9–1.2 MB） | 仅 `configs/default.yaml`，**目录内没有 `models/`** |
 | 观测 | 默认 3 帧历史；UFO 为稀疏 5 帧 + 256 维 latent（`latents/dance1_subject2.npz`），`action_rescale 8.0` | 10 帧 `frame_major` |
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as start_robot.sh
+  participant B as ROS 工作区
+  participant C as 组件启动器
+  participant D as inference.launch.py
+  A->>B: 加载环境与安装目录
+  A->>C: 按部署配置启动相关组件
+  C->>D: 传入 robot 与 policy 参数
+  C->>D: 按 inference_node 检查是否启动
+```
+
+该图定位主仓负责的进程编排。推理、IMU 和电机的实现位于各子模块。
+
+> 核对依据（2026-12-07）：[`Roboparty/roboparty_deploy@c356ad51`](https://github.com/Roboparty/roboparty_deploy/tree/c356ad51e8e0a7c72862295a3d42f5fa0d100ccb) 的 [`README.md`](https://github.com/Roboparty/roboparty_deploy/blob/c356ad51e8e0a7c72862295a3d42f5fa0d100ccb/README.md)、[`tools/start_robot.sh`](https://github.com/Roboparty/roboparty_deploy/blob/c356ad51e8e0a7c72862295a3d42f5fa0d100ccb/tools/start_robot.sh)、[`.gitmodules`](https://github.com/Roboparty/roboparty_deploy/blob/c356ad51e8e0a7c72862295a3d42f5fa0d100ccb/.gitmodules)。
 
 ## 工程实践
 

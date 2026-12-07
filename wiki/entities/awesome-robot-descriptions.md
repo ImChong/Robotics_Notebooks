@@ -2,7 +2,7 @@
 type: entity
 tags: [tooling, urdf, mjcf, xacro, curated-list, repo, inria]
 status: complete
-updated: 2026-08-17
+updated: 2026-12-07
 summary: "Awesome Robot Descriptions 是 URDF/Xacro/MJCF 的策展目录：按机型族给出上游链接、许可证，以及 visual/inertia/collision 是否齐全；列表 CC0，模型许可证各异。"
 related:
   - ./robot-descriptions-py.md
@@ -61,6 +61,12 @@ sources:
 3. **许可证** 是否允许你的发布场景。
 
 相关列表：Stéphane Caron 的 [Awesome Open Source Robots](https://github.com/stephane-caron/awesome-open-source-robots)、ami-iit 的 [Awesome URDF](https://github.com/ami-iit/awesome-urdf)。
+
+## 源码运行时序图
+
+**不适用**。该仓是按机器人类别维护的描述目录。URDF/MJCF 的装载与渲染由各模型或独立的描述加载器负责。
+
+> 核对依据（2026-12-07）：[`robot-descriptions/awesome-robot-descriptions@bb41b109`](https://github.com/robot-descriptions/awesome-robot-descriptions/tree/bb41b10929d41f2275d3f2c2100d67b5223f32f3) 的 [`README.md`](https://github.com/robot-descriptions/awesome-robot-descriptions/blob/bb41b10929d41f2275d3f2c2100d67b5223f32f3/README.md)。
 
 ## 工程实践
 

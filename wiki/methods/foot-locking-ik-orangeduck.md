@@ -2,7 +2,7 @@
 type: method
 tags: [kinematics, inverse-kinematics, animation, foot-locking, motion-retargeting, inertialization]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 related:
   - ../formalizations/inverse-kinematics.md
   - ../formalizations/forward-kinematics.md
@@ -115,6 +115,25 @@ IK 每步后需 **FK** 更新下游全局变换（实现可只重算子链）。
 1. **脚滑 = 速度误差**，不是「违反静摩擦」——根运动不匹配、局部旋转混合都会让 **视觉足速 ≠ 源数据足速**；只在接触段强约束是工程折中，摆动相仍可能错。
 2. **锁趾不锁跟**—— locomotion 多为前掌接触；跟锁死反而假； pivot 常绕趾。
 3. **IK 是修正**——在输入 local rotation 上叠加最小变化，而非 rigging 式 pole-vector **替换** 整段 pose。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as GenoView 主循环
+  participant B as 动画数据
+  participant C as 角色 FK 与 IK
+  participant D as 渲染
+  A->>B: 读取当前动作片段
+  A->>C: 根据动画更新关节变换
+  C->>C: 按示例脚目标修正腿链
+  A->>D: 绘制当前求解后的身体姿态
+```
+
+以 GenoView C 版的运动播放和 IK 示例为例。
+
+> 核对依据（2026-12-07）：[`orangeduck/GenoView-InverseKinematics@3b9920c7`](https://github.com/orangeduck/GenoView-InverseKinematics/tree/3b9920c7dd5436c5bc05f045002a64f085c69a9d) 的 [`README.md`](https://github.com/orangeduck/GenoView-InverseKinematics/blob/3b9920c7dd5436c5bc05f045002a64f085c69a9d/README.md)、[`genoview.c`](https://github.com/orangeduck/GenoView-InverseKinematics/blob/3b9920c7dd5436c5bc05f045002a64f085c69a9d/genoview.c)。
 
 ## 工程实践
 

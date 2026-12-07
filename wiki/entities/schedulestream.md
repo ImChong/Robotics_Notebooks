@@ -11,7 +11,7 @@ tags:
   - gpu
   - motion-planning
 status: complete
-updated: 2026-09-15
+updated: 2026-12-07
 arxiv: "2511.04758"
 venue: "ICRA 2026"
 code: https://github.com/NVlabs/schedulestream
@@ -106,11 +106,35 @@ flowchart TB
 | **ScheduleStream / TAMPAS** | **时间表** | **显式并行段** |
 | **cuRobo 等 GPU 运动生成** | 单次 **轨迹** | 需上层 **任务调度器** 编排多段 |
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as custream example
+  participant B as 规划状态和约束
+  participant C as ScheduleStream solver
+  participant D as 几何后端
+  A->>B: 生成场景与任务初始状态
+  A->>C: 提交任务及可选的语言条件
+  C->>D: 调用运动规划或碰撞检查
+  D->>C: 返回候选轨迹及约束结果
+  C->>A: 返回可用于动画和调试的计划
+```
+
+以 ScheduleStream 的 CuStream 应用入口为例。
+
+> 核对依据（2026-12-07）：[`NVlabs/schedulestream@1694fc42`](https://github.com/NVlabs/schedulestream/tree/1694fc42371f4097c7bd26d4d8ca1283f4a18f29) 的 [`README.md`](https://github.com/NVlabs/schedulestream/blob/1694fc42371f4097c7bd26d4d8ca1283f4a18f29/README.md)、[`src/schedulestream/applications/custream/example.py`](https://github.com/NVlabs/schedulestream/blob/1694fc42371f4097c7bd26d4d8ca1283f4a18f29/src/schedulestream/applications/custream/example.py)。
+
 ## 常见误区或局限
 
 - **误区：ScheduleStream 取代运动规划器。** 它编排 **哪些采样、何时执行**；单次 **collision-free motion** 仍依赖 stream 所调用的 backend。
 - **误区：GPU 加速等于任意规模实时。** 混合空间搜索与批采样成本仍随 **臂数、物体数、stream 分支因子** 增长；边缘设备需按论文/博客 **实测** 预算。
 - **局限：** 当前公开仓库以 **研究框架 + 2D 示例** 为主；真机部署需自行对接机器人 SDK、感知与 **执行层跟踪误差**。
+
+## 工程实践
+
+先固定场景、规划目标与碰撞环境，分别记录约束可满足性和求解后轨迹。
 
 ## 关联页面
 

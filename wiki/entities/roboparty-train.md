@@ -4,7 +4,7 @@ project_id: roboparty-train
 code: https://github.com/Roboparty/roboparty_train
 tags: [humanoid, isaac-lab, rsl-rl, rl, sim2sim, sim2real, amp, beyondmimic, open-source, roboparty]
 status: complete
-updated: 2026-10-27
+updated: 2026-12-07
 related:
   - ./roboparty-rp1.md
   - ./roboparty.md
@@ -22,9 +22,13 @@ sources:
   - ../../sources/repos/roboparty_train.md
   - ../../sources/repos/atom01_train.md
 summary: "roboparty_train（原 atom01_train）是 RoboParty 的 Isaac Lab 3.0 训练工作区：自身仅 pyproject/uv.lock 加 robolab 与 rsl_rl 两个子模块，提供 RPO 与 RP1（仅 24 DoF 配置）的 Flat/Rough/AMP/BeyondMimic/Interrupt 任务、训练回放与 ONNX 导出；RP1 的 Parkour 尚未注册。"
+original:
+  - ../../sources/repos/roboparty_train.md
 ---
 
 # roboparty_train（RoboParty 训练工作区，原 atom01_train）
+
+## 一句话定义
 
 **roboparty_train** 是 RoboParty 面向 RPO 与 RP1 两款人形机器人的 **Isaac Lab 3.0 + RSL-RL 5.5.1 训练工作区**：根仓库只负责依赖锁定与入口说明，真正的任务、资产和算法在两个子模块 `robolab` 与 `rsl_rl` 中。旧名 `atom01_train` 已重定向到本仓（2026-10-27 `git ls-remote` 核对两者 HEAD 同为 `e24472e`），本页即该仓库的唯一详情节点。
 
@@ -45,7 +49,7 @@ summary: "roboparty_train（原 atom01_train）是 RoboParty 的 Isaac Lab 3.0 �
 - **与部署仓名称对齐**：[roboparty_deploy](./roboparty-deploy.md) 的 `rp1_24dof` 策略配置名为 `default`、`amp`、`beyondmimic`、`interrupt`、`rough`，与上述任务一一同名（对应关系为按名称的**推测**，仓库未写明哪个 checkpoint 导出了哪个 ONNX）。
 - **后端可换**：同一任务可在 MJWarp（默认）与 PhysX 上运行，便于做 Sim2Sim 交叉检查（参见 [mjlab](./mjlab.md) 的同类思路）。
 
-## 核心结构
+## 核心原理
 
 ```mermaid
 flowchart LR
@@ -75,6 +79,26 @@ flowchart LR
 | BeyondMimic | `RPO-BeyondMimic`、`RPO-Getup-Mimic` | `RP1-BeyondMimic` |
 | Interrupt | `RPO-Interrupt` | `RP1-Interrupt` |
 | Parkour | `RPO-Parkour`、`RPO-Parkour-Play` | 未注册（与总览「RP1 support coming soon」一致） |
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as robolab train.py
+  participant B as 任务注册和配置
+  participant C as Isaac Lab 环境
+  participant D as RSL-RL runner
+  A->>B: 解析机器人任务及训练选项
+  A->>C: 按任务配置创建环境
+  A->>D: 构造训练运行器
+  A->>D: 调用 learn
+  D->>C: 采样并回收训练轨迹
+```
+
+以 roboparty_train 上游 robolab 的训练入口为例。robolab 在主仓中通过子模块固定版本。
+
+> 核对依据（2026-12-07）：[`Roboparty/robolab@3b165768`](https://github.com/Roboparty/robolab/tree/3b16576801d0aa0529e79a29cf2c9a72b3e03c76) 的 [`scripts/rsl_rl/train.py`](https://github.com/Roboparty/robolab/blob/3b16576801d0aa0529e79a29cf2c9a72b3e03c76/scripts/rsl_rl/train.py)。
 
 ## 工程实践
 

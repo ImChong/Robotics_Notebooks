@@ -3,7 +3,7 @@
 type: entity
 tags: [platform, assets, urdf, simulation, embodied-ai, web, nvidia]
 status: complete
-updated: 2026-06-18
+updated: 2026-12-07
 related:
   - ./urdf-studio.md
   - ./botlab-motioncanvas.md
@@ -26,6 +26,8 @@ summary: "BotWorld 是 EnkeeBot 运营的具身智能资产社区：在广场发
 
 # BotWorld（机器人资产平台）
 
+## 一句话定义
+
 **BotWorld**（<https://botworld.enkeebot.com/>）是 **EnkeeBot** 运营的 **机器人资产社区与分发平台**：把 **URDF/MJCF/SDF 等模型**、**动捕/遥操/VLA/RL 轨迹等数据资产** 以及 **技能、场景、案例** 组织成可检索广场，支持 **上传—审核—发布—下载—导入工作区** 闭环；并作为 **URDF Studio、Motion Studio、BotLab** 的统一 Web 入口，串联 [step2urdf](./step2urdf.md)、[Motrix](./motrix.md) Viewer、[BridgeDP Engine](https://engine.bridgedp.com/) 等周边工具。
 
 ## 英文缩写速查
@@ -45,7 +47,7 @@ summary: "BotWorld 是 EnkeeBot 运营的具身智能资产社区：在广场发
 - **工具链聚合：** 同一域名下挂 **建模（URDF Studio）→ 动作编辑（Motion Studio）→ 轻量仿真（BotLab）→ 真机 OMO（开发中）**，降低「找工具比找资产还难」的摩擦。
 - **中英双语与本土生态：** 广场分类覆盖 **宇树、智元、云深处、傅里叶** 等国内整机/零部件品牌合集，并内置 **URDF Studio 中文教程** 与 **BotPilot** 审核助手，面向国内具身智能开发者社区。
 
-## 核心结构
+## 核心原理
 
 ### 1. 资产广场（Asset / Data Gallery）
 
@@ -111,12 +113,34 @@ flowchart LR
 - **仿真/云开发侧（BotLab）：** [RoboGo](https://robogo.d-robotics.cc/)、[Motrix Viewer](https://motrix.motphys.com/)
 - **CAD 导入：** [step2urdf.top](./step2urdf.md)
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as infer.sh
+  participant B as 输入与模型参数
+  participant C as EVAC infer_all
+  participant D as 输出目录
+  A->>B: 指定视频输入、模型权重与配置
+  A->>C: 传入配置及预测帧数
+  C->>D: 按参数指定的目录输出结果
+```
+
+以 BotWorld 关联的具身挑战赛公开基线为例，当前主仓以 EVAC 子模块链接外部模型。图止于脚本的输入输出约定，当前脚本 n_pred 与 n_pre 的拼写需在复现时核对。
+
+> 核对依据（2026-12-07）：[`AgibotTech/AgiBotWorldChallengeICRA2026-WorldModelBaseline@04da022d`](https://github.com/AgibotTech/AgiBotWorldChallengeICRA2026-WorldModelBaseline/tree/04da022d5a20340461571deb9daee3dd3366c4ac) 的 [`README.md`](https://github.com/AgibotTech/AgiBotWorldChallengeICRA2026-WorldModelBaseline/blob/04da022d5a20340461571deb9daee3dd3366c4ac/README.md)、[`scripts/infer.sh`](https://github.com/AgibotTech/AgiBotWorldChallengeICRA2026-WorldModelBaseline/blob/04da022d5a20340461571deb9daee3dd3366c4ac/scripts/infer.sh)。
+
 ## 常见误区或局限
 
 - **不是训练框架替代品：** BotLab 分区侧重 **已有资产 + 轻量仿真/调试**；大规模 RL 仍应回到 [Isaac Lab](./isaac-gym-isaac-lab.md)、[mjlab](./mjlab.md) 等训练栈。
 - **与 Qwen-RobotWorld 无关：** 检索「RobotWorld」时需区分 **本资产平台** 与通义 **[Qwen-RobotWorld](./qwen-robot-world.md)** 具身世界模型。
 - **审核与配额：** 公开发布需过审；免费档资产槽位有限，重度贡献者应预期 **草稿管理成本**。
 - **OMO 仍在建设：** 真机固件链路前端标注 **Under Development**，不宜当作成熟 Fleet 平台引用。
+
+## 工程实践
+
+运行基线前核对数据格式、检查点和世界模型配置，隔离训练数据与评估视频。
 
 ## 关联页面
 

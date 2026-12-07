@@ -3,7 +3,7 @@
 type: entity
 tags: [perception, human-mesh-recovery, onnx, cpp, deployment, motion-capture, bvh, real-time, open-source, meta]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-07
 related:
   - ../queries/robot-perception-stack-selection-loop.md
   - ./sam-3d-body.md
@@ -45,7 +45,7 @@ summary: "SAM3DBody-cpp 将 Meta SAM 3D Body 导出为 ONNX+ggml 纯 C++ 管线�
 - **动捕中间格式开箱即用**：`--bvh` 输出 `p_0.bvh`、`p_1.bvh`…，内置 **bbox IoU 跟踪**、**骨长自适应 OFFSET**、Blender **MakeHuman** 插件，与 [FreeMoCap](./freemocap.md) 等多相机方案形成 **「单 RGB → BVH」** 低成本路径对照。
 - **与官方权重对齐**：模型来自 [Fast-SAM-3D-Body](https://github.com/AmmarkoV/Fast-SAM-3D-Body) 导出；Hugging Face 提供 **~5GB CUDA 包** 或 **CPU fp32 backbone** 变体。
 
-## 核心管线（非 2D 提升）
+## 核心原理 · 核心管线（非 2D 提升）
 
 README 强调：网络 **直接回归 3D 人体模型参数**，而非经典 2D→3D lifting；单目深度来自 **crop 内人体比例 + 相机焦距条件**（与 SMPL/HMR 族相同的 monocular 先验）。
 
@@ -83,12 +83,36 @@ flowchart TB
 
 对 **磁盘上的完整视频**，五遍非因果处理：**全片推理 + 场景切检测（光流/直方图/人数跳变）→ 双向跟踪 → 双向滤波 → BVH 写出**，比在线 `fast_sam_3dbody_run` 更平滑、身份更稳（README 对比说明）。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as 原生 CLI
+  participant B as 输入与模型配置
+  participant C as 人体估计管线
+  participant D as 导出结果
+  A->>B: 解析图像或视频和模型参数
+  A->>C: 建立原生推断链
+  C->>C: 按帧估计三维人体
+  C->>A: 返回帧级人体结果
+  A->>D: 按输出参数写入结果
+```
+
+以 SAM3DBody-cpp 原生入口为例，运行路径由输入及导出参数决定。
+
+> 核对依据（2026-12-07）：[`AmmarkoV/SAM3DBody-cpp@87336762`](https://github.com/AmmarkoV/SAM3DBody-cpp/tree/873367622bc37da3ad57371758401c9ce1010287) 的 [`README.md`](https://github.com/AmmarkoV/SAM3DBody-cpp/blob/873367622bc37da3ad57371758401c9ce1010287/README.md)、[`src/core/main.cpp`](https://github.com/AmmarkoV/SAM3DBody-cpp/blob/873367622bc37da3ad57371758401c9ce1010287/src/core/main.cpp)。
+
 ## 常见误区或局限
 
 - **模型体积**：CUDA 全套 onnx 约 **~5GB+**；需预先从 Hugging Face 下载 zip。
 - **≠ 官方支持**：社区实现；精度/数值应与 PyTorch `mhr_forward` 对齐（LBS 路径声称一致），版本漂移需自行回归测试。
 - **MHR→SMPL→GMR**：若下游只吃 SMPL，需中间转换；更常见是 **BVH → 重定向工具** 而非直接进 [GMR](../methods/motion-retargeting-gmr.md) SMPL 接口。
 - **多人遮挡**：YOLO + IoU 跟踪在密集交互场景仍可能 **ID 切换**；离线五遍 + 场景切分可缓解不可因果错误。
+
+## 工程实践
+
+使用同一视频验证单人和多人轨迹导出，检查帧时间、骨架坐标和模型版本。
 
 ## 关联页面
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [humanoid, hardware, cad, pcb, bom, roboparty]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-07
 related:
   - ./roboto-origin.md
   - ./open-source-humanoid-hardware.md
@@ -11,13 +11,17 @@ related:
 sources:
   - ../../sources/repos/atom01_hardware.md
 summary: "Atom01_hardware 是 Roboparty Atom01 的机械与电子设计仓库，包含 CAD/PCB/BOM 等复现机器人本体的关键资料。"
+original:
+  - ../../sources/repos/atom01_hardware.md
 ---
 
 # Atom01 Hardware
 > **范围说明（复核于2026-10-23）**：本页是基于 2026-04-25 归档快照整理的职责概述；上游仓库和接口可能变化，具体依赖、支持硬件与构建步骤请以各仓库当前 README、release 和代码为准。
 
 
-**Atom01_hardware** 是 Roboparty Atom01 机器人的硬件主仓库，负责承载机械结构、电子设计与物料清单等“实体可复现”资产。
+## 一句话定义
+
+**Atom01_hardware** 是 Roboparty Atom01 机器人的硬件主仓库，负责承载机械结构、电子设计与物料清单等硬件资产。当前仓库以 `rpo_hardware` 名称维护，Atom01 对应其中的 V1.0 历史设计目录。
 
 ## 英文缩写速查
 
@@ -34,7 +38,7 @@ summary: "Atom01_hardware 是 Roboparty Atom01 的机械与电子设计仓库，
 - 是 `atom01_description`（URDF）与 `atom01_firmware`（底层执行）的上游基础。
 - 对 DIY 人形平台的成本评估、维护难度评估、可替代器件选型有直接意义。
 
-## 核心结构/机制
+## 核心原理
 
 - **结构设计层**：CAD 与装配结构文件。
 - **电子设计层**：PCB 与接口布局。
@@ -54,10 +58,20 @@ flowchart TD
   Body --> Loop["与 atom01_deploy 及训练模型形成部署闭环"]
 ```
 
+## 源码运行时序图
+
+**不适用**。Atom01 对应的上游主仓发布机械件、PCB 和组装资料。训练与部署有独立仓库，硬件资产目录没有运行时入口。
+
+> 核对依据（2026-12-07）：[`Roboparty/Atom01_hardware@e60f6745`](https://github.com/Roboparty/Atom01_hardware/tree/e60f6745b27b2331dff28c01284c1fe6cee74d42) 的 [`README.md`](https://github.com/Roboparty/Atom01_hardware/blob/e60f6745b27b2331dff28c01284c1fe6cee74d42/README.md)。
+
 ## 常见误区或局限
 
 - 误区：有了硬件仓库就能直接跑策略。实际上还需要 `atom01_deploy`、`atom01_firmware` 与训练模型闭环。
 - 局限：开源硬件文档通常偏原型阶段，工业级可靠性验证仍需大量自测。
+
+## 工程实践
+
+按硬件版本成套保存机械模型、执行器型号和 PCB。下游训练与控制应使用同版本关节定义。
 
 ## 参考来源
 

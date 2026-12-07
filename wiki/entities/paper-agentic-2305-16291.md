@@ -7,11 +7,12 @@ tags:
 - skills
 - curriculum
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-07
 project_id: agentic-2305-16291
 arxiv: '2305.16291'
 project_page: https://voyager.minedojo.org/
 sources:
+- ../../sources/repos/voyager-minedojo.md
 - ../../sources/repos/awesome-agentic-robots-survey-index.md
 related:
 - ../concepts/agent-memory-and-dreaming.md
@@ -58,7 +59,7 @@ Voyager 是一个不依赖参数微调的具身终身学习智能体架构，在
 2. **以可执行代码作为终身记忆与可组合技能（Skill Library）**：将成功验证的 JavaScript 函数存入向量数据库（键为程序描述的嵌入向量，值为代码本身），新技能可直接调用旧技能实现能力复利，并以完全外置记忆的形式规避神经网络的灾难性遗忘。
 3. **无梯度更新的纯黑盒闭环自我改进**：通过“执行反馈 + 解释器报错 + 独立 Critic 自验证”三路信号迭代改写代码（每任务最多 4 轮），证明强基础模型仅凭上下文学习（In-Context Learning）即可完成长时间尺度技能积累。
 
-## 核心方法
+## 核心原理 · 核心方法
 
 Voyager 由三大核心模块协同驱动，完全通过黑盒调用 `gpt-4-0314`、`gpt-3.5-turbo-0301` 与 `text-embedding-ada-002`（温度除自动课程设 0.1 外其余均为 0）：
 
@@ -138,6 +139,28 @@ flowchart TD
 | 任务提出机制 | 无自动课程或预定义目标 | 按配方分解固定目标 | 无系统课程或固定子目标分解 | **状态感知的 Bottom-up 自动课程** |
 | 长期知识积累 | 存在灾难性遗忘或能力固定 | 无可检索组合的跨任务代码库 | 仅会话内短期上下文记忆 | **向量检索的组合式代码技能库（Top-5 检索 96.5%）** |
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as Voyager
+  participant B as 课程模块
+  participant C as 动作模块
+  participant D as Minecraft 环境
+  participant E as 技能库
+  A->>B: 根据游戏状态提出目标
+  A->>E: 检索可复用技能
+  A->>C: 生成本次游戏动作并处理结果
+  A->>D: 执行当前回合
+  D->>A: 返回游戏事件和反馈
+  A->>E: 记录验证成功的技能
+```
+
+以 Voyager 的 Minecraft 学习回合为例，图展示游戏环境交互。
+
+> 核对依据（2026-12-07）：[`MineDojo/Voyager@55e45a88`](https://github.com/MineDojo/Voyager/tree/55e45a880755d0c8c66ca7fb5fe7962ac8974f89) 的 [`README.md`](https://github.com/MineDojo/Voyager/blob/55e45a880755d0c8c66ca7fb5fe7962ac8974f89/README.md)、[`voyager/voyager.py`](https://github.com/MineDojo/Voyager/blob/55e45a880755d0c8c66ca7fb5fe7962ac8974f89/voyager/voyager.py)。
+
 ## 常见误区或局限
 
 1. **依赖高成本闭源模型与强编码能力**：GPT-4 API 成本约为 GPT-3.5 的 15 倍，但消融显示用 GPT-3.5 生成代码会导致发现物品数骤降至约 1/5.7，当前方案难以直接用同期开源或小参数 LLM 替代。
@@ -154,6 +177,14 @@ flowchart TD
 3. **自动课程必须紧贴当前状态而非随机或静态脚本**：随机课程使物品发现下降 93%，有效探索要求任务难度刚好处于智能体当前能力前沿。
 4. **向真实机器人迁移的边界在于接口与安全约束**：Voyager 证明了高层技能编排范式，但在真机上需补齐视觉感知闭环（如 VLM）、硬件安全门控与物理执行器校验。
 
+## 工程实践
+
+评估 Voyager 时固定 Minecraft 环境、起始条件和任务定义，再记录技能库在各轮交互中的变化。
+
+## 推荐继续阅读
+
+[Voyager 原始实现](https://github.com/MineDojo/Voyager)包含环境和代理的安装与运行说明。
+
 ## 关联页面
 
 - [智能体记忆与睡眠巩固](../concepts/agent-memory-and-dreaming.md)
@@ -166,6 +197,8 @@ flowchart TD
 - [智能体规划与反馈执行](../methods/agent-planning-feedback.md)：对照相关方法与适用场景。
 
 ## 参考来源
+
+- [Voyager 官方实现](../../sources/repos/voyager-minedojo.md)
 
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2305.16291v2 论文页面](https://arxiv.org/abs/2305.16291)（[PDF 原文](https://arxiv.org/pdf/2305.16291)）

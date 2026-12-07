@@ -2,7 +2,7 @@
 type: entity
 tags: [dataset, humanoid, leju, open-source, openatom, manipulation, loco-manipulation]
 status: complete
-updated: 2026-11-15
+updated: 2026-12-07
 related:
   - ./leju-robotics.md
   - ./letools.md
@@ -93,12 +93,22 @@ flowchart LR
 - **乐聚具身智能操作任务挑战赛 & 创业启航营** — 「真实任务 + 开源数据 + 真机评测」。
 - **CRAIC 人形机器人挑战赛** — Kuavo 教程与备赛专栏。
 
+## 源码运行时序图
+
+**不适用**。OpenLET 是数据社区，关联公开仓列出数据、文档及预览视频。社区门户未提供可核对的自身运行入口。官方 LET 数据转换工具见 [LET-Base 数据集](./let-base-dataset.md) 的源码时序图。
+
+> 核对依据（2026-12-07）：<https://openlet.openatom.tech/>、<https://huggingface.co/api/datasets/LejuRobotics/LET-Base-Dataset/tree/main>。
+
 ## 常见误区或局限
 
 - **误区：OpenLET = 只有 Base 一个仓库。** 运控与灵巧手子集技能分布与传感器模态不同，选型需读各 README。
 - **误区：下载即可喂给任意 VLA 预训练。** 多数仓库面向 **LeRobot v2/v3 IL 后训练**；与 [LingBot-VLA](./lingbot-vla.md) 等 **自定义 robot config** 仍需特征映射与 norm stats。
 - **局限：** 采集本体以 **Kuavo** 为主，跨 [Unitree G1](./unitree-g1.md) 等平台需重定向或再采集；子集许可与署名要求以 AtomGit 为准。
 - **另一个机型与数据入口：** [LET-HumanMotion-Roban2](./openlet-humanmotion-roban2.md) 面向 Roban 2.2，官方说明为申请制、120 fps、已重定向；它不同于 LET-Base/Dex/Body 系列，公开页面暂未列精确条数。不要将社区首页总时长或 Kuavo 数据包规模套用到该数据集。
+
+## 工程实践
+
+选用 LET 数据前，记录数据版本、机器人的控制字段和相机配置，按任务划分训练与验证样本。
 
 ## 关联页面
 

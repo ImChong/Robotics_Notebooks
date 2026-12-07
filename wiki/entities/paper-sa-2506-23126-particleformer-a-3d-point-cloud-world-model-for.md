@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm, awesome-world-action-models-rcl]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 arxiv: "2506.23126"
 venue: "arXiv 2025"
 summary: "3D point cloud world model for multi-object, multi-material robotic manipulation."
@@ -104,10 +104,24 @@ flowchart TD
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
+## 源码运行时序图
+
+**不适用**。ParticleFormer 官方项目页公开论文、演示与结果，未提供相应训练或推理源码链接。
+
+> 核对依据（2026-12-07）：<https://suninghuang19.github.io/particleformer_page/>、<https://arxiv.org/abs/2506.23126>。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 工程实践
+
+根据论文的粒子表示与评价任务记录输入点云、动作条件和时间跨度。
+
+## 局限
+
+粒子几何误差与闭环控制效果是不同评估维度。部署范围以论文中各材料及场景协议为准。
 
 ## 关联页面
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [unitree, g1, software, dds, sdk, ros2, humanoid, middleware]
 status: complete
-updated: 2026-08-16
+updated: 2026-12-07
 related:
   - ./unitree-g1.md
   - ./unitree.md
@@ -19,6 +19,8 @@ sources:
   - ../../sources/repos/unitree.md
   - ../../sources/repos/unitree_ros2.md
 summary: "Unitree G1 软件服务实现：SDK2/CycloneDDS 通信、运控与传感接口、仿真同构与 ROS 2 桥，对应课程 1.4；对接 RL、导航与语音技能的统一接口面。"
+original:
+  - ../../sources/repos/unitree_ros2.md
 ---
 
 # Unitree G1 软件服务栈
@@ -71,6 +73,27 @@ flowchart TB
 2. **状态流**：IMU、关节、电池/故障。
 3. **感知流**：LiDAR / RealSense 等（配置相关）。
 4. **仿真同构**：`unitree_mujoco`、Isaac/mjlab 训练栈经同一 DDS 语义做 Sim2Sim（见 [unitree 组织归档](../../sources/repos/unitree.md)）。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as deploy_mujoco.py
+  participant B as MuJoCo
+  participant C as 策略
+  participant D as 关节 PD
+  A->>B: 加载模型和配置
+  A->>C: 加载策略检查点
+  A->>B: 读取仿真状态
+  A->>C: 按控制降频组装观测并推断动作
+  A->>D: 将动作作为关节目标并计算扭矩
+  D->>B: 写入 ctrl 后推进 mj_step
+```
+
+以 G1 官方软件栈中的 MuJoCo Sim2Sim 回放为例。
+
+> 核对依据（2026-12-07）：[`unitreerobotics/unitree_rl_gym@276801e4`](https://github.com/unitreerobotics/unitree_rl_gym/tree/276801e46c5d433564f24658bac64f254b7d2d4b) 的 [`README.md`](https://github.com/unitreerobotics/unitree_rl_gym/blob/276801e46c5d433564f24658bac64f254b7d2d4b/README.md)、[`deploy/deploy_mujoco/deploy_mujoco.py`](https://github.com/unitreerobotics/unitree_rl_gym/blob/276801e46c5d433564f24658bac64f254b7d2d4b/deploy/deploy_mujoco/deploy_mujoco.py)。
 
 ## 工程实践
 

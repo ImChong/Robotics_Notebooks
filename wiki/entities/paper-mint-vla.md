@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, imitation-learning, action-tokenization, generalization, one-shot, libero, sjtu, rss-2026]
 status: complete
-updated: 2026-11-14
+updated: 2026-12-07
 arxiv: "2602.08602"
 venue: RSS 2026
 code: https://github.com/RenMing-Huang/MINT
@@ -19,6 +19,8 @@ sources:
   - ../../sources/sites/mint-project.md
   - ../../sources/repos/renming_huang_mint.md
 summary: "MINT（RSS 2026）：用 SDAT 在频域多尺度分词中解耦 Intent token 与 Execution token，再以 next-scale 自回归做意图→执行推理，实现强泛化、扰动鲁棒与单样本技能迁移；LIBERO / MetaWorld / CALVIN / LIBERO-Plus 与真机报告 SOTA 级结果，全面开源。"
+original:
+  - ../../sources/papers/mint_rss_2026.md
 ---
 
 # MINT（Mimic Intent, Not Just Trajectories）
@@ -104,6 +106,27 @@ flowchart TB
 - 工程代价是两阶段管线：SDAT 与 policy 分训、尺度数 \(K\) 与码本大小等超参，使工程面比单阶段端到端 VLA 更碎。
 - 与 [DeFI](../methods/defi-decoupled-dynamics-vla.md)（解耦在视频动力学）、[CapVector](./paper-capvector-capability-vectors-vla.md)（迁移在参数空间）对照：MINT 的解耦与迁移都发生在动作频谱/表示空间。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as SDAT.train
+  participant B as Hydra
+  participant C as SDAT trainer
+  participant D as 演示动作数据
+  participant E as 分词模型
+  A->>B: 解析训练配置
+  A->>C: 创建训练对象
+  C->>D: 读取连续示范的动作数据
+  C->>E: 训练动作的量化表示
+  C->>C: 记录训练状态和检查点
+```
+
+以 MINT 开源的 SDAT 动作分词器训练为例，VLA 策略训练是后续阶段。
+
+> 核对依据（2026-12-07）：[`RenMing-Huang/MINT@9cc0bb1d`](https://github.com/RenMing-Huang/MINT/tree/9cc0bb1d55f50c0e434915dc96ad1efa05229ce3) 的 [`README.md`](https://github.com/RenMing-Huang/MINT/blob/9cc0bb1d55f50c0e434915dc96ad1efa05229ce3/README.md)、[`SDAT/train.py`](https://github.com/RenMing-Huang/MINT/blob/9cc0bb1d55f50c0e434915dc96ad1efa05229ce3/SDAT/train.py)、[`SDAT/trainer.py`](https://github.com/RenMing-Huang/MINT/blob/9cc0bb1d55f50c0e434915dc96ad1efa05229ce3/SDAT/trainer.py)。
+
 ## 常见误区或局限
 
 - **误区：** 把 MINT 等同于「数据增强换背景」——论文强调的是 **表示层意图–执行解耦** 与 **跨尺度推理**，域随机只是基线能力。
@@ -119,6 +142,10 @@ flowchart TB
 | **π₀.₅ / OpenVLA-OFT** | 作强基线；MINT 在 LIBERO-Plus 鲁棒性与真机小样本迁移上更优（见实验要点） |
 | **DeFI** | 解耦发生在 **动作频谱**；DeFI 解耦发生在 **视频动力学（前向/逆向模块）** |
 | **CapVector** | 迁移发生在 **表示空间意图注入**；CapVector 在 **参数空间能力向量** |
+
+## 工程实践
+
+独立复核动作分词器权重与 VLA checkpoint。切换任务时对照数据格式、动作维数和所选策略配置。
 
 ## 关联页面
 

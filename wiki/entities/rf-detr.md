@@ -14,7 +14,7 @@ tags:
   - cmu
   - roboflow
 status: complete
-updated: 2026-09-15
+updated: 2026-12-07
 arxiv: "2511.09554"
 venue: "ICLR 2026"
 code: https://github.com/roboflow/rf-detr
@@ -65,7 +65,7 @@ summary: "RF-DETR 是 Roboflow 提出的实时 DETR 族：DINOv2 骨干 + 端到
 - **一次训练、多部署点：** NAS 子网共享权重 → 同一 checkpoint 可换 **Nano→Large** 分辨率与 decoder 深度，便于 **仿真训练 → Jetson/服务器分级部署** 而不重复训多套模型。
 - **任务统一：** 检测与 **RF-DETR-Seg** 共享 backbone 与训练 API；关键点 preview 可做人形 **2D 姿态锚点**（再级联 3D/控制）。
 
-## 核心结构
+## 核心原理
 
 | 模块 | 作用 |
 |------|------|
@@ -114,12 +114,36 @@ flowchart TB
 | 开放词汇 VLM | GroundingDINO、YOLO-World | VLM **开放类/语言** 强；RF-DETR **closed-vocab 微调快 20×+** |
 | 两阶段 R-CNN | Faster R-CNN | R-CNN **小目标定位** 仍稳；RF-DETR **端到端实时** 更适合闭环 |
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as Python 应用
+  participant B as RFDETR.predict
+  participant C as 检测模型
+  participant D as 检测结果
+  A->>B: 传入图像和分数阈值
+  B->>B: 归一化输入并匹配设备
+  B->>C: 执行检测前向
+  C->>B: 返回预测张量
+  B->>D: 后处理为 supervision Detections
+```
+
+以 RF-DETR Python 图像接口为例，视频流由独立 RFDETRInference 接口处理。
+
+> 核对依据（2026-12-07）：[`roboflow/rf-detr@b8d29ddc`](https://github.com/roboflow/rf-detr/tree/b8d29ddcd5b4b90aa4ce0023dd7fdfd971aafc30) 的 [`README.md`](https://github.com/roboflow/rf-detr/blob/b8d29ddcd5b4b90aa4ce0023dd7fdfd971aafc30/README.md)、[`src/rfdetr/detr.py`](https://github.com/roboflow/rf-detr/blob/b8d29ddcd5b4b90aa4ce0023dd7fdfd971aafc30/src/rfdetr/detr.py)、[`src/rfdetr/inference.py`](https://github.com/roboflow/rf-detr/blob/b8d29ddcd5b4b90aa4ce0023dd7fdfd971aafc30/src/rfdetr/inference.py)。
+
 ## 常见误区或局限
 
 - **误区：「DETR 一定比 YOLO 慢。」** RT-DETR / RF-DETR 已证明 **TensorRT 下 2–7 ms** 可行；选型应看 **同一 artifact 上的延迟+AP**，并注意论文强调的 **200 ms buffer 延迟协议**。
 - **误区：「换最大模型就解决域 gap。」** RF100-VL 表明 **数据分布与 augmentation 假设** 比 COCO 榜单排名更关键；RF-DETR 的 **scheduler-free** 设计正是为了减少 COCO 过拟合。
 - **局限：** **Closed-vocabulary**——新类需重新标注微调，不能像 GroundingDINO 那样语言 prompt；**XL/2XL 非 Apache**；关键点仍为 **preview**。
 - **工程注意：** FP16 量化须用官方 export；**输入分辨率与 query 数** 是延迟主旋钮，与换 YOLO 版本同等重要。
+
+## 工程实践
+
+使用 predict 验证单图输出，再选择视频流包装器。对比导出后端时固定输入分辨率和后处理阈值。
 
 ## 关联页面
 

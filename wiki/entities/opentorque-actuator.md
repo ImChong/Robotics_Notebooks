@@ -2,7 +2,7 @@
 type: entity
 tags: [hardware, actuator, qdd, open-source, vesc, belt-drive]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-07
 related:
   - ../comparisons/open-source-qdd-actuator-projects.md
   - ./stanford-doggo-and-pupper.md
@@ -56,7 +56,7 @@ summary: "OpenTorque Actuator：经典开源准直驱关节（大尺寸外转子
 
 **开源状态：** **已开源**（机械为主；驱动依赖 [VESC](./vesc.md) 生态）。GitHub license 字段曾为 `NOASSERTION`，仓库含 `LICENSE` 文件，使用前自行核对。
 
-## 核心结构/机制
+## 核心原理
 
 ```mermaid
 flowchart LR
@@ -76,6 +76,12 @@ flowchart LR
 | 传动 | 同步带低减速：放大力矩、保留反驱与冲击容忍 |
 | 驱动 | VESC 电流/力矩模式 |
 | 结构 | 3D 打印外壳与支架，快速迭代 |
+
+## 源码运行时序图
+
+**不适用**。OpenTorque-Actuator 发布机械执行器设计与说明。控制相关链接指向独立硬件和固件项目，该仓未提供与本设计对应的可运行入口。
+
+> 核对依据（2026-12-07）：[`G-Levine/OpenTorque-Actuator@412762e9`](https://github.com/G-Levine/OpenTorque-Actuator/tree/412762e9a4ca424564d3ebed882db95ef4b22ed9) 的 [`README.md`](https://github.com/G-Levine/OpenTorque-Actuator/blob/412762e9a4ca424564d3ebed882db95ef4b22ed9/README.md)。
 
 ## 工程实践
 

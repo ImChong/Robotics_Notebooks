@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, robot-description, urdf, urdd, preprocessing, yale, apollo-lab, rust, bevy, three-js, collision-geometry, forward-kinematics, arxiv-2512-23135, linux-foundation]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-07
 original:
   - ../../sources/papers/urdd_beyond_urdf_arxiv_2512_23135.md
 arxiv: "2512.23135"
@@ -108,6 +108,25 @@ flowchart LR
 - 可见性被当成正确性手段：Bevy GUI 与 Three.js 浏览器两套检视器让预处理结果对开发者可核对，减少黑盒离线脚本的 silent error。
 - 成本侧交代得诚实：五台代表机型完整生成约 **21–90 s** 量级，磁盘占用相对「仅 URDF + 原网格」显著增大，因此流水线必须自带缓存失效 / 再生成策略。
 - 定位与 URDF+ / Extended URDF 等 **规格层扩展正交互补**，不是又一种 XML 替代格式；权威模块集合以作者维护文档为准，本页不复制枚举。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as 机器人资源页面
+  participant B as ThreeEngine
+  participant C as visualize_robot
+  participant D as apollo-resources
+  A->>B: 初始化三维查看器
+  A->>C: 传入从下拉菜单选中的型号
+  C->>D: 查询车型目录并装载模型
+  C->>B: 显示机器人的几何和姿态
+```
+
+以 URDD 关联的 Apollo Three Engine 资源加载例程为例。图覆盖公开浏览器可视化，论文所引 Rust 仓当前未取得。
+
+> 核对依据（2026-12-07）：[`Apollo-Lab-Yale/apollo-three-engine@f3c72f51`](https://github.com/Apollo-Lab-Yale/apollo-three-engine/tree/f3c72f51ded3a05d7b2d8420c9c9f5384a3b49b4) 的 [`html/test/robot_visualization_test.html`](https://github.com/Apollo-Lab-Yale/apollo-three-engine/blob/f3c72f51ded3a05d7b2d8420c9c9f5384a3b49b4/html/test/robot_visualization_test.html)、[`js/utils/utils_robots_visualization.js`](https://github.com/Apollo-Lab-Yale/apollo-three-engine/blob/f3c72f51ded3a05d7b2d8420c9c9f5384a3b49b4/js/utils/utils_robots_visualization.js)。
 
 ## 常见误区或局限
 

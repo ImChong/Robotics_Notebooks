@@ -2,7 +2,7 @@
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project, simready, openusd, sim-assets, isaac-sim, lightwheel]
 status: complete
-updated: 2026-10-10
+updated: 2026-12-07
 related:
   - ./lightwheel-simready.md
   - ./lightwheel-simreadygen.md
@@ -20,6 +20,8 @@ sources:
 summary: "光轮智能开源资产包 Lightwheel-simready-asset（v1，2025）：259 个 Isaac Sim 原生 USD 资产（251 操作 + 8 运动地形），预配置关节、宣称经 Isaac Lab/teleop/RL 验证；CC BY-NC 4.0（非商用，需 lightwheel_ 前缀署名），Google Drive 下载；是商业 SimReady Library 的免费子集。"
 institutions:
   - lightwheel
+original:
+  - ../../sources/repos/lightwheel-simready-asset.md
 ---
 
 # Lightwheel-simready-asset
@@ -68,6 +70,12 @@ flowchart LR
   YCB --> ISAAC
   YCB --> MJ["MuJoCo"]
 ```
+
+## 源码运行时序图
+
+**不适用**。Lightwheel SimReady 仓通过 README 提供资产规格及下载导航，仿真加载动作由消费端实现，当前树未包含可核对的加载、生成或控制代码。
+
+> 核对依据（2026-12-07）：[`LightwheelAI/Lightwheel-simready-asset@c5f0feec`](https://github.com/LightwheelAI/Lightwheel-simready-asset/tree/c5f0feec539b8ed0e8a100b07d24c194d09f982c) 的 [`README.md`](https://github.com/LightwheelAI/Lightwheel-simready-asset/blob/c5f0feec539b8ed0e8a100b07d24c194d09f982c/README.md)。
 
 ## 工程实践
 

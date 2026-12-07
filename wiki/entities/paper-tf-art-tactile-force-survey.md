@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, survey, tactile, force-aware, contact-rich, ntu, stanford, berkeley, mit, nus, georgia-tech]
 status: complete
-updated: 2026-10-25
+updated: 2026-12-07
 arxiv: "2608.07558"
 code: https://github.com/NTUMARS/Awesome-Tactile-Force-aware-Robot-Learning
 related:
@@ -68,6 +68,12 @@ flowchart TB
   ctrl["底层力 / 柔顺控制"]
   obs --> enc --> pol --> ref --> ctrl
 ```
+
+## 源码运行时序图
+
+**不适用**。论文为触力感知机器人学习综述，官方仓库仅有一份策展 README，算法实现和数据发布分别由原始研究项目维护。
+
+> 核对依据（2026-12-07）：[`NTUMARS/Awesome-Tactile-Force-aware-Robot-Learning@0b37a195`](https://github.com/NTUMARS/Awesome-Tactile-Force-aware-Robot-Learning/tree/0b37a1959826aa0253a07a21a1d2112de9508683) 的 [`README.md`](https://github.com/NTUMARS/Awesome-Tactile-Force-aware-Robot-Learning/blob/0b37a1959826aa0253a07a21a1d2112de9508683/README.md)。
 
 ## 工程实践
 

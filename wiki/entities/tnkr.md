@@ -5,7 +5,7 @@ status: complete
 title: Tnkr
 tags: [platform, open-source, collaboration, documentation, hardware-software-codata, linux-foundation]
 summary: "Tnkr 是面向开源机器人项目的协作平台：把硬件 CAD、电气布线、软件版本、部署与数据/模型收进同一项目仓库，并内置 AI 工程助手 Leonardo。"
-updated: 2026-07-01
+updated: 2026-12-07
 related:
   - ./lerobot.md
   - ./urdf-studio.md
@@ -17,6 +17,8 @@ sources:
 ---
 
 # Tnkr
+
+## 一句话定义
 
 **Tnkr**（[tnkr.ai](https://tnkr.ai/)）公开定位为 **「robotics 的 GitHub」**：把机器人项目里长期分散的 **机械设计、电气接线、控制软件、现场部署与运行数据** 放进**可分享、可 fork、可贡献**的单一项目空间，而不是让知识碎在 CAD 云盘、代码仓、网盘和聊天里。
 
@@ -89,6 +91,12 @@ flowchart LR
   DOC --> ASM
 ```
 
+## 源码运行时序图
+
+**待核对**。该页讨论 Tnkr 平台，关联 Open Duck Mini V2 项目入口本次返回 HTTP 403。平台与示例的可运行实现边界尚需进一步核查。
+
+> 核对依据（2026-12-07）：<https://tnkr.ai/>、<https://tnkr.ai/open-duck-mini/open-duck-mini-v2>。
+
 ## 常见误区或局限
 
 - **不是 LeRobot 替代品：** [LeRobot](./lerobot.md) 强在 **策略库、数据集格式与 Hugging Face 生态**；Tnkr 强在 **整机项目文档与多学科版本化**。二者可并存（代码仍在 GitHub，训练数据仍可导出到常见格式）。
@@ -120,6 +128,14 @@ flowchart LR
 - [Tnkr 官方站点](https://tnkr.ai/)
 - [Launch 视频：We built the GitHub for robotics](https://www.youtube.com/watch?v=nLVeWpSb38U)（@TnkrdotAI）
 - [Open Duck Mini V2 on Tnkr](https://tnkr.ai/open-duck-mini/open-duck-mini-v2) — 平台能力落地范例
+
+## 工程实践
+
+以平台公开项目能提供的 BOM、文件及版本说明为入口，分别回查硬件、运行配置和部署说明。
+
+## 关联页面
+
+可结合 [MicroDuck](./pollen-microduck.md) 对照机器人项目从机械资产到可执行控制栈的层次。
 
 ## 参考来源
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [robotis, mujoco, simulation, assets, physical-ai, open-source]
 status: complete
-updated: 2026-09-05
+updated: 2026-12-07
 summary: "ROBOTIS robotis_mujoco_menagerie：官方 MuJoCo 模型集，含 AI Worker（FFW）、OMY/OMX、OpenMANIPULATOR-X、OP3、TurtleBot3 等，供仿真与 LeRobot 教程。"
 related:
   - ./robotis.md
@@ -14,6 +14,8 @@ related:
   - ./lerobot.md
   - ./mujoco.md
 sources:
+  - ../../sources/repos/robotis_mujoco_menagerie.md
+original:
   - ../../sources/repos/robotis_mujoco_menagerie.md
 ---
 
@@ -52,6 +54,12 @@ sources:
 | `robotis_tb3` | TurtleBot3 Burger / Waffle Pi |
 
 根目录 Apache-2.0；**各模型子目录可能有独立 LICENSE**——再分发前必读。
+
+## 源码运行时序图
+
+**不适用**。官方 Menagerie 仓交付机器人 MJCF/XML 和配套网格。运行、训练与遥操作由 MuJoCo 或链接的独立工具加载资产实现。
+
+> 核对依据（2026-12-07）：[`ROBOTIS-GIT/robotis_mujoco_menagerie@d8344c0d`](https://github.com/ROBOTIS-GIT/robotis_mujoco_menagerie/tree/d8344c0dbe7a00208d0301111523dde65efc174a) 的 [`README.md`](https://github.com/ROBOTIS-GIT/robotis_mujoco_menagerie/blob/d8344c0dbe7a00208d0301111523dde65efc174a/README.md)。
 
 ## 工程实践
 

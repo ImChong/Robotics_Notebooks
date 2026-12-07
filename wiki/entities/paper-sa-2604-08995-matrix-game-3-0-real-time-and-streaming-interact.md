@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 arxiv: "2604.08995"
 venue: "arXiv 2026"
 code: https://github.com/SkyworkAI/Matrix-Game/tree/main/Matrix-Game-3
@@ -15,6 +15,7 @@ related:
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
 sources:
+  - ../../sources/repos/matrix-game-3-skywork.md
   - ../../sources/papers/sun_awesome_wm_2604_08995_matrix-game-3-0-real-time-and-streaming.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
@@ -99,10 +100,39 @@ Real-time and streaming interactive world model with long-horizon memory.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as generate.py
+  participant B as 配置与权重
+  participant C as MatrixGame3InteractivePipeline
+  participant D as 交互条件
+  participant E as 视频输出
+  A->>B: 解析交互标志和模型路径
+  A->>C: 装配交互管线并调用 generate
+  D->>C: 提供动作或相机条件
+  C->>C: 推进潜空间生成及解码
+  C->>E: 交付生成帧
+```
+
+以 Matrix-Game-3 分支的交互生成入口为例。
+
+> 核对依据（2026-12-07）：[`SkyworkAI/Matrix-Game@51913b2b`](https://github.com/SkyworkAI/Matrix-Game/tree/51913b2bfa78a6d54de912b8348b1d318f4d36e2) 的 [`Matrix-Game-3/README.md`](https://github.com/SkyworkAI/Matrix-Game/blob/51913b2bfa78a6d54de912b8348b1d318f4d36e2/Matrix-Game-3/README.md)、[`Matrix-Game-3/generate.py`](https://github.com/SkyworkAI/Matrix-Game/blob/51913b2bfa78a6d54de912b8348b1d318f4d36e2/Matrix-Game-3/generate.py)、[`Matrix-Game-3/pipeline/inference_interactive_pipeline.py`](https://github.com/SkyworkAI/Matrix-Game/blob/51913b2bfa78a6d54de912b8348b1d318f4d36e2/Matrix-Game-3/pipeline/inference_interactive_pipeline.py)。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 工程实践
+
+按 Matrix-Game-3 目录配置生成入口和检查点。测试交互时保存输入帧、动作序列、分辨率与推理步数。
+
+## 局限
+
+平台交互帧率和动作一致性取决于所选版本及推理硬件。不同代际的模型不要混用配置。
 
 ## 关联页面
 
@@ -111,6 +141,8 @@ Real-time and streaming interactive world model with long-horizon memory.
 - 方法/任务：[generative-world-models.md](../methods/generative-world-models.md)、[manipulation.md](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [Matrix-Game-3 官方实现](../../sources/repos/matrix-game-3-skywork.md)
 
 - [`sources/papers/sun_awesome_wm_2604_08995_matrix-game-3-0-real-time-and-streaming.md`](../../sources/papers/sun_awesome_wm_2604_08995_matrix-game-3-0-real-time-and-streaming.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_wm_catalog.md`](../../sources/papers/sun_awesome_wm_catalog.md) — 列表总表

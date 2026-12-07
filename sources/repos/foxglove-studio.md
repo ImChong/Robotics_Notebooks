@@ -11,6 +11,8 @@
 - **开源状态（据主表）：** 已开源（以官方仓库 README 为准）
 - **策展入口：** [开源项目主表](https://github.com/RealXiaoze/humanoid-motion-intelligence/blob/main/%E8%AE%BA%E6%96%87%E4%B8%8E%E9%A1%B9%E7%9B%AE/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E4%B8%BB%E8%A1%A8.md)
 - **沉淀到 wiki：** 是 → [`wiki/entities/foxglove-studio.md`](../../wiki/entities/foxglove-studio.md)
+- **核对范围：** 2026-12-07，版本 `a8a589b8`。通读官方 Studio 仓 README 中安装、文档、支持和许可说明，核查默认分支及 v2.9.0 标签的文件清单。
+- **通读：** 已完成
 
 ## 为什么值得保留
 

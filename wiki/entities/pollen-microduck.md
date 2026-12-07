@@ -2,7 +2,7 @@
 type: entity
 tags: [biped, open-source, hardware, entertainment-robotics, sim2real, pollen-robotics, pollen, rust, onnx]
 status: complete
-updated: 2026-11-02
+updated: 2026-12-07
 related:
   - ./pollen-microduck-rl.md
   - ./motrix.md
@@ -80,6 +80,26 @@ flowchart LR
 `docs/design/architecture.md`（2026-07-22 draft）把板上拆成：**只有 `robotd` 写电机**；`configd`、`updaterd`、`btd` 在控制环死亡时仍须工作（配 Wi-Fi、回滚、BLE）。客户端只发 *intent*（速度、朝向、站起），安全层决定能否执行。进程间是 **每服务一个 Unix socket + JSON-RPC 2.0 NDJSON**；视频不走这条控制面。
 
 发布是 **整目录替换**：CI 签名 → `robotctl update apply` → `updaterd` 改 `current` symlink → `robot.health` 不过则自动退回。板上配置（`/etc/robot/`、`/var/lib/robot/config/`）故意不进 release，以免更新覆盖身份与 Wi-Fi。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as infer_policy.py
+  participant B as MuJoCo 状态
+  participant C as ONNX 策略
+  participant D as 仿真电机
+  A->>B: 加载模型并采集当前观测
+  A->>C: 将观测批次传入 ORT
+  C->>A: 返回关节动作
+  A->>D: 把策略输出映射到仿真控制
+  D->>B: 推进 mj_step 更新状态
+```
+
+以 MicroDuck 策略在 MuJoCo 中的 ONNX 回放为例。
+
+> 核对依据（2026-12-07）：[`pollen-robotics/microduck_rl@29fe1f1a`](https://github.com/pollen-robotics/microduck_rl/tree/29fe1f1a50ba2f05f196c3979da8b42622413d21) 的 [`README.md`](https://github.com/pollen-robotics/microduck_rl/blob/29fe1f1a50ba2f05f196c3979da8b42622413d21/README.md)、[`scripts/infer_policy.py`](https://github.com/pollen-robotics/microduck_rl/blob/29fe1f1a50ba2f05f196c3979da8b42622413d21/scripts/infer_policy.py)。
 
 ## 工程实践
 

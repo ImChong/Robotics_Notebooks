@@ -9,7 +9,7 @@ tags:
   - software-engineering
   - agent-infrastructure
 status: complete
-updated: 2026-10-01
+updated: 2026-12-07
 related:
   - ./i-have-adhd.md
   - ./caveman.md
@@ -56,7 +56,7 @@ summary: "Ponytail（DietrichGebert/ponytail）是多 harness 可安装的编码
   - [Nuwa](nuwa-skill.md) / [Cangjie](cangjie-skill.md) / [Darwin](darwin-skill.md) — **造与进化 skill**（人 / 书 / 棘轮优化），与 LLM Wiki 的 wiki 编译互补
 - **有可复现 agentic 基准：** 上游在真实 Claude Code 会话中编辑 FastAPI+React 模板，对照无 skill、[Caveman](caveman.md) 与裸 YAGNI 提示词；对本站读者评估「装技能是否真省 token/LOC」有参考值（仍以自家仓库与 CI 为准）。
 
-## 核心结构
+## 核心原理
 
 | 层次 | 内容 |
 |------|------|
@@ -100,12 +100,35 @@ flowchart TD
 | caveman | 极简措辞 | LOC -20%，token +7%，safe 100% |
 | 裸「YAGNI + one-liners」 | 仅提示词 | LOC -33%，safe **95%**（易砍护栏） |
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as cursor-hooks.js
+  participant B as 作用域
+  participant C as Cursor hooks 配置
+  participant D as Ponytail hook 条目
+  A->>B: 确定工作区或用户配置路径
+  A->>C: 读取已有 JSON
+  A->>D: 组装目标条目
+  A->>C: 保留其他条目并写入合并结果
+```
+
+以 Ponytail 的 Cursor hook 安装辅助脚本为例，图截至宿主配置落盘。
+
+> 核对依据（2026-12-07）：[`DietrichGebert/ponytail@ebd8654c`](https://github.com/DietrichGebert/ponytail/tree/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10) 的 [`README.md`](https://github.com/DietrichGebert/ponytail/blob/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10/README.md)、[`scripts/cursor-hooks.js`](https://github.com/DietrichGebert/ponytail/blob/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10/scripts/cursor-hooks.js)。
+
 ## 常见误区或局限
 
 - **误区：ponytail = 代码高尔夫。** 规则是 **必要性** 而非最短字符；安全、校验、无障碍不在优化目标内。
 - **误区：可替代 [Superpowers](superpowers-obra.md) 或本仓库 `schema/ingest-workflow.md`。** ponytail 不强制 TDD/worktree，也不生成 wiki cross-reference 或跑 `make ci-preflight`；可与流程技能 **叠加**，不能省略 ingest 健康检查。
 - **误区：与 [Caveman](caveman.md) 重复。** Caveman 主要压 **输出 token**；ponytail 主要减 **写入的代码行**；上游基准中二者可并用，收益维度不同。
 - **局限：** 降幅在「代理本会 over-build」的任务上最大（如 date picker 装 flatpickr）；对已极简代码接近 0%。部分推理模型在「逐步走阶梯」时可能 **thinking token 反增**（README FAQ）。多 harness 行为以仓库 `docs/agent-portability.md` 为准。
+
+## 工程实践
+
+用最小工作区检查 Cursor hook 配置合并是否保留现有条目，随后核对宿主的加载结果。
 
 ## 关联页面
 

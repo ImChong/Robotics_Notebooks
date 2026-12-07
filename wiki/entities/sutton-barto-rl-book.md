@@ -2,7 +2,7 @@
 type: entity
 tags: [reinforcement-learning, education, textbook, theory, curated-index, awesome-physical-ai, awesome-world-action-models-rcl]
 status: complete
-updated: 2026-11-07
+updated: 2026-12-07
 related:
   - ./richard-sutton.md
   - ../concepts/reinforcement-learning-history.md
@@ -67,7 +67,7 @@ summary: "Sutton & Barto《Reinforcement Learning: An Introduction》是 RL 领�
 
 配套资源：全书 PDF（无页边距版）、分章 errata、slides、LaTeX 记号 `.sty`、习题官方解答（教师/自学申请）。
 
-## 章节与机器人学习的映射（选读）
+## 核心原理 · 章节与机器人学习的映射（选读）
 
 | 章节主题 | 本库对应页 |
 |----------|-----------|
@@ -94,11 +94,21 @@ flowchart TD
     Plan --> Comp["理论参照系 + 工程补完 (蘑菇书 / Spinning Up)"]
 ```
 
+## 源码运行时序图
+
+**不适用**。作者页面提供 Sutton–Barto 第 2 版教材和配套资料索引。书中算法的不同实现各有独立入口，本文的阅读路径没有一个统一运行时。
+
+> 核对依据（2026-12-07）：<http://incompleteideas.net/book/the-book-2nd.html>。
+
 ## 常见误区或局限
 
 - **不是工程手册**：不含 Isaac Lab / MuJoCo 部署细节；需搭配 [蘑菇书](./hands-on-rl-book.md) 或 Spinning Up。
 - **函数逼近章节的 caution**：Q-learning + 线性函数逼近不 sound 等结论对深度 RL 仍有警示意义，但不能直接外推到所有神经网络设定。
 - **外链 PDF 镜像**：优先使用 incompleteideas.net 官方页，避免过时 third-party 镜像。
+
+## 工程实践
+
+阅读时把动态规划、Monte Carlo、TD 与函数逼近分别落实到独立小实验，按教材的状态、动作和回报定义核对。
 
 ## 关联页面
 

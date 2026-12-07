@@ -2,7 +2,7 @@
 type: entity
 tags: [sim2real, tooling, deployment, hmi-opensource-table, repo, linux-foundation]
 status: draft
-updated: 2026-11-18
+updated: 2026-12-07
 summary: "Stable-Baselines3：提供经过测试的常用深度强化学习算法、Gymnasium接口和标准化训练API，便于快速建立非机器人专用对照；在人形项目中更适合验证算法假设和小规模环境，而非替代专用并行训练栈。"
 related:
   - ../concepts/sim2real.md
@@ -65,6 +65,28 @@ flowchart LR
 ```
 
 具体模块边界以官方文档为准；本页不替代 README。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as PPO.learn
+  participant B as OnPolicyAlgorithm
+  participant C as VecEnv
+  participant D as RolloutBuffer
+  participant E as PPO.train
+  A->>B: 进入共享训练循环
+  B->>C: 采集观测、动作与奖励
+  B->>D: 保存 rollout 并计算优势
+  B->>E: 调用 PPO 参数更新
+  E->>D: 遍历采样批次
+  E->>E: 更新 actor 与 critic
+```
+
+以 Stable-Baselines3 自带 PPO 为例。
+
+> 核对依据（2026-12-07）：[`DLR-RM/stable-baselines3@95a40163`](https://github.com/DLR-RM/stable-baselines3/tree/95a40163c78037363c0390263869236a85814dc8) 的 [`README.md`](https://github.com/DLR-RM/stable-baselines3/blob/95a40163c78037363c0390263869236a85814dc8/README.md)、[`stable_baselines3/ppo/ppo.py`](https://github.com/DLR-RM/stable-baselines3/blob/95a40163c78037363c0390263869236a85814dc8/stable_baselines3/ppo/ppo.py)、[`stable_baselines3/common/on_policy_algorithm.py`](https://github.com/DLR-RM/stable-baselines3/blob/95a40163c78037363c0390263869236a85814dc8/stable_baselines3/common/on_policy_algorithm.py)。
 
 ## 工程实践
 

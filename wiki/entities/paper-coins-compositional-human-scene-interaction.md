@@ -4,7 +4,7 @@ type: entity
 tags: [paper, human-scene-interaction, generative-model, smpl-x, transformer, vae, synthetic-data, prox, eccv2022, computer-graphics, stanford, eth]
 status: complete
 original: ../../sources/papers/coins_arxiv_2207_12824.md
-updated: 2026-11-15
+updated: 2026-12-07
 arxiv: "2207.12824"
 venue: "2022 · ECCV"
 code: https://github.com/zkf1997/COINS
@@ -140,6 +140,25 @@ flowchart TB
 - 主要失败模式是几何上难以同时自然接触的复合 action–object（如同时 touch 墙与地板），论文承认组合身体会略微牺牲语义接触分。
 - 数据侧贡献 **PROX-S**（实例分割 + 逐帧 action–object 语义）可能比方法本身更耐用；但部署依赖 SMPL-X / POSA `mesh_ds` / PROX 场景 SDF 等图形学栈。
 - 与 [TokenHSI](./paper-bfm-38-tokenhsi.md)、[PhysHSI](./paper-amp-survey-15-physhsi.md) 的人形 **控制** 路线不在同一层：COINS 的合理用法是 **合成数据 / 场景先验**，接下游还需经 [Sim2Real](../concepts/sim2real.md) 或跟踪控制器。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as interaction_trainer
+  participant B as 交互数据集
+  participant C as 交互模型
+  participant D as 优化循环
+  A->>B: 装配人体和对象交互数据
+  B->>A: 返回交互训练批次
+  A->>C: 计算当前条件下的预测及损失
+  A->>D: 提交批次损失更新模型
+```
+
+以 COINS 的交互模型训练入口为例，后续场景采样与渲染分开。
+
+> 核对依据（2026-12-07）：[`zkf1997/COINS@90c53fd1`](https://github.com/zkf1997/COINS/tree/90c53fd1f306245c9e22654864bd9727224359ac) 的 [`README.md`](https://github.com/zkf1997/COINS/blob/90c53fd1f306245c9e22654864bd9727224359ac/README.md)、[`interaction/interaction_trainer.py`](https://github.com/zkf1997/COINS/blob/90c53fd1f306245c9e22654864bd9727224359ac/interaction/interaction_trainer.py)、[`interaction/dataset.py`](https://github.com/zkf1997/COINS/blob/90c53fd1f306245c9e22654864bd9727224359ac/interaction/dataset.py)。
 
 ## 工程实践
 

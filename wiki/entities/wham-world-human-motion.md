@@ -2,7 +2,7 @@
 type: entity
 tags: [motion-retargeting, humanoid, mocap, hmi-opensource-table, repo, linux-foundation]
 status: draft
-updated: 2026-11-18
+updated: 2026-12-07
 summary: "WHAM：从移动相机单目视频联合恢复SMPL人体姿态、像素对齐运动和世界坐标轨迹，显式利用相机运动与足地约束减少漂移；官方实现适合产生重定向前的人体参考，不输出机器人控制。"
 related:
   - ../concepts/motion-retargeting.md
@@ -62,6 +62,25 @@ flowchart LR
 ```
 
 具体模块边界以官方文档为准；本页不替代 README。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as demo.py
+  participant B as 视频及跟踪输入
+  participant C as WHAM 网络
+  participant D as 三维运动输出
+  A->>B: 读取视频并准备所需跟踪特征
+  A->>C: 构造模型并处理跟踪序列
+  C->>A: 返回相机或世界坐标的运动估计
+  A->>D: 保存重建结果供后处理与显示
+```
+
+以 WHAM 的视频重建 demo 为例。
+
+> 核对依据（2026-12-07）：[`yohanshin/WHAM@2b54f779`](https://github.com/yohanshin/WHAM/tree/2b54f7797391c94876848b905ed875b154c4a295) 的 [`README.md`](https://github.com/yohanshin/WHAM/blob/2b54f7797391c94876848b905ed875b154c4a295/README.md)、[`demo.py`](https://github.com/yohanshin/WHAM/blob/2b54f7797391c94876848b905ed875b154c4a295/demo.py)。
 
 ## 工程实践
 

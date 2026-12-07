@@ -2,7 +2,7 @@
 type: entity
 tags: [manipulator, open-source, hardware, seeed, desktop-arm, lerobot, ros2, embodied-ai, teleoperation, damiao, robstride]
 status: complete
-updated: 2026-07-21
+updated: 2026-12-07
 related:
   - ../tasks/manipulation.md
   - ../tasks/teleoperation.md
@@ -99,6 +99,25 @@ flowchart TB
 - **仓内路径：** `hardware/reBot_B601_DM/`、`hardware/reBot_B601_RS/`（打印件、金属件、外购件、组装、性能测试）。
 - **Leader 臂：** 可选 [Star Arm 102](https://github.com/servodevelop/Star-Arm-102)；亦可用 SO-ARM101 的 12 V 电源给 Leader 供电（README 说明）。
 - **可选外设：** 腕部相机支架（D435i / D405 / Gemini 等 STEP）、柔性手指、reSpeaker 语音阵、Jetson 边缘机。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as Isaac Sim receiver
+  participant B as 外部关节消息
+  participant C as 仿真机器人
+  participant D as World
+  A->>C: 初始化仿真实例
+  B->>A: 交付关节目标或状态样本
+  A->>C: 更新对应关节
+  A->>D: step 推进并渲染世界
+```
+
+以 reBot-DevArm 官方 Isaac Sim 子仓的关节接收示例为例，机械和装配资料由主仓维护。
+
+> 核对依据（2026-12-07）：[`Seeed-Projects/reBot-Isaacsim@399a0293`](https://github.com/Seeed-Projects/reBot-Isaacsim/tree/399a0293198baff67188acf9f67762198b27e4c5) 的 [`reBotArm_Isaacsim/isaacsim_joint_receiver.py`](https://github.com/Seeed-Projects/reBot-Isaacsim/blob/399a0293198baff67188acf9f67762198b27e4c5/reBotArm_Isaacsim/isaacsim_joint_receiver.py)。
 
 ## 工程实践
 

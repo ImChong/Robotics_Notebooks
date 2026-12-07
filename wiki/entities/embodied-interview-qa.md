@@ -2,7 +2,7 @@
 type: entity
 tags: [interview, embodied-ai, vla, reinforcement-learning, imitation-learning, sim2real, education, open-source]
 status: complete
-updated: 2026-08-08
+updated: 2026-12-07
 related:
   - ./coding-interview-university.md
   - ./lumina-embodied.md
@@ -29,9 +29,13 @@ sources:
   - ../../sources/sites/embodied-interview-qa-github-io.md
   - ../../sources/repos/embodied-interview-qa.md
 summary: "WinstonJQ 开源中文具身智能高频面试题库（MIT / GitHub Pages）：八卷折叠问答覆盖通识、RL、VLA·IL、世界模型·Sim2Real、工程落地、腿足控制、感知导航与 LeetCode·系统设计；按频次与 L1–L3 分层，与本库方法页互补做面试前补盲。"
+original:
+  - ../../sources/repos/embodied-interview-qa.md
 ---
 
 # 具身智能高频面试题库（Embodied Interview QA）
+
+## 一句话定义
 
 **一句话：** [winstonjq.github.io/embodied-interview-qa](https://winstonjq.github.io/embodied-interview-qa/) 是 WinstonJQ 维护的 **MIT 中文面试题库**：从公开面经合并高频题，按八卷主题 + L1/L2/L3 + 频次标签组织短答案；适合面试前 30 分钟补盲区，**不替代**本库对机制、开源状态与路线图的结构化编译。
 
@@ -98,6 +102,24 @@ README 宣称主表及补充约 **425** 题；入库日 Markdown `<summary>` 合
 **交互：** HTML5 `<details>` 零 JS 折叠——天然支持「先自测再对答案」。
 
 **生成与审查：** 维护者披露用 multi-agent 起草 + 跨模型二次审查；读者仍应以论文与本库实体核对关键事实，题库是**速记层**不是权威层。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as render_html.py
+  participant B as 选定的 Markdown 或 JSON
+  participant C as 模板渲染
+  participant D as 单文件 HTML
+  A->>B: 读取传入文档
+  A->>C: 依据输入格式构建页面数据
+  C->>D: 按所选模板输出 HTML
+```
+
+以题库仓的公开文档转换辅助脚本为例，主站点内容仍是题库文档。
+
+> 核对依据（2026-12-07）：[`WinstonJQ/embodied-interview-qa@929269e4`](https://github.com/WinstonJQ/embodied-interview-qa/tree/929269e4911b0cec7d652305b775df60feaf6921) 的 [`README.md`](https://github.com/WinstonJQ/embodied-interview-qa/blob/929269e4911b0cec7d652305b775df60feaf6921/README.md)、[`tools/render_html.py`](https://github.com/WinstonJQ/embodied-interview-qa/blob/929269e4911b0cec7d652305b775df60feaf6921/tools/render_html.py)。
 
 ## 工程实践
 

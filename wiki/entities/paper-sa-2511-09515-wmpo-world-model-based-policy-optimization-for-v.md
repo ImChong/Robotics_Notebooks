@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-11-04
+updated: 2026-12-07
 arxiv: "2511.09515"
 venue: "arXiv 2025"
 summary: "World model-based policy optimization for VLAs."
@@ -15,6 +15,7 @@ related:
   - ../tasks/locomotion.md
   - ../overview/embodied-algorithm-stack-2026-vla-diffusion-rl-world-model.md
 sources:
+  - ../../sources/repos/wmpo-official.md
   - ../../sources/papers/sun_awesome_wm_2511_09515_wmpo-world-model-based-policy-optimizati.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
@@ -104,10 +105,37 @@ World model-based policy optimization for VLAs.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as train_wmpo_128.sh
+  participant B as 策略及世界模型文件
+  participant C as verl.trainer.main_ppo
+  participant D as 世界模型 rollout 配置
+  A->>B: 定位策略与模型配置文件
+  A->>C: 启动 Hydra 训练入口并传入任务参数
+  A->>D: 设置想象 rollout 对应的生成配置
+  C->>D: 读取用于训练的世界模型设置
+```
+
+以 WMPO 官方 Square 任务启动脚本为例。脚本指定基础策略、世界模型配置及采样预算。
+
+> 核对依据（2026-12-07）：[`WM-PO/WMPO@c836d74e`](https://github.com/WM-PO/WMPO/tree/c836d74ec6f4525c93fe980d54d0ca870118615a) 的 [`README.md`](https://github.com/WM-PO/WMPO/blob/c836d74ec6f4525c93fe980d54d0ca870118615a/README.md)、[`examples/mimicgen/square/train_wmpo_128.sh`](https://github.com/WM-PO/WMPO/blob/c836d74ec6f4525c93fe980d54d0ca870118615a/examples/mimicgen/square/train_wmpo_128.sh)。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 工程实践
+
+记录想象 rollout 的样本预算、世界模型版本与动作归一化方式，使用对应任务的 evaluate.sh 检查闭环表现。
+
+## 局限
+
+世界模型预测误差会传入轨迹筛选与策略更新。任务成功率需要用独立环境或实机复核。
 
 ## 关联页面
 
@@ -116,6 +144,8 @@ World model-based policy optimization for VLAs.
 - 方法/任务：[generative-world-models.md](../methods/generative-world-models.md)、[manipulation.md](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [WMPO 官方实现](../../sources/repos/wmpo-official.md)
 
 - [`sources/papers/sun_awesome_wm_2511_09515_wmpo-world-model-based-policy-optimizati.md`](../../sources/papers/sun_awesome_wm_2511_09515_wmpo-world-model-based-policy-optimizati.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_wm_catalog.md`](../../sources/papers/sun_awesome_wm_catalog.md) — 列表总表

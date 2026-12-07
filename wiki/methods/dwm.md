@@ -8,7 +8,7 @@ tags:
   - digital-twins
   - computer-vision
 status: complete
-updated: 2026-09-15
+updated: 2026-12-07
 related:
   - ../methods/generative-world-models.md
   - ../concepts/video-as-simulation.md
@@ -51,7 +51,7 @@ summary: "DWM（Dexterous World Models）在已知静态 3D 场景上，用场�
 - **减轻场景幻觉与动力学纠缠：** 显式提供 \(\mathbf{S}_0\) 的渲染，让生成器专注 \(\Delta\) 动态，而不是同时承担「猜背景长什么样」与「猜物体怎么动」。
 - **数据工程可落地：** 用 **TRUMANS** 在仿真里拿到**交互 / 静态 / 手**严格对齐的三元组，再用 **Taste-Rob** 固定机位真实视频 + **HaMeR** 手网格，绕开「真实世界动态第一人称严格配对」的高成本。
 
-## 核心结构
+## 核心原理
 
 | 模块 | 作用 |
 |------|------|
@@ -89,7 +89,7 @@ flowchart LR
 - **修复式恒等先验：** 以全掩码视频修复权重初始化，把无交互的静态渲染当基轨迹，再注入手驱动的 \(\Delta\) 视觉变化。
 - **合成精确对齐 + 真实固定机位混合：** TRUMANS 提供同轨迹三元组；Taste-Rob + HaMeR 用固定相机近似配对，换真实材质与动力学多样性。
 
-## 工程实现（官方代码，2026-04 开源）
+## 工程实践（官方代码，2026-04 开源）
 
 | 项 | 要点 |
 |----|------|
@@ -98,6 +98,26 @@ flowchart LR
 | **初始化** | **VideoX-Fun** 全掩码视频修复权重 → 对应上文「静态场景视频作恒等基线、手条件学残差」 |
 | **数据目录** | 每样本需 `videos`（交互）、`videos_static`、`videos_hands` 及可选 prompt / 预编码 latent 子目录；划分清单见 `dataset_files/trumans_*.txt`、`taste_rob_*.txt` |
 | **算力** | 默认 5B 训练通常需 **~80 GB** GPU |
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as Wan inference CLI
+  participant B as 模型与条件配置
+  participant C as 视频推理管线
+  participant D as 视频输出
+  A->>B: 加载检查点及条件输入
+  A->>C: 装配指定推断模式
+  C->>C: 按条件生成时序帧
+  C->>A: 返回生成序列
+  A->>D: 保存输出供检查
+```
+
+以 DWM 发布的 Wan 分支为例。
+
+> 核对依据（2026-12-07）：[`snuvclab/dwm@19de79b8`](https://github.com/snuvclab/dwm/tree/19de79b879e662a133761e9f9afb60d4d92a618c) 的 [`README.md`](https://github.com/snuvclab/dwm/blob/19de79b879e662a133761e9f9afb60d4d92a618c/README.md)、[`train.py`](https://github.com/snuvclab/dwm/blob/19de79b879e662a133761e9f9afb60d4d92a618c/train.py)、[`training/wan/inference.py`](https://github.com/snuvclab/dwm/blob/19de79b879e662a133761e9f9afb60d4d92a618c/training/wan/inference.py)。
 
 ## 常见误区或局限
 
