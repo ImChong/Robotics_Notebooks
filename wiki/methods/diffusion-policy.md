@@ -190,6 +190,8 @@ Diffusion Policy 通常预测一段动作序列（Action Chunk），而不是单
 
 ## 关联页面
 
+- [SuGA](../entities/paper-suga.md)：检查动作去噪各阶段的跨任务干扰，不用总体梯度相似性掩盖局部冲突。
+
 - [Relate2Act](../entities/paper-relate2act.md) 先估计当前命令、关系和物体角色，再用对象几何历史条件化扩散动作头；评测可把换步错误与动作失败分开。
 
 - [WISER-RL](../entities/paper-wiser-rl.md)：从单条人工示范启动，通过外部模型接管补采、冲突样本降权与离线/在线强化学习改进生成策略。

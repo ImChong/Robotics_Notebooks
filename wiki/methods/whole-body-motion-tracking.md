@@ -59,6 +59,8 @@ flowchart LR
 
 ## 关联页面
 
+- [MotionRelay](../entities/paper-motionrelay.md)：以执行时钟接续异步生成的动作参考，保留已提交前缀。
+
 - [Thor2：对齐运动—力先验的人形全身控制](../entities/paper-thor2.md)：在动作跟踪中区分无载精度、外载抗扰和持续接触补偿。
 
 - [StyleWarp](../entities/paper-stylewarp.md)：由少量周期步态构造相位对齐、速度可控的运动参考。

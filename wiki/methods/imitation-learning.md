@@ -251,6 +251,8 @@ WM 无需针对特定任务进行微调，且能在不同环境配置（如不�
 
 ## 关联页面
 
+- [FINEST](../entities/paper-finest.md)：在同示范预算下对照直接插入与带失败纠偏的探索示范。
+
 - [RePace](../entities/paper-repace-demonstration-speedup.md)：离线重定时保留关键交互段，应将任务成功和步数变化一起报告。
 
 ### 先读：定位与对照

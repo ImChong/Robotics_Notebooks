@@ -64,6 +64,8 @@ flowchart LR
 镜面、透明、弱纹理和运动物体挑战同视角一致性；可注册相机、低重投影误差和视觉清晰不是几何完整性保证。仿真还需要材质、质量和接触属性。
 
 ## 关联页面
+
+- [TTT-Drive](../entities/paper-ttt-drive.md)：同刻跨相机匹配，跨时间由快权重记忆积累动态街景。
 - [HABI-12K](../entities/paper-habi-12k.md)：基于带米制深度和真值相机的合成全景，比较固定锚视图的上下文收益和扩大评估集的影响。
 
 - [Proxy2Policy](../entities/paper-proxy2policy.md)：把交互物理与渲染外观拆给两份代理场景，合成训练数据。

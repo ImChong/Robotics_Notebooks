@@ -163,6 +163,8 @@ flowchart LR
 
 ### 推荐读什么
 
+- [MotionRelay](../wiki/entities/paper-motionrelay.md) — 生成式参考与全身跟踪并行，评估动作续接、命令切换和执行缓冲。
+
 - [Beyond Hitting：多技能羽毛球与定向回球](../wiki/entities/paper-beyond-hitting-2612-03794.md) — 对照多 AMP 先验和任务条件化选招；实机命中不等于落入目标区。
 - [RoboMo](../wiki/entities/paper-robomo.md) — 用运动跟踪器引导可微世界模型，连接动作生成与全身控制。
 - [ADLIB](../wiki/entities/paper-adlib.md)：以运动库、快速感知适配和按需重规划为三层，对照持续调用上层与局部纠偏的代价。

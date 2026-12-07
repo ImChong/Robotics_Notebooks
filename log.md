@@ -567,6 +567,16 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-07] ingest | 收录 Pi-RUA 并更新 PEAR 训练与采样栈
+
+- Pi-RUA 新建独立详情与官方资料归档；PEAR 更新既有节点，区分代码更新、权重状态和原论文成绩。
+- USDCraft v2、EviPilot、SpecWAM 已由 #4521 收录；ESpaDa 已包含在 #4564，本次不重复建页。
+
+## [2026-12-07] ingest | 机器人热榜 10 项：长时世界模型评测、真机轨迹、遥操作与接触操作
+
+- WBench-Long、TTT-Drive、Unified Teleop XR、ESpaDa、RealMobility-117K、FINEST、SuGA、MotionRelay、Toccata 分别建立独立详情；RoboColosseum 25K 更新既有真机评测节点。
+- 论文实验与项目交付分开核验，尤其标明只有发布仓占位的链接及只在仿真中验证的结果。
+
 ## [2026-12-07] ingest | 补齐 DDGCT 与 GNN–Transformer PM2.5 的两份作者全文
 
 - 更新原详情节点，分别核对评测口径和官方实现，不新增重复实体。
