@@ -6,11 +6,14 @@
 - **类型：** paper / quadruped locomotion / multi-gait / bio-inspired / DRL / blind sim2real
 - **期刊：** Nature Machine Intelligence, vol. 7, pp. 1141–1153 (2025)
 - **DOI：** <https://doi.org/10.1038/s42256-025-01065-z>
+- **arXiv：** [arXiv:2412.09440](https://arxiv.org/abs/2412.09440)（v3, 2025-06-22）
 - **论文页：** <https://www.nature.com/articles/s42256-025-01065-z>
-- **作者：** Joseph Humphreys, Chengxu Zhou
+- **作者：** Joseph Humphreys（University of Leeds）, Chengxu Zhou（University College London）
 - **代码与数据：** <https://github.com/ihcr/learning_to_adapt>（详见 [`sources/repos/ihcr_learning_to_adapt.md`](../repos/ihcr_learning_to_adapt.md)）
-- **仿真栈：** RaiSim ≥1.1.6；策略 PyTorch；Colcon 工作空间；依赖子模块 `ihcr/bio_gait`
+- **仿真栈：** RaiSim ≥1.1.6；策略 PyTorch；Colcon 工作空间；子模块 `ihcr/bio_gait` 原链接 404，C++ 源码已内置于主仓库 `src/` 与 `srcpy/`
 - **入库日期：** 2026-06-06
+- **核对范围：** 通读 Nature Machine Intelligence 2025 公开全文（Abstract、Main、Results、Discussion、Methods、Data/Code Availability、References）、官方 Supplementary Information 全文（Sections S1–S7、Tables S1–S4、Figs. S1–S2）及 arXiv:2412.09440v3 PDF（共 16 页含附录公式与表格）
+- **通读：** 已完成
 - **一句话说明：** 在 **仅本体感知（interoceptive）** 条件下，用 **分层 DRL** 同时嵌入动物运动三要素——**步态切换策略（πG）**、**步态程序性记忆（BGS）** 与 **实时运动微调（πL）**——实现 **8 种步态** 的流畅切换与 **盲零样本** 复杂地形部署；步态选择由 **CoT / τ% / Wext / 接触跟踪误差** 等生物力学指标统一驱动。
 
 ## 相关资料（策展）
@@ -72,6 +75,27 @@
 | 摆腿自适应 | **βL + SE + πL** | 隐式或缺失 | 依赖 retarget 质量 |
 | 仿真 | **RaiSim** | IsaacGym 系为主 | — |
 
+### 5) Methods 关键公式与参数（全文核对）
+
+- **观测与状态空间：**
+  - $\mathbf{s} = [\boldsymbol{\alpha} R_B^T, \mathbf{q}, \boldsymbol{\omega}_B, \dot{\mathbf{q}}, \mathbf{v}_B, z_B, \boldsymbol{\tau}, \mathbf{c}] \in \mathbb{R}^{50}$（SE 输入 $\boldsymbol{\sigma} = [\boldsymbol{\omega}_B, \dot{\mathbf{v}}_B, \mathbf{q}, \dot{\mathbf{q}}, \boldsymbol{\tau}, \mathbf{f}_{\mathrm{grf}}]$）。
+  - $\boldsymbol{\beta}_L = [\mathbf{c}^{\mathrm{ref}}, \mathbf{p}_x^{\mathrm{ref}}, \mathbf{p}_y^{\mathrm{ref}}, \mathbf{p}_z^{\mathrm{ref}}] \in \mathbb{R}^{16}$（Raibert 启发式生成，相对名义足端限幅 $x:\,0.3\,\mathrm{m},\,y:\,0.2\,\mathrm{m},\,z:\,0.1\,\mathrm{m}$）；$\mathbf{o}_L = [\boldsymbol{\beta}_L, \mathbf{s}, \mathbf{v}_B^{\mathrm{cmd}}] \in \mathbb{R}^{69}$。
+  - $\boldsymbol{\beta}_G = [\mathbf{c}^{\mathrm{ref}}, \mathbf{p}_z^{\mathrm{ref}}, \Omega_{\mathrm{stab}}, \kappa] \in \mathbb{R}^{10}$，其中 $\Omega_{\mathrm{stab}} = g/(h f^2)$；$\mathbf{o}_G = [\mathbf{s}, \boldsymbol{\beta}_G, \mathbf{v}_B^{\mathrm{cmd}}, \dot{\mathbf{v}}_B^{\mathrm{cmd}}, \Gamma_{t-1}^*] \in \mathbb{R}^{66}$。
+- **BGS 任意步态对过渡参数：** 过渡步态周期数 $C = e^{-2\Omega}$（$\Omega \ge 2$ 时近乎瞬时切换）；每步过渡进度分辨率 $\delta = 1 + \Omega_{\mathrm{stab}} / \Omega_{\mathrm{stab}}^{\mathrm{next}}$（高 $\Omega_{\mathrm{stab}}$ 低频步态切向低 $\Omega_{\mathrm{stab}}$ 高频步态更急促，反之更平滑）。
+- **控制器与网络：** Unitree A1（12-DOF）；PD 增益 $K_p = 25\,\mathrm{N\,m^{-1}}$、$K_d = 1\,\mathrm{N\,s\,m^{-1}}$；Methods 述 PD 1000 Hz、$\pi_L$ 500 Hz、$\pi_G$ 100 Hz。双策略均为 `[512, 256, 128]` MLP + LeakyReLU，PPO 训练 20,000 iterations（240 并行环境，100 Hz 训练频，batch 400 步，4 epochs / 4 mini-batches，GAE $\lambda=0.95$，$\gamma=0.99$，clip 0.2，lr $5\times 10^{-4}$，Adam，最小 std 0.2）；RTX 3090 训练 $\pi_L$ 约 6 h、$\pi_G$ 约 9 h。
+- **奖励与 4 项生物力学指标：**
+  - $r_L = -1.5 r_\eta + 15 r_{\mathbf{v}^{\mathrm{cmd}}} - 10 r_f - 5 r_{\mathrm{stab}}$，归一化函数 $\psi(x) = 1 - \tanh(x^2)$。
+  - $\mathrm{CoT} = \frac{\sum_{i=1}^n \max(\tau_i \dot{q}_i + 0.3\tau_i^2, 0)}{m g |\mathbf{v}_B^{\mathrm{cmd}}|}$（$|\mathbf{v}_B^{\mathrm{cmd}}|>0$），$\tau_\% = \frac{1}{n}\|\boldsymbol{\tau}/\boldsymbol{\tau}_{\lim}\|_1$，$W_{\mathrm{ext}} = \sum_{i=0}^{t_{\mathrm{gait}}}(\Delta E_{k,i} - \Delta E_{p,i})$，$c_{\mathrm{avg}}^{\mathrm{err}} = |\mathbf{c}^{\mathrm{err}}|/4$。
+  - $r_G = 0.4 r_u + \psi(\mathrm{CoT}) + \psi(\tau_\%) + \psi(c_{\mathrm{avg}}^{\mathrm{err}}) + \psi(W_{\mathrm{ext}})$，$r_u = r_{\mathbf{v}^{\mathrm{cmd}}} + r_{\mathrm{stand}} + r_{\mathrm{smooth}}$。
+
+### 6) 附录（S1–S7）与局限要点
+
+- **S1（Froude 分类）：** 区分 Froude-characterised locomotion（占动物日常运动 ~70–90%，无垂直地面速度分量，含本文 8 步态）与 Froude-free locomotion（~10–30%，含攀爬/跳跃/深蹲等非周期技能，是本文后续集成方向）。
+- **S2（草地与平滑地面效率）：** 平滑低摩擦地面上 $\pi_G^{\mathrm{uni}}$ 相对固定 trot/run 的 CoT 分别降 **15% / 24%**；不平整草地分别降 **18% / 30%**，且避免了固定 trot 的失稳失败。
+- **S3（外扰恢复）：** 腿部连续受扰时，$\pi_G^{\mathrm{uni}}$ 在数十至数百毫秒内由 trot 切至 pronk（0.24s）→ limp（0.35s）→ 恢复 trot（0.6–0.8s）。
+- **S5/S7（步态表与域随机化）：** Table S2 给出 Trot/Run/Bound/Pronk/Amble/Limp(Unnatural)/Hop 的周期、占空比与相位偏置；Table S4 给出传感器噪声（$\omega_B, \dot{v}_B: 0.015\mathcal{N}(0,1)$；$q: 0.005\mathcal{N}(0,1)$；$\dot{q}: 0.15\mathcal{N}(0,1)$；$\tau, f_{\mathrm{grf}}: \mathcal{N}(0,1)$）、摩擦 $\mu_{\mathrm{fric}} \in [0.4, 1.0]$、基座质量偏置 $[-1, 3]\,\mathrm{kg}$ 与 $K_p/K_d \times [0.9, 1.1]$ 随机化范围。
+- **局限与边界：** 纯本体感知无法主动规避大落差/深坑等 Froude-free 障碍；步态集与参考仍依赖 BGS 手工设计与 Raibert 启发式；仿真训练依赖闭源 RaiSim。
+
 ## 对 wiki 的映射
 
 - 主沉淀：**[`wiki/entities/paper-learning-to-adapt-bio-inspired-quadruped-gait.md`](../../wiki/entities/paper-learning-to-adapt-bio-inspired-quadruped-gait.md)**
@@ -83,4 +107,5 @@
 - [x] 摘要与三模块架构摘录
 - [x] 8 步态与生物力学指标
 - [x] 消融与实机要点
+- [x] Methods 公式与 Supplementary S1–S7 全文核对
 - [x] wiki 映射与代码入口

@@ -20,7 +20,9 @@
 - **管线五步：** (1) ViTPose + **WHAM** 估计 2D 关键点与 SMPL 全局姿态；(2) **两阶段 PyTorch 优化** 精炼相机外参与 SMPL（重投影、脚滑/穿地、关节速度惩罚）；(3) 从精炼 SMPL 网格提取 **虚拟皮肤 marker**；(4) **OpenSim 逆运动学** 得关节角；(5) **物理仿真 + ML** 估计动力学（行走 GRF 用 gait dynamics ML；其余活动见离线 post-processing 仓库）。
 - **验证：** 对标 marker mocap + 测力台；行走/深蹲/坐站。旋转 DoF **MAE 4.8°**、骨盆平移 **3.4 cm**；相对纯 CV+IK 基线旋转精度 **+48%**、平移 **+69%**；行走 GRF 精度 **≥ 双相机 OpenCap**。
 - **临床用例：** (1) 坐站膝伸展力矩区分衰弱前期（阈值 ~11 Nm）；(2) 行走膝内收力矩（OA 进展指标，阈值 ~0.5% BW·ht）。
-- **部署：** HIPAA 合规 web app；PolyForm Noncommercial 1.0.0 许可；SMPL 模型仍受 MPI 非商业限制。
+- **部署：** HIPAA 合规 web app（`https://app.opencap.ai`），NVIDIA RTX 4090 GPU 处理 10 s 视频耗时 <2 min；论文 §9 写 Apache 2.0 许可，但官方仓库 `utahmobl/opencap-monocular` 实际 `LICENSE` 与 `README.md` 为 **PolyForm Noncommercial License 1.0.0**；SMPL 模型另受 MPI 非商业科研许可限制。
+- **核对范围：** 通读 arXiv:2603.24733 HTML 全文（Abstract、Author Summary、§1 Introduction、§2.1–2.6 Methods、§3.1–3.4 Results、§4 Discussion、§5 Conclusion、§6–9 与 Supplementary Appendix / Table S1）；并核对官方仓库 `utahmobl/opencap-monocular` 的 `README.md`、`LICENSE`、`installation/INSTALL_SLIM.md` 与 `run_mono_standalone.py`。
+- **通读：** 已完成
 
 ## 核心摘录（面向 wiki 编译）
 
@@ -29,17 +31,36 @@
 | 项 | 说明 |
 |----|------|
 | 硬件 | 单台 iPhone/iPad + 三脚架；**静态相机**（非手持跟拍） |
-| 相机位姿 | 被试前方 **45°**；全身入画；<5 m |
-| 已验证活动 | 行走、深蹲、坐站；**跳跃不支持** |
+| 相机位姿 | 被试前方 **45°**（前外侧视角）；全身入画；<5 m |
+| 已验证活动 | 行走、深蹲、坐站（含躯干前倾/晃动、单脚减载等临床模拟变体）；**跳跃当前不支持** |
 | 输出格式 | `mono.json`（OpenCap Visualizer）、`*.trc`/`*.mot`（OpenSim）、`*_scaled.osim` |
 
-### 2) 优化目标（Stage 1 / 2 归纳）
+### 2) 管线、优化目标与动力学（§2.2 & Table S1）
 
-- **Stage 1：** 固定 WHAM 姿态，优化体型 β 与相机外参 ξ；置信度加权 2D 重投影 + 身高先验 + β 正则。
-- **Stage 2：** 联合优化 SMPL 姿态/平移/朝向；增加脚滑/穿地、关节速度、接触概率（WHAM heel/toe）等物理项。
-- **假设：** 相机静止、体型时不变、身高由录制时查询、iOS 设备内参来自 2018 年后机型数据库。
+- **Stage 0（初始化）：** ViTPose 2D 关键点与置信度 + WHAM 输出 SMPL 初值 $(\beta_0, \theta_0, \tau_0, \Gamma_0)$、相机外参 $\xi$ 及脚跟/脚趾接触概率。
+- **Stage 1（体型与外参）：** 固定 WHAM 姿态，全序列联合优化 $\beta$ 与 $\xi$，最小化置信度加权 2D 重投影误差 $L_{\mathrm{repr}}$、已知身高约束 $L_{\mathrm{height}}$ 与 $\beta$ 先验正则 $L_{\beta}^{\mathrm{reg}}$。
+- **Stage 2（全序列姿态精炼）：** 固定 $\beta$，联合优化 $\theta, \tau, \Gamma, \xi$，损失含 $L_{\mathrm{repr}} + L_{\mathrm{cam}} + L_{\mathrm{foot\,vel}} + L_{\mathrm{foot\,slide}} + L_{\mathrm{flat}} + L_{\mathrm{smooth}}$。
+- **运行时权重切换：** 由 **Video-LLaMA3** 自动分类视频动作（Walking / Squats / STS / Other），加载 Table S1 权重预设（如滤波截止频率 6/4/4/8 Hz、重投影权重 50/50/250/50、地平约束 100/10/50/–）；未部署 Video-LLaMA3 时代码回退 `detectGait` 与 `Other`。
+- **虚拟 marker 与 OpenSim IK：** 从 SMPL 网格提取 **38 个虚拟表面 marker**（静态站姿用于 OpenSim Scale，动态序列用于 IK）；采用 **33-DoF** 肌肉骨骼模型（含 6 轴样条约束膝关节，MTP 仅在物理动力学仿真中解锁）。
+- **动力学后处理：** 坐站采用 CasADi 直接配点 + IPOPT/OpenSimAD 肌驱动最优控制（每足 6 个 Hunt-Crossley 接触球）；行走采用 **GaitDynamics** ML 预测 GRF 后再由物理仿真追踪求解关节力矩。
+- **假设：** 相机静止、体型时不变、身高录制时录入、iOS 内参来自 2018 年后机型数据库。
 
-### 3) 与相关系统对比
+### 3) 定量验证与临床用例（§2.4, §3.1–3.4）
+
+- **验证队列：** 公开多相机 OpenCap 数据集（`simtk.org/opencap`）$n=10$ 名健康成人（5 女，26±4 岁，74±8 kg），45° 前外侧机位；每人 10 次深蹲、10 次坐站、6 次行走。
+- **运动学精度：** 18 旋转 DoF MAE **4.8°**、骨盆平移 MAE **3.4 cm**，较 CV+IK 基线分别降低 4.5°（48%, $p=0.036$）与 7.6 cm（69%, $p<0.001$），与双相机 OpenCap 差距在 1° / 2 cm 内；5 次坐站后骨盆平移漂移从 CV+IK 的 **56.9 cm** 降至 **4.9 cm**。
+- **行走 GRF：** 配合 GaitDynamics，垂直向 MAE **9.7% BW**，显著优于 CV+IK 的 13.6% BW（$p=0.002$；内外侧 $p=0.002$，前后向 $p=0.065$），且不逊于双相机 OpenCap（12.2–13.5% BW）。
+- **临床用例 1（坐站膝伸展力矩）：** 可正确检出躯干前倾代偿导致的膝力矩下降（$p=0.015$）、髋/踝力矩上升（$p=0.003, 0.044$），与测力台金标准方向一致；平均膝伸展力矩 $r^2=0.64$、MAE **5.8 Nm**（低于 11 Nm 衰弱前期临床阈值）。
+- **临床用例 2（行走膝内收力矩 KAM）：** 第一峰值 KAM MAE **0.36% BW·ht**（双相机 OpenCap 为 0.41% BW·ht），低于 0.5% BW·ht 膝 OA 进展临床阈值。
+
+### 4) 原文局限（§4）
+
+1. 依赖 WHAM 脚跟/脚趾接触概率，长腾空相动作（如跳跃）表现不佳；
+2. 验证队列仅限年轻健康成人（$n=10$），尚需病理步态与多样人群验证；
+3. 仅验证了静态 45° 前外侧视角（正/侧单视角因遮挡与面外深度缺失视觉质量更差）；
+4. 静态相机、已知身高与 iOS 内参假设限制了对任意网络视频的直接泛化。
+
+### 5) 与相关系统对比
 
 | 系统 | 相机数 | 输出 | 动力学 | 机器人重定向 |
 |------|--------|------|--------|--------------|
@@ -49,7 +70,7 @@
 | GVHMR / WHAM 纯回归 | 1 | SMPL 世界轨迹 | 否 | 人形 GMR 上游更常见 |
 | MAMMA | 多视角同步 | SMPL-X | 否 | 高精度双人 SMPL-X 采集 |
 
-### 4) 代码与后处理仓库（README / SimTK）
+### 6) 代码与后处理仓库（README / SimTK）
 
 | 仓库 | 作用 |
 |------|------|

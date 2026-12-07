@@ -17,6 +17,9 @@ related:
 sources:
   - ../../sources/repos/tita_rl.md
   - ../../sources/repos/tita_rl_sim2sim2real.md
+original:
+  - ../../sources/repos/tita_rl.md
+  - ../../sources/repos/tita_rl_sim2sim2real.md
 summary: "DDTRobot/tita_rl：TITA 轮腿双足的官方 Isaac Gym + NP3O 训练仓；任务 tita_constraint，导出 ONNX/TensorRT 后走 tita_rl_sim2sim2real 做 Webots sim2sim 与真机部署。"
 ---
 
@@ -35,7 +38,7 @@ summary: "DDTRobot/tita_rl：TITA 轮腿双足的官方 Isaac Gym + NP3O 训练�
 | TITA | Direct Drive Tech TITA | 本仓的目标整机（轮腿双足） |
 | NP3O | Constrained PPO（仓内 `algorithm/np3o.py`） | 带 cost value / violation loss 的 PPO 变体 |
 | Isaac Gym | NVIDIA Isaac Gym | 已弃用的 GPU 并行 RL 仿真；本仓仍钉在这一代 |
-| ONNX | Open Neural Network Exchange | `export_policy_as_onnx.py` / play 导出格式 |
+| ONNX | Open Neural Network Exchange | `simple_play.py` 经 `save_torch_jit_policy()` 导出 `model.pt` 与 `test.onnx` |
 | TensorRT | NVIDIA TensorRT | `trtexec` 把 ONNX 编成 `model_gn.engine` 供 Webots/真机 |
 
 ## 为什么重要
@@ -48,11 +51,12 @@ summary: "DDTRobot/tita_rl：TITA 轮腿双足的官方 Isaac Gym + NP3O 训练�
 
 | 模块 | 作用 |
 |------|------|
-| 任务 | `tita_constraint`（`train.py` 注册 `LeggedRobot` + `TitaConstraintRoughCfg`） |
-| 资产 | `resources/tita/urdf/tita_description.urdf`；8 关节，足端 `leg_4`，`base` 接触终止 |
-| 观测 | 本体 33 维 + 高程扫描 187 + 10 步历史 + 特权 latent；默认 4096 env |
-| NP3O | `cost_value_loss_coef` / `cost_viol_loss_coef`；6 个 cost 通道 |
-| 导出 | 策略 → ONNX → `trtexec --saveEngine=model_gn.engine` |
+| 任务 | `tita_constraint`（`train.py` 注册 `LeggedRobot` + `TitaConstraintRoughCfg` / `TitaConstraintRoughCfgPPO`） |
+| 资产 | `resources/tita/urdf/tita_description.urdf`；8 关节（腿 `leg_1`–`leg_3` 限矩 60 N·m，轮 `leg_4` 限矩 15 N·m），足端 `leg_4`，`leg_3` 惩罚碰撞，`base` 接触终止 |
+| 观测 | 本体 33 维（轮关节 `[3,7]` 位置置零并经 `reindex` 重排）+ 高程扫描 187 + 10 步历史 + 36 维特权 latent；默认 4096 env，`decimation=4` |
+| 控制 | 腿关节位置 PD（`kp=40, kd=1.0, action_scale=0.5`，髋 `leg_1` 缩放 0.5）；轮关节 `leg_4` 用 `kp_factor*10*target - 0.5*kd_factor*dof_vel`；可选动作低通滤波与 `lag_timesteps=3` |
+| NP3O | `ActorCriticBarlowTwins`（`MlpBarlowTwinsActor` 将 10 步历史编为 16 维 SSL 表征 + 10 维特权回归）；6 个 cost 通道（位置/力矩/速度限 0.3，加速度平滑/足端接触力/绊倒 0.1），`cost_value_loss_coef=0.1`、`cost_viol_loss_coef=0.1` |
+| 导出 | `simple_play.py` 导出 `model.pt` 与 `test.onnx` → `trtexec --saveEngine=model_gn.engine` |
 
 ```mermaid
 flowchart LR
@@ -100,10 +104,10 @@ sequenceDiagram
 ## 工程实践
 
 1. 对齐 README 参考环境：Python **3.8** conda、**Isaac Gym**、CUDA 12.x；先跑 Gym 自带 `1080_balls_of_solitude.py`。
-2. `git clone https://github.com/DDTRobot/tita_rl.git` → `python train.py --task=tita_constraint --headless`（开 GUI 在 3060 上会明显卡）。
-3. 评估：把 `logs/` 下 checkpoint 拷到仓根，`python simple_play.py --task=tita_constraint`；仓内有示例 `tita_example_10000.pt`。
-4. 导出：生成 `test.onnx` 后 `/usr/src/tensorrt/bin/trtexec --onnx=test.onnx --saveEngine=model_gn.engine`。
-5. 部署：clone [`tita_rl_sim2sim2real`](https://github.com/DDTRobot/tita_rl_sim2sim2real)，把 engine 路径写进 `FSMState_RL.cpp`；可用官方 Webots 2023 ROS 2 Docker。真机默认 `robot@192.168.42.1`，先停 `tita-bringup.service`。
+2. `git clone https://github.com/DDTRobot/tita_rl.git` → 若从头训练，先确认 `configs/tita_constraint_config.py` 中 `TitaConstraintRoughCfgPPO.runner.resume`（默认 `True` 且指向 `tita_example_10000.pt`），再运行 `python train.py --task=tita_constraint --headless`（开 GUI 在 3060 上会明显卡）。
+3. 评估与导出：把 `logs/` 下 checkpoint 拷到仓根（或按 `simple_play.py` 内路径加载示例 `tita_example_10000.pt`），运行 `python simple_play.py --task=tita_constraint` 会调用 `save_torch_jit_policy()` 直接生成 `model.pt` 与 `test.onnx`；仓内遗留的 `export_policy_as_onnx.py` 仍引用旧字段 `num_propriceptive_obs` 与 `actor_critic.actor`，不直接适配 `tita_constraint`。
+4. 引擎编译：生成 `test.onnx` 后运行 `/usr/src/tensorrt/bin/trtexec --onnx=test.onnx --saveEngine=model_gn.engine`。
+5. 部署：clone [`tita_rl_sim2sim2real`](https://github.com/DDTRobot/tita_rl_sim2sim2real) 并执行 `vcs import < sim2sim2real.repos`（拉取 `tita_rl_bring_up`、`tita_rl_command`、`tita_rl_locomotion`、`tita_rl_webots_ros2`），把 engine 路径写进 `FSMState_RL.cpp`；可用官方 Webots 2023 ROS 2 Docker。真机默认 `robot@192.168.42.1`，先停 `tita-bringup.service`，板载编译后启动 `hw_bringup.launch.py ctrl_mode:=wbc` 与 `joy_controller.launch.py`。
 6. **不要**把本仓和 [DDT_Lab](./ddt-lab.md) 的 checkpoint 混用；观测、历史编码与仿真后端都不同。
 
 ## 局限与风险

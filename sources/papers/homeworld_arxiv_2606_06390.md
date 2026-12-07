@@ -7,12 +7,14 @@
 - **类型：** paper / technical report
 - **arXiv：** <https://arxiv.org/abs/2606.06390>（PDF：<https://arxiv.org/pdf/2606.06390.pdf>；项目页 mini PDF：<https://kairos-homeworld.github.io/assets/pdf/homeworld-mini.pdf>）
 - **项目页：** <https://kairos-homeworld.github.io/>
-- **代码：** <https://github.com/Kairos-HomeWorld/HomeWorld>（截至 ingest：**Coming Soon**）
-- **数据集：** 项目页标注 **Coming Soon**（计划发布 300K 矢量平面图 + 5K 全屋 furnished 3D 场景）
+- **代码：** <https://github.com/Kairos-HomeWorld/HomeWorld>（已开源：`@8e5ca62`，ECCV 2026；配套 HF 模型与数据集：`Wenbo-huggingface/HomeWorld-FloorPlan-Gen`、`Wenbo-huggingface/HomeWorld-Floorplan`、`Wenbo-huggingface/HouseHold-Assets`）
+- **数据集：** FloorPlan 训练集/模型与 184 个家具 `.glb` 资产已在 Hugging Face 公开；5K 全屋 furnished 3D 场景在仓库 README 中尚无直接下载链接
 - **机构：** Ace Robotics、CUHK MMLab、Shenzhen Loop Area Institute（*Equal contribution；†Project lead）
 - **作者：** Wenbo Li, Xiaoliang Ju, Zipeng Qin, Rongyao Fang, Hongsheng Li
 - **入库日期：** 2026-06-05
-- **一句话说明：** 面向 **具身 AI 仿真** 的 **全屋室内场景生成** 统一框架：从文本 prompt 经 **四阶段可控流水线**（平面图 LLM → 图像驱动分层软装 → VLM 递归修正 → 可操纵小物放置）产出 **sim-ready、全局连贯、平均 >15 个可操作物体/场景** 的多房间 3D 家居；并策展 **30 万级真实住宅矢量平面图** 与 **5K 全屋 furnished 3D** 数据集（强调 **Chinese Style** 户型）。
+- **核对范围：** 2026-12-07 通读 `arXiv:2606.06390` HTML 全文（1695 行）及 21 页 PDF（`pdftotext` 全 1438 行）：覆盖 Abstract、§1 Introduction、§2 Related Work（含 Table 1）、§3.1–§3.5 Methodology（含 Fig. 1–2）、§4.1–§4.3 Experiments & Ablation Study（含 Table 2–6、Fig. 3–7 题注与正文解读）、§5 Conclusion 及 References [1]–[38]；另核对开源仓库 `Kairos-HomeWorld/HomeWorld@8e5ca62` 的 `README.md` 与核心运行入口。
+- **通读：** 已完成
+- **一句话说明：** 面向 **具身 AI 仿真** 的 **全屋室内场景生成** 统一框架：从文本 prompt 经 **四阶段可控流水线**（平面图 LLM → 图像驱动分层软装 → VLM 递归修正 → 可操纵小物放置）产出 **sim-ready、全局连贯、平均 >15 个可操作物体/场景** 的多房间 3D 家居；并策展 **30 万级真实住宅矢量平面图**（314K validated）与 **5K 全屋 furnished 3D** 数据集（强调 **Chinese Style** 户型）。
 
 ## 摘要级要点
 
@@ -91,9 +93,16 @@
 - Holodeck、LayoutVLM、ProcTHOR、Infinigen、PhyScene、EmbodiedGen、Text2Room、Floorplan-LLaMA 等 — 见 arXiv Table 1 对比
 - PhysX-Omni / PhysForge（本库已有）— **物体/资产级** sim-ready 生成；HomeWorld 侧重 **全屋布局 + 场景实例化**
 
+## 全文实验与细节核对（2026-12-07 补录）
+
+- **数据策展与平面图微调（§3.1 & §4.1）：** 从房产库收集 **1.084M** 原始平面图图像，用 **2K** 手工标注训练检测模型提取墙/门/窗/尺寸链，再经 OCR 与质量过滤得到 **314K** 矢量平面图（划分 **281K train / 15K val / 15K test**）。以 **LoRA 微调 Qwen3-4B-Instruct** 输出 K-D tree JSON 与门窗附件。
+- **分层软装与物理属性（§3.2–§3.5）：** Top-down 与 ego-centric roaming 使用 **Gemini 3.0 Image Pro Preview（Nano Banana Pro）** 做图像修复，**SAM 3** 分割掩码，**SAM 3D (Object)** 重建几何；Stage 4 调用 **PhysX-Anything** 推断物体及部件级材质属性（密度、杨氏模量、泊松比）并结合网格体积估算质量；壳体纹理优先复用 **3D-FRONT** 材质否则 2D 生成，照明采用主顶灯 + 规则辅助灯。
+- **平面图定量与消融（Table 2, Table 3, §4.3）：** 500 随机采样对比 ProcTHOR-10K：Graph Validity **87.7%** vs **72.6%**（+15.1%），Graph Diversity Typed **22.4** vs **6.2**、Untyped **6.9** vs **2.3**；24 人用户研究（3 分制排序）：Reasonability **2.20**、Richness **2.34**、Average **2.27**，高于 Floorplan-Diffusion（2.13 / 1.81 / 1.97）和 FloorPlan-LLaMA（1.85 / 2.00 / 1.93）。改用常规多边形表示（w/o K-D tree）时，500 样本中 **9.2%** 出现房间多边形重叠、**2.0%** 出现轮廓空洞、**16.2%** 房间不连通（K-D tree 为 **12.3%**）。
+- **家具布局定量与消融（Table 4, Table 5, Table 6）：** 4 类房间（living room / bedroom / bathroom / kitchen，每类 25 样本）：CR↓ **0.05**（LayoutGPT 0.05 / Holodeck 0.07 / LayoutVLM 0.20）、OOB↓ **0.01**（0.01 / 0.02 / 0.01）、VD↑ **0.35**（0.22 / 0.22 / 0.27）、FOD↑ **4.16**（1.99 / 2.10 / 2.15）。30 人用户研究（10 组全屋及单房样本）偏好均值 **0.811**（Reasonability 0.807 / Aesthetics 0.827 / Complexity 0.797），显著高于 Holodeck（0.420）、LayoutVLM（0.265）与 LayoutGPT（0.180）。Table 6 消融：去 Top-down VD 0.35→0.22；去 Ego-centric VD 0.35→0.20；去 VLM Refiner CR 0.05→0.20、OOB 0.01→0.05；去 Manipulable Object Placement FOD 4.16→1.82。
+
 ## 当前提炼状态
 
 - [x] 摘要、四阶段流水线、K-D tree 平面图、roaming/refiner/manipulable 叙事
-- [x] 项目页 / arXiv / GitHub（占位）入口
-- [ ] 代码与数据集公开发布后补 HF/下载链接与定量表
-- [ ] 细读 PDF 后补充 user study 指标与基线命名
+- [x] 项目页 / arXiv / GitHub（`@8e5ca62`）入口与 Hugging Face 资源核对
+- [x] 通读 `arXiv:2606.06390` 全文并补充定量指标（Table 1–6）、消融实验与用户研究结果
+- [ ] 待 5K 全屋 furnished 3D 场景数据集开放下载后补 HF/下载链接
