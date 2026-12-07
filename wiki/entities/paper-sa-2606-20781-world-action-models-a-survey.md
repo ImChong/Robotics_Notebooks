@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 arxiv: "2606.20781"
 venue: "arXiv 2026"
 summary: "First systematic survey of World Action Models (WAMs), clarifying boundaries between world models, video generation models, action-grounded video world models, VLA policies, and WAMs."
@@ -17,6 +17,8 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2606_20781_world-action-models-a-survey.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original:
+  - ../../sources/papers/sun_awesome_wm_2606_20781_world-action-models-a-survey.md
 ---
 
 # World Action Models: A Survey（arXiv:2606.20781）
@@ -99,10 +101,24 @@ First systematic survey of World Action Models (WAMs), clarifying boundaries bet
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
+## 源码运行时序图
+
+**不适用**。论文是世界动作模型综述，覆盖多条方法线与评测维度，无单一算法入口。
+
+> 核对依据（2026-12-07）：<https://arxiv.org/abs/2606.20781>。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 工程实践
+
+分别记录预测输出、动作耦合和部署时是否解码。若比较延迟与控制收益，应对齐任务和动作步长。
+
+## 局限
+
+论文归纳各类架构与评测问题，横跨不同数据、任务及算力预算，排名不能直接比较。
 
 ## 关联页面
 

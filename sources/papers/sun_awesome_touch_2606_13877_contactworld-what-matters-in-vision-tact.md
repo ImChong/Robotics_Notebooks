@@ -16,6 +16,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，核对联合输入、Zarr 与多步 rollout 评测；不同模态和接触阶段的实际消融未完整核读。
+- **通读：** 未完成
+
 ## 开源边界（步骤 2.5）
 
 | 已发布 | 备注 |
@@ -27,3 +30,10 @@
 
 - 实体页：[`wiki/entities/paper-sa-2606-13877-contactworld-what-matters-in-vision-tactile-worl.md`](../../wiki/entities/paper-sa-2606-13877-contactworld-what-matters-in-vision-tactile-worl.md)
 - 列表实体：[`wiki/entities/awesome-touch.md`](../../wiki/entities/awesome-touch.md)
+
+## 本批核对
+
+不同 horizon 的预测误差会随观测缺失变化，闭环操作结果不能由离线误差直接替代。
+
+- [论文页面](https://arxiv.org/abs/2606.13877v3)
+- [论文 PDF](https://arxiv.org/pdf/2606.13877v3)

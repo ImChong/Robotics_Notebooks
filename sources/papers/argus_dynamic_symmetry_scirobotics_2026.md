@@ -13,6 +13,8 @@
 - **机构：** 杜克大学（Duke University）— 机械工程与材料科学、电气与计算机工程、计算机科学
 - **入库日期：** 2026-07-01
 - **一句话说明：** 提出 **动态对称性** 与 **动态各向同性 η** 度量机器人质心可获加速度的各向均匀性；在 1000+ 仿真形态与 Argus 球形腿式机器人族上验证：η 越高，轨迹跟踪、任务成功率、鲁棒性、能效越好；20 腿实物原型（η≈0.91）展示无朝向偏好行走、地形穿越、自稳定、执行器失效容错与分布式 ToF 感知下的 loco-manipulation。
+- **核对范围：** 2026-12-07，取得作者提供的期刊全文，核对指标、形态对照和实机实验；补充推导与完整材料方法待读。
+- **通读：** 未完成
 
 ## 相关资料（策展）
 
@@ -97,3 +99,10 @@
 - 新建实体页：[paper-argus-dynamic-symmetry](../../wiki/entities/paper-argus-dynamic-symmetry.md)
 - 交叉更新：[locomotion](../../wiki/tasks/locomotion.md)、[loco-manipulation](../../wiki/tasks/loco-manipulation.md)、[balance-recovery](../../wiki/tasks/balance-recovery.md)
 - 代码索引：[argus_general_robotics_lab.md](../repos/argus_general_robotics_lab.md)
+
+## 本批核对
+
+动态各向同性用于描述质心可获加速度方向的均匀性。仿真形态、失效实验和 20 腿实机试验须各自对照。
+
+- [论文页面](https://doi.org/10.1126/scirobotics.aec1725)
+- [论文 PDF](https://generalroboticslab.com/assets/files/papers/argus.pdf)

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-touch, sun254667-touch]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 arxiv: "2504.12908"
 venue: "arXiv 2025"
 summary: "High-performance simulation platform integrating IPC and ABD to model robots, tactile sensors, and objects; achieves 18-fold acceleration over real-time across thousands of parallel environments."
@@ -17,6 +17,9 @@ sources:
   - ../../sources/papers/sun_awesome_touch_2504_17614_taccel-scaling-up-vision-based-tactile-r.md
   - ../../sources/papers/sun_awesome_touch_catalog.md
   - ../../sources/repos/awesome-touch.md
+  - ../../sources/repos/taccel-simulator.md
+original:
+  - ../../sources/papers/sun_awesome_touch_2504_17614_taccel-scaling-up-vision-based-tactile-r.md
 ---
 
 # Taccel
@@ -100,10 +103,38 @@ High-performance simulation platform integrating IPC and ABD to model robots, ta
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 示例调用者
+  participant P as peg.py
+  participant T as Taccel 仿真器
+  participant S as 触觉机械手
+  U->>P: 启动插孔场景
+  P->>T: 装配场景与仿真状态
+  P->>S: 给定控制输入
+  P->>T: 步进并推进接触
+  T->>P: 提供可视化观测
+```
+
+图选用 Taccel 插孔示例。论文正式 arXiv 编号为 2504.12908。
+
+> 核对依据（2026-12-07）：[`Taccel-Simulator/Taccel@cb23bc25`](https://github.com/Taccel-Simulator/Taccel/tree/cb23bc251b531ba6908a3788c2f91423cd543149) 的 [`README.md`](https://github.com/Taccel-Simulator/Taccel/blob/cb23bc251b531ba6908a3788c2f91423cd543149/README.md)、[`examples/peg.py`](https://github.com/Taccel-Simulator/Taccel/blob/cb23bc251b531ba6908a3788c2f91423cd543149/examples/peg.py)、[`taccel/taccel.py`](https://github.com/Taccel-Simulator/Taccel/blob/cb23bc251b531ba6908a3788c2f91423cd543149/taccel/taccel.py)。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 工程实践
+
+对比吞吐或接触精度时固定网格、材料与接触条件，并记录传感器模拟的输入。
+
+## 局限
+
+批量仿真速度不能代表触觉测量精度，新软体与剪切范围需要实测校准。
 
 ## 关联页面
 
@@ -112,6 +143,8 @@ High-performance simulation platform integrating IPC and ABD to model robots, ta
 - 方法/任务：[vla.md](../methods/vla.md)、[manipulation.md](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [可核查的官方代码归档](../../sources/repos/taccel-simulator.md)
 
 - [`sources/papers/sun_awesome_touch_2504_17614_taccel-scaling-up-vision-based-tactile-r.md`](../../sources/papers/sun_awesome_touch_2504_17614_taccel-scaling-up-vision-based-tactile-r.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_touch_catalog.md`](../../sources/papers/sun_awesome_touch_catalog.md) — 列表总表

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-07
 arxiv: "2601.20540"
 venue: "arXiv 2026"
 summary: "Open-sourced world simulator stemming from video generation with high fidelity and robust dynamics."
@@ -17,6 +17,9 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2601_20540_advancing-open-source-world-models-lingb.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+  - ../../sources/repos/lingbot-world.md
+original:
+  - ../../sources/papers/sun_awesome_wm_2601_20540_advancing-open-source-world-models-lingb.md
 ---
 
 # Advancing Open-source World Models (LingBot-World)
@@ -97,10 +100,37 @@ Open-sourced world simulator stemming from video generation with high fidelity a
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 推理调用者
+  participant G as generate_fast.py
+  participant W as Wan 管线
+  participant V as 视频输出
+  U->>G: 提供权重目录、图像和提示
+  G->>W: 初始化并请求生成
+  W->>G: 返回视频张量
+  G->>V: 保存生成片段
+```
+
+图覆盖 LingBot-World 快速生成分支。权重、采样参数和条件输入须对应所选模型。
+
+> 核对依据（2026-12-07）：[`robbyant/lingbot-world@a43bec7f`](https://github.com/robbyant/lingbot-world/tree/a43bec7f8091c83e9b30b16b912f6fc906236fa6) 的 [`generate_fast.py`](https://github.com/robbyant/lingbot-world/blob/a43bec7f8091c83e9b30b16b912f6fc906236fa6/generate_fast.py)、[`generate.py`](https://github.com/robbyant/lingbot-world/blob/a43bec7f8091c83e9b30b16b912f6fc906236fa6/generate.py)。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 工程实践
+
+保存权重版本、条件输入和采样配置，分开测量相机控制、长片段一致性与延迟。
+
+## 局限
+
+视频在视觉上连贯和动力学足够可靠属于不同的评估目标。
 
 ## 关联页面
 
@@ -110,6 +140,8 @@ Open-sourced world simulator stemming from video generation with high fidelity a
 - 方法/任务：[generative-world-models.md](../methods/generative-world-models.md)、[manipulation.md](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [可核查的官方代码归档](../../sources/repos/lingbot-world.md)
 
 - [`sources/papers/sun_awesome_wm_2601_20540_advancing-open-source-world-models-lingb.md`](../../sources/papers/sun_awesome_wm_2601_20540_advancing-open-source-world-models-lingb.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_wm_catalog.md`](../../sources/papers/sun_awesome_wm_catalog.md) — 列表总表

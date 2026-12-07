@@ -11,6 +11,8 @@
 - **数据集：** <https://huggingface.co/datasets/ziplab/WorldOlympiad>
 - **入库日期：** 2026-10-16
 - **一句话说明：** 以物理规律、3D 几何一致性和长程交互保真度三项诊断视频世界模型；基准包含 400 段机器人操作、400 段游戏和 200 段真实世界长视频。
+- **核对范围：** 2026-12-07，核对 §3–5 的三条赛道、Tables 2–4 和 v1 入口；附录的细项汇总和人类标注协议待完整核读。
+- **通读：** 未完成
 
 ## 核心摘录
 
@@ -39,3 +41,10 @@
 - [项目页](https://alibaba-damo-academy.github.io/WorldOlympiad/)
 - [官方代码](https://github.com/alibaba-damo-academy/WorldOlympiad)
 - [Hugging Face 数据集](https://huggingface.co/datasets/ziplab/WorldOlympiad)
+
+## 本批核对
+
+物理、几何、交互分别有定向指标，不能从单项视觉结果推出三个维度都优。复现须使用论文对应的 v1 代码。
+
+- [论文页面](https://arxiv.org/abs/2606.11129v2)
+- [论文 PDF](https://arxiv.org/pdf/2606.11129v2)

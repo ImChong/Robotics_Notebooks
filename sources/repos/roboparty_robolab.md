@@ -19,6 +19,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，三个任务的官方注册、核心环境与 agent 配置，以及共同 RSL-RL 入口和下游 Isaac Lab 启动调用。
+- **通读：** 已完成
+
 ## 开源状态核查（2026-10-27）
 
 - **已开源**：任务配置、奖励/观测/终止项、训练与回放入口、动作数据转换脚本均在仓库内。
@@ -56,3 +59,9 @@ README 链接的 `6b1c3d9` 到 HEAD 之间有 9 个提交（2026-10-24 至 2026-
 - [roboparty-robolab-parkour](../../wiki/entities/roboparty-robolab-parkour.md)
 - 父级：[roboparty-rp1](../../wiki/entities/roboparty-rp1.md)、[roboparty](../../wiki/entities/roboparty.md)
 - 总览仓库归档：[roboparty_rp1.md](roboparty_rp1.md)
+
+## 本批核对
+
+当前 AMP 注册 RP1_24DoF-AMP，配置含判别器和示范观测；BeyondMimic 的 MotionCommand 驱动参考跟踪；Parkour 配有深度、地形和 AMP，并新增 RP1_24DoF-Parkour。训练入口委托给 Isaac Lab 的 RSL-RL backend。
+
+- [Roboparty/robolab，提交 3b165768](https://github.com/Roboparty/robolab/tree/3b16576801d0aa0529e79a29cf2c9a72b3e03c76)

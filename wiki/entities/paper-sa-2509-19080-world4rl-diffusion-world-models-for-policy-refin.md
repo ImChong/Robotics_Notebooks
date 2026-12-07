@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 arxiv: "2509.19080"
 venue: "arXiv 2025"
 summary: "Diffusion world models for policy refinement with RL."
@@ -17,6 +17,8 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2509_19080_world4rl-diffusion-world-models-for-poli.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original:
+  - ../../sources/papers/sun_awesome_wm_2509_19080_world4rl-diffusion-world-models-for-poli.md
 ---
 
 # World4RL
@@ -108,10 +110,28 @@ Diffusion world models for policy refinement with RL.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
+## 源码运行时序图
+
+**待核对**。项目页的 GitHub 链接仍是模板用户名，未找到可验证的 World4RL 策略细化入口。
+
+> 核对依据（2026-12-07）：<https://world4rl.github.io/>、<https://arxiv.org/abs/2509.19080>。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 原文中的评测结果
+
+论文 v2 的 Table II 在 Meta-World 报告 67.5% 平均成功率，BC 为 51.5%。Table III 的六项 Franka Panda 任务各做 20 次测试，BC、Diffusion Policy 和 World4RL 分别为 68.3%、88.3% 和 93.3%。World4RL 用冻结的动作条件转移模型和二元奖励分类器生成训练交互，但真机插入动作并非各任务都优于 Diffusion Policy。
+
+## 工程实践
+
+区分真实数据、模型内 rollout、策略更新与真机回验。指标随基策略、交互预算和初始状态一同归档。
+
+## 局限
+
+扩散 rollout 中的动作偏差会改变用于优化的反馈，策略改进应在真实设置下重新测量。
 
 ## 关联页面
 

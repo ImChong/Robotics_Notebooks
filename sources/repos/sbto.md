@@ -16,6 +16,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，官方 README 的依赖、参考动作载入、场景切换、姿态表示与任务入口。
+- **通读：** 已完成
+
 ## 核心定位
 
 **sbto** 仓库发布论文 **DynaRetarget** 的 **dynamic refinement** 模块（增量时域采样式轨迹优化）。完整管线中的 **IK 前端、PPO tracking、真机部署** 以论文与项目页为准；本仓聚焦 **可复现的 SBTO 优化器** 与 **G1 + 物体** 任务配置。
@@ -149,3 +152,10 @@ python3 sbto/main.py \
 - [`wiki/methods/dynaretarget-sbto-motion-retargeting.md`](../../wiki/methods/dynaretarget-sbto-motion-retargeting.md) — 算法与管线归纳
 - [`sources/papers/dynaretarget_arxiv_2602_06827.md`](../papers/dynaretarget_arxiv_2602_06827.md)
 - [`sources/sites/dynaretarget-github-io.md`](../sites/dynaretarget-github-io.md)
+
+## 本批核对
+
+Hydra 配置分开设置录制场景和优化 rollout 场景；不同参考四元数与位置字段排列需要匹配。
+
+- [Atarilab/sbto，提交 cbed4ede](https://github.com/Atarilab/sbto/tree/cbed4ede80d16657585f93b2158fffbb3de9c33e)
+- [README.md](https://github.com/Atarilab/sbto/blob/cbed4ede80d16657585f93b2158fffbb3de9c33e/README.md)

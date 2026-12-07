@@ -63,3 +63,11 @@ Stage 1–7 与机器人无关；已有 `_chunked` 树可 **只重跑 8–10** �
 | [VLA](../../wiki/methods/vla.md) | 下游预训练 + 少量真机微调范式 |
 | [motion-retargeting](../../wiki/concepts/motion-retargeting.md) | Stage 8 PyRoKi 两阶段 IK |
 | [HumanNet 语料对照](../../wiki/comparisons/humannet-table1-human-video-corpora.md) | 五源人视频输入覆盖面 |
+
+## 运行入口复核（2026-12-07）
+
+图覆盖 HuRo 官方 LeRobot 样例读取，供核对序列、图像和动作对齐。
+
+- [3587jjh/HuRo，提交 082fb40e](https://github.com/3587jjh/HuRo/tree/082fb40e4e2e4304ccf82d53fdaf36747bc32d75)
+- [`README.md`](https://github.com/3587jjh/HuRo/blob/082fb40e4e2e4304ccf82d53fdaf36747bc32d75/README.md)
+- [`examples/load_lerobot.py`](https://github.com/3587jjh/HuRo/blob/082fb40e4e2e4304ccf82d53fdaf36747bc32d75/examples/load_lerobot.py)

@@ -8,6 +8,8 @@
 - **核验日期：** 2026-10-07
 - **文章来源：** [《我把全网 CAE、CFD相关的 Skill 扒了一遍，这份清单建议先收藏！》](../blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - **知识节点：** [Awesome AI CAE](../../wiki/entities/kimimgo-awesome-ai-cae.md)
+- **核对范围：** 2026-12-07，官方 README 的就绪度定义、验证状态、分类目录、数据及贡献说明，及评分实现。
+- **通读：** 已完成
 
 ## 仓库说明
 
@@ -28,3 +30,10 @@ A curated list of 100+ AI-ready tools for Computer-Aided Engineering, ranked by 
 - [Awesome AI CAE 项目详情](../../wiki/entities/kimimgo-awesome-ai-cae.md)
 - [原始公众号文章](../blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - [GitHub README](<https://github.com/kimimgo/awesome-ai-cae/blob/main/README.md>)
+
+## 本批核对
+
+目录单列仓库维护信号、接口能力和验证记录。目录评分衡量可接入性，不衡量数值求解精度。
+
+- [kimimgo/awesome-ai-cae，提交 87225583](https://github.com/kimimgo/awesome-ai-cae/tree/87225583673b4672d1fefd09a251f6fd43e65e2b)
+- [README.md](https://github.com/kimimgo/awesome-ai-cae/blob/87225583673b4672d1fefd09a251f6fd43e65e2b/README.md)

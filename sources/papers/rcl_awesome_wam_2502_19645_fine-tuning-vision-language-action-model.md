@@ -19,6 +19,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，核对动作块、连续动作头和 LIBERO 实验；各真机设置与附录细节仍待完整复核。
+- **通读：** 未完成
+
 ## 开源边界（步骤 2.5）
 
 | 已发布 | 备注 |
@@ -30,3 +33,10 @@
 
 - 实体页：[`wiki/entities/paper-rcl-2502-19645-fine-tuning-vision-language-action-models-optimi.md`](../../wiki/entities/paper-rcl-2502-19645-fine-tuning-vision-language-action-models-optimi.md)
 - 列表实体：[`wiki/entities/paper-rcl-wam-robot-learning-control-survey.md`](../../wiki/entities/paper-rcl-wam-robot-learning-control-survey.md)
+
+## 本批核对
+
+优化微调配方同时改变动作表示、解码并行性和任务评估协议，单项增益须用对应消融定位。
+
+- [论文页面](https://arxiv.org/abs/2502.19645v2)
+- [论文 PDF](https://arxiv.org/pdf/2502.19645v2)

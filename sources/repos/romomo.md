@@ -10,6 +10,8 @@
 - **一句话说明：** RMM6562 / RMM8463 / RMM10062 三款 48 V 关节模组的规格图纸、实验室测试报告、CAN-FD 协议手册、硬件介绍与上位机手册（PDF）。
 - **沉淀到 wiki：** 是（[`wiki/entities/romomo.md`](../../wiki/entities/romomo.md)）
 - **上级目录：** [RP1 总览仓库归档](roboparty_rp1.md)
+- **核对范围：** 2026-12-07，官方公开材料 README 的产品表、资料目录、证据、许可及文件分发。
+- **通读：** 已完成
 
 ## 开源状态
 
@@ -34,3 +36,10 @@
 
 - [wiki/entities/romomo.md](../../wiki/entities/romomo.md)
 - 关联：[roboparty-rp1](../../wiki/entities/roboparty-rp1.md)、[rp1-hardware](../../wiki/entities/rp1-hardware.md)、[roboto-origin](../../wiki/entities/roboto-origin.md)
+
+## 本批核对
+
+RMM 与 EDU 规格区分额定与峰值，部分型号另带测试报告。STEP 通过 Git LFS 分发。
+
+- [Roboparty/ROMOMO，提交 094131cd](https://github.com/Roboparty/ROMOMO/tree/094131cd92d632f33ccb14f1e6e307b291eb73b4)
+- [README.md](https://github.com/Roboparty/ROMOMO/blob/094131cd92d632f33ccb14f1e6e307b291eb73b4/README.md)

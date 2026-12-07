@@ -16,6 +16,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，核对视觉、触觉、动作联合预测和接触任务；触觉编码与真机失败案例未全部核读。
+- **通读：** 未完成
+
 ## 开源边界（步骤 2.5）
 
 | 已发布 | 备注 |
@@ -27,3 +30,10 @@
 
 - 实体页：[`wiki/entities/paper-sa-2606-26663-tactile-wam-touch-aware-world-action-model-with.md`](../../wiki/entities/paper-sa-2606-26663-tactile-wam-touch-aware-world-action-model-with.md)
 - 列表实体：[`wiki/entities/awesome-touch.md`](../../wiki/entities/awesome-touch.md)
+
+## 本批核对
+
+触觉上下文重点作用于接触阶段，迁移到不同传感器需重新标定。
+
+- [论文页面](https://arxiv.org/abs/2606.26663v3)
+- [论文 PDF](https://arxiv.org/pdf/2606.26663v3)

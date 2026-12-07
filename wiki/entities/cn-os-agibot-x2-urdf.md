@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-23
+status: complete
+updated: 2026-12-07
 related:
   - ./agibot-aimdk-x2.md
   - ./cn-os-aimrt.md
@@ -12,16 +12,18 @@ related:
 sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/agibot_x2_urdf.md
-summary: "智元机器人 开源项目 agibot_x2_urdf（本体模型资产）：官方本体模型资产（URDF/MJCF/USD），供仿真、训练与部署引用…"
+summary: "智元按 X2 Ultra、X2 Ultra-N 和 X2 EDU 机型发布 URDF、MuJoCo MJCF 和 STL 网格，用于模型查看和仿真接入。"
 institutions:
   - agibot
+original:
+  - ../../sources/repos/agibot_x2_urdf.md
 ---
 
 # agibot_x2_urdf
 
 ## 一句话定义
 
-**agibot_x2_urdf** 是 [智元机器人](https://github.com/AgibotTech) 公开的 **本体模型资产** 开源项目：官方本体模型资产（URDF/MJCF/USD），供仿真、训练与部署引用
+**agibot_x2_urdf** 是 [智元机器人](https://github.com/AgibotTech) 公开的 **本体模型资产** 开源项目：官方本体模型资产（URDF、MuJoCo MJCF 和 STL 网格），供模型查看和仿真接入。
 
 ## 英文缩写速查
 
@@ -64,16 +66,22 @@ flowchart LR
   V14F --> REAL
 ```
 
+## 源码运行时序图
+
+**不适用**。官方仓提供多个 X2 机型的 URDF、MJCF 和网格，由所选的查看器或仿真引擎运行。
+
+> 核对依据（2026-12-07）：[`AgibotTech/agibot_x2_urdf@575cc6b9`](https://github.com/AgibotTech/agibot_x2_urdf/tree/575cc6b988f976c23550e0db85aa1e5475d3652d) 的 [`README.md`](https://github.com/AgibotTech/agibot_x2_urdf/blob/575cc6b988f976c23550e0db85aa1e5475d3652d/README.md)。
+
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `agibot_x2_urdf` 仓库并核对 README 许可与依赖。
+1. 读取机器人颈部铭牌区分 X2 Ultra、X2 Ultra-N 与 X2 EDU。按官方版本映射选择目录，并验证模型引用的网格路径。
 2. **真机部署** 需配合 [AimDK X2](./agibot-aimdk-x2.md) SDK 与 [AimRT](./cn-os-aimrt.md) 运行时 — URDF 只解决仿真/训练侧资产引用。
 3. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
 
 ## 局限与风险
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+- 上游公开模型资产采用木兰宽松许可证第 2 版。资产适用机型和场景按锁定版本的官方 README 说明核对。
 
 ## 关联页面
 

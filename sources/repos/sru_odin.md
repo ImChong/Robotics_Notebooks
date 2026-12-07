@@ -15,6 +15,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，官方 README 的空间记忆、传感与移动平台适配、训练和真机入口。
+- **通读：** 已完成
+
 ## 核心定位
 
 **SRU-Odin** 不是 SRU 算法原创实现，而是 **ManifoldTech** 面向 **Odin1** 硬件生态的 **工程化移植与再训练套件**：在保留 **VAE 深度编码 + LSTM-SRU ActorCritic** 主干的前提下，把上游 **B2W + ZedX + DLIO** 栈替换为 **Go2 + Odin1**，并封装 **训练 → ONNX 导出 → ROS1 Noetic 真机节点** 全链路。
@@ -103,3 +106,10 @@ docker compose up -d
 - 部署实体：[`wiki/entities/sru-odin.md`](../../wiki/entities/sru-odin.md)
 - 算法实体：[`wiki/entities/paper-sru-spatially-enhanced-recurrent-memory.md`](../../wiki/entities/paper-sru-spatially-enhanced-recurrent-memory.md)
 - 概念互链：[Sim2Real](../../wiki/concepts/sim2real.md)、[Unitree](../../wiki/entities/unitree.md)
+
+## 本批核对
+
+Isaac Lab 环境的任务配置与 ROS 部署脚本独立；训练和真机需要对应的观测输入。
+
+- [ManifoldTechLtd/SRU-Odin，提交 6a81ba77](https://github.com/ManifoldTechLtd/SRU-Odin/tree/6a81ba77f46d4ab010d3d3354d54ec25ef730955)
+- [README.md](https://github.com/ManifoldTechLtd/SRU-Odin/blob/6a81ba77f46d4ab010d3d3354d54ec25ef730955/README.md)

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 arxiv: "2504.16693"
 venue: "arXiv 2025"
 summary: "Employs differentiable physics simulation to end‑to‑end identify 3D rigid‑body dynamics systems from a small number of visual interaction trajectories."
@@ -17,6 +17,9 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2504_16693_pin-wm-learning-physics-informed-world-m.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+  - ../../sources/repos/xuadventurer-pin-wm.md
+original:
+  - ../../sources/papers/sun_awesome_wm_2504_16693_pin-wm-learning-physics-informed-world-m.md
 ---
 
 # PIN-WM
@@ -97,10 +100,45 @@ Employs differentiable physics simulation to end‑to‑end identify 3D rigid‑
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 实验调用者
+  participant I as 辨识脚本
+  participant D as 视频数据
+  participant S as 可微仿真
+  participant R as Gaussian 渲染
+  participant O as 优化器
+  U->>I: 选择辨识配置
+  I->>D: 载入交互序列
+  I->>S: 创建场景后推进仿真状态
+  I->>R: 从仿真状态和相机渲染预测
+  R->>I: 返回预测图像
+  I->>O: 根据渲染损失更新物理参数
+```
+
+图选用 PIN-WM 的物理参数辨识示例。2D Gaussian 预训练由另一个脚本启动。
+
+> 核对依据（2026-12-07）：[`XuAdventurer/PIN-WM@99d3fde5`](https://github.com/XuAdventurer/PIN-WM/tree/99d3fde5d233aeffabfa287f94831cf7c7afee64) 的 [`scripts/identify_physical_parameters.py`](https://github.com/XuAdventurer/PIN-WM/blob/99d3fde5d233aeffabfa287f94831cf7c7afee64/scripts/identify_physical_parameters.py)、[`scripts/train_2dgs.py`](https://github.com/XuAdventurer/PIN-WM/blob/99d3fde5d233aeffabfa287f94831cf7c7afee64/scripts/train_2dgs.py)。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 原文中的评测结果
+
+Table III 的真机推移和翻转各以 20 次试验对照。加入物理感知数字近邻后，成功率分别由 65%、60% 提高到 75%、65%。原文报告机器人阴影可干扰渲染损失，当前模型以刚体和已知几何为前提。
+
+## 工程实践
+
+比较加物理约束前后的模型时，统一训练拆分和预测步长，同时报告约束残差与状态误差。
+
+## 局限
+
+已选动力学假设决定了约束适用范围。更换系统时需要验证约束及观测模型。
 
 ## 关联页面
 
@@ -109,6 +147,8 @@ Employs differentiable physics simulation to end‑to‑end identify 3D rigid‑
 - 方法/任务：[generative-world-models.md](../methods/generative-world-models.md)、[manipulation.md](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [可核查的官方代码归档](../../sources/repos/xuadventurer-pin-wm.md)
 
 - [`sources/papers/sun_awesome_wm_2504_16693_pin-wm-learning-physics-informed-world-m.md`](../../sources/papers/sun_awesome_wm_2504_16693_pin-wm-learning-physics-informed-world-m.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_wm_catalog.md`](../../sources/papers/sun_awesome_wm_catalog.md) — 列表总表

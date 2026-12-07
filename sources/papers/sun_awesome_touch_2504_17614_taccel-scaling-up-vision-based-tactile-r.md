@@ -17,6 +17,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，核对 §3–7 的统一 IPC、触觉信号与吞吐评测；接触求解和各应用附录尚未完整核读。
+- **通读：** 未完成
+
 ## 开源边界（步骤 2.5）
 
 | 已发布 | 备注 |
@@ -28,3 +31,10 @@
 
 - 实体页：[`wiki/entities/paper-sa-2504-17614-taccel-scaling-up-vision-based-tactile-robotics.md`](../../wiki/entities/paper-sa-2504-17614-taccel-scaling-up-vision-based-tactile-robotics.md)
 - 列表实体：[`wiki/entities/awesome-touch.md`](../../wiki/entities/awesome-touch.md)
+
+## 本批核对
+
+接触求解与视觉触觉信号生成共享仿真状态，精度与性能要在同一软体模型和网格配置下比较。
+
+- [论文页面](https://arxiv.org/abs/2504.12908v2)
+- [论文 PDF](https://arxiv.org/pdf/2504.12908v2)

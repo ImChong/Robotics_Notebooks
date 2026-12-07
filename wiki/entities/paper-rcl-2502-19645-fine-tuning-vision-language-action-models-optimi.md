@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 arxiv: "2502.19645"
 venue: "2025"
 code: https://github.com/moojink/openvla-oft
@@ -18,6 +18,9 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_2502_19645_fine-tuning-vision-language-action-model.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+  - ../../sources/repos/moojink-openvla-oft.md
+original:
+  - ../../sources/papers/rcl_awesome_wam_2502_19645_fine-tuning-vision-language-action-model.md
 ---
 
 # Fine-Tuning Vision-Language-Action Models
@@ -102,10 +105,39 @@ RCL Awesome WAM 清单收录（VLA）；细节以原文 PDF / 项目页为准。
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 评测调用者
+  participant E as run_libero_eval.py
+  participant M as OpenVLA-OFT
+  participant L as LIBERO 环境
+  U->>E: 给定 checkpoint 与任务套件
+  E->>M: 初始化模型与动作头
+  E->>L: 载入任务初始状态
+  L->>E: 返回当前观测
+  E->>M: 请求动作块
+  E->>L: 执行动作并累计结果
+```
+
+图覆盖 OpenVLA-OFT 的 LIBERO 策略回放。需匹配 suite 的初始状态、动作归一化与子任务设置。
+
+> 核对依据（2026-12-07）：[`moojink/openvla-oft@e4287e94`](https://github.com/moojink/openvla-oft/tree/e4287e94541f459edc4feabc4e181f537cd569a8) 的 [`experiments/robot/libero/run_libero_eval.py`](https://github.com/moojink/openvla-oft/blob/e4287e94541f459edc4feabc4e181f537cd569a8/experiments/robot/libero/run_libero_eval.py)。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 工程实践
+
+固定 LIBERO suite、checkpoint、初始状态、动作块大小和归一化键，逐项比较微调设置。
+
+## 局限
+
+配方依赖原 VLA、任务和动作接口。不同机器人应重新核对控制频率和本体感知。
 
 ## 关联页面
 
@@ -114,6 +146,8 @@ RCL Awesome WAM 清单收录（VLA）；细节以原文 PDF / 项目页为准。
 - 方法/任务：[generative-world-models.md](../methods/generative-world-models.md)、[manipulation.md](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [可核查的官方代码归档](../../sources/repos/moojink-openvla-oft.md)
 
 - [`sources/papers/rcl_awesome_wam_2502_19645_fine-tuning-vision-language-action-model.md`](../../sources/papers/rcl_awesome_wam_2502_19645_fine-tuning-vision-language-action-model.md) — 本条目策展摘录
 - [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — 列表总表

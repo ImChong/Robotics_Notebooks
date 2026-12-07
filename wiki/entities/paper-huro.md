@@ -3,7 +3,7 @@ type: entity
 project_id: huro
 tags: [paper, vla, dataset, cross-embodiment, human-video, yonsei, rlwrld]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-07
 arxiv: "2609.10706"
 code: https://github.com/3587jjh/HuRo
 original: ../../sources/papers/huro_arxiv_2609_10706.md
@@ -81,6 +81,26 @@ flowchart LR
 ### 策略与训练（§3.2）
 
 基于 GR00T-N1.6-3B 架构，EEF 动作接口，H=40 步动作块；VLM 从官方检查点初始化，动作头从零训练，flow-matching 目标；预训练 80k 步、batch 2048，微调 30k 步、batch 128。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 用户
+  participant M as load_lerobot.py
+  participant D as HuRoLeRobotDataset
+  participant P as episode 文件
+  U->>M: 指定 LeRobot 目录
+  M->>D: 初始化数据集并读取元数据
+  D->>P: 定位所选 episode 的视频与表格
+  P->>D: 返回该段观测与动作
+  D->>M: 返回索引帧样本
+```
+
+图覆盖 HuRo 官方 LeRobot 样例读取，供核对序列、图像和动作对齐。
+
+> 核对依据（2026-12-07）：[`3587jjh/HuRo@082fb40e`](https://github.com/3587jjh/HuRo/tree/082fb40e4e2e4304ccf82d53fdaf36747bc32d75) 的 [`README.md`](https://github.com/3587jjh/HuRo/blob/082fb40e4e2e4304ccf82d53fdaf36747bc32d75/README.md)、[`examples/load_lerobot.py`](https://github.com/3587jjh/HuRo/blob/082fb40e4e2e4304ccf82d53fdaf36747bc32d75/examples/load_lerobot.py)。
 
 ## 工程实践
 

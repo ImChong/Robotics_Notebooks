@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 arxiv: "2407.01392"
 venue: "arXiv 2024"
 summary: "Unifies next-token prediction and full-sequence diffusion."
@@ -17,6 +17,9 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2407_01392_diffusion-forcing-next-token-prediction.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+  - ../../sources/repos/buoyancy99-diffusion-forcing.md
+original:
+  - ../../sources/papers/sun_awesome_wm_2407_01392_diffusion-forcing-next-token-prediction.md
 ---
 
 # Diffusion Forcing
@@ -108,10 +111,37 @@ Unifies next-token prediction and full-sequence diffusion.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 命令行
+  participant M as Hydra run
+  participant L as run_local
+  participant E as 实验对象
+  U->>M: 指定配置与实验
+  M->>L: 选择本地分支
+  L->>E: 构建实验并按任务分派
+  E->>L: 执行训练或评估
+```
+
+图覆盖 Diffusion Forcing 官方实验入口的本地分支。集群提交走独立的 run_slurm 分支。
+
+> 核对依据（2026-12-07）：[`buoyancy99/diffusion-forcing@475e0bca`](https://github.com/buoyancy99/diffusion-forcing/tree/475e0bcab87545e48b24b39fb46a81fe59d80594) 的 [`main.py`](https://github.com/buoyancy99/diffusion-forcing/blob/475e0bcab87545e48b24b39fb46a81fe59d80594/main.py)、[`experiments/exp_planning.py`](https://github.com/buoyancy99/diffusion-forcing/blob/475e0bcab87545e48b24b39fb46a81fe59d80594/experiments/exp_planning.py)。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 工程实践
+
+分别保存训练噪声调度、逐 token 采样噪声与引导策略，区分视频实验和机器人规划配置。
+
+## 局限
+
+原文因果实现以 RNN 为主，未验证高分辨率复杂分布及互联网规模数据的扩展。
 
 ## 关联页面
 
@@ -121,12 +151,13 @@ Unifies next-token prediction and full-sequence diffusion.
 
 ## 参考来源
 
+- [可核查的官方代码归档](../../sources/repos/buoyancy99-diffusion-forcing.md)
+
 - [`sources/papers/sun_awesome_wm_2407_01392_diffusion-forcing-next-token-prediction.md`](../../sources/papers/sun_awesome_wm_2407_01392_diffusion-forcing-next-token-prediction.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_wm_catalog.md`](../../sources/papers/sun_awesome_wm_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-models.md`](../../sources/repos/awesome-world-models.md)
 - 论文：<https://arxiv.org/abs/2407.01392>
 - [arXiv PDF](https://arxiv.org/pdf/2407.01392)：已通读方法部分（实验与附录以略读为准）：§2 预备知识、§3.1 将加噪视为部分掩码、§3.2 训练与采样、§3.3 新能力、§3.4 序贯决策；§4 实验与附录以略读/未读为准
-
 
 ## 推荐继续阅读
 

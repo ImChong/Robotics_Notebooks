@@ -7,7 +7,7 @@ tags:
   - test-driven-development
   - software-engineering
 status: complete
-updated: 2026-10-03
+updated: 2026-12-07
 related:
   - ./mattpocock-skills.md
   - ./mattpocock-grill-with-docs-skill.md
@@ -18,7 +18,10 @@ related:
 sources:
   - ../../sources/repos/mattpocock-skills.md
   - ../../sources/sites/skills-sh-mattpocock-selected-skills.md
+  - ../../sources/repos/mattpocock-tdd.md
 summary: "tdd 技能把 RED-GREEN 垂直切片、seam 共识、反模式（实现耦合/同义反复/横向切分）写进 SKILL.md；与本站 make ci-preflight 文化一致，适用于 scripts/ 与 docs/ 工具链修改。"
+original:
+  - ../../sources/repos/mattpocock-tdd.md
 ---
 
 # tdd（Matt Pocock Skill）
@@ -73,10 +76,20 @@ flowchart TD
 | 反模式 | 实现耦合、tautological 期望、先写全套测试再实现 |
 | 词汇 | 读 `GLOSSARY.md`；与 [grill-with-docs](mattpocock-grill-with-docs-skill.md) 联动 |
 
+## 源码运行时序图
+
+**不适用**。TDD 技能文档规定逐条测试和实现的节奏，实际执行由宿主及项目测试框架负责。
+
+> 核对依据（2026-12-07）：[`mattpocock/skills@3744ea92`](https://github.com/mattpocock/skills/tree/3744ea927a04433bce380acf70dcb4e7aa18c217) 的 [`skills/engineering/tdd/SKILL.md`](https://github.com/mattpocock/skills/blob/3744ea927a04433bce380acf70dcb4e7aa18c217/skills/engineering/tdd/SKILL.md)。
+
 ## 常见误区或局限
 
 - **误区：测 private 方法。** skill 明确测 **公共行为**。
 - **局限：** 真机/仿真 E2E 成本高 — seam 应选在 **可重复** 的脚本/单元层。
+
+## 工程实践
+
+每次从一条用户可见行为写失败测试，用最小实现通过，然后检查是否需要重构。
 
 ## 关联页面
 
@@ -87,6 +100,8 @@ flowchart TD
 - [Agent Skill Packaging · 智能体技能封装](../methods/agent-skill-packaging.md)：理解将测试驱动开发规约与反模式检查封装为智能体技能的方法。
 
 ## 参考来源
+
+- [官方仓库原始资料](../../sources/repos/mattpocock-tdd.md)
 
 - [tdd SKILL.md](https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd)
 - [mattpocock/skills 归档](../../sources/repos/mattpocock-skills.md)

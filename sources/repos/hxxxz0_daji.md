@@ -13,3 +13,10 @@
 ## 对 wiki 的映射
 
 - [DAJI 论文实体](../../wiki/entities/paper-daji-anticipatory-joint-intent.md)
+
+## 运行入口复核（2026-12-07）
+
+**不适用**。作者仓库只有论文与发布声明，代码仍标为将发布。
+
+- [Hxxxz0/DAJI，提交 f8077347](https://github.com/Hxxxz0/DAJI/tree/f80773472838527a285276c2481da3e82286e2da)
+- [`README.md`](https://github.com/Hxxxz0/DAJI/blob/f80773472838527a285276c2481da3e82286e2da/README.md)

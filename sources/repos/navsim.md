@@ -20,3 +20,11 @@
 
 - [paper-mm-future](../../wiki/entities/paper-mm-future.md)
 - [paper-rise-adaptive-imagination-wam](../../wiki/entities/paper-rise-adaptive-imagination-wam.md)
+
+## 运行入口复核（2026-12-07）
+
+图覆盖 NAVSIM 官方 PDM 评分入口。分数依赖使用的 split、agent 和 metric cache。
+
+- [autonomousvision/navsim，提交 0a380a90](https://github.com/autonomousvision/navsim/tree/0a380a9063d7162ec93d0f51e9990ebac585f720)
+- [`scripts/evaluation/run_transfuser_pdm_score_evaluation.sh`](https://github.com/autonomousvision/navsim/blob/0a380a9063d7162ec93d0f51e9990ebac585f720/scripts/evaluation/run_transfuser_pdm_score_evaluation.sh)
+- [`navsim/planning/script/run_pdm_score.py`](https://github.com/autonomousvision/navsim/blob/0a380a9063d7162ec93d0f51e9990ebac585f720/navsim/planning/script/run_pdm_score.py)

@@ -2,7 +2,7 @@
 type: entity
 tags: [humanoid, hardware, joint-module, actuator, can-fd, ethercat, foc, open-source, roboparty]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-07
 project_id: romomo
 code: https://github.com/Roboparty/ROMOMO
 related:
@@ -18,6 +18,8 @@ related:
 sources:
   - ../../sources/repos/romomo.md
 summary: "ROMOMO 仓库公开 RMM6562/8463/10062 三款 48 V 关节模组的规格图纸、实验室测试报告、CAN-FD 协议手册和上位机手册；只含 PDF 文档（CC BY 4.0），不含固件与源码。"
+original:
+  - ../../sources/repos/romomo.md
 ---
 
 # ROMOMO（RMM 关节模组公开资料）
@@ -43,7 +45,7 @@ summary: "ROMOMO 仓库公开 RMM6562/8463/10062 三款 48 V 关节模组的规�
 - 它是 [RP1 整机](./roboparty-rp1.md) 中“执行器”一层的唯一公开技术依据：协议手册、型号量程、测试报告给出了上位机/主控与关节通信所需的全部接口信息（CAN ID 分配、帧格式、值域映射）。
 - 文档里同时有**规格宣称**（硬件介绍）与**实测报告**（测试报告），可用来交叉核对厂商数字，这在开源关节里并不常见。
 
-## 核心结构
+## 核心原理
 
 ### 三款模组
 
@@ -73,6 +75,12 @@ flowchart LR
 ### 上位机与测试文档
 
 `上位机使用手册.pdf`（V1.0）介绍 RoboDrive：设备管理、OTA 固件升级、电机设置、实时曲线与控制演示；推荐周立功 USBCANFD 系列 CAN 盒或 Type-C 直连。Pre-DV 文档按机械、电机特性、电气、控制四类给出用例，P0 必过、P1 建议，**预期值与实测值留待执行后填写**。
+
+## 源码运行时序图
+
+**不适用**。ROMOMO 公开包的主体是关节模块规格、STEP、测试报告及手册。固件和程序独立发布，不随此资料包分发。
+
+> 核对依据（2026-12-07）：[`Roboparty/ROMOMO@094131cd`](https://github.com/Roboparty/ROMOMO/tree/094131cd92d632f33ccb14f1e6e307b291eb73b4) 的 [`README.md`](https://github.com/Roboparty/ROMOMO/blob/094131cd92d632f33ccb14f1e6e307b291eb73b4/README.md)。
 
 ## 工程实践
 

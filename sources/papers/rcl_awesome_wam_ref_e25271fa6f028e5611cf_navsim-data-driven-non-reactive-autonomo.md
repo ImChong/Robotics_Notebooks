@@ -19,6 +19,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，核对 §3–5、非反应式指标和拆分；附录各评分权重与闭环对照仍待逐项读完。
+- **通读：** 未完成
+
 ## 开源边界（步骤 2.5）
 
 | 已发布 | 备注 |
@@ -30,3 +33,10 @@
 
 - 实体页：[`wiki/entities/paper-rcl-ref-e25271fa6f028e5611cf-navsim-data-driven-non-reactive-autonomous-vehic.md`](../../wiki/entities/paper-rcl-ref-e25271fa6f028e5611cf-navsim-data-driven-non-reactive-autonomous-vehic.md)
 - 列表实体：[`wiki/entities/paper-rcl-wam-robot-learning-control-survey.md`](../../wiki/entities/paper-rcl-wam-robot-learning-control-survey.md)
+
+## 本批核对
+
+将规划轨迹在固定交通重放场景上评价，比位移误差覆盖更多行为属性，但交通体响应仍没有模拟。
+
+- [论文页面](https://arxiv.org/abs/2406.15349v2)
+- [论文 PDF](https://arxiv.org/pdf/2406.15349v2)

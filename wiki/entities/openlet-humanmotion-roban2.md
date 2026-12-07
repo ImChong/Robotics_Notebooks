@@ -2,7 +2,7 @@
 type: entity
 tags: [dataset, humanoid, leju, roban, motion-control, imitation-learning, openlet]
 status: complete
-updated: 2026-11-15
+updated: 2026-12-07
 project_id: let-humanmotion-roban2
 project: https://www.lejubfm.lejurobot.com/docs/datasets/openlet
 code: https://atomgit.com/OpenLET/LET-HumanMotion-Roban2.git
@@ -82,6 +82,12 @@ flowchart LR
 ```
 
 关键工程门槛不是单纯把动作帧送入策略，而是核验获批数据的状态/动作字段、相机或语言观测、切分协议与 Roban 控制配置是否一致。
+
+## 源码运行时序图
+
+**待核对**。公开说明可用于查采样和数据范围，技术仓的可读源码未取得，无法独立核对重定向路径。
+
+> 核对依据（2026-12-07）：<https://atomgit.com/OpenLET/LET-HumanMotion-Roban2.git>、<https://www.lejubfm.lejurobot.com/docs/datasets/openlet>。
 
 ## 工程实践与局限
 

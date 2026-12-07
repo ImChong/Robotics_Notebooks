@@ -63,3 +63,11 @@ python -m pip install flybrainlab[full] neuromynerva
 - [FlyBrainLab](../../wiki/entities/flybrainlab.md)
 - [果蝇连接组工具栈](../../wiki/concepts/fly-connectomics-stack.md)
 - [FlyWire](../../wiki/entities/flywire.md)
+
+## 运行入口复核（2026-12-07）
+
+图选用完整 Ubuntu 安装入口。公共后端可用于结构探索，GPU 回路仿真需完整后端。
+
+- [FlyBrainLab/FlyBrainLab，提交 5dd079af](https://github.com/FlyBrainLab/FlyBrainLab/tree/5dd079afd0ac0a39659082d5ac95c330d0fa6bde)
+- [`README.md`](https://github.com/FlyBrainLab/FlyBrainLab/blob/5dd079afd0ac0a39659082d5ac95c330d0fa6bde/README.md)
+- [`fbl_full_installation_ubuntu.sh`](https://github.com/FlyBrainLab/FlyBrainLab/blob/5dd079afd0ac0a39659082d5ac95c330d0fa6bde/fbl_full_installation_ubuntu.sh)

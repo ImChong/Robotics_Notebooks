@@ -8,7 +8,7 @@ tags:
 - survey-curated
 - embodied-wm-six-routes
 status: complete
-updated: 2026-10-07
+updated: 2026-12-07
 arxiv: '2608.04657'
 summary: MobileWAM surpasses prior state-of-the-art mobile manipulation policies on ManiSkill-HAB and fine-tunes to a real ARX Lift2 mobile manipulator across diverse tasks with strong generalization.
 related:
@@ -22,12 +22,14 @@ related:
 - ../overview/embodied-wm-route-action.md
 - ../concepts/world-action-models.md
 sources:
-- ../../sources/papers/rcl_awesome_wam_2608_04657_mobilewam-bridging-world-action-models-t.md
-- ../../sources/papers/rcl_awesome_wam_catalog.md
-- ../../sources/repos/awesome-world-action-models-rcl.md
-- ../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
+  - ../../sources/papers/rcl_awesome_wam_2608_04657_mobilewam-bridging-world-action-models-t.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
+  - ../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
 project_id: rcl-2608-04657-mobilewam-bridging-world-action-models-to-mobile
 venue: curated
+original:
+  - ../../sources/papers/rcl_awesome_wam_2608_04657_mobilewam-bridging-world-action-models-t.md
 ---
 
 # MobileWAM
@@ -102,6 +104,12 @@ flowchart LR
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
+## 源码运行时序图
+
+**不适用**。论文声明在接收后发布代码，目前未核实到公开的训练或推理入口。
+
+> 核对依据（2026-12-07）：<https://arxiv.org/abs/2608.04657>。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
@@ -122,6 +130,14 @@ flowchart LR
 - **本页无量化数字**：六路线综述只给出该工作在 taxonomy 中的定位，未转述实验表格；成功率、消融与实机协议以 [综述原文](https://mp.weixin.qq.com/s/mmIJRp9g6NqblMCjd9D5GQ) 指向的论文 / 项目页为准。
 - **该路线该看的指标**：真机执行成功率、动作条件性（预测是否随动作改变）与推理时延。
 - **综述的评价取向**：按文内判断「评价从画质转向行动效用」，读实验时先问预测是否改善了真实执行，再看画面观感（见 [六路线技术地图](../overview/embodied-wm-six-routes-technology-map.md)）。
+
+## 工程实践
+
+记录底盘速度、手臂频率、观察视野和任务时域，分别查看共享、移动及操作专家的消融。
+
+## 局限
+
+论文的实机评估使用 ARX Lift2，其他平台需验证底盘与手臂的动作接口和时间同步。
 
 ## 关联页面
 

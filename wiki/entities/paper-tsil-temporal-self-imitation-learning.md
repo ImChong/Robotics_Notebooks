@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, reinforcement-learning, imitation-learning, manipulation, ppo, self-imitation, long-horizon, meta-world, isaac-gym, reward-shaping, duke, repo]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-07
 arxiv: "2606.19752"
 related:
   - ../methods/reinforcement-learning.md
@@ -17,9 +17,13 @@ sources:
   - ../../sources/sites/generalroboticslab-tsil.md
   - ../../sources/repos/tsil.md
 summary: "TSIL（arXiv:2606.19752）：在 PPO 长时域操作 RL 中挖掘快速成功轨迹——配置条件自适应时间目标 D(φ) 重塑观测与成功奖励，并以效率加权自模仿回放巩固高效行为；官方仓库含 Isaac Gym+MTBench 子集、Hydra 训练脚本与论文复现管线。"
+original:
+  - ../../sources/papers/tsil_arxiv_2606_19752.md
 ---
 
 # TSIL（Temporal Self-Imitation Learning）
+
+## 一句话定义
 
 **TSIL**（*Temporal Self-Imitation Learning*，Jia & Chen，Duke / General Robotics Lab，arXiv:[2606.19752](https://arxiv.org/abs/2606.19752)，2026-06）提出：长时域机器人操作 RL 中，**成功轨迹的时间结构**本身是可扩展的自监督信号——不必只靠手工 reward shaping 去「猜」什么是高效行为。方法在 **PPO** 上叠加两条互补机制：**配置条件自适应时间目标**（用迄今最快成功时长收紧监督）与 **效率加权自模仿回放**（优先复现快速成功，对抗 on-policy 分布漂移）。
 
@@ -134,12 +138,35 @@ flowchart TB
 - 时间不是唯一部署指标——需要更慢、更安全或更平滑的行为时必须与其他行为指标组合；另有 per-configuration 成功轨迹 buffer 的记忆开销未被系统研究。
 - 工程侧是本页最强的一环：[generalroboticslab/TSIL](https://github.com/generalroboticslab/TSIL)（Apache-2.0）提供 Hydra 启动脚本、捆绑 Isaac Gym Preview 4 + MTBench 子集与论文图表管线，但主证据在仿真，仓库未含真机栈。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 实验调用者
+  participant R as TSIL run.py
+  participant T as 训练子进程
+  participant E as eval.py
+  U->>R: 选择 benchmark、种子与评估参数
+  R->>T: 按配置启动训练
+  T->>R: 提供训练输出路径
+  R->>E: 按 checkpoint 运行评估
+```
+
+图覆盖 TSIL 的实验编排入口。训练和评估以各自的命令与 checkpoint 边界连接。
+
+> 核对依据（2026-12-07）：[`generalroboticslab/TSIL@c4dff357`](https://github.com/generalroboticslab/TSIL/tree/c4dff3575ee795c76abcbc47a74ba560866cb8c7) 的 [`projects/TSIL/run.py`](https://github.com/generalroboticslab/TSIL/blob/c4dff3575ee795c76abcbc47a74ba560866cb8c7/projects/TSIL/run.py)、[`projects/TSIL/eval.py`](https://github.com/generalroboticslab/TSIL/blob/c4dff3575ee795c76abcbc47a74ba560866cb8c7/projects/TSIL/eval.py)。
+
 ## 常见误区或局限
 
 - **不是探索算法：** 若基座策略长期零成功，TSIL 无快轨迹可挖；仍需足够探索或任务引导。
 - **不是替代全部 reward 设计：** 仍依赖任务 shaping 与稀疏成功信号；时间效率是**附加**自监督，而非唯一优化目标。
 - **时间≠唯一部署指标：** 若需要更慢、更安全或更平滑的模式，需与其他行为指标组合（论文 §5）。
 - **记忆开销：** 需 per-configuration 成功轨迹 buffer；论文用固定小容量，未系统研究压缩或更大规模回放。
+
+## 工程实践
+
+对比 TSIL 时统一种子与训练步数，记录时间条件、回放构成和评估 checkpoint。
 
 ## 关联页面
 

@@ -8,7 +8,7 @@ tags:
   - domain-driven-design
   - agent-infrastructure
 status: complete
-updated: 2026-10-03
+updated: 2026-12-07
 related:
   - ./mattpocock-skills.md
   - ./mattpocock-grill-me-skill.md
@@ -18,7 +18,10 @@ related:
 sources:
   - ../../sources/repos/mattpocock-skills.md
   - ../../sources/sites/skills-sh-mattpocock-selected-skills.md
+  - ../../sources/repos/mattpocock-grill-with-docs.md
 summary: "grill-with-docs 在 grilling 对齐同时调用 domain-modeling，边问边更新 GLOSSARY.md 与 docs/adr/，把 ubiquitous language 与架构决策写入仓库文件。"
+original:
+  - ../../sources/repos/mattpocock-grill-with-docs.md
 ---
 
 # grill-with-docs（Matt Pocock Skill）
@@ -69,10 +72,20 @@ flowchart TD
 | `grilling` | 设计树 frontier 追问 |
 | `domain-modeling` | 挑战术语、lazy 创建 GLOSSARY/ADR、多 context 时 `GLOSSARY-MAP.md` |
 
+## 源码运行时序图
+
+**不适用**。技能提供带代码与领域文档核验的访谈流程，宿主负责工具调用。
+
+> 核对依据（2026-12-07）：[`mattpocock/skills@3744ea92`](https://github.com/mattpocock/skills/tree/3744ea927a04433bce380acf70dcb4e7aa18c217) 的 [`skills/engineering/grill-with-docs/SKILL.md`](https://github.com/mattpocock/skills/blob/3744ea927a04433bce380acf70dcb4e7aa18c217/skills/engineering/grill-with-docs/SKILL.md)、[`skills/engineering/domain-modeling/SKILL.md`](https://github.com/mattpocock/skills/blob/3744ea927a04433bce380acf70dcb4e7aa18c217/skills/engineering/domain-modeling/SKILL.md)。
+
 ## 常见误区或局限
 
 - **误区：替代 wiki ingest。** 应用仓 ADR **不能** 代替本站 `sources/` + `wiki/` 分层。
 - **前提：** 先 [setup-matt-pocock-skills](mattpocock-setup-skills-skill.md) 配置 `docs/adr/` 路径（若尚未 scaffold）。
+
+## 工程实践
+
+遇到领域文档与代码不一致时记录差异。等用户明确术语或决策后，再更新既有领域文档。
 
 ## 关联页面
 
@@ -84,6 +97,8 @@ flowchart TD
 - [Claude Code 动态多 Agent 工作流 / Dynamic Workflows and Task-Specific Harnesses in Claude Code](../methods/claude-code-dynamic-workflows.md)：参考面向复杂研发任务的智能体工作流编排与约束设计实践。
 
 ## 参考来源
+
+- [官方仓库原始资料](../../sources/repos/mattpocock-grill-with-docs.md)
 
 - [mattpocock/skills 归档](../../sources/repos/mattpocock-skills.md)
 - [domain-modeling SKILL.md](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling)

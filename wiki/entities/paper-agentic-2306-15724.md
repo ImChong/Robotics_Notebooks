@@ -8,18 +8,22 @@ tags:
 - perception
 - benchmark
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-07
 project_id: agentic-2306-15724
 arxiv: '2306.15724'
 project_page: https://robot-reflect.github.io/
 sources:
-- ../../sources/repos/awesome-agentic-robots-survey-index.md
+  - ../../sources/papers/arxiv_2306_15724.md
+  - ../../sources/repos/columbia-reflect.md
+  - ../../sources/repos/awesome-agentic-robots-survey-index.md
 related:
 - ./paper-agentic-2307-00329.md
 - ./paper-agentic-2209-11302.md
 - ../concepts/embodied-three-layer-control-architecture.md
 - ./paper-towards-agentic-robots-survey.md
 summary: REFLECT（CoRL 2023）提出将多感官机器人执行日志（RGB-D、音频与本体状态）压缩为三层结构化层级摘要，驱动 LLM 进行渐进式失败定位、原因解释与可执行恢复重规划，并发布含 100 条仿真与 30 条真机失败轨迹的 RoboFail 数据集。
+original:
+  - ../../sources/papers/arxiv_2306_15724.md
 ---
 
 # REFLECT: Summarizing Robot Experiences for FaiLure Explanation and CorrecTion
@@ -59,7 +63,7 @@ REFLECT 是一个面向长时程机器人任务的执行后失败归因与纠正
 2. **用“渐进式分层检索”替代一次性全局问答**：先用子目标末帧摘要逐一做 Yes/No 成功校验，一旦失败再调取历史事件摘要深挖前置诱因（例如区分“在某步没抓到”与“更早一步掉落/冰箱没开”），若全部子目标均通过再转入全局规划逻辑审计。
 3. **显式建立“失败分类学”与可复用评测基准（RoboFail）**：覆盖规划失败（45%：错误动作 21%、缺漏动作 18%、错误顺序 11%、指代歧义 5% 等）与执行失败（55%：低层执行失败 15%、环境阻挡 13%、意外动力学如掉落 11%、感知错误 6% 等，图 4 为仿真+真机分类统计），并证明先做因果解释可将纠正规划成功率从 41.9% 提升至 79.1%。
 
-## 核心方法
+## 核心原理
 
 REFLECT 包含三大顺序模块：
 
@@ -133,6 +137,26 @@ flowchart TD
 | 失败归因机制 | 无渐进式执行/规划分流 | 无系统分层检索 | 触发即重规划，不输出结构化因果诊断 | **子目标校验 → L1 事件追溯 / 全局规划审计** |
 | 纠正依据 | 无显式根因解释 | 依赖文本反思记忆 | 违规约束信息写入重规划提示 | **显式自然语言根因解释驱动纠正规划（+37.2% 提升）** |
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 演示数据
+  participant N as demo.ipynb
+  participant G as 场景图构建
+  participant L as 语言模型
+  participant O as 纠错规划
+  U->>N: 提供失败动作段的记录
+  N->>G: 生成对象和关系的多层摘要
+  N->>L: 结合任务与摘要解释故障
+  L->>O: 提供失败解释以生成补救步骤
+```
+
+图覆盖 REFLECT 官方数据和 notebook 演示，具体真机迁移需替换观测接口。
+
+> 核对依据（2026-12-07）：[`columbia-ai-robotics/reflect@c2f9db99`](https://github.com/columbia-ai-robotics/reflect/tree/c2f9db993e372250321ca74e56ae27519716c934) 的 [`README.md`](https://github.com/columbia-ai-robotics/reflect/blob/c2f9db993e372250321ca74e56ae27519716c934/README.md)、[`demo.ipynb`](https://github.com/columbia-ai-robotics/reflect/blob/c2f9db993e372250321ca74e56ae27519716c934/demo.ipynb)、[`main/scene_graph.py`](https://github.com/columbia-ai-robotics/reflect/blob/c2f9db993e372250321ca74e56ae27519716c934/main/scene_graph.py)。
+
 ## 常见误区或局限
 
 1. **执行后（Post-hoc）离线分析，无法在动作途中实时止损**：与同期工作 DoReMi 不同，REFLECT 是在整段任务执行失败后才汇总感官数据做回溯归因，若机械臂在中途掉落物品仍会继续走完后续无效动作（若需实时中断，需将其与执行期监测器结合）。
@@ -149,6 +173,14 @@ flowchart TD
 3. **先生成根因解释再做重规划是必要步骤**：不经失败解释直接重规划会让 LLM 陷入重复犯错（仿真纠正成功率仅 41.9% vs. 79.1%）。
 4. **适用定位为“长时程事后复盘与高层次重规划”**：若场景存在快速动态扰动或精细力控故障，应将 REFLECT 与在线约束监测（如 DoReMi）及底层力/触觉监控互补联用。
 
+## 工程实践
+
+为失败演示保留原始观测、任务指令、层级摘要和解释，对照摘要粒度对纠错方案的影响。
+
+## 推荐继续阅读
+
+- [ReKep](./paper-aff-2409-01652-rekep-spatio-temporal-reasoning-of-relational-keypoint-c.md) 对照关键点约束重规划。
+
 ## 关联页面
 
 - [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)
@@ -163,6 +195,10 @@ flowchart TD
 - [智能体机器人操作策略](../methods/agentic-manipulation-policies.md)：对照操作场景中的规划、执行与反馈接口。
 
 ## 参考来源
+
+- [可核查的官方代码归档](../../sources/repos/columbia-reflect.md)
+
+- [论文原文归档](../../sources/papers/arxiv_2306_15724.md)
 
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2306.15724v4 论文页面](https://arxiv.org/abs/2306.15724)（[PDF 原文](https://arxiv.org/pdf/2306.15724)）

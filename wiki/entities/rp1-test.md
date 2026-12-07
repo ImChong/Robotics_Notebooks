@@ -2,7 +2,7 @@
 type: entity
 tags: [humanoid, testing, reliability, hardware, test-rig, plc, fastapi, open-source, roboparty]
 status: complete
-updated: 2026-10-27
+updated: 2026-12-07
 project_id: rp1-test
 code: https://github.com/Roboparty/rp1_test
 related:
@@ -17,6 +17,8 @@ related:
 sources:
   - ../../sources/repos/rp1_test.md
 summary: "rp1_test 把 RP1 的模块老化与整机可靠性测试做成一个工程：手臂/胸腔/腿部负载三个台架与控制柜参考架构、React+FastAPI+PostgreSQL 可靠性平台（reliability_v1）、PySide6 PLC/CAN 上位机，以及 18 项整机可靠性测试方法草案；分材料许可，PLC 工程与电气施工图未提供。"
+original:
+  - ../../sources/repos/rp1_test.md
 ---
 
 # RP1 Test（模块老化与整机可靠性测试平台）
@@ -42,7 +44,7 @@ summary: "rp1_test 把 RP1 的模块老化与整机可靠性测试做成一个�
 - 它把关节模组（[ROMOMO](./romomo.md)）、整机（[RP1 Hardware](./rp1-hardware.md)）的“能不能长期用”变成可追踪的记录：每次运行关联用例 ID 与配置，经核实—归档—审批后才成为正式记录。
 - 对想做自己的整机耐久测试的团队，`test-cases/` 的结构（目的/条件/步骤/记录/通过与中止）与 [humanoid 测试流程](../concepts/humanoid-testing-workflow.md) 可直接对照。
 
-## 核心结构
+## 核心原理
 
 ```mermaid
 flowchart LR
@@ -85,6 +87,26 @@ HMI 本地保存 `telemetry/raw.csv`、`analysis/summary.json`、`analysis/repor
 | 机械应力 | 010 振动 5–55 Hz；011 冲击 150 m/s²、11 ms×18 次；017 倾倒与受控跌倒 |
 | 保护与恢复 | 012 热保护降额；013 双电池热插拔；014 电源循环与急停恢复 |
 | 动态 / 操作 | 020 动态与跑步 30 min；021 抓取搬运 60 min |
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 服务进程
+  participant A as FastAPI
+  participant L as lifespan
+  participant R as 测试路由
+  U->>A: 加载应用
+  A->>L: 运行生命周期初始化
+  U->>A: 提交测试 API 请求
+  A->>R: 经过请求上下文中间件后分派
+  R->>U: 返回结果或结构化错误
+```
+
+图描述 RP1 测试服务的启动与请求进入点，硬件动作由相应路由及底层服务负责。
+
+> 核对依据（2026-12-07）：[`Roboparty/rp1_test@3eacb00c`](https://github.com/Roboparty/rp1_test/tree/3eacb00caf1fb48421064cd7e658685676c0e4fd) 的 [`software/service/app/main.py`](https://github.com/Roboparty/rp1_test/blob/3eacb00caf1fb48421064cd7e658685676c0e4fd/software/service/app/main.py)。
 
 ## 工程实践
 

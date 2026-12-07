@@ -16,6 +16,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，核对 §3–5 的预训练、模型内优化与限制；各奖励参考与消融细节仍待复核。
+- **通读：** 未完成
+
 ## 开源边界（步骤 2.5）
 
 | 已发布 | 备注 |
@@ -27,3 +30,10 @@
 
 - 实体页：[`wiki/entities/paper-sa-2510-00406-vla-rft-vision-language-action-reinforcement-fin.md`](../../wiki/entities/paper-sa-2510-00406-vla-rft-vision-language-action-reinforcement-fin.md)
 - 列表实体：[`wiki/entities/awesome-world-models.md`](../../wiki/entities/awesome-world-models.md)
+
+## 本批核对
+
+先预训练世界模型与 VLA，再用模拟互动进行策略细化，生成误差会影响奖励可靠性。
+
+- [论文页面](https://arxiv.org/abs/2510.00406v1)
+- [论文 PDF](https://arxiv.org/pdf/2510.00406v1)

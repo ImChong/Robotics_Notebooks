@@ -16,6 +16,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，核对时序 VGGT 设计、几何评测与未来工作；长程 rollout 和新场景附录待读。
+- **通读：** 未完成
+
 ## 开源边界（步骤 2.5）
 
 | 已发布 | 备注 |
@@ -27,3 +30,10 @@
 
 - 实体页：[`wiki/entities/paper-sa-2603-12655-vggt-world-transforming-vggt-into-an-autoregress.md`](../../wiki/entities/paper-sa-2603-12655-vggt-world-transforming-vggt-into-an-autoregress.md)
 - 列表实体：[`wiki/entities/awesome-world-models.md`](../../wiki/entities/awesome-world-models.md)
+
+## 本批核对
+
+时序世界模型在几何先验的基础上扩展到自回归预测，评测要区分可见视图和未来想象。
+
+- [论文页面](https://arxiv.org/abs/2603.12655v1)
+- [论文 PDF](https://arxiv.org/pdf/2603.12655v1)

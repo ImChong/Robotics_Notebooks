@@ -19,6 +19,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，核对 §III–VI 的采集、数据规模、跨任务实验与讨论；采集标定、标注及模型附录待完整复核。
+- **通读：** 未完成
+
 ## 开源边界（步骤 2.5）
 
 | 已发布 | 备注 |
@@ -30,3 +33,10 @@
 
 - 实体页：[`wiki/entities/paper-rcl-ref-aa9c28fbf4242ea03696-droid-a-large-scale-in-the-wild-robot-manipulati.md`](../../wiki/entities/paper-rcl-ref-aa9c28fbf4242ea03696-droid-a-large-scale-in-the-wild-robot-manipulati.md)
 - 列表实体：[`wiki/entities/paper-rcl-wam-robot-learning-control-survey.md`](../../wiki/entities/paper-rcl-wam-robot-learning-control-survey.md)
+
+## 本批核对
+
+数据由标准化机械臂、相机及采集栈收集。原文列出 76k 条轨迹、86 类任务和 564 个场景，另外用多个地点的任务验证策略泛化。
+
+- [论文页面](https://arxiv.org/abs/2403.12945v2)
+- [论文 PDF](https://arxiv.org/pdf/2403.12945v2)

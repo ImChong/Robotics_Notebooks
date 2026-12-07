@@ -10,6 +10,8 @@
 - **arXiv：** <https://arxiv.org/abs/2506.15132>
 - **入库日期：** 2026-06-11
 - **一句话说明：** 列入 Paper Notebooks 阅读进度，深读笔记尚未完成；本文件为 **进度 → wiki** 溯源锚点。
+- **核对范围：** 2026-12-07，通读 arXiv:2506.15132 正文 §I–V，含 Fig. 2、Tables I–II 与 Fig. 3–8。
+- **通读：** 已完成
 
 ## 核心摘录（策展，非全文）
 
@@ -25,3 +27,10 @@
 
 - [Robot Learning Paper Notebooks · PROGRESS.md](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/papers/PROGRESS.md)
 - 论文：<https://arxiv.org/abs/2506.15132>
+
+## 本批核对
+
+PPO Actor/Critic 使用不同的观测信息，策略输出关节目标偏移。论文验证 T1 全向行走、斜坡适应、扰动恢复及 Isaac Gym、MuJoCo 和实机轨迹，测得通信往返 9–12 ms、推理低于 1 ms，并在仿真随机化 0–20 ms 的感知到执行延迟。
+
+- [论文页面](https://arxiv.org/abs/2506.15132v1)
+- [论文 PDF](https://arxiv.org/pdf/2506.15132v1)

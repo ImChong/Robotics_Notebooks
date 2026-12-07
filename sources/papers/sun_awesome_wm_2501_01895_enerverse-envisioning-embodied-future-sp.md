@@ -16,6 +16,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，核对分块预测、稀疏记忆、数据生成与策略实验；各视角与训练设置的补充细节尚未读完。
+- **通读：** 未完成
+
 ## 开源边界（步骤 2.5）
 
 | 已发布 | 备注 |
@@ -27,3 +30,10 @@
 
 - 实体页：[`wiki/entities/paper-sa-2501-01895-enerverse-envisioning-embodied-future-space-for.md`](../../wiki/entities/paper-sa-2501-01895-enerverse-envisioning-embodied-future-space-for.md)
 - 列表实体：[`wiki/entities/awesome-world-models.md`](../../wiki/entities/awesome-world-models.md)
+
+## 本批核对
+
+EnerVerse 以分块世界预测组织长程条件。EnerVerse-D 和 EnerVerse-A 分别支持数据生成与动作，公开 EnerVerse-AC 为另一实现范围。
+
+- [论文页面](https://arxiv.org/abs/2501.01895v3)
+- [论文 PDF](https://arxiv.org/pdf/2501.01895v3)

@@ -16,6 +16,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，核对推理输入、掩码与训练方案；不同平台具体动作配置与时延评测尚待全部核读。
+- **通读：** 未完成
+
 ## 开源边界（步骤 2.5）
 
 | 已发布 | 备注 |
@@ -27,3 +30,10 @@
 
 - 实体页：[`wiki/entities/paper-sa-2607-13960-gigaworld-policy-0-5-a-faster-and-stronger-wam-e.md`](../../wiki/entities/paper-sa-2607-13960-gigaworld-policy-0-5-a-faster-and-stronger-wam-e.md)
 - 列表实体：[`wiki/entities/awesome-world-models.md`](../../wiki/entities/awesome-world-models.md)
+
+## 本批核对
+
+策略使用图像、文字和本体状态预测动作，动作掩码决定哪些输出对应可执行轴。
+
+- [论文页面](https://arxiv.org/abs/2607.13960v3)
+- [论文 PDF](https://arxiv.org/pdf/2607.13960v3)

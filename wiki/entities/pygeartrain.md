@@ -2,7 +2,7 @@
 type: entity
 tags: [software, gear, cycloidal, planetary, cad, open-source, python, actuator]
 status: complete
-updated: 2026-07-25
+updated: 2026-12-07
 related:
   - ./ironless-qdd-actuator.md
   - ./cycloidal-quasi-direct-drive-actuator.md
@@ -15,6 +15,8 @@ sources:
   - ../../sources/repos/pygeartrain.md
   - ../../sources/blogs/cadenkraft_ironless_cycloidal_planetary_actuator.md
 summary: "CKraft11/pygeartrain：Python 齿轮系库（MIT）；行星/摆线等传动比符号计算、运动学可视化与齿廓 CAD 导出；Ironless QDD 用其生成可打印摆线—行星齿形。"
+original:
+  - ../../sources/repos/pygeartrain.md
 ---
 
 # pygeartrain（摆线/行星齿廓与传动比工具）
@@ -67,6 +69,25 @@ flowchart LR
 - **输入：** 齿轮系拓扑（如太阳 `s`、行星架 `c`、齿圈 `r`）与几何尺寸。
 - **输出：** 传动比公式、可视化、以及可导入 CAD 的轮廓点列。
 - **与 Ironless 的衔接：** 导出摆线叶瓣 → 赋壁厚/螺旋 → 打印 → 装入执行器中心减速模块。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 设计者
+  participant S as generate_planetary_cad.py
+  participant G as 行星组与齿形
+  participant C as 曲线导出
+  U->>S: 设定几何与传动参数
+  S->>G: 构造行星级并取得齿廓
+  S->>C: 变换到各轴向截面
+  C->>U: 写出供 CAD 使用的曲线文件
+```
+
+图覆盖行星齿轮 CAD 曲线导出。以选定模数和齿数组合解释输出。
+
+> 核对依据（2026-12-07）：[`CKraft11/pygeartrain@46077ceb`](https://github.com/CKraft11/pygeartrain/tree/46077ceba5885734f30e85e366a5cbd7ef6ce5ef) 的 [`generate_planetary_cad.py`](https://github.com/CKraft11/pygeartrain/blob/46077ceba5885734f30e85e366a5cbd7ef6ce5ef/generate_planetary_cad.py)、[`pygeartrain/planetary.py`](https://github.com/CKraft11/pygeartrain/blob/46077ceba5885734f30e85e366a5cbd7ef6ce5ef/pygeartrain/planetary.py)。
 
 ## 工程实践
 

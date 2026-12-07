@@ -15,6 +15,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，核对 §3–5 的像素映射、数字识别和 LineMod 评测；补充材料的各组架构和参数暂未完整核读。
+- **通读：** 未完成
+
 ## 开源边界（步骤 2.5）
 
 | 已发布 | 备注 |
@@ -26,3 +29,10 @@
 
 - 实体页：[`wiki/entities/paper-as-040-unsupervised-pixel-level-domain-adaptation-with.md`](../../wiki/entities/paper-as-040-unsupervised-pixel-level-domain-adaptation-with.md)
 - 列表实体：[`wiki/entities/awesome-sim2real.md`](../../wiki/entities/awesome-sim2real.md)
+
+## 本批核对
+
+PixelDA 在无标注目标域中借助生成器改善源图像，并用任务损失和前景内容约束保持标签语义。
+
+- [论文页面](https://arxiv.org/abs/1612.05424v2)
+- [论文 PDF](https://arxiv.org/pdf/1612.05424v2)

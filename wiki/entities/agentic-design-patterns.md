@@ -9,7 +9,7 @@ tags:
   - evaluation
   - safety
 status: complete
-updated: 2026-10-17
+updated: 2026-12-07
 project: https://link.springer.com/book/10.1007/978-3-032-01402-3
 code: https://github.com/evoiz/Agentic-Design-Patterns
 related:
@@ -20,6 +20,8 @@ sources:
   - ../../sources/sites/agentic-design-patterns.md
   - ../../sources/repos/agentic-design-patterns.md
 summary: "Antonio Gullí 的实践型智能体设计模式书，以 21 章和 7 个附录覆盖从提示链、路由、工具与规划到多智能体、RAG、安全及评测；可用于建立设计词汇与运行示例，但不是统一框架或比较基准，截图所示仓库的许可与官方关系仍需谨慎核验。"
+original:
+  - ../../sources/repos/agentic-design-patterns.md
 ---
 
 # Agentic Design Patterns：智能体设计模式实践指南
@@ -44,7 +46,7 @@ Antonio Gullí 的 *Agentic Design Patterns: A Hands-On Guide to Building Intell
 - **例子可供上手：** GitHub 配套仓库按章节提供 notebook，多种框架实现有助于观察相似模式如何落在不同 SDK；它更像教程和模式目录，不是生产框架。
 - **与机器人 agent 有交集：** 任务分解、工具调用、记忆、RAG、多 agent 协作、guardrail 与评测都可映射到机器人任务级规划及系统外围。它不覆盖机器人运动学、实时控制或安全控制器的设计。
 
-## 核心结构
+## 核心原理
 
 | 书中部分 | 主题 | 阅读时关注的问题 |
 |----------|------|------------------|
@@ -55,6 +57,25 @@ Antonio Gullí 的 *Agentic Design Patterns: A Hands-On Guide to Building Intell
 | 附录（A–G） | 提示技巧、GUI 到现实环境、框架、AgentSpace、CLI、推理引擎、coding agents | 将模式映射到具体工具、交互界面和代码助手场景 |
 
 模式之间应按任务约束组合，而不是全部叠加。例如，一个研究 agent 可先路由任务，再检索资料并调用工具，最后以独立 grader 检查输出；若关键操作会改变外部状态，则需在执行前加入确认与失败回滚。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 读者
+  participant N as 反思 notebook
+  participant G as 生成步骤
+  participant R as 反思步骤
+  U->>N: 运行课节示例
+  N->>G: 请求初稿
+  N->>R: 收集对已有草稿的反馈
+  N->>G: 带反馈重写直至达到停止条件
+```
+
+图选用第 4 章反思示例。它是单独课节的运行路径。
+
+> 核对依据（2026-12-07）：[`evoiz/Agentic-Design-Patterns@e11e6fbd`](https://github.com/evoiz/Agentic-Design-Patterns/tree/e11e6fbd9d3d1d747edbf1f151d32f58480b55fc) 的 [`chapter_notebooks/Chapter_04_Reflection_(Iterative_Loop).ipynb`](https://github.com/evoiz/Agentic-Design-Patterns/blob/e11e6fbd9d3d1d747edbf1f151d32f58480b55fc/chapter_notebooks/Chapter_04_Reflection_%28Iterative_Loop%29.ipynb)。
 
 ## 工程实践
 

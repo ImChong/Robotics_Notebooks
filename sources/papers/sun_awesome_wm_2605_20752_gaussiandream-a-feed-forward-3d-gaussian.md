@@ -16,6 +16,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，核对高斯世界模型与公开训练入口；几何/策略损失细节与各机器人设置未完整核读。
+- **通读：** 未完成
+
 ## 开源边界（步骤 2.5）
 
 | 已发布 | 备注 |
@@ -27,3 +30,10 @@
 
 - 实体页：[`wiki/entities/paper-sa-2605-20752-gaussiandream-a-feed-forward-3d-gaussian-world-m.md`](../../wiki/entities/paper-sa-2605-20752-gaussiandream-a-feed-forward-3d-gaussian-world-m.md)
 - 列表实体：[`wiki/entities/awesome-world-models.md`](../../wiki/entities/awesome-world-models.md)
+
+## 本批核对
+
+前馈 3D 高斯表征组织可渲染场景与动作预测，训练应锁定初始权重和数据集。
+
+- [论文页面](https://arxiv.org/abs/2605.20752v2)
+- [论文 PDF](https://arxiv.org/pdf/2605.20752v2)

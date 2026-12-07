@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 arxiv: "2606.03159"
 venue: "arXiv 2026"
 summary: "NVIDIA's real‑time generative world model for closed‑loop autonomous driving simulation, with an action‑conditioned generative world model at its core, fine‑tuned on Cosmos for mid‑ and post‑training."
@@ -17,6 +17,9 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2606_03159_nvidia-omnidreams-real-time-generative-w.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+  - ../../sources/repos/nv-tlabs-omni-dreams.md
+original:
+  - ../../sources/papers/sun_awesome_wm_2606_03159_nvidia-omnidreams-real-time-generative-w.md
 ---
 
 # NVIDIA OmniDreams
@@ -105,10 +108,36 @@ NVIDIA's real‑time generative world model for closed‑loop autonomous driving
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 训练调用者
+  participant S as OmniDreams train.py
+  participant C as Cosmos train main
+  participant R as 训练配置
+  U->>S: 启动后训练
+  S->>C: 委托 Cosmos 训练入口
+  C->>R: 按后训练配置执行
+```
+
+图覆盖 NVIDIA OmniDreams 的 post-training 包装入口。交互式 driving 使用独立入口。
+
+> 核对依据（2026-12-07）：[`nv-tlabs/omni-dreams@50f36212`](https://github.com/nv-tlabs/omni-dreams/tree/50f36212c03012a85f12fe3b33e9deb23c8da749) 的 [`post-training/scripts/train.py`](https://github.com/nv-tlabs/omni-dreams/blob/50f36212c03012a85f12fe3b33e9deb23c8da749/post-training/scripts/train.py)、[`README.md`](https://github.com/nv-tlabs/omni-dreams/blob/50f36212c03012a85f12fe3b33e9deb23c8da749/README.md)。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 工程实践
+
+区分交互推理和后训练，吞吐随分辨率、设备数、解码与运行延迟一同记录。
+
+## 局限
+
+实时性依赖指定硬件和采样条件。更大分辨率与更长上下文需要重新测量。
 
 ## 关联页面
 
@@ -117,6 +146,8 @@ NVIDIA's real‑time generative world model for closed‑loop autonomous driving
 - 方法/任务：[generative-world-models.md](../methods/generative-world-models.md)、[manipulation.md](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [可核查的官方代码归档](../../sources/repos/nv-tlabs-omni-dreams.md)
 
 - [`sources/papers/sun_awesome_wm_2606_03159_nvidia-omnidreams-real-time-generative-w.md`](../../sources/papers/sun_awesome_wm_2606_03159_nvidia-omnidreams-real-time-generative-w.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_wm_catalog.md`](../../sources/papers/sun_awesome_wm_catalog.md) — 列表总表

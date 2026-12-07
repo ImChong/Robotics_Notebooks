@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, world-models, shenlan-survey, open-source, bytedance]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-07
 arxiv: "2312.13139"
 venue: ICLR 2024
 summary: "GPT 风格端到端预测动作+未来图像；大规模视频预训练后机器人微调。"
@@ -19,6 +19,8 @@ sources:
   - ../../sources/blogs/wechat_shenlan_world_models_15_open_source_2026.md
   - ../../sources/repos/gr-1.md
   - ../../sources/repos/paper_shenlan_wm_09_gr1.md
+original:
+  - ../../sources/papers/shenlan_wm_survey_09_gr1.md
 ---
 
 # GR-1
@@ -97,6 +99,28 @@ Ego4D（>3,500 小时，取 3s 片段）视频生成式预训练，再在机器�
 - 训练配方是「大规模视频预训练 → 机器人数据微调」，因此效果高度取决于预训练视频域与下游操控域的匹配程度。
 - 本页为 [世界模型 15 项目地图](../overview/world-models-15-open-source-technology-map.md) **路线 02** 的清单索引条目（ICLR 2024，引用 358）；引用量与下游增益无线性关系，量化指标以原文为准。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 实验调用者
+  participant E as evaluate_calvin.py
+  participant G as GR1CalvinEvaluation
+  participant C as CALVIN 环境
+  participant O as 任务 oracle
+  U->>E: 配置模型和数据集
+  E->>C: 恢复当前子任务初始状态
+  E->>G: 传入观测和语言条件
+  G->>E: 返回动作
+  E->>C: 步进环境
+  E->>O: 判定子任务完成
+```
+
+图覆盖 GR-1 的 CALVIN 评估。与论文对比分数时应锁定数据拆分和任务序列。
+
+> 核对依据（2026-12-07）：[`bytedance/GR-1@4a2e956b`](https://github.com/bytedance/GR-1/tree/4a2e956bb497586d82489eb4c98b27fb82b5ff47) 的 [`evaluate_calvin.py`](https://github.com/bytedance/GR-1/blob/4a2e956bb497586d82489eb4c98b27fb82b5ff47/evaluate_calvin.py)、[`evaluation/calvin_evaluation.py`](https://github.com/bytedance/GR-1/blob/4a2e956bb497586d82489eb4c98b27fb82b5ff47/evaluation/calvin_evaluation.py)。
+
 ## 常见误区
 
 1. 开源 WM 项目的引用量与 **控制一致性/下游任务增益** 无简单线性关系；复现前需核对 License 与权重。
@@ -111,6 +135,14 @@ Ego4D（>3,500 小时，取 3s 片段）视频生成式预训练，再在机器�
 - 路线 hub：[world-models-route-02-joint.md](../overview/world-models-route-02-joint.md)
 - 总地图：[world-models-15-open-source-technology-map.md](../overview/world-models-15-open-source-technology-map.md)
 - 原始 source：[shenlan_wm_survey_09_gr1.md](../../sources/papers/shenlan_wm_survey_09_gr1.md)
+
+## 工程实践
+
+统一 CALVIN split 与序列初态，保留多步完成率。真机结果按独立的传感器及任务设置记录。
+
+## 局限
+
+论文中的 CALVIN 和真机实验各有条件。按论文身份识别 GR-1，避免和同名项目混用。
 
 ## 关联页面
 

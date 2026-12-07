@@ -16,6 +16,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，核对实时交互主线与后训练入口；运行延迟测量和长窗口实验细节待核读。
+- **通读：** 未完成
+
 ## 开源边界（步骤 2.5）
 
 | 已发布 | 备注 |
@@ -27,3 +30,10 @@
 
 - 实体页：[`wiki/entities/paper-sa-2606-03159-nvidia-omnidreams-real-time-generative-world-mod.md`](../../wiki/entities/paper-sa-2606-03159-nvidia-omnidreams-real-time-generative-world-mod.md)
 - 列表实体：[`wiki/entities/awesome-world-models.md`](../../wiki/entities/awesome-world-models.md)
+
+## 本批核对
+
+训练包装器依赖 Cosmos 组件，官方区分 driving 推理与使用新任务数据的 post-training。
+
+- [论文页面](https://arxiv.org/abs/2606.03159v4)
+- [论文 PDF](https://arxiv.org/pdf/2606.03159v4)

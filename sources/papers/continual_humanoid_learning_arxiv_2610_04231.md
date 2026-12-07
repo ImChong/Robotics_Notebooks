@@ -7,6 +7,8 @@
 - **作者：** Zhewen He, Hao Huang, Geeta Chandra Raju Bethala, Chong Yu, Tao Chen, Anthony Tzes, Yi Fang
 - **机构：** NYU Abu Dhabi；Fudan University
 - **论文类型：** arXiv preprint，2026-10-03
+- **核对范围：** 2026-12-07，通读 arXiv:2610.04231 正文 §1–5、附录 A/B 与训练和评估表格。
+- **通读：** 已完成
 
 ## 方法摘录
 
@@ -24,3 +26,10 @@ Similarity-guided linear-rank variant：AA=0.945、AIA=0.964、FWT=0.125；论�
 - 参数隔离不代表容量恒定；PNN 列/连接仍随任务增加。
 - 实机为动作跟踪部署，不是开放场景自主持续学习。
 - 代码托管于匿名项目页；复现步骤与授权以该页实际说明为准。
+
+## 本批核对
+
+任务增量设定提供任务 ID，PNN 冻结已学列。DTW 与两层最优传输度量相似性并分配 LoRA 容量。连续教师到连续学生的 Isaac Gym→MuJoCo 成功率为 96.13%，G1 结果为硬件演示。
+
+- [论文页面](https://arxiv.org/abs/2610.04231v2)
+- [论文 PDF](https://arxiv.org/pdf/2610.04231v2)

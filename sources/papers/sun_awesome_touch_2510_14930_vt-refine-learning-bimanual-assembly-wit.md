@@ -16,6 +16,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，通读 arXiv:2510.14930v2 正文 §1–7 与附录 A–D。
+- **通读：** 已完成
+
 ## 开源边界（步骤 2.5）
 
 | 已发布 | 备注 |
@@ -27,3 +30,10 @@
 
 - 实体页：[`wiki/entities/paper-sa-2510-14930-vt-refine-learning-bimanual-assembly-with-visuo.md`](../../wiki/entities/paper-sa-2510-14930-vt-refine-learning-bimanual-assembly-with-visuo.md)
 - 列表实体：[`wiki/entities/awesome-touch.md`](../../wiki/entities/awesome-touch.md)
+
+## 本批核对
+
+FlexiTac 的 12 × 32 阵列经 Kelvin–Voigt 法向接触标定，触点投到相机框架后与深度点云融合。30 个示范用于预训练；仿真微调用 DPPO，最终回到真机评价。剪切测量、可变形对象和手工标定仍有限制。
+
+- [论文页面](https://arxiv.org/abs/2510.14930v2)
+- [论文 PDF](https://arxiv.org/pdf/2510.14930v2)

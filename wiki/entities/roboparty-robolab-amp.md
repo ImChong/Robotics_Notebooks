@@ -6,7 +6,7 @@ code_scope: robolab/tasks/manager_based/amp
 project_distinction: "RP1 总览 README 的 Demo 表把 AMP 列为独立子项目：它拥有自己的任务 ID（RP1-AMP、RPO-AMP）、速度命令 + 判别器观测、AMP 动作库（data/motions/*_amp）与 PPOAMP 配置，与同仓的 BeyondMimic（逐帧跟踪参考动作）和 Parkour（深度感知地形）目标、奖励和算法配置均不同。"
 tags: [humanoid, locomotion, amp, adversarial-motion-prior, isaac-lab, rsl-rl, open-source, roboparty]
 status: complete
-updated: 2026-10-27
+updated: 2026-12-07
 related:
   - ./roboparty-rp1.md
   - ./roboparty.md
@@ -23,9 +23,13 @@ related:
 sources:
   - ../../sources/repos/roboparty_robolab.md
 summary: "robolab 的 AMP 任务：用 PPO + AMP 判别器让 RP1（24DOF）/RPO（23 关节）在速度命令下行走，风格奖励来自 data/motions 里的人类动作片段；RP1-AMP 的判别器输入为 3 步历史的角速度、关节位置/速度与 4 个关键体位置。"
+original:
+  - ../../sources/repos/roboparty_robolab.md
 ---
 
 # robolab · AMP（RP1 / RPO 对抗运动先验行走）
+
+## 一句话定义
 
 **一句话定义：** `Roboparty/robolab` 里 `robolab/tasks/manager_based/amp` 这一组 Isaac Lab 任务，用对抗运动先验（AMP）让 RP1 和 RPO 人形在速度命令下行走，风格由 `data/motions/` 的人类动作片段通过判别器施加。
 
@@ -109,6 +113,26 @@ flowchart LR
 
 判别器学习率 1e-4、梯度惩罚 10、缓冲区 100（RP1 配置，`RslRlAmpCfg`）。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 训练调用者
+  participant T as RSL-RL train.py
+  participant A as AMP 任务注册
+  participant E as 向量环境
+  participant R as 训练 runner
+  U->>T: 选择 RP1_24DoF-AMP
+  T->>A: 解析任务与 agent 配置
+  T->>E: 创建对应环境
+  T->>R: 启动 runner 从该环境学习
+```
+
+图覆盖 AMP 的 Gymnasium 任务注册与训练入口，以 RP1 24DoF 为例。
+
+> 核对依据（2026-12-07）：[`Roboparty/robolab@3b165768`](https://github.com/Roboparty/robolab/tree/3b16576801d0aa0529e79a29cf2c9a72b3e03c76) 的 [`scripts/rsl_rl/train.py`](https://github.com/Roboparty/robolab/blob/3b16576801d0aa0529e79a29cf2c9a72b3e03c76/scripts/rsl_rl/train.py)、[`robolab/tasks/manager_based/amp/__init__.py`](https://github.com/Roboparty/robolab/blob/3b16576801d0aa0529e79a29cf2c9a72b3e03c76/robolab/tasks/manager_based/amp/__init__.py)。
+
 ## 工程实践
 
 **开源状态核查（2026-10-27）：** 已开源。任务、动作库和训练入口都在仓库内；但仓库无 README，机器人 URDF/MJCF 在未初始化的子模块里（`rp1_description`、`rpo_description`），需自行拉取，细节见[归档](../../sources/repos/roboparty_robolab.md)。
@@ -119,8 +143,8 @@ python scripts/tools/hhtools/convert_motion.py --robot rp1 \
   -f <hhtools_export.pkl> -o data/motions/rp1_amp/<name>.pkl --loop clamp
 
 # 2) 训练 / 回放：入口脚本为 scripts/rsl_rl/{train,play}.py，任务 ID 来自 gym.register
-python scripts/rsl_rl/train.py --task RP1-AMP
-python scripts/rsl_rl/play.py  --task RP1-AMP-Play
+python scripts/rsl_rl/train.py --task RP1_24DoF-AMP
+python scripts/rsl_rl/play.py  --task RP1_24DoF-AMP-Play
 ```
 
 - 第 2 步里 `--task` 之外的参数（无头、环境数、检查点等）由 Isaac Lab 的 `isaaclab_rl.entrypoints` 解析，**本仓库内没有说明文档，具体选项以所装 Isaac Lab 版本为准（未在本次核查中运行）**。

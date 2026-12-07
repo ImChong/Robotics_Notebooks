@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-07
 arxiv: "2603.24581"
 venue: "arXiv 2026"
 summary: "Latent world action modeling for trajectory planning via spatial-aware and dynamic-aware latent representations."
@@ -18,6 +18,9 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2603_24581_latent-wam-latent-world-action-modeling.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+  - ../../sources/repos/yukki555-latent-wam.md
+original:
+  - ../../sources/papers/sun_awesome_wm_2603_24581_latent-wam-latent-world-action-modeling.md
 ---
 
 # Latent-WAM
@@ -98,10 +101,35 @@ Latent world action modeling for trajectory planning via spatial-aware and dynam
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 实验调用者
+  participant S as 评测启动脚本
+  participant P as evaluate_latent_wam_epdms_parallel.py
+  U->>S: 提供 checkpoint 与 NAVSIM 数据根目录
+  S->>S: 解析缓存、设备和 worker 参数
+  S->>P: exec 启动并行 EPDMS 评测并指定输出 CSV
+```
+
+图覆盖官方 NAVSIM 并行评测的 Shell 启动器，默认输出 navtest 分数 CSV。
+
+> 核对依据（2026-12-07）：[`yukki555/Latent-WAM@504508a7`](https://github.com/yukki555/Latent-WAM/tree/504508a73e92f846a099fae11bcfd97d41278d55) 的 [`scripts/evaluation/run_latent_wam_epdms_parallel.sh`](https://github.com/yukki555/Latent-WAM/blob/504508a73e92f846a099fae11bcfd97d41278d55/scripts/evaluation/run_latent_wam_epdms_parallel.sh)。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 工程实践
+
+NAVSIM 评估需要兼容 checkpoint、传感器数据与指标缓存，保留 EPDMS 输出用于复核。
+
+## 局限
+
+压缩未来表征时应分别评估空间信息损失和动作性能，同时对照不同场景的推理时延。
 
 ## 关联页面
 
@@ -112,6 +140,8 @@ Latent world action modeling for trajectory planning via spatial-aware and dynam
 - 深度对照：[MM-Future](./paper-mm-future.md) — 同为驾驶 WAM；强调 **多假设 scene–action 对** 与配对未来打分（HUGSIM 表直接对比 Latent-WAM）
 
 ## 参考来源
+
+- [可核查的官方代码归档](../../sources/repos/yukki555-latent-wam.md)
 
 - [`sources/papers/sun_awesome_wm_2603_24581_latent-wam-latent-world-action-modeling.md`](../../sources/papers/sun_awesome_wm_2603_24581_latent-wam-latent-world-action-modeling.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_wm_catalog.md`](../../sources/papers/sun_awesome_wm_catalog.md) — 列表总表

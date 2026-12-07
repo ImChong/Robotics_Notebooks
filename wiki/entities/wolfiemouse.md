@@ -2,7 +2,7 @@
 type: entity
 tags: [repo, micromouse, stm32, pcb, competition, embedded, ieee, open-source]
 status: complete
-updated: 2026-11-16
+updated: 2026-12-07
 related:
   - ../concepts/micromouse.md
   - ./ukmarsbot.md
@@ -73,6 +73,25 @@ flowchart TB
 | `doc/` | What-is-Micromouse、Get-started |
 
 硬件基本布局灵感来自 Green Ye 的 [Project Futura](http://micromouseusa.com/?page_id=1342)。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 调用者
+  participant M as main
+  participant S as SimulMouse
+  participant O as 迷宫 I/O
+  U->>M: 运行模拟求解器
+  M->>O: 读取迷宫输入
+  M->>S: 创建虚拟小车并运行训练或求解循环
+  S->>O: 保存得到的迷宫文件
+```
+
+图覆盖 WolfieMouse 的迷宫求解模拟程序。运行入口由编译时迷宫文件配置决定。
+
+> 核对依据（2026-12-07）：[`kbumsik/WolfieMouse@1fc1053c`](https://github.com/kbumsik/WolfieMouse/tree/1fc1053c20261bdbe2bb2a9c781c14dc135a1002) 的 [`simulation/project_maze_solver/main.cc`](https://github.com/kbumsik/WolfieMouse/blob/1fc1053c20261bdbe2bb2a9c781c14dc135a1002/simulation/project_maze_solver/main.cc)。
 
 ## 工程实践
 

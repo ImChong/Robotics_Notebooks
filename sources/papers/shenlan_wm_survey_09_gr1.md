@@ -11,6 +11,8 @@
 - **索引来源：** [wechat_shenlan_world_models_15_open_source_2026.md](../blogs/wechat_shenlan_world_models_15_open_source_2026.md)（<https://mp.weixin.qq.com/s/KZT8sI4n7GvHWyM20wN3gg>）
 - **入库日期：** 2026-06-03
 - **一句话说明：** GPT 风格端到端预测动作+未来图像；大规模视频预训练后机器人微调。
+- **核对范围：** 2026-12-07，核对 CALVIN、真机验证与视频预测部分；各成功率、细粒度消融及真机参数尚未核读完。
+- **通读：** 未完成
 
 ## 核心摘录（策展，非全文）
 
@@ -27,3 +29,10 @@
 
 - 论文：<https://arxiv.org/abs/2312.13139>
 - 微信公众号编译：[wechat_shenlan_world_models_15_open_source_2026.md](../blogs/wechat_shenlan_world_models_15_open_source_2026.md)
+
+## 本批核对
+
+视频先验支持对未来观察与动作的学习，CALVIN 采用语言指令、环境初态和任务判决器计算多步指标。
+
+- [论文页面](https://arxiv.org/abs/2312.13139v2)
+- [论文 PDF](https://arxiv.org/pdf/2312.13139v2)

@@ -2,7 +2,7 @@
 type: entity
 tags: [robotis, physical-ai, lerobot, ros2, behavior-tree, teleoperation, open-source]
 status: complete
-updated: 2026-09-05
+updated: 2026-12-07
 summary: "ROBOTIS physical_ai_tools：LeRobot + ROS 2 的 Physical AI 开发界面，含 physical_ai_server、physical_ai_bt 宏动作与 Docker；对接 AI Worker 与 cyclo_lab Sim2Real。"
 related:
   - ./robotis.md
@@ -14,6 +14,8 @@ related:
   - ../tasks/teleoperation.md
   - ../queries/vla-deployment-guide.md
 sources:
+  - ../../sources/repos/physical_ai_tools.md
+original:
   - ../../sources/repos/physical_ai_tools.md
 ---
 
@@ -59,6 +61,25 @@ flowchart LR
   LR --> INF[策略推理]
   INF --> AW
 ```
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 操作者
+  participant A as Physical AI Manager
+  participant S as DatasetSelector
+  participant R as 数据集状态
+  U->>A: 进入数据集功能
+  A->>S: 挂载数据集选择视图
+  U->>S: 指定数据集或文件
+  S->>R: 更新数据集选择与加载状态
+```
+
+图覆盖 Physical AI Manager 的数据集选择入口。具体数据源与模型训练入口分开配置。
+
+> 核对依据（2026-12-07）：[`ROBOTIS-GIT/physical_ai_tools@83f8261e`](https://github.com/ROBOTIS-GIT/physical_ai_tools/tree/83f8261e46b70884e4bbb692108d48f7fb36ca40) 的 [`physical_ai_manager/src/App.js`](https://github.com/ROBOTIS-GIT/physical_ai_tools/blob/83f8261e46b70884e4bbb692108d48f7fb36ca40/physical_ai_manager/src/App.js)、[`physical_ai_manager/src/components/DatasetSelector.js`](https://github.com/ROBOTIS-GIT/physical_ai_tools/blob/83f8261e46b70884e4bbb692108d48f7fb36ca40/physical_ai_manager/src/components/DatasetSelector.js)。
 
 ## 工程实践
 

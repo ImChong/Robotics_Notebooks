@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-11-10
+updated: 2026-12-07
 venue: "NeurIPS 2024 Datasets and Benchmarks Track"
 summary: "RCL Awesome WAM 清单收录（Benchmarks & simulators）；细节以原文 PDF / 项目页为准。"
 related:
@@ -16,6 +16,9 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_ref_e25271fa6f028e5611cf_navsim-data-driven-non-reactive-autonomo.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+  - ../../sources/repos/navsim.md
+original:
+  - ../../sources/papers/rcl_awesome_wam_ref_e25271fa6f028e5611cf_navsim-data-driven-non-reactive-autonomo.md
 ---
 
 # NAVSIM
@@ -116,10 +119,39 @@ flowchart LR
 - **边界与局限**：非反应式假设无法评估长时域交互与误差累积，被追尾不判责导致后向感知权重偏低，且未覆盖红绿灯/停车牌等交通规则；开发时建议与 CARLA 等全反应式闭环仿真器互补使用。
 - **开源状态**：官方代码与评测套件已开源（<https://github.com/autonomousvision/navsim>），Leaderboard 1.1 托管于 HuggingFace。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 评测调用者
+  participant H as Shell 与 Hydra
+  participant D as SceneLoader 和 MetricCacheLoader
+  participant A as 规划 Agent
+  participant P as PDMScorer 与 PDMSimulator
+  U->>H: 选择 Agent 及数据拆分
+  H->>D: 加载驾驶场景和指标缓存
+  H->>A: 计算候选轨迹
+  H->>P: 传入轨迹和场景指标
+  P->>H: 汇总评分结果
+```
+
+图覆盖 NAVSIM 官方 PDM 评分入口。分数依赖使用的 split、agent 和 metric cache。
+
+> 核对依据（2026-12-07）：[`autonomousvision/navsim@0a380a90`](https://github.com/autonomousvision/navsim/tree/0a380a9063d7162ec93d0f51e9990ebac585f720) 的 [`scripts/evaluation/run_transfuser_pdm_score_evaluation.sh`](https://github.com/autonomousvision/navsim/blob/0a380a9063d7162ec93d0f51e9990ebac585f720/scripts/evaluation/run_transfuser_pdm_score_evaluation.sh)、[`navsim/planning/script/run_pdm_score.py`](https://github.com/autonomousvision/navsim/blob/0a380a9063d7162ec93d0f51e9990ebac585f720/navsim/planning/script/run_pdm_score.py)。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 工程实践
+
+固定 NAVSIM 版本和缓存构建协议。保存 agent、split 和 PDM 细项用于诊断。
+
+## 局限
+
+周围交通体保持记录轨迹，依赖响应与交互的场景仍需反应式评测。
 
 ## 关联页面
 
@@ -129,6 +161,8 @@ flowchart LR
 - 下游基准：[PlanContext](paper-plancontext.md) — 在 NAVSIM navtest 场景上固定观测、切换导航意图，评测上下文驾驶决策（arXiv:2611.03067）
 
 ## 参考来源
+
+- [可核查的官方代码归档](../../sources/repos/navsim.md)
 
 - [`sources/papers/rcl_awesome_wam_ref_e25271fa6f028e5611cf_navsim-data-driven-non-reactive-autonomo.md`](../../sources/papers/rcl_awesome_wam_ref_e25271fa6f028e5611cf_navsim-data-driven-non-reactive-autonomo.md) — 本条目策展摘录
 - [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — 列表总表

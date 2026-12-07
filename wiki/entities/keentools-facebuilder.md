@@ -2,7 +2,7 @@
 type: entity
 tags: [software, dcc, digital-human, character-animation, blender, metahuman, photogrammetry, keentools]
 status: complete
-updated: 2026-09-24
+updated: 2026-12-07
 related:
   - ./blender.md
   - ./metahuman.md
@@ -15,9 +15,13 @@ sources:
   - ../../sources/sites/keentools-fbb-metahuman.md
   - ../../sources/repos/keentools-blender.md
 summary: "KeenTools FaceBuilder for Blender 是用少图/单图在 Blender 内构建写实 3D 头部的商业插件：add-on 层 GPLv3 开源，核心重建在闭源 Core Library；支持 MH texture 导出并对接 MetaHuman Mesh to MetaHuman 五步法。"
+original:
+  - ../../sources/repos/keentools-blender.md
 ---
 
 # KeenTools FaceBuilder for Blender
+
+## 一句话定义
 
 **KeenTools FaceBuilder for Blender** 是 **KeenTools** 的 **Blender 插件**：从 **少量照片**（或非中性表情图像）在 DCC 内构建 **写实 3D 头部**，提供自动对齐、实时雕刻预览、多视角纹理融合与 LOD 导出；并可输出 **MetaHuman 兼容 MH texture**、**ARKit FACS blendshape** 与 **FaceTracker** 面部表演。在机器人研究与工程中，它更常出现在 **人类化身外观、遥操作界面、演示级数字孪生** 链路上，而非替代 [MuJoCo](./mujoco.md) / [Isaac Lab](./isaac-gym-isaac-lab.md) 等控制级仿真后端。
 
@@ -32,14 +36,14 @@ summary: "KeenTools FaceBuilder for Blender 是用少图/单图在 Blender 内�
 | MoCap | Motion Capture | 动作捕捉；FaceTracker 用参考视频驱动匹配头部几何 |
 | ARKit | Apple ARKit | Apple 面部跟踪标准；Live Link Face 等工具兼容 |
 
-## 为什么对机器人栈重要
+## 为什么重要（对机器人栈）
 
 1. **低成本人类外观入口**：遥操作、人机协作演示、具身 AI 宣传片中常需 **可信 operator / 人类参考外观**；FaceBuilder 用 **4–8 张手机照片** 即可在 [Blender](./blender.md) 内得到写实头部，比完整身体扫描或手工雕刻快一个数量级。
 2. **Blender → MetaHuman 官方捷径**：通过 **MH texture** + **Mesh to MetaHuman**，把面部身份与皮肤细节（痣、疤痕等）迁入 [MetaHuman](./metahuman.md) 拓扑，再进入 UE 渲染与 Animator 表演管线——适合 **引擎内高保真人类化身**，但仍与机器人 **URDF/MJCF** 关节空间分离。
 3. **面部表演与 Live Link 生态**：内置 **51 FACS blendshape** 与 **Live Link Face** 支持，可与 MetaHuman Capture 等 **面部 MoCap** 工具类比；输出服务 **视觉可信度**，不宜直接当作辨识级真机参考。
 4. **DCC 枢纽定位**：与 [Mixamo](./mixamo.md)（在线角色库）、[Generative Motion Rig](./generative-motion-rig.md)（Blender 生成式动画插件）并列，FaceBuilder 专注 **头部 photogrammetry 式重建**；三者可在同一 Blender 场景中串联，但许可与开源边界各不相同。
 
-## 核心结构 / 机制
+## 核心原理
 
 ### 1）双层软件架构
 
@@ -94,6 +98,25 @@ flowchart LR
 | **GeoTracker for Blender** | 实拍镜头 CGI 跟踪合成 |
 | **Character Creator 4** | 一键导出 Reallusion CC4 |
 | **FACS blendshape** | 51 个 ARKit 兼容形变，可接 Live Link Face |
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as Blender 用户
+  participant O as FB_OT_SelectHead
+  participant S as FaceBuilder settings
+  participant C as Blender 上下文
+  U->>O: 触发选取头部操作
+  O->>S: 校验目标索引并更新活动头部
+  O->>C: 选择相应场景对象
+  O->>U: 完成操作
+```
+
+图覆盖 Blender 侧公开的选取头部操作。FaceBuilder 的私有求解内核不在绑定代码里。
+
+> 核对依据（2026-12-07）：[`KeenTools/keentools-blender@431d60a3`](https://github.com/KeenTools/keentools-blender/tree/431d60a3c93fd1dade998f22a58af18f418b7e17) 的 [`keentools/facebuilder/main_operator.py`](https://github.com/KeenTools/keentools-blender/blob/431d60a3c93fd1dade998f22a58af18f418b7e17/keentools/facebuilder/main_operator.py)。
 
 ## 工程实践
 

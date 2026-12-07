@@ -2,7 +2,7 @@
 type: entity
 tags: [repo, humanoid, motion-retargeting, loco-manipulation, trajectory-optimization, mujoco, hydra, unitree-g1, atarilab]
 status: complete
-updated: 2026-06-17
+updated: 2026-12-07
 summary: "Atarilab/sbto 是 DynaRetarget（arXiv:2602.06827）SBTO 优化器官方实现：Hydra + MuJoCo CEM 采样，把 OmniRetarget kinematic 参考 refinement 为动力学可行 G1–物体轨迹。"
 related:
   - ../methods/dynaretarget-sbto-motion-retargeting.md
@@ -16,9 +16,14 @@ related:
 sources:
   - ../../sources/repos/sbto.md
   - ../../sources/papers/dynaretarget_arxiv_2602_06827.md
+original:
+  - ../../sources/papers/dynaretarget_arxiv_2602_06827.md
+  - ../../sources/repos/sbto.md
 ---
 
 # sbto（DynaRetarget SBTO 官方实现）
+
+## 一句话定义
 
 **sbto**（<https://github.com/Atarilab/sbto>，MIT）是 [DynaRetarget](./paper-notebook-dynaretarget-dynamically-feasible-retargeting-us.md) 论文中 **SBTO**（Sampling-Based Trajectory Optimization）的 **官方开源实现**。它在 **MuJoCo** 里对 **PD 目标 knot** 做 **CEM 采样优化**，把 [OmniRetarget](./paper-hrl-stack-03-omniretarget.md) 等 **kinematic 参考** refinement 为 **动力学可行** 的 G1–物体轨迹；算法背景见 [DynaRetarget / SBTO 方法页](../methods/dynaretarget-sbto-motion-retargeting.md)。
 
@@ -82,13 +87,36 @@ flowchart LR
   end
 ```
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 命令行
+  participant H as Hydra main
+  participant O as 优化入口
+  participant J as 代价函数
+  U->>H: 提供选定的优化配置
+  H->>O: 启动配置指定的优化流程
+  O->>J: 按 shooting 模式计算或梯度化代价
+  J->>O: 返回轨迹目标
+```
+
+图适用于 SBTO 的轨迹优化入口。对比 shooting 方式时应保留配置及各项代价权重。
+
+> 核对依据（2026-12-07）：[`Atarilab/sbto@cbed4ede`](https://github.com/Atarilab/sbto/tree/cbed4ede80d16657585f93b2158fffbb3de9c33e) 的 [`sbto/main.py`](https://github.com/Atarilab/sbto/blob/cbed4ede80d16657585f93b2158fffbb3de9c33e/sbto/main.py)、[`sbto/run/optimize.py`](https://github.com/Atarilab/sbto/blob/cbed4ede80d16657585f93b2158fffbb3de9c33e/sbto/run/optimize.py)。
+
 ## 局限
 
 - **范围：** 发布 **SBTO 优化器**；IK 前端与 RL/mjlab 训练管线需按论文自行对接。
 - **计算：** refinement 绝对成本较高（论文约 20 s CPU / 1 s motion）；SBTO_skip 变体在论文中降低约 3× 仿真步。
 - **License：** MIT（`pyproject.toml`）；GitHub API 曾显示 license 字段为空，以仓库文件为准。
 
-## 与其他页面的关系
+## 工程实践
+
+对比求解方式时保存物理模型、目标、代价权重及终端误差，先在小规模任务验证收敛和轨迹约束。
+
+## 关联页面
 
 - **论文 / 方法：** [DynaRetarget 实体](./paper-notebook-dynaretarget-dynamically-feasible-retargeting-us.md)、[SBTO 方法页](../methods/dynaretarget-sbto-motion-retargeting.md)
 - **Kinematic 上游：** [OmniRetarget](./paper-hrl-stack-03-omniretarget.md)、[OmniRetarget 数据集](./omniretarget-dataset.md)

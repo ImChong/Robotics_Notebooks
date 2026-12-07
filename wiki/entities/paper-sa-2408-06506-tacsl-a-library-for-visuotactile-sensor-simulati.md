@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-touch, sun254667-touch]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 arxiv: "2408.06506"
 venue: "IEEE TRO 2025"
 summary: "GPU-based visuotactile sensor simulation over 200× faster than prior SOTA within Isaac Simulator; asymmetric actor-critic distillation (AACD) for sim-to-real transfer."
@@ -17,6 +17,9 @@ sources:
   - ../../sources/papers/sun_awesome_touch_2408_06506_tacsl-a-library-for-visuotactile-sensor.md
   - ../../sources/papers/sun_awesome_touch_catalog.md
   - ../../sources/repos/awesome-touch.md
+  - ../../sources/repos/isaaclab-tacsl.md
+original:
+  - ../../sources/papers/sun_awesome_touch_2408_06506_tacsl-a-library-for-visuotactile-sensor.md
 ---
 
 # TacSL
@@ -108,10 +111,38 @@ GPU-based visuotactile sensor simulation over 200× faster than prior SOTA withi
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 实验调用者
+  participant T as tacsl_sensor.py
+  participant S as Isaac Lab 场景
+  participant V as VisuoTactileSensor
+  U->>T: 启动仿真应用
+  T->>S: 装配场景和触觉传感器
+  T->>S: 推进物理仿真
+  S->>V: 更新传感器数据
+  V->>T: 提供图像与接触输出
+```
+
+图选用 Isaac Lab 中的 TacSL 官方传感器示例。示例接线在当前 Isaac Lab 版本下验证。
+
+> 核对依据（2026-12-07）：[`isaac-sim/IsaacLab@b3948171`](https://github.com/isaac-sim/IsaacLab/tree/b394817136b0411788b3498fe132b548298e7e73) 的 [`examples/sensors/tacsl_sensor.py`](https://github.com/isaac-sim/IsaacLab/blob/b394817136b0411788b3498fe132b548298e7e73/examples/sensors/tacsl_sensor.py)、[`source/isaaclab_contrib/isaaclab_contrib/sensors/tacsl_sensor/visuotactile_sensor.py`](https://github.com/isaac-sim/IsaacLab/blob/b394817136b0411788b3498fe132b548298e7e73/source/isaaclab_contrib/isaaclab_contrib/sensors/tacsl_sensor/visuotactile_sensor.py)。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 工程实践
+
+在 Isaac Lab 分别验证触觉图像和接触力场，保存材料、传感器与物理步长配置。
+
+## 局限
+
+传感器模型与真实接触的对应需独立校准。吞吐和信号精度也取决于场景与设备。
 
 ## 关联页面
 
@@ -120,6 +151,8 @@ GPU-based visuotactile sensor simulation over 200× faster than prior SOTA withi
 - 方法/任务：[vla.md](../methods/vla.md)、[manipulation.md](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [可核查的官方代码归档](../../sources/repos/isaaclab-tacsl.md)
 
 - [`sources/papers/sun_awesome_touch_2408_06506_tacsl-a-library-for-visuotactile-sensor.md`](../../sources/papers/sun_awesome_touch_2408_06506_tacsl-a-library-for-visuotactile-sensor.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_touch_catalog.md`](../../sources/papers/sun_awesome_touch_catalog.md) — 列表总表

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 arxiv: "2506.19850"
 venue: "arXiv 2025"
 code: https://robertwyq.github.io/univla.github
@@ -18,6 +18,9 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2506_19850_univla-unified-vision-language-action-mo.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+  - ../../sources/repos/baaivision-univla.md
+original:
+  - ../../sources/papers/sun_awesome_wm_2506_19850_univla-unified-vision-language-action-mo.md
 ---
 
 # UniVLA: Unified Vision-Language-Action Model（arXiv:2506.19850）
@@ -106,10 +109,36 @@ Unified vision-language-action model.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 训练调用者
+  participant S as train_video_1node.sh
+  participant R as torchrun
+  participant P as UniVLA 预训练入口
+  U->>S: 选择单机视频预训练
+  S->>R: 传入分布式环境与数据配置
+  R->>P: 启动多进程训练
+```
+
+图覆盖 BAAI Unified Vision-Language-Action Model 的单机视频预训练启动脚本。
+
+> 核对依据（2026-12-07）：[`baaivision/UniVLA@a91ee5f2`](https://github.com/baaivision/UniVLA/tree/a91ee5f269d7ad46d46635ee6481d2eb655b4af9) 的 [`scripts/pretrain/train_video_1node.sh`](https://github.com/baaivision/UniVLA/blob/a91ee5f269d7ad46d46635ee6481d2eb655b4af9/scripts/pretrain/train_video_1node.sh)。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 工程实践
+
+分别记录视频预训练和动作微调配置。复现时从本页 BAAI 仓库定位权重与入口。
+
+## 局限
+
+共享词元建模依赖视频数据与目标控制域的覆盖程度。换机型时需检查动作编码及监督。
 
 ## 关联页面
 
@@ -118,6 +147,8 @@ Unified vision-language-action model.
 - 方法/任务：[generative-world-models.md](../methods/generative-world-models.md)、[manipulation.md](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [可核查的官方代码归档](../../sources/repos/baaivision-univla.md)
 
 - [`sources/papers/sun_awesome_wm_2506_19850_univla-unified-vision-language-action-mo.md`](../../sources/papers/sun_awesome_wm_2506_19850_univla-unified-vision-language-action-mo.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_wm_catalog.md`](../../sources/papers/sun_awesome_wm_catalog.md) — 列表总表

@@ -3,10 +3,10 @@ type: entity
 project_id: roboparty-robolab-parkour
 code: https://github.com/Roboparty/robolab
 code_scope: robolab/tasks/manager_based/parkour
-project_distinction: "RP1 总览 README 的 Demo 表把 Parkour 列为独立子项目（标注 RP1 support coming soon）：它是深度相机 + 多专家（MoE）编码器的感知式地形穿越任务，带自己的地形生成器、体积点穿透奖励、多组奖励管理器与编码器/actor 分拆导出，任务 ID 仅 RPO-Parkour，与同仓 AMP（盲走速度跟踪）和 BeyondMimic（单段动作跟踪）的观测、奖励、地形与算法配置互不相同。"
+project_distinction: "RP1 总览 README 的 Demo 表把 Parkour 列为独立子项目（标注 RP1 support coming soon）：它是深度相机 + 多专家（MoE）编码器的感知式地形穿越任务，带自己的地形生成器、体积点穿透奖励、多组奖励管理器与编码器/actor 分拆导出，提供 RPO-Parkour 与 RP1_24DoF-Parkour，与同仓 AMP（盲走速度跟踪）和 BeyondMimic（单段动作跟踪）的观测、奖励、地形与算法配置互不相同。"
 tags: [humanoid, parkour, perceptive-locomotion, depth-camera, terrain-adaptation, isaac-lab, rsl-rl, open-source, roboparty]
 status: complete
-updated: 2026-10-27
+updated: 2026-12-07
 related:
   - ./roboparty-rp1.md
   - ./roboparty.md
@@ -23,12 +23,16 @@ related:
   - ../concepts/mixture-of-experts.md
 sources:
   - ../../sources/repos/roboparty_robolab.md
-summary: "robolab 的 Parkour 任务：RPO-Parkour 在 8 m 地形块（Perlin 粗糙地、方形缺口、正/倒金字塔台阶、倒斜坡）上，用 64×36 深度相机（8 步延迟帧）+ 5 专家 MoE 编码器 + AMP 风格奖励训练人形越障；体积点穿透惩罚随课程从 −1 增至 −100；官方仍仅有 RPO，RP1 标注 coming soon。"
+summary: "robolab 的 Parkour 任务：RPO-Parkour 在 8 m 地形块（Perlin 粗糙地、方形缺口、正/倒金字塔台阶、倒斜坡）上，用 64×36 深度相机（8 步延迟帧）+ 5 专家 MoE 编码器 + AMP 风格奖励训练人形越障；体积点穿透惩罚随课程从 −1 增至 −100；当前仓库亦注册 RP1_24DoF-Parkour，后文历史参数以 RPO 为例。"
+original:
+  - ../../sources/repos/roboparty_robolab.md
 ---
 
-# robolab · Parkour（深度感知地形穿越，当前仅 RPO）
+# robolab · Parkour（深度感知地形穿越）
 
-**一句话定义：** `Roboparty/robolab` 里 `robolab/tasks/manager_based/parkour` 这组 Isaac Lab 任务，用深度图像加本体历史训练人形在台阶、缺口与斜坡等地形上穿越，同时借 AMP 判别器保持步态风格；RP1 总览 README 将其标为 *RP1 support coming soon*，HEAD 里确实只注册了 `RPO-Parkour`。
+## 一句话定义
+
+**一句话定义：** `Roboparty/robolab` 里 `robolab/tasks/manager_based/parkour` 这组 Isaac Lab 任务，用深度图像加本体历史训练人形在台阶、缺口与斜坡等地形上穿越，同时借 AMP 判别器保持步态风格；2026-10 快照仅支持 RPO，2026-12 核对的版本新增了 RP1 24DoF 注册项。
 
 ## 英文缩写速查
 
@@ -95,9 +99,29 @@ actor 的输入组为 `["policy", "depth"]`，critic 为 `["critic", "depth"]`�
 
 终止：超时、出地形边界（按超时处理）、`torso_link` 非法接触、倾角超过 1.0 rad、根高度低于环境原点下限 0.5 m。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 训练调用者
+  participant T as RSL-RL train.py
+  participant P as Parkour 任务注册
+  participant E as Parkour 环境
+  participant R as 训练 runner
+  U->>T: 选择 RP1_24DoF-Parkour
+  T->>P: 解析地形任务与 agent 配置
+  T->>E: 创建对应的跑酷环境
+  T->>R: 运行策略学习
+```
+
+图覆盖 Parkour 的任务注册与训练入口。评估时需要记录地形和机器人组合。
+
+> 核对依据（2026-12-07）：[`Roboparty/robolab@3b165768`](https://github.com/Roboparty/robolab/tree/3b16576801d0aa0529e79a29cf2c9a72b3e03c76) 的 [`scripts/rsl_rl/train.py`](https://github.com/Roboparty/robolab/blob/3b16576801d0aa0529e79a29cf2c9a72b3e03c76/scripts/rsl_rl/train.py)、[`robolab/tasks/manager_based/parkour/__init__.py`](https://github.com/Roboparty/robolab/blob/3b16576801d0aa0529e79a29cf2c9a72b3e03c76/robolab/tasks/manager_based/parkour/__init__.py)。
+
 ## 工程实践
 
-**开源状态核查（2026-10-27）：** 已开源（训练配置、地形、传感器、导出器均在仓库内）；机器人资产在未初始化的 `rpo_description` 子模块；**RP1 版本未发布**：HEAD 与 README 固定提交 `6b1c3d9` 都只有 `RPO-Parkour` / `RPO-Parkour-Play`，且固定提交到 HEAD 之间 Parkour 目录有观测迁移与配置改动（[归档](../../sources/repos/roboparty_robolab.md)）。
+**开源状态核查（2026-12-07）：** 当前提交含 RPO 与 RP1 24DoF 的环境、agent 及回放配置。固定提交 `6b1c3d9` 仅提供 RPO。
 
 ```bash
 python scripts/rsl_rl/train.py --task RPO-Parkour
@@ -111,7 +135,7 @@ python scripts/rsl_rl/play.py  --task RPO-Parkour-Play
 
 ## 局限与风险
 
-- **没有 RP1 任务**：不能把 `RPO-Parkour` 的策略或奖励直接当作 RP1 的属性；README 的 coming soon 目前与代码一致。
+- RPO 和 RP1 的任务注册、环境配置及策略权重分别维护，复现时需要使用对应硬件资产。
 - **仓库内没有效果数据**：无通过率、最大台阶高度或真机视频的数据文件，本页不判断越障能力。
 - **仿真深度到真机的差距**：噪声管线是对双目/ToF 深度缺陷的建模，实际相机型号和安装与仿真是否一致，仓库内没有说明（推测需要在部署侧复核）。
 - **配置在变**：固定提交之后 Parkour 的观测、终止和 RPO 对称性文件均有修改，引用时应注明所依据的提交。

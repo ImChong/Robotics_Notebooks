@@ -16,6 +16,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，核对 §3–6 的输运代价、仿真/实机与限制；附录配对参数和各任务细节尚未核完。
+- **通读：** 未完成
+
 ## 开源边界（步骤 2.5）
 
 | 已发布 | 备注 |
@@ -27,3 +30,10 @@
 
 - 实体页：[`wiki/entities/paper-sa-2509-19626-egobridge-domain-adaptation-for-generalizable-im.md`](../../wiki/entities/paper-sa-2509-19626-egobridge-domain-adaptation-for-generalizable-im.md)
 - 列表实体：[`wiki/entities/awesome-egocentric-vision.md`](../../wiki/entities/awesome-egocentric-vision.md)
+
+## 本批核对
+
+动作相关代价和观测特征共同指导人类第一视角与机器人的数据对齐。迁移依赖两侧训练行为覆盖。
+
+- [论文页面](https://arxiv.org/abs/2509.19626v1)
+- [论文 PDF](https://arxiv.org/pdf/2509.19626v1)

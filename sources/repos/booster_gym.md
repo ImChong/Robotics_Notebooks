@@ -18,3 +18,11 @@
 ## 对 wiki 的映射
 
 - [wiki/entities/paper-notebook-booster-gym-an-end-to-end-rl-framework-for-human.md](../../wiki/entities/paper-notebook-booster-gym-an-end-to-end-rl-framework-for-human.md)
+
+## 运行入口复核（2026-12-07）
+
+图覆盖 Booster Gym 并行仿真训练。入口按任务读取配置，可覆盖环境数、训练设备及 checkpoint。
+
+- [BoosterRobotics/booster_gym，提交 da396a06](https://github.com/BoosterRobotics/booster_gym/tree/da396a06d6eed99e2de72d7749c48ee8748950f9)
+- [`train.py`](https://github.com/BoosterRobotics/booster_gym/blob/da396a06d6eed99e2de72d7749c48ee8748950f9/train.py)
+- [`utils/runner.py`](https://github.com/BoosterRobotics/booster_gym/blob/da396a06d6eed99e2de72d7749c48ee8748950f9/utils/runner.py)

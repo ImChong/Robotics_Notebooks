@@ -5,7 +5,7 @@ project: https://gitingest.com/
 code: https://github.com/coderamp-labs/gitingest
 tags: [llm-context, developer-tools, code-understanding, rag, open-source]
 status: complete
-updated: 2026-10-08
+updated: 2026-12-07
 summary: "Gitingest 将本地目录或 Git 仓库筛选并串行为 prompt-friendly 文本 digest，附文件树和 token/大小统计；用于上下文打包，不负责向量检索、RAG 排序或代码推理。"
 related:
   - ../concepts/retrieval-augmented-generation.md
@@ -14,6 +14,8 @@ related:
 sources:
   - ../../sources/repos/coderamp-labs-gitingest.md
   - ../../sources/sites/gitingest-com.md
+original:
+  - ../../sources/repos/coderamp-labs-gitingest.md
 ---
 
 # Gitingest（仓库转 LLM 上下文）
@@ -55,6 +57,27 @@ flowchart LR
 ```
 
 Gitingest 提供 CLI 与 Python 包（包括异步接口），仓库 README 也记录在线站点和可选自托管服务。典型 CLI 可以对 Git URL 指定分支、子目录、包含/排除模式和最大文件大小，再选择输出文件或标准输出；Python 调用则便于嵌入 notebook 或自动化脚本。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 用户
+  participant C as CLI main
+  participant I as ingest_async
+  participant F as 仓库查询和过滤
+  participant O as 输出目标
+  U->>C: 提供本地路径或仓库 URL
+  C->>I: 传入尺寸、过滤和目标参数
+  I->>F: 解析来源，按需克隆并应用忽略规则
+  F->>I: 返回目录树与文本摘要
+  I->>O: 写出结果
+```
+
+图覆盖 gitingest CLI。远程克隆是临时输入分支，处理完成后按参数写到输出目标。
+
+> 核对依据（2026-12-07）：[`coderamp-labs/gitingest@4e259a02`](https://github.com/coderamp-labs/gitingest/tree/4e259a02fe72115bee538271622f1234a81c8e1a) 的 [`src/gitingest/__main__.py`](https://github.com/coderamp-labs/gitingest/blob/4e259a02fe72115bee538271622f1234a81c8e1a/src/gitingest/__main__.py)、[`src/gitingest/entrypoint.py`](https://github.com/coderamp-labs/gitingest/blob/4e259a02fe72115bee538271622f1234a81c8e1a/src/gitingest/entrypoint.py)。
 
 ## 工程实践
 

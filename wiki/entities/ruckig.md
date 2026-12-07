@@ -7,7 +7,7 @@ tags:
   - cpp
   - real-time
 status: complete
-updated: 2026-11-18
+updated: 2026-12-07
 code: https://github.com/pantor/ruckig
 related:
   - ../methods/trajectory-optimization.md
@@ -18,6 +18,8 @@ sources:
   - ../../sources/repos/ruckig.md
   - ../../sources/blogs/wechat_qt_adventure_cpp_motion_control_libs_2026-11-02.md
 summary: "Ruckig 实时生成从任意初始状态到目标状态（位置、速度、加速度）的、受速度 / 加速度 / jerk 约束的时间最优轨迹，可在线重规划，C++ 为主并带 Python 绑定。"
+original:
+  - ../../sources/repos/ruckig.md
 ---
 
 # Ruckig
@@ -67,6 +69,41 @@ flowchart TD
     RT --> Out["对接 ros2_control / MoveIt 2 执行"]
     WP --> Out
 ```
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 控制进程
+  participant R as Ruckig update
+  participant O as OutputParameter
+  participant I as InputParameter
+  U->>I: 设置边界状态与运动学上限
+  U->>R: 按控制周期更新
+  R->>O: 输出新的位置速度与加速度
+  O->>I: 通过 pass_to_input 更新当前状态
+```
+
+图选用 Ruckig 位置控制示例。把本周期输出复制到下一轮输入，复用同一轨迹状态。
+
+> 核对依据（2026-12-07）：[`pantor/ruckig@4b30fdc9`](https://github.com/pantor/ruckig/tree/4b30fdc917360740092b6a07baa263876d9ba15d) 的 [`examples/01_position.cpp`](https://github.com/pantor/ruckig/blob/4b30fdc917360740092b6a07baa263876d9ba15d/examples/01_position.cpp)。
+
+## 核心原理
+
+Ruckig 根据当前和目标运动状态及速度、加速度和 jerk 限值生成时间同步轨迹，控制循环可在每周期推进状态。
+
+## 工程实践
+
+明确步长、运动单位和限值，检查每周期输出与真实状态是否需要重规划。
+
+## 局限
+
+轨迹内部遵循输入的运动学约束。避障和受力限制由调用方或上层规划处理。
+
+## 推荐继续阅读
+
+- [Ruckig 官方文档](https://docs.ruckig.com/)。
 
 ## 关联页面
 

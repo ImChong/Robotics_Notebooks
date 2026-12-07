@@ -2,7 +2,7 @@
 type: entity
 tags: [humanoid, hardware, cad, pcb, harness, bom, open-source, roboparty]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-07
 project_id: rp1-hardware
 code: https://github.com/Roboparty/rp1_hardware
 related:
@@ -16,6 +16,8 @@ related:
 sources:
   - ../../sources/repos/rp1_hardware.md
 summary: "rp1_hardware 是 RP1.3.4 整机的制造资料仓：SolidWorks/Parasolid 机械模型与 CNC/3D 打印/橡胶制造图、14 种 PCB 的 Gerber/BOM/CPL、42 种线束图纸，以及 5DOF/7DOF 两种运控头配置的整机 BOM；设计采用 CERN-OHL-W-2.0。"
+original:
+  - ../../sources/repos/rp1_hardware.md
 ---
 
 # RP1 Hardware（RP1.3.4 整机制造资料）
@@ -41,7 +43,7 @@ summary: "rp1_hardware 是 RP1.3.4 整机的制造资料仓：SolidWorks/Parasol
 - 提供 5DOF / 7DOF（手臂自由度）两份整机 BOM，均含“运控头”，意味着复现时先要在两条配置里选一条。
 - 与 [ROMOMO](./romomo.md) 的关节模组、[RP Hand](./rp-hand.md) 的灵巧手、[RP1 Test](./rp1-test.md) 的老化台架一起构成 [RP1 总览](./roboparty-rp1.md) 中“硬件与工具”一组的主干。
 
-## 核心结构
+## 核心原理
 
 ```mermaid
 flowchart TD
@@ -73,6 +75,12 @@ flowchart TD
 | 橡胶件 | 20 个文件 | `RP1_Rubber_BOM.xlsx` |
 
 SolidWorks 源文件从 Release 压缩包解压后，以 `RP1_SolidWorks_Source/RP1.3.4整机.SLDASM` 为整机入口。
+
+## 源码运行时序图
+
+**不适用**。RP1 Hardware 提供机械、PCB、线束及 BOM 制造数据，无该仓库运行入口。
+
+> 核对依据（2026-12-07）：[`Roboparty/rp1_hardware@471bebd1`](https://github.com/Roboparty/rp1_hardware/tree/471bebd15e3a905ee0366887d8371247b4dcb572) 的 [`README.md`](https://github.com/Roboparty/rp1_hardware/blob/471bebd15e3a905ee0366887d8371247b4dcb572/README.md)。
 
 ## 工程实践
 

@@ -7,7 +7,7 @@ tags:
 - awesome-world-action-models-rcl
 - rcl-wam-catalog
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 arxiv: '2509.19626'
 venue: NeurIPS 2025
 summary: Optimal transport alignment between human visual-action distributions, improving imitation success rate by 44% over standard baselines
@@ -23,13 +23,15 @@ related:
 - ../methods/generative-world-models.md
 - ../tasks/locomotion.md
 sources:
-- ../../sources/papers/sun_awesome_ego_2509_19626_egobridge-domain-adaptation-for-generali.md
-- ../../sources/papers/sun_awesome_ego_catalog.md
-- ../../sources/repos/awesome-egocentric-vision.md
-- ../../sources/papers/rcl_awesome_wam_ref_646db90b75f1827a347d_egobridge-domain-adaptation-for-generali.md
-- ../../sources/papers/rcl_awesome_wam_catalog.md
-- ../../sources/repos/awesome-world-action-models-rcl.md
+  - ../../sources/papers/sun_awesome_ego_2509_19626_egobridge-domain-adaptation-for-generali.md
+  - ../../sources/papers/sun_awesome_ego_catalog.md
+  - ../../sources/repos/awesome-egocentric-vision.md
+  - ../../sources/papers/rcl_awesome_wam_ref_646db90b75f1827a347d_egobridge-domain-adaptation-for-generali.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 project_id: sa-2509-19626-egobridge-domain-adaptation-for-generalizable-im
+original:
+  - ../../sources/papers/sun_awesome_ego_2509_19626_egobridge-domain-adaptation-for-generali.md
 ---
 
 # EgoBridge
@@ -109,10 +111,24 @@ flowchart LR
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
+## 源码运行时序图
+
+**待核对**。已核对 EgoBridge 原文与项目入口，未确认发布版域适配训练代码。
+
+> 核对依据（2026-12-07）：<https://ego-bridge.github.io/>、<https://arxiv.org/abs/2509.19626>。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 工程实践
+
+分别评估观测与动作侧的对齐效果，保留最优传输代价及时间配对规则。
+
+## 局限
+
+特征空间与行为覆盖影响输运匹配；人机可达性差异较大时应检查候选动作是否可执行。
 
 ## 关联页面
 

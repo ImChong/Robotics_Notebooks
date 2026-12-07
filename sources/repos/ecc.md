@@ -13,6 +13,8 @@
 - **一句话说明：** 代理 **性能与工程纪律** 优化系统：一次安装接入 **plan → test → implement → review → verify → remember → improve** 闭环；含 **68 agents、293 skills、94 commands**、hooks/continuous learning/instincts、**AgentShield** 安全扫描；主推 Claude Code，Codex 有 sync path，Cursor/OpenCode/Gemini 等为 capability-limited adapters。
 - **为什么值得保留：** 与 [Superpowers（obra）](../../wiki/entities/superpowers-obra.md)、[Agent Skills（Addy Osmani）](../../wiki/entities/agent-skills-addyosmani.md) 同属 **skills-first SDLC** 谱系，但 ECC 强调 **跨 harness 打包规模 + 记忆/安全/研究优先**；star 体量使其成为编码 Agent 生态的 **默认对照组** 之一。
 - **沉淀到 wiki：** 是 → [`wiki/entities/ecc.md`](../../wiki/entities/ecc.md)
+- **核对范围：** 2026-12-07，官方 v2.0.0-rc.1 快速上手全文、README 的宿主安装章节与本地 setup.js 安装入口。
+- **通读：** 已完成
 
 ## README 要点（归纳，2026-10-01）
 
@@ -33,3 +35,10 @@
 | 实体页 | [`wiki/entities/ecc.md`](../../wiki/entities/ecc.md) |
 | 流程技能对照 | [`wiki/entities/superpowers-obra.md`](../../wiki/entities/superpowers-obra.md) |
 | SDLC 技能包 | [`wiki/entities/agent-skills-addyosmani.md`](../../wiki/entities/agent-skills-addyosmani.md) |
+
+## 本批核对
+
+快速上手划分依赖安装、发布验证与跨宿主接线。安装时目标与 profile 决定实际路径，1.x 与 2.x 发布渠道需分别核对。
+
+- [affaan-m/ECC，提交 4adeee67](https://github.com/affaan-m/ECC/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53)
+- [README.md](https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/README.md)

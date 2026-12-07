@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-07
 arxiv: "2303.08774"
 summary: "OpenAI 发布的原生多模态（图像+文本输入）基础模型技术报告，系统展示跨 1,000x-10,000x 算力的可预测缩放律、职业考试与多语言基准跃升，以及基于专家红队与 RBRM 安全流水线的对齐效果与风险边界。"
 related:
@@ -16,6 +16,8 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_2303_08774_gpt-4-technical-report.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+original:
+  - ../../sources/papers/lc_awesome_sim2real_2303_08774_gpt-4-technical-report.md
 ---
 
 # GPT-4 Technical Report
@@ -85,6 +87,12 @@ flowchart LR
     RBRM["零样本 GPT-4 RBRM 分类器 (Prompt + Output + Rubric)"] -->|"惩罚违规与敷衍/过度拒答"| PPO
     PPO --> Red["50+ 专家红队 & ARC 自主性测试 & OpenAI Evals"]
 ```
+
+## 源码运行时序图
+
+**不适用**。技术报告未开放 GPT-4 模型的训练与推理实现。公开 Evals 是独立评测框架。
+
+> 核对依据（2026-12-07）：<https://arxiv.org/abs/2303.08774>、<https://github.com/openai/evals>。
 
 ## 工程实践
 

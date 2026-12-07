@@ -16,6 +16,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，核对三种设计哲学、预测–动作契约及组件分类；各部署类别、表格案例和开放问题尚未逐项核读。
+- **通读：** 未完成
+
 ## 开源边界（步骤 2.5）
 
 | 已发布 | 备注 |
@@ -27,3 +30,10 @@
 
 - 实体页：[`wiki/entities/paper-sa-2606-20781-world-action-models-a-survey.md`](../../wiki/entities/paper-sa-2606-20781-world-action-models-a-survey.md)
 - 列表实体：[`wiki/entities/awesome-world-models.md`](../../wiki/entities/awesome-world-models.md)
+
+## 本批核对
+
+同时按生成何种未来和如何向动作耦合两个视角分类。是否渲染像素未来、策略延迟和时序一致性需要分开记录。
+
+- [论文页面](https://arxiv.org/abs/2606.20781v1)
+- [论文 PDF](https://arxiv.org/pdf/2606.20781v1)

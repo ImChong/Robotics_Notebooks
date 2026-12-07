@@ -14,6 +14,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，官方 README 的整体架构、帧同步示例、自定义 Unreal 函数及工程入口。
+- **通读：** 已完成
+
 ## 核心定位
 
 **SPEAR** 不是「自带机器人与 RL 环境的游戏式仿真器」，而是 **把任意 Unreal Engine 项目变成可脚本化研究后端** 的 Python 库：
@@ -107,3 +110,10 @@ with instance.end_frame():
     booktitle = {ECCV 2026}
 }
 ```
+
+## 本批核对
+
+begin_frame 和 end_frame 在同一帧的两个边界执行；控制和读回应安排在各自阶段。
+
+- [spear-sim/spear，提交 bde2bcbf](https://github.com/spear-sim/spear/tree/bde2bcbf59b4fca819d09d2794fff6d2443b78c7)
+- [README.md](https://github.com/spear-sim/spear/blob/bde2bcbf59b4fca819d09d2794fff6d2443b78c7/README.md)

@@ -2,7 +2,7 @@
 type: entity
 tags: [software, visualization, python, jupyter, interactive, open-source, data-analysis, plotly]
 status: complete
-updated: 2026-09-05
+updated: 2026-12-07
 related:
   - ./tensorboard.md
   - ./plotjuggler.md
@@ -13,6 +13,8 @@ related:
 sources:
   - ../../sources/repos/plotly.py.md
 summary: "plotly.py 是 MIT 授权的 Python 交互图表库：声明式 Express API + Graph Objects 细控，经 plotly.js 在浏览器/Jupyter 渲染；适合实验报告、轨迹/embedding 探索与 HTML 分享，训练期标量监控仍优先 TensorBoard/W&B，真机高频时序优先 PlotJuggler。"
+original:
+  - ../../sources/repos/plotly.py.md
 ---
 
 # plotly.py（Plotly Python）
@@ -42,7 +44,7 @@ summary: "plotly.py 是 MIT 授权的 Python 交互图表库：声明式 Express
 - **真机 log 之后处理**：[PlotJuggler](./plotjuggler.md) 对齐 rosbag/ULog 原始时序；Plotly 适合 **按 episode 聚合** 后的对比（例如 success rate vs 物体高度分箱）。
 - **生态成熟**：18k+ GitHub stars；Jupyter widget（`anywidget`）、Kaleido 静态导出、与 Dash 仪表盘链路均有官方文档。
 
-## 核心结构
+## 核心原理
 
 ```mermaid
 flowchart LR
@@ -76,6 +78,27 @@ fig = px.line(df, x="step", y="success_rate", color="method")
 fig.show()                      # 浏览器 / Jupyter
 fig.write_html("report.html")   # 离线分享
 ```
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as Python 调用者
+  participant W as write_html
+  participant H as to_html
+  participant F as 文件输出
+  participant B as 浏览器
+  U->>W: 传入 Figure 与 HTML 配置
+  W->>H: 序列化图形和 Plotly.js 脚本配置
+  H->>W: 返回 HTML 字符串
+  W->>F: 写文件
+  F->>B: 打开后渲染交互图形
+```
+
+图覆盖离线 HTML 导出路径。浏览器执行在输出文件被打开时发生。
+
+> 核对依据（2026-12-07）：[`plotly/plotly.py@2b5fddb5`](https://github.com/plotly/plotly.py/tree/2b5fddb50775aa0140ccf641964fb2903b4b078b) 的 [`plotly/io/_html.py`](https://github.com/plotly/plotly.py/blob/2b5fddb50775aa0140ccf641964fb2903b4b078b/plotly/io/_html.py)。
 
 ## 工程实践
 

@@ -2,7 +2,7 @@
 type: method
 tags: [optimization, trajectory-optimization, optimal-control, sequential-convex-programming, rocket-landing]
 status: complete
-updated: 2026-11-08
+updated: 2026-12-07
 related:
   - ../concepts/powered-descent-guidance.md
   - ./lossless-convexification.md
@@ -91,6 +91,26 @@ flowchart LR
 | GuSTO（软惩罚） | 连续时间 Pontryagin 意义的保证，适用条件更窄 | Malyuta 等 Part II |
 | PTR（罚信赖域） | SCPToolbox.jl 中与 SCvx/GuSTO 并列实现 | [SCPToolbox.jl](../../sources/repos/scptoolbox_jl.md)（算法细节本次未核对） |
 | 问题侧扩展 | 自由点火时间、升阻气动、状态触发约束 | Szmuk, Reynolds, Açıkmeşe 2018 |
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 示例入口
+  participant D as FirstOrderHold
+  participant S as SCProblem
+  participant V as 非线性积分
+  U->>D: 沿当前状态与控制轨迹离散线性化
+  D->>S: 提供离散动力学系数
+  U->>S: 更新参数并求解凸子问题
+  S->>U: 返回候选轨迹
+  U->>V: 回代积分供收敛检查
+```
+
+图覆盖固定终止时间示例的迭代子问题。参考轨迹变动后，下一轮重新离散化。
+
+> 核对依据（2026-12-07）：[`EmbersArc/SCvx@6476c392`](https://github.com/EmbersArc/SCvx/tree/6476c392d5f2d7498d4592c14417618ee828966d) 的 [`fixedfinaltime.py`](https://github.com/EmbersArc/SCvx/blob/6476c392d5f2d7498d4592c14417618ee828966d/fixedfinaltime.py)、[`FixedFinalTime/discretization.py`](https://github.com/EmbersArc/SCvx/blob/6476c392d5f2d7498d4592c14417618ee828966d/FixedFinalTime/discretization.py)、[`FixedFinalTime/scproblem.py`](https://github.com/EmbersArc/SCvx/blob/6476c392d5f2d7498d4592c14417618ee828966d/FixedFinalTime/scproblem.py)。
 
 ## 工程实践
 

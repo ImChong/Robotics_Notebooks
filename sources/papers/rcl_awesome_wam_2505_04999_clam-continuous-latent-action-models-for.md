@@ -19,6 +19,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，通读 arXiv:2505.04999v2 正文 §I–VII 与附录 Tables IV–VII。
+- **通读：** 已完成
+
 ## 开源边界（步骤 2.5）
 
 | 已发布 | 备注 |
@@ -30,3 +33,10 @@
 
 - 实体页：[`wiki/entities/paper-rcl-2505-04999-clam-continuous-latent-action-models-for-robot-l.md`](../../wiki/entities/paper-rcl-2505-04999-clam-continuous-latent-action-models-for-robot-l.md)
 - 列表实体：[`wiki/entities/paper-rcl-wam-robot-learning-control-survey.md`](../../wiki/entities/paper-rcl-wam-robot-learning-control-survey.md)
+
+## 本批核对
+
+无动作机器人视频用于潜动作学习，少量带动作 play 数据用于联合解码，继而为无标签专家轨迹重标记。实验限定同具身，离散、连续和连续联合解码的 MetaWorld 消融分别为 16%、23%、74%。
+
+- [论文页面](https://arxiv.org/abs/2505.04999v2)
+- [论文 PDF](https://arxiv.org/pdf/2505.04999v2)

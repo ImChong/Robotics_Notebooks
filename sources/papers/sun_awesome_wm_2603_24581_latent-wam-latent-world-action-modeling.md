@@ -16,6 +16,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，核对压缩世界编码、规划与 NAVSIM 评测；模型尺寸和各子项消融未完整核读。
+- **通读：** 未完成
+
 ## 开源边界（步骤 2.5）
 
 | 已发布 | 备注 |
@@ -27,3 +30,10 @@
 
 - 实体页：[`wiki/entities/paper-sa-2603-24581-latent-wam-latent-world-action-modeling-for-end.md`](../../wiki/entities/paper-sa-2603-24581-latent-wam-latent-world-action-modeling-for-end.md)
 - 列表实体：[`wiki/entities/awesome-world-models.md`](../../wiki/entities/awesome-world-models.md)
+
+## 本批核对
+
+将空间感知的未来表征压缩后用于驾驶决策，比较时需配套记录 EPDMS 指标和推理开销。
+
+- [论文页面](https://arxiv.org/abs/2603.24581v2)
+- [论文 PDF](https://arxiv.org/pdf/2603.24581v2)

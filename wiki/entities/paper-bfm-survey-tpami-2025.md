@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bfm, behavior-foundation-model, humanoid, whole-body-control, survey, tpami, limx, sjtu, hku, epfl, zju]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-07
 arxiv: "2506.20487"
 venue: "IEEE TPAMI 2025"
 related:
@@ -18,7 +18,10 @@ related:
 sources:
   - ../../sources/papers/bfm_survey_arxiv_2506_20487.md
   - ../../sources/repos/awesome_bfm_papers.md
+  - ../../sources/papers/bfm_survey_reading_arxiv_2506_20487_btm41.md
 summary: "Yuan 等（IEEE TPAMI 2025，arXiv:2506.20487）首篇系统综述人形 WBC 行为基础模型：从任务专用学习演进到大规模预训练行为先验，按 goal-conditioned、intrinsic-reward、forward-backward 三线预训练与微调、层次化两线适应组织文献，并维护 awesome-bfm-papers 活索引。"
+original:
+  - ../../sources/papers/bfm_survey_reading_arxiv_2506_20487_btm41.md
 ---
 
 # A Survey of Behavior Foundation Model（TPAMI 2025）
@@ -99,6 +102,12 @@ flowchart TB
 | **微调** | FFT、LoRA、潜空间/task token、跨具身 PEFT | Task Tokens、Fast Adaptation、Unseen Dynamics、[Any2Any](../entities/paper-any2any-cross-embodiment-wbt.md) |
 | **层次化控制** | 高层 LLM/扩散 → BFM 低层 tracker | SENTINEL、BeyondMimic、LangWBC、LeVERB、CloSD、UniPhys |
 
+## 源码运行时序图
+
+**不适用**。BFM 综述的作者仓库维护论文和分类索引，未发布统一算法或训练入口。
+
+> 核对依据（2026-12-07）：[`friedrichyuan/awesome-bfm-papers@ab003001`](https://github.com/friedrichyuan/awesome-bfm-papers/tree/ab0030013b0f34d0c61a6032f747473fd502b9eb) 的 [`README.md`](https://github.com/friedrichyuan/awesome-bfm-papers/blob/ab0030013b0f34d0c61a6032f747473fd502b9eb/README.md)。
+
 ## 局限与开放问题（摘要）
 
 - **数据与 Sim2Real：** 动捕/遥操作成本、真机安全与伦理约束仍限制 scaling。
@@ -133,6 +142,10 @@ flowchart TB
 - 其余开放问题集中在数据与接口：动捕/遥操作成本与真机安全限制 scaling，语言/子目标 → 低层 BFM 的协议尚未标准化。
 - 用法提示：本页保留 **综述元信息与 taxonomy 原貌**，机制归纳看 [Behavior Foundation Model 概念页](../concepts/behavior-foundation-model.md)，逐篇导读走技术地图；索引本身在动（截至 2026-07 已 42 篇 + 10 数据集）。
 
+## 工程实践
+
+沿综述记录预训练数据、监督与目标适应方式。同一方法可同时属于两阶段，比较时单列数据预算与真实机器人能力。
+
 ## 关联页面
 
 - [Behavior Foundation Model](../concepts/behavior-foundation-model.md) — 本库 BFM 概念归纳（编译自本综述）
@@ -144,6 +157,8 @@ flowchart TB
 - [Humanoid Locomotion (人形机器人移动)](../tasks/humanoid-locomotion.md)：综述以人形机器人移动与全身控制为核心任务域，系统对比不同行为基础模型在多下游控制与真机适应上的能力边界。
 
 ## 参考来源
+
+- [既有原文通读归档](../../sources/papers/bfm_survey_reading_arxiv_2506_20487_btm41.md)
 
 - [bfm_survey_arxiv_2506_20487.md](../../sources/papers/bfm_survey_arxiv_2506_20487.md)
 - [awesome_bfm_papers.md](../../sources/repos/awesome_bfm_papers.md)

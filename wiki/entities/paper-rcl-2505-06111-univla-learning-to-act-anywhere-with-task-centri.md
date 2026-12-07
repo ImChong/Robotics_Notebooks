@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 arxiv: "2505.06111"
 venue: "RSS 2025 (arXiv author comments)"
 summary: "UniVLA learns a discrete action vocabulary from language-annotated videos, teaches a vision-language policy to predict that vocabulary, and adapts a visual-conditioned head to physical controls. Its distinguishing idea i"
@@ -17,6 +17,9 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_2505_06111_univla-learning-to-act-anywhere-with-tas.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+  - ../../sources/repos/opendrivelab-univla.md
+original:
+  - ../../sources/papers/rcl_awesome_wam_2505_06111_univla-learning-to-act-anywhere-with-tas.md
 ---
 
 # UniVLA: Task-Centric Latent Actions（arXiv:2505.06111）
@@ -96,10 +99,39 @@ UniVLA learns a discrete action vocabulary from language-annotated videos, teach
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 训练进程
+  participant T as train.py
+  participant V as 预训练 VLM
+  participant D as VLA 数据管线
+  participant S as 训练策略
+  U->>T: 传入 TrainConfig
+  T->>V: 加载视觉语言骨干
+  T->>D: 按模型配置构建数据集与批处理器
+  T->>S: 启动分布式训练
+  S->>D: 消费训练批次
+```
+
+图覆盖 OpenDriveLab 的 UniVLA 下游训练入口，任务中心潜动作模型的训练有独立入口。
+
+> 核对依据（2026-12-07）：[`OpenDriveLab/UniVLA@0ab9e9dd`](https://github.com/OpenDriveLab/UniVLA/tree/0ab9e9dd3074ffa14fdd1a00aa2aa84e4f8e1352) 的 [`vla-scripts/train.py`](https://github.com/OpenDriveLab/UniVLA/blob/0ab9e9dd3074ffa14fdd1a00aa2aa84e4f8e1352/vla-scripts/train.py)。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 工程实践
+
+分别核对潜动作预训练和下游微调的数据配置。对新机器人检查帧间隔、动作归一化与解码映射。
+
+## 局限
+
+任务中心潜动作可共享表征，实际控制仍依赖目标机器人对应的动作解码和适配。
 
 ## 关联页面
 
@@ -108,6 +140,8 @@ UniVLA learns a discrete action vocabulary from language-annotated videos, teach
 - 方法/任务：[generative-world-models.md](../methods/generative-world-models.md)、[manipulation.md](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [可核查的官方代码归档](../../sources/repos/opendrivelab-univla.md)
 
 - [`sources/papers/rcl_awesome_wam_2505_06111_univla-learning-to-act-anywhere-with-tas.md`](../../sources/papers/rcl_awesome_wam_2505_06111_univla-learning-to-act-anywhere-with-tas.md) — 本条目策展摘录
 - [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — 列表总表

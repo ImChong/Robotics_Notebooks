@@ -11,7 +11,7 @@ tags:
   - ros
   - isaac-lab
 status: complete
-updated: 2026-09-15
+updated: 2026-12-07
 related:
   - ./paper-sru-spatially-enhanced-recurrent-memory.md
   - ../concepts/sim2real.md
@@ -21,6 +21,8 @@ related:
 sources:
   - ../../sources/repos/sru_odin.md
 summary: "ManifoldTech SRU-Odin：将 ETH RSL SRU 无地图导航策略移植到 Unitree Go2 + Odin1 传感器，Docker 化 Isaac Sim 训练、ONNX ROS1 部署，并提供 LLM 分阶段移植提示词。"
+original:
+  - ../../sources/repos/sru_odin.md
 ---
 
 # SRU-Odin（SRU × Odin1 部署套件）
@@ -50,7 +52,7 @@ summary: "ManifoldTech SRU-Odin：将 ETH RSL SRU 无地图导航策略移植到
 - **LLM 辅助移植方法论：** `Prompt/PORTING_GUIDE.md` 把 ~1500 行 ROS 移植拆成 **6 步可 grep 验收** 子任务，并强调与 **`Deployment/` 金标准 diff** 排错——对 agent 维护部署代码有模板价值。
 - **机器人无关输出：** 节点发布 **`/cmd_vel` 机体速度**；Go2 经 `unitree_legged_sdk` 桥接，其他四足可替换桥接层。
 
-## 核心结构
+## 核心原理
 
 | 组件 | 说明 |
 |------|------|
@@ -108,12 +110,37 @@ flowchart TB
 - **VRAM 缩放：** 12GB 卡默认 **`NUM_ENVS=24`**；4090 可 **64–128**；GUI 调试 ≤4 envs。
 - **深度预处理：** `nan_to_num` → 裁剪 **[0.25, 10.0] m** → resize **(40,64)**，与训练张量对齐。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 实验调用者
+  participant T as 导航 train.py
+  participant A as Isaac Lab 应用
+  participant E as 导航任务环境
+  participant R as 训练 runner
+  U->>T: 选择任务与并行环境数
+  T->>A: 启动仿真应用
+  T->>E: 按任务配置创建环境
+  T->>R: 构建强化学习 runner
+  R->>E: 收集 rollout 数据
+```
+
+图选用 SRU-Odin 导航仿真训练分支。真机入口是另一个 ROS 启动脚本。
+
+> 核对依据（2026-12-07）：[`ManifoldTechLtd/SRU-Odin@6a81ba77`](https://github.com/ManifoldTechLtd/SRU-Odin/tree/6a81ba77f46d4ab010d3d3354d54ec25ef730955) 的 [`Train/mount/sru-navigation-sim/scripts/train.py`](https://github.com/ManifoldTechLtd/SRU-Odin/blob/6a81ba77f46d4ab010d3d3354d54ec25ef730955/Train/mount/sru-navigation-sim/scripts/train.py)、[`Deployment/scripts/launch_sru_nav.sh`](https://github.com/ManifoldTechLtd/SRU-Odin/blob/6a81ba77f46d4ab010d3d3354d54ec25ef730955/Deployment/scripts/launch_sru_nav.sh)。
+
 ## 常见误区或局限
 
 - **不是新算法仓：** 核心 SRU 模块与论文训练逻辑在上游五仓；本仓侧重 **Odin1/Go2 适配与工程封装**。
 - **ROS1 vs ROS2：** 部署参考为 **Noetic**；若生态已迁 ROS2 需自行改通信层（话题语义可沿用）。
 - **定位质量依赖 Odin1：** 上游 DLIO 换为 Odin 里程计后，**状态估计误差特性变化**；排障时先核对 odom 话题与 `sru_nav.yaml` 时间同步。
 - **LLM 生成代码需验收：** 提示词工作流 **不保证一次成功**；README 要求与 `Deployment/` diff 并跑 acceptance checks。
+
+## 工程实践
+
+在导航仿真任务上核对训练配置，再确认真机启动脚本的模型、传感器话题及设备路径。
 
 ## 关联页面
 

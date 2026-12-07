@@ -72,3 +72,10 @@ BFM 从 **大规模、多样化行为数据** 学习 **广义行为先验（broa
 
 - 仓库 README：<https://github.com/friedrichyuan/awesome-bfm-papers/blob/main/README.md>（2026-07-11 抓取）
 - 配套综述 PDF：<https://arxiv.org/pdf/2506.20487>
+
+## 运行入口复核（2026-12-07）
+
+**不适用**。BFM 综述的作者仓库维护论文和分类索引，未发布统一算法或训练入口。
+
+- [friedrichyuan/awesome-bfm-papers，提交 ab003001](https://github.com/friedrichyuan/awesome-bfm-papers/tree/ab0030013b0f34d0c61a6032f747473fd502b9eb)
+- [`README.md`](https://github.com/friedrichyuan/awesome-bfm-papers/blob/ab0030013b0f34d0c61a6032f747473fd502b9eb/README.md)

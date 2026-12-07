@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-11-15
+updated: 2026-12-07
 venue: "RSS 2024"
 summary: "RCL Awesome WAM 清单收录（Datasets）；细节以原文 PDF / 项目页为准。"
 related:
@@ -16,6 +16,9 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_ref_aa9c28fbf4242ea03696_droid-a-large-scale-in-the-wild-robot-ma.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+  - ../../sources/repos/droid-dataset-droid.md
+original:
+  - ../../sources/papers/rcl_awesome_wam_ref_aa9c28fbf4242ea03696_droid-a-large-scale-in-the-wild-robot-ma.md
 ---
 
 # DROID
@@ -108,11 +111,37 @@ flowchart LR
 - **低门槛硬件与控制栈复现**：基于 Franka Panda + Robotiq 2F-85 + 3×Zed + Quest 2 + Polymetis（15 Hz）的完整软硬件指南已开源，便于跨实验室扩展同一分布数据。
 - **使用边界**：单机器人本体（Franka 7-DoF）及 128×128 下采样策略验证仍依赖 50–150 条目标任务域内示教共训，尚非纯零样本无微调通用策略。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 操作员
+  participant M as scripts/main.py
+  participant V as VRPolicy
+  participant E as RobotEnv
+  participant D as DataCollecter
+  participant G as RobotGUI
+  U->>M: 选择 Oculus 控制器侧
+  M->>E: 创建机器人环境
+  M->>V: 创建 VR 策略
+  M->>D: 传入环境和控制器
+  M->>G: 绑定采集器并启动界面
+```
+
+图覆盖 DROID 数据采集客户端的组件装配。实机部署还需配置机械臂、相机及数据存储。
+
+> 核对依据（2026-12-07）：[`droid-dataset/droid@33ae6a67`](https://github.com/droid-dataset/droid/tree/33ae6a67274f36d2e29525b86f23a56616ef43a7) 的 [`scripts/main.py`](https://github.com/droid-dataset/droid/blob/33ae6a67274f36d2e29525b86f23a56616ef43a7/scripts/main.py)、[`scripts/server/run_server.py`](https://github.com/droid-dataset/droid/blob/33ae6a67274f36d2e29525b86f23a56616ef43a7/scripts/server/run_server.py)。
+
 ## 常见误区或局限
 
 1. **50/50 共训仍需少量域内示教**：文中实验验证的是“50–150 条目标任务域内示教 + DROID 共训”，论文在讨论中也明确将“无域内数据的纯零样本新场景部署”列为待解开放问题。
 2. **单一机械臂本体限制**：全部 76k 轨迹均在 Franka Emika Panda + Robotiq 2F-85 上采集，跨异构本体（如双臂或灵巧手）迁移需借助动作重定向或与其他 OXE 数据集混合。
 3. **16k 失败轨迹勿盲目混入 BC**：默认扩散策略行为克隆过滤了 `"not successful"` 标注轨迹，直接全量混训会拉低策略质量。
+
+## 工程实践
+
+对齐相机视角、末端位姿约定、动作表达和 episode 拆分。评测时避免同一采集轨迹进入训练与验证两侧。
 
 ## 关联页面
 
@@ -121,6 +150,8 @@ flowchart LR
 - 方法/任务：[generative-world-models.md](../methods/generative-world-models.md)、[manipulation.md](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [可核查的官方代码归档](../../sources/repos/droid-dataset-droid.md)
 
 - [`sources/papers/rcl_awesome_wam_ref_aa9c28fbf4242ea03696_droid-a-large-scale-in-the-wild-robot-ma.md`](../../sources/papers/rcl_awesome_wam_ref_aa9c28fbf4242ea03696_droid-a-large-scale-in-the-wild-robot-ma.md) — 本条目策展摘录
 - [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — 列表总表

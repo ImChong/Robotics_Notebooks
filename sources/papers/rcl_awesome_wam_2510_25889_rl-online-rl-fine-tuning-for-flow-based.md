@@ -19,6 +19,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，核对 flow 策略在线细化与评估设置；PPO 消融和环境实现细节未完整核读。
+- **通读：** 未完成
+
 ## 开源边界（步骤 2.5）
 
 | 已发布 | 备注 |
@@ -30,3 +33,10 @@
 
 - 实体页：[`wiki/entities/paper-rcl-2510-25889-rl-online-rl-fine-tuning-for-flow-based-vision-l.md`](../../wiki/entities/paper-rcl-2510-25889-rl-online-rl-fine-tuning-for-flow-based-vision-l.md)
 - 列表实体：[`wiki/entities/paper-rcl-wam-robot-learning-control-survey.md`](../../wiki/entities/paper-rcl-wam-robot-learning-control-survey.md)
+
+## 本批核对
+
+在线 RL 修改了流模型策略的训练路径，报告时需要明确初始权重与环境交互量。
+
+- [论文页面](https://arxiv.org/abs/2510.25889v3)
+- [论文 PDF](https://arxiv.org/pdf/2510.25889v3)

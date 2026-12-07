@@ -16,6 +16,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，核对 §3–5 的逐 token 加噪、多任务实验与 RNN 局限；附录的采样及理论推导尚待完整复核。
+- **通读：** 未完成
+
 ## 开源边界（步骤 2.5）
 
 | 已发布 | 备注 |
@@ -27,3 +30,10 @@
 
 - 实体页：[`wiki/entities/paper-sa-2407-01392-diffusion-forcing-next-token-prediction-meets-fu.md`](../../wiki/entities/paper-sa-2407-01392-diffusion-forcing-next-token-prediction-meets-fu.md)
 - 列表实体：[`wiki/entities/awesome-world-models.md`](../../wiki/entities/awesome-world-models.md)
+
+## 本批核对
+
+因果先验可按每个时间 token 单独分配噪声强度。在机器人长程规划中，未来位置可以在不同噪声水平下参与引导。
+
+- [论文页面](https://arxiv.org/abs/2407.01392v4)
+- [论文 PDF](https://arxiv.org/pdf/2407.01392v4)

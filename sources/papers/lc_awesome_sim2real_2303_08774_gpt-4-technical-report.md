@@ -15,6 +15,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，核对报告正文的可预测扩展、能力评估和局限；随同的 System Card 未完整核读。
+- **通读：** 未完成
+
 ## 开源边界（步骤 2.5）
 
 | 已发布 | 备注 |
@@ -26,3 +29,10 @@
 
 - 实体页：[`wiki/entities/paper-as-2303-08774-gpt-4-technical-report.md`](../../wiki/entities/paper-as-2303-08774-gpt-4-technical-report.md)
 - 列表实体：[`wiki/entities/awesome-sim2real.md`](../../wiki/entities/awesome-sim2real.md)
+
+## 本批核对
+
+公开报告提供能力、扩展规律与局限，未披露训练数据细节或可复现的模型训练细节。
+
+- [论文页面](https://arxiv.org/abs/2303.08774v6)
+- [论文 PDF](https://arxiv.org/pdf/2303.08774v6)

@@ -16,6 +16,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，核对数据引擎、交互生成与推理入口；长序列评测与各模型权重配置对照尚待完整核读。
+- **通读：** 未完成
+
 ## 开源边界（步骤 2.5）
 
 | 已发布 | 备注 |
@@ -27,3 +30,10 @@
 
 - 实体页：[`wiki/entities/paper-sa-2601-20540-advancing-open-source-world-models-lingbot-world.md`](../../wiki/entities/paper-sa-2601-20540-advancing-open-source-world-models-lingbot-world.md)
 - 列表实体：[`wiki/entities/awesome-world-models.md`](../../wiki/entities/awesome-world-models.md)
+
+## 本批核对
+
+训练数据包含真实视频、游戏与合成渲染，生成阶段还需区分条件控制和视频长时一致性。
+
+- [论文页面](https://arxiv.org/abs/2601.20540v1)
+- [论文 PDF](https://arxiv.org/pdf/2601.20540v1)

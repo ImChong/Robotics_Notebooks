@@ -51,3 +51,10 @@
 - [KiCad](../../wiki/entities/kicad.md)
 - [A*](../../wiki/methods/a-star.md)
 - [PID Control](../../wiki/methods/pid-control.md)
+
+## 运行入口复核（2026-12-07）
+
+图覆盖 WolfieMouse 的迷宫求解模拟程序。运行入口由编译时迷宫文件配置决定。
+
+- [kbumsik/WolfieMouse，提交 1fc1053c](https://github.com/kbumsik/WolfieMouse/tree/1fc1053c20261bdbe2bb2a9c781c14dc135a1002)
+- [`simulation/project_maze_solver/main.cc`](https://github.com/kbumsik/WolfieMouse/blob/1fc1053c20261bdbe2bb2a9c781c14dc135a1002/simulation/project_maze_solver/main.cc)

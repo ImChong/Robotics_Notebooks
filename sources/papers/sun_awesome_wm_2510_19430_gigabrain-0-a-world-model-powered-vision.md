@@ -16,6 +16,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，核对模型、训练启动器与公开配置；原文的各具身评测与训练规模未全部核读。
+- **通读：** 未完成
+
 ## 开源边界（步骤 2.5）
 
 | 已发布 | 备注 |
@@ -27,3 +30,10 @@
 
 - 实体页：[`wiki/entities/paper-sa-2510-19430-gigabrain-0-a-world-model-powered-vision-languag.md`](../../wiki/entities/paper-sa-2510-19430-gigabrain-0-a-world-model-powered-vision-languag.md)
 - 列表实体：[`wiki/entities/awesome-world-models.md`](../../wiki/entities/awesome-world-models.md)
+
+## 本批核对
+
+动作策略在世界模型基础上训练。公开包装器从配置定位数据和外部训练依赖。
+
+- [论文页面](https://arxiv.org/abs/2510.19430v3)
+- [论文 PDF](https://arxiv.org/pdf/2510.19430v3)

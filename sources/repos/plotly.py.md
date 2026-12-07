@@ -12,6 +12,8 @@
 - **入库日期：** 2026-09-05
 - **许可证：** MIT（代码）；文档 CC BY 4.0
 - **一句话说明：** 基于 **plotly.js** 的声明式 Python 交互图表库：Express 一行 API + Graph Objects 细粒度控制；输出 Jupyter / marimo widget、独立 HTML 或 [Dash](https://dash.plotly.com/) 应用；静态图导出走 **Kaleido**。
+- **核对范围：** 2026-12-07，官方 README 的 Graph Objects、Express、依赖、Jupyter 和静态导出说明。
+- **通读：** 已完成
 
 ## 开源边界（步骤 2.5）
 
@@ -51,3 +53,10 @@ pip install plotly
 
 - 实体页：**`wiki/entities/plotly.md`**
 - 交叉：[tensorboard.md](../../wiki/entities/tensorboard.md)、[plotjuggler.md](../../wiki/entities/plotjuggler.md)、[robot-policy-debug-playbook.md](../../wiki/queries/robot-policy-debug-playbook.md)
+
+## 本批核对
+
+Graph Objects 和 Express 构造的 Figure 可走同一 HTML 导出路径，静态图像另依赖 Kaleido。
+
+- [plotly/plotly.py，提交 2b5fddb5](https://github.com/plotly/plotly.py/tree/2b5fddb50775aa0140ccf641964fb2903b4b078b)
+- [README.md](https://github.com/plotly/plotly.py/blob/2b5fddb50775aa0140ccf641964fb2903b4b078b/README.md)

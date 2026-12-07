@@ -19,6 +19,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，核对 §III 的潜动作、解码设计与 §IV–VI 对比、局限；附录消融和各任务详情尚未逐项读完。
+- **通读：** 未完成
+
 ## 开源边界（步骤 2.5）
 
 | 已发布 | 备注 |
@@ -30,3 +33,10 @@
 
 - 实体页：[`wiki/entities/paper-rcl-2505-06111-univla-learning-to-act-anywhere-with-task-centri.md`](../../wiki/entities/paper-rcl-2505-06111-univla-learning-to-act-anywhere-with-task-centri.md)
 - 列表实体：[`wiki/entities/paper-rcl-wam-robot-learning-control-survey.md`](../../wiki/entities/paper-rcl-wam-robot-learning-control-survey.md)
+
+## 本批核对
+
+OpenDriveLab 论文通过任务条件离散潜动作连接异构视频与下游动作，固定 codebook 粒度和主要以单臂为主的实验是文中限制。
+
+- [论文页面](https://arxiv.org/abs/2505.06111v3)
+- [论文 PDF](https://arxiv.org/pdf/2505.06111v3)

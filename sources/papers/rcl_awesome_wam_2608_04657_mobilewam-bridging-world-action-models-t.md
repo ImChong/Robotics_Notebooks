@@ -19,6 +19,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，核对方法、ManiSkill-HAB、ARX Lift2 与限制；附录的数据配比和长程失败拆解尚未完整核读。
+- **通读：** 未完成
+
 ## 开源边界（步骤 2.5）
 
 | 已发布 | 备注 |
@@ -30,3 +33,10 @@
 
 - 实体页：[`wiki/entities/paper-rcl-2608-04657-mobilewam-bridging-world-action-models-to-mobile.md`](../../wiki/entities/paper-rcl-2608-04657-mobilewam-bridging-world-action-models-to-mobile.md)
 - 列表实体：[`wiki/entities/paper-rcl-wam-robot-learning-control-survey.md`](../../wiki/entities/paper-rcl-wam-robot-learning-control-survey.md)
+
+## 本批核对
+
+将视频模型、动作专家和 Chain-of-Foresight 用于带底盘移动的全身动作，部署不用额外渲染未来。
+
+- [论文页面](https://arxiv.org/abs/2608.04657v2)
+- [论文 PDF](https://arxiv.org/pdf/2608.04657v2)

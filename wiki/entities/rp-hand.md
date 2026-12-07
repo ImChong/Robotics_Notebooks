@@ -2,7 +2,7 @@
 type: entity
 tags: [humanoid, hardware, dexterous-hand, manipulation, can-fd, ros2, open-source, roboparty]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-07
 project_id: rp-hand
 code: https://github.com/Roboparty/rp_dexhand
 related:
@@ -16,7 +16,10 @@ related:
   - ../concepts/can-fd.md
 sources:
   - ../../sources/repos/rp_dexhand.md
+  - ../../sources/repos/roboparty-dexhand-sdk.md
 summary: "RP Hand 是 RoboParty 面向中小型人形的五指灵巧手（11 机械自由度、6 主动轴、蜗轮蜗杆、CAN-FD，379±10 g）；rp_dexhand 仓库提供规格/接线/SDK 接入/ROS 2 Jazzy 文档和 Release 资源，SDK 与 ROS 包在 roboparty_dexhand，许可尚未统一。"
+original:
+  - ../../sources/repos/rp_dexhand.md
 ---
 
 # RP Hand（五指灵巧手产品与开发资料）
@@ -42,7 +45,7 @@ summary: "RP Hand 是 RoboParty 面向中小型人形的五指灵巧手（11 机
 - 文档把“能做什么、不能假设什么”写得很细（轴序不是已标定的 URDF 映射、电流不是力矩、ROS 无命令超时停机），对实际接入灵巧手的工程团队比营销式 README 更有价值。
 - 资源随 Release 发布并附 **SHA-256 清单与版本表**（`resources/resources-2026.10.05/`），便于复现同一份软件/模型；同类对照入口见 [Fourier DexHand SDK](./cn-os-fourier-dexhand-sdk.md)（本页未逐项对比其文档质量）。
 
-## 核心结构
+## 核心原理
 
 ```mermaid
 flowchart TD
@@ -77,6 +80,26 @@ flowchart TD
 ### 模型
 
 DH116S 每只手 17 个 link、11 个可动关节（6 独立 + 5 mimic）、5 个固定关节；独立关节 `finger11, finger12, finger21, finger31, finger41, finger51`；mimic 如 `finger13 = 0.929·finger12 − 0.015082`（`resources/model-inspection-2026.10.19.json`）。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 用户
+  participant P as read_state.py
+  participant C as connection
+  participant S as 数据总线与灵巧手
+  U->>P: 指定连接与读取选项
+  P->>C: 创建并打开设备连接
+  P->>S: 通过 SDK 请求关节状态
+  S->>P: 返回轴位置和状态
+  P->>U: 打印状态
+```
+
+图选用产品文档链接的官方 Python SDK 只读样例，旨在确认连接与六个主动轴的反馈。
+
+> 核对依据（2026-12-07）：[`Roboparty/roboparty_dexhand@c6c3297c`](https://github.com/Roboparty/roboparty_dexhand/tree/c6c3297c258123739d37d6b9b9555ed5783dd00b) 的 [`examples/python/read_state.py`](https://github.com/Roboparty/roboparty_dexhand/blob/c6c3297c258123739d37d6b9b9555ed5783dd00b/examples/python/read_state.py)、[`examples/python/connection.py`](https://github.com/Roboparty/roboparty_dexhand/blob/c6c3297c258123739d37d6b9b9555ed5783dd00b/examples/python/connection.py)。
 
 ## 工程实践
 
@@ -113,6 +136,8 @@ DH116S 每只手 17 个 link、11 个可动关节（6 独立 + 5 mimic）、5 �
 - [CAN-FD](../concepts/can-fd.md)
 
 ## 参考来源
+
+- [可核查的官方代码归档](../../sources/repos/roboparty-dexhand-sdk.md)
 
 - [rp_dexhand 仓库归档](../../sources/repos/rp_dexhand.md)
 - [RP1 官方仓库体系归档](../../sources/repos/roboparty_rp1.md)

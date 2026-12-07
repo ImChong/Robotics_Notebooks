@@ -2,7 +2,7 @@
 type: entity
 tags: [software, cad, parametric-modeling, constructive-solid-geometry, 3d-printing, open-source, openscad]
 status: complete
-updated: 2026-10-16
+updated: 2026-12-07
 project_id: openscad-parametric-cad
 project: https://openscad.org/
 code: https://github.com/openscad/openscad
@@ -16,9 +16,13 @@ related:
 sources:
   - ../../sources/sites/openscad.md
   - ../../sources/repos/openscad.md
+original:
+  - ../../sources/repos/openscad.md
 ---
 
 # OpenSCAD（脚本化参数 CAD）
+
+## 一句话定义
 
 **一句话定义**：OpenSCAD 是一款以脚本构造参数化 2D/3D 实体的开源 CAD 工具，核心是 CSG 布尔建模与二维轮廓挤出，而不是传统鼠标式特征树编辑。
 
@@ -62,6 +66,25 @@ flowchart TD
 ```
 
 导出网格只是几何环节：仿真资产还需要坐标系、质量/惯量、关节连接、碰撞几何和接触参数，不能由 STL 文件自动推出。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 命令行
+  participant M as main
+  participant C as OpenSCAD 命令入口
+  participant P as CLI 渲染与导出
+  U->>M: 传入输入模型与 -o
+  M->>C: 转交参数和平台初始化结果
+  C->>P: 选择导出并处理模型
+  P->>U: 生成目标文件
+```
+
+图选用 OpenSCAD 无窗口导出路径。模型参数与导出格式应跟随命令行一并记录。
+
+> 核对依据（2026-12-07）：[`openscad/openscad@0df61b47`](https://github.com/openscad/openscad/tree/0df61b47ec6832f6f3097382425b7843a03a84d2) 的 [`src/main_wrapper.cc`](https://github.com/openscad/openscad/blob/0df61b47ec6832f6f3097382425b7843a03a84d2/src/main_wrapper.cc)、[`src/openscad.cc`](https://github.com/openscad/openscad/blob/0df61b47ec6832f6f3097382425b7843a03a84d2/src/openscad.cc)。
 
 ## 工程实践
 

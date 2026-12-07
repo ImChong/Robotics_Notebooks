@@ -27,3 +27,11 @@
    - `run_server_vla.py` 实例化 `BeingHPolicy`（加载模型权重与数据集 `unified_mapping`/归一化统计）与 `BeingHInferenceServer`（监听 `get_action` 与 `get_modality_config` 端口，默认 `5555`）。
    - `run_libero_eval_fast.py` 使用 `ProcessPoolExecutor` 并发启动试验，各 worker 创建 `Policy_Libero`（底层封装 `ExternalRobotInferenceClient`），通过 ZMQ 调用 `BeingHPolicy.get_action()`：依次经 `_modality_transform`、`_prepare_packed_inputs`（按 `unified_mapping` 填充状态张量并构造视觉-文本-动作序列）、`model.get_action()`（Flow Matching ODE 积分 `num_inference_timesteps` 步；可选 RTC 前缀锁定 `prev_chunk` 与两阶段 MPG 迭代细化），再按 `unified_mapping` 切片反归一化返回环境执行。
 3. **开源边界**：`Being-H05/README.md` 明确标注大规模跨本体人类数据预训练（UniHand 2.0）脚本仍在整理（TODO），真机硬件控制部分需依实体机械臂与灵巧手配置独立适配。
+
+## 运行入口复核（2026-12-07）
+
+**不适用**。上游 H0.7 目录仅提供说明，目前训练与推理代码待发布。已开放的 H0.5 服务属于其他模型。
+
+- [BeingBeyond/Being-H，提交 292ef868](https://github.com/BeingBeyond/Being-H/tree/292ef8687c4f0c2870ec2435438ce9e0e443a83c)
+- [`README.md`](https://github.com/BeingBeyond/Being-H/blob/292ef8687c4f0c2870ec2435438ce9e0e443a83c/README.md)
+- [`Being-H07/README.md`](https://github.com/BeingBeyond/Being-H/blob/292ef8687c4f0c2870ec2435438ce9e0e443a83c/Being-H07/README.md)

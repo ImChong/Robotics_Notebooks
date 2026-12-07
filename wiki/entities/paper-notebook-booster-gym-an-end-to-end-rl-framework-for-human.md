@@ -1,9 +1,9 @@
 ---
 
 type: entity
-tags: [paper, humanoid-paper-notebooks, paper-notebook-planned, booster]
-status: stub
-updated: 2026-11-22
+tags: [paper, humanoid-paper-notebooks, booster]
+status: complete
+updated: 2026-12-07
 arxiv: "2506.15132"
 related:
   - ../overview/paper-notebook-category-05-locomotion.md
@@ -11,16 +11,18 @@ related:
 sources:
   - ../../sources/papers/humanoid_pnb_booster-gym-an-end-to-end-rl-framework-for-human.md
   - ../../sources/repos/booster_gym.md
-summary: "Booster Gym：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
+summary: "Booster Gym 将 Isaac Gym 中的并行 PPO 训练、跨仿真验证和 Booster T1 真机部署连起来，并用域随机化及并联踝映射验证零样本迁移。"
+original:
+  - ../../sources/papers/humanoid_pnb_booster-gym-an-end-to-end-rl-framework-for-human.md
 ---
 
 # Booster Gym
 
-**Booster Gym: An End-to-End RL Framework for Humanoid Robot Locomotion** 已列入 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html) 的 **PROGRESS.md 待深读** 清单（分类：05_Locomotion）。本页 **还没有深读笔记**：只给出这篇论文的分类位置与原文入口，方法细节与数据请直接看原文。
+**Booster Gym: An End-to-End RL Framework for Humanoid Robot Locomotion** 提供从 Isaac Gym 并行训练、MuJoCo 复验到 Booster T1 真机部署的人形步行工作流。论文在 T1 上验证零样本迁移。
 
 ## 一句话定义
 
-Booster Gym 的人形机器人学习论文条目，当前处于 Paper Notebooks 阅读进度（待深读）阶段。
+以 PPO 和域随机化训练人形机器人步行策略，再通过 Booster SDK 及虚拟串联关节到并联踝的转换部署。
 
 ## 英文缩写速查
 
@@ -32,8 +34,7 @@ Booster Gym 的人形机器人学习论文条目，当前处于 Paper Notebooks 
 
 ## 为什么重要
 
-- 这篇已排进 Paper Notebooks 的待读清单，可以从 [机器人学习论文笔记总索引](../overview/humanoid-paper-notebooks-index.md) 与分类页找到同一批工作。
-- 深读笔记写出来之前，这里只保留分类位置与原文入口；方法流程见下方「流程总览」，仅依据论文方法部分，不含结论判断。
+Booster Gym 给出从速度指令、关节位置策略到实机执行的端到端示例。它同时公开训练与部署框架，可用于对照仿真随机化是否覆盖真实硬件的延迟和动力学。
 
 ## 流程总览
 
@@ -64,27 +65,52 @@ flowchart TD
 | 字段 | 内容 |
 |------|------|
 | 分类 | 05_Locomotion |
-| 深读状态 | 待撰写（[PROGRESS.md](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/papers/PROGRESS.md)） |
+| 阅读状态 | 本页已按论文正文复核，另见 Paper Notebooks 的独立阅读进度 |
 | 计划文件夹 | `papers/05_Locomotion/booster-gym-an-end-to-end-rl-framework-for-human` |
 | arXiv | <https://arxiv.org/abs/2506.15132> |
 
 ## 实验与评测
 
-- 深读笔记尚未完成；量化 benchmark、消融与实机指标待笔记撰写后补充。
+- **真机任务（§IV-A/B）：** Booster T1 跟随全向速度指令，在草地、石路和斜坡等地形行走，并在脉冲和持续外力试验后恢复。
+- **迁移验证（§IV-C）：** 论文对照 Isaac Gym、MuJoCo 和真机在 0.5 m/s 前进任务中的关节位置和速度。往返通信延迟约 9–12 ms，策略推理低于 1 ms，仿真训练中使用 0–20 ms 的感知到执行延迟随机化。
 
 ## 结论
 
-**本页深读状态仍是待读，但它已经不是孤立节点：Booster Gym 在本库中先以「被别人用作底层」的身份获得了存在感。**
-
-- 唯一有实质分量的线索来自下游引用——[RAVEN](./paper-raven-rl-adaptive-visibility-graph-mpc.md) 的真机导航栈以 Booster Gym 作底层 locomotion，上层再接 DAVG-cfMPC；这说明它的定位是**可被复用的端到端 RL 行走底座**，而非某个单点算法。
-- 除此之外可依赖的仅有归档信息：分类 05_Locomotion、计划文件夹路径与 <https://arxiv.org/abs/2506.15132>；框架细节、消融与实机指标待深读笔记补齐。
-- 适用边界：本页可用于按分类检索、并作为 RAVEN 一类工作的上游锚点，**不可**作为该论文技术结论的引用来源。
-- 深读笔记完成后，本页会补上笔记链接与实质要点。
+域随机化、跨仿真对照及对并联踝具体执行链的支持，让同一策略可从训练转入 T1 部署。[RAVEN](./paper-raven-rl-adaptive-visibility-graph-mpc.md) 使用 Booster Gym 作为上层导航规划的低层移动底座。
 
 ## 与其他页面的关系
 
 - 分类页：[paper-notebook-category-05-locomotion](../overview/paper-notebook-category-05-locomotion.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 命令行
+  participant T as train.py
+  participant R as Runner
+  participant E as 仿真环境
+  participant P as PPO 更新
+  U->>T: 传入任务与覆盖参数
+  T->>R: 创建 Runner 并启动训练
+  R->>E: 下发动作并步进
+  E->>R: 返回观测、奖励与终止信号
+  R->>P: 用 rollout 样本更新策略
+```
+
+图覆盖 Booster Gym 并行仿真训练。入口按任务读取配置，可覆盖环境数、训练设备及 checkpoint。
+
+> 核对依据（2026-12-07）：[`BoosterRobotics/booster_gym@da396a06`](https://github.com/BoosterRobotics/booster_gym/tree/da396a06d6eed99e2de72d7749c48ee8748950f9) 的 [`train.py`](https://github.com/BoosterRobotics/booster_gym/blob/da396a06d6eed99e2de72d7749c48ee8748950f9/train.py)、[`utils/runner.py`](https://github.com/BoosterRobotics/booster_gym/blob/da396a06d6eed99e2de72d7749c48ee8748950f9/utils/runner.py)。
+
+## 工程实践
+
+用对应任务配置记录仿真步长、策略频率、关节顺序和增益。配套验证部署模型与 Booster SDK 版本。
+
+## 局限
+
+实机实验使用 Booster T1，迁移时需重新核对动作空间、随机化和并联踝转换。
 
 ## 参考来源
 
@@ -93,7 +119,7 @@ flowchart TD
 - [humanoid_pnb_booster-gym-an-end-to-end-rl-framework-for-human.md](../../sources/papers/humanoid_pnb_booster-gym-an-end-to-end-rl-framework-for-human.md)
 - [Robot Learning Paper Notebooks · PROGRESS.md](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/papers/PROGRESS.md)
 - 论文：<https://arxiv.org/abs/2506.15132>
-- [arXiv PDF](https://arxiv.org/pdf/2506.15132)：已通读方法部分（实验与附录以略读为准）：§III-A 至 §III-D、§IV 开头
+- [arXiv PDF](https://arxiv.org/pdf/2506.15132)：正文 §I–V
 
 ## 关联页面
 

@@ -10,6 +10,8 @@
 - **一句话说明：** RP1 的 URDF、MJCF、STL 网格与简易地形资产，提供 24 DoF（`rp1_24dof`）、28 DoF（`rp1`）及带灵巧手（`*_hand`）三类模型，是 `roboparty_train` 与仿真验证共享的本体模型基线。
 - **沉淀到 wiki：** 是（[`wiki/entities/rp1-description.md`](../../wiki/entities/rp1-description.md)）
 - **上级入口：** [RP1 总览仓库 README](https://github.com/Roboparty/RP1)「Software & Systems」表；wiki 总览 [roboparty-rp1](../../wiki/entities/roboparty-rp1.md)
+- **核对范围：** 2026-12-07，官方发布的四种 URDF、四种机器人 MJCF 和两个地形场景的树结构、网格引用和关节定义。
+- **通读：** 已完成
 
 ## 开源状态
 
@@ -33,3 +35,9 @@
 - [wiki/entities/rp1-description.md](../../wiki/entities/rp1-description.md)
 - 区分：[atom01-description](../../wiki/entities/atom01-description.md)（对应 `atom01_description`，与 `rpo_description` 提交 `8e0f8f7` 相同，属 RPO 本体）
 - 下游：[roboparty_train](roboparty_train.md)（`robolab` 子模块 `data/robots/roboparty/rp1` 指向本仓）、[roboparty_deploy](roboparty_deploy.md)（关节顺序 / 增益需与模型一致）
+
+## 本批核对
+
+平地、粗糙地场景都引用 robot.xml。仓库提供标准、24DoF、灵巧手与固定手版本，选择时应核对可动关节、mesh 及执行器匹配。
+
+- [Roboparty/RP1_description，提交 7b7d807e](https://github.com/Roboparty/RP1_description/tree/7b7d807e52cbec23f22f36444ed3129f082d76ca)

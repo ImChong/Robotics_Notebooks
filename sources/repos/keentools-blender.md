@@ -9,6 +9,8 @@
 - **许可**：GPL-3.0（add-on 源码）
 - **一句话说明**：KeenTools 官方 **Blender 插件** 开源仓库，提供 **FaceBuilder**、**FaceTracker**、**GeoTracker** 等在 Blender 内的 UI 与集成层；**几何/跟踪核心算法在闭源 KeenTools Core Library** 中。
 - **沉淀到 wiki：** 是 → [`wiki/entities/keentools-facebuilder.md`](../../wiki/entities/keentools-facebuilder.md)
+- **核对范围：** 2026-12-07，官方 Blender 集成 README 的版本、许可、发布入口及 FaceBuilder 操作入口。
+- **通读：** 已完成
 
 ## 仓库概况（2026-09-24）
 
@@ -54,3 +56,10 @@
 - 仓库：<https://github.com/KeenTools/keentools-blender>
 - KeenTools 官网：<https://keentools.io/>
 - FaceBuilder 产品页：<https://keentools.io/products/facebuilder-for-blender>
+
+## 本批核对
+
+公开代码可核实 Blender 对象选取和界面行为，FaceBuilder 求解内核由另一分发件提供。
+
+- [KeenTools/keentools-blender，提交 431d60a3](https://github.com/KeenTools/keentools-blender/tree/431d60a3c93fd1dade998f22a58af18f418b7e17)
+- [README.md](https://github.com/KeenTools/keentools-blender/blob/431d60a3c93fd1dade998f22a58af18f418b7e17/README.md)

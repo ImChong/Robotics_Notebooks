@@ -2,7 +2,7 @@
 type: entity
 tags: [tool, simulation, connectomics, drosophila, flybrainlab, neuroscience, open-source, columbia]
 status: complete
-updated: 2026-09-10
+updated: 2026-12-07
 related:
   - ../concepts/fly-connectomics-stack.md
   - ./flywire.md
@@ -10,10 +10,16 @@ related:
   - ./neuprint.md
 sources:
   - ../../sources/repos/flybrainlab.md
+  - ../../sources/papers/flybrainlab-elife-62362.md
+  - ../../sources/repos/flybrainlab-fblclient.md
 summary: "果蝇脑可执行回路交互平台：从连接组数据 3D 探索、编译神经回路到 Neurokernel GPU 仿真，eLife 2021 发表。"
+original:
+  - ../../sources/papers/flybrainlab-elife-62362.md
 ---
 
 # FlyBrainLab
+
+## 一句话定义
 
 **FlyBrainLab** 是 Fruit Fly Brain Observatory 团队开源的 **交互计算平台**（https://github.com/FlyBrainLab/FlyBrainLab），用于从果蝇脑连接数据 **探索、构建并仿真可执行神经回路**。它把 [FlyWire](./flywire.md) / [neuPrint](./neuprint.md) 等提供的 **结构布线** 推进到 **功能逻辑检验**，论文发表于 *eLife* 2021（[10.7554/eLife.62362](https://dx.doi.org/10.7554/eLife.62362)）。
 
@@ -53,6 +59,27 @@ flowchart LR
   SIM --> VAL[交互验证功能逻辑]
 ```
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as Notebook
+  participant C as FBLClient
+  participant N as NeuroNLP
+  participant A as NeuroArch
+  U->>C: 提交探索查询
+  C->>N: 调用解析服务
+  N->>C: 返回结构化查询
+  C->>A: 调用 executeNAquery 查询连接数据
+  A->>C: 返回结果
+  C->>U: 交回查询结果
+```
+
+图选用 FlyBrainLab 客户端的连接数据查询。GPU 仿真需另启 Neurokernel 后端。
+
+> 核对依据（2026-12-07）：[`FlyBrainLab/FBLClient@82ec09c7`](https://github.com/FlyBrainLab/FBLClient/tree/82ec09c72c27eb44558a7b03295e11844e46874a) 的 [`flybrainlab/Client.py`](https://github.com/FlyBrainLab/FBLClient/blob/82ec09c72c27eb44558a7b03295e11844e46874a/flybrainlab/Client.py)。
+
 ## 工程实践
 
 **仅可视化（最快）：**
@@ -82,6 +109,10 @@ python -m pip install flybrainlab[full] neuromynerva
 - [Visual 3D Reconstruction · 视觉三维重建流程](../methods/visual-3d-reconstruction.md)：依托果蝇脑电镜连接组三维重建结构进行空间回路可视化与交互式探索。
 
 ## 参考来源
+
+- [可核查的官方代码归档](../../sources/repos/flybrainlab-fblclient.md)
+
+- [论文原文归档](../../sources/papers/flybrainlab-elife-62362.md)
 
 - [FlyBrainLab 仓库归档](../../sources/repos/flybrainlab.md)
 

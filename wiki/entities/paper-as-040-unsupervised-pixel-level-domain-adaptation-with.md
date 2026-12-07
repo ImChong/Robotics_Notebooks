@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-07
 venue: "CVPR"
 summary: "提出无监督像素级域适应方法 PixelDA，通过以源域图像和随机噪声为条件的 GAN 将仿真图像直接转为目标域风格图像，并借助双域任务损失与前景掩码内容相似性损失稳定训练、解耦下游任务网络。"
 related:
@@ -16,6 +16,8 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_noarxiv_040_unsupervised-pixel-level-domain-adaptati.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+original:
+  - ../../sources/papers/lc_awesome_sim2real_noarxiv_040_unsupervised-pixel-level-domain-adaptati.md
 ---
 
 # Unsupervised pixel-level domain adaptation with generative adversarial networks
@@ -120,11 +122,21 @@ flowchart LR
 - **超参数校准现实**：尽管训练过程无监督，文内仍使用约 1,000 个带标注目标域验证样本筛选最优超参数（如学习率与各损失权重）。
 - **向机器人控制延伸**：在闭环视觉控制或高分辨率场景中，可将 PixelDA 作为前端域迁移渲染器再衔接特征级对齐（如 GraspGAN 中的 DANN+DBN）。
 
+## 源码运行时序图
+
+**待核对**。PixelDA 原文讨论图像级适配及下游分类，未核实与论文实验一一对应的维护者实现和运行入口。
+
+> 核对依据（2026-12-07）：<https://arxiv.org/abs/1612.05424>。
+
 ## 常见误区或局限
 
 1. **误以为 PixelDA 适合所有类型的域偏移**：作者在 Section 3 与脚注 1 明确假设源/目标域差异主要在**低层视觉属性**（光照、噪声、分辨率、色彩），而物体几何结构或类别定义一致；面对高层语义/标签污染较大的跨域数据集（如 Office）并不适用。
 2. **忽视无监督调参对少量目标验证集的依赖**：不同任务对损失权重（$\alpha, \beta, \gamma$）较为敏感（如 Appendix B 中 MNIST-M 与 LineMod 权重相差一个数量级），完全盲调难以保证最优性能。
 3. **固定分辨率与推理计算开销**：生成器维持原图分辨率输出，单张 LineMod 样本迁移在 K80 GPU 上耗时约 30 ms；若扩展到高帧率高分辨率闭环策略，需改用更轻量 U-Net 或缓存适应后离线数据集。
+
+## 工程实践
+
+对照使用同一套目标域数据、标签空间及下游分类器，分别汇报图像适配前后的任务表现。
 
 ## 关联页面
 
