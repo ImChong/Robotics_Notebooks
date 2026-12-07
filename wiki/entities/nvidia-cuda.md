@@ -5,7 +5,7 @@ date: 2026-09-28
 tags: [framework, gpu, cuda, nvidia, deployment, jetson]
 status: complete
 summary: "NVIDIA CUDA 是 GPU 并行计算平台与工具链：编程模型、NVCC/runtime、数学库与 Nsight；TensorRT、Warp、Isaac 与 JetPack 机载栈均建立在其驱动+CTK 版本对齐之上。"
-updated: 2026-10-25
+updated: 2026-12-07
 related:
   - ./tensorrt.md
   - ./nvidia-warp.md
@@ -14,7 +14,9 @@ related:
   - ./curobo.md
   - ../comparisons/robot-policy-deployment-dev-board-selection.md
   - ../queries/vla-deployment-guide.md
+original: ../../sources/sites/nvidia-cuda-minor-version-compatibility.md
 sources:
+  - ../../sources/sites/nvidia-cuda-minor-version-compatibility.md
   - ../../sources/sites/nvidia-cuda-toolkit-docs.md
   - ../../sources/repos/cuda-samples.md
   - ../../sources/sites/gpu-unlock.md
@@ -26,7 +28,7 @@ sources:
 
 ## 一句话定义
 
-**NVIDIA GPU 上的并行计算操作系统层**——上层框架共享同一套 driver + runtime + 数学库；版本错配会直接表现为 launch 失败、静默降速或机载抖动。
+**NVIDIA GPU 上的并行计算平台与编程模型**：CUDA 应用通过驱动和运行时执行 GPU 任务，工具包提供编译器、库和分析工具。CUDA 不是操作系统，应用使用的运行时也不一定来自系统安装的 Toolkit。
 
 ## 英文缩写速查
 
@@ -44,10 +46,10 @@ sources:
 ## 为什么重要
 
 - **机器人 NVIDIA 栈的公共地基**：[TensorRT](./tensorrt.md) engine、[cuRobo](./curobo.md) 运动规划、[NVIDIA Warp](./nvidia-warp.md) JIT kernel、Isaac Sim/Lab 与多数 PyTorch CUDA 扩展，最终都落到 **cudart + 驱动**。
-- **机载延迟工具箱**：官方 [CUDA Graph](https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#cuda-graphs) 把重复 launch 序列 capture 成单图，降低 **batch=1** 控制环开销——与 [VLA 部署指南](../queries/vla-deployment-guide.md) 中 **CUDA Graph** 优化叙事（如 [APXInf](./apxinf.md)、[ReflexVLA](./paper-reflexvla.md)）同向。
-- **版本矩阵是工程门禁**：CTK **13.4** 起 Linux 上 **驱动不再随 Toolkit 捆绑**；13.x 与 12.x 的 **minor compatibility** 分界在驱动 **580** 附近（见 Release Notes）。Jetson 须以 [JetPack](./nvidia-jetson.md) 文档为准，不能假设与工作站 CTK 混装。
+- **机载延迟工具箱**：官方 [CUDA Graph](https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/cuda-graphs.html) 把重复 launch 序列 capture 成单图，降低 **batch=1** 控制环开销——与 [VLA 部署指南](../queries/vla-deployment-guide.md) 中 **CUDA Graph** 优化叙事（如 [APXInf](./apxinf.md)、[ReflexVLA](./paper-reflexvla.md)）同向。
+- **版本矩阵是工程门禁**：官方将 **Toolkit 所用的驱动分支**与**同一大版本内的最低兼容驱动**分开列出。Jetson 须以 [JetPack](./nvidia-jetson.md) 文档为准，不能假设与工作站 CTK 混装。
 
-## 核心结构（官方编程模型）
+## 核心原理（官方编程模型）
 
 1. **Host / Device 异构**：CPU 编排；GPU 执行并行 kernel（grid → block → thread）。
 2. **内存空间**：Global、Shared、Constant、Local；机器人 pipeline 常见 **pinned host memory** + **async copy** 与计算 overlap（Best Practices Guide §10.1）。
@@ -71,12 +73,39 @@ flowchart LR
 | 场景 | 做法 |
 |------|------|
 | **工作站训练 + Jetson 部署** | 训练侧 CTK 可以较新；机载以 **JetPack 锁定 CUDA** 为准，在目标板编译 TRT engine / 自定义扩展 |
-| **查驱动是否够新** | 对照 [CUDA 13.4 Release Notes](https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html) 中 **Driver Branch / Min driver** 表；13.4 新特性需 **R615+** |
+| **查驱动是否够新** | 分别记录 GPU 型号与计算能力、驱动版本、应用实际加载的 Runtime、构建时 Toolkit。按 [CUDA Compatibility Guide](https://docs.nvidia.com/deploy/cuda-compatibility/latest/minor-version-compatibility.html) 和目标平台发布说明核对，不只看 `nvidia-smi` 的 CUDA Version |
 | **Linux 新装 CTK** | 13.4+ **单独安装驱动**；勿假设 runfile 仍捆绑 driver |
 | **低延迟 VLA / 策略** | 固定 input shape → 考虑 **CUDA Graph** + Nsight 验证 launch gap；见 Best Practices「Assess → Deploy」 |
 | **调试数值** | sim2real 敏感算子注意 **FP32 非结合律**（Best Practices §7.3） |
 | **评估非官方 speed-select 工具** | [GPU Unlock](./gpu-unlock.md) 的寄存器级吞吐、GEMM 与完整推理数据分层判断；不能把指令微基准当作应用加速 |
 | **学习路径** | 读 Programming Guide Part 1–2 → 跑 [`cuda-samples`](https://github.com/NVIDIA/cuda-samples) 对照 → 用 Nsight  profile 自己的 ONNX/TRT 环 |
+
+### 机载部署：先验证兼容，再测闭环
+
+1. **分清三个版本**：`nvidia-smi` 如可用，其 CUDA Version 表示该驱动报告的 CUDA 支持版本；`nvcc --version` 显示 PATH 中编译器的版本；应用选中的运行时可在应用环境中用 `cudaRuntimeGetVersion` 查询。官方示例中，驱动报告 13.0 而 `deviceQuery` 运行时为 13.4，二者并不矛盾。
+2. **检查目标构建产物**：官方表格的 CUDA 13.x 最低驱动分支为 R580；这不是对每个 13.x 新特性的保证。依赖较新驱动特性或较新 PTX 即时编译的应用，不能仅凭最低分支判定可运行。验证目标 GPU 的机器码目标、容器或框架内的 CUDA 库，再用实际模型做一次推理检查。Jetson 另外核对 JetPack／Jetson Linux 的支持矩阵。
+3. **拆开计时口径**：同一 stream 上用 CUDA event 包住需要测量的 GPU 工作，明确区间是否含 H2D/D2H；用主机单调时钟单独记录从观测到动作发布的完整时延。固定 batch、输入形状和功耗模式，预热后报告 p50/p95/p99 与超期次数。CUDA Graph 或多 stream 能否改善长尾，要用同条件的对照实测，不能拿 GPU event 的时间替代闭环时间。
+
+[官方 deviceQuery 源码](https://github.com/NVIDIA/cuda-samples/blob/0ec046d5e99d7214cc8e9fbac2cc1e66f3019878/cpp/1_Utilities/deviceQuery/deviceQuery.cpp) 的执行顺序如下。它用于枚举设备与核对版本，排查时应同时确认设备数大于零；`PASS` 不意味着模型已运行或满足控制周期。
+
+```mermaid
+sequenceDiagram
+  participant App as deviceQuery
+  participant RT as CUDA Runtime
+  App->>RT: cudaGetDeviceCount
+  alt 枚举 API 返回错误
+    RT-->>App: 错误码
+    Note over App: 打印错误，退出失败
+  else 枚举成功
+    RT-->>App: 设备数
+    loop 每个可见 CUDA 设备
+      App->>RT: cudaSetDevice / cudaGetDeviceProperties
+      App->>RT: cudaDriverGetVersion / cudaRuntimeGetVersion
+      RT-->>App: 属性和版本
+    end
+    Note over App: 输出诊断信息，无模型推理
+  end
+```
 
 ## 局限与风险
 
@@ -99,13 +128,14 @@ flowchart LR
 
 ## 参考来源
 
+- [CUDA Minor Version Compatibility（NVIDIA 官方原文）](../../sources/sites/nvidia-cuda-minor-version-compatibility.md)
 - [NVIDIA CUDA Toolkit 官方文档（一手资料）](../../sources/sites/nvidia-cuda-toolkit-docs.md)
 - [NVIDIA/cuda-samples（官方示例仓库）](../../sources/repos/cuda-samples.md)
 - [GPU Unlock 项目入口](../../sources/sites/gpu-unlock.md)
 
 ## 推荐继续阅读
 
-- [CUDA C++ Programming Guide](https://docs.nvidia.com/cuda/cuda-c-programming-guide/)
+- [CUDA C++ Programming Guide](https://docs.nvidia.com/cuda/cuda-programming-guide/)
 - [CUDA C++ Best Practices Guide](https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/)
-- [CUDA Toolkit 13.4 Release Notes](https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html)
+- [CUDA Toolkit Release Notes](https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html)
 - [CUDA Toolkit 产品页与 Jetson 升级教程](https://developer.nvidia.com/cuda-toolkit)
