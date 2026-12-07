@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-07] structural | 为链接度最高的 50 个有源码 wiki 节点补齐源码运行时序图（44 篇新增 sequenceDiagram、6 篇核实后标不适用），并通读一手原文补齐 25 篇未满分节点的阅读骨架与 `original:`（50/50 健康度全部达 3/3）
+
 ## [2026-12-07] ingest | NeDO：神经可变形体优化器
 
 - 收录作者论文、WebGPU 演示与简化推理实现，记录接触截断、检查点及耐受性测试；区分时间预算下的残差和仿真帧率。
