@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-07] lint | 每周审查 36 条路线、39 家公司与 7 个实验室 JSON 及筛选配置；修复 3 处锚点、1 处重复链、1 处死链与 1 处主路线回链，并挂载近期 3/3 完备节点（1748 唯一节点，3/3 1746）
+
 ## [2026-12-07] ingest | 收录 Pi-RUA 并更新 PEAR 训练与采样栈
 
 - Pi-RUA 新建独立详情与官方资料归档；PEAR 更新既有节点，区分代码更新、权重状态和原论文成绩。
