@@ -2,12 +2,16 @@
 type: entity
 tags: [course, nvidia, sim2real, vla, groot, lerobot, isaac-lab, manipulation, so101, cosmos, domain-randomization]
 status: complete
-updated: 2026-11-14
+updated: 2026-12-08
+original:
+  - ../../sources/courses/nvidia_sim_to_real_so101_isaac.md
+code: https://github.com/isaac-sim/Sim-to-Real-SO-101-Workshop
 related:
   - ./nvidia-physical-ai-learning.md
   - ./nvidia-getting-started-isaac-lab.md
   - ./isaac-gym-isaac-lab.md
   - ./lerobot.md
+  - ./paper-so-101-bench.md
   - ./lw-benchhub-tour.md
   - ./gr00t-visual-sim2real.md
   - ./sage-sim2real-actuator-gap-estimator.md
@@ -26,9 +30,9 @@ sources:
 summary: "NVIDIA 官方 SO-101 操作臂动手课：离心管瓶 pick-place 任务上，用 LeRobot 采集、GR00T N1.6 训练 VLA，并在 Isaac Lab 与真机上对比 DR、Co-training、Cosmos 与 SAGE+GapONet 四类 sim2real 策略。"
 ---
 
-# NVIDIA SO-101 Sim2Real 实验 workflow
+# Train an SO-101 Robot From Sim-to-Real With NVIDIA Isaac · SO-101 仿真到真机实训
 
-**Train an SO-101 Robot From Sim-to-Real With NVIDIA Isaac** 是 [Physical AI Learning](./nvidia-physical-ai-learning.md) 门户下的 **中级动手课**（官方标注约 6–10 小时）。学员在 **SO-101 操作臂** 上完成 **离心管瓶非结构化 pick-and-place**：先在仿真中快速迭代，再把 **视觉–语言–动作（VLA）** 策略部署到真机，并 **亲手观察** sim2real gap 及四种缓解手段的效果。
+**Train an SO-101 Robot From Sim-to-Real With NVIDIA Isaac** 是 [Physical AI Learning](./nvidia-physical-ai-learning.md) 门户下的 **中级自定进度动手课**（耗时取决于是否自行采集数据和运行训练）。学员在 **SO-101 操作臂** 上完成 **离心管瓶非结构化 pick-and-place**：先在仿真中快速迭代，再把 **视觉–语言–动作（VLA）** 策略部署到真机，并 **亲手观察** sim2real gap 及四种缓解手段的效果。
 
 ## 一句话定义
 
@@ -85,7 +89,7 @@ flowchart TD
   end
   subgraph s2r [Sim2Real 策略对照]
     s1[DR 仅仿真数据]
-    s2[Co-training\n~5 真 + ~70–100 仿真 ep]
+    s2[Co-training\n公开数据 75 仿真 + 5 真机]
     s3[Cosmos 视频增广]
     s4[SAGE 量化执行器 gap\n+ GapONet 补偿]
   end
@@ -102,7 +106,39 @@ flowchart TD
 
 ## 源码运行时序图
 
-本课程的 GR00T N1.6 / LeRobot / Isaac Lab 教学代码在课程环境内随课分发；页面外链的开源仓库 [isaac-sim2real/sage](https://github.com/isaac-sim2real/sage)（`main` 分支）对应课程 **Strategy 4（SAGE 执行器 gap 量化）** 的可运行实现（支持 `--robot-name so101`、`h1_2`、`g1`、`realman`）。SAGE 的仿真回放、真机采集与对比分析时序如下：
+### 课程主工作流：仿真采集、策略服务与双端评测
+
+[官方 workshop 源码固定提交](https://github.com/isaac-sim/Sim-to-Real-SO-101-Workshop/tree/ce807d99724cb65671abec01f908a2fcb4a6eab7)（Apache-2.0）包括场景、并行环境配置、仿真遥操作/评测客户端和真机客户端，不必从 SAGE 仓推断主流程。仿真容器固定 Isaac Lab 2.3.2 和 LeRobot `e670ac5daf9b76`；真机容器的 Ada/Blackwell 两种构建均固定 GR00T `ead52833afbbf4243f8cd5e7664f48a94de03b19`。
+
+```mermaid
+sequenceDiagram
+    actor U as 操作者
+    participant T as lerobot_agent
+    participant E as Isaac Lab 任务
+    participant D as LeRobotRecorder
+    participant C as 仿真或真机客户端
+    participant G as GR00T 策略服务
+    participant R as 仿真或真机 SO-101
+    U->>T: 用物理 leader 遥操作
+    T->>E: 读取 leader 关节并映射动作后推进
+    E-->>T: 关节状态和相机观测
+    T->>D: 录制时写入动作与观测帧
+    Note over D,G: 可用课程检查点，或以演示后训练后启动服务
+    C->>R: 获取双相机和本体状态
+    C->>G: 提交图像、5 个臂关节、夹爪与指令
+    G-->>C: 返回动作块
+    C->>R: 逐步下发关节位置命令
+    Note over C,R: 仿真按成功终止或超时重置；真机由操作者监督和中止
+```
+
+- **仿真采集：** `scripts/lerobot_agent.py` 读取 leader 的 `get_action()`，经 `real_to_sim_obs_processor` → `env.step`；开启录制才调用 `LeRobotRecorder.push_frame_to_buffer`。
+- **仿真评测：** `scripts/lerobot_eval.py` 热身 10 步后调用 `GR00TRemotePolicy`；`utils/lerobot_interface.py` 转换仿真关节读数，并将 `external_D455` / `ego` 映射为 `front` / `wrist`。动作队列为空才向服务查询，默认每次最多执行 16 步；按 `terminated and not truncated` 计成功，回合结束重置环境与策略队列。
+- **真机评测：** `docker/real/scripts/so101_eval.py` 的 `So100Adapter` 打包相同语义的前视/腕视、5 个臂关节 + 1 个夹爪与语言指令，向同一 GR00T server 查询。客户端最多执行前 16 步，单步目标间隔约 1/30 秒；不等于模型 30 Hz 推理。此脚本没有自动入架成功判定或回合超时，操作者需监控并中止。
+- **源码入口：** [仿真采集](https://github.com/isaac-sim/Sim-to-Real-SO-101-Workshop/blob/ce807d99724cb65671abec01f908a2fcb4a6eab7/source/sim_to_real_so101/scripts/lerobot_agent.py) · [仿真评测](https://github.com/isaac-sim/Sim-to-Real-SO-101-Workshop/blob/ce807d99724cb65671abec01f908a2fcb4a6eab7/source/sim_to_real_so101/scripts/lerobot_eval.py) · [关节与相机适配](https://github.com/isaac-sim/Sim-to-Real-SO-101-Workshop/blob/ce807d99724cb65671abec01f908a2fcb4a6eab7/source/sim_to_real_so101/utils/lerobot_interface.py) · [真机评测](https://github.com/isaac-sim/Sim-to-Real-SO-101-Workshop/blob/ce807d99724cb65671abec01f908a2fcb4a6eab7/docker/real/scripts/so101_eval.py)。
+
+### Strategy 4：执行器测量与回放
+
+课程另用独立 [SAGE 仓库](https://github.com/isaac-sim2real/sage) 比较成对轨迹；其仿真回放、真机采集与分析时序如下：
 
 ```mermaid
 sequenceDiagram
@@ -128,6 +164,10 @@ sequenceDiagram
 - **复现抓手**：仿真入口需通过 `${ISAACSIM_PATH}/python.sh scripts/run_simulation.py` 启动（依赖 Isaac Sim 5.0.0 / Isaac Lab 2.2.0）；SO-101 真机采集需在装有 `lerobot[feetech]` 的环境中运行 `scripts/run_real.py --robot-name so101`（详见仓内 `docs/LEROBOT_REAL.md`）。
 - **核查源码文件**：`README.md`、`docs/LEROBOT_REAL.md`、`scripts/run_simulation.py`、`scripts/run_real.py`、`scripts/run_analysis.py`、`sage/simulation.py`、`sage/real_so101/so101_lerobot_collector.py`、`sage/analysis.py`。
 
+## 工程实践
+
+先记录标定、相机名称、关节次序、检查点与评测场景，再比较同一模型在两个域的表现。可优先用官方基线检查点与非随机评测环境验证接口，再加大光照和物体初始状态扰动。
+
 ## Sim2Real 理论锚点（课程第 03 章）
 
 官方将 gap 归纳为四类，并强调 **「高仿真成功率不会自动迁移」**：
@@ -151,13 +191,13 @@ sequenceDiagram
 
 ### Strategy 2：Co-training（仿真 + 少量真机）
 
-- 混合 **大量仿真演示**（课程示例约 70–100 ep）与 **少量真机遥操作**（约 5 ep）。
+- 教学示例是 70–100 条仿真配约 5 条真机；[官方资源表](https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/datasets-and-models.html)明确区分**公开混合数据 75 仿真 + 5 真机**与**已发布共训检查点 75 仿真 + 50 真机**，不可当成同一配方。
 - 缓解「仿真-only 分布偏移」与「真机-only 样本不足」的两难。
 
 ### Strategy 3：Cosmos 数据集增广
 
 - **Cosmos** 作为 Physical AI **世界基础模型**，从演示视频 + 文本 prompt 生成光照、物体位姿、背景等多样 **逼真视频**，补足 DR 无法覆盖的「合成感」与全新场景。课程 ingest 时对应 **Cosmos 2.x / Predict 系** 工作流；要 **保住几何、只换外观** 时走 [Cosmos Transfer](./cosmos-transfer.md)（depth/edge/seg/vis，配方见 [Cookbook](./cosmos-cookbook.md)）；后续 **全模态单栈** 见 [Cosmos 3](./cosmos-3.md)（Generator T2V/I2V 与 policy rollout）。
-- 可与 depth/edge/seg 等控制信号组合（课程给出 prompt 与 control weight 示例）。
+- 可与 depth/edge/seg 等控制信号组合。官方表分别给出 **75 仿真 + 7 增广**与 **75 仿真 + 70 增广**两套资源；视频外观变化本身不证明动力学或动作标签仍匹配。
 
 ### Strategy 4：SAGE + GapONet（执行器层）
 
@@ -167,8 +207,8 @@ sequenceDiagram
 ## GR00T 与 VLA 在本课中的角色
 
 - **Isaac GR00T：** 通用人形/机器人基础模型研究与数据管线；本课使用 **GR00T N1.6** 做 **post-training**（预训练已吸收大规模视觉–语言–机器人数据，后训练对准 SO-101 与离心管瓶任务）。
-- **VLA 接口：** 多相机 RGB + 自然语言（如 “Pick up the red vial…”）→ 关节位置/速度序列。
-- **课程设置：** 完整后训练需数小时 GPU；课程提供 **预训练 checkpoint** 以便学员聚焦 workflow 与策略对比（脚本与自训流程一致）。
+- **VLA 接口：** 多相机 RGB + 自然语言（如 “Pick up the red vial…”）与校准后的关节状态 → 分块的关节位置指令（5 臂 + 1 夹爪）。
+- **课程设置：** 完整后训练需数小时 GPU；课程提供 **任务后训练 checkpoint** 以便学员聚焦 workflow 与策略对比（脚本与自训流程一致）。
 
 详见 [VLA](../methods/vla.md) 方法页；人形视觉 sim2real 研究实现见 [GR00T-VisualSim2Real](./gr00t-visual-sim2real.md)。
 
@@ -177,7 +217,10 @@ sequenceDiagram
 - **LeRobot：** 真机/仿真侧 **演示录制、数据集格式与 Hugging Face Hub**（课程示例 `lerobot-record`，机器人类型 `so101_follower` / `so101_leader`）。
 - **Isaac Lab：** 仿真环境、并行 rollout、仿真评测与 DR 场景重置。
 
-## 常见误区
+## 局限与常见误区
+
+- [仿真评测章](https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/11-sim-evaluation.html) 的 50–70% 是其 75 条仿真示范基线在指定配置下的预期范围，受瓶子滚动与光照影响，不是真机成功率、本次复跑值或四种策略的统一横评。
+- 本次核对为官方文档与固定源码核对，未运行课程容器或真机。
 
 - **把本课当成 SO-101 硬件评测：** 重点是 **流程与策略对照**，不是臂展/负载极限。
 - **只跑预训练模型不读 Strategy 4：** 执行器 gap 在低成本舵机臂上往往显著，需 SAGE 量化后再调 DR 范围或补偿模型。
@@ -188,6 +231,7 @@ sequenceDiagram
 - [SO-101 Sim2Real 课程归档](../../sources/courses/nvidia_sim_to_real_so101_isaac.md)
 - [Physical AI Learning 门户](../../sources/sites/nvidia-physical-ai-learning.md)
 - [官方课程](https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/index.html)
+- [官方 Workshop 源码（固定提交）](https://github.com/isaac-sim/Sim-to-Real-SO-101-Workshop/tree/ce807d99724cb65671abec01f908a2fcb4a6eab7) · [数据集与检查点](https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/datasets-and-models.html)
 
 ## 关联页面
 
@@ -204,6 +248,7 @@ sequenceDiagram
 - [Cosmos Transfer](./cosmos-transfer.md) — Strategy 3 的控制翻译入口
 - [Cosmos Cookbook](./cosmos-cookbook.md)
 - [Manipulation](../tasks/manipulation.md)
+- [SO-101 Bench](./paper-so-101-bench.md) — 同使用低成本 SO-101 操作臂，但它是空间操作研究基准，不是本课的单一离心管瓶训练与部署流程。
 
 ## 推荐继续阅读
 

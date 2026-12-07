@@ -6,6 +6,10 @@
 - **类型：** course（厂商官方动手教程）
 - **来源：** NVIDIA Physical AI Learning
 - **链接：** https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/index.html
+- **官方源码：** [ce807d99724c](https://github.com/isaac-sim/Sim-to-Real-SO-101-Workshop/tree/ce807d99724cb65671abec01f908a2fcb4a6eab7)（Apache-2.0）
+- **课程配套：** [仿真评测](https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/11-sim-evaluation.html) · [真机评测](https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/12-real-evaluation.html) · [数据集及检查点](https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/datasets-and-models.html)
+- **核对范围：** 课程从概览、软硬件搭建与标定到采集、GR00T、仿真/真机评测及四种迁移策略；交叉核对参考页的数据和权重，以及固定源码中的容器、采集器、适配器和双端评测入口。
+- **通读：** 已完成
 - **上级门户：** https://docs.nvidia.com/learning/physical-ai/
 - **入库日期：** 2026-05-21
 - **一句话说明：** 以 SO-101 操作臂完成离心管瓶非结构化 pick-and-place：仿真遥操作采集 → GR00T N1.6 后训练 VLA → Isaac Lab 评测 → 真机部署，并系统演练 DR、Co-training、Cosmos 与 SAGE+GapONet 四类 sim2real 策略。
@@ -32,7 +36,7 @@
 | 15 Strategy 4 | **SAGE + GapONet**：执行器层 gap 度量与补偿建模 |
 | 16 Conclusion | 总结 |
 
-官方标注时长约 **6–10 小时**；GR00T 后训练需数小时 GPU，课程提供预训练策略以便聚焦 workflow 与策略对比。
+课程首页明确为自定进度，耗时取决于是否自行采数及实验深度。可用课程已对该任务后训练的检查点跳过自行训练。
 
 ---
 
@@ -60,18 +64,18 @@
 ### 4) GR00T / VLA（10）
 
 - **GR00T：** NVIDIA 通用人形/机器人基础模型研究与数据管线平台；本课使用 **GR00T N1.6** 对 SO-101 做 **post-training**。
-- **VLA 输入输出：** 相机图像 + 自然语言指令 → 关节位置/速度序列。
+- **VLA 输入输出：** 前视与腕部图像、关节状态、语言指令 → 5 个臂关节和 1 个夹爪的成块位置命令。
 - **训练阶段：** Pre-training（互联网规模视觉/语言/视频/机器人演示，学习通用表征）→ Post-training（任务与机器人特化）。
 
 ### 5) Strategy 2 — Co-training
 
 - **思想：** 训练时混合 **仿真演示（量大、分布近似）** 与 **真机遥操作演示（量少、分布精确）**。
-- **课程示例比例：** 约 5 集真机 + 70–100 集仿真；提供 Hugging Face 数据集与已 post-train 模型，亦可自采 `lerobot-record`（`so101_follower` / `so101_leader`）。
+- **公开资源与示例不同：** 教学约 5 真机 + 70–100 仿真；公开混合数据为 75 仿真 + 5 真机，而官方资源表中的发布检查点为 75 仿真 + 50 真机；亦可通过 `lerobot-record` 自采。
 
 ### 6) Strategy 3 — Cosmos 增广
 
 - **动机：** DR 只能改变显式参数；渲染仍偏「合成感」；难以生成全新场景布局。
-- **Cosmos：** NVIDIA Physical AI **世界基础模型**；输入机器人演示视频 + 文本 prompt，生成光照/物体位置/外观等一致物理下的多样视频，用于扩充训练集（可结合 depth/edge/seg 等控制权重）。
+- **Cosmos：** NVIDIA Physical AI **世界基础模型**；输入机器人演示视频 + 文本 prompt，生成多样视觉视频用于扩充训练集（可结合 depth/edge/seg 等控制权重）。公开两套增广资源分别为 75 仿真 + 7 Cosmos、75 仿真 + 70 Cosmos。
 
 ### 7) Strategy 4 — SAGE + GapONet
 
@@ -80,6 +84,12 @@
 - **GapONet：** 建模简单参数调参难以捕获的执行器动力学，用于 targeted bridging。
 
 ---
+
+## 仿真与真机源码核对
+
+- Workshop 的 `docker/sim/Dockerfile` 固定 Isaac Lab 2.3.2 和 LeRobot `e670ac5daf9b76`，真机 Dockerfile 固定 NVIDIA/Isaac-GR00T `ead52833afbbf4243f8cd5e7664f48a94de03b19`。
+- 仿真 `lerobot_eval.py` 的回合成功判定为终止但未超时；文档的 50–70% 是指定仿真设置的预期区间，不是真机评测。真机 `so101_eval.py` 默认执行每块前 16 步，单条命令约 30 Hz 节流，缺自动回合评分，须由操作者监督。
+- 仅做文档与源码静态核验，未运行仿真、训练或真机。
 
 ## 对 wiki 的映射
 
