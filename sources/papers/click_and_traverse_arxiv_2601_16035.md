@@ -5,12 +5,13 @@
 - **标题：** Collision-Free Humanoid Traversal in Cluttered Indoor Scenes
 - **类型：** paper
 - **arXiv：** <https://arxiv.org/abs/2601.16035>（v2，2026-01-23）
-- **PDF：** <https://arxiv.org/pdf/2601.16035>
-- **项目页：** <https://axian12138.github.io/CAT/>
+- **PDF：** <https://arxiv.org/pdf/2601.16035v2>
+- **HTML：** <https://arxiv.org/html/2601.16035v2>
+- **项目页：** <https://axian12138.github.io/CAT/> · [项目页归档](../sites/click-and-traverse.md)
 - **代码：** <https://github.com/GalaxyGeneralRobotics/Click-and-Traverse>
 - **机构：** Tsinghua University；Tongji University；Galbot；Shanghai Qi Zhi Institute；South China University of Technology；Peking University；Zhejiang University
 - **作者：** Han Xue*, Sikai Liang*, Zhikai Zhang*, Zicheng Zeng, Yun Liu, Yunrui Lian, Jilong Wang, Qingtao Liu, Xuesong Shi, Li Yi†
-- **核查日期：** 2026-11-21
+- **核查日期：** 2026-12-07
 - **核对范围：** 通读 arXiv:2601.16035v2 全文正文（§I Introduction 与 Table I、§II Related Works、§III Method A–C 与 Figs. 2–3、§IV Experiments A–C 与 Tables II–IV / Fig. 4、§V Conclusion）。
 - **通读：** 已完成
 
@@ -25,7 +26,7 @@
   - 结合 **139 个 3D-FRONT 真实室内裁剪块**（$5\,\text{m}\times 5\,\text{m}$，半径 2 m 采目标点）与 **216 个程序化极端障碍场景**（长方体随机 $SO(3)$ 旋转 + 2D Perlin 噪声 + 3D 体素闭/开运算与难度课程）。
   - 每个场景用 PPO（32,768 并行环境）训专家策略，再用 **DAgger** 蒸馏成单一通才策略并注入传感器噪声与外力扰动。
 - **真机 Click-and-Traverse（CAT）系统（§III-C）：** 在 **Unitree G1** 上部署基于 **Fast-LIO2 + OctoMap** 的 10 Hz LiDAR–IMU SLAM 建图与势场更新，用户在栅格地图上点击目标点即可自主穿行。
-- **关键实验（§IV，MuJoCo + Unitree G1）：**
+- **关键实验（§IV，MuJoCo + Unitree G1）：** 5 秒内无碰撞到达目标 0.1 m 内才记为成功。
   - **Table II（8 类测试场景）：** 全场景 SR **86.6%–97.5%**（如 Hurdle-Crouch 93.9%、Side-Hurdle-Crouch 86.6%、Side-Crouch 96.9%），大幅高于 ASTraversal（0.5%–82.1%）与 Humanoid Parkour（0.4%–88.7%）；去掉 $OBS_{Field}$ 在 Side-Hurdle-Crouch 降至 53.7%，去掉 $R_{Field}$ 在 Side-Hurdle-Crouch 跌至 0.0%。
   - **Table III（30 个未见美术设计场景）：** 从仅 3D-FRONT（Easy 62.0% / Hard 1.2%）扩到 Base + Syn-Full-Hard 后零样本 SR 升至 **Easy 95.2% / Hard 66.7%**。
   - **Table IV（Unitree G1 真机 4 类杂乱场景，每类 5 次）：** HumanoidPF 达 CrouchPass **4/5**、HurdlePass **5/5**、SidePass **5/5**、CrouchHurdle **4/5**，高于体素网格（1–3/5）与多层高程图（1–3/5）。
