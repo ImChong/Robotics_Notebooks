@@ -207,6 +207,11 @@ flowchart LR
 - [PackLab](../wiki/entities/paper-packlab.md) — 把仿真平台、专用多模态模型和分难度评测连在一起，让模型随箱内状态更新选择物体与落点。
 - [ReflexVLA / ReflexBench](../wiki/entities/paper-reflexvla.md) — 延迟感知的动态任务评测
 - [DexBench](../wiki/entities/dexbench.md) — 工业灵巧规格（OSC 六轴 / 18 任务），主张 breakdown curve 而非单一 SR；注意其评测仓仍标 coming soon，是**规格页而非可跑仿真榜**
+- [HUMANO](../wiki/entities/paper-humano-benchmark.md) — 100 项人形移动操作大规模基准，统一 64D SONIC 接口测 ID / 七类 OOD / 长程组合与 G1 真机迁移（`Symbiosis-Robotics/HUMANO` 已开源）
+- [LocoMan](../wiki/entities/paper-locoman-humanoid-benchmark.md) — 121 项仿真 G1 全身移动操作任务与 14,510 条演示基准
+- [Query：人形 Loco-Manip Benchmark 选型指南](../wiki/queries/humanoid-loco-manipulation-benchmark-selection.md) — 五视角对比十个人形移动操作基准与 G1 Sim2Sim 复现门槛
+- [BAVO-Bench](../wiki/entities/paper-bavo-bench.md) — 操作过程中插入外部遮挡的主动视觉基准，分离相机运动可见性增益与任务成功（`HCPLab-SYSU/BAVO-Bench` 已开源）
+- [Tacinf / Taco](../wiki/entities/paper-tacinf.md) — 配对 Sim2Real 触觉力评测基准，区分任务成功、目标力与测量力（`xiangixn/Taco` 已开源）
 - [ManiSkill-HAB](../wiki/entities/paper-notebook-maniskill-hab-a-benchmark-for-low-level-manipula.md) · [Mimicking-Bench](../wiki/entities/paper-notebook-mimicking-bench-a-benchmark-for-generalizable-hu.md) — 低层操作 / 人形模仿套件
 - [VLA SOTA Leaderboard](../wiki/entities/vla-sota-leaderboard.md) — 桌面 VLA 相对位次的外部索引（分数摘自论文，注意协议差异）
 
@@ -313,7 +318,7 @@ flowchart LR
 - 关键词：[动作后果分类 04 · 评估与后训练](../wiki/overview/wm-action-consequence-category-04-eval-posttrain.md)、[具身世界模型六路线 · 评估路线](../wiki/overview/embodied-wm-route-evaluation.md)、[WAM 纵深](depth-wam.md) Stage 5 方向 C
 
 **方向 D：专用域评测**
-- 跨本体生成评测（[H2R-Bench](../wiki/entities/paper-h2r-bench.md)）、人机协作物理一致性（[Physics-Consistent HRC Benchmark](../wiki/entities/paper-physics-consistent-hrc-benchmark.md)）、双臂遥操作（[TeleopBench](../wiki/entities/paper-notebook-teleopbench-a-simulator-centric-benchmark-for-du.md)）
+- 跨本体开放评测（[EmbodiVerse](../wiki/entities/paper-embodiverse.md) — 143 种机器人形态、1,000 项实景来源仿真任务及部署扰动，`MirroS-Lab/EmbodiVerse` 已开源）、跨本体生成评测（[H2R-Bench](../wiki/entities/paper-h2r-bench.md)）、人机协作物理一致性（[Physics-Consistent HRC Benchmark](../wiki/entities/paper-physics-consistent-hrc-benchmark.md)）、双臂遥操作（[TeleopBench](../wiki/entities/paper-notebook-teleopbench-a-simulator-centric-benchmark-for-du.md)）
 - 仿真与基准的整体谱系见 [论文笔记分类 11 · 仿真与基准](../wiki/overview/paper-notebook-category-11-simulation-benchmark.md)
 
 ---

@@ -135,6 +135,7 @@ flowchart LR
 
 #### 推荐读什么
 - [Agentic Manipulation Policies：可编程的智能体机器人操作策略](../wiki/methods/agentic-manipulation-policies.md) — 综述代码生成型、固定原语型、异构路由与结构化演化四类操作代理接口及延时边界。
+- [RoboAgentLab](../wiki/entities/paper-roboagentlab.md) — 按执行（Acting）、建设（Building）和演进（Evolving）三角色组织智能体机器人平台与 Pi 扩展（`RoboAgentLab/RoboAgentLab` 已开源）。
 - [Apple AMP1：面向机器人操作的智能体策略](../wiki/entities/paper-apple-amp1.md) — 前沿模型在持久 Python 环境中编排感知/几何/轨迹 SDK；记录 RoboLab-120 高成功率背后的 211 s 平均推理耗时与 AMP1+ 练习记忆。
 - [CaP-X：机器人编码智能体统一评测与改进框架](../wiki/entities/paper-agentic-2603-22435.md) — 继承 Code as Policies 思路，提供 CaP-Gym、三轴 CaP-Bench、CaP-Agent0 及可验证环境奖励强化学习 CaP-RL。
 - [Act-Observe-Rewrite（AOR）](../wiki/entities/paper-agentic-2603-04466.md) — 双时间尺度上下文学习：回合间利用关键帧图像与轨迹证据直接重写低层 Python 视觉与控制器代码。
@@ -165,6 +166,8 @@ flowchart LR
 - [Steerable VLA](../wiki/entities/paper-agentic-2602-13193.md) 与 [LFP：闭环语言反馈转向冻结 VLA](../wiki/entities/paper-lfp-vla-language-steering.md) — 分别通过多抽象层转向微调与保形校准语言改写，控制低层 VLA 动作走势。
 - [SOLVE：稀疏有序关键位姿接口](../wiki/entities/paper-solve-sparse-keyposes.md) 与 [BAPL：边界感知策略学习](../wiki/entities/paper-bapl-boundary-aware-policy-learning.md) — 解决编排 Agent 与底层视觉运动策略交接时的起姿分布对齐与位姿接口效率。
 - [CoRAL：VLM 先验 + LLM 代价合成 + 高频 MPPI](../wiki/entities/paper-agentic-2605-02600.md) 与 [AgenticNav：工具调用式零样本导航框架](../wiki/entities/paper-agentic-2606-10577.md) — 分别把工具化/编排范式延伸到接触丰富优化控制与无航点视觉语言导航。
+- [Harness²：让 VLM 构建精细操作工具链](../wiki/entities/paper-harness2-robotic-2611-41846.md) — 外层编码智能体在仿真中为受限步骤训练或编写专用工具，内层 VLM 逐步调用视觉定位器、视觉运动技能与控制脚本。
+- [ATLAS：人类视频 + Agentic Harness 人形全身控制](../wiki/entities/atlas-agentic-harness.md) — 单段人类视频 + 指令由 System 2 Agent 编排、冻结 ScaleBFM 全身跟踪执行并在真机在线训练末端残差重试（正式报告已发布，完整控制实现未见公开）。
 
 ---
 
@@ -269,6 +272,8 @@ flowchart LR
 **二、智能体驱动的仿真场景、奖励与数据自举**
 - [Eureka：编程大模型进化式奖励函数设计](../wiki/entities/paper-eureka-llm-reward-design.md) 与 [RDA：VLM 轨迹诊断双层奖励反思](../wiki/entities/paper-agentic-2606-01672.md) — 自动化代码奖励设计与视觉失败轨迹反思闭环。
 - [RoboSimStudio](../wiki/entities/robosimstudio.md)、[SceneSmith](../wiki/entities/paper-agentic-2602-09153.md)、[SAGE](../wiki/entities/paper-agentic-2602-10116.md) 与 [SimWorld Studio](../wiki/entities/paper-agentic-2605-09423.md) — 多智能体从视频或文本自动合成带关节属性、碰撞分解与物理沉降的仿真环境与训练数据。
+- [Cléo：Robot-Dev Agent 仿真构建与蒸馏](../wiki/entities/cleo-robot-dev-agent.md) — 让编程智能体在开发阶段建仿真、生成教师示范并迭代蒸馏，让快策略而非开发智能体留在真机控制回路。
+- [Agentic Data Curation](../wiki/entities/paper-agentic-data-curation.md) — 编码智能体追踪学生 rollout 失败并反查仿真 GaP 教师节点，迭代修正演示程序、配比与训练设置（`XinyueZhuXY/agentic-data-curation` 已开源）。
 - [RoboLineage：跨策略迭代的数据生命周期治理](../wiki/entities/paper-robolineage.md) — 用 schema 验证轨迹、审阅、数据锁与复采工件治理多轮策略迭代中的数据漂移。
 
 **三、真机经验回流与有界自改进**

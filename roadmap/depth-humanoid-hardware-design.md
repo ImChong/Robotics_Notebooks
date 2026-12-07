@@ -58,6 +58,7 @@ flowchart LR
 ### 推荐读什么
 - [Humanoid Hardware 101：七类子系统技术地图](../wiki/overview/humanoid-hardware-101-technology-map.md) — 先建立部件与成本全景
 - [Actuator 102 · 01：负载与质量螺旋](../wiki/overview/humanoid-actuator-102-load-and-mass-spiral.md) — 质量预算为什么是第一约束
+- [轮式与双足人形机器人部署选型](../wiki/comparisons/wheeled-vs-biped-humanoid-deployment.md) — 先用现场通行约束、操作包络、能源热负载与每合格件成本筛轮式 vs 双足构型，再定整机自由度与三大预算
 - [Query：主流人形机器人硬件对比](../wiki/queries/hardware-comparison.md) 与 [Query：人形硬件选型指南](../wiki/queries/humanoid-hardware-selection.md) — 用真实机型校准自己的指标
 - [控制环路延迟建模](../wiki/formalizations/control-loop-latency-modeling.md) — 延迟预算的形式化写法
 - [接触力环带宽](../wiki/concepts/contact-force-loop-bandwidth.md) — 延迟预算的下游消费者

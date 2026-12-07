@@ -112,9 +112,8 @@ flowchart TB
 
 ### 推荐读什么
 
-- [iMFPO](../wiki/entities/paper-imfpo.md) — 以漂移感知的速度对齐优化一步 Mean Flow 策略；区分动作生成时延与整机控制频率。
-
 - [π₀ 实体](../wiki/entities/paper-pi0.md)
+- [iMFPO](../wiki/entities/paper-imfpo.md) — 以漂移感知的速度对齐优化一步 Mean Flow 策略；区分动作生成时延与整机控制频率。
 - 博客：<https://www.physicalintelligence.company/blog/pi0> · 代码：<https://github.com/Physical-Intelligence/openpi> · arXiv：<https://arxiv.org/abs/2410.24164>
 
 ### 学完输出什么
@@ -221,10 +220,12 @@ flowchart LR
 
 ## 和其他页面的关系
 
-- 广义 VLA 部署与数据：[VLA 纵深](depth-vla.md)
-- DP 在 IL 路线中的位置：[模仿学习纵深](depth-imitation-learning.md) Stage 3
-- 人形整机栈：[BFM 纵深](depth-bfm.md) Stage 4（高层 VLA + 低层 WBC）
-- 骨干族谱：[模型架构纵深](depth-model-architecture.md)
+- 完整成长路线参考：[主路线：运动控制 → 物理智能全栈成长路线](motion-control.md)
+- 相关纵深路线（按主题邻近，完整目录见 [路线总览](motion-control.md#depth-optional-index)）：
+  - 广义 VLA 部署与数据：[VLA 纵深](depth-vla.md)
+  - DP 在 IL 路线中的位置：[模仿学习纵深](depth-imitation-learning.md) Stage 3
+  - 人形整机栈：[BFM 纵深](depth-bfm.md) Stage 4（高层 VLA + 低层 WBC）
+  - 骨干族谱：[模型架构纵深](depth-model-architecture.md)
 
 ## 参考来源
 

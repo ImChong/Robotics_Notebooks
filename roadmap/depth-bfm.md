@@ -115,7 +115,7 @@ flowchart LR
 
 ### 推荐读什么
 - 谱系锚点：[DeepMimic](../wiki/methods/deepmimic.md)、[ASE](../wiki/methods/ase.md)、[PHC](../wiki/entities/phc.md)、[MaskedMimic](../wiki/entities/paper-bfm-17-maskedmimic.md)、[HOVER](../wiki/entities/paper-bfm-14-hover.md)
-- [SONIC](../wiki/entities/nvidia-sonic.md) 与 [BeyondMimic](../wiki/methods/beyondmimic.md) — 工程可用的跟踪基座
+- [SONIC](../wiki/entities/nvidia-sonic.md)、[BeyondMimic](../wiki/methods/beyondmimic.md) 与 [Holosoma](../wiki/entities/holosoma.md)（Amazon FAR 开源人形全身 RL 训练、推理与 OmniRetarget 一体化框架，支持 IsaacSim/MJWarp/MuJoCo 与 G1/T1 部署）— 工程可用的跟踪基座
 - [Whole-Body Tracking Pipeline](../wiki/concepts/whole-body-tracking-pipeline.md)
 - [Query：人形动作跟踪方法选型](../wiki/queries/humanoid-motion-tracking-method-selection.md)
 - [2026 人形 WBC 12 项开源路线对照](../wiki/comparisons/humanoid-wbc-open-source-12-2026.md) — 按 tracking、跨模态生成、无监督技能和任务级 VLA/移动操作分层，帮助确定 Stage 2 低层控制与后续 Stage 3–4 的接口边界。
@@ -128,6 +128,8 @@ flowchart LR
 - [HumanTracker](../wiki/entities/paper-humantracker.md) — 四族光学跟踪基准 + HumanScore，把参考表示/rollout 记账/终止准则钉死统一评测 GMT/TWIST2/SONIC/Humanoid-GPT；族均衡对齐率 90.83%，比最强单条解析诊断高约 6.8 点；评测代码已开源，153h/25K 数据集待发布
 - [GigaBrain-WBC-0.5](../wiki/entities/paper-gigabrain-wbc-0-5.md) — 首个 humanoid Behavior World Model：因果 Transformer 联合预测 action/state/next-command GMM，自动 3D terrain 标注 + 在线 Mahalanobis retract；Terrain SR 81.3%、Fall recovery 99.3%；官方代码 [open-gigaai/giga-brain-wbc](https://github.com/open-gigaai/giga-brain-wbc) 已开源（Apache-2.0，含 G1 29-DoF / Maker L01 训练、ONNX 导出与 MuJoCo 评测）
 - [HoloMotion-2](../wiki/entities/paper-holomotion-2.md) — 同一执行器兼容稀疏与稠密定时位姿；对比蒸馏与可微世界模型闭环更新，并区分 v2.0 可运行预览和 v2.1 报告。
+- [HoloMotion-1.5](../wiki/entities/paper-holomotion-1-5.md) — 地平线 406.1M MoE 人形全身跟踪三阶段配方（共享通才 → 并行残差专家 → 全局路由），从 G1 参考起 83 活跃 GPU 小时训练（`HorizonRobotics/HoloMotion`）。
+- [FMP](../wiki/entities/paper-fmp-humanoid.md) — 冻结流匹配运动先验从自身短运动窗构造局部跟踪参考，为 PPO 提供可分组风格奖励；部署仅运行策略。
 - [SuperMimic](../wiki/entities/paper-supermimic.md) — 动作跟踪策略与可微世界模型联合训练，短时想象 rollout + 解析梯度降低大规模人形全身控制的训练算力
 - [DynaMimic](../wiki/entities/paper-dynamimic.md) — 以接触力监督和刚体积分替代直接状态转移，对比分离的全局与根相对误差。
 - [InstantTrack](../wiki/entities/instanttrack.md) — G1 全身动作跟踪的单卡吞吐优化；用 40 段同集评估区分每秒迭代、连续达标与未见动作泛化。
@@ -205,6 +207,8 @@ flowchart LR
 - [ECHO：上下文行为基础模型（arXiv:2611.25778）](../wiki/entities/paper-echo-bfm.md) — 冻结通用 ECHO-PRE，用状态—动作历史编码物性，再用残差策略适配负载与动力学；无需推理时梯度更新。
 - [ALERT：通用 Motion Tracker 的轻量主动避人适配](../wiki/entities/paper-alert-human-avoidance.md) — Stage 4 轻量适配案例：冻结 SONIC/TWIST2/BFM-Zero 的原生参考编码与动作主干，在动作层用 LiDAR 人体势场和条件 LoRA 学局部避让；并区分习得避障与形式化安全约束。
 - [PERA：面向持续全身控制的可插拔动作专家](../wiki/entities/paper-pera-plugin-experts.md) — 冻结预训练 MoE 全身策略，以约 1.03% 参数插件专家学新任务且关闭即可无损恢复旧动作路径。
+- [Thor2：对齐运动—力先验的人形全身控制](../wiki/entities/paper-thor2.md) — BAAI：同步人体姿态与双手三维力先验 + 动力学可行缩放 + 有界特征残差训练 G1 带载跟踪；真机从观测历史估计潜变量，不读手部力传感器。
+- [Safety-Conditioned Motion Tracking](../wiki/entities/paper-safety-conditioned-motion-tracking.md) — Amazon FAR/Stanford/UCB/NVIDIA：先学无障碍跟踪专家，再零初始化引入 10 球近接观测与概率终止训练 G1 避障（`amazon-far/safe_motion_tracking` 已开源）。
 
 ### 学完输出什么
 - 能为"人形 + 语言任务"设计一套分层方案，并说清接口选型的取舍

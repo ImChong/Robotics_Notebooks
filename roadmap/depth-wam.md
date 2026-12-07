@@ -66,7 +66,7 @@ flowchart LR
 - [视频生成工作流 vs 交互式世界模型（技术边界）](../wiki/comparisons/video-generation-workflow-vs-interactive-world-models.md) — 区分训练期视频增扩工具链与推理/联合建模的交互式世界–动作模型
 - [Query：具身大模型家族分类学闭环](../wiki/queries/embodied-fm-taxonomy-loop.md) — WAM 对应五层闭环的 **⑤ 推演层 · 联合建模**
 - Wang et al., *World Action Models* — [arXiv:2605.12090](https://arxiv.org/abs/2605.12090)
-- Lu et al., *World-Action Models for Robot Learning and Control: A Survey* — [arXiv:2609.16074](https://arxiv.org/abs/2609.16074) · 站内 [RCL 综述实体](../wiki/entities/paper-rcl-wam-robot-learning-control-survey.md) + [Awesome 564 条](../wiki/entities/paper-rcl-wam-robot-learning-control-survey.md)
+- Lu et al., *World-Action Models for Robot Learning and Control: A Survey* — [arXiv:2609.16074](https://arxiv.org/abs/2609.16074) · 站内 [RCL 综述实体](../wiki/entities/paper-rcl-wam-robot-learning-control-survey.md) + [Awesome 564 条技术地图](../wiki/overview/rcl-awesome-wam-technology-map.md)
 
 ### 学完输出什么
 - 能一句话说清 WAM 是什么、不是什么（相对 VLA 与外挂仿真）
@@ -225,6 +225,9 @@ flowchart LR
 - [GlanceWAM](../wiki/entities/paper-glancewam.md) — 单视频 DiT 内异步稀疏前瞻，想象离关键路径、动作头潜空间 48 ms 解码；RoboCasa 72.2%、LIBERO 99.0%；代码与权重已开源
 - [OpenWAM](../wiki/entities/paper-openwam.md) — 模块化 Infra + Study 六项对照提炼预训练三原则；OpenWAM-α Wan2.2-5B + ActionDiT mutual mask；518.5M 帧一阶段 ego+robot 共训；LIBERO 99.3%、RoboTwin2.0-Full 93.60%、RoboDojo 真机 37.6 分/24.4% SR；GitHub + HF 46 检查点已开源
 - [ZERITH 2.5：先视觉适配再联合策略学习](../wiki/entities/paper-zerith-v25.md) — 固定 30k 更新预算，先以宽噪声目标域视频做 S1，再让动作分支在 S2 持续读取视频 K/V；适合和 OpenWAM 的联合预训练配方对照，不把 56.70% 消融值混作完整模型 LIBERO-Plus 93.70%。
+- [Praxis-1（Runway）](../wiki/entities/runway-praxis-1.md) — 大规模视频生成预训练 + 具身视频/动作联合中训，从共享视频骨干中间特征耦合未来预测与动作块生成；官方已发布模型与推理/微调源码（`runwayml/praxis-1-oss`）
+- [MemE-WAM](../wiki/entities/paper-meme-wam.md) — 清华/Spirit AI 等：多尺度时空历史压缩 + 训练期过去/未来潜在转移监督整形历史表达，推理期仅运行 5 步流匹配动作专家；项目页仓库当前仅静态站
+- [GRAVIS](../wiki/entities/paper-gravis-world-action-model.md) — 先从真实交互视频学习物理视觉先验，再用统一动作与显式形态条件对齐人类、机器人与便携示教数据
 
 ### 学完输出什么
 - 能比较至少两种 Joint 实现（扩散双塔 vs 潜自回归闭环）的延迟与闭环形态
@@ -268,6 +271,7 @@ flowchart LR
 - [GAC：通用动作评审器](../wiki/entities/paper-generalist-action-critic.md) — **Stage 4 部署前筛选边界对照**：仅在拒绝原选时重排固定候选，不生成动作；区分 NAVSIM 恢复、原高分退化和等待评审的 HUGSIM 仿真。
 - [ThinkWAM：提议—再思考—精炼](../wiki/entities/paper-thinkwam-2611-21258.md) — 执行前以预测未来与动作残差重新生成动作；两遍推理的真机 101.2 ms 与 LIBERO 153.48 ms 不同口径。
 - [SANA-Robot：混合记忆与异步执行](../wiki/entities/paper-sana-robot-2611-28943.md) — 对照有状态策略如何按相位缓冲历史；区分 115 ms/块、30 Hz 真机执行和低位量化折中。
+- [WASD（Writing Agents Steer Dreams）](../wiki/entities/paper-wasd-writing-agents-steer-dreams.md) — 推理智能体查看 WAM 预测的未来视频并改写潜变量帧，冻结模型据此生成纠偏动作而不逐帧遥控；项目页仓库当前仅静态站
 - [接触操作纵深](depth-contact-manipulation.md) — 力 / 触觉工程侧展开
 
 ### 学完输出什么
@@ -290,7 +294,7 @@ flowchart LR
 
 **方向 B：导航与空间决策中的 WAM**
 - image-goal / 空中 VLN 上的 Joint 或自回归 WAM；与经典 VLN / 导航 VLA 的接口
-- 关键词：[NavWAM](../wiki/entities/paper-navwam-goal-conditioned-visual-navigation-wam.md)、[WorldVLN](../wiki/entities/paper-worldvln-aerial-vln-wam.md)、[导航纵深](depth-navigation.md)
+- 关键词：[NavWAM](../wiki/entities/paper-navwam-goal-conditioned-visual-navigation-wam.md)、[WorldVLN](../wiki/entities/paper-worldvln-aerial-vln-wam.md)、[WAMderer](../wiki/entities/paper-wamderer.md)（像素对齐相机射线联合生成走行视频与相机轨迹，`cvlab-kaist/WAMderer` 已开源）、[导航纵深](depth-navigation.md)
 
 **方向 C：评测与安全一致性**
 - [WAM 设计要素受控实证](../wiki/entities/paper-wam-design-empirical-study.md) — 六种因果、八种潜表征、四类目标的 ID/OOD 对照；用时序反转和 DROID 离线验证区分辅助世界监督与真实闭环价值。

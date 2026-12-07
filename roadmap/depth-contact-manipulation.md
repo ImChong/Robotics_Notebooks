@@ -164,6 +164,11 @@ flowchart LR
 - [Norm2Tex](../wiki/entities/paper-norm2tex.md) — 把法线纹理转成高度信息，在触觉渲染前修改深度图，为现有模拟器增加高频表面细节。
 - [Berkeley QUAD Hand](../wiki/entities/paper-berkeley-quad-hand.md) — 用非对称驱动和柔顺耦合让不同手指分工，兼顾灵巧与持续握力，并控制体积与发热。
 - [CoDance](../wiki/entities/paper-codance.md) — 双人舞视频构造双手受力感知片段，多连杆顺应增强 + RL 使 G1 跟随舞伴时对接触力作出让步
+- [Sequential Dexterity](../wiki/entities/paper-sequential-dexterity.md)（CoRL 2023）— 双向优化串联搜索、翻转、抓取、插入等灵巧手子策略，用下游可行性反向调整上游终态（`sequential-dexterity/SeqDex` 已开源）
+- [SpatialDex](../wiki/entities/paper-reconstruction-augmented-bimanual-pretraining-rgb-human-video.md) — 从纯 RGB 人类视频重建对齐三维场景与手部运动并预训练，再用目标机器人 RGB-D 示范微调双臂手腕与手指策略（`grillab/SpatialDex` 已开源仿真评测与权重）
+- [Tacinf](../wiki/entities/paper-tacinf.md) — 统一触觉、动作与力接口，连接 Tabero 仿真、VTLA 后训练、Tacumi 手持示教与 Taco 配对 Sim2Real 评测（`xiangixn/Taco` 已开源）
+- [BAVO-Bench](../wiki/entities/paper-bavo-bench.md) — 操作中插入外部遮挡的主动视觉基准与 A-FAR 双臂观察/操作联合策略（`HCPLab-SYSU/BAVO-Bench` 已开源）
+- [RoboPSer](../wiki/entities/paper-robopser.md) — 真机失败诊断 + 学习式接触补偿仿真 + 真机残差 RL 迭代校正高动态指间换位
 - Luo et al., *DEFT: Dexterous Fine-Grained Manipulation Transformer* (2024)
 
 ### 推荐做什么

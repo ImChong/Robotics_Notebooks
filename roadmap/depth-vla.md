@@ -194,6 +194,9 @@ flowchart LR
 - [RoboEdit](../wiki/entities/paper-roboedit.md) — 把人类操作 RGB 视频编辑为物理 plausible 机器人视频 + 3D hand states，自动构造 14M 帧 RoboEdit-14M（7 种本体）；编辑 SOTA + 真机 Franka 下游控制；`v4` 增补项目页 `roboedit.github.io`，仍无公开代码/数据仓
 - [Ego2Robot](../wiki/entities/paper-ego2robot.md) — 第一人称人视频经重定向 + 臂合成 + 三级质检，合成 15 形态 18,561 h 机器人数据；与真机共训提升 RoboTwin 解耦 OOD；合成管线、LeRobot 转换与 RoboTwin 评测代码已在官方仓开源，完整 18,561 h 合成数据与权重仍未公开
 - [Spirit-v1.5](../wiki/entities/cn-os-spirit-v1-5.md) — [千寻智能](../wiki/entities/spirit-ai.md)开源操作基础模型（`Qwen3-VL-4B` + 18 层 `BaseDiT`，MIT 代码 / Apache-2.0 HF 权重）；主打非脚本 Open-Ended Diverse Collection 替代 Clean Data，微调未见任务所需迭代步数减少 40% 并曾登 RoboChallenge Table30 榜首（预训练全量语料未公开）
+- [Amazon FAR-1](../wiki/entities/paper-amazon-far-1.md) — 62B 原生机器人多模态底座：快速视觉解码与 60B 离散 MoE 推理路径分工，注意本发布主要验证感知与具身理解，未公开权重/源码
+- [Physical Words (PhysWord)](../wiki/entities/paper-physical-words-latent-reasoning-manipulation.md) — NVIDIA：以原子物理动作词汇作为潜在推理语义锚点，将隐藏状态与未来观测潜在表示对齐
+- [Less Fusion, Same Action](../wiki/entities/paper-less-fusion-same-action.md) — 下游适配时仅保留浅层跨专家注意力，检验 MoT 机器人策略冗余融合裁剪后的动作保持边界
 
 ### 学完输出什么
 - 能说清 VLA 数据金字塔（真机演示 / 仿真 / 人类视频 / 互联网视频）各层的作用与代价
@@ -268,6 +271,10 @@ flowchart LR
 - [FlashVLA](../wiki/entities/paper-flashvla.md)（UCSD/MIT）— 给流匹配 VLA 接上交错噪声缓冲 + chunk 级因果注意力，稳态每步吐一块动作，同时压低逐步延迟与异步观测错配；LIBERO 异步 2.43×（96.9%→97.8%）；`z-lab/flashvla` 算法/仿真评测与 HF `π₀.₅` 权重已开源（不含 Franka 实机驱动与 Gello 数据）
 - [Legato](../wiki/entities/paper-legato.md)（RSS 2026 · 上交/千寻/清华等）— 训练期以动作–噪声混合与重塑速度场目标学会三段调度动作延续，异步部署时无需推理期 VJP 反向传播、真机 $\pi_{0.5}$ / GR00T N1.6 抑制块间模态切换并缩短执行时间（MIT 仅开源 `Legato-kinetix` 2D 仿真实现）
 - [SequenceLink](../wiki/entities/sequencelink.md) — 面向广域网的机器人策略推理数据面，公开端侧观测上传、远端推理与按剩余动作时间约束的多机批处理
+- [DuoRT](../wiki/entities/duort.md) — 快慢双系统 VLA 推理引擎：异步视觉语言上下文缓存 + CUDA Graph 动作块与 RTC 拼接，兼容 OpenPI WebSocket 及 π₀.₅/GR00T/SmolVLA/LingBot-VLA2（`duort-project/duort` 已开源）
+- [LongContextVLA](../wiki/entities/paper-longcontextvla.md) — 桌面策略中缓存带时间戳俯视图历史，配合并行推理监督与分组动作解码处理记忆依赖任务
+- [PACE](../wiki/entities/paper-pace-progress-conditioned-execution.md) — NeurIPS 2026：预测任务终态与推进量作为动作条件并在执行后监测实际推进差（`Fei-Ni/PACE` 已开源）
+- [Relate2Act](../wiki/entities/paper-relate2act.md) — 显式预测当前指令与源/目标物体并以其几何历史驱动扩散动作解码（`relate2act/robocasa_relations` 已开源基准）
 - [Query：操作 VLA 架构选型](../wiki/queries/manipulation-vla-architecture-selection.md)
 - [TipDex-VTLA](../wiki/entities/paper-tipdex-vtla.md) — 2 Hz 慢端上下文与 30 Hz 快触觉细化，按执行时间保护已提交动作；适合接触丰富操作的可靠性闭环。
 
@@ -299,7 +306,7 @@ flowchart LR
 - [PAFF](../wiki/entities/paper-paff-2212-07398.md) — 用基础模型反馈重标注目标域交互，再监督微调策略；对照 RL 与重标注驱动的适应。
 - 用 RL / 真机数据闭环继续改进预训练策略
 - [PEAR / Robot-Use RL](../wiki/entities/paper-pear-robot-use-rl.md) — 无机器人示范、在仿真中强化学习多轮视觉推理及末端位姿操作；对照传统动作块 VLA 的训练信号与执行延迟。
-- 关键词：[ENPIRE](../wiki/methods/enpire.md)、[安全真机 RL 微调](../wiki/concepts/safe-real-world-rl-fine-tuning.md)、[STEAM](../wiki/entities/paper-steam-advantage-modeling.md)（自监督时序 advantage 离线提纯 π₀，已集成于官方 `RLinf`）、[WCM](../wiki/entities/paper-wcm-world-critic-model.md)（世界模型 critic 修正 VLA RL 单帧价值估计错配，4 基准 149 任务提升显著；`sylvestf/WCM` 已 MIT 开源 critic，RL 策略代码待发）、[TEMPO](../wiki/entities/paper-tempo.md)（语义 projection 低频 / action expert 高频双 TD3；CALVIN SR5 81.7%，匿名页 404 且未开源）、[AutoIntervene](../wiki/entities/paper-autointervene.md)（chunk 策略视觉–动作支持校准接管，选择性 DAgger；算法未开源，同名仓为静态页镜像）、[Prism-GRPO](../wiki/entities/paper-prism-grpo.md)（success+quality 打破 Binary GRPO 同结果组退化，RoboTwin rollout 最多 −56%；独立补丁未开源）
+- 关键词：[ENPIRE](../wiki/methods/enpire.md)、[安全真机 RL 微调](../wiki/concepts/safe-real-world-rl-fine-tuning.md)、[verl-vla](../wiki/entities/verl-vla.md)（基于 verl 的分布式 VLA 后训练平台，解耦 workflow/trainer/TrainCluster，串联遥操作、SFT 与 SAC/RL rollout，`verl-project/verl-vla` 已开源）、[RTN（Reward-Tilted Noise）](../wiki/entities/paper-reward-tilted-noise.md)（冻结生成式策略，只在输入噪声空间按动作价值学习条件采样分布）、[STEAM](../wiki/entities/paper-steam-advantage-modeling.md)（自监督时序 advantage 离线提纯 π₀，已集成于官方 `RLinf`）、[WCM](../wiki/entities/paper-wcm-world-critic-model.md)（世界模型 critic 修正 VLA RL 单帧价值估计错配，4 基准 149 任务提升显著；`sylvestf/WCM` 已 MIT 开源 critic，RL 策略代码待发）、[TEMPO](../wiki/entities/paper-tempo.md)（语义 projection 低频 / action expert 高频双 TD3；CALVIN SR5 81.7%，匿名页 404 且未开源）、[AutoIntervene](../wiki/entities/paper-autointervene.md)（chunk 策略视觉–动作支持校准接管，选择性 DAgger；算法未开源，同名仓为静态页镜像）、[Prism-GRPO](../wiki/entities/paper-prism-grpo.md)（success+quality 打破 Binary GRPO 同结果组退化，RoboTwin rollout 最多 −56%；独立补丁未开源）
 
 **方向 B：世界模型融合**
 
