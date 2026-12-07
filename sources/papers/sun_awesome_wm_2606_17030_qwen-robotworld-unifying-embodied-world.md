@@ -27,3 +27,8 @@
 
 - 实体页：[`wiki/entities/qwen-robot-world.md`](../../wiki/entities/qwen-robot-world.md)
 - 列表实体：[`wiki/entities/awesome-world-models.md`](../../wiki/entities/awesome-world-models.md)
+
+## 原文复核（2026-12-07）
+
+- **通读：** 已完成
+- **版本与范围：** [arXiv:2606.17030v3 PDF](https://arxiv.org/pdf/2606.17030v3)，共 25 页。正文的 EWK 数据与模型、各生成基准及跨形态/跨视角分析。表 2、3 的总分 4.60、4.952 分别属于 EWMBench、DreamGen Bench，不能横比；§5.2.3 的 RoboTwin-IF 是未见任务的生成评估，但训练混合含少量开源 RoboTwin 数据，不能解读为对整个模拟器零接触，更不是实机成功率。

@@ -12,6 +12,7 @@ project_id: agentic-2209-11302
 arxiv: '2209.11302'
 project_page: http://progprompt.github.io
 sources:
+- ../../sources/papers/progprompt-original.md
 - ../../sources/repos/progprompt-vh.md
 - ../../sources/repos/awesome-agentic-robots-survey-index.md
 related:
@@ -20,6 +21,8 @@ related:
 - ../concepts/llm-robotics-control-interfaces.md
 - ./paper-towards-agentic-robots-survey.md
 summary: ProgPrompt 将机器人任务规划构造成 Python 风格程序补全提示（含动作原语 import、场景对象列表、自然语言注释与 assert/else 断言恢复），在不进行模型微调的前提下生成受环境状态与机器人能力约束的可执行任务计划。
+original:
+  - ../../sources/papers/progprompt-original.md
 ---
 
 # ProgPrompt: Generating Situated Robot Task Plans using Large Language Models
@@ -210,3 +213,5 @@ sequenceDiagram
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2209.11302v1 论文页面](https://arxiv.org/abs/2209.11302)（[PDF 原文](https://arxiv.org/pdf/2209.11302)）
 - [ProgPrompt 官方项目页](http://progprompt.github.io)
+
+- [论文全文复核与实验口径](../../sources/papers/progprompt-original.md)

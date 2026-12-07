@@ -31,6 +31,8 @@ summary: Qwen-RobotWorld 是通义具身世界模型：以自然语言统一操�
 project_id: qwen-robot-world
 arxiv: '2606.17030'
 venue: arXiv 2026
+original:
+  - ../../sources/papers/sun_awesome_wm_2606_17030_qwen-robotworld-unifying-embodied-world.md
 ---
 
 # Qwen-RobotWorld

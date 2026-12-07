@@ -30,3 +30,10 @@
 
 - 实体页：[`wiki/entities/paper-rcl-2510-13626-libero-plus-in-depth-robustness-analysis-of-visi.md`](../../wiki/entities/paper-rcl-2510-13626-libero-plus-in-depth-robustness-analysis-of-visi.md)
 - 列表实体：[`wiki/entities/paper-rcl-wam-robot-learning-control-survey.md`](../../wiki/entities/paper-rcl-wam-robot-learning-control-survey.md)
+
+## 原文复核（2026-12-07）
+
+- **通读：** 已完成
+- **原文版本：** [arXiv:2510.13626v3 PDF](https://arxiv.org/pdf/2510.13626v3)（32 页）
+- **方法、实验和局限：** §3–8 与附录：分开扰动物体布局、背景、光照、视角、机械臂初态、指令和传感器噪声。附录 A–C 给出扰动参数和筛选，D 说明训练扩增，F 检验组合扰动与独立性假设。表 2 的 79.6% 为加扩增轨迹后训练所得，非原版即达；摄像机鲁棒性 92.8% 也是该仿真模型配置下的数值。语言的改写与换目标并非同一测试；成功率下降不能单独证明基座模型未理解语言。
+- **复核边界：** 仅核对论文报告与附录，不代表重跑了实验。

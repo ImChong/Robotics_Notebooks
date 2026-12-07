@@ -19,6 +19,8 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_2408_14035_fast-livo2-fast-direct-lidar-inertial-vi.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+original:
+  - ../../sources/papers/rcl_awesome_wam_2408_14035_fast-livo2-fast-direct-lidar-inertial-vi.md
 ---
 
 # FAST-LIVO2

@@ -20,6 +20,8 @@ related:
 sources:
   - ../../sources/repos/nuwa-skill.md
 summary: "女娲.skill（alchaincyf/nuwa-skill）从公开信息蒸馏任意人物的认知操作系统（心智模型、决策启发式、表达 DNA、反模式与诚实边界）为可运行 Agent Skill；非角色扮演，经六路采集、三重验证与保真度盲测，与仓颉（蒸馏书）、达尔文（进化）构成造 skill 三角。"
+original:
+  - ../../sources/repos/nuwa-skill.md
 ---
 
 # Nuwa Skill（女娲.skill）

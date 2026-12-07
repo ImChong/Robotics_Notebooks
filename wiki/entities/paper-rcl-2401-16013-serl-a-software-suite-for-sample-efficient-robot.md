@@ -20,6 +20,8 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_2401_16013_serl-a-software-suite-for-sample-efficie.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+original:
+  - ../../sources/papers/rcl_awesome_wam_2401_16013_serl-a-software-suite-for-sample-efficie.md
 ---
 
 # SERL

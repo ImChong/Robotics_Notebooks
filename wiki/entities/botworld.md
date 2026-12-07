@@ -22,6 +22,8 @@ sources:
   - ../../sources/repos/botworld_lingbotworld10.md
   - ../../sources/repos/botworld_abotworld.md
 summary: "BotWorld 是 EnkeeBot 运营的具身智能资产社区：在广场发现、审核发布与下载机器人模型与数据资产，并聚合 URDF Studio、Motion Studio、BotLab 及 step2urdf、Motrix 等生态工具。"
+original:
+  - ../../sources/sites/botworld.md
 ---
 
 # BotWorld（机器人资产平台）

@@ -11,6 +11,7 @@
 - **入库日期：** 2026-05-23
 - **一句话说明：** 面向「青龙」公版机的四层全栈开源（云端大脑 / 具身小脑 / 具身实体 / 具身数据）；软件以 **ROS-free 分层 C++ 控制框架** 与 **MPC+WBC 动力学控制包** 为主干，并辅以 Isaac Gym RL、ROS1/Gazebo 等历史/并行栈。
 - **沉淀到 wiki：** 是 → [`wiki/entities/openloong.md`](../../wiki/entities/openloong.md)
+- **通读：** 已完成
 
 ---
 
@@ -99,3 +100,7 @@
 - 主实体 [`wiki/entities/openloong.md`](../../wiki/entities/openloong.md)：Mermaid 全栈图 + 仓库链接表 + 软件/硬件分节。
 - 硬件 source：[`sources/repos/openloong_hardware.md`](openloong_hardware.md)
 - 社区 source：[`sources/sites/openloong_community.md`](../sites/openloong_community.md)
+
+## 2026-12-07 一手资料复核
+
+通读 [项目总览 README](https://github.com/loongOpen/OpenLoong/blob/afab3b83e95c68a23a3cdf3bb88dc240b1fb0242/README.md) 对四层架构、标准化总线与第三方许可的定义。总览是系统分工，不是单一可构建程序；Apache-2.0 仅是项目概述，模块须核对各自 LICENSE。

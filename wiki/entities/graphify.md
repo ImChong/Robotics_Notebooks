@@ -26,6 +26,8 @@ related:
 sources:
   - ../../sources/repos/graphify-labs_graphify.md
 summary: "graphify（Graphify-Labs/graphify）是面向 20+ 编码代理的可安装 Skill + CLI：用 tree-sitter 本地解析代码、用语义通道处理文档/PDF/图像/音视频，将任意文件夹编译为可遍历查询的知识图（非向量 RAG），输出 graph.json 与 GRAPH_REPORT.md，并可通过 Cursor 规则或 MCP 让代理优先图查询而非重读全文。"
+original:
+  - ../../sources/repos/graphify-labs_graphify.md
 ---
 
 # graphify（Graphify Labs）

@@ -14,6 +14,8 @@ related:
 sources:
   - ../../sources/repos/tnkr.md
   - ../../sources/sites/tnkr-open-duck-mini-v2.md
+original:
+  - ../../sources/repos/tnkr.md
 ---
 
 # Tnkr
@@ -93,7 +95,9 @@ flowchart LR
 
 ## 源码运行时序图
 
-**待核对**。该页讨论 Tnkr 平台，关联 Open Duck Mini V2 项目入口本次返回 HTTP 403。平台与示例的可运行实现边界尚需进一步核查。
+**不适用（平台自身的源码运行图）**。已重新访问平台文档、Studio 0.5.3 安装/采集说明以及 Open Duck Mini V2 开放项目指南。Studio 有安装和运行入口，但未找到平台与 Leonardo 的公开实现；Open Duck Mini Runtime 属于示例项目，见 [独立源码节点](./open-duck-mini-runtime.md)，不能拿它替代平台运行图。
+
+**采集前先查可见性：** 官方 0.5.3 说明写明当前录制流程会自动上传公开视频，设备验证会公开 Agent 资料。本机启动浏览器界面不等于离线存储。
 
 > 核对依据（2026-12-07）：<https://tnkr.ai/>、<https://tnkr.ai/open-duck-mini/open-duck-mini-v2>。
 

@@ -18,6 +18,8 @@ sources:
   - ../../sources/repos/awesome-tactile-force-aware-robot-learning.md
   - ../../sources/blogs/wechat_embodied_station_contact_predict_adapt_10_papers_2026-08-18.md
 summary: "TF-ART（NTU 等，arXiv:2608.07558）：触觉/力觉学习综述，用统一层级同时覆盖多模态与多阶段策略–控制管线；Awesome 清单已开源，无可运行训练。"
+original:
+  - ../../sources/papers/tf_art_tactile_force_survey_arxiv_2608_07558.md
 ---
 
 # TF-ART：接触学习要同时画模态和阶段
@@ -117,6 +119,13 @@ flowchart TB
 - [触觉机器人操作综述（力学驱动 + 数据驱动）](./paper-tactile-based-robotic-manipulation-survey.md) — 互补综述：按力学驱动与数据驱动两条路线组织触觉操作
 - [Manipulation](../tasks/manipulation.md)：综述系统梳理触觉与力觉感知在机器人操作与接触控制管线各阶段的作用。
 - [Tactile Impedance Control（基于触觉反馈的阻抗控制）](../methods/tactile-impedance-control.md)：综述将基于触觉反馈的阻抗与柔顺控制纳入底层接触细化与力控阶段。
+
+## 原文复核
+
+- §2–5：TF-ART 把观测／表征融合（Phase 0）、主动作产生（Phase 1）、基于特定模态的动作细化（Phase 2）与机器人端控制（Phase 3）逐层分离；腕部六维力／力矩能反映整体负载，指尖阵列更适合刻画局部接触状态，两者不等价。
+- §6 图 7、表 6：对任务样本的子集统计涵盖 53 篇和 21 类任务项，分别归入精密接触、可变形／表面接触、动态／多接触、家居长程；与整篇的参考文献数不是同一口径，并非统一协议下的策略性能排行榜。
+
+详见[作者原文归档](../../sources/papers/tf_art_tactile_force_survey_arxiv_2608_07558.md)。
 
 ## 参考来源
 

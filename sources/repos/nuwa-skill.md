@@ -2,6 +2,8 @@
 
 > 来源归档
 
+- **通读：** 已完成
+- **本次通读范围（2026-12-07）：** [官方项目说明全文](https://github.com/alchaincyf/nuwa-skill/blob/03081bf8e090319ab871d8289ef09cc12a42a119/README.md)；结合该页锁定的源码入口静态核查，未安装执行。
 - **标题：** 女娲.skill（Nuwa Skill）
 - **类型：** repo
 - **作者：** 花叔 Huashu（AI Native Coder，代表作小猫补光灯）
@@ -42,3 +44,7 @@
 - 内容蒸馏姊妹：[cangjie-skill.md](cangjie-skill.md)
 - 进化姊妹：[darwin-skill.md](darwin-skill.md)
 - 编码流程技能：[obra-superpowers.md](obra-superpowers.md)、[mattpocock-skills.md](mattpocock-skills.md)
+
+## 固定版本的一手资料复核（2026-12-07）
+
+v2 在采集前写先验快照，在提炼前封存已知决策题；产物把短 SKILL.md、案例与原话分开，FIDELITY.md 包含带技能与裸模型的盲评。作者自测衡量公开材料上的拟合，不验证真实人物的未公开立场。

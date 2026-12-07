@@ -23,6 +23,8 @@ sources:
   - ../../sources/sites/snuvclab-dwm-github-io.md
   - ../../sources/repos/snuvclab_dwm.md
 summary: "DWM（Dexterous World Models）在已知静态 3D 场景上，用场景–动作条件视频扩散把第一人称相机轨迹与手部网格轨迹转成可信的交互视频，通过修复模型恒等先验学残差动力学，并以合成精确对齐数据混合固定机位真实视频补全物理真实性。"
+original:
+  - ../../sources/papers/dwm_arxiv_2512_17907.md
 ---
 
 # DWM（Dexterous World Models，灵巧世界模型）

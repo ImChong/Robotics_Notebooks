@@ -8,6 +8,8 @@
 - **入库日期：** 2026-05-28
 - **一句话说明：** 面向开源机器人项目的「全栈仓库」：硬件 CAD、布线说明、软件版本、部署与数据/模型在同一项目空间协作，并内置 AI 工程助手 Leonardo。
 - **沉淀到 wiki：** [tnkr](../../wiki/entities/tnkr.md)
+- **通读：** 已完成
+- **核对范围：** [平台文档](https://tnkr.ai/docs)、[Studio 0.5.3 入门全文](https://tnkr.ai/docs/the-desktop-app)、[Open Duck Mini V2 官方项目](https://tnkr.ai/open-duck-mini/open-duck-mini-v2)与其 [Markdown 文档](https://tnkr.ai/open-duck-mini/open-duck-mini-v2/docs.md)。
 
 ---
 
@@ -62,3 +64,7 @@
 - 新建实体：[tnkr](../../wiki/entities/tnkr.md)
 - 建议交叉更新：[lerobot](../../wiki/entities/lerobot.md)、[urdf-studio](../../wiki/entities/urdf-studio.md)、[humanoid-robot](../../wiki/entities/humanoid-robot.md)
 - 发布视频摘录：[tnkr_launch_youtube_nlv.md](../blogs/tnkr_launch_youtube_nlv.md)
+
+## 2026-12-07 一手资料复核
+
+平台把 Hardware、Software、Wiring、Docs 放在 Project 下；同一个 Project 可对应多个 Agent 实例。Studio 启动本机浏览器界面，但 0.5.3 指南明确记载当前录制流程自动将公开录像（包含摄像头视频）上传，设备验证还会公开 Agent 资料。录制示范不等于实现训练或验证部署。项目的 Raspberry Pi Runtime 是 Open Duck Mini 的上游实现，不能据此声称 Tnkr Studio 或 Leonardo 内部代码已公开。

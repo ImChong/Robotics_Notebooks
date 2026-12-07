@@ -2,13 +2,15 @@
 
 > 来源归档
 
+- **通读：** 已完成
+- **本次通读范围（2026-12-07）：** [官方项目说明全文](https://github.com/DietrichGebert/ponytail/blob/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10/README.md)；结合该页锁定的源码入口静态核查，未安装执行。
 - **标题：** Ponytail
 - **类型：** repo
 - **作者：** Dietrich Gebert
 - **链接：** https://github.com/DietrichGebert/ponytail
 - **入库日期：** 2026-07-03
 - **热度快照（2026-10-01）：** Trendshift 叙事约 **+32.7k stars/月**；GitHub API 约 **149.3k** stars
-- **一句话说明：** 面向 20+ 编码代理 harness 的可安装技能/插件：用「懒但资深」的 **必要性阶梯（YAGNI → 复用 → stdlib → 原生 → 依赖 → 一行 → 最小实现）** 约束代理 **少写代码** 而非少做思考；宣称在真实 agentic 基准上平均约 **-54% LOC、-22% token、-20% cost、-27% time** 且 **100% 安全**（验证/错误处理/安全/无障碍不砍）。
+- **一句话说明：** 面向 20+ 编码代理 harness 的可安装技能/插件：用「懒但资深」的 **必要性阶梯（YAGNI → 复用 → stdlib → 原生 → 依赖 → 一行 → 最小实现）** 约束代理 **少写代码** 而非少做思考；宣称在真实 agentic 基准上平均约 **-54% LOC、-22% token、-20% cost、-27% time** ；安全测试通过率仅限所测用例（验证/错误处理/安全/无障碍不砍）。
 - **为什么值得保留：** 与本站 [Karpathy LLM Wiki](../../wiki/concepts/llm-wiki-karpathy.md) + [schema/ingest](../../schema/ingest-workflow.md) 维护强相关：本仓库 ingest 会反复改脚本与派生文件，ponytail 针对 **过度工程化（装库写 wrapper）** 而非单纯 **输出措辞**；与 [Caveman](caveman.md)（压缩 mouth）、[Superpowers](obra-superpowers.md)（交付流程）形成 **代码量 / 措辞 / 流程** 三角对照；README 含可复现 agentic benchmark（FastAPI+React 模板、12 任务、n=4）。
 - **沉淀到 wiki：** 是 → [`wiki/entities/ponytail.md`](../../wiki/entities/ponytail.md)
 
@@ -46,3 +48,7 @@
 - 输出 token 压缩：[caveman.md](caveman.md)（ponytail 基准对照臂之一）
 - 流程方法论：[obra-superpowers.md](obra-superpowers.md)
 - 日常工程技能：[mattpocock-skills.md](mattpocock-skills.md)
+
+## 固定版本的一手资料复核（2026-12-07）
+
+v5.3 README 的 v5 基准用 Claude Code + Opus 5.5 在 39 个任务上各重复五次，v5 的代码行数、输出 token、费用、时间分别为无技能基线的 47%、55%、74%、59%；六个安全测试场景的 30 次通过不能外推为通用安全保证。

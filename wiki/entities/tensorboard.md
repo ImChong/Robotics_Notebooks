@@ -15,6 +15,8 @@ related:
 sources:
   - ../../sources/repos/tensorboard.md
 summary: "TensorBoard 是离线优先的 ML 实验可视化套件：从本地 events 文件读取标量、直方图、计算图与 profiler；RSL-RL / mjlab / MimicKit 等机器人 RL 栈默认用它监控 mean_reward、分项 reward 与 PPO/AMP loss。"
+original:
+  - ../../sources/repos/tensorboard.md
 ---
 
 # TensorBoard
@@ -146,6 +148,8 @@ sequenceDiagram
 - [PyTorch SummaryWriter 文档](https://pytorch.org/docs/stable/tensorboard.html)
 
 ## 工程实践
+
+**对照一手 FAQ：** 遇到断点续训后曲线交叠，先用 `tensorboard --inspect --logdir <路径>` 查 step 范围；检查多个 writer 是否写入同一子目录。界面采样后的点数不能作为实际训练步数。
 
 把不同实验写入不同 run 目录，先检查标量发布频率和标签，再比较学习曲线。
 

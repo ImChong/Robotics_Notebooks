@@ -74,10 +74,10 @@ summary: "Sutton & Barto《Reinforcement Learning: An Introduction》是 RL 领�
 | Ch.1 §1.6 RL 史 | [强化学习史](../concepts/reinforcement-learning-history.md)（[§1.6 HTML](http://incompleteideas.net/book/ebook/node12.html)） |
 | Ch.3 有限 MDP | [MDP](../formalizations/mdp.md) |
 | Ch.4 动态规划 | [Bellman Equation](../formalizations/bellman-equation.md) |
-| Ch.6–7 TD / traces | [GAE](../formalizations/gae.md)、[Intentional Updates](../methods/intentional-updates-streaming-rl.md) |
-| Ch.8 函数逼近 | 人形 loco 中大状态空间策略网络 |
-| Ch.9 on-policy 预测与控制 | PPO/Actor-Critic 理论背景；实验谱系见 [Cartpole](../concepts/cartpole.md) |
-| Ch.17 规划与学习 | [Model-Based RL](../methods/model-based-rl.md) |
+| Ch.6–7 TD 与多步自举；Ch.12 资格迹 | [GAE](../formalizations/gae.md)、[Intentional Updates](../methods/intentional-updates-streaming-rl.md) |
+| Ch.9 函数逼近 | 人形 loco 中大状态空间策略网络 |
+| Ch.9–10 on-policy 预测与控制；Ch.13 策略梯度 | PPO/Actor-Critic 理论背景；实验谱系见 [Cartpole](../concepts/cartpole.md) |
+| Ch.8 规划与学习 | [Model-Based RL](../methods/model-based-rl.md) |
 
 ## 机制与架构图
 
@@ -86,11 +86,11 @@ flowchart TD
     Hist["Ch.1 §1.6 RL 历史 (三线汇合)"] --> MDP["Ch.3 有限 MDP 框架"]
     MDP --> DP["Ch.4 动态规划 (Bellman 备份)"]
     MDP --> MC["Ch.5 Monte Carlo (完整 Episode)"]
-    MDP --> TD["Ch.6-7 TD Learning 与 Eligibility Traces (衔接 GAE)"]
-    DP --> Approx["Ch.8-9 函数逼近与 On-policy 控制 (策略梯度 / Actor-Critic / Cartpole)"]
+    MDP --> TD["Ch.6–7 TD 与多步自举；Ch.12 资格迹"]
+    DP --> Approx["Ch.9–10 预测与控制；Ch.13 策略梯度"]
     MC --> Approx
     TD --> Approx
-    Approx --> Plan["Ch.17 规划与学习 (Model-Based RL)"]
+    Approx --> Plan["Ch.8 规划与学习 (Model-Based RL)"]
     Plan --> Comp["理论参照系 + 工程补完 (蘑菇书 / Spinning Up)"]
 ```
 

@@ -2,7 +2,7 @@
 type: entity
 title: GRAIL Loco-Manipulation Dataset（G1 合成轨迹）
 tags: [dataset, humanoid, loco-manipulation, synthetic-data, unitree-g1, huggingface, nvidia, sonic]
-summary: "Hugging Face 上的 GRAIL 公开集：约 22k 条物理可行的 Unitree G1 loco-manipulation 轨迹（video + 4D HOI recon + robot/objects pkl + USD），按 pickup/sitting/terrain 分目录；Apache 2.0（子资产许可各异）。"
+summary: "Hugging Face 上的 GRAIL 公开集：35,497 条仿真验证的的 Unitree G1 loco-manipulation 轨迹（video + 4D HOI recon + robot/objects pkl + USD），覆盖拾取、操作、坐姿及地形；原创数据 CC BY-NC 4.0（子资产许可各异）。"
 updated: 2026-12-07
 status: complete
 related:
@@ -16,6 +16,8 @@ sources:
   - ../../sources/sites/grail-locomanipulation-huggingface.md
   - ../../sources/papers/grail_arxiv_2606_05160.md
   - ../../sources/repos/grail_nvlabs.md
+original:
+  - ../../sources/sites/grail-locomanipulation-huggingface.md
 ---
 
 # GRAIL Loco-Manipulation Dataset（G1 合成轨迹）
@@ -39,32 +41,34 @@ sources:
 
 - **机器人关节空间直出：** 与 AMASS/OMOMO 等人体 MoCap 不同，轨迹已在 **G1 关节空间**（29 body + 双手 DOF），可直接作 WBT / IL 参考，跳过重定向摩擦。
 - **物理可行性由构造保证：** `robot/`、`objects/` 是 SONIC tracker 在 Isaac Lab 中 **实际跟出来的结果**，比纯 IK 重定向更接近可训练参考（论文 sim-to-real 叙事的基础）。
-- **多模态配对：** 同一条 `seq` 下对齐 **mp4 视频、SMPL-X recon、G1 traj、物体 6-DoF、USD 资产**，适合 HOI 重建、视觉策略与 tracker 三条线共用。
-- **规模：** 六类 HOI 合计 **~22k 运动 / ~5.5M 帧**（250 GB 级），覆盖 pick-up、sitting、楼梯/坡道/路缘。
+- **多模态配对：** 同一条 `seq` 下对齐 **mp4 视频、SMPL-X 或 SOMA 重建、G1 轨迹、物体 6-DoF、USD 资产**，适合 HOI 重建、视觉策略与 tracker 三条线共用。
+- **规模：** 按数据卡八行统计加总 **35,497 条运动**，含新增的楼梯批次与地面/桌面操作。
 
 ## 子集与规模
 
 | 类别 | 任务 | # 运动 | 总帧数 | 资产来源 |
 |------|------|--------|--------|----------|
 | `pickup_table` | 桌面拾取 | 2,991 | 747,750 | RoboCasa 衍生 |
-| `pickup_ground` | 地面拾取 | 1,613 | 611,625 | RoboCasa 衍生 |
+| `pickup_ground` | 地面拾取 | 1,736 | 651,000 | RoboCasa 衍生 |
 | `sitting` | 坐姿 | 1,748 | 218,500 | Hunyuan3D 生成 |
 | `slope` | 坡道 | 1,880 | 470,000 | 程序化地形 |
 | `curb` | 路缘 | 1,769 | 442,250 | 程序化地形 |
-| `stair` | 楼梯 | 12,188 | 3,047,000 | 合成+真实楼梯 |
+| `stair_p1`–`stair_p4` | 楼梯 | 24,700 | 5,707,600 | 合成+真实楼梯 |
+| `manip_ground` | 地面操作 | 600 | 75,600 | Hunyuan3D / ComAsset |
+| `manip_table` | 桌面操作 | 673 | 84,798 | Hunyuan3D / ComAsset |
 
 ## 数据格式（每条运动）
 
 | 文件 | 内容 |
 |------|------|
 | `video/<seq>.mp4` | 源合成 HOI 视频（24 fps） |
-| `recon/<seq>.pkl` | 4D HOI：SMPL-X + 物体 6-DoF（世界系） |
+| `recon/<seq>.pkl` | 4D HOI：SMPL-X 或 SOMA + 物体 6-DoF（世界系） |
 | `robot/<seq>.pkl` | G1 轨迹 `(T, 29)` + `hand_dof_pos`（**25 Hz**） |
 | `objects/<seq>.pkl` | 物体 6-DoF `(T, 7)`（xyz + quat） |
 | `meta/<seq>.pkl` | 长度、接触标志、源 ID |
 | `object_usd/<seq>.usd` | OpenUSD 物体 + textures |
 
-仓库另含 `checkpoint/`（GEM-SMPL、FoundationPose、SONIC）供复现完整 GRAIL 管线。
+操作子集 `manip_ground` / `manip_table` 的人体重建使用 SOMA（`human_data.model == "soma03"`）；人体重建为 24 fps，发布的机器人/物体仿真轨迹为 25 Hz。楼梯后两批有不同序列长度，按实际轨迹长度读取。数据卡 2026-07-15 更新公告给出已发布的通用跟踪权重与使用指南，不宜仅据数据卡概览中仍保留的待发布说明判断。
 
 ## 流程总览
 
@@ -79,13 +83,14 @@ flowchart LR
   end
   subgraph hf [HF 发布模态]
     mp4[video mp4]
+    pkl_h[recon pkl]
     pkl_r[robot pkl]
     pkl_o[objects pkl]
     usd[object USD]
   end
   asset --> vid --> recon --> ret --> sonic
   vid --> mp4
-  recon --> pkl_r
+  recon --> pkl_h
   sonic --> pkl_r
   sonic --> pkl_o
   asset --> usd
@@ -113,7 +118,7 @@ sequenceDiagram
 
 ## 许可与局限
 
-- **主许可：** GRAIL 原创轨迹与元数据为 **Apache 2.0**；RoboCasa / ComAsset 衍生物体须遵守 **CC BY 4.0 / ODC-By** 署名要求。
+- **主许可：** GRAIL 原创轨迹与元数据为 **CC BY-NC 4.0**；RoboCasa / ComAsset 衍生物体须遵守 **CC BY 4.0 / ODC-By** 署名要求。
 - **单平台：** 仅 **G1**；跨具身需额外重定向。
 - **合成→真机鸿沟：** 源视频全合成，视觉条件策略可能需真机视频微调；数据集 **不含力/触觉标注**。
 - **`.pkl` 安全：** 官方提醒 pickle 加载需在可信环境；验证 HF hash / commit 完整性。
@@ -144,6 +149,6 @@ sequenceDiagram
 
 ## 参考来源
 
-- [grail-locomanipulation-huggingface.md](../../sources/sites/grail-locomanipulation-huggingface.md) — Hugging Face 模型卡策展
+- [grail-locomanipulation-huggingface.md](../../sources/sites/grail-locomanipulation-huggingface.md) — 已通读当前 Hugging Face 官方数据卡
 - [grail_arxiv_2606_05160.md](../../sources/papers/grail_arxiv_2606_05160.md) — 论文与管线上下文
 - [grail_nvlabs.md](../../sources/repos/grail_nvlabs.md) — 官方代码仓

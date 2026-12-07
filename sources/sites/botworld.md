@@ -9,6 +9,7 @@
 - **入库日期：** 2026-06-18
 - **一句话说明：** 一站式机器人资产平台：在广场发现、上传、审核与复用 **机器人模型、动作/数据资产、技能、场景与案例**；内置 **URDF Studio / Motion Studio / BotLab** 工作区入口，并聚合 **step2urdf、Motrix Viewer、BridgeDP Engine** 等生态工具。
 - **沉淀到 wiki：** [BotWorld](../../wiki/entities/botworld.md)
+- **通读：** 已完成
 
 ---
 
@@ -99,3 +100,7 @@
 - 平台首页：<https://botworld.enkeebot.com/>
 - URDF Studio GitHub：<https://github.com/OpenLegged/URDF-Studio>
 - D-Robotics 社区：<https://www.d-robotics.cc/>
+
+## 2026-12-07 一手资料复核
+
+通读 [官方中文产品说明](https://botworld.enkeebot.com/zh/) 的资产分类、流程、能力和 FAQ。公开浏览、预览、下载与需登录的上传、收藏和管理是两个权限层；下载资产仍按各自许可证使用。平台负责资产入口，URDF Studio、Motion Studio 和 BotLab 是可独立使用的下游产品。产品说明通读不等于取得平台后端源码；本页已有时序图只覆盖公开 World Model 基线，不代表 BotWorld 平台运行机制。

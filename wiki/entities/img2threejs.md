@@ -31,6 +31,8 @@ sources:
   - ../../sources/sites/img2threejs-io.md
   - ../../sources/sites/img2threejs-showcase.md
 summary: "img2threejs（img2threejs/img2threejs，v2.0.0）是面向 Claude Code、Codex、OpenCode 与 Hermes 的开源 Agent Skill：将单张参考图经规格、逐阶段 TypeScript 生成和渲染评审重建为程序化 Three.js 模型；输出适用于 Web 3D 与外观原型，不等同于物理校准的机器人仿真资产。"
+original:
+  - ../../sources/repos/img2threejs.md
 ---
 
 # img2threejs

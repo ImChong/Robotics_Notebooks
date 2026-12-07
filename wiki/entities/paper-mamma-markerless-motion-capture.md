@@ -23,6 +23,8 @@ sources:
   - ../../sources/sites/mamma-tue-mpg-de.md
   - ../../sources/repos/mamma.md
 summary: "MAMMA（CVPR 2026 Oral）：多视角 markerless 管线，用 MammaNet 预测 512 稠密体表 landmark（含可见性/不确定性/接触）并优化 SMPL-X，专攻双人近距离交互；精度对标商业 Vicon，开源推理与训练。"
+original:
+  - ../../sources/papers/mamma_arxiv_2506_13040.md
 ---
 
 # MAMMA：无标记多视角多人 SMPL-X 动作捕捉

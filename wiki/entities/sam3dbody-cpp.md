@@ -16,6 +16,8 @@ sources:
   - ../../sources/repos/sam3dbody-cpp.md
   - ../../sources/papers/sam_3d_body_arxiv_2602_15989.md
 summary: "SAM3DBody-cpp 将 Meta SAM 3D Body 导出为 ONNX+ggml 纯 C++ 管线：YOLO 多人检测、DINOv3 编码、PromptableDecoder、原生 MHR LBS，支持摄像头/视频实时推理、70 关键点 CSV 与多人体 BVH 动捕导出及离线五遍精修。"
+original:
+  - ../../sources/repos/sam3dbody-cpp.md
 ---
 
 # SAM3DBody-cpp

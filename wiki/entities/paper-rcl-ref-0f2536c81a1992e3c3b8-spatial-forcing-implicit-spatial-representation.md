@@ -17,6 +17,8 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_ref_0f2536c81a1992e3c3b8_spatial-forcing-implicit-spatial-represe.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+original:
+  - ../../sources/papers/rcl_awesome_wam_ref_0f2536c81a1992e3c3b8_spatial-forcing-implicit-spatial-represe.md
 ---
 
 # Spatial Forcing
@@ -161,6 +163,13 @@ sequenceDiagram
 - 技术地图：[RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md)
 - 方法/任务：[generative-world-models.md](../methods/generative-world-models.md)、[manipulation.md](../tasks/manipulation.md)
 - 后续工作：[SLA（空间-语言-动作模型持续预训练）](paper-sla-spatial-language-action.md) — 同一官方仓（OpenHelix-Team/Spatial-Forcing）下的 SLA 以 π0.5 为主干、用冻结 OmniVGGT 作空间教师做持续预训练对齐；其论文在 LIBERO-Plus、RoboTwin 2.0 等基准上以 Spatial Forcing 为对照（作者报告，见[SLA 论文摘录](../../sources/papers/sla_spatial_language_action_arxiv_2611_08373.md)）
+
+## 原文复核
+
+- §2：视觉主干中间 token 经投影后，对冻结 VGGT 逐 token 做余弦对齐，训练仍保留动作目标；推理时移除对齐支路，不需要深度传感器。
+- §3、表 1：四个 LIBERO 套件分别为 99.4%、99.6%、98.8%、96.0%，按论文口径均值 98.5%；这些是仿真任务成功率。§4 的真机实验使用遥操作示范并按任务微调，不能解读为任意任务零样本部署。
+
+详见[作者原文归档](../../sources/papers/rcl_awesome_wam_ref_0f2536c81a1992e3c3b8_spatial-forcing-implicit-spatial-represe.md)。
 
 ## 参考来源
 

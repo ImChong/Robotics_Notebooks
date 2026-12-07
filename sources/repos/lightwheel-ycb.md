@@ -20,3 +20,7 @@
 ## 对 wiki 的映射
 
 - [wiki/entities/cn-os-lightwheel-ycb.md](../../wiki/entities/cn-os-lightwheel-ycb.md)
+
+## 2026-12-07 一手资料复核
+
+复核固定版本 README：125 个资产包含 106 个原 YCB 物体与 19 个新增方块；2 个柔性资产仅 USD。作者称在 Isaac Lab 与 MuJoCo 中做过遥操交互验证，但未在 README 中给出逐资产、逐版本测试矩阵。区分仓库的公开说明与官网分发的 CC BY-NC 4.0 资产，未承诺商用或独立仿真验证。

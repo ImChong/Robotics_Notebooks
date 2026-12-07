@@ -11,6 +11,8 @@
 - **入库日期：** 2026-06-25
 - **许可证：** Apache License 2.0
 - **一句话说明：** 离线优先的 ML 实验 **可视化套件**：从本地 event 日志读取标量、直方图、计算图、embedding、图像/音频与 profiler；机器人 RL 栈（RSL-RL、mjlab、MimicKit、robot_lab）默认用其监控 `mean_reward`、分项 reward 与 PPO/AMP loss。
+- **通读：** 已完成
+- **核对范围：** [官方 README 全文](https://github.com/tensorflow/tensorboard/blob/bb17c6879072b4d23fbb2d1574ce31c90ddde90d/README.md)，含 Event Files、Run、各可视化界面和全部 FAQ；与源码时序所列版本一致。
 
 ## 为什么值得保留
 
@@ -68,3 +70,7 @@ tensorboard --logdir path/to/logs
 | [robot_lab.md](robot_lab.md) | checkpoint + TensorBoard 工作流 |
 | [mimickit.md](mimickit.md) | `logger_type="tb"` 默认路径 |
 | [plotjuggler.md](plotjuggler.md) | 训练期标量 vs 真机 rosbag 时序：TB 看训练，PJ 看部署 |
+
+## 2026-12-07 一手资料复核
+
+不同试验写入独立子目录；减少由并发 writer、恢复旧 checkpoint 或重置 global step 引起的曲线重叠。面板缺数据先用 `tensorboard --inspect --logdir <路径>` 查事件和 step 范围。展示可能执行蓄水池采样，不能把前端画点数当作训练步数；核对完整统计应以原始事件为准。未安装 TensorFlow 时可运行基础功能，但有插件或存储后端限制。

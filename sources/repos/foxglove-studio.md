@@ -22,3 +22,7 @@
 
 - [Foxglove](../../wiki/entities/foxglove-studio.md)
 - [Humanoid Motion Intelligence](../../wiki/entities/humanoid-motion-intelligence.md)
+
+## 2026-12-07 一手资料复核
+
+通读固定版本产品 README 及官方 [本地回放](https://docs.foxglove.dev/docs/visualization/connecting/local-data)、[实时连接](https://docs.foxglove.dev/docs/visualization/connecting/live) 文档。本地同格式分片可合成为单一数据源；若要保留独立数据源则用 Comparison mode。旧 ROS 2 db3 不含消息定义，官方建议先转自包含 MCAP。ROS 设备可走 Bridge；直连 WebSocket 要求客户端可达，而 Remote access 经平台建立连接。未运行桌面程序。

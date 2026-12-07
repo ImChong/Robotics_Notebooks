@@ -17,6 +17,8 @@ sources:
   - ../../sources/papers/intentional_streaming_rl.md
   - ../../sources/repos/intentional_rl.md
 summary: "意图更新（Intentional Updates）在 batch=1、无 replay 的流式深度 RL 中，用输出空间上的目标变化反解每步步长，稳定 Intentional TD/Q 与策略梯度，常与带 replay 的基线性能接近。"
+original:
+  - ../../sources/papers/intentional_streaming_rl.md
 ---
 
 # Intentional Updates for Streaming RL（意图更新与流式强化学习）

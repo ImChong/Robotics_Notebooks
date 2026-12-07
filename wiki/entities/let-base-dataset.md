@@ -27,6 +27,8 @@ sources:
   - ../../sources/repos/openlet-let-base-dataset.md
   - ../../sources/sites/openlet-openatom.md
 summary: "LET-Base 是乐聚 Kuavo 4 Pro 真机多场景操作集：数据卡称 >1000 h、117 原子技能、31 子场景；HF 镜像以 rosbag+JSON 时间轴为主、CC-BY-NC-SA-4.0，供 LeTools-Learning 转 LeRobot 后训练。"
+original:
+  - ../../sources/datasets/let-base-dataset.md
 ---
 
 # LET-Base-Dataset

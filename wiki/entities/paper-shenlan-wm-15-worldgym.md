@@ -36,6 +36,8 @@ sources:
 - ../../sources/papers/rcl_awesome_wam_catalog.md
 - ../../sources/repos/awesome-world-action-models-rcl.md
 project_id: shenlan-wm-15-worldgym
+original:
+  - ../../sources/papers/shenlan_wm_survey_15_worldgym.md
 ---
 
 # WorldGym
@@ -143,6 +145,13 @@ sequenceDiagram
 ## 局限
 
 网页只公开客户端路径。评测与物理一致性的结论以论文场景和误差统计为边界。
+
+## 原文复核
+
+- §2–3：动作条件自回归视频模型作为环境，被测策略读生成帧并回送动作，VLM 读取轨迹和语言指令给成功判定；附录 A/B 分别给视频模型及 VLM 提示与误差分析。
+- §4 图 4a：对论文测试范围内的真机任务与模型评估，Pearson r=0.78；不是两者成功率相同，也不支持给任意策略排序。附录 C–E 分列视频预测／扩散策略及 Bridge、Google Robot、OOD 初始图和干扰物实验。
+
+详见[作者原文归档](../../sources/papers/shenlan_wm_survey_15_worldgym.md)。
 
 ## 参考来源
 

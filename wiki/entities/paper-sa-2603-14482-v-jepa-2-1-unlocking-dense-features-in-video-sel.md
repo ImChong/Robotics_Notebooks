@@ -18,11 +18,13 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2603_14482_v-jepa-2-1-unlocking-dense-features-in-v.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original:
+  - ../../sources/papers/sun_awesome_wm_2603_14482_v-jepa-2-1-unlocking-dense-features-in-v.md
 ---
 
 # V-JEPA 2.1
 
-**V-JEPA 2.1: Unlocking Dense Features in Video Self-Supervised Learning** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 121/571** 篇，分组 **44 Latent Space World Models**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+**V-JEPA 2.1: Unlocking Dense Features in Video Self-Supervised Learning** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 121/571** 篇，分组 **44 Latent Space World Models**。下文补充作者原文的机制、实验和复现边界。
 
 ## 一句话定义
 
@@ -82,21 +84,19 @@ Unlocks dense features in video self-supervised learning.
 
 ## 评测与指标
 
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
+- 关键实验和局限见下文「原文复核」。
 - 评测口径与具体数值以 [原文 / 项目页](https://arxiv.org/abs/2603.14482) 为准。
 - 横向对照请回到 [技术地图](../overview/sun-awesome-wm-technology-map.md) 同分组条目。
 
 ## 与其他工作对比
 
 - 本页 **不做** 与具体基线的逐项数值对比；同分组的横向对照请回到 [技术地图](../overview/sun-awesome-wm-technology-map.md) 的 **44 Latent Space World Models** 分组逐条展开。
-- 如果站内已经有这篇的深读页（含机构、实验表与源码运行时序图），请以那一页为准；本页只保留清单要点。
 - 与清单内相邻条目孰优孰劣，本页不下结论：Awesome Highlights 可能滞后于论文最新版本，差异应以各自原文的问题设定与评测口径为准。
 
 ## 结论
 
-**这一页能给你的是「V-JEPA 2.1」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
+下文「原文复核」保留 V-JEPA 2.1 的关键结果及其测试口径；完整实验表与补充材料以论文为准。
 
-- 可确证的只有清单坐标：分组 **44 Latent Space World Models**，以及 Highlights 点出的问题设定；本页不自行推导新结论。
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
@@ -124,7 +124,7 @@ sequenceDiagram
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
-2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+2. 不要将指定评测设置下的结论外推至未验证场景。
 
 ## 工程实践
 
@@ -140,6 +140,13 @@ sequenceDiagram
 - 技术地图：[Awesome World Models 技术地图](../overview/sun-awesome-wm-technology-map.md)
 - 方法/任务：[generative-world-models.md](../methods/generative-world-models.md)、[manipulation.md](../tasks/manipulation.md)
 - [LeVJEPA](./paper-levjepa.md) — 只监督 `[cls]` 时声称可涌现 dense patch 结构，对照本页的显式 dense loss
+
+## 原文复核
+
+- §2：上下文 token 同时有预测目标，并在编码器多个深度层级施加自监督；附录 A–B 分开记录预训练与蒸馏，蒸馏用冻结教师且仅以最后层监督，不是原样重复深层损失。
+- §3.3 表 6：Franka 杯子任务一阶规划在相同 CEM 配置下，V-JEPA 2→2.1 抓取 60%→70%，到达和拿放仍为 100%／80%；改为 8 步规划后 2.1 抓取为 80%，但报告时间从 3 秒增至 14 秒，不能归因于模型更换本身。
+
+详见[作者原文归档](../../sources/papers/sun_awesome_wm_2603_14482_v-jepa-2-1-unlocking-dense-features-in-v.md)。
 
 ## 参考来源
 

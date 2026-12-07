@@ -2,6 +2,8 @@
 
 > 来源归档（Humanoid Motion Intelligence 开源项目主表）
 
+- **通读：** 已完成
+- **本次通读范围（2026-12-07）：** [官方项目说明全文](https://github.com/project-instinct/InstinctLab/blob/de6b92f01eb155d51f30e8ed1ea7aecd2eb1f057/README.md)和 [Project Instinct 主站全文](https://project-instinct.github.io/)；分别核对环境层和研究站边界，未运行训练与真机。
 - **标题：** Project Instinct InstinctLab
 - **类型：** repo
 - **技术路线分组：** 工程与实机部署
@@ -20,3 +22,7 @@
 
 - [project-instinct](../../wiki/entities/project-instinct.md) — InstinctLab：project-instinct/instinctlab — Isaac Lab 环境/任务与 ONNX 导出层
 - [Humanoid Motion Intelligence](../../wiki/entities/humanoid-motion-intelligence.md)
+
+## 固定版本的一手资料复核（2026-12-07）
+
+InstinctLab 是 Isaac Lab 的独立环境扩展，不是训练器或机载运行时；Gymnasium 注册分别指定环境和 PPO runner 配置，并用时间戳目录承载实验和 ONNX 导出。官方主页是多个研究子项目的索引，不是统一跨任务基准。源码 README 固定 Isaac Sim 5.1.0 与 IsaacLab f73c331738，并说明此次范围内 InstinctLab 的 CC BY-NC 4.0 许可。

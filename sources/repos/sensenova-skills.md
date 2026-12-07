@@ -2,6 +2,8 @@
 
 > 来源归档
 
+- **通读：** 已完成
+- **本次通读范围（2026-12-07）：** [官方项目说明全文](https://github.com/OpenSenseNova/SenseNova-Skills/blob/7a75377faf20577645bdf5f91adc782d8ff790f5/README.md)；结合该页锁定的源码入口静态核查，未安装执行。
 - **标题：** SenseNova-Skills
 - **类型：** repo
 - **作者 / 组织：** OpenSenseNova（商汤 SenseNova 生态）
@@ -45,3 +47,7 @@
 - 运行时对照：[nousresearch_hermes_agent.md](nousresearch_hermes_agent.md)
 - 编码技能对照：[mattpocock-skills.md](mattpocock-skills.md)
 - 流程方法论对照：[obra-superpowers.md](obra-superpowers.md)
+
+## 固定版本的一手资料复核（2026-12-07）
+
+官方目录区分根技能与工具回退：例如 PPT 可优先使用宿主搜索/图像能力，宿主不可用时才使用其打包工具。具身智能报告是样例而非研究基准；技能所需 API 和产物格式按各模块文档判定，库的 MIT 许可不改变供应商服务条款。

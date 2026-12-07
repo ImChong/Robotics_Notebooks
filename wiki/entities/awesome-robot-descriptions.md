@@ -14,6 +14,8 @@ related:
 sources:
   - ../../sources/repos/awesome-robot-descriptions.md
   - ../../sources/repos/robot-descriptions-py.md
+original:
+  - ../../sources/repos/awesome-robot-descriptions.md
 ---
 
 # Awesome Robot Descriptions

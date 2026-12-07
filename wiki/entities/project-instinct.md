@@ -21,6 +21,8 @@ sources:
   - ../../sources/repos/instinctlab.md
   - ../../sources/sites/project_instinct.md
 summary: "Project Instinct 是清华 IIIS 与上海期智等团队公开的人形「本能级全身控制」研究站群，站点把算法—仿真—数据—部署串成一条叙事，并分项目展示接触丰富 Shadowing、深度感知跑酷与野外徒步等方向。"
+original:
+  - ../../sources/repos/instinctlab.md
 ---
 
 # Project Instinct

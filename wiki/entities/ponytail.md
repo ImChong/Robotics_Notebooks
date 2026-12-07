@@ -26,7 +26,9 @@ related:
   - ../../AGENTS.md
 sources:
   - ../../sources/repos/ponytail.md
-summary: "Ponytail（DietrichGebert/ponytail）是多 harness 可安装的编码代理「少写代码」技能：用必要性阶梯（YAGNI→复用→stdlib→原生→依赖→一行→最小实现）约束实现选择，在真实 agentic 基准上宣称平均约 -54% LOC、-22% token 且 100% 安全；与 Caveman（压缩措辞）、Superpowers（交付流程）形成代码量/措辞/流程三角对照。"
+summary: "Ponytail（DietrichGebert/ponytail）是多 harness 可安装的编码代理「少写代码」技能：用必要性阶梯（YAGNI→复用→stdlib→原生→依赖→一行→最小实现）约束实现选择，作者报告固定基准下 v5 相对裸模型代码行数为 47%、输出 token 为 55%；安全检查仅限所测用例；与 Caveman（压缩措辞）、Superpowers（交付流程）形成代码量/措辞/流程三角对照。"
+original:
+  - ../../sources/repos/ponytail.md
 ---
 
 # Ponytail
@@ -65,7 +67,7 @@ summary: "Ponytail（DietrichGebert/ponytail）是多 harness 可安装的编码
 | **强度档位** | `lite` / `full`（默认）/ `ultra` / `off`；环境变量 `PONYTAIL_DEFAULT_MODE` 或 `~/.config/ponytail/config.json` |
 | **命令族** | `/ponytail-review`（diff）、`/ponytail-audit`（全仓）、`/ponytail-debt`（延后 shortcut 台账）、`/ponytail-gain`（基准板）、`/ponytail-help` |
 | **分发** | Claude Code / Codex / Copilot CLI / Pi / OpenCode / Gemini / Hermes / OpenClaw / Swival 等插件市场；Cursor 等 **复制规则文件**（见上游 `docs/agent-portability.md`） |
-| **基准** | `benchmarks/results/2026-06-18-agentic.md` — 12 任务 × n=4，Haiku 4.5 |
+| **基准** | v5：39 个任务，Claude Code / Opus 5.5，每任务五次；勿与早期 Haiku 配置混用 |
 
 ### 必要性阶梯（决策流）
 
@@ -92,13 +94,13 @@ flowchart TD
   M --> SAFE
 ```
 
-### 与对照臂的差异（上游 agentic 基准归纳）
+### 与对照臂的差异（不同版本实验，不横比数值）
 
 | 对照 | 主要杠杆 | 相对无 skill 基线（上游表） |
 |------|----------|----------------------------|
-| **ponytail** | 阶梯 + 安全红线 | LOC **-54%**，token **-22%**，cost **-20%**，time **-27%**，safe **100%** |
-| caveman | 极简措辞 | LOC -20%，token +7%，safe 100% |
-| 裸「YAGNI + one-liners」 | 仅提示词 | LOC -33%，safe **95%**（易砍护栏） |
+| **ponytail** | 阶梯 + 安全红线 | 当前 v5 口径见官方 README：代码行数 47%、输出 token 55%、费用 74%、时间 59%（均为裸模型基线占比） |
+| caveman | 极简措辞 | 早期对照使用不同任务和模型，不与 v5 数值横比 |
+| 裸「YAGNI + one-liners」 | 仅提示词 | 早期对照不等于宿主验证与异常处理检查 |
 
 ## 源码运行时序图
 

@@ -19,6 +19,8 @@ sources:
   - ../../sources/papers/3d_gaussian_splatting_arxiv_2308_04079.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+original:
+  - ../../sources/papers/3d_gaussian_splatting_arxiv_2308_04079.md
 ---
 
 # 3D Gaussian Splatting for Real-Time Radiance Field Rendering

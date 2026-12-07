@@ -17,6 +17,8 @@ sources:
   - ../../sources/papers/deep_learning_optimizers.md
   - ../../sources/books/udl_book.md
   - ../../sources/repos/pytorch-official.md
+original:
+  - ../../sources/papers/deep_learning_optimizers.md
 ---
 
 # Adam（Adaptive Moment Estimation）

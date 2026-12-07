@@ -1,7 +1,7 @@
 ---
 type: entity
 tags: [sim2real, tooling, deployment, hmi-opensource-table, repo, linux-foundation]
-status: draft
+status: complete
 updated: 2026-12-07
 summary: "Stable-Baselines3：提供经过测试的常用深度强化学习算法、Gymnasium接口和标准化训练API，便于快速建立非机器人专用对照；在人形项目中更适合验证算法假设和小规模环境，而非替代专用并行训练栈。"
 related:
@@ -15,6 +15,8 @@ sources:
   - ../../sources/personal/rl_runner_types.md
   - ../../sources/repos/stable-baselines3.md
   - ../../sources/repos/humanoid-motion-intelligence.md
+original:
+  - ../../sources/repos/stable-baselines3.md
 ---
 
 # Stable-Baselines3
@@ -90,16 +92,9 @@ sequenceDiagram
 
 ## 工程实践
 
-1. **先核入口类型**：若是 GitHub/Gitee 仓库，从 README 的安装、训练与部署章节入手；若是项目页/论文，先确认是否已挂代码或权重。
-2. **对齐本体与接口**：人形项目需核对关节顺序、控制频率、观测契约与仿真后端（Isaac / MuJoCo 等）是否与本机栈一致。
-3. **按主表定位做消融**：主表强调的可分拆实验切口（例如只换重定向约束、只换部署层）应优先验证，避免一上来全链路重训。
-4. **记录开源边界**：若仅有权重、Sim2Sim 或说明文档，不要假设训练管线可复现。
+先用官方 README 的 CartPole/PPO 示例验证环境与训练，再用 `check_env` 检查自定义 Gymnasium 环境。对照实验固定环境版本、观测与动作空间、随机种子和评估回合数；环境若使用 VecNormalize，应保存训练统计量并在评估时冻结更新。
 
-| 检查项 | 建议 |
-|--------|------|
-| 许可与星标时效 | 以官方仓库页面为准 |
-| 支持机器人 / 仿真 | 读 assets 与 task 配置 |
-| 真机入口 | 查找 SDK、ROS、ONNX/JIT 导出说明 |
+SB3 的 VecEnv 和 Gymnasium 原生 API 不同：`step` 返回 `obs, rewards, dones, infos`。回合结束会自动重置，原回合最后观测应取 `infos[i]["terminal_observation"]`，不可用重置后的观测做 bootstrap。循环式 PPO、动作掩码 PPO 在 SB3-Contrib；不要把外部扩展当作核心包功能。
 
 ## 局限与风险
 

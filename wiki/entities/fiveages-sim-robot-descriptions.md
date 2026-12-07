@@ -15,6 +15,8 @@ related:
 sources:
   - ../../sources/repos/fiveages-sim-robot-descriptions.md
   - ../../sources/repos/robot-descriptions-py.md
+original:
+  - ../../sources/repos/fiveages-sim-robot-descriptions.md
 ---
 
 # fiveages-sim/robot_descriptions

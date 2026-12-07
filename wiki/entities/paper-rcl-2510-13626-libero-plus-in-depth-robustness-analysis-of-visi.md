@@ -18,6 +18,8 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_2510_13626_libero-plus-in-depth-robustness-analysis.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+original:
+  - ../../sources/papers/rcl_awesome_wam_2510_13626_libero-plus-in-depth-robustness-analysis.md
 ---
 
 # LIBERO-Plus

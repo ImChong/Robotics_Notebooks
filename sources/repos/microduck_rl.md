@@ -2,6 +2,8 @@
 
 > 来源归档
 
+- **通读：** 已完成
+- **本次通读范围（2026-12-07）：** [官方项目说明全文](https://github.com/pollen-robotics/microduck_rl/blob/29fe1f1a50ba2f05f196c3979da8b42622413d21/README.md)和 [机载仓项目说明](https://github.com/pollen-robotics/microduck/blob/600d1236da80cde78352cdf07cb6efb3da3f2020/README.md)；静态核对训练、CPU 演练与部署边界，未运行训练或真机。
 - **标题：** Microduck RL
 - **类型：** repo
 - **组织：** pollen-robotics
@@ -77,3 +79,7 @@ uv run scripts/infer_policy.py --walking output.onnx
 | 框架 | `wiki/entities/mjlab.md` |
 | 执行器模型 | `wiki/entities/paper-bam-extended-friction-servo-actuators.md` |
 | 奖励 / gap | `wiki/concepts/reward-design.md`、`wiki/queries/sim2real-gap-reduction.md` |
+
+## 固定版本的一手资料复核（2026-12-07）
+
+训练 README 区分 CPU MuJoCo 演练、GPU 训练和隔壁 Rust 真机运行栈。发布工具检查 [1,61] → [1,14]、拒绝旧 51 维策略及非有限/常数输出；导出嵌入观测归一化，三维模型资产和代码许可证不同。

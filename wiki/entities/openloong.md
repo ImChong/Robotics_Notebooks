@@ -28,6 +28,9 @@ sources:
   - ../../sources/repos/openloong-brain.md
   - ../../sources/repos/openloong-hardware.md
 summary: "OpenLoong（青龙）是由人形机器人（上海）有限公司、国家地方共建人形机器人创新中心与开放原子基金会运营的全尺寸公版人形全栈开源项目：硬件 PDF/BOM、ROS-free C++ 控制框架、MPC+WBC 动力学包、Isaac Gym/ROS 并行栈与训推数据集。"
+original:
+  - ../../sources/repos/openloong.md
+  - ../../sources/repos/openloong_dyn_control.md
 ---
 
 # OpenLoong（青龙·公版机）

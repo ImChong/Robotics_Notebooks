@@ -23,11 +23,13 @@ sources:
   - ../../sources/datasets/let-base-dataset.md
   - ../../sources/datasets/kuavo-data-challenge-icra.md
 summary: "开放原子孵化的具身智能开源数据社区：乐聚牵头运营，发布 LET 全身运控/灵巧手/轮臂基础操作等 >6 万分钟 Kuavo 真机数据，并聚合 CRAIC、REAL-I 等赛事与 LeRobot 复现链。"
+original:
+  - ../../sources/sites/openlet-openatom.md
 ---
 
 # OpenLET 具身智能开源数据集社区
 
-**OpenLET**（<https://openlet.openatom.tech/>）是由 **开放原子开源基金会** 孵化、**乐聚机器人**牵头运营的 **具身智能真机数据枢纽**：遵循开放协作原则，发布 **LET** 系列数据集并提供 **AtomGit 仓库、挑战赛与 LeRobot 工具链示例**，目标是把工业/商零/家庭场景下的 **高质量操作与运控小时** 变成可下载、可训练、可真机复现的公共资源。
+**OpenLET**（<https://openlet.openatom.tech/>）是由 **开放原子开源基金会**孵化、**乐聚机器人**牵头建设运营（见[项目主页](https://openatom.tech/profile/lejurobot)及[正式孵化公告](https://www.openatom.org/journalism/detail/jXsLPH8BVWhA)）的 **具身智能真机数据枢纽**：遵循开放协作原则，发布 **LET** 系列数据集并提供 **AtomGit 仓库、挑战赛与 LeRobot 工具链示例**，目标是把工业/商零/家庭场景下的 **高质量操作与运控小时** 变成可下载、可训练、可真机复现的公共资源。
 
 ## 一句话定义
 

@@ -20,11 +20,13 @@ sources:
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
   - ../../sources/blogs/wechat_xinjiqishijue_embodied_algorithm_stack_2026-11-04.md
+original:
+  - ../../sources/papers/sun_awesome_wm_2511_09515_wmpo-world-model-based-policy-optimizati.md
 ---
 
 # WMPO
 
-**WMPO: World Model-based Policy Optimization for Vision-Language-Action Models** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 231/571** 篇，分组 **63 World Models for VLA Training & Evaluation Combining Paradigms**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+**WMPO: World Model-based Policy Optimization for Vision-Language-Action Models** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 231/571** 篇，分组 **63 World Models for VLA Training & Evaluation Combining Paradigms**。下文补充作者原文的机制、实验和复现边界。
 
 ## 一句话定义
 
@@ -87,21 +89,19 @@ World model-based policy optimization for VLAs.
 
 ## 评测与指标
 
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
+- 关键实验和局限见下文「原文复核」。
 - 评测口径与具体数值以 [原文 / 项目页](https://arxiv.org/abs/2511.09515) 为准。
 - 横向对照请回到 [技术地图](../overview/sun-awesome-wm-technology-map.md) 同分组条目。
 
 ## 与其他工作对比
 
 - 本页 **不做** 与具体基线的逐项数值对比；同分组的横向对照请回到 [技术地图](../overview/sun-awesome-wm-technology-map.md) 的 **63 World Models for VLA Training & Evaluation Combining Paradigms** 分组逐条展开。
-- 如果站内已经有这篇的深读页（含机构、实验表与源码运行时序图），请以那一页为准；本页只保留清单要点。
 - 与清单内相邻条目孰优孰劣，本页不下结论：Awesome Highlights 可能滞后于论文最新版本，差异应以各自原文的问题设定与评测口径为准。
 
 ## 结论
 
-**这一页能给你的是「WMPO」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
+下文「原文复核」保留 WMPO 的关键结果及其测试口径；完整实验表与补充材料以论文为准。
 
-- 可确证的只有清单坐标：分组 **63 World Models for VLA Training & Evaluation Combining Paradigms**，以及 Highlights 点出的问题设定；本页不自行推导新结论。
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
@@ -127,7 +127,7 @@ sequenceDiagram
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
-2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+2. 不要将指定评测设置下的结论外推至未验证场景。
 
 ## 工程实践
 
@@ -142,6 +142,13 @@ sequenceDiagram
 - 列表实体：[Awesome World Models](../entities/awesome-world-models.md)
 - 技术地图：[Awesome World Models 技术地图](../overview/sun-awesome-wm-technology-map.md)
 - 方法/任务：[generative-world-models.md](../methods/generative-world-models.md)、[manipulation.md](../tasks/manipulation.md)
+
+## 原文复核
+
+- §3／附录 A：以策略自身的行为轨迹适配动作条件视频模型、用它滚动生成新策略轨迹，再以二元视频奖励做组内相对更新；附录伪代码跳过全成或全败的组。奖励是模型输出，不是真实任务裁判。
+- §4 表 1：MimicGen 四项任务平均，基础策略 33.6%，预算 128 时 WMPO 47.1%，预算 1,280 时 57.6%；预算是用于优化的完整轨迹数，不是评测回合数。各任务另用 128 个初始状态进行评测。
+
+详见[作者原文归档](../../sources/papers/sun_awesome_wm_2511_09515_wmpo-world-model-based-policy-optimizati.md)。
 
 ## 参考来源
 

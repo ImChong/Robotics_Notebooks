@@ -14,6 +14,7 @@
 - **开源状态：** **已开源**（Markdown 列表；无运行时代码）。配套可运行加载器见 [robot_descriptions.py](robot-descriptions-py.md)
 - **沉淀到 wiki：** [awesome-robot-descriptions](../../wiki/entities/awesome-robot-descriptions.md)
 - **选型对照：** [机器人描述目录选型](../../wiki/comparisons/robot-description-catalogs.md)
+- **通读：** 已完成
 
 ## 步骤 2.5：源码开放核查
 
@@ -43,3 +44,7 @@ README 指向：
 - [robot_descriptions.py](../../wiki/entities/robot-descriptions-py.md)
 - [机器人描述目录选型](../../wiki/comparisons/robot-description-catalogs.md)
 - [URDF](../../wiki/concepts/urdf-robot-description.md)
+
+## 2026-12-07 一手资料复核
+
+通读官方 README 的目录、条目、画廊和新增入口，以及 [CONTRIBUTING](https://github.com/robot-descriptions/awesome-robot-descriptions/blob/bb41b10929d41f2275d3f2c2100d67b5223f32f3/CONTRIBUTING.md)。贡献规范优先链接仍维护、以描述文件为主的原始仓，并分别检查网格运动、惯性标签及总质量、碰撞标签；这些勾选不是对接触稳定性或控制精度的实验认证。

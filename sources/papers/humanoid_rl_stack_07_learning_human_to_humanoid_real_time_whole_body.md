@@ -26,3 +26,10 @@
 
 - 微信公众号编译：[wechat_embodied_ai_lab_humanoid_rl_motion_survey.md](../blogs/wechat_embodied_ai_lab_humanoid_rl_motion_survey.md)
 - 姊妹篇 AMP 专题：[wechat_embodied_ai_lab_humanoid_amp_motion_prior_survey.md](../blogs/wechat_embodied_ai_lab_humanoid_amp_motion_prior_survey.md)
+
+## 原文复核（2026-12-07）
+
+- **通读：** 已完成
+- **原文版本：** [arXiv:2403.04436v1 PDF](https://arxiv.org/pdf/2403.04436v1)（10 页）
+- **方法、实验和局限：** §III–V：特权策略先在仿真中筛查重定向后的 AMASS 动作，再用过滤后的动作训练可部署跟踪策略。§VI 与表 III/IV 使用未经清理的约 1 万段重定向 AMASS 做仿真测试；用 0.1%/100% 清理集训练得到 52.0%/72.5% 成功率，不能当作真机成功率。§VII 讨论特权状态与可测量状态落差、正则化及随机化折衷，以及 RGB 姿态估计的延迟与误差。
+- **复核边界：** 仅核对论文报告与附录，不代表重跑了实验。

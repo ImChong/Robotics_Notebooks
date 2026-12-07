@@ -27,6 +27,8 @@ sources:
   - ../../sources/repos/epicgames-github-org.md
   - ../../sources/repos/unrealengine-github.md
 summary: "Epic Unreal Engine 5 是跨游戏、影视与仿真的实时 3D 引擎：Nanite/Lumen/World Partition 支撑大规模高保真世界，Chaos 提供物理与破坏，5.8 起 MCP 插件连接 agentic AI；机器人栈中常作 AirSim/CARLA/SPEAR/MetaHuman/MATRiX 的视觉与场景宿主。"
+original:
+  - ../../sources/sites/unreal-engine-5-com.md
 ---
 
 # Unreal Engine 5（Epic 实时 3D 引擎）
@@ -53,7 +55,7 @@ summary: "Epic Unreal Engine 5 是跨游戏、影视与仿真的实时 3D 引擎
 2. **人类参考与数字孪生可视化**：[MetaHuman](./metahuman.md) 提供写实数字人；[MATRiX](./matrix-simulation-platform.md) 将 **MuJoCo 物理** 与 **UE5 渲染** 联合，体现「控制物理 vs 视觉」分工。
 3. **大世界与传感器丰富度**：**World Partition** 流式加载、**Lumen/Nanite** 动态光照与几何细节、**Niagara/Sequencer** 与 **Mass** 框架，支撑户外场景、人群与多相机采集——适合 **域随机化** 与演示级数字孪生。
 4. **工程可扩展性**：C++ 模块、Blueprint、Python 脚本（项目/插件级）与 **Chaos Dataflow** 使研究者能定制传感器插件、物理与场景；**5.8 [Unreal MCP](./unreal-mcp.md)** 把 **agentic 场景编辑** 嵌进编辑器进程（本机 HTTP Tools）。
-5. **获取形态清晰**：日常研发可用 **Launcher 二进制**（当前公开里程碑 **5.8**）；深度定制需 Epic 账号关联 GitHub 访问私有 [UnrealEngine 源码](https://github.com/EpicGames/UnrealEngine/tree/ue5-main)（见 [sources](../../sources/repos/unrealengine-github.md)）。
+5. **获取形态清晰**：日常研发可用 **Launcher 二进制**（本文的版本复核口径为 **5.8**）；深度定制需 Epic 账号关联 GitHub 访问私有 [UnrealEngine 源码](https://github.com/EpicGames/UnrealEngine/tree/ue5-main)（见 [sources](../../sources/repos/unrealengine-github.md)）。
 
 ## 核心结构/机制
 

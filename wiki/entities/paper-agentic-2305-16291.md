@@ -12,6 +12,7 @@ project_id: agentic-2305-16291
 arxiv: '2305.16291'
 project_page: https://voyager.minedojo.org/
 sources:
+- ../../sources/papers/voyager-original.md
 - ../../sources/repos/voyager-minedojo.md
 - ../../sources/repos/awesome-agentic-robots-survey-index.md
 related:
@@ -20,6 +21,8 @@ related:
 - ./paper-pai-2209-07753-codeaspolicies.md
 - ./paper-towards-agentic-robots-survey.md
 summary: Voyager 是首个基于大语言模型（GPT-4）的 Minecraft 具身终身学习智能体，通过自动课程、可检索复用的可执行代码技能库与结合环境反馈/执行报错/自验证的迭代提示机制，在无梯度更新下持续探索并合成复合技能。
+original:
+  - ../../sources/papers/voyager-original.md
 ---
 
 # VOYAGER: An Open-Ended Embodied Agent with Large Language Models
@@ -203,3 +206,5 @@ sequenceDiagram
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2305.16291v2 论文页面](https://arxiv.org/abs/2305.16291)（[PDF 原文](https://arxiv.org/pdf/2305.16291)）
 - [Voyager 官方项目页](https://voyager.minedojo.org/)
+
+- [论文全文复核与实验口径](../../sources/papers/voyager-original.md)

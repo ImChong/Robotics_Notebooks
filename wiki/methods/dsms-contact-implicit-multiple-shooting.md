@@ -21,6 +21,8 @@ sources:
   - ../../sources/sites/shooting-for-contact-github-io.md
   - ../../sources/repos/shooting-for-contact.md
 summary: "DSMS：用可微仿真器离散转移作多重打靶 NLP 动力学，接触隐式解析，把运动学参考转为全身动力学可行轨迹并支持任意路径约束；开源于 sesteban951/shooting-for-contact。"
+original:
+  - ../../sources/papers/shooting_for_contact_arxiv_2608_03116.md
 ---
 
 # DSMS（接触隐式直接仿真多重打靶）

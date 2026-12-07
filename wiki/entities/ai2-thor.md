@@ -33,6 +33,8 @@ sources:
 summary: 艾伦人工智能研究所 2017 年推出的交互式 3D 室内环境：高质量视觉渲染 + 细粒度物体状态交互，推动从被动视觉识别到主动具身交互的范式转变。
 project_id: ai2-thor
 arxiv: '1712.05474'
+original:
+  - ../../sources/papers/lc_awesome_sim2real_1712_05474_ai2-thor-an-interactive-3d-environment-f.md
 ---
 
 # AI2-THOR
