@@ -567,6 +567,10 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-07] ingest | NeDO：神经可变形体优化器
+
+- 收录作者论文、WebGPU 演示与简化推理实现，记录接触截断、检查点及耐受性测试；区分时间预算下的残差和仿真帧率。
+
 ## [2026-12-07] ingest | Sage-Interaction：全双工交互与异步任务委派
 
 - 收录 Sage-Interaction 独立节点，核对论文、语音演示源码、SFT 入口和模型权重；区分交互质量、提醒延迟及后台任务完成。
