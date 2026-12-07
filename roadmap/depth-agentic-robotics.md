@@ -265,6 +265,7 @@ flowchart LR
 **一、原生机器人使用 RL 与蒸馏**
 - [PEAR（Post-training Engine for Agentic Robotics）](../wiki/entities/paper-pear-robot-use-rl.md) — 用纯仿真二值成功奖励训练推理模型多轮看图并决策末端位姿（无机器人示范轨迹），官方训练/部署代码与权重已公开。
 - [RoboHarness-RL](../wiki/entities/paper-roboharness-rl.md) 与 [Neso](../wiki/entities/paper-neso.md) — 分别优化 LiteHarness 工具调用策略与将 27B 闭环操作 RL 成果蒸馏到 4B 边缘模型。
+- [AgentGarten：可执行世界与文本经验传承](../wiki/entities/paper-agentgarten.md) — 引擎维护规则，神经渲染给出视觉观察，预训练智能体每轮撰写经验；这是不更新智能体权重的对照路径，完整交互环境待发布。
 - [HARBOR：智能体机器人强化学习自动化框架](../wiki/entities/paper-harbor.md) — 把环境搭建、奖励设计、域随机化与 RL 调参组织成带关卡和持久工件的 Harness 工程。
 - [Guava：经共享语义 Harness 将前沿 VLM 蒸馏到 4B 模型](../wiki/entities/paper-guava-harness.md) — 采成功及扰动恢复轨迹 SFT 蒸馏，在保持语义鲁棒的同时把推理降到端侧可运行规模。
 - [RoMA：批量构造可验证仿真环境后训练 VLM 策略](../wiki/entities/paper-roma-vlm-policy.md) 与 [VLAs-as-Tools（TAPT 工具对齐后训练）](../wiki/entities/paper-agentic-2605-13119.md) — 打通「环境供给」与「VLA 带进度反馈工具化」的协同微调。

@@ -18,9 +18,9 @@
 - 项目展示 hide-and-seek 的 shelter 与 ramp 行为，也展示 companion dog、one-lane bridge、sheep herding、quarry loader 等 code worlds。
 - 项目页强调真实时间交互；吞吐的精确条件和边界以技术报告 §4.3 的 H100 稳态 benchmark 为准。
 
-## 源码开放核查（2026-10-12）
+## 源码开放核查（2026-12-07）
 
-- **已发布：** 官方仓库提供 neural renderer 训练/推理代码和渲染器 checkpoint。
+- **已发布：** 官方仓库提供 neural renderer 训练/推理代码和渲染器 checkpoint。2026-11-29 仓库公告增加双向 teacher 与预蒸馏因果 checkpoint；模型卡许可为 OpenMDW 1.1。
 - **待发布：** README TODO 仍将实时 rendering server / interactive frontend 与 code worlds / agent practice loop 标为未完成。完整的环境交互与 playbook 实验不能仅凭当前仓库直接复现。
 - **许可证：** 仓库声明 Apache-2.0。
 

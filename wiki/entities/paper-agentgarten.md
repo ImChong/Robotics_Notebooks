@@ -4,9 +4,10 @@ project_id: agentgarten
 project: https://mirros-lab.github.io/agent-garten/
 tags: [paper, world-models, neural-rendering, embodied-ai, agents, self-play, open-source, mirros]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-07
 arxiv: "2610.12374"
 venue: "arXiv technical report, 2026"
+institutions: [mirros, tsinghua, pku, sjtu]
 code: https://github.com/MirroS-Lab/AgentGarten
 related:
   - ../methods/generative-world-models.md
@@ -19,12 +20,16 @@ sources:
   - ../../sources/sites/agentgarten-project.md
   - ../../sources/repos/agentgarten.md
   - ../../sources/blogs/mirros-agentgarten.md
-summary: "AgentGarten（arXiv:2610.12374，MirroS/清华/北大）：仿真器以显式状态和规则驱动 code worlds，共享几何条件神经渲染器输出视觉；预训练 agent 每轮复盘并传递 playbook，hide-and-seek 展示 shelter/ramp 分别在第 4/10 轮出现。论文报单 H100 renderer 稳态 36.5 FPS。当前公开代码含渲染器训练/推理；world runtime 与 practice loop 待发布。"
+original:
+  - ../../sources/papers/agentgarten_arxiv_2610_12374.md
+summary: "AgentGarten（arXiv:2610.12374，MirroS/清华/北大/上海交大）：仿真器以显式状态和规则驱动 code worlds，共享几何条件神经渲染器输出视觉；预训练 agent 每轮复盘并传递 playbook，hide-and-seek 展示 shelter/ramp 分别在第 4/10 轮出现。论文报单 H100 renderer 稳态 36.5 FPS。当前公开代码含渲染器训练/推理；world runtime 与 practice loop 待发布。"
 ---
 
-# AgentGarten（Code Worlds for Evolving Agents）
+# AgentGarten: Code Worlds for Evolving Agents · 在可执行世界中迭代的智能体
 
-**AgentGarten**（[arXiv:2610.12374](https://arxiv.org/abs/2610.12374)，[项目页](https://mirros-lab.github.io/agent-garten/)，[代码](https://github.com/MirroS-Lab/AgentGarten)，[MirroS 博客](https://mirros.ai/blog/worlds-for-evolving-agents)）由 **MirroS、清华大学与北京大学团队**提出。它把交互世界拆为两部分：**仿真器/游戏引擎拥有可执行状态和规则；共享神经渲染器把世界导出的深度/法线与外观、历史条件转成 agent 看到的画面。**预训练智能体按轮次行动、复盘并写入文本 playbook，后续智能体继承这些经验。Hide-and-seek 展示 hider 第 4 轮用面板搭掩体、seeker 第 10 轮用坡道越墙。
+## 一句话定义
+
+**AgentGarten**（[arXiv:2610.12374](https://arxiv.org/abs/2610.12374v2)，[项目页](https://mirros-lab.github.io/agent-garten/)，[代码](https://github.com/MirroS-Lab/AgentGarten)，[MirroS 博客](https://mirros.ai/blog/worlds-for-evolving-agents)）由 **MirroS、清华大学、北京大学与上海交通大学团队**提出。它把交互世界拆为两部分：**仿真器/游戏引擎拥有可执行状态和规则；共享神经渲染器把世界导出的深度/法线与外观、历史条件转成 agent 看到的画面。**预训练智能体按轮次行动、复盘并写入文本 playbook，后续智能体继承这些经验。Hide-and-seek 展示 hider 第 4 轮用面板搭掩体、seeker 第 10 轮用坡道越墙。
 
 ## 英文缩写速查
 
@@ -42,7 +47,7 @@ summary: "AgentGarten（arXiv:2610.12374，MirroS/清华/北大）：仿真器�
 - **统一不同的世界外观。** 各 world 只需向共同接口导出结构化几何条件，多个仿真器/游戏引擎可复用同一个神经 renderer。
 - **把语言经验接到交互循环。** playbook 是显式、可检查、可传承的策略经验载体；实验演示预训练 agent 能将关于遮挡、搬运和坡道的先验落到视觉闭环动作中。
 
-## 核心架构与方法
+## 核心原理：世界与渲染分离
 
 ### 世界状态和视觉观察
 
@@ -86,7 +91,11 @@ flowchart LR
 
 这里的“4 轮”不是 4 个环境动作：hide-and-seek 的一轮包含 5 局，并附有轮后复盘与 playbook 传递。OpenAI 数字来自另一套实验的训练 episode 数。论文用它们作定性历史参照，不构成同设定的控制变量样本效率对比，也不表示 agent 从零学会了物理规律。
 
-论文还展示 companion dog、one-lane bridge、sheep herding、quarry loader 四个环境，每个各有四轮示例。指标随任务变化，实验属于多世界演示；现有报告不提供足以估计普遍泛化性的多种子统计。
+论文 Table 4 的四种环境每轮只有一局，且各自使用不同指标：陪伴犬参与度 13→19，单车道桥用时 71→41 秒，牧羊由圈入 3/4 到 4/4，装载机得分为 30、0、30、90.9。它们是记录到的分任务结果，不表示每轮都改善，也不是多种子泛化评估。
+
+### 精确重放（Table 1）
+
+与全序列 FlexAttention 重放相比，按块 SDPA 重放的相对 L2 误差从 3.99% 降至按位一致；前向中位时间由 2.95 秒降至 2.79 秒，峰值分配显存由 50.83 增至 50.92 GiB。该测量只覆盖预热后的重放前向，不含反向传播和参数更新。
 
 ### H100 renderer throughput
 
@@ -94,42 +103,44 @@ flowchart LR
 
 ## 源码运行时序图
 
-官方仓库可运行部分是 renderer streaming inference。README 给出 `load_artifact`、`prepare_serving`、`Cosmos3Stream.start/denoise/commit` 的入口；图中不把尚未发布的 world server 或 agent loop 画成已开源代码。
+官方 README Python 入口在提交 [`a18eec8`](https://github.com/MirroS-Lab/AgentGarten/tree/a18eec8a08553e6788e14844a265677074e52114) 与 `wm/inference/{cosmos3,serving}.py`、`wm/networks/cosmos3/streaming.py` 对齐。调用方需事先提供首帧和拟生成块的条件 latent；不是一个自带环境的完整 demo。
 
 ```mermaid
 sequenceDiagram
   autonumber
-  participant C as 几何条件块
-  participant A as load_artifact
-  participant P as prepare_serving
+  participant C as README Python 调用方
+  participant A as wm.inference.cosmos3
+  participant P as wm.inference.serving
   participant S as Cosmos3Stream
-  participant K as 有界 KV cache
-  participant D as Decoder
-  C->>A: inspect_artifact / load_artifact
-  A->>P: student renderer
-  P->>P: Triton kernels 与 CUDA graph 预热
-  P->>S: 初始化 StreamPolicy
+  participant K as 当前 stream 的历史 KV
+  C->>A: inspect_artifact 检查配置及 checkpoint
+  C->>A: load_artifact 加载 student 和文本编码器
+  C->>P: prepare_serving 包装 student 层
+  Note over P: Triton JIT 与图捕获发生在首次使用
   C->>S: start(anchor, first_condition)
-  loop 每个条件块
-    C->>S: noisy latent + condition
-    S->>K: 读取历史并执行少步 denoise
-    S->>K: commit(clean latent, condition)
+  S->>K: 写入参考帧的 KV
+  loop 每个几何条件块
+    loop RCM_ENDPOINTS 逐步计算
+      C->>S: denoise(noisy, sigma, condition)
+      S->>K: 读取历史，不发布当前块
+      S-->>C: 预测速度，由调用方计算 clean latent
+    end
+    C->>S: commit(clean, condition)
+    S->>K: 发布该块并按窗口淘汰旧帧
   end
-  K-->>D: 输出 latent blocks
-  D-->>C: 解码 RGB observation
 ```
 
-README 依赖 Python 3.11+、PyTorch 2.9+、CUDA、Cosmos3-Nano transformer 权重和 Wan 2.2 VAE；使用 `scripts/run.sh` 训练 renderer。该运行时序图只覆盖可运行的渲染器子系统。
+RGB 解码是调用方额外接入的步骤，不是从 KV cache 取出视频；README 区分 Wan 编码器与可选的 TAEHV 解码器。训练入口另为 `scripts/run.sh`。未运行 GPU 渲染或完整智能体交互。
 
 ## 工程实践与开源状态
 
-| 组件 | 2026-10-12 状态 | 说明 |
+| 组件 | 2026-12-07 状态 | 说明 |
 |---|---|---|
 | Renderer 训练代码 | **已开源** | 双向、块因果及 Adversarial Forcing 训练配方 |
-| Renderer 推理 / checkpoint | **已开源** | `Cosmos3Stream` + 有界 KV cache；HF 有 renderer 权重 |
+| Renderer 推理 / checkpoint | **已开源** | `Cosmos3Stream` + 有界 KV cache；HF 有蒸馏 student、双向 teacher 和预蒸馏因果 checkpoint |
 | 实时渲染 server / interactive frontend | **待发布** | 官方 README TODO 未勾选 |
 | Code worlds 与 playbook practice loop | **待发布** | 官方 README TODO 未勾选，完整 hide-and-seek 实验尚不能仅凭公开仓直接重跑 |
-| 许可证 | Apache-2.0 | 仓库 README / `pyproject.toml` 声明 |
+| 许可证 | 代码 Apache-2.0；权重 OpenMDW 1.1 | 按仓库 LICENSE 与 [Hugging Face 模型卡](https://huggingface.co/MirroS-Lab/AgentGarten-renderer) 分别确认 |
 
 ## 局限与风险
 
@@ -162,6 +173,7 @@ AgentGarten 的贡献是让显式代码世界、共享神经渲染和跨轮文�
 
 ## 关联页面
 
+- [Agentic Robotics 纵深路线：Stage 4](../../roadmap/depth-agentic-robotics.md#stage-4-后训练环境自举与真机闭环进化) — 区分仿真中用可继承文本改善行为与通过强化学习更新模型权重。
 - [生成式世界模型](../methods/generative-world-models.md) — 在同类体系中定位神经 renderer 与显式 simulator 的分工
 - [Code-as-World](./paper-code-as-world.md) — MirroS 的另一项可执行世界表示研究
 - [HarnessEval-W](./paper-harnesseval-w.md) — 交互式视觉世界的 agent 化评测
@@ -177,6 +189,6 @@ AgentGarten 的贡献是让显式代码世界、共享神经渲染和跨轮文�
 
 ## 推荐继续阅读
 
-- [AgentGarten 技术报告 §4–5](https://arxiv.org/html/2610.12374v1)
+- [AgentGarten 技术报告 §4–5](https://arxiv.org/html/2610.12374v2)
 - [MirroS 官方项目页](https://mirros-lab.github.io/agent-garten/)
 - [OpenAI: Emergent Tool Use from Multi-Agent Interaction](https://openai.com/index/emergent-tool-use/)

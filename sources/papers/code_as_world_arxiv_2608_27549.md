@@ -5,12 +5,15 @@
 - **标题：** Code as Worlds: Agentic Discovery of Executable World Representations for Physical Reasoning
 - **缩写：** **Code-as-World** / **CaW**
 - **类型：** paper / 物理推理 / 可执行世界表示 / VLM
-- **arXiv：** <https://arxiv.org/abs/2608.27549>（PDF：<https://arxiv.org/pdf/2608.27549>）
+- **arXiv：** <https://arxiv.org/abs/2608.27549v2>（PDF：<https://arxiv.org/pdf/2608.27549v2>）
 - **项目页：** <https://mirros-lab.github.io/code-as-world/>
 - **代码：** <https://github.com/MirroS-Lab/Code-as-World>
 - **权重：** [Code-as-World-VL-4B](https://huggingface.co/MirroS-Lab/Code-as-World-VL-4B)、[Code-as-World-VL-9B](https://huggingface.co/MirroS-Lab/Code-as-World-VL-9B)
 - **作者：** MirroS Team（Wang Hanyang, Cai Yimo, Chen Weiliang 等；含 Long Mingsheng, Liu Ziwei, Duan Yueqi 等）
 - **入库日期：** 2026-09-21
+- **核查日期：** 2026-12-07
+- **核对范围：** v2 正文 §1–7，重点核查可执行世界表示、发现循环和 QuantiPhy 评测；附录 A–C 核查训练数据、MuJoCo 两种执行引擎和相应评估协议。
+- **通读：** 已完成
 - **一句话说明：** 用 **可执行代码** 表示物理世界（实体、状态、动力学、渲染），经 **agentic abductive discovery loop** 从语言/视频提出–执行–渲染–验证–迭代假设；以 verified executable worlds 作 scalable 物理监督，训练 **Code-as-World-VL** 在 **QuantiPhy** 上 SOTA 并超越 leading proprietary models。
 
 ## 摘要级要点
