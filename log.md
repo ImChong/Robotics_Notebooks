@@ -567,6 +567,10 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-07] ingest | DiffusionPOND：少步扩散模型在线强化学习
+
+- 新建 DiffusionPOND 独立节点，核对四步 VBench、Gemini 评分与图像蒸馏对照；记录公开 LoRA、算法流程及运行时序。
+
 ## [2026-12-07] ingest | ReEnact：从人类视频任务语义编译人形机器人示范
 
 - 通读 arXiv v2 与附录，区分作者仿真通过率、同配方 SIMPLE 对照和多视角实验，未将其记为真机结果。
