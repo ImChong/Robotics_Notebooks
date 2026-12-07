@@ -4,7 +4,8 @@ tags: [paper, time-series, forecasting, transformer]
 status: draft
 project_id: gnn-transformer-escalator-anomaly
 doi: "10.1145/3772886.3772893"
-updated: 2026-12-06
+venue: "CSAE 2025"
+updated: 2026-12-07
 summary: "论文题名把 GNN–Transformer 用于地铁扶梯传感器时序异常检测；具体结构与结果待全文核验。"
 original:
   - ../../sources/papers/gnn-transformer-escalator-anomaly.md

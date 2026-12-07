@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, polyu, whu]
 status: complete
-updated: 2026-12-06
+updated: 2026-12-07
 arxiv: "2612.06050"
 venue: arXiv
 project_id: mems-hec
@@ -61,7 +61,7 @@ flowchart LR
 | --- | --- |
 | 源码运行时序图 | **不适用**：未核实可运行的官方项目源码。上述流程是论文方法，不代表复现通过。 |
 
-## 实验与评测
+## 评测与对比
 
 表 III：Gazebo、EuRoC、DROID AUTOLab 01 的平均旋转/平移误差分别为 0.495°/5.44 mm、0.366°/5.00 mm、1.321°/39.31 mm。对各数据集指标选更好的单尺度基线，平移误差分别低约 98%、72%、9%。同目标的局部解若达到全局最优，数值可一致；AUTOLab 01 的随机初始化局部求解 100 次中有 3 次停在严格次优的局部极小点。
 

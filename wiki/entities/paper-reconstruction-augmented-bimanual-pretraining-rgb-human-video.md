@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bimanual, manipulation, rgbd, visuomotor-pretraining]
 status: complete
-updated: 2026-12-06
+updated: 2026-12-07
 arxiv: "2610.29716"
 project_id: reconstruction-augmented-bimanual-pretraining-rgb-human-video
 project: "https://spatial-dex.github.io/"
@@ -93,6 +93,14 @@ sequenceDiagram
 | 六项真机任务 | 49/60（81.7%） | π0.5 为 26/60（43.3%）；双 Wuji–Tianji，每项 50 条遥操作训练示范、每方法每项 10 次评测。以计数算为 38.3 个百分点 |
 | 两种构型九项仿真 | 76.3% | π0.5 为 59.8%；每项 100 条训练示范。不是每项均胜，例如 Pick Bucket 为 79.3% 对 84.0% |
 | 六任务受控预训练消融 | 73.1% | 只用手动作预训练 58.9%，差 14.2 个百分点；这是仿真子集，不能与九任务 76.3% 或真机相减 |
+
+## 结论
+
+**从纯 RGB 人类视频重建三维场景并施加未来几何监督，可为双臂灵巧操作预训练带来显著结构增益，但真机落地仍依赖 RGB-D 观测与目标本体示范微调。**
+
+1. **同预算受控消融验证几何监督有效** — 在六项仿真任务上，加入场景重建与未来几何预训练相对仅手部动作预训练提升 14.2 个百分点（73.1% 对 58.9%）。
+2. **分层手腕—手指预测需要匹配本体归一化** — 人类 MANO 动作不能零样本映射到机械手，部署时须按目标构型做动作投影、归一化统计与控制插值适配。
+3. **核对数据与代码许可边界** — 公开仓库根代码为 MIT，但数据卡（CC BY-NC 4.0）门控且不含原始 RGB 视频，第三方与 Gemma 权重条款在 NOTICE 中单列。
 
 ## 局限与风险
 

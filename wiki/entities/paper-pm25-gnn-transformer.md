@@ -4,7 +4,8 @@ tags: [paper, time-series, forecasting, transformer]
 status: draft
 project_id: pm25-gnn-transformer
 doi: "10.1016/j.envsoft.2025.106501"
-updated: 2026-12-06
+venue: "Environmental Modelling & Software 191:106501 (2025)"
+updated: 2026-12-07
 summary: "先用相位同步筛选邻近城市，再通过 GNN 和 Transformer 预测目标城市 PM2.5。"
 original:
   - ../../sources/papers/pm25-gnn-transformer.md

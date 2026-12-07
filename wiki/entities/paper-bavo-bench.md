@@ -6,13 +6,15 @@ project_id: bavo-bench
 arxiv: "2609.37292"
 project: "https://hcplab-sysu.github.io/BAVO-Bench/"
 code: "https://github.com/HCPLab-SYSU/BAVO-Bench"
-updated: 2026-12-06
+updated: 2026-12-07
 original:
   - ../../sources/papers/bavo_bench_arxiv_2609_37292.md
 related:
   - ../tasks/bimanual-manipulation.md
   - ../methods/robot-visual-perception.md
   - ./paper-rethinking-active-perception.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
+  - ../queries/robot-perception-stack-selection-loop.md
 summary: "BAVO-Bench 在操作过程中插入外部遮挡，将相机运动带来的可见性增益与任务成功分开计量。A-FAR 用底座坐标系彩色点云及仅训练时的未来运动监督，联合生成观察臂和操作臂动作。"
 ---
 
@@ -64,7 +66,7 @@ flowchart LR
     C -. 仅训练 .-> H
 ```
 
-### 论文结果与验证边界
+## 评测与对比
 
 | 场景 | A-FAR | 对照和含义 |
 |---|---|---|
@@ -72,6 +74,16 @@ flowchart LR
 | Random-time CVG / SR | 34.77% / 20.3% | π0.5 为 34.42% / 4.0%；表 2 的 Joint 为 7.35% 对 1.41% |
 | 真机 Stage SR | 73.3%（22/30） | 最强对照 π0.5 为 43.3%（13/30）；CamBot 相机臂与 Piper 操作臂，按钮／辣椒／清洁架各 10 次评估，人工按阶段放挡板 |
 | 真机 Clean SR | 66.7%（20/30） | 与真机 Stage 分列；真机未评估 Random-time，也未报告仿真式 CVG |
+
+- **方法对比边界**：随机遮挡下 A-FAR 与 π0.5 的可见性增益（CVG）接近（34.77% 对 34.42%），但完整任务成功率分别为 20.3% 对 4.0%，说明单独衡量视点恢复不足以替代后续操作闭环验收；与仅评测主动找证据后问答的工作（如[用冻结 VLM 重新审视主动感知](./paper-rethinking-active-perception.md)）相比，BAVO-Bench 进一步追踪遮挡解除后的连续动作里程碑。
+
+## 结论
+
+**物理遮挡下的主动视觉必须把「看回来（CVG）」与「接上操作完成任务（SR / TPS）」分开验收。**
+
+1. **可见性恢复不等于任务完成** — 应同步报告 CVG、阶段里程碑（TPS）与完整任务成功率（SR），以及被提前终止截断的无效窗口数量。
+2. **底座对齐降低视角漂移而非建全局地图** — 将运动相机 RGB-D 变换到底座坐标系配合仅训练期未来位移监督，可改善双臂协同恢复，但推理阶段不维护全局三维地图。
+3. **严格区分评测协议与真机迁移** — Stage 与 Random-time 遮挡及单操作臂真机结果不可混并；公开仓库仅提供基准环境与示教接口，不含 A-FAR 训练代码与权重。
 
 ## 工程实践
 
@@ -115,6 +127,8 @@ sequenceDiagram
 - [双臂协调操作](../tasks/bimanual-manipulation.md)：复用桌面双臂任务和交接里程碑。
 - [机器人视觉感知](../methods/robot-visual-perception.md)：相机标定与几何观测进入闭环。
 - [用冻结 VLM 重新审视主动感知](./paper-rethinking-active-perception.md)：该工作主要评估找证据后能否回答，本节点另测动作执行是否成功。
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：对照第三层策略成功率评测与遮挡反事实可见性（CVG）分账。
+- [机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md)：对照主动 RGB-D 感知的底座坐标对齐与下游操作策略消费边界。
 
 ## 参考来源
 

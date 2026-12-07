@@ -4,7 +4,8 @@ tags: [paper, time-series, forecasting, transformer]
 status: draft
 project_id: ddgct-iot-anomaly
 doi: "10.1007/s10586-024-04707-w"
-updated: 2026-12-06
+venue: "Cluster Computing 28:15 (2025)"
+updated: 2026-12-07
 summary: "用动态图卷积、分块 Transformer 和注意力融合处理多变量异常检测。"
 original:
   - ../../sources/papers/ddgct-iot-anomaly.md

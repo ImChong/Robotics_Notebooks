@@ -4,7 +4,8 @@ tags: [paper, time-series, forecasting, transformer]
 status: complete
 project_id: physics-guided-track-slab-fatigue
 doi: "10.1038/s41598-026-37173-y"
-updated: 2026-12-06
+venue: "Scientific Reports 16:6755 (2026)"
+updated: 2026-12-07
 summary: "用混凝土孔隙结构图和车轨耦合应力时序同时估计轨道板寿命、损伤扩展和残余强度。"
 original:
   - ../../sources/papers/physics-guided-track-slab-fatigue.md

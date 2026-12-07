@@ -3,7 +3,7 @@ type: entity
 project_id: wax
 arxiv: "2612.06185"
 status: complete
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [paper, wam, world-model, cross-embodiment, manipulation, fudan, sjtu, hust, horizon]
 project: https://sunzhihao18.github.io/WAX/
 summary: "WAX 让人手与不同机器人先学相机系下可比较的末端运动，再为各机器人补上关节、夹爪或手指控制。"
@@ -62,7 +62,7 @@ flowchart LR
 - 混合数据前对齐相机坐标、左右末端语义与参考点。
 - 用目标本体自己的关节或手指标签训练输入／输出头；不能把适配后表现当作零样本执行。
 
-## 实验与评测
+## 评测与对比
 
 - 作者使用约 10,000 小时人类数据和 250 小时机器人数据；RoboDojo 适配后成功率 22.06%、综合分 28.22，两者不是同一指标。
 - HandsOn Core-50 平均成功率为 40.56%，OpenWAM 为 29.06%；Mind2Act 仅报告 Clean，不代表完整官方协议。

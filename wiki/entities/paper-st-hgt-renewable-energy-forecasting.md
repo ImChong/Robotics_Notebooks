@@ -4,7 +4,8 @@ tags: [paper, time-series, forecasting, transformer]
 status: complete
 project_id: st-hgt-renewable-energy-forecasting
 doi: "10.35833/MPCE.2025.000504"
-updated: 2026-12-06
+venue: "Journal of Modern Power Systems and Clean Energy 14(4):1348–1360 (2026)"
+updated: 2026-12-07
 summary: "用距离和相关性的站点图、图注意力和四个并行时序专家预测次日风电与光伏发电量。"
 original:
   - ../../sources/papers/st-hgt-renewable-energy-forecasting.md

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vln, navigation, vla, agentic, pku, sjtu]
 status: complete
-updated: 2026-12-06
+updated: 2026-12-07
 institutions: [adelaide, pku, sjtu]
 project_id: navgpt-3
 arxiv: "2610.10787"
@@ -121,6 +121,14 @@ v2 §4.8 采用 Go2 前视单路 RGB，和仿真四视角不同；机载配置�
 - **对 [NaVILA](./paper-notebook-navila-legged-robot-vision-language-action-model.md)：** 二者都是分层导航：NaVILA 由高层 VLA 输出「前进 75 cm」等中层命令、RL locomotion 执行关节控制；NavGPT-3 在 VLA 之上再加语言模型 Planner 与线程运行时，负责工具调用、委派与中断。
 - **对 [NaVid](./paper-vln-10-navid.md) 一类端到端导航 VLA：** NaVid 仅依赖 RGB 视频流直接输出底层动作；NavGPT-3 的 VLA 单模型与完整系统 SR 对照（R2R-CE 76.94%→81.51%）显示外层 Planner 的增益，但完整系统使用项目页所述的 GPT-6 Astra 作为 Planner，增益与该 Planner 绑定。
 - 范式定位可对照 [VLN 四范式开源复现策展](../overview/vln-open-source-repro-paradigms.md)：NavGPT-3 横跨「语言中枢」与「导航 VLA」两条范式。
+
+## 结论
+
+**分层导航运行时能靠并发调度与带版本运动授权降低真机响应停机延迟，但高层成功率仍与所用 Planner 强绑定。**
+
+1. **分离推理线程、动作执行与物理保护** — 在 Go2 真机对照中，重叠执行加优先保护将触发到停止的 p95 由 1840 ms 降至 180 ms，过期指令接收由 8/30 降至 1/30，路线修正成功率由 73.3% 升至 83.3%。
+2. **消融架构时必须固定外部 Planner** — R2R-CE 上 VLA 8B 单模型 76.94% 与完整系统 81.51% 的差距依赖 GPT-6 Astra 托管规划，不能把 Planner 能力直接算作 VLA 自身提升。
+3. **区分开源仿真闭环与真机部署缺口** — 官方已开放 Habitat 仿真评测、harness 与 4B/8B 权重，但 Unitree ZEOS 真机部署实现尚待发布，且离散人类参照不可直接与连续导航 SR 混比。
 
 ## 工程实践与局限
 
