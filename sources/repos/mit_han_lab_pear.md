@@ -45,6 +45,12 @@
 
 - 固定源码 [b941485](https://github.com/mit-han-lab/pear/commit/b941485c0b95f70169598d36f546888e7e10f6be) 更新了 veRL FSDP 检查点补丁。静态检查显示，历史快照登记移到首次保存、检查容量之前，仅登记输出目录中低于本次步号的同角色快照。作者附带同目录有历史步、跨目录初始化等 CPU 回归用例；本次未运行 FSDP 或复测论文指标。
 
+## 2026-12-05 回访：VeOmni actor 与 rollout 依赖迁移
+
+- **固定源码：** [`dfcd661046bc4407b98760c41b2fc4356484fbed`](https://github.com/mit-han-lab/pear/commit/dfcd661046bc4407b98760c41b2fc4356484fbed)，2026-12-05 09:55:20 UTC。[默认配置](https://github.com/mit-han-lab/pear/blob/dfcd661046bc4407b98760c41b2fc4356484fbed/pear/configs/base.yaml)、[VeOmni 后端配置](https://github.com/mit-han-lab/pear/blob/dfcd661046bc4407b98760c41b2fc4356484fbed/pear/configs/trainer_backend/veomni.yaml)及该提交的源码文件树互相印证：训练采用 VeOmni，上游 verl 固定 `8612d029`。按模型和 GPU 架构安装的定制 kernel、独立嵌入层/语言模型头 FSDP 单元及 FP32 视觉塔保持与 rollout 侧分离。
+- **Rollout：** 固定 vLLM main `3c5c1dcc9`、CUDA 13.2、FlashInfer 0.7.6、cuDNN frontend 1.33 和 LMCache 0.5.9；按 vLLM 新版接口提供每请求 Gated DeltaNet 状态槽。提交还调整 paired-stream GEMM 的张量内存分配顺序（修正作者描述的 GB300 replica 挂起），避免 LMCache 选用残留 socket 对应端口，并支持布局兼容的旧 verl FSDP 快照恢复到 VeOmni。这里是源码行为，未复测吞吐或恢复。
+- **公开产物：** [GitHub Releases](https://github.com/mit-han-lab/pear/releases) 未列版本包；[官方 HF 集合](https://huggingface.co/collections/mit-han-lab/pear)仍公开列出标准策略、LIBERO-only、NVFP4、DFlash2 草拟器四个入口。12 月 3 日的[官方变更 `88675f7`](https://github.com/mit-han-lab/pear/commit/88675f7f3)明确撤回 Qwen3.8-27B-PEAR-Fast 供重新训练；12 月 5 日变更未恢复该权重。 未下载模型权重。 [arXiv 版本历史](https://arxiv.org/abs/2611.18562)所列最新版本仍是 v2（2026-11-20），不是新论文评测。提交是 Qwen4 支持的准备工作，不是 Qwen4 发布或验收。
+
 ## 对 wiki 的映射
 
 - [PEAR / RURL](../../wiki/entities/paper-pear-robot-use-rl.md)

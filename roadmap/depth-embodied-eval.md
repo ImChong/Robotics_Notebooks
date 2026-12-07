@@ -204,6 +204,7 @@ flowchart LR
 - [RoboDojo-Mirror：镜面反射干扰对照基准](../wiki/entities/paper-robodojo-mirror.md) — 固定目标与评分接口，用有镜面与非反射挡板对照排除视觉感知失效与直接碰撞混淆
 - [DTU-Bench](../wiki/entities/paper-dtu-bench.md) — 同场景中途改目标；把更新递送、短期满足、终态和副作用分别计分。
 - [X-Harness](../wiki/entities/paper-x-harness.md) — 大规模模拟试验比较 harness 配置；复核配对条件、筛选和复测，而非只看汇总峰值。
+- [Pi-RUA](../wiki/entities/pi-rua.md) — 用同一份实验配置对照机器人智能体运行时，分别记录按基准等权和按回合等权的成功率。
 - [PackLab](../wiki/entities/paper-packlab.md) — 把仿真平台、专用多模态模型和分难度评测连在一起，让模型随箱内状态更新选择物体与落点。
 - [ReflexVLA / ReflexBench](../wiki/entities/paper-reflexvla.md) — 延迟感知的动态任务评测
 - [DexBench](../wiki/entities/dexbench.md) — 工业灵巧规格（OSC 六轴 / 18 任务），主张 breakdown curve 而非单一 SR；注意其评测仓仍标 coming soon，是**规格页而非可跑仿真榜**
