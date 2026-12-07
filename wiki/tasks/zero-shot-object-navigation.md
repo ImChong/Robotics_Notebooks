@@ -141,6 +141,7 @@ flowchart TB
 - **开源参差：** TravExplorer / ZONDA 等方法页需核对代码是否真正可跑。
 
 ## 关联页面
+- [DisasterWorld：多机器人灾后搜寻](../entities/paper-disasterworld.md) — 固定任务时限内持续定位多名幸存者，比较首次报告、终局发现率和机队路程，而不是一次到达单个目标。
 
 - [Memory Is Not Ground Truth](../entities/paper-memory-is-not-ground-truth.md)：把语义记忆是否可信与是否仍适合做导航目标分开，避免重复漏检被当成独立证据。
 
