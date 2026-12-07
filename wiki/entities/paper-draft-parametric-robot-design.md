@@ -1,10 +1,9 @@
 ---
-
 type: entity
 tags: [paper, software, robot-design, morphology, mujoco, mjcf, reinforcement-learning, quadruped, mit]
 institutions: [mit]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-07
 arxiv: "2609.38405"
 project_id: draft-parametric-robot-design
 project: https://github.com/davidhnguyen2000/draft
@@ -16,10 +15,12 @@ related:
 sources:
   - ../../sources/papers/draft_arxiv_2609_38405.md
   - ../../sources/repos/draft.md
+original:
+  - ../../sources/papers/draft_arxiv_2609_38405.md
 summary: "Draft 将参数文件、运动学树和根部网格编译为中等保真、可直接仿真的 MuJoCo MJCF；结合 114 个集成执行器与 49 个机器人描述拟合出的趋势检查设计可行性，再以一致的 RL 课程比较不同四足设计，而不内置自动设计优化器。"
 ---
 
-# Draft：参数化机器人设计探索工具
+# Draft: A Parametric Tool for Robot Design Exploration · 参数化机器人设计探索工具
 
 **Draft: A Parametric Tool for Robot Design Exploration**（David Nguyen、Marcelo Coelho、Sangbae Kim，MIT；[论文](https://arxiv.org/abs/2609.38405)；[官方代码](https://github.com/davidhnguyen2000/draft)）是一个生成器加评估流程：工程师用参数文件、运动学树和根部网格描述机器人，Draft 将其编译成中等保真、可直接运行的 MuJoCo MJCF 模型，并将尺寸和执行器参数传播到视觉、碰撞、惯性和驱动属性。它旨在让早期设计迭代摆脱反复 CAD 导出和控制器训练交接。
 
@@ -39,13 +40,13 @@ summary: "Draft 将参数文件、运动学树和根部网格编译为中等保�
 | GR | Gear Ratio | 减速比；影响输出速度与关节等效惯量 |
 | LOO | Leave-One-Out | 留一交叉验证，用于评估趋势拟合误差 |
 
-## 问题与定位
+## 为什么重要
 
 CAD 到仿真器机器人描述之间缺少快速、通用的中间层：每次改腿长、尺寸或电机都可能要重导模型、重新配置控制器并重训，导致设计取舍在控制性能可见之前就被锁定。已有共设计方法常为特定平台或优化器定制生成器，也未必对硬件可行性提供充分约束。
 
 Draft 将重点放在生成和评估，而不是替工程师做优化决策。它没有外层搜索器；设计参数、制造约束与需要比较的方案仍由工程师选择。这使它与 [Shape Your Body](./paper-shape-your-body-value-gradient-design.md) 这类基于已训练价值函数做梯度设计搜索的方法互补，而非同一类自动优化器。
 
-## 模型生成链
+## 核心机制：模型生成链
 
 每个机器人由三类输入构成：参数文件（例如连杆长度、材料密度、电机类别）、字段可包含算术表达式的运动学树，以及描述根部形状的网格定义。通用生成器据此构建串联链与根部几何，无需为 humanoid/quadruped 分别写一套编译器。改动参数会同步影响外观、碰撞几何、质量/惯量与执行器设置。
 
@@ -55,11 +56,11 @@ Draft 将重点放在生成和评估，而不是替工程师做优化决策。�
 
 趋势来自 114 个集成执行器（33 个 QDD、33 个中减速比、48 个高减速比）及 49 个保留的公开机器人描述（29 humanoid、20 quadruped）。执行器模型以峰值扭矩、空载速度和长径比推导质量、体积、尺寸、减速比和转子惯量；结构连杆按类别和长度估计质量，躯干则使用体积密度。组合规则可用于筛查给定方案是否落在可行设计范围内。
 
-论文以四种现成机器人构建 twin 验证生成管线，整体质量预测几何平均 fold error 为 **1.10×**。这一结果验证的是所建模型和数据拟合对样本平台的复现程度，不等价于制造认证或真机动力学完全匹配。论文特别指出，拟合执行器数据不含裸电机/定制极限方案；连杆质量预测还受材料差异、执行器归属假设和机器人描述质量影响。
+论文以四种现成机器人构建 twin 验证生成管线，整体质量预测几何平均 fold error 为 **1.10×**。四款模型为 Unitree G1、H2、Go2 和 B2，总质量分别为标称值的 111%、91%、101% 和 84%。但在 300 个姿态下（不计转子项），G1 的关节空间惯量矩阵和重力项中位相对误差为 **33.9% / 25.1%**，Go2 为 **12.8% / 21.4%**（表 III，全部关节扫动）。总质量接近不代表动力学等效，更不是制造验证。论文特别指出，拟合执行器数据不含裸电机/定制极限方案；连杆质量预测还受材料差异、执行器归属假设和机器人描述质量影响。
 
 ## 四足设计评测与结果
 
-作者构建三种不同尺度、站姿、腿长及电机选择的四足方案，并使用同一 mjlab/PPO 两阶段 locomotion 课程、每种设计十个独立随机种子来比较，以减少训练环境差异。
+作者构建三种不同尺度、站姿、腿长及电机选择的四足方案，并使用同一 mjlab/PPO 两阶段 locomotion 课程、每种设计十个独立随机种子来比较，以减少训练环境差异。第一阶段训速度跟踪，第二阶段分别提高速度指令、台阶高度或推扰速度。表 V 先对每个种子的 256 次仿真 rollout 取中位数，再汇总十个种子。
 
 | 设计 | 质量 | 腿长 | 执行器/主要取舍 | 最高速度 | 台阶高度 | 抗推速度 |
 |---|---:|---:|---|---:|---:|---:|
@@ -67,11 +68,13 @@ Draft 将重点放在生成和评估，而不是替工程师做优化决策。�
 | Bear | 110 kg | 0.74 m | 中减速比，20:1；关节扭矩超过 Cheetah 六倍 | 4.33 m/s | 0.12 m | 8.6 m/s |
 | Giraffe | 91 kg | 1.30 m | 长腿、高减速比，80:1 | 2.17 m/s | 0.20 m | 5.3 m/s |
 
-不存在全面胜出的设计：Bear 的绝对速度和抗推能力最高，Giraffe 能跨越最高台阶；按腿长归一化后，Cheetah 的步高和抗推表现反而突出。此处的价值是显露设计变量与任务能力之间的可测取舍，不是证明某个设计全局最优。
+不存在全面胜出的设计：Bear 的绝对速度和抗推能力最高，Giraffe 能跨越最高台阶；按腿长归一化后，Cheetah 的相对步高为腿长的 26%，相比 Bear 的 17% 和 Giraffe 的 15% 占优；无量纲速度和抗推的排序也变化。驱动效率只计机械输出和理论铜损，不代表整机续航。此处的价值是显露设计变量与任务能力之间的可测取舍，不是证明某个设计全局最优。
 
-## 项目结构与复现
+## 工程实践：项目结构与复现
 
 仓库主要模块包括 `src/draft/generation`（参数/运动学树到 MJCF）、`trends`（拟合关系和可行性检查）、`robots`（机器人规格）、`twins`（四种平台）、`tasks` 与训练/评测脚本，以及可选浏览器编辑器。建议先按官方说明创建环境、以 editable 模式安装，再运行 `python scripts/generate_robot.py --robot quadruped`；浏览器编辑器入口是 `python scripts/robot_tuner.py`。
+
+先检查可行性报告（`feasibility_report.yaml`）和解析后的参数（`parameters_resolved.yaml`），再加载 `scene.xml`。做单因素对照时，固定其余设计规格和训练预算，同时报告绝对指标和按腿长归一化的指标。
 
 PPO 训练依赖 `[rl]` 可选项及 CUDA GPU；基础生成器不要求 GPU。README 说明厂商机器人模型未随仓库直接分发，`python scripts/setup_data.py` 会获取它们，使用时需遵守各模型自身许可。源代码采用 MIT License（2026，David Nguyen）；这不改变外部模型资产各自的许可。
 
@@ -122,21 +125,27 @@ flowchart TB
   compile --> mjcf --> evaluate
 ```
 
-## 运行时序
+## 源码运行时序
 
 ```mermaid
 sequenceDiagram
-  participant E as 工程师
-  participant G as Draft 生成器
-  participant F as 趋势与可行性检查
-  participant M as MuJoCo / mjlab
-  E->>G: 提交参数、运动学树、根网格
-  G->>F: 推导质量、尺寸、惯量与执行器属性
-  F-->>G: 参数估算与可行性结果
-  G-->>E: 输出 MJCF
-  E->>M: 加载模型并运行任务 / PPO
-  M-->>E: 返回速度、越障、抗扰等指标
+  participant U as generate_robot.py
+  participant C as cli.generate.main
+  participant G as RobotGenerator.generate
+  participant F as 执行器与结构趋势
+  participant M as SpecEmitter / MuJoCo
+  U->>C: 解析模型名、输出目录和可选 YAML 覆盖
+  C->>G: 加载对应机器人参数、运动树和根部规格
+  G->>F: 解析目录电机，估算外形、质量与折算惯量
+  F-->>G: 返回派生参数或拒绝不可行的执行器
+  G->>G: 展开运动树，生成根部网格，分配结构质量
+  G->>M: emit 后 compile，写入模型并重载校验
+  M-->>G: 返回模型与质量重载结果
+  G->>G: 审核质量以及执行器之间和根部结构的重叠
+  G-->>C: 写出 scene.xml、解析参数和可行性报告
 ```
+
+时序依据：[CLI 入口](https://github.com/davidhnguyen2000/draft/blob/3b03e144735098ef94b938e85756806f45628f83/src/draft/cli/generate.py)与[生成器](https://github.com/davidhnguyen2000/draft/blob/3b03e144735098ef94b938e85756806f45628f83/src/draft/generation/generator.py)。这里只生成模型，不触发 PPO；部分包络检查发生在写出模型之后，不能仅凭 XML 存在就认定生成成功。
 
 ## 参考来源
 
