@@ -70,6 +70,7 @@ flowchart LR
 
 ## 关联页面
 
+- [ReEnact](../entities/paper-reenact.md)：把人类视频转成任务规范，分开验证语义、物理与标签，再扩增多视角数据。
 - [ESpaDa](../entities/espada.md)：区分单帧空间标注、人工审核与机器人动作监督。
 
 - [机器人数据监督信号](../concepts/robot-data-supervision-signal-types.md)与[遥操作](../tasks/teleoperation.md)：理解不同采集方式提供什么监督。

@@ -124,6 +124,8 @@ flowchart LR
 - 读 HumanoidMimicGen 的技能片段适配管线，画出"1 条演示 → 1000 条轨迹"的数据流图
 
 ### 推荐读什么
+
+- [ReEnact](../wiki/entities/paper-reenact.md) — 先提取视频任务语义，再面向 G1 合成经仿真验收的示范；区分闭环模拟与真机。
 - [Teleoperation 任务页](../wiki/tasks/teleoperation.md)
 - [数据与遥操作（loco-manip 161 分类）](../wiki/overview/loco-manip-161-category-07-data-teleop.md) 与 [Loco-Manip 8 篇数据入口技术地图](../wiki/overview/loco-manip-8-papers-technology-map.md)
 - [HumanoidMimicGen](../wiki/entities/paper-humanoidmimicgen.md) 与 [LEGS](../wiki/entities/paper-legs-embodied-gaussian-splatting-vla.md)
