@@ -176,6 +176,8 @@ flowchart LR
 
 ### 推荐读什么
 
+- [SuGA](../wiki/entities/paper-suga.md) — 多任务后训练先定位哪类去噪阶段、哪些模块冲突，再决定采样和梯度路由。
+
 - [WAX](../wiki/entities/paper-wax.md) — 共享末端动作空间并分本体适配，核对跨本体评测划分。
 - [LoopEngine](../wiki/entities/paper-loopengine.md)：从部署轨迹同时学习成败，只需二值任务反馈；区分任务内提升和未见任务泛化。
 - [CogACT2](../wiki/entities/paper-cogact2.md) — 相机系对齐与 ImageAct 静态图像合成监督；公开的是推理和评测组件、部分微调权重，不是完整预训练管线。

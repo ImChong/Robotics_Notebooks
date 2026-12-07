@@ -528,6 +528,10 @@ flowchart LR
 
 ## 关联页面
 
+- [WBench-Long](../entities/paper-wbench-long.md)：长时间导航同时检查动作响应与回访一致性，避免只用单段视频质量代替记忆。
+
+- [Toccata](../entities/paper-toccata.md)：接触前使用几何距离、接触中用预测力和力矩传播手物跟踪训练梯度。
+
 - [SIP](../entities/paper-sip-self-imagination-post-training.md)：用想象轨迹自训练 WAM，检验世界预测到动作的可执行性。
 
 - [RoboMo](../entities/paper-robomo.md)：用运动跟踪器引导可微世界模型，连接动作生成与全身控制。

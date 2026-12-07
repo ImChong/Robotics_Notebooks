@@ -134,6 +134,8 @@ flowchart LR
 
 ### 推荐读什么
 
+- [ESpaDa](../wiki/entities/espada.md) — 第一视角单帧生成空间标注，再由独立模型审校；不直接提供动作标签。
+
 - [ARISE](../wiki/entities/paper-arise.md) — 用 AR 在执行前预览并修正策略动作，形成干预数据。
 - [Embodied Data Cleaning（具身数据清洗）](../wiki/concepts/embodied-data-cleaning.md) — 时序对齐 / 异常过滤 / 重定向修复 / 分段剪辑四步管线，本阶段的核心页
 - [Motion Data Quality](../wiki/concepts/motion-data-quality.md) — 用四轴口径给清洗结果打分
