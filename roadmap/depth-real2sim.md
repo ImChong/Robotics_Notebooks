@@ -146,6 +146,7 @@ flowchart LR
 
 ### 推荐读什么
 
+- [MeGAS](../wiki/entities/paper-megas-2606-23455.md) — 把可编辑热边界与相变本构引入动态高斯；将渲染、仿真参考和实物材料测量分开。
 - [RealMobility-117K](../wiki/entities/paper-realmobility-117k.md) — 跨状态视频对齐提取可动关节，人工验收结构，物性估计仍需真实校准。
 
 - [USDCraft v2](../wiki/entities/paper-usdcraft-v2.md)：部件级物理类型与耦合、生成规则复用以及动作验收；不是单用视觉相似度判断资产质量。

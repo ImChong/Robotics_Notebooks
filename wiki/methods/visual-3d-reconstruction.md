@@ -65,6 +65,7 @@ flowchart LR
 
 ## 关联页面
 
+- [MeGAS](../entities/paper-megas-2606-23455.md)：区分从图像恢复的外观与随后在仿真中演化的温度、相变和拓扑。
 - [TTT-Drive](../entities/paper-ttt-drive.md)：同刻跨相机匹配，跨时间由快权重记忆积累动态街景。
 - [HABI-12K](../entities/paper-habi-12k.md)：基于带米制深度和真值相机的合成全景，比较固定锚视图的上下文收益和扩大评估集的影响。
 
