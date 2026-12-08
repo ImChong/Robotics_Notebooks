@@ -1,9 +1,10 @@
 ---
 type: entity
 project_id: inclusionai-codeworldmodel-2-invoker-render
-tags: [world-models, generative-rendering, controllable-video, streaming, diffusion, video-generation, open-source]
+tags: [world-models, generative-rendering, controllable-video, streaming, diffusion, video-generation, open-source, ant-group, westlake, zju]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-08
+arxiv: "2611.22925"
 project: https://www.inclusion-ai.org/CodeWorldModel/
 code: https://github.com/inclusionAI/CodeWorldModel
 model: https://huggingface.co/inclusionAI/invoker-render-1.0
@@ -13,19 +14,21 @@ related:
   - ../concepts/video-as-simulation.md
   - ../concepts/world-action-models.md
 original:
+  - ../../sources/papers/code_world_model_2_arxiv_2611_22925.md
   - ../../sources/repos/inclusionai-codeworldmodel.md
   - ../../sources/sites/inclusionai-codeworldmodel.md
   - ../../sources/models/invoker-render-1-0.md
 sources:
+  - ../../sources/papers/code_world_model_2_arxiv_2611_22925.md
   - ../../sources/repos/inclusionai-codeworldmodel.md
   - ../../sources/sites/inclusionai-codeworldmodel.md
   - ../../sources/models/invoker-render-1-0.md
 summary: "Code World Model 2.0 / Invoker-Render：上游引擎保留显式世界状态，以结构化 proxy 视频规定相机、布局和对象运动，首帧及文本约束外观，33.12B 因果四步 DiT 按块流式渲染。官方报告 8 GPU 管线 18 FPS；推理代码与权重已公开，非机器人动作策略。"
 ---
 
-# Code World Model 2.0 / Invoker-Render：结构代理驱动的长时可控视频生成 / Towards Infinite Controllable Video Generation
+# Code World Model 2.0: Towards Infinite Controllable Video Generation / 迈向长时可控视频生成
 
-> **一手入口**：[项目主页](https://www.inclusion-ai.org/CodeWorldModel/) · [官方仓库](https://github.com/inclusionAI/CodeWorldModel) · [模型权重](https://huggingface.co/inclusionAI/invoker-render-1.0) · [部署说明](https://github.com/inclusionAI/CodeWorldModel/blob/master/docs/INFERENCE.md)。作者包括 Ruoyu Wang、Hao Zhong、Yanming Yang、Jiahao Tian、Lin Liu 等；机构为 **蚂蚁集团 Inclusion AI AGI Research Center、西湖大学、浙江大学**。本条按公开代码/部署项目身份收录，**不是已在 arXiv 正式公开的独立论文记录**。
+> **一手入口**：[arXiv v2 全文](https://arxiv.org/html/2611.22925v2) · [论文 PDF](https://arxiv.org/pdf/2611.22925v2) · [项目主页](https://www.inclusion-ai.org/CodeWorldModel/) · [官方仓库](https://github.com/inclusionAI/CodeWorldModel) · [模型权重](https://huggingface.co/inclusionAI/invoker-render-1.0) · [部署说明](https://github.com/inclusionAI/CodeWorldModel/blob/master/docs/INFERENCE.md)。作者包括 Ruoyu Wang、Hao Zhong、Yanming Yang、Jiahao Tian、Lin Liu 等；机构为 **蚂蚁集团 Inclusion AI AGI Research Center、西湖大学、浙江大学**。本页为论文与其配套 Invoker-Render 实现的同一个详情节点。
 
 ## 一句话定义
 
@@ -36,6 +39,8 @@ summary: "Code World Model 2.0 / Invoker-Render：上游引擎保留显式世界
 | 缩写 | 英文全称 | 简要说明 |
 |---|---|---|
 | CWM | Code World Model | 使用上游显式世界状态与生成式渲染器分工的系统 |
+| GFT | Guidance-Free Training | 双向骨干适配结构条件，推理时不用额外 CFG 前向 |
+| DMD | Distribution Matching Distillation | 将生成压缩至四步 |
 | DiT | Diffusion Transformer | 对当前视频潜变量块执行四步去噪的骨干 |
 | KV | Key-Value Cache | 保留固定前缀与近期历史的因果注意力缓存 |
 | TAE | Tiny Autoencoder | 官方实时流水线可选的轻量 Proxy 编码器 |
@@ -82,6 +87,23 @@ flowchart TD
   DIT -.->|"提交 clean 历史与条件"| HIST
   PROXY -.->|"按下一块继续输入"| ENC
 ```
+
+### 训练流程：Progressive Forcing
+
+约 200 小时的多粒度配对素材（150 小时自采、50 小时公共来源）为相同事件提供同步的 RGB、结构代理、外观首帧和分层文字。粗代理保留布局、相机和对象根位姿，细代理额外约束肢体关节和局部表面。离线创作模型可读完整代理与整段描述；流式学生在块间保持因果，只读当前块及更早的代理和文字。论文的按块文字标注是训练协议；公开文件推理入口仍按部署文档使用会话提示词。
+
+```mermaid
+flowchart LR
+  DATA["对齐 RGB、代理、参考首帧与文字"] --> GFT["MiniMax-H3：用 GFT 适配代理条件"]
+  GFT --> OFF["双向离线创作模型"]
+  GFT --> TF["TF：真实干净前缀"]
+  TF --> RF["RF：加噪并逐块修复真实前缀"]
+  RF --> DMD["RF-DMD：按重采样前缀蒸馏四步学生，加 GAN 监督"]
+  DMD --> SF["SF-DMD：用学生自身生成的连续历史继续训练"]
+  SF --> STREAM["四步因果流式渲染器"]
+```
+
+RF-DMD 到 SF-DMD 保留学生、可训练评分模型、判别器、优化器状态与学生 EMA；固定双向教师用重叠局部窗口评分，学生仍只看到因果条件。这样先解决去噪步数压缩，再处理自生成历史中的误差累积。
 
 ### 源码运行时序图
 
@@ -132,8 +154,8 @@ sequenceDiagram
 ## 实验与评测（官方报告，不等于独立复测）
 
 - 官网 Infra 给出的优化流水线在 8 GPU 上每 chunk 约 **930 ms**，达 **18.0 FPS**；对照基线 **1770 ms/chunk**，约 **1.82×**。性能报告依赖特定并行与流水线优化。
-- 官方 README 称，在 140 条留出 rollout 上的四项主观评估综合 Elo 为 **1343.2**；SolarRenderer (Causal) **1245.3**、StreamRender-H3 **1051.9**、Streaming CWM **359.6**。这是**项目方披露**，本次未读技术报告 PDF 的评测细节，无法核对采样与置信区间。
-- 官网演示改变相机路径、动态交通、Proxy 粒度、交互赛车。演示属于定性可控性证据，不是机器人真实部署测试；30 分钟展示含默认服务**不启用**的参考引导质量策略。
+- arXiv v2 §6/Table 2 使用 **140 条 6.58–20 秒留出序列**，由 Gemini 3.8 Flash 对匿名输出进行成对判断。Invoker-Render 的 Overall Elo **1232.0**，SolarRenderer (Causal) **1135.3**、StreamRender-H3 **940.2**、Streaming CWM **692.4**；对最强基线为 88 胜、2 平、50 负。分数是特定偏好协议下的相对值，不是成功率；仓库早期 README 的 1343.2 属不同披露口径，此处以论文 v2 为准。
+- 图 11 对比两条约 5 分钟赛车序列；项目的 30 分钟赛车视频是定性长时展示，不是 140 条规模的长时评测。其展示可用默认服务不启用的参考引导质量策略，不能外推任意场景或机器人部署。
 
 ## 与其他工作对比
 
@@ -147,7 +169,8 @@ sequenceDiagram
 
 - **非机器人行动世界模型：** 像素跟随 Proxy 不代表接触力、物理规律或传感器可信；机器人评估需独立验证状态/动作标签。
 - **工程成本：** 默认 production 依赖单机 8 卡与匹配的 CUDA / 注意力内核；33.12B 公开权重不等于可单卡复现的完整可运行 bundle。
-- **发布不完整：** 官方目前开放推理代码与模型权重，但训练方法/数据未开放；GitHub 仓库含 `docs/CodeWorldModel2.pdf`，本次仅定位到 PDF，**未完整读取，不声称已核对技术报告全部方法及实验**；arXiv 尚标注 coming soon。
+- **发布不完整：** v2 公开训练方法；仓库与模型卡公开因果推理代码和 DiT 权重，未核实完整训练源码、训练语料、离线双向模型或可直接运行的完整 bundle 已发布。
+- **记忆与闭环边界：** 滑窗会淘汰早期细节；论文将跨场景重访的显式长期记忆、流中切换代理粒度、与交互引擎的闭环耦合列为后续方向。
 - **许可分层：** 仓库自身 Apache-2.0，附带第三方组件和权重各有条款；HF 模型卡列出 `apache-2.0-and-cc-by-nc-4.0`，商业使用必须逐项审查，不能仅据主仓许可判断。
 - **未部署实测：** 未下载大权重或运行 CUDA，性能、长时一致性、外部游戏适配、浏览器联通性均以官方披露为准。
 
@@ -161,6 +184,7 @@ sequenceDiagram
 
 ## 参考来源
 
+- [arXiv v2 全文核对](../../sources/papers/code_world_model_2_arxiv_2611_22925.md)
 - [官方 GitHub 与部署文档核对](../../sources/repos/inclusionai-codeworldmodel.md)
 - [官方项目主页核对](../../sources/sites/inclusionai-codeworldmodel.md)
 - [Hugging Face 权重及许可核对](../../sources/models/invoker-render-1-0.md)
@@ -169,4 +193,4 @@ sequenceDiagram
 
 - [CodeWorldModel 官方中文 README](https://github.com/inclusionAI/CodeWorldModel/blob/master/README.zh-CN.md)
 - [官方部署说明及推理协议](https://github.com/inclusionAI/CodeWorldModel/blob/master/docs/INFERENCE.md)
-- [CodeWorldModel 技术报告 PDF（待读全文）](https://github.com/inclusionAI/CodeWorldModel/blob/master/docs/CodeWorldModel2.pdf)
+- [Code World Model 2.0 技术报告 PDF（arXiv v2）](https://arxiv.org/pdf/2611.22925v2)
