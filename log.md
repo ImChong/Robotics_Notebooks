@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-08] ingest | 收录 RevolveVLN 演化式自中心导航记忆与官方发布边界
+
 ## [2026-12-08] ingest | 收录机器人低延迟推理部署与 GPU 性能排障速查
 
 ## [2026-12-08] ingest | 收录 Nsight Compute 官方文档入口与 CUDA 内核排障流程
