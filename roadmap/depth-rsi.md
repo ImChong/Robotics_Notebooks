@@ -169,6 +169,8 @@ flowchart LR
 - 真机侧：挑一个任务把 reset 与 verify 完全自动化，统计一次 eval 的墙钟与人工介入次数
 
 ### 推荐读什么
+- [RESET](../wiki/entities/paper-reset-2611-31894.md) — 将单次示范用于可重置环境、只读终态条件与场景核查；对照几何检查漏报和 G1 真机差距。
+- [BennuFork](../wiki/entities/paper-bennufork.md) — 用预注册、交错的成对评测筛选分支，区分公开布局自测与隐藏榜单。
 - [Skeptic](../wiki/entities/paper-skeptic.md) — 以执行日志验证故障原因与候选技能，区别诊断得分和实际任务通过。
 - [Agent 驱动的混沌压测与修复闭环](../wiki/methods/agent-driven-chaos-testing-loop.md) — Claude Docs 上线前的 staging 压测→遥测→修复→重测案例；关注不变量、人类审批与生产证据，**不是权重级 RSI**。
 - [Self-Rewarding Language Models（自奖励语言模型）](../wiki/entities/paper-self-rewarding-language-models.md) — ICML 2024，M1→M3 用自身评分构造偏好对并迭代 DPO；用于辨别“自评也变强”的证据与缺乏独立验证锚的风险
