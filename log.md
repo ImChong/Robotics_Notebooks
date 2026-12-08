@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-08] ingest | sources/blogs/anthropic_fde_agent_playbook_2026_12_07.md — 收录 Anthropic 企业智能体五阶段交付方法；原文未提供配套可运行源码
+
 ## [2026-12-08] ingest | 收录上海人工智能实验室 PAI-Router 物理 AI 模型服务路由平台
 
 ## [2026-12-08] ingest | 收录 Interoperable Context 公开信，区分可复用上下文和平台内部状态
