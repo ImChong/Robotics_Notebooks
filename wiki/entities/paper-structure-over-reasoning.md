@@ -6,7 +6,7 @@ tags:
   - embodied-agent
   - navigation
 status: complete
-updated: 2026-11-01
+updated: 2026-12-08
 arxiv: "2610.25130"
 project: https://anonymous.4open.science/r/structure-over-reasoning-PAGE
 related:
@@ -14,6 +14,8 @@ related:
   - ../tasks/vision-language-navigation.md
   - ../tasks/manipulation.md
   - ../overview/embodied-station-2026-11-01-56-papers-technology-map.md
+original:
+  - ../../sources/papers/structure_over_reasoning_arxiv_2610_25130.md
 sources:
   - ../../sources/papers/structure_over_reasoning_arxiv_2610_25130.md
   - ../../sources/sites/structure-over-reasoning.md
@@ -21,9 +23,9 @@ sources:
 summary: "Structure over Reasoning（arXiv:2610.25130）：把小VLM的方向判断累积到语义地图，再用图搜索和停止门控决定行动；统一预算仿真对照支持结构化设计，最强粗粒度基线差异的区间仍包含零。"
 ---
 
-# Structure over Reasoning（arXiv:2610.25130）
+# Structure over Reasoning: Unified Zero-Shot Navigation with a Small Vision-Language Model · 结构优先：用小型视觉语言模型统一零样本导航
 
-**Structure over Reasoning**（*Structure over Reasoning: Unified Zero-Shot Navigation with a Small Vision-Language Model*，[arXiv:2610.25130](https://arxiv.org/abs/2610.25130)，[项目页](https://anonymous.4open.science/r/structure-over-reasoning-PAGE)）来自 [具身智能小站 2026-11-01 盘点](../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md)，属「具身智能体与导航」组。
+Zeqi Li、Xunyi Zhao、Zerui Li、Sihao Lin、Qi Wu 和 ShiJie Li（慕尼黑工业大学、Adelaide University、A*STAR I2R），[arXiv v1](https://arxiv.org/abs/2610.25130v1)，2026-10-18。原有盘点页保留为发现线索，正文改按论文核对。
 
 ## 一句话定义
 
@@ -33,13 +35,16 @@ summary: "Structure over Reasoning（arXiv:2610.25130）：把小VLM的方向判
 
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
-| Structure over Reasoning | Structure over Reasoning: Unified Zero-Shot Navigation with a Small Vision-Language Model | 本文方法 / 基准的简称 |
+| VLM | Vision-Language Model | 输出局部语义证据的视觉语言模型 |
+| VLN | Vision-Language Navigation | 视觉语言导航 |
+| SR | Success Rate | 停在目标 3 米内的回合比例 |
+| OSR | Oracle Success Rate | 路径曾进入目标半径，不要求在那里结束 |
+| SPL | Success weighted by Path Length | 同时衡量成功和路径效率 |
+| CoT | Chain of Thought | 在路线提案和部分重跑基线中使用 |
 
 ## 为什么重要
 
-- 小模型导航，把感知证据交给结构处理。
-- 开源结论：**项目页未列 GitHub**（步骤 2.5，2026-11-01）。项目页为 anonymous.4open.science 匿名链接，curl 返回 HTTP 401，无法核查代码。
-- 同期同组工作见 [动态评测、技能编译与环境潜变量适配：具身智能小站 11-01 期 56 篇阅读坐标](../overview/embodied-station-2026-11-01-56-papers-technology-map.md)。
+能在某张图里认出目标，不代表能判断该走多远、从哪走或什么时候停。论文把高频的局部语义判断留给 Qwen3-VL-4B，将全局路径和停止交给显式地图与轨迹证据，分别评估「经过目标」和「在目标附近停止」。
 
 ## 流程总览
 
@@ -71,40 +76,38 @@ flowchart TD
 
 ## 核心机制
 
-| 项 | 内容 |
-|----|------|
-| **arXiv** | [2610.25130](https://arxiv.org/abs/2610.25130) |
-| **开源** | **项目页未列 GitHub** |
-| **要点** | 把小VLM的方向判断累积到语义地图，再用图搜索和停止门控决定行动；统一预算仿真对照支持结构化设计，最强粗粒度基线差异的区间仍包含零。 |
-| **文内指标** | 公众号未给具体数字，本页不引用。 |
+- 语义场只用目标短语，逐视角 0–4 分投影至可见的 30° 扇区；不同于校准后验，重复观察的证据权重随回访衰减。
+- 只有含路线子句时才用 frontier 提案，且只重分配已有场质量；候选航点仍由基准工具提供，模型不直接控制位移。
+- 停止票要通过当前与历史轨迹分数的比较。剩余步数不足时返回最佳曾访点；仿真里的可返回性保证依赖 Tel-Hop 位移假设，真机沿轨迹回走，不能直接套用证明。
 
 ## 源码运行时序图
 
-**不适用（项目页未列 GitHub）** — 项目页为 anonymous.4open.science 匿名链接，curl 返回 HTTP 401，无法核查代码。 不编造运行脚本；代码公开后再补。
+论文只指向[匿名预告入口](https://anonymous.4open.science/r/structure-over-reasoning-PAGE)。本次无法核实可执行代码、逐回合日志或真机视频的公开状态，因此上图为方法流程，不作为源码运行时序。
 
 ## 实验与评测
 
-- 公众号未给具体数字，本页不引用。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+| 口径 | 论文 v1 的结果 |
+|---|---|
+| 仿真细粒度，30 步（表 I） | SR **36.20%** 对最强重跑基线 **27.13%**；配对差约 +9.1 个百分点，95% 区间 [+3.1, +15.2]。 |
+| 仿真粗粒度，30 步（表 I） | SR **51.61%** 对最强重跑基线 **45.39%**；按共同回合进行配对，约 +6.5 个百分点，95% 区间 [−0.2, +12.9]，包含零。该方法也并非粗粒度 SPL 或 nDTW 最优。 |
+| 细粒度停止消融，40 步（表 II） | 完整 42.11%；去除停止机制 20.97%，但 77.42% 的路径曾进入目标 3 m。不能把 40 步消融与 30 步主表混排；30 步时移除预算返程也未观测到下降。 |
+| Unitree Go2 真机（表 VII） | 细／粗各 25 回合，结果 9/25 与 11/25；同设备最强对照 6/25 与 8/25。每档仅相差 3 次成功，是可行性证据而非稳健优势。推理由外部双 RTX 3090 服务器执行。 |
 
-## 与其他工作对比
+主对照使用 Isaac Sim 内的 VLNVerse 子集（细 188、粗 192，实际配对排除少数加载失败回合）。使用 Tel-Hop：位移跳到候选终点，不覆盖 Strict 的碰撞计分；不与公开榜单的不同步数、运行行为或训练策略直接排名。
 
-- 横向索引见 [动态评测、技能编译与环境潜变量适配：具身智能小站 11-01 期 56 篇阅读坐标](../overview/embodied-station-2026-11-01-56-papers-technology-map.md)；同 arXiv 不重复造页。
+## 工程实践
 
-## 结论
+把到达、正确停下、路径代价、求解时延与碰撞率分开记录；从仿真迁到实体时，将返回预算由位移步数换成自由空间内的实际可行轨迹及执行时间。论文在 RTX 5090 上汇报的是模型调用（缓存条件下约 1.51 秒），不是包含转动 RGB-D 相机和行走的端到端延迟。
 
-**小模型导航，把感知证据交给结构处理：把小VLM的方向判断累积到语义地图，再用图搜索和停止门控决定行动；统一预算仿真对照支持结构化设计，最强粗粒度基线差异的区间仍包含零。**
+## 局限与结论
 
-1. 开源边界：**项目页未列 GitHub** — 项目页为 anonymous.4open.science 匿名链接，curl 返回 HTTP 401，无法核查代码。
-2. 核心机制：把小VLM的方向判断累积到语义地图，再用图搜索和停止门控决定行动；统一预算仿真对照支持结构化设计，最强粗粒度基线差异的区间仍包含零。
-3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
+路线候选的距离排序接近随机；没有配对的随机 frontier 对照，不能把细粒度的收益专归因于更好的路线理解。13 种加大模型职责的变体均未见可靠收益，但运行方差较大，若干设置也在评测子集上探索过。结果支持在本设置下把语义证据与停止控制分开，不证明结构化方法对所有模型、连续运动协议或未知场景更强。
 
 ## 关联页面
 
 - [llm-robotics-control-interfaces](../concepts/llm-robotics-control-interfaces.md)
 - [vision-language-navigation](../tasks/vision-language-navigation.md)
-- [manipulation](../tasks/manipulation.md)
-- [vision-language-navigation](../tasks/vision-language-navigation.md)
+- [具身智能体评测](../methods/embodied-agent-benchmarking.md)：固定步数、位移协议和停止标准再比较。
 - [embodied-station-2026-11-01-56-papers-technology-map](../overview/embodied-station-2026-11-01-56-papers-technology-map.md)
 
 ## 参考来源
@@ -112,7 +115,7 @@ flowchart TD
 - [structure_over_reasoning_arxiv_2610_25130.md](../../sources/papers/structure_over_reasoning_arxiv_2610_25130.md)
 - [wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md](../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md)
 - [arXiv:2610.25130](https://arxiv.org/abs/2610.25130)
-- [arXiv PDF](https://arxiv.org/pdf/2610.25130)：已通读方法部分（实验与附录以略读为准）：§III 方法（鸟瞰图与骨架图、路线无关语义场、路线通道与门控耦合、两阶段终止器），§IV 实验与消融
+- [arXiv v1 全文](https://arxiv.org/html/2610.25130v1) · [PDF](https://arxiv.org/pdf/2610.25130v1)：正文 §§I–V、图 1 与表 I–VII。
 
 ## 推荐继续阅读
 
