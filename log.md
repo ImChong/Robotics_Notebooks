@@ -567,6 +567,14 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-08] ingest | 补充 Agentic Data Curation 基线与上游更新
+
+## [2026-12-08] ingest | 补充 PEAR 推理预算与延迟口径
+
+## [2026-12-08] ingest | 收录 Omni-Reason 通用视频模型及 170 类任务评测口径
+
+## [2026-12-08] ingest | 收录 MOSS-Live 全双工实时交互系统
+
 ## [2026-12-08] ingest | sources/sites/sunday-robotics.md — 公司路线新增周日机器人（Sunday Robotics，https://www.sunday.ai/blog），新建公司与 ACT-1 实体页，合并重复策展占位页并补齐全部相关节点至 3/3 健康度
 
 ## [2026-12-08] ingest | 收录 Datawhale How-Agentic 智能体设计教程与双臂装盘实验
