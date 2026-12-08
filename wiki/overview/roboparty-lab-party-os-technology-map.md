@@ -2,7 +2,7 @@
 type: overview
 tags: [roboparty, humanoid, open-source, infrastructure, motion-tracking, unsupervised-rl, motion-retargeting, survey]
 status: complete
-updated: 2026-11-21
+updated: 2026-12-08
 original:
   - ../../sources/repos/party_os.md
   - ../../sources/sites/lab_roboparty_com.md
@@ -26,6 +26,10 @@ related:
   - ../entities/mjlab.md
   - ../entities/paper-bfm-zero.md
   - ../comparisons/fb-bfm-zero-intact-mimic-vla-task-space.md
+  - ../entities/paper-robohome.md
+  - ../entities/partymimic.md
+  - ../entities/paper-p-bfm.md
+  - ../entities/paper-i-bfm.md
 sources:
   - ../../sources/sites/roboparty_motion_control_knowhow.md
   - ../../sources/blogs/wechat_roboparty_lab_party_os_3_tools.md
@@ -41,13 +45,13 @@ sources:
 summary: "依据 RoboParty 2026-07 Lab 成立公众号，把 Party OS 首批三项开源工具整理为「数据/重定向 → 监督跟踪 → 无监督控制 → 跨 codebase 部署」技术地图；并挂接 Lab 联署的 INTACT 无搜索世界模型；核心判断：从 ROBOTO Origin 单机开源走向可复用人形研发基础设施。"
 ---
 
-# RoboParty Lab / Party OS 技术地图
+# RoboParty Lab / Party OS 技术地图 | Technology Map
 
 > **本页定位**：为 [RoboParty Lab 成立 · 三项工具链开源](https://mp.weixin.qq.com/s/DL-ypgpyLVnypxMwA5d5pw) 提供 **按研发链路组织的阅读坐标**；不复述各仓库安装细节，只保留 **Lab 定位、Party OS 底座分工、三项工具挂接、与 BFM/训练栈的交叉引用**。概念与工程细节见子实体页（均为 **complete**，非 stub）。
 
 ## 一句话定义
 
-RoboParty Lab 把「好 idea 输在基建」的问题显式产品化：**Party OS** 作为研发底座，首批开源 **hhtools（动作重定向）→ MimicLite（监督跟踪 infra）→ UFO（无监督 RL 控制）** 三段工具链，并预留跨 codebase 评测与 sim2real 部署层——方向是从 [Roboto Origin](../entities/roboto-origin.md) 的「开源一台人形」演进到「开源人形机器人基础设施」。
+RoboParty Lab 把「好 idea 输在基建」的问题显式产品化：**Party OS** 作为研发底座，首批开源 **hhtools（动作重定向）、MimicLite（监督跟踪）与 UFO（无监督控制）** 三项工具，并预留跨 codebase 评测与 sim2real 部署层——方向是从 [Roboto Origin](../entities/roboto-origin.md) 的「开源一台人形」演进到「开源人形机器人基础设施」。
 
 ## 英文缩写速查
 
@@ -113,14 +117,13 @@ flowchart LR
 | 02 | **MimicLite** | 跟踪策略如何 **小时级迭代**，并作为 **外部策略的统一部署层**？ | [mimiclite](../entities/mimiclite.md) |
 | 03 | **UFO** | 无监督 RL 控制如何 **低门槛复现 SOTA** 并 **真机遥操部署**？ | [roboparty-ufo](../entities/roboparty-ufo.md) |
 
-## Party OS 四方向路线图（Lab 规划）
+## Party OS 五方向：从本体到 Agentic RSI
 
-| 方向 | 重点能力 |
-|------|----------|
-| Humanoid Locomotion | 数据 infra、Sim2Real/Real2Sim、BFM 通用运动模型 |
-| Humanoid Perceptive Interaction | 行走/奔跑/跳跃/攀爬；HSI、HOI |
-| Humanoid Whole-Body Manipulation | BFM 运控基座 + 可 scale 的 VLA / World Model |
-| Agentic Humanoid | Agent + Skills 低成本高智能 |
+[官方文档](https://roboparty.com/documents/party-os?doc=introduction&lang=zh)与[仓库固定版路线图](https://github.com/Roboparty/Party_OS/blob/9e92119597fa07a3a479781f5dc00ffc6a36e092/assets/party-os-roadmap-zh.svg)均列出底层运控、交互感知、全身操作、Agentic Humanoid 和 Agentic RSI System。分层证据与复现入口统一见 [Party OS 主节点](../entities/party-os.md#官方五方向路线图)。
+
+- **能单独开始复现：** [RoboHome](../entities/paper-robohome.md)场景生成、[hhtools](../entities/human-humanoid-tools.md)重定向、[MimicLite](../entities/mimiclite.md) / [PartyMimic](../entities/partymimic.md) 跟踪、[UFO](../entities/roboparty-ufo.md) 无监督运控。先锁定机器人、控制接口及验证范围，再组合模块。
+- **研究组件，不是整套交付：** [P-BFM](../entities/paper-p-bfm.md)、[I-BFM](../entities/paper-i-bfm.md)与[INTACT](../entities/paper-intact.md)分别提供感知运控、物体交互及世界模型入口。
+- **路线规划：** EQA / VLN 与任务规划接到可调用的运控和 VLA 技能；RSI 层再扩展到效果验证、授权与监管。不能把第三方数据集索引当作 RoboParty 已有的 Agent 或 RSI 控制器。
 
 ## Lab 联署：意图→动作世界模型
 
@@ -153,7 +156,7 @@ flowchart LR
 
 ## 局限与风险
 
-- **路线规划与已发布代码的边界：** `Party_OS` README 中运动数据生成模块（`generate`）仍标注 `Coming soon`，VLA 与 Agentic Humanoid 属 Lab 演进规划，不能视作已有通用成品可直接部署。
+- **路线规划与已发布代码的边界：** RoboHome 已发布场景生成代码；完整专家程序、轨迹库及统一 Agent / RSI 真机栈未在本次来源中确认。
 - **混合许可不可混用：** `hhtools` 为 Apache-2.0、`MimicLite` 与 `Party_OS` 为 GPL-3.0、`UFO` 为 **CC BY-NC 4.0（非商业研究）**；商业项目选型须按子仓库单独合规审查。
 - **平台与真机验证范围：** `UFO` 官方明确 **RP1 上的 TeCH 策略尚未真机测试**；`MimicLite` `docs/checkpoints.md` 显示 A3 原生集成 ONNX/sim2real 仍待验证；跨机器人直接套用权重易受关节限位与观测契约差异影响。
 - **文档与报告口径差异：** 早期发布宣传中的训练耗时与当前多 GPU 实测配置存在口径变化；`MimicLite` 仓库内 `mimic-lite.pdf` 与 `TeCH` 成果页外链独立 PDF 本次均未通读，技术细节以各子仓库公开 README 与代码为准。

@@ -9,7 +9,7 @@
 - **官网：** https://lab.roboparty.com
 - **入库日期：** 2026-07-14
 - **路线核查：** 2026-10-06（仓库复核 2026-10-27；2026-11-21 再次核对）
-- **核对范围：** 完整通读官方 `Roboparty/Party_OS` `main` 的英文 `README.md`（Roadmap、Projects、Datasets、Star History、License），核对其项目表、数据集授权边界及当前发布状态；未将 README 链出的所有子仓库源码或外部数据集视作已通读。
+- **核对范围：** 2026-12-08 通读 [官方 Party OS 简介](https://roboparty.com/documents/party-os?doc=introduction&lang=zh)及固定版中英文 README 的路线图、子项目、数据索引、Star 历史与许可，核对路线生成脚本与 RoboHome 发布说明。未把所有下游项目视作本轮已通读或验证。
 - **通读：** 已完成
 - **一句话说明：** RoboParty Lab 的人形机器人研发底座，连接本体、数据、训练、动作工具链、Sim2Real、真机验证与开源发布，首批开源 MimicLite、UFO、hhtools 三项工具链。
 - **沉淀到 wiki：** 是（`wiki/entities/party-os.md`、`wiki/overview/roboparty-lab-party-os-technology-map.md`）
@@ -74,3 +74,11 @@ Party OS 是 RoboParty Lab 对外沉淀的 **开放研发基础设施**，目标
 - **仍未开放：** 运动数据生成 `generate` 继续标注 `Coming soon`；VLA / Agentic Humanoids 是 Roadmap 方向，README 未证明已有通用成品可部署。
 - **数据授权：** `Datasets` 表仅列上游来源及下载入口，README 明确写明 Party OS **不重新分发数据**，每个数据集和各子项目各自保留授权。
 - **范围限制：** 本次通读仅指聚合仓官方 README，不意味着逐行阅读各子项目代码，也不等于运行复现。
+
+## 2026-12-08 五方向路线与发布核对
+
+- **原文：** [Party OS 官方简介](https://roboparty.com/documents/party-os?doc=introduction&lang=zh) · [实验室项目导航](https://lab.roboparty.com/zh/party-os) · [固定版中文 README](https://github.com/Roboparty/Party_OS/blob/9e92119597fa07a3a479781f5dc00ffc6a36e092/README_zh.md) · [固定版中文路线图](https://github.com/Roboparty/Party_OS/blob/9e92119597fa07a3a479781f5dc00ffc6a36e092/assets/party-os-roadmap-zh.svg)。
+- **源码：** [路线图生成器](https://github.com/Roboparty/Party_OS/blob/9e92119597fa07a3a479781f5dc00ffc6a36e092/scripts/build_roadmap.py)。提交 `9e92119597fa07a3a479781f5dc00ffc6a36e092` 把中英文路线写在同一脚本中；默认每种语言先写 SVG，再通过 Playwright 输出 PNG。实际执行 `--svg-only`，输出两张 SVG，均与仓内版本一致；未运行 PNG 渲染或机器人代码。
+- **对应关系：** 图中硬件起点后接五方向：底层运控、交互感知、全身操作、Agentic Humanoid、Agentic RSI System。官方仓库版的运控卡片已明确标注 RoboHome 和 PartyMimic；用户示意图用于识别主题，不作为发布日期或发布状态证据。官方介绍与仓库索引的分类粒度不同，例如 I-BFM / P-BFM 在仓库项目表归到交互感知。
+- **发布事实：** [RoboHome 官方仓库](https://github.com/Roboparty/RoboHome)记录 2026-12-01 开放场景生成代码；见 [RoboHome 固定版本核对](roboparty-robohome.md)。不能由此推断论文全量轨迹与专家流水线已开放。Agentic Humanoid 与 Agentic RSI 是路线方向，仓库未提供其统一运行入口。
+- **许可：** 聚合仓 GPL-3.0 不覆盖子项目或上游资产；数据表为索引，不是数据再分发。
