@@ -90,6 +90,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [RESET](./paper-reset-2611-31894.md) 是另一篇论文：用一次示范重建并核查任务世界，跨本体复用场景与评分器。BennuFork 主要检验已有基准中的成对分支筛选，真机仅三项案例；不能套用 RESET 的 280 回合统计。
+
 - [RoboDojo](./robodojo.md) · [机器人智能体策略](../methods/agentic-manipulation-policies.md) · [编码智能体验证循环](../methods/coding-agent-verification-loops.md) · [双臂操作](../tasks/bimanual-manipulation.md)
 
 ## 参考来源
