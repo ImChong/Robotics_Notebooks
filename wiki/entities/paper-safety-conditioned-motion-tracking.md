@@ -5,13 +5,15 @@ arxiv: "2612.03087"
 project: https://amazon-far.github.io/safe_motion_tracking/
 code: https://github.com/amazon-far/safe_motion_tracking
 status: complete
-updated: 2026-12-05
+updated: 2026-12-08
 tags: [paper, humanoid, motion-tracking, nvidia, stanford, uc-berkeley]
-summary: "先学无障碍参考动作，再用距离观测、碰撞惩罚和可恢复终止规则训练 G1 适应障碍。"
+summary: "先学无障碍参考动作，再用距离观测、碰撞惩罚和概率终止训练 G1 适应障碍。"
 original:
   - ../../sources/papers/safety_conditioned_motion_tracking_arxiv_2612_03087.md
+  - ../../sources/repos/amazon-far-safe-motion-tracking.md
 sources:
   - ../../sources/papers/safety_conditioned_motion_tracking_arxiv_2612_03087.md
+  - ../../sources/repos/amazon-far-safe-motion-tracking.md
 related:
   - ../methods/whole-body-motion-tracking.md
   - ../tasks/humanoid-locomotion.md
@@ -22,9 +24,9 @@ related:
 
 ## 一句话定义
 
-先学无障碍参考动作，再用距离观测、碰撞惩罚和可恢复终止规则训练 G1 适应障碍。
+先学无障碍参考动作，再用距离观测、碰撞惩罚和概率终止训练 G1 适应障碍。
 
-## 核心信息
+### 论文与项目
 
 | 项 | 内容 |
 |---|---|
@@ -57,23 +59,40 @@ flowchart LR
 
 ## 源码运行时序图
 
+固定源码的 ROS 2 启动入口载入跟踪及恢复 ONNX、参考动作二进制和机器人模型。真机用动捕桥提供骨盆与障碍信息；仿真模式则用模拟数据。两个跟踪模型输入口径需分清：名义模型为 154 维，带安全条件的跟踪模型为 224 维；没有有效障碍场景时，不应把成功输出命令当成安全监控有效。
+
 ```mermaid
 sequenceDiagram
-    participant I as 参考动作和普通跟踪检查点
-    participant R as st_rl/safe_tracking/train.py
-    participant A as 训练后导出 ONNX 和 motion.bin
-    participant O as st_ws 的 deploy.launch.py
-    I->>R: 加载输入与配置
-    R-->>A: 生成结果
-    A->>O: 传递产物
-    Note over O: 仿真或真机状态机调用策略
+    participant S as 状态机与机器人状态
+    participant M as 动捕桥或仿真场景
+    participant P as onnx_policy_node
+    participant O as ONNX Runtime
+    participant H as 设备接口
+    S->>P: 使能与本体状态
+    M->>P: 根状态与障碍场景
+    P->>P: 读参考帧并组装观测
+    alt 跟踪模式
+        P->>O: 跟踪模型推理
+    else 恢复模式
+        P->>O: 恢复模型推理
+    end
+    O-->>P: 策略动作
+    P->>H: 发布关节目标
 ```
 
 ## 实验与评测
 
-论文在 8 段 LAFAN1 参考上比较三种障碍几何。摘要的 97% 指困难仿真场景中预期约束违规幅值的降低，不是碰撞概率、安全率或真机通过率。真机 G1 演示用动捕得到骨盆和路锥位置，展示小工作区内的动态跟踪；没有证明仅凭机载视觉或 LiDAR 可达到同样效果。
+论文表 II 在 8 段 LAFAN1 参考上比较三种障碍几何，指标是**约束违规距离的时间积分（m·s）**，不是碰撞概率。
 
-## 方法对比
+| 障碍类型 | 名义策略 | 惩罚阶段 | 加入概率终止 | 论文报告平均降幅 |
+|---|---:|---:|---:|---:|
+| 球 | 1.75 | 0.46 | 0.06 | 97.35% |
+| 圆柱（未见几何） | 1.95 | 0.37 | 0.07 | 97.62% |
+| 箱形边界（未见几何） | 20.00 | 1.54 | 0.27 | 99.40% |
+
+右列为论文表 II 的逐动作百分比均值，不能直接用表内已舍入的均值重算。高动态冲刺在球形障碍下的降幅是 86.02%，弱于平均。真机仅报告 G1 在 3 m × 4 m 工作区追踪一段舞蹈动作，使用动捕跟踪骨盆和被移动的路锥；没有证明机载 RGB-D 或 LiDAR 能达到同样效果。
+
+## 与其他工作对比
 
 普通专家不观察障碍；论文还在满足模型假设的受限设置中比较基于模型的安全过滤器，不把该比较外推到所有接触模式。
 
@@ -98,6 +117,7 @@ sequenceDiagram
 ## 参考来源
 
 - [原文与官方资源归档](../../sources/papers/safety_conditioned_motion_tracking_arxiv_2612_03087.md)
+- [固定源码、ROS 2 接口及部署边界](../../sources/repos/amazon-far-safe-motion-tracking.md)
 
 ## 推荐继续阅读
 
