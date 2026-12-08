@@ -106,6 +106,8 @@ Interactive VideoGPTs are scalable world models.
 
 ## 原文核对
 
+表 1 的 BAIR 64×64 预测 FVD 由无动作条件的 75.0 降至有动作条件的 60.8。附录 A.3 的 PSNR、SSIM 与 LPIPS 取每个视频 100 次采样中的最佳结果，FVD 使用全部样本。VP2 滑门任务的接触细节仍受分辨率限制。
+
 [2405.15223v3 PDF](https://arxiv.org/pdf/2405.15223v3) 的方法、表 1、预测与模型式控制实验。iVideoGPT 用上下文帧的高信息量编码和后续帧的紧凑编码降低 token 开销，再自回归生成后续视觉。表 1 的预测结果按三次运行统计。详见[原文归档](../../sources/papers/sa-2405-15223-ivideogpt-interactive-videogpts-are-scalable-wor_arxiv_2405_15223.md)。
 
 ## 源码运行时序图

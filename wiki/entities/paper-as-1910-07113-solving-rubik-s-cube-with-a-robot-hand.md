@@ -110,6 +110,8 @@ LongchaoDa AwesomeSim2Real 收录；分组 Observation / Domain Randomization。
 
 ## 原文核对
 
+表 6 的固定公平打乱需要 43 个翻转或旋转子目标。10 次试验中，视觉估计位姿加 Giiker 估计面角完成 2 次，纯视觉面角完成 0 次。附录表 21 逐次列出成绩，纯视觉配置的最好记录是 31 个子目标。
+
 [1910.07113v1 PDF](https://arxiv.org/pdf/1910.07113v1) 的物理设置、仿真、ADR 与灵巧手评测。ADR 根据边界环境上的表现扩张参数分布。魔方求解器提出子目标，灵巧手策略使用观测推进子目标；低层执行、状态估计和求解各有失败来源。详见[原文归档](../../sources/papers/as-1910-07113-solving-rubik-s-cube-with-a-robot-hand_arxiv_1910_07113.md)。
 
 ## 源码运行时序图
