@@ -15,6 +15,11 @@
 - 文章真机片段标注 0:37 从摇杆切到躺倒、0:46 切回，同一先验上的两种 CoLA 各用约一秒混合；未报告跨多次执行的切换成功率。
 - 模型卡将指标标为仿真结果，并说明 Stage 1 仅用训练语料评估。公开 ONNX 是 25 个身体控制自由度的接口，训练机器人配置还含两轴头部。
 
+## 公开语料清洗记录
+
+- [固定提交的排除清单](https://github.com/DollhouseRobotics/super-gpc/blob/b5639f06e44ec644f916af02b3211f8a8eb9b5b6/docs/removed-shaking-motions.csv)：按 CSV 复计为 173 行，理由为抽搐 26、抖动 147；advanced 106、15hrs basic 29、floor 38。含 84 条镜像变体，时长列合计 1,051.15 秒（约 17.5 分钟），不是去重后原始动捕时长。
+- [维护方提交说明](https://github.com/DollhouseRobotics/super-gpc/commit/b5639f06e44ec644f916af02b3211f8a8eb9b5b6) 称这些样本不在已发布 25-DoF 检查点的训练清单中。补充的是排除依据和清单，不是训练数据开放、重新训练或硬件测试。
+
 ## 关联
 
 - [SuperGPC 实体](../../wiki/entities/supergpc.md)
