@@ -84,6 +84,8 @@ RoboArena 的实证覆盖单一 DROID 类配置及其策略池；不能直接推
 
 ## 关联页面
 
+- [无问智科 InfiniSim](../entities/infinisim-wuwen-ai.md)：按需生成仿真压力场景，并区分任务成功、执行质量和人工干预。
+
 - [Pi-RUA](../entities/pi-rua.md)：把模型、任务、工具协议和运行时版本分别固定，再做同协议对照，保留可复核轨迹。
 
 - [EmbodiVerse](../entities/paper-embodiverse.md)：将跨本体适应、故障扰动与任务评测分开，公开 100 项基础任务，不把它当成完整研究基准。
