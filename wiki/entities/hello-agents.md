@@ -6,6 +6,7 @@ tags: [agent, course, llm-agents, mcp, agentic-rl, datawhale]
 status: complete
 updated: 2026-11-13
 related:
+  - ./course-datawhale-how-agentic.md
   - ./agentic-rl-lab.md
   - ./deepagents-in-action.md
   - ./easy-vibe.md
@@ -87,6 +88,8 @@ MyLLM 示例依赖服务商 API 与本地凭据，不是无网络可复现；书
 **健康度口径：** `original` 对应的是已完整阅读的官方 README **入口原文**，所以本页作为“课程总览”可以独立完结；不代表所有子章节、实验及应用源码已逐篇通读或成功运行。
 
 ## 关联页面
+
+- [How-Agentic：从零开始设计智能体](./course-datawhale-how-agentic.md)：Datawhale 的后续学习手册，涵盖执行框架、记忆和 SmolVLA 双臂闭环实践。
 
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
 - [强化学习](../methods/reinforcement-learning.md) — 延伸阅读，了解基于奖励的策略训练。
