@@ -79,6 +79,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [DexRetargetBench：灵巧手物交互重定向评测](../entities/dexretargetbench.md)：固定人手示范、目标机器人和仿真条件，检验控制器能否闭环复现示范物体的运动，而不只比较手部姿态。
+
 - [动作重定向流水线](../concepts/motion-retargeting-pipeline.md)
 - [GMR 动作重定向](motion-retargeting-gmr.md)
 - [机器人模型描述](robot-model-description-workflow.md)

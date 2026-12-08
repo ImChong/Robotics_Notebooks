@@ -123,6 +123,8 @@ Apple 的 RoboLab-120 实验同时变更了模型与 harness，报告 AMP1 + Gem
 
 ## 关联页面
 
+- [AgentHOI：为冻结的全身控制器扩展交互技能](../entities/paper-agenthoi.md)：在冻结的全身行为基础模型上，用仿真验证并保存新的接触交互程序，无需为每项新技能重训控制器。
+
 - [SnowBall](../entities/paper-snowball-robots-should-not-start-over.md)：将成功和失败都整理成带适用条件的经验，供后续机器人任务复用。
 
 - [Neso](../entities/paper-neso.md)：通过仿真强化学习让语言模型直接控制末端，区分仿真成绩和有限的跨本体真机验证。
