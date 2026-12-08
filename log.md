@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-08] ingest | 收录 12 月 8 日机器人热榜十篇论文，核对源码与评测口径
+
 ## [2026-12-08] lint | 分类治理 6 项高频术语预警（新建 3/3 健康度概念页 wiki/concepts/mano.md 及原文/官网归档；ANYmal/bpy 归入已覆盖表；BSD-3-Clause/mixed/Simple 归入停用词并补齐 pytest 单测），全库达到 0 阻塞 / 0 信息型预警
 
 ## [2026-12-08] lint | 每日全量 lint 巡检与确定性修复：补齐 3 篇 paper-* 三段式与 1 篇结论、7 篇评测/感知枢纽回链、1 篇 §5 局限与 72 篇来源一致页面 updated 时间戳（信息型预警 89→6 条，0 阻塞）
