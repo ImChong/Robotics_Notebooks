@@ -77,16 +77,16 @@ flowchart LR
 sequenceDiagram
   autonumber
   participant CLI as dexremo-teleop record
-  participant Loop as TeleopProcess / TeleopLoop
+  participant TL as TeleopProcess / TeleopLoop
   participant Hand as Leader 和 follower 舵机
   participant Input as 摄像头与 BackgroundReader
   participant Rec as Recorder 与 HandKinematics
   participant Data as LeRobotDataset
-  CLI->>Loop: cmd_record 启动独立主从进程
-  Loop->>Hand: 读 leader 角度，限步进并写 follower
-  Hand-->>Loop: 回读 follower 实测角度
+  CLI->>TL: cmd_record 启动独立主从进程
+  TL->>Hand: 读 leader 角度，限步进并写 follower
+  Hand-->>TL: 回读 follower 实测角度
   CLI->>Rec: 录制阶段按设置频率请求帧
-  Loop-->>Rec: latest 返回状态和命令快照
+  TL-->>Rec: latest 返回状态和命令快照
   Input-->>Rec: 取最近图像和力，陈旧力记 NaN
   Rec->>Rec: 计算指尖位姿并将力旋转到腕系
   Rec->>Data: add_frame 写状态、图像及已发的关节命令
