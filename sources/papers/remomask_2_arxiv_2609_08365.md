@@ -1,25 +1,13 @@
-# ReMoMask-2: Latent Retrieval-Augmented Masked Motion Generation（arXiv:2609.08365）
+# ReMoMask-2: Latent Retrieval-Augmented Masked Motion Generation
 
-> 来源归档（ingest）
+- **原文：** [arXiv:2609.08365v1](https://arxiv.org/abs/2609.08365v1) · [HTML](https://arxiv.org/html/2609.08365v1) · [PDF，19 页](https://arxiv.org/pdf/2609.08365v1)，2026-09-08 提交。
+- **作者与机构：** Yiran Wang（悉尼大学）、Zeyu Zhang、Hao Tang（北京大学）、Ling Shao（中国科学院大学 UCAS-Terminus AI Lab）。
+- **项目：** [官方项目主页](https://aigeeksgroup.github.io/ReMoMask-2/) · [代码与权重归档](../repos/remomask-2.md)。
+- **核对范围：** 2026-12-08 核对 v1 §I–VII、方法图 3–4、统一评估表 III–IV、检索和量化深度消融、附录 A–B。附录 B 指名 ReMoMask，未将偏好结果重新归给 ReMoMask-2。
+- **通读：** 已完成
 
-- **标题：** ReMoMask-2: Latent Retrieval-Augmented Masked Motion Generation
-- **短名：** ReMoMask-2
-- **类型：** paper
-- **arXiv：** <https://arxiv.org/abs/2609.08365>
-- **PDF：** <https://arxiv.org/pdf/2609.08365>
-- **项目/代码：** <https://github.com/AIGeeksGroup/ReMoMask-2>
-- **入库日期：** 2026-09-09
-- **索引来源：** [sources/blogs/wechat_embodied_station_visual_focus_10_papers_2026-09-09.md](../blogs/wechat_embodied_station_visual_focus_10_papers_2026-09-09.md)
-- **一句话说明：** ReMoMask-2（arXiv:2609.08365）：在生成器预量化潜空间重建检索库，轻量投影器对齐文本查询；减少检索–生成表示鸿沟。
+## 原文数据口径
 
-## 开源状态（步骤 2.5，2026-09-09）
-
-- **结论：** **已开源** — 项目/仓库见 `https://github.com/AIGeeksGroup/ReMoMask-2`。
-
-## 核心摘录（面向 wiki 编译）
-
-- 检索库建在生成器 pre-quantization latent，而非外部动作空间
-- 轻量 text projector 对齐查询
-- GitHub + 项目页已公开
-
-**对 wiki 的映射：** [paper-remomask-2](../../wiki/entities/paper-remomask-2.md)
+- 表 IV 在统一协议下重复 20 次，报告均值和 95% 置信区间；第一代结果为作者用公开检查点复跑或依配置训练所得，不沿用第一篇论文中的表格值。
+- HumanML3D 上单阶段动作生成 FID 0.042，基础码本直接重建 FID 0.064，是生成分布与重建分布两件事，不能解读为逐样本精度超过重建。
+- 官网与源码演示不能替代对缺少相似动作的域外输入、真机运动可行性或实时控制的实测。
