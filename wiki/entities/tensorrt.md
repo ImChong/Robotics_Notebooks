@@ -5,7 +5,7 @@ date: 2026-06-25
 tags: [framework, deployment, tensorrt, inference, nvidia, jetson, gpu]
 status: complete
 summary: "NVIDIA TensorRT 是将 ONNX/PyTorch 等模型编译为 GPU 专属 engine 的推理加速 SDK（当前 11.4.x，强类型网络为默认），通过融合、量化与 kernel 调优在 Jetson 与 dGPU 上实现机器人感知与策略的毫秒级 onboard 推理；引擎绑定 GPU 与版本，重建后须验证数值。"
-updated: 2026-12-07
+updated: 2026-12-08
 original:
   - ../../sources/repos/tensorrt-official.md
 sources:
@@ -169,6 +169,7 @@ flowchart LR
 - [机器人运控开发板选型](../comparisons/robot-policy-deployment-dev-board-selection.md) — 各板推荐的模型格式
 - [NVIDIA CUDA](./nvidia-cuda.md) — TRT 依赖的 GPU 平台与驱动/CTK 对齐
 
+- [NVIDIA Nsight Compute](./nvidia-nsight-compute.md)：对已定位的热点 CUDA kernel 查算力、访存与调度瓶颈。
 - [AI 模型推理与服务部署](../methods/ai-model-serving-inference.md)：对照运行时接口、延迟与资源。
 - [AI 模型压缩与推理优化](../methods/ai-model-compression.md)：对照量化、资源与质量验证。
 
