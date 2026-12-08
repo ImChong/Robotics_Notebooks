@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-08] ingest | 基础模型的物理对齐：收录 YY时间全文观点与物理干预验收
+
 ## [2026-12-08] ingest | MoGe-4D：更新既有独立节点的 arXiv v2 原文与开源状态
 
 ## [2026-12-08] ingest | 收录 GenLPO：用生成误差构造驾驶世界模型的局部偏好对
