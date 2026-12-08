@@ -77,6 +77,9 @@ flowchart TD
 
 - [AI Agent 评测](../concepts/ai-agent-evaluation.md)：补充 grader、环境终态、留出与回归评测。
 - [行为驱动与验收测试驱动开发](../concepts/behavior-and-acceptance-driven-development.md)：补充让业务、技术与验收方提前对齐可观察行为的通用方法。
+- [智能体工具调用接口](../methods/agent-tool-use-interface.md)：把调研阶段约定的读写权限、结果和失败语义落实成可检查的工具契约。
+- [Coding Agent 验证闭环](../methods/coding-agent-verification-loops.md)：对照原文第 07–08 步，记录可复现的评测证据，按失败类型迭代后复测。
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：用于机器人场景的延伸阅读；企业软件验收不能替代物理任务和真机安全评测。
 
 ## 参考来源
 
