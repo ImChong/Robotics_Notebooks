@@ -7,7 +7,7 @@ project: https://microsoft.github.io/MoGe-4D/
 tags: [paper, microsoft, ustc, ucas, tsinghua, 4d-reconstruction, point-tracking, camera-pose]
 status: complete
 date: 2026-11-24
-updated: 2026-11-28
+updated: 2026-12-08
 summary: "从无位姿 RGB 片段或图集发出成对稠密点图查询，一起估计米制深度、视角位姿、场景流和持久三维轨迹；RigIDTrack 用仿射运动簇降低合成轨迹标注开销。"
 original:
   - ../../sources/papers/moge_4d_arxiv_2611_32198.md
@@ -47,9 +47,11 @@ related:
 | --- | --- |
 | 机构 | 中国科学技术大学、微软研究院、中国科学院大学、清华大学 |
 | 作者 | Ruicheng Wang、Linlin Xin、Sicheng Xu、Jianfeng Xiang、Zelong Lv、Yu Deng、Yue Dong、Guangzhong Sun、Tong Zhang、Jiaolong Yang |
-| 论文 | [arXiv:2611.32198v1](https://arxiv.org/abs/2611.32198v1)，2026-11-24；[HTML](https://arxiv.org/html/2611.32198v1) · [PDF](https://arxiv.org/pdf/2611.32198v1) |
+| 论文 | [arXiv:2611.32198v2](https://arxiv.org/abs/2611.32198v2)，2026-11-26；[HTML](https://arxiv.org/html/2611.32198v2) · [PDF](https://arxiv.org/pdf/2611.32198v2)；[v1](https://arxiv.org/abs/2611.32198v1) 首发于 2026-11-24 |
 | 输入与输出 | RGB 片段或图集；输出米制深度估计、相机内外参、稠密三维点图与运动、可见性和不确定性等。无序图集可做重建；解释运动方向和速度仍需有序时间信息。 |
-| 发布状态 | [官方项目页](https://microsoft.github.io/MoGe-4D/)可读；截至 2026-11-28，代码和 RigIDTrack 数据尚在合规审核，未见权重下载。 |
+| 发布状态 | [官方项目页](https://microsoft.github.io/MoGe-4D/)可读；截至 2026-12-08，代码和 RigIDTrack 数据尚在合规审核，未见权重下载。 |
+
+PDF 封面使用副标题 **Efficient, Flexible, and Unified Dense Motion and Geometry**；arXiv 摘要页与官网使用本页标题。两者是同一论文。v2 补了引文并调整部分措辞，已核对的技术结论与实验数值不变。
 
 ## 为什么重要
 
@@ -125,4 +127,4 @@ MoGe-4D 最值得看的是用一套查询把几何和轨迹相互约束。需要
 ## 推荐继续阅读
 
 - [微软 MoGe-4D 项目页：原始示例与交互评测图表](https://microsoft.github.io/MoGe-4D/)
-- [论文 HTML：附录 A.5、B 与 C](https://arxiv.org/html/2611.32198v1)
+- [论文 HTML：附录 A.5、B 与 C](https://arxiv.org/html/2611.32198v2)
