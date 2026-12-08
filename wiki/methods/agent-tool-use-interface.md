@@ -11,6 +11,7 @@ original:
   - ../../sources/sites/method-agent-tool-use-interface-primary-20261126.md
 related:
   - ./agent-skill-packaging.md
+  - ../entities/interoperable-context-letter.md
   - ./coding-agent-verification-loops.md
   - ../concepts/agentic-software-factory-harness.md
 ---
@@ -60,6 +61,7 @@ flowchart LR
 
 ## 关联页面
 
+- [Interoperable Context 公开信](../entities/interoperable-context-letter.md)：跨工具共享上下文的行业倡议；能读到相同资料不等于获得相同的工具权限。
 - [SALMONN-duo](../entities/paper-salmonn-duo.md)：全双工语音前端持续互动，异步后端按需执行工具任务。
 
 - [Obscura](../entities/obscura-browser.md)：浏览器作为 Agent 工具运行时，需分别核对协议接口和真实页面行为。
