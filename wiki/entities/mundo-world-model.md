@@ -1,31 +1,34 @@
 ---
 type: entity
 project_id: mundo-world-model
+arxiv: "2611.37932"
 project: https://mundo-world-model.github.io/
 code: https://github.com/Luo-Yihang/Mundo
 tags: [world-models, 3d-reconstruction, real-to-sim, diffusion, robotics, ntu, sensetime]
 status: complete
-updated: 2026-11-13
+updated: 2026-12-08
 related:
   - ./atlas-world-model.md
   - ./paper-world-t3.md
   - ../methods/generative-world-models.md
   - ../concepts/video-as-simulation.md
 original:
+  - ../../sources/papers/mundo_arxiv_2611_37932.md
   - ../../sources/sites/mundo-world-model.md
   - ../../sources/blogs/mundo_world_model.md
 sources:
+  - ../../sources/papers/mundo_arxiv_2611_37932.md
   - ../../sources/sites/mundo-world-model.md
   - ../../sources/blogs/mundo_world_model.md
   - ../../sources/repos/mundo.md
-summary: "Mundo：从少量场景图片构建 3D 代理与可编程物理世界，利用 MuJoCo 状态、代理视频和 Plücker 相机射线条件驱动视频扩散渲染。"
+summary: "Mundo：从少量场景图片构建 3D 代理与可编程物理世界，利用 MuJoCo 状态、代理视频和参考图像驱动视频扩散渲染。"
 ---
 
-# Mundo：定制世界模型（Mundo: Customized World Model）
+# Mundo：定制世界模型（Mundo: Towards Customizable World Models）
 
 ## 一句话定义
 
-Mundo 将少量真实场景照片或视频编译为可编辑的 **3D Proxy + Scene Program**，用物理仿真推进物体状态，再由相机条件化视频扩散模型把结果渲染成目标场景的观测视频；其中 **Plücker 射线只提供相机几何条件，不代替物理仿真**。
+Mundo 将少量真实场景照片或视频编译为可编辑的 **3D Proxy + Scene Program**，用物理仿真推进物体状态，再由相机条件化视频扩散模型把结果渲染成目标场景的观测视频；生成视频不是物理状态的真值。
 
 ## 英文缩写速查
 
@@ -43,11 +46,11 @@ Mundo 将少量真实场景照片或视频编译为可编辑的 **3D Proxy + Sce
 
 纯视频世界模型可以生成像真实的画面，却不一定能显式查询物体姿态、接触事件或重放指定动作。Mundo 将**状态转移和视觉呈现解耦**：脚本 / MuJoCo 定义物体怎样动，代理视频传递时空约束，生成模型则依据原始照片恢复场景外观。这为特定场地的空间探索、机器人导航、操作演示和 Real-to-Sim 测试提供统一接口，但画面真实感不等于物理参数已验证。
 
-**项目身份：** 官方标题为 *Mundo: Customized World Model*，署名 Luo 等 15 位贡献者（2026）。商汤科技 2026-11-04 的官方新闻将发布方表述为**大晓机器人与南洋理工大学 S-Lab**；项目页列有 Chen Change Loy 等作者。未发现独立正式论文 PDF，方法一手依据为作者 2026-10-23 官方技术博客与项目主页。
+**项目身份：** Yihang Luo 等 15 位作者的[预印本 v1](https://arxiv.org/abs/2611.37932v1)于 2026-11-27 提交。商汤公告将早期发布方表述为大晓机器人与南洋理工大学 S-Lab。11 月 30 日，作者发布推理实现和 LoRA。
 
 ## 流程总览
 
-依据项目页与官方技术博客全部技术章节整理。两条进入生成模型的条件具有不同职责：代理视频携带仿真后的运动/接触，Plücker 射线携带相机视角。
+依据论文 §3 整理。相机用于栅格化代理；生成器以代理和上下文图像为条件。
 
 ```mermaid
 flowchart TB
@@ -60,15 +63,12 @@ flowchart TB
   REVIEW -->|通过或达到停止条件| WORLD["3D Proxy + 可编程 Scene Program"]
   ACT["动作脚本 / 质量 / 摩擦 / 外力"] --> WORLD
   WORLD --> SIM["MuJoCo 等仿真器推进世界状态"]
+  TARGET["目标相机轨迹"] --> PROXY
   SIM --> PROXY["沿目标相机轨迹生成类别色 Proxy Video"]
   PROXY --> P_LAT["视频 VAE 编码代理帧"]
   IMG --> C_LAT["视频 VAE 编码上下文视图"]
-  GEO --> C_CAMERA["相机参数"]
-  TARGET["目标相机轨迹"] --> C_CAMERA
-  C_CAMERA --> RAY["Plücker 射线 + Camera Encoder"]
   P_LAT --> GEN["视频扩散 Transformer"]
   C_LAT --> GEN
-  RAY -->|首个 Transformer 块前叠加相机嵌入| GEN
   GEN --> OUT["目标场景的生成视频"]
 ```
 
@@ -95,37 +95,18 @@ $$
 
 - 根据目标相机将仿真世界渲染成按物体类别平涂颜色的 **Proxy Frames**。它们提供运动、碰撞时间与位置、相机取景等几何 / 时间约束。
 - 代理视频和上下文图像分别通过视频 VAE 取得 latent，按作者描述追加到目标视频的 latent 序列，供视频扩散模型使用。
-- 输入视角及目标轨迹先对齐到**第一张上下文视图的相机坐标系**。作者观察到 **Proxy Video + 相机嵌入** 比仅用相机嵌入对视角与场景保真控制更好，但博客没有报告可复算的对应定量提升幅度。
+- §3.4 还将上下文图像、采样的代理帧与文本提示交给多模态文本编码器。10 月博客曾描述 Plücker Camera Encoder；11 月论文的主模型和本次核对的发布版推理链未确认独立 Plücker 注入。表 5 把直接将相机嵌入注入 latent 描述为不使用代理视频的对照设定，不能将早期博客的接口直接移植到现版。
+- 约 4 万对、来自 8 个来源的代理/目标视频仅用于渲染器训练；Agent 重建不使用这些训练样本。MiniMax H3 Ref2VA 在视频上训练 rank-128 LoRA，124 帧、640×480；长视频以 124 帧为块，保留 34 帧重叠，每块新增 90 帧，局部选取上下文图像。这不是跨长时段的物体记忆。
 
-### 4. Plücker 射线的定义、注入位置和边界
+## 实验与对比
 
-一条三维相机射线可用六维 Plücker 坐标表示：
+| 论文指标 | Mundo | 对照与评测口径 |
+| --- | ---: | --- |
+| 表 1：CA-1M / ADT，F1@25 | 51.3 / 39.3 | Boxer 41.0 / 35.5；10 个场景和 6 个序列，同用数据集相机位姿及深度；Mundo 三次运行均值 |
+| 表 2：相机控制 PSNR | 15.91 / 15.41 dB | ScanNet++ / Tanks and Temples；后者 LPIPS 0.451 略逊于 FrameCrafter 的 0.450 |
+| 表 3：物理交互轨迹 IoU／误差 | 0.83／12.7 px | 20 个场景，Wan2.2-Fun 0.78／19.3 px；参考为仿真轨迹，不是真实动力学测量 |
 
-$$
-r_{u,v} = (\mathbf d_{u,v},\mathbf m_{u,v}),\qquad
-\mathbf m_{u,v}=\mathbf o\times\mathbf d_{u,v}.
-$$
-
-对像素 \((u,v)\)，在 **\(R\) 表示 camera-to-world 旋转**、\(K\) 为内参、\(\mathbf o\) 为世界系相机光心时：
-
-$$
-\mathbf d_{u,v}=
-\frac{R K^{-1}[u,v,1]^\top}{\|R K^{-1}[u,v,1]^\top\|}.
-$$
-
-这里 \(\mathbf d\) 表示射线方向，\(\mathbf m\) 是相对于世界坐标原点的矩向量；\(\mathbf d\cdot\mathbf m=0\)，且把射线上的取点沿方向平移不会改变矩向量。这是**通用相机射线几何定义**，可对照 ICLR 2024 *Cameras as Rays*，并非 Mundo 原创的 Plücker 公式；不同文献可能交换 \((\mathbf d,\mathbf m)\) 的排列顺序。
-
-**在 Mundo 中的确切作用：**
-
-1. Camera Encoder 把 **Proxy Frames 与带相机参数的 Context Views** 转换为 Plücker 射线特征。
-2. 对应的 Camera Embedding **加到相应视频 latent 上，位置在第一个 Transformer block 之前**。
-3. **仅提供外观但没有相机位姿**的参考图像（如添加进场景的新机器人）改用学习得到的 embedding。
-4. 射线告诉模型「从哪里、朝哪里看」，**不携带沿射线的深度，不计算物体质量、摩擦或碰撞**；这些依赖显式代理、仿真状态以及 Proxy Video。官方博客未公开 ray-map 分辨率、encoder 具体层数或训练实现，不能声称已核验这些细节。
-
-### 5. 训练与长时生成
-
-- 训练作者报告约 **40,000 对目标视频与匹配代理视频**，含真实室内扫描、合成场景、驾驶、手物交互、游戏以及自渲染数据；微调 **MiniMax-H3 的 Ref2VA**，训练片段 **124 帧、640×480**。
-- 视频流按块生成：示例每块 **124 帧**、将上一块末尾 **34 帧**作为下一块固定前缀；长路径按相机位置动态选择上下文图像。这里的数字是作者给出的方案配置，不是所有推理任务的固定常量。
+表 4 的 CA-1M F1@25 从 Boxer 的 41.0，经类别规划 43.6、组合 50.0 到迭代精修 51.3；RGB 自估几何版本为 49.8。表 5 有/无代理视频的 PSNR 为 15.14/11.64 dB（同初始化与预算的消融，不与表 2 混用）。机器人案例展示环境重建、导航和操作的合成观测，未报告真机策略提升。
 
 ## 工程实践
 
@@ -134,21 +115,44 @@ $$
 | 输入采集 | 官方新视角实验为 1–12 张图；大场景可用几十张 | 多视图覆盖不足的区域依然是生成推断 |
 | 代理构建 | 包围盒、编辑/审阅智能体、跨视图优化 | 需要检查尺度、物体碰撞体、门/抽屉关节正确性 |
 | 仿真执行 | 多数演示用 MuJoCo，Scene Program 设质量与摩擦 | 需校验接触参数，不把生成画面当真值 |
-| 视频渲染 | Proxy Video + Context Views + Plücker 相机条件 | 相机坐标系、内外参和目标轨迹应一致 |
+| 视频渲染 | Proxy Video + Context Views + 文本语义条件 | 相机坐标系、内外参和目标轨迹应一致 |
 | 机器人应用 | 酒店楼层导航、洗衣房探索/开门、机械臂操作演示 | 展示了潜在训练/测试用途，未证明真机闭环策略收益 |
-| 部署性能 | 重建通常 10–20 分钟；8×A800、20 步约 1.5 FPS | 不是实时机器人控制闭环的已验证吞吐 |
+| 部署性能 | 论文附录 A.3：8×A100、32 步，124 帧约两分钟 | 不是实时机器人控制闭环的已验证吞吐 |
 
 ## 源码运行时序图
 
-**不适用（截至 2026-11-13）。** 官方 [Luo-Yihang/Mundo](https://github.com/Luo-Yihang/Mundo) 仍只有 README 与素材目录；README TODO 将代码和权重列为**2026 年 11 月底待发布**，没有可核验的训练 / 推理 / 仿真源码入口。项目页的示例程序明确是简化说明，**不可据此绘制冒充源码的 sequenceDiagram**。代码发布后应重读真实入口再补图。
+来源：[固定版源码](https://github.com/Luo-Yihang/Mundo/tree/cacb2cf80852c64b07b016e79b4f1d87abf7e057)。`render` 可跳过重建；`preview` 只输出代理视频，不运行生成模型；仿真动态代理可作为 `render --proxy` 的外部输入，不是每条路径都自动步进 MuJoCo。
+
+```mermaid
+sequenceDiagram
+    participant A as mundo.cli
+    participant B as reconstruct.pipeline
+    participant C as 规划和代理工具
+    participant D as render.pipeline
+    participant E as 多卡 sampler
+    opt explore 需要重建
+        A->>B: reconstruct
+        B->>C: 分类计划、Pi3X 或外部几何、SAM 3 与 Boxer
+        C-->>B: 组合、拟合和复核后的场景
+        B-->>A: world 目录与相机图像
+    end
+    A->>A: 载入 Scene 并规划相机路径
+    A->>D: render 或传入已生成的代理视频
+    D->>D: 校验分片数量，准备代理帧与分块上下文
+    D->>E: torch.distributed.run
+    E-->>D: 采样、解码并拼接 video.mp4
+    D-->>A: proxy.mp4、video.mp4
+```
+
+[Hugging Face](https://huggingface.co/Luo-Yihang/Mundo/tree/cca93526cec394aac8270d16aaa6b15ed058acf5) 提供的是约 2.39 GB 的 LoRA，不是完整模型。还需 MiniMax-H3 底座和渲染依赖；重建另需 Pi3X、SAM 3、Boxer 及已认证的 Codex CLI 或 Claude Code。默认按 8 卡配置，权重切片数须与 GPU 列表一致。代码与 LoRA 标注 Apache-2.0，上游模型与资产各自授权。
 
 ## 局限与风险
 
 - **几何与接触：** 代理包围盒对细粒度接触不足，小物体可能漂浮；视觉模型也会把抓取 / 交互细节生成错误。
 - **长期一致性：** 作者明确没有长时记忆机制；物体长期动态变化及再次看到遮挡区域时可能不一致。
-- **速度：** 上述约 1.5 FPS 来自作者报告的 8×A800、20 步设置，不可直接视作单卡或在线部署性能。
-- **可信性：** 代理世界具有物理状态并不意味着重建质量、材质参数、生成视频及仿真到真机迁移已完成定量标定；官方未提供独立机器人策略成功率基准或完整可运行代码。
-- **论文状态：** 当前一手方法材料为官方项目页与 2026-10-23 技术博客；官方仓库未提供独立正式论文 PDF。Plücker 基础公式来自通用几何文献，区别于 Mundo 团队披露的具体注入方式。
+- **速度：** 论文报告的是多卡离线视频生成，不是机器人控制频率。
+- **可信性：** 代理世界具有物理状态并不意味着重建质量、材质参数、生成视频及仿真到真机迁移已完成定量标定；官方未提供独立机器人策略成功率基准。
+- **物理参数：** 质量、摩擦和恢复系数多为智能体设定的合理值，非直接由观测识别；软物体及流体不是此版验证范围。
 
 ## 关联页面
 
@@ -161,6 +165,7 @@ $$
 
 ## 参考来源
 
+- [论文 v1 归档](../../sources/papers/mundo_arxiv_2611_37932.md) · [PDF](https://arxiv.org/pdf/2611.37932v1) · [HTML](https://arxiv.org/html/2611.37932v1)
 - [Mundo 项目主页归档](../../sources/sites/mundo-world-model.md)
 - [Mundo 作者官方技术博客全文归档](../../sources/blogs/mundo_world_model.md)
 - [Mundo 官方 GitHub 状态归档](../../sources/repos/mundo.md)
