@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-08] ingest | 独立收录 RESET v3，并关联已有 BennuFork 节点
+
 ## [2026-12-08] ingest | 补录 DexRemo 正式 DOI、作者元数据与 R2 遥操源码
 
 ## [2026-12-08] ingest | 收录 RevolveVLN 演化式自中心导航记忆与官方发布边界
