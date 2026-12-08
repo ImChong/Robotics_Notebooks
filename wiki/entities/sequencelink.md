@@ -115,6 +115,7 @@ sequenceDiagram
 
 ## 关联页面
 
+- [PAI-Router](./paper-pai-router.md)：同样把控制时钟留在本地，但研究重点是异构服务契约、会话路由与子任务交接。
 - [动作块](../methods/action-chunking.md)：有效动作数量与重规划频率决定可等待时间。
 - [Octo 通用策略](./paper-octo.md)：可作为接入对象，但仍需核对输入、输出及时间基准。
 - [VLA 纵深路线](../../roadmap/depth-vla.md)：从模型能力到部署系统的学习路径。
