@@ -10,3 +10,5 @@
 - [复评说明](https://github.com/XinyueZhuXY/agentic-data-curation/blob/64349f98b987be674bc0ed4d735e70dd64fadc10/docs/reproduction.md)区分已复评及未在该脚本重评的检查点；作者公开的 MimicGen Coffee 最终 ACT 复评为 197/200，两个 RoboSimStudio 设置未在此脚本复评。
 - [运行入口](https://github.com/XinyueZhuXY/agentic-data-curation/blob/64349f98b987be674bc0ed4d735e70dd64fadc10/agent/README.md)描述调度器、预算台账、开发反馈和提交；代码公开不等于任意环境可直接启动。只核对 Bash/Python 语法、公开工件索引及数值，不启动代理、不加载权重，也未跑仿真或真机。
 - [论文全文归档](../papers/agentic_data_curation_arxiv_2612_06252.md)。
+
+- **论文发布后更新：** [2026-12-07 的差异](https://github.com/XinyueZhuXY/agentic-data-curation/compare/64349f98b987be674bc0ed4d735e70dd64fadc10...f3bc1c20dfe655c3c26585d4d0c64d31dfd3de6d)仅修改 `agent/controller/ctl.py` 的采集种子分配。区间由固定 50,000 改为按采集量预留，由 `demo_seed_next` 记录下一起点，兼容已有账本。这里记录源码差异，不将新提交当作论文结果的复跑。
