@@ -10,7 +10,7 @@ tags:
   - frontend
   - agent-infrastructure
 status: complete
-updated: 2026-10-15
+updated: 2026-12-08
 related:
   - ./img2threejs.md
   - ./gsap-skills.md
@@ -22,14 +22,17 @@ related:
   - ./video-shotcraft.md
   - ./sc-datav.md
   - ../concepts/llm-wiki-karpathy.md
+original:
+  - ../../sources/repos/threejs-game-skills-primary-audit-20261208.md
 sources:
+  - ../../sources/repos/threejs-game-skills-primary-audit-20261208.md
   - ../../sources/repos/threejs-game-skills.md
-summary: "Three.js Game Skills（majidmanzarpour/threejs-game-skills）是九件套 Agent Skills：threejs-game-director 路由玩法、AAA 画面、UI、Tripo/Gemini/ElevenLabs 资产生成、调试与 Playwright QA；内置 Vite+TS 脚手架、确定性测试钩子与证据清单，把浏览器 Three.js 游戏从零做到可发布。"
+summary: "Three.js Game Skills（majidmanzarpour/threejs-game-skills）是导演加九项专业技能的十件套：threejs-game-director 路由玩法、AAA 画面、UI、Tripo/Gemini/ElevenLabs 资产生成、调试与 Playwright QA；内置 Vite+TS 脚手架、确定性测试钩子与证据清单，把浏览器 Three.js 游戏从零做到可发布。"
 ---
 
 # Three.js Game Skills
 
-**Three.js Game Skills** 是 [majidmanzarpour/threejs-game-skills](https://github.com/majidmanzarpour/threejs-game-skills)（MIT，~1.8k stars）分发的 **Agent Skills 游戏生产包**：九项自包含 `SKILL.md` 覆盖 **可玩循环 → 画面/UI 抛光 → 可选 Tripo/Gemini/ElevenLabs 资产 → 调试/性能 → 发布级 QA**。用户只需调用 **`threejs-game-director`**，导演技能按 scope 自动加载 sibling 专家，并在 **premium/AAA/release-ready** 请求下要求 **构建、浏览器证据、canvas 像素、viewport、bot playtest、visual scorecard** 等可审计 artifact。
+**Three.js Game Skills** 是 [majidmanzarpour/threejs-game-skills](https://github.com/majidmanzarpour/threejs-game-skills)（MIT）分发的 **Agent Skills 游戏生产包**：导演与九项专业 `SKILL.md` 覆盖 **可玩循环 → 画面/UI 抛光 → 可选 Tripo/Gemini/ElevenLabs 资产 → 调试/性能 → 发布级 QA**。用户只需调用 **`threejs-game-director`**，导演技能按 scope 自动加载 sibling 专家，并在 **premium/AAA/release-ready** 请求下要求 **构建、浏览器证据、canvas 像素、viewport、bot playtest、visual scorecard** 等可审计 artifact。
 
 ## 一句话定义
 
@@ -51,10 +54,10 @@ summary: "Three.js Game Skills（majidmanzarpour/threejs-game-skills）是九件
 
 - **Agent Skills 的「完整垂直交付」样本：** 与 [img2threejs](./img2threejs.md)（**单图→程序化模型**）、[GSAP Skills](./gsap-skills.md)（**DOM 动效**）、[image-blaster](./image-blaster.md)（**单图→splat 世界包**）并列，本仓把 **玩法、画面、UI、资产生成、调试、发布** 写成 **可安装技能簇**，并由导演统一路由——代表 **游戏级 scope 的 skill 编排**，而非单点 API 备忘。
 - **证据契约降低「声称完成」风险：** README 的 **Expected Evidence** 按改动缩放（小 HUD 修不必跑全量发布审计）；`check_evidence.py --manifest` 与 `inspect-threejs-canvas.mjs` 把 **premium/AAA** 声明绑定到 **截图、像素指标、run ID**，对本站维护者理解「代理自验」有直接参照。
-- **对本站静态站的弱交叉价值：** 若需要 **WebGL 小游戏 demo 或 Three.js 交互 sandbox**，本仓 **Vite 脚手架 + `__THREE_GAME_TEST_HOOKS__`** 是可复用起点（非必须引入全九技能）。
+- **对本站静态站的弱交叉价值：** 若需要 **WebGL 小游戏 demo 或 Three.js 交互 sandbox**，本仓 **Vite 脚手架 + `__THREE_GAME_TEST_HOOKS__`** 是可复用起点（非必须引入全部十项技能）。
 - **与机器人栈的边界清晰：** 产物是 **浏览器可发布游戏**，不是 URDF/MJCF 仿真资产或真机部署链；需要制造/仿真几何时看 [CAD Skills](./cad-skills.md) / [img2threejs](./img2threejs.md) 的 **程序化 WebGL** 或 **STEP/URDF** 路线。
 
-## 核心结构
+## 核心机制
 
 | 层次 | 内容 |
 |------|------|
@@ -161,6 +164,8 @@ sequenceDiagram
 - [智能体技能封装](../methods/agent-skill-packaging.md)：了解任务指引、可复用资源与边界。
 
 ## 参考来源
+
+- [一手资料核对记录](../../sources/repos/threejs-game-skills-primary-audit-20261208.md)
 
 - [majidmanzarpour/threejs-game-skills 仓库源归档（本站）](../../sources/repos/threejs-game-skills.md)
 - [majidmanzarpour/threejs-game-skills（GitHub）](https://github.com/majidmanzarpour/threejs-game-skills)

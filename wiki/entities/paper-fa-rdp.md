@@ -12,9 +12,10 @@ tags:
   - shanghai-innovation-institute
   - noematrix
 status: complete
-updated: 2026-09-15
+updated: 2026-12-08
 arxiv: "2607.28596"
-summary: "FA-RDP（arXiv:2607.28596，SJTU / 创智 / Noematrix）：多模态指示器在接触前用低频多步扩散、接触后切 30 Hz 流形一致性蒸馏一步采样；Flexiv 三任务真机平均 81.7%；截至 2026-08-02 训练代码 coming soon。"
+code: https://github.com/zhuolifeng/frequency_adaptive_policy/tree/flow
+summary: "FA-RDP（arXiv:2607.28596，SJTU / 创智 / Noematrix）：多模态指示器在接触前用低频多步扩散、接触后切 30 Hz 流形一致性蒸馏一步采样；Flexiv 三任务真机平均 81.7%；项目页已链接公开的训练与离线评估实现。"
 related:
   - ../methods/diffusion-policy.md
   - ../concepts/contact-rich-manipulation.md
@@ -27,7 +28,10 @@ related:
   - ./paper-omnitactune-tactile-residual-adaptation.md
   - ./paper-fm-vla.md
   - ./paper-trex-tactile-reactive-dexterous-manipulation.md
+original:
+  - ../../sources/papers/primary-audit-arxiv-2607.28596v1.md
 sources:
+  - ../../sources/papers/primary-audit-arxiv-2607.28596v1.md
   - ../../sources/papers/fa_rdp_arxiv_2607_28596.md
   - ../../sources/sites/fa-rdp-github-io.md
 ---
@@ -68,7 +72,7 @@ sources:
 | **平台** | Flexiv Rizon 4s（TDK 遥操作采数）；腕部 iPhone + 第三人称 USB |
 | **频率** | 低：10 Hz / H=16；高：30 Hz / H=48；命令层 100 Hz 力补偿 |
 | **数据** | 每任务 60 示教；评测 20 trials |
-| **开源** | **未开源（coming soon）** — 项目页 Code 无仓库链；`zhuolifeng/FA-RDP` 仅为站点 |
+| **代码** | [作者实现](https://github.com/zhuolifeng/frequency_adaptive_policy/tree/d72be7d1c0e308e06d812c5e84bf7d9727623d3b)（flow 分支，派生自 ImplicitRDP 等上游项目） |
 
 ## 流程总览
 
@@ -125,7 +129,24 @@ flowchart TB
 
 ## 源码运行时序图
 
-**不适用** — 截至 **2026-08-02** 项目页 Code 为 coming soon；GitHub 仓仅为 Pages 与对比视频 Releases，无可辨识训练 / 推理入口。复现需等待官方代码，或自备 ImplicitRDP 式视觉–力扩散栈 + Flexiv 阻抗接口按论文超参重搭。
+固定 [flow 源码](https://github.com/zhuolifeng/frequency_adaptive_policy/tree/d72be7d1c0e308e06d812c5e84bf7d9727623d3b)。下图只覆盖离线评估：[启动脚本](https://github.com/zhuolifeng/frequency_adaptive_policy/blob/d72be7d1c0e308e06d812c5e84bf7d9727623d3b/eval_dp_multifreq_cd_30hz_confidence.sh)、[评估脚本](https://github.com/zhuolifeng/frequency_adaptive_policy/blob/d72be7d1c0e308e06d812c5e84bf7d9727623d3b/eval_dp_multifreq_cd_30hz_confidence.py) 与 [策略](https://github.com/zhuolifeng/frequency_adaptive_policy/blob/d72be7d1c0e308e06d812c5e84bf7d9727623d3b/ImplicitRDP/policy/dp_multifreq_cd_30hz_confidence_policy.py)。
+
+```mermaid
+sequenceDiagram
+    participant L as 离线评估入口
+    participant W as Hydra 工作区
+    participant D as 示范数据
+    participant P as 多频率策略
+    L->>W: 恢复检查点并设置阶段
+    loop 每个示范批次
+        D-->>L: 相机、位姿、力与示范动作
+        L->>P: predict_action
+        P->>P: 指示器依阈值选择主动作头
+        P-->>L: 10 Hz 和 30 Hz 动作预测
+        L->>L: 各自对齐示范动作并计算误差
+    end
+    L->>L: 写入回合误差和置信度 JSON
+```
 
 ## 工程实践
 
@@ -134,7 +155,7 @@ flowchart TB
 | 推理延迟（论文） | 高频低于 30 ms；低频低于 50 ms（Ultra 9 + RTX 5090） |
 | 力补偿 | 所有方法共享 \(\lambda=10^{-4}\) 平移补偿，再进 Flexiv 接口 |
 | 指示器阈值 | 文中示例 threshold ≈ 3.5；接触后随力上升 |
-| 开源状态 | **宣称将开源**；入库日无训练代码 URL |
+| 开源状态 | 已公开[训练与评估源码](https://github.com/zhuolifeng/frequency_adaptive_policy/tree/d72be7d1c0e308e06d812c5e84bf7d9727623d3b)；实验数据和检查点需按任务、动作表示和采样率匹配 |
 | 视频资产 | [zhuolifeng/FA-RDP releases/v1.0](https://github.com/zhuolifeng/FA-RDP/releases) |
 
 ## 评测要点
@@ -167,11 +188,11 @@ flowchart TB
 - MCD 的关键是 **预测动作而非噪声**；与 Consistency / MeanFlow 对照时看接触段平滑度。
 - 100 Hz 力补偿是共享执行层，比较方法时应对齐，避免把控制器增益算进策略。
 - 选型：若任务接触前后阶段分明且有 F/T，优先考虑频率自适应；纯视觉桌面可仍用标准 DP。
-- 复现阻塞点是 **官方代码未发布**；现阶段以项目页视频与表为证据，勿假设可 pip 安装。
+- 已有官方代码；先查目标任务的数据、采样率和检查点，离线误差与真机成功率不可互换。
 
 ## 局限与风险
 
-- **代码未开源**（2026-08-02），无法审计指示器标注与蒸馏稳定性。
+- 本次静态核对两个预测头与离线评估入口，未复跑论文真机配置。
 - 三任务均在 **同工作台 / Flexiv**；跨机器人与更强扰动未充分验证。
 - 指示器阈值与力曲线耦合，阈值敏感度需按任务重标定。
 - 相对触觉皮肤方案（T-Rex / OmniTacTune），本方法依赖 **腕部 F/T**，接触几何分辨率不同。
@@ -188,6 +209,8 @@ flowchart TB
 - [T-Rex](./paper-trex-tactile-reactive-dexterous-manipulation.md) — 触觉反应式灵巧对照
 
 ## 参考来源
+
+- [固定版论文全文核对](../../sources/papers/primary-audit-arxiv-2607.28596v1.md)
 
 - [FA-RDP 论文策展](../../sources/papers/fa_rdp_arxiv_2607_28596.md)
 - [项目页归档](../../sources/sites/fa-rdp-github-io.md)

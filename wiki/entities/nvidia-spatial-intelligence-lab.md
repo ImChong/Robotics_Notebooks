@@ -2,7 +2,7 @@
 type: entity
 tags: [nvidia, research-lab, spatial-intelligence, 3d-perception, world-models, neural-reconstruction]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-08
 related:
   - ./paper-axolotl3d.md
   - ./nvidia-gear-lab.md
@@ -88,6 +88,12 @@ flowchart TB
 | ChronoEdit | [paper-sa-2510-04290-chronoedit](../entities/paper-sa-2510-04290-chronoedit-towards-temporal-reasoning-for-image.md) |
 
 完整高星仓清单见 [nv-tlabs 归档](../../sources/repos/nv_tlabs.md)。
+
+## 源码运行时序图
+
+**不适用**。实验室门户分发各项目的论文、数据和独立实现。运行入口应到具体项目核对，门户没有统一模型执行链。
+
+> 核对依据（2026-12-08）：<https://research.nvidia.com/labs/sil/>、<https://github.com/nv-tlabs>。
 
 ## 工程实践
 

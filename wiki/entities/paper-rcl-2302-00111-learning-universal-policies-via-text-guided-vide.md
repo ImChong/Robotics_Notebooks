@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-08
 arxiv: "2302.00111"
 venue: "NeurIPS 2023"
 summary: "UniPi turns a language instruction and current image into a video plan, refines its timing, then uses a separately trained inverse model to produce robot controls. Simulated manipulation results support compositional and"
@@ -17,6 +17,10 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_2302_00111_learning-universal-policies-via-text-gui.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+  - ../../sources/papers/rcl-2302-00111-learning-universal-policies-via-text-guided-vide_arxiv_2302_00111.md
+  - ../../sources/sites/rcl-2302-00111-learning-universal-policies-via-text-guided-vide-project.md
+original:
+  - ../../sources/papers/rcl-2302-00111-learning-universal-policies-via-text-guided-vide_arxiv_2302_00111.md
 ---
 
 # Learning Universal Policies via Text-Guided Video Generation
@@ -97,7 +101,23 @@ UniPi turns a language instruction and current image into a video plan, refines 
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 原文核对
+
+论文的执行实验采用开环。Bridge 真实场景视频的 72.6% 到 77.1% 由末帧成功分类器评估。组合规划的逆动力学使用 2 万个有动作标注的视频，和 20 万段视频规划训练数据分开。
+
+[2302.00111v3 PDF](https://arxiv.org/pdf/2302.00111v3) 的§§2–6，表 1–4。UniPi 以语言和当前图像条件生成未来视频，再用任务相关逆动力学从帧间变化恢复动作。不同实验单独报告组合泛化、环境迁移和真实视频生成质量。详见[原文归档](../../sources/papers/rcl-2302-00111-learning-universal-policies-via-text-guided-vide_arxiv_2302_00111.md)。
+
+## 源码运行时序图
+
+**待核对**。AVDC README 指向后续论文 2310.08576。未核实它包含 UniPi 2302.00111 的原始训练和逆动力学执行链。
+
+> 核对依据（2026-12-08）：<https://universal-policy.github.io/unipi/>、<https://github.com/flow-diffusion/AVDC>。
+
+## 工程实践
+
+视频预测质量与成功执行分列。固定评估语言划分和逆动力学训练的数据覆盖范围。
+
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
@@ -110,6 +130,8 @@ UniPi turns a language instruction and current image into a video plan, refines 
 
 ## 参考来源
 
+- [官方项目页与开放状态](../../sources/sites/rcl-2302-00111-learning-universal-policies-via-text-guided-vide-project.md)
+- [原文归档](../../sources/papers/rcl-2302-00111-learning-universal-policies-via-text-guided-vide_arxiv_2302_00111.md)
 - [`sources/papers/rcl_awesome_wam_2302_00111_learning-universal-policies-via-text-gui.md`](../../sources/papers/rcl_awesome_wam_2302_00111_learning-universal-policies-via-text-gui.md) — 本条目策展摘录
 - [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-action-models-rcl.md`](../../sources/repos/awesome-world-action-models-rcl.md)

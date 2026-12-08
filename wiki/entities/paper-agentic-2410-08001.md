@@ -7,12 +7,15 @@ tags:
 - vla
 - diffusion-transformer
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-08
 project_id: agentic-2410-08001
 arxiv: '2410.08001'
 project_page: https://opendrivelab.com/RoboDual/
 sources:
 - ../../sources/repos/awesome-agentic-robots-survey-index.md
+- ../../sources/repos/opendrivelab-robodual.md
+- ../../sources/papers/agentic-2410-08001_arxiv_2410_08001.md
+- ../../sources/sites/agentic-2410-08001-project.md
 related:
 - paper-towards-agentic-robots-survey.md
 - ../overview/awesome-agentic-robots-node-index.md
@@ -23,6 +26,8 @@ related:
 - paper-openvla.md
 - paper-agentic-2410-05273.md
 summary: RoboDual（arXiv:2410.08001，HKU×上海 AI Lab×AgiBot×SJTU）将微调的 OpenVLA（7B）慢速通才策略与仅 20M 可训练参数的 Diffusion Transformer（DiT）快速专才策略协同耦合，通过离散动作块与隐特征双重条件、感知器重采样多模态融合及滑窗延迟对齐，在 CALVIN ABC→D 达 3.66 平均长度（+12%），在真机实现 15 Hz（3.8× 提速）并较 OpenVLA 提升 26.7%（5% 演示下仍保持高鲁棒性）。
+original:
+  - ../../sources/papers/agentic-2410-08001_arxiv_2410_08001.md
 ---
 
 # Towards Synergistic, Generalized, and Efficient Dual-System for Robotic Manipulation
@@ -61,7 +66,7 @@ summary: RoboDual（arXiv:2410.08001，HKU×上海 AI Lab×AgiBot×SJTU）将微
 2. **数据解耦与无痛扩展多模态传感器：** 通才无需为新增深度、触觉或腕部相机重新昂贵预训练（避免灾难性遗忘），所有额外传感模态与本体状态均由轻量专才通过 Perceiver Resampler（8 个可学习查询）低成本接入（每新增一种模态仅增加 7.5M 参数）。
 3. **极致的适应效率与低算力部署：** 在已有通才基础上，仅需 1 小时（8×A100，8 GPU-hours）微调 20M 参数专才即可获得比再训数天 VLA 更大的收益（3.44 vs 3.27）；在 8GB 显存 RTX 4060 笔记本 GPU 上对通才做 4-bit 量化后，专才仍可全精度运行并大幅领先基线。
 
-## 核心方法
+## 核心机制
 
 RoboDual 将操作策略拆分为异步协同的两大系统：
 
@@ -135,6 +140,37 @@ flowchart TD
 | 额外传感模态扩展 | 专才侧 Perceiver Resampler 无痛接入（+7.5M/模态） | 需重训 7B 底座，易遗忘 | 原生支持但无语言语义泛化 | 仅演示多视角 RGB |
 | 少样本迁移（5% 数据） | CALVIN 3.59；真机 5 条 73.3% | 需大量目标数据适配动作空间归一化 | 5 条真机仅 0%–20% | 未测试极少样本极限 |
 
+## 原文核对
+
+CALVIN ABC→D 的 3.66 是五任务链平均完成长度。实机的 15 Hz 对 3.9 Hz 来自同一论文设备和部署配置。慢系统推理波动会影响固定快慢步数配比。
+
+[2410.08001v3 PDF](https://arxiv.org/pdf/2410.08001v3) 的§§3–5，表 1、扩展泛化表。RoboDual 以通才的语义表征和离散动作约束多步扩散专家。机器人控制频率与 CALVIN 连续任务完成长度属于不同口径。详见[原文归档](../../sources/papers/agentic-2410-08001_arxiv_2410_08001.md)。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as evaluate_calvin.py
+  participant E as CALVIN 环境
+  participant P as 评估策略
+  participant O as 任务 oracle
+  U->>E: 建立验证环境与序列初态
+  U->>P: 传入观察和语言子任务
+  P->>U: 返回动作
+  U->>E: step 执行动作
+  U->>O: 检查子任务是否完成
+  O->>U: 回报连续任务完成统计
+```
+
+图覆盖 CALVIN 评估。训练文件中的 DualSystem 提供慢、快系统的读码入口。
+
+> 核对依据（2026-12-08）：[`OpenDriveLab/RoboDual@0fd80c67`](https://github.com/OpenDriveLab/RoboDual/tree/0fd80c67c8be3dadf91040cfc52ef6caa00c87a0) 的 [`vla-scripts/evaluate_calvin.py`](https://github.com/OpenDriveLab/RoboDual/blob/0fd80c67c8be3dadf91040cfc52ef6caa00c87a0/vla-scripts/evaluate_calvin.py)、[`vla-scripts/train_spacialist_calvin.py`](https://github.com/OpenDriveLab/RoboDual/blob/0fd80c67c8be3dadf91040cfc52ef6caa00c87a0/vla-scripts/train_spacialist_calvin.py)。
+
+## 工程实践
+
+复现从 CALVIN 的 ABC 到 D 划分开始。记录快慢系统刷新比和真实设备推理配置。
+
 ## 常见误区或局限
 
 - **仍需对通才进行目标域 LoRA 微调：** 论文附录 A 明确指出，受新相机视角、本体构型和 OpenX 数据集特定动作空间归一化统计差异影响，直接零样本部署 OpenVLA/Octo 成功率为 0%，因此 RoboDual 仍采用「先对通才做多任务 LoRA 微调，再训专才」的两阶段流程，并非免微调开箱即用。
@@ -163,6 +199,13 @@ RoboDual 为大参数 VLA 走向高频率、低数据门槛与多传感器真机
 
 ## 参考来源
 
+- [官方项目页与开放状态](../../sources/sites/agentic-2410-08001-project.md)
+- [原文归档](../../sources/papers/agentic-2410-08001_arxiv_2410_08001.md)
+- [官方实现及版本](../../sources/repos/opendrivelab-robodual.md)
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2410.08001v3 原文](https://arxiv.org/abs/2410.08001)
 - [RoboDual 项目页](https://opendrivelab.com/RoboDual/)
+
+## 推荐继续阅读
+
+- [第一手资料](https://arxiv.org/abs/2410.08001v3)

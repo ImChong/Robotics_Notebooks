@@ -16,3 +16,11 @@
 ## 资料要点
 
 项目页展示扰动案例与逐任务结果。比较时应对齐 LIBERO 套件、策略 checkpoint 和扰动划分，避免把单项结果当作统一排行榜。
+
+## LIBERO-PRO: Towards Robust and Fair Evaluation of Vision-Language-Action Models Beyond Memorization 的运行入口核对
+
+- **核查日期：** 2026-12-08
+- **提交与文件：** [`Zxy-MLlab/LIBERO-PRO@eafdb809`](https://github.com/Zxy-MLlab/LIBERO-PRO/tree/eafdb809426b13153aa1e4c42d6601844217dfec) 的 [`perturbation.py`](https://github.com/Zxy-MLlab/LIBERO-PRO/blob/eafdb809426b13153aa1e4c42d6601844217dfec/perturbation.py)
+- **范围：** 图覆盖仓内可独立核对的扰动模块。完整模型评估需要外部策略运行环境。
+- **对应条目：** [LIBERO-PRO: Towards Robust and Fair Evaluation of Vision-Language-Action Models Beyond Memorization](../../wiki/entities/paper-agentic-2510-03827.md)
+- 论文：[agentic-2510-03827_arxiv_2510_03827](../papers/agentic-2510-03827_arxiv_2510_03827.md)。

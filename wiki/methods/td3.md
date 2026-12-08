@@ -2,7 +2,7 @@
 type: method
 tags: [rl, policy-optimization, td3, off-policy, deterministic-policy, continuous-control]
 status: complete
-updated: 2026-10-29
+updated: 2026-12-08
 summary: "TD3 是确定性策略的 off-policy actor-critic 算法：用双 Q 取小抑制高估、延迟更新策略、目标策略平滑三招修正 DDPG，是 SAC 之外连续控制的常用基线。"
 related:
   - ./sac.md
@@ -15,7 +15,10 @@ related:
   - ../formalizations/bellman-equation.md
   - ./mbpo.md
   - ../entities/paper-notebook-fasttd3-simple-fast-and-capable-reinforcement-le.md
+original:
+  - ../../sources/papers/td3-v3-primary-audit.md
 sources:
+  - ../../sources/papers/td3-v3-primary-audit.md
   - ../../sources/blogs/wechat_senlanke_supermimic_model_based_bptt_review_2026-10-29.md
   - ../../sources/papers/policy_optimization.md
 ---
@@ -66,6 +69,22 @@ flowchart LR
 - 属于 Model-Free 一侧；[senlanke 文章](../../sources/blogs/wechat_senlanke_supermimic_model_based_bptt_review_2026-10-29.md)将 PPO、SAC、TD3 并列为 Model-Free 典型算法，与 PETS、MBPO、Dreamer 等 Model-Based 算法对照（见 [Model-Based RL](./model-based-rl.md)）。
 - 近期工程延伸：[FastTD3](../entities/paper-notebook-fasttd3-simple-fast-and-capable-reinforcement-le.md)。
 
+## 核心机制
+
+TD3 的两个 critic 同时拟合一个取较小目标值的 Bellman 目标，而更新 actor 时使用单一 critic 的梯度；不要在 actor 目标中误取两个 critic 的最小值。
+
+## 工程实践
+
+先按原论文 Algorithm 1 跑 actor/critic 更新频率的对照，分别记录探索波动、目标动作噪声与动作限幅。
+
+## 局限
+
+取小可能带来低估；原文比较面向 MuJoCo 连续动作基准，并不保证在任意低样本、带时延或接触系统上稳定。
+
+## 继续阅读
+
+对照原文 Algorithm 1 和附录消融，再比较站内 [SAC](./sac.md) 的随机最大熵策略。
+
 ## 关联页面
 
 - [Model-Free vs Model-Based（对比）](../comparisons/model-based-vs-model-free.md)
@@ -75,7 +94,9 @@ flowchart LR
 
 ## 参考来源
 
+- [固定版本与原文核对记录](../../sources/papers/td3-v3-primary-audit.md)
+
 - [Policy Optimization 来源归档（PPO/SAC/TD3/TRPO/Rudin/BRRL）](../../sources/papers/policy_optimization.md)
 - [senlanke 公众号复习文章归档](../../sources/blogs/wechat_senlanke_supermimic_model_based_bptt_review_2026-10-29.md)
 
-- Fujimoto, S., et al. (2018). *Addressing Function Approximation Error in Actor-Critic Methods*. <https://arxiv.org/abs/1802.09477>（本页机制总结依据该论文，未在本次 ingest 中逐条重读）
+- Fujimoto, S., et al. (2018). *Addressing Function Approximation Error in Actor-Critic Methods*. <https://arxiv.org/abs/1802.09477>（原文及附录见上方版本归档）

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-08
 arxiv: "1807.06757"
 venue: "2018"
 summary: "RCL Awesome WAM 清单收录（Evaluation metrics）；细节以原文 PDF / 项目页为准。"
@@ -17,6 +17,9 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_1807_06757_on-evaluation-of-embodied-navigation-age.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+  - ../../sources/papers/rcl-1807-06757-on-evaluation-of-embodied-navigation-agents_arxiv_1807_06757.md
+original:
+  - ../../sources/papers/rcl-1807-06757-on-evaluation-of-embodied-navigation-agents_arxiv_1807_06757.md
 ---
 
 # On Evaluation of Embodied Navigation Agents
@@ -97,19 +100,35 @@ RCL Awesome WAM 清单收录（Evaluation metrics）；细节以原文 PDF / 项
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 原文核对
+
+[1807.06757v1 PDF](https://arxiv.org/pdf/1807.06757v1) 的§§2–7，任务定义、SPL 及标准场景。工作组将目标规格、传感输入、探索假设及测量协议拆开。SPL 使用成功指示乘以最短路径与实际路径的比值，并限制该比值不超过 1。详见[原文归档](../../sources/papers/rcl-1807-06757-on-evaluation-of-embodied-navigation-agents_arxiv_1807_06757.md)。
+
+## 源码运行时序图
+
+**不适用**。工作组报告定义度量与协议。Habitat 等框架实现相关指标，报告本身没有单独训练或部署入口。
+
+> 核对依据（2026-12-08）：<https://arxiv.org/abs/1807.06757v1>。
+
+## 工程实践
+
+对比表需注明成功阈值、测地距离、跨场景划分和动作空间。SPL 应与独立成功率一起汇报。
+
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
 
 ## 关联页面
 
+- [相关纵深路线](../../roadmap/depth-navigation.md)
 - 列表实体：[Awesome World-Action Models（RCL）](paper-rcl-wam-robot-learning-control-survey.md)
 - 技术地图：[RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md)
 - 方法/任务：[generative-world-models.md](../methods/generative-world-models.md)、[manipulation.md](../tasks/manipulation.md)
 
 ## 参考来源
 
+- [原文归档](../../sources/papers/rcl-1807-06757-on-evaluation-of-embodied-navigation-agents_arxiv_1807_06757.md)
 - [`sources/papers/rcl_awesome_wam_1807_06757_on-evaluation-of-embodied-navigation-age.md`](../../sources/papers/rcl_awesome_wam_1807_06757_on-evaluation-of-embodied-navigation-age.md) — 本条目策展摘录
 - [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-action-models-rcl.md`](../../sources/repos/awesome-world-action-models-rcl.md)

@@ -2,7 +2,7 @@
 type: method
 tags: [path-planning, sampling-based, rrt, motion-planning]
 status: complete
-updated: 2026-11-04
+updated: 2026-12-08
 related:
   - ./rrt-star.md
   - ./rrt-connect.md
@@ -13,7 +13,10 @@ related:
   - ../methods/a-star.md
   - ../comparisons/robot-path-planning-five-paradigms-taxonomy.md
   - ../comparisons/rrt-family-variants.md
+original:
+  - ../../sources/papers/rrt-lavalle-1998-primary-audit.md
 sources:
+  - ../../sources/papers/rrt-lavalle-1998-primary-audit.md
   - ../../sources/blogs/wechat_shenlan_rrt_rrt_star_explainer_2026-11-04.md
 summary: "RRT（快速探索随机树）在连续高维配置空间里随机采样、向最近树节点扩展并做碰撞检测，先解决「有没有可行路径」；概率完备但不保证最优、不保证固定时间内找到。"
 ---
@@ -75,6 +78,22 @@ flowchart LR
 - 运动约束：车辆最小转弯半径、关节速度加速度限制需要符合运动学 / 动力学的局部扩展器（文章配图用 Dubins 曲线连边的 Dubins-RRT）。
 - 路径 → 轨迹：路径平滑、时间参数化、速度规划与反馈控制；环境变化时重规划或动态避障。
 
+## 核心机制
+
+原始报告面向含非完整约束或动力学的状态空间。用于几何规划时直线扩展只是特例；一般情况要在动力学下选择输入并检查沿途的可行性。
+
+## 工程实践
+
+明确距离度量、步长或控制积分时间、碰撞检查分辨率、终止条件与随机种子；分别记录可行性和路径成本。
+
+## 局限
+
+狭窄通道、距离度量不合理或局部扩展受限时容易超时。有可行解的渐近性质不能当作单次部署保证；最优变体应另看 RRT*。
+
+## 继续阅读
+
+先读 LaValle 原报告的建树伪代码，再看作者 [Planning Algorithms §5.5](https://msl.cs.uiuc.edu/~lavalle/planning/ch5.pdf) 与 [RRT-Connect](./rrt-connect.md)。
+
 ## 关联页面
 
 - [RRT*](./rrt-star.md) — 在 RRT 基础上持续改进路径代价
@@ -86,6 +105,8 @@ flowchart LR
 - [RRT 家族选型对照](../comparisons/rrt-family-variants.md) — RRT / RRT-Connect / RRT* / Informed RRT* 并排对比
 
 ## 参考来源
+
+- [固定版本与原文核对记录](../../sources/papers/rrt-lavalle-1998-primary-audit.md)
 
 - [文章归档](../../sources/blogs/wechat_shenlan_rrt_rrt_star_explainer_2026-11-04.md)
 - LaValle, *Rapidly-Exploring Random Trees: A New Tool for Path Planning*, 1998：<https://msl.cs.illinois.edu/~lavalle/papers/Lav98c.pdf>

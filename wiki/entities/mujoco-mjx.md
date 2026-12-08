@@ -3,7 +3,7 @@ type: entity
 tags: [software, simulation, mujoco, jax, reinforcement-learning, deepmind, gpu]
 status: complete
 date: 2026-05-18
-updated: 2026-11-18
+updated: 2026-12-08
 related:
   - ./mujoco.md
   - ./mujoco-warp.md
@@ -12,26 +12,29 @@ related:
   - ./dm-control.md
   - ../methods/reinforcement-learning.md
   - ../queries/simulator-selection-guide.md
+original:
+  - ../../sources/repos/mujoco-mjx-primary-audit-20261208.md
 sources:
+  - ../../sources/repos/mujoco-mjx-primary-audit-20261208.md
   - ../../sources/repos/mujoco-mjx.md
   - ../../sources/sites/mujoco-mjx-readthedocs.md
-summary: "MuJoCo MJX 是 MuJoCo 的 JAX/XLA 重实现：以 `mujoco-mjx` 分发、与主版本号对齐，便于在同一 MJCF 资产上做 GPU 批量与可微 rollout，功能完备度需对照官方 feature parity 文档。"
+summary: "MuJoCo MJX 是 MuJoCo 的 XLA 仿真接口：MJX-JAX 支持自动微分，MJX-Warp 面向 NVIDIA GPU 接触密集的批量仿真，两种实现的功能覆盖不同。"
 ---
 
 # MuJoCo MJX（MuJoCo XLA）
 
-**MuJoCo MJX**（常写作 **MJX**）是 Google DeepMind 在 **JAX** 上对 [MuJoCo](./mujoco.md) 物理引擎的 **重实现**：通过 PyPI 包 **`mujoco-mjx`** 安装后，以 `from mujoco import mjx` 使用。其设计目标是让 **同一类 MJCF 模型** 能在 **加速器** 上高吞吐执行，并与 **JAX 生态**（`jax.vmap` / `pmap`、自动微分）自然组合。
+**MuJoCo MJX**（MuJoCo XLA）通过 `mujoco-mjx` 分发，以 `from mujoco import mjx` 导入。官方用户文档区分纯 JAX 后端（MJX-JAX）与 NVIDIA Warp 后端（MJX-Warp）；共同入口不意味着功能、梯度或性能相同。
 
 ## 一句话定义
 
-**与 MuJoCo C 核心 API 对齐的 JAX 物理后端**，用于 **批量仿真、可微 rollout 与大规模 RL 采样**，但 **并非** 对 CPU 版 MuJoCo 的逐特性克隆，缺口以官方文档为准。
+用 JAX/XLA 接口做批量 MuJoCo rollout；需要自动微分时选 MJX-JAX，需要 NVIDIA GPU 接触吞吐时按模型评估 MJX-Warp。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | MuJoCo | Multi-Joint dynamics with Contact | 接触丰富的刚体物理仿真引擎 |
-| MJX | MuJoCo JAX | MuJoCo 的 JAX/XLA 后端，支持可微与批量仿真 |
+| MJX | MuJoCo XLA | 批量接口，自动微分仅指 MJX-JAX |
 | JAX | JAX | 支持自动微分与 XLA 编译的数值计算库 |
 | MJCF | MuJoCo XML Format | MuJoCo 的模型与场景描述格式 |
 | GPU | Graphics Processing Unit | 图形处理器，大规模并行仿真训练的算力基础 |
@@ -46,7 +49,7 @@ summary: "MuJoCo MJX 是 MuJoCo 的 JAX/XLA 重实现：以 `mujoco-mjx` 分发�
 - **可微控制与优化**：与基于梯度的轨迹优化、系统辨识、可微渲染管线等研究方向的 **工具链位置** 一致。
 - **版本耦合清晰**：`mujoco-mjx` 的 `major.minor.micro` **跟随 MuJoCo 发行版**；同主版本的补丁可用 `.postN` 区分，降低「仿真 DLL 与 Python 绑定版本漂移」的心智负担。
 
-## 核心结构（读者心智模型）
+## 核心原理
 
 | 概念 | 说明 |
 |------|------|
@@ -55,12 +58,16 @@ summary: "MuJoCo MJX 是 MuJoCo 的 JAX/XLA 重实现：以 `mujoco-mjx` 分发�
 | **功能完备度** | 官方文档维护 **feature parity** 列表：部分传感器、求解路径或边缘特性可能与 C MuJoCo **不等价** |
 | **教程** | 主仓 `mjx/tutorial.ipynb`（Colab 徽章链到训练示例） |
 
+## 工程实践
+
+从 MJCF 建立 `MjModel`，调用 `mjx.put_model`、`mjx.make_data` 和 `mjx.step`。使用 Warp 时安装 `mujoco-mjx[warp]`，为模型与数据明确选择 `impl="warp"`，按全体环境的最大接触数设置 `naconmax`、按单个环境的最大约束数设置 `njmax`。批量中只重置完成的环境，用 `data.where(done, reset_data)`；Warp 接触观测优先使用接触传感器，不依赖私有缓冲区。对接触容量溢出、JIT 启动、稳态吞吐及所需梯度分别验收。
+
 ## 常见误区或局限
 
 - **误区：「MJX = 把旧脚本原封不动加速」。** 需要按 JAX 习惯改写 **批量维度**、**纯函数** 与 **设备放置**；并核对 **不支持特性** 是否命中你的 MJCF。
 - **误区：「有了 MJX 就不学 MuJoCo C API」。** 资产建模、调试与许多基准仍以 **MJCF / `mujoco` Python 绑定** 为中心；MJX 是 **执行后端之一**。
 - **局限**：生态与第三方包对 MJX 的 **默认测试覆盖** 仍少于经典 CPU 路径；新特性落地节奏以 DeepMind 发布为准。
-- **与 [MuJoCo Warp](./mujoco-warp.md) 不是同一后端**：MJX 是 JAX/XLA；MJWarp 是 [NVIDIA Warp](./nvidia-warp.md)/CUDA。要 GPU 吞吐且留在 PyTorch / Newton / [mjlab](./mjlab.md) 时选 MJWarp；要 `jax.grad` / Playground 时选本页。MJWarp 的 Warp AD **尚未接通**。
+- **独立 MJWarp 与 MJX-Warp 不是同一 Python 接口**：可以直接使用 [MuJoCo Warp](./mujoco-warp.md)，也可以经 MJX 的 Warp 实现接入 JAX 训练代码；二者均不能据此获得对仿真动力学的自动微分。
 
 ## 关联页面
 
@@ -124,6 +131,8 @@ sequenceDiagram
 图依据：google-deepmind/mujoco@79ca367，读过 `mjx/README.md`、`mjx/mujoco/mjx/__init__.py`（公共导出）、`mjx/mujoco/mjx/_src/forward.py`（`forward`、`step` 的分支与积分器选择）、`mjx/mujoco/mjx/_src/io.py`（`put_model` 的后端分派与 `_resolve_impl_and_device` 的签名）；`put_data`、`solver.solve`、`sensor` 仅依据导出与调用关系，未逐行通读；未运行代码。
 
 ## 参考来源
+
+- [一手资料核对记录](../../sources/repos/mujoco-mjx-primary-audit-20261208.md)
 
 - [mujoco-mjx（仓库归档）](../../sources/repos/mujoco-mjx.md)
 - [MuJoCo 文档：MJX（readthedocs 归档）](../../sources/sites/mujoco-mjx-readthedocs.md)

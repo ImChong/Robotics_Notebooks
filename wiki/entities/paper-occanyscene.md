@@ -15,7 +15,7 @@ tags:
   - hitsz
   - peng-cheng-lab
 status: complete
-updated: 2026-09-15
+updated: 2026-12-08
 arxiv: "2608.08696"
 related:
   - ../concepts/embodied-perception-six-spatial-representations.md
@@ -25,7 +25,10 @@ related:
   - ./paper-notebook-humanoid-occupancy-enabling-a-generalized-multim.md
   - ./isaac-ros-nvblox.md
   - ./paper-sa-2412-04380-gaussianworld-gaussian-world-model-for-streaming.md
+original:
+  - ../../sources/papers/occanyscene-v3-primary-audit.md
 sources:
+  - ../../sources/papers/occanyscene-v3-primary-audit.md
   - ../../sources/papers/occanyscene_arxiv_2608_08696.md
   - ../../sources/sites/roboperception-occanyscene-github-io.md
   - ../../sources/repos/occanyscene.md
@@ -158,6 +161,10 @@ flowchart TB
 - **需要标定相机：** 射线与反投影依赖内外参；不要和「无位姿/无内参」的 OccAny 路线混读。
 - **语义分类仍分头：** 共享的是高斯特征，不是统一标签空间；新数据集仍要新的 \(\mathbf{T}_s\)。
 
+## 核心机制
+
+按输入分辨率和相机标定构造像素视锥，再用深度残差和视锥相对尺度构造高斯；最后聚合到对应数据集的占据协议。
+
 ## 关联页面
 
 - [具身感知六种空间表征](../concepts/embodied-perception-six-spatial-representations.md) — 占据栅格在感知栈第 4 层；本文产出语义占据
@@ -171,6 +178,8 @@ flowchart TB
 - [Robot Visual Perception · 机器人视觉感知流程](../methods/robot-visual-perception.md)：OccAnyScene 将深度基础模型特征聚合为可用于下游导航与规划的 3D 空间占据感知输出。
 
 ## 参考来源
+
+- [固定版本与原文核对记录](../../sources/papers/occanyscene-v3-primary-audit.md)
 
 - [occanyscene_arxiv_2608_08696.md](../../sources/papers/occanyscene_arxiv_2608_08696.md) — 论文摘录与开源核查
 - [项目页归档](../../sources/sites/roboperception-occanyscene-github-io.md)

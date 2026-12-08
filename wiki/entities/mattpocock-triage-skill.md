@@ -7,7 +7,7 @@ tags:
   - software-engineering
   - issue-tracking
 status: complete
-updated: 2026-09-30
+updated: 2026-12-08
 related:
   - ./mattpocock-skills.md
   - ./mattpocock-setup-skills-skill.md
@@ -18,6 +18,8 @@ sources:
   - ../../sources/repos/mattpocock-skills.md
   - ../../sources/sites/skills-sh-mattpocock-selected-skills.md
 summary: "triage 驱动 issue/可选外部 PR 的五状态角色机（needs-triage→ready-for-agent 等），验证复现后可选 grilling，并写 AGENT-BRIEF；依赖 setup 写入的标签映射。"
+original:
+  - ../../sources/repos/mattpocock-skills.md
 ---
 
 # triage（Matt Pocock Skill）
@@ -41,7 +43,7 @@ summary: "triage 驱动 issue/可选外部 PR 的五状态角色机（needs-tria
 - **开源机器人栈 issue 洪水：** 仿真/硬件 issue 常缺复现；triage 的 **verify** 步（跑测试、查 `.out-of-scope/`）与 **redundancy** 检查可减少 duplicate feature request。
 - **与 OCR：** [Open Code Review](open-code-review.md) 做 **diff 评论**；triage 做 **入口分拣 + brief** — 可串联。
 
-## 核心流程（摘要）
+## 核心机制与流程
 
 1. **Attention buckets** — unlabeled / needs-triage / needs-info 有更新  
 2. **单 issue** — 读上下文 → 推荐 category+state → **verify** → 可选 grilling+domain-modeling → 贴 brief / wontfix  
@@ -59,6 +61,16 @@ stateDiagram-v2
   needs_triage --> wontfix: 重复/拒绝
   ready_for_agent --> [*]: agent 领取
 ```
+
+## 源码运行时序图
+
+**不适用**。官方提供角色状态机、brief 模板和范围外事项约定。程序级交互取决于具体宿主与 tracker，不存在可单独运行的 triage 二进制。
+
+> 核对依据（2026-12-08）：<https://github.com/mattpocock/skills/tree/main/skills/engineering/triage>。
+
+## 工程实践
+
+分类角色和状态角色分别写入标签。分流决定与可委派简报应在掌握问题、实际复现和仓库领域约束后形成。
 
 ## 常见误区或局限
 

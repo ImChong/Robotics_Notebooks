@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-08
 arxiv: "2601.04061"
 venue: "2026"
 code: https://github.com/LinShan-Bin/OpenCLAP
@@ -18,6 +18,10 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_2601_04061_clap-contrastive-latent-action-pretraini.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+  - ../../sources/repos/linshan-bin-openclap.md
+  - ../../sources/papers/rcl-2601-04061-clap-contrastive-latent-action-pretraining-for-l_arxiv_2601_04061.md
+original:
+  - ../../sources/papers/rcl-2601-04061-clap-contrastive-latent-action-pretraining-for-l_arxiv_2601_04061.md
 ---
 
 # CLAP
@@ -113,7 +117,37 @@ RCL Awesome WAM 清单收录（VLA）；细节以原文 PDF / 项目页为准。
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 原文核对
+
+表 III 各组 20 次，加入人类视频后陌生花束任务的选错目标从 8 次减到 0 次，仍有 9 次放置失败。表 VIII 的单 H100、单张 224×224 输入下，RF 和 NTP 延迟分别为 70.1 ms 与 382.0 ms。
+
+[2601.04061v2 PDF](https://arxiv.org/pdf/2601.04061v2) 的§§III–VI，算法 2、4，表 I–III。ActVAE 先在机器人轨迹上学习有动作语义的词表，视觉动态编码再对比对齐人类视频；连续动作可经 rectified flow 的展布恢复。详见[原文归档](../../sources/papers/rcl-2601-04061-clap-contrastive-latent-action-pretraining-for-l_arxiv_2601_04061.md)。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as run_stage1.sh
+  participant T as clap.main_clap
+  participant D as 数据批次
+  participant M as DINO_CLAP
+  U->>T: 按 YAML 启动 Lightning fit
+  T->>D: 取机器人训练批
+  D->>M: 预处理动作与视觉观测
+  M->>T: 返回 training_step loss
+  T->>M: 优化并保存权重
+```
+
+图对应 OpenCLAP 阶段一。后续阶段应载入前序训练的权重。
+
+> 核对依据（2026-12-08）：[`LinShan-Bin/OpenCLAP@48830138`](https://github.com/LinShan-Bin/OpenCLAP/tree/48830138f1bf6435362f4dc30e80c99c409087f5) 的 [`clap/scripts/run_stage1.sh`](https://github.com/LinShan-Bin/OpenCLAP/blob/48830138f1bf6435362f4dc30e80c99c409087f5/clap/scripts/run_stage1.sh)、[`clap/model_clap.py`](https://github.com/LinShan-Bin/OpenCLAP/blob/48830138f1bf6435362f4dc30e80c99c409087f5/clap/model_clap.py)。
+
+## 工程实践
+
+比较自回归与连续动作版本时保留动作词表、阶段检查点和真实干扰设置。
+
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
@@ -126,6 +160,8 @@ RCL Awesome WAM 清单收录（VLA）；细节以原文 PDF / 项目页为准。
 
 ## 参考来源
 
+- [原文归档](../../sources/papers/rcl-2601-04061-clap-contrastive-latent-action-pretraining-for-l_arxiv_2601_04061.md)
+- [官方实现及版本](../../sources/repos/linshan-bin-openclap.md)
 - [`sources/papers/rcl_awesome_wam_2601_04061_clap-contrastive-latent-action-pretraini.md`](../../sources/papers/rcl_awesome_wam_2601_04061_clap-contrastive-latent-action-pretraini.md) — 本条目策展摘录
 - [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-action-models-rcl.md`](../../sources/repos/awesome-world-action-models-rcl.md)

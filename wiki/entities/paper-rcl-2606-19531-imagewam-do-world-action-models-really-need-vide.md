@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-08
 arxiv: "2606.19531"
 venue: "2026"
 code: https://github.com/yuyangalin/ImageWAM
@@ -18,6 +18,10 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_2606_19531_imagewam-do-world-action-models-really-n.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+  - ../../sources/repos/yuyangalin-imagewam.md
+  - ../../sources/papers/rcl-2606-19531-imagewam-do-world-action-models-really-need-vide_arxiv_2606_19531.md
+original:
+  - ../../sources/papers/rcl-2606-19531-imagewam-do-world-action-models-really-need-vide_arxiv_2606_19531.md
 ---
 
 # ImageWAM
@@ -98,19 +102,52 @@ We propose ImageWAM, a simple WAM framework that repurposes pretrained image edi
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 原文核对
+
+表 5 单卡 263 ms 应与同样只取单步缓存的 FastWAM 302 ms 一起比较。1081 ms 对应另一个显式视频基线。实机章节的试验总数和附录每任务次数表述不同，保留表 4 的逐任务比例。
+
+[2606.19531v1 PDF](https://arxiv.org/pdf/2606.19531v1) 的§§3–4，LIBERO、RoboTwin 与实机结果。ImageWAM 用图像编辑预测任务相关未来状态，同时训练动作头。对照包含不同视觉骨干以及视频条件的 WAM。详见[原文归档](../../sources/papers/rcl-2606-19531-imagewam-do-world-action-models-really-need-vide_arxiv_2606_19531.md)。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as FLUX.2 launcher
+  participant D as 动作预处理
+  participant T as 分布式训练
+  participant E as LIBERO evaluator
+  U->>D: 按数据配置准备动作相关输入
+  U->>T: torchrun 启动指定模型配置
+  T->>U: 保存检查点
+  U->>E: 选择套件和对应检查点
+  E->>E: 执行并记录 episode 结果
+```
+
+图覆盖公开的 FLUX.2 训练和 LIBERO 单环境验证。评估配置与检查点要来自相同模型分支。
+
+> 核对依据（2026-12-08）：[`yuyangalin/ImageWAM@5d4a341e`](https://github.com/yuyangalin/ImageWAM/tree/5d4a341ed20a95cdb08f0293f3d44778b9a9e05a) 的 [`scripts/flux2/run_train_flux2_klein_imagewam.sh`](https://github.com/yuyangalin/ImageWAM/blob/5d4a341ed20a95cdb08f0293f3d44778b9a9e05a/scripts/flux2/run_train_flux2_klein_imagewam.sh)、[`experiments/libero/eval_libero_single.py`](https://github.com/yuyangalin/ImageWAM/blob/5d4a341ed20a95cdb08f0293f3d44778b9a9e05a/experiments/libero/eval_libero_single.py)。
+
+## 工程实践
+
+报告改动的预测时域和使用的模型族。仿真与实机不能仅按总成功率直接比较。
+
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
 
 ## 关联页面
 
+- [相关纵深路线](../../roadmap/depth-wam.md)
 - 列表实体：[Awesome World-Action Models（RCL）](paper-rcl-wam-robot-learning-control-survey.md)
 - 技术地图：[RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md)
 - 方法/任务：[generative-world-models.md](../methods/generative-world-models.md)、[manipulation.md](../tasks/manipulation.md)
 
 ## 参考来源
 
+- [原文归档](../../sources/papers/rcl-2606-19531-imagewam-do-world-action-models-really-need-vide_arxiv_2606_19531.md)
+- [官方实现及版本](../../sources/repos/yuyangalin-imagewam.md)
 - [`sources/papers/rcl_awesome_wam_2606_19531_imagewam-do-world-action-models-really-n.md`](../../sources/papers/rcl_awesome_wam_2606_19531_imagewam-do-world-action-models-really-n.md) — 本条目策展摘录
 - [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-action-models-rcl.md`](../../sources/repos/awesome-world-action-models-rcl.md)

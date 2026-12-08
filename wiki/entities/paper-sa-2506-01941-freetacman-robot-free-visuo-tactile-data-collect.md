@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-touch, sun254667-touch]
 status: complete
-updated: 2026-10-16
+updated: 2026-12-08
 arxiv: "2506.01941"
 venue: "arXiv 2025"
 summary: "Human-centric, robot-free data collection system leveraging dexterity and force feedback of human motion; comprises 10k demonstration trajectories across 50 tasks."
@@ -18,6 +18,11 @@ sources:
   - ../../sources/papers/sun_awesome_touch_2506_01941_freetacman-robot-free-visuo-tactile-data.md
   - ../../sources/papers/sun_awesome_touch_catalog.md
   - ../../sources/repos/awesome-touch.md
+  - ../../sources/repos/opendrivelab-freetacman.md
+  - ../../sources/papers/sa-2506-01941-freetacman-robot-free-visuo-tactile-data-collect_arxiv_2506_01941.md
+  - ../../sources/sites/sa-2506-01941-freetacman-robot-free-visuo-tactile-data-collect-project.md
+original:
+  - ../../sources/papers/sa-2506-01941-freetacman-robot-free-visuo-tactile-data-collect_arxiv_2506_01941.md
 ---
 
 # FreeTacMan
@@ -98,13 +103,43 @@ Human-centric, robot-free data collection system leveraging dexterity and force 
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 原文核对
+
+表 II 中 5 项真机任务每项 20 次，视觉 ACT、直接加触觉、加触觉预训练的平均成功率分别为 21%、55%、71%。预训练组插 USB 仅 20%，作者讨论了逆运动学精度与接触建模的限制。采集用户实验使用 CPUT 等指标，须与策略成功率分开。
+
+[2506.01941v4 PDF](https://arxiv.org/pdf/2506.01941v4) 的§§III–V，采集、数据迁移与接触任务评测。可穿戴双指设备同步获取视觉触觉，标记点轨迹经手眼和末端位姿变换转为机器人关节轨迹。论文将预训练与下游策略训练分开。详见[原文归档](../../sources/papers/sa-2506-01941-freetacman-robot-free-visuo-tactile-data-collect_arxiv_2506_01941.md)。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as start_collect.py
+  participant M as marker_to_eep.py
+  participant J as pose_to_joint.py
+  participant T as ACT train.py
+  U->>M: 保存 NatNet 标记点与双相机时间戳
+  M->>J: 插值对齐并保存末端位姿与视频
+  J->>T: 逆运动学导出训练所需关节和图像数据
+  T->>T: 生成 loader 并训练动作块
+```
+
+官方仓把录制、位姿转换和 ACT 训练拆为独立命令，各步骤通过数据目录衔接。
+
+> 核对依据（2026-12-08）：[`OpenDriveLab/FreeTacMan@9285740a`](https://github.com/OpenDriveLab/FreeTacMan/tree/9285740a5d33385d3a9cf5ccdb185e3387b547bd) 的 [`data_collection/start_collect.py`](https://github.com/OpenDriveLab/FreeTacMan/blob/9285740a5d33385d3a9cf5ccdb185e3387b547bd/data_collection/start_collect.py)、[`data_collection/marker_to_eep.py`](https://github.com/OpenDriveLab/FreeTacMan/blob/9285740a5d33385d3a9cf5ccdb185e3387b547bd/data_collection/marker_to_eep.py)、[`data_collection/pose_to_joint.py`](https://github.com/OpenDriveLab/FreeTacMan/blob/9285740a5d33385d3a9cf5ccdb185e3387b547bd/data_collection/pose_to_joint.py)、[`policy/act/train.py`](https://github.com/OpenDriveLab/FreeTacMan/blob/9285740a5d33385d3a9cf5ccdb185e3387b547bd/policy/act/train.py)。
+
+## 工程实践
+
+换摄像头、末端或手指形态时重新校准位姿和时间戳。数据采集效率、轨迹可执行性和下游任务成功各自验证。
+
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
 
 ## 关联页面
 
+- [相关纵深路线](../../roadmap/depth-contact-manipulation.md)
 - 列表实体：[Awesome Touch](../entities/awesome-touch.md)
 - 技术地图：[Awesome Touch 技术地图](../overview/sun-awesome-touch-technology-map.md)
 - 方法/任务：[vla.md](../methods/vla.md)、[manipulation.md](../tasks/manipulation.md)
@@ -112,6 +147,9 @@ Human-centric, robot-free data collection system leveraging dexterity and force 
 
 ## 参考来源
 
+- [官方项目页与开放状态](../../sources/sites/sa-2506-01941-freetacman-robot-free-visuo-tactile-data-collect-project.md)
+- [原文归档](../../sources/papers/sa-2506-01941-freetacman-robot-free-visuo-tactile-data-collect_arxiv_2506_01941.md)
+- [官方实现及版本](../../sources/repos/opendrivelab-freetacman.md)
 - [`sources/papers/sun_awesome_touch_2506_01941_freetacman-robot-free-visuo-tactile-data.md`](../../sources/papers/sun_awesome_touch_2506_01941_freetacman-robot-free-visuo-tactile-data.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_touch_catalog.md`](../../sources/papers/sun_awesome_touch_catalog.md) — 列表总表
 - [`sources/repos/awesome-touch.md`](../../sources/repos/awesome-touch.md)

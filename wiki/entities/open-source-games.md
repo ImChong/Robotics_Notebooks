@@ -2,7 +2,7 @@
 type: entity
 tags: [open-source, game-development, curated-list, racing, simulation, game-engine]
 status: complete
-updated: 2026-09-29
+updated: 2026-12-08
 related:
   - ../overview/racing-drift-rl-open-source-landscape.md
   - ./supertuxkart.md
@@ -13,6 +13,8 @@ related:
 sources:
   - ../../sources/repos/open-source-games.md
 summary: "bobeff/open-source-games：CC0 开源游戏 mega-list（~15k stars）；按品类链到可玩站点与源码，含 STK/TORCS 等赛车与 Godot/Panda3D 引擎链；供机器人侧横向发现完整游戏栈，非 RL 训练后端。"
+original:
+  - ../../sources/repos/open-source-games.md
 ---
 
 # open-source-games（bobeff）
@@ -50,7 +52,7 @@ summary: "bobeff/open-source-games：CC0 开源游戏 mega-list（~15k stars）�
 | **开源** | **已开源** — 索引与链接公开；条目指向的代码仓需逐条核查 |
 | **更新** | 以 GitHub `README.md` commit 为准 |
 
-## 与本库已有实体的映射（Racing 节摘录）
+## 核心机制与赛车条目映射
 
 | 列表条目 | 本站下钻 | 读法提示 |
 |----------|----------|----------|
@@ -74,13 +76,23 @@ flowchart TD
   G --> I[自封装或当引擎样本]
 ```
 
+## 源码运行时序图
+
+**不适用**。仓库主体是策展目录。赛车组提供项目链接、部分引擎和来源分类，各项目的许可与运行入口须分别确认。
+
+> 核对依据（2026-12-08）：<https://github.com/bobeff/open-source-games>。
+
+## 工程实践
+
+选择赛车仿真时先核对待复用项目的源码、素材许可与动力学接口。目录条目中的引擎额外有独立许可与平台依赖。
+
 ## 局限与风险
 
 - **无统一质量门槛：** 列表不保证构建通过、文档完整或活跃维护；fork 前看 issue/最近 commit。
 - **许可混杂：** CC0 只覆盖 **索引文字**；游戏资产与引擎 **GPL / 专有数据** 等需单独合规。
 - **非机器人专用：** 不应与 [CARLA](./carla.md)、Isaac 等 **机器人仿真平台** 混为一谈；[Sim2Real](../concepts/sim2real.md) 迁移成本需自评。
 
-## 与其他页面的关系
+## 关联页面
 
 - [赛车漂移 RL 开源景观](../overview/racing-drift-rl-open-source-landscape.md) — 研究向 10 仓地图
 - [SuperTuxKart](./supertuxkart.md) — Racing 节代表条目（双仓 GPL 游戏）

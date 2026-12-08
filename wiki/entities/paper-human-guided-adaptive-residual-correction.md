@@ -6,7 +6,7 @@ tags:
   - vla
   - policy-learning
 status: complete
-updated: 2026-10-28
+updated: 2026-12-08
 arxiv: "2610.37547"
 project: https://anonymous.4open.science/w/arc-6DD5/
 related:
@@ -15,7 +15,10 @@ related:
   - ../methods/reinforcement-learning.md
   - ../methods/diffusion-policy.md
   - ../overview/embodied-station-2026-10-28-59-papers-technology-map.md
+original:
+  - ../../sources/papers/primary-audit-arxiv-2610.37547v1.md
 sources:
+  - ../../sources/papers/primary-audit-arxiv-2610.37547v1.md
   - ../../sources/papers/human_guided_adaptive_residual_correction_arxiv_2610_37547.md
   - ../../sources/sites/human-guided-adaptive-residual-correction.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
@@ -69,16 +72,24 @@ flowchart LR
 | **arXiv** | [2610.37547](https://arxiv.org/abs/2610.37547) |
 | **开源** | **项目页未列 GitHub** |
 | **要点** | 冻结原策略，用少量人工纠正确定残差控制的激活位置与探索子空间，再由任务奖励优化动作。 |
-| **文内指标** | 公众号转述：在真机精细操作中验证，适合关注末端精度与低成本后训练的读者。 |
+| **文内指标** | Miroki 真机进行叠托盘、插笔与叠杯测试；三项任务与单只手臂的设置限制了泛化结论。 |
 
 ## 源码运行时序图
 
 **不适用（项目页未列 GitHub）** — 项目页为 anonymous.4open.science 匿名链接，curl 返回 HTTP 400，无法核查代码。 不编造运行脚本；代码公开后再补。
 
+## 工程实践
+
+部署保留冻结 ACT；门控使用干预前状态而非已被人改变的状态。残差只在门开启时加入七关节基策略，探索限制在人类纠正的主方向内；人类示教用于确定方向与时机，不直接作为 RL 训练转移。
+
 ## 实验与评测
 
-- 公众号转述：在真机精细操作中验证，适合关注末端精度与低成本后训练的读者。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- Miroki 真机进行叠托盘、插笔与叠杯测试；三项任务与单只手臂的设置限制了泛化结论。
+- 每任务约 8–10 条人工纠正轨迹用于门控和残差基；纠正转移不进 RL replay。Miroki 单臂真机每方法每任务 12 次，ACT 基线到 ARC：叠托盘 7/12 到 12/12、插笔 3/12 到 7/12、叠杯 2/12 到 8/12；保留对任务与操作者的依赖。
+
+## 局限
+
+人类介入时刻依训练任务与操作者而变；论文仅在一台机器人、三项任务上验证，没有证据显示门控可无修订迁移。
 
 ## 与其他工作对比
 
@@ -102,10 +113,12 @@ flowchart LR
 
 ## 参考来源
 
+- [固定版论文全文核对](../../sources/papers/primary-audit-arxiv-2610.37547v1.md)
+
 - [human_guided_adaptive_residual_correction_arxiv_2610_37547.md](../../sources/papers/human_guided_adaptive_residual_correction_arxiv_2610_37547.md)
 - [wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md](../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md)
 - [arXiv:2610.37547](https://arxiv.org/abs/2610.37547)
-- [arXiv PDF](https://arxiv.org/pdf/2610.37547)：已通读方法部分（实验与附录以略读为准）：摘要、§1、§3（问题设定、WHEN、WHERE、WHAT）、§4.1 实验设定
+- [arXiv PDF](https://arxiv.org/pdf/2610.37547v1)：正文 §1–5 与图 1–4。
 
 ## 推荐继续阅读
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, diffusion-policy, contact-rich, visual-force, force-feedback, reactive-policy, ral-2026]
 status: complete
-updated: 2026-10-05
+updated: 2026-12-08
 arxiv: "2512.10946"
 venue: "IEEE Robotics and Automation Letters (RA-L), 2026, Vol. 11, No. 8, pp. 10010–10017"
 summary: "ImplicitRDP 在端到端视觉–力扩散策略中用因果慢快 token 处理异步观测，并以 VRR 将力反馈辅助监督对齐到动作空间。"
@@ -18,6 +18,8 @@ sources:
   - ../../sources/papers/implicitrdp_arxiv_2512_10946.md
   - ../../sources/sites/implicit-rdp-github-io.md
   - ../../sources/repos/implicitrdp.md
+original:
+  - ../../sources/papers/implicitrdp_arxiv_2512_10946.md
 ---
 
 # ImplicitRDP：端到端视觉–力扩散策略
@@ -60,7 +62,7 @@ sources:
 | 项目 | [ImplicitRDP 项目主页](https://implicit-rdp.github.io/) |
 | 代码 | [Chen-Wendi/ImplicitRDP](https://github.com/Chen-Wendi/ImplicitRDP) |
 
-## 方法与推理数据流
+## 核心机制与推理数据流
 
 ```mermaid
 flowchart TB
@@ -113,6 +115,33 @@ flowchart TB
 
 这些结果支持结构化慢快学习与 VRR 的组合在所测任务上有帮助，但小规模实机对照不等价于跨机器人或跨任务的泛化保证。
 
+## 原文核对
+
+与旧归档相比，v2 的表 I 还评测了插孔。20 次中 DP 成功 0 次、RDP 5 次、ImplicitRDP 8 次。论文条件为孔径约 1 mm 余量，慢环 0.6 s 刷新，快环 10 Hz。快速反应的收益和绝对成功率需要分别解读。
+
+[2512.10946v2 PDF](https://arxiv.org/pdf/2512.10946v2) 的§§III–V，任务设置、表格和一致推理消融。SSL 用因果注意力保留视觉与力的速率差，VRR 用合规关系把力表征锚定到动作相关量。翻盒与拨开关各 20 次，完整方法分别 18/20。详见[原文归档](../../sources/papers/implicitrdp_arxiv_2512_10946.md)。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as train.py
+  participant W as Transformer 工作区
+  participant D as 任务数据
+  participant M as 扩散策略
+  U->>W: 由 Hydra 实例化工作区并 run
+  W->>D: 构建训练和验证 loader 与归一化器
+  D->>W: 返回数据批次
+  W->>M: 计算条件动作扩散损失
+  W->>M: 更新梯度与 EMA
+  W->>U: 输出检查点与验证统计
+```
+
+该训练入口按任务配置构建图像、动作和力数据。真机控制节点独立启动。
+
+> 核对依据（2026-12-08）：[`Chen-Wendi/ImplicitRDP@ec03623b`](https://github.com/Chen-Wendi/ImplicitRDP/tree/ec03623bd5965435a53f6bcf1a2e857e2dff688a) 的 [`train.py`](https://github.com/Chen-Wendi/ImplicitRDP/blob/ec03623bd5965435a53f6bcf1a2e857e2dff688a/train.py)、[`ImplicitRDP/workspace/train_diffusion_transformer_image_workspace.py`](https://github.com/Chen-Wendi/ImplicitRDP/blob/ec03623bd5965435a53f6bcf1a2e857e2dff688a/ImplicitRDP/workspace/train_diffusion_transformer_image_workspace.py)。
+
 ## 工程实践与开源边界
 
 - 官方仓库为论文配套研究代码；具体依赖、数据格式、机器人平台、权重、许可与复现状态以仓库当前 README、LICENSE 和 release 为准。
@@ -133,6 +162,7 @@ flowchart TB
 
 ## 关联页面
 
+- [相关纵深路线](../../roadmap/depth-contact-manipulation.md)
 - [Reactive Diffusion Policy（RDP）](./paper-sa-2503-02881-reactive-diffusion-policy-slow-fast-visual-tacti.md) — 直接前作；含 TactAR 与触觉/力实验
 - [FA-RDP](./paper-fa-rdp.md) — 相关频率自适应后续工作
 - [Diffusion Policy](../methods/diffusion-policy.md)
@@ -146,3 +176,7 @@ flowchart TB
 - [arXiv 论文与摘录](../../sources/papers/implicitrdp_arxiv_2512_10946.md)
 - [项目页归档](../../sources/sites/implicit-rdp-github-io.md)
 - [代码仓归档](../../sources/repos/implicitrdp.md)
+
+## 推荐继续阅读
+
+- [第一手资料](https://arxiv.org/abs/2512.10946v2)

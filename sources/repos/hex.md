@@ -18,3 +18,11 @@
 ## 对 wiki 的映射
 
 - [wiki/entities/paper-loco-manip-161-038-hex.md](../../wiki/entities/paper-loco-manip-161-038-hex.md)
+
+## HEX 的运行入口核对
+
+- **核查日期：** 2026-12-08
+- **提交与文件：** [`Open-X-Humanoid/HEX@41116651`](https://github.com/Open-X-Humanoid/HEX/tree/41116651e80861707cab7e50451c32496348a0b2) 的 [`scripts/deploy_server.sh`](https://github.com/Open-X-Humanoid/HEX/blob/41116651e80861707cab7e50451c32496348a0b2/scripts/deploy_server.sh)、[`deployment/run_hex_server.py`](https://github.com/Open-X-Humanoid/HEX/blob/41116651e80861707cab7e50451c32496348a0b2/deployment/run_hex_server.py)、[`hex/model/framework/HEX.py`](https://github.com/Open-X-Humanoid/HEX/blob/41116651e80861707cab7e50451c32496348a0b2/hex/model/framework/HEX.py)
+- **范围：** 作者开放 ZMQ 部署服务。图覆盖模型服务器，机器人硬件执行由应用客户端处理。
+- **对应条目：** [HEX](../../wiki/entities/paper-loco-manip-161-038-hex.md)
+- 论文：[loco-manip-161-038-hex_arxiv_2604_07993](../papers/loco-manip-161-038-hex_arxiv_2604_07993.md)。

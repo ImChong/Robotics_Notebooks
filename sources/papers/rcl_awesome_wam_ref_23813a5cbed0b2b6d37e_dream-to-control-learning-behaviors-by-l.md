@@ -15,7 +15,7 @@
 
 - **子类 / 象限：** 经典WM与模型式RL · 不适用
 - **Contribution（清单）：** RCL Awesome WAM 清单收录（Foundational work）；细节以原文 PDF / 项目页为准。
-- **沉淀到 wiki：** [`wiki/entities/paper-rcl-ref-23813a5cbed0b2b6d37e-dream-to-control-learning-behaviors-by-latent-im.md`](../../wiki/entities/paper-rcl-ref-23813a5cbed0b2b6d37e-dream-to-control-learning-behaviors-by-latent-im.md)
+- **沉淀到 wiki：** [`wiki/entities/paper-dreamer-latent-imagination.md`](../../wiki/entities/paper-dreamer-latent-imagination.md)
 
 ---
 
@@ -28,5 +28,5 @@
 
 ## 对 wiki 的映射
 
-- 实体页：[`wiki/entities/paper-rcl-ref-23813a5cbed0b2b6d37e-dream-to-control-learning-behaviors-by-latent-im.md`](../../wiki/entities/paper-rcl-ref-23813a5cbed0b2b6d37e-dream-to-control-learning-behaviors-by-latent-im.md)
+- 实体页：[`wiki/entities/paper-dreamer-latent-imagination.md`](../../wiki/entities/paper-dreamer-latent-imagination.md)
 - 列表实体：[`wiki/entities/paper-rcl-wam-robot-learning-control-survey.md`](../../wiki/entities/paper-rcl-wam-robot-learning-control-survey.md)

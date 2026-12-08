@@ -5,7 +5,7 @@ tags: [paper, microsoft, human-in-the-loop, dagger, flow-matching, diffusion-pol
 status: complete
 original:
   - ../../sources/papers/flowdagger_arxiv_2607_08877.md
-updated: 2026-11-12
+updated: 2026-12-08
 arxiv: "2607.08877"
 code: https://github.com/microsoft/FlowDAgger
 summary: "FlowDAgger（arXiv:2607.08877，Microsoft Research）：冻结流匹配 / 扩散 / 世界动作模型策略，把人类干预动作经逐步不动点反演还原为噪声目标，再监督回归一个小噪声策略；MetaWorld 与 8 个真机任务上仅用 5 到 20 条干预就超过 SFT 与潜空间 RL 基线。"
@@ -29,6 +29,7 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_2607_08877_flowdagger-human-in-the-loop-adaptation.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+  - ../../sources/repos/microsoft-flowdagger.md
 ---
 
 # FlowDAgger（arXiv:2607.08877）
@@ -80,6 +81,27 @@ flowchart TD
 **动作反演（§4.1）。** 每个前向步 `x_{k+1} = x_k + Δt·v_θ(x_k, t_k, s)` 改写成隐式方程 `x_k = x_{k+1} − Δt·v_θ(x_k, t_k, s)`，用不动点迭代求解，从 `x_K = a*` 一路回到 `x_0 = w*`。论文给出 `Δt·L < 1` 时为压缩映射，故几步即收敛，取 M=5。单次显式反推在 K=10、Δt=0.1 的少步动作头上有 O(Δt) 误差，而机器人动作本身量级小，这个误差占比大（作者的论述）。
 
 **世界动作模型（§4.2）。** Cosmos-Policy 的动作、未来状态与价值是同一联合潜张量（16×9×28×28）的不同帧，没有单独的动作过程，所以反演整个联合过程：以基座预测的干净潜变量为底，只在动作帧加上专家减基座的动作差，其余帧保持基座输出，再反推联合噪声（附录 A.1 处理 EDM 调度的非零终端噪声，附录 A.3 用 64 个 PCA 系数参数化噪声策略的输出）。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as train_flowdagger.py
+  participant B as 反馈批次
+  participant S as SteeringPolicy
+  participant G as 冻结 π0.5
+  U->>B: 抽取观察和噪声监督
+  B->>S: 传入训练批次
+  S->>U: 更新行为克隆并返回损失
+  U->>S: 保存 steering 检查点
+  S->>G: 推理时选择采样噪声
+  G->>U: 生成动作块
+```
+
+π0.5 后端训练初始噪声策略，保留生成基座。其依赖环境与 GR00T 后端分开。
+
+> 核对依据（2026-12-08）：[`microsoft/FlowDAgger@3426f246`](https://github.com/microsoft/FlowDAgger/tree/3426f246510fd67a9e39c3c08bd5b02d586ad688) 的 [`flowdagger_pi05/train_flowdagger.py`](https://github.com/microsoft/FlowDAgger/blob/3426f246510fd67a9e39c3c08bd5b02d586ad688/flowdagger_pi05/train_flowdagger.py)、[`flowdagger_pi05/steering_policy.py`](https://github.com/microsoft/FlowDAgger/blob/3426f246510fd67a9e39c3c08bd5b02d586ad688/flowdagger_pi05/steering_policy.py)。
 
 ## 工程实践
 
@@ -144,6 +166,7 @@ FlowDAgger 以干预动作反演噪声目标实现轻量适配，但能力受到
 
 ## 参考来源
 
+- [官方实现及版本](../../sources/repos/microsoft-flowdagger.md)
 - [`sources/papers/flowdagger_arxiv_2607_08877.md`](../../sources/papers/flowdagger_arxiv_2607_08877.md) — 全文通读归档
 - [`sources/papers/rcl_awesome_wam_2607_08877_flowdagger-human-in-the-loop-adaptation.md`](../../sources/papers/rcl_awesome_wam_2607_08877_flowdagger-human-in-the-loop-adaptation.md) — RCL 清单策展摘录
 - [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — 列表总表

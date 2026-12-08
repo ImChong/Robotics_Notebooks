@@ -8,11 +8,14 @@ tags:
 - manipulation
 - articulated-objects
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-08
 project_id: agentic-2402-16117
 arxiv: '2402.16117'
 project_page: https://sites.google.com/view/robocodexplus
+original:
+  - ../../sources/papers/primary-audit-arxiv-2402.16117v1.md
 sources:
+- ../../sources/papers/primary-audit-arxiv-2402.16117v1.md
 - ../../sources/repos/awesome-agentic-robots-survey-index.md
 related:
 - paper-towards-agentic-robots-survey.md
@@ -59,7 +62,7 @@ summary: RoboCodeX 提出基于树状思维（Tree-of-Thought）的多模态代�
 2. **以代码为桥梁实现跨机器人本体泛化**：相比把动作直接耦合到特定机械臂关节空间的端到端 VLA 策略，RoboCodeX 输出基于 `perception_utils` 与 `motion_utils`（ROS / MoveIt / OMPL）的偏好驱动代码，仅替换机器人配置文件即可在 Franka Panda 与 UR5 间零样本迁移。
 3. **解决长API提示词与细粒度视觉细节的显存矛盾**：通过 Q-Former 压缩视觉序列长度、同时用 Vision Adapter 提取 ViT 四个阶段的 `[CLS]` 特征，兼顾长代码生成上下文与局部物体几何理解。
 
-## 核心方法
+## 核心原理与方法
 
 1. **三视角 3D 感知融合**：采集左、右、顶三视角 RGB-D 数据，融合为 TSDF 与占据栅格图；用 GLIP-Large 进行开放词汇 2D 检测并通过几何重叠与朝向一致性匹配到 3D 点云 $O_i$。
 2. **树状多模态代码分解（Tree-of-Thought）**：以父节点形式将全局指令 $L_{\text{global}}$ 分解为若干以物体为中心的操纵单元 $U_{\text{task}} \to (u_1, \dots, u_n)$，每个单元附带子任务描述 $L_i$ 与操纵偏好 $pf_i$，并进一步展开为 4 个执行要素：
@@ -90,6 +93,10 @@ flowchart TD
   Code --> Opt
   Opt --> Exec["OSC 控制器执行动作 (Franka / UR5 仿真与真机)"]
 ```
+
+## 工程实践
+
+对照附录 A、D–F 分别验证仿真、抓取姿态与目标 API 的衔接。换成 UR5 时复用的是生成代码及 API 约定，而非已经校准的控制接口；表 1 的仿真结果不能视为真机成功率。
 
 ## 实验与评测
 
@@ -159,6 +166,12 @@ RoboCodeX 在 Pick & Place 上相对 GPT-4V 提升 **+17 个百分点**（0.80 v
 
 ## 参考来源
 
+- [固定版论文全文核对](../../sources/papers/primary-audit-arxiv-2402.16117v1.md)
+
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [论文原文入口 arXiv:2402.16117](https://arxiv.org/abs/2402.16117)
 - [官方项目主页](https://sites.google.com/view/robocodexplus)
+
+## 推荐继续阅读
+
+- [版本固定 PDF](https://arxiv.org/pdf/2402.16117v1)：正文 §1–5 与附录 A–F（模拟环境、视觉适配器、关节预测、抓取、API 和真机例子）。

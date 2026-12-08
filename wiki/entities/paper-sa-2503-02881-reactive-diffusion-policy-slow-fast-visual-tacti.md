@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, diffusion-policy, contact-rich, visual-tactile, force-feedback, reactive-policy, rss-2025]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-08
 arxiv: "2503.02881"
 venue: "Robotics: Science and Systems (RSS) 2025"
 summary: "RDP 将低频视觉 latent diffusion action chunks 与高频触觉/力自回归修正分层组合；TactAR 用 AR 呈现接触形变/力反馈。三项接触丰富真机任务验证反应性，并获 RSS 2025 Best Student Paper Finalist。"
@@ -15,7 +15,10 @@ related:
   - ../concepts/contact-rich-manipulation.md
   - ../tasks/manipulation.md
   - ../tasks/bimanual-manipulation.md
+original:
+  - ../../sources/papers/rdp-v3-primary-audit.md
 sources:
+  - ../../sources/papers/rdp-v3-primary-audit.md
   - ../../sources/papers/reactive_diffusion_policy_2503_02881.md
   - ../../sources/sites/reactive-diffusion-policy-github-io.md
   - ../../sources/repos/reactive_diffusion_policy.md
@@ -130,6 +133,14 @@ flowchart TB
 - 三项实机任务不能证明跨机器人、跨任务的普适性。
 - 归一化分数、离散擦拭评分与双臂提杯分数口径不同，不能相互直接排序。
 
+## 核心机制
+
+把低频根据视觉和触觉生成的潜动作块交给高频解码器；后者融合当前触觉或力信号，修正下一步执行。预训练不对称 tokenizer 的编码侧和解码侧采用不同输入，运行时模型不需要知道未来触觉。
+
+## 继续阅读
+
+先读原文表 II–IV 的分数定义，再看附录推理超参数区分动作序列采样、快反馈和慢网络重规划三个时钟。
+
 ## 关联页面
 
 - [ImplicitRDP：端到端视觉–力慢快扩散策略](./paper-implicitrdp-visual-force-diffusion-policy.md)
@@ -141,6 +152,8 @@ flowchart TB
 - [Awesome Touch 技术地图](../overview/sun-awesome-touch-technology-map.md)
 
 ## 参考来源
+
+- [固定版本与原文核对记录](../../sources/papers/rdp-v3-primary-audit.md)
 
 - [论文摘录与评测归档](../../sources/papers/reactive_diffusion_policy_2503_02881.md)
 - [项目主页归档](../../sources/sites/reactive-diffusion-policy-github-io.md)

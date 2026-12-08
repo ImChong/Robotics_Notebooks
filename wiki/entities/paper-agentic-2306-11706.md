@@ -8,17 +8,21 @@ tags:
 - imitation-learning
 - data-flywheel
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-08
 project_id: agentic-2306-11706
 arxiv: '2306.11706'
 sources:
 - ../../sources/repos/awesome-agentic-robots-survey-index.md
+- ../../sources/papers/agentic-2306-11706_arxiv_2306_11706.md
+- ../../sources/sites/agentic-2306-11706-project.md
 related:
 - ../methods/imitation-learning.md
 - ../concepts/data-flywheel.md
 - ./paper-rt-1.md
 - ./paper-towards-agentic-robots-survey.md
 summary: RoboCat 是 Google DeepMind 提出的跨本体、多任务视觉目标条件通用操作智能体，基于 Gato 与冻结 VQ-GAN 分词器构建 1.18B 自回归 Transformer，支持仅用 100–1000 条示教快速微调至未见任务与 14-DoF 灵巧手新本体，并通过真机自主采数回灌实现模型自迭代提升。
+original:
+  - ../../sources/papers/agentic-2306-11706_arxiv_2306_11706.md
 ---
 
 # RoboCat: A Self-Improving Generalist Agent for Robotic Manipulation
@@ -57,7 +61,7 @@ RoboCat 是一种基于视觉目标条件（Visual Goal-Conditioned）的跨本�
 2. **用视觉目标与事后重标注（Hindsight Goal Relabeling）释放失败与次优数据价值**：以任务终态图像而非固定语言模板定义任务，使得任何轨迹的末帧都可自动作为合法目标图像，且自采失败/次优数据也能无人工监督地回流训练。
 3. **验证了机器人基础模型的“自提升飞轮（Self-Improvement Loop）”**：微调后的专才策略在真机上借助 Reward Model 成功率检测器与 Policy Pool 自动重置机制，自主采集数万条新轨迹并回灌重训下一代通用模型，实现跨任务正迁移与更高效的下游适应。
 
-## 核心方法
+## 核心机制
 
 RoboCat 将策略建模为基于视觉目标条件的自回归序列模型 $\pi(a_t \mid o_t, g_t) = P_\theta(a_t \mid x_{<t}, I_{<t}, g_{<t})$，主体采用 **1.18B 参数（24 层、隐层维度 2048、FFN 8196）的 Decoder-only Transformer**（基于 Gato 架构，另含 364M 与 62M 消融版本），上下文固定为 1024 token（约对应 3 个时间步历史）：
 
@@ -134,6 +138,22 @@ flowchart TD
 | 视觉表征与辅助目标 | Patch ResNet，仅预测动作 | 语言条件端到端动作预测 | 冻结或微调视觉骨干 + BC MSE 损失 | **冻结 VQ-GAN + 动作与未来 $k=5$ 帧 token 联合预测** |
 | 新技能/新本体扩展 | 跨任务正迁移有限（蓝叠绿 500 示教 60%） | 需大规模同分布新数据 | 500–1000 条示教下难以学成复杂操作 | **100–1000 条示教快速微调，且自采数据可回灌进化** |
 
+## 原文核对
+
+表 3 的真机蓝叠绿任务中，RoboCat-lim 零样本成功率为 0%，用 100 条、500 条人类示范微调后为 82%、88%。图 1 与第 5.3 节验证了一轮自提升，真机采集时使用冻结策略，更新通过离线重训完成。
+
+视觉目标条件动作预测与未来图像预测共用离散图像分词。模型结构、训练流程与额外评测见第 2–4 节及附录 D、G。[2306.11706v2 PDF](https://arxiv.org/pdf/2306.11706v2) · [原文归档](../../sources/papers/agentic-2306-11706_arxiv_2306_11706.md)
+
+## 源码运行时序图
+
+**不适用**。作者公开论文与研究介绍。所核对的材料未见通用 RoboCat 权重及训练或部署入口。
+
+> 核对依据（2026-12-08）：<https://arxiv.org/abs/2306.11706v2>、<https://openreview.net/forum?id=vsCpILiWHu>。
+
+## 工程实践
+
+将零样本、微调和自采回训分列。对自提升的比较须区分是否额外加入自产轨迹。
+
 ## 常见误区或局限
 
 1. **并非完全“无人值守”的在线强化学习**：论文特别澄清，RoboCat 的自提升过程**不是**在物理交互时实时更新参数——真机采数由人工启停并使用冻结策略，模型重训是完全离线的有监督行为克隆（BC）过程，缺乏利用奖励信号进行的在线试错优化。
@@ -163,5 +183,11 @@ flowchart TD
 
 ## 参考来源
 
+- [官方项目页与开放状态](../../sources/sites/agentic-2306-11706-project.md)
+- [原文归档](../../sources/papers/agentic-2306-11706_arxiv_2306_11706.md)
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2306.11706v2 论文页面](https://arxiv.org/abs/2306.11706)（[OpenReview 正式发表版](https://openreview.net/forum?id=vsCpILiWHu)）
+
+## 推荐继续阅读
+
+- [第一手资料](https://arxiv.org/abs/2306.11706v2)

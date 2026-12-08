@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-08
 arxiv: "2507.05331"
 venue: "Science Robotics"
 summary: "RCL Awesome WAM 清单收录（VLA）；细节以原文 PDF / 项目页为准。"
@@ -17,6 +17,10 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_2507_05331_a-careful-examination-of-large-behavior.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+  - ../../sources/papers/rcl-2507-05331-a-careful-examination-of-large-behavior-models-f_arxiv_2507_05331.md
+  - ../../sources/sites/rcl-2507-05331-a-careful-examination-of-large-behavior-models-f-project.md
+original:
+  - ../../sources/papers/rcl-2507-05331-a-careful-examination-of-large-behavior-models-f_arxiv_2507_05331.md
 ---
 
 # A Careful Examination of Large Behavior Models for Multitask Dexterous Manipu...
@@ -101,7 +105,23 @@ RCL Awesome WAM 清单收录（VLA）；细节以原文 PDF / 项目页为准。
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 原文核对
+
+图 5 的真机早餐布置中，使用 15% 任务数据微调优于用全部数据训练的单任务基线。作者披露预训练归一化误用，图 S21 的修正复核只覆盖已见仿真任务，在分布偏移时改善总体表现。置信区间对应各个检查点的评测波动。
+
+[2507.05331v1 PDF](https://arxiv.org/pdf/2507.05331v1) 的§§III–V，预训练、调参与分布偏移评估。LBM 扩展扩散策略至多任务，作者对比从头训练、预训练与微调，并单独检查未见任务和不同程度的分布变化。详见[原文归档](../../sources/papers/rcl-2507-05331-a-careful-examination-of-large-behavior-models-f_arxiv_2507_05331.md)。
+
+## 源码运行时序图
+
+**待核对**。作者项目页展示评测与数据来源。论文引用的 RoboVerse 属于独立基准，未核实实际 LBM 训练和评估入口。
+
+> 核对依据（2026-12-08）：<https://toyotaresearchinstitute.github.io/lbm1/>、<https://arxiv.org/abs/2507.05331v1>。
+
+## 工程实践
+
+比较时对齐预训练和后训练样本、评估本体及扰动类型。RoboVerse 链接是外部对照基准。
+
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
@@ -114,6 +134,8 @@ RCL Awesome WAM 清单收录（VLA）；细节以原文 PDF / 项目页为准。
 
 ## 参考来源
 
+- [官方项目页与开放状态](../../sources/sites/rcl-2507-05331-a-careful-examination-of-large-behavior-models-f-project.md)
+- [原文归档](../../sources/papers/rcl-2507-05331-a-careful-examination-of-large-behavior-models-f_arxiv_2507_05331.md)
 - [`sources/papers/rcl_awesome_wam_2507_05331_a-careful-examination-of-large-behavior.md`](../../sources/papers/rcl_awesome_wam_2507_05331_a-careful-examination-of-large-behavior.md) — 本条目策展摘录
 - [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-action-models-rcl.md`](../../sources/repos/awesome-world-action-models-rcl.md)

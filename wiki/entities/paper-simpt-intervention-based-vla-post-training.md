@@ -5,14 +5,17 @@ tags:
   - reinforcement-learning
   - manipulation
 status: complete
-updated: 2026-10-26
+updated: 2026-12-08
 arxiv: "2610.29161"
 project_id: simpt-intervention-based-vla-post-training
 related:
   - ../overview/senlanke-weekly-2026-10-19-23-manipulation-technology-map.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
+original:
+  - ../../sources/papers/simpt-v1-primary-audit.md
 sources:
+  - ../../sources/papers/simpt-v1-primary-audit.md
   - ../../sources/papers/simpt-intervention-based-vla-post-training_arxiv_2610_29161.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md
 summary: "SimPT：面向干预式 VLA 后训练的自动化仿真框架（arXiv:2610.29161）：SimPT 将干预式后训练流程引入自动化仿真环境，研究通过仿真中的执行、干预与策略更新降低后训练的数据采集成本。"
@@ -99,6 +102,14 @@ flowchart TD
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 工程实践
+
+分别记录失败触发时刻、快照状态、恢复尝试次数及恢复能否完成任务。比较后训练算法时固定仿真回合条件与评估指标；不要用采集阶段的恢复率替换独立评估。
+
+## 局限
+
+进度判断与状态回退依赖仿真器特权状态，该闭环不能直接照搬真机。真机结果仅是一项 25 场景任务，使用人工干预；未见可核验的官方实现入口。
+
 ## 关联页面
 
 - [senlanke-weekly-2026-10-19-23-manipulation-technology-map](../overview/senlanke-weekly-2026-10-19-23-manipulation-technology-map.md)
@@ -106,6 +117,8 @@ flowchart TD
 - [vla](../methods/vla.md)
 
 ## 参考来源
+
+- [固定版本与原文核对记录](../../sources/papers/simpt-v1-primary-audit.md)
 
 - [simpt-intervention-based-vla-post-training_arxiv_2610_29161.md](../../sources/papers/simpt-intervention-based-vla-post-training_arxiv_2610_29161.md)
 - [wechat_senlanke_weekly_manipulation_2026-10-19_23.md](../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md)

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-real2sim2real, sun254667-r2s2r]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-08
 arxiv: "2505.07096"
 venue: "arXiv 2025"
 summary: "Cross-embodiment learning via real-to-sim-to-real"
@@ -17,6 +17,11 @@ sources:
   - ../../sources/papers/sun_awesome_r2s2r_2505_07096_x-sim-cross-embodiment-learning-via-real.md
   - ../../sources/papers/sun_awesome_r2s2r_catalog.md
   - ../../sources/repos/awesome-real2sim2real.md
+  - ../../sources/repos/portal-cornell-x-sim.md
+  - ../../sources/papers/sa-2505-07096-x-sim-cross-embodiment-learning-via-real-to-sim_arxiv_2505_07096.md
+  - ../../sources/sites/sa-2505-07096-x-sim-cross-embodiment-learning-via-real-to-sim-project.md
+original:
+  - ../../sources/papers/sa-2505-07096-x-sim-cross-embodiment-learning-via-real-to-sim_arxiv_2505_07096.md
 ---
 
 # X-Sim
@@ -98,7 +103,39 @@ Cross-embodiment learning via real-to-sim-to-real
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 原文核对
+
+作者只保留成功合成轨迹用于扩散策略训练，用 10 条真实 rollout 对齐图像表示。主要跨任务指标是分阶段进度，Mustard Place 的 1 分钟与 10 分钟对照才单独汇报成功率。
+
+[2505.07096v5 PDF](https://arxiv.org/pdf/2505.07096v5) 的§§3–6，跨本体与校准实验。X-Sim 从人类 RGB-D 视频重建场景，通过物体运动定义奖励，在仿真训练后蒸馏成图像条件扩散策略。实机使用配准过的图像分布。详见[原文归档](../../sources/papers/sa-2505-07096-x-sim-cross-embodiment-learning-via-real-to-sim_arxiv_2505_07096.md)。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as run_pipeline.py
+  participant R as 仿真 RL
+  participant D as RGB 示范
+  participant P as diffusion_policy
+  participant C as 真实相机配准
+  U->>R: 启动指定任务的 rl_training
+  R->>U: 返回 RL 检查点
+  U->>D: 用检查点合成 RGB rollout
+  D->>P: 提供带动作的示范
+  U->>P: 启动图像扩散策略训练
+  U->>C: 给出配准和后训练入口
+```
+
+图对应公开脚本的仿真训练、示范合成与扩散策略。跨到真机时还需要图像配准数据。
+
+> 核对依据（2026-12-08）：[`portal-cornell/X-Sim@8b91bed2`](https://github.com/portal-cornell/X-Sim/tree/8b91bed238c89538ded514526960c9b264631150) 的 [`run_pipeline.py`](https://github.com/portal-cornell/X-Sim/blob/8b91bed238c89538ded514526960c9b264631150/run_pipeline.py)。
+
+## 工程实践
+
+保存物体跟踪、相机配准和域随机化设置。物体或接触属性重建误差会改变仿真奖赏。
+
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
@@ -111,6 +148,9 @@ Cross-embodiment learning via real-to-sim-to-real
 
 ## 参考来源
 
+- [官方项目页与开放状态](../../sources/sites/sa-2505-07096-x-sim-cross-embodiment-learning-via-real-to-sim-project.md)
+- [原文归档](../../sources/papers/sa-2505-07096-x-sim-cross-embodiment-learning-via-real-to-sim_arxiv_2505_07096.md)
+- [官方实现及版本](../../sources/repos/portal-cornell-x-sim.md)
 - [`sources/papers/sun_awesome_r2s2r_2505_07096_x-sim-cross-embodiment-learning-via-real.md`](../../sources/papers/sun_awesome_r2s2r_2505_07096_x-sim-cross-embodiment-learning-via-real.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_r2s2r_catalog.md`](../../sources/papers/sun_awesome_r2s2r_catalog.md) — 列表总表
 - [`sources/repos/awesome-real2sim2real.md`](../../sources/repos/awesome-real2sim2real.md)

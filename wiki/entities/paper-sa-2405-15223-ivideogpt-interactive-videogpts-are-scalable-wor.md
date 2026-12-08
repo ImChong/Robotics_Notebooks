@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-08
 arxiv: "2405.15223"
 venue: "arXiv 2024"
 code: https://github.com/thuml/iVideoGPT
@@ -18,6 +18,10 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2405_15223_ivideogpt-interactive-videogpts-are-scal.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+  - ../../sources/repos/thuml-ivideogpt.md
+  - ../../sources/papers/sa-2405-15223-ivideogpt-interactive-videogpts-are-scalable-wor_arxiv_2405_15223.md
+original:
+  - ../../sources/papers/sa-2405-15223-ivideogpt-interactive-videogpts-are-scalable-wor_arxiv_2405_15223.md
 ---
 
 # iVideoGPT
@@ -100,7 +104,38 @@ Interactive VideoGPTs are scalable world models.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 原文核对
+
+表 1 的 BAIR 64×64 预测 FVD 由无动作条件的 75.0 降至有动作条件的 60.8。附录 A.3 的 PSNR、SSIM 与 LPIPS 取每个视频 100 次采样中的最佳结果，FVD 使用全部样本。VP2 滑门任务的接触细节仍受分辨率限制。
+
+[2405.15223v3 PDF](https://arxiv.org/pdf/2405.15223v3) 的方法、表 1、预测与模型式控制实验。iVideoGPT 用上下文帧的高信息量编码和后续帧的紧凑编码降低 token 开销，再自回归生成后续视觉。表 1 的预测结果按三次运行统计。详见[原文归档](../../sources/papers/sa-2405-15223-ivideogpt-interactive-videogpts-are-scalable-wor_arxiv_2405_15223.md)。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as inference/predict.py
+  participant D as npz_parser
+  participant T as 压缩 tokenizer
+  participant M as 视频预测模型
+  U->>D: 读取数据集样本
+  D->>U: 返回输入帧及可选动作
+  U->>T: 编码上下文帧
+  T->>M: 传入视觉和动作条件序列
+  M->>T: 返回生成 token
+  T->>U: 解码保存 rollout
+```
+
+公开入口从 NPZ 生成 rollout。动作条件和无动作权重拥有对应的输入约定。
+
+> 核对依据（2026-12-08）：[`thuml/iVideoGPT@d601d5ca`](https://github.com/thuml/iVideoGPT/tree/d601d5cac9e96c6aa0c17cb37ed6a7c7ca1fb210) 的 [`inference/README.md`](https://github.com/thuml/iVideoGPT/blob/d601d5cac9e96c6aa0c17cb37ed6a7c7ca1fb210/inference/README.md)、[`inference/predict.py`](https://github.com/thuml/iVideoGPT/blob/d601d5cac9e96c6aa0c17cb37ed6a7c7ca1fb210/inference/predict.py)。
+
+## 工程实践
+
+比较动作条件、无动作预测及模型式策略时固定数据与观察帧数。视频质量指标对应特定评测集。
+
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
@@ -113,6 +148,8 @@ Interactive VideoGPTs are scalable world models.
 
 ## 参考来源
 
+- [原文归档](../../sources/papers/sa-2405-15223-ivideogpt-interactive-videogpts-are-scalable-wor_arxiv_2405_15223.md)
+- [官方实现及版本](../../sources/repos/thuml-ivideogpt.md)
 - [`sources/papers/sun_awesome_wm_2405_15223_ivideogpt-interactive-videogpts-are-scal.md`](../../sources/papers/sun_awesome_wm_2405_15223_ivideogpt-interactive-videogpts-are-scal.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_wm_catalog.md`](../../sources/papers/sun_awesome_wm_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-models.md`](../../sources/repos/awesome-world-models.md)

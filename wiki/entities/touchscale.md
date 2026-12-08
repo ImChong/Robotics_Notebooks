@@ -21,7 +21,7 @@ tags:
   - georgia-tech
   - berkeley
 status: complete
-updated: 2026-11-18
+updated: 2026-12-08
 original:
   - ../../sources/papers/touchscale_arxiv_2610_10288.md
 project_id: touchscale-visual-tactile-dataset
@@ -66,6 +66,28 @@ summary: "TouchScale 是统一穿戴式采集流程下的人类视觉-触觉交�
 当前公开仓库的范围与论文全量不同：截至 2026-10-19，Hugging Face 数据卡显示已发布 100 小时、15,324 episodes、929 个任务描述、22 种场景和 905+ 个物体；全量 500 小时仍标记为计划在 2026 年 11 月前发布。下载数据文件需要同意分享联系信息。
 
 论文列出的作者机构包括：得克萨斯农工大学、Google DeepMind、CMU、斯坦福大学、耶鲁大学、微软、Overfit Lab、NVIDIA、利物浦大学、Meta、华盛顿大学、西北大学、索尼、佐治亚理工学院和加州大学伯克利分校。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 录制批次
+  participant S as check_sync
+  participant Q as run_qc
+  participant I as integrity.check
+  participant V as verdict.run_episode
+  U->>S: 提供头戴和手套时间戳
+  S->>U: 报告对齐误差与缺帧
+  U->>Q: 交入待检 episode
+  Q->>I: 核验各流完整性
+  Q->>V: 对通过检查的 episode 逐手判定
+  V->>Q: 返回判定和原因
+```
+
+图覆盖公开的录制后同步检查与触觉质检。
+
+> 核对依据（2026-12-08）：[`phai-lab/touchscale@5bcfd286`](https://github.com/phai-lab/touchscale/tree/5bcfd2862325b14f728cdd8e4e95a2ae72c82b67) 的 [`qc/check_sync.py`](https://github.com/phai-lab/touchscale/blob/5bcfd2862325b14f728cdd8e4e95a2ae72c82b67/qc/check_sync.py)、[`qc/run_qc.py`](https://github.com/phai-lab/touchscale/blob/5bcfd2862325b14f728cdd8e4e95a2ae72c82b67/qc/run_qc.py)、[`qc/touchscale_qc/integrity.py`](https://github.com/phai-lab/touchscale/blob/5bcfd2862325b14f728cdd8e4e95a2ae72c82b67/qc/touchscale_qc/integrity.py)、[`qc/touchscale_qc/verdict.py`](https://github.com/phai-lab/touchscale/blob/5bcfd2862325b14f728cdd8e4e95a2ae72c82b67/qc/touchscale_qc/verdict.py)。
 
 ## 工程实践
 论文没有把人手动作重定向成机器人动作。TouchScale 被用于机器人策略的视觉-触觉 mid-training，之后再用机器人示范做本体相关后训练。作者在四个真实接触丰富操作任务上报告平均成功率从 22.5% 提升至 57.5%。

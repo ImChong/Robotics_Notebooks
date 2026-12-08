@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-08
 arxiv: "2512.08186"
 venue: "ICLR 2026"
 summary: "RCL Awesome WAM 清单收录（VLA）；细节以原文 PDF / 项目页为准。"
@@ -17,6 +17,10 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_2512_08186_ground-slow-move-fast-a-dual-system-foun.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+  - ../../sources/repos/internrobotics-internnav.md
+  - ../../sources/papers/rcl-2512-08186-ground-slow-move-fast-a-dual-system-foundation-m_arxiv_2512_08186.md
+original:
+  - ../../sources/papers/rcl-2512-08186-ground-slow-move-fast-a-dual-system-foundation-m_arxiv_2512_08186.md
 ---
 
 # Ground Slow, Move Fast
@@ -103,19 +107,53 @@ RCL Awesome WAM 清单收录（VLA）；细节以原文 PDF / 项目页为准。
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 原文核对
+
+表 3 的 R2R 未见场景成功率从标准任务 64.3% 降到 Social-VLN 的 37.2%，动态行人碰撞率为 35.4%。附录 A 的第二阶段冻结 QwenVL，仅训练四个轨迹查询及扩散策略，生成 32 个定间隔轨迹点。
+
+[2512.08186v1 PDF](https://arxiv.org/pdf/2512.08186v1) 的§§3–6，表 1–3 与跨本体实验。DualVLN 的慢系统按语言和视觉定位中期像素目标，快扩散策略由显式目标和隐式条件共同指导短期局部轨迹。Social-VLN 另测有动态人的环境。详见[原文归档](../../sources/papers/rcl-2512-08186-ground-slow-move-fast-a-dual-system-foundation-m_arxiv_2512_08186.md)。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 导航调用方
+  participant A as InternVLAN1Agent
+  participant S as System 2 worker
+  participant F as System 1
+  U->>A: 传入观察与导航指令
+  A->>S: 根据刷新条件安排慢推理
+  S->>A: 返回像素目标或潜条件
+  A->>F: 结合实时观测与缓存条件预测
+  F->>A: 返回短时轨迹
+  A->>U: 返回本步动作
+```
+
+图覆盖公开代理的异步双系统推理。不同本体仍需适配底层轨迹执行。
+
+> 核对依据（2026-12-08）：[`InternRobotics/InternNav@7a5c6240`](https://github.com/InternRobotics/InternNav/tree/7a5c62400ac45b313d9b709c740b64191556a242) 的 [`internnav/agent/internvla_n1_agent.py`](https://github.com/InternRobotics/InternNav/blob/7a5c62400ac45b313d9b709c740b64191556a242/internnav/agent/internvla_n1_agent.py)、[`internnav/agent/internvla_n1_agent_realworld.py`](https://github.com/InternRobotics/InternNav/blob/7a5c62400ac45b313d9b709c740b64191556a242/internnav/agent/internvla_n1_agent_realworld.py)。
+
+## 工程实践
+
+评测应区分 VLN-CE、物理本体控制与 Social-VLN。记录慢系统更新频率与紧急避障。
+
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
 
 ## 关联页面
 
+- [相关纵深路线](../../roadmap/depth-navigation.md)
 - 列表实体：[Awesome World-Action Models（RCL）](paper-rcl-wam-robot-learning-control-survey.md)
 - 技术地图：[RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md)
 - 方法/任务：[generative-world-models.md](../methods/generative-world-models.md)、[manipulation.md](../tasks/manipulation.md)
 
 ## 参考来源
 
+- [原文归档](../../sources/papers/rcl-2512-08186-ground-slow-move-fast-a-dual-system-foundation-m_arxiv_2512_08186.md)
+- [官方实现及版本](../../sources/repos/internrobotics-internnav.md)
 - [`sources/papers/rcl_awesome_wam_2512_08186_ground-slow-move-fast-a-dual-system-foun.md`](../../sources/papers/rcl_awesome_wam_2512_08186_ground-slow-move-fast-a-dual-system-foun.md) — 本条目策展摘录
 - [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-action-models-rcl.md`](../../sources/repos/awesome-world-action-models-rcl.md)

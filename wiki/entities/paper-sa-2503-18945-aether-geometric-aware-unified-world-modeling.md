@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-08
 arxiv: "2503.18945"
 venue: "arXiv 2025"
 summary: "Geometric-aware unified world modeling."
@@ -17,6 +17,11 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2503_18945_aether-geometric-aware-unified-world-mod.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+  - ../../sources/repos/openrobotlab-aether.md
+  - ../../sources/papers/sa-2503-18945-aether-geometric-aware-unified-world-modeling_arxiv_2503_18945.md
+  - ../../sources/sites/sa-2503-18945-aether-geometric-aware-unified-world-modeling-project.md
+original:
+  - ../../sources/papers/sa-2503-18945-aether-geometric-aware-unified-world-modeling_arxiv_2503_18945.md
 ---
 
 # Aether
@@ -103,7 +108,37 @@ Geometric-aware unified world modeling.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 原文核对
+
+表 5 中动作条件导航的整体 LPIPS 由无深度训练的 0.3074 降至 0.2659，评测输入是合成场景的起点、终点和相机轨迹。附录 H 记载约 1,250 万原始帧经位姿标注与过滤后保留约 890 万帧。
+
+[2503.18945v3 PDF](https://arxiv.org/pdf/2503.18945v3) 的§§3–7，表 1–2，附录 B–F。Aether 用统一视频、深度和相机 raymap 表示处理重建、行动条件预测和目标条件规划。基准分别比较深度误差、位姿与生成规划。详见[原文归档](../../sources/papers/sa-2503-18945-aether-geometric-aware-unified-world-modeling_arxiv_2503_18945.md)。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as scripts/demo.py
+  participant P as AetherV1PipelineCogVideoX
+  participant D as 条件预处理
+  participant O as 输出目录
+  U->>P: 载入检查点并选择任务
+  P->>D: 处理图像和任务条件
+  D->>P: 返回输入张量
+  P->>U: 返回去噪与解码结果
+  U->>O: 按任务合并窗口并保存
+```
+
+公开 demo 在重建、预测和规划三种任务间切换。各任务对视频、raymap 或目标图有不同要求。
+
+> 核对依据（2026-12-08）：[`OpenRobotLab/Aether@871c6f7e`](https://github.com/OpenRobotLab/Aether/tree/871c6f7ebcd66f3571ed27db5d65264a51d624a3) 的 [`scripts/demo.py`](https://github.com/OpenRobotLab/Aether/blob/871c6f7ebcd66f3571ed27db5d65264a51d624a3/scripts/demo.py)、[`aether/pipelines/aetherv1_pipeline_cogvideox.py`](https://github.com/OpenRobotLab/Aether/blob/871c6f7ebcd66f3571ed27db5d65264a51d624a3/aether/pipelines/aetherv1_pipeline_cogvideox.py)。
+
+## 工程实践
+
+重建深度对齐口径和新视角预测要分别保存，合成到真实视觉结果不能直接推出实体闭环成功。
+
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
@@ -116,6 +151,9 @@ Geometric-aware unified world modeling.
 
 ## 参考来源
 
+- [官方项目页与开放状态](../../sources/sites/sa-2503-18945-aether-geometric-aware-unified-world-modeling-project.md)
+- [原文归档](../../sources/papers/sa-2503-18945-aether-geometric-aware-unified-world-modeling_arxiv_2503_18945.md)
+- [官方实现及版本](../../sources/repos/openrobotlab-aether.md)
 - [`sources/papers/sun_awesome_wm_2503_18945_aether-geometric-aware-unified-world-mod.md`](../../sources/papers/sun_awesome_wm_2503_18945_aether-geometric-aware-unified-world-mod.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_wm_catalog.md`](../../sources/papers/sun_awesome_wm_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-models.md`](../../sources/repos/awesome-world-models.md)

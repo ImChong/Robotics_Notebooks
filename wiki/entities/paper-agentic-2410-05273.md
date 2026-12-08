@@ -7,11 +7,14 @@ tags:
 - vla
 - dual-system
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-08
 project_id: agentic-2410-05273
 arxiv: '2410.05273'
 venue: CoRL 2024
+original:
+  - ../../sources/papers/primary-audit-arxiv-2410.05273v3.md
 sources:
+- ../../sources/papers/primary-audit-arxiv-2410.05273v3.md
 - ../../sources/repos/awesome-agentic-robots-survey-index.md
 related:
 - paper-towards-agentic-robots-survey.md
@@ -58,7 +61,7 @@ summary: HiRT（arXiv:2410.05273，清华×UC Berkeley，CoRL 2024）受认知�
 2. **异步隐空间缓存实现频率与泛化的灵活权衡：** HiRT 不让 VLM 直接自回归吐出离散动作 token，而是将其作为 System 2 抽取时域缓变语义隐向量存入缓冲区，由轻量 System 1 在高频闭环中消费最近一次隐向量，推理频率由 4.1 Hz 提升至 9.8 Hz（甚至在间隔 6 步更新时达 13.42 Hz）。
 3. **验证异步随机采样训练对时间失配的鲁棒性：** 由于低频 VLM 更新与高频执行存在时间差，训练时随机抽取过去观测窗口中的第三视角帧喂给 VLM，使下层策略学会在轻微过时的语义条件下依然结合当前高频图像 context 完成精准控制。
 
-## 核心方法
+## 核心原理与方法
 
 HiRT 将语言条件操控策略 $\pi(a|o,l)$ 分解为慢速理解模块 $F_\theta$ 与快速执行模块 $S_\phi$：
 
@@ -89,6 +92,10 @@ flowchart TD
     BUF -->|Prefix 条件| MAP2
     MAP2 --> ACT["MLP 解码高频低层动作 (9.8 Hz+)"]
 ```
+
+## 工程实践
+
+检查 InstructBLIP 刷新间隔、图像上下文和轻量策略的推理耗时，不要把模型频率当机械臂闭环带宽。表 2 的时间是在相同场景完成准静态任务的参考时间，移动物体口径只用于成功率。
 
 ## 实验与评测
 
@@ -158,5 +165,11 @@ HiRT 验证了「低频 VLM 提取视觉-语言融合隐特征 + 异步缓存 + 
 
 ## 参考来源
 
+- [固定版论文全文核对](../../sources/papers/primary-audit-arxiv-2410.05273v3.md)
+
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2410.05273v3 原文](https://arxiv.org/abs/2410.05273)
+
+## 推荐继续阅读
+
+- [版本固定 PDF](https://arxiv.org/pdf/2410.05273v3)：正文 §1–5 与附录 A（实现、实验设计与异步训练消融）。

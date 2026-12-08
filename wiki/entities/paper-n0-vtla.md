@@ -2,7 +2,8 @@
 type: entity
 tags: [paper, neoteai, fudan, vtla, tactile, latent-tokens, offline-rl, flow-matching, contact-rich, vla]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-08
+arxiv: "2607.23782"
 venue: "Technical Report"
 code: "https://github.com/neoteai/N0-VTLA"
 related:
@@ -15,21 +16,24 @@ related:
   - ./paper-taco-tactile-wm-vla-posttrain.md
   - ./paper-vt-wam-visuotactile-contact-rich.md
   - ../concepts/safe-real-world-rl-fine-tuning.md
+original:
+  - ../../sources/papers/primary-audit-arxiv-2607.23782v1.md
 sources:
+  - ../../sources/papers/primary-audit-arxiv-2607.23782v1.md
   - ../../sources/papers/n0_vtla.md
   - ../../sources/sites/research-neoteai-com.md
   - ../../sources/repos/n0-vtla.md
-summary: "𝒩₀-VTLA（2026-07-25，NeoteAI×复旦 TEAI）：预测未来动作块的潜空间触觉 token 条件 flow-matching 动作专家；ALTER 离线 advantage；NeoReal 九任务均 47.2%（π₀.₅ 29.4%）。模型代码/权重待 2026-07-31。"
+summary: "𝒩₀-VTLA（2026-07-25，NeoteAI×复旦 TEAI）：预测未来动作块的潜空间触觉 token 条件 flow-matching 动作专家；ALTER 离线 advantage；NeoReal 九任务均 47.2%（π₀.₅ 29.4%）。已有后训练工具、推理服务和基础权重。"
 ---
 
 # 𝒩₀-VTLA（Latent Tactile Tokens · Vision-Tactile-Language-Action）
 
-**𝒩₀-VTLA**（*Scaling Vision-Tactile-Language-Action Model with Latent Tactile Tokens*，[项目页](https://research.neoteai.com/n0-vtla/)，[技术报告 PDF](https://research.neoteai.com/assets/n0-vtla-report.pdf)）是 [NeoteAI](./neoteai.md) × 复旦 TEAI 在 [𝒩₀-Foundation](./paper-n0-foundation.md) / NeoData 上预训练的 **VTLA**：不把触觉当额外相机，而是 **预测下一动作块将造成的触觉变化 latent**，再条件 flow-matching 动作专家；部署语料侧用 **ALTER** 做 advantage 条件离线 RL。
+**𝒩₀-VTLA**（*Scaling Vision-Tactile-Language-Action Model with Latent Tactile Tokens*，[项目页](https://research.neoteai.com/n0-vtla/)，[技术报告 PDF](https://arxiv.org/pdf/2607.23782v1)）是 [NeoteAI](./neoteai.md) × 复旦 TEAI 在 [𝒩₀-Foundation](./paper-n0-foundation.md) / NeoData 上预训练的 **VTLA**：不把触觉当额外相机，而是 **预测下一动作块将造成的触觉变化 latent**，再条件 flow-matching 动作专家；部署语料侧用 **ALTER** 做 advantage 条件离线 RL。
 
 | 机构 | 新智具身智能（NeoteAI）；复旦 TEAI |
 |------|-----------------------------------|
 | 日期 | 2026-07-25 |
-| 开源 | **待发布代码/权重**（Roadmap: By July 31, 2026；仓为占位） |
+| 开源 | [后训练与推理源码](https://github.com/neoteai/N0-VTLA/tree/5146e06499099fb14fcc44afdf037b6eeeeaeb89)、[基础权重](https://huggingface.co/NeoteAI/n0-vtla-base)；权重遵循 Gemma 条款 |
 
 ## 一句话定义
 
@@ -99,7 +103,24 @@ flowchart TB
 
 ## 源码运行时序图
 
-**不适用（截至 2026-07-26）。** [neoteai/N0-VTLA](https://github.com/neoteai/N0-VTLA) 仅 README / diagrams；模型代码、预训练权重、后训练配方与 checkpoint 均标为 **By July 31, 2026**。项目页 Code/Checkpoints 链到同一占位仓。
+按 [固定提交](https://github.com/neoteai/N0-VTLA/tree/5146e06499099fb14fcc44afdf037b6eeeeaeb89) 静态核对 `scripts/serve_policy.py`、`n0vtla/serving/websocket_policy_server.py` 与 `n0vtla/models_pytorch/n0vtla_policy.py`。默认动作块 50 步；部署说明建议按训练所用的重规划节奏执行。
+
+```mermaid
+sequenceDiagram
+    participant C as 机器人侧客户端
+    participant S as WebSocket 推理服务
+    participant P as N0 VTLA 预测器与动作专家
+    S->>P: 加载策略配置与检查点
+    C->>S: 发送规范化接口的观察字段
+    S->>P: infer 后调用 sample_actions
+    P->>P: 编码视觉语言前缀并缓存
+    P->>P: 从当前触觉预测潜变量并注入动作专家
+    loop 流匹配积分
+        P->>P: 复用前缀缓存，更新动作块
+    end
+    P-->>S: 返回动作块
+    S-->>C: 返回动作和推理计时
+```
 
 ## 工程实践
 
@@ -123,13 +144,13 @@ flowchart TB
 
 ## 结论
 
-**𝒩₀-VTLA 把触觉从「多一路观测」改成「动作生成内部的未来接触估计」，并用 ALTER 让固定部署语料继续涨点；数字有吸引力，但入库日仍无法本地跑通训练栈。**
+**𝒩₀-VTLA 把触觉从「多一路观测」改成「动作生成内部的未来接触估计」，并用 ALTER 让固定部署语料继续涨点；报告给出对照，公开源码与权重可作为后续复现入口。**
 
 1. **方法真影响**：预测 latent 接触 + 三阶段迫使动作专家消费它。  
 2. **ALTER 是次主轴**：同 ALTER 下仍领先 π₀.₅，说明预训练触觉底座有留存优势。  
 3. **Board Insertion 等从 0→25%** 显示接触歧义任务收益最大。  
 4. **不要把当前触觉直接拼进 VL 前缀**——与作者设计相反。  
-5. **复现卡点**：等 7/31 代码与权重；当前只能消化报告与 OpenNeoData。  
+5. **复现边界**：已公开源码与基础权重；首先确认训练配置、观察键、触觉槽位与掩码，对齐部署环境。
 6. **和 TACO 对照**：ALTER 偏 advantage 条件；TACO 偏生成纠错片段——可组合而非互斥。
 
 ## 与其他工作对比
@@ -142,7 +163,7 @@ flowchart TB
 
 ## 局限与风险
 
-- 官方实现未落地；结果以项目页/报告为准，独立复现前勿当产线基线。  
+- 官方发布提供基础权重、后训练与推理，不代表报告所有训练数据和任务检查点均可下载；本次未运行模型。
 - 依赖视触觉硬件与零接触基线协议。  
 - Offline RL 对分段与事件检测质量敏感；错误边界会污染 advantage。  
 - 与 OmniVTLA 等名称相近工作勿混淆（不同机构/配方）。
@@ -156,6 +177,8 @@ flowchart TB
 
 ## 参考来源
 
+- [固定版论文全文核对](../../sources/papers/primary-audit-arxiv-2607.23782v1.md)
+
 - [sources/papers/n0_vtla.md](../../sources/papers/n0_vtla.md)
 - [sources/sites/research-neoteai-com.md](../../sources/sites/research-neoteai-com.md)
 - [sources/repos/n0-vtla.md](../../sources/repos/n0-vtla.md)
@@ -163,5 +186,5 @@ flowchart TB
 ## 推荐继续阅读
 
 - [项目页](https://research.neoteai.com/n0-vtla/)
-- [技术报告 PDF](https://research.neoteai.com/assets/n0-vtla-report.pdf)
+- [技术报告 PDF](https://arxiv.org/pdf/2607.23782v1)
 - [𝒩₀-TWAM（同栈 WAM）](./paper-n0-twam.md)

@@ -159,6 +159,7 @@ flowchart LR
 - 把学习型局部策略接到 Stage 2 的全局规划下，跑长距离混合任务
 
 ### 推荐读什么
+- [On Evaluation of Embodied Navigation Agents](../wiki/entities/paper-rcl-1807-06757-on-evaluation-of-embodied-navigation-agents.md) — 明确 PointGoal 等目标规格、测地距离和 SPL 的报告口径。
 - [分层四足导航栈](../wiki/concepts/hierarchical-quadruped-navigation-stack.md) 与 [HiPAN](../wiki/methods/hipan.md)
 - [NoMaD](../wiki/entities/paper-notebook-nomad-goal-masked-diffusion-policies-for-navigat.md)、[NavDP](../wiki/entities/paper-notebook-navdp-learning-sim-to-real-navigation-diffusion.md) 与 [OccPlanner](../wiki/entities/paper-occplanner-2608-14160.md) — 从目标条件扩散策略到占据条件 PixelGoal 规划
 - [DriveSTA（驾驶域多候选规划）](../wiki/entities/paper-drivesta.md) — Stage 3 跨域对照：离线轨迹备选评分 + JEPA 时序精修；NAVSIM/HUGSIM 公路驾驶基准不等同于室内机器人导航，论文原文与附录已核对。
@@ -201,6 +202,8 @@ flowchart LR
 - 按四范式路径挑一条复现（推荐从模块化 VLFM 一系入手），记录每步的工程坑
 
 ### 推荐读什么
+- [DualVLN：慢像素目标与快扩散动作](../wiki/entities/paper-rcl-2512-08186-ground-slow-move-fast-a-dual-system-foundation-m.md) — 对照离散单步导航、物理控制与动态障碍评测。
+- [StreamVLN：流式视觉与语言导航](../wiki/entities/paper-rcl-2507-05240-streamvln-streaming-vision-and-language-navigati.md) — 对照上下文保留与每步推理时延，复查 Habitat 验证输入。
 - [LightNav-0.5](../wiki/entities/lightnav-0-5.md) — 对照程序化场景扩展、全景与针孔输入，以及公开航点服务和不可复现的自建评测边界。
 - [视觉–语言导航（VLN）任务页](../wiki/tasks/vision-language-navigation.md) — 主线索引页
 - [零样本目标导航（Zero-Shot Object Navigation）](../wiki/tasks/zero-shot-object-navigation.md) — VLM 语义推理、Frontier 探索与无需任务训练的开放词汇导航主线

@@ -216,6 +216,7 @@ flowchart LR
 - **密集机群与复杂障碍人群中的连续运动优化**：从差速小车视觉编队入门出发，进阶到 `SRL-MPC`（多边形精确几何 + 二阶高阶 HOCBF-MPC）、面向人形人群混行重定位的扩展社会力 MPC-CBF，直到无 GPS 竹林 10 机高速穿越的 [MINCO 时空优化集群](../wiki/entities/paper-swarm-micro-flying-robots-in-the-wild.md) 与开源 [EGO-Planner Swarm](../wiki/entities/ego-planner-swarm.md)
 
 ### 推荐读什么
+- [RoCo：多机器人对话与路径验证](../wiki/entities/paper-agentic-2307-04738.md) — 观察对话分工如何经可达性、IK 和碰撞检验转成协作动作。
 - **神经符号与 LLM 多机任务规划**：
   - [NSDL（多机器人任务规划的神经符号分工）](../wiki/entities/paper-nsdl-multirobot-2611-16671.md) — VLM 现场草案 + 符号求解器补全协作依赖
   - [分层 LLM + Fast Downward PDDL 规划（ICRA 2026）](../wiki/entities/paper-agentic-2602-21670.md) — TextGrad 闭环纠错与类 MAML 元提示

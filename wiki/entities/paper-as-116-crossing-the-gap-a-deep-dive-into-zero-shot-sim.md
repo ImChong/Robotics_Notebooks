@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-08
 venue: "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)"
 summary: "在严格限制人工调参的条件下实机评测零样本动力学 Sim2Real 方法，发现向刚体方程注入随机广义力（RFI）仅需 7–13 个参数与数小时整定即可达到甚至超越 56–67 维域随机化与在线系统辨识方法（UPOSI/EPI）。"
 related:
@@ -16,6 +16,12 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_noarxiv_116_crossing-the-gap-a-deep-dive-into-zero-s.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+  - ../../sources/repos/eugval-sim2real-dynamics-simulation.md
+  - ../../sources/papers/as-116-crossing-the-gap-a-deep-dive-into-zero-shot-sim_arxiv_2008_06686.md
+  - ../../sources/sites/as-116-crossing-the-gap-a-deep-dive-into-zero-shot-sim-project.md
+arxiv: "2008.06686"
+original:
+  - ../../sources/papers/as-116-crossing-the-gap-a-deep-dive-into-zero-shot-sim_arxiv_2008_06686.md
 ---
 
 # Crossing the gap
@@ -126,6 +132,38 @@ flowchart TD
 - **警惕“参数越多越强”的错觉**：理论上覆盖更全面的 `RFI+` 在 Pushing（0.38 vs 0.81）与 Sliding（0.0 vs 0.14）上反而因未充分精调而弱于纯粹 `RFI`；增加参数维度往往会成倍放大调参难度。
 - **接触敏锐任务边界**：对极依赖精准摩擦力与倾斜角控制的 Sliding 任务，所有零样本方法真机表现均较弱（最高仅 0.14），需结合少量真机适应或更高频控制。
 
+## 原文核对
+
+RFI 保守策略真实 reaching、pushing、sliding 分别为 86%、81%、14%。滑动掉落率 57%，RFI+ 降至 14% 但成功率为 0%。结论取决于任务和指标，零样本策略训练仍使用真机轨迹来校准随机化范围。
+
+[2008.06686v1 PDF](https://arxiv.org/pdf/2008.06686v1) 的§§III–VI，表 I–II。作者将 reaching、pushing、sliding 分开测量，并比较在线动力学辨识、随机化和简单噪声策略。辨识从有限状态动作序列出发，可能出现多组参数对应近似行为。详见[原文归档](../../sources/papers/as-116-crossing-the-gap-a-deep-dive-into-zero-shot-sim_arxiv_2008_06686.md)。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as reaching_test.py
+  participant N as network_loading
+  participant P as 策略
+  participant E as 环境
+  U->>N: 按算法装载模型
+  N->>U: 返回推理策略
+  E->>U: 返回初始观测
+  U->>P: 查询当前状态的动作
+  P->>U: 返回动作
+  U->>E: 执行 step
+  E->>U: 返回观测奖励和结束信号
+```
+
+图覆盖公开的 reaching 测试。真机分支依赖作者的硬件和 ROS 接口。
+
+> 核对依据（2026-12-08）：[`eugval/sim2real_dynamics_simulation@2ed17580`](https://github.com/eugval/sim2real_dynamics_simulation/tree/2ed175803faa38792f6becc2dc91f44ae71ed9c2) 的 [`sim2real-policies/sim2real_policies/after_training_tests/reaching_test.py`](https://github.com/eugval/sim2real_dynamics_simulation/blob/2ed175803faa38792f6becc2dc91f44ae71ed9c2/sim2real-policies/sim2real_policies/after_training_tests/reaching_test.py)、[`sim2real-policies/sim2real_policies/after_training_tests/network_loading.py`](https://github.com/eugval/sim2real_dynamics_simulation/blob/2ed175803faa38792f6becc2dc91f44ae71ed9c2/sim2real-policies/sim2real_policies/after_training_tests/network_loading.py)。
+
+## 工程实践
+
+记录标定、训练随机化和真机干预次数。不同任务需保留自己的名义参数与真实成功口径。
+
 ## 常见误区或局限
 
 1. **误区：RFI 也能学会针对不同真实物理参数的自适应行为**：原文明确指出 RFI 并未改变底层仿真质量/摩擦或赋予策略在线识别能力，它只是通过随机力扰动让策略访问更广的状态空间从而覆盖真机分布。
@@ -140,6 +178,9 @@ flowchart TD
 
 ## 参考来源
 
+- [官方项目页与开放状态](../../sources/sites/as-116-crossing-the-gap-a-deep-dive-into-zero-shot-sim-project.md)
+- [原文归档](../../sources/papers/as-116-crossing-the-gap-a-deep-dive-into-zero-shot-sim_arxiv_2008_06686.md)
+- [官方实现及版本](../../sources/repos/eugval-sim2real-dynamics-simulation.md)
 - [`sources/papers/lc_awesome_sim2real_noarxiv_116_crossing-the-gap-a-deep-dive-into-zero-s.md`](../../sources/papers/lc_awesome_sim2real_noarxiv_116_crossing-the-gap-a-deep-dive-into-zero-s.md) — 本条目策展摘录
 - [`sources/papers/lc_awesome_sim2real_catalog.md`](../../sources/papers/lc_awesome_sim2real_catalog.md) — 列表总表
 - [`sources/repos/awesome-sim2real.md`](../../sources/repos/awesome-sim2real.md)

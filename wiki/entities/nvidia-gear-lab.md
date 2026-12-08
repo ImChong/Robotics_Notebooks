@@ -2,7 +2,7 @@
 type: entity
 tags: [nvidia, research-lab, embodied-ai, foundation-models, humanoid, vla, simulation, gear]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-08
 related:
   - ../methods/aspire.md
   - ../methods/egoscale.md
@@ -19,7 +19,10 @@ related:
   - ../queries/real-robot-policy-autoresearch-harness.md
   - ./paper-vesta-generalist-embodied-reasoning.md
   - ./paper-simfoundry-real2sim-scene-generation.md
+original:
+  - ../../sources/sites/nvidia-gear-lab-primary-audit-20261208.md
 sources:
+  - ../../sources/sites/nvidia-gear-lab-primary-audit-20261208.md
   - ../../sources/sites/nvidia-research-gear-lab.md
 summary: "NVIDIA GEAR（Generalist Embodied Agent Research）由 Jim Fan 与 Yuke Zhu 领导，公开使命是构建虚拟与物理世界的具身智能体基础模型；研究议程覆盖多模态基础模型、通用人形机器人、Foundation Agents 与仿真合成数据，并发布 GR00T、SONIC、EgoScale、ENPIRE 等代表性工作。"
 ---
@@ -27,6 +30,10 @@ summary: "NVIDIA GEAR（Generalist Embodied Agent Research）由 Jim Fan 与 Yuk
 # NVIDIA GEAR Lab（Generalist Embodied Agent Research）
 
 **GEAR** 是 NVIDIA Research 下的 **具身智能基础研究组**（门户：<https://research.nvidia.com/labs/gear/>），由 **[Linxi "Jim" Fan](./jim-fan.md)** 与 **Yuke Zhu** 领导。公开 slogan 为 *Building Generally Capable Agents in Many Worlds, Virtual and Real*——强调在 **仿真与真机** 两侧同时推进 **通才（generalist）** 具身能力，而非孤立优化单任务 specialist。
+
+## 一句话定义
+
+NVIDIA Research 的 GEAR 实验室研究虚拟与物理环境中的具身通才；本页索引实验室与公开项目，不把各项目当成一个统一的部署栈。
 
 ## 英文缩写速查
 
@@ -45,7 +52,7 @@ summary: "NVIDIA GEAR（Generalist Embodied Agent Research）由 Jim Fan 与 Yuk
 - **「通才」叙事一致：** 主页四议程把 **规划/世界模型、机器人本体、游戏/仿真 agent、合成数据** 放在同一研究组——便于理解为何 GR00T、SONIC、EgoScale 等看似异质的工作 **共享工程栈与作者网络**（如 [Zhengyi Luo](./zhengyi-luo.md)、[Tairan He](./tairan-he.md)）。
 - **与本库分层对齐：** GEAR 产出常对应知识库 **方法页（methods）+ 实体页（entities）+ 任务页（tasks）** 的交叉区：例如 SONIC → 低层 WBC；GR00T → VLA；EgoScale → manipulation 数据 scaling；ENPIRE → 真机策略开发 harness。
 
-## 研究议程（主页四支柱）
+## 核心机制：研究议程（主页四支柱）
 
 ```mermaid
 flowchart TB
@@ -128,6 +135,10 @@ sequenceDiagram
 - **模块边界**：`scripts/pipeline/A_reconstruction/run.sh`、`B_augmentation/run.sh` 与 `C_application/run.sh` 均经 `simfoundry.pipeline.orchestrator.run_pipeline` 调度具体阶段脚本；交互编辑入口另见 `scripts/interactive/run_editor.sh`（`interactive_scene_editor.py`）。
 - **核查源码文件**：`README.md`、`scripts/pipeline/run.sh`、`scripts/pipeline/A_reconstruction/run.sh`、`scripts/pipeline/A_reconstruction/run_reconstruction.py`、`scripts/pipeline/B_augmentation/run.sh`、`scripts/pipeline/B_augmentation/run_augmentation.py`、`scripts/pipeline/C_application/run.sh`、`scripts/pipeline/C_application/run_application.py`。
 
+## 工程实践
+
+按任务选择证据：人形基础模型看 GR00T 的本体接口与训练配置，低层运动回传看 SONIC，第一视角人类数据扩展看 EgoScale。判断可复现性要分别核对论文、目标平台、代码、权重和评测记录；有实验室主页或演示不等于有可下载的部署产物。
+
 ## 常见误区或局限
 
 - **GEAR ≠ 全部 NVIDIA 机器人产品：** Isaac Sim/Lab、Omniverse、Physical AI Learning 等属 **更广 NVIDIA 生态**；GEAR 聚焦 **研究组论文与开源模型**（见 [NVIDIA Physical AI Learning](./nvidia-physical-ai-learning.md) 对照）。
@@ -153,6 +164,8 @@ sequenceDiagram
 - Isaac-GR00T：<https://github.com/NVIDIA/Isaac-GR00T>
 
 ## 参考来源
+
+- [一手资料核对记录](../../sources/sites/nvidia-gear-lab-primary-audit-20261208.md)
 
 - [nvidia-research-gear-lab.md](../../sources/sites/nvidia-research-gear-lab.md) — GEAR 主页与项目索引策展
 - [nvidia-research-egoscale.md](../../sources/sites/nvidia-research-egoscale.md) — EgoScale 子站

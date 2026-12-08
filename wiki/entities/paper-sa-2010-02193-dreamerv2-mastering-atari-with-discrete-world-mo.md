@@ -2,31 +2,37 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-08
 arxiv: "2010.02193"
-venue: "arXiv 2020"
+venue: "ICLR 2021"
 code: https://github.com/danijar/dreamerv2
 summary: "Masters Atari with discrete world models."
 related:
+  - ./paper-dreamer-latent-imagination.md
+  - ../overview/rcl-awesome-wam-technology-map.md
   - ../entities/awesome-world-models.md
   - ../overview/sun-awesome-wm-technology-map.md
   - ../methods/generative-world-models.md
   - ../methods/model-based-rl.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+original:
+  - ../../sources/papers/dreamerv2_arxiv_2010_02193_v4.md
 sources:
+  - ../../sources/papers/dreamerv2_arxiv_2010_02193_v4.md
+  - ../../sources/papers/rcl_awesome_wam_ref_e1815cc67e6f9fc2bb7e_mastering-atari-with-discrete-world-mode.md
   - ../../sources/papers/sun_awesome_wm_2010_02193_dreamerv2-mastering-atari-with-discrete.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
 ---
 
-# DreamerV2
+# DreamerV2: Mastering Atari with Discrete World Models / 用离散世界模型掌握 Atari
 
-**DreamerV2: Mastering Atari with Discrete World Models** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 234/571** 篇，分组 **71 Classic Series**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+**DreamerV2: Mastering Atari with Discrete World Models** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 234/571** 篇，分组 **71 Classic Series**。本页为同一论文的统一详情节点，并保留 RCL Awesome WAM Foundational work 第 164 项入口。
 
 ## 一句话定义
 
-Masters Atari with discrete world models.
+以分类潜变量和 KL 平衡训练离散 RSSM，使用想象轨迹训练 Actor-Critic，在 Atari 图像环境中评估。
 
 ## 英文缩写速查
 
@@ -39,7 +45,7 @@ Masters Atari with discrete world models.
 
 ## 为什么重要
 
-- Masters Atari with discrete world models.
+- 把潜在想象从较简单的视觉控制推进到 Atari 55 游戏，并区分离散动作与连续动作中的策略梯度路径。
 - 想横向对照同一分组的其他工作，可以从 [Awesome World Models 技术地图](../overview/sun-awesome-wm-technology-map.md) 逐条展开。
 - 顺着列表实体 [Awesome World Models](../entities/awesome-world-models.md) 与下方关联的方法 / 任务页，可以接回对应的学习主线。
 
@@ -69,38 +75,49 @@ flowchart TD
 | 论文 | <https://arxiv.org/abs/2010.02193> |
 | 代码/项目 | <https://github.com/danijar/dreamerv2> |
 
-## 核心机制（归纳）
+## 核心机制
 
-### 策展导读要点
+- **世界模型（§2.1）**：GRU 确定性状态加 32 组、每组 32 类的随机状态；前向用 one-hot 分类采样，世界模型训练反向采用直通梯度。联合预测图像、奖励和折扣。
+- **KL 平衡（§2.1）**：双项分别停止后验或先验梯度，α=0.8，使先验更积极拟合看过观测的后验，避免仅通过提高后验熵减小差异。
+- **行为学习（§2.2、附录 D）**：从经验后验起点展开 H=15 的潜在轨迹，critic 用 λ-return，Atari actor 用 REINFORCE 与熵正则；连续像素 Humanoid 的附录实验改用动力学反传。
 
-Masters Atari with discrete world models.
+## 工程实践
 
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
+[官方 train.py](https://github.com/danijar/dreamerv2/blob/07d906e9c4322c6fc2cd6ed23e247ccd6b7c8c41/dreamerv2/train.py) 将训练环境步注册为回放写入与学习回调；[agent.py](https://github.com/danijar/dreamerv2/blob/07d906e9c4322c6fc2cd6ed23e247ccd6b7c8c41/dreamerv2/agent.py) 中世界模型和行为更新分别执行。作者报告在单 V100、单环境实例上用不到十天完成 2 亿环境步；约 4680 亿潜状态是模型内部想象，不是额外环境交互。
+
+```mermaid
+sequenceDiagram
+  participant D as train_driver
+  participant R as train_replay
+  participant A as Agent
+  participant W as WorldModel
+  participant B as ActorCritic
+  D->>R: on_step 保存经验
+  D->>A: 学习回调取经验批次
+  A->>W: train 更新模型并返回后验
+  A->>B: train 更新行为
+  B->>W: imagine 从后验展开先验轨迹
+  W-->>B: 潜状态与折扣
+  B->>B: 更新 actor 与 critic
+  D->>A: policy 获取下一步动作
+```
 
 ## 评测与指标
 
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://arxiv.org/abs/2010.02193) 为准。
-- 横向对照请回到 [技术地图](../overview/sun-awesome-wm-technology-map.md) 同分组条目。
+表 1 比较 55 款 Atari、2 亿环境步、sticky actions；DreamerV2 的玩家归一化中位数 2.15、裁剪纪录均值 0.28，IQN 为 1.29 与 0.21。表 2 使用稍早版，离散 vs 高斯 42/8/5，KL 平衡 vs 普通 KL 44/6/5（胜/负/平）。附录 A 是 21 维连续动作的像素仿真，不是真机。
 
 ## 与其他工作对比
 
-- 本页 **不做** 与具体基线的逐项数值对比；同分组的横向对照请回到 [技术地图](../overview/sun-awesome-wm-technology-map.md) 的 **71 Classic Series** 分组逐条展开。
-- 如果站内已经有这篇的深读页（含机构、实验表与源码运行时序图），请以那一页为准；本页只保留清单要点。
-- 与清单内相邻条目孰优孰劣，本页不下结论：Awesome Highlights 可能滞后于论文最新版本，差异应以各自原文的问题设定与评测口径为准。
+- [DreamerV1](./paper-dreamer-latent-imagination.md) 的随机状态是对角高斯，连续控制使用解析价值梯度穿过可微模型；DreamerV2 的 Atari 配方将潜变量换为离散类别，并在策略侧采用 REINFORCE。这不是只把 V1 换到一个游戏环境。
+- 相比表 1 的 Dopamine IQN／Rainbow，DreamerV2 在四种汇总指标上都更高；不等于每个游戏领先，更不等于超越人类世界纪录。
+
+## 局限
+
+聚合结果对归一化、裁剪和离群游戏敏感，消融不得与表 1 完整设置直接拼表；作者以 Video Pinball 的单像素球说明重建表征可能漏掉任务关键线索。实验为图像 Atari 和像素仿真，不能代替机器人真机复现。
 
 ## 结论
 
-**这一页能给你的是「DreamerV2」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
-
-- 可确证的只有清单坐标：分组 **71 Classic Series**，以及 Highlights 点出的问题设定；本页不自行推导新结论。
-- 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
-- 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
-
-## 常见误区
-
-1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
-2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+离散潜在想象能在同一 Atari 协议下超越表 1 的单 GPU 基线；部署选型还需区分真实互动预算、动作空间和想象模型偏差。
 
 ## 关联页面
 
@@ -110,11 +127,14 @@ Masters Atari with discrete world models.
 
 ## 参考来源
 
+- [作者原文与固定源码核对](../../sources/papers/dreamerv2_arxiv_2010_02193_v4.md)
+- [RCL 策展来源](../../sources/papers/rcl_awesome_wam_ref_e1815cc67e6f9fc2bb7e_mastering-atari-with-discrete-world-mode.md)；继续查阅 [RCL 技术地图](../overview/rcl-awesome-wam-technology-map.md)。
+
 - [`sources/papers/sun_awesome_wm_2010_02193_dreamerv2-mastering-atari-with-discrete.md`](../../sources/papers/sun_awesome_wm_2010_02193_dreamerv2-mastering-atari-with-discrete.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_wm_catalog.md`](../../sources/papers/sun_awesome_wm_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-models.md`](../../sources/repos/awesome-world-models.md)
 - 论文：<https://arxiv.org/abs/2010.02193>
-- [arXiv PDF](https://arxiv.org/pdf/2010.02193)：已通读方法部分（实验与附录以略读为准）：§1 引言、§2 DreamerV2（§2.1 世界模型学习、§2.2 行为学习）、§3 实验开头。
+- [arXiv v4 PDF](https://arxiv.org/pdf/2010.02193v4)
 
 ## 推荐继续阅读
 

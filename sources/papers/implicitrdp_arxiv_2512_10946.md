@@ -12,6 +12,9 @@
 - **代码：** <https://github.com/Chen-Wendi/ImplicitRDP>
 - **入库日期：** 2026-10-05
 
+- **通读：** 已完成
+- **核对范围：** 通读 arXiv:2512.10946v2 PDF 正文 §§I–V、算法 1、图 1–7 图注与表 I–IV。
+
 ## 论文要点
 
 1. **问题：** 视觉提供稠密空间但低频的全局上下文，力传感反映快速局部接触状态；强行同频融合会损失时间角色。RDP 通过显式慢快两级解耦，但快层会受 latent 信息瓶颈和慢层错误约束。
@@ -28,3 +31,10 @@
 - [RDP 前作实体页](../../wiki/entities/paper-sa-2503-02881-reactive-diffusion-policy-slow-fast-visual-tacti.md)
 - [项目页归档](../sites/implicit-rdp-github-io.md)
 - [代码仓归档](../repos/implicitrdp.md)
+
+## 原文核对
+
+- 与旧归档相比，v2 的表 I 还评测了插孔。20 次中 DP 成功 0 次、RDP 5 次、ImplicitRDP 8 次。论文条件为孔径约 1 mm 余量，慢环 0.6 s 刷新，快环 10 Hz。快速反应的收益和绝对成功率需要分别解读。
+- SSL 用因果注意力保留视觉与力的速率差，VRR 用合规关系把力表征锚定到动作相关量。翻盒与拨开关各 20 次，完整方法分别 18/20。
+- 对应条目：[ImplicitRDP：端到端视觉–力扩散策略](../../wiki/entities/paper-implicitrdp-visual-force-diffusion-policy.md)
+- 源码运行入口：[implicitrdp](../repos/implicitrdp.md)。

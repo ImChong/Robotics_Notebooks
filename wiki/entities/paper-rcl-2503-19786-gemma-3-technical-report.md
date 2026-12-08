@@ -2,10 +2,10 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-08
 arxiv: "2503.19786"
 venue: "2025"
-summary: "RCL Awesome WAM 清单收录（Components of WAMs）；细节以原文 PDF / 项目页为准。"
+summary: "Gemma 3 的文本与图文模型、混合注意力、视觉编码和部署边界；属于上游模型组件，不是机器人控制策略。"
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -13,7 +13,10 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+original:
+  - ../../sources/papers/gemma-3-v1-primary-audit.md
 sources:
+  - ../../sources/papers/gemma-3-v1-primary-audit.md
   - ../../sources/papers/rcl_awesome_wam_2503_19786_gemma-3-technical-report.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
@@ -70,17 +73,11 @@ flowchart TD
 
 ## 核心机制（归纳）
 
-### 策展导读要点
-
-RCL Awesome WAM 清单收录（Components of WAMs）；细节以原文 PDF / 项目页为准。
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
+图文变体共享冻结的 SigLIP 视觉编码器，单张常规输入压缩为 256 个视觉 token，再被放进解码器上下文。局部滑窗和全局注意力按 5:1 交错。
 
 ## 评测与指标
 
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://arxiv.org/abs/2503.19786) 为准。
-- 横向对照请回到 [技术地图](../overview/rcl-awesome-wam-technology-map.md) 同分组条目。
+1B 为 32K 文本上下文，4B/12B/27B 为 128K 图文变体。附表 15 中 27B IT 的 RULER 128K 分数为 66.0，27B PT 为 72.9；这衡量上下文检索，不是动作执行。
 
 ## 与其他工作对比
 
@@ -90,16 +87,19 @@ RCL Awesome WAM 清单收录（Components of WAMs）；细节以原文 PDF / 项
 
 ## 结论
 
-**这一页能给你的是「Gemma 3 Technical Report」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
-
-- 可确证的只有清单坐标：分组 **Components of WAMs**，以及 Contribution 点出的问题设定；本页不自行推导新结论。
-- 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
-- 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
+Gemma 3 可作为图文理解与任务编排骨干；实际控制需要动作生成、规划与反馈链，不能从语言榜单推断。
 
 ## 常见误区
 
-1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
-2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+128K 是支持的上下文上限，不保证等长文本中的鲁棒检索。
+
+## 工程实践
+
+选择 1B 或多模态变体前先核对输入模态、上下文上限与视觉 token 预算。长图像可测试 Pan & Scan；图块更多时要同时记录额外开销。可先对同一检查点做端侧延迟和长文本验证，再接入机器人上层。
+
+## 局限
+
+技术报告评测是语言、视觉与上下文任务：Gemma 3 不直接输出机器人关节动作，报告不证明闭环操作性能或真机部署安全。
 
 ## 关联页面
 
@@ -109,12 +109,13 @@ RCL Awesome WAM 清单收录（Components of WAMs）；细节以原文 PDF / 项
 
 ## 参考来源
 
+- [固定版本与原文核对记录](../../sources/papers/gemma-3-v1-primary-audit.md)
+
 - [`sources/papers/rcl_awesome_wam_2503_19786_gemma-3-technical-report.md`](../../sources/papers/rcl_awesome_wam_2503_19786_gemma-3-technical-report.md) — 本条目策展摘录
 - [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-action-models-rcl.md`](../../sources/repos/awesome-world-action-models-rcl.md)
 - [`docs/PAPERS.md`](https://github.com/RCL-Robotics/Awesome-World-Action-Models/blob/main/docs/PAPERS.md) — 上游论文目录
 - 论文：<https://arxiv.org/abs/2503.19786>
-- [arXiv PDF](https://arxiv.org/pdf/2503.19786)：已通读方法部分（实验与附录以略读为准）：§1、§2（架构、视觉模态、预训练、QAT）、§3（指令微调）、§5.3–§5.5（略读）
 
 ## 推荐继续阅读
 

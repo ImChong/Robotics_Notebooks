@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, nvidia, 3d-generation, shape-completion, point-cloud, multi-view, occlusion, eccv, hunyuan3d, spatial-intelligence]
 status: complete
-updated: 2026-10-31
+updated: 2026-12-08
 arxiv: "2607.20660"
 venue: ECCV 2026
 related:
@@ -14,15 +14,18 @@ related:
   - ./paper-embodiedgen-v2-sim-ready-world-engine.md
   - ../concepts/text-to-cad.md
   - ../queries/robot-perception-stack-selection-loop.md
+original:
+  - ../../sources/papers/primary-audit-arxiv-2607.20660v1.md
 sources:
+  - ../../sources/papers/primary-audit-arxiv-2607.20660v1.md
   - ../../sources/papers/axolotl3d_arxiv_2607_20660.md
   - ../../sources/sites/nvidia-axolotl3d.md
-summary: "Axolotl3D（arXiv:2607.20660，NVIDIA SIL，ECCV 2026）：多模态遮挡感知 3D 形状补全，联合图像、可见性 mask、相机与部分点云；微调 Hunyuan3D-DiT + ShapeVAE；统一训练覆盖单/多视图与编辑；Toys4K/OmniObject3D SOTA；应用含 Pi3X 图生 3D 与场景物理仿真补全。"
+summary: "Axolotl3D（arXiv:2607.20660，NVIDIA SIL，ECCV 2026）：多模态遮挡感知 3D 形状补全，联合图像、可见性 mask、相机与部分点云；微调 Hunyuan3D-DiT + ShapeVAE；统一训练覆盖单/多视图与编辑；Toys4k/OmniObject3D 多项几何指标改善；应用含 Pi3X 图生 3D 与场景物理仿真补全。"
 ---
 
 # Axolotl3D：保真 3D 形状补全统一框架
 
-**Axolotl3D**（*a Unified Framework for Faithful 3D Shape Completion*，[arXiv:2607.20660](https://arxiv.org/abs/2607.20660)，[项目页](https://research.nvidia.com/labs/sil/projects/axolotl3d/)，ECCV 2026）由 **NVIDIA [Spatial Intelligence Lab](./nvidia-spatial-intelligence-lab.md)** Anita Hu、Maria Shugrina 提出：在 **图像、可见性 mask、相机参数与部分点云** 上联合条件，做 **遮挡感知、几何保真** 的 3D 形状 **补全与编辑**。各模态编码融合为 condition tokens，**微调 Hunyuan3D-DiT** 产出 shape latents，**ShapeVAE** 解码完整 mesh；**统一 on-the-fly 训练** 从大规模 mesh 模拟部分观测与遮挡，覆盖单视图、稀疏多视图与编辑。Toys4K / OmniObject3D（含合成遮挡）报告 SOTA 级几何精度；演示含 **Pi3X** 驱动的图生 3D 与真实场景 **物理仿真** 物体补全。
+**Axolotl3D**（*a Unified Framework for Faithful 3D Shape Completion*，[arXiv:2607.20660](https://arxiv.org/abs/2607.20660)，[项目页](https://research.nvidia.com/labs/sil/projects/axolotl3d/)，ECCV 2026）由 **NVIDIA [Spatial Intelligence Lab](./nvidia-spatial-intelligence-lab.md)** Anita Hu、Maria Shugrina 提出：在 **图像、可见性 mask、相机参数与部分点云** 上联合条件，做 **遮挡感知、几何保真** 的 3D 形状 **补全与编辑**。各模态编码融合为 condition tokens，**微调 Hunyuan3D-DiT** 产出 shape latents，**ShapeVAE** 解码完整 mesh；**统一 on-the-fly 训练** 从大规模 mesh 模拟部分观测与遮挡，覆盖单视图、稀疏多视图与编辑。在 Toys4k / OmniObject3D（含合成遮挡）多项几何指标上表现较强；演示含 **Pi3X** 驱动的图生 3D 与真实场景 **物理仿真** 物体补全。
 
 ## 一句话定义
 
@@ -34,7 +37,7 @@ summary: "Axolotl3D（arXiv:2607.20660，NVIDIA SIL，ECCV 2026）：多模态�
 |------|----------|----------|
 | DiT | Diffusion Transformer | Hunyuan3D 形状潜空间扩散骨干 |
 | VAE | Variational Autoencoder | ShapeVAE 将 latents 解码为 mesh |
-| SOTA | State of the Art | 论文在 Toys4K / OmniObject3D 上的对标结论 |
+| SOTA | State of the Art | 对标结论按视图、遮挡和指标分别读取 |
 | RGB | Red-Green-Blue | 条件模态之一： posed 图像 |
 | SIL | Spatial Intelligence Lab | NVIDIA 空间智能研究组 |
 | Pi3X | Pi3 系列几何基础模型 | 提供稀疏视图相机与点预测，接 Axolotl3D 做图生 3D |
@@ -112,11 +115,11 @@ flowchart LR
 |----|----------------|
 | **基准** | Toys4K、OmniObject3D |
 | **设定** | 干净 与 **合成遮挡** 两档 × 单视图 与 稀疏多视图 两档，共四种组合 |
-| **指标方向** | 几何精度与重建保真；论文与项目页均称优于同期 SOTA |
+| **指标方向** | F-score、体素 IoU 与 Chamfer Distance；需区分单／多视图 |
 | **难例** | 高遮挡类别（自行车、椅子、马、机器人）——靠几何相似的未遮挡区域外推 |
 | **应用侧演示** | 形状编辑、Pi3X → Axolotl3D 图生 3D、真实捕获场景物体补全后接仿真 |
 
-- **读法：** 上表为 **口径** 而非可横比的数字。项目页只给出「优于 SOTA」的定性结论与可视对比，未在归档里落下逐项数值；跨页引用时不要把它当成与 [MILO](./paper-milo.md)、[SimFoundry](./paper-simfoundry-real2sim-scene-generation.md) 等页数字同尺度的成绩。
+- **表 1：** 表 1 的默认比较采用归一化与 ICP 对齐。Toys4k 单视图合成遮挡 F-score 0.9046（ShapeR 0.7453），六视图 OmniObject3D 的 vIoU 与 CD 并非全部领先。附录 D.1 单列无 ICP 结果；附录 E 列出固定训练相机、噪声、稀疏点以及薄结构边界。
 - **评测域提醒：** 主基准是 **物体级** 数据集（Toys4K / OmniObject3D），不是机器人场景扫描；Real2Sim 落地前须在自己的扫描数据上重测。
 
 ## 源码运行时序图
@@ -178,6 +181,8 @@ flowchart LR
 6. **仿真使用前须 mesh→URDF/碰撞体** —— 勿直接把生成 mesh 当 sim-ready。
 
 ## 参考来源
+
+- [固定版论文全文核对](../../sources/papers/primary-audit-arxiv-2607.20660v1.md)
 
 - [Axolotl3D arXiv 2607.20660 归档](../../sources/papers/axolotl3d_arxiv_2607_20660.md)
 - [NVIDIA Axolotl3D 项目页归档](../../sources/sites/nvidia-axolotl3d.md)

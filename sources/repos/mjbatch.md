@@ -15,6 +15,9 @@
 - **一句话说明：** 在 CPU 上用 C++ 线程池并行运行数千路 MuJoCo 仿真；`bind` 暴露批量 `MjData` 字段视图，`expand` 支持逐实例 `MjModel` 参数与 `set_const` 重算派生常量。
 - **沉淀到 wiki：** 是 → [`wiki/entities/mjbatch.md`](../../wiki/entities/mjbatch.md)
 
+- **通读：** 已完成
+- **核对范围：** 2026-12-08 核对 [kevinzakka/mjbatch@4cba7799](https://github.com/kevinzakka/mjbatch/tree/4cba7799b0e5265cdb96f6d520a491ace4dad9ae) 的README 安装、API、步进与例程，hello.py 及 Batch、ThreadPool 关键接口。
+
 ## 开源边界（步骤 2.5）
 
 | 项 | 结论 |
@@ -45,3 +48,15 @@ MuJoCo 生态已有 [MJX](../../wiki/entities/mujoco-mjx.md)（JAX/GPU 可微批
 - [mjbatch](../../wiki/entities/mjbatch.md)
 - [MuJoCo](../../wiki/entities/mujoco.md)
 - [Mink](../../wiki/entities/mink-ik.md) — 同作者 MuJoCo 微分 IK 库
+
+## mjbatch（MuJoCo CPU 批量并行） 的运行入口核对
+
+- **核查日期：** 2026-12-08
+- **提交与文件：** [`kevinzakka/mjbatch@4cba7799`](https://github.com/kevinzakka/mjbatch/tree/4cba7799b0e5265cdb96f6d520a491ace4dad9ae) 的 [`examples/hello.py`](https://github.com/kevinzakka/mjbatch/blob/4cba7799b0e5265cdb96f6d520a491ace4dad9ae/examples/hello.py)、[`src/mjbatch/csrc/batch.h`](https://github.com/kevinzakka/mjbatch/blob/4cba7799b0e5265cdb96f6d520a491ace4dad9ae/src/mjbatch/csrc/batch.h)、[`src/mjbatch/csrc/threadpool.h`](https://github.com/kevinzakka/mjbatch/blob/4cba7799b0e5265cdb96f6d520a491ace4dad9ae/src/mjbatch/csrc/threadpool.h)
+- **范围：** 最小示例将 4096 个摆设为不同初始角，单次调用推进 1000 步。
+- **对应条目：** [mjbatch（MuJoCo CPU 批量并行）](../../wiki/entities/mjbatch.md)
+
+## mjbatch（MuJoCo CPU 批量并行） 的官方文档复核
+
+- 用最小摆例验证 qpos 视图与并行步进的读写边界。基准数据应同时报告批量大小、线程数和 MuJoCo 模型。
+- 对应条目：[mjbatch（MuJoCo CPU 批量并行）](../../wiki/entities/mjbatch.md)

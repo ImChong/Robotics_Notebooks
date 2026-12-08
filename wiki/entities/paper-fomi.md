@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, manipulation, teleoperation, force-feedback, data-collection, contact-rich, handheld-interface, robot-free, hkust, hku, robbyant, sustech]
 status: complete
-updated: 2026-10-15
+updated: 2026-12-08
 project_id: fomi
 arxiv: "2610.19839"
 project: https://robbyant-research.github.io/FOMI/
@@ -14,9 +14,12 @@ related:
   - ../methods/direct-force-feedback-control.md
   - ../concepts/contact-rich-manipulation.md
   - ../tasks/teleoperation.md
+original:
+  - ../../sources/papers/primary-audit-arxiv-2610.19839v1.md
 sources:
+  - ../../sources/papers/primary-audit-arxiv-2610.19839v1.md
   - ../../sources/papers/fomi_arxiv_2610_19839.md
-summary: "FOMI（arXiv:2610.19839）：剪刀式机械结构直接传递交互力的手持力反馈接口，支持无机器人采集与遥操作；采集效率较 UMI +29%、较 GELLO +18%；示范训练 π0.5 真机策略；项目页标注代码待发布。"
+summary: "FOMI（arXiv:2610.19839）：剪刀式机械结构直接传递交互力的手持力反馈接口，支持无机器人采集与遥操作；采集效率较 UMI +29%、较 GELLO +18%；示范训练 π0.5 真机策略；项目页已链接公开的 README 仓，尚未见实际实现。"
 ---
 
 # FOMI：用于接触丰富操作示教的力反馈手持接口
@@ -25,7 +28,7 @@ summary: "FOMI（arXiv:2610.19839）：剪刀式机械结构直接传递交互�
 
 ## 一句话定义
 
-**用无传感器的剪刀式连杆把接触力「原样」送到操作者手上，让人在不接机器人的情况下就能边感受边采集接触丰富的示范，同一接口还能映射为遥操作指令。**
+**用剪刀式连杆实现不依赖力传感器与主动执行器的力传递，让人在不接机器人的情况下就能边感受边采集接触丰富的示范，同一接口还能映射为遥操作指令。**
 
 ## 英文缩写速查
 
@@ -50,7 +53,7 @@ summary: "FOMI（arXiv:2610.19839）：剪刀式机械结构直接传递交互�
 | **机构** | 香港科技大学（HKUST）；香港大学（HKU）；Robbyant（蚂蚁灵波科技）；南方科技大学（SUSTech） |
 | **平台** | 双臂 Franka 与 Flexiv 平台，Robotiq 2F-85 夹爪，腕部相机 |
 | **任务** | Pick Chip、Insert Tube、Wash Dish、Open Pouch 四项接触丰富任务 |
-| **开源** | **待发布**（截至 2026-10-15）：论文声明将发布硬件设计、代码与数据集；项目页 Code 按钮禁用，标注 coming soon |
+| **开源** | 项目页已链接 [FOMI 仓](https://github.com/robbyant-research/FOMI/tree/01f21c8b48cc18736b83e3a9ffd0f912412bfd7e)，固定版本仅有 README；未核实 CAD、采集实现或数据下载 |
 
 ## 核心原理
 
@@ -88,10 +91,12 @@ flowchart LR
 | 数据规模 | 论文中无机器人示范每 10 分钟约 17.8 条，100 条约需一小时主动采集；遥操作约 8.4 条 |
 | 训练 | π0.5 微调在无机器人示范上 25 / 50 / 100 条/任务时成功率为 42.0% / 59.1% / 78.4%；遥操作 25 条即达 70.5% |
 | 标定 | 夹爪指令采用分段二次映射加方向相关偏移；论文 Table 3 比较了多种映射的 RMSE |
-| 源码运行时序图 | **不适用**（代码与硬件设计待发布，截至 2026-10-15 无可运行官方代码） |
-| 开源状态 | 待发布（2026-10-15 核查：论文声明将发布，项目页代码按钮禁用） |
+| 源码运行时序图 | **未补源码时序**（作者仓仅见 README）；论文附录 D.2 提供 RTC 运行协议，不是开源实现 |
+| 开源状态 | 仓库入口公开，但当前未核实可运行代码或 CAD 下载 |
 
 ## 实验与评测
+
+附录 D.2：50 步动作块以 20 Hz 执行，每执行 20 步触发下一次推理，保留 3 步固定前缀；若错过切换截止时间则改为同步重规划。该流程为论文协议，未从仓库代码验证。
 
 - **采集效率（Table 2）：** 无机器人模式 FOMI 17.8 条/10 min，高于 UMI（13.8）与 Ring（11.6），相对 UMI 提升 29.0%；遥操作模式 FOMI 8.4 条/10 min，高于 GELLO（7.1）与 VR（3.4），相对 GELLO 提升 18.3%。
 - **完成率（Fig. 5）：** 无机器人模式 86.6%（UMI 64.6%，Ring 64.5%）；遥操作模式 75.6%（GELLO 54.0%，VR 34.1%）。
@@ -120,7 +125,7 @@ flowchart LR
 
 ## 局限与风险
 
-- **代码与硬件未发布：** 论文与项目页均未给出可用的硬件图纸或代码，复现依赖自行制造机械结构。
+- **未核实发布产物：** 项目页列出 Code/CAD，当前仅核实到 README 仓；不能将演示视为已提供可运行代码、制造文件或数据。
 - **评测规模小：** 3 名操作者、4 项任务，属于探索性研究，统计意义有限。
 - **力反馈的主观性：** 论文报告的效率提升来自操作者体验，不同操作者对力的感受可能不同。
 - **机器人侧未直接测力：** 论文以示范完成率与策略成功率为主要指标，未给出接触力的定量对比。
@@ -135,9 +140,11 @@ flowchart LR
 
 ## 参考来源
 
+- [固定版论文全文核对](../../sources/papers/primary-audit-arxiv-2610.19839v1.md)
+
 - [fomi_arxiv_2610_19839.md](../../sources/papers/fomi_arxiv_2610_19839.md) — 论文摘录与开源核查
 - [arXiv:2610.19839](https://arxiv.org/abs/2610.19839) — 原文（Submitted 2026-10-14）
-- [FOMI 项目页](https://robbyant-research.github.io/FOMI/) — 项目页与代码待发布标注
+- [FOMI 项目页](https://robbyant-research.github.io/FOMI/) — 作者项目页与演示
 
 ## 推荐继续阅读
 

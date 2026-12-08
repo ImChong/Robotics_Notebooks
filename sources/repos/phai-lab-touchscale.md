@@ -33,3 +33,10 @@
 - [项目页核查](../sites/touch-scale-github-io.md)
 - [论文来源](../papers/touchscale_arxiv_2610_10288.md)
 - [数据集发布记录](../datasets/touchscale_huggingface.md)
+
+## TouchScale: 500 Hours of Human Vision and Touch for Visual-Tactile Learning 的运行入口核对
+
+- **核查日期：** 2026-12-08
+- **提交与文件：** [`phai-lab/touchscale@5bcfd286`](https://github.com/phai-lab/touchscale/tree/5bcfd2862325b14f728cdd8e4e95a2ae72c82b67) 的 [`qc/check_sync.py`](https://github.com/phai-lab/touchscale/blob/5bcfd2862325b14f728cdd8e4e95a2ae72c82b67/qc/check_sync.py)、[`qc/run_qc.py`](https://github.com/phai-lab/touchscale/blob/5bcfd2862325b14f728cdd8e4e95a2ae72c82b67/qc/run_qc.py)、[`qc/touchscale_qc/integrity.py`](https://github.com/phai-lab/touchscale/blob/5bcfd2862325b14f728cdd8e4e95a2ae72c82b67/qc/touchscale_qc/integrity.py)、[`qc/touchscale_qc/verdict.py`](https://github.com/phai-lab/touchscale/blob/5bcfd2862325b14f728cdd8e4e95a2ae72c82b67/qc/touchscale_qc/verdict.py)
+- **范围：** 图覆盖公开的录制后同步检查与触觉质检。
+- **对应条目：** [TouchScale: 500 Hours of Human Vision and Touch for Visual-Tactile Learning](../../wiki/entities/touchscale.md)

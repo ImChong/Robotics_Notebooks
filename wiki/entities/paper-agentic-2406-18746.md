@@ -8,12 +8,14 @@ tags:
 - library-learning
 - code-generation
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-08
 project_id: agentic-2406-18746
 arxiv: '2406.18746'
 project_page: https://gtziafas.github.io/LRLL_project
 sources:
 - ../../sources/repos/awesome-agentic-robots-survey-index.md
+- ../../sources/papers/agentic-2406-18746_arxiv_2406_18746.md
+- ../../sources/sites/agentic-2406-18746-project.md
 related:
 - paper-towards-agentic-robots-survey.md
 - ../overview/awesome-agentic-robots-node-index.md
@@ -24,6 +26,8 @@ related:
 - ../tasks/manipulation.md
 - ../concepts/llm-robotics-control-interfaces.md
 summary: LRLL（Lifelong Robot Library Learning）受 DreamCoder 醒睡算法启发，构建了免梯度的终身机器人技能库学习框架：在 Wake 阶段结合人类少样本示范与 LLM 自主探索积累经验记忆，在 Sleep 阶段按 AST 聚类代码并抽象出可复用 Python 技能 API 后重放压缩记忆，在 4 阶段课程中超越静态 LLM 提示与 CLIPort 并实现双臂 UR5e 零样本真机迁移。
+original:
+  - ../../sources/papers/agentic-2406-18746_arxiv_2406_18746.md
 ---
 
 # Lifelong Robot Library Learning: Bootstrapping Composable and Generalizable Skills for Embodied Control with Language Models
@@ -59,7 +63,7 @@ summary: LRLL（Lifelong Robot Library Learning）受 DreamCoder 醒睡算法启
 2. **把 DreamCoder 式醒睡库学习引入 LLM 机器人控制**：LRLL 不更新任何神经网络梯度，而是让知识在**经验记忆 $M_t$** 与**Python 技能库 $L_t$** 之间持续流转——先在仿真中探索积累样例，再把重复代码模式蒸馏为高层 API 函数并重构压缩记忆，实现长达多周期的组合外推。
 3. **非专家用户仅用自然语言提示与少样本示范即可课程式教学**：人类只需在每轮提供少量示范与课程方向提示（hints），即可引导机器人从基础空间定位一步步演化到复杂长程多物体重排。
 
-## 核心方法
+## 核心机制
 
 系统以只含基础末端移动、夹爪开合及预训练视觉原语（MDETR 指代检测 + CLIP 开放属性分类）的初始库 $L_0$ 起步，按周期循环执行两阶段学习：
 
@@ -126,6 +130,22 @@ flowchart TD
 | 上下文稳定性 | 无上下文概念 | 课程后期出现**提示词饱和**（性能衰减） | 需检索较多长代码块，提示词膨胀 | **重构压缩后内存降 8×，代码短且稳定** |
 | 未见指令长程泛化 | UI 仅 2.2% | UI 76.8%，FT 65.1% | 受限于检索器质量（`no-sleep` FT 80.6%） | **UI 86.6%，FT 88.1%，BT 93.5%** |
 
+## 原文核对
+
+表 II 跨课程前向和向后迁移分别为 88.1% 和 93.5%。Gazebo 到两台 UR5e 的实机证据是重排演示，作者报告碰撞和 CLIP 分类错误，不能套用仿真成功率。
+
+[2406.18746v2 PDF](https://arxiv.org/pdf/2406.18746v2) 的§§III–V，表 I、表 II。LRLL 通过软记忆检索、仿真自引导探索和技能抽象器积累可组合技能，作者区分已见指令新属性与未见组合。详见[原文归档](../../sources/papers/agentic-2406-18746_arxiv_2406_18746.md)。
+
+## 源码运行时序图
+
+**待核对**。项目页提供论文和实验素材，可见的 GitHub 链接是页面模板，未找到 LRLL 运行入口。
+
+> 核对依据（2026-12-08）：<https://gtziafas.github.io/LRLL_project/>。
+
+## 工程实践
+
+技能库增长靠经验与代码归纳。分别记录仿真课程和少量人类在线教学的设置。
+
 ## 常见误区或局限
 
 1. **受限于前端固定视觉 API 的感知能力**：当前依赖 MDETR 与 CLIP 的组合，仅能处理指代表达与属性分类，缺乏开放式多模态视觉-空间推理能力（真机主要错误亦包含 CLIP 误分类）。
@@ -157,6 +177,12 @@ flowchart TD
 
 ## 参考来源
 
+- [官方项目页与开放状态](../../sources/sites/agentic-2406-18746-project.md)
+- [原文归档](../../sources/papers/agentic-2406-18746_arxiv_2406_18746.md)
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [论文原文入口 arXiv:2406.18746](https://arxiv.org/abs/2406.18746)
 - [官方项目主页](https://gtziafas.github.io/LRLL_project)
+
+## 推荐继续阅读
+
+- [第一手资料](https://arxiv.org/abs/2406.18746v2)

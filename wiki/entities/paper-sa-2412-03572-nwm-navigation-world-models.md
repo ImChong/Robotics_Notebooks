@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-08
 arxiv: "2412.03572"
 venue: "arXiv 2024"
 summary: "Navigation world models."
@@ -17,6 +17,11 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2412_03572_nwm-navigation-world-models.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+  - ../../sources/repos/facebookresearch-nwm.md
+  - ../../sources/papers/sa-2412-03572-nwm-navigation-world-models_arxiv_2412_03572.md
+  - ../../sources/sites/sa-2412-03572-nwm-navigation-world-models-project.md
+original:
+  - ../../sources/papers/sa-2412-03572-nwm-navigation-world-models_arxiv_2412_03572.md
 ---
 
 # NWM
@@ -98,7 +103,37 @@ Navigation world models.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 原文核对
+
+RECON 的两秒轨迹评测中，独立规划 ATE/RPE 为 1.13/0.35，重排 32 条 NoMaD 候选为 1.78/0.48。加入 Ego4D 后 Go Stanford 的四秒预测 LPIPS 从 0.658 降到 0.652，同期 RECON 从 0.295 升到 0.368。表 8 的 4-bit 加速属于估算。
+
+[2412.03572v2 PDF](https://arxiv.org/pdf/2412.03572v2) 的§§3–6，表 1–3 与长程失效图。NWM 的 CDiT 以历史帧、相对位移和动作作为生成条件，规划时用候选生成结果与视觉目标对照。长 rollout 可逐渐回落到训练分布，动态行人也较难。详见[原文归档](../../sources/papers/sa-2412-03572-nwm-navigation-world-models_arxiv_2412_03572.md)。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as isolated_nwm_infer.py
+  participant D as EvalDataset
+  participant M as CDiT
+  participant V as VAE 与输出
+  U->>D: 读取配置和时间段
+  D->>U: 返回历史帧与相对动作
+  U->>M: 采样下一帧潜变量
+  M->>V: 交给图像解码
+  V->>U: 返回图像供保存或下一步预测
+```
+
+图覆盖作者开放的离线视频 rollout，候选路径搜索和碰撞约束位于规划评估。
+
+> 核对依据（2026-12-08）：[`facebookresearch/nwm@3f6cd8e7`](https://github.com/facebookresearch/nwm/tree/3f6cd8e70d6f2d1e2b9684acff510710135f0f41) 的 [`isolated_nwm_infer.py`](https://github.com/facebookresearch/nwm/blob/3f6cd8e70d6f2d1e2b9684acff510710135f0f41/isolated_nwm_infer.py)、[`models.py`](https://github.com/facebookresearch/nwm/blob/3f6cd8e70d6f2d1e2b9684acff510710135f0f41/models.py)。
+
+## 工程实践
+
+同时报告视频预测、轨迹 ATE/RPE 和带约束导航，记录采样预算与滚动预测长度。
+
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
@@ -111,6 +146,9 @@ Navigation world models.
 
 ## 参考来源
 
+- [官方项目页与开放状态](../../sources/sites/sa-2412-03572-nwm-navigation-world-models-project.md)
+- [原文归档](../../sources/papers/sa-2412-03572-nwm-navigation-world-models_arxiv_2412_03572.md)
+- [官方实现及版本](../../sources/repos/facebookresearch-nwm.md)
 - [`sources/papers/sun_awesome_wm_2412_03572_nwm-navigation-world-models.md`](../../sources/papers/sun_awesome_wm_2412_03572_nwm-navigation-world-models.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_wm_catalog.md`](../../sources/papers/sun_awesome_wm_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-models.md`](../../sources/repos/awesome-world-models.md)

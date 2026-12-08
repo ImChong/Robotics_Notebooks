@@ -7,7 +7,7 @@ tags:
 - llm-planning
 - motion-planning
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-08
 project_id: agentic-2307-04738
 arxiv: '2307.04738'
 project_page: https://project-roco.github.io
@@ -20,7 +20,12 @@ related:
 - ../methods/vla.md
 sources:
 - ../../sources/repos/awesome-agentic-robots-survey-index.md
+- ../../sources/repos/mandizhao-robot-collab.md
+- ../../sources/papers/agentic-2307-04738_arxiv_2307_04738.md
+- ../../sources/sites/agentic-2307-04738-project.md
 summary: 'RoCo（arXiv:2307.04738，哥伦比亚大学）：利用预训练 LLM 为多机器人系统提供对话式高层任务协同与任务空间 3D 路径点生成，经逆运动学与碰撞校验闭环反馈后驱动集中式 RRT 多臂运动规划；配套提出 6 任务 MuJoCo 基准 RoCoBench 与文本推理集 RoCoBench-Text。'
+original:
+  - ../../sources/papers/agentic-2307-04738_arxiv_2307_04738.md
 ---
 
 # RoCo: Dialectic Multi-Robot Collaboration with Large Language Models
@@ -56,7 +61,7 @@ summary: 'RoCo（arXiv:2307.04738，哥伦比亚大学）：利用预训练 LLM 
 - **验证 LLM 的 3D 空间路径点对运动规划的加速作用**：在工作空间高度重叠的放置（placing）子任务中，LLM 提议的任务空间 3D 中间路径点能显著降低集中式多臂 RRT 在 300 秒预算内的规划耗时。
 - **提供系统化多机基准与纯文本诊断集**：同时开源面向物理协同的 `RoCoBench`（6 个 MuJoCo 任务）与面向智能体自我认知、沟通与异常适应评估的 `RoCoBench-Text`（5 类问答）。
 
-## 核心方法
+## 核心机制
 
 RoCo 将合作式多智能体环境形式化为具有有限时域 $T$、全局观测 $O$ 与各智能体局部观测 $\Omega_n \subset O$ 的协作任务，并通过描述函数 $f^n(o_t)$ 将观测转为自然语言提示、通过解析函数将文本子任务映射为末端目标位姿。整体由**多智能体 LLM 对话**、**带环境校验反馈的子任务规划**和**LLM 引导的关节空间多臂运动规划**三部分构成。
 
@@ -134,6 +139,39 @@ RoCoBench 基于 MuJoCo 构建 6 类双臂/三臂桌面协作任务（覆盖并�
 | 多智能体 LLM 辩论/沙盒 | CAMEL、Generative Agents、Multi-agent Debate | 侧重文本问答事实性或社会模拟；RoCo 需要为物理具身智能体分配各自动作并通过 IK/碰撞物理校验 |
 | 集中式多臂规划（Oracle） | 论文 `Central Plan` 基线 | 集中式需一次处理全部约束，在 *Sort Cubes* 等耦合任务中反而不如分布式对话协商稳健 |
 
+## 原文核对
+
+表 2 中对话对 Sort Cubes 达 0.93，但 Pack Grocery 为 0.44，低于集中式 oracle 的 0.82。附录还显示开环执行会累积误差，真实试验的检测错误和人工纠正应单独计量。
+
+[2307.04738v1 PDF](https://arxiv.org/pdf/2307.04738v1) 的§§3–5，表 2、表 4，实机子节。对话产生分工、子任务和工作空间路点。不可达位姿、IK 和碰撞反馈加入下一轮提示；表 2 的成功率来自每任务 20 次运行。详见[原文归档](../../sources/papers/agentic-2307-04738_arxiv_2307_04738.md)。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant R as LLMRunner
+  participant D as DialogPrompter
+  participant F as FeedbackManager
+  participant P as PlannedPathPolicy
+  participant E as RoCoBench 环境
+  R->>E: 读取场景与观测
+  R->>D: 发起多机器人对话
+  D->>F: 检查解析后的目标与路点
+  F->>D: 反馈 IK 碰撞与路径检查结果
+  R->>P: 生成关节路径
+  P->>E: 执行 SimAction
+  E->>R: 返回执行结果
+```
+
+仿真入口将对话提出的目标与路点验证后交给路径策略。
+
+> 核对依据（2026-12-08）：[`MandiZhao/robot-collab@99438702`](https://github.com/MandiZhao/robot-collab/tree/9943870298e650de7ff1f9231ed279b35f196ddc) 的 [`run_dialog.py`](https://github.com/MandiZhao/robot-collab/blob/9943870298e650de7ff1f9231ed279b35f196ddc/run_dialog.py)、[`prompting/dialog_prompter.py`](https://github.com/MandiZhao/robot-collab/blob/9943870298e650de7ff1f9231ed279b35f196ddc/prompting/dialog_prompter.py)、[`prompting/feedback.py`](https://github.com/MandiZhao/robot-collab/blob/9943870298e650de7ff1f9231ed279b35f196ddc/prompting/feedback.py)、[`rocobench/policy.py`](https://github.com/MandiZhao/robot-collab/blob/9943870298e650de7ff1f9231ed279b35f196ddc/rocobench/policy.py)。
+
+## 工程实践
+
+把 LLM 提议的路点当作运动规划提示。分别记录仿真六任务、文本推理集及人机协同的评测条件。
+
 ## 常见误区或局限
 
 - **仿真依赖完美感知状态（Oracle State）**：RoCoBench 直接读取物体精确坐标与碰撞几何；真机实验中一旦 OWL-ViT 目标检测出错（如误检或漏检），就会导致抓错物体或空抓步数增加（这是真机失败的主要瓶颈）。
@@ -154,6 +192,7 @@ RoCoBench 基于 MuJoCo 构建 6 类双臂/三臂桌面协作任务（覆盖并�
 
 ## 关联页面
 
+- [相关纵深路线](../../roadmap/depth-multi-robot-collaboration.md)
 - [Agentic Robots 综述](paper-towards-agentic-robots-survey.md)
 - [全量项目节点清单](../overview/awesome-agentic-robots-node-index.md)
 - [人形与多机器人协同](../concepts/humanoid-multi-robot-coordination.md)
@@ -165,6 +204,13 @@ RoCoBench 基于 MuJoCo 构建 6 类双臂/三臂桌面协作任务（覆盖并�
 
 ## 参考来源
 
+- [官方项目页与开放状态](../../sources/sites/agentic-2307-04738-project.md)
+- [原文归档](../../sources/papers/agentic-2307-04738_arxiv_2307_04738.md)
+- [官方实现及版本](../../sources/repos/mandizhao-robot-collab.md)
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [论文原文 arXiv:2307.04738](https://arxiv.org/abs/2307.04738)（RoCo: Dialectic Multi-Robot Collaboration with Large Language Models，v1）
 - [项目页](https://project-roco.github.io)
+
+## 推荐继续阅读
+
+- [第一手资料](https://arxiv.org/abs/2307.04738v1)
