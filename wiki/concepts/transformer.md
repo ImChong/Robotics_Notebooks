@@ -3,8 +3,9 @@ type: concept
 status: complete
 summary: "Transformer 用自注意力替代循环与卷积，凭可并行与长程依赖成为现代序列建模与机器人基础策略（VLA、ACT、扩散策略骨干）的通用架构底座。"
 description: Transformer 架构的核心机制（缩放点积注意力、多头注意力、位置编码）及其在机器人具身学习中的角色。
-updated: 2026-11-22
+updated: 2026-12-08
 related:
+  - ../entities/book-ai-xue.md
   - ../entities/paper-attention-is-all-you-need.md
   - ../entities/transformer-cv-curriculum.md
   - ./deep-learning-foundations.md
@@ -140,6 +141,8 @@ $n<d$ 时自注意力层比循环层更省；$n$ 很大时需受限自注意力�
 - **联想记忆视角的适用边界**见上节，不等于训练后模型的事实记忆容量。
 
 ## 关联页面
+
+- [《AI学》](../entities/book-ai-xue.md)：用高中数学入门注意力、KV 缓存与采样温度。
 
 - [Nestor：嵌套稀疏性](../entities/paper-nestor-nested-sparsity.md)：把条件计算从前馈专家扩展到注意力列。
 - [Variable-Width Transformers｜可变宽度 Transformer](../entities/paper-variable-width-transformers.md) — 按层静态调整隐藏宽度，对比等参数下的 loss 与 KV 缓存预算。
