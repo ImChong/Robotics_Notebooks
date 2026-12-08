@@ -15,7 +15,7 @@
 
 ## 开源核对
 
-- 已公开：GitHub 代码、训练与评估配方、模型服务/真机 station 实现；Hugging Face 三种模型资产（标准、LIBERO-only、NVFP4）。
+- 已公开：GitHub 代码、训练与评估配方、模型服务/真机 station 实现；Hugging Face 三种策略权重（标准、LIBERO-only、NVFP4）及独立的 DFlash2 草拟器条目；草拟器不是机器人策略。
 - 不要把官网演示理解成可直接复现全部真实机器人实验：YAM/SO-101 需实体设备、相机、CAN/串口和标定。
 - 本 PEAR = **Post-training Engine for Agentic Robotics**；不是已有的 [PEAR 人体网格恢复论文](../../wiki/entities/paper-pear-pixel-aligned-expressive-hmr.md)。
 
@@ -24,3 +24,5 @@
 - [PEAR / RURL 论文实体](../../wiki/entities/paper-pear-robot-use-rl.md)
 - [论文全文归档](../papers/pear_robot_use_rl_mit_2026.md)
 - [官方仓库归档](../repos/mit_han_lab_pear.md)
+
+- [图 12](https://mit-han-lab.github.io/pear-blog/#fig-12)区分推理预算、LIBERO 成功率和硬件解码吞吐；每轮解码耗时不等于真机控制时延。
