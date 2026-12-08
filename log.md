@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-08] ingest | 补齐 ReMoMask-2 原文、固定权重与单阶段推理时序
+
 ## [2026-12-08] ingest | 收录 ReMoMask 第一代论文、开放权重与实测口径差异
 
 ## [2026-12-08] ingest | 按一手资料同步 RoboParty Lab / Party OS 五方向路线与发布边界
