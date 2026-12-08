@@ -5,7 +5,7 @@ date: 2026-09-28
 tags: [framework, gpu, cuda, nvidia, deployment, jetson]
 status: complete
 summary: "NVIDIA CUDA 是 GPU 并行计算平台与工具链：编程模型、NVCC/runtime、数学库与 Nsight；TensorRT、Warp、Isaac 与 JetPack 机载栈均建立在其驱动+CTK 版本对齐之上。"
-updated: 2026-12-07
+updated: 2026-12-08
 related:
   - ./tensorrt.md
   - ./nvidia-warp.md
@@ -55,7 +55,7 @@ sources:
 2. **内存空间**：Global、Shared、Constant、Local；机器人 pipeline 常见 **pinned host memory** + **async copy** 与计算 overlap（Best Practices Guide §10.1）。
 3. **Stream**：同一 device 上操作队列；多 stream 可 overlap kernel 与 H2D/D2H（控制环与 RL 采样/学习并发时相关）。
 4. **CUDA Graph**：capture 重复 subgraph，减少 launch 开销；适合固定拓扑的感知/策略推理环。
-5. **库与工具链**：cuBLAS/cuFFT/cuSPARSE 等；**Nsight Systems / Nsight Compute** 做系统 timeline 与 kernel 级分析。
+5. **库与工具链**：cuBLAS/cuFFT/cuSPARSE 等；[Nsight Systems](./nvidia-nsight-systems.md) 用 CPU/GPU 时间线定位瓶颈，Nsight Compute 再深入单个 kernel。
 
 ```mermaid
 flowchart LR

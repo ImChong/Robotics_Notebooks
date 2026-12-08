@@ -226,6 +226,7 @@ flowchart LR
 ### 推荐读什么
 
 - [LIBERO-PRO：评估策略对环境和指令扰动的鲁棒性](../wiki/entities/paper-agentic-2510-03827.md) — 给同一检查点增加对象、指令和布局扰动对照。
+- [NVIDIA Nsight Systems](../wiki/entities/nvidia-nsight-systems.md) — 对齐 CPU 与 GPU 时间线，定位拷贝、同步和推理等待；端到端时延另用设备时间戳验收。
 - [Anvil-1](../wiki/entities/anvil-rt.md) — Jetson 上的 π₀.₅ 量化推理；区分单动作块和完整闭环延迟。
 - [ALV](../wiki/entities/paper-alv.md) — 从全身动作接口经语言训练到视觉重规划；公开实现未覆盖完整视觉阶段。
 - [RoboHarness-RL](../wiki/entities/paper-roboharness-rl.md) — 观察任务执行框架、策略和长程评测之间的边界。
