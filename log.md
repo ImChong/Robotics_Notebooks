@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-08] ingest | 收录 Stanford Live Imitation 在线双臂模仿学习论文
+
 ## [2026-12-08] structural | 通读 #4585 中余下 36 篇论文的正文与方法相关附录，补齐原文归档及实验核对。Argus 补充方法和 NAVSIM 官方附件均已补录。
 
 ## [2026-12-07] structural | 延续 #4580 核对下一批 100 页。补源码时序、阅读骨架和原文归档，保留未完成项及复核范围。
