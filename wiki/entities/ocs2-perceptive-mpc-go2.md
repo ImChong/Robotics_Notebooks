@@ -4,12 +4,13 @@ project_id: ocs2-perceptive-mpc-go2
 tags: [quadruped, locomotion, terrain, perception, nmpc, ocs2, wbc, ros2, mujoco, repo]
 status: complete
 institutions: [independent-maintainer]
-updated: 2026-11-14
+updated: 2026-12-08
 code: https://github.com/Khaledsweid1/ocs2-perceptive-mpc-go2
 original:
   - ../../sources/repos/ocs2-perceptive-mpc-go2.md
 related:
   - ./ocs2.md
+  - ./anymal.md
   - ../methods/nonlinear-model-predictive-control.md
   - ../methods/centroidal-nmpc-wbc-stack.md
   - ../concepts/footstep-planning.md
@@ -42,7 +43,7 @@ summary: "OCS2 感知型 NMPC 的 Unitree Go2 / MuJoCo / ROS 2 适配：高程�
 ## 为什么重要
 
 - 粗糙地形上仅让足端跟踪一个名义落足点不足以保证**踏面内落足**与**摆动过程不擦碰**；非凸、离散高度图也不适宜直接作为大量优化变量。
-- 原论文 [Perceptive Locomotion Through Nonlinear Model-Predictive Control](https://arxiv.org/abs/2208.08373)（Grandia、Jenelten、Yang、Farshidian、Hutter；IEEE T-RO 2023）将可踩区域、腿部净空和机体参考变成 MPC 可处理的几何原语，在 **ANYmal** 上进行了仿真和真机实验。
+- 原论文 [Perceptive Locomotion Through Nonlinear Model-Predictive Control](https://arxiv.org/abs/2208.08373)（Grandia、Jenelten、Yang、Farshidian、Hutter；IEEE T-RO 2023）将可踩区域、腿部净空和机体参考变成 MPC 可处理的几何原语，在 [ANYmal](./anymal.md) 上进行了仿真和真机实验。
 - [Go2 适配仓库](https://github.com/Khaledsweid1/ocs2-perceptive-mpc-go2)提供重建 ROS 2 + OCS2 + MuJoCo 工作区的补丁和工具，是研究**几何感知如何落到控制代码**的工程入口，**不等同于原论文 ANYmal 真机结果**。
 
 ## 核心原理

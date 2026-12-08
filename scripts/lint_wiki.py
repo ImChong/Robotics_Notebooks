@@ -634,6 +634,15 @@ MISSING_CONCEPT_STOPWORDS: set[str] = {
     "core",
     "scope",
     "read",
+    # bsd-3-clause：SPDX 开源软件许可证标识符（与已豁免的 license 同类法务/元数据 token，
+    # 非机器人概念/方法/形式化）。
+    "bsd-3-clause",
+    # mixed：多义枚举/数据集划分/架构模式标签（`VelocityRepresentation` 的 `mixed` 模式、
+    # `clean` vs `mixed` 数据集、音频路由 **mixed**、attention **mixed** 模式），非单一概念。
+    "mixed",
+    # simple：多义英文形容词/地形难度档位/基准子集名（E-SDS 3–5 cm 起伏地形 **Simple**、
+    # 任务难度 `Simple` 等），与 full/real/base 同类描述性/档位 token。
+    "simple",
 }
 
 # 高频术语但「已在 entities/ 或非同名 stem 的 methods 页有恰当归属」，
@@ -1236,6 +1245,12 @@ MISSING_CONCEPT_COVERED_ELSEWHERE: set[str] = {
     "agentic",
     "mimic",
     "solimp",
+    # anymal：四足机器人平台家族（ETH RSL / ANYbotics），canonical 节点已是
+    # entities/anymal.md（与 g1 / h1 / mujoco 同类平台/实体归 entities）。
+    "anymal",
+    # bpy：Blender 内置 Python API 模块名，已由 entities/blender.md 覆盖（与
+    # computegeneralizedgravity / onpolicyrunner / transformers 同类软件 API token）。
+    "bpy",
 }
 
 # 仅用于信息提示、不计入 lint 失败总数的检查 key

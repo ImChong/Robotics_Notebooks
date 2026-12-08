@@ -2,7 +2,7 @@
 type: entity
 tags: [dataset, hand-object, pose, real-world, rgb-d]
 status: complete
-updated: 2026-11-14
+updated: 2026-12-08
 arxiv: "1907.01481"
 code: https://github.com/shreyashampali/ho3d
 project: https://www.tugraz.at/index.php?id=40231
@@ -16,6 +16,7 @@ related:
   - ./dataset-h2o.md
   - ./dataset-hoi4d.md
   - ../concepts/contact-rich-manipulation.md
+  - ../concepts/mano.md
   - ../methods/diffusion-policy.md
   - ../methods/vla.md
 sources:
@@ -125,6 +126,7 @@ sequenceDiagram
 - [FORM-HOI](./dataset-form-hoi.md)
 - [操作任务](../tasks/manipulation.md)
 - [富接触操作](../concepts/contact-rich-manipulation.md)
+- [MANO（参数化人手网格模型）](../concepts/mano.md) — 本数据集手部标注与非商业使用许可的上游参数化模型
 
 ## 参考来源
 

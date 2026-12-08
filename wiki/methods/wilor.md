@@ -2,7 +2,7 @@
 type: method
 tags: [hand-pose, 3d-vision, manipulation, perception, video-to-control]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-08
 original:
   - ../../sources/papers/wilor_cvpr_2025.md
 related:
@@ -18,6 +18,7 @@ related:
   - ./macrodata-egocentric-hand-action.md
   - ../entities/paper-ego2robot.md
   - ../entities/paper-digitcode.md
+  - ../concepts/mano.md
 sources:
   - ../../sources/papers/wilor_cvpr_2025.md
   - ../../sources/repos/wilor.md
@@ -155,6 +156,7 @@ sequenceDiagram
 - [Macrodata Egocentric Hand-Action](./macrodata-egocentric-hand-action.md)：在 HOT3D **Action MPJPE** 管线中，WiLoR 作 **检测前端**（置信阈值 0.75 + 保守短间隙）；**逐帧 WiLoR 重建** 长视频轨迹弱于时序 [HaWoR](../../sources/repos/hawor.md)（约 77 vs 54 mm）。
 - [Manipulation](../tasks/manipulation.md)：手部估计是灵巧操作感知链路的一环。
 - [SONIC](../entities/nvidia-sonic.md)：全身跟踪控制器接收融合后的双手目标。
+- [MANO（参数化人手网格模型）](../concepts/mano.md)：WiLoR 回归的三维手部姿态、形状与网格参数接口及对应非商业许可来源。
 
 ## 推荐继续阅读
 

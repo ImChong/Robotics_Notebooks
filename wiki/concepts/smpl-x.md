@@ -2,8 +2,9 @@
 type: concept
 tags: [human-body-model, motion-retargeting, parametric-model, humanoid, mocap, world-models]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-08
 related:
+  - ./mano.md
   - ./motion-retargeting.md
   - ./motion-retargeting-pipeline.md
   - ../methods/motion-retargeting-gmr.md
@@ -93,6 +94,7 @@ SMPL-X 只是 **人体侧** 的表征；要驱动一台真实人形机器人，�
 
 ## 关联页面
 
+- [MANO（参数化人手网格模型）](./mano.md) — SMPL-X 中并入的双手自由度上游独立参数化手部模型
 - [运动重定向（Motion Retargeting）](./motion-retargeting.md) — SMPL-X 之后把人体动作映射到人形关节的环节
 - [运动重定向管线](./motion-retargeting-pipeline.md) — 「生成/重建 → SMPL-X → 重定向」的整体链路
 - [GMR（General Motion Retargeting）](../methods/motion-retargeting-gmr.md) — 以 SMPL-X 为统一输入的重定向方法

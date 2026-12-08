@@ -3,7 +3,7 @@ type: entity
 tags: [paper, hand-pose, egocentric, video-diffusion, perception, manipulation, embodied-ai, ntu, sjtu]
 status: complete
 summary: "ViDiHand（arXiv:2606.30308，NTU/SJTU）：hand-overlay 微调 Wan2.1-VACE，双分支解码 egocentric 双手 4D MANO——无 detector/infiller/TTO；ARCTIC/HOT3D/HOI4D SOTA；共享仓已有 v1 推理入口。"
-updated: 2026-11-26
+updated: 2026-12-08
 arxiv: "2606.30308"
 code: "https://github.com/NTUYWANG103/ViDiHand"
 venue: "arXiv 2026"
@@ -18,6 +18,7 @@ related:
   - ../overview/ego-category-01-data-collection.md
   - ./paper-egowam-egocentric-human-wam-co-training.md
   - ./paper-hand-visibility-detector.md
+  - ../concepts/mano.md
 sources:
   - ../../sources/papers/vidihand_arxiv_2606_30308.md
   - ../../sources/sites/vidihand-github-io.md
@@ -212,6 +213,7 @@ sequenceDiagram
 - [mimic-video（VAM）](../methods/mimic-video.md) — 另一 video diffusion 表征下游任务轴
 - [Manipulation](../tasks/manipulation.md) — 手部运动作为操作模仿监督
 - [Ego 采集链路](../overview/ego-category-01-data-collection.md) — egocentric 数据进入训练栈
+- [MANO（参数化人手网格模型）](../concepts/mano.md) — 本文直接解码的双手参数化网格与姿态输出标准
 
 ## 推荐继续阅读
 
