@@ -11,6 +11,7 @@ original:
 related:
   - ../concepts/generative-vision-pretraining.md
   - generative-world-models.md
+  - ../entities/paper-omni-reason.md
   - ../overview/hub-embodied-eval-benchmark.md
 ---
 
@@ -61,6 +62,8 @@ flowchart LR
 看起来合理的视频不提供可执行动作或动力学真值；遮罩外也可能出现闪烁或身份漂移。官方发布的推理示例和权重不是对任意任务、许可证或数据来源的担保，本页未运行模型。
 
 ## 关联页面
+
+- [Omni-Reason](../entities/paper-omni-reason.md)：同一视频接口承载跟踪、修复和预测，需按任务本身验收，而非只检查画面。
 - [DiffusionPOND](../entities/paper-diffusionpond.md)：在少步文生视频生成器上直接做在线后训练；自动评测不代表机器人动作可靠性。
 
 - [生成式视觉预训练](../concepts/generative-vision-pretraining.md)
