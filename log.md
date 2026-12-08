@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-08] ingest | 收录 NVIDIA Halos 物理 AI 安全平台与 Outside-In 开源蓝图
+
 ## [2026-12-08] ingest | 收录 12 月 8 日机器人热榜十篇论文，核对源码与评测口径
 
 ## [2026-12-08] lint | 分类治理 6 项高频术语预警（新建 3/3 健康度概念页 wiki/concepts/mano.md 及原文/官网归档；ANYmal/bpy 归入已覆盖表；BSD-3-Clause/mixed/Simple 归入停用词并补齐 pytest 单测），全库达到 0 阻塞 / 0 信息型预警
