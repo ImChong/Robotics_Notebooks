@@ -72,6 +72,8 @@ flowchart LR
 
 ## 推荐继续阅读
 
+- [CURRY](../entities/paper-curry.md)：先验证 Isaac Gym 到 MuJoCo 的迁移，再单列 G1 真机证据；跨模拟器成功不等于真机通过。
+
 - [SimScale](../entities/paper-simscale-agentic.md)：用类别级资产生成器和一条仿真人工示范生成多几何、多姿态的双臂训练数据。
 
 - [Vedder：机器人学习的最后一项研究议程](../entities/article-vedder-end-of-robot-learning.md)：比较三类后训练环境的采样与复位成本；研究观点需要真机留出集检验。
