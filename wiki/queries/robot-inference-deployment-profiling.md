@@ -21,6 +21,8 @@ related:
 
 # Robot Inference Deployment and GPU Profiling · 机器人低延迟推理与 GPU 排障速查
 
+> **Query 产物**：面向机器人部署中「如何选择推理运行时，并定位端到端延迟」的问题整理。
+
 先测目标板上的业务延迟，再决定是减少主机派发、换推理后端，还是优化某个 CUDA kernel。部署格式、运行时、性能测量和功能安全是不同的问题。
 
 ## 英文缩写速查
