@@ -57,7 +57,7 @@
 | 047 | Pollen Robotics (Hugging Face) | `url:pollen-robotics.com` | Companies | natnew | [`pollen-reachy2.md`](../../wiki/entities/pollen-reachy2.md) | 复用 |
 | 048 | Sanctuary AI | `url:sanctuary.ai` | Companies | natnew | [`painode-048-sanctuaryai.md`](../../wiki/entities/painode-048-sanctuaryai.md) | 新建 |
 | 049 | Skild AI | `url:skild.ai` | Companies | natnew | [`skild-ai.md`](../../wiki/entities/skild-ai.md) | 复用 |
-| 050 | Sunday Robotics | `url:sunday.ai` | Companies | natnew | [`painode-050-sundayrobotics.md`](../../wiki/entities/painode-050-sundayrobotics.md) | 新建 |
+| 050 | Sunday Robotics | `url:sunday.ai` | Companies | natnew | [`sunday-robotics.md`](../../wiki/entities/sunday-robotics.md) | 复用（原 `painode-050` 合并） |
 | 051 | Tesla Optimus | `url:tesla.com/ai` | Companies | natnew | [`tesla-optimus.md`](../../wiki/entities/tesla-optimus.md) | 复用 |
 | 052 | Unitree Robotics | `url:unitree.com` | Companies | natnew+aichr | [`unitree.md`](../../wiki/entities/unitree.md) | 复用 |
 | 053 | Wayve | `url:wayve.ai` | Companies | natnew | [`painode-053-wayve.md`](../../wiki/entities/painode-053-wayve.md) | 新建 |

@@ -2,10 +2,24 @@
 type: entity
 project_id: sunday-memo-home-beta
 project: https://www.sunday.ai/blog/beta
+institutions:
+  - sunday-robotics
 tags: [sunday-robotics, home-robot, mobile-manipulation, laundry-folding, evaluation]
 status: complete
-updated: 2026-12-05
+updated: 2026-12-08
+related:
+  - ./sunday-robotics.md
+  - ./sunday-robotics-act1.md
+  - ./sunday-robotics-act2.md
+  - ../tasks/manipulation.md
+  - ../methods/ai-benchmark-evaluation.md
+  - ../concepts/robotics-solve-standard.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
 summary: "Sunday Memo 家庭 Beta 将 ACT-2 叠衣与分类部署到 20 户家庭，披露任务时间口径的自主占比、人类接管、家庭偏好和整机评估流程。"
+sources:
+  - ../../sources/blogs/sunday_memo_beta_deployment_2026-12-03.md
+  - ../../sources/blogs/sunday_act2_preview.md
+  - ../../sources/sites/sunday-robotics.md
 original:
   - ../../sources/blogs/sunday_memo_beta_deployment_2026-12-03.md
 ---
@@ -54,7 +68,7 @@ flowchart LR
 | 十二月 Memo Beta：99.8% | 20 户、121 次叠衣任务、1,860 件衣服的总任务时长中未由遥操作控制的比例；不是成功率 |
 | Beta 机械故障记录为零 | 公司报告的数周试点观察；不能推算长期机队故障率 |
 
-做家庭部署验收时，按任务分别报完成率、接管次数及时间、失败恢复、更新版本和在役小时。把出厂硬件标定与部署后模型微调区分开，避免用「每户不训练」掩盖整机准备和运维成本。
+做家庭部署验收时，按任务分别报完成率、接管次数及时间、失败恢复、更新版本和在役小时。把出厂硬件标定与部署后模型微调区分开，避免用「每户不训练」掩盖整机准备和运维成本。源码运行时序图：**不适用**（闭源部署报告，未公开训练/推理代码、权重或逐户试点日志）。
 
 ## 局限与风险
 
@@ -62,8 +76,9 @@ flowchart LR
 
 ## 关联页面
 
+- [周日机器人（Sunday Robotics）](sunday-robotics.md) — 公司总览、Memo 27-DoF 规格与 48h 数据飞轮
+- [ACT-1（零机器人数据基础模型）](sunday-robotics-act1.md) — 1:1 手套共设计与 Skill Transform 零遥操作起点
 - [ACT-2 模型预览与叠衣 Solve](sunday-robotics-act2.md)
-- [Sunday Robotics](painode-050-sundayrobotics.md)
 - [机器人操作](../tasks/manipulation.md)
 - [AI 模型与智能体基准评测](../methods/ai-benchmark-evaluation.md)
 - [Robotics Solve 标准](../concepts/robotics-solve-standard.md)
@@ -73,6 +88,7 @@ flowchart LR
 
 - [Memo Beta 技术报告归档](../../sources/blogs/sunday_memo_beta_deployment_2026-12-03.md)
 - [ACT-2 预览归档](../../sources/blogs/sunday_act2_preview.md)
+- [Sunday Robotics 官网与开源核查](../../sources/sites/sunday-robotics.md)
 
 ## 推荐继续阅读
 

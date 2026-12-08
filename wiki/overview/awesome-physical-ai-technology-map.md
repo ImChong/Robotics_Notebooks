@@ -124,7 +124,7 @@ sources:
 | 047 | [Pollen Robotics (Hugging Face)](../entities/pollen-reachy2.md) | natnew |
 | 048 | [Sanctuary AI](../entities/painode-048-sanctuaryai.md) | natnew |
 | 049 | [Skild AI](../entities/skild-ai.md) | natnew |
-| 050 | [Sunday Robotics](../entities/painode-050-sundayrobotics.md) | natnew |
+| 050 | [Sunday Robotics](../entities/sunday-robotics.md) | natnew |
 | 051 | [Tesla Optimus](../entities/tesla-optimus.md) | natnew |
 | 052 | [Unitree Robotics](../entities/unitree.md) | natnew+aichr |
 | 053 | [Wayve](../entities/painode-053-wayve.md) | natnew |

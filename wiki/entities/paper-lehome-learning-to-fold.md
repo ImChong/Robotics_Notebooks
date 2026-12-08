@@ -20,7 +20,7 @@ tags:
   - nvidia
   - ilia-larchenko
 status: complete
-updated: 2026-11-22
+updated: 2026-12-08
 arxiv: "2606.27163"
 code: https://github.com/IliaLarchenko/lehome_solution
 related:
@@ -36,8 +36,11 @@ related:
   - ./nvidia-so101-sim2real-lab-workflow.md
   - ./sunday-robotics-act2.md
   - ./paper-kai0.md
+original:
+  - ../../sources/papers/lehome_learning_to_fold_reading_arxiv_2606_27163.md
 sources:
   - ../../sources/papers/lehome_learning_to_fold_arxiv_2606_27163.md
+  - ../../sources/papers/lehome_learning_to_fold_reading_arxiv_2606_27163.md
   - ../../sources/sites/ilialarchenko-lehome2026.md
   - ../../sources/repos/lehome_solution.md
   - ../../sources/sites/huggingface-lehome-sim.md
@@ -220,9 +223,9 @@ sequenceDiagram
 
 ## 局限与风险
 
-- **误区：** 把「仿真第 1」直接当「真机可复现 80%」——真机赛换了评分、硬件与数据配方，且评测机不可长期占用。
-- **误区：** 认为所有辅助头都是增益来源——作者未充分消融；迁移时优先验证 action + garment/completion 头。
-- **局限：** 仿真 RL 与真机 BC+DAgger **两套半截配方**；作者自评若统一价值信号驱动真机 advantage / Best-of-N，仍有上升空间。
+- **误区：** 把「仿真第 1」直接当「真机可复现 80%」——真机赛换了评分、硬件与数据配方，且评测机不可长期占用（实测需 sim → 自家机 → 官方机二次迁移，且真机初期还暴露了 LeRobot 0.4.x 归一化 vs 角度制 10% 关节表示 bug）。
+- **误区：** 认为所有辅助头都是增益来源——作者在 v3（2026-09-20）仍注明未充分消融；且 v3 修正了此前对 CUPED $\alpha^*$ 不可直接估计的误判（事后区间 0.4–0.8，实际取 0.5）；迁移时优先验证 action + garment/completion 头。
+- **局限：** 仿真 RL 与真机 BC+DAgger **两套半截配方**，流匹配策略离开人类 DAgger 仍缺乏自主脱困与探索能力；作者自评若统一真机价值/奖励信号驱动 advantage 与 Best-of-N，仍有上升空间。
 - **工程风险：** H200 级训练、500+ GB 磁盘、Isaac Sim 与双 venv（主环境 + lehome-challenge）；竞赛代码命名与报告不完全一致。
 - **开源状态：** **已开源**（代码 + 双赛道权重 + 博客视频）；以项目页 / README 链接为准（核查日 2026-07-22）。
 
@@ -251,6 +254,7 @@ sequenceDiagram
 
 ## 参考来源
 
+- [论文全文精读（arXiv:2606.27163v3 HTML）](../../sources/papers/lehome_learning_to_fold_reading_arxiv_2606_27163.md)
 - [论文摘录](../../sources/papers/lehome_learning_to_fold_arxiv_2606_27163.md)
 - [项目博客归档](../../sources/sites/ilialarchenko-lehome2026.md)
 - [仓库归档](../../sources/repos/lehome_solution.md)
