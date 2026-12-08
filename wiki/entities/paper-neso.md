@@ -5,7 +5,7 @@ arxiv: "2612.02557"
 project: https://molinx.com/research/neso/
 code: https://github.com/molinx-ai/Neso
 status: complete
-updated: 2026-12-04
+updated: 2026-12-09
 tags: [paper, robot-use-agent, reinforcement-learning, sim2real, manipulation]
 summary: "以仿真中可验证的任务进展强化学习 27B 闭环机器人操作模型，并将成功轨迹蒸馏给 4B。"
 original:
@@ -80,6 +80,9 @@ sequenceDiagram
 - RoboDojo 的双臂 ARX-X5 零样本 60.0% 是仿真中 General Pick-up 单任务，三任务平均 25.1%。OpenARM 真机 27B 是四项未见任务 **12/40**，不能混用分母。
 - 数据集发布包含成功轨迹而非全部训练过程；“无需专家示范”指 27B 的机器人后训练，4B 仍有来自 27B 的轨迹监督。
 
+- 4B 在原套件略高于 27B，但扰动套件不占优：LIBERO-Plus Spatial 为 **63.6% / 67.8%**，LIBERO-PRO Spatial 为 **59.2% / 68.2%**（顺序均为 4B / 27B）。在 RoboDojo 的 General Pick-up 上是 **8.7% / 60.0%**，三任务平均为 **2.9% / 25.1%**。这些数字不是两版的真机对照。 [官方评测表](https://github.com/molinx-ai/Neso#results)
+- 已完成的 LIBERO-Spatial 回合中，4B 平均使用 21,564 token、交互 25 步，27B 则为 42,001 token、42 步。该结果描述的是成功完成回合的推理负担，不等于实际控制频率、端到端延迟或跨任务泛化。 [官方技术报告 §3.6](https://arxiv.org/html/2612.02557v1#S3.SS6)
+
 ## 与其他工作对比
 
 对 [智能体操作策略](../methods/agentic-manipulation-policies.md) 而言，此工作把操作指令本身交给语言模型；与行为克隆策略按固定控制频率持续发动作的机制不同。公平比较应同时报告完成率、扰动降幅和每轮交互开销。
@@ -90,7 +93,7 @@ sequenceDiagram
 
 ## 局限与风险
 
-训练仅覆盖一个仿真任务套件。接触密集任务需要单独核对逐动作等待时间和控制周期；当前少量真机迁移不足以证明普适性。公开代码、轨迹和权重有各自发布范围，不把可下载权重视为已复现训练。
+训练仅覆盖一个仿真任务套件。接触密集任务需要单独核对逐动作等待时间和控制周期；当前少量真机迁移不足以证明普适性。公开仓库提供交互推理与批量评测入口，不等于完整 Neso-RL 训练流水线。两版模型卡均标 Apache-2.0，Neso-18K 数据卡标 MIT；不要将权重许可套用到代码仓库。
 
 ## 结论
 
