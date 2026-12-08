@@ -8,7 +8,7 @@ tags:
   - manipulation
   - open-source
 status: complete
-updated: 2026-09-23
+updated: 2026-12-08
 arxiv: "2406.10721"
 code: https://github.com/wentaoyuan/RoboPoint
 related:
@@ -17,7 +17,10 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../overview/spatial-reasoning-benchmarks-technology-map.md
+original:
+  - ../../sources/papers/robopoint-v1-primary-audit.md
 sources:
+  - ../../sources/papers/robopoint-v1-primary-audit.md
   - ../../sources/papers/robopoint_arxiv_2406_10721.md
   - ../../sources/sites/robopoint.md
   - ../../sources/repos/wentaoyuan-robopoint.md
@@ -95,6 +98,18 @@ sequenceDiagram
     VLM-->>Dev: keypoint affordance
 ```
 
+## 核心机制
+
+以图像和关系式语言指令为输入，模型生成一组归一化像素坐标作为目标区域或空闲空间提示；并非输出连续动作轨迹。
+
+## 工程实践
+
+真实操作需将二维点与标定相机的深度匹配，将反投影的三维点变换到机器人坐标系，再由运动规划器检查可达性与碰撞。
+
+## 局限
+
+像素在掩码内与成功放置是不同指标。模型不提供点的置信度，输出点数也不可控。CoppeliaSim 导航不能视为室内真机导航结果。
+
 ## 关联页面
 
 - [机器人操作](../tasks/manipulation.md) — 将关键点可供性放到操作流水线中，理解它怎样连接指令和末端目标。
@@ -103,6 +118,8 @@ sequenceDiagram
 - [VLA](../methods/vla.md)
 
 ## 参考来源
+
+- [固定版本与原文核对记录](../../sources/papers/robopoint-v1-primary-audit.md)
 
 - [robopoint_arxiv_2406_10721.md](../../sources/papers/robopoint_arxiv_2406_10721.md)
 - [robopoint.md](../../sources/sites/robopoint.md)

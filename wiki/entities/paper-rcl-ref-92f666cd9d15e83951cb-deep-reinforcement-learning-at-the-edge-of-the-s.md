@@ -162,7 +162,7 @@ sequenceDiagram
 
 - 列表实体：[Awesome World-Action Models（RCL）](paper-rcl-wam-robot-learning-control-survey.md)
 - 技术地图：[RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md)
-- 被本文重新审视的相关工作：[Mastering Atari with Discrete World Models (DreamerV2)](paper-rcl-ref-e1815cc67e6f9fc2bb7e-mastering-atari-with-discrete-world-models.md)、[Dream to Control (DreamerV1)](paper-rcl-ref-23813a5cbed0b2b6d37e-dream-to-control-learning-behaviors-by-latent-im.md)
+- 被本文重新审视的相关工作：[Mastering Atari with Discrete World Models (DreamerV2)](paper-sa-2010-02193-dreamerv2-mastering-atari-with-discrete-world-mo.md)、[Dream to Control (DreamerV1)](paper-dreamer-latent-imagination.md)
 - 方法/任务：[generative-world-models.md](../methods/generative-world-models.md)、[manipulation.md](../tasks/manipulation.md)
 
 ## 参考来源

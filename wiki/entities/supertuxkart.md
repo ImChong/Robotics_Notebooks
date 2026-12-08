@@ -2,7 +2,7 @@
 type: entity
 tags: [entity, racing, kart, driving-game, open-source, gpl, game-engine, multiplayer]
 status: complete
-updated: 2026-09-18
+updated: 2026-12-08
 related:
   - ./open-source-games.md
   - ./drive-game.md
@@ -10,7 +10,10 @@ related:
   - ./carla.md
   - ../overview/racing-drift-rl-open-source-landscape.md
   - ../concepts/sim2real.md
+original:
+  - ../../sources/repos/supertuxkart-primary-audit-20261208.md
 sources:
+  - ../../sources/repos/supertuxkart-primary-audit-20261208.md
   - ../../sources/repos/supertuxkart-stk-code.md
   - ../../sources/sites/supertuxkart-net.md
 summary: "SuperTuxKart：GPL 开源卡丁车竞速游戏；Git stk-code + SVN stk-assets 双仓；CMake 全平台构建；趣味向物理（非仿真）；最新稳定 1.5（2025-10）；已开源可编译可玩。"
@@ -139,6 +142,8 @@ sequenceDiagram
 
 ## 工程实践
 
+以稳定标签 `1.5` 建立可对照基线：先确认官方 Release 的平台包，再根据锁定的 `INSTALL.md` 配齐 Git 代码和 SVN 资产，并分别记录版本。源码入口 `src/main.cpp` 最终进入 `main_loop->run()`；不能由游戏能启动推断存在汽车实物动力学或标准 RL 观测／动作接口。
+
 | 项 | 建议 |
 |----|------|
 | 首次体验 | 直接 **Download / Releases**，避免漏拉 `stk-assets` |
@@ -176,6 +181,8 @@ SuperTuxKart 是 **成熟、GPL、双仓架构** 的开源卡丁车游戏：**Gi
 - [Robot Simulation Scene Generation · 机器人仿真场景生成](../methods/robot-simulation-scene-generation.md)：其基于赛道编辑器与独立 SVN 资产库的组织方式，呈现了一种面向可交互 3D 竞速环境的场景构建与资产管理管线。
 
 ## 参考来源
+
+- [一手资料核对记录](../../sources/repos/supertuxkart-primary-audit-20261208.md)
 
 - [SuperTuxKart 项目主页归档](../../sources/sites/supertuxkart-net.md)
 - [stk-code 仓库归档](../../sources/repos/supertuxkart-stk-code.md)

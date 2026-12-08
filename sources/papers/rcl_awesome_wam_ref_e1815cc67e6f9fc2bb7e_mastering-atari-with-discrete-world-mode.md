@@ -15,7 +15,7 @@
 
 - **子类 / 象限：** 经典WM与模型式RL · 不适用
 - **Contribution（清单）：** RCL Awesome WAM 清单收录（Foundational work）；细节以原文 PDF / 项目页为准。
-- **沉淀到 wiki：** [`wiki/entities/paper-rcl-ref-e1815cc67e6f9fc2bb7e-mastering-atari-with-discrete-world-models.md`](../../wiki/entities/paper-rcl-ref-e1815cc67e6f9fc2bb7e-mastering-atari-with-discrete-world-models.md)
+- **沉淀到 wiki：** [`wiki/entities/paper-sa-2010-02193-dreamerv2-mastering-atari-with-discrete-world-mo.md`](../../wiki/entities/paper-sa-2010-02193-dreamerv2-mastering-atari-with-discrete-world-mo.md)
 
 ---
 
@@ -28,5 +28,5 @@
 
 ## 对 wiki 的映射
 
-- 实体页：[`wiki/entities/paper-rcl-ref-e1815cc67e6f9fc2bb7e-mastering-atari-with-discrete-world-models.md`](../../wiki/entities/paper-rcl-ref-e1815cc67e6f9fc2bb7e-mastering-atari-with-discrete-world-models.md)
+- 实体页：[`wiki/entities/paper-sa-2010-02193-dreamerv2-mastering-atari-with-discrete-world-mo.md`](../../wiki/entities/paper-sa-2010-02193-dreamerv2-mastering-atari-with-discrete-world-mo.md)
 - 列表实体：[`wiki/entities/paper-rcl-wam-robot-learning-control-survey.md`](../../wiki/entities/paper-rcl-wam-robot-learning-control-survey.md)

@@ -257,14 +257,14 @@ flowchart TD
 | 154 | [Diffusion for World Modeling: Visual Details Matter in Atari](../entities/paper-rcl-ref-3b350556ce83b51f84c8-diffusion-for-world-modeling-visual-details-matt.md) |
 | 155 | [Diffusion policy: Visuomotor policy learning via action diffusion](../entities/paper-diffusion-policy.md) |
 | 156 | [Diversity is all you need: Learning skills without a reward function](../entities/paper-bfm-30-diayn.md) |
-| 157 | [Dream to Control: Learning Behaviors by Latent Imagination](../entities/paper-rcl-ref-23813a5cbed0b2b6d37e-dream-to-control-learning-behaviors-by-latent-im.md) |
+| 157 | [Dream to Control: Learning Behaviors by Latent Imagination](../entities/paper-dreamer-latent-imagination.md) |
 | 158 | [Factor Graphs for Robot Perception](../entities/paper-rcl-ref-dcea01617aaebb6971e4-factor-graphs-for-robot-perception.md) |
 | 159 | [Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow](../entities/paper-rcl-ref-8c87d43c8563d21b1a7e-flow-straight-and-fast-learning-to-generate-and.md) |
 | 160 | [Improved Distribution Matching Distillation for Fast Image Synthesis](../entities/paper-rcl-ref-8be34f0cf0d2ab79e166-improved-distribution-matching-distillation-for.md) |
 | 161 | [Learning Latent Dynamics for Planning from Pixels](../entities/paper-planet-latent-dynamics.md) |
 | 162 | [Learning to summarize with human feedback](../entities/paper-rcl-ref-066817e565cc911bd5c1-learning-to-summarize-with-human-feedback.md) |
 | 163 | [LoRA: Low-Rank Adaptation of Large Language Models](../entities/paper-rcl-ref-71811bf04d6371d0bd82-lora-low-rank-adaptation-of-large-language-model.md) |
-| 164 | [Mastering Atari with Discrete World Models](../entities/paper-rcl-ref-e1815cc67e6f9fc2bb7e-mastering-atari-with-discrete-world-models.md) |
+| 164 | [Mastering Atari with Discrete World Models](../entities/paper-sa-2010-02193-dreamerv2-mastering-atari-with-discrete-world-mo.md) |
 | 165 | [Mastering diverse control tasks through world models](../entities/paper-shenlan-wm-13-dreamerv3.md) |
 | 166 | [Mean Flows for One-step Generative Modeling](../entities/paper-rcl-ref-ce6916f81594a9c4c73f-mean-flows-for-one-step-generative-modeling.md) |
 | 167 | [Model predictive control: Theory and practice—A survey](../entities/paper-rcl-ref-36bafee9274250697060-model-predictive-control-theory-and-practicea-su.md) |

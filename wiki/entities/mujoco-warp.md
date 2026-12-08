@@ -2,7 +2,7 @@
 type: entity
 tags: [software, simulation, physics-engine, gpu, mujoco, mujoco-warp, warp, deepmind, nvidia]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-08
 related:
   - ./nvidia-warp.md
   - ./newton-physics.md
@@ -15,7 +15,10 @@ related:
   - ../queries/simulator-selection-guide.md
   - ../overview/robot-training-stack-layers-technology-map.md
   - ../methods/reinforcement-learning.md
+original:
+  - ../../sources/repos/mujoco-warp-primary-audit-20261208.md
 sources:
+  - ../../sources/repos/mujoco-warp-primary-audit-20261208.md
   - ../../sources/repos/mujoco-warp.md
   - ../../sources/repos/nvidia-warp.md
   - ../../sources/repos/newton-physics.md
@@ -30,14 +33,14 @@ code: https://github.com/google-deepmind/mujoco_warp
 
 ## 一句话定义
 
-**把 MuJoCo 刚体步进搬到 NVIDIA GPU 上的执行后端**——快仿真要 GPU；CPU 只适合开发与调试。它不是 JAX 的 [MJX](./mujoco-mjx.md)，也不是 RL 环境框架。
+**把 MuJoCo 刚体步进搬到 NVIDIA GPU 上的执行后端**——快仿真要 GPU；CPU 只适合开发与调试。它不等于 [MJX-JAX](./mujoco-mjx.md)，也不是 RL 环境框架；MJX-Warp 会通过 MJX 接口调用 Warp 后端。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | MJWarp | MuJoCo Warp | 本页：Warp/CUDA 上的 MuJoCo 实现 |
-| MJX | MuJoCo JAX | JAX/XLA 重实现；可微与批量路径不同 |
+| MJX | MuJoCo XLA | 两种实现中，JAX 后端才支持自动微分 |
 | MJCF | MuJoCo XML Format | 模型与场景描述；MJWarp 尽量 drop-in |
 | PGS | Projected Gauss–Seidel | CPU MuJoCo 求解器之一；MJWarp **尚未支持** |
 | AD | Automatic Differentiation | Warp 核可微，但 MJWarp 步进 **尚未接通** |
@@ -59,12 +62,12 @@ code: https://github.com/google-deepmind/mujoco_warp
 | **渲染** | 批量 GPU 光线追踪：多世界多相机；网格 / 纹理 / heightfield / Flex / 高斯溅射 / 光照阴影 |
 | **可微** | **尚未可用**（[issue #500](https://github.com/google-deepmind/mujoco_warp/issues/500)）。要 JAX 反传先评估 [MJX](./mujoco-mjx.md) |
 
-相对 CPU MuJoCo 的官方缺口（README，2026-09-05）：
+相对 CPU MuJoCo 的功能覆盖例（固定开发树 README；核对时应以拟安装版本的官方特性表为准）：
 
 | 类别 | 缺口 |
 |------|------|
 | Integrator | `IMPLICITFAST` midpoint **不支持** |
-| Solver | `PGS`、`noslip` **尚未支持** |
+| Solver | `PGS` 尚未支持；`noslip` 在 `discrete` 积分器路径不支持 |
 | Actuator / Sensors | `PLUGIN` **尚未支持** |
 | Flex | 实验性，未全实现 / 未优化 |
 
@@ -128,6 +131,8 @@ sequenceDiagram
 
 ## 工程实践
 
+独立包的验证起点是官方 Unitree G1 基准示例，再用同一个 MJCF 小批量复核 CPU 参考和 CUDA 输出。区分首次编译、稳态步进、渲染与总训练吞吐；前两者不是同一个指标。独立 MJWarp 使用 `put_model`、`put_data` 和 `step`；本地 viewer 或录制工具需另装 `viewer` extra。
+
 | 步骤 | 做法 |
 |------|------|
 | 安装 | `pip install mujoco-warp`；开发用 `uv sync --all-extras` |
@@ -142,8 +147,8 @@ sequenceDiagram
 ## 局限与风险
 
 - **误区：「GPU MuJoCo = 可微 MuJoCo」。** Warp 框架可微，**本仓库的步进还没有接到 AD**。Newton 页上的 `diffsim_*` 示例走的是 **其他 Warp 求解器**，不要默认 MJWarp 路径可反传。
-- **误区：「换成 MJWarp 就能保留全部 CPU 特性」。** 先核对 PGS / noslip / PLUGIN / IMPLICITFAST midpoint / Flex。需要这些特性时留在 CPU [MuJoCo](./mujoco.md) 或改模型。
-- **误区：「MJWarp 和 MJX 可以混用当同一个后端」。** [MJX](./mujoco-mjx.md) 是 JAX/XLA；本页是 Warp/CUDA。Playground 的 JAX 路径经 MJX，不是把 MJWarp 内核嵌进 `jax.grad`。
+- **误区：「换成 MJWarp 就能保留全部 CPU 特性」。** 比对所选版本的积分器、求解器、插件和 Flex 特性表；已有软体或渲染示例不等于所有 Flex 组合都支持。缺所需实现时改模型或回到 CPU [MuJoCo](./mujoco.md)。
+- **误区：「用 JAX 包裹就能对 Warp 仿真求梯度」。** MJX-Warp 经 JAX 调用并不提供动力学自动微分；需梯度时核对 MJX-JAX 及其模型特性支持。
 - **硬件**：有意义的速度依赖 NVIDIA GPU；CPU 仅调试。macOS 受 [Warp](./nvidia-warp.md) 限制（无 Metal）。
 - **不是 RL 框架**：没有 observation / reward manager。缺 API 时选 [mjlab](./mjlab.md) 或 Playground，而不是在本库上自搭训练循环。
 
@@ -164,6 +169,8 @@ sequenceDiagram
 - [Reinforcement Learning](../methods/reinforcement-learning.md)
 
 ## 参考来源
+
+- [一手资料核对记录](../../sources/repos/mujoco-warp-primary-audit-20261208.md)
 
 - [mujoco_warp 仓库归档](../../sources/repos/mujoco-warp.md)
 - [NVIDIA/warp 仓库归档](../../sources/repos/nvidia-warp.md)

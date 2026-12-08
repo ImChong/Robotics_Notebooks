@@ -2,7 +2,7 @@
 type: entity
 tags: [entity, racing, driving-game, three-js, open-source]
 status: complete
-updated: 2026-12-01
+updated: 2026-12-08
 related:
   - ./nordschleife-racer.md
   - ./starter-kit-racing.md
@@ -10,7 +10,10 @@ related:
   - ./arnis.md
   - ../overview/racing-drift-rl-open-source-landscape.md
   - ../methods/model-predictive-control.md
+original:
+  - ../../sources/repos/drive-game-primary-audit-20261208.md
 sources:
+  - ../../sources/repos/drive-game-primary-audit-20261208.md
   - ../../sources/repos/drive_game.md
   - ../../sources/sites/drive_game_pages_dev.md
   - ../../sources/papers/racing_drift_rl_open_source_landscape.md
@@ -41,7 +44,7 @@ summary: "esc5221/drive-game：Three.js + 240 Hz 自研物理的纽北第一人�
 2. **高频率物理**：240 Hz 积分 + 天气/路面 grip，适合对照 [MPC](../methods/model-predictive-control.md) 论文中的轮胎饱和区直觉。
 3. **全栈可 fork**：MIT 开源，含幽灵圈、走线、AudioWorklet 引擎声与 Android 构建脚本。
 
-## 核心结构/机制
+## 核心机制
 
 - **在线：** [drive-game.pages.dev](https://drive-game.pages.dev)
 - **本地：** `npm install && npm run dev` → `localhost:8741`
@@ -70,6 +73,10 @@ sequenceDiagram
     end
 ```
 
+## 工程实践
+
+从 `package.json` 的 Vite 开发命令进入 `index.html`，再加载 `js/main.js`。主循环把一帧经过的时间累计到物理步进，每次以固定的 1/240 秒更新车辆；渲染帧率不是车辆物理频率。先检查本地固定赛道、车辆和天气配置再比较操控，避免把游戏行为当成真车动力学标定。MIT 代码许可不覆盖全部赛道和车辆资产。
+
 ## 常见误区或局限
 
 - **误区：这是 RL 训练 Gym** — 面向 **人类可玩模拟器**；要训策略见 [f1tenth-gym](./f1tenth-gym.md) 或 [xcar-rlgpu](./xcar-rlgpu.md)。
@@ -83,6 +90,8 @@ sequenceDiagram
 - [Engineering Simulation and Verification Workflow · 工程仿真建模与验证流程](../methods/engineering-simulation-workflow.md)：结合真实赛道高程数据与 240 Hz 车辆动力学积分，体现物理仿真建模与验证闭环。
 
 ## 参考来源
+
+- [一手资料核对记录](../../sources/repos/drive-game-primary-audit-20261208.md)
 
 - [sources/repos/drive_game.md](../../sources/repos/drive_game.md)
 - [sources/sites/drive_game_pages_dev.md](../../sources/sites/drive_game_pages_dev.md)
