@@ -7,6 +7,8 @@
 
 ## 一、 视觉降噪 (Visual De-cluttering)
 
+- [x] 3D 地形入场取消膨胀动效，改为由正俯视直接转至倾斜视角（2026-12-08）：调整 `docs/graph-perspective.js` 的 `setEnabled(true)` 入场过渡参数（关闭 `forceMotion` 径向收缩/膨胀过冲与球体 `popScale`、固定 `fromHeightScale: 1` 与 `fromDist: targetCam.distance`、对齐 `targetX/Y/Z` 与 `offsetPx` 并缩短为纯俯仰/偏航旋转），并将 `entryAnim.startTime` 锚定在首次 `requestAnimationFrame` 落钟以避免首次建网与 GPU 首帧编译吞掉俯视起始帧；全站 3 处 3D 地形入口（`graph.html`、`index.html`、`detail.html`）均生效，保留 `replayForceBloom()` 兼容接口与 `prefers-reduced-motion` 直达落稳，并补充 `tests/graph-perspective.test.cjs` 逐帧回归测试。
+
 - [x] 首页 Hero 英文大标题精简（2026-12-02）：统一为 Title Case「Humanoid Robotics / From Motion Control to Physical AI」，保留原有中文、换行和强调样式；同步补充 `tests/ui-tech-redesign.test.cjs` 中英标题断言。README 不变。
 
 - [x] 统一搜索摘要提取与展示：优先使用清洗后的独立摘要，跳过结构标题与代码块，路线首屏导读提取真实学习对象与路径；搜索卡片统一最多三行，按真实溢出显示展开按钮，保留详情页 Markdown。新增摘要提取回归测试。

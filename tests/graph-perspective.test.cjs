@@ -551,7 +551,7 @@ test('graph.html and style.css define borderless WebGL terrain stage, light/dark
   assert.ok(!perspectiveSrc.includes('buildPolyhedronLibrary'), '3D terrain nodes must be round spheres, not faceted polyhedra');
   assert.ok(perspectiveSrc.includes('uCamRight') && perspectiveSrc.includes('if (r2 > 1.0) discard;'), 'hubs render as analytical round spheres');
   assert.ok(perspectiveSrc.includes('uPointScale') && perspectiveSrc.includes('if (pn.hovered) radius *= 1.10;'), 'point sprites share unified world radius with subtle 1.10x hover swell');
-  assert.ok(perspectiveSrc.includes('uForceSettle') && perspectiveSrc.includes('applyForceMotion'), '3D terrain entry includes GPU force-simulation bloom motion');
+  assert.ok(perspectiveSrc.includes('uForceSettle') && perspectiveSrc.includes('applyForceMotion'), '3D terrain retains GPU force-simulation bloom helper for explicit replayForceBloom');
   assert.ok(perspectiveSrc.includes('vMeshRadial') && perspectiveSrc.includes('riseVis'), 'top-down entry fades terrain edge by unscaled mesh radial with zero bounded square grid floor');
   assert.ok(!perspectiveSrc.includes('horizonSheen'), 'far-side atmospheric blue haze removed from terrain fragment shader');
   assert.ok(perspectiveSrc.includes('stepReboundAnim') && perspectiveSrc.includes('rebounding: !!reboundAnim'), '3D node drag includes spring-force rebound simulation');
@@ -1356,6 +1356,7 @@ function makePostFxSpyEnv() {
   const base = makeMockCanvasEnv();
   const shaderSources = [];
   const uniformValues = {};
+  const frames = [];
   const overrides = {
     FRAMEBUFFER: 0x8d40,
     RENDERBUFFER: 0x8d41,
@@ -1381,6 +1382,18 @@ function makePostFxSpyEnv() {
     uniform1f(loc, val) {
       if (typeof loc === 'string') uniformValues[loc] = val;
     },
+    uniform3f(loc, x, y, z) {
+      if (typeof loc === 'string') uniformValues[loc] = [x, y, z];
+    },
+    drawElements(mode, count, type, offset) {
+      frames.push({
+        uForceSettle: uniformValues.uForceSettle,
+        uHeightScale: uniformValues.uHeightScale,
+        uHeightAmp: uniformValues.uHeightAmp,
+        uEye: Array.isArray(uniformValues.uEye) ? uniformValues.uEye.slice() : null,
+      });
+      return base.gl.drawElements(mode, count, type, offset);
+    },
   };
   const gl = new Proxy(base.gl, {
     get(target, prop) {
@@ -1388,7 +1401,7 @@ function makePostFxSpyEnv() {
       return target[prop];
     },
   });
-  return { gl, ctx2d: base.ctx2d, shaderSources, uniformValues };
+  return { gl, ctx2d: base.ctx2d, shaderSources, uniformValues, frames };
 }
 
 test('homepage 3D preview enables Y1 softPeakHighlight without altering light mode or default graph.html terrain', async () => {
@@ -1651,4 +1664,138 @@ test('3D terrain panning moves projected scene along pointer direction for deskt
     ctrl.destroy();
     dom.window.close();
   }
+});
+
+test('3D terrain entry transitions directly from top-down to oblique view without radial bloom, height swell, or distance zoom', () => {
+  const runScenario = (reducedMotion) => {
+    const dom = new JSDOM('<!doctype html><div id="wrap"><div id="stage"></div></div>', {
+      url: 'https://example.test/graph.html',
+      runScripts: 'outside-only',
+    });
+    const w = dom.window;
+    const spy = makePostFxSpyEnv();
+    const origGetContext = w.HTMLCanvasElement.prototype.getContext;
+    w.HTMLCanvasElement.prototype.getContext = function (type) {
+      if (type === 'webgl2' || type === 'webgl' || type === 'experimental-webgl') return spy.gl;
+      if (type === '2d') return spy.ctx2d;
+      return origGetContext ? origGetContext.call(this, type) : null;
+    };
+    Object.defineProperty(w.navigator, 'hardwareConcurrency', { value: 8, configurable: true });
+    Object.defineProperty(w.navigator, 'deviceMemory', { value: 8, configurable: true });
+    w.matchMedia = (q) => ({
+      matches: !!reducedMotion && String(q).includes('prefers-reduced-motion'),
+      addEventListener() {},
+      removeEventListener() {},
+    });
+
+    let fakeNow = 1000;
+    Object.defineProperty(w.performance, 'now', { value: () => fakeNow, configurable: true });
+    const rafQueue = [];
+    let nextRafId = 1;
+    w.requestAnimationFrame = (cb) => {
+      const id = nextRafId++;
+      rafQueue.push({ id, cb });
+      return id;
+    };
+    w.cancelAnimationFrame = (id) => {
+      const idx = rafQueue.findIndex((item) => item.id === id);
+      if (idx >= 0) rafQueue.splice(idx, 1);
+    };
+
+    w.eval(readFileSync(resolve(__dirname, '../docs/graph-perspective.js'), 'utf8'));
+
+    const wrapEl = w.document.getElementById('wrap');
+    const stageEl = w.document.getElementById('stage');
+    stageEl.getBoundingClientRect = () => ({ left: 0, top: 0, width: 1280, height: 720 });
+
+    const nodes = [
+      { id: 'n1', label: 'A', x: -120, y: -60 },
+      { id: 'n2', label: 'B', x: 0, y: 0 },
+      { id: 'n3', label: 'C', x: 120, y: 60 },
+    ];
+    const edges = [
+      { source: 'n1', target: 'n2' },
+      { source: 'n2', target: 'n3' },
+    ];
+
+    let buildCalls = 0;
+    const ctrl = w.RNGraphPerspective.createController({
+      wrapEl,
+      stageEl,
+      nodeCount: nodes.length,
+      persist: false,
+      defaultDistance: 1.92,
+      getViewportSize: () => ({ width: 1280, height: 720 }),
+      getGraphData: () => {
+        buildCalls += 1;
+        // Simulate expensive initial terrain build (200ms) on first render
+        if (buildCalls === 1) fakeNow += 200;
+        return { nodes, edges };
+      },
+    });
+
+    try {
+      assert.equal(ctrl.setEnabled(true), true);
+      if (reducedMotion) {
+        assert.equal(ctrl.getDebugState().entryAnimating, false, 'reduced motion skips entry transition immediately');
+        const last = spy.frames[spy.frames.length - 1];
+        assert.ok(last && last.uEye, 'reduced motion renders final frame');
+        const dist = Math.hypot(last.uEye[0], last.uEye[1] - 0.08, last.uEye[2]);
+        const pitch = Math.asin((last.uEye[1] - 0.08) / dist) * (180 / Math.PI);
+        const yaw = Math.atan2(last.uEye[0], last.uEye[2]) * (180 / Math.PI);
+        assert.equal(last.uForceSettle, 1);
+        assert.equal(last.uHeightScale, 1);
+        assert.ok(Math.abs(pitch - 38) < 0.2, `reduced tier settles directly at target pitch (got ${pitch.toFixed(2)})`);
+        assert.ok(Math.abs(yaw - (-14)) < 0.2, `reduced tier settles directly at target yaw (got ${yaw.toFixed(2)})`);
+        return;
+      }
+
+      assert.equal(ctrl.getDebugState().entryAnimating, true, 'non-reduced entry starts smooth top-down to oblique transition');
+      for (let step = 0; step < 20 && ctrl.getDebugState().entryAnimating; step++) {
+        const next = rafQueue.shift();
+        assert.ok(next, `expected animation frame at step ${step}`);
+        fakeNow += step === 0 ? 200 : (step === 1 ? 16 : 64);
+        next.cb(fakeNow);
+      }
+      assert.equal(ctrl.getDebugState().entryAnimating, false, 'entry transition completes within 20 steps');
+      assert.ok(spy.frames.length >= 10, `expected >= 10 rendered frames, got ${spy.frames.length}`);
+
+      const pitches = [];
+      const yaws = [];
+      for (let i = 0; i < spy.frames.length; i++) {
+        const f = spy.frames[i];
+        assert.equal(f.uForceSettle, 1, `frame ${i}: uForceSettle stays 1 (no radial contraction/bloom)`);
+        assert.equal(f.uHeightScale, 1, `frame ${i}: uHeightScale stays 1 (no terrain height swell)`);
+        assert.ok(Array.isArray(f.uEye), `frame ${i}: camera eye uniform captured`);
+        const dx = f.uEye[0];
+        const dy = f.uEye[1] - 0.08;
+        const dz = f.uEye[2];
+        const orbitDist = Math.hypot(dx, dy, dz);
+        assert.ok(
+          Math.abs(orbitDist - 1.92) < 1e-4,
+          `frame ${i}: orbit distance stays constant at 1.92 (got ${orbitDist.toFixed(5)})`
+        );
+        pitches.push(Math.asin(dy / orbitDist) * (180 / Math.PI));
+        yaws.push(Math.atan2(dx, dz) * (180 / Math.PI));
+      }
+
+      assert.ok(Math.abs(pitches[0] - 78) < 0.1, `frame 0 starts at top-down 78° pitch (got ${pitches[0].toFixed(2)})`);
+      assert.ok(Math.abs(pitches[1] - 78) < 0.1, `first rAF anchors clock after GPU frame 0 stall at 78° pitch (got ${pitches[1].toFixed(2)})`);
+      assert.ok(pitches[2] > 72, `frame 2 (16ms after first rAF) still starts near top-down (got ${pitches[2].toFixed(2)})`);
+      assert.ok(Math.abs(pitches[pitches.length - 1] - 36) < 0.2, `final frame lands on 36° pitch (got ${pitches[pitches.length - 1].toFixed(2)})`);
+      assert.ok(Math.abs(yaws[0]) < 0.2, `frame 0 starts at 0° yaw (got ${yaws[0].toFixed(2)})`);
+      assert.ok(Math.abs(yaws[yaws.length - 1] - (-18)) < 0.2, `final frame lands on -18° yaw (got ${yaws[yaws.length - 1].toFixed(2)})`);
+
+      for (let i = 1; i < pitches.length; i++) {
+        assert.ok(pitches[i] <= pitches[i - 1] + 1e-4, `pitch transitions monotonically top-down -> oblique (${pitches[i - 1].toFixed(2)} -> ${pitches[i].toFixed(2)})`);
+        assert.ok(yaws[i] <= yaws[i - 1] + 1e-4, `yaw transitions monotonically 0° -> -18° (${yaws[i - 1].toFixed(2)} -> ${yaws[i].toFixed(2)})`);
+      }
+    } finally {
+      ctrl.destroy();
+      dom.window.close();
+    }
+  };
+
+  runScenario(false);
+  runScenario(true);
 });
