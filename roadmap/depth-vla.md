@@ -220,7 +220,7 @@ flowchart LR
 - 当任务需要人形全身（搬箱、开门带行走）时，VLA 输出什么接口给低层——这是 [BFM 纵深](depth-bfm.md) Stage 4 的正题
 
 ### 推荐做什么
-- 测量一个开源 VLA 在目标硬件上的端到端延迟（拍照 → 动作下发），画出延迟分解表
+- 测量一个开源 VLA 在目标硬件上的端到端延迟（拍照 → 动作下发），画出延迟分解表。若瓶颈落在特定的 GPU kernel，再用 [Nsight Compute](../wiki/entities/nvidia-nsight-compute.md) 对照算力和访存指标。
 - 用行为树把 2–3 个 VLA 技能串成一个长时程任务，观察失败恢复逻辑
 
 ### 推荐读什么
