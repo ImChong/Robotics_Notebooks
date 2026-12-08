@@ -567,6 +567,10 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-08] ingest | 收录无问智科 InfiniSim 按需仿真与具身评测
+
+## [2026-12-08] ingest | 收录千寻智能 Spirit v1.8 数据效率和真机评测
+
 ## [2026-12-08] ingest | 收录 MIT RoboBuilder 软硬件协同设计与真机视频反馈
 
 ## [2026-12-08] ingest | sources/blogs/anthropic_fde_agent_playbook_2026_12_07.md — 收录 Anthropic 企业智能体五阶段交付方法；原文未提供配套可运行源码
