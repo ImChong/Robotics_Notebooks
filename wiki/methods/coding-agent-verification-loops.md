@@ -11,6 +11,7 @@ status: complete
 updated: 2026-12-01
 summary: "Coding Agent 验证闭环将 E2E、属性测试、差分测试和独立评审组成有证据的交付门禁；强调在真实系统运行、按 diff 触发可靠性检查、隔离审查规则，并用事故反例持续校准验证器。"
 related:
+  - ../entities/paper-bennufork.md
   - ../concepts/coding-agent-orchestration-and-cognitive-oversight.md
   - ../concepts/agentic-coding-software-fundamentals.md
   - ../comparisons/coding-agent-verification-vs-code-review.md
@@ -149,6 +150,8 @@ flowchart TD
 - [Paseo](../entities/paseo-agent-workspace.md) 与 [Happy](../entities/happy-agent-sync.md)：对比自托管客户端链路与加密会话同步，分别核对中继、可见元数据与服务权益。
 
 ## 关联页面
+
+- [BennuFork](../entities/paper-bennufork.md)：用预注册的成对仿真验收决定是否合回开发分支；公开种子自测不等于官方隐藏评测。
 
 - [Poke & Wiggle 真机复现](../entities/paw-agent-native-cern.md)：方法与基线配对复测，先审查会改变原主张的实现偏差。
 - [Gemini 4 Neon 多 Agent 团队教程](../entities/movez-gemini-4-neon-agent-team.md)：共享看板上的分工、只读验收与返工案例。

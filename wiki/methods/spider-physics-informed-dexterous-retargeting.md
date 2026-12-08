@@ -8,6 +8,7 @@ date: 2026-05-17
 updated: 2026-11-15
 venue: "2025.11"
 related:
+  - ../entities/paper-morphmpc.md
   - ../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md
   - ../overview/humanoid-paper-notebooks-index.md
   - ../concepts/motion-retargeting.md
@@ -162,6 +163,8 @@ sequenceDiagram
 - **fast 示例**可跳过部分阶段做冒烟；论文级复现建议走完整 pipeline。
 
 ## 关联页面
+
+- [MorphMPC](../entities/paper-morphmpc.md)：对照离线动作重定向：外层重选接触对应，内层做可微接触闭环 MPC。
 
 - [Motion Retargeting（动作重定向）](../concepts/motion-retargeting.md) — 任务定义与「运动学 vs 动力学」分层坐标。
 - [Motion Retargeting Pipeline（动作重定向流水线）](../concepts/motion-retargeting-pipeline.md) — 本方法在「IK → 物理修补」段的一种采样式落点。

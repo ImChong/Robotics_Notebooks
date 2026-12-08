@@ -10,6 +10,7 @@ sources:
 original:
   - ../../sources/sites/method-agent-planning-feedback-primary-20261126.md
 related:
+  - ../entities/paper-pat-local-physical-agent.md
   - ./agent-tool-use-interface.md
   - ./coding-agent-verification-loops.md
   - ../concepts/agentic-software-factory-harness.md
@@ -90,6 +91,8 @@ sequenceDiagram
 模型自评可能与执行器错误相关；优先用工件和程序断言。更长上下文或更多尝试不保证改善，要对照固定流程测成功率、平均耗时和停不下来的失败。
 
 ## 关联页面
+
+- [PAT](../entities/paper-pat-local-physical-agent.md)：利用层级系统自己成功的执行数据改进底层 VLA，再用本地编排器调度。
 
 - [ReHarness](../entities/paper-reharness.md)：把当前执行反馈回传给被检索的旧记忆，限制修订只能使用原轨迹证据。
 

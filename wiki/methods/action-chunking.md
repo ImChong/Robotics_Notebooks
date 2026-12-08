@@ -25,6 +25,7 @@ sources:
   - ../../sources/papers/receding_horizon_il_primary_refs.md
   - ../../sources/blogs/seohong_behavioral_cloning_mystery.md
 related:
+  - ../entities/paper-a-simple-world-action-model.md
   - ../entities/paper-discrete-forcing.md
   - ../concepts/receding-horizon-policy-execution.md
   - ../entities/paper-act.md
@@ -282,6 +283,8 @@ ACT 评测中开启 temporal_agg 时每步查询策略并重叠融合。同时�
 覆盖核对见 [HMI 开源项目主表覆盖索引](../queries/hmi-opensource-projects-coverage.md)。
 
 ## 关联页面
+
+- [FAR](../entities/paper-a-simple-world-action-model.md)：用冻结视觉特征作单次动作块回归，不需要逐步动作去噪。
 
 - [DuoRT](../entities/duort.md)：快慢系统并行的推理框架，比较端到端延迟时需记录动作段执行配置。
 - [PACE](../entities/paper-pace-progress-conditioned-execution.md)：把执行进度作为动作重规划条件；与只看固定动作块长度的策略对比。

@@ -8,6 +8,7 @@ original:
   - ../../sources/repos/nvlabs_foundation_stereo.md
   - ../../sources/repos/s2m2.md
 related:
+  - ../entities/paper-stereovit.md
   - ../entities/paper-nbs-no-bias-stereo.md
   - ../entities/paper-dinov2.md
   - ../entities/paper-dpt.md
@@ -198,6 +199,8 @@ sequenceDiagram
 - **Sim2Real：** 深度噪声对 manipulation 比 loco 更敏感（参见 [REGRIND](../methods/regrind-retargeting-guided-rl.md) 等线的 sim2real 讨论）。
 
 ## 关联页面
+
+- [StereoViT](../entities/paper-stereovit.md)：用单次前向估计视差，并将可复用的双目特征接入操作策略。
 
 - [NBS（No Bias Stereo）](../entities/paper-nbs-no-bias-stereo.md) — 本页范式锚点
 - [DINOv2](../entities/paper-dinov2.md) / [DPT](../entities/paper-dpt.md) — NBS 骨干与头

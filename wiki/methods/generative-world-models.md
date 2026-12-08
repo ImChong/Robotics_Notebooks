@@ -4,6 +4,7 @@ tags: [world-models, generative-ai, simulation, video-generation, driving]
 status: complete
 updated: 2026-12-07
 related:
+  - ../entities/paper-vld-wam.md
   - ../entities/paper-worldtrace-addressable-memory-video-world-models.md
   - ../entities/paper-lejepa.md
   - ../entities/paper-lewm.md
@@ -551,6 +552,8 @@ sequenceDiagram
 [World-T³](../entities/paper-world-t3.md) 以位姿索引的测试时训练记忆保存历史视觉特征，在有界上下文之外改善场景重访一致性；作者在 B200 上报告实时生成。
 
 ## 关联页面
+
+- [VLD-WAM](../entities/paper-vld-wam.md)：不生成未来像素，改为预测视觉潜特征的帧间变化，用于动作学习。
 
 - [WBench-Long](../entities/paper-wbench-long.md)：长时间导航同时检查动作响应与回访一致性，避免只用单段视频质量代替记忆。
 
