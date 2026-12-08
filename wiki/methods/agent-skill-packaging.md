@@ -2,7 +2,7 @@
 type: method
 tags: [agent, skills, workflow]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-08
 summary: "把可复用任务指引、工具约束与可选脚本组织成可按需加载的技能。"
 sources:
   - ../../sources/sites/method-agent-skill-packaging-primary-20261126.md
@@ -10,6 +10,7 @@ sources:
 original:
   - ../../sources/sites/method-agent-skill-packaging-primary-20261126.md
 related:
+  - ../entities/pixelcore.md
   - ./agent-tool-use-interface.md
   - ./agent-planning-feedback.md
   - ../concepts/agentic-coding-software-fundamentals.md
@@ -59,6 +60,8 @@ flowchart LR
 规范验证关注名称、目录与前置字段，不验证事实准确性、可移植性或脚本安全。产品可能使用不同的发现及权限模型，跨客户端迁移前要重测。
 
 ## 关联页面
+
+- [Pixelcore](../entities/pixelcore.md)：把创作说明、按需参考、引擎、脚手架和结果检查打包在同一个技能内。
 
 - [智能体工具调用接口](agent-tool-use-interface.md)
 - [Agent Skill 封装 vs MCP 工具契约 vs CLI/SDK 调用接口](../comparisons/agent-skill-packaging-vs-mcp-cli-tool-interfaces.md)
