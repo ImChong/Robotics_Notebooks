@@ -4,7 +4,7 @@ title: "NVIDIA Nsight Systems: System-Wide Performance Profiling · 系统级性
 date: 2026-12-08
 updated: 2026-12-08
 tags: [tooling, profiling, tracing, cuda, gpu, nvidia, deployment]
-status: draft
+status: complete
 project_id: nvidia-nsight-systems
 project: https://docs.nvidia.com/nsight-systems/UserGuide/index.html
 summary: "NVIDIA Nsight Systems 将 CPU、CUDA API、GPU kernel、内存拷贝及 NVTX 业务区间放在时间线上，帮助机器人团队定位推理到执行链路上的空档、同步等待与尾延迟。"
@@ -68,10 +68,11 @@ flowchart LR
 
 ## 工程实践
 
-下面是一轮 Linux 轻量采集示例；用自己的程序替换 `./policy_runner`。它从启动采集，最多 20 秒；若要排除启动与编译阶段，可在程序中标记暖机后的窗口，并按手册启用 `--capture-range=nvtx`。采集开关与目标平台先以本机的 `nsys profile --help` 为准。
+下面是一轮 Linux 轻量采集示例；用自己的程序替换 `./policy_runner`。它从启动采集，最多 20 秒；示例用 `--kill=none` 避免到时由采集器终止目标。若要排除启动与编译阶段，在程序中标记暖机后的区间，再用 `--capture-range=nvtx` 与 `--nvtx-capture=范围名@域名` 选择它；NVTX 标记本身不等同于启动和结束采集。采集开关与目标平台先以本机的 `nsys profile --help` 为准。
 
 ```bash
-nsys profile --trace=cuda,nvtx --duration=20 --sample=none --cpuctxsw=none -o policy_trace ./policy_runner
+nsys profile --trace=cuda,nvtx --duration=20 --kill=none --discard-environment=true \
+    --sample=none --cpuctxsw=none -o policy_trace ./policy_runner
 nsys stats --report cuda_gpu_kern_sum --report cuda_api_sum policy_trace.nsys-rep
 ```
 
@@ -80,9 +81,17 @@ nsys stats --report cuda_gpu_kern_sum --report cuda_api_sum policy_trace.nsys-re
 - CUDA Graph 优先看图级；需要逐节点定位时再用 `--cuda-graph-trace=node`。详细追踪会扰动结果，修复前后都用无 profiler 基线复测。
 - 报告增大或缺事件时，先查 Diagnostics Summary、采集开关和结束时是否正常落盘；GPU Metrics 可用性取决于设备、目标平台与权限。这里核对了文档与命令语法来源，未执行 GPU 采集。
 
+### 场景选择：只打开要查的采集源
+
+| 问题 | 首先看什么 | 边界 |
+|---|---|---|
+| 机器人视频输入或仿真渲染抖动 | 视频硬件与 Video Codec SDK API 轨道，或相应图形 API 的 frame 数据 | 设备侧视频采集是独立开关；API 没有事件，不代表硬件没有工作。Vulkan 计算/拷贝队列的命令缓冲区结束位置可能早于实际。 |
+| 训练多卡通信或容器里的 CPU 空档 | 通信 API、CUDA 异步工作与对应 NIC 指标；容器用 CLI 采集，离线看报告 | 高级 NCCL trace 受 NCCL 版本影响，单 rank 通信不记录；宿主 perf 与容器权限决定 CPU 采样是否可用。 |
+| 机载与工作站的两个报告 | 先对齐时钟，再比较跨机器事件 | 默认 UTC 对齐受系统时钟误差影响；同机可用硬件计数器。vClock 是实验性相关工具，不改系统时钟，也不保证固定误差。 |
+
 ## 局限与风险
 
-时间线的事件关联可以缩小问题位置，不能代替同步时钟、实测控制周期和硬件验收。在 Jetson 上须按实际 JetPack 配套工具版本和目标文档检查功能，不能照搬工作站的 GPU 或 CPU 采集选项。报告共享前检查其中是否包含命令参数、文件路径或应用标记等敏感信息。
+时间线的事件关联可以缩小问题位置，不能代替同步时钟、实测控制周期和硬件验收。在 Jetson 上须按实际 JetPack 配套工具版本和目标文档检查功能，不能照搬工作站的 GPU 或 CPU 采集选项。远程 GUI 的 SSH 仅用于初始连接等步骤，分析命令与数据走未加密的连接；跨不可信网络优先在目标侧录制，再用受保护渠道转移报告。共享前检查命令参数、路径和业务标记；`--discard-environment=true` 只排除环境变量，不做整份报告脱敏。
 
 ## 关联页面
 
