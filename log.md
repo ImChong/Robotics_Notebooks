@@ -567,6 +567,10 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-08] ingest | 复核 Discrete Forcing，补 RoboTwin Clean 50 源码与评测入口
+
+## [2026-12-08] ingest | 复用 Mundo 节点，补论文评测和公开推理时序
+
 ## [2026-12-08] ingest | 收录 ExtendBFM：交互感知的人形全身控制
 
 ## [2026-12-08] ingest | 复核安全条件化动作跟踪：补仿真指标口径和 ONNX 部署时序
