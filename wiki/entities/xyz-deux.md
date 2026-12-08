@@ -2,16 +2,20 @@
 type: entity
 tags: [service-robot, mobile-manipulation, semi-humanoid, dexterous-hand, data-glove, teleoperation, imitation-learning, physical-ai, xyz-corp, closed-source]
 status: complete
-updated: 2026-09-02
+updated: 2026-12-08
+code: https://github.com/xyz-brainx/deux_description
 related:
   - ../tasks/teleoperation.md
   - ../tasks/manipulation.md
   - ../comparisons/data-gloves-vs-vision-teleop.md
   - ../methods/imitation-learning.md
+  - ./sunday-robotics.md
   - ./sunday-robotics-act2.md
   - ./handumi.md
   - ./twindex.md
   - ../overview/humanoid-hardware-101-sensing-end-effectors.md
+original:
+  - ../../sources/sites/xyzcorp-deux.md
 sources:
   - ../../sources/sites/xyzcorp-deux.md
 summary: "DEUX（XYZ, 2026）是面向零售等场景的半人形双臂移动服务机器人：三指手 + Glove X 1:1 零样本重定向真店采数，Brain X 做 IL/RL/对话动作闭环；ROS 2 宣称可用，训练代码与数据未开源。"
@@ -27,7 +31,7 @@ summary: "DEUX（XYZ, 2026）是面向零售等场景的半人形双臂移动服
 | 形态 | 移动双臂 + 升降躯干 + 双三指手 |
 | 配套采数 | **Glove X**（独立板载，&lt;50 ms 多模态同步） |
 | 软件栈叙事 | **Brain X** + ROS 2 / Python / DEUX Controller |
-| 开源状态（2026-07-27） | **未开源** |
+| 开源状态（2026-12-08 复核） | **仅 URDF 描述包开源**（[`deux_description`](https://github.com/xyz-brainx/deux_description)，Apache-2.0）；BrainX 训练/推理与数据闭源 |
 
 ## 一句话定义
 
@@ -90,7 +94,7 @@ flowchart TB
 |----|------|
 | 尺寸 / 高度 | W530×D652 mm；高度 **900–1550 mm** 可调 |
 | 质量 | 底盘 35 kg + 上身 25 kg ≈ **60 kg** |
-| 关节构成 | 7DoF 臂×2、7DoF 灵巧手×2、1DoF 升降、3DoF swerve 底盘（分项合计 **32 DoF**；规格表头写「30」与分项/营销「32」不一致，**以 32 为准并标注疑似笔误**） |
+| 关节构成 | 7DoF 臂×2、7DoF 灵巧手×2、1DoF 升降、3DoF swerve 底盘（分项合计 **32 DoF**；2026-12 复核官网规格表头已从早前的「30」修正为 **32 DoF**） |
 | 末端 | **三指**专有手；三点接触稳定抓取叙事 |
 | 控制 / 软件 | **1 kHz CAN-FD**；**ROS 2**、Python、DEUX Controller |
 | 算力 | **NVIDIA Thor** 选配另售 |
@@ -121,13 +125,13 @@ flowchart TB
 |------|--------|
 | 选型 | 需要 **门店一体机 + 厂商任务建模** 时看预购包；需要 **可复现训练栈** 时不要把 DEUX 当开源基座 |
 | 采数对照 | 要 **跨机器人迁移** → [HandUMI](./handumi.md) / UMI 族；要 **与三指手严格对齐的手套流** → 读 DEUX/Glove X 主张并假设数据锁定在该 embodiment |
-| 部署接口 | 产品页仅保证 **ROS 2 / Python / DEUX Controller** 叙事；无公开 API 文档仓 |
-| 源码运行时序图 | **不适用**（截至 2026-07-27 无可运行官方训练/推理仓库） |
+| 部署接口 | 产品页仅保证 **ROS 2 / Python / DEUX Controller** 叙事；开源仓 [`xyz-brainx/deux_description`](https://github.com/xyz-brainx/deux_description) 含 ROS 2 Jazzy URDF/xacro 与 RViz 可视化，无策略控制源码 |
+| 源码运行时序图 | **不适用**（仅机械 URDF/RViz 描述包开源，BrainX 策略训练与真机控制仓未公开） |
 
 ## 局限与风险
 
-- **未开源（2026-07-27）：** 产品页与主站 **无** GitHub / HF / 数据集链接；同名空 GitHub 组织 **未** 被官网引用。详见 [sources/sites/xyzcorp-deux.md](../../sources/sites/xyzcorp-deux.md)。
-- **营销规格不一致：** DoF 表头「30」vs 分项/文案「32」；医院/家庭场景多为叙事，**定量成功率与 Scope 未公布**（对比 Sunday 的 Solve 三元组更难审计）。
+- **策略与数据闭源（2026-12-08 复核）：** 仅公开机械描述包 `deux_description`，BrainX（官网 `/technology` 称基于 NVIDIA Isaac GR00T N1.6 扩展并自报叠衣耗时降幅 >50%）训练/推理代码、权重、Glove X 固件与真店数据集均未公开。详见 [sources/sites/xyzcorp-deux.md](../../sources/sites/xyzcorp-deux.md)。
+- **定量指标缺失与路径变更：** 门店/家庭场景与叠衣加速宣称缺少定量成功率、实验协议与 Scope 声明（对比 Sunday 的 Solve 三元组更难审计）；原 `/93` 与 `/tech` 链接已 404，迁移至 `/about` 与 `/technology`。
 - **「零样本免校正」不可独立验证：** 1:1 接触点设计可降低 retarget 难度，但不等于跨操作员/跨物体的零误差；无公开标定协议或误差曲线。
 - **算力与总拥有成本：** 标价不含 **NVIDIA Thor**；任务建模仅含 **一轮**——后续门店适配成本未透明。
 - **厂商锁定：** Glove X ↔ DEUX 手绑定，数据飞轮难外溢到开源臂/手生态。
@@ -138,7 +142,7 @@ flowchart TB
 - [数据手套 vs 视觉遥操作](../comparisons/data-gloves-vs-vision-teleop.md) — Glove X 作为商业手套路线样本
 - [Imitation Learning](../methods/imitation-learning.md) — 示范数据 → 策略的主线方法
 - [Manipulation](../tasks/manipulation.md) — 零售/家务操作任务语境
-- [ACT-2 / Sunday Robotics](./sunday-robotics-act2.md) — 另一三指移动服务/家用闭源对照
+- [周日机器人（Sunday Robotics）](./sunday-robotics.md) · [ACT-2](./sunday-robotics-act2.md) — 另一三指移动服务/家用全栈闭源对照
 - [HandUMI](./handumi.md) — 开源、跨臂可重定向的无机器人示教对照
 - [TwinDEX](./twindex.md) — 三指外骨骼–同构手共设计；纯 robot-free（自变量，闭源）
 - [Humanoid Hardware 101 · 传感与末端](../overview/humanoid-hardware-101-sensing-end-effectors.md) — 三指末端单位经济性论点
@@ -150,5 +154,6 @@ flowchart TB
 ## 推荐继续阅读
 
 - DEUX 产品页：<https://xyzcorp.imweb.me/DEUX>
-- XYZ TECHNOLOGY（Brain X）：<https://xyzcorp.imweb.me/tech>
-- XYZ ABOUT（时间线 / 试点）：<https://xyzcorp.imweb.me/93>
+- DEUX ROS 2 URDF 描述仓：<https://github.com/xyz-brainx/deux_description>
+- XYZ TECHNOLOGY（Brain X）：<https://xyzcorp.imweb.me/technology>
+- XYZ ABOUT（时间线 / 试点）：<https://xyzcorp.imweb.me/about>

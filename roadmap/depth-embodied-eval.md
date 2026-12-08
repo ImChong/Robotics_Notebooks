@@ -217,6 +217,7 @@ flowchart LR
 - [Tacinf / Taco](../wiki/entities/paper-tacinf.md) — 配对 Sim2Real 触觉力评测基准，区分任务成功、目标力与测量力（`xiangixn/Taco` 已开源）
 - [ManiSkill-HAB](../wiki/entities/paper-notebook-maniskill-hab-a-benchmark-for-low-level-manipula.md) · [Mimicking-Bench](../wiki/entities/paper-notebook-mimicking-bench-a-benchmark-for-generalizable-hu.md) — 低层操作 / 人形模仿套件
 - [VLA SOTA Leaderboard](../wiki/entities/vla-sota-leaderboard.md) — 桌面 VLA 相对位次的外部索引（分数摘自论文，注意协议差异）
+- [Robotics Solve 标准](../wiki/concepts/robotics-solve-standard.md) · [Sunday Memo 家庭 Beta](../wiki/entities/sunday-memo-home-beta.md) — Performance × Scope × Adaptation cost 三元组声明审计框架，以及真实家庭试点的任务时长非遥操作占比（99.8%）与规则叠衣成功率（99.1%）口径区分
 
 ### 学完输出什么
 - 一份带**失败模式分解**的评测报告，而不是单一成功率

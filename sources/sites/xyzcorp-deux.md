@@ -1,12 +1,15 @@
 # DEUX（XYZ Corp · 半人形服务机器人产品页）
 
 - **类型：** 产品 / 项目站（商业服务机器人）
-- **收录日期：** 2026-07-27
+- **收录日期：** 2026-07-27（2026-12-08 实时页面与公开代码仓库复核）
 - **产品页：** <https://xyzcorp.imweb.me/DEUX>
 - **公司主站：** <https://xyzcorp.imweb.me/>
-- **公司 ABOUT：** <https://xyzcorp.imweb.me/93>
-- **TECHNOLOGY：** <https://xyzcorp.imweb.me/tech>
-- **联系：** contact@xyzcorp.io
+- **公司 ABOUT：** <https://xyzcorp.imweb.me/about>（2026-12-08 核查：原 `/93` 路径已返回 404，迁移至 `/about`）
+- **TECHNOLOGY：** <https://xyzcorp.imweb.me/technology>（2026-12-08 核查：原 `/tech` 路径已返回 404，迁移至 `/technology`）
+- **代码（URDF 描述包）：** <https://github.com/xyz-brainx/deux_description>（Apache-2.0，仅含机器人 URDF/xacro、STL 网格、RViz 与 ROS 2 launch 配置；无 BrainX 模型权重或控制源码）
+- **联系：** contact@xyzcorp.ai（2026-12-08 页脚更新，原 `contact@xyzcorp.io`）
+- **核对范围：** 2026-12-08 通读 `https://xyzcorp.imweb.me/DEUX`、`/about`、`/technology` 全部英文公开文本，并核查网页直链的 `github.com/xyz-brainx/deux_description` 仓库目录与 README。
+- **通读：** 已完成
 - **说明：** 韩国 **XYZ（(주)엑스와이지 / XYZ Corp）** 的 **半人形（semi-humanoid）双臂移动服务机器人 DEUX 1.0** 产品页；配套 **Glove X** 数据采集手套与 **Brain X** 行为/智能栈。
 
 ## 一句话
@@ -19,19 +22,18 @@
 - **移动双臂服务机器人规格可引用**：高度可调、万向移动基座、CAN-FD 1 kHz、ROS 2 / Python SDK 叙事；便于与开源/学术平台对照选型。
 - **闭源商业 Physical AI 闭环案例**：真店数据 → Glove X 多模态采集 → Brain X（IL/RL/对话动作）→ 门店试点，适合写进遥操作/模仿学习产业对照，而非复现入口。
 
-## 项目页核查（步骤 2.5 · 2026-07-27）
+## 项目页核查（步骤 2.5 · 2026-07-27 首核 / 2026-12-08 复核）
 
 | 核查项 | 结论 |
 |--------|------|
-| **DEUX 页导航 / Footer** | ABOUT / TECHNOLOGY / ROBOT / CONTACT、Career、SNS（YouTube / Facebook / Medium）；**无 Code / GitHub / Hugging Face / Zenodo 入口** |
-| **HTML 检索** | `github.com` / `huggingface` / `open-source` **无匹配**；可见 **ROS 2 Support**、**NVIDIA Thor（选配另售）** |
-| **同名 GitHub 组织** | `XYZCorp` / `xyz-corp` 等公共仓数为 **0**，且 **未** 从产品页链出；**不得**当作官方开源入口 |
-| **开放程度** | **未开源** — 训练/推理代码、权重、真店数据集、完整 CAD/固件均未公开 |
-| **部分开放** | 营销规格表、预购价、场景视频/动图；软件侧仅宣称 **ROS 2 / Python / DEUX Controller**（无公开仓） |
+| **DEUX 页导航 / Footer** | ABOUT（`/about`）、TECHNOLOGY（`/technology`）、ROBOT、BARISBREW、DEUX、STORAGY、CONTACT、SNS（Instagram / Medium） |
+| **开放代码（2026-12-08 更新）** | `/DEUX` 页面已直接链出 [`github.com/xyz-brainx/deux_description`](https://github.com/xyz-brainx/deux_description)（Apache-2.0，`pushed_at: 2026-07-20`），公开 URDF/xacro 身体与左右手模型、STL 网格、RViz 与 Gazebo 配置（ROS 2 Jazzy） |
+| **模型与软件边界** | **核心策略与数据未开源** — `xyz-brainx` 组织下仅此 1 个描述仓；**BrainX**（2026-12 `/technology` 页说明基于 NVIDIA Isaac GR00T N1.6 扩展，并自称叠衣时间降幅 >50%）的训练/推理源码、权重、Glove X 固件与真店数据集均未公开 |
+| **2026-12 网站变更注记** | 原 `/DEUX` 规格表头笔误「Total 30 DoF」在现页面已修正为 **Total 32 DoF**；`/about` 新增 2026-08 与 Galaxea（BrainX）、2026-10 供货 NVIDIA 实训项目 10 台 DEUX 及 3,000 种非语言表情展示等里程碑；原 `/93` 与 `/tech` 链接均已 404 |
 
-- **代码：** 截至入库日 **无官方仓库链接**
+- **代码：** 仅公开机械描述包 <https://github.com/xyz-brainx/deux_description>（Apache-2.0）；BrainX 训练/推理与控制闭源
 - **数据集：** **未公开**（真店 / Glove X 多模态数据为 proprietary）
-- **模型 checkpoint：** **未公开**（Brain X / behavior models）
+- **模型 checkpoint：** **未公开**（BrainX / behavior models）
 
 ## 公开信息要点（产品页归纳）
 
@@ -95,17 +97,19 @@
 
 说明：含 **BrainX + 一轮任务建模**；**NVIDIA Thor 算力另售**。
 
-### 公司时间线（ABOUT，与 DEUX 相关）
+### 公司时间线（`/about` 与 DEUX / Physical AI 相关）
 
 | 日期 | 事件 |
 |------|------|
-| 2026-04 | 发布双臂半人形 **DEUX 1.0** |
-| 2026-07 | **DEUX 1.0** 启动商业门店试点部署 |
 | 2026-01 | Series B **KRW 130 亿**；合办 ROSCon Korea 2026 |
+| 2026-04 | 发布双臂半人形 **DEUX 1.0** |
 | 2026-06 | 与 **NVIDIA** Physical AI Training Program（AI Campus）合作等 |
+| 2026-07 | **DEUX 1.0** 启动商业门店试点部署 |
+| 2026-08 | 与 **Galaxea** 签署 BrainX 机器人智能合作 MOU |
+| 2026-10 | 供货 **10 台 DEUX** 用于 NVIDIA 实训项目；展示支持 3,000 种非语言表情的社交智能版本 |
 
 ## 交叉链接
 
 - Wiki 实体：[xyz-deux.md](../../wiki/entities/xyz-deux.md)
-- 对照：[sunday-robotics-act2.md](../../wiki/entities/sunday-robotics-act2.md)、[handumi.md](../../wiki/entities/handumi.md)
+- 对照：[sunday-robotics.md](../../wiki/entities/sunday-robotics.md)、[sunday-robotics-act2.md](../../wiki/entities/sunday-robotics-act2.md)、[handumi.md](../../wiki/entities/handumi.md)
 - 任务 / 对比：[teleoperation.md](../../wiki/tasks/teleoperation.md)、[data-gloves-vs-vision-teleop.md](../../wiki/comparisons/data-gloves-vs-vision-teleop.md)

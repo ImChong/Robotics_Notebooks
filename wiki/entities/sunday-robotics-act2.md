@@ -1,9 +1,16 @@
 ---
 type: entity
+project_id: sunday-robotics-act2
+project: https://www.sunday.ai/blog/act-2-preview
+institutions:
+  - sunday-robotics
 tags: [home-robot, mobile-manipulation, foundation-model, deformable-manipulation, laundry-folding, sunday-robotics, solve-standard, post-training]
 status: complete
-updated: 2026-12-04
+updated: 2026-12-08
 related:
+  - ./sunday-robotics.md
+  - ./sunday-robotics-act1.md
+  - ./sunday-memo-home-beta.md
   - ../concepts/robotics-solve-standard.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
@@ -129,19 +136,23 @@ flowchart TB
 [2026 年 12 月公开的 Memo 家庭 Beta](sunday-memo-home-beta.md) 是单独的部署报告。其 99.8% 指任务时长中未受遥操作控制的比例，不能与本页 785 次叠衣尝试的 99.1% 成功率直接比较。
 
 - **评测协议可借鉴：** 固定 **5 星折痕 rubric**（过折/错位/未折元素/堆叠错误各扣 1 星；2 inch 阈值）；**双轮 annotator + review lead**；rubric **评测前锁定**。
+- **源码运行时序图：** **不适用**（全栈闭源；2026-12-08 复核 `github.com/sunday-robotics` 仅含 5 个 Apache-2.0 基础设施 fork，`HF = 0`，无公开训练或推理入口）。
 - **机队飞轮：** 同一 base 多任务共训；博客主张每完成一个 Solve，共享行为（抓取、整理、全身协调）反哺下一任务。
 - **选型对照：** 需要 **可复现开源栈** 时优先 [TidyBot2](./tidybot2.md)、[LeRobot](./lerobot.md)（含 `folding_latest` 示范）；评估 **闭源家用可靠性主张** 时必读 **Solve 边界** 而非 headline SR；另一三指移动服务样本见韩国 [DEUX](./xyz-deux.md)（真店采数 + Glove X，**无** 公开 Solve 定量）。
 
 ## 局限与风险
 
 - **非 peer-reviewed：** 2026-07 为预览博文；post-training 与架构细节 **另文待发**。
-- **未开源（2026-07-17）：** [sunday.ai](https://www.sunday.ai/) **无** GitHub / 权重 / 数据集；复现与第三方审计不可行。见 [sources/sites/sunday-robotics.md](../../sources/sites/sunday-robotics.md)。
+- **未开源（2026-07-17 首核 / 2026-12-08 复核）：** [sunday.ai](https://www.sunday.ai/) **无** GitHub / 权重 / 数据集；`github.com/sunday-robotics` 仅 5 个基础设施 fork，复现与第三方审计不可行。见 [sources/sites/sunday-robotics.md](../../sources/sites/sunday-robotics.md)。
 - **自评 bias：** 成功率与折痕质量由 **内部标注团队** 评定；虽称双审，仍非独立 benchmark。
 - **衬衫样本偏少：** 最低分项衬衫 **n=19**，置信区间宽（**89.6–99.9%**）。
 - **与 ACT-1 数据隔离：** 「零机器人数据预训练」与具体数据混合比例、Memo 机队采集占比 **未公开**。
 
 ## 关联页面
 
+- [周日机器人（Sunday Robotics）](./sunday-robotics.md) — 公司总览、Memo 27-DoF 硬件与 48h 数据飞轮
+- [ACT-1：零机器人数据基础模型](./sunday-robotics-act1.md) — Skill Capture Glove 1:1 共设计与 Skill Transform 零遥操作预训练
+- [Sunday Memo 家庭 Beta](./sunday-memo-home-beta.md) — 20 户真实家庭试点与任务时长自主占比口径
 - [Robotics Solve 标准](../concepts/robotics-solve-standard.md) — Performance / Scope / Adaptation cost 评测框架
 - [Manipulation](../tasks/manipulation.md) — 可变形物体与家用操作任务语境
 - [VLA](../methods/vla.md) — 与 π₀、GEN 等「缩放降低适配数据」叙事对照

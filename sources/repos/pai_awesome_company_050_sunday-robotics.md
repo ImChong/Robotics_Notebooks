@@ -10,7 +10,7 @@
 - **主链接：** <https://www.sunday.ai/>
 - **代码：** 未在清单中标注
 - **清单摘要：** Building generalist robots and foundation models for physical intelligence.
-- **沉淀到 wiki：** [`wiki/entities/painode-050-sundayrobotics.md`](../../wiki/entities/painode-050-sundayrobotics.md)
+- **沉淀到 wiki：** [`wiki/entities/sunday-robotics.md`](../../wiki/entities/sunday-robotics.md)（原策展占位页 `painode-050-sundayrobotics.md` 已合并至此）
 
 ---
 
@@ -23,6 +23,6 @@
 
 ## 对 wiki 的映射
 
-- 实体页：[`wiki/entities/painode-050-sundayrobotics.md`](../../wiki/entities/painode-050-sundayrobotics.md)
+- 实体页：[`wiki/entities/sunday-robotics.md`](../../wiki/entities/sunday-robotics.md)（原 `painode-050-sundayrobotics.md` 已合并）
 - 列表实体：[natnew](../../wiki/entities/awesome-physical-ai-natnew.md) · [aichr](../../wiki/entities/awesome-physical-ai-aichr.md)
 - 技术地图：[`wiki/overview/awesome-physical-ai-technology-map.md`](../../wiki/overview/awesome-physical-ai-technology-map.md)

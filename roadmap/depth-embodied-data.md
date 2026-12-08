@@ -105,6 +105,7 @@ flowchart LR
 - [ACE-Data-0](../wiki/entities/paper-ace-data-0.md) — 把真实家居做成时空校准录制工作室（150 h / 17M 帧 / 75k episodes）的场景化采集样本
 - [HumanCOIN：注视/肌电/脑电分层采集](../wiki/entities/paper-humancoin-human-intent-egocentric-manipulation.md) — L1 10,000 h 估计注视、L2 2,000 h 实测肌电、L3 500 h 实测脑电；按真实模态覆盖选择采集与建模方案。
 - [VBot Exo2Ego Policy](../wiki/entities/paper-vbot-exo2ego-policy.md) — 双 iPhone EGO/EXO 配对 RGB-D + 单视角众包采集，区分真实视角与生成视角；尚非带机器人动作真值的示教数据
+- [ACT-1（Sunday Robotics）](../wiki/entities/sunday-robotics-act1.md) · [周日机器人（Sunday Robotics）](../wiki/entities/sunday-robotics.md) — 与 Memo 三指手 1:1 共设计的 Skill Capture Glove + Skill Transform（自报 90% 转化率）及 US Memory Developers 48h 居家采数闭环，全栈闭源对照样本
 
 ### 学完输出什么
 - 一张"范式 × 单位可用轨迹成本 × 对齐度"的选型表

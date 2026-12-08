@@ -17,6 +17,7 @@
 - **智在无界增补：** 2026-10-12，核对 Research 站 26 条研究（arXiv v1 逐条对日期）、GitHub 组织与 HF 资产；新建公司总览，其余节点复用既有详情，见 [Research 站核查](./research-beingbeyond-com.md)。
 - **伽马智能增补：** 2026-11-06，核对官网 6 页、Gamma-Robot GitHub 组织 5 个仓库与 TeleAI 孵化报道；新建公司总览，5 个论文节点复用既有详情，见 [官网归档](./gamma-robotics.md)。
 - **敏捷机器人增补：** 2026-11-20，核对 Agility Robotics `/resources?tab=research-%2B-analysis#tab-group`（Research + Analysis 全部 7 篇，含 WEF 2026 PDF 与 4 篇 IEEE Spectrum）、Engineering Insights / Executive Perspectives、Digit 5 工程规格、CAP/RaaS 与 Nasdaq AGLT 上市公告，以及 GitHub（仅 `cassie-doc` EOL + 8 DevOps fork）与 Hugging Face（0 模型）开源核查；新建公司与 Motor Cortex WBC 实体页，见 [官网归档](./agility-robotics.md)。
+- **周日机器人增补：** 2026-12-08，核对 Sunday Robotics 官网 `/blog` 全部 6 条条目（ACT-1 零机器人数据预训练、Series B $165M/$1.15B、ACT-2 Preview 与 Solve 三元组、Memo 家庭 Beta 部署报告）、`/technology` 27-DoF 整机与 48h 飞轮规格、`/company` 2024 成立依据，以及 GitHub（`sunday-robotics` 仅 5 个运维 fork）与 HF（0 资产）开源核查；新建公司与 ACT-1 实体页，更新 ACT-2、Memo Beta 与 Solve 概念页，见 [官网归档](./sunday-robotics.md)。
 - **说明：** 此页是原始入口索引；跨路线归纳见 [公司技术路线对照](../../wiki/comparisons/robot-foundation-model-company-paths-2026.md)。
 
 | 公司 / 团队 | 官方技术入口 | 代表性主题 / 阅读线索 | 开放程度及核查入口 |
@@ -54,6 +55,7 @@
 | 理想汽车具身团队 Li Auto | [MachEmbodied GitHub](https://github.com/MachEmbodied) | ME-Brain 1.0、ME-VLM、ME-U0、ME-Dex 1.0；[四篇盘点](../blogs/wechat_li_auto_me_brain_vlm_u0_dex_2026-09-25.md) | GitHub 组织页未写公司名，归属依据 [ME-Dex 1.0 论文署名](https://arxiv.org/html/2609.21449)（Foundation Model, Li Auto Inc.）；2026-06 基座模型部门新增三个具身二级部门（[每日经济新闻](https://www.mrjjxw.com/articles/2026-06-01/4413821.html)） |
 | 敏捷机器人 Agility Robotics | [Research + Analysis](https://www.agilityrobotics.com/resources?tab=research-%2B-analysis#tab-group)、[Insights](https://www.agilityrobotics.com/resources?tab=insights#tab-group)、[Digit 5](https://www.agilityrobotics.com/solutions/digit-5)、[GitHub](https://github.com/agilityrobotics) | ATRIAS/Cassie/Digit 1–5 机械被动动力学、Isaac Lab 闭链 Sim2Real、`<1M` LSTM Motor Cortex WBC、Cognition/Skills/Controls 三层栈、IGX Thor + Halos 协作安全、CAP/RaaS 与 Nasdaq（AGLT）；[官网归档](./agility-robotics.md) | 现役 Digit 控制、WBC 与 Agility Arc 全闭源；`github.com/agilityrobotics` 9 仓中仅 `cassie-doc`（61★，已标注 End of Life）与机器人相关；`HF Models = 0`；成立年份 **2015**（OSU DRL 孵化，[Company Overview](https://www.agilityrobotics.com/company-overview)） |
 | 诺亦腾机器人（Noitom Robotics） | [NEAR Lab](https://noitomrobotics.com/research/)、[Tech Blog](https://noitomrobotics.com/tech-blog/)、[ModalityNet](https://modalitynet.com/) | Adam-U 联合遥操作平台、人体多模态数据、HiPHI 与人形重定向研究 | HiPHI 研究数据门控访问；PNDbotics 有部分遥操作实现，各数据和 SDK 分别核查。[官方资料归档](./noitom-robotics.md) |
+| 周日机器人 Sunday Robotics | [Blog](https://www.sunday.ai/blog)、[Technology](https://www.sunday.ai/technology)、[Company](https://www.sunday.ai/company)、[Beta Program](https://www.sunday.ai/beta-program) | Skill Capture Glove（1:1 三指手共设计）+ Skill Transform + ACT-1 / ACT-2、Solve 评测标准、Memo 27-DoF 轮式整机与 20 户家庭 Beta；[官网归档](./sunday-robotics.md) | 全栈闭源：模型权重、训练/推理代码、手套数据集与 Memo 硬件未公开；`github.com/sunday-robotics` 仅 5 个 Apache-2.0 运维 fork，`HF = 0`；成立年份 **2024**（`/company` 载 Tony Zhao 2024 退学创业，GitHub 组织创建于 2024-04-28） |
 
 ## 核查边界
 
