@@ -3111,9 +3111,9 @@
           "date": "2026-07",
           "title": "RoboParty Lab / Party OS",
           "track": "研发底座",
-          "desc": "Lab 成立与首批工具链发布阶段：串联数据、运控和部署，并规划感知、全身操作与 Agent。",
+          "desc": "Lab 首批工具链发布；现行路线从本体延伸到运控、交互感知、全身操作、Agentic Humanoid 和 Agentic RSI。规划不等于发布。",
           "id": "entity-party-os",
-          "url": "https://github.com/Roboparty/Party_OS"
+          "url": "https://roboparty.com/documents/party-os?doc=introduction&lang=zh"
         },
         {
           "date": "2026-07",
@@ -3170,7 +3170,7 @@
           "desc": "真实户型约束生成可通行、可交互全屋场景，并以视频参考、仿真真值与可回滚专家程序产生长程移动操作轨迹；公开仓含场景构建/审计入口。",
           "id": "entity-paper-robohome",
           "url": "https://roboparty.github.io/RoboHome/",
-          "date_note": "arXiv:2611.37700 v1 提交于 2026-11-28。",
+          "date_note": "arXiv v1 提交于 2026-11-27 UTC（北京时间 11-28）；官方仓库 12-01 发布场景生成代码。",
           "date_source": "https://arxiv.org/abs/2611.37700"
         },
         {

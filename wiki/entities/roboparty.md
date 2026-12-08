@@ -2,11 +2,12 @@
 type: entity
 tags: [roboparty, humanoid, open-source, hardware, infrastructure]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-08
 related:
   - ./roboto-origin.md
   - ./roboparty-rp1.md
   - ./party-os.md
+  - ./paper-robohome.md
   - ../overview/roboparty-lab-party-os-technology-map.md
   - ./open-source-humanoid-hardware.md
   - ./humanoid-robot.md
@@ -111,18 +112,18 @@ flowchart TB
 | 2026-05 | 天使+轮（顺为领投、小米战投追加） |
 | 2026-07 | RoboParty Lab 成立；Party OS 首批三项工具链开源（见公众号一手）；Lab 联署 [INTACT](./paper-intact.md)（arXiv:2607.26056） |
 
-## 公司技术路线（2026-10-06 补核）
+## 公司技术路线（2026-12-08 复核）
 
 路线的工程主线是 **[Roboto Origin](./roboto-origin.md)整机基线 → [Party OS](./party-os.md)可复用研发底座 → 运控与世界模型研究**。动作准备之后，[MimicLite](./mimiclite.md)监督跟踪和 [UFO / TeCH](./roboparty-ufo.md)无监督运控是并行选择，不能画成必须逐级替换的版本链。
 
 | 阶段 / 分支 | 已有入口 | 阅读重点与边界 |
 | --- | --- | --- |
 | 整机工程 | Roboto Origin、完整研发文档 | 结构/电气/固件/模型描述 → 训练 → Sim2Sim → ROS 2 部署；聚合仓用于导航 |
-| 知识与数据 | 运动控制 Know-How、hhtools | Know-How 已核查目录与部分正文，最近新增章节未确认；重定向与数据处理已有实现，独立数据生成模块待发布 |
+| 知识与数据 | 运动控制 Know-How、hhtools、[RoboHome](./paper-robohome.md) | Know-How 已核查目录与部分正文，最近新增章节未确认；重定向与数据处理已有实现，RoboHome 场景生成已发布，完整轨迹生成未核实开放 |
 | 监督跟踪 | MimicLite | 当前 PPO / ROA 训练、评测与部署组件，性能口径按具体版本读取 |
 | 无监督运控 | UFO、TeCH | FB 与时间距离表征的不同路径；追踪训练数据、隐条件和 G1 真机接口 |
 | 世界模型 | [INTACT](./paper-intact.md) | Lab 联署项目；上游训练/评测/权重已有入口，RoboParty fork 仍为预览 |
-| 上层扩展 | Perception / Manipulation / Agent | 官方规划涉及 HSI / HOI、VLA、World Model 和 Agent + Skills；尚不能视为完整系统交付 |
+| 上层扩展 | [Party OS 官方五方向](https://roboparty.com/documents/party-os?doc=introduction&lang=zh) | 交互感知、全身操作之外，Agentic Humanoid 编排可调用技能，Agentic RSI 延伸至验证、授权与监管；不等于完整系统交付 |
 
 网站入口：[RoboParty 公司路线](../../docs/company.html?id=roboparty)；详细阅读坐标继续使用[现有技术地图](../overview/roboparty-lab-party-os-technology-map.md)。核查依据见 [Party OS 来源补核](../../sources/repos/party_os.md)。
 
