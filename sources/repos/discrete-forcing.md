@@ -30,9 +30,11 @@
 | `examples/LIBERO/eval_files/` | policy server 与四套件评测脚本 |
 | `docs/LIBERO.md` | 环境、数据准备、训练与评测说明 |
 
-## 开放边界（2026-10-03）
+## 开放边界（2026-12-08）
 
-- **已开源：** LIBERO 训练与评测代码；项目页链接到本仓库。
+- **固定源码：** [acce1e9f3ec81fb345a40083f64a0031146f4398](https://github.com/Jbo-Wang/discrete_forcing/tree/acce1e9f3ec81fb345a40083f64a0031146f4398)。新增 RoboTwin Clean 50；README 勾选了对应代码发布。
+
+- **已开源：** LIBERO 与 RoboTwin Clean 50 训练与评测代码；项目页链接到本仓库。
 - **需另行准备：** LIBERO 数据、Qwen3.5-0.8B VLM 与运行 checkpoint；仓库 README 明确没有包含预训练权重。
-- **未完成：** README 将 RoboTwin 训练和评测支持列为 TODO；不能据论文结果推断该套件已能由当前仓库直接复现。
+- **RoboTwin：** `train_robotwin.sh` 用 Clean 50 配置；`eval_robotwin.sh` 调起策略 WebSocket 服务和 RoboTwin `script/eval_policy.py`。默认每任务 100 个 rollout，输出 `summary.tsv`，未运行仿真。
 - **部署边界：** README 的评估客户端一次执行 8 个动作后重新规划；论文所示两次 NFE 是动作专家内部生成步骤数，不是机器人电机控制频率。

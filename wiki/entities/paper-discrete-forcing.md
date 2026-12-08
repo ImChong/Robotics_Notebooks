@@ -13,8 +13,9 @@ tags:
   - zju
   - tsinghua
 status: complete
-updated: 2026-10-03
+updated: 2026-12-08
 arxiv: "2609.39526"
+project: https://discrete-forcing.github.io/
 code: https://github.com/Jbo-Wang/discrete_forcing
 related:
   - ../methods/vla.md
@@ -22,14 +23,16 @@ related:
   - ../methods/diffusion-policy.md
   - ../concepts/diffusion-transformer.md
   - ./paper-openvla.md
+original:
+  - ../../sources/papers/discrete_forcing_arxiv_2609_39526.md
 sources:
   - ../../sources/papers/discrete_forcing_arxiv_2609_39526.md
   - ../../sources/sites/discrete-forcing-github-io.md
   - ../../sources/repos/discrete-forcing.md
-summary: "Discrete Forcing（arXiv:2609.39526）：离散 token 先定动作 chunk 的整体结构，连续 flow matching 再单步精修；共享 DiT action expert 以 2 NFE 兼顾精度与速度，LIBERO 97.6%，代码已开源但仅含 LIBERO 管线，权重待发布。"
+summary: "Discrete Forcing（arXiv:2609.39526）：离散 token 先定动作 chunk 的整体结构，连续 flow matching 再单步精修；共享 DiT action expert 以 2 NFE 兼顾精度与速度，LIBERO 97.6%，代码已开源并覆盖 LIBERO 与 RoboTwin Clean 50；未核实论文检查点公开。"
 ---
 
-# Discrete Forcing（arXiv:2609.39526）
+# Discrete Forcing：用离散引导实现少步连续动作去噪 / Infusing Discrete Guidance into Continuous Denoising for Few-Step Action Experts
 
 ## 一句话定义
 
@@ -60,9 +63,9 @@ VLA 动作头需要同时表达动作的整体意图和精细连续控制值。�
 | 主体结构 | 前部共享 DiT 层，后部离散与连续专用分支 |
 | 推理预算 | 先离散预测、后连续精修，共 2 NFE |
 | 真机平台 | ARX LIFT2 双臂机器人；三个 Intel RealSense D405 相机 |
-| 开源状态 | [项目页](../../sources/sites/discrete-forcing-github-io.md) 链接公开代码；目前仓库含 LIBERO 管线，不含 checkpoint，RoboTwin 支持仍列为 TODO |
+| 开源状态 | [项目页](../../sources/sites/discrete-forcing-github-io.md) 链接公开代码；仓库含 LIBERO 与 RoboTwin Clean 50；未见官方论文检查点 |
 
-## 方法：离散先定结构，连续再补精度
+## 核心机制：离散先定结构，连续再补精度
 
 离散分支把演示动作量化成 token，以 masked-token 目标学习动作序列的粗结构。连续分支在训练时使用真值离散动作的反量化结果与高斯噪声混合，构造 flow matching 的 source；连续向量场从这个起点指向演示动作。论文默认混合系数 \(\alpha=0.3\)，并加入 one-step reconstruction loss，使连续分支在推理时可以单次前向直接还原连续动作。
 
@@ -103,7 +106,25 @@ sequenceDiagram
   Sim-->>Eval: 每任务成功率与轨迹结果
 ```
 
-图中入口对应 [官方仓库归档](../../sources/repos/discrete-forcing.md) 的 README；仓库提供的当前可运行示例是 LIBERO。评估脚本一次执行 8 步动作后重规划，这是客户端执行时域，和模型两次 NFE 是不同概念。
+图中入口对应 [官方仓库归档](../../sources/repos/discrete-forcing.md) 的 README；这张图只对应 LIBERO 示例。评估脚本一次执行 8 步动作后重规划，这是客户端执行时域，和模型两次 NFE 是不同概念。
+
+### RoboTwin Clean 50：新增评测入口
+
+```mermaid
+sequenceDiagram
+  participant R as eval_robotwin.sh
+  participant S as StarVLA 策略服务
+  participant E as RoboTwin eval_policy.py
+  R->>R: 检查权重与环境，按任务分配 GPU 和端口
+  R->>S: 按任务启动 WebSocket 服务并等待就绪
+  R->>E: 传入 deploy_policy.yml 与任务配置
+  loop demo_clean 默认每任务 100 个回合
+    E->>S: 发送观测并请求动作块
+    S-->>E: 返回策略预测
+  end
+  E-->>R: 任务日志与成功率
+  R->>R: 停止服务并写 summary.tsv
+```
 
 ## 实验与评测
 
@@ -130,7 +151,13 @@ LIBERO 端到端 P50 latency 为 78.95 ms，StarVLA 2 NFE 为 93.29 ms、10 NFE 
 2. **效率比较要同预算：** LIBERO 上 2 NFE 为 97.6%，StarVLA 2 NFE 为 95.1%；论文的显著加速 claim 则是与 10 NFE 基线比较。
 3. **保留真机指标定义：** 74.9% 是四任务的 task progress，基线为 58.5%；不要改写成成功率提升。
 4. **区分模型 NFE 与动作执行时域：** 两次前向描述生成计算；开源 LIBERO 客户端每次执行 8 步再重规划。
-5. **部署前核查工件：** 当前公开代码主要覆盖 LIBERO；RoboTwin 代码仍是 TODO，checkpoint 不在仓库内，需另备数据、模型权重和 CUDA 环境。
+5. **部署前核查工件：** 代码现覆盖 LIBERO 和 RoboTwin Clean 50；尚未核实作者发布论文检查点或 RoboCasa-GR1 对应管线。
+
+## 工程实践
+
+[固定版 RoboTwin 指南](https://github.com/Jbo-Wang/discrete_forcing/blob/acce1e9f3ec81fb345a40083f64a0031146f4398/docs/RoboTwin.md)使用独立训练与仿真 Python 环境；准备 50 套 LeRobot Clean 数据和各任务的 `meta/modality.json`，配置 Qwen3.5-4B 后可用 `train_robotwin.sh`。评测用 `eval_robotwin.sh`；checkpoint 需与同一运行目录的 `config.yaml` 和 `dataset_statistics.json` 配套。对两个脚本进行了静态语法检查，没有执行训练、仿真或真机。
+
+附录 E 的方向和轨迹形状分析是从 LIBERO **训练示范**中抽取 200 个动作块做离线分析，不是泛化测试。附录 F 的 LIBERO-Long 消融中，前置共享 2 层得 95.2%，不共享为 88.2%，共享 22 层为 89.0%。离散反量化起点的权重 0.3 在受测三组中最好，不能推断为跨模型最优。
 
 ## 局限与风险
 
