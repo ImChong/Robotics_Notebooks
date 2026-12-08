@@ -3935,7 +3935,11 @@
       return (now - lastUserInputAt) > 7000;
     }
 
-    function renderNow() {
+    function renderFromRaf() {
+      renderNow(true);
+    }
+
+    function renderNow(fromRaf) {
       renderRaf = 0;
       if (!enabled || tier === 'unsupported' || isTabHidden()) return;
       var r = ensureStageCanvases();
@@ -3992,8 +3996,16 @@
       var labelFade = 1;
 
       if (entryAnim) {
-        if (entryAnim.startTime == null) entryAnim.startTime = now;
-        var elapsed = Math.max(0, now - entryAnim.startTime);
+        var elapsed = 0;
+        if (entryAnim.startTime == null) {
+          if (fromRaf === true) {
+            now = nowMs();
+            entryAnim.startTime = now;
+            lastFrameTime = now;
+          }
+        } else {
+          elapsed = Math.max(0, now - entryAnim.startTime);
+        }
         var rawT = Math.min(1, elapsed / entryAnim.duration);
         var camEase = 1 - Math.pow(1 - rawT, 3.2);
         var riseEase;
@@ -4098,16 +4110,16 @@
         hoveredCommunityId: hoveredCommunityId,
       });
       if (keepGoing && typeof requestAnimationFrame === 'function') {
-        renderRaf = requestAnimationFrame(renderNow);
+        renderRaf = requestAnimationFrame(renderFromRaf);
       }
     }
 
     function scheduleRender() {
       if (!enabled || renderRaf || isTabHidden()) return;
       if (typeof requestAnimationFrame === 'function') {
-        renderRaf = requestAnimationFrame(renderNow);
+        renderRaf = requestAnimationFrame(renderFromRaf);
       } else {
-        renderNow();
+        renderNow(false);
       }
     }
 
@@ -4761,7 +4773,19 @@
           snapSmoothToTarget();
           renderNow();
         } else {
-          startCameraTransition(78, 0, targetCam.distance * 1.14, 0.04, tier === 'lite' ? 950 : 1450, true, true);
+          smoothCam.offsetPx = targetCam.offsetPx;
+          startCameraTransition(
+            78,
+            0,
+            targetCam.distance,
+            1,
+            tier === 'lite' ? 560 : 760,
+            true,
+            false,
+            targetCam.targetX,
+            targetCam.targetZ,
+            targetCam.targetY
+          );
         }
       } else {
         cancelPendingHover();
