@@ -36,3 +36,4 @@
 
 - [FlowDAgger 详情页](../../wiki/entities/paper-rcl-2607-08877-flowdagger-human-in-the-loop-adaptation-of-gener.md)
 - 清单摘录（非全文）：[rcl_awesome_wam_2607_08877_flowdagger-human-in-the-loop-adaptation.md](rcl_awesome_wam_2607_08877_flowdagger-human-in-the-loop-adaptation.md)
+- 源码运行入口：[microsoft-flowdagger](../repos/microsoft-flowdagger.md)。

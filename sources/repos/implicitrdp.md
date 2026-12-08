@@ -20,3 +20,11 @@
 - [ImplicitRDP 实体页](../../wiki/entities/paper-implicitrdp-visual-force-diffusion-policy.md)
 - [项目页归档](../sites/implicit-rdp-github-io.md)
 - [论文来源归档](../papers/implicitrdp_arxiv_2512_10946.md)
+
+## ImplicitRDP：端到端视觉–力扩散策略 的运行入口核对
+
+- **核查日期：** 2026-12-08
+- **提交与文件：** [`Chen-Wendi/ImplicitRDP@ec03623b`](https://github.com/Chen-Wendi/ImplicitRDP/tree/ec03623bd5965435a53f6bcf1a2e857e2dff688a) 的 [`train.py`](https://github.com/Chen-Wendi/ImplicitRDP/blob/ec03623bd5965435a53f6bcf1a2e857e2dff688a/train.py)、[`ImplicitRDP/workspace/train_diffusion_transformer_image_workspace.py`](https://github.com/Chen-Wendi/ImplicitRDP/blob/ec03623bd5965435a53f6bcf1a2e857e2dff688a/ImplicitRDP/workspace/train_diffusion_transformer_image_workspace.py)
+- **范围：** 该训练入口按任务配置构建图像、动作和力数据。真机控制节点独立启动。
+- **对应条目：** [ImplicitRDP：端到端视觉–力扩散策略](../../wiki/entities/paper-implicitrdp-visual-force-diffusion-policy.md)
+- 论文：[implicitrdp_arxiv_2512_10946](../papers/implicitrdp_arxiv_2512_10946.md)。

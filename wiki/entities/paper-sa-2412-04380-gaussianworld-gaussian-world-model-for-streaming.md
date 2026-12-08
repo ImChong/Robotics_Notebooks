@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-08
 arxiv: "2412.10373"
 venue: "arXiv 2024"
 code: https://github.com/zuosc19/GaussianWorld
@@ -19,6 +19,10 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2412_04380_gaussianworld-gaussian-world-model-for-s.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+  - ../../sources/repos/zuosc19-gaussianworld.md
+  - ../../sources/papers/sa-2412-04380-gaussianworld-gaussian-world-model-for-streaming_arxiv_2412_10373.md
+original:
+  - ../../sources/papers/sa-2412-04380-gaussianworld-gaussian-world-model-for-streaming_arxiv_2412_10373.md
 ---
 
 # GaussianWorld
@@ -106,7 +110,37 @@ Gaussian world model for streaming 3D occupancy prediction.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 原文核对
+
+nuScenes 同一对照中，表 1 的 mIoU 为 22.13，表 2 的资源对照为 21.87 且单卡 228 ms。这两表来自不同配置。消融中不补新区域会导致训练崩溃，静态区域仍有跨帧不一致。
+
+[2412.10373v1 PDF](https://arxiv.org/pdf/2412.10373v1) 的§§3–5，表 1–5，运动分解消融。GaussianWorld 显式区分自车运动、动态物体运动和新区域进入视野，以高斯更新流式占据。nuScenes 的 mIoU 与端到端控制成功属于不同指标。详见[原文归档](../../sources/papers/sa-2412-04380-gaussianworld-gaussian-world-model-for-streaming_arxiv_2412_10373.md)。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as train_stream.sh
+  participant T as train_stream.py
+  participant D as nuScenes loader
+  participant M as GaussianSegmentorStream
+  U->>T: torchrun 传入流式配置
+  T->>D: 按序列读多视角帧与元数据
+  D->>T: 返回训练批
+  T->>M: 输入图像和历史锚点
+  M->>T: 返回占据预测用于损失和优化
+```
+
+图覆盖流式训练。序列内需要保持历史锚点、位姿与帧索引一一对应。
+
+> 核对依据（2026-12-08）：[`zuosc19/GaussianWorld@b43629ea`](https://github.com/zuosc19/GaussianWorld/tree/b43629eaecffd5a7cbaac1a55517766e6263e4fc) 的 [`scripts/train_stream.sh`](https://github.com/zuosc19/GaussianWorld/blob/b43629eaecffd5a7cbaac1a55517766e6263e4fc/scripts/train_stream.sh)、[`train_stream.py`](https://github.com/zuosc19/GaussianWorld/blob/b43629eaecffd5a7cbaac1a55517766e6263e4fc/train_stream.py)、[`model/segmentor/gaussian_segmentor_stream.py`](https://github.com/zuosc19/GaussianWorld/blob/b43629eaecffd5a7cbaac1a55517766e6263e4fc/model/segmentor/gaussian_segmentor_stream.py)。
+
+## 工程实践
+
+保留相同序列长度、图像分辨率与评测硬件，再比较时间融合对占据、延迟和显存的影响。
+
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
@@ -120,6 +154,8 @@ Gaussian world model for streaming 3D occupancy prediction.
 
 ## 参考来源
 
+- [原文归档](../../sources/papers/sa-2412-04380-gaussianworld-gaussian-world-model-for-streaming_arxiv_2412_10373.md)
+- [官方实现及版本](../../sources/repos/zuosc19-gaussianworld.md)
 - [`sources/papers/sun_awesome_wm_2412_04380_gaussianworld-gaussian-world-model-for-s.md`](../../sources/papers/sun_awesome_wm_2412_04380_gaussianworld-gaussian-world-model-for-s.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_wm_catalog.md`](../../sources/papers/sun_awesome_wm_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-models.md`](../../sources/repos/awesome-world-models.md)

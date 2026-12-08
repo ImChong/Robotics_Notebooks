@@ -2,10 +2,10 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-08
 arxiv: "2504.16680"
 venue: "arXiv 2025"
-summary: "Learning robotic policies without a physics simulator."
+summary: "RWM-U 在静态数据上学习带认知不确定性的机器人世界模型，通过 MOPO-PPO 在不确定性惩罚的潜在环境内更新策略，并验证四足与人形部署。"
 related:
   - ../entities/awesome-world-models.md
   - ../overview/sun-awesome-wm-technology-map.md
@@ -17,9 +17,13 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2504_16680_rwm-o-offline-robotic-world-model-learni.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+  - ../../sources/papers/sa-2504-16680-rwm-o-offline-robotic-world-model-learning-robot_arxiv_2504_16680.md
+  - ../../sources/sites/sa-2504-16680-rwm-o-offline-robotic-world-model-learning-robot-project.md
+original:
+  - ../../sources/papers/sa-2504-16680-rwm-o-offline-robotic-world-model-learning-robot_arxiv_2504_16680.md
 ---
 
-# RWM-O
+# RWM-U（RWM-O）
 
 **RWM-O: Offline Robotic World Model – Learning Robotic Policies without a Physics Simulator** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 371/571** 篇，分组 **814 Locomotion & Loco-Manipulation**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
 
@@ -96,7 +100,21 @@ Learning robotic policies without a physics simulator.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 原文核对
+
+[2504.16680v3 PDF](https://arxiv.org/pdf/2504.16680v3) 的§§3–5，表 1，附录 A 的训练设置。RWM-U 将认知不确定性传播到自回归想象轨迹，MOPO-PPO 再以惩罚后的回报做离线策略更新。论文比较无不确定性模型和混合实采数据。详见[原文归档](../../sources/papers/sa-2504-16680-rwm-o-offline-robotic-world-model-learning-robot_arxiv_2504_16680.md)。
+
+## 源码运行时序图
+
+**待核对**。论文称代码将通过项目页发布。已打开该页，未核实 RWM-U 和 MOPO-PPO 的公开运行入口。
+
+> 核对依据（2026-12-08）：<https://sites.google.com/view/uncertainty-aware-rwm>、<https://arxiv.org/abs/2504.16680v3>。
+
+## 工程实践
+
+报告静态数据来源与比例，并明确想象 rollout 和实采的范围。区分 RWM-U 与作者早期的在线 RWM。
+
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
@@ -109,6 +127,8 @@ Learning robotic policies without a physics simulator.
 
 ## 参考来源
 
+- [官方项目页与开放状态](../../sources/sites/sa-2504-16680-rwm-o-offline-robotic-world-model-learning-robot-project.md)
+- [原文归档](../../sources/papers/sa-2504-16680-rwm-o-offline-robotic-world-model-learning-robot_arxiv_2504_16680.md)
 - [`sources/papers/sun_awesome_wm_2504_16680_rwm-o-offline-robotic-world-model-learni.md`](../../sources/papers/sun_awesome_wm_2504_16680_rwm-o-offline-robotic-world-model-learni.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_wm_catalog.md`](../../sources/papers/sun_awesome_wm_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-models.md`](../../sources/repos/awesome-world-models.md)

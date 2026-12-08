@@ -8,11 +8,12 @@ tags:
 - isaacgym
 - multi-embodiment
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-08
 project_id: agentic-2406-03757
 arxiv: '2406.03757'
 sources:
 - ../../sources/repos/awesome-agentic-robots-survey-index.md
+- ../../sources/papers/agentic-2406-03757_arxiv_2406_03757.md
 related:
 - paper-towards-agentic-robots-survey.md
 - ../overview/awesome-agentic-robots-node-index.md
@@ -22,6 +23,8 @@ related:
 - ../concepts/llm-robotics-control-interfaces.md
 - ../tasks/locomotion.md
 summary: RoboCoder 提出面向跨形态机器人运动代码合成的 Searcher-Actor-Evaluator 闭环框架，以及包含 7 种仿真本体（Human/Ant/Cartpole/Cabinet/Franka/Kinova/Anymal）、共 80 个任务的新基准；通过轻量级向量检索、基于动作渲染图像的 VLM 视觉评估反馈与并行动作空间自更新，在人形本体上相对 GPT-4 取得 36% 相对提升并在四足任务达 92% 通过率。
+original:
+  - ../../sources/papers/agentic-2406-03757_arxiv_2406_03757.md
 ---
 
 # RoboCoder: Robotic Learning from Basic Skills to General Tasks with Large Language Models
@@ -57,7 +60,7 @@ summary: RoboCoder 提出面向跨形态机器人运动代码合成的 Searcher-
 2. **构建跨 7 种差异巨大形态的多任务代码学习基准**：从 21-DoF 人形（Human）、12-DoF 四足（Anymal）、8-DoF Ant、2-DoF Cartpole、4-DoF 柜体到 Franka Panda（9-DoF）与 Kinova（6-DoF）机械臂，用统一关节控制接口测试模型从少量基础技能迁移到 80 个复杂任务的能力。
 3. **用动态动作空间缓存实现推理百倍级加速**：将验证通过的代码并行沉淀进向量化动作库后，后续命中任务由 21M MiniLMv2 在 **0.06 秒**内直接召回，避免每次都耗时 54 秒调用大型代码模型重新生成。
 
-## 核心方法
+## 核心机制
 
 RoboCoder 不经过强化学习参数更新，而是让 Actor 直接生成包含 `set_initial_dof_position()`、`set_speeds()`、`set_state_destination()` 三个标准 Python 接口的关节状态机代码，围绕三模块闭环运转：
 
@@ -120,6 +123,22 @@ flowchart TD
 | 技能库演化 | 多数单任务独立训练，难跨任务复用 | 历史经验停留在单任务上下文记忆 | **并行动作空间扩张 + 21M MiniLM 快速检索复用** |
 | 测试覆盖范围 | 单一或少数机器人臂/手任务 | 偏重编程题或少数家居任务 | **7 种形态（人形/四足/多足/机械臂/柜体）80 任务** |
 
+## 原文核对
+
+§4.3 中仅看代码和终端信息的评估器可能在前两轮提前放行。作者提供的是 IsaacGym 对照，且 §5 明示未做实机验证。
+
+[2406.03757v1 PDF](https://arxiv.org/pdf/2406.03757v1) 的§§3–6，图 7–9。以动作检索、Actor、Evaluator 和动作空间更新形成循环。80 个自建任务覆盖 7 类实体，摘要的 36% 是相对改进。详见[原文归档](../../sources/papers/agentic-2406-03757_arxiv_2406_03757.md)。
+
+## 源码运行时序图
+
+**待核对**。论文称将发布代码，公开原文未提供能与 RoboCoder 及 80 项基准对应的运行仓库。
+
+> 核对依据（2026-12-08）：<https://arxiv.org/abs/2406.03757v1>。
+
+## 工程实践
+
+汇报结果时保留初始技能库、模型、三样本和反馈循环使用的预算。不要加总成真机成功率。
+
 ## 常见误区或局限
 
 1. **仅在简化仿真环境中验证，尚未上真机**：论文明确指出由于硬件与物理世界复杂性限制，所有方法仅在简化的 IsaacGym 仿真中完成测试，尚未部署验证至真实物理机器人。
@@ -150,5 +169,10 @@ flowchart TD
 
 ## 参考来源
 
+- [原文归档](../../sources/papers/agentic-2406-03757_arxiv_2406_03757.md)
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [论文原文入口 arXiv:2406.03757](https://arxiv.org/abs/2406.03757)
+
+## 推荐继续阅读
+
+- [第一手资料](https://arxiv.org/abs/2406.03757v1)

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-08
 arxiv: "2608.17209"
 summary: "We present Teach-and-Grow Learning (TGL), an agent-centered architecture for general robot learning. Our LIBERO evaluation attains state-of-the-art performance; controlled studies expose skill induction, persistent reuse"
 related:
@@ -17,6 +17,10 @@ sources:
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-17_part1.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+  - ../../sources/papers/rcl-2608-17209-teach-and-grow-an-agent-centered-architecture-fo_arxiv_2608_17209.md
+  - ../../sources/sites/rcl-2608-17209-teach-and-grow-an-agent-centered-architecture-fo-project.md
+original:
+  - ../../sources/papers/rcl-2608-17209-teach-and-grow-an-agent-centered-architecture-fo_arxiv_2608_17209.md
 ---
 
 # Teach and Grow
@@ -107,7 +111,21 @@ We present Teach-and-Grow Learning (TGL), an agent-centered architecture for gen
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 原文核对
+
+[2608.17209v3 PDF](https://arxiv.org/pdf/2608.17209v3) 的§§III–VI，技能 block、记忆、表 I–III。TGL 将示范转成带先验、感知、动作及验证约束的可重用技能契约。参数冻结时，能力更新写入外部记忆；实验分开比较示范、迁移及技能复用。详见[原文归档](../../sources/papers/rcl-2608-17209-teach-and-grow-an-agent-centered-architecture-fo_arxiv_2608_17209.md)。
+
+## 源码运行时序图
+
+**待核对**。当前公开 README 说明代码对应早期 CodeRobo / LMVS。已核实静态检查入口，尚未能将公开文件映射到论文后续全部运行环节。
+
+> 核对依据（2026-12-08）：<https://github.com/IRMVLab/TGL>、<https://tgl.changnie.top>。
+
+## 工程实践
+
+记录示范是否用环境真值、技能是否已缓存、工具和模型调用成本。当前公开库要区分早期 CodeRobo / LMVS 与论文后续实验。
+
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
@@ -120,6 +138,8 @@ We present Teach-and-Grow Learning (TGL), an agent-centered architecture for gen
 
 ## 参考来源
 
+- [官方项目页与开放状态](../../sources/sites/rcl-2608-17209-teach-and-grow-an-agent-centered-architecture-fo-project.md)
+- [原文归档](../../sources/papers/rcl-2608-17209-teach-and-grow-an-agent-centered-architecture-fo_arxiv_2608_17209.md)
 - [`sources/papers/rcl_awesome_wam_2608_17209_teach-and-grow-an-agent-centered-archite.md`](../../sources/papers/rcl_awesome_wam_2608_17209_teach-and-grow-an-agent-centered-archite.md) — 本条目策展摘录
 - [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-action-models-rcl.md`](../../sources/repos/awesome-world-action-models-rcl.md)

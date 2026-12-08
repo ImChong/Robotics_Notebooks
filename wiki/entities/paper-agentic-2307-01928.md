@@ -8,18 +8,23 @@ tags:
 - uncertainty
 - manipulation
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-08
 project_id: agentic-2307-01928
 arxiv: '2307.01928'
 project_page: https://robot-help.github.io
 sources:
 - ../../sources/repos/awesome-agentic-robots-survey-index.md
+- ../../sources/repos/google-research-google-research.md
+- ../../sources/papers/agentic-2307-01928_arxiv_2307_01928.md
+- ../../sources/sites/agentic-2307-01928-project.md
 related:
 - ./paper-agentic-2307-00329.md
 - ./paper-saycan.md
 - ./paper-rt-1.md
 - ./paper-towards-agentic-robots-survey.md
 summary: Robots That Ask For Help 提出 KNOWNO 框架，将 LLM 任务规划重构为多选题（MCQA）以消除长文本概率长度偏差，并结合单步及创新的因果序列化共形预测（Conformal Prediction），在不微调模型的前提下为任务完成率提供 $1-\epsilon$ 统计保证同时最小化人类求助次数。
+original:
+  - ../../sources/papers/agentic-2307-01928_arxiv_2307_01928.md
 ---
 
 # Robots That Ask For Help: Uncertainty Alignment for Large Language Model Planners
@@ -59,7 +64,7 @@ KNOWNO（Know When You Don't Know）是一种基于共形预测（Conformal Pred
 2. **用 MCQA 巧妙破解 LLM 长序列生成概率的“长度偏差”**：直接用自回归联合概率 $\prod p(\sigma_i \mid \sigma_{<i})$ 评估自然语言步骤会严重偏向短句；KNOWNO 先让 LLM 生成 4 个语义互斥选项并追加 `"E) an option not listed here"`，将序列不确定性压缩为单个字母 token 的条件概率，与预训练交叉熵对齐。
 3. **首次将共形预测严谨扩展到多步自回归具身规划**：在多步任务中，前一步动作改变后续观测分布，破坏标准 CP 的 i.i.d. 假设；本文提出序列级极小置信度分数 $\hat{f}(x)_y := \min_{t \in [T]} \hat{f}(x_t)_{y_t}$ 与测试时因果重构等价性（Claim 1），并进一步覆盖“单步多正解”与“多步多正解”场景。
 
-## 核心方法
+## 核心机制
 
 KNOWNO 的核心由“MCQA 置信度提取”和“共形预测校准与因果执行”组成：
 
@@ -148,6 +153,35 @@ flowchart TD
 | 求助效率 | — | Prompt Set 表现最差（Spatial 仅 35% 成功） | 高成功率区无法继续提升且 20× 耗时 | 需更多求助（高出 10%–24%） | **理论上在给定 $\hat{f}$ 下最小化平均集合大小** |
 | 对模型偏差鲁棒性 | 直接受幻觉与偏置伤害 | 极依赖模型自身校准度 | 20 次均漏选正确答案时概率为 0 | 直接暴露未校准偏差 | **CP 自动兜底，模型越偏则越保守多问** |
 
+## 原文核对
+
+[2307.01928v2 PDF](https://arxiv.org/pdf/2307.01928v2) 的§§2–4、§6，多步校准和实机三组实验。保形方法的阈值来自校准样本，候选集合不唯一时请求人协助。论文在对应实验下报告较基线减少 10–24% 求助。详见[原文归档](../../sources/papers/agentic-2307-01928_arxiv_2307_01928.md)。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as KnowNo_Demo notebook
+  participant L as 语言模型
+  participant C as Conformal Prediction
+  participant H as 用户
+  U->>L: 生成离散候选动作并打分
+  L->>U: 返回选项和分数
+  U->>C: 从校准样本分数拟合阈值
+  U->>C: 对新指令构造预测集合
+  C->>U: 返回候选集合
+  U->>H: 有多个候选时请求澄清
+```
+
+作者的 notebook 演示预测集合与求助规则。实机还依赖环境到文本的映射和可执行技能。
+
+> 核对依据（2026-12-08）：[`google-research/google-research@cd1487a4`](https://github.com/google-research/google-research/tree/cd1487a47bbe6d08ab025cd7a522ca3da0c79a58) 的 [`language_model_uncertainty/README.md`](https://github.com/google-research/google-research/blob/cd1487a47bbe6d08ab025cd7a522ca3da0c79a58/language_model_uncertainty/README.md)、[`language_model_uncertainty/KnowNo_Demo.ipynb`](https://github.com/google-research/google-research/blob/cd1487a47bbe6d08ab025cd7a522ca3da0c79a58/language_model_uncertainty/KnowNo_Demo.ipynb)。
+
+## 工程实践
+
+校准和部署的任务分布、环境描述及动作可执行性须满足论文假设，不能把集合覆盖率直接写成端到端执行率。
+
 ## 常见误区或局限
 
 1. **统计保证目前仅覆盖“高层 LLM 规划”，未涵盖底层感知与执行误差**：在移动厨房实验中，规划成功率为 87%，但真实任务成功率降至 76%，差距正是由于底层 RT-1 策略约 86% 的执行成功率以及未建模的目标检测误差所致；CP 理论假设场景物体已被完整准确地转为文本输入且选定原语可执行。
@@ -176,6 +210,13 @@ flowchart TD
 
 ## 参考来源
 
+- [官方项目页与开放状态](../../sources/sites/agentic-2307-01928-project.md)
+- [原文归档](../../sources/papers/agentic-2307-01928_arxiv_2307_01928.md)
+- [官方实现及版本](../../sources/repos/google-research-google-research.md)
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2307.01928v2 论文页面](https://arxiv.org/abs/2307.01928)（[PDF 原文](https://arxiv.org/pdf/2307.01928)）
 - [KNOWNO 官方项目页](https://robot-help.github.io)
+
+## 推荐继续阅读
+
+- [第一手资料](https://arxiv.org/abs/2307.01928v2)

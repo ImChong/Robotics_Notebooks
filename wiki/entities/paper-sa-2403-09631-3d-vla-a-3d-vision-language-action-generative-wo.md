@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-08
 arxiv: "2403.09631"
 venue: "arXiv 2024"
 summary: "3D vision-language-action generative world model."
@@ -17,6 +17,9 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2403_09631_3d-vla-a-3d-vision-language-action-gener.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+  - ../../sources/papers/sa-2403-09631-3d-vla-a-3d-vision-language-action-generative-wo_arxiv_2403_09631.md
+original:
+  - ../../sources/papers/sa-2403-09631-3d-vla-a-3d-vision-language-action-generative-wo_arxiv_2403_09631.md
 ---
 
 # 3D-VLA
@@ -103,7 +106,23 @@ flowchart LR
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 原文核对
+
+表 5 的 RLBench 未见杯子变体开环成功率为 24%，已见杯子任务 40% 低于带历史的基线 44.2%。表 6 的 CALVIN 五个连续任务成功率为 0，训练与测试均包含场景 D。附录 B 说明复杂机器人场景会因 Grounded-SAM 定位风险而被过滤。
+
+[2403.09631v1 PDF](https://arxiv.org/pdf/2403.09631v1) 的方法、3D 对齐训练、生成和动作实验。3D-VLA 以多模态模型统筹空间指代与任务状态，同时对接目标 RGB、深度和点云的生成以及动作预测。各输出使用各自评测协议。详见[原文归档](../../sources/papers/sa-2403-09631-3d-vla-a-3d-vision-language-action-generative-wo_arxiv_2403_09631.md)。
+
+## 源码运行时序图
+
+**待核对**。已取得 ICML 作者预印本，论文所列项目地址在本环境返回 403，未核实对应 3D-VLA 实现入口。
+
+> 核对依据（2026-12-08）：<https://arxiv.org/abs/2403.09631v1>、<https://vis-www.cs.umass.edu/3dvla>。
+
+## 工程实践
+
+将 3D 几何预测准确性与机器人执行成功拆开汇报，避免把观测模态增加当跨本体泛化证据。
+
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
@@ -116,6 +135,7 @@ flowchart LR
 
 ## 参考来源
 
+- [原文归档](../../sources/papers/sa-2403-09631-3d-vla-a-3d-vision-language-action-generative-wo_arxiv_2403_09631.md)
 - [`sources/papers/sun_awesome_wm_2403_09631_3d-vla-a-3d-vision-language-action-gener.md`](../../sources/papers/sun_awesome_wm_2403_09631_3d-vla-a-3d-vision-language-action-gener.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_wm_catalog.md`](../../sources/papers/sun_awesome_wm_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-models.md`](../../sources/repos/awesome-world-models.md)

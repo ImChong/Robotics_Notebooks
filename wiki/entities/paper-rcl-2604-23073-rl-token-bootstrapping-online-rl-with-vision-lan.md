@@ -7,7 +7,7 @@ tags:
 - vla
 - reinforcement-learning
 status: complete
-updated: 2026-11-12
+updated: 2026-12-08
 arxiv: '2604.23073'
 venue: '2026'
 summary: RL Token（Physical Intelligence，arXiv:2604.23073）：把 π0.6 的最终层嵌入压成一个 RL token，冻结 VLA 后只在线训练小 actor/critic 去修正 VLA 的动作块，四项真机精密操作任务上以分钟到数小时的数据提升关键阶段速度与成功率。
@@ -82,6 +82,12 @@ flowchart LR
 4. **reference action dropout（§IV-B、附录 B）**：训练中 50% 的参考块置零，防止 actor 只会复制参考；推理时始终提供。
 5. **系统细节（§V）**：块长 C=10（VLA 的 H=50），步长 2 子采样，异步训练，每次 actor 更新对应 2 次 critic 更新，UTD=5。replay buffer 汇集 VLA warmup、在线 rollout 与人工接管数据，接管时人的动作取代 VLA 参考。
 6. **关键阶段策略（§V）**：只对每个任务的「关键阶段」用 RL，其余由基座 VLA 执行；训练时由人选择交接时机，测试时可再微调 VLA 去预测何时交接以自动切换。
+
+## 源码运行时序图
+
+**不适用**。官方研究页和论文给出学习算法、实验和视频，未公开对应 RL Token 训练或实机部署仓。
+
+> 核对依据（2026-12-08）：<https://pi.website/research/rlt>、<https://arxiv.org/abs/2604.23073v1>。
 
 ## 工程实践
 

@@ -30,3 +30,4 @@
 
 - arXiv：<https://arxiv.org/abs/2407.07726>
 - 代码（论文声明训练基于 big_vision）：<https://github.com/google-research/big_vision>
+- 源码运行入口：[google-research-big-vision](../repos/google-research-big-vision.md)。

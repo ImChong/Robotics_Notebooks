@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-08
 arxiv: "2501.10100"
 venue: "arXiv 2025"
 summary: "Neural network simulator for robust policy optimization in robotics."
@@ -17,6 +17,10 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2501_10100_robotic-world-model-a-neural-network-sim.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+  - ../../sources/papers/sa-2501-10100-robotic-world-model-a-neural-network-simulator-f_arxiv_2501_10100.md
+  - ../../sources/sites/sa-2501-10100-robotic-world-model-a-neural-network-simulator-f-project.md
+original:
+  - ../../sources/papers/sa-2501-10100-robotic-world-model-a-neural-network-simulator-f_arxiv_2501_10100.md
 ---
 
 # Robotic World Model
@@ -97,7 +101,21 @@ Neural network simulator for robust policy optimization in robotics.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 原文核对
+
+[2501.10100v5 PDF](https://arxiv.org/pdf/2501.10100v5) 的§§3–6，算法 1、表 1、噪声与真机迁移。双自回归学习同时处理跨时间滚动和单步状态的随机性，使用模拟轨迹优化策略。噪声与部分可观测性是单独评测因素。详见[原文归档](../../sources/papers/sa-2501-10100-robotic-world-model-a-neural-network-simulator-f_arxiv_2501_10100.md)。
+
+## 源码运行时序图
+
+**待核对**。作者页可读取模型和真机演示，未核实双自回归世界模型训练与策略优化的对应仓库。
+
+> 核对依据（2026-12-08）：<https://sites.google.com/view/roboticworldmodel>、<https://arxiv.org/abs/2501.10100v5>。
+
+## 工程实践
+
+核对状态转移、训练耗时及单步推理各自的单位。硬件跟踪奖励只代表对应机器人和速度分布。
+
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
@@ -110,6 +128,8 @@ Neural network simulator for robust policy optimization in robotics.
 
 ## 参考来源
 
+- [官方项目页与开放状态](../../sources/sites/sa-2501-10100-robotic-world-model-a-neural-network-simulator-f-project.md)
+- [原文归档](../../sources/papers/sa-2501-10100-robotic-world-model-a-neural-network-simulator-f_arxiv_2501_10100.md)
 - [`sources/papers/sun_awesome_wm_2501_10100_robotic-world-model-a-neural-network-sim.md`](../../sources/papers/sun_awesome_wm_2501_10100_robotic-world-model-a-neural-network-sim.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_wm_catalog.md`](../../sources/papers/sun_awesome_wm_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-models.md`](../../sources/repos/awesome-world-models.md)

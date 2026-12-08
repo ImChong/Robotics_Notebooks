@@ -12,6 +12,9 @@
 - **为什么值得保留：** 与本站 [Karpathy LLM Wiki](../../wiki/concepts/llm-wiki-karpathy.md) + [schema/ingest](../../schema/ingest-workflow.md) 同属「把工程习惯写成可版本化文件」；与 [obra/superpowers](obra-superpowers.md)（重流程交付）形成 **轻量可改编 vs 强制方法论** 对照；`productivity/caveman` 与 [JuliusBrussee/caveman](caveman.md) 同名但不同上游，值得并列索引。
 - **沉淀到 wiki：** 是 → [`wiki/entities/mattpocock-skills.md`](../../wiki/entities/mattpocock-skills.md)
 
+- **通读：** 已完成
+- **核对范围：** 2026-12-08 核对 [mattpocock/skills@3744ea92](https://github.com/mattpocock/skills/tree/3744ea927a04433bce380acf70dcb4e7aa18c217) 的仓库 README 与 setup 技能的 SKILL.md、三套 tracker 配置、标签与领域资料模板。另核对2026-12-08 核对 [mattpocock/skills@3744ea92](https://github.com/mattpocock/skills/tree/3744ea927a04433bce380acf70dcb4e7aa18c217) 的仓库 README 与 triage 技能的 SKILL.md、AGENT-BRIEF.md 和 OUT-OF-SCOPE.md。
+
 ## README 要点（归纳）
 
 - **定位：** *Skills For Real Engineers* — 来自作者 `.claude` 目录的日常技能；反对 GSD / BMAD / Spec-Kit 等「包办流程、削弱控制」的重方法论，主张 **小、可改编、可组合**，适配任意模型。
@@ -33,3 +36,13 @@
 
 - 流程方法论对照：[obra-superpowers.md](obra-superpowers.md)
 - 独立 caveman 压缩技能：[caveman.md](caveman.md)（JuliusBrussee/caveman，非本仓库 `productivity/caveman`）
+
+## setup-matt-pocock-skills（Matt Pocock Skill） 的官方文档复核
+
+- 先读取现有 issue tracker、指令文件和术语表，再确认写入的三类配置。GitHub、GitLab 与本地 Markdown 使用不同的 tracker 模板。
+- 对应条目：[setup-matt-pocock-skills（Matt Pocock Skill）](../../wiki/entities/mattpocock-setup-skills-skill.md)
+
+## triage（Matt Pocock Skill） 的官方文档复核
+
+- 分类角色和状态角色分别写入标签。分流决定与可委派简报应在掌握问题、实际复现和仓库领域约束后形成。
+- 对应条目：[triage（Matt Pocock Skill）](../../wiki/entities/mattpocock-triage-skill.md)

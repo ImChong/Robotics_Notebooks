@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-touch, sun254667-touch]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-08
 arxiv: "2505.09577"
 venue: "arXiv 2025"
 summary: "Integrates tactile perception into vision-language foundation model for contact-rich manipulation challenges such as peg-in-hole insertion."
@@ -17,6 +17,10 @@ sources:
   - ../../sources/papers/sun_awesome_touch_2505_09577_vtla-vision-tactile-language-action-mode.md
   - ../../sources/papers/sun_awesome_touch_catalog.md
   - ../../sources/repos/awesome-touch.md
+  - ../../sources/papers/sa-2505-09577-vtla-vision-tactile-language-action-model-with-p_arxiv_2505_09577.md
+  - ../../sources/sites/vtla-insertion-project.md
+original:
+  - ../../sources/papers/sa-2505-09577-vtla-vision-tactile-language-action-model-with-p_arxiv_2505_09577.md
 ---
 
 # VTLA
@@ -99,7 +103,23 @@ Integrates tactile perception into vision-language foundation model for contact-
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 原文核对
+
+0.6 mm 方孔的仿真成功率 90% 来自 50 次，实机 95% 来自 20 次。表 4 中 DPO-1k 的域外 GCR 31.4% 高于 DPO-2k 的 31.2%，增加偏好样本量未继续提高该指标。
+
+[2505.09577v1 PDF](https://arxiv.org/pdf/2505.09577v1) 的§§3–5，表 1、4–5。TacFlex 仿真数据融合视觉、触觉和语言；指令微调加入增强时序 token，再用 DPO 校正动作。表 1 的 GCR 与表 5 的实机成功率是两类指标。详见[原文归档](../../sources/papers/sa-2505-09577-vtla-vision-tactile-language-action-model-with-p_arxiv_2505_09577.md)。
+
+## 源码运行时序图
+
+**不适用**。原文及作者项目页公开 TacFlex、VTLA 和插接评测方法及演示，未列可核验的训练或推理发布入口。
+
+> 核对依据（2026-12-08）：<https://arxiv.org/abs/2505.09577v1>、<https://sites.google.com/view/vtla>。
+
+## 工程实践
+
+不同插孔间隙、步数与成功标准要分别报告。评估 DPO 时保留偏好对数量和域内外条件。
+
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
@@ -112,6 +132,9 @@ Integrates tactile perception into vision-language foundation model for contact-
 
 ## 参考来源
 
+- [官方项目页与开放状态](../../sources/sites/vtla-insertion-project.md)
+
+- [原文归档](../../sources/papers/sa-2505-09577-vtla-vision-tactile-language-action-model-with-p_arxiv_2505_09577.md)
 - [`sources/papers/sun_awesome_touch_2505_09577_vtla-vision-tactile-language-action-mode.md`](../../sources/papers/sun_awesome_touch_2505_09577_vtla-vision-tactile-language-action-mode.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_touch_catalog.md`](../../sources/papers/sun_awesome_touch_catalog.md) — 列表总表
 - [`sources/repos/awesome-touch.md`](../../sources/repos/awesome-touch.md)

@@ -8,7 +8,7 @@ tags:
 - survey-curated
 - embodied-wm-six-routes
 status: complete
-updated: 2026-10-06
+updated: 2026-12-08
 arxiv: '2604.19092'
 venue: '2026'
 summary: RoboWM-Bench evaluates whether generated manipulation videos can be converted into robot actions that complete tasks in simulation. Separate human-hand retargeting and robot inverse-dynamics interfaces expose failures hi
@@ -27,7 +27,12 @@ sources:
 - ../../sources/papers/rcl_awesome_wam_catalog.md
 - ../../sources/repos/awesome-world-action-models-rcl.md
 - ../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
+- ../../sources/repos/fffstrong-robowm-bench.md
+- ../../sources/papers/rcl-2604-19092-robowm-bench-a-benchmark-for-evaluating-world-mo_arxiv_2604_19092.md
+- ../../sources/sites/rcl-2604-19092-robowm-bench-a-benchmark-for-evaluating-world-mo-project.md
 project_id: rcl-2604-19092-robowm-bench-a-benchmark-for-evaluating-world-mo
+original:
+  - ../../sources/papers/rcl-2604-19092-robowm-bench-a-benchmark-for-evaluating-world-mo_arxiv_2604_19092.md
 ---
 
 # RoboWM-Bench
@@ -105,7 +110,35 @@ flowchart TD
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 原文核对
+
+[2604.19092v2 PDF](https://arxiv.org/pdf/2604.19092v2) 的§§3–4，表 1–2，实到仿一致性与执行附录。人手生成视频经重定向转换，机器人视频通过逆动力学估计动作，两条分支最终在重建仿真中统一做执行验证。详见[原文归档](../../sources/papers/rcl-2604-19092-robowm-bench-a-benchmark-for-evaluating-world-mo_arxiv_2604_19092.md)。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as eval_franka.py
+  participant D as 复放输入
+  participant E as lehome 环境
+  participant L as LeRobotDataset
+  U->>D: 读取任务配置与动作
+  D->>U: 返回待执行序列
+  U->>E: 初始化然后逐步执行动作
+  E->>U: 回传观察和执行状态
+  U->>L: 启用记录时写入帧与 episode
+```
+
+图覆盖机器臂动作复放。人手轨迹重定向与执行评测的输入不同。
+
+> 核对依据（2026-12-08）：[`fffstrong/RoboWM-Bench@0a8b0eab`](https://github.com/fffstrong/RoboWM-Bench/tree/0a8b0eab3ebfb7993f6ab895f12eac41dfefa1c1) 的 [`scripts/robot/replay_franka.py`](https://github.com/fffstrong/RoboWM-Bench/blob/0a8b0eab3ebfb7993f6ab895f12eac41dfefa1c1/scripts/robot/replay_franka.py)、[`scripts/robot/eval_franka.py`](https://github.com/fffstrong/RoboWM-Bench/blob/0a8b0eab3ebfb7993f6ab895f12eac41dfefa1c1/scripts/robot/eval_franka.py)。
+
+## 工程实践
+
+分别报告视频感知质量、动作提取误差与任务级成功率。真实与仿真结果的一致性有单独抽样核查。
+
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
@@ -128,6 +161,7 @@ flowchart TD
 
 ## 关联页面
 
+- [相关纵深路线](../../roadmap/depth-wam.md)
 - 列表实体：[Awesome World-Action Models（RCL）](paper-rcl-wam-robot-learning-control-survey.md)
 - 技术地图：[RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md)
 - 方法/任务：[generative-world-models.md](../methods/generative-world-models.md)、[manipulation.md](../tasks/manipulation.md)
@@ -143,6 +177,9 @@ flowchart TD
 
 ## 参考来源
 
+- [官方项目页与开放状态](../../sources/sites/rcl-2604-19092-robowm-bench-a-benchmark-for-evaluating-world-mo-project.md)
+- [原文归档](../../sources/papers/rcl-2604-19092-robowm-bench-a-benchmark-for-evaluating-world-mo_arxiv_2604_19092.md)
+- [官方实现及版本](../../sources/repos/fffstrong-robowm-bench.md)
 - [`sources/papers/rcl_awesome_wam_2604_19092_robowm-bench-a-benchmark-for-evaluating.md`](../../sources/papers/rcl_awesome_wam_2604_19092_robowm-bench-a-benchmark-for-evaluating.md) — 本条目策展摘录
 - [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-action-models-rcl.md`](../../sources/repos/awesome-world-action-models-rcl.md)

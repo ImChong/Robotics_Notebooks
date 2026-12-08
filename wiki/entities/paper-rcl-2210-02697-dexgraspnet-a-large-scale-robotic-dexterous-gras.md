@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-08
 arxiv: "2210.02697"
 venue: "ICRA 2023"
 summary: "RCL Awesome WAM 清单收录（Datasets）；细节以原文 PDF / 项目页为准。"
@@ -17,6 +17,11 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_2210_02697_dexgraspnet-a-large-scale-robotic-dexter.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+  - ../../sources/repos/pku-epic-dexgraspnet.md
+  - ../../sources/papers/rcl-2210-02697-dexgraspnet-a-large-scale-robotic-dexterous-gras_arxiv_2210_02697.md
+  - ../../sources/sites/rcl-2210-02697-dexgraspnet-a-large-scale-robotic-dexterous-gras-project.md
+original:
+  - ../../sources/papers/rcl-2210-02697-dexgraspnet-a-large-scale-robotic-dexterous-gras_arxiv_2210_02697.md
 ---
 
 # DexGraspNet
@@ -98,7 +103,38 @@ RCL Awesome WAM 清单收录（Datasets）；细节以原文 PDF / 项目页为�
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 原文核对
+
+数据集过滤要求抓取通过全部六个重力方向且最大穿透不超过 1 mm。基线评估放宽为至少一个方向且穿透小于 5 mm，两个成功率不可直接相较。生成分布仍缺少精细抓取和功能性抓取。
+
+[2210.02697v2 PDF](https://arxiv.org/pdf/2210.02697v2) 的§§III–VII，表 I–IV。快速可微力闭合目标用于合成，物理仿真再过滤抓取。作者区分 Q1、穿透、覆盖和成功，表 III 显示不同方法的多样性与稳定性取舍。详见[原文归档](../../sources/papers/rcl-2210-02697-dexgraspnet-a-large-scale-robotic-dexterous-gras_arxiv_2210_02697.md)。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as grasp_generation/main.py
+  participant H as 手模型和物体批次
+  participant E as cal_energy
+  participant A as Annealing
+  U->>H: 初始化候选姿态和接触点
+  U->>E: 计算力闭合距离穿透和关节惩罚
+  E->>U: 返回能量
+  U->>A: 按能量接受或回滚更新
+  A->>H: 更新候选
+  U->>U: 保存结果供物理验证
+```
+
+图覆盖候选抓取合成。Isaac Gym 物理验证是独立的后置步骤。
+
+> 核对依据（2026-12-08）：[`PKU-EPIC/DexGraspNet@bd1b13d7`](https://github.com/PKU-EPIC/DexGraspNet/tree/bd1b13d7248729af117e1d46aaa6266b147a3c7b) 的 [`grasp_generation/README.md`](https://github.com/PKU-EPIC/DexGraspNet/blob/bd1b13d7248729af117e1d46aaa6266b147a3c7b/grasp_generation/README.md)、[`grasp_generation/main.py`](https://github.com/PKU-EPIC/DexGraspNet/blob/bd1b13d7248729af117e1d46aaa6266b147a3c7b/grasp_generation/main.py)、[`grasp_generation/utils/energy.py`](https://github.com/PKU-EPIC/DexGraspNet/blob/bd1b13d7248729af117e1d46aaa6266b147a3c7b/grasp_generation/utils/energy.py)、[`grasp_generation/utils/optimizer.py`](https://github.com/PKU-EPIC/DexGraspNet/blob/bd1b13d7248729af117e1d46aaa6266b147a3c7b/grasp_generation/utils/optimizer.py)。
+
+## 工程实践
+
+区分候选合成规模和经仿真筛选后的规模。换手型时调整碰撞、关节范围和接触参数。
+
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
@@ -111,6 +147,9 @@ RCL Awesome WAM 清单收录（Datasets）；细节以原文 PDF / 项目页为�
 
 ## 参考来源
 
+- [官方项目页与开放状态](../../sources/sites/rcl-2210-02697-dexgraspnet-a-large-scale-robotic-dexterous-gras-project.md)
+- [原文归档](../../sources/papers/rcl-2210-02697-dexgraspnet-a-large-scale-robotic-dexterous-gras_arxiv_2210_02697.md)
+- [官方实现及版本](../../sources/repos/pku-epic-dexgraspnet.md)
 - [`sources/papers/rcl_awesome_wam_2210_02697_dexgraspnet-a-large-scale-robotic-dexter.md`](../../sources/papers/rcl_awesome_wam_2210_02697_dexgraspnet-a-large-scale-robotic-dexter.md) — 本条目策展摘录
 - [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-action-models-rcl.md`](../../sources/repos/awesome-world-action-models-rcl.md)

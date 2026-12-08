@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-08
 arxiv: "2505.15659"
 venue: "arXiv 2025"
 summary: "Robot learning with implicit world modeling."
@@ -17,6 +17,10 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2505_15659_flare-robot-learning-with-implicit-world.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+  - ../../sources/papers/sa-2505-15659-flare-robot-learning-with-implicit-world-modelin_arxiv_2505_15659.md
+  - ../../sources/sites/sa-2505-15659-flare-robot-learning-with-implicit-world-modelin-project.md
+original:
+  - ../../sources/papers/sa-2505-15659-flare-robot-learning-with-implicit-world-modelin_arxiv_2505_15659.md
 ---
 
 # FLARE
@@ -94,7 +98,23 @@ Robot learning with implicit world modeling.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 原文核对
+
+24 项 RoboCasa 和 24 项 GR-1 仿真任务的成功率为 70.1% 与 55.0%，对应仅动作目标为 61.9% 与 44.0%。附录表 3 列出约 2,989.5 小时总训练数据，含 1,742.6 小时 GR-1 仿真。图 7 的五种新物体实验仍用每物体至少 1 条真机示范，抓取成功但放置失败计半分。
+
+[2505.15659v1 PDF](https://arxiv.org/pdf/2505.15659v1) 的§§3–4，表 1、图 6，未来嵌入消融。FLARE 在动作流模型中对齐未来观测的潜表示，只增加少量预测 token。作者比较策略模型单独训练、视频联合和未来表示目标。详见[原文归档](../../sources/papers/sa-2505-15659-flare-robot-learning-with-implicit-world-modelin_arxiv_2505_15659.md)。
+
+## 源码运行时序图
+
+**待核对**。项目页列出 FLARE 代码链接。该仓当前无法以公开地址取回，未核实实际训练和推理入口。
+
+> 核对依据（2026-12-08）：<https://research.nvidia.com/labs/gear/flare/>、<https://github.com/nvidia/flare>。
+
+## 工程实践
+
+产出按 RoboCasa、GR-1 仿真和实机分列。潜目标的改进需要用任务成功衡量，未来图像清晰度另行判断。
+
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
@@ -107,6 +127,8 @@ Robot learning with implicit world modeling.
 
 ## 参考来源
 
+- [官方项目页与开放状态](../../sources/sites/sa-2505-15659-flare-robot-learning-with-implicit-world-modelin-project.md)
+- [原文归档](../../sources/papers/sa-2505-15659-flare-robot-learning-with-implicit-world-modelin_arxiv_2505_15659.md)
 - [`sources/papers/sun_awesome_wm_2505_15659_flare-robot-learning-with-implicit-world.md`](../../sources/papers/sun_awesome_wm_2505_15659_flare-robot-learning-with-implicit-world.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_wm_catalog.md`](../../sources/papers/sun_awesome_wm_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-models.md`](../../sources/repos/awesome-world-models.md)

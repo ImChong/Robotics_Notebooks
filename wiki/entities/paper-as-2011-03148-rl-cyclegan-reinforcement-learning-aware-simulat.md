@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-08
 arxiv: "2006.09001"
 summary: "LongchaoDa AwesomeSim2Real 收录；分组 Observation / Domain Adaptation。 本页是清单索引，细节以原文为准。"
 related:
@@ -16,6 +16,9 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_2011_03148_rl-cyclegan-reinforcement-learning-aware.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+  - ../../sources/papers/as-2011-03148-rl-cyclegan-reinforcement-learning-aware-simulat_arxiv_2006_09001.md
+original:
+  - ../../sources/papers/as-2011-03148-rl-cyclegan-reinforcement-learning-aware-simulat_arxiv_2006_09001.md
 ---
 
 # Rl-cyclegan
@@ -104,7 +107,23 @@ LongchaoDa AwesomeSim2Real 收录；分组 Observation / Domain Adaptation。 �
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 原文核对
+
+附录 A 将 TD 损失梯度仅用于 Q，将 RL 场景一致性仅用于生成器。两者都做完整反传再选更新对象，以降低生成器隐藏 Q 值的风险。5,000 条真实离策略 episode 同时用于域适应与抓取学习。
+
+[2006.09001v1 PDF](https://arxiv.org/pdf/2006.09001v1) 的§§4–7，表 1–3，附录 A–B。RL-CycleGAN 为转换前后图像约束 Q 值一致，补足只依靠外观与循环重构的像素迁移。论文在两套抓取机器人上测量混合数据与实体微调。详见[原文归档](../../sources/papers/as-2011-03148-rl-cyclegan-reinforcement-learning-aware-simulat_arxiv_2006_09001.md)。
+
+## 源码运行时序图
+
+**不适用**。作者公开算法、训练细节和抓取实验。原文入口没有可定位到 RL-CycleGAN 两套机器人训练链的公开实现。
+
+> 核对依据（2026-12-08）：<https://arxiv.org/abs/2006.09001v1>。
+
+## 工程实践
+
+报告域适应时同时列出无标签目标域数据、实机执行评测和实体微调样本。不可合并为一个无监督口径。
+
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的分组标签当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
@@ -118,6 +137,7 @@ LongchaoDa AwesomeSim2Real 收录；分组 Observation / Domain Adaptation。 �
 
 ## 参考来源
 
+- [原文归档](../../sources/papers/as-2011-03148-rl-cyclegan-reinforcement-learning-aware-simulat_arxiv_2006_09001.md)
 - [`sources/papers/lc_awesome_sim2real_2011_03148_rl-cyclegan-reinforcement-learning-aware.md`](../../sources/papers/lc_awesome_sim2real_2011_03148_rl-cyclegan-reinforcement-learning-aware.md) — 本条目策展摘录
 - [`sources/papers/lc_awesome_sim2real_catalog.md`](../../sources/papers/lc_awesome_sim2real_catalog.md) — 列表总表
 - [`sources/repos/awesome-sim2real.md`](../../sources/repos/awesome-sim2real.md)

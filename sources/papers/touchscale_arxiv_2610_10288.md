@@ -34,3 +34,4 @@ TouchScale 是一个统一可穿戴采集流程下的人类视觉-触觉交互�
 - [官方项目页归档](../sites/touch-scale-github-io.md)
 - [官方代码归档](../repos/phai-lab-touchscale.md)
 - [TouchScale 数据集归档](../datasets/touchscale_huggingface.md)
+- 源码运行入口：[phai-lab-touchscale](../repos/phai-lab-touchscale.md)。

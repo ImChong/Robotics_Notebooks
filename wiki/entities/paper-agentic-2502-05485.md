@@ -8,12 +8,15 @@ tags:
 - manipulation
 - cross-domain-transfer
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-08
 project_id: agentic-2502-05485
 arxiv: '2502.05485'
 project_page: https://hamster-robot.github.io/
 sources:
 - ../../sources/repos/awesome-agentic-robots-survey-index.md
+- ../../sources/repos/liyi14-hamster-beta.md
+- ../../sources/papers/agentic-2502-05485_arxiv_2502_05485.md
+- ../../sources/sites/agentic-2502-05485-project.md
 related:
 - ./paper-towards-agentic-robots-survey.md
 - ../overview/awesome-agentic-robots-node-index.md
@@ -23,6 +26,8 @@ related:
 - ./paper-robopoint.md
 - ./paper-agentic-2410-08001.md
 summary: HAMSTER（arXiv:2502.05485，NVIDIA/华盛顿大学/USC）提出以“2D 末端路径 + 夹爪状态”为中间表示的分层 VLA 架构：高层 VILA-1.5-13B 仅用域外数据（RoboPoint 点预测、RLBench 仿真与 Bridge/DROID 视频轨迹）微调以保留跨模态语义泛化，低层 3D 策略（RVT-2 / 3D-DA）则结合少量域内遥操作数据与 3D 感知执行精细动作，在 7 类真机泛化轴上相对 OpenVLA 取得 50% 相对成功率提升。
+original:
+  - ../../sources/papers/agentic-2502-05485_arxiv_2502_05485.md
 ---
 
 # HAMSTER: Hierarchical Action Models For Open-World Robot Manipulation
@@ -62,7 +67,7 @@ HAMSTER（Hierarchical Action Models with SeparaTEd Path Representations）是�
 2. **证明“2D 像素路径”是极佳的跨域迁移中间接口**：2D 路径 $p=[(x_t, y_t, \text{gripper\_open}_t)]_t$ 仅依赖单目 RGB，与机器人自由度、动力学及真机相机内参弱耦合，从而可大规模复用 RoboPoint（770k）、RLBench 仿真（320k）以及 Bridge/DROID 域外轨迹（110k）来微调 VLM，实现低保真仿真到真实复杂场景的直接迁移。
 3. **保留通用 VLM 常识并支持异步控制频率**：与将 VLM 过拟合为窄域动作头不同，HAMSTER 共训练通用 VQA 后在 14/15 个多模态基准上保持与原版 VILA-1.5-13B 相当甚至略优的性能，同时整回合只需查询 1 次（或数次）VLM，低层 3D 策略可高频局部闭环执行。
 
-## 核心方法
+## 核心机制
 
 HAMSTER 由“域外微调的高层 2D 路径预测 VLM”与“域内训练的路径引导低层 3D 策略”两部分解耦组成：
 
@@ -141,6 +146,33 @@ flowchart TD
 | 控制感知模态与推理频率 | 仅单目 2D RGB，每步调 7B VLM（~6 Hz） | 单目 2D 策略 | 依赖外接点云抓取与固定运动原语 | **高层 2D 语义（低频 1 次/回合）+ 低层 3D 点云与本体（高频）** |
 | 多步非抓握与视角泛化 | 新视角完全失效（Complete 0.00） | 零样本 GPT-4o 路径精度有限（排名 3.41–3.47） | 较难表达推、按、旋转等长路径交互 | **新视角 Complete 达 0.90（Concat），支持推/按/长时程** |
 
+## 原文核对
+
+[2502.05485v4 PDF](https://arxiv.org/pdf/2502.05485v4) 的§§4–6，表 1–5。高层 VLM 从图像与语言预测粗 2D 路径，低层 3D 感知策略基于该路径细化执行。实机综合得分包含多个完成阶段。详见[原文归档](../../sources/papers/agentic-2502-05485_arxiv_2502_05485.md)。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as Gradio
+  participant P as 图像预处理
+  participant B as HAMSTER 服务
+  participant V as 路点绘制
+  U->>P: 传入图片和裁剪模式
+  P->>B: 发送图片与语言查询
+  B->>V: 解析路点和动作标记
+  V->>U: 将 2D 路径绘回输入图像
+```
+
+beta 演示覆盖图片和语言到 2D 路径，论文中的低层 3D 执行属于另一阶段。
+
+> 核对依据（2026-12-08）：[`liyi14/HAMSTER_beta@526a37f5`](https://github.com/liyi14/HAMSTER_beta/tree/526a37f59f97c445005fcdf28f2cfb81ea742e4b) 的 [`gradio_server_example.py`](https://github.com/liyi14/HAMSTER_beta/blob/526a37f59f97c445005fcdf28f2cfb81ea742e4b/gradio_server_example.py)。
+
+## 工程实践
+
+比较 COLosseum 仿真与实机时保留扰动类别、完整成功和阶段评分，避免把视觉路径本身当真机控制命令。
+
 ## 常见误区或局限
 
 1. **2D 路径接口存在三维歧义且“信息带宽受限”**：VLM 只预测 2D 图像平面 $(x, y)$ 坐标和二值夹爪开合，无法显式表达前后深度遮挡（例如某点在物体上方还是后方）、三维末端旋转姿态（Roll/Pitch/Yaw）以及接触力信息，复杂三维装配仍高度依赖低层 3D 策略自行补全。
@@ -171,6 +203,13 @@ flowchart TD
 
 ## 参考来源
 
+- [官方项目页与开放状态](../../sources/sites/agentic-2502-05485-project.md)
+- [原文归档](../../sources/papers/agentic-2502-05485_arxiv_2502_05485.md)
+- [官方实现及版本](../../sources/repos/liyi14-hamster-beta.md)
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2502.05485v4 论文页面](https://arxiv.org/abs/2502.05485)（[PDF 原文](https://arxiv.org/pdf/2502.05485)）
 - [HAMSTER 官方项目页](https://hamster-robot.github.io/)
+
+## 推荐继续阅读
+
+- [第一手资料](https://arxiv.org/abs/2502.05485v4)

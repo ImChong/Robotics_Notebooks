@@ -94,6 +94,7 @@ flowchart LR
 
 ### 推荐读什么
 
+- [FreeTacMan：无机器人视觉触觉示范采集](../wiki/entities/paper-sa-2506-01941-freetacman-robot-free-visuo-tactile-data-collect.md) — 把可穿戴示范转换为带动作标签的机器人训练集。
 - [FINEST](../wiki/entities/paper-finest.md) — 用等量示范验证插入纠偏的覆盖，用独立的力观测对照验证接触执行。
 
 - [SeeingTouch](../wiki/entities/paper-seeingtouch.md) — 触觉映射到相机可观测的接触表示；区分任务内评测和跨传感器迁移。
@@ -128,6 +129,7 @@ flowchart LR
 
 ### 推荐读什么
 
+- [ImplicitRDP：视觉和力的异步扩散策略](../wiki/entities/paper-implicitrdp-visual-force-diffusion-policy.md) — 对照显式慢快架构，核对 chunk 内使用新力反馈的条件。
 - [Toccata](../wiki/entities/paper-toccata.md) — 用可微接触世界模型训练灵巧手跟踪；对比 PPO 时分别报告成功率和预算。
 - [CaTS](../wiki/entities/paper-cats-tactile-supervisor.md) — 对照示范提供的阶段计划、共享的触觉模式和运行时监督规则，逐层定位接触失败。
 - [DexMimicAnything](../wiki/entities/paper-dexmimicanything.md) — 学单一手物跟踪器，将局部接触几何与可微世界模型用于未见工具；先分清预录跟踪与在线遥操。

@@ -2,7 +2,7 @@
 type: entity
 tags: [repo, software, mujoco, simulation, reinforcement-learning, mpc, sysid, berkeley, tooling]
 status: complete
-updated: 2026-09-13
+updated: 2026-12-08
 related:
   - ./mujoco.md
   - ./mujoco-mjx.md
@@ -15,9 +15,13 @@ sources:
   - ../../sources/repos/mjbatch.md
 summary: "mjbatch 在官方 MuJoCo Python 绑定之上用 C++ 线程池并行数千路 CPU 仿真，通过 bind/expand 向量化暴露状态与控制，适合 NumPy 策略、MPC、系统辨识与机构协同设计而无需迁到 JAX 或 GPU 后端。"
 code: https://github.com/kevinzakka/mjbatch
+original:
+  - ../../sources/repos/mjbatch.md
 ---
 
 # mjbatch（MuJoCo CPU 批量并行）
+
+## 一句话定义
 
 **mjbatch**（[`kevinzakka/mjbatch`](https://github.com/kevinzakka/mjbatch)，PyPI：`mjbatch`）是在 **官方 `mujoco` Python 包** 之上实现的 **CPU 批量仿真库**：一份 `MjModel` 驱动 `num_sims` 份并行 `MjData`，C++ 线程池在 `step()` 时释放 GIL，策略侧用 NumPy 一次性读写整批 `qpos`、`ctrl` 等字段。
 
@@ -75,6 +79,27 @@ flowchart LR
 | 可微 rollout | 否 | 是 | AD 未通 | 有限差分 |
 | 资产 | 同一 MJCF | 同一 MJCF | 同一 MJCF（有缺口） | 同一 MJCF |
 | 典型用途 | CPU 大规模采样、MPC、SysID | RL 训练、可微仿真 | GPU RL（[mjlab](./mjlab.md)） | 调试、可视化、单智能体 |
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as examples/hello.py
+  participant B as Batch
+  participant P as ThreadPool
+  participant M as MuJoCo
+  U->>B: 由 XML 模型初始化并行环境
+  U->>B: bind qpos 并写入角度
+  U->>B: step nstep=1000
+  B->>P: 分派环境分片
+  P->>M: 推进每个线程的环境
+  B->>U: 返回后读取末态
+```
+
+最小示例将 4096 个摆设为不同初始角，单次调用推进 1000 步。
+
+> 核对依据（2026-12-08）：[`kevinzakka/mjbatch@4cba7799`](https://github.com/kevinzakka/mjbatch/tree/4cba7799b0e5265cdb96f6d520a491ace4dad9ae) 的 [`examples/hello.py`](https://github.com/kevinzakka/mjbatch/blob/4cba7799b0e5265cdb96f6d520a491ace4dad9ae/examples/hello.py)、[`src/mjbatch/csrc/batch.h`](https://github.com/kevinzakka/mjbatch/blob/4cba7799b0e5265cdb96f6d520a491ace4dad9ae/src/mjbatch/csrc/batch.h)、[`src/mjbatch/csrc/threadpool.h`](https://github.com/kevinzakka/mjbatch/blob/4cba7799b0e5265cdb96f6d520a491ace4dad9ae/src/mjbatch/csrc/threadpool.h)。
 
 ## 工程实践
 

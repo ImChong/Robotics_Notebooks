@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-08
 venue: "IEEE Conference on Computer Vision and Pattern Recognition (CVPR)"
 summary: "提出对抗域适应统一框架并实例化出 ADDA，以判别式基础模型、非共享（untied）源/目标编码器与反转标签 GAN 损失实现非对称特征对齐，在跨域数字分类与 NYUD RGB-to-Depth 跨模态分类上大幅超越基线。"
 related:
@@ -16,6 +16,11 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_noarxiv_111_adversarial-discriminative-domain-adapta.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+  - ../../sources/repos/erictzeng-adda.md
+  - ../../sources/papers/as-111-adversarial-discriminative-domain-adaptation_arxiv_1702_05464.md
+arxiv: "1702.05464"
+original:
+  - ../../sources/papers/as-111-adversarial-discriminative-domain-adaptation_arxiv_1702_05464.md
 ---
 
 # Adversarial discriminative domain adaptation
@@ -127,6 +132,36 @@ flowchart LR
 - **跨模态迁移首选机制**：当仿真与真机、或不同传感器（如 RGB 到深度图）存在较大低层统计/通道差异但共享高层语义分类头时，优先解绑前端特征提取器权重。
 - **长尾类别预警**：若源域未适应模型在目标域某些极少数类上完全零召回（如 NYUD 的 `bathtub`/`toilet`/`dresser`），无监督特征对齐无法凭空恢复这些类的判别边界，需结合少量目标域标注或类别重加权。
 
+## 原文核对
+
+表 3 的 13.9% 到 21.1% 是 NYUD 的跨类别平均正确率。枕头和床头柜类别下降，且在部分原先零正确的类别上仍无法恢复。
+
+[1702.05464v1 PDF](https://arxiv.org/pdf/1702.05464v1) 的§§3–6，表 2–3。ADDA 先训练源域分类器，再固定源映射，使用分离权重及对抗损失拟合目标映射。实验包含数字分类与 RGB 到深度。详见[原文归档](../../sources/papers/as-111-adversarial-discriminative-domain-adaptation_arxiv_1702_05464.md)。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as tools/train_adda.py
+  participant D as 源域和目标域数据
+  participant M as 目标映射
+  participant A as 域判别器
+  U->>D: 解析两域 dataset:split 并取得张量
+  U->>M: 从源模型初始化目标映射
+  M->>A: 传递源域和目标域特征
+  A->>U: 返回域判别和映射损失
+  U->>M: 交替优化并保存目标模型
+```
+
+作者仓使用早期 TensorFlow。复核时先校准源域分类器检查点与源、目标数据划分。
+
+> 核对依据（2026-12-08）：[`erictzeng/adda@383f655a`](https://github.com/erictzeng/adda/tree/383f655ad1066f22eee0f45f2097acfc5254ab94) 的 [`tools/train_adda.py`](https://github.com/erictzeng/adda/blob/383f655ad1066f22eee0f45f2097acfc5254ab94/tools/train_adda.py)、[`adda/adversary.py`](https://github.com/erictzeng/adda/blob/383f655ad1066f22eee0f45f2097acfc5254ab94/adda/adversary.py)。
+
+## 工程实践
+
+源、目标域标签可用性要写进协议。本文实验面向识别，机器人动作适用性需另行验证。
+
 ## 常见误区或局限
 
 1. **误区：ADDA 因为不共享权重所以完全不需要任何关联约束**：恰好相反，如果不用源域预训练权重初始化 $M_t$ 且不固定 $M_s$，无标签目标域的对抗匹配会迅速坍缩到忽略类别语义的退化解（Section 4）。
@@ -142,6 +177,8 @@ flowchart LR
 
 ## 参考来源
 
+- [原文归档](../../sources/papers/as-111-adversarial-discriminative-domain-adaptation_arxiv_1702_05464.md)
+- [官方实现及版本](../../sources/repos/erictzeng-adda.md)
 - [`sources/papers/lc_awesome_sim2real_noarxiv_111_adversarial-discriminative-domain-adapta.md`](../../sources/papers/lc_awesome_sim2real_noarxiv_111_adversarial-discriminative-domain-adapta.md) — 本条目策展摘录
 - [`sources/papers/lc_awesome_sim2real_catalog.md`](../../sources/papers/lc_awesome_sim2real_catalog.md) — 列表总表
 - [`sources/repos/awesome-sim2real.md`](../../sources/repos/awesome-sim2real.md)

@@ -8,12 +8,15 @@ tags:
 - reward-generation
 - manipulation
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-08
 project_id: agentic-2405-15019
 arxiv: '2405.15019'
 project_page: https://agentic-skill-discovery.github.io
 sources:
 - ../../sources/repos/awesome-agentic-robots-survey-index.md
+- ../../sources/repos/xf-zhao-agentic-skill-discovery.md
+- ../../sources/papers/agentic-2405-15019_arxiv_2405_15019.md
+- ../../sources/sites/agentic-2405-15019-project.md
 related:
 - paper-towards-agentic-robots-survey.md
 - ../overview/awesome-agentic-robots-node-index.md
@@ -24,6 +27,8 @@ related:
 - ../methods/reinforcement-learning.md
 - ../tasks/manipulation.md
 summary: Agentic Skill Discovery（ASD）提出零初始技能库下的 LLM 自主技能发现框架：由 LLM 基于环境源码迭代提议原子任务，结合“快速规则成功函数 + 独立 VLM 慢速复核”的演化式 PPO 奖励搜索与 Skill-RAG 学习技能选项，并通过自顶向下任务分解按需学习缺失技能以完成长程任务。
+original:
+  - ../../sources/papers/agentic-2405-15019_arxiv_2405_15019.md
 ---
 
 # Agentic Skill Discovery
@@ -60,7 +65,7 @@ summary: Agentic Skill Discovery（ASD）提出零初始技能库下的 LLM 自�
 2. **揭示并解决“玩家兼裁判”的假阳性污染闭环**：当 LLM 既写奖励函数又写成功判定函数时，极易生成过于宽松的成功函数（如只查夹爪闭合而未查方块离桌），导致 RL 演化不断筛选出“高分假成功”策略污染技能库；ASD 用独立 VLM 慢速复核成功样本，阻断了这一退化循环。
 3. **打通“自底向上探索 + 自顶向下按需补学”**：纯自底向上组合探索会遭遇状态重置与组合爆炸；ASD 对复杂任务（Quest）自顶向下分解，并以先序技能终态作为新技能初始分布（同时迁移策略权重 $\pi^i \leftarrow \pi^{i-1}$）按需学习缺失的拼接技能。
 
-## 核心方法
+## 核心机制
 
 1. **迭代任务提议与技能库/失败池演化（Sec. 3.1）**：
    - 将环境观测空间 Python 源码与机器人构型（7-DoF Franka + 连续夹爪）提示给 LLM（`gpt-3.5-turbo`），结合已学会的技能库（含多套策略变体 Skill Options）与失败池，迭代生成**有意义、原子化、递增式、彼此独立**的新任务描述；暂未成功的复杂任务进入失败池留待后续分解。
@@ -130,6 +135,34 @@ flowchart TD
 | 成功判定方式 | 无语义任务判定 | 开环执行或人工检查 | 依赖人类预设的 Ground-Truth 成功函数 | **LLM 生成快速判定 + VLM 慢速复核防作弊** |
 | 接触与复杂操作 | 难产生有目标长程操作 | 缺探索试错机制，复杂接触易失败 | 能通过并行 RL 优化复杂控制 | **并行 PPO + 失败任务拆解与状态/权重接续** |
 
+## 原文核对
+
+[2405.15019v2 PDF](https://arxiv.org/pdf/2405.15019v2) 的§§3–6，表 1、表 2。ASD 交替提出新任务、采样奖励与完成函数、训练候选技能，再按检索及自顶向下组合重用。表 1 分开报告候选与人工验证。详见[原文归档](../../sources/papers/agentic-2405-15019_arxiv_2405_15019.md)。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as learn.py
+  participant N as 学习节点
+  participant E as Isaac Lab 环境
+  participant R as 奖励函数
+  U->>N: 提交任务配置并运行节点
+  N->>E: 启动技能候选的并行环境
+  E->>R: 按物体与机械臂状态计算奖励
+  R->>E: 返回批量奖励
+  E->>N: 返回训练和验证结果
+```
+
+作者发布的单任务学习入口从 Hydra 配置接收任务，Franka 桌面环境的奖励按批计算。
+
+> 核对依据（2026-12-08）：[`xf-zhao/Agentic-Skill-Discovery@f74b9d18`](https://github.com/xf-zhao/Agentic-Skill-Discovery/tree/f74b9d18b332032ca4e1a38915e4c2da7051cfd1) 的 [`learn.py`](https://github.com/xf-zhao/Agentic-Skill-Discovery/blob/f74b9d18b332032ca4e1a38915e4c2da7051cfd1/learn.py)、[`envs/franka_table/mdp/rewards.py`](https://github.com/xf-zhao/Agentic-Skill-Discovery/blob/f74b9d18b332032ca4e1a38915e4c2da7051cfd1/envs/franka_table/mdp/rewards.py)。
+
+## 工程实践
+
+报告技能候选数量时同时记录人工验证口径。强化学习训练和高层任务组合的成功率应独立测量。
+
 ## 常见误区或局限
 
 1. **纯文本提议器误判环境初始状态**：提议 LLM 仅读取观测代码与注释，缺乏视觉感知，可能提出与当前初始状态冲突的任务（如抽屉原本就关闭时提出“关抽屉”），或生成字面不同但语义重复的提案（如“伸向方块 A”和“伸向方块 B”未参数化复用）。
@@ -161,6 +194,13 @@ flowchart TD
 
 ## 参考来源
 
+- [官方项目页与开放状态](../../sources/sites/agentic-2405-15019-project.md)
+- [原文归档](../../sources/papers/agentic-2405-15019_arxiv_2405_15019.md)
+- [官方实现及版本](../../sources/repos/xf-zhao-agentic-skill-discovery.md)
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [论文原文入口 arXiv:2405.15019](https://arxiv.org/abs/2405.15019)
 - [官方项目主页](https://agentic-skill-discovery.github.io)
+
+## 推荐继续阅读
+
+- [第一手资料](https://arxiv.org/abs/2405.15019v2)

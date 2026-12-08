@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vlm, vla-backbone, siglip, gemma, google-deepmind, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-11-07
+updated: 2026-12-08
 arxiv: "2407.07726"
 venue: "2024"
 summary: "PaliGemma（arXiv:2407.07726，Google DeepMind）：SigLIP-So400m 图像编码器 + Gemma-2B 解码器 + 线性连接层的 3B 开放基座 VLM；Stage1 约 10 亿样本不冻结任何部分、224/448/896 三个分辨率检查点，近 40 个任务迁移验证；是 π₀ 等 VLA 常用的 VLM 骨干。"
@@ -21,6 +21,7 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_2407_07726_paligemma-a-versatile-3b-vlm-for-transfe.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+  - ../../sources/repos/google-research-big-vision.md
 ---
 
 # PaliGemma
@@ -94,6 +95,26 @@ flowchart TD
 - **预训练任务混合：** 多语言 caption（WebLI 等）、OCR、生成式 VQA / VQG（CC3M-35L）、物体存在/计数问答（OpenImages）、检测、实例分割、带框的 grounded caption；每个任务带独有前缀以避免信号冲突。**不使用任何迁移评测集，并去除与其近重复的图像。**
 - **Stage2：** 混合同 Stage1，但提高需要高分辨率的任务（OCR、检测、分割）采样；文本序列增到 512。
 - **迁移：** 全参数微调；论文建议依次探索分辨率、epoch（1–100）、学习率（3e-5/1e-5/3e-6）、label smoothing、dropout、weight decay、是否冻结 ViT。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 微调 notebook
+  participant D as 检查点和数据集
+  participant P as 输入预处理
+  participant M as PaliGemma
+  U->>D: 加载指定分辨率权重与任务数据
+  D->>P: 交入图片 提示和目标后缀
+  P->>M: 传入像素与前后缀 token
+  U->>M: 仅用后缀损失微调
+  M->>U: 解码验证预测
+```
+
+官方 notebook 面向下游适配。检查点分辨率和微调数据的处理配置需要匹配。
+
+> 核对依据（2026-12-08）：[`google-research/big_vision@7f662cea`](https://github.com/google-research/big_vision/tree/7f662cea36eedf97ec34719202edfe3f1953de5b) 的 [`big_vision/configs/proj/paligemma/README.md`](https://github.com/google-research/big_vision/blob/7f662cea36eedf97ec34719202edfe3f1953de5b/big_vision/configs/proj/paligemma/README.md)、[`big_vision/configs/proj/paligemma/finetune_paligemma.ipynb`](https://github.com/google-research/big_vision/blob/7f662cea36eedf97ec34719202edfe3f1953de5b/big_vision/configs/proj/paligemma/finetune_paligemma.ipynb)。
 
 ## 工程实践
 
@@ -171,6 +192,7 @@ flowchart TD
 
 ## 参考来源
 
+- [官方实现及版本](../../sources/repos/google-research-big-vision.md)
 - **原文通读：** [`sources/papers/paligemma_arxiv_2407_07726.md`](../../sources/papers/paligemma_arxiv_2407_07726.md) — arXiv v2 全文核对记录（2026-11-07）
 - [`sources/papers/rcl_awesome_wam_2407_07726_paligemma-a-versatile-3b-vlm-for-transfe.md`](../../sources/papers/rcl_awesome_wam_2407_07726_paligemma-a-versatile-3b-vlm-for-transfe.md) — 清单策展摘录
 - [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — 列表总表

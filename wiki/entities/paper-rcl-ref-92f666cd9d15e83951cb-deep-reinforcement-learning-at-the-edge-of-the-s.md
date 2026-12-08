@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-08
 venue: "NeurIPS 2021"
 summary: "Statistical Precipice（NeurIPS 2021 杰出论文）：揭示深度强化学习在少运行次数（3–10 runs）下依赖均值/中位数点估计与不统一评测协议的严重统计失真，提出分层 Bootstrap 置信区间、性能分布曲线、四分位均值（IQM）与最优性差距，并开源 rliable 评测库。"
 related:
@@ -16,6 +16,11 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_ref_92f666cd9d15e83951cb_deep-reinforcement-learning-at-the-edge.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+  - ../../sources/repos/google-research-rliable.md
+  - ../../sources/papers/rcl-ref-92f666cd9d15e83951cb-deep-reinforcement-learning-at-the-edge-of-the-s_arxiv_2108_13264.md
+arxiv: "2108.13264"
+original:
+  - ../../sources/papers/rcl-ref-92f666cd9d15e83951cb-deep-reinforcement-learning-at-the-edge-of-the-s_arxiv_2108_13264.md
 ---
 
 # Deep Reinforcement Learning at the Edge of the Statistical Precipice
@@ -108,6 +113,34 @@ flowchart LR
 | 跨任务汇总指标 | 均值（易被异常值主导） / 中位数（忽略近半任务且样本效率低） | 仍依赖单任务均值检验 | **IQM**（抗异常值且低方差）+ **Optimality Gap** + **改进概率** |
 | 分布信息保留 | 冗长逐任务表格（常省标准差） | 仅剩显著/不显著二值标签 | **Performance Profiles**（一眼读出任意分位数与置信带） |
 
+## 原文核对
+
+[2108.13264v4 PDF](https://arxiv.org/pdf/2108.13264v4) 的§§3–6，Atari 100k 与分层 bootstrap。置信区间在任务内重采样运行。IQM 以跨任务分数的中间 50% 计算聚合。性能剖面和改进概率分别提供阈值分布与对比。详见[原文归档](../../sources/papers/rcl-ref-92f666cd9d15e83951cb-deep-reinforcement-learning-at-the-edge-of-the-s_arxiv_2108_13264.md)。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 实验汇总脚本
+  participant L as get_interval_estimates
+  participant B as StratifiedBootstrap
+  participant M as metrics
+  U->>L: 传入 runs × tasks 分数
+  L->>B: 在任务内重抽样运行
+  B->>M: 对重采样结果计算 IQM
+  M->>L: 返回聚合分布
+  L->>U: 输出点估计和区间
+```
+
+先统一任务集合和分数归一化，再解释分层 bootstrap 的聚合区间。
+
+> 核对依据（2026-12-08）：[`google-research/rliable@3ccd9f4d`](https://github.com/google-research/rliable/tree/3ccd9f4dea577a04d3d2b557f259aac08badbd81) 的 [`rliable/library.py`](https://github.com/google-research/rliable/blob/3ccd9f4dea577a04d3d2b557f259aac08badbd81/rliable/library.py)、[`rliable/metrics.py`](https://github.com/google-research/rliable/blob/3ccd9f4dea577a04d3d2b557f259aac08badbd81/rliable/metrics.py)。
+
+## 工程实践
+
+保存每个任务和种子的原始分数及归一化方式。置信区间宽时保留不确定性并分任务查差异。
+
 ## 常见误区或局限
 
 1. **误以为「固定随机种子」就能解决可复现性**：论文明确指出固定种子只能复现特定随机条件下的单点，且 GPU 算子与框架本身存在非确定性（Fig. A.13），不能回答「换一组随机条件算法是否依然有效」；更不能只用 3 个种子就宣称绝对领先（$N=3$ 时连 Bootstrap CI 都会低估真实 95% 区间）。
@@ -132,6 +165,8 @@ flowchart LR
 
 ## 参考来源
 
+- [原文归档](../../sources/papers/rcl-ref-92f666cd9d15e83951cb-deep-reinforcement-learning-at-the-edge-of-the-s_arxiv_2108_13264.md)
+- [官方实现及版本](../../sources/repos/google-research-rliable.md)
 - [`sources/papers/rcl_awesome_wam_ref_92f666cd9d15e83951cb_deep-reinforcement-learning-at-the-edge.md`](../../sources/papers/rcl_awesome_wam_ref_92f666cd9d15e83951cb_deep-reinforcement-learning-at-the-edge.md) — 本条目策展摘录
 - [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-action-models-rcl.md`](../../sources/repos/awesome-world-action-models-rcl.md)

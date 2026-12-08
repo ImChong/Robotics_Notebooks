@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-08
 arxiv: "1910.07113"
 venue: "CoRR"
 summary: "LongchaoDa AwesomeSim2Real 收录；分组 Observation / Domain Randomization。 本页是清单索引，细节以原文为准。"
@@ -20,6 +20,11 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
   - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
+  - ../../sources/repos/openai-robogym.md
+  - ../../sources/papers/as-1910-07113-solving-rubik-s-cube-with-a-robot-hand_arxiv_1910_07113.md
+  - ../../sources/sites/as-1910-07113-solving-rubik-s-cube-with-a-robot-hand-project.md
+original:
+  - ../../sources/papers/as-1910-07113-solving-rubik-s-cube-with-a-robot-hand_arxiv_1910_07113.md
 ---
 
 # Solving Rubik's Cube with a Robot Hand
@@ -103,7 +108,36 @@ LongchaoDa AwesomeSim2Real 收录；分组 Observation / Domain Randomization。
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 原文核对
+
+[1910.07113v1 PDF](https://arxiv.org/pdf/1910.07113v1) 的物理设置、仿真、ADR 与灵巧手评测。ADR 根据边界环境上的表现扩张参数分布。魔方求解器提出子目标，灵巧手策略使用观测推进子目标；低层执行、状态估计和求解各有失败来源。详见[原文归档](../../sources/papers/as-1910-07113-solving-rubik-s-cube-with-a-robot-hand_arxiv_1910_07113.md)。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as examine.py
+  participant B as LockedEnv
+  participant M as LockedSimulation
+  participant V as MuJoCo viewer
+  U->>B: 加载环境和随机化配置
+  B->>M: 构造锁定魔方模型
+  B->>M: 采样并稳定初始位姿
+  B->>U: 返回已包装环境
+  U->>V: 启动仿真检查
+  V->>B: 读取观测并推进环境
+```
+
+图覆盖官方 RoboGym 中的 locked 仿真检查入口。论文完整 ADR 训练和实机权重链路仍需另核。
+
+> 核对依据（2026-12-08）：[`openai/robogym@9ff1111f`](https://github.com/openai/robogym/tree/9ff1111fd557b1a01911d7d8c9d59a453071c96e) 的 [`robogym/scripts/examine.py`](https://github.com/openai/robogym/blob/9ff1111fd557b1a01911d7d8c9d59a453071c96e/robogym/scripts/examine.py)、[`robogym/envs/dactyl/locked.py`](https://github.com/openai/robogym/blob/9ff1111fd557b1a01911d7d8c9d59a453071c96e/robogym/envs/dactyl/locked.py)、[`robogym/envs/dactyl/common/cube_env.py`](https://github.com/openai/robogym/blob/9ff1111fd557b1a01911d7d8c9d59a453071c96e/robogym/envs/dactyl/common/cube_env.py)。
+
+## 工程实践
+
+分别记录状态来自传感魔方还是视觉、完整解出与完成若干动作的成功，以及实体恢复次数。
+
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的分组标签当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
@@ -117,6 +151,9 @@ LongchaoDa AwesomeSim2Real 收录；分组 Observation / Domain Randomization。
 
 ## 参考来源
 
+- [官方项目页与开放状态](../../sources/sites/as-1910-07113-solving-rubik-s-cube-with-a-robot-hand-project.md)
+- [原文归档](../../sources/papers/as-1910-07113-solving-rubik-s-cube-with-a-robot-hand_arxiv_1910_07113.md)
+- [官方实现及版本](../../sources/repos/openai-robogym.md)
 - [`sources/papers/lc_awesome_sim2real_1910_07113_solving-rubik-s-cube-with-a-robot-hand.md`](../../sources/papers/lc_awesome_sim2real_1910_07113_solving-rubik-s-cube-with-a-robot-hand.md) — 本条目策展摘录
 - [`sources/papers/lc_awesome_sim2real_catalog.md`](../../sources/papers/lc_awesome_sim2real_catalog.md) — 列表总表
 - [`sources/repos/awesome-sim2real.md`](../../sources/repos/awesome-sim2real.md)

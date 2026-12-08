@@ -8,12 +8,14 @@ tags:
 - manipulation
 - closed-loop-control
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-08
 project_id: agentic-2412-04455
 arxiv: '2412.04455'
 project_page: https://zhoues.github.io/Code-as-Monitor/
 sources:
 - ../../sources/repos/awesome-agentic-robots-survey-index.md
+- ../../sources/papers/agentic-2412-04455_arxiv_2412_04455.md
+- ../../sources/sites/agentic-2412-04455-project.md
 related:
 - ./paper-towards-agentic-robots-survey.md
 - ../overview/awesome-agentic-robots-node-index.md
@@ -23,6 +25,8 @@ related:
 - ../concepts/llm-robotics-control-interfaces.md
 - ../methods/agentic-manipulation-policies.md
 summary: Code-as-Monitor（CaM，arXiv:2412.04455，北航/北大/BAAI/Galbot）将开集反应式与主动式机器人失败检测统一建模为时空约束满足问题，提出约束感知多粒度分割模型 ConSeg-13B 将关键实体与部位抽象为紧凑 3D 几何“约束元素”，并由 VLM 在子目标起始生成监控代码结合 CoTracker 实时执行监测，在三大仿真器与 UR5 灵巧手真机上显著优于 DoReMi 与 Inner Monologue。
+original:
+  - ../../sources/papers/agentic-2412-04455_arxiv_2412_04455.md
 ---
 
 # Code-as-Monitor: Constraint-aware Visual Programming for Reactive and Proactive Robotic Failure Detection
@@ -62,7 +66,7 @@ Code-as-Monitor（CaM）是一种基于约束感知视觉编程的开放集机�
 2. **用“子目标起始一次代码生成 + CoTracker 实时追踪”打破 VLM 实时性瓶颈**：不在控制循环内重复调用 VLM，而是利用 VLM 生成轻量级 NumPy 几何监控函数并追踪 3D 约束元素轨迹，在 OmniGibson 上将执行时间缩短 **34.8%**、Token 消耗降低 **52.2%**，且避免了单帧 VQA 在 3D 空间姿态与计数上的频繁误判。
 3. **可直接将开环策略改造为适应动态干扰的闭环系统**：在 UR5 + Leap Hand 真机上配合开环抓取策略 DexGraspNet 2.0，当人类在抓取中途移动目标或从手中抽走物体时，CaM 实时捕捉状态违约并触发重规划（如推理抓取任务从 0% 提升至 60%–90%）。
 
-## 核心方法
+## 核心机制
 
 CaM 在双视角 RGB-D 观测 $O$（如前视 + 顶视 / 腕部）下运行，包含三大核心模块：
 
@@ -136,6 +140,20 @@ flowchart TD
 | 运行时推理开销 | 子目标结束调用 LLM | 高频轮询 VLM（Token 多、易误判） | 每阶段优化求解 | **子目标初调一次 GPT-4o 写码，执行期仅 CoTracker + NumPy** |
 | 3D 姿态与倾角监测能力 | 弱（无细粒度 3D 几何追踪） | 极弱（Pour Tea 成功率 0%） | 支持关键点几何关系 | **支持 3D 法向、倾角、间距与历史轨迹精算** |
 
+## 原文核对
+
+[2412.04455v3 PDF](https://arxiv.org/pdf/2412.04455v3) 的§§3–5，表 1–3，附录 A–D。约束元素把相关物体或部件压成点、线和面。跟踪提供动态几何，生成的监控程序判断时空约束并触发反馈。详见[原文归档](../../sources/papers/agentic-2412-04455_arxiv_2412_04455.md)。
+
+## 源码运行时序图
+
+**待核对**。项目页提供论文和演示，OmniGibson、CLIPort、RLBench 是实验环境。未核实监控器及约束跟踪模块的实现入口。
+
+> 核对依据（2026-12-08）：<https://zhoues.github.io/Code-as-Monitor/>。
+
+## 工程实践
+
+选用与扰动粒度一致的约束元素。分别记录误警、检测延迟与最终任务成功，别用单一指标替代。
+
 ## 常见误区或局限
 
 1. **难以感知无显著几何位移/旋转的力控类失败**：由于约束元素通过 3D 点、线、面的时空坐标变化建模，对于“夹爪推拉卡死抽屉但施力方向错误、物体未发生明显位移”或“水龙头未拧紧仍有水流声”等依赖力觉/听觉/流体细微 cues 的失败，当前框架无法有效检出（附录 A.3）。
@@ -168,6 +186,12 @@ flowchart TD
 
 ## 参考来源
 
+- [官方项目页与开放状态](../../sources/sites/agentic-2412-04455-project.md)
+- [原文归档](../../sources/papers/agentic-2412-04455_arxiv_2412_04455.md)
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2412.04455v3 论文页面](https://arxiv.org/abs/2412.04455)（[PDF 原文](https://arxiv.org/pdf/2412.04455)）
 - [Code-as-Monitor 官方项目页](https://zhoues.github.io/Code-as-Monitor/)
+
+## 推荐继续阅读
+
+- [第一手资料](https://arxiv.org/abs/2412.04455v3)

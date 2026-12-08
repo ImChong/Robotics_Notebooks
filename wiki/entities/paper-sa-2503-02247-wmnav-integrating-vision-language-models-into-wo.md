@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-08
 arxiv: "2503.02247"
 venue: "arXiv 2025"
 summary: "Integrates VLMs into world models for object goal navigation."
@@ -17,6 +17,11 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2503_02247_wmnav-integrating-vision-language-models.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+  - ../../sources/repos/b0b8k1ng-wmnavigation.md
+  - ../../sources/papers/sa-2503-02247-wmnav-integrating-vision-language-models-into-wo_arxiv_2503_02247.md
+  - ../../sources/sites/sa-2503-02247-wmnav-integrating-vision-language-models-into-wo-project.md
+original:
+  - ../../sources/papers/sa-2503-02247-wmnav-integrating-vision-language-models-into-wo_arxiv_2503_02247.md
 ---
 
 # WMNav
@@ -103,7 +108,38 @@ Integrates VLMs into world models for object goal navigation.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 原文核对
+
+HM3D v0.2 消融中加入两阶段动作提议后 SR 从 70.1 升至 72.2，SPL 从 34.7 降至 33.3。正文停止距离文字与参数有歧义，复现以实际配置和环境指标定义为准。
+
+[2503.02247v5 PDF](https://arxiv.org/pdf/2503.02247v5) 的§§III–V，表 I–II。WMNav 用子任务分解、候选方向预测与好奇心价值图指导视觉语言模型，停止判断与行动选择分工。论文在 HM3D、MP3D 做对象目标零样本验证。详见[原文归档](../../sources/papers/sa-2503-02247-wmnav-integrating-vision-language-models-into-wo_arxiv_2503_02247.md)。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as main.py
+  participant E as WMNavEnv
+  participant A as VLMNavAgent
+  participant H as 仿真包装
+  U->>E: 加载实验并 run_experiment
+  E->>H: 设置 episode 初态
+  E->>A: 传入环境观察
+  A->>E: 返回候选选择和停止判断
+  E->>H: 执行动作得到后续观察
+  E->>U: 结束后汇总导航指标
+```
+
+图覆盖 Habitat 对象目标导航评估。动作选择与停止检查分别处理。
+
+> 核对依据（2026-12-08）：[`B0B8K1ng/WMNavigation@57b74cee`](https://github.com/B0B8K1ng/WMNavigation/tree/57b74cee7a00b669733e8ca917f34a8aadfd6fd0) 的 [`scripts/main.py`](https://github.com/B0B8K1ng/WMNavigation/blob/57b74cee7a00b669733e8ca917f34a8aadfd6fd0/scripts/main.py)、[`src/WMNav_agent.py`](https://github.com/B0B8K1ng/WMNavigation/blob/57b74cee7a00b669733e8ca917f34a8aadfd6fd0/src/WMNav_agent.py)、[`src/WMNav_env.py`](https://github.com/B0B8K1ng/WMNavigation/blob/57b74cee7a00b669733e8ca917f34a8aadfd6fd0/src/WMNav_env.py)。
+
+## 工程实践
+
+同时记录模型调用数、任务成功率和路径效率。HM3D 不同版本不要合并为同一测试集。
+
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
@@ -116,6 +152,9 @@ Integrates VLMs into world models for object goal navigation.
 
 ## 参考来源
 
+- [官方项目页与开放状态](../../sources/sites/sa-2503-02247-wmnav-integrating-vision-language-models-into-wo-project.md)
+- [原文归档](../../sources/papers/sa-2503-02247-wmnav-integrating-vision-language-models-into-wo_arxiv_2503_02247.md)
+- [官方实现及版本](../../sources/repos/b0b8k1ng-wmnavigation.md)
 - [`sources/papers/sun_awesome_wm_2503_02247_wmnav-integrating-vision-language-models.md`](../../sources/papers/sun_awesome_wm_2503_02247_wmnav-integrating-vision-language-models.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_wm_catalog.md`](../../sources/papers/sun_awesome_wm_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-models.md`](../../sources/repos/awesome-world-models.md)

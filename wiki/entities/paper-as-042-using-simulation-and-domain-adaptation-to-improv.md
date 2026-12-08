@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-08
 venue: "ICRA"
 summary: "提出 GraspGAN（高分辨率 U-Net 像素级域适应 + 多尺度 PatchGAN + 语义分割掩码锚定）并与 DANN + 域专属批归一化（DBN）结合，在 25,704 次真机测试抓取上证明可减少高达 50 倍真机标注或纯无监督迁移至未见实物。"
 related:
@@ -16,6 +16,10 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_noarxiv_042_using-simulation-and-domain-adaptation-t.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+  - ../../sources/papers/as-042-using-simulation-and-domain-adaptation-to-improv_arxiv_1709_07857.md
+arxiv: "1709.07857"
+original:
+  - ../../sources/papers/as-042-using-simulation-and-domain-adaptation-to-improv_arxiv_1709_07857.md
 ---
 
 # Using simulation and domain adaptation to improve efficiency of deep robotic ...
@@ -126,6 +130,22 @@ flowchart LR
 - **低/零真实标注场景优先 GraspGAN**：在 1%–2% 极少标注及 0 标注无监督场景下，像素级迁移叠加特征级对齐带来最显著增益（2% 数据达 68.51% 反超全量 Real-Only 67.65%）。
 - **验证集需求提示**：本文最优模型选择仍使用了 94,000 条真实校验集样本；且方法侧重过肩单目 RGB，若结合深度/腕部视角及显式动力学适应仍有进一步提升空间。
 
+## 原文核对
+
+表 III 中 2% 真实图像加 800 万仿真图像时 GraspGAN 达 68.51%，全量真实基线为 67.65%。真实样本数按图像帧计，独立验证集仍有 94,000 个真实样本。
+
+[1709.07857v2 PDF](https://arxiv.org/pdf/1709.07857v2) 的§§III–VI，表 I–III。像素级 GraspGAN 与特征级 DANN、域专属 BN 可以组合。表 II 的 63.40% 用的是未标注真机图像，真机抓取标签为零。详见[原文归档](../../sources/papers/as-042-using-simulation-and-domain-adaptation-to-improv_arxiv_1709_07857.md)。
+
+## 源码运行时序图
+
+**不适用**。论文描述仿真采集、域适应和实体抓取试验。刊物入口和全文未给出完整 GraspGAN 训练或实体部署仓。
+
+> 核对依据（2026-12-08）：<https://arxiv.org/abs/1709.07857v2>、<https://ieeexplore.ieee.org/document/8460875>。
+
+## 工程实践
+
+报告仿真迁移成本时分开计入抓取标签、无标签真实图像、真实验证集和真实执行次数。
+
 ## 常见误区或局限
 
 1. **误区：视觉随机化 + DANN 叠加一定比单独用更好**：Table III 实测表明 `DANN-R.` 在 5 个数据档位中有 3 档差于不加随机化的 `DANN`（如 1% 真机数据下 43.81% vs 59.27%），随机化与特征对抗之间存在不稳定的交互作用。
@@ -140,6 +160,7 @@ flowchart LR
 
 ## 参考来源
 
+- [原文归档](../../sources/papers/as-042-using-simulation-and-domain-adaptation-to-improv_arxiv_1709_07857.md)
 - [`sources/papers/lc_awesome_sim2real_noarxiv_042_using-simulation-and-domain-adaptation-t.md`](../../sources/papers/lc_awesome_sim2real_noarxiv_042_using-simulation-and-domain-adaptation-t.md) — 本条目策展摘录
 - [`sources/papers/lc_awesome_sim2real_catalog.md`](../../sources/papers/lc_awesome_sim2real_catalog.md) — 列表总表
 - [`sources/repos/awesome-sim2real.md`](../../sources/repos/awesome-sim2real.md)

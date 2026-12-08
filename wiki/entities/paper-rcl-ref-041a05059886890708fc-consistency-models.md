@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-08
 venue: "ICML 2023"
 summary: "RCL Awesome WAM 清单收录（Foundational work）；细节以原文 PDF / 项目页为准。"
 related:
@@ -16,6 +16,11 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_ref_041a05059886890708fc_consistency-models.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+  - ../../sources/repos/openai-consistency-models.md
+  - ../../sources/papers/rcl-ref-041a05059886890708fc-consistency-models_arxiv_2303_01469.md
+arxiv: "2303.01469"
+original:
+  - ../../sources/papers/rcl-ref-041a05059886890708fc-consistency-models_arxiv_2303_01469.md
 ---
 
 # Consistency Models
@@ -110,7 +115,36 @@ flowchart TD
 - **独立训练与调度要点**：CT 利用无偏分数估计摆脱对预训练扩散模型的依赖，但收敛对离散步数 $N(k)$ 与 EMA 衰减率 $\mu(k)$ 的渐进调度高度敏感；连续时间损失虽可消除离散偏差但需前向自动微分（JVP）支持。
 - **工程落地价值**：支持 1–2 步高速推理与零样本编辑，为机器人世界模型与扩散动作策略（Diffusion Policy / VLA Action Head）的低延迟推理提供了核心理论基础。
 
-## 常见误区
+## 原文核对
+
+[2303.01469v2 PDF](https://arxiv.org/pdf/2303.01469v2) 的§§3–7，表 1–2，附录 A–D。一致性函数让同一概率流轨迹上的点映射到共同端点。作者分别研究蒸馏和从数据训练，并通过一步、多步的样本质量比较速度收益。详见[原文归档](../../sources/papers/rcl-ref-041a05059886890708fc-consistency-models_arxiv_2303_01469.md)。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as image_sample.py
+  participant M as 一致性模型
+  participant K as karras_sample
+  participant O as 样本文件
+  U->>M: 加载权重
+  U->>K: 传入采样器模式与噪声
+  K->>M: 按时步调用 denoise
+  M->>K: 返回一致性输出
+  K->>U: 返回生成图像
+  U->>O: 聚合并保存
+```
+
+图对齐官方图像采样。采样器及其离散时步共同决定函数求值次数。
+
+> 核对依据（2026-12-08）：[`openai/consistency_models@e32b69ee`](https://github.com/openai/consistency_models/tree/e32b69ee436d518377db86fb2127a3972d0d8716) 的 [`scripts/image_sample.py`](https://github.com/openai/consistency_models/blob/e32b69ee436d518377db86fb2127a3972d0d8716/scripts/image_sample.py)、[`cm/karras_diffusion.py`](https://github.com/openai/consistency_models/blob/e32b69ee436d518377db86fb2127a3972d0d8716/cm/karras_diffusion.py)。
+
+## 工程实践
+
+对图像生成报告采样步数及 FID 等指标。转到控制动作前仍要验证动作分布与任务成功。
+
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
@@ -123,6 +157,8 @@ flowchart TD
 
 ## 参考来源
 
+- [原文归档](../../sources/papers/rcl-ref-041a05059886890708fc-consistency-models_arxiv_2303_01469.md)
+- [官方实现及版本](../../sources/repos/openai-consistency-models.md)
 - [`sources/papers/rcl_awesome_wam_ref_041a05059886890708fc_consistency-models.md`](../../sources/papers/rcl_awesome_wam_ref_041a05059886890708fc_consistency-models.md) — 本条目策展摘录
 - [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-action-models-rcl.md`](../../sources/repos/awesome-world-action-models-rcl.md)
