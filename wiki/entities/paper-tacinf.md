@@ -12,6 +12,7 @@ original:
 sources:
   - ../../sources/papers/tacinf_arxiv_2611_29240.md
 related:
+  - paper-touchhub.md
   - ../concepts/tactile-sensing.md
   - ../concepts/visuo-tactile-fusion.md
   - ../concepts/contact-rich-manipulation.md
@@ -103,6 +104,8 @@ sequenceDiagram
 Tacinf 的价值是沿同一套接口检查策略目标、实际接触力和任务结果。仿真可用于筛选策略，仍需用目标工位的实测力与成功率验收。
 
 ## 关联页面
+
+- [TouchHub](paper-touchhub.md)：把人类手套读数映射到目标机器人手的原生触觉通道，与基础设施接口工作互补。
 
 - [触觉传感](../concepts/tactile-sensing.md)：理解 Xense 指尖输入与力测量的边界。
 - [视触觉融合](../concepts/visuo-tactile-fusion.md)：比较触觉图、标记点与双指力。

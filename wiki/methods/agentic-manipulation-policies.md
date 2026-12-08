@@ -12,6 +12,7 @@ updated: 2026-11-30
 original:
   - ../../sources/papers/apple_amp1_arxiv_2611_09892.md
 related:
+  - ../entities/paper-snowball-robots-should-not-start-over.md
   - ../entities/paper-hiphys-rsi.md
   - ../entities/paper-apple-amp1.md
   - ../entities/paper-harness-vla.md
@@ -121,6 +122,8 @@ Apple 的 RoboLab-120 实验同时变更了模型与 harness，报告 AMP1 + Gem
 - **任务覆盖：** 静态桌面操作的高成功率不能外推出复杂动态操作、非刚体接触或开放世界安全部署。
 
 ## 关联页面
+
+- [SnowBall](../entities/paper-snowball-robots-should-not-start-over.md)：将成功和失败都整理成带适用条件的经验，供后续机器人任务复用。
 
 - [Neso](../entities/paper-neso.md)：通过仿真强化学习让语言模型直接控制末端，区分仿真成绩和有限的跨本体真机验证。
 

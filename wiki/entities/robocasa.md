@@ -14,6 +14,7 @@ tags:
 status: complete
 updated: 2026-11-24
 related:
+  - paper-aopsi.md
   - ./dexbench.md
   - ./isaac-lab-arena.md
   - ./lw-benchhub-tour.md
@@ -185,6 +186,8 @@ sequenceDiagram
 - **与 Isaac 栈非同一环境：** Arena 上 RoboCasa **风格**任务由 Lightwheel 重建，数值不能与原 MuJoCo 榜直接划等号。
 
 ## 关联页面
+
+- [AOPSI](paper-aopsi.md)：用仿真场景图辅助从当前策略失败中收集组合任务轨迹。
 
 - [Diffusion Policy](../methods/diffusion-policy.md) — 厨房示范可用于扩散动作策略训练；比较成功率时须对齐任务、场景划分与 horizon。
 

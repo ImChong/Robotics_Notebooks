@@ -5,6 +5,7 @@ status: complete
 updated: 2026-12-07
 summary: "VLA（Vision-Language-Action）把语言、视觉和动作统一进一个多模态策略模型，是 manipulation、loco-manipulation 与端到端驾驶等任务上最具代表性的 foundation policy 实例化路径，使机器人能够直接从自然语言与图像条件生成控制动作；真机部署受推理延迟约束，常以 action chunk 异步执行衔接低层控制器。"
 related:
+  - ../entities/paper-what-transfers-to-action.md
   - ../entities/paper-vla-delta.md
   - ../overview/vla-history-rt1-to-molmoact-technology-map.md
   - ../entities/paper-viola-human-data-control.md
@@ -655,6 +656,8 @@ sequenceDiagram
 - [VioLA：从人类数据学习人形通用控制](../entities/paper-viola-human-data-control.md) — human/robot 共享动作潜空间，预测身体与手部潜变量并由冻结控制器执行。
 
 ## 关联页面
+
+- [What Transfers to Action](../entities/paper-what-transfers-to-action.md)：分别检验骨干操作问答成绩与下游闭环成功率、内部特征与动作之间的关系。
 
 - [ARISE](../entities/paper-arise.md)：用 AR 在执行前预览并修正策略动作，形成干预数据。
 
