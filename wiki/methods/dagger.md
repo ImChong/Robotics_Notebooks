@@ -5,6 +5,7 @@ updated: 2026-11-25
 status: complete
 summary: "DAgger 通过让当前策略访问状态、再由专家回标这些状态，系统性缓解 Behavior Cloning 的分布漂移问题。"
 related:
+  - ../entities/paper-live-imitation.md
   - ./multi-expert-distillation.md
   - ./behavior-cloning.md
   - ../concepts/rl-runner.md
@@ -174,6 +175,7 @@ flowchart LR
 
 ## 关联页面
 
+- [Live Imitation](../entities/paper-live-imitation.md) — 在真机中并行采集人工接管和训练，从随机权重起步，每次推理查询使用最新可用快照。
 - [Behavior Cloning](./behavior-cloning.md)
 - [RL Runner（训练循环编排）](../concepts/rl-runner.md) — Imitation Runner 的在线形态：学生 rollout + 专家回标
 - [Behavior Cloning Loss](../formalizations/behavior-cloning-loss.md) — DAgger 在线聚合后依然优化的底层目标函数
