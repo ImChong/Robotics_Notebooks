@@ -270,6 +270,8 @@ flowchart TB
 
 ## 关联页面
 
+- [AFP 对抗力先验](../entities/paper-afp-humanoid-parkour.md)：用训练期的全身接触力与刚体加速度先验学习手辅助翻箱；真机不要求测力。
+
 - [ViSiR-Parkour](../entities/paper-visir-parkour.md)：单一教师、地形重分配课程和双目深度辅助零样本真机迁移。
 
 - [SOLE Searching](../entities/paper-sole-searching.md)：用仿真落足结果监督机载感知，区分高度与实际脚部承载。

@@ -4673,6 +4673,10 @@ button.home-wiki-heatmap-cell.is-active {
   box-shadow: var(--shadow-sm);
   transform: translateY(-2px);
 }
+/* 总览节点高亮时保持边框位置，避免偏离 SVG 连线的端点。 */
+.roadmap-ltree-ov .roadmap-ltree-node:is(:hover, :focus-visible) {
+  transform: none;
+}
 /* 中文名不在词中间断开；放不下的长词仍可任意处折行 */
 .roadmap-ltree-node-name {
   max-width: 100%;

@@ -268,7 +268,7 @@ flowchart LR
 
 **方向 D：产业级长程自主栈**
 - 跟踪工业界把移动操作串成长时程任务的整机方案
-- 关键词：[Flexion Reflect v1.0](../wiki/entities/flexion-reflect-v1.md)、[Curr-0](../wiki/entities/current-robotics-curr0.md)、[ACT-2（Sunday Robotics）](../wiki/entities/sunday-robotics-act2.md)、[Sunday Memo 家庭 Beta](../wiki/entities/sunday-memo-home-beta.md)（20 户真实家庭叠衣试点与自主占比/接管口径）
+- 关键词：[Flexion Reflect v1.0](../wiki/entities/flexion-reflect-v1.md)、[Curr-0](../wiki/entities/current-robotics-curr0.md)、[周日机器人（Sunday Robotics）](../wiki/entities/sunday-robotics.md)、[ACT-1](../wiki/entities/sunday-robotics-act1.md)、[ACT-2（Sunday Robotics）](../wiki/entities/sunday-robotics-act2.md)、[Sunday Memo 家庭 Beta](../wiki/entities/sunday-memo-home-beta.md)（20 户真实家庭叠衣试点与自主占比/接管口径）
 
 ---
 

@@ -4500,17 +4500,14 @@
   }
 
   /** 父 → 子的树边：父节点底边中点出发，同列直下，否则折线落到子节点顶边中点，末端画箭头。 */
-  function roadmapLtreeEdgeHtml(a, b, box, head, attrs) {
-    var x1 = a.left + a.width / 2 - box.left;
-    var y1 = a.bottom - box.top;
-    var x2 = b.left + b.width / 2 - box.left;
-    var y2 = b.top - box.top;
-    var d = 'M' + x1.toFixed(1) + ' ' + y1.toFixed(1);
-    if (Math.abs(x1 - x2) >= 1) d += 'V' + ((y1 + y2) / 2).toFixed(1) + 'H' + x2.toFixed(1);
-    d += 'V' + (y2 - head - 1).toFixed(1);
+  function roadmapLtreeEdgeHtml(from, to, head, attrs) {
+    var d = 'M' + from.x.toFixed(1) + ' ' + from.y.toFixed(1);
+    if (Math.abs(from.x - to.x) >= 1) d += 'V' + ((from.y + to.y) / 2).toFixed(1) + 'H' + to.x.toFixed(1);
+    var headBase = (to.y - head - 1).toFixed(1);
+    d += 'V' + headBase;
     return '<g class="roadmap-ltree-edge" ' + attrs + '><path class="roadmap-ltree-edge-line" d="' + d + '"/>' +
-      '<path class="roadmap-ltree-edge-head" d="M' + (x2 - head * 0.8).toFixed(1) + ' ' + (y2 - head - 1).toFixed(1) +
-      'H' + (x2 + head * 0.8).toFixed(1) + 'L' + x2.toFixed(1) + ' ' + y2.toFixed(1) + 'Z"/></g>';
+      '<path class="roadmap-ltree-edge-head" d="M' + (to.x - head * 0.8).toFixed(1) + ' ' + headBase +
+      'H' + (to.x + head * 0.8).toFixed(1) + 'L' + to.x.toFixed(1) + ' ' + to.y.toFixed(1) + 'Z"/></g>';
   }
 
   /** 按 layoutRoadmapLearningStage 的结果把节点摆进网格：按四分之一列排，父节点居中时可落在两列之间。 */
@@ -4529,8 +4526,12 @@
     var html = '';
     for (var j = 0; j < st.parent.length; j++) {
       if (st.parent[j] < 0) continue;
-      html += roadmapLtreeEdgeHtml(st.nodes[st.parent[j]].getBoundingClientRect(),
-        st.nodes[j].getBoundingClientRect(), box, 5, 'data-to="' + j + '"');
+      var a = st.nodes[st.parent[j]].getBoundingClientRect();
+      var b = st.nodes[j].getBoundingClientRect();
+      html += roadmapLtreeEdgeHtml(
+        { x: a.left + a.width / 2 - box.left, y: a.bottom - box.top },
+        { x: b.left + b.width / 2 - box.left, y: b.top - box.top },
+        5, 'data-to="' + j + '"');
     }
     st.svg.innerHTML = html;
   }
@@ -4751,30 +4752,37 @@
 
     // 全局总览：各阶段框内的树边 + 相邻阶段互链（阶段框上下排开，互链从上一阶段节点底边接到下一阶段节点顶边）
     function drawOverview() {
-      if (!mapBuilt || !ov || !ovSvg) return;
-      var box = ov.getBoundingClientRect();
-      if (!box.width) return;
+      var screenMatrix = ovSvg.getScreenCTM();
+      if (!screenMatrix) return;
+      // 节点边框在视口坐标里，转换回 SVG 坐标以抵消弹窗入场动画与画布缩放。
+      var screenToSvg = screenMatrix.inverse();
+      var point = ovSvg.createSVGPoint();
+      var anchors = Array.from(ovNodes, function (node) {
+        var rect = node.getBoundingClientRect();
+        point.x = rect.left + rect.width / 2;
+        point.y = rect.top;
+        var top = point.matrixTransform(screenToSvg);
+        point.y = rect.bottom;
+        return { top: top, bottom: point.matrixTransform(screenToSvg) };
+      });
       var html = '';
       for (var s = 0; s < stages.length; s++) {
         for (var j = 0; j < stages[s].parent.length; j++) {
           if (stages[s].parent[j] < 0) continue;
           var from = offsets[s] + stages[s].parent[j];
           var to = offsets[s] + j;
-          html += roadmapLtreeEdgeHtml(ovNodes[from].getBoundingClientRect(), ovNodes[to].getBoundingClientRect(),
-            box, 3.5, 'data-a="' + from + '" data-b="' + to + '"');
+          html += roadmapLtreeEdgeHtml(anchors[from].bottom, anchors[to].top,
+            3.5, 'data-a="' + from + '" data-b="' + to + '"');
         }
       }
       for (var c = 0; c < crossEdges.length; c++) {
-        var a = ovNodes[crossEdges[c][0]].getBoundingClientRect();
-        var b = ovNodes[crossEdges[c][1]].getBoundingClientRect();
-        var x1 = a.left + a.width / 2 - box.left;
-        var y1 = a.bottom - box.top;
-        var x2 = b.left + b.width / 2 - box.left;
-        var y2 = b.top - box.top;
-        var my = (y1 + y2) / 2;
-        var d = 'M' + x1.toFixed(1) + ' ' + y1.toFixed(1) + 'C' + x1.toFixed(1) + ' ' + my.toFixed(1) + ' ' +
-          x2.toFixed(1) + ' ' + my.toFixed(1) + ' ' + x2.toFixed(1) + ' ' + y2.toFixed(1);
-        html += '<g class="roadmap-ltree-edge is-cross" data-a="' + crossEdges[c][0] + '" data-b="' + crossEdges[c][1] +
+        var pair = crossEdges[c];
+        var a = anchors[pair[0]].bottom;
+        var b = anchors[pair[1]].top;
+        var my = ((a.y + b.y) / 2).toFixed(1);
+        var d = 'M' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) + 'C' + a.x.toFixed(1) + ' ' + my + ' ' +
+          b.x.toFixed(1) + ' ' + my + ' ' + b.x.toFixed(1) + ' ' + b.y.toFixed(1);
+        html += '<g class="roadmap-ltree-edge is-cross" data-a="' + pair[0] + '" data-b="' + pair[1] +
           '"><path class="roadmap-ltree-edge-line" d="' + d + '"/></g>';
       }
       ovSvg.innerHTML = html;

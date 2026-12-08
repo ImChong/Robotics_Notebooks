@@ -567,6 +567,34 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-08] ingest | 补充 Agentic Data Curation 基线与上游更新
+
+## [2026-12-08] ingest | 补充 PEAR 推理预算与延迟口径
+
+## [2026-12-08] ingest | 收录 Omni-Reason 通用视频模型及 170 类任务评测口径
+
+## [2026-12-08] ingest | 收录 MOSS-Live 全双工实时交互系统
+
+## [2026-12-08] ingest | sources/sites/sunday-robotics.md — 公司路线新增周日机器人（Sunday Robotics，https://www.sunday.ai/blog），新建公司与 ACT-1 实体页，合并重复策展占位页并补齐全部相关节点至 3/3 健康度
+
+## [2026-12-08] ingest | 收录 Datawhale How-Agentic 智能体设计教程与双臂装盘实验
+
+## [2026-12-08] ingest | AFP：收录对抗力先验、A3 Ultra 越障与仿真消融
+
+## [2026-12-08] ingest | 基础模型的物理对齐：收录 YY时间全文观点与物理干预验收
+
+## [2026-12-08] ingest | MoGe-4D：更新既有独立节点的 arXiv v2 原文与开源状态
+
+## [2026-12-08] ingest | 收录 GenLPO：用生成误差构造驾驶世界模型的局部偏好对
+
+## [2026-12-08] ingest | 收录 Proteus 穿衣人体模板对齐与合成数据引擎
+
+## [2026-12-08] ingest | 收录 HABIT 人机交互数据、真机评测和双臂策略训练源码
+
+## [2026-12-08] ingest | 收录 Fast-RUA 论文、3D 工具与后训练实现、权重及 Action SFT 数据
+
+## [2026-12-08] ingest | 收录 DejaVenu、AgentHOI、Luban、DexRetargetBench，核对 SnowBall 并更新 Anvil-RT 权重
+
 ## [2026-12-08] ingest | LoEI 具身智能分级：更新 arXiv v2，复核作者审计仓的固定版本
 
 ## [2026-12-08] ingest | 复核 Discrete Forcing，补 RoboTwin Clean 50 源码与评测入口

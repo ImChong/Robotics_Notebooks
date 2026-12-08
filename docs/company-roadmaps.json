@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-20",
+  "updated": "2026-12-08",
   "comparison_id": "wiki-comparisons-robot-foundation-model-company-paths-2026",
   "lenses": {
     "wam": "世界 / 动作模型",
@@ -2987,6 +2987,71 @@
           "url": "https://thu-wangmx.github.io/MemE-WAM/",
           "date_note": "arXiv:2612.03426 v1 提交于 2026-12-02。",
           "date_source": "https://arxiv.org/abs/2612.03426"
+        }
+      ]
+    },
+    {
+      "key": "sunday",
+      "name": "周日机器人（Sunday Robotics）",
+      "founded_year": 2024,
+      "founded_source": "https://www.sunday.ai/company",
+      "founded_note": "官网 Company 页注明联合创始人 Tony Zhao 于 2024 年退出斯坦福 CS 博士项目后与 Cheng Chi 共同创立；首页记录 2024-12 单臂 Memo 完成首个摆鞋任务；官方 GitHub 组织 github.com/sunday-robotics（绑定 sunday.ai）创建于 2024-04-28；确切工商注册日官网未明写。",
+      "lenses": [
+        "wam",
+        "humanoid"
+      ],
+      "summary": "「1:1 同构 Skill Capture Glove + Skill Transform 零机器人数据预训练 + Memo 27-DoF 轮式家用整机 + 48 小时数据飞轮」全栈闭源路线：2025-11 ACT-1 演示跨房间清桌洗碗与 3D 地图零样本 Airbnb 迁移，2026-03 B 轮 1.65 亿美元，2026-07 ACT-2 提出 Solve 三元组并自报 785 次叠衣 99.1%，2026-12 20 户家庭 Beta 报告任务时长 99.8% 非遥操作；github.com/sunday-robotics 仅含 5 个基础设施 fork，无开源模型或权重。",
+      "official": "https://www.sunday.ai/blog",
+      "nodes": [
+        {
+          "date": "2025-11",
+          "title": "ACT-1 & Skill Capture Glove / Skill Transform",
+          "track": "基础模型 / 数据",
+          "desc": "以与 Memo 三指手 1:1 共设计的 Skill Capture Glove 采集全美 Memory Developers 居家动作，经 Skill Transform（自报 90% 转化率）做零遥操作机器人数据预训练，并结合 3D 地图实现未见 Airbnb 零样本清桌洗碗、叠袜与意式浓缩咖啡。",
+          "id": "entity-sunday-robotics-act1",
+          "url": "https://www.sunday.ai/blog/no-robot-data",
+          "date_note": "官方首篇研究博文 ACT-1: A Robot Foundation Model Trained on Zero Robot Data 发布于 2025-11-19。",
+          "date_source": "https://www.sunday.ai/blog/no-robot-data"
+        },
+        {
+          "date": "2026-03",
+          "title": "Series B: No More Demos（Memo 整机与 48h 飞轮）",
+          "track": "整机 / 商业部署",
+          "desc": "公布 Coatue 领投 1.65 亿美元 B 轮（估值 11.5 亿美元），工程/研究/数据团队 3×/4×/5× 扩编，依托 27-DoF 轮式被动稳定 Memo 与 48 小时手套→训练→真机迭代闭环宣布 2026 秋家庭 Beta 部署。",
+          "id": "entity-sunday-robotics",
+          "url": "https://www.sunday.ai/blog/series-b",
+          "date_note": "官方博文 Sunday's Series B: No More Demos 发布于 2026-03-12。",
+          "date_source": "https://www.sunday.ai/blog/series-b"
+        },
+        {
+          "date": "2026-07",
+          "title": "ACT-2 Preview: Generalizing Reliability",
+          "track": "基础模型 / 评测",
+          "desc": "以规模化人类 sensorized 预训练将 in/out-domain 泛化鸿沟从 82% 压至 0%，允许少量 in-house Memo 后训练与单示范 SFT 新折法迁移；在叠衣 Solve 下报告 99.1%±0.3%（785 次自主尝试、零每户适配）。",
+          "id": "entity-sunday-robotics-act2",
+          "url": "https://www.sunday.ai/blog/act-2-preview",
+          "date_note": "官方预览博文 ACT-2 Preview: Generalizing Reliability 发布于 2026-07-17。",
+          "date_source": "https://www.sunday.ai/blog/act-2-preview"
+        },
+        {
+          "date": "2026-07",
+          "title": "Robotics Solve 标准",
+          "track": "评测",
+          "desc": "提出 Performance × Scope × Adaptation cost 三元组声明格式与评测前锁定 rubric 审计要求，拆解「同一成功率在不同分布与适配成本下不可直接混比」的问题。",
+          "id": "wiki-concepts-robotics-solve-standard",
+          "url": "https://www.sunday.ai/blog/act-2-preview",
+          "date_note": "随 2026-07-17 ACT-2 预览博文 § Solve: A New Standard for Robotics Progress 一并提出。",
+          "date_source": "https://www.sunday.ai/blog/act-2-preview"
+        },
+        {
+          "date": "2026-12",
+          "title": "Bringing Intelligence Home（Memo 家庭 Beta）",
+          "track": "真实部署",
+          "desc": "20 户真实家庭、121 次叠衣任务、1,860 件衣服试点：ACT-2 以家庭分类偏好为输入不做每户后训练（周均 2 次集中 OTA）；报告总任务时间 99.8% 非遥操作控制（平均接管 <3 分钟），不同于 ACT-2 的成功率口径。",
+          "id": "entity-sunday-memo-home-beta",
+          "url": "https://www.sunday.ai/blog/beta",
+          "date_note": "官方部署报告 Bringing Intelligence Home: The Full Stack Behind Memo's First Autonomous Deployments 发布于 2026-12-03。",
+          "date_source": "https://www.sunday.ai/blog/beta"
         }
       ]
     },

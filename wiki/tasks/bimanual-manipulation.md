@@ -249,6 +249,8 @@ flowchart LR
 - [Zeno-1](../entities/paper-zeno-1-collaborative-intelligence.md) — 3B 去中心化协作基础模型；CPI + 持久记忆 + 预测内省（Zeno AI 技术报告；权重待发布）
 - [LiMA](../entities/paper-lima-async-dual-system-wam.md) — 异步双系统 WAM：长 horizon Dreamer + 高频 Refiner；六双臂灵巧任务 CoRL 2026（arXiv:2609.28431）
 
+- [HABIT](../entities/paper-habit-human-aware-manipulation.md)：同场人机双臂示范，以及让行、协作和手势评测。
+
 ## 参考来源
 
 - Zhao et al., *Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware* (RSS, 2023) — ALOHA + ACT 奠基工作

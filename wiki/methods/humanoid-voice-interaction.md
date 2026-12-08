@@ -4,6 +4,7 @@ tags: [speech, hri, humanoid, asr, tts, llm, vln, interaction]
 status: complete
 updated: 2026-12-06
 related:
+  - ../entities/moss-live.md
   - ../overview/large-model-empowered-humanoids.md
   - ../tasks/vision-language-navigation.md
   - ../entities/paper-qwen-audio-agent.md
@@ -145,6 +146,8 @@ flowchart LR
 - 隐私：云 ASR 上传音频需合规。
 
 ## 关联页面
+
+- [MOSS-Live](../entities/moss-live.md)：对照全双工话轮、流式播放确认与后台工具调度。
 - [Sage-Interaction](../entities/paper-sage-interaction.md)：用全双工前台接住用户插话，让慢任务在后台异步完成。
 
 - [Duopra](../entities/paper-duopra.md)：把语音听说控制与私有工具动作统一训练，用调用覆盖率和完整任务成功率分别判断问题出在何处。
