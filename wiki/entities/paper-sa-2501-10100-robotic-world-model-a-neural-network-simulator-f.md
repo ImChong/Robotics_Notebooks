@@ -103,6 +103,8 @@ Neural network simulator for robust policy optimization in robotics.
 
 ## 原文核对
 
+表 1 的真机跟踪奖励为 MBPO-PPO 0.90±0.04，高保真模拟器 PPO 为 0.90±0.03。附录 A.4 说明世界模型在线微调在单个仿真环境中完成，真机用于零样本部署，在线训练平均发生超过 20 次失败。
+
 [2501.10100v5 PDF](https://arxiv.org/pdf/2501.10100v5) 的§§3–6，算法 1、表 1、噪声与真机迁移。双自回归学习同时处理跨时间滚动和单步状态的随机性，使用模拟轨迹优化策略。噪声与部分可观测性是单独评测因素。详见[原文归档](../../sources/papers/sa-2501-10100-robotic-world-model-a-neural-network-simulator-f_arxiv_2501_10100.md)。
 
 ## 源码运行时序图

@@ -113,6 +113,8 @@ We present Teach-and-Grow Learning (TGL), an agent-centered architecture for gen
 
 ## 原文核对
 
+附录 I 的固定执行器试验只覆盖两项任务和六个评估状态，增加两个技能块后从 0/6 升至 4/6，95% Wilson 区间分别为 0.00–0.39 和 0.30–0.90。LIBERO-Plus 92.4% 按七种扰动等权平均，正文的长期幂律尚待纵向验证。
+
 [2608.17209v3 PDF](https://arxiv.org/pdf/2608.17209v3) 的§§III–VI，技能 block、记忆、表 I–III。TGL 将示范转成带先验、感知、动作及验证约束的可重用技能契约。参数冻结时，能力更新写入外部记忆；实验分开比较示范、迁移及技能复用。详见[原文归档](../../sources/papers/rcl-2608-17209-teach-and-grow-an-agent-centered-architecture-fo_arxiv_2608_17209.md)。
 
 ## 源码运行时序图
