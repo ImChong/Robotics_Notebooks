@@ -2,8 +2,9 @@
 type: method
 tags: [locomotion, diffusion, generative-model, humanoid]
 status: complete
-updated: 2026-11-29
+updated: 2026-12-08
 related:
+  - ../entities/paper-remomask.md
   - ../entities/kimodo.md
   - ../entities/kimodo-cpp.md
   - ../entities/ardy.md
@@ -197,6 +198,8 @@ flowchart LR
 - 操作域对照：[Diffusion Policy](./diffusion-policy.md)
 
 ## 关联页面
+
+- [ReMoMask](../entities/paper-remomask.md)：同属人体动作生成，改用检索增强的离散掩码生成，可与连续扩散对照。
 
 - [AGLR](../entities/paper-aglr.md) — 用源潜变量残差编辑局部几何，区分文本生成、缓存细化与下游物理跟踪。
 - [T2M Mamba](../entities/paper-t2m-mamba.md) — 周期与关键帧显著性耦合的 Mamba 动作扩散，侧重人体文本生成稳定性。
