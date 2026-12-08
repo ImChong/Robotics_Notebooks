@@ -6,7 +6,7 @@ project: https://zhenglin-cheng.com/diffusion_pond/
 code: https://github.com/Tencent-TEXCH/DiffusionPOND
 tags: [paper, zju, tencent, diffusion, reinforcement-learning, video-generation]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-08
 summary: "在部署用的少步扩散生成器上直接进行在线强化学习，以自采样的高低分分布为目标，减少 rollout 求值次数并避免强化后再蒸馏的收益损失。"
 sources:
   - ../../sources/papers/diffusionpond-arxiv-2612-03900.md
@@ -84,7 +84,7 @@ sequenceDiagram
     Update-->>Trainer: 更新参数并软更新 EMA 参考
 ```
 
-## 实验与评测
+## 评测与对比
 
 | 原文 | 对照与结果 | 读法 |
 |---|---|---|

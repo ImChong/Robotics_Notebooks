@@ -2,7 +2,7 @@
 type: entity
 tags: [framework, simulation, humanoid, sim2real, nvidia, newton, mujoco, isaac-gym]
 status: complete
-updated: 2026-12-02
+updated: 2026-12-08
 related:
   - ./amass.md
   - ./kimodo.md

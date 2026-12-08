@@ -2,7 +2,7 @@
 type: task
 tags: [locomotion, stairs, obstacle, perception, blind-locomotion, parkour, humanoid, quadruped, hub]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-08
 related:
   - ../entities/paper-visir-parkour.md
   - ../entities/paper-terrain-traversal-without-motion-priors.md

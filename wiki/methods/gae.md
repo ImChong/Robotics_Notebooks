@@ -2,7 +2,7 @@
 type: method
 tags: [rl, policy-optimization, math, optimization]
 status: complete
-updated: 2026-11-07
+updated: 2026-12-08
 related:
   - ./policy-optimization.md
   - ./reinforcement-learning.md

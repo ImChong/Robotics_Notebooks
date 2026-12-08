@@ -2,7 +2,7 @@
 type: method
 tags: [humanoid, reinforcement-learning, motion-imitation, parkour, goal-conditioned, unitree-g1, sim2real]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-08
 original:
   - ../../sources/papers/mtrg_reference_goal_driven_rl_arxiv_2602_20375.md
   - ../../sources/sites/gfr-project.md

@@ -6,7 +6,7 @@ project_id: finest
 arxiv: "2612.04960"
 project: "https://awilekong.github.io/FINEST-Paper/"
 code: "https://github.com/Awilekong/FINEST"
-updated: 2026-12-07
+updated: 2026-12-08
 original:
   - ../../sources/papers/finest_arxiv_2612_04960.md
 sources:
@@ -16,6 +16,7 @@ sources:
 related:
   - ../methods/tactile-impedance-control.md
   - ../methods/imitation-learning.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
 summary: "FINEST 用十种亚毫米插入任务，分别改变示范中的接触纠偏和执行时的腕部力矩反馈，测清两者对装配成功率的贡献。"
 ---
 
@@ -108,6 +109,7 @@ sequenceDiagram
 
 - [触觉与阻抗控制](../methods/tactile-impedance-control.md)：对照测量力作策略输入与直接跟踪目标力的不同接口。
 - [模仿学习](../methods/imitation-learning.md)：对照示范覆盖与执行分布偏差。
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：归入第三层任务成功率与第四层真机四格消融对照，区分接触负载与配合间隙口径。
 
 ## 参考来源
 

@@ -3,10 +3,11 @@ type: method
 tags: [dexterity, manipulation, robot-hand, reinforcement-learning, cross-embodiment, action-representation, sim2real]
 status: complete
 date: 2026-07-11
-updated: 2026-11-22
+updated: 2026-12-08
 related:
   - ./in-hand-reorientation.md
   - ../concepts/motion-retargeting.md
+  - ../concepts/mano.md
   - ../entities/allegro-hand.md
   - ../entities/shadow-hand.md
   - ../queries/cross-embodiment-transfer-strategy.md
@@ -160,6 +161,7 @@ flowchart LR
 - [In-hand Reorientation（手内重定向）](./in-hand-reorientation.md)
 - [Manipulation（操作任务）](../tasks/manipulation.md)
 - [Motion Retargeting（运动重定向）](../concepts/motion-retargeting.md)
+- [MANO（参数化人手网格模型）](../concepts/mano.md) — 本文评估人手向真机灵巧手迁移的基准形态之一
 - [跨具身策略迁移选型指南](../queries/cross-embodiment-transfer-strategy.md)
 - [Allegro Hand](../entities/allegro-hand.md)
 - [Shadow Hand](../entities/shadow-hand.md)

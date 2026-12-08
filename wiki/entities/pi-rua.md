@@ -2,7 +2,7 @@
 type: entity
 tags: [tool, benchmark, llm-agents, hku]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-08
 project_id: pi-rua
 project: https://hku-sail.github.io/Pi-RUA/
 code: https://github.com/hku-sail/Pi-RUA
@@ -17,6 +17,7 @@ related:
   - ../methods/robot-agent-harness.md
   - ../methods/embodied-agent-benchmarking.md
   - ./paper-uni-robot-agent.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
 ---
 
 # Pi-RUA: One Config, One Harness｜用同一套配置评测机器人使用智能体
@@ -88,6 +89,7 @@ sequenceDiagram
 - [Uni-Robot-Agent](./paper-uni-robot-agent.md)：上游基础执行框架，和 Pi-RUA 固定设置的多基准评测分别索引。
 - [Agentic Robotics 路线](../../roadmap/depth-agentic-robotics.md)：用于 Stage 1 框架接口与 Stage 5 的协议对照。
 - [仿真评测与基准路线](../../roadmap/depth-embodied-eval.md)：用相同任务和种子比较不同模型或执行框架，分别报告真机演示和仿真统计。
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：以固定观测与动作工具契约支撑第三层仿真基准横向对照，分离模型、运行时与仿真器变量。
 
 ## 参考来源
 

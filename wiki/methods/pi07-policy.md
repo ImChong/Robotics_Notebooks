@@ -2,7 +2,7 @@
 type: method
 tags: [vla, foundation-policy, physical-intelligence, flow-matching, manipulation, prompting, cross-embodiment]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-08
 related:
   - ./pi0-policy.md
   - ./vla.md

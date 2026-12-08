@@ -11,7 +11,7 @@ tags:
   - skeleton-conditioning
   - nvidia
 status: complete
-updated: 2026-12-07
+updated: 2026-12-08
 arxiv: "2606.04463"
 related:
   - ../queries/embodied-eval-benchmark-selection-loop.md
@@ -28,6 +28,7 @@ related:
   - ./paper-masked-visual-actions.md
   - ./paper-wall-ss.md
   - ../tasks/manipulation.md
+  - ../concepts/mano.md
 sources:
   - ../../sources/papers/oscar_arxiv_2606_04463.md
   - ../../sources/repos/oscar_public.md
@@ -238,6 +239,7 @@ sequenceDiagram
 - [CurrentWorld-0](./current-robotics-currentworld.md) — **不统一**低层动作空间的跨本体对照（产业博客；确认未开源）
 - [Masked Visual Actions](./paper-masked-visual-actions.md) — 像素掩码条件：前向/逆向统一 + 策略评估
 - [Manipulation](../tasks/manipulation.md) — 操纵策略与评测语境
+- [MANO（参数化人手网格模型）](../concepts/mano.md) — 本文扩展人类第一视角数据所采用的统一手部骨架/网格接口
 - [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 本页兼跨其 ② 世界模型与 ④ 校准层：视频世界模型作虚拟策略评估器，RoboArena 评测与真机排名强相关
 - [WALL-SS](./paper-wall-ss.md) — next-scale AR 虚实成功率校准对照（训练代码待发布）
 

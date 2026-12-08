@@ -13,7 +13,7 @@ tags:
   - rai-institute
   - boston-dynamics
 status: complete
-updated: 2026-11-21
+updated: 2026-12-08
 arxiv: "2602.00401"
 doi: "10.1126/scirobotics.aec7695"
 venue: "Science Robotics 2026"

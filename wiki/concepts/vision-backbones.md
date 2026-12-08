@@ -7,7 +7,7 @@ tags:
   - backbone
   - deep-learning
 status: complete
-updated: 2026-11-22
+updated: 2026-12-08
 related:
   - ../queries/robot-perception-stack-selection-loop.md
   - ../overview/ai-architecture-map.md

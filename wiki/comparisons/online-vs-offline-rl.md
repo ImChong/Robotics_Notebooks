@@ -2,7 +2,7 @@
 type: comparison
 tags: [rl, offline-rl, online-rl, data-efficiency, distribution-shift, locomotion]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-08
 related:
   - ../methods/intentional-updates-streaming-rl.md
   - ../concepts/rl-runner.md

@@ -9,7 +9,7 @@ tags:
   - manipulation
   - rlwrld
 status: complete
-updated: 2026-08-29
+updated: 2026-12-08
 related:
   - ./allegro-hand.md
   - ./orca-hand.md

@@ -10,7 +10,7 @@ tags:
 - awesome-sim2real
 - longchao-sim2real
 status: complete
-updated: 2026-12-01
+updated: 2026-12-08
 related:
 - ../concepts/mjcf.md
 - ../concepts/solref.md

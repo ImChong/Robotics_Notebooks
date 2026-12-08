@@ -332,6 +332,7 @@ def test_atlas_entity_homonyms_do_not_mask_missing_mechanism(tmp_path, monkeypat
         "使用 **GPT-4o** 规划 `pick` / `place` / `open` / `Close` 与 **Average** 基线。",
         "在 `robosuite` 的 `Lift` 任务上比较 **IK**、`mIoU` 与 **AdaLN**。",
         "在 Unitree **A1** 上验证假设 **A1**，并用 `read` 命令读取 `a1`，同时配置 `solimp`。",
+        "采用 `BSD-3-Clause` 许可，在 **ANYmal** 上测试 **Simple** 地形、`mixed` 模式并用 `bpy` 导出网格。",
     ],
 )
 def test_existing_names_and_runtime_tokens_preserve_new_concept_signal(
@@ -352,3 +353,14 @@ def test_missing_concept_pages_is_info_only(tmp_path, monkeypatch) -> None:
     results["missing_concept_pages"].append("GRPO（被 6 个页面引用...）")
     assert lw._failing_total(results) == 0
     assert lw._info_total(results) == 1
+
+
+def test_mano_concept_page_prevents_flagging(tmp_path, monkeypatch) -> None:
+    wiki = _setup_wiki(tmp_path, monkeypatch)
+    pages = [_page(wiki, "mano.md", "MANO 参数化人手网格模型。")]
+    pages += [
+        _page(wiki, f"p{i}.md", "手部输出使用 **MANO** 参数。")
+        for i in range(lw.MISSING_CONCEPT_PAGE_MIN_PAGES)
+    ]
+    results = _run(pages)
+    assert results["missing_concept_pages"] == []

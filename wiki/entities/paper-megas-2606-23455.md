@@ -15,7 +15,7 @@ tags:
   - physics-simulation
   - eccv-2026
 status: complete
-updated: 2026-12-07
+updated: 2026-12-08
 original:
   - ../../sources/papers/megas-arxiv-2606-23455.md
 related:
@@ -102,7 +102,7 @@ sequenceDiagram
   V->>V: render 并回放、切换 RGB 与热图
 ```
 
-## 实验与评测
+## 评测与对比
 
 - **主观排名，非物理计量。** 论文表 1 将每组四方法名次转成 4–1 分后跨视频、评审取平均。MeGAS 的物理观感、照片真实感、多视角一致性均分分别为 **3.731 / 3.654 / 3.577**；AutoVFX 为 **2.692 / 2.154 / 2.385**。比较使用相近编辑指令；DGE、AutoVFX 与 Gen-4.5 并非三个都有显式相变仿真。
 - **隔离渲染差异。** §5.2 在 Original 3DGS、PhysGaussian、VR-DoH 和 MeGAS 上共用相同 MPM–LBM 模拟、热源、热扩散率与相变配置，图 8 对比内部浮点、针状伪影、表面裂口，不能用来单独证明热传导求解精度更高。

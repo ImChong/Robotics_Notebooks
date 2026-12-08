@@ -15,6 +15,7 @@ sources:
 related:
   - ../methods/ai-benchmark-evaluation.md
   - ../concepts/ai-agent-evaluation.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
 ---
 
 # Large Language Models Exhibit Human-Like Cognitive Bias Patterns · 大语言模型呈现类似人类的认知偏差模式
@@ -79,6 +80,8 @@ flowchart LR
 ## 关联页面与其他工作对比
 
 [AI 模型与智能体基准评测](../methods/ai-benchmark-evaluation.md)涵盖输入、运行条件与评分；[智能体评测](../concepts/ai-agent-evaluation.md)还处理工具调用和状态。静态考试题可提供推理输入，但不能替代执行中产生的轨迹和状态证据。
+
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：本文为纯文本认知偏差题库而非具身控制评测，用于对照「静态文本认知分数 ≠ 具身策略可执行动作」边界。
 
 ## 参考来源
 

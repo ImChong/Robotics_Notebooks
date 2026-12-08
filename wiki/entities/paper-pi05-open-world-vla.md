@@ -9,7 +9,7 @@ tags:
 - awesome-world-action-models-rcl
 - rcl-wam-catalog
 status: complete
-updated: 2026-11-22
+updated: 2026-12-08
 arxiv: '2504.16054'
 project: https://www.pi.website/blog/pi05
 code: https://github.com/Physical-Intelligence/openpi
