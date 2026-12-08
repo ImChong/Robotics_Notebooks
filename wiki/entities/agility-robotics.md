@@ -19,6 +19,7 @@ updated: 2026-11-20
 institutions:
   - agility-robotics
 related:
+  - ./nvidia-halos.md
   - ./agility-wbc-foundation-model.md
   - ./paper-physical-ai-mechanical-hardware.md
   - ./paper-digit-humanoid-locomotion-rl.md
@@ -174,6 +175,7 @@ Jonathan Hurst 在 Digit 5 AMA 中总结量产机队工程经验：**不可对�
 
 ## 关联页面
 
+- [NVIDIA Halos](./nvidia-halos.md) — Digit 5 人员安全检测的合作架构；区分开源验证蓝图、Agility 专有集成和整机认证。
 - [Agility WBC Foundation Model（Digit Motor Cortex 与 Isaac Lab Sim2Real）](./agility-wbc-foundation-model.md) — 深挖 `<1M` LSTM Motor Cortex、4 接触点脚底碰撞修复与自由空间 SE(3) 接口
 - [Physical AI × 机械硬件（SciRob 2026）](./paper-physical-ai-mechanical-hardware.md) — Hurst 2026-08 *Science Robotics* 观点的单篇技术拆解
 - [Digit 人形 RL 行走（UC Berkeley，arXiv:2303.03381）](./paper-digit-humanoid-locomotion-rl.md) & [Cassie RL 论文](./paper-cassie-biped-versatile-locomotion-rl.md) — 外部学界基于 Agility 早期硬件的公开研究对比
