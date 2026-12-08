@@ -14,11 +14,12 @@ tags:
   - china
 title: 千寻智能（Spirit.AI）
 status: complete
-updated: 2026-11-19
+updated: 2026-12-08
 institutions:
   - spirit-ai
 related:
   - ./cn-os-spirit-v1-5.md
+  - ./spirit-v1-8.md
   - ./paper-legato.md
   - ./paper-notebook-humanoid-manipulation-interface.md
   - ./paper-loco-manip-161-154-openhlm.md
@@ -38,8 +39,9 @@ sources:
   - ../../sources/sites/spirit-ai.md
   - ../../sources/blogs/spirit_ai_spirit_v1_5_blog_2026-01-11.md
   - ../../sources/repos/spirit-v1_5.md
+  - ../../sources/blogs/spirit_ai_spirit_v1_8.md
   - ../../sources/papers/legato_arxiv_2602_12978.md
-summary: "千寻智能（Spirit.AI）2024-01 成立，联合清华大学高阳团队等走「自研可穿戴数采 uDAS + 通用具身基础模型（Spirit-v1.5 / 闭源 Spirit v1.6）+ 全力控轮式人形本体（Moz1 / Moz2）」全栈路线；已开源 Spirit-v1.5 与 Kinetix 版 Legato 等资产，uDAS 数据金字塔及 Spirit v1.6 模型保持闭源。"
+summary: "千寻智能（Spirit.AI）2024-01 成立，联合清华大学高阳团队等走「自研可穿戴数采 uDAS + 通用具身基础模型（Spirit-v1.5 / 闭源 Spirit v1.6）+ 全力控轮式人形本体（Moz1 / Moz2）」全栈路线；已开源 Spirit-v1.5、Spirit v1.8 与 Kinetix 版 Legato 等资产，uDAS 数据金字塔及 Spirit v1.6 模型保持闭源。"
 ---
 
 # 千寻智能（Spirit.AI）
@@ -163,6 +165,8 @@ flowchart TB
 - **学术论文与商用栈隔离：** 高阳团队与千寻联合清华、上交、期智研究院、同济、牛津发表的多篇学术成果（HuMI、Legato、OpenHLM、Emergent Transfer、VGE）各有独立本体与实验设定，不能直接等价为商用闭源模型 Spirit v1.6 的完整生产配方。
 
 ## 关联页面
+
+- [Spirit v1.8](./spirit-v1-8.md)：2026 年 12 月发布，重点从数据多样性扩展到细粒度质检、补采闭环和配比优化；公开 Moz1 基础与 Franka 微调权重及推理和微调代码，不等于开放全量预训练数据。
 
 - [Spirit-v1.5（开源 VLA 与 Diverse Collection）](./cn-os-spirit-v1-5.md)
 - [Legato（训练期流动力学重塑与原生 chunk 延续）](./paper-legato.md)
