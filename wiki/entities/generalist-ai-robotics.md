@@ -3,8 +3,8 @@ type: entity
 tags: [company, embodied-foundation-model, dataset, scaling, generalist-ai, foundation-policy, cross-embodiment]
 title: Generalist AI（机器人）
 status: complete
-summary: "Generalist AI（2024 年成立）是以超大规模真实交互数据预训练具身基础模型的商业团队；官网 10 篇博文覆盖 2025-06 Research Preview、乐高 one-shot 拼装评测、GEN-0 → GEN-1 → GEN-1.5、物理常识、千手与 2026-06 融资公告，引用应以官网博客为准且注意闭源边界。"
-updated: 2026-11-21
+summary: "Generalist AI（2024 年成立）是以超大规模真实交互数据预训练具身基础模型的商业团队；官网早期博文覆盖 2025-06 Research Preview、乐高 one-shot 拼装评测、GEN-0 → GEN-1 → GEN-1.5 → GEN-1.6、物理常识、千手与 2026-06 融资公告，引用应以官网博客为准且注意闭源边界。"
+updated: 2026-12-09
 original:
   - ../../sources/sites/generalistai-blog-index.md
   - ../../sources/blogs/generalist_research_preview.md
@@ -14,7 +14,9 @@ original:
   - ../../sources/blogs/generalist_physical_commonsense_2026.md
   - ../../sources/blogs/generalist_gen1.md
   - ../../sources/blogs/generalist_thousand_hands.md
+  - ../../sources/blogs/generalist_gen16_pretraining.md
 related:
+  - ./generalist-gen16.md
   - ./generalist-gen0.md
   - ./generalist-gen1.md
   - ./generalist-gen15-one-shot.md
@@ -26,6 +28,7 @@ related:
   - ./paper-octo.md
   - ../overview/hub-cross-embodiment.md
 sources:
+  - ../../sources/blogs/generalist_gen16_pretraining.md
   - ../../sources/sites/generalistai-blog-index.md
   - ../../sources/blogs/generalist_research_preview.md
   - ../../sources/blogs/generalist_robots_build_now_too.md
@@ -40,7 +43,7 @@ sources:
 
 ## 一句话定义
 
-**Generalist AI**：2024 年成立、聚焦具身智能与通用机器人策略的商业实体（Generalist AI, Inc.，团队位于湾区与波士顿）；对外叙事强调 **海量人类 / 机器人交互数据** 上的预训练、规模定律验证，以及 GEN 系列（GEN-0 → GEN-1 → **GEN-1.5**）向 **多末端接口** 与 **one-shot physical prompting** 的扩展。
+**Generalist AI**：2024 年成立、聚焦具身智能与通用机器人策略的商业实体（Generalist AI, Inc.，团队位于湾区与波士顿）；对外叙事强调 **海量人类 / 机器人交互数据** 上的预训练、规模定律验证，以及 GEN 系列（GEN-0 → GEN-1 → GEN-1.5 → **GEN-1.6**）向 **多末端接口** 与 **one-shot physical prompting** 的扩展。
 
 ## 英文缩写速查
 
@@ -76,7 +79,7 @@ sources:
 | 团队背景 | 自述来自 OpenAI、Boston Dynamics、Google DeepMind 等，参与过 PaLM-E、RT-2、Gemini Robotics、Atlas / Spot / Stretch 等 | 官网 About（自报） |
 | 融资 | 2026-06 新融资 $400M、累计 >$500M（自报）；媒体称估值 $2B（Series B），2026-08 又报 8VC 领投近 $200M 延展、估值 $3B（知情人士） | 官方博文 + 媒体 |
 
-## 官方博客时间线（2026-10-09 共 10 篇）
+## 官方博客时间线（早期存档及 GEN-1.6）
 
 完整列表核查见 [官网 Blog 列表归档](../../sources/sites/generalistai-blog-index.md)。
 
@@ -92,6 +95,8 @@ sources:
 | 2026-06-04 | [Accelerating the Next Phase of Physical AI](https://generalistai.com/blog/accelerating-the-next-phase-of-physical-ai) | 融资公告 + 数据飞轮叙事 | 本页下文「2026-06 融资公告」 |
 | 2026-07-23 | [Towards Machines with a Thousand Hands](https://generalistai.com/blog/towards-machines-with-a-thousand-hands) | ~9k 末端变体；任务中途换手 | [GEN-1 千手](./generalist-gen1-thousand-hands.md) |
 | 2026-08-19 | [GEN-1.5](https://generalistai.com/blog/gen-1.5) | one-shot / few-shot physical prompting；组合示范；sim 提示真机 | [GEN-1.5](./generalist-gen15-one-shot.md) |
+
+| 2026-12-08 | [GEN-1.6](https://generalistai.com/blog/gen-1.6) | 预训练算力效率和长上下文记忆的内部评测；早期伙伴访问，不是开源发布 | [GEN-1.6](./generalist-gen16.md) |
 
 ## 早期与公司博文摘要
 
@@ -138,6 +143,7 @@ flowchart LR
   G1 --> G15["2026-08 GEN-1.5<br/>One-Shot Physical Prompting (1-10 步微调)"]
   G1 -.->|"2026-06 融资 $400M / 累计 &gt;$500M"| FW["商业部署与真实业务数据飞轮（闭源）"]
   FW -.-> G15
+  G15 --> G16["2026-12 GEN-1.6<br/>预训练效率与长上下文记忆"]
 ```
 
 公司不公开架构配方；外部读者可核对的主张主要是：
