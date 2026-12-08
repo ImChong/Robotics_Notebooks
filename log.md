@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-08] ingest | 收录 Nsight Compute 官方文档入口与 CUDA 内核排障流程
+
 ## [2026-12-08] ingest | 收录 NVIDIA Nsight Systems 官方指南与机器人推理排障流程
 
 ## [2026-12-08] ingest | 通读 Structure over Reasoning v1，补充导航重跑与真机证据
