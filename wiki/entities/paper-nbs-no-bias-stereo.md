@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, google, texas-am, stereo-matching, depth-estimation, vision-transformer, dinov2, dpt, scaling-laws, intrinsic]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-08
 arxiv: "2608.28933"
 related:
   - ../methods/stereo-matching-foundation-models.md
@@ -152,6 +152,8 @@ Flash-Attention + FP16：相对自身 FP32 **5.4×** 加速；相对 FoundationS
 ## 局限与风险
 
 - **代码与权重未公开**（截至 2026-09-09）。
+- **仅预测正视差且依赖固定推理分辨率**（原文 §5）：未训练负视差处理能力，最终权重按固定空间尺寸微调，推理前需 resize/pad。
+- **高分辨率全局注意力显存瓶颈**（原文 §5）：标准 ViT 全局 attention 随分辨率呈平方级增长，尚无法原生评测 Middlebury（2872×1984）或 Booster（3840×2160）全分辨率，需下采样至最大训练分辨率 1932×1330。
 - **内部 2.4M 合成集** 不可复现完整训练配方。
 - **KITTI 驾驶场景** 在项目页主表中未强调 — 自动驾驶部署需单独验证。
 - **Intrinsic 隶属 Google** 生态，许可与产品化路径待代码发布时核实。

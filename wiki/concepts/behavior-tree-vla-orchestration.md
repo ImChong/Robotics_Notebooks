@@ -2,7 +2,7 @@
 type: concept
 tags: [behavior-tree, vla, orchestration, deployment, ros2, physical-ai, robotis]
 status: complete
-updated: 2026-11-14
+updated: 2026-12-08
 summary: "行为树与 VLA 结合：用 BT 编排策略容器启停、模型加载/暂停/复位与宏动作，VLA 负责语言条件下的连续操作 chunk；基于 Cyclo Intelligence 实码核对生命周期状态机、包边界与运行时防陈旧机制。"
 related:
   - ../methods/vla.md

@@ -20,6 +20,7 @@ related:
   - ./isaac-lab-arena.md
   - ./paper-sa-2604-13863-joyai-ra-0-1-a-foundation-model-for-robotic-auto.md
   - ./paper-real2worlds2real.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
 ---
 
 # JoyAI-Sim: A Simulation-Enabled Interconversion Toolchain for the Embodied Data Pyramid · 具身数据金字塔的仿真双向转换工具链
@@ -110,6 +111,7 @@ sequenceDiagram
 - [SimplerEnv](./paper-simplerenv-real2sim-eval.md)同样重视让仿真测量接近真实策略表现；JoyAI-Sim 同时加入仿真轨迹的人审与人类演示转换。
 - [Real2Worlds2Real](./paper-real2worlds2real.md)侧重构建与验证多种环境来训练策略；这里另以真机对齐的检查点评测为独立目标。
 - [JoyAI-RA 0.1](./paper-sa-2604-13863-joyai-ra-0-1-a-foundation-model-for-robotic-auto.md)是策略模型报告；本文是评测与合成工具链，不共享论文身份。
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：对应第四层 sim↔real 评测校准（Pearson 0.89 / Spearman 0.78 的检查点排序对照）。
 
 ## 参考来源
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, robot-design, co-design, multi-embodiment, reinforcement-learning, ppo, urma, value-function, locomotion, mujoco, mjx, quadruped, humanoid, tu-darmstadt, dfki]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-08
 arxiv: "2606.00702"
 original:
   - ../../sources/papers/shape_your_body_arxiv_2606_00702.md

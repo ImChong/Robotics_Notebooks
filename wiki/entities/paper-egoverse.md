@@ -21,7 +21,7 @@ tags:
 status: complete
 arxiv: "2604.07607"
 venue: arxiv
-updated: 2026-11-22
+updated: 2026-12-08
 code: https://github.com/GaTech-RL2/EgoVerse
 related:
   - ./paper-egowam-egocentric-human-wam-co-training.md

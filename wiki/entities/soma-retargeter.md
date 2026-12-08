@@ -4,7 +4,7 @@ project_id: nvidia-soma-retargeter
 code: https://github.com/NVIDIA/soma-retargeter
 tags: [repo, motion-retargeting, humanoid, nvidia, unitree-g1, gpu]
 status: complete
-updated: 2026-11-19
+updated: 2026-12-08
 summary: "NVIDIA SOMA Retargeter v0.2 将 SOMA BVH 人体动作按机器人身材与关节结构重定向为多机型 CSV：Newton/Warp IK、Robot Configurator、足部接触修正和批量运动参考库，供 SONIC/ProtoMotions 训练使用。"
 related:
   - ../concepts/motion-retargeting.md

@@ -1,7 +1,7 @@
 ---
 type: entity
 status: complete
-updated: 2026-12-07
+updated: 2026-12-08
 project_id: ttt-drive
 arxiv: "2612.04347"
 project: https://aim-uofa.github.io/TTT-Drive/
@@ -17,6 +17,7 @@ sources:
 related:
   - ../methods/visual-3d-reconstruction.md
   - ../methods/robot-simulation-scene-generation.md
+  - ../queries/robot-perception-stack-selection-loop.md
 ---
 
 # TTT-Drive：以测试时场景记忆重建动态街景（Test-Time Scene Memory for Feed-Forward Dynamic Urban Reconstruction）
@@ -95,6 +96,7 @@ flowchart LR
 
 - [视觉三维重建](../methods/visual-3d-reconstruction.md)：同刻多视图提供几何信息，跨刻记忆处理长上下文。
 - [机器人仿真场景生成](../methods/robot-simulation-scene-generation.md)：可作为几何和外观资产入口，碰撞和动力学仍需另行验收。
+- [机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md)：归入第三层多相机动态三维重建与外部运动线索消费，区分视觉渲染指标与下游可碰撞/闭环驾驶输入。
 
 ## 推荐继续阅读
 

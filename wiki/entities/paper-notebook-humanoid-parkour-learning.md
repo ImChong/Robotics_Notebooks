@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, parkour, perceptive-locomotion, reinforcement-learning, dagger, sim2real, unitree, shanghai-pil, shanghaitech, tsinghua, humanoid-paper-notebooks]
 status: complete
-updated: 2026-11-21
+updated: 2026-12-08
 arxiv: "2406.10759"
 venue: "CoRL 2024"
 related:

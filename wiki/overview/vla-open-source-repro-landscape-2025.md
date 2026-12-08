@@ -2,7 +2,7 @@
 type: overview
 tags: [vla, open-source, reproduction, survey, github, embodied-ai]
 status: complete
-updated: 2026-11-14
+updated: 2026-12-08
 original:
   - ../../sources/repos/lerobot_reading_readme_c7.md
   - ../../sources/papers/openvla_reading_arxiv_2406_09246.md

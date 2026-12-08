@@ -3,7 +3,7 @@ type: entity
 project_id: holosoma
 tags: [repo, humanoid, rl, motion-retargeting, whole-body-tracking, locomotion, amazon-far, isaacgym, isaacsim, mujoco, unitree-g1, booster-t1]
 status: complete
-updated: 2026-12-05
+updated: 2026-12-08
 code: https://github.com/amazon-far/holosoma
 code_scope: "全仓人形 RL 与推理部署框架（src/holosoma/、src/holosoma_inference/ 与 src/holosoma_retargeting/ 总览）"
 project_distinction: "Amazon FAR 开源人形全身强化学习与重定向框架总实体；独立的 OmniRetarget HF 数据集见 omniretarget-dataset，15 分钟 FastSAC locomotion 论文（arXiv:2512.01996）见 paper-notebook-learning-sim-to-real-humanoid-locomotion-in-15-m。"

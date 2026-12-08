@@ -1,7 +1,7 @@
 ---
 type: entity
 status: complete
-updated: 2026-12-07
+updated: 2026-12-08
 project_id: wbench-long
 arxiv: "2612.05396"
 project: https://meituan-longcat.github.io/WBench/long/
@@ -19,6 +19,7 @@ sources:
 related:
   - ../methods/generative-world-models.md
   - ../methods/ai-benchmark-evaluation.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
 ---
 
 # WBench-Long：分钟到小时的交互世界模型评测（Benchmarking Interactive World Models from Minute to Hour）
@@ -114,6 +115,13 @@ sequenceDiagram
 
 - [生成式世界模型](../methods/generative-world-models.md)：本基准测按动作生成视频时的可控性与记忆，而非训练方法。
 - [AI 基准评测](../methods/ai-benchmark-evaluation.md)：同一动作脚本、校准和非目标回访对照可用于防止指标被伪解抬高。
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：对应第二层世界模型交互生成与长时空间记忆评测，画质与视觉回访不替代真机导航验证。
+
+## 参考来源
+
+- [论文 v1 归档](../../sources/papers/wbench-long-arxiv-2612-05396.md)
+- [官方项目页核对](../../sources/sites/wbench-long.md)
+- [官方仓库与复现入口](../../sources/repos/wbench-long.md)
 
 ## 推荐继续阅读
 

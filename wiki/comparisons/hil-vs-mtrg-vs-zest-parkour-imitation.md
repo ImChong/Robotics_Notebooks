@@ -2,7 +2,7 @@
 type: comparison
 tags: [humanoid, parkour, imitation-learning, motion-tracking, amp, goal-conditioned, unitree-g1, character-animation]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-08
 related:
   - ../methods/hil-hybrid-imitation-learning.md
   - ../entities/paper-hil-hybrid-imitation-learning.md

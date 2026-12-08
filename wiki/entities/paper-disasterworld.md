@@ -6,7 +6,7 @@ project: https://disasterworld.github.io/
 tags: [paper, benchmark, search-and-rescue, exploration, navigation, multi-robot, simulation]
 institutions: [cmu]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-08
 summary: "DisasterWorld 用 24 个固定受损几何和 120 种任务配置评测多机器人限时搜寻幸存者，分别衡量发现早晚、最终发现比例和团队路径效率。"
 original:
   - ../../sources/papers/disasterworld-arxiv-2612-06219.md
@@ -17,6 +17,7 @@ related:
   - ../tasks/autonomous-exploration.md
   - ../tasks/zero-shot-object-navigation.md
   - ../comparisons/multi-robot-coordination-architectures.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
 ---
 
 # DisasterWorld：灾后初期多机器人幸存者搜寻基准 | DisasterWorld: A Benchmark for Survivor Search in Immediate Post-Disaster Response
@@ -94,6 +95,7 @@ flowchart LR
 
 - [自主探索](../tasks/autonomous-exploration.md) · [零样本目标导航](../tasks/zero-shot-object-navigation.md)
 - [多机器人协同架构对比](../comparisons/multi-robot-coordination-architectures.md) · [导航纵深路线](../../roadmap/depth-navigation.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：将闭环多机器人搜救任务进度（TIP/Progress）与路径效率（PPL）对照第三层策略执行评测。
 
 ## 参考来源
 

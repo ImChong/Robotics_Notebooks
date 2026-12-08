@@ -14,7 +14,7 @@ tags:
   - stairs
   - limx
 status: complete
-updated: 2026-11-21
+updated: 2026-12-08
 arxiv: "2601.10365"
 related:
   - ../../roadmap/depth-perceptive-locomotion.md
