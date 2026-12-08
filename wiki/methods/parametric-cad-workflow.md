@@ -81,6 +81,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [RoboBuilder](../entities/paper-robobuilder-agentic-co-design.md)：将可打印 CAD 零件用于机器人软硬件协同设计，并用实物测试反馈改型。
+
 - [runout](../entities/runout-axial-compute.md)：在装配中独立核对间隙与干涉，避免把 CAD 检查结果混同于仿真接触验证。
 
 - [工程仿真建模与验证](engineering-simulation-workflow.md)
