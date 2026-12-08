@@ -75,7 +75,7 @@ flowchart LR
 
 ## 关联页面
 
-- [Strata](../entities/strata-local-inference.md)：在消费级硬件上用 GPU、CPU、RAM 与 SSD 共享大模型推理资源的工程实例。
+- [Strata](../entities/niko-strata-local-inference.md)：在消费级硬件上用 GPU、CPU、RAM 与 SSD 共享大模型推理资源的工程实例。
 
 - [llm.asm 00-engine](../entities/llm-asm.md)：对照 Linux 静态推理与 UEFI 裸机的依赖、显存预算和吞吐口径。
 

@@ -1,18 +1,10 @@
-# Niko1221/Strata：本地大模型推理引擎
+# Strata 本地推理项目
 
-- **类型：** repo
-- **原始链接：** https://github.com/Niko1221/Strata
-- **入库日期：** 2026-11-20
-- **核对范围：** README 全文、terminal/strata.py CLI 入口及 terminal/ 目录结构
+- **类型：** 开源工程项目与仓库技术报告。
+- **原始收录：** 2026-11-20；官网交叉来源仍见 [站点归档](../sites/stratat-local-inference.md)。
+- **原文：** [GitHub 官方仓](https://github.com/Niko1221/Strata) · [固定提交 3f72fa2](https://github.com/Niko1221/Strata/tree/3f72fa282604d2405e00a73c928c5076bc0c0df0)。
+- **技术报告：** [Running a 125-Billion-Parameter Model on a Normal PC](https://github.com/Niko1221/Strata/blob/3f72fa282604d2405e00a73c928c5076bc0c0df0/docs/paper/Strata-Paper.pdf)，2026 年 9 月。报告中的硬件、模型和精度固定，不代表各平台发布包。
+- **核对范围（2026-12-08）：** README、HOW_IT_WORKS、INSTALL、MODELS、技术报告相关硬件与结果章节、Python CLI / runtime / server。代码 MIT；模型按各自许可。不将 README 宣传文字视为全部消费级设备通用保证。
 - **通读：** 已完成
-
-## 原始资料要点（归纳，非全文转载）
-
-- 免费开源本地推理系统，提供桌面与终端应用，服务本地模型聊天、编码工具连接等；不是长期记忆管理器。
-- 官方 README 指向 Windows/Linux/macOS 安装与模型选型，2026-11-20 核对页面展示 v0.2.16。
-- terminal/strata.py 在 main 中转调 strata_cli.cli.main；终端项目下存在 serve/ 推理服务目录。
-- PolyStrata 的官方 README 明确说明它在特定 Qwen3.8 模型上复用 Strata 引擎，其他模型另用 PolyStrata 自有引擎。
-
-## 对 wiki 的映射
-
-- [Niko1221/Strata：本地大模型推理引擎](../../wiki/entities/niko-strata-local-inference.md)
+- **范围说明：** 通读仓库 README 和机制说明；技术报告作为配套来源。
+- **映射：** [Strata 详情](../../wiki/entities/niko-strata-local-inference.md)
