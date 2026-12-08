@@ -4,7 +4,7 @@ project_id: anvil-rt
 institutions: [independent-maintainer]
 tags: [repo, vla, edge-inference, quantization]
 status: complete
-updated: 2026-12-06
+updated: 2026-12-08
 code: https://github.com/Aryan95614/anvil-rt
 summary: "用 Rust、量化 CUDA 内核和分层模型精度在 8 GB Jetson Orin Nano Super 上运行 π₀.₅；作者分开报告设备计时和仿真配对回归。"
 original:
@@ -77,7 +77,7 @@ sequenceDiagram
 
 - **纯推理：** 作者在 Orin Nano Super 的 100 动作块、双相机、5 步记录中报告 p50 323.44 ms、p99 327.77 ms、峰值统一内存 4,828 MiB。记录注明模拟器未运行，不能当机器人的端到端延迟。
 - **配对仿真：** 2,000 个计划案例中有 1,936 对完成。5 步 W8A8 和 10 步 BF16 汇总分别为 58.47% 和 58.52%；作者报告总体通过 ±2 个百分点等效检验。对照同时改变精度与去噪步数，且只按完成配对计分；不能据此单独量化 INT8 影响，也不代表每个任务或真机等效。
-- **许可与复现：** MIT 只覆盖发布的运行时代码；模型需检查上游许可。仓库文档有权重入口，本次未能验证可下载状态。
+- **许可与复现：** MIT 只覆盖发布的运行时代码；模型需检查上游许可。[W8T 权重固定版本](https://huggingface.co/Aryan95614/pi05-libero-anvil-w8t/tree/4c3aa296409a319717d49be624533cde2d9d2ff1) 的公开文件清单约 4.42 GB，其中模型文件约 4.38 GB，模型卡标注 Gemma 条款。公开列表不等于已下载或验证部署。
 
 ## 关联页面
 
