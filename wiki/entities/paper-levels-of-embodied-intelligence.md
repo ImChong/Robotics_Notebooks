@@ -7,7 +7,7 @@ project: https://roban-ai.github.io/blog/levels-of-embodied-intelligence/
 code: https://github.com/Roban-AI/levels-of-embodied-intelligence
 tags: [paper, embodied-ai, rsi, continual-learning, benchmark, tsinghua, pku, cmu, hku, uc-berkeley]
 status: complete
-updated: 2026-12-04
+updated: 2026-12-08
 summary: "LoEI 用 L0–L5 描述机器人从固定控制到改进学习程序的证据，把任务广度与学习自主性分开；作者审计的 24 个系统均无完整 L3 公开证据。"
 related:
   - ./paper-eva-self-improving-embodied-agents.md
@@ -45,7 +45,7 @@ LoEI 判断整个部署系统能否从实际工作中保留可归因的能力增
 
 | 核心信息 | 内容 |
 | --- | --- |
-| 论文 | Shiyu Huang 等，arXiv:2612.05701v1；2026-12-03 UTC 提交 |
+| 论文 | Shiyu Huang 等 57 位作者，arXiv:2612.05701v2；2026-12-03 UTC 首次提交，12-04 修订 |
 | 机构 | Roban AI、清华大学、北京大学、卡内基梅隆大学、加州大学伯克利分校、香港大学等；完整署名见原文首页 |
 | 研究类型 | 分级框架、公开证据审计、评估协议和实验路线；不发布一个新的机器人策略 |
 
@@ -125,7 +125,7 @@ LoEI 最有用的是把“部署后自己变好”变成能被对照实验检验
 - **从一个反复出现的故障起步。** 目标挪动先重观测；反复打滑才检查是否有必要练新抓法。提前划出练习任务、未见验收集与旧任务回归集。
 - **量化机会成本。** 在持续更新组、冻结对照组之外，配一个等资源离线训练组；同时记录 GPU 时间、机器人占用、布置、复位、人工接管及复核时间。L5 另比较新旧学习程序，不沿用已经受益的策略作为唯一起点。
 - **分离评分与候选生成。** 验收依据独立物理结果；若修改了完成检查器，由外部判据复验。技能版本绑定本体、工具和标定，留可回退版本。
-- **配套代码的边界。** 官方提供目录、审计数据、门槛和校验脚本，不提供一套 LoEI 真机系统。固定版本的校验在 CPU 上通过；这只复核资料一致性，没有重跑论文所引用的机器人实验。
+- **配套代码的边界。** 官方提供目录、审计数据、门槛和校验脚本，不提供一套 LoEI 真机系统。固定版本的校验在 CPU 上通过：102 条系统与组件、24 条系统审计、100 条广度记录，另有 12 类 256 项文献目录。目录更新不等于扩充论文审计样本；校验也没有重跑机器人实验。
 
 ## 局限与风险
 
@@ -141,11 +141,11 @@ LoEI 最有用的是把“部署后自己变好”变成能被对照实验检验
 
 ## 参考来源
 
-- [论文 v1 全文与原文核对](../../sources/papers/loei_arxiv_2612_05701.md)
+- [论文 v2 全文与版本核对](../../sources/papers/loei_arxiv_2612_05701.md)
 - [作者项目页](../../sources/sites/roban-ai-loei.md)
 - [配套仓库及固定版本验证](../../sources/repos/roban-ai-loei.md)
 
 ## 推荐继续阅读
 
-- [作者公开审计账本](https://github.com/Roban-AI/levels-of-embodied-intelligence/blob/0f30be70a776dceacbb6908f6109a8cbf0468d46/data/audit_decisions.csv)：看每个系统在哪一项缺证据。
-- [论文证据卡与协议](https://arxiv.org/html/2612.05701v1)：将更新来源、对照策略与人工帮助写进试验计划。
+- [作者公开审计账本](https://github.com/Roban-AI/levels-of-embodied-intelligence/blob/68c0125ba0cf25cd4688b12414922faf41c26b45/data/audit_decisions.csv)：看每个系统在哪一项缺证据。
+- [论文证据卡与协议](https://arxiv.org/html/2612.05701v2)：将更新来源、对照策略与人工帮助写进试验计划。
