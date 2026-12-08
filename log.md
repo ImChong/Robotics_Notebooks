@@ -567,6 +567,10 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-08] ingest | 核对第五批关联节点原文并归并 Dreamer 重复索引
+
+## [2026-12-08] structural | 第五批 50 个节点补充源码时序、原文证据与工程边界
+
 ## [2026-12-08] ingest | 补充 Agentic Data Curation 基线与上游更新
 
 ## [2026-12-08] ingest | 补充 PEAR 推理预算与延迟口径
