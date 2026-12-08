@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-08] ingest | 收录 Proteus 穿衣人体模板对齐与合成数据引擎
+
 ## [2026-12-08] ingest | 收录 HABIT 人机交互数据、真机评测和双臂策略训练源码
 
 ## [2026-12-08] ingest | 收录 Fast-RUA 论文、3D 工具与后训练实现、权重及 Action SFT 数据
