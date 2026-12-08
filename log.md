@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-08] ingest | 复核 EgoHTR v2 与公开重建、G1 重定向产物
+
 ## [2026-12-08] ingest | 收录无问智科 InfiniSim 按需仿真与具身评测
 
 ## [2026-12-08] ingest | 收录千寻智能 Spirit v1.8 数据效率和真机评测
