@@ -7,8 +7,9 @@ tags:
   - software-engineering
   - anthropic
 status: complete
-updated: 2026-11-25
+updated: 2026-12-08
 related:
+  - ../entities/anthropic-fde-agent-playbook.md
   - ../entities/paper-so-arena.md
   - ../entities/paper-science-prediction-universe.md
   - ../entities/anthropic-claude-api-skill.md
@@ -205,6 +206,8 @@ Agent 评测的底层逻辑（出自 Anthropic 工程博文通读）：被评对
 - 本页的机器人迁移（仿真、真机 autoresearch）为本库推断，原文并未讨论机器人场景。
 
 ## 关联页面
+
+- [Anthropic FDE 智能体交付手册](../entities/anthropic-fde-agent-playbook.md) — 把评测接到生产影子运行和上线签署，区分测试集通过与业务批准。
 
 - [TCSExam](../entities/paper-tcsexam.md) — 理论计算机科学研究任务的可核验 agent 评测：Lean 证明、Solver 隐藏测试、构造与开放猜想；与具身基准的任务、分数不能混用。
 
