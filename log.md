@@ -567,6 +567,10 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-08] ingest | 收录 Interoperable Context 公开信，区分可复用上下文和平台内部状态
+
+## [2026-12-08] ingest | 收录 From VLMs to VLAs 作者教程与动作分块 CPU 实验
+
 ## [2026-12-08] ingest | 收录 Pixelcore 像素游戏与动画 Agent Skill
 
 ## [2026-12-08] ingest | 补齐 ReMoMask-2 原文、固定权重与单阶段推理时序
