@@ -553,6 +553,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [GenLPO](../entities/paper-genlpo.md)：从多视角驾驶生成误差构造局部偏好对，后训练世界模型。
+
 - [VLD-WAM](../entities/paper-vld-wam.md)：不生成未来像素，改为预测视觉潜特征的帧间变化，用于动作学习。
 
 - [WBench-Long](../entities/paper-wbench-long.md)：长时间导航同时检查动作响应与回访一致性，避免只用单段视频质量代替记忆。
