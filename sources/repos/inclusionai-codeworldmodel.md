@@ -15,9 +15,9 @@
 - **项目页：** https://www.inclusion-ai.org/CodeWorldModel/ （[归档](../sites/inclusionai-codeworldmodel.md)）
 - **模型权重：** https://huggingface.co/inclusionAI/invoker-render-1.0 （[归档](../models/invoker-render-1-0.md)）
 - **技术报告：** https://github.com/inclusionAI/CodeWorldModel/blob/master/docs/CodeWorldModel2.pdf
-- **核对范围：** 阅读官方 README.zh-CN、README.md 的定位、技术亮点、发布清单、快速入门、部署要求、许可说明；阅读全文档 docs/INFERENCE.md 的环境、推理协议、bundle、部署 profile、文件推理、浏览器调用与验证章节；核对 CLI 主入口 invoker_render.py、infer_omni_h3.py、serve_omni_h3.py 的调用路径。并未逐行审计 vendor 目录或 CUDA kernel。报告 PDF 仅确认其仓库存在，本次未通读；arXiv 仍标注待发布。
+- **核对范围：** 阅读官方 README.zh-CN、README.md 的定位、技术亮点、发布清单、快速入门、部署要求、许可说明；阅读全文档 docs/INFERENCE.md 的环境、推理协议、bundle、部署 profile、文件推理、浏览器调用与验证章节；核对 CLI 主入口 invoker_render.py、infer_omni_h3.py、serve_omni_h3.py 的调用路径。并未逐行审计 vendor 目录或 CUDA kernel。报告的引用版本见 [arXiv v2 全文核对](../papers/code_world_model_2_arxiv_2611_22925.md)。
 - **通读：** 已完成
-- **注意：** “已完成”仅指本条上列明确列举的官方 README、部署文档和关键入口，**不包括**尚未读取的技术报告 PDF。
+- **注意：** “已完成”仅指本条上列明确列举的官方 README、部署文档和关键入口，论文的通读单独记录于 arXiv 来源页。
 - **Wiki 映射：** [独立 Code World Model 2.0 项目节点](../../wiki/entities/code-world-model-2-invoker-render.md)
 
 ## 一手源码机制
@@ -34,6 +34,6 @@
 ## 开放状态与事实边界
 
 - **已公开：** 源代码（仓库自有 Apache-2.0）、README/部署文档、Hugging Face DiT 权重。
-- **尚未公开：** 训练方法与数据、arXiv 版技术报告（仓库包含 PDF，但本归档未通读）。
+- **尚未公开：** 未核实训练源码、训练数据或离线双向权重已公开；训练方法见 arXiv v2。
 - **许可证：** 仓库自身 Apache-2.0；第三方包和单独资产以各自条款为准，不能代替 HF 模型卡的复合许可。
 - **未执行：** 依赖安装、bundle 构建、8 GPU 服务启动、推理和帧率实测。服务/时序图是源码静态读取结论。

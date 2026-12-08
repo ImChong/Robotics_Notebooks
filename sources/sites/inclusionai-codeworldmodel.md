@@ -7,7 +7,7 @@
 - **代码：** https://github.com/inclusionAI/CodeWorldModel （[仓库归档](../repos/inclusionai-codeworldmodel.md)）
 - **模型：** https://huggingface.co/inclusionAI/invoker-render-1.0 （[模型归档](../models/invoker-render-1-0.md)）
 - **类型：** site（作者官方演示、控制方式和优化基础设施）
-- **核对范围：** 通读首页代理结构/首帧外观、相机变化、世界动态、Proxy 对应关系、细节粒度、交互赛车和 Infra 图文；核对 GitHub/HF 入口与“arXiv coming soon”状态。未从网页下载或逐帧重新测量所有视频。
+- **核对范围：** 通读首页代理结构/首帧外观、相机变化、世界动态、Proxy 对应关系、细节粒度、交互赛车和 Infra 图文；核对 GitHub/HF 入口；论文现见 [arXiv v2](https://arxiv.org/abs/2611.22925v2)。未从网页下载或逐帧重新测量所有视频。
 - **通读：** 已完成
 
 ## 源码和权重开放核查
