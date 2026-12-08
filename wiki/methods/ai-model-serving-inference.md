@@ -2,7 +2,7 @@
 type: method
 tags: [ai, inference, serving]
 status: complete
-updated: 2026-12-06
+updated: 2026-12-08
 summary: "将训练好的模型接入推理运行时或服务，并评估延迟、吞吐和资源使用。"
 sources:
   - ../../sources/sites/method-ai-model-serving-inference-primary-20261126.md
@@ -74,6 +74,8 @@ flowchart LR
 最大吞吐配置未必符合尾延迟目标。网络抖动、批形状不匹配和显存峰值均需单独评估；无法接受超时的实时环应本地独立运行，不能用服务 p50 宣称闭环时序保障。
 
 ## 关联页面
+
+- [机器人低延迟推理与 GPU 排障速查](../queries/robot-inference-deployment-profiling.md)：从推理选型到 Batch=1、系统时间线与内核排障。
 
 - [Strata](../entities/niko-strata-local-inference.md)：在消费级硬件上用 GPU、CPU、RAM 与 SSD 共享大模型推理资源的工程实例。
 
