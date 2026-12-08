@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-08] ingest | sources/sites/sunday-robotics.md — 公司路线新增周日机器人（Sunday Robotics，https://www.sunday.ai/blog），新建公司与 ACT-1 实体页，合并重复策展占位页并补齐全部相关节点至 3/3 健康度
+
 ## [2026-12-08] ingest | 收录 Datawhale How-Agentic 智能体设计教程与双臂装盘实验
 
 ## [2026-12-08] ingest | AFP：收录对抗力先验、A3 Ultra 越障与仿真消融
