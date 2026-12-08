@@ -83,3 +83,11 @@ Hydra 方法命名速查：
 - 项目页归档：[generalroboticslab-tsil.md](../sites/generalroboticslab-tsil.md)
 - 方法页：[Reinforcement Learning](../../wiki/methods/reinforcement-learning.md)、[Imitation Learning](../../wiki/methods/imitation-learning.md)
 - 任务页：[Manipulation](../../wiki/tasks/manipulation.md)
+
+## 运行入口复核（2026-12-07）
+
+图覆盖 TSIL 的实验编排入口。训练和评估以各自的命令与 checkpoint 边界连接。
+
+- [generalroboticslab/TSIL，提交 c4dff357](https://github.com/generalroboticslab/TSIL/tree/c4dff3575ee795c76abcbc47a74ba560866cb8c7)
+- [`projects/TSIL/run.py`](https://github.com/generalroboticslab/TSIL/blob/c4dff3575ee795c76abcbc47a74ba560866cb8c7/projects/TSIL/run.py)
+- [`projects/TSIL/eval.py`](https://github.com/generalroboticslab/TSIL/blob/c4dff3575ee795c76abcbc47a74ba560866cb8c7/projects/TSIL/eval.py)

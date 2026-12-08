@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 arxiv: "2510.25889"
 venue: "2025"
 summary: "RCL Awesome WAM 清单收录（VLA）；细节以原文 PDF / 项目页为准。"
@@ -17,6 +17,9 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_2510_25889_rl-online-rl-fine-tuning-for-flow-based.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+  - ../../sources/repos/rlinf.md
+original:
+  - ../../sources/papers/rcl_awesome_wam_2510_25889_rl-online-rl-fine-tuning-for-flow-based.md
 ---
 
 # π_RL
@@ -97,10 +100,42 @@ RCL Awesome WAM 清单收录（VLA）；细节以原文 PDF / 项目页为准。
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 实验调用者
+  participant S as run_embodiment.sh
+  participant P as 具身训练入口
+  participant L as 日志文件
+  U->>S: 提供配置名和运行环境
+  S->>P: 构造并执行训练命令
+  P->>L: 写出运行日志
+```
+
+图覆盖 RLinf 的具身实验启动器。启动器选择配置文件与日志路径，算法细节由 Python 配置分派。
+
+> 核对依据（2026-12-07）：[`RLinf/RLinf@c554a1a7`](https://github.com/RLinf/RLinf/tree/c554a1a7e8616b5070a3133a5823ea1713d607d9) 的 [`examples/embodiment/run_embodiment.sh`](https://github.com/RLinf/RLinf/blob/c554a1a7e8616b5070a3133a5823ea1713d607d9/examples/embodiment/run_embodiment.sh)。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+### 原文核对
+
+LIBERO 中 π0.5 从少样本 SFT 的 77.1% 到 Flow-Noise 的 98.3%。CALVIN scene D 的 π0.5 Flow-SDE 五连任务为 87.0%，与 ABC→D 的 79.1% 分属不同协议。GR00T N1.5 用 Flow-SDE 从 52.5% 升到 89.9%。
+
+新任务类别的 MetaWorld ML45 未见稳定泛化改善，ManiSkill 语义 OOD 也较难。附录 C.1 最后一段称单条示范，和同节方法列出的 40 条 π0.5 示范不一致。
+
+## 工程实践
+
+分别记录 rollout、回报估计与策略更新。比较在线样本效率时固定起始权重和评估种子。
+
+## 局限
+
+在线微调所见的是已配好的环境和奖励，跨机器人或控制频率时需要重校动作与观察。
 
 ## 关联页面
 
@@ -109,6 +144,8 @@ RCL Awesome WAM 清单收录（VLA）；细节以原文 PDF / 项目页为准。
 - 方法/任务：[generative-world-models.md](../methods/generative-world-models.md)、[manipulation.md](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [可核查的官方代码归档](../../sources/repos/rlinf.md)
 
 - [`sources/papers/rcl_awesome_wam_2510_25889_rl-online-rl-fine-tuning-for-flow-based.md`](../../sources/papers/rcl_awesome_wam_2510_25889_rl-online-rl-fine-tuning-for-flow-based.md) — 本条目策展摘录
 - [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — 列表总表

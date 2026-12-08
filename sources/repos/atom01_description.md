@@ -12,6 +12,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，官方 README 的模型范围、文件列表和限位校验脚本。
+- **通读：** 已完成
+
 ## 为什么值得保留
 
 - 连接机械实体与仿真系统的数据桥梁
@@ -22,3 +25,10 @@
 
 - [roboto_origin.md](roboto_origin.md) 的描述子模块
 - 与 `sources/notes/urdf.md`（URDF 资源入口）形成互补
+
+## 本批核对
+
+描述资产可供多种工具使用。同版本的 URDF 与 MJCF 可通过脚本对照关节范围。
+
+- [Roboparty/atom01_description，提交 9634c8b3](https://github.com/Roboparty/atom01_description/tree/9634c8b357255fac0e9f9ba5f0486ccb04cc7019)
+- [README.md](https://github.com/Roboparty/atom01_description/blob/9634c8b357255fac0e9f9ba5f0486ccb04cc7019/README.md)

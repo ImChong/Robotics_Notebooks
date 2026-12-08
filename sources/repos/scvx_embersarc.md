@@ -23,3 +23,12 @@
 
 - [序列凸化（Successive Convexification, SCvx）](../../wiki/methods/successive-convexification.md)
 - [火箭回收控制纵深路线](../../roadmap/depth-rocket-landing.md) — Stage 3
+
+## 运行入口复核（2026-12-07）
+
+图覆盖固定终止时间示例的迭代子问题。参考轨迹变动后，下一轮重新离散化。
+
+- [EmbersArc/SCvx，提交 6476c392](https://github.com/EmbersArc/SCvx/tree/6476c392d5f2d7498d4592c14417618ee828966d)
+- [`fixedfinaltime.py`](https://github.com/EmbersArc/SCvx/blob/6476c392d5f2d7498d4592c14417618ee828966d/fixedfinaltime.py)
+- [`FixedFinalTime/discretization.py`](https://github.com/EmbersArc/SCvx/blob/6476c392d5f2d7498d4592c14417618ee828966d/FixedFinalTime/discretization.py)
+- [`FixedFinalTime/scproblem.py`](https://github.com/EmbersArc/SCvx/blob/6476c392d5f2d7498d4592c14417618ee828966d/FixedFinalTime/scproblem.py)

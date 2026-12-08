@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 arxiv: "2603.12655"
 venue: "arXiv 2026"
 summary: "Bypasses video generation to predict temporal evolution of frozen geometry foundation model features."
@@ -17,6 +17,8 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2603_12655_vggt-world-transforming-vggt-into-an-aut.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original:
+  - ../../sources/papers/sun_awesome_wm_2603_12655_vggt-world-transforming-vggt-into-an-aut.md
 ---
 
 # VGGT-World
@@ -99,10 +101,30 @@ Bypasses video generation to predict temporal evolution of frozen geometry found
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
+## 源码运行时序图
+
+**待核对**。已定位 VGGT-World 论文，基础 VGGT 实现不足以核实该版本的时序推理入口。
+
+> 核对依据（2026-12-07）：<https://arxiv.org/abs/2603.12655>。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+### 原文核对
+
+Cityscapes 深度 short/mid 的对应时距是 187.5/562.5 ms，KITTI 是 200/600 ms。附录估计位姿的 ATE 在 KITTI 和 TartanAir 为 0.4157 m 和 0.1464 m。
+
+所谓 upper bound 是将未来真图送入 VGGT 的上界基线。当前未验证以显式动作条件控制未来，异构大规模数据的长程泛化也未建立。
+
+## 工程实践
+
+固定上下文帧、预测时域及相机条件。比较单帧重建与时序推理时统一所见输入。
+
+## 局限
+
+自回归误差可能随时域累积，短程几何一致性和长期稳定性需要分别测试。
 
 ## 关联页面
 

@@ -32,3 +32,11 @@
 - 主实体页：**`wiki/entities/paper-pear-pixel-aligned-expressive-hmr.md`**
 - 论文摘录：**`sources/papers/pear_arxiv_2601_22693.md`**
 - 项目页：**`sources/sites/pear-wujh2001-github-io.md`**
+
+## 运行入口复核（2026-12-07）
+
+图选用 PEAR 图片推理。需匹配配置、检测裁剪和相机参数后再检查网格。
+
+- [Pixel-Talk/PEAR，提交 8e915f8c](https://github.com/Pixel-Talk/PEAR/tree/8e915f8c3dfae4063d66763e6296b2b0b02eb303)
+- [`inference_images.py`](https://github.com/Pixel-Talk/PEAR/blob/8e915f8c3dfae4063d66763e6296b2b0b02eb303/inference_images.py)
+- [`models/pipeline/pipeline.py`](https://github.com/Pixel-Talk/PEAR/blob/8e915f8c3dfae4063d66763e6296b2b0b02eb303/models/pipeline/pipeline.py)

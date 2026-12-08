@@ -11,6 +11,8 @@
 - **数据集：** <https://huggingface.co/datasets/ziplab/WorldOlympiad>
 - **入库日期：** 2026-10-16
 - **一句话说明：** 以物理规律、3D 几何一致性和长程交互保真度三项诊断视频世界模型；基准包含 400 段机器人操作、400 段游戏和 200 段真实世界长视频。
+- **核对范围：** 2026-12-08，通读 arXiv:2606.11129v2 正文及附录 A–D，含四类评审提示、Tables 5–13 和人评协议。
+- **通读：** 已完成
 
 ## 核心摘录
 
@@ -39,3 +41,12 @@
 - [项目页](https://alibaba-damo-academy.github.io/WorldOlympiad/)
 - [官方代码](https://github.com/alibaba-damo-academy/WorldOlympiad)
 - [Hugging Face 数据集](https://huggingface.co/datasets/ziplab/WorldOlympiad)
+
+## 本批核对
+
+- **机制**　物理先用参考片筛适用规则再评生成片，几何先屏蔽动态前景再做 DA3 与高斯重建，交互分块内、跨块、整段评估并用标定 CLIP 辅助。总分等权平均三条赛道。
+- **评测**　同场景机器人子集的 Cosmos-Predict-2.5 总分 0.712，LingBot-World 为 0.684。人评取 20 个提示、八模型两两比较、五人独立评审共 2,800 个标签，模型级 Spearman ρ 为 0.95。
+- **适用范围**　几何主测静态背景，物理规则按可见证据打分。八模型、20 提示的相关性限于该人评样本，不代表对未测模型或真实控制成功率的验证。
+
+- [论文页面](https://arxiv.org/abs/2606.11129v2)
+- [论文 PDF](https://arxiv.org/pdf/2606.11129v2)

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm, open-source, china-embodied-opensource]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 arxiv: "2607.13960"
 venue: "arXiv 2026"
 code: https://github.com/open-gigaai/giga-world-policy
@@ -22,6 +22,8 @@ sources:
   - ../../sources/repos/awesome-world-models.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/giga-world-policy.md
+original:
+  - ../../sources/papers/sun_awesome_wm_2607_13960_gigaworld-policy-0-5-a-faster-and-strong.md
 ---
 
 # GigaWorld-Policy-0.5
@@ -110,10 +112,45 @@ Faster and stronger WAM with a mixture-of-experts transformer architecture, achi
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 推理调用者
+  participant I as inference.py
+  participant P as GWPPolicy
+  participant M as 条件编码与流模型
+  participant O as 动作文件
+  U->>I: 输入观测、提示和模型权重
+  I->>P: 构造策略并调用 predict
+  P->>M: 校验并编码条件后计算动作
+  M->>P: 返回预测动作
+  I->>O: 导出动作
+```
+
+图覆盖 GigaWorld-Policy-0.5 的本地预测样例。输入数组的状态与动作掩码随输入一起验证。
+
+> 核对依据（2026-12-07）：[`open-gigaai/giga-world-policy@f62a8e44`](https://github.com/open-gigaai/giga-world-policy/tree/f62a8e44275e69cca7900a51cb510d07bd0dc63b) 的 [`scripts/inference.sh`](https://github.com/open-gigaai/giga-world-policy/blob/f62a8e44275e69cca7900a51cb510d07bd0dc63b/scripts/inference.sh)、[`scripts/inference.py`](https://github.com/open-gigaai/giga-world-policy/blob/f62a8e44275e69cca7900a51cb510d07bd0dc63b/scripts/inference.py)。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+### 原文核对
+
+Table 4 中 RTX 4090 的 110 ms 来自默认推理路径，85 ms 对应 C++ 部署。PiPER 实机的分阶段取放得分为 0.85，两项列出的长程任务均为 0.80，二者采用不同成功判据。
+
+超参数搜索以取水果的验证动作 MSE 选型。正文称报告三项长程任务，Table 3 列出加热与摆餐具两项，本页按表中两项解读。
+
+## 工程实践
+
+先检查图像、状态与掩码格式。记录权重版本、随机种子和延迟测量条件。
+
+## 局限
+
+机器人之间的状态维度和掩码语义可能不同，更换硬件时需要额外核对。
 
 ## 关联页面
 

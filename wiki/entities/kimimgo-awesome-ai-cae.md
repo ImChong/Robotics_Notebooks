@@ -7,10 +7,12 @@ tags:
   - cae-cfd
   - engineering
 status: complete
-updated: 2026-10-07
+updated: 2026-12-07
 summary: "Awesome AI CAE（kimimgo/awesome-ai-cae）是收集 110 多个可供 AI 调用的 CAE 工具，横跨 CFD、FEA、SPH、DEM、网格、CAD 与可视化"
 sources:
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
+  - ../../sources/repos/kimimgo-awesome-ai-cae.md
+original:
   - ../../sources/repos/kimimgo-awesome-ai-cae.md
 ---
 
@@ -46,6 +48,26 @@ flowchart LR
     Filter --> Rank["核对代理可调用接口 (MCP / Python API / CLI)"]
     Rank --> Eval["逐项评估工程能力、版本与许可证"]
 ```
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 目录维护者
+  participant M as readiness-score.py
+  participant P as 目录与实测记录
+  participant G as score_tool
+  participant O as 生成文件
+  U->>M: 启动就绪度脚本
+  M->>P: 解析 README 与实测条目
+  M->>G: 汇集仓库和安装信号
+  M->>O: 写入评分、数据和目录索引
+```
+
+图选用 AI-CAE 目录的可执行就绪度汇总脚本。评分信号针对条目索引和可安装证据。
+
+> 核对依据（2026-12-07）：[`kimimgo/awesome-ai-cae@87225583`](https://github.com/kimimgo/awesome-ai-cae/tree/87225583673b4672d1fefd09a251f6fd43e65e2b) 的 [`scripts/readiness-score.py`](https://github.com/kimimgo/awesome-ai-cae/blob/87225583673b4672d1fefd09a251f6fd43e65e2b/scripts/readiness-score.py)。
 
 ## 工程实践
 

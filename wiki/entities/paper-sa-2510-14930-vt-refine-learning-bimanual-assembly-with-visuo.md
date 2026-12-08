@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-touch, sun254667-touch]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 arxiv: "2510.14930"
 venue: "CoRL 2025"
 summary: "Combines real-world demonstrations, high-fidelity tactile simulation, and RL for precise bimanual assembly; diffusion policy trained on small demonstrations then refined via large-scale RL in simulated digital twin."
@@ -17,6 +17,9 @@ sources:
   - ../../sources/papers/sun_awesome_touch_2510_14930_vt-refine-learning-bimanual-assembly-wit.md
   - ../../sources/papers/sun_awesome_touch_catalog.md
   - ../../sources/repos/awesome-touch.md
+  - ../../sources/repos/nvlabs-vt-refine-dppo.md
+original:
+  - ../../sources/papers/sun_awesome_touch_2510_14930_vt-refine-learning-bimanual-assembly-wit.md
 ---
 
 # VT-Refine
@@ -101,10 +104,41 @@ Combines real-world demonstrations, high-fidelity tactile simulation, and RL for
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 训练调用者
+  participant H as DPPO Hydra main
+  participant C as Agent 配置
+  participant A as Agent
+  U->>H: 选择装配任务与阶段配置
+  H->>C: 加载并定位所需的 agent 类
+  H->>A: 构造 agent
+  H->>A: 调用 run 进入训练或评测
+```
+
+图覆盖 VT-Refine 根仓锁定的 NVlabs/dppo 子模块。容器、数据和环境资产在各自入口准备。
+
+> 核对依据（2026-12-07）：[`NVlabs/dppo@d8ee77fe`](https://github.com/NVlabs/dppo/tree/d8ee77fe465ee28734815384463e52bb385a62fa) 的 [`script/run.py`](https://github.com/NVlabs/dppo/blob/d8ee77fe465ee28734815384463e52bb385a62fa/script/run.py)。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 原文中的评测结果
+
+论文 v2 用每指 12 × 32 个触觉单元和 SDF 接触近似生成法向读数，校准后将视觉点云与触觉点云投在同一坐标系。Table 1 中台式 ALOHA 的 00186 装配件，视触融合成功率从预训练的 55% 升至细化后的 90%。附录给出触觉标定、深度对齐和 DPPO 参数。
+
+## 工程实践
+
+对齐 FlexiTac 实测与仿真，依次记录离线预训练和在线装配微调配置。
+
+## 局限
+
+FlexiTac 的单元为 2 mm 且不直接测剪切。亚毫米与剪切敏感任务需要另行校准。
 
 ## 关联页面
 
@@ -113,6 +147,8 @@ Combines real-world demonstrations, high-fidelity tactile simulation, and RL for
 - 方法/任务：[vla.md](../methods/vla.md)、[manipulation.md](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [可核查的官方代码归档](../../sources/repos/nvlabs-vt-refine-dppo.md)
 
 - [`sources/papers/sun_awesome_touch_2510_14930_vt-refine-learning-bimanual-assembly-wit.md`](../../sources/papers/sun_awesome_touch_2510_14930_vt-refine-learning-bimanual-assembly-wit.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_touch_catalog.md`](../../sources/papers/sun_awesome_touch_catalog.md) — 列表总表

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, locomotion, hardware-design, morphology, spherical-robot, reinforcement-learning, imitation-learning, perception, loco-manipulation, robustness, duke, science-robotics]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-07
 doi: "10.1126/scirobotics.aec1725"
 venue: "Science Robotics 2026"
 code: "https://github.com/generalroboticslab/Argus"
@@ -20,6 +20,8 @@ sources:
   - ../../sources/papers/argus_dynamic_symmetry_scirobotics_2026.md
   - ../../sources/repos/argus_general_robotics_lab.md
 summary: "Liu/Xia/Chen（Duke，Science Robotics 2026）：提出动态对称性与动态各向同性 η，在 1000+ Argus 球形腿式形态与 20 腿实物上验证高 η 带来无朝向偏好行走、地形鲁棒、自稳定、执行器失效容错与分布式 ToF 感知下的 loco-manipulation。"
+original:
+  - ../../sources/papers/argus_dynamic_symmetry_scirobotics_2026.md
 ---
 
 # Argus（Dynamic Symmetry / Dynamic Isotropy）
@@ -142,14 +144,45 @@ flowchart TB
 - 工程可复现性较好：Isaac Gym 训练代码、预训练 checkpoint 与两阶段感知 IL 流程均开源。
 - 与 [Digit 人形 RL Locomotion](./paper-digit-humanoid-locomotion-rl.md) 互补定位：后者在既定双足形态上做控制，Argus 先问**形态该长成什么样**。
 
-## 常见误区
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 仿真调用者
+  participant S as run.sh
+  participant H as launch_rlg_hydra
+  participant E as Isaac Gym 任务
+  participant R as rl_games Runner
+  U->>S: 选择任务与 checkpoint
+  S->>H: 启动 Hydra 入口
+  H->>E: 构造和注册向量环境
+  H->>R: 按配置加载并运行
+  R->>E: 执行策略与环境交互
+```
+
+图覆盖 Argus 发布的 Isaac Gym 训练或 play 分派。论文中的真机 ToF 数据采集另有实验条件。
+
+> 核对依据（2026-12-07）：[`generalroboticslab/Argus@236ba036`](https://github.com/generalroboticslab/Argus/tree/236ba036c5aca161f54feb65d09f6de3444da1f7) 的 [`envs/run.sh`](https://github.com/generalroboticslab/Argus/blob/236ba036c5aca161f54feb65d09f6de3444da1f7/envs/run.sh)、[`envs/train.py`](https://github.com/generalroboticslab/Argus/blob/236ba036c5aca161f54feb65d09f6de3444da1f7/envs/train.py)。
+
+## 局限与常见误区
 
 1. **η 高 = 整体机动性最强：** η 度量 **瞬时 CoM 线性加速度各向均匀性**；四旋翼可通过 **姿态重定向** 实现敏捷 3D 运动，但共面旋翼布局使某些瞬时推力方向受限，η 反而偏低。
 2. **腿越多越好：** 仿真显示 **16–22 腿后饱和**；盲目增腿不改善 η 时，冗余对平坦/负载任务帮助有限。
 3. **形态对称即动态对称：** 几何重复布局是 η 的 **充分非必要** 条件；随机腿向可低 η，Thomson 对称布局才近极限。
 4. **球形机器人 = 玩具平台：** Argus 把球形腿式平台推到 **Science Robotics 级系统验证**（真机多地形 + 感知 loco-manipulation + 月面攀爬仿真），是 **非常规形态严肃研究** 而非纯概念。
 
-## 与其他页面的关系
+### 原文核对
+
+三种腿数各 512 个随机形态用于冗余对照。实机单台 20 腿原型的离散地形、跟踪和推物分别成功 15/18、14/38、13/33。附图 S9 中点云策略的追踪速度误差为 0.167±0.120 m/s。
+
+动态各向同性量的是方向均匀性，绝对抗扰能力还取决于最弱轴的大小。补充材料对张拉整体采用理想接触上界，真机小样本和仿真任务统计分开解读。
+
+## 工程实践
+
+形态比较时记录腿数、采样方向和失效比例。仿真和真机试验分别保存模型配置与感知硬件条件。
+
+## 关联页面
 
 - **任务层：** [Locomotion](../tasks/locomotion.md) — 无朝向偏好移动、地形适应与能效；[Loco-Manipulation](../tasks/loco-manipulation.md) — 运动中推/跟物体；[Balance Recovery](../tasks/balance-recovery.md) — 快速自稳定与推拒恢复。
 - **方法层：** [Reinforcement Learning](../methods/reinforcement-learning.md) — PPO 训基策略；[Imitation Learning](../methods/imitation-learning.md) — 点云感知第二阶段。

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-07
 project_id: aff-rekep-spatio-temporal-reasoning-of-relational-keypoint-c
 arxiv: "2409.01652"
 venue: "CoRL 2024"
@@ -16,6 +16,9 @@ sources:
   - ../../sources/papers/affordance_awesome_rekep-spatio-temporal-reasoning-of-relational-keypoint-c.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+  - ../../sources/repos/rekep-robot.md
+original:
+  - ../../sources/papers/affordance_awesome_rekep-spatio-temporal-reasoning-of-relational-keypoint-c.md
 ---
 
 # ReKep
@@ -102,10 +105,45 @@ flowchart TD
 - 开源状态清单未标注，入库时未打开项目页核查，复现前请自行确认。
 - 要深读：从原文入手，再回综述实体页对照 perception → reasoning → action 的位置。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 任务指令
+  participant M as perform_task
+  participant K as 关键点与约束
+  participant S as 子目标与路径求解器
+  participant E as 仿真环境
+  U->>M: 提供语言目标
+  M->>K: 检测关键点并生成约束目录
+  M->>S: 逐阶段求解子目标与动作路径
+  S->>M: 返回规划结果
+  M->>E: 执行路径前段并更新场景
+```
+
+图覆盖 ReKep 的仿真执行。约束目录可预先给定，也可由当前场景和指令生成。
+
+> 核对依据（2026-12-07）：[`huangwl18/ReKep@63c43fdb`](https://github.com/huangwl18/ReKep/tree/63c43fdba60354980258beaeb8a7d48e088e1e3e) 的 [`main.py`](https://github.com/huangwl18/ReKep/blob/63c43fdba60354980258beaeb8a7d48e088e1e3e/main.py)。
+
 ## 常见误区
 
 1. 不要把分类标签当作论文结论；标签来自清单维护者的归类。
 2. 不要把本页当作方法证明；它只是清单入口。
+
+### 原文核对
+
+附录 A.12 的倒茶仿真对未见位姿和对象分别为 68% 与 72%，对应模仿基线为 31% 与 14%。真机双臂服装评测单列生成策略质量及在正确策略下的执行成功。
+
+十阶段早餐托盘实验需要人工标注关键点及约束，并改为在阶段开头检测。可变形物体实验关闭碰撞检查，优化器在末端任务空间工作。
+
+## 工程实践
+
+分段核对关键点定位、约束脚本和执行结果。换场景时先验证参考对象与约束坐标。
+
+## 局限
+
+遮挡或关键点定位误差会影响约束生成与路径求解，需区分各阶段失败。
 
 ## 关联页面
 
@@ -114,6 +152,8 @@ flowchart TD
 - [manipulation.md](../tasks/manipulation.md)、[imitation-learning.md](../methods/imitation-learning.md)
 
 ## 参考来源
+
+- [可核查的官方代码归档](../../sources/repos/rekep-robot.md)
 
 - [`sources/papers/affordance_awesome_rekep-spatio-temporal-reasoning-of-relational-keypoint-c.md`](../../sources/papers/affordance_awesome_rekep-spatio-temporal-reasoning-of-relational-keypoint-c.md) — 本条目策展摘录
 - [`sources/papers/affordance_awesome_catalog.md`](../../sources/papers/affordance_awesome_catalog.md) — 列表总表

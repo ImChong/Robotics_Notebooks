@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 arxiv: "2605.20752"
 venue: "arXiv 2025"
 summary: "Feed-forward 3D Gaussian world model for robotic manipulation."
@@ -18,6 +18,9 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2605_20752_gaussiandream-a-feed-forward-3d-gaussian.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+  - ../../sources/repos/gaussiandream.md
+original:
+  - ../../sources/papers/sun_awesome_wm_2605_20752_gaussiandream-a-feed-forward-3d-gaussian.md
 ---
 
 # GaussianDream
@@ -101,10 +104,44 @@ Feed-forward 3D Gaussian world model for robotic manipulation.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 训练调用者
+  participant T as scripts/train.py
+  participant D as 数据批次
+  participant J as JAX TrainState
+  participant C as checkpoint
+  U->>T: 输入训练配置
+  T->>D: 构建训练数据迭代器
+  T->>J: 加载初始权重并逐批更新
+  T->>C: 写入训练快照
+```
+
+图选用 GaussianDream 仓库公开的训练脚本。配置决定数据源、初始权重和目标任务。
+
+> 核对依据（2026-12-07）：[`TuojingAI/GaussianDream@63890cd8`](https://github.com/TuojingAI/GaussianDream/tree/63890cd8f9618d65a961744c9d91f5582f588e4b) 的 [`scripts/train.py`](https://github.com/TuojingAI/GaussianDream/blob/63890cd8f9618d65a961744c9d91f5582f588e4b/scripts/train.py)。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+### 原文核对
+
+LIBERO、RoboCasa Human-50 与实机平均成功率分别为 98.4%、54.8% 和 50.0%。附录 Fig. 8 中删除辅助头的部署配置为每动作块 531 ms，保留时为 569 ms。
+
+短程预测仅移动高斯中心，外观、尺度和旋转沿用当前模板。LIBERO 的平均 98.4% 略低于表内 LingBot-VA 的 98.5%，空间与目标子任务分别最优。
+
+## 工程实践
+
+用公开配置分段检查高斯场、视图监督和动作。在结果中保留数据与初始权重版本。
+
+## 局限
+
+遮挡、运动和接触场景需要分别核对渲染质量及控制可用的状态精度。
 
 ## 关联页面
 
@@ -114,6 +151,8 @@ Feed-forward 3D Gaussian world model for robotic manipulation.
 - 续作深度页：[GaussianDream++](./paper-gaussiandream-plusplus.md)（arXiv:2608.25659，独立节点）
 
 ## 参考来源
+
+- [可核查的官方代码归档](../../sources/repos/gaussiandream.md)
 
 - [`sources/papers/sun_awesome_wm_2605_20752_gaussiandream-a-feed-forward-3d-gaussian.md`](../../sources/papers/sun_awesome_wm_2605_20752_gaussiandream-a-feed-forward-3d-gaussian.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_wm_catalog.md`](../../sources/papers/sun_awesome_wm_catalog.md) — 列表总表

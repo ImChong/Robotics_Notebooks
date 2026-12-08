@@ -35,3 +35,11 @@
 
 - [course-spec-driven-development-coding-agents](../../wiki/entities/course-spec-driven-development-coding-agents.md)
 - [Agentic Coding 软件工程基础](../../wiki/concepts/agentic-coding-software-fundamentals.md)
+
+## 运行入口复核（2026-12-07）
+
+**不适用**。仓库按课节提供独立练习与前端样例，课程方法没有统一运行入口。
+
+- [https-deeplearning-ai/sc-spec-driven-development-files，提交 4a9c2ac8](https://github.com/https-deeplearning-ai/sc-spec-driven-development-files/tree/4a9c2ac8cdac38a6689b65512461dde614487650)
+- [`README.md`](https://github.com/https-deeplearning-ai/sc-spec-driven-development-files/blob/4a9c2ac8cdac38a6689b65512461dde614487650/README.md)
+- [`Video05_Creating_the_Constitution/package.json`](https://github.com/https-deeplearning-ai/sc-spec-driven-development-files/blob/4a9c2ac8cdac38a6689b65512461dde614487650/Video05_Creating_the_Constitution/package.json)

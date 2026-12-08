@@ -3,7 +3,7 @@
 type: entity
 tags: [repo, quadruped, motion-retargeting, spatio-temporal, legged-gym, paper, eth]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-07
 summary: "STMR 四足时空重定向：论文官方项目页 + arXiv；SMR/TMR 分解将噪声动物关键点转为可跟踪全身参考；原 README 引用的 terry97-guel GitHub 子仓截至 2026-06 已不可公开访问。"
 related:
   - ../concepts/motion-retargeting.md
@@ -34,6 +34,12 @@ original: ../../sources/repos/stmr_quadruped_retargeting.md
 
 - **四足专用重定向栈**：针对 **物理不可行参考** 与 **缺失基座运动** 分阶段处理；论文含 Go1 / Aliengo / B2 等真机视频。
 - **支持噪声源**：手持视频等来源经 STMR 后可训练 RL 跟踪策略（含跳跃、后空翻等飞行相技能）。
+
+## 源码运行时序图
+
+**待核对**。原官方 GitHub 链接当前仍找不到，项目页和 arXiv 可查看算法，但锁定版本的重定向运行时源码暂无法复核。
+
+> 核对依据（2026-12-07）：<https://arxiv.org/abs/2404.11557>、<https://terry97-guel.github.io/STMR-RL.github.io/>。
 
 ## 工程实践：一手资料入口（已验证可打开）
 

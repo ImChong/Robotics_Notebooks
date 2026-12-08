@@ -1,8 +1,8 @@
 ---
 type: entity
-tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
-status: stub
-updated: 2026-10-29
+tags: [paper, humanoid-paper-notebooks, humanoid-perception]
+status: complete
+updated: 2026-12-07
 arxiv: "2507.20217"
 related:
   - ../overview/paper-notebook-category-08-navigation.md
@@ -13,6 +13,8 @@ sources:
   - ../../sources/papers/humanoid_pnb_humanoid-occupancy.md
   - ../../sources/repos/humanoid-occupancy.md
 summary: "人形技术快速演进，厂商推出各式异构视觉感知模块。在各种感知范式里，基于占据（occupancy）的表示被广泛认为特别适合人形——它同时提供丰富的语义与 3D 几何信息。本文提出 Humanoid Occupancy：一个通用的多模态占据感知系统，整合软硬件组件、数据采集设备与专用标注流水线。框架用多模态融合生成栅格化占据输出，编码占据状态 + 语义标签，从而为任务规划与导航等下游任务提供整体环境理解。针对人形特有挑战，克服运动学干扰与遮挡、建立有效传感器布局策略；并构建首个面向人形的全景占据数据集。网络融合多模态特征与时序信息以保证鲁棒感知，为标准化通用视觉模块奠定基础。"
+original:
+  - ../../sources/papers/humanoid_pnb_humanoid-occupancy.md
 ---
 
 # Humanoid Occupancy
@@ -96,7 +98,8 @@ flowchart TD
 
 ## 实验与评测
 
-- 本页是深读笔记的摘要，没有搬运原文的量化结果；量化 benchmark、消融与实机指标以 **深读笔记与论文 PDF** 为准（链接见 [参考来源](#参考来源)）。
+- **原文 §4：** 180 个训练片段、20 个验证片段，每个 200 帧。在模态消融中，多模态为 55.73 mIoU，仅相机为 50.37，仅 LiDAR 为 48.61。
+- **时序消融：** 一个历史帧与当前帧融合表现最佳。增加历史帧会积累位姿误差。
 
 ## 结论
 
@@ -115,6 +118,20 @@ flowchart TD
 - 跨室内外视觉占据对照：[OccAnyScene](./paper-occanyscene.md) — 像素视锥高斯统一房间/街道协议；不解决人形自遮挡与传感器布局
 
 - [AdaOcc](./paper-adaocc.md) — 稀疏语义点与可调计算预算的具身占据预测。
+
+## 源码运行时序图
+
+**不适用**。Humanoid Occupancy 官方仓的 Getting Started 仍为 Coming Soon，未开放该多模态模型的运行入口。
+
+> 核对依据（2026-12-07）：[`Open-X-Humanoid/Humanoid-Occupancy@c5388d81`](https://github.com/Open-X-Humanoid/Humanoid-Occupancy/tree/c5388d81373483959d50ac1695b7533a40ee7cd2) 的 [`README.md`](https://github.com/Open-X-Humanoid/Humanoid-Occupancy/blob/c5388d81373483959d50ac1695b7533a40ee7cd2/README.md)。
+
+## 工程实践
+
+保留相机与 LiDAR 外参、时间同步及自运动坐标系。当前公开仓可查系统说明，运行入口仍待发布。
+
+## 局限
+
+论文结果依赖其传感器布置和采集协议。不同身体遮挡或安装高度需要重新校验覆盖和标定。
 
 ## 关联页面
 

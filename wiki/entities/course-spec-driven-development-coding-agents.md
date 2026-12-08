@@ -2,7 +2,7 @@
 type: entity
 tags: [course, coding-agents, software-engineering, vibe-coding, jetbrains, deeplearning-ai, agent-skills]
 status: complete
-updated: 2026-12-03
+updated: 2026-12-07
 related:
   - ../concepts/agentic-coding-software-fundamentals.md
   - ../entities/mattpocock-skills.md
@@ -87,6 +87,12 @@ flowchart LR
   ver -->|pass| merge[Merge / replan / next feature]
   merge --> spec
 ```
+
+## 源码运行时序图
+
+**不适用**。仓库按课节提供独立练习与前端样例，课程方法没有统一运行入口。
+
+> 核对依据（2026-12-07）：[`https-deeplearning-ai/sc-spec-driven-development-files@4a9c2ac8`](https://github.com/https-deeplearning-ai/sc-spec-driven-development-files/tree/4a9c2ac8cdac38a6689b65512461dde614487650) 的 [`README.md`](https://github.com/https-deeplearning-ai/sc-spec-driven-development-files/blob/4a9c2ac8cdac38a6689b65512461dde614487650/README.md)、[`Video05_Creating_the_Constitution/package.json`](https://github.com/https-deeplearning-ai/sc-spec-driven-development-files/blob/4a9c2ac8cdac38a6689b65512461dde614487650/Video05_Creating_the_Constitution/package.json)。
 
 ## 工程实践（伴学仓 AgentClinic）
 

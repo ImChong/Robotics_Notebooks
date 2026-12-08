@@ -16,6 +16,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，通读 arXiv:2607.13960v3 正文 §1–5，含 Fig. 2、5、6 与 Tables 1–5。
+- **通读：** 已完成
+
 ## 开源边界（步骤 2.5）
 
 | 已发布 | 备注 |
@@ -27,3 +30,12 @@
 
 - 实体页：[`wiki/entities/paper-sa-2607-13960-gigaworld-policy-0-5-a-faster-and-stronger-wam-e.md`](../../wiki/entities/paper-sa-2607-13960-gigaworld-policy-0-5-a-faster-and-stronger-wam-e.md)
 - 列表实体：[`wiki/entities/awesome-world-models.md`](../../wiki/entities/awesome-world-models.md)
+
+## 本批核对
+
+- **机制**　视觉专家从 GigaWorld-1 初始化，动作专家沿用可兼容的视觉权重。混合 AC-WM/WAM 预训练保留动作到视觉的因果约束，部署结合 KV 缓存和 C++，只解码动作。
+- **评测**　Table 4 中 RTX 4090 的 110 ms 来自默认推理路径，85 ms 对应 C++ 部署。PiPER 实机的分阶段取放得分为 0.85，两项列出的长程任务均为 0.80，二者采用不同成功判据。
+- **适用范围**　超参数搜索以取水果的验证动作 MSE 选型。正文称报告三项长程任务，Table 3 列出加热与摆餐具两项，本页按表中两项解读。
+
+- [论文页面](https://arxiv.org/abs/2607.13960v3)
+- [论文 PDF](https://arxiv.org/pdf/2607.13960v3)

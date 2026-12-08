@@ -2,7 +2,7 @@
 type: entity
 tags: [middleware, networking, messaging, ipc, robotics, open-source, linux-foundation]
 status: complete
-updated: 2026-09-26
+updated: 2026-12-07
 related:
   - ../concepts/zeromq-messaging.md
   - ../concepts/mqtt-protocol.md
@@ -22,6 +22,8 @@ sources:
   - ../../sources/repos/libzmq.md
   - ../../sources/repos/czmq.md
 summary: "ZeroMQ（libzmq）是无 Broker 的高性能异步消息库：socket 模式（pub/sub、req/rep、pipeline 等）+ TCP/IPC/inproc 传输；机器人中常用于策略 Server 与仿真/真机 Client 之间的远程推理与遥操作数据通道。"
+original:
+  - ../../sources/repos/libzmq.md
 ---
 
 # ZeroMQ
@@ -85,6 +87,25 @@ flowchart LR
 | 已集成 GR00T/RLDX 等 **官方 ZMQ server** | **ZeroMQ**（跟上游协议） |
 | 全栈机器人图、QoS、工具链 | [ROS 2](../concepts/ros2-basics.md) / DDS |
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as C 调用端
+  participant C as zmq_ctx_new
+  participant S as zmq_socket
+  participant M as 消息 API
+  U->>C: 创建上下文
+  U->>S: 指定上下文与套接字类型
+  U->>M: 经套接字调用消息发送或接收
+  M->>U: 返回结果及字节数
+```
+
+图选用 libzmq 的 C API 生命周期，同一进程可用这些入口创建上下文、套接字并收发。
+
+> 核对依据（2026-12-07）：[`zeromq/libzmq@46493370`](https://github.com/zeromq/libzmq/tree/46493370217ac135246617fa2f6ac819d8b61bfc) 的 [`src/zmq.cpp`](https://github.com/zeromq/libzmq/blob/46493370217ac135246617fa2f6ac819d8b61bfc/src/zmq.cpp)。
+
 ## 工程实践
 
 | 项 | 建议 |
@@ -103,7 +124,7 @@ flowchart LR
 - **持久化与事务**：不是 Kafka/RabbitMQ；断线期间的 message 丢失需业务层设计。
 - **多实现互通**：以 ZMTP RFC 与 libzmq 版本为准；混用 ancient 2.x 与 3.x 需测 greeting 协商。
 
-## 与其他页面的关系
+## 关联页面
 
 - 模式与误区详解：[ZeroMQ 消息模式](../concepts/zeromq-messaging.md)
 - 通信知识链入口：[硬件通信与协议 hub](../overview/hub-communication.md)

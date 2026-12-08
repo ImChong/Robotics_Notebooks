@@ -2,7 +2,7 @@
 type: entity
 tags: [benchmark, embodied-ai, video-generation, world-models, evaluation, open-source, zju, alibaba, hkust, monash]
 status: complete
-updated: 2026-10-16
+updated: 2026-12-07
 project_id: worldolympiad
 arxiv: '2606.11129'
 project: https://alibaba-damo-academy.github.io/WorldOlympiad/
@@ -19,6 +19,8 @@ sources:
   - ../../sources/papers/worldolympiad_arxiv_2606_11129.md
   - ../../sources/repos/worldolympiad.md
   - ../../sources/sites/worldolympiad.md
+original:
+  - ../../sources/papers/worldolympiad_arxiv_2606_11129.md
 ---
 
 # WorldOlympiad（视频世界模型三项赛）
@@ -73,6 +75,31 @@ flowchart LR
 | **WorldOlympiad** | 通用长视频世界建模中的物理、3D与交互诊断 | 长 rollout 是否维持规律、几何和跨片段状态？ |
 
 这些基准的数据域、生成协议和分数归一化不同，不能把它们的总分直接并列排名。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 评测调用者
+  participant P as evaluate_pipelines.py
+  participant M as 评测清单
+  participant W as 评测子进程
+  U->>P: 指定数据清单和运行选项
+  P->>M: 解析待评项
+  P->>W: 按可用评测路径组装并运行命令
+  W->>P: 返回任务退出状态
+```
+
+图覆盖 WorldOlympiad 1.0 版本的批量评测入口，与本页论文三项赛对应。
+
+> 核对依据（2026-12-07）：[`alibaba-damo-academy/WorldOlympiad@bb2e2409`](https://github.com/alibaba-damo-academy/WorldOlympiad/tree/bb2e240918d15d822250a33b3504672be545d10d) 的 [`README.md`](https://github.com/alibaba-damo-academy/WorldOlympiad/blob/bb2e240918d15d822250a33b3504672be545d10d/README.md)、[`batch_test/evaluate_pipelines.py`](https://github.com/alibaba-damo-academy/WorldOlympiad/blob/bb2e240918d15d822250a33b3504672be545d10d/batch_test/evaluate_pipelines.py)。
+
+### 原文核对
+
+同场景机器人子集的 Cosmos-Predict-2.5 总分 0.712，LingBot-World 为 0.684。人评取 20 个提示、八模型两两比较、五人独立评审共 2,800 个标签，模型级 Spearman ρ 为 0.95。
+
+几何主测静态背景，物理规则按可见证据打分。八模型、20 提示的相关性限于该人评样本，不代表对未测模型或真实控制成功率的验证。
 
 ## 工程实践
 

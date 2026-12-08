@@ -2,7 +2,7 @@
 type: entity
 tags: [middleware, serialization, protobuf, networking, systems-engineering, google, grpc, idl]
 status: complete
-updated: 2026-09-17
+updated: 2026-12-07
 related:
   - ../concepts/remote-procedure-call.md
   - ../concepts/lcm-basics.md
@@ -15,6 +15,8 @@ sources:
   - ../../sources/sites/protobuf-dev-docs.md
   - ../../sources/sites/grpc-io-docs.md
 summary: "Protocol Buffers：Google 开源的跨语言结构化数据序列化与 IDL；.proto + protoc + wire format；gRPC 默认载荷，机器人中用于服务 API 与配置持久化，不适合 1 kHz 关节流。"
+original:
+  - ../../sources/repos/protobuf.md
 ---
 
 # Protocol Buffers（Protobuf）
@@ -80,6 +82,26 @@ flowchart LR
 - 同一逻辑消息可有 **多种合法二进制形态** → 比较语义须 **parse 后** 比字段值。
 
 一手：[protobuf.dev Overview](../../sources/sites/protobuf-dev-docs.md)；[Encoding 指南](https://protobuf.dev/programming-guides/encoding/)。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 命令行
+  participant M as protoc main
+  participant C as CommandLineInterface
+  participant D as 描述符与生成器
+  U->>M: 传入 proto 文件和生成选项
+  M->>C: 注册内建生成器并调用 Run
+  C->>D: 解析输入与导入依赖
+  C->>D: 调用目标语言生成器
+  D->>U: 写出生成文件
+```
+
+图选用 protoc 编译路径。消息序列化与反序列化发生在生成代码和目标语言运行库。
+
+> 核对依据（2026-12-07）：[`protocolbuffers/protobuf@b99a73c4`](https://github.com/protocolbuffers/protobuf/tree/b99a73c4629631936fd9e46624d730cbdea31f51) 的 [`src/google/protobuf/compiler/main.cc`](https://github.com/protocolbuffers/protobuf/blob/b99a73c4629631936fd9e46624d730cbdea31f51/src/google/protobuf/compiler/main.cc)、[`src/google/protobuf/compiler/command_line_interface.cc`](https://github.com/protocolbuffers/protobuf/blob/b99a73c4629631936fd9e46624d730cbdea31f51/src/google/protobuf/compiler/command_line_interface.cc)。
 
 ## 工程实践
 

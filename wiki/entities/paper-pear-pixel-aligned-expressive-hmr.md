@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, human-mesh-recovery, hmr, smplx, flame, single-image, real-time, expressive, siggraph-2026, idea, motion-capture, teleoperation]
 status: complete
-updated: 2026-11-15
+updated: 2026-12-07
 arxiv: "2601.22693"
 venue: SIGGRAPH 2026
 related:
@@ -103,6 +103,26 @@ flowchart LR
 | 脸 | TEASER + DWPose | FLAME 参数 + 2D 精炼 |
 
 Part1（3M+ 图）+ Part2（Ego-Exo4D、Harmony4D 等，总 6M+）支撑 **头/上半身/全身** 多样裁剪泛化。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 图像目录
+  participant I as inference_images.py
+  participant P as OurPipeline
+  participant O as 输出目录
+  U->>I: 输入 RGB 图像
+  I->>I: 检测并裁剪人物区域
+  I->>P: 输入人物图块和推理配置
+  P->>I: 返回人体重建结果
+  I->>O: 写出预测文件
+```
+
+图选用 PEAR 图片推理。需匹配配置、检测裁剪和相机参数后再检查网格。
+
+> 核对依据（2026-12-07）：[`Pixel-Talk/PEAR@8e915f8c`](https://github.com/Pixel-Talk/PEAR/tree/8e915f8c3dfae4063d66763e6296b2b0b02eb303) 的 [`inference_images.py`](https://github.com/Pixel-Talk/PEAR/blob/8e915f8c3dfae4063d66763e6296b2b0b02eb303/inference_images.py)、[`models/pipeline/pipeline.py`](https://github.com/Pixel-Talk/PEAR/blob/8e915f8c3dfae4063d66763e6296b2b0b02eb303/models/pipeline/pipeline.py)。
 
 ## 工程实践与实验要点
 

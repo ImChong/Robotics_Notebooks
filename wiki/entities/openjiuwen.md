@@ -11,7 +11,7 @@ tags:
   - openjiuwen
   - open-source
 status: complete
-updated: 2026-09-04
+updated: 2026-12-07
 related:
   - ./sciencediscovery.md
   - ./hermes-agent.md
@@ -24,7 +24,10 @@ related:
 sources:
   - ../../sources/sites/openjiuwen-com.md
   - ../../sources/repos/sciencediscovery.md
+  - ../../sources/repos/openjiuwen-agent-core.md
 summary: "openJiuwen（开放九问）是华为 2012 实验室、华为云、终端与计算共建的开源 AI Agent 平台：官网主推 WorkSwarm 蜂群办公与协同工程；垂直仓包括本地科研工作台 ScienceDiscovery 与跨本体具身框架 JiuwenSymbiosis。代码双托管 GitHub / AtomGit，核心仓 Apache-2.0。"
+original:
+  - ../../sources/repos/openjiuwen-agent-core.md
 ---
 
 # openJiuwen（开放九问）
@@ -91,6 +94,26 @@ flowchart TB
 
 ScienceDiscovery 的 Explanation 写明 agent 环是 **本仓 TypeScript `native-agent/`**，不用 LangChain。把它理解成「同一社区的垂直工作台」，而不是 JiuwenSwarm 的 git submodule。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as Python
+  participant M as main
+  participant A as ReActAgent
+  participant S as 技能目录或远程来源
+  U->>M: 启动异步入口
+  M->>A: 配置模型客户端与上下文窗口
+  A->>S: 注册本地或远程技能
+  M->>A: 提交示例任务
+  A->>M: 返回执行结果
+```
+
+图覆盖 openJiuwen 的 agent-core 技能加载示例。实际模型可用性取决于配置的服务。
+
+> 核对依据（2026-12-07）：[`openJiuwen-ai/agent-core@585bc7bc`](https://github.com/openJiuwen-ai/agent-core/tree/585bc7bc02f9cae1fe8b3819106ec8ed2b76b106) 的 [`examples/skill_use/main.py`](https://github.com/openJiuwen-ai/agent-core/blob/585bc7bc02f9cae1fe8b3819106ec8ed2b76b106/examples/skill_use/main.py)。
+
 ## 工程实践
 
 | 场景 | 做法 |
@@ -121,6 +144,8 @@ ScienceDiscovery 的 Explanation 写明 agent 环是 **本仓 TypeScript `native
 - [Agent Skill Packaging · 智能体技能封装](../methods/agent-skill-packaging.md)：对应其 SkillHub 与 Swarm Skills 中可复用技能封装及按需加载的工程范式。
 
 ## 参考来源
+
+- [官方仓库原始资料](../../sources/repos/openjiuwen-agent-core.md)
 
 - [openJiuwen 官网归档](../../sources/sites/openjiuwen-com.md)
 - [ScienceDiscovery 仓库归档](../../sources/repos/sciencediscovery.md)

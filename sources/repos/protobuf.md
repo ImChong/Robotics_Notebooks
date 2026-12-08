@@ -13,6 +13,8 @@
 - **入库日期：** 2026-09-17
 - **一句话说明：** 跨语言 **结构化数据序列化** 运行时 + **`protoc` 编译器**：`.proto` IDL → 各语言类型与编解码；gRPC 默认载荷与契约格式。
 - **沉淀到 wiki：** 是 → [`wiki/entities/protocol-buffers.md`](../../wiki/entities/protocol-buffers.md)
+- **核对范围：** 2026-12-07，官方仓库 README 的编译器分发、构建、版本与各语言入口。
+- **通读：** 已完成
 
 ## 开源状态（2026-09-17）
 
@@ -69,3 +71,10 @@
 - 文档：<https://protobuf.dev/>
 - Getting started：<https://protobuf.dev/getting-started/>
 - 版本支持：<https://protobuf.dev/version-support/>
+
+## 本批核对
+
+protoc 构建与目标语言运行库是独立环节；跨语言互操作时应分别记录版本。
+
+- [protocolbuffers/protobuf，提交 b99a73c4](https://github.com/protocolbuffers/protobuf/tree/b99a73c4629631936fd9e46624d730cbdea31f51)
+- [README.md](https://github.com/protocolbuffers/protobuf/blob/b99a73c4629631936fd9e46624d730cbdea31f51/README.md)

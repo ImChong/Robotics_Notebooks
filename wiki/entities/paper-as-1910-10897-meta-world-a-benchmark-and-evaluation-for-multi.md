@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real, awesome-world-action-models-rcl]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 arxiv: "1910.10897"
 venue: "CoRL"
 summary: "LongchaoDa AwesomeSim2Real 收录；分组 Robotics Environments。 本页是清单索引，细节以原文为准。"
@@ -24,6 +24,9 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_ref_4c7d069bbfa0f1875587_meta-world-a-benchmark-and-evaluation-fo.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+  - ../../sources/repos/farama-foundation-metaworld.md
+original:
+  - ../../sources/papers/lc_awesome_sim2real_1910_10897_meta-world-a-benchmark-and-evaluation-fo.md
 ---
 
 # Meta-World
@@ -102,10 +105,44 @@ LongchaoDa AwesomeSim2Real 收录；分组 Robotics Environments。 本页是清
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 示例调用者
+  participant M as env_runtime.py
+  participant F as make_envs
+  participant E as Gymnasium 向量环境
+  U->>M: 启动基准样例
+  M->>F: 传入基准任务集合
+  F->>E: 装配任务与随机采样包装层
+  M->>E: 重置后用采样动作步进
+  E->>M: 返回观测及终止信号
+```
+
+图覆盖当前官方 MetaWorld 仓的向量环境 smoke 示例。论文历史结果仍需锁定当时的协议。
+
+> 核对依据（2026-12-07）：[`Farama-Foundation/Metaworld@72e9f672`](https://github.com/Farama-Foundation/Metaworld/tree/72e9f672f7055ba839e7606fbe3f0b5d01e2373c) 的 [`scripts/env_runtime.py`](https://github.com/Farama-Foundation/Metaworld/blob/72e9f672f7055ba839e7606fbe3f0b5d01e2373c/scripts/env_runtime.py)、[`metaworld/__init__.py`](https://github.com/Farama-Foundation/Metaworld/blob/72e9f672f7055ba839e7606fbe3f0b5d01e2373c/metaworld/__init__.py)。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的分组标签当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+### 原文核对
+
+Table 1 按十个种子报告任务平均最高成功率；MT-SAC 的 MT10 与 MT50 分别为 68.3% 与 38.5%，MT-PPO 的 MT50 为 35.4%。单任务三种子验证中 SAC 在全部 50 项取得非零成功。
+
+不同任务用不同二值阈值，如抽屉开启 0.03 m、关闭 0.055 m，训练奖励不可直接替代成功。单任务验证与 MT/ML 主协议分开。
+
+## 工程实践
+
+保存基准版本、任务列表及训练与测试拆分。多任务学习与元学习使用各自评价协议。
+
+## 局限
+
+任务分布、奖励和采样方式影响结果。当前官方环境与初版论文的结果应按版本对应。
 
 ## 关联页面
 
@@ -115,6 +152,8 @@ LongchaoDa AwesomeSim2Real 收录；分组 Robotics Environments。 本页是清
 - 方法/任务：[sim2real.md](../concepts/sim2real.md)、[locomotion.md](../tasks/locomotion.md)
 
 ## 参考来源
+
+- [可核查的官方代码归档](../../sources/repos/farama-foundation-metaworld.md)
 
 - [`sources/papers/lc_awesome_sim2real_1910_10897_meta-world-a-benchmark-and-evaluation-fo.md`](../../sources/papers/lc_awesome_sim2real_1910_10897_meta-world-a-benchmark-and-evaluation-fo.md) — 本条目策展摘录
 - [`sources/papers/lc_awesome_sim2real_catalog.md`](../../sources/papers/lc_awesome_sim2real_catalog.md) — 列表总表

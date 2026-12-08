@@ -16,6 +16,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，官方 README 的 Jazzy 获取、AI Worker、模型、数据与容器入口。
+- **通读：** 已完成
+
 ## 核心定位
 
 面向 AI Worker / Open Manipulator 等平台的 **数据采集—训练—推理界面层**（相对 `cyclo_intelligence` 更偏「工具 + BT 宏动作」而非完整 Cyclo Brain 容器矩阵）。
@@ -44,3 +47,10 @@
 - **wiki/entities/robotis-physical-ai-tools.md**（新建）
 - **wiki/entities/cyclo-intelligence.md** — 更完整 BT+VLA 栈对照
 - **wiki/entities/lerobot.md** — 后端
+
+## 本批核对
+
+仓库面向 LeRobot 与 ROS 2 使用流程，训练数据、机器人端包和仿真模型各有独立仓。
+
+- [ROBOTIS-GIT/physical_ai_tools，提交 83f8261e](https://github.com/ROBOTIS-GIT/physical_ai_tools/tree/83f8261e46b70884e4bbb692108d48f7fb36ca40)
+- [README.md](https://github.com/ROBOTIS-GIT/physical_ai_tools/blob/83f8261e46b70884e4bbb692108d48f7fb36ca40/README.md)

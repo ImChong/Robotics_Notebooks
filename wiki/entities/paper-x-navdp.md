@@ -16,7 +16,7 @@ tags:
   - sysu
   - tsinghua
 status: complete
-updated: 2026-11-12
+updated: 2026-12-07
 arxiv: "2607.28560"
 code: https://github.com/InternRobotics/NavDP
 original:
@@ -97,6 +97,27 @@ flowchart LR
   gq --> upd[加权 score matching 更新最低噪声 6 步]
   upd --> pol
 ```
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 实验调用者
+  participant T as X-NavDP train.py
+  participant W as 环境 worker
+  participant M as XNavDPPolicy
+  participant G as GQRMTrainer
+  U->>T: 传入训练和分布式选项
+  T->>W: 按场景配置启动 worker
+  W->>T: 返回训练观测
+  T->>M: 初始化面向多具身的策略
+  T->>G: 收集训练样本并更新模型
+```
+
+图覆盖 X-NavDP 官方多具身训练脚本。不同具身的数据及 worker 按配置装配。
+
+> 核对依据（2026-12-07）：[`InternRobotics/NavDP@bff5eb88`](https://github.com/InternRobotics/NavDP/tree/bff5eb8857f50e082243fb455d312409daabc3aa) 的 [`baselines/x-navdp/train.py`](https://github.com/InternRobotics/NavDP/blob/bff5eb8857f50e082243fb455d312409daabc3aa/baselines/x-navdp/train.py)。
 
 ## 工程实践
 

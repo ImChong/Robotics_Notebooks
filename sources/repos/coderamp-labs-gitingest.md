@@ -10,6 +10,8 @@
 - **入库日期：** 2026-10-08
 - **一句话说明：** 将本地目录或 Git 仓库筛选、串行为面向 LLM 的文本摘要，附目录树、文件内容及大小/token 统计；它是上下文打包工具，不是向量检索或代码问答模型。
 - **沉淀到 wiki：** 是 → [Gitingest 实体页](../../wiki/entities/gitingest.md)
+- **核对范围：** 2026-12-07，官方 README 的本地和远程输入、CLI/Python 接口、部署和常见问题。
+- **通读：** 已完成
 
 ## 仓库要点
 
@@ -37,3 +39,10 @@ Gitingest 把仓库内容整理为单一文本上下文，方便交给下游模�
 
 - [Gitingest 实体页](../../wiki/entities/gitingest.md)
 - [RAG 概念页](../../wiki/concepts/retrieval-augmented-generation.md)
+
+## 本批核对
+
+CLI 把完整文件与目录树摘要写到同一个输出，远程仓和本地仓先收敛到共同的读取逻辑。
+
+- [coderamp-labs/gitingest，提交 4e259a02](https://github.com/coderamp-labs/gitingest/tree/4e259a02fe72115bee538271622f1234a81c8e1a)
+- [README.md](https://github.com/coderamp-labs/gitingest/blob/4e259a02fe72115bee538271622f1234a81c8e1a/README.md)

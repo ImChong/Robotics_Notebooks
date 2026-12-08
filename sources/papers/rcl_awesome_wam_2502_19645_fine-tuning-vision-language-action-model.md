@@ -19,6 +19,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，通读 arXiv:2502.19645v2 正文及附录 A–G，含 Tables I–XVI、FiLM、真机初始化及分项评分。
+- **通读：** 已完成
+
 ## 开源边界（步骤 2.5）
 
 | 已发布 | 备注 |
@@ -30,3 +33,12 @@
 
 - 实体页：[`wiki/entities/paper-rcl-2502-19645-fine-tuning-vision-language-action-models-optimi.md`](../../wiki/entities/paper-rcl-2502-19645-fine-tuning-vision-language-action-models-optimi.md)
 - 列表实体：[`wiki/entities/paper-rcl-wam-robot-learning-control-survey.md`](../../wiki/entities/paper-rcl-wam-robot-learning-control-survey.md)
+
+## 本批核对
+
+- **机制**　用带位置编码的空动作嵌入和双向注意力并行解码，以 L1 训练四层连续动作头。LIBERO 每块八步，ALOHA 每块 25 步并在两个视觉骨干中用语言嵌入做逐层 FiLM。
+- **评测**　LIBERO 单套独立策略平均 97.1%，四套合训 96.8%，合训加 FiLM 为 97.0%。ALOHA 舀取任务的阶段得分从无 FiLM 的 35.00 升到 100.00。BridgeData V2 子集的平均分为 69.2 对 65.8。
+- **适用范围**　真机阶段均分与 LIBERO 二值成功率采用不同口径。BridgeData V2 在 OpenVLA 预训练中出现过，且真机复测选的是原评测任务子集。
+
+- [论文页面](https://arxiv.org/abs/2502.19645v2)
+- [论文 PDF](https://arxiv.org/pdf/2502.19645v2)

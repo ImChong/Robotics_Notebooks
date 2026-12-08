@@ -2,7 +2,7 @@
 type: entity
 tags: [person, hardware, actuator, quadruped, locomotion, mit, boston-dynamics, physical-intelligence]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-07
 related:
   - ./mit-mini-cheetah.md
   - ./boston-dynamics.md
@@ -16,7 +16,10 @@ sources:
   - ../../sources/sites/robot-daycare.md
   - ../../sources/blogs/robot_daycare_mini_cheetah_2019.md
   - ../../sources/repos/bgkatz.md
+  - ../../sources/repos/bgkatz-motorcontrol.md
 summary: "Benjamin Katz（Ben）：MIT Mini Cheetah 主设计者；后入 Boston Dynamics Atlas 电动化，现 Physical Intelligence 做机器人硬件；公开博客 Robot Daycare 与 GitHub bgkatz。"
+original:
+  - ../../sources/repos/bgkatz-motorcontrol.md
 ---
 
 # Benjamin Katz（Ben Katz）
@@ -41,7 +44,7 @@ summary: "Benjamin Katz（Ben）：MIT Mini Cheetah 主设计者；后入 Boston
 - **开源硬件线索：** [bgkatz](../../sources/repos/bgkatz.md) 的三相驱动、电机固件、CAN 脊柱与电源，是复现/仿制 Mini Cheetah 电气栈的一手入口。
 - **产业衔接：** About 页明示 Atlas 电动化与 Physical Intelligence 硬件工作——把学术四足执行器经验接到产品级人形/通用机器人硬件。
 
-## 核心脉络
+## 核心原理
 
 ### 1. MIT：从执行器到 Mini Cheetah
 
@@ -58,6 +61,26 @@ summary: "Benjamin Katz（Ben）：MIT Mini Cheetah 主设计者；后入 Boston
 ### 3. Physical Intelligence（2025–）
 
 - 现职机器人硬件（机构标签 `physical-intelligence`）。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 微控制器
+  participant M as 固件 main
+  participant P as 外设与配置
+  participant I as 定时中断
+  participant L as 慢速状态机
+  U->>M: 进入固件主函数
+  M->>P: 初始化外设并读取 Flash 设置
+  M->>I: 启用定时控制中断
+  M->>L: 循环处理控制台和慢速操作
+```
+
+图选用 Katz 电机控制器开源固件的入口。快速换相与慢速控制台处理分开。
+
+> 核对依据（2026-12-07）：[`bgkatz/motorcontrol@38460143`](https://github.com/bgkatz/motorcontrol/tree/38460143eb933844b08de97358cc4b48d1a17692) 的 [`Core/Src/main.c`](https://github.com/bgkatz/motorcontrol/blob/38460143eb933844b08de97358cc4b48d1a17692/Core/Src/main.c)。
 
 ## 工程实践
 
@@ -97,6 +120,8 @@ flowchart LR
 - [Model Predictive Control (MPC，模型预测控制)](../methods/model-predictive-control.md)：衔接 Mini Cheetah 上广泛采用的凸模型预测控制（MPC）与全身冲量控制运动栈。
 
 ## 参考来源
+
+- [官方仓库原始资料](../../sources/repos/bgkatz-motorcontrol.md)
 
 - [Robot Daycare About](../../sources/sites/robot-daycare.md)
 - [The Mini Cheetah Robot 博文](../../sources/blogs/robot_daycare_mini_cheetah_2019.md)

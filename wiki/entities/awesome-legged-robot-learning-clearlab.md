@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-list, locomotion, humanoid, whole-body-control, reinforcement-learning, sustech]
 status: complete
-updated: 2026-09-19
+updated: 2026-12-07
 related:
   - ../tasks/loco-manipulation.md
   - ../tasks/locomotion.md
@@ -13,6 +13,8 @@ related:
 sources:
   - ../../sources/repos/awesome-legged-robot-learning-clearlab.md
 summary: "SUSTech ClearLab 维护的腿足机器人学习 arXiv 精选：Locomotion、Loco-Manipulation/WBC、Physics-Based Character Animation 三线索引。"
+original:
+  - ../../sources/repos/awesome-legged-robot-learning-clearlab.md
 ---
 
 # Awesome-Legged-Robot-Learning（ClearLab @ SUSTech）
@@ -39,7 +41,7 @@ summary: "SUSTech ClearLab 维护的腿足机器人学习 arXiv 精选：Locomot
 - **与 YanjieZe 人形清单互补：** Acknowledgements 明确引用 [awesome-humanoid-robot-learning](https://github.com/YanjieZe/awesome-humanoid-robot-learning)；ClearLab 版更短、更新 arXiv 尾部。
 - **Character Animation 桥：** DeepMimic / AMP / MaskedMimic 区帮助把 **图形学 motion prior** 与腿足 RL 文献对齐。
 
-## 核心结构
+## 核心原理
 
 | 分区 | 代表方向 |
 |------|----------|
@@ -58,11 +60,21 @@ flowchart TD
   Ref["awesome-humanoid-robot-learning（Acknowledgements 引用对照）"] --> Root
 ```
 
+## 源码运行时序图
+
+**不适用**。ClearLab 维护腿式机器人论文导航，README 中链接的各方法另有训练实现。
+
+> 核对依据（2026-12-07）：[`clearlab-sustech/Awesome-Legged-Robot-Learning@79de729c`](https://github.com/clearlab-sustech/Awesome-Legged-Robot-Learning/tree/79de729c6751dbbfa45ba46b21381ce8dbed436a) 的 [`README.md`](https://github.com/clearlab-sustech/Awesome-Legged-Robot-Learning/blob/79de729c6751dbbfa45ba46b21381ce8dbed436a/README.md)。
+
 ## 局限与使用注意
 
 - **体量较小（~27 stars）：** 依赖 ClearLab 手动维护；遗漏项可对照 [gaiyi7788 腿足清单](./awesome-legged-locomotion-learning.md) 与 [awesome-humanoid-robot-learning](../../sources/repos/awesome-humanoid-robot-learning.md)。
 - **仅 arXiv 链接：** 无代码/开源 badge；复现前须打开各论文项目页（见 ingest 步骤 2.5）。
 - **MIT 列表、条目各自许可：** 列表文本 MIT；论文与代码遵循原作者。
+
+## 工程实践
+
+从机器人类型和任务分类定位论文，再核对原论文对硬件、训练环境和数据集的定义。
 
 ## 关联页面
 

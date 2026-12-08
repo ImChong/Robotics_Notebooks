@@ -2,7 +2,7 @@
 type: entity
 tags: [repo, ros2, navigation, slam, 2d-lidar, mobile-robot, open-source, diy, home-robot, makerspet, raspberry-pi]
 status: complete
-updated: 2026-07-27
+updated: 2026-12-07
 related:
   - ./navigation2.md
   - ./slam-toolbox.md
@@ -14,6 +14,8 @@ sources:
   - ../../sources/repos/oomwoo.md
   - ../../sources/sites/oomwoo-com.md
 summary: "OOMWOO 是 Maker's Pet 的开源家用扫地机器人：ROS 2 / Nav2 / slam_toolbox、树莓派 CM4·CM5 + STM32 安全 MCU、3D 打印底盘、本地优先；仿真与安装环境已开源，完整硬件仍在早期开发。"
+original:
+  - ../../sources/repos/oomwoo.md
 ---
 
 # OOMWOO
@@ -40,7 +42,7 @@ summary: "OOMWOO 是 Maker's Pet 的开源家用扫地机器人：ROS 2 / Nav2 /
 - **仿真优先、接口契约**：贡献者可先在 Gazebo（[oomwoo-one](https://github.com/makerspet/oomwoo-one)）上做 `clean-and-map`、`nav-localize` 等模块，不绑死未定型机械。
 - **安全分层可借鉴**：MCU 管 bumper / cliff / wheel-drop / 电流限制 / CPU 看门狗；ROS 2 崩溃不应拖垮硬安全——与量产扫地机常见做法一致。
 
-## 核心结构/机制
+## 核心原理
 
 ```mermaid
 flowchart TB
@@ -74,6 +76,23 @@ flowchart TB
 | **算力双档** | 消费档：机载 CM4/CM5 跑完整栈；教育档：ESP32-S3 + micro-ROS，SLAM 离机 |
 | **公共话题** | `/scan`、`/odom`、`/cmd_vel`、`/map` 与标准 TF（`map`/`odom`/`base_link`/`base_scan`） |
 | **后期路线** | 回充坞、Home Assistant、近场视觉避障、Podman 应用层、可选 LeRobot 集成 |
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as ROS 2 启动器
+  participant N as recovery_safety_node
+  participant M as Recovery 节点
+  U->>N: 从 console_scripts 启动
+  N->>M: 初始化 rclpy 并创建节点
+  N->>M: 进入回调处理循环
+```
+
+图覆盖仓内的恢复与安全暂停贡献模块，作用范围限于该 ROS 2 节点。
+
+> 核对依据（2026-12-07）：[`makerspet/oomwoo@3d3b5764`](https://github.com/makerspet/oomwoo/tree/3d3b57647c4e1cefd858c2128c0f4cbf14e88c70) 的 [`docs/ARCHITECTURE.md`](https://github.com/makerspet/oomwoo/blob/3d3b57647c4e1cefd858c2128c0f4cbf14e88c70/docs/ARCHITECTURE.md)、[`contributions/recovery-safety/xbattlax/oomwoo_recovery_safety/setup.py`](https://github.com/makerspet/oomwoo/blob/3d3b57647c4e1cefd858c2128c0f4cbf14e88c70/contributions/recovery-safety/xbattlax/oomwoo_recovery_safety/setup.py)、[`contributions/recovery-safety/xbattlax/oomwoo_recovery_safety/oomwoo_recovery_safety/recovery_node.py`](https://github.com/makerspet/oomwoo/blob/3d3b57647c4e1cefd858c2128c0f4cbf14e88c70/contributions/recovery-safety/xbattlax/oomwoo_recovery_safety/oomwoo_recovery_safety/recovery_node.py)。
 
 ## 工程实践
 

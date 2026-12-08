@@ -12,6 +12,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，根仓 readme.md、.gitmodules 和根仓锁定的 USB 转 CAN 子模块启动实现。
+- **通读：** 已完成
+
 ## 为什么值得保留
 
 - 直接关联真实机器人控制闭环中的实时与通信稳定性
@@ -22,3 +25,10 @@
 
 - [roboto_origin.md](roboto_origin.md) 的固件子模块
 - 与 `sources/notes/sim2real.md` 的落地环节相关
+
+## 本批核对
+
+公开入口区分 CAN 适配固件与两个 Linux 镜像构建子模块；适配器注册 FDCAN 通道后启用 USB。
+
+- [Roboparty/atom01_firmware，提交 f06f409f](https://github.com/Roboparty/atom01_firmware/tree/f06f409f0c627afa05ea42f8cbf0f8ce017621a1)
+- [readme.md](https://github.com/Roboparty/atom01_firmware/blob/f06f409f0c627afa05ea42f8cbf0f8ce017621a1/readme.md)

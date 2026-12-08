@@ -16,6 +16,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，通读 arXiv:2603.12655v1 正文及补充材料 A–D，含 sequential ELBO 推导、时序拆分与几何补测。
+- **通读：** 已完成
+
 ## 开源边界（步骤 2.5）
 
 | 已发布 | 备注 |
@@ -27,3 +30,12 @@
 
 - 实体页：[`wiki/entities/paper-sa-2603-12655-vggt-world-transforming-vggt-into-an-autoregress.md`](../../wiki/entities/paper-sa-2603-12655-vggt-world-transforming-vggt-into-an-autoregress.md)
 - 列表实体：[`wiki/entities/awesome-world-models.md`](../../wiki/entities/awesome-world-models.md)
+
+## 本批核对
+
+- **机制**　VGGT 的前五层聚合器抽几何 latent，余层及几何头解码。初训两帧预测两帧，第二阶段把部分积分轨迹和真值混合作后续块条件，梯度只经过后一轮，推理以步长一滑窗。
+- **评测**　Cityscapes 深度 short/mid 的对应时距是 187.5/562.5 ms，KITTI 是 200/600 ms。附录估计位姿的 ATE 在 KITTI 和 TartanAir 为 0.4157 m 和 0.1464 m。
+- **适用范围**　所谓 upper bound 是将未来真图送入 VGGT 的上界基线。当前未验证以显式动作条件控制未来，异构大规模数据的长程泛化也未建立。
+
+- [论文页面](https://arxiv.org/abs/2603.12655v1)
+- [论文 PDF](https://arxiv.org/pdf/2603.12655v1)

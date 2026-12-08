@@ -17,6 +17,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，通读 arXiv:2504.12908v2 正文 §1–7 及附录 A–C，含耦合能量推导和实机采集。
+- **通读：** 已完成
+
 ## 开源边界（步骤 2.5）
 
 | 已发布 | 备注 |
@@ -28,3 +31,12 @@
 
 - 实体页：[`wiki/entities/paper-sa-2504-17614-taccel-scaling-up-vision-based-tactile-robotics.md`](../../wiki/entities/paper-sa-2504-17614-taccel-scaling-up-vision-based-tactile-robotics.md)
 - 列表实体：[`wiki/entities/awesome-touch.md`](../../wiki/entities/awesome-touch.md)
+
+## 本批核对
+
+- **机制**　机械臂连杆用 12 自由度仿射体近似刚体，凝胶用四面体 Neo-Hookean 软体。后向欧拉的增量势在同一优化中加入 IPC 接触屏障和摩擦，视觉触觉从变形状态求得。
+- **评测**　H100 在双凝胶垫圆销场景的 4,096 并行环境达 915 FPS，17 片传感层的灵巧手在 256 环境为 12.67 FPS。十类机械零件以模拟数据训练时，模拟与真机分类准确率分别 86.50% 和 70.94%。
+- **适用范围**　求解吞吐依赖凝胶网格、接触数量和场景。附录把 139 节点与 1,533 节点的单垫放在不同测试中，主文也列 PCG 线性求解为规模瓶颈。
+
+- [论文页面](https://arxiv.org/abs/2504.12908v2)
+- [论文 PDF](https://arxiv.org/pdf/2504.12908v2)

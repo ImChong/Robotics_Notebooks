@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 arxiv: "2510.00406"
 venue: "arXiv 2025"
 summary: "VLA reinforcement fine-tuning with verified rewards in world simulators."
@@ -17,6 +17,8 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2510_00406_vla-rft-vision-language-action-reinforce.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original:
+  - ../../sources/papers/sun_awesome_wm_2510_00406_vla-rft-vision-language-action-reinforce.md
 ---
 
 # VLA-RFT
@@ -102,10 +104,30 @@ VLA reinforcement fine-tuning with verified rewards in world simulators.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
+## 源码运行时序图
+
+**待核对**。当前可核查 VLA-RFT 论文流程，尚未定位与文中仿真打分一致的公开训练入口。
+
+> 核对依据（2026-12-07）：<https://arxiv.org/abs/2510.00406>。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+### 原文核对
+
+以 Tables 2 和 4 为准，LIBERO 标准平均为 86.6%→91.1%，提升 4.5 个百分点。仅动作距离奖励和生成帧对实拍帧的奖励分别为 87.7% 与 87.1%。
+
+§4.3 正文的 91.3% 与表不一致，按表记录。奖励仍衡量与离线示范的相似性，结果来自 LIBERO，未建立真机或超越专家的证据。
+
+## 工程实践
+
+锁定世界模型、奖励和 rollout 长度。策略优化效果需要用独立环境的同一协议复测。
+
+## 局限
+
+打分基于模型生成的状态，生成误差可能导致不可靠的高分动作。
 
 ## 关联页面
 

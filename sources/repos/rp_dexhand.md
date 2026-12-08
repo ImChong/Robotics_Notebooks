@@ -10,6 +10,8 @@
 - **一句话说明：** RP Hand（11 机械自由度 / 6 主动轴 / 蜗轮蜗杆 / CAN-FD）的规格、接线、SDK 接入、ROS 2 Jazzy 说明与 Release 资源（上位机、手势演示、URDF/MJCF、CAD、协议表）。
 - **沉淀到 wiki：** 是（[`wiki/entities/rp-hand.md`](../../wiki/entities/rp-hand.md)）
 - **上级目录：** [RP1 总览仓库归档](roboparty_rp1.md)
+- **核对范围：** 2026-12-07，产品仓 README、Quick Start 与 SDK 指南，以及官方 Python 状态示例。
+- **通读：** 已完成
 
 ## 开源状态
 
@@ -32,3 +34,10 @@
 
 - [wiki/entities/rp-hand.md](../../wiki/entities/rp-hand.md)
 - 关联：[roboparty-rp1](../../wiki/entities/roboparty-rp1.md)、[fourier_dexhand_sdk 归档](fourier_dexhand_sdk.md)（同类对照）
+
+## 本批核对
+
+产品资料、上位机、模型和运行 SDK 分开交付。状态样例不使能手指，仅核对连接和六轴反馈。
+
+- [Roboparty/rp_dexhand，提交 338b53f0](https://github.com/Roboparty/rp_dexhand/tree/338b53f0aeecff21e72ac2a6a76d45c74dfab9bb)
+- [README.md](https://github.com/Roboparty/rp_dexhand/blob/338b53f0aeecff21e72ac2a6a76d45c74dfab9bb/README.md)

@@ -11,7 +11,7 @@ tags:
   - threejs
   - desktop-app
 status: complete
-updated: 2026-11-13
+updated: 2026-12-07
 related:
   - ./threejs-game-skills.md
   - ./mattpocock-skills.md
@@ -76,6 +76,25 @@ flowchart TD
 ```
 
 一次文档导入并行构建可视化标签与初始概念图；随后复习互动进入日志，评价器用新日志增量更新图谱。可视化默认按需生成，也可配置在阅读时自动渲染。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 桌面启动
+  participant E as Electron whenReady
+  participant S as 本地服务
+  participant W as BrowserWindow
+  U->>E: 等待应用就绪
+  E->>S: 启动或解析本地服务地址
+  E->>W: 创建主窗口
+  W->>S: 加载本地应用 URL
+```
+
+图选用 Get It 桌面版入口，涵盖 Electron 与本地应用服务的启动接线。
+
+> 核对依据（2026-12-07）：[`beltromatti/get-it@ae0fa999`](https://github.com/beltromatti/get-it/tree/ae0fa999f352b951ab8150fac5dcf9d7ab6fd9a4) 的 [`electron/main.js`](https://github.com/beltromatti/get-it/blob/ae0fa999f352b951ab8150fac5dcf9d7ab6fd9a4/electron/main.js)。
 
 ## 工程实践
 

@@ -26,3 +26,10 @@
 - [paper-x-navdp](../../wiki/entities/paper-x-navdp.md)
 - [NavDP 仓库](./navdp.md)
 - [x-navdp 项目页](../sites/x-navdp-project-page.md)
+
+## 运行入口复核（2026-12-07）
+
+图覆盖 X-NavDP 官方多具身训练脚本。不同具身的数据及 worker 按配置装配。
+
+- [InternRobotics/NavDP，提交 bff5eb88](https://github.com/InternRobotics/NavDP/tree/bff5eb8857f50e082243fb455d312409daabc3aa)
+- [`baselines/x-navdp/train.py`](https://github.com/InternRobotics/NavDP/blob/bff5eb8857f50e082243fb455d312409daabc3aa/baselines/x-navdp/train.py)

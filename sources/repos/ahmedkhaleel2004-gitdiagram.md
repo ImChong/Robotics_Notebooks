@@ -10,6 +10,8 @@
 - **入库日期：** 2026-10-08
 - **一句话说明：** 通过 GitHub API 读取仓库树和限量源码片段，让模型提出架构图与简要说明，再校验路径和图结构、编译为 Mermaid，提供交互浏览、代码跳转、导出及 MCP 访问。
 - **沉淀到 wiki：** 是 → [GitDiagram 实体页](../../wiki/entities/gitdiagram.md)
+- **核对范围：** 2026-12-07，官方 README 的使用、部署、MCP、导出说明以及官方架构文档。
+- **通读：** 已完成
 
 ## 仓库要点
 
@@ -42,3 +44,10 @@
 
 - [GitDiagram 实体页](../../wiki/entities/gitdiagram.md)
 - [Mermaid.js 实体页](../../wiki/entities/mermaid-js.md)
+
+## 本批核对
+
+应用支持 GitHub 源码上下文驱动的图生成。服务器流式返回架构说明和结构结果，图形渲染在浏览器完成。
+
+- [ahmedkhaleel2004/gitdiagram，提交 07c410e3](https://github.com/ahmedkhaleel2004/gitdiagram/tree/07c410e352af75e6576f6fd502a6cab0129605aa)
+- [README.md](https://github.com/ahmedkhaleel2004/gitdiagram/blob/07c410e352af75e6576f6fd502a6cab0129605aa/README.md)

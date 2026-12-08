@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 arxiv: "2510.19430"
 venue: "arXiv 2025"
 summary: "World model-powered VLA."
@@ -18,6 +18,9 @@ sources:
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
   - ../../sources/repos/paper_sa_2510_19430_gigabrain_0_a_world_model_powered_vision_languag.md
+  - ../../sources/repos/giga-brain-0.md
+original:
+  - ../../sources/papers/sun_awesome_wm_2510_19430_gigabrain-0-a-world-model-powered-vision.md
 ---
 
 # GigaBrain-0
@@ -106,10 +109,43 @@ World model-powered VLA.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 训练调用者
+  participant T as scripts/train.py
+  participant E as 环境准备
+  participant G as giga_train
+  U->>T: 传入配置
+  T->>E: 解析依赖并配置环境
+  T->>G: 调用 launch_from_config
+  G->>T: 返回训练任务结果
+```
+
+图覆盖 GigaBrain-0 公开训练包装器。运行依赖配置中指定的模型、数据及训练组件。
+
+> 核对依据（2026-12-07）：[`open-gigaai/giga-brain-0@5f450a9d`](https://github.com/open-gigaai/giga-brain-0/tree/5f450a9d3368876ddb6e4b5bd7134afba1801fb9) 的 [`scripts/train.py`](https://github.com/open-gigaai/giga-brain-0/blob/5f450a9d3368876ddb6e4b5bd7134afba1801fb9/scripts/train.py)。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+### 原文核对
+
+Jetson AGX Orin 上 Small 402M 与 π0 3.2B 在同一 G1 清桌测试均为 80%，前者 0.13 秒、1.9 GB，后者 1.28 秒、17.5 GB。泛化实验分别改变服装外观、摆放或视点。
+
+上述时延专属 Small 与该硬件。正文给出五类生成数据思路，但把完整世界模型训练配置留给 GigaWorld 的独立报告。
+
+## 工程实践
+
+准备训练包装器的外部依赖与数据配置。用同一任务拆分比较视频建模和 VLA 动作结果。
+
+## 局限
+
+多来源数据的增益取决于数据覆盖和动作接口。扩展到新硬件时需单独检查控制频率。
 
 ## 关联页面
 
@@ -118,6 +154,8 @@ World model-powered VLA.
 - 方法/任务：[generative-world-models.md](../methods/generative-world-models.md)、[manipulation.md](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [可核查的官方代码归档](../../sources/repos/giga-brain-0.md)
 
 - [GigaBrain-0 源码归档](../../sources/repos/paper_sa_2510_19430_gigabrain_0_a_world_model_powered_vision_languag.md)（<https://github.com/open-gigaai/giga-brain-0>）
 

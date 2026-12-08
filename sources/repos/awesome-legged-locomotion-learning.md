@@ -12,6 +12,8 @@
 - **一句话说明：** 腿足 locomotion learning 的策展清单：机器人模型表、仿真/训练代码、Survey、技术博客与按年份/会议整理的论文索引。
 - **开源状态：** **已开源**（Markdown 列表；无运行时代码）
 - **沉淀到 wiki：** [awesome-legged-locomotion-learning](../../wiki/entities/awesome-legged-locomotion-learning.md)
+- **核对范围：** 2026-12-07，官方策展 README 的机器人、代码、综述、技术博客和年代论文分区。
+- **通读：** 已完成
 
 ## 步骤 2.5：源码开放核查
 
@@ -36,3 +38,10 @@
 - [locomotion](../../wiki/tasks/locomotion.md)
 - [awesome-robot-descriptions](../../wiki/entities/awesome-robot-descriptions.md) — 模型表交叉
 - [awesome-legged-robot-learning-clearlab](../../wiki/entities/awesome-legged-robot-learning-clearlab.md) — 论文向姊妹清单
+
+## 本批核对
+
+该列表适合作为研究入口，训练及运行细节由各作者仓提供。
+
+- [gaiyi7788/awesome-legged-locomotion-learning，提交 daff5248](https://github.com/gaiyi7788/awesome-legged-locomotion-learning/tree/daff5248dcd12da4c6ad2e7750ab26ebbe14f416)
+- [README.md](https://github.com/gaiyi7788/awesome-legged-locomotion-learning/blob/daff5248dcd12da4c6ad2e7750ab26ebbe14f416/README.md)

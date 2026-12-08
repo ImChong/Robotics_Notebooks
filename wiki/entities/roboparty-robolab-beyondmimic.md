@@ -6,7 +6,7 @@ code_scope: robolab/tasks/manager_based/beyondmimic
 project_distinction: "RP1 总览 README 的 Demo 表把 BeyondMimic 列为独立子项目：它由 MotionCommand（单段参考动作 + 失败 bin 自适应采样）、锚点/关键体误差奖励、锚点偏差终止与 .npz 动作格式构成，任务 ID 为 RP1-BeyondMimic、RPO-BeyondMimic、RPO-Getup-Mimic，与同仓 AMP（判别器风格奖励）和 Parkour（深度 + 地形）在 MDP 与数据格式上互不共享。"
 tags: [humanoid, motion-tracking, beyondmimic, imitation-learning, isaac-lab, rsl-rl, open-source, roboparty]
 status: complete
-updated: 2026-10-27
+updated: 2026-12-07
 related:
   - ./roboparty-rp1.md
   - ./roboparty.md
@@ -23,9 +23,13 @@ related:
 sources:
   - ../../sources/repos/roboparty_robolab.md
 summary: "robolab 的 BeyondMimic 任务：在 Isaac Lab 里以 PPO 逐帧跟踪 .npz 参考动作，RP1-BeyondMimic 用 14 个跟踪体、腰部 waist_yaw_link 作锚点，actor 只看到本体感知 + 命令的 student 观测，critic 额外拿到未来关节误差预览与锚点/体位姿；另有 RPO 的 BeyondMimic 与 Getup-Mimic 起身任务。"
+original:
+  - ../../sources/repos/roboparty_robolab.md
 ---
 
 # robolab · BeyondMimic（RP1 / RPO 参考动作跟踪）
+
+## 一句话定义
 
 **一句话定义：** `Roboparty/robolab` 中 `robolab/tasks/manager_based/beyondmimic` 这组 Isaac Lab 任务，按 [BeyondMimic](../methods/beyondmimic.md) 的思路训练 RP1/RPO 人形逐帧跟踪一段 `.npz` 参考动作（舞蹈、挥手、起身等），不依赖判别器。
 
@@ -95,6 +99,26 @@ flowchart LR
 
 `RPO-Getup-Mimic` 把 `motion_body_pos` 权重提到 2.0，并新增 `stand_still_after_motion`（−0.2，仅动作结束后生效、按重力投影缩放），推送间隔 0–5 s；文件名读作“仰卧到俯卧”的起身序列（**据文件名推测**，未核对动作内容）。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 训练调用者
+  participant T as RSL-RL train.py
+  participant B as BeyondMimic 任务注册
+  participant E as 向量环境
+  participant R as 训练 runner
+  U->>T: 选择 RPO-BeyondMimic
+  T->>B: 解析跟踪任务与 agent 配置
+  T->>E: 创建运动跟踪环境
+  T->>R: 启动该任务的策略学习
+```
+
+图覆盖 BeyondMimic 的任务注册与训练入口。动作资源和机器人变体随任务配置选择。
+
+> 核对依据（2026-12-07）：[`Roboparty/robolab@3b165768`](https://github.com/Roboparty/robolab/tree/3b16576801d0aa0529e79a29cf2c9a72b3e03c76) 的 [`scripts/rsl_rl/train.py`](https://github.com/Roboparty/robolab/blob/3b16576801d0aa0529e79a29cf2c9a72b3e03c76/scripts/rsl_rl/train.py)、[`robolab/tasks/manager_based/beyondmimic/__init__.py`](https://github.com/Roboparty/robolab/blob/3b16576801d0aa0529e79a29cf2c9a72b3e03c76/robolab/tasks/manager_based/beyondmimic/__init__.py)。
+
 ## 工程实践
 
 **开源状态核查（2026-10-27）：** 已开源，示例动作（`.npz`）随仓库提供；机器人资产在未初始化的子模块里，需自行拉取；仓库无 README（[归档](../../sources/repos/roboparty_robolab.md)）。
@@ -105,8 +129,8 @@ python scripts/tools/hhtools/convert_motion.py --robot rp1 \
   -f <hhtools_export.csv> -o data/motions/rp1_bm/<name>.npz
 
 # 训练 / 回放（--task 之外的参数由 Isaac Lab 入口解析，未在本次核查中运行）
-python scripts/rsl_rl/train.py --task RP1-BeyondMimic
-python scripts/rsl_rl/play.py  --task RP1-BeyondMimic
+python scripts/rsl_rl/train.py --task RP1_24DoF-BeyondMimic
+python scripts/rsl_rl/play.py  --task RP1_24DoF-BeyondMimic
 ```
 
 - 换动作时同时检查：`commands.motion.motion_file`、`body_names`（须是转换时使用的机器人体）、`anchor_body_name` 与 `quaternion_order`。

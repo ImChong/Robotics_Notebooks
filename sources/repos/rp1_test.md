@@ -10,6 +10,8 @@
 - **一句话说明：** 手臂 / 胸腔 / 腿部负载三个台架的机械资料、控制柜参考架构，配 React + FastAPI + PostgreSQL 可靠性平台、PySide6 PLC/CAN 上位机，及 18 项整机可靠性测试方法草案。
 - **沉淀到 wiki：** 是（[`wiki/entities/rp1-test.md`](../../wiki/entities/rp1-test.md)）
 - **上级目录：** [RP1 总览仓库归档](roboparty_rp1.md)
+- **核对范围：** 2026-12-07，官方 README 的测试台、HMI、软件启动、方法和档案入口。
+- **通读：** 已完成
 
 ## 开源状态
 
@@ -33,3 +35,10 @@
 
 - [wiki/entities/rp1-test.md](../../wiki/entities/rp1-test.md)
 - 关联：[roboparty-rp1](../../wiki/entities/roboparty-rp1.md)、[romomo](../../wiki/entities/romomo.md)、[humanoid-testing-workflow](../../wiki/concepts/humanoid-testing-workflow.md)
+
+## 本批核对
+
+React 台账、PySide6 HMI 与 FastAPI 服务分担不同职责。平台有本地归档和 HMI mock，实机测试方法另列。
+
+- [Roboparty/rp1_test，提交 3eacb00c](https://github.com/Roboparty/rp1_test/tree/3eacb00caf1fb48421064cd7e658685676c0e4fd)
+- [README.md](https://github.com/Roboparty/rp1_test/blob/3eacb00caf1fb48421064cd7e658685676c0e4fd/README.md)

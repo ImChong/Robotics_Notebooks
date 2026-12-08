@@ -13,7 +13,7 @@ tags:
   - limx
   - sdu
 status: complete
-updated: 2026-11-22
+updated: 2026-12-07
 arxiv: "2605.14417"
 code: https://github.com/Hxxxz0/DAJI
 related:
@@ -29,6 +29,8 @@ sources:
   - ../../sources/repos/hxxxz0_daji.md
   - ../../sources/blogs/wechat_embodied_ai_lab_daji_semantic_body_interface.md
 summary: "DAJI（arXiv:2605.14417）：用预期关节意图作语言条件人形的可部署中间接口——DAJI-Flow 自回归生成低频意图片段，DAJI-Act 结合本体感知解码高频动作；相对参考轨迹追踪，强调动作出现前的支撑切换与平衡准备，长程流式消融显示未来信息对闭环成功率至关重要。"
+original:
+  - ../../sources/papers/daji_arxiv_2605_14417.md
 ---
 
 # DAJI（预期关节意图 · 语言条件人形控制）
@@ -111,11 +113,27 @@ flowchart LR
 - 边界：开放场景的地形、碰撞、人机交互与失败恢复超出单一意图表示能承担的范围。
 - 与 [Teleoperation](../tasks/teleoperation.md) 页的 OmniH2O 同属「身体接口」争夺线，但 DAJI 只押 **语言流式 + 预期意图** 这一格；相对 TextOp / MotionStreamer，它比的是闭环可部署性而非单段 kinematic 质量。
 
+## 源码运行时序图
+
+**不适用**。作者仓库只有论文与发布声明，代码仍标为将发布。
+
+> 核对依据（2026-12-07）：[`Hxxxz0/DAJI@f8077347`](https://github.com/Hxxxz0/DAJI/tree/f80773472838527a285276c2481da3e82286e2da) 的 [`README.md`](https://github.com/Hxxxz0/DAJI/blob/f80773472838527a285276c2481da3e82286e2da/README.md)。
+
 ## 常见误区或局限
 
 - **误区：** 把 DAJI 仅当作「更好的 Text-to-Motion」；其核心主张是 **控制接口与闭环可部署性**，而非单段 kinematic 质量。
 - **误区：** 认为语言模型足够强后身体会自然跟上；人形 **没有重置键**，前一步状态差会拖累后续片段。
 - **局限：** 开放场景中的地形、碰撞、人机交互与失败恢复仍超出单一意图表示；与 [世界模型训练闭环](../overview/robot-world-models-training-loop-taxonomy.md) 路线可互补但不同层。
+
+### 原文核对
+
+HumanML3D 仿真导出成功率为 94.42%，文案对齐指标只统计导出成功的轨迹。BABEL 转场指标以切换点前后各 15 帧计算，不能直接和子序列指标相互替代。
+
+量化数据来自仿真及受控运动验证，实机为定性演示。正文与附录均未报告完整多随机种子误差或对物体的操作结果。
+
+## 工程实践
+
+分别核对单指令与流式指令结果。对流式任务检查运动片段切换时的跟踪及连续性。
 
 ## 关联页面
 

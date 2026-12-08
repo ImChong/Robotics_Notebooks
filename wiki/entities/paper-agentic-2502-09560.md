@@ -8,12 +8,14 @@ tags:
 - embodied-ai
 - evaluation
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-07
 project_id: agentic-2502-09560
 arxiv: '2502.09560'
 project_page: https://embodiedbench.github.io
 sources:
-- ../../sources/repos/awesome-agentic-robots-survey-index.md
+  - ../../sources/papers/arxiv_2502_09560.md
+  - ../../sources/repos/embodiedbench-embodiedbench.md
+  - ../../sources/repos/awesome-agentic-robots-survey-index.md
 related:
 - ./paper-towards-agentic-robots-survey.md
 - ../overview/awesome-agentic-robots-node-index.md
@@ -23,6 +25,8 @@ related:
 - ../tasks/vision-language-navigation.md
 - ./paper-agentic-2411-00081.md
 summary: EmbodiedBench（ICML 2025，UIUC/西北大学/多伦多大学/TTIC）是面向视觉驱动 MLLM 具身智能体的综合评测基准，涵盖 4 个分层动作环境（EB-ALFRED、EB-Habitat、EB-Navigation、EB-Manipulation）共 1,128 项任务与 6 大能力子集，并配套统一多步规划框架系统评测了 24 个闭源与开源 MLLM，揭示当前模型擅长高层分解却在低层 6-DoF 操作上严重受挫（最优 GPT-4o 仅 28.9%）。
+original:
+  - ../../sources/papers/arxiv_2502_09560.md
 ---
 
 # EmbodiedBench: Comprehensive Benchmarking Multi-modal Large Language Models for Vision-Driven Embodied Agents
@@ -62,7 +66,7 @@ EmbodiedBench 是一个面向多模态大语言模型（MLLM）视觉驱动具�
 2. **构建 6 维能力定向（Capability-Oriented）诊断切片**：不再只给单一总分，而是将每个环境拆分为 **Base（基础）**、**Common Sense（常识间接指代）**、**Complex Instruction（长上下文/条件干扰）**、**Spatial Awareness（空间相对位置）**、**Visual Appearance（颜色/形状外观）** 和 **Long Horizon（长时程规划）** 六个子集，精准暴露模型在具体能力轴上的短板。
 3. **提供可直接复用的 MLLM 具身工程设计准则**：通过对 24 个前沿模型（8 闭源 + 16 开源 7B–90B）及分辨率、检测框、多步/多视角图像、Visual ICL 等消融，系统总结出结构化 JSON 多步规划（省 50%–80% API 调用）、`500×500` 中等分辨率优于极高分辨率、Visual ICL 暴涨 16.7%、以及当前 MLLM 普遍不擅长多帧/多视角融合等反直觉工程结论。
 
-## 核心方法
+## 核心原理
 
 EmbodiedBench 由“四环境分级测试套件”与“统一视觉驱动智能体流水线”组成：
 
@@ -135,6 +139,25 @@ flowchart TD
 | 细粒度能力评估 | 无能力轴切片（仅总分，746 任务） | 有细粒度指标但无视觉输入 | 有能力维度但侧重 VLA | **6 大能力子集（Base/Common/Complex/Spatial/Visual/Long），1,128 任务** |
 | 智能体工程消融 | 未系统验证视觉输入要素 | 聚焦接口形式化 | 聚焦动作模型训练 | **系统评测分辨率、检测框、多帧/多视角、Visual ICL 与反馈** |
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 评测调用者
+  participant H as Hydra main
+  participant D as get_evaluator
+  participant E as 环境 evaluator
+  U->>H: 提供环境与模型配置
+  H->>D: 按环境名定位评测类
+  D->>H: 返回 evaluator 类型
+  H->>E: 初始化并运行评测
+```
+
+图选用 EmbodiedBench 官方 Hydra 评测分派器。同一入口按环境名配置 evaluator。
+
+> 核对依据（2026-12-07）：[`EmbodiedBench/EmbodiedBench@9be4e980`](https://github.com/EmbodiedBench/EmbodiedBench/tree/9be4e980e9cd6bcb38373cd4aab7c32724bdd401) 的 [`embodiedbench/main.py`](https://github.com/EmbodiedBench/EmbodiedBench/blob/9be4e980e9cd6bcb38373cd4aab7c32724bdd401/embodiedbench/main.py)。
+
 ## 常见误区或局限
 
 1. **纯仿真评测，尚未在真机硬件上验证闭环效果**：四个环境均运行于理想或半理想仿真器（AI2-THOR、Habitat 2.0、CoppeliaSim），且 `EB-Manipulation` 借助了 YOLO 检测框、3D 离散坐标输入以及 ABS EE 运动规划器简化底层控制，真机部署仍需面对传感器噪声与动力学误差。
@@ -151,6 +174,20 @@ flowchart TD
 3. **谨慎堆叠多帧历史图、高分辨率或全屏检测框**：实证表明 `500×500` 中等分辨率、精简单目标提示框及少量图文并茂的 **Visual ICL（+16.7%）** 远比强行塞入多步历史帧或双视角图像更契合现有 MLLM 能力。
 4. **“高层 MLLM 规划 + 专业低层 3D 策略/VLA”仍是当前务实路线**：在 MLLM 自身突破低层空间精度与多帧时序融合之前，直接用其输出 7-DoF 末端动作尚难堪大用，结合分层动作接口或专用运动策略更为可靠。
 
+### 原文核对
+
+附录 Table 10 中 GPT-4o 的导航平均成绩有对话历史为 57.7%，移除后为 45.3%，长程切片为 55.0% 对 15.0%。Table 9 的单目标框提高导航成绩，默认导航仍无框。
+
+操作默认提供物体框和离散 3D 位置，且下层由仿真器规划，成绩只反映此接口。附录 C.3 概述写七种动作，实际提示按 0–7 列八种，另有示例的完成指令。
+
+## 工程实践
+
+固定任务拆分、视图和动作空间。导航和操作分别汇报，并保留评估配置。
+
+## 推荐继续阅读
+
+- [EmbodiedBench 官方评测配置](https://github.com/EmbodiedBench/EmbodiedBench)。
+
 ## 关联页面
 
 - [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)
@@ -165,6 +202,10 @@ flowchart TD
 - [具身智能体评测方法](../methods/embodied-agent-benchmarking.md)：对照任务设置、接口与评估指标。
 
 ## 参考来源
+
+- [可核查的官方代码归档](../../sources/repos/embodiedbench-embodiedbench.md)
+
+- [论文原文归档](../../sources/papers/arxiv_2502_09560.md)
 
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2502.09560v3 论文页面](https://arxiv.org/abs/2502.09560)（[PDF 原文](https://arxiv.org/pdf/2502.09560)）

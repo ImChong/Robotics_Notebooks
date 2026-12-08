@@ -10,6 +10,8 @@
 - **一句话说明：** RP1.3.4 整机的 SolidWorks/Parasolid 机械模型、CNC / 3D 打印 / 橡胶制造图、14 种 PCB 生产资料、42 种线束图纸与两种配置整机 BOM。
 - **沉淀到 wiki：** 是（[`wiki/entities/rp1-hardware.md`](../../wiki/entities/rp1-hardware.md)）
 - **上级目录：** [RP1 总览仓库归档](roboparty_rp1.md)
+- **核对范围：** 2026-12-07，官方 README 的机械、PCB、线束、BOM 配置、下载和分层许可。
+- **通读：** 已完成
 
 ## 开源状态
 
@@ -32,3 +34,10 @@
 
 - [wiki/entities/rp1-hardware.md](../../wiki/entities/rp1-hardware.md)
 - 关联：[roboparty-rp1](../../wiki/entities/roboparty-rp1.md)、[romomo](../../wiki/entities/romomo.md)、[rp1-test](../../wiki/entities/rp1-test.md)
+
+## 本批核对
+
+制造文件区分五自由度和七自由度配置，机械设计、电子制造和线束规格分别归档。
+
+- [Roboparty/rp1_hardware，提交 471bebd1](https://github.com/Roboparty/rp1_hardware/tree/471bebd15e3a905ee0366887d8371247b4dcb572)
+- [README.md](https://github.com/Roboparty/rp1_hardware/blob/471bebd15e3a905ee0366887d8371247b4dcb572/README.md)

@@ -2,7 +2,7 @@
 type: entity
 tags: [entity, asr, voice-input, desktop-productivity, tauri, llm-agents, open-source]
 status: complete
-updated: 2026-09-12
+updated: 2026-12-07
 related:
   - ../methods/humanoid-voice-interaction.md
   - ../queries/humanoid-voice-interaction-pipeline.md
@@ -13,6 +13,8 @@ sources:
   - ../../sources/sites/openless.md
   - ../../sources/repos/openless.md
 summary: "OpenLess（Open-Less/openless）：开源跨平台桌面语音输入——按住热键说话，ASR + LLM 润色后流式插入任意光标；主打 AI-Prompt 结构化模式，本地优先、自带云凭证，对标 Typeless / Wispr Flow。"
+original:
+  - ../../sources/repos/openless.md
 ---
 
 # OpenLess
@@ -39,7 +41,7 @@ summary: "OpenLess（Open-Less/openless）：开源跨平台桌面语音输入�
 - **ASR 管线参照：** 云 ASR（火山、讯飞、百炼、OpenAI 兼容等）+ 可选本地 Qwen3-ASR；与 [人形智能语音交互](../methods/humanoid-voice-interaction.md) 中 **桌面侧 ASR 选型** 可对照，但 **不做唤醒→技能→TTS 机器人闭环**。
 - **与 OpenClaw 边界清晰：** [OpenClaw](./openclaw.md) 是 **个人 AI 助手 / 技能路由控制平面**；OpenLess **只整理文本并插入光标**，不执行任务、不积累对话上下文。
 
-## 核心结构/机制
+## 核心原理
 
 ```mermaid
 flowchart LR
@@ -60,6 +62,26 @@ flowchart LR
 | **Style Pack** | 可切换系统提示；应用内市场安装社区包 |
 | **词典** | 用户纠错可一键入库；注入 ASR hotwords 与润色语义提示 |
 | **凭证** | OS 密钥库；明文 JSON 仅作迁移源 |
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 桌面进程
+  participant R as Tauri run
+  participant B as Tauri Builder
+  participant F as React main.tsx
+  participant A as App
+  U->>R: 进入桌面宿主
+  R->>B: 注册插件和 invoke 处理器
+  B->>F: 加载桌面前端
+  F->>A: 挂载 React 界面
+```
+
+图覆盖 Tauri 桌面端启动和命令注册。语音识别的服务端实现与桌面启动分开。
+
+> 核对依据（2026-12-07）：[`Open-Less/openless@a57d6475`](https://github.com/Open-Less/openless/tree/a57d647562a36edc8568fb38f1624f6a270f09c7) 的 [`openless-all/app/src/main.tsx`](https://github.com/Open-Less/openless/blob/a57d647562a36edc8568fb38f1624f6a270f09c7/openless-all/app/src/main.tsx)、[`openless-all/app/src-tauri/src/lib.rs`](https://github.com/Open-Less/openless/blob/a57d647562a36edc8568fb38f1624f6a270f09c7/openless-all/app/src-tauri/src/lib.rs)。
 
 ## 工程实践
 

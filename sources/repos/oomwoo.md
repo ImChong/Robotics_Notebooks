@@ -19,6 +19,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，项目 README、架构说明及公开恢复模块入口。
+- **通读：** 已完成
+
 ## 为什么值得保留
 
 - 把 **消费级扫地机形态** 接到 **ROS 2 + Nav2 + slam_toolbox** 教学/DIY 主线，是室内 AMR 栈的可动手整机入口。
@@ -71,3 +74,10 @@
 - [导航·SLAM·自动驾驶栈总览](../../wiki/overview/navigation-slam-autonomy-stack.md)
 - [ROS 2 基础](../../wiki/concepts/ros2-basics.md)
 - [MuSHR](../../wiki/entities/mushr.md)（同属低成本 ROS 移动平台对照）
+
+## 本批核对
+
+架构按可替换的 ROS 2 组件分层并有仿真配置。恢复节点是公开仓中的独立贡献，底盘与部署包另仓维护。
+
+- [makerspet/oomwoo，提交 3d3b5764](https://github.com/makerspet/oomwoo/tree/3d3b57647c4e1cefd858c2128c0f4cbf14e88c70)
+- [README.md](https://github.com/makerspet/oomwoo/blob/3d3b57647c4e1cefd858c2128c0f4cbf14e88c70/README.md)

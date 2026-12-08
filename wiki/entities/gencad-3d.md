@@ -15,7 +15,7 @@ tags:
 status: complete
 arxiv: "2509.15246"
 date: 2026-05-21
-updated: 2026-11-22
+updated: 2026-12-07
 related:
   - ./gencad.md
   - ../concepts/text-to-cad.md
@@ -26,6 +26,8 @@ sources:
   - ../../sources/sites/gencad3d-github-io.md
   - ../../sources/repos/yunomi-git-gencad-3d.md
 summary: "GenCAD-3D（arXiv:2509.15246）：对比学习对齐点云/网格与 CAD 潜空间，条件潜扩散生成 CAD program；SynthBal 缓解 DeepCAD 复杂度长尾；发布多模态数据集、HF 权重与 51 件激光扫描真值子集。"
+original:
+  - ../../sources/papers/gencad3d_arxiv_2509_15246.md
 ---
 
 # GenCAD-3D（Multimodal Geometry → CAD Program）
@@ -53,7 +55,7 @@ summary: "GenCAD-3D（arXiv:2509.15246）：对比学习对齐点云/网格与 C
 - **数据瓶颈显性化：** DeepCAD 等库 **简单形状占主导**，平均指标掩盖 **长序列** 失败；**SynthBal** 针对 **序列长度分布** 增广，论文报告 **无效 CAD 率** 与 **高复杂度 Chamfer** 显著改善。
 - **机器人硬件链：** 自定义夹具/支架常经历 **扫描或网格 → CAD → STEP → 加工/仿真**；本工作与 [文字生成 CAD](../concepts/text-to-cad.md) 的 **LLM+脚本** 路线互补，偏 **学习式几何反演**。
 
-## 核心结构
+## 核心原理
 
 | 模块 | 作用 |
 |------|------|
@@ -88,11 +90,36 @@ flowchart TB
 
 - **重定向就绪度（资产层面）：** 输出参数化 CAD 命令序列，可导出 STEP/STL 等网格，便于下游 CAD 编辑与仿真导入适配；非机器人动作数据，无运动重定向语境。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 命令行
+  participant T as train_model
+  participant D as get_dataloader
+  participant M as VanillaCADTransformer
+  participant R as TrainerEncoderDecoder
+  U->>T: 传入实验名与训练参数
+  T->>D: 构建训练和验证迭代器
+  T->>M: 按 ConfigAE 初始化模型
+  T->>R: 传入 CADLoss、Adam 和可选预训练权重
+  R->>D: 消费训练与验证数据
+```
+
+图选用 CAD 自编码器训练入口。条件扩散由独立入口启动，消费预训练阶段产物。
+
+> 核对依据（2026-12-07）：[`yunomi-git/GenCAD-3D@50bf5133`](https://github.com/yunomi-git/GenCAD-3D/tree/50bf5133c5f895b183fed8dac1df43aa7c1aab1f) 的 [`autoencoder/gencad/train_gencad.py`](https://github.com/yunomi-git/GenCAD-3D/blob/50bf5133c5f895b183fed8dac1df43aa7c1aab1f/autoencoder/gencad/train_gencad.py)、[`diffusion/train_cond_diffusion.py`](https://github.com/yunomi-git/GenCAD-3D/blob/50bf5133c5f895b183fed8dac1df43aa7c1aab1f/diffusion/train_cond_diffusion.py)。
+
 ## 常见误区或局限
 
 - **误区：** 认为 **SynthBal** 可替代 **真实扫描域适应**；论文仍强调 **GenCAD3D_Scans** 对 **激光扫描伪影** 的必要性。
 - **误区：** 把 **sketch-and-extrude** 实验覆盖等同于 **全工业特征库**；fillet/revolve 等需扩展命令词表与数据。
 - **局限：** 训练与数据体量对大；mesh 编码器收益依赖 **网格质量**；下游 **Onshape** 导出绑定特定 SaaS 工作流。
+
+## 工程实践
+
+分别保存 CAD 数据切分、自编码器快照及扩散条件配置，便于确认图像输入、潜表示和 CAD 输出各阶段的差异。
 
 ## 关联页面
 

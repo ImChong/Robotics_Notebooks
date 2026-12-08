@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 arxiv: "2505.04999"
 venue: "IEEE/RSJ International Conference on Intelligent Robots and Systems 2026 (arXiv"
 summary: "CLAM learns continuous action codes from robot observation transitions, grounds them with limited action-labeled data, then imitates expert videos in that latent space. Deployment uses a policy and action decoder; future"
@@ -17,6 +17,9 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_2505_04999_clam-continuous-latent-action-models-for.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+  - ../../sources/repos/clamrobot-clam-code.md
+original:
+  - ../../sources/papers/rcl_awesome_wam_2505_04999_clam-continuous-latent-action-models-for.md
 ---
 
 # CLAM
@@ -98,10 +101,41 @@ CLAM learns continuous action codes from robot observation transitions, grounds 
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 训练调用者
+  participant M as clam main.py
+  participant H as Hydra
+  participant T as trainer_to_cls
+  U->>M: 传入学习配置与环境名
+  M->>H: 解析训练参数及覆盖项
+  M->>T: 按配置选择训练器
+  M->>T: 构造训练器并调用 train
+```
+
+图选用作者发布的 CLAM Hydra 训练入口。行为克隆和联合动作解码使用不同配置。
+
+> 核对依据（2026-12-07）：[`clamrobot/clam_code@1b2a462f`](https://github.com/clamrobot/clam_code/tree/1b2a462f98fda880d689d7e018d9fa2f2f840f4f) 的 [`README.md`](https://github.com/clamrobot/clam_code/blob/1b2a462f98fda880d689d7e018d9fa2f2f840f4f/README.md)、[`clam/main.py`](https://github.com/clamrobot/clam_code/blob/1b2a462f98fda880d689d7e018d9fa2f2f840f4f/clam/main.py)。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 原文中的评测结果
+
+论文 v2 把无标签视频、带动作标签的 play 数据、去除动作标签的专家示范分开。MetaWorld 消融由离散潜动作的 16% 到连续潜动作的 23%，再加联合动作解码训练达到 74%。实机 WidowX 的四个任务采用成功或部分成功的计分规则，和仿真任务成功率应分别解读。
+
+## 工程实践
+
+对齐帧步长及动作解码数据，分别记录无动作标签机器人视频和有动作标签的 play 数据所用的样本。
+
+## 局限
+
+论文实验在同一机器人具身内移除专家轨迹的动作标签。人类视频或跨具身迁移属于后续研究问题。
 
 ## 关联页面
 
@@ -110,6 +144,8 @@ CLAM learns continuous action codes from robot observation transitions, grounds 
 - 方法/任务：[generative-world-models.md](../methods/generative-world-models.md)、[manipulation.md](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [可核查的官方代码归档](../../sources/repos/clamrobot-clam-code.md)
 
 - [`sources/papers/rcl_awesome_wam_2505_04999_clam-continuous-latent-action-models-for.md`](../../sources/papers/rcl_awesome_wam_2505_04999_clam-continuous-latent-action-models-for.md) — 本条目策展摘录
 - [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — 列表总表

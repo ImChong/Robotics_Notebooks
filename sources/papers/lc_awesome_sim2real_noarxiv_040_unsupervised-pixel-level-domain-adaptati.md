@@ -15,6 +15,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，通读 arXiv:1612.05424v2 正文与文末补充材料 A–D，含 MNIST-M、USPS、LineMod 架构与 Tables 1–6。
+- **通读：** 已完成
+
 ## 开源边界（步骤 2.5）
 
 | 已发布 | 备注 |
@@ -26,3 +29,12 @@
 
 - 实体页：[`wiki/entities/paper-as-040-unsupervised-pixel-level-domain-adaptation-with.md`](../../wiki/entities/paper-as-040-unsupervised-pixel-level-domain-adaptation-with.md)
 - 列表实体：[`wiki/entities/awesome-sim2real.md`](../../wiki/entities/awesome-sim2real.md)
+
+## 本批核对
+
+- **机制**　生成器以源图和噪声生成目标风格图，判别器使用无标签目标图；任务监督依赖源标签，LineMod 的掩码内容损失保留前景语义。补充材料列出各数据集训练权重，USPS 和 MNIST-M 不使用相似性损失。
+- **评测**　合成裁剪 LineMod 到真实裁剪 LineMod 的 PixelDA 分类 99.98%，平均角误差 23.5°，纯目标监督角误差 6.47°。只用六类来训练生成器时，五类未见对象测试分类 98.98%，但分类器用完整源域生成数据来训练。
+- **适用范围**　Table 5 的内容约束降低了分类方差，角度误差方差在对应两组由 3.24 变为 6.97。附录的 K80 单例 30 ms 只测像素域转换。
+
+- [论文页面](https://arxiv.org/abs/1612.05424v2)
+- [论文 PDF](https://arxiv.org/pdf/1612.05424v2)

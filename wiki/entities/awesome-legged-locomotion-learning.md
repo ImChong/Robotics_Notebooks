@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-list, locomotion, legged-robots, reinforcement-learning, sim2real, urdf]
 status: complete
-updated: 2026-09-19
+updated: 2026-12-07
 related:
   - ../tasks/locomotion.md
   - ./awesome-robot-descriptions.md
@@ -13,6 +13,8 @@ related:
 sources:
   - ../../sources/repos/awesome-legged-locomotion-learning.md
 summary: "gaiyi7788 维护的腿足 locomotion learning 策展清单：机器人模型表、训练代码、Survey 与按会议分组的论文索引（~487 stars）。"
+original:
+  - ../../sources/repos/awesome-legged-locomotion-learning.md
 ---
 
 # awesome-legged-locomotion-learning
@@ -40,7 +42,7 @@ summary: "gaiyi7788 维护的腿足 locomotion learning 策展清单：机器人
 - **中文社区友好：** Technical blog 含 Isaac Gym 等中文长文，降低国内读者检索成本。
 - **与 ClearLab 清单分工：** 本列表偏 **历史广度 + 模型/代码**；[Awesome-Legged-Robot-Learning（SUSTech）](./awesome-legged-robot-learning-clearlab.md) 偏 **2024–2025 人形/WBC 前沿 arXiv**。
 
-## 核心结构
+## 核心原理
 
 | 分区 | 用途 |
 |------|------|
@@ -62,11 +64,21 @@ flowchart LR
   Rel["Related awesome-lists（与 ClearLab 清单互补）"] --> Path
 ```
 
+## 源码运行时序图
+
+**不适用**。该仓库维护腿式移动学习文献和项目入口，运行代码应在相应项目中定位。
+
+> 核对依据（2026-12-07）：[`gaiyi7788/awesome-legged-locomotion-learning@daff5248`](https://github.com/gaiyi7788/awesome-legged-locomotion-learning/tree/daff5248dcd12da4c6ad2e7750ab26ebbe14f416) 的 [`README.md`](https://github.com/gaiyi7788/awesome-legged-locomotion-learning/blob/daff5248dcd12da4c6ad2e7750ab26ebbe14f416/README.md)。
+
 ## 局限与使用注意
 
 - **维护节奏个人化：** 维护者自述逐步更新；2023 后 arXiv 需与 [ClearLab 清单](./awesome-legged-robot-learning-clearlab.md) 或 [awesome-humanoid-robot-learning](https://github.com/YanjieZe/awesome-humanoid-robot-learning) 交叉核对。
 - **非运行时代码：** 列表本身不可 `pip install`；复现须跟链到具体项目页核权重/环境。
 - **许可证未统一 SPDX：** 表内模型 License 各异，商用前逐条读上游。
+
+## 工程实践
+
+按机型、地形和学习方法筛选条目，然后回到对应原文和实现核查输入、奖励与评测配置。
 
 ## 关联页面
 

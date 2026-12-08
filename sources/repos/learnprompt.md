@@ -12,6 +12,8 @@
 - **一句话说明：** GitHub 组织默认 Profile README 兼新版 AI Practice Wiki 项目仓：从早期 AIGC 工具课升级为 **真实任务驱动** 的中文教程（Claude Code、Codex、Agent Harness、Skills、Loop、Obsidian、Hermes/OpenClaw），并索引鲁班/庖丁/蔡伦等 **班门家族** skills 与 Carl Skills 工作流仓。
 - **为什么值得保留：** 与本站 [Karpathy LLM Wiki 模式](../../wiki/concepts/llm-wiki-karpathy.md) 及 [ingest 规范](../../schema/ingest-workflow.md) 同向 — 强调 **任务卡、验收、把踩坑写进规则/Skill**；中文路径覆盖本库维护者常用的 Cloud Agent / skills 生态；OpenClaw/Hermes 教程可补 [openclaw 实体页](../../wiki/entities/openclaw.md) 文档侧链。
 - **沉淀到 wiki：** 是 → [`wiki/entities/learnprompt.md`](../../wiki/entities/learnprompt.md)
+- **核对范围：** 2026-12-07，README 的学习资料定位、试验方向、历史保留和参考入口，以及编排状态机示例。
+- **通读：** 已完成
 
 ## 开源状态
 
@@ -44,3 +46,10 @@
 | [mattpocock-skills.md](../../wiki/entities/mattpocock-skills.md) | 工程 skills 轻量对照 |
 | [nuwa-skill.md](../../wiki/entities/nuwa-skill.md) | 人物/方法论 skill 蒸馏对照 |
 | [andrej-karpathy.md](../../wiki/entities/andrej-karpathy.md) | 上游 andrej-karpathy-skills 人物源 |
+
+## 本批核对
+
+新版首页将教学内容、实验和具名技能分开。状态机例子以统一验收与重试预算区分正常收敛和人工接手。
+
+- [LearnPrompt/LearnPrompt，提交 33db714b](https://github.com/LearnPrompt/LearnPrompt/tree/33db714b1713e50e3a831b51d7f47fd4978a4a31)
+- [README.md](https://github.com/LearnPrompt/LearnPrompt/blob/33db714b1713e50e3a831b51d7f47fd4978a4a31/README.md)

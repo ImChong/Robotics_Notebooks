@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-touch, sun254667-touch]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 arxiv: "2602.06001"
 venue: "arXiv 2026"
 summary: "First multi-task visuo-tactile world model capturing physics of contact through touch reasoning; 33% better object permanence, 29% better compliance with laws of motion; zero-shot real-robot experiments achieve up to 35%"
@@ -17,6 +17,8 @@ sources:
   - ../../sources/papers/sun_awesome_touch_2602_06001_visuo-tactile-world-models-vt-wm.md
   - ../../sources/papers/sun_awesome_touch_catalog.md
   - ../../sources/repos/awesome-touch.md
+original:
+  - ../../sources/papers/sun_awesome_touch_2602_06001_visuo-tactile-world-models-vt-wm.md
 ---
 
 # Visuo-Tactile World Models (VT-WM)
@@ -97,10 +99,30 @@ First multi-task visuo-tactile world model capturing physics of contact through 
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
+## 源码运行时序图
+
+**待核对**。已定位模型论文，本次未能验证作者提供的视触 rollout 或策略训练代码。
+
+> 核对依据（2026-12-07）：<https://arxiv.org/abs/2602.06001>。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+### 原文核对
+
+附录 C 的按钮和记号笔是留出轨迹，形变可显示接触事件，精确接触位置仍有偏差。推果、擦布与堆叠的真机案例显示视触模型可减轻纯视觉 rollout 的接触遗漏。
+
+CEM 通常预测两秒，计算开销使控制采用分块开环。物体和场景固定，试验仅扰动初始机器人状态，尚无新材质物体和不同传感器泛化证据。
+
+## 工程实践
+
+对齐接触前后图像与触觉时间戳，分别评估各模态预测误差和下游任务表现。
+
+## 局限
+
+接触状态覆盖与标定影响跨设备迁移，清晰的预测图像不足以表征触觉准确率。
 
 ## 关联页面
 

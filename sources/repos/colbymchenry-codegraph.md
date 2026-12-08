@@ -14,6 +14,8 @@
 - **为什么值得保留：** CodeGraph 代表 coding agent 的一种代码库理解基础设施：先把仓库结构预索引为显式关系图，再让 agent 按问题检索代码和路径。它与本库已有的 [Graphify](../../wiki/entities/graphify.md) 和 [Understand Anything](../../wiki/entities/understand-anything.md) 同属代码知识图谱工具，但主路径更集中于 AST/静态关系、MCP 查询和自动同步。
 - **开源状态：** 已开源，仓库以 MIT 许可发布；项目页链接至官方仓库。
 - **沉淀到 wiki：** 是 → [`wiki/entities/codegraph.md`](../../wiki/entities/codegraph.md)
+- **核对范围：** 2026-12-07，官方 README 的项目初始化、索引、语言支持与命令行入口。
+- **通读：** 已完成
 
 ## README 要点（归纳）
 
@@ -29,3 +31,10 @@
 ## 对 wiki 的映射
 
 - 沉淀为 [`wiki/entities/codegraph.md`](../../wiki/entities/codegraph.md)，并与 [Graphify](../../wiki/entities/graphify.md)、[Understand Anything](../../wiki/entities/understand-anything.md) 对照。
+
+## 本批核对
+
+CLI 将索引绑定到工作区并用本地数据库服务结构查询；框架路由识别和查询能力依语言而异。
+
+- [colbymchenry/codegraph，提交 2571b3d1](https://github.com/colbymchenry/codegraph/tree/2571b3d11a82e945527ae2138d3f8ffa0cd89267)
+- [README.md](https://github.com/colbymchenry/codegraph/blob/2571b3d11a82e945527ae2138d3f8ffa0cd89267/README.md)

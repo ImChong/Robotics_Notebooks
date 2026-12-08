@@ -3,7 +3,7 @@
 type: entity
 tags: [repo, simulation, unreal-engine, photorealistic, embodied-ai, synthetic-data, computer-vision, nvidia]
 status: complete
-updated: 2026-06-21
+updated: 2026-12-07
 related:
   - ./unreal-engine-5.md
   - ./airsim.md
@@ -16,9 +16,13 @@ related:
 sources:
   - ../../sources/repos/spear-sim.md
 summary: "SPEAR 是把任意 Unreal Engine 项目变成 Python 可编程具身 AI 后端的仿真库：14K+ UE 反射 API、56 FPS 级 1080p 光真实感渲染与 Hypersim 级 GT 模态，并以 begin_frame/end_frame 事务在单帧内确定性执行控制—观测闭环。"
+original:
+  - ../../sources/repos/spear-sim.md
 ---
 
 # SPEAR（Photorealistic Embodied AI Simulator）
+
+## 一句话定义
 
 **SPEAR**（[spear-sim/spear](https://github.com/spear-sim/spear)）是面向 **光真实感具身 AI 与合成视觉** 的 **Unreal Engine 可编程仿真库**。它用 Python 经插件 **启动或连接** 任意 UE 应用，把 UE 反射系统可见的 C++ 面暴露为原生式 Python API，并提供高速相机传感器与丰富 ground-truth 图像模态。
 
@@ -71,6 +75,26 @@ flowchart LR
   MJ[MuJoCo 等外部物理] -.->|co-simulation 状态同步| UE
 ```
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as Python 示例
+  participant S as SPEAR Instance
+  participant G as Game World
+  participant B as BP_SphereAgent
+  U->>S: 加载用户配置并创建实例
+  S->>G: 获取仿真世界
+  U->>G: 加载蓝图类并生成 actor
+  G->>B: 发布帧内控制和读帧请求
+  B->>U: 返回采集数据
+```
+
+图选用 SPEAR 的 Simple Agent 示例。图像读取安排在 Unreal 帧边界内。
+
+> 核对依据（2026-12-07）：[`spear-sim/spear@bde2bcbf`](https://github.com/spear-sim/spear/tree/bde2bcbf59b4fca819d09d2794fff6d2443b78c7) 的 [`examples/control_simple_agent/run.py`](https://github.com/spear-sim/spear/blob/bde2bcbf59b4fca819d09d2794fff6d2443b78c7/examples/control_simple_agent/run.py)。
+
 ## 常见误区或局限
 
 - **误区：SPEAR = 又一个 legged_gym** — 官方主线是 **任意 UE 项目的可编程与渲染**，不是开箱即用的万环境 RL 训练栈；大规模 on-policy 并行需自行 orchestration。
@@ -86,6 +110,10 @@ flowchart LR
 | [Isaac Lab](./isaac-gym-isaac-lab.md) | Isaac 栈强在 **GPU 并行 RL 与传感器仿真**；SPEAR 强在 **绑定现有 Epic 样例与自定义 UE 项目** 的光真实感可编程性 |
 | [MuJoCo](./mujoco.md) | 接触物理金标准；SPEAR 示例 **MuJoCo 驱动物理、UE 驱视觉**，适合 sim2sim 式分工 |
 | [MetaHuman](./metahuman.md) | 数字人资产与表演；SPEAR 演示 **MetaHumans 多视角同步渲染**，数字人作视觉层、SPEAR 作控制/采集层 |
+
+## 工程实践
+
+用 Simple Agent 示例核对 Unreal 资产与 Python 接口版本。按帧更新约定提交控制并读取图像。
 
 ## 关联页面
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [entity, langchain-ai, org, llm-agents, open-source]
 status: complete
-updated: 2026-10-03
+updated: 2026-12-07
 summary: "langchain-ai 是 LangChain 公司官方 GitHub 组织：维护 LangChain、LangGraph、Deep Agents 等 OSS 主线及大量集成外迁仓库。"
 related:
   - ./langchain.md
@@ -12,6 +12,9 @@ related:
 sources:
   - ../../sources/repos/langchain-ai-org.md
   - ../../sources/sites/langchain-com-ecosystem.md
+  - ../../sources/repos/langchain-overview.md
+original:
+  - ../../sources/repos/langchain-overview.md
 ---
 
 # langchain-ai（GitHub 组织）
@@ -62,6 +65,40 @@ flowchart TD
 
 教程：[deep-agents-from-scratch](https://github.com/langchain-ai/deep-agents-from-scratch) 见 [Deep Agents](./deep-agents.md) 参考来源。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 应用
+  participant F as create_agent
+  participant G as 编译后的状态图
+  participant M as 模型节点
+  participant T as 工具节点
+  U->>F: 传入模型、工具与中间件
+  F->>G: 组装并编译状态图
+  U->>G: 调用图并提供消息
+  G->>M: 得到模型消息
+  G->>T: 存在工具调用时按路由执行
+  T->>G: 追加结果等待下一模型轮
+```
+
+图选用生态中的 LangChain v1 create_agent 入口，说明模型与工具之间的调度边界。
+
+> 核对依据（2026-12-07）：[`langchain-ai/langchain@e33e22fd`](https://github.com/langchain-ai/langchain/tree/e33e22fd9fb5c12db39b26fe85f05e7539e16fff) 的 [`libs/langchain_v1/langchain/agents/factory.py`](https://github.com/langchain-ai/langchain/blob/e33e22fd9fb5c12db39b26fe85f05e7539e16fff/libs/langchain_v1/langchain/agents/factory.py)。
+
+## 为什么重要
+
+分开选择模型和工具接口、状态编排及追踪组件，可以单独验证机器人任务的决策与执行边界。
+
+## 工程实践
+
+根据项目所需接口分别锁定 LangChain、LangGraph 和 LangSmith 的版本。
+
+## 局限
+
+组织级入口覆盖多个实现，接口和持久化语义应以对应项目的文档为准。
+
 ## 关联页面
 
 - [LangChain](./langchain.md)
@@ -72,6 +109,8 @@ flowchart TD
 - [Agent Tool-use Interface · 智能体工具调用接口](../methods/agent-tool-use-interface.md)：对应其大量 `langchain-*` 集成仓库所围绕的模型外部工具调用与接口标准化机制。
 
 ## 参考来源
+
+- [官方仓库原始资料](../../sources/repos/langchain-overview.md)
 
 - [`sources/repos/langchain-ai-org.md`](../../sources/repos/langchain-ai-org.md)
 - [`sources/sites/langchain-com-ecosystem.md`](../../sources/sites/langchain-com-ecosystem.md)

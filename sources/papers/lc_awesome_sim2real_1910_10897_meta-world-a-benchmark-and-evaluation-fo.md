@@ -15,6 +15,9 @@
 
 ---
 
+- **核对范围：** 2026-12-08，通读 arXiv:1910.10897v2 正文及附录 A–E，含 50 个任务、学习曲线、基线配置、奖励和成功判据。
+- **通读：** 已完成
+
 ## 开源边界（步骤 2.5）
 
 | 已发布 | 备注 |
@@ -26,3 +29,12 @@
 
 - 实体页：[`wiki/entities/paper-as-1910-10897-meta-world-a-benchmark-and-evaluation-for-multi.md`](../../wiki/entities/paper-as-1910-10897-meta-world-a-benchmark-and-evaluation-for-multi.md)
 - 列表实体：[`wiki/entities/awesome-sim2real.md`](../../wiki/entities/awesome-sim2real.md)
+
+## 本批核对
+
+- **机制**　Meta-World 让 Sawyer 在同一动作接口完成 50 项仿真操作。MT 对已知任务共同训练，ML 留任务或实例做适应。附录把距离容差、夹爪包络和 Hamacher 积用于稠密奖励，另立任务成功条件。
+- **评测**　Table 1 按十个种子报告任务平均最高成功率；MT-SAC 的 MT10 与 MT50 分别为 68.3% 与 38.5%，MT-PPO 的 MT50 为 35.4%。单任务三种子验证中 SAC 在全部 50 项取得非零成功。
+- **适用范围**　不同任务用不同二值阈值，如抽屉开启 0.03 m、关闭 0.055 m，训练奖励不可直接替代成功。单任务验证与 MT/ML 主协议分开。
+
+- [论文页面](https://arxiv.org/abs/1910.10897v2)
+- [论文 PDF](https://arxiv.org/pdf/1910.10897v2)

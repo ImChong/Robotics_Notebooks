@@ -2,7 +2,7 @@
 type: entity
 tags: [humanoid, hardware, open-source, robotis, ros, education]
 status: complete
-updated: 2026-09-05
+updated: 2026-12-07
 related:
   - ./robotis.md
   - ./robotis-ai-sapiens.md
@@ -14,7 +14,10 @@ related:
 sources:
   - ../../sources/blogs/wechat_jixie_robot_open_source_treasury_issue01_10_robots.md
   - ../../sources/repos/robotis-git.md
+  - ../../sources/repos/robotis-op3.md
 summary: "ROBOTIS OP3：小型人形开源平台，文档与三维模型在 eManual；手册源码树位于 ROBOTIS-GIT/emanual 的 OP3 目录。"
+original:
+  - ../../sources/repos/robotis-op3.md
 ---
 
 # ROBOTIS OP3
@@ -51,6 +54,37 @@ flowchart LR
     R --> E["教育课程与小型机器人比赛"]
 ```
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as ROS 启动环境
+  participant M as op3_localization main
+  participant L as 定位对象
+  participant R as ROS 回调队列
+  U->>M: 初始化 op3_localization 节点
+  M->>L: 创建定位对象
+  M->>L: 运行定位处理循环
+  M->>R: 在循环中执行 spinOnce
+```
+
+图选用 ROBOTIS-OP3 的定位节点，循环处理 ROS 回调与定位更新。机器人控制的其他节点有独立生命周期。
+
+> 核对依据（2026-12-07）：[`ROBOTIS-GIT/ROBOTIS-OP3@3bc2bd51`](https://github.com/ROBOTIS-GIT/ROBOTIS-OP3/tree/3bc2bd514e8ee6054e9726d23c8c0b13236f84f0) 的 [`op3_localization/src/main.cpp`](https://github.com/ROBOTIS-GIT/ROBOTIS-OP3/blob/3bc2bd514e8ee6054e9726d23c8c0b13236f84f0/op3_localization/src/main.cpp)。
+
+## 核心原理
+
+OP3 的 ROS 软件包含独立的定位、硬件管理和运动模块。定位进程按自身周期处理定位与 ROS 回调。
+
+## 工程实践
+
+确认 ROS 版本、舵机和相机配置后，分别检查定位和运动控制所用的话题与坐标系。
+
+## 局限
+
+官方栈针对 OP3 机构和舵机。迁移时需重新核对运动模型、控制设置及传感器坐标。
+
 ## 关联页面
 
 - [ROBOTIS 组织 hub](./robotis.md)
@@ -67,6 +101,8 @@ flowchart LR
 - [ROBOTIS-GIT 组织](https://github.com/ROBOTIS-GIT)（检索 `op3` 相关仓库）
 
 ## 参考来源
+
+- [官方仓库原始资料](../../sources/repos/robotis-op3.md)
 
 - [wechat_jixie_robot_open_source_treasury_issue01_10_robots.md](../../sources/blogs/wechat_jixie_robot_open_source_treasury_issue01_10_robots.md)
 - [sources/repos/robotis-git.md](../../sources/repos/robotis-git.md)

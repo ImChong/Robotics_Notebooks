@@ -7,7 +7,7 @@ tags:
   - software-engineering
   - agent-infrastructure
 status: complete
-updated: 2026-10-03
+updated: 2026-12-07
 related:
   - ./mattpocock-skills.md
   - ./mattpocock-grill-with-docs-skill.md
@@ -18,7 +18,10 @@ related:
 sources:
   - ../../sources/repos/mattpocock-skills.md
   - ../../sources/sites/skills-sh-mattpocock-selected-skills.md
+  - ../../sources/repos/mattpocock-grilling.md
 summary: "grill-me 是 mattpocock/skills 的对齐入口：slash 技能触发 productivity/grilling 子技能，以设计树 frontier 多轮追问直到共享理解，不写 ADR（与 grill-with-docs 分工）。"
+original:
+  - ../../sources/repos/mattpocock-grilling.md
 ---
 
 # grill-me（Matt Pocock Skill）
@@ -71,10 +74,20 @@ flowchart TD
 | `productivity/grilling` | 设计树、frontier 轮、推荐答案格式（❓/➡️） |
 | 完成条件 | frontier 空 + 用户确认理解 |
 
+## 源码运行时序图
+
+**不适用**。技能文件定义询问和验证流程，具体执行依赖宿主代理。
+
+> 核对依据（2026-12-07）：[`mattpocock/skills@3744ea92`](https://github.com/mattpocock/skills/tree/3744ea927a04433bce380acf70dcb4e7aa18c217) 的 [`skills/productivity/grill-me/SKILL.md`](https://github.com/mattpocock/skills/blob/3744ea927a04433bce380acf70dcb4e7aa18c217/skills/productivity/grill-me/SKILL.md)、[`skills/productivity/grilling/SKILL.md`](https://github.com/mattpocock/skills/blob/3744ea927a04433bce380acf70dcb4e7aa18c217/skills/productivity/grilling/SKILL.md)。
+
 ## 常见误区或局限
 
 - **误区：等于 code review。** grilling 在 **实现前**；不是 diff 评审。
 - **局限：** 英文技能；机器人栈术语需在 grill-with-docs 或自建 `GLOSSARY.md` 中补。
+
+## 工程实践
+
+逐个提出设计问题并附推荐答案，先用仓库已有材料解决能验证的部分。
 
 ## 关联页面
 
@@ -86,6 +99,8 @@ flowchart TD
 - [Agent Planning and Feedback Loops · 智能体规划与反馈执行](../methods/agent-planning-feedback.md)：对照任务分解、多轮澄清与执行前规划反馈循环的设计机制。
 
 ## 参考来源
+
+- [官方仓库原始资料](../../sources/repos/mattpocock-grilling.md)
 
 - [mattpocock/skills 归档](../../sources/repos/mattpocock-skills.md)
 - [skills.sh grill-me 核查](../../sources/sites/skills-sh-mattpocock-selected-skills.md)

@@ -11,6 +11,8 @@
 - **入库日期：** 2026-09-12
 - **一句话说明：** Tauri 2（Rust + React/TS）跨平台语音输入：全局热键录音 → 云/本地 ASR → LLM 润色（含 AI-Prompt 结构化模式）→ 流式插入光标；Style Pack 市场与可学习词典。
 - **沉淀到 wiki：** [`wiki/entities/openless.md`](../../wiki/entities/openless.md)
+- **核对范围：** 2026-12-07，官方 README 的桌面使用、功能、配置、遥测说明与发布计划。
+- **通读：** 已完成
 
 ## 开源状态
 
@@ -41,3 +43,10 @@
 ## 对 wiki 的映射
 
 - 沉淀 **[`wiki/entities/openless.md`](../../wiki/entities/openless.md)**；安装与构建命令以克隆时 README 为准。
+
+## 本批核对
+
+OpenLess 把桌面录音、ASR 和输出文字整理拆为独立阶段，桌面启动由 Tauri 宿主完成。
+
+- [Open-Less/openless，提交 a57d6475](https://github.com/Open-Less/openless/tree/a57d647562a36edc8568fb38f1624f6a270f09c7)
+- [README.md](https://github.com/Open-Less/openless/blob/a57d647562a36edc8568fb38f1624f6a270f09c7/README.md)

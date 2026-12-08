@@ -14,7 +14,7 @@ tags:
   - software-engineering
   - open-source
 status: complete
-updated: 2026-10-14
+updated: 2026-12-07
 related:
   - ./graphify.md
   - ./understand-anything.md
@@ -24,6 +24,8 @@ sources:
   - ../../sources/repos/colbymchenry-codegraph.md
   - ../../sources/sites/codegraph-project.md
 summary: "CodeGraph（MIT）是本地优先的代码知识图谱工具：用 Tree-sitter 和静态解析索引符号及跨文件关系，保存到本地 SQLite，并通过 MCP / CLI 向 coding agent 提供代码上下文、调用路径与影响范围；文件变化后自动增量同步。"
+original:
+  - ../../sources/repos/colbymchenry-codegraph.md
 ---
 
 # CodeGraph
@@ -85,6 +87,26 @@ flowchart TD
 
 这些工具都把代码或资料组织成图，但提取机制、交互方式和侧重点不同。对于机器人仓库，若目标是调用链与变更影响分析，应重点看静态解析的语言和框架覆盖；若要把代码与设计文档、论文一起连起来，则还需评估混合资料和语义抽取能力。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 开发者
+  participant C as codegraph CLI
+  participant I as 索引分支
+  participant Q as 查询分支
+  U->>C: 输入工作区与命令
+  C->>I: 按 init 或 index 命令建立索引
+  U->>C: 提交查询
+  C->>Q: 从项目索引返回结构信息
+  Q->>U: 输出结果
+```
+
+图覆盖 CodeGraph CLI。索引与查询均在本地仓库上下文中运行。
+
+> 核对依据（2026-12-07）：[`colbymchenry/codegraph@2571b3d1`](https://github.com/colbymchenry/codegraph/tree/2571b3d11a82e945527ae2138d3f8ffa0cd89267) 的 [`package.json`](https://github.com/colbymchenry/codegraph/blob/2571b3d11a82e945527ae2138d3f8ffa0cd89267/package.json)、[`src/bin/codegraph.ts`](https://github.com/colbymchenry/codegraph/blob/2571b3d11a82e945527ae2138d3f8ffa0cd89267/src/bin/codegraph.ts)。
+
 ## 局限与风险
 
 - **静态分析不是运行时事实。** 反射、动态加载、运行时插件、依赖注入容器、宏或生成代码等场景可能无法得到完整关系；项目页所列框架规则不能保证每个项目约定都能解析。
@@ -92,6 +114,14 @@ flowchart TD
 - **关系图只能辅助审查。** 图中未显示依赖不代表代码不受影响；特别是机器人控制、通信和安全路径，不应仅凭影响分析裁剪测试。
 - **上下文与成本结果依赖任务。** 项目方在七个代码库的基准中报告较少的工具调用和 token，但这些是其选定模型和任务下的自测；结果不能直接推广到所有 agent、模型或机器人仓库。一次性返回较密集的源码也可能占用较多上下文窗口。
 - **遥测设置需纳入评估。** 索引保存在本地不等于所有使用数据都不离开设备；官方说明存在匿名汇总使用遥测，并提供关闭选项。部署时应核查当前版本的 `TELEMETRY.md` 和配置。
+
+## 为什么重要
+
+本地代码结构索引可帮助定位机器人多包工作区中的消息入口、配置读取和调用链。
+
+## 工程实践
+
+在目标项目根目录初始化索引。遇到动态导入或条件编译时，回到源码和构建配置确认静态结果。
 
 ## 关联页面
 

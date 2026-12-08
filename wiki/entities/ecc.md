@@ -8,7 +8,7 @@ tags:
   - security
   - open-source
 status: complete
-updated: 2026-10-01
+updated: 2026-12-07
 related:
   - ./superpowers-obra.md
   - ./agent-skills-addyosmani.md
@@ -22,6 +22,8 @@ sources:
   - ../../sources/repos/ecc.md
   - ../../sources/sites/ecc-tools.md
 summary: "ECC（affaan-m/ECC）是 MIT 开源的 Agent harness 工程操作系统：plan→test→implement→review→verify→remember→improve 闭环，打包 68 agents、293 skills、hooks、continuous learning 与 AgentShield；跨 Claude Code/Codex/Cursor 等，2026-10 约 270k stars、Trendshift +26.8k/月。"
+original:
+  - ../../sources/repos/ecc.md
 ---
 
 # ECC（Everything Claude Code）
@@ -56,7 +58,7 @@ summary: "ECC（affaan-m/ECC）是 MIT 开源的 Agent harness 工程操作系�
 - **与本仓库 CI 同向：** `make ci-preflight` 已是确定性门禁；ECC 的 **test/review/verify** 技能可嵌入 **人类+Agent 共维护 wiki** 的会话（仍不能替代 schema lint）。
 - **记忆层：** 与 [Hindsight](hindsight.md) 等 **外部记忆服务** 可组合 — ECC 偏 **harness 内 instincts/continuous learning**，Hindsight 偏 **长期 retain/recall/reflect**。
 
-## 核心结构
+## 核心原理
 
 | 包 | 规模（README 表） | 作用 |
 |----|-------------------|------|
@@ -76,11 +78,35 @@ flowchart LR
   M --> X[improve]
 ```
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 维护者
+  participant S as setup.js
+  participant P as 参数与安装选项
+  participant I as 本地安装器
+  U->>S: 指定安装目标、profile 与模式
+  S->>P: 解析命令行和必要交互选项
+  S->>I: 生成并应用本地安装计划
+  I->>S: 返回安装结果
+  S->>U: 打印人类可读或 JSON 输出
+```
+
+图选用 ECC 本地安装配置入口。展示参数、计划和写入阶段。
+
+> 核对依据（2026-12-07）：[`affaan-m/ECC@4adeee67`](https://github.com/affaan-m/ECC/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53) 的 [`package.json`](https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/package.json)、[`scripts/setup.js`](https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/scripts/setup.js)。
+
 ## 局限与风险
 
 - **仅官方渠道安装** — README 警告第三方镜像风险。
 - **Harness 能力不齐** — Cursor/OpenCode 等为 **capability-limited adapters**。
 - **体量过大** — 293 skills 需要团队 **选择性启用**，否则 context 反噬。
+
+## 工程实践
+
+记录宿主、安装目标和 profile，查看安装计划涉及的路径。升级后核对实际载入的本地配置。
 
 ## 关联页面
 

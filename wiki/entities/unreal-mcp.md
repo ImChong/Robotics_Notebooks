@@ -2,7 +2,7 @@
 type: entity
 tags: [software, unreal-engine, epic-games, mcp, llm-agents, simulation, editor-automation, experimental]
 status: complete
-updated: 2026-08-08
+updated: 2026-12-07
 related:
   - ./unreal-engine-5.md
   - ../concepts/model-context-protocol.md
@@ -22,9 +22,13 @@ sources:
   - ../../sources/sites/modelcontextprotocol-io.md
   - ../../sources/repos/epicgames-github-org.md
 summary: "Unreal MCP（UE 5.8 Experimental）在编辑器进程内嵌 MCP HTTP server（默认 127.0.0.1:8000/mcp），经 Toolset Registry / AllToolsets 向 Claude Code、Cursor 等代理暴露场景与资产工具；官方 Claude 技能插件 MIT 开源，引擎插件本体随 UE 许可分发。"
+original:
+  - ../../sources/repos/unreal-engine-skills-for-claude-code-plugin.md
 ---
 
 # Unreal MCP（Unreal Editor 内嵌 MCP Server）
+
+## 一句话定义
 
 **Unreal MCP** 是 Epic 在 **Unreal Engine 5.8** 引入的 **Experimental** 编辑器能力：以插件标识 **`ModelContextProtocol`**（Plugin Browser 友好名 **Unreal MCP**）在 **编辑器进程内** 托管 MCP server，使 Claude Code、Cursor、MCP Inspector 等兼容客户端经本机 **Streamable HTTP**（默认 `http://127.0.0.1:8000/mcp`）调用引擎 Tools——生成 Actor、配置光照、创建材质实例、检查 Slate、跑 automation tests，并可用 Python/C++ **自写 Toolset** 扩展。业务 Tools **不由 MCP 插件实现**，须启用 **All Toolsets**（或按需单个 toolset）与 **Toolset Registry**。
 
@@ -39,7 +43,7 @@ summary: "Unreal MCP（UE 5.8 Experimental）在编辑器进程内嵌 MCP HTTP s
 | GAS | Gameplay Ability System | 官方示例 toolset（`GASToolsets`）所覆盖的玩法属性系统 |
 | LLM | Large Language Model | 经 MCP 宿主驱动编辑器的自然语言接口 |
 
-## 为什么对机器人栈重要
+## 为什么重要（对机器人栈）
 
 1. **Agentic 场景与合成数据准备：** 以 UE 作视觉宿主时（[AirSim](./airsim.md)、[CARLA](./carla.md)、[SPEAR](./spear-sim.md)、[MetaHuman](./metahuman.md)），可用代理在编辑器内批量摆放 Actor、调光、检视资产——缩短「手写 Editor Utility / 临时 Python」的往返。
 2. **与引擎内 Python 反射互补：** SPEAR 等栈偏 **运行时/仿真 API**；Unreal MCP 偏 **编辑器侧 Tools + Tool Search**，适合关卡搭建与内容巡检，而非替代控制级物理后端。
@@ -91,6 +95,24 @@ flowchart LR
   REG --> TS
   TS --> GT
 ```
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as Claude Code 会话
+  participant H as SessionStart Hook
+  participant S as unreal-context.sh
+  participant C as 会话上下文
+  U->>H: 触发启动、恢复或清屏事件
+  H->>S: 运行上下文脚本
+  S->>C: 返回检测到的项目与环境上下文
+```
+
+图覆盖官方 Unreal 技能插件可直接核查的会话启动 Hook。编辑器侧 MCP 服务另有运行边界。
+
+> 核对依据（2026-12-07）：[`EpicGames/unreal-engine-skills-for-claude-code-plugin@0e27bde2`](https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin/tree/0e27bde2b55c5d3f6948532f4296aaa3654d8f4b) 的 [`hooks/hooks.json`](https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin/blob/0e27bde2b55c5d3f6948532f4296aaa3654d8f4b/hooks/hooks.json)、[`hooks/unreal-context.sh`](https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin/blob/0e27bde2b55c5d3f6948532f4296aaa3654d8f4b/hooks/unreal-context.sh)。
 
 ## 工程实践
 

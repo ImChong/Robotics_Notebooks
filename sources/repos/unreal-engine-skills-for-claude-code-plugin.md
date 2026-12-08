@@ -13,6 +13,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，插件 README 的安装、配置、连接边界与安全说明，以及 SessionStart Hook。
+- **通读：** 已完成
+
 ## 仓库元数据（2026-08-03）
 
 | 字段 | 值 |
@@ -54,3 +57,10 @@
 - <https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin>
 - <https://dev.epicgames.com/documentation/unreal-engine/unreal-mcp-in-unreal-editor>
 - <https://claude.com/plugins>
+
+## 本批核对
+
+会话 Hook 负责上下文引导，编辑器侧通信依赖 Unreal 的 MCP 服务组件。
+
+- [EpicGames/unreal-engine-skills-for-claude-code-plugin，提交 0e27bde2](https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin/tree/0e27bde2b55c5d3f6948532f4296aaa3654d8f4b)
+- [README.md](https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin/blob/0e27bde2b55c5d3f6948532f4296aaa3654d8f4b/README.md)

@@ -9,7 +9,7 @@ tags:
   - agent-infrastructure
   - courses
 status: complete
-updated: 2026-09-20
+updated: 2026-12-07
 related:
   - ../concepts/llm-wiki-karpathy.md
   - ./openclaw.md
@@ -28,6 +28,8 @@ sources:
   - ../../sources/repos/learnprompt.md
   - ../../sources/sites/learnprompt-pro.md
 summary: "LearnPrompt 是 Carl（卡尔的 AI 沃茨）维护的永久免费开源中文 AI Practice Wiki：8 条任务路径、47 篇可重放教程，覆盖 Claude Code、Codex、Agent Harness、Skills、Loop、Obsidian 与 Hermes/OpenClaw，并索引鲁班等班门家族 skills 生态。"
+original:
+  - ../../sources/repos/learnprompt.md
 ---
 
 # LearnPrompt
@@ -55,7 +57,7 @@ summary: "LearnPrompt 是 Carl（卡尔的 AI 沃茨）维护的永久免费开�
 - **OpenClaw / Hermes 文档侧链：** 本站 [OpenClaw](openclaw.md)、[Hermes Agent](hermes-agent.md) 偏 **运行时角色与机器人交叉**；LearnPrompt [OpenClaw 架构导读](https://www.learnprompt.pro/agent-frameworks/openclaw-architecture-guide/) 补 **Gateway / Node / Channel 消息流** 中文 walkthrough。
 - **Skill 生态对照：** **鲁班**（skill 公共化打磨）vs [Nuwa Skill](nuwa-skill.md)（人物认知蒸馏）vs [Addy Osmani Agent Skills](agent-skills-addyosmani.md)（工程技能目录）；[andrej-karpathy-skills](https://github.com/LearnPrompt/andrej-karpathy-skills) 与 [Andrej Karpathy](andrej-karpathy.md) 实体页 **分层**：wiki 编译事实，skills 编译工作方法。
 
-## 核心结构
+## 核心原理
 
 | 层次 | 内容 |
 |------|------|
@@ -76,6 +78,27 @@ flowchart LR
   D --> M[Memory\n规则 / SKILL.md / Obsidian]
   M --> I
 ```
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as Node
+  participant E as run.mjs
+  participant O as orchestrate
+  participant L as 进程输出
+  U->>E: 运行状态机案例
+  E->>O: 传入收敛场景和两次重试预算
+  O->>E: 返回 STOP_DONE
+  E->>O: 传入卡住场景和一次重试预算
+  O->>E: 返回 ESCALATE
+  E->>L: 输出两条轨迹并按升级结果退出
+```
+
+图覆盖编排专题的可执行示例。两个场景共用验收契约，分别触发预算内退出与升级人工。
+
+> 核对依据（2026-12-07）：[`LearnPrompt/LearnPrompt@33db714b`](https://github.com/LearnPrompt/LearnPrompt/tree/33db714b1713e50e3a831b51d7f47fd4978a4a31) 的 [`research/articles/orchestration-layer/showcase/state-machine/run.mjs`](https://github.com/LearnPrompt/LearnPrompt/blob/33db714b1713e50e3a831b51d7f47fd4978a4a31/research/articles/orchestration-layer/showcase/state-machine/run.mjs)、[`research/articles/orchestration-layer/showcase/state-machine/orchestrator.mjs`](https://github.com/LearnPrompt/LearnPrompt/blob/33db714b1713e50e3a831b51d7f47fd4978a4a31/research/articles/orchestration-layer/showcase/state-machine/orchestrator.mjs)。
 
 ## 工程实践
 

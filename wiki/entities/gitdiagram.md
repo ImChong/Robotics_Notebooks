@@ -5,7 +5,7 @@ project: https://gitdiagram.com/
 code: https://github.com/ahmedkhaleel2004/gitdiagram
 tags: [code-understanding, architecture-diagrams, mermaid, mcp, developer-tools, open-source]
 status: complete
-updated: 2026-10-08
+updated: 2026-12-07
 summary: "GitDiagram 从 GitHub 文件树和有限源码片段生成模型辅助的架构解释与交互图，经结构/路径校验后编译为 Mermaid；支持代码跳转、导出、MCP 与讲解视频。"
 related:
   - ./mermaid-js.md
@@ -14,6 +14,8 @@ related:
 sources:
   - ../../sources/repos/ahmedkhaleel2004-gitdiagram.md
   - ../../sources/sites/gitdiagram-com.md
+original:
+  - ../../sources/repos/ahmedkhaleel2004-gitdiagram.md
 ---
 
 # GitDiagram（AI 辅助代码库架构图）
@@ -57,6 +59,27 @@ flowchart LR
 ```
 
 根据仓库架构文档，生成步骤会获取默认分支与递归文件树，选择有界源码摘录；模型返回概览与图结构；服务端校验节点、连通性、边界和路径后确定性编译为 Mermaid。浏览器再净化 Mermaid 输入与 SVG 输出，并将链接限制到 GitHub。结果持久化后可再次打开。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 浏览器
+  participant R as generate stream POST
+  participant G as 源码上下文
+  participant P as 图结构生成与校验
+  participant S as SSE
+  U->>R: 提交仓库生成请求
+  R->>G: 获取生成所需的仓库上下文
+  R->>P: 请求并校验结构化图
+  R->>S: 发出说明、进度和结果事件
+  S->>U: 消费流式结果
+```
+
+图覆盖 GitDiagram 的当前生成接口。选用服务器流式生成分支。
+
+> 核对依据（2026-12-07）：[`ahmedkhaleel2004/gitdiagram@07c410e3`](https://github.com/ahmedkhaleel2004/gitdiagram/tree/07c410e352af75e6576f6fd502a6cab0129605aa) 的 [`docs/architecture.md`](https://github.com/ahmedkhaleel2004/gitdiagram/blob/07c410e352af75e6576f6fd502a6cab0129605aa/docs/architecture.md)、[`src/app/api/generate/stream/route.ts`](https://github.com/ahmedkhaleel2004/gitdiagram/blob/07c410e352af75e6576f6fd502a6cab0129605aa/src/app/api/generate/stream/route.ts)。
 
 ## 工程实践
 

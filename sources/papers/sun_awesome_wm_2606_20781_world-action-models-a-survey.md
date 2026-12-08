@@ -16,6 +16,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，通读 arXiv:2606.20781v1 正文 §1–8，含 Tables 1–2 的论文普查、部署方式和开放问题。
+- **通读：** 已完成
+
 ## 开源边界（步骤 2.5）
 
 | 已发布 | 备注 |
@@ -27,3 +30,12 @@
 
 - 实体页：[`wiki/entities/paper-sa-2606-20781-world-action-models-a-survey.md`](../../wiki/entities/paper-sa-2606-20781-world-action-models-a-survey.md)
 - 列表实体：[`wiki/entities/awesome-world-models.md`](../../wiki/entities/awesome-world-models.md)
+
+## 本批核对
+
+- **机制**　三种设计哲学依先生成渲染结果、只供动作读取的潜表示、或无需视频生成骨干来区分。式 37 独立记录预测表征、骨干、动作耦合和部署节奏，运行方式分开环、分块闭环、单步闭环、交互仿真。
+- **评测**　Table 1 将 UniPi 列为像素解码、先预测后取动作、开环，将 LingBot-VA 列为像素可解码 latent、预测后动作头、交互；Table 2 将 FLARE 列为特征教师目标、联合嵌入骨干、分块。
+- **适用范围**　分类汇总了论文各自的协议，未重跑横向统一实验。第 7 节强调同一预算下报告成功率、时延、持续预测时长、峰值显存与接触失败类别。
+
+- [论文页面](https://arxiv.org/abs/2606.20781v1)
+- [论文 PDF](https://arxiv.org/pdf/2606.20781v1)

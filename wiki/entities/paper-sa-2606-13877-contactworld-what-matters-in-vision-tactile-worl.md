@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-touch, sun254667-touch]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 arxiv: "2606.13877"
 venue: "arXiv 2026"
 summary: "Benchmark and systematic empirical study of vision-tactile world models across 12 contact-rich tasks; finds spatially structured and temporally continuous representations achieve strongest planning performance."
@@ -17,6 +17,9 @@ sources:
   - ../../sources/papers/sun_awesome_touch_2606_13877_contactworld-what-matters-in-vision-tact.md
   - ../../sources/papers/sun_awesome_touch_catalog.md
   - ../../sources/repos/awesome-touch.md
+  - ../../sources/repos/pokuangzhou-contactworld.md
+original:
+  - ../../sources/papers/sun_awesome_touch_2606_13877_contactworld-what-matters-in-vision-tact.md
 ---
 
 # ContactWorld
@@ -99,10 +102,44 @@ Benchmark and systematic empirical study of vision-tactile world models across 1
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 评测调用者
+  participant E as eval_rollout.py
+  participant D as ZarrDataset
+  participant M as 模型 rollout
+  participant O as 报告
+  U->>E: 提供模型配置和 checkpoint
+  E->>D: 加载数据与评估拆分
+  E->>M: 计算各 horizon 的 rollout 误差
+  E->>O: 输出 JSON 指标和图表
+```
+
+图覆盖 ContactWorld 公布的多步评估。应保留预测 horizon、模型权重及数据拆分设置。
+
+> 核对依据（2026-12-07）：[`PokuangZhou/ContactWorld@8d0d0edf`](https://github.com/PokuangZhou/ContactWorld/tree/8d0d0edff44f2bb28b58d96e3cf638088589e789) 的 [`eval_rollout.py`](https://github.com/PokuangZhou/ContactWorld/blob/8d0d0edff44f2bb28b58d96e3cf638088589e789/eval_rollout.py)。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+### 原文核对
+
+Panda 每项配置共 120 轮，点云、点云加 TacRGB、点云加 TacFF 的平均成功率分别 31.7%、45.0%、55.8%。reBot 插销的最优配置为点云加 TacFF 24/30，遮挡搜索由腕视加 TacFF 得到 15/30。
+
+共 900 条真机 rollout。reBot 的对照同时变了硬件和表示，各配置分别训练；跨度增加仍有误差积累，论文验证个体技能，尚未验证多段长时任务。
+
+## 工程实践
+
+固定 Zarr 数据拆分、观测通道和 horizon。先比较离线多步误差，再验证接触闭环表现。
+
+## 局限
+
+离线预测误差只覆盖给定数据分布，真实接触阶段的闭环性能需要另测。
 
 ## 关联页面
 
@@ -111,6 +148,8 @@ Benchmark and systematic empirical study of vision-tactile world models across 1
 - 方法/任务：[vla.md](../methods/vla.md)、[manipulation.md](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [可核查的官方代码归档](../../sources/repos/pokuangzhou-contactworld.md)
 
 - [`sources/papers/sun_awesome_touch_2606_13877_contactworld-what-matters-in-vision-tact.md`](../../sources/papers/sun_awesome_touch_2606_13877_contactworld-what-matters-in-vision-tact.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_touch_catalog.md`](../../sources/papers/sun_awesome_touch_catalog.md) — 列表总表

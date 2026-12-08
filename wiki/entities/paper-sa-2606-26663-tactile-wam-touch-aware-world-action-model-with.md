@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-touch, sun254667-touch]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 arxiv: "2606.26663"
 venue: "arXiv 2026"
 summary: "Introduces Tactile Asymmetric Attention Mechanism (TAAM) with VideoClean mask to prevent tactile pollution; improves mean success rate by 38.9% overall and 86% on contact-rich tasks."
@@ -17,6 +17,8 @@ sources:
   - ../../sources/papers/sun_awesome_touch_2606_26663_tactile-wam-touch-aware-world-action-mod.md
   - ../../sources/papers/sun_awesome_touch_catalog.md
   - ../../sources/repos/awesome-touch.md
+original:
+  - ../../sources/papers/sun_awesome_touch_2606_26663_tactile-wam-touch-aware-world-action-mod.md
 ---
 
 # Tactile-WAM
@@ -104,10 +106,30 @@ Introduces Tactile Asymmetric Attention Mechanism (TAAM) with VideoClean mask to
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
+## 源码运行时序图
+
+**待核对**。已定位 Tactile-WAM 论文，未核实与视觉、触觉和动作联合预测对应的公开实现。
+
+> 核对依据（2026-12-07）：<https://arxiv.org/abs/2606.26663>。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+### 原文核对
+
+ManiFeel 由 DreamZero 的 70/450 提升到 147/450，仍低于预训练 π0.5 的 165/450。真机五项任务、六种条件共成功 59/120。20K 检查点预测与 DreamZero 的 MSE 下降 21.8%，对真值质量的配对置信区间包含零。
+
+触觉代理监督与注意力偏置一起加入，未分离两者贡献。附录 B 的接口宽度为八，ManiFeel 评测协议描述七维接口，复现需核实配置；电话取放是附图示例，不计入六种条件的量化统计。
+
+## 工程实践
+
+对照触觉添加前后的表现时，保持动作块、接触样本与控制周期相同。
+
+## 局限
+
+迁移到不同触觉器件时，需要验证新观测定义和标定，并检查目标接触是否被训练数据覆盖。
 
 ## 关联页面
 

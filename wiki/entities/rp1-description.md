@@ -4,7 +4,7 @@ project_id: rp1-description
 code: https://github.com/Roboparty/RP1_description
 tags: [humanoid, urdf, mjcf, robot-model, simulation, open-source, roboparty]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-07
 related:
   - ./roboparty-rp1.md
   - ./roboparty.md
@@ -17,9 +17,13 @@ related:
 sources:
   - ../../sources/repos/rp1_description.md
 summary: "RP1_description 是 RP1 的机器人模型仓：4 份 URDF + 4 份 MJCF（24/28 DoF、含灵巧手）、二进制 STL 网格与高度场地形；仓内无 README 与 LICENSE，24 DoF 模型 link 质量求和约 39.1 kg，是训练与仿真的共享本体基线。"
+original:
+  - ../../sources/repos/rp1_description.md
 ---
 
 # RP1_description（RP1 本体模型：URDF / MJCF / 网格）
+
+## 一句话定义
 
 **RP1_description** 是 RoboParty RP1 人形机器人的 **机器人描述仓库**：用 URDF 与 MJCF 两种格式给出同一台机器人的运动学、惯量、关节限位与网格，训练仓（[roboparty_train](./roboparty-train.md) 的 `robolab` 子模块）和部署仓（[roboparty_deploy](./roboparty-deploy.md)）的关节顺序都以它为准。它与 [atom01-description](./atom01-description.md) **不是同一个仓**：后者的 HEAD（`8e0f8f7`）与 `rpo_description` 相同，属于 RPO 本体。
 
@@ -38,7 +42,7 @@ summary: "RP1_description 是 RP1 的机器人模型仓：4 份 URDF + 4 份 MJC
 - **Sim2Sim 与训练同源**：`robolab` 把本仓挂为 `data/robots/roboparty/rp1` 子模块，`RP1_MJCF_PATH` 指向 `mjcf/robot_24dof.xml`；改本仓的执行器参数（最近提交 `update actuator params for new motors`，2026-10-26）会直接改变训练环境。
 - **一份仓库覆盖多档构型**：同时给出无手 24 / 28 DoF 与带手版本，便于核对 [RP1 总览](./roboparty-rp1.md)所述 24/28/30/42 DoF 变体里**哪些有公开模型**——本仓只覆盖 24 与 28 DoF，30 与 42 DoF 无对应文件。
 
-## 核心结构
+## 核心原理
 
 | 文件 | 事实 |
 |------|------|
@@ -64,6 +68,12 @@ flowchart LR
     urdf --> retarget["HHTools 重定向"]
     train --> deploy["roboparty_deploy<br/>urdf2motor 映射"]
 ```
+
+## 源码运行时序图
+
+**不适用**。上游交付 URDF、MJCF、网格及地形资源。解析、仿真和控制由外部运行时承担。
+
+> 核对依据（2026-12-07）：[`Roboparty/RP1_description@7b7d807e`](https://github.com/Roboparty/RP1_description/tree/7b7d807e52cbec23f22f36444ed3129f082d76ca) 的 [`urdf/rp1.urdf`](https://github.com/Roboparty/RP1_description/blob/7b7d807e52cbec23f22f36444ed3129f082d76ca/urdf/rp1.urdf)、[`mjcf/rp1_flat.xml`](https://github.com/Roboparty/RP1_description/blob/7b7d807e52cbec23f22f36444ed3129f082d76ca/mjcf/rp1_flat.xml)。
 
 ## 工程实践
 

@@ -8,18 +8,21 @@ tags:
 - planning
 - humanoid-locomotion
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-07
 project_id: agentic-2307-00329
 arxiv: '2307.00329'
 project_page: https://sites.google.com/view/doremi-paper
 sources:
-- ../../sources/repos/awesome-agentic-robots-survey-index.md
+  - ../../sources/papers/arxiv_2307_00329.md
+  - ../../sources/repos/awesome-agentic-robots-survey-index.md
 related:
 - ./paper-agentic-2306-15724.md
 - ./paper-agentic-2307-01928.md
 - ./paper-saycan.md
 - ../concepts/embodied-three-layer-control-architecture.md
 summary: DoReMi 提出一种“LLM 双角色（生成下一步技能 + 生成执行期物理约束）+ VLM 高频二元约束检测器”的分层闭环框架，每 Δt=0.2s 监测低层技能执行状态，一旦发生计划-执行错位（如物体掉落、前方出现障碍、积木倒塌）立即中止当前技能并触发 LLM 重规划。
+original:
+  - ../../sources/papers/arxiv_2307_00329.md
 ---
 
 # DoReMi: Grounding Language Model by Detecting and Recovering from Plan-Execution Misalignment
@@ -59,7 +62,7 @@ DoReMi 是一种面向分层具身系统的实时计划-执行对齐框架，让
 2. **用 LLM 主动提问替代 VLM 开放式场景描述**：开放式 VLM 图像描述（`"Describe the image"`）往往冗长模糊且漏掉关键失败条件；DoReMi 让 LLM 基于历史上下文生成针对当前步骤的精确约束（如 `"Is the robot holding a fish?"`），VLM 仅需回答单 token `Yes`/`No`（耗时 `< 0.1 s`），精度与延迟均大幅优化。
 3. **兼顾低层高频动力学控制与高层语义纠偏**：高层规划与约束检测运行在独立频率（仿真每 $\Delta t = 0.2\text{ s}$ 检一次，真机人形机器人云端通信频率 `1 Hz`），不影响底层 RL 步态控制与操作原语的高频稳定性。
 
-## 核心方法
+## 核心原理
 
 DoReMi 围绕“高层规划与约束生成 + 执行期高频监测与即时恢复”两阶段闭环运行（Algorithm 1）：
 
@@ -128,6 +131,12 @@ flowchart TD
 | 面对途中突发扰动 | 失败无法恢复（如 Obstacle $d=0.6$ 仅 40%） | 无法避免途中碰障或须走完无效路程后再折返 | 需大规模动作示教数据训练 | **立即中止并重规划（Obstacle 90%；Move-box 耗时降近 40%）** |
 | 数据需求 | 需可行性价值函数 | 需手工设计反馈查询 | 依赖海量动作轨迹微调 | **零样本可用；复杂场景仅需 128 对图文 LoRA 微调** |
 
+## 源码运行时序图
+
+**待核对**。公开原文与项目演示可核查方法，本次未定位到作者维护的 DoReMi 可执行入口。
+
+> 核对依据（2026-12-07）：<https://arxiv.org/abs/2307.00329>、<https://sites.google.com/view/doremi-paper>。
+
 ## 常见误区或局限
 
 1. **零样本 VLM 在复杂杂乱场景下存在明显感知瓶颈**：Table IV 与真机 `Prepare-food-real` 表明，未微调的 BLIP-2（乃至 InstructBLIP）在多食物/积木场景下准确率急剧下跌（真机成功率仅 20%），实际落地往往必须收集少量目标域图文对做 LoRA 微调（`DoReMi-FT` 可恢复至 80%–90%）。
@@ -143,6 +152,18 @@ flowchart TD
 3. **少量域内 LoRA 微调是复杂真机场景的关键杠杆**：仅用 128 对图文样本微调 BLIP-2，即可将真机人形机器人成功率从 20%（零样本）跃升至 80%–90% 并泛化到未见物体。
 4. **适合与底层高频 RL 控制器解耦部署**：在 20-DoF 人形机器人上验证了高层 1 Hz LLM/VLM 监控与底层高频步态控制协同的可行性。
 
+## 原文中的评测结果
+
+仿真配置中 BLIP-2 每 0.2 秒检查约束，人形真机云端评估使用 1 Hz。附录 Table III 显示，准备食品任务的假阴性经 LoRA 微调从 27 降至 6。复杂场景和通信周期会共同决定故障能否在动作结束前被发现。
+
+## 工程实践
+
+分别记录约束触发时刻、执行失败及重规划结果，同时核对触发前已经发生的环境状态变化。
+
+## 推荐继续阅读
+
+- [REFLECT](./paper-agentic-2306-15724.md) 对照基于历史观测的故障解释。
+
 ## 关联页面
 
 - [REFLECT 论文节点](paper-agentic-2306-15724.md)
@@ -157,6 +178,8 @@ flowchart TD
 - [机器人操作任务（Manipulation）](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [论文原文归档](../../sources/papers/arxiv_2307_00329.md)
 
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2307.00329v4 论文页面](https://arxiv.org/abs/2307.00329)（[PDF 原文](https://arxiv.org/pdf/2307.00329)）

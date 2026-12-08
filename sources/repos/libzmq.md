@@ -10,6 +10,8 @@
 - **入库日期：** 2026-09-26
 - **一句话说明：** ZeroMQ **底层核心**：暴露 **C API**（C++ 实现）；各语言绑定多基于此；实现 ZMTP 与 socket 引擎。
 - **沉淀到 wiki：** 是 → [`wiki/entities/zeromq.md`](../../wiki/entities/zeromq.md)
+- **核对范围：** 2026-12-07，官方 README 的平台、构建/安装、资源和许可证，外加 C API 入口核对。
+- **通读：** 已完成
 
 ## 开源状态（2026-09-26）
 
@@ -33,3 +35,10 @@
 ## 对 wiki 的映射
 
 - 实体页「工程实践」：优先 **语言绑定 + 官方 Guide 模式**；仅在做性能/互通调试时深入 libzmq。
+
+## 本批核对
+
+套接字通过上下文创建。库维护的 C API 与跨语言 binding 的版本及平台覆盖分别记录。
+
+- [zeromq/libzmq，提交 46493370](https://github.com/zeromq/libzmq/tree/46493370217ac135246617fa2f6ac819d8b61bfc)
+- [README.md](https://github.com/zeromq/libzmq/blob/46493370217ac135246617fa2f6ac819d8b61bfc/README.md)

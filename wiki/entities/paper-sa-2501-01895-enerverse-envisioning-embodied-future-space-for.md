@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 arxiv: "2501.01895"
 venue: "arXiv 2025"
 summary: "Envisions embodied future space for robotics manipulation."
@@ -18,6 +18,8 @@ sources:
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
   - ../../sources/repos/enerverse-ac.md
+original:
+  - ../../sources/papers/sun_awesome_wm_2501_01895_enerverse-envisioning-embodied-future-sp.md
 ---
 
 # EnerVerse
@@ -98,10 +100,45 @@ Envisions embodied future space for robotics manipulation.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 实验调用者
+  participant I as infer_all.py
+  participant D as 观测动作与相机输入
+  participant M as 动作条件模型
+  participant O as 输出目录
+  U->>I: 提供配置与生成目标
+  I->>D: 载入图像、动作和相机参数
+  I->>M: 载入权重并提交条件
+  M->>I: 返回生成序列
+  I->>O: 保存结果
+```
+
+图覆盖后续公开实现 EnerVerse-AC。此路径对应动作条件版本，原始 EnerVerse 的其余实验见论文。
+
+> 核对依据（2026-12-07）：[`AgibotTech/EnerVerse-AC@fffbdc36`](https://github.com/AgibotTech/EnerVerse-AC/tree/fffbdc364009ba30080c837b79f125e8c7d2d2d1) 的 [`main/infer_all.py`](https://github.com/AgibotTech/EnerVerse-AC/blob/fffbdc364009ba30080c837b79f125e8c7d2d2d1/main/infer_all.py)。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+### 原文核对
+
+LIBERO-Object 先适配视频生成再训练策略为 93.2%，省略该适配为 85.0%。真机格位放置乘积得分为 0.67；动作单视角约 300 ms/块，单视角视频生成约 20 s/块。
+
+附录 G 正文写策略头 18 个 DiT 块，Fig. 12 标 14 块。真机最远两格抓取与放置分数均为一，但位置指令分数为零，需保留分项区别。
+
+## 工程实践
+
+逐段核对相机标定、多视图生成、动作条件和策略。区分原论文各模块与 EnerVerse-AC 公开配置。
+
+## 局限
+
+论文指出快速运动及复杂交互会产生视频伪影，生成数据用于策略前需校验动作与几何。
 
 ## 关联页面
 

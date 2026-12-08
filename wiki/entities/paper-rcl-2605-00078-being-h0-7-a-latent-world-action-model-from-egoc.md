@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-07
 arxiv: "2605.00078"
 venue: "2026"
 summary: "Being-H0.7 trains a robot policy to anticipate useful future information inside latent queries. A future-aware training branch aligns its hidden states with a deployable branch that sees only current context, avoiding vi"
@@ -15,8 +15,12 @@ related:
   - ../tasks/locomotion.md
 sources:
   - ../../sources/papers/rcl_awesome_wam_2605_00078_being-h0-7-a-latent-world-action-model-f.md
+  - ../../sources/papers/being_h07.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+  - ../../sources/repos/being-h.md
+original:
+  - ../../sources/papers/being_h07.md
 ---
 
 # Being-H0.7
@@ -97,10 +101,24 @@ Being-H0.7 trains a robot policy to anticipate useful future information inside 
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
+## 源码运行时序图
+
+**不适用**。上游 H0.7 目录仅提供说明，目前训练与推理代码待发布。已开放的 H0.5 服务属于其他模型。
+
+> 核对依据（2026-12-07）：[`BeingBeyond/Being-H@292ef868`](https://github.com/BeingBeyond/Being-H/tree/292ef8687c4f0c2870ec2435438ce9e0e443a83c) 的 [`README.md`](https://github.com/BeingBeyond/Being-H/blob/292ef8687c4f0c2870ec2435438ce9e0e443a83c/README.md)、[`Being-H07/README.md`](https://github.com/BeingBeyond/Being-H/blob/292ef8687c4f0c2870ec2435438ce9e0e443a83c/Being-H07/README.md)。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 工程实践
+
+比较时分开标记可看未来的后验分支和部署先验，并单列先验推理延迟。
+
+## 局限
+
+潜推理压缩了未来表征，像素层生成质量不能直接解释控制收益。
 
 ## 关联页面
 
@@ -109,6 +127,8 @@ Being-H0.7 trains a robot policy to anticipate useful future information inside 
 - 方法/任务：[generative-world-models.md](../methods/generative-world-models.md)、[manipulation.md](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [可核查的官方代码归档](../../sources/repos/being-h.md)
 
 - [`sources/papers/rcl_awesome_wam_2605_00078_being-h0-7-a-latent-world-action-model-f.md`](../../sources/papers/rcl_awesome_wam_2605_00078_being-h0-7-a-latent-world-action-model-f.md) — 本条目策展摘录
 - [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — 列表总表

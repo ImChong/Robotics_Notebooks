@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 venue: "Robotics: Science and Systems (RSS) 2024"
 summary: "RCL Awesome WAM 清单收录（Datasets）；细节以原文 PDF / 项目页为准。"
 related:
@@ -16,6 +16,10 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_ref_e064f89fc62c8df5da9f_universal-manipulation-interface-in-the.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+  - ../../sources/papers/umi_reading_arxiv_2402_10329_edctl.md
+  - ../../sources/repos/real-stanford-universal-manipulation-interface.md
+original:
+  - ../../sources/papers/umi_reading_arxiv_2402_10329_edctl.md
 ---
 
 # Universal Manipulation Interface
@@ -104,11 +108,35 @@ flowchart LR
 - **大数据多样性不可由预训练替代**：在同样微调 CLIP ViT 的条件下，仅靠实验室窄域数据野外泛化率为 0%，而 30 场所 1,400 条野外数据可达成 71.7%。
 - **开箱生态**：全套 3D 打印结构、BoM（约 \$371）、SLAM 与 Diffusion Policy 训练部署代码均已在 <https://umi-gripper.github.io> 开源。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 采集会话
+  participant P as run_slam_pipeline.py
+  participant V as 视频预处理
+  participant S as SLAM 与 ArUco
+  participant D as 数据集计划
+  U->>P: 提供会话与标定目录
+  P->>V: 整理视频和目录
+  P->>S: 生成地图并跟踪相机与标记
+  P->>D: 汇总轨迹与标定，输出数据集计划
+```
+
+图覆盖 UMI 离线制备。真机评测在单独的 eval_real 入口消费策略 checkpoint。
+
+> 核对依据（2026-12-07）：[`real-stanford/universal_manipulation_interface@d095ba95`](https://github.com/real-stanford/universal_manipulation_interface/tree/d095ba9590df789df5189eea5ee7e431689038a6) 的 [`run_slam_pipeline.py`](https://github.com/real-stanford/universal_manipulation_interface/blob/d095ba9590df789df5189eea5ee7e431689038a6/run_slam_pipeline.py)、[`eval_real.py`](https://github.com/real-stanford/universal_manipulation_interface/blob/d095ba9590df789df5189eea5ee7e431689038a6/eval_real.py)。
+
 ## 常见误区或局限
 
 1. **强依赖环境纹理进行视觉-惯性 SLAM**：纯白墙等低纹理场景易导致 ORB-SLAM3 建图与重定位退化，论文提出未来可结合第三人称相机与额外 fiducial 标记缓解。
 2. **采数时未知部署机器人运动学限位**：离线阶段只能通过运动学过滤剔除不可达轨迹（Franka FR2 评测中 2 例失败即源于机械臂关节限位）。
 3. **人手与夹爪自由度及重量差距**：780 g 夹爪重量与单自由度平行夹爪形态仍使采数效率约为徒手示教的 48%–64%，且无法直接迁移多指灵巧操作技能。
+
+## 工程实践
+
+用短会话先验证相机与夹爪标定、位姿连续性和延迟补偿，再把通过筛选的轨迹用于训练。
 
 ## 关联页面
 
@@ -117,6 +145,10 @@ flowchart LR
 - 方法/任务：[generative-world-models.md](../methods/generative-world-models.md)、[manipulation.md](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [可核查的官方代码归档](../../sources/repos/real-stanford-universal-manipulation-interface.md)
+
+- [既有原文通读归档](../../sources/papers/umi_reading_arxiv_2402_10329_edctl.md)
 
 - [`sources/papers/rcl_awesome_wam_ref_e064f89fc62c8df5da9f_universal-manipulation-interface-in-the.md`](../../sources/papers/rcl_awesome_wam_ref_e064f89fc62c8df5da9f_universal-manipulation-interface-in-the.md) — 本条目策展摘录
 - [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — 列表总表

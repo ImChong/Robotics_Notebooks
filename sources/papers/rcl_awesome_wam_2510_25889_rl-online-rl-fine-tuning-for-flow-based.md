@@ -19,6 +19,9 @@
 
 ---
 
+- **核对范围：** 2026-12-08，通读 arXiv:2510.25889v3 正文及附录 A–J，含分布内外协议、Tables 3–13、GR00T 与限制。
+- **通读：** 已完成
+
 ## 开源边界（步骤 2.5）
 
 | 已发布 | 备注 |
@@ -30,3 +33,12 @@
 
 - 实体页：[`wiki/entities/paper-rcl-2510-25889-rl-online-rl-fine-tuning-for-flow-based-vision-l.md`](../../wiki/entities/paper-rcl-2510-25889-rl-online-rl-fine-tuning-for-flow-based-vision-l.md)
 - 列表实体：[`wiki/entities/paper-rcl-wam-robot-learning-control-survey.md`](../../wiki/entities/paper-rcl-wam-robot-learning-control-survey.md)
+
+## 本批核对
+
+- **机制**　先用示范监督微调，再冻结 VLM 并在环境交互中更新动作专家。Flow-SDE 将一步改为随机转移，Flow-Noise 学习噪声条件；两种路径都给 PPO 计算概率比的接口。
+- **评测**　LIBERO 中 π0.5 从少样本 SFT 的 77.1% 到 Flow-Noise 的 98.3%。CALVIN scene D 的 π0.5 Flow-SDE 五连任务为 87.0%，与 ABC→D 的 79.1% 分属不同协议。GR00T N1.5 用 Flow-SDE 从 52.5% 升到 89.9%。
+- **适用范围**　新任务类别的 MetaWorld ML45 未见稳定泛化改善，ManiSkill 语义 OOD 也较难。附录 C.1 最后一段称单条示范，和同节方法列出的 40 条 π0.5 示范不一致。
+
+- [论文页面](https://arxiv.org/abs/2510.25889v3)
+- [论文 PDF](https://arxiv.org/pdf/2510.25889v3)

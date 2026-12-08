@@ -16,6 +16,9 @@
 
 ---
 
+- **核对范围：** 2026-12-07，官方 README 的齿轮组类型、示例、依赖、CAD 曲线与已知边界。
+- **通读：** 已完成
+
 ## 仓库能力（README 核查）
 
 | 能力 | 说明 |
@@ -31,3 +34,10 @@
 - [pygeartrain](../../wiki/entities/pygeartrain.md)
 - [Ironless QDD Actuator](../../wiki/entities/ironless-qdd-actuator.md)
 - [Cycloidal Quasi-Direct Drive Actuator](../../wiki/entities/cycloidal-quasi-direct-drive-actuator.md)
+
+## 本批核对
+
+模型支持多个行星与摆线传动构型。导出的是供 CAD 重建的齿廓曲线。
+
+- [CKraft11/pygeartrain，提交 46077ceb](https://github.com/CKraft11/pygeartrain/tree/46077ceba5885734f30e85e366a5cbd7ef6ce5ef)
+- [README.md](https://github.com/CKraft11/pygeartrain/blob/46077ceba5885734f30e85e366a5cbd7ef6ce5ef/README.md)

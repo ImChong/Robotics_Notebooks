@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-07
 arxiv: "2505.19017"
 venue: "arXiv 2025"
 summary: "World model as real-world robot policy evaluator."
@@ -17,6 +17,9 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2505_19017_worldeval-world-model-as-real-world-robo.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+  - ../../sources/repos/liyaxuanliyaxuan-worldeval.md
+original:
+  - ../../sources/papers/sun_awesome_wm_2505_19017_worldeval-world-model-as-real-world-robo.md
 ---
 
 # WorldEval
@@ -95,10 +98,43 @@ World model as real-world robot policy evaluator.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 实验调用者
+  participant I as wanvideo infer.py
+  participant A as 动作嵌入
+  participant W as Wan 视频管线
+  participant O as 输出目录
+  U->>I: 传入元数据与可选动作条件
+  I->>A: 按序列区间载入动作嵌入
+  I->>W: 初始化管线并执行分块生成
+  W->>I: 返回预测视频
+  I->>O: 保存生成结果
+```
+
+图覆盖 WorldEval 发布的动作条件视频生成。评估结论应按论文的策略排序协议解读。
+
+> 核对依据（2026-12-07）：[`liyaxuanliyaxuan/Worldeval@46084268`](https://github.com/liyaxuanliyaxuan/Worldeval/tree/46084268031412973a2b6eed425a51439cfa6e3e) 的 [`wanvideo/infer.py`](https://github.com/liyaxuanliyaxuan/Worldeval/blob/46084268031412973a2b6eed425a51439cfa6e3e/wanvideo/infer.py)。
+
 ## 常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 原文中的评测结果
+
+原文 Table 1 的三项匹配任务中，WorldEval 的平均 MMRV 为 0.044，Pearson r 为 0.942。附录在不同背景下重复评估得 MMRV 0.047。排名证据只覆盖指定任务和策略，简单任务中的 FID 相关性不能直接推广到复杂任务。
+
+## 工程实践
+
+匹配模拟和实机初始场景，分别存档策略特征、生成设置与成功判决器，以真实排名校准代理评估。
+
+## 局限
+
+相关性依赖指定任务和策略。视频模拟与自动判决各有误差，需要独立真机回验。
 
 ## 关联页面
 
@@ -107,6 +143,8 @@ World model as real-world robot policy evaluator.
 - 方法/任务：[generative-world-models.md](../methods/generative-world-models.md)、[manipulation.md](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [可核查的官方代码归档](../../sources/repos/liyaxuanliyaxuan-worldeval.md)
 
 - [`sources/papers/sun_awesome_wm_2505_19017_worldeval-world-model-as-real-world-robo.md`](../../sources/papers/sun_awesome_wm_2505_19017_worldeval-world-model-as-real-world-robo.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_wm_catalog.md`](../../sources/papers/sun_awesome_wm_catalog.md) — 列表总表

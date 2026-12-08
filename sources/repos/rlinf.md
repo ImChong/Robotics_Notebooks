@@ -41,3 +41,10 @@
 
 - **论文→工程闭环：** STEAM（arXiv:2606.29834）与 RECAP 的 **可复现三阶段脚本** 集中在此仓 `examples/offline_rl/`。
 - **系统 vs 算法分工：** 与 OpenPI（策略）、SimpleVLA-RL（veRL 算法扩展）形成 **栈式索引**，避免把 RLinf 误当策略权重源。
+
+## 运行入口复核（2026-12-07）
+
+图覆盖 RLinf 的具身实验启动器。启动器选择配置文件与日志路径，算法细节由 Python 配置分派。
+
+- [RLinf/RLinf，提交 c554a1a7](https://github.com/RLinf/RLinf/tree/c554a1a7e8616b5070a3133a5823ea1713d607d9)
+- [`examples/embodiment/run_embodiment.sh`](https://github.com/RLinf/RLinf/blob/c554a1a7e8616b5070a3133a5823ea1713d607d9/examples/embodiment/run_embodiment.sh)

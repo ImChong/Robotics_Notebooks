@@ -8,6 +8,8 @@
 - **入库日期：** 2026-10-10
 - **一句话说明：** 以脚本描述参数化 2D/3D 实体，通过 CSG 布尔操作、几何变换和二维轮廓拉伸构建模型；支持 GUI 预览、完整渲染与命令行导出。
 - **沉淀到 wiki：** [OpenSCAD 工具实体页](../../wiki/entities/openscad.md)
+- **核对范围：** 2026-12-07，官方仓库 README 的建模方式、导出、构建平台与测试说明。
+- **通读：** 已完成
 
 ## 仓库核查
 
@@ -23,3 +25,10 @@
 - [官方文档入口](https://openscad.org/documentation.html)
 - [命令行导出说明](https://files.openscad.org/documentation/manual/Using_OpenSCAD_in_a_command_line_environment.html)
 - [官方 About 页面（许可证与技术简介）](https://openscad.org/about.html)
+
+## 本批核对
+
+基于脚本的模型可重复生成。GUI 和无窗口 CLI 交付共用 CAD 逻辑，无窗口导出入口见源码。
+
+- [openscad/openscad，提交 0df61b47](https://github.com/openscad/openscad/tree/0df61b47ec6832f6f3097382425b7843a03a84d2)
+- [README.md](https://github.com/openscad/openscad/blob/0df61b47ec6832f6f3097382425b7843a03a84d2/README.md)
