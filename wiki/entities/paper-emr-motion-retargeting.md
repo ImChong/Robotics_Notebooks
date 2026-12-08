@@ -5,17 +5,19 @@ arxiv: "2612.03948"
 project: https://rcl-robotics.github.io/emr-project/
 code: https://github.com/Beat-in-our-hearts/EMR
 status: complete
-updated: 2026-12-05
+updated: 2026-12-08
 tags: [paper, humanoid, dexterous-hand, motion-retargeting, seu, mbzuai]
 summary: "用预计算几何代理和固定预算的约束筛选，在 CPU 上统一处理人形行走、灵巧手与全身人-物重定向。"
 original:
   - ../../sources/papers/emr_motion_retargeting_arxiv_2612_03948.md
 sources:
   - ../../sources/papers/emr_motion_retargeting_arxiv_2612_03948.md
+  - ../../sources/repos/emr-v0191.md
 related:
   - ../methods/robot-motion-retargeting-workflow.md
   - ../tasks/loco-manipulation.md
   - ./paper-hrl-stack-03-omniretarget.md
+  - ./rp1-description.md
 ---
 
 # EMR：面向人形机器人与灵巧手的高效高保真动作重定向 | EMR: Efficient and High-Fidelity Motion Retargeting for Humanoids and Dexterous Hands
@@ -56,18 +58,37 @@ flowchart LR
     D["迭代求解机器人运动学"] --> E["导出轨迹和接触指标"]
 ```
 
+## v0.1.9.1：RP1 与 RP Hand 的支持范围
+
+以下按 [官方发布与变更记录](https://github.com/Beat-in-our-hearts/EMR/blob/2c987d378629b8e8b468e947ad3af513d7ff2ee9/CHANGELOG.md) 核对，是软件支持矩阵，不是论文实验矩阵。
+
+| 任务 | RP1 / RP Hand |
+|---|---|
+| 人形离线 Locomotion | RP1 28 DoF，SOMA 或 SMPL-X 输入；按适配选择 LAFAN1、100STYLE、BONES-SEED、CalTennis 等数据，不代表任意数据集和人体模型均可组合。 |
+| 灵巧手离线 Dexterous | RP Hand（DH116S：6 主动 + 5 耦合），MANO 单手或双手，可考虑物体接触与穿透；公开工具包含 GRAB、ARCTIC、OakInk2 等适配。 |
+| 全身离线 HOI | RP1 + RP Hand 是五种组合之一；另四种是 G1 或 H2 分别配 SHARPA Wave 或 Dex5-1。RP1 组合在 v0.1.9 更新了 `hand_first`、`hand_first_fast`、`two_stage` 的腕部与耦合关节处理；HUMOTO 属于这条全身和物体任务链。 |
+| 在线 Teleop | RP1 **身体**支持全身、五点和四点流式重定向；**RP Hand 在 0.1.x 仅支持离线，不支持手部流式遥操。** |
+
+v0.1.5 加入 RP1、RP Hand 和组合；v0.1.9.1 新增离线行走导出前的 `--smooth-output`，默认关闭。作者以 30 Hz 的 SOMA LAFAN1 样本报告 RP1 的关节 jerk RMS 从 417 降至 246；同一跨本体评测中足滑有小幅增加，后处理耗时单列，不是实时控制收益或真机稳定性证明。
+
 ## 源码运行时序图
+
+以固定提交的 `scripts/retarget/locomotion.py` 为例。Dexterous、HOI 和因果流式 Teleop 走各自入口，不会调用此离线导出平滑。平滑默认使用 9 帧窗口，若会违反配置中的碰撞或速度保护，则保留相应已求解姿势。
 
 ```mermaid
 sequenceDiagram
-    participant I as scripts/retarget 的 locomotion、dexterous 或 hoi
-    participant R as 任务加载配置与几何资产
-    participant A as solvers 逐帧求解
-    participant O as 任务保存轨迹文件
-    I->>R: 加载输入与配置
-    R-->>A: 生成结果
-    A->>O: 传递产物
-    Note over O: eval 单独统计接触和穿透
+    participant I as locomotion CLI
+    participant R as LocomotionRetargeter
+    participant S as CPU 运动学求解
+    participant O as 输出文件
+    I->>R: 单一人体模型、运动片段、RP1 配置
+    R->>S: retarget_many 批量求解
+    S-->>R: 未平滑的轨迹
+    opt 显式 smooth-output
+        I->>R: smooth 后处理与安全检查
+    end
+    I->>O: 保存 NPZ 和 summary.json
+    Note over O: 求解用时与后处理用时分开
 ```
 
 ## 实验与评测
@@ -84,7 +105,7 @@ EMR 在接触精度与速度上与接触感知基线比较。OmniRetarget 的交
 
 ## 局限与工程提示
 
-纯运动学不约束平衡、摩擦锥或电机力矩；薄壁、快速动作仍可能出现短时穿透。v0.1.2 的额外机器人主要是行走配置，不等于论文展示或验证了这些机型的全部任务。
+纯运动学不约束平衡、摩擦锥或电机力矩；薄壁、快速动作仍可能出现短时穿透。不同机型的发布支持不等于论文验证了全部任务。EMR 核心代码为 Apache-2.0，但作者标注 RP1 和 RP Hand 上游资产没有指定许可证，不能用算法许可证替代资产授权。
 
 ## 结论
 
@@ -95,9 +116,11 @@ EMR 在接触精度与速度上与接触感知基线比较。OmniRetarget 的交
 - [机器人动作重定向工作流](../methods/robot-motion-retargeting-workflow.md)
 - [移动操作](../tasks/loco-manipulation.md)
 - [OmniRetarget](./paper-hrl-stack-03-omniretarget.md)
+- [RP1 本体描述仓](./rp1-description.md)：区分厂商原始资产、EMR 派生模型与实际部署。
 
 ## 参考来源
 
+- [v0.1.9.1 源码、资产与验证归档](../../sources/repos/emr-v0191.md)
 - [原文与官方资源归档](../../sources/papers/emr_motion_retargeting_arxiv_2612_03948.md)
 
 ## 推荐继续阅读

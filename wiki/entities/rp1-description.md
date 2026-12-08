@@ -4,7 +4,7 @@ project_id: rp1-description
 code: https://github.com/Roboparty/RP1_description
 tags: [humanoid, urdf, mjcf, robot-model, simulation, open-source, roboparty]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-08
 related:
   - ./roboparty-rp1.md
   - ./roboparty.md
@@ -90,6 +90,8 @@ flowchart LR
 - **场景不匹配**：`rp1_flat.xml` / `rp1_rough.xml` 引用的是 28 DoF `robot.xml`，而训练配置使用 24 DoF 模型。
 
 ## 关联页面
+
+- [EMR v0.1.9.1](./paper-emr-motion-retargeting.md)：引用 RP1 本体描述并配套准备碰撞代理，支持 RP1 身体离线及流式重定向；RP Hand 是独立资产且该版本只支持离线手部重定向，不等于此描述仓包含控制器。
 
 - [GMR: 通用动作重定向](../methods/motion-retargeting-gmr.md) — 参考映射须使用与部署 DoF 一致的模型，24/28 轴资源和腕部配置不能混用。
 - [Inverse Dynamics Control（逆动力学控制，IDC）](../methods/inverse-dynamics-control.md) — 力矩模型需对齐质量、关节顺序与执行器映射，URDF/MJCF 的几何一致不自动保证动态一致。
