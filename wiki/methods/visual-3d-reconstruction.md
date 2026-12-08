@@ -66,6 +66,8 @@ flowchart LR
 
 ## 关联页面
 
+- [Proteus：穿衣人体模板对齐](../entities/paper-proteus-clothed-humans.md)：将合成三维网格配准到共同人体拓扑，并在真实扫描上验证下游模型。
+
 - [4K4World](../entities/paper-4k4world.md)：用固定稀疏视锥聚合多视图，并逐级恢复 4K 外观细节；不等同于度量重建。
 
 - [MeGAS](../entities/paper-megas-2606-23455.md)：区分从图像恢复的外观与随后在仿真中演化的温度、相变和拓扑。
