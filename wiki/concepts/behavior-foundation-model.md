@@ -152,6 +152,8 @@ flowchart TB
 
 ## 关联页面
 
+- [ExtendBFM](../entities/extendbfm.md)：将接触标签纳入全身控制接口，并用统一点集奖励衡量身体运动与物体响应。
+
 - [S-BFM：稀疏时空目标控制](../entities/paper-s-bfm.md) — 以空间约束 FB 表征与时间条件闭环蒸馏，把过渡动作和节奏交给低层控制器。
 
 - [BFM 综述（TPAMI 2025）](../entities/paper-bfm-survey-tpami-2025.md) — taxonomy 与活索引权威来源
