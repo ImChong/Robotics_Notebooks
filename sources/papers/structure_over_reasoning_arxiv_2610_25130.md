@@ -1,27 +1,10 @@
-# Structure over Reasoning（arXiv:2610.25130）
+# Structure over Reasoning: Unified Zero-Shot Navigation with a Small Vision-Language Model
 
-> 来源归档（paper）
-
-- **标题：** Structure over Reasoning: Unified Zero-Shot Navigation with a Small Vision-Language Model
-- **类型：** paper
-- **arXiv：** <https://arxiv.org/abs/2610.25130>
-- **PDF：** <https://arxiv.org/pdf/2610.25130>
-- **项目页：** <https://anonymous.4open.science/r/structure-over-reasoning-PAGE>
-- **入库日期：** 2026-11-01
-- **线索来源：** [模型还在思考，目标已经移动：机器人评测该把时间算进来吗？](../blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md)（具身智能小站，2026-11-01）
-- **一句话说明：** 把小VLM的方向判断累积到语义地图，再用图搜索和停止门控决定行动；统一预算仿真对照支持结构化设计，最强粗粒度基线差异的区间仍包含零。
-
-## 开源状态
-
-- **项目页未列 GitHub**（步骤 2.5 核查，2026-11-01）：项目页为 anonymous.4open.science 匿名链接，curl 返回 HTTP 401，无法核查代码。
-
-## 核心摘录（公众号转述，未核验原文表格）
-
-- 小模型导航，把感知证据交给结构处理。
-- 把小VLM的方向判断累积到语义地图，再用图搜索和停止门控决定行动；统一预算仿真对照支持结构化设计，最强粗粒度基线差异的区间仍包含零。
-- 指标：公众号未给具体数字，本页不引用。
-
-## 对 wiki 的映射
-
-- [paper-structure-over-reasoning](../../wiki/entities/paper-structure-over-reasoning.md)
-- [动态评测、技能编译与环境潜变量适配：具身智能小站 11-01 期 56 篇阅读坐标](../../wiki/overview/embodied-station-2026-11-01-56-papers-technology-map.md)
+- **作者：** Zeqi Li、Xunyi Zhao、Zerui Li、Sihao Lin、Qi Wu 和 ShiJie Li。
+- **机构：** Technical University of Munich；Adelaide University、Responsible AI Research Centre、Australian Institute for Machine Learning；Institute for Infocomm Research (I2R), A*STAR。
+- **版本：** arXiv:2610.25130v1，2026-10-18。
+- **原文：** [摘要](https://arxiv.org/abs/2610.25130v1) · [HTML](https://arxiv.org/html/2610.25130v1) · [PDF](https://arxiv.org/pdf/2610.25130v1)。
+- **通读：** 已完成
+- **核对范围：** 正文 §§I–V。表 I 是 30 步 Tel-Hop 同安装重跑；表 II–V 为消融与敏感性，细粒度主消融用 40 步；表 VI 仅模型调用耗时；表 VII 为 Go2 真机 25 回合／粒度。未自行运行代码或机器人。
+- **发布边界：** 论文只给匿名发布入口；复核时没有可确认的可执行实现、逐回合日志或视频发布。不能因匿名链接无法加载而断言一定未发布。
+- **映射：** [既有详情节点](../../wiki/entities/paper-structure-over-reasoning.md) · [最初盘点线索](../blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md)。
