@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-08] ingest | 收录 DejaVenu、AgentHOI、Luban、DexRetargetBench，核对 SnowBall 并更新 Anvil-RT 权重
+
 ## [2026-12-08] ingest | LoEI 具身智能分级：更新 arXiv v2，复核作者审计仓的固定版本
 
 ## [2026-12-08] ingest | 复核 Discrete Forcing，补 RoboTwin Clean 50 源码与评测入口
