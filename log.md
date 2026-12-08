@@ -567,6 +567,10 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-08] lint | 分类治理 6 项高频术语预警（新建 3/3 健康度概念页 wiki/concepts/mano.md 及原文/官网归档；ANYmal/bpy 归入已覆盖表；BSD-3-Clause/mixed/Simple 归入停用词并补齐 pytest 单测），全库达到 0 阻塞 / 0 信息型预警
+
+## [2026-12-08] lint | 每日全量 lint 巡检与确定性修复：补齐 3 篇 paper-* 三段式与 1 篇结论、7 篇评测/感知枢纽回链、1 篇 §5 局限与 72 篇来源一致页面 updated 时间戳（信息型预警 89→6 条，0 阻塞）
+
 ## [2026-12-08] ingest | 收录 Stanford Live Imitation 在线双臂模仿学习论文
 
 ## [2026-12-08] structural | 通读 #4585 中余下 36 篇论文的正文与方法相关附录，补齐原文归档及实验核对。Argus 补充方法和 NAVSIM 官方附件均已补录。
