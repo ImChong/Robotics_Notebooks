@@ -123,6 +123,12 @@ sequenceDiagram
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
 
+### 原文核对
+
+LIBERO 中 π0.5 从少样本 SFT 的 77.1% 到 Flow-Noise 的 98.3%。CALVIN scene D 的 π0.5 Flow-SDE 五连任务为 87.0%，与 ABC→D 的 79.1% 分属不同协议。GR00T N1.5 用 Flow-SDE 从 52.5% 升到 89.9%。
+
+新任务类别的 MetaWorld ML45 未见稳定泛化改善，ManiSkill 语义 OOD 也较难。附录 C.1 最后一段称单条示范，和同节方法列出的 40 条 π0.5 示范不一致。
+
 ## 工程实践
 
 分别记录 rollout、回报估计与策略更新。比较在线样本效率时固定起始权重和评估种子。

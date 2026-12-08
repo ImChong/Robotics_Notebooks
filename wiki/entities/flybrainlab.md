@@ -80,6 +80,12 @@ sequenceDiagram
 
 > 核对依据（2026-12-07）：[`FlyBrainLab/FBLClient@82ec09c7`](https://github.com/FlyBrainLab/FBLClient/tree/82ec09c72c27eb44558a7b03295e11844e46874a) 的 [`flybrainlab/Client.py`](https://github.com/FlyBrainLab/FBLClient/blob/82ec09c72c27eb44558a7b03295e11844e46874a/flybrainlab/Client.py)。
 
+### 原文核对
+
+三个中央复合体模型用相同 35 秒刺激，移除刺激后仅 B 与 C 继续保持活动峰；Hemibrain 与 FlyCircuit 的嗅觉模型用不同连接来源，响应存在时序差异。
+
+FlyCircuit 中相关连通性为推断，Hemibrain 的连接来自数据。公开客户端后端可查询，论文安装说明中的写库和 Neurokernel 执行需要完整部署及对应权限。
+
 ## 工程实践
 
 **仅可视化（最快）：**

@@ -112,6 +112,12 @@ First systematic survey of World Action Models (WAMs), clarifying boundaries bet
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
 
+### 原文核对
+
+Table 1 将 UniPi 列为像素解码、先预测后取动作、开环，将 LingBot-VA 列为像素可解码 latent、预测后动作头、交互；Table 2 将 FLARE 列为特征教师目标、联合嵌入骨干、分块。
+
+分类汇总了论文各自的协议，未重跑横向统一实验。第 7 节强调同一预算下报告成功率、时延、持续预测时长、峰值显存与接触失败类别。
+
 ## 工程实践
 
 分别记录预测输出、动作耦合和部署时是否解码。若比较延迟与控制收益，应对齐任务和动作步长。

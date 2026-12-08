@@ -136,6 +136,12 @@ sequenceDiagram
 - 总地图：[world-models-15-open-source-technology-map.md](../overview/world-models-15-open-source-technology-map.md)
 - 原始 source：[shenlan_wm_survey_09_gr1.md](../../sources/papers/shenlan_wm_survey_09_gr1.md)
 
+### 原文核对
+
+CALVIN 的连续任务平均完成数在 ABCD→D 为 4.21，在未见场景 ABC→D 为 3.06。保留未来预测但取消视频预训练时，ABCD→D 降至 3.82。真机在未见物体类别上的成功率是 30%，明显低于未见实例的 73%。
+
+未来帧预测有遮挡细节丢失。仿真中更远预测并未持续增益，无预训练的消融以 3 步优于 1 步和 5 步。
+
 ## 工程实践
 
 统一 CALVIN split 与序列初态，保留多步完成率。真机结果按独立的传感器及任务设置记录。

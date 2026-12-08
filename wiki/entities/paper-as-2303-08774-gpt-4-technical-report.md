@@ -94,6 +94,12 @@ flowchart LR
 
 > 核对依据（2026-12-07）：<https://arxiv.org/abs/2303.08774>、<https://github.com/openai/evals>。
 
+### 原文核对
+
+技术报告 Table 8 的多选考试平均从基础模型 73.7% 至 RLHF 模型 74.0%。System Card 的内部幻觉评估分别报告相对 GPT-3.5 的开放域和封闭域提升 19、29 个百分点，和公开 TruthfulQA 曲线采用不同协议。
+
+报告未公开模型规模、数据构成或足以复现的训练参数。系统卡的风险案例用于说明观察到的现象，缓解测试主要覆盖英文和美国语境，正文多选也不能推出开放回答能力不变。
+
 ## 工程实践
 
 - **系统卡安全防线与过度依赖治理**：模型级对齐无法彻底免疫「越狱（jailbreaks）」（如 Opposite Mode 与对抗性 System Message 攻击，Fig. 10），且随着模型能力增强与回复更显权威（加之 RLHF 后校准误差扩大），用户更易产生**过度依赖（Overreliance）**。OpenAI 在 System Card 第 4–5 节强调必须叠加产品层防护：使用政策、API 滥用监测、Moderation API 分类器与用户文档警示。

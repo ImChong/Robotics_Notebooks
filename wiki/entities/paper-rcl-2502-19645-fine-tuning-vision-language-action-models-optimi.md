@@ -131,6 +131,12 @@ sequenceDiagram
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
 
+### 原文核对
+
+LIBERO 单套独立策略平均 97.1%，四套合训 96.8%，合训加 FiLM 为 97.0%。ALOHA 舀取任务的阶段得分从无 FiLM 的 35.00 升到 100.00。BridgeData V2 子集的平均分为 69.2 对 65.8。
+
+真机阶段均分与 LIBERO 二值成功率采用不同口径。BridgeData V2 在 OpenVLA 预训练中出现过，且真机复测选的是原评测任务子集。
+
 ## 工程实践
 
 固定 LIBERO suite、checkpoint、初始状态、动作块大小和归一化键，逐项比较微调设置。

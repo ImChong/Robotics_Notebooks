@@ -112,6 +112,12 @@ Bypasses video generation to predict temporal evolution of frozen geometry found
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
 
+### 原文核对
+
+Cityscapes 深度 short/mid 的对应时距是 187.5/562.5 ms，KITTI 是 200/600 ms。附录估计位姿的 ATE 在 KITTI 和 TartanAir 为 0.4157 m 和 0.1464 m。
+
+所谓 upper bound 是将未来真图送入 VGGT 的上界基线。当前未验证以显式动作条件控制未来，异构大规模数据的长程泛化也未建立。
+
 ## 工程实践
 
 固定上下文帧、预测时域及相机条件。比较单帧重建与时序推理时统一所见输入。

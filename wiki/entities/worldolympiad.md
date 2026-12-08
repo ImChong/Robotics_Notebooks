@@ -95,6 +95,12 @@ sequenceDiagram
 
 > 核对依据（2026-12-07）：[`alibaba-damo-academy/WorldOlympiad@bb2e2409`](https://github.com/alibaba-damo-academy/WorldOlympiad/tree/bb2e240918d15d822250a33b3504672be545d10d) 的 [`README.md`](https://github.com/alibaba-damo-academy/WorldOlympiad/blob/bb2e240918d15d822250a33b3504672be545d10d/README.md)、[`batch_test/evaluate_pipelines.py`](https://github.com/alibaba-damo-academy/WorldOlympiad/blob/bb2e240918d15d822250a33b3504672be545d10d/batch_test/evaluate_pipelines.py)。
 
+### 原文核对
+
+同场景机器人子集的 Cosmos-Predict-2.5 总分 0.712，LingBot-World 为 0.684。人评取 20 个提示、八模型两两比较、五人独立评审共 2,800 个标签，模型级 Spearman ρ 为 0.95。
+
+几何主测静态背景，物理规则按可见证据打分。八模型、20 提示的相关性限于该人评样本，不代表对未测模型或真实控制成功率的验证。
+
 ## 工程实践
 
 1. **按样例目录准备视频和标注。** 官方 README 的批量评测输入包含参考视频、生成视频、`prompt.json`，以及推荐的 chunk 时间戳文件。

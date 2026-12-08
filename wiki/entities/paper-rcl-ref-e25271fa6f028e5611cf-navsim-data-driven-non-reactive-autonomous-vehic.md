@@ -145,6 +145,12 @@ sequenceDiagram
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
 
+### 原文核对
+
+navtest 中 TransFuser 与 PARA-Drive 均为 84.0 PDMS，LTF 为 83.8，人工轨迹为 94.8。附录区分私有竞赛 Hydra-MDP 的 92.7 与公开 navtest v1.1 的 91.3。
+
+非反应式回放无法反映交互或闭环误差积累，未覆盖红绿灯等规则；附录的 UniAD 优化消融表勾选与说明方向冲突，复现需核对代码。
+
 ## 工程实践
 
 固定 NAVSIM 版本和缓存构建协议。保存 agent、split 和 PDM 细项用于诊断。

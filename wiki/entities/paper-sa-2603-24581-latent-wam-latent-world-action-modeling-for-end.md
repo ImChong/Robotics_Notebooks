@@ -123,6 +123,12 @@ sequenceDiagram
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
 
+### 原文核对
+
+NAVSIM v2 为 89.3 EPDMS，零样本 HUGSIM 为 45.9 RC 和 28.9 HD-Score。完整模型 104M，在 A100 单样本三次预热后十次前向平均 107 ms。
+
+几何特征直接拼接为 88.0，蒸馏为 89.3。HUGSIM 的 HD-Score 含路线完成度，和 NAVSIM v2 EPDMS 的子项与聚合方式不同；均是基准结果。
+
 ## 工程实践
 
 NAVSIM 评估需要兼容 checkpoint、传感器数据与指标缓存，保留 EPDMS 输出用于复核。
