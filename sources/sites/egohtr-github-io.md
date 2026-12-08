@@ -1,5 +1,7 @@
 # EgoHTR 项目页（egohtr.github.io）
 
+> **2026-12-08 更新（优先于以下 9 月快照）：** 项目页现已链接 [官方重建与重定向仓](https://github.com/leggedrobotics/egohtr)；[数据集固定修订](https://huggingface.co/datasets/leggedrobotics/egohtr/tree/3c486fce489688bfa8924c1d004c5f2be87872c0) 手动审批、标注 CC BY 4.0，目录 `retargeted/g1_gmr_isaaclab/sequences/` 列出 55 个序列；API 存储约 1.05 TB，不等于单序列下载量，未读取 gated 文件。
+
 > 来源归档
 
 - **标题：** EgoHTR — Egocentric 4D Demonstrations of Human Terrain Traversal

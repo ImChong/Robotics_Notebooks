@@ -5,8 +5,10 @@
 - **标题：** EgoHTR: Egocentric 4D Demonstrations of Human Terrain Traversal
 - **缩写：** **EgoHTR** / Egocentric Human-Terrain Reconstruction
 - **类型：** paper / dataset / 4d-reconstruction / human-motion / perceptive-locomotion / humanoid
-- **arXiv：** <https://arxiv.org/abs/2607.13472>（PDF: <https://arxiv.org/pdf/2607.13472.pdf>）
-- **HTML：** <https://arxiv.org/html/2607.13472>
+- **arXiv：** <https://arxiv.org/abs/2607.13472>（[v2 PDF](https://arxiv.org/pdf/2607.13472v2)，2026-10-29）
+- **HTML：** <https://arxiv.org/html/2607.13472v2>
+- **通读：** 已完成
+- **复核：** v2 正文与附录 A–D；踏石消融仍是表 3，新增流程耗时和失效模式为表 4，HMR 对照为表 5；附录 D.3 为策略训练与部署。
 - **项目页：** <https://egohtr.github.io>
 - **机构：** 苏黎世联邦理工（ETH Zürich）；斯坦福大学（Stanford）；加州大学伯克利分校（UC Berkeley）；慕尼黑工业大学（TU Munich）
 - **作者：** Alex Brandes、Haig Conti Georges Sajelian、Manthan Patel、Dominik Hollidt、Chenhao Li、Matthias Heyrman、Oliver Hausdörfer、Manuel Kaufmann、Xi Wang、Jonas Frey、Angela P. Schoellig、Christian Holz、Marc Pollefeys、Marco Hutter 等
@@ -63,6 +65,10 @@
 - **开放边界（项目页核查，截至 2026-09-12 再确认）：** **Dataset** 已指向 HF [`leggedrobotics/egohtr`](https://huggingface.co/datasets/leggedrobotics/egohtr)；**Code (coming soon)**；GitHub org `egohtr` 仍仅站点仓 → 归类 **部分开源**（数据已发布，重建/训练管线待发布）。HF 归档见 [`sources/sites/egohtr-dataset-huggingface.md`](../sites/egohtr-dataset-huggingface.md)。
 
 **对 wiki 的映射：** sites 归档与实体页「开源状态 / 源码运行时序图：不适用」。
+
+## 2026-12-08 发布状态，以此覆盖上述 9 月历史记录
+
+[作者公开仓归档](../repos/egohtr.md)确认重建、优化和重定向入口；HF 含单独 G1 包且需人工审批。源代码仓不包含论文完整 PPO 训练／部署链。
 
 ## 当前提炼状态
 

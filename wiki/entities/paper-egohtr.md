@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, dataset, eth, stanford, berkeley, tum, humanoid, egocentric, 4d-reconstruction, human-motion, perceptive-locomotion, terrain, motion-retargeting, unitree-g1, smpl-x]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-08
 arxiv: "2607.13472"
 venue: "CoRL 2026"
+project_id: egohtr
+project: https://egohtr.github.io/
+code: https://github.com/leggedrobotics/egohtr
+original:
+  - ../../sources/papers/egohtr_arxiv_2607_13472.md
 related:
   - ../comparisons/humanoid-reference-motion-datasets.md
   - ./amass.md
@@ -22,10 +27,11 @@ sources:
   - ../../sources/papers/egohtr_arxiv_2607_13472.md
   - ../../sources/sites/egohtr-github-io.md
   - ../../sources/sites/egohtr-dataset-huggingface.md
-summary: "EgoHTR（ETH×Stanford×Berkeley×TUM，CoRL 2026 / arXiv:2607.13472）：Aria+Rokoko+BLK2GO 采集 55 条 rough-terrain 场景对齐 4D 人体运动（~1.37 h / 150k 帧）；局部 MPJPE 73.2 mm、全局 W-MPJPE 151.3 mm；数据集已上 HF leggedrobotics/egohtr（~719 GB）；重建/训练代码仍 coming soon（2026-09-12 再核查）。"
+  - ../../sources/repos/egohtr.md
+summary: "EgoHTR（ETH×Stanford×Berkeley×TUM，CoRL 2026 / arXiv:2607.13472）：Aria+Rokoko+BLK2GO 采集 55 条 rough-terrain 场景对齐 4D 人体运动（~1.37 h / 150k 帧）；局部 MPJPE 73.2 mm、全局 W-MPJPE 151.3 mm；作者已发布重建与重定向代码；HF 有原始数据与 G1 重定向产物，下载需人工审批。"
 ---
 
-# EgoHTR：第一视角粗糙地形人–场景 4D 演示
+# EgoHTR: Egocentric 4D Demonstrations of Human Terrain Traversal · 第一视角粗糙地形人–场景 4D 演示
 
 **EgoHTR**（*EgoHTR: Egocentric 4D Demonstrations of Human Terrain Traversal*，arXiv:[2607.13472](https://arxiv.org/abs/2607.13472)，[项目页](https://egohtr.github.io)）由 **ETH Zürich** 联合 **Stanford、UC Berkeley、TU Munich** 提出：用可穿戴 egocentric 传感 + 便携 3D 扫描，在无结构粗糙地形上重建 **场景对齐** 的 4D 人体运动，填补「mimic 需要场景上下文、现有数据集偏平地/室内」的缺口，并在 Unitree G1 上验证感知 locomotion。
 
@@ -51,11 +57,11 @@ summary: "EgoHTR（ETH×Stanford×Berkeley×TUM，CoRL 2026 / arXiv:2607.13472�
 | 字段 | 内容 |
 |------|------|
 | **机构** | 苏黎世联邦理工（ETH Zürich）；斯坦福大学（Stanford）；加州大学伯克利分校（UC Berkeley）；慕尼黑工业大学（TU Munich） |
-| **会议 / arXiv** | **CoRL 2026** accepted；[2607.13472](https://arxiv.org/abs/2607.13472)（约 2026-07-15 预印本） |
+| **会议 / arXiv** | **CoRL 2026** accepted；[2607.13472](https://arxiv.org/abs/2607.13472)（v1：2026-07-15；[v2](https://arxiv.org/abs/2607.13472v2)：2026-10-29） |
 | **规模** | **7** 场景 / **8** 被试 / **55** 序列 / **1.37 h** / ~**150k** 帧 @ 30 fps |
 | **传感** | Aria Gen.1 + Rokoko Pro II + Leica BLK2GO（可选第二 Aria / 固定相机） |
 | **下游** | HMR / 4D human-scene 基准；Unitree G1 感知全身跟踪 |
-| **开源（截至 2026-09-12 再核查）** | **部分开源**：数据集 [HF `leggedrobotics/egohtr`](https://huggingface.co/datasets/leggedrobotics/egohtr)（~**719 GB**）；项目页 **Code (coming soon)**；无可运行重建/训练仓 |
+| **发布状态（2026-12-08 核查）** | [公开重建与重定向仓](https://github.com/leggedrobotics/egohtr)；[HF 数据集](https://huggingface.co/datasets/leggedrobotics/egohtr) 需人工审批，另含 G1 重定向产物；本仓不是论文 PPO 训练与部署的完整发布 |
 
 ## 为什么重要
 
@@ -71,8 +77,8 @@ summary: "EgoHTR（ETH×Stanford×Berkeley×TUM，CoRL 2026 / arXiv:2607.13472�
 | **主体** | 人体（SMPL-X）+ **稠密场景 mesh/点云** |
 | **表示** | 参数化身体 + ego/exo 视频/SLAM + 场景几何 + 可选 mocap GT |
 | **任务侧重** | **粗糙地形穿越**、场景感知 mimic、4D 重建评测 |
-| **预重定向** | 否（人体参考）；G1 侧另走 OmniRetarget/GMR 管线 |
-| **许可 / 获取** | HF 数据集已发布（访问可能需登录授权）；以项目页 / HF 卡片为准 |
+| **预重定向** | 有人体参考，也有独立发布的 G1 重定向包；不要混用两者 |
+| **许可 / 获取** | HF 标注 CC BY 4.0，并要求人工审批及遵守禁止再识别等数据条款 |
 | **选型提示** | 要 **场景对齐 + rough terrain** 人演示 → 可下载 HF 数据；要最大人体分布仍选 [AMASS](./amass.md)；要已重定向 G1 locomotion 选 PHUMA |
 
 ## 核心原理
@@ -122,7 +128,7 @@ flowchart TB
 | **全局 HPS** | W-MPJPE **151.3 mm**；WA-MPJPE **66.7 mm**；RTE **0.09%**（自称首个报告全局人–场景 HPS 的数据集之一） |
 | **mimic 消融（Table 3）** | stepping stones：加脚接触奖励后 Max SR **67%→72%**，收敛步数 **7.14→5.72**（×10⁸）；Flat/Beam 成功率持平、收敛略快 |
 | **参考噪声** | 根平移噪声 **>0.1 m** 使训练崩溃；约 **0.05 m** 仍可训 |
-| **HMR 基准（Table 4）** | 外视 JOSH SR **57.2%** / Human3R **80.5%**；EgoAllo 局部 MPJPE **161.1** / PA **111.5**（偏平地先验） |
+| **HMR 基准（v2 Table 5）** | 外视 JOSH SR **57.2%** / Human3R **80.5%**；EgoAllo 局部 MPJPE **161.1** / PA **111.5**（偏平地先验） |
 | **真机** | Unitree G1 上 beam / box-up 等原子技能部署演示 |
 
 ## 结论
@@ -134,7 +140,7 @@ flowchart TB
 3. **重建三阶段** — MoCap→SMPL-X、拍手同步（<60 ms）、Aria 锚定 + ICP 到 BLK2GO 场景。
 4. **局部/全局 HPS** — mocap GT 子集 MPJPE **73.2** / PA **54.3** mm；全局 W-MPJPE **151.3** / WA **66.7** mm、RTE **0.09%**。
 5. **下游 mimic** — 高度图条件 PPO + 时间脚接触奖励（踏石 SR +5 pp、收敛更快）；G1 有 beam/box-up 等演示。
-6. **部分开源** — 数据集已上 [HF](https://huggingface.co/datasets/leggedrobotics/egohtr)（~719 GB）；重建/训练代码仍 *coming soon*（2026-09-12 再确认）；规模适合基准/fine-tune，不宜单独撑 foundation 预训练。
+6. **发布范围** — 重建和重定向代码已公开；人体原始数据及 G1 重定向包已上架（需审批），不等于整个论文训练栈和部署权重已公开。
 
 ## 对比定位
 
@@ -148,7 +154,33 @@ flowchart TB
 
 ## 源码运行时序图
 
-**不适用**（截至 2026-09-12 再核查）：[项目页](https://egohtr.github.io) **Code (coming soon)**；GitHub org 仅有站点仓 [`egohtr/egohtr.github.io`](https://github.com/egohtr/egohtr.github.io)，无可辨识的训练/重建入口，无法绘制可复现运行时序。数据集已发布于 [HF](https://huggingface.co/datasets/leggedrobotics/egohtr)；管线代码开放后应在 `sources/repos/` 补档并补本图。
+[官方源码固定提交](https://github.com/leggedrobotics/egohtr/tree/55f6d48e7bfa645ffb9149449ff0ed7f220c3d15) 中，`scripts/generate.py` 创建 `PipelineConfig`、`EgoHTGPipeline` 和单序列 `SequenceContext`。即使缓存存在，生成入口仍初始化加载器和人体模型；只看已发布 G1 轨迹应优先用相应产物和可视化入口。README 中的多 Aria 示例写 `--multi`，固定源码明确注册的完整参数名是 `--multi_aria`。以下是静态源码核对，不是实际重建或上机记录。
+
+```mermaid
+sequenceDiagram
+    participant CLI as scripts.generate
+    participant P as EgoHTGPipeline.run
+    participant G as 数据生成与优化
+    participant R as EgoHTGRetargeter
+    CLI->>P: 配置和序列路径
+    P->>P: 加载 config.yaml、传感器及 SMPL-X
+    opt 无缓存或要求重算
+        P->>G: 生成同步序列 full_sequence.npz
+    end
+    opt 启用优化且需重算
+        P->>G: 生成优化序列 full_opt_sequence.npz
+    end
+    opt 启用评测且有 MoCap 真值
+        P->>G: 误差评测
+    end
+    opt 启用重定向
+        P->>R: 载入同步序列；按需生成碰撞资产
+        R-->>P: 重定向产物
+    end
+    opt 启用 Rerun
+        P->>G: 可视化序列
+    end
+```
 
 ## 工程实践
 
@@ -156,16 +188,16 @@ flowchart TB
 |----|------|
 | **选型** | 需要 **人–地形耦合参考**（踏石/梁/废墟）时纳入候选；勿与纯人体 AMASS 混为一谈 |
 | **精度预期** | 局部 MPJPE ~73 / PA ~54 mm；全局 W-MPJPE ~151 / WA ~67 mm、RTE ~0.09%（mocap GT 子集） |
-| **上机路径** | 从 [HF 数据集](https://huggingface.co/datasets/leggedrobotics/egohtr) 取 `retarget/` 或自跑 OmniRetarget/GMR → 加接触奖励的 mimic PPO → 高度图条件策略 |
-| **开源跟进** | 数据集已可下载；仍须跟进项目页 **Code** 是否放出重建/训练仓（2026-09-12 仍 coming soon） |
-| **源码运行时序图** | **不适用**（原因见上节） |
+| **上机路径** | 从 [HF 数据集](https://huggingface.co/datasets/leggedrobotics/egohtr) 选择 `retargeted/g1_gmr_isaaclab/` 下的轨迹与对应地形；与论文训练配置、地形观测和控制输入核对后再上机 |
+| **下载策略** | HF 固定修订目录列出 55 个 G1 序列名；优先申请后按需读取轨迹与地形，不必先下载完整人体档案 |
+| **关联实现** | [ORCS](./orcs.md) 提供独立的 EgoHTR → G1 / UMR 工作流，不能与作者重建代码或论文控制器等同 |
 
 ## 局限与风险
 
 - **规模：** 1.37 h 适合基准与 fine-tune，不足以单独撑大规模 foundation 预训练。
 - **场景假设：** 静态环境、无关节物体；手部跟踪未并入身体模型；无事后联合人–场景优化。
 - **硬件失败模式：** 无特征环境、高加速机动可能击穿定位。
-- **开放风险：** **重建/训练代码仍未公开**；HF 数据约 **719 GB** 且可能需授权；复现管线须等官方代码或自研对齐 schema。
+- **开放风险：** 重建／重定向源码已公开但固定提交根目录未见独立 LICENSE；HF 实际为人工审批，全库元数据存储约 1.05 TB（不是单序列下载量）。代码和数据都不能代替训练配置、传感器标定和真机验收。
 
 ## 关联页面
 
@@ -182,6 +214,7 @@ flowchart TB
 
 ## 参考来源
 
+- [EgoHTR 官方代码归档](../../sources/repos/egohtr.md)
 - [EgoHTR 论文摘录](../../sources/papers/egohtr_arxiv_2607_13472.md)
 - [EgoHTR 项目页归档](../../sources/sites/egohtr-github-io.md)
 - [EgoHTR 数据集 Hugging Face 归档](../../sources/sites/egohtr-dataset-huggingface.md)
