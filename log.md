@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-08] ingest | 复核安全条件化动作跟踪：补仿真指标口径和 ONNX 部署时序
+
 ## [2026-12-08] ingest | 收录 NVIDIA Halos 物理 AI 安全平台与 Outside-In 开源蓝图
 
 ## [2026-12-08] ingest | 收录 12 月 8 日机器人热榜十篇论文，核对源码与评测口径
