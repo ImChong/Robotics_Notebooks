@@ -86,3 +86,8 @@ flowchart LR
 
 - [论文全文与发布状态归档](../../sources/papers/curry_arxiv_2612_06923.md)
 - [作者项目页](https://terryzhang30.github.io/curry/)
+
+## 推荐继续阅读
+
+- [ResMimic 原文](https://arxiv.org/abs/2510.05070)：对照显式物体状态残差与深度条件残差的输入边界。
+- [HumanX 原文](https://arxiv.org/abs/2602.02473)：查看其引用的参考动作与交互轨迹生成方法。
