@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-08] ingest | 收录 Strata 消费级硬件本地模型推理
+
 ## [2026-12-08] ingest | 收录 EMR v0.1.9.1 对 RP1 和 RP Hand 的支持范围
 
 ## [2026-12-08] ingest | 复核 EgoHTR v2 与公开重建、G1 重定向产物
