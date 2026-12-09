@@ -10,10 +10,10 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "eslint": "^10.16.0",
-    "globals": "^17.14.0",
+    "globals": "^17.15.0",
     "jsdom": "31.0.1",
     "markdown-it": "15.0.3",
-    "mermaid": "12.4.0",
-    "puppeteer-core": "^25.19.0"
+    "mermaid": "12.4.1",
+    "puppeteer-core": "^26.0.0"
   }
 }

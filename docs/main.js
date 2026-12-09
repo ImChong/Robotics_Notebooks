@@ -3055,8 +3055,8 @@
   // integrity / crossorigin 与原静态标签保持一致。
   var KATEX_CDN_BASE = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
   // Keep this exact version in sync with package.json and the Mermaid CI parser.
-  var MERMAID_CDN_URL = 'https://cdn.jsdelivr.net/npm/mermaid@12.4.0/dist/mermaid.min.js';
-  var MERMAID_CDN_INTEGRITY = 'sha384-n1jHfucCtiftsu9hl/KCcarRUTI3jLj33rYUj5vXdu3PkUfNVZh6p9TcXnwiHLv/';
+  var MERMAID_CDN_URL = 'https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js';
+  var MERMAID_CDN_INTEGRITY = 'sha384-z0cuOi4jvuyyFKlaE/uufTDT1IuX+FasUgwIYWcQpTQbzihEruzZs4waB7YMxREO';
   var _externalAssetPromises = {};
 
   /** 同一 URL 只注入一次；失败清除记录，后续渲染可重试。 */
