@@ -1,42 +1,27 @@
-# sim-plugin-starccm（svd-ai-lab/sim-plugin-starccm）
+# sim-plugin-starccm
 
-- **类型：** GitHub 仓库
-- **仓库：** <https://github.com/svd-ai-lab/sim-plugin-starccm>
-- **默认分支：** `main`
-- **源码状态：** 2026-10-07 记录为公开，2026-12-09 原地址及 raw README 无法读取
+- **类型：** GitHub 中可独立安装的求解器插件
+- **官方源码：** <https://github.com/svd-ai-lab/sim-cli/tree/7f43742a6f59bece1dee046700c4b040db3e024b/plugins/starccm>
+- **核验日期：** 2026-12-09
 - **许可证：** Apache-2.0
-- **核验日期：** 2026-10-07
-- **文章来源：** [《我把全网 CAE、CFD相关的 Skill 扒了一遍，这份清单建议先收藏！》](../blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
+- **通读：** 已完成
+- **核对范围：** 通读当前插件 README、许可说明和兼容性矩阵，核对 pyproject.toml、驱动发现、CLI 的 run、runner.execute_script 和 StarccmDriver.run_file。
+- **历史入口：** <https://github.com/svd-ai-lab/sim-plugin-starccm>。2026-10-07 的归档记录为公开，此轮原仓和 raw README 均不可获取。
 - **知识节点：** [sim-plugin-starccm](../../wiki/entities/svd-ai-lab-sim-plugin-starccm.md)
 
-- **通读：** 未完成
+## 现行发布与运行
 
-- **核对范围：** 已核对官方仓及 raw README 入口，当前均无法获取。
+原独立仓已无法读取。维护方在 sim-cli 主仓的 plugins/starccm 子目录提供了同名可独立安装包，README、包元数据和 StarccmDriver 一致指向 Java 宏的单次批处理入口。
 
-## 仓库说明
+- 插件版本为 0.1.0，依赖 sim-cli-core 0.3 或更新版本。包注册 `sim.drivers`、`sim.skills` 和 `sim.plugins` 三组入口。
+- `sim run --solver starccm path/to/macro.java` 根据求解器名加载驱动。`execute_script()` 采集工作区变化，并交给 `StarccmDriver.run_file()` 调用主机的 `starccm+ -batch`。
+- 驱动返回退出码和标准输出、错误输出。CLI 尝试从输出末尾解析结构化 JSON，写入运行历史和原始日志。插件兼容性配置列出 21.02/2602，主机需单独安装并授权 STAR-CCM+。
 
-Use AI coding agents with STAR-CCM+ via sim-cli: simulation setup, solver runs, scene/result inspection, replayable artifacts.
+## 参考资料
 
-
-**仓库映射说明：** 文章未给出该项目完整的 owner/repository URL；此处按文章中的项目名/描述与公开 GitHub 仓库匹配。引用时请以本页链接的仓库 README 为准。
-
-## 文章中的定位
-
-sim-cli 的 STAR-CCM+ 外置驱动，使用 Java StarMacro 通过 `starccm+ -batch` 执行；插件同时注册驱动和技能目录，并含兼容性矩阵。
-
-文章的选择、成熟度判断与演示描述属于作者的策展意见；本归档只将其作为来源线索，不视作独立性能评测。
-
-## 访问与复现边界
-
-2026-10-07 的仓库 API 记录为 Apache-2.0，未标记为归档。此次请求未取得当前 README 或代码。商用求解器需要独立安装与授权。
-
-## 关联资料
-
-- [sim-plugin-starccm 项目详情](../../wiki/entities/svd-ai-lab-sim-plugin-starccm.md)
-- [原始公众号文章](../blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
-- [GitHub README](<https://github.com/svd-ai-lab/sim-plugin-starccm/blob/main/README.md>)
-
-## 当前核对范围
-
-- 官方仓与原始 README 无法访问。归档中的历史摘要仍可导航。
-- 对应条目：[sim-plugin-starccm（svd-ai-lab/sim-plugin-starccm）](../../wiki/entities/svd-ai-lab-sim-plugin-starccm.md)
+- [插件 README](https://github.com/svd-ai-lab/sim-cli/blob/7f43742a6f59bece1dee046700c4b040db3e024b/plugins/starccm/README.md)
+- [包元数据](https://github.com/svd-ai-lab/sim-cli/blob/7f43742a6f59bece1dee046700c4b040db3e024b/plugins/starccm/pyproject.toml)
+- [驱动发现](https://github.com/svd-ai-lab/sim-cli/blob/7f43742a6f59bece1dee046700c4b040db3e024b/src/sim/drivers/__init__.py)
+- [CLI](https://github.com/svd-ai-lab/sim-cli/blob/7f43742a6f59bece1dee046700c4b040db3e024b/src/sim/cli.py) 与 [执行器](https://github.com/svd-ai-lab/sim-cli/blob/7f43742a6f59bece1dee046700c4b040db3e024b/src/sim/runner.py)
+- [STAR-CCM+ 批处理驱动](https://github.com/svd-ai-lab/sim-cli/blob/7f43742a6f59bece1dee046700c4b040db3e024b/plugins/starccm/src/sim_plugin_starccm/driver.py)
+- [最初的策展文章](../blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
