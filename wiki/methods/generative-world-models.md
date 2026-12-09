@@ -553,6 +553,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [JAM](../entities/paper-jam.md)：在共享潜在状态上同时学习动作生成与状态转移。
+
 - [GenLPO](../entities/paper-genlpo.md)：从多视角驾驶生成误差构造局部偏好对，后训练世界模型。
 
 - [VLD-WAM](../entities/paper-vld-wam.md)：不生成未来像素，改为预测视觉潜特征的帧间变化，用于动作学习。

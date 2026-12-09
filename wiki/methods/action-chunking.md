@@ -285,6 +285,8 @@ ACT 评测中开启 temporal_agg 时每步查询策略并重叠融合。同时�
 
 ## 关联页面
 
+- [The Illusion of Success](../entities/paper-illusion-of-success.md)：当示范停顿覆盖整个动作执行窗口时，区分动作块冻结和任务示范本身成功。
+
 - [From VLMs to VLAs](../entities/blog-srinivasan-from-vlms-to-vlas.md)：用 CPU 教学实验分开看块长、时延、控制频率和扰动后的响应。
 
 - [FAR](../entities/paper-a-simple-world-action-model.md)：用冻结视觉特征作单次动作块回归，不需要逐步动作去噪。

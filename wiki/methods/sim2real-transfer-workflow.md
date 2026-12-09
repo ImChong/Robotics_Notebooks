@@ -61,6 +61,9 @@ flowchart LR
 
 ## 关联页面
 
+- [ReEmbody](../entities/paper-reembody.md)：借源示范生成目标本体的数据并微调，区分零目标真机示范与免训练。
+- [RoboSimReady](../entities/paper-robosimready.md)：在几何相似之外分别评估资产可加载、物理稳定和实际交互。
+
 - [Sim2Real](../concepts/sim2real.md)
 - [关节辨识实验](sim2real-joint-sysid-experiment-design.md)
 - [视觉域适应](domain-adaptation-for-sim2real.md)

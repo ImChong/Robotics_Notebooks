@@ -275,6 +275,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [DemoShift-Bench](../entities/paper-demoshift-bench.md)：将日常示范的视频视角、速度、干扰和语言冲突分别纳入策略评测。
+
 - [FINEST](../entities/paper-finest.md)：在同示范预算下对照直接插入与带失败纠偏的探索示范。
 
 - [RePace](../entities/paper-repace-demonstration-speedup.md)：离线重定时保留关键交互段，应将任务成功和步数变化一起报告。
