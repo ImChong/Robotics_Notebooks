@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [course, nvidia, isaac-lab, isaac-sim, reinforcement-learning, sim2real, cartpole, manipulation, manager-based, skrl, ppo]
-status: complete
-updated: 2026-09-06
+status: draft
+updated: 2026-12-09
 related:
   - ./nvidia-physical-ai-learning.md
   - ./nvidia-brev.md
@@ -56,6 +56,10 @@ summary: "NVIDIA 官方 Isaac Lab 入门四模块课：Sim/Lab 分工与 MDP 工
 - **补上「怎么写一个 Lab 任务」这一环。** 本库已有 [Isaac Lab](./isaac-lab.md) 实体与 [默认环境清单](./isaac-lab-default-environments.md)；本课给出 **external template + manager 配置** 的可跟做路径，避免只会跑官方 `Isaac-*-v0`。
 - **与 SO-101 课分工。** [SO-101 Sim2Real](./nvidia-so101-sim2real-lab-workflow.md) 是 **VLA + 真机四策略对照**；本课是 **RL + manager-based 任务设计**。两条都在同一门户，不要混成一门课。
 - **第四模块把 gap 分类钉死。** 近似 / 模型 / 未建模动力学 → 三类对策，可直接对照 [Sim2Real](../concepts/sim2real.md)、[Domain Randomization](../concepts/domain-randomization.md)、[Privileged Training](../concepts/privileged-training.md)。
+
+## 版本核对（2026-12-09）
+
+本页以下四模块对应 2026-08 的历史笔记。官方 [latest](https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/index.html) 现显示 2026-11.3，设基础、Isaac Lab 基本操作、SO-101 机械臂、Microduck 与 Sim2Real 五条路线。旧章节路径未能获取，不能用新版首页替代原四模块通读。
 
 ## 开源与运行入口（步骤 2.5）
 

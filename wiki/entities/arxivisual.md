@@ -6,10 +6,10 @@ tags:
   - arxiv
   - manim
   - education
-  - open-source
+  - source-available
   - llm
 status: complete
-updated: 2026-09-18
+updated: 2026-12-09
 related:
   - ./arxiv.md
   - ./manim.md
@@ -18,6 +18,8 @@ sources:
   - ../../sources/sites/arxivisual-org.md
   - ../../sources/repos/arxivisual.md
   - ../../sources/blogs/arxivisual_org_tool_2026-09-18.md
+original:
+  - ../../sources/repos/arxivisual.md
 summary: "arXivisual（arxivisual.org）：把 arXiv 论文变成 scrollytelling 阅读页 + AI 生成 Manim 动画与 TTS 旁白；多智能体 ingest→validate→render 管线；GitHub 可本地复现（截至入库日无 LICENSE 文件）。"
 ---
 
@@ -50,10 +52,10 @@ summary: "arXivisual（arxivisual.org）：把 arXiv 论文变成 scrollytelling
 
 | 项 | 内容 |
 |----|------|
-| **类型** | Web 应用 + 开源全栈（Next.js + FastAPI） |
+| **类型** | Web 应用 + 源码公开（Next.js + FastAPI） |
 | **上游** | arXiv Atom API；优先 ar5iv HTML，回退 PDF 解析 |
 | **动画** | Manim Community + manim-voiceover |
-| **开源** | **已开源**（GitHub 可本地运行）；**截至 2026-09-18 根目录无 LICENSE 文件** |
+| **发布状况** | GitHub 公开前后端与本地运行文档；截至 2026-12-09 固定源码根目录未见 LICENSE |
 | **在线** | 免费；`/explore` 浏览已处理论文缓存 |
 
 ## 核心原理
@@ -85,7 +87,7 @@ flowchart LR
 
 ## 源码运行时序图
 
-节点对齐 [`sources/repos/arxivisual.md`](../../sources/repos/arxivisual.md) 与 README Quick Start。
+核对 [固定版 e981605](https://github.com/rajshah6/arXivisual/tree/e9816058a33f429663aa138199363402274aa630/backend) 的 FastAPI 路由、后台作业及生成逻辑；此处作业流程不等于已运行付费模型或渲染。
 
 ```mermaid
 sequenceDiagram
@@ -98,8 +100,8 @@ sequenceDiagram
     participant Manim as Manim + voiceover
     participant Store as R2 / media/videos
     User->>Web: 提交 arXiv ID 或 arxivisual.org/abs/…
-    Web->>API: POST 创建处理任务
-    API->>Job: Ingest → Analyze → Generate
+    Web->>API: POST /process 校验和复用已有作业
+    API->>Job: 若新建则后台调度 process_paper_job
     Job->>LLM: 分段分析与 Manim 代码
     LLM-->>Job: 场景代码 + 分镜
     Job->>Manim: Validate + Render
@@ -129,7 +131,7 @@ sequenceDiagram
 - **动画正确性：** validation gate 保证 **可运行**，不保证 **物理/数学语义** 与原文一致——工程选型与写 wiki 时仍须读 primary source。
 - **许可空白：** 截至入库日 GitHub 无 LICENSE；仅适合个人学习/内部 demo，不宜默认嵌入商业产品。
 
-## 与其他页面的关系
+## 关联页面
 
 - [arXiv](./arxiv.md) — 上游预印本档案与本库 `paper-*` 默认外链层
 - [Manim](./manim.md) — 动画引擎；arXivisual 是其 **LLM 驱动批量应用** 实例

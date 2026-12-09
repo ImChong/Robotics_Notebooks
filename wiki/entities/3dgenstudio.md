@@ -8,12 +8,12 @@ tags:
   - generative-ai
   - local-first
   - mcp
-  - open-source
+  - source-available
   - asset-pipeline
   - dcc
   - 3d-gen-studio
 status: complete
-updated: 2026-11-07
+updated: 2026-12-09
 related:
   - ../concepts/text-to-cad.md
   - ./blender.md
@@ -33,7 +33,9 @@ sources:
   - ../../sources/sites/3dgenstudio-com.md
   - ../../sources/repos/3dgenstudio.md
   - ../../sources/repos/comfyui.md
-summary: "3D Gen Studio（visualbruno/3DGenStudio，v2.1.0）是本地优先的开源 AI 网格生产工作台：Kanban/Graph 编排 ComfyUI 与外部 API，覆盖文生图→mesh→UV/纹理→导出，并内置 Mesh Editor 与 MCP Server；产出 GLB/OBJ 等静态网格，非 STEP/URDF 工业或仿真关节真值。"
+original:
+  - ../../sources/repos/3dgenstudio.md
+summary: "3D Gen Studio（visualbruno/3DGenStudio，v4.2.3）是本地优先的源码公开 AI 网格生产工作台：Kanban/Graph 编排 ComfyUI 与外部 API，覆盖文生图→mesh→UV/纹理→导出，并内置 Mesh Editor 与 MCP Server；产出 GLB/OBJ 等静态网格，非 STEP/URDF 工业或仿真关节真值。"
 ---
 
 # 3D Gen Studio
@@ -42,7 +44,7 @@ summary: "3D Gen Studio（visualbruno/3DGenStudio，v2.1.0）是本地优先的�
 
 **3D Gen Studio** 是以 ComfyUI 与外部 AI API 为生成后端的本地优先 3D 网格资产工作台，与 CozyClay 的场景/动作/镜头预演定位不同。
 
-**3D Gen Studio**（[visualbruno/3DGenStudio](https://github.com/visualbruno/3DGenStudio)，官网 [3dgenstudio.com](https://www.3dgenstudio.com/)，产品版本 **v2.1.0**）是面向 **AI 驱动 3D 网格生产** 的 **本地优先** 开源工作台：在单一可视化界面中编排 **文生图 → 图像编辑 → 网格生成 → UV / 纹理 → 导出**，原生对接 **ComfyUI** 与外部 REST/GraphQL API，并提供 Kanban、Node Graph、Assets Library、Mesh Editor 与 **MCP Server**。由 **Bruno Fargnoli（visualbruno）** 维护。
+**3D Gen Studio**（[visualbruno/3DGenStudio](https://github.com/visualbruno/3DGenStudio)，官网 [3dgenstudio.com](https://www.3dgenstudio.com/)，产品版本 **v4.2.3**）是面向 **AI 驱动 3D 网格生产** 的 **本地优先** 源码公开工作台：在单一可视化界面中编排 **文生图 → 图像编辑 → 网格生成 → UV / 纹理 → 导出**，原生对接 **ComfyUI** 与外部 REST/GraphQL API，并提供 Kanban、Node Graph、Assets Library、Mesh Editor 与 **MCP Server**。由 **Bruno Fargnoli（visualbruno）** 维护。
 
 ## 英文缩写速查
 
@@ -63,7 +65,7 @@ summary: "3D Gen Studio（visualbruno/3DGenStudio，v2.1.0）是本地优先的�
 |------|------|
 | 机构 | 三维生成工作室（3D Gen Studio）/ Bruno Fargnoli（visualbruno） |
 | 类型 | 本地优先 AI 网格生产工作台（ComfyUI 编排层） |
-| 版本 | v2.1.0（2026-07 官网与 `package.json`） |
+| 版本 | v4.2.3（2026-12-09 核对的 `package.json`，非发行标签） |
 | 代码 | <https://github.com/visualbruno/3DGenStudio> |
 | 许可 | 3D Gen Studio Community License（生成物归用户；禁转售软件本体与付费 SaaS） |
 
@@ -74,7 +76,7 @@ summary: "3D Gen Studio（visualbruno/3DGenStudio，v2.1.0）是本地优先的�
 3. **Agent 可自动化：** 内置 MCP（项目、卡片、图、工作流、mesh tools），可与 Claude / Cursor 等宿主批处理资产生成；对照 [FreeCAD MCP](./freecad-mcp.md)（遥控桌面 CAD）与 [CAD Skills](./cad-skills.md)（build123d→STEP），本产品落在 **网格生产编排** 一侧。
 4. **Local-first：** 项目与资产落盘本地、可 Git 同步，便于实验室环境复现与离线迭代，避免把中间资产锁进单一云厂商。
 
-## 核心结构 / 机制
+## 核心机制
 
 | 模块 | 角色 |
 |------|------|
@@ -107,38 +109,34 @@ flowchart LR
   M -.-> D
 ```
 
-### 源码运行时序图
+## 源码运行时序图
 
-主仓 **已开源**（Community License）。下列时序对齐 README 安装步骤与 `docs/mcp.md` / `python-server` 入口。
+本图只覆盖 [固定源码 b2c16b1](https://github.com/visualbruno/3DGenStudio/blob/b2c16b135adee41f651867deacf0c209dd039c5b/server.js) 的 ComfyUI 工作流，不代表外部 API 或 Python 网格处理的调用链。
 
 ```mermaid
 sequenceDiagram
   autonumber
-  actor User
-  participant FE as Vite React 前端
-  participant BE as Express server.js<br/>:3001
+  participant FE as Kanban 或 Graph 前端
+  participant BE as Express server.js
   participant CU as ComfyUI 实例
-  participant PY as python-server<br/>mesh-tools
-  participant Disk as 本地项目 / Assets
-  User->>FE: npm run dev / 桌面端
-  FE->>BE: 配置 ComfyUI host、API keys
-  User->>FE: Kanban/Graph 触发 workflow
-  FE->>BE: 排队 ComfyUI / 外部 API
-  BE->>CU: 提交 workflow + 动态参数
-  CU-->>BE: 图像 / mesh 输出
-  BE->>Disk: 写入 Assets、推进卡片列
-  opt Auto UV / Retopo / 缩略图
-    BE->>PY: mesh-tools HTTP
-    PY-->>BE: 处理后网格
-    BE->>Disk: 版本化保存
+  participant Store as 项目资产
+  FE->>BE: POST /api/comfyui/workflows/run
+  BE->>BE: 载入工作流、解析输入并绑定参数
+  opt 输入含上传文件
+    BE->>CU: uploadComfyInputFile
   end
-  opt MCP Agent
-    User->>BE: POST /mcp 工具调用
-    BE->>FE: 建卡 / 构图 / 跑流 / 导出
+  BE->>CU: queueComfyPrompt 提交 /prompt
+  CU-->>BE: 返回可跟踪的 promptId
+  BE-->>FE: 先返回队列凭据
+  BE->>CU: 后台 waitForComfyHistory 获取结果
+  CU-->>BE: 工作流输出历史
+  opt 开启资产保存
+    BE->>Store: 下载并持久化结果
   end
+  BE-->>FE: 发布终态事件
 ```
 
-关键复现路径：本机起 ComfyUI → `npm install && npm run dev` → 另起 `python-server` → Settings 指向 ComfyUI → 从 Assets 导入示例 workflow → Graph/Kanban 跑通「去背 → Trellis2/Hy 等 mesh」。
+只核查源码路径，未启动 GPU 工作流。
 
 ## 工程实践
 
@@ -149,7 +147,7 @@ sequenceDiagram
 | **工作流导入** | ComfyUI「Export (API)」→ Assets 导入 → 勾选/重命名输入输出类型（Image / Mesh） |
 | **Trellis2 注意** | 文档强调需 **透明底图**；先接去背 workflow 再接 mesh 节点 |
 | **MCP** | Claude：`claude mcp add --transport http 3d-gen-studio http://localhost:3001/mcp`；远程设 Bearer token |
-| **开源边界** | 可改可自用；**禁止**转售软件本体与付费 SaaS 托管；**生成物商用归用户**（以 `LICENSE` 为准） |
+| **许可边界** | 可改可自用；**禁止**转售软件本体与付费 SaaS 托管；**生成物商用归用户**（以 `LICENSE` 为准） |
 | **下游** | 网格进 [Blender](./blender.md) 精修，或进仿真前做碰撞简化；关节化需求另走 Articraft / 手工 URDF |
 
 ## 局限与风险

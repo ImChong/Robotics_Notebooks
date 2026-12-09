@@ -8,7 +8,7 @@ tags:
   - 3d
   - manipulation
 status: complete
-updated: 2026-10-14
+updated: 2026-12-09
 arxiv: "2610.08780"
 project: https://www.jaibardhan.com/depthworld
 code: https://github.com/Jai2500/depthworld
@@ -23,6 +23,8 @@ sources:
   - ../../sources/sites/depthworld-3d-world-model.md
   - ../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md
 summary: "DepthWorld（arXiv:2610.08780）：先联合校准机器人运动学与多视角外参，再以潜变量空间拼接预测颜色和深度；同预算下优于仅颜色基线。"
+original:
+  - ../../sources/papers/depthworld_3d_world_model_arxiv_2610_08780.md
 ---
 
 # DepthWorld（arXiv:2610.08780）
@@ -53,34 +55,42 @@ summary: "DepthWorld（arXiv:2610.08780）：先联合校准机器人运动学�
 |----|------|
 | **arXiv** | [2610.08780](https://arxiv.org/abs/2610.08780) |
 | **开源** | **已开源** |
-| **要点** | 以几何一致性为重点。 |
-| **文内指标** | 以原文为准。 |
+| **数据校准** | 多视角初值后联合优化同一台机器的轨迹、相机和关节偏差，将深度接到机器人参考系。 |
+| **世界模型** | 同一视角的 RGB 与度量深度潜变量横向拼接，多视角纵向堆叠；可选 PM-DPT 辅助头对机器人坐标点图做监督。 |
 
 ## 源码运行时序图
 
-以下为按仓库入口（`Jai2500/depthworld`）推断的通用运行链路；入库日仅核实仓库可达，未逐文件阅读，具体脚本名以 README 为准。
+以下对照 [固定提交中的评估脚本](https://github.com/Jai2500/depthworld/blob/6823c13ddcd96484de04604da7d52c9e12f5c86c/scripts/eval_horiz_rollout.py)。动作来自留出轨迹而非闭环策略；闭合的是模型对预测历史的反馈。
 
 ```mermaid
 sequenceDiagram
-  participant U as 用户
-  participant R as Jai2500/depthworld
-  participant E as 环境 / 数据
-  participant M as 模型 / 策略
-  U->>R: clone + 安装依赖（README）
-  U->>E: 准备基准 / 数据集或真机接口
-  U->>R: 训练或加载预训练权重
-  R->>M: 构建 DepthWorld 模型
-  U->>R: 运行评测脚本
-  R->>E: 重置环境、取观测
-  E-->>M: 观测
-  M-->>E: 动作 / 预测
-  R-->>U: 指标与日志
+  participant Entry as eval_horiz_rollout.py
+  participant Data as Dataset_mix_horiz_with_meta
+  participant Pipe as CtrlWorldDiffusionPipeline
+  participant Metric as eval_horiz_utils
+  Entry->>Entry: build_horiz_model 并载入 checkpoint
+  Entry->>Data: 取 latent、记录动作和文本
+  loop 每个 rollout chunk
+    Entry->>Entry: sparse history 与未来记录动作组成条件
+    Entry->>Pipe: action_encoder 后生成未来 latent
+    Pipe-->>Entry: pred_lat
+    Entry->>Entry: 最后一帧写回历史；拼接时去重复锚帧
+  end
+  Entry->>Metric: decode_horiz_latents 并计算 RGB、深度误差
 ```
+
+## 工程实践
+
+使用冻结的估计协议先保存相机外参、腕部手眼变换与深度尺度；对外部和腕部视角分开报告误差。仓库给出 RGB+D 两种权重和评估入口；复现还需原始 DROID、DROID-3D 资产与 SVD/CLIP 等资源，未运行权重。
+
+## 局限与风险
+
+自回归存在曝光偏差，长序列中预测误差会积累；贴近物体的腕部视角运动较快且易遮挡，深度准确率较低。视觉预测改善不等于策略成功率或真机安全性提高。
 
 ## 实验与评测
 
-- 以原文为准。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **标定表 1：** 995 个场景上相机间重投影误差 5.84→0.25 px，腕外重投影误差 13.19→1.03 px。这里是作者标定协议，不是机器人抓取精度。
+- **预测表 2：** 256 条留出轨迹，各 10 个自回归预测块；RGB-only 外部/腕部 PSNR 22.63/16.98 dB，RGB+D PM-DPT 24.11/18.00 dB。PM-DPT 的优势主要体现在腕部深度；几何指标对比第 3 节生成的目标深度，不是每帧激光真值。
 
 ## 与其他工作对比
 

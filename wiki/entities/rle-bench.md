@@ -13,7 +13,7 @@ tags:
   - georgia-tech
   - open-source
 status: complete
-updated: 2026-09-17
+updated: 2026-12-09
 related:
   - ../methods/aspire.md
   - ../methods/enpire.md
@@ -29,7 +29,11 @@ related:
   - ../queries/robot-perception-stack-selection-loop.md
   - ../concepts/ai-agent-evaluation.md
   - ./anthropic-claude-api-skill.md
+original:
+  - ../../sources/papers/rle-bench-arxiv-2609-34210.md
+  - ../../sources/repos/rle-bench.md
 sources:
+  - ../../sources/papers/rle-bench-arxiv-2609-34210.md
   - ../../sources/sites/rle-bench-github-io.md
   - ../../sources/blogs/rle_bench_introducing_blog_2026-09-14.md
   - ../../sources/repos/rle-bench.md
@@ -69,10 +73,10 @@ summary: "RLE-Bench（Harvard×Georgia Tech，2026）：九任务族四工作流
 | 项 | 内容 |
 |----|------|
 | 机构 | 哈佛大学（Harvard）、佐治亚理工学院（Georgia Tech） |
-| 规模 | **9** 任务族 · **4** 工作流 · 各 task 含多 subtask/变体（博客称 48 子任务量级） |
+| 规模 | **9** 任务族 · **4** 工作流 · v2 表 2 统计 51 个任务（早期博客口径另计） |
 | 代码 | [RLE-Bench/RLE-Bench](https://github.com/RLE-Bench/RLE-Bench)（MIT） |
 | 评测运行时 | [Harbor](https://github.com/laude-institute/harbor) |
-| 论文 | **截至 2026-09-16 无 arXiv**；README 提供 `@misc{rlebench2026}` |
+| 论文 | [arXiv:2609.34210v2](https://arxiv.org/abs/2609.34210v2)，2026-09-29 修订；[正文与附录](https://arxiv.org/html/2609.34210v2) |
 | 开源核查 | **已开源**（评测 CLI + 任务规范 + Docker）；HF `RLE-Bench/task05` 等 **部分数据** |
 
 ## 四工作流 × 九任务
@@ -115,7 +119,7 @@ flowchart TB
 
 ## 源码运行时序图
 
-节点对齐 [`sources/repos/rle-bench.md`](../../sources/repos/rle-bench.md) 与官方 README。
+节点对齐 [固定源码与 arXiv v2 核对记录](../../sources/repos/rle-bench.md)。Python CLI 的 `cmd_run` 先在 `build_run` 解析目标，再由 runner 组装和执行 Harbor 命令；Task08 的独立 verifier 在专用容器调用评分脚本。
 
 ```mermaid
 sequenceDiagram
@@ -130,13 +134,14 @@ sequenceDiagram
     U->>CLI: rlebench prepare taskXX
     CLI->>Prep: 生成 assets · 构建镜像
     U->>CLI: rlebench run taskXX -a agent -m model
-    CLI->>H: 启动 agent 开发会话（预算内）
+    CLI->>CLI: build_run 解析目标与设备放置
+    CLI->>H: runner.execute_pool 执行 Harbor 命令
     loop Build–Act–Observe–Revise
         H->>Sim: 执行代码 / rollout
         Sim-->>H: multimodal 反馈
     end
     H->>V: 提交 artifact
-    V->>Sim: hidden 条件评测
+    V->>Sim: 运行独立 score_task.py 的物理评测
     V-->>CLI: reward / 子分
     U->>CLI: rlebench summarize / view
 ```
@@ -194,6 +199,8 @@ sequenceDiagram
 - [机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md) — T06 位姿估计 / T07 bin clearing 与 T01 的 L2 档（SAM3 / Contact-GraspNet scaffolding）对应该闭环的感知选型口径
 
 ## 参考来源
+
+- [RLE-Bench arXiv v2 原文归档](../../sources/papers/rle-bench-arxiv-2609-34210.md)
 
 - [RLE-Bench 项目页](../../sources/sites/rle-bench-github-io.md)
 - [Introducing RLE-Bench 官方博客](../../sources/blogs/rle_bench_introducing_blog_2026-09-14.md)

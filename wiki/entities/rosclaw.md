@@ -2,7 +2,7 @@
 type: entity
 tags: [entity, ros2, openclaw, embodied-ai, messaging-gateway, nav2, rosbridge, tooling, repo, open-robotics]
 status: complete
-updated: 2026-08-22
+updated: 2026-12-09
 related:
   - ./openclaw.md
   - ./roboclaw.md
@@ -12,6 +12,8 @@ related:
   - ../queries/humanoid-voice-interaction-pipeline.md
   - ../tasks/vision-language-navigation.md
   - ../overview/quadruped-vln-embodied-workshop.md
+original:
+  - ../../sources/repos/rosclaw.md
 sources:
   - ../../sources/repos/rosclaw.md
   - ../../sources/blogs/wechat_guyue_rosclaw_ros2_natural_language.md
@@ -44,7 +46,7 @@ summary: "RosClaw（PlaiPin/rosclaw）：OpenClaw 扩展 + ROS2 插件——在 
 - **部署弹性：** 同机（边缘）、局域网（开发）、云端（RaaS）三种拓扑对应不同传输层，文内与上游 README 叙事一致。
 - **工程可复用：** `@rosclaw/rosbridge-client` 可脱离 OpenClaw 单独使用；Docker Compose 提供 Gazebo + rosbridge 一键演示。
 
-## 核心结构/机制
+## 核心机制
 
 ### 流程总览
 
@@ -82,7 +84,7 @@ flowchart TB
 
 ### 源码运行时序图
 
-RosClaw 为 TypeScript/Node 插件 + ROS2 桥接，**非单篇论文训练管线**；典型 **模式 B 演示栈** 运行时序如下（对齐 `docker compose` + `ws://localhost:9090`）：
+RosClaw 为 TypeScript/Node 插件 + ROS2 桥接，**非单篇论文训练管线**；固定 [98e7874d](https://github.com/PlaiPin/rosclaw/tree/98e7874d1dda17edaf33a5a1eb91309b9a6116c9) 的只读仿真时序：插件 `index.ts` 注册传输服务，`tools/ros2-subscribe.ts` 订阅下一条消息，收到或超时就解除订阅。未连接实机。
 
 ```mermaid
 sequenceDiagram
@@ -92,15 +94,14 @@ sequenceDiagram
   participant RP as RosClaw Plugin
   participant RB as rosbridge_server
   participant GZ as Gazebo / TurtleBot3
-  U->>OC: 自然语言「前进一米」
-  OC->>RP: 工具调用 ros2_publish
-  RP->>RP: SafetyValidator 速度上限
-  RP->>RB: WebSocket publish /cmd_vel
-  RB->>GZ: DDS Twist
-  GZ-->>RB: /odom 等反馈
+  U->>OC: 请求查看仿真里程计
+  OC->>RP: 调用 ros2_subscribe_once
+  RP->>RB: 通过托管传输订阅 /odom
+  GZ-->>RB: 下一条仿真里程计消息
   RB-->>RP: 话题数据
-  RP-->>OC: 执行结果
-  OC-->>U: 聊天流式反馈
+  RP->>RB: 取消订阅
+  RP-->>OC: 返回单条消息（超时则报错）
+  OC-->>U: 展示读数
 ```
 
 ## 工程实践
@@ -109,7 +110,7 @@ sequenceDiagram
 |------|------|
 | 本地仿真演示 | `pnpm install && pnpm build`；`cd docker && docker compose up`；OpenClaw 配 RosClaw 插件与 `ws://localhost:9090` |
 | 真机局域网 | 机器人侧启动 `rosbridge_server`；OpenClaw 配机器人 IP；先 `ros2_list_topics` 验证连通 |
-| 安全 | 配置 `maxLinearVelocity` 等工作空间规则；现场保留物理急停；关键场景依赖 `/estop` 旁路 |
+| 安全 | 前置钩子只按相应字段限制速度，工作区约束仍需独立控制层；保留现场硬件安全链，不能将聊天 `/estop` 当作安全认证 |
 | 与 Philia 对照 | Philia 用 Robot Gateway 契约；RosClaw 用 **通用 ROS2 工具面**——更宽、需更严安全边界 |
 
 ## 局限与风险

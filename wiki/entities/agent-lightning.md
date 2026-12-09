@@ -24,6 +24,8 @@ sources:
   - ../../sources/sites/agent-lightning-microsoft-research.md
   - ../../sources/sites/agent-lightning-v1-0-release-blog.md
   - ../../sources/papers/agent_lightning_v1_technical_report.md
+original:
+  - ../../sources/papers/agent_lightning_v1_technical_report.md
 summary: "Agent Lightning（microsoft/agent-lightning，MIT，v1.0.1）是微软开源的 Harnessed Agentic RL 栈：真实 agent harness 经 API Gateway 接入，Controller 在本地或 Kubernetes 执行 rollout，Trainer 用 verl + vLLM 汇总轨迹并更新策略；v1.0 还支持共置异步 rollout 与训练。Coding Agent 示例以约 6K 样本将 SWE-bench Verified Pass@1 从 41.8% 提升到 56.4%。"
 ---
 
@@ -142,7 +144,7 @@ sequenceDiagram
 
 ### 源码运行时序图
 
-典型 **本地 Calc-X** 路径（`examples/calc_x/run_local.sh`）：
+典型 **本地 Calc-X** 路径（[v1.0.1 固定提交](https://github.com/microsoft/agent-lightning/blob/8435586d147b4cf7bff33e687d7317149e79cbb8/examples/calc_x/run_local.sh)）：脚本依次启动服务、等待 `/healthz`、启动 local Controller，再调用 `train_calc_agent.py`。以下只核对源码，未运行训练或沙箱。
 
 ```mermaid
 sequenceDiagram
@@ -157,9 +159,10 @@ sequenceDiagram
   participant Tr as Trainer 更新环
 
   User->>Run: 启动本地训练
-  Run->>Ray: 启动推理后端
-  Run->>Srv: 启动 Gateway
+  Run->>Srv: 启动 Gateway 并等待 healthz
   Run->>Ctrl: runner_type=local
+  Run->>Tr: 执行 train_calc_agent.py
+  Tr->>Ray: 调用训练与推理后端
   Ctrl->>Agent: 调度 rollout 任务
   loop 每个 rollout
     Agent->>GW: OpenAI 兼容 chat/completions

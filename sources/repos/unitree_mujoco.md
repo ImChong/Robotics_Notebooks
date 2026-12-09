@@ -2,6 +2,8 @@
 
 > 来源归档
 
+- **核对范围：** 固定 [1eb6642e](https://github.com/unitreerobotics/unitree_mujoco/tree/1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d)：完整 readme.md；C++ main.cc、param.h、unitree_sdk2_bridge.h 及 Python 启动/桥接代码。未启动仿真器或 DDS。
+- **通读：** 已完成
 - **标题：** unitree_mujoco
 - **类型：** repo
 - **来源：** unitreerobotics（Unitree 官方 GitHub 组织）
@@ -34,3 +36,7 @@
 
 - 实体页：[`wiki/entities/unitree-mujoco.md`](../../wiki/entities/unitree-mujoco.md)
 - 组织枢纽：[`wiki/entities/unitree.md`](../../wiki/entities/unitree.md)
+
+## 2026-12-09 核对补记
+
+C++ 主线程运行渲染，物理线程步进，桥接线程选择消息族。AS2 与 G1/H1-2 使用 HG；SportModeState 在仿真中保留用于分析，不代表高层模式被实现。

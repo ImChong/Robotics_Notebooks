@@ -11,7 +11,7 @@ tags:
   - yale
   - apollo-lab
 status: complete
-updated: 2026-09-15
+updated: 2026-12-09
 arxiv: "2512.23103"
 code: https://github.com/Apollo-Lab-Yale/apollo-py
 related:
@@ -27,6 +27,8 @@ sources:
   - ../../sources/sites/apollo-lab-yale-research.md
   - ../../sources/papers/urdd_beyond_urdf_arxiv_2512_23135.md
 summary: "APOLLO Blender（arXiv:2512.23103v2，Yale / APOLLO Lab）：在 Blender 里用短脚本从 URDD/URDF 导入机器人、关键帧关节与材质、画线/立方体示意，做论文级静帧与离线动画；代码在 apollo-py（MIT），不是仿真器。"
+original:
+  - ../../sources/papers/apollo_blender_arxiv_2512_23103.md
 ---
 
 # APOLLO Blender

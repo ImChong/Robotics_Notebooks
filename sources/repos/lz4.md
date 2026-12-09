@@ -1,5 +1,8 @@
 # LZ4（lz4/lz4）
 
+- **核对范围：** 固定 v1.10.0（ebb370ca83af193212df4dcbadcc5d87bc0de2f0）README、Block / Frame 格式说明及 CLI/文件 I/O 单线程主路径；只画已核对的单线程分支。
+- **通读：** 已完成
+
 > 来源归档
 
 - **标题：** LZ4 — Extremely fast compression
@@ -9,7 +12,7 @@
 - **主页：** http://www.lz4.org / https://lz4.github.io/lz4/
 - **许可：** BSD 2-Clause
 - **入库日期：** 2026-09-24
-- **一句话说明：** 面向 **极高吞吐** 的无损压缩：单核压缩常 **>500 MB/s**、解压可达 **数 GB/s**；提供默认 LZ4、高压缩 **LZ4_HC**、**LZ4 Frame** 流式封装，并与 Zstd 字典训练 interoperable。
+- **一句话说明：** 面向 **极高吞吐** 的无损压缩：单核压缩常 **>500 MB/s**、解压可达 **数 GB/s**；提供默认 LZ4、高压缩 **LZ4_HC**、**LZ4 Frame** 流式封装，可借用 Zstd 字典训练工具生成字典素材；两种编码流不互通。
 - **沉淀到 wiki：** 是 → [`wiki/entities/lz4.md`](../../wiki/entities/lz4.md)
 
 ## 开源核查（2026-09-24）
@@ -51,3 +54,7 @@
 - [Zstandard（实体）](../../wiki/entities/zstandard.md)
 - [LZ4 vs Zstandard（选型对比）](../../wiki/comparisons/lz4-vs-zstandard.md)
 - [机器人关键帧与运动编辑工具](../../wiki/entities/robot-motion-keyframe-editors.md) — joblib + LZ4 运动包
+
+## 发布版核查
+
+- [v1.10.0 源码](https://github.com/lz4/lz4/tree/ebb370ca83af193212df4dcbadcc5d87bc0de2f0)：单线程路径调用 `LZ4F_compressBegin_usingCDict`、`LZ4F_compressUpdate` 和 `LZ4F_compressEnd`。Frame 字典 ID 只是线索，不附带字典内容；用 zstd 的训练工具提供原始字典字节不等于 LZ4 与 Zstd 压缩流互通。

@@ -9,8 +9,9 @@
 - **入库日期：** 2026-08-13
 - **一句话说明：** GPL-3.0 开源的 **节点图扩散/生成引擎**：GUI + HTTP/WebSocket API + 图执行后端，覆盖图像、视频、音频、3D 与文本工作流；不捆绑大模型权重。
 - **沉淀到 wiki：** 是 → [`wiki/entities/comfyui.md`](../../wiki/entities/comfyui.md)
+
+- **核对范围：** 通读 [固定源码 c43d1de](https://github.com/Comfy-Org/ComfyUI/tree/c43d1de3ed96be7a556a6d97aa6cba85b5e86065) 的 README 与 server.py 提交路由，并核对 main.py 排队消费和 execution.py 调度、API 示例。
 - **通读：** 已完成
-- **核对范围：** 通读 `Comfy-Org/ComfyUI` 官方 `README.md`（10,398 字节）。
 
 ## 开源状态核查（2026-08-13）
 
@@ -20,7 +21,7 @@
 | Stars / Forks（API） | ~127,144 / ~14,976 |
 | 默认分支 | `master` |
 | 主要语言 | Python（PyTorch）；前端已拆至 [Comfy-Org/ComfyUI_frontend](https://github.com/Comfy-Org/ComfyUI_frontend)，经 PyPI `comfyui-frontend-package` 安装 |
-| 最新稳定版 | **v0.32.0**（2026-08-11；`comfyui_version.py` / GitHub Releases） |
+| 2026-08 核对的稳定版 | **v0.32.0**（2026-08-11；`comfyui_version.py` / GitHub Releases） |
 | 许可 | **GPL-3.0**（仓库 `LICENSE`） |
 | 权重 / 数据 | **不自带** 扩散/视频大模型权重；需用户放入 `models/` 或走可选 **Partner / API nodes**（付费闭源模型入口，可用 `--disable-api-nodes` 强制离线） |
 | 官网 | <https://comfy.org/> |
@@ -95,3 +96,7 @@
 - 工作流库：<https://comfy.org/workflows>
 - 节点注册表：<https://registry.comfy.org>
 - Discord：<https://discord.com/invite/comfyorg>
+
+## 2026-12-09 一手复核
+
+固定源码文件 comfyui_version.py 为 0.47.0，不据此断言其发行渠道；v0.32.0 为历史基线。服务端 POST /prompt 验证请求并将可执行项交给 prompt_queue；后台 worker 驱动 PromptExecutor。只审阅源码，未安装或运行扩散权重。

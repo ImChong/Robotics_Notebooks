@@ -13,7 +13,10 @@ related:
   - ../concepts/open-x-embodiment.md
   - ../tasks/teleoperation.md
 sources:
+  - ../../sources/papers/pistar06_arxiv_2511_14759.md
   - ../../sources/blogs/wechat_jushen_qianyan_data_flywheel_idle_spin_2026-09-12.md
+original:
+  - ../../sources/papers/pistar06_arxiv_2511_14759.md
 summary: "具身数据飞轮的最小可运行闭环：可执行起点 → 部署反馈（结果/偏离/纠正）→ 系统更新与回归测试；Ego/OXE/仿真为加速器而非必要条件。"
 ---
 
@@ -41,7 +44,7 @@ summary: "具身数据飞轮的最小可运行闭环：可执行起点 → 部�
 - **公开配方各异**：RT-2、OXE、GR00T、RECAP 数据组成不同，但共享 **执行—反馈—更新—再部署** 骨架。
 - **加速器≠门票**：Ego、跨本体、仿真可扩覆盖，但不替代目标本体的执行验收（见系列 [#2](../overview/embodied-data-collection-to-flywheel-album.md) 金字塔与 [#4](./robot-data-supervision-signal-types.md) 监督分流）。
 
-## 三节点最短链
+## 核心机制：三节点最短链
 
 ```mermaid
 flowchart LR
@@ -87,6 +90,10 @@ flowchart LR
 
 无版本与任务条件，失败只是录像；有之则成为下一轮 **必须跨过的门槛**。
 
+## 工程实践：如何验收下一版
+
+固定少量真实任务和困难初始条件；锁定旧策略、候选策略与评价口径，分别记录自主完成、人工接管和失败复现的次数。把差异复测通过再上线，保留原策略和可回滚版本。这里是工程建议，不是 RECAP 作者宣称的统一验收方案。
+
 ## 闭环加速器（非必要）
 
 | 加速器 | 作用 | 注意 |
@@ -112,6 +119,7 @@ flowchart LR
 
 ## 参考来源
 
+- [RECAP 原始论文归档](../../sources/papers/pistar06_arxiv_2511_14759.md)
 - [wechat_jushen_qianyan_data_flywheel_idle_spin_2026-09-12.md](../../sources/blogs/wechat_jushen_qianyan_data_flywheel_idle_spin_2026-09-12.md)
 - [Ego、遥操、仿真都在采，为什么具身数据飞轮仍会空转？（微信公众号）](https://mp.weixin.qq.com/s?__biz=Mzg5OTY3ODkzNg==&mid=2247494430&idx=1&sn=a7590eafcec35ef4e52cbb18e738392e)
 

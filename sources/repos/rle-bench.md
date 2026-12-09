@@ -2,6 +2,8 @@
 
 > 来源归档
 
+- **核对范围：** 完整 [arXiv v2 HTML](https://arxiv.org/html/2609.34210v2) 的正文及附录任务卡；核对 [固定提交 c6bf572](https://github.com/RLE-Bench/RLE-Bench/tree/c6bf572283b5453c0ee76eaa3054f23d691e433d) README、CLI、runner 和 Task08 独立 verifier 入口；未启动 agent、容器或仿真。
+- **通读：** 已完成
 - **标题：** RLE-Bench: A Qualifying Exam for Coding Agents as Robot Learning Engineers
 - **类型：** repo + benchmark CLI + Harbor integration
 - **组织：** RLE-Bench contributors（Harvard × Georgia Tech 主导，见项目页）
@@ -55,3 +57,7 @@ rlebench summarize jobs
 - 实体页：[RLE-Bench](../../wiki/entities/rle-bench.md)
 - 站点：[rle-bench-github-io.md](../sites/rle-bench-github-io.md)
 - 博客：[rle_bench_introducing_blog_2026-09-14.md](../blogs/rle_bench_introducing_blog_2026-09-14.md)
+
+## 2026-12-09 核对补记
+
+作者报告于 2026-09-29 更新至 arXiv:2609.34210v2。四个工作流，九个任务族，51 个任务（表 2）。Task05 复评重训的是提交的 Python 配方，不直接转移开发检查点；附录端到端评测按固定试验集合的成功率读。

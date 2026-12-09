@@ -2,6 +2,8 @@
 
 > 来源归档
 
+- **核对范围：** 核对官方 latest 首页（2026-11.3）及版本清单；旧四模块 URL 无法获取，当前版课程改为五条路线，老版正文未能完整复核。
+- **通读：** 未完成
 - **标题：** Getting Started With Isaac Lab
 - **类型：** course（厂商官方自学课，四模块）
 - **来源：** NVIDIA Physical AI Learning
@@ -103,3 +105,7 @@
 - Tiled Rendering：https://isaac-sim.github.io/IsaacLab/main/source/overview/sensors/tiled_camera.html
 - Isaac Lab 仓库：https://github.com/isaac-sim/IsaacLab
 - 社区修复（skrl `STATES`→`OBSERVATIONS`）：https://github.com/isaac-sim/IsaacLab/issues/5416
+
+## 2026-12-09 核对补记
+
+当前主页包含 Robot Learning Fundamentals、Isaac Lab Basics、Train a Robot Arm（SO-101）、Train a Microduck 及 Transfer Policies。旧 UR10 / Cartpole 四模块笔记不应直接当作新版的目录、版本或实验内容。保留历史资料，待核对版本化旧教材后再标记完成。

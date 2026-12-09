@@ -2,7 +2,7 @@
 type: entity
 tags: [repo, unitree, unitreerobotics, mujoco, sim2sim, sdk, sim2real]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-09
 related:
   - ./unitree.md
   - ./unitree-sdk2.md
@@ -12,6 +12,8 @@ related:
   - ./mujoco.md
   - ../concepts/sim2real.md
   - ../tasks/locomotion.md
+original:
+  - ../../sources/repos/unitree_mujoco.md
 sources:
   - ../../sources/repos/unitree_mujoco.md
   - ../../sources/repos/unitree.md
@@ -55,7 +57,7 @@ summary: "unitree_mujoco 是基于 unitree_sdk2 与 MuJoCo 的官方仿真器（
 
 **支持的 SDK2 消息（当前版本）**：`LowCmd`、`LowState`、`SportModeState`（仿真保留位姿速度供分析）、G1 的 `IMUState`（`rt/secondary_imu`）。上游写明：**当前仅支持低层开发**。
 
-**IDL 分族**：Go2 / B2 / H1 / 轮足等用 `unitree_go`；G1 / H1-2 用 `unitree_hg`。
+**IDL 分族**：Go2 / B2 / H1 / 轮足等用 `unitree_go`；G1 / H1-2 / AS2 用 `unitree_hg`。
 
 ## 工程实践
 

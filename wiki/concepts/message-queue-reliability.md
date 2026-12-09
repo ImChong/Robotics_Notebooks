@@ -11,6 +11,9 @@ related:
   - ../overview/hub-systems-engineering.md
 sources:
   - ../../sources/sites/systems_engineering_data_distributed_primary_refs.md
+  - ../../sources/sites/kafka-rabbitmq-delivery-primary.md
+original:
+  - ../../sources/sites/kafka-rabbitmq-delivery-primary.md
 summary: "消息系统可靠性（队列、重复消费、顺序、幂等）：云边任务与遥测管道语义；对比 DDS/LCM 的实时发布订阅。"
 ---
 
@@ -45,7 +48,7 @@ summary: "消息系统可靠性（队列、重复消费、顺序、幂等）：�
 ## 工程实践
 
 - 消息体带 `robot_id`、`command_id`、`schema_version`。
-- 消费侧先写去重表再执行副作用；或利用 DB 唯一约束。
+- 去重记录与同库业务修改要在同一个事务内提交，成功后再 ACK。先写已完成再独立执行，宕机时可能永久丢失副作用。外部 API 用稳定幂等键；不可事务化的设备操作要记录待确认状态、对账，不默认重发。
 - 死信队列承接毒消息；告警而不是无限重试。
 - **禁止** 用 MQ 传 500 Hz 关节指令。
 
@@ -55,7 +58,7 @@ summary: "消息系统可靠性（队列、重复消费、顺序、幂等）：�
 flowchart LR
     PROD["云边任务 / 遥测生产者 (含 robot_id, command_id, schema_version)"] --> MQ["消息队列 MQ (持久化 + 分区有序)"]
     MQ -->|"至少一次投递 (超时重投/重启可能重复)"| CONS["消费者幂等校验 (查重表 / DB 唯一约束)"]
-    CONS -->|"首次处理"| EXEC["执行副作用并 ACK"]
+    CONS -->|"首次处理"| EXEC["原子提交或确认外部效果后 ACK"]
     CONS -->|"重复 message_id"| NOOP["跳过 (no-op) 并 ACK"]
     CONS -->|"连续失败毒消息"| DLQ["死信队列 DLQ -> 告警排查"]
     RT["500 Hz 关节实时状态/指令"] -.->|"禁止走 MQ, 走实时总线"| BUS["DDS / LCM"]
@@ -74,6 +77,7 @@ flowchart LR
 
 ## 参考来源
 
+- [Kafka / RabbitMQ 官方语义核查](../../sources/sites/kafka-rabbitmq-delivery-primary.md)
 - [数据与分布式一手资料](../../sources/sites/systems_engineering_data_distributed_primary_refs.md)
 
 ## 推荐继续阅读

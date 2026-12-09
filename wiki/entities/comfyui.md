@@ -12,7 +12,7 @@ tags:
   - mcp
   - synthetic-data
 status: complete
-updated: 2026-08-13
+updated: 2026-12-09
 related:
   - ./3dgenstudio.md
   - ./blender.md
@@ -28,12 +28,14 @@ related:
 sources:
   - ../../sources/repos/comfyui.md
   - ../../sources/sites/comfy-org.md
-summary: "ComfyUI（Comfy-Org/ComfyUI，GPL-3.0，v0.32.0）是节点图式生成引擎：GUI + HTTP/WebSocket API + 图执行后端，覆盖图像/视频/音频/3D；核心已开源且可离线，不捆绑权重。机器人栈里它是视觉合成与网格生成的运行时，不是仿真器或策略训练环。"
+original:
+  - ../../sources/repos/comfyui.md
+summary: "ComfyUI（Comfy-Org/ComfyUI，GPL-3.0，源码核对基线 0.47.0）是节点图式生成引擎：GUI + HTTP/WebSocket API + 图执行后端，覆盖图像/视频/音频/3D；核心已开源且可离线，不捆绑权重。机器人栈里它是视觉合成与网格生成的运行时，不是仿真器或策略训练环。"
 ---
 
 # ComfyUI
 
-**ComfyUI**（[Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI)，官网 [comfy.org](https://comfy.org/)，稳定版 **v0.32.0**）是 **GPL-3.0** 开源的 **节点图式生成引擎**：把扩散/流匹配等模型、预处理与后处理连成可检查的计算图，同时暴露 **GUI、本地 HTTP/WebSocket API 与可选云端点**。由 **Comfy-Org** 维护；历史个人命名空间 [comfyanonymous/ComfyUI](https://github.com/comfyanonymous/ComfyUI) 仍出现在部分发行徽章中。
+**ComfyUI**（[Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI)，官网 [comfy.org](https://comfy.org/)，本次核对的源码版本 **0.47.0**）是 **GPL-3.0** 开源的 **节点图式生成引擎**：把扩散/流匹配等模型、预处理与后处理连成可检查的计算图，同时暴露 **GUI、本地 HTTP/WebSocket API 与可选云端点**。由 **Comfy-Org** 维护；历史个人命名空间 [comfyanonymous/ComfyUI](https://github.com/comfyanonymous/ComfyUI) 仍出现在部分发行徽章中。
 
 ## 一句话定义
 
@@ -58,12 +60,12 @@ summary: "ComfyUI（Comfy-Org/ComfyUI，GPL-3.0，v0.32.0）是节点图式生�
 |------|------|
 | 机构 | 节点式视觉引擎组织（Comfy-Org） |
 | 类型 | 节点图式生成引擎（GUI + API + 后端） |
-| 版本 | v0.32.0（2026-08-11 GitHub Releases） |
+| 版本 | 0.47.0（固定源码版本；2026-08 入库记录为 v0.32.0） |
 | 代码 | <https://github.com/Comfy-Org/ComfyUI> |
 | 许可 | GPL-3.0 |
 | 开源结论 | **已开源**（完整可运行核心）；权重不随仓分发 |
 
-## 为什么对机器人栈重要
+## 为什么重要：机器人视觉合成的工作流边界
 
 1. **视觉合成的可复现工作流：** 具身数据增强需要 **可版本化的图**（ControlNet 骨架、inpaint、背景替换），而不是一次性 Web UI 截图。ComfyUI 把工作流存 JSON，还能从生成 PNG 反读种子与全图——适合实验室把「怎么造这张图」写进数据集卡。
 2. **与编排层/DCC 的分工：** [3D Gen Studio](./3dgenstudio.md) 是 **Kanban/MCP 网格生产编排**，本引擎是它调用的 **生成运行时**；[Blender](./blender.md) 仍是网格/动画精修 DCC。选型时不要把三者当成同一个工具。
@@ -114,7 +116,7 @@ flowchart LR
 
 ### 源码运行时序图
 
-主仓 **已开源**（GPL-3.0）。下列时序对齐 README `python main.py`、`script_examples/` 与文档中的 workflow 提交路径。
+主仓 **已开源**（GPL-3.0）。下列时序对齐 [固定源码 c43d1de](https://github.com/Comfy-Org/ComfyUI/tree/c43d1de3ed96be7a556a6d97aa6cba85b5e86065) 的 `server.py`、`main.py`、`execution.py` 和 API 示例；未运行模型。
 
 ```mermaid
 sequenceDiagram
@@ -129,7 +131,7 @@ sequenceDiagram
   User->>CLI: python main.py<br/>可选 --disable-api-nodes / --enable-manager
   CLI->>PS: 启动 HTTP + WebSocket
   User->>PS: 提交 workflow JSON（GUI 或 API）
-  PS->>EX: 排队 prompt
+  PS->>EX: POST /prompt 校验后入队，后台 worker 驱动 PromptExecutor
   EX->>ND: 按依赖执行变更子图
   ND->>MD: 按需加载 UNet/VAE/CLIP/LoRA
   MD-->>ND: latent / 条件张量
