@@ -75,6 +75,8 @@ flowchart LR
 
 ## 关联页面
 
+- [NVIDIA Triton Inference Server](../entities/nvidia-triton-inference-server.md)：调度与实际后端执行的边界，以及队列和客户端尾延迟的拆分。
+
 - [机器人低延迟推理与 GPU 排障速查](../queries/robot-inference-deployment-profiling.md)：从推理选型到 Batch=1、系统时间线与内核排障。
 
 - [Strata](../entities/niko-strata-local-inference.md)：在消费级硬件上用 GPU、CPU、RAM 与 SSD 共享大模型推理资源的工程实例。
