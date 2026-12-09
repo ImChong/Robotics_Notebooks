@@ -2,7 +2,7 @@
 type: method
 tags: [agent, planning, feedback]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-09
 summary: "将任务分解、行动选择和环境反馈组织为可检查的智能体执行循环。"
 sources:
   - ../../sources/sites/method-agent-planning-feedback-primary-20261126.md
@@ -35,6 +35,8 @@ related:
 计划是拟议路径，不是已经完成的记录。维护流程如果顺序可预定，确定性流程通常更易审计；仅在观察结果会改变后续步骤时引入按反馈重规划。
 
 ## 主要技术路线（核心机制）
+
+当规格足够明确时，可先用 [Lean 4](../entities/lean4.md) 把前置条件和不变量写成可检查的命题；其[系统论文](../entities/paper-lean4-system-description.md)解释生成证明项与检查证明的分工。形式化检查不替代执行后传感反馈。
 
 校验区分已达到目标、可纠正失败、阻塞和超限。暂时性只读失败可在限额内重试；证据否定前提则更新计划；无法判定或有高影响副作用时暂停，不把循环当作授权。
 

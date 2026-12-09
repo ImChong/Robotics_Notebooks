@@ -233,6 +233,7 @@ flowchart LR
 - [EmbodiedBrain（三维俯视记忆）](../wiki/entities/paper-embodiedbrain-3d-visual-harness.md)、[EventVLA（事件关键帧证据记忆）](../wiki/entities/paper-eventvla-visual-evidence-memory.md)、[RoboStream（4D 因果时空图）](../wiki/entities/paper-agentic-2603-12939.md) 与 [EmbodiedLGR（轻量语义空间记忆图）](../wiki/entities/paper-agentic-2604-18271.md) — 解决非马尔可夫遮挡、身份持久追踪与低延迟边缘检索。
 
 **三、不确定性求助与物理安全护栏**
+- [Lean 4 语言与定理证明器](../wiki/entities/lean4.md)及 [LEAP](../wiki/entities/paper-leap-lean-as-policy.md) — 区分手写动作契约、数值候选、形式证据和硬件侧监护；先从最小离散不变量练习。
 - [UPS（When to Act, Ask, or Learn）](../wiki/entities/paper-agentic-2602-22474.md) — 结合世界模型推演与共形预测校准，区分「指令语义歧义（Ask）」与「底层策略能力不足（Learn）」。
 - [CORE：开放世界在线上下文安全推理与概率 CBF](../wiki/entities/paper-agentic-2602-19983.md) — 无需先验地图即可从视觉观测实时构造安全集合并约束执行。
 - [SafeGate：执行前安全门控与 Z3 任务安全契约](../wiki/entities/paper-agentic-2604-05427.md) — 融合 ISO 标准前向门控与静态 SMT 验证 + 运行时监控守卫。
