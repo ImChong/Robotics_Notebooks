@@ -567,6 +567,10 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-09] ingest | 补核 RoMAN-Flow 的在线离线 RL 对照及视频接触技术地图
+
+## [2026-12-09] ingest | 核对 RoMAN-Flow 原文、源码与仿真实机评测
+
 ## [2026-12-09] ingest | 收录智元 BEE：逐维干预计量、真机后训练与产线证据边界
 
 ## [2026-12-09] ingest | 核对约束控制技术地图的 11 篇原文与关联节点
