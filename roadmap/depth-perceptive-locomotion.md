@@ -100,6 +100,7 @@ flowchart LR
 - 感知噪声怎么在仿真里建模（深度噪声、遮挡、延迟、自遮挡）
 
 ### 推荐读什么
+
 - [Privileged Training](../wiki/concepts/privileged-training.md)
 - [Procedural Terrain Generation](../wiki/concepts/procedural-terrain-generation.md)
 - [InfiniteDiffusion / Terrain Diffusion](../wiki/entities/paper-infinite-diffusion-terrain-diffusion.md) — 学习式程序化地形的生成侧新工具（SIGGRAPH 2026，无界流式生成）
@@ -130,6 +131,9 @@ flowchart LR
 - 人形和四足在感知越障上的差异（质心高、视野盲区、双足支撑域小）
 
 ### 推荐读什么
+
+- [G1-SSR 双向台阶](../wiki/entities/g1-ssr.md)：前视深度与地形记忆支持倒退，比较新旧观测接口。
+- [InstinctMJ SuperMimic](../wiki/entities/instinctmj-supermimic.md)：区分仿真渲染深度、模型预测深度潜变量与独立 AMP 目标跑酷。
 
 - [ViSiR-Parkour](../wiki/entities/paper-visir-parkour.md) — 对照地形重分配、双目度量深度和 A2 真机定量评测，另读野外演示边界。
 - [楼梯与障碍感知 locomotion 任务枢纽](../wiki/tasks/stair-obstacle-perceptive-locomotion.md) — 本方向论文全景入口

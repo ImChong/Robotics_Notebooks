@@ -61,6 +61,9 @@ flowchart LR
 
 ## 关联页面
 
+- [SAM1K](../entities/paper-sam1k.md)：看密集视频对象分割中身份关联、遮挡恢复和对象数量的影响。
+
+
 - [SeeingTouch](../entities/paper-seeingtouch.md)：触觉映射到相机可观测的接触表示；区分任务内评测和跨传感器迁移。
 
 - [Rethinking Active Perception](../entities/paper-rethinking-active-perception.md)：用冻结 VLM 比较先找证据再作答与只看起始视角，分开仿真和真机问答。

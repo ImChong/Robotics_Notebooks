@@ -3,8 +3,10 @@
 type: entity
 tags: [world-models, spatial-intelligence, generative-ai, 3dgs, 3d-reconstruction, real-to-sim, diffusion, transformer]
 status: complete
-updated: 2026-12-05
+arxiv: "2612.12474"
+updated: 2026-12-09
 original:
+  - ../../sources/papers/worldlabs-atlas-arxiv-2612-12474.md
   - ../../sources/blogs/worldlabs_atlas_omni_world_model.md
   - ../../sources/sites/worldlabs-atlas-viewfinder.md
   - ../../sources/repos/worldlabs-atlas-skills.md
@@ -19,6 +21,7 @@ related:
   - ./paper-phi-wm-acteffect.md
   - ./paper-lpwm.md
 sources:
+  - ../../sources/papers/worldlabs-atlas-arxiv-2612-12474.md
   - ../../sources/sites/worldlabs-atlas-viewfinder.md
   - ../../sources/repos/worldlabs-atlas-skills.md
   - ../../sources/blogs/worldlabs_atlas_omni_world_model.md
@@ -27,7 +30,7 @@ sources:
 summary: "Atlas 是 World Labs 2026 年发布的 omni 世界模型：多模态自回归扩散 Transformer，以 3D spatial context 统一相机可控生成、稀疏视角重建、时空仿真与文生图；将驱动 Marble 等产品，提供 Viewfinder 与云端 API，未公开权重。"
 ---
 
-# Atlas（World Labs omni 世界模型）
+# Atlas：从重建到生成的自回归视图合成 | Atlas: Autoregressive View Synthesis from Reconstruction to Generation
 
 **Atlas** 是 [World Labs](./world-labs.md) 在 2026-09 公开的 **下一代世界模型**：从零预训练、原生融合 **文本、图像、视频与 3D**，用 **共享 spatial context**（每张观测锚定在 3D 位姿）条件生成后续多模态输出。架构上为 **多模态自回归扩散 Transformer**（rectified flow + Transformer），官方将其定位为可 **生成、重建与仿真** 任意世界的 **omni** 基座，并明确指向 **机器人 Real-to-Sim**（导航与操作）与创意管线中的 **相机可控长视频**、**稀疏视角 3D 重建**。
 
@@ -42,6 +45,8 @@ summary: "Atlas 是 World Labs 2026 年发布的 omni 世界模型：多模态�
 | RGB | Red Green Blue | 三通道彩色图像，机器人视觉与生成模型常用观测 |
 | 3DGS | 3D Gaussian Splatting | 用各向异性高斯点云表示场景并可实时光栅化渲染的 3D 表征 |
 | Real-to-Sim | Real to Simulation | 从真实采集数据构建可交互仿真环境的工作流 |
+| RICE | Rigid Invariant Camera Encoding | 让注意力读取图块间相对相机变换 |
+| NVS | Novel View Synthesis | 从已知观察合成指定相机的新视图 |
 
 ## 为什么重要
 
@@ -56,12 +61,13 @@ flowchart TB
   subgraph inputs [多模态输入]
     T[文本]
     I[图像 / 视频帧]
-    P[相机位姿]
-    D[3D 深度图]
+    P["相机位姿与时间戳"]
+    D["深度或尺度锚（可选）"]
   end
-  SC[Spatial Context<br/>3D grounded 编码]
-  AR[自回归序列扩展]
-  DF[Rectified Flow 扩散去噪]
+  SC["共享上下文：RICE 相机与时间条件"]
+  AR["逐视图自回归序列"]
+  DF["潜空间流匹配去噪"]
+  A3["Atlas-3D 深度后训练头"]
   subgraph outputs [多模态输出]
     V[新视角图像 / 长视频]
     PC[点云]
@@ -74,9 +80,12 @@ flowchart TB
   D --> SC
   SC --> AR --> DF
   DF --> V
-  DF --> PC
-  DF --> GS
-  DF --> SIM
+  V -->|"生成视图可回填上下文"| SC
+  DF --> A3
+  A3 --> PC
+  A3 --> GS
+  V --> SIM
+  A3 --> SIM
 ```
 
 ## 核心能力（归纳）
@@ -90,18 +99,28 @@ flowchart TB
 
 **Spatial context 编辑**：可将多张无关参考图放入 3D 空间并插值生成过渡场景（门廊、走廊等），体现 **世界知识 + 几何缝合** 而非单图外推。
 
-## 模型架构（公开表述）
+## 模型架构：技术报告
 
-- **Multimodal**：文本、图像、位姿、深度；视频为图像序列。
-- **Autoregressive**：序列逐元素生成；任务差异体现为输入/输出序列模式。
-- **Diffusion**：rectified flow；推理步数可调。
-- **Transformer**：可复用 LLM 侧 **KV-cache、disaggregated serving** 与扩散侧 **蒸馏、CFG、VAE** 等工程经验。
+[报告 v1](https://arxiv.org/abs/2612.12474v1) 将重建与生成看成同一个视图预测问题：目标视角与已知画面的**共视区域**越大，输出越受证据约束；未见部分则可能随采样或文字变化。训练使用 14B 主模型（消融 5B），在 FLUX.2 图像 VAE 潜空间进行逐帧扩散；每个新的视图可读取之前的真实或生成视图。逐帧自回归并不要求按视频时间顺序生成，离线可以先铺较疏的锚点，再补中间帧。
+
+- **相机、时间、尺度各自处理。** RICE 用图块中心射线定义局部坐标系，使注意力依赖图块间的相对变换，不绑定场景的全局坐标原点；时间戳由 RoPE 编码。单图可以传入可选深度锚以约束尺度。报告模型接收相机位姿，不自行预测位姿。
+- **Atlas-3D 是深度后训练版本。** 从新视角模型继续训练，输入/输出仍可混用带位姿 RGB 与深度；轻量密集头单步回归对数深度，反投影后由高斯分支预测每像素 splat 参数。生成视角补密有助高斯重建，但补密结果并不增加真实观测证据。
+- **长序列有取舍。** 分层 rollout 与少步蒸馏可节省推理成本或减轻漂移，但不能保证长期不漂移。论文提示高帧率输出会闪烁。
+
+## 评测与对比
+
+| 评测 | 报告结果 | 口径 |
+|---|---|---|
+| Orbia 相机可控生成（表 1） | Atlas 总分 85.8、相机控制 93.3；WorldCrafter-Fast 为 80.9、85.8 | 单图、文本和指定相机轨迹；Atlas 使用 MoGe-2 估算的深度设置场景尺度，不是裸图估计真值深度 |
+| Atlas-3D 多视图深度（表 2、附录 G） | 七数据集平均 AbsRel ×10⁻³：已知位姿 25.5，使用 VGGT-Ω 估计位姿 33.8 | 深度按场景对齐尺度后评估；估计位姿组与 π⁴ 的差异落在统计误差内 |
+| 高斯重建（表 3） | 6 个数据集、744 例；2× 视图补密将平均 LPIPS 从 0.293 降到 0.284；直接生成目标视图为 0.188 | 对留出视图评分，不代表网格碰撞精度 |
+| 动态场景（表 4） | Cam×Time / NVDynScene 的 LPIPS 为 0.189 / 0.236；低共视 DyCheck / AnyViewBench 的 MIND 为 16.2 / 36.4 | 高共视用重建误差；低共视看分布，不能把两类数值互比 |
 
 ## 工程实践
 
-| 项目 | 状态（截至 2026-12-05） |
+| 项目 | 状态（截至 2026-12-09） |
 |------|-------------------------|
-| **公开 API / 权重** | Web 应用和云端 API 已有公开入口；需登录或配置项目凭证；无模型权重 |
+| **公开 API / 权重** | Web 应用和云端 API 已有公开入口；需登录或配置项目凭证。作者计划 2027 年初发布模型代码和权重，目前未见下载入口 |
 | **输出格式** | 2D 帧/视频；**点云**；**3D Gaussian splats**（与 Marble 一致） |
 | **重建输入** | 普通手机视频即可（博客示例 24 帧重建大场景）；多机位 reframing 约 3–5 相机 |
 | **评测** | 相机跟随：第三方人工偏好；重建：多 benchmark 对专用开源模型 **更低误差**（见博客图表） |
@@ -152,10 +171,19 @@ sequenceDiagram
 
 ## 局限与风险
 
-- **开放边界**：官方客户端工作流、示例请求和 Spark 渲染器可查；未见 Atlas 模型权重、训练实现或 Viewfinder 应用源码。
+- **开放边界**：官方客户端工作流、示例请求和 Spark 渲染器可查；未见 Atlas 模型权重、训练实现或 Viewfinder 应用源码。报告页「Code」未链接模型仓库；上文时序图描述的是公开客户端，不是模型内部运行时序。
 - **想象 vs 忠实**：少视角时模型用世界知识 **补全不可见区域**，不适合需要 **毫米级测绘** 的工业场景而不加足够观测。
 - **物理与接触**：生成式 RGB/depth/splat **不保证** 可执行动力学、接触约束或可证明安全；机器人训练仍须与解析仿真或真机闭环校验。
 - **与 Boston Dynamics Atlas 机器人无关**：本页指 World Labs **世界模型** 产品名，勿与 [人形硬件选型](../queries/humanoid-hardware-selection.md) 中的 Atlas 平台混淆。
+
+## 结论
+
+用已知和生成视图作为同一序列的上下文，使一个模型覆盖新视角重建与有条件的场景生成；应用时仍须按证据来源验收。
+
+- 对测量或机器人用途，留出真实机位检查重投影和深度；不要把少视角补全当作测量。
+- 需要可复用资产则选 Atlas-3D 的输出，同时把外观渲染、尺度、碰撞几何分开检查。
+- 测长序列时依次记录漂移、帧间闪烁和回到输入视角时的一致性，而不是只看起始画面。
+- 公共 API 调用与开放模型复现分别记录；计划发布日期不是下载许可。
 
 ## 关联页面
 
@@ -172,6 +200,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [Atlas 技术报告全文归档](../../sources/papers/worldlabs-atlas-arxiv-2612-12474.md)
+
 - [Atlas Viewfinder 与 API 文档归档](../../sources/sites/worldlabs-atlas-viewfinder.md)
 - [官方客户端示例归档](../../sources/repos/worldlabs-atlas-skills.md)
 
@@ -179,6 +209,8 @@ sequenceDiagram
 - [World Labs 官方站点归档](../../sources/sites/worldlabs-ai.md)
 
 ## 推荐继续阅读
+
+- [World Labs 公开技术报告与示例](https://worldlabs.ai/blog/atlas-paper)
 
 - [Atlas: A World Model for Spatial Intelligence（官方博客）](https://www.worldlabs.ai/blog/atlas)
 - [World Labs 首页](https://www.worldlabs.ai/)

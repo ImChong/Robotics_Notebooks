@@ -166,6 +166,11 @@ $$
 
 ## 关联页面
 
+- [LuBan 四足多步态](../entities/paper-luban-quadruped.md)：PPO 初始化后再展开带高度调节的风格回报。
+- [InstinctMJ SuperMimic](../entities/instinctmj-supermimic.md) 与 [SuperMimic AMP](../entities/supermimic-amp-jonnyding.md)：区分参考跟踪、目标跑酷和速度／起身任务。
+- [TrackerLab SuperMimic](../entities/trackerlab-supermimic.md)：区分 PhysX 参考跟踪流程与较新的命令 AMP 支线。
+
+
 - [PDM](../entities/paper-pdm-legged-robots.md)：用并行生成的策略轨迹补充早期判别器的专家样本，并区分跟踪任务与无参考运动。
 
 - [Query：人形运动跟踪方法选型](../queries/humanoid-motion-tracking-method-selection.md)

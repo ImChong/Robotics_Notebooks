@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-models, world-action-model, vla, consequence-feedback, tsinghua]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-09
 venue: "SunRisingAI Lab technical report 2026-08"
 related:
   - ../concepts/world-action-models.md
@@ -11,6 +11,8 @@ related:
   - ./paper-lpwm.md
   - ./atlas-world-model.md
   - ../overview/robot-world-models-training-loop-taxonomy.md
+original:
+  - ../../sources/papers/phi_wm_acteffect_techreport.md
 sources:
   - ../../sources/papers/phi_wm_acteffect_techreport.md
   - ../../sources/sites/sunrisingai.md
@@ -24,7 +26,7 @@ summary: "Phi-WM 1.0 ActEffect（光象/清华技术报告）：训练时用受�
 
 ## 一句话定义
 
-> **先提案、再在冻结 DINO 隐空间比较「这个动作会把世界带去哪」，用反事实排序改进提案；上线只留策略一次前向。**
+> **先提案、再在冻结 DINO 隐空间比较「这个动作会把世界带去哪」，用反事实排序改进提案；上线只保留策略的粗提案和精修两阶段。**
 
 ## 英文缩写速查
 
@@ -65,7 +67,7 @@ p(o_{t+1}\mid o_t,l)\,\pi(a_t\mid o_{t:t+1},l) & \text{Foresight}\\
 \end{cases}
 \]
 
-受控转移 \(p(z_{t+1:t+H}\mid z_t,a_t)\) **不再吃语言**：语言只决定选哪一档动作。反事实排序让后一档提案的预测未来更接近示范未来。
+受控转移 \(p(z_{t+1:t+H}\mid z_t,a_t)\) **不再吃语言**：语言给策略提供任务条件，不作为受控转移模型的输入。反事实排序让精修的预测后果更接近示范未来；直接前馈提案在进入世界模型前停止梯度，排序项也对较弱参照项停止梯度。训练时精修输入为带噪的专家动作，部署时改用策略的粗提案。当前观测的 DINOv3 路径仍在部署策略中，移除的是受控世界模型和未来观测支路。
 
 ```mermaid
 flowchart TB
@@ -73,18 +75,18 @@ flowchart TB
   DINO[冻结 DINOv3 z] --> CWM[训练时受控 WM]
   MIP --> CWM
   CWM -->|反事实排序| MIP
-  MIP --> Deploy["部署只留 a1"]
+  MIP --> Deploy["部署执行两阶段精修并输出 a1"]
 ```
 
 ## 实验与评测
 
 | 基准 | ActEffect | 读法 |
 |------|-----------|------|
-| LIBERO 四套平均 | **98.8** | Table 1；高于 π0.5 2.3B 的 96.9 |
-| LIBERO-PLUS 七扰动 | **80.3** | 布局/背景/噪声等；对预见式 Fast-WAM 优势大 |
-| RoboCasa-GR1 | **67.5** | 人形双臂 |
+| LIBERO 四套平均 | **98.8** | 表 1；每套 10 项任务、每任务 50 回合，对四套取宏平均；该表次优平均 98.6 |
+| LIBERO-PLUS 七扰动 | **80.3** | 表 2；七种扰动的宏平均，高于 Fast-WAM 51.5，但低于 π0.5 85.7、ImageWAM 83.1 |
+| RoboCasa-GR1 | **67.5** | 表 3；29 维动作、24 项双臂桌面仿真任务，不是真机结果 |
 
-消融（LIBERO）：去掉后果损失 98.8→97.0；WM 改在 VLM 空间 98.8→97.3。
+消融（LIBERO）：去掉后果损失 98.8→97.0；WM 改在 VLM 空间 98.8→97.3。表 4 的无排序设置仅让精修提案接受后果反馈（98.1），并不是在相同三提案监督上只关掉排序损失。
 
 ## 工程实践
 
@@ -110,7 +112,7 @@ flowchart TB
 
 ## 结论
 
-**总判：ActEffect 的可迁移想法是「WM 的岗位」——训练反馈器而不是部署模拟器；数字在未开源前只能当宣传上限。**
+**总判：ActEffect 的可迁移想法是「WM 的岗位」——训练反馈器而不是部署模拟器；三组数字是报告中的仿真对照，尚不是可独立复现的基线。**
 
 1. 写系统时先选 Foresight 还是 Feedback 因子分解。
 2. 后果空间不要和指令语义绑在同一套 token 上。
