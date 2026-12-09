@@ -567,6 +567,10 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-09] ingest | 收录 ECCV 2026 FoundationGeo，核对逐像素校准、焦距消融、官方评测源码与模型版本
+
+## [2026-12-09] ingest | 收录地平线 HWM-0 官方项目页、发布仓库和 RoboDojo Preview 模型资产；技术报告待发布，保留草稿
+
 ## [2026-12-10] ingest | 收录 NVIDIA Triton Inference Server 官方文档与 r26.11 请求调用链
 
 ## [2026-12-10] ingest | 收录 MIT FormalGen：物理机制的形式化组合、Lean 证明与有限元验证
