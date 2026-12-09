@@ -8,6 +8,7 @@ related:
   - ./imitation-learning.md
   - ../concepts/rl-runner.md
   - ./dagger.md
+  - ../concepts/closed-loop-covariate-shift.md
   - ./inverse-reinforcement-learning.md
   - ./diffusion-policy.md
   - ./action-chunking.md
@@ -92,7 +93,7 @@ flowchart LR
 
 ## 工程实践
 
-- **先做 baseline，再看闭环**：先训一个离线 BC，随后必须在闭环部署下评测，而不是只看专家分布上的 loss。
+- **先做 baseline，再看[闭环协变量偏移](../concepts/closed-loop-covariate-shift.md)**：先训一个离线 BC，随后必须在闭环部署下评测，而不是只看专家分布上的 loss。
 - **覆盖偏离后的恢复**：采集时有意包含扰动与恢复片段；可交互时用 [DAgger](./dagger.md) 式聚合，由专家对策略实际访问的状态补标注。原文建议的最简无参数版本是仅第 1 轮用专家（$\beta_i=\mathbb{I}(i=1)$）。
 - **动作表示**：按任务选 MSE/L1、分类或生成式头（Diffusion、Flow、action chunk），见上文「主要技术路线」。
 - **量化评测**：用成功率、跌落/卡死次数等闭环指标衡量，而非仅看训练损失（推断，与上文「Train 指标与闭环成功率不对齐」一致）。
