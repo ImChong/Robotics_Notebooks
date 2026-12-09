@@ -11,7 +11,7 @@ tags:
   - benchmark-claim
   - vendor-announcement
 status: complete
-updated: 2026-11-06
+updated: 2026-12-09
 related:
   - ./go-2.md
   - ./agibot-world-2026.md
@@ -85,6 +85,8 @@ summary: "智元 GO-3 Preview（厂商新闻稿，2026-10-29 官网 / 2026-11-03
 - 演示（稿中无量化数字）：桌面冰壶（称几小时练习后胜率高于普通人类玩家）、抽积木、向移动篮筐投球。
 
 **部署后：Genie Master**
+
+- [Genie Master-Harness 技术论文](./paper-genie-master-harness.md) 单独描述 EEP 和多机器人实验；论文默认动作策略从 π₀.₅ 微调，不是对 GO-3 Preview 本身的验证。
 
 - 具身智能体框架，连接规划、执行、反馈与经验保留；EEP 标准化四类接口 capabilities、guidance、feedback、continuity，让智能体知道有哪些机器人能力、如何执行、结果是否达标、还有哪些未完成工作。
 - 两条回流通路：每日把成功与失败经验归并为长期记忆，供相似任务检索；执行中的接管、恢复轨迹与反馈用于进一步训练动作策略。
