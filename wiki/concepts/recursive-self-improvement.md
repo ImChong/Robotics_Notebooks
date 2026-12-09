@@ -2,7 +2,7 @@
 type: concept
 tags: [recursive-self-improvement, ai-auto-research, llm-agents, governance, anthropic, scaling]
 status: complete
-updated: 2026-12-03
+updated: 2026-12-09
 related:
   - ../entities/paper-terminal-rsi.md
   - ../entities/openai-research-acceleration-jagged-frontier.md
@@ -190,6 +190,8 @@ flowchart LR
 - **加速未覆盖部分更危险。** 代码变多而理解变少（文内员工引言）；真机上这会变成不可复现的危险策略。
 
 ## 关联页面
+
+- [AdaRSI](../entities/paper-adarsi.md)：先修执行框架，再用临时微调实验筛选确实能改善子步骤的示范。
 
 - [Terminal-RSI](../entities/paper-terminal-rsi.md)：验证重跑轨迹写入 actor、继承 critic 后精炼策略；与只改 harness 的迭代分开。
 

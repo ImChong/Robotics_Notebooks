@@ -281,6 +281,7 @@ flowchart LR
 **三、真机经验回流与有界自改进**
 - [ENPIRE（论文实体）](../wiki/entities/paper-enpire.md)、[ENPIRE（方法页）](../wiki/methods/enpire.md) 与 [真机策略 Autoresearch Harness 搭建指南](../wiki/queries/real-robot-policy-autoresearch-harness.md) — 自动 reset/verify 环境 + 编码智能体自主迭代 BC/RL/启发式代码 + 多机并行演化闭环。
 - [RoboEvo²：Harness 与底层策略协同演化](../wiki/entities/paper-roboevo2-2611-34675.md) — 策略失败驱动代码修复，再把纠错轨迹与偏好对回流训练策略，突破单侧演化瓶颈。
+- [AdaRSI：按需递归自我改进](../wiki/entities/paper-adarsi.md) — 先修执行框架，再以小规模探针决定是否为特定子步骤新增示范和微调专用策略。
 - [SEEK（执行知识持久化改进）](../wiki/entities/paper-seek.md)、[WB-RSI（人形全身经验与世界模型规划）](../wiki/entities/paper-wb-rsi.md) 与 [EVA（虚拟到真机自改进路线框架）](../wiki/entities/paper-eva-self-improving-embodied-agents.md) — 对比改外部记忆/程序与改模型权重的演进路线。
 - [π\*₀.₆：用经验（RECAP）改进的 VLA](../wiki/entities/paper-rcl-2511-14759-0-6-a-vla-that-learns-from-experience.md) — 将自主真机经验与人工纠正转化为优势条件，实现困难任务吞吐翻倍与失败率减半。
 
