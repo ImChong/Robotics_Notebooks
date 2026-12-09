@@ -7,7 +7,7 @@ code: https://github.com/roboterax/Fast-RUA
 institutions: [roboterax]
 tags: [paper, robot-use-agent, reinforcement-learning, manipulation]
 status: complete
-updated: 2026-12-08
+updated: 2026-12-09
 summary: "Fast-RUA 将空间测量委托给 Python 3D 工具，先用短推理示例监督微调，再用 LIBERO 在线强化学习训练可在本地运行的机器人智能体。"
 related:
   - ../methods/agentic-manipulation-policies.md
@@ -86,6 +86,32 @@ sequenceDiagram
 - LIBERO：第 30 次 RL 更新训练曲线到 88.76%，过程约 10 小时和 650 GPU 小时；80.6% 是作者引用的 GPT-6 Astra 参考，不是这次重新训练的对照。
 - RoboLab-120：120 项任务各 2 个种子，基础模型加同一工具框架 20.0%，SFT 42.1%，加 LIBERO RL 后 50.8%。
 - Franka FR3：5 项任务各 10 次，同工具框架下 35/50 对 9/50。白板手写与汉诺塔另属定性演示，不计入这 50 次。发布的 27B-Real 另用了贴近 FR3 的定制仿真示范，不能写成未借助任务相关仿真。
+
+## 12 月 7 日发布补充：仿真 Action SFT 数据与新权重
+
+| 工件 | 官方发布材料 | 核验边界 |
+| --- | --- | --- |
+| [Fast-RUA-SFT-Action](https://huggingface.co/datasets/Haodong082399/Fast-RUA-SFT-Action/tree/888ac4a21f3c584c4992bb11f3db1185fd11c716) | 33,932 条训练决策、255 条验证决策；训练分项为 LIBERO／LIBERO-PRO 8,929、RoboCasa 8,859、RoboTwin 2.0 4,341、RoboDojo 11,803。数据卡另列 38,783 张唯一 RGB 图像，打成 4 个分片。 | 已核验训练索引 33,932 行、验证文件 255 行。一行是带历史的决策，不是独立 episode；不含在线 RL 回合、完整 VQA 教师集或保存的深度图。数据供研究和教育使用，需同时遵守上游条款。 |
+| [Fast-RUA-Qwen4-35B-A3B-SFT](https://huggingface.co/zhide730/Fast-RUA-Qwen4-35B-A3B-SFT/tree/a7bf4e803424a40e11af8f10bb3c2283624bc07b) | 公开配置标为 MoE，文件清单含 3 个 safetensors 权重分片；作者 README 将其列为 Qwen4-35B-A3B 的简洁 SFT 与 50:50 VQA 联训。 | 作者 README 报告其 RoboLab 成功率高于 27B-SFT，推理中位延迟不到后者一半，该条未披露绝对数字。论文的 42.1% → 50.8% 是 Qwen3.8-27B 从 SFT 到 LIBERO RL 的对照，不属于这个新权重。模型仓未见独立许可标签。 |
+
+官方 [episode 导出器](https://github.com/roboterax/Fast-RUA/blob/172d879753d07ed73526185e2f9de4a3bc79bb11/sft/scripts/export_episodes_to_sft.py) 读取评测回合的结果和对话日志，默认排除未成功回合及带动作异常的调用，保留可解析的 Python 工具调用，并按完整回合划分 train / val，避免同回合前缀进两边。训练所需的预计算 token 长度索引在发布目录中单独提供，不能把导出 JSONL 等同于完成了索引生成。
+
+```mermaid
+sequenceDiagram
+  participant E as 仿真回合归档
+  participant X as export_episodes_to_sft.py
+  participant I as ImageStore
+  participant O as Action SFT 输出
+  E->>X: result.json 和 transcript.json
+  X->>X: 筛回合并解析工具调用
+  loop 可导出的决策
+    X->>I: 按内容哈希保存 RGB 画面
+    I-->>X: 返回相对路径
+    X->>X: 保留对应决策前缀与 Python 工具定义
+  end
+  X->>X: 以回合为单位划分训练和验证
+  X->>O: 写 JSONL 与导出摘要
+```
 
 ## 与其他工作对比
 

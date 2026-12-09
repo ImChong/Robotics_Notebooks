@@ -303,6 +303,8 @@ flowchart LR
 
 ## 关联页面
 
+- [NavRelay](../entities/paper-navrelay.md)：用阶段条件与共享证据决定技能切换，区分到达终点与依序完成指令。
+
 - [NavBrain-VLN](../entities/paper-navbrain-vln.md)：按物理路线分歧重加权训练，并分开验证仿真协同与无外援单视角真机导航。
 
 - [LingBot-Navi](../entities/paper-lingbot-navi.md)：局部重建块上的 3D 视觉 token 复用，区分目标预测、路点生成与运动执行，以及请求和整段的成功率。

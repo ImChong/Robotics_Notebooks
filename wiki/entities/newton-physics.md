@@ -221,6 +221,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [DrakeWarp](drake-warp.md)：基于 NVIDIA Warp 的可选刚体前向接触求解器；当前固定提交不支持通过 step 求梯度。
+
 - [Schaeffler × NVIDIA 执行器数字孪生（2026-10-21）](../../sources/blogs/schaeffler_newton_digital_twin_2026-10-21.md) — Schaeffler 执行器作为 Newton 的独家基础组件；新闻稿未给出定量结果
 - [DAT（多物理无穿透接触）](./paper-dat-divide-and-truncate.md) — 刚–软–壳–杆统一碰撞/接触后处理
 - [Mixed MPM（刚性弹塑性）](./paper-mixed-mpm-stiff-elastoplasticity.md) — `SolverImplicitMPM` 混合离散与刚体双向耦合
