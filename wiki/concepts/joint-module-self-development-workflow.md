@@ -7,6 +7,7 @@ original:
   - ../../sources/blogs/wechat_zanehub_joint_module_self_development_workflow.md
   - ../../sources/raw/wechat_zanehub_joint_motor_topology_selection_2026-09-20.md
 related:
+  - ./joint-module-tolerance-stack.md
   - ../overview/motor-design-workflow.md
   - ../overview/humanoid-hardware-101-integrated-actuators.md
   - ../overview/humanoid-actuator-102-technology-map.md
@@ -143,6 +144,8 @@ flowchart TD
 - 自研不等于全栈最优：谐波/行星/驱动芯片供应链成熟度、认证与产线 CAPEX 可能使「外购模组 + 整机集成」在早期更划算。
 
 ## 关联页面
+
+- [机器人关节模组尺寸链设计与校核](joint-module-tolerance-stack.md)：把输出轴向间隙、跳动与角度误差分开验收，冷、热态采用明确的测量工况。
 
 - [电机设计流程](../overview/motor-design-workflow.md) — 电机子链路（指标→仿真→FOC）
 - [Humanoid Hardware 101 · 集成执行器](../overview/humanoid-hardware-101-integrated-actuators.md) — 电动关节模组在整机中的位置

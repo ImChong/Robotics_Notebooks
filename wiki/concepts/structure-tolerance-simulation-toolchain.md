@@ -4,6 +4,7 @@ tags: [tolerance-analysis, gd-t, monte-carlo, structure-design, dimension-chain,
 status: complete
 updated: 2026-11-21
 related:
+  - ./joint-module-tolerance-stack.md
   - ../comparisons/pdf-engineering-drawing-pmi-ocr-vlm.md
   - ./humanoid-mechanical-layout-design.md
   - ./robot-structural-static-stiffness-deformation-check.md
@@ -169,6 +170,8 @@ flowchart TD
 - 文末有付费知识星球推广，不入库。
 
 ## 关联页面
+
+- [机器人关节模组尺寸链设计与校核](joint-module-tolerance-stack.md)：以关节输出轴的非对称公差和垫片选配为例，区分最坏区间与统计带宽。
 
 - [PDF 工程图纸 PMI 的 OCR / VLM 提取与检验表生成](../comparisons/pdf-engineering-drawing-pmi-ocr-vlm.md)：与本页的 GD&T / CMM 闭环衔接，核查自动读图的风险与验收指标。
 - [螺纹基础](./screw-thread-basics.md) · [Mechtool 在线机械设计工具](../entities/mechtool.md)
