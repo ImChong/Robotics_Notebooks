@@ -14,6 +14,8 @@ sources:
   - ../../sources/repos/horizonrobotics-hwm.md
   - ../../sources/models/hwm-0-preview-robodojo.md
 related:
+  - ../methods/vla.md
+  - ../tasks/manipulation.md
   - ../concepts/world-action-models.md
   - ./robodojo.md
   - ./xpolicylab.md
@@ -88,6 +90,8 @@ flowchart LR
 
 ## 关联页面
 
+- [VLA](../methods/vla.md)：比较将视觉语言条件直接映射到动作，与 HWM-0 让动作专家额外读取未来视觉特征的做法。
+- [机器人操作](../tasks/manipulation.md)：对照通用操作与灵巧操作的任务边界，分开核对仿真与真机的成功率。
 - [世界动作模型](../concepts/world-action-models.md)：对照视频计划后解码与联合世界–动作建模。
 - [RoboDojo](./robodojo.md)：查看任务类别和仿真/真机边界。
 - [XPolicyLab](./xpolicylab.md)：理解策略适配器、权重和客户端之间的契约。
