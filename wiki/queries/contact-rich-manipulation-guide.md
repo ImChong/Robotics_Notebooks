@@ -2,12 +2,12 @@
 type: query
 tags: [manipulation, contact-rich, impedance-control, bimanual, assembly, force-control]
 status: complete
-updated: 2026-10-18
+updated: 2026-12-09
 original:
   - ../../sources/papers/contact_dynamics.md
   - ../../sources/papers/contact_planning.md
   - ../../sources/papers/imitation_learning.md
-summary: "接触丰富操作实践指南：聚焦装配、插拔、拧紧、擦拭等任务中最关键的接触建模、柔顺执行、数据采集与调试策略。"
+summary: "接触丰富操作实践指南：聚焦装配、插孔、拧螺丝、擦拭等任务中最关键的接触建模、柔顺执行、数据采集与真机调试策略。"
 sources:
   - ../../sources/papers/contact_planning.md
   - ../../sources/papers/contact_dynamics.md
@@ -20,7 +20,7 @@ related:
   - ../concepts/hybrid-force-position-control.md
 ---
 
-# Query：接触丰富操作实践指南
+# Query：接触丰富操作（装配与拧螺丝）实践指南
 
 > **Query 产物**：本页由以下问题触发：「做接触丰富的操作任务（装配/拧螺丝），有哪些实践要点？」
 > 综合来源：[Manipulation](../tasks/manipulation.md)、[Contact-Rich Manipulation](../concepts/contact-rich-manipulation.md)、[Bimanual Manipulation](../tasks/bimanual-manipulation.md)
