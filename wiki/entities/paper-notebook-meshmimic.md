@@ -4,7 +4,7 @@ project_id: meshmimic
 project: https://meshmimic.github.io/
 tags: [paper, humanoid, motion-imitation, motion-retargeting, loco-manipulation, sim2real, x-humanoid]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-09
 arxiv: "2602.15733"
 related:
   - ../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md

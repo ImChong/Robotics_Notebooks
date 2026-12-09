@@ -6,7 +6,7 @@ code: https://github.com/hokindeng/omni-reason
 venue: Author preprint
 tags: [paper, video-generation, computer-vision, evaluation, flow-matching]
 status: complete
-updated: 2026-12-08
+updated: 2026-12-09
 summary: "Omni-Reason 将视频、文字指令与可选参考素材统一成视频到视频接口；在作者的 170 类主评测中通过 101 类，不是未见任务通过 101 类。"
 original:
   - ../../sources/papers/omni_reason_author_preprint_2026.md
@@ -18,6 +18,7 @@ related:
   - ../methods/video-generation-workflow.md
   - ../methods/generative-world-models.md
   - ../concepts/flow-matching-embodied-policy.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
 ---
 # Omni-Reason: A General Video Model That Solves More Than 100 Computer Vision Tasks / 用统一视频模型完成百余种计算机视觉任务
 
@@ -108,6 +109,7 @@ sequenceDiagram
 - [视频生成与编辑流程](../methods/video-generation-workflow.md)：输入条件和输出检查要一起固定。
 - [生成式世界模型](../methods/generative-world-models.md)：区分生成可视化未来与能用于规划的环境动力学。
 - [具身策略的流匹配](../concepts/flow-matching-embodied-policy.md)：相同的生成思想可以用于不同输出，此处学习目标是视频潜变量而非机器人动作。
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：对照跨基准评测分母差异、裁判模型误差与闭环任务验收边界。
 
 ## 参考来源
 

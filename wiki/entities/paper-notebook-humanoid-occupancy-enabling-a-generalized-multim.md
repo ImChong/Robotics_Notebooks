@@ -2,13 +2,14 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, humanoid-perception]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-09
 arxiv: "2507.20217"
 related:
   - ../overview/paper-notebook-category-08-navigation.md
   - ../overview/humanoid-paper-notebooks-index.md
   - ./paper-occanyscene.md
   - ./paper-adaocc.md
+  - ../queries/robot-perception-stack-selection-loop.md
 sources:
   - ../../sources/papers/humanoid_pnb_humanoid-occupancy.md
   - ../../sources/repos/humanoid-occupancy.md
@@ -39,7 +40,7 @@ original:
 ## 为什么重要
 
 - 克服**运动学干扰与遮挡**；
-- 设计**有效传感器布局策略**（针对人形结构）。 S["📷🔦 多模态传感<br/>(布局应对干扰/遮挡)"] --> F subgraph F["多模态 + 时序融合网络"] G["栅格占据 + 语义标签"] end F --> DATA["首个人形全景占据数据集"] F --> OUT["🤖 整体环境理解<br/>→ 任务规划 / 导航"] style F fill:#e8f4fd,stroke:#1f78b4,color:#0b3954 style OUT fill:#fde8e8,stroke:#c0392b,color:#641e16
+- 设计**有效传感器布局策略**（针对人形结构）。
 
 ## 流程总览
 
@@ -118,6 +119,7 @@ flowchart TD
 - 跨室内外视觉占据对照：[OccAnyScene](./paper-occanyscene.md) — 像素视锥高斯统一房间/街道协议；不解决人形自遮挡与传感器布局
 
 - [AdaOcc](./paper-adaocc.md) — 稀疏语义点与可调计算预算的具身占据预测。
+- [机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md) — 对照多模态占据感知与传感器布局在机器人视觉感知选型中的定位。
 
 ## 源码运行时序图
 

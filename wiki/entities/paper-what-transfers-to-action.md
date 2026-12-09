@@ -5,13 +5,14 @@ arxiv: "2612.05699"
 title: "What Transfers to Action: Linking VLM Capabilities to VLA Performance｜哪些视觉语言能力能迁移到动作"
 tags: [paper, benchmark, manipulation, vla, vlm]
 status: complete
-updated: 2026-12-08
+updated: 2026-12-09
 original:
   - ../../sources/papers/what-transfers-to-action.md
 related:
   - ../methods/vla.md
   - ../methods/star-vla.md
   - ../tasks/manipulation.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
 sources:
   - ../../sources/papers/what-transfers-to-action.md
 summary: "用 11,376 道操作问答评测 VLM，再按统一配方训练五种骨干的 VLA；用相关性与反事实干预区分『能预测下游成绩』和『中间表示能直接影响动作』。"
@@ -77,6 +78,7 @@ flowchart LR
 ## 关联页面
 
 - [VLA](../methods/vla.md) · [StarVLA](../methods/star-vla.md) · [机器人操作](../tasks/manipulation.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：对齐操作 VQA 筛查与 RoboTwin 闭环评测的选型闭环。
 
 ## 参考来源
 

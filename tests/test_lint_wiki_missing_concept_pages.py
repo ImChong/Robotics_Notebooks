@@ -333,6 +333,7 @@ def test_atlas_entity_homonyms_do_not_mask_missing_mechanism(tmp_path, monkeypat
         "在 `robosuite` 的 `Lift` 任务上比较 **IK**、`mIoU` 与 **AdaLN**。",
         "在 Unitree **A1** 上验证假设 **A1**，并用 `read` 命令读取 `a1`，同时配置 `solimp`。",
         "采用 `BSD-3-Clause` 许可，在 **ANYmal** 上测试 **Simple** 地形、`mixed` 模式并用 `bpy` 导出网格。",
+        "编译 MJCF 为 `mjModel` 并通过 `viewer` 检查可视化模型。",
     ],
 )
 def test_existing_names_and_runtime_tokens_preserve_new_concept_signal(

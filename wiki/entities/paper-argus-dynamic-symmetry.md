@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, locomotion, hardware-design, morphology, spherical-robot, reinforcement-learning, imitation-learning, perception, loco-manipulation, robustness, duke, science-robotics]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-09
 doi: "10.1126/scirobotics.aec1725"
 venue: "Science Robotics 2026"
 code: "https://github.com/generalroboticslab/Argus"
@@ -132,6 +132,12 @@ flowchart TB
 - **大规模仿真：** >1000 形态 + 1536 随机腿向变体，在平地速度跟踪、10% 腿失效、0–20 kg 负载、≤10 cm 离散障碍四项任务上，均随 η 升高而 **跟踪误差 / COT↓、成功率↑**；固定腿数下 η 仍是主导因子，对称 Thomson 布局位于 Pareto 前沿（详见「仿真：η ↔ 四项任务表现」小节）。
 - **实物验证：** 20 腿正十二面体（η≈0.91）在草地 / 沙地 / 树皮 / 铺装 / 窄廊行走，快速自稳定，单 / 多腿失效仍可移动，推拒扰动，边推边跟 1 m 立方体，并完成模拟月重力双墙攀爬。
 - **失败分析：** 真机感知 IL 成功率下降主因为 **ToF 过热引发延迟与 20 路不同步**，而非控制策略失效——对未来分布式深度传感共设计具警示意义。
+
+## 与其他平台的对比
+
+- **统一 $\eta$ 框架下的跨构型比较：** 多数现有机器人（包括四旋翼、张拉整体、四足与人形）动态各向同性 $\eta < 0.9$（例如共面旋翼虽机动性强但瞬时横向加速权威偏低），而 Argus 设计可达 $0.91\text{–}0.97$。
+- **对比随机腿向与冗余腿数：** 1536 个随机腿向变体表明，同腿数下 $\eta$ 仍是主导因子，随机布局 $\eta$ 可低至 $\sim 0.25$，Thomson 能量最小化布局位于 Pareto 前沿。
+- **对比 [Digit 人形 RL Locomotion](./paper-digit-humanoid-locomotion-rl.md)：** 后者在既定双足形态上优化控制策略，Argus 则先通过 $\eta$ 回答形态与驱动布局自身应如何共设计。
 
 ## 结论
 
