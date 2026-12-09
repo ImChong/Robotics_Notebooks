@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-09] lint | 每日全量 lint：清理 16 篇陈旧页面时间戳、补齐 4 篇论文实体缺失对比/结论节与 3 篇枢纽回链，并将 mjModel/viewer 纳入高频术语豁免，全库 0 阻塞 / 0 信息型预警
+
 ## [2026-12-09] ingest | 收录 Generalist GEN-1.6 并更新公司路线
 
 ## [2026-12-09] ingest | 收录 CURRY 并区分 Isaac Gym、MuJoCo 和 Unitree G1 评测
