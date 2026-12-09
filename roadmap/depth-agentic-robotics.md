@@ -98,6 +98,7 @@ flowchart LR
 
 ### 推荐读什么
 - [Robot Agent Harness · 机器人智能体执行框架](../wiki/methods/robot-agent-harness.md) — 用技能契约、前置校验、执行状态与限额恢复连接高层提议和底层控制的核心方法页。
+- [Genie Master-Harness：具身执行协议](../wiki/entities/paper-genie-master-harness.md) — 把策略引导、物理反馈和可续接的工作进度放进同一接口，结合真机插单与仿真回归案例阅读。
 - [SayCan（Do As I Can）](../wiki/entities/paper-saycan.md) — **2022 起点之一**：LLM 语义评分（Say）× RL 价值 affordance（Can），奠定可行性门控技能编排范式。
 - [Code as Policies（语言模型程序控制策略）](../wiki/entities/paper-pai-2209-07753-codeaspolicies.md) — **2022 起点之二**：Hints + Examples 将指令编译为调用感知/控制 API 与 NumPy/Shapely 的 Python LMP，含 AST 递归生成与沙箱隔离。
 - [LLM 机器人控制接口](../wiki/concepts/llm-robotics-control-interfaces.md) — 系统阐明抽象访问层级（力矩 / 轨迹 / 技能）如何决定大模型实际表现与评测归因。

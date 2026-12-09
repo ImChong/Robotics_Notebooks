@@ -2,7 +2,7 @@
 type: method
 tags: [agentic, robotics, planning]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-09
 summary: "以技能契约、执行状态和限额恢复连接任务规划与机器人控制；模型提议技能，调度器和控制层分别守住执行边界。"
 sources:
   - ../../sources/papers/saycan_arxiv_2204_01691.md
@@ -84,6 +84,8 @@ SayCan 是“技能提议与可行性结合”的论文实例：对同一技能�
 可行性分数不是安全证明，规划器或调度器也不能替代实时控制与独立保护。SayCan 官方公开的是桌面仿真示例，不能当成论文中的移动操作真机栈原样复现；Nav2 文档的恢复示例也不等同于任意机器人都可安全执行的策略。本页是跨例子的编排方法，不是独立发布的软件。
 
 ## 关联页面
+
+- [Genie Master-Harness](../entities/paper-genie-master-harness.md)：以具身执行协议组织技能引导、物理反馈以及多机插单后的任务续接。
 
 - [Robota-RSI](../entities/paper-robota-rsi.md)：冻结权重，区分共享框架改进、技能整合与目标任务后训练。
 
