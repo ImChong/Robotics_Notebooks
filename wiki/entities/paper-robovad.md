@@ -17,6 +17,7 @@ related:
   - ../overview/constraint-control-11-papers-technology-map.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
   - ../queries/robot-perception-stack-selection-loop.md
+original: ../../sources/papers/robovad_arxiv_2609_17843.md
 sources:
   - ../../sources/papers/robovad_arxiv_2609_17843.md
   - ../../sources/sites/robovad.md
@@ -24,9 +25,9 @@ sources:
 summary: "RoboVAD（arXiv:2609.17843）：1,078 episode、5 类任务、5 类异常、2 视角；跨域未见任务为测试重点；最难设置下所有方法帧级 micro-AUC 均低于 70%。"
 ---
 
-# RoboVAD（arXiv:2609.17843）
+# RoboVAD：跨任务与异常类型的机械臂视频评测
 
-**RoboVAD**（*RoboVAD: A Large Cross-Domain Evaluation Benchmark for Anomaly Detection in Robotic Arm Manipulation Videos*，[arXiv:2609.17843](https://arxiv.org/abs/2609.17843)，[项目页](https://zenodo.org/records/22754659)）来自 [具身智能小站 11 篇盘点](../../sources/blogs/wechat_embodied_station_11_papers_constraint_control_2026-09-20.md)（2026-09-20）。
+**RoboVAD**（*RoboVAD: A Large Cross-Domain Evaluation Benchmark for Anomaly Detection in Robotic Arm Manipulation Videos*，[arXiv:2609.17843](https://arxiv.org/abs/2609.17843)，[项目页](https://zenodo.org/records/22754659)）由 ICI Bucharest 和布加勒斯特大学作者提出，最初收录线索来自 [具身智能小站 11 篇盘点](../../sources/blogs/wechat_embodied_station_11_papers_constraint_control_2026-09-20.md)（2026-09-20）。
 
 ## 一句话定义
 
@@ -44,7 +45,7 @@ summary: "RoboVAD（arXiv:2609.17843）：1,078 episode、5 类任务、5 类异
 ## 为什么重要
 
 - 机械臂异常检测常被单一任务/视角限制；跨域泛化缺口需要统一基准暴露。
-- 开源结论：**部分开源**（步骤 2.5，2026-09-20）。
+- 开源结论：论文公开并指向 Zenodo 数据记录；本次未核实下载文件或可运行实现。
 - 与 [11 篇技术地图](../overview/constraint-control-11-papers-technology-map.md) 中同类工作可横向对照。
 
 ## 流程总览
@@ -76,19 +77,28 @@ flowchart TD
 | 项 | 内容 |
 |----|------|
 | **arXiv** | [2609.17843](https://arxiv.org/abs/2609.17843) |
-| **开源** | **部分开源** |
+| **开源** | 论文链接 Zenodo 数据记录；未确认下载或可运行实现 |
 | **要点** | 大规模跨域机械臂操作视频；正常/异常 episode 标注；强调未见任务域迁移评测。 |
 | **文内指标** | 1,078 episodes；5 tasks × 5 anomaly types × 2 cameras；最难 split 全部方法 micro-AUC < 70%。 |
 
 ## 源码运行时序图
 
-**不适用**（截至 2026-09-20 未发布可运行官方代码或待核实）。
+**不适用**（未核实可运行的官方实现，不把论文流程图当作源码时序）。
 
 
 ## 实验与评测
 
 - 1,078 episodes；5 tasks × 5 anomaly types × 2 cameras；最难 split 全部方法 micro-AUC < 70%。
-- **读法：** 索引级摘要；逐项对照与 baseline 以原文 PDF 为准。
+- **表 II（帧级 AUC）：** 域内 FlowJigsaw-Sup. 的 micro 为 94.6%；只换异常时 SSL 为 79.6%；任务与异常双未见时最高 micro 是 SSL 的 67.4%，最高 macro 则是 UR-DMU 的 71.9%。不能把“双未见均不到 70%”扩写成所有指标均低于 70%。
+- **表 III（同模型消融）：** 双未见时，监督模型用 RGB 为 35.1%、光流为 66.7%（micro）；论文测试的运动表征有收益，但不代表实时报警已验收。
+
+## 工程实践
+
+作者用 SO-ARM101 和 LeRobot 主从遥操作采集，两个固定视角为 1080p/30 FPS。拆分必须按回合把两个视角一起保留：三项立方体操作是源任务，倒米与套环留作未见测试；碰撞与放置失败进入测试集合。一个回合可发生多个异常且仍完成任务，所以应保留帧区间标签，不以最终成功否定中途异常。论文在 620,979 帧中标出 1,570 个异常事件。
+
+## 局限与风险
+
+仅单平台和桌面场景，论文评估离线帧级判别，没有对报警提前量、误停或在线恢复做闭环验证。工程验收需另设误报频率、事件到报警的延迟和可恢复性，不能把 AUC 当安全保证。
 
 ## 与其他工作对比
 
@@ -98,8 +108,8 @@ flowchart TD
 
 **RoboVAD 表明机械臂视频异常检测在跨域设置下仍远未解决；适合作为方法选型与泛化下限对照。**
 
-1. 开源边界：**部分开源** — 以项目页实际链接为准（入库日 2026-09-20）。
-2. 核心机制：大规模跨域机械臂操作视频；正常/异常 episode 标注；强调未见任务域迁移评测。…
+1. 开源边界：论文已公开；数据记录和实现按上文核查状态解读。
+2. 核心机制：大规模跨域机械臂操作视频；正常/异常 episode 标注；强调未见任务域迁移评测。
 3. 部署前核对任务协议与硬件条件，勿直接横比公众号摘录数字。
 
 ## 关联页面
@@ -116,7 +126,7 @@ flowchart TD
 - [robovad_arxiv_2609_17843.md](../../sources/papers/robovad_arxiv_2609_17843.md)
 - [wechat_embodied_station_11_papers_constraint_control_2026-09-20.md](../../sources/blogs/wechat_embodied_station_11_papers_constraint_control_2026-09-20.md)
 - [arXiv:2609.17843](https://arxiv.org/abs/2609.17843)
-- [arXiv PDF](https://arxiv.org/pdf/2609.17843)：已通读方法部分（实验与附录以略读为准）：§I 引言、§IV 方法（FlowJigsaw 两个变体）、§V-A 实现细节
+- [arXiv v1 全文](https://arxiv.org/html/2609.17843v1)
 
 
 ## 推荐继续阅读

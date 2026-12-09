@@ -8,7 +8,7 @@ tags:
   - video-generation
   - zero-shot
 status: complete
-updated: 2026-09-20
+updated: 2026-12-09
 arxiv: "2609.19137"
 related:
   - ../tasks/manipulation.md
@@ -16,6 +16,8 @@ related:
   - ../concepts/contact-rich-manipulation.md
   - ./paper-fetch-my-beer.md
   - ../overview/constraint-control-11-papers-technology-map.md
+original:
+  - ../../sources/papers/dreaming-sound-of-contact_arxiv_2609_19137.md
 sources:
   - ../../sources/papers/dreaming-sound-of-contact_arxiv_2609_19137.md
   - ../../sources/sites/dreaming-sound-of-contact.md
@@ -23,7 +25,7 @@ sources:
 summary: "Dreaming the Sound of Contact（arXiv:2609.19137）：Seedance 2.0 联合生成视频与音频；视频得运动轨迹，音频响度构造期望力曲线，1 kHz 阻抗+力调节闭环执行；四类任务 40 次试验力感知 90% vs 运动学 20%。"
 ---
 
-# Dreaming the Sound of Contact（arXiv:2609.19137）
+# Dreaming the Sound of Contact（梦见接触的声音）：用音视频生成进行零样本力感知操作与数据生成（arXiv:2609.19137）
 
 **Dreaming the Sound of Contact**（*Dreaming the Sound of Contact: Leveraging Video and Audio Generation for Zero-Shot Force-Aware Manipulation and Data Generation*，[arXiv:2609.19137](https://arxiv.org/abs/2609.19137)，[项目页](https://dreamingcontactsound.github.io/)）来自 [具身智能小站 11 篇盘点](../../sources/blogs/wechat_embodied_station_11_papers_constraint_control_2026-09-20.md)（2026-09-20）。
 
@@ -43,7 +45,7 @@ summary: "Dreaming the Sound of Contact（arXiv:2609.19137）：Seedance 2.0 联
 ## 为什么重要
 
 - 擦拭、剥离、按压等任务正确轨迹不等于正确接触力；视频生成只显示「去哪」不显示「多用力」。
-- 开源结论：**待发布**（步骤 2.5，2026-09-20）。
+- 公开论文及演示入口；未核实本文完整可运行实现或数据下载。
 - 与 [11 篇技术地图](../overview/constraint-control-11-papers-technology-map.md) 中同类工作可横向对照。
 
 ## 流程总览
@@ -75,36 +77,34 @@ flowchart TD
 
 图依据：论文 §III（A–C）与 Fig. 2、式 (1)–(14)；IV-D 数据生成用法
 
-## 核心机制
+## 核心原理
 
 | 项 | 内容 |
 |----|------|
 | **arXiv** | [2609.19137](https://arxiv.org/abs/2609.19137) |
-| **开源** | **待发布** |
+| **开源** | 未核实可运行实现 |
 | **要点** | MolmoPoint+SAM2+TAPIP3D 从视频得 EE 路径；SAM-Audio 分离接触声并映射响度→力曲线；Franka 力调节闭环。 |
 | **文内指标** | 四类任务共 40 次：力感知流程 36/40 vs 运动学 8/40；Diffusion Policy 数据引擎 34/40（含力输入）vs 29/40。 |
 
 ## 源码运行时序图
 
-**不适用**（截至 2026-09-20 未发布可运行官方代码或待核实）。
+**不适用。** 公开论文及演示入口；未核实本文完整可运行实现或数据下载。
 
 
 ## 实验与评测
 
-- 四类任务共 40 次：力感知流程 36/40 vs 运动学 8/40；Diffusion Policy 数据引擎 34/40（含力输入）vs 29/40。
-- **读法：** 索引级摘要；逐项对照与 baseline 以原文 PDF 为准。
+- §IV-A、表 I：在 Franka Panda 上，四种任务各用 10 个不同生成视频提取的轨迹；相同轨迹分别做有力调节和无力调节对照。有力调节白板擦拭 10/10、胡萝卜削皮 9/10、巧克力盒堆放 9/10、按灯开关 8/10；运动学对照为 0/10、5/10、3/10、0/10。触发 20 N 保护停机计失败。
+- §IV-B、表 II：同一轨迹改用 15 N 常值与上限 15 N 的音频形变力曲线，擦拭为 2/10 对 10/10；10 N 常值仍有 8/10，不能把收益归因于精确跟踪某条唯一正确的力曲线。
+- §IV-C：合成锤击对中 18/20 次保留提示中的相对力度排序，检验的是生成音频排序，不是音频测力标定。
+- §IV-D、表 III：每任务保留 50 条成功真机 rollout 训练任务专用 Diffusion Policy；加入接触力观测后测试从 29/40 增至 34/40。两路模型都只输出末端位姿，不能与前述零样本力调节执行混为一谈。
 
-## 与其他工作对比
+## 工程实践
 
-- 横向索引见 [11 篇技术地图](../overview/constraint-control-11-papers-technology-map.md)；与同 arXiv 节点不重复造页。
+重现时区分 1 kHz 阻抗环和 50 Hz 力调节环；把声音形成的目标力、Franka 从关节力矩估计的接触力与保护停机事件分别记录。测试阶段应保留失败样本，不只比较成功回合中的力曲线。
 
-## 结论
+## 局限
 
-**接触音频可作为零样本力监督信号；音频形力曲线优于常数力阶跃，避免 overshoot 触发安全停机。**
-
-1. 开源边界：**待发布** — 以项目页实际链接为准（入库日 2026-09-20）。
-2. 核心机制：MolmoPoint+SAM2+TAPIP3D 从视频得 EE 路径；SAM-Audio 分离接触声并映射响度→力曲线；Franka 力调节闭环。…
-3. 部署前核对任务协议与硬件条件，勿直接横比公众号摘录数字。
+SAM-Audio 可能保留无关声响，响度仅是有界目标力的代理。论文的真实数据来自同一平台；生成与轨迹提取阶段要求场景保持不变，不支持在线场景变化。
 
 ## 关联页面
 
@@ -118,7 +118,7 @@ flowchart TD
 - [dreaming-sound-of-contact_arxiv_2609_19137.md](../../sources/papers/dreaming-sound-of-contact_arxiv_2609_19137.md)
 - [wechat_embodied_station_11_papers_constraint_control_2026-09-20.md](../../sources/blogs/wechat_embodied_station_11_papers_constraint_control_2026-09-20.md)
 - [arXiv:2609.19137](https://arxiv.org/abs/2609.19137)
-- [arXiv PDF](https://arxiv.org/pdf/2609.19137)：已通读方法部分（实验与附录以略读为准）：摘要、§I 引言、§III 方法 A–C、§IV-D 数据生成设定（其余实验以略读为准）
+- [arXiv PDF v2](https://arxiv.org/pdf/2609.19137v2)：已核对全文 §I–V、图 1–6、表 I–III、式 (1)–(14) 与附录的通用/逐任务生成提示。
 
 ## 推荐继续阅读
 

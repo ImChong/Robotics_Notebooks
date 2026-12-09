@@ -14,6 +14,7 @@ related:
   - ../methods/generative-world-models.md
   - ../tasks/locomotion.md
   - ../concepts/sim2real.md
+original: ../../sources/papers/wave-go_arxiv_2609_18193.md
 sources:
   - ../../sources/blogs/wechat_embodied_station_11_papers_constraint_control_2026-09-20.md
   - ../../sources/papers/wave-go_arxiv_2609_18193.md
@@ -22,7 +23,7 @@ sources:
 summary: "WAVE-Go（arXiv:2609.18193）：按累计失败风险选 4/8/16 步最长可执行前缀；RGB-D/LiDAR 持续重验证并可中断；模式切换需空间/稳定/任务证据。"
 ---
 
-# WAVE-Go（arXiv:2609.18193）
+# WAVE-Go：轮足机器人的世界模型导航与自适应执行
 
 **WAVE-Go**（*WAVE-Go: World-Model Navigation with Adaptive Execution for Wheel-Legged Robots*，[arXiv:2609.18193](https://arxiv.org/abs/2609.18193)）来自 [senlanke 具身运控lab 周更盘点](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md)（2026-09-14–18）。
 
@@ -72,12 +73,34 @@ flowchart TD
 
 ## 源码运行时序图
 
-**不适用**（截至 2026-09-20 未发布可运行官方代码或待核实）。
+下图对应官方仓库 README 的 OfficeWorld 运行入口，是后续工程快照，不是论文表 I 的逐项复现实验。公开仓库提供源码覆盖包；运行还需要本地 MATRiX/RoamerX 环境、场景、权重及 ROS 工作区。
+
+```mermaid
+sequenceDiagram
+    actor User as 操作者
+    participant Snap as install_snapshot.py
+    participant Start as start_office_global_auto.sh
+    participant Nav as Smac A* 与导航进程
+    participant Env as OfficeWorld 仿真
+    User->>Snap: 安装源码覆盖包
+    User->>Start: 选择 SmacAStar 并配置记录
+    Start->>Nav: 启动导航及现场监控进程
+    loop 连续导航
+        Env-->>Nav: 仿真里程计与实时点云
+        Nav->>Env: 更新路径并下发运动指令
+    end
+    Env-->>User: 终点及记录结果
+```
 
 ## 实验与评测
 
-- Wheel-legged robot navigation（以 PDF 为准）。
-- 读法：先对齐任务设定、传感器与成功定义，再解读 headline 数字。
+- 表 I：作者给出的协议为每方法每条件 99 个回合，条件包括分布内、未见场景和动态障碍变化。WAVE-Go 的成功率为 74.1%、64.8%、63.3%，对比同协议的 NavWAM-style 69.4%、59.7%、55.6%；碰撞由 4.4 降到 2.9 次/100 m。成功要求在时限内到达目标并满足终止模式约束，不以模型自报完成为准。
+- 表 II：相较允许中断且固定 4 步的对照，自适应方案成功率 70.1%→74.1%，重规划 48.6→23.7 次/100 m，但反应 p95 从 0.18 s 升至 0.21 s。相较同风险模型的禁用中断方案，开启中断后 p95 为 0.21 s，对照为 0.54 s。这个反应时间指有效观测到停止/替换命令发布，不是本体停稳。
+- 图 3 的真机证据是接近、对正和降姿；不是充电成功率。表 III 的 Go2-W 单回合动作选择约 0.4062 Hz（121 轮/297.891 s，NVIDIA L20s），不是底层控制频率。图 4 的 1.38–2.26 s 停稳来自另设的 LUNA 仿真试验。
+
+## 局限与工程实践
+
+风险阈值依赖对当前分布的校准，不构成硬安全保证。模式切换仍需空间余量、稳定与任务证据；不能把“切换建议被拦截”与“下发后切换失败”合并为一类。独立急停在论文禁用普通中断的消融中仍存在。仓库后续 OfficeWorld 记录明确使用仿真里程计，不能据此证明 LIO 精度或成功识别房间号。本次仅核对论文和运行入口，未运行仿真或真机。
 
 ## 与其他工作对比
 
@@ -102,10 +125,11 @@ flowchart TD
 
 ## 参考来源
 
+- [WAVE-Go: World-Model Navigation with Adaptive Execution for Wheel-Legged Robots（v1 全文）](https://arxiv.org/pdf/2609.18193v1)
+
 - [wave-go_arxiv_2609_18193.md](../../sources/papers/wave-go_arxiv_2609_18193.md)
 - [wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md)
 - [arXiv:2609.18193](https://arxiv.org/abs/2609.18193)
-- [arXiv PDF](https://arxiv.org/pdf/2609.18193)：已通读方法部分（实验与附录以略读为准）：§IV 方法（A 预测器适应、B 多模态上下文、C 世界-动作学习、D 混合命令、E 条件风险前缀选择、F 证据门控转换、G 多速率执行）、§V-A 实验设定
 
 
 ## 推荐继续阅读

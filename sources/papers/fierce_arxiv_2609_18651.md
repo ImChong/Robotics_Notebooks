@@ -22,3 +22,10 @@
 
 - [paper-fierce](../../wiki/entities/paper-fierce.md)
 - [9 篇技术地图](../../wiki/overview/perception-action-transfer-9-papers-technology-map.md)
+
+## 原文通读核对
+
+- **版本：** arXiv:2609.18651v1；[HTML](https://arxiv.org/html/2609.18651v1) · [PDF](https://arxiv.org/pdf/2609.18651v1)。
+- **核对范围：** 主文 §I–V 全文：相关工作、奖励与校准、实验协议、表 I–III、消融与讨论；此版本无独立附录。
+- **通读：** 已完成
+- **实验核对：** 表 II–III 真机插销和叠杯为单训练种子 7，每项每条件 300 精炼回合，不是总数据成本。完整方法为 91% / 93%，仅去风险罚项为 82% / 88%；表 III 学习曲线 AUC 不等于异常 AUROC。平均 P95 21.923 ms 反映小策略，而非失败反馈本身加速，也不是吞吐。GitHub 仅 README。
