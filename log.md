@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-10] ingest | 收录 MIT FormalGen：物理机制的形式化组合、Lean 证明与有限元验证
+
 ## [2026-12-09] lint | 复核 NVIDIA Physical AI 工具链技术地图：补齐官方原文，区分策略评测、SIL/HIL 与车队仿真
 
 ## [2026-12-09] ingest | 闭环协变量偏移 — 基于 DAgger 原文建立概念页，补充恢复数据与闭环评测要点，挂载模仿学习 Stage 1。
