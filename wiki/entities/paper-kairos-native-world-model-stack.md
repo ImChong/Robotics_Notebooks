@@ -20,6 +20,7 @@ updated: 2026-11-14
 arxiv: "2606.16533"
 code: https://github.com/DAXIAORobotics/kairos
 related:
+  - ./paper-kairos-32.md
   - ../concepts/world-action-models.md
   - ../concepts/video-as-simulation.md
   - ../methods/generative-world-models.md
@@ -251,6 +252,8 @@ sequenceDiagram
 - **工程摩擦：** README 仍混用旧仓名/旧镜像标签；HF `kairos-agi/...` 可能解析到 `ACERobotics/...`。
 
 ## 关联页面
+
+- [Kairos 3.2 独立技术报告](paper-kairos-32.md)：把指令切换和多粒度控制纳入预训练，不与本文 arXiv 合并。
 
 - [Generative World Models](../methods/generative-world-models.md) — 生成式 WM 谱系与基础设施叙事
 - [World Action Models（WAM）](../concepts/world-action-models.md) — Joint 族文献坐标
