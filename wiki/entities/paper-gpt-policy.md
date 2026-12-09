@@ -25,6 +25,7 @@ related:
   - ./paper-kino.md
   - ../tasks/manipulation.md
   - ./paper-homebody.md
+original: ../../sources/papers/gpt-policy_arxiv_2609_19138.md
 sources:
   - ../../sources/blogs/wechat_embodied_station_11_papers_constraint_control_2026-09-20.md
   - ../../sources/papers/gpt-policy_arxiv_2609_19138.md
@@ -33,7 +34,7 @@ sources:
 summary: "GPT-Policy（arXiv:2609.19138，Morphi Robot 等）：固定 VLM + context compiler + 约束 Cartesian adapter；五类 in-context（人/机视频、目标图、自历史、HRI）无梯度更新；GPT-6 Astra 真机十任务 ablation；ARX/YAM 已开源。"
 ---
 
-# GPT-Policy：VLM 代理的上下文机器人学习
+# GPT-Policy：视觉语言智能体的上下文机器人学习
 
 **GPT-Policy**（*In-Context Robot Learning with VLM Agents*，[arXiv:2609.19138](https://arxiv.org/abs/2609.19138)，[项目页](https://cheng-haha.github.io/GPT-Policy/)，[代码](https://github.com/cheng-haha/GPT-Policy)）由 **Morphi Robot**、**上海创智学院**、**华中科技大学**、**复旦大学** 等联合提出：**固定**通用 **VLM**（主实验 **GPT-6 Astra**）+ **context compiler** + **约束控制器** 闭环；部署时用人/机示范、目标图、自交互历史与人机交互等 **in-context** 信息，**无梯度更新、无 task-specific 参数持久化**。
 
@@ -118,7 +119,7 @@ sequenceDiagram
 ```
 
 - **最短路径：** `pip install -e .` → 编辑 `configs/default.json` → `gpt-policy --check` → `gpt-policy "pick up the red block"`。
-- **Context ablation：** 用 `--input-json` 切换五类 reference 组合。
+- **Context ablation：** 用 `--input-json` 切换五类 reference 组合。仓库也公开 RoboDojo 模拟接入；`gpt-policy sim --config configs/robodojo.local.json --check` 只检查配置，不调用模型或启动 Isaac，不是任务成功证据。
 
 ## 工程实践
 
@@ -128,6 +129,12 @@ sequenceDiagram
 | Contact 任务 | 优先 **robot video + action**；仅 human video 不够 |
 | 安全 | 论文报告 inter-arm collision — 需独立于 VLM 的 hard safety |
 | 对照 | [GPT 6 Astra RoboDojo](./paper-gpt-6-astra-embodied-policy.md)；[KINO](./paper-kino.md) keyframe VLM |
+
+### 从模型请求到可下发关节参考
+
+- 附录 A.1：TCP 目标是各臂基座坐标系中的完整位姿。双臂请求中的空值延用该臂上一完整位姿；不能按坐标逐项补齐。夹爪开度命令独立于笛卡尔移动。
+- 附录 A.2–A.3：ARX/YAM 执行阈值为位置残差 2 mm、姿态残差约 1°，与求解器更紧的数值停止阈值不同。Ruckig 先为路径进度分配时间，再按关节速度、加速度和加加速度的采样比率整体拉伸；双臂按耗时更长的一侧同步。ARX 下发带时间戳的参考，YAM 插值为 100 Hz 指令流；两者都另报测量停稳结果。
+- 附录 B–D：不同机器人的 TCP 和相机标定不可互换；示范关键帧可包含多个视角，只有具备相应数据才对齐动作；工具应分开回传拒绝、未停稳与观察结果。已发送、已停稳和任务成功是三种不同状态。论文适配器不检查碰撞，不能把可执行轨迹或 VLM 的成功判断当作独立安全证明。本次未调用模型或连接真机。
 
 ## 实验与评测（项目页，GPT-6 Astra，3 trials/condition）
 
@@ -164,7 +171,7 @@ sequenceDiagram
 ## 局限与风险
 
 - **Decision latency & token 成本** — 不适合 sole low-level 50 Hz 控制。
-- **小样本真机** — 10 任务 × 3 trials；无大规模 sim benchmark。
+- **小样本真机** — 十项任务；每条件三次。不能外推到大规模仿真或生产性能。
 - **安全** — VLM safeguards 不足；需独立 collision / force 监控。
 - **模型绑定** — 主表 GPT-6 Astra；换模型需重跑 ablation。
 
@@ -178,6 +185,8 @@ sequenceDiagram
 - [HomeBody](./paper-homebody.md) — 固定 VLM + tool 闭环的对照：探索 → Real2Sim → 技能库的长程 loco-manipulation
 
 ## 参考来源
+
+- [In-Context Robot Learning with VLM Agents（v1 全文）](https://arxiv.org/pdf/2609.19138v1)
 
 - [gpt-policy_arxiv_2609_19138](../../sources/papers/gpt-policy_arxiv_2609_19138.md)
 - [GPT-Policy 项目页](../../sources/sites/gpt-policy-cheng-haha-github-io.md)

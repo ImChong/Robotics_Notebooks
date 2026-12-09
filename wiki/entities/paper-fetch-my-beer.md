@@ -8,7 +8,7 @@ tags:
   - diffusion
   - sim2real
 status: complete
-updated: 2026-09-23
+updated: 2026-12-09
 arxiv: "2609.18119"
 related:
   - ../tasks/manipulation.md
@@ -16,6 +16,8 @@ related:
   - ../methods/imitation-learning.md
   - ./paper-dreaming-sound-of-contact.md
   - ../overview/constraint-control-11-papers-technology-map.md
+original:
+  - ../../sources/papers/fetch-my-beer_arxiv_2609_18119.md
 sources:
   - ../../sources/papers/fetch-my-beer_arxiv_2609_18119.md
   - ../../sources/sites/fetch-my-beer.md
@@ -23,7 +25,7 @@ sources:
 summary: "Fetch My Beer（arXiv:2609.18119）：流体仿真筛选稳定轨迹 + VLM 过滤不稳定姿态；高层语言视觉给 SE(3) 目标，潜扩散控制器生成平滑动作块；仅合成示范零样本 sim-to-real 液体运输。"
 ---
 
-# Fetch My Beer（arXiv:2609.18119）
+# Fetch My Beer：面向平滑抓放的合成到真实分层策略（arXiv:2609.18119）
 
 **Fetch My Beer**（*Fetch My Beer: Synthetic-to-real Hierarchical Policy for Smooth Pick-and-place*，[arXiv:2609.18119](https://arxiv.org/abs/2609.18119)，[项目页](https://fetch-my-beer.github.io/)）来自 [具身智能小站 11 篇盘点](../../sources/blogs/wechat_embodied_station_11_papers_constraint_control_2026-09-20.md)（2026-09-20）。
 
@@ -43,7 +45,7 @@ summary: "Fetch My Beer（arXiv:2609.18119）：流体仿真筛选稳定轨迹 +
 ## 为什么重要
 
 - 装满液体的容器即使抓取成功，急停/转向仍可能洒出；需轨迹级动态稳定而非仅到达目标。
-- 开源结论：**待发布**（步骤 2.5，2026-09-20）。
+- 论文指向项目页和配套演示；本次未能核实作者正式公开了可运行代码、完整示范或策略权重。
 - 与 [11 篇技术地图](../overview/constraint-control-11-papers-technology-map.md) 中同类工作可横向对照。
 
 ## 流程总览
@@ -71,36 +73,33 @@ flowchart TD
 
 图依据：论文 §III-A–C / Fig. 2、§IV-A–B / Fig. 3
 
-## 核心机制
+## 核心原理
 
 | 项 | 内容 |
 |----|------|
 | **arXiv** | [2609.18119](https://arxiv.org/abs/2609.18119) |
-| **开源** | **待发布** |
+| **开源** | 未核实可运行实现 |
 | **要点** | 合成抓取+流体仿真验证 → 分层：高层 SE(3) 目标 + 潜空间扩散密集动作块；强调 motion smoothness。 |
 | **文内指标** | 液体 pick-and-place；相对此前 SOTA 操作策略在运输平滑度与动态稳定性上更优（项目页/RA-L 2026）。 |
 
 ## 源码运行时序图
 
-**不适用**（截至 2026-09-20 未发布可运行官方代码或待核实）。
+**不适用。** 论文指向项目页和配套演示；本次未能核实作者正式公开了可运行代码、完整示范或策略权重。
 
 
 ## 实验与评测
 
-- 液体 pick-and-place；相对此前 SOTA 操作策略在运输平滑度与动态稳定性上更优（项目页/RA-L 2026）。
-- **读法：** 索引级摘要；逐项对照与 baseline 以原文 PDF 为准。
+- §V-A、表 I：仿真成功需要完成抓取和放置，且流体粒子损失低于 5%；姿态误差、峰值倾角和平方 jerk 指标只统计成功试次。域内 RVT-2 + LDP 为 80.23%，同高层的 RVT-2 + DP 为 69.74%；物体与场景同时留出时为 70.08% 对 48.42%。
+- §V-C、表 II：KUKA LBR iiwa 14 R820 搭配 Robotiq 2F-140 与两台 ZED 2i，每个策略执行 30 次；合成训练的 LDP 22/30（73.33%），同高层 DP 15/30（50.00%），全量数据微调的 π0.5 为 11/30（36.67%）。少量数据 π0.5 因初步执行不稳未参加真机正式对照；真机结果不要解读成已逐粒计量溢液。
+- §V-D、表 III：物体+场景留出的仿真成功率为 70.08%；移除倾角筛选与流体验证降到 54.02%，移除时间集成降到 18.37%。这些是各自的消融，而非可相加的效果。
 
-## 与其他工作对比
+## 工程实践
 
-- 横向索引见 [11 篇技术地图](../overview/constraint-control-11-papers-technology-map.md)；与同 arXiv 节点不重复造页。
+部署端按 §V-C 异步生成下一动作块，丢弃推理期间已过期动作，再融合重叠的未来动作。调试应各自记录过期动作比例、最大杯倾角与液体损失；任务成功、顺滑与不溢出不是同一指标。
 
-## 结论
+## 局限
 
-**Fetch My Beer 把「不洒」作为 pick-and-place 的一等目标；代码/数据截至入库日标注 Coming soon。**
-
-1. 开源边界：**待发布** — 以项目页实际链接为准（入库日 2026-09-20）。
-2. 核心机制：合成抓取+流体仿真验证 → 分层：高层 SE(3) 目标 + 潜空间扩散密集动作块；强调 motion smoothness。…
-3. 部署前核对任务协议与硬件条件，勿直接横比公众号摘录数字。
+真机仅覆盖单一机械臂与液体杯搬运，每策略 30 次，不能据此声称对其他液体、容器与硬件也有效。15° 筛选是合成时的规则，不是硬件端的控制保证。
 
 ## 关联页面
 
@@ -114,7 +113,7 @@ flowchart TD
 - [fetch-my-beer_arxiv_2609_18119.md](../../sources/papers/fetch-my-beer_arxiv_2609_18119.md)
 - [wechat_embodied_station_11_papers_constraint_control_2026-09-20.md](../../sources/blogs/wechat_embodied_station_11_papers_constraint_control_2026-09-20.md)
 - [arXiv:2609.18119](https://arxiv.org/abs/2609.18119)
-- [arXiv PDF](https://arxiv.org/pdf/2609.18119)：已通读方法部分（实验与附录以略读为准）：§III 合成数据生成管线（抓取提议、VLM 过滤、平滑规划与稳定性过滤）、§IV 分层潜扩散策略、§V-A 实验设定
+- [arXiv PDF v1](https://arxiv.org/pdf/2609.18119v1)：已核对全文 §I–VI、图 1–4、表 I–III、式 (1)–(10)；该版 PDF 没有独立附录。
 
 
 ## 推荐继续阅读

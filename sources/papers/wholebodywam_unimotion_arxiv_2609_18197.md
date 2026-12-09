@@ -35,3 +35,10 @@
 
 - [paper-wholebodywam-unimotion-4k](../../wiki/entities/paper-wholebodywam-unimotion-4k.md)
 - [paper-wholebodywam](../../wiki/entities/paper-wholebodywam.md)（同名异文对照）
+
+## 原文通读核对
+
+- **版本：** arXiv:2609.18197v2；[HTML](https://arxiv.org/html/2609.18197v2) · [PDF](https://arxiv.org/pdf/2609.18197v2)。
+- **核对范围：** 主文 §I–V、附录 A–D：数据质控与语言标注、MoT 注意力掩码、34 维执行接口、训练和留出轨迹评测。
+- **通读：** 已完成
+- **附录核对：** Stage I 无目标机动作监督；Stage II 仍用天工 3.0 示范。附录 C 把 49 维状态压到 29 维关节空间，再映射至 63 维运动表征；运行时重规划历史只接受实际观测，不反馈预测轨迹。附录 D 的 H16/H32 是留出 UniMotion-4K 的预测误差，不是真机任务分。作者项目页的代码入口仍为 Coming Soon。
