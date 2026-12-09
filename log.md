@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-09] ingest | 收录 Kairos 3.2 技术报告、开源权重与 Kairos-Data
+
 ## [2026-12-09] ingest | 收录 Terminal-RSI 论文及官方配方，区分严格完成和过程得分
 
 ## [2026-12-09] ingest | 收录机器人关节模组尺寸链设计与校核
