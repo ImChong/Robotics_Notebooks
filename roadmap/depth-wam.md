@@ -155,6 +155,8 @@ flowchart LR
 - 任选一篇 Cascaded 论文，标出推理时是否仍生成完整未来视频
 
 ### 推荐读什么
+
+- [Ψ0.1](../wiki/entities/paper-psi-01.md) — 异步生成 2.4 秒后的目标图，再由 VLA 与 SONIC 执行；和不在部署时生成未来图的路线对照。
 - [DeFI（解耦动力学 VLA）](../wiki/methods/defi-decoupled-dynamics-vla.md)
 - [Rhoda DVA / Mobile DVA](../wiki/entities/rhoda-direct-video-action.md) — 因果未来视频经 IDM 转动作的闭源 Cascaded 产业样本；Mobile 扩展为机械臂 + 底盘统一闭环，读实验时区分公司自报与开源复现。
 - [World Action Models](../wiki/concepts/world-action-models.md) 中 Cascaded 小节
