@@ -5,6 +5,7 @@ project: https://lean-lang.org/
 code: https://github.com/leanprover/lean4
 code_scope: "Lean 4 当前语言编译器的默认 CLI 路径，核对 v4.36.0。"
 project_distinction: "工具实体面向当前发行版和完整 CLI；独立 CADE-28 论文页的源码范围仅为历史伴随样例 doc/BoolExpr.lean。"
+institutions: [lean-fro]
 tags: [formal-verification, programming-language, tooling, theorem-proving]
 status: complete
 updated: 2026-12-09
