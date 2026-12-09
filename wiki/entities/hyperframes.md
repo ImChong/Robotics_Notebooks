@@ -10,7 +10,7 @@ tags:
   - video
   - open-source
 status: complete
-updated: 2026-11-19
+updated: 2026-12-09
 related:
   - ./archify.md
   - ./gsap-skills.md
@@ -139,6 +139,8 @@ sequenceDiagram
 - 基础 Studio 免费与 Pro 内的商业生成服务是不同许可/计费边界。
 
 ## 关联页面
+
+- [Fotor Agent](./fotor-agent.md)：看代码生 MG 如何结合托管多轨编辑；不公开底层实现，不能与可本地渲染的 HyperFrames 混为同类部署。
 
 - [Archify](archify.md) — 静态可校验系统图
 - [Remotion](remotion.md) — React 源码驱动的视频生成方案
