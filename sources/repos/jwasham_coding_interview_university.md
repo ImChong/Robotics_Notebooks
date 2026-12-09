@@ -11,6 +11,10 @@
 - **入库日期：** 2026-08-31
 - **一句话说明：** 面向 **大厂软件工程（非前端/全栈专轨）** 技术面试的 **多月自学路线图**：以 README 长文串联算法、数据结构、系统知识与刷题资源，强调「约 75% 本科 CS 核心即可过面试」。
 
+- **通读：** 已完成
+
+- **核对范围：** 核对 jwasham/coding-interview-university 固定提交 2399df2f 的主 README 全部学习导航、核心练习与扩展栏目
+
 ## 开源状态（步骤 2.5）
 
 | 项 | 核查（2026-08-31） |
@@ -46,3 +50,8 @@
 
 - 沉淀 **[`wiki/entities/coding-interview-university.md`](../../wiki/entities/coding-interview-university.md)**
 - 交叉更新 [具身智能高频面试题库](../../wiki/entities/embodied-interview-qa.md) 等关联页
+
+## Coding Interview University 的一手资料复核
+
+- 作者建议在每个主题练算法题，根据语言选择单独练习仓。核心学习计划和大型可选内容分开维护。
+- 对应条目：[Coding Interview University](../../wiki/entities/coding-interview-university.md)

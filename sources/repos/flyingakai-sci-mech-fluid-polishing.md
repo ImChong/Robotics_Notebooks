@@ -9,6 +9,10 @@
 - **文章来源：** [《我把全网 CAE、CFD相关的 Skill 扒了一遍，这份清单建议先收藏！》](../blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - **知识节点：** [SCI Mech Fluid Polishing](../../wiki/entities/flyingakai-sci-mech-fluid-polishing.md)
 
+- **通读：** 已完成
+
+- **核对范围：** 通读 FlyingAkai/sci-mech-fluid-polishing 固定提交 53ea2013 的 README 与 SKILL.md 各章节
+
 ## 仓库说明
 
 A Codex skill for SCI manuscript polishing in mechanical engineering, fluid mechanics, heat transfer, and additive manufacturing.
@@ -28,3 +32,8 @@ A Codex skill for SCI manuscript polishing in mechanical engineering, fluid mech
 - [SCI Mech Fluid Polishing 项目详情](../../wiki/entities/flyingakai-sci-mech-fluid-polishing.md)
 - [原始公众号文章](../blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - [GitHub README](<https://github.com/FlyingAkai/sci-mech-fluid-polishing/blob/main/README.md>)
+
+## SCI Mech Fluid Polishing（FlyingAkai/sci-mech-fluid-polishing） 的一手资料复核
+
+- 文档要求区分可观测事实与机制推断，并按结果、讨论、图注等类型分别润色。术语、语义改写和审稿风险各有输出位置。
+- 对应条目：[SCI Mech Fluid Polishing（FlyingAkai/sci-mech-fluid-polishing）](../../wiki/entities/flyingakai-sci-mech-fluid-polishing.md)

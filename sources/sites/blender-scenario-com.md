@@ -44,3 +44,11 @@ Scenario for Blender 是 Blender 扩展，将 Scenario 的云端生成模型与�
 - **隐私与凭据：** 价格检查在编辑时把提示词和参数发往 `api.cloud.scenario.com`；API key 以明文存于 Blender 的 `userpref.blend`（非系统钥匙串）；浏览器登录会话存在扩展私有目录，经 `clerk.scenario.com` 刷新；匿名使用数据默认关。
 - **费用控制：** Generate 按钮显示精确 CU，高于偏好里的阈值（默认 500 CU）会再确认；提交结果不确定时拒绝重复提交，必须先检查已保存作业。
 - **已知限制：** 手册标注实验性，Trained models、语音转文字、视频转动作为 Experimental，HY World 尚无真机验证（#494）。
+
+## 公开资源复核
+
+- **核对日期：** 2026-12-09
+- **核对结果：** 图覆盖 Blender 插件保存任务产物的应用步骤。云任务、预览与场景应用是单独的状态。
+- **代码：** <https://github.com/scenario-labs/blender-plugin> · [源码归档](../repos/scenario-labs-blender-plugin.md)
+- **原文：** [原文归档](../repos/scenario-labs-blender-plugin.md)
+- **对应条目：** [Scenario for Blender](../../wiki/entities/scenario-blender-plugin.md)

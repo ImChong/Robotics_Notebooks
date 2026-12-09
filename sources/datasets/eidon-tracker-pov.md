@@ -10,6 +10,10 @@
 - **核查日期：** 2026-10-11
 - **实体页：** [Eidon Tracker + POV 数据集](../../wiki/entities/eidon-tracker-pov-dataset.md)
 
+- **通读：** 已完成
+
+- **核对范围：** 核对 Eidon Tracker POV 官方数据卡的录制结构、元数据、质量标志、局限与授权，以及固件仓 9fff07bb 的运行边界
+
 ## 数据范围与拆分
 
 配对集包含 **1,273.8 小时、13,451 段录制、27 位贡献者**；视频为 MP4，1080p 至 4K、以 30 fps 为主，并提供逐录制 metadata.parquet。IMU 长表约 **779M 行**，通过 recording_id 与视频/元数据关联。场景来自参与者在住所等真实环境完成日常操作，示例包括洗衣、清洁、洗碗和烹饪。
@@ -46,3 +50,8 @@ Tracker 在胸部、上臂、前臂和手部放置 7 个 9 轴 IMU，官方标�
 
 - [Eidon Tracker + POV 数据集实体页](../../wiki/entities/eidon-tracker-pov-dataset.md)
 - [人形机器人数据采集产业地图](../../wiki/queries/humanoid-robot-data-collection-landscape.md)
+
+## Eidon Tracker + POV 数据集 的一手资料复核
+
+- 官方卡说明视频和 IMU 由同一应用依次启动，没有硬件同步。折叠衣物占 67.5% 时长，公开数据含标记为 invalid 的负样本。
+- 对应条目：[Eidon Tracker + POV 数据集](../../wiki/entities/eidon-tracker-pov-dataset.md)

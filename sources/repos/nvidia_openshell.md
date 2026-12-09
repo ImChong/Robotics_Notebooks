@@ -37,3 +37,10 @@
 
 - [NVIDIA OpenShell](../../wiki/entities/nvidia-openshell.md)
 - [NVIDIA Open Agent Safety Platform](../../wiki/entities/nvidia-open-agent-safety-platform.md)
+
+## NVIDIA Open Agent Safety Platform（OASP） 的运行入口核对
+
+- **提交及入口：** [`NVIDIA/OpenShell@04a241b4`](https://github.com/NVIDIA/OpenShell/tree/04a241b47dd3f0b90cb2e4ca8022a0bf9d6eff0c) · [`README.md`](https://github.com/NVIDIA/OpenShell/blob/04a241b47dd3f0b90cb2e4ca8022a0bf9d6eff0c/README.md)、[`crates/openshell-cli/src/main.rs`](https://github.com/NVIDIA/OpenShell/blob/04a241b47dd3f0b90cb2e4ca8022a0bf9d6eff0c/crates/openshell-cli/src/main.rs)、[`crates/openshell-cli/src/run.rs`](https://github.com/NVIDIA/OpenShell/blob/04a241b47dd3f0b90cb2e4ca8022a0bf9d6eff0c/crates/openshell-cli/src/run.rs)
+- **核对结果：** 图仅核验参考架构的 OpenShell 软件路径。DPU 执行与硬件监控依赖另外的组件。
+- **对应条目：** [NVIDIA Open Agent Safety Platform（OASP）](../../wiki/entities/nvidia-open-agent-safety-platform.md)
+- **原文：** [项目原文](../sites/nvidia-open-agent-safety-platform-developer.md)

@@ -2,7 +2,7 @@
 type: entity
 tags: [repo, unitree, unitreerobotics, assets, usd, deprecated, isaac-lab]
 status: complete
-updated: 2026-07-24
+updated: 2026-12-09
 related:
   - ./unitree.md
   - ./unitree-rl-lab.md
@@ -12,6 +12,8 @@ sources:
   - ../../sources/repos/unitree_model.md
   - ../../sources/repos/unitree.md
 summary: "GitHub unitree_model 已官方 deprecated；后续机器人 3D/USD 模型更新以 Hugging Face unitreerobotics/unitree_model 为准。URDF 仍大量来自 unitree_ros。"
+original:
+  - ../../sources/repos/unitree_model.md
 ---
 
 # unitree_model（已弃用 → Hugging Face）
@@ -57,7 +59,21 @@ flowchart LR
     MJ["unitree_mujoco (unitree_robots/ MJCF)"] --> MuJoCo["MuJoCo 仿真 (需人工对齐坐标与关节命名)"]
 ```
 
+## 原文核对
+
+旧仓已归档更新职责，作者指向 Hugging Face 数据集。Isaac Sim 4.5 的说明要求使用 Direct Import，并明确可动根、刚度驱动和自碰撞设置。
+
+[官方资料核对与版本](../../sources/repos/unitree_model.md)
+
+## 源码运行时序图
+
+**不适用**。归档仓提供 URDF 等模型资产与第三方导入说明，运行入口属于所选的仿真器。后续资产发布迁至 Hugging Face。
+
+> 核对依据（2026-12-09）：<https://github.com/unitreerobotics/unitree_model/tree/b6a8942b0803b6c137e58cef12beb4b03e4a2fa7>、<https://huggingface.co/datasets/unitreerobotics/unitree_model>。
+
 ## 工程实践
+
+固定模型资产版本和导入器版本，在对接策略前验证关节顺序、根链接与碰撞行为。
 
 1. `git clone https://huggingface.co/datasets/unitreerobotics/unitree_model`（或按 HF 网页指引）。
 2. 在 `unitree_rl_lab` 中设置 `UNITREE_MODEL_DIR`。
@@ -86,4 +102,3 @@ flowchart LR
 ## 推荐继续阅读
 
 - Isaac Sim import_urdf 教程（版本号以上游链接为准）
-

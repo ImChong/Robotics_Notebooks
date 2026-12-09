@@ -7,10 +7,12 @@ tags:
   - caa-cfd
   - engineering
 status: complete
-updated: 2026-10-07
+updated: 2026-12-09
 summary: "SCI Mech Fluid Polishing（FlyingAkai/sci-mech-fluid-polishing）是面向机械、流体、传热及增材制造方向的 Codex SCI 论文润色技能，范围刻意收窄到工程论文表达"
 sources:
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
+  - ../../sources/repos/flyingakai-sci-mech-fluid-polishing.md
+original:
   - ../../sources/repos/flyingakai-sci-mech-fluid-polishing.md
 ---
 
@@ -47,7 +49,21 @@ flowchart LR
     Edit --> Review["作者人工核对技术表述、引用与数据真实性"]
 ```
 
+## 原文核对
+
+文档要求区分可观测事实与机制推断，并按结果、讨论、图注等类型分别润色。术语、语义改写和审稿风险各有输出位置。
+
+[官方资料核对与版本](../../sources/repos/flyingakai-sci-mech-fluid-polishing.md)
+
+## 源码运行时序图
+
+**不适用**。仓库提供正文润色规则和示例，经助手宿主加载；发布文件没有独立运行程序。
+
+> 核对依据（2026-12-09）：<https://github.com/FlyingAkai/sci-mech-fluid-polishing/tree/53ea201348e1e3be07b7c59b0f5eb94a4133e6e1>。
+
 ## 工程实践
+
+保留实验单位、图号与不确定性，逐项核查经过润色的机理陈述是否有证据。
 
 1. 从目标问题识别所需的 Skill、MCP、CLI 或软件接口，不把指导文件当成求解器。
 2. 依照仓库 README 检查安装前提、软件/许可证、输入文件和输出证据。

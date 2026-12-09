@@ -11,6 +11,10 @@
 - **沉淀到 wiki：** 是（[`wiki/entities/rp1-firmware.md`](../../wiki/entities/rp1-firmware.md)）
 - **上级入口：** [RP1 总览仓库 README](https://github.com/Roboparty/RP1)；wiki 总览 [roboparty-rp1](../../wiki/entities/roboparty-rp1.md)
 
+- **通读：** 已完成
+
+- **核对范围：** 核对 Roboparty/RP1_firmware 固定提交 1cfbe77a 的 README 全部章节与三类子模块入口
+
 ## 开源状态
 
 - **入口仓已开源，但快照 HEAD 树不含子模块 gitlink**：`git ls-tree HEAD` 只有 `.gitmodules`、`LICENSE`、`README.md` 三项，而 README 声称“子模块固定到已提交修订”；因此 `git clone --recurse-submodules` 能否取到子仓内容未经验证（推测：需手动克隆三个子仓）。
@@ -30,3 +34,8 @@
 - [wiki/entities/rp1-firmware.md](../../wiki/entities/rp1-firmware.md)
 - 区分：[atom01-firmware](../../wiki/entities/atom01-firmware.md)（`atom01_firmware`，提交 `f06f409`，与本仓 `1cfbe77` 不同；对应关系未核实）
 - 下游：[roboparty_deploy](roboparty_deploy.md)（运行时依赖 CAN 设备与电机 / IMU 驱动）
+
+## RP1_firmware（RP1 固件、BSP 与 CAN 桥入口） 的一手资料复核
+
+- 顶层仓聚合板卡 BSP、HPM USB-CANFD 桥和 APT 软件源，三个子仓的规范地址出现在 .gitmodules 中，但这个版本的树没有子模块 gitlink。固定组合要从各独立仓确认。
+- 对应条目：[RP1_firmware（RP1 固件、BSP 与 CAN 桥入口）](../../wiki/entities/rp1-firmware.md)

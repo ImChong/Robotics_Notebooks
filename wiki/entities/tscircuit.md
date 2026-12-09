@@ -6,7 +6,7 @@ project: https://tscircuit.com/
 code: https://github.com/tscircuit/tscircuit
 tags: [software, electronics, eda, pcb, hardware, open-source, typescript]
 status: complete
-updated: 2026-11-16
+updated: 2026-12-09
 related:
   - ../overview/hub-actuator-drive-chain.md
   - ./kicad.md
@@ -50,6 +50,26 @@ summary: "tscircuit 是 MIT 开源的 TypeScript/React 风格电子设计工具�
 2. 通过核心工具链解析为 Circuit JSON，并生成原理图、PCB 布局和 3D 预览。
 3. 用 `tsci dev` 在本地运行预览；通过 CLI 检查或导出设计。
 4. 审核制造输出，包括 Gerber、BOM、钻孔与 Pick-and-Place 文件，再送往 PCB 制造/装配。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as tsci 命令
+  participant B as cli.mjs
+  participant P as package.json
+  participant F as 独立浏览器 bundle
+  participant C as tscircuit CLI
+  U->>B: 按包的 bin 映射启动
+  B->>P: 读取并公开当前包版本
+  B->>F: 检查打包的浏览器运行资源路径
+  B->>C: 引入委托命令解析的 CLI 包
+```
+
+图覆盖 tscircuit 包为 tsci 提供的启动入口，项目本地包可优先提供浏览器运行资源。
+
+> 核对依据（2026-12-09）：[`tscircuit/tscircuit@4754640d`](https://github.com/tscircuit/tscircuit/tree/4754640de8d623cb3b08ee9f013615e3ad12b124) · [`README.md`](https://github.com/tscircuit/tscircuit/blob/4754640de8d623cb3b08ee9f013615e3ad12b124/README.md)、[`package.json`](https://github.com/tscircuit/tscircuit/blob/4754640de8d623cb3b08ee9f013615e3ad12b124/package.json)、[`cli.mjs`](https://github.com/tscircuit/tscircuit/blob/4754640de8d623cb3b08ee9f013615e3ad12b124/cli.mjs)。
 
 ## 工程实践
 

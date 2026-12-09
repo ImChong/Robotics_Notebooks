@@ -5,7 +5,7 @@ project: https://legoflow-docs.legox.net/docs
 code: https://github.com/LegoX/LegoFlow
 tags: [coding-agents, software-engineering, data-engineering, agent-trajectories, sft, evaluation, harbor, open-source]
 status: complete
-updated: 2026-10-09
+updated: 2026-12-09
 related:
   - ../concepts/ai-agent-evaluation.md
   - ../concepts/agentic-coding-software-fundamentals.md
@@ -19,11 +19,17 @@ sources:
   - ../../sources/repos/legox-legoflow.md
   - ../../sources/datasets/legoflow-swe.md
 summary: "LegoFlow 是由 agent skills 驱动的软件工程数据流水线：Curator 从 GitHub PR 构建并验证 Harbor 任务，Tracer 生成和筛选 coding-agent 轨迹，Trainer 微调模型，Evaluator 评测并将反馈送回下一轮；官方代码和 LegoFlow-SWE 数据均公开。"
+original:
+  - ../../sources/repos/legox-legoflow.md
 ---
 
 # LegoFlow：Coding-Agent 数据工程流水线
 
 **LegoFlow** 是一套用于构建和迭代软件工程 agent 数据的开源工作流：Root 协调 Curator、Tracer、Trainer 与 Evaluator，把 GitHub PR 转成可验证任务、执行轨迹、训练样本和评测反馈；代码与 LegoFlow-SWE 数据集共享本实体节点。
+
+## 一句话定义
+
+LegoFlow 是由 agent skills 驱动的软件工程数据流水线：Curator 从 GitHub PR 构建并验证 Harbor 任务，Tracer 生成和筛选 coding-agent 轨迹，Trainer 微调模型，Evaluator 评测并将反馈送回下一轮；官方代码和 LegoFlow-SWE 数据均公开。
 
 ## 英文缩写速查
 
@@ -92,7 +98,36 @@ flowchart TD
 
 报告设置是 Qwen3.5-35B-A3B-Base 从头按 source 分别微调，在 OpenHands SDK 下使用 no-hack / 200-turn / 256k 配置，测试集分别为 500、731 和 300 题。数值来自项目方公开的博客与 HF 数据卡，不是独立复现。另一项递归改进实验从 7.6% 起步，先达到 56.1%，再通过轨迹深度筛选和工具调用规范化，在 512 条筛后轨迹上报告 64.4%；这组迭代结果应与发布集训练结果分开理解。
 
+## 原文核对
+
+四个块分别管理任务、轨迹、训练和评估。smoke 把前一段真实产物传给后一段，缺前置条件、运行失败与验收通过使用独立终态。
+
+[官方资料核对与版本](../../sources/repos/legox-legoflow.md)
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant S as run_pipeline.sh
+  participant C as Curator
+  participant R as Tracer
+  participant T as Trainer
+  participant E as Evaluator
+  S->>C: 生成并验证任务集合
+  C->>R: 交接可复现任务
+  R->>T: 传入通过评测的轨迹数据
+  T->>E: 交接保存的检查点
+  E->>S: 返回评估终态与验证结果
+```
+
+图对应仓内端到端 smoke 产物交接。仓库将它用于软件维护基准的训练与评估，分别检查每段产物。
+
+> 核对依据（2026-12-09）：[`LegoX/LegoFlow@c218a82b`](https://github.com/LegoX/LegoFlow/tree/c218a82b30276698e66d63cd421823313d83ba18) · [`README.md`](https://github.com/LegoX/LegoFlow/blob/c218a82b30276698e66d63cd421823313d83ba18/README.md)、[`tests/smoke/run_pipeline.sh`](https://github.com/LegoX/LegoFlow/blob/c218a82b30276698e66d63cd421823313d83ba18/tests/smoke/run_pipeline.sh)。
+
 ## 工程实践
+
+核对任务、轨迹、检查点与评估结果的版本关联。在复跑基准前明确环境、配置和通过条件。
 
 - **将 task 当可执行规格：** 同时保存任务描述、bug baseline、reference fix、运行依赖与测试，而不是只保存 issue 文本。
 - **在训练前过滤轨迹：** 检查 verifier reward、轨迹深度、工具调用格式和重复样本；终态 pass 不能代替过程质量筛查。

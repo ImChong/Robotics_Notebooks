@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-09
 venue: "NeurIPS 2025"
 summary: "NeurIPS 2025（arXiv:2505.05467v2，Apple & Fudan）提出 StreamBridge，通过“Memory Buffer + 轮次衰减压缩（Round-Decayed Compression）”与“即插即用轻量激活模型（LLaVA-OV-0.5B）”将现有离线 Video-LLM（Qwen2-VL / Oryx-1.5 / LLaVA-OV）无缝改造为支持多轮实时对话与主动响应的流式助手，并构建交错对话数据集 Stream-IT；改造后的 Qwen2-VL-7B 在 OVO-Bench（71.30）和 Streaming-Bench（77.04）实时任务上超越 GPT-4o 与 Gemini 1.5 Pro，同时保持或提升离线基准表现。"
 related:
@@ -16,6 +16,11 @@ sources:
   - ../../sources/papers/sun_awesome_ego_noarxiv_150_streambridge-turning-your-offline-video.md
   - ../../sources/papers/sun_awesome_ego_catalog.md
   - ../../sources/repos/awesome-egocentric-vision.md
+  - ../../sources/papers/sa-ego-150-streambridge-turning-your-offline-video-large-la_arxiv_2505_05467.md
+  - ../../sources/repos/apple-ml-streambridge.md
+original:
+  - ../../sources/papers/sa-ego-150-streambridge-turning-your-offline-video-large-la_arxiv_2505_05467.md
+arxiv: "2505.05467"
 ---
 
 # StreamBridge
@@ -119,6 +124,38 @@ flowchart LR
 - **对比同为解耦架构的 Dispider**：Dispider 使用 Qwen2-1.5B + Qwen2-7B 专有双阶段训练，重点针对单次多跳检索；StreamBridge 更强调**即插即用赋能既有离线生态**与**多轮对话历史衰减压缩**，且在 StreamingBench 实时理解（77.04 vs 67.63）与 OVO-Bench 实时理解（71.30 vs 54.55）上优势显著。
 - **对比缓存检索流式方法（ReKV、StreamChat）**：ReKV 仅面向被动提问做 KV 缓存检索，无法主动判断说话时机；StreamBridge 同时覆盖被动多轮与主动触发。更多同组对比见 [Awesome Egocentric Vision 技术地图](../overview/sun-awesome-ego-technology-map.md)。
 
+## 原文核对
+
+旧轮次按帧池化，保留近期视觉细节和文本。表 1 的 Qwen2-VL-7B 在两个基准的实时题子集上，原始单轮为 55.98/69.04，接入流式记忆后的多轮为 63.35/72.01，加入 Stream-IT 微调后以 1 FPS 得 71.30/77.04。
+
+[论文 PDF](https://arxiv.org/pdf/2505.05467v2) · [原文归档](../../sources/papers/sa-ego-150-streambridge-turning-your-offline-video-large-la_arxiv_2505_05467.md)
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant D as demo.py
+  participant V as 视频帧
+  participant A as Activate_VideoLLM
+  participant Q as Qwen2-VL 流式模型
+  participant O as 响应输出
+  D->>V: 解码评测视频为帧序列
+  D->>A: 根据新帧与短期上下文计算触发分数
+  D->>Q: 接收当前帧并更新记忆
+  A->>D: 返回是否触发
+  D->>Q: 触发后请求生成回复
+  Q->>O: 输出回复并把文本反馈给激活模型
+```
+
+旧项目页当前返回 404，Apple 维护的公开仓提供演示和评测。此处是从文件逐帧模拟流的入口。
+
+> 核对依据（2026-12-09）：[`apple/ml-streambridge@c2098ebc`](https://github.com/apple/ml-streambridge/tree/c2098ebcd68b0865fca9cc72f8060ad9dc2ce1f9) · [`README.md`](https://github.com/apple/ml-streambridge/blob/c2098ebcd68b0865fca9cc72f8060ad9dc2ce1f9/README.md)、[`demo.py`](https://github.com/apple/ml-streambridge/blob/c2098ebcd68b0865fca9cc72f8060ad9dc2ce1f9/demo.py)、[`streambridge/model/activate_videollm.py`](https://github.com/apple/ml-streambridge/blob/c2098ebcd68b0865fca9cc72f8060ad9dc2ce1f9/streambridge/model/activate_videollm.py)。
+
+## 工程实践
+
+附录 G 指出合成拼接与连续视频有域差，主要实验为 1 FPS。论文阈值默认 0.35，公开演示脚本默认 0.3 且每 128 帧重置触发器历史，迁移时应分别记录采样率、阈值和触发器状态。
+
 ## 常见误区或局限
 
 1. **“无需重训（without retraining）”的准确边界**：虽可在不训练状态下直接套用记忆缓冲改造离线模型（如 `Qwen2-VL†` 在 OVO-Bench 即可从 55.98 升至 63.35），但要达到最佳多轮交错适应与超越 GPT-4o 的性能，**仍需**对主模型在 `Stream-IT + LLaVA-178K` 上微调 1 epoch，并单独用 180k 时序数据微调 0.5B 激活器；此外非交错预训练底座（如 `LLaVA-OV`）不微调直接套用会出现轻微掉点（64.02 → 61.64）。
@@ -141,6 +178,8 @@ flowchart LR
 
 ## 参考来源
 
+- [原文归档](../../sources/papers/sa-ego-150-streambridge-turning-your-offline-video-large-la_arxiv_2505_05467.md)
+- [官方源码及版本](../../sources/repos/apple-ml-streambridge.md)
 - [`sources/papers/sun_awesome_ego_noarxiv_150_streambridge-turning-your-offline-video.md`](../../sources/papers/sun_awesome_ego_noarxiv_150_streambridge-turning-your-offline-video.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_ego_catalog.md`](../../sources/papers/sun_awesome_ego_catalog.md) — 列表总表
 - [`sources/repos/awesome-egocentric-vision.md`](../../sources/repos/awesome-egocentric-vision.md)

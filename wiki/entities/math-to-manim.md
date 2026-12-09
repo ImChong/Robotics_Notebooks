@@ -5,7 +5,7 @@ project: https://github.com/HarleyCoops/Math-To-Manim
 code: https://github.com/HarleyCoops/Math-To-Manim
 tags: [software, agents, animation, mathematics, education, manim, open-source, independent-maintainer]
 status: complete
-updated: 2026-10-11
+updated: 2026-12-09
 related:
   - ./manim.md
   - ./arxivisual.md
@@ -13,11 +13,17 @@ related:
 sources:
   - ../../sources/repos/math-to-manim.md
 summary: "Math To Manim 将自然语言数学问题编排为学习简报、数学推导、分镜和 Manim 场景，并经代码检查、实际渲染与画面审阅产出带证据的讲解视频；它是内容制作管线，不是机器人仿真器。"
+original:
+  - ../../sources/repos/math-to-manim.md
 ---
 
 # Math To Manim
 
 **Math To Manim** 是一个 MIT 开源的数学动画生成管线：它把自然语言问题拆成教学设计、数学说明、视觉分镜与 Manim 场景，再执行检查和渲染，留下可复核的源码与画面证据。
+
+## 一句话定义
+
+Math To Manim 将自然语言数学问题编排为学习简报、数学推导、分镜和 Manim 场景，并经代码检查、实际渲染与画面审阅产出带证据的讲解视频；它是内容制作管线，不是机器人仿真器。
 
 ## 英文缩写速查
 
@@ -28,13 +34,13 @@ summary: "Math To Manim 将自然语言数学问题编排为学习简报、数�
 | API | Application Programming Interface | 仓库旧版 Mythos 服务提供 REST API |
 | CLI | Command-Line Interface | 本地启动生成、查询运行与检查工具链的命令入口 |
 
-## 为什么对机器人研究与工程有用
+## 为什么重要
 
 机器人论文和系统常包含难以从静态公式理解的几何、控制与优化过程。Math To Manim 可把其中一个概念编排成逐步展开的动画，用于课程、组会、论文配套材料或项目演示。对本知识库来说，它补充的是**研究成果的解释与传播层**：Manim 场景能版本控制，生成流程也会保存检查记录。
 
 它适合制作概念讲解，不等于把仿真结果自动变成可信视频。机器人轨迹、动力学和算法结论是否正确，仍需对照原始推导、真实仿真数据和生成画面逐项核验。
 
-## 核心流程
+## 流程总览
 
 当前上游默认主流程为 Astra 管线。它按阶段构建教学简报、核查数学、设计视觉论证、生成场景源码，然后渲染并审阅实际画面。静态检查、Astra 的证据审查和 Jev 的辅助评估各有作用；默认 Jev 评估为建议式，不会仅凭分数自动重做场景，严格门禁可另行启用。
 
@@ -48,7 +54,36 @@ flowchart TD
 
 输出目录按运行 ID 保存提示词、场景源码、候选稿、审查记录、渲染日志、抽样帧和完成清单。这使作者可以回看生成依据、调整场景并重新渲染。Jev 的评分是审查信号，**不是数学证明**；README 也说明 Astra 的自审和类型化评估都不能替代形式验证。
 
+## 原文核对
+
+包内 m2m 指向 astra.cli。run 进入 Pipeline，使用已保存的代码时可运行 render-existing，避免重复调用模型。
+
+[官方资料核对与版本](../../sources/repos/math-to-manim.md)
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as m2m 命令
+  participant C as astra.cli
+  participant P as Pipeline
+  participant R as 本地 render_existing
+  participant O as 结果输出
+  U->>C: 解析 run 或 render-existing
+  C->>P: run 时传入提示及渲染设置
+  P->>C: 返回运行结果
+  C->>R: 已有场景时传入保存的运行目录
+  R->>O: 完成渲染后输出结果
+```
+
+图覆盖包内 m2m 指向的 ASTRA CLI。已有源码时可通过 render-existing 走本地渲染路径。
+
+> 核对依据（2026-12-09）：[`HarleyCoops/Math-To-Manim@67c3b4e3`](https://github.com/HarleyCoops/Math-To-Manim/tree/67c3b4e32994394b131af787bf2c7e4f41631d92) · [`README.md`](https://github.com/HarleyCoops/Math-To-Manim/blob/67c3b4e32994394b131af787bf2c7e4f41631d92/README.md)、[`pyproject.toml`](https://github.com/HarleyCoops/Math-To-Manim/blob/67c3b4e32994394b131af787bf2c7e4f41631d92/pyproject.toml)、[`src/astra/cli.py`](https://github.com/HarleyCoops/Math-To-Manim/blob/67c3b4e32994394b131af787bf2c7e4f41631d92/src/astra/cli.py)、[`docs/ASTRA_PIPELINE.md`](https://github.com/HarleyCoops/Math-To-Manim/blob/67c3b4e32994394b131af787bf2c7e4f41631d92/docs/ASTRA_PIPELINE.md)。
+
 ## 工程实践
+
+复现教学动画时保留输入、源代码、渲染配置和产物目录，单独检查数学内容。
 
 | 环节 | 实际做法 |
 |------|----------|

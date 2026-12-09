@@ -25,3 +25,10 @@
 
 官方展示案例包括 RP2040 电机控制器与步进/无刷电机控制板，说明它可以用于机器人控制板、接口板等原型设计；这些案例不代表工具本身具备机器人专用验证能力。
 
+## 公开资源复核
+
+- **核对日期：** 2026-12-09
+- **核对结果：** 图覆盖 tscircuit 包为 tsci 提供的启动入口，项目本地包可优先提供浏览器运行资源。
+- **代码：** <https://github.com/tscircuit/tscircuit> · [源码归档](../repos/tscircuit.md)
+- **原文：** [原文归档](../repos/pcb-design-readme-review-2026-11-16.md)
+- **对应条目：** [tscircuit（代码化电子设计工具链）](../../wiki/entities/tscircuit.md)

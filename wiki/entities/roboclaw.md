@@ -2,7 +2,7 @@
 type: entity
 tags: [entity, embodied-ai, ros2, openclaw, cross-embodiment, sjtu, tooling, repo]
 status: complete
-updated: 2026-08-22
+updated: 2026-12-09
 related:
   - ./rosclaw.md
   - ./openclaw.md
@@ -13,6 +13,8 @@ sources:
   - ../../sources/repos/roboclaw.md
   - ../../sources/blogs/wechat_guyue_rosclaw_ros2_natural_language.md
 summary: "RoboClaw（MINT-SJTU/RoboClaw）：上海交大 MINT 开源具身智能助手——助手层 + 具身层（本体建模、熟悉校准、能力抽象、训练辅助）+ ROS2 执行层 + 仿真/真机载体层；早期阶段，强调跨本体/环境/任务迁移。"
+original:
+  - ../../sources/repos/roboclaw.md
 ---
 
 # RoboClaw
@@ -48,7 +50,7 @@ summary: "RoboClaw（MINT-SJTU/RoboClaw）：上海交大 MINT 开源具身智�
 - **能力抽象：** 高层语义动作（如「抓取」）映射到不同本体的子动作序列，支撑跨机械臂/双臂形态迁移。
 - **训练辅助：** 在线示教、急停判断、环境恢复与继续训练——贴近真机 RL / 模仿学习闭环。
 
-## 核心结构/机制
+## 核心机制
 
 ### 四层架构（文内归纳 + README 方向）
 
@@ -77,7 +79,37 @@ flowchart TB
 | 典型用户 | 运维/演示/远程操控 | 研发、跨平台部署、技能迁移 |
 | 集成关系 | 可作 **交互前端** | 可作 **具身能力后端**（方向性，非已发布一体产品） |
 
+## 原文核对
+
+当前 HTTP 路由将检查点、任务与回合配置交给 EmbodiedService，InferSession 持有状态板与 stdout 消费器。启动确认只反映会话已经接受。
+
+[官方资料核对与版本](../../sources/repos/roboclaw.md)
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 用户界面
+  participant A as FastAPI infer routes
+  participant S as EmbodiedService
+  participant I as InferSession
+  participant B as 会话状态板
+  U->>A: 提交检查点及回合参数
+  A->>S: start_inference 启动推理
+  S->>I: 启动受管理会话并处理 stdout
+  I->>B: 记录运行状态与失败信息
+  A->>U: 回传已启动状态
+  U->>A: 请求停止后交由服务终止会话
+```
+
+图覆盖公开 Web 推理会话管理。会话状态和底层策略的动作质量要分别验证。
+
+> 核对依据（2026-12-09）：[`MINT-SJTU/RoboClaw@ae85c961`](https://github.com/MINT-SJTU/RoboClaw/tree/ae85c96147236e6ff8596509ea840b6ec3270a99) · [`README.md`](https://github.com/MINT-SJTU/RoboClaw/blob/ae85c96147236e6ff8596509ea840b6ec3270a99/README.md)、[`roboclaw/http/routes/infer.py`](https://github.com/MINT-SJTU/RoboClaw/blob/ae85c96147236e6ff8596509ea840b6ec3270a99/roboclaw/http/routes/infer.py)、[`roboclaw/embodied/service/session/infer.py`](https://github.com/MINT-SJTU/RoboClaw/blob/ae85c96147236e6ff8596509ea840b6ec3270a99/roboclaw/embodied/service/session/infer.py)。
+
 ## 工程实践
+
+部署时先核只读观测和会话状态，再用独立回合统计验证策略输出。
 
 | 场景 | 做法 |
 |------|------|

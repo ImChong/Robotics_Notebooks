@@ -4,14 +4,17 @@ project_id: minimax-h3-orb360-cardspin
 project: https://huggingface.co/MATLOWAI/MiniMax-H3-ORB360-CardSpin
 tags: [video-generation, minimax-h3, lora, camera-control, synthetic-data]
 status: complete
-updated: 2026-10-26
+updated: 2026-12-09
 related:
   - ./minimax-h3.md
   - ./minimax-h3-360-orbit-lora.md
   - ../methods/generative-data-augmentation.md
 sources:
   - ../../sources/repos/matlowai-minimax-h3-orb360-cardspin.md
+  - ../../sources/sites/minimax-h3-orb360-cardspin-project.md
 summary: "MATLOWAI 发布的 MiniMax-H3 Ref2VA rank-32 适配器：step 1500 生成静态主体的顺时针 360° 镜头轨道，另有 CardSpin 版本；训练与评测规模有限，CardSpin 会降低细节。"
+original:
+  - ../../sources/repos/matlowai-minimax-h3-orb360-cardspin.md
 ---
 
 # MiniMax-H3 ORB360 + CardSpin
@@ -61,7 +64,21 @@ flowchart LR
 | 开放程度 | LoRA 权重与模型卡公开；完整训练集及自定义训练脚本未在模型仓库提供 |
 | 许可 | MiniMax H3 Community License Agreement；非 MIT |
 
+## 原文核对
+
+同图同种子环绕对照中，step 1500 的 Laplacian 方差为 56.1，两版 CardSpin 为 19.8 与 20.7。作者还指出真照片的镜头高度提示未稳定生效。
+
+[官方资料核对与版本](../../sources/repos/matlowai-minimax-h3-orb360-cardspin.md)
+
+## 源码运行时序图
+
+**不适用**。发布物为多个 LoRA 权重、提示和示例。模型卡指向 musubi-tuner 或 ComfyUI 的通用推理入口。
+
+> 核对依据（2026-12-09）：<https://huggingface.co/MATLOWAI/MiniMax-H3-ORB360-CardSpin>、<https://github.com/kohya-ss/musubi-tuner>。
+
 ## 工程实践
+
+按环绕或翻卡选择权重，保持 124 帧和 24 fps 的提示时标，用多视角输入校验未见面。
 
 - 使用默认环绕效果时优先选 minimax_h3_orb360_step1500.safetensors；CardSpin 文件适合需要卡片式旋转的展示效果。
 - 参考图片越多，越能约束输入中未显示的对象侧面；单图条件下不可见部分由生成模型补全。
@@ -84,6 +101,7 @@ flowchart LR
 
 ## 参考来源
 
+- [官方项目页核对](../../sources/sites/minimax-h3-orb360-cardspin-project.md)
 - [MATLOWAI 模型仓库归档](../../sources/repos/matlowai-minimax-h3-orb360-cardspin.md)
 - [MATLOWAI ORB360 + CardSpin 模型卡](https://huggingface.co/MATLOWAI/MiniMax-H3-ORB360-CardSpin)
 - [MiniMax H3 官方模型卡](https://huggingface.co/MiniMaxAI/MiniMax-H3)

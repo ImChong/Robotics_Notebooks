@@ -129,6 +129,8 @@ flowchart LR
 
 ### 推荐读什么
 
+- [FBI](../wiki/entities/paper-sa-2508-14441-fbi-learning-dexterous-in-hand-manipulation-with.md) — 用点云场景流估计密集接触，和实测触觉输入做对照。
+- [VLA-Touch](../wiki/entities/paper-sa-2507-17294-vla-touch-enhancing-vision-language-action-model.md) — 分别用触觉描述修正高层计划、用插值控制修正低层动作。
 - [ImplicitRDP：视觉和力的异步扩散策略](../wiki/entities/paper-implicitrdp-visual-force-diffusion-policy.md) — 对照显式慢快架构，核对 chunk 内使用新力反馈的条件。
 - [Toccata](../wiki/entities/paper-toccata.md) — 用可微接触世界模型训练灵巧手跟踪；对比 PPO 时分别报告成功率和预算。
 - [CaTS](../wiki/entities/paper-cats-tactile-supervisor.md) — 对照示范提供的阶段计划、共享的触觉模式和运行时监督规则，逐层定位接触失败。

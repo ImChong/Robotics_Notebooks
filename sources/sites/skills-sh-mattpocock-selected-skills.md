@@ -21,3 +21,10 @@
 
 - 仓库归档：[`sources/repos/mattpocock-skills.md`](../repos/mattpocock-skills.md)
 - 总览 wiki：[`wiki/entities/mattpocock-skills.md`](../../wiki/entities/mattpocock-skills.md)
+
+## 公开资源复核
+
+- **核对日期：** 2026-12-09
+- **核对结果：** 该技能交付说明和 HTML 报告规范，实际读取仓库与生成报告由宿主与其工具完成。
+- **原文：** [原文归档](../repos/mattpocock-skills.md)
+- **对应条目：** [improve-codebase-architecture（Matt Pocock Skill）](../../wiki/entities/mattpocock-improve-codebase-architecture-skill.md)

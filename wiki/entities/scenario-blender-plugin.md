@@ -5,7 +5,7 @@ project: https://blender.scenario.com/
 code: https://github.com/scenario-labs/blender-plugin
 tags: [blender, generative-ai, 3d-assets, pbr, mcp, software, asset-pipeline]
 status: complete
-updated: 2026-11-07
+updated: 2026-12-09
 original:
   - ../../sources/sites/blender-scenario-com.md
   - ../../sources/repos/scenario-labs-blender-plugin.md
@@ -57,7 +57,35 @@ flowchart LR
 
 3D 编辑任务为 Remesh、Retexture、UV Unwrap、Rigging、Animate、Parts；导入支持 GLB、glTF、FBX、OBJ 与 mesh PLY（单文件最大 256 MiB）。Animate 的 Apply animation 只把人形动作重定向到骨骼名属于 Meshy、Mixamo、SMPL 或 Unreal 风格的人形骨架上，其他骨架会被拒绝；Gaussian splat 世界只能以彩色点云导入（手册）。
 
+## 原文核对
+
+Blender 场景里可先准备结果应用，再由用户确认写入场景。外部生成使用 Scenario API，远程服务的生成模型不在插件仓。
+
+[官方资料核对与版本](../../sources/repos/scenario-labs-blender-plugin.md)
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as Blender 插件界面
+  participant R as blender/runtime.py
+  participant J as 任务工作区
+  participant A as 应用计划
+  U->>R: 选择可用任务产物并准备应用
+  R->>J: 按上下文和请求 ID 解析保存的产物
+  R->>A: 建立待应用计划
+  U->>R: 确认并提交保存的 application ID
+  R->>A: 将已准备的结果应用到场景
+```
+
+图覆盖 Blender 插件保存任务产物的应用步骤。云任务、预览与场景应用是单独的状态。
+
+> 核对依据（2026-12-09）：[`scenario-labs/blender-plugin@9d38f5d0`](https://github.com/scenario-labs/blender-plugin/tree/9d38f5d014ba57fef24bad2023f1c2c801300402) · [`README.md`](https://github.com/scenario-labs/blender-plugin/blob/9d38f5d014ba57fef24bad2023f1c2c801300402/README.md)、[`scenario/blender/runtime.py`](https://github.com/scenario-labs/blender-plugin/blob/9d38f5d014ba57fef24bad2023f1c2c801300402/scenario/blender/runtime.py)。
+
 ## 工程实践
+
+核对所选任务上下文与资产版本。分开处理云端内容生成、下载与本地场景写入。
 
 - 官方手册列出的条件：Blender 5.0 或更新版本（手册称针对 5.0、5.1、5.2）、Scenario 账户及 API 访问权限、联网并开启 Blender 的 Allow Online Access。当前版本 0.13.0，包约 19 MB，支持 Linux、Windows 与 macOS（arm64、x64）。
 - 可通过官方 Blender 扩展仓库安装并接收更新，也可从 GitHub Releases 安装 ZIP。

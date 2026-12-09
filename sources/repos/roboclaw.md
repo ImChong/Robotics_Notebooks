@@ -11,6 +11,10 @@
 - **一句话说明：** 开源具身智能助手：面向任意本体/环境/任务的助手 + 具身层（本体建模、熟悉校准、能力抽象、训练辅助）+ ROS2 执行层 + 仿真/真机载体层；早期阶段，社区共建。
 - **沉淀到 wiki：** [`wiki/entities/roboclaw.md`](../../wiki/entities/roboclaw.md)
 
+- **通读：** 已完成
+
+- **核对范围：** 核对 MINT-SJTU/RoboClaw 固定提交 ae85c961 的 README、推理路由及会话实现
+
 ## 开源状态
 
 **已开源**（early stage）。README 标明 **status: early_stage**；提供非 Docker / Docker 安装文档；Discord 社区；继承部分 [nanobot](https://github.com/HKUDS/nanobot) 与 [OpenClaw](https://github.com/openclaw/openclaw) 思路。
@@ -29,3 +33,14 @@
 ## 来源博文
 
 - [古月居：用自然语言控制 ROS2 机器人的完整技术方案](../blogs/wechat_guyue_rosclaw_ros2_natural_language.md)
+
+## RoboClaw 的一手资料复核
+
+- 当前 HTTP 路由将检查点、任务与回合配置交给 EmbodiedService，InferSession 持有状态板与 stdout 消费器。启动确认只反映会话已经接受。
+- 对应条目：[RoboClaw](../../wiki/entities/roboclaw.md)
+
+## RoboClaw 的运行入口核对
+
+- **提交及入口：** [`MINT-SJTU/RoboClaw@ae85c961`](https://github.com/MINT-SJTU/RoboClaw/tree/ae85c96147236e6ff8596509ea840b6ec3270a99) · [`README.md`](https://github.com/MINT-SJTU/RoboClaw/blob/ae85c96147236e6ff8596509ea840b6ec3270a99/README.md)、[`roboclaw/http/routes/infer.py`](https://github.com/MINT-SJTU/RoboClaw/blob/ae85c96147236e6ff8596509ea840b6ec3270a99/roboclaw/http/routes/infer.py)、[`roboclaw/embodied/service/session/infer.py`](https://github.com/MINT-SJTU/RoboClaw/blob/ae85c96147236e6ff8596509ea840b6ec3270a99/roboclaw/embodied/service/session/infer.py)
+- **核对结果：** 图覆盖公开 Web 推理会话管理。会话状态和底层策略的动作质量要分别验证。
+- **对应条目：** [RoboClaw](../../wiki/entities/roboclaw.md)

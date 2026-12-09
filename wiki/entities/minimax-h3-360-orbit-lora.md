@@ -4,14 +4,17 @@ project_id: minimax-h3-360-orbit-lora-pablo-dawson
 project: https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA
 tags: [video-generation, minimax-h3, lora, camera-control, gaussian-splatting]
 status: complete
-updated: 2026-10-26
+updated: 2026-12-09
 related:
   - ./minimax-h3.md
   - ./minimax-h3-orb360-cardspin.md
   - ../methods/generative-data-augmentation.md
 sources:
   - ../../sources/repos/pablodawson-minimax-h3-360-orbit-lora.md
+  - ../../sources/sites/minimax-h3-360-orbit-lora-project.md
 summary: "Pablo Dawson 发布的 MiniMax-H3 FL2VA LoRA：把同一张图设为首尾帧，生成静止场景的 360° 镜头环绕并回到起始视角；训练数据为 28 条人类 Gaussian Splatting 轨道。"
+original:
+  - ../../sources/repos/pablodawson-minimax-h3-360-orbit-lora.md
 ---
 
 # MiniMax-H3 360° Orbit LoRA（Pablo Dawson）
@@ -62,7 +65,21 @@ flowchart LR
 | 开放程度 | LoRA 权重和模型卡公开；数据集未随仓库发布 |
 | 许可 | MiniMax H3 Community License Agreement；非 MIT |
 
+## 原文核对
+
+FL2VA 变体用同一图像固定首尾，作者训练集只有 28 条 73 帧方形环绕，真实素材中的细微动作仍可能出现。
+
+[官方资料核对与版本](../../sources/repos/pablodawson-minimax-h3-360-orbit-lora.md)
+
+## 源码运行时序图
+
+**不适用**。该发布提供适配器权重和训练说明，作者使用通用 AI Toolkit 与 MiniMax-H3 模型，没有此 LoRA 专属运行实现。
+
+> 核对依据（2026-12-09）：<https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA>、<https://github.com/ostris/ai-toolkit>。
+
 ## 工程实践
+
+检验闭环拼接时同时固定种子和首尾图，另看中间视角是否发生内容漂移。
 
 - 在 FL2VA 工作流中将同一张图接入首帧与尾帧条件；按模型卡建议从 28 steps、strength 1.0、无音频开始。
 - 模型卡报告训练时使用第一帧作为条件，训练数据均为人类主体的静态 Gaussian Splatting 场景轨道。
@@ -84,6 +101,7 @@ flowchart LR
 
 ## 参考来源
 
+- [官方项目页核对](../../sources/sites/minimax-h3-360-orbit-lora-project.md)
 - [Pablo Dawson 模型仓库归档](../../sources/repos/pablodawson-minimax-h3-360-orbit-lora.md)
 - [Pablo Dawson 模型卡](https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA)
 - [MiniMax H3 官方模型卡](https://huggingface.co/MiniMaxAI/MiniMax-H3)

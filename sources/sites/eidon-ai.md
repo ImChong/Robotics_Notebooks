@@ -45,3 +45,11 @@ Eidon 发布了面向具身学习的人类日常操作采集系统，包括 7-IM
 - [Eidon Tracker + POV 数据集实体页](../../wiki/entities/eidon-tracker-pov-dataset.md)
 - [项目仓库归档](../repos/eidon-ai.md)
 - [数据卡与字段说明](../datasets/eidon-tracker-pov.md)
+
+## 公开资源复核
+
+- **核对日期：** 2026-12-09
+- **核对结果：** 图覆盖 Eidon Tracker 节点到 Hub 的固件采样路径。量产数据集时间戳对应手机录制，须另做对齐。
+- **代码：** <https://github.com/Eidon-AI/eidon-tracker> · [源码归档](../repos/eidon-ai.md)
+- **原文：** [原文归档](../datasets/eidon-tracker-pov.md)
+- **对应条目：** [Eidon Tracker + POV 数据集](../../wiki/entities/eidon-tracker-pov-dataset.md)

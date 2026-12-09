@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-09
 arxiv: "2511.09057"
 venue: "arXiv 2025"
 summary: "General, interactable, and long-horizon world simulation model."
@@ -17,11 +17,15 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2511_09057_pan-a-world-model-for-general-interactab.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+  - ../../sources/papers/sa-2511-09057-pan-a-world-model-for-general-interactable-and-l_arxiv_2511_09057.md
+  - ../../sources/sites/sa-2511-09057-pan-a-world-model-for-general-interactable-and-l-project.md
+original:
+  - ../../sources/papers/sa-2511-09057-pan-a-world-model-for-general-interactable-and-l_arxiv_2511_09057.md
 ---
 
 # PAN
 
-**PAN: A World Model for General, Interactable, and Long-Horizon World Simulation** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 149/571** 篇，分组 **47 General Foundation World Models**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+**PAN: A World Model for General, Interactable, and Long-Horizon World Simulation** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 149/571** 篇，分组 **47 General Foundation World Models**。
 
 ## 一句话定义
 
@@ -76,36 +80,43 @@ flowchart TD
 
 ## 核心机制（归纳）
 
-### 策展导读要点
-
-General, interactable, and long-horizon world simulation model.
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
+PAN 用 Qwen2.5-VL 维护动作条件的潜状态，通过 Wan2.1 解码观测，并重新编码生成片段供下一轮使用。
 
 ## 评测与指标
 
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://arxiv.org/abs/2511.09057) 为准。
-- 横向对照请回到 [技术地图](../overview/sun-awesome-wm-technology-map.md) 同分组条目。
+Qwen2.5-VL 生成 256 个世界状态词元，Wan2.1 解码器用两个相差半程噪声的块维持连续性。表 S2 从 Wan2.1 到 PAN 无 VLM 再到完整 PAN，转场平滑为 11.0→44.6→53.6，仿真一致性为 36.2→60.9→64.1。图 S3 的完整 PAN 从第 1 轮 87.0 降到第 9 轮 69.9。
 
 ## 与其他工作对比
 
-- 本页 **不做** 与具体基线的逐项数值对比；同分组的横向对照请回到 [技术地图](../overview/sun-awesome-wm-technology-map.md) 的 **47 General Foundation World Models** 分组逐条展开。
-- 如果站内已经有这篇的深读页（含机构、实验表与源码运行时序图），请以那一页为准；本页只保留清单要点。
-- 与清单内相邻条目孰优孰劣，本页不下结论：Awesome Highlights 可能滞后于论文最新版本，差异应以各自原文的问题设定与评测口径为准。
+同分组的项目索引见[技术地图](../overview/sun-awesome-wm-technology-map.md)。对照实验时保留各原文的任务、输入和评分口径。
 
 ## 结论
 
-**这一页能给你的是「PAN」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
+补充表 S2 的最大平滑度增益出现在引入错位噪声滑窗后。
 
-- 可确证的只有清单坐标：分组 **47 General Foundation World Models**，以及 Highlights 点出的问题设定；本页不自行推导新结论。
-- 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
-- 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
+- 把跨片段平滑与多轮一致性分别计分。
+- 用 WR-Arena 的动作、长时预测和规划三套协议对照。
+- 按论文版本区分 PAN 与 PAN 2 的源码和模型。
 
-## 常见误区
+## 原文核对
 
-1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
-2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+通读第 1–5 节、扩展数据图 1–3 和补充第 1–7 节，含去噪窗口、数据过滤、评测与消融。
+
+[论文 PDF](https://arxiv.org/pdf/2511.09057v4) · [原文归档](../../sources/papers/sa-2511-09057-pan-a-world-model-for-general-interactable-and-l_arxiv_2511_09057.md)
+
+## 源码运行时序图
+
+**待核对**。项目域名当前发布 PAN 2 的代码与推理资料，尚未证实这些入口可运行 2511.09057 的 PAN 原版。
+
+> 核对依据（2026-12-09）：<https://panworld.ai/>、<https://github.com/ifm-ai/PAN2>、<https://arxiv.org/abs/2511.09057v4>。
+
+## 工程实践
+
+保留语言动作、低层控制及 VLM 评审三种边界。附录训练只看最近 10 轮，推理回灌生成观测，需检查漂移曲线。当前官网的 PAN 2 使用后续版本入口。
+
+## 常见误区与局限
+
+自然语言以视频块为单位指定高层动作，表达连续力矩与本体反馈的精度有限。多轮滚动仍可能出现物体漂移。
 
 ## 关联页面
 
@@ -115,6 +126,8 @@ General, interactable, and long-horizon world simulation model.
 
 ## 参考来源
 
+- [原文归档](../../sources/papers/sa-2511-09057-pan-a-world-model-for-general-interactable-and-l_arxiv_2511_09057.md)
+- [官方项目页核对](../../sources/sites/sa-2511-09057-pan-a-world-model-for-general-interactable-and-l-project.md)
 - [`sources/papers/sun_awesome_wm_2511_09057_pan-a-world-model-for-general-interactab.md`](../../sources/papers/sun_awesome_wm_2511_09057_pan-a-world-model-for-general-interactab.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_wm_catalog.md`](../../sources/papers/sun_awesome_wm_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-models.md`](../../sources/repos/awesome-world-models.md)

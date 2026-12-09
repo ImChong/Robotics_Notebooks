@@ -146,6 +146,7 @@ flowchart LR
 
 ### 推荐读什么
 
+- [FunREC](../wiki/entities/paper-sa-2604-05621-funrec-reconstructing-functional-3d-scenes-from.md) — 从交互视频估计活动件关节，再对独立部件和背景融合几何。
 - [MeGAS](../wiki/entities/paper-megas-2606-23455.md) — 把可编辑热边界与相变本构引入动态高斯；将渲染、仿真参考和实物材料测量分开。
 - [RealMobility-117K](../wiki/entities/paper-realmobility-117k.md) — 跨状态视频对齐提取可动关节，人工验收结构，物性估计仍需真实校准。
 
@@ -230,6 +231,7 @@ flowchart LR
 
 ### 推荐读什么
 
+- [DISCOVERSE](../wiki/entities/paper-sa-2507-21981-discoverse-efficient-robot-simulation-in-complex.md) — 在同一真机评测中比较仿真采样、图像增强与动作策略。
 - [Real2SimLab](../wiki/entities/paper-real2simlab.md) — 以可执行仿真程序为共通交付物，连接数据重建、冻结重跑和原生评分。
 - [RIFT](../wiki/entities/paper-rift-interactive-world-reconstruction.md) — 用单张室内照片检验重建场景的几何、渲染、关节运动与接触操作保真度（`JunhaoWu7/RIFT` 已开源）
 - [SimScale](../wiki/entities/paper-simscale-agentic.md) — 用智能体按类别资产生成器与单条仿真示范扩展双臂训练数据并迁移至真机（`ARISE-Initiative/simscale` 已开源）

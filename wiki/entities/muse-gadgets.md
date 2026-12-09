@@ -2,7 +2,7 @@
 type: entity
 tags: [edge-device, llm-agents, control-interface, iot, meta]
 status: complete
-updated: 2026-10-03
+updated: 2026-12-09
 related:
   - ../concepts/llm-robotics-control-interfaces.md
   - ../concepts/control-inference-frequency-decoupling.md
@@ -11,6 +11,8 @@ sources:
   - ../../sources/sites/muse-gadgets.md
   - ../../sources/repos/muse-gadget-sdk.md
 summary: "Muse Gadgets 是 Muse 助手连接自制 ESP32 与 Linux 外设的开放设备 SDK；它适合作为边缘工具接口案例，不是机器人运控栈。"
+original:
+  - ../../sources/repos/muse-gadget-sdk.md
 ---
 
 # Muse Gadgets
@@ -66,7 +68,36 @@ flowchart TD
 
 设备需用 SDK token 与 Muse 应用配对；ESP32 与 Linux 设备都在 Muse 应用的设备页中添加。Linux SDK 的命令接口按安装账户执行，权限等同于该用户，而不是由 SDK 自动提供机器人安全控制。
 
+## 原文核对
+
+设备侧 SDK 区分板卡、设定和正常启动。固件按配置进入诊断或常规应用，云服务与本地 SDK 各有边界。
+
+[官方资料核对与版本](../../sources/repos/muse-gadget-sdk.md)
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant S as ESP-IDF
+  participant M as app_main
+  participant D as 诊断和连接历史
+  participant G as BootGuard
+  participant A as app_run
+  S->>M: 启动板载应用
+  M->>D: 按构建配置初始化日志及状态
+  M->>G: 读取启动保护状态
+  M->>M: 按正常或 SAFE 路径设置运行条件
+  M->>A: 启动应用主体
+```
+
+图覆盖 Muse ESP32 固件的正常启动边界。板卡构建选项可启用单独诊断路径。
+
+> 核对依据（2026-12-09）：[`facebookincubator/muse-gadget-sdk@c9ac9db7`](https://github.com/facebookincubator/muse-gadget-sdk/tree/c9ac9db70cbeb2d196c77ca22204b6db51b566ea) · [`README.md`](https://github.com/facebookincubator/muse-gadget-sdk/blob/c9ac9db70cbeb2d196c77ca22204b6db51b566ea/README.md)、[`esp32/main/main.c`](https://github.com/facebookincubator/muse-gadget-sdk/blob/c9ac9db70cbeb2d196c77ca22204b6db51b566ea/esp32/main/main.c)。
+
 ## 工程实践：机器人系统如何借鉴
+
+在带屏或音频的设备上分开验收板卡启动、连接和远程响应，并确认用法符合所选固件配置。
 
 - **可借鉴**：把自然语言助手和具体设备动作之间做成清晰的工具层；用专用低权限账户和命令白名单接入原型服务；把执行结果回报给助手。
 - **不要直接接入安全关键回路**：本项目不是 ROS 2 控制器、VLA 策略或实时总线驱动，没有关节限幅、碰撞约束、急停、控制周期保证或真机安全认证。

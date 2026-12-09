@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-09
 arxiv: "2605.00080"
 venue: "arXiv 2025"
 summary: "Comprehensive survey of world models for robot learning, with a focus on policy learning."
@@ -17,11 +17,15 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2605_00080_world-model-for-robot-learning-a-compreh.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+  - ../../sources/papers/sa-2605-00080-world-model-for-robot-learning-a-comprehensive-s_arxiv_2605_00080.md
+  - ../../sources/sites/wm-robot-survey-ntumars.md
+original:
+  - ../../sources/papers/sa-2605-00080-world-model-for-robot-learning-a-comprehensive-s_arxiv_2605_00080.md
 ---
 
 # World Model for Robot Learning
 
-**World Model for Robot Learning: A Comprehensive Survey** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 543/571** 篇，分组 **Surveys & Overviews**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+**World Model for Robot Learning: A Comprehensive Survey** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 543/571** 篇，分组 **Surveys & Overviews**。
 
 ## 一句话定义
 
@@ -75,36 +79,43 @@ flowchart TD
 
 ## 核心机制（归纳）
 
-### 策展导读要点
-
-Comprehensive survey of world models for robot learning, with a focus on policy learning.
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
+综述以预测和控制的功能关系组织策略、模拟器和视频世界模型，并对照训练数据与评测口径。
 
 ## 评测与指标
 
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://arxiv.org/abs/2605.00080) 为准。
-- 横向对照请回到 [技术地图](../overview/sun-awesome-wm-technology-map.md) 同分组条目。
+第 3 节以观测与动作的联合分布统一边缘与条件查询，并按逆动力学、共享主干、专家融合、统一 VLA 和潜空间五类梳理。第 4 节单列强化学习后训练与策略评估。第 7 节把开环预测、闭环任务效用和物理可执行性诊断列为三套互补评测。
 
 ## 与其他工作对比
 
-- 本页 **不做** 与具体基线的逐项数值对比；同分组的横向对照请回到 [技术地图](../overview/sun-awesome-wm-technology-map.md) 的 **Surveys & Overviews** 分组逐条展开。
-- 如果站内已经有这篇的深读页（含机构、实验表与源码运行时序图），请以那一页为准；本页只保留清单要点。
-- 与清单内相邻条目孰优孰劣，本页不下结论：Awesome Highlights 可能滞后于论文最新版本，差异应以各自原文的问题设定与评测口径为准。
+同分组的项目索引见[技术地图](../overview/sun-awesome-wm-technology-map.md)。对照实验时保留各原文的任务、输入和评分口径。
 
 ## 结论
 
-**这一页能给你的是「World Model for Robot Learning」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
+模型的测试协议取决于其下游用途，可以从开环质量、闭环效用和执行诊断三方面验收。
 
-- 可确证的只有清单坐标：分组 **Surveys & Overviews**，以及 Highlights 点出的问题设定；本页不自行推导新结论。
-- 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
-- 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
+- 按表 1 对照架构与推理时是否显式生成未来。
+- 按表 3–4 核查训练数据的动作和接触标注。
+- 跨平台复核时保留原研究的任务划分和机型。
 
-## 常见误区
+## 原文核对
 
-1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
-2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+通读第 1–8 节、图 1–6 与表 1–6，覆盖策略、学习型模拟器、视频模型、导航驾驶、数据和评测。
+
+[论文 PDF](https://arxiv.org/pdf/2605.00080v1) · [原文归档](../../sources/papers/sa-2605-00080-world-model-for-robot-learning-a-comprehensive-s_arxiv_2605_00080.md)
+
+## 源码运行时序图
+
+**不适用**。研究产物为综述与分类导航。作者仓由书目 README 构成，关联模型的实现分别归各论文。
+
+> 核对依据（2026-12-09）：<https://ntumars.github.io/wm-robot-survey/>、<https://github.com/NTUMARS/Awesome-World-Model-for-Robotics-Policy>。
+
+## 工程实践
+
+对照表 5–6 时保留 LIBERO 四套任务、RoboTwin 随机化、CALVIN ABCD/ABCDD 与 SIMPLER 机型，空值代表原文未直接报告。长时程、力触觉异频和真实物理验证分别是工程瓶颈。
+
+## 常见误区与局限
+
+表 5–6 汇集已有论文的报告值。训练预算、机器人动作空间和评测协议需要回到各自原文核对。
 
 ## 关联页面
 
@@ -114,6 +125,8 @@ Comprehensive survey of world models for robot learning, with a focus on policy 
 
 ## 参考来源
 
+- [原文归档](../../sources/papers/sa-2605-00080-world-model-for-robot-learning-a-comprehensive-s_arxiv_2605_00080.md)
+- [官方项目页核对](../../sources/sites/wm-robot-survey-ntumars.md)
 - [`sources/papers/sun_awesome_wm_2605_00080_world-model-for-robot-learning-a-compreh.md`](../../sources/papers/sun_awesome_wm_2605_00080_world-model-for-robot-learning-a-compreh.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_wm_catalog.md`](../../sources/papers/sun_awesome_wm_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-models.md`](../../sources/repos/awesome-world-models.md)

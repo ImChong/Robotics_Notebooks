@@ -8,7 +8,7 @@ tags:
   - depth
   - action-generation
 status: complete
-updated: 2026-10-16
+updated: 2026-12-09
 arxiv: "2610.18447"
 project: https://thinkercosmos.ubtrobot.com/thinker-wm/
 code: https://github.com/UBTECH-Robot/Thinker-WM
@@ -21,7 +21,10 @@ sources:
   - ../../sources/sites/thinker-wm.md
   - ../../sources/repos/thinker-wm.md
   - ../../sources/models/thinker-wm.md
+  - ../../sources/papers/thinker-wm-unified-world-model_arxiv_2610_18447.md
 summary: "Thinker-WM（arXiv:2610.18447）以共享 Unified Dynamics Transformer 联合建模 RGB、度量深度与机器人动作，同一参数化支持世界预测、策略推理及多种视频-动作转换任务。"
+original:
+  - ../../sources/papers/thinker-wm-unified-world-model_arxiv_2610_18447.md
 ---
 
 # Thinker-WM：共享多模态表征的具身统一世界模型
@@ -41,6 +44,10 @@ summary: "Thinker-WM（arXiv:2610.18447）以共享 Unified Dynamics Transformer
 | RGB | Red-Green-Blue | 彩色视频观测模态 |
 | HF | Hugging Face | 官方模型权重发布入口 |
 | CC BY-NC-SA | Creative Commons Attribution-NonCommercial-ShareAlike | 代码仓库标注的非商用署名-相同方式共享许可证 |
+
+## 为什么重要
+
+同一个动力学主干支持视频续写、直接输出动作和联合预测。选择部署方式时可分别衡量闭环动作时延、视频预测开销与深度输入的覆盖情况。
 
 ## 流程总览
 
@@ -111,6 +118,41 @@ flowchart TD
 4. 开源仅覆盖推理（六种模式，CC BY-NC-SA 4.0 非商用），不能据此推断训练代码或数据已公开；权重下载以 HF 模型卡为准。
 5. 选型上可作为 WAM 路线中「多任务统一参数化」的代表；若关注操作中的几何一致性，可与 DepthWorld 对照阅读。
 
+## 原文核对
+
+以 Wan2.2 TI2V-5B 初始化 UDT，统一到 20 维相对末端动作。粗深度阶段几何只读取 RGB 与动作，高质真机深度阶段开放双向注意力。表 9 的 RoboTwin turn_switch 聚合成功率为 60.0%、63.3%、75.0%。50 项任务 Clean/Randomized 为 92.6%/91.4%。
+
+[论文 PDF](https://arxiv.org/pdf/2610.18447v3) · [原文归档](../../sources/papers/thinker-wm-unified-world-model_arxiv_2610_18447.md)
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant S as run_example.sh
+  participant C as main.py infer
+  participant P as ThinkerWM pipeline
+  participant M as thinker_wm/infer.py
+  participant O as 输出目录
+  S->>C: 传入模式、首帧和可选机器人参数
+  C->>P: 按配置建立主干并加载权重
+  P->>M: 按所选模式调用视频、动作或联合推理
+  M->>P: 返回可用模态并映射机器人动作
+  C->>O: 按输出键存储视频、深度或动作
+```
+
+公开 CLI 支持 WM、VLA 与 WAM 等推理模式，根据机器人维度映射输出原生动作。
+
+> 核对依据（2026-12-09）：[`UBTECH-Robot/Thinker-WM@44cdb519`](https://github.com/UBTECH-Robot/Thinker-WM/tree/44cdb519d73c16bb63738e5dd66f84ede21dae12) · [`README.md`](https://github.com/UBTECH-Robot/Thinker-WM/blob/44cdb519d73c16bb63738e5dd66f84ede21dae12/README.md)、[`examples/run_example.sh`](https://github.com/UBTECH-Robot/Thinker-WM/blob/44cdb519d73c16bb63738e5dd66f84ede21dae12/examples/run_example.sh)、[`main.py`](https://github.com/UBTECH-Robot/Thinker-WM/blob/44cdb519d73c16bb63738e5dd66f84ede21dae12/main.py)、[`thinkerwm/thinker_wm/infer.py`](https://github.com/UBTECH-Robot/Thinker-WM/blob/44cdb519d73c16bb63738e5dd66f84ede21dae12/thinkerwm/thinker_wm/infer.py)。
+
+## 局限与风险
+
+长视频用生成末帧接续，分段指令对齐到子任务。论文结论明确真机闭环仍待验证。冻结特征的运动探针受伪标签误差与窗口筛选约束。
+
+## 工程实践
+
+长视频用生成末帧接续，分段指令对齐到子任务。论文结论明确真机闭环仍待验证。冻结特征的运动探针受伪标签误差与窗口筛选约束。
+
 ## 关联页面
 
 - [生成式世界模型](../methods/generative-world-models.md)
@@ -121,8 +163,13 @@ flowchart TD
 
 ## 参考来源
 
+- [原文归档](../../sources/papers/thinker-wm-unified-world-model_arxiv_2610_18447.md)
 - [论文归档](../../sources/papers/thinker_wm_arxiv_2610_18447.md)
 - [代码仓库归档](../../sources/repos/thinker-wm.md)
 - [项目页归档](../../sources/sites/thinker-wm.md)
 - [模型仓库归档](../../sources/models/thinker-wm.md)
 - [arXiv PDF](https://arxiv.org/pdf/2610.18447)：已通读方法部分（实验与附录以略读为准）：§3 模型架构（3.1–3.6）、§6 训练策略；§4 数据、§5 基础设施、§7 Motion Probe、§8 实验仅略读
+
+## 推荐继续阅读
+
+- [官方入口](https://thinkercosmos.ubtrobot.com/thinker-wm/)

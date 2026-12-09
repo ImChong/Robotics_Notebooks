@@ -25,3 +25,10 @@
 - [Eidon Tracker + POV 数据集实体页](../../wiki/entities/eidon-tracker-pov-dataset.md)
 - [Eidon 项目页归档](../sites/eidon-ai.md)
 - [数据集卡与使用说明](../datasets/eidon-tracker-pov.md)
+
+## Eidon Tracker + POV 数据集 的运行入口核对
+
+- **提交及入口：** [`Eidon-AI/eidon-tracker@9fff07bb`](https://github.com/Eidon-AI/eidon-tracker/tree/9fff07bb57457e5b707629102bcd8f606a46bcc1) · [`README.md`](https://github.com/Eidon-AI/eidon-tracker/blob/9fff07bb57457e5b707629102bcd8f606a46bcc1/README.md)、[`firmware/src/main.cpp`](https://github.com/Eidon-AI/eidon-tracker/blob/9fff07bb57457e5b707629102bcd8f606a46bcc1/firmware/src/main.cpp)
+- **核对结果：** 图覆盖 Eidon Tracker 节点到 Hub 的固件采样路径。量产数据集时间戳对应手机录制，须另做对齐。
+- **对应条目：** [Eidon Tracker + POV 数据集](../../wiki/entities/eidon-tracker-pov-dataset.md)
+- **原文：** [项目原文](../datasets/eidon-tracker-pov.md)

@@ -2,9 +2,9 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-09
 arxiv: "2601.21282"
-venue: "arXiv 2025"
+venue: "arXiv 2026"
 summary: "Provides a more fine‑grained and scalable framework through concept‑specific evaluation, rigorously assessing the physical reasoning capabilities of video generation and world models."
 related:
   - ../entities/awesome-world-models.md
@@ -17,11 +17,16 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2601_21282_worldbench-disambiguating-physics-for-di.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+  - ../../sources/papers/sa-2601-21282-worldbench-disambiguating-physics-for-diagnostic_arxiv_2601_21282.md
+  - ../../sources/sites/worldbench-world-bench-github-io.md
+  - ../../sources/repos/worldbench_eval_code.md
+original:
+  - ../../sources/papers/sa-2601-21282-worldbench-disambiguating-physics-for-diagnostic_arxiv_2601_21282.md
 ---
 
 # WorldBench
 
-**WorldBench: Disambiguating Physics for Diagnostic Evaluation of World Models** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 050/571** 篇，分组 **115 Benchmarks for World Model Simulation**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+**WorldBench: Benchmarking Physical Understanding of World Models by Isolating Physics Concepts** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 050/571** 篇，分组 **115 Benchmarks for World Model Simulation**。
 
 ## 一句话定义
 
@@ -72,41 +77,65 @@ flowchart TD
 |------|------|
 | 编号 | 050/571 |
 | 分组 | 115 Benchmarks for World Model Simulation |
-| 出处 | arXiv 2025 |
+| 出处 | arXiv 2026 |
 | 论文 | <https://arxiv.org/abs/2601.21282> |
 
 ## 核心机制（归纳）
 
-### 策展导读要点
-
-Provides a more fine‑grained and scalable framework through concept‑specific evaluation, rigorously assessing the physical reasoning capabilities of video generation and world models.
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
+WorldBench 用同一场景隔离要检验的物理概念，并从生成视频提取分割、加速度或终端速度。
 
 ## 评测与指标
 
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://arxiv.org/abs/2601.21282) 为准。
-- 横向对照请回到 [技术地图](../overview/sun-awesome-wm-technology-map.md) 同分组条目。
+直觉物理含 469 段，参数估计含 279 段。前者用 SAM2 的前景 mIoU 和背景 RMSE，后者按标定轨迹拟合重力、摩擦和黏度。表 3 真实自由落体估得 9.78±0.38 m/s²，Cosmos 2 2B 为 8.927±4.791 m/s²。附录 E 手标分割与 SAM2 的 mIoU 为 0.9445。
 
 ## 与其他工作对比
 
-- 本页 **不做** 与具体基线的逐项数值对比；同分组的横向对照请回到 [技术地图](../overview/sun-awesome-wm-technology-map.md) 的 **115 Benchmarks for World Model Simulation** 分组逐条展开。
-- 如果站内已经有这篇的深读页（含机构、实验表与源码运行时序图），请以那一页为准；本页只保留清单要点。
-- 与清单内相邻条目孰优孰劣，本页不下结论：Awesome Highlights 可能滞后于论文最新版本，差异应以各自原文的问题设定与评测口径为准。
+同分组的项目索引见[技术地图](../overview/sun-awesome-wm-technology-map.md)。对照实验时保留各原文的任务、输入和评分口径。
 
 ## 结论
 
-**这一页能给你的是「WorldBench」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
+绝对参数和材料对排序可定位生成视频中不同类型的物理误差。
 
-- 可确证的只有清单坐标：分组 **115 Benchmarks for World Model Simulation**，以及 Highlights 点出的问题设定；本页不自行推导新结论。
-- 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
-- 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
+- 检查已标定相机、帧率和前景跟踪。
+- 按真值视频验证测量流程，再计生成视频误差。
+- 把前景 mIoU、背景 RMSE 与物理参数的平均及方差单列。
 
-## 常见误区
+## 原文核对
 
-1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
-2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+通读第 1–5 节、表 1–5 和附录 A–F，涵盖标定、样例、文本子集、SAM2 验证和材料排序。
+
+[论文 PDF](https://arxiv.org/pdf/2601.21282v2) · [原文归档](../../sources/papers/sa-2601-21282-worldbench-disambiguating-physics-for-diagnostic_arxiv_2601_21282.md)
+
+## 源码运行时序图
+
+官网按钮标为 Code soon，官方数据卡单独提供了压缩包。图覆盖 `perfectphysics/run_viscosity_pipeline.py` 的实拍黏度评测。
+
+```mermaid
+sequenceDiagram
+    participant B as run_viscosity_pipeline.py
+    participant P as viscosity_pipeline.run_pipeline
+    participant S as SAM2 与标定投影
+    participant R as 终端速度拟合
+    participant F as 参数结果 CSV
+    B->>B: 读取视频文件夹、材料参数和提示点
+    B->>P: 传入视频、相机内参与球体参数
+    P->>S: 标定外参并分割跟踪球体
+    S-->>P: 反投影质心并返回三维轨迹
+    P->>R: 按时间戳拟合轨迹尾段
+    R-->>P: 返回终端速度并换算黏度
+    P-->>B: 返回单段视频的速度和黏度
+    B->>F: 追加逐视频结果
+```
+
+- [评测源码包](https://drive.google.com/file/d/1TNHfV-mKiidl1_eFWJyctBOodWJnCajA/view)
+
+## 工程实践
+
+区分视频续写与静图生成的输入帧数。真实与合成结果分表，报告逐次拟合的离散度。附录 F 的相对排序中，模型对若干摩擦材料有区分，黏度排序通常接近随机。
+
+## 常见误区与局限
+
+直觉物理源码包仍含路径与提示词占位，其 `mIoU` 字段调用的是 Dice 函数。参数估计依赖场景的固定深度与标定条件。
 
 ## 关联页面
 
@@ -116,6 +145,10 @@ Provides a more fine‑grained and scalable framework through concept‑specific
 
 ## 参考来源
 
+- [项目页归档](../../sources/sites/worldbench-world-bench-github-io.md)
+- [源码包归档](../../sources/repos/worldbench_eval_code.md)
+
+- [原文归档](../../sources/papers/sa-2601-21282-worldbench-disambiguating-physics-for-diagnostic_arxiv_2601_21282.md)
 - [`sources/papers/sun_awesome_wm_2601_21282_worldbench-disambiguating-physics-for-di.md`](../../sources/papers/sun_awesome_wm_2601_21282_worldbench-disambiguating-physics-for-di.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_wm_catalog.md`](../../sources/papers/sun_awesome_wm_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-models.md`](../../sources/repos/awesome-world-models.md)

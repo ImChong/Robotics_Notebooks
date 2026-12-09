@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-touch, sun254667-touch]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-09
 arxiv: "2507.17294"
 venue: "arXiv 2025"
 summary: "Enhances VLA with tactile sensing without fine-tuning the base VLA; leverages pretrained tactile-language model for semantic feedback and diffusion-based controller for action refinement."
@@ -17,11 +17,15 @@ sources:
   - ../../sources/papers/sun_awesome_touch_2507_17294_vla-touch-enhancing-vision-language-acti.md
   - ../../sources/papers/sun_awesome_touch_catalog.md
   - ../../sources/repos/awesome-touch.md
+  - ../../sources/papers/sa-2507-17294-vla-touch-enhancing-vision-language-action-model_arxiv_2507_17294.md
+  - ../../sources/repos/jxbi1010-vla-touch.md
+original:
+  - ../../sources/papers/sa-2507-17294-vla-touch-enhancing-vision-language-action-model_arxiv_2507_17294.md
 ---
 
 # VLA-Touch
 
-**VLA-Touch: Enhancing Vision-Language-Action Models with Dual-Level Tactile Feedback** 收录于 [Awesome Touch](https://github.com/sun254667/awesome-touch) **第 014/065** 篇，分组 **21 Unified Vision-Tactile-Language-Action Frameworks**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+**VLA-Touch: Enhancing Vision-Language-Action Models with Dual-Level Tactile Feedback** 收录于 [Awesome Touch](https://github.com/sun254667/awesome-touch) **第 014/065** 篇，分组 **21 Unified Vision-Tactile-Language-Action Frameworks**。
 
 ## 一句话定义
 
@@ -74,45 +78,69 @@ flowchart TB
 
 ## 核心机制（归纳）
 
-### 策展导读要点
-
-Enhances VLA with tactile sensing without fine-tuning the base VLA; leverages pretrained tactile-language model for semantic feedback and diffusion-based controller for action refinement.
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
+高层模块将触觉语义转为提示，低层扩散控制器利用力与视觉给基础策略的动作加残差。
 
 ## 评测与指标
 
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://arxiv.org/abs/2507.17294) 为准。
-- 横向对照请回到 [技术地图](../overview/sun-awesome-touch-technology-map.md) 同分组条目。
+表 2 的端到端擦拭为 12/20，只保留规划或只保留控制触觉均为 5/20。附录 B 的芒果硬度例中，连续分类值为 75%，离散描述为 60%。附录 C 记录了 RDT 用无触觉动作数据适配，专门的触觉数据用于插值控制器。
 
 ## 与其他工作对比
 
-- 本页 **不做** 与具体基线的逐项数值对比；同分组的横向对照请回到 [技术地图](../overview/sun-awesome-touch-technology-map.md) 的 **21 Unified Vision-Tactile-Language-Action Frameworks** 分组逐条展开。
-- 如果站内已经有这篇的深读页（含机构、实验表与源码运行时序图），请以那一页为准；本页只保留清单要点。
-- 与清单内相邻条目孰优孰劣，本页不下结论：Awesome Highlights 可能滞后于论文最新版本，差异应以各自原文的问题设定与评测口径为准。
+同分组的项目索引见[技术地图](../overview/sun-awesome-touch-technology-map.md)。对照实验时保留各原文的任务、输入和评分口径。
 
 ## 结论
 
-**这一页能给你的是「VLA-Touch」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
+擦拭实验显示两级触觉反馈共同提高完成率。
 
-- 可确证的只有清单坐标：分组 **21 Unified Vision-Tactile-Language-Action Frameworks**，以及 Highlights 点出的问题设定；本页不自行推导新结论。
-- 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
-- 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
+- 将规划触觉和控制触觉分别纳入消融。
+- 标注 RDT 适配数据中没有触觉监督。
+- 以公开脚本的轨迹误差验证控制残差，再核对实机成功次数。
 
-## 常见误区
+## 原文核对
 
-1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
-2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+通读正文第 1–6 节、算法 1、表 1–2 与附录 A–C。
+
+[论文 PDF](https://arxiv.org/pdf/2507.17294v2) · [原文归档](../../sources/papers/sa-2507-17294-vla-touch-enhancing-vision-language-action-model_arxiv_2507_17294.md)
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant S as bridge_test.py
+  participant D as ControllerDataModule
+  participant B as Bridge controller
+  participant R as 轨迹误差与可视化
+  S->>D: 加载验证集并抽取样本
+  S->>B: 载入检查点并启用 eval
+  S->>B: predict 输入状态、VLA 先验、图像和力
+  B->>S: 返回修正后的动作序列
+  S->>R: 对专家动作计算两组 MSE 并输出图
+```
+
+发布的离线残差控制评估分别统计原始 VLA 动作与修正动作对专家轨迹的 MSE，可独立检查低层修正。
+
+> 核对依据（2026-12-09）：[`jxbi1010/VLA-Touch@c9f97036`](https://github.com/jxbi1010/VLA-Touch/tree/c9f970366387fc23f1d64a48a7827d3263410d89) · [`README.md`](https://github.com/jxbi1010/VLA-Touch/blob/c9f970366387fc23f1d64a48a7827d3263410d89/README.md)、[`VLA/residual_controller/bridge_test.py`](https://github.com/jxbi1010/VLA-Touch/blob/c9f970366387fc23f1d64a48a7827d3263410d89/VLA/residual_controller/bridge_test.py)、[`VLA/residual_controller/bridge_train.py`](https://github.com/jxbi1010/VLA-Touch/blob/c9f970366387fc23f1d64a48a7827d3263410d89/VLA/residual_controller/bridge_train.py)。
+
+## 工程实践
+
+独立记录高层接触属性判断、低层成功率和反馈频率。现有插值控制上限约 8 Hz，影响快速接触跟随。
+
+## 常见误区与局限
+
+论文的插值控制目前约 8 Hz。快速接触时，可用于动作修正的触觉采样机会更少。
 
 ## 关联页面
 
+- [接触操作纵深路线](../../roadmap/depth-contact-manipulation.md) · 对应 Stage 3。
 - 列表实体：[Awesome Touch](../entities/awesome-touch.md)
 - 技术地图：[Awesome Touch 技术地图](../overview/sun-awesome-touch-technology-map.md)
 - 方法/任务：[vla.md](../methods/vla.md)、[manipulation.md](../tasks/manipulation.md)
 
 ## 参考来源
 
+- [原文归档](../../sources/papers/sa-2507-17294-vla-touch-enhancing-vision-language-action-model_arxiv_2507_17294.md)
+- [官方源码及版本](../../sources/repos/jxbi1010-vla-touch.md)
 - [`sources/papers/sun_awesome_touch_2507_17294_vla-touch-enhancing-vision-language-acti.md`](../../sources/papers/sun_awesome_touch_2507_17294_vla-touch-enhancing-vision-language-acti.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_touch_catalog.md`](../../sources/papers/sun_awesome_touch_catalog.md) — 列表总表
 - [`sources/repos/awesome-touch.md`](../../sources/repos/awesome-touch.md)

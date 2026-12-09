@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-09
 arxiv: "2602.12215"
 venue: "arXiv 2026"
 code: https://github.com/jiangranlv/latent-dynamics-action
@@ -18,11 +18,16 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2602_12215_lda-1b-scaling-latent-dynamics-action-mo.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+  - ../../sources/papers/sa-2602-12215-lda-1b-scaling-latent-dynamics-action-model-via_arxiv_2602_12215.md
+  - ../../sources/repos/jiangranlv-latent-dynamics-action.md
+  - ../../sources/sites/sa-2602-12215-lda-1b-scaling-latent-dynamics-action-model-via-project.md
+original:
+  - ../../sources/papers/sa-2602-12215-lda-1b-scaling-latent-dynamics-action-model-via_arxiv_2602_12215.md
 ---
 
 # LDA-1B
 
-**LDA-1B: Scaling Latent Dynamics Action Model via Universal Embodied Data Ingestion** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 199/571** 篇，分组 **62 Joint WAM & Unified VLA-World Models**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+**LDA-1B: Scaling Latent Dynamics Action Model via Universal Embodied Data Ingestion** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 199/571** 篇，分组 **62 Joint WAM & Unified VLA-World Models**。
 
 ## 一句话定义
 
@@ -75,36 +80,60 @@ flowchart TD
 
 ## 核心机制（归纳）
 
-### 策展导读要点
-
-Scales latent dynamics action model via universal embodied data ingestion.
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
+LDA-1B 的双分支共享注意力在不同频率上预测动作和视觉潜变量，按示教质量决定使用的监督目标。
 
 ## 评测与指标
 
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://arxiv.org/abs/2602.12215) 为准。
-- 横向对照请回到 [技术地图](../overview/sun-awesome-wm-technology-map.md) 同分组条目。
+冻结 DINOv3，视觉目标 3 Hz、动作 10 Hz。高质轨迹训练四个目标，低质轨迹用于动力学和视觉预测，无动作视频只监督视觉预测。RoboCasa-GR1 平均 55.4%，同源 GR00T-EI10k 为 51.3%。真机表 IV 的两个任务混入低质轨迹后各提升 10 个百分点。
 
 ## 与其他工作对比
 
-- 本页 **不做** 与具体基线的逐项数值对比；同分组的横向对照请回到 [技术地图](../overview/sun-awesome-wm-technology-map.md) 的 **62 Joint WAM & Unified VLA-World Models** 分组逐条展开。
-- 如果站内已经有这篇的深读页（含机构、实验表与源码运行时序图），请以那一页为准；本页只保留清单要点。
-- 与清单内相邻条目孰优孰劣，本页不下结论：Awesome Highlights 可能滞后于论文最新版本，差异应以各自原文的问题设定与评测口径为准。
+同分组的项目索引见[技术地图](../overview/sun-awesome-wm-technology-map.md)。对照实验时保留各原文的任务、输入和评分口径。
 
 ## 结论
 
-**这一页能给你的是「LDA-1B」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
+异构数据的收益来自视觉潜空间、角色分配和共享动力学的组合。
 
-- 可确证的只有清单坐标：分组 **62 Joint WAM & Unified VLA-World Models**，以及 Highlights 点出的问题设定；本页不自行推导新结论。
-- 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
-- 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
+- 把缺失动作与低质量动作设为不同监督类别。
+- 对照真机部分得分及超时条件后再比较成功率。
+- 将腕部坐标、相机外参和视频动作采样频率纳入数据检查。
 
-## 常见误区
+## 原文核对
 
-1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
-2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+通读第 I–VI 节、表 I–IV 与附录 A–E，含 24 项仿真明细、真机评分细则与 EI-30k 数据对齐。
+
+[论文 PDF](https://arxiv.org/pdf/2602.12215v2) · [原文归档](../../sources/papers/sa-2602-12215-lda-1b-scaling-latent-dynamics-action-model-via_arxiv_2602_12215.md)
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant E as train_LDA.py
+  participant D as DataLoader
+  participant F as QwenUWM_MMDiT
+  participant H as 动作与视觉扩散头
+  participant A as Accelerator
+  E->>D: 按配置建立单任务或多任务加载器
+  D->>E: 产生图像、语言和动作样本
+  E->>F: forward 读取目标动作及未来图像
+  F->>H: 以 VLM 隐状态和当前观测作条件
+  H->>F: 返回所配置训练损失
+  F->>E: 交回损失
+  E->>A: 反传更新并按步保存检查点
+```
+
+图覆盖公开训练框架与 QwenUWM_MMDiT 配置。数据加载区分单任务与混合任务，配置决定监督项。
+
+> 核对依据（2026-12-09）：[`jiangranlv/latent-dynamics-action@06e6a274`](https://github.com/jiangranlv/latent-dynamics-action/tree/06e6a274a9086cc26635a9fe663866335eb30fc5) · [`README.md`](https://github.com/jiangranlv/latent-dynamics-action/blob/06e6a274a9086cc26635a9fe663866335eb30fc5/README.md)、[`lda/training/train_LDA.py`](https://github.com/jiangranlv/latent-dynamics-action/blob/06e6a274a9086cc26635a9fe663866335eb30fc5/lda/training/train_LDA.py)、[`lda/model/framework/QwenUWM_MMDiT.py`](https://github.com/jiangranlv/latent-dynamics-action/blob/06e6a274a9086cc26635a9fe663866335eb30fc5/lda/model/framework/QwenUWM_MMDiT.py)。
+
+## 工程实践
+
+按附录 D 校验腕部参考系、相机外参和 LeRobot 2.1 时间戳。真机表 VII–VIII 有连续评分和部分得分，跨模型对照需保留原试验及计分协议。
+
+## 常见误区与局限
+
+固定 DINO 特征、以头部第一视角为主的数据限制了对新视角和其他传感器的泛化。
 
 ## 关联页面
 
@@ -114,6 +143,9 @@ Scales latent dynamics action model via universal embodied data ingestion.
 
 ## 参考来源
 
+- [原文归档](../../sources/papers/sa-2602-12215-lda-1b-scaling-latent-dynamics-action-model-via_arxiv_2602_12215.md)
+- [官方源码及版本](../../sources/repos/jiangranlv-latent-dynamics-action.md)
+- [官方项目页核对](../../sources/sites/sa-2602-12215-lda-1b-scaling-latent-dynamics-action-model-via-project.md)
 - [`sources/papers/sun_awesome_wm_2602_12215_lda-1b-scaling-latent-dynamics-action-mo.md`](../../sources/papers/sun_awesome_wm_2602_12215_lda-1b-scaling-latent-dynamics-action-mo.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_wm_catalog.md`](../../sources/papers/sun_awesome_wm_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-models.md`](../../sources/repos/awesome-world-models.md)

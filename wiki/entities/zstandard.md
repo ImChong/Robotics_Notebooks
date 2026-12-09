@@ -3,7 +3,7 @@ type: entity
 tags: [entity, compression, zstd, zstandard, serialization, systems-engineering, io, meta]
 status: complete
 topic: [systems]
-updated: 2026-09-24
+updated: 2026-12-09
 related:
   - ./lz4.md
   - ../comparisons/lz4-vs-zstandard.md
@@ -14,6 +14,8 @@ sources:
   - ../../sources/repos/zstd.md
   - ../../sources/sites/rfc-8878-zstandard.md
 summary: "Zstandard（zstd）：Meta 参考实现 + RFC 8878 格式；实时 zlib 级或更好压缩比；--fast 到高等级连续可调；字典训练优化小记录；机器人数据集归档与边云传输常用。"
+original:
+  - ../../sources/repos/zstd.md
 ---
 
 # Zstandard（zstd）
@@ -76,7 +78,36 @@ flowchart TB
 - **Informational** 规范：Frame 魔术数、块头、可选 **xxHash-64**；**不保证随机访问**。
 - 合规压缩器产出符合规范的流；解压器至少支持一种参数集，不支持须 **明确报错**（§3）。
 
+## 原文核对
+
+单文件压缩委派给 FIO_compressFilename。字典可改善小记录压缩，解压端也要有匹配字典。通用标准帧与索引、分块策略是不同问题。
+
+[官方资料核对与版本](../../sources/repos/zstd.md)
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as zstd 命令
+  participant C as zstdcli.c
+  participant F as FIO_compressFilename
+  participant Z as ZSTD 压缩流
+  participant O as 输出文件
+  U->>C: 解析源路径、级别和字典选项
+  C->>F: 传入文件及压缩偏好
+  F->>Z: 配置压缩上下文并送入数据块
+  Z->>F: 返回压缩输出或错误
+  F->>O: 写出数据并完成帧
+```
+
+图覆盖 zstd 单文件 CLI 压缩，缓冲读写与 ZSTD 压缩上下文分离。
+
+> 核对依据（2026-12-09）：[`facebook/zstd@52b43d1f`](https://github.com/facebook/zstd/tree/52b43d1fd4397f56bf8256e139250e6f29972fd0) · [`README.md`](https://github.com/facebook/zstd/blob/52b43d1fd4397f56bf8256e139250e6f29972fd0/README.md)、[`programs/zstdcli.c`](https://github.com/facebook/zstd/blob/52b43d1fd4397f56bf8256e139250e6f29972fd0/programs/zstdcli.c)、[`programs/fileio.c`](https://github.com/facebook/zstd/blob/52b43d1fd4397f56bf8256e139250e6f29972fd0/programs/fileio.c)、[`lib/compress/zstd_compress.c`](https://github.com/facebook/zstd/blob/52b43d1fd4397f56bf8256e139250e6f29972fd0/lib/compress/zstd_compress.c)。
+
 ## 工程实践
+
+评估遥操作日志时分别固定压缩级别、字典版本、分块大小和随机访问布局。
 
 ### 开源状态（2026-09-24）
 

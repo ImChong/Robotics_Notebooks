@@ -9,7 +9,7 @@ tags:
   - open-source
   - study-plan
 status: complete
-updated: 2026-08-31
+updated: 2026-12-09
 related:
   - ./embodied-interview-qa.md
   - ./learn-robotics-qqfly-guide.md
@@ -21,6 +21,8 @@ related:
 sources:
   - ../../sources/repos/jwasham_coding_interview_university.md
 summary: "Coding Interview University（jwasham）是 CC-BY-SA 的 GitHub 大厂 SWE 技术面试自学路线图：README 串联算法/数据结构/系统知识与 LeetCode 刷题，补具身面试卷八的通用 coding 底座，不替代本库机器人方法深读。"
+original:
+  - ../../sources/repos/jwasham_coding_interview_university.md
 ---
 
 # Coding Interview University
@@ -90,7 +92,21 @@ flowchart TB
 | System Design（可选） | 机器人数据/推理服务架构 | [VLA 部署 query](../queries/vla-deployment-guide.md) |
 | LeetCode 段 | 卷八 coding | [具身智能面试题库](embodied-interview-qa.md) 卷八 |
 
+## 原文核对
+
+作者建议在每个主题练算法题，根据语言选择单独练习仓。核心学习计划和大型可选内容分开维护。
+
+[官方资料核对与版本](../../sources/repos/jwasham_coding_interview_university.md)
+
+## 源码运行时序图
+
+**不适用**。仓库维护课程清单和外部练习链接，语言练习的可运行实现位于独立示例仓。
+
+> 核对依据（2026-12-09）：<https://github.com/jwasham/coding-interview-university/tree/2399df2f688ba9fafe11c399cc067d7270921bb1>。
+
 ## 工程实践
+
+作为工程基础路线时挑出复杂度、容器和图搜索等直接相关主题，按实际使用语言练习。
 
 | 场景 | 做法 |
 |------|------|

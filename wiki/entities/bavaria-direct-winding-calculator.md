@@ -2,7 +2,7 @@
 type: entity
 tags: [software, motor, bldc, pmsm, winding, winding-factor, cogging, open-source, tool, bavaria-direct-winding-calculator]
 status: complete
-updated: 2026-07-25
+updated: 2026-12-09
 related:
   - ../overview/motor-design-workflow.md
   - ../comparisons/open-source-torque-motor-em-design.md
@@ -17,6 +17,8 @@ related:
 sources:
   - ../../sources/repos/bavaria_direct_winding_calculator.md
 summary: "Bavaria Direct 绕组方案计算器（Bewicklungsrechner XL）：2005 行零依赖 JS，用槽电势星形法生成三相排布字符串，再对槽电流负荷做空间 DFT，一次算出全极数绕组系数谱、平衡性与齿槽 LCM，并 Canvas 画出绕线与接线图；站点已下线，本页详解其源码原理。"
+original:
+  - ../../sources/repos/bavaria_direct_winding_calculator.md
 ---
 
 # Bavaria Direct 绕组方案计算器（Bewicklungsrechner XL）
@@ -225,7 +227,35 @@ flowchart TD
 
 ---
 
+## 原文核对
+
+取回 RCGroups 存档的 standalone 版本。脚本头部保留 Felix Niessen 的版权和 GPL-3.0-or-later 声明。入口在 DOMContentLoaded 时创建计算表单，点击 Calculate 后把槽极数组或手输绕组送入计算，再画图并用离散傅里叶变换得到绕组系数。
+
+## 源码运行时序图
+
+图覆盖论坛存档的 standalone 包。默认入口按槽极数生成绕组，手输排布走 `mit_schema()` 后汇合到输出函数。
+
+> 源码（2026-12-09）见 [standalone 附件](https://www.rcgroups.com/forums/showatt.php?attachmentid=19819919&d=1769378759) 的 `winding_calc.shtml` 和 `bewicklungsrechner_xl_script.js`。
+
+```mermaid
+sequenceDiagram
+    participant B as 浏览器与表单
+    participant J as jsStart
+    participant C as berechnen 或 mit_schema
+    participant O as Schema_ausgeben
+    participant F as 绘图与绕组系数计算
+    B->>J: DOMContentLoaded 初始化 jsContainer
+    J-->>B: 建立槽极数表单与计算按钮
+    B->>C: 按当前输入模式点击 Calculate
+    C->>O: 传入槽极参数、排布和校核结果
+    O->>F: drawStator 绘制绕组图
+    O->>F: WF_FFT 求系数并生成谐波表
+    O-->>B: 展示排布、齿槽周期次数和计算结果
+```
+
 ## 工程实践
+
+复核槽极配比与线圈相序时保留设计输入和所用计算器版本。
 
 | 步骤 | 操作 | 得到什么 |
 |------|------|----------|

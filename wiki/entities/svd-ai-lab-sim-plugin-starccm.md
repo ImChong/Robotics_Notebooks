@@ -8,10 +8,12 @@ tags:
   - caa-cfd
   - mcp
 status: complete
-updated: 2026-10-07
+updated: 2026-12-09
 summary: "sim-plugin-starccm（svd-ai-lab/sim-plugin-starccm）是sim-cli 的 STAR-CCM+ 外置驱动，使用 Java StarMacro 通过 `starccm+ -batch` 执行"
 sources:
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
+  - ../../sources/repos/svd-ai-lab-sim-plugin-starccm.md
+original:
   - ../../sources/repos/svd-ai-lab-sim-plugin-starccm.md
 ---
 
@@ -50,7 +52,19 @@ flowchart LR
 
 **仓库映射说明：** 文章未给出该项目完整的 owner/repository URL；此处按文章中的项目名/描述与公开 GitHub 仓库匹配。引用时请以本页链接的仓库 README 为准。
 
+## 原文核对
+
+官方仓与原始 README 无法访问。归档中的历史摘要仍可导航。
+
+## 源码运行时序图
+
+**待核对**。原仓和 README 入口已失效，现有归档保留历史摘要。未取得核验仿真插件操作链的第一手材料。
+
+> 核对依据（2026-12-09）：<https://github.com/svd-ai-lab/sim-plugin-starccm>、<https://github.com/svd-ai-lab/sim-plugin-starccm/blob/main/README.md>。
+
 ## 工程实践
+
+按原始工况、求解器版本和输出口径检查后续可用的实现。
 
 1. 从目标问题识别所需的 Skill、MCP、CLI 或软件接口，不把指导文件当成求解器。
 2. 依照仓库 README 检查安装前提、软件/许可证、输入文件和输出证据。

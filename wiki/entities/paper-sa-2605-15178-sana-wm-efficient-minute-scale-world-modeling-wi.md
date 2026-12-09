@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-09
 arxiv: "2605.15178"
 venue: "arXiv 2025"
 summary: "Efficient minute-scale world modeling with hybrid linear diffusion transformer."
@@ -17,11 +17,16 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2605_15178_sana-wm-efficient-minute-scale-world-mod.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+  - ../../sources/papers/sa-2605-15178-sana-wm-efficient-minute-scale-world-modeling-wi_arxiv_2605_15178.md
+  - ../../sources/repos/sana-robot.md
+  - ../../sources/sites/sa-2605-15178-sana-wm-efficient-minute-scale-world-modeling-wi-project.md
+original:
+  - ../../sources/papers/sa-2605-15178-sana-wm-efficient-minute-scale-world-modeling-wi_arxiv_2605_15178.md
 ---
 
 # SANA-WM
 
-**SANA-WM: Efficient Minute-Scale World Modeling with Hybrid Linear Diffusion Transformer** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 151/571** 篇，分组 **47 General Foundation World Models**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+**SANA-WM: Efficient Minute-Scale World Modeling with Hybrid Linear Diffusion Transformer** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 151/571** 篇，分组 **47 General Foundation World Models**。
 
 ## 一句话定义
 
@@ -70,36 +75,58 @@ flowchart TD
 
 ## 核心机制（归纳）
 
-### 策展导读要点
-
-Efficient minute-scale world modeling with hybrid linear diffusion transformer.
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
+SANA-WM 用混合 GDN 与稀疏分布的标准注意力生成分钟视频，结合两种频率的相机条件和可选细化。
 
 ## 评测与指标
 
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://arxiv.org/abs/2605.15178) 为准。
-- 横向对照请回到 [技术地图](../overview/sun-awesome-wm-technology-map.md) 同分组条目。
+LTX2 压缩后用 15 层逐帧 GDN 和 5 层 softmax。UCPE 在潜帧级跟随相机，Plücker 逐原始帧补足 VAE 的 8 帧步幅。表 2 的难路径旋转误差由 10.02° 经 refiner 降至 8.34°，占用从 51.1 GB 升至 74.7 GB。
 
 ## 与其他工作对比
 
-- 本页 **不做** 与具体基线的逐项数值对比；同分组的横向对照请回到 [技术地图](../overview/sun-awesome-wm-technology-map.md) 的 **47 General Foundation World Models** 分组逐条展开。
-- 如果站内已经有这篇的深读页（含机构、实验表与源码运行时序图），请以那一页为准；本页只保留清单要点。
-- 与清单内相邻条目孰优孰劣，本页不下结论：Awesome Highlights 可能滞后于论文最新版本，差异应以各自原文的问题设定与评测口径为准。
+同分组的项目索引见[技术地图](../overview/sun-awesome-wm-technology-map.md)。对照实验时保留各原文的任务、输入和评分口径。
 
 ## 结论
 
-**这一页能给你的是「SANA-WM」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
+相机跟随、重访稳定度和生成成本取决于使用的推理变体。
 
-- 可确证的只有清单坐标：分组 **47 General Foundation World Models**，以及 Highlights 点出的问题设定；本页不自行推导新结论。
-- 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
-- 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
+- 按双向、分块因果和蒸馏模式分别记录结果。
+- 把去噪时间与 VAE 解码时间分开。
+- 使用已对齐的位姿误差与回访指标验收。
 
-## 常见误区
+## 原文核对
 
-1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
-2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+通读第 1–6 节、图 2–7、表 1–4 与附录 A–G，含长视频 refiner、位姿标注、量化与评测协议。
+
+[论文 PDF](https://arxiv.org/pdf/2605.15178v1) · [原文归档](../../sources/papers/sa-2605-15178-sana-wm-efficient-minute-scale-world-modeling-wi_arxiv_2605_15178.md)
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant S as run_sana_wm.sh
+  participant E as inference_sana_wm.py
+  participant P as SANA-WM pipeline
+  participant M as Stage 1 与 refiner
+  participant O as 视频输出
+  S->>E: 传入首帧、提示、相机轨迹与检查点
+  E->>P: 准备裁剪图像和相机内外参
+  P->>M: 以射线条件采样视频潜变量
+  M->>P: 返回经过可选细化的潜变量及解码结果
+  E->>O: 写入生成视频
+```
+
+图覆盖 SANA-WM 相机控制离线推理。仓库另有流式脚本，输出节奏与本路径应分别测试。
+
+> 核对依据（2026-12-09）：[`NVlabs/Sana@f348d414`](https://github.com/NVlabs/Sana/tree/f348d414272a80c3786f8236a7e7098d69dfe404) · [`docs/sana_wm.md`](https://github.com/NVlabs/Sana/blob/f348d414272a80c3786f8236a7e7098d69dfe404/docs/sana_wm.md)、[`inference_video_scripts/wm/run_sana_wm.sh`](https://github.com/NVlabs/Sana/blob/f348d414272a80c3786f8236a7e7098d69dfe404/inference_video_scripts/wm/run_sana_wm.sh)、[`inference_video_scripts/wm/inference_sana_wm.py`](https://github.com/NVlabs/Sana/blob/f348d414272a80c3786f8236a7e7098d69dfe404/inference_video_scripts/wm/inference_sana_wm.py)。
+
+## 工程实践
+
+图 7 的 RTX 5090 NVFP4 约 34 秒对应蒸馏 DiT 去噪，另有 VAE 解码。附录 D 的位姿经 Pi3X 和 Sim(3) 对齐，回访分数单列。长序列缺显式 3D 记忆，动态场景仍可能漂移。
+
+## 常见误区与局限
+
+缺乏显式三维场景记忆。动态场景、稀有视角及更长序列可能出现漂移。
 
 ## 关联页面
 
@@ -109,6 +136,9 @@ Efficient minute-scale world modeling with hybrid linear diffusion transformer.
 
 ## 参考来源
 
+- [原文归档](../../sources/papers/sa-2605-15178-sana-wm-efficient-minute-scale-world-modeling-wi_arxiv_2605_15178.md)
+- [官方源码及版本](../../sources/repos/sana-robot.md)
+- [官方项目页核对](../../sources/sites/sa-2605-15178-sana-wm-efficient-minute-scale-world-modeling-wi-project.md)
 - [`sources/papers/sun_awesome_wm_2605_15178_sana-wm-efficient-minute-scale-world-mod.md`](../../sources/papers/sun_awesome_wm_2605_15178_sana-wm-efficient-minute-scale-world-mod.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_wm_catalog.md`](../../sources/papers/sun_awesome_wm_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-models.md`](../../sources/repos/awesome-world-models.md)

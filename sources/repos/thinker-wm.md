@@ -31,3 +31,10 @@ README 还提供命令行 / Python 推理入口和示例，要求 Python 3.10+�
 - README 的 “HuggingFace Download” 小节仍保留 `<your-org>/thinkerwm` 占位说明，代码示例也未替换成用户提供的模型仓库地址。故将模型仓库单独归档；实际文件、可下载性与版本应以 Hugging Face 当前页面为准。
 - README 标题使用 “Shared Multimodal Backbone”，arXiv 题名为 “Shared Multimodal Representations”；README 内引用块还留有旧 eprint `2607.15330`。论文标识以 arXiv:2610.18447 为准。
 - README 概述称预训练数据含 20K 小时第一视角数据和 10K 小时机器人数据，并提到约 4K 小时深度监督；论文摘要另报告约 1K 小时仿真数据。论文数值以论文归档为准。
+
+## Thinker-WM：共享多模态表征的具身统一世界模型 的运行入口核对
+
+- **提交及入口：** [`UBTECH-Robot/Thinker-WM@44cdb519`](https://github.com/UBTECH-Robot/Thinker-WM/tree/44cdb519d73c16bb63738e5dd66f84ede21dae12) · [`README.md`](https://github.com/UBTECH-Robot/Thinker-WM/blob/44cdb519d73c16bb63738e5dd66f84ede21dae12/README.md)、[`examples/run_example.sh`](https://github.com/UBTECH-Robot/Thinker-WM/blob/44cdb519d73c16bb63738e5dd66f84ede21dae12/examples/run_example.sh)、[`main.py`](https://github.com/UBTECH-Robot/Thinker-WM/blob/44cdb519d73c16bb63738e5dd66f84ede21dae12/main.py)、[`thinkerwm/thinker_wm/infer.py`](https://github.com/UBTECH-Robot/Thinker-WM/blob/44cdb519d73c16bb63738e5dd66f84ede21dae12/thinkerwm/thinker_wm/infer.py)
+- **核对结果：** 公开 CLI 支持 WM、VLA 与 WAM 等推理模式，根据机器人维度映射输出原生动作。
+- **对应条目：** [Thinker-WM：共享多模态表征的具身统一世界模型](../../wiki/entities/paper-thinker-wm-unified-world-model.md)
+- **原文：** [项目原文](../papers/thinker-wm-unified-world-model_arxiv_2610_18447.md)

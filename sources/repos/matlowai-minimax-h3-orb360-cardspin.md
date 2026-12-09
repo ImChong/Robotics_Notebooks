@@ -12,6 +12,10 @@
 - **开放核查：** **部分开放** — LoRA 权重、模型卡、提示词与生成示例可获取；模型卡公开训练配置，但没有提供其训练数据集或完整训练代码仓库。
 - **一句话说明：** 发布者提供 rank-32 的 MiniMax-H3 Ref2VA 适配器：纯 ORB360 step 1500 面向清晰顺时针环绕；CardSpin v1/v2 额外训练卡片式旋转效果，模型卡的对比显示 CardSpin 会损失细节。
 
+- **通读：** 已完成
+
+- **核对范围：** 通读作者 Hugging Face 模型卡的权重比较、用法、训练、局限及许可
+
 ## 版本与用途
 
 | 文件 | 用途 | 模型卡说明 |
@@ -40,3 +44,8 @@
 - [模型卡与文件](https://huggingface.co/MATLOWAI/MiniMax-H3-ORB360-CardSpin)
 - [模型文件列表](https://huggingface.co/MATLOWAI/MiniMax-H3-ORB360-CardSpin/tree/main)
 - [MiniMax H3 官方基座模型卡](https://huggingface.co/MiniMaxAI/MiniMax-H3)
+
+## MiniMax-H3 ORB360 + CardSpin 的一手资料复核
+
+- 同图同种子环绕对照中，step 1500 的 Laplacian 方差为 56.1，两版 CardSpin 为 19.8 与 20.7。作者还指出真照片的镜头高度提示未稳定生效。
+- 对应条目：[MiniMax-H3 ORB360 + CardSpin](../../wiki/entities/minimax-h3-orb360-cardspin.md)

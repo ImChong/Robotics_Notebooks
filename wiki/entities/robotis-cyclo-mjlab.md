@@ -2,7 +2,7 @@
 type: entity
 tags: [robotis, cyclo, mjlab, mujoco, reinforcement-learning, imitation-learning, humanoid, k1, sim2real, physical-ai, open-source]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-09
 summary: "ROBOTIS cyclo_mjlab：基于 mjlab + MuJoCo 3.5 的 AI Sapiens K1 人形 RL/模仿学习仓，含 Velocity 与 Dance Mimic 任务，训练写 sim2real.yaml、play 导出 ONNX/PT；与 Isaac 路径 cyclo_lab 并列。"
 related:
   - ./robotis.md
@@ -17,6 +17,8 @@ related:
 sources:
   - ../../sources/repos/cyclo_mjlab.md
   - ../../sources/repos/robotis-git.md
+original:
+  - ../../sources/repos/cyclo_mjlab.md
 ---
 
 # cyclo_mjlab（ROBOTIS）
@@ -67,7 +69,37 @@ flowchart LR
 | **版本钉** | MJLab **1.2.0**、MuJoCo **3.5.0**、Python **3.11**（README IMPORTANT 块） |
 | **环境** | 推荐 Docker；预装 MuJoCo 与 GPU 配置 |
 
+## 原文核对
+
+当前 README 使用 Python 3.12、MJLab 1.6.1、MuJoCo 3.11.0。Velocity 与 Mimic 训练时写 sim2real 配置，回放时可导出 ONNX 和 PT。SuperMimic 的本地推理 bundle 与 PPO 检查点不同。
+
+[官方资料核对与版本](../../sources/repos/cyclo_mjlab.md)
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant E as train.py
+  participant C as route_command
+  participant M as ManagerBasedRlEnv
+  participant R as RSL-RL runner
+  participant O as 运行目录
+  E->>C: 解析 Cyclo 任务和算法参数
+  C->>E: 返回该任务的训练配置
+  E->>M: 构建环境并包装动作接口
+  E->>R: 传入环境、算法配置和日志路径
+  R->>M: 在并行环境采样经验
+  R->>O: learn 更新策略并写训练产物
+```
+
+图覆盖 Velocity 的 PPO 训练。任务命名前缀决定路由，SuperMimic 等分支有各自配置。
+
+> 核对依据（2026-12-09）：[`ROBOTIS-GIT/cyclo_mjlab@29bdd971`](https://github.com/ROBOTIS-GIT/cyclo_mjlab/tree/29bdd9715bb47e1eec538a37de88491a4ee1b42e) · [`README.md`](https://github.com/ROBOTIS-GIT/cyclo_mjlab/blob/29bdd9715bb47e1eec538a37de88491a4ee1b42e/README.md)、[`scripts/reinforcement_learning/cli.py`](https://github.com/ROBOTIS-GIT/cyclo_mjlab/blob/29bdd9715bb47e1eec538a37de88491a4ee1b42e/scripts/reinforcement_learning/cli.py)、[`scripts/reinforcement_learning/train.py`](https://github.com/ROBOTIS-GIT/cyclo_mjlab/blob/29bdd9715bb47e1eec538a37de88491a4ee1b42e/scripts/reinforcement_learning/train.py)。
+
 ## 工程实践
+
+锁定运行时、机器人版本、环境 ID 与轨迹采样率，分别验收训练产物、仿真回放及部署配置。
 
 | 维度 | 记录 |
 |------|------|

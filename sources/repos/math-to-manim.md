@@ -10,6 +10,10 @@
 - **开放状态：** 已开源；官方 GitHub 仓库公开包含源码与安装说明，许可证为 MIT。该仓库 README 是主要项目说明与安装入口。
 - **沉淀到 wiki：** 是 → [Math To Manim 实体页](../../wiki/entities/math-to-manim.md)；底层渲染引擎见 [Manim](../../wiki/entities/manim.md)。
 
+- **通读：** 已完成
+
+- **核对范围：** 核对 HarleyCoops/Math-To-Manim 固定提交 67c3b4e3 的 README、ASTRA 指南、包入口与 CLI 关键路径
+
 ## 仓库概况（2026-10-11 README / pyproject.toml）
 
 | 字段 | 值 |
@@ -57,3 +61,14 @@
 - 项目配置 / Python 版本 / 许可证：<https://github.com/HarleyCoops/Math-To-Manim/blob/main/pyproject.toml>、<https://github.com/HarleyCoops/Math-To-Manim/blob/main/LICENSE>
 - Astra 管线说明：<https://github.com/HarleyCoops/Math-To-Manim/blob/main/docs/ASTRA_PIPELINE.md>
 - Manim 安装指南：<https://docs.manim.community/en/stable/installation/uv.html>
+
+## Math To Manim 的一手资料复核
+
+- 包内 m2m 指向 astra.cli。run 进入 Pipeline，使用已保存的代码时可运行 render-existing，避免重复调用模型。
+- 对应条目：[Math To Manim](../../wiki/entities/math-to-manim.md)
+
+## Math To Manim 的运行入口核对
+
+- **提交及入口：** [`HarleyCoops/Math-To-Manim@67c3b4e3`](https://github.com/HarleyCoops/Math-To-Manim/tree/67c3b4e32994394b131af787bf2c7e4f41631d92) · [`README.md`](https://github.com/HarleyCoops/Math-To-Manim/blob/67c3b4e32994394b131af787bf2c7e4f41631d92/README.md)、[`pyproject.toml`](https://github.com/HarleyCoops/Math-To-Manim/blob/67c3b4e32994394b131af787bf2c7e4f41631d92/pyproject.toml)、[`src/astra/cli.py`](https://github.com/HarleyCoops/Math-To-Manim/blob/67c3b4e32994394b131af787bf2c7e4f41631d92/src/astra/cli.py)、[`docs/ASTRA_PIPELINE.md`](https://github.com/HarleyCoops/Math-To-Manim/blob/67c3b4e32994394b131af787bf2c7e4f41631d92/docs/ASTRA_PIPELINE.md)
+- **核对结果：** 图覆盖包内 m2m 指向的 ASTRA CLI。已有源码时可通过 render-existing 走本地渲染路径。
+- **对应条目：** [Math To Manim](../../wiki/entities/math-to-manim.md)
