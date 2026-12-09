@@ -213,6 +213,7 @@ flowchart LR
 - [Agent-first 软件工厂与 Harness Engineering](../wiki/concepts/agentic-software-factory-harness.md) — 梳理任务→CI→评审→预览 QA→回滚闭环及其向机器人栈迁移的可验证条件
 - [MetaRSI-v1 / RSI-Harness](../wiki/entities/paper-metarsi-v1.md) — Data / Harness / Model 三算子与两轴优化器，无外部 teacher 验证；Harness-RSI 官方实现为 RSI-Harness（Genome 配置层 + GEE）
 - [HarnessBank](../wiki/entities/paper-harnessbank.md) — 冻结模型下的语义归档与门控式 harness 自进化
+- [Robota-RSI](../wiki/entities/paper-robota-rsi.md) — 共享工具先预训练再整合为技能；看直接复用、按任务后训练与真机演示的证据差异。
 - [SoL-Pi](../wiki/entities/sol-pi.md) — auto-research 环筛效率扩展；先把 harness 做省再谈 scale
 - [RoboEvo²](../wiki/entities/paper-roboevo2-2611-34675.md) — 一起演化上层训练与执行 harness 和下层策略，作为只改提示或仅写入记忆的对照。
 - [Agnes Harness 系统与 RSI 技术报告](../wiki/entities/paper-agnes-harness-rsi-technical-report.md) — 账本主权、双系统及仅配置级 Playbook RSI；sealed twin-simulation 和人工门控，不可当真机证据。
