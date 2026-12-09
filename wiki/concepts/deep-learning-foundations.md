@@ -3,7 +3,7 @@ type: concept
 status: complete
 summary: "深度学习基础是现代机器人感知、控制与生成式策略的函数逼近底座，涵盖神经网络表示、优化训练和泛化机制。"
 description: 深度学习的基础理论体系，涵盖了从监督学习、神经网络架构到优化算法与泛化理论的核心概念。
-updated: 2026-11-22
+updated: 2026-12-09
 related:
   - ../entities/embodied-interview-qa.md
   - ../entities/accumulatemore-cv.md
@@ -20,6 +20,7 @@ related:
   - ../comparisons/deep-learning-optimizers.md
   - ../entities/paper-resnet-deep-residual-learning.md
   - ../entities/paper-effective-degree.md
+  - ../entities/paper-scale-sensitive-shattering.md
   - ../entities/llms-from-scratch-raschka.md
   - ../entities/andrej-karpathy.md
 sources:
@@ -119,6 +120,7 @@ flowchart LR
 - [目标检测（方法）](../methods/object-detection.md)
 - [ResNet（论文实体）](../entities/paper-resnet-deep-residual-learning.md)
 - [Effective Degree（论文实体）](../entities/paper-effective-degree.md) — 多项式代理量化简洁性与可微正则
+- [尺度敏感打散（论文实体）](../entities/paper-scale-sensitive-shattering.md) — 有界实值函数类的一致收敛、不可知学习与弱评估边界
 - [强化学习基础](../methods/reinforcement-learning.md)
 - [生成式模型基础](../formalizations/generative-foundations.md)
 - [Sim2Real](../concepts/sim2real.md)
