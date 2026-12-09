@@ -18,6 +18,8 @@ sources:
   - ../../sources/repos/foundationgeo.md
   - ../../sources/sites/foundationgeo-project.md
 related:
+  - ../methods/visual-3d-reconstruction.md
+  - ../methods/robot-visual-perception.md
   - ./paper-moge-4d.md
   - ./paper-rcl-2508-10104-dinov3.md
   - ../../roadmap/depth-real2sim.md
@@ -100,7 +102,7 @@ sequenceDiagram
 - **复现先钉配置。** 作者发布 MIT 训推和评测代码、v1/v1.1 权重入口。仓库不附全部原始训练数据；当前评测 adapter 未把 `--resolution_level` 传给模型，默认走 9。比较不同 token 数使用显式 `--num_tokens` 并回查实际配置。
 - **看清尺度对齐。** 报绝对米制指标时不做拟合真值后的缩放或平移。原有 eval 会分别输出米制与 affine-aligned 项，不可取更好看的字段代替。
 
-## 评测与局限
+## 评测对比与局限
 
 | 原文口径 | 结果与边界 |
 |---|---|
@@ -121,6 +123,8 @@ FoundationGeo 最有用的区分是把方向错与距离错拆开，再用有对
 
 ## 关联页面
 
+- [视觉三维重建流程](../methods/visual-3d-reconstruction.md)：把单目米制点图作为几何输入；跨帧对齐和融合仍属于下游流程。
+- [机器人视觉感知流程](../methods/robot-visual-perception.md)：把相机坐标下的点图接入机器人时，仍需核对相机到任务坐标系的变换、时间戳和有效性。
 - [MoGe-4D](./paper-moge-4d.md)：从单帧米制几何拓展到视频中的几何与运动，不使用同一评测口径。
 - [DINOv3](./paper-rcl-2508-10104-dinov3.md)：稠密视觉特征骨干来源。
 - [Real2Sim 纵深路线](../../roadmap/depth-real2sim.md)：场景几何和资产验收的不同位置。
