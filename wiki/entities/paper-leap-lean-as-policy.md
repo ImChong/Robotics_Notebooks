@@ -7,7 +7,7 @@ code: https://github.com/WeichenFan/LEAP
 code_scope: "官方占位仓，截至 2026-12-01 仅 README 和演示资产，无可运行实现或代码许可证。"
 tags: [paper, ntu, manipulation, planning, safety, benchmark]
 status: complete
-updated: 2026-12-01
+updated: 2026-12-09
 summary: "LEAP 用 Lean 4 动作族描述机器人操作任务的硬约束与不确定性，再优化选解并在执行前核验；证书只覆盖形式化模型和明确检查的点。"
 original:
   - ../../sources/papers/leap_lean_as_policy_arxiv_2611_36564.md
@@ -47,6 +47,8 @@ LEAP 让南洋理工大学 S-Lab 的机器人智能体先写 Lean 4 约束来定
 在[机器人操作](../tasks/manipulation.md)中，抓住杯耳还是杯身可以是偏好，但完成抬杯、满足夹持摩擦和关节限位是硬条件。把二者分开，其他来源的候选（示教、学习策略、数值规划器）也可以用同一个规格筛选。与[智能体规划反馈闭环](../methods/agent-planning-feedback.md)互补：失败理由可以在动作执行前由具体约束返回。
 
 ## 核心原理与方法
+
+这里的 [Lean 4](./lean4.md) 是规格与可选证据的基础工具，不负责求解器搜索效率或实机控制；检查的对象必须是同一份动作及其约束。
 
 1. **观测：** 视觉深度、分割和机器人状态形成带出处、单位和范围的信念；没有观测到的量不填成确定值。形式化阶段将信念与机体模型写入 Lean。
 2. **写规格：** 在 `Feasible.ActionRegion` 中把目标、物理关系和机体约束列为硬条件；速度、间隙等偏好放到目标函数。对容许场景和执行误差都成立的候选，才进入鲁棒可行集。

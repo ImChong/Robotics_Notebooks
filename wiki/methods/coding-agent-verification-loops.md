@@ -8,7 +8,7 @@ tags:
   - testing
   - human-in-the-loop
 status: complete
-updated: 2026-12-01
+updated: 2026-12-09
 summary: "Coding Agent 验证闭环将 E2E、属性测试、差分测试和独立评审组成有证据的交付门禁；强调在真实系统运行、按 diff 触发可靠性检查、隔离审查规则，并用事故反例持续校准验证器。"
 related:
   - ../entities/paper-bennufork.md
@@ -57,6 +57,8 @@ Addy Osmani 在 [Claude Code 团队验证实践（2026-11-16）](../../sources/b
 [Lauren Tan 的 Coding Agent 信任金字塔](../concepts/agentic-coding-trust-pyramid.md)（AI Engineer CODE 2026）把本页的“验证”放入更完整的链路：先通过良好 API、架构边界和 lint 消除重复错误，再让 agent 在真实应用中运行验证，最后扩展自动合并与软件工厂。演讲中个人约 3,000、团队约 11,000 个生产 PR 及约 0.5% 回滚率均是团队自述，不应替代本仓库的实际质量指标。
 
 ## 核心原理
+
+对于能精确定义的模块，可用 [Lean 4](../entities/lean4.md) 增加内核核验的证明证据；[2021 系统论文](../entities/paper-lean4-system-description.md)中的布尔表达式化简说明了语义保持证明如何补充样例测试，而 E2E 仍负责核对现实系统行为。
 
 ### 三种互补的验证方式
 
