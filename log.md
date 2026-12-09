@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-09] ingest | 收录智元 BEE：逐维干预计量、真机后训练与产线证据边界
+
 ## [2026-12-09] ingest | 核对约束控制技术地图的 11 篇原文与关联节点
 
 ## [2026-12-09] ingest | 更新 FAST-LIVO-RS 代码发布状态与 SeeingTouch 齿轮实验口径
