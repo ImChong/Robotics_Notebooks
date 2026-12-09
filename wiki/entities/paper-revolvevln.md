@@ -4,7 +4,7 @@ title: "RevolveVLN: Evolving Egocentric Memory towards Spatial Intelligence in V
 tags: [paper, vln, navigation, spatial-memory, streaming, casia, hkust, hkust-gz]
 institutions: [casia, hkust, hkust-gz]
 status: complete
-updated: 2026-12-08
+updated: 2026-12-09
 project_id: revolvevln
 arxiv: "2611.35950"
 project: https://yilinj10.github.io/RevolveVLN/
@@ -83,6 +83,19 @@ flowchart LR
 | 再加 110 万训练样本 | 69.3 / 61.3 | 70.0 / 72.9 | 33.7% |
 
 表 1–2：R2R-CE/RxR-CE 为验证集未见场景结果。扩展版的 RxR-CE 成功率低于 LightNav-0 的 73.6%，但 nDTW 高 5.5 点；NavSpace 宏平均 SR 33.7% 高于 GPT-6.1-sol (high) 的 30.8%，精确移动分项却只有 12.9%，低于其 43.8%。表 3 中去掉 Reinforce，R2R-CE SR 从 64.22% 降到 42.79%；这是论文消融，不是独立复测。
+
+## 与其他工作的对比
+
+- **对比榜单基线：** 扩展训练后在 RxR-CE 的 SR（70.0%）低于 LightNav-0（73.6%），但路径一致性 nDTW 高 5.5 点；在 NavSpace 零样本宏平均 SR（33.7%）高于 GPT-6.1-sol (high)（30.8%），但精确移动分项（12.9% vs 43.8%）明显偏弱。
+- **对比 [StreamVLN](./paper-rcl-2507-05240-streamvln-streaming-vision-and-language-navigati.md)、[EmbodiedBrain](./paper-embodiedbrain.md) 与 [NavGPT-3](./paper-navgpt-3.md)：** 相比直接拼接视频历史或采用俯视空间记忆/分层导航框架，RevolveVLN 通过 R³ 在当前相机坐标系下实时重算历史三维点与相对位姿，并在 Qwen3-VL 早期层融合几何。
+
+## 结论
+
+**RevolveVLN 验证了在单目 RGB 连续导航中按当前相机视角实时刷新历史三维几何，比单纯堆叠跨视角历史图像更能支撑空间推理，但精确距离与转角控制仍是明显短板。**
+
+- 早期几何融合有效且不可或缺：消融显示去掉 Reinforce 会使 R2R-CE 成功率从 64.22% 骤降至 42.79%。
+- 宏平均提升不代表细粒度控制达标：NavSpace 精确移动分项仅 12.9%，附录亦记录了明确距离/转角指令偏航的失败案例。
+- 真机与仿真接口差异较大：仿真执行 4 步离散动作块，真机仍依赖远端 RTX 5090 D v2 推理与板载里程计/Hermite 曲线/Nav2 跟踪；策略训练、评测与权重目前均待发布。
 
 ## 工程实践
 

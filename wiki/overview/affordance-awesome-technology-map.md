@@ -2,7 +2,7 @@
 type: overview
 tags: [overview, curated-index, awesome-affordance-learning, affordance-learning, technology-map]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-09
 summary: "Awesome-Affordance-Learning 技术地图：清单中 206 篇去重论文逐条对应站内一页，按感知 / 推理 / 动作 / 数据集 / 综述分组。"
 related:
   - ../entities/paper-affordance-learning-embodied-ai-survey.md

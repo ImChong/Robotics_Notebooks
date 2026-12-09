@@ -643,6 +643,11 @@ MISSING_CONCEPT_STOPWORDS: set[str] = {
     # simple：多义英文形容词/地形难度档位/基准子集名（E-SDS 3–5 cm 起伏地形 **Simple**、
     # 任务难度 `Simple` 等），与 full/real/base 同类描述性/档位 token。
     "simple",
+    # viewer：通用 UI/CLI 查看器或子命令 token（`.ua/` dashboard **viewer**、dm_control
+    # 交互式 `viewer`、LEGO `viewer`、MJWarp `viewer` extra）；各自独立硬件/工具查看器
+    # 已由 entities/robot-viewer.md、aholo-viewer.md、cn-os-xense-mcap-viewer.md 等承载，
+    # 裸 viewer 非单一机器人概念/机制。
+    "viewer",
 }
 
 # 高频术语但「已在 entities/ 或非同名 stem 的 methods 页有恰当归属」，
@@ -1251,6 +1256,10 @@ MISSING_CONCEPT_COVERED_ELSEWHERE: set[str] = {
     # bpy：Blender 内置 Python API 模块名，已由 entities/blender.md 覆盖（与
     # computegeneralizedgravity / onpolicyrunner / transformers 同类软件 API token）。
     "bpy",
+    # mjmodel：MuJoCo MJCF 编译产物结构体 `mjModel`，已由 entities/mujoco.md、
+    # concepts/mjcf.md 与 entities/mujoco-mjx.md / mujoco-warp.md 覆盖（与 qpos /
+    # onpolicyrunner 同类代码数据结构 token，不单建概念页）。
+    "mjmodel",
 }
 
 # 仅用于信息提示、不计入 lint 失败总数的检查 key
