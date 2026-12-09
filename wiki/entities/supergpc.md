@@ -5,7 +5,7 @@ project: https://www.dollhouserobots.com/posts/super-gpc
 code: https://github.com/DollhouseRobotics/super-gpc
 tags: [humanoid, motion-tracking, model-based-rl, behavioral-foundation-model, sim2real]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-09
 summary: Dollhouse Robotics 将 SuperMimic 式跟踪训练接入 GPC，在单张 RTX 5090 上约 29.7 小时完成 G1 跟踪器、动作先验和摇杆适配器，并展示同一先验上的真机任务混合。
 related:
   - ./paper-gpc-generative-pretrained-controllers.md
@@ -65,7 +65,11 @@ flowchart LR
 | 摇杆 CoLA | 6.1 h，1× RTX 5090 | 46 min |
 | 合计 | 约 203 h（8.5 天） | 约 29.7 h |
 
-整体约 6.8× 是作者两套流水线的**墙钟时间**之比；Stage 2 的约 21× 是 GPU 小时之比，而非墙钟比（约 5.3×）。该对比训练到指标趋稳，排除停机空档，不是同数据、同硬件受控实验。模型卡报告跟踪器训练集成功率 99.8%、1,079 个窗口接触质量检查通过 94.3%，仅为仿真结果、没有留出划分。
+约 29.7 小时仅含跟踪器、先验和摇杆 CoLA，不含另训的躺倒 CoLA。整体约 6.8× 是作者两套流水线的**墙钟时间**之比；Stage 2 的约 21× 是 GPU 小时之比，而非墙钟比（约 5.3×）。该对比训练到指标趋稳，排除停机空档，不是同数据、同硬件受控实验。模型卡报告跟踪器训练集成功率 99.8%、1,079 个窗口接触质量检查通过 94.3%，仅为仿真结果、没有留出划分。
+
+## 数据清洗与复现边界
+
+作者公开了 [BONES-SEED 排除清单](https://github.com/DollhouseRobotics/super-gpc/blob/b5639f06e44ec644f916af02b3211f8a8eb9b5b6/docs/removed-shaking-motions.csv)。复计 173 条，其中 26 条因抽搐、147 条因抖动被移除；含 84 条镜像变体，表内总时长约 17.5 分钟。维护方称这些片段原本就不在公开 25-DoF 检查点的训练清单。记录的是动作筛选规则，不是新一轮训练结果，也不提供完整语料。
 
 ## 工程实践：源码运行时序图
 
