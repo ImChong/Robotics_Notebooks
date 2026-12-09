@@ -403,6 +403,8 @@ flowchart TB
 
 **文献实例（双 DiT 实时闭环 · 人形 loco-manip）**：[MotionWAM](../entities/paper-motionwam-humanoid-loco-manipulation-wam.md) 以 **Cosmos-Predict2.5 系 Video DiT** 在 **固定 flow 步单次前向** 的隐状态条件 **Motion DiT**，在 **SONIC 统一全身 motion token** 上联合预测行走、躯干、身高、足端交互与双手操作；三阶段 **egocentric 视频 → 跨具身动作 → 全身遥操作** 微调，在 **宇树 G1** 九项真机任务上相对同演示微调的 VLA 基线 **整体成功率 +32% 绝对值**，并报告 **任务驱动足部行为**（arXiv:2606.09215，Mondo Robotics / HKUST）。
 
+**文献实例（混合路由与动作模式）**：[WE-Dream](../entities/paper-we-dream.md) 用人类视频潜动作预训练；训练保留视觉和动作去噪，部署只对动作去噪，仍从真实视觉更新缓存。
+
 **文献实例（场景与身体联合前瞻）**：[ζ0](../entities/paper-zeta0.md) 将未来视觉特征与实测关节轨迹共同编码，以教师和执行策略的动作响应监督因果预测。与联合生成像素不同，部署时只需每个动作块一次隐变量前瞻。
 
 **文献实例（滚动 joint denoise · replan 延迟）**：[Rolling-WAM](../entities/paper-rolling-wam.md) 在 **MoT video DiT + action Transformer** 上维护 **staggered-noise 滑动窗口**：每 replan **清 imminent action chunk**、远处 chunk **partial refine**，steady-state replan **215 ms**（RoboTwin 对照 **4.5×** Joint-WAM）；LIBERO **98.1%**、RoboTwin 2.0 **93.3%**、**G1 真机 85.0%**（arXiv:2609.30247，USC / TRI 等；**代码待发布**）。
