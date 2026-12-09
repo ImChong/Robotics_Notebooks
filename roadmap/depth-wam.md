@@ -207,6 +207,7 @@ flowchart LR
 - [MAWAM：多智能体联合世界–动作模型](../wiki/entities/paper-mawam-coordinated-manipulation.md) — **Stage 3 多机器人扩展**：共享跨智能体注意力联合生成各机器人私有未来视图与动作；分开核对角色归属、团队未来监督、四臂交接消融和推理时延。
 - [星海图 G0.7](../wiki/entities/paper-galaxea-g07.md) — **Stage 3 长上下文 Joint WAM**：联合训练、真实观测滑窗 KV、同检查点 Fast/IDM；用 BF16 同配置拆开推理路径和 FP8 优化收益。
 - [InternW0-Δ（Causal Imprint / 20K+ h 异构数据）](../wiki/entities/paper-internw0-delta.md) — Joint MoT（视频专家 + 动作专家），训练期 future-feature + Track4World 监督、部署期 action-only 去噪；代码与四类权重已公开，跨本体仍需 adapter 和 post-training。
+- [WE-Dream：潜动作预训练与路由注意力](../wiki/entities/paper-we-dream.md) — **Stage 3 人形 Joint WAM**：对比同检查点的联合和动作推理路径，以及动作流频率和服务端时延。
 - [Phoenix：学习场景结构表征的 Joint WAM](../wiki/entities/paper-phoenix-mwa.md) — **Stage 3 场景／外观分工**：双教师蒸馏、CS-VAE 因果压缩与 96 通道联合预测；对照固定 WAM 预训练状态的消融以及目标基准后训练。
 - [LDS：增强世界动作模型的指令跟随](../wiki/entities/paper-lds-wam-instruction-following.md) — **Stage 3 表征监督对照**：首帧反事实定位塑形中间 token，保留原生 FM 和部署接口；对照选对目标、物理完成与原任务保留。
 - [Dexmal DW05（OpenDW）](../wiki/entities/dexmal-dw05.md) — Wan 骨干 + MoT 三专家头联合视频/动作/价值的开源 Joint WAM，含训练/推理全栈与 RoboTwin 2.0 微调评测包
