@@ -11,4 +11,4 @@
 | Call for Contributors 与 FAQ | 仿真操作数据不限规模和模拟器，网页列举机器人类型而非公布资产清单；论文是协作计划的产出。 |
 | 贡献时间线与 Expression of Interest | 意向登记是当前阶段，后续预检、提交、核验与署名待公告；页面同时显示登录暂不可用。 |
 
-- **对 wiki 的映射：** [Open X-Simulation](../../wiki/entities/open-x-simulation.md)
+- **对 wiki 的映射：** [Open X-Simulation](../../wiki/entities/oxs-trajectory-collaboration.md)

@@ -2,7 +2,7 @@
 type: entity
 project_id: open-x-simulation
 project: https://open-x-simulation.com/
-status: active
+status: complete
 updated: 2026-12-09
 tags: [dataset, simulation, manipulation, robot-learning, cross-embodiment]
 summary: "Open X-Simulation 公开征集各实验室的机器人操作仿真轨迹，拟共同制定动作语义、成功标签和数据溯源的统一规范；尚未核实公开数据。"

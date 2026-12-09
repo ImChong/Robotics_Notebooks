@@ -76,7 +76,7 @@ flowchart LR
 
 ## 关联页面
 
-- [Open X-Simulation](../entities/open-x-simulation.md)：跨模拟器操作轨迹征集；重点看动作语义、成功标签和来源能否互通。
+- [Open X-Simulation](../entities/oxs-trajectory-collaboration.md)：跨模拟器操作轨迹征集；重点看动作语义、成功标签和来源能否互通。
 
 - [ReEnact](../entities/paper-reenact.md)：把人类视频转成任务规范，分开验证语义、物理与标签，再扩增多视角数据。
 - [ESpaDa](../entities/espada.md)：区分单帧空间标注、人工审核与机器人动作监督。

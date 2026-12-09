@@ -177,7 +177,7 @@ flowchart LR
 
 ### 推荐读什么
 - [Open X-Embodiment](../wiki/concepts/open-x-embodiment.md) 与 [OXE / RT-X 详情页](../wiki/entities/paper-open-x-embodiment.md) — 跨具身聚合的边界与正迁移证据链
-- [Open X-Simulation](../wiki/entities/open-x-simulation.md) — 跨实验室仿真轨迹的统一规范仍在共建；与 OXE 的已发布真机数据分开看。
+- [Open X-Simulation](../wiki/entities/oxs-trajectory-collaboration.md) — 跨实验室仿真轨迹的统一规范仍在共建；与 OXE 的已发布真机数据分开看。
 - [LeRobot（Hugging Face）](../wiki/entities/lerobot.md) — 采集–训练–评测–部署同框的数据抽象
 - [机器人操作数据集与基准选型](../wiki/comparisons/robot-manipulation-data-benchmark-selection.md) — 分开比较训练数据与评测套件，并核对观测、动作接口和许可，补足下列人体参考动作数据的另一类用途
 - [人形参考运动与操作数据集选型](../wiki/comparisons/humanoid-reference-motion-datasets.md) — AMASS / LAFAN1 / OMOMO / PHUMA / Humanoid Everyday 的对照
