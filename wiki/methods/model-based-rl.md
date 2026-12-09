@@ -342,6 +342,8 @@ sequenceDiagram
 - **一步模型的长程问题**：见上文 Sutton「一步陷阱」。
 
 ## 关联页面
+
+- [ContactForge](../entities/paper-contactforge.md)：在共享的接触动力学模型内优化独立灵巧操作策略。
 - [MBPO](./mbpo.md) / [TD3](./td3.md) / [BPTT](../concepts/bptt.md) — senlanke 复习文章点名的独立详情节点
 
 ### 先读：定位与选型
