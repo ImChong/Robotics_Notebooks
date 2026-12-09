@@ -9,6 +9,7 @@ sources:
 original:
   - ../../sources/sites/methods-primary-visual-representation-learning-2026-11-26.md
 related:
+  - ../entities/paper-metric-similarity-analysis.md
   - ../concepts/vision-backbones.md
   - robot-visual-perception.md
   - visual-3d-reconstruction.md
@@ -60,6 +61,8 @@ flowchart LR
 公开基准上的冻结特征表现不保证在腕部相机、强反光、热成像或遮挡下可迁移；视觉相似度也不包含单位、尺度和坐标保证。
 
 ## 关联页面
+
+- [MSA：表征的内在几何相似度](../entities/paper-metric-similarity-analysis.md) · 在相同输入切片比较局部度量，补充激活点云相似度。
 
 - [视觉骨干网络](../concepts/vision-backbones.md)
 - [机器人视觉感知](robot-visual-perception.md)

@@ -10,6 +10,7 @@ sources:
 original:
   - ../../sources/sites/method-ai-benchmark-evaluation-primary-20261126.md
 related:
+  - ../entities/paper-acorn-targeted-review.md
   - ./embodied-agent-benchmarking.md
   - ../overview/hub-embodied-eval-benchmark.md
   - ../concepts/ai-agent-evaluation.md
@@ -67,6 +68,8 @@ flowchart LR
 训练集污染、任务覆盖偏窄和评分规则错位都可抬高分数。榜单值不是机器人部署验收；具身任务还需要控制相机、本体、动作接口和场景。
 
 ## 关联页面
+
+- [ACORN](../entities/paper-acorn-targeted-review.md)：用生态结论的一致度评估主动复核，而不是用逐条分类准确率代替下游推断。
 
 - [具身智能体评测](embodied-agent-benchmarking.md)
 - [具身评测与基准导航](../overview/hub-embodied-eval-benchmark.md)
