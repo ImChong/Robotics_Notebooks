@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-09] ingest | 收录 WE-Dream：潜动作预训练、混合路由与人形闭环证据
+
 ## [2026-12-09] ingest | 收录 NavRelay、DrakeWarp 与 ICF 原论文；补核 Fast-RUA 动作数据和新增权重。
 
 ## [2026-12-09] ingest | 收录 12 月 9 日机器人热榜十项：九篇论文和一个移动操作硬件项目，区分仿真、真机与发布证据。
