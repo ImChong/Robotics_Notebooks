@@ -388,6 +388,8 @@ flowchart TD
 
 ## 关联页面
 
+- [SParseToBody](../entities/paper-sparsetobody.md)：Agent 生成稀疏移动操作计划，冻结 WBC 通过四种机型的 MuJoCo 验证；真机只在后续计划。
+
 - [Ψ0.1](../entities/paper-psi-01.md)：短期视觉目标引导全身动作，区分五分钟例程的里程碑进度与无协助完成。
 
 - [Humanoid World](../entities/paper-humanoid-world.md)：按基础交互、灵巧操作与长程组合划分仿真和真机评测。
