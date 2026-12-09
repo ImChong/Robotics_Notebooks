@@ -4,6 +4,7 @@ tags: [recursive-self-improvement, ai-auto-research, llm-agents, governance, ant
 status: complete
 updated: 2026-12-03
 related:
+  - ../entities/paper-terminal-rsi.md
   - ../entities/openai-research-acceleration-jagged-frontier.md
   - ../../roadmap/depth-rsi.md
   - ../queries/rsi-four-tier-five-pushes.md
@@ -189,6 +190,8 @@ flowchart LR
 - **加速未覆盖部分更危险。** 代码变多而理解变少（文内员工引言）；真机上这会变成不可复现的危险策略。
 
 ## 关联页面
+
+- [Terminal-RSI](../entities/paper-terminal-rsi.md)：验证重跑轨迹写入 actor、继承 critic 后精炼策略；与只改 harness 的迭代分开。
 
 - [十篇 RSI 论文阅读索引](../overview/rsi-ten-papers-2026.md) — 横向核对科研执行、程序进化、元级改进、技能记忆和外推验证。
 
