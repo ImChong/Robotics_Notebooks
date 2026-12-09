@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-09] ingest | 收录 Robota-RSI 共享框架预训练、整合与目标后训练
+
 ## [2026-12-09] ingest | 收录 Open X-Simulation 仿真轨迹协作征集
 
 ## [2026-12-09] ingest | 收录 LuBan、独立运控项目、SAM1K 与 CIO-LIO，更新 RoboMo 和 Atlas 原文
