@@ -10,6 +10,8 @@
 - **入库日期：** 2026-08-22
 - **抓取方式：** [Agent Reach](https://github.com/Panniantong/Agent-Reach) v1.5.0 + `wechat-article-for-ai`（Camoufox）；`--no-images`；Jina Reader 对该链接触发微信 CAPTCHA，未采用
 - **原始抓取落盘：** [`sources/raw/wechat_embodied_station_video_contact_control_10_papers_2026-08-22.md`](../raw/wechat_embodied_station_video_contact_control_10_papers_2026-08-22.md)
+- **核对范围：** 原始抓取归档的可读文本，从导语、速览地图到 01–10 条目和末尾综合观察；逐项对照文内 arXiv 版本与索引。未核对配图原件，亦不代表通读所引十篇论文。
+- **通读：** 已完成
 - **一句话说明：** 汇总 10 篇近期具身/机器人论文（文内均给项目页或代码链），主线从「看懂人类视频」到「生成可执行动作」，再到「跨技能持续适配」；**10/10 均有独立 `paper-*` 详情节点**（本 ingest **新建 9**、**复用 1 既有 complete**；同一 arXiv **不重复造页**）。
 
 ## 核心摘录（归纳，非全文）
@@ -22,7 +24,7 @@
 |---|------|-------|-------------------|------|
 | 01 | DreamHand | [2608.20308](https://arxiv.org/abs/2608.20308) | **待发布**：GitHub 仓已建，README 写明推理/权重/训练 **未发布** | [paper-dreamhand](../../wiki/entities/paper-dreamhand.md) |
 | 02 | Video2DoorTraversal | [2608.20251](https://arxiv.org/abs/2608.20251) | **待发布**：项目页 **Code Coming soon** | [paper-video2door-traversal](../../wiki/entities/paper-video2door-traversal.md) |
-| 03 | RoMAN-Flow | [2608.20208](https://arxiv.org/abs/2608.20208) | **已开源** 训练/评测 + HF 权重 | [paper-roman-flow](../../wiki/entities/paper-roman-flow.md) |
+| 03 | RoMAN-Flow | [2608.20208](https://arxiv.org/abs/2608.20208) | **部分公开** 仓库和部分 HF 权重；复现范围见详情 | [paper-roman-flow](../../wiki/entities/paper-roman-flow.md) |
 | 04 | AdaPT（人形网球） | [2608.20087](https://arxiv.org/abs/2608.20087) | **部分开源**（复用既有节点） | [paper-adapt](../../wiki/entities/paper-adapt.md) |
 | 05 | PVRA | [2608.19968](https://arxiv.org/abs/2608.19968) | **已开源** 训练/推理/评测 | [paper-pvra](../../wiki/entities/paper-pvra.md) |
 | 06 | CoToGrasp | [2608.19776](https://arxiv.org/abs/2608.19776) | **未开源**：项目页无 GitHub 链 | [paper-cotograsp](../../wiki/entities/paper-cotograsp.md) |
