@@ -114,6 +114,8 @@ MoGe-4D 最值得看的是用一套查询把几何和轨迹相互约束。需要
 
 ## 关联页面
 
+- [FoundationGeo](./paper-foundationgeo.md) — 单帧米制几何对照：逐像素尺度和射线方向校准，不负责跨帧运动。
+
 - [视觉三维重建流程](../methods/visual-3d-reconstruction.md)：分别验收几何、渲染与物理用途。
 - [机器人状态估计流程](../methods/robot-state-estimation-workflow.md)：位姿量测、参考系和误差监测。
 - [机器人仿真场景生成](../methods/robot-simulation-scene-generation.md)：点图或轨迹仍需转换为物理资产。
