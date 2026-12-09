@@ -39,6 +39,20 @@ summary: "在线与离线强化学习：数据如何进入训练、如何控制�
 
 在线 RL 让训练过程持续或分阶段采集新交互来更新策略；离线 RL 在训练阶段只使用冻结数据集，两者都以累积回报为目标。
 
+## 英文缩写速查
+
+| 缩写 | 英文全称 | 简要说明 |
+|------|----------|----------|
+| Sim2Real | Simulation to Real | 把仿真中学到的策略迁移落地真机的工程主线 |
+| RL | Reinforcement Learning | 通过与环境交互最大化长期回报来学习策略的范式 |
+| OOD | Out-of-Distribution | 分布外样本/未见场景，泛化评测关注点 |
+| PPO | Proximal Policy Optimization | 人形/足式 locomotion 中最常用的 on-policy 策略梯度算法 |
+| SAC | Soft Actor-Critic | 连续控制常用的 off-policy 最大熵算法 |
+| BC | Behavior Cloning | 将状态映射到动作的监督式模仿，易受分布偏移影响 |
+| Isaac Lab | NVIDIA Isaac Lab | 基于 Omniverse 的机器人学习训练框架 |
+| Manipulation | Robot Manipulation | 抓取、移动、操作物体的任务总称 |
+| IL | Imitation Learning | 从专家演示学习策略，奖励难定义时的主路线 |
+
 ## 为什么重要
 
 是否采集新交互决定了能否主动补足训练分布，以及是否必须为采集承担环境算力、复位、人力和硬件风险。这与 on-policy / off-policy 是两个维度：在线 TD3 可以复用历史回放，离线 TD3+BC 则不把评估 rollout 写回训练。
@@ -80,7 +94,7 @@ flowchart LR
 
 ### 优势
 
-- **可超越数据集**：没有数据质量上限，策略可以发现数据集中没有的好行为
+- **可超越数据集**：可以探索并发现初始数据中没有的好行为，但不保证找到
 - **可主动补采**：策略可为当前失效工况采新数据，但不消除回放滞后或仿真到实机的偏移
 
 ### 劣势
@@ -199,20 +213,6 @@ sequenceDiagram
 - TD3+BC 正文表 2 是 D4RL v0 仿真结果。例如 Hopper-medium 的 99.5 对 BC 的 30.0 是归一化回报，不代表实机成功率；附录 C.3 的 D4RL v2 对照不能与 v0 表直接比较。
 - 固定数据上 IQL 可以优于行为基线，但缺失恢复轨迹时仍不能假设自动学会安全恢复。对生成式动作策略，还需区分单步动作支持与长序列闭环覆盖；两者不能互相替代。
 - 本次为原文与源码阅读，没有运行训练、仿真或真机。
-
-## 英文缩写速查
-
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| Sim2Real | Simulation to Real | 把仿真中学到的策略迁移落地真机的工程主线 |
-| RL | Reinforcement Learning | 通过与环境交互最大化长期回报来学习策略的范式 |
-| OOD | Out-of-Distribution | 分布外样本/未见场景，泛化评测关注点 |
-| PPO | Proximal Policy Optimization | 人形/足式 locomotion 中最常用的 on-policy 策略梯度算法 |
-| SAC | Soft Actor-Critic | 连续控制常用的 off-policy 最大熵算法 |
-| BC | Behavior Cloning | 将状态映射到动作的监督式模仿，易受分布偏移影响 |
-| Isaac Lab | NVIDIA Isaac Lab | 基于 Omniverse 的机器人学习训练框架 |
-| Manipulation | Robot Manipulation | 抓取、移动、操作物体的任务总称 |
-| IL | Imitation Learning | 从专家演示学习策略，奖励难定义时的主路线 |
 
 ## 参考来源
 
