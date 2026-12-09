@@ -567,6 +567,24 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-09] ingest | 收录机器人关节模组尺寸链设计与校核
+
+## [2026-12-09] ingest | 收录 Ψ0.1：短期视觉引导、五项例程与开放资产
+
+## [2026-12-09] ingest | 补核 RoMAN-Flow 的在线离线 RL 对照及视频接触技术地图
+
+## [2026-12-09] ingest | 核对 RoMAN-Flow 原文、源码与仿真实机评测
+
+## [2026-12-09] ingest | 收录智元 BEE：逐维干预计量、真机后训练与产线证据边界
+
+## [2026-12-09] ingest | 核对约束控制技术地图的 11 篇原文与关联节点
+
+## [2026-12-09] ingest | 更新 FAST-LIVO-RS 代码发布状态与 SeeingTouch 齿轮实验口径
+
+## [2026-12-09] ingest | 收录 Robota-RSI 共享框架预训练、整合与目标后训练
+
+## [2026-12-09] ingest | 收录 Open X-Simulation 仿真轨迹协作征集
+
 ## [2026-12-09] ingest | 收录 LuBan、独立运控项目、SAM1K 与 CIO-LIO，更新 RoboMo 和 Atlas 原文
 
 ## [2026-12-09] ingest | 收录 WE-Dream：潜动作预训练、混合路由与人形闭环证据

@@ -3,7 +3,7 @@ type: entity
 project_id: seeingtouch
 arxiv: "2612.06044"
 status: complete
-updated: 2026-12-07
+updated: 2026-12-09
 tags: [paper, tactile, manipulation, open-source, purdue, texas-am]
 project: https://seeingtouch.github.io/
 code: https://github.com/ZhangZhiyuanZhang/SeeingTouch
@@ -88,6 +88,8 @@ sequenceDiagram
 
 - 1,400 次真机试验合计包括六任务主表 840、跨传感器 480 和控制项 80，不是单一模型独立运行次数。
 - 六任务平均：SeeingTouch 52.5%，SeeingTouch-WAM 68.3%（95% CI 60.8–75.0），AnyTouch2 49.2%；相应部署参数量 14.9M 对比 102.6M。
+- **齿轮装配（表 II）：** 纯视觉 8/20，基础 SeeingTouch 15/20，SeeingTouch-WAM 17/20。三者部署策略均为 14.9M；68.3% 是 WAM 变体的六任务平均，不是齿轮装配成功率。
+- **速度（表 I）：** RTX 5090 上按齿轮检查点计，基础版约 8.1 ms/动作块，WAM 约 8.0 ms；不含从触觉测量、LED 刷新、相机曝光到电机执行的端到端延迟。输入是 30 Hz 相机，策略预测 50 步并执行前 30 步再重规划；论文没有单独扫描相机帧率与灯阵分辨率，无法据此判定谁先成为高频瓶颈。
 - Gear 与 Peg 两任务、GelSight Mini 和 FlexiTac 两种未见传感器上，WAM 变体不微调策略得 65.0%，触觉编码器对照 7.5–21.3%。
 
 ## 结论

@@ -8,7 +8,7 @@ tags:
   - flow-matching
   - pku
 status: complete
-updated: 2026-09-20
+updated: 2026-12-09
 arxiv: "2609.18117"
 related:
   - ../tasks/manipulation.md
@@ -16,6 +16,8 @@ related:
   - ../concepts/contact-rich-manipulation.md
   - ./paper-fierce.md
   - ../overview/constraint-control-11-papers-technology-map.md
+original:
+  - ../../sources/papers/opendexgrasp_arxiv_2609_18117.md
 sources:
   - ../../sources/papers/opendexgrasp_arxiv_2609_18117.md
   - ../../sources/sites/opendexgrasp.md
@@ -23,7 +25,7 @@ sources:
 summary: "OpenDexGrasp（arXiv:2609.18117）：自然语言功能意图 + 多视角 RGB + 点云几何 → 高 DoF 任务导向抓取；C2A 数据：1.24M 自动合成 + 27.42k 遥操作对齐；真机平均成功率 72.0%。"
 ---
 
-# OpenDexGrasp（arXiv:2609.18117）
+# OpenDexGrasp：开放词汇任务导向的灵巧抓取（arXiv:2609.18117）
 
 **OpenDexGrasp**（*OpenDexGrasp: Open-vocabulary Task-Oriented Dexterous Grasping*，[arXiv:2609.18117](https://arxiv.org/abs/2609.18117)，[项目页](https://opendexgrasp.github.io/)）来自 [具身智能小站 11 篇盘点](../../sources/blogs/wechat_embodied_station_11_papers_constraint_control_2026-09-20.md)（2026-09-20）。
 
@@ -43,7 +45,7 @@ summary: "OpenDexGrasp（arXiv:2609.18117）：自然语言功能意图 + 多视
 ## 为什么重要
 
 - 同一物体「拿稳」与「拿得能用」不同；开放词汇任务导向灵巧抓取需语义–几何–动作统一表示。
-- 开源结论：**待发布**（步骤 2.5，2026-09-20）。
+- [官方仓库](https://github.com/opendexgrasp/OpenDexGrasp) 根目录只见 README，标注待发布，未确认可运行实现、权重或数据下载。
 - 与 [11 篇技术地图](../overview/constraint-control-11-papers-technology-map.md) 中同类工作可横向对照。
 
 ## 流程总览
@@ -52,7 +54,7 @@ summary: "OpenDexGrasp（arXiv:2609.18117）：自然语言功能意图 + 多视
 flowchart TD
     subgraph DATA["OpenDexVerse 数据 (C2A Recipe)"]
         A["Omni6DPose 真实扫描物体"] --> B["OpenDex-Scale<br/>BoDex 式采样优化生成抓取 → 3 视角渲染 → VLM 判断功能并生成任务描述"]
-        A --> C["OpenDex-Align<br/>人类遥操作 + 类别级稠密对应迁移到相近实例"]
+        MAN["实物遥操作"] --> C["OpenDex-Align<br/>人类遥操作 + 类别级稠密对应迁移到相近实例"]
     end
     B -->|覆盖阶段: 预训练| T["OpenDexGrasp 训练<br/>L = L_act + 0.3 · L_aff"]
     C -->|对齐阶段: 继续训练| T
@@ -70,36 +72,33 @@ flowchart TD
 
 图依据：论文 §4.1–4.2 / Fig. 2、§5.1–5.4 / Fig. 4
 
-## 核心机制
+## 核心原理
 
 | 项 | 内容 |
 |----|------|
 | **arXiv** | [2609.18117](https://arxiv.org/abs/2609.18117) |
-| **开源** | **待发布** |
+| **开源** | 未核实可运行实现 |
 | **要点** | VLM 语义 token + 点云几何 → flow-matching action expert 直接生成功能抓取；affordance 作辅助监督非级联瓶颈。 |
 | **文内指标** | Seen functional SR 68.07%；Unseen 62.96%；真机平均 72.0% vs DexGraspNet 2.0* 59.0%。 |
 
 ## 源码运行时序图
 
-**不适用**（截至 2026-09-20 未发布可运行官方代码或待核实）。
+**不适用。** [官方仓库](https://github.com/opendexgrasp/OpenDexGrasp) 根目录只见 README，标注待发布，未确认可运行实现、权重或数据下载。
 
 
 ## 实验与评测
 
-- Seen functional SR 68.07%；Unseen 62.96%；真机平均 72.0% vs DexGraspNet 2.0* 59.0%。
-- **读法：** 索引级摘要；逐项对照与 baseline 以原文 PDF 为准。
+- §4、表 1：OpenDex-Scale 的 124 万为自动合成总数，约 55.72 万被标为功能性抓取；OpenDex-Align 的 2.742 万包括遥操作与同类实例迁移，不是 2.742 万条独立人工示范。
+- §6.2、表 2：功能抓取仿真成功率为已见 68.07%、未见 62.96%；CLIP 增强且使用同一数据训练的 DexGraspNet 2.0⋆ 为 50.88%、43.22%。§6.3 各划分加权成功率 71.65%，移除功能部位监督后为 67.49%。
+- §6.4、附录 C.4：Franka Panda 上装 Sharpa Wave Hand，D435 估计物体位姿；五个已见、五个未见物体各执行 10 个**人工事先排除桌面碰撞或遮挡后的**候选，抓取后另沿闭合方向加 0.05 rad；报告成功率 72/100 vs 对照 59/100。成功定义为抓起目标，不是完整完成对应工具任务。
 
-## 与其他工作对比
+## 工程实践
 
-- 横向索引见 [11 篇技术地图](../overview/constraint-control-11-papers-technology-map.md)；与同 arXiv 节点不重复造页。
+评估时分别记录候选采样总数、不可达候选剔除比例、通过筛选后的抓取抬升成功率和完整任务完成率。功能部位图用于训练监督，论文不要求部署端把它交给第二个优化器。
 
-## 结论
+## 局限
 
-**OpenDexGrasp 把 affordance 与抓取生成视为同一任务条件分布的两视图；部署前等官方代码。**
-
-1. 开源边界：**待发布** — 以项目页实际链接为准（入库日 2026-09-20）。
-2. 核心机制：VLM 语义 token + 点云几何 → flow-matching action expert 直接生成功能抓取；affordance 作辅助监督非级联瓶颈…
-3. 部署前核对任务协议与硬件条件，勿直接横比公众号摘录数字。
+推理开环，使用筛选和固定闭合修正，没有触觉或闭环恢复；真实评测排除了部分高碰撞或不稳定风险的物体/动作。语言视觉模型的部件识别错误可传递到抓取结果。
 
 ## 关联页面
 
@@ -113,7 +112,7 @@ flowchart TD
 - [opendexgrasp_arxiv_2609_18117.md](../../sources/papers/opendexgrasp_arxiv_2609_18117.md)
 - [wechat_embodied_station_11_papers_constraint_control_2026-09-20.md](../../sources/blogs/wechat_embodied_station_11_papers_constraint_control_2026-09-20.md)
 - [arXiv:2609.18117](https://arxiv.org/abs/2609.18117)
-- [arXiv PDF](https://arxiv.org/pdf/2609.18117)：已通读方法部分（实验与附录以略读为准）：§3 问题定义、§4 OpenDexVerse 与 C2A Recipe、§5 方法（5.1–5.4）、§6 实验设定
+- [arXiv PDF v4](https://arxiv.org/pdf/2609.18117v4)：已核对全文 §1–8、图 1–5、表 1–4，附录 A–D（实现参数、OpenDexVerse 构建、评测口径与真机协议、直接抓取生成消融）。
 
 
 ## 推荐继续阅读

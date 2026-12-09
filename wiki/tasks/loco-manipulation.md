@@ -388,6 +388,8 @@ flowchart TD
 
 ## 关联页面
 
+- [Ψ0.1](../entities/paper-psi-01.md)：短期视觉目标引导全身动作，区分五分钟例程的里程碑进度与无协助完成。
+
 - [Humanoid World](../entities/paper-humanoid-world.md)：按基础交互、灵巧操作与长程组合划分仿真和真机评测。
 
 - [SomaWAM](../entities/paper-somawam.md)：训练期双视角力矩骨架和接触关系监督；对照 SIMPLE 成功率与 G1 分阶段进度。

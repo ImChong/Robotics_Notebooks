@@ -17,6 +17,7 @@ related:
   - ../tasks/locomotion.md
   - ./paper-wave-go.md
   - ../overview/constraint-control-11-papers-technology-map.md
+original: ../../sources/papers/elastiqp_arxiv_2609_19080.md
 sources:
   - ../../sources/papers/elastiqp_arxiv_2609_19080.md
   - ../../sources/repos/elastiqp.md
@@ -24,7 +25,7 @@ sources:
 summary: "ElastiQP（arXiv:2609.19080）：不等式约束带精确 L1 软化并折进凝聚 QP，等式动力学保持硬约束；不可行时违约集中到冲突不等式，微秒级控制循环仍返回控制量。"
 ---
 
-# ElastiQP（arXiv:2609.19080）
+# ElastiQP：面向约束机器人控制的弹性 QP 求解器
 
 **ElastiQP**（*ElastiQP: An Always-Feasible QP Solver for Constrained Robot Control*，[arXiv:2609.19080](https://arxiv.org/abs/2609.19080)，[代码](https://github.com/StanfordASL/elastiqp)）来自 [具身智能小站 11 篇盘点](../../sources/blogs/wechat_embodied_station_11_papers_constraint_control_2026-09-20.md)（2026-09-20）。
 
@@ -56,35 +57,45 @@ summary: "ElastiQP（arXiv:2609.19080）：不等式约束带精确 L1 软化并
 | **要点** | 每个不等式约束精确 L1 惩罚；等式硬约束；消元把松弛变量折进凝聚系统；违约位置与幅度可解释。 |
 | **文内指标** | 机器人控制基准微秒级求解；不可行时违约限制在冲突不等式；速度最高比最佳替代快 40×（作者报告）。 |
 
+### 求解流程
+
+```mermaid
+flowchart TD
+    Q["硬等式 + 逐行加权软不等式"] --> C["消去显式松弛量，构造固定规模凝聚问题"]
+    C --> W["更新活跃集：不活跃、紧约束、饱和"]
+    W --> K["重用或更新凝聚系统的分解"]
+    K --> R["恢复原变量，检查残差与违约"]
+```
+
 ## 源码运行时序图
 
-节点对齐 [`sources/repos/elastiqp.md`](../../sources/repos/elastiqp.md) 与 [StanfordASL/elastiqp](https://github.com/StanfordASL/elastiqp)。
+按 [StanfordASL 仓库的 C++ 重复求解示例](https://github.com/StanfordASL/elastiqp#c) 对齐；约束是求解器输入，不是独立的运行时服务。
 
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Ctrl as 上层 QP 控制器<br/>WBC / MPC
-    participant EQ as ElastiQP 求解器<br/>C++ / Python / JAX
-    participant Dyn as 动力学等式约束
-    participant Ineq as 不等式约束族<br/>碰撞/安全/任务
-    Ctrl->>EQ: 构建 QP（硬等式 + 软不等式）
-    EQ->>Dyn: 保持等式硬约束
-    EQ->>Ineq: L1 软化并入凝聚系统
-    alt 可行
-        EQ-->>Ctrl: 最优控制量
-    else 不可行
-        EQ-->>Ctrl: 可行近似解 + 违约定位
+    participant Ctrl as 上层控制循环
+    participant EQ as elastiqp Solver
+    Ctrl->>EQ: setup(Q, q, A, b, G, h, penalty)
+    loop 重复求解
+        Ctrl->>EQ: set_q / set_h / set_b
+        Ctrl->>EQ: solve()
+        EQ-->>Ctrl: Solution
+        Ctrl->>Ctrl: 按部署规则检查解与约束违约
     end
-    Ctrl->>Ctrl: 微秒级控制循环
 ```
 
-- **最短路径：** 克隆仓库 → 用 C++ 头文件或 Python/JAX 绑定替换现有 QP 后端 → 对照不可行场景违约分布。
-
+- 纸面测试和实际控制要分别记录求解耗时与控制周期。若使用热启动，还应单测约束突变和接触切换后的冷启动路径。
 
 ## 实验与评测
 
-- 机器人控制基准微秒级求解；不可行时违约限制在冲突不等式；速度最高比最佳替代快 40×（作者报告）。
-- **读法：** 索引级摘要；逐项对照与 baseline 以原文 PDF 为准。
+- 表 II–III 比较机械臂操作空间控制、双臂逆运动学和人形全身控制三类 QP 序列。人形全身控制在可行时，冷/热启动平均求解为 52/45 μs；构造不等式冲突时为 178/54 μs。对比 DAQP 引入显式 L1 松弛变量的 4175/2329 μs，须同时注明问题规模、求解容差和冷热启动。这是求解器计时，不是包含传感、建模、通信的整条实机环路时延。
+- 表 IV 的人形冲突例中，ElastiQP 违反 1 行，L1 总违约 2.51，等式无穷范数残差约 10⁻⁸；DAQP-soft（L2）违反 28 行，L1 总违约 147。单例显示违约行为的差别，不证明任何冲突都只违反一行。
+- 附录对比内点法与原始—对偶增广拉格朗日法：前者以对角修正消去松弛量；后者在饱和后转成线性罚项。两者都不是表 III 中最快的双活跃集版本。
+
+## 局限与工程实践
+
+“总可行”以硬等式本身一致为前提。即便解可下发，只要限扭、接触或碰撞约束被软化，也不能把数值可行等同于物理安全。有限罚权只有在达到相应硬问题的最优乘子阈值等条件时，才复现硬问题结果。部署前需要分级记录每项松弛量、等式残差和超时，并由独立安全逻辑决定降级或停止。本次未执行真机或复跑求解计时。
 
 ## 与其他工作对比
 
@@ -106,6 +117,8 @@ sequenceDiagram
 - [paper-wave-go](./paper-wave-go.md)
 
 ## 参考来源
+
+- [ElastiQP: An Always-Feasible QP Solver for Constrained Robot Control（v1 全文）](https://arxiv.org/pdf/2609.19080v1)
 
 - [elastiqp_arxiv_2609_19080.md](../../sources/papers/elastiqp_arxiv_2609_19080.md)
 - [wechat_embodied_station_11_papers_constraint_control_2026-09-20.md](../../sources/blogs/wechat_embodied_station_11_papers_constraint_control_2026-09-20.md)

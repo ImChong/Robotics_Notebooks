@@ -6,6 +6,7 @@ updated: 2026-11-21
 original:
   - ../../sources/blogs/wechat_zane_hub_joint_shaft_thermal_expansion_2026-10-31.md
 related:
+  - ./joint-module-tolerance-stack.md
   - ./robot-joint-bearing-selection.md
   - ./joint-encoder-selection.md
   - ./joint-friction-models.md
@@ -134,6 +135,8 @@ flowchart TD
 作者建议把示例做成表格模板，新规格直接代入。
 
 ## 关联页面
+
+- [机器人关节模组尺寸链设计与校核](joint-module-tolerance-stack.md)：将轴与壳体差胀代入有符号的装配闭环，分别核对冷态配合和工作游隙。
 
 - 轴承选型与游隙 / 预紧：[关节轴承选型](./robot-joint-bearing-selection.md)
 - 编码器安装与间隙：[关节编码器选型](./joint-encoder-selection.md)

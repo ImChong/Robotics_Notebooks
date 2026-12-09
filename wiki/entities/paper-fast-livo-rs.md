@@ -3,7 +3,7 @@ type: entity
 project_id: fast-livo-rs
 tags: [paper, lidar, odometry, sensor-fusion, rolling-shutter]
 status: complete
-updated: 2026-12-02
+updated: 2026-12-09
 arxiv: "2611.40722"
 venue: IEEE Robotics and Automation Letters
 project: https://github.com/hku-mars/FAST-LIVO-RS
@@ -75,7 +75,7 @@ flowchart TD
 
 - [FAST-LIVO2](./paper-rcl-2408-14035-fast-livo2-fast-direct-lidar-inertial-visual-odo.md) 是顺序更新和直接法基线，本篇独立贡献是逐行时间几何；[FAST-LIO](./fast-lio.md) 是激光雷达与惯性融合路线，不是 RS 实现。
 - 同步 RS/GS 的 Table IV 和 Table II 的输入协议不同，例如 Table II 的 JT-O1 FAST-LIVO2 E2E 为 704.59 m，而 Table IV 的降采样 RS 输入为 186.51 m，不能互换作为同一消融对照。
-- 截至 2026-12-02，官方展示仓公开接收稿、图与演示；代码须单独申请，自采数据与标定外参未开放下载。未申请源码或运行回放；流程图来自论文而非源码调用链。
+- 截至 2026-12-09，官方展示仓公开接收稿、图与演示。维护者 12 月 3 日宣布已处理首批代码申请，后续分批发邀请；这不是公开开源。AVIA+RS、JT+RS 自采数据与标定外参仍无公开下载。未申请源码或运行回放；流程图来自论文而非源码调用链。
 
 ## 工程实践
 
@@ -95,7 +95,7 @@ flowchart TD
 ## 参考来源
 
 - [v2 全文归档](../../sources/papers/fast-livo-rs_arxiv_2611_40722.md) · [arXiv PDF](https://arxiv.org/pdf/2611.40722v2) · [期刊 DOI](https://doi.org/10.1109/LRA.2026.3747596)
-- [MaRS Lab 官方展示](https://github.com/hku-mars/FAST-LIVO-RS) · [GrandTour 官方数据](https://grandtour.leggedrobotics.com/dataset)
+- [作者项目页](https://haodazhu.com/projects/fast-livo-rs/) · [MaRS Lab 官方展示](https://github.com/hku-mars/FAST-LIVO-RS) · [GrandTour 官方数据](https://grandtour.leggedrobotics.com/dataset)
 
 ## 推荐继续阅读
 

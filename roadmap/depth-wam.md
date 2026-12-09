@@ -156,6 +156,7 @@ flowchart LR
 
 ### 推荐读什么
 
+- [Ψ0.1](../wiki/entities/paper-psi-01.md) — 异步生成 2.4 秒后的目标图，再由 VLA 与 SONIC 执行；和不在部署时生成未来图的路线对照。
 - [mimic-video 论文与实现](../wiki/entities/paper-sa-2512-15692-mimic-video-video-action-models-for-generalizabl.md) — 在冻结视频主干上读取中间潜表示，动作解码可绕过完整视频生成。
 - [DeFI（解耦动力学 VLA）](../wiki/methods/defi-decoupled-dynamics-vla.md)
 - [Rhoda DVA / Mobile DVA](../wiki/entities/rhoda-direct-video-action.md) — 因果未来视频经 IDM 转动作的闭源 Cascaded 产业样本；Mobile 扩展为机械臂 + 底盘统一闭环，读实验时区分公司自报与开源复现。

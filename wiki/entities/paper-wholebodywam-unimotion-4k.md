@@ -23,6 +23,7 @@ related:
   - ./paper-motionwam-humanoid-loco-manipulation-wam.md
   - ./paper-openwam.md
   - ../methods/vla.md
+original: ../../sources/papers/wholebodywam_unimotion_arxiv_2609_18197.md
 sources:
   - ../../sources/blogs/wechat_embodied_station_11_papers_constraint_control_2026-09-20.md
   - ../../sources/papers/wholebodywam_unimotion_arxiv_2609_18197.md
@@ -103,7 +104,7 @@ flowchart TB
 
 ## 源码运行时序图
 
-**不适用** — 截至 **2026-09-17** 项目页 Code 为 Coming Soon，无可运行官方仓库；待 release 后按 README 补 sequenceDiagram。
+**不适用** — 本次复核，作者项目页 Code 为 Coming Soon，无可运行官方仓库；待 release 后按 README 补 sequenceDiagram。
 
 ## 实验与评测
 
@@ -118,6 +119,8 @@ flowchart TB
 | 推理延迟 | **363 ms @ A100**，**不 decode 未来视频** | 保留 predictive foresight 的同时控住闭环 replan 周期 |
 
 代码与 UniMotion-4K **待发布**（2026-09-17），上述数字均为作者自报，暂不可独立复现。
+
+**口径与控制边界（附录 C–D）：** 72.2% 是六项按里程碑计分的平均归一化分，不是完整回合成功率。34 维高层命令中，手臂、末端、头和腰进入机器人接口，行走和跪姿由各自低层控制器执行；对照共用同一低层栈。策略在 30 Hz 缓冲最近 16 帧实测本体状态，四步 Euler 采样产生 32 步动作块和 32 帧预测运动；只执行动作块，预测运动不会作为下次历史或被重定向成驱动命令。附录 D 独立留出集的 H16/H32 MPJRE 为 1.324°/2.573°（静态外推 1.855°/3.220°），不同于真机示范上的预训练规模曲线。
 
 ## 与其他工作对比
 

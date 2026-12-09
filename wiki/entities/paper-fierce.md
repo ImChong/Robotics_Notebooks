@@ -11,6 +11,7 @@ related:
   - ../methods/reinforcement-learning.md
   - ./paper-real-time-expo-ft.md
   - ../overview/perception-action-transfer-9-papers-technology-map.md
+original: ../../sources/papers/fierce_arxiv_2609_18651.md
 sources:
   - ../../sources/blogs/wechat_embodied_station_11_papers_constraint_control_2026-09-20.md
   - ../../sources/papers/fierce_arxiv_2609_18651.md
@@ -19,9 +20,9 @@ sources:
 summary: "FIERCE（arXiv:2609.18651）：progress + failure-risk 双信号 RL，把通用策略压成低延迟专才；GitHub 仓已建、实现准备中。"
 ---
 
-# FIERCE（arXiv:2609.18651）
+# FIERCE：基于进展与失败反馈的轻量专才策略
 
-**FIERCE**（*From Generalist Robot Policies to Fast Specialists via Progress–Failure Feedback*，[arXiv:2609.18651](https://arxiv.org/abs/2609.18651)，[GitHub](https://github.com/ar-mine/FIERCE)）来自 [具身智能小站 9 篇盘点](../../sources/blogs/wechat_embodied_station_9_papers_perception_action_transfer_2026-09-17.md)。
+**FIERCE**（*From Generalist Robot Policies to Fast Specialists via Progress–Failure Feedback*，[arXiv:2609.18651](https://arxiv.org/abs/2609.18651)，[GitHub](https://github.com/ar-mine/FIERCE)）由南洋理工大学与 Guangzhou Cloudbutterfly Technology 作者提出，最初收录线索来自 [具身智能小站 9 篇盘点](../../sources/blogs/wechat_embodied_station_9_papers_perception_action_transfer_2026-09-17.md)。
 
 ## 一句话定义
 
@@ -39,7 +40,7 @@ summary: "FIERCE（arXiv:2609.18651）：progress + failure-risk 双信号 RL，
 
 - 部署瓶颈常是 **延迟与重复精度**，而非通用语义理解；需要可解释的专才化路径。
 - Progress 与 failure 双反馈比纯回报更贴近「插/放/对齐」类接触任务。
-- 开源结论：**部分开源**（仓已建，README 称实现准备中，2026-09-17）。
+- 开源结论：仅公开占位仓，官方 README 明确实现与用法尚未发布。
 
 ## 流程总览
 
@@ -74,17 +75,17 @@ flowchart TD
 | 项 | 内容 |
 |----|------|
 | **arXiv** | [2609.18651](https://arxiv.org/abs/2609.18651) |
-| **开源** | **部分开源** |
+| **开源** | 仅占位仓，无可运行实现 |
 | **要点** | 通用策略初始化 → RL 专才；反馈同时看 observed progress 与 action-conditioned failure risk |
 | **评测** | 仿真 + 插销入孔 + 叠杯等重复精度任务 |
 
 ## 源码运行时序图
 
-**不适用**（截至 2026-09-17 官方仓尚无完整训练/推理入口，仅 placeholder README）。
+**不适用**（本次核查官方仓仍无完整训练/推理入口，仅 placeholder README）。
 
 ## 实验与评测
 
-- 强调 **低延迟专才** 相对通用策略在重复操作上的优势（细节以 PDF 为准）。
+- 强调 **低延迟专才** 相对通用策略在重复操作上的优势：两真机任务末次评测为 91% / 93%，对照见下文。
 - **读法：** 与 [Real-Time EXPO-FT](./paper-real-time-expo-ft.md) 同属「通用→可部署专才」谱系，但 FIERCE 侧重 progress–failure 奖励塑形。
 
 ## 与其他工作对比
@@ -96,7 +97,13 @@ flowchart TD
 | 从零训小模型 | 丢掉通用先验，重新采数据；FIERCE 走 **蒸馏式专才化**，上限受 generalist 质量约束 |
 | [Real-Time EXPO-FT](./paper-real-time-expo-ft.md) | 同属「通用→可部署」谱系但正交：EXPO-FT 在线 **编辑动作** 对抗延迟，FIERCE 离线 **改结构 + 奖励塑形** 降延迟 |
 
-定量对照（延迟、重复成功率、消融）以原文 PDF 为准；代码仓当前仅 placeholder README，无法独立复现。
+## 工程实践
+
+按表 II–III，相同紧凑 actor 和 300 次精炼回合预算，完整方案在插销和叠杯上分别为 91% 和 93%，仅移除风险罚项则为 82% 和 88%。每 30 个精炼回合评估一次。原始和任务适配 π0.5 的真机端到端 P95 汇总为 94.315 ms，完整 FIERCE 为 21.923 ms，BC-only 已是 21.743 ms（同 i9-12900K / RTX 5090 条件）。因此部署延迟主要由紧凑 actor 与部署时移除评估器解释，而非风险反馈本身。验收时单列推理 P95、完成周期和复位成本。
+
+## 局限与风险
+
+主实验为单训练种子 7；300 回合只计专才精炼，不计示范和评估器数据。表 III 的 AUC 是归一化学习曲线面积，不是识别失败的 AUROC；风险输出用于训练反馈，不是部署安全机制。代码仓只有 README，未验证训练或真机复现。
 
 ## 结论
 
@@ -119,7 +126,7 @@ flowchart TD
 - [fierce_arxiv_2609_18651.md](../../sources/papers/fierce_arxiv_2609_18651.md)
 - [wechat_embodied_station_9_papers_perception_action_transfer_2026-09-17.md](../../sources/blogs/wechat_embodied_station_9_papers_perception_action_transfer_2026-09-17.md)
 - [arXiv:2609.18651](https://arxiv.org/abs/2609.18651)
-- [arXiv PDF](https://arxiv.org/pdf/2609.18651)：已通读方法部分（实验与附录以略读为准）：摘要、§I 引言、§III 方法 A–D（实验与附录以略读为准）
+- [arXiv v1 全文](https://arxiv.org/html/2609.18651v1)
 
 ## 推荐继续阅读
 

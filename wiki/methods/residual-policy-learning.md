@@ -140,6 +140,8 @@ $$a_t = a_t^{\text{base}} + \Delta a_t,\qquad \Delta a_t \sim \pi_\theta(\cdot \
 
 ## 关联页面
 
+- [智元 BEE](../entities/paper-agibot-bee.md)：冻结 VLA 提议，用人工纠正分布按维度约束残差后训练。
+
 - [Reward-Tilted Noise](../entities/paper-reward-tilted-noise.md)：在去噪输入分布上学习改进，保留与直接动作残差的区别。
 
 - [Reinforcement Learning](./reinforcement-learning.md)

@@ -24,6 +24,7 @@ related:
   - ./paper-sa-2607-00148-3d-point-world-models-point-completion-enables-m.md
   - ./paper-robovad.md
   - ../overview/constraint-control-11-papers-technology-map.md
+original: ../../sources/papers/pointzero_arxiv_2609_19142.md
 sources:
   - ../../sources/papers/pointzero_arxiv_2609_19142.md
   - ../../sources/repos/pointzero.md
@@ -122,27 +123,29 @@ flowchart TB
 
 ## 源码运行时序图
 
-节点对齐 [`sources/repos/pointzero.md`](../../sources/repos/pointzero.md) 与 [Duisterhof/pointzero](https://github.com/Duisterhof/pointzero)。截至 2026-09-21 仓库 **尚无** 可运行脚本，下图据项目页方法描述；官方 release 后应对齐 README 入口。
+按官方 [scripts/predict.py](https://github.com/Duisterhof/pointzero/blob/main/scripts/predict.py) 实际入口核对。这个入口输出场景点轨迹，不执行机器人动作。
 
 ```mermaid
 sequenceDiagram
-    autonumber
-    participant Obs as RGB-D 观测
-    participant Sparse as 稀疏 3D point tracks
-    participant Enc as Perceiver-IO (DINOv2)
-    participant DiT as 去噪 Transformer
-    participant Tracks as 未来 dense 3D tracks
-    participant FT as 后训练头
-    participant Robot as PGND / IL 部署
-    Obs->>Enc: 视觉特征
-    Enc->>DiT: 全局上下文
-    Sparse->>DiT: 条件轨迹
-    DiT->>Tracks: FM/JiT 采样
-    Tracks->>FT: 预训练表征
-    FT->>Robot: 位姿条件动力学 或 action chunk
+    participant CLI as scripts/predict.py
+    participant CK as checkpoints.load_model
+    participant Scene as inputs.load_example
+    participant DINO as vision.dino_features
+    participant Model as model.predict
+    CLI->>CK: 加载本地或发布的 JiT 权重
+    CLI->>Scene: 读取点云、条件轨迹、RGB 与掩码
+    alt 提供缓存特征
+        CLI->>CLI: 读取 features 文件
+    else 否则
+        CLI->>DINO: 加载 DINOv2，提取图像特征
+    end
+    CLI->>CLI: 按场景键与 seed 生成噪声
+    CLI->>Model: 条件点轨迹与视觉特征预测
+    Model-->>CLI: 输出输入坐标系中的 10 帧点轨迹
+    CLI->>CLI: 保存 NPY，输出 JSON 摘要
 ```
 
-- **预期复现路径（待官方发布）：** 合成数据预训练 → checkpoint → PGND 或 IL 微调 → 对照 Scratch / DP3 协议。
+示例默认 CPU，也可用 CUDA；首次运行需要权重和 DINOv2（或本地缓存）。本次核对代码路径，未加载权重运行。输入点云已完成深度反投影，所有输入使用同一坐标系和单位；训练采用 1–3 条条件轨迹，补零并传入掩码，软掩码的槽位仍可能影响结果。
 
 ## 实验与评测
 
@@ -185,22 +188,22 @@ PointZero-FT 在 **Bread / Paperbag / Cloth / Box / Rope / Sloth** 六场景中�
 | **观测** | 单帧 RGB-D + 稀疏 3D tracks |
 | **预训练数据** | 290 万合成帧；真机评测集 14 物体 / 124 交互 |
 | **IL 数据协议** | 20 action-labeled + 100 actionless demos / 任务 |
-| **开源状态** | **待发布** — 见下节 |
+| **开源状态** | 已发布轨迹补全代码、合成数据和 JiT 权重，范围见下节 |
 | **部署前核对** | PGND / IL 任务协议、demo 数量、oracle vs mean-10 报告口径 |
 
 ## 局限与风险
 
-### 开源状态（步骤 2.5，2026-09-21）
+### 开源状态（发布复核）
 
 | 资源 | 状态 |
 |------|------|
 | 论文 PDF | **已公开**（arXiv） |
-| GitHub 代码 | **待发布** — README：*Release coming soon* |
-| 合成/真机数据集 | **待发布** — 项目页 Dataset **Coming Soon** |
-| Checkpoints / 训练配方 | **待发布** — 页上尚无下载链 |
+| GitHub 代码 | Apache-2.0，提供预测、评测、训练和测试入口 |
+| 合成/真机数据集 | 合成数据已公开（完整体量约 1.31 TB）；不可由此推断论文真机集已一并发布 |
+| Checkpoints / 训练配方 | JiT 权重 CC BY-NC 4.0；公开训练配置不包含原训练用的早期回归初始化 |
 
-- 公众号初稿写「已开源」系指 **仓库 URL 存在**；以 **2026-09-21 项目页 + README 再核** 为准，复现前需等待官方 release。
-- **Oracle-10 指标** 用 GT 从 10 次采样中选最优，部署默认 **mean-10** 可能更低。
+- 公开包主要覆盖点轨迹补全及合成评测，不等于 PGND 和模仿策略完整部署栈。发布评测脚本的逐指标 oracle 和论文附录 A.7 的按 MDE 统一选择同一样本口径不同。
+- **Oracle-10 指标** 使用真实标签选择采样结果，部署时不具备这种选择条件；mean-10 属于评测统计，不是运行时默认策略。
 - **Paper-into-cup** 真机 70% 仍低于 3PoinTr 90%，说明并非全任务碾压。
 - 预训练依赖 **高质量 3D track 标注**；从 raw video 迁移需 CoTracker 等跟踪链，误差会传导。
 
@@ -213,13 +216,13 @@ PointZero-FT 在 **Bread / Paperbag / Cloth / Box / Rope / Sloth** 六场景中�
 
 ## 结论
 
-**PointZero 把「3D 点轨迹补全」做成可规模化的 robot-free 3D 动力学预训练，后训练到 PGND 与 IL 的证据链完整，但代码与数据截至入库日仍待官方发布。**
+**PointZero 把「3D 点轨迹补全」做成可规模化的 robot-free 3D 动力学预训练，后训练到 PGND 与 IL 的证据链完整，其发布版本已覆盖点轨迹补全，不能据此声称完整复现全部下游实验。**
 
 1. **预训练目标** 是核心：无 action label 即可从合成（及潜在 web video）学 transferable 3D dynamics。
 2. **同架构 Scratch 对照** 证明增益来自预训练，而非仅 Transformer 容量。
 3. **IL 线** 7 任务 6 胜、全面超 DP3，适合「少量 labeled + 大量 actionless 视频」数据 regime。
-4. **PGND 线** 4/6 场景最优，但 Scratch 仍远弱于 FT — 部署动力学预测务必用预训练 checkpoint（发布后）。
-5. **复现门槛：** 等待 GitHub / Dataset / checkpoint 发布；勿按「已开源」假设可立即跑通。
+4. **PGND 线** 4/6 场景最优，但 Scratch 仍远弱于 FT — 部署动力学预测务必用预训练 checkpoint。
+5. **复现门槛：** 优先用随仓示例验证输入接口，再选择合成组件和 split；部分样本结果不能当成论文整集结果。
 6. **评测读法：** 区分 oracle-10 vs mean-10；Paper 任务等个别场景仍有更强基线。
 
 ## 关联页面
@@ -245,5 +248,5 @@ PointZero-FT 在 **Bread / Paperbag / Cloth / Box / Rope / Sloth** 六场景中�
 
 - [项目页](https://pointzero-wm.github.io/) — 完整表格、视频与 method 交互图
 - [arXiv PDF](https://arxiv.org/pdf/2609.19142)
-- [GitHub（待 release）](https://github.com/Duisterhof/pointzero)
+- [GitHub 实现](https://github.com/Duisterhof/pointzero)
 - [ParticleFormer 实体页](./paper-sa-2506-23126-particleformer-a-3d-point-cloud-world-model-for.md) — 同赛道点云 WM 对照
