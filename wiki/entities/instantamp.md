@@ -4,7 +4,7 @@ project_id: instantamp
 code: https://github.com/RoboticsResearchHubVN/InstantAMP
 tags: [humanoid, locomotion, reinforcement-learning, world-model, mujoco, unitree-g1]
 status: complete
-updated: 2026-11-30
+updated: 2026-12-09
 summary: "InstantAMP 用 JAX + MuJoCo Warp 的可微世界模型和两套对抗运动先验训练 G1 平地速度跟踪与跌倒起身，区分作者的单种子训练计时、编译成本和离线评测。"
 original:
   - ../../sources/repos/instantamp.md
@@ -86,6 +86,8 @@ sequenceDiagram
   E->>S: 独立运行评估 rollout
 ```
 
+官方固定版本的评估默认用 EMA 检查点、1,024 环境和每检查点 20 秒，速度误差只累计直立样本；完成回合的跌倒与起身按直立和倒地初态分开统计。它不是在线真机评测。
+
 ### 作者报告的结果
 
 RTX 5090、4096 环境、单种子，训练前另有 146 秒编译：30 分钟时完成回合平均 935/1000 步、跌倒终止占 10%、归一化线速度奖励 0.73、倒地起始恢复 27/33；60 分钟对应 993 步、1%、0.80、20/20。0.73 是奖励项而非速度误差。README 的另一套 8192 环境评测图报告 30/60 分钟速度误差约 0.45/0.35 m/s，不能拿来解释上面同次试验。
@@ -95,6 +97,9 @@ RTX 5090、4096 环境、单种子，训练前另有 146 秒编译：30 分钟�
 本次仅阅读源码与作者报告，未重跑训练。没有看到该提交内附训练权重，也没有看到本配方的真机结果。对设备复现要另外固定命令分布、地板重置比例、种子、编译和评估计时；上下限、接触和自碰撞不能靠仿真结果替代实测。
 
 ## 关联页面
+
+- [SuperMimic AMP](supermimic-amp-jonnyding.md) 与 [TrackerLab SuperMimic](trackerlab-supermimic.md)：不同项目，训练后端、参考监督与评测协议不可互换。
+
 
 - [SuperMimic](./paper-supermimic.md)：世界模型与解析策略梯度的上游方法。
 - [AMP 奖励](../methods/amp-reward.md)：区分判别回报与逐帧动作追踪。

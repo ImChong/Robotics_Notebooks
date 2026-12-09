@@ -155,6 +155,9 @@ FAST-LIO 的 ROS 1 建图路径示例。先按扫描的时间边界配对 IMU，
 
 ## 关联页面
 
+- [CIO-LIO](../entities/cio-lio.md)：区分单帧方向性协方差和较长时间的累积漂移监视。
+
+
 - [EKF](../formalizations/ekf.md)
 - [传感器融合](../concepts/sensor-fusion.md)
 - [LiDAR / LIO / VIO 选型](../comparisons/lidar-slam-lio-vio-selection.md)

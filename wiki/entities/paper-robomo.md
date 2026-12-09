@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-model, whole-body-control, humanoid]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-09
 project_id: robomo
 arxiv: "2612.06159"
 project: https://robo-mo.github.io/
@@ -59,6 +59,8 @@ flowchart LR
 | 文本动作，Isaac Gym / MuJoCo（表 II） | 95.14% → 99.16% / 95.90% → 98.91% |
 | 音乐舞蹈，Isaac Gym / MuJoCo（表 IV） | 88.29% → 92.79% / 84.69% → 91.89% |
 | Unitree G1（图 6、9–10） | 展示文本和音乐驱动的全身动作及长序列；未按同一仿真口径给出真机成功率 |
+
+99.16% 是 Isaac Gym 文本参考的跟踪成功率，较无物理引导高 4.02 个百分点；同一消融中根位置误差由 312.62 降至 213.44 mm。论文未给可单独重算该比例的完整分母与判据。作者新增的[状态预测图](https://robo-mo.github.io/#world-model-accuracy)报告文本／音乐多步状态预测 MSE 分别低于 0.019／0.023，参照是仿真状态，不是实机跟踪误差。新增[长序列展示](https://robo-mo.github.io/#long-horizon)仍不提供真机成功率。
 
 ## 工程实践
 

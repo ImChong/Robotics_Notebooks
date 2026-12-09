@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, foundation-model, segmentation, sam, sam2, video-segmentation, computer-vision, meta, promptable-segmentation]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-09
 arxiv: "2408.00714"
 code: https://github.com/facebookresearch/sam2
 related:
@@ -15,6 +15,8 @@ related:
   - ./dualmap.md
   - ./ov-sam3d.md
   - ./sam-3d-body.md
+original:
+  - ../../sources/papers/sam2_arxiv_2408_00714.md
 sources:
   - ../../sources/papers/sam2_arxiv_2408_00714.md
   - ../../sources/repos/sam2.md
@@ -22,7 +24,7 @@ sources:
 summary: "SAM 2（arXiv:2408.00714）：Meta FAIR 统一图像/视频可提示分割；Hiera + 流式 memory；SA-V；推理与训练代码 Apache-2.0（含 SAM 2.1）。"
 ---
 
-# SAM 2：图像与视频中的 Segment Anything
+# SAM 2：图像与视频中的 Segment Anything | SAM 2: Segment Anything in Images and Videos
 
 **SAM 2**（*Segment Anything Model 2*；论文 *SAM 2: Segment Anything in Images and Videos*，[arXiv:2408.00714](https://arxiv.org/abs/2408.00714)，[代码](https://github.com/facebookresearch/sam2)）由 **Meta FAIR** 提出：把 [SAM](./paper-segment-anything.md) 的可提示分割推广到视频（Promptable Visual Segmentation），用流式 memory 在任意帧提示并传播 masklet；同时在静态图上更准、约 **6×** 更快。仓库默认推荐 **SAM 2.1** 权重。
 
@@ -141,10 +143,10 @@ sequenceDiagram
 
 ## 实验与评测
 
-- **视频零样本：** 17 个基准；交互设定下约 **3×** 更少交互达更高精度。
-- **图像：** 37 个零样本集；SA-23 上 1-click mIoU **58.9**（SAM **58.1**），约 **6×** 更快。
+- **两种视频口径（§6.1–6.2）：** 9 个密标数据集用于模拟交互，每个交互帧 3 次点击，离线多遍按误差选帧，在线单遍纠错；作者在这组比较中报告用不到约三分之一的交互达到更高精度。另有 17 个基准用于仅给首帧提示的半监督 VOS，真值掩码提示时平均得分为 79.3（SAM + Cutie 74.1；VOST 按 J 计，其余按 J&F）。
+- **图像方式评测（表 5）：** 37 个数据集以单帧方式处理，其中 14 个是新纳入的视频集。只用 SA-1B 训练的对照在 SA-23 上获得 1-click mIoU 58.9（SAM 58.1），而两者在 SA-23 纯图像子集均为 60.8。A100 批量 10 的吞吐为 130.1 对 21.7 FPS，不能套用于视频或边缘设备。
 - **VOS：** Hiera-B+ / L 在 A100 约 **43.8 / 30.2 FPS**；SA-V val/test 显著高于既有 VOS 方法。
-- **数据引擎：** SAM 2 in-the-loop 标注相对既有 model-assisted 约 **8.4×** 更快（论文宣称）。
+- **数据引擎（§5.1 表 1）：** 人工编辑与模型辅助三阶段分别为逐帧 SAM 37.8 秒/帧、SAM 生成掩码加 SAM 2 传播 7.4 秒/帧、完整交互式 SAM 2 4.5 秒/帧。8.4 倍以第 1 阶段为对照，仍需人工验收。
 
 ## 结论
 
@@ -158,6 +160,8 @@ sequenceDiagram
 6. **仍无类别名** — 语义标签继续外接检测器/CLIP/VLM。
 
 ## 与其他工作对比
+
+附录 C 指出，SAM 2 只跨对象共享每帧图像特征，对象记忆与解码独立。[SAM1K](./paper-sam1k.md) 保持基础模型权重，以局部窗口和共享背景记忆进一步减少密集目标开销；其千目标首帧提示结果不是 SAM 2 的多帧交互成绩。
 
 | 对照 | 差异读法 |
 |------|----------|

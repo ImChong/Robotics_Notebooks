@@ -221,6 +221,10 @@ flowchart LR
 
 **方向 B：模仿学习初始化 / 动作跟踪**
 
+- [LuBan](../wiki/entities/paper-luban-quadruped.md)：对照四足 PPO 初始化与世界模型反传，分别看速度、落地和下蹲误差。
+- [TrackerLab SuperMimic](../wiki/entities/trackerlab-supermimic.md) 与 [SuperMimic AMP](../wiki/entities/supermimic-amp-jonnyding.md)：区分 PhysX 指定动作跟踪与 G1 命令式速度、起身训练。
+
+
 - [StyleWarp](../wiki/entities/paper-stylewarp.md) — 由少量周期步态构造相位对齐、速度可控的运动参考。
 - 用 MoCap 数据初始化 RL 策略，或全身动作跟踪
 - 关键词：ASE、CALM、[DeepMimic](../wiki/methods/deepmimic.md)、[BeyondMimic](../wiki/methods/beyondmimic.md)、[Sonic](../wiki/entities/nvidia-sonic.md)
