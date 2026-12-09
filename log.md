@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-09] ingest | 收录 Fotor Agent，区分代码生动态图形与独立 Code2Video 论文
+
 ## [2026-12-09] ingest | 收录 Genie Master-Harness 论文，核对 EEP、多机真机试验和仿真复测
 
 ## [2026-12-09] ingest | 分别收录尺度敏感打散、Nemotron-Cascade、MSA 与 ACORN
