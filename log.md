@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-09] ingest | 补入潜在动作模型独立概念，复用论文原文归档并链接 WAM 入口
+
 ## [2026-12-09] ingest | 收录 AdaRSI，核对按需适配、仿真对照与真机恢复
 
 ## [2026-12-09] ingest | 收录 Fotor Agent，区分代码生动态图形与独立 Code2Video 论文
