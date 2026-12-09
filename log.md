@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-09] ingest | 闭环协变量偏移 — 基于 DAgger 原文建立概念页，补充恢复数据与闭环评测要点，挂载模仿学习 Stage 1。
+
 ## [2026-12-09] ingest | 补入潜在动作模型独立概念，复用论文原文归档并链接 WAM 入口
 
 ## [2026-12-09] ingest | 收录 AdaRSI，核对按需适配、仿真对照与真机恢复
