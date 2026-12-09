@@ -336,6 +336,8 @@ flowchart TD
 
 ## 关联页面
 
+- [Irrotational Contact Fields](../entities/paper-irrotational-contact-fields.md)：用势函数构造无旋接触近似，分别处理凸性、摩擦与可微求解。
+
 - [solref（MuJoCo 约束参考加速度与软硬度参数）](./solref.md) — MuJoCo 凸软接触与等式约束的弹簧–阻尼参考与阻抗 `solimp` 参数化
 - [Floating Base Dynamics](./floating-base-dynamics.md) — 接触力作用的整机动力学
 - [Centroidal Dynamics](./centroidal-dynamics.md) — 接触力决定动量变化
