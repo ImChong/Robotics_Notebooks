@@ -2,7 +2,7 @@
 type: overview
 tags: [overview, technology-map, nvidia, isaac, isaac-sim, isaac-lab, cosmos, physical-ai, toolchain, sim2real, data-pipeline, deployment]
 status: complete
-updated: 2026-09-06
+updated: 2026-12-09
 related:
   - ../entities/isaac-sim.md
   - ../entities/isaac-lab.md
@@ -20,13 +20,17 @@ related:
   - ../entities/nvidia-osmo.md
   - ../concepts/software-in-the-loop.md
   - ./robot-training-stack-layers-technology-map.md
+original:
+  - ../../sources/blogs/nvidia_develop_humanoid_robot_policies_isaac_gr00t.md
+  - ../../sources/blogs/nvidia_mega_industrial_fleet_simulation.md
 sources:
+  - ../../sources/blogs/nvidia_mega_industrial_fleet_simulation.md
   - ../../sources/blogs/nvidia_develop_humanoid_robot_policies_isaac_gr00t.md
   - ../../sources/blogs/nvidia_isaac_lab_arena_generalist_policy_eval.md
   - ../../sources/repos/nvidia_cosmos.md
   - ../../sources/repos/nvidia_cosmos_cookbook.md
   - ../../sources/repos/isaac_ros_nvblox.md
-summary: "把本库已有的 NVIDIA 工具实体页按官方端到端 Physical AI 工作流的七段（采集/生成 → 策展增广评分 → 学习训练 → 微调评测 → SIL → 部署 → 真机）挂到同一张流程图上；同时标出截图里本站尚无独立节点的环节（Arbitrator、Custom Checker、MEGA 等）。"
+summary: "把本库已有的 NVIDIA 工具实体页按官方端到端 Physical AI 工作流的七段（采集/生成 → 策展增广评分 → 学习训练 → 微调评测 → SIL → 部署 → 真机）挂到同一张流程图上；同时标出截图里本站尚无独立节点的环节（Arbitrator、Custom Checker 等）。"
 ---
 
 # NVIDIA Physical AI 工具链技术地图（汇总节点）
@@ -88,7 +92,8 @@ flowchart LR
   end
 
   subgraph S5["⑤ SIL 测试"]
-    SIL["Isaac Sim + Isaac ROS<br/>（MEGA：本站无页）"]
+    SIL["Isaac Sim + Isaac ROS<br/>单机软件闭环回归"]
+    MEGA["Mega 蓝图<br/>另行验证车队级任务、接口和调度"]
   end
 
   subgraph S6["⑥ 部署"]
@@ -98,6 +103,7 @@ flowchart LR
   REAL --> VID
   SIMR --> VID
   SIMR --> SIL
+  SIMR --> MEGA
   DS --> FT
   PIPE --> FT
   ARENA --> SIL
@@ -123,7 +129,7 @@ flowchart LR
 | **横切编排** | Workflow Orchestration（截图未画） | [NVIDIA OSMO](../entities/nvidia-osmo.md) | YAML 串联仿真/训练/边缘 HIL，跨 K8s 集群 |
 | **④ 策略微调** | Fine Tuning Policy | [Isaac GR00T](../entities/isaac-gr00t.md)、[SO-101 Sim2Real 动手课](../entities/nvidia-so101-sim2real-lab-workflow.md) | VLA 后训练与 checkpoint 产出 |
 | **④ 评测** | Isaac Arena | [Isaac Lab-Arena](../entities/isaac-lab-arena.md)、[DexBench](../entities/dexbench.md)、[Lightwheel RoboFinals](../entities/lightwheel-robofinals.md) | 通才策略的大规模并行评测 |
-| **⑤ SIL 测试** | MEGA / Isaac Sim / Isaac ROS | [Software-in-the-Loop](../concepts/software-in-the-loop.md)、[Hardware-in-the-Loop](../concepts/hardware-in-the-loop.md)、[Isaac Sim](../entities/isaac-sim.md) | 上机前跑真实软件栈回归 |
+| **⑤ SIL 测试** | MEGA / Isaac Sim / Isaac ROS | [Software-in-the-Loop](../concepts/software-in-the-loop.md)、[Hardware-in-the-Loop](../concepts/hardware-in-the-loop.md)、[Isaac Sim](../entities/isaac-sim.md) | 上机前跑真实软件栈回归；[Mega 一手技术归档](../../sources/blogs/nvidia_mega_industrial_fleet_simulation.md)是异构车队数字孪生侧支，不是单机 SIL 必选项 |
 | **⑥ 部署** | Isaac ROS | [Isaac ROS Deploy](../entities/isaac-ros-deploy.md)、[Isaac ROS Nvblox](../entities/isaac-ros-nvblox.md)、[Isaac ROS Visual SLAM](../entities/isaac-ros-visual-slam.md)、[cuRobo](../entities/curobo.md)、[TensorRT](../entities/tensorrt.md)、[NVIDIA Jetson](../entities/nvidia-jetson.md)、[Jetson Orin NX](../entities/jetson-orin-nx.md) | LEAPP 策略 + 感知/规划/推理落到 ROS 2 |
 | **⑥ 端到端案例** | —（截图未画） | [GR00T G1 E2E 动手课](../entities/nvidia-gr00t-e2e-g1-workflow.md)、[Spot locomotion Sim2Real](../entities/nvidia-isaac-lab-spot-locomotion-sim2real.md)、[UR10e 工业装配 Sim2Real](../entities/nvidia-isaac-lab-ur10e-industrial-assembly-sim2real.md)、[GR00T-VisualSim2Real](../entities/gr00t-visual-sim2real.md) | 官方把全链跑通的公开样例 |
 
@@ -141,12 +147,22 @@ flowchart LR
 | 上机部署（感知 SLAM） | [Isaac ROS Visual SLAM](../entities/isaac-ros-visual-slam.md) | [TensorRT](../entities/tensorrt.md) + [Jetson](../entities/nvidia-jetson.md) |
 | 跨段自动化管线 | [NVIDIA OSMO](../entities/nvidia-osmo.md) | [HIL 概念](../concepts/hardware-in-the-loop.md) + [Isaac Sim SDG 教程](https://nvidia.github.io/OSMO/main/user_guide/how_to/isaac_sim_sdg.html) |
 
+### 三类验证别混算
+
+| 验证对象 | 锁定的输入 | 合理的输出 |
+|---|---|---|
+| 策略质量（Arena） | 同一 checkpoint、场景、初始条件和成功判据 | 完整回合总数、成功率、失败类型。官方 G1 静态搬苹果教程的 600 步示例只跑约 1 回合，不能拿来报成功率。 |
+| 部署接口（SIL → HIL） | 目标运行时、LEAPP 包、机器人描述及 ROS 2 接线版本 | 先在仿真中核对观测/动作字段与单位，再在目标硬件核对频率、超时与失联后的动作处理。Triton 执行 ONNX；ROS 2 节点图与 ros2_control 是不同接入方式。 |
+| 多机器人车队（Mega） | 数字孪生场景、车队任务及传感/执行接口 | 分别检查任务调度和数据时序，不把车队演示当作单机策略成绩或实车安全证明。 |
+
+[Isaac ROS 5.1 发布说明](https://nvidia-isaac-ros.github.io/v/release-5.1/releases/index.html)记录了 G1 的 GR00T 参考架构回归，以及部署侧从 LEAPP 元数据设置输入发布频率和输出轨迹时序的支持。把软件和导出包版本一起固定，不把该版的接口能力直接套到其他发行版或任意机器人上。
+
 ## 局限与风险
 
 - **这是厂商视角的自洽图，不是唯一路径**：第③段可换 [MuJoCo / mjlab](./robot-training-stack-layers-technology-map.md) 系，第②段的生成增广也不是训练的必要条件；按段替换比整链锁定更稳。
 - **截图里的多个节点本站没有独立页**（不为凑图造空壳页）：
   - **Arbitrator**、**Custom Checker** — 目前只在 [NVIDIA Cosmos](../entities/nvidia-cosmos.md)、[Cosmos 3](../entities/cosmos-3.md) 内被提及，未单独升格。
-  - **MEGA** — 本站无任何页面覆盖；**推测**为 Omniverse 侧的大规模工厂/车队数字孪生蓝图，待查证官方资料后再升格，不要按推测写页。
+  - **Mega** — 已核实为 [NVIDIA 官方车队仿真蓝图](../../sources/blogs/nvidia_mega_industrial_fleet_simulation.md)：联接车队管理、机器人软件容器、OpenUSD 世界仿真、传感输出及多频率调度；这里仅列定位，不新建空壳实体。
   - **Isaac ROS 总览页** — 本站已有 [Deploy](../entities/isaac-ros-deploy.md)、[Nvblox](../entities/isaac-ros-nvblox.md)、[Visual SLAM](../entities/isaac-ros-visual-slam.md) 等组件页，仍缺单一「Isaac ROS 框架总览」页。
 - **版本漂移**：[Isaac Gym](../entities/isaac-gym.md) 已 deprecated；Cosmos 1.x/2.x 配方（Cookbook）为有限维护，新工作在 Cosmos 3。读本页表格时以各实体页的版本说明为准。
 - **生成数据的评分不是物理证明**：Cosmos Reason 之类 critic 只能滤「看起来不合理」，替代不了 SIL 与真机回归。
@@ -168,7 +184,8 @@ flowchart LR
 
 ## 参考来源
 
-- 本页为 **站内归纳**：节点事实全部来自上列各实体页；分段结构来自用户提供的 NVIDIA 端到端工作流截图（2026-09-06）。
+- 七段是根据 2026-09-06 工作流截图整理的站内导览，不等同于 NVIDIA GR00T 博客发表的五阶段工作流。公开一手原文用于核对 GR00T 案例、Mega 职责和部署接口；截图没有可公开引用的原始文件。
+- [NVIDIA Mega 车队仿真技术博客归档](../../sources/blogs/nvidia_mega_industrial_fleet_simulation.md)
 - [NVIDIA Isaac GR00T 端到端平台博客归档](../../sources/blogs/nvidia_develop_humanoid_robot_policies_isaac_gr00t.md)
 - [Isaac Lab-Arena 通才策略评测博客归档](../../sources/blogs/nvidia_isaac_lab_arena_generalist_policy_eval.md)
 - [NVIDIA Cosmos 仓库归档](../../sources/repos/nvidia_cosmos.md)、[Cosmos Cookbook 归档](../../sources/repos/nvidia_cosmos_cookbook.md)
