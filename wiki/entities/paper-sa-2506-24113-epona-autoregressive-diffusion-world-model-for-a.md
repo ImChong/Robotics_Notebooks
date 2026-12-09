@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-09
 arxiv: "2506.24113"
 venue: "arXiv 2025"
 code: https://kevin-thu.github.io/Epona/
@@ -18,11 +18,16 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2506_24113_epona-autoregressive-diffusion-world-mod.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+  - ../../sources/papers/sa-2506-24113-epona-autoregressive-diffusion-world-model-for-a_arxiv_2506_24113.md
+  - ../../sources/repos/kevin-thu-epona.md
+  - ../../sources/sites/sa-2506-24113-epona-autoregressive-diffusion-world-model-for-a-project.md
+original:
+  - ../../sources/papers/sa-2506-24113-epona-autoregressive-diffusion-world-model-for-a_arxiv_2506_24113.md
 ---
 
 # Epona
 
-**Epona: Autoregressive Diffusion World Model for Autonomous Driving** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 429/571** 篇，分组 **82 Autonomous Driving**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+**Epona: Autoregressive Diffusion World Model for Autonomous Driving** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 429/571** 篇，分组 **82 Autonomous Driving**。
 
 ## 一句话定义
 
@@ -74,36 +79,57 @@ flowchart TD
 
 ## 核心机制（归纳）
 
-### 策展导读要点
-
-Autoregressive diffusion world model for autonomous driving.
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
+Epona 在同一潜变量块中联合预测场景和自车轨迹，随后用相对位姿和潜变量滑窗推进下一次预测。
 
 ## 评测与指标
 
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://arxiv.org/abs/2506.24113) 为准。
-- 横向对照请回到 [技术地图](../overview/sun-awesome-wm-technology-map.md) 同分组条目。
+表 1 的 nuScenes FVD 为 82.8，Vista 为 89.4。表 2 在 RTX 4090 上显示 10 步时轨迹支路约 0.03 s、视觉支路约 0.3 s，两个数字均未计共享约 0.02 s 的主干。表 5 取消联合预测训练，NAVSIM PDMS 由 86.2 降至 78.1。
 
 ## 与其他工作对比
 
-- 本页 **不做** 与具体基线的逐项数值对比；同分组的横向对照请回到 [技术地图](../overview/sun-awesome-wm-technology-map.md) 的 **82 Autonomous Driving** 分组逐条展开。
-- 如果站内已经有这篇的深读页（含机构、实验表与源码运行时序图），请以那一页为准；本页只保留清单要点。
-- 与清单内相邻条目孰优孰劣，本页不下结论：Awesome Highlights 可能滞后于论文最新版本，差异应以各自原文的问题设定与评测口径为准。
+同分组的项目索引见[技术地图](../overview/sun-awesome-wm-technology-map.md)。对照实验时保留各原文的任务、输入和评分口径。
 
 ## 结论
 
-**这一页能给你的是「Epona」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
+联合训练带来的规划收益可从 NAVSIM 消融中观察。
 
-- 可确证的只有清单坐标：分组 **82 Autonomous Driving**，以及 Highlights 点出的问题设定；本页不自行推导新结论。
-- 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
-- 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
+- 分别保存使用真实轨迹和模型自预测轨迹的配置。
+- 对照不同去噪步数时单列共享主干耗时。
+- 用驾驶规划指标和视频分布指标分别验收。
 
-## 常见误区
+## 原文核对
 
-1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
-2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+通读正文第 1–5 节、表 1–8、图 1–10 和附录 A–C。
+
+[论文 PDF](https://arxiv.org/pdf/2506.24113v1) · [原文归档](../../sources/papers/sa-2506-24113-epona-autoregressive-diffusion-world-model-for-a_arxiv_2506_24113.md)
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant S as test_nuplan.py
+  participant D as NuPlan DataLoader
+  participant V as VAETokenizer
+  participant M as TrainTransformersDiT
+  S->>D: 读取测试图像与旋转矩阵
+  S->>V: 编码起始条件帧
+  S->>M: step_eval 接收滑窗潜变量和相对位姿
+  M->>S: 返回新帧潜变量并更新滑窗
+  S->>V: 成组解码潜变量并保存帧与视频
+```
+
+公开 nuPlan 测试脚本用真实轨迹作条件，明确设置 self_pred_traj=False。图覆盖此开环视频生成路径。
+
+> 核对依据（2026-12-09）：[`Kevin-thu/Epona@69b24c55`](https://github.com/Kevin-thu/Epona/tree/69b24c55f5ab8b3ffde8fa55e9f833bfe64d2c68) · [`README.md`](https://github.com/Kevin-thu/Epona/blob/69b24c55f5ab8b3ffde8fa55e9f833bfe64d2c68/README.md)、[`scripts/test/test_nuplan.py`](https://github.com/Kevin-thu/Epona/blob/69b24c55f5ab8b3ffde8fa55e9f833bfe64d2c68/scripts/test/test_nuplan.py)、[`models/model.py`](https://github.com/Kevin-thu/Epona/blob/69b24c55f5ab8b3ffde8fa55e9f833bfe64d2c68/models/model.py)。
+
+## 工程实践
+
+分开记录轨迹规划的调用延迟与单帧生成开销。长视频外观的定性样例不直接测量开放道路的闭环表现。
+
+## 常见误区与局限
+
+公开 nuPlan 示例使用真实轨迹作为条件。该路径能核对视频续写，论文中的联合轨迹预测由另外的实验配置评估。
 
 ## 关联页面
 
@@ -113,6 +139,9 @@ Autoregressive diffusion world model for autonomous driving.
 
 ## 参考来源
 
+- [原文归档](../../sources/papers/sa-2506-24113-epona-autoregressive-diffusion-world-model-for-a_arxiv_2506_24113.md)
+- [官方源码及版本](../../sources/repos/kevin-thu-epona.md)
+- [官方项目页核对](../../sources/sites/sa-2506-24113-epona-autoregressive-diffusion-world-model-for-a-project.md)
 - [`sources/papers/sun_awesome_wm_2506_24113_epona-autoregressive-diffusion-world-mod.md`](../../sources/papers/sun_awesome_wm_2506_24113_epona-autoregressive-diffusion-world-mod.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_wm_catalog.md`](../../sources/papers/sun_awesome_wm_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-models.md`](../../sources/repos/awesome-world-models.md)

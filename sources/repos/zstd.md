@@ -14,6 +14,10 @@
 - **一句话说明：** 面向 **实时压缩** 的无损算法：默认档位常达 **zlib 级或更好压缩比**，压缩/解压 **数百 MB/s～数 GB/s**；格式 **稳定且 RFC 文档化**；CLI 可读写 `.zst`/`.gz`/`.xz`/`.lz4`；内置 **字典训练** 优化小记录/小文件。
 - **沉淀到 wiki：** 是 → [`wiki/entities/zstandard.md`](../../wiki/entities/zstandard.md)
 
+- **通读：** 已完成
+
+- **核对范围：** 通读 facebook/zstd 固定提交 52b43d1f 的 README、CLI 调用、压缩文件 I/O 与流式压缩入口
+
 ## 开源核查（2026-09-24）
 
 | 项 | 状态 |
@@ -55,3 +59,14 @@
 - [LZ4（实体）](../../wiki/entities/lz4.md)
 - [LZ4 vs Zstandard（选型对比）](../../wiki/comparisons/lz4-vs-zstandard.md)
 - [RFC 8878 归档](../sites/rfc-8878-zstandard.md)
+
+## Zstandard（zstd） 的一手资料复核
+
+- 单文件压缩委派给 FIO_compressFilename。字典可改善小记录压缩，解压端也要有匹配字典。通用标准帧与索引、分块策略是不同问题。
+- 对应条目：[Zstandard（zstd）](../../wiki/entities/zstandard.md)
+
+## Zstandard（zstd） 的运行入口核对
+
+- **提交及入口：** [`facebook/zstd@52b43d1f`](https://github.com/facebook/zstd/tree/52b43d1fd4397f56bf8256e139250e6f29972fd0) · [`README.md`](https://github.com/facebook/zstd/blob/52b43d1fd4397f56bf8256e139250e6f29972fd0/README.md)、[`programs/zstdcli.c`](https://github.com/facebook/zstd/blob/52b43d1fd4397f56bf8256e139250e6f29972fd0/programs/zstdcli.c)、[`programs/fileio.c`](https://github.com/facebook/zstd/blob/52b43d1fd4397f56bf8256e139250e6f29972fd0/programs/fileio.c)、[`lib/compress/zstd_compress.c`](https://github.com/facebook/zstd/blob/52b43d1fd4397f56bf8256e139250e6f29972fd0/lib/compress/zstd_compress.c)
+- **核对结果：** 图覆盖 zstd 单文件 CLI 压缩，缓冲读写与 ZSTD 压缩上下文分离。
+- **对应条目：** [Zstandard（zstd）](../../wiki/entities/zstandard.md)

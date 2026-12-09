@@ -24,3 +24,11 @@
 
 - [mimic-video（Video-Action Model）](../../wiki/methods/mimic-video.md) — 读者向归纳与与其他路线的关系
 - 技术细节以 [sources/papers/mimic_video_arxiv_2512_15692.md](../papers/mimic_video_arxiv_2512_15692.md) 为准
+
+## 公开资源复核
+
+- **核对日期：** 2026-12-09
+- **核对结果：** 图覆盖 LIBERO 公开评测。video backbone 与 action decoder 分别加载，动作缓存执行到设定步数后重新推理。
+- **代码：** <https://github.com/mimic-video/mimic-video> · [源码归档](../repos/mimic-video-mimic-video.md)
+- **原文：** [原文归档](../papers/mimic_video_reading_arxiv_2512_15692_mv3.md)
+- **对应条目：** [mimic-video](../../wiki/entities/paper-sa-2512-15692-mimic-video-video-action-models-for-generalizabl.md)

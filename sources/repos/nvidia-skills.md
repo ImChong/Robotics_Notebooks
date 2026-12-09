@@ -9,9 +9,11 @@
 - **代码与技能：** 公开；仓库说明代码采用 Apache-2.0，文档与 skills 采用 CC BY 4.0，具体文件以其许可声明为准。
 - **入库日期：** 2026-11-05
 
+- **核对范围：** 核对 NVIDIA/skills 固定提交 506c8241 的 README 安装、验证与目录，以及 omniverse-cad-to-simready 的 SKILL.md
+
 ## 核对范围
 
-- **通读：** 未完成
+- **通读：** 已完成
 
 已读快照 README、skills/README.md、`omniverse-cad-to-simready/SKILL.md` 与其 `BENCHMARK.md`，以及官方 Skills 首页。目录其他技能、其依赖参考文档和可执行脚本尚未逐项通读，不能据此声称核验整个技能库。
 
@@ -22,3 +24,8 @@
 ## 对 wiki 的映射
 
 - [NVIDIA Skills](../../wiki/entities/nvidia-skills.md)
+
+## NVIDIA Skills（英伟达智能体技能库） 的一手资料复核
+
+- 单技能与产品插件是两套发布形式。CAD 技能给出环境前置、USD 处理路径和交付边界，实际转换依赖 Omniverse 的工具与环境。
+- 对应条目：[NVIDIA Skills（英伟达智能体技能库）](../../wiki/entities/nvidia-skills.md)

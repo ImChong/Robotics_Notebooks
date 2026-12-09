@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-09
 arxiv: "2605.07514"
 venue: "arXiv 2025"
 summary: "Diagnoses dynamic consistency in world action models."
@@ -17,11 +17,14 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2605_07514_action-state-consistency-is-the-future-c.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+  - ../../sources/papers/sa-2605-07514-action-state-consistency-is-the-future-compatibl_arxiv_2605_07514.md
+original:
+  - ../../sources/papers/sa-2605-07514-action-state-consistency-is-the-future-compatibl_arxiv_2605_07514.md
 ---
 
 # Action-State Consistency
 
-**Action-State Consistency: Is the Future Compatible? Diagnosing Dynamic Consistency in World Action Models** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 276/571** 篇，分组 **812 Manipulation**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+**Action-State Consistency: Is the Future Compatible? Diagnosing Dynamic Consistency in World Action Models** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 276/571** 篇，分组 **812 Manipulation**。
 
 ## 一句话定义
 
@@ -68,36 +71,43 @@ flowchart TD
 
 ## 核心机制（归纳）
 
-### 策展导读要点
-
-Diagnoses dynamic consistency in world action models.
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
+论文比较预测与执行后的潜变量，并提出通过预测候选之间的共识来选择动作。
 
 ## 评测与指标
 
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://arxiv.org/abs/2605.07514) 为准。
-- 横向对照请回到 [技术地图](../overview/sun-awesome-wm-technology-map.md) 同分组条目。
+离线诊断在 VAE 解码前比较预测和执行后观测的潜变量 MSE。在线共识对预测未来取均值，选择距离均值最近的候选分支。N=8 时 RoboCasa 成功率 66.6%→67.3%，RoboTwin 2.0 Easy 为 90.2%→93.0%。按任务筛选的一致性对齐子集 AUC 为 0.77/0.88。
 
 ## 与其他工作对比
 
-- 本页 **不做** 与具体基线的逐项数值对比；同分组的横向对照请回到 [技术地图](../overview/sun-awesome-wm-technology-map.md) 的 **812 Manipulation** 分组逐条展开。
-- 如果站内已经有这篇的深读页（含机构、实验表与源码运行时序图），请以那一页为准；本页只保留清单要点。
-- 与清单内相邻条目孰优孰劣，本页不下结论：Awesome Highlights 可能滞后于论文最新版本，差异应以各自原文的问题设定与评测口径为准。
+同分组的项目索引见[技术地图](../overview/sun-awesome-wm-technology-map.md)。对照实验时保留各原文的任务、输入和评分口径。
 
 ## 结论
 
-**这一页能给你的是「Action-State Consistency」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
+测得的一致性受真实运动幅度影响，候选共识仍可在两套仿真任务上改善结果。
 
-- 可确证的只有清单坐标：分组 **812 Manipulation**，以及 Highlights 点出的问题设定；本页不自行推导新结论。
-- 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
-- 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
+- 把低运动和停滞失败单列。
+- 报告候选数与采样的端到端成本。
+- 保留整个获选动作分支，核查动作旋转表示。
 
-## 常见误区
+## 原文核对
 
-1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
-2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+通读第 1–6 节、表 1–2 与附录 A–K，包括逐任务 ROC、两种筛选算法和背景塌缩样例。
+
+[论文 PDF](https://arxiv.org/pdf/2605.07514v1) · [原文归档](../../sources/papers/sa-2605-07514-action-state-consistency-is-the-future-compatibl_arxiv_2605_07514.md)
+
+## 源码运行时序图
+
+**待核对**。原文链接的 Cosmos Policy 与 LingBot-VA 分别是实验基座或对照。没有核验到作者的候选筛选与未来一致性评估入口。
+
+> 核对依据（2026-12-09）：<https://arxiv.org/abs/2605.07514v1>、<https://github.com/nvlabs/cosmos-policy>、<https://github.com/robbyant/lingbot-va>。
+
+## 工程实践
+
+低动态的失败片段易出现虚高一致性。附录 F 的直接动作加权两项均弱于保留一条候选，实验的低墙钟开销依赖并行 GPU，真机无法重置时仅能采用预测共识路径。
+
+## 常见误区与局限
+
+低运动背景可使失败轨迹得到较高一致性。需要重置环境的探索式选择只作为仿真对照。
 
 ## 关联页面
 
@@ -107,6 +117,7 @@ Diagnoses dynamic consistency in world action models.
 
 ## 参考来源
 
+- [原文归档](../../sources/papers/sa-2605-07514-action-state-consistency-is-the-future-compatibl_arxiv_2605_07514.md)
 - [`sources/papers/sun_awesome_wm_2605_07514_action-state-consistency-is-the-future-c.md`](../../sources/papers/sun_awesome_wm_2605_07514_action-state-consistency-is-the-future-c.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_wm_catalog.md`](../../sources/papers/sun_awesome_wm_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-models.md`](../../sources/repos/awesome-world-models.md)

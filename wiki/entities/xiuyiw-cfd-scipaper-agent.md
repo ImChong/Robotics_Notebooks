@@ -7,8 +7,10 @@ tags:
   - caa-cfd
   - engineering
 status: complete
-updated: 2026-10-07
+updated: 2026-12-09
 summary: "CFD SciPaper Agent（Xiuyiw/CFD-SCIPaper-Agent）是面向 CFD 研究者的作者在环工具，把成熟计算证据整理为可辩护研究方向、可复现图表和可追溯论文文字"
+original:
+  - ../../sources/repos/xiuyiw-cfd-scipaper-agent.md
 sources:
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/xiuyiw-cfd-scipaper-agent.md
@@ -38,6 +40,16 @@ CFD SciPaper Agent（Xiuyiw/CFD-SCIPaper-Agent）是面向 CFD 研究者的作�
 
 **工作流：** 从已完成的 CFD 证据出发，由工具辅助提出研究方向、组织图表并生成带来源的文本，作者负责选择和审阅。
 
+```mermaid
+flowchart LR
+    Cases["既有计算资料"] --> Inspect["索引来源和变化"]
+    Inspect --> Qualify["检查案例可比性、单位与证据"]
+    Qualify --> Approval["作者确认选题及关注量"]
+    Approval --> Analyze["只分析声明的离散案例"]
+    Analyze --> Figure["交付源数据、图件和 caption"]
+    Figure --> Text["数值回链验证的文本候选"]
+```
+
 ## 工程实践
 
 1. 从目标问题识别所需的 Skill、MCP、CLI 或软件接口，不把指导文件当成求解器。
@@ -48,13 +60,13 @@ CFD SciPaper Agent（Xiuyiw/CFD-SCIPaper-Agent）是面向 CFD 研究者的作�
 
 ## 局限与风险
 
-不是自动论文生成器；结果依赖真实 CFD 数据与研究者把关，不能把叙述流畅度当作科学有效性。
+索引资料不等于确认收敛或验证物理主张。官方合成层流管流例程有解析数值对照，没有外部验证数据，因此应停留在通过检查的数值观察，不上升为物理验证。作者须核对外推和结论范围。
 
 源码状态核验：该 GitHub 仓库于 2026-10-07 可公开访问。仓库 API 报告许可证为 Apache-2.0。 
 
 ## 源码运行时序图
 
-入口：`cfdpaper`（`pyproject.toml` 中 `cfdpaper = "cfdpaper.cli:app"`，Typer CLI；另有可选 `cfdpaper-mcp`），下图为 README 与 `cli.py` 中结构化记录主线 `init → inspect → plan → qualify → analyze → figure → write`。
+入口：`cfdpaper`（`pyproject.toml` 中 `cfdpaper = "cfdpaper.cli:app"`，Typer CLI；另有可选 `cfdpaper-mcp`），下图为 README 与 `cli.py` 中结构化记录主线 `init → inspect → qualify → plan → 批准关注量 → analyze → figure → write`。
 
 ```mermaid
 sequenceDiagram
@@ -71,13 +83,13 @@ sequenceDiagram
     U->>CLI: cfdpaper inspect ROOT
     CLI->>IX: ProjectIndexer(store).inspect()
     IX->>ST: index_source / mark_stale_except，随后 set_stage("inspected")
-    U->>CLI: cfdpaper plan ROOT --candidates ... --approve-topic --author
-    CLI->>PL: run_plan（加锁，fast inspect，rank_topics，写 topic-ranking.json）
-    PL->>ST: save_workflow_transition（plan checkpoint）
     U->>CLI: cfdpaper qualify ROOT --records --observations --question
     CLI->>QS: run_qualify
-    QS->>PL: run_plan(root)（取 plan_fingerprint）
-    QS->>QS: qualify_comparison + propose_qoi_contract，写 qualification-report.json
+    QS->>PL: run_plan 取选题指纹作为来源绑定
+    QS->>QS: 核验案例并生成关注量候选
+    U->>CLI: cfdpaper plan ROOT --candidates ... --approve-topic --author
+    CLI->>PL: run_plan（排序候选并保存作者选择）
+    PL->>ST: 保存选题结果
     U->>CLI: cfdpaper qualify ROOT --approve-qoi-contract ID --author
     CLI->>QS: approve_qoi_contract（lock_qoi_contract，写 locked-qoi-contract.json）
     U->>CLI: cfdpaper analyze ROOT
@@ -93,7 +105,7 @@ sequenceDiagram
     CLI->>QS: approve_final_artifact（校验指纹，stage=artifact-approved）
 ```
 
-图依据：Xiuyiw/CFD-SCIPaper-Agent@082a94f，读过 `README.md`、`pyproject.toml`、`docs/architecture/overview.md`、`examples/quickstart/README.md`、`src/cfdpaper/cli.py`、`state.py`、`indexing.py`、`planning.py`、`qualification/service.py`。`research` / `report` / `author` / `portable` / `mcp` 等扩展子命令及 `write --artifact results-section|manuscript` 路线未画。
+图依据：[固定源码](https://github.com/Xiuyiw/CFD-SCIPaper-Agent/tree/fc95edefb36972a312b22cb6e90e2441eb042e9d) 的 `README.md`、`examples/steady_laminar_pipe/README.md`、`cli.py` 和 `qualification/service.py`。`research` / `report` / `author` / `portable` / `mcp` 等扩展子命令及 `write --artifact results-section|manuscript` 路线未画。
 
 ## 关联页面
 
@@ -108,7 +120,7 @@ sequenceDiagram
 - [公众号文章原始资料归档](../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - [GitHub 仓库资料归档](../../sources/repos/xiuyiw-cfd-scipaper-agent.md)
 - [Xiuyiw/CFD-SCIPaper-Agent 官方仓库](<https://github.com/Xiuyiw/CFD-SCIPaper-Agent>)
-- 源码核对（2026-11-02）：Xiuyiw/CFD-SCIPaper-Agent@082a94f，读过 README.md、pyproject.toml、docs/architecture/overview.md、examples/quickstart/README.md、src/cfdpaper/cli.py、state.py、indexing.py、planning.py、qualification/service.py；时序图依据以上文件，未运行代码。
+- [官方合成管流案例](https://github.com/Xiuyiw/CFD-SCIPaper-Agent/tree/fc95edefb36972a312b22cb6e90e2441eb042e9d/examples/steady_laminar_pipe)，未运行代码。
 
 ## 推荐继续阅读
 

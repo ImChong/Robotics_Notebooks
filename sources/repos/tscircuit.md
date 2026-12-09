@@ -42,3 +42,9 @@ tscircuit 官方 GitHub 仓库公开发布主 npm 包，仓库 README 与 packag
 - **传感与接口板：** 以代码复用电源、MCU、连接器和传感电路模块，便于参数化板卡变体与 Git 评审。
 - **工具链分工：** tscircuit 适合代码化建模、协作与快速生成；与 [KiCad](../../wiki/entities/kicad.md) 可通过格式导出互通。制造前仍须检查电气规则、PCB 细节并完成实物验证。
 
+## tscircuit（代码化电子设计工具链） 的运行入口核对
+
+- **提交及入口：** [`tscircuit/tscircuit@4754640d`](https://github.com/tscircuit/tscircuit/tree/4754640de8d623cb3b08ee9f013615e3ad12b124) · [`README.md`](https://github.com/tscircuit/tscircuit/blob/4754640de8d623cb3b08ee9f013615e3ad12b124/README.md)、[`package.json`](https://github.com/tscircuit/tscircuit/blob/4754640de8d623cb3b08ee9f013615e3ad12b124/package.json)、[`cli.mjs`](https://github.com/tscircuit/tscircuit/blob/4754640de8d623cb3b08ee9f013615e3ad12b124/cli.mjs)
+- **核对结果：** 图覆盖 tscircuit 包为 tsci 提供的启动入口，项目本地包可优先提供浏览器运行资源。
+- **对应条目：** [tscircuit（代码化电子设计工具链）](../../wiki/entities/tscircuit.md)
+- **原文：** [项目原文](pcb-design-readme-review-2026-11-16.md)

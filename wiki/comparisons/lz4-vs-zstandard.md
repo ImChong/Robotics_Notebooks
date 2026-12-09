@@ -13,6 +13,9 @@ sources:
   - ../../sources/repos/lz4.md
   - ../../sources/repos/zstd.md
   - ../../sources/sites/rfc-8878-zstandard.md
+original:
+  - ../../sources/repos/lz4.md
+  - ../../sources/repos/zstd.md
 summary: "LZ4 vs Zstandard：同作者生态下的速度–压缩比谱；LZ4 极致解压吞吐，zstd 默认档更高比+RFC 格式+字典训练；机器人热路径 vs 归档/传输选型。"
 ---
 
@@ -20,7 +23,7 @@ summary: "LZ4 vs Zstandard：同作者生态下的速度–压缩比谱；LZ4 �
 
 两者均为 **Yann Collet** 主导的无损压缩栈，常一同出现在 **日志、数据集、Python joblib、对象存储** 选型中；差异在 **默认平衡点** 与 **格式标准化**，而非「能否无损」。
 
-## 一句话概括
+## 一句话定义
 
 - **LZ4**：**解压与默认压缩极快**，压缩比约 **~2.1×**（Silesia，官方 README 表），格式见 GitHub `doc/`。
 - **Zstandard**：**zlib 级或更好压缩比**（`-1` 约 **~2.9×**）且 **数百 MB/s 级** 压缩，**RFC 8878** 格式 + **字典训练** 对小记录友好。
@@ -36,7 +39,11 @@ summary: "LZ4 vs Zstandard：同作者生态下的速度–压缩比谱；LZ4 �
 | Silesia | Silesia Compression Corpus | 两项目 README 共用基准语料 |
 | lzbench | — | 社区 in-memory 压缩基准工具 |
 
-## 核心差异（一手 README / RFC）
+## 为什么重要
+
+同一组记录经过不同压缩后，可能由 CPU 瓶颈换成带宽瓶颈；以实测尾延迟和传输大小决定，而不是只跑单核解压。
+
+## 核心原理与差异（一手 README / RFC）
 
 | 维度 | LZ4 | Zstandard（zstd） |
 |------|-----|-------------------|
@@ -52,7 +59,7 @@ summary: "LZ4 vs Zstandard：同作者生态下的速度–压缩比谱；LZ4 �
 
 数值来源：两仓库 **dev README** 中 lzbench + Silesia 表（同代硬件 i7-9700K 类）；实际 payload（浮点数组、protobuf、文本 JSON）会偏离，**应用自己的块做 A/B**。
 
-## 选型建议（机器人研发栈）
+## 工程实践：选型建议（机器人研发栈）
 
 ### 更倾向 LZ4
 
@@ -81,9 +88,9 @@ flowchart LR
   Q -->|schema| P[Protobuf 等 + 可选 LZ4/zstd 外壳]
 ```
 
-## 常见误区
+## 局限与常见误区
 
-- **「zstd 总是比 LZ4 慢」**：`zstd --fast=4` 在官方表中 **压缩 665 MB/s、比 2.15×**，与 LZ4 **同量级速度** 但比仍可能低于 LZ4 default；应 **按级别实测**。
+- **「zstd 总是比 LZ4 慢」**：`zstd --fast=4` 在官方表中 **压缩 665 MB/s、比 2.15×**，与 LZ4 **同量级速度**，该行的 2.15× 略高于对照行的 2.101×；应 **按级别实测**。
 - **「LZ4_HC 免费提高比还不慢解压」**：HC **压缩** 可降至 **~41 MB/s**（LZ4 README），仅适合 **离线**。
 - **「有 RFC 就是 IETF 强制标准」**：RFC 8878 为 **Informational**，Abstract 已声明非 Standards Track。
 

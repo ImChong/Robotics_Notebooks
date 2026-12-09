@@ -12,6 +12,10 @@
 - **开放核查：** **部分开放** — LoRA 权重、模型卡与示例片段可获取；训练数据本身未随模型仓库发布，训练配置有记录。
 - **一句话说明：** 该 LoRA 将同一张图作为首帧和尾帧条件，驱动 MiniMax-H3 FL2VA 生成静止场景的连续 360° 镜头环绕，并回到输入视角，可用于首尾相接的环绕片段。
 
+- **通读：** 已完成
+
+- **核对范围：** 通读作者 Hugging Face 模型卡的对照、推荐推理、训练与局限
+
 ## 训练与推理记录
 
 - 模型卡描述的数据为 28 条人类 Gaussian Splatting 场景轨道，每条 768×768、73 帧、24 FPS；每条轨道使用同一条提示词。
@@ -38,3 +42,8 @@
 - [模型卡与模型文件](https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA)
 - [模型仓库提交记录](https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA/commits/main)
 - [MiniMax H3 官方基座模型卡](https://huggingface.co/MiniMaxAI/MiniMax-H3)
+
+## MiniMax-H3 360° Orbit LoRA（Pablo Dawson） 的一手资料复核
+
+- FL2VA 变体用同一图像固定首尾，作者训练集只有 28 条 73 帧方形环绕，真实素材中的细微动作仍可能出现。
+- 对应条目：[MiniMax-H3 360° Orbit LoRA（Pablo Dawson）](../../wiki/entities/minimax-h3-360-orbit-lora.md)

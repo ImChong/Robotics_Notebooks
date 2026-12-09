@@ -2,7 +2,7 @@
 type: entity
 tags: [software, simulation, web, onnx, mujoco, unitree, embodied-ai]
 status: complete
-updated: 2026-06-18
+updated: 2026-12-09
 related:
   - ./tidewater.md
   - ./mujoco.md
@@ -14,12 +14,18 @@ related:
   - ./botworld.md
 sources:
   - ../../sources/sites/botlab_motioncanvas.md
-summary: "BotLab（站点内产品名 MotionCanvas）是地瓜机器人提供的浏览器端节点图工具：在网页里编排观测、历史堆叠、ONNX 策略与 MuJoCo 步进，并支持 MSCP 图与 Netron 模型预览，面向 Unitree G1 / Go2 等策略的快速试验与教学演示。"
+original:
+  - ../../sources/sites/botlab_motioncanvas.md
+summary: "BotLab（站点内产品名 MotionCanvas）是地瓜机器人提供的浏览器端节点图工具：在网页里编排观测、历史堆叠、ONNX 策略与 MuJoCo 步进，早期资源含 MSCP 图与 Netron 预览；新版公开说明以三入口文件和 .botlab.zip 打包为主，面向 Unitree G1 / Go2 等策略的快速试验与教学演示。"
 ---
 
 # BotLab / MotionCanvas（浏览器内策略–仿真编排）
 
 **BotLab** 是 [地瓜机器人（D-Robotics）](https://www.d-robotics.cc/) 提供的 **Web 端机器人学习与控制实验台**；应用壳层标题为 **MotionCanvas**（与学术界的「MotionCanvas」视频生成项目同名但主体不同）。它在浏览器中把 **观测构造 → 张量处理 → ONNX 推理 → 低层控制/力矩 → MuJoCo 物理步进** 连成可编辑的 **有向节点图**，适合作为 Isaac / RL 训练管线之外的 **轻量对照与可视化沙盒**。
+
+## 一句话定义
+
+将机器人状态、已有 ONNX 策略和 MuJoCo 步进接成可保存的浏览器节点图，定位推理输入输出与仿真调度问题。
 
 ## 英文缩写速查
 
@@ -44,7 +50,9 @@ summary: "BotLab（站点内产品名 MotionCanvas）是地瓜机器人提供的
 - **端云协同入口**：与地瓜 **RDK** 硬件/社区同一品牌脉络，可作为具身智能教学中「从策略文件到可交互仿真」的零安装跳板（仍受浏览器 WebGL2 / WebGPU 能力约束）。
 - **资产广场集成**：[BotWorld](./botworld.md) 将 BotLab 作为独立分区展示，并与 **RoboGo、Motrix Viewer** 等同列于插件中心，形成「下载资产 → 导入 BotLab 调试」的短链路。
 
-## 核心结构 / 机制
+## 核心机制：观测、策略与物理步进
+
+以下节点分区与旧格式来自 2026-05 公开前端资源，不等同于新站点的保证。
 
 1. **五类侧边栏分区**：Observation、Processing、Inference、Control、Visualization（另有 Templates、Scene Settings）。
 2. **ONNX Runtime 在浏览器**：通过 **WASM** 与 **WebGPU** 执行提供方；WebGPU 不可用时自动回退 WASM。模型节点可打开 **Netron** 风格图预览。
@@ -63,13 +71,19 @@ flowchart LR
   M --> O
 ```
 
+## 工程实践
+
+从已归档的示例拓扑起步，对照训练端记录的关节顺序、历史帧布局和输入归一化；调整图前保存原有拓扑。比较两种步进模式时同时记仿真步长、动作更新频率和推理等待时间，不以画面流畅度判断控制回路已经对齐。
+
+旧地址跳转至 [botlab.enkeebot.com](https://botlab.enkeebot.com/)。[新版官方技术说明](https://botlab.enkeebot.com/en/) 以 `botlab.yaml` 声明资源和频率、`main.py` 编排实验、`controller.py` 构造控制器；ONNX 后端回退为 WebGPU → WebNN → WASM，独立项目可打包为 `.botlab.zip`。上图是典型功能拓扑，不是平台内部源码时序。未找到可复核的独立源码仓；HIL 和部分 Agent 功能是官方注明的预览，未测试。
+
 ## 常见误区或局限
 
 - **不是训练框架**：它侧重 **已有 ONNX（及浏览器内 MuJoCo 场景）** 的编排与调试，大规模分布式 RL 仍应回到 [Isaac Gym / Isaac Lab](./isaac-gym-isaac-lab.md)、[mjlab](./mjlab.md)、[robot_lab](./robot-lab.md) 等训练栈。
 - **浏览器能力边界**：WebGL2 / WebGPU、WASM 内存与实时性都会限制可承载的模型规模与并行度；复杂场景仍建议原生或云端仿真。
 - **名称碰撞**：检索「MotionCanvas」时需区分 **本站点产品** 与 **图像/视频生成** 方向的同名研究项目。
 
-## 与其他页面的关系
+## 关联页面
 
 - 物理步进核心依赖 [MuJoCo](./mujoco.md) 与 Web 仿真栈。
 - 与 [Isaac Gym / Isaac Lab](./isaac-gym-isaac-lab.md) 通过 **history stack 语义** 与常见 RL obs 设计形成互证。
@@ -89,5 +103,5 @@ flowchart LR
 ## 参考来源
 
 - [sources/sites/botlab_motioncanvas.md](../../sources/sites/botlab_motioncanvas.md)
-- [BotLab 官方站点](https://botlab.d-robotics.cc/)
+- [BotLab 新版官方技术说明](https://botlab.enkeebot.com/en/) · [官方产品页](https://www.enkeebot.com/en/products/botlab)
 - [地瓜机器人开发者社区](https://www.d-robotics.cc/)

@@ -31,3 +31,11 @@
 - [Muse Gadgets 实体页](../../wiki/entities/muse-gadgets.md)
 - [LLM 机器人控制接口](../../wiki/concepts/llm-robotics-control-interfaces.md)
 - [官方 SDK 仓库](../repos/muse-gadget-sdk.md)
+
+## 公开资源复核
+
+- **核对日期：** 2026-12-09
+- **核对结果：** 图覆盖 Muse ESP32 固件的正常启动边界。板卡构建选项可启用单独诊断路径。
+- **代码：** <https://github.com/facebookincubator/muse-gadget-sdk> · [源码归档](../repos/muse-gadget-sdk.md)
+- **原文：** [原文归档](../repos/muse-gadget-sdk.md)
+- **对应条目：** [Muse Gadgets](../../wiki/entities/muse-gadgets.md)

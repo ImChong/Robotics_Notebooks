@@ -6,16 +6,17 @@
 - **链接：** <https://github.com/visualbruno/3DGenStudio>
 - **项目页：** <https://www.3dgenstudio.com/>
 - **入库日期：** 2026-07-27
-- **一句话说明：** 开源 **AI 驱动 3D 网格生产工作台**（v2.1.0）：Kanban / Node Graph 编排 **ComfyUI** 与外部 API，覆盖文生图、图像编辑、mesh 生成、Mesh Editor（UV/Retopo/Rig/投影）、本地资产库与 **MCP Server**；导出 GLB / OBJ / FBX 等。
+- **一句话说明：** 源码公开的 **AI 驱动 3D 网格生产工作台**（v2.1.0）：Kanban / Node Graph 编排 **ComfyUI** 与外部 API，覆盖文生图、图像编辑、mesh 生成、Mesh Editor（UV/Retopo/Rig/投影）、本地资产库与 **MCP Server**；导出 GLB / OBJ / FBX 等。
 - **沉淀到 wiki：** 是 → [`wiki/entities/3dgenstudio.md`](../../wiki/entities/3dgenstudio.md)
+
+- **核对范围：** [作者仓 b2c16b1](https://github.com/visualbruno/3DGenStudio/tree/b2c16b135adee41f651867deacf0c209dd039c5b) 的 README、LICENSE、package.json 及 server.js 的工作流执行路径，含 /prompt 与 history 取回。
 - **通读：** 已完成
-- **核对范围：** 通读 `visualbruno/3DGenStudio` 官方 `README.md`（24,935 字节）。
 
 ## 开源状态核查（2026-07-27）
 
 | 项 | 值 |
 |----|-----|
-| **开放程度** | **已开源** — 完整前后端、Electron 桌面包、`comfyui_workflows/` 示例、`python-server` mesh tools、`mcp/` 工具面均可公开获取 |
+| **开放程度** | **源码公开（社区许可有限制）** — 完整前后端、Electron 桌面包、`comfyui_workflows/` 示例、`python-server` mesh tools、`mcp/` 工具面均可公开获取 |
 | Stars / Forks（API） | ~346 / ~60 |
 | 默认分支 | `main` |
 | 主要语言 | JavaScript（React + Vite + Express）；辅助 Python（`python-server`） |
@@ -82,3 +83,7 @@ Texturing / Modeling / Sculpting / Painting / Displace / Projection（ComfyUI）
 - Discord：<https://discord.gg/kRFWNzFUSx>
 - SkinTokens：<https://github.com/VAST-AI-Research/SkinTokens>
 - mesh2motion-app：<https://github.com/Mesh2Motion/mesh2motion-app>
+
+## 2026-12-09 一手复核
+
+仓库 package.json 为 4.2.3，早期资料中的 2.1.0 是历史版本。仓库许可证允许用、复制与修改，但限制软件出售、付费捆绑和付费托管，不将其描述为 OSI 开源。自动保存可由工作流选项关闭；代码核对不等于运行生成模型。

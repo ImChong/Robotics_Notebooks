@@ -24,9 +24,10 @@ tags:
 status: complete
 venue: CVPR 2022
 arxiv: '2110.07058'
-updated: 2026-11-22
+updated: 2026-12-09
 code: https://github.com/facebookresearch/Ego4D
 related:
+- ./dataset-ego-exo4d.md
 - ../overview/ego-category-01-data-collection.md
 - ../comparisons/humannet-table1-human-video-corpora.md
 - ./paper-egoverse.md
@@ -55,6 +56,8 @@ sources:
 - ../../sources/repos/awesome-world-action-models-rcl.md
 summary: Ego4D（FAIR 等联盟，CVPR 2022 / arXiv:2110.07058）：约 3,670 小时、74 地点/9 国的大规模第一人称日常视频与五大 benchmark（记忆查询、手物状态变化、音视说话人、社交、预测）；数据需 license，CLI/工具 MIT 已开源。HumanNet Table 1 标为 Indirect 档 egocentric 语料。
 project_id: ego4d
+original:
+  - ../../sources/papers/ego4d_arxiv_2110_07058.md
 ---
 
 # Ego4D（全球第一人称日常视频 · 数据集与基准套件）
@@ -110,7 +113,7 @@ project_id: ego4d
 | **许可证** | 数据需 Ego4D 协议；代码 MIT |
 | **重定向就绪度** | **Indirect**：适合表征与活动理解；接策略需额外对齐 |
 
-## 核心结构与方法
+## 核心原理：数据构成与基准任务
 
 | 模块 | 作用 |
 |------|------|
@@ -238,6 +241,8 @@ sequenceDiagram
 - **隐私残余：** 去标识不完美；社交子集在同意下保留人脸——下游再训仍需合规审查。
 
 ## 关联页面
+
+- [Ego-Exo4D](dataset-ego-exo4d.md)：同步第一、第三视角的技能活动数据及其独立许可。
 
 - [Ego 分类 01：数据采集](../overview/ego-category-01-data-collection.md)
 - [HumanNet Table 1：人类视频语料对照](../comparisons/humannet-table1-human-video-corpora.md)

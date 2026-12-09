@@ -14,6 +14,8 @@ related:
 sources:
   - ../../sources/repos/nvidia_openshell.md
   - ../../sources/blogs/nvidia_open_agent_safety_platform_2026-09-28.md
+original:
+  - ../../sources/repos/nvidia_openshell.md
 summary: "NVIDIA OpenShell（Apache 2.0）是自主 AI agent 的开源安全运行时：内核级沙箱 + 声明式 YAML 策略（文件/进程/网络/推理），Gateway 编排多沙箱，Supervisor 在 agent 进程外做 L7 检查、formal policy prover 与 OCSF 审计；可包装 Claude Code/Codex 等而无需改 agent 代码。"
 ---
 
@@ -52,7 +54,7 @@ summary: "NVIDIA OpenShell（Apache 2.0）是自主 AI agent 的开源安全运�
 | **Gateway** | 多沙箱生命周期、策略分发、compute driver（Docker/K8s/Podman/MicroVM 等） |
 | **Supervisor** | 与每个沙箱配对，**不在 agent workload 内**；检查网络/推理请求、写 OCSF 审计 |
 | **Sandbox** | 隔离容器/VM；静态策略（文件/进程）创建时锁定；网络/推理可 `openshell policy set/update` 热更新 |
-| **Providers** | 凭证注入（环境变量），避免密钥落盘到 agent 可见文件树 |
+| **Providers** | 向工作负载提供凭证占位符，由受信组件只向策略允许的请求注入真实凭证 |
 | **Policy prover** | 变更前 formal 分析新增权限（含 provider 贡献的 endpoint） |
 
 ### 策略四层（文档模型）
@@ -82,26 +84,28 @@ flowchart TB
   sb -->|syscall / 文件| sup
   sb -->|出站 HTTP/MCP| sup
   sup -->|允许| inf
-  sup -->|拒绝 + OCSF| sb
+  sup -->|拒绝并记录审计| sb
 ```
 
 ### 源码运行时序图
 
-对齐 [NVIDIA/OpenShell](https://github.com/NVIDIA/OpenShell) CLI `sandbox create` 与 Supervisor 拦截路径（概念级）：
+按[固定仓库证据](../../sources/repos/nvidia_openshell.md)静态核对 CLI `create_sandbox_once` / `create_sandbox_with_retry` 与服务端 Compute 调用；后半段是官方架构描述的隔离路径，不是运行日志：
 
 ```mermaid
 sequenceDiagram
   autonumber
   participant User as 操作者 CLI
   participant GW as Gateway
+  participant Driver as Compute driver
   participant Sup as Supervisor
   participant Agent as Agent 进程
   participant Ext as 外部 API / 模型
 
   User->>GW: sandbox create + 策略
-  GW->>Sup: 绑定策略代际
-  GW->>Agent: 启动 agent（Claude/Codex/…）
-  Agent->>Sup: 出站请求（例：POST api.github.com）
+  GW->>Driver: 建立工作负载、Supervisor 与受控通道
+  Driver->>Sup: 启动受信一侧 Supervisor
+  Sup->>Agent: 确认隔离后允许工作负载启动
+  Agent->>Sup: 经隔离通道提交出站请求
   alt 策略允许
     Sup->>Ext: 转发（可注入 provider 凭证）
     Ext-->>Agent: 响应
@@ -109,7 +113,7 @@ sequenceDiagram
     Sup-->>Agent: 错误 + OCSF 审计
   end
   User->>GW: policy update（网络/推理）
-  GW->>Sup: 新策略代际；长连接按代际关闭
+  GW->>Sup: 分发获批的策略配置
 ```
 
 ## 工程实践

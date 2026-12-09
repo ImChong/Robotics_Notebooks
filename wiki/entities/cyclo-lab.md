@@ -2,8 +2,8 @@
 type: entity
 tags: [robotis, cyclo, isaac-lab, reinforcement-learning, imitation-learning, sim2real, physical-ai, open-source]
 status: complete
-updated: 2026-11-18
-summary: "ROBOTIS cyclo_lab：基于 Isaac Lab 的官方 RL/IL 扩展，含 OMY 与 FFW-BG2 等任务、Isaac Lab Mimic 与 Sim2Real DDS；对齐 Isaac Sim 5.1 / Lab 2.3。"
+updated: 2026-12-09
+summary: "ROBOTIS cyclo_lab：基于 Isaac Lab 的官方 RL/IL 扩展，含 OMY 与 FFW-BG2 等任务、Isaac Lab Mimic 与 Sim2Real DDS；当前核对 Isaac Sim 6.2 / Lab 3.0。"
 related:
   - ./robotis.md
   - ./robotis-ai-worker.md
@@ -19,6 +19,8 @@ related:
   - ../concepts/sim2real.md
   - ../methods/reinforcement-learning.md
   - ../methods/imitation-learning.md
+original:
+  - ../../sources/repos/cyclo_lab.md
 sources:
   - ../../sources/repos/cyclo_lab.md
 ---
@@ -61,7 +63,7 @@ sources:
 
 ```mermaid
 flowchart LR
-  D[Docker: Isaac Sim 5.1 + Lab 2.3] --> T[cyclo_lab 任务]
+  D[Docker: Isaac Sim 6.2 + Lab 3.0] --> T[cyclo_lab 任务]
   T --> RL[RSL-RL / 其它后端]
   T --> IL[Recorder + Mimic + robomimic]
   RL --> CK[checkpoint]
@@ -73,7 +75,7 @@ flowchart LR
 
 ## 工程实践
 
-1. 对齐徽章：**Isaac Sim 5.1.0 · Isaac Lab ≥2.2（镜像 2.3）· Python 3.11**；需 NVIDIA Container Toolkit。
+1. 对齐徽章：**Isaac Sim 6.2.0 · Isaac Lab 3.0.0（固定子模块 e3f7d9ff）· Python 3.12**；需 NVIDIA Container Toolkit。
 2. `git clone --recurse-submodules https://github.com/ROBOTIS-GIT/cyclo_lab.git` → `./docker/container.sh start` → `enter`。
 3. RL：`python scripts/reinforcement_learning/rsl_rl/train.py --task Cyclo-Reach-OMY-v0 --num_envs=512 --headless`。
 4. IL：按 README 走 `record_demos` → `annotate_demos` → `generate_dataset` → `robomimic/train.py`；单机键盘遥操作可加 `--keyboard`。
@@ -82,7 +84,7 @@ flowchart LR
 
 ## 源码运行时序图
 
-以下时序图基于 `ROBOTIS-GIT/cyclo_lab`（`main` 分支）实际源码核对，覆盖两条官方入口：**RSL-RL 仿真训练 + TorchScript 真机推理** 与 **Sim2Real Zenoh ROS 2 仿真桥接**。
+以下时序图基于 `ROBOTIS-GIT/cyclo_lab`（固定 [d0f66f43](https://github.com/ROBOTIS-GIT/cyclo_lab/tree/d0f66f439b6c16cf10a2238c937e5183ff9a15f5)）实际源码核对，覆盖两条官方入口：**RSL-RL 仿真训练 + TorchScript 真机推理** 与 **Sim2Real Zenoh ROS 2 仿真桥接**。
 
 ```mermaid
 sequenceDiagram

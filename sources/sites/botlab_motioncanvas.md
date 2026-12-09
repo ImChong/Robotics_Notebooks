@@ -6,6 +6,13 @@
 - **收录日期**：2026-05-12
 - **抓取说明**：首页为 Vite SPA，公开能力以 **2026-05-12** 拉取的 `index-*.js`、`useLocaleStore-*.js` 前端资源中的 UI 文案与节点注册表为准（不含需登录的后台能力）。
 
+- **核对范围：** 通读 [新版官方技术说明](https://botlab.enkeebot.com/en/) 的项目结构、浏览器运行、能力和常见问题，以及 [官方产品页](https://www.enkeebot.com/en/products/botlab) 与 [平台概览](https://www.enkeebot.com/en/docs/getting-started/platform-overview)；下文 2026-05 的部署资源为历史记录。
+- **通读：** 已完成
+
+## 2026-12-09 新入口核对
+
+旧地址跳转至 [botlab.enkeebot.com](https://botlab.enkeebot.com/)。新版说明把 `botlab.yaml`、`main.py` 和 `controller.py` 作为项目入口，分别声明配置/资源、编排仿真与控制、构造控制器。物理由浏览器内 WASM MuJoCo 运行，ONNX Runtime Web 按 WebGPU → WebNN → WASM 后备。公开说明列出独立页面与 `.botlab.zip` 导出。产品页列 HIL 和部分 Agent 功能为预览，不代入公开网页能力。未核实平台内部可读源码或需要登录的功能，未执行策略。
+
 ## 一句话
 
 在浏览器里用 **节点图** 把 **观测 → 处理 → ONNX 推理 → 控制输出 → MuJoCo 仿真** 串起来，并支持 **MSCP** 图导入导出、**Netron** 模型结构预览与 **Unitree G1 / Go2** 相关模板。

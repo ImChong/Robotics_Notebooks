@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, ucla, ucsd, pku, uestc, awesome-touch, sun254667-touch]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-09
 arxiv: "2606.11743"
 venue: "arXiv 2026"
 original:
@@ -30,6 +30,7 @@ sources:
   - ../../sources/papers/sun_awesome_touch_2606_11743_taccorl-integrating-tactile-feedback-int.md
   - ../../sources/papers/sun_awesome_touch_catalog.md
   - ../../sources/repos/awesome-touch.md
+  - ../../sources/sites/sa-2606-11743-taccorl-integrating-tactile-feedback-into-vla-vi-project.md
 ---
 
 # TacCoRL
@@ -87,6 +88,12 @@ flowchart TD
 1. **触觉接入（§3.2）**：最近 L 帧触觉经编码器与投影得到 M 个 token；二值门控在窗口内没有足够 taxel 超过阈值时把触觉 token 从注意力中移除，作者称这样「在接触之外保持预训练 VLA 的行为」。触觉通过两条路径进入：对视觉-语言-本体上下文的 cross-attention，以及作为 action expert 每个去噪步的条件 token。实际取值（Table 3）：L=10，4×32×12=1536 个 policy-facing taxel，前缀与后缀各 8 个触觉 token，λf=0.4，m=1，动作块 H=10，动作维 14。
 2. **联合训练（§3.3，式 7）**：损失是 α 加权的仿真 flow-matching 与 (1−α) 加权的真机 flow-matching；仿真数据由遥操作加 [MimicGen](../entities/mimicgen.md) 扩增，并按评测同款成功判据过滤。主设置 α=0.5（Table 3）。作者强调联合训练仍是固定数据集模仿，没有在线接触反馈。
 3. **后训练（§3.4，式 8）**：clipped PPO 加 β 加权的真机 flow-matching 锚；主设置 β=1.0，锚数据 200 条、batch 32（Table 4）。flow-policy RL 采用 Flow-SDE（噪声 0.5、4 步去噪、chunk 级奖励与 log-prob），critic 为 mean-token value head（Table 4，实现沿用 [RLinf](../entities/paper-rlinf-vla.md) 与 πRL）。
+
+## 源码运行时序图
+
+**待核对**。作者项目页提供论文与演示，页面没有指向 TacCoRL 控制器和训练脚本的公开入口。
+
+> 核对依据（2026-12-09）：<https://tac-corl.github.io/>、<https://arxiv.org/abs/2606.11743v1>。
 
 ## 工程实践
 
@@ -160,6 +167,7 @@ TacCoRL 支持用触觉与真机监督锚定仿真 RL，但任务级数字孪生
 
 ## 参考来源
 
+- [官方项目页核对](../../sources/sites/sa-2606-11743-taccorl-integrating-tactile-feedback-into-vla-vi-project.md)
 - [`sources/papers/taccorl_arxiv_2606_11743.md`](../../sources/papers/taccorl_arxiv_2606_11743.md) — 论文全文通读归档（含核对范围）
 - [`sources/papers/sun_awesome_touch_2606_11743_taccorl-integrating-tactile-feedback-int.md`](../../sources/papers/sun_awesome_touch_2606_11743_taccorl-integrating-tactile-feedback-int.md) — 清单策展摘录
 - [`sources/papers/sun_awesome_touch_catalog.md`](../../sources/papers/sun_awesome_touch_catalog.md) — 列表总表

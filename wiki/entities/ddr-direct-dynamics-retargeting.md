@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [motion-retargeting, humanoid, mocap, hmi-opensource-table, project]
-status: draft
-updated: 2026-11-18
+status: complete
+updated: 2026-12-09
 summary: "DDR：跳过先做运动学重定向再补动力学的两阶段流程，直接在物理仿真中用采样式MPC与CEM搜索目标本体动作，使视频模仿参考同时满足任务空间与动力学约束；源码尚未发布。"
 related:
   - ../concepts/motion-retargeting.md
@@ -12,6 +12,11 @@ related:
 sources:
   - ../../sources/papers/ddr-direct-dynamics-retargeting.md
   - ../../sources/repos/humanoid-motion-intelligence.md
+  - ../../sources/papers/ddr-direct-dynamics-retargeting_arxiv_2605_23762.md
+  - ../../sources/sites/ddr-direct-dynamics-retargeting-project.md
+arxiv: "2605.23762"
+original:
+  - ../../sources/papers/ddr-direct-dynamics-retargeting_arxiv_2605_23762.md
 ---
 
 # DDR
@@ -26,16 +31,14 @@ sources:
 
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
-| DDR | DDR | DDR 相关缩写，详见正文 |
+| DDR | Direct Dynamic Retargeting | 在物理仿真中直接跟踪人体关键点 |
 | MoCap | Motion Capture | 人体动作采集，常作重定向上游 |
 | IK | Inverse Kinematics | 由任务空间目标求关节角 |
 | SMPL | Skinned Multi-Person Linear Model | 参数化人体网格与姿态 |
 
 ## 为什么重要
 
-- **主表工程定位清晰**：该条目被放在「动作数据与重定向」下，说明它服务的是这条人形运动智能问题链上的具体环节，而不是泛泛的链接收藏。
-- **可对照开源边界**：主表已概括其可复现范围（训练/推理/部署或仅方法页）；选型时应先读本页「开源状态」，再回官方 README / 项目页核对许可证与平台支持。
-- **便于知识库交叉引用**：独立节点让路线图、对比页与 ingest 日志可以稳定链接，避免只在策展列表里「点名」却无法下钻。
+几何参考在求解时只提供热启动。优化直接追踪人体关键点，使机器人接触和保持平衡时可以偏离几何解。论文用相同 CEM-MPC 求解器隔离了跟踪空间和中间参考两种因素。
 
 ## 核心原理
 
@@ -63,7 +66,21 @@ flowchart LR
 
 具体模块边界以官方文档为准；本页不替代 README。
 
+## 原文核对
+
+同一 MuJoCo CEM-MPC 求解器、预算和几何热启动下，DDR 仅在任务空间跟踪人类关键点。在 ACCAD 上，骨盆偏差小于 10 cm 的比例由 IDR-J 的 31.1% 升至 55.8%。H1-2 实机定量步行接触统计仅一轮，且整个实验限于平地。
+
+[论文 PDF](https://arxiv.org/pdf/2605.23762v2) · [原文归档](../../sources/papers/ddr-direct-dynamics-retargeting_arxiv_2605_23762.md)
+
+## 源码运行时序图
+
+**待核对**。论文说明将公开源码与平地 AMASS 参考轨迹。作者页面运行配置中的 Code 和 Dataset 地址都是空字符串，未定位可下载的实现。
+
+> 核对依据（2026-12-09）：<https://gepetto.github.io/robot-motion/ddr/>、<https://gepetto.github.io/robot-motion/ddr/static/js/links.js>。
+
 ## 工程实践
+
+将离线参考轨迹求解和真机闭环策略分开评估，对照时固定优化预算、热启动和运动片段。
 
 1. **先核入口类型**：若是 GitHub/Gitee 仓库，从 README 的安装、训练与部署章节入手；若是项目页/论文，先确认是否已挂代码或权重。
 2. **对齐本体与接口**：人形项目需核对关节顺序、控制频率、观测契约与仿真后端（Isaac / MuJoCo 等）是否与本机栈一致。
@@ -84,6 +101,7 @@ flowchart LR
 
 ## 关联页面
 
+- [动作重定向纵深路线](../../roadmap/depth-motion-retargeting.md) · 对应 Stage 3。
 - [Model Predictive Control (MPC，模型预测控制)](../methods/model-predictive-control.md) — 采样式 MPC 与 CEM 在物理仿真中搜索动作，区别于仅拟合骨架的运动学步骤。
 
 - [motion-retargeting](../concepts/motion-retargeting.md)
@@ -93,6 +111,8 @@ flowchart LR
 
 ## 参考来源
 
+- [原文归档](../../sources/papers/ddr-direct-dynamics-retargeting_arxiv_2605_23762.md)
+- [官方项目页核对](../../sources/sites/ddr-direct-dynamics-retargeting-project.md)
 - [DDR 来源归档](../../sources/papers/ddr-direct-dynamics-retargeting.md)
 - [Humanoid Motion Intelligence 仓库归档](../../sources/repos/humanoid-motion-intelligence.md)
 - [开源项目主表（上游）](https://github.com/RealXiaoze/humanoid-motion-intelligence/blob/main/%E8%AE%BA%E6%96%87%E4%B8%8E%E9%A1%B9%E7%9B%AE/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E4%B8%BB%E8%A1%A8.md)

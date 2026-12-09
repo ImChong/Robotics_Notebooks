@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-touch, sun254667-touch]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-09
 arxiv: "2508.14441"
 venue: "arXiv 2025"
 summary: "Flow Before Imitation (FBI) framework dynamically fuses tactile interactions with visual observations through motion dynamics; transformer-based interaction module with one-step diffusion policy for real-time execution."
@@ -17,11 +17,15 @@ sources:
   - ../../sources/papers/sun_awesome_touch_2508_14441_fbi-learning-dexterous-in-hand-manipulat.md
   - ../../sources/papers/sun_awesome_touch_catalog.md
   - ../../sources/repos/awesome-touch.md
+  - ../../sources/papers/sa-2508-14441-fbi-learning-dexterous-in-hand-manipulation-with_arxiv_2508_14441.md
+  - ../../sources/sites/sa-2508-14441-fbi-learning-dexterous-in-hand-manipulation-with-project.md
+original:
+  - ../../sources/papers/sa-2508-14441-fbi-learning-dexterous-in-hand-manipulation-with_arxiv_2508_14441.md
 ---
 
 # FBI
 
-**FBI: Learning Dexterous In-hand Manipulation with Dynamic Visuotactile Shortcut Policy** 收录于 [Awesome Touch](https://github.com/sun254667/awesome-touch) **第 021/065** 篇，分组 **51 Imitation Learning with Tactile Feedback**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+**FBI: Learning Dexterous In-hand Manipulation with Dynamic Visuotactile Shortcut Policy** 收录于 [Awesome Touch](https://github.com/sun254667/awesome-touch) **第 021/065** 篇，分组 **51 Imitation Learning with Tactile Feedback**。
 
 ## 一句话定义
 
@@ -74,45 +78,55 @@ flowchart TD
 
 ## 核心机制（归纳）
 
-### 策展导读要点
-
-Flow Before Imitation (FBI) framework dynamically fuses tactile interactions with visual observations through motion dynamics; transformer-based interaction module with one-step diffusion policy for real-time execution.
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
+FBI 可使用视觉估计的接触点或手上的触觉测量，将接触信息与机器人状态输入手内操作策略。
 
 ## 评测与指标
 
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://arxiv.org/abs/2508.14441) 为准。
-- 横向对照请回到 [技术地图](../overview/sun-awesome-touch-technology-map.md) 同分组条目。
+表 II 的真机平均成功率为纯视觉 33.5%、实测触觉 35.0%、最佳基线 ManiCM 18.5%，每任务 20 次。纯视觉用相邻点云流推断 456 个接触点，实测触觉路径可跳过该模块。图 9 的模型时延与含传输的控制周期分别统计。
 
 ## 与其他工作对比
 
-- 本页 **不做** 与具体基线的逐项数值对比；同分组的横向对照请回到 [技术地图](../overview/sun-awesome-touch-technology-map.md) 的 **51 Imitation Learning with Tactile Feedback** 分组逐条展开。
-- 如果站内已经有这篇的深读页（含机构、实验表与源码运行时序图），请以那一页为准；本页只保留清单要点。
-- 与清单内相邻条目孰优孰劣，本页不下结论：Awesome Highlights 可能滞后于论文最新版本，差异应以各自原文的问题设定与评测口径为准。
+同分组的项目索引见[技术地图](../overview/sun-awesome-touch-technology-map.md)。对照实验时保留各原文的任务、输入和评分口径。
 
 ## 结论
 
-**这一页能给你的是「FBI」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
+作者的四项实机评测显示了视觉估计接触作为策略输入的效果。
 
-- 可确证的只有清单坐标：分组 **51 Imitation Learning with Tactile Feedback**，以及 Highlights 点出的问题设定；本页不自行推导新结论。
-- 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
-- 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
+- 把估计接触和实测触觉两个版本分开报告。
+- 保留每任务试验数与当前训练样本范围。
+- 把模型推理延迟与控制回路延迟分开计时。
 
-## 常见误区
+## 原文核对
 
-1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
-2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+通读正文第 I–V 节、表 I–VII 与图 1–9。
+
+[论文 PDF](https://arxiv.org/pdf/2508.14441v1) · [原文归档](../../sources/papers/sa-2508-14441-fbi-learning-dexterous-in-hand-manipulation-with_arxiv_2508_14441.md)
+
+## 源码运行时序图
+
+**待核对**。论文称模型与代码由项目页提供，已检查可公开访问的项目页与链接，未能定位可运行仓库。
+
+> 核对依据（2026-12-09）：<https://sites.google.com/view/dex-fbi>、<https://arxiv.org/abs/2508.14441v1>。
+
+## 工程实践
+
+区分预测接触和实测接触的延迟预算。真实任务接近成功阈值时仍要检查传感映射与打滑。
+
+## 常见误区与局限
+
+视角、点云流或遮挡改变时，估计接触与实测接触可能出现不同误差。作者项目页的运行仓仍待定位。
 
 ## 关联页面
 
+- [接触操作纵深路线](../../roadmap/depth-contact-manipulation.md) · 对应 Stage 3。
 - 列表实体：[Awesome Touch](../entities/awesome-touch.md)
 - 技术地图：[Awesome Touch 技术地图](../overview/sun-awesome-touch-technology-map.md)
 - 方法/任务：[vla.md](../methods/vla.md)、[manipulation.md](../tasks/manipulation.md)
 
 ## 参考来源
 
+- [原文归档](../../sources/papers/sa-2508-14441-fbi-learning-dexterous-in-hand-manipulation-with_arxiv_2508_14441.md)
+- [官方项目页核对](../../sources/sites/sa-2508-14441-fbi-learning-dexterous-in-hand-manipulation-with-project.md)
 - [`sources/papers/sun_awesome_touch_2508_14441_fbi-learning-dexterous-in-hand-manipulat.md`](../../sources/papers/sun_awesome_touch_2508_14441_fbi-learning-dexterous-in-hand-manipulat.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_touch_catalog.md`](../../sources/papers/sun_awesome_touch_catalog.md) — 列表总表
 - [`sources/repos/awesome-touch.md`](../../sources/repos/awesome-touch.md)

@@ -2,6 +2,8 @@
 
 > 来源归档
 
+- **核对范围：** 固定 [4e5a39a](https://github.com/ROBOTIS-GIT/ai_sapiens/tree/4e5a39a03630d2328d2bfb94a2ccb3821a55e2ce)：完整 README、模型版本说明、仿真和硬件 launch 的默认参数、模型专用安全配置及控制器加载；不启动 launch。
+- **通读：** 已完成
 - **标题：** Open Humanoid AI Sapiens
 - **类型：** repo
 - **链接：** https://github.com/ROBOTIS-GIT/ai_sapiens
@@ -39,3 +41,7 @@
 - **wiki/entities/robotis-ai-sapiens.md**（新建）
 - **wiki/entities/robotis.md** / **robotis-ai-worker.md** — 产品线对照
 - **sources/repos/soma_retargeter.md** — 重定向消费本仓资产
+
+## 2026-12-09 核对补记
+
+根 README 的 rev2 提示已落后：两个 bringup 启动文件都选择 rev3；共同基础控制器配置仍在 config/k1_rev1，另叠加与所选模型匹配的安全配置。时序图按 k1_mujoco.launch.py 核对。

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-09
 arxiv: "2607.02921"
 venue: "arXiv 2026"
 summary: "Introduces R3D-Bench with 3,033 quantitative spatial reasoning questions across 15 types built on Aria Digital Twin. Proposes R3D model-agnostic spatial tool-calling framework achieving 73.5% mean relative accuracy"
@@ -17,11 +17,15 @@ sources:
   - ../../sources/papers/sun_awesome_ego_2607_02921_r3d-quantitative-3d-spatial-reasoning-fo.md
   - ../../sources/papers/sun_awesome_ego_catalog.md
   - ../../sources/repos/awesome-egocentric-vision.md
+  - ../../sources/papers/sa-2607-02921-r3d-quantitative-3d-spatial-reasoning-for-egocen_arxiv_2607_02921.md
+  - ../../sources/repos/facebookresearch-r3d.md
+original:
+  - ../../sources/papers/sa-2607-02921-r3d-quantitative-3d-spatial-reasoning-for-egocen_arxiv_2607_02921.md
 ---
 
 # R3D
 
-**R3D: Quantitative 3D Spatial Reasoning for Egocentric Wearables** 收录于 [Awesome Egocentric Vision](https://github.com/sun254667/awesome-egocentric-vision) **第 216/249** 篇，分组 **Human Pose & Mesh Recovery**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+**R3D: Quantitative 3D Spatial Reasoning for Egocentric Wearables** 收录于 [Awesome Egocentric Vision](https://github.com/sun254667/awesome-egocentric-vision) **第 216/249** 篇，分组 **Human Pose & Mesh Recovery**。
 
 ## 一句话定义
 
@@ -73,36 +77,59 @@ flowchart TB
 
 ## 核心机制（归纳）
 
-### 策展导读要点
-
-Introduces R3D-Bench with 3,033 quantitative spatial reasoning questions across 15 types built on Aria Digital Twin. Proposes R3D model-agnostic spatial tool-calling framework achieving 73.5% mean relative accuracy
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
+R3D 将 RGB-D 和相机位姿融合成度量场景，通过七个接口向语言模型提供对象位置、距离和容积。
 
 ## 评测与指标
 
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://arxiv.org/abs/2607.02921) 为准。
-- 横向对照请回到 [技术地图](../overview/sun-awesome-ego-technology-map.md) 同分组条目。
+R3D-Bench 以 57 段 ADT 视频构建 15 类 2,950 道题。SAM3 跟踪和深度反投影构造目标，再用定标 SAM3D 网格测功能容量。表 2 35B 方案综合 55.6%，CuTR+Tools 同模型 47.7%。表 17 以网格替换盒体时，容积题均分由 8.8% 升至 30.1%。
 
 ## 与其他工作对比
 
-- 本页 **不做** 与具体基线的逐项数值对比；同分组的横向对照请回到 [技术地图](../overview/sun-awesome-ego-technology-map.md) 的 **Human Pose & Mesh Recovery** 分组逐条展开。
-- 如果站内已经有这篇的深读页（含机构、实验表与源码运行时序图），请以那一页为准；本页只保留清单要点。
-- 与清单内相邻条目孰优孰劣，本页不下结论：Awesome Highlights 可能滞后于论文最新版本，差异应以各自原文的问题设定与评测口径为准。
+同分组的项目索引见[技术地图](../overview/sun-awesome-ego-technology-map.md)。对照实验时保留各原文的任务、输入和评分口径。
 
 ## 结论
 
-**这一页能给你的是「R3D」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
+对照实验显示跟踪丢失和几何测量误差比语言推理更常见。
 
-- 可确证的只有清单坐标：分组 **Human Pose & Mesh Recovery**，以及 Highlights 点出的问题设定；本页不自行推导新结论。
-- 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
-- 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
+- 先核查 SAM3 对问题所涉目标的覆盖率。
+- 将包围盒距离和网格功能容积分开校验。
+- 保留解析失败与预处理耗时口径。
 
-## 常见误区
+## 原文核对
 
-1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
-2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+通读第 1–7 节、表 1–3 与附录 A–K，核对距离与容量单位、场景重建、错误明细和对照评估。
+
+[论文 PDF](https://arxiv.org/pdf/2607.02921v2) · [原文归档](../../sources/papers/sa-2607-02921-r3d-quantitative-3d-spatial-reasoning-for-egocen_arxiv_2607_02921.md)
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant S as run_eval_8b_full.sh
+  participant R as generate_responses
+  participant M as 评测模型与场景工具
+  participant F as 回答结果
+  participant G as generate_scores
+  S->>R: 加载问题、场景版本和模型配置
+  R->>M: 按问题生成回答和工具轨迹
+  M->>R: 返回生成文本
+  R->>F: 写出模型回答
+  S->>G: 基于回答路径发起打分
+  F->>G: 读取回答并与标注比较
+```
+
+图对应使用场景表示的 Qwen3-VL-8B 评测入口。回答和评分是两个独立步骤。
+
+> 核对依据（2026-12-09）：[`facebookresearch/r3d@05943d77`](https://github.com/facebookresearch/r3d/tree/05943d7708e9e7d734c588cf5db3587c790c7aa4) · [`README.md`](https://github.com/facebookresearch/r3d/blob/05943d7708e9e7d734c588cf5db3587c790c7aa4/README.md)、[`scripts/run_eval_8b_full.sh`](https://github.com/facebookresearch/r3d/blob/05943d7708e9e7d734c588cf5db3587c790c7aa4/scripts/run_eval_8b_full.sh)、[`r3d/pipeline/scripts/generate_responses.py`](https://github.com/facebookresearch/r3d/blob/05943d7708e9e7d734c588cf5db3587c790c7aa4/r3d/pipeline/scripts/generate_responses.py)、[`r3d/pipeline/scripts/generate_scores.py`](https://github.com/facebookresearch/r3d/blob/05943d7708e9e7d734c588cf5db3587c790c7aa4/r3d/pipeline/scripts/generate_scores.py)。
+
+## 工程实践
+
+需要已标定深度与 6-DoF 位姿。表 3 的缺目标占错误 66.6%–73.2%，排障应先检查目标跟踪覆盖，再分析测量、工具调用与推理。表 6 区分可预处理耗时和模型响应耗时。
+
+## 常见误区与局限
+
+57 段视频来自同一个 ADT 公寓，R3D 依赖已标定深度、相机位姿和对象跟踪。系统在未见空间或漏跟踪目标上的成绩需单独验证。
 
 ## 关联页面
 
@@ -112,6 +139,8 @@ Introduces R3D-Bench with 3,033 quantitative spatial reasoning questions across 
 
 ## 参考来源
 
+- [原文归档](../../sources/papers/sa-2607-02921-r3d-quantitative-3d-spatial-reasoning-for-egocen_arxiv_2607_02921.md)
+- [官方源码及版本](../../sources/repos/facebookresearch-r3d.md)
 - [`sources/papers/sun_awesome_ego_2607_02921_r3d-quantitative-3d-spatial-reasoning-fo.md`](../../sources/papers/sun_awesome_ego_2607_02921_r3d-quantitative-3d-spatial-reasoning-fo.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_ego_catalog.md`](../../sources/papers/sun_awesome_ego_catalog.md) — 列表总表
 - [`sources/repos/awesome-egocentric-vision.md`](../../sources/repos/awesome-egocentric-vision.md)

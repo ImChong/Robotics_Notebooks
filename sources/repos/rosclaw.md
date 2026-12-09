@@ -2,6 +2,8 @@
 
 > 来源归档
 
+- **核对范围：** 固定 [98e7874d](https://github.com/PlaiPin/rosclaw/tree/98e7874d1dda17edaf33a5a1eb91309b9a6116c9)：完整 README、插件注册、托管传输、订阅工具、速度前置钩子和 Docker 演示拓扑。静态核对，不开放网络服务或连接机器人。
+- **通读：** 已完成
 - **标题：** RosClaw — ROS2 meets OpenClaw
 - **类型：** repo
 - **组织：** PlaiPin
@@ -39,3 +41,7 @@
 ## 来源博文
 
 - [古月居：用自然语言控制 ROS2 机器人的完整技术方案](../blogs/wechat_guyue_rosclaw_ros2_natural_language.md)
+
+## 2026-12-09 核对补记
+
+仓库 README 明示拆仓中，部署示例以 Docker + Gazebo + rosbridge 为准；工具返回消息发送状态不等于物理动作完成，速度钩子不是权限认证、工作区防护或独立硬件急停。

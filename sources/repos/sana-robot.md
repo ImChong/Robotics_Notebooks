@@ -18,3 +18,10 @@
 | 部署入口 | `scripts/deploy/server.sh` → `sana_robot.deploy.server`，机器人端 `deploy/client.py` 或 `deploy/yam/client.py` | GPU 主机持有策略，机器人侧读取状态/视频并执行动作；控制端模板不提供任意机器人所需的安全限幅和停机 |
 | 分块 | `PolicyServer.handle` → `Deployment.runner`、`ChunkRunner` | `start/push_frame/next_plan`，将本体状态转 robot80，再把动作转换回本体命令 |
 | 相位与生成 | `MemoryRTCController` → `PhaseMemory.commit_window/generate` → `ARSession.generate` | 保存/切换观测历史（含视频流状态），前缀预填后联合动作/视频去噪 |
+
+## SANA-WM 的运行入口核对
+
+- **提交及入口：** [`NVlabs/Sana@f348d414`](https://github.com/NVlabs/Sana/tree/f348d414272a80c3786f8236a7e7098d69dfe404) · [`docs/sana_wm.md`](https://github.com/NVlabs/Sana/blob/f348d414272a80c3786f8236a7e7098d69dfe404/docs/sana_wm.md)、[`inference_video_scripts/wm/run_sana_wm.sh`](https://github.com/NVlabs/Sana/blob/f348d414272a80c3786f8236a7e7098d69dfe404/inference_video_scripts/wm/run_sana_wm.sh)、[`inference_video_scripts/wm/inference_sana_wm.py`](https://github.com/NVlabs/Sana/blob/f348d414272a80c3786f8236a7e7098d69dfe404/inference_video_scripts/wm/inference_sana_wm.py)
+- **核对结果：** 图覆盖 SANA-WM 相机控制离线推理。仓库另有流式脚本，输出节奏与本路径应分别测试。
+- **对应条目：** [SANA-WM](../../wiki/entities/paper-sa-2605-15178-sana-wm-efficient-minute-scale-world-modeling-wi.md)
+- **原文：** [项目原文](../papers/sa-2605-15178-sana-wm-efficient-minute-scale-world-modeling-wi_arxiv_2605_15178.md)

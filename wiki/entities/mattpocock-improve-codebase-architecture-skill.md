@@ -7,7 +7,7 @@ tags:
   - software-engineering
   - refactoring
 status: complete
-updated: 2026-10-03
+updated: 2026-12-09
 related:
   - ./mattpocock-skills.md
   - ./mattpocock-grill-me-skill.md
@@ -17,6 +17,8 @@ sources:
   - ../../sources/repos/mattpocock-skills.md
   - ../../sources/sites/skills-sh-mattpocock-selected-skills.md
 summary: "improve-codebase-architecture 扫描代码库 shallow module，输出 Tailwind+Mermaid HTML 报告，用户选中后进入 grilling 深化 seam；词汇来自 GLOSSARY 与 codebase-design 技能。"
+original:
+  - ../../sources/repos/mattpocock-skills.md
 ---
 
 # improve-codebase-architecture（Matt Pocock Skill）
@@ -64,7 +66,23 @@ flowchart TD
 
 1. **Explore** — `git log` 热区 + 读 GLOSSARY/ADR；sub-agent 有机发现 friction  
 2. **HTML 报告** — 候选卡片（Problem/Solution/Benefits/强度徽章）  
-3. **Grilling loop** — 用户选候选 → grilling +  inline domain-modeling  
+3. **Grilling loop** — 用户选候选 → grilling +  inline domain-modeling
+
+## 原文核对
+
+技能从版本历史和领域文档找候选重构，再按现状、方案和测试收益生成 HTML 报告。进一步讨论后才落到具体接口。
+
+[官方资料核对与版本](../../sources/repos/mattpocock-skills.md)
+
+## 源码运行时序图
+
+**不适用**。该技能交付说明和 HTML 报告规范，实际读取仓库与生成报告由宿主与其工具完成。
+
+> 核对依据（2026-12-09）：<https://github.com/mattpocock/skills/tree/3744ea927a04433bce380acf70dcb4e7aa18c217/skills/engineering/improve-codebase-architecture>。
+
+## 工程实践
+
+以触及文件、领域术语和测试表面为证据，记录不同候选的效果和取舍。
 
 ## 常见误区或局限
 
@@ -81,6 +99,7 @@ flowchart TD
 
 ## 参考来源
 
+- [官方项目页核对](../../sources/sites/skills-sh-mattpocock-selected-skills.md)
 - [SKILL.md（GitHub）](https://github.com/mattpocock/skills/tree/main/skills/engineering/improve-codebase-architecture)
 - [mattpocock/skills 归档](../../sources/repos/mattpocock-skills.md)
 

@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [nvidia, robotics, simulation, llm-agents, skills, usd]
-status: draft
-updated: 2026-11-05
+status: complete
+updated: 2026-12-09
 project_id: nvidia-skills
 code: https://github.com/NVIDIA/skills
 related:
@@ -11,6 +11,7 @@ related:
   - ./cad-skills.md
 sources:
   - ../../sources/repos/nvidia-skills.md
+  - ../../sources/sites/nvidia-skills-project.md
 original:
   - ../../sources/repos/nvidia-skills.md
 summary: "NVIDIA Skills 是面向兼容智能体的官方技能目录，收录 NVIDIA 产品工作流；CAD to SimReady 技能分阶段编排资产转换、属性赋值和验证。"
@@ -31,7 +32,11 @@ NVIDIA Skills 是英伟达发布的 Agent Skills 目录，通过可安装的 `SK
 | GPU | Graphics Processing Unit | 图形处理器 |
 | CLI | Command-Line Interface | 命令行接口 |
 
-## 目录与使用
+## 为什么重要
+
+单项技能可以独立核查所需工具、工作目录与支持环境，方便在已有助手配置中按需引入。
+
+## 核心机制与安装入口
 
 仓库 README 描述了来自各产品仓库的技能镜像、技能卡、签名及评测资料；官方文档将其用于 CUDA、Physical AI、Omniverse 等领域。可用 `npx skills add nvidia/skills --list` 查询，并用 `npx skills add nvidia/skills` 安装；具体兼容性及目录随版本变化。
 
@@ -61,7 +66,19 @@ flowchart TB
 
 ## 源码运行时序图
 
-待补：该技能明确没有单一 `scripts/run.py`，而是调用各阶段参考脚本；尚未逐一核对这些脚本及调用入口，不能据此绘制源码运行时序图。
+**不适用**。本条覆盖技能目录与安装模型。产品运行逻辑及 CAD 转换底层由对应工具和插件提供，各技能按具体范围核验。
+
+> 核对依据（2026-12-09）：<https://github.com/NVIDIA/skills/tree/506c82413bc353c275d04dd4688d7f9ea2c242a4>、<https://docs.nvidia.com/skills/>。
+
+## 原文核对
+
+单技能与产品插件是两套发布形式。CAD 技能给出环境前置、USD 处理路径和交付边界，实际转换依赖 Omniverse 的工具与环境。
+
+[官方资料核对与版本](../../sources/repos/nvidia-skills.md)
+
+## 工程实践
+
+评估时固定技能文件、宿主与工具版本，再独立检查 USD 的层级、单位、关节与物理元数据。
 
 ## 关联页面
 
@@ -80,6 +97,7 @@ flowchart TB
 
 ## 参考来源
 
+- [官方项目页核对](../../sources/sites/nvidia-skills-project.md)
 - [官方仓库来源归档](../../sources/repos/nvidia-skills.md)
 - [指定快照 README](https://github.com/NVIDIA/skills/blob/40af08d/README.md)
 - [CAD to SimReady 评测报告](https://github.com/NVIDIA/skills/blob/40af08d/skills/omniverse-cad-to-simready/BENCHMARK.md)

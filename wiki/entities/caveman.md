@@ -8,7 +8,7 @@ tags:
   - context-compression
   - agent-infrastructure
 status: complete
-updated: 2026-10-01
+updated: 2026-12-09
 related:
   - ./i-have-adhd.md
   - ./ponytail.md
@@ -21,6 +21,8 @@ related:
   - ../../schema/ingest-workflow.md
   - ../../AGENTS.md
 sources:
+  - ../../sources/repos/caveman.md
+original:
   - ../../sources/repos/caveman.md
 summary: "Caveman（JuliusBrussee/caveman）是多 harness 可安装的编码代理「输出压缩」技能：用极简洞穴语削减回复与部分上下文（CLAUDE.md 等）的 token，宣称平均约 65% 输出节省且保持技术准确；含多档压缩、commit/review 子命令、会话统计、MCP 描述压缩与子代理 cavecrew，与本仓库 LLM Wiki 维护成本直接相关。"
 ---
@@ -52,7 +54,7 @@ summary: "Caveman（JuliusBrussee/caveman）是多 harness 可安装的编码代
   - [Ponytail](ponytail.md) — **写什么更少**（必要性阶梯减 LOC；上游 agentic 基准对照臂之一）
 - **对机器人研发场景的间接价值：** 仿真/真机仓库的 agent 会话往往 **长上下文 + 多轮解释**；在仍依赖人类审阅的前提下，压缩 **状态汇报、PR 评论、commit message** 可减少噪音，与 Superpowers 的「证据优先」叙事相容（仍以团队规范为准）。
 
-## 核心结构
+## 核心机制
 
 | 组件 | 作用 |
 |------|------|
@@ -96,6 +98,12 @@ flowchart LR
   SK --> CREW
   TH --> OUT
 ```
+
+## 工程实践
+
+先在一个隔离会话只试用输出风格，固定提示与模型，分别记录输入、输出、工具调用和解释遗漏；不要把输出节省直接当成总成本下降。若启用压缩记忆，先备份并审阅 diff，权限、型号、单位和安全说明不能随冗余一起删掉。
+
+**版本边界：** [固定源码 c5fea1e 的许可说明](https://github.com/JuliusBrussee/caveman/blob/c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97/LICENSING.md) 将 3.0.0 起仓库代码标为 Apache-2.0；托管服务另算。本页已有时序基于较早的 Claude Code 钩子版本，不覆盖新版独立运行时。
 
 ## 常见误区或局限
 

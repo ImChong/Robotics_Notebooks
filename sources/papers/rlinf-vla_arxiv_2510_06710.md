@@ -9,6 +9,8 @@
 - **代码：** https://github.com/RLinf/RLinf
 - **入库日期：** 2026-10-01
 - **一句话说明：** 统一 VLA+RL 训练平台：多模型、算法与仿真环境共用接口，并协同调度仿真、推理与训练算力；RSS 2026 算法侧技术报告。
+- **核对范围：** 2026-12-09 核对 arXiv:2510.06710v3 正文及附录中的 PPO/GRPO、调度、仿真训练、单臂实验和扩展设置；静态核对官方启动脚本。
+- **通读：** 已完成
 
 ## 开源状态
 
@@ -25,3 +27,8 @@
 
 - [paper-rlinf-vla](../../wiki/entities/paper-rlinf-vla.md)
 - [第二篇技术地图](../../wiki/overview/vla-weekly-trends-2026-08-10-part2-technology-map.md)
+
+## v3 核对结果
+
+- 表 I：OpenVLA Base 与 PPO 在 ManiSkill OOD 上为 39.10% 与 81.93%；OpenVLA-OFT 在 LIBERO 五套件平均 42.09%→98.11%（GRPO），RoboTwin 所列六项 24.48%→84.63%（GRPO）。
+- 图 10：最高 2.27× 为指定模型和系统设置的训练吞吐加速，不是部署控制频率。高频动作应用与仿真耗时可能使更深流水线没有收益。单臂实机为初步部署研究。

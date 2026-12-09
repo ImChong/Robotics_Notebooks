@@ -61,3 +61,8 @@
 ## 对 wiki 的映射
 
 - [Scenario Agent Skills](../../wiki/entities/scenario-labs-skills.md)
+
+
+## 2026-12-09 上游目录复核
+
+2026-12-09 对比 [固定新版本](https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22)：Git 跟踪 192 份 `SKILL.md`，分为 86 核心、99 专家工具、7 内部开发；新增 3ds Max 家族 12 份。下列 175 份和前次通读范围保留为旧快照口径；新快照只复核目录与顶层说明，未逐项通读 192 份技能正文、对应参考和运行脚本。没有调用商业 MCP 或启动软件。

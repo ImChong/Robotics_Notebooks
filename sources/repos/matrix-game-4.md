@@ -37,3 +37,10 @@
 
 - [Matrix-Game 4.0 详情](../../wiki/entities/paper-matrix-game-4.md)
 - [11 项世界模型技术对照](../../wiki/comparisons/open-source-world-models-11-2026.md)
+
+## Matrix-Game 2.0 的运行入口核对
+
+- **提交及入口：** [`SkyworkAI/Matrix-Game@51913b2b`](https://github.com/SkyworkAI/Matrix-Game/tree/51913b2bfa78a6d54de912b8348b1d318f4d36e2) · [`Matrix-Game-2/README.md`](https://github.com/SkyworkAI/Matrix-Game/blob/51913b2bfa78a6d54de912b8348b1d318f4d36e2/Matrix-Game-2/README.md)、[`Matrix-Game-2/inference_streaming.py`](https://github.com/SkyworkAI/Matrix-Game/blob/51913b2bfa78a6d54de912b8348b1d318f4d36e2/Matrix-Game-2/inference_streaming.py)、[`Matrix-Game-2/pipeline/causal_inference.py`](https://github.com/SkyworkAI/Matrix-Game/blob/51913b2bfa78a6d54de912b8348b1d318f4d36e2/Matrix-Game-2/pipeline/causal_inference.py)
+- **核对结果：** 入口固定到 Matrix-Game-2 子目录。流式示例从首帧构造条件，键鼠条件随潜变量块更新。
+- **对应条目：** [Matrix-Game 2.0](../../wiki/entities/paper-sa-2508-13009-matrix-game-2-0-an-open-source-real-time-and-str.md)
+- **原文：** [项目原文](../papers/sa-2508-13009-matrix-game-2-0-an-open-source-real-time-and-str_arxiv_2508_13009.md)

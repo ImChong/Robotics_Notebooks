@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-real2sim2real, sun254667-r2s2r, awesome-sim2real]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-09
 arxiv: "2507.21981"
 venue: "IROS 2025"
 summary: "The first unified, modular, open-source 3DGS-based simulation framework for Real2Sim2Real robot learning. Features a holistic Real2Sim pipeline that synthesizes hyper-realistic geometry and appearance of complex real-wor"
@@ -24,11 +24,15 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_noarxiv_084_discoverse-efficient-robot-simulation-in.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+  - ../../sources/papers/sa-2507-21981-discoverse-efficient-robot-simulation-in-complex_arxiv_2507_21981.md
+  - ../../sources/sites/sa-2507-21981-discoverse-efficient-robot-simulation-in-complex-project.md
+original:
+  - ../../sources/papers/sa-2507-21981-discoverse-efficient-robot-simulation-in-complex_arxiv_2507_21981.md
 ---
 
 # DISCOVERSE
 
-**DISCOVERSE: Efficient Robot Simulation in Complex High-Fidelity Environments** 收录于 [Awesome-Real2Sim2Real](https://github.com/sun254667/Awesome-Real2Sim2Real) **第 035/063** 篇，分组 **41 Gaussian Splatting-based Frameworks**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+**DISCOVERSE: Efficient Robot Simulation in Complex High-Fidelity Environments** 收录于 [Awesome-Real2Sim2Real](https://github.com/sun254667/Awesome-Real2Sim2Real) **第 035/063** 篇，分组 **41 Gaussian Splatting-based Frameworks**。
 
 ## 一句话定义
 
@@ -94,45 +98,71 @@ flowchart TB
 
 ## 核心机制（归纳）
 
-### 策展导读要点
-
-The first unified, modular, open-source 3DGS-based simulation framework for Real2Sim2Real robot learning. Features a holistic Real2Sim pipeline that synthesizes hyper-realistic geometry and appearance of complex real-world scenarios, paving the way for analyzing and bridging the Sim2Real gap
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
+DISCOVERSE 将 MuJoCo 的物理步进与 3DGS 多视角渲染接入同一个示范采集环境。
 
 ## 评测与指标
 
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://arxiv.org/abs/2507.21981) 为准。
-- 横向对照请回到 [技术地图](../overview/sun-awesome-r2s2r-technology-map.md) 同分组条目。
+表 II、III 在 AIRBOT Play 上分别以 100 和 2,000 条仿真示范训练 ACT 与 DP，每任务实机测 50 次。图像增强后两者平均 86.5% 和 86.0%，无增强时为 55% 和 56%。650 FPS 是五路 640×480 RGB-D 的合计渲染吞吐。
 
 ## 与其他工作对比
 
-- 本页 **不做** 与具体基线的逐项数值对比；同分组的横向对照请回到 [技术地图](../overview/sun-awesome-r2s2r-technology-map.md) 的 **41 Gaussian Splatting-based Frameworks** 分组逐条展开。
-- 如果站内已经有这篇的深读页（含机构、实验表与源码运行时序图），请以那一页为准；本页只保留清单要点。
-- 与清单内相邻条目孰优孰劣，本页不下结论：Awesome Highlights 可能滞后于论文最新版本，差异应以各自原文的问题设定与评测口径为准。
+同分组的项目索引见[技术地图](../overview/sun-awesome-r2s2r-technology-map.md)。对照实验时保留各原文的任务、输入和评分口径。
 
 ## 结论
 
-**这一页能给你的是「DISCOVERSE」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
+对 AIRBOT Play 的验证显示图像增强对仿真策略上真机的成功率影响显著。
 
-- 可确证的只有清单坐标：分组 **41 Gaussian Splatting-based Frameworks**，以及 Highlights 点出的问题设定；本页不自行推导新结论。
-- 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
-- 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
+- 记录每个策略的示范样本量和真机试验数。
+- 按相机数、分辨率和仿真物理子步报告吞吐。
+- 从公开的放杯状态机校验动作和观测接口。
 
-## 常见误区
+## 原文核对
 
-1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
-2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+通读正文第 I–VII 节、表 I–III 与图 1–6。
+
+[论文 PDF](https://arxiv.org/pdf/2507.21981v1) · [原文归档](../../sources/papers/sa-2507-21981-discoverse-efficient-robot-simulation-in-complex_arxiv_2507_21981.md)
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant E as place_coffeecup.py
+  participant N as SimNode
+  participant S as SimulatorBase
+  participant M as MuJoCo
+  participant O as 观测与奖励
+  E->>N: 初始化配置并按任务状态机产生目标动作
+  N->>S: step 提交动作
+  S->>M: 每个子步 updateControl 后 mj_step
+  S->>S: 处理终止、重置与按需渲染
+  S->>O: 生成观测、特权观测和奖励
+  O->>E: 返回任务循环
+```
+
+图覆盖公开的 AIRBOT Play 放杯示例。仿真按 decimation 执行物理子步，按配置和渲染周期输出图像。
+
+> 核对依据（2026-12-09）：[`discoverse-dev/DISCOVERSE@d67f47c0`](https://github.com/discoverse-dev/DISCOVERSE/tree/d67f47c084aba0e0cf422a8725235f8b9238655a) · [`README.md`](https://github.com/discoverse-dev/DISCOVERSE/blob/d67f47c084aba0e0cf422a8725235f8b9238655a/README.md)、[`examples/tasks_airbot_play/place_coffeecup.py`](https://github.com/discoverse-dev/DISCOVERSE/blob/d67f47c084aba0e0cf422a8725235f8b9238655a/examples/tasks_airbot_play/place_coffeecup.py)、[`discoverse/robots_env/airbot_play_base.py`](https://github.com/discoverse-dev/DISCOVERSE/blob/d67f47c084aba0e0cf422a8725235f8b9238655a/discoverse/robots_env/airbot_play_base.py)、[`discoverse/envs/simulator.py`](https://github.com/discoverse-dev/DISCOVERSE/blob/d67f47c084aba0e0cf422a8725235f8b9238655a/discoverse/envs/simulator.py)。
+
+## 工程实践
+
+把场景渲染吞吐、自动示范采集速度和真机任务成功率分别验收，固定相机配置及训练样本量。
+
+## 常见误区与局限
+
+渲染与物理仿真各有更新周期，五路图像的汇总 FPS 和单相机更新率要分别解读。
 
 ## 关联页面
 
+- [Real2Sim2Real纵深路线](../../roadmap/depth-real2sim.md) · 对应 Stage 4。
 - 列表实体：[Awesome-Real2Sim2Real](../entities/awesome-real2sim2real.md)
 - 技术地图：[Awesome-Real2Sim2Real 技术地图](../overview/sun-awesome-r2s2r-technology-map.md)
 - 方法/任务：[reinforcement-learning.md](../methods/reinforcement-learning.md)、[locomotion.md](../tasks/locomotion.md)
 
 ## 参考来源
 
+- [原文归档](../../sources/papers/sa-2507-21981-discoverse-efficient-robot-simulation-in-complex_arxiv_2507_21981.md)
+- [官方项目页核对](../../sources/sites/sa-2507-21981-discoverse-efficient-robot-simulation-in-complex-project.md)
 - [DISCOVERSE 源码归档](../../sources/repos/discoverse.md)（<https://github.com/discoverse-dev/DISCOVERSE>）
 
 - [`sources/papers/sun_awesome_r2s2r_2507_21981_discoverse-efficient-robot-simulation-in.md`](../../sources/papers/sun_awesome_r2s2r_2507_21981_discoverse-efficient-robot-simulation-in.md) — 本条目策展摘录

@@ -10,6 +10,10 @@
 - **入库日期：** 2026-09-29
 - **一句话说明：** NVIDIA 提出的 **agent 安全参考设计**：软件层 **OpenShell** + 硬件层 **Sentry on BlueField-4**，面向 Vera Rubin POD 等 AI factory 规模的带外线速监控。
 
+- **通读：** 已完成
+
+- **核对范围：** 核对 NVIDIA Developer 原文的安全架构、开放边界与 OpenShell 固定提交 04a241b4 的 README 和 CLI
+
 ## 源码与组件开放核查（步骤 2.5）
 
 | 组件 | 开放程度 | 说明 |
@@ -27,3 +31,15 @@
 
 - [NVIDIA Open Agent Safety Platform](../../wiki/entities/nvidia-open-agent-safety-platform.md)
 - [NVIDIA OpenShell](../../wiki/entities/nvidia-openshell.md)
+
+## NVIDIA Open Agent Safety Platform（OASP） 的一手资料复核
+
+- 官方文章区分以 OpenShell 管理的软件运行时与硅上监控层。公开仓可核实软件入口，DPU 工具和硬件部署范围需按各组件的发布状态查证。
+- 对应条目：[NVIDIA Open Agent Safety Platform（OASP）](../../wiki/entities/nvidia-open-agent-safety-platform.md)
+
+## 公开资源复核
+
+- **核对日期：** 2026-12-09
+- **核对结果：** 图仅核验参考架构的 OpenShell 软件路径。DPU 执行与硬件监控依赖另外的组件。
+- **代码：** <https://github.com/NVIDIA/OpenShell> · [源码归档](../repos/nvidia_openshell.md)
+- **对应条目：** [NVIDIA Open Agent Safety Platform（OASP）](../../wiki/entities/nvidia-open-agent-safety-platform.md)

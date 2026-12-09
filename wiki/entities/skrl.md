@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [sim2real, tooling, deployment, hmi-opensource-table, repo, linux-foundation]
-status: draft
-updated: 2026-11-18
+status: complete
+updated: 2026-12-09
 summary: "skrl：以统一代理、内存、模型和训练器接口覆盖PyTorch、JAX及多种仿真环境，允许在相同任务上切换PPO、SAC等算法；模块化结构便于插入自定义网络与记录器做受控比较。"
 related:
   - ../concepts/sim2real.md
@@ -14,6 +14,8 @@ sources:
   - ../../sources/repos/skrl.md
   - ../../sources/courses/nvidia_getting_started_isaac_lab.md
   - ../../sources/repos/humanoid-motion-intelligence.md
+original:
+  - ../../sources/repos/skrl.md
 ---
 
 # skrl
@@ -65,7 +67,37 @@ flowchart LR
 
 具体模块边界以官方文档为准；本页不替代 README。
 
+## 原文核对
+
+Runner 从已适配环境和配置构造模型、Memory、Agent 与 Trainer。run 依据 train 或 eval 交给 Trainer，同一入口不意味着不同后端使用相同张量类型。
+
+[官方资料核对与版本](../../sources/repos/skrl.md)
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant E as 用户运行入口
+  participant R as Torch Runner
+  participant M as 模型、存储与 Agent
+  participant T as Trainer
+  participant W as 环境 wrapper
+  E->>R: 提供已包装环境及配置
+  R->>M: 按配置生成模型、Memory 和 Agent
+  R->>T: 构建持有 Agent 和环境的 trainer
+  E->>R: run 指定 train 或 eval
+  R->>T: 转发到对应执行方法
+  T->>W: 推进环境并收集轨迹
+```
+
+图覆盖 PyTorch Runner 的常规任务。环境适配和模型构造独立于 Trainer 的训练或评估模式。
+
+> 核对依据（2026-12-09）：[`Toni-SM/skrl@819e8b1b`](https://github.com/Toni-SM/skrl/tree/819e8b1bcb173bec6c9d1c742278f96ab35e033d) · [`README.md`](https://github.com/Toni-SM/skrl/blob/819e8b1bcb173bec6c9d1c742278f96ab35e033d/README.md)、[`docs/source/api/utils/runner.rst`](https://github.com/Toni-SM/skrl/blob/819e8b1bcb173bec6c9d1c742278f96ab35e033d/docs/source/api/utils/runner.rst)、[`docs/source/snippets/runner.txt`](https://github.com/Toni-SM/skrl/blob/819e8b1bcb173bec6c9d1c742278f96ab35e033d/docs/source/snippets/runner.txt)、[`skrl/utils/runner/torch/runner.py`](https://github.com/Toni-SM/skrl/blob/819e8b1bcb173bec6c9d1c742278f96ab35e033d/skrl/utils/runner/torch/runner.py)。
+
 ## 工程实践
+
+对比 PPO 与 SAC 时固定环境包装、终止掩码和评估步数，按算法分别核对缓冲区与模型配置。
 
 1. **先核入口类型**：若是 GitHub/Gitee 仓库，从 README 的安装、训练与部署章节入手；若是项目页/论文，先确认是否已挂代码或权重。
 2. **对齐本体与接口**：人形项目需核对关节顺序、控制频率、观测契约与仿真后端（Isaac / MuJoCo 等）是否与本机栈一致。

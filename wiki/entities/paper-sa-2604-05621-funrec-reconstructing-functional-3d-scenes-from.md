@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-09
 arxiv: "2604.05621"
 venue: "CVPR 2026"
 summary: "Reconstructs functional 3D digital twins of indoor scenes directly from egocentric RGB-D interaction videos, discovering articulated parts and estimating kinematic parameters"
@@ -17,11 +17,15 @@ sources:
   - ../../sources/papers/sun_awesome_ego_2604_05621_funrec-reconstructing-functional-3d-scen.md
   - ../../sources/papers/sun_awesome_ego_catalog.md
   - ../../sources/repos/awesome-egocentric-vision.md
+  - ../../sources/papers/sa-2604-05621-funrec-reconstructing-functional-3d-scenes-from_arxiv_2604_05621.md
+  - ../../sources/sites/sa-2604-05621-funrec-reconstructing-functional-3d-scenes-from-project.md
+original:
+  - ../../sources/papers/sa-2604-05621-funrec-reconstructing-functional-3d-scenes-from_arxiv_2604_05621.md
 ---
 
 # FunRec
 
-**FunRec: Reconstructing Functional 3D Scenes from Egocentric Interaction Videos** 收录于 [Awesome Egocentric Vision](https://github.com/sun254667/awesome-egocentric-vision) **第 211/249** 篇，分组 **Human Pose & Mesh Recovery**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+**FunRec: Reconstructing Functional 3D Scenes from Egocentric Interaction Videos** 收录于 [Awesome Egocentric Vision](https://github.com/sun254667/awesome-egocentric-vision) **第 211/249** 篇，分组 **Human Pose & Mesh Recovery**。
 
 ## 一句话定义
 
@@ -74,45 +78,55 @@ flowchart TD
 
 ## 核心机制（归纳）
 
-### 策展导读要点
-
-Reconstructs functional 3D digital twins of indoor scenes directly from egocentric RGB-D interaction videos, discovering articulated parts and estimating kinematic parameters
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
+FunREC 从多交互状态图像重建带活动部件和关节的对象，可导出供仿真器读取的结构。
 
 ## 评测与指标
 
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://arxiv.org/abs/2604.05621) 为准。
-- 横向对照请回到 [技术地图](../overview/sun-awesome-ego-technology-map.md) 同分组条目。
+RealFun4D 的移动部件分割为 74.8 mIoU，重建 Chamfer 距离为 6.1 cm。第 6 节用估计关节导出 URDF 和 USD，质量与惯量可额外用视觉模型估计，未由几何基准验证。
 
 ## 与其他工作对比
 
-- 本页 **不做** 与具体基线的逐项数值对比；同分组的横向对照请回到 [技术地图](../overview/sun-awesome-ego-technology-map.md) 的 **Human Pose & Mesh Recovery** 分组逐条展开。
-- 如果站内已经有这篇的深读页（含机构、实验表与源码运行时序图），请以那一页为准；本页只保留清单要点。
-- 与清单内相邻条目孰优孰劣，本页不下结论：Awesome Highlights 可能滞后于论文最新版本，差异应以各自原文的问题设定与评测口径为准。
+同分组的项目索引见[技术地图](../overview/sun-awesome-ego-technology-map.md)。对照实验时保留各原文的任务、输入和评分口径。
 
 ## 结论
 
-**这一页能给你的是「FunRec」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
+RealFun4D 验证了部件划分与重建精度，并提供关节估计的评测。
 
-- 可确证的只有清单坐标：分组 **Human Pose & Mesh Recovery**，以及 Highlights 点出的问题设定；本页不自行推导新结论。
-- 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
-- 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
+- 用移动部件分割与 Chamfer 距离同时检查重建。
+- 导入仿真后单独检查关节轴、限位和物理属性。
+- 跟踪作者项目页的代码发布状态。
 
-## 常见误区
+## 原文核对
 
-1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
-2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+通读正文第 1–7 节、表 1–3 和图 1–7。
+
+[论文 PDF](https://arxiv.org/pdf/2604.05621v2) · [原文归档](../../sources/papers/sa-2604-05621-funrec-reconstructing-functional-3d-scenes-from_arxiv_2604_05621.md)
+
+## 源码运行时序图
+
+**待核对**。作者项目页仍以 Code (soon) 标注代码。可复核论文和演示，尚无公开可定位的重建运行入口。
+
+> 核对依据（2026-12-09）：<https://functionalscenes.github.io/>、<https://arxiv.org/abs/2604.05621v2>。
+
+## 工程实践
+
+验收交互件时分别检查关节轴、可动范围、几何误差与模拟惯量。源数据只提供录制中观测到的活动区间。
+
+## 常见误区与局限
+
+关节几何的评测可约束可动性，仿真器中的质量、惯量与接触仍需另外校验。
 
 ## 关联页面
 
+- [Real2Sim2Real纵深路线](../../roadmap/depth-real2sim.md) · 对应 Stage 2。
 - 列表实体：[Awesome Egocentric Vision](../entities/awesome-egocentric-vision.md)
 - 技术地图：[Awesome Egocentric Vision 技术地图](../overview/sun-awesome-ego-technology-map.md)
 - 方法/任务：[vla.md](../methods/vla.md)、[manipulation.md](../tasks/manipulation.md)
 
 ## 参考来源
 
+- [原文归档](../../sources/papers/sa-2604-05621-funrec-reconstructing-functional-3d-scenes-from_arxiv_2604_05621.md)
+- [官方项目页核对](../../sources/sites/sa-2604-05621-funrec-reconstructing-functional-3d-scenes-from-project.md)
 - [`sources/papers/sun_awesome_ego_2604_05621_funrec-reconstructing-functional-3d-scen.md`](../../sources/papers/sun_awesome_ego_2604_05621_funrec-reconstructing-functional-3d-scen.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_ego_catalog.md`](../../sources/papers/sun_awesome_ego_catalog.md) — 列表总表
 - [`sources/repos/awesome-egocentric-vision.md`](../../sources/repos/awesome-egocentric-vision.md)

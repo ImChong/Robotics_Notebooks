@@ -6,9 +6,11 @@ tags:
   - engineering-tools
   - caa-cfd
   - cfd
-status: complete
-updated: 2026-10-07
-summary: "AutoStar（Ouscar-ou/AutoStar）是针对 STAR-CCM+ 螺旋桨敞水 CFD"
+status: draft
+updated: 2026-12-09
+summary: "AutoStar（Ouscar-ou/AutoStar）是面向 STAR-CCM+ 螺旋桨敞水 CFD 的工作流公开预览"
+original:
+  - ../../sources/repos/ouscar-ou-autostar.md
 sources:
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/ouscar-ou-autostar.md
@@ -18,7 +20,7 @@ sources:
 
 ## 一句话定义
 
-AutoStar（Ouscar-ou/AutoStar）是针对 STAR-CCM+ 螺旋桨敞水 CFD。
+AutoStar（Ouscar-ou/AutoStar）是面向 STAR-CCM+ 螺旋桨敞水 CFD 的工作流公开预览。
 
 ## 英文缩写速查
 
@@ -58,7 +60,25 @@ flowchart LR
 
 STAR-CCM+ 及其许可证由使用者提供；400 步筛查不是最终收敛证明，需按目标工况补充网格与模型验证。
 
-源码状态核验：该 GitHub 仓库于 2026-10-07 可公开访问。仓库 API 报告许可证为 NOASSERTION。 涉及商业软件时，安装包和有效许可证需由使用者自行提供。
+**发布边界：** [固定版本](https://github.com/Ouscar-ou/AutoStar/tree/3744aca876a9cc7127d259ee2237b4bb0c24d9e7) 有自定义 Public Preview License，不是开源许可证。公开 Python 包装层可读，核心 Windows 引擎只分发二进制，无法从源码核验预检、网格和 pilot 调用；不把工作流图当源码证据。未运行预览引擎或 STAR-CCM+。
+
+## 源码运行时序图
+
+只列出公开可检查的命令转发；二进制内部留空。
+
+```mermaid
+sequenceDiagram
+    participant Caller as 终端调用方
+    participant Wrapper as starccm_cli.py
+    participant Client as public/engine_client.py
+    participant Binary as starccm_engine.exe（不公开实现）
+    Caller->>Wrapper: 提交命令参数
+    Wrapper->>Client: run_engine(argv)
+    Client->>Client: 解析内附引擎路径与公开预览环境
+    Client->>Binary: subprocess.run
+    Binary-->>Client: 返回退出状态
+    Client-->>Wrapper: 返回状态码
+```
 
 ## 关联页面
 

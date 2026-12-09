@@ -11,6 +11,10 @@
 - **核验日期：** 2026-10-08
 - **一句话说明：** 面向 coding agent 的模块化数据工程框架，以 Curator 收集和验证 SWE 任务、Tracer 生成/筛选轨迹、Trainer 训练模型、Evaluator 运行 benchmark。
 
+- **通读：** 已完成
+
+- **核对范围：** 核对 LegoX/LegoFlow 固定提交 c218a82b 的 README 架构、数据入口、快速开始和端到端 smoke 脚本
+
 ## 仓库结构与职责（README）
 
 | Block | 主要职责 |
@@ -41,3 +45,14 @@ git clone --recurse-submodules https://github.com/LegoX/LegoFlow LegoFlow
 - 官方项目入口：[legoflow-project.md](../sites/legoflow-project.md)
 - 数据集归档：[legoflow-swe.md](../datasets/legoflow-swe.md)
 - 官方博客归档：[legoflow_2026-09-18.md](../blogs/legoflow_2026-09-18.md)
+
+## LegoFlow：Coding-Agent 数据工程流水线 的一手资料复核
+
+- 四个块分别管理任务、轨迹、训练和评估。smoke 把前一段真实产物传给后一段，缺前置条件、运行失败与验收通过使用独立终态。
+- 对应条目：[LegoFlow：Coding-Agent 数据工程流水线](../../wiki/entities/legoflow.md)
+
+## LegoFlow：Coding-Agent 数据工程流水线 的运行入口核对
+
+- **提交及入口：** [`LegoX/LegoFlow@c218a82b`](https://github.com/LegoX/LegoFlow/tree/c218a82b30276698e66d63cd421823313d83ba18) · [`README.md`](https://github.com/LegoX/LegoFlow/blob/c218a82b30276698e66d63cd421823313d83ba18/README.md)、[`tests/smoke/run_pipeline.sh`](https://github.com/LegoX/LegoFlow/blob/c218a82b30276698e66d63cd421823313d83ba18/tests/smoke/run_pipeline.sh)
+- **核对结果：** 图对应仓内端到端 smoke 产物交接。仓库将它用于软件维护基准的训练与评估，分别检查每段产物。
+- **对应条目：** [LegoFlow：Coding-Agent 数据工程流水线](../../wiki/entities/legoflow.md)

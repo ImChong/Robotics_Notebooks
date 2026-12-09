@@ -9,6 +9,9 @@
 - **一句话说明：** 社区维护的 **Python 数学动画引擎**（MIT），从 [3b1b/manim](./manim-3b1b.md) 分叉而来；以 `pip install manim` 安装、`manim` CLI 渲染，配套完整文档、插件生态与活跃 issue/PR 工作流。
 - **沉淀到 wiki：** 是 → [`wiki/entities/manim.md`](../../wiki/entities/manim.md)
 
+- **核对范围：** [社区仓 637c86f](https://github.com/ManimCommunity/manim/tree/637c86fd63af247eee6adde55fb9280a8e2ac422) 的 README、使用示例及 main CLI、render 命令、Scene、Manager、Cairo 渲染入口。
+- **通读：** 已完成
+
 ## 仓库概况（2026-06-12 GitHub API / README）
 
 | 字段 | 值 |
@@ -72,3 +75,7 @@ manim -p -ql example.py SquareToCircle
 - 社区站：<https://www.manim.community/>
 - 稳定版文档：<https://docs.manim.community/en/stable/>
 - 安装 FAQ（两版本区别）：<https://docs.manim.community/en/stable/faq/installation.html>
+
+## 2026-12-09 一手复核
+
+ManimCE 定义对象与时间线，由 renderer 和写入器生成媒体；参数选定的渲染器是实现细节，动画时间不能冒充机器人仿真时钟。仅做静态源码核对，未渲染视频。

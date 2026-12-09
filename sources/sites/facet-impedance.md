@@ -20,3 +20,11 @@
 
 - [FACET](../../wiki/entities/facet-impedance.md)
 - [Humanoid Motion Intelligence](../../wiki/entities/humanoid-motion-intelligence.md)
+
+## 公开资源复核
+
+- **核对日期：** 2026-12-09
+- **核对结果：** 图覆盖官方仓可定位的 FACET 训练组件。FACET 专属 README 的 Usage 仍未给完整命令，不能据通用 PPO 快速开始推断论文检查点可一键复刻。
+- **代码：** <https://github.com/btx0424/active-adaptation> · [源码归档](../repos/btx0424-active-adaptation.md)
+- **原文：** [原文归档](../papers/facet-impedance_arxiv_2505_06883.md)
+- **对应条目：** [FACET](../../wiki/entities/facet-impedance.md)

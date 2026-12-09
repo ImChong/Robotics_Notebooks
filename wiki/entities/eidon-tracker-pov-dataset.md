@@ -3,7 +3,7 @@ type: entity
 title: Eidon Tracker + POV 数据集
 tags: [dataset, egocentric, imu, data-collection, household, manipulation]
 status: complete
-updated: 2026-10-03
+updated: 2026-12-09
 summary: "Eidon 发布的第一视角家庭任务数据集，以 7-IMU 上肢追踪配对 POV 视频；主配对集 1,273.8 小时，另有纯视频集。"
 related:
   - ../tasks/teleoperation.md
@@ -13,11 +13,17 @@ sources:
   - ../../sources/sites/eidon-ai.md
   - ../../sources/datasets/eidon-tracker-pov.md
   - ../../sources/repos/eidon-ai.md
+original:
+  - ../../sources/datasets/eidon-tracker-pov.md
 ---
 
 # Eidon Tracker + POV 数据集
 
 **Eidon Tracker + POV** 是一套以可穿戴 **7-IMU 上肢运动追踪**配对第一视角视频的人类日常操作数据；它提供人类动作与视觉观测，不是机器人本体的关节动作数据。
+
+## 一句话定义
+
+Eidon 发布的第一视角家庭任务数据集，以 7-IMU 上肢追踪配对 POV 视频；主配对集 1,273.8 小时，另有纯视频集。
 
 ## 英文缩写速查
 
@@ -65,7 +71,35 @@ flowchart TD
     N4 --> N5
 ```
 
+## 原文核对
+
+官方卡说明视频和 IMU 由同一应用依次启动，没有硬件同步。折叠衣物占 67.5% 时长，公开数据含标记为 invalid 的负样本。
+
+[官方资料核对与版本](../../sources/datasets/eidon-tracker-pov.md)
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant L as 固件 loop
+  participant I as BNO085 IMU
+  participant N as 节点 ESP-NOW
+  participant H as Hub
+  L->>I: 按 IMU_UPDATE_INTERVAL 轮询
+  I->>L: 更新本地 IMU 读数
+  L->>N: 节点模式下按当前更新准备发送
+  N->>H: 将节点数据发给 Hub
+  L->>L: 维护连接状态和采样计数
+```
+
+图覆盖 Eidon Tracker 节点到 Hub 的固件采样路径。量产数据集时间戳对应手机录制，须另做对齐。
+
+> 核对依据（2026-12-09）：[`Eidon-AI/eidon-tracker@9fff07bb`](https://github.com/Eidon-AI/eidon-tracker/tree/9fff07bb57457e5b707629102bcd8f606a46bcc1) · [`README.md`](https://github.com/Eidon-AI/eidon-tracker/blob/9fff07bb57457e5b707629102bcd8f606a46bcc1/README.md)、[`firmware/src/main.cpp`](https://github.com/Eidon-AI/eidon-tracker/blob/9fff07bb57457e5b707629102bcd8f606a46bcc1/firmware/src/main.cpp)。
+
 ## 工程实践
+
+按 contributor_id 划分验证集。需要躯干相对位姿时筛选 has_chest 与七个传感槽，并单独复核时间戳误差。
 
 1. **先按需选子集：** 数 TB 级视频不适合默认全量下载；先读数据卡和文件索引，可流式读取 IMU 表。
 2. **对齐异步信号：** 依据 `recording_id` 连接同一段视频与 IMU，再检查时间戳覆盖、缺帧和传感器槽位定义。

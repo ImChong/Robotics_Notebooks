@@ -13,7 +13,7 @@
 - **沉淀到 wiki：** 是 → [`wiki/entities/mattpocock-skills.md`](../../wiki/entities/mattpocock-skills.md)
 
 - **通读：** 已完成
-- **核对范围：** 2026-12-08 核对 [mattpocock/skills@3744ea92](https://github.com/mattpocock/skills/tree/3744ea927a04433bce380acf70dcb4e7aa18c217) 的仓库 README 与 setup 技能的 SKILL.md、三套 tracker 配置、标签与领域资料模板。另核对2026-12-08 核对 [mattpocock/skills@3744ea92](https://github.com/mattpocock/skills/tree/3744ea927a04433bce380acf70dcb4e7aa18c217) 的仓库 README 与 triage 技能的 SKILL.md、AGENT-BRIEF.md 和 OUT-OF-SCOPE.md。
+- **核对范围：** 2026-12-08 核对 [mattpocock/skills@3744ea92](https://github.com/mattpocock/skills/tree/3744ea927a04433bce380acf70dcb4e7aa18c217) 的仓库 README 与 setup 技能的 SKILL.md、三套 tracker 配置、标签与领域资料模板。另核对2026-12-08 核对 [mattpocock/skills@3744ea92](https://github.com/mattpocock/skills/tree/3744ea927a04433bce380acf70dcb4e7aa18c217) 的仓库 README 与 triage 技能的 SKILL.md、AGENT-BRIEF.md 和 OUT-OF-SCOPE.md。。本次通读 mattpocock/skills 固定提交 3744ea92 中 improve-codebase-architecture 的 SKILL.md、HTML-REPORT.md 和仓库安装说明
 
 ## README 要点（归纳）
 
@@ -46,3 +46,8 @@
 
 - 分类角色和状态角色分别写入标签。分流决定与可委派简报应在掌握问题、实际复现和仓库领域约束后形成。
 - 对应条目：[triage（Matt Pocock Skill）](../../wiki/entities/mattpocock-triage-skill.md)
+
+## improve-codebase-architecture（Matt Pocock Skill） 的一手资料复核
+
+- 技能从版本历史和领域文档找候选重构，再按现状、方案和测试收益生成 HTML 报告。进一步讨论后才落到具体接口。
+- 对应条目：[improve-codebase-architecture（Matt Pocock Skill）](../../wiki/entities/mattpocock-improve-codebase-architecture-skill.md)

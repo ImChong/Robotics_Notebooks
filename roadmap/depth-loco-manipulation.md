@@ -163,6 +163,7 @@ flowchart LR
 
 ### 推荐读什么
 
+- [FACET](../wiki/entities/facet-impedance.md) — 用虚拟阻抗目标训练柔顺移动，区分四足实机和移动操作仿真设置。
 - [MotionRelay](../wiki/entities/paper-motionrelay.md) — 生成式参考与全身跟踪并行，评估动作续接、命令切换和执行缓冲。
 
 - [Beyond Hitting：多技能羽毛球与定向回球](../wiki/entities/paper-beyond-hitting-2612-03794.md) — 对照多 AMP 先验和任务条件化选招；实机命中不等于落入目标区。

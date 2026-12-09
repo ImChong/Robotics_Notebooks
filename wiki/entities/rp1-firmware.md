@@ -4,7 +4,7 @@ project_id: rp1-firmware
 code: https://github.com/Roboparty/RP1_firmware
 tags: [humanoid, firmware, bsp, can-fd, rk3588, armbian, open-source, roboparty]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-09
 related:
   - ./roboparty-rp1.md
   - ./roboparty.md
@@ -16,12 +16,19 @@ related:
   - ../comparisons/robot-policy-deployment-dev-board-selection.md
 sources:
   - ../../sources/repos/rp1_firmware.md
+  - ../../sources/repos/roboparty-roboparty-ethercanfd.md
 summary: "RP1_firmware 是 RP1 固件总入口：自身只含 README、GPL-3.0 LICENSE 与指向 roboparty_build（Armbian 系 BSP，robopi2/RK3588 板型）、roboparty_EtherCANFD（HPM5E31 的 4 路 CAN FD→USB gs_usb 桥）、roboparty_repo（APT 与工厂固件清单）的 .gitmodules；HEAD 树不含子模块 gitlink。"
+original:
+  - ../../sources/repos/rp1_firmware.md
 ---
 
 # RP1_firmware（RP1 固件、BSP 与 CAN 桥入口）
 
 **RP1_firmware** 是 RoboParty RP1 的 **固件与板级系统入口仓库**：它本身不含固件代码，而是把「RoboPi 计算板系统镜像」「USB-CAN FD 桥固件」「APT 软件包与工厂固件清单」三类来源用 Git 子模块汇聚在一页 README 之下。它与 [atom01-firmware](./atom01-firmware.md) 是**不同的仓库**（HEAD 分别为 `1cfbe77` 与 `f06f409`；两者是否为前后代关系仓库内未说明）。
+
+## 一句话定义
+
+RP1_firmware 是 RP1 固件总入口：自身只含 README、GPL-3.0 LICENSE 与指向 roboparty_build（Armbian 系 BSP，robopi2/RK3588 板型）、roboparty_EtherCANFD（HPM5E31 的 4 路 CAN FD→USB gs_usb 桥）、roboparty_repo（APT 与工厂固件清单）的 .gitmodules；HEAD 树不含子模块 gitlink。
 
 ## 英文缩写速查
 
@@ -39,7 +46,7 @@ summary: "RP1_firmware 是 RP1 固件总入口：自身只含 README、GPL-3.0 L
 - **RP1 的“最底层”其实是三件事**：控制器上的 Linux 系统、把四路电机总线接进 Linux 的 CAN 桥、以及把 `roboparty_motors` / `roboparty_imu` / `roboparty_inference` 等 deb 发布出去的软件源。部署仓 [roboparty_deploy](./roboparty-deploy.md) 默认这些已就绪。
 - **能看出控制器选型**：`roboparty_build` 新增板型 `robopi2`（RK3588S，启动参数隔离 CPU 4–7），与部署文档里的 RK3588 实时内核资源相互印证（推测 RP1 控制器沿用 RK3588 类板卡；RP1 专用硬件文档不在本仓）。
 
-## 核心结构
+## 核心机制与固件入口
 
 ```mermaid
 flowchart TB
@@ -60,7 +67,36 @@ flowchart TB
 | `roboparty_EtherCANFD` | `25b54a2`（2026-10-26）；HPM5E31，4 路独立 CAN FD，USB 高速，VID `0x1209` / PID `0x2323`，固件 1.1.0，闪存地址 `0x80000400`，HPM SDK 1.13.0 + RISC-V GCC 13.2；位时序由主机用 `ip link set canX type can ... fd on` 动态配置；GPL-3.0；`SSC/` 目录含 EtherCAT 从站配置，`scripts/5evocanfd.sh`、`5lrocanfd.sh` 区分 EVO 与 LRO 电机测试 |
 | `roboparty_repo` | `87f5290`（2026-10-25）；`manifest.xml` 列出约 20 个源码仓（`roboparty_motors`、`roboparty_imu`、`roboparty_inference`、`roboparty_camera`、`roboparty_dexhand`、`roboparty_lidar`、`robopi_TUI` 等），`routing.yaml` 控制 deb 路由，`scripts/firmware-manifest.json` 登记工厂固件来源（电机 `v2.3.0`、BMS `v1.6.0`、HPM `roboparty_analyze v1.0.10`、IMU 固定到某一提交），含 APT 签名公钥 `scripts/roboparty.gpg` |
 
+## 原文核对
+
+顶层仓聚合板卡 BSP、HPM USB-CANFD 桥和 APT 软件源，三个子仓的规范地址出现在 .gitmodules 中，但这个版本的树没有子模块 gitlink。固定组合要从各独立仓确认。
+
+[官方资料核对与版本](../../sources/repos/rp1_firmware.md)
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant P as 固件启动
+  participant M as main.c
+  participant B as 板级初始化
+  participant G as gs_usb_run
+  participant H as USB 主机
+  P->>M: 启动 HPM 固件
+  M->>B: 初始化板卡与状态灯
+  M->>G: 在选中 GS USB 模式后进入桥接循环
+  H->>G: 与 USB CAN 端点交换帧
+  G->>H: 回传接收及状态信息
+```
+
+RP1 聚合仓列出 BSP、APT 和 EtherCANFD。这里核验独立官方 EtherCANFD 仓的 USB 分支，聚合仓此提交的树中没有可用来锁定子仓的 gitlink。
+
+> 核对依据（2026-12-09）：[`Roboparty/roboparty_EtherCANFD@5f083a8e`](https://github.com/Roboparty/roboparty_EtherCANFD/tree/5f083a8e9bea129df5b4cd7c1ebcfa5965375daf) · [`readme.md`](https://github.com/Roboparty/roboparty_EtherCANFD/blob/5f083a8e9bea129df5b4cd7c1ebcfa5965375daf/readme.md)、[`src/main.c`](https://github.com/Roboparty/roboparty_EtherCANFD/blob/5f083a8e9bea129df5b4cd7c1ebcfa5965375daf/src/main.c)、[`src/gs_usb.c`](https://github.com/Roboparty/roboparty_EtherCANFD/blob/5f083a8e9bea129df5b4cd7c1ebcfa5965375daf/src/gs_usb.c)。
+
 ## 工程实践
+
+记录顶层与三个子模块 SHA，分别验证镜像、桥接固件和 SDK 包的匹配版本。
 
 1. **取源**：README 建议 `git clone --recurse-submodules`。但快照 HEAD 树仅有 `.gitmodules`、`LICENSE`、`README.md` 三项、没有子模块 gitlink，递归克隆能否拉到子仓内容未经验证（推测需手动克隆三个子仓）；README 所称“子模块固定到已提交修订”在该快照中不成立。
 2. **CAN 桥使用**：插入后 Linux 直接出现 `can0–can3`；每路需先停用接口再设置仲裁 / 数据位速率，通信双方速率必须一致。README 说明 ONE_SHOT 严格遵循主机设置，电机部署若要禁止陈旧命令重发须显式 `one-shot on`。该固件的 Windows 构建流程（PowerShell + `env.ps1`）与 Linux 主机使用是两条不同路径。
@@ -88,6 +124,7 @@ flowchart TB
 
 ## 参考来源
 
+- [官方源码及版本](../../sources/repos/roboparty-roboparty-ethercanfd.md)
 - [RP1_firmware 仓库归档](../../sources/repos/rp1_firmware.md)
 - [Roboparty/RP1_firmware](https://github.com/Roboparty/RP1_firmware)
 - [Roboparty/roboparty_EtherCANFD](https://github.com/Roboparty/roboparty_EtherCANFD)

@@ -16,3 +16,11 @@
 ## Robotics_Notebooks 映射
 
 - [Thinker-WM Wiki 实体](../../wiki/entities/paper-thinker-wm-unified-world-model.md)
+
+## 公开资源复核
+
+- **核对日期：** 2026-12-09
+- **核对结果：** 公开 CLI 支持 WM、VLA 与 WAM 等推理模式，根据机器人维度映射输出原生动作。
+- **代码：** <https://github.com/UBTECH-Robot/Thinker-WM> · [源码归档](../repos/thinker-wm.md)
+- **原文：** [原文归档](../papers/thinker-wm-unified-world-model_arxiv_2610_18447.md)
+- **对应条目：** [Thinker-WM：共享多模态表征的具身统一世界模型](../../wiki/entities/paper-thinker-wm-unified-world-model.md)

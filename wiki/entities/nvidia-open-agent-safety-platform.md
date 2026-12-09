@@ -2,7 +2,7 @@
 type: entity
 tags: [nvidia, llm-agents, cybersecurity, trustworthy-ai, agent-infrastructure, bluefield, doca]
 status: complete
-updated: 2026-09-29
+updated: 2026-12-09
 related:
   - ./nvidia-openshell.md
   - ./nvidia-brev.md
@@ -14,6 +14,8 @@ sources:
   - ../../sources/blogs/nvidia_open_agent_safety_platform_2026-09-28.md
   - ../../sources/repos/nvidia_openshell.md
 summary: "NVIDIA Open Agent Safety Platform（OASP）是 agent 安全参考设计：Application / Runtime / Infrastructure 三层；OpenShell 在 Vera CPU 编排可验证策略与沙箱，可选 NVIDIA Sentry 在 BlueField-4 DPU 上经 DOCA 做带外线速观测与策略执行，面向 AI factory 规模 agent 舰队。"
+original:
+  - ../../sources/sites/nvidia-open-agent-safety-platform-developer.md
 ---
 
 # NVIDIA Open Agent Safety Platform（OASP）
@@ -101,6 +103,38 @@ flowchart LR
 | 生态伙伴 | 博客列举多类厂商 | 参考设计，非本库维护清单 |
 
 详见 [开发者门户归档](../../sources/sites/nvidia-open-agent-safety-platform-developer.md) 步骤 2.5 表。
+
+## 原文核对
+
+官方文章区分以 OpenShell 管理的软件运行时与硅上监控层。公开仓可核实软件入口，DPU 工具和硬件部署范围需按各组件的发布状态查证。
+
+[官方资料核对与版本](../../sources/sites/nvidia-open-agent-safety-platform-developer.md)
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as OpenShell CLI
+  participant C as main.rs
+  participant R as sandbox_create
+  participant G as Gateway
+  participant S as 工作区状态
+  U->>C: 提交有作用域的创建请求
+  C->>R: 按网关与工作区配置初始化
+  R->>G: 请求创建沙箱
+  G->>R: 返回资源标识和初始状态
+  R->>G: watch_sandbox 订阅状态
+  G->>S: 报告准备结果及运行状态
+```
+
+图仅核验参考架构的 OpenShell 软件路径。DPU 执行与硬件监控依赖另外的组件。
+
+> 核对依据（2026-12-09）：[`NVIDIA/OpenShell@04a241b4`](https://github.com/NVIDIA/OpenShell/tree/04a241b47dd3f0b90cb2e4ca8022a0bf9d6eff0c) · [`README.md`](https://github.com/NVIDIA/OpenShell/blob/04a241b47dd3f0b90cb2e4ca8022a0bf9d6eff0c/README.md)、[`crates/openshell-cli/src/main.rs`](https://github.com/NVIDIA/OpenShell/blob/04a241b47dd3f0b90cb2e4ca8022a0bf9d6eff0c/crates/openshell-cli/src/main.rs)、[`crates/openshell-cli/src/run.rs`](https://github.com/NVIDIA/OpenShell/blob/04a241b47dd3f0b90cb2e4ca8022a0bf9d6eff0c/crates/openshell-cli/src/run.rs)。
+
+## 工程实践
+
+将软件运行时中的执行、策略与观测证据和硅上信号分别记录，按实际部署范围判定覆盖。
 
 ## 局限与风险
 

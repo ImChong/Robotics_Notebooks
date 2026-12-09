@@ -12,6 +12,8 @@ related:
   - ../overview/hub-systems-engineering.md
 sources:
   - ../../sources/repos/lz4.md
+original:
+  - ../../sources/repos/lz4.md
 summary: "LZ4：BSD 开源极快无损压缩库；默认档偏速度、LZ4_HC 换比；Block+Frame 格式；机器人日志缓冲、joblib 运动包与 IPC 旁路压缩常用。"
 ---
 
@@ -76,7 +78,7 @@ flowchart LR
 
 ## 源码运行时序图
 
-以下时序图依据 `lz4/lz4` 仓库 `dev` 分支源码核对绘制（已检查 `programs/lz4cli.c`、`programs/lz4io.h`、`programs/lz4io.c`）：`lz4` CLI 解析参数并自动判定压缩/解压模式后，经 `LZ4IO` 文件流层调用 `liblz4` 的 `LZ4F_*` Frame 接口（流式多块或单块压缩/解压）。
+以下时序图依据 `lz4/lz4` 仓库固定 [v1.10.0 发布版](https://github.com/lz4/lz4/tree/ebb370ca83af193212df4dcbadcc5d87bc0de2f0)单线程源码核对绘制（已检查 `programs/lz4cli.c`、`programs/lz4io.h`、`programs/lz4io.c`）：`lz4` CLI 解析参数并自动判定压缩/解压模式后，经 `LZ4IO` 文件流层调用 `liblz4` 的 `LZ4F_*` Frame 接口（流式多块或单块压缩/解压）。
 
 ```mermaid
 sequenceDiagram
@@ -90,13 +92,13 @@ sequenceDiagram
   CLI->>CLI: 解析选项、init_cLevel() 与 determineOpMode(input_filename)
 
   alt 压缩模式（om_compress）
-    CLI->>IO: LZ4IO_setNbWorkers() / LZ4IO_setMemoryBudget()
+    CLI->>IO: 选择单线程文件路径
     CLI->>IO: LZ4IO_compressFilename(src, dst, cLevel, prefs)
     IO->>Lib: LZ4F_createCompressionContext(&ctx, LZ4F_VERSION)
     opt 指定字典（--dictionary）
       IO->>Lib: LZ4F_createCDict(dictBuf, dictSize)
     end
-    IO->>IO: LZ4IO_compressFrame()
+    IO->>IO: LZ4IO_compressFilename_extRess_ST()
     IO->>Lib: LZ4F_compressBegin_usingCDict(...) 生成 Frame Header
     loop 读取输入块
       IO->>Lib: LZ4F_compressUpdate(ctx, dst, dstCap, chunk, readSize, &cOpts)
@@ -111,7 +113,7 @@ sequenceDiagram
       IO->>IO: 写出解码字节（om_test 时丢弃至 /dev/null）
     end
   end
-  IO-->>CLI: LZ4IO_finishFile() 收尾与耗时统计
+  IO-->>CLI: 关闭文件并返回结果
 ```
 
 ## 工程实践

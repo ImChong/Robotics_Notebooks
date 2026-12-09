@@ -2,7 +2,7 @@
 type: entity
 tags: [dataset, data-flywheel, lerobot, benchmark, simulation, open-source, alibaba, sjtu, tsinghua]
 status: complete
-updated: 2026-11-15
+updated: 2026-12-09
 related:
   - ../concepts/data-flywheel.md
   - ../concepts/embodied-data-flywheel-minimal-closed-loop.md
@@ -14,6 +14,7 @@ related:
 sources:
   - ../../sources/sites/roboflywheel-com.md
   - ../../sources/repos/roboflywheel-com.md
+  - ../../sources/sites/roboflywheel-project.md
 summary: "RoboFlywheel 是阿里巴巴联合上海交大、清华等推出的具身数据开放基础设施：LeRobot 统一数据集目录、Episode 级 Recipe 配方、跨 Isaac/MuJoCo/Genesis 仿真与 Evo-Studio 等统一评测榜单，构成「采集—治理—仿真—评测—回流」飞轮入口。"
 original:
   - ../../sources/sites/roboflywheel-com.md
@@ -80,6 +81,27 @@ flowchart LR
   B --> F --> G
 ```
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant E as run_local.py
+  participant M as manifest_info.json
+  participant C as convert_shard.py
+  participant F as finalize.py
+  participant V as validate 和 schema_probe
+  E->>M: 读取来源与 episode 范围
+  E->>C: 按 shard 范围转换并记录完成标记
+  E->>F: 协调 shard 0 等待后合并元数据
+  F->>E: 返回汇总状态
+  E->>V: 核验抽样并生成 schema 证据
+```
+
+图覆盖 raw2lerobot 的单机和分片汇总入口。最终 schema 仍需阅读探针证据，转换完成与 schema 验收分开。
+
+> 核对依据（2026-12-09）：[`RoboFlywheel-com/RoboFlywheel-Recipe@97c20ee2`](https://github.com/RoboFlywheel-com/RoboFlywheel-Recipe/tree/97c20ee24d0552a33cda43c85eb95a144dd2e19e) · [`README.md`](https://github.com/RoboFlywheel-com/RoboFlywheel-Recipe/blob/97c20ee24d0552a33cda43c85eb95a144dd2e19e/README.md)、[`raw2lerobot/templates/run_local.py`](https://github.com/RoboFlywheel-com/RoboFlywheel-Recipe/blob/97c20ee24d0552a33cda43c85eb95a144dd2e19e/raw2lerobot/templates/run_local.py)。
+
 ## 工程实践
 
 | 组件 | 入口 | 复现要点 |
@@ -121,6 +143,7 @@ flowchart LR
 
 ## 参考来源
 
+- [官方项目页核对](../../sources/sites/roboflywheel-project.md)
 - [RoboFlywheel 官网](../../sources/sites/roboflywheel-com.md)
 - [RoboFlywheel-com GitHub 组织](../../sources/repos/roboflywheel-com.md)
 

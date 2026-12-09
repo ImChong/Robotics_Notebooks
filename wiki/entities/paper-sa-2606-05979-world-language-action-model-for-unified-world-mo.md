@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-model, wam, vla, sjtu, shanghai-innovation-institute, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-09
 arxiv: "2606.05979"
 code: https://github.com/SJTU-DENG-Lab/WLA
 venue: "arXiv 2026"
@@ -28,6 +28,7 @@ sources:
   - ../../sources/papers/sun_awesome_ego_2606_05979_world-language-action-model-for-unified.md
   - ../../sources/papers/sun_awesome_ego_catalog.md
   - ../../sources/repos/awesome-egocentric-vision.md
+  - ../../sources/repos/sjtu-deng-lab-wla.md
 ---
 
 # World-Language-Action Model（WLA-0，arXiv:2606.05979）
@@ -81,6 +82,27 @@ flowchart TD
 - **隐式影响动作（§3.1）：** World Expert 通过共享参数的训练影响动作，推理时不需要它。作者称 h_t 可视为端到端训练的 latent action。
 - **损失（式 3.5）：** L = L_act + α L_wm + β L_lang，α=0.1，β=0.005（§4.1）。
 - **TTS（§3.2）：** 采样 K 个候选，World Expert 想象未来帧，价值模型（标签 v_t = y·γ^(T-t)）选最高分执行；LIBERO 上用 6 个候选、想象步长 2。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant S as run_libero_eval.sh
+  participant E as run_libero_eval.py
+  participant W as WLA inference
+  participant L as LIBERO 环境
+  S->>E: 加载任务组与检查点参数
+  E->>L: 重置并执行初始化步
+  L->>E: 返回本轮图像和状态
+  E->>W: 根据观测及任务描述请求动作
+  W->>E: 返回推理动作序列
+  E->>L: 依次 step 并累积成功指标
+```
+
+图对应 WLA 的 LIBERO 闭环评测，配置确定每个动作块的实际执行步数。
+
+> 核对依据（2026-12-09）：[`SJTU-DENG-Lab/WLA@5662058f`](https://github.com/SJTU-DENG-Lab/WLA/tree/5662058f3ead8a1b4fec9865acce21dd2f5efbf1) · [`README.md`](https://github.com/SJTU-DENG-Lab/WLA/blob/5662058f3ead8a1b4fec9865acce21dd2f5efbf1/README.md)、[`experiments/libero/run_libero_eval.sh`](https://github.com/SJTU-DENG-Lab/WLA/blob/5662058f3ead8a1b4fec9865acce21dd2f5efbf1/experiments/libero/run_libero_eval.sh)、[`experiments/libero/run_libero_eval.py`](https://github.com/SJTU-DENG-Lab/WLA/blob/5662058f3ead8a1b4fec9865acce21dd2f5efbf1/experiments/libero/run_libero_eval.py)、[`experiments/libero/wla_utils.py`](https://github.com/SJTU-DENG-Lab/WLA/blob/5662058f3ead8a1b4fec9865acce21dd2f5efbf1/experiments/libero/wla_utils.py)。
 
 ## 工程实践
 
@@ -141,6 +163,7 @@ WLA 把语言子任务与动态表征联合学习，并在默认推理时去掉 
 
 ## 参考来源
 
+- [官方源码及版本](../../sources/repos/sjtu-deng-lab-wla.md)
 - [`sources/papers/world-language-action-model-wla_arxiv_2606_05979.md`](../../sources/papers/world-language-action-model-wla_arxiv_2606_05979.md) — 全文通读归档（核对范围见其中）
 - [`sources/papers/sun_awesome_ego_2606_05979_world-language-action-model-for-unified.md`](../../sources/papers/sun_awesome_ego_2606_05979_world-language-action-model-for-unified.md) — 清单策展摘录
 - [`sources/papers/sun_awesome_ego_catalog.md`](../../sources/papers/sun_awesome_ego_catalog.md) — 列表总表

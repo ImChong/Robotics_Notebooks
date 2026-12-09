@@ -9,6 +9,10 @@
 - **首次入库：** 2026-10-03
 - **关联项目页：** [gadgets.muse.ai](../sites/muse-gadgets.md)
 
+- **通读：** 已完成
+
+- **核对范围：** 核对 facebookincubator/muse-gadget-sdk 固定提交 c9ac9db7 的 README 和 ESP32 标准启动入口，核对官方 Gadget 项目页
+
 ## 一句话摘要
 
 公开 SDK 把 ESP32 板卡或 Linux / Raspberry Pi 主机配对为 Muse 外设：ESP32 侧可接显示屏、按钮和音频；Linux 侧可扩展命令、文件操作、传感器桥接与本地 HTTP 服务。
@@ -33,3 +37,14 @@
 - [Muse Gadgets 实体页](../../wiki/entities/muse-gadgets.md)
 - [LLM 机器人控制接口](../../wiki/concepts/llm-robotics-control-interfaces.md)
 - [项目页归档](../sites/muse-gadgets.md)
+
+## Muse Gadgets 的一手资料复核
+
+- 设备侧 SDK 区分板卡、设定和正常启动。固件按配置进入诊断或常规应用，云服务与本地 SDK 各有边界。
+- 对应条目：[Muse Gadgets](../../wiki/entities/muse-gadgets.md)
+
+## Muse Gadgets 的运行入口核对
+
+- **提交及入口：** [`facebookincubator/muse-gadget-sdk@c9ac9db7`](https://github.com/facebookincubator/muse-gadget-sdk/tree/c9ac9db70cbeb2d196c77ca22204b6db51b566ea) · [`README.md`](https://github.com/facebookincubator/muse-gadget-sdk/blob/c9ac9db70cbeb2d196c77ca22204b6db51b566ea/README.md)、[`esp32/main/main.c`](https://github.com/facebookincubator/muse-gadget-sdk/blob/c9ac9db70cbeb2d196c77ca22204b6db51b566ea/esp32/main/main.c)
+- **核对结果：** 图覆盖 Muse ESP32 固件的正常启动边界。板卡构建选项可启用单独诊断路径。
+- **对应条目：** [Muse Gadgets](../../wiki/entities/muse-gadgets.md)

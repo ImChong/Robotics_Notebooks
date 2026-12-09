@@ -3,7 +3,7 @@
 type: entity
 tags: [software, animation, python, visualization, education, open-source, math, mit]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-09
 related:
   - ./blender.md
   - ./botlab-motioncanvas.md
@@ -23,12 +23,18 @@ sources:
   - ../../sources/repos/manim-community.md
   - ../../sources/repos/manim-3b1b.md
   - ../../sources/repos/math-to-manim.md
+original:
+  - ../../sources/repos/manim-community.md
 summary: "Manim 是用 Python 程序化生成数学/技术讲解动画的开源引擎（MIT）：社区版 ManimCE 为默认推荐安装，原版 ManimGL 为 3Blue1Brown 一手代码基线；在机器人栈中服务论文 supplementary、课程与组会等对外解释层，与 Blender（3D DCC）和交互式仿真可视化互补。"
 ---
 
 # Manim（程序化数学动画引擎）
 
 **Manim** 是一套用 **Python 代码精确描述动画时间线** 的开源引擎，最初由 **Grant Sanderson（3Blue1Brown）** 为教育数学视频而编写。当前存在两个 **互不兼容** 的活跃分支：**Manim Community Edition（ManimCE）** 与 **ManimGL（3b1b/manim）**。在机器人研究与工程中，Manim 几乎从不参与训练或仿真闭环，却常出现在 **算法讲解、论文配套短片、课程与公开演讲** 的「对外沟通层」——与 [Blender](./blender.md) 的 3D 资产管线、[BotLab / MotionCanvas](./botlab-motioncanvas.md) 的浏览器交互仿真形成互补。
+
+## 一句话定义
+
+以 Python 编写对象构造与变换时序，让渲染器可重复地生成算法讲解所需的图形和视频。
 
 ## 英文缩写速查
 
@@ -42,7 +48,7 @@ summary: "Manim 是用 Python 程序化生成数学/技术讲解动画的开源�
 | FFmpeg | Fast Forward MPEG | 视频编码工具链；Manim 渲染输出的常见后端 |
 | MIT | Massachusetts Institute of Technology License | Manim 两版均采用的开源许可 |
 
-## 为什么对机器人栈重要
+## 为什么重要：机器人论文和工程讲解
 
 1. **理论可视化成本低**：强化学习回报塑形、李群姿态、轨迹优化、图搜索等概念用 `MathTex`、`NumberPlane`、`Graph` 可 **版本控制、可复现** 地动画化——适合论文 supplementary、开源项目 README 视频与研究生课程，而不必每次手工 Keyframe。
 2. **与 3D 工具分工明确**：[Blender](./blender.md) 解决 **网格、骨骼、BVH、USD**；Manim 解决 **2D/轻 3D 数学示意**——讲解 [DeepMimic](../methods/deepmimic.md) 类方法时，常见「仿真短片（图形学）+ 公式推导片（Manim）」组合。
@@ -63,7 +69,7 @@ summary: "Manim 是用 Python 程序化生成数学/技术讲解动画的开源�
 
 > **切勿混装**：两版 PyPI 包名、CLI 与部分 API 不同；须先选定版本再按对应 README 安装。详见 [安装 FAQ](https://docs.manim.community/en/stable/faq/installation.html)。
 
-## 核心编程模型（ManimCE）
+## 核心机制：ManimCE 编程模型
 
 ```python
 from manim import *
@@ -113,7 +119,7 @@ flowchart LR
 
 ## 源码运行时序图
 
-以下时序图依据 `ManimCommunity/manim` 仓库 `main` 分支源码核对绘制（已检查 `manim/__main__.py`、`manim/cli/render/commands.py`、`manim/scene/scene.py`、`manim/manager.py`、`manim/renderer/cairo/renderer.py`）。
+以下时序图依据 `ManimCommunity/manim` 仓库 [637c86f 固定提交](https://github.com/ManimCommunity/manim/tree/637c86fd63af247eee6adde55fb9280a8e2ac422) 源码核对绘制（已检查 `manim/__main__.py`、`manim/cli/render/commands.py`、`manim/scene/scene.py`、`manim/manager.py`、`manim/renderer/cairo/renderer.py`）。
 
 ```mermaid
 sequenceDiagram
@@ -146,6 +152,10 @@ sequenceDiagram
     Mgr->>Ren: _finish_resource_scope() 关闭渲染器与编码器
   end
 ```
+
+## 工程实践
+
+固定 Manim 分支、渲染后端、字体和 LaTeX 环境；先用低分辨率输出单个场景确认标注和画面非空，再渲染完整视频。若画面展示真实实验日志，保留原样本时间戳和计量单位，动画平滑只作为解释手段。
 
 ## 常见误区或局限
 

@@ -7,7 +7,7 @@ tags:
   - ux
   - agent-infrastructure
 status: complete
-updated: 2026-10-03
+updated: 2026-12-09
 related:
   - ./caveman.md
   - ./ponytail.md
@@ -18,6 +18,8 @@ related:
 sources:
   - ../../sources/repos/i-have-adhd.md
 summary: "i-have-adhd（ayghri/i-have-adhd）是编码代理输出结构技能：10 条规则让回复结论先行、步骤编号、抑制 tangent 并给出单一 next step；与 Caveman（短措辞）、Ponytail（少代码）正交，2026-10 Trendshift 约 +26.8k stars/月。"
+original:
+  - ../../sources/repos/i-have-adhd.md
 ---
 
 # i-have-adhd
@@ -72,6 +74,37 @@ flowchart TD
 | **SKILL.md** | 10 条规则：Lead with action、Number steps、One next step、Suppress tangents、Restate state、Time estimates、Visible wins 等 |
 | **INSTALL.md** | 各 harness 安装说明 |
 | **Before/After 表** | README 展示 auth 修复类任务的格式对比 |
+
+## 原文核对
+
+技能定义先标清当前状态、下一项动作及简洁步骤；仓库把场景加载和多轮评测放在独立脚本内。
+
+[官方资料核对与版本](../../sources/repos/i-have-adhd.md)
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 评测入口
+  participant E as run_scenario_eval.py
+  participant S as 场景文件
+  participant C as Claude 适配器
+  participant O as JSONL 结果
+  U->>E: 选择场景和执行模式
+  E->>S: 读取并校验场景
+  E->>C: 逐轮发送评测输入并收集回答
+  C->>E: 回传文本和运行信息
+  E->>O: 保存结果供检查规则一致性
+```
+
+图对应仓内上游场景评测器。助手宿主加载排版指令，其长期保留程度可用多轮场景测量。
+
+> 核对依据（2026-12-09）：[`ayghri/i-have-adhd@e32d0200`](https://github.com/ayghri/i-have-adhd/tree/e32d02007cdb317887b52327ea66da0cc9c7a319) · [`README.md`](https://github.com/ayghri/i-have-adhd/blob/e32d02007cdb317887b52327ea66da0cc9c7a319/README.md)、[`skills/i-have-adhd/SKILL.md`](https://github.com/ayghri/i-have-adhd/blob/e32d02007cdb317887b52327ea66da0cc9c7a319/skills/i-have-adhd/SKILL.md)、[`scripts/run_scenario_eval.py`](https://github.com/ayghri/i-have-adhd/blob/e32d02007cdb317887b52327ea66da0cc9c7a319/scripts/run_scenario_eval.py)。
+
+## 工程实践
+
+将多轮回复的一致性和排版可读性分开评估，并记录宿主与所用模型。
 
 ## 局限
 

@@ -47,3 +47,10 @@
 - [RoboFlywheel（实体页）](../../wiki/entities/roboflywheel.md)
 - [RoboFlywheel 官网](../sites/roboflywheel-com.md)
 - 交叉：[LeRobot](../../wiki/entities/lerobot.md)（V2.1 统一格式）、[Data Flywheel](../../wiki/concepts/data-flywheel.md)
+
+## RoboFlywheel 的运行入口核对
+
+- **提交及入口：** [`RoboFlywheel-com/RoboFlywheel-Recipe@97c20ee2`](https://github.com/RoboFlywheel-com/RoboFlywheel-Recipe/tree/97c20ee24d0552a33cda43c85eb95a144dd2e19e) · [`README.md`](https://github.com/RoboFlywheel-com/RoboFlywheel-Recipe/blob/97c20ee24d0552a33cda43c85eb95a144dd2e19e/README.md)、[`raw2lerobot/templates/run_local.py`](https://github.com/RoboFlywheel-com/RoboFlywheel-Recipe/blob/97c20ee24d0552a33cda43c85eb95a144dd2e19e/raw2lerobot/templates/run_local.py)
+- **核对结果：** 图覆盖 raw2lerobot 的单机和分片汇总入口。最终 schema 仍需阅读探针证据，转换完成与 schema 验收分开。
+- **对应条目：** [RoboFlywheel](../../wiki/entities/roboflywheel.md)
+- **原文：** [项目原文](../sites/roboflywheel-com.md)

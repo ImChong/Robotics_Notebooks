@@ -1,5 +1,8 @@
 # NVIDIA/OpenShell
 
+- **核对范围：** 官方 Architecture 文档与源码快照 e95abc274e27b2ac9b9fc4102f0cc68ff55acaeb；核对沙箱创建入口、计算驱动与受控流量路径。静态查阅，未进行安全测试。
+- **通读：** 已完成
+
 > 来源归档
 
 - **标题：** OpenShell — safe runtime for autonomous AI agents
@@ -37,3 +40,15 @@
 
 - [NVIDIA OpenShell](../../wiki/entities/nvidia-openshell.md)
 - [NVIDIA Open Agent Safety Platform](../../wiki/entities/nvidia-open-agent-safety-platform.md)
+
+## NVIDIA Open Agent Safety Platform（OASP） 的运行入口核对
+
+- **提交及入口：** [`NVIDIA/OpenShell@04a241b4`](https://github.com/NVIDIA/OpenShell/tree/04a241b47dd3f0b90cb2e4ca8022a0bf9d6eff0c) · [`README.md`](https://github.com/NVIDIA/OpenShell/blob/04a241b47dd3f0b90cb2e4ca8022a0bf9d6eff0c/README.md)、[`crates/openshell-cli/src/main.rs`](https://github.com/NVIDIA/OpenShell/blob/04a241b47dd3f0b90cb2e4ca8022a0bf9d6eff0c/crates/openshell-cli/src/main.rs)、[`crates/openshell-cli/src/run.rs`](https://github.com/NVIDIA/OpenShell/blob/04a241b47dd3f0b90cb2e4ca8022a0bf9d6eff0c/crates/openshell-cli/src/run.rs)
+- **核对结果：** 图仅核验参考架构的 OpenShell 软件路径。DPU 执行与硬件监控依赖另外的组件。
+- **对应条目：** [NVIDIA Open Agent Safety Platform（OASP）](../../wiki/entities/nvidia-open-agent-safety-platform.md)
+- **原文：** [项目原文](../sites/nvidia-open-agent-safety-platform-developer.md)
+
+## 固定版本与范围
+
+- [官方 Architecture](https://github.com/NVIDIA/OpenShell/blob/e95abc274e27b2ac9b9fc4102f0cc68ff55acaeb/docs/about/architecture.mdx)；[CLI create](https://github.com/NVIDIA/OpenShell/blob/e95abc274e27b2ac9b9fc4102f0cc68ff55acaeb/crates/openshell-cli/src/run.rs)；[计算入口](https://github.com/NVIDIA/OpenShell/blob/e95abc274e27b2ac9b9fc4102f0cc68ff55acaeb/crates/openshell-server/src/compute/mod.rs)。
+- 控制平面管理生命周期，计算驱动建立边界；Supervisor 在受信一侧确认隔离后授权工作负载启动。审查结果与部署模式相关，不能替代实际环境验收。

@@ -8,8 +8,10 @@ tags:
   - caa-cfd
   - mcp
 status: complete
-updated: 2026-10-07
+updated: 2026-12-09
 summary: "sim-cli（svd-ai-lab/sim-cli）是不直接启动求解器，而是将既有 `.mph`、`.inp`、`.cas.h5`、`.aedt`、`.mechdb`、`.tzr` 文件解析为结构化文本，提取材料、边界、网格和求解设置，并支持 lint、版本检测及会话功能"
+original:
+  - ../../sources/repos/svd-ai-lab-sim-cli.md
 sources:
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/svd-ai-lab-sim-cli.md
@@ -49,7 +51,7 @@ sim-cli（svd-ai-lab/sim-cli）是不直接启动求解器，而是将既有 `.m
 
 ## 局限与风险
 
-读取工程文件不等于求解或验证；文件格式版本、解析覆盖范围和私有格式变化需留意。
+离线提取只描述文件已经记录的元数据，不验证模型假设、边界设置或收敛。有部分失败时响应可能仍为退出码 0，应同时检查状态和诊断。可选的在线会话需要对应插件与授权环境，和离线 scan 分开评估。
 
 源码状态核验：该 GitHub 仓库于 2026-10-07 可公开访问。仓库 API 报告许可证为 Apache-2.0。 
 
@@ -57,7 +59,7 @@ sim-cli（svd-ai-lab/sim-cli）是不直接启动求解器，而是将既有 `.m
 
 入口：`uv run sim --json scan ./historical-cases`（控制台脚本 `sim = sim.cli:main`，见 `pyproject.toml`；`python -m sim` 等价）。
 
-说明：下图只覆盖 README 首推的只读解析路径 `scan`。解析由依赖包 `simparse`（`simparse>=0.4,<0.5`）完成，该包不在本仓库内，图中标为「未读」。scan 不启动求解器。
+说明：下图只覆盖 README 首推的只读解析路径 `scan`。解析由依赖包 `simparse`（当前 pyproject.toml 要求 `simparse>=0.5.0,<0.6`）完成。图仅核验外部 API 调用，不涵盖其原生格式解析；scan 不启动求解器。
 
 ```mermaid
 sequenceDiagram
@@ -66,7 +68,7 @@ sequenceDiagram
     participant S as cli.py scan
     participant AS as assets.py scan_assets
     participant D as assets.py _iter_directory
-    participant P as simparse.inspect 外部依赖未读
+    participant P as simparse.inspect 外部依赖
     participant R as 标准输出
     A->>C: sim --json scan PATHS
     C->>C: 写入 ctx.obj 的 json、host、port 等
@@ -78,19 +80,19 @@ sequenceDiagram
     else 导入成功
         loop 每个输入路径
             alt 路径是文件
-                AS->>P: inspect(file, format, summary=not full)
+                AS->>P: inspect(file, format, include_paths, summary=not full)
                 P-->>AS: 资产结果或异常
             else 路径是目录
                 AS->>D: _iter_directory(root, recursive)
                 D-->>AS: 文件列表与遍历错误
                 loop 每个文件
-                    AS->>P: inspect(file, auto, summary=not full)
+                    AS->>P: inspect(file, auto, include_paths, summary=not full)
                     P-->>AS: 资产结果或异常
                 end
             end
         end
-        Note over AS: 异常记为诊断条目，不中断扫描；同一路径只处理一次
-        AS->>AS: 按路径排序，统计成功数与格式计数
+        Note over AS: 捕捉单条解析异常并记录诊断；目录遍历遇不支持文件可跳过
+        AS->>AS: 排序并汇总；按 limit 限制返回行；有失败时标 partial
         AS-->>S: payload 与退出码 0
     end
     alt --json
@@ -100,7 +102,7 @@ sequenceDiagram
     end
 ```
 
-图依据：svd-ai-lab/sim-cli@a6d139a，实际读过 `README.md`（前 90 行）、`pyproject.toml`（前 60 行）、`src/sim/__main__.py`、`src/sim/cli.py`（main 与 scan 段）、`src/sim/assets.py`（scan_assets、_iter_directory、_load_simparse 段）。未运行代码。
+图依据：[固定源码](https://github.com/svd-ai-lab/sim-cli/tree/7f43742a6f59bece1dee046700c4b040db3e024b) 的 `pyproject.toml`、`src/sim/cli.py` 与 `src/sim/assets.py`；外部依赖参照 [simparse API](https://pypi.org/project/simparse/)。解析器是单独发布的原生依赖，许可随 wheel，不继承 CLI 的 Apache-2.0。只做静态核查。
 
 ## 关联页面
 
@@ -114,7 +116,7 @@ sequenceDiagram
 - [公众号文章原始资料归档](../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - [GitHub 仓库资料归档](../../sources/repos/svd-ai-lab-sim-cli.md)
 - [svd-ai-lab/sim-cli 官方仓库](<https://github.com/svd-ai-lab/sim-cli>)
-- 源码核对（2026-11-02）：svd-ai-lab/sim-cli@a6d139a，读过 README.md（前 90 行）、pyproject.toml（前 60 行）、src/sim/__main__.py、src/sim/cli.py（main 与 scan 段）、src/sim/assets.py（scan_assets、_iter_directory、_load_simparse 段）；时序图依据以上文件，未运行代码。
+- [官方 JSON 契约](https://github.com/svd-ai-lab/sim-cli/blob/7f43742a6f59bece1dee046700c4b040db3e024b/docs/agent-readability.md)
 
 ## 推荐继续阅读
 

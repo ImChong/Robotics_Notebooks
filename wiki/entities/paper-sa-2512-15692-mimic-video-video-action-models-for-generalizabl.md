@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-09
 arxiv: "2512.15692"
 venue: "arXiv 2025"
 summary: "Video-action models for generalizable robot control beyond VLAs."
@@ -17,11 +17,16 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2512_15692_mimic-video-video-action-models-for-gene.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+  - ../../sources/papers/mimic_video_reading_arxiv_2512_15692_mv3.md
+  - ../../sources/repos/mimic-video-mimic-video.md
+  - ../../sources/sites/mimic-video-github-io.md
+original:
+  - ../../sources/papers/mimic_video_reading_arxiv_2512_15692_mv3.md
 ---
 
 # mimic-video
 
-**mimic-video: Video-Action Models for Generalizable Robot Control Beyond VLAs** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 218/571** 篇，分组 **62 Joint WAM & Unified VLA-World Models**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+**mimic-video: Video-Action Models for Generalizable Robot Control Beyond VLAs** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 218/571** 篇，分组 **62 Joint WAM & Unified VLA-World Models**。
 
 ## 一句话定义
 
@@ -70,45 +75,73 @@ flowchart TD
 
 ## 核心机制（归纳）
 
-### 策展导读要点
-
-Video-action models for generalizable robot control beyond VLAs.
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
+MimicVideo 用部分去噪的潜视频计划条件化动作解码器，可独立更换两个检查点。
 
 ## 评测与指标
 
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://arxiv.org/abs/2512.15692) 为准。
-- 横向对照请回到 [技术地图](../overview/sun-awesome-wm-technology-map.md) 同分组条目。
+表 II 的 LIBERO 三组平均为 93.9%，同数据量 π0.5 风格基线 85.9%，微调的 OpenVLA-OFT 96.9%。表 I 的 SIMPLER 平均 46.9%，逐任务调视频噪声截止点后 56.3%。图 5 的十倍数据效率针对冻结视频骨干后训练动作解码器。
 
 ## 与其他工作对比
 
-- 本页 **不做** 与具体基线的逐项数值对比；同分组的横向对照请回到 [技术地图](../overview/sun-awesome-wm-technology-map.md) 的 **62 Joint WAM & Unified VLA-World Models** 分组逐条展开。
-- 如果站内已经有这篇的深读页（含机构、实验表与源码运行时序图），请以那一页为准；本页只保留清单要点。
-- 与清单内相邻条目孰优孰劣，本页不下结论：Awesome Highlights 可能滞后于论文最新版本，差异应以各自原文的问题设定与评测口径为准。
+同分组的项目索引见[技术地图](../overview/sun-awesome-wm-technology-map.md)。对照实验时保留各原文的任务、输入和评分口径。
 
 ## 结论
 
-**这一页能给你的是「mimic-video」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
+冻结视频主干的设置在 LIBERO 与 SIMPLER 展示了不同的数据效率和成功率。
 
-- 可确证的只有清单坐标：分组 **62 Joint WAM & Unified VLA-World Models**，以及 Highlights 点出的问题设定；本页不自行推导新结论。
-- 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
-- 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
+- 每组任务分别记录视频噪声截止点。
+- 区分固定配置与逐任务搜索配置的 SIMPLER 结果。
+- 闭环评测时记录动作缓存何时重新生成。
 
-## 常见误区
+## 原文核对
 
-1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
-2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+通读正文第 I–VI 节、算法 1–2、表 I–IV 和附录 A–E。
+
+[论文 PDF](https://arxiv.org/pdf/2512.15692v2) · [原文归档](../../sources/papers/mimic_video_reading_arxiv_2512_15692_mv3.md)
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant S as eval.sh
+  participant E as LIBERO OffScreenRenderEnv
+  participant R as run.py
+  participant P as VAMInference
+  participant M as Video2World2Action
+  S->>R: 传入任务组、两个检查点和统计文件
+  R->>E: 重置任务并取图像与机器人状态
+  R->>P: step 更新图像和低维状态历史
+  P->>M: 动作缓冲为空时根据语言和历史采样
+  M->>P: 返回一段动作并写入缓存
+  P->>R: 返回本步转换后的动作
+  R->>E: step 执行动作并取得新观测
+```
+
+图覆盖 LIBERO 公开评测。video backbone 与 action decoder 分别加载，动作缓存执行到设定步数后重新推理。
+
+> 核对依据（2026-12-09）：[`mimic-video/mimic-video@a38dbfee`](https://github.com/mimic-video/mimic-video/tree/a38dbfeee312d50d42e001d2539282ab72b69c24) · [`README.md`](https://github.com/mimic-video/mimic-video/blob/a38dbfeee312d50d42e001d2539282ab72b69c24/README.md)、[`eval/libero/eval.sh`](https://github.com/mimic-video/mimic-video/blob/a38dbfeee312d50d42e001d2539282ab72b69c24/eval/libero/eval.sh)、[`eval/libero/run.py`](https://github.com/mimic-video/mimic-video/blob/a38dbfeee312d50d42e001d2539282ab72b69c24/eval/libero/run.py)。
+
+## 工程实践
+
+分开记录视频主干微调数据和动作标注量。默认视频噪声时刻为 1，仅用一次骨干前向，逐任务调整会增加计算。
+
+## 常见误区与局限
+
+部分去噪依赖选定的截止点。逐任务调节所得分数对应有任务级调参的评测设置。
 
 ## 关联页面
 
+- [世界动作模型纵深路线](../../roadmap/depth-wam.md) · 对应 Stage 2。
 - 列表实体：[Awesome World Models](../entities/awesome-world-models.md)
 - 技术地图：[Awesome World Models 技术地图](../overview/sun-awesome-wm-technology-map.md)
 - 方法/任务：[generative-world-models.md](../methods/generative-world-models.md)、[manipulation.md](../tasks/manipulation.md)
 
 ## 参考来源
 
+- [原文归档](../../sources/papers/mimic_video_reading_arxiv_2512_15692_mv3.md)
+- [官方源码及版本](../../sources/repos/mimic-video-mimic-video.md)
+- [官方项目页核对](../../sources/sites/mimic-video-github-io.md)
 - [`sources/papers/sun_awesome_wm_2512_15692_mimic-video-video-action-models-for-gene.md`](../../sources/papers/sun_awesome_wm_2512_15692_mimic-video-video-action-models-for-gene.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_wm_catalog.md`](../../sources/papers/sun_awesome_wm_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-models.md`](../../sources/repos/awesome-world-models.md)

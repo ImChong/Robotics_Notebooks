@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-09
 arxiv: "2601.05230"
 venue: "arXiv 2026"
 summary: "Learns latent action world models in the wild."
@@ -17,11 +17,14 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2601_05230_learning-latent-action-world-models-in-t.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+  - ../../sources/papers/sa-2601-05230-learning-latent-action-world-models-in-the-wild_arxiv_2601_05230.md
+original:
+  - ../../sources/papers/sa-2601-05230-learning-latent-action-world-models-in-the-wild_arxiv_2601_05230.md
 ---
 
 # Learning Latent Action World Models In The Wild
 
-**Learning Latent Action World Models In The Wild** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 200/571** 篇，分组 **62 Joint WAM & Unified VLA-World Models**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+**Learning Latent Action World Models In The Wild** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 200/571** 篇，分组 **62 Joint WAM & Unified VLA-World Models**。
 
 ## 一句话定义
 
@@ -77,36 +80,43 @@ flowchart TD
 
 ## 核心机制（归纳）
 
-### 策展导读要点
-
-Learns latent action world models in the wild.
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
+该方法用同一冻结 V-JEPA 2 编码器训练正逆动力学，以约束潜动作容量并在新领域训练动作适配器。
 
 ## 评测与指标
 
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://arxiv.org/abs/2601.05230) 为准。
-- 横向对照请回到 [技术地图](../overview/sun-awesome-wm-technology-map.md) 同分组条目。
+冻结 V-JEPA 2-L，联合训练逆动力学与前向模型，比较稀疏、加噪和量化三类瓶颈。表 1 在剪接帧处的 LPIPS 均增至 2 倍以上。附录 C 中高容量加噪的 DROID 位移误差 0.10 m，V-JEPA 2-AC 为 0.15 m。RECON RPE 为 0.40，NWM 为 0.35。
 
 ## 与其他工作对比
 
-- 本页 **不做** 与具体基线的逐项数值对比；同分组的横向对照请回到 [技术地图](../overview/sun-awesome-wm-technology-map.md) 的 **62 Joint WAM & Unified VLA-World Models** 分组逐条展开。
-- 如果站内已经有这篇的深读页（含机构、实验表与源码运行时序图），请以那一页为准；本页只保留清单要点。
-- 与清单内相邻条目孰优孰劣，本页不下结论：Awesome Highlights 可能滞后于论文最新版本，差异应以各自原文的问题设定与评测口径为准。
+同分组的项目索引见[技术地图](../overview/sun-awesome-wm-technology-map.md)。对照实验时保留各原文的任务、输入和评分口径。
 
 ## 结论
 
-**这一页能给你的是「Learning Latent Action World Models In The Wild」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
+连续潜动作能表达更丰富的变化，控制规划还依赖适配器及其相机上下文。
 
-- 可确证的只有清单坐标：分组 **62 Joint WAM & Unified VLA-World Models**，以及 Highlights 点出的问题设定；本页不自行推导新结论。
-- 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
-- 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
+- 用剪接视频探测未来泄漏，并用循环迁移测泛化。
+- 将已知动作与前一帧表示共同输入控制器。
+- 以 DROID 位移误差和 RECON 位姿误差分别验收。
 
-## 常见误区
+## 原文核对
 
-1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
-2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+通读第 1–11 节、图 1–12 与附录 A–H，涵盖容量、泄漏、跨视频迁移及 DROID 和 RECON 规划。
+
+[论文 PDF](https://arxiv.org/pdf/2601.05230v2) · [原文归档](../../sources/papers/sa-2601-05230-learning-latent-action-world-models-in-the-wild_arxiv_2601_05230.md)
+
+## 源码运行时序图
+
+**待核对**。论文和附录给出三类潜动作正则、控制器与规划协议。已检查原论文和引用入口，未定位作者实现的训练、控制或评测脚本。
+
+> 核对依据（2026-12-09）：<https://arxiv.org/abs/2601.05230v2>。
+
+## 工程实践
+
+动作与相机视角相关，控制器需要前一帧表示。附录 H 显示机械臂离开视野时可能停滞。区分使用未来的 IDM 上界、控制器生成与候选规划三种结果。
+
+## 常见误区与局限
+
+冻结的视觉特征与静态正则强度共同约束容量。高容量潜动作的随机采样与推断分布可能偏离。
 
 ## 关联页面
 
@@ -116,6 +126,7 @@ Learns latent action world models in the wild.
 
 ## 参考来源
 
+- [原文归档](../../sources/papers/sa-2601-05230-learning-latent-action-world-models-in-the-wild_arxiv_2601_05230.md)
 - [`sources/papers/sun_awesome_wm_2601_05230_learning-latent-action-world-models-in-t.md`](../../sources/papers/sun_awesome_wm_2601_05230_learning-latent-action-world-models-in-t.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_wm_catalog.md`](../../sources/papers/sun_awesome_wm_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-models.md`](../../sources/repos/awesome-world-models.md)

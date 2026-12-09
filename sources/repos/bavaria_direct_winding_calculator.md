@@ -17,6 +17,10 @@
 
 ---
 
+- **通读：** 已完成
+
+- **核对范围：** 核对 RCGroups standalone 包的 HTML 宿主、样式文件与 JavaScript 的表单事件、绕组分配、DFT 和 Canvas 输出。Wayback 2014 快照本轮返回 503。
+
 ## 归档物（本次 ingest 的 standalone 包）
 
 | 文件 | 行数 | 作用 |
@@ -30,7 +34,7 @@
 
 ## 版本核对
 
-与 Wayback Machine 2014-05-28 抓取的线上副本
+此前入库时与 Wayback Machine 2014-05-28 抓取的线上副本
 （`web.archive.org/web/20140528131642id_/http://bavaria-direct.co.za/scheme/calculator/bewicklungsrechner_xl_script.js`）
 逐行 diff，仅 **3 处** 差异，全为外观/文案：
 
@@ -62,3 +66,9 @@
 - [开源力矩电机电磁设计完整度对比](../../wiki/comparisons/open-source-torque-motor-em-design.md) — 归位到「先定槽极绕组，再进 FEM」的工具链前置环节
 - [FEMM-FOC-Simulation](../../wiki/entities/femm-foc-simulation.md) — 下游：拿到排布字符串后在 FEMM 里配绕组方向
 - [力矩电机纵深路线 Stage 2](../../roadmap/depth-torque-motor-design.md) — 电磁与热设计阶段的选槽极工具
+
+## 原文核对
+
+- 取回 RCGroups 存档的 standalone 版本。脚本头部保留 Felix Niessen 的版权和 GPL-3.0-or-later 声明。入口在 DOMContentLoaded 时创建计算表单，点击 Calculate 后把槽极数组或手输绕组送入计算，再画图并用离散傅里叶变换得到绕组系数。
+- [存档讨论](https://www.rcgroups.com/forums/showthread.php?4846685-bavaria-direct-going-off-line) 与 [standalone 附件](https://www.rcgroups.com/forums/showatt.php?attachmentid=19819919&d=1769378759)。脚本 SHA-256 为 `75f070b5097549e17aef6324fc9cddf215caa9379af2dd133bafe28dc6180726`。
+- 对应条目：[Bavaria Direct 绕组方案计算器（Bewicklungsrechner XL）](../../wiki/entities/bavaria-direct-winding-calculator.md)

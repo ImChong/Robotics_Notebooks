@@ -3,7 +3,7 @@ type: entity
 project_id: ace-ego-0
 tags: [paper, vla, learning-from-human-video, ace-robotics, cuhk, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-09
 arxiv: "2606.17200"
 venue: "arXiv 2026"
 code: https://github.com/ACERobotics-VLA/ACE-Ego
@@ -93,6 +93,12 @@ flowchart TD
 ```
 
 图依据：论文 §3.1–3.2、§4.2、图 2、图 4。
+
+## 源码运行时序图
+
+**待核对**。页面归档列出的作者仓当前无法以公开地址读取，未能核验 ACE-Ego 的训练或真机推理入口。
+
+> 核对依据（2026-12-09）：<https://github.com/ACERobotics-VLA/ACE-Ego>、<https://arxiv.org/abs/2606.17200>。
 
 ## 工程实践
 

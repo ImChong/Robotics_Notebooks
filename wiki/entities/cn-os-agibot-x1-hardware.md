@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-09
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -13,6 +13,8 @@ sources:
 summary: "智元机器人 开源项目 agibot_x1_hardware（本体模型资产）：官方本体模型资产（URDF/MJCF/USD），供仿真、训练与部署引用…"
 institutions:
   - agibot
+original:
+  - ../../sources/repos/agibot_x1_hardware.md
 ---
 
 # agibot_x1_hardware
@@ -50,7 +52,21 @@ flowchart LR
   ASSET --> USE["仿真、训练与部署引用<br/>(模型描述流程 · 软件系统集成)"]
 ```
 
+## 原文核对
+
+代码树按 2024-10、2025-01 和 2025-03 发布。装配、BOM、STEP 以及分卷文件各有版本边界。
+
+[官方资料核对与版本](../../sources/repos/agibot_x1_hardware.md)
+
+## 源码运行时序图
+
+**不适用**。公开仓面向硬件制造与装配，内容为 BOM、CAD、装配文档和分卷档案，控制实现不在此仓。
+
+> 核对依据（2026-12-09）：<https://github.com/AgibotTech/agibot_x1_hardware/tree/29e662154dec89e07626ab6d30e5de11baeae439>。
+
 ## 工程实践
+
+选用同一次发布的 BOM、装配和 CAD 文件，跨修订混用前核对零件与连接尺寸。
 
 1. 从官方 GitHub/Gitee 组织检索 `agibot_x1_hardware` 仓库并核对 README 许可与依赖。
 2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。

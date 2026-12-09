@@ -5,16 +5,20 @@ tags:
   - egocentric
   - exocentric
   - human-video
-status: draft
-updated: 2026-10-20
+status: complete
+updated: 2026-12-09
 summary: "第一与第三视角同步的技能活动视频：1,286 小时、740 名参与者、13 座城市。"
 related:
+  - ./paper-ego4d.md
   - ../overview/embodied-dataset-panorama-2026-10.md
   - ../comparisons/humannet-table1-human-video-corpora.md
   - ../methods/vla.md
   - ../concepts/embodied-scaling-laws.md
 sources:
+  - ../../sources/datasets/ego-exo4d-official.md
   - ../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md
+original:
+  - ../../sources/datasets/ego-exo4d-official.md
 ---
 
 # Ego-Exo4D
@@ -37,9 +41,9 @@ sources:
 |------|------|
 | 机构 | Meta + 多所高校 |
 | 时间 | 2023-11（CVPR 2024） |
-| 许可证 | 文章未注明，以官方页为准 |
+| 许可证 | 数据及标注需接受 [Ego-Exo4D 专用协议](https://docs.ego-exo4d-data.org/getting-started/)，不等于工具仓许可 |
 | 重定向就绪度 | 未评估：需按目标机器人形态核对动作与观测空间 |
-| 规模 | 1,286 小时视频；740 名参与者；123 种自然场景 |
+| 规模 | 1,286 小时为 Ego 与 Exo 视频合计；5,035 个 take；740 名参与者、13 座城市、123 个场景 |
 | 模态 | 多声道音频、眼动、三维点云、相机位姿、IMU |
 | 标注 | 教练点评、参与者讲解、原子动作描述三类语言标注 |
 
@@ -64,14 +68,32 @@ flowchart LR
 
 | 项 | 说明 |
 |----|------|
-| 获取 | 需按官网流程申请（文章给出链接） |
+| 获取 | 先签协议，再使用官方 egoexo 下载工具；优先下载 metadata 与所需 split/parts，按同一 take 及同步时间轴配对视角 |
+
+## 源码运行时序图
+
+源码只核对到 [官方入口 ego4d/egoexo/download/cli.py](https://github.com/facebookresearch/Ego4d/blob/main/ego4d/egoexo/download/cli.py) 与公开下载说明，不绘制模型训练或未复核的下载器内部实现。
+
+```mermaid
+sequenceDiagram
+    participant User as 已许可的使用者
+    participant Entry as egoexo download cli.py
+    participant Shared as ego4d.internal.download.cli
+    User->>Entry: 指定版本、parts 及所需 views / splits
+    Entry->>Shared: create_arg_parse 使用 egoexo 与默认 v2
+    Shared-->>Entry: 参数解析器
+    Entry->>Entry: parse_args
+    Entry->>Shared: download_main(args)
+```
 
 ## 局限与风险
 
 - 以视频理解为主，对机器人动作的直接可用性较弱（推测）。
-- 本页事实主要转述自 2026-10-19 公众号综述，尚未逐条对照官方页；使用前以官方说明为准。
+- 数据按理解、估计与技能分析任务组织，不能假定每个 take 都具备手部、身体、物体等全部标注，也不包含目标机器人的关节控制量。
 
 ## 关联页面
+
+- [Ego4D](paper-ego4d.md)：较早的日常第一视角语料和五类基准，不是 Ego-Exo4D 的下载版本。
 
 - [具身数据集全景（85 项去重映射）](../overview/embodied-dataset-panorama-2026-10.md)
 - [humannet-table1-human-video-corpora](../comparisons/humannet-table1-human-video-corpora.md)
@@ -81,6 +103,8 @@ flowchart LR
 - [机器人学习数据管线](../methods/robot-learning-data-pipelines.md)：对照相关方法与适用场景。
 
 ## 参考来源
+
+- [论文 v4、官方数据文档与许可核对](../../sources/datasets/ego-exo4d-official.md)
 
 - [2026-10-19 公众号综述：全球 85 个具身智能数据集全景](../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md)
 

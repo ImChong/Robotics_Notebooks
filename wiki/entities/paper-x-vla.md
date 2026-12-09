@@ -10,7 +10,7 @@ tags:
   - lerobot
   - open-source
 status: complete
-updated: 2026-11-05
+updated: 2026-12-09
 arxiv: "2510.10274"
 code: https://github.com/huggingface/lerobot
 related:
@@ -27,6 +27,8 @@ sources:
   - ../../sources/papers/x_vla_arxiv_2510_10274.md
   - ../../sources/repos/lerobot.md
 summary: "X-VLA（arXiv:2510.10274）：为每个数据源学一组软提示吸收跨本体异质性，骨干是只含 Transformer 编码器的 flow-matching VLA；0.9B 版本在 290K 条 episode 上预训练，LeRobot 以 policy.type=xvla 提供微调与推理。"
+original:
+  - ../../sources/papers/x_vla_arxiv_2510_10274.md
 ---
 
 # X-VLA：软提示 Transformer 的跨本体 VLA
@@ -195,6 +197,14 @@ sequenceDiagram
 - **微调建议（文档）：** 不冻结 VLM、`policy.dtype=bfloat16`；官方策略是 VLM 只用基础学习率的 1/10，LeRobot 默认已实现；软提示 warm-up 学习率调度未完全复刻（文档自述）。
 - **限制：** LeRobot 只提供微调与推理，没有论文 Phase I 的 290K episode 预训练管线；`xvla-base` 之外的任务检查点对相机键、视角数与 `action_mode` 都有绑定；推理需要 `transformers` 的 Florence-2 支持（`from_pretrained` 里含对旧 vendored Florence 权重的重映射 `_remap_vendored_florence_state_dict`）。
 
+## 工程实践
+
+适配新本体时，把相机顺序、末端坐标系、旋转与夹爪编码、本体状态字段、轨迹时钟和域标识写成输入契约；先在保留轨迹上核对处理器和动作还原，再在固定仿真任务中验证闭环。域软提示适配不能替代形态映射。
+
+## 局限与风险
+
+论文报告的 93% LIBERO 与 54% Simpler-WidowX 属于约 9M 可调参数的分别适配设置；不能当作部署任意新机器人的零样本结果。真机 Soft-Fold 使用 Agilex 数据适配后的模型，折叠吞吐也不能与仿真成功率等同。
+
 ## 关联页面
 
 - [vla](../methods/vla.md)
@@ -213,3 +223,8 @@ sequenceDiagram
 - [lerobot 仓库归档](../../sources/repos/lerobot.md)：固定提交 `9e5ee98…` 的 `policies/xvla/` 与 `docs/source/xvla.mdx`
 - [arXiv:2510.10274](https://arxiv.org/abs/2510.10274)
 - [arXiv PDF](https://arxiv.org/pdf/2510.10274)：已通读 §1、§3、§4、§5、附录 N 与表 1–3
+
+## 推荐继续阅读
+
+- [作者项目页：各本体评测与发布入口](https://thu-air-dream.github.io/X-VLA/)
+- [LeRobot 固定提交的 X-VLA 实现](https://github.com/huggingface/lerobot/tree/9e5ee9859480e425a97a6836bb3fee479539beb5/src/lerobot/policies/xvla)

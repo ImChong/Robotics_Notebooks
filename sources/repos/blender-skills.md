@@ -11,6 +11,10 @@
 - **代码：** https://github.com/arjun988/blender-skills（**已开源**）
 - **沉淀到 wiki：** 是 → [`wiki/entities/blender-skills.md`](../../wiki/entities/blender-skills.md)
 
+- **通读：** 已完成
+
+- **核对范围：** 通读 arjun988/blender-skills 固定提交 904f095d 的 README、Quick Start 与独立 Blender MCP 设置
+
 ## 仓库概况（README / `version.json`，2026-10-26）
 
 | 字段 | 值 |
@@ -37,3 +41,8 @@
 - 仓库 README：<https://github.com/arjun988/blender-skills/blob/main/README.md>
 - 技能索引：<https://github.com/arjun988/blender-skills/blob/main/SKILLS_GUIDE.md>
 - Blender MCP：<https://github.com/ahujasid/blender-mcp>
+
+## Blender Skills 的一手资料复核
+
+- 技能由助手按任务读取，运行时通过另一个 BlenderMCP 项目连接 Blender。作者将 Director 用于多阶段任务，并列出按工作类型选择单项技能的入口。
+- 对应条目：[Blender Skills](../../wiki/entities/blender-skills.md)

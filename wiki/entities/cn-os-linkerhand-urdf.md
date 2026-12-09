@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-09
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -13,6 +13,8 @@ sources:
 summary: "灵心巧手 开源项目 linkerhand-urdf（本体模型资产）：提供LinkerHand多款灵巧手URDF模型，为仿真、规划和控制器集成提供几何与关节定义。…"
 institutions:
   - linkerbot
+original:
+  - ../../sources/repos/linkerhand-urdf.md
 ---
 
 # linkerhand-urdf
@@ -59,7 +61,21 @@ flowchart LR
   LR --> USE
 ```
 
+## 原文核对
+
+README 把型号和左右手分开，LHG20 仅列左手档案。加载 URDF 时应确保关联网格和关节约束来自同一型号与侧别。
+
+[官方资料核对与版本](../../sources/repos/linkerhand-urdf.md)
+
+## 源码运行时序图
+
+**不适用**。仓库提供各型号左右手的 URDF 与网格。解析和渲染由调用方加载器负责，本仓未提供独立控制程序。
+
+> 核对依据（2026-12-09）：<https://github.com/linker-bot/linkerhand-urdf/tree/49f26021b0a91ff5c33150df22970c07bb548672>。
+
 ## 工程实践
+
+先核对 URDF 中根关节、活动关节和手性，再做碰撞与坐标系验证。
 
 1. 从官方 GitHub/Gitee 组织检索 `linkerhand-urdf` 仓库并核对 README 许可与依赖。
 2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。

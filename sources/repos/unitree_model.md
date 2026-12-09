@@ -18,6 +18,10 @@
 
 ---
 
+- **通读：** 已完成
+
+- **核对范围：** 通读 unitree_model 固定提交 b6a8942b 的 README、旧 GitHub 目录和 Isaac Sim 转换说明
+
 ## README 要点（编译自上游）
 
 - Select Movebale Base in Links
@@ -34,3 +38,8 @@
 
 - 实体页：[`wiki/entities/unitree-model.md`](../../wiki/entities/unitree-model.md)
 - 组织枢纽：[`wiki/entities/unitree.md`](../../wiki/entities/unitree.md)
+
+## unitree_model（已弃用 → Hugging Face） 的一手资料复核
+
+- 旧仓已归档更新职责，作者指向 Hugging Face 数据集。Isaac Sim 4.5 的说明要求使用 Direct Import，并明确可动根、刚度驱动和自碰撞设置。
+- 对应条目：[unitree_model（已弃用 → Hugging Face）](../../wiki/entities/unitree-model.md)
