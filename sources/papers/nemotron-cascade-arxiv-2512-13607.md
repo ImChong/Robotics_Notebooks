@@ -3,6 +3,7 @@
 - **论文：** [arXiv:2512.13607v2](https://arxiv.org/abs/2512.13607v2)，2026-03-27；[PDF](https://arxiv.org/pdf/2512.13607v2) · [HTML](https://arxiv.org/html/2512.13607v2)。
 - **机构：** NVIDIA；Boxin Wang、Chankyu Lee、Nayeon Lee 等，详见论文首页。
 - **官方资产：** [NVIDIA 的模型、阶段检查点及训练数据合集](https://huggingface.co/collections/nvidia/nemotron-cascade)，详见[发布记录](../models/nemotron-cascade.md)。
+- **会议：** NeurIPS 2026 主会最佳论文（悉尼），见[组委会公告](https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/)。
 - **核对范围：** v2 正文 §§1–8 及附录 A–E，重点复核分阶段评价、双模式训练比较、竞赛推理预算、评测口径与训练配置。
 - **通读：** 已完成
 

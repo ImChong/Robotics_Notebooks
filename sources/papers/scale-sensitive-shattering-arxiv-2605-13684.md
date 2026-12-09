@@ -4,6 +4,7 @@
 - **作者：** Shashaank Aiyer、Yishay Mansour、Shay Moran、Han Shao、Tom Waknine。
 - **机构：** 马里兰大学学院公园分校、特拉维夫大学、以色列理工学院、谷歌研究院（按 v2 首页）。
 - **版本：** 2026-05-13 首稿，2026-09-29 v2。
+- **会议：** NeurIPS 2026 主会最佳论文（巴黎），见[组委会公告](https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/)。
 - **核对范围：** v2 PDF 全文：§1 的三个主结果与定义、§2 相关工作、§3 证明概述、§4 覆盖数和学习/压缩证明、§5 IPM 上下界及有限域边界。
 - **通读：** 已完成
 

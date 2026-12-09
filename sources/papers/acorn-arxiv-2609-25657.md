@@ -4,6 +4,7 @@
 - **作者与机构：** Timm Haucke、Lauren Harrell、Justin Kay、Mary Clapp、Sara Beery；MIT、Google Research、The Institute for Bird Populations。
 - **日期：** 2026-09-22 首投，2026-12-01 更新至 v2。
 - **代码：** [官方代码归档](../repos/acorn-targeted-review.md)。
+- **会议：** NeurIPS 2026 主会最佳论文（亚特兰大），见[组委会公告](https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/)。
 - **核对范围：** arXiv v2 正文第 1–6 节、附录 A–J，重点复核观测单位、复核预算、全标签基线、停止规则、变化测试与定量口径。
 - **通读：** 已完成
 

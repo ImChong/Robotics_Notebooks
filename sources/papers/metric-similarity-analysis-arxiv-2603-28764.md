@@ -15,6 +15,6 @@
 
 ## 代码状态
 
-附录 A2.1 说明计划发布支持 PyTorch/JAX 的包；论文全文和组委会公告未提供可核验的作者运行入口。索引线索中的 GitHub 仓库无法公开验证；第三方 SPD Learn 示例不能当作论文实验原仓或权重。以论文算法图记录已核实流程，不伪造源码时序。
+附录 A2.1 说明计划发布支持 PyTorch/JAX 的包；论文全文和组委会公告未提供可核验的作者运行入口。复查 [NeurIPS 海报条目](https://neurips.cc/virtual/2026/poster/150840) 未发现运行包链接；[OpenReview 条目](https://openreview.net/forum?id=evbVz4WWXN) 有访问验证，不能据其确认附件。索引线索中的 GitHub 仓库仍无法公开核验；第三方 SPD Learn 示例不能当作论文实验原仓或权重。以论文算法图记录已核实流程，不伪造源码时序。
 
 - **wiki 映射：** [MSA 实体页](../../wiki/entities/paper-metric-similarity-analysis.md)
