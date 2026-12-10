@@ -117,6 +117,8 @@ Embody 里额外推理预算对多数 Claude 代际几乎不抬低层机器人�
 
 ## 关联页面
 
+- [机器人使用智能体（RUA）](./robot-use-agent.md) — 区分闭环决策角色、工具与执行框架，以及被调用的 VLA。
+
 - [CodeActionBench](../entities/paper-codeactionbench.md) — 以代码生成、执行反馈和隐藏 verifier 评测 agentic 操作策略。
 
 - [Embody 评测套件](../entities/anthropic-embody.md) — 本页所编译的评测床与开源状态
