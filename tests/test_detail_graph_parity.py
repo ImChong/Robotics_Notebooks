@@ -358,7 +358,7 @@ def test_validate_detail_graph_parity_rejects_missing_extra_duplicate_and_bad_ed
 
 
 @pytest.mark.full_only
-def test_repo_exports_detail_graph_parity_and_33_governed_nodes() -> None:
+def test_repo_exports_detail_graph_parity_and_34_governed_nodes() -> None:
     exports_dir = REPO_ROOT / "exports"
     site_catalog_path = exports_dir / "site-catalog-v1.json"
     link_graph_path = exports_dir / "link-graph.json"
@@ -390,9 +390,10 @@ def test_repo_exports_detail_graph_parity_and_33_governed_nodes() -> None:
     tech_paths = sorted(
         p for p in expected_paths if p.relative_to(REPO_ROOT).parts[0] == "tech-map"
     )
-    assert len(ref_paths) == 16
+    assert len(ref_paths) == 17
+    assert REPO_ROOT / "references/repos/robotics-and-ai-project-links.md" in ref_paths
     assert len(tech_paths) == 17
-    assert len(ref_paths) + len(tech_paths) == 33
+    assert len(ref_paths) + len(tech_paths) == 34
 
     for p in ref_paths:
         did = path_to_id(p, REPO_ROOT)
