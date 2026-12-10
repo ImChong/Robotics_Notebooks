@@ -304,12 +304,18 @@ const vm = require('vm');
 const content = fs.readFileSync(process.argv[1], 'utf8');
 const start = content.indexOf('  function splitMarkdownTableCells(row) {');
 const end = content.indexOf('  function normalizeCodeLang(lang) {', start);
-if (start < 0 || end <= start) {
-  throw new Error('Could not locate splitMarkdownTableCells bounds in main.js');
+const currencyStart = content.indexOf('  function isCurrencyDollarPair(');
+const currencyEnd = content.indexOf('  function renderInlineMarkdown(', currencyStart);
+if (start < 0 || end <= start || currencyStart < 0 || currencyEnd <= currencyStart) {
+  throw new Error('Could not locate table splitter and currency helper in main.js');
 }
 const context = vm.createContext({});
-vm.runInContext(content.slice(start, end), context);
+vm.runInContext(content.slice(currencyStart, currencyEnd) + content.slice(start, end), context);
 const cases = [
+  [
+    '| **$12,386.99** | **$1.139 / $1.030** | 16.8 / 15 |',
+    ['**$12,386.99**', '**$1.139 / $1.030**', '16.8 / 15']
+  ],
   [
     '| M3 | 3 | + 负载相关 $K_l\\|\\tau_m-\\tau_e\\|$ | eRob80:50 |',
     ['M3', '3', '+ 负载相关 $K_l\\|\\tau_m-\\tau_e\\|$', 'eRob80:50']
