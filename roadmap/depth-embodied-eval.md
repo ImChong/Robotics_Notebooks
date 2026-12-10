@@ -213,6 +213,9 @@ flowchart LR
 - [HUMANO](../wiki/entities/paper-humano-benchmark.md) — 100 项人形移动操作大规模基准，统一 64D SONIC 接口测 ID / 七类 OOD / 长程组合与 G1 真机迁移（`Symbiosis-Robotics/HUMANO` 已开源）
 - [LocoMan](../wiki/entities/paper-locoman-humanoid-benchmark.md) — 121 项仿真 G1 全身移动操作任务与 14,510 条演示基准
 - [LocoManiLab：人形移动操作全栈基准](../wiki/entities/paper-locomanilab.md) — 234 项任务区分已见、未见任务和未见场景；固定 SONIC 比较 12 种策略，另在共享任务上对照 5 种全身控制器与相应策略组合。
+- [BiGym 2.0：人形家务统一评测](../wiki/entities/paper-bigym2-humanoid-household-benchmark.md) — 20 项 MuJoCo G1 家务任务，统一全身控制器和观测，比较学习策略与编程智能体；论文主对照覆盖 9 项，不能当成 20 项榜单。10 月首发，11 月 11 日修订。
+- [Humanoid World：实景重建的人形移动操作基准](../wiki/entities/paper-humanoid-world.md) — 50 个实景重建、100 项任务，拆分基础交互、灵巧操作与长程组合，区分同场景、跨场景和仿真到真机评测。
+- [HumanoidDojo：长程全身协调评测](../wiki/entities/paper-humanoiddojo.md) — 主套件 40 项按阶段打分，分开记录部分进度和整任务成功；另设灵巧手、触觉及 4 项非配对真机任务。官方代码与数据入口此次未能匿名访问。
 - [Query：人形 Loco-Manip Benchmark 选型指南](../wiki/queries/humanoid-loco-manipulation-benchmark-selection.md) — 五视角对比十个人形移动操作基准与 G1 Sim2Sim 复现门槛
 - [BAVO-Bench](../wiki/entities/paper-bavo-bench.md) — 操作过程中插入外部遮挡的主动视觉基准，分离相机运动可见性增益与任务成功（`HCPLab-SYSU/BAVO-Bench` 已开源）
 - [Tacinf / Taco](../wiki/entities/paper-tacinf.md) — 配对 Sim2Real 触觉力评测基准，区分任务成功、目标力与测量力（`xiangixn/Taco` 已开源）
@@ -253,6 +256,7 @@ flowchart LR
 - [HumanTracker](../wiki/entities/paper-humantracker.md) — 153 h / 25K 四族光学基准 + 偏好对齐指标 HumanScore；把 GMT / TWIST2 / SONIC / Humanoid-GPT 的参考表示、rollout 记账、终止准则与指标实现钉死后再对照；族均衡对齐率 90.83%，评测代码与 HumanScore 权重已开、数据集待发布
 - [Motion Difficulty Score / MD-AMASS](../wiki/entities/paper-notebook-benchmarking-humanoid-imitation-learning-with-mo.md) — 用刚体动力学给出与策略无关的动作难度分，配 MID（最大可模仿难度）与 DSJE（按难度分层的关节误差），把"比 SOTA"变成"每个难度档分别比"
 - [HumanoidBench](../wiki/entities/humanoid-bench.md) — 统一 MuJoCo 下 15 项全身操作 + 12 项运动任务，附 Dreamer / SAC / PPO / TD-MPC2 基线，用于检验算法能否同时扛住高维身体控制与任务交互
+- [OlympicBench：G1 体育任务运控基准](../wiki/entities/olympicbench.md) — 按种子、有效尝试和控制表现评测编码智能体提交的 MuJoCo 控制器；v1.3.0 实现有 19 项，公开榜单为初版 13 项，不混用成绩或外推真机。
 - [TrackerLab](../wiki/entities/trackerlab.md) — 多本体 / 多动作数据 / 多跟踪配置共享实验接口，把参考表示、奖励与机器人模型的影响**分开**比较；换本体后突然退化时先用它排除环境差异
 - [Barkour](../wiki/entities/paper-barkour-quadruped-agility-benchmark.md) — 四足敏捷课把多障碍序列 + 计时扣分压成 0–1 敏捷分，便于对比"专长切换 vs Transformer 通才"与 sim2real 管线
 - [Mimicking-Bench](../wiki/entities/paper-notebook-mimicking-bench-a-benchmark-for-generalizable-hu.md) — 人形模仿的泛化性评测套件
@@ -292,6 +296,7 @@ flowchart LR
 - [RoboDojo](../wiki/entities/robodojo.md) 的 RealEval 云真机— 标准化真机侧的一种现成答案
 - [SIMPLE：人形全身移动操作仿真基准](../wiki/entities/paper-loco-manip-161-075-simple.md) — Stage 5 的人形策略 sim↔real 对照；须区分论文 v2 的 16 项与官网的 60 项口径，并核对有限任务的真机迁移证据。
 - [LocoManiLab：人形移动操作的仿真与真机对照](../wiki/entities/paper-locomanilab.md) — 三项匹配任务上，三种策略的平均排名在两域一致；场景是近似对应，且传送带任务成功判据不同，不能用仿真成功率直接估算真机通过率。
+- [Humanoid World：按任务难度验证实机迁移](../wiki/entities/paper-humanoid-world.md) — G1 的基础交互有零样本真机验证；论文中的长程任务需少量真机示范微调，不能作为长程零样本成功或仿真／真机排名校准证据。
 - [World Models as Unit Tests：代码世界模型做控制程序回归测试](../wiki/entities/world-models-as-unit-tests.md) — 34 个程序的模型内成功率与原模拟器相关 r=0.974，但绝对成功率偏乐观，**尚无物理真机 sim↔real 校准**；作为 Stage 5 的反例边界读。
 - [Sim-to-Real 迁移下的策略评测](../wiki/entities/paper-sa-2508-11117-robot-policy-evaluation-for-sim-to-real-transfer.md) · [高斯重建做 real-to-sim 策略评测](../wiki/entities/paper-sa-2511-04665-real-to-sim-robot-policy-evaluation-with-gaussia.md)
 - [Sim2Real 纵深](depth-sim2real.md) · [Real2Sim 纵深](depth-real2sim.md) — 迁移侧与资产侧的展开版
