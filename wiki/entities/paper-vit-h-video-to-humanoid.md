@@ -25,7 +25,9 @@ summary: "ViT-H 将单目人类视频直接映射为 Unitree G1 参考动作，�
 
 # ViT-H：带运动跟踪反馈的视频到人形控制
 
-**一句话定义：** ViT-H 从单目人类视频直接生成 Unitree G1 的参考动作，并用机器人跟踪表现反向优化生成器。
+## 一句话定义
+
+ViT-H 从单目人类视频直接生成 Unitree G1 的参考动作，并用机器人跟踪表现优化参考的物理可执行性。
 
 ## 英文缩写速查
 
@@ -156,6 +158,7 @@ ViT-H 与 [GMR](../methods/motion-retargeting-gmr.md) 的路线差异在于推�
 
 ## 关联页面
 
+- [MimicPhys](./paper-mimicphys.md)：同样用跟踪执行效果训练参考，但通过短窗可微动力学回传损失，而不是依靠候选参考的偏好排序。
 - [GMR：通用动作重定向](../methods/motion-retargeting-gmr.md) — 视频到机器人常见显式重定向方案。
 - [SONIC：规模化人形运动跟踪](./nvidia-sonic.md) — ViT-H 生成器下游的通用 tracker 背景。
 - [遥操作（Teleoperation）](../tasks/teleoperation.md) — 在线视频输入驱动机器人控制。
