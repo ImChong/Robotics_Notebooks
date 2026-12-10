@@ -1,15 +1,13 @@
 ---
 type: entity
 project_id: minimax-m4
-title: "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints / 算力受限下的模型能力扩展"
 tags: [paper, minimax, multimodal, moe, sparse-attention, inference, distillation]
 status: complete
-updated: 2026-12-05
-project: https://www.minimax.io/blog/m4
+updated: 2026-12-10
 venue: "MiniMax Technical Report"
+project: "https://www.minimax.io/blog/m4"
 summary: "MiniMax-M4 用双分支稀疏注意力和 SSD KV 缓存缓解设备内存压力，并用多教师在策略蒸馏把 28 个强化学习专长合入单模型。"
-original:
-  - ../../sources/papers/minimax_m4_technical_report_2026_12.md
+original: ../../sources/papers/minimax_m4_technical_report_2026_12.md
 sources:
   - ../../sources/papers/minimax_m4_technical_report_2026_12.md
   - ../../sources/sites/minimax-m4.md
@@ -18,6 +16,7 @@ related:
   - ../methods/ai-model-serving-inference.md
   - ../methods/multi-expert-distillation.md
   - ../methods/ai-model-compression.md
+title: "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints / 算力受限下的模型能力扩展"
 ---
 
 # MiniMax-M4: Scaling Model Intelligence Under Compute Constraints / 算力受限下的模型能力扩展
@@ -62,6 +61,14 @@ flowchart TD
   P --> A
 ```
 
+## 工程实践
+
+评估类似服务时，固定模型版本、量化精度、输入和输出长度，再扫描并发，分别报告首 token 延迟、每用户生成速率、芯片聚合吞吐、尾延迟、KV 命中率和 SSD I/O。若接入机器人智能体，把远端模型放在高层规划或离线分析，独立约束命令时效和权限，不让远端队列进入硬实时控制环。
+
+### 源码运行时序图
+
+**不适用**：官方入口 https://github.com/MiniMax-AI/MiniMax-M4 经核查仅包含项目静态主页或占位说明，未提供可独立运行的训练/推理代码入口。
+
 ## 实验评测与对比
 
 | 官方报告 | 正确解读 |
@@ -70,17 +77,13 @@ flowchart TD
 | 第 6.3 节：分阶段增加可用轨迹长度，对照一开始即使用全长度 | 结论属于报告所测任务和训练配方；不等同任意教师组合都会胜过各专长教师。 |
 | 第 6.5–6.6 节：标准基准与长程编程、桌面交互等任务案例 | 区分定量基准与展示案例；软件环境结果不是机器人真机控制或安全证据。 |
 
-## 工程实践
+## 结论
 
-评估类似服务时，固定模型版本、量化精度、输入和输出长度，再扫描并发，分别报告首 token 延迟、每用户生成速率、芯片聚合吞吐、尾延迟、KV 命中率和 SSD I/O。若接入机器人智能体，把远端模型放在高层规划或离线分析，独立约束命令时效和权限，不让远端队列进入硬实时控制环。
+M4 的主要工程启示是同时对齐稀疏路由、缓存布局、存储预取和训练负载；不能用活跃参数数目估算整机容量，也不能把不同模型与设备之间的服务点对比读成芯片性能排序。
 
 ## 局限与风险
 
 官方仓库公开报告与配图，README 仍注明权重将发布。当前没有可核实的 M4 权重下载、完整训练代码或随仓可运行推理入口；在线模型入口不等于本地可复现。报告也明确提到，高分不能保证真实桌面任务耗时低于人工，生成的三维资产也不自动具备物理保真性。本次没有调用 API，没有执行训练或推理，也没有复测服务基准。源码运行时序图不适用。
-
-## 结论
-
-M4 的主要工程启示是同时对齐稀疏路由、缓存布局、存储预取和训练负载；不能用活跃参数数目估算整机容量，也不能把不同模型与设备之间的服务点对比读成芯片性能排序。
 
 ## 关联页面
 

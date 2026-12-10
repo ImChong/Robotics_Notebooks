@@ -1,23 +1,28 @@
 ---
 type: entity
+project_id: listenvla
 tags: [paper, vla, audio, multimodal, gr00t, sound-guided-manipulation]
 status: complete
-updated: 2026-10-22
-project_id: listenvla
+updated: 2026-12-10
 arxiv: "2610.16313"
+summary: "ListenVLA（arXiv:2610.16313）：以 GR00T N1.7 为底座的音频条件 VLA，把语义音频嵌入与波形声学线索作为动作生成的条件，并用音频–动作绑定目标对齐声音差异与动作差异。"
+original: ../../sources/papers/listenvla_arxiv_2610_16313.md
+sources:
+  - ../../sources/papers/listenvla_arxiv_2610_16313.md
+  - ../../sources/raw/wechat_senlanke_manipulation_33_papers_2026-10-12_16.md
 related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../concepts/tactile-sensing.md
-sources:
-  - ../../sources/papers/listenvla_arxiv_2610_16313.md
-  - ../../sources/raw/wechat_senlanke_manipulation_33_papers_2026-10-12_16.md
-summary: "ListenVLA（arXiv:2610.16313）：以 GR00T N1.7 为底座的音频条件 VLA，把语义音频嵌入与波形声学线索作为动作生成的条件，并用音频–动作绑定目标对齐声音差异与动作差异。"
 ---
 
 # ListenVLA：音频条件的机器人操作
 
 **ListenVLA 让 VLA 把声音当作条件输入：某些物体状态或交互结果只能通过声音判断时，策略可以据此调整动作。**
+
+## 一句话定义
+
+**ListenVLA：音频条件的机器人操作**：ListenVLA（arXiv:2610.16313）：以 GR00T N1.7 为底座的音频条件 VLA，把语义音频嵌入与波形声学线索作为动作生成的条件，并用音频–动作绑定目标对齐声音差异与动作差异。
 
 ## 英文缩写速查
 
@@ -55,15 +60,6 @@ flowchart TD
 
 图依据：论文 §III-A、§III-B、§III-C / Fig. 2。
 
-## 核心信息
-
-| 项目 | 内容 |
-|------|------|
-| arXiv | [2610.16313](https://arxiv.org/abs/2610.16313) |
-| 作者 | Jiaqi Fan, Rui Xu, Jiakun Xia, Xuyu Fan, Shuailei Ma, Yuefeng Wang, Qing Wang, Jiarui Zhang（arXiv 作者列表） |
-| 机构 | 未核实（摘要页未列） |
-| 开源状态 | **未核查代码**（摘要页未列代码链接） |
-
 ## 核心原理
 
 - **音频表示：** 语义音频嵌入与波形派生的声学特征结合，并覆盖因果的音频历史。
@@ -74,6 +70,19 @@ flowchart TD
 
 - 底座为 GR00T N1.7，复现需要对应底座与音频前端。
 - 源码运行时序图：**不适用**（未核查到官方代码）。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 项目 | 内容 |
+|------|------|
+| arXiv | [2610.16313](https://arxiv.org/abs/2610.16313) |
+| 作者 | Jiaqi Fan, Rui Xu, Jiakun Xia, Xuyu Fan, Shuailei Ma, Yuefeng Wang, Qing Wang, Jiarui Zhang（arXiv 作者列表） |
+| 机构 | 未核实（摘要页未列） |
+| 开源状态 | **未核查代码**（摘要页未列代码链接） |
 
 ## 评测与结果
 

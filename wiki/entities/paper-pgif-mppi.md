@@ -2,20 +2,21 @@
 type: entity
 tags: [paper, social-navigation, mppi, mpc]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2608.08323"
-code: https://github.com/ChinmayMundane/PGIF_MPPI
+code: "https://github.com/ChinmayMundane/PGIF_MPPI"
+summary: "PGIF-MPPI（HFR 2026）：行人预测写成沿速度方向拉长的各向异性高斯场。300 走廊场景碰撞率 0%，Hard 成功 41% / 超时 59%。JAX 仿真仓 MIT 已开源。"
+original: ../../sources/papers/pgif_mppi_arxiv_2608_08323.md
+sources:
+  - ../../sources/papers/pgif_mppi_arxiv_2608_08323.md
+  - ../../sources/repos/pgif-mppi.md
+  - ../../sources/blogs/wechat_embodied_station_9_papers_2026-08-17.md
 related:
   - ../methods/mppi.md
   - ../methods/model-predictive-control.md
   - ./paper-peel-disassembly.md
   - ./paper-notebook-learning-social-navigation-from-positive-and-neg.md
   - ./paper-surglat.md
-sources:
-  - ../../sources/papers/pgif_mppi_arxiv_2608_08323.md
-  - ../../sources/repos/pgif-mppi.md
-  - ../../sources/blogs/wechat_embodied_station_9_papers_2026-08-17.md
-summary: "PGIF-MPPI（HFR 2026）：行人预测写成沿速度方向拉长的各向异性高斯场。300 走廊场景碰撞率 0%，Hard 成功 41% / 超时 59%。JAX 仿真仓 MIT 已开源。"
 ---
 
 # PGIF-MPPI：社交导航的安全成本必须面向未来
@@ -42,14 +43,6 @@ summary: "PGIF-MPPI（HFR 2026）：行人预测写成沿速度方向拉长的�
 - 各向同性占用或离散栅格要么过保守、要么吃掉 MPPI 的并行优势。
 - 300 场景碰撞率从最高 82% 降到 0%，同时步时仍约 3 ms，说明这条代价几乎免费。
 
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | VJTI（印度；机构表无 alias） |
-| **评测** | 300 随机走廊场景 × 三密度 |
-| **开源** | **已开源**（MIT，JAX 仿真） |
-
 ## 核心原理
 
 ### 方法栈
@@ -68,31 +61,6 @@ flowchart LR
   ped --> pred --> field --> mppi --> u
 ```
 
-## 源码运行时序图
-
-官方仓 [ChinmayMundane/PGIF_MPPI](https://github.com/ChinmayMundane/PGIF_MPPI)（归档见 [sources/repos/pgif-mppi.md](../../sources/repos/pgif-mppi.md)）：
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Dev as 开发者
-    participant Dep as pip jax
-    participant Sim as mppi_dynamic_humans.py
-    participant Eval as evaluate_mppi.py
-    participant Plot as plot_paper_figures.py
-    Dev->>Dep: numpy matplotlib jax jaxlib
-    alt 可视化单局
-        Dev->>Sim: python mppi_dynamic_humans.py
-        Sim-->>Dev: matplotlib 实时轨迹
-    else 批评测
-        Dev->>Eval: use_gaussian_cost True/False
-        Eval-->>Dev: JSON 成功/碰撞/超时
-        Dev->>Plot: plot_paper_figures.py results_*
-    end
-```
-
-- **最短复现：** `python mppi_dynamic_humans.py`；或改 `evaluate_mppi.py` 底部 `evaluate_seeds(...)` 后跑 100 seed。
-
 ## 工程实践
 
 | 项 | 建议 |
@@ -101,6 +69,14 @@ sequenceDiagram
 | 预测器 | 短 horizon 用常速足够；可换成更好的行人模型，场公式不用改 |
 | 读超时 | Hard 59% 超时是安全换进度，不是实现 bug |
 | 真机 | 仓是仿真走廊；实机还要接行人检测与定位噪声 |
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | VJTI（印度；机构表无 alias） |
+| **评测** | 300 随机走廊场景 × 三密度 |
+| **开源** | **已开源**（MIT，JAX 仿真） |
 
 ## 实验与评测
 

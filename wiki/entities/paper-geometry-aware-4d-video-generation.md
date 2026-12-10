@@ -2,19 +2,20 @@
 type: entity
 tags: [paper, stanford, realab, manipulation]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2507.01099"
 venue: "ICLR 2026"
-code: https://robot4dgen.github.io/
+code: "https://robot4dgen.github.io/"
+summary: "Geometry-Aware 4D Video（ICLR 2026）：跨视角点图对齐监督的多视角一致 4D RGB-D 视频；无推理期相机位姿；位姿追踪恢复 EE 轨迹训策略。"
+original: ../../sources/papers/geometry_aware_4d_video_arxiv_2507_01099.md
+sources:
+  - ../../sources/papers/geometry_aware_4d_video_arxiv_2507_01099.md
+  - ../../sources/blogs/wechat_shenlan_realab_14_papers_2026.md
 related:
   - ../overview/robot-world-models-training-loop-taxonomy.md
   - ../tasks/manipulation.md
   - ../methods/diffusion-policy.md
   - ../overview/realab-14-papers-technology-map-2026.md
-sources:
-  - ../../sources/papers/geometry_aware_4d_video_arxiv_2507_01099.md
-  - ../../sources/blogs/wechat_shenlan_realab_14_papers_2026.md
-summary: "Geometry-Aware 4D Video（ICLR 2026）：跨视角点图对齐监督的多视角一致 4D RGB-D 视频；无推理期相机位姿；位姿追踪恢复 EE 轨迹训策略。"
 ---
 
 # Geometry-Aware 4D Video Generation for Robot Manipulation（arXiv:2507.01099）
@@ -62,6 +63,10 @@ flowchart TD
 
 双视角 RGB-D 输入 → U-Net 预测未来点图与 RGB；训练期 cross-view pointmap 对齐；推理不需相机外参。
 
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
+
 ## 实验与评测
 
 仿真操作任务新视角泛化；长时程双臂任务时空对齐优于基线。
@@ -75,17 +80,13 @@ flowchart TD
 - FoundationPose 等追踪器可恢复 EE 轨迹
 - 支持 sim 策略迁移到真机 RGB-D
 
-## 源码运行时序图
+## 与其他工作对比
 
-**不适用**（截至 2026-08-18：无统一公开可运行代码仓库，或本文为综述/控制器论文以项目页演示为主）。
+相对纯 2D 视频预测，显式 3D 几何约束；相对直接 VLA，多一步预测–追踪链。
 
 ## 局限与风险
 
 依赖初始 RGB-D 质量；动态遮挡与快速接触仍挑战生成模型。
-
-## 与其他工作对比
-
-相对纯 2D 视频预测，显式 3D 几何约束；相对直接 VLA，多一步预测–追踪链。
 
 ## 关联页面
 

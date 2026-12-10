@@ -2,8 +2,12 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, teleoperation, manipulation, active-perception, mobile-manipulation, act, mit]
 status: complete
-updated: 2026-09-28
+updated: 2026-12-10
 arxiv: "2411.00704"
+summary: "本文提出一套集成 5 自由度（DOF）可动颈的遥操作系统，复刻自然人类头部运动与感知。系统支持窥视（peeking）、倾头（tilting）等行为，给操作者更好的环境视角、降低远程操作的认知负荷。作者在七个遥操作任务上展示收益，并研究可动颈如何通过增强空间感知、减少分布偏移（distribution shift）来改善模仿学习的自主策略训练——相比固定广角相机基线，可动颈在遥操作任务表现、操作者认知负荷与自主学习上都有改善。"
+original: ../../sources/papers/humanoid_pnb_learning-to-look-around.md
+sources:
+  - ../../sources/papers/humanoid_pnb_learning-to-look-around.md
 related:
   - ../overview/paper-notebook-category-06-manipulation.md
   - ../overview/humanoid-paper-notebooks-index.md
@@ -13,9 +17,6 @@ related:
   - ./paper-notebook-egomi-learning-active-vision-and-whole-body-mani.md
   - ./paper-notebook-learning-to-look-seeking-information-for-decisio.md
   - ../queries/robot-perception-stack-selection-loop.md
-sources:
-  - ../../sources/papers/humanoid_pnb_learning-to-look-around.md
-summary: "本文提出一套集成 5 自由度（DOF）可动颈的遥操作系统，复刻自然人类头部运动与感知。系统支持窥视（peeking）、倾头（tilting）等行为，给操作者更好的环境视角、降低远程操作的认知负荷。作者在七个遥操作任务上展示收益，并研究可动颈如何通过增强空间感知、减少分布偏移（distribution shift）来改善模仿学习的自主策略训练——相比固定广角相机基线，可动颈在遥操作任务表现、操作者认知负荷与自主学习上都有改善。"
 ---
 
 # Learning to Look Around
@@ -77,12 +78,6 @@ flowchart TB
 
 图依据：论文 §2 Hardware（Fig.2）、§3 Teleoperation and Data Collection（3.1–3.2，Fig.3）、§4.2 Impact of an Actuated Neck on Imitation Learning（ACT 策略输入输出）。
 
-## 解决什么问题
-
-固定相机限制遥操作与学习： - 看不全、需操作者**脑补**，**认知负荷高**； - 固定视角导致**分布偏移**，自主策略难学。
-
-论文要：用**拟人可动颈**让"头会动"，改善遥操作体验与自主学习。
-
 ## 核心机制
 
 1. **5-DOF 拟人可动颈遥操作系统**：窥视/倾头等自然头动；
@@ -91,6 +86,18 @@ flowchart TB
 4. **对照固定广角相机**：可动颈全面更优。
 
 方法拆解（深读笔记小节）：5-DOF 拟人可动颈；降低遥操作认知负荷；改善模仿学习（空间感知 + 减分布偏移）；🧭 整体流程（mermaid）。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+固定相机限制遥操作与学习： - 看不全、需操作者**脑补**，**认知负荷高**； - 固定视角导致**分布偏移**，自主策略难学。
+
+论文要：用**拟人可动颈**让"头会动"，改善遥操作体验与自主学习。
 
 ## 核心信息
 
@@ -105,7 +112,6 @@ flowchart TB
 | 笔记阅读日期 | 2026-06-21 |
 
 ## 实验与评测
-
 
 **平台**：Husarion Panther 移动底盘 + 双 UR5e（平行夹爪，右手可换 Psyonic Ability 灵巧手）+ Interbotix WidowX-200 充当 5-DoF 颈部，共 21 DoF（另 6 DoF 灵巧手）；4 个 RealSense D405（颈、躯干、双腕）。头部追踪用 Apple Vision Pro（颈部相机画面经 WiFi 回传），手部用 trakSTAR 电磁追踪 / Manus 手套。
 
@@ -148,7 +154,7 @@ flowchart TB
 - **Vision Pro 手部追踪不可靠**：近身操作时手出视野导致抖动，论文改用电磁追踪与数据手套。
 - **开源边界**：遥操作代码称将发布但未见；源码运行时序图 **不适用**。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-06-manipulation](../overview/paper-notebook-category-06-manipulation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

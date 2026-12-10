@@ -2,9 +2,15 @@
 type: entity
 tags: [paper, world-model, safety, deployment, jepa, casia]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2609.11445"
-code: https://github.com/HaoranPei-casia/FARM
+code: "https://github.com/HaoranPei-casia/FARM"
+summary: "冻结 VLA-JEPA 预测态 + 33,985 参数 readout 做逐步失败评分；7 源任务五折 OOF pooled AUROC 85.68；跨 PIPER X/SO-101/Franka 迁移；官方 readout 代码已开源。"
+original: ../../sources/papers/farm-failure-readout_arxiv_2609_11445.md
+sources:
+  - ../../sources/papers/farm-failure-readout_arxiv_2609_11445.md
+  - ../../sources/repos/farm.md
+  - ../../sources/blogs/wechat_embodied_station_14_papers_dexterous_wm_humanoid_2026-09-11.md
 related:
   - ../methods/generative-world-models.md
   - ../tasks/manipulation.md
@@ -13,11 +19,6 @@ related:
   - ./paper-map-wam.md
   - ./paper-unimpa.md
   - ./paper-reacthuman.md
-sources:
-  - ../../sources/papers/farm-failure-readout_arxiv_2609_11445.md
-  - ../../sources/repos/farm.md
-  - ../../sources/blogs/wechat_embodied_station_14_papers_dexterous_wm_humanoid_2026-09-11.md
-summary: "冻结 VLA-JEPA 预测态 + 33,985 参数 readout 做逐步失败评分；7 源任务五折 OOF pooled AUROC 85.68；跨 PIPER X/SO-101/Franka 迁移；官方 readout 代码已开源。"
 ---
 
 # FARM（arXiv:2609.11445）
@@ -43,16 +44,6 @@ summary: "冻结 VLA-JEPA 预测态 + 33,985 参数 readout 做逐步失败评�
 - **复用已有 WM 投资：** 许多系统已训/已部署世界模型做预测或规划；FARM 证明同一份 **B1 预测 token** 可直接当安全特征。
 - **极轻、低延迟：** readout 仅 **~34k** 参数；冻结态可用后 **均值 CUDA 延迟 +0.2256 ms**。
 - **可迁移：** 7 源任务训练后，在 **10 任务基准** 上 Seen 性能优于 15 个匹配基线；真机 **PIPER X / SO-101 / Franka** 四群体上 fixed-readout 或 readout-only 适配。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 中科院自动化所等（作者含 Haoran Pei 等） |
-| **骨干** | 冻结 **VLA-JEPA** 预测态（用户自备特征抽取） |
-| **arXiv** | [2609.11445](https://arxiv.org/abs/2609.11445)（截至 2026-09-12 仍为 **v1**） |
-| **代码** | [HaoranPei-casia/FARM](https://github.com/HaoranPei-casia/FARM) |
-| **开源** | **部分开源** — readout 训练/评测/适配 CLI 可跑；**不含** backbone 权重、私有轨迹与 `B1` 特征文件 |
 
 ## 核心原理
 
@@ -83,33 +74,6 @@ flowchart TB
   wm --> npy --> read --> step --> risk
 ```
 
-## 源码运行时序图
-
-官方仓库 [HaoranPei-casia/FARM](https://github.com/HaoranPei-casia/FARM)（归档见 [`sources/repos/farm.md`](../../sources/repos/farm.md)）：
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Dev as 开发者
-    participant BB as 自有冻结 backbone
-    participant NP as B1 特征 .npy
-    participant MF as manifest CSV
-    participant CLI as farm CLI
-    participant CKPT as checkpoint .pt
-    Dev->>BB:  rollout 并抽取每帧 B1 token
-    BB->>NP:  保存 [T,N,D] 数组
-    Dev->>MF:  trajectory_id / label / split
-    Dev->>CLI: farm train --config configs/train.example.json
-    CLI->>CKPT: 写出 readout 权重
-    Dev->>CLI: farm evaluate --checkpoint CKPT --split test
-    CLI-->>Dev: AUROC / AUPRC 等指标
-    Dev->>CLI: farm adapt --config configs/adapt.example.json
-    Note over Dev,CLI: adapt 仅更新 readout；toy 示例见 examples/
-```
-
-- **最短 smoke：** `python examples/make_toy_data.py` → `farm train` → `farm evaluate` → `pytest`（**非论文主结果**）。
-- **主实验复现：** 须按 [`DATA.md`](https://github.com/HaoranPei-casia/FARM/blob/main/DATA.md) 自行准备特征与划分。
-
 ## 工程实践
 
 | 项 | 说明 |
@@ -118,6 +82,16 @@ sequenceDiagram
 | **Manifest** | 五列：`trajectory_id, task_id, label, b1_path, split`（`label` 0=成功 1=失败） |
 | **边界** | 仓库 **故意不含** 私有数据、WM 权重、实验图表与第三方模型源码 |
 | **延迟** | 论文：冻结态已算好后 readout **+0.2256 ms** 均值 CUDA |
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 中科院自动化所等（作者含 Haoran Pei 等） |
+| **骨干** | 冻结 **VLA-JEPA** 预测态（用户自备特征抽取） |
+| **arXiv** | [2609.11445](https://arxiv.org/abs/2609.11445)（截至 2026-09-12 仍为 **v1**） |
+| **代码** | [HaoranPei-casia/FARM](https://github.com/HaoranPei-casia/FARM) |
+| **开源** | **部分开源** — readout 训练/评测/适配 CLI 可跑；**不含** backbone 权重、私有轨迹与 `B1` 特征文件 |
 
 ## 实验与评测
 
@@ -146,6 +120,10 @@ sequenceDiagram
 3. **延迟友好：** 亚毫秒级 readout 适合嵌入现有控制环。
 4. **自上次入库（2026-09-12 再核）：** 仓库已有完整 `farm` CLI 与测试；arXiv 仍 v1；**无新权重发布**。
 5. **与规划 WM 正交：** 可与 [Generative World Models](../methods/generative-world-models.md) 规划栈并行部署。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 

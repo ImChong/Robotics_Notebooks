@@ -2,8 +2,12 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, manipulation, augmented-reality, data-collection, robot-free-demonstration, bimanual, apple]
 status: complete
-updated: 2026-09-28
+updated: 2026-12-10
 arxiv: "2412.10631"
+summary: "遥操作采集机器人模仿数据受硬件可得性瓶颈——问题是：能否在没有实体机器人的情况下采到高质量机器人数据？ ARMADA 把 Apple Vision Pro 与实时虚拟机器人反馈结合：让用户理解自己的动作如何转成机器人动作，从而采集与实体机器人硬件限制兼容的自然徒手（barehanded）人类数据。15 人、3 个任务、3 种反馈条件的用户研究 + 在实体机器人上直接轨迹回放表明：实时机器人反馈显著提升采集数据质量，提示这是一条无需机器人硬件也能可扩展采集人类数据的路径。"
+original: ../../sources/papers/humanoid_pnb_armada.md
+sources:
+  - ../../sources/papers/humanoid_pnb_armada.md
 related:
   - ../overview/paper-notebook-category-06-manipulation.md
   - ../overview/humanoid-paper-notebooks-index.md
@@ -12,9 +16,6 @@ related:
   - ./paper-notebook-egodex-learning-dexterous-manipulation-from-larg.md
   - ./paper-notebook-masquerade-learning-from-in-the-wild-human-video.md
   - ../concepts/motion-retargeting.md
-sources:
-  - ../../sources/papers/humanoid_pnb_armada.md
-summary: "遥操作采集机器人模仿数据受硬件可得性瓶颈——问题是：能否在没有实体机器人的情况下采到高质量机器人数据？ ARMADA 把 Apple Vision Pro 与实时虚拟机器人反馈结合：让用户理解自己的动作如何转成机器人动作，从而采集与实体机器人硬件限制兼容的自然徒手（barehanded）人类数据。15 人、3 个任务、3 种反馈条件的用户研究 + 在实体机器人上直接轨迹回放表明：实时机器人反馈显著提升采集数据质量，提示这是一条无需机器人硬件也能可扩展采集人类数据的路径。"
 ---
 
 # ARMADA
@@ -63,12 +64,6 @@ flowchart TD
 
 图依据：论文 §III 系统设计（A 软件架构 / Fig.2、B 机械臂控制、C AR 反馈）、§IV 用户研究（C 实验协议）
 
-## 解决什么问题
-
-遥操作采集受**机器人硬件**限制： - 没有实体机器人就难采"机器人兼容"的数据； - 徒手人类数据**未必符合机器人硬件限制**（够不到/超限）。
-
-ARMADA 要：用 **AR + 虚拟机器人反馈**，让用户徒手采到**硬件兼容**的高质量数据。
-
 ## 核心机制
 
 1. **无机器人数据采集**：AR + 虚拟机器人反馈，免实体机器人；
@@ -77,6 +72,18 @@ ARMADA 要：用 **AR + 虚拟机器人反馈**，让用户徒手采到**硬件�
 4. **实时反馈显著提升质量**：可扩展采集路径。
 
 方法拆解（深读笔记小节）：Vision Pro + 实时虚拟机器人反馈；采集硬件兼容的徒手数据；用户研究 + 轨迹回放验证；🧭 整体流程（mermaid）。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+遥操作采集受**机器人硬件**限制： - 没有实体机器人就难采"机器人兼容"的数据； - 徒手人类数据**未必符合机器人硬件限制**（够不到/超限）。
+
+ARMADA 要：用 **AR + 虚拟机器人反馈**，让用户徒手采到**硬件兼容**的高质量数据。
 
 ## 核心信息
 
@@ -91,7 +98,6 @@ ARMADA 要：用 **AR + 虚拟机器人反馈**，让用户徒手采到**硬件�
 | 笔记阅读日期 | 2026-06-21 |
 
 ## 实验与评测
-
 
 **设置**：15 名参与者佩戴 Apple Vision Pro（visionOS 2.0），ARKit 实时估计腕部与手指姿态并流式发送到服务器，仿真中的机器人用 IK 跟随；机器人状态回传后在 AR 中显示为数字孪生。每人依次在 3 种反馈条件下完成 3 个任务、每任务 5 个初始状态（共 45 条演示，约 45 分钟）；随后把全部关节轨迹**直接在实体机器人上回放**（环境复位到对应初始状态）。
 
@@ -138,7 +144,7 @@ ARMADA 要：用 **AR + 虚拟机器人反馈**，让用户徒手采到**硬件�
 
 - [模仿学习](../methods/imitation-learning.md) — 延伸阅读，了解从示范或参考动作学习。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-06-manipulation](../overview/paper-notebook-category-06-manipulation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

@@ -2,16 +2,17 @@
 type: entity
 tags: [paper, world-models, survey-curated, embodied-wm-six-routes]
 status: complete
-updated: 2026-08-25
+updated: 2026-12-10
 arxiv: "1812.00568"
+summary: "Visual Foresight（具身世界模型六路线专题）：动作条件视频预测接入真实机器人视觉 MPC，奠定预测后果—在线选择—重规划范式。"
+original: ../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
+sources:
+  - ../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
 related:
   - ../overview/embodied-wm-six-routes-technology-map.md
   - ../overview/embodied-wm-route-planning.md
   - ../methods/generative-world-models.md
   - ../concepts/world-action-models.md
-sources:
-  - ../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
-summary: "Visual Foresight（具身世界模型六路线专题）：动作条件视频预测接入真实机器人视觉 MPC，奠定预测后果—在线选择—重规划范式。"
 ---
 
 # Visual Foresight
@@ -60,6 +61,10 @@ flowchart TD
 
 图依据：论文 §3 Overview / §4 Video Prediction / §5 Planning Cost Functions / §6 Trajectory Optimizer（Algorithm 1）/ Fig.2
 
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
+
 ## 核心信息
 
 | 项 | 内容 |
@@ -87,6 +92,10 @@ flowchart TD
 - **同路线邻接工作**（综述 **规划主导型** 段）：[PETS](./paper-pets-probabilistic-dynamics-mpc.md)、[PlaNet](./paper-planet-latent-dynamics.md)、[MuZero](./paper-muzero-planning-latent-dynamics.md)。
 - **对照要点**：四者都在「预测—裁决」结构里，差别是 **预测什么**：Visual Foresight 预测像素、PlaNet 预测隐状态、PETS 预测低维动力学分布、MuZero 只预测搜索需要的奖励/策略/价值。
 - **跨路线区分**：规划主导型的闭环职责是「执行时预测后果、由外部规划或验证裁决动作」；与其他路线的分界是 **预测结果被谁消费**，不是模型架构或参数量。定量对照回到各自原文，本页不做跨论文数字拼接。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 

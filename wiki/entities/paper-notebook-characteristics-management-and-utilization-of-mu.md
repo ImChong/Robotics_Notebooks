@@ -2,16 +2,17 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
 status: complete
-updated: 2026-11-06
+updated: 2026-12-10
 arxiv: "2602.08518"
+summary: "把 Kengoro 与 Musashi 两台腱驱动肌骨人形上的「设计 / 控制 / 学习」研究经验，整理成一篇「特性 → 管理 → 利用」的三段式实证总结：先讲清肌肉的五类固有特性（冗余 / 独立 / 各向异性 / 可变力臂 / 非线性弹性），再讲用哪些软件模块把这些特性「管住」（反射控制、身体图式学习、肌肉分组、身体图式适应），最后用四组实机演示说明整体系统的可用性。"
+original: ../../sources/papers/arxiv_2602_08518_musculoskeletal_muscle_characteristics.md
+sources:
+  - ../../sources/papers/arxiv_2602_08518_musculoskeletal_muscle_characteristics.md
+  - ../../sources/papers/humanoid_pnb_characteristics-management-and-utilization-of-mu.md
 related:
   - ../overview/paper-notebook-category-12-hardware-design.md
   - ../overview/humanoid-paper-notebooks-index.md
   - ../entities/humanoid-robot.md
-sources:
-  - ../../sources/papers/arxiv_2602_08518_musculoskeletal_muscle_characteristics.md
-  - ../../sources/papers/humanoid_pnb_characteristics-management-and-utilization-of-mu.md
-summary: "把 Kengoro 与 Musashi 两台腱驱动肌骨人形上的「设计 / 控制 / 学习」研究经验，整理成一篇「特性 → 管理 → 利用」的三段式实证总结：先讲清肌肉的五类固有特性（冗余 / 独立 / 各向异性 / 可变力臂 / 非线性弹性），再讲用哪些软件模块把这些特性「管住」（反射控制、身体图式学习、肌肉分组、身体图式适应），最后用四组实机演示说明整体系统的可用性。"
 ---
 
 # Characteristics, Management, and Utilization of Muscles in Musculoskeletal Humanoids
@@ -59,18 +60,6 @@ flowchart TD
 
 图依据：论文组织结构 / 分类体系图（实证综述），论文 §II-B、§II-C 与 Fig.3、§III 与 Fig.4、§IV Fig.9、§V；节点名取自论文原文标题。
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 分类 | 12_Hardware_Design |
-| 论文类型 | 综述式实证总结（作者自述 perspective review），无统一基准测试 |
-| 研究对象 | Kengoro（124 块肌肉，无关节角传感器）、Musashi（74 块肌肉，关节带编码器）、Musashi-W（轮式变体） |
-| 硬件范围 | 滑轮不在关节处、由电机卷绕钢丝（腱驱动）；不含气动肌与关节处滑轮式线驱动机器人 |
-| 深读笔记 | <https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/12_Hardware_Design/Characteristics_Management_and_Utilization_of_Muscles_in_Musculoskeletal_Humanoids/Characteristics_Management_and_Utilization_of_Muscles_in_Musculoskeletal_Humanoids.html> |
-| arXiv | <https://arxiv.org/abs/2602.08518> |
-| 官方代码 / 项目页 | 未找到（截至 2026-11-06 的 arXiv 摘要页与论文正文均未列链接） |
-
 ## 核心原理
 
 **输入 → 机制 → 输出。** 输入是肌肉长度 $l$、肌张力 $f$、肌肉温度 $c$（均可由编码器、张力单元、温度传感器测得）以及关节角 $\theta$（Kengoro 上需估计）。整体机制分两层：底层反射直接改写每块肌肉的目标长度与刚度；高层身体图式学习出传感量之间的映射，用于状态估计、控制与异常检测。输出是各肌肉的指令张力或目标长度。
@@ -104,6 +93,22 @@ flowchart TD
 | 肌肉增减 / 断裂 | 断裂：预测误差检测并以掩码屏蔽；增加：复制旧权重后重学新肌肉 | 预测误差阈值（论文未给出具体数值） |
 | 源码运行时序图 | **不适用**（未找到官方代码或项目页；论文为综述式实证总结，无单一可运行入口） | — |
 
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 分类 | 12_Hardware_Design |
+| 论文类型 | 综述式实证总结（作者自述 perspective review），无统一基准测试 |
+| 研究对象 | Kengoro（124 块肌肉，无关节角传感器）、Musashi（74 块肌肉，关节带编码器）、Musashi-W（轮式变体） |
+| 硬件范围 | 滑轮不在关节处、由电机卷绕钢丝（腱驱动）；不含气动肌与关节处滑轮式线驱动机器人 |
+| 深读笔记 | <https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/12_Hardware_Design/Characteristics_Management_and_Utilization_of_Muscles_in_Musculoskeletal_Humanoids/Characteristics_Management_and_Utilization_of_Muscles_in_Musculoskeletal_Humanoids.html> |
+| arXiv | <https://arxiv.org/abs/2602.08518> |
+| 官方代码 / 项目页 | 未找到（截至 2026-11-06 的 arXiv 摘要页与论文正文均未列链接） |
+
 ## 实验与评测
 
 - 论文第 IV 节自述为"代表性实验序列"的汇总，并说明"详细定量评测与逐方法对比见各原始论文"。因此本页不列入具体基准数字。
@@ -124,6 +129,12 @@ flowchart TD
 4. 适用边界：结论绑定在腱驱动、关节无滑轮、电机卷绕钢丝的硬件路线上，且论文明确"硬件固定、只讨论软件"，脱离该结构后不直接成立。
 5. 量化结论需回到原始论文：本文只给出演示序列，具体数字（如 12%）及消融需查阅各被引原文。
 
+## 与其他工作对比
+
+- 论文没有与其他肌骨平台的定量对比。与其他工作的关系主要通过 Table I 与第 II-D 节的文字归类体现：每一类优缺点对应哪些既有研究。
+- 范围上，论文明确排除了关节处带滑轮、力臂恒定的线驱动机器人（认为是更简单的系统，理论可迁移），以及气动肌肉驱动的肌骨人形（"大部分性质相同"，但为统一叙述只讨论电机卷绕钢丝）。
+- 同为肌骨机器人的相关条目可参见 [paper-musbric-pneumatic-muscle-bricks](./paper-musbric-pneumatic-muscle-bricks.md)（气动肌肉路线，本页未对其做实证比较）。
+
 ## 局限与风险
 
 - **证据形式局限**：作者自述为 perspective review，四组演示为定性序列，不构成统一基准，也没有与其他肌骨平台的同场对比。
@@ -134,12 +145,6 @@ flowchart TD
 - **反射冲突**：SRC、AIC、MRC 在精确操作中会干扰轨迹精度，论文承认通常会被关闭，且尚未给出自动切换机制。
 - **认知与发育视角**：论文明确未覆盖发育与认知讨论。
 - **阅读误区**：不要把"五类特性 + 八类优缺点"当作可直接复用的定量框架，其中多数映射是作者的归纳。
-
-## 与其他工作对比
-
-- 论文没有与其他肌骨平台的定量对比。与其他工作的关系主要通过 Table I 与第 II-D 节的文字归类体现：每一类优缺点对应哪些既有研究。
-- 范围上，论文明确排除了关节处带滑轮、力臂恒定的线驱动机器人（认为是更简单的系统，理论可迁移），以及气动肌肉驱动的肌骨人形（"大部分性质相同"，但为统一叙述只讨论电机卷绕钢丝）。
-- 同为肌骨机器人的相关条目可参见 [paper-musbric-pneumatic-muscle-bricks](./paper-musbric-pneumatic-muscle-bricks.md)（气动肌肉路线，本页未对其做实证比较）。
 
 ## 关联页面
 

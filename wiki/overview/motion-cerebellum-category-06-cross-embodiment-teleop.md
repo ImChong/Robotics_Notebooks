@@ -2,17 +2,18 @@
 type: overview
 tags: [motion-cerebellum, humanoid, category-hub, survey, cross-embodiment-teleop]
 status: complete
-updated: 2026-06-18
+updated: 2026-12-10
 summary: "运动小脑 64 篇长文 · F 跨本体与遥操作（5 篇）— 跨本体等站位。"
+original: ../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md
+sources:
+  - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md
+  - ../../sources/papers/motion_cerebellum_64_catalog.md
 related:
   - ./humanoid-motion-cerebellum-technology-map.md
   - ../entities/paper-any2any-cross-embodiment-wbt.md
   - ../entities/paper-twist.md
   - ../entities/paper-twist2.md
   - ../entities/paper-loco-manip-08-x-op.md
-sources:
-  - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md
-  - ../../sources/papers/motion_cerebellum_64_catalog.md
 ---
 
 # 运动小脑分类 F：跨本体与遥操作
@@ -35,6 +36,15 @@ sources:
 
 - 为运动小脑分类 F：跨本体与遥操作研究与工程实践提供明确的方法基线、系统边界与可复现参考。
 - 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
+
+## 核心机制
+
+运动小脑 64 篇长文 · F 跨本体与遥操作（5 篇）— 跨本体等站位。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 核心问题
 
@@ -65,15 +75,6 @@ flowchart LR
     WBT --> WORK
     WORK --> OUT
 ```
-
-## 核心机制
-
-运动小脑 64 篇长文 · F 跨本体与遥操作（5 篇）— 跨本体等站位。
-
-## 工程实践
-
-- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
-- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 局限与风险
 

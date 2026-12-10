@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
-status: stub
-updated: 2026-11-26
-venue: curated
+status: complete
+updated: 2026-12-10
+venue: "curated"
+summary: "DexWrist（IEEE RA-L 2026）：将 2-(R, RR) 运动解耦球面并联机构与 13:1 准直驱执行器结合的紧凑 2-DoF 机械腕（0.97 kg，3.75 Nm，0.33 Nm 反驱力矩），显著提升受限空间可达性与接触动态操作学习性能。"
+original: ../../sources/papers/humanoid_pnb_dexwrist-a-robotic-wrist-for-constrained-and-dyn.md
+sources:
+  - ../../sources/papers/humanoid_pnb_dexwrist-a-robotic-wrist-for-constrained-and-dyn.md
 related:
   - ../overview/paper-notebook-category-12-hardware-design.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_dexwrist-a-robotic-wrist-for-constrained-and-dyn.md
-summary: "DexWrist（IEEE RA-L 2026）：将 2-(R, RR) 运动解耦球面并联机构与 13:1 准直驱执行器结合的紧凑 2-DoF 机械腕（0.97 kg，3.75 Nm，0.33 Nm 反驱力矩），显著提升受限空间可达性与接触动态操作学习性能。"
 ---
 
 # DexWrist
@@ -37,18 +38,6 @@ summary: "DexWrist（IEEE RA-L 2026）：将 2-(R, RR) 运动解耦球面并联�
 - 现有商用 6/7-DoF 机械臂（如 UR3e、Franka FR3、AgileX PiPER）在受限杂乱空间与高速接触任务中存在明显腕部短板：要么采用高减速比（80:1–160:1）谐波减速器导致**极难反驱、碰撞易报错停机**；要么采用串联错开布置的腕关节导致**末端微调姿态需大幅摆动整条机械臂**；而传统并联腕又存在**非对角雅可比耦合**，控制建模复杂。
 - DexWrist 证明仅通过腕部硬件升级（不改学习算法），就能在杂乱冰箱取物、白板擦除等任务上直接带来 **50–76%** 的策略成功率相对提升与 **3–5×** 的任务提速，说明**末端硬件阻抗与运动学共轴心**对下游模仿学习与遥操作效率具有决定性影响。
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 作者与机构 | Martin Peticco, Gabriella Ulloa, John Marangola, Nitish Dashora, Pulkit Agrawal（MIT Improbable AI Lab） |
-| 出处 | IEEE Robotics and Automation Letters (RA-L), 2026 / arXiv:2507.01008v4 |
-| 项目页 / 原文 | <https://martinpeticco.com/dexwrist> / <https://arxiv.org/abs/2507.01008> |
-| 驱动与机构 | 2-(R, RR) 解耦球面 PKM（pitch+yaw，假设上游提供 roll）+ 2× 定制 13:1 QDD（CubeMars GL40 + 单级复合行星轮） |
-| 控制接口 | moteus-n1（16 V CAN 菊花链，1 kHz 力矩/电流闭环）+ AS5047P 磁编码器 |
-| 分类 | 12_Hardware_Design（[PROGRESS.md](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/papers/PROGRESS.md) 待深读） |
-| 计划文件夹 | `papers/12_Hardware_Design/dexwrist-a-robotic-wrist-for-constrained-and-dyn` |
-
 ## 核心机制
 
 1. **2-(R, RR) 速度解耦球面并联机构**：两个驱动轴 $e_1$（yaw 支链 R）和 $e_2$（pitch 支链 RR）固定在**前臂侧**而非随末端转动，所有轴线交汇于腕心（距输出法兰 48.75 mm）。连杆偏转角均为 $90^\circ$，仅 $\alpha_2 = \angle(e_2, e_4) = 95^\circ$（预留 $5^\circ$ 避让角使两轴均可无干涉到达 $\pm 40^\circ$）。由闭环约束 $e_3^\top v = 0$ 与 $e_4^\top e_5 = 0$ 微分得到速度约束雅可比矩阵 $K\dot{\theta} = J_0 \omega$，其中 **$K = \text{diag}(v^\top(e_1\times e_3),\ e_5^\top(e_2\times e_4))$ 严格对角**，实现单电机对应单约束的 1 对 1 速度解耦映射；在 $|\theta_i|\le 40^\circ$ 范围内 $\partial q_2/\partial \theta_2 \ge 0.98$ 且输出雅可比条件数 $\le 1.7$，正逆运动学均有解析闭式解。
@@ -65,6 +54,24 @@ flowchart LR
   PKM -->|"对角约束雅可比 K + 解析静力补偿"| EE["末端夹爪 / 输出法兰 (低远端惯量)"]
   EE -->|"被动低阻抗接触与偏转本体感知"| Policy["遥操作数据采集 & Diffusion Policy (30-50 Hz)"]
 ```
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 作者与机构 | Martin Peticco, Gabriella Ulloa, John Marangola, Nitish Dashora, Pulkit Agrawal（MIT Improbable AI Lab） |
+| 出处 | IEEE Robotics and Automation Letters (RA-L), 2026 / arXiv:2507.01008v4 |
+| 项目页 / 原文 | <https://martinpeticco.com/dexwrist> / <https://arxiv.org/abs/2507.01008> |
+| 驱动与机构 | 2-(R, RR) 解耦球面 PKM（pitch+yaw，假设上游提供 roll）+ 2× 定制 13:1 QDD（CubeMars GL40 + 单级复合行星轮） |
+| 控制接口 | moteus-n1（16 V CAN 菊花链，1 kHz 力矩/电流闭环）+ AS5047P 磁编码器 |
+| 分类 | 12_Hardware_Design（[PROGRESS.md](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/papers/PROGRESS.md) 待深读） |
+| 计划文件夹 | `papers/12_Hardware_Design/dexwrist-a-robotic-wrist-for-constrained-and-dyn` |
 
 ## 实验与评测
 
@@ -100,12 +107,6 @@ flowchart LR
 | 高减速比解耦 PKM（Negrello） | ✓ | ✓ | ✗（350:1 重齿轮） | 高 (✗) | 低 (✓) |
 | **DexWrist（本文）** | **✓** | **✓** | **✓** | **低 (✓)** | **低 (✓)** |
 
-## 常见误区或局限
-
-1. **「完全解耦」仅针对速度约束，不代表力矩与载荷分担解耦**：虽然约束雅可比 $K$ 对角、单电机控制单约束，但双电机**无法共享同一轴的负载**（每个电机必须独立承受单轴全部额定力矩）；且在静力学层面 pitch 外力矩仍会按 $\partial q_2/\partial \theta_1$ 比例耦合到 yaw 电机（极端拐角 $(40^\circ, 40^\circ)$ 达 50%），动态交叉耦合留待后续研究。
-2. **机械复杂度与回程间隙**：相比串联关节，并联连杆与球铰引入一定背隙（实测角精度 SD $1.65^\circ$），因此更适合接触丰富、顺应性优先的操作任务，而不适用于微米级高精度刚性定位。
-3. **工作范围、尺寸与封装限制**：$\pm 40^\circ$ 活动范围满足 ADL 基准，但小于人类手腕完整的最大屈伸幅度；宽/高（64/66.5 mm）略超 95 分位男性人体参考（61.4 mm）4% 与 8%；目前仅提供 2-DoF（假设上游机械臂带 roll 轴），且尚未配备连杆防夹护罩与内置走线设计。
-
 ## 结论
 
 **DexWrist 证明了将「共轴心解耦球面 PKM」与「前臂 QDD 驱动」结合，能够同时释放遥操作效率与模仿学习策略的潜力——在极难碰撞的硬质谐波臂（UR3e）和长连杆串联臂（AgileX）上带来数倍提速与大幅成功率跃升。**
@@ -115,7 +116,13 @@ flowchart LR
 3. **即便已有高质量关节阻抗控制（Franka FR3），更轻的远端腕部仍可提速 1.43×**：在相同控制器和动作空间下隔离验证了纯硬件低惯量/紧凑几何的独立收益。
 4. **选型边界清晰**：适合需要碰撞容忍、高速动态接触或狭小空间变姿的操作平台；若任务要求极高绝对定位精度或需要独立 3-DoF 旋转且上游无 roll 轴，则需额外集成第 3 轴或改进连杆消隙。
 
-## 与其他页面的关系
+## 常见误区或局限
+
+1. **「完全解耦」仅针对速度约束，不代表力矩与载荷分担解耦**：虽然约束雅可比 $K$ 对角、单电机控制单约束，但双电机**无法共享同一轴的负载**（每个电机必须独立承受单轴全部额定力矩）；且在静力学层面 pitch 外力矩仍会按 $\partial q_2/\partial \theta_1$ 比例耦合到 yaw 电机（极端拐角 $(40^\circ, 40^\circ)$ 达 50%），动态交叉耦合留待后续研究。
+2. **机械复杂度与回程间隙**：相比串联关节，并联连杆与球铰引入一定背隙（实测角精度 SD $1.65^\circ$），因此更适合接触丰富、顺应性优先的操作任务，而不适用于微米级高精度刚性定位。
+3. **工作范围、尺寸与封装限制**：$\pm 40^\circ$ 活动范围满足 ADL 基准，但小于人类手腕完整的最大屈伸幅度；宽/高（64/66.5 mm）略超 95 分位男性人体参考（61.4 mm）4% 与 8%；目前仅提供 2-DoF（假设上游机械臂带 roll 轴），且尚未配备连杆防夹护罩与内置走线设计。
+
+## 关联页面
 
 - 分类页：[paper-notebook-category-12-hardware-design](../overview/paper-notebook-category-12-hardware-design.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

@@ -1,24 +1,18 @@
 ---
 type: entity
-tags:
-  - paper
-  - vlm
-  - embodied-ai
-  - error-recovery
-  - reinforcement-learning
-  - benchmark
+project_id: err-replan-error-recovery
+tags: [paper, vlm, embodied-ai, error-recovery, reinforcement-learning, benchmark]
 status: complete
 updated: 2026-12-10
-project_id: err-replan-error-recovery
 arxiv: "2610.27003"
+summary: "ERR（2026）：用 ERR-Env/ERR-Bench 评测具身 VLM 的错误恢复，并以 AGT-GSPO（turn 级奖励 + action-grouped 优势）训练 2B 的 ERR-VLM，提升严格成功率与恢复率。"
+original: ../../sources/papers/err_replan_error_recovery_arxiv_2610_27003.md
+sources:
+  - ../../sources/papers/err_replan_error_recovery_arxiv_2610_27003.md
 related:
   - ../overview/hub-embodied-foundation-model.md
   - ../overview/hub-embodied-eval-benchmark.md
   - ../concepts/ai-agent-evaluation.md
-sources:
-  - ../../sources/papers/err_replan_error_recovery_arxiv_2610_27003.md
-summary: "ERR（2026）：用 ERR-Env/ERR-Bench 评测具身 VLM 的错误恢复，并以 AGT-GSPO（turn 级奖励 + action-grouped 优势）训练 2B 的 ERR-VLM，提升严格成功率与恢复率。"
-original: ../../sources/papers/err_replan_error_recovery_arxiv_2610_27003.md
 ---
 
 # ERR: Replan for Error Recovery（具身 VLM 在线错误恢复）
@@ -62,6 +56,15 @@ flowchart TD
 
 图依据：论文 §3 Overview、§3.1–§3.3 / Fig. 1、Fig. 2。
 
+## 工程实践
+
+- 代码与项目页：抓取页面未列出。
+- 复现前需要：ERR-Env 与 ERR-Bench 的获取方式（未核实）。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 方法与机制
 
 - **ERR-Env：** 给出任务进度与错误反馈的交互环境。
@@ -84,11 +87,6 @@ flowchart TD
 - 评测具身 VLM 时，应同时报告任务进度与执行可靠性，二者可能不一致。
 - turn 级奖励使 RL 能针对恢复步骤，而不只针对最终结果。
 - 证据目前为摘要级，具体环境、奖励设计与对比基线需读全文确认。
-
-## 工程实践
-
-- 代码与项目页：抓取页面未列出。
-- 复现前需要：ERR-Env 与 ERR-Bench 的获取方式（未核实）。
 
 ## 局限与风险
 

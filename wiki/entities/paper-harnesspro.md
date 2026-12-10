@@ -1,22 +1,21 @@
 ---
 type: entity
 project_id: harnesspro
-tags:
-  - paper
-  - ai-agent
+tags: [paper, ai-agent]
 status: complete
-updated: 2026-11-06
+updated: 2026-12-10
 arxiv: "2610.26770"
-project: https://pzs19.github.io/HarnessPro/
-code: https://github.com/pzs19/HarnessPro
-related:
-  - ../entities/paper-spatial-memory-by-agents.md
-  - ../concepts/llm-robotics-control-interfaces.md
+project: "https://pzs19.github.io/HarnessPro/"
+code: "https://github.com/pzs19/HarnessPro"
+summary: "HarnessPro 用合成测试、轨迹诊断和 Pareto 筛选递归改进智能体 harness，提供不同性能与成本权衡。"
+original: ../../sources/papers/harnesspro_arxiv_2610_26770.md
 sources:
   - ../../sources/papers/harnesspro_arxiv_2610_26770.md
   - ../../sources/repos/harnesspro.md
   - ../../sources/sites/harnesspro.md
-summary: "HarnessPro 用合成测试、轨迹诊断和 Pareto 筛选递归改进智能体 harness，提供不同性能与成本权衡。"
+related:
+  - ../entities/paper-spatial-memory-by-agents.md
+  - ../concepts/llm-robotics-control-interfaces.md
 ---
 
 # HarnessPro：递归优化智能体运行框架的性能与成本
@@ -136,6 +135,23 @@ sequenceDiagram
 - **已发布：** 九个 harness（三个基准各 lite / medium / heavy）、三个基准的评估脚本与辅助模块、测试集划分清单、部分评估器源码，以及评估文档。
 - **未发布：** 基准数据、任务与评分镜像、模型服务与凭据、论文的 GLM-5.2 演化快照。
 - **未发布（据仓库检索未见）：** 论文中的演化主循环（轨迹分析器、规划器、编辑器、测试合成器与选择逻辑）在仓库中未找到对应实现（检索 Pareto、coreset、test synth 等关键词，仅 README 命中）。
+
+### 源码运行时序图
+
+官方仓库 `pzs19/HarnessPro` 提供基准运行与评测脚本 `scripts/run_tb2_harness_eval.py`、`scripts/run_programbench_eval.py` 与 `scripts/run_swebench_pro_harness_eval.py`（检出入口符号 `now_iso, grader_go_proxy, parse_args`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as scripts/run_tb2_harness_eval.py
+    participant HARN as scripts/run_programbench_eval.py
+    participant AGT as scripts/run_swebench_pro_harness_eval.py
+    participant MET as tomllib
+    RUN->>HARN: Load benchmark manifest and task suite via now_iso
+    HARN->>AGT: Dispatch task observation and query grader_go_proxy
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
 
 ## 实验与评测
 

@@ -3,11 +3,14 @@ type: entity
 project_id: paper-notebook-dreamzero-world-action-models-are-zero-shot-poli
 tags: [paper, humanoid-paper-notebooks, nvidia]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2602.15922"
-code: https://github.com/dreamzero0/dreamzero
-original:
+code: "https://github.com/dreamzero0/dreamzero"
+summary: "DreamZero（NVIDIA，arXiv:2602.15922）：在 Wan2.1-I2V-14B 视频扩散骨干上联合去噪未来视频与动作的 World Action Model，真机上未见任务进度约为预训练 VLA 基线的 2 倍以上，14B 模型靠系统与 Flash 优化在 2 块 GB200 上约 7 Hz 闭环。"
+original: ../../sources/papers/dreamzero_arxiv_2602_15922.md
+sources:
   - ../../sources/papers/dreamzero_arxiv_2602_15922.md
+  - ../../sources/papers/humanoid_pnb_dreamzero-world-action-models-are-zero-shot-poli.md
 related:
   - ../overview/paper-notebook-category-06-manipulation.md
   - ./dreamlabs-dream-1.md
@@ -22,10 +25,6 @@ related:
   - ./paper-wan-video.md
   - ./paper-pi05-open-world-vla.md
   - ./droid-policy-learning.md
-sources:
-  - ../../sources/papers/dreamzero_arxiv_2602_15922.md
-  - ../../sources/papers/humanoid_pnb_dreamzero-world-action-models-are-zero-shot-poli.md
-summary: "DreamZero（NVIDIA，arXiv:2602.15922）：在 Wan2.1-I2V-14B 视频扩散骨干上联合去噪未来视频与动作的 World Action Model，真机上未见任务进度约为预训练 VLA 基线的 2 倍以上，14B 模型靠系统与 Flash 优化在 2 块 GB200 上约 7 Hz 闭环。"
 ---
 
 # DreamZero：World Action Models are Zero-shot Policies
@@ -97,6 +96,23 @@ flowchart TD
 - **数据：** 每个 episode 选三个粗粒度任务连续执行，平均约 42 个子任务；某任务采满 50 个 episode 即下架（附录 E）。动作用相对关节位置，过滤空闲动作（§4.1）。
 - **评测协议（§4.1）：** 评测场地与采集场地不同；AgiBot 已见与未见任务各 80 次 rollout，DROID 共 80 次 rollout 覆盖 40 个任务，按 0 到 1 的部分完成度打分。
 - **复现入口：** 开源权重、推理代码与 DROID-sim（PolaRiS）评测代码在 [dreamzero0/dreamzero](https://github.com/dreamzero0/dreamzero)；AgiBot 数据集论文称「计划开源」（§4.1 脚注 5）。本页未运行或审阅该仓库。
+
+### 源码运行时序图
+
+官方仓库 `dreamzero0/dreamzero` 提供模型推理/评测/部署入口 `eval_utils/policy_client.py`、`eval_utils/policy_server.py` 与 `eval_utils/run_sim_eval.py`（代码检出 `WebsocketClientPolicy, PolicyServerConfig, WebsocketPolicyServer`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as eval_utils/policy_client.py
+    participant SRV as eval_utils/policy_server.py
+    participant MOD as eval_utils/run_sim_eval.py
+    participant ROB as websockets
+    CLI->>SRV: Start policy runner via main
+    ROB->>SRV: Send multi-view image, state, and task instruction
+    SRV->>MOD: Forward world/action model WebsocketClientPolicy
+    MOD-->>ROB: Return denoised / decoded action chunk for closed-loop step
+```
 
 ## 评测证据与清单说法的对比核对
 

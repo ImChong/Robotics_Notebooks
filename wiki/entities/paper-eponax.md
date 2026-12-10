@@ -3,12 +3,11 @@ type: entity
 project_id: eponax
 tags: [paper, autonomous-driving, world-action-models, navsim, flow-matching]
 status: complete
-updated: 2026-11-28
-project: https://garlicba.github.io/EponaX/
+updated: 2026-12-10
 venue: "Horizon Robotics technical report"
+project: "https://garlicba.github.io/EponaX/"
 summary: "地平线机器人 EponaX 用六相机历史和结构化导航学习共享驾驶表征；训练预测未来视觉、深度和语义，车端只运行 TrajLoop 轨迹路径。"
-original:
-  - ../../sources/papers/eponax_technical_report.md
+original: ../../sources/papers/eponax_technical_report.md
 sources:
   - ../../sources/papers/eponax_technical_report.md
   - ../../sources/sites/eponax-horizon-robotics.md
@@ -58,14 +57,15 @@ flowchart LR
     H["记录的位移与采样未来时间"] --> P
 ```
 
-## 评测结果与局限
+## 工程实践
 
-| 场景 | 报告结果 | 读法 |
-|---|---|---|
-| NAVSIM v1 navtest | 91.9 PDMS 监督微调，92.5 Flow-GRPO | 每场景评测一条提交轨迹 |
-| NAVSIM v2 navtest / navhard | 91.8 EPDMS（GRPO） / 48.3 合分 | navhard 是带响应交通的两阶段伪闭环，不能与 v1 或实车混算 |
-| nuScenes / Bench2Drive | 平均位移误差 0.85 / 1.18 m，平均碰撞率 0.05% / 1.33% | NAVSIM 训练后跨域直测，按 1/2/3 s 汇总，不是全路线闭环通关率 |
-| 上海实车 | 四条路线每条三圈，约 240 km；全量 64 次介入，其中安全相关 12 次（合计约 5 次/100 km），导航遵循约 98% | 其余多为信号灯与导航规则相关；R1 安全相关达 10.3 次/100 km，不能把 3–5 当全路线上限 |
+可以按记录分开规划器预算、输入时间同步、车端控制跟踪与安全监督；模型输出轨迹不是直接的转向和制动命令。
+
+**源码运行时序图：不适用。** 截至 2026-11-28，官方 Hugging Face 按钮只回页首，未见可核实的代码、权重、训练数据下载或部署入口。本文所绘是报告流程而非实际调用栈。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 与其他工作对比
 
@@ -79,11 +79,14 @@ flowchart LR
 - R1 单圈全层读出与末层读出为 9 对 76 次干预，但不同圈交通会变化；它提示值得做配对测试，不等于普适因果增益。
 - 做预算时先明确未来辅助头只在训练使用，不应把其开销加到部署路径，亦不能把内部轨迹回环当成在线视频推演。
 
-## 工程实践
+## 评测结果与局限
 
-可以按记录分开规划器预算、输入时间同步、车端控制跟踪与安全监督；模型输出轨迹不是直接的转向和制动命令。
-
-**源码运行时序图：不适用。** 截至 2026-11-28，官方 Hugging Face 按钮只回页首，未见可核实的代码、权重、训练数据下载或部署入口。本文所绘是报告流程而非实际调用栈。
+| 场景 | 报告结果 | 读法 |
+|---|---|---|
+| NAVSIM v1 navtest | 91.9 PDMS 监督微调，92.5 Flow-GRPO | 每场景评测一条提交轨迹 |
+| NAVSIM v2 navtest / navhard | 91.8 EPDMS（GRPO） / 48.3 合分 | navhard 是带响应交通的两阶段伪闭环，不能与 v1 或实车混算 |
+| nuScenes / Bench2Drive | 平均位移误差 0.85 / 1.18 m，平均碰撞率 0.05% / 1.33% | NAVSIM 训练后跨域直测，按 1/2/3 s 汇总，不是全路线闭环通关率 |
+| 上海实车 | 四条路线每条三圈，约 240 km；全量 64 次介入，其中安全相关 12 次（合计约 5 次/100 km），导航遵循约 98% | 其余多为信号灯与导航规则相关；R1 安全相关达 10.3 次/100 km，不能把 3–5 当全路线上限 |
 
 ## 关联页面
 

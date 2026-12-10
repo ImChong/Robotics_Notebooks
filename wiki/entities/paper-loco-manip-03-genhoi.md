@@ -1,21 +1,35 @@
 ---
 type: entity
-tags: [paper, loco-manipulation, loco-manip-survey, loco-manip-contact-survey, generative-data, generated-video, contact-aware-planning, zero-shot, unitree-g1, hkust-gz, ustc, nus, hku]
+tags:
+  - paper
+  - loco-manipulation
+  - loco-manip-survey
+  - loco-manip-contact-survey
+  - generative-data
+  - generated-video
+  - contact-aware-planning
+  - zero-shot
+  - unitree-g1
+  - hkust-gz
+  - ustc
+  - nus
+  - hku
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2606.12995"
 venue: "arXiv 2026"
+summary: "GenHOI（arXiv:2606.12995）用生成视频作为零样本 HOI 动作先验：从机器人观测重建 real-to-sim 首帧，用 Seedance 2.0 生成 5 s 交互视频，抽取接触关键帧/手物接触区域并做几何优化；四类物体平均成功率 76.7%，平均手-接触点误差 0.22 m。"
+original: ../../sources/papers/loco_manip_survey_03_genhoi.md
+sources:
+  - ../../sources/papers/loco_manip_survey_03_genhoi.md
+  - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_8_papers_survey.md
+  - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
 related:
   - ../overview/loco-manip-8-papers-technology-map.md
   - ../overview/loco-manip-category-02-synthetic-data.md
   - ../overview/loco-manip-contact-category-03-generative-data.md
   - ../tasks/loco-manipulation.md
   - ./paper-synthetic-video-humanoid-tasks.md
-sources:
-  - ../../sources/papers/loco_manip_survey_03_genhoi.md
-  - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_8_papers_survey.md
-  - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
-summary: "GenHOI（arXiv:2606.12995）用生成视频作为零样本 HOI 动作先验：从机器人观测重建 real-to-sim 首帧，用 Seedance 2.0 生成 5 s 交互视频，抽取接触关键帧/手物接触区域并做几何优化；四类物体平均成功率 76.7%，平均手-接触点误差 0.22 m。"
 ---
 
 # GenHOI
@@ -75,6 +89,16 @@ GenHOI 先根据 onboard RGB-D 估计对象 6D pose（FoundationPose 或 AprilTa
 
 优化后的轨迹由通用 humanoid tracking controller 执行：下肢跟 global root trajectory，上身跟 waist/arm joint trajectory。真机平台为 Unitree G1，传感含 Mid360 LiDAR 与 Intel RealSense D435i，计算工作站为 i9 + RTX 4080。
 
+## 工程实践（含开源状态）
+
+| 项 | 结论 |
+|----|------|
+| 项目页 | <https://genhoi-humanoid.github.io/> |
+| 代码 | 未列出官方代码仓库 |
+| 依赖资产 | 物体 mesh、MuJoCo 场景、Seedance 2.0、Depth Anything、VitPose、GMR、tracking controller |
+| 真机 | Unitree G1 + Mid360 LiDAR + RealSense D435i |
+| 主要风险 | 生成视频质量、接触关键帧检测、低层 tracking 误差 |
+
 ## 关键实验数字
 
 | 指标 | 结果 |
@@ -86,20 +110,6 @@ GenHOI 先根据 onboard RGB-D 估计对象 6D pose（FoundationPose 或 AprilTa
 | OOD 距离 | Ours 在 -1.0/+1.5 m 相对偏移仍 **8/10**；ExoActor 全 0/10 |
 | VLM 关键帧 | Doubao-Seed-2.0 **95.0%**；GPT-5.5 **96.7%** |
 | 失败分析 | 50 次 box-grasping 中 **34/50** 全流程成功 |
-
-## 源码运行时序图
-
-**不适用**：项目页 <https://genhoi-humanoid.github.io/> 和 arXiv 页面未列出官方 GitHub/可运行代码链接。截至 2026-07-22 仅确认项目展示与论文。
-
-## 工程实践（含开源状态）
-
-| 项 | 结论 |
-|----|------|
-| 项目页 | <https://genhoi-humanoid.github.io/> |
-| 代码 | 未列出官方代码仓库 |
-| 依赖资产 | 物体 mesh、MuJoCo 场景、Seedance 2.0、Depth Anything、VitPose、GMR、tracking controller |
-| 真机 | Unitree G1 + Mid360 LiDAR + RealSense D435i |
-| 主要风险 | 生成视频质量、接触关键帧检测、低层 tracking 误差 |
 
 ## 结论
 

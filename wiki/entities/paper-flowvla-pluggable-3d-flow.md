@@ -1,28 +1,24 @@
 ---
 type: entity
 project_id: flowvla-pluggable-3d-flow
-tags:
-  - paper
-  - vla
-  - 3d-flow
-  - auxiliary-supervision
-  - manipulation
+tags: [paper, vla, 3d-flow, auxiliary-supervision, manipulation]
 status: complete
-updated: 2026-10-14
+updated: 2026-12-10
 arxiv: "2610.16160"
-project: https://mmai-laboratory.github.io/flowvla/
-code: https://github.com/MMAI-Laboratory/flowvla
-related:
-  - ../methods/vla.md
-  - ../tasks/manipulation.md
-  - ../concepts/world-action-models.md
-  - ../overview/embodied-station-2026-10-14-41-papers-technology-map.md
+project: "https://mmai-laboratory.github.io/flowvla/"
+code: "https://github.com/MMAI-Laboratory/flowvla"
+summary: "FlowVLA（arXiv:2610.16160）：只在训练时加入点级与末端执行器级三维流监督，让二维 VLA 对齐场景运动与控制信号；推理移除辅助头。"
+original: ../../sources/papers/flowvla_pluggable_3d_flow_arxiv_2610_16160.md
 sources:
   - ../../sources/papers/flowvla_pluggable_3d_flow_arxiv_2610_16160.md
   - ../../sources/repos/flowvla_pluggable_3d_flow.md
   - ../../sources/sites/flowvla-pluggable-3d-flow.md
   - ../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md
-summary: "FlowVLA（arXiv:2610.16160）：只在训练时加入点级与末端执行器级三维流监督，让二维 VLA 对齐场景运动与控制信号；推理移除辅助头。"
+related:
+  - ../methods/vla.md
+  - ../tasks/manipulation.md
+  - ../concepts/world-action-models.md
+  - ../overview/embodied-station-2026-10-14-41-papers-technology-map.md
 ---
 
 # FlowVLA（arXiv:2610.16160）
@@ -56,26 +52,9 @@ summary: "FlowVLA（arXiv:2610.16160）：只在训练时加入点级与末端�
 | **要点** | 可插拔 3D flow 头；监督来自点流与 EE 流；推理与原 VLA 等价。 |
 | **文内指标** | 以原文为准。 |
 
-## 源码运行时序图
+## 工程实践
 
-以下为按仓库入口（`MMAI-Laboratory/flowvla`）推断的通用运行链路；入库日仅核实仓库可达，未逐文件阅读，具体脚本名以 README 为准。
-
-```mermaid
-sequenceDiagram
-  participant U as 用户
-  participant R as MMAI-Laboratory/flowvla
-  participant E as 环境 / 数据
-  participant M as 模型 / 策略
-  U->>R: clone + 安装依赖（README）
-  U->>E: 准备基准 / 数据集或真机接口
-  U->>R: 训练或加载预训练权重
-  R->>M: 构建 FlowVLA 模型
-  U->>R: 运行评测脚本
-  R->>E: 重置环境、取观测
-  E-->>M: 观测
-  M-->>E: 动作 / 预测
-  R-->>U: 指标与日志
-```
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 实验与评测
 
@@ -94,6 +73,10 @@ sequenceDiagram
 2. 核心机制：可插拔 3D flow 头；监督来自点流与 EE 流；推理与原 VLA 等价。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [vla](../methods/vla.md)
@@ -106,6 +89,8 @@ sequenceDiagram
 - [flowvla_pluggable_3d_flow_arxiv_2610_16160.md](../../sources/papers/flowvla_pluggable_3d_flow_arxiv_2610_16160.md)
 - [wechat_embodied_station_41_papers_streamingwam_2026-10-14.md](../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md)
 - [arXiv:2610.16160](https://arxiv.org/abs/2610.16160)
+- [flowvla_pluggable_3d_flow](../../sources/repos/flowvla_pluggable_3d_flow.md)
+- [flowvla-pluggable-3d-flow](../../sources/sites/flowvla-pluggable-3d-flow.md)
 
 ## 推荐继续阅读
 

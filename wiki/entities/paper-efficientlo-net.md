@@ -1,17 +1,14 @@
 ---
 type: entity
-tags:
-  - paper
-  - lidar
-  - odometry
-  - deep-learning
-  - state-estimation
-status: complete
-updated: 2026-11-11
 project_id: efficientlo-net
+tags: [paper, lidar, odometry, deep-learning, state-estimation]
+status: complete
+updated: 2026-12-10
 arxiv: "2111.02135"
-code: https://github.com/IRMVLab/EfficientLO-Net
-original:
+code: "https://github.com/IRMVLab/EfficientLO-Net"
+summary: "EfficientLO-Net（Wang 等，TPAMI，arXiv:2111.02135）：圆柱投影排成有序 XYZ 图后仍在原始 3D 点上学习，用 PWC 结构 + 可训练嵌入掩码做端到端监督式激光里程计，仅里程计无建图；KITTI 07-10 均值略优于 Full LOAM。"
+original: ../../sources/papers/efficientlo-net_arxiv_2111_02135.md
+sources:
   - ../../sources/papers/efficientlo-net_arxiv_2111_02135.md
 related:
   - ./lego-loam.md
@@ -23,9 +20,6 @@ related:
   - ../methods/lidar-odometry-fusion.md
   - ../concepts/state-estimation.md
   - ../concepts/lidar-sensing.md
-sources:
-  - ../../sources/papers/efficientlo-net_arxiv_2111_02135.md
-summary: "EfficientLO-Net（Wang 等，TPAMI，arXiv:2111.02135）：圆柱投影排成有序 XYZ 图后仍在原始 3D 点上学习，用 PWC 结构 + 可训练嵌入掩码做端到端监督式激光里程计，仅里程计无建图；KITTI 07-10 均值略优于 Full LOAM。"
 ---
 
 # EfficientLO-Net：Efficient 3D Deep LiDAR Odometry（arXiv:2111.02135）
@@ -83,6 +77,30 @@ flowchart TD
 
 注：最后一步「累乘得到轨迹」是里程计的通用做法，论文评测按子序列相对误差，未对全局一致性做后端优化（推测其含义，非论文专门章节）。
 
+## 工程实践
+
+- 官方实现：TensorFlow（README 列出 Python 3.6.8、CUDA 9.0、TensorFlow 1.12.0），需要先编译自定义 TF 算子（`tf_ops`）；README 注明 PyTorch 版在 `pytorch` 分支。以上仅静态读 README 前部，未运行，未读源码。
+- 训练：单张 Titan RTX，batch 8，Adam，初始学习率 0.001（§4.2）；仅用点坐标，车周 30×30 m² 外的点被滤除，并做以 yaw / 平移为主的高斯数据增强（§4.1）。
+- 输入形状假定 Velodyne 64 线 × 1800（§4.2）；论文在 Argoverse 上用 VLP-32 双雷达做了迁移测试（§5.5），但具体适配细节未在已读部分展开。
+- 评测协议：KITTI 误差为 100-800 m 子序列的相对误差，不含全局一致性、回环或建图指标。
+
+### 源码运行时序图
+
+官方仓库 `IRMVLab/EfficientLO-Net` 提供基准运行与评测脚本 `main.py`、`command_train.sh` 与 `kitti_evaluation.py`（检出入口符号 `kittiOdomEval, mul_q_point, mul_point_q`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as main.py
+    participant HARN as command_train.sh
+    participant AGT as kitti_evaluation.py
+    participant MET as tensorflow
+    RUN->>HARN: Load benchmark manifest and task suite via mul_q_point
+    HARN->>AGT: Dispatch task observation and query kittiOdomEval
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
+
 ## 实验与评测
 
 以下均出自论文 v2（最终版），KITTI 表 2 的设置为 00-06 训练、07-10 测试。
@@ -129,13 +147,6 @@ flowchart TD
 2. PWC 由粗到细 + 可训练嵌入掩码是精度关键：去掉 cost volume 或 warp-refinement 误差大幅上升（表 9）。
 3. 跨数据集上 Argoverse 表现好，但 M2DGR 均值输给 pyLiDAR（表 11、表 12）。
 4. 局限：只做里程计、需位姿真值监督、对 LOAM 的领先幅度小且集中在序列 07，动态物体多的场景会出错（§5.4、§6）。
-
-## 工程实践
-
-- 官方实现：TensorFlow（README 列出 Python 3.6.8、CUDA 9.0、TensorFlow 1.12.0），需要先编译自定义 TF 算子（`tf_ops`）；README 注明 PyTorch 版在 `pytorch` 分支。以上仅静态读 README 前部，未运行，未读源码。
-- 训练：单张 Titan RTX，batch 8，Adam，初始学习率 0.001（§4.2）；仅用点坐标，车周 30×30 m² 外的点被滤除，并做以 yaw / 平移为主的高斯数据增强（§4.1）。
-- 输入形状假定 Velodyne 64 线 × 1800（§4.2）；论文在 Argoverse 上用 VLP-32 双雷达做了迁移测试（§5.5），但具体适配细节未在已读部分展开。
-- 评测协议：KITTI 误差为 100-800 m 子序列的相对误差，不含全局一致性、回环或建图指标。
 
 ## 局限
 

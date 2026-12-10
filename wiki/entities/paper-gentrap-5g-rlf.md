@@ -1,20 +1,19 @@
 ---
 type: entity
+project_id: gentrap-5g-rlf
 tags: [paper, time-series, forecasting, transformer]
 status: complete
-project_id: gentrap-5g-rlf
-doi: "10.1109/TMLCN.2025.3575368"
+updated: 2026-12-10
 arxiv: "2407.05197"
-updated: 2026-12-07
 summary: "将链路 KPI 与附近气象站组合，按候选站聚合时间特征，并预测次日链路故障。"
-original:
-  - ../../sources/papers/gentrap-5g-rlf.md
+original: ../../sources/papers/gentrap-5g-rlf.md
 sources:
   - ../../sources/papers/gentrap-5g-rlf.md
 related:
   - ../methods/spatiotemporal-graph-forecasting.md
   - ../queries/spatiotemporal-graph-forecasting-selection.md
   - ../methods/robot-sensor-integration.md
+doi: 10.1109/TMLCN.2025.3575368
 ---
 
 # GenTrap：基于 GNN–Transformer 的 5G 无线链路故障预测（A Generalized GNN-Transformer-Based Radio Link Failure Prediction Framework in 5G RAN）
@@ -31,7 +30,6 @@ Kazi Hasan、Khaleda Papry、Thomas Trappenberg、Israat Haque；IEEE Transactio
 |---|---|---|
 | GNN | Graph Neural Network | 用图表示变量或实体间的联系 |
 | Transformer | Transformer | 用注意力对时序或上下文编码 |
-
 
 ## 为什么重要
 
@@ -55,17 +53,21 @@ flowchart LR
 
 需区分节点迁移与同拓扑上更多数据；用类别稀有度、阈值和单位时间误报解释 F1。
 
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 评测与对比
 
 Turkcell 城市与乡村约 260 万 KPI 点。定稿最佳 F1 分别为乡村 0.93、城市 0.79；预印本表 III 在部分链路训练／整个乡村拓扑评测的设定下，平均 F1 0.70，对照 LSTM+ 为 0.63，属不同实验。
 
-## 局限与风险
-
-最佳划分不代表所有线路，也不等于换运营商或完全隔离的新站点验证。原论文所列代码入口本次 HTTP 410，未核实可执行实现。
-
 ## 结论
 
 将链路 KPI 与附近气象站组合，按候选站聚合时间特征，并预测次日链路故障。 实验结论只适用于上面列出的数据和评估条件。
+
+## 局限与风险
+
+最佳划分不代表所有线路，也不等于换运营商或完全隔离的新站点验证。原论文所列代码入口本次 HTTP 410，未核实可执行实现。
 
 ## 关联页面
 

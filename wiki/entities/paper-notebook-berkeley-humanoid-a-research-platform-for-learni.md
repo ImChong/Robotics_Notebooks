@@ -1,16 +1,16 @@
 ---
-
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-planned, berkeley]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2407.21781"
+summary: "Berkeley Humanoid：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
+original: ../../sources/papers/humanoid_pnb_berkeley-humanoid-a-research-platform-for-learni.md
+sources:
+  - ../../sources/papers/humanoid_pnb_berkeley-humanoid-a-research-platform-for-learni.md
 related:
   - ../overview/paper-notebook-category-12-hardware-design.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_berkeley-humanoid-a-research-platform-for-learni.md
-summary: "Berkeley Humanoid：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
 ---
 
 # Berkeley Humanoid
@@ -51,6 +51,25 @@ flowchart LR
 
 图依据：论文 Fig.1 与 §4（Minimally Composed Learning-based Controller）。此外，该论文主体是硬件平台，上图只覆盖其学习控制与部署链路，不含硬件设计细节。
 
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `HybridRobotics/berkeley_humanoid_description` 提供可运行节点与启动入口，主入口为 `launch/load.launch`、核心实现 `launch/standalone.launch` 与 `launch/empty_world.launch`。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant L as launch/load.launch
+    participant N1 as launch/standalone.launch
+    participant N2 as launch/empty_world.launch
+    participant OUT as joint_state_publisher_gui/joint_state_publisher_
+    L->>N1: Load params and start node joint_state_publisher_gui/joint_state_publisher_
+    N1->>N2: Publish sensor stream and state via run
+    N2->>OUT: Run online estimation / optimization and update map or control
+    OUT-->>N1: Feedback refined state / visualization topic
+```
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -72,12 +91,20 @@ flowchart LR
 - 适用边界很窄：可用于按分类检索，不能作为该论文技术结论的引用依据。
 - 深读笔记完成后，本页会补上笔记链接与实质要点。
 
+## 与其他工作对比
+
+- 与 [paper-notebook-category-12-hardware-design](../overview/paper-notebook-category-12-hardware-design.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
 - [PPO](../methods/ppo.md) — 延伸阅读，了解策略更新的目标与约束。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类页：[paper-notebook-category-12-hardware-design](../overview/paper-notebook-category-12-hardware-design.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

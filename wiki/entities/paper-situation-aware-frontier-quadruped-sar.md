@@ -2,19 +2,20 @@
 type: entity
 tags: [paper, quadruped, search-and-rescue, exploration, ros2, unitree-go2, utec]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2608.02571"
-code: https://github.com/ricardoGrando/go2_rescue_eval
+code: "https://github.com/ricardoGrando/go2_rescue_eval"
+summary: "Situation-aware Frontier（arXiv:2608.02571，UTEC）：Go2 室内搜救在 frontier 排序中加入救援相关性等五项；复杂 clutter 下 20/20 完成、受害者回收 2.00。评测包 go2_rescue_eval 已开源。"
+original: ../../sources/papers/situation_aware_frontier_arxiv_2608_02571.md
+sources:
+  - ../../sources/papers/situation_aware_frontier_arxiv_2608_02571.md
+  - ../../sources/repos/go2-rescue-eval.md
+  - ../../sources/blogs/wechat_embodied_station_ego2robot_mango_grasp_2026-08-11.md
 related:
   - ./autonomy-stack-go2.md
   - ./unitree.md
   - ./unitree-ros2.md
   - ../concepts/terrain-adaptation.md
-sources:
-  - ../../sources/papers/situation_aware_frontier_arxiv_2608_02571.md
-  - ../../sources/repos/go2-rescue-eval.md
-  - ../../sources/blogs/wechat_embodied_station_ego2robot_mango_grasp_2026-08-11.md
-summary: "Situation-aware Frontier（arXiv:2608.02571，UTEC）：Go2 室内搜救在 frontier 排序中加入救援相关性等五项；复杂 clutter 下 20/20 完成、受害者回收 2.00。评测包 go2_rescue_eval 已开源。"
 ---
 
 # Situation-aware Frontier：四足搜救的局势感知前沿排序
@@ -41,14 +42,6 @@ summary: "Situation-aware Frontier（arXiv:2608.02571，UTEC）：Go2 室内搜�
 - 四足能进轮式进不去的 clutter，但错误的 frontier 选择代价更大。
 - 开源评测包把方法差隔离在打分层：局部控制器四方法共用。
 
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 乌拉圭技术大学（UTEC） |
-| **栈** | ROS 2 + Gazebo + 已有 `unitree_go2_ros2` |
-| **开源** | **已开源**（依赖本机 Go2 仿真栈） |
-
 ## 核心原理
 
 ### 方法栈
@@ -72,33 +65,6 @@ flowchart LR
   vic --> score
 ```
 
-## 源码运行时序图
-
-官方评测包 [ricardoGrando/go2_rescue_eval](https://github.com/ricardoGrando/go2_rescue_eval)（归档见 [sources/repos/go2-rescue-eval.md](../../sources/repos/go2-rescue-eval.md)）：
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Dev as 开发者
-    participant WS as ros2_ws<br/>unitree_go2_ros2 + go2_rescue_eval
-    participant Launch as trial.launch.py
-    participant MC as mission_controller
-    participant Gz as Gazebo Go2
-    participant Batch as run_batch_eval
-    Dev->>WS: colcon build --packages-select go2_rescue_eval
-    Dev->>Launch: world / scenario / method / seed
-    Launch->>Gz: 单机仿真 + 红色圆柱受害者
-    Launch->>MC: 订阅地图与位姿
-    MC->>MC: 聚类 frontier 并算 J(f)
-    MC->>Gz: 目标点 + 障碍调速 / 脱困
-    Gz-->>MC: 占用更新与视觉线索
-    Dev->>Batch: 多场景 × 多种子
-    Batch-->>Dev: 完成率 / 回收 / 时间汇总
-```
-
-- **最短复现：** 先有可编译的 Go2 仿真栈 → `colcon build` → `ros2 launch go2_rescue_eval trial.launch.py method:=full_sa`。
-- **论文对照：** `nearest_frontier` / `info_gain` / `risk_aware` / `full_sa`；消融把对应权重置零。
-
 ## 工程实践
 
 | 项 | 建议 |
@@ -107,6 +73,14 @@ sequenceDiagram
 | 简单房间 | 先跑 info_gain；S1 上它完成率更高 |
 | 受害者感知 | 仓库用红色圆柱代理；真机必须换成真实检测，不能直接搬完成率 |
 | 公平对比 | 不要改局部控制器，只改 `method` |
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 乌拉圭技术大学（UTEC） |
+| **栈** | ROS 2 + Gazebo + 已有 `unitree_go2_ros2` |
+| **开源** | **已开源**（依赖本机 Go2 仿真栈） |
 
 ## 实验与评测
 

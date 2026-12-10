@@ -1,17 +1,14 @@
 ---
 type: entity
 project_id: embodiedintentbench
-tags:
-  - paper
-  - benchmark
-  - evaluation
-  - uav
-  - edge-computing
+tags: [paper, benchmark, evaluation, uav, edge-computing]
 status: complete
-updated: 2026-11-10
+updated: 2026-12-10
 arxiv: "2611.10498"
-code: https://github.com/rajatbh21/EmbodiedIntentBench-artifact
-original:
+code: "https://github.com/rajatbh21/EmbodiedIntentBench-artifact"
+summary: "EmbodiedIntentBench（arXiv:2611.10498）：把覆盖、时限、证据与电量写成任务合同，在固定 UAV 轨迹回放中让计算延迟真实挤掉后续观测，按任务整体完成度评测运行时策略；Depot 上召回最高的配置只完成 1/16，较低召回配置完成 14/16。"
+original: ../../sources/papers/embodiedintentbench_arxiv_2611_10498.md
+sources:
   - ../../sources/papers/embodiedintentbench_arxiv_2611_10498.md
 related:
   - ../concepts/edge-cloud-robotics.md
@@ -21,9 +18,6 @@ related:
   - ./paper-libero-dynamic.md
   - ./gazebo-sim.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
-sources:
-  - ../../sources/papers/embodiedintentbench_arxiv_2611_10498.md
-summary: "EmbodiedIntentBench（arXiv:2611.10498）：把覆盖、时限、证据与电量写成任务合同，在固定 UAV 轨迹回放中让计算延迟真实挤掉后续观测，按任务整体完成度评测运行时策略；Depot 上召回最高的配置只完成 1/16，较低召回配置完成 14/16。"
 ---
 
 # EmbodiedIntentBench（arXiv:2611.10498）
@@ -82,6 +76,31 @@ flowchart LR
 | **成功判据** | 合同全部要求的合取（式 7）；另记覆盖、确认、重复 / 错误汇报、超时请求等诊断量（§2.5） |
 | **回放** | 预先算好的预测库只对被选动作开放；CPU 即可回放，不需再跑神经网络或仿真（§3.1） |
 
+## 工程实践
+
+- **复现入口：** 仓库 README 称 Linux、Python 3.11+，`python tools/artifact.py verify / smoke / full`，不需 GPU、模型下载或仿真器；完整运行此前约 27 分钟（4 进程）。（仅读 README，本页未运行。）
+- **能复现什么：** artifact 只含动态 Lake 研究、Jetson 与意图驱动分析；多阶段 Lake / Depot 的录制与预测库待论文接收后发布（脚注 1、附录 A）。因此表 3 与图 4 的核心数字（Depot 1/16 vs 14/16）**目前无法由公开 artifact 复跑**；论文称仅提供 Depot 的数值 case 与帧提取用于核验（附录 A.1）。
+- **Jetson 剖面（A.5）：** AGX Orin、MODE_15W、JetPack 6.1、FP32；每个模型处理 24 帧、热身 5 次；本地回放延迟取经验 95 分位；功率为监测导轨之和，乘以延迟得到估计能耗，「不是直接测得的单次调用能量」。24 帧抽样中 GPU 上 Mask R-CNN 与存储掩码精确一致 21/24（平均 IoU 0.9997）。
+- **意图驱动停止规则（A.6）：** 每阶段内，已完成汇报的不同运行时标签数达到合同要求人数后跳过后续感知；标签不一定对应不同的人。上机实验是帧同步推理、非推理阶段为仿真、停止规则**未在设备上在线执行**，任务结果用存储预测离线打分。能耗 109.1→74.4 J（推理期间，确认合同）与 107.9→84.6 J（严格合同）；整段 323.7→298.9 J 与 323.8→305.3 J。
+- **扩展接口（表 1）：** 合同、工作负载、感知配置、运行时策略、执行后端、证据与评估六类组件可替换；分割推理（split inference）需自行实现阶段与代价（§3.2）。
+
+### 源码运行时序图
+
+官方仓库 `rajatbh21/EmbodiedIntentBench-artifact` 提供基准运行与评测脚本 `experiments/mission_joint_constraints_launch.py`、`experiments/real_segmentation_pilot/run_inference.py` 与 `experiments/mission_policy_selection/train.py`（检出入口符号 `ConfigRunResult, launch, attach_counts`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as experiments/mission_joint_constraints_launch.py
+    participant HARN as experiments/real_segmentation_pilot/run_inferenc
+    participant AGT as experiments/mission_policy_selection/train.py
+    participant MET as experiments
+    RUN->>HARN: Load benchmark manifest and task suite via launch
+    HARN->>AGT: Dispatch task observation and query ConfigRunResult
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
+
 ## 实验与评测
 
 ### 实验设计（§4）
@@ -121,14 +140,6 @@ flowchart LR
 2. 手写自适应策略在多阶段研究中不如最好的固定配置（Depot 2–7/16 vs 14/16），仅在动态紧迫度研究中小幅领先（25/48 vs 24/48）。
 3. 因果消融显示 no-skip 回放会把策略排序反转（41/72 vs 38/72 → 45/72 vs 48/72），说明必须按因果阻塞执行评测。
 4. 轨迹固定、延迟与能耗多为建模假设，且多阶段 artifact 未公开，核心 Depot 数字暂不可复跑。
-
-## 工程实践
-
-- **复现入口：** 仓库 README 称 Linux、Python 3.11+，`python tools/artifact.py verify / smoke / full`，不需 GPU、模型下载或仿真器；完整运行此前约 27 分钟（4 进程）。（仅读 README，本页未运行。）
-- **能复现什么：** artifact 只含动态 Lake 研究、Jetson 与意图驱动分析；多阶段 Lake / Depot 的录制与预测库待论文接收后发布（脚注 1、附录 A）。因此表 3 与图 4 的核心数字（Depot 1/16 vs 14/16）**目前无法由公开 artifact 复跑**；论文称仅提供 Depot 的数值 case 与帧提取用于核验（附录 A.1）。
-- **Jetson 剖面（A.5）：** AGX Orin、MODE_15W、JetPack 6.1、FP32；每个模型处理 24 帧、热身 5 次；本地回放延迟取经验 95 分位；功率为监测导轨之和，乘以延迟得到估计能耗，「不是直接测得的单次调用能量」。24 帧抽样中 GPU 上 Mask R-CNN 与存储掩码精确一致 21/24（平均 IoU 0.9997）。
-- **意图驱动停止规则（A.6）：** 每阶段内，已完成汇报的不同运行时标签数达到合同要求人数后跳过后续感知；标签不一定对应不同的人。上机实验是帧同步推理、非推理阶段为仿真、停止规则**未在设备上在线执行**，任务结果用存储预测离线打分。能耗 109.1→74.4 J（推理期间，确认合同）与 107.9→84.6 J（严格合同）；整段 323.7→298.9 J 与 323.8→305.3 J。
-- **扩展接口（表 1）：** 合同、工作负载、感知配置、运行时策略、执行后端、证据与评估六类组件可替换；分割推理（split inference）需自行实现阶段与代价（§3.2）。
 
 ## 局限
 

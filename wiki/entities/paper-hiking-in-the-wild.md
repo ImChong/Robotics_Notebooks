@@ -4,8 +4,17 @@ tags: [paper, humanoid, rl, motion-control, perceptive-locomotion, depth, parkou
 status: complete
 updated: 2026-12-10
 arxiv: "2601.07718"
-venue: arXiv
+venue: "arXiv"
 summary: "Hiking in the Wild（arXiv:2601.07718）单阶段 E2E 深度+本体 RL，用地形边缘与足端体积点软约束实现野外 2.5 m/s 感知跑酷，含 AMP-style 自然性项与开源栈。"
+original: ../../sources/papers/hiking_in_the_wild_arxiv_2601_07718.md
+sources:
+  - ../../sources/papers/hiking_in_the_wild_arxiv_2601_07718.md
+  - ../../sources/papers/humanoid_rl_stack_24_hiking_in_the_wild_a_scalable_perceptive_parkour.md
+  - ../../sources/papers/humanoid_rl_stack_42_catalog.md
+  - ../../sources/papers/humanoid_amp_survey_09_hiking_in_the_wild_a_scalable_perceptive_parkour.md
+  - ../../sources/papers/humanoid_amp_survey_19_catalog.md
+  - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_rl_motion_survey.md
+  - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_amp_motion_prior_survey.md
 related:
   - ../overview/humanoid-rl-motion-control-body-system-stack.md
   - ../overview/humanoid-amp-motion-prior-survey.md
@@ -17,15 +26,6 @@ related:
   - ./paper-cref.md
   - ./paper-wm-loco.md
   - ./paper-tactilestep.md
-sources:
-  - ../../sources/papers/hiking_in_the_wild_arxiv_2601_07718.md
-  - ../../sources/papers/humanoid_rl_stack_24_hiking_in_the_wild_a_scalable_perceptive_parkour.md
-  - ../../sources/papers/humanoid_rl_stack_42_catalog.md
-  - ../../sources/papers/humanoid_amp_survey_09_hiking_in_the_wild_a_scalable_perceptive_parkour.md
-  - ../../sources/papers/humanoid_amp_survey_19_catalog.md
-  - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_rl_motion_survey.md
-  - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_amp_motion_prior_survey.md
-original: ../../sources/papers/hiking_in_the_wild_arxiv_2601_07718.md
 ---
 
 # Hiking in the Wild：可扩展感知跑酷框架
@@ -109,6 +109,28 @@ flowchart TB
 | 速度 | 野外最高 **2.5 m/s** |
 | 开源 | 项目页代码与文档 |
 
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+### 源码运行时序图
+
+官方仓库 `project-instinct/InstinctLab` 提供可运行节点与启动入口，主入口为 `scripts/instinct_rl/train.py`、核心实现 `scripts/instinct_rl/cli_args.py` 与 `scripts/list_envs.py`（检出函数/符号 `add_instinct_rl_args, parse_instinct_rl_cfg, update_instinct_rl_cfg`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant L as scripts/instinct_rl/train.py
+    participant N1 as scripts/instinct_rl/cli_args.py
+    participant N2 as scripts/list_envs.py
+    participant OUT as joint_state_publisher_gui/joint_state_publisher_
+    L->>N1: Load params and start node joint_state_publisher_gui/joint_state_publisher_
+    N1->>N2: Publish sensor stream and state via add_instinct_rl_args
+    N2->>OUT: Run online estimation / optimization and update map or control
+    OUT-->>N1: Feedback refined state / visualization topic
+```
+
 ## 结论
 
 **Hiking in the Wild 主张感知跑酷不必分阶段：深度 E2E 与 AMP-style 自然性项可以并联进同一个单阶段策略；换来的是流程简化，代价是奖励项之间的配平成了系统关键路径。**
@@ -119,10 +141,15 @@ flowchart TB
 - 定位差异在任务口径：强调楼梯、沟壑、高台、坡地等 **边缘密集区的持续通过**，而不是单障碍特技；MoE 与深度历史等模块在 10 类地形消融中均有贡献。
 - 与 [MoRE #08](./paper-amp-survey-08-more.md) 对照：那边是 **两阶段 + gait command + 多判别器**，本页是 **单阶段 + 单一 AMP-style 项 + Flat Patch 命令生成**，二者不是简化关系。
 
-## 工程实践
+## 实验与评测
 
-- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
-- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+- **仿真 10 类地形：** 完整系统 vs 去 MoE / 去深度历史 / 去 pose-based 命令 / 去 AMP；每项消融降成功率。
+- **真机：** 2.5 m/s 野外穿越；无外部定位。
+- **双索引：** 42 篇栈 #24 + AMP 专题 #09。
+
+## 与其他工作对比
+
+- 与 [humanoid-rl-motion-control-body-system-stack](../overview/humanoid-rl-motion-control-body-system-stack.md)、[humanoid-amp-motion-prior-survey](../overview/humanoid-amp-motion-prior-survey.md)、[stair-obstacle-perceptive-locomotion](../tasks/stair-obstacle-perceptive-locomotion.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
 
 ## 常见误区与局限
 
@@ -131,17 +158,11 @@ flowchart TB
 3. **依赖 SLAM/建图：** **E2E 深度**，强调无定位漂移的轻量方案。
 4. **仅仿真跑酷：** 项目页有野外真机视频（楼梯、坡地、草地、离散障碍）。
 
-## 实验与评测
-
-- **仿真 10 类地形：** 完整系统 vs 去 MoE / 去深度历史 / 去 pose-based 命令 / 去 AMP；每项消融降成功率。
-- **真机：** 2.5 m/s 野外穿越；无外部定位。
-- **双索引：** 42 篇栈 #24 + AMP 专题 #09。
-
 ## 关联页面
 
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
 
-## 与其他页面的关系
+## 关联页面
 
 - 姊妹感知跑酷：[MoRE #08](./paper-amp-survey-08-more.md)、[Deep Whole-body Parkour](./paper-deep-whole-body-parkour.md)
 - 同族 MuJoCo、改未来监督：[ParkourFormer](./paper-parkourformer.md) — Instinct 九类课 + query 历史 / 未来两步 AMP；代码 Coming Soon
@@ -160,6 +181,7 @@ flowchart TB
 - [humanoid_amp_survey_19_catalog.md](../../sources/papers/humanoid_amp_survey_19_catalog.md)
 - [wechat_embodied_ai_lab_humanoid_rl_motion_survey.md](../../sources/blogs/wechat_embodied_ai_lab_humanoid_rl_motion_survey.md)
 - [wechat_embodied_ai_lab_humanoid_amp_motion_prior_survey.md](../../sources/blogs/wechat_embodied_ai_lab_humanoid_amp_motion_prior_survey.md)
+- [humanoid_rl_stack_42_catalog](../../sources/papers/humanoid_rl_stack_42_catalog.md)
 
 ## 推荐继续阅读
 

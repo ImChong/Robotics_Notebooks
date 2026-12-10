@@ -1,17 +1,17 @@
 ---
 type: entity
-tags:
-  - paper
-  - world-models
-  - model-based-rl
-  - latent-dynamics
-  - planning
-  - rssm
-  - google
-  - google-deepmind
+tags: [paper, world-models, model-based-rl, latent-dynamics, planning, rssm, google, google-deepmind]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "1811.04551"
+code: "https://github.com/google-research/planet"
+summary: "PlaNet（Hafner et al.，arXiv:1811.04551）：从像素学 RSSM 潜动态，latent overshooting + CEM 在线规划；纯模型基智能体，样本效率接近强 model-free。"
+original: ../../sources/papers/planet_latent_dynamics_arxiv_1811_04551.md
+sources:
+  - ../../sources/papers/planet_latent_dynamics_arxiv_1811_04551.md
+  - ../../sources/repos/google-research-planet.md
+  - ../../sources/sites/planetrl-github-io.md
+  - ../../sources/blogs/wechat_embodied_ai_lab_world_model_physics_fidelity.md
 related:
   - ../overview/world-model-physics-fidelity-outputs.md
   - ../methods/model-based-rl.md
@@ -22,13 +22,6 @@ related:
   - ./paper-td-mpc2.md
   - ./paper-unisim.md
   - ./paper-odeworld.md
-sources:
-  - ../../sources/papers/planet_latent_dynamics_arxiv_1811_04551.md
-  - ../../sources/repos/google-research-planet.md
-  - ../../sources/sites/planetrl-github-io.md
-  - ../../sources/blogs/wechat_embodied_ai_lab_world_model_physics_fidelity.md
-summary: "PlaNet（Hafner et al.，arXiv:1811.04551）：从像素学 RSSM 潜动态，latent overshooting + CEM 在线规划；纯模型基智能体，样本效率接近强 model-free。"
-code: https://github.com/google-research/planet
 ---
 
 # PlaNet（Learning Latent Dynamics for Planning from Pixels）
@@ -56,19 +49,6 @@ code: https://github.com/google-research/planet
 - **RSSM 祖型：** 确定性与随机分量并存的序列模型，直接被 Dreamer 系列继承并改为「想象中学策略」。
 - **样本效率叙事：** 相对强 model-free，用显著更少的环境交互接近终局性能。
 - **物理保真度坐标：** 仍属 [低维潜状态输出族](../overview/world-model-physics-fidelity-outputs.md)——规划看的是 latent 回报，不是可检视频帧。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 论文 | Learning Latent Dynamics for Planning from Pixels |
-| arXiv | [1811.04551](https://arxiv.org/abs/1811.04551) |
-| 会议 | ICML 2019 |
-| 作者 | Hafner, Lillicrap, Fischer, Villegas, Ha, Lee, Davidson |
-| 机构 | 谷歌（Google Brain）等 |
-| 规划 | 潜空间 CEM（MPC） |
-| 开源 | **已开源** · Apache-2.0 · 仓库 **archived** |
-| 项目页 | [planetrl.github.io](https://planetrl.github.io/) |
 
 ## 流程总览
 
@@ -124,33 +104,18 @@ flowchart LR
 | 消融开关 | README：`mean_only`、`model: ssm`、`planner_iterations: 0` 等 |
 | 选型 | 学 RSSM+规划读本页；要通配超参想象 RL 用 [DreamerV3](./paper-shenlan-wm-13-dreamerv3.md)；要隐式模型+现代 MPC 用 [TD-MPC2](./paper-td-mpc2.md)。 |
 
-## 源码运行时序图
+## 核心信息
 
-节点对齐 [`sources/repos/google-research-planet.md`](../../sources/repos/google-research-planet.md)。
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor U as 用户
-    participant TR as planet.scripts.train
-    participant BUF as 经验缓冲
-    participant RSSM as RSSM + overshooting
-    participant CEM as CEM planner
-    participant ENV as dm_control 任务
-    U->>TR: train --logdir --params tasks
-    loop 收集与学习
-        TR->>CEM: 当前信念状态
-        CEM->>RSSM: 候选动作序列 latent rollout
-        RSSM-->>CEM: 预测回报
-        CEM-->>ENV: 执行首动作
-        ENV-->>BUF: 图像 / 奖励转移
-        TR->>RSSM: 多步变分更新
-    end
-    TR-->>U: logdir 指标与视频摘要
-```
-
-- **最短复现路径：** 按 README 装齐 TF1 + dm_control → `cheetah_run` 冒烟 → 再对照论文消融参数。
-- **预期摩擦：** archived 依赖；现代 Python/MuJoCo 栈需自行打补丁。
+| 字段 | 内容 |
+|------|------|
+| 论文 | Learning Latent Dynamics for Planning from Pixels |
+| arXiv | [1811.04551](https://arxiv.org/abs/1811.04551) |
+| 会议 | ICML 2019 |
+| 作者 | Hafner, Lillicrap, Fischer, Villegas, Ha, Lee, Davidson |
+| 机构 | 谷歌（Google Brain）等 |
+| 规划 | 潜空间 CEM（MPC） |
+| 开源 | **已开源** · Apache-2.0 · 仓库 **archived** |
+| 项目页 | [planetrl.github.io](https://planetrl.github.io/) |
 
 ## 实验与评测
 
@@ -172,13 +137,6 @@ sequenceDiagram
 5. **保真度** — 规划成功不保证 latent 编码了真实接触物理。
 6. **谱系** — 上承 World Models 压缩思想，下启 Dreamer / TD-MPC。
 
-## 局限与风险
-
-- **归档栈：** 复现成本高。
-- **无策略网络主路径：** 规划算力与时域长度敏感。
-- **潜空间不可视：** 调试动力学错误难，需依赖回报与行为。
-- **域：** 仿真连续控制为主，非真机视频模拟器。
-
 ## 与其他工作对比
 
 | 对比轴 | PlaNet | [World Models](./paper-ha-schmidhuber-world-models.md) | [DreamerV3](./paper-shenlan-wm-13-dreamerv3.md) | [TD-MPC2](./paper-td-mpc2.md) |
@@ -186,6 +144,13 @@ sequenceDiagram
 | 决策 | CEM 规划 | 小 C 反应式（可梦中训） | 想象中 actor-critic | 隐式模型 + 局部轨迹优化 |
 | 模型 | RSSM | VAE+MDN-RNN | RSSM + 稳健化 | Decoder-free 隐式 WM |
 | 开源 | planet（archived） | 交互站+实验仓 | dreamerv3 MIT | tdmpc2 MIT + 权重集 |
+
+## 局限与风险
+
+- **归档栈：** 复现成本高。
+- **无策略网络主路径：** 规划算力与时域长度敏感。
+- **潜空间不可视：** 调试动力学错误难，需依赖回报与行为。
+- **域：** 仿真连续控制为主，非真机视频模拟器。
 
 ## 关联页面
 

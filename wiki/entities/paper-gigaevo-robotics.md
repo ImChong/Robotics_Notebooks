@@ -1,15 +1,14 @@
 ---
 type: entity
 project_id: gigaevo-robotics
-arxiv: "2612.02290"
-project: https://gigaevo-robotics.com/
-code: https://github.com/CognitiveAISystems/GigaEvo-Robotics
-status: complete
-updated: 2026-12-09
 tags: [paper, robot-use-agent, mobile-manipulation, sim2real, evolutionary-search]
+status: complete
+updated: 2026-12-10
+arxiv: "2612.02290"
+project: "https://gigaevo-robotics.com/"
+code: "https://github.com/CognitiveAISystems/GigaEvo-Robotics"
 summary: "用相同的场景比较父子控制程序，把保留下来的行为、失败洞见和技能整理到持久库，供下一轮或新任务使用。"
-original:
-  - ../../sources/papers/gigaevo_robotics_arxiv_2612_02290.md
+original: ../../sources/papers/gigaevo_robotics_arxiv_2612_02290.md
 sources:
   - ../../sources/papers/gigaevo_robotics_arxiv_2612_02290.md
 related:
@@ -52,6 +51,14 @@ flowchart LR
     E --> G["验证后冻结并单独评测"]
 ```
 
+## 工程实践
+
+建议先用不依赖感知模型服务的 PointMassReach 测试 profile。dry-run 应看到明确的全部检查通过标志，不能把退出码零当通过。使用成熟任务时把首次开发集、候选选择集、最终留出集和真实硬件适配分开保存；评审候选可按运行目录追溯 evaluations、mutations、storage 和 memory_bank，而非只拿最高分模型。
+
+### 源码运行时序图
+
+**不适用**：官方入口 https://github.com/CognitiveAISystems/GigaEvo-Robotics 经核查仅包含项目静态主页或占位说明，未提供可独立运行的训练/推理代码入口。
+
 ## 公开代码运行时序
 
 依据固定提交的启动器与配对判定实现。下图区分预检和实际提交，不代表本条目发起过作业。
@@ -81,14 +88,6 @@ sequenceDiagram
 - **桌面记忆任务：** MIKASA-Robo-VLA 首次冻结评测 **4,426/4,500（98.36%）**；RoboMME Original 总体 **99.63%**。更严的 RoboMME-Plus demo-only 为 **14.00%**（800 测试槽），三组不能互当同口径成绩。
 - **真实硬件：** Cobot Magic 果汁搬运 **9/10**，清理完整任务 **4/10**（单件为 13/20）；RoboChemist 的实机最好一条策略为适配后 **7/10**。SO-101 有成功片段，**96/96** 是留出仿真，未给真机汇总成功率。
 
-## 工程实践
-
-建议先用不依赖感知模型服务的 PointMassReach 测试 profile。dry-run 应看到明确的全部检查通过标志，不能把退出码零当通过。使用成熟任务时把首次开发集、候选选择集、最终留出集和真实硬件适配分开保存；评审候选可按运行目录追溯 evaluations、mutations、storage 和 memory_bank，而非只拿最高分模型。
-
-## 局限与风险
-
-开发期间允许对同一布局反复修复；库经验复用受场景、硬件接口、调用权限和技能依赖限制。外观、几何和任务变体仍可能导致显著回退。仓库主代码 MIT，第三方组件另计；多套任务仍依赖仿真资产、工作节点与可用的感知／规划服务，源码开放不等于各项结果已复现。
-
 ## 对比与选型
 
 论文把同配置父代与子代回放作为选择证据，避免把任务初始配置不同带来的差异当成策略改进。RoboMME Original 和 Plus 的记忆输入与难度不同，不能把两组分数直接当作单变量消融。
@@ -97,16 +96,20 @@ sequenceDiagram
 
 最有用的工程产物是带回放证据的控制程序谱系与可复用技能，而不是只留下最高得分。泛化结论应优先看冻结之后的留出分布及有明示适配成本的实机试验。
 
+## 局限与风险
+
+开发期间允许对同一布局反复修复；库经验复用受场景、硬件接口、调用权限和技能依赖限制。外观、几何和任务变体仍可能导致显著回退。仓库主代码 MIT，第三方组件另计；多套任务仍依赖仿真资产、工作节点与可用的感知／规划服务，源码开放不等于各项结果已复现。
+
 ## 关联页面
 
 - [智能体操作策略](../methods/agentic-manipulation-policies.md)
 - [仿真到真机工作流](../methods/sim2real-transfer-workflow.md)
 
-## 推荐继续阅读
-
-先看附录 F 的成对准入和知识复用记录，再并读附录 A 与 C 的冻结评测口径，最后用官方 launcher 和结果索引定位可审计产物。
-
 ## 参考来源
 
 - [原文和源码核对](../../sources/papers/gigaevo_robotics_arxiv_2612_02290.md)
 - [官方固定提交的 Launcher 指南](https://github.com/CognitiveAISystems/GigaEvo-Robotics/blob/a17e222944011e20b37cdd7582ddb680a3fd27e1/docs/guides/LAUNCHER.md)
+
+## 推荐继续阅读
+
+先看附录 F 的成对准入和知识复用记录，再并读附录 A 与 C 的冻结评测口径，最后用官方 launcher 和结果索引定位可审计产物。

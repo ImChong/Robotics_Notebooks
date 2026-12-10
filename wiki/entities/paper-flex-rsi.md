@@ -1,16 +1,15 @@
 ---
 type: entity
-tags:
-  - paper
-  - benchmark
-  - agent
-  - recursive-self-improvement
-  - embodied-ai
-status: complete
-updated: 2026-11-09
 project_id: flex-rsi
+tags: [paper, benchmark, agent, recursive-self-improvement, embodied-ai]
+status: complete
+updated: 2026-12-10
 arxiv: "2611.08946"
-code: https://github.com/flex-rsi/rsi-bench
+code: "https://github.com/flex-rsi/rsi-bench"
+summary: "Flex-RSI（arXiv:2611.08946）：固定预算下评测前沿智能体改进任务解与自身 harness 的基准，24 个视觉/机器人等任务、18 个模型，验证集筛选解、隐藏测试集计分，模型权重不变。"
+original: ../../sources/papers/flex-rsi_arxiv_2611_08946.md
+sources:
+  - ../../sources/papers/flex-rsi_arxiv_2611_08946.md
 related:
   - ../concepts/recursive-self-improvement.md
   - ../concepts/ai-auto-research.md
@@ -24,11 +23,6 @@ related:
   - ./robocasa.md
   - ./awesome-rsi.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
-sources:
-  - ../../sources/papers/flex-rsi_arxiv_2611_08946.md
-original:
-  - ../../sources/papers/flex-rsi_arxiv_2611_08946.md
-summary: "Flex-RSI（arXiv:2611.08946）：固定预算下评测前沿智能体改进任务解与自身 harness 的基准，24 个视觉/机器人等任务、18 个模型，验证集筛选解、隐藏测试集计分，模型权重不变。"
 ---
 
 # Flex-RSI（arXiv:2611.08946）
@@ -87,6 +81,31 @@ flowchart TD
 | 预算 | 墙钟时间、GPU 时数、token、美元、验证评测次数、轮数上限共同限制；各任务数值见 Table 10 |
 | 任务规模 | 24 任务六个领域；主结果仅含被至少 6 个模型评测的 20 个，另 4 个任务只有 2 个模型（§4.1、Table 12） |
 
+## 工程实践
+
+- 仓库提供 `rsib` 命令行：`rsib run new --task <task> --model <model> --mode full`，再 `rsib run start`，`rsib report` 汇总（仓库 README，仅静态阅读，未运行）。
+- 5 个任务的切分在 Hugging Face 数据集 `Flex-RSI/RSI-Dataset`，其余任务需自行 `rsib task prepare`（README）。
+- 提交结果进入排行榜的通道在 README 里写的是「将尽快开放」；是否已开放 **未核实**。
+- 评分依赖冻结的评审模型：创作类任务用 GLM-4.5V，Video Generation 用 T2V-CompBench 原评测器（附录 A.3）；评审偏差论文没有单独评估。
+- 机器人任务依赖 Isaac Sim / Isaac Lab、MuJoCo 等仿真与较大算力（Table 10 里 RoboDojo、RoboCasa 单任务 256 GPU 小时上限）。
+
+### 源码运行时序图
+
+官方仓库 `flex-rsi/rsi-bench` 提供基准运行与评测脚本 `tasks/libero-max-agent/environment/workspace/model_client.py`、`tasks/libero-pro-agent/environment/workspace/model_client.py` 与 `harness/core/gateway_client.py`（检出入口符号 `ModelCallError, GatewayError, Gateway`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as tasks/libero-max-agent/environment/workspace/mod
+    participant HARN as tasks/libero-pro-agent/environment/workspace/mod
+    participant AGT as harness/core/gateway_client.py
+    participant MET as PIL
+    RUN->>HARN: Load benchmark manifest and task suite via available
+    HARN->>AGT: Dispatch task observation and query ModelCallError
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
+
 ## 主要结果（均来自论文）
 
 | 结论 | 数据与出处 |
@@ -123,14 +142,6 @@ flowchart TD
 | [EmbodiedSWE](./paper-embodiedswe.md) | 其基准被收为 Flex-RSI 的 Embodied-SWE 任务，但该任务目前只有 2 个模型、不进主结果（Table 12） |
 | [LIBERO](./libero-benchmark.md) / [RoboCasa](./robocasa.md) | 作为任务环境被纳入（LIBERO-MAX/PRO 的 starter 直接执行冻结 X-VLA 动作块，附录 A.1）；Flex-RSI 总榜是跨模型相对排名，不能与这些基准的原榜单直接比 |
 
-## 工程实践
-
-- 仓库提供 `rsib` 命令行：`rsib run new --task <task> --model <model> --mode full`，再 `rsib run start`，`rsib report` 汇总（仓库 README，仅静态阅读，未运行）。
-- 5 个任务的切分在 Hugging Face 数据集 `Flex-RSI/RSI-Dataset`，其余任务需自行 `rsib task prepare`（README）。
-- 提交结果进入排行榜的通道在 README 里写的是「将尽快开放」；是否已开放 **未核实**。
-- 评分依赖冻结的评审模型：创作类任务用 GLM-4.5V，Video Generation 用 T2V-CompBench 原评测器（附录 A.3）；评审偏差论文没有单独评估。
-- 机器人任务依赖 Isaac Sim / Isaac Lab、MuJoCo 等仿真与较大算力（Table 10 里 RoboDojo、RoboCasa 单任务 256 GPU 小时上限）。
-
 ## 局限
 
 论文自己承认的：
@@ -148,6 +159,7 @@ flowchart TD
 - 我读了论文全部正文与附录，但没有读参考文献列表，也没看图像像素。
 
 ## 关联页面
+
 - [具身智能小站 11-09：29 篇论文阅读坐标](../overview/embodied-station-2026-11-09-29-papers-technology-map.md)
 
 - [递归自我改进（RSI）](../concepts/recursive-self-improvement.md)

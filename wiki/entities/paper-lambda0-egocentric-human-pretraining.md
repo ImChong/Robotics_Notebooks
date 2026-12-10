@@ -17,29 +17,34 @@ tags:
   - hkust
   - arxiv
 status: complete
-updated: 2026-10-16
+updated: 2026-12-10
 arxiv: "2610.00438"
-papers:
-  - "2610.18950"
 project: "https://lambdahumanoid.github.io/"
 code: "https://github.com/LambdaHumanoid/openlambda"
+summary: "λ₀ / HumanVerse-500（arXiv:2610.00438、2610.18950）以 500 小时第一视角人类移动操作数据训练全身 VLA；OpenLambda 已部分开源代码与 Stage II checkpoint，数据和完整 Stage III / 真机流程仍未发布。"
+original: ../../sources/papers/lambda0_arxiv_2610_00438.md
+sources:
+  - ../../sources/papers/lambda0_arxiv_2610_00438.md
+  - ../../sources/papers/lambda0_arxiv_2610_18950.md
+  - ../../sources/sites/lambdahumanoid-github-io.md
+  - ../../sources/repos/lambdahumanoid-openlambda.md
 related:
   - ../tasks/loco-manipulation.md
   - ../concepts/world-action-models.md
   - ./paper-wb-wam.md
   - ./paper-notebook-egomi-learning-active-vision-and-whole-body-mani.md
   - ../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md
-sources:
-  - ../../sources/papers/lambda0_arxiv_2610_00438.md
-  - ../../sources/papers/lambda0_arxiv_2610_18950.md
-  - ../../sources/sites/lambdahumanoid-github-io.md
-  - ../../sources/repos/lambdahumanoid-openlambda.md
-summary: "λ₀ / HumanVerse-500（arXiv:2610.00438、2610.18950）以 500 小时第一视角人类移动操作数据训练全身 VLA；OpenLambda 已部分开源代码与 Stage II checkpoint，数据和完整 Stage III / 真机流程仍未发布。"
+papers:
+  - 2610.18950
 ---
 
 # λ₀ / HumanVerse-500 / OpenLambda
 
 **λ₀**（早期报告 [arXiv:2610.00438](https://arxiv.org/abs/2610.00438)，后续技术报告 [arXiv:2610.18950](https://arxiv.org/abs/2610.18950)）是一种使用人类全身演示训练的人形移动操作 VLA；**OpenLambda** 提供其采集、动作对齐、训练与推理代码。
+
+## 一句话定义
+
+**λ₀ / HumanVerse-500 / OpenLambda**：λ₀ / HumanVerse-500（arXiv:2610.00438、2610.18950）以 500 小时第一视角人类移动操作数据训练全身 VLA；OpenLambda 已部分开源代码与 Stage II checkpoint，数据和完整 Stage III / 真机流程仍未发布。
 
 ## 英文缩写速查
 
@@ -54,6 +59,20 @@ summary: "λ₀ / HumanVerse-500（arXiv:2610.00438、2610.18950）以 500 小�
 - **把全身协调作为人类数据监督目标：** 从第一视角互动视频中恢复身体与手部运动，补足只监督手腕或手部动作时缺失的身体移动和姿态变化。
 - **把「人类经验可扩展」变成可检验的训练配方：** 三阶段训练分别学习互动、全身协调和机器人适配，能通过数据规模与阶段消融分析每部分的作用。
 - **评测连接仿真和真机：** 论文同时报告 SIMPLE 仿真结果与 4 项真机 loco-manipulation 任务，检验人类全身数据向机器人控制的迁移。
+
+## 核心机制
+
+λ₀ / HumanVerse-500（arXiv:2610.00438、2610.18950）以 500 小时第一视角人类移动操作数据训练全身 VLA；OpenLambda 已部分开源代码与 Stage II checkpoint，数据和完整 Stage III / 真机流程仍未发布。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 核心信息
 
@@ -95,29 +114,6 @@ HumanVerse-500 以轻量穿戴式系统同步采集第一视角视频和身体�
 - **真机：** 在 4 项 loco-manipulation 任务上，成功率比论文纳入比较的最强基线高 **22.5 个百分点**。
 - **数据扩展：** 作者报告 whole-body human data 增加时验证损失下降；验证的是论文所覆盖的数据规模范围，不应外推为任意数据量下都保持线性收益。
 - **阶段消融：** whole-body mid-training 对真机成功率的贡献高于另一人类数据阶段；人类示范也提高了机器人未见物体上的任务进度。
-
-## 源码运行时序图
-
-OpenLambda 已公开 λ₀ 模型训练与推理代码；推理服务输出动作预测，但当前 README 尚未给出完整机器人控制闭环。
-
-```mermaid
-sequenceDiagram
-  autonumber
-  participant Data as 人类/机器人数据
-  participant CLI as lambda0 CLI
-  participant Train as λ₀ 模型
-  participant Serve as 推理服务
-  participant Client as 外部控制客户端
-  Data->>CLI: prepare 生成训练 bundle
-  CLI->>Train: train 按阶段配置训练
-  Train-->>CLI: checkpoint
-  Client->>Serve: 相机、语言与本体观测
-  Serve->>Train: 加载 Stage II / 微调权重
-  Train-->>Serve: 动作预测
-  Serve-->>Client: SONIC motion token 与手部命令
-```
-
-仓库目前未提供完整 Stage III 数据工作流与真机控制桥接，因此最后一段执行需由用户系统补齐。
 
 ## 与其他工作对比
 

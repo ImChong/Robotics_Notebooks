@@ -1,20 +1,21 @@
 ---
 type: entity
 project_id: humanoid-multiple-contact-fall-planning
-doi: 10.1109/IROS.2015.7353756
-venue: IROS 2015
 tags: [paper, humanoid, fall-safety, contact-planning, trajectory-optimization]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
+venue: "IROS 2015"
 summary: "Ha 与 Liu 将人形机器人平面跌倒建模为接触图约束下的多触点冲量峰值优化，用动态规划自动选择接触顺序、时机与位置。"
-related:
-  - ./paper-hrl-stack-41-safefall.md
-  - ./paper-notebook-unified-humanoid-fall-safety-policy-from-a-few-d.md
-  - ../methods/trajectory-optimization.md
+original: ../../sources/papers/multiple_contact_planning_humanoid_falls_ha_liu_2015.md
 sources:
   - ../../sources/papers/multiple_contact_planning_humanoid_falls_ha_liu_2015.md
   - ../../sources/sites/ha-liu-multiple-contact-humanoid-falls-2015.md
   - ../../sources/videos/youtube_humanoid_multiple_contact_fall_gvKRlgc9pJI.md
+related:
+  - ./paper-hrl-stack-41-safefall.md
+  - ./paper-notebook-unified-humanoid-fall-safety-policy-from-a-few-d.md
+  - ../methods/trajectory-optimization.md
+doi: 10.1109/IROS.2015.7353756
 ---
 
 # 多接触规划：降低人形机器人跌倒损伤
@@ -40,19 +41,6 @@ sources:
 - **损伤目标可解释：** 优化的是全程最大瞬时垂直冲量，而不是把所有冲量相加。机器人需要消散初始动量，规划试图避免它集中在一次最重撞击上。
 - **提供一个清晰的工程分层：** 低维模型搜索接触策略，全身逆问题拟合阶段姿态，再由 PID 跟踪；这让离线策略规划与全身控制的职责可分开讨论。
 - 与现在的 [SafeFall](./paper-hrl-stack-41-safefall.md) 对照：本文直接计划多接触动作来降低峰值冲击；SafeFall 的重点是检测不可避免的跌倒后触发学习到的保护控制策略。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 作者 | Sehoon Ha；C. Karen Liu |
-| 机构 | 佐治亚理工学院（Georgia Institute of Technology） |
-| 发表 | IEEE/RSJ IROS 2015，pp. 2761–2767 |
-| DOI | [10.1109/IROS.2015.7353756](https://doi.org/10.1109/IROS.2015.7353756) |
-| 全文 PDF | [Internet Archive 备份（7 页）](https://web.archive.org/web/20180819224104/http://sehoonha.com/projects/ha2015mcs/2015_falling.pdf) |
-| 项目页 | [作者项目页](https://faculty.cc.gatech.edu/~sha9/projects/ha2015mcs/) |
-| 视频 | [YouTube 演示](https://youtu.be/gvKRlgc9pJI) |
-| 代码 | 未找到项目页公布的官方代码仓库；不视为已开源 |
 
 ## 核心原理
 
@@ -115,13 +103,18 @@ flowchart TB
 
 **不适用：** 作者项目页未公开代码仓库或可运行训练/推理/部署入口。论文描述的是规划算法与实机流程，不代表可下载复现实现。
 
-## 局限与风险
+## 核心信息
 
-- **离线规划而非实时反应：** 每次计算 1–10 秒，无法直接接管快速发生的意外跌倒；预计算计划集只是论文提出的后续工程方向。
-- **只覆盖平面运动：** 模型与目标限制在二维平面，非平面跌倒与身体转向策略不在其能力范围。
-- **低维模型和全身执行存在落差：** 8 N BioloidGP 序列出现累积误差；触点近似和预处理查表也可能漏掉本来可行的候选。
-- **优化终点不是站立恢复：** 最后触地时动量接近耗散，但机器人可能没有直立平衡姿态；恢复要另接控制器。
-- **冲量是代理指标：** 论文优化最大垂直冲量，并以头部加速度评实机，不是对硬件损伤概率或修复成本的直接量化。
+| 字段 | 内容 |
+|------|------|
+| 作者 | Sehoon Ha；C. Karen Liu |
+| 机构 | 佐治亚理工学院（Georgia Institute of Technology） |
+| 发表 | IEEE/RSJ IROS 2015，pp. 2761–2767 |
+| DOI | [10.1109/IROS.2015.7353756](https://doi.org/10.1109/IROS.2015.7353756) |
+| 全文 PDF | [Internet Archive 备份（7 页）](https://web.archive.org/web/20180819224104/http://sehoonha.com/projects/ha2015mcs/2015_falling.pdf) |
+| 项目页 | [作者项目页](https://faculty.cc.gatech.edu/~sha9/projects/ha2015mcs/) |
+| 视频 | [YouTube 演示](https://youtu.be/gvKRlgc9pJI) |
+| 代码 | 未找到项目页公布的官方代码仓库；不视为已开源 |
 
 ## 实验与评测
 
@@ -150,6 +143,14 @@ flowchart TB
 | [Unified Fall-Safety Policy](./paper-notebook-unified-humanoid-fall-safety-policy-from-a-few-d.md) | 稀疏示范 + RL + 扩散式安全反应记忆 | 防摔、减损与起身统一为一个策略 | 在线策略推理 | 仿真 + Unitree G1 |
 
 本文的优势是损伤目标与接触可行性都显式可解释；学习式工作则覆盖实时反应与摔后恢复，但通常不再给出这样可审计的接触序列优化目标。
+
+## 局限与风险
+
+- **离线规划而非实时反应：** 每次计算 1–10 秒，无法直接接管快速发生的意外跌倒；预计算计划集只是论文提出的后续工程方向。
+- **只覆盖平面运动：** 模型与目标限制在二维平面，非平面跌倒与身体转向策略不在其能力范围。
+- **低维模型和全身执行存在落差：** 8 N BioloidGP 序列出现累积误差；触点近似和预处理查表也可能漏掉本来可行的候选。
+- **优化终点不是站立恢复：** 最后触地时动量接近耗散，但机器人可能没有直立平衡姿态；恢复要另接控制器。
+- **冲量是代理指标：** 论文优化最大垂直冲量，并以头部加速度评实机，不是对硬件损伤概率或修复成本的直接量化。
 
 ## 关联页面
 

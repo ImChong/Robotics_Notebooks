@@ -2,8 +2,12 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, manipulation, teleoperation, augmented-reality, data-collection, sim2real, cloud-simulation, mit]
 status: complete
-updated: 2026-09-28
+updated: 2026-12-10
 arxiv: "2411.02214"
+summary: "构建通才机器人系统受制于多样高质量数据的稀缺。本文提出 DART：一个借云端仿真与增强现实（AR）做可扩展机器人数据采集的众包遥操作平台。采集的数据自动存入 DexHub ——一个云端托管数据库，意在成为机器人学习的公共仓库。用户研究表明 DART 相比真机遥操作实现更高采集吞吐、更低体力疲劳，并能成功 sim-to-real 迁移、对视觉扰动鲁棒。"
+original: ../../sources/papers/humanoid_pnb_dexhub-and-dart.md
+sources:
+  - ../../sources/papers/humanoid_pnb_dexhub-and-dart.md
 related:
   - ../overview/paper-notebook-category-06-manipulation.md
   - ../overview/humanoid-paper-notebooks-index.md
@@ -12,9 +16,6 @@ related:
   - ../concepts/domain-randomization.md
   - ../methods/action-chunking.md
   - ./paper-notebook-armada-augmented-reality-for-robot-manipulation.md
-sources:
-  - ../../sources/papers/humanoid_pnb_dexhub-and-dart.md
-summary: "构建通才机器人系统受制于多样高质量数据的稀缺。本文提出 DART：一个借云端仿真与增强现实（AR）做可扩展机器人数据采集的众包遥操作平台。采集的数据自动存入 DexHub ——一个云端托管数据库，意在成为机器人学习的公共仓库。用户研究表明 DART 相比真机遥操作实现更高采集吞吐、更低体力疲劳，并能成功 sim-to-real 迁移、对视觉扰动鲁棒。"
 ---
 
 # DexHub and DART
@@ -66,12 +67,6 @@ flowchart LR
 
 图依据：论文 §III-A System Architecture（DART）、§V DexHub（含 Upstream/Downstream API）、§IV-B Sim2Real（ACT 策略与仿真侧增广）。
 
-## 解决什么问题
-
-通才机器人缺**互联网规模**数据： - 真机遥操作**吞吐低、疲劳高、难规模化**； - 缺**公共、可众包**的采集平台与仓库。
-
-DexHub/DART 要：用**云仿真 + AR 众包**采集，建**公共数据库**，迈向互联网规模。
-
 ## 核心机制
 
 1. **DART 众包采集平台**：云仿真 + AR，可扩展、低门槛；
@@ -80,6 +75,18 @@ DexHub/DART 要：用**云仿真 + AR 众包**采集，建**公共数据库**，
 4. **sim-to-real + 视觉鲁棒**：采集数据可迁移真机。
 
 方法拆解（深读笔记小节）：DART：云仿真 + AR 众包遥操作；DexHub：云端公共数据库；验证；🧭 整体流程（mermaid）。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+通才机器人缺**互联网规模**数据： - 真机遥操作**吞吐低、疲劳高、难规模化**； - 缺**公共、可众包**的采集平台与仓库。
+
+DexHub/DART 要：用**云仿真 + AR 众包**采集，建**公共数据库**，迈向互联网规模。
 
 ## 核心信息
 
@@ -94,7 +101,6 @@ DexHub/DART 要：用**云仿真 + AR 众包**采集，建**公共数据库**，
 | 笔记阅读日期 | 2026-06-21 |
 
 ## 实验与评测
-
 
 **DART**：在 Apple Vision Pro 上把云端仿真的资产作为 AR 物体渲染，只传输仿真状态而非图像以降低延迟；手部追踪经 IK 驱动机器人，支持一键复位与任务切换。**DexHub** 为云端数据仓库，记录所有演示并提供上 / 下游 API。
 
@@ -145,7 +151,7 @@ DexHub/DART 要：用**云仿真 + AR 众包**采集，建**公共数据库**，
 - **DexHub 仍是愿景**：作为公共数据仓库的价值取决于社区参与规模。
 - **开源边界**：未能核实代码；源码运行时序图 **不适用**。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-06-manipulation](../overview/paper-notebook-category-06-manipulation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

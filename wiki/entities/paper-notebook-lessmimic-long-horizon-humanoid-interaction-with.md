@@ -1,16 +1,16 @@
 ---
-
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub, horizon-robotics]
-status: stub
-updated: 2026-11-22
+status: complete
+updated: 2026-12-10
 arxiv: "2602.21723"
+summary: "LessMimic 用距离场（Distance Field, DF）作为统一的交互表征——不依赖运动参考，单个策略就能在 0.4× ～ 1.6× 尺度变化下完成抓取、坐立、推拉、搬运，并支持最长 40 个连续技能的长时序组合。"
+original: ../../sources/papers/humanoid_pnb_lessmimic-long-horizon-humanoid-interaction-with.md
+sources:
+  - ../../sources/papers/humanoid_pnb_lessmimic-long-horizon-humanoid-interaction-with.md
 related:
   - ../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_lessmimic-long-horizon-humanoid-interaction-with.md
-summary: "LessMimic 用距离场（Distance Field, DF）作为统一的交互表征——不依赖运动参考，单个策略就能在 0.4× ～ 1.6× 尺度变化下完成抓取、坐立、推拉、搬运，并支持最长 40 个连续技能的长时序组合。"
 ---
 
 # LessMimic
@@ -56,6 +56,12 @@ flowchart TD
 
 图依据：论文 §III（Fig. 2、Fig. 3）。
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -77,12 +83,20 @@ flowchart TD
 - 「不依赖运动参考」是它相对 mimic 系方法的核心区分点：省掉了参考数据这一环，代价与收益都要落在表征设计上。
 - 边界：本页是清单索引实体，消融、成功率与实机指标一律以深读笔记与论文 PDF 为准（见 [参考来源](#参考来源)），本页不构成可引用的评测证据。
 
+## 与其他工作对比
+
+- 与 [paper-notebook-category-04-loco-manipulation-and-wbc](../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [教师–学生 DAgger 训练](../methods/teacher-student-dagger-training.md) — 延伸阅读，对照教师示范与学生训练。
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-04-loco-manipulation-and-wbc](../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

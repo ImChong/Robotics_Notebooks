@@ -1,12 +1,17 @@
 ---
-
 type: entity
+project_id: leapbot-jac
 tags: [paper, world-action-model, action-chunking, flow-matching, libero, robotwin, manipulation, hkust-gz, leapmotor]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-10
 arxiv: "2610.12886"
-project_id: leapbot-jac
-code: https://github.com/LeapWM/leapbot-jac
+code: "https://github.com/LeapWM/leapbot-jac"
+summary: "LeapBot-JAC（arXiv:2610.12886）：在世界-动作模型固定的 32 个动作词元内拆出 16 个稀疏未来参考 + 16 个稠密执行目标，共享动作专家、按物理时间对齐、参考→执行单向注意力；LIBERO 97.0/97.3→98.3、LIBERO-Plus FastWAM 53.5→70.4，单种子；仓库截至 2026-10-12 仅有空 README。"
+original: ../../sources/papers/leapbot_jac_arxiv_2610_12886.md
+sources:
+  - ../../sources/blogs/wechat_embodied_station_34_papers_spatial_grounding_2026-10-12.md
+  - ../../sources/papers/leapbot_jac_arxiv_2610_12886.md
+  - ../../sources/sites/leapbot-jac-github.md
 related:
   - ../overview/embodied-station-34-papers-spatial-grounding-technology-map.md
   - ../tasks/manipulation.md
@@ -15,11 +20,6 @@ related:
   - ./paper-rcl-2607-23969-leapbot-wa-world-anchor-action-models-via-predic.md
   - ./libero-benchmark.md
   - ./robotwin.md
-sources:
-  - ../../sources/blogs/wechat_embodied_station_34_papers_spatial_grounding_2026-10-12.md
-  - ../../sources/papers/leapbot_jac_arxiv_2610_12886.md
-  - ../../sources/sites/leapbot-jac-github.md
-summary: "LeapBot-JAC（arXiv:2610.12886）：在世界-动作模型固定的 32 个动作词元内拆出 16 个稀疏未来参考 + 16 个稠密执行目标，共享动作专家、按物理时间对齐、参考→执行单向注意力；LIBERO 97.0/97.3→98.3、LIBERO-Plus FastWAM 53.5→70.4，单种子；仓库截至 2026-10-12 仅有空 README。"
 ---
 
 # LeapBot-JAC：世界-动作模型里的两条联合动作链
@@ -60,6 +60,16 @@ flowchart LR
   den --> exe["仅 A 反变换<br/>执行前 K 步"]
 ```
 
+## 工程实践
+
+| 项 | 内容 |
+|----|------|
+| 嫁接方式 | 只改动作目标、位置、可见性掩码与参考损失，不动宿主世界模型 |
+| 推荐默认 | 16R+16A、s=3、λ_R=0.2、R→A 有向 |
+| 训练资源 | 8×H100；学习率/batch/步数沿用宿主配方，所读内容未给出 |
+| 开源状态 | 仓库截至 2026-10-12 **待发布**（仅标题 README），无法复现 |
+| 源码运行时序图 | 不适用（见上） |
+
 ## 方法
 
 - **词元布局：** 参考链覆盖 48 步窗口、执行链覆盖前 16 步；完整窗口内两链共享 6 个时间点，32 个词元覆盖 26 个不同控制时刻。
@@ -71,10 +81,6 @@ flowchart LR
 - **推理：** 两链一起积分，只执行 A；K=10（LIBERO、LIBERO-Plus）、K=16（RoboTwin）。参考槽位每次查询都生成，即使不返回。
 - **宿主：** FastWAM（复现 11,701.62M 参数）与 [LeapBot-WA](./paper-rcl-2607-23969-leapbot-wa-world-anchor-action-models-via-predic.md)（8,428.11M）；世界建模流程与世界损失系数不变。
 
-## 源码运行时序图
-
-不适用：官方仓库 [LeapWM/leapbot-jac](https://github.com/LeapWM/leapbot-jac) 截至 2026-10-12 仅有一行标题的 README，无可运行入口，不能对齐真实目录与脚本（归档见 [leapbot-jac-github.md](../../sources/sites/leapbot-jac-github.md)）。
-
 ## 实验与评测
 
 - **LIBERO 平均：** FastWAM 97.0 → 98.3（+1.3），LeapBot-WA 97.3 → 98.3（+1.0）。表中引用的 π0.5 96.9、Motus 97.7、LingBot-VA 98.5、ImageWAM 98.4 为文献数，训练配方不同。
@@ -83,16 +89,6 @@ flowchart LR
 - **消融（FastWAM，LIBERO 平均）：** 链间可见性 R↔A 97.5、无跨链 97.7、A→R 98.2、R→A 98.3；λ_R（s=2）0.1/0.2/0.5/1.0 为 97.8/98.1/97.5/96.2；步长 s=2/3/4 为 98.1/98.3/98.0。
 - **开销：** p50 延迟 337.0 → 337.7 ms（FastWAM）、438.6 → 435.1 ms（LeapBot-WA）；峰值显存 25.00 / 26.13 GB 不变。
 - **真机（每模型每任务 200 次）：** 顺序分拣 FastWAM 82 → 93、LeapBot-WA 90 → 95；关抽屉 77 → 79、85 → 90。
-
-## 工程实践
-
-| 项 | 内容 |
-|----|------|
-| 嫁接方式 | 只改动作目标、位置、可见性掩码与参考损失，不动宿主世界模型 |
-| 推荐默认 | 16R+16A、s=3、λ_R=0.2、R→A 有向 |
-| 训练资源 | 8×H100；学习率/batch/步数沿用宿主配方，所读内容未给出 |
-| 开源状态 | 仓库截至 2026-10-12 **待发布**（仅标题 README），无法复现 |
-| 源码运行时序图 | 不适用（见上） |
 
 ## 结论
 
@@ -105,14 +101,6 @@ flowchart LR
 5. 推理开销可忽略（延迟 +0.7 / −3.5 ms，显存不变）。
 6. 引用前先看单种子、无显著性检验的限制，等待官方代码后再复现。
 
-## 局限与风险
-
-- 单训练种子、无误差棒，论文自称描述性比较。
-- 步长与 λ_R 联动，消融不能干净分离原因；LIBERO 消融不解释 LIBERO-Plus 增益。
-- 参考动作的语义未被约束，不能当作抽象规划的证据；有向掩码可能经宿主世界状态或缓存泄漏。
-- 与文献基线（ImageWAM 等）训练预算不同，排名不可直接比。
-- 开源：仓库待发布。
-
 ## 与其他工作对比
 
 | 对照 | 差异读法 |
@@ -120,6 +108,14 @@ flowchart LR
 | [LeapBot-WA](./paper-rcl-2607-23969-leapbot-wa-world-anchor-action-models-via-predic.md) | 同团队宿主；WA 改世界表征，JAC 改动作词元布局，可叠加 |
 | [动作分块](../methods/action-chunking.md) | 常规分块是单条稠密链；JAC 在同预算内引入稀疏远期链 |
 | [世界-动作模型](../concepts/world-action-models.md) | 提供宿主范式背景；JAC 不改世界建模 |
+
+## 局限与风险
+
+- 单训练种子、无误差棒，论文自称描述性比较。
+- 步长与 λ_R 联动，消融不能干净分离原因；LIBERO 消融不解释 LIBERO-Plus 增益。
+- 参考动作的语义未被约束，不能当作抽象规划的证据；有向掩码可能经宿主世界状态或缓存泄漏。
+- 与文献基线（ImageWAM 等）训练预算不同，排名不可直接比。
+- 开源：仓库待发布。
 
 ## 关联页面
 

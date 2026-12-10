@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
-status: stub
-updated: 2026-11-26
+status: complete
+updated: 2026-12-10
 venue: "2024.10"
+summary: "BMI（CoRL 2024）提出自洽自编码器（SCAE）与潜空间约束的双层运动模仿框架，通过交替优化 PPO 策略与参考运动解码器，将物理不可行的人体 MoCap 参考动作修正为符合 MIT 人形机器人真实动力学的参考轨迹。"
+original: ../../sources/papers/humanoid_pnb_bi-level-motion-imitation-for-humanoid-robots.md
+sources:
+  - ../../sources/papers/humanoid_pnb_bi-level-motion-imitation-for-humanoid-robots.md
 related:
   - ../overview/paper-notebook-category-05-locomotion.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_bi-level-motion-imitation-for-humanoid-robots.md
-summary: "BMI（CoRL 2024）提出自洽自编码器（SCAE）与潜空间约束的双层运动模仿框架，通过交替优化 PPO 策略与参考运动解码器，将物理不可行的人体 MoCap 参考动作修正为符合 MIT 人形机器人真实动力学的参考轨迹。"
 ---
 
 # Bi-Level Motion Imitation for Humanoid Robots
@@ -36,19 +37,6 @@ BMI（Bi-Level Motion Imitation）是一种面向欠驱动与力矩受限人形�
 - **纯数据驱动解决 MoCap 参考「物理不可行」痛点**：由于人体与真实人形机器人在自由度与关节力矩上限上存在差异，直接跟踪运动学重定向轨迹会导致策略退化或失败；不同于依赖显式动力学模型和人工接触约束的轨迹优化（如 DOC），BMI 直接在隐空间约束下微调解码器生成物理可行参考。
 - **单策略同时掌握 13 种高难度动态动作**：相比 FLD 仅能良好学习 9 种温和步态（run、jog 等），BMI 在不修改奖励函数的前提下，在 MIT Humanoid 上以单个策略同步学会了高动态的 `kick` 与 `jump`，踢腿时间占比由 FLD 的 **64.4%** 提升至 **71.3%**。
 - **与 [机器人学习论文笔记总索引](../overview/humanoid-paper-notebooks-index.md) 及 [移动控制分类页](../overview/paper-notebook-category-05-locomotion.md) 衔接**：展示了「周期性潜流形 + 双层在线参考自适应」在人形全身运动模仿中的工程路径。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 分类 | 05_Locomotion |
-| 作者 / 机构 | Wenshuai Zhao、Yi Zhao、Joni Pajarinen（Aalto University）；Michael Muehlebach（MPI for Intelligent Systems） |
-| 会议出处 | 8th Conference on Robot Learning (CoRL 2024), Munich, Germany |
-| 项目页 | <https://sites.google.com/view/bmi-corl2024> |
-| 实验载体与仿真器 | **MIT Humanoid**（18 可控关节，保持原力矩/限位约束），**Isaac Gym**（4096 并行环境，50 Hz 控制） |
-| 状态与动作维度 | 动力学状态 27 维；策略观测 103 维；动作 18 维关节目标位姿（下肢 PD `30/5`，上肢 PD `40/5`） |
-| 深读状态 | 待撰写（[PROGRESS.md](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/papers/PROGRESS.md)） |
-| 计划文件夹 | `papers/05_Locomotion/bi-level-motion-imitation-for-humanoid-robots` |
 
 ## 核心机制（归纳）
 
@@ -89,6 +77,23 @@ flowchart LR
 - **关键超参与训练调度（Appendix A.3）**：SCAE 预训练阶段使用 `H=51, N=50, c=8, Δt=0.02s, α=1.0, β=1`，学习率 `1e-4` 训练 5000 步；策略预训练在 **Isaac Gym** 中以 **4096 并行环境**、**50 Hz** 运行，PPO 策略与价值网络均为 `128-128-128` ELU MLP（`γ=0.99, ε=0.2, KL target=0.01`），训练 3000 步并施加观测噪声、质量扰动与推力随机化。
 - **双层微调防坍缩调参（§4.3 & A.3.5）**：微调阶段仅放开 `dec`（学习率降至 `1e-5`，50 次外层迭代），同时必须把潜重建惩罚系数 $\beta$ 从预训练的 `1` 提升至 **`200`**，否则解码器会快速向低幅静止状态漂移。
 - **底层 PD 控制配置（A.3.2）**：MIT Humanoid 共 18 个可控关节，下肢采用 PD 增益 `(30.0, 5.0)`、上肢采用 `(40.0, 5.0)`，保持真机级力矩与关节限位不变。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 分类 | 05_Locomotion |
+| 作者 / 机构 | Wenshuai Zhao、Yi Zhao、Joni Pajarinen（Aalto University）；Michael Muehlebach（MPI for Intelligent Systems） |
+| 会议出处 | 8th Conference on Robot Learning (CoRL 2024), Munich, Germany |
+| 项目页 | <https://sites.google.com/view/bmi-corl2024> |
+| 实验载体与仿真器 | **MIT Humanoid**（18 可控关节，保持原力矩/限位约束），**Isaac Gym**（4096 并行环境，50 Hz 控制） |
+| 状态与动作维度 | 动力学状态 27 维；策略观测 103 维；动作 18 维关节目标位姿（下肢 PD `30/5`，上肢 PD `40/5`） |
+| 深读状态 | 待撰写（[PROGRESS.md](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/papers/PROGRESS.md)） |
+| 计划文件夹 | `papers/05_Locomotion/bi-level-motion-imitation-for-humanoid-robots` |
 
 ## 实验与评测
 

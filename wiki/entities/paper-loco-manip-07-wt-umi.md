@@ -2,9 +2,15 @@
 type: entity
 tags: [paper, loco-manipulation, loco-manip-survey, loco-manip-contact-survey, tactile, force-control, admittance-control, teleoperation, whole-body-manipulation, humanoid, georgia-tech]
 status: complete
-updated: 2026-10-09
+updated: 2026-12-10
 arxiv: "2606.13232"
 venue: "arXiv 2026"
+summary: "WT-UMI（arXiv:2606.13232）用可穿戴/可安装的全身触觉接口采集触觉图像、接触力与末端位姿，训练力监督 planner 与触觉 admittance controller；五类接触丰富任务中 Human Correction + Admittance 达 96.15% 平均成功率，代码截至核查日仍为 Coming Soon。"
+original: ../../sources/papers/loco_manip_survey_07_wt_umi.md
+sources:
+  - ../../sources/papers/loco_manip_survey_07_wt_umi.md
+  - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_8_papers_survey.md
+  - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
 related:
   - ../overview/loco-manip-8-papers-technology-map.md
   - ../overview/loco-manip-category-04-contact-teleop.md
@@ -12,11 +18,6 @@ related:
   - ./paper-uni-vlat.md
   - ../overview/motion-cerebellum-category-09-compliance-contact.md
   - ../concepts/hybrid-force-position-control.md
-sources:
-  - ../../sources/papers/loco_manip_survey_07_wt_umi.md
-  - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_8_papers_survey.md
-  - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
-summary: "WT-UMI（arXiv:2606.13232）用可穿戴/可安装的全身触觉接口采集触觉图像、接触力与末端位姿，训练力监督 planner 与触觉 admittance controller；五类接触丰富任务中 Human Correction + Admittance 达 96.15% 平均成功率，代码截至核查日仍为 Coming Soon。"
 ---
 
 # WT-UMI
@@ -76,6 +77,16 @@ planner 输出的不只是位置块，还包括接触力轨迹。项目页报告
 
 预测接触力作为 admittance controller 的参考：当实际触觉力偏离目标时，末端目标产生柔顺修正。关键效果体现在 contact establishment time 从 **1.08 s** 降到 **0.58 s**，contact drift 从 **18.69 mm** 降到 **12.47 mm**。
 
+## 工程实践（含开源状态）
+
+| 项 | 结论 |
+|----|------|
+| 项目页 | <https://wt-umi.github.io/WTUMI/> |
+| 代码 | Code Coming Soon；未确认可运行 GitHub |
+| 数据/硬件 | 项目页列出 Dataset、Hardware Guide 入口，需后续核查具体 URL 与许可证 |
+| 控制接口 | 力监督 planner + tactile admittance controller |
+| 适用对象 | bulky rigid、deformable objects、human-humanoid collaboration |
+
 ## 关键实验数字
 
 | 对比 | 平均成功率 | 接触漂移 | 建立接触时间 |
@@ -86,20 +97,6 @@ planner 输出的不只是位置块，还包括接触力轨迹。项目页报告
 | Human Correction + Admittance | **96.15%** | **12.47 mm** | **0.58 s** |
 
 跨骨干 admittance ablation 中，ViT-FMT 在 Bucket 任务成功率 **80% → 92%**；π0.5 在 Yogaball **88% → 92%**、Pillow **68% → 76%**。也存在 π0.5 Bucket **84% → 76%** 的退化，说明 admittance 需要和策略分布匹配，不是无条件增益。
-
-## 源码运行时序图
-
-**不适用**：项目页按钮标注 **Code (Coming Soon)**。截至 2026-07-22 未在官方页面确认可运行训练/推理仓库；页面列出 Dataset 与 Hardware Guide，但当前 wiki 不把它们等同为可运行代码发布。
-
-## 工程实践（含开源状态）
-
-| 项 | 结论 |
-|----|------|
-| 项目页 | <https://wt-umi.github.io/WTUMI/> |
-| 代码 | Code Coming Soon；未确认可运行 GitHub |
-| 数据/硬件 | 项目页列出 Dataset、Hardware Guide 入口，需后续核查具体 URL 与许可证 |
-| 控制接口 | 力监督 planner + tactile admittance controller |
-| 适用对象 | bulky rigid、deformable objects、human-humanoid collaboration |
 
 ## 结论
 

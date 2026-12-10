@@ -2,9 +2,15 @@
 type: entity
 tags: [paper, computer-vision, 3d-tracking, scene-flow, dense-tracking, feedforward, vggt, eccv-2026, hkust, tencent, dynamic-scene]
 status: complete
-updated: 2026-10-26
+updated: 2026-12-10
 arxiv: "2603.02573"
 venue: "ECCV 2026"
+summary: "Track4World（HKUST×腾讯 ARC，ECCV 2026，arXiv:2603.02573）：VGGT 风格 ViT 全局场景表示 + 2D-to-3D correlation 前馈估计全像素世界系稠密 3D 轨迹；Kubric/KITTI 流与 TAPVid-3D 跟踪 SOTA 级；代码与 HF 权重已开源。"
+original: ../../sources/papers/track4world_arxiv_2603_02573.md
+sources:
+  - ../../sources/papers/track4world_arxiv_2603_02573.md
+  - ../../sources/sites/track4world-project.md
+  - ../../sources/repos/track4world.md
 related:
   - ./paper-d4rt.md
   - ./paper-vgg-ttt.md
@@ -12,11 +18,6 @@ related:
   - ../overview/hub-state-estimation.md
   - ../concepts/visual-representation-for-policy.md
   - ./paper-tapvid-mv.md
-sources:
-  - ../../sources/papers/track4world_arxiv_2603_02573.md
-  - ../../sources/sites/track4world-project.md
-  - ../../sources/repos/track4world.md
-summary: "Track4World（HKUST×腾讯 ARC，ECCV 2026，arXiv:2603.02573）：VGGT 风格 ViT 全局场景表示 + 2D-to-3D correlation 前馈估计全像素世界系稠密 3D 轨迹；Kubric/KITTI 流与 TAPVid-3D 跟踪 SOTA 级；代码与 HF 权重已开源。"
 ---
 
 # Track4World：前馈世界系全像素稠密 3D 跟踪
@@ -39,16 +40,6 @@ summary: "Track4World（HKUST×腾讯 ARC，ECCV 2026，arXiv:2603.02573）：VG
 | ECCV | European Conference on Computer Vision | 2026 接收会议 |
 | TAPVid-3D | — | 动态视频 3D 点跟踪评测协议 |
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| **机构** | 香港科技大学（HKUST）；腾讯 ARC Lab（Tencent ARC / PCG） |
-| **arXiv** | [2603.02573](https://arxiv.org/abs/2603.02573) |
-| **会议** | ECCV 2026（Accepted） |
-| **骨干** | `track4world_da3` / `track4world_pi3` / `track4world_moge` |
-| **开源（截至 2026-09-15）** | **已开源** — [GitHub](https://github.com/TencentARC/Track4World) + [HF 权重](https://huggingface.co/TencentARC/Track4World)（Tencent Green License） |
-
 ## 为什么重要
 
 - **稠密 3D 跟踪的前馈化**：相对 SpatialTrackerV2 / POMATO 等多阶段或优化框架，把 **2D+3D 联合流** 与 **世界系对齐** 写进单次推理。
@@ -68,27 +59,19 @@ flowchart TB
   F --> T2D[2D 稠密跟踪]
 ```
 
-## 源码运行时序图
+## 工程实践
 
-官方代码 **已开源**（Python + PyTorch）：
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
-```mermaid
-sequenceDiagram
-  autonumber
-  participant V as 输入视频
-  participant M as Track4World
-  participant CK as checkpoints/*.pth
-  participant Out as results/
+## 核心信息
 
-  V->>M: demo.py --mode 3d_efep
-  M->>CK: 加载 da3/pi3/moge 变体
-  M->>M: 编码全局场景表示
-  M->>M: 2D-to-3D correlation 解码流
-  M->>M: 融合为世界系 3D 轨迹
-  M-->>Out: 点云/流/可视化 ply
-```
-
-复现：`conda` 环境 → 下载 `checkpoints/` → `python demo.py --mode 3d_efep --coordinate world_depthanythingv3`。
+| 字段 | 内容 |
+|------|------|
+| **机构** | 香港科技大学（HKUST）；腾讯 ARC Lab（Tencent ARC / PCG） |
+| **arXiv** | [2603.02573](https://arxiv.org/abs/2603.02573) |
+| **会议** | ECCV 2026（Accepted） |
+| **骨干** | `track4world_da3` / `track4world_pi3` / `track4world_moge` |
+| **开源（截至 2026-09-15）** | **已开源** — [GitHub](https://github.com/TencentARC/Track4World) + [HF 权重](https://huggingface.co/TencentARC/Track4World)（Tencent Green License） |
 
 ## 评测摘要
 

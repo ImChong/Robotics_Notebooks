@@ -2,17 +2,18 @@
 type: entity
 tags: [paper, loco-manipulation, loco-manip-161-survey, humanoid]
 status: complete
-updated: 2026-10-06
-venue: curated
+updated: 2026-12-10
+venue: "curated"
 summary: "这篇工作先从相机图像/多视角观测、本体状态与关节序列、人类视频/动捕轨迹恢复场景、目标或运动表征，再用PPO/RL 策略训练生成关节位置/力矩命令、地形/场景表征。关键点是把PPO/RL 策略训练放在同一条训练/部署链路里，减少高层目标到低层动作之间的断点。"
-related:
-  - ../overview/humanoid-loco-manip-161-papers-technology-map.md
-  - ../overview/loco-manip-161-category-05-mocap-human-video.md
-  - ../tasks/loco-manipulation.md
+original: ../../sources/papers/loco_manip_161_survey_119_n119.md
 sources:
   - ../../sources/papers/loco_manip_161_survey_119_n119.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_loco_manip_161_survey.md
   - ../../sources/papers/humanoid_loco_manip_161_catalog.md
+related:
+  - ../overview/humanoid-loco-manip-161-papers-technology-map.md
+  - ../overview/loco-manip-161-category-05-mocap-human-video.md
+  - ../tasks/loco-manipulation.md
 ---
 
 # 迈向多样化人形乒乓球：具有预测增强的统一强化学习
@@ -36,17 +37,6 @@ sources:
 - 这篇工作先从相机图像/多视角观测、本体状态与关节序列、人类视频/动捕轨迹恢复场景、目标或运动表征，再用PPO/RL 策略训练生成关节位置/力矩命令、地形/场景表征。关键点是把PPO/RL 策略训练放在同一条训练/部署链路里，减少高层目标到低层动作之间的断点。
 - 人形 Loco-Manip 161 篇 **#119/161** · 动捕、人类视频与交互动作规划。
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 119/161 |
-| 分组 | 05 动捕、人类视频与交互动作规划 |
-| 原文题目 | PACE: Physics Augmentation for Coordinated End-to-end Reinforcement Learning toward Versatile Humanoid Table Tennis |
-| 机构 | （见原文） |
-| 发表日期 | 2026年3月21日 |
-| 论文/项目 | https://github.com/purdue-tracelab/TTRL- |
-
 ## 核心机制（归纳）
 
 ### 策展导读要点
@@ -61,6 +51,23 @@ flowchart LR
     Repr --> PPO["统一端到端 PPO/RL 策略训练 (物理增强)"]
     PPO --> Out["关节位置与力矩命令 / 地形与场景表征"]
 ```
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 119/161 |
+| 分组 | 05 动捕、人类视频与交互动作规划 |
+| 原文题目 | PACE: Physics Augmentation for Coordinated End-to-end Reinforcement Learning toward Versatile Humanoid Table Tennis |
+| 机构 | （见原文） |
+| 发表日期 | 2026年3月21日 |
+| 论文/项目 | https://github.com/purdue-tracelab/TTRL- |
 
 ## 评测与指标
 
@@ -77,7 +84,11 @@ flowchart LR
 - 代价是模块性：端到端换来的协调，意味着无法像分层方案那样单独替换或调试某一层。
 - 本页「论文/项目」给出的 GitHub 链接末尾带 `-`，看似截断，取用前需核对实际可访问性；量化指标以原文为准，横向对照回 [分类 hub](../overview/loco-manip-161-category-05-mocap-human-video.md)。
 
-## 常见误区
+## 与其他工作对比
+
+- 与 [humanoid-loco-manip-161-papers-technology-map](../overview/humanoid-loco-manip-161-papers-technology-map.md)、[loco-manip-161-category-05-mocap-human-video](../overview/loco-manip-161-category-05-mocap-human-video.md)、[loco-manipulation](../tasks/loco-manipulation.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 常见误区与局限
 
 1. 161 篇策展条目提供 **地图坐标**；量化 benchmark 与实机指标以原文 PDF / 项目页为准。
 2. Loco-manip 单篇工作不自动解决 **底层 WBC 鲁棒性**；须与运控/接触控制对照。
@@ -86,7 +97,7 @@ flowchart LR
 
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
 
-## 与其他页面的关系
+## 关联页面
 
 - 技术地图：[humanoid-loco-manip-161-papers-technology-map.md](../overview/humanoid-loco-manip-161-papers-technology-map.md)
 - 分类 hub：[loco-manip-161-category-05-mocap-human-video.md](../overview/loco-manip-161-category-05-mocap-human-video.md)

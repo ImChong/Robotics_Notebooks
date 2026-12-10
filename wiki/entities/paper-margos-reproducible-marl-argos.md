@@ -1,23 +1,23 @@
 ---
-
 type: entity
+project_id: margos
 tags: [paper, marl, swarm-robotics, reproducibility, research-infrastructure, argos, rllib, open-source, southampton, lubeck, h-brs]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-10
 arxiv: "2610.13772"
-project_id: margos
-code: https://github.com/tombackert/margos
+code: "https://github.com/tombackert/margos"
+summary: "MARGoS（arXiv:2610.13772，Lübeck/Southampton/Bonn-Rhein-Sieg）：把 ARGoS+RLlib 的 MARL 实验变成配置驱动平台，提供配置哈希、端到端种子传播、环境指纹与可导出实验包；同机 20/20 重跑一致，复现流程耗时 87.0 s→19.0 s，MIT 代码已开源；评估为单人自评、同硬件。"
+original: ../../sources/papers/margos_arxiv_2610_13772.md
+sources:
+  - ../../sources/blogs/wechat_embodied_station_34_papers_spatial_grounding_2026-10-12.md
+  - ../../sources/papers/margos_arxiv_2610_13772.md
+  - ../../sources/repos/margos.md
 related:
   - ../overview/embodied-station-34-papers-spatial-grounding-technology-map.md
   - ../methods/marl.md
   - ./quad-swarm-rl.md
   - ./paper-humanoid-soccer-swarm-intelligence.md
   - ../methods/reinforcement-learning.md
-sources:
-  - ../../sources/blogs/wechat_embodied_station_34_papers_spatial_grounding_2026-10-12.md
-  - ../../sources/papers/margos_arxiv_2610_13772.md
-  - ../../sources/repos/margos.md
-summary: "MARGoS（arXiv:2610.13772，Lübeck/Southampton/Bonn-Rhein-Sieg）：把 ARGoS+RLlib 的 MARL 实验变成配置驱动平台，提供配置哈希、端到端种子传播、环境指纹与可导出实验包；同机 20/20 重跑一致，复现流程耗时 87.0 s→19.0 s，MIT 代码已开源；评估为单人自评、同硬件。"
 ---
 
 # MARGoS：把群体强化学习的复现变成平台职责
@@ -45,16 +45,6 @@ summary: "MARGoS（arXiv:2610.13772，Lübeck/Southampton/Bonn-Rhein-Sieg）：�
 - 它提供了一套可借用的**复现机制清单**：配置哈希、先于导入的种子设置、环境指纹、含源码副本的实验包、对照参考的 compare 命令。
 - 价值在研究工程基础设施，不在机器人性能；读它是为学习复现流水线设计，而不是学习新算法。
 
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| 机构 | University of Lübeck；University of Southampton；Bonn-Rhein-Sieg University of Applied Sciences |
-| 栈 | ARGoS 3 + 两个 C++ 插件；ArgosToZoo（ZeroMQ 桥）；Ray RLlib（PPO，PyTorch）；Typer 命令行 |
-| 命令 | `run`、`show`、`compare`、`export`、`import`（无独立 reproduce 命令） |
-| 评估 | 五个维度，单开发者兼评估者，复现仅同硬件（macOS，CPU） |
-| 开源 | **已开源**（MIT）：[tombackert/margos](https://github.com/tombackert/margos)，README 自述 research MVP |
-
 ## 方法栈与流程总览
 
 ```mermaid
@@ -75,45 +65,6 @@ flowchart LR
   log --> bundle
 ```
 
-## 方法
-
-- **配置与哈希：** 对规范化冻结配置计算哈希；配置存文件引用而非文件内容，所以哈希不是源码版本管理，重跑同一性默认被引用源文件未变。运行结束后 `verify_config_integrity` 再核对一次。
-- **种子：** 端到端传播，且在导入训练脚本之前设置全部随机数。
-- **环境指纹：** 每个完成的 run 记录 ARGoS 版本、git 提交、GPU 与库版本等指纹，随实验包携带；导入时与当前环境做差异比较。
-- **实验包：** 含冻结配置、完整性哈希、指纹、日志，以及场景与训练脚本源码副本，导入时引用重写到包内副本。
-- **对照：** `compare` 比较尾部奖励均值、训练曲线 AUC、配置哈希与完整性，给出 handoff 通过与严格复现通过两种判定（默认相对偏差 1%、奖励尾窗 50）。
-
-## 源码运行时序图
-
-对齐 [tombackert/margos](https://github.com/tombackert/margos) 的 `margos/orchestrator/runner.py` 等模块（归档见 [repos/margos.md](../../sources/repos/margos.md)；本次未实际运行训练）：
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor R as 研究者
-    participant CLI as margos/cli.py<br/>run
-    participant Run as orchestrator/runner.py<br/>run_experiment
-    participant Cfg as config/loader.py
-    participant FP as utils/fingerprint.py
-    participant TS as experiments/training/<br/>aggregation.py
-    participant Zoo as argos_zoo<br/>ZeroMQ 客户端
-    participant A as ARGoS 3<br/>argos_plugins
-    R->>CLI: margos run aggregation_v1
-    CLI->>Run: run_experiment(config_path)
-    Run->>Cfg: load_config + resolve_paths
-    Run->>Run: results/exp_name_时间戳/
-    Run->>Cfg: save_frozen_config + hash_config
-    Run->>FP: capture_fingerprint + save
-    Run->>Run: set_all_seeds(先于导入训练脚本)
-    Run->>TS: 动态导入并执行 main()
-    TS->>Zoo: reset / step
-    Zoo->>A: ZeroMQ 请求
-    A-->>Zoo: 观测 / 奖励
-    TS-->>Run: metrics.jsonl
-    Run->>Run: verify_config_integrity
-    R->>CLI: margos export / import / compare
-```
-
 ## 工程实践
 
 | 项 | 建议 |
@@ -124,6 +75,24 @@ sequenceDiagram
 | 同一性假设 | 哈希只覆盖配置，不覆盖被引用的场景/脚本内容；改了脚本要靠实验包里的源码副本 |
 | 测试 | `pytest` 默认跳过慢速端到端测试；`pytest -m slow` 需要 ARGoS + RLlib |
 | 跨机器 | 仅同硬件验证；换机器时看指纹差异报告，别假设位级一致 |
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| 机构 | University of Lübeck；University of Southampton；Bonn-Rhein-Sieg University of Applied Sciences |
+| 栈 | ARGoS 3 + 两个 C++ 插件；ArgosToZoo（ZeroMQ 桥）；Ray RLlib（PPO，PyTorch）；Typer 命令行 |
+| 命令 | `run`、`show`、`compare`、`export`、`import`（无独立 reproduce 命令） |
+| 评估 | 五个维度，单开发者兼评估者，复现仅同硬件（macOS，CPU） |
+| 开源 | **已开源**（MIT）：[tombackert/margos](https://github.com/tombackert/margos)，README 自述 research MVP |
+
+## 方法
+
+- **配置与哈希：** 对规范化冻结配置计算哈希；配置存文件引用而非文件内容，所以哈希不是源码版本管理，重跑同一性默认被引用源文件未变。运行结束后 `verify_config_integrity` 再核对一次。
+- **种子：** 端到端传播，且在导入训练脚本之前设置全部随机数。
+- **环境指纹：** 每个完成的 run 记录 ARGoS 版本、git 提交、GPU 与库版本等指纹，随实验包携带；导入时与当前环境做差异比较。
+- **实验包：** 含冻结配置、完整性哈希、指纹、日志，以及场景与训练脚本源码副本，导入时引用重写到包内副本。
+- **对照：** `compare` 比较尾部奖励均值、训练曲线 AUC、配置哈希与完整性，给出 handoff 通过与严格复现通过两种判定（默认相对偏差 1%、奖励尾窗 50）。
 
 ## 实验与评测
 
@@ -150,13 +119,6 @@ KLM 细节：T3–T7 缩减 58–88%，配置编辑 T1–T2 为 0%（两种条�
 5. **首次运行有代价。** RQ5 中首次运行慢 7.4%，开销来自解包、路径重写、指纹比较。
 6. **适用范围窄。** 只验证了 ARGoS+RLlib 栈；论文未提供算法或机器人性能结果。
 
-## 局限与风险
-
-- 单个开发者兼评估者，存在自评偏差；复现只在同一硬件（macOS，CPU）验证，跨硬件、跨实验室未验证。
-- 哈希覆盖配置而非引用文件内容；协作者使用已准备好的账户，存在可测量的库漂移。
-- 只评估了 ARGoS/RLlib 栈和实际执行的任务集；结论是阈值与效应量判断，不是总体统计推断；预印本未经同行评审（正式版为 LNCS 论文）。
-- **开源状态：** 已开源，MIT；README 自述 research MVP，慢速端到端测试依赖本机 ARGoS 与 RLlib，本次未运行。
-
 ## 与其他工作对比
 
 | 对照 | 差异读法 |
@@ -165,6 +127,13 @@ KLM 细节：T3–T7 缩减 58–88%，配置编辑 T1–T2 为 0%（两种条�
 | [MARL 方法页](../methods/marl.md) | 方法页讲算法；MARGoS 只关心实验如何被冻结和交接 |
 | [人形足球群体智能](./paper-humanoid-soccer-swarm-intelligence.md) | 研究多智能体涌现行为本身，MARGoS 提供其复现的基础设施思路 |
 | [强化学习](../methods/reinforcement-learning.md) | MARGoS 内部用 PPO，但论文不比较算法 |
+
+## 局限与风险
+
+- 单个开发者兼评估者，存在自评偏差；复现只在同一硬件（macOS，CPU）验证，跨硬件、跨实验室未验证。
+- 哈希覆盖配置而非引用文件内容；协作者使用已准备好的账户，存在可测量的库漂移。
+- 只评估了 ARGoS/RLlib 栈和实际执行的任务集；结论是阈值与效应量判断，不是总体统计推断；预印本未经同行评审（正式版为 LNCS 论文）。
+- **开源状态：** 已开源，MIT；README 自述 research MVP，慢速端到端测试依赖本机 ARGoS 与 RLlib，本次未运行。
 
 ## 关联页面
 

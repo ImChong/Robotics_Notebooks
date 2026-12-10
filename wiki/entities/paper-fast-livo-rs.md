@@ -3,12 +3,12 @@ type: entity
 project_id: fast-livo-rs
 tags: [paper, lidar, odometry, sensor-fusion, rolling-shutter]
 status: complete
-updated: 2026-12-09
+updated: 2026-12-10
 arxiv: "2611.40722"
-venue: IEEE Robotics and Automation Letters
-project: https://github.com/hku-mars/FAST-LIVO-RS
-original:
-  - ../../sources/papers/fast-livo-rs_arxiv_2611_40722.md
+venue: "IEEE Robotics and Automation Letters"
+project: "https://github.com/hku-mars/FAST-LIVO-RS"
+summary: "在 FAST-LIVO2 的顺序融合框架内，用惯性测量自适应插入帧内位姿克隆，把光度残差和地图参考片都绑到对应图像行的曝光时刻。"
+original: ../../sources/papers/fast-livo-rs_arxiv_2611_40722.md
 sources:
   - ../../sources/papers/fast-livo-rs_arxiv_2611_40722.md
 related:
@@ -17,7 +17,6 @@ related:
   - ./fast-lio.md
   - ../methods/lidar-odometry-fusion.md
   - ../methods/robot-state-estimation-workflow.md
-summary: "在 FAST-LIVO2 的顺序融合框架内，用惯性测量自适应插入帧内位姿克隆，把光度残差和地图参考片都绑到对应图像行的曝光时刻。"
 ---
 
 # FAST-LIVO-RS：卷帘快门感知的激光雷达－惯性－视觉里程计（Rolling-Shutter Aware LiDAR-Inertial-Visual Odometry）
@@ -61,6 +60,15 @@ flowchart TD
 - **如何保持紧耦合（§IV-C–E）：** 克隆名义位姿在传播时不动，但保留与基础状态的交叉协方差，因此只依赖末时刻位姿的雷达更新也能间接影响克隆。视觉更新时，从末行起迭代预测投影行，以该行所在区间的两端位姿插值。求雅可比时在一次外层迭代内固定行及区间，每个残差的位姿项只写入两个端点；旋转端点权重是相邻旋转较小时的一阶近似，并非精确 SLERP 导数。
 - **如何保持地图一致（§IV-F–G）：** 参考片保留创建帧的节点轨迹和参考行位姿；查询、更新地图与点云着色共用逐行投影。输出的末行等效图依赖旋转单应，不能视为平移视差或镜头畸变的完整校正。
 
+## 工程实践
+
+- 复现实验应先固定相机分辨率、裁剪与帧率，再校验读出时间、首行偏移和各传感器时间戳。用低运动与大角速度片段分别检查轨迹和点云着色，不用单一回环末端误差代替全程真值。
+- 若使用 GrandTour 做对照，沿用论文的四条序列与同一传感器组合；记录取帧、位姿对齐、失败判据和耗时统计口径。
+
+### 源码运行时序图
+
+**不适用**：官方入口 https://github.com/hku-mars/FAST-LIVO-RS 经核查仅包含项目静态主页或占位说明，未提供可独立运行的训练/推理代码入口。
+
 ## 实验与评测
 
 | 证据 | 读法 |
@@ -71,20 +79,15 @@ flowchart TD
 | 每帧耗时（Table III） | 在文中 i7-10875H 条件下，JT 为 26.23 对 24.07 ms，Avia 为 24.73 对 22.43 ms（FAST-LIVO-RS 对 FAST-LIVO2）；不是整机控制链时延。 |
 | 双相机重建（Table IV） | 固定 3DGUT，RS 图像降到 GS 分辨率。有效均值 PSNR / SSIM 依次为 RS 方法 + RS：26.80 / 0.832；FAST-LIVO2 + RS：25.07 / 0.802；FAST-LIVO2 + GS：27.32 / 0.830。大漂移的 JT-O1 在 FAST-LIVO2 + RS 下无有效重建，该列均值少一条。相机光心不同，不是纯渲染器的同视点对照。 |
 
+## 结论
+
+对采用逐行曝光相机的紧耦合里程计，按行建模能改善若干剧烈运动和弱几何场景的结果，但不能代替相机读出标定、时钟同步、独立轨迹真值或同协议验证。
+
 ## 局限、对比与复现边界
 
 - [FAST-LIVO2](./paper-rcl-2408-14035-fast-livo2-fast-direct-lidar-inertial-visual-odo.md) 是顺序更新和直接法基线，本篇独立贡献是逐行时间几何；[FAST-LIO](./fast-lio.md) 是激光雷达与惯性融合路线，不是 RS 实现。
 - 同步 RS/GS 的 Table IV 和 Table II 的输入协议不同，例如 Table II 的 JT-O1 FAST-LIVO2 E2E 为 704.59 m，而 Table IV 的降采样 RS 输入为 186.51 m，不能互换作为同一消融对照。
 - 截至 2026-12-09，官方展示仓公开接收稿、图与演示。维护者 12 月 3 日宣布已处理首批代码申请，后续分批发邀请；这不是公开开源。AVIA+RS、JT+RS 自采数据与标定外参仍无公开下载。未申请源码或运行回放；流程图来自论文而非源码调用链。
-
-## 工程实践
-
-- 复现实验应先固定相机分辨率、裁剪与帧率，再校验读出时间、首行偏移和各传感器时间戳。用低运动与大角速度片段分别检查轨迹和点云着色，不用单一回环末端误差代替全程真值。
-- 若使用 GrandTour 做对照，沿用论文的四条序列与同一传感器组合；记录取帧、位姿对齐、失败判据和耗时统计口径。
-
-## 结论
-
-对采用逐行曝光相机的紧耦合里程计，按行建模能改善若干剧烈运动和弱几何场景的结果，但不能代替相机读出标定、时钟同步、独立轨迹真值或同协议验证。
 
 ## 关联页面
 

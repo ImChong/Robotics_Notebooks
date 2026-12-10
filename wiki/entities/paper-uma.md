@@ -2,11 +2,17 @@
 type: entity
 tags: [paper, computer-vision, animatable-avatar, 3dgs, gaussian-splatting, performance-capture, surface-alignment, telepresence, texture-editing, dataset, max-planck]
 status: complete
-updated: 2026-10-25
+updated: 2026-12-10
 arxiv: "2506.01802"
 venue: "ACM TOG 2026"
-project: https://vcai.mpi-inf.mpg.de/projects/UMA/
-code: https://github.com/kv2000/UMA
+project: "https://vcai.mpi-inf.mpg.de/projects/UMA/"
+code: "https://github.com/kv2000/UMA"
+summary: "UMA（arXiv:2506.01802，ACM TOG 2026，MPI-INF）：多级表面对齐的超精细可驱动着装人体 avatar；per-frame latent + CoTracker 引导顶点/纹素对齐 + Gaussian 纹理超分；发布 40×6K 数据集；推理与 demo 已开源，训练工具待发。"
+original: ../../sources/papers/uma_arxiv_2506_01802.md
+sources:
+  - ../../sources/papers/uma_arxiv_2506_01802.md
+  - ../../sources/sites/vcai-mpi-inf-uma.md
+  - ../../sources/repos/uma.md
 related:
   - ./paper-face-anything-4d-face-reconstruction.md
   - ./paper-shells-layered-surface-sampling.md
@@ -16,11 +22,6 @@ related:
   - ../queries/humanoid-training-data-pipeline.md
   - ./paper-legs-embodied-gaussian-splatting-vla.md
   - ./paper-luna-universal-3d-human-animation.md
-sources:
-  - ../../sources/papers/uma_arxiv_2506_01802.md
-  - ../../sources/sites/vcai-mpi-inf-uma.md
-  - ../../sources/repos/uma.md
-summary: "UMA（arXiv:2506.01802，ACM TOG 2026，MPI-INF）：多级表面对齐的超精细可驱动着装人体 avatar；per-frame latent + CoTracker 引导顶点/纹素对齐 + Gaussian 纹理超分；发布 40×6K 数据集；推理与 demo 已开源，训练工具待发。"
 ---
 
 # UMA（多级表面对齐超精细人体 Avatar）
@@ -50,17 +51,6 @@ summary: "UMA（arXiv:2506.01802，ACM TOG 2026，MPI-INF）：多级表面对�
 - **长序列 + 高分辨基准：** 现有多视角着装人体数据常分辨率不足、纹理简单或姿态多样性弱；UMA 提供 **5 人 × 40 相机 × 6K × 10+ 分钟** 的挑战集。
 - **机器人 / telepresence 上游：** 不是控制策略，而是 **光真实感可驱动数字人**——与 [Face Anything](./paper-face-anything-4d-face-reconstruction.md) / [SHELLS](./paper-shells-layered-surface-sampling.md) 的面部几何通道互补，服务 VR 近距检查、远程协作演示资产（见 [遥操作](../tasks/teleoperation.md)）。
 - **工程可读开放边界：** 数据集 + 推理 + Viewer 已发，训练工具仍 TODO——选型时勿误读成「端到端可复现训练」。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 马克斯·普朗克信息学研究所（Max Planck Institute for Informatics）；萨尔布吕肯视觉计算、交互与 AI 研究中心（VIA） |
-| **发表** | ACM Transactions on Graphics 2026（doi:10.1145/3829365） |
-| **输入（推理）** | 骨骼运动（滑窗）+ 相机；测试时 latent 置零 |
-| **输出** | 高保真渲染（论文约 **1620×3072 @ ~18 fps**）+ 时序一致三角化几何 |
-| **数据** | 5 被试；40 标定 6K 相机；train/test 分序列；NeuS2 GT mesh + mask + SMPL/DDC |
-| **开源（截至 2026-08-06）** | **部分开源**：[GitHub](https://github.com/kv2000/UMA) 推理/demo；[数据集](https://gvv-assets.mpi-inf.mpg.de/uma/) 需注册；**训练工具未发** |
 
 ## 核心原理
 
@@ -102,39 +92,6 @@ flowchart TB
   lift -->|"纹素监督"| gtex
 ```
 
-## 源码运行时序图
-
-官方仓可运行入口对齐 [`sources/repos/uma.md`](../../sources/repos/uma.md)（推理 / demo；训练工具未发）。
-
-```mermaid
-sequenceDiagram
-  autonumber
-  actor User
-  participant Setup as setup_env.sh
-  participant Data as gvv-assets / Drive
-  participant Geo as testing_script_full_geometry.py
-  participant Rend as testing_script_full_res.py
-  participant Clean as clean_dof.py
-  participant View as run_viewer.sh
-
-  User->>Setup: bash setup_env.sh → conda activate nvdiffrast
-  User->>Data: 下载 MetaData + Checkpoints
-  Data-->>User: UMA_MetaData/ + UMA_Checkpoints/
-  alt 几何推理
-    User->>Geo: --conf Subject_N --split train|test
-    Geo-->>User: UMA_Results/.../geometry/*.ply
-  else 渲染推理
-    User->>Rend: --camera_type 0|1 [--save_video 1]
-    Rend-->>User: PNG / mp4
-  else 交互 demo
-    User->>Clean: 清洗 DOF 尖峰帧
-    User->>View: train|test [port]
-    View-->>User: localhost Web viewer
-  end
-```
-
-关键复现路径：注册下载被试 packs → `setup_env.sh` → 解压 metadata/checkpoint → 跑 `UMA_inference` 几何或渲染脚本；需要交互则先 `clean_dof.py` 再启 Viewer。完整从零训练仍须等官方 training utilities。
-
 ## 工程实践
 
 | 项 | 建议 / 仓库设定 |
@@ -147,6 +104,17 @@ sequenceDiagram
 | **开源边界** | **可推理、可 demo、可下数据**；**勿假设训练端到端可复现** |
 | **下游用法** | VR/MR 近距数字人资产、动作重定向可视化、一致纹理编辑；非机器人策略本身 |
 | **源码运行时序图** | 见上节 |
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 马克斯·普朗克信息学研究所（Max Planck Institute for Informatics）；萨尔布吕肯视觉计算、交互与 AI 研究中心（VIA） |
+| **发表** | ACM Transactions on Graphics 2026（doi:10.1145/3829365） |
+| **输入（推理）** | 骨骼运动（滑窗）+ 相机；测试时 latent 置零 |
+| **输出** | 高保真渲染（论文约 **1620×3072 @ ~18 fps**）+ 时序一致三角化几何 |
+| **数据** | 5 被试；40 标定 6K 相机；train/test 分序列；NeuS2 GT mesh + mask + SMPL/DDC |
+| **开源（截至 2026-08-06）** | **部分开源**：[GitHub](https://github.com/kv2000/UMA) 推理/demo；[数据集](https://gvv-assets.mpi-inf.mpg.de/uma/) 需注册；**训练工具未发** |
 
 ## 实验与评测
 

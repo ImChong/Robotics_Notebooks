@@ -2,20 +2,19 @@
 type: entity
 tags: [paper, loco-manipulation, loco-manip-161-survey, humanoid]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2502.14795"
 venue: "arXiv 2025 (2502.14795v2)"
 summary: "Humanoid-VLA（西湖大学，arXiv:2502.14795）：语言-动作预对齐 + 参数高效第一视角视频交叉注意力微调 + 无标注视频自监督 QA 增强；接全身跟踪控制器在 Unitree G1 上完成踢球/避障（9/10）与握手/挥手（8–10/10）等 8 项自主视觉交互。"
-related:
-  - ../overview/humanoid-loco-manip-161-papers-technology-map.md
-  - ../overview/loco-manip-161-category-06-contact-tasks.md
-  - ../tasks/loco-manipulation.md
+original: ../../sources/papers/loco_manip_161_survey_121_humanoid-vla.md
 sources:
   - ../../sources/papers/loco_manip_161_survey_121_humanoid-vla.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_loco_manip_161_survey.md
   - ../../sources/papers/humanoid_loco_manip_161_catalog.md
-original:
-  - ../../sources/papers/loco_manip_161_survey_121_humanoid-vla.md
+related:
+  - ../overview/humanoid-loco-manip-161-papers-technology-map.md
+  - ../overview/loco-manip-161-category-06-contact-tasks.md
+  - ../tasks/loco-manipulation.md
 ---
 
 # Humanoid-VLA
@@ -39,17 +38,6 @@ Humanoid-VLA 的实现路径是先把相机图像/多视角观测、人类视频
 - Humanoid-VLA 的实现路径是先把相机图像/多视角观测、人类视频/动捕轨迹编码成多模态表征，再用扩散策略/流匹配、VLA 多模态动作模型、全身控制器/WBC/MPC预测全身轨迹/动作序列。关键点是保留 VLM 的语义理解，同时增加机器人状态和动作头，避免只停留在语言规划。
 - 人形 Loco-Manip 161 篇 **#121/161** · 特殊任务、接触规划与视觉闭环。
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 121/161 |
-| 分组 | 06 特殊任务、接触规划与视觉闭环 |
-| 原文题目 | Humanoid-VLA: Towards Universal Humanoid Control with Visual Integration |
-| 机构 | 西湖大学 Milab、浙江大学、Westlake Robotics |
-| 发表日期 | 2025年2月21日（arXiv:2502.14795v2） |
-| 论文/项目 | <https://arxiv.org/abs/2502.14795> |
-
 ## 核心机制（归纳）
 
 ### 策展导读要点与三阶段训练
@@ -67,6 +55,26 @@ flowchart TD
     S3 --> WBC["全身跟踪控制器 WBC 执行"]
     WBC --> G1["Unitree G1 真机自主视觉交互"]
 ```
+
+## 工程实践
+
+- **冻结预对齐层后插接视觉交叉注意力：** 利用已有丰富的第三视角动作文本对打底，再仅微调视觉编码器与交叉注意力适配器，避免小规模第一视角数据破坏全身动作先验。
+- **把高吞吐低质视频恢复作「预对齐」，真机精细任务再配高精度动捕微调：** 原文 Table 4 显示低质量恢复数据在加强预对齐的同时需配合高精度动捕微调才能压缩加速度抖动。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 121/161 |
+| 分组 | 06 特殊任务、接触规划与视觉闭环 |
+| 原文题目 | Humanoid-VLA: Towards Universal Humanoid Control with Visual Integration |
+| 机构 | 西湖大学 Milab、浙江大学、Westlake Robotics |
+| 发表日期 | 2025年2月21日（arXiv:2502.14795v2） |
+| 论文/项目 | <https://arxiv.org/abs/2502.14795> |
 
 ## 评测与指标
 
@@ -87,11 +95,6 @@ flowchart TD
 - 关键训练杠杆是用参数高效交叉注意力接入视觉（冻结预对齐语言-动作主干）并用无标注视频伪标注扩展语料（FID -16%）。
 - 量化实证已补全：HumanML3D FID 0.467、IsaacGym `Empjpe` 31.07 mm、G1 真机 8 项自主感知任务成功率 80%–100%。
 - 适用边界：上层输出仍需底层全身跟踪器稳住动态平衡，且依赖 Llama3-70B 级大参数离线训练算力（8×H100 216 h），文中未公开实时开源推理权重大仓。
-
-## 工程实践
-
-- **冻结预对齐层后插接视觉交叉注意力：** 利用已有丰富的第三视角动作文本对打底，再仅微调视觉编码器与交叉注意力适配器，避免小规模第一视角数据破坏全身动作先验。
-- **把高吞吐低质视频恢复作「预对齐」，真机精细任务再配高精度动捕微调：** 原文 Table 4 显示低质量恢复数据在加强预对齐的同时需配合高精度动捕微调才能压缩加速度抖动。
 
 ## 常见误区或局限
 

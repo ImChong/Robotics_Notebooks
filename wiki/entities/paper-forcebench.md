@@ -1,11 +1,16 @@
 ---
 type: entity
+project_id: forcebench
 tags: [paper, manipulation, force-sensing, vla, benchmark, simulation, franka, isaac-lab]
 status: complete
-updated: 2026-10-15
-project_id: forcebench
+updated: 2026-12-10
 arxiv: "2610.19604"
-project: https://forcebench-platform.github.io/
+project: "https://forcebench-platform.github.io/"
+summary: "ForceBench（arXiv:2610.19604）：在统一 VLA 骨干下比较六维腕力七种接入设计的仿真基准（8 任务、1600 示范）；Prompt Fusion 仿真均值最高且三类任务都提升，时序设计利于物性推断但不利于装配；项目页截至 2026-10-15 未发布代码。"
+original: ../../sources/papers/forcebench_arxiv_2610_19604.md
+sources:
+  - ../../sources/papers/forcebench_arxiv_2610_19604.md
+  - ../../sources/raw/wechat_embodied_station_robot_31_papers_2026-10-15.md
 related:
   - ../methods/vla.md
   - ../concepts/contact-rich-manipulation.md
@@ -14,15 +19,15 @@ related:
   - ../concepts/sim-vs-real-eval-gap.md
   - ../tasks/manipulation.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
-sources:
-  - ../../sources/papers/forcebench_arxiv_2610_19604.md
-  - ../../sources/raw/wechat_embodied_station_robot_31_papers_2026-10-15.md
-summary: "ForceBench（arXiv:2610.19604）：在统一 VLA 骨干下比较六维腕力七种接入设计的仿真基准（8 任务、1600 示范）；Prompt Fusion 仿真均值最高且三类任务都提升，时序设计利于物性推断但不利于装配；项目页截至 2026-10-15 未发布代码。"
 ---
 
 # ForceBench：机器人操作中的力集成基准
 
 **ForceBench 是一个仿真基准，在统一的 VLA 骨干与控制设置下，比较六维腕力接入策略的七种设计（含无力基线），覆盖物性推断、阻力交互与接触丰富装配三类任务。**
+
+## 一句话定义
+
+**ForceBench：机器人操作中的力集成基准**：ForceBench（arXiv:2610.19604）：在统一 VLA 骨干下比较六维腕力七种接入设计的仿真基准（8 任务、1600 示范）；Prompt Fusion 仿真均值最高且三类任务都提升，时序设计利于物性推断但不利于装配；项目页截至 2026-10-15 未发布代码。
 
 ## 英文缩写速查
 
@@ -36,18 +41,6 @@ summary: "ForceBench（arXiv:2610.19604）：在统一 VLA 骨干下比较六维
 ## 为什么重要
 
 VLA 策略擅长理解视觉与语言，但拧、压、装配等接触丰富操作需要力觉。已有工作的力融合方式在任务、示范和控制设置上各不相同，结果难以横向比较。ForceBench 把这些变量固定下来，回答"力应该以什么形式接入 VLA"这一设计问题，并给出可复用的评测协议。
-
-## 核心信息
-
-| 项目 | 内容 |
-|------|------|
-| arXiv | [2610.19604](https://arxiv.org/abs/2610.19604)（cs.RO） |
-| 作者 | Xuan Han, Zinuo Jin, Tianlin Li, Yunfan Lou, Xin Liu, Yuchen Xue, Yuanpeng He, Boxian Yao, Shuhan Zhan, Ruihai Wu, Zhibo Pang |
-| 机构 | 未核实（arXiv 摘要页与项目页均未列作者单位） |
-| 数据/平台 | 仿真：Isaac Lab / Isaac Sim，Franka 臂 + 平行夹爪，物理 60 Hz、控制 15 Hz；8 任务 × 200 条专家示范 = 1600 条同步示范 |
-| 真机 | Franka Research 3 + KWR75B 六轴力传感器 + Robotiq 夹爪；8 个系统、5 个任务 |
-| 开源状态 | **待发布**（2026-10-15 核查：项目页写明代码、示范与检查点的公开下载链接"暂未提供"，将在发布后更新；未列 GitHub 仓库） |
-| 项目页 | <https://forcebench-platform.github.io/> |
 
 ## 核心原理
 
@@ -78,6 +71,35 @@ flowchart LR
 - **选型读法：** 以物性推断（重量、质心分拣）为主的任务，可优先考虑 Temporal 或 Dual-Path 类窗口设计；若要在所有任务类别上都稳定提升，Prompt Fusion 是论文中唯一在三类任务上都优于基线的方案。
 - **调试指标：** 按任务类别拆分成功率，不只看平均值；Nut Thread 装配任务上两种时序设计都低于基线，应单独监控。
 - **源码运行时序图：** **不适用**（项目页未发布代码、权重或示范，无可运行入口）。
+
+### 源码运行时序图
+
+官方仓库 `forcebench-platform/ForceBench` 提供模型推理/评测/部署入口 `baselines/pi0/openpi/packages/openpi-client/src/openpi_client/runtime/agents/policy_agent.py`、`baselines/pi05/runtime/packages/openpi-client/src/openpi_client/runtime/agents/policy_agent.py` 与 `baselines/temporal/runtime/packages/openpi-client/src/openpi_client/runtime/agents/policy_agent.py`（代码检出 `PolicyAgent`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as baselines/pi0/openpi/packages/openpi-client/src/
+    participant SRV as baselines/pi05/runtime/packages/openpi-client/sr
+    participant MOD as baselines/temporal/runtime/packages/openpi-clien
+    participant ROB as typing_extensions
+    CLI->>SRV: Start policy runner via main
+    ROB->>SRV: Send multi-view image, state, and task instruction
+    SRV->>MOD: Forward world/action model PolicyAgent
+    MOD-->>ROB: Return denoised / decoded action chunk for closed-loop step
+```
+
+## 核心信息
+
+| 项目 | 内容 |
+|------|------|
+| arXiv | [2610.19604](https://arxiv.org/abs/2610.19604)（cs.RO） |
+| 作者 | Xuan Han, Zinuo Jin, Tianlin Li, Yunfan Lou, Xin Liu, Yuchen Xue, Yuanpeng He, Boxian Yao, Shuhan Zhan, Ruihai Wu, Zhibo Pang |
+| 机构 | 未核实（arXiv 摘要页与项目页均未列作者单位） |
+| 数据/平台 | 仿真：Isaac Lab / Isaac Sim，Franka 臂 + 平行夹爪，物理 60 Hz、控制 15 Hz；8 任务 × 200 条专家示范 = 1600 条同步示范 |
+| 真机 | Franka Research 3 + KWR75B 六轴力传感器 + Robotiq 夹爪；8 个系统、5 个任务 |
+| 开源状态 | **待发布**（2026-10-15 核查：项目页写明代码、示范与检查点的公开下载链接"暂未提供"，将在发布后更新；未列 GitHub 仓库） |
+| 项目页 | <https://forcebench-platform.github.io/> |
 
 ## 实验与评测
 

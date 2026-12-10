@@ -2,17 +2,18 @@
 type: entity
 tags: [paper, loco-manipulation, loco-manip-161-survey, humanoid]
 status: complete
-updated: 2026-10-06
-venue: curated
+updated: 2026-12-10
+venue: "curated"
 summary: "EMOTION 先从视觉、状态和动作数据恢复场景、目标或运动表征，再用策略网络和控制模块生成全身轨迹/动作序列。关键点是把策略网络和控制模块放在同一条训练/部署链路里，减少高层目标到低层动作之间的断点。"
-related:
-  - ../overview/humanoid-loco-manip-161-papers-technology-map.md
-  - ../overview/loco-manip-161-category-04-generative-language-trajectory.md
-  - ../tasks/loco-manipulation.md
+original: ../../sources/papers/loco_manip_161_survey_094_emotion.md
 sources:
   - ../../sources/papers/loco_manip_161_survey_094_emotion.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_loco_manip_161_survey.md
   - ../../sources/papers/humanoid_loco_manip_161_catalog.md
+related:
+  - ../overview/humanoid-loco-manip-161-papers-technology-map.md
+  - ../overview/loco-manip-161-category-04-generative-language-trajectory.md
+  - ../tasks/loco-manipulation.md
 ---
 
 # EMOTION
@@ -36,17 +37,6 @@ EMOTION 先从视觉、状态和动作数据恢复场景、目标或运动表征
 - EMOTION 先从视觉、状态和动作数据恢复场景、目标或运动表征，再用策略网络和控制模块生成全身轨迹/动作序列。关键点是把策略网络和控制模块放在同一条训练/部署链路里，减少高层目标到低层动作之间的断点。
 - 人形 Loco-Manip 161 篇 **#094/161** · 生成式运动、语言控制与轨迹规划。
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 094/161 |
-| 分组 | 04 生成式运动、语言控制与轨迹规划 |
-| 原文题目 | EMOTION: Expressive Motion Sequence Generation for Humanoid Robots with In-Context Learning |
-| 机构 | （见原文） |
-| 发表日期 | 2024年10月30日 |
-| 论文/项目 | （见原文） |
-
 ## 核心机制（归纳）
 
 ### 策展导读要点
@@ -62,6 +52,23 @@ flowchart LR
     Chain --> Out["表达性全身轨迹与动作序列"]
 ```
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 094/161 |
+| 分组 | 04 生成式运动、语言控制与轨迹规划 |
+| 原文题目 | EMOTION: Expressive Motion Sequence Generation for Humanoid Robots with In-Context Learning |
+| 机构 | （见原文） |
+| 发表日期 | 2024年10月30日 |
+| 论文/项目 | （见原文） |
+
 ## 评测与指标
 
 - 本条目为 161 篇清单索引条目，**未搬运原文量化 benchmark 与实机指标**；评测口径与具体数值以原文 PDF / 项目页为准。
@@ -76,12 +83,16 @@ flowchart LR
 - 归入 04 类（[生成式运动、语言控制与轨迹规划](../overview/loco-manip-161-category-04-generative-language-trajectory.md)），评价重心在动作的可表达性与可执行性。
 - 边界最需注意：本页为清单索引条目，机构与项目页字段均为「见原文」，量化评测缺失，任何引用都必须回到原文 PDF。
 
-## 常见误区
+## 与其他工作对比
+
+- 与 [humanoid-loco-manip-161-papers-technology-map](../overview/humanoid-loco-manip-161-papers-technology-map.md)、[loco-manip-161-category-04-generative-language-trajectory](../overview/loco-manip-161-category-04-generative-language-trajectory.md)、[loco-manipulation](../tasks/loco-manipulation.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 常见误区与局限
 
 1. 161 篇策展条目提供 **地图坐标**；量化 benchmark 与实机指标以原文 PDF / 项目页为准。
 2. Loco-manip 单篇工作不自动解决 **底层 WBC 鲁棒性**；须与运控/接触控制对照。
 
-## 与其他页面的关系
+## 关联页面
 
 - 技术地图：[humanoid-loco-manip-161-papers-technology-map.md](../overview/humanoid-loco-manip-161-papers-technology-map.md)
 - 分类 hub：[loco-manip-161-category-04-generative-language-trajectory.md](../overview/loco-manip-161-category-04-generative-language-trajectory.md)

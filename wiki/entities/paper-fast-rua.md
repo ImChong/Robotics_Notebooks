@@ -1,23 +1,23 @@
 ---
 type: entity
 project_id: fast-rua
-arxiv: "2612.06021"
-project: https://roboterax.github.io/Fast-RUA/
-code: https://github.com/roboterax/Fast-RUA
-institutions: [roboterax]
 tags: [paper, robot-use-agent, reinforcement-learning, manipulation]
 status: complete
-updated: 2026-12-09
+updated: 2026-12-10
+arxiv: "2612.06021"
+project: "https://roboterax.github.io/Fast-RUA/"
+code: "https://github.com/roboterax/Fast-RUA"
 summary: "Fast-RUA 将空间测量委托给 Python 3D 工具，先用短推理示例监督微调，再用 LIBERO 在线强化学习训练可在本地运行的机器人智能体。"
+original: ../../sources/papers/fast-rua.md
+sources:
+  - ../../sources/papers/fast-rua.md
+  - ../../sources/repos/roboterax-fast-rua.md
 related:
   - ../methods/agentic-manipulation-policies.md
   - ../methods/robot-agent-harness.md
   - ../tasks/manipulation.md
-original:
-  - ../../sources/papers/fast-rua.md
-sources:
-  - ../../sources/papers/fast-rua.md
-  - ../../sources/repos/roboterax-fast-rua.md
+institutions:
+  - roboterax
 ---
 
 # Fast-RUA：后训练实时机器人使用智能体｜Post-Training a Real-Time Robot-Use Agent
@@ -80,6 +80,23 @@ sequenceDiagram
   E->>S: 获取终局判定并保存记录
 ```
 
+### 源码运行时序图
+
+官方仓库 `roboterax/Fast-RUA` 提供模型推理/评测/部署入口 `harness/xpolicylab/RuaHarness/setup_eval_env_client.sh`、`src/fast_rua/deploy/server/main.py` 与 `harness/xpolicylab/RuaHarness/setup_eval_policy_server.sh`（代码检出 `DeployServer, Training, main`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as harness/xpolicylab/RuaHarness/setup_eval_env_cli
+    participant SRV as src/fast_rua/deploy/server/main.py
+    participant MOD as harness/xpolicylab/RuaHarness/setup_eval_policy_
+    participant ROB as hydra
+    CLI->>SRV: Start policy runner via main
+    ROB->>SRV: Send multi-view image, state, and task instruction
+    SRV->>MOD: Forward world/action model DeployServer
+    MOD-->>ROB: Return denoised / decoded action chunk for closed-loop step
+```
+
 ## 实验与评测
 
 - RoboDojo General Pickup：SFT 后 45/50，其中 40 个未见布局成功 36 次；属于训练内任务。
@@ -117,13 +134,13 @@ sequenceDiagram
 
 相比直接让模型写出计算深度、位姿和运动的长程序，Fast-RUA 用 [机器人智能体执行框架](../methods/robot-agent-harness.md)提供测量与运动原语，并在这个接口上训练短输出。与底层 [机器人操作](../tasks/manipulation.md)策略不同，其亚秒指标只到完整工具调用，不涵盖动作执行、下一帧或全任务耗时。
 
-## 局限与风险
-
-相机遮挡、反光、RGB-D 噪声及标定漂移仍影响工具。离散工具决策不是高频力控；真机操作必须独立验证工作空间、相机和控制参数。模型、GPU 仿真及真机未在本次验证中运行。
-
 ## 结论
 
 复现时先把同一工具和解码配置下的基线、SFT 与 RL 分开测；分别记录回合成功率、单轮延迟和传感器到动作的真实闭环耗时。
+
+## 局限与风险
+
+相机遮挡、反光、RGB-D 噪声及标定漂移仍影响工具。离散工具决策不是高频力控；真机操作必须独立验证工作空间、相机和控制参数。模型、GPU 仿真及真机未在本次验证中运行。
 
 ## 关联页面
 

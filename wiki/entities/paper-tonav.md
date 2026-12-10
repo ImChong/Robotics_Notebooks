@@ -1,26 +1,21 @@
 ---
 type: entity
-tags:
-  - paper
-  - mobile-manipulation
-  - quadruped
-  - action-chunking
-  - vla
-  - hunan
+tags: [paper, mobile-manipulation, quadruped, action-chunking, vla, hunan]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2608.22296"
+summary: "TONAV（arXiv:2608.22296，湖南大学）：任务导向导航 + 位置–速度动作块，填补四足铰接物体「到达」与「稳定接触」空档；学习代码 Coming Soon。"
+original: ../../sources/papers/tonav_arxiv_2608_22296.md
+sources:
+  - ../../sources/papers/tonav_arxiv_2608_22296.md
+  - ../../sources/sites/tonav-haochen611.md
+  - ../../sources/blogs/wechat_embodied_station_10_papers_glancewam_vla_crew_2026-08-30.md
 related:
   - ../tasks/loco-manipulation.md
   - ../methods/action-chunking.md
   - ../methods/vla.md
   - ../tasks/teleoperation.md
   - ../overview/glancewam-vla-crew-10-papers-technology-map.md
-sources:
-  - ../../sources/papers/tonav_arxiv_2608_22296.md
-  - ../../sources/sites/tonav-haochen611.md
-  - ../../sources/blogs/wechat_embodied_station_10_papers_glancewam_vla_crew_2026-08-30.md
-summary: "TONAV（arXiv:2608.22296，湖南大学）：任务导向导航 + 位置–速度动作块，填补四足铰接物体「到达」与「稳定接触」空档；学习代码 Coming Soon。"
 ---
 
 # TONAV：导航从一开始就服务于接触
@@ -46,14 +41,6 @@ summary: "TONAV（arXiv:2608.22296，湖南大学）：任务导向导航 + 位�
 - **空档真实存在：** 「靠近目标」常留下够得到却使不上力的构型。
 - **示范动力学被丢掉：** 只记位置的遥操作会放大跟踪滞后与抖动。
 - **真机铰接物体：** 关抽屉、马桶盖、台灯——接触必须连续。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 湖南大学（Hunan University） |
-| **任务** | 四足底座 + 臂，铰接物体移动操作 |
-| **开源** | **部分开源 / 待发布** — 学习代码 Coming Soon；`haochen611/TONAV` 仅为 Pages |
 
 ## 核心原理（方法）
 
@@ -81,6 +68,14 @@ flowchart LR
 | 采集 | 不要只录位置轨迹；P–V 是后续 chunk 监督的前提 |
 | 导航停止条件 | 停在「可操作」而不是「距离阈值」 |
 | 对照 | 同一次导航到达后换 DP / ACT，才能隔离操作头 |
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 湖南大学（Hunan University） |
+| **任务** | 四足底座 + 臂，铰接物体移动操作 |
+| **开源** | **部分开源 / 待发布** — 学习代码 Coming Soon；`haochen611/TONAV` 仅为 Pages |
 
 ## 实验与评测
 

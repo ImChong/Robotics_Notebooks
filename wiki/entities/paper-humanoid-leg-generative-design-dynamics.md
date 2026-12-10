@@ -2,9 +2,12 @@
 type: entity
 tags: [paper, humanoid, hardware-design, generative-design, electro-hydraulic, eha, lightweight, dynamics-simulation, zju, avic-facri]
 status: complete
-updated: 2026-11-25
-doi: "10.13245/j.hust.260645"
+updated: 2026-12-10
 venue: "华中科技大学学报（自然科学版） 2026, 54(6)"
+summary: "罗元春等（浙大流体动力国重 + 中航西飞控所，华中科技大学学报 2026）：电液混合 5-DoF 人形下肢；Simscape 跳跃仿真提载荷 → Fusion 衍生式多工况轻量化大/小腿连杆（−62.5%/−61.6%），跳跃高度 0.303→0.327 m；无代码开源。"
+original: ../../sources/papers/humanoid_leg_generative_design_hust_j_260645.md
+sources:
+  - ../../sources/papers/humanoid_leg_generative_design_hust_j_260645.md
 related:
   - ../concepts/humanoid-mechanical-layout-design.md
   - ../concepts/planetary-roller-screw-humanoid-leg-actuation.md
@@ -14,10 +17,7 @@ related:
   - ../../roadmap/depth-humanoid-hardware-design.md
   - ../concepts/humanoid-parallel-joint-kinematics.md
   - ./humanoid-robot.md
-sources:
-  - ../../sources/papers/humanoid_leg_generative_design_hust_j_260645.md
-summary: "罗元春等（浙大流体动力国重 + 中航西飞控所，华中科技大学学报 2026）：电液混合 5-DoF 人形下肢；Simscape 跳跃仿真提载荷 → Fusion 衍生式多工况轻量化大/小腿连杆（−62.5%/−61.6%），跳跃高度 0.303→0.327 m；无代码开源。"
-original: ../../sources/papers/humanoid_leg_generative_design_hust_j_260645.md
+doi: 10.13245/j.hust.260645
 ---
 
 # 动力学仿真驱动的人形机器人下肢衍生式设计
@@ -44,16 +44,6 @@ original: ../../sources/papers/humanoid_leg_generative_design_hust_j_260645.md
 - **把「质量螺旋」接到可算的设计闭环：** [负载与质量螺旋](../overview/humanoid-actuator-102-load-and-mass-spiral.md) 讲远端质量为何贵；本文给出一条可操作路径——仿真提工况 → 衍生式减连杆质量 → 同一控制下跳跃高度上升。
 - **电液混合布置可读：** 大力矩关节走 EHA+连杆，姿态/带宽敏感关节走电机直驱，是对 [机械布局 L1–L2](../concepts/humanoid-mechanical-layout-design.md) 的具体实例，也便于与 [PRS 直线腿](../concepts/planetary-roller-screw-humanoid-leg-actuation.md) 对照。
 - **衍生式 ≠ 传统拓扑去料：** 不以固定初始几何抠材料，而在制造与装配约束下「生长」候选拓扑，并显式选增材方向约束——对 Stage 2 结构详设有方法论参考价值。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 浙江大学（ZJU）流体动力基础件与机电系统全国重点实验室；中航工业西安飞行自动控制研究所（AVIC FACRI） |
-| **期刊** | 华中科技大学学报（自然科学版）Vol.54 No.6，页 1–7（2026） |
-| **平台** | 自研电液混合人形下肢样机（仿真为主；未报整机商品名） |
-| **指标** | 骨盆静载 30 kg；原地竖跳 ≥0.3 m；大/小腿长 400 mm |
-| **开源** | **确认未开源** — 无项目页 / GitHub / CAD；仅学报 PDF/WORD |
 
 ## 核心原理
 
@@ -89,6 +79,29 @@ flowchart TB
 - **目标：** \(\min M(x)\)，多方案解集用欧氏距离均匀铺开。
 - **约束：** 应力 ≤ 屈服/安全系数、位移上限、保留体（安装座/法兰）、障碍体（走线/执行器本体/运动包络）、增材方向。
 - **材料/工艺：** Ti6Al4V + 金属增材；最终取 **y 向增材**方案。
+
+## 工程实践
+
+| 项 | 说明 |
+|----|------|
+| **可借鉴清单** | ① 任务指标→DoF/尺寸；② 混合驱动分工；③ 跳跃仿真分阶段；④ 起跳/落地载荷分流；⑤ 保留/障碍体；⑥ 强度+疲劳+模态+瞬态；⑦ 仅改质量重仿真 |
+| **工具链（文内）** | SolidWorks 质量属性 → Simscape Multibody → WEBOTS 交叉验证 → Fusion 360 衍生式 → ANSYS 疲劳 |
+| **源码运行时序图** | **不适用**（确认未开源，无可运行训练/推理/部署入口） |
+| **部署读法** | 把本文当作 [整机硬件路线 Stage 1–2](../../roadmap/depth-humanoid-hardware-design.md) 的电液混合案例，不要当成 RL 控制论文 |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 浙江大学（ZJU）流体动力基础件与机电系统全国重点实验室；中航工业西安飞行自动控制研究所（AVIC FACRI） |
+| **期刊** | 华中科技大学学报（自然科学版）Vol.54 No.6，页 1–7（2026） |
+| **平台** | 自研电液混合人形下肢样机（仿真为主；未报整机商品名） |
+| **指标** | 骨盆静载 30 kg；原地竖跳 ≥0.3 m；大/小腿长 400 mm |
+| **开源** | **确认未开源** — 无项目页 / GitHub / CAD；仅学报 PDF/WORD |
 
 ## 评测与结果
 
@@ -130,20 +143,6 @@ flowchart TB
 - **平台专用：** EHA 与云深处电机规格、连杆几何与增材方向强绑定；换纯电旋转腿需重做工况与保留体。
 - **材料工艺：** SLM Ti6Al4V 疲劳数据与连接界面（复材/金属混合时）仍是工程风险点，见 [机身与材料](../overview/humanoid-hardware-101-chassis-materials.md)。
 
-## 工程实践
-
-| 项 | 说明 |
-|----|------|
-| **可借鉴清单** | ① 任务指标→DoF/尺寸；② 混合驱动分工；③ 跳跃仿真分阶段；④ 起跳/落地载荷分流；⑤ 保留/障碍体；⑥ 强度+疲劳+模态+瞬态；⑦ 仅改质量重仿真 |
-| **工具链（文内）** | SolidWorks 质量属性 → Simscape Multibody → WEBOTS 交叉验证 → Fusion 360 衍生式 → ANSYS 疲劳 |
-| **源码运行时序图** | **不适用**（确认未开源，无可运行训练/推理/部署入口） |
-| **部署读法** | 把本文当作 [整机硬件路线 Stage 1–2](../../roadmap/depth-humanoid-hardware-design.md) 的电液混合案例，不要当成 RL 控制论文 |
-
-## 参考来源
-
-- [动力学仿真驱动的人形机器人下肢衍生式设计（学报归档）](../../sources/papers/humanoid_leg_generative_design_hust_j_260645.md)
-- 罗元春 等，*动力学仿真驱动的人形机器人下肢衍生式设计*，[DOI 10.13245/j.hust.260645](https://doi.org/10.13245/j.hust.260645)，学报页 <http://xb.hust.edu.cn/thesisDetails#10.13245/j.hust.260645&lang=zh>
-
 ## 关联页面
 
 - [人形整机机械布局设计](../concepts/humanoid-mechanical-layout-design.md)
@@ -156,6 +155,11 @@ flowchart TB
 - [人形机器人](./humanoid-robot.md)
 - [Engineering Simulation and Verification Workflow · 工程仿真建模与验证流程](../methods/engineering-simulation-workflow.md)：该工作先用 Simscape 动力学与跳跃仿真提取多工况载荷，再在衍生式轻量化后通过有限元与重仿真闭环验证。
 - [Parametric CAD Workflow · 参数化 CAD 建模流程](../methods/parametric-cad-workflow.md)：该工作基于保留体、障碍体与增材方向等几何约束开展衍生式结构轻量化设计，衔接工程 CAD 建模规范。
+
+## 参考来源
+
+- [动力学仿真驱动的人形机器人下肢衍生式设计（学报归档）](../../sources/papers/humanoid_leg_generative_design_hust_j_260645.md)
+- 罗元春 等，*动力学仿真驱动的人形机器人下肢衍生式设计*，[DOI 10.13245/j.hust.260645](https://doi.org/10.13245/j.hust.260645)，学报页 <http://xb.hust.edu.cn/thesisDetails#10.13245/j.hust.260645&lang=zh>
 
 ## 推荐继续阅读
 

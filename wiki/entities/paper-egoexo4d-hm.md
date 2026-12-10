@@ -2,9 +2,15 @@
 type: entity
 tags: [paper, dataset, human-motion, egocentric, exocentric, ego-exo, smpl-h, mocap, embodied-ai, ut-austin, motion-retargeting]
 status: complete
-updated: 2026-09-26
+updated: 2026-12-10
 arxiv: "2609.30187"
 venue: "arXiv 2026-09-24"
+summary: "Ego-Exo4D-HM（UT Austin，arXiv:2609.30187）在 Ego-Exo4D 标定多视角视频上发布 2,649 takes、104.59 h 的 SMPL-H 4D 重建（ViTPose+HaMeR→三角化→改造 SLAHMR），HF 预计算 npz 与 MIT 管线已开源；global MPJPE 身体 56.21 mm / 手 51.59 mm，为机器人「人视频→可执行监督」补中间层，但策略收益仍待下游验证。"
+original: ../../sources/papers/egoexo4d_hm_arxiv_2609_30187.md
+sources:
+  - ../../sources/papers/egoexo4d_hm_arxiv_2609_30187.md
+  - ../../sources/sites/egoexo4d-hm-abhiram824.md
+  - ../../sources/repos/egoexo4d-human-meshes.md
 related:
   - ../overview/paper-notebook-category-14-human-motion.md
   - ../overview/ego-category-01-data-collection.md
@@ -14,11 +20,6 @@ related:
   - ./paper-egoexomocap.md
   - ../concepts/motion-retargeting.md
   - ../methods/vla.md
-sources:
-  - ../../sources/papers/egoexo4d_hm_arxiv_2609_30187.md
-  - ../../sources/sites/egoexo4d-hm-abhiram824.md
-  - ../../sources/repos/egoexo4d-human-meshes.md
-summary: "Ego-Exo4D-HM（UT Austin，arXiv:2609.30187）在 Ego-Exo4D 标定多视角视频上发布 2,649 takes、104.59 h 的 SMPL-H 4D 重建（ViTPose+HaMeR→三角化→改造 SLAHMR），HF 预计算 npz 与 MIT 管线已开源；global MPJPE 身体 56.21 mm / 手 51.59 mm，为机器人「人视频→可执行监督」补中间层，但策略收益仍待下游验证。"
 ---
 
 # Ego-Exo4D-HM
@@ -86,41 +87,6 @@ flowchart TB
   out -.-> eval
 ```
 
-## 源码运行时序图
-
-生产入口与项目页 [Pipeline 文档](https://abhiram824.github.io/egoexo4d_human_meshes/pipeline.html) 对齐：`scripts/run_pipeline.py` 串联去畸变、相机、2D 姿态、三角化与 SLAHMR 优化；也可只消费 HF 预计算 npz 做渲染。
-
-```mermaid
-sequenceDiagram
-  autonumber
-  participant User as 维护者 / 研究者
-  participant Raw as Ego-Exo4D 原始 take
-  participant Pipe as scripts/run_pipeline.py
-  participant S0 as undistort_egoexo / egocam
-  participant S1 as read_cameras.py
-  participant S2 as bbox + ViTPose + HaMeR
-  participant S3 as triangulate_points.py
-  participant S4 as slahmr/run_opt.py
-  participant HF as HF npz-datasets
-  participant Vis as run_mesh_vis_hands_egoexo.py
-
-  User->>Raw: 下载 takes + 设 EGOEXO4D_DATASET
-  alt 自跑重建
-    User->>Pipe: --video take_name --device_num N
-    Pipe->>S0: Stage 0 去畸变抽帧
-    Pipe->>S1: Stage 1 相机矩阵
-    Pipe->>S2: Stage 2 检测与 2D 姿态
-    Pipe->>S3: Stage 3 三角化
-    Pipe->>S4: Stage 4 SMPL-H smooth_fit（分 chunk）
-    S4-->>User: slahmr 输出 / merged npz
-  else 使用预计算
-    User->>HF: hf download Ego-Exo4D-HM/npz-datasets
-    HF-->>User: points_triangulated_world_results_merged.npz
-  end
-  User->>Vis: --npz_path + 仍依赖 Raw 抽帧
-  Vis-->>User: 各 exo view_*.mp4 网格叠加
-```
-
 ## 核心机制
 
 ### 1）问题设定：从「有视频」到「有 4D mesh」
@@ -149,6 +115,16 @@ sequenceDiagram
 | 对应多视角视频 | **522.96 h**（≈523 h，项目页概览） |
 
 剔除条件：**>10%** 重投影样本 **>50 px**；或 **<50%** 关键点成功三角化。
+
+## 工程实践
+
+| 项 | 建议 |
+|----|------|
+| **最快路径** | 下载 Ego-Exo4D + `hf download` npz → `run_mesh_vis_hands_egoexo.py` 质检叠加 |
+| **自跑管线** | Ubuntu 22.04、CUDA devel、`git clone --recursive`、先 `export EGOEXO4D_DATASET` |
+| **批处理** | `jobs.jsonl` + 多 GPU `filelock` 拉取；`--resume_stage` 或 sentinel 自动续跑 |
+| **机器人下游** | 将 SMPL-H 轨迹经 [motion-retargeting](../concepts/motion-retargeting.md) 到目标人形/操作空间；ego 视频作观测、HM 作 **伪标签** 时需单独验证 Sim2Real 与 embodiment gap |
+| **源码** | [sources/repos/egoexo4d-human-meshes.md](../../sources/repos/egoexo4d-human-meshes.md) |
 
 ## 数据集速查
 
@@ -180,24 +156,6 @@ sequenceDiagram
 | [Human-as-Humanoid](./paper-human-as-humanoid.md) | 同步 ego-exo + PrimeU | **60-DoF 机器人 action chunks** | 直接 VLA 监督；几何链比 HM 长 |
 | [EgoExoMoCap](./paper-egoexomocap.md) | 在线多 HMD 互观测 | 实时 SMPL 序列 | 采集拓扑不同；非 Ego-Exo4D 批量重建 |
 
-## 工程实践
-
-| 项 | 建议 |
-|----|------|
-| **最快路径** | 下载 Ego-Exo4D + `hf download` npz → `run_mesh_vis_hands_egoexo.py` 质检叠加 |
-| **自跑管线** | Ubuntu 22.04、CUDA devel、`git clone --recursive`、先 `export EGOEXO4D_DATASET` |
-| **批处理** | `jobs.jsonl` + 多 GPU `filelock` 拉取；`--resume_stage` 或 sentinel 自动续跑 |
-| **机器人下游** | 将 SMPL-H 轨迹经 [motion-retargeting](../concepts/motion-retargeting.md) 到目标人形/操作空间；ego 视频作观测、HM 作 **伪标签** 时需单独验证 Sim2Real 与 embodiment gap |
-| **源码** | [sources/repos/egoexo4d-human-meshes.md](../../sources/repos/egoexo4d-human-meshes.md) |
-
-## 局限与风险
-
-- **绑定 Ego-Exo4D 生态**：不是「任意手机视频即插即用」；无原始 take 与标定则无法复现或渲染。
-- **重建 ≠ 任务标签**：缺少物体 affordance、接触力、机器人关节角；接到策略仍需 IK/重定向与任务定义（对比 [Human-as-Humanoid](./paper-human-as-humanoid.md) 的 PrimeU 标签链）。
-- **质量过滤仍留误差**：~5–6 cm global MPJPE 与 17% 丢弃率意味着长序列、严重遮挡或非常规姿态需人工筛 take。
-- **计算与依赖重**：detectron2、HaMeR、SLAHMR 子模块与 CUDA 扩展；与轻量 ego-only 方法（如 [EgoExoMoCap](./paper-egoexomocap.md) 的在线 HMD 设定）场景不同。
-- **机器人收益未证**：论文动机讨论人形与 VLA，但 **无** 在本数据集上训练/deploy 机器人策略的结果——「拍下人做事的视频机器人就能照着学吗？」→ **有了更对齐的 3D 说明书，但学会多少还要后续实验。**
-
 ## 结论
 
 **Ego-Exo4D-HM 的价值是把 Ego-Exo4D 从「多视角活动视频库」推进到「带 SMPL-H 4D 监督的可复用层」，开源管线与 HF npz 降低重复重建成本，但机器人能否「照着学」仍取决于重定向、动作空间与任务评测，而非数据集单独成立。**
@@ -208,6 +166,14 @@ sequenceDiagram
 - 工程上优先 **HF npz + 可视化** 做 take 质检，再决定是否自跑 pipeline 改模块。
 - 与 [EgoExoMoCap](./paper-egoexomocap.md) 互补：后者偏 **在线分布式 HMD 动捕**；HM 偏 **已发布 Ego-Exo4D 批量离线重建**。
 - 引用规模时用 **104.59 h 运动 / 2649 takes**，多视角 **~523 h 视频** 勿与运动时长混为一谈。
+
+## 局限与风险
+
+- **绑定 Ego-Exo4D 生态**：不是「任意手机视频即插即用」；无原始 take 与标定则无法复现或渲染。
+- **重建 ≠ 任务标签**：缺少物体 affordance、接触力、机器人关节角；接到策略仍需 IK/重定向与任务定义（对比 [Human-as-Humanoid](./paper-human-as-humanoid.md) 的 PrimeU 标签链）。
+- **质量过滤仍留误差**：~5–6 cm global MPJPE 与 17% 丢弃率意味着长序列、严重遮挡或非常规姿态需人工筛 take。
+- **计算与依赖重**：detectron2、HaMeR、SLAHMR 子模块与 CUDA 扩展；与轻量 ego-only 方法（如 [EgoExoMoCap](./paper-egoexomocap.md) 的在线 HMD 设定）场景不同。
+- **机器人收益未证**：论文动机讨论人形与 VLA，但 **无** 在本数据集上训练/deploy 机器人策略的结果——「拍下人做事的视频机器人就能照着学吗？」→ **有了更对齐的 3D 说明书，但学会多少还要后续实验。**
 
 ## 关联页面
 

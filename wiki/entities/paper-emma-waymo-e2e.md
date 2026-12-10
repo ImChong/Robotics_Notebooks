@@ -1,17 +1,16 @@
 ---
 type: entity
-tags:
-  - paper
-  - autonomous-driving
-  - end-to-end
-  - multimodal
-  - gemini
-  - waymo
-  - google
+tags: [paper, autonomous-driving, end-to-end, multimodal, gemini, waymo, google]
 status: complete
-updated: 2026-09-15
-venue: "TMLR"
+updated: 2026-12-10
 arxiv: "2410.23262"
+venue: "TMLR"
+summary: "EMMA（Waymo）（arXiv:2410.23262，TMLR）：在 Gemini 多模态大模型上，把导航/状态等非传感器输入与轨迹/检测/路网输出统一成自然语言，实现真正的多任务统一空间。 开源：未开源。"
+original: ../../sources/papers/e2e_ad_emma_waymo_e2e.md
+sources:
+  - ../../sources/blogs/wechat_shenlan_ai_ad_e2e_top10.md
+  - ../../sources/papers/e2e_ad_emma_waymo_e2e.md
+  - ../../sources/sites/waymo-emma-blog.md
 related:
   - ../overview/e2e-autonomous-driving-top10-algorithms.md
   - ../overview/autonomous-driving-core-algorithms-series.md
@@ -19,11 +18,6 @@ related:
   - ./paper-s-squared-vla.md
   - ./paper-m4world.md
   - ../methods/vla.md
-sources:
-  - ../../sources/blogs/wechat_shenlan_ai_ad_e2e_top10.md
-  - ../../sources/papers/e2e_ad_emma_waymo_e2e.md
-  - ../../sources/sites/waymo-emma-blog.md
-summary: "EMMA（Waymo）（arXiv:2410.23262，TMLR）：在 Gemini 多模态大模型上，把导航/状态等非传感器输入与轨迹/检测/路网输出统一成自然语言，实现真正的多任务统一空间。 开源：未开源。"
 ---
 
 # EMMA（Waymo）（EMMA: End-to-End Multimodal Model for Autonomous Driving · arXiv:2410.23262）
@@ -52,17 +46,6 @@ summary: "EMMA（Waymo）（arXiv:2410.23262，TMLR）：在 Gemini 多模态大
 - 同一模型换 Prompt 即可联合运动规划、3D 检测与道路图构建，并出现多任务互相增益。
 - 可输出驾驶理由，缓解纯数值 E2E 黑盒问题。
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| **机构** | 韦莫（Waymo） |
-| **arXiv** | [2410.23262](https://arxiv.org/abs/2410.23262) |
-| Venue | TMLR |
-| **演进线索** | 一切皆语言 |
-| **开源** | **未开源** — Waymo 研究博客与论文未提供可运行官方代码/权重；依赖内部数据与 Gemini。 |
-| **指标索引** | nuScenes 与 Waymo Open 上具竞争力；内部大规模数据的 EMMA+ / EFM+（w/ CoT）在 WOMD 等设定下相对 MotionLM/Wayformer 有显著提升（以论文表为准）。 |
-
 ## 核心原理
 
 ### 统一语言接口
@@ -84,10 +67,25 @@ flowchart LR
   Gemini --> Why[驾驶理由]
 ```
 
+## 工程实践
 
-## 源码运行时序图
+| 维度 | 记录 |
+|------|------|
+| 典型评测 | nuScenes / NAVSIM / Bench2Drive / Waymo Open（依论文） |
+| 开源状态 | **未开源** — Waymo 研究博客与论文未提供可运行官方代码/权重；依赖内部数据与 Gemini。 |
+| 复现入口 | https://waymo.com/blog/2024/10/introducing-emma/ |
+| 工程关注点 | 延迟、帧间一致性、可解释中间量表征、与模块化栈的接口 |
 
-**不适用** — Waymo 研究博客与论文未提供可运行官方代码/权重；依赖内部数据与 Gemini。。
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| **机构** | 韦莫（Waymo） |
+| **arXiv** | [2410.23262](https://arxiv.org/abs/2410.23262) |
+| Venue | TMLR |
+| **演进线索** | 一切皆语言 |
+| **开源** | **未开源** — Waymo 研究博客与论文未提供可运行官方代码/权重；依赖内部数据与 Gemini。 |
+| **指标索引** | nuScenes 与 Waymo Open 上具竞争力；内部大规模数据的 EMMA+ / EFM+（w/ CoT）在 WOMD 等设定下相对 MotionLM/Wayformer 有显著提升（以论文表为准）。 |
 
 ## 实验与评测
 
@@ -105,15 +103,6 @@ flowchart LR
 | [DriveVLM](./paper-drivevlm.md) | 外挂式 CoT | 更易接传统栈 |
 | [Senna](./paper-senna.md) | 语言只做高层决策 | 开源可复现 |
 | Ego [EMMA](./paper-ego-04-emma.md) | **同名不同域** | 操作数据共训，非驾驶 |
-
-## 工程实践
-
-| 维度 | 记录 |
-|------|------|
-| 典型评测 | nuScenes / NAVSIM / Bench2Drive / Waymo Open（依论文） |
-| 开源状态 | **未开源** — Waymo 研究博客与论文未提供可运行官方代码/权重；依赖内部数据与 Gemini。 |
-| 复现入口 | https://waymo.com/blog/2024/10/introducing-emma/ |
-| 工程关注点 | 延迟、帧间一致性、可解释中间量表征、与模块化栈的接口 |
 
 ## 结论
 

@@ -1,24 +1,22 @@
 ---
 type: entity
 project_id: cel-fleet-experience
-tags:
-  - paper
-  - vla
-  - policy-learning
+tags: [paper, vla, policy-learning]
 status: complete
-updated: 2026-10-31
+updated: 2026-12-10
 arxiv: "2610.25736"
-project: https://cel-robot-learning.github.io
+project: "https://cel-robot-learning.github.io"
+summary: "CEL Fleet Experience（arXiv:2610.25736）：CEL用失败情境检索机群成功片段，配合异步系统更新共享策略；真实多任务与机群规模实验支持收益，免新增人工纠错不等于初始策略无需人工数据。"
+original: ../../sources/papers/cel_fleet_experience_arxiv_2610_25736.md
+sources:
+  - ../../sources/papers/cel_fleet_experience_arxiv_2610_25736.md
+  - ../../sources/sites/cel-fleet-experience.md
+  - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
 related:
   - ../methods/vla.md
   - ../methods/imitation-learning.md
   - ../methods/reinforcement-learning.md
   - ../overview/embodied-station-2026-10-31-50-papers-technology-map.md
-sources:
-  - ../../sources/papers/cel_fleet_experience_arxiv_2610_25736.md
-  - ../../sources/sites/cel-fleet-experience.md
-  - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
-summary: "CEL Fleet Experience（arXiv:2610.25736）：CEL用失败情境检索机群成功片段，配合异步系统更新共享策略；真实多任务与机群规模实验支持收益，免新增人工纠错不等于初始策略无需人工数据。"
 ---
 
 # CEL Fleet Experience（arXiv:2610.25736）
@@ -72,9 +70,9 @@ flowchart TD
 | **要点** | CEL用失败情境检索机群成功片段，配合异步系统更新共享策略；真实多任务与机群规模实验支持收益，免新增人工纠错不等于初始策略无需人工数据。 |
 | **文内指标** | 公众号未给具体数字，本页不引用。 |
 
-## 源码运行时序图
+## 工程实践
 
-**部分开源** — 公众号只给 RLinf 通用框架仓库（git ls-remote 可达）与项目页；项目页仅链接该框架，未确认含 CEL 专属代码，不当作完整开源。 待可运行代码公开后补图。
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 实验与评测
 
@@ -93,6 +91,10 @@ flowchart TD
 2. 核心机制：CEL用失败情境检索机群成功片段，配合异步系统更新共享策略；真实多任务与机群规模实验支持收益，免新增人工纠错不等于初始策略无需人工数据。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [vla](../methods/vla.md)
@@ -106,6 +108,7 @@ flowchart TD
 - [wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md](../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md)
 - [arXiv:2610.25736](https://arxiv.org/abs/2610.25736)
 - [arXiv PDF](https://arxiv.org/pdf/2610.25736)：已通读方法部分（实验与附录以略读为准）：§1 引言、§3 CEL 概览、§3.1 FERT 四步（含式 (2)–(13)）、§3.2 FATS 架构与 3.2.1–3.2.2 概览；§3.2.3 HotSwarm 控制面细节及 §3.1.5 理论分析以略读为准
+- [cel-fleet-experience](../../sources/sites/cel-fleet-experience.md)
 
 ## 推荐继续阅读
 

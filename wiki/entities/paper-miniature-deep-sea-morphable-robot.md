@@ -1,29 +1,19 @@
 ---
 type: entity
-tags:
-  - paper
-  - soft-robotics
-  - deep-sea
-  - pressure-tolerant
-  - multimodal-locomotion
-  - morphable-robot
-  - bioinspired
-  - underwater-robotics
-  - buaa
-  - science-robotics
+tags: [paper, soft-robotics, deep-sea, pressure-tolerant, multimodal-locomotion, morphable-robot, bioinspired, underwater-robotics, buaa, science-robotics]
 status: complete
 updated: 2026-12-10
-doi: "10.1126/scirobotics.adp7821"
 venue: "Science Robotics 2025"
+summary: "Science Robotics 2025：无刚性耐压舱的仿生深海软体可变形机器人，压力等效设计在深渊级水压下工作，融合游泳/爬行/滑翔三模态，深海现场验证。通讯作者：文力与丁希仑（北航）。"
+original: ../../sources/blogs/wechat_shenlan_scirobotics_china_top3_2026-07-02.md
+sources:
+  - ../../sources/blogs/wechat_shenlan_scirobotics_china_top3_2026-07-02.md
+  - ../../sources/papers/miniature_deep_sea_morphable_scirobotics_2025.md
 related:
   - ../tasks/locomotion.md
   - ./paper-octopus-inspired-esoam-soft-arm.md
   - ./paper-aerial-aquatic-remora-hitchhiking-robot.md
-sources:
-  - ../../sources/blogs/wechat_shenlan_scirobotics_china_top3_2026-07-02.md
-  - ../../sources/papers/miniature_deep_sea_morphable_scirobotics_2025.md
-summary: "Science Robotics 2025：无刚性耐压舱的仿生深海软体可变形机器人，压力等效设计在深渊级水压下工作，融合游泳/爬行/滑翔三模态，深海现场验证。通讯作者：文力与丁希仑（北航）。"
-original: ../../sources/papers/miniature_deep_sea_morphable_scirobotics_2025.md
+doi: 10.1126/scirobotics.adp7821
 ---
 
 # 深海软体可变形机器人：压力等效多模态运动
@@ -53,6 +43,28 @@ original: ../../sources/papers/miniature_deep_sea_morphable_scirobotics_2025.md
 - **多模态运动的深海实证：** 单一平台融合游泳（高效中层巡航）、爬行（海底稳定定位）、滑翔（低能耗定向移动）三种模态，在深海中切换，是软体机器人多模态研究从实验室向真实极端环境推进的标志性工作。
 - **小型化意义：** "Miniature"意味着可批量部署、低成本、高覆盖；多机协同的深海探测网络在此基础上具备可行性，与[多旋翼集群](./crazyswarm2.md)在空中领域的意义平行。
 
+## 核心机制（提炼）
+
+| 模块 | 设计方案 | 关键意义 |
+|------|----------|----------|
+| **压力等效** | 内外压平衡 + 开放/充液腔 | 消除耐压舱，重量-深度解耦 |
+| **DEA 驱动翼鳍** | 高压驱动介电弹性体薄膜扑动 | 压力不敏感，可在深渊下正常工作 |
+| **多腿爬行机构** | 软腿接触海底，液压或腱绳驱动 | 适应礁石/沉积物等非结构化底质 |
+| **滑翔姿态控制** | 内部质量块偏移 or 浮力调节 | 低能耗长距离定向移动 |
+| **材料选型** | 超弹性硅胶（Ecoflex / DragonSkin 系列）| 高压下弹性模量变化 < 5%（文献背景） |
+| **深海封装** | 传感/通信模块充液浸没 | 消除密封界面压差，延长寿命 |
+
+## 工程实践
+
+- **压力等效设计入门路径：** 可从浅水（< 100 m）开始验证充液腔体的密封与传感稳定性，逐步向更深处推进；优先选用经海水兼容性验证的弹性材料（Ecoflex 0050 已有相关文献）。
+- **DEA 深海应用要点：** 需使用与海水电气绝缘的驱动电路；高压电源小型化是关键硬件挑战；建议参考 Harvard/MIT 相关深海 DEA 工作（Keplinger et al. 系列）。
+- **多模态切换传感器：** 深度（压力）传感器 + 惯性测量单元（IMU）+ 可选接触传感器构成最小传感套件，用于触发游泳/爬行/滑翔模态切换。
+- **与浅水平台的关系：** 本机设计原则与[章鱼软臂（E-SOAM）](./paper-octopus-inspired-esoam-soft-arm.md)的液态金属柔性传感共享"软材料极端形变下传感稳定性"的工程逻辑，可互为参考。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 系统设计与压力等效原理
 
 ```mermaid
@@ -77,17 +89,6 @@ flowchart TB
   challenge --> pt --> loco
   loco --> field["深海现场验证<br/>（含深渊级压力段）"]
 ```
-
-## 核心机制（提炼）
-
-| 模块 | 设计方案 | 关键意义 |
-|------|----------|----------|
-| **压力等效** | 内外压平衡 + 开放/充液腔 | 消除耐压舱，重量-深度解耦 |
-| **DEA 驱动翼鳍** | 高压驱动介电弹性体薄膜扑动 | 压力不敏感，可在深渊下正常工作 |
-| **多腿爬行机构** | 软腿接触海底，液压或腱绳驱动 | 适应礁石/沉积物等非结构化底质 |
-| **滑翔姿态控制** | 内部质量块偏移 or 浮力调节 | 低能耗长距离定向移动 |
-| **材料选型** | 超弹性硅胶（Ecoflex / DragonSkin 系列）| 高压下弹性模量变化 < 5%（文献背景） |
-| **深海封装** | 传感/通信模块充液浸没 | 消除密封界面压差，延长寿命 |
 
 ## 与深海机器人发展脉络对比
 
@@ -124,12 +125,13 @@ flowchart TB
 - **代码与设计未开源：** 截至 2026-07-20，**无官方代码仓库或 CAD 文件公开**；Supplementary 含材料与驱动参数，控制代码及制造图纸未发布，完整复现需大量硬件投入。
 - **深海测试门槛极高：** 验证需要深海测试船与作业支持，普通实验室无法复现全功能测试。
 
-## 工程实践
+## 关联页面
 
-- **压力等效设计入门路径：** 可从浅水（< 100 m）开始验证充液腔体的密封与传感稳定性，逐步向更深处推进；优先选用经海水兼容性验证的弹性材料（Ecoflex 0050 已有相关文献）。
-- **DEA 深海应用要点：** 需使用与海水电气绝缘的驱动电路；高压电源小型化是关键硬件挑战；建议参考 Harvard/MIT 相关深海 DEA 工作（Keplinger et al. 系列）。
-- **多模态切换传感器：** 深度（压力）传感器 + 惯性测量单元（IMU）+ 可选接触传感器构成最小传感套件，用于触发游泳/爬行/滑翔模态切换。
-- **与浅水平台的关系：** 本机设计原则与[章鱼软臂（E-SOAM）](./paper-octopus-inspired-esoam-soft-arm.md)的液态金属柔性传感共享"软材料极端形变下传感稳定性"的工程逻辑，可互为参考。
+- [运动任务（Locomotion）](../tasks/locomotion.md) — 游泳/爬行/滑翔三模态运动
+- [章鱼软臂仿生（北航文力组 Science Robotics 2023）](./paper-octopus-inspired-esoam-soft-arm.md)
+- [两栖印鱼搭便车机器人（北航文力组 Science Robotics 2022）](./paper-aerial-aquatic-remora-hitchhiking-robot.md)
+- [仿生多模态机器人综述（Science Robotics 2026）](./paper-bioinspired-multimodal-robotics.md) — 软材料 + 多模态切换的上位框架
+- [Hybrid Locomotion (混合运动)](../tasks/hybrid-locomotion.md)：对照融合游泳、爬行与滑翔等多模态切换的混合运动系统设计。
 
 ## 参考来源
 
@@ -139,14 +141,6 @@ flowchart TB
 - Li et al. (2021), *A bioinspired soft robot for deep-sea application*, Science Advances — 同组前序工作，压力等效原理验证
 - Keplinger et al. (2013), *Stretchable, transparent, ionic conductors*, Science — DEA 深水应用基础
 - Teoh et al. (2018), *A pressure-tolerant soft robot*, Soft Robotics — 压力等效软体机器人早期工作
-
-## 关联页面
-
-- [运动任务（Locomotion）](../tasks/locomotion.md) — 游泳/爬行/滑翔三模态运动
-- [章鱼软臂仿生（北航文力组 Science Robotics 2023）](./paper-octopus-inspired-esoam-soft-arm.md)
-- [两栖印鱼搭便车机器人（北航文力组 Science Robotics 2022）](./paper-aerial-aquatic-remora-hitchhiking-robot.md)
-- [仿生多模态机器人综述（Science Robotics 2026）](./paper-bioinspired-multimodal-robotics.md) — 软材料 + 多模态切换的上位框架
-- [Hybrid Locomotion (混合运动)](../tasks/hybrid-locomotion.md)：对照融合游泳、爬行与滑翔等多模态切换的混合运动系统设计。
 
 ## 推荐继续阅读
 

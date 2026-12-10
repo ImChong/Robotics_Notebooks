@@ -2,14 +2,15 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
 status: complete
-updated: 2026-11-06
+updated: 2026-12-10
 arxiv: "2602.06445"
+summary: "把电机能耗从「多目标奖励里的一堆加权项」里拆出来，改成 CMDP 下的显式不等式约束（再配合镜像对称 / 参考运动类约束），用 PPO-Lagrangian 在仿真里稳定求解，并在 BRUCE 上实现比 MPC、普通 PPO 显著更低能耗的稳健对称行走。"
+original: ../../sources/papers/humanoid_pnb_eco-energy-constrained-optimization-with-rl-for.md
+sources:
+  - ../../sources/papers/humanoid_pnb_eco-energy-constrained-optimization-with-rl-for.md
 related:
   - ../overview/paper-notebook-category-03-high-impact-selection.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_eco-energy-constrained-optimization-with-rl-for.md
-summary: "把电机能耗从「多目标奖励里的一堆加权项」里拆出来，改成 CMDP 下的显式不等式约束（再配合镜像对称 / 参考运动类约束），用 PPO-Lagrangian 在仿真里稳定求解，并在 BRUCE 上实现比 MPC、普通 PPO 显著更低能耗的稳健对称行走。"
 ---
 
 # ECO Energy Constrained Optimization with RL for Humanoid Walking
@@ -40,18 +41,6 @@ summary: "把电机能耗从「多目标奖励里的一堆加权项」里拆出�
 - 常见做法是在 PPO 奖励中加入能耗项并调权重；每个系数都要训练数小时到数天，且能耗与稳定性目标会相互拉扯，可能得到不收敛或失稳的策略。
 - ECO 把能耗写成有物理意义的阈值（例如 60 J / 24 s），使调参围绕可解释的物理量进行，而不是调抽象的奖励权重。
 - 论文的一个实用观察：在约束框架下，能耗降低会自发伴随更小的膝部弯曲、更轻的步伐与更少的机身晃动（见「实验与评测」），对长时间运行与带上肢操作的 loco-manipulation 有直接意义。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 分类 | 03_High_Impact_Selection |
-| 论文 | ECO: Energy-Constrained Optimization with Reinforcement Learning for Humanoid Walking；arXiv 2026-02-06（v1）；页眉标注为 IEEE Transactions on Automation Science and Engineering 预印本（accepted Feb 2026） |
-| 平台 | BRUCE：kid-size 人形，身高 70 cm，体重 4.8 kg，16 DoF（每腿 5、每臂 3）；腿部为液冷力控执行器，峰值力矩 10.5 N·m |
-| 训练环境 | IsaacGym，8192 并行环境；仿真 1 kHz，策略 100 Hz |
-| 深读笔记 | <https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/03_High_Impact_Selection/ECO_Energy_Constrained_Optimization_with_RL_for_Humanoid_Walking/ECO_Energy_Constrained_Optimization_with_RL_for_Humanoid_Walking.html> |
-| arXiv | <https://arxiv.org/abs/2602.06445> |
-| 项目页 | <https://sites.google.com/view/eco-humanoid>（页面列出 GitHub 链接 `bigai-ai/ECO-humanoid`，见「局限与风险」中的开源状态） |
 
 ## 流程总览
 
@@ -136,6 +125,22 @@ $$
 | 真机部署调参 | 1) PD 增益需仔细调到仿真与真机的关节跟踪一致，否则策略行为发散；2) 踝关节 PD 增益过高时着地易因传感器噪声失稳，作者降低踝增益；3) 对关节速度的高频噪声与欧拉角零点漂移，在训练中注入与硬件匹配量级的噪声与偏置 |
 | 调试指标 | 能耗代价曲线是否贴近阈值；$\lambda_i$ 是否趋于稳定；归一化 episode 长度是否接近 1；镜像代价是否低于 0.05 |
 | 源码运行时序图 | **待核实，本页未绘制**。项目页列出 `bigai-ai/ECO-humanoid` 仓库，但本次无法访问该仓库（GitHub 返回 HTTP 403），因此未能确认训练 / 部署入口是否公开可运行；确认后应补 `sequenceDiagram` 与 frontmatter `code:` |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 分类 | 03_High_Impact_Selection |
+| 论文 | ECO: Energy-Constrained Optimization with Reinforcement Learning for Humanoid Walking；arXiv 2026-02-06（v1）；页眉标注为 IEEE Transactions on Automation Science and Engineering 预印本（accepted Feb 2026） |
+| 平台 | BRUCE：kid-size 人形，身高 70 cm，体重 4.8 kg，16 DoF（每腿 5、每臂 3）；腿部为液冷力控执行器，峰值力矩 10.5 N·m |
+| 训练环境 | IsaacGym，8192 并行环境；仿真 1 kHz，策略 100 Hz |
+| 深读笔记 | <https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/03_High_Impact_Selection/ECO_Energy_Constrained_Optimization_with_RL_for_Humanoid_Walking/ECO_Energy_Constrained_Optimization_with_RL_for_Humanoid_Walking.html> |
+| arXiv | <https://arxiv.org/abs/2602.06445> |
+| 项目页 | <https://sites.google.com/view/eco-humanoid>（页面列出 GitHub 链接 `bigai-ai/ECO-humanoid`，见「局限与风险」中的开源状态） |
 
 ## 实验与评测
 

@@ -1,17 +1,13 @@
 ---
 type: entity
 project_id: elastic-test-time-compute-gcp
-tags:
-  - paper
-  - diffusion-policy
-  - vla
-  - test-time-scaling
-  - reinforcement-learning
-  - cmu
+tags: [paper, diffusion-policy, vla, test-time-scaling, reinforcement-learning, cmu]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2606.31132"
-original:
+summary: "ELASTIC（arXiv:2606.31132，CMU）：把生成式控制策略的测试时算力分配建成元 MDP，用 SAC 训练元策略在冻结基策略的去噪循环里逐状态决定各样本的步长与剪枝；扩散策略仿真上在匹配算力下优于 Fixed 与纯顺序基线，π0.5 单任务真机上成功率与 Best-of-10 相当、延迟低 34%。"
+original: ../../sources/papers/elastic_arxiv_2606_31132.md
+sources:
   - ../../sources/papers/elastic_arxiv_2606_31132.md
 related:
   - ../methods/diffusion-policy.md
@@ -24,9 +20,6 @@ related:
   - ./paper-pi05-open-world-vla.md
   - ./libero-benchmark.md
   - ./paper-ttco-test-time-compute-humanoid-bfm.md
-sources:
-  - ../../sources/papers/elastic_arxiv_2606_31132.md
-summary: "ELASTIC（arXiv:2606.31132，CMU）：把生成式控制策略的测试时算力分配建成元 MDP，用 SAC 训练元策略在冻结基策略的去噪循环里逐状态决定各样本的步长与剪枝；扩散策略仿真上在匹配算力下优于 Fixed 与纯顺序基线，π0.5 单任务真机上成功率与 Best-of-10 相当、延迟低 34%。"
 ---
 
 # ELASTIC：为生成式控制策略学习自适应的测试时算力分配（arXiv:2606.31132）
@@ -87,6 +80,10 @@ flowchart TD
 - **VLA（§5.3）：** π0.5 的 LIBERO-10（RTX 4090）与 Franka + π0.5-DROID 真机（RTX 6000）；元策略条件于 π0.5 观测嵌入（无特权状态）；验证器为微调的 V-GPS，真机用 Cal-QL，否则分不开选错杯子的失败模式（附录 7.5.2）。
 - **超参（§5.3、附录 7.6）：** 仿真 α = 0.13、β = 0.1；真机测 (0.13,0.1)、(0.2,0.1)、(0.13,0.2)；真机用 60 条离线 demo 与 30 次在线 rollout；延迟为客户端 infer() 往返时间，含元策略、基策略与验证器（附录 7.4）。
 - **学到的行为（§5.2，作者自述）：** Can Paired 中拿起阶段顺序步数升高，模式分叉处并行样本升高，之后两轴都回落；Square MH 比 PH 整体分到更多算力。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 评测证据与清单说法的对比核对
 

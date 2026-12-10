@@ -2,7 +2,11 @@
 type: concept
 tags: [dexterous-hand, payload, metrics, end-effector, humanoid-hardware, evaluation]
 status: complete
-updated: 2026-11-01
+updated: 2026-12-10
+summary: "灵巧手的「最大负载」是任务结果而非产品属性：必须先区分抓握力/指尖力/被动载荷等口径，再结合自由度分层、力控、精度、触觉、寿命、轻量化、传动架构与系统边界，才能得到可比较的评价体系（Zane Hub 观点文章整理）。"
+original: ../../sources/blogs/wechat_zane_hub_dexterous_hand_payload_core_metrics_2026-10-15.md
+sources:
+  - ../../sources/blogs/wechat_zane_hub_dexterous_hand_payload_core_metrics_2026-10-15.md
 related:
   - ./dexterous-hand-industry-core-players.md
   - ./dexterous-kinematics.md
@@ -12,9 +16,6 @@ related:
   - ../overview/humanoid-hardware-101-sensing-end-effectors.md
   - ../overview/humanoid-hardware-101-linear-transmission-bearings.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
-sources:
-  - ../../sources/blogs/wechat_zane_hub_dexterous_hand_payload_core_metrics_2026-10-15.md
-summary: "灵巧手的「最大负载」是任务结果而非产品属性：必须先区分抓握力/指尖力/被动载荷等口径，再结合自由度分层、力控、精度、触觉、寿命、轻量化、传动架构与系统边界，才能得到可比较的评价体系（Zane Hub 观点文章整理）。"
 ---
 
 # 灵巧手负载与核心指标
@@ -41,6 +42,15 @@ summary: "灵巧手的「最大负载」是任务结果而非产品属性：必�
 - 展会上「10 kg 哑铃」「负载 30 kg」「抓握力 50 N」等数字难以复现，把任务结果当产品参数会造成口径混淆。
 - 灵巧手是否能落地、长期稳定干活，由一组相互制约的工程指标决定；负载只是第一道门槛，而非充分条件。
 - 为采购、选型和跨厂商比较提供「每个数字必须带口径与条件」的统一框架。
+
+## 核心机制
+
+灵巧手的「最大负载」是任务结果而非产品属性：必须先区分抓握力/指尖力/被动载荷等口径，再结合自由度分层、力控、精度、触觉、寿命、轻量化、传动架构与系统边界，才能得到可比较的评价体系（Zane Hub 观点文章整理）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 一、负载的三种口径
 
@@ -166,21 +176,13 @@ flowchart TD
     D3 --> Long
 ```
 
-## 核心机制
-
-灵巧手的「最大负载」是任务结果而非产品属性：必须先区分抓握力/指尖力/被动载荷等口径，再结合自由度分层、力控、精度、触觉、寿命、轻量化、传动架构与系统边界，才能得到可比较的评价体系（Zane Hub 观点文章整理）。
-
-## 工程实践
-
-- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
-- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
-
 ## 局限与风险
 
 - 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
 - 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
 ## 关联页面
+
 - [灵巧手行业核心企业与工程约束（Zane Hub 综述）](./dexterous-hand-industry-core-players.md) — 五模块、四类阵营与四个工程矛盾（作者表述，未核实）
 
 - [灵巧手运动学](./dexterous-kinematics.md)：自由度、抓取构型的运动学基础

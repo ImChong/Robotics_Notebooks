@@ -3,8 +3,12 @@ type: entity
 project_id: morfic
 tags: [paper, rl, ppo, locomotion, quadruped, cross-embodiment, sim2real, umd, george-mason]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2603.14554"
+summary: "MorFiC（arXiv:2603.14554）：PPO 只改 critic，用形态潜变量对隐层做 FiLM 调制以缓解多形态下共享 critic 的价值偏差，Go2 单源训练后在 6 款其他四足上仿真零样本迁移并在 Go1/Go2 真机部署；速度提升主要来自 A1、Cheetah、B1，但训练机与部分稳定性指标并不占优。"
+original: ../../sources/papers/morfic_arxiv_2603_14554.md
+sources:
+  - ../../sources/papers/morfic_arxiv_2603_14554.md
 related:
   - ../methods/ppo.md
   - ../methods/gae.md
@@ -20,11 +24,6 @@ related:
   - ./paper-walk-these-ways-quadruped-mob.md
   - ./paper-rapid-locomotion-rl.md
   - ./paper-notebook-embodiment-aware-generalist-specialist-distillat.md
-sources:
-  - ../../sources/papers/morfic_arxiv_2603_14554.md
-original:
-  - ../../sources/papers/morfic_arxiv_2603_14554.md
-summary: "MorFiC（arXiv:2603.14554）：PPO 只改 critic，用形态潜变量对隐层做 FiLM 调制以缓解多形态下共享 critic 的价值偏差，Go2 单源训练后在 6 款其他四足上仿真零样本迁移并在 Go1/Go2 真机部署；速度提升主要来自 A1、Cheetah、B1，但训练机与部分稳定性指标并不占优。"
 ---
 
 # MorFiC：用 FiLM 调制 critic 修正跨形态价值偏差（arXiv:2603.14554）
@@ -92,6 +91,10 @@ flowchart LR
 - **测试时需要什么（Table III）：** 需要目标机器人的形态参数（Morph@test 为 ✓）并使用历史观测（Hist@test 为 ✓，ht 为 15 帧 × 48 维，Table II）。所谓零样本指不再训练或微调，不是不需要目标机器人信息（§III-A）。
 - **真机（§VII）：** 机载 LCM 状态估计，Go1 与 Go2 均未微调；作者列出的失败来源为延迟与状态估计漂移、接触不匹配、Go2 的观测或动作缩放不一致以及保守的安全层（§VII-B）。
 - **代码：** 论文未给出仓库链接，故 frontmatter 不写 `code:`。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 评测证据与清单说法的对比核对
 

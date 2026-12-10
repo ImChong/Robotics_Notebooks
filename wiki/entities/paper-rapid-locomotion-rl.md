@@ -2,9 +2,20 @@
 type: entity
 tags: [paper, rl, locomotion, quadruped, sim2real, mit, agility]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
 arxiv: "2205.02824"
-code: https://github.com/Improbable-AI/rapid-locomotion-rl
+code: "https://github.com/Improbable-AI/rapid-locomotion-rl"
+summary: "Margolis et al. arXiv:2205.02824：端到端 RL 使 Mini Cheetah 野外高速至 3.9 m/s；速度课程 + 在线系统辨识式 Sim2Real。博文别名 Agile Locomotion via Model-free Learning。"
+original: ../../sources/papers/rapid_locomotion_rl_arxiv_2205_02824.md
+sources:
+  - ../../sources/papers/freedof_sim2real_44_catalog.md
+  - ../../sources/papers/rapid_locomotion_rl_arxiv_2205_02824.md
+  - ../../sources/repos/improbable-ai-rapid-locomotion-rl.md
+  - ../../sources/sites/agility-csail-mit.md
+  - ../../sources/blogs/robot_daycare_mini_cheetah_2019.md
+  - ../../sources/repos/awesome-physical-ai-union-catalog.md
+  - ../../sources/repos/awesome-physical-ai-natnew.md
+  - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
 related:
   - ./mit-mini-cheetah.md
   - ./paper-learning-to-jump-from-pixels.md
@@ -16,16 +27,6 @@ related:
   - ../overview/awesome-physical-ai-technology-map.md
   - ./awesome-physical-ai-natnew.md
   - ../overview/freedof-sim2real-44-papers-technology-map.md
-sources:
-  - ../../sources/papers/freedof_sim2real_44_catalog.md
-  - ../../sources/papers/rapid_locomotion_rl_arxiv_2205_02824.md
-  - ../../sources/repos/improbable-ai-rapid-locomotion-rl.md
-  - ../../sources/sites/agility-csail-mit.md
-  - ../../sources/blogs/robot_daycare_mini_cheetah_2019.md
-  - ../../sources/repos/awesome-physical-ai-union-catalog.md
-  - ../../sources/repos/awesome-physical-ai-natnew.md
-  - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
-summary: "Margolis et al. arXiv:2205.02824：端到端 RL 使 Mini Cheetah 野外高速至 3.9 m/s；速度课程 + 在线系统辨识式 Sim2Real。博文别名 Agile Locomotion via Model-free Learning。"
 ---
 
 # Rapid Locomotion via Reinforcement Learning
@@ -50,15 +51,6 @@ summary: "Margolis et al. arXiv:2205.02824：端到端 RL 使 Mini Cheetah 野�
 - 开源代码 [Improbable-AI/rapid-locomotion-rl](https://github.com/Improbable-AI/rapid-locomotion-rl) 降低复现门槛。
 - 展示 model-free 路线在敏捷 loco 上可与模型基栈并存。
 
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 麻省理工（MIT）CSAIL Improbable AI |
-| **速度** | 持续至 **3.9 m/s** |
-| **项目页** | https://agility.csail.mit.edu/ |
-| **开源** | **已开源** |
-
 ## 核心原理
 
 1. **Adaptive curriculum on velocity commands：** 按能力提升速度指令难度。
@@ -74,26 +66,6 @@ flowchart TB
   adapt --> real["真机高速 loco"]
 ```
 
-## 源码运行时序图
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Dev as 开发者
-    participant Repo as rapid-locomotion-rl
-    participant Sim as 并行仿真
-    participant Pol as 策略网络
-    participant Bot as Mini Cheetah
-    Dev->>Repo: 安装依赖并配置
-    Dev->>Sim: 启动课程化训练
-    Sim->>Pol: 更新策略
-    Dev->>Bot: 导出/部署策略
-    Bot->>Pol: 本体观测
-    Pol-->>Bot: 关节目标
-```
-
-- **最短路径：** 按仓库 README 完成仿真训练或加载发布配置 → 再进行真机安全部署。
-
 ## 工程实践
 
 | 项 | 建议 |
@@ -101,6 +73,15 @@ sequenceDiagram
 | 课程 | 监控速度指令分位数与跌倒率，避免过早拉满 |
 | 适应 | 原文学生适应模块读 15 步 42 维历史；确认部署时频率与历史长度一致 |
 | 场地 | 冰/砾石测试注意打滑与保护 |
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 麻省理工（MIT）CSAIL Improbable AI |
+| **速度** | 持续至 **3.9 m/s** |
+| **项目页** | https://agility.csail.mit.edu/ |
+| **开源** | **已开源** |
 
 ## 评测
 
@@ -151,6 +132,10 @@ sequenceDiagram
 - [代码归档](../../sources/repos/improbable-ai-rapid-locomotion-rl.md)
 - [项目页归档](../../sources/sites/agility-csail-mit.md)
 - [博文清单](../../sources/blogs/robot_daycare_mini_cheetah_2019.md)
+- [freedof_sim2real_44_catalog](../../sources/papers/freedof_sim2real_44_catalog.md)
+- [awesome-physical-ai-union-catalog](../../sources/repos/awesome-physical-ai-union-catalog.md)
+- [awesome-physical-ai-natnew](../../sources/repos/awesome-physical-ai-natnew.md)
+- [wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23](../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md)
 
 ## 推荐继续阅读
 

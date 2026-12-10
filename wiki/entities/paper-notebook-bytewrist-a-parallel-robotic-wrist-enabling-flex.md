@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
-status: stub
-updated: 2026-11-26
-venue: curated
+status: complete
+updated: 2026-12-10
+venue: "curated"
+summary: "ByteWrist（ByteDance Seed, arXiv:2509.18084v2）：嵌套三级电机驱动+弧形末端连杆+中心球铰支撑的紧凑型并联机械腕，在狭小手套箱抓取中耗时较 Kinova 串联腕减半（234 s vs 476 s），并支持 GR-3 完成 116 小时挂衣操作数据采集。"
+original: ../../sources/papers/humanoid_pnb_bytewrist-a-parallel-robotic-wrist-enabling-flex.md
+sources:
+  - ../../sources/papers/humanoid_pnb_bytewrist-a-parallel-robotic-wrist-enabling-flex.md
 related:
   - ../overview/paper-notebook-category-12-hardware-design.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_bytewrist-a-parallel-robotic-wrist-enabling-flex.md
-summary: "ByteWrist（ByteDance Seed, arXiv:2509.18084v2）：嵌套三级电机驱动+弧形末端连杆+中心球铰支撑的紧凑型并联机械腕，在狭小手套箱抓取中耗时较 Kinova 串联腕减半（234 s vs 476 s），并支持 GR-3 完成 116 小时挂衣操作数据采集。"
 ---
 
 # ByteWrist
@@ -35,17 +36,6 @@ ByteWrist 是一种采用嵌套三级准直驱电机、弧形末端连杆与中�
 - 传统串联机械腕采用开链结构，存在误差累积、刚度低与前臂体积臃肿的问题，在橱柜、引擎舱或手套箱等受限空间内调整姿态极易发生前臂碰撞或被迫退出操作空间。
 - 现有并联腕机构往往在「紧凑灵活」与「高刚度、大负载、简单传动」之间难以兼得；ByteWrist 通过嵌套驱动布局与中心球面支撑同时满足了高集成度与结构刚度，适合双臂拟人化灵巧操作。
 - 论文提供完整几何参数表、正逆运动学与数值雅可比解法，并在 [机器人学习论文笔记总索引](../overview/humanoid-paper-notebooks-index.md) 与 [硬件设计分类页](../overview/paper-notebook-category-12-hardware-design.md) 中对应硬件本体层。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 分类 | 12_Hardware_Design |
-| 作者与机构 | Jiawen Tian, Liqun Huang, Zhongren Cui, Jingchao Qiao, Jiafeng Xu, Xiao Ma, Zeyu Ren（ByteDance Seed） |
-| 论文编号 / 日期 | arXiv:2509.18084v2（2025-09-24） |
-| 项目主页 | <https://bytewrist.github.io/> |
-| 深读状态 | 原文已核对（[PROGRESS.md](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/papers/PROGRESS.md)） |
-| 计划文件夹 | `papers/12_Hardware_Design/bytewrist-a-parallel-robotic-wrist-enabling-flex` |
 
 ## 核心机制
 
@@ -75,6 +65,23 @@ flowchart LR
     RPY_OUT --> JAC["数值雅可比 (最优步长 1e-3) 闭环控制"]
     JAC --> QDD
 ```
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：官方入口 https://github.com/RomanHauksson/academic-project-astro-template 经核查仅包含项目静态主页或占位说明，未提供可独立运行的训练/推理代码入口。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 分类 | 12_Hardware_Design |
+| 作者与机构 | Jiawen Tian, Liqun Huang, Zhongren Cui, Jingchao Qiao, Jiafeng Xu, Xiao Ma, Zeyu Ren（ByteDance Seed） |
+| 论文编号 / 日期 | arXiv:2509.18084v2（2025-09-24） |
+| 项目主页 | <https://bytewrist.github.io/> |
+| 深读状态 | 原文已核对（[PROGRESS.md](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/papers/PROGRESS.md)） |
+| 计划文件夹 | `papers/12_Hardware_Design/bytewrist-a-parallel-robotic-wrist-enabling-flex` |
 
 ## 实验与评测
 
@@ -114,7 +121,7 @@ flowchart LR
 3. **工程成熟度待迭代**：作者在结论中明确指出，后续仍需优化结构参数以进一步扩大工作空间，并改进轻量化设计与内部电气走线可靠性。
 4. **开源与硬件资料边界**：论文截至 arXiv v2 提供了项目页链接，但论文文本中未给出机械 CAD 或控制固件 GitHub 仓库；复现具体选型与走线需参考项目页更新。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类页：[paper-notebook-category-12-hardware-design](../overview/paper-notebook-category-12-hardware-design.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

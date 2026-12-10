@@ -1,18 +1,19 @@
 ---
 type: entity
-tags: ['paper', 'humanoid', 'dataset', 'hri', 'multimodal', 'engagement']
+tags: [paper, humanoid, dataset, hri, multimodal, engagement]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2609.03255"
 summary: "仁川大学协议（arXiv:2609.03255）：Unitree U1 协作导览三档复杂度；同步生理(EDA/PPG)+行为+自报告；30 被试计划；数据尚未发布。"
+original: ../../sources/papers/dynamic_multimodal_hri_dataset_arxiv_2609_03255.md
+sources:
+  - ../../sources/papers/dynamic_multimodal_hri_dataset_arxiv_2609_03255.md
 related:
   - ../tasks/humanoid-locomotion.md
   - ./paper-pamor.md
   - ../tasks/loco-manipulation.md
   - ./paper-shrimp.md
   - ../queries/humanoid-voice-interaction-pipeline.md
-sources:
-  - ../../sources/papers/dynamic_multimodal_hri_dataset_arxiv_2609_03255.md
 ---
 
 # 动态多模态 HRI 参与度数据集（Unitree U1）
@@ -36,6 +37,26 @@ sources:
 
 参与度研究常缺 **任务复杂度梯度** 与 **生理+运动同步**；本文给出可复现采集框。
 
+## 核心原理
+
+被试内三区：A 高复杂（逐步指令+纠错）、B 中复杂（属性描述）、C 低复杂（闲聊+明确指令）。ROS2 统一时钟对齐人机双流；每区后 15 项 Likert 问卷。
+
+### 流程总览
+
+```mermaid
+flowchart TB
+  human[被试 EmotiBit EDA/PPG/IMU] --> sync[ROS2 时间对齐]
+  robot[U1 关节/IMU/LiDAR/RGB-D] --> sync
+  sync --> store[多模态日志+问卷标注]
+```
+
+## 工程实践
+
+| 项 | 说明 |
+|----|------|
+| 开源状态 | 见论文摘录与项目页核查结论 |
+| 复现入口 | 以 arXiv 为准 |
+
 ## 核心信息
 
 | 项 | 内容 |
@@ -51,30 +72,6 @@ sources:
 | **模态** | 人侧 EmotiBit **EDA / PPG / IMU**；机侧 U1 **关节 / IMU / LiDAR / RGB-D**；每区后 15 项 Likert 自报告 |
 | **许可证** | **未声明** — 数据未发布，无协议、无下载入口 |
 | **重定向就绪度** | **不适用（且不宜误用）** — 采集的是 **生理 + 参与度标注 + 机器人本体感知**，不含人体全身动捕 / SMPL / 骨架序列，因此 **无法作动作重定向源，也不能直接当策略输入**；可复用的是「多模态同步 + 复杂度分区」这套采集框，而非轨迹本身 |
-
-## 核心原理
-
-被试内三区：A 高复杂（逐步指令+纠错）、B 中复杂（属性描述）、C 低复杂（闲聊+明确指令）。ROS2 统一时钟对齐人机双流；每区后 15 项 Likert 问卷。
-
-### 流程总览
-
-```mermaid
-flowchart TB
-  human[被试 EmotiBit EDA/PPG/IMU] --> sync[ROS2 时间对齐]
-  robot[U1 关节/IMU/LiDAR/RGB-D] --> sync
-  sync --> store[多模态日志+问卷标注]
-```
-
-## 源码运行时序图
-
-**不适用** — 截至 **2026-09-07** 无可运行官方代码（或本文为硬件/协议类工作）。
-
-## 工程实践
-
-| 项 | 说明 |
-|----|------|
-| 开源状态 | 见论文摘录与项目页核查结论 |
-| 复现入口 | 以 arXiv 为准 |
 
 ## 实验与评测
 

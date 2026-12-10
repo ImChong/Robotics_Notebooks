@@ -1,14 +1,12 @@
 ---
 type: entity
 project_id: language-forcing
-title_en: "Language-Forcing: Advancing Humanoid Loco-Manipulation via Semantic Alignment of Whole-Body World Action Models"
-status: complete
-updated: 2026-11-29
-arxiv: "2610.23894"
 tags: [paper, pku, humanoid, loco-manipulation, world-action-model]
+status: complete
+updated: 2026-12-10
+arxiv: "2610.23894"
 summary: "用冻结 VLM 离线描述任务进度和可能的下一步，对齐动作条件下的未来视觉中间特征；保留全身 WAM 的原有动作推理路径。"
-original:
-  - ../../sources/papers/language_forcing_arxiv_2610_23894.md
+original: ../../sources/papers/language_forcing_arxiv_2610_23894.md
 sources:
   - ../../sources/papers/language_forcing_arxiv_2610_23894.md
   - ../../sources/sites/language_forcing.md
@@ -17,6 +15,7 @@ related:
   - ../tasks/loco-manipulation.md
   - paper-humanoidarena.md
   - paper-worldscape-policy-2.md
+title_en: "Language-Forcing: Advancing Humanoid Loco-Manipulation via Semantic Alignment of Whole-Body World Action Models"
 ---
 
 # Language-Forcing：用语言语义对齐训练全身世界动作模型
@@ -36,16 +35,6 @@ Language-Forcing 在训练期教全身 WAM 关注与任务进度相关的变化�
 | VLM | Vision-Language Model | 离线看图并写出语义目标的冻结教师 |
 | MoT | Mixture of Transformers | 此处为视觉与动作专家组成的骨干 |
 | SR | Success Rate | 按评测协议计数的任务成功率 |
-
-## 核心信息
-
-| 项 | 核对结果 |
-| --- | --- |
-| 机构 | 北京大学（Peking University） |
-| 版本 | 2026-09-28 提交，arXiv v1 |
-| 基座 | GigaWorld-Policy 0.5，视觉/动作双专家，增加人形输入和输出适配 |
-| 任务 | HumanoidArena 七项仿真；Unitree G1 五项真机任务 |
-| 公开情况 | 原文和实施附录可读；截至 2026-11-29，论文项目入口返回 404，未核实本工作的可运行源码、训练缓存或策略权重 |
 
 ## 为什么重要
 
@@ -81,6 +70,20 @@ flowchart TD
 - **核对 35D 接口。** 29 个关节参考位置、4 维根姿态四元数、2 个手命令；不直接回归根的平移和高度。基准观测缺手状态，状态端手槽补零。更换跟踪器前应分别检查关节顺序、根四元数约定与接触时序。
 - **分别测三个时间量。** 附录 A.7 在 RTX 4090 上以 KV 缓存及量化测得平均 91 ms 输入到动作块；预测 48 步，执行 20 步再请求，50 Hz 参考命令对应名义 0.4 s 重规划。三者不等于关节伺服周期。
 - **源码运行时序图：不适用。** [项目入口记录](../../sources/sites/language_forcing.md) 尚无可核对的官方运行入口，上图是论文训练机制，不是源码调用轨迹。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 项 | 核对结果 |
+| --- | --- |
+| 机构 | 北京大学（Peking University） |
+| 版本 | 2026-09-28 提交，arXiv v1 |
+| 基座 | GigaWorld-Policy 0.5，视觉/动作双专家，增加人形输入和输出适配 |
+| 任务 | HumanoidArena 七项仿真；Unitree G1 五项真机任务 |
+| 公开情况 | 原文和实施附录可读；截至 2026-11-29，论文项目入口返回 404，未核实本工作的可运行源码、训练缓存或策略权重 |
 
 ## 实验与评测
 

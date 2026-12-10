@@ -1,17 +1,15 @@
 ---
 type: entity
 project_id: femoral-vein-compressibility-sim
-tags:
-  - paper
-  - medical-robotics
-  - ultrasound
-  - simulation
-  - deformable
-  - sim2real
+tags: [paper, medical-robotics, ultrasound, simulation, deformable, sim2real]
 status: complete
-updated: 2026-11-11
+updated: 2026-12-10
 arxiv: "2611.12818"
-code: https://github.com/MRDLab/femoral-sim-calibration
+code: "https://github.com/MRDLab/femoral-sim-calibration"
+summary: "arXiv:2611.12818：在 Isaac Sim for Healthcare 中用 Stable Neo-Hookean 加 VBD 单 GPU 模拟探头按压股部血管，对比低保真硅胶仿体并扫描求解器参数；选定设置求解器 30.4 ms 每帧，完整回路 56.4 ms，静脉先于动脉塌陷。验证仍是可行性层面。"
+original: ../../sources/papers/femoral-vein-compressibility-sim_arxiv_2611_12818.md
+sources:
+  - ../../sources/papers/femoral-vein-compressibility-sim_arxiv_2611_12818.md
 related:
   - ../entities/isaac-sim.md
   - ../entities/isaac-lab.md
@@ -20,11 +18,6 @@ related:
   - ../concepts/sim2real.md
   - ../concepts/physics-fidelity-sim2real-gap.md
   - ../entities/paper-us-vla-ultrasound.md
-original:
-  - ../../sources/papers/femoral-vein-compressibility-sim_arxiv_2611_12818.md
-sources:
-  - ../../sources/papers/femoral-vein-compressibility-sim_arxiv_2611_12818.md
-summary: "arXiv:2611.12818：在 Isaac Sim for Healthcare 中用 Stable Neo-Hookean 加 VBD 单 GPU 模拟探头按压股部血管，对比低保真硅胶仿体并扫描求解器参数；选定设置求解器 30.4 ms 每帧，完整回路 56.4 ms，静脉先于动脉塌陷。验证仍是可行性层面。"
 ---
 
 # 股静脉压缩仿真（arXiv:2611.12818）
@@ -71,6 +64,33 @@ flowchart LR
 
 校准与验证分三层（§2.4、§2.6）：先在低保真仿体上对比（输入不对仿体调整），再在切片与腿模型上扫描单元尺寸、时间步、迭代数（以数值参考设置为准，容差 3 点），最后换文献参数检查静脉与动脉的分离。
 
+## 工程实践
+
+- **运行条件：** 单工作站 RTX 5090；Newton 1.2.1、Warp 1.13.0、Isaac Sim 6.0.1；超声光线追踪在另一容器里跑（§2.2）。
+- **选定设置（表 3）：** 腿模型血管附近 1.5 mm 单元，其余 30 mm，股骨 5 mm；时间步 8.33 ms（每帧 2 步）；每步 35 次迭代；约 23,688 节点、129,783 四面体。
+- **速度（§3.3）：** 仅求解器 30.4 ms 每帧；含超声与 3D 渲染 56.4 ms（一次运行）；实时线 16.7 ms 未达到，但文中称在扩散策略控制器 43 至 100 ms 的动作间隔内（§4.3，该间隔取自其引用文献）。
+- **CUDA Graph：** 在同设置下约 3 倍加速（§3.3，表 S3）。摘要的 29,700 ms 是不用 CUDA Graph 的参考设置；同样开 CUDA Graph 时参考为 9,302 ms，选定设置帧加速 306 倍（表 S4）。
+- **实际速度：** 补充材料视频段称整段运行约 0.29 倍实时（表 S9，一次运行）。
+- **失败模式：** 时间步 0.249 与 0.980 ms 在部分深度未收敛，作者对应到接触弹簧周期 0.258 ms（§3.2）。
+- **复现入口：** 仓库 README 称代码在 `i4h-phantom/`，需另克隆 NVIDIA 三个仓库并构建打补丁的超声容器。本页未运行代码，未核实可复现性。
+
+### 源码运行时序图
+
+官方仓库 `MRDLab/femoral-sim-calibration` 提供仿真训练与策略运行入口 `i4h-phantom/run_scripts/cast_main_20261029.sh`、`i4h-phantom/run_scripts/clips_comparison_20261105.sh` 与模块 `i4h-phantom/run_scripts/clips_comparison_cut_20261105.sh`。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as i4h-phantom/run_scripts/cast_main_20261029.sh
+    participant ENV as i4h-phantom/run_scripts/clips_comparison_2026110
+    participant POL as i4h-phantom/run_scripts/clips_comparison_cut_202
+    participant SIM as Checkpoint/Output
+    CLI->>ENV: Parse args & initialize environment via run
+    ENV->>SIM: Step physics & sample observations/rewards
+    SIM-->>POL: Feed proprioception / visual observation tensor
+    POL->>ENV: Compute action via CoreModule and log rollout/checkpoint
+```
+
 ## 实验结果
 
 论文有三组定量实验，误差统一以「管腔面积占静息面积的百分比」计，不是位移或力：
@@ -100,16 +120,6 @@ flowchart LR
 2. 低保真仿体上动脉吻合较好，静脉在深按压时仿真偏软（§3.1）。
 3. 完整回路 56.4 ms 慢于 60 Hz 实时，但落在作者引用的扩散策略动作间隔内（§4.3）。
 4. 局限：无血流与搏动、材料参数与在体差距大、不报告探头力、仿体规模小，且没有强化学习实验支撑摘要的应用设想（§4.4）。
-
-## 工程实践
-
-- **运行条件：** 单工作站 RTX 5090；Newton 1.2.1、Warp 1.13.0、Isaac Sim 6.0.1；超声光线追踪在另一容器里跑（§2.2）。
-- **选定设置（表 3）：** 腿模型血管附近 1.5 mm 单元，其余 30 mm，股骨 5 mm；时间步 8.33 ms（每帧 2 步）；每步 35 次迭代；约 23,688 节点、129,783 四面体。
-- **速度（§3.3）：** 仅求解器 30.4 ms 每帧；含超声与 3D 渲染 56.4 ms（一次运行）；实时线 16.7 ms 未达到，但文中称在扩散策略控制器 43 至 100 ms 的动作间隔内（§4.3，该间隔取自其引用文献）。
-- **CUDA Graph：** 在同设置下约 3 倍加速（§3.3，表 S3）。摘要的 29,700 ms 是不用 CUDA Graph 的参考设置；同样开 CUDA Graph 时参考为 9,302 ms，选定设置帧加速 306 倍（表 S4）。
-- **实际速度：** 补充材料视频段称整段运行约 0.29 倍实时（表 S9，一次运行）。
-- **失败模式：** 时间步 0.249 与 0.980 ms 在部分深度未收敛，作者对应到接触弹簧周期 0.258 ms（§3.2）。
-- **复现入口：** 仓库 README 称代码在 `i4h-phantom/`，需另克隆 NVIDIA 三个仓库并构建打补丁的超声容器。本页未运行代码，未核实可复现性。
 
 ## 与文章说法的核对
 

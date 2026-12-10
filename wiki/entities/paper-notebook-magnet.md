@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2512.17900"
+summary: "把 Diffusion Forcing（每个 token 独立加噪/独立去噪的自回归扩散）从单序列搬到多人交互——把每个人的姿态先用 VQ-VAE 压成 token，再把所有人的 token 交错喂给同一个 Transformer，训练时每个 token 独立采噪声、推理时按需控制每个人/每个时刻的噪声等级，从而一个模型同时支持双人/三人/N 人预测、Partner Inpainting、Partner Prediction、超长动作生成等任务。"
+original: ../../sources/papers/humanoid_pnb_magnet.md
+sources:
+  - ../../sources/papers/humanoid_pnb_magnet.md
 related:
   - ../overview/paper-notebook-category-14-human-motion.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_magnet.md
-summary: "把 Diffusion Forcing（每个 token 独立加噪/独立去噪的自回归扩散）从单序列搬到多人交互——把每个人的姿态先用 VQ-VAE 压成 token，再把所有人的 token 交错喂给同一个 Transformer，训练时每个 token 独立采噪声、推理时按需控制每个人/每个时刻的噪声等级，从而一个模型同时支持双人/三人/N 人预测、Partner Inpainting、Partner Prediction、超长动作生成等任务。"
 ---
 
 # MAGNet
@@ -56,6 +57,12 @@ flowchart LR
 
 图依据：论文 §3.1–3.3（Fig. 2、Fig. 3）。
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -77,7 +84,15 @@ flowchart LR
 - 适用边界：本页归在 14_Human_Motion，属于人体交互动作序列建模，不要直接当成可上机的人形控制方法读。
 - 量化口径缺位：本页为策展笔记摘要，benchmark 与消融以深读笔记和论文 PDF 为准（见 [参考来源](#参考来源)）。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [paper-notebook-category-14-human-motion](../overview/paper-notebook-category-14-human-motion.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-14-human-motion](../overview/paper-notebook-category-14-human-motion.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

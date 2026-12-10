@@ -1,24 +1,20 @@
 ---
 type: entity
-tags:
-  - paper
-  - navigation
-  - visual-tracking
-  - vla
-  - evt-bench
+tags: [paper, navigation, visual-tracking, vla, evt-bench]
 status: complete
-updated: 2026-09-23
+updated: 2026-12-10
 arxiv: "2505.23189"
+summary: "TrackVLA：提出 EVT-Bench 野外具身视觉跟踪基准；LightNav-0 第三阶段 GRPO 在线 RL 在该基准干扰跟踪上继续提升。"
+original: ../../sources/papers/trackvla_arxiv_2505_23189.md
+sources:
+  - ../../sources/papers/trackvla_arxiv_2505_23189.md
+  - ../../sources/blogs/lightorigins_lightnav_0_2026-09-01.md
 related:
   - ./light-origins.md
   - ../overview/lightorigins-3blogs-technology-map.md
   - ./paper-lightnav-0.md
   - ./light-react.md
   - ./paper-light-loco-parkour.md
-sources:
-  - ../../sources/papers/trackvla_arxiv_2505_23189.md
-  - ../../sources/blogs/lightorigins_lightnav_0_2026-09-01.md
-summary: "TrackVLA：提出 EVT-Bench 野外具身视觉跟踪基准；LightNav-0 第三阶段 GRPO 在线 RL 在该基准干扰跟踪上继续提升。"
 ---
 
 # TrackVLA
@@ -64,6 +60,10 @@ flowchart LR
 
 图依据：论文 §3 Method 与 §3.1、Fig.2 / Fig.3。
 
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
+
 ## 核心信息
 
 | 项 | 内容 |
@@ -72,11 +72,6 @@ flowchart LR
 | **出处** | 2025 |
 | **开源** | **待核实** |
 | **arXiv** | [2505.23189](https://arxiv.org/abs/2505.23189) |
-
-
-## 源码运行时序图
-
-**不适用**（截至入库日无官方可运行实现，或仅有博客/论文叙述）。
 
 ## 实验与评测
 
@@ -104,6 +99,10 @@ flowchart LR
 1. 开源：**待核实**；勿凭博客脚注臆断可复现性。
 2. 与 [Light REACT](./light-react.md) / [LightNav-0](./paper-lightnav-0.md) / [Light-Loco-Parkour](./paper-light-loco-parkour.md) 按能力轴交叉阅读。
 3. 定量指标以原文 PDF 为准；本页为博客 ingest 级摘要。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 

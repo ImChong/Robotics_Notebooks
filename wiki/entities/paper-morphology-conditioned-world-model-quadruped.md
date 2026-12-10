@@ -1,18 +1,14 @@
 ---
 type: entity
 project_id: morphology-conditioned-world-model-quadruped
-tags:
-  - paper
-  - world-model
-  - quadruped
-  - cross-embodiment
-  - locomotion
-  - mcgill
-  - mila
-  - eth
+tags: [paper, world-model, quadruped, cross-embodiment, locomotion, mcgill, mila, eth]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2604.08780"
+summary: "QWM（arXiv:2604.08780）：在 DreamerV3 的 RSSM 上注入由 USD 提取的形态向量 µ 并用分机器人的分位数奖励归一化，让单个世界模型与想象中训练的策略在 8 台四足机器人上学习；v2 表 1 中留出的 ANYmal-D、Go1、B2 零样本回合长 925–975（专家 PPO 961–996），ANYmal-D 与 Go1 上真机无跌倒；仅平地盲走，未见代码。"
+original: ../../sources/papers/morphology-conditioned-world-model-quadruped_arxiv_2604_08780.md
+sources:
+  - ../../sources/papers/morphology-conditioned-world-model-quadruped_arxiv_2604_08780.md
 related:
   - ../methods/model-based-rl.md
   - ../methods/ppo.md
@@ -29,11 +25,6 @@ related:
   - ./paper-shenlan-wm-13-dreamerv3.md
   - ./paper-daydreamer-world-models-real-robots.md
   - ./paper-hodge-morphology-priors-quadruped-degradation.md
-sources:
-  - ../../sources/papers/morphology-conditioned-world-model-quadruped_arxiv_2604_08780.md
-original:
-  - ../../sources/papers/morphology-conditioned-world-model-quadruped_arxiv_2604_08780.md
-summary: "QWM（arXiv:2604.08780）：在 DreamerV3 的 RSSM 上注入由 USD 提取的形态向量 µ 并用分机器人的分位数奖励归一化，让单个世界模型与想象中训练的策略在 8 台四足机器人上学习；v2 表 1 中留出的 ANYmal-D、Go1、B2 零样本回合长 925–975（专家 PPO 961–996），ANYmal-D 与 Go1 上真机无跌倒；仅平地盲走，未见代码。"
 ---
 
 # QWM：形态条件世界模型的跨构型四足运动（arXiv:2604.08780）
@@ -109,6 +100,10 @@ flowchart LR
 | 真机线速度误差 m/s（QWM / 专家 PPO） | ANYmal-D 0.30 / 0.28，Go1 0.34 / 0.31，均 0/10 跌倒（表 2） |
 | µ 扰动 20% 的回合长保留 | QWM 约 80%，PME-PPO 约三分之一（第 5.3 节，附录 H 表 13） |
 | 消融 | 去掉 ARN 的变体全部几乎不学（流平在零奖励附近），去掉编码器条件后期崩溃，去掉 RSSM 条件样本效率下降且渐近奖励偏低（第 5.1 节、附录 E） |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 评测证据与清单说法的对比核对
 

@@ -2,19 +2,20 @@
 type: entity
 tags: [paper, stanford, realab, manipulation]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2603.03243"
 venue: "RSS 2026"
-code: https://github.com/xxm19/hommi
+code: "https://github.com/xxm19/hommi"
+summary: "HoMMI（RSS 2026）：UMI+第一人称感知无机器人全身移动操作示范；具身无关视觉+放松头动作+扩散 Transformer WBC；代码数据硬件已开源。"
+original: ../../sources/papers/hommi_arxiv_2603_03243.md
+sources:
+  - ../../sources/papers/hommi_arxiv_2603_03243.md
+  - ../../sources/blogs/wechat_shenlan_realab_14_papers_2026.md
 related:
   - ./paper-halomi-humanoid-loco-manipulation.md
   - ./paper-modpack.md
   - ../tasks/loco-manipulation.md
   - ../overview/realab-14-papers-technology-map-2026.md
-sources:
-  - ../../sources/papers/hommi_arxiv_2603_03243.md
-  - ../../sources/blogs/wechat_shenlan_realab_14_papers_2026.md
-summary: "HoMMI（RSS 2026）：UMI+第一人称感知无机器人全身移动操作示范；具身无关视觉+放松头动作+扩散 Transformer WBC；代码数据硬件已开源。"
 ---
 
 # HoMMI（arXiv:2603.03243）
@@ -42,6 +43,10 @@ summary: "HoMMI（RSS 2026）：UMI+第一人称感知无机器人全身移动�
 
 具身无关 3D 视觉表征；放松 look-at-point 头动作；扩散 Transformer 全身控制满足机器人约束。
 
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
+
 ## 实验与评测
 
 长时程双臂移动操作：导航、双手协调、主动凝视；无机器人 teleop 数据训练。
@@ -55,31 +60,13 @@ HoMMI 证明「头手稀疏接口 + 显式 WBC」可规模化采集并迁移全�
 - WBC 保证可执行全身轨迹
 - 全栈开源（代码/数据/硬件）
 
-## 源码运行时序图
+## 与其他工作对比
 
-官方入口见 frontmatter `code` / 项目页。运行时主干：
-
-```mermaid
-sequenceDiagram
-    autonumber
-    participant Dev as 开发者/操作员
-    participant Core as 核心模块
-    participant Env as 仿真/真机环境
-    Dev->>Core: 配置与启动
-    Core->>Env: HoMMI 采集 → 手眼策略训练 → WBC 跟踪 → 移动操作真机
-    Env-->>Core: 观测/奖励
-    Core-->>Dev: 日志/策略/部署
-```
-
-- **最短路径：** 克隆官方仓库 → 按 README 安装依赖 → 运行训练/采集/部署入口脚本。
+相对 [HALOMI](./paper-halomi-humanoid-loco-manipulation.md) 强调头手稀疏接口另一路线；相对 ModPack 需真机 teleop。
 
 ## 局限与风险
 
 WBC 与机体绑定；极端动力学仍依赖仿真或额外校准。
-
-## 与其他工作对比
-
-相对 [HALOMI](./paper-halomi-humanoid-loco-manipulation.md) 强调头手稀疏接口另一路线；相对 ModPack 需真机 teleop。
 
 ## 关联页面
 

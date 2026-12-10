@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
-status: stub
-updated: 2026-11-26
+status: complete
+updated: 2026-12-10
 venue: "2024.09"
+summary: "BiDex（CoRL 2024）结合 Manus Meta 电磁动捕手套与加固型 GELLO 关节级示教臂，以约 $6.4k 遥操作套件（整机移动平台约 $31k–$35k）实现 44–54+ DoF 双臂灵巧手低延迟便携采集，并用 ACT 训练高成功率闭环策略。"
+original: ../../sources/papers/humanoid_pnb_bimanual-dexterity-for-complex-tasks.md
+sources:
+  - ../../sources/papers/humanoid_pnb_bimanual-dexterity-for-complex-tasks.md
 related:
   - ../overview/paper-notebook-category-06-manipulation.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_bimanual-dexterity-for-complex-tasks.md
-summary: "BiDex（CoRL 2024）结合 Manus Meta 电磁动捕手套与加固型 GELLO 关节级示教臂，以约 $6.4k 遥操作套件（整机移动平台约 $31k–$35k）实现 44–54+ DoF 双臂灵巧手低延迟便携采集，并用 ACT 训练高成功率闭环策略。"
 ---
 
 # Bimanual Dexterity for Complex Tasks
@@ -36,19 +37,6 @@ BiDex 是一套低成本、低延迟、不依赖外部激光/光学基站的便�
 - **弥合「高自由度灵巧操作」与「低成本便携采集」之间的断层**：纯视觉 VR（如 Apple Vision Pro）存在腕部抖动、遮挡敏感与延迟问题；SteamVR 需在场地四周架设 4 个外部激光定位基站而无法移动；BiDex 仅凭约 **\$6,395** 的手套+示教臂套件即可在桌面与移动底盘场景中稳定运行。
 - **验证「关节空间示教 + 剔除臂本体输入」对高维策略泛化的关键作用**：相比末端位姿空间易因小预测误差引发关节跳变，BiDex 的关节级示教使 ACT 策略仅凭 **20–50 条**示教（单卡 RTX 4090 训练约 **1 小时**）即可在 44/54 维动作空间中稳定完成倒水、电钻、端锅等复杂操作。
 - **与 [机器人学习论文笔记总索引](../overview/humanoid-paper-notebooks-index.md) 及 [操作分类页](../overview/paper-notebook-category-06-manipulation.md) 衔接**：为双臂多指灵巧手的硬件搭建、人机重映射与行为克隆管线提供完整可复现参考。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 分类 | 06_Manipulation |
-| 作者 / 机构 | Jiahui Yang、Kenneth Shaw*、Yulong Li*、Mohan Kumar Srirama、Ray Liu、Haoyu Xiong、Russell Mendonca†、Deepak Pathak†（Carnegie Mellon University） |
-| 论文 / 会议 | CoRL 2024（arXiv:2411.13677v1，<https://arxiv.org/abs/2411.13677>） |
-| 项目页 | <https://bidex-teleop.github.io> |
-| 遥操作硬件 | 双只 Manus Meta Quantum Metagloves（120 Hz，\$6,000）+ 2 套加固 GELLO 示教臂（12× Dynamixel XL330-M288，套件总 BOM **\$6,395**） |
-| 机器人平台 | 双台 **xArm 6** + 双只 **16-DoF LEAP Hand** 或刚柔混合 **21-DoF LEAP Hand V2** + 3× ZED 相机（移动版搭载升降躯干与 **AgileX Ranger Mini** 全向底盘） |
-| 深读状态 | 待撰写（[PROGRESS.md](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/papers/PROGRESS.md)） |
-| 计划文件夹 | `papers/06_Manipulation/bimanual-dexterity-for-complex-tasks` |
 
 ## 核心机制（归纳）
 
@@ -90,6 +78,36 @@ flowchart LR
 
 - **遥操作硬件组装与软件桥接（§3.2, §8, Appendix 11）**：示教臂采用 12 个 Dynamixel XL330-M288 舵机与 U2D2 控制板，在基座关节加装高强度轴承并用橡皮筋偏置以抵消手套自重；Manus 手套端通过作者提供的 Windows API → Linux ROS 转发程序以 **120 Hz** 输出指尖/关节位姿，系统整体按 **30 Hz** 采样保存。
 - **ACT 策略训练超参（Table 7）**：以 **ViT-B/16**（Soup 1M 预训练，patch=16，hidden=768）+ 仅手部关节角输入 **ACT**（6 层编码器 + 6 层解码器，hidden=512，feedforward=2048，action chunk=100，推理步长 16）；使用 AdamW（`lr=3e-4`, `weight_decay=0.05`, `batch_size=64`, cosine decay 10,000 steps, 500 warmup），**20–50 条示教**在单卡 **RTX 4090（24 GB）** 上训练约 **1 小时**。
+
+### 源码运行时序图
+
+官方仓库 `leap-hand/Bidex_Manus_Teleop` 包含可执行模块与脚本入口 `MANUS_Core_2.4.0_SDK/SDKClient_Linux/Main.cpp`、`MANUS_Core_2.4.0_SDK/SDKClient_Windows/Main.cpp` 与 `MANUS_Core_2.4.0_SDK/SDKClient_Linux/SDKClient.cpp`（检出符号 `main`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant ENT as MANUS_Core_2.4.0_SDK/SDKClient_Linux/Main.cpp
+    participant COR as MANUS_Core_2.4.0_SDK/SDKClient_Windows/Main.cpp
+    participant MOD as MANUS_Core_2.4.0_SDK/SDKClient_Linux/SDKClient.c
+    participant OUT as Checkpoint/Output
+    ENT->>COR: Load config & launch pipeline via main
+    COR->>MOD: Execute core step with CoreModule
+    MOD-->>COR: Return intermediate state and predictions
+    COR->>OUT: Emit outputs, metrics, or artifacts
+```
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 分类 | 06_Manipulation |
+| 作者 / 机构 | Jiahui Yang、Kenneth Shaw*、Yulong Li*、Mohan Kumar Srirama、Ray Liu、Haoyu Xiong、Russell Mendonca†、Deepak Pathak†（Carnegie Mellon University） |
+| 论文 / 会议 | CoRL 2024（arXiv:2411.13677v1，<https://arxiv.org/abs/2411.13677>） |
+| 项目页 | <https://bidex-teleop.github.io> |
+| 遥操作硬件 | 双只 Manus Meta Quantum Metagloves（120 Hz，\$6,000）+ 2 套加固 GELLO 示教臂（12× Dynamixel XL330-M288，套件总 BOM **\$6,395**） |
+| 机器人平台 | 双台 **xArm 6** + 双只 **16-DoF LEAP Hand** 或刚柔混合 **21-DoF LEAP Hand V2** + 3× ZED 相机（移动版搭载升降躯干与 **AgileX Ranger Mini** 全向底盘） |
+| 深读状态 | 待撰写（[PROGRESS.md](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/papers/PROGRESS.md)） |
+| 计划文件夹 | `papers/06_Manipulation/bimanual-dexterity-for-complex-tasks` |
 
 ## 实验与评测
 

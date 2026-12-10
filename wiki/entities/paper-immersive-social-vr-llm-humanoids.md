@@ -1,22 +1,14 @@
 ---
 type: entity
-tags:
-  - paper
-  - humanoid
-  - teleoperation
-  - vr
-  - llm
-  - social-interaction
-  - imitation-learning
-  - loco-manipulation
-  - dexterous-hand
-  - unitree
-  - nyuad
+tags: [paper, humanoid, teleoperation, vr, llm, social-interaction, imitation-learning, loco-manipulation, dexterous-hand, unitree, nyuad]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2607.07430"
 venue: "arXiv / Humanoids Workshop 2026"
 summary: "NYUAD（arXiv:2607.07430）：Apple Vision Pro 上 LLM 语音高层 locomotion + VR 腕/指操作 + 双向音频社交；H1+Inspire 手；新手抓放 80%、社交传方块 70%；多模态采数服务 IL；官方系统未开源。"
+original: ../../sources/papers/immersive_social_vr_llm_humanoids_arxiv_2607_07430.md
+sources:
+  - ../../sources/papers/immersive_social_vr_llm_humanoids_arxiv_2607_07430.md
 related:
   - ../tasks/teleoperation.md
   - ../tasks/loco-manipulation.md
@@ -28,8 +20,6 @@ related:
   - ./paper-teleopit.md
   - ./paper-loco-manip-161-062-h2-compact.md
   - ./unitree.md
-sources:
-  - ../../sources/papers/immersive_social_vr_llm_humanoids_arxiv_2607_07430.md
 ---
 
 # Immersive Social VR + LLM Humanoid Teleop
@@ -58,18 +48,6 @@ sources:
 - **社交通道一等公民：** 不只采数，还用双向音频做传物/握手等 telepresence，对齐养老陪伴与危险环境远程协助叙事。
 - **采数模态更全：** egocentric RGB、语音/文本、19 身体 + 12 手关节、眼动——为后续 [模仿学习](../methods/imitation-learning.md) / embodied reasoning 留接口（文中指向同组 chain-of-action 等工作）。
 - **对照表可读：** Table II 把自身相对 [Open-TeleVision](./paper-loco-manip-161-131-open-television.md) / HumanPlus / H2O 定位为「语音 locomotion + 操作 + 社交」全覆盖。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 机构 | 纽约大学阿布扎比分校（NYU Abu Dhabi） |
-| 作者 | Niraj Pudasaini、Geeta Chandra Raju Bethala、Pranav Doma、Anthony Tzes、Yi Fang |
-| 平台 | Unitree **H1** + Inspire Robotics 灵巧手；Apple Vision Pro |
-| 输入 | egocentric RGB（640×480）、语音、腕/指 SE(3)、眼动 |
-| 输出 | 高层 locomotion API（`move/rotate/stop/stand`）+ 臂 4 DoF/侧 + 手 6 DoF/侧 + 扬声器音频 |
-| 栈 | Deepgram + GPT-4 + Silero/LiveKit；VisionProTeleop；Pinocchio IK + PD；ROS 1 音频；预训练双足 RL |
-| 开源 | **确认未开源**（截至 2026-08-09：无项目页、无官方仓；仅第三方组件链接） |
 
 ## 流程总览
 
@@ -129,10 +107,6 @@ flowchart TB
 - ROS 1 双向音频支持口头请求与环境聆听；作者指出 **仅 egocentric 不利于导航**，规划腰部相机。
 - 录制通道对齐未来 IL / Gaussian Splatting 感知，但本文评测止于遥操作成功率，**未报告下游策略训练结果**。
 
-## 源码运行时序图
-
-**不适用（官方可运行代码未发布）。** 截至 **2026-08-09**：无项目页与官方 GitHub；论文仅引用第三方 VisionProTeleop、LiveKit、Silero 等组件。发布后应补：Vision Pro 传感 → STT/LLM/TTS → locomotion API / IK-PD → H1 IO → 多模态 recorder 的 `sequenceDiagram`。
-
 ## 工程实践
 
 | 项 | 建议 / 论文设定 |
@@ -144,6 +118,18 @@ flowchart TB
 | 复现边界 | **系统未开源**；只能复用第三方组件自组，不能当「一键跑通」论文仓 |
 | 与 Open-TeleVision | 后者偏沉浸主动视觉采数闭环；本文加 **LLM 语音腿控 + 双向社交** |
 | 同组后续 | [H2-COMPACT](./paper-loco-manip-161-062-h2-compact.md) 等同作者协作工作，勿与本系统代码混为一谈 |
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 机构 | 纽约大学阿布扎比分校（NYU Abu Dhabi） |
+| 作者 | Niraj Pudasaini、Geeta Chandra Raju Bethala、Pranav Doma、Anthony Tzes、Yi Fang |
+| 平台 | Unitree **H1** + Inspire Robotics 灵巧手；Apple Vision Pro |
+| 输入 | egocentric RGB（640×480）、语音、腕/指 SE(3)、眼动 |
+| 输出 | 高层 locomotion API（`move/rotate/stop/stand`）+ 臂 4 DoF/侧 + 手 6 DoF/侧 + 扬声器音频 |
+| 栈 | Deepgram + GPT-4 + Silero/LiveKit；VisionProTeleop；Pinocchio IK + PD；ROS 1 音频；预训练双足 RL |
+| 开源 | **确认未开源**（截至 2026-08-09：无项目页、无官方仓；仅第三方组件链接） |
 
 ## 实验与评测
 
@@ -166,14 +152,6 @@ flowchart TB
 5. **复现预期要低** — 官方系统未开源；工程上最多拼第三方 AVP/语音组件。
 6. **导航感知缺口已知** — 作者承认纯 egocentric 不适导航，腰部相机是明确后续项。
 
-## 局限与风险
-
-- **未开源：** 无法核对 prompt、IK 标定、RL 策略版本与录制格式。
-- **评测规模有限：** 两任务、新手/专家对照；无大规模用户研究或跨场景泛化。
-- **LLM 误解析：** 虽有确认环，仍依赖云 API 与网络；安全关键指令需额外硬约束。
-- **双足稳定与视场：** 双足不自稳 + 仅第一人称，复杂环境导航风险高。
-- **误区：** 不要把「LLM-Assisted」读成端到端语言策略或 VLA——本文 LLM 只解析高层 locomotion API。
-
 ## 与其他工作对比
 
 | 系统 | 腿/移动 | 臂手 | 社交 / 音频 | 开源 |
@@ -183,6 +161,14 @@ flowchart TB
 | [H2O](./paper-hrl-stack-07-learning-human-to-humanoid-real-time.md) | 实时全身 teleop | 全身 | — | [human2humanoid](./human2humanoid.md) |
 | [Teleopit](./paper-teleopit.md) | VR 全身跟踪 | 连续灵巧手 + 主动视觉 | — | **五仓开源** |
 | **本文（NYUAD）** | **语音 + LLM → 高层 API + RL** | **AVP 腕/指 + IK/PD** | **ROS 双向音频** | **未开源** |
+
+## 局限与风险
+
+- **未开源：** 无法核对 prompt、IK 标定、RL 策略版本与录制格式。
+- **评测规模有限：** 两任务、新手/专家对照；无大规模用户研究或跨场景泛化。
+- **LLM 误解析：** 虽有确认环，仍依赖云 API 与网络；安全关键指令需额外硬约束。
+- **双足稳定与视场：** 双足不自稳 + 仅第一人称，复杂环境导航风险高。
+- **误区：** 不要把「LLM-Assisted」读成端到端语言策略或 VLA——本文 LLM 只解析高层 locomotion API。
 
 ## 关联页面
 

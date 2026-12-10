@@ -2,7 +2,17 @@
 type: comparison
 tags: [path-planning, navigation, local-planning, motion-planning, mobile-robot, comparison, engineering-selection]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
+summary: "移动机器人分层导航规划选型：全局 A* 搜折线、局部 DWA 跟踪避障、平滑优化补动力学可行性三层如何各司其职并组合落地。"
+original: ../../sources/courses/shenlan_humanoid_system_theory_practice.md
+sources:
+  - ../../sources/courses/shenlan_humanoid_system_theory_practice.md
+  - ../../sources/repos/python_robotics.md
+  - ../../sources/repos/navigation2.md
+  - ../../sources/blogs/wechat_shenlan_ai_ad_planning_control.md
+  - ../../sources/blogs/wechat_shenlan_robot_path_planning_five_paradigms.md
+  - ../../sources/courses/numerical_optimization_foundations_robotics.md
+  - ../../sources/papers/offroad_global_nav_arxiv_2607_23743.md
 related:
   - ./robot-path-planning-five-paradigms-taxonomy.md
   - ../methods/robot-navigation-workflow.md
@@ -14,15 +24,6 @@ related:
   - ../entities/humanoid-system-curriculum.md
   - ../entities/paper-icrowdnav.md
   - ../entities/paper-offroad-global-nav.md
-sources:
-  - ../../sources/courses/shenlan_humanoid_system_theory_practice.md
-  - ../../sources/repos/python_robotics.md
-  - ../../sources/repos/navigation2.md
-  - ../../sources/blogs/wechat_shenlan_ai_ad_planning_control.md
-  - ../../sources/blogs/wechat_shenlan_robot_path_planning_five_paradigms.md
-  - ../../sources/courses/numerical_optimization_foundations_robotics.md
-  - ../../sources/papers/offroad_global_nav_arxiv_2607_23743.md
-summary: "移动机器人分层导航规划选型：全局 A* 搜折线、局部 DWA 跟踪避障、平滑优化补动力学可行性三层如何各司其职并组合落地。"
 ---
 
 # 移动机器人导航规划方法对比：全局搜索 · 局部避障 · 路径平滑
@@ -45,6 +46,25 @@ summary: "移动机器人分层导航规划选型：全局 A* 搜折线、局部
 | NLP | Nonlinear Programming | 平滑层的控制点/样条系数优化建模 |
 | SDF | Signed Distance Field | 平滑优化中障碍距离软惩罚的来源 |
 | cmd_vel | Command Velocity | DWA 输出、下发运控的速度指令 |
+
+## 为什么重要
+
+- **研究与工程定位：** 移动机器人分层导航规划选型：全局 A* 搜折线、局部 DWA 跟踪避障、平滑优化补动力学可行性三层如何各司其职并组合落地。
+- **知识网络作用：** 补充同类方法、系统边界与选型证据，支撑下游控制器或系统集成设计。
+
+## 核心机制
+
+移动机器人分层导航规划选型：全局 A* 搜折线、局部 DWA 跟踪避障、平滑优化补动力学可行性三层如何各司其职并组合落地。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 核心维度对比
 
@@ -80,7 +100,7 @@ flowchart LR
 
 工程上三者常在 [Navigation2](../entities/navigation2.md) 里落地：`planner_server` 承载 A\*（NavFn/Smac），`controller_server` 承载 DWB（DWA 继承），平滑既可作为 planner 的后处理插件，也可内嵌进 Smac。教学直觉则可在 [PythonRobotics](../entities/python-robotics.md) 用动画分别建立 \(f=g+h\)、速度窗口采样与样条平滑的感觉。
 
-## 常见误区
+## 常见误区与局限
 
 - **想用一层搞定全部**：把「搜索 + 避障 + 平滑」压成一步端到端，会同时丢掉全局最优性、实时性与可解释性。分层的意义正是让每层的失败模式可定位。
 - **误以为 DWA 能替代建图/全局层**：没有静态地图和 A\* 骨架，DWA 只有局部视野，远程目标不可达，还容易陷 U 形陷阱。DWA 是「跟线 + 兜瞬态」，不是「找路」。
@@ -88,16 +108,6 @@ flowchart LR
 - **归因错层**：全局穿墙常是 costmap 未膨胀或坐标系错，而非 A\* 逻辑坏；DWA 撞障常是 footprint 偏小或 costmap 未更新，而非评分公式错。先分清是哪一层的输入脏了。
 - **把学习型社交导航当成「第四层全局搜索」：** [iCrowdNav](../entities/paper-icrowdnav.md) 一类 DRL 人群策略更接近 **局部层替代/增强**（相对 DWA 学让行），长程仍常外挂拓扑或 Nav2 全局路点，不要用它顶替 A\* 找路。
 - **把学习 costmap 当成换掉分层：** [Off-Road Global Nav](../entities/paper-offroad-global-nav.md) 用卫星/LiDAR 学 \(T\) 再 \(C=1-T\) 跑 A\*，局部仍是 MPPI。换的是 **全局代价从哪来**，不是取消全局/局部分层；纯局部规划在采石坑/长程上干预显著更多。
-
-## 参考来源
-
-- [深蓝学院人形系统课程大纲](../../sources/courses/shenlan_humanoid_system_theory_practice.md) — 第 4.2（A\*）、4.3（DWA）节导航规划
-- [PythonRobotics 归档](../../sources/repos/python_robotics.md) — A\* / DWA / 路径平滑教学实现
-- [Navigation2 归档](../../sources/repos/navigation2.md) — planner_server / DWB 工程栈
-- [深蓝AI：规划与控制篇](../../sources/blogs/wechat_shenlan_ai_ad_planning_control.md) — 全局/局部分层背景
-- [深蓝具身智能：路径规划五范式](../../sources/blogs/wechat_shenlan_robot_path_planning_five_paradigms.md) — 五条技术路线与狭窄通道组合选型
-- [数值优化基础课程](../../sources/courses/numerical_optimization_foundations_robotics.md) — 第 2.4–2.5 节平滑导航路径
-- [Off-Road Global Nav 论文摘录](../../sources/papers/offroad_global_nav_arxiv_2607_23743.md) — 学习 costmap 仍走 A\* LRP / MPPI SRP
 
 ## 关联页面
 
@@ -111,3 +121,19 @@ flowchart LR
 - [路径规划五大范式](./robot-path-planning-five-paradigms-taxonomy.md) — 图搜索/采样/APF/MPC/AI 五条路线总览；本页三层栈是其工程子集
 - [机器人导航与路径执行流程](../methods/robot-navigation-workflow.md) — 定位、局部/全局规划与恢复行为的端到端工程工作流
 - [Off-Road Global Nav](../entities/paper-offroad-global-nav.md) — 越野学习 costmap + A\* LRP；局部 MPPI，不替代本页三层分工
+
+## 参考来源
+
+- [深蓝学院人形系统课程大纲](../../sources/courses/shenlan_humanoid_system_theory_practice.md) — 第 4.2（A\*）、4.3（DWA）节导航规划
+- [PythonRobotics 归档](../../sources/repos/python_robotics.md) — A\* / DWA / 路径平滑教学实现
+- [Navigation2 归档](../../sources/repos/navigation2.md) — planner_server / DWB 工程栈
+- [深蓝AI：规划与控制篇](../../sources/blogs/wechat_shenlan_ai_ad_planning_control.md) — 全局/局部分层背景
+- [深蓝具身智能：路径规划五范式](../../sources/blogs/wechat_shenlan_robot_path_planning_five_paradigms.md) — 五条技术路线与狭窄通道组合选型
+- [数值优化基础课程](../../sources/courses/numerical_optimization_foundations_robotics.md) — 第 2.4–2.5 节平滑导航路径
+- [Off-Road Global Nav 论文摘录](../../sources/papers/offroad_global_nav_arxiv_2607_23743.md) — 学习 costmap 仍走 A\* LRP / MPPI SRP
+
+## 继续阅读
+
+- [robot-path-planning-five-paradigms-taxonomy](./robot-path-planning-five-paradigms-taxonomy.md)
+- [robot-navigation-workflow](../methods/robot-navigation-workflow.md)
+- [a-star](../methods/a-star.md)

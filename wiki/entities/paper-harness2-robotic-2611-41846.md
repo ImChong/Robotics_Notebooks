@@ -1,13 +1,13 @@
 ---
 type: entity
 project_id: harness2-robotic
-status: complete
-updated: 2026-12-01
 tags: [paper, manipulation, agentic, robot-agent-harness, sim2real]
+status: complete
+updated: 2026-12-10
 arxiv: "2611.41846"
-project: https://galaxygeneralrobotics.github.io/Harness-2/
-original:
-  - ../../sources/papers/harness2_robotic_arxiv_2611_41846.md
+project: "https://galaxygeneralrobotics.github.io/Harness-2/"
+summary: "Harness² 用外层编码智能体在仿真中为受限步骤训练或编写专用工具，再由内层 VLM 逐步调用视觉定位器、视觉运动技能和控制脚本。"
+original: ../../sources/papers/harness2_robotic_arxiv_2611_41846.md
 sources:
   - ../../sources/papers/harness2_robotic_arxiv_2611_41846.md
   - ../../sources/sites/harness2-robotic.md
@@ -17,7 +17,6 @@ related:
   - ../tasks/bimanual-manipulation.md
   - ./robodojo.md
   - ./paper-harness2.md
-summary: "Harness² 用外层编码智能体在仿真中为受限步骤训练或编写专用工具，再由内层 VLM 逐步调用视觉定位器、视觉运动技能和控制脚本。"
 ---
 
 # Harness²：让 VLM 构建精细操作工具链 / Building Robotic Harnesses with a VLM Harness for Fine-Grained Manipulation
@@ -59,6 +58,14 @@ flowchart LR
   Q -->|冻结后| R["真机独立评测"]
 ```
 
+## 工程实践
+
+用 [Robot Agent Harness](../methods/robot-agent-harness.md) 记下阶段、观察条件、工具与切换原因；对插入的几何末段，可参照[视觉伺服](../methods/visual-servoing.md)分开量对齐误差、接触重试和完整任务成功率。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验与结果
 
 | 场景 | Harness² | 对照与口径 |
@@ -71,27 +78,23 @@ flowchart LR
 
 [谷歌 Harness²](./paper-harness2.md) 是同名不同工作，面向软件任务且优化运行文件，arXiv:2610.14224。这里的机器人 Harness² 可以训练低层工具权重。[RoboAgentLab](./paper-roboagentlab.md) 提供角色分类和运行记录，不是这个方法的实现。
 
-## 工程实践
+## 结论
 
-用 [Robot Agent Harness](../methods/robot-agent-harness.md) 记下阶段、观察条件、工具与切换原因；对插入的几何末段，可参照[视觉伺服](../methods/visual-servoing.md)分开量对齐误差、接触重试和完整任务成功率。
+把精度和频率要求交给能测量或闭环执行的工具，高层 VLM 则负责编排。两项插入的收益是一组具体平台实验，并非通用成功率。
 
 ## 局限与风险
 
 论文真机复刻仿真对象几何，使用相机标定，每项仅 10 次；无真机示范不等于无部署工程，也不能外推未知工件。项目页未见正式代码或权重，不提供臆测的源码时序。
 
-## 结论
-
-把精度和频率要求交给能测量或闭环执行的工具，高层 VLM 则负责编排。两项插入的收益是一组具体平台实验，并非通用成功率。
-
 ## 关联页面
 
 - [RoboDojo](./robodojo.md) · [双臂操作](../tasks/bimanual-manipulation.md)
-
-## 推荐继续阅读
-
-- [官方项目的仿真与真机演示](https://galaxygeneralrobotics.github.io/Harness-2/)
 
 ## 参考来源
 
 - [来源归档 1](../../sources/papers/harness2_robotic_arxiv_2611_41846.md)
 - [来源归档 2](../../sources/sites/harness2-robotic.md)
+
+## 推荐继续阅读
+
+- [官方项目的仿真与真机演示](https://galaxygeneralrobotics.github.io/Harness-2/)

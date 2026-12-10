@@ -2,9 +2,16 @@
 type: entity
 tags: [paper, residual-learning, reinforcement-learning, ddpg, her, mpc, manipulation, mujoco, mit]
 status: complete
-updated: 2026-07-28
+updated: 2026-12-10
 arxiv: "1812.06298"
-code: https://github.com/k-r-allen/residual-policy-learning
+code: "https://github.com/k-r-allen/residual-policy-learning"
+summary: "Residual Policy Learning（RPL，Silver/Allen/Tenenbaum/Kaelbling，MIT CSAIL 2018）：π_θ(s)=π(s)+f_θ(s)，用 model-free 深度 RL 改进不可微的已有策略（人工控制器或 MPC）；6 个 MuJoCo 任务覆盖部分可观测、传感器噪声、模型失配与控制器失准；官方环境+训练代码开源。"
+original: ../../sources/papers/residual-policy-learning_arxiv_1812_06298.md
+sources:
+  - ../../sources/personal/residual-policy-reading-list.md
+  - ../../sources/sites/residual-policy-learning-github-io.md
+  - ../../sources/repos/residual-policy-learning.md
+  - ../../sources/papers/residual-policy-learning_arxiv_1812_06298.md
 related:
   - ../methods/residual-policy-learning.md
   - ./paper-residual-rl-robot-control.md
@@ -12,16 +19,15 @@ related:
   - ./paper-residual-policy-shared-autonomy.md
   - ../methods/reinforcement-learning.md
   - ../tasks/manipulation.md
-sources:
-  - ../../sources/personal/residual-policy-reading-list.md
-  - ../../sources/sites/residual-policy-learning-github-io.md
-  - ../../sources/repos/residual-policy-learning.md
-summary: "Residual Policy Learning（RPL，Silver/Allen/Tenenbaum/Kaelbling，MIT CSAIL 2018）：π_θ(s)=π(s)+f_θ(s)，用 model-free 深度 RL 改进不可微的已有策略（人工控制器或 MPC）；6 个 MuJoCo 任务覆盖部分可观测、传感器噪声、模型失配与控制器失准；官方环境+训练代码开源。"
 ---
 
 # Residual Policy Learning（RPL，Silver et al. 2018）
 
 **Residual Policy Learning**（Tom Silver、Kelsey Allen 共同一作，Josh Tenenbaum、Leslie Kaelbling；MIT CSAIL，2018，[arXiv:1812.06298](https://arxiv.org/abs/1812.06298)，[项目页](https://k-r-allen.github.io/residual-policy-learning/)，[代码](https://github.com/k-r-allen/residual-policy-learning)）正式命名了残差策略学习：给定一个**不可微**的初始策略 $\pi$，学习残差 $f_\theta$ 使 $\pi_\theta(s)=\pi(s)+f_\theta(s)$。在 6 个 MuJoCo 操作任务上，RPL 一致且大幅改进初始策略，并完成纯 RL 无法解决的长视野稀疏奖励任务（NoisyHook 收敛约 0.8 成功率，DDPG+HER 从零完全失败）。
+
+## 一句话定义
+
+**Residual Policy Learning（RPL，Silver et al. 2018）**：Residual Policy Learning（RPL，Silver/Allen/Tenenbaum/Kaelbling，MIT CSAIL 2018）：π_θ(s)=π(s)+f_θ(s)，用 model-free 深度 RL 改进不可微的已有策略（人工控制器或 MPC）；6 个 MuJoCo 任务覆盖部分可观测、传感器噪声、模型失配与控制器失准；官方环境+训练代码开源。
 
 ## 英文缩写速查
 
@@ -61,39 +67,16 @@ summary: "Residual Policy Learning（RPL，Silver/Allen/Tenenbaum/Kaelbling，MI
 | ComplexHook | 100 物体 + 桌面凸包 | ReactiveHook | ≈0.55 |
 | MBRLPusher | 学习模型 + 动作缓存 | CachedPETS | 接近 PETS |
 
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
+
 ## 实验与评测
 
 - **数据效率**：PickAndPlace 上 RPL 约 **10×** 少于从零 DDPG+HER 的样本收敛到 1.0；Push/SlipperyPush 收敛前性能显著占优。
 - **从零失败任务**：NoisyHook（RPL ≈0.8；DDPG+HER 0；Expert Explore 5M 步后才起步）与 ComplexHook（RPL ≈0.8；从零 0）。
 - **MBRL 结合**：RPL 在 CachedPETS 上超过原 PETS 均值，且比 DDPG+HER 收敛快——**无需领域知识**的通用组合。
 - **消融（Expert Explore）**：仅用 base 做探索的基线介于两者之间 → RPL 优势 = 探索偏置 + 参数化/初始化 + 残差问题本身更易，三者叠加。
-
-## 源码运行时序图
-
-官方仓库 [k-r-allen/residual-policy-learning](https://github.com/k-r-allen/residual-policy-learning)：环境包 `rpl_environments`（mujoco-py 150）+ 基于 OpenAI baselines 的 TF1 实验脚本。一次完整复现：
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor U as 用户
-    participant ENV as rpl_environments (gym)
-    participant AST as ComplexHook 资产包 (fetch_complex_objects.zip)
-    participant SH as tensorflow/experiments/run_all_experiments.sh
-    participant BL as baselines (DDPG+HER, pin c28acb2)
-    participant RES as 残差策略 f_θ (末层零初始化)
-    U->>ENV: pip install -e .（mjpro 150 + mujoco-py pin）
-    U->>AST: 下载 718MB 资产并解压（仅 ComplexHook 需要）
-    U->>SH: 运行实验脚本
-    loop 训练
-        SH->>BL: 采样初始策略 π + 残差动作
-        BL->>ENV: step(π(s)+f_θ(s))
-        ENV-->>BL: (s', r, done)
-        BL->>RES: critic burn-in 后联合更新
-    end
-    SH-->>U: matplotlib/pandas/seaborn 绘图复现论文曲线
-```
-
-- **最短复现路径**：先用 `gym.make("SlipperyPush-v0")` 验证环境安装，再跑 `run_all_experiments.sh`；TF1 + mujoco-py 150 时代栈需容器化或老环境。
 
 ## 结论
 
@@ -104,13 +87,6 @@ sequenceDiagram
 3. **优势来自三部分** — 论文归因：初始化、探索、残差问题本身更易；NoisyHook 中前两者弱时第三者主导。
 4. **MBRL+RPL 组合最省心** — CachedPETS 做 base 无需领域知识，残差兼取 MBRL 数据效率与 MFRL 渐近性能，可作为新项目默认起手式。
 5. **复现成本提示** — 代码为 TF1/mjpro150 时代栈；环境资产 718MB 独立下载；新研究建议参考任务定义而非直接运行老代码。
-
-## 常见误区或局限
-
-- **早期性能塌陷**：critic burn-in 阈值 $\beta$ 过大时训练初期成功率会先跌后升（论文 Figure 3 可见），属预期现象但需监控。
-- **结构化不确定靠「顺从策略」**：ComplexHook 状态不含物体/凸包信息，RPL 学到的是对大多数对象有效的 conformant policy，成功率上限约 0.8 而非 1.0。
-- **历史帧近似 POMDP**：NoisyHook 只用 1 帧历史；更强部分可观测需要真正的循环/信念状态方法。
-- **仿真验证**：全部实验在 MuJoCo；真机证据需看同期 [Residual RL（Johannink）](./paper-residual-rl-robot-control.md)。
 
 ## 与其他工作对比
 
@@ -124,6 +100,13 @@ sequenceDiagram
 
 后续演化：[RSA](./paper-residual-policy-shared-autonomy.md) 把 base 换成人；[ReSkill](./paper-reskill-residual-skill-policies.md) 把 base 换成技能空间；[Multi-Modal ARRL](./paper-multimodal-legged-arrl.md) 把 base 参数也交给优化器自动训练。
 
+## 常见误区或局限
+
+- **早期性能塌陷**：critic burn-in 阈值 $\beta$ 过大时训练初期成功率会先跌后升（论文 Figure 3 可见），属预期现象但需监控。
+- **结构化不确定靠「顺从策略」**：ComplexHook 状态不含物体/凸包信息，RPL 学到的是对大多数对象有效的 conformant policy，成功率上限约 0.8 而非 1.0。
+- **历史帧近似 POMDP**：NoisyHook 只用 1 帧历史；更强部分可观测需要真正的循环/信念状态方法。
+- **仿真验证**：全部实验在 MuJoCo；真机证据需看同期 [Residual RL（Johannink）](./paper-residual-rl-robot-control.md)。
+
 ## 关联页面
 
 - [Residual Policy Learning 方法页](../methods/residual-policy-learning.md)
@@ -132,15 +115,16 @@ sequenceDiagram
 - [Residual Shared Autonomy](./paper-residual-policy-shared-autonomy.md)
 - [Reinforcement Learning](../methods/reinforcement-learning.md)
 
-## 推荐继续阅读
-
-- 项目页：<https://k-r-allen.github.io/residual-policy-learning/>
-- 代码：<https://github.com/k-r-allen/residual-policy-learning>
-- HER 原始论文：<https://arxiv.org/abs/1707.01495>
-
 ## 参考来源
 
 - [Residual Policy / Residual RL 论文精读清单摘录](../../sources/personal/residual-policy-reading-list.md)
 - [RPL 项目页归档](../../sources/sites/residual-policy-learning-github-io.md)
 - [RPL 代码仓库归档](../../sources/repos/residual-policy-learning.md)
 - Silver et al., *Residual Policy Learning*, arXiv:1812.06298, 2018. <https://arxiv.org/abs/1812.06298>
+- [residual-policy-learning_arxiv_1812_06298](../../sources/papers/residual-policy-learning_arxiv_1812_06298.md)
+
+## 推荐继续阅读
+
+- 项目页：<https://k-r-allen.github.io/residual-policy-learning/>
+- 代码：<https://github.com/k-r-allen/residual-policy-learning>
+- HER 原始论文：<https://arxiv.org/abs/1707.01495>

@@ -2,17 +2,18 @@
 type: entity
 tags: [paper, loco-manipulation, loco-manip-161-survey, humanoid]
 status: complete
-updated: 2026-10-06
-venue: curated
+updated: 2026-12-10
+venue: "curated"
 summary: "这篇工作主要解决数据闭环：用本体状态与关节序列、遥操作/外骨骼数据、仿真交互数据采集人类操作和机器人状态，再通过教师-学生知识迁移、扩散策略/流匹配、全身控制器/WBC/MPC转成可训练、可复用的全身轨迹/动作序列、低层控制器目标。关键点是用特权信息训练教师策略，再把能力蒸馏到只能使用部署观测的学生策略。"
-related:
-  - ../overview/humanoid-loco-manip-161-papers-technology-map.md
-  - ../overview/loco-manip-161-category-01-motion-base-wbt.md
-  - ../tasks/loco-manipulation.md
+original: ../../sources/papers/loco_manip_161_survey_027_n027.md
 sources:
   - ../../sources/papers/loco_manip_161_survey_027_n027.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_loco_manip_161_survey.md
   - ../../sources/papers/humanoid_loco_manip_161_catalog.md
+related:
+  - ../overview/humanoid-loco-manip-161-papers-technology-map.md
+  - ../overview/loco-manip-161-category-01-motion-base-wbt.md
+  - ../tasks/loco-manipulation.md
 ---
 
 # 人形机器人行为基础模型
@@ -36,17 +37,6 @@ sources:
 - 这篇工作主要解决数据闭环：用本体状态与关节序列、遥操作/外骨骼数据、仿真交互数据采集人类操作和机器人状态，再通过教师-学生知识迁移、扩散策略/流匹配、全身控制器/WBC/MPC转成可训练、可复用的全身轨迹/动作序列、低层控制器目标。关键点是用特权信息训练教师策略，再把能力蒸馏到只能使用部署观测的学生策略。
 - 人形 Loco-Manip 161 篇 **#027/161** · 运控基座与通用全身跟踪。
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 027/161 |
-| 分组 | 01 运控基座与通用全身跟踪 |
-| 原文题目 | Behavior Foundation Model for Humanoid Robots |
-| 机构 | Peking University、The Chinese University of Hong Kong, Shenzhen、Shanghai Jiaotong University、Fudan University |
-| 发表日期 | 2025年9月17日 |
-| 论文/项目 | https://bfm4humanoid.github.io |
-
 ## 核心机制（归纳）
 
 ### 策展导读要点
@@ -63,6 +53,23 @@ flowchart LR
     Student --> Out["可复用全身轨迹/动作序列与低层控制器目标"]
 ```
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 027/161 |
+| 分组 | 01 运控基座与通用全身跟踪 |
+| 原文题目 | Behavior Foundation Model for Humanoid Robots |
+| 机构 | Peking University、The Chinese University of Hong Kong, Shenzhen、Shanghai Jiaotong University、Fudan University |
+| 发表日期 | 2025年9月17日 |
+| 论文/项目 | https://bfm4humanoid.github.io |
+
 ## 评测与指标
 
 - 本条目为 161 篇清单索引条目，**未搬运原文量化 benchmark 与实机指标**；评测口径与具体数值以原文 PDF / 项目页为准。
@@ -77,7 +84,11 @@ flowchart LR
 - 数据侧与控制侧被放在同一条链上（本体状态与关节序列、遥操作/外骨骼、仿真交互 → 教师–学生迁移、扩散策略/流匹配、WBC/MPC），产出是可复用的全身轨迹与低层控制器目标。
 - 本页为 161 篇 **#027/161**（01 运控基座与通用全身跟踪）清单索引条目，量化 benchmark 与实机指标以 [原文 / 项目页](https://bfm4humanoid.github.io) 为准；单篇工作不自动解决底层 WBC 鲁棒性。
 
-## 常见误区
+## 与其他工作对比
+
+- 与 [humanoid-loco-manip-161-papers-technology-map](../overview/humanoid-loco-manip-161-papers-technology-map.md)、[loco-manip-161-category-01-motion-base-wbt](../overview/loco-manip-161-category-01-motion-base-wbt.md)、[loco-manipulation](../tasks/loco-manipulation.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 常见误区与局限
 
 1. 161 篇策展条目提供 **地图坐标**；量化 benchmark 与实机指标以原文 PDF / 项目页为准。
 2. Loco-manip 单篇工作不自动解决 **底层 WBC 鲁棒性**；须与运控/接触控制对照。
@@ -86,7 +97,7 @@ flowchart LR
 
 - [扩散策略](../methods/diffusion-policy.md) — 延伸阅读，了解条件动作生成。
 
-## 与其他页面的关系
+## 关联页面
 
 - 技术地图：[humanoid-loco-manip-161-papers-technology-map.md](../overview/humanoid-loco-manip-161-papers-technology-map.md)
 - 分类 hub：[loco-manip-161-category-01-motion-base-wbt.md](../overview/loco-manip-161-category-01-motion-base-wbt.md)

@@ -2,16 +2,17 @@
 type: entity
 tags: [paper, tamp, active-perception, vlm, iros-2026]
 status: complete
-updated: 2026-10-02
+updated: 2026-12-10
 arxiv: "2604.26988"
+summary: "VAP-TAMP（arXiv:2604.26988，IROS 2026 Full-Shift Co-Workers WS 最佳）：场景图 + PDDL TAMP，VLM 验证动作前后谓词并主动选视点；执行期意外检测与重规划；代码待发布。"
+original: ../../sources/papers/vap_tamp_arxiv_2604_26988.md
+sources:
+  - ../../sources/papers/vap_tamp_arxiv_2604_26988.md
+  - ../../sources/blogs/wechat_iros_2026_awards_9_papers_2026-10-02.md
 related:
   - ../methods/trajectory-optimization.md
   - ../methods/vla.md
   - ../overview/iros-2026-awards-9-papers-technology-map.md
-sources:
-  - ../../sources/papers/vap_tamp_arxiv_2604_26988.md
-  - ../../sources/blogs/wechat_iros_2026_awards_9_papers_2026-10-02.md
-summary: "VAP-TAMP（arXiv:2604.26988，IROS 2026 Full-Shift Co-Workers WS 最佳）：场景图 + PDDL TAMP，VLM 验证动作前后谓词并主动选视点；执行期意外检测与重规划；代码待发布。"
 ---
 
 # VAP-TAMP（VLM-based Active Perception TAMP）
@@ -52,9 +53,9 @@ flowchart LR
   F -->|成功| E
 ```
 
-## 源码运行时序图
+## 工程实践
 
-**不适用**（项目页代码 **Coming soon**，截至入库日无官方可运行仓库。）
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 实验与评测
 
@@ -78,6 +79,10 @@ flowchart LR
 2. **主动感知** 是成功率杠杆：半开门类失败多源于 **单次视角不够**。
 3. 与 **iFlax** 对照：VAP-TAMP 强调 **连续感知–规划–执行**，iFlax 强调 **离散搜索空间剪枝学习**。
 4. 代码发布前，复现难点在 **场景图–PDDL 同步** 与 **VLM 谓词模板**。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 

@@ -2,17 +2,18 @@
 type: entity
 tags: [paper, loco-manipulation, loco-manip-161-survey, humanoid]
 status: complete
-updated: 2026-10-06
-venue: curated
+updated: 2026-12-10
+venue: "curated"
 summary: "Hold 先从相机图像/多视角观测恢复场景、目标或运动表征，再用ACT/行为克隆模仿学习生成全身轨迹/动作序列、末端执行器/腕手目标、低层控制器目标。关键点是把示范轨迹压成可监督的动作预测问题，再通过动作 chunk 或闭环执行降低时序抖动。"
-related:
-  - ../overview/humanoid-loco-manip-161-papers-technology-map.md
-  - ../overview/loco-manip-161-category-02-upper-body-interface.md
-  - ../tasks/loco-manipulation.md
+original: ../../sources/papers/loco_manip_161_survey_042_hold.md
 sources:
   - ../../sources/papers/loco_manip_161_survey_042_hold.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_loco_manip_161_survey.md
   - ../../sources/papers/humanoid_loco_manip_161_catalog.md
+related:
+  - ../overview/humanoid-loco-manip-161-papers-technology-map.md
+  - ../overview/loco-manip-161-category-02-upper-body-interface.md
+  - ../tasks/loco-manipulation.md
 ---
 
 # Hold
@@ -36,17 +37,6 @@ Hold 先从相机图像/多视角观测恢复场景、目标或运动表征，�
 - Hold 先从相机图像/多视角观测恢复场景、目标或运动表征，再用ACT/行为克隆模仿学习生成全身轨迹/动作序列、末端执行器/腕手目标、低层控制器目标。关键点是把示范轨迹压成可监督的动作预测问题，再通过动作 chunk 或闭环执行降低时序抖动。
 - 人形 Loco-Manip 161 篇 **#042/161** · 上半身中心控制与移动操作接口。
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 042/161 |
-| 分组 | 02 上半身中心控制与移动操作接口 |
-| 原文题目 | Hold My Beer: Learning Gentle Humanoid Locomotion and End-Effector Stabilization Control |
-| 机构 | Carnegie Mellon University |
-| 发表日期 | 2025年6月3日 |
-| 论文/项目 | https://lecar-lab.github.io/SoFTA/ |
-
 ## 核心机制（归纳）
 
 ### 策展导读要点
@@ -63,6 +53,36 @@ flowchart LR
     Chunk --> Out["全身轨迹/末端稳定目标/低层控制器目标"]
 ```
 
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `LeCAR-Lab/SoFTA` 提供仿真训练与策略运行入口 `humanoidverse/eval_agent.py`、`humanoidverse/train_agent.py` 与模块 `humanoidverse/utils/inference_helpers.py`（检出类/函数 `PPO, main, export_policy_as_jit`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as humanoidverse/eval_agent.py
+    participant ENV as humanoidverse/train_agent.py
+    participant POL as humanoidverse/utils/inference_helpers.py
+    participant SIM as hydra
+    CLI->>ENV: Parse args & initialize environment via main
+    ENV->>SIM: Step physics & sample observations/rewards
+    SIM-->>POL: Feed proprioception / visual observation tensor
+    POL->>ENV: Compute action via PPO and log rollout/checkpoint
+```
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 042/161 |
+| 分组 | 02 上半身中心控制与移动操作接口 |
+| 原文题目 | Hold My Beer: Learning Gentle Humanoid Locomotion and End-Effector Stabilization Control |
+| 机构 | Carnegie Mellon University |
+| 发表日期 | 2025年6月3日 |
+| 论文/项目 | https://lecar-lab.github.io/SoFTA/ |
+
 ## 评测与指标
 
 - 本条目为 161 篇清单索引条目，**未搬运原文量化 benchmark 与实机指标**；评测口径与具体数值以原文 PDF / 项目页为准。
@@ -77,7 +97,11 @@ flowchart LR
 - 两层叙述有落差：题名落在 locomotion 与 end-effector stabilization **控制**，本页摘要落在示范监督下的动作预测；机制细节以原文 PDF / [项目页](https://lecar-lab.github.io/SoFTA/) 为准。
 - 本条目为 **清单坐标**（042/161 · 02 上半身中心控制与移动操作接口，CMU，2025-06-03），未搬运量化指标；末端稳定这类任务尤其依赖底层运控，须与运控/接触控制页对照，不能默认单篇工作已解决 WBC 鲁棒性。
 
-## 常见误区
+## 与其他工作对比
+
+- 与 [humanoid-loco-manip-161-papers-technology-map](../overview/humanoid-loco-manip-161-papers-technology-map.md)、[loco-manip-161-category-02-upper-body-interface](../overview/loco-manip-161-category-02-upper-body-interface.md)、[loco-manipulation](../tasks/loco-manipulation.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 常见误区与局限
 
 1. 161 篇策展条目提供 **地图坐标**；量化 benchmark 与实机指标以原文 PDF / 项目页为准。
 2. Loco-manip 单篇工作不自动解决 **底层 WBC 鲁棒性**；须与运控/接触控制对照。
@@ -86,7 +110,7 @@ flowchart LR
 
 - [模仿学习](../methods/imitation-learning.md) — 延伸阅读，了解从示范或参考动作学习。
 
-## 与其他页面的关系
+## 关联页面
 
 - 技术地图：[humanoid-loco-manip-161-papers-technology-map.md](../overview/humanoid-loco-manip-161-papers-technology-map.md)
 - 分类 hub：[loco-manip-161-category-02-upper-body-interface.md](../overview/loco-manip-161-category-02-upper-body-interface.md)

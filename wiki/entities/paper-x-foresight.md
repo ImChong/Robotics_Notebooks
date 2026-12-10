@@ -2,8 +2,13 @@
 type: entity
 tags: [paper, vla, world-models, predictive-world-model, autonomous-driving, causal-forecasting, xpeng]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2605.24892"
+summary: "X-Foresight（arXiv:2605.24892，小鹏）：把预测式世界模型嵌进驾驶 VLA，用长视界 chunk-wise 自回归 + 课程/TIS + 扩散 Renderer 联合学动作与未来；28 万小时车端数据；项目页截至入库日未开源。"
+original: ../../sources/papers/x_foresight_arxiv_2605_24892.md
+sources:
+  - ../../sources/papers/x_foresight_arxiv_2605_24892.md
+  - ../../sources/sites/x-foresight-1-github-io.md
 related:
   - ../methods/vla.md
   - ../concepts/world-action-models.md
@@ -14,10 +19,6 @@ related:
   - ./paper-x-cache.md
   - ./paper-turingvit.md
   - ./paper-rise-adaptive-imagination-wam.md
-sources:
-  - ../../sources/papers/x_foresight_arxiv_2605_24892.md
-  - ../../sources/sites/x-foresight-1-github-io.md
-summary: "X-Foresight（arXiv:2605.24892，小鹏）：把预测式世界模型嵌进驾驶 VLA，用长视界 chunk-wise 自回归 + 课程/TIS + 扩散 Renderer 联合学动作与未来；28 万小时车端数据；项目页截至入库日未开源。"
 ---
 
 # X-Foresight（Joint Vision-Action Causal Forecasting）
@@ -45,16 +46,6 @@ summary: "X-Foresight（arXiv:2605.24892，小鹏）：把预测式世界模型�
 - **同时解决低熵塌缩与时间困境：** chunk-wise 设计是方法核心贡献。
 - **产业规模实证：** 公开叙事覆盖 ~280k 小时、34M clips、1024 GPU 生产训练。
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 机构 | 小鹏（XPeng）PWM Team |
-| arXiv | [2605.24892](https://arxiv.org/abs/2605.24892) |
-| 项目页 | <https://x-foresight-1.github.io/en/> |
-| 数据 | ~280k h / 34M clips / 7 cams / 13.8T tokens |
-| 开源状态 | **未开源**（截至 2026-07-21） |
-
 ## 核心原理
 
 ### 架构
@@ -79,9 +70,24 @@ flowchart LR
   frames -->|闭环回灌| ldm
 ```
 
-## 源码运行时序图
+## 工程实践
 
-**不适用** — 截至 2026-07-21，[项目页](https://x-foresight-1.github.io/en/)仅链 arXiv，无公开可运行代码。
+| 项 | 要点 |
+|------|------|
+| 训练三阶段 | 分训 LDM/Renderer → 冻结 LDM、用预测 tokens 对齐 Renderer |
+| 帧率 | 存 12 Hz、训 4 Hz，平衡运动保真与序列长度 |
+| 生产增益（同规模基线） | 横向 ADE **−6.4%**；碰撞率相对 **−16.2%**；CCES Total **−4.6%** |
+| 复现边界 | 内部数据与 1024 GPU 配方不可外搬；仅作方法对照 |
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 机构 | 小鹏（XPeng）PWM Team |
+| arXiv | [2605.24892](https://arxiv.org/abs/2605.24892) |
+| 项目页 | <https://x-foresight-1.github.io/en/> |
+| 数据 | ~280k h / 34M clips / 7 cams / 13.8T tokens |
+| 开源状态 | **未开源**（截至 2026-07-21） |
 
 ## 评测要点
 
@@ -113,15 +119,6 @@ flowchart LR
 | **X-Mind** | 同团队：本页偏 **稠密多摄想象**；X-Mind 偏 **压缩 Visual CoT** |
 | **X-World** | 外部仿真器；本页把预测 **嵌进策略环** |
 | **S²-VLA** | 另一条驾驶 VLA 轴：用 **语义∥空间双流** 缓解 spatial collapse（NAVSIM SFT），而非内嵌世界模型；见 [S²-VLA](./paper-s-squared-vla.md) |
-
-## 工程实践
-
-| 项 | 要点 |
-|------|------|
-| 训练三阶段 | 分训 LDM/Renderer → 冻结 LDM、用预测 tokens 对齐 Renderer |
-| 帧率 | 存 12 Hz、训 4 Hz，平衡运动保真与序列长度 |
-| 生产增益（同规模基线） | 横向 ADE **−6.4%**；碰撞率相对 **−16.2%**；CCES Total **−4.6%** |
-| 复现边界 | 内部数据与 1024 GPU 配方不可外搬；仅作方法对照 |
 
 ## 局限与风险
 

@@ -1,26 +1,22 @@
 ---
 type: entity
 project_id: imprint-multi-stream-latent-memory
-tags:
-  - paper
-  - memory
-  - policy
-  - long-horizon
-  - latent-memory
+tags: [paper, memory, policy, long-horizon, latent-memory]
 status: complete
-updated: 2026-10-14
+updated: 2026-12-10
 arxiv: "2610.14406"
-project: https://yilin-wu98.github.io/imprint_website/
+project: "https://yilin-wu98.github.io/imprint_website/"
+summary: "IMPRINT（arXiv:2610.14406）：联合记忆观察、动作与本体信息：先训练历史重建与进度估计，再与策略联合微调；推理增量更新潜在记忆。"
+original: ../../sources/papers/imprint_multi_stream_latent_memory_arxiv_2610_14406.md
+sources:
+  - ../../sources/papers/imprint_multi_stream_latent_memory_arxiv_2610_14406.md
+  - ../../sources/sites/imprint-multi-stream-latent-memory.md
+  - ../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md
 related:
   - ../methods/imitation-learning.md
   - ../tasks/manipulation.md
   - ./paper-ttt-rm-residual-memory.md
   - ../overview/embodied-station-2026-10-14-41-papers-technology-map.md
-sources:
-  - ../../sources/papers/imprint_multi_stream_latent_memory_arxiv_2610_14406.md
-  - ../../sources/sites/imprint-multi-stream-latent-memory.md
-  - ../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md
-summary: "IMPRINT（arXiv:2610.14406）：联合记忆观察、动作与本体信息：先训练历史重建与进度估计，再与策略联合微调；推理增量更新潜在记忆。"
 ---
 
 # IMPRINT（arXiv:2610.14406）
@@ -93,9 +89,9 @@ flowchart TD
 | **要点** | 多流潜在记忆 + 重建/进度预训练。 |
 | **文内指标** | 以原文为准。 |
 
-## 源码运行时序图
+## 工程实践
 
-**不适用（项目页未列 GitHub）** — 项目页入库日未列 GitHub。 不编造运行脚本；代码公开后再补。
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 实验与评测
 
@@ -114,6 +110,10 @@ flowchart TD
 2. 核心机制：多流潜在记忆 + 重建/进度预训练。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [imitation-learning](../methods/imitation-learning.md)
@@ -127,6 +127,7 @@ flowchart TD
 - [wechat_embodied_station_41_papers_streamingwam_2026-10-14.md](../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md)
 - [arXiv:2610.14406](https://arxiv.org/abs/2610.14406)
 - [arXiv PDF](https://arxiv.org/pdf/2610.14406)：已通读方法部分（实验与附录以略读为准）：§1 引言、§3 问题定义、§4 方法（§4.1、§4.2.1、§4.2.2）
+- [imprint-multi-stream-latent-memory](../../sources/sites/imprint-multi-stream-latent-memory.md)
 
 ## 推荐继续阅读
 

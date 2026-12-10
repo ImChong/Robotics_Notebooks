@@ -2,9 +2,13 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, humanoid, manipulation, vlm, hierarchical-control, imitation-learning, whole-body-control, mit, unitree]
 status: complete
-updated: 2026-09-28
+updated: 2026-12-10
 arxiv: "2506.22827"
 venue: "RSS 2025 Workshop (Robot Planning in the Era of Foundation Models)"
+summary: "让人形可靠执行复杂多步操作对工业/家庭部署很关键。本文提出一个分层规划与控制框架，含三层：① 底层——基于 RL 的控制器，负责跟踪全身动作目标；② 中层——一组用模仿学习训练的技能策略，为任务各步产生动作目标；③ 高层——一个视觉-语言规划模块，用预训练 VLM 决定执行哪个技能并实时监控其完成。在 Unitree G1 人形上做非抓握式（non-prehensile）取放任务、40+ 次真机试验，完整序列成功率 73%。"
+original: ../../sources/papers/humanoid_pnb_hierarchical-vision-language-planning-for-multi.md
+sources:
+  - ../../sources/papers/humanoid_pnb_hierarchical-vision-language-planning-for-multi.md
 related:
   - ../overview/paper-notebook-category-06-manipulation.md
   - ../overview/humanoid-paper-notebooks-index.md
@@ -13,9 +17,6 @@ related:
   - ../methods/hierarchical-reinforcement-learning.md
   - ./paper-saycan.md
   - ./paper-notebook-towards-proprioception-aware-embodied-planning-f.md
-sources:
-  - ../../sources/papers/humanoid_pnb_hierarchical-vision-language-planning-for-multi.md
-summary: "让人形可靠执行复杂多步操作对工业/家庭部署很关键。本文提出一个分层规划与控制框架，含三层：① 底层——基于 RL 的控制器，负责跟踪全身动作目标；② 中层——一组用模仿学习训练的技能策略，为任务各步产生动作目标；③ 高层——一个视觉-语言规划模块，用预训练 VLM 决定执行哪个技能并实时监控其完成。在 Unitree G1 人形上做非抓握式（non-prehensile）取放任务、40+ 次真机试验，完整序列成功率 73%。"
 ---
 
 # Hierarchical Vision-Language Planning for Multi-Step Humanoid Manipulation
@@ -66,12 +67,6 @@ flowchart TD
 
 图依据：论文 §III（Fig. 2、Fig. 3）。
 
-## 解决什么问题
-
-人形**多步操作**要可靠： - 单层端到端难覆盖**长序列**； - 需要**高层决策 + 中层技能 + 底层控制**协同； - 还要**实时知道某步是否完成**。
-
-论文要：一个**分层、可监控**的多步人形操作框架。
-
 ## 核心机制
 
 1. **三层规划-控制框架**：VLM 规划 + IL 技能 + RL 全身控制；
@@ -80,6 +75,18 @@ flowchart TD
 4. **真机验证**：G1 非抓握取放，序列成功率 73%。
 
 方法拆解（深读笔记小节）：三层架构；VLM 高层：选技能 + 监控；评测；🧭 整体流程（mermaid）。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+人形**多步操作**要可靠： - 单层端到端难覆盖**长序列**； - 需要**高层决策 + 中层技能 + 底层控制**协同； - 还要**实时知道某步是否完成**。
+
+论文要：一个**分层、可监控**的多步人形操作框架。
 
 ## 核心信息
 
@@ -94,7 +101,6 @@ flowchart TD
 | 笔记阅读日期 | 2026-06-21 |
 
 ## 实验与评测
-
 
 **平台**：29-DoF Unitree G1，外接两路 ELP RGB 相机提供双目第一视角；两张桌子的室内场景。
 
@@ -143,7 +149,7 @@ flowchart TD
 - **依赖商用 API**：高层调用 GPT-4o。
 - **开源边界**：未见代码；源码运行时序图 **不适用**。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-06-manipulation](../overview/paper-notebook-category-06-manipulation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

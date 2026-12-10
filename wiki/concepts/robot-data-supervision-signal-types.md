@@ -2,7 +2,11 @@
 type: concept
 tags: [data-collection, supervision, behavior-cloning, rollout, intervention, ego, reward-learning]
 status: complete
-updated: 2026-11-15
+updated: 2026-12-10
+summary: "具身数据不是同质大池：成功示范、rollout+结果、人工接管、Ego RGB/Ego+轨迹、偏好比较分别回答动作/好坏/恢复/表征/排序等不同训练问题。"
+original: ../../sources/blogs/wechat_jushen_qianyan_robot_data_supervision_types_2026-09-14.md
+sources:
+  - ../../sources/blogs/wechat_jushen_qianyan_robot_data_supervision_types_2026-09-14.md
 related:
   - ./embodied-data-flywheel-minimal-closed-loop.md
   - ./embodied-data-collection-four-layers-taxonomy.md
@@ -12,9 +16,6 @@ related:
   - ../overview/embodied-data-collection-to-flywheel-album.md
   - ../tasks/teleoperation.md
   - ./dense-captioning-for-robotics.md
-sources:
-  - ../../sources/blogs/wechat_jushen_qianyan_robot_data_supervision_types_2026-09-14.md
-summary: "具身数据不是同质大池：成功示范、rollout+结果、人工接管、Ego RGB/Ego+轨迹、偏好比较分别回答动作/好坏/恢复/表征/排序等不同训练问题。"
 ---
 
 # 机器人数据：监督信号类型分流
@@ -42,6 +43,20 @@ summary: "具身数据不是同质大池：成功示范、rollout+结果、人�
 - **Rollout 失败** 说明「这段不好」，**不自动** 提供逐帧正确动作。
 - **接管** 提供 **偏离状态附近** 的恢复动作，与完整示范粒度不同。
 - **飞轮有效** 的条件（见 [最小闭环](./embodied-data-flywheel-minimal-closed-loop.md)）在训练层进一步具体为：**每种记录以其真实监督形式改变对的系统部分**。
+
+## 核心机制
+
+具身数据不是同质大池：成功示范、rollout+结果、人工接管、Ego RGB/Ego+轨迹、偏好比较分别回答动作/好坏/恢复/表征/排序等不同训练问题。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 最小分流表
 

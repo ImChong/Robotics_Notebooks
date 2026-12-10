@@ -1,20 +1,18 @@
 ---
 type: entity
-tags:
-  - paper
-  - legged-robot
-  - locomotion
-status: complete
-updated: 2026-11-02
-arxiv: "2610.37199"
 project_id: lunar-monoped-bilevel-codesign
-related:
-  - ../overview/senlanke-weekly-2026-10-26-30-humanoid-quadruped-technology-map.md
-  - ../tasks/locomotion.md
+tags: [paper, legged-robot, locomotion]
+status: complete
+updated: 2026-12-10
+arxiv: "2610.37199"
+summary: "月球单足协同设计：面向月球单足机器人二维跳跃与着陆的双层协同设计（arXiv:2610.37199）：外层差分进化搜索腿段长度，内层分别使用 QP 任务空间控制和直接配点轨迹优化评估设计；进一步加入角动量调节和 LQR 落地稳定控制。"
+original: ../../sources/papers/lunar-monoped-bilevel-codesign_arxiv_2610_37199.md
 sources:
   - ../../sources/papers/lunar-monoped-bilevel-codesign_arxiv_2610_37199.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md
-summary: "月球单足协同设计：面向月球单足机器人二维跳跃与着陆的双层协同设计（arXiv:2610.37199）：外层差分进化搜索腿段长度，内层分别使用 QP 任务空间控制和直接配点轨迹优化评估设计；进一步加入角动量调节和 LQR 落地稳定控制。"
+related:
+  - ../overview/senlanke-weekly-2026-10-26-30-humanoid-quadruped-technology-map.md
+  - ../tasks/locomotion.md
 ---
 
 # 月球单足协同设计：面向月球单足机器人二维跳跃与着陆的双层协同设计
@@ -78,9 +76,9 @@ flowchart TD
 
 > Legged robots for lunar exploration must be designed for low gravity, where reduced contact forces and long flight phases make leg morphology and controller choice interdependent. We study this for a planar monoped in lunar gravity ($1.625$ m/s$^2$) using a bi-level co-design framework: a differential evolution outer loop searches over link lengths, and each candidate is evaluated on a vertical jump by either a quadratic program based task-space controller (QP-TSC) or a direct-collocation based trajectory optimization.
 
-## 源码运行时序图
+## 工程实践
 
-**不适用**：arXiv 摘要页与评论未见代码或项目页链接（仅核对 arXiv 摘要页，不代表未发布），无可对齐的官方代码流程。
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 实验与评测
 
@@ -101,6 +99,10 @@ flowchart TD
 1. 本页是入库级摘要，复现前请核对论文正文、附录与代码仓库。
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 

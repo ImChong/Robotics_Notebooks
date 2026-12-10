@@ -1,25 +1,21 @@
 ---
 type: entity
-tags:
-  - paper
-  - vision-backbone
-  - self-supervised
-  - representation
-  - meta
+tags: [paper, vision-backbone, self-supervised, representation, meta]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
 arxiv: "2304.07193"
-code: https://github.com/facebookresearch/dinov2
+code: "https://github.com/facebookresearch/dinov2"
+summary: "DINOv2（arXiv:2304.07193，Meta）：自蒸馏视觉特征（DINO+iBOT）；LVD-142M；OpenVLA 几何塔常用骨干。facebookresearch/dinov2 已开源。"
+original: ../../sources/papers/dinov2_arxiv_2304_07193.md
+sources:
+  - ../../sources/papers/dinov2_arxiv_2304_07193.md
+  - ../../sources/blogs/wechat_embodied_ai_lab_vla_wm_reading_roadmap_2026-09-02.md
+  - ../../sources/repos/facebookresearch-dinov2.md
 related:
   - ./paper-clip.md
   - ./paper-openvla.md
   - ../concepts/visual-representation-for-policy.md
   - ../overview/vla-wm-reading-roadmap-14-papers-technology-map.md
-sources:
-  - ../../sources/papers/dinov2_arxiv_2304_07193.md
-  - ../../sources/blogs/wechat_embodied_ai_lab_vla_wm_reading_roadmap_2026-09-02.md
-  - ../../sources/repos/facebookresearch-dinov2.md
-summary: "DINOv2（arXiv:2304.07193，Meta）：自蒸馏视觉特征（DINO+iBOT）；LVD-142M；OpenVLA 几何塔常用骨干。facebookresearch/dinov2 已开源。"
 ---
 
 # DINOv2：无监督的稳健视觉特征
@@ -45,6 +41,20 @@ summary: "DINOv2（arXiv:2304.07193，Meta）：自蒸馏视觉特征（DINO+iBO
 - Attention map 可检查模型「在看哪里」，利于调试操作策略。
 - 与 SigLIP/CLIP 互补：空间 vs 语言对齐。
 - **已开源** 代码与权重。
+
+## 核心机制
+
+DINOv2（arXiv:2304.07193，Meta）：自蒸馏视觉特征（DINO+iBOT）；LVD-142M；OpenVLA 几何塔常用骨干。facebookresearch/dinov2 已开源。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 核心信息
 
@@ -84,27 +94,6 @@ flowchart LR
 - [OpenVLA](./paper-openvla.md) / [LaDi-WM](./paper-sa-2505-11528-ladi-wm-a-latent-diffusion-based-world-model-for.md) 都复用这一对塔思路
 - 权重加载走官方仓即可
 
-## 源码运行时序图
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Dev as 开发者
-    participant Repo as facebookresearch/dinov2
-    participant W as 预训练权重
-    participant Enc as ViT 编码器
-    Dev->>Repo: clone + 依赖
-    Dev->>W: 下载 ViT-S/B/L/g
-    Dev->>Enc: 前向图像
-    Enc-->>Dev: 密集特征 / 注意力图
-```
-
-## 局限与风险
-
-- **无语言：** 必须另接文本塔才成 VLA。
-- **算力：** 大 ViT 推理成本进入策略延迟。
-- **域移：** 网页照片 ≠ 腕部鱼眼。
-
 ## 与其他工作对比
 
 | 工作 | 相对本页 |
@@ -113,6 +102,12 @@ sequenceDiagram
 | [OpenVLA](./paper-openvla.md) | 消费本特征作双塔之一 |
 | [NBS](./paper-nbs-no-bias-stereo.md) | **ViT-L 初始化** 纯 attention 立体匹配骨干 |
 | [视觉表征概念](../concepts/visual-representation-for-policy.md) | 策略视觉选型 |
+
+## 局限与风险
+
+- **无语言：** 必须另接文本塔才成 VLA。
+- **算力：** 大 ViT 推理成本进入策略延迟。
+- **域移：** 网页照片 ≠ 腕部鱼眼。
 
 ## 关联页面
 
@@ -125,13 +120,13 @@ sequenceDiagram
 - [NBS（No Bias Stereo）](./paper-nbs-no-bias-stereo.md) — ViT-L 立体匹配
 - [立体匹配基础模型](../methods/stereo-matching-foundation-models.md)
 
-## 推荐继续阅读
-
-- [arXiv:2304.07193](https://arxiv.org/abs/2304.07193)
-- [facebookresearch/dinov2](https://github.com/facebookresearch/dinov2)
-
 ## 参考来源
 
 - [dinov2_arxiv_2304_07193](../../sources/papers/dinov2_arxiv_2304_07193.md)
 - [具身智能研究室 VLA/WM 阅读路线](../../sources/blogs/wechat_embodied_ai_lab_vla_wm_reading_roadmap_2026-09-02.md)
 - [facebookresearch-dinov2](../../sources/repos/facebookresearch-dinov2.md)
+
+## 推荐继续阅读
+
+- [arXiv:2304.07193](https://arxiv.org/abs/2304.07193)
+- [facebookresearch/dinov2](https://github.com/facebookresearch/dinov2)

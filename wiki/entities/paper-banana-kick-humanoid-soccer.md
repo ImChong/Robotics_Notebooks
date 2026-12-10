@@ -1,21 +1,18 @@
 ---
 type: entity
-tags:
-  - paper
-  - humanoid
-  - soccer
-  - rl
+tags: [paper, humanoid, soccer, rl]
 status: complete
-updated: 2026-10-03
+updated: 2026-12-10
 arxiv: "2609.27269"
+summary: "Banana Kick（arXiv:2609.27269）：RISE：按物理响应排序候选目标变化，逐步把普通射门推进到旋转球接触区。"
+original: ../../sources/papers/banana-kick-humanoid-soccer_arxiv_2609_27269.md
+sources:
+  - ../../sources/papers/banana-kick-humanoid-soccer_arxiv_2609_27269.md
+  - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md
 related:
   - ../tasks/humanoid-locomotion.md
   - ../methods/reinforcement-learning.md
   - ../concepts/sim2real.md
-sources:
-  - ../../sources/papers/banana-kick-humanoid-soccer_arxiv_2609_27269.md
-  - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md
-summary: "Banana Kick（arXiv:2609.27269）：RISE：按物理响应排序候选目标变化，逐步把普通射门推进到旋转球接触区。"
 ---
 
 # Banana Kick（arXiv:2609.27269）
@@ -66,9 +63,9 @@ flowchart TD
 | **开源** | **待发布**（步骤 2.5，2026-09-28） |
 | **方法摘要** | Response-informed skill evolution (RISE) for spin shot exploration. |
 
-## 源码运行时序图
+## 工程实践
 
-**不适用**（截至 2026-09-28 未发布可运行官方代码或待核实）。
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 实验与评测
 
@@ -89,6 +86,10 @@ flowchart TD
 1. 开源：**待发布**；勿凭公众号摘要臆断可复现性。
 2. 指标须连同实验条件解读（仿真/真机、平台、成功阈值）。
 3. 关注 arXiv 版本更新与代码发布。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 

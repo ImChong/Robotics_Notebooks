@@ -2,17 +2,18 @@
 type: entity
 tags: [paper, loco-manipulation, loco-manip-161-survey, humanoid]
 status: complete
-updated: 2026-10-06
-venue: curated
+updated: 2026-12-10
+venue: "curated"
 summary: "HumanoidExo 主要解决数据闭环：用相机图像/多视角观测、人类视频/动捕轨迹、遥操作/外骨骼数据采集人类操作和机器人状态，再通过扩散策略/流匹配、全身控制器/WBC/MPC、分层技能/专家策略转成可训练、可复用的全身轨迹/动作序列。关键点是把动作生成看成条件生成问题，用扩散或流匹配在多模态动作分布里采样可执行轨迹。"
-related:
-  - ../overview/humanoid-loco-manip-161-papers-technology-map.md
-  - ../overview/loco-manip-161-category-03-visuomotor.md
-  - ../tasks/loco-manipulation.md
+original: ../../sources/papers/loco_manip_161_survey_067_humanoidexo.md
 sources:
   - ../../sources/papers/loco_manip_161_survey_067_humanoidexo.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_loco_manip_161_survey.md
   - ../../sources/papers/humanoid_loco_manip_161_catalog.md
+related:
+  - ../overview/humanoid-loco-manip-161-papers-technology-map.md
+  - ../overview/loco-manip-161-category-03-visuomotor.md
+  - ../tasks/loco-manipulation.md
 ---
 
 # HumanoidExo
@@ -36,17 +37,6 @@ HumanoidExo 主要解决数据闭环：用相机图像/多视角观测、人类�
 - HumanoidExo 主要解决数据闭环：用相机图像/多视角观测、人类视频/动捕轨迹、遥操作/外骨骼数据采集人类操作和机器人状态，再通过扩散策略/流匹配、全身控制器/WBC/MPC、分层技能/专家策略转成可训练、可复用的全身轨迹/动作序列。关键点是把动作生成看成条件生成问题，用扩散或流匹配在多模态动作分布里采样可执行轨迹。
 - 人形 Loco-Manip 161 篇 **#067/161** · 视觉感知驱动的人形移动操作。
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 067/161 |
-| 分组 | 03 视觉感知驱动的人形移动操作 |
-| 原文题目 | HumanoidExo: Scalable Whole-Body Humanoid Manipulation via Wearable Exoskeleton |
-| 机构 | National University of Defense Technology、tasks from limited data, and acquire new skills like walking |
-| 发表日期 | 2025年10月3日 |
-| 论文/项目 | https://humanoid-exo.github.io/ |
-
 ## 核心机制（归纳）
 
 ### 策展导读要点
@@ -63,6 +53,23 @@ flowchart LR
     Out --> Exo
 ```
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 067/161 |
+| 分组 | 03 视觉感知驱动的人形移动操作 |
+| 原文题目 | HumanoidExo: Scalable Whole-Body Humanoid Manipulation via Wearable Exoskeleton |
+| 机构 | National University of Defense Technology、tasks from limited data, and acquire new skills like walking |
+| 发表日期 | 2025年10月3日 |
+| 论文/项目 | https://humanoid-exo.github.io/ |
+
 ## 评测与指标
 
 - 本条目为 161 篇清单索引条目，**未搬运原文量化 benchmark 与实机指标**；评测口径与具体数值以原文 PDF / 项目页为准。
@@ -77,7 +84,11 @@ flowchart LR
 - 采到的数据再经 **扩散/流匹配 + 全身控制器（WBC/MPC）+ 分层技能** 转成可复用的全身轨迹，构成从示范到执行的闭环。
 - 适用边界在可穿戴设备能覆盖的全身操作动作；本页为 161 篇清单索引条目，规模化效果与量化指标以 [原文 / 项目页](https://humanoid-exo.github.io/) 为准。
 
-## 常见误区
+## 与其他工作对比
+
+- 与 [humanoid-loco-manip-161-papers-technology-map](../overview/humanoid-loco-manip-161-papers-technology-map.md)、[loco-manip-161-category-03-visuomotor](../overview/loco-manip-161-category-03-visuomotor.md)、[loco-manipulation](../tasks/loco-manipulation.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 常见误区与局限
 
 1. 161 篇策展条目提供 **地图坐标**；量化 benchmark 与实机指标以原文 PDF / 项目页为准。
 2. Loco-manip 单篇工作不自动解决 **底层 WBC 鲁棒性**；须与运控/接触控制对照。
@@ -86,7 +97,7 @@ flowchart LR
 
 - [扩散策略](../methods/diffusion-policy.md) — 延伸阅读，了解条件动作生成。
 
-## 与其他页面的关系
+## 关联页面
 
 - 技术地图：[humanoid-loco-manip-161-papers-technology-map.md](../overview/humanoid-loco-manip-161-papers-technology-map.md)
 - 分类 hub：[loco-manip-161-category-03-visuomotor.md](../overview/loco-manip-161-category-03-visuomotor.md)

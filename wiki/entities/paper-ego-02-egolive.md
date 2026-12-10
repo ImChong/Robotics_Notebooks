@@ -1,20 +1,20 @@
 ---
-
 type: entity
 tags: [paper, egocentric, ego-survey, embodied-ai, jd]
 status: complete
-updated: 2026-11-14
+updated: 2026-12-10
 arxiv: "2604.23570"
-code: https://robotdata-market.jdcloud.com/console/market
+code: "https://robotdata-market.jdcloud.com/console/market"
 summary: "大规模真实家政/零售等任务导向 Ego 数据，把「人类视频」推向机器人任务数据。"
-related:
-  - ../overview/ego-9-papers-technology-map.md
-  - ../overview/ego-category-01-data-collection.md
-  - ./paper-joyai-ra-05.md
+original: ../../sources/papers/ego_survey_02_egolive.md
 sources:
   - ../../sources/papers/ego_survey_02_egolive.md
   - ../../sources/blogs/wechat_embodied_ai_lab_ego_9_papers_survey.md
   - ../../sources/papers/ego_9_papers_catalog.md
+related:
+  - ../overview/ego-9-papers-technology-map.md
+  - ../overview/ego-category-01-data-collection.md
+  - ./paper-joyai-ra-05.md
 ---
 
 # EgoLive
@@ -62,16 +62,6 @@ flowchart TD
 
 图依据：论文 §3.1 数据采集、§3.2 自动标注 / Fig.3。
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 02/9 |
-| 分组 | 01 数据采集 |
-| 出处 | 2026 · arXiv |
-| 论文/项目 | <https://arxiv.org/abs/2604.23570> |
-| 代码/项目 | <https://robotdata-market.jdcloud.com/console/market> |
-
 ## 核心机制（归纳）
 
 ### 1）策展导读要点
@@ -86,6 +76,22 @@ EgoLive 更像是在回答另一个问题：第一视角数据不能只停留在
 
 我觉得这类数据集有一个重要意义：它把“人类视频”从泛泛的视频资源，往 **机器人任务数据** 方向推了一步。机器人不只是需要看到世界，还要知道一个任务通常怎么开始、怎么推进、哪里容易失败、人在执行时会怎样调整。
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 02/9 |
+| 分组 | 01 数据采集 |
+| 出处 | 2026 · arXiv |
+| 论文/项目 | <https://arxiv.org/abs/2604.23570> |
+| 代码/项目 | <https://robotdata-market.jdcloud.com/console/market> |
+
 ## 结论
 
 **EgoLive 的赌注在数据分布而非模型：把第一视角采集从「日常视频」挪到家政、零售这类任务导向的真实工作场景，让人类视频更接近机器人未来的部署环境。**
@@ -94,16 +100,20 @@ EgoLive 更像是在回答另一个问题：第一视角数据不能只停留在
 - 边界很明确：Ego 视频不天然等于机器人策略数据，仍需重建、对齐、重定向与物理过滤，本页定位在 [01 数据采集](../overview/ego-category-01-data-collection.md) 层而非策略层。
 - 本页为策展编译，量化 benchmark、消融与实机指标以原文 PDF / 项目页为准；数据入口挂在京东云 robotdata-market 控制台。
 
-## 常见误区
-
-1. Ego 视频不会天然等于机器人策略数据；须经过重建、对齐、重定向与物理过滤。
-
 ## 实验与评测
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [ego-9-papers-technology-map](../overview/ego-9-papers-technology-map.md)、[ego-category-01-data-collection](../overview/ego-category-01-data-collection.md)、[paper-joyai-ra-05](./paper-joyai-ra-05.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 常见误区与局限
+
+1. Ego 视频不会天然等于机器人策略数据；须经过重建、对齐、重定向与物理过滤。
+
+## 关联页面
 
 - 技术地图：[ego-9-papers-technology-map.md](../overview/ego-9-papers-technology-map.md)
 - 分类 hub：[ego-category-01-data-collection.md](../overview/ego-category-01-data-collection.md)

@@ -1,17 +1,17 @@
 ---
 type: entity
 project_id: ela
-tags:
-  - paper
-  - imitation-learning
-  - latent-action
-  - ut-austin
+tags: [paper, imitation-learning, latent-action, ut-austin]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2611.05571"
-project: https://end2end-latent-action.github.io/
-original:
+project: "https://end2end-latent-action.github.io/"
+summary: "ELA（arXiv:2611.05571，CoRL 2026）：联合训练潜在动作模型、潜在动作策略与 4M 参数动作解码器，并用 DINOv3 表征对齐防塌缩，让无动作标签视频与少量带标签示范共同训练；LIBERO-10 少标签与 Franka 真机跨本体（人类视频）上优于潜在动作基线。"
+original: ../../sources/papers/ela_arxiv_2611_05571.md
+sources:
   - ../../sources/papers/ela_arxiv_2611_05571.md
+  - ../../sources/sites/ela.md
+  - ../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
 related:
   - ../methods/imitation-learning.md
   - ../methods/diffusion-policy.md
@@ -23,11 +23,6 @@ related:
   - ../entities/paper-rcl-2505-04999-clam-continuous-latent-action-models-for-robot-l.md
   - ../tasks/manipulation.md
   - ../overview/embodied-station-2026-11-05-43-papers-technology-map.md
-sources:
-  - ../../sources/papers/ela_arxiv_2611_05571.md
-  - ../../sources/sites/ela.md
-  - ../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
-summary: "ELA（arXiv:2611.05571，CoRL 2026）：联合训练潜在动作模型、潜在动作策略与 4M 参数动作解码器，并用 DINOv3 表征对齐防塌缩，让无动作标签视频与少量带标签示范共同训练；LIBERO-10 少标签与 Franka 真机跨本体（人类视频）上优于潜在动作基线。"
 ---
 
 # ELA（arXiv:2611.05571）
@@ -92,6 +87,10 @@ flowchart TD
 - **真机：** Franka Panda，OSC 控制 10 Hz，动作为末端位姿增量，单个场景相机（附录 B.1）。
 - **规模：** ELA_DP 的 IDM 为 6M 参数、训练数据 250 条轨迹（表 1）；对比的 LAPA、Villa-X、UniVLA 使用公开检查点，训练数据 1M+ 轨迹。
 - **开源：** 论文与项目页（2026-11-12 复查）未给出论文代码仓库，项目页只有模板仓库链接，故本页 frontmatter 不写 `code:`。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 评测证据与清单说法的对比核对
 

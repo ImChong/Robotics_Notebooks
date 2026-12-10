@@ -1,20 +1,17 @@
 ---
 type: entity
-tags:
-  - paper
-  - vla
-  - world-model
-  - jepa
+tags: [paper, vla, world-model, jepa]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2608.09381"
-related:
-  - ../methods/vla.md
-  - ../overview/vla-weekly-trends-2026-08-10-part1-technology-map.md
+summary: "V-JEPA 潜空间联合嵌入世界动作模型：共享预测器学习视觉变化与连续动作，可接入已有 VLA 而不改感知–动作通路。"
+original: ../../sources/papers/jepa-wam_arxiv_2608_09381.md
 sources:
   - ../../sources/papers/jepa-wam_arxiv_2608_09381.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md
-summary: "V-JEPA 潜空间联合嵌入世界动作模型：共享预测器学习视觉变化与连续动作，可接入已有 VLA 而不改感知–动作通路。"
+related:
+  - ../methods/vla.md
+  - ../overview/vla-weekly-trends-2026-08-10-part1-technology-map.md
 ---
 
 # JEPA-WAM（arXiv:2608.09381）
@@ -74,10 +71,9 @@ flowchart TD
 | **开源** | **待核实** |
 | **文内评测** | LIBERO、LIBERO-Plus、RoboTwin 2.0；实机 AgileX COBOT Magic 双臂 |
 
-## 源码运行时序图
+## 工程实践
 
-**不适用**（截至入库日未提供可运行官方代码入口，或仓库尚未公开）。
-
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 实验与评测
 
@@ -103,6 +99,10 @@ flowchart TD
 2. 开源结论：**待核实** — 以项目页/仓库实际链接为准。
 3. 横向对照见 [技术地图](../overview/vla-weekly-trends-2026-08-10-part1-technology-map.md)，避免与同 arXiv 重复造页。
 
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [VLA（Vision-Language-Action）](../methods/vla.md)
@@ -114,6 +114,7 @@ flowchart TD
 - [wechat_duomo_vla_weekly_trends_2026-08-10_part1.md](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md)
 - [arXiv:2608.09381](https://arxiv.org/abs/2608.09381)
 - [arXiv PDF](https://arxiv.org/pdf/2608.09381)：已通读方法部分（实验与附录以略读为准）：§1 引言、§3 方法（3.1–3.4）、§4.1 实验设定
+- [jepa-wam_arxiv_2608_09381](../../sources/papers/jepa-wam_arxiv_2608_09381.md)
 
 ## 推荐继续阅读
 

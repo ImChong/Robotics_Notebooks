@@ -1,11 +1,19 @@
 ---
 type: entity
+project_id: intermimicgen
 tags: [paper, humanoid, loco-manipulation, motion-retargeting, imitation-learning, data-generation, sim2real, uiuc, nvidia, unitree-g1, booster-k1, dexmate]
 status: complete
-updated: 2026-11-18
-project_id: intermimicgen
-project: https://sirui-xu.github.io/InterMimicGen/
+updated: 2026-12-10
 arxiv: "2610.06850"
+project: "https://sirui-xu.github.io/InterMimicGen/"
+summary: "InterMimicGen（arXiv:2610.06850，UIUC/NVIDIA）将 InterAct 与 HiPHI 人体–物体交互重定向到 6 种机器人配置，以物理 PPO 跟踪器验证并自演进动作；五轮把验证集扩展到种子的约 142–151 倍，覆盖范围仍围绕已有任务语义。"
+original: ../../sources/papers/intermimicgen_arxiv_2610_06850.md
+sources:
+  - ../../sources/papers/intermimicgen_arxiv_2610_06850.md
+  - ../../sources/sites/intermimicgen.md
+  - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
+  - ../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md
+  - ../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md
 related:
   - ./paper-humanoidmimicgen.md
   - ../tasks/loco-manipulation.md
@@ -14,18 +22,15 @@ related:
   - ../overview/frontier-humanoid-quadruped-2026-10-05-10-09.md
   - ../overview/frontier-manipulation-2026-10-05-10-09.md
   - ../overview/embodied-station-2026-10-13-34-papers-technology-map.md
-sources:
-  - ../../sources/papers/intermimicgen_arxiv_2610_06850.md
-  - ../../sources/sites/intermimicgen.md
-  - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
-  - ../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md
-  - ../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md
-summary: "InterMimicGen（arXiv:2610.06850，UIUC/NVIDIA）将 InterAct 与 HiPHI 人体–物体交互重定向到 6 种机器人配置，以物理 PPO 跟踪器验证并自演进动作；五轮把验证集扩展到种子的约 142–151 倍，覆盖范围仍围绕已有任务语义。"
 ---
 
 # InterMimicGen：用自演进动作模仿扩展人形移动操作
 
 **InterMimicGen**（*Scaling Humanoid Loco-Manipulation through Self-Evolving Motion Imitation*，arXiv:2610.06850）由 **伊利诺伊大学厄巴纳-香槟分校（UIUC）** 与 **英伟达（NVIDIA）** 团队提出。它把人体–物体交互动作重定向为机器人参考，由物理跟踪策略执行并筛选，再用通过验证的变体共同扩展动作集与策略。
+
+## 一句话定义
+
+**InterMimicGen：用自演进动作模仿扩展人形移动操作**：InterMimicGen（arXiv:2610.06850，UIUC/NVIDIA）将 InterAct 与 HiPHI 人体–物体交互重定向到 6 种机器人配置，以物理 PPO 跟踪器验证并自演进动作；五轮把验证集扩展到种子的约 142–151 倍，覆盖范围仍围绕已有任务语义。
 
 ## 英文缩写速查
 
@@ -37,17 +42,10 @@ summary: "InterMimicGen（arXiv:2610.06850，UIUC/NVIDIA）将 InterAct 与 HiPH
 | MPJPE | Mean Per-Joint Position Error | 关节位置平均误差 |
 | UMR | Unified Motion Retargeting | 论文对照的全身运动重定向基线 |
 
-## 核心信息
+## 为什么重要
 
-| 项 | 内容 |
-|----|------|
-| 论文 | arXiv 预印本，v1 提交于 2026-10-05 |
-| 作者 | Yucheng Zhang、Sirui Xu、Jinhong Li、Liuyu Bian、Anatulya Nandi、Derek Zhang、Xiangchen Liu、Xueting Li、Umar Iqbal、Yu-Xiong Wang、Liang-Yan Gui |
-| 机构 | 伊利诺伊大学厄巴纳-香槟分校（UIUC）；英伟达（NVIDIA） |
-| 任务 | 从稀疏人体示范扩展可执行的人形全身移动操作动作 |
-| 参考数据 | InterAct 与 HiPHI：16,059 段、140.68 小时、157 个对象条目 |
-| 具身范围 | G1 普通手 / Inspire / Dex3、Booster T1 / K1、Dexmate Vega，共 6 种配置 |
-| 项目与源码 | [官方项目页](https://sirui-xu.github.io/InterMimicGen/)提供论文和演示；截至 2026-10-07 未见此项目算法代码、训练数据或权重的官方发布入口 |
+- **研究与工程定位：** InterMimicGen（arXiv:2610.06850，UIUC/NVIDIA）将 InterAct 与 HiPHI 人体–物体交互重定向到 6 种机器人配置，以物理 PPO 跟踪器验证并自演进动作；五轮把验证集扩展到种子的约 142–151 倍，覆盖范围仍围绕已有任务语义。
+- **知识网络作用：** 补充同类方法、系统边界与选型证据，支撑下游控制器或系统集成设计。
 
 ## 方法与核心原理
 
@@ -103,6 +101,34 @@ flowchart TD
 
 闭环里最关键的是“微调后再执行筛选”：通过物理验证的动作不仅增加训练数据，也把基策略原本无法跟踪的变化纳入后续能力范围。
 
+## 工程实践
+
+| 项 | 实践读法 |
+|----|----------|
+| 数据准备 | 需整合 InterAct / HiPHI，并按机器人模型、可用手型和对象仿真能力过滤动作 |
+| 重定向 | 将身体–物体关系与接触保持纳入同一管线；分离全身求解和局部几何清理 |
+| 训练 | 单策略便于扩展对象覆盖；对精细抓取任务，应与专用策略结果分别报告 |
+| 动作扩增 | 保留父样本语义约束；微调、物理回放和质量筛选均是闭环必需步骤 |
+| 真机验证 | 除任务完成外，监测脚滑、身体加速度、手部抖动及目标物体终态 |
+| 官方实现状态 | 项目页截至 2026-10-07 未列出算法源码、训练数据或权重的发布链接；暂不能按公开仓库复现完整管线 |
+| 源码运行时序图 | **不适用**：未找到由项目页链接的本项目可运行官方实现；论文提及的底层控制栈不构成该方法完整源码 |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| 论文 | arXiv 预印本，v1 提交于 2026-10-05 |
+| 作者 | Yucheng Zhang、Sirui Xu、Jinhong Li、Liuyu Bian、Anatulya Nandi、Derek Zhang、Xiangchen Liu、Xueting Li、Umar Iqbal、Yu-Xiong Wang、Liang-Yan Gui |
+| 机构 | 伊利诺伊大学厄巴纳-香槟分校（UIUC）；英伟达（NVIDIA） |
+| 任务 | 从稀疏人体示范扩展可执行的人形全身移动操作动作 |
+| 参考数据 | InterAct 与 HiPHI：16,059 段、140.68 小时、157 个对象条目 |
+| 具身范围 | G1 普通手 / Inspire / Dex3、Booster T1 / K1、Dexmate Vega，共 6 种配置 |
+| 项目与源码 | [官方项目页](https://sirui-xu.github.io/InterMimicGen/)提供论文和演示；截至 2026-10-07 未见此项目算法代码、训练数据或权重的官方发布入口 |
+
 ## 评测与结果
 
 - **数据规模：** InterAct + HiPHI 汇成 16,059 段动作、140.68 小时、157 个对象条目，并覆盖六种机器人配置。
@@ -140,18 +166,6 @@ flowchart TD
 - 后期接受的动作离源示范更远，脚滑、身体关节加速度等质量指标有所变差。
 - 实机效果依赖机器人平台、末端手型与其低层控制栈；不同平台的策略和动作支持并不完全相同。
 
-## 工程实践
-
-| 项 | 实践读法 |
-|----|----------|
-| 数据准备 | 需整合 InterAct / HiPHI，并按机器人模型、可用手型和对象仿真能力过滤动作 |
-| 重定向 | 将身体–物体关系与接触保持纳入同一管线；分离全身求解和局部几何清理 |
-| 训练 | 单策略便于扩展对象覆盖；对精细抓取任务，应与专用策略结果分别报告 |
-| 动作扩增 | 保留父样本语义约束；微调、物理回放和质量筛选均是闭环必需步骤 |
-| 真机验证 | 除任务完成外，监测脚滑、身体加速度、手部抖动及目标物体终态 |
-| 官方实现状态 | 项目页截至 2026-10-07 未列出算法源码、训练数据或权重的发布链接；暂不能按公开仓库复现完整管线 |
-| 源码运行时序图 | **不适用**：未找到由项目页链接的本项目可运行官方实现；论文提及的底层控制栈不构成该方法完整源码 |
-
 ## 关联页面
 
 - [PPO（Proximal Policy Optimization）](../methods/ppo.md) — 共享 PPO 物理跟踪器与验证动作集共同迭代，需分别统计种子、生成轨迹和微调后闭环收益。
@@ -172,6 +186,7 @@ flowchart TD
 - [【10.5-10.9前沿论文动态】人形/四足44篇 综述条目](../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md)
 - [【10.5-10.9前沿论文动态】Manipulation34篇 综述条目](../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md)
 - [arXiv PDF](https://arxiv.org/pdf/2610.06850)：已通读方法部分（实验与附录以略读为准）：§1 引言、§3.1–3.4 方法
+- [wechat_embodied_station_34_papers_mulligan_2026-10-13](../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md)
 
 ## 推荐继续阅读
 

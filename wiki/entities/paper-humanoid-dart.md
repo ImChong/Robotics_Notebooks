@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, loco-manip-contact-survey, humanoid, loco-manipulation, diffusion, reinforcement-learning, goal-conditioned, curriculum-learning, motion-tracking, data-augmentation, unitree-g1, mpi-is]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2606.26855"
 venue: "2026 · arXiv"
+summary: "Humanoid-DART（arXiv:2606.26855，MPI-IS）用 Diffusion-guided Augmentation through Relabeling and Tracking 从 2–4 条稀疏 base demos 自举目标条件人形 loco-manipulation：dual-branch DiT 生成机器人/物体参考轨迹，RL tracker 在 MuJoCo/mjlab 中物理执行并用 fitness 过滤 elite archive，goal relabeling 回收 near-miss rollout；4 generations × 10 iterations 后，pick-and-place 覆盖率达 96.4%，并在 Unitree G1 上展示 push、kick、handoff、pick-and-place。"
+original: ../../sources/papers/humanoid_dart_arxiv_2606_26855.md
+sources:
+  - ../../sources/papers/humanoid_dart_arxiv_2606_26855.md
+  - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
 related:
   - ../overview/loco-manip-contact-technology-map.md
   - ../overview/loco-manip-contact-category-03-generative-data.md
@@ -15,10 +20,6 @@ related:
   - ./paper-grail.md
   - ./paper-humanoidmimicgen.md
   - ./paper-vlk-synthetic-loco-manipulation.md
-sources:
-  - ../../sources/papers/humanoid_dart_arxiv_2606_26855.md
-  - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
-summary: "Humanoid-DART（arXiv:2606.26855，MPI-IS）用 Diffusion-guided Augmentation through Relabeling and Tracking 从 2–4 条稀疏 base demos 自举目标条件人形 loco-manipulation：dual-branch DiT 生成机器人/物体参考轨迹，RL tracker 在 MuJoCo/mjlab 中物理执行并用 fitness 过滤 elite archive，goal relabeling 回收 near-miss rollout；4 generations × 10 iterations 后，pick-and-place 覆盖率达 96.4%，并在 Unitree G1 上展示 push、kick、handoff、pick-and-place。"
 ---
 
 # Humanoid-DART
@@ -155,6 +156,10 @@ Tracker 是 DeepMimic 风格的 object-contact 扩展：
 | 初始数据 | 每任务 2–4 sparse base demonstrations |
 | 开源状态 | 论文附录称 **will open-source the codebase upon acceptance**；截至 2026-07-22 未发现官方仓库 |
 | 源码运行时序图 | **不适用**：代码尚未公开，无法对应 README/CLI 入口 |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 实验与评测
 

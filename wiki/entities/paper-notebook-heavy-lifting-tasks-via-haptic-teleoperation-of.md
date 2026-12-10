@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2505.19530"
+summary: "人形可在体力要求高的环境里支援人类，做需要全身协调的任务（抬运重物）。本文称之为动态移动操作（Dynamic Mobile Manipulation, DMM）——需要在动态交互力下同时控制行走、操作与姿态。论文提出在可调高度的轮式人形上做 DMM 的遥操作框架：一个人机接口（HMI）通过捕捉人体动作并施加力触觉反馈，把人体动作全身重定向到机器人。操作者用身体姿态调节机器人姿态与移动、用手臂引导操作；实时力反馈传递末端力旋量与平衡线索，闭合\"人感知 ↔ 机器人环境交互\"的回路。论文还比较了提供不同平衡辅助程度的遥行走映射，让操作者手动或自动调节机器人对负载扰动的倾斜。最终在抬举至多 2.5 kg（机器人质量 21%）的杠铃/箱子实验中验证了协调全身控制、变高度与抗扰。"
+original: ../../sources/papers/humanoid_pnb_heavy-lifting-tasks-via-haptic-teleoperation-of.md
+sources:
+  - ../../sources/papers/humanoid_pnb_heavy-lifting-tasks-via-haptic-teleoperation-of.md
 related:
   - ../overview/paper-notebook-category-07-teleoperation.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_heavy-lifting-tasks-via-haptic-teleoperation-of.md
-summary: "人形可在体力要求高的环境里支援人类，做需要全身协调的任务（抬运重物）。本文称之为动态移动操作（Dynamic Mobile Manipulation, DMM）——需要在动态交互力下同时控制行走、操作与姿态。论文提出在可调高度的轮式人形上做 DMM 的遥操作框架：一个人机接口（HMI）通过捕捉人体动作并施加力触觉反馈，把人体动作全身重定向到机器人。操作者用身体姿态调节机器人姿态与移动、用手臂引导操作；实时力反馈传递末端力旋量与平衡线索，闭合\"人感知 ↔ 机器人环境交互\"的回路。论文还比较了提供不同平衡辅助程度的遥行走映射，让操作者手动或自动调节机器人对负载扰动的倾斜。最终在抬举至多 2.5 kg（机器人质量 21%）的杠铃/箱子实验中验证了协调全身控制、变高度与抗扰。"
 ---
 
 # Heavy lifting tasks via haptic teleoperation of a wheeled humanoid
@@ -61,12 +62,6 @@ flowchart LR
 
 图依据：论文 §III-A / B / C（式 3–13）、Fig.3(A)。
 
-## 解决什么问题
-
-搬重物的**动态移动操作**要**同时**控制行走、操作、姿态，且面对**负载扰动**： - 纯自主难、纯手动遥操作又难维持平衡； - 操作者需要**感知**末端力与平衡状态才能稳。
-
-论文要：一套**带力触觉反馈、可调平衡辅助**的轮式人形遥操作框架。
-
 ## 核心机制
 
 1. **DMM 遥操作框架**：力触觉 HMI 把人体动作全身重定向到轮式人形；
@@ -75,6 +70,18 @@ flowchart LR
 4. **可调平衡辅助**：手动/自动抗负载扰动，2.5 kg（21% 自重）重物验证。
 
 方法拆解（深读笔记小节）：HMI 全身重定向 + 力反馈；身体管姿态/移动、手臂管操作；实时力反馈闭环；可调平衡辅助 + 评测；🧭 整体流程（mermaid）。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+搬重物的**动态移动操作**要**同时**控制行走、操作、姿态，且面对**负载扰动**： - 纯自主难、纯手动遥操作又难维持平衡； - 操作者需要**感知**末端力与平衡状态才能稳。
+
+论文要：一套**带力触觉反馈、可调平衡辅助**的轮式人形遥操作框架。
 
 ## 核心信息
 
@@ -101,12 +108,20 @@ flowchart LR
 - 适用边界：验证规模是至多 **2.5 kg（机器人质量 21%）** 的杠铃/箱子，平台是可调高度的轮式人形，不宜外推到足式平台或更高负载。
 - 本页只是深读笔记的笔记摘要，量化 benchmark 与消融以深读笔记和论文 PDF 为准。
 
+## 与其他工作对比
+
+- 与 [paper-notebook-category-07-teleoperation](../overview/paper-notebook-category-07-teleoperation.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [机器人操作](../tasks/manipulation.md) — 延伸阅读，对照机器人操作任务。
 - [移动操作](../tasks/loco-manipulation.md) — 延伸阅读，对照移动与操作协同任务。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-07-teleoperation](../overview/paper-notebook-category-07-teleoperation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

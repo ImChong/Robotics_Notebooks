@@ -1,26 +1,21 @@
 ---
 type: entity
-tags:
-  - paper
-  - vla
-  - bimanual
-  - robustness
-  - shanghai-innovation-institute
-  - cityu-hk
+tags: [paper, vla, bimanual, robustness, shanghai-innovation-institute, cityu-hk]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2608.22419"
+summary: "M3（arXiv:2608.22419，上海创智学院）：训练期结构化遮蔽腕相机/语言/查询，不改推理结构；RoboTwin Clean +21.7、真机长时程 +30；未开源。"
+original: ../../sources/papers/m3_modality_masking_arxiv_2608_22419.md
+sources:
+  - ../../sources/papers/m3_modality_masking_arxiv_2608_22419.md
+  - ../../sources/sites/m3vla-github-io.md
+  - ../../sources/blogs/wechat_embodied_station_10_papers_glancewam_vla_crew_2026-08-30.md
 related:
   - ../methods/vla.md
   - ../tasks/bimanual-manipulation.md
   - ./paper-indi.md
   - ./paper-flashvla.md
   - ../overview/glancewam-vla-crew-10-papers-technology-map.md
-sources:
-  - ../../sources/papers/m3_modality_masking_arxiv_2608_22419.md
-  - ../../sources/sites/m3vla-github-io.md
-  - ../../sources/blogs/wechat_embodied_station_10_papers_glancewam_vla_crew_2026-08-30.md
-summary: "M3（arXiv:2608.22419，上海创智学院）：训练期结构化遮蔽腕相机/语言/查询，不改推理结构；RoboTwin Clean +21.7、真机长时程 +30；未开源。"
 ---
 
 # M3：用训练期模态遮蔽稳住双臂 VLA
@@ -47,15 +42,6 @@ summary: "M3（arXiv:2608.22419，上海创智学院）：训练期结构化遮�
 - **零架构改动：** 接到 Adapter 与 OpenVLA-OFT 都涨约 21 点。
 - **真机 OOD 差距更大：** 干净 +25 pt，OOD +48.6 pt（12.5→61.1）。
 
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 上海创智学院（Shanghai Innovation Institute）；香港城市大学（City University of Hong Kong） |
-| **仿真** | RoboTwin 2.0 十任务；每任务 50 条干净示范；Clean / Clean2Rand |
-| **真机** | Agilex 双臂；Bottle Cleanup / Stack & Shelf / Veggie Centering |
-| **开源** | **未开源** — 仅项目页 |
-
 ## 核心原理（方法）
 
 三条设计：保留 egocentric 全局布局；左右腕成对遮蔽，切断虚假跨视角；动作查询只藏子集并重缩放，避免丢掉全部动作上下文。统一加性可见性掩码进注意力；目标仍是标准 L1。部署时全部模态恢复。
@@ -79,6 +65,19 @@ flowchart LR
 | 何时用 | 查询式双臂 VLA 出现多视角注意力漂移时，先试遮蔽再加模块 |
 | 不要当成通用 dropout | 相对 token/modality dropout，结构化成对腕遮蔽才是活性成分 |
 | 复现 | 先跟项目页表与视频；官方代码未发布 |
+
+### 源码运行时序图
+
+**不适用**：官方入口 https://github.com/m3vla/m3 经核查仅包含项目静态主页或占位说明，未提供可独立运行的训练/推理代码入口。
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 上海创智学院（Shanghai Innovation Institute）；香港城市大学（City University of Hong Kong） |
+| **仿真** | RoboTwin 2.0 十任务；每任务 50 条干净示范；Clean / Clean2Rand |
+| **真机** | Agilex 双臂；Bottle Cleanup / Stack & Shelf / Veggie Centering |
+| **开源** | **未开源** — 仅项目页 |
 
 ## 实验与评测
 

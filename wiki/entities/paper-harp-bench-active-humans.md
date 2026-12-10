@@ -1,19 +1,14 @@
 ---
 type: entity
 project_id: harp-bench-active-humans
-title: HARP-Bench（arXiv:2611.11123）
-tags:
-  - paper
-  - benchmark
-  - human-robot-interaction
-  - manipulation
-  - vla
-  - meta
+tags: [paper, benchmark, human-robot-interaction, manipulation, vla, meta]
 status: complete
-updated: 2026-11-11
+updated: 2026-12-10
 arxiv: "2611.11123"
-code: https://github.com/UMass-Embodied-AGI/harp
-original:
+code: "https://github.com/UMass-Embodied-AGI/harp"
+summary: "HARP-Bench（arXiv:2611.11123，CoRL 2026 稿）：Genesis 仿真基准，37 个任务按 Cueing / Contribution / Interruption / Co-presence 四类主动人类行为分组，闭环评测任务成功率与碰撞 / 距离指标，附脚本示教生成与 LeRobot 兼容接口；最佳学习策略 π0 仅 0.19，真机仅在 xArm dump-bin 单任务族上验证。"
+original: ../../sources/papers/harp-bench_arxiv_2611_11123.md
+sources:
   - ../../sources/papers/harp-bench_arxiv_2611_11123.md
 related:
   - ../methods/vla.md
@@ -29,9 +24,7 @@ related:
   - ../entities/libero-benchmark.md
   - ../concepts/sim2real.md
   - ../concepts/safety-filter.md
-sources:
-  - ../../sources/papers/harp-bench_arxiv_2611_11123.md
-summary: "HARP-Bench（arXiv:2611.11123，CoRL 2026 稿）：Genesis 仿真基准，37 个任务按 Cueing / Contribution / Interruption / Co-presence 四类主动人类行为分组，闭环评测任务成功率与碰撞 / 距离指标，附脚本示教生成与 LeRobot 兼容接口；最佳学习策略 π0 仅 0.19，真机仅在 xArm dump-bin 单任务族上验证。"
+title: "HARP-Bench（arXiv:2611.11123）"
 ---
 
 # HARP-Bench（arXiv:2611.11123）
@@ -80,6 +73,32 @@ flowchart LR
 
 - **头像与事件（§3.2、附录 C.2）：** 46 个蒙皮头像外观继承自 Virtual Community；动作来自 Mixamo 与 AMASS，人工裁剪并标注物体交互关键帧，可做手物附着，部分场景用 IK 调整。人侧事件是脚本化的，机器人侧是物理仿真。触发：Contribution 在早期随机时刻开始，Interruption 依赖夹爪位置，Co-presence 随机选无关动作。
 - **指标（§3.2）：** 成功要求完成且无机器人 - 头像碰撞；另报 Collision、Min. Dist.、Violat.（距离小于 0.10 m 的时间步比例）。
+
+## 工程实践
+
+- **运行门槛（仓库 README，静态阅读，未运行）：** Python 3.10、NVIDIA GPU 且需 Vulkan 才能用 NYX 渲染（README 称 A100 / H100 不能跑 NYX）；至少 32 GB 内存；依赖 `genesis-world==1.2.0`（见 [Genesis 仿真器](../entities/genesis-sim.md)）。
+- **资源：** 资产包与基线检查点公开在 Hugging Face（README）；README 称 LeRobot 训练数据集不提供下载，需用脚本专家自行采集。
+- **数据接口：** 与 [LeRobot](../entities/lerobot.md) 兼容，另有转换路径（§3.3）。
+- **渲染开销（附录 A、表 A1）：** A16 GPU 640×480：无头像 203.01 FPS，动画头像 89.55 FPS；论文称 20 Hz 采集下约 4.5 倍实时。
+- **真机复现的最小路径（§4.3）：** xArm 桌面，dump bin 任务族，ACT，仅 Contribution 与 Interruption 两个变体，每设置 30 次。
+
+### 源码运行时序图
+
+官方仓库 `UMass-Embodied-AGI/harp` 提供模型推理/评测/部署入口 `scripts/vla_train37/launch_full.sh`、`scripts/run_vla_eval.sh` 与 `scripts/vla_train37/run_batch.py`（代码检出 `TaskDrivenEvalTickController, AssistEvalModeController, delayed_assist_trigger_step`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as scripts/vla_train37/launch_full.sh
+    participant SRV as scripts/run_vla_eval.sh
+    participant MOD as scripts/vla_train37/run_batch.py
+    participant ROB as yaml
+    CLI->>SRV: Start policy runner via delayed_assist_trigger_step
+    ROB->>SRV: Send multi-view image, state, and task instruction
+    SRV->>MOD: Forward world/action model TaskDrivenEvalTickController
+    MOD-->>ROB: Return denoised / decoded action chunk for closed-loop step
+```
+
 ## 评测设置与基线结果
 
 - **评测设置（§4.1）：** 训练 11,100 条脚本示教（37 × 300），每任务 100 个评测种子。两个专家参考：全状态专家（能看到头像位姿与事件子目标）与无意图专家。
@@ -114,14 +133,6 @@ flowchart LR
 2. 成功率与安全指标并不一致：π0 成功率最高但碰撞与最小距离更差，ACT 安全指标最好（表 3）。
 3. Interruption 最难，无意图专家与真机都为 0.00，说明需要理解人的意图而非只做避障（表 2、表 5）。
 4. 局限：人是脚本化头像、无持续适应；以桌面操作为主；10 cm 阈值只是评测约定；真机只覆盖一个任务族，仿真安全不等于部署安全（§6）。
-
-## 工程实践
-
-- **运行门槛（仓库 README，静态阅读，未运行）：** Python 3.10、NVIDIA GPU 且需 Vulkan 才能用 NYX 渲染（README 称 A100 / H100 不能跑 NYX）；至少 32 GB 内存；依赖 `genesis-world==1.2.0`（见 [Genesis 仿真器](../entities/genesis-sim.md)）。
-- **资源：** 资产包与基线检查点公开在 Hugging Face（README）；README 称 LeRobot 训练数据集不提供下载，需用脚本专家自行采集。
-- **数据接口：** 与 [LeRobot](../entities/lerobot.md) 兼容，另有转换路径（§3.3）。
-- **渲染开销（附录 A、表 A1）：** A16 GPU 640×480：无头像 203.01 FPS，动画头像 89.55 FPS；论文称 20 Hz 采集下约 4.5 倍实时。
-- **真机复现的最小路径（§4.3）：** xArm 桌面，dump bin 任务族，ACT，仅 Contribution 与 Interruption 两个变体，每设置 30 次。
 
 ## 与文章说法的核对
 

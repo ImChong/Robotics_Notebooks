@@ -2,10 +2,12 @@
 type: entity
 tags: [paper, mobile-manipulation, dexterous-grasping, reinforcement-learning, tactile-sensing, whole-body-control, sim2real, shanghaitech, leap-hand]
 status: complete
-updated: 2026-11-22
-original:
-  - ../../sources/papers/fastgrasp_arxiv_2604_12879.md
+updated: 2026-12-10
 arxiv: "2604.12879"
+summary: "FastGrasp（arXiv:2604.12879，上海科技大学）用 CVAE 点云抓取引导 + PPO 全身 RL + 二值触觉反馈，在 Agilex 底盘 + Dobot 臂 + LeapHand 上实现移动高速灵巧抓取；仿真 50.09% 平均成功率，真机 32–35% 并验证 DR/LPF/触觉适应的 sim2real 必要性。"
+original: ../../sources/papers/fastgrasp_arxiv_2604_12879.md
+sources:
+  - ../../sources/papers/fastgrasp_arxiv_2604_12879.md
 related:
   - ../tasks/manipulation.md
   - ../tasks/loco-manipulation.md
@@ -16,9 +18,6 @@ related:
   - ../overview/hub-grasp.md
   - ./hrdexdb-dataset.md
   - ./isaac-gym-isaac-lab.md
-sources:
-  - ../../sources/papers/fastgrasp_arxiv_2604_12879.md
-summary: "FastGrasp（arXiv:2604.12879，上海科技大学）用 CVAE 点云抓取引导 + PPO 全身 RL + 二值触觉反馈，在 Agilex 底盘 + Dobot 臂 + LeapHand 上实现移动高速灵巧抓取；仿真 50.09% 平均成功率，真机 32–35% 并验证 DR/LPF/触觉适应的 sim2real 必要性。"
 ---
 
 # FastGrasp：移动操作器上的学习式全身快速灵巧抓取
@@ -44,18 +43,6 @@ summary: "FastGrasp（arXiv:2604.12879，上海科技大学）用 CVAE 点云抓
 | TA | Tactile Adaptation | 据二值触觉反馈动态收紧手关节 |
 | Sim2Real | Simulation to Reality | 仿真策略迁移真机部署 |
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 机构 | 上海科技大学（ShanghaiTech University） |
-| 作者 | Heng Tao、Yiming Zhong、Zemin Yang、Yuexin Ma（通讯） |
-| 平台 | Agilex Bunker Mini + Dobot CR5 + **LeapHand**；RealSense D435i；Jetson AGX Orin |
-| 触觉 | 每指/掌 **9 路** 薄膜压力 → **二值接触** |
-| 仿真 | Isaac Sim；60 Hz 物理 / **15 Hz** 控制；48 并行环境 |
-| 训练算力 | Intel i9-14900K + RTX 4090 |
-| 控制接口 | 底盘速度 + 臂 5-DoF 关节位置 + 手 16-DoF 关节位置 |
-
 ## 为什么重要
 
 - **补齐「移动 × 灵巧 × 高速」三角空白：** 静态灵巧抓取（UniDexGrasp、DexGrasp Anything 等）工作区受限；移动操作多限于 **平行夹爪**；空中接物（Catch it!）缺 **多样几何的精细包络抓取**。
@@ -65,6 +52,7 @@ summary: "FastGrasp（arXiv:2604.12879，上海科技大学）用 CVAE 点云抓
 - **与上科大灵巧线衔接：** 作者组在 DexGrasp Anything、DexH2R 等工作中积累 **物理感知灵巧抓取**；FastGrasp 将问题推进到 **轮式移动全身 + 动态速度**。
 
 ## 核心原理
+
 | 阶段 | 模块 | 要点 |
 |------|------|------|
 | **1 · 抓取引导** | CVAE + PointNet | 478k 合成抓取预训练；推理每物体采样 **150** 候选 |
@@ -104,6 +92,27 @@ flowchart TB
   s2r --> real[真机 Agilex + Dobot + LeapHand]
 ```
 
+## 工程实践
+
+- **控制频率与滤波器对齐：** 真机按 **15 Hz** 推理并对关节动作施加低通滤波（LPF），同时开启机械臂关节极限保护与底盘 1.3 m/s 限速以防高速接近撞台。
+- **二值触觉替代高维阵列的权衡：** 用指尖二值压力触发闭环握持可显著降低 sim2real 差距，但无法分辨精细切向滑移方向。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 机构 | 上海科技大学（ShanghaiTech University） |
+| 作者 | Heng Tao、Yiming Zhong、Zemin Yang、Yuexin Ma（通讯） |
+| 平台 | Agilex Bunker Mini + Dobot CR5 + **LeapHand**；RealSense D435i；Jetson AGX Orin |
+| 触觉 | 每指/掌 **9 路** 薄膜压力 → **二值接触** |
+| 仿真 | Isaac Sim；60 Hz 物理 / **15 Hz** 控制；48 并行环境 |
+| 训练算力 | Intel i9-14900K + RTX 4090 |
+| 控制接口 | 底盘速度 + 臂 5-DoF 关节位置 + 手 16-DoF 关节位置 |
+
 ## 实验要点（归纳）
 
 | 轴 | 报告口径（以论文为准） |
@@ -141,12 +150,8 @@ flowchart TB
 - **误区：「触觉必须是高分辨率视觉触觉」。** 本文刻意用 **二值压力** 换 **15 Hz 实时推理** 与更小 sim2real 差距；与 T-Rex 等高维触觉 VLA 路线互补而非替代。
 - **局限：** **平底/桌面** 场景为主；对 **极扁平物体** 作者自述仍困难；臂第 4 关节锁定、底盘 **1.3 m/s** 上限约束动态包络；**暂无开源代码**（截至论文页）。
 
-## 工程实践
-
-- **控制频率与滤波器对齐：** 真机按 **15 Hz** 推理并对关节动作施加低通滤波（LPF），同时开启机械臂关节极限保护与底盘 1.3 m/s 限速以防高速接近撞台。
-- **二值触觉替代高维阵列的权衡：** 用指尖二值压力触发闭环握持可显著降低 sim2real 差距，但无法分辨精细切向滑移方向。
-
 ## 关联页面
+
 - [Manipulation](../tasks/manipulation.md) — 灵巧操作与触觉增强学习路线总览
 - [Loco-Manipulation](../tasks/loco-manipulation.md) — 轮式移动 + 上肢操作的全身协调（非人形双足）
 - [抓取知识链](../overview/hub-grasp.md) — 动态高速抓取的数据与感知锚点

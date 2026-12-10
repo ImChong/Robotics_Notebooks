@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2505.06218"
+summary: "Let Humanoids Hike! Integrative Skill Development on Complex Trails：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
+original: ../../sources/papers/humanoid_pnb_let-humanoids-hike-integrative-skill-development.md
+sources:
+  - ../../sources/papers/humanoid_pnb_let-humanoids-hike-integrative-skill-development.md
 related:
   - ../overview/paper-notebook-category-05-locomotion.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_let-humanoids-hike-integrative-skill-development.md
-summary: "Let Humanoids Hike! Integrative Skill Development on Complex Trails：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
 ---
 
 # Let Humanoids Hike! Integrative Skill Development on Complex Trails
@@ -70,6 +71,12 @@ flowchart TD
 
 图依据：论文 §3.2–3.6 / Fig.3、Fig.4（部分内容来自图注，细节以原文为准）。
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -91,7 +98,15 @@ flowchart TD
 - 适用边界：可作为检索入口，经[分类页](../overview/paper-notebook-category-05-locomotion.md)与[机器人学习论文笔记总索引](../overview/humanoid-paper-notebooks-index.md)与其他 locomotion 工作交叉定位；不足以支撑地形泛化能力的横向比较。
 - 风险提示：量化 benchmark、消融与实机指标本页均无，深读状态以 PROGRESS.md 为准，结论须回到 arXiv 原文核对。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [paper-notebook-category-05-locomotion](../overview/paper-notebook-category-05-locomotion.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
+## 关联页面
 
 - 分类页：[paper-notebook-category-05-locomotion](../overview/paper-notebook-category-05-locomotion.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

@@ -2,7 +2,11 @@
 type: overview
 tags: [overview, survey, vla, technology-map, duomo-space]
 status: complete
-updated: 2026-10-03
+updated: 2026-12-10
+summary: "多模空间策展：2026.08.17–08.23 一周 16 篇 VLA 论文按架构、诊断、训练、长程与医疗六轴索引；16/16 独立 canonical 节点。"
+original: ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-17_part1.md
+sources:
+  - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-17_part1.md
 related:
   - ../entities/paper-geo-vla.md
   - ../entities/paper-inference-time-attention-steering-vla-driving.md
@@ -21,18 +25,11 @@ related:
   - ../entities/paper-baton-long-horizon-manipulation.md
   - ../entities/paper-us-vla-ultrasound.md
   - ../methods/vla.md
-sources:
-  - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-17_part1.md
-summary: "多模空间策展：2026.08.17–08.23 一周 16 篇 VLA 论文按架构、诊断、训练、长程与医疗六轴索引；16/16 独立 canonical 节点。"
 ---
 
 # 一周 VLA 研究趋势（2026.08.17–08.23 · 第一篇）
 
 > **本页定位**：为 [多模空间公众号盘点](https://mp.weixin.qq.com/s/E_JW7JL5g0p4-q5S3MoQUw) 提供横切面索引；**16/16 各有独立 `paper-*` 详情节点**。
-
-## 一句话观点
-
-**本周 VLA 主线：在不大改 VLM 骨干的前提下，用测试时干预（注意力 steering / TTA / 自评）、训练后 RL（EXPO-FT、Prism-GRPO、HAF）、以及 agent/分层记忆（TGL、BATON、SparkVLA、τ₀）把「能做一次」推进到「能安全、长程、可诊断地跑」。**
 
 ## 一句话定义
 
@@ -46,6 +43,24 @@ summary: "多模空间策展：2026.08.17–08.23 一周 16 篇 VLA 论文按架
 | TTA | Test-Time Augmentation / Adaptation | 测试时增强或适配 |
 | GRPO | Group Relative Policy Optimization | 组相对策略优化 |
 | TTC | Test-Time Computation | 测试时额外推理计算 |
+
+## 为什么重要
+
+- 为一周 VLA 研究趋势研究与工程实践提供明确的方法基线、系统边界与可复现参考。
+- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
+
+## 核心机制
+
+多模空间策展：2026.08.17–08.23 一周 16 篇 VLA 论文按架构、诊断、训练、长程与医疗六轴索引；16/16 独立 canonical 节点。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 一句话观点
+
+**本周 VLA 主线：在不大改 VLM 骨干的前提下，用测试时干预（注意力 steering / TTA / 自评）、训练后 RL（EXPO-FT、Prism-GRPO、HAF）、以及 agent/分层记忆（TGL、BATON、SparkVLA、τ₀）把「能做一次」推进到「能安全、长程、可诊断地跑」。**
 
 ## 结构与流程图
 
@@ -100,20 +115,6 @@ flowchart TD
 - [τ₀-VLA](../entities/paper-tau0-vla.md) — arXiv:2608.16885
 - [BATON](../entities/paper-baton-long-horizon-manipulation.md) — arXiv:2608.16889
 - [US-VLA](../entities/paper-us-vla-ultrasound.md) — arXiv:2608.16074
-
-## 为什么重要
-
-- 为一周 VLA 研究趋势研究与工程实践提供明确的方法基线、系统边界与可复现参考。
-- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
-
-## 核心机制
-
-多模空间策展：2026.08.17–08.23 一周 16 篇 VLA 论文按架构、诊断、训练、长程与医疗六轴索引；16/16 独立 canonical 节点。
-
-## 工程实践
-
-- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
-- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 局限与风险
 

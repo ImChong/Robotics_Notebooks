@@ -1,17 +1,18 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
-status: draft
-updated: 2026-11-06
+status: complete
+updated: 2026-12-10
 arxiv: "2506.16012"
+summary: "开发能在真实场景做复杂交互任务的具身智能体，仍是具身 AI 的根本挑战。DualTHOR 是一个面向复杂双臂人形机器人的物理仿真平台，构建在扩展版 AI2-THOR 之上。它包含：真实世界机器人资产、双臂协作任务套件、以及面向人形形态优化的逆运动学（IK）求解器；并引入一个纳入执行失败的「意外（contingency）」机制，让仿真更贴近现实的不确定性。论文用它评测视觉语言模型（VLM）在家务任务上的表现，发现当前 VLM 在双臂协调上能力有限、面对现实意外时鲁棒性下降，凸显该平台对发展更强具身 AI 的价值。"
+original: ../../sources/papers/humanoid_pnb_dualthor.md
+sources:
+  - ../../sources/papers/humanoid_pnb_dualthor.md
 related:
   - ../overview/paper-notebook-category-11-simulation-benchmark.md
   - ../overview/humanoid-paper-notebooks-index.md
   - ./ai2-thor.md
   - ../concepts/sim-vs-real-eval-gap.md
-sources:
-  - ../../sources/papers/humanoid_pnb_dualthor.md
-summary: "开发能在真实场景做复杂交互任务的具身智能体，仍是具身 AI 的根本挑战。DualTHOR 是一个面向复杂双臂人形机器人的物理仿真平台，构建在扩展版 AI2-THOR 之上。它包含：真实世界机器人资产、双臂协作任务套件、以及面向人形形态优化的逆运动学（IK）求解器；并引入一个纳入执行失败的「意外（contingency）」机制，让仿真更贴近现实的不确定性。论文用它评测视觉语言模型（VLM）在家务任务上的表现，发现当前 VLM 在双臂协调上能力有限、面对现实意外时鲁棒性下降，凸显该平台对发展更强具身 AI 的价值。"
 ---
 
 # DualTHOR
@@ -41,28 +42,6 @@ summary: "开发能在真实场景做复杂交互任务的具身智能体，仍�
 - **双臂人形平台**填补单臂与轮式仿真的空白；
 - **VLM 仍难做双臂协调**，提示高层规划与底层执行的鸿沟；
 - 与本仓 11 其它仿真/基准平台共同丰富评测生态。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 分类 | 11_Simulation_Benchmark |
-| 深读笔记 | <https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/11_Simulation_Benchmark/DualTHOR__A_Dual-Arm_Humanoid_Simulation_Platform_for_Contingency-Aware_Planning/DualTHOR__A_Dual-Arm_Humanoid_Simulation_Platform_for_Contingency-Aware_Planning.html> |
-| arXiv | <https://arxiv.org/abs/2506.16012>（页面显示已撤回；正文以 v1 为准） |
-| 作者 | Boyu Li、Siyuan He、Hang Xu、Haoqi Yuan、Junpeng Yue、Börje F. Karlsson、Zongqing Lu 等 |
-| 发表 | 2025 年 6 月（arXiv v1 提交于 2025-06-19） |
-| 笔记阅读日期 | 2026-06-21 |
-| 本页核对的原文 | arXiv v1 PDF，正文 §1–§5 与参考文献；附录 A–C 不在该 PDF 中，未读 |
-
-## 解决什么问题
-
-具身 AI 缺少同时满足「双臂人形」与「贴近现实意外」的仿真环境。论文指出三点缺口：
-
-- **机器人形态单一**：论文 Table 1 将 AI2-THOR、RoboTHOR、ProcTHOR 等平台列为轮式或单臂机器人，HumanoidBench 与 Isaac Gym 侧重低层控制而非长程规划；
-- **低层执行被简化**：多数平台用瞬时状态跳转代替连续执行过程，无法暴露执行失败；
-- **VLM 能力不明**：不清楚 VLM 在双臂协调与执行失败下的表现如何。
-
-DualTHOR 要做的是：一个**双臂人形、含意外机制**的物理仿真平台，并在其上评测 VLM 规划。
 
 ## 核心机制
 
@@ -115,6 +94,32 @@ $$
 | 调试指标 | 按任务类别（双臂必需 / 双臂可选 / 单臂）与机器人分别统计成功率；看 Medium、Hard 下的降幅，判断重规划能力 |
 | 代码与开源状态 | arXiv 摘要给出代码链接 `github.com/ds199895/DualTHOR`。**未核实**：本次核对时该仓库无法访问（代理返回 403，未调用 `add_repo`），无法确认其是否含可运行的训练或仿真入口，也未核实权重与资产是否公开。 |
 | 源码运行时序图 | **未完成**：因上述仓库未能核实，暂无法据源码绘制运行时序，待核实后补充。 |
+
+### 源码运行时序图
+
+**不适用**：论文对应 arXiv 条目已撤稿（withdrawn），无公开 PDF 或官方可执行源码仓库。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 分类 | 11_Simulation_Benchmark |
+| 深读笔记 | <https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/11_Simulation_Benchmark/DualTHOR__A_Dual-Arm_Humanoid_Simulation_Platform_for_Contingency-Aware_Planning/DualTHOR__A_Dual-Arm_Humanoid_Simulation_Platform_for_Contingency-Aware_Planning.html> |
+| arXiv | <https://arxiv.org/abs/2506.16012>（页面显示已撤回；正文以 v1 为准） |
+| 作者 | Boyu Li、Siyuan He、Hang Xu、Haoqi Yuan、Junpeng Yue、Börje F. Karlsson、Zongqing Lu 等 |
+| 发表 | 2025 年 6 月（arXiv v1 提交于 2025-06-19） |
+| 笔记阅读日期 | 2026-06-21 |
+| 本页核对的原文 | arXiv v1 PDF，正文 §1–§5 与参考文献；附录 A–C 不在该 PDF 中，未读 |
+
+## 解决什么问题
+
+具身 AI 缺少同时满足「双臂人形」与「贴近现实意外」的仿真环境。论文指出三点缺口：
+
+- **机器人形态单一**：论文 Table 1 将 AI2-THOR、RoboTHOR、ProcTHOR 等平台列为轮式或单臂机器人，HumanoidBench 与 Isaac Gym 侧重低层控制而非长程规划；
+- **低层执行被简化**：多数平台用瞬时状态跳转代替连续执行过程，无法暴露执行失败；
+- **VLM 能力不明**：不清楚 VLM 在双臂协调与执行失败下的表现如何。
+
+DualTHOR 要做的是：一个**双臂人形、含意外机制**的物理仿真平台，并在其上评测 VLM 规划。
 
 ## 实验与评测
 

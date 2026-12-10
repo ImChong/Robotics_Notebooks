@@ -1,22 +1,16 @@
 ---
 type: entity
-tags:
-  - paper
-  - quadruped
-  - locomotion
-  - energy-efficiency
-  - reinforcement-learning
-  - hardware
-  - marathon
-  - raisim
-  - sim2real
-  - kaist
-  - open-source
+tags: [paper, quadruped, locomotion, energy-efficiency, reinforcement-learning, hardware, marathon, raisim, sim2real, kaist, open-source]
 status: complete
-updated: 2026-09-25
-doi: "10.1038/s41586-026-11102-5"
+updated: 2026-12-10
 venue: "Nature 2026"
-code: https://github.com/railabatkaist/raisimGym_nature
+code: "https://github.com/railabatkaist/raisimGym_nature"
+summary: "Nature 2026：KAIST RAIBO2 整机损耗模型驱动机械/驱动/RL 协同，单次充电跑完全马 42.195 km（4:19:52），CoT 0.25；Zenodo 数据 + raisimGym_nature 训练/ablation 已开源。"
+original: ../../sources/papers/raibo2_marathon_nature_s41586_026_11102_5.md
+sources:
+  - ../../sources/papers/raibo2_marathon_nature_s41586_026_11102_5.md
+  - ../../sources/repos/raisimGym_nature.md
+  - ../../sources/sites/zenodo_raibo2_marathon_dataset.md
 related:
   - ../tasks/locomotion.md
   - ./quadruped-robot.md
@@ -24,11 +18,7 @@ related:
   - ./paper-concurrent-policy-estimator-locomotion.md
   - ./paper-walk-these-ways-quadruped-mob.md
   - ../concepts/sim2real.md
-sources:
-  - ../../sources/papers/raibo2_marathon_nature_s41586_026_11102_5.md
-  - ../../sources/repos/raisimGym_nature.md
-  - ../../sources/sites/zenodo_raibo2_marathon_dataset.md
-summary: "Nature 2026：KAIST RAIBO2 整机损耗模型驱动机械/驱动/RL 协同，单次充电跑完全马 42.195 km（4:19:52），CoT 0.25；Zenodo 数据 + raisimGym_nature 训练/ablation 已开源。"
+doi: 10.1038/s41586-026-11102-5
 ---
 
 # RAIBO2：单次充电完成马拉松的高能效四足
@@ -57,19 +47,6 @@ summary: "Nature 2026：KAIST RAIBO2 整机损耗模型驱动机械/驱动/RL �
 - **能效必须软硬一体：** 仅 **轻腿** 或仅 **Joule 奖励** 都会在其它损耗项上反弹；论文用 **Fig. 3 损耗分解 + Extended Data 驱动器 ablation** 说明 **联合设计** 必要性。
 - **Nature 级系统证据：** 完整 **马拉松**（非缩圈实验室）+ **Zenodo 数据** + **训练代码**，为 [Locomotion](../tasks/locomotion.md) 路线增加 **「CoT / 续航」** 与 **「敏捷 / 感知」** 并列的选型轴。
 - **与 Hwangbo 组技术栈连续：** 同 [RSS 2018 四足 sim2real](./paper-tan-quadruped-agile-locomotion-sim2real.md)、[并发策略–估计器](./paper-concurrent-policy-estimator-locomotion.md) 的 RaiSim/raisimGym 脉络，便于把 **能效奖励** 接到已有训练管线。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| 机构 | 韩国科学技术院（KAIST）Robotics and AI Laboratory（RaiLab） |
-| 平台 | **RAIBO2** 四足 |
-| 里程碑 | **42.195 km** @ **4:19:52**，**单次充电** |
-| 能效 | **CoT 0.25**；约为现有四足 **>3× 航程**（论文相对表述） |
-| 数据 | [Zenodo 10.5281/zenodo.14825866](https://doi.org/10.5281/zenodo.14825866) |
-| 代码 | [railabatkaist/raisimGym_nature](https://github.com/railabatkaist/raisimGym_nature) |
-| 开源核查 | **部分开源**（2026-09-25）：训练 + 奖励消融 + 数据集；**硬件/部署栈未发布** |
-| 资助 | Samsung SRFC-IT2002-02 |
 
 ## 核心原理
 
@@ -112,37 +89,6 @@ flowchart TB
   rl --> mar --> cot
 ```
 
-## 源码运行时序图
-
-节点对齐 [`sources/repos/raisimGym_nature.md`](../../sources/repos/raisimGym_nature.md) 与 Nature **Code availability**；**实机马拉松栈未开源**，下图覆盖 **可复现的仿真训练与 ablation**。
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Dev as 研究者
-    participant Lib as raisimLib\n(raisimTech)
-    participant Gym as raisimGym_nature\nrsg_raibo_nature env
-    participant Train as 训练脚本\n(PPO / raisimGymTorch)
-    participant Test as tester.py\nreward ablation
-    participant Unity as raisimUnity\n(可选可视化)
-
-    Dev->>Lib: clone + build workspace/raisimLib
-    Dev->>Gym: conda env create (rsg_raibo_nature)
-    Dev->>Train: 地形课程 + 能效奖励训练
-    Train->>Gym: rollout / 更新策略
-    Train-->>Dev: checkpoint
-
-    Dev->>Test: --weight_type 消融\n--seed --vis_target
-    Test->>Gym: 加载权重评估损耗代理
-    opt 可视化
-        Test->>Unity: 策略驱动仿真渲染
-    end
-
-    Note over Dev,Unity: 实机 RAIBO2 马拉松部署不在本仓库
-```
-
-关键复现路径：`workspace/{raisimLib, raisimGym_nature}` → `conda activate rsg_raibo_nature` → 训练 → `tester.py` 复现 **remove_grf_smoothness** 等 `weight_type` 消融；论文数值对照 **Zenodo** 包。
-
 ## 工程实践
 
 | 项 | 建议 |
@@ -152,6 +98,19 @@ sequenceDiagram
 | 数据对照 | 下载 Zenodo 包核对 **马拉松分段与损耗曲线** |
 | 选型读法 | 要 **长时户外续航** 看 CoT 与 Wh/km；要 **极限敏捷** 看 [Walk These Ways](./paper-walk-these-ways-quadruped-mob.md) 等 |
 | 与商业四足 | Spot/B2/ANYmal 等公开资料多强调负载与速度；本文提供 **马拉松尺度能效** 标杆 |
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| 机构 | 韩国科学技术院（KAIST）Robotics and AI Laboratory（RaiLab） |
+| 平台 | **RAIBO2** 四足 |
+| 里程碑 | **42.195 km** @ **4:19:52**，**单次充电** |
+| 能效 | **CoT 0.25**；约为现有四足 **>3× 航程**（论文相对表述） |
+| 数据 | [Zenodo 10.5281/zenodo.14825866](https://doi.org/10.5281/zenodo.14825866) |
+| 代码 | [railabatkaist/raisimGym_nature](https://github.com/railabatkaist/raisimGym_nature) |
+| 开源核查 | **部分开源**（2026-09-25）：训练 + 奖励消融 + 数据集；**硬件/部署栈未发布** |
+| 资助 | Samsung SRFC-IT2002-02 |
 
 ## 实验与评测
 

@@ -1,17 +1,17 @@
 ---
 type: entity
-tags:
-  - paper
-  - coding-agents
-  - dexterous-manipulation
-  - simulation
-  - synthetic-demonstrations
-  - vla
-  - sim-to-real
+tags: [paper, coding-agents, dexterous-manipulation, simulation, synthetic-demonstrations, vla, sim-to-real]
 status: complete
-updated: 2026-10-18
+updated: 2026-12-10
 arxiv: "2609.27308"
 code: "https://github.com/EmbodiedSWE/EmbodiedSWE"
+summary: "EmbodiedSWE 用仿真 benchmark 评测 coding agent 编写长时程灵巧操作程序，并把 verified solution 扩增成 VLA 示范；论文报告 500 条生成示范微调后完成真实四阶段灯具拆解任务。"
+original: ../../sources/papers/embodiedswe_arxiv_2609_27308.md
+sources:
+  - ../../sources/papers/embodiedswe_arxiv_2609_27308.md
+  - ../../sources/repos/embodiedswe.md
+  - ../../sources/sites/embodiedswe-github-io.md
+  - ../../sources/blogs/wechat_embodied_station_26_papers_embodiedswe_2026-10-18.md
 related:
   - ../entities/paper-agentic-coding-manipulation.md
   - ../methods/aspire.md
@@ -20,12 +20,6 @@ related:
   - ../concepts/data-flywheel.md
   - ../methods/vla.md
   - ../overview/embodied-station-2026-10-18-26-papers-technology-map.md
-sources:
-  - ../../sources/papers/embodiedswe_arxiv_2609_27308.md
-  - ../../sources/repos/embodiedswe.md
-  - ../../sources/sites/embodiedswe-github-io.md
-  - ../../sources/blogs/wechat_embodied_station_26_papers_embodiedswe_2026-10-18.md
-summary: "EmbodiedSWE 用仿真 benchmark 评测 coding agent 编写长时程灵巧操作程序，并把 verified solution 扩增成 VLA 示范；论文报告 500 条生成示范微调后完成真实四阶段灯具拆解任务。"
 ---
 
 # EmbodiedSWE（arXiv:2609.27308）
@@ -69,30 +63,13 @@ flowchart LR
 2. **Coding-agent harness（solver）**：agent 获得通用仿真状态与工具，根据自然语言目标提交 `solve(env)` Python 程序。环境运行与最终评分隔离；grader 在独立新环境里离线检查物理任务进度，减少直接写仿真状态等取巧空间。
 3. **EmbodiedSWE-Gen（teacher pipeline）**：从一个 verified solution 出发，分层改变场景、策略、阶段、动力学及视觉条件，得到更多机器人轨迹，供 VLA 模型监督微调。项目页当前展示的基座是 SmolVLA。
 
-## 源码运行时序图
+## 工程实践与局限
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant H as Agent harness
-    participant A as Coding agent
-    participant E as Isaac Lab environment
-    participant G as Isolated grader
-    H->>A: 提供任务说明与 solve(env) 契约
-    loop 检查并迭代
-        A->>E: 运行候选控制程序
-        E-->>A: 返回观测与仿真反馈
-        A->>H: 提交可执行 Python 解
-        H->>G: 在独立评测环境运行提交
-        G-->>H: 返回离线任务得分
-        H-->>A: 得分与运行反馈
-    end
-    H->>E: 对 verified solution 做多样化 rollout
-    E-->>H: 输出轨迹示范
-    H->>A: 汇总用于 VLA 微调的数据
-```
-
-运行入口见仓库 README 的 `eval/scripts/run_agent.py`、`eval/scripts/run_grade.py` 和 `robobench/scripts/fetch_assets`。最后一步 VLA 训练在论文数据流程中进行；上图概括模块间数据方向，并不表示同一个 agent 进程负责全部训练。
+- **从可验证任务开始：** `solve(env)` 把任务求解和通用控制工具接起来，离线 hidden grader 用独立仿真副本评分。搭建相似系统时应分开 agent workspace、运行容器与 grader。
+- **依赖大型仿真栈：** 官方安装依赖 Linux、NVIDIA GPU、CUDA 12.x 驱动、Isaac Sim 5.1 与 Isaac Lab 2.3.2；首次下载的仿真资产较大。
+- **许可不能只看仓库根目录：** 代码和作者制作资产是 Apache-2.0；Hugging Face 数据集中包含第三方模型，部分上游许可为 CC BY-NC 或 CC BY-NC-SA。商用前逐项核对 [数据集卡](https://huggingface.co/datasets/EmbodiedSWE/robobench-assets)。
+- **验证器决定可信度：** 仿真状态可读能提高 agent 迭代效率，但也必须靠独立 grader 与隔离环境抑制评分器利用；基准覆盖面不能替代真实场景测试。
+- **目前证据有限：** 论文的真机结果集中在四阶段灯具拆解一项任务；VLA 成功率与 coding agent 求解率是不同指标，不能混为一个总成功率。
 
 ## 实验与评测
 
@@ -112,14 +89,6 @@ sequenceDiagram
 | [ENPIRE](../methods/enpire.md) | 真机策略改进实验 | 如何把 reset、执行、验证、策略更新组成真实机器人闭环 |
 | **EmbodiedSWE** | 仿真 benchmark 的长时程任务程序，以及扩增后的 VLA 示范 | 一个已验证解能否变成多样化训练数据，并有限迁移到实机 |
 
-## 工程实践与局限
-
-- **从可验证任务开始：** `solve(env)` 把任务求解和通用控制工具接起来，离线 hidden grader 用独立仿真副本评分。搭建相似系统时应分开 agent workspace、运行容器与 grader。
-- **依赖大型仿真栈：** 官方安装依赖 Linux、NVIDIA GPU、CUDA 12.x 驱动、Isaac Sim 5.1 与 Isaac Lab 2.3.2；首次下载的仿真资产较大。
-- **许可不能只看仓库根目录：** 代码和作者制作资产是 Apache-2.0；Hugging Face 数据集中包含第三方模型，部分上游许可为 CC BY-NC 或 CC BY-NC-SA。商用前逐项核对 [数据集卡](https://huggingface.co/datasets/EmbodiedSWE/robobench-assets)。
-- **验证器决定可信度：** 仿真状态可读能提高 agent 迭代效率，但也必须靠独立 grader 与隔离环境抑制评分器利用；基准覆盖面不能替代真实场景测试。
-- **目前证据有限：** 论文的真机结果集中在四阶段灯具拆解一项任务；VLA 成功率与 coding agent 求解率是不同指标，不能混为一个总成功率。
-
 ## 结论
 
 **EmbodiedSWE 最有价值的连接是将可执行的 agent 解变成可扩展的 VLA 示范；其基准成绩与单任务 sim-to-real 结果仍需结合成本、独立 grader 和任务范围解读。**
@@ -130,6 +99,10 @@ sequenceDiagram
 4. **隔离评分链路是 benchmark 设计的关键。** 独立容器和离线 grader 用于减少直接修改仿真状态等评分作弊。
 5. **实机结论保持克制。** 500 条示范完成灯具拆解是具体的可行性结果，不能外推为开放域长时程泛化已解决。
 6. **许可边界跟随资产来源。** Apache-2.0 数据集里仍有上游 NC 素材，商业使用前须核查清单。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 
@@ -146,6 +119,7 @@ sequenceDiagram
 - [EmbodiedSWE 仓库归档](../../sources/repos/embodiedswe.md)
 - [EmbodiedSWE 项目页归档](../../sources/sites/embodiedswe-github-io.md)
 - [Hugging Face 仿真资产数据集](https://huggingface.co/datasets/EmbodiedSWE/robobench-assets)
+- [wechat_embodied_station_26_papers_embodiedswe_2026-10-18](../../sources/blogs/wechat_embodied_station_26_papers_embodiedswe_2026-10-18.md)
 
 ## 推荐继续阅读
 

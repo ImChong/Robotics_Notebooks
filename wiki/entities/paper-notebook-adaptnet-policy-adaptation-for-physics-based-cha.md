@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
-status: stub
-updated: 2026-11-26
-venue: curated
+status: complete
+updated: 2026-12-10
+venue: "curated"
+summary: "AdaptNet（ACM TOG / SIGGRAPH Asia 2023）：冻结预训练物理角色控制策略，通过「潜空间瓶颈 Z0 注入（LSA）+ 全秩残差控制层微调（IA）」两级零初始化适配，仅需 10–30 分钟即可完成小样本风格迁移与身体形态/关节锁定适配，无需重训 26 小时的底层运动策略。"
+original: ../../sources/papers/humanoid_pnb_adaptnet-policy-adaptation-for-physics-based-cha.md
+sources:
+  - ../../sources/papers/humanoid_pnb_adaptnet-policy-adaptation-for-physics-based-cha.md
 related:
   - ../overview/paper-notebook-category-13-physics-based-animation.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_adaptnet-policy-adaptation-for-physics-based-cha.md
-summary: "AdaptNet（ACM TOG / SIGGRAPH Asia 2023）：冻结预训练物理角色控制策略，通过「潜空间瓶颈 Z0 注入（LSA）+ 全秩残差控制层微调（IA）」两级零初始化适配，仅需 10–30 分钟即可完成小样本风格迁移与身体形态/关节锁定适配，无需重训 26 小时的底层运动策略。"
 ---
 
 # AdaptNet
@@ -35,17 +36,6 @@ AdaptNet 通过在预训练策略编码器瓶颈层 $Z^0$ 注入零初始化的�
 - 基于多目标对抗模仿学习（GAN-like RL）训练物理模拟人形运动策略通常需要约 **26 小时** 与 $4\times 10^8$ 样本；若仅需切换步态风格、调整肢体长度或适应冰面/地形变化就从头训练，代价极高。
 - 直接微调（FT）在模仿参考动作极短（1–2 个步态周期）时极易发生灾难性遗忘（忘记目标导航转向），而 LoRA 与 Progressive Nets 在小规模控制网络上或欠拟合或推理冗余。
 - AdaptNet 揭示了「瓶颈潜空间 $Z^0$ 具备连续语义流形结构」与「零初始化全秩残差可合并」两项关键设计，已成为物理角色控制与人形全身策略迁移（如本库中的 `Learning to Ball`、`NAP-Control`）的重要基础参考。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 分类 | 13_Physics-Based_Animation |
-| 发表出处 | ACM Trans. Graph. 42, 6, Article 112.1522（December 2023），DOI: `10.1145/3618375` |
-| 作者与机构 | Pei Xu, Kaixiang Xie, Sheldon Andrews, Paul G. Kry, Michael Neff, Morgan McGuire, Ioannis Karamouzas, Victor Zordan（Clemson, McGill, ÉTS, UC Davis, UC Riverside, Roblox 等） |
-| 论文与代码 | arXiv:2310.00239v3 / <https://motion-lab.github.io/AdaptNet> |
-| 深读状态 | 原文已核对（[PROGRESS.md](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/papers/PROGRESS.md)） |
-| 计划文件夹 | `papers/13_Physics-Based_Animation/adaptnet-policy-adaptation-for-physics-based-cha` |
 
 ## 核心机制
 
@@ -80,6 +70,36 @@ flowchart LR
     IA --> ZOUT
     ZOUT --> CRITIC["重置的 32-头判别器 + 2-head Critic (PPO 联合优化 phi, eta)"]
 ```
+
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `xupei0610/AdaptNet` 提供仿真训练与策略运行入口 `main.py`、`config/config_run_bigbody.py` 与模块 `config/config_run_longbody.py`（检出类/函数 `test`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as main.py
+    participant ENV as config/config_run_bigbody.py
+    participant POL as config/config_run_longbody.py
+    participant SIM as env_adapt
+    CLI->>ENV: Parse args & initialize environment via test
+    ENV->>SIM: Step physics & sample observations/rewards
+    SIM-->>POL: Feed proprioception / visual observation tensor
+    POL->>ENV: Compute action via CoreModule and log rollout/checkpoint
+```
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 分类 | 13_Physics-Based_Animation |
+| 发表出处 | ACM Trans. Graph. 42, 6, Article 112.1522（December 2023），DOI: `10.1145/3618375` |
+| 作者与机构 | Pei Xu, Kaixiang Xie, Sheldon Andrews, Paul G. Kry, Michael Neff, Morgan McGuire, Ioannis Karamouzas, Victor Zordan（Clemson, McGill, ÉTS, UC Davis, UC Riverside, Roblox 等） |
+| 论文与代码 | arXiv:2310.00239v3 / <https://motion-lab.github.io/AdaptNet> |
+| 深读状态 | 原文已核对（[PROGRESS.md](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/papers/PROGRESS.md)） |
+| 计划文件夹 | `papers/13_Physics-Based_Animation/adaptnet-policy-adaptation-for-physics-based-cha` |
 
 ## 实验与评测
 
@@ -126,7 +146,7 @@ flowchart LR
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
 - [PPO](../methods/ppo.md) — 延伸阅读，了解策略更新的目标与约束。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类页：[paper-notebook-category-13-physics-based-animation](../overview/paper-notebook-category-13-physics-based-animation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

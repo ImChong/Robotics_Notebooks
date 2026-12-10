@@ -4,16 +4,16 @@ tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
 status: complete
 updated: 2026-12-10
 venue: "CVPR 2022"
+summary: "HumanML3D 是目前最主流的 3D 人体运动 - 文本数据集之一，提供了近 1.5 万个动作剪辑和 4.5 万条对应的自然语言描述，是研究文本生成动作（Text-to-Motion）的基石。"
+original: ../../sources/papers/humanoid_pnb_humanml3d.md
+sources:
+  - ../../sources/papers/humanoid_pnb_humanml3d.md
 related:
   - ../overview/paper-notebook-category-14-human-motion.md
   - ../overview/humanoid-paper-notebooks-index.md
   - ./paper-molingo.md
   - ./awesome-text-to-motion-zilize.md
   - ../methods/hy-motion-1.md
-sources:
-  - ../../sources/papers/humanoid_pnb_humanml3d.md
-summary: "HumanML3D 是目前最主流的 3D 人体运动 - 文本数据集之一，提供了近 1.5 万个动作剪辑和 4.5 万条对应的自然语言描述，是研究文本生成动作（Text-to-Motion）的基石。"
-original: ../../sources/papers/humanoid_pnb_humanml3d.md
 ---
 
 # Generating Diverse and Natural 3D Human Motions from Textual Descriptions
@@ -42,18 +42,6 @@ HumanML3D 是目前最主流的 3D 人体运动 - 文本数据集之一，提供
 - 构建了当时规模最大的 3D 动作–文本配对基准 **HumanML3D**（14,616 段动作、44,970 条文本、28.59 小时），解决了 KIT-ML 规模偏小（3,911 段动作）与偏向移动（locomotion）的瓶颈。
 - 提出了首个支持**可变长度**与**随机一对多映射**的 Text2length + Temporal VAE 框架，验证了局部时序表征（Motion Snippet Codes）对长程语义对齐的关键作用。
 - 后续工作如 [MoLingo](./paper-molingo.md) 仍以 HumanML3D 为训评锚点，并扩展 MARDM-67 / MS-272 / TMR-263 等多协议对照。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 分类 | 14_Human_Motion |
-| 作者 / 机构 | Chuan Guo 等（University of Alberta） |
-| 数据集规模 | 14,616 动作剪辑 · 44,970 文本描述 · 28.59 小时 · 词汇量 5,371 |
-| 骨架与帧率 | SMPL 22 关节 · 20 FPS · 时长 2–10 秒（均长 7.1 秒） |
-| 划分比例 | Train : Test : Val = 0.8 : 0.15 : 0.05（含左右镜像数据增强） |
-| 深读笔记 | <https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/14_Human_Motion/HumanML3D/HumanML3D.html> |
-| 论文 | <https://openaccess.thecvf.com/content/CVPR2022/papers/Guo_Generating_Diverse_and_Natural_3D_Human_Motions_From_Text_CVPR_2022_paper.pdf> |
 
 ## 核心机制（归纳）
 
@@ -86,6 +74,27 @@ flowchart LR
   Dec -->|"Reconstruct + Predict Foot Contact c_f"| Pose["Variable-Length 3D SMPL Pose Sequence"]
 ```
 
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 分类 | 14_Human_Motion |
+| 作者 / 机构 | Chuan Guo 等（University of Alberta） |
+| 数据集规模 | 14,616 动作剪辑 · 44,970 文本描述 · 28.59 小时 · 词汇量 5,371 |
+| 骨架与帧率 | SMPL 22 关节 · 20 FPS · 时长 2–10 秒（均长 7.1 秒） |
+| 划分比例 | Train : Test : Val = 0.8 : 0.15 : 0.05（含左右镜像数据增强） |
+| 深读笔记 | <https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/14_Human_Motion/HumanML3D/HumanML3D.html> |
+| 论文 | <https://openaccess.thecvf.com/content/CVPR2022/papers/Guo_Generating_Diverse_and_Natural_3D_Human_Motions_From_Text_CVPR_2022_paper.pdf> |
+
 ## 实验与评测
 
 - **评测协议（§5.1）**：使用对比学习训练的运动/文本特征提取器评测 5 项指标（20 次重复取 95% 置信区间）；R-Precision 为 1 条真值文本与 31 条随机负例（共 32 候选）的欧氏距离检索准确率。
@@ -103,17 +112,6 @@ flowchart LR
   - 去掉 Motion Snippet Codes（`w/o SnC`）：Top-1 大幅跌至 **0.370**（FID 1.200）；去掉局部词注意力（`w/o Att`）：Top-1 跌至 **0.396**、FID 恶化至 **1.833**；去掉 POS 标签（`w/o PoS`）与位置编码（`w/o PoE`）影响相对温和（Top-1 分别为 **0.443** / **0.444**，FID **1.157** / **1.229**）。
 - **主观用户评测（Fig. 5）**：50 条测试文本 × 5 位 AMT 评分者排序中，约 **72%** 的 `Ours` 生成动作被评为前二（与真实动作并列或仅次于真实动作）。
 
-## 工程实践
-
-- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
-- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
-
-## 常见误区或局限
-
-1. **评测协议不可跨特征提取器混比**：R-Precision 与 FID 依赖论文配套训练的对比检索模型；后续工作若切换为 MARDM-67、MS-272 或 TMR-263 等不同特征空间，数值不能直接并列比较。
-2. **序列长度上限与运动范围限制**：数据重采样为 20 FPS 且单条上限裁剪为 **10 秒（200 帧）**，且源于 HumanAct12 / AMASS 的 22 关节全身骨架重定向，不包含手部灵巧操作或物理环境接触约束。
-3. **部分失败案例未在正文展开**：正文第 5.1.4 节将 Text2length 分布细节、失败样例与局限性分析置于补充材料中，引用时需留意正文与附录边界。
-
 ## 结论
 
 **HumanML3D 通过 14,616 段动作与 44,970 条自然语言描述奠定了 Text-to-Motion 的数据基座，并证明「Text2length 采样 + 基于 Motion Snippet Codes 的 Temporal VAE」可在可变长度与随机生成设定下显著超越确定性基线。**
@@ -123,7 +121,17 @@ flowchart LR
 - **跨论文对标前先锁协议**：引用 HumanML3D 基准数字时务必核对骨架维度（263 维 vs 其他衍生表征）与检索特征提取器版本。
 - **文档定位**：本页保留 `stub` 状态并已依据 CVPR 2022 原文全文补齐核心机制、量化结果与流程图；更多细节可结合深读笔记扩展。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [paper-notebook-category-14-human-motion](../overview/paper-notebook-category-14-human-motion.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md)、[paper-molingo](./paper-molingo.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 常见误区或局限
+
+1. **评测协议不可跨特征提取器混比**：R-Precision 与 FID 依赖论文配套训练的对比检索模型；后续工作若切换为 MARDM-67、MS-272 或 TMR-263 等不同特征空间，数值不能直接并列比较。
+2. **序列长度上限与运动范围限制**：数据重采样为 20 FPS 且单条上限裁剪为 **10 秒（200 帧）**，且源于 HumanAct12 / AMASS 的 22 关节全身骨架重定向，不包含手部灵巧操作或物理环境接触约束。
+3. **部分失败案例未在正文展开**：正文第 5.1.4 节将 Text2length 分布细节、失败样例与局限性分析置于补充材料中，引用时需留意正文与附录边界。
+
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-14-human-motion](../overview/paper-notebook-category-14-human-motion.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

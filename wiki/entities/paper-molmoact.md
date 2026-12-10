@@ -1,17 +1,16 @@
 ---
 type: entity
 project_id: molmoact
-tags:
-  - paper
-  - vla
-  - action-reasoning
-  - depth
-  - open-source
-  - ai2
+tags: [paper, vla, action-reasoning, depth, open-source, ai2]
 status: complete
-updated: 2026-11-02
+updated: 2026-12-10
 arxiv: "2508.07917"
-code: https://github.com/allenai/molmoact
+code: "https://github.com/allenai/molmoact"
+summary: "MolmoAct（arXiv:2508.07917）：MolmoAct 提出 Action Reasoning Models（ARM）：把感知、规划与控制放进结构化三阶段——深度感知 token、可编辑的中层空间轨迹、低层动作——使行为可解释、可引导。"
+original: ../../sources/papers/molmoact_arxiv_2508_07917.md
+sources:
+  - ../../sources/papers/molmoact_arxiv_2508_07917.md
+  - ../../sources/blogs/x_starlitmatcha_vla_history_rt1_to_molmoact2_2026-11-01.md
 related:
   - ../methods/vla.md
   - ../entities/paper-molmoact2.md
@@ -19,10 +18,6 @@ related:
   - ../entities/paper-pi0.md
   - ../entities/paper-openvla.md
   - ../overview/vla-history-rt1-to-molmoact-technology-map.md
-sources:
-  - ../../sources/papers/molmoact_arxiv_2508_07917.md
-  - ../../sources/blogs/x_starlitmatcha_vla_history_rt1_to_molmoact2_2026-11-01.md
-summary: "MolmoAct（arXiv:2508.07917）：MolmoAct 提出 Action Reasoning Models（ARM）：把感知、规划与控制放进结构化三阶段——深度感知 token、可编辑的中层空间轨迹、低层动作——使行为可解释、可引导。"
 ---
 
 # MolmoAct
@@ -61,6 +56,25 @@ flowchart TD
 ```
 
 图依据：论文 §2.2–2.4（式 (4)(5)）、§4.3；Fig.2 训练流程。
+
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `allenai/molmoact` 提供基准运行与评测脚本 `SteerSimplerEnv/main_inference.py`、`launch_scripts/eval.py` 与 `launch_scripts/eval_downstream.py`（检出入口符号 `main`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as SteerSimplerEnv/main_inference.py
+    participant HARN as launch_scripts/eval.py
+    participant AGT as launch_scripts/eval_downstream.py
+    participant MET as numpy
+    RUN->>HARN: Load benchmark manifest and task suite via main
+    HARN->>AGT: Dispatch task observation and query CoreModule
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
 
 ## 长文的讲法（作者表述）
 
@@ -113,6 +127,10 @@ flowchart TD
 - 代价：中间 token 增加推理延迟；「轨迹看着合理」不保证执行正确
 - 权重、代码与数据全部开源，后续由 MolmoAct2 接棒
 
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [vla](../methods/vla.md)
@@ -130,3 +148,9 @@ flowchart TD
 - [x_starlitmatcha_vla_history_rt1_to_molmoact2_2026-11-01.md](../../sources/blogs/x_starlitmatcha_vla_history_rt1_to_molmoact2_2026-11-01.md)
 - [arXiv:2508.07917](https://arxiv.org/abs/2508.07917)
 - [arXiv PDF](https://arxiv.org/pdf/2508.07917)：已通读方法部分与实验：§2 MolmoAct（2.1–2.4）、§4 训练方案（4.1–4.3）、§5 实验评测（5.1–5.6）、§6 相关工作、§7 结论
+
+## 继续阅读
+
+- [vla](../methods/vla.md)
+- [paper-molmoact2](../entities/paper-molmoact2.md)
+- [molmo2-vlm](../entities/molmo2-vlm.md)

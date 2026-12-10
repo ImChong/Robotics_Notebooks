@@ -1,23 +1,23 @@
 ---
-
 type: entity
 tags: [paper, humanoid, rl, motion-control, body-system-stack, nju, huawei]
 status: complete
-updated: 2026-10-06
-venue: curated
+updated: 2026-12-10
+venue: "curated"
 summary: "NMR，也就是 Neural Motion Retargeting，进一步推进了 GMR 的问题。它认为传统优化式 retargeting 是非凸的，容易出现局部最优，从而带来 self-penetration、foot sliding、物理不可行等伪影。"
-related:
-  - ../overview/humanoid-motion-cerebellum-technology-map.md
-  - ../overview/motion-cerebellum-category-03-data-pipeline.md
-  - ../overview/humanoid-rl-motion-control-body-system-stack.md
-  - ../overview/humanoid-amp-motion-prior-survey.md
-  - ../methods/neural-motion-retargeting-nmr.md
+original: ../../sources/papers/humanoid_rl_stack_02_make_tracking_easy_neural_motion_retargeting_for.md
 sources:
   - ../../sources/papers/humanoid_rl_stack_02_make_tracking_easy_neural_motion_retargeting_for.md
   - ../../sources/papers/humanoid_rl_stack_42_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_rl_motion_survey.md
   - ../../sources/papers/motion_cerebellum_64_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md
+related:
+  - ../overview/humanoid-motion-cerebellum-technology-map.md
+  - ../overview/motion-cerebellum-category-03-data-pipeline.md
+  - ../overview/humanoid-rl-motion-control-body-system-stack.md
+  - ../overview/humanoid-amp-motion-prior-survey.md
+  - ../methods/neural-motion-retargeting-nmr.md
 ---
 
 # Make Tracking Easy
@@ -46,16 +46,6 @@ NMR，也就是 Neural Motion Retargeting，进一步推进了 GMR 的问题。�
 - 它的核心思路是：不要只把 retargeting 看成逐帧几何优化，而要把它看成 **数据分布学习**。论文提出 CEPR 等机制，用层次化和 VAE-based motion clustering 的方式，把大量动作组织成 latent motifs，再学习更稳定的重定向过程。
 - NMR 的重要性在于，它把 **“重定向质量”** 进一步推到了模型化层面。GMR 强调 retargeting matters，NMR 则进一步问：如果传统 retargeting 本身不稳定，能不能训练一个神经网络来学习更好的 retargeting 分布？
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 02/42 |
-| 系统栈层 | 01 数据 · 重定向 · 遥操作 |
-| 机构 | 南京大学；华为 |
-| 出处 | curated |
-| 链接 | <https://nju3dv-humanoidgroup.github.io/nmr.github.io/> |
-
 ## 核心机制（归纳）
 
 ### 1）策展导读要点
@@ -83,6 +73,35 @@ flowchart LR
     C --> D["输出低伪影机器人参考轨迹供 RL 跟踪"]
 ```
 
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `3DV-HumanoidGroup/MakeTrackingEasy` 提供基准运行与评测脚本 `inference.py`、`app.py` 与 `visualize.py`（检出入口符号 `load_smpl_data, predict, compute_joint_positions`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as inference.py
+    participant HARN as app.py
+    participant AGT as visualize.py
+    participant MET as torch
+    RUN->>HARN: Load benchmark manifest and task suite via load_smpl_data
+    HARN->>AGT: Dispatch task observation and query predict
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 02/42 |
+| 系统栈层 | 01 数据 · 重定向 · 遥操作 |
+| 机构 | 南京大学；华为 |
+| 出处 | curated |
+| 链接 | <https://nju3dv-humanoidgroup.github.io/nmr.github.io/> |
+
 ## 结论
 
 **NMR 的主张是把重定向从「逐帧几何优化」改写成「数据分布学习」：既然传统优化式 retargeting 非凸、易陷局部最优，就训练一个网络去学更稳的重定向分布。**
@@ -92,16 +111,20 @@ flowchart LR
 - 定位与边界：本页属 42 篇栈 **01 数据 · 重定向 · 遥操作**（#02/42），把「重定向质量」推到模型化层面；参考质量的上限往往 **早于** RL 策略决定，别把重定向当训练前脚本。方法族细节见 [neural-motion-retargeting-nmr](../methods/neural-motion-retargeting-nmr.md)。
 - 本页为策展编译，量化 benchmark、消融与实机指标以原文 PDF / 项目页为准。
 
-## 常见误区
-
-1. 重定向/遥操作不是「训练前脚本」——参考质量上限往往 **早于** RL 策略决定。
-
 ## 实验与评测
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [humanoid-motion-cerebellum-technology-map](../overview/humanoid-motion-cerebellum-technology-map.md)、[motion-cerebellum-category-03-data-pipeline](../overview/motion-cerebellum-category-03-data-pipeline.md)、[humanoid-rl-motion-control-body-system-stack](../overview/humanoid-rl-motion-control-body-system-stack.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 常见误区与局限
+
+1. 重定向/遥操作不是「训练前脚本」——参考质量上限往往 **早于** RL 策略决定。
+
+## 关联页面
 
 - 总框架：[humanoid-rl-motion-control-body-system-stack.md](../overview/humanoid-rl-motion-control-body-system-stack.md)
 - AMP 姊妹篇：[humanoid-amp-motion-prior-survey.md](../overview/humanoid-amp-motion-prior-survey.md)
@@ -113,6 +136,8 @@ flowchart LR
 - [humanoid_rl_stack_42_catalog.md](../../sources/papers/humanoid_rl_stack_42_catalog.md) — 总表
 - [wechat_embodied_ai_lab_humanoid_rl_motion_survey.md](../../sources/blogs/wechat_embodied_ai_lab_humanoid_rl_motion_survey.md) — 微信公众号编译导读
 - 原始抓取：[wechat_humanoid_rl_42_survey_2026-05-26.md](../../sources/raw/wechat_humanoid_rl_42_survey_2026-05-26.md)
+- [motion_cerebellum_64_catalog](../../sources/papers/motion_cerebellum_64_catalog.md)
+- [wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey](../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md)
 
 ## 推荐继续阅读
 

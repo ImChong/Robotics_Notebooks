@@ -2,17 +2,17 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
 status: complete
-updated: 2026-11-06
+updated: 2026-12-10
 arxiv: "2110.03239"
+summary: "Domain Randomization（DR）是 sim-to-real 领域最常用的方法之一，但这篇论文提供了理论框架来解释为什么 DR 能在不需要任何现实数据的情况下成功迁移，并证明了使用记忆（历史依赖策略）对 DR 的成功至关重要。"
+original: ../../sources/papers/humanoid_pnb_domain-randomization-understanding-sim-to-real-t.md
+sources:
+  - ../../sources/papers/humanoid_pnb_domain-randomization-understanding-sim-to-real-t.md
 related:
   - ../overview/paper-notebook-category-01-foundational-rl.md
   - ../overview/humanoid-paper-notebooks-index.md
   - ../concepts/domain-randomization.md
   - ../concepts/sim2real.md
-sources:
-  - ../../sources/papers/humanoid_pnb_domain-randomization-understanding-sim-to-real-t.md
-original: ../../sources/papers/humanoid_pnb_domain-randomization-understanding-sim-to-real-t.md
-summary: "Domain Randomization（DR）是 sim-to-real 领域最常用的方法之一，但这篇论文提供了理论框架来解释为什么 DR 能在不需要任何现实数据的情况下成功迁移，并证明了使用记忆（历史依赖策略）对 DR 的成功至关重要。"
 ---
 
 # Understanding Domain Randomization for Sim-to-real Transfer
@@ -89,14 +89,6 @@ flowchart TD
 
 论文还说明：没有随机化（策略没见过所有环境）或没有记忆（策略无法隐式辨认环境）都无法获得次线性最坏情况 gap（§5.2）。
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 分类 | 01_Foundational_RL |
-| 深读笔记 | <https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/01_Foundational_RL/Domain_Randomization_Understanding_Sim-to-Real_Transfer/Domain_Randomization_Understanding_Sim-to-Real_Transfer.html> |
-| arXiv | <https://arxiv.org/abs/2110.03239> |
-
 ## 工程实践
 
 以下为本页对论文理论的工程解读，**不是论文给出的算法或实验**：
@@ -110,6 +102,18 @@ flowchart TD
 | 诊断思路 | 理论要求策略能在少数步内辨认环境；工程上可检查 episode 开头的行为是否随环境参数发生可区分的变化（论文未给实验，此为解读） | §5.1 的「先识别再最优」直觉 |
 | 源码开放状态（步骤 2.5） | 未找到官方项目页或代码仓库：深读笔记为第三方策展页；arXiv 摘要页的「Code, Data, Media」区块未见可用的官方代码链接（页面动态区块未核实）。论文为纯理论工作，无可运行实现 | 入库核查结论 |
 | 源码运行时序图 | **不适用**（纯理论论文，未发布可运行代码） | 步骤 2.5 |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 分类 | 01_Foundational_RL |
+| 深读笔记 | <https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/01_Foundational_RL/Domain_Randomization_Understanding_Sim-to-Real_Transfer/Domain_Randomization_Understanding_Sim-to-Real_Transfer.html> |
+| arXiv | <https://arxiv.org/abs/2110.03239> |
 
 ## 实验与评测
 
@@ -142,7 +146,7 @@ flowchart TD
 - **模型覆盖范围**：论文的 MDP 框架显式建模的是转移概率中的潜变量差异（奖励可扩展，论文称易于推广）；视觉渲染随机化未被分析。
 - **常见误读**：把 $o(H)$ 读成「每步误差趋于 0 的实际保证」，或把 gap 与仿真物理精度误差混为一谈，都不对。
 
-## 与其他页面的关系
+## 关联页面
 
 - 概念页：[domain-randomization](../concepts/domain-randomization.md)、[sim2real](../concepts/sim2real.md)
 - 同领域论文实体页：[paper-notebook-domain-randomization-for-transferring-deep-neura](paper-notebook-domain-randomization-for-transferring-deep-neura.md)（DR 的经验实践路线）、[paper-peng-dynamics-randomization-sim2real](paper-peng-dynamics-randomization-sim2real.md)（动力学随机化的 sim2real 工作）、[paper-rarl-robust-adversarial-rl](paper-rarl-robust-adversarial-rl.md)（对抗式鲁棒 RL）

@@ -5,14 +5,13 @@ tags: [paper, navigation, bev, occupancy, cuhk, hku, nus]
 status: complete
 updated: 2026-12-10
 arxiv: "2610.27616"
+summary: "EchoNav 用短 RGB 历史对当前自车坐标系的 BEV 做逐格残差更新，并区分已观测自由空间、推断占用和未知区域；仿真顺序双目标成功率 86.3%，轮式真机 44/60。"
+original: ../../sources/papers/echonav_arxiv_2610_27616.md
+sources:
+  - ../../sources/papers/echonav_arxiv_2610_27616.md
 related:
   - ../methods/robot-navigation-workflow.md
   - ../methods/robot-visual-perception.md
-original:
-  - ../../sources/papers/echonav_arxiv_2610_27616.md
-sources:
-  - ../../sources/papers/echonav_arxiv_2610_27616.md
-summary: "EchoNav 用短 RGB 历史对当前自车坐标系的 BEV 做逐格残差更新，并区分已观测自由空间、推断占用和未知区域；仿真顺序双目标成功率 86.3%，轮式真机 44/60。"
 ---
 
 # EchoNav：从历史观测进行证据式鸟瞰占用补全的视觉导航 / Evidential BEV Completion from Historical Observations for Visual Navigation
@@ -71,6 +70,10 @@ flowchart LR
 
 **源码运行时序图：不适用。** 截至 2026-12-10 未核实 EchoNav 官方实现、权重或派生训练数据的公开入口；上图是论文方法图，不是源码调用链。未运行模型、仿真或真机。
 
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 评测
 
 | 核对位置 | 结果与口径 |
@@ -84,10 +87,6 @@ flowchart LR
 
 OccAnt-RGBD 是有深度与真值姿态积累的对照，EchoNav 不输入这些信息；两者在仿真导航用同一 Dijkstra 路径执行器。地图指标中，十帧 EchoNav 稠密预测的整体 mIoU 55.27% 略低于 OccAnt-RGBD 的 55.82%；较高的 68.32% 是筛选结果，不能把两种设置混读。
 
-## 局限与风险
-
-历史仅覆盖短观察窗口；相机足迹范围之外没有支持，不提供跨会话记忆或全局定位。跨底盘展示不能替代量化复测，真机 20 场景也不足以代表新的照明、玻璃反射、快速遮挡或动态障碍条件。
-
 ## 结论
 
 EchoNav 的主要价值是让历史观测与遮挡推断共同服务局部路径规划，同时保留「不知道」这一输出。
@@ -96,6 +95,10 @@ EchoNav 的主要价值是让历史观测与遮挡推断共同服务局部路径
 - 比较导航方法时统一目标、底盘尺寸和碰撞判定，同时明确区分各基线使用的深度、标定与真值里程计。
 - 对部署要单独验证未知区策略与置信度失配；论文构造的分数和对预测障碍的膨胀都不提供真实环境安全保证。
 - 首次复现应先比较稠密、按阈值筛选以及移除历史残差的仿真表现；未核实公开检查点，不能把论文数字视为可下载即跑的结果。
+
+## 局限与风险
+
+历史仅覆盖短观察窗口；相机足迹范围之外没有支持，不提供跨会话记忆或全局定位。跨底盘展示不能替代量化复测，真机 20 场景也不足以代表新的照明、玻璃反射、快速遮挡或动态障碍条件。
 
 ## 关联页面
 

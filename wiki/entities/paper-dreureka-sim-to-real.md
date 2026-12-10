@@ -1,18 +1,14 @@
 ---
 type: entity
-tags:
-  - paper
-  - sim2real
-  - llm
-  - reward-design
-  - domain-randomization
-  - quadruped
 project_id: dreureka-sim-to-real
+tags: [paper, sim2real, llm, reward-design, domain-randomization, quadruped]
 status: complete
-updated: 2026-11-08
+updated: 2026-12-10
 arxiv: "2406.01967"
-code: https://github.com/eureka-research/DrEureka
-original:
+code: "https://github.com/eureka-research/DrEureka"
+summary: "DrEureka（arXiv:2406.01967）：用 GPT-4 先写带安全指令的奖励，再用奖励感知物理先验（RAPP）约束 LLM 生成域随机化配置，只需目标任务的仿真即可零样本 sim-to-real；Go1 行走与 LEAP Hand 方块旋转上对标人工设计，并演示瑜伽球行走。"
+original: ../../sources/papers/dreureka-sim-to-real_arxiv_2406_01967.md
+sources:
   - ../../sources/papers/dreureka-sim-to-real_arxiv_2406_01967.md
 related:
   - ../concepts/domain-randomization.md
@@ -25,9 +21,6 @@ related:
   - ../entities/isaac-gym.md
   - ../entities/legged-gym.md
   - ../entities/paper-walk-these-ways-quadruped-mob.md
-sources:
-  - ../../sources/papers/dreureka-sim-to-real_arxiv_2406_01967.md
-summary: "DrEureka（arXiv:2406.01967）：用 GPT-4 先写带安全指令的奖励，再用奖励感知物理先验（RAPP）约束 LLM 生成域随机化配置，只需目标任务的仿真即可零样本 sim-to-real；Go1 行走与 LEAP Hand 方块旋转上对标人工设计，并演示瑜伽球行走。"
 ---
 
 # DrEureka（arXiv:2406.01967）
@@ -75,6 +68,30 @@ flowchart TD
 - **阶段二：RAPP（IV-C，Algorithm 2）。** 逐个参数设置候选值、其余取默认，滚动初始策略，满足成功判据（表 IV：前进为 exp(−(vx−vx_target)²/0.25) 逐步累加）的值为可行，取最小与最大。
 - **阶段三：LLM 生成 DR（IV-D，式 7）。** LLM 在 RAPP 范围内选参数并定子范围；不同 DR 的策略不能在仿真中互比，因此保留全部 m 个策略，真机报告最佳与平均。DR 配置生成后训练期间固定（VIII）。
 
+## 工程实践
+
+- 需要：目标任务的仿真源码（作为程序输入 LLM）、可并行训练的 Isaac Gym 环境、成功判据函数、一台可跑真机评估的机器人（III，V，附录 A）。
+- 论文在行走任务上给仿真补充了关节刚度、阻尼、摩擦、电枢等 DR 参数（附录 D1）；Walking Globe 使用 Ji 等的预训练执行器网络（附录 D3），与 [执行器建模](../concepts/implicit-explicit-actuator-modeling.md) 相关。
+- Walking Globe 的安全措施：实验室里用人作中心支撑，室外用人拿牵引绳并保持水平，作者称不提供向上助力（附录 D3）。
+- 代码在项目页链接的 GitHub 仓库（本归档未运行，仅按项目页记录）。
+
+### 源码运行时序图
+
+官方仓库 `eureka-research/DrEureka` 提供基准运行与评测脚本 `globe_walking/go1_gym_deploy/envs/lcm_agent.py`、`forward_locomotion/go1_gym_deploy/envs/lcm_agent.py` 与 `globe_walking/go1_gym_deploy/utils/deployment_runner.py`（检出入口符号 `LCMAgent, PrevPolicyException, NextPolicyException`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as globe_walking/go1_gym_deploy/envs/lcm_agent.py
+    participant HARN as forward_locomotion/go1_gym_deploy/envs/lcm_agent
+    participant AGT as globe_walking/go1_gym_deploy/utils/deployment_ru
+    participant MET as lcm
+    RUN->>HARN: Load benchmark manifest and task suite via class_to_dict
+    HARN->>AGT: Dispatch task observation and query LCMAgent
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
+
 ## 实验设置与结果
 
 | 项 | 内容（章节 / 表） |
@@ -106,13 +123,6 @@ DrEureka 与论文中各对照的差别都落在「奖励与 DR 谁来设计、�
 ## 结论
 
 DrEureka 把奖励设计和域随机化配置这两个人工瓶颈串成「安全指令奖励、RAPP 可行范围、LLM 生成 DR」三阶段，只用目标任务的仿真就在 Go1 行走和 LEAP Hand 方块旋转上做到零样本 sim-to-real，并在速度与转角上超过论文的人工对照。消融显示 RAPP 与安全指令缺一不可：去掉任一个，真机策略基本失效。但不同 DR 下的策略无法在仿真中互比，仍要 16 个全部上真机挑选，且人工对照只有一个配置，结论强度应按此口径理解。
-
-## 工程实践
-
-- 需要：目标任务的仿真源码（作为程序输入 LLM）、可并行训练的 Isaac Gym 环境、成功判据函数、一台可跑真机评估的机器人（III，V，附录 A）。
-- 论文在行走任务上给仿真补充了关节刚度、阻尼、摩擦、电枢等 DR 参数（附录 D1）；Walking Globe 使用 Ji 等的预训练执行器网络（附录 D3），与 [执行器建模](../concepts/implicit-explicit-actuator-modeling.md) 相关。
-- Walking Globe 的安全措施：实验室里用人作中心支撑，室外用人拿牵引绳并保持水平，作者称不提供向上助力（附录 D3）。
-- 代码在项目页链接的 GitHub 仓库（本归档未运行，仅按项目页记录）。
 
 ## 局限
 

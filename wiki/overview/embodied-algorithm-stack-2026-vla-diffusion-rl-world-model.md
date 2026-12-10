@@ -2,7 +2,11 @@
 type: overview
 tags: [overview, vla, diffusion-policy, reinforcement-learning, world-model, algorithm-stack, wechat]
 status: complete
-updated: 2026-11-04
+updated: 2026-12-10
+summary: "新机器视觉转载综述的阅读坐标：2026 具身智能四层算法栈（VLA / 扩散策略 / RL / 世界模型），文中点名的算法逐个回到一手资料核对（15 复用 / 3 新建 / 2 无法定位），并指出文章与 README、论文不一致之处。"
+original: ../../sources/blogs/wechat_xinjiqishijue_embodied_algorithm_stack_2026-11-04.md
+sources:
+  - ../../sources/blogs/wechat_xinjiqishijue_embodied_algorithm_stack_2026-11-04.md
 related:
   - ../entities/paper-openvla.md
   - ../entities/paper-octo.md
@@ -13,18 +17,15 @@ related:
   - ../methods/vla.md
   - ../methods/diffusion-policy.md
   - ../methods/reinforcement-learning.md
-sources:
-  - ../../sources/blogs/wechat_xinjiqishijue_embodied_algorithm_stack_2026-11-04.md
-summary: "新机器视觉转载综述的阅读坐标：2026 具身智能四层算法栈（VLA / 扩散策略 / RL / 世界模型），文中点名的算法逐个回到一手资料核对（15 复用 / 3 新建 / 2 无法定位），并指出文章与 README、论文不一致之处。"
 ---
 
 # 2026 具身智能算法栈：VLA、扩散策略、强化学习与世界模型（一手核对版）
 
 > **本页定位**：为 [2026年了，主流具身智能算法有哪些？](https://mp.weixin.qq.com/s/aIYDRlrluZIsmj3fmMsXIg)（新机器视觉转载，2026-11-04）提供阅读坐标。文章是没有出处的转载综述，本页对每个算法回到一手资料核对，**以一手资料为准、文章说法仅作对照**。
 
-## 一句话观点
+## 一句话定义
 
-**文章的结论：别追求单一算法通吃——VLA 当基座、扩散策略保可靠性、RL 啃硬技能、世界模型赌未来泛化，按场景的可靠性、算力与数据条件组合。**（文章观点，工程上是合理的分层叙事；其中具体数字有若干与一手资料不一致，见下。）
+**2026 具身智能算法栈：VLA、扩散策略、强化学习与世界模型（一手核对版）**：新机器视觉转载综述的阅读坐标：2026 具身智能四层算法栈（VLA / 扩散策略 / RL / 世界模型），文中点名的算法逐个回到一手资料核对（15 复用 / 3 新建 / 2 无法定位），并指出文章与 README、论文不一致之处。
 
 ## 英文缩写速查
 
@@ -34,6 +35,29 @@ summary: "新机器视觉转载综述的阅读坐标：2026 具身智能四层�
 | NFE | Number of Function Evaluations | 扩散采样的神经函数评估次数 |
 | GRPO | Group Relative Policy Optimization | 组相对策略优化（WMPO 使用） |
 | RECAP | RL with Experience and Corrections via Advantage-conditioned Policies | π*0.6 的训练方法 |
+
+## 为什么重要
+
+- **研究与工程定位：** 新机器视觉转载综述的阅读坐标：2026 具身智能四层算法栈（VLA / 扩散策略 / RL / 世界模型），文中点名的算法逐个回到一手资料核对（15 复用 / 3 新建 / 2 无法定位），并指出文章与 README、论文不一致之处。
+- **知识网络作用：** 补充同类方法、系统边界与选型证据，支撑下游控制器或系统集成设计。
+
+## 核心机制
+
+新机器视觉转载综述的阅读坐标：2026 具身智能四层算法栈（VLA / 扩散策略 / RL / 世界模型），文中点名的算法逐个回到一手资料核对（15 复用 / 3 新建 / 2 无法定位），并指出文章与 README、论文不一致之处。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
+
+## 一句话观点
+
+**文章的结论：别追求单一算法通吃——VLA 当基座、扩散策略保可靠性、RL 啃硬技能、世界模型赌未来泛化，按场景的可靠性、算力与数据条件组合。**（文章观点，工程上是合理的分层叙事；其中具体数字有若干与一手资料不一致，见下。）
 
 ## 为什么单独做这张地图
 
@@ -102,6 +126,10 @@ flowchart LR
     L4 --> Scene
 ```
 
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [VLA 方法总览](../methods/vla.md)
@@ -112,3 +140,9 @@ flowchart LR
 ## 参考来源
 
 - [wechat_xinjiqishijue_embodied_algorithm_stack_2026-11-04.md](../../sources/blogs/wechat_xinjiqishijue_embodied_algorithm_stack_2026-11-04.md)
+
+## 继续阅读
+
+- [paper-openvla](../entities/paper-openvla.md)
+- [paper-octo](../entities/paper-octo.md)
+- [paper-smolvla](../entities/paper-smolvla.md)

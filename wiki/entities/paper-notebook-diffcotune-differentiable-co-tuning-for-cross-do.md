@@ -2,15 +2,16 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
 status: complete
-updated: 2026-11-06
+updated: 2026-12-10
 arxiv: "2505.24068"
-related:
-  - ../overview/paper-notebook-category-10-sim-to-real.md
-  - ../overview/humanoid-paper-notebooks-index.md
+summary: "机器人控制器部署常受建模差异所困——为可计算而简化模型、或仿真器本身不准——通常需要临时手工调参才能在目标域达标。DiffCoTune 提出一个自动、基于梯度的调参框架，借助可微仿真器（differentiable simulators）提升部署域性能。方法迭代地采集 rollout，协同调（co-tune）仿真器参数与控制器参数，使迁移能在目标域少数几次试验内系统完成。具体地，构造多步目标并用交替优化有效把控制器适配到部署域。框架的可扩展性体现在：能对任意复杂度的模型法与学习法控制器协同调参，任务从低维倒立摆到高维四足与双足跟踪，在不同部署域均见性能提升。"
+original: ../../sources/papers/arxiv_2505_24068_diffcotune.md
 sources:
   - ../../sources/papers/humanoid_pnb_diffcotune.md
   - ../../sources/papers/arxiv_2505_24068_diffcotune.md
-summary: "机器人控制器部署常受建模差异所困——为可计算而简化模型、或仿真器本身不准——通常需要临时手工调参才能在目标域达标。DiffCoTune 提出一个自动、基于梯度的调参框架，借助可微仿真器（differentiable simulators）提升部署域性能。方法迭代地采集 rollout，协同调（co-tune）仿真器参数与控制器参数，使迁移能在目标域少数几次试验内系统完成。具体地，构造多步目标并用交替优化有效把控制器适配到部署域。框架的可扩展性体现在：能对任意复杂度的模型法与学习法控制器协同调参，任务从低维倒立摆到高维四足与双足跟踪，在不同部署域均见性能提升。"
+related:
+  - ../overview/paper-notebook-category-10-sim-to-real.md
+  - ../overview/humanoid-paper-notebooks-index.md
 ---
 
 # DiffCoTune
@@ -67,12 +68,6 @@ flowchart TD
 
 图依据：论文 §III 问题表述、§IV Algorithm 1（迭代协同调参）、Algorithm 2（Combined）、Algorithm 3（Split-Alternate）。
 
-## 解决什么问题
-
-控制器部署的核心障碍是**建模差异**：为可计算而**简化模型**，或**仿真器不准**（论文 Fig. 1 中的 synthesis domain 与 deployment domain 之间的 mismatch）。传统上靠**手工临时调参**才能迁移，费时且不系统。DiffCoTune 要做的是：从一个名义控制器出发，**自动、基于梯度**地把它调到目标域，并且**只用少量目标域试验**。
-
-论文刻意不追求全局最优的系统辨识或从零合成控制器，而是只寻求对名义控制器的局部改进（论文 §I）。
-
 ## 核心原理
 
 **输入**：名义可微控制器 $\pi(x_t;\theta)$ 与初始参数 $(\tilde\beta,\tilde\theta)$；可微模型（仿真器）$x_{t+1}=f(x_t,u_t;\beta)$；目标系统 sys 的黑盒访问（只能 rollout 并观测部分状态）。
@@ -111,6 +106,16 @@ flowchart TD
 5. 在目标系统上评估新 $\theta$ 的 $J_{\text{task}}$，若更优则保留；重复至 $L=5$ 轮。
 
 **开源状态（步骤 2.5 核查）**：项目页检索结果——arXiv 摘要页的 Code/Data 栏未列出官方仓库；PDF Fig. 1 处的视频链接为占位文字 "link"。深读笔记页链接的 GitHub 仓库（ImChong/Robot_Learning_Paper_Notebooks）是笔记站点本身，不是 DiffCoTune 的实现。截至入库日（2026-11-06）**未见官方代码或数据发布**（未核实：作者主页或后续版本可能已发布）。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+控制器部署的核心障碍是**建模差异**：为可计算而**简化模型**，或**仿真器不准**（论文 Fig. 1 中的 synthesis domain 与 deployment domain 之间的 mismatch）。传统上靠**手工临时调参**才能迁移，费时且不系统。DiffCoTune 要做的是：从一个名义控制器出发，**自动、基于梯度**地把它调到目标域，并且**只用少量目标域试验**。
+
+论文刻意不追求全局最优的系统辨识或从零合成控制器，而是只寻求对名义控制器的局部改进（论文 §I）。
 
 ## 实验与评测
 

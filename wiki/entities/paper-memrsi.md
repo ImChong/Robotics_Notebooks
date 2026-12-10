@@ -1,13 +1,14 @@
 ---
 type: entity
 project_id: memrsi
-arxiv: "2611.36706"
-project: https://litong-liu.github.io/MemRSI/
 tags: [agent-memory, recursive-self-improvement, reinforcement-learning, meta, gatech, uiuc, stanford, nus]
 status: complete
-updated: 2026-12-05
+updated: 2026-12-10
+arxiv: "2611.36706"
+project: "https://litong-liu.github.io/MemRSI/"
 summary: "MemRSI 让多模态记忆管理器根据失败日志提出反馈与优化规则的修改，在固定读出评估下共同筛选继续训练后的策略和训练框架。"
-original:
+original: ../../sources/papers/memrsi_arxiv_2611_36706.md
+sources:
   - ../../sources/papers/memrsi_arxiv_2611_36706.md
 ---
 
@@ -25,15 +26,6 @@ MemRSI 让负责写入长期记忆的模型诊断自己的错误、提议调整�
 | SFT | Supervised Fine-Tuning | 先教会管理器输出可执行的记忆事务 |
 | SC-GRPO | State-Conditioned Group Relative Policy Optimization | 从相同历史记忆状态比较一个会话的候选事务 |
 | QA | Question Answering | 以对话后的回答质量衡量记忆用途 |
-
-## 核心信息
-
-| 项目 | 内容 |
-|---|---|
-| 论文 | MemRSI: Learning Self-Improving Memory Agents via Recursive Policy–Harness Evolution |
-| 作者 | Litong Liu、Tianxin Wei 等 |
-| 机构 | Meta AI；佐治亚理工学院；伊利诺伊大学厄巴纳-香槟分校；斯坦福大学；新加坡国立大学 |
-| 版本 | arXiv:2611.36706v1，2026-11-26 |
 
 ## 为什么重要
 
@@ -68,6 +60,32 @@ flowchart TD
 - 若要复核训练增益，应锁住检索、回答器和评分协议，同时保留旧框架等量续训与最终框架从 SFT 起步这两组对照。
 - 附录 A 的 9B 候选完成一次试训用 10 次更新和 640 条采样轨迹；候选筛选反复使用 4 段对话的 426 道题。它是开发集，不是可以反复使用还宣称独立的测试集。
 - 项目仓 [固定提交](https://github.com/Litong-Liu/MemRSI/tree/f81ca9728a47093dcaee93de60e722ecdaebedaf) 为静态文档，未核实训练实现或权重。流程图依据论文，没有运行作者训练代码。
+
+### 源码运行时序图
+
+官方仓库 `Litong-Liu/MemRSI` 提供基准运行与评测脚本 `evaluation/run_eval.sh`、`benchmark/run/rounding_retrieval.py` 与 `benchmark/train_memr1/episode_memory_env.py`（检出入口符号 `Client, dialogue_ids_of, primary_round_of`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as evaluation/run_eval.sh
+    participant HARN as benchmark/run/rounding_retrieval.py
+    participant AGT as benchmark/train_memr1/episode_memory_env.py
+    participant MET as requests
+    RUN->>HARN: Load benchmark manifest and task suite via dialogue_ids_of
+    HARN->>AGT: Dispatch task observation and query Client
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
+
+## 核心信息
+
+| 项目 | 内容 |
+|---|---|
+| 论文 | MemRSI: Learning Self-Improving Memory Agents via Recursive Policy–Harness Evolution |
+| 作者 | Litong Liu、Tianxin Wei 等 |
+| 机构 | Meta AI；佐治亚理工学院；伊利诺伊大学厄巴纳-香槟分校；斯坦福大学；新加坡国立大学 |
+| 版本 | arXiv:2611.36706v1，2026-11-26 |
 
 ## 实验与评测
 

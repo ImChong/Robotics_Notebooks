@@ -1,13 +1,12 @@
 ---
 type: entity
 project_id: gravis-world-action-model
-arxiv: "2611.40617"
-status: complete
-updated: 2026-12-02
 tags: [paper, world-action-model, pretraining, manipulation]
+status: complete
+updated: 2026-12-10
+arxiv: "2611.40617"
 summary: "先从真实交互视频学习物理视觉先验，再用统一动作和显式形态条件对齐人体、机器人与便携示教数据。"
-original:
-  - ../../sources/papers/gravis_world_action_model_arxiv_2611_40617.md
+original: ../../sources/papers/gravis_world_action_model_arxiv_2611_40617.md
 sources:
   - ../../sources/papers/gravis_world_action_model_arxiv_2611_40617.md
 related:
@@ -46,6 +45,14 @@ flowchart LR
     A --> B --> C --> D
 ```
 
+## 工程实践
+
+记录相机视角、动作掩码、形态标签、训练数据重叠和推理去噪设置；真机对比需区分直接部署和新增 310 条示范后的联合后训练。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验与评测
 
 RoboTwin 清洁训练后 Clean 87.08%、Random 63.40%；混合训练后均值 94.22%。真机四项直接部署任务的均权成功率为 80.42%，其中耳机悬挂在预训练语料中，不是所有任务完全未见。
@@ -54,17 +61,13 @@ RoboTwin 清洁训练后 Clean 87.08%、Random 63.40%；混合训练后均值 94
 
 [对照：Fast-WAM](paper-fast-wam.md)。Fast-WAM 是文中使用通用视频骨干的外部比较之一；作者更可控的证据是固定同一骨干后移除具身预训练，随机环境成功率从 63.40% 到 48.92%。外部对比不保证同一架构或数据。
 
-## 工程实践
+## 结论
 
-记录相机视角、动作掩码、形态标签、训练数据重叠和推理去噪设置；真机对比需区分直接部署和新增 310 条示范后的联合后训练。
+两阶段预训练最有说服力的是相同骨干下随机环境的消融。选型时还应核验摄像头布局与训练数据重叠，避免将直接部署误当作全部未见。
 
 ## 局限与风险
 
 预训练数据规模不同，不能将全部收益仅归于网络结构。未核验对应正式代码或权重发布，不把基线仓库视作本模型实现。
-
-## 结论
-
-两阶段预训练最有说服力的是相同骨干下随机环境的消融。选型时还应核验摄像头布局与训练数据重叠，避免将直接部署误当作全部未见。
 
 ## 关联页面
 

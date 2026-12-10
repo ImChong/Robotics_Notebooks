@@ -2,14 +2,15 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, sim-to-real, contrastive-learning, humanoid-locomotion]
 status: complete
-updated: 2026-11-06
+updated: 2026-12-10
 arxiv: "2509.12858"
+summary: "主流人形 RL 行走面临两难选择——纯本体感知策略反应快但被动（只能\"踩到了再调\"），而依赖深度图/高程图的感知驱动策略主动但脆弱（深度噪声、外参漂移、视角遮挡都会让 sim-to-real 崩掉）。本文用对比学习把仿真侧的特权环境信息（地形高度、摩擦、质量、外力等）\"蒸馏\"到 actor 的隐状态里，同时引入一个自适应步态时钟让策略根据\"已感知到但实际看不见\"的地形主动调整步频，从而在不接任何外部感知模块的前提下兼具反应与主动性，全尺寸人形零样本通过 30 cm 台阶和 26.5° 斜坡。"
+original: ../../sources/papers/humanoid_pnb_contrastive-representation-learning-for-adaptive.md
+sources:
+  - ../../sources/papers/humanoid_pnb_contrastive-representation-learning-for-adaptive.md
 related:
   - ../overview/paper-notebook-category-10-sim-to-real.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_contrastive-representation-learning-for-adaptive.md
-summary: "主流人形 RL 行走面临两难选择——纯本体感知策略反应快但被动（只能\"踩到了再调\"），而依赖深度图/高程图的感知驱动策略主动但脆弱（深度噪声、外参漂移、视角遮挡都会让 sim-to-real 崩掉）。本文用对比学习把仿真侧的特权环境信息（地形高度、摩擦、质量、外力等）\"蒸馏\"到 actor 的隐状态里，同时引入一个自适应步态时钟让策略根据\"已感知到但实际看不见\"的地形主动调整步频，从而在不接任何外部感知模块的前提下兼具反应与主动性，全尺寸人形零样本通过 30 cm 台阶和 26.5° 斜坡。"
 ---
 
 # Contrastive Representation Learning for Robust Sim-to-Real Transfer of Adaptive Humanoid Locomotion
@@ -93,6 +94,10 @@ flowchart TD
 
 **源码开源状态（步骤 2.5）**：项目页 <https://lu-yidan.github.io/cra-loco/> 的头部、资源区与页脚未列出 GitHub、Hugging Face 等代码或权重链接（仅有网站模板的 GitHub 引用）；论文正文也未声明代码发布。**截至入库日（2026-11-06）尚未发现官方代码**，故不写 `code:` 字段，也不要求源码运行时序图。若后续代码发布，需补写该节。
 
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验与评测
 
 **调试与评测指标**：训练侧看地形课程等级推进速度（论文称约 5k 步即可推进到最高难度）；评测侧看成功率（到达绿色目标点且不摔倒）随台阶高度、坡度与指令速度的变化。
@@ -112,12 +117,20 @@ flowchart TD
 5. **复现前提是仿真侧特权信息与域随机化** — 高度图、质心、接触信息只在仿真中可得；蒸馏质量直接依赖域随机化的覆盖范围，参数见上表。
 6. **注意论文自身的数字口径** — 30 cm 台阶出现在 Fig. 1、Fig. 11 与结论中，而真机正文写的是 15 cm；引用时需区分仿真/真机与具体图表。
 
+## 与其他工作对比
+
+- 与 [paper-notebook-category-10-sim-to-real](../overview/paper-notebook-category-10-sim-to-real.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
 - [腿足运动控制](../tasks/locomotion.md) — 延伸阅读，对照腿足移动任务。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-10-sim-to-real](../overview/paper-notebook-category-10-sim-to-real.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

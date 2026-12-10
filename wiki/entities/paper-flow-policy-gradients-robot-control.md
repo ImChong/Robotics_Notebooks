@@ -1,19 +1,15 @@
 ---
 type: entity
-tags:
-  - paper
-  - reinforcement-learning
-  - flow-matching
-  - humanoid
-  - locomotion
-  - amazon
-  - berkeley
-status: complete
-updated: 2026-11-12
 project_id: flow-policy-gradients-robot-control
+tags: [paper, reinforcement-learning, flow-matching, humanoid, locomotion, amazon, berkeley]
+status: complete
+updated: 2026-12-10
 arxiv: "2602.02481"
-code: https://github.com/amazon-far/fpo-control
+code: "https://github.com/amazon-far/fpo-control"
+summary: "Flow Policy Gradients for Robot Control（arXiv:2602.02481）：在无似然的流匹配策略梯度 FPO 上提出 FPO++（逐样本比值 + 非对称信任域 ASPO），在 IsaacLab 足式、T1 / G1 人形真机与 BC 预训练操作微调上验证。"
 original: ../../sources/papers/flow-policy-gradients-robot-control_arxiv_2602_02481.md
+sources:
+  - ../../sources/papers/flow-policy-gradients-robot-control_arxiv_2602_02481.md
 related:
   - ../methods/ppo.md
   - ../methods/diffusion-policy.md
@@ -24,9 +20,6 @@ related:
   - ../concepts/domain-randomization.md
   - ../entities/isaac-lab.md
   - ../entities/paper-rfpo-rectified-flow-policy-optimization.md
-sources:
-  - ../../sources/papers/flow-policy-gradients-robot-control_arxiv_2602_02481.md
-summary: "Flow Policy Gradients for Robot Control（arXiv:2602.02481）：在无似然的流匹配策略梯度 FPO 上提出 FPO++（逐样本比值 + 非对称信任域 ASPO），在 IsaacLab 足式、T1 / G1 人形真机与 BC 预训练操作微调上验证。"
 ---
 
 # Flow Policy Gradients for Robot Control（arXiv:2602.02481）
@@ -88,6 +81,23 @@ flowchart TD
 - **操作微调（§IV-C，附录 C.3）：** 动作块 16、10 步流采样、每块 8 个 MC 样本、actor 学习率 1e-5；关闭 ASPO；基础策略来自同一 BC 流策略。
 - **数值稳定：** 对 CFM 损失先裁剪再取差，再对差裁剪后取指数（附录 C.2 第 3 点，Fig. A.4）。
 - **代码：** 论文写「将发布」，项目页链接到 [amazon-far/fpo-control](https://github.com/amazon-far/fpo-control)；本次未检查仓库内容。
+
+### 源码运行时序图
+
+官方仓库 `amazon-far/fpo-control` 提供仿真训练与策略运行入口 `manipulation_experiments/thirdparty/lerobot/examples/2_evaluate_pretrained_policy.py`、`manipulation_experiments/scripts/skypilot/launch_main_benchmark.sh` 与模块 `manipulation_experiments/scripts/skypilot/launch_eval_base_policies.sh`。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as manipulation_experiments/thirdparty/lerobot/exam
+    participant ENV as manipulation_experiments/scripts/skypilot/launch
+    participant POL as manipulation_experiments/scripts/skypilot/launch
+    participant SIM as gym_pusht
+    CLI->>ENV: Parse args & initialize environment via main
+    ENV->>SIM: Step physics & sample observations/rewards
+    SIM-->>POL: Feed proprioception / visual observation tensor
+    POL->>ENV: Compute action via CoreModule and log rollout/checkpoint
+```
 
 ## 评测证据与清单说法的对比核对
 

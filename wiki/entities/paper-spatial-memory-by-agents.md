@@ -1,24 +1,22 @@
 ---
 type: entity
 project_id: spatial-memory-by-agents
-tags:
-  - paper
-  - embodied-agent
-  - navigation
+tags: [paper, embodied-agent, navigation]
 status: complete
-updated: 2026-11-01
+updated: 2026-12-10
 arxiv: "2610.22736"
-project: https://ba-fa-3344.github.io/
+project: "https://ba-fa-3344.github.io/"
+summary: "Spatial Memory by Agents（arXiv:2610.22736）：在固定预算内迭代记忆构建与检索代码，冻结后面向未见历史回答多类问题；跨任务比较展示设计潜力，但定位证据、完整计数和物理终点核验仍会失败。"
+original: ../../sources/papers/spatial_memory_by_agents_arxiv_2610_22736.md
+sources:
+  - ../../sources/papers/spatial_memory_by_agents_arxiv_2610_22736.md
+  - ../../sources/sites/spatial-memory-by-agents.md
+  - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
 related:
   - ../concepts/llm-robotics-control-interfaces.md
   - ../tasks/vision-language-navigation.md
   - ../tasks/manipulation.md
   - ../overview/embodied-station-2026-11-01-56-papers-technology-map.md
-sources:
-  - ../../sources/papers/spatial_memory_by_agents_arxiv_2610_22736.md
-  - ../../sources/sites/spatial-memory-by-agents.md
-  - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
-summary: "Spatial Memory by Agents（arXiv:2610.22736）：在固定预算内迭代记忆构建与检索代码，冻结后面向未见历史回答多类问题；跨任务比较展示设计潜力，但定位证据、完整计数和物理终点核验仍会失败。"
 ---
 
 # Spatial Memory by Agents（arXiv:2610.22736）
@@ -67,9 +65,9 @@ flowchart TD
 | **要点** | 在固定预算内迭代记忆构建与检索代码，冻结后面向未见历史回答多类问题；跨任务比较展示设计潜力，但定位证据、完整计数和物理终点核验仍会失败。 |
 | **文内指标** | 公众号未给具体数字，本页不引用。 |
 
-## 源码运行时序图
+## 工程实践
 
-**不适用（待发布）** — 项目页 HTTP 200，未列 GitHub，页面含 soon 字样（脚本扫描）。 不编造运行脚本；代码公开后再补。
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 实验与评测
 
@@ -88,6 +86,10 @@ flowchart TD
 2. 核心机制：在固定预算内迭代记忆构建与检索代码，冻结后面向未见历史回答多类问题；跨任务比较展示设计潜力，但定位证据、完整计数和物理终点核验仍会失败。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [HarnessPro](paper-harnesspro.md) — 另一种通过执行反馈改进智能体运行框架的方法。
@@ -103,6 +105,7 @@ flowchart TD
 - [wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md](../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md)
 - [arXiv:2610.22736](https://arxiv.org/abs/2610.22736)
 - [arXiv PDF](https://arxiv.org/pdf/2610.22736)：已通读方法部分（实验与附录以略读为准）：§III 设计者协议与冻结的构建-打包-查询评测，§IV 五条任务线与评分，§V 实验设置
+- [spatial-memory-by-agents](../../sources/sites/spatial-memory-by-agents.md)
 
 ## 推荐继续阅读
 

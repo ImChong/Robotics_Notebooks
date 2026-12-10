@@ -1,21 +1,19 @@
 ---
 type: entity
-tags:
-  - paper
-  - vla
-  - manipulation
-status: complete
-updated: 2026-10-26
-arxiv: "2610.29692"
 project_id: flowvla-quantitative-robotic-pouring
+tags: [paper, vla, manipulation]
+status: complete
+updated: 2026-12-10
+arxiv: "2610.29692"
+summary: "FlowVLA：面向定量机器人倾倒操作的流动感知物理完成状态学习（arXiv:2610.29692）：将流动状态与物理完成程度引入操作学习，使机器人能够根据物体转移过程调整动作，而不是仅执行预先生成的倾倒轨迹。"
+original: ../../sources/papers/flowvla-quantitative-robotic-pouring_arxiv_2610_29692.md
+sources:
+  - ../../sources/papers/flowvla-quantitative-robotic-pouring_arxiv_2610_29692.md
+  - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md
 related:
   - ../overview/senlanke-weekly-2026-10-19-23-manipulation-technology-map.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
-sources:
-  - ../../sources/papers/flowvla-quantitative-robotic-pouring_arxiv_2610_29692.md
-  - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md
-summary: "FlowVLA：面向定量机器人倾倒操作的流动感知物理完成状态学习（arXiv:2610.29692）：将流动状态与物理完成程度引入操作学习，使机器人能够根据物体转移过程调整动作，而不是仅执行预先生成的倾倒轨迹。"
 ---
 
 # FlowVLA：面向定量机器人倾倒操作的流动感知物理完成状态学习
@@ -80,9 +78,9 @@ flowchart TD
 
 > During steady pouring, images and robot pose may remain nearly unchanged while transferred mass accumulates, making the return decision ambiguous for a whole-task vision-language-action (VLA) policy. We present FlowVLA, which separates motor generation from physical-completion estimation.
 
-## 源码运行时序图
+## 工程实践
 
-**不适用**：arXiv 摘要页与评论未见代码或项目页链接（仅核对 arXiv 摘要页，不代表未发布），无可对齐的官方代码流程。
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 实验与评测
 
@@ -104,6 +102,10 @@ flowchart TD
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [senlanke-weekly-2026-10-19-23-manipulation-technology-map](../overview/senlanke-weekly-2026-10-19-23-manipulation-technology-map.md)
@@ -116,7 +118,6 @@ flowchart TD
 - [wechat_senlanke_weekly_manipulation_2026-10-19_23.md](../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md)
 - [arXiv:2610.29692](https://arxiv.org/abs/2610.29692)
 - [arXiv PDF](https://arxiv.org/pdf/2610.29692)：已通读方法部分（实验与附录以略读为准）：摘要、§I 引言、§II 相关工作、§III 方法（持久物理状态与边界感知动作生成 / 结构化物理完成度估计 / 监督与执行）、§IV-A 实验设定与主要结果表
-
 
 ## 推荐继续阅读
 

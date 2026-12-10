@@ -2,19 +2,20 @@
 type: entity
 tags: [paper, social-navigation, deep-rl, proxemics, reward-shaping]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2608.12917"
+summary: "DRL Proxemics（arXiv:2608.12917）：Hall 近体学径向高斯混合场作 DRL 社会导航密集奖励；多密度下社会指标升且效率仍 competitive。截至入库日项目页无代码。"
+original: ../../sources/papers/drl_proxemics_arxiv_2608_12917.md
+sources:
+  - ../../sources/papers/drl_proxemics_arxiv_2608_12917.md
+  - ../../sources/sites/drl-proxemics.md
+  - ../../sources/blogs/wechat_embodied_station_world_model_exec_10_papers_2026-08-19.md
 related:
   - ./paper-nav-ps-balance.md
   - ./paper-pgif-mppi.md
   - ./paper-icrowdnav.md
   - ../methods/ppo.md
   - ../overview/navigation-slam-autonomy-stack.md
-sources:
-  - ../../sources/papers/drl_proxemics_arxiv_2608_12917.md
-  - ../../sources/sites/drl-proxemics.md
-  - ../../sources/blogs/wechat_embodied_station_world_model_exec_10_papers_2026-08-19.md
-summary: "DRL Proxemics（arXiv:2608.12917）：Hall 近体学径向高斯混合场作 DRL 社会导航密集奖励；多密度下社会指标升且效率仍 competitive。截至入库日项目页无代码。"
 ---
 
 # DRL Proxemics：把「别贴太近」写进可学习奖励
@@ -41,15 +42,6 @@ summary: "DRL Proxemics（arXiv:2608.12917）：Hall 近体学径向高斯混合
 - **密集社会信号可插拔：** 奖励模块可接到多种已有 DRL 导航 backbone。
 - **与约束分解路线对照：** 相对 [nav-ps-balance](./paper-nav-ps-balance.md) 的 cost 阈值，本文走 **proxemics 形状场**。
 
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **出处** | arXiv:2608.12917（2026-08） |
-| **方法** | 视野内 per-person 高斯混合社会代价 + 标准导航目标 |
-| **评测** | 多人群密度、奖励基线、DRL 方法横评 |
-| **开源（截至 2026-08-19）** | **未开源**：项目页 Code 链为占位 |
-
 ## 核心原理
 
 ```mermaid
@@ -69,6 +61,19 @@ flowchart LR
 | 读表 | 必须同时看社会指标与路径效率 |
 | 对照 | 与 [PGIF-MPPI](./paper-pgif-mppi.md) 的预测场、[nav-ps-balance](./paper-nav-ps-balance.md) 的 cost 分解对照读 |
 
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **出处** | arXiv:2608.12917（2026-08） |
+| **方法** | 视野内 per-person 高斯混合社会代价 + 标准导航目标 |
+| **评测** | 多人群密度、奖励基线、DRL 方法横评 |
+| **开源（截至 2026-08-19）** | **未开源**：项目页 Code 链为占位 |
+
 ## 结论
 
 **Proxemics 给 DRL 社会导航提供了可解释的密集奖励模板。**
@@ -77,12 +82,6 @@ flowchart LR
 2. **插件式设计** — 重点在 reward，不在换整套 planner。
 3. **代码未开** — 数字以论文/项目页为准。
 4. **部署仍要真机** — 仿真社会指标升不等于 crowd 接受。
-
-## 局限与风险
-
-- 无公开实现，超参与场参数不可复现。
-- 高斯混合是否覆盖文化/场景差异未在本文档展开。
-- 与 ORCA 等经典方法的对照需读原文表格。
 
 ## 与其他工作对比
 
@@ -95,6 +94,12 @@ flowchart LR
 ## 与其他工作对比
 
 见上节 [nav-ps-balance](./paper-nav-ps-balance.md) / [PGIF-MPPI](./paper-pgif-mppi.md) 对照。
+
+## 局限与风险
+
+- 无公开实现，超参与场参数不可复现。
+- 高斯混合是否覆盖文化/场景差异未在本文档展开。
+- 与 ORCA 等经典方法的对照需读原文表格。
 
 ## 关联页面
 

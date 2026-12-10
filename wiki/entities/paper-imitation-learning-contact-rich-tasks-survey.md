@@ -1,21 +1,20 @@
 ---
 type: entity
 project_id: imitation-learning-contact-rich-tasks-survey
-doi: "10.1177/02783649261417694"
-venue: "The International Journal of Robotics Research (OnlineFirst, 2026)"
 tags: [paper, survey, imitation-learning, contact-rich, manipulation, robot-learning]
 status: complete
-updated: 2026-11-06
-original:
+updated: 2026-12-10
+venue: "The International Journal of Robotics Research (OnlineFirst, 2026)"
+summary: "这篇 IJRR 综述从示教采集、感知模态、学习方法与应用领域系统梳理接触丰富机器人任务中的模仿学习，并指出数据、可观测性、泛化和 Sim2Real 等挑战。"
+original: ../../sources/papers/contact_rich_imitation_learning_survey_doi_10_1177_02783649261417694.md
+sources:
   - ../../sources/papers/contact_rich_imitation_learning_survey_doi_10_1177_02783649261417694.md
 related:
   - ../methods/imitation-learning.md
   - ../concepts/contact-rich-manipulation.md
   - ../concepts/tactile-sensing.md
   - ../concepts/embodied-data-collection-four-layers-taxonomy.md
-sources:
-  - ../../sources/papers/contact_rich_imitation_learning_survey_doi_10_1177_02783649261417694.md
-summary: "这篇 IJRR 综述从示教采集、感知模态、学习方法与应用领域系统梳理接触丰富机器人任务中的模仿学习，并指出数据、可观测性、泛化和 Sim2Real 等挑战。"
+doi: 10.1177/02783649261417694
 ---
 
 # A survey on imitation learning for contact-rich tasks in robotics（接触丰富任务中的模仿学习综述）
@@ -63,6 +62,10 @@ flowchart LR
 4. **分开评估泛化维度：** 报告物体、接触几何、传感器、视角和环境变化下的表现，并明确仿真数据与真机数据比例。
 
 本文是综述，没有提供可运行算法实现、训练入口或统一的新基准；以上是按其分类框架整理的工程检查项，不是论文的实验结果。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 评测与证据
 

@@ -1,18 +1,18 @@
 ---
-
 type: entity
 tags: [paper, motion-cerebellum-survey, humanoid, motion-control, pku]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2605.24592"
 summary: "可提示小脑：多技能生成式运动控制。输入是多技能运动数据和任务条件；实现上用 VQ-VAE 离散化运动技能，再结合模型式 RL 和师生蒸馏训练统一控制器；目标是让多个 locomotion 技能共享一个生成式动作空间。"
-related:
-  - ../overview/humanoid-motion-cerebellum-technology-map.md
-  - ../overview/motion-cerebellum-category-05-promptable-control.md
+original: ../../sources/papers/motion_cerebellum_survey_39_mugen.md
 sources:
   - ../../sources/papers/motion_cerebellum_survey_39_mugen.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md
   - ../../sources/papers/motion_cerebellum_64_catalog.md
+related:
+  - ../overview/humanoid-motion-cerebellum-technology-map.md
+  - ../overview/motion-cerebellum-category-05-promptable-control.md
 ---
 
 # MuGen
@@ -59,15 +59,6 @@ flowchart TD
 
 图依据：论文 §III.B–§III.E / Fig.2（训练期世界模型与 Teacher 的交替更新按 §III.B 文字概括）
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 39/64 |
-| 分组 | E 可提示控制 |
-| 机构 | 北京大学 |
-| 论文/项目 | https://arxiv.org/abs/2605.24592v1 |
-
 ## 核心机制（归纳）
 
 ### 1）策展导读要点
@@ -78,6 +69,21 @@ flowchart TD
 
 机构：北京大学
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 39/64 |
+| 分组 | E 可提示控制 |
+| 机构 | 北京大学 |
+| 论文/项目 | https://arxiv.org/abs/2605.24592v1 |
+
 ## 结论
 
 **MuGen 的取舍是把「多技能」的复杂度搬进一个离散化的生成式动作空间，让一个统一控制器承接多种 locomotion 技能，而不是给每个技能各训一套策略。**
@@ -87,21 +93,25 @@ flowchart TD
 - 适用边界：输入端依赖多技能运动数据与任务条件，技能覆盖面因此受数据边界约束；它仍属身体层方案，不替代 VLA / 世界模型的任务规划。
 - 本页是策展编译的清单索引归纳，**量化 benchmark、消融与实机指标均未在本页给出**，选型前需回到 [参考来源](#参考来源) 的原文 / 项目页核对。
 
-## 常见误区
-
-1. 运动小脑条目解决 **身体层** 问题，不替代 VLA/世界模型的任务规划。
-
 ## 实验与评测
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
+
+## 与其他工作对比
+
+- 与 [humanoid-motion-cerebellum-technology-map](../overview/humanoid-motion-cerebellum-technology-map.md)、[motion-cerebellum-category-05-promptable-control](../overview/motion-cerebellum-category-05-promptable-control.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 常见误区与局限
+
+1. 运动小脑条目解决 **身体层** 问题，不替代 VLA/世界模型的任务规划。
 
 ## 关联页面
 
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
 - [腿足运动控制](../tasks/locomotion.md) — 延伸阅读，对照腿足移动任务。
 
-## 与其他页面的关系
+## 关联页面
 
 - 技术地图：[humanoid-motion-cerebellum-technology-map.md](../overview/humanoid-motion-cerebellum-technology-map.md)
 - 分类 hub：[motion-cerebellum-category-05-promptable-control.md](../overview/motion-cerebellum-category-05-promptable-control.md)

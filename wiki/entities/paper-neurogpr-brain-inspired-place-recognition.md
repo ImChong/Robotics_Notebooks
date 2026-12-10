@@ -1,29 +1,19 @@
 ---
 type: entity
-tags:
-  - paper
-  - neuromorphic-computing
-  - place-recognition
-  - hybrid-ann-snn
-  - spiking-neural-network
-  - multimodal
-  - robot-navigation
-  - lidar
-  - tsinghua
-  - science-robotics
-  - loop-closure
+tags: [paper, neuromorphic-computing, place-recognition, hybrid-ann-snn, spiking-neural-network, multimodal, robot-navigation, lidar, tsinghua, science-robotics, loop-closure]
 status: complete
-updated: 2026-09-15
-doi: "10.1126/scirobotics.abm6996"
+updated: 2026-12-10
 venue: "Science Robotics 2023"
+summary: "Science Robotics 2023：清华施路平团队提出 NeuroGPR，以脑启发多模态混合 ANN+SNN 框架融合视觉与 LiDAR 进行机器人场所识别，对光照/视角/动态遮挡鲁棒，在四足机器人上完成实机验证。"
+original: ../../sources/blogs/wechat_shenlan_scirobotics_china_top3_2026-07-02.md
+sources:
+  - ../../sources/blogs/wechat_shenlan_scirobotics_china_top3_2026-07-02.md
+  - ../../sources/papers/neurogpr_scirobotics_2023.md
 related:
   - ./paper-tianjicx-neuromorphic-chip-robots.md
   - ./quadruped-robot.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/blogs/wechat_shenlan_scirobotics_china_top3_2026-07-02.md
-  - ../../sources/papers/neurogpr_scirobotics_2023.md
-summary: "Science Robotics 2023：清华施路平团队提出 NeuroGPR，以脑启发多模态混合 ANN+SNN 框架融合视觉与 LiDAR 进行机器人场所识别，对光照/视角/动态遮挡鲁棒，在四足机器人上完成实机验证。"
+doi: 10.1126/scirobotics.abm6996
 ---
 
 # NeuroGPR：脑启发多模态混合神经网络机器人场所识别
@@ -52,6 +42,27 @@ summary: "Science Robotics 2023：清华施路平团队提出 NeuroGPR，以脑�
 - **生物启发的计算分工：** 大脑视觉皮层（处理语义）与海马体/格细胞（处理空间时序）有清晰分工；NeuroGPR 将 ANN 对应语义皮层、SNN 对应时序/空间编码——不只是工程技巧，而是有神经科学依据的设计。
 - **四足机器人实机闭环：** 场所识别直接集成到四足机器人导航栈，完成真实环境的 Loop Closure 与重定位，而非仅在数据集上评测。
 - **TianjicX 谱系延伸：** 与同团队 [TianjicX（Science Robotics 2022）](./paper-tianjicx-neuromorphic-chip-robots.md)形成**芯片→应用**的完整研究线：TianjicX 证明了混合 ANN+SNN 硬件可行，NeuroGPR 则落地于具体高价值导航任务。
+
+## 核心机制（提炼）
+
+| 模块 | 输入 | 设计 | 关键洞见 |
+|------|------|------|----------|
+| **ANN 视觉分支** | RGB 图像 | CNN + 全局聚合 | 捕获语义外观，光照鲁棒性较弱 |
+| **SNN LiDAR 分支** | 距离/深度 | 脉冲稀疏编码 + LIF 网络 | 结构信息对光照不变；稀疏脉冲天然高效 |
+| **跨模态融合** | 双分支特征向量 | 注意力加权 | 视觉置信度高时权重大；LiDAR 置信度高时权重大 |
+| **描述符检索** | 融合描述符 | 余弦相似度最近邻 | 标准 VPR 评测协议；Recall@N 指标 |
+| **脑启发分工** | — | ANN ↔ 语义皮层；SNN ↔ 海马空间编码 | 赋予系统神经科学解释性 |
+
+## 工程实践
+
+- **多模态 VPR 选型：** 若机器人已有 LiDAR（如 Unitree Go2/B1 + 雷达配置），NeuroGPR 的视觉+LiDAR 互补思路具有直接参考价值，即使不使用 SNN，也可先构建双模态 ANN 基线验证融合增益。
+- **SNN 替代：** 若无神经形态芯片，LiDAR 的稀疏时序特征也可用轻量 LSTM/GRU 处理（精度/功耗折中）；NeuroGPR 提供了融合框架，SNN 不是唯一实现。
+- **实机部署前提：** 四足机器人需要 LiDAR（1D/2D/3D 均可）+ 摄像头；建图阶段需稳定行走以采集回放质量足够的参考描述符数据库。
+- **与 SLAM 集成：** NeuroGPR 可作为 SLAM 系统（如 Cartographer、LIO-SAM）的 Loop Closure 检测模块；接口为描述符匹配结果（候选位姿 + 置信度）。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 系统架构总览
 
@@ -84,16 +95,6 @@ flowchart TB
     match --> result["场所 ID + 置信度\n(Loop Closure / 重定位)"]
   end
 ```
-
-## 核心机制（提炼）
-
-| 模块 | 输入 | 设计 | 关键洞见 |
-|------|------|------|----------|
-| **ANN 视觉分支** | RGB 图像 | CNN + 全局聚合 | 捕获语义外观，光照鲁棒性较弱 |
-| **SNN LiDAR 分支** | 距离/深度 | 脉冲稀疏编码 + LIF 网络 | 结构信息对光照不变；稀疏脉冲天然高效 |
-| **跨模态融合** | 双分支特征向量 | 注意力加权 | 视觉置信度高时权重大；LiDAR 置信度高时权重大 |
-| **描述符检索** | 融合描述符 | 余弦相似度最近邻 | 标准 VPR 评测协议；Recall@N 指标 |
-| **脑启发分工** | — | ANN ↔ 语义皮层；SNN ↔ 海马空间编码 | 赋予系统神经科学解释性 |
 
 ## 鲁棒性对比（三类挑战场景）
 
@@ -141,20 +142,6 @@ flowchart TB
 - **四足演示规模：** 实机演示路线长度与环境多样性有限，大规模城市级 SLAM 能力尚未验证。
 - **源码运行时序图：** 不适用（无公开可运行代码）。
 
-## 工程实践
-
-- **多模态 VPR 选型：** 若机器人已有 LiDAR（如 Unitree Go2/B1 + 雷达配置），NeuroGPR 的视觉+LiDAR 互补思路具有直接参考价值，即使不使用 SNN，也可先构建双模态 ANN 基线验证融合增益。
-- **SNN 替代：** 若无神经形态芯片，LiDAR 的稀疏时序特征也可用轻量 LSTM/GRU 处理（精度/功耗折中）；NeuroGPR 提供了融合框架，SNN 不是唯一实现。
-- **实机部署前提：** 四足机器人需要 LiDAR（1D/2D/3D 均可）+ 摄像头；建图阶段需稳定行走以采集回放质量足够的参考描述符数据库。
-- **与 SLAM 集成：** NeuroGPR 可作为 SLAM 系统（如 Cartographer、LIO-SAM）的 Loop Closure 检测模块；接口为描述符匹配结果（候选位姿 + 置信度）。
-
-## 参考来源
-
-- [深蓝AI：近五年 Science Robotics 中国顶尖高校盘点](../../sources/blogs/wechat_shenlan_scirobotics_china_top3_2026-07-02.md)
-- [NeuroGPR 论文归档（Science Robotics 2023）](../../sources/papers/neurogpr_scirobotics_2023.md)
-- Shi Luping et al., *Brain-inspired multimodal hybrid neural network for robot place recognition*, [Science Robotics 2023](https://doi.org/10.1126/scirobotics.abm6996)
-- [TianjicX 神经形态芯片（Science Robotics 2022）](./paper-tianjicx-neuromorphic-chip-robots.md)
-
 ## 关联页面
 
 - [TianjicX 神经形态芯片（同团队前作）](./paper-tianjicx-neuromorphic-chip-robots.md)
@@ -162,6 +149,13 @@ flowchart TB
 - [Locomotion 任务页](../tasks/locomotion.md)
 
 - [视觉表征学习](../methods/visual-representation-learning.md)：对照图像特征与下游视觉任务。
+
+## 参考来源
+
+- [深蓝AI：近五年 Science Robotics 中国顶尖高校盘点](../../sources/blogs/wechat_shenlan_scirobotics_china_top3_2026-07-02.md)
+- [NeuroGPR 论文归档（Science Robotics 2023）](../../sources/papers/neurogpr_scirobotics_2023.md)
+- Shi Luping et al., *Brain-inspired multimodal hybrid neural network for robot place recognition*, [Science Robotics 2023](https://doi.org/10.1126/scirobotics.abm6996)
+- [TianjicX 神经形态芯片（Science Robotics 2022）](./paper-tianjicx-neuromorphic-chip-robots.md)
 
 ## 推荐继续阅读
 

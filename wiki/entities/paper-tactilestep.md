@@ -2,9 +2,16 @@
 type: entity
 tags: [paper, humanoid, locomotion, tactile, perceptive-locomotion, reinforcement-learning, ppo, unitree-g1, tsinghua, corl, parkour, soft-landing]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2609.28959"
-venue: CoRL 2026 Spotlight
+venue: "CoRL 2026 Spotlight"
+summary: "TactileStep（清华，CoRL 2026 Spotlight）：G1 足底压力鞋垫特征对齐 Isaac 触觉仿真，四相位奖励调节触地冲击与支撑；相对 Hiking 基线真机冲击力最多降 48.8%、噪声降 30.1 dB；代码待发布。"
+original: ../../sources/papers/tactilestep_arxiv_2609_28959.md
+sources:
+  - ../../sources/papers/tactilestep_arxiv_2609_28959.md
+  - ../../sources/sites/tactilestep-github-io.md
+  - ../../sources/blogs/wechat_embodied_station_12_papers_recover_wam_2026-09-27.md
+  - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md
 related:
   - ../tasks/humanoid-locomotion.md
   - ../tasks/stair-obstacle-perceptive-locomotion.md
@@ -20,12 +27,6 @@ related:
   - ./paper-copre-proprioceptive-contact.md
   - ./unitree-g1.md
   - ../overview/embodied-research-12-papers-recover-wam-technology-map.md
-sources:
-  - ../../sources/papers/tactilestep_arxiv_2609_28959.md
-  - ../../sources/sites/tactilestep-github-io.md
-  - ../../sources/blogs/wechat_embodied_station_12_papers_recover_wam_2026-09-27.md
-  - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md
-summary: "TactileStep（清华，CoRL 2026 Spotlight）：G1 足底压力鞋垫特征对齐 Isaac 触觉仿真，四相位奖励调节触地冲击与支撑；相对 Hiking 基线真机冲击力最多降 48.8%、噪声降 30.1 dB；代码待发布。"
 ---
 
 # TactileStep：足底触觉学习调节人形足地交互
@@ -48,17 +49,6 @@ summary: "TactileStep（清华，CoRL 2026 Spotlight）：G1 足底压力鞋垫�
 | AMP | Adversarial Motion Prior | 总奖励中含运动先验项 $r_{\mathrm{amp}}$ |
 | CoRL | Conference on Robot Learning | 2026 Spotlight venue |
 | RL | Reinforcement Learning | Isaac Lab 大规模并行训练 |
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| **机构** | 清华大学（Tsinghua University） |
-| **平台** | **Unitree G1**，29 DoF 关节目标 + PD（增益沿用 BeyondMimic 系） |
-| **传感** | 机载 **压力鞋垫** + **深度历史** $\mathcal{H}_t$（栈同 [Hiking in the Wild](./paper-hiking-in-the-wild.md)）+ 本体历史 |
-| **训练** | NVIDIA **Isaac Sim / Isaac Lab**，2048 并行 env，RTX 4090 |
-| **对照** | 外部基线：**Hiking in the Wild** 感知跑酷策略；消融 w/o tac. obs. / w/o soft landing / w/o stable |
-| **开源** | **待发布** — [项目页核查（2026-10-01）](../../sources/sites/tactilestep-github-io.md) **未列** GitHub 或权重链接 |
 
 ## 为什么重要
 
@@ -137,10 +127,6 @@ flowchart TB
 - **Soft landing：** PreLanding 惩罚向下速度与加速度；Landing 惩罚 $\bar F$、$\Delta\bar F$ 及 landing 窗口内峰值。
 - **Stable support：** Stance 奖励更大 $\bar A$、更大 CoP **离边界 margin**，惩罚 CoP 帧间跳变。
 
-## 源码运行时序图
-
-**不适用** — 截至 2026-10-01 [项目页](https://tactilestep.github.io/) 与 [站点归档](../../sources/sites/tactilestep-github-io.md) **未列** 官方训练/部署仓库或 README 入口；后续若发布代码，应按 Isaac Lab 训练环 + 鞋垫驱动部署补 mermaid `sequenceDiagram`。
-
 ## 工程实践
 
 | 项 | 内容 |
@@ -151,12 +137,16 @@ flowchart TB
 | 复现门槛 | 需 **G1 + 压力鞋垫** 与 Hiking 级深度栈；代码待发布 |
 | 代价 | 仿真/真机 **能耗↑**、速度 RMSE 与 traversal time **略↑**（更主动关节调节换接触质量） |
 
-## 局限与风险
+## 核心信息
 
-- **代码未开源：** 触觉仿真参数（$\eta_n,\alpha,k$ 等）、深度历史长度、奖励权重需读 PDF 全文；无法一键复现。
-- **基线绑定 Hiking：** 跨实验室对比需同 checkpoint 与地形协议；与纯本体或 elevation 路线不是零成本替换。
-- **能耗–性能权衡：** 成功率与平台下降等场景有增益，但 **能量与跟踪误差** 系统性高于 Hiking——部署需按场景选是否启用全套 tactile 奖励。
-- **传感维护：** 鞋垫磨损、标定漂移会影响 $\bar F,\bar A$ 闭环；长期户外跑酷需质控流程（论文未展开）。
+| 字段 | 内容 |
+|------|------|
+| **机构** | 清华大学（Tsinghua University） |
+| **平台** | **Unitree G1**，29 DoF 关节目标 + PD（增益沿用 BeyondMimic 系） |
+| **传感** | 机载 **压力鞋垫** + **深度历史** $\mathcal{H}_t$（栈同 [Hiking in the Wild](./paper-hiking-in-the-wild.md)）+ 本体历史 |
+| **训练** | NVIDIA **Isaac Sim / Isaac Lab**，2048 并行 env，RTX 4090 |
+| **对照** | 外部基线：**Hiking in the Wild** 感知跑酷策略；消融 w/o tac. obs. / w/o soft landing / w/o stable |
+| **开源** | **待发布** — [项目页核查（2026-10-01）](../../sources/sites/tactilestep-github-io.md) **未列** GitHub 或权重链接 |
 
 ## 评测
 
@@ -199,6 +189,13 @@ flowchart TB
 5. **开源跟进：** 项目页出现 GitHub 后补 `sources/repos/` 与 **源码运行时序图**；当前标 **待发布**。
 6. **代价预算：** 接受 **更高能耗** 与略大 velocity RMSE 时再启用全套 tactile 目标；平坦高速巡航可能不值得全开。
 
+## 局限与风险
+
+- **代码未开源：** 触觉仿真参数（$\eta_n,\alpha,k$ 等）、深度历史长度、奖励权重需读 PDF 全文；无法一键复现。
+- **基线绑定 Hiking：** 跨实验室对比需同 checkpoint 与地形协议；与纯本体或 elevation 路线不是零成本替换。
+- **能耗–性能权衡：** 成功率与平台下降等场景有增益，但 **能量与跟踪误差** 系统性高于 Hiking——部署需按场景选是否启用全套 tactile 奖励。
+- **传感维护：** 鞋垫磨损、标定漂移会影响 $\bar F,\bar A$ 闭环；长期户外跑酷需质控流程（论文未展开）。
+
 ## 关联页面
 
 - [Humanoid Locomotion](../tasks/humanoid-locomotion.md)
@@ -214,6 +211,7 @@ flowchart TB
 - [TactileStep 论文归档（arXiv:2609.28959）](../../sources/papers/tactilestep_arxiv_2609_28959.md)
 - [TactileStep 项目页归档](../../sources/sites/tactilestep-github-io.md)
 - [具身智能小站 12 篇盘点](../../sources/blogs/wechat_embodied_station_12_papers_recover_wam_2026-09-27.md)
+- [wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md)
 
 ## 推荐继续阅读
 

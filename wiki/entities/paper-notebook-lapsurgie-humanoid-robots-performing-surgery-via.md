@@ -1,16 +1,17 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
-status: stub
-updated: 2026-11-22
+status: complete
+updated: 2026-12-10
 arxiv: "2510.03529"
+summary: "现有手术机器人（如 da Vinci）昂贵、专用、只在高资源医疗中心普及，难以广泛部署。人形机器人能直接在为人设计的环境（含手术室）里工作、无需大改基础设施，是一条更可部署的路。LapSurgie 提出首个基于人形机器人的腹腔镜遥操作框架：让 G1 人形握住现成的手动腕式腹腔镜器械，核心是一套满足远心点（RCM）约束的逆映射策略，把操作者手部目标位姿解算成器械手柄该摆的姿态，从而精确控制未经改装的市售手术工具；再配一个带立体视觉实时反馈的控制台。14 人用户研究（peg-transfer）显示：在精度上人形系统可与 dVRK 金标准相当（新手 p=0.386，外科医生甚至更优），但完成时间明显更慢——证明了用人形机器人做微创手术遥操作的可行性，同时也暴露了速度瓶颈。"
+original: ../../sources/papers/humanoid_pnb_lapsurgie.md
+sources:
+  - ../../sources/papers/humanoid_pnb_lapsurgie.md
 related:
   - ./paper-humanoid-surgeon-in-vivo-laparoscopy.md
   - ../overview/paper-notebook-category-07-teleoperation.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_lapsurgie.md
-summary: "现有手术机器人（如 da Vinci）昂贵、专用、只在高资源医疗中心普及，难以广泛部署。人形机器人能直接在为人设计的环境（含手术室）里工作、无需大改基础设施，是一条更可部署的路。LapSurgie 提出首个基于人形机器人的腹腔镜遥操作框架：让 G1 人形握住现成的手动腕式腹腔镜器械，核心是一套满足远心点（RCM）约束的逆映射策略，把操作者手部目标位姿解算成器械手柄该摆的姿态，从而精确控制未经改装的市售手术工具；再配一个带立体视觉实时反馈的控制台。14 人用户研究（peg-transfer）显示：在精度上人形系统可与 dVRK 金标准相当（新手 p=0.386，外科医生甚至更优），但完成时间明显更慢——证明了用人形机器人做微创手术遥操作的可行性，同时也暴露了速度瓶颈。"
 ---
 
 # LapSurgie
@@ -64,12 +65,6 @@ flowchart TD
 
 图依据：论文 §III-A、§III-B / Fig. 2、Fig. 4、Fig. 5
 
-## 解决什么问题
-
-1. **手术机器人太贵太专用**：da Vinci 等平台成本高、依赖专用基础设施，只在高资源医院普及，难规模化下沉。 2. **能否用「通用人形」替代专用手术机器人？** 人形机器人可直接在为人类设计的手术室里操作现成器械，部署门槛低——但此前从未有人让人形执行腹腔镜手术。 3. **关键技术难点**：手动腕式腹腔镜器械是**被动运动链**，且必须满足**远心点（RCM）约束**（绕切口点转动）。如何把操作者的手部意图精确映射到这种无主动驱动、带 RCM 约束的器械上？
-
-**目标**：一套**免改造现成器械、满足 RCM、带实时立体反馈**的人形腹腔镜遥操作框架，并用用户研究验证可行性。
-
 ## 核心机制
 
 1. **首个人形腹腔镜遥操作框架**：证明通用人形机器人可在不改基础设施的前提下执行微创手术遥操作，开辟「手术机器人去专用化」的新路。
@@ -78,6 +73,18 @@ flowchart TD
 4. **系统化用户研究**：14 名受试（含 2 名外科医生）在标准化 peg-transfer 上与手动、dVRK 金标准三方对比。
 
 方法拆解（深读笔记小节）：逆映射策略（核心）；远心点（RCM）约束；硬件构成。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+1. **手术机器人太贵太专用**：da Vinci 等平台成本高、依赖专用基础设施，只在高资源医院普及，难规模化下沉。 2. **能否用「通用人形」替代专用手术机器人？** 人形机器人可直接在为人类设计的手术室里操作现成器械，部署门槛低——但此前从未有人让人形执行腹腔镜手术。 3. **关键技术难点**：手动腕式腹腔镜器械是**被动运动链**，且必须满足**远心点（RCM）约束**（绕切口点转动）。如何把操作者的手部意图精确映射到这种无主动驱动、带 RCM 约束的器械上？
+
+**目标**：一套**免改造现成器械、满足 RCM、带实时立体反馈**的人形腹腔镜遥操作框架，并用用户研究验证可行性。
 
 ## 核心信息
 
@@ -106,7 +113,15 @@ flowchart TD
 - 证据边界很窄：仅 14 名受试且以新手为主、只测 peg-transfer 单一受控任务、从未真实临床部署；逆映射还依赖器械专属运动学参数，换器械即需重新建模，灵活性受限。
 - 工程状态：截至当前未见公开代码仓库；同团队 [Humanoid Surgeon（Nature 2026）](./paper-humanoid-surgeon-in-vivo-laparoscopy.md) 已把该框架推进到 **in vivo 猪模型胆囊切除术**，是判断这条路线可行性的后续观察点。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [paper-humanoid-surgeon-in-vivo-laparoscopy](./paper-humanoid-surgeon-in-vivo-laparoscopy.md)、[paper-notebook-category-07-teleoperation](../overview/paper-notebook-category-07-teleoperation.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-07-teleoperation](../overview/paper-notebook-category-07-teleoperation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

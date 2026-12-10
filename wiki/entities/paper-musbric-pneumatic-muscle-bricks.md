@@ -1,21 +1,19 @@
 ---
 type: entity
-tags:
-  - paper
-  - quadruped
-  - locomotion
-status: complete
-updated: 2026-11-02
-arxiv: "2610.40285"
 project_id: musbric-pneumatic-muscle-bricks
+tags: [paper, quadruped, locomotion]
+status: complete
+updated: 2026-12-10
+arxiv: "2610.40285"
+summary: "MUSBRIC：用于可重构肌肉骨骼机器人的乐高兼容气动肌肉模块（arXiv:2610.40285）：将纤维增强伸长型气动肌肉封装成乐高兼容模块，并建立对应 MuJoCo 模型；通过 15 种腿部构型、肘关节、灵巧手和四足行走平台验证可重构设计。"
+original: ../../sources/papers/musbric-pneumatic-muscle-bricks_arxiv_2610_40285.md
+sources:
+  - ../../sources/papers/musbric-pneumatic-muscle-bricks_arxiv_2610_40285.md
+  - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md
 related:
   - ../overview/senlanke-weekly-2026-10-26-30-humanoid-quadruped-technology-map.md
   - ../tasks/locomotion.md
   - ../methods/reinforcement-learning.md
-sources:
-  - ../../sources/papers/musbric-pneumatic-muscle-bricks_arxiv_2610_40285.md
-  - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md
-summary: "MUSBRIC：用于可重构肌肉骨骼机器人的乐高兼容气动肌肉模块（arXiv:2610.40285）：将纤维增强伸长型气动肌肉封装成乐高兼容模块，并建立对应 MuJoCo 模型；通过 15 种腿部构型、肘关节、灵巧手和四足行走平台验证可重构设计。"
 ---
 
 # MUSBRIC：用于可重构肌肉骨骼机器人的乐高兼容气动肌肉模块
@@ -71,9 +69,9 @@ flowchart TD
 
 > Musculoskeletal robots combine compliant actuators with articulated skeletons, but exploring alternative configurations often requires repeated fabrication. We present MUSBRIC, a modular hardware platform and accompanying MuJoCo-based simulator for reconfigurable musculoskeletal robots.
 
-## 源码运行时序图
+## 工程实践
 
-**不适用**：arXiv 摘要页与评论未见代码或项目页链接（仅核对 arXiv 摘要页，不代表未发布），无可对齐的官方代码流程。
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 实验与评测
 
@@ -94,6 +92,10 @@ flowchart TD
 1. 本页是入库级摘要，复现前请核对论文正文、附录与代码仓库。
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 

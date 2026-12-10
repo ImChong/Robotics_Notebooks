@@ -1,11 +1,18 @@
 ---
 type: entity
+project_id: from-agi-to-asi-2606-12683
 tags: [paper, agi, asi, scaling-laws, foundation-models, world-models, multi-agent, google-deepmind, survey, ai-safety]
 status: complete
-updated: 2026-11-20
-project_id: from-agi-to-asi-2606-12683
+updated: 2026-12-10
 arxiv: "2606.12683"
 venue: "arXiv preprint (DeepMind technical report)"
+summary: "DeepMind 技术报告 From AGI to ASI（arXiv:2606.12683）：刻画后 AGI 时代四条并行能力路径（scaling、范式演进、递归自改进、多智能体集体）与七类瓶颈；对机器人读者，价值在于把 VLA/世界模型/仿真数据飞轮与宏观算力、数据墙、抽象壁垒和具身概念发现放进同一预测框架。"
+original:
+  - ../../sources/papers/agi_to_asi_arxiv_2606_12683.md
+  - ../../sources/blogs/deepmind-institute-what-comes-after-agi-2026.md
+sources:
+  - ../../sources/papers/agi_to_asi_arxiv_2606_12683.md
+  - ../../sources/blogs/deepmind-institute-what-comes-after-agi-2026.md
 related:
   - ./paper-vgi-white-paper.md
   - ../concepts/embodied-scaling-laws.md
@@ -17,13 +24,6 @@ related:
   - ../methods/generative-world-models.md
   - ../methods/marl.md
   - ../queries/robot-learning-three-eras-narrative.md
-sources:
-  - ../../sources/papers/agi_to_asi_arxiv_2606_12683.md
-  - ../../sources/blogs/deepmind-institute-what-comes-after-agi-2026.md
-original:
-  - ../../sources/papers/agi_to_asi_arxiv_2606_12683.md
-  - ../../sources/blogs/deepmind-institute-what-comes-after-agi-2026.md
-summary: "DeepMind 技术报告 From AGI to ASI（arXiv:2606.12683）：刻画后 AGI 时代四条并行能力路径（scaling、范式演进、递归自改进、多智能体集体）与七类瓶颈；对机器人读者，价值在于把 VLA/世界模型/仿真数据飞轮与宏观算力、数据墙、抽象壁垒和具身概念发现放进同一预测框架。"
 ---
 
 # From AGI to ASI（DeepMind 技术报告）
@@ -54,33 +54,6 @@ summary: "DeepMind 技术报告 From AGI to ASI（arXiv:2606.12683）：刻画�
 - **数据墙 → 仿真与交互**：在文本预训练接近上限的叙事下，报告把 **高保真仿真、多智能体任务、RL 交互轨迹、test-time 蒸馏回训练集**（AlphaZero 式）列为对抗数据墙的主通道——与 [Sim2Real](../concepts/sim2real.md)、[具身数据飞轮](../concepts/data-flywheel.md) 同构。
 - **抽象壁垒与具身接地**：若模型主要吸收人类已有抽象（文本/符号），可能难以 **从原始传感流发现新物理概念**；报告认为突破或需 **具身交互验证**，并把 **物理实验延迟** 视为递归自改进的硬刹车——对「纯视频预训练能否通向可部署机器人」是高层风险提示。
 - **多智能体 ASI 路径**：集体智能、分工与市场式协调被单列为第四条路径，与 [MARL](../methods/marl.md)、多机 swarm 与世界模型中的 **多体 rollout** 研究可交叉阅读。
-
-## 2026-11 增量：What comes after AGI? 与 v3 复核
-
-- **材料关系：** 2026-11-19 的 [Tim Genewein 署名文章](../../sources/blogs/deepmind-institute-what-comes-after-agi-2026.md) 是对既有报告 *From AGI to ASI* 的公开解读，**不是第二篇论文**。本节点复用同一 arXiv 主身份（2026-11-10 v3）；不新建重复 `paper-*` 页面。
-- **认知工业化（Cognitive industrialization）：** 作者把单位预算计算性能（历史约 1.5×/年）、AI 硬件投入（约 2.5×/年）与算法效率（约 3×/年）复合，推演全球有效算力 **至少约 10×/年**。其「未来大量 Agent 副本与认知任务成本骤降」属于延续历史趋势的**条件情景**，不等于未来确定增长或 AGI/ASI 已实现。
-- **第四条路径的组织难题：** Agent 集群并行只能在任务可分解、通信/分工有效时产生净收益；作者要求测量 **multi-agent scaling laws**，并关注群体误导、串谋及评分漏洞。
-- **v3 对旧版摘要的实质纠正：** Table 4 有 **七类**瓶颈，除旧版六项外应补入 **Evaluation Problem（评测问题）**：可自动检查的反馈不足时，数据自训练、群体优化或 RSI 可能对测试集/评估器过拟合。论文不包含支持增长预言的机器人实证实验。
-- **声明边界：** DeepMind Institute 网页说明文章属于作者讨论观点，**不代表 Google 官方立场**；报告 §2 也明确不预测一般机器人进展。
-
-### 认知工业化与四路径耦合（作者框架，非已经实现的系统）
-
-```mermaid
-flowchart TB
-  H["硬件效率与投资"] --> EC["有效算力存量"]
-  A["算法效率"] --> EC
-  EC --> I["更低单位推理成本与更多 Agent 副本"]
-  I --> C["认知工业化假设"]
-  EC --> S["模型与数据 Scaling"]
-  I --> M["Agent 群体协调"]
-  S --> R["AI 辅助研发与 RSI 候选循环"]
-  M --> R
-  R -.->|"可能改进算法与数据"| A
-  V["稳健、可扩展的验证/评测"] --> R
-  W["数据墙 / 物理实验延迟 / 协调成本"] -.->|"约束"| R
-```
-
-**机器人阅读提醒：** 以上仅是原文路径的概念映射；真机动作成功率、复位时间、物理实验成本不能从认知算力增长系数直接推出。本文没有可运行的官方代码入口，故源码运行时序图 **不适用**。
 
 ## 流程总览：四条路径（可并行）
 
@@ -165,6 +138,37 @@ flowchart TB
 - **安全与证据边界：** 评测器不可让改进系统自行更改；设置独立隐藏集及真实物理约束，区分离线仿真、真实机器人实验、报告推演三种证据等级。
 - **代码可用性：** 原始研究没有发布可辨认的训练/推理程序或部署入口，因此**源码运行时序图不适用**；上表只是以仓库相关页面构建的实验计划，**不是已运行结果**。
 - **进一步对照：** [MARL](../methods/marl.md)、[Sim2Real](../concepts/sim2real.md)、[数据飞轮](../concepts/data-flywheel.md)、[具身评测路线](../../roadmap/depth-embodied-eval.md)。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 2026-11 增量：What comes after AGI? 与 v3 复核
+
+- **材料关系：** 2026-11-19 的 [Tim Genewein 署名文章](../../sources/blogs/deepmind-institute-what-comes-after-agi-2026.md) 是对既有报告 *From AGI to ASI* 的公开解读，**不是第二篇论文**。本节点复用同一 arXiv 主身份（2026-11-10 v3）；不新建重复 `paper-*` 页面。
+- **认知工业化（Cognitive industrialization）：** 作者把单位预算计算性能（历史约 1.5×/年）、AI 硬件投入（约 2.5×/年）与算法效率（约 3×/年）复合，推演全球有效算力 **至少约 10×/年**。其「未来大量 Agent 副本与认知任务成本骤降」属于延续历史趋势的**条件情景**，不等于未来确定增长或 AGI/ASI 已实现。
+- **第四条路径的组织难题：** Agent 集群并行只能在任务可分解、通信/分工有效时产生净收益；作者要求测量 **multi-agent scaling laws**，并关注群体误导、串谋及评分漏洞。
+- **v3 对旧版摘要的实质纠正：** Table 4 有 **七类**瓶颈，除旧版六项外应补入 **Evaluation Problem（评测问题）**：可自动检查的反馈不足时，数据自训练、群体优化或 RSI 可能对测试集/评估器过拟合。论文不包含支持增长预言的机器人实证实验。
+- **声明边界：** DeepMind Institute 网页说明文章属于作者讨论观点，**不代表 Google 官方立场**；报告 §2 也明确不预测一般机器人进展。
+
+### 认知工业化与四路径耦合（作者框架，非已经实现的系统）
+
+```mermaid
+flowchart TB
+  H["硬件效率与投资"] --> EC["有效算力存量"]
+  A["算法效率"] --> EC
+  EC --> I["更低单位推理成本与更多 Agent 副本"]
+  I --> C["认知工业化假设"]
+  EC --> S["模型与数据 Scaling"]
+  I --> M["Agent 群体协调"]
+  S --> R["AI 辅助研发与 RSI 候选循环"]
+  M --> R
+  R -.->|"可能改进算法与数据"| A
+  V["稳健、可扩展的验证/评测"] --> R
+  W["数据墙 / 物理实验延迟 / 协调成本"] -.->|"约束"| R
+```
+
+**机器人阅读提醒：** 以上仅是原文路径的概念映射；真机动作成功率、复位时间、物理实验成本不能从认知算力增长系数直接推出。本文没有可运行的官方代码入口，故源码运行时序图 **不适用**。
 
 ## 评测与研究议程
 

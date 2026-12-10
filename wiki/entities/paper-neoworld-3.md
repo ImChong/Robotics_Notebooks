@@ -1,16 +1,14 @@
 ---
 type: entity
 project_id: neoworld-3
-arxiv: "2610.27690"
-project: https://neoworldproject.github.io/Studio/
-code: https://github.com/NeoWorldProject/NeoWorldStudio
-code_scope: "Studio 与 NeoSDK 当前仅公开说明文档，未公开端到端实现。"
 tags: [paper, sjtu, world-model, simulation]
 status: complete
-updated: 2026-11-30
+updated: 2026-12-10
+arxiv: "2610.27690"
+project: "https://neoworldproject.github.io/Studio/"
+code: "https://github.com/NeoWorldProject/NeoWorldStudio"
 summary: "用分层场景程序树、并行 GPU 拟合和物理检查构建可编辑的场景；同节点补全 v2 实验、资产和开放边界。"
-original:
-  - ../../sources/papers/neoworld_3_arxiv_2610_27690.md
+original: ../../sources/papers/neoworld_3_arxiv_2610_27690.md
 sources:
   - ../../sources/papers/neoworld_3_arxiv_2610_27690.md
   - ../../sources/sites/neoworld-3.md
@@ -20,6 +18,7 @@ related:
   - ./dataset-neoworld-10k.md
   - ../tasks/bimanual-manipulation.md
   - ./paper-neoworld-pro.md
+code_scope: Studio 与 NeoSDK 当前仅公开说明文档，未公开端到端实现。
 ---
 
 # NeoWorld-3：从图像到代码定义的物理世界 | From Pixels to Code-Defined Physical Worlds
@@ -61,6 +60,10 @@ flowchart LR
 
 先验收单位、坐标轴、关节与原生程序输出，再看碰撞、关节组合和任务进度。静态稳定不保证接触力、质量分布或摩擦准确。Studio 与 NeoSDK 固定版本都是文档仓，无公开运行时可画；[NeoWorld-10K](./dataset-neoworld-10k.md) 另有资产发布。
 
+### 源码运行时序图
+
+**不适用**：官方入口 https://github.com/NeoWorldProject/NeoWorldStudio 经核查仅包含项目静态主页或占位说明，未提供可独立运行的训练/推理代码入口。
+
 ## 实验与评测
 
 v2 表 2 的 3DCodeBench 报告 Framed IoU 0.7310、闭合面积比例 99.1%；除执行率外，指标在成功执行资产上统计。表 3 选定 PartNet-Mobility 资产的关节类型准确率为 91.45%。表 5 的四项桌面真机任务各 10 布局，成功数为 21/40，两个基线 5/40 与 3/40；没有任务示教，但研究者事先上机打磨过程序，不代表首次上机泛化。
@@ -69,15 +72,15 @@ v2 表 2 的 3DCodeBench 报告 Framed IoU 0.7310、闭合面积比例 99.1%；�
 
 [NeoWorld-Pro](./paper-neoworld-pro.md) 是单图 Blender→URDF/USD 加两级物理修复的独立论文；这里采用多视角证据与分层程序树，并另设 MuJoCo 双臂迁移评测。不能拿 Pro 的仿真指标和本论文真机成功率直接对比。
 
-## 局限
-
-从被动图像难以识别隐藏质心、摩擦、关节极限及不可见结构；采样检查也不能证明全范围无穿模。原文的工作流和线上 [Studio](./neoworld-studio-web.md) 登录入口不等于可自部署训练栈。
-
 ## 结论
 
 - 编辑程序和调连续参数应在同一结构内进行。
 - 图像指标、网格闭合和真机任务成功要分别读。
 - 数据资产、在线工具和完整实现的开放程度不同。
+
+## 局限
+
+从被动图像难以识别隐藏质心、摩擦、关节极限及不可见结构；采样检查也不能证明全范围无穿模。原文的工作流和线上 [Studio](./neoworld-studio-web.md) 登录入口不等于可自部署训练栈。
 
 ## 关联页面
 

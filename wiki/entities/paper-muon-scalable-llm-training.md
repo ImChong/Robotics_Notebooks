@@ -1,27 +1,20 @@
 ---
 type: entity
-tags:
-  - paper
-  - optimization
-  - llm-training
-  - muon
-  - moonshot
-  - moe
+tags: [paper, optimization, llm-training, muon, moonshot, moe]
 status: complete
 updated: 2026-12-10
 arxiv: "2502.16982"
 venue: "arXiv preprint"
-code: https://github.com/MoonshotAI/Moonlight
+code: "https://github.com/MoonshotAI/Moonlight"
+summary: "Moonshot AI 证明 Muon 可扩展至 Billion-scale LLM：解耦 WD + per-parameter update scale 两技巧使大模型开箱可训；Moonlight 3B/16B MoE 相对 AdamW 约 2× 计算效率。"
+original: ../../sources/papers/muon_optimizer_primary_refs.md
+sources:
+  - ../../sources/papers/muon_optimizer_primary_refs.md
 related:
   - ../methods/muon.md
   - ../comparisons/deep-learning-optimizers.md
   - ../methods/adamw.md
   - ../concepts/transformer.md
-sources:
-  - ../../sources/papers/muon_optimizer_primary_refs.md
-original:
-  - ../../sources/papers/muon_optimizer_primary_refs.md
-summary: "Moonshot AI 证明 Muon 可扩展至 Billion-scale LLM：解耦 WD + per-parameter update scale 两技巧使大模型开箱可训；Moonlight 3B/16B MoE 相对 AdamW 约 2× 计算效率。"
 ---
 
 # Muon is Scalable for LLM Training（arXiv:2502.16982）
@@ -58,6 +51,15 @@ summary: "Moonshot AI 证明 Muon 可扩展至 Billion-scale LLM：解耦 WD + p
 | Scaling law | 计算最优训练下相对 AdamW **~2×** 效率 |
 | Moonlight | 3B / 16B MoE，5.7T tokens，Muon 训练 |
 | 开源 | 分布式 Muon 实现 + 模型 checkpoint |
+
+## 工程实践与对比
+
+- **落地范围：** 仅用于矩阵型 2D 隐藏层权重；Embedding、LayerNorm 缩放/偏置与 1D 参数仍应搭配 [AdamW](../methods/adamw.md) 混合使用。
+- **稳定性约束：** 大模型规模必须开启解耦 Weight Decay 与按参数形状调节的 per-parameter update scale，否则训练易发散。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 与 Muon 知识脉络的关系
 
@@ -98,15 +100,6 @@ flowchart TD
 - Moonlight 3B/16B MoE（5.7T tokens）刷新 Pareto 前沿。
 - 对照基线：AdamW + 同等数据与算力预算。
 
-## 工程实践与对比
-
-- **落地范围：** 仅用于矩阵型 2D 隐藏层权重；Embedding、LayerNorm 缩放/偏置与 1D 参数仍应搭配 [AdamW](../methods/adamw.md) 混合使用。
-- **稳定性约束：** 大模型规模必须开启解耦 Weight Decay 与按参数形状调节的 per-parameter update scale，否则训练易发散。
-
-## 局限与风险
-
-- 本文验证重点在 LLM 预训练（Moonlight 3B/16B MoE），面向策略微调与小批量强化学习的超参迁移仍需结合具体网络结构单独验证。
-
 ## 对比
 
 | 维度 | AdamW | Muon（本论文验证） |
@@ -124,6 +117,10 @@ flowchart TD
 - 适用边界：Muon 主要覆盖 2D 隐藏层参数，其余仍与 AdamW 混用，不是全参数替换方案。
 - 工程落地完整：分布式 Muon 实现（内存最优、通信高效）与预训练 / 指令微调 / 中间 checkpoint 一并开源，这是它影响力大于同期理论工作的直接原因。
 - 归属需要说清：算法首发是 Keller Jordan 的博客，本文是规模化验证，引用时不应把两者混为一谈。
+
+## 局限与风险
+
+- 本文验证重点在 LLM 预训练（Moonlight 3B/16B MoE），面向策略微调与小批量强化学习的超参迁移仍需结合具体网络结构单独验证。
 
 ## 关联页面
 

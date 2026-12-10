@@ -5,13 +5,13 @@ status: complete
 updated: 2026-12-10
 arxiv: "2505.17117"
 venue: "arXiv 2025"
+summary: "以信息瓶颈框架比较 40 多种 LLM embedding 与人类概念类别，研究表征压缩效率与细粒度语义保真之间的权衡；不是 JEPA 或机器人控制论文。"
+original: ../../sources/papers/from_tokens_to_thoughts_arxiv_2505_17117.md
+sources:
+  - ../../sources/papers/from_tokens_to_thoughts_arxiv_2505_17117.md
 related:
   - ./article-videodb-jepa-world-models.md
   - ./paper-semantic-tube-prediction.md
-sources:
-  - ../../sources/papers/from_tokens_to_thoughts_arxiv_2505_17117.md
-summary: "以信息瓶颈框架比较 40 多种 LLM embedding 与人类概念类别，研究表征压缩效率与细粒度语义保真之间的权衡；不是 JEPA 或机器人控制论文。"
-original: ../../sources/papers/from_tokens_to_thoughts_arxiv_2505_17117.md
 ---
 
 # From Tokens to Thoughts: How LLMs and Humans Trade Compression for Meaning
@@ -29,6 +29,24 @@ original: ../../sources/papers/from_tokens_to_thoughts_arxiv_2505_17117.md
 | LLM | Large Language Model | 大型语言模型 |
 | IB | Information Bottleneck | 用压缩输入信息同时保留任务相关信息的理论框架 |
 | AMI | Alignment with Human judgments | 论文中用于比较模型表示与人类概念判断的指标 |
+
+## 为什么重要
+
+- 为From Tokens to Thoughts: How LLMs and Humans Trade Compression for Meaning研究与工程实践提供明确的方法基线、系统边界与可复现参考。
+- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
+
+## 核心机制
+
+以信息瓶颈框架比较 40 多种 LLM embedding 与人类概念类别，研究表征压缩效率与细粒度语义保真之间的权衡；不是 JEPA 或机器人控制论文。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 问题与方法
 
@@ -57,23 +75,9 @@ flowchart TB
 | [Semantic Tube Prediction](./paper-semantic-tube-prediction.md) | 语言模型训练中的隐藏状态轨迹 | 提出 JEPA 式训练正则并报告数据效率；本文只诊断表征，不改训练 |
 | [VideoDB JEPA 长文](./article-videodb-jepa-world-models.md) | JEPA、世界模型与规划的综述 | 借用本文“过度压缩会丢细节”的观点作概念提醒，属于跨论文引申 |
 
-## 核心机制
-
-以信息瓶颈框架比较 40 多种 LLM embedding 与人类概念类别，研究表征压缩效率与细粒度语义保真之间的权衡；不是 JEPA 或机器人控制论文。
-
 ## 结论
 
 本文的价值在于提供一个**表征诊断视角**：LLM embedding 在粗粒度类别上与人类判断接近，但更偏向统计压缩、细粒度语义保真较弱。它可以作为评估 latent 表征“压缩是否过度”的参照，但不包含视觉、世界模型或机器人控制实验，不能直接当作机器人表征设计的实证依据。
-
-## 为什么重要
-
-- 为From Tokens to Thoughts: How LLMs and Humans Trade Compression for Meaning研究与工程实践提供明确的方法基线、系统边界与可复现参考。
-- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
-
-## 工程实践
-
-- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
-- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 局限与风险
 

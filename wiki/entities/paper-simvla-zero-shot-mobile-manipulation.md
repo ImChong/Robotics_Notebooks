@@ -3,25 +3,32 @@ type: entity
 project_id: simvla-zero-shot-mobile-manipulation
 tags: [paper, vla, sim-to-real, mobile-manipulation, synthetic-data, isaac-lab]
 status: complete
-updated: 2026-10-13
+updated: 2026-12-10
 arxiv: "2610.11248"
-project: https://kyounginbaik.github.io/simvla/
-code: https://github.com/kyounginbaik/SimVLA
-institutions: [yonsei, snu]
-related:
-  - ../methods/vla.md
-  - ../tasks/manipulation.md
-  - ../tasks/loco-manipulation.md
+project: "https://kyounginbaik.github.io/simvla/"
+code: "https://github.com/kyounginbaik/SimVLA"
+summary: "SimVLA 用程序化厨房仿真生成 200k 条移动操作轨迹，以 SimAction/SimVQA 预训练、SimDeploy 后训练学习无需真机示范的策略。论文报告跨场景平均任务进度 54.4%；官方代码开放仿真与数据工作流，但不含完整训练配方和 checkpoint。"
+original: ../../sources/papers/simvla_arxiv_2610_11248.md
 sources:
   - ../../sources/papers/simvla_arxiv_2610_11248.md
   - ../../sources/sites/simvla-project.md
   - ../../sources/repos/simvla.md
-summary: "SimVLA 用程序化厨房仿真生成 200k 条移动操作轨迹，以 SimAction/SimVQA 预训练、SimDeploy 后训练学习无需真机示范的策略。论文报告跨场景平均任务进度 54.4%；官方代码开放仿真与数据工作流，但不含完整训练配方和 checkpoint。"
+related:
+  - ../methods/vla.md
+  - ../tasks/manipulation.md
+  - ../tasks/loco-manipulation.md
+institutions:
+  - yonsei
+  - snu
 ---
 
 # SimVLA：从仿真到真实家庭的移动操作 VLA
 
 **SimVLA**（Zero-Shot Sim-to-Real VLA Learning for Mobile Manipulation）提出完全依靠仿真监督训练移动操作视觉-语言-动作策略，并直接部署到真实家庭环境。论文作者为 Kyoungin Baik（延世大学）和 Youngwoon Lee（首尔大学），2026-10-08 发布于 arXiv。
+
+## 一句话定义
+
+**SimVLA：从仿真到真实家庭的移动操作 VLA**：SimVLA 用程序化厨房仿真生成 200k 条移动操作轨迹，以 SimAction/SimVQA 预训练、SimDeploy 后训练学习无需真机示范的策略。论文报告跨场景平均任务进度 54.4%；官方代码开放仿真与数据工作流，但不含完整训练配方和 checkpoint。
 
 ## 英文缩写速查
 
@@ -33,6 +40,25 @@ summary: "SimVLA 用程序化厨房仿真生成 200k 条移动操作轨迹，以
 | SimDeploy | Simulated Deployment | 用仿真策略 rollout 形成后训练监督 |
 | OOD | Out of Distribution | 测试环境/视觉分布超出训练分布 |
 | EEF | End-Effector | 末端执行器 |
+
+## 为什么重要
+
+- **研究与工程定位：** SimVLA 用程序化厨房仿真生成 200k 条移动操作轨迹，以 SimAction/SimVQA 预训练、SimDeploy 后训练学习无需真机示范的策略。论文报告跨场景平均任务进度 54.4%；官方代码开放仿真与数据工作流，但不含完整训练配方和 checkpoint。
+- **知识网络作用：** 补充同类方法、系统边界与选型证据，支撑下游控制器或系统集成设计。
+
+## 核心机制
+
+SimVLA 用程序化厨房仿真生成 200k 条移动操作轨迹，以 SimAction/SimVQA 预训练、SimDeploy 后训练学习无需真机示范的策略。论文报告跨场景平均任务进度 54.4%；官方代码开放仿真与数据工作流，但不含完整训练配方和 checkpoint。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 方法流程
 
@@ -66,14 +92,6 @@ flowchart TD
 
 **论文方法与当前仓库可复现范围需区分：**仓库未提供完整训练 recipe、SimDeploy policy-training adapter 或训练 checkpoint。可复用其仿真、任务、数据生成和部分评测基础设施，但不能仅凭此仓库端到端复现论文学习结果。
 
-## 局限与解读
-
-- 研究集中于厨房及相邻环境中的刚性物体操作，不能外推为广泛家庭任务已解决。
-- 真机 embodiment 有限，技能 API 由人工定义；这不等同于自动学会任意底层控制接口。
-- 论文没有系统分离不同 domain randomization 因素的独立贡献。
-- 54.4% 是特定测试设置的平均任务进度，不是普遍成功率；与真机示范基线的场景分布也需一并考虑。
-- 上游项目与仓库持续更新，运行方式、资产与数据版本以官方页面为准。
-
 ## 与其他工作对比
 
 | 工作 | 关联与区别 |
@@ -94,25 +112,13 @@ flowchart TD
 4. **54.4% 是任务进度而非成功率：** 跨论文比较时需对齐指标口径。
 5. **复现边界清晰：** 仓库可复用仿真与数据生成管线，但缺训练配方与 checkpoint，无法端到端复现论文数值。
 
-## 源码运行时序图
+## 局限与解读
 
-下图表示官方仓库可见的仿真/数据操作路径；未把论文中未发布的学习步骤写成可执行命令。
-
-```mermaid
-sequenceDiagram
-  participant U as 用户 / 数据构建者
-  participant C as SimVLA CLI 与任务定义
-  participant S as Scene Synthesizer / Isaac Lab
-  participant P as 技能 API 与 cuRobo
-  participant D as 轨迹、状态与数据导出
-  U->>C: 配置场景与任务
-  C->>S: 生成场景、对象与机器人
-  C->>P: 组合技能并规划运动
-  P->>S: 执行仿真任务
-  S-->>D: 记录观测、动作和特权状态
-  D-->>U: 回放验证并导出数据
-  Note over U,D: 完整训练 recipe 与 checkpoint 未随仓库发布
-```
+- 研究集中于厨房及相邻环境中的刚性物体操作，不能外推为广泛家庭任务已解决。
+- 真机 embodiment 有限，技能 API 由人工定义；这不等同于自动学会任意底层控制接口。
+- 论文没有系统分离不同 domain randomization 因素的独立贡献。
+- 54.4% 是特定测试设置的平均任务进度，不是普遍成功率；与真机示范基线的场景分布也需一并考虑。
+- 上游项目与仓库持续更新，运行方式、资产与数据版本以官方页面为准。
 
 ## 关联导航
 
@@ -123,9 +129,17 @@ sequenceDiagram
 - [项目主页归档](../../sources/sites/simvla-project.md)
 - [代码仓库归档](../../sources/repos/simvla.md)
 
-
 ## 参考来源
 
 - [arXiv 论文（2610.11248）](https://arxiv.org/abs/2610.11248) — 摘要、方法、评测与局限。
 - [官方项目主页](https://kyounginbaik.github.io/simvla/) — 场景、任务、真机演示与数据入口。
 - [官方 GitHub 仓库](https://github.com/kyounginbaik/SimVLA) — 安装、仿真与数据工作流及复现边界。
+- [simvla_arxiv_2610_11248](../../sources/papers/simvla_arxiv_2610_11248.md)
+- [simvla-project](../../sources/sites/simvla-project.md)
+- [simvla](../../sources/repos/simvla.md)
+
+## 继续阅读
+
+- [vla](../methods/vla.md)
+- [manipulation](../tasks/manipulation.md)
+- [loco-manipulation](../tasks/loco-manipulation.md)

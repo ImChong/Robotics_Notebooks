@@ -1,20 +1,15 @@
 ---
 type: entity
 project_id: exrl-execution-length-control
-tags:
-  - paper
-  - rl
-  - action-chunking
-  - vla
-  - sample-efficiency
-  - uestc
-  - tongji
-  - polyu
+tags: [paper, rl, action-chunking, vla, sample-efficiency, uestc, tongji, polyu]
 status: complete
-updated: 2026-11-11
+updated: 2026-12-10
 arxiv: "2611.13482"
-code: https://github.com/Frankluox/ExRL
+code: "https://github.com/Frankluox/ExRL"
+summary: "ExRL（arXiv:2611.13482）：冻结长动作块基础策略，只用离策略 RL 学每个预测块执行前 k 步再重规划，把在线适配压成一维离散决策；Robomimic/Adroit/LIBERO 与 Piper+π0.5 真机验证，受基础策略能力约束。"
 original: ../../sources/papers/exrl_arxiv_2611_13482.md
+sources:
+  - ../../sources/papers/exrl_arxiv_2611_13482.md
 related:
   - ../methods/action-chunking.md
   - ../methods/reinforcement-learning.md
@@ -30,9 +25,6 @@ related:
   - ./paper-real-time-chunking.md
   - ./paper-revisiting-open-loop-action-chunking.md
   - ./paper-why-action-chunking-improves-bc.md
-sources:
-  - ../../sources/papers/exrl_arxiv_2611_13482.md
-summary: "ExRL（arXiv:2611.13482）：冻结长动作块基础策略，只用离策略 RL 学每个预测块执行前 k 步再重规划，把在线适配压成一维离散决策；Robomimic/Adroit/LIBERO 与 Piper+π0.5 真机验证，受基础策略能力约束。"
 ---
 
 # ExRL：用执行长度控制适配长动作块策略（arXiv:2611.13482）
@@ -103,6 +95,23 @@ flowchart LR
 - **真机（V-D、附录 G）：** AgileX Piper 机械臂，20 Hz，每个任务单独微调一个 π0.5（H=50），ExRL-Q 冻结基础策略并取十个评论家均值。叠方块只用 13 条示范微调基础策略，叠衣服 50 条，插接 128 条，零件整理 21 条（表 VII）。操作员只标记任务或阶段完成。
 - **真机奖励的一个坑（附录 G）：** 早期插接/整理实验里适配器偏爱短执行，频繁调用大模型拖慢 rollout，原奖励又没罚推理停顿；之后叠方块与叠衣服改用含物理时间的奖励与折扣 γ^{Δ/0.05}。
 - **复现入口：** 仓库 README 列出 Robomimic、Adroit、LIBERO、真机四套指南，首次实验建议从 DP 的 Robomimic Can 开始。只静态读了 README，未运行。
+
+### 源码运行时序图
+
+官方仓库 `Frankluox/ExRL` 提供模型推理/评测/部署入口 `exrl/runners/dp_demo/evaluation_env.py`、`exrl/runners/dp_demo/train.py` 与 `exrl/runners/act_pretrain/policy_loader.py`（代码检出 `ACTTaskPreset, _CfgNode, _AlgoConfig`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as exrl/runners/dp_demo/evaluation_env.py
+    participant SRV as exrl/runners/dp_demo/train.py
+    participant MOD as exrl/runners/act_pretrain/policy_loader.py
+    participant ROB as exrl
+    CLI->>SRV: Start policy runner via make_env
+    ROB->>SRV: Send multi-view image, state, and task instruction
+    SRV->>MOD: Forward world/action model ACTTaskPreset
+    MOD-->>ROB: Return denoised / decoded action chunk for closed-loop step
+```
 
 ## 实验结果：主要数字（均出自论文，设置见上节「工程实践」）
 

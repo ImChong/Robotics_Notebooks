@@ -1,12 +1,17 @@
 ---
-
 type: entity
 tags: [paper, motion-cerebellum-survey, humanoid, motion-control, fall-recovery, reinforcement-learning, unitree]
 status: complete
+updated: 2026-12-10
 arxiv: "2606.12814"
-updated: 2026-10-06
-venue: arXiv:2606.12814
+venue: "arXiv:2606.12814"
 summary: "Stubborn（SUSTech ACT Lab）用单一 RL 策略统一鲁棒全身运动跟踪与跌倒恢复：yaw-aligned 跟踪表征、Bernoulli 概率终止（PT）与跟踪误差驱动自适应采样（AdpS），在 LAFAN1 全库与 Unitree G1 真机上验证。"
+original: ../../sources/papers/motion_cerebellum_survey_34_stubborn.md
+sources:
+  - ../../sources/papers/stubborn_arxiv_2606_12814.md
+  - ../../sources/papers/motion_cerebellum_survey_34_stubborn.md
+  - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md
+  - ../../sources/papers/motion_cerebellum_64_catalog.md
 related:
   - ../overview/humanoid-motion-cerebellum-technology-map.md
   - ../overview/motion-cerebellum-category-04-wbt-base.md
@@ -19,16 +24,15 @@ related:
   - ../entities/unitree-g1.md
   - ../methods/reinforcement-learning.md
   - ../concepts/whole-body-control.md
-sources:
-  - ../../sources/papers/stubborn_arxiv_2606_12814.md
-  - ../../sources/papers/motion_cerebellum_survey_34_stubborn.md
-  - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md
-  - ../../sources/papers/motion_cerebellum_64_catalog.md
 ---
 
 # Stubborn
 
 **Stubborn**（*A Streamlined and Unified Reinforcement Learning Framework for Robust Motion Tracking and Fall Recovery for Humanoids*，[arXiv:2606.12814](https://arxiv.org/abs/2606.12814)）是 **南方科技大学 ACT Lab**（Xiao Ren、Yuhui Yang 等）提出的 **人形全身运动跟踪 + 跌倒恢复** 统一 RL 框架：用 **单一策略、单阶段训练** 替代常见的 **多阶段跟踪/恢复拆分** 与 **硬 episode 终止**，在 **完整 LAFAN1** 与 **29-DoF Unitree G1** 真机上验证跟踪精度、抗扰与倒地恢复。项目页：[aislab-sustech.github.io/Stubborn](https://aislab-sustech.github.io/Stubborn/)。
+
+## 一句话定义
+
+**Stubborn**：Stubborn（SUSTech ACT Lab）用单一 RL 策略统一鲁棒全身运动跟踪与跌倒恢复：yaw-aligned 跟踪表征、Bernoulli 概率终止（PT）与跟踪误差驱动自适应采样（AdpS），在 LAFAN1 全库与 Unitree G1 真机上验证。
 
 ## 英文缩写速查
 
@@ -85,6 +89,12 @@ flowchart TB
   end
 ```
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验与评测（摘要）
 
 | 维度 | 设置 | 主要结论 |
@@ -104,6 +114,10 @@ flowchart TB
 - 适用边界是「跟踪被打断后在线恢复并回到参考」；面向多姿态站起的专用栈如 [HoST](./paper-host-humanoid-standingup.md) 在极限倒地场景仍更激进，Stubborn 不替代它们。
 - 工程侧具备可部署形态（非对称 Actor-Critic、策略仅用本体感知、29-DoF [Unitree G1](./unitree-g1.md) 闭环），但代码尚未公开，复现须以 arXiv 附录表格为准。
 
+## 与其他工作对比
+
+- 与 [humanoid-motion-cerebellum-technology-map](../overview/humanoid-motion-cerebellum-technology-map.md)、[motion-cerebellum-category-04-wbt-base](../overview/motion-cerebellum-category-04-wbt-base.md)、[any2track](../methods/any2track.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
 ## 常见误区或局限
 
 - **不是「无恢复奖励」的魔法：** PT 提供探索窗口，但跟踪奖励与稳定性项仍主导学习；论文强调 **无需额外 recovery-specific reward 设计**，并非完全无奖励塑形。
@@ -111,7 +125,7 @@ flowchart TB
 - **代码尚未公开：** 项目页标注 Code Coming Soon；复现细节以 arXiv 附录表格为准。
 - **未来工作（作者自述）：** 严重跌倒后恢复的 **敏捷性与平滑性**、更复杂地形与更高动态行为。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类 hub：[运动小脑 D 组 · 全身跟踪基座](../overview/motion-cerebellum-category-04-wbt-base.md)
 - 鲁棒跟踪姊妹篇：[RGMT](./paper-hrl-stack-14-robust-and-generalized-humanoid-moti.md)、[Any2Track](../methods/any2track.md)
@@ -119,16 +133,16 @@ flowchart TB
 - 规模化跟踪基线：[HoloMotion](./holomotion.md)、[BeyondMimic](../methods/beyondmimic.md)
 - 数据与平台：[LaFAN1](./lafan1-dataset.md)、[Unitree G1](./unitree-g1.md)
 
-## 推荐继续阅读
-
-- [Stubborn 项目页](https://aislab-sustech.github.io/Stubborn/)
-- [arXiv:2606.12814](https://arxiv.org/abs/2606.12814)
-- [具身智能研究室 · 运动小脑 64 篇（微信公众号）](https://mp.weixin.qq.com/s/Kx9myecE1Z0eGqOapoqQnA)
-- [Any2Track — Track any motions under any disturbances](https://arxiv.org/abs/2509.13833)
-
 ## 参考来源
 
 - [stubborn_arxiv_2606_12814.md](../../sources/papers/stubborn_arxiv_2606_12814.md) — arXiv 深读策展
 - [motion_cerebellum_survey_34_stubborn.md](../../sources/papers/motion_cerebellum_survey_34_stubborn.md) — 运动小脑 34/64 索引
 - [motion_cerebellum_64_catalog.md](../../sources/papers/motion_cerebellum_64_catalog.md) — 64 篇总表
 - [wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md](../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md) — 微信公众号编译导读
+
+## 推荐继续阅读
+
+- [Stubborn 项目页](https://aislab-sustech.github.io/Stubborn/)
+- [arXiv:2606.12814](https://arxiv.org/abs/2606.12814)
+- [具身智能研究室 · 运动小脑 64 篇（微信公众号）](https://mp.weixin.qq.com/s/Kx9myecE1Z0eGqOapoqQnA)
+- [Any2Track — Track any motions under any disturbances](https://arxiv.org/abs/2509.13833)

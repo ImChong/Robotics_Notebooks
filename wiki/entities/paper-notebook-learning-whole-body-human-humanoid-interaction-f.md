@@ -4,14 +4,14 @@ tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
 status: complete
 updated: 2026-12-10
 arxiv: "2601.09518"
+summary: "让人形机器人与人发生物理交互是关键前沿，但人-人形交互（HHoI）数据极度稀缺。借用海量人-人交互（HHI）数据是可扩展替代，但作者发现：标准重定向会破坏交互中最关键的「接触」。为此提出 PAIR（Physics-Aware Interaction Retargeting）——一个以接触为中心的两阶段管线，跨形态差异保住接触语义，生成物理一致的 HHoI 数据。但高质量数据又暴露第二个失败：常规模仿学习只照搬轨迹、缺乏交互理解。于是再提出 D-STAR（Decoupled Spatio-Temporal Action Reasoner）——一个分层策略，把「何时动」与「何处动」解耦：相位注意力（Phase Attention）管时间、多尺度空间模块管空间，二者由扩散头融合，产出同步的全身行为而非简单模仿。解耦让模型学到鲁棒的时间相位而不被空间噪声干扰，带来响应式、同步的协作。仿真中显著优于基线，构成「从 HHI 数据学复杂全身交互」的完整有效流水线。"
+original: ../../sources/papers/humanoid_pnb_learning-whole-body-human-humanoid-interaction-f.md
+sources:
+  - ../../sources/papers/humanoid_pnb_learning-whole-body-human-humanoid-interaction-f.md
 related:
   - ../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md
   - ../overview/humanoid-paper-notebooks-index.md
   - paper-codance.md
-sources:
-  - ../../sources/papers/humanoid_pnb_learning-whole-body-human-humanoid-interaction-f.md
-summary: "让人形机器人与人发生物理交互是关键前沿，但人-人形交互（HHoI）数据极度稀缺。借用海量人-人交互（HHI）数据是可扩展替代，但作者发现：标准重定向会破坏交互中最关键的「接触」。为此提出 PAIR（Physics-Aware Interaction Retargeting）——一个以接触为中心的两阶段管线，跨形态差异保住接触语义，生成物理一致的 HHoI 数据。但高质量数据又暴露第二个失败：常规模仿学习只照搬轨迹、缺乏交互理解。于是再提出 D-STAR（Decoupled Spatio-Temporal Action Reasoner）——一个分层策略，把「何时动」与「何处动」解耦：相位注意力（Phase Attention）管时间、多尺度空间模块管空间，二者由扩散头融合，产出同步的全身行为而非简单模仿。解耦让模型学到鲁棒的时间相位而不被空间噪声干扰，带来响应式、同步的协作。仿真中显著优于基线，构成「从 HHI 数据学复杂全身交互」的完整有效流水线。"
-original: ../../sources/papers/humanoid_pnb_learning-whole-body-human-humanoid-interaction-f.md
 ---
 
 # Learning Whole-Body Human-Humanoid Interaction from Human-Human Demonstrations
@@ -62,12 +62,6 @@ flowchart TD
 
 图依据：论文 §3 / Fig.3（PAIR 两阶段）、§4 / Fig.4（D-STAR）；E→F 的数据流来自论文“用重定向数据训练策略”的整体叙述。
 
-## 解决什么问题
-
-要学会**人-人形全身物理交互**，面临两道坎：
-
-- **数据稀缺**：高质量 **HHoI**（人-人形交互）数据很少；想借**HHI**（人-人）数据，但**标准重定向会破坏接触**——而接触正是交互的本质； - **模仿不等于理解**：即便有了好数据，常规模仿学习只**模仿轨迹**，缺乏「何时该动、动哪里」的交互理解，难以产生**同步协作**。
-
 ## 核心机制
 
 1. **指出并解决「重定向破坏接触」**：PAIR 以接触为中心跨形态保语义，造出物理一致 HHoI 数据；
@@ -76,6 +70,21 @@ flowchart TD
 4. **完整流水线**：从 HHI 数据到复杂全身交互策略，仿真显著优于基线。
 
 方法拆解（深读笔记小节）：PAIR：以接触为中心的两阶段交互重定向；D-STAR：解耦「何时」与「何处」；评测；🧭 整体流程（mermaid）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+要学会**人-人形全身物理交互**，面临两道坎：
+
+- **数据稀缺**：高质量 **HHoI**（人-人形交互）数据很少；想借**HHI**（人-人）数据，但**标准重定向会破坏接触**——而接触正是交互的本质； - **模仿不等于理解**：即便有了好数据，常规模仿学习只**模仿轨迹**，缺乏「何时该动、动哪里」的交互理解，难以产生**同步协作**。
 
 ## 核心信息
 
@@ -102,10 +111,9 @@ flowchart TD
 - 适用边界与风险：本页只报告仿真中显著优于基线，未涉及真机，把结论外推到实机人-人形物理交互需谨慎。
 - 与本页提到的 SUGAR / EgoHumanoid「借人类数据」同源，也与 LessMimic、HumanX 的交互方向呼应；差别在于本页把接触保真当成第一性问题。
 
-## 工程实践
+## 与其他工作对比
 
-- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
-- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+- 与 [paper-notebook-category-04-loco-manipulation-and-wbc](../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md)、[paper-codance](paper-codance.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
 
 ## 局限与风险
 
@@ -117,7 +125,7 @@ flowchart TD
 - [模仿学习](../methods/imitation-learning.md) — 延伸阅读，了解从示范或参考动作学习。
 - [动作重定向](../methods/motion-retargeting-gmr.md) — 延伸阅读，对照跨本体运动映射问题。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-04-loco-manipulation-and-wbc](../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

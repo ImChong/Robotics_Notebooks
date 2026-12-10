@@ -1,14 +1,16 @@
 ---
 type: entity
-title: "MultiMediate '26：跨领域、年龄与文化的投入度估计挑战"
 project_id: multimediate-26-engagement-estimation
-arxiv: "2611.09913"
-code: https://github.com/hcmlab/MultiMediate_26
-project: https://multimediate-challenge.org/Dataset/
 tags: [paper, benchmark, human-robot-interaction, dataset, social-interaction]
 status: complete
-updated: 2026-11-10
+updated: 2026-12-10
+arxiv: "2611.09913"
+project: "https://multimediate-challenge.org/Dataset/"
+code: "https://github.com/hcmlab/MultiMediate_26"
 summary: "MultiMediate '26 挑战赛概述（ACM MM '26）：在成人对话连续投入度之外，加入 PInSoRo 儿童-儿童与儿童-机器人自由游戏的类别投入度（任务/社交），以 CCC 与 Cohen's kappa 加权成总分，基线 Global 0.36、冠军 0.65。"
+original: ../../sources/papers/multimediate-26-engagement-estimation_arxiv_2611_09913.md
+sources:
+  - ../../sources/papers/multimediate-26-engagement-estimation_arxiv_2611_09913.md
 related:
   - ../entities/paper-dynamic-multimodal-hri-dataset-u1.md
   - ../entities/paper-sa-2606-03694-face-versus-body-tracking-for-human-robot-intera.md
@@ -16,11 +18,9 @@ related:
   - ../concepts/out-of-distribution-generalization.md
   - ../concepts/multimodality-basics.md
   - ../overview/hub-embodied-eval-benchmark.md
-original:
-  - ../../sources/papers/multimediate-26-engagement-estimation_arxiv_2611_09913.md
-sources:
-  - ../../sources/papers/multimediate-26-engagement-estimation_arxiv_2611_09913.md
+title: MultiMediate '26：跨领域、年龄与文化的投入度估计挑战
 ---
+
 # MultiMediate '26：跨领域、年龄与文化的投入度估计挑战
 
 *Engagement Estimation in Human-Robot and Human-Human Interactions across Domain, Age and Culture: The MultiMediate '26 Challenge*（[arXiv:2611.09913](https://arxiv.org/abs/2611.09913)，Funk 等，奥格斯堡大学 / INRIA / JAIST / 斯图加特大学 / 马普智能系统所，ACM MM '26）。
@@ -77,6 +77,30 @@ flowchart LR
 - PInSoRo：CC 为 20/7/6、CR 为 12/5/6（训练/验证/测试场数），均为英语，平均约 39 分钟。任务投入 4 类，社交投入 5 类（取自 Parten 游戏阶段）。验证/测试集每场至少 2 名标注者，测试只评估标注者全部一致的帧。
 - **重定向就绪度：** 不适用——这是人-人 / 儿童-机器人互动的投入度标注（连续值或类别），不含机器人动作轨迹，不能直接作为机器人策略的动作数据；训练输入形式为组织者用 DISCOVER 提取的音频、视觉、文本特征（PInSoRo 不发视频与转写）。
 
+## 工程实践
+
+- **取数：** 数据集与特征在挑战网站提供；PInSoRo 因隐私只发特征，不发视频与转写（§2.2、§3）。提交走 EvalAI，每队最多 20 次（§2）。
+- **训练政策：** 可任意组合训练（单个多头模型、多个模型、域适应），可用外部开源语料，需公开方法（§2）。
+- **基线复现：** 基线代码与特征提取代码在 [hcmlab/MultiMediate_26](https://github.com/hcmlab/MultiMediate_26)；本次只静态读了 README 前部，其基线结果表与论文表 2、3 数值一致，未运行代码。
+- **笔者建议（推测）：** 若做机器人上的投入度感知，应分开报告连续与类别指标，不要只看 Global；CR 子集上音频文本信号弱，需要视觉或交互上下文特征。
+
+### 源码运行时序图
+
+官方仓库 `hcmlab/MultiMediate_26` 提供基准运行与评测脚本 `baseline/2_RetrainNN_full.py`、`baseline/1_TrainingNN_tuner.py` 与 `baseline/2.1_RetrainResultExtraction.py`（检出入口符号 `MyTuner, MultimediateHyperModelBase, parse_args`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as baseline/2_RetrainNN_full.py
+    participant HARN as baseline/1_TrainingNN_tuner.py
+    participant AGT as baseline/2.1_RetrainResultExtraction.py
+    participant MET as numpy
+    RUN->>HARN: Load benchmark manifest and task suite via parse_args
+    HARN->>AGT: Dispatch task observation and query MyTuner
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
+
 ## 基线实验与评测（§3–§5.1，表 2–4）
 
 | 项 | 论文数值 |
@@ -116,13 +140,6 @@ flowchart LR
 | [动态多模态 HRI 数据集 U1](./paper-dynamic-multimodal-hri-dataset-u1.md) | Unitree U1 导览实验协议，生理 + 行为 + 自报告，数据尚未发布 | 本挑战已有公开特征与 EvalAI 排行；U1 侧重生理信号与任务复杂度 |
 | [人机交互中脸部与身体追踪对比](./paper-sa-2606-03694-face-versus-body-tracking-for-human-robot-intera.md) | 第一人称数据集 + 跟踪管线，减少身份切换 | 解决「跟踪谁」，本挑战解决「对方投入程度」 |
 | [Social Humanoid](./paper-social-humanoid.md) | 感知 → 运动表示 → 扩散响应 → G1 全身跟踪 | 有机器人动作闭环；本挑战只做估计，不接决策 |
-
-## 工程实践
-
-- **取数：** 数据集与特征在挑战网站提供；PInSoRo 因隐私只发特征，不发视频与转写（§2.2、§3）。提交走 EvalAI，每队最多 20 次（§2）。
-- **训练政策：** 可任意组合训练（单个多头模型、多个模型、域适应），可用外部开源语料，需公开方法（§2）。
-- **基线复现：** 基线代码与特征提取代码在 [hcmlab/MultiMediate_26](https://github.com/hcmlab/MultiMediate_26)；本次只静态读了 README 前部，其基线结果表与论文表 2、3 数值一致，未运行代码。
-- **笔者建议（推测）：** 若做机器人上的投入度感知，应分开报告连续与类别指标，不要只看 Global；CR 子集上音频文本信号弱，需要视觉或交互上下文特征。
 
 ## 局限
 

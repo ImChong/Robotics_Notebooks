@@ -15,10 +15,16 @@ tags:
   - pku
   - futian-laboratory
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2607.20061"
 venue: "2026 · arXiv"
-code: https://github.com/MedlarTea/referTrack
+code: "https://github.com/MedlarTea/referTrack"
+summary: "ReferTrack（arXiv:2607.20061，南科大 RCV + 腾讯 Robotics X + 北大 + 福田实验室）：单目前向 EVT 的 referring-then-tracking VLA——Refer-CoT 从索引检测框选目标，TVBI 注入历史框几何，与 Refer-QA 共训；EVT-Bench 单视角 STT/DT/AT SR 89.4/73.3/74.1；Go2/G1 真机定性；代码仓占位待发布。"
+original: ../../sources/papers/refertrack_arxiv_2607_20061.md
+sources:
+  - ../../sources/papers/refertrack_arxiv_2607_20061.md
+  - ../../sources/sites/medlartea-refertrack.md
+  - ../../sources/repos/refertrack.md
 related:
   - ../tasks/vision-language-navigation.md
   - ./qwen-robot-nav.md
@@ -26,11 +32,6 @@ related:
   - ./paper-notebook-navila-legged-robot-vision-language-action-model.md
   - ./paper-da-nav.md
   - ./paper-travexplorer.md
-sources:
-  - ../../sources/papers/refertrack_arxiv_2607_20061.md
-  - ../../sources/sites/medlartea-refertrack.md
-  - ../../sources/repos/refertrack.md
-summary: "ReferTrack（arXiv:2607.20061，南科大 RCV + 腾讯 Robotics X + 北大 + 福田实验室）：单目前向 EVT 的 referring-then-tracking VLA——Refer-CoT 从索引检测框选目标，TVBI 注入历史框几何，与 Refer-QA 共训；EVT-Bench 单视角 STT/DT/AT SR 89.4/73.3/74.1；Go2/G1 真机定性；代码仓占位待发布。"
 ---
 
 # ReferTrack（Referring Then Tracking · arXiv:2607.20061）
@@ -59,18 +60,6 @@ summary: "ReferTrack（arXiv:2607.20061，南科大 RCV + 腾讯 Robotics X + �
 - **把 EVT 识别瓶颈对齐到 VLM 擅长的 grounding 接口：** TrackVLA++ 等在抽象空间 latent / 极坐标上做 CoT，难监督且与检测框弱对齐；ReferTrack 把「跟谁」收成对索引框的多选题（含 `<NO_EXIST>`）。
 - **单相机也能打识别密集切分：** 4B 骨干、仅 SFT，在 DT/AT 上相对单视角 TrackVLA++ 大幅抬升，甚至匹敌或超过若干多相机报告结果——提示**显式图像空间 referring 可补偿有限 FoV**，不必先堆相机或上 RL。
 - **工程读点清晰：** 检测用现成 YOLO11+ByteTrack；训练接口与 Refer-QA 共享目录格式，可用 ReID 合成数据补 grounding；真机环是云端 WebSocket + 单前视 RealSense。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 南方科技大学（RCV Laboratory）；腾讯 Robotics X；北京大学；福田实验室 |
-| **骨干** | Qwen3-4B；视觉 SigLIP + DINOv2；ActionHead 解 egocentric 航点 \((x,y,\theta)\) |
-| **检测目录** | YOLO11 + ByteTrack；top-\(K\) 按框面积；固定虚拟槽 `<NO_EXIST>` |
-| **数据** | EVT-Bench / Habitat 3.0 专家轨迹 **1.3M** + SYNTH-PEDES 合成 Refer-QA **1.3M**（1:1） |
-| **训练** | 两阶段 SFT；\(\mathcal{L}=\alpha\mathcal{L}_{\text{traj}}+\mathcal{L}_{\text{refer}}+\mathcal{L}_{\text{text}}\)，\(\alpha=10\) |
-| **真机** | Unitree Go2 / G1；Intel RealSense D455；云端推理约 **10.6 Hz** |
-| **开源** | **宣称将开源 / 占位仓**（截至 2026-08-12：无训练/评测/权重；见 [`sources/repos/refertrack.md`](../../sources/repos/refertrack.md)） |
 
 ## 核心原理
 
@@ -105,29 +94,6 @@ flowchart TB
   LLM1 --> Q
 ```
 
-## 源码运行时序图
-
-**不适用（截至 2026-08-12）。** 官方仓 [MedlarTea/referTrack](https://github.com/MedlarTea/referTrack) 仅有 README、`assets/` 与 `method.pdf`；README TODO 未勾选 checkpoint/评测、数据集、训练代码与 data engine，**无可辨识可运行入口**。核查明细见 [`sources/repos/refertrack.md`](../../sources/repos/refertrack.md)。代码发布后应补本节并与实际脚本路径对齐。
-
-下图仅按**论文部署描述**还原云端推理环，节点为论文模块名而非仓库路径，**不可当作复现入口**：
-
-```mermaid
-sequenceDiagram
-  autonumber
-  participant Robot as Go2 / G1<br/>RealSense D455
-  participant WS as 云端 WebSocket 服务
-  participant Det as YOLO11 + ByteTrack
-  participant Pol as ReferTrack 策略<br/>Qwen3-4B
-  Robot->>WS: JPEG 前视帧 + 语言指令
-  WS->>Det: 解码当前帧
-  Det-->>WS: 索引 bbox 目录
-  WS->>Pol: 目录 + 视觉历史 + TVBI 队列
-  Pol->>Pol: Refer-CoT → 航点
-  Pol-->>WS: 轨迹 + 选定目标槽
-  WS-->>Robot: 最新 pending 帧的控制结果
-  Note over WS: 推理中丢弃过期请求，避免网络抖动下发陈旧命令
-```
-
 ## 工程实践
 
 | 项 | 建议 |
@@ -139,6 +105,18 @@ sequenceDiagram
 | 损失权重 | 轨迹 MSE 权重 \(\alpha=10\)，避免 referring CE 淹没控制监督 |
 | 部署 | 论文：策略跑远程 GPU；机器人只推流 RGB；环路约 **10.6 Hz**；服务端只保留最新 pending 帧 |
 | 复现预期 | **当前无可运行开源实现**；论文写基于 OpenTrackVLA 改造——待官方 release 前勿按「已开源」选型 |
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 南方科技大学（RCV Laboratory）；腾讯 Robotics X；北京大学；福田实验室 |
+| **骨干** | Qwen3-4B；视觉 SigLIP + DINOv2；ActionHead 解 egocentric 航点 \((x,y,\theta)\) |
+| **检测目录** | YOLO11 + ByteTrack；top-\(K\) 按框面积；固定虚拟槽 `<NO_EXIST>` |
+| **数据** | EVT-Bench / Habitat 3.0 专家轨迹 **1.3M** + SYNTH-PEDES 合成 Refer-QA **1.3M**（1:1） |
+| **训练** | 两阶段 SFT；\(\mathcal{L}=\alpha\mathcal{L}_{\text{traj}}+\mathcal{L}_{\text{refer}}+\mathcal{L}_{\text{text}}\)，\(\alpha=10\) |
+| **真机** | Unitree Go2 / G1；Intel RealSense D455；云端推理约 **10.6 Hz** |
+| **开源** | **宣称将开源 / 占位仓**（截至 2026-08-12：无训练/评测/权重；见 [`sources/repos/refertrack.md`](../../sources/repos/refertrack.md)） |
 
 ## 实验与评测
 

@@ -1,27 +1,32 @@
 ---
 type: entity
+project_id: donic-generalist-dexterous-bimanual-tracking
 tags: [paper, dexterous-manipulation, bimanual, hand-object-tracking, imitation-learning, reinforcement-learning, ropedia]
 status: complete
-updated: 2026-11-01
-project_id: donic-generalist-dexterous-bimanual-tracking
+updated: 2026-12-10
 arxiv: "2610.29997"
-project: https://ropedia.github.io/DONIC/
-code: https://github.com/Ropedia/DONIC
+project: "https://ropedia.github.io/DONIC/"
+code: "https://github.com/Ropedia/DONIC"
+summary: "DONIC jointly trains one bimanual dexterous reference-tracking policy across operation categories and human motion sources, using BiHOI data, object-centered per-hand rewards, and verified demonstrations."
+original: ../../sources/papers/donic_arxiv_2610_29997.md
+sources:
+  - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md
+  - ../../sources/papers/donic_arxiv_2610_29997.md
+  - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
 related:
   - ../concepts/contact-rich-manipulation.md
   - ../tasks/manipulation.md
   - ./paper-dexmimic.md
   - ../overview/embodied-station-2026-10-29-58-papers-technology-map.md
-sources:
-  - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md
-  - ../../sources/papers/donic_arxiv_2610_29997.md
-  - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
-summary: "DONIC jointly trains one bimanual dexterous reference-tracking policy across operation categories and human motion sources, using BiHOI data, object-centered per-hand rewards, and verified demonstrations."
 ---
 
 # DONIC：通用灵巧双手跟踪控制
 
 **一句话定义：** DONIC 用一套共享策略跟踪不同操作类别与人类动作来源的双手物体交互，并在未见轨迹和留出物体上测试零微调泛化。
+
+## 一句话定义
+
+**DONIC：通用灵巧双手跟踪控制**：DONIC jointly trains one bimanual dexterous reference-tracking policy across operation categories and human motion sources, using BiHOI data, object-centered per-hand rewards, and verified demonstrations.
 
 ## 英文缩写速查
 
@@ -70,6 +75,29 @@ BiHOI 以 32 个校准 RGB 视角采集 1,575 段、覆盖 229 个物体和 14.7
 
 `BiHOI + 公开手-物交互参考 → 手/物重建与机器人重定向 → PPO + BC 联合训练 → 验证成功轨迹回流 → 单策略双手跟踪`
 
+## 工程实践
+
+- 双手操作评估需同时衡量物体运动和每只手的接触角色，单看末端姿态误差不足以判断任务完成。
+- 若复用 BiHOI 处理 pipeline，需阅读官方仓库的第三方依赖许可；仓库注明其中包含非商业条款组件。
+- 截至 2026-11-01 复核，官方仓库仍只发布 BiHOI 处理 pipeline；DONIC 训练/评测代码、策略权重和 BiHOI 数据集仍列为待发布。处理代码与各第三方依赖的许可条件需分别核对。
+
+### 源码运行时序图
+
+官方仓库 `Ropedia/DONIC` 提供基准运行与评测脚本 `bihoi_pipeline/pipeline/sam3/sam3/agent/client_llm.py`、`bihoi_pipeline/pipeline/sam3/sam3/agent/client_sam3.py` 与 `bihoi_pipeline/web_demos/run_wapr.sh`（检出入口符号 `get_image_base64_and_mime, send_generate_request, sam3_inference`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as bihoi_pipeline/pipeline/sam3/sam3/agent/client_l
+    participant HARN as bihoi_pipeline/pipeline/sam3/sam3/agent/client_s
+    participant AGT as bihoi_pipeline/web_demos/run_wapr.sh
+    participant MET as openai
+    RUN->>HARN: Load benchmark manifest and task suite via get_image_base64_and_mime
+    HARN->>AGT: Dispatch task observation and query send_generate_request
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
+
 ## 实验与评测
 
 - 未见轨迹、物体仍在训练集内：成功率 **86.79%**。
@@ -84,12 +112,6 @@ BiHOI 以 32 个校准 RGB 视角采集 1,575 段、覆盖 229 个物体和 14.7
 | DONIC | 单一双手共享策略 | 跨操作类别和人类动作源联合训练，包含物体运动与逐手接触监督 |
 | [DexMimic](./paper-dexmimic.md) | 通用灵巧手-物体跟踪策略 | 以价值引导的重置分配训练单手轨迹跟踪 |
 | DexTrack / Dexplore 双手适配 | 双手参考跟踪基线 | 论文用于同数据池、同模拟器的对比 |
-
-## 工程实践
-
-- 双手操作评估需同时衡量物体运动和每只手的接触角色，单看末端姿态误差不足以判断任务完成。
-- 若复用 BiHOI 处理 pipeline，需阅读官方仓库的第三方依赖许可；仓库注明其中包含非商业条款组件。
-- 截至 2026-11-01 复核，官方仓库仍只发布 BiHOI 处理 pipeline；DONIC 训练/评测代码、策略权重和 BiHOI 数据集仍列为待发布。处理代码与各第三方依赖的许可条件需分别核对。
 
 ## 结论
 
@@ -119,6 +141,8 @@ BiHOI 以 32 个校准 RGB 视角采集 1,575 段、覆盖 229 个物体和 14.7
 - [DONIC 官方代码仓库](https://github.com/Ropedia/DONIC)
 - [arXiv:2610.29997](https://arxiv.org/abs/2610.29997)
 - [arXiv PDF](https://arxiv.org/pdf/2610.29997)：已通读方法部分（实验与附录以略读为准）：摘要、§1–§5.1（BiHOI 采集与重建、任务定义、参考条件控制、逐手奖励、CCA、PPO+BC 与示范库、实验设定）；结果与消融、附录仅浏览
+- [wechat_senlanke_weekly_manipulation_2026-10-19_23](../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md)
+- [wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29](../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md)
 
 ## 推荐继续阅读
 

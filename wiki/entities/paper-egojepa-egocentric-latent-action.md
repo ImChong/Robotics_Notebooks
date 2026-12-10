@@ -1,21 +1,20 @@
 ---
 type: entity
+project_id: egojepa
 tags: [paper, egocentric-video, latent-action, jepa, dexterous-manipulation, cross-embodiment, world-model]
 status: complete
-updated: 2026-10-22
-original:
-  - ../../sources/papers/egojepa_arxiv_2610_20904.md
-project_id: egojepa
+updated: 2026-12-10
 arxiv: "2610.20904"
+summary: "EgoJEPA（arXiv:2610.20904）：三阶段从第一视角人类视频学习与本体无关的潜在动作表示，不依赖手工人手到机器人重定向；据公众号，三种机器人、五个真机任务 OOD 平均成功率 74%（重定向基线 65%）。"
+original: ../../sources/papers/egojepa_arxiv_2610_20904.md
+sources:
+  - ../../sources/papers/egojepa_arxiv_2610_20904.md
+  - ../../sources/raw/wechat_senlanke_manipulation_33_papers_2026-10-12_16.md
 related:
   - ../methods/imitation-learning.md
   - ../concepts/dexterous-kinematics.md
   - ../concepts/motion-retargeting.md
   - ../tasks/manipulation.md
-sources:
-  - ../../sources/papers/egojepa_arxiv_2610_20904.md
-  - ../../sources/raw/wechat_senlanke_manipulation_33_papers_2026-10-12_16.md
-summary: "EgoJEPA（arXiv:2610.20904）：三阶段从第一视角人类视频学习与本体无关的潜在动作表示，不依赖手工人手到机器人重定向；据公众号，三种机器人、五个真机任务 OOD 平均成功率 74%（重定向基线 65%）。"
 ---
 
 # EgoJEPA：超越重定向的第一视角视频灵巧操作学习
@@ -50,15 +49,6 @@ flowchart TD
 
 图依据：论文 Fig. 2 与 Stage 1–3 方法节。
 
-## 核心信息
-
-| 项目 | 内容 |
-|------|------|
-| arXiv | [2610.20904](https://arxiv.org/abs/2610.20904) |
-| 作者 | Meng Cao, Can Zhao, Jinjie Wei, Haonan Zhao, Yulong Zhang, Duo Han, Xiaofan Li, Ziwu Song（arXiv 作者列表） |
-| 机构 | 未核实（公众号标注"待核实"） |
-| 开源状态 | **未核查代码**（摘要页未列代码链接） |
-
 ## 核心原理
 
 1. **人类动作预训练：** JEPA 式视觉预测，以手部运动差异为条件，学习与动作效果相关的潜在动作。
@@ -68,6 +58,19 @@ flowchart TD
 ## 工程实践
 
 - 未发现官方代码入口；源码运行时序图：**不适用**。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 项目 | 内容 |
+|------|------|
+| arXiv | [2610.20904](https://arxiv.org/abs/2610.20904) |
+| 作者 | Meng Cao, Can Zhao, Jinjie Wei, Haonan Zhao, Yulong Zhang, Duo Han, Xiaofan Li, Ziwu Song（arXiv 作者列表） |
+| 机构 | 未核实（公众号标注"待核实"） |
+| 开源状态 | **未核查代码**（摘要页未列代码链接） |
 
 ## 评测与结果
 

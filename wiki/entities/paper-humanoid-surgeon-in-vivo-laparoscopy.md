@@ -2,20 +2,19 @@
 type: entity
 tags: [paper, teleoperation, manipulation, surgical-robotics, healthcare, humanoid, nature, ucsd]
 status: complete
-updated: 2026-11-16
-doi: "10.1038/s41586-026-10796-x"
+updated: 2026-12-10
 venue: "Nature 2026"
+summary: "UCSD（Liang/Yip 等，Nature 2026）：首次 in vivo 系统评估人形机器人腹腔镜手术——通用器械遥操作框架经台架/干实验室/活体猪验证，完成腹腔镜胆囊切除术，精度可比专用平台但标定与时长仍是临床前瓶颈。"
+original: ../../sources/papers/humanoid_surgeon_nature_2026.md
+sources:
+  - ../../sources/papers/humanoid_surgeon_nature_2026.md
 related:
   - ../tasks/teleoperation.md
   - ../tasks/manipulation.md
   - ../entities/paper-notebook-lapsurgie-humanoid-robots-performing-surgery-via.md
   - ../entities/paper-notebook-humanoids-in-hospitals-a-technical-study-of-huma.md
   - ../overview/paper-notebook-category-07-teleoperation.md
-sources:
-  - ../../sources/papers/humanoid_surgeon_nature_2026.md
-original:
-  - ../../sources/papers/humanoid_surgeon_nature_2026.md
-summary: "UCSD（Liang/Yip 等，Nature 2026）：首次 in vivo 系统评估人形机器人腹腔镜手术——通用器械遥操作框架经台架/干实验室/活体猪验证，完成腹腔镜胆囊切除术，精度可比专用平台但标定与时长仍是临床前瓶颈。"
+doi: 10.1038/s41586-026-10796-x
 ---
 
 # Humanoid Surgeon（In Vivo Laparoscopic Feasibility）
@@ -105,6 +104,14 @@ flowchart TB
 - **标定：** 术中需 **多次重新标定** — 当前主要工程痛点之一。
 - **远程：** **Latency** 仍是向偏远社区 **远程手术** 扩展前需优化的维度。
 
+## 工程实践
+
+本页为论文策展归纳：工程落地请按本页「流程总览」「核心机制」与「参考来源」中的原文核对设置。作者在论文 §6.3 公布 [Zenodo 代码](https://zenodo.org/records/18023650)；本次仅核对其公开文件目录，未审查实际运行入口或复现，因此不编造未经源码核对的运行时序图。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 评测与结果
 
 | 阶段 | 设置要点 | 主要结论 |
@@ -124,7 +131,6 @@ flowchart TB
 
 论文的比较主要是可行性和系统特性：O-ring 测试中人形与 dVRK 的加权错误相近（4.53 ± 3.14 对 4.59 ± 2.53），但人形耗时更长（74.67 ± 39.22 s 对 43.01 ± 15.25 s）；FLS peg transfer 中人形的平衡得分为 85.39 ± 16.25，低于 da Vinci Xi 的 97.67 ± 1.54。不能将活体猪实验外推为临床就绪。详见 [作者公开全文](https://arxiv.org/html/2607.07972) Tables 1–2 和 [通读核对记录](../../sources/papers/humanoid_surgeon_nature_2026.md)。
 
-
 ## 结论
 
 **这篇工作的贡献不是「更巧的手」，而是把「通用人形能否承担微创手术」从台架与用户研究推进到活体证据这一级；代价是标定负担与手术时长仍与成熟专用平台差着工程代际。**
@@ -134,6 +140,16 @@ flowchart TB
 - 适用边界是 **偏远/资源不足/野战医疗** 这类难以添置专用手术岛的场景：卖点是 ~5 ft / 60 lb 的部署弹性与手术辅助、器械递送、术后清理等全身任务扩展。
 - 主要缺口明确：术中需 **多次重新标定**、时长明显长于成熟专用系统、远程手术还卡在 latency。
 - 定位仍是 **preclinical feasibility**：作者所称的「精度可比」限于遥操作精度，不含吞吐量、无菌流程与器械生态；代码已通过论文所列 Zenodo 归档发布，但未做本地复现。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 机构 | 加州大学圣地亚哥分校（UCSD）— Jacobs School of Engineering（ARCLAB / ECE）+ Department of Surgery |
+| 平台 | Surgie 人形（~5 ft，~60 lb） |
+| 术式 | 腹腔镜胆囊切除术（活体猪） |
+| 发表 | Nature，2026-07-08 在线 |
+| 代码 | 作者公开 [Zenodo 代码归档](https://zenodo.org/records/18023650)（`g1_teleoperate-lap_surgie.zip`）；项目页仍无 GitHub 直链，暂未核实运行入口 |
 
 ## 常见误区与局限
 
@@ -148,20 +164,6 @@ flowchart TB
 - **医院通用人形：** [Humanoids in Hospitals（计划实体）](../entities/paper-notebook-humanoids-in-hospitals-a-technical-study-of-huma.md) — 同一 UCSD 线医院场景替代体研究
 - **任务层：** [Teleoperation](../tasks/teleoperation.md) — 手术遥操作与专用/通用人形对照；[Manipulation](../tasks/manipulation.md) — 器械级精细操作
 - **分类索引：** [Paper Notebooks · Teleoperation](../overview/paper-notebook-category-07-teleoperation.md)
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 机构 | 加州大学圣地亚哥分校（UCSD）— Jacobs School of Engineering（ARCLAB / ECE）+ Department of Surgery |
-| 平台 | Surgie 人形（~5 ft，~60 lb） |
-| 术式 | 腹腔镜胆囊切除术（活体猪） |
-| 发表 | Nature，2026-07-08 在线 |
-| 代码 | 作者公开 [Zenodo 代码归档](https://zenodo.org/records/18023650)（`g1_teleoperate-lap_surgie.zip`）；项目页仍无 GitHub 直链，暂未核实运行入口 |
-
-## 工程实践
-
-本页为论文策展归纳：工程落地请按本页「流程总览」「核心机制」与「参考来源」中的原文核对设置。作者在论文 §6.3 公布 [Zenodo 代码](https://zenodo.org/records/18023650)；本次仅核对其公开文件目录，未审查实际运行入口或复现，因此不编造未经源码核对的运行时序图。
 
 ## 参考来源
 

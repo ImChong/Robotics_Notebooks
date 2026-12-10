@@ -1,20 +1,13 @@
 ---
 type: entity
-tags:
-  - paper
-  - humanoid
-  - loco-manipulation
-  - contact-planning
-  - trajectory-optimization
-  - feasibility-pruning
-  - tree-search
-  - llm
-  - kinematic-sequence-optimization
-  - tum
-  - cmu
+tags: [paper, humanoid, loco-manipulation, contact-planning, trajectory-optimization, feasibility-pruning, tree-search, llm, kinematic-sequence-optimization, tum, cmu]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2607.18362"
+summary: "FARO（arXiv:2607.18362）：TUM MIRMI / CMU 提出接触模式序列的嵌套可行性剪枝（mode/edge → KSO → TO），加速树搜索与 LLM 计划采样；动力学可行轨迹经 RL 跟踪真机 loco-manipulation；截至入库日未开源。"
+original: ../../sources/papers/faro_arxiv_2607_18362.md
+sources:
+  - ../../sources/papers/faro_arxiv_2607_18362.md
 related:
   - ./paper-motiondisco-extreme-humanoid-loco-manipulation.md
   - ./paper-ahmp.md
@@ -25,9 +18,6 @@ related:
   - ./paper-notebook-task-and-motion-planning-for-humanoid-loco-manip.md
   - ../methods/dynaretarget-sbto-motion-retargeting.md
   - ./unitree-g1.md
-sources:
-  - ../../sources/papers/faro_arxiv_2607_18362.md
-summary: "FARO（arXiv:2607.18362）：TUM MIRMI / CMU 提出接触模式序列的嵌套可行性剪枝（mode/edge → KSO → TO），加速树搜索与 LLM 计划采样；动力学可行轨迹经 RL 跟踪真机 loco-manipulation；截至入库日未开源。"
 ---
 
 # FARO（可行性感知机器人运动优化）
@@ -54,17 +44,6 @@ summary: "FARO（arXiv:2607.18362）：TUM MIRMI / CMU 提出接触模式序列�
 - **探索瓶颈可操作化：** 人形 loco-manip 的接触序列搜索若每步都跑全 TO，Hard 任务上几乎扩不动树；FARO 证明 **廉价必要检验 + 缓存** 能把 Hard box-placement 从 TO-only **0 解** 拉到 **M,E,KSO 平均 26.4 解**。
 - **与 LLM / 人类 / 搜索同一接口：** 同一可行性模块可插三种接触序列发生器，避免「只服务单一搜索器」的方法孤岛；相对同团队 [MotionDisco](./paper-motiondisco-extreme-humanoid-loco-manipulation.md) 的进化程序搜索，FARO 把重心放在 **剪枝层级本身**。
 - **工程可读指标：** KSO 相对 TO 约 **两数量级** 加速、决策变量约 **74.8×** 缩减、约束类型覆盖约 **70%**，且作 TO 分类器时 **FNR≈0**——选型时知道假阳性可接受、假阴性几乎可忽略。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 慕尼黑工业大学机器人与机器智能研究所（MIRMI, TUM）；TUM 高等研究院（IAS）；卡内基梅隆大学（CMU）机械工程 |
-| **问题设定** | 已知场景几何与接触接口；候选接触模式序列 → 动力学可行全身–物体运动 |
-| **接触模型** | 矩形贴片面–面单边接触（摩擦锥、COP、扭转摩擦、粘附无滑移） |
-| **实现栈** | Pinocchio + CasADi + coal；mode/edge：Ipopt；KSO：acados；TO：Hippo |
-| **真机** | 优化轨迹 + RL 跟踪（论文引用 DynaRetarget 跟踪控制器）；视频见补充材料 |
-| **开源** | **确认未开源**（截至 2026-07-24：无项目页 / GitHub） |
 
 ## 核心原理
 
@@ -106,10 +85,6 @@ flowchart TB
   to -->|不可行| gen
 ```
 
-## 源码运行时序图
-
-**不适用** — 截至 2026-07-24 无官方可运行仓库或 README 入口；公开材料仅 arXiv 与 [补充视频](https://youtu.be/R6qCHoCormQ)。复现需自行按正文栈（Pinocchio / CasADi / coal / acados / Hippo / Ipopt）实现。
-
 ## 工程实践
 
 | 项 | 建议 |
@@ -119,6 +94,17 @@ flowchart TB
 | **缓存** | mode/edge 在树搜索中反复出现——无缓存则 Hard 任务收益大幅缩水 |
 | **部署** | 优化轨迹质量需足以被 RL 跟踪；论文用预训练跟踪器上真机，非在线闭环 TO |
 | **源码运行时序图** | **不适用**（确认未开源） |
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 慕尼黑工业大学机器人与机器智能研究所（MIRMI, TUM）；TUM 高等研究院（IAS）；卡内基梅隆大学（CMU）机械工程 |
+| **问题设定** | 已知场景几何与接触接口；候选接触模式序列 → 动力学可行全身–物体运动 |
+| **接触模型** | 矩形贴片面–面单边接触（摩擦锥、COP、扭转摩擦、粘附无滑移） |
+| **实现栈** | Pinocchio + CasADi + coal；mode/edge：Ipopt；KSO：acados；TO：Hippo |
+| **真机** | 优化轨迹 + RL 跟踪（论文引用 DynaRetarget 跟踪控制器）；视频见补充材料 |
+| **开源** | **确认未开源**（截至 2026-07-24：无项目页 / GitHub） |
 
 ## 实验与评测
 

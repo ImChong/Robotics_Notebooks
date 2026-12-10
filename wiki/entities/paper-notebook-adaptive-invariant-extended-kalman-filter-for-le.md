@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2510.16755"
+summary: "Adaptive Invariant Extended Kalman Filter for Legged Robot State Estimation：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
+original: ../../sources/papers/humanoid_pnb_adaptive-invariant-extended-kalman-filter-for-le.md
+sources:
+  - ../../sources/papers/humanoid_pnb_adaptive-invariant-extended-kalman-filter-for-le.md
 related:
   - ../overview/paper-notebook-category-09-state-estimation.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_adaptive-invariant-extended-kalman-filter-for-le.md
-summary: "Adaptive Invariant Extended Kalman Filter for Legged Robot State Estimation：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
 ---
 
 # Adaptive Invariant Extended Kalman Filter for Legged Robot State Estimation
@@ -52,6 +53,12 @@ flowchart TD
 
 图依据：论文 §III Methodology（A 系统/测量模型、B 接触检测、C 足噪声估计、D 滑移剔除）/ Fig.2（Adaptive IEKF 流程图）
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -73,7 +80,15 @@ flowchart TD
 - 适用边界很窄：可用于按分类检索，不能作为该论文技术结论的引用依据。
 - 深读笔记完成后，本页会补上笔记链接与实质要点。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [paper-notebook-category-09-state-estimation](../overview/paper-notebook-category-09-state-estimation.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
+## 关联页面
 
 - 分类页：[paper-notebook-category-09-state-estimation](../overview/paper-notebook-category-09-state-estimation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

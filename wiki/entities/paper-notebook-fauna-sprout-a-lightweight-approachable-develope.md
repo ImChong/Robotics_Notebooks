@@ -2,14 +2,15 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
 status: complete
-updated: 2026-11-06
+updated: 2026-12-10
 arxiv: "2601.18963"
+summary: "Sprout 把\"在共享人类空间里安全、表达丰富、上手即用\"放在硬件设计的最前面：用 22.7 kg / 107 cm 的轻量身体 + 软外壳 + 顺应电机 + 受限关节扭矩，配上 VR 遥操作 + Isaac Lab 训练的全身 RL 策略 + 面部 LED 阵列与电动眉毛，做成一台\"开箱即开发\"的人形机器人。"
+original: ../../sources/papers/humanoid_pnb_fauna-sprout-a-lightweight-approachable-develope.md
+sources:
+  - ../../sources/papers/humanoid_pnb_fauna-sprout-a-lightweight-approachable-develope.md
 related:
   - ../overview/paper-notebook-category-12-hardware-design.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_fauna-sprout-a-lightweight-approachable-develope.md
-summary: "Sprout 把\"在共享人类空间里安全、表达丰富、上手即用\"放在硬件设计的最前面：用 22.7 kg / 107 cm 的轻量身体 + 软外壳 + 顺应电机 + 受限关节扭矩，配上 VR 遥操作 + Isaac Lab 训练的全身 RL 策略 + 面部 LED 阵列与电动眉毛，做成一台\"开箱即开发\"的人形机器人。"
 ---
 
 # Fauna Sprout
@@ -93,6 +94,25 @@ flowchart LR
 6. **建图与导航**（§V-C）：里程计由 EKF 融合立体相机、IMU、学习得到的速度估计与回环约束，以 50 Hz 输出位姿与速度；自研 Volumetric Mapping 用多个刚性 maplet 做局部 TSDF 融合，并以 GTSAM 后端的分层位姿图做全局优化；导航为占据栅格上的 Hybrid A* 全局/局部规划加纯追踪，局部规划默认周期为 10 Hz。
 7. **人机交互与智能体**（§V-D、§V-E）：分层行为树按槽位（LED、音频、身体与头部目标）合并输出，支持叠加、选一与后写覆盖三种合并策略；平台本身不提供端到端对话智能体，而是通过 MCP 服务暴露运动模式切换、表情行为与导航工具，由外部 LLM 智能体编排。
 
+## 工程实践
+
+| 项目 | 内容 |
+|------|------|
+| 部署形态 | 每个服务以 Docker 容器运行，可单独或成组启动；提供 GUI 管理服务组（如语音识别 + 语音合成） |
+| 开发接口 | ROS 2 消息定义与 Python/C++ 示例；容器模板用于打包自定义服务；非 ROS 接口与更多语言绑定为"后续版本"计划 |
+| 运动控制接口 | 状态机 API 请求模式切换，模式内置安全检查；行走模式接收速度、偏航、根姿态、高度与上身关节命令 |
+| 仿真与模型 | 策略在 Isaac Sim 中用 Isaac Lab 训练；提供 USD、URDF、MJCF 描述；标定资料（零位规范）随 SDK 发布 |
+| 数据采集 | 30 Hz 双目 RGB、50 Hz 指令、125 Hz 本体状态；支持按钮标注与回放；DAgger 式接管片段与自主轨迹一并存储 |
+| 遥操作 | Quest 上的 Embody（Unity）；启动校准；全身、上身、坐姿三种模式；WebSocket 控制与 WebRTC 视频 |
+| 建图与导航 | EKF 里程计；Volumetric Mapping（TSDF + maplet + GTSAM 位姿图）；Hybrid A* 规划；纯追踪控制；局部规划默认 10 Hz |
+| 调试 | Foxglove 可视化与结构化日志（同步遥测、事件、传感器流）用于离线检查与回放 |
+| 源码开放状态 | **未核实**。静态抓取项目页 faunarobotics.com 未找到 GitHub 或 Hugging Face 链接（页面可能为前端渲染，未能确认）；论文提到 SDK 与 zeroing 规范，但未给仓库地址。截至 2026-11-06 **不将其计为已开源** |
+| 源码运行时序图 | **不适用**（未在论文或静态项目页找到可运行的官方仓库；SDK 公开状态未核实） |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -147,22 +167,7 @@ flowchart LR
 - **开源边界未确认**：论文说明提供 SDK（ROS 2 消息与示例）、zeroing 规范与 URDF/MJCF/USD 描述格式，但正文未给出代码仓库地址；项目页见下文工程实践。
 - **宣传措辞需谨慎**："开箱即开发"与"面向人类环境"是作者定位，实际部署边界（场地、人群、任务）需以实测为准。
 
-## 工程实践
-
-| 项目 | 内容 |
-|------|------|
-| 部署形态 | 每个服务以 Docker 容器运行，可单独或成组启动；提供 GUI 管理服务组（如语音识别 + 语音合成） |
-| 开发接口 | ROS 2 消息定义与 Python/C++ 示例；容器模板用于打包自定义服务；非 ROS 接口与更多语言绑定为"后续版本"计划 |
-| 运动控制接口 | 状态机 API 请求模式切换，模式内置安全检查；行走模式接收速度、偏航、根姿态、高度与上身关节命令 |
-| 仿真与模型 | 策略在 Isaac Sim 中用 Isaac Lab 训练；提供 USD、URDF、MJCF 描述；标定资料（零位规范）随 SDK 发布 |
-| 数据采集 | 30 Hz 双目 RGB、50 Hz 指令、125 Hz 本体状态；支持按钮标注与回放；DAgger 式接管片段与自主轨迹一并存储 |
-| 遥操作 | Quest 上的 Embody（Unity）；启动校准；全身、上身、坐姿三种模式；WebSocket 控制与 WebRTC 视频 |
-| 建图与导航 | EKF 里程计；Volumetric Mapping（TSDF + maplet + GTSAM 位姿图）；Hybrid A* 规划；纯追踪控制；局部规划默认 10 Hz |
-| 调试 | Foxglove 可视化与结构化日志（同步遥测、事件、传感器流）用于离线检查与回放 |
-| 源码开放状态 | **未核实**。静态抓取项目页 faunarobotics.com 未找到 GitHub 或 Hugging Face 链接（页面可能为前端渲染，未能确认）；论文提到 SDK 与 zeroing 规范，但未给仓库地址。截至 2026-11-06 **不将其计为已开源** |
-| 源码运行时序图 | **不适用**（未在论文或静态项目页找到可运行的官方仓库；SDK 公开状态未核实） |
-
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-12-hardware-design](../overview/paper-notebook-category-12-hardware-design.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

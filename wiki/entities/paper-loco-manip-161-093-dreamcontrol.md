@@ -2,17 +2,18 @@
 type: entity
 tags: [paper, loco-manipulation, loco-manip-161-survey, humanoid]
 status: complete
-updated: 2026-10-06
-venue: curated
+updated: 2026-12-10
+venue: "curated"
 summary: "DreamControl 先从本体状态与关节序列、人类视频/动捕轨迹、仿真交互数据恢复场景、目标或运动表征，再用PPO/RL 策略训练、扩散策略/流匹配、分层技能/专家策略生成全身轨迹/动作序列、地形/场景表征。关键点是把动作生成看成条件生成问题，用扩散或流匹配在多模态动作分布里采样可执行轨迹。"
-related:
-  - ../overview/humanoid-loco-manip-161-papers-technology-map.md
-  - ../overview/loco-manip-161-category-04-generative-language-trajectory.md
-  - ../tasks/loco-manipulation.md
+original: ../../sources/papers/loco_manip_161_survey_093_dreamcontrol.md
 sources:
   - ../../sources/papers/loco_manip_161_survey_093_dreamcontrol.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_loco_manip_161_survey.md
   - ../../sources/papers/humanoid_loco_manip_161_catalog.md
+related:
+  - ../overview/humanoid-loco-manip-161-papers-technology-map.md
+  - ../overview/loco-manip-161-category-04-generative-language-trajectory.md
+  - ../tasks/loco-manipulation.md
 ---
 
 # DreamControl
@@ -36,17 +37,6 @@ DreamControl 先从本体状态与关节序列、人类视频/动捕轨迹、仿
 - DreamControl 先从本体状态与关节序列、人类视频/动捕轨迹、仿真交互数据恢复场景、目标或运动表征，再用PPO/RL 策略训练、扩散策略/流匹配、分层技能/专家策略生成全身轨迹/动作序列、地形/场景表征。关键点是把动作生成看成条件生成问题，用扩散或流匹配在多模态动作分布里采样可执行轨迹。
 - 人形 Loco-Manip 161 篇 **#093/161** · 生成式运动、语言控制与轨迹规划。
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 093/161 |
-| 分组 | 04 生成式运动、语言控制与轨迹规划 |
-| 原文题目 | DreamControl: Human-Inspired Whole-Body Humanoid Control for Scene Interaction via Guided Diffusion |
-| 机构 | （见原文） |
-| 发表日期 | 2025年9月30日 |
-| 论文/项目 | https://genrobo.github.io/DreamControl/ |
-
 ## 核心机制（归纳）
 
 ### 策展导读要点
@@ -62,6 +52,36 @@ flowchart LR
     Diff --> RL["PPO/RL 策略与分层技能 / 专家策略"]
     RL --> Out["全身轨迹与动作序列 / 地形与场景表征"]
 ```
+
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `GenRobo/DreamControl` 提供仿真训练与策略运行入口 `Training/scripts/tutorials/03_envs/policy_inference_in_usd.py`、`Training/tools/run_train_envs.py` 与模块 `Training/scripts/tutorials/03_envs/run_cartpole_rl_env.py`（检出类/函数 `main, parse_args, info`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as Training/scripts/tutorials/03_envs/policy_infere
+    participant ENV as Training/tools/run_train_envs.py
+    participant POL as Training/scripts/tutorials/03_envs/run_cartpole_
+    participant SIM as isaaclab
+    CLI->>ENV: Parse args & initialize environment via main
+    ENV->>SIM: Step physics & sample observations/rewards
+    SIM-->>POL: Feed proprioception / visual observation tensor
+    POL->>ENV: Compute action via parse_args and log rollout/checkpoint
+```
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 093/161 |
+| 分组 | 04 生成式运动、语言控制与轨迹规划 |
+| 原文题目 | DreamControl: Human-Inspired Whole-Body Humanoid Control for Scene Interaction via Guided Diffusion |
+| 机构 | （见原文） |
+| 发表日期 | 2025年9月30日 |
+| 论文/项目 | https://genrobo.github.io/DreamControl/ |
 
 ## 评测与指标
 
@@ -79,7 +99,11 @@ flowchart LR
 - 生成式轨迹不等于底层 WBC 鲁棒；须与运控/接触控制类工作对照，见 [分类 hub](../overview/loco-manip-161-category-04-generative-language-trajectory.md)。
 - 本页为清单索引条目，量化 benchmark 与实机指标以 [原文 / 项目页](https://genrobo.github.io/DreamControl/) 为准。
 
-## 常见误区
+## 与其他工作对比
+
+- 与 [humanoid-loco-manip-161-papers-technology-map](../overview/humanoid-loco-manip-161-papers-technology-map.md)、[loco-manip-161-category-04-generative-language-trajectory](../overview/loco-manip-161-category-04-generative-language-trajectory.md)、[loco-manipulation](../tasks/loco-manipulation.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 常见误区与局限
 
 1. 161 篇策展条目提供 **地图坐标**；量化 benchmark 与实机指标以原文 PDF / 项目页为准。
 2. Loco-manip 单篇工作不自动解决 **底层 WBC 鲁棒性**；须与运控/接触控制对照。
@@ -88,7 +112,7 @@ flowchart LR
 
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
 
-## 与其他页面的关系
+## 关联页面
 
 - 技术地图：[humanoid-loco-manip-161-papers-technology-map.md](../overview/humanoid-loco-manip-161-papers-technology-map.md)
 - 分类 hub：[loco-manip-161-category-04-generative-language-trajectory.md](../overview/loco-manip-161-category-04-generative-language-trajectory.md)

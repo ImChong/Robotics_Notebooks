@@ -1,10 +1,14 @@
 ---
-
 type: entity
 tags: [paper, human-motion, hmr, monocular-video, smpl, post-processing, cvpr-2026, gvhmr, tram, temporal-dynamics, eth, zju]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2605.26879"
+summary: "HTD-Refine（CVPR 2026）用 PVA-Net 从单目视频显式预测 2D 关键点与相机系 3D 速度/加速度，作为软约束全局优化任意 HMR 初始化，显著改善 jitter、脚滑与动态保真度。"
+original: ../../sources/papers/htd_refine_arxiv_2605_26879.md
+sources:
+  - ../../sources/papers/htd_refine_arxiv_2605_26879.md
+  - ../../sources/sites/htd-refine-zju3dv-github-io.md
 related:
   - ../concepts/motion-retargeting-pipeline.md
   - ../concepts/whole-body-tracking-pipeline.md
@@ -12,15 +16,15 @@ related:
   - ../methods/genmo.md
   - ../methods/hy-motion-1.md
   - ../methods/exoactor.md
-sources:
-  - ../../sources/papers/htd_refine_arxiv_2605_26879.md
-  - ../../sources/sites/htd-refine-zju3dv-github-io.md
-summary: "HTD-Refine（CVPR 2026）用 PVA-Net 从单目视频显式预测 2D 关键点与相机系 3D 速度/加速度，作为软约束全局优化任意 HMR 初始化，显著改善 jitter、脚滑与动态保真度。"
 ---
 
 # HTD-Refine：对齐高阶时序动力学的单目人体运动恢复
 
 **HTD-Refine**（arXiv:2605.26879，CVPR 2026 Oral Award Candidate，浙大 / Ant / UT Austin）研究 **单目 world-grounded Human Motion Recovery（HMR）** 中「**位置误差低但运动不自然**」的瓶颈：轨迹常 **过平滑** 或 **抖动**，根因是缺乏可靠的 **高阶时序线索**（速度、加速度）。方法不替换现有 HMR 网络，而是以 **PVA-Net** 预测的速度–加速度场 + 2D 关键点，对 **TRAM / GVHMR / Human3R** 等初始化做 **序列级后处理优化**，在 EMDB-2、RICH 等野外基准上同时改善 **Jitter、MPJVE/MPJAE、WA/W-MPJPE**。
+
+## 一句话定义
+
+**HTD-Refine：对齐高阶时序动力学的单目人体运动恢复**：HTD-Refine（CVPR 2026）用 PVA-Net 从单目视频显式预测 2D 关键点与相机系 3D 速度/加速度，作为软约束全局优化任意 HMR 初始化，显著改善 jitter、脚滑与动态保真度。
 
 ## 英文缩写速查
 
@@ -97,6 +101,25 @@ flowchart LR
 
 论文在 **同一实验条件** 下对 TRAM、GVHMR（用 TRAM 估计相机轨迹）、Human3R 做 **+HTD-Refine** 对比，说明框架 **不绑定单一 HMR 架构**，而是通用 **post-hoc refinement**。
 
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `ant-research/HTD-Refine` 提供模型推理/评测/部署入口 `htd_refine/cli/demo.py`、`htd_refine/cli/_runner.py` 与 `htd_refine/cli/demo_pva_net.py`（代码检出 `main, run_script`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as htd_refine/cli/demo.py
+    participant SRV as htd_refine/cli/_runner.py
+    participant MOD as htd_refine/cli/demo_pva_net.py
+    participant ROB as Checkpoint/Output
+    CLI->>SRV: Start policy runner via main
+    ROB->>SRV: Send multi-view image, state, and task instruction
+    SRV->>MOD: Forward world/action model run_script
+    MOD-->>ROB: Return denoised / decoded action chunk for closed-loop step
+```
+
 ## 实验要点
 
 | 基准 | 设定 | 代表性增益（+HTD-Refine） |
@@ -127,29 +150,29 @@ flowchart LR
 | 算力 | 轻量 PVA-Net + 序列优化 | 取决于主干 | 扩散/VAE 通常更重 |
 | 可组合性 | **+TRAM / +GVHMR / +Human3R** | 单模型 | 常独立管线 |
 
-## 常见误区
-
-1. **「又一个端到端 HMR」：** HTD-Refine 是 **后处理**；仍需 TRAM/GVHMR 等提供初始化与外参，不能单独从像素回归 world SMPL。
-2. **「只优化平滑度」：** jerk 项存在，但 **$E_V/E_A$ 对齐视频预测高阶场** 才是恢复 **高频合法运动** 的关键；纯滤波会压制真实瞬态（论文对比 TRAM traj filter）。
-3. **「等于 HuMoR / RoHM 生成先验」：** 那些方法 **隐式采样/平滑** 全序列；HTD-Refine **显式** 用单目预测的 velocity–acceleration，并强约束 **2D 重投影**。
-4. **「可直接送 GMR 无需筛选」：** 动态质量提升 ≠ 消除 **几何 retarget 风险**；下游仍建议 [物理可行性门控](../concepts/motion-retargeting-pipeline.md) 与 tracking 消融。
-
 ## 与机器人知识库的衔接
 
 - **视频 → SMPL：** 与 [GENMO](../methods/genmo.md)、[ExoActor](../methods/exoactor.md) 等「像素→人体运动」接口 **互补**——HTD-Refine 改善 **已有 HMR 轨迹的时间动力学**，可接在 GVHMR 输出与 [GMR](../methods/motion-retargeting-gmr.md) 之间。
 - **数据策展：** [HY-Motion 1.0](../methods/hy-motion-1.md) 等大规模 T2M 管线用 **GVHMR→SMPL-H** 建库；HTD-Refine 类精炼 **可能** 降低视频侧 jitter/脚滑，但需单独验证对文本对齐与过滤规则的影响。
 - **应用动机（论文 §1）：** 自然动态轨迹服务于 **人形模仿学习**、角色动画、步态/健康分析等——与 WBT 参考采集动机一致。
 
-## 参考来源
+## 常见误区与局限
 
-- [HTD-Refine（arXiv:2605.26879）](../../sources/papers/htd_refine_arxiv_2605_26879.md)
-- [HTD-Refine 项目页](../../sources/sites/htd-refine-zju3dv-github-io.md)
-- Wei et al., *Natural Human Motion Recovery by Aligning High-Order Temporal Dynamics from Monocular Videos*, CVPR 2026
+1. **「又一个端到端 HMR」：** HTD-Refine 是 **后处理**；仍需 TRAM/GVHMR 等提供初始化与外参，不能单独从像素回归 world SMPL。
+2. **「只优化平滑度」：** jerk 项存在，但 **$E_V/E_A$ 对齐视频预测高阶场** 才是恢复 **高频合法运动** 的关键；纯滤波会压制真实瞬态（论文对比 TRAM traj filter）。
+3. **「等于 HuMoR / RoHM 生成先验」：** 那些方法 **隐式采样/平滑** 全序列；HTD-Refine **显式** 用单目预测的 velocity–acceleration，并强约束 **2D 重投影**。
+4. **「可直接送 GMR 无需筛选」：** 动态质量提升 ≠ 消除 **几何 retarget 风险**；下游仍建议 [物理可行性门控](../concepts/motion-retargeting-pipeline.md) 与 tracking 消融。
 
 ## 关联页面
 
 - [Motion Retargeting Pipeline](../concepts/motion-retargeting-pipeline.md)、[Whole-Body Tracking Pipeline](../concepts/whole-body-tracking-pipeline.md)
 - [GMR](../methods/motion-retargeting-gmr.md)、[GENMO](../methods/genmo.md)、[ExoActor](../methods/exoactor.md)
+
+## 参考来源
+
+- [HTD-Refine（arXiv:2605.26879）](../../sources/papers/htd_refine_arxiv_2605_26879.md)
+- [HTD-Refine 项目页](../../sources/sites/htd-refine-zju3dv-github-io.md)
+- Wei et al., *Natural Human Motion Recovery by Aligning High-Order Temporal Dynamics from Monocular Videos*, CVPR 2026
 
 ## 推荐继续阅读
 

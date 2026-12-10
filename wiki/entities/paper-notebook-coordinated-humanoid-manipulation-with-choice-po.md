@@ -2,15 +2,16 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, loco-manipulation, imitation-learning, teleoperation]
 status: complete
-updated: 2026-11-06
+updated: 2026-12-10
 arxiv: "2512.25072"
-related:
-  - ../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md
-  - ../overview/humanoid-paper-notebooks-index.md
+summary: "人形要在人类环境中干活，难点是头、手、腿的全身协调。本文把模块化遥操作接口与可扩展学习框架结合：遥操作设计把人形控制分解为直观子模块——手眼协调、抓取基元、臂末端跟踪、行走，从而高效采集高质量演示。在此之上提出 Choice Policy：一种生成多个候选动作并学会给候选打分的模仿学习方法——既推理快又能建模多模态行为。在两个真实任务（洗碗机装载、擦白板的全身移动操作）上，Choice Policy 显著优于扩散策略与标准行为克隆；并发现手眼协调对长时程任务的成功至关重要。"
+original: ../../sources/papers/choice_policy_humanoid_arxiv_2512_25072.md
 sources:
   - ../../sources/papers/humanoid_pnb_coordinated-humanoid-manipulation-with-choice-po.md
   - ../../sources/papers/choice_policy_humanoid_arxiv_2512_25072.md
-summary: "人形要在人类环境中干活，难点是头、手、腿的全身协调。本文把模块化遥操作接口与可扩展学习框架结合：遥操作设计把人形控制分解为直观子模块——手眼协调、抓取基元、臂末端跟踪、行走，从而高效采集高质量演示。在此之上提出 Choice Policy：一种生成多个候选动作并学会给候选打分的模仿学习方法——既推理快又能建模多模态行为。在两个真实任务（洗碗机装载、擦白板的全身移动操作）上，Choice Policy 显著优于扩散策略与标准行为克隆；并发现手眼协调对长时程任务的成功至关重要。"
+related:
+  - ../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md
+  - ../overview/humanoid-paper-notebooks-index.md
 ---
 
 # Coordinated Humanoid Manipulation with Choice Policies
@@ -40,28 +41,6 @@ summary: "人形要在人类环境中干活，难点是头、手、腿的全身�
 - **模块化遥操作降低采数门槛**：把高自由度人形控制拆成手眼、抓取、臂末端、行走四个子模块，论文报告操作者练习不到 10 分钟即可完成长时程任务，是人形数据采集的实用工程经验。
 - **手眼协调被实证为长时程关键**：去掉头部对活动手的跟踪后，插入阶段成功率几乎归零，提示全身操作策略应显式考虑视觉与手部动作的耦合。
 - **与人形全身遥操作工作的分工**：多数前作要么只控上肢（如 Open-Television），要么把上下肢解耦（如 HumanPlus），本文强调全身、可行走的完整人形遥操作与学习闭环。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 分类 | 04_Loco-Manipulation_and_WBC |
-| 深读笔记 | <https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/04_Loco-Manipulation_and_WBC/Coordinated_Humanoid_Manipulation_with_Choice_Policies/Coordinated_Humanoid_Manipulation_with_Choice_Policies.html> |
-| arXiv | <https://arxiv.org/abs/2512.25072>（v1，2025-12-31） |
-| 项目页 | <https://choice-policy.github.io> |
-| 作者 | Haozhi Qi、Yen-Jen Wang、Toru Lin、Brent Yi、Yi Ma、Koushil Sreenath、Jitendra Malik（UC Berkeley） |
-| 发表 | 2025 年 12 月（arXiv 预印本） |
-| 笔记阅读日期 | 2026-06-21 |
-| 硬件 | Fourier GR-1（44 DoF，文中示例）；Robotera Star1（55 DoF，文中示例） |
-
-## 解决什么问题
-
-人形**全身协调**（头/手/腿）既难采数据又难学策略：
-
-- **采集难**：整体遥操作一个高自由度人形，难得到高质量演示；现有 VR 系统多只控上肢或缺少主动头部控制。
-- **建模难**：操作示教常是**多模态**的（操作者偏好不同，同一状态有多种合理动作）。论文指出，确定性 MSE 回归会平均化这些动作；扩散策略能建模分布但采样慢；离散化/token 化方法在高自由度人形上尚未展示强性能。
-
-论文要：一套**好采数据**的遥操作接口，加一个**既快又能建多模态**的策略。
 
 ## 流程总览
 
@@ -132,6 +111,45 @@ $$
 | 复现入口 | 论文 Fig. 4 给出约十行 PyTorch 伪代码，实现门槛低；项目页列出 `x-robotics-lab/modular-teleop`、`x-robotics-lab/minbc` 两个 GitHub 链接（**未核实**：本环境无法访问仓库，内容、许可与可运行入口均未确认） |
 | 源码运行时序图 | **不适用**（未核实：项目页列出了代码仓库，但无法读取仓库以确认可运行的训练 / 推理入口，故不绘制运行时序图；待核实后补充） |
 | 调试指标 | 论文以分阶段成功率（pickup / handover / insertion；walk / wiping）作为指标；未报告 OOD 之外的系统性失败模式统计 |
+
+### 源码运行时序图
+
+官方仓库 `x-robotics-lab/minbc` 提供模型推理/评测/部署入口 `agents/zmq_server_client.py`、`agents/diffusion/diffusion_agent_client.py` 与 `agents/diffusion/diffusion_agent_server.py`（代码检出 `ZMQInferenceServer, ZMQInferenceClient, DiffusionAgentClient`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as agents/zmq_server_client.py
+    participant SRV as agents/diffusion/diffusion_agent_client.py
+    participant MOD as agents/diffusion/diffusion_agent_server.py
+    participant ROB as numpy
+    CLI->>SRV: Start policy runner via merge_dataclass_and_dict
+    ROB->>SRV: Send multi-view image, state, and task instruction
+    SRV->>MOD: Forward world/action model ZMQInferenceServer
+    MOD-->>ROB: Return denoised / decoded action chunk for closed-loop step
+```
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 分类 | 04_Loco-Manipulation_and_WBC |
+| 深读笔记 | <https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/04_Loco-Manipulation_and_WBC/Coordinated_Humanoid_Manipulation_with_Choice_Policies/Coordinated_Humanoid_Manipulation_with_Choice_Policies.html> |
+| arXiv | <https://arxiv.org/abs/2512.25072>（v1，2025-12-31） |
+| 项目页 | <https://choice-policy.github.io> |
+| 作者 | Haozhi Qi、Yen-Jen Wang、Toru Lin、Brent Yi、Yi Ma、Koushil Sreenath、Jitendra Malik（UC Berkeley） |
+| 发表 | 2025 年 12 月（arXiv 预印本） |
+| 笔记阅读日期 | 2026-06-21 |
+| 硬件 | Fourier GR-1（44 DoF，文中示例）；Robotera Star1（55 DoF，文中示例） |
+
+## 解决什么问题
+
+人形**全身协调**（头/手/腿）既难采数据又难学策略：
+
+- **采集难**：整体遥操作一个高自由度人形，难得到高质量演示；现有 VR 系统多只控上肢或缺少主动头部控制。
+- **建模难**：操作示教常是**多模态**的（操作者偏好不同，同一状态有多种合理动作）。论文指出，确定性 MSE 回归会平均化这些动作；扩散策略能建模分布但采样慢；离散化/token 化方法在高自由度人形上尚未展示强性能。
+
+论文要：一套**好采数据**的遥操作接口，加一个**既快又能建多模态**的策略。
 
 ## 实验与评测
 

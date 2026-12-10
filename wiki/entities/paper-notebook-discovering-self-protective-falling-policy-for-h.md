@@ -2,14 +2,15 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub, humanoid, fall-protection, deep-rl]
 status: complete
-updated: 2026-11-06
+updated: 2026-12-10
 arxiv: "2512.01336"
+summary: "受形态、动力学与控制策略限制，人形比四足/轮式更容易摔；而其体重大、质心高、自由度高，不受控跌倒会对自身与周围造成严重硬件损伤。已有研究多用基于控制的方法，难以覆盖多样跌倒场景，且可能引入不合适的人类先验。本文转而用大规模深度强化学习 + 课程学习，激励人形自行探索贴合自身形态与属性的护身跌倒策略。通过精心设计的奖励与域多样化课程，成功训练智能体探索跌落保护行为，并发现：通过形成「三角（triangle）」结构，刚性机体的跌落损伤可被显著降低。论文用全面指标与实验量化其表现、可视化跌倒行为，并成功迁移到真实平台。"
+original: ../../sources/papers/humanoid_pnb_discovering-self-protective-falling-policy-for-h.md
+sources:
+  - ../../sources/papers/humanoid_pnb_discovering-self-protective-falling-policy-for-h.md
 related:
   - ../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_discovering-self-protective-falling-policy-for-h.md
-summary: "受形态、动力学与控制策略限制，人形比四足/轮式更容易摔；而其体重大、质心高、自由度高，不受控跌倒会对自身与周围造成严重硬件损伤。已有研究多用基于控制的方法，难以覆盖多样跌倒场景，且可能引入不合适的人类先验。本文转而用大规模深度强化学习 + 课程学习，激励人形自行探索贴合自身形态与属性的护身跌倒策略。通过精心设计的奖励与域多样化课程，成功训练智能体探索跌落保护行为，并发现：通过形成「三角（triangle）」结构，刚性机体的跌落损伤可被显著降低。论文用全面指标与实验量化其表现、可视化跌倒行为，并成功迁移到真实平台。"
 ---
 
 # Discovering Self-Protective Falling Policy for Humanoid Robot via Deep Reinforcement Learning
@@ -60,12 +61,6 @@ flowchart TD
 ```
 
 图依据：论文 §III、§IV-B/C、§V-A/E 与 Fig.2（箭头为按文字顺序归纳，非原图直接复制）。
-
-## 解决什么问题
-
-已有人形跌倒控制研究多基于简化动力学，或依赖强人类先验（如用膝或骨盆减小冲击），或依赖预先计算的运动轨迹；另有工作需要硬件改动去模拟人体柔性。这些方法难以覆盖站立或行走、不同推力方向等多样跌落情形，真机实验也有限。
-
-论文的做法是：在 Isaac Gym 中用数千个并行环境训练，配合精心设计的奖励与课程，让智能体探索所有可能的跌倒行为，然后选出既降低损伤、又适合自身物理特性的那一个。
 
 ## 核心原理
 
@@ -124,6 +119,16 @@ flowchart TD
 | 源码运行时序图 | **不适用**（未见官方可运行代码） |
 
 **复现注意**：奖励项数量多、权重跨度大（从 $10^{-4}$ 到 $10^{1}$ 量级），建议逐项监控接触力与执行器冲量的变化；论文用 MuJoCo 检查跌倒过程，复现时也可做同样的跨仿真器检查（此为建议，非原文结论）。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+已有人形跌倒控制研究多基于简化动力学，或依赖强人类先验（如用膝或骨盆减小冲击），或依赖预先计算的运动轨迹；另有工作需要硬件改动去模拟人体柔性。这些方法难以覆盖站立或行走、不同推力方向等多样跌落情形，真机实验也有限。
+
+论文的做法是：在 Isaac Gym 中用数千个并行环境训练，配合精心设计的奖励与课程，让智能体探索所有可能的跌倒行为，然后选出既降低损伤、又适合自身物理特性的那一个。
 
 ## 实验与评测
 

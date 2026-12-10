@@ -1,23 +1,24 @@
 ---
 type: entity
+project_id: wildos-open-vocabulary-object-search
 tags: [paper, wildos, outdoor-navigation, objectnav, open-vocabulary, semantic-navigation, frontier-exploration, vision-foundation-model, eth, nasa-jpl, spot]
 status: complete
-updated: 2026-10-13
+updated: 2026-12-10
 arxiv: "2602.19308"
-project_id: wildos-open-vocabulary-object-search
-project: https://leggedrobotics.github.io/wildos/
-code: https://github.com/nasa-jpl/nebula2-wildos
 venue: "IEEE Transactions on Field Robotics (T-FR), accepted"
-related:
-  - ../tasks/zero-shot-object-navigation.md
-  - ./paper-travexplorer.md
-  - ./robot-lab.md
+project: "https://leggedrobotics.github.io/wildos/"
+code: "https://github.com/nasa-jpl/nebula2-wildos"
+summary: "WildOS（arXiv:2602.19308，NASA JPL / ETH Zurich RSL）：将 ExploRFM 的视觉 frontier、可通行性和开放词汇目标评分融合到稀疏几何导航图，并以粒子滤波估计深度视野外目标位置；Spot 上展示越野与城市闭环搜索。代码与 frontier 标注集采用 Apache-2.0 开放。"
+original: ../../sources/papers/wildos_arxiv_2602_19308.md
 sources:
   - ../../sources/papers/wildos_arxiv_2602_19308.md
   - ../../sources/sites/wildos-project.md
   - ../../sources/repos/nebula2-wildos.md
   - ../../sources/datasets/wildos-frontiers.md
-summary: "WildOS（arXiv:2602.19308，NASA JPL / ETH Zurich RSL）：将 ExploRFM 的视觉 frontier、可通行性和开放词汇目标评分融合到稀疏几何导航图，并以粒子滤波估计深度视野外目标位置；Spot 上展示越野与城市闭环搜索。代码与 frontier 标注集采用 Apache-2.0 开放。"
+related:
+  - ../tasks/zero-shot-object-navigation.md
+  - ./paper-travexplorer.md
+  - ./robot-lab.md
 ---
 
 # WildOS：在野外用开放词汇目标搜索
@@ -69,39 +70,6 @@ flowchart LR
 3. **把视觉线索变成空间目标估计。** 多视角目标相似性经粒子滤波式三角定位，给出当前深度范围外的粗略 3D 位置，再参与图节点评分。
 4. **分层规划保留几何约束。** 视觉模块决定值得探索的方向；导航图和图规划组织路径，局部导航生成安全运动。
 
-## 源码运行时序图
-
-官方仓库 [nasa-jpl/nebula2-wildos](https://github.com/nasa-jpl/nebula2-wildos) 提供 ROS 2 视觉导航与图建图/规划入口：
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Op as 操作员
-    participant Cam as Spot RGB 深度与里程计
-    participant FM as explorfm / ExploRFM
-    participant Nav as visual_navigation / WildOS
-    participant Tri as triangulation3d
-    participant Map as graphnav_mapper
-    participant Plan as graphnav_planner
-    participant Local as Nav2 局部导航
-    participant Spot as Spot 底盘
-    Op->>Nav: 启动 wildos_launch.py 与目标查询
-    Op->>Map: 启动图建图节点
-    Op->>Plan: 启动图规划节点
-    Cam->>FM: 当前图像与开放词汇查询
-    FM-->>Nav: frontier / 可通行性 / 目标相似度
-    Cam->>Tri: 多视角目标证据
-    Tri-->>Nav: 粗略 3D 目标位置
-    Cam->>Map: 几何与定位输入
-    Map-->>Nav: 稀疏导航图与 frontier
-    Nav->>Plan: 语义评分后的高层目标
-    Plan->>Local: 路径与局部目标
-    Local->>Spot: 安全运动指令
-    Spot-->>Cam: 新视角与传感器数据
-```
-
-运行链路要点：visual_navigation 编排语义评分与导航；graphnav_mapper / graphnav_planner 提供空间记忆与图级路径；triangulation3d 估计视野外目标位置；运行还依赖 Elevation Mapping CuPy、DLIO 和 Nav2 等外部节点。
-
 ## 工程实践
 
 | 项目 | 复现要点 |
@@ -131,14 +99,6 @@ sequenceDiagram
 4. **部署是系统工程。** 复现需要 ROS 2、里程计、地图、图规划和 Nav2 等组件协调运行。
 5. **演示视频不是统一基准。** 项目页未给出所有试验可对齐的完整数字表。
 
-## 局限与风险
-
-- 开放词汇图像相似度本身不能证明地面可通行；遮挡、外观相似目标和光照变化可能造成偏差。
-- 粒子滤波式目标位置是规划线索，不是精确测距或完整 3D 重建。
-- ROS 外部组件、坐标系、时间戳和 topic 配置带来较高集成成本。
-- 运动安全仍依赖几何感知、定位质量和局部规划。
-- 本归档未复现完整 Docker / Spot 实验，也未独立运行 ROS launch。
-
 ## 与其他工作对比
 
 | 工作 | 关联与区别 |
@@ -147,6 +107,14 @@ sequenceDiagram
 | [TravExplorer](./paper-travexplorer.md) | 都利用语义线索指导导航；WildOS 面向户外开放词汇目标搜索，TravExplorer 侧重可通行性探索 |
 | [Robot Lab](./robot-lab.md) | 共享 ETH Zurich RSL 生态，任务与系统不同 |
 | [视觉–语言导航](../tasks/vision-language-navigation.md) | WildOS 用语言指定物体目标；VLN 通常跟随逐步路径指令 |
+
+## 局限与风险
+
+- 开放词汇图像相似度本身不能证明地面可通行；遮挡、外观相似目标和光照变化可能造成偏差。
+- 粒子滤波式目标位置是规划线索，不是精确测距或完整 3D 重建。
+- ROS 外部组件、坐标系、时间戳和 topic 配置带来较高集成成本。
+- 运动安全仍依赖几何感知、定位质量和局部规划。
+- 本归档未复现完整 Docker / Spot 实验，也未独立运行 ROS launch。
 
 ## 关联页面
 

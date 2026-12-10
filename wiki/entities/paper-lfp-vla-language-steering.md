@@ -1,15 +1,14 @@
 ---
 type: entity
 project_id: lfp-vla-language-steering
-tags:
-  - paper
-  - vla
-  - cmu
-  - conformal-prediction
-  - language-steering
+tags: [paper, vla, cmu, conformal-prediction, language-steering]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2606.12299"
+summary: "Learning What to Say to Your VLA（arXiv:2606.12299，CMU）：冻结 π0.5 不动，只学一个闭环语言反馈策略（LFP）改写指令，并用保形校准的改进头在可能有害时退回原指令；LIBERO-OOD 仿真与 Franka 真机验证。"
+original: ../../sources/papers/lfp-vla-language-steering_arxiv_2606_12299.md
+sources:
+  - ../../sources/papers/lfp-vla-language-steering_arxiv_2606_12299.md
 related:
   - ../methods/vla.md
   - ../concepts/foundation-policy.md
@@ -23,10 +22,6 @@ related:
   - ./paper-class-conditional-conformal-stl-inference.md
   - ./paper-dreamsteer-vla-deployment-steering.md
   - ./paper-saycan.md
-sources:
-  - ../../sources/papers/lfp-vla-language-steering_arxiv_2606_12299.md
-summary: "Learning What to Say to Your VLA（arXiv:2606.12299，CMU）：冻结 π0.5 不动，只学一个闭环语言反馈策略（LFP）改写指令，并用保形校准的改进头在可能有害时退回原指令；LIBERO-OOD 仿真与 Franka 真机验证。"
-original: ../../sources/papers/lfp-vla-language-steering_arxiv_2606_12299.md
 ---
 
 # Learning What to Say to Your VLA（LFP，arXiv:2606.12299）
@@ -91,6 +86,10 @@ flowchart TD
 - **延迟（附录表 13）：** VLA 单独 68 ms（14.7 Hz）；加 π_RFT 后总计 274 ms（3.6 Hz），瓶颈是自回归语言生成。作者建议蒸馏、缓存或异步更新（未验证）。
 - **提示词模板：** 任务分解、叙述、改写、闭环指令四个模板见附录图 8-11。
 
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 评测证据与清单说法的对比核对
 
 清单摘要：「Searches for language that improves a frozen VLA's closed-loop success and distills it into a test-time language feedback policy.」
@@ -110,6 +109,12 @@ LFP 展示了冻结 VLA 后通过闭环改写语言改善执行的路径，但�
 - 部署时保留校准后的退回原指令机制，并单独测试有害改写。
 - 同时记录教师搜索 rollout、推理延迟和成功率，不能只用保留的成功轨迹数估计成本。
 - 对新组合任务逐项验收，部分任务全失败表明语言反馈不能覆盖所有控制缺口。
+
+## Awesome Agentic Robots 导航补充
+
+- **论文入口：** [arXiv:2606.12299](https://arxiv.org/abs/2606.12299)。
+- **项目或官方发布入口：** [项目页](https://hyunjoe.xyz/LanguagePolicy)。
+- **清单记录：** `survey_ax_2606_12299`；本次仅补充身份与链接，未重新通读或核验已有结论。
 
 ## 局限
 
@@ -151,9 +156,3 @@ LFP 展示了冻结 VLA 后通过闭环改写语言改善执行的路径，但�
 - [VLA 方法页](../methods/vla.md)
 - [arXiv PDF](https://arxiv.org/pdf/2606.12299v1)
 - 论文相关工作：Wu 等 *Do What You Say*（arXiv:2510.16281，LIBERO-OOD 来源）、Jain 等 *A smooth sea never made a skilled sailor*（arXiv:2506.05294，学习搜索）
-
-## Awesome Agentic Robots 导航补充
-
-- **论文入口：** [arXiv:2606.12299](https://arxiv.org/abs/2606.12299)。
-- **项目或官方发布入口：** [项目页](https://hyunjoe.xyz/LanguagePolicy)。
-- **清单记录：** `survey_ax_2606_12299`；本次仅补充身份与链接，未重新通读或核验已有结论。

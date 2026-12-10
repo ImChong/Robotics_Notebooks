@@ -1,24 +1,22 @@
 ---
 type: entity
-tags:
-  - paper
-  - reinforcement-learning
-  - manipulation
-status: complete
-updated: 2026-10-31
-arxiv: "2610.27736"
 project_id: awls-advantage-weighted-latent-steering
-project: https://awls-corl2026.github.io/
+tags: [paper, reinforcement-learning, manipulation]
+status: complete
+updated: 2026-12-10
+arxiv: "2610.27736"
+project: "https://awls-corl2026.github.io/"
+summary: "AWLS：面向单步生成式机器人操作策略的优势加权潜在引导（arXiv:2610.27736）：AWLS 将优势加权与潜在空间引导结合，通过动作价值信息调整生成式策略的潜在表示，研究在保留单步生成效率的同时改善操作性能。论文已被 CoRL 2026 接收。"
+original: ../../sources/papers/awls-advantage-weighted-latent-steering_arxiv_2610_27736.md
+sources:
+  - ../../sources/papers/awls-advantage-weighted-latent-steering_arxiv_2610_27736.md
+  - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md
+  - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
 related:
   - ../overview/senlanke-weekly-2026-10-19-23-manipulation-technology-map.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
   - ../overview/embodied-station-2026-10-31-50-papers-technology-map.md
-sources:
-  - ../../sources/papers/awls-advantage-weighted-latent-steering_arxiv_2610_27736.md
-  - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md
-  - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
-summary: "AWLS：面向单步生成式机器人操作策略的优势加权潜在引导（arXiv:2610.27736）：AWLS 将优势加权与潜在空间引导结合，通过动作价值信息调整生成式策略的潜在表示，研究在保留单步生成效率的同时改善操作性能。论文已被 CoRL 2026 接收。"
 ---
 
 # AWLS：面向单步生成式机器人操作策略的优势加权潜在引导
@@ -76,9 +74,9 @@ flowchart TD
 
 > Human-collected real-world robotic manipulation demonstrations often contain mixed-quality trajectories, including hesitant, indirect, or inefficient action segments. While diffusion- and flow-based policies can model such multimodal data, standard behavior cloning (BC) assigns equal likelihood to all demonstrated actions and may therefore reproduce suboptimal modes.
 
-## 源码运行时序图
+## 工程实践
 
-**不适用**：arXiv 摘要页/评论给出项目页或外链（https://awls-corl2026.github.io/）；未发现代码仓库链接，无可对齐的官方代码流程。
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 实验与评测
 
@@ -100,6 +98,10 @@ flowchart TD
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [senlanke-weekly-2026-10-19-23-manipulation-technology-map](../overview/senlanke-weekly-2026-10-19-23-manipulation-technology-map.md)
@@ -112,6 +114,7 @@ flowchart TD
 - [wechat_senlanke_weekly_manipulation_2026-10-19_23.md](../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md)
 - [arXiv:2610.27736](https://arxiv.org/abs/2610.27736)
 - [arXiv PDF](https://arxiv.org/pdf/2610.27736)：已通读方法部分（实验与附录以略读为准）：摘要、§1 引言、§2 相关工作（节选）、§3 方法（3.1–3.4 与 Optimization and deployment）、§4.1–4.3 实验设定
+- [wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31](../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md)
 
 ## 推荐继续阅读
 

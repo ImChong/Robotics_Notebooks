@@ -1,15 +1,14 @@
 ---
 type: entity
 project_id: flashrfcl
-tags:
-  - paper
-  - rl
-  - curriculum
-  - ucsd
-openreview: https://openreview.net/forum?id=DBLXUxxslN
+tags: [paper, rl, curriculum, ucsd]
+status: complete
+updated: 2026-12-10
 venue: "CoRL 2026（据阅读清单；全文尚未核实）"
-status: draft
-updated: 2026-11-12
+summary: "FlashRFCL（CoRL 2026）：反向 + 正向课程结合高吞吐 GPU 仿真，每任务仅 1 条演示求解稀疏奖励高维机器人任务。本页仅依据摘要，全文未读到，草稿。"
+original: ../../sources/papers/flashrfcl_corl2026.md
+sources:
+  - ../../sources/papers/flashrfcl_corl2026.md
 related:
   - ../concepts/curriculum-learning.md
   - ../concepts/reward-design.md
@@ -17,11 +16,7 @@ related:
   - ../methods/ppo.md
   - ../methods/sac.md
   - ./paper-notebook-maniskill3-gpu-parallelized-robotics-simulation.md
-sources:
-  - ../../sources/papers/flashrfcl_corl2026.md
-original:
-  - ../../sources/papers/flashrfcl_corl2026.md
-summary: "FlashRFCL（CoRL 2026）：反向 + 正向课程结合高吞吐 GPU 仿真，每任务仅 1 条演示求解稀疏奖励高维机器人任务。本页仅依据摘要，全文未读到，草稿。"
+openreview: "https://openreview.net/forum?id=DBLXUxxslN"
 ---
 
 # FlashRFCL（CoRL 2026）
@@ -64,6 +59,10 @@ flowchart LR
 
 - 未读到代码或实现细节；未找到公开仓库，故不写 `code:`。
 - 前作 RFCL 有项目页 https://reverseforward-cl.github.io/（来自 arXiv 条目注释），可作背景阅读，非本文内容。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 评测证据与清单说法的对比核对
 

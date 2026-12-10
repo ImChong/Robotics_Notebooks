@@ -2,14 +2,15 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub, motion-synthesis, motion-matching, siggraph]
 status: complete
-updated: 2026-11-06
+updated: 2026-12-10
 arxiv: "2306.00378"
+summary: "GenMM 是一个生成模型，从单段或少量范例序列中\"挖（mine）\"出尽可能多样的动作。与现有数据驱动方法（通常需长时离线训练、易出视觉伪影、在大型复杂骨架上易失败）形成鲜明对比，GenMM 继承了知名 Motion Matching 方法的免训练特性与卓越质量。框架还可扩展到动作补全、关键帧引导生成、无限循环、动作重组等场景。核心是一个生成式动作匹配模块，用双向视觉相似度作代价函数，配多阶段框架从随机初始化逐步细化。它能在几分之一秒内合成高质量动作、处理复杂大型骨架、从极少范例生成多样动作。"
+original: ../../sources/papers/humanoid_pnb_example-based-motion-synthesis-via-generative-mo.md
+sources:
+  - ../../sources/papers/humanoid_pnb_example-based-motion-synthesis-via-generative-mo.md
 related:
   - ../overview/paper-notebook-category-14-human-motion.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_example-based-motion-synthesis-via-generative-mo.md
-summary: "GenMM 是一个生成模型，从单段或少量范例序列中\"挖（mine）\"出尽可能多样的动作。与现有数据驱动方法（通常需长时离线训练、易出视觉伪影、在大型复杂骨架上易失败）形成鲜明对比，GenMM 继承了知名 Motion Matching 方法的免训练特性与卓越质量。框架还可扩展到动作补全、关键帧引导生成、无限循环、动作重组等场景。核心是一个生成式动作匹配模块，用双向视觉相似度作代价函数，配多阶段框架从随机初始化逐步细化。它能在几分之一秒内合成高质量动作、处理复杂大型骨架、从极少范例生成多样动作。"
 ---
 
 # Example-based Motion Synthesis via Generative Motion Matching
@@ -124,6 +125,10 @@ $$
 | 官方仓库 | 未核实到可访问的官方代码或数据仓库；论文还提到已开发网页界面与 Blender 插件，公开发布状态未核实 |
 | 源码运行时序图 | **不适用**（代码与可运行入口未核实到，按规则不写 `sequenceDiagram`） |
 
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 评测
 
 主要指标与论文 Table 1 一致（单范例、65 关节角色、约 500 帧范例、合成两倍长度的序列，原文报告，未独立复现）：
@@ -171,7 +176,7 @@ $$
 - **运动学方法**：方法是运动学层面的 patch 拼接，不含动力学与物理约束；直接用于人形机器人控制前，需要重定向、物理可行性检查与仿真验证（未在本文中验证）。
 - **开源状态未核实**：作者宣称将发布代码与数据，但截至入库核查，项目页不可打开且未找到官方仓库，复现需以论文描述为准。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-14-human-motion](../overview/paper-notebook-category-14-human-motion.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

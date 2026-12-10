@@ -2,21 +2,26 @@
 type: overview
 tags: [loco-manipulation, contact-rich, category-hub, survey, generative-models, sim2real]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 summary: "Loco-Manip 接触专题 · 03 生成式补数（7 篇）— 生成视频、3D 资产、高斯场景与仿真能否提供可训练接触轨迹？"
+original: ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
+sources:
+  - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
 related:
   - ./loco-manip-contact-technology-map.md
   - ./loco-manip-contact-category-01-contact-data.md
   - ./loco-manip-8-papers-technology-map.md
   - ../entities/paper-synthetic-video-humanoid-tasks.md
   - ../methods/generative-world-models.md
-sources:
-  - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
 ---
 
 # Loco-Manip 接触分类 03：生成式路线补数据
 
 > **分类页**：对应 [具身智能研究室 · Loco-Manip 接触专题](https://mp.weixin.qq.com/s/UjShbwl8p1h9ukymfiRNaw) 的 **03 生成式补数** 段；总地图见 [接触五段链路技术地图](./loco-manip-contact-technology-map.md)。
+
+## 一句话定义
+
+**Loco-Manip 接触分类 03：生成式路线补数据**：Loco-Manip 接触专题 · 03 生成式补数（7 篇）— 生成视频、3D 资产、高斯场景与仿真能否提供可训练接触轨迹？
 
 ## 英文缩写速查
 
@@ -26,6 +31,25 @@ sources:
 | VLA | Vision-Language-Action | LEGS 等用高斯场景生成 VLA 训练数据 |
 | Sim2Real | Simulation to Reality | OASIS 仿真遥操作 → 域随机化 → 真机 |
 | RL | Reinforcement Learning | Humanoid-DART 扩散轨迹 + RL 跟踪 |
+
+## 为什么重要
+
+- **研究与工程定位：** Loco-Manip 接触专题 · 03 生成式补数（7 篇）— 生成视频、3D 资产、高斯场景与仿真能否提供可训练接触轨迹？
+- **知识网络作用：** 补充同类方法、系统边界与选型证据，支撑下游控制器或系统集成设计。
+
+## 核心机制
+
+Loco-Manip 接触专题 · 03 生成式补数（7 篇）— 生成视频、3D 资产、高斯场景与仿真能否提供可训练接触轨迹？
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 核心问题
 
@@ -69,6 +93,10 @@ flowchart LR
     I --> CHECK
     CHECK --> OUT
 ```
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 

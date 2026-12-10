@@ -1,17 +1,14 @@
 ---
 type: entity
 project_id: dynamicalnodes
-tags:
-  - paper
-  - ros2
-  - control
-  - software-framework
-  - prototyping
+tags: [paper, ros2, control, software-framework, prototyping]
 status: complete
-updated: 2026-11-09
+updated: 2026-12-10
 arxiv: "2611.07565"
-code: https://github.com/nehalsinghmangat/dynamicalnodes
-original:
+code: "https://github.com/nehalsinghmangat/dynamicalnodes"
+summary: "dynamicalnodes（arXiv:2611.07565）：把控制器、被控对象、观测器等模块写成离散时间 (f, h) 函数对，先在 Python 循环里组合仿真，再由 ROSNode 自动生成 rclpy 文件，得到与框图一一对应的 ROS 2 节点图；仅用单变量巡航控制演示，无定量评测与真机实验。"
+original: ../../sources/papers/dynamicalnodes_arxiv_2611_07565.md
+sources:
   - ../../sources/papers/dynamicalnodes_arxiv_2611_07565.md
 related:
   - ../concepts/ros2-basics.md
@@ -20,9 +17,6 @@ related:
   - ../methods/pid-control.md
   - ../methods/model-predictive-control.md
   - ../concepts/sim2real.md
-sources:
-  - ../../sources/papers/dynamicalnodes_arxiv_2611_07565.md
-summary: "dynamicalnodes（arXiv:2611.07565）：把控制器、被控对象、观测器等模块写成离散时间 (f, h) 函数对，先在 Python 循环里组合仿真，再由 ROSNode 自动生成 rclpy 文件，得到与框图一一对应的 ROS 2 节点图；仅用单变量巡航控制演示，无定量评测与真机实验。"
 ---
 
 # dynamicalnodes（arXiv:2611.07565）
@@ -94,6 +88,10 @@ flowchart LR
 - **典型用法：** 把文献里的控制或估计算法改写成 (f, h)，在 for 循环中验证，再生成节点。论文建议性能确认后可改写成 C++ 或包进 ros2_control（V 节）。
 - **与既有工具的分工（V 节，作者自述）：** python-control 可作辅助分析；ros2_control 偏最终实现，不适合快速原型。
 - **参数重算（我的观察）：** 从 Fig. 14 到 Fig. 16，dt 变了，F、B、Q 必须由用户手动重算，框架不自动做时间离散换算。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 评测与结果
 

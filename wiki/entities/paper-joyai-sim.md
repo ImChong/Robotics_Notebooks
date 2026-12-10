@@ -1,14 +1,13 @@
 ---
 type: entity
 project_id: joyai-sim
-arxiv: "2606.16776"
-project: https://joyai-sim.github.io/
 tags: [paper, jd, manipulation, robotic-data, real2sim, digital-twin, evaluation]
 status: complete
-updated: 2026-12-08
+updated: 2026-12-10
+arxiv: "2606.16776"
+project: "https://joyai-sim.github.io/"
 summary: "京东 JoyAI-Sim（v1 名为 DataLadder）在数字孪生上对齐真机评测、筛查合成轨迹，并用仿真把人类视频转成机器人视角与动作数据。"
-original:
-  - ../../sources/papers/joyai-sim-arxiv-2606-16776.md
+original: ../../sources/papers/joyai-sim-arxiv-2606-16776.md
 sources:
   - ../../sources/papers/joyai-sim-arxiv-2606-16776.md
   - ../../sources/sites/joyai-sim.md
@@ -86,6 +85,10 @@ sequenceDiagram
   V-->>J: loadedmetadata
   J->>V: 初始化时间位置并尝试播放
 ```
+
+### 源码运行时序图
+
+**不适用**：官方入口 https://github.com/JoyAI-Sim/JoyAI-Sim.github.io 经核查仅包含项目静态主页或占位说明，未提供可独立运行的训练/推理代码入口。
 
 ## 评测与对比
 

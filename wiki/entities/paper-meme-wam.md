@@ -1,14 +1,13 @@
 ---
 type: entity
 project_id: meme-wam
-arxiv: "2612.03426"
-project: https://thu-wangmx.github.io/MemE-WAM/
-status: complete
-updated: 2026-12-04
 tags: [paper, world-action-model, memory, tsinghua, spirit-ai, ustc, sjtu, university-of-manchester]
+status: complete
+updated: 2026-12-10
+arxiv: "2612.03426"
+project: "https://thu-wangmx.github.io/MemE-WAM/"
 summary: "按远近为视觉历史分配不同的时空分辨率，训练时用过去与未来的潜在转移监督整形历史表达，推理不运行该预测分支。"
-original:
-  - ../../sources/papers/meme_wam_arxiv_2612_03426.md
+original: ../../sources/papers/meme_wam_arxiv_2612_03426.md
 sources:
   - ../../sources/papers/meme_wam_arxiv_2612_03426.md
 related:
@@ -57,18 +56,22 @@ flowchart LR
     V --> F["仅训练：未来视频预测"]
 ```
 
+## 工程实践与局限
+
+在相同视觉 token 预算下比较均匀抽帧和多尺度压缩，再通过短时显著提示与较长遮挡的消融判断保留了哪些信息。分别记录压缩历史长度、动作段推理时延及实际发动作节拍。
+
+**源码运行时序图：不适用。** 官方页面的 Code 与 Model 均待发布，现有视频和论文图不能替代源码或运行验证。
+
+### 源码运行时序图
+
+**不适用**：官方入口 https://github.com/Thu-WangMX/MemE-WAM 经核查仅包含项目静态主页或占位说明，未提供可独立运行的训练/推理代码入口。
+
 ## 评测与对比
 
 - RMBench 9 项，每项 100 次，平均 **87.0%**；RoboMME 16 项、每项 50 个固定留出测试，平均 **69.5%**。RoboMME 同长历史配置加 LT 从 **59.25%** 到 **69.50%**；同 token 预算的均匀采样加 LT 为 66.88%。
 - Franka Panda 的三项记忆操作，每项 20 次，逐项为 **65%、90%、75%**，平均 **76.7%**，对照 LingBot-VA 为 60.0%；只是使用预定义初始化的有限测试。
 - 论文在 RTX 4090D 上对 RMBench 的 32 步动作段测 30 次，默认 **244 ms** vs LingBot-VA 687 ms；同用编译和速度缓存 **127 ms** vs 511 ms。加速设置下 MemE-WAM 成功率为 **86.7%**，不是默认 87.0%。比值是动作段推理，不是机械臂闭环频率。
 - RoboMME 中 75 个 VAE latent 的长历史从 576 tokens 压至 72 tokens，延迟从 281 降至 241 ms，但成功率由 69.5% 到 46.4%；压缩不是无损。
-
-## 工程实践与局限
-
-在相同视觉 token 预算下比较均匀抽帧和多尺度压缩，再通过短时显著提示与较长遮挡的消融判断保留了哪些信息。分别记录压缩历史长度、动作段推理时延及实际发动作节拍。
-
-**源码运行时序图：不适用。** 官方页面的 Code 与 Model 均待发布，现有视频和论文图不能替代源码或运行验证。
 
 ## 结论
 
@@ -77,6 +80,10 @@ flowchart LR
 - 测短事件、计数与遮挡，确保压缩未丢掉决定性证据。
 - 同时比较成功率和时延，报告编译及缓存状态。
 - 没有公开权重和代码，先以论文的方法与指标口径做参考。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 

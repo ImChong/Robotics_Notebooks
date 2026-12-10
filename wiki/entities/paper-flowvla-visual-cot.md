@@ -1,26 +1,22 @@
 ---
 type: entity
 project_id: flowvla-visual-cot
-tags:
-  - paper
-  - vla
-  - world-model
-  - optical-flow
-  - visual-cot
+tags: [paper, vla, world-model, optical-flow, visual-cot]
 status: complete
-updated: 2026-11-05
+updated: 2026-12-10
 arxiv: "2508.18269"
-project: https://irpn-lab.github.io/FlowVLA/
+project: "https://irpn-lab.github.io/FlowVLA/"
+summary: "FlowVLA（Visual CoT）（arXiv:2508.18269）：FlowVLA 提出 Visual Chain of Thought：让 VLA 内部的世界模型先推理运动动力学再生成未来帧，显式链路为 v_t → f_t → v_{t+1}，其中 f_t 是编码运动的中间光流预测。"
+original: ../../sources/papers/flowvla_visual_cot_arxiv_2508_18269.md
+sources:
+  - ../../sources/papers/flowvla_visual_cot_arxiv_2508_18269.md
+  - ../../sources/blogs/wechat_xinjiqishijue_embodied_algorithm_stack_2026-11-04.md
 related:
   - ../methods/vla.md
   - ../concepts/world-action-models.md
   - ../entities/paper-flowvla-pluggable-3d-flow.md
   - ../entities/paper-flowvla-quantitative-robotic-pouring.md
   - ../overview/embodied-algorithm-stack-2026-vla-diffusion-rl-world-model.md
-sources:
-  - ../../sources/papers/flowvla_visual_cot_arxiv_2508_18269.md
-  - ../../sources/blogs/wechat_xinjiqishijue_embodied_algorithm_stack_2026-11-04.md
-summary: "FlowVLA（Visual CoT）（arXiv:2508.18269）：FlowVLA 提出 Visual Chain of Thought：让 VLA 内部的世界模型先推理运动动力学再生成未来帧，显式链路为 v_t → f_t → v_{t+1}，其中 f_t 是编码运动的中间光流预测。"
 ---
 
 # FlowVLA（Visual CoT）
@@ -44,6 +40,22 @@ summary: "FlowVLA（Visual CoT）（arXiv:2508.18269）：FlowVLA 提出 Visual 
 ## 为什么重要
 
 - 在文章的 2026 算法栈里属于：VLA层；总览见 [2026 具身智能算法栈：VLA、扩散策略、强化学习与世界模型（一手核对版）](../overview/embodied-algorithm-stack-2026-vla-diffusion-rl-world-model.md)。
+
+## 核心机制
+
+FlowVLA（Visual CoT）（arXiv:2508.18269）：FlowVLA 提出 Visual Chain of Thought：让 VLA 内部的世界模型先推理运动动力学再生成未来帧，显式链路为 v_t → f_t → v_{t+1}，其中 f_t 是编码运动的中间光流预测。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 一手资料（arXiv 摘要页）
 
@@ -102,6 +114,10 @@ flowchart TD
 - **文章：** 文章把 FlowVLA 归为 2026 下半年针对长程与推理的架构创新之一：「引入视觉思维链进行运动推理」。
 - **核对：** 摘要与文章一致。库内另有两篇同名 FlowVLA（pluggable-3d-flow、quantitative-robotic-pouring），是别的论文，本节点对应 arXiv:2508.18269。
 
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [生成式世界模型](../methods/generative-world-models.md) — 延伸阅读，预测环境演化。
@@ -116,3 +132,9 @@ flowchart TD
 - [flowvla_visual_cot_arxiv_2508_18269.md](../../sources/papers/flowvla_visual_cot_arxiv_2508_18269.md)
 - [wechat_xinjiqishijue_embodied_algorithm_stack_2026-11-04.md](../../sources/blogs/wechat_xinjiqishijue_embodied_algorithm_stack_2026-11-04.md)
 - [arXiv:2508.18269](https://arxiv.org/abs/2508.18269)
+
+## 继续阅读
+
+- [vla](../methods/vla.md)
+- [world-action-models](../concepts/world-action-models.md)
+- [paper-flowvla-pluggable-3d-flow](../entities/paper-flowvla-pluggable-3d-flow.md)

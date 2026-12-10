@@ -1,18 +1,19 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
-status: stub
-updated: 2026-10-06
+status: complete
+updated: 2026-12-10
 arxiv: "1901.08652"
-related:
-  - ../overview/paper-notebook-category-03-high-impact-selection.md
-  - ../overview/humanoid-paper-notebooks-index.md
-  - ../overview/freedof-sim2real-44-papers-technology-map.md
+summary: "把\"电机 + 减速箱 + 控制器 + 通信延迟\"全部用一个 MLP 致动器网络（actuator network）离线辨识，然后在刚体动力学 + actuator net 的混合仿真器里做高速 RL 训练，最终把策略零样本搬到 ANYmal 上，让它能跟随速度指令、奔跑（最高 1.5 m/s，比厂家 MPC 快 25%）以及从任意倒地姿态自主翻身爬起——首次系统性证明 sim-to-real RL 可以在真实四足上稳定落地。"
+original: ../../sources/papers/humanoid_pnb_learning-agile-and-dynamic-motor-skills-for-legg.md
 sources:
   - ../../sources/papers/freedof_sim2real_44_catalog.md
   - ../../sources/papers/humanoid_pnb_learning-agile-and-dynamic-motor-skills-for-legg.md
   - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
-summary: "把\"电机 + 减速箱 + 控制器 + 通信延迟\"全部用一个 MLP 致动器网络（actuator network）离线辨识，然后在刚体动力学 + actuator net 的混合仿真器里做高速 RL 训练，最终把策略零样本搬到 ANYmal 上，让它能跟随速度指令、奔跑（最高 1.5 m/s，比厂家 MPC 快 25%）以及从任意倒地姿态自主翻身爬起——首次系统性证明 sim-to-real RL 可以在真实四足上稳定落地。"
+related:
+  - ../overview/paper-notebook-category-03-high-impact-selection.md
+  - ../overview/humanoid-paper-notebooks-index.md
+  - ../overview/freedof-sim2real-44-papers-technology-map.md
 ---
 
 # Learning Agile and Dynamic Motor Skills for Legged Robots
@@ -48,6 +49,12 @@ flowchart TD
 
 图依据：论文 Fig.1（四步流程）与 Materials and Methods（Modeling rigid-body dynamics / Modeling the actuation / Policy training details）。
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -70,12 +77,20 @@ flowchart TD
 - 适用边界：结论建立在 ANYmal 这一具体平台的致动器辨识之上，换硬件需要重新采数据、重训致动器网络。
 - 本页为策展笔记摘要，量化 benchmark、消融与实机指标以深读笔记与论文 PDF 为准，不要把本页当数据来源引用。
 
+## 与其他工作对比
+
+- 与 [paper-notebook-category-03-high-impact-selection](../overview/paper-notebook-category-03-high-impact-selection.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md)、[freedof-sim2real-44-papers-technology-map](../overview/freedof-sim2real-44-papers-technology-map.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
 - [腿足运动控制](../tasks/locomotion.md) — 延伸阅读，对照腿足移动任务。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-03-high-impact-selection](../overview/paper-notebook-category-03-high-impact-selection.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)
@@ -87,6 +102,8 @@ flowchart TD
 - 论文：<https://arxiv.org/abs/1901.08652>
 - [arXiv PDF](https://arxiv.org/pdf/1901.08652)：已通读方法部分（实验与附录以略读为准）：引言、Fig.1 方法概述、Materials and Methods（刚体建模、actuator net、策略训练与部署细节）；结果与补充材料仅略读
 - 核对（2026-11-02）：对照 arXiv:1901.08652 Introduction 与 Method（Modeling the actuation），actuator net 为 MLP 而非 LSTM、仿真器为刚体仿真 + actuator net 的混合仿真器；已修正一句话定义、summary、结论；流程总览图与论文一致，未改。
+- [freedof_sim2real_44_catalog](../../sources/papers/freedof_sim2real_44_catalog.md)
+- [wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23](../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md)
 
 ## 推荐继续阅读
 

@@ -1,20 +1,20 @@
 ---
-
 type: entity
 tags: [paper, egocentric, ego-survey, embodied-ai, stanford]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2605.30282"
-code: https://zuo-kuangji.github.io/Gaze2Act/
+code: "https://zuo-kuangji.github.io/Gaze2Act/"
 summary: "将人类第一视角 gaze 映射到机器人视角，作为 VLA 条件输入，补语言难以精确描述的空间意图。"
-related:
-  - ../overview/ego-9-papers-technology-map.md
-  - ../overview/ego-category-02-human-to-robot.md
-  - ../methods/vla.md
+original: ../../sources/papers/ego_survey_05_gaze2act.md
 sources:
   - ../../sources/papers/ego_survey_05_gaze2act.md
   - ../../sources/blogs/wechat_embodied_ai_lab_ego_9_papers_survey.md
   - ../../sources/papers/ego_9_papers_catalog.md
+related:
+  - ../overview/ego-9-papers-technology-map.md
+  - ../overview/ego-category-02-human-to-robot.md
+  - ../methods/vla.md
 ---
 
 # Gaze2Act
@@ -57,16 +57,6 @@ flowchart TD
 
 图依据：论文 §3.1–§3.4 / Fig.2。
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 05/9 |
-| 分组 | 02 人→机器人 |
-| 出处 | 2026 · arXiv |
-| 论文/项目 | <https://arxiv.org/abs/2605.30282> |
-| 代码/项目 | <https://zuo-kuangji.github.io/Gaze2Act/> |
-
 ## 核心机制（归纳）
 
 ### 1）策展导读要点
@@ -81,6 +71,22 @@ Gaze2Act 做的事情，是把人的第一视角 gaze 映射到机器人视角�
 
 对于机器人来说，真正难的常常不是“听懂拿杯子”，而是知道到底拿哪个、从哪里接近、什么时候目标变了。视线就是一种低负担、高密度的信号。
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：官方入口 https://github.com/zuo-kuangji/Gaze2Act 经核查仅包含项目静态主页或占位说明，未提供可独立运行的训练/推理代码入口。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 05/9 |
+| 分组 | 02 人→机器人 |
+| 出处 | 2026 · arXiv |
+| 论文/项目 | <https://arxiv.org/abs/2605.30282> |
+| 代码/项目 | <https://zuo-kuangji.github.io/Gaze2Act/> |
+
 ## 结论
 
 **Gaze2Act 的定位是给 VLA 补一条语言之外的意图通道：把人的第一视角 gaze 跨视角映射到机器人视角，再作为策略的条件输入。**
@@ -90,16 +96,20 @@ Gaze2Act 做的事情，是把人的第一视角 gaze 映射到机器人视角�
 - 适用边界：输入前提是人在场持续提供注视信号，因此天然属于「02 人→机器人」的协作/示教场景（见[分类 hub](../overview/ego-category-02-human-to-robot.md)），不覆盖无人监督的自主闭环。
 - 风险提示：Ego 视频不天然等于机器人策略数据，仍需重建、对齐、重定向与物理过滤；本页为清单索引归纳，量化指标以原文 PDF 与项目页 <https://zuo-kuangji.github.io/Gaze2Act/> 为准。
 
-## 常见误区
-
-1. Ego 视频不会天然等于机器人策略数据；须经过重建、对齐、重定向与物理过滤。
-
 ## 实验与评测
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [ego-9-papers-technology-map](../overview/ego-9-papers-technology-map.md)、[ego-category-02-human-to-robot](../overview/ego-category-02-human-to-robot.md)、[vla](../methods/vla.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 常见误区与局限
+
+1. Ego 视频不会天然等于机器人策略数据；须经过重建、对齐、重定向与物理过滤。
+
+## 关联页面
 
 - 技术地图：[ego-9-papers-technology-map.md](../overview/ego-9-papers-technology-map.md)
 - 分类 hub：[ego-category-02-human-to-robot.md](../overview/ego-category-02-human-to-robot.md)

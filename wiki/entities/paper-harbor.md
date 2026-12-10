@@ -1,19 +1,13 @@
 ---
 type: entity
 project_id: harbor-agentic-robot-rl
-tags:
-  - paper
-  - rl
-  - llm-agent
-  - reward-design
-  - sim2real
-  - tu-darmstadt
-  - columbia
-  - tongji
+tags: [paper, rl, llm-agent, reward-design, sim2real, tu-darmstadt, columbia, tongji]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2606.08610"
-original:
+summary: "HARBOR（arXiv:2606.08610）：把机器人 RL 自动化当作 harness 工程，用智能体、命令、持久工件、可执行关卡与可复用经验，从依赖安装到任务、奖励、域随机化、RL 调参全流程自动化仿真训练；6 个基准 16 个任务，真机只做了 10 次试验的小规模验证。"
+original: ../../sources/papers/harbor_arxiv_2606_08610.md
+sources:
   - ../../sources/papers/harbor_arxiv_2606_08610.md
 related:
   - ../concepts/reward-design.md
@@ -28,9 +22,6 @@ related:
   - ../entities/genesis-sim.md
   - ../entities/loco-mujoco.md
   - ../entities/mujoco-warp.md
-sources:
-  - ../../sources/papers/harbor_arxiv_2606_08610.md
-summary: "HARBOR（arXiv:2606.08610）：把机器人 RL 自动化当作 harness 工程，用智能体、命令、持久工件、可执行关卡与可复用经验，从依赖安装到任务、奖励、域随机化、RL 调参全流程自动化仿真训练；6 个基准 16 个任务，真机只做了 10 次试验的小规模验证。"
 ---
 
 # HARBOR：面向智能体式机器人强化学习的 harness 框架（arXiv:2606.08610）
@@ -101,6 +92,10 @@ flowchart TD
 - **真机平台**（附录 D.1）：双 Franka 臂，以及 xArm UF850 加 Allegro Hand；单个 ZED2 外置相机，FoundationPose 加 SAM2.1 做 6D 位姿跟踪；策略 20 Hz，动作做指数滑动平均。
 - **开源状态**：论文正文与附录未列代码仓库或项目页，本页不写 `code:`；截至入库日（2026-11-12）按「未列链接」处理，论文称其为「文档化、可获取的 LLM 智能体插件」（第 1 节），但链接需另行核实。
 
+### 源码运行时序图
+
+**不适用**：官方入口 https://github.com/supersglzc/harbor-rl 经核查仅包含项目静态主页或占位说明，未提供可独立运行的训练/推理代码入口。
+
 ## 评测证据与清单说法的对比核对
 
 清单一句话摘要（LLM 据摘要起草）：「Agentic harness that automates the robot RL workflow, from environment setup and rewards to tuning and sim-to-real training.」
@@ -120,6 +115,12 @@ HARBOR 的贡献是把机器人 RL 训练流程做成有工件和关卡的自动
 - 先检查工具接口、持久工件与执行关卡是否齐备，再评价智能体调参结果。
 - 验收任务语义与物理稳定性，接口关卡通过不能替代真实任务成功。
 - 统计实测墙钟、人工修补与真机边界成本，并将估算并行耗时和小样本真机结果单独标明。
+
+## Awesome Agentic Robots 导航补充
+
+- **论文入口：** [arXiv:2606.08610](https://arxiv.org/abs/2606.08610)。
+- **项目或官方发布入口：** [官方代码或发布入口](https://github.com/supersglzc/harbor-rl)。
+- **清单记录：** `survey_ax_2606_08610`；本次仅补充身份与链接，未重新通读或核验已有结论。
 
 ## 局限
 
@@ -164,9 +165,3 @@ HARBOR 的贡献是把机器人 RL 训练流程做成有工件和关卡的自动
 - [arXiv PDF](https://arxiv.org/pdf/2606.08610v1)
 - [Eureka：LLM 奖励设计](paper-eureka-llm-reward-design.md)
 - [Sim2Real 方法对比](../comparisons/sim2real-approaches.md)
-
-## Awesome Agentic Robots 导航补充
-
-- **论文入口：** [arXiv:2606.08610](https://arxiv.org/abs/2606.08610)。
-- **项目或官方发布入口：** [官方代码或发布入口](https://github.com/supersglzc/harbor-rl)。
-- **清单记录：** `survey_ax_2606_08610`；本次仅补充身份与链接，未重新通读或核验已有结论。

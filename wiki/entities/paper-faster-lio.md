@@ -1,18 +1,13 @@
 ---
 type: entity
 project_id: faster-lio
-tags:
-  - paper
-  - lidar
-  - lio
-  - slam
-  - ivox
-  - tsinghua
+tags: [paper, lidar, lio, slam, ivox, tsinghua]
 status: complete
-updated: 2026-11-18
-doi: 10.1109/LRA.2022.3152830
-code: https://github.com/gaoxiang12/faster-lio
-original:
+updated: 2026-12-10
+code: "https://github.com/gaoxiang12/faster-lio"
+summary: "Faster-LIO（Bai 等，IEEE RA-L 2022）：在 FAST-LIO2 上用增量稀疏体素 iVox（哈希 + LRU + 近似 k-NN）替代 ikd-Tree 并做点级并行；论文称相对 FAST-LIO2 约 1.5 到 2 倍 FPS 且精度同级，实际倍数随数据集与 CPU 差异大。"
+original: ../../sources/papers/faster-lio_doi_10_1109_lra_2022_3152830.md
+sources:
   - ../../sources/papers/faster-lio_doi_10_1109_lra_2022_3152830.md
 related:
   - ./fast-lio.md
@@ -26,9 +21,7 @@ related:
   - ../concepts/state-estimation.md
   - ../concepts/lidar-sensing.md
   - ../comparisons/lidar-slam-lio-vio-selection.md
-sources:
-  - ../../sources/papers/faster-lio_doi_10_1109_lra_2022_3152830.md
-summary: "Faster-LIO（Bai 等，IEEE RA-L 2022）：在 FAST-LIO2 上用增量稀疏体素 iVox（哈希 + LRU + 近似 k-NN）替代 ikd-Tree 并做点级并行；论文称相对 FAST-LIO2 约 1.5 到 2 倍 FPS 且精度同级，实际倍数随数据集与 CPU 差异大。"
+doi: 10.1109/LRA.2022.3152830
 ---
 
 # Faster-LIO（IEEE RA-L 2022）
@@ -82,6 +75,21 @@ flowchart LR
   M --> F[超过容量时淘汰最久未用体素]
 ```
 
+## 工程实践
+
+仓库 `gaoxiang12/faster-lio`（核对提交 `8038fba`）：
+
+- 依赖 ROS（Melodic 或 Noetic）、glog、Eigen、PCL、yaml-cpp，C++17 与 TBB；Ubuntu 18.04 需升级 g++ 并用仓库自带 TBB（README）。
+- iVox 类型在编译时选择：默认 linear，`-DWITH_IVOX_NODE_TYPE_PHC=ON` 切到 PHC（README）。
+- `config/avia.yaml` 关键参数：`ivox_grid_resolution: 0.5`（注释写 default=0.2）、`ivox_nearby_type: 18`（可选 6、18、26）、`filter_size_surf: 0.5`、`max_iteration: 3`；`Options` 里默认容量 1000000 个体素。
+- 离线 `run_mapping_offline` 与在线 launch 两种运行方式；结束时打印各步骤平均耗时与平均 FPS（README 示例输出）。
+- 本库另有 [Lite3 SLAM 页](./cn-os-lite3-slam.md)使用了该仓库的 faster-lio 子包，可看其源码时序图。
+- 源码仅静态读，未运行，未复现论文数字。
+
+### 源码运行时序图
+
+**不适用**：官方入口 https://github.com/gaoxiang12/faster-lio 经核查仅包含项目静态主页或占位说明，未提供可独立运行的训练/推理代码入口。
+
 ## 论文结果与关键数字
 
 均出自论文，数字带位置：
@@ -123,17 +131,6 @@ flowchart LR
 2. 相对 FAST-LIO2 典型 1.5~2 倍 FPS，表 I 九个序列为 1.52~3.49 倍；机械雷达收益大于固态雷达（§V-B）。
 3. 精度与 FAST-LIO2 互有胜负，UTBM 的 APE 多数序列略差（表 II）。
 4. 局限：近邻是近似的、对体素尺寸敏感、大地图下 k-NN 耗时增长更快；无「只换数据结构」的消融，提速不能全归于 iVox。
-
-## 工程实践
-
-仓库 `gaoxiang12/faster-lio`（核对提交 `8038fba`）：
-
-- 依赖 ROS（Melodic 或 Noetic）、glog、Eigen、PCL、yaml-cpp，C++17 与 TBB；Ubuntu 18.04 需升级 g++ 并用仓库自带 TBB（README）。
-- iVox 类型在编译时选择：默认 linear，`-DWITH_IVOX_NODE_TYPE_PHC=ON` 切到 PHC（README）。
-- `config/avia.yaml` 关键参数：`ivox_grid_resolution: 0.5`（注释写 default=0.2）、`ivox_nearby_type: 18`（可选 6、18、26）、`filter_size_surf: 0.5`、`max_iteration: 3`；`Options` 里默认容量 1000000 个体素。
-- 离线 `run_mapping_offline` 与在线 launch 两种运行方式；结束时打印各步骤平均耗时与平均 FPS（README 示例输出）。
-- 本库另有 [Lite3 SLAM 页](./cn-os-lite3-slam.md)使用了该仓库的 faster-lio 子包，可看其源码时序图。
-- 源码仅静态读，未运行，未复现论文数字。
 
 ## 局限
 

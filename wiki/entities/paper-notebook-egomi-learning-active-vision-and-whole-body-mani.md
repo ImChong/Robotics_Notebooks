@@ -2,8 +2,12 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, manipulation, bimanual, active-perception, egocentric, vr-teleoperation, memory, berkeley]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2511.00153"
+summary: "机器人从人类视频学操作，要跨越具身差距。人在做任务时会主动协调头与手，用动态视角变化与视觉搜索策略。EgoMI 捕捉同步的末端执行器与头部轨迹，可迁移到半人形机器人；并引入一个记忆增强策略（memory-augmented policy），选择性纳入历史观测以应对视角切换。在带可动相机头的双臂机器人上测试：显式建模头部运动的策略持续优于基线，说明协调的手眼学习能有效弥合人-机具身差距（针对半人形）。"
+original: ../../sources/papers/humanoid_pnb_egomi.md
+sources:
+  - ../../sources/papers/humanoid_pnb_egomi.md
 related:
   - ../overview/paper-notebook-category-06-manipulation.md
   - ../overview/humanoid-paper-notebooks-index.md
@@ -13,9 +17,6 @@ related:
   - ../methods/imitation-learning.md
   - ./paper-ego-03-egomimic.md
   - ../queries/robot-perception-stack-selection-loop.md
-sources:
-  - ../../sources/papers/humanoid_pnb_egomi.md
-summary: "机器人从人类视频学操作，要跨越具身差距。人在做任务时会主动协调头与手，用动态视角变化与视觉搜索策略。EgoMI 捕捉同步的末端执行器与头部轨迹，可迁移到半人形机器人；并引入一个记忆增强策略（memory-augmented policy），选择性纳入历史观测以应对视角切换。在带可动相机头的双臂机器人上测试：显式建模头部运动的策略持续优于基线，说明协调的手眼学习能有效弥合人-机具身差距（针对半人形）。"
 ---
 
 # EgoMI
@@ -62,12 +63,6 @@ flowchart TD
 
 图依据：论文 §III EgoMI System（A–D）、§IV Method（A 29D 接口、B SPARKS、C 策略训练、D 部署）/ Fig.1、Fig.3
 
-## 解决什么问题
-
-从人类视频学操作有**具身差距**，且： - 人会**主动协调头与手**（动态视角、视觉搜索），机器人若忽略则学不好； - **视角快速切换**让策略难以利用历史观测。
-
-EgoMI 要：把**头部主动运动**显式建模，并用**记忆**应对视角切换，迁移到半人形。
-
 ## 核心机制
 
 1. **同步末端 + 头部轨迹捕捉**：把主动视觉纳入学习；
@@ -76,6 +71,18 @@ EgoMI 要：把**头部主动运动**显式建模，并用**记忆**应对视角
 4. **半人形验证**：可动相机头双臂机器人上优于基线。
 
 方法拆解（深读笔记小节）：同步捕捉末端 + 头部轨迹；记忆增强策略（应对视角切换）；显式头部运动建模；评测；🧭 整体流程（mermaid）。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+从人类视频学操作有**具身差距**，且： - 人会**主动协调头与手**（动态视角、视觉搜索），机器人若忽略则学不好； - **视角快速切换**让策略难以利用历史观测。
+
+EgoMI 要：把**头部主动运动**显式建模，并用**记忆**应对视角切换，迁移到半人形。
 
 ## 核心信息
 
@@ -90,7 +97,6 @@ EgoMI 要：把**头部主动运动**显式建模，并用**记忆**应对视角
 | 笔记阅读日期 | 2026-06-21 |
 
 ## 实验与评测
-
 
 **设置**：采集端为 VR 头显 + 手持夹爪，同步记录头部位姿、手部轨迹、夹爪动作与第一视角 / 腕部视频（约 200 小时 EgoMI 演示）；部署端为改装的 Rainbow RBY1 轮式半人形（6-DoF 躯干、2×7-DoF 手臂、6-DoF YAM 机械臂当「脖子」+ ZED2i 相机）。**全部策略只用人类演示训练，零机器人遥操作数据。**
 
@@ -132,7 +138,7 @@ EgoMI 要：把**头部主动运动**显式建模，并用**记忆**应对视角
 - **只验证轮式半人形**：Rainbow RBY1 双臂 + 可动头，未扩展到全身人形或腿足平台。
 - **开源边界**：代码标注 coming soon；源码运行时序图 **不适用**（无公开实现）。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-06-manipulation](../overview/paper-notebook-category-06-manipulation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

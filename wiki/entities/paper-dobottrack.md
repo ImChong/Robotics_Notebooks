@@ -1,19 +1,16 @@
 ---
 type: entity
 project_id: dobottrack
-tags:
-  - paper
-  - embodied-visual-tracking
-  - person-following
-  - vla
-  - evt-bench
-  - quadruped
-  - navigation
+tags: [paper, embodied-visual-tracking, person-following, vla, evt-bench, quadruped, navigation]
 status: complete
-updated: 2026-11-10
+updated: 2026-12-10
 arxiv: "2611.09041"
 venue: "2026 · arXiv"
-code: https://github.com/Dobot-Team/dobot_track
+code: "https://github.com/Dobot-Team/dobot_track"
+summary: "DobotTrack（arXiv:2611.09041，佛山大学 / 清华 / 越疆 / 港大）：0.8B 的 InternVL3 系 VLA，用掩码 + 框辅助监督和以目标区域为条件的 Q-identity 历史压缩（每历史帧 16 token）做语言指定行人跟随；EVT-Bench STT/DT/AT SR 90.2/72.5/70.9，另附 126 episode 四足真实数据集，真机仅定性展示。"
+original: ../../sources/papers/dobottrack_arxiv_2611_09041.md
+sources:
+  - ../../sources/papers/dobottrack_arxiv_2611_09041.md
 related:
   - ../tasks/vision-language-navigation.md
   - ./paper-trackvla.md
@@ -22,11 +19,6 @@ related:
   - ../methods/vla.md
   - ../methods/imitation-learning.md
   - ../concepts/sim2real.md
-sources:
-  - ../../sources/papers/dobottrack_arxiv_2611_09041.md
-original:
-  - ../../sources/papers/dobottrack_arxiv_2611_09041.md
-summary: "DobotTrack（arXiv:2611.09041，佛山大学 / 清华 / 越疆 / 港大）：0.8B 的 InternVL3 系 VLA，用掩码 + 框辅助监督和以目标区域为条件的 Q-identity 历史压缩（每历史帧 16 token）做语言指定行人跟随；EVT-Bench STT/DT/AT SR 90.2/72.5/70.9，另附 126 episode 四足真实数据集，真机仅定性展示。"
 ---
 
 # DobotTrack（Target-Grounded VLA 行人跟踪 · arXiv:2611.09041）
@@ -107,6 +99,31 @@ flowchart TB
 
 L = L_traj + 0.001·L_seg + 0.01·L_box。轨迹 MSE 对 (x, y, θ) 加权 (1, 3, 2)；分割为 BCE + Dice + IoU 分数 + 存在性；框为 5·SmoothL1 + 2·GIoU + 1·可见性 BCE。
 
+## 工程实践
+
+- **README（静态读取，未运行）：** 训练与 Habitat 评测代码已发布（news 2026-10-30）；训练入口 `scripts/train.py` + `configs/dobottrack_internvl3_1b_q_identity_box_mask.yaml`；评测脚本 `scripts/run_trackvla_habitat_eval.sh`。环境要求 Habitat-Sim 0.3.1（Bullet）、Python 3.10、固定 commit 的 SAM2 与 SAM2.1 Base+ 权重；需外部准备 TrackVLA / EVT-Bench 资产，并另从 gitee 拉取一个 `embodvla` 分支安装。
+- **未发布：** 真实数据集与 Hugging Face 权重标 Coming soon；README 明说表内结果尚未绑定公开 checkpoint 与冻结评测配置，复现数字暂无官方依据。
+- **部署：** README 称有 Jetson Orin 的 INT8 / W8A8 部署指南（`deploy/dobottrack/README.md`），本页未读该文档，论文只说「优化部署」（表 IV 的延迟）。
+- **硬件与训练预算：** 8 张 B300、约 28,000 步、全局 batch 256（§V-A）。
+- **使用提示（本页判断）：** 推理依赖上一步缓存的框，部署时必须保留「无目标」回退路径与可见性阈值 0.5（§III-D）。
+
+### 源码运行时序图
+
+官方仓库 `Dobot-Team/dobot_track` 提供模型推理/评测/部署入口 `deploy/dobottrack/runtime_trt.py`、`deploy/dobottrack/compact_runtime.py` 与 `scripts/run_trackvla_habitat_eval.sh`（代码检出 `Runner, CompactFastRunner, ExportAttention`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as deploy/dobottrack/runtime_trt.py
+    participant SRV as deploy/dobottrack/compact_runtime.py
+    participant MOD as scripts/run_trackvla_habitat_eval.sh
+    participant ROB as numpy
+    CLI->>SRV: Start policy runner via is_host_input
+    ROB->>SRV: Send multi-view image, state, and task instruction
+    SRV->>MOD: Forward world/action model Runner
+    MOD-->>ROB: Return denoised / decoded action chunk for closed-loop step
+```
+
 ## 数据
 
 | 来源 | 内容（出处） |
@@ -152,13 +169,14 @@ L = L_traj + 0.001·L_seg + 0.01·L_box。轨迹 MSE 对 (x, y, θ) 加权 (1, 3
 3. Q-identity 每历史帧 16 token，Orin Nano P95 延迟 93.4 ms，约为 256-token 池化的 1/2.18（表 IV）。
 4. 仍落后 ReferTrack（DT / AT）与 RL 后训练的 LightNav-0（STT / DT），碰撞率高于 TrackVLA++；真机只有定性展示，数据集与权重未放出。
 
-## 工程实践
+## 与其他工作对比
 
-- **README（静态读取，未运行）：** 训练与 Habitat 评测代码已发布（news 2026-10-30）；训练入口 `scripts/train.py` + `configs/dobottrack_internvl3_1b_q_identity_box_mask.yaml`；评测脚本 `scripts/run_trackvla_habitat_eval.sh`。环境要求 Habitat-Sim 0.3.1（Bullet）、Python 3.10、固定 commit 的 SAM2 与 SAM2.1 Base+ 权重；需外部准备 TrackVLA / EVT-Bench 资产，并另从 gitee 拉取一个 `embodvla` 分支安装。
-- **未发布：** 真实数据集与 Hugging Face 权重标 Coming soon；README 明说表内结果尚未绑定公开 checkpoint 与冻结评测配置，复现数字暂无官方依据。
-- **部署：** README 称有 Jetson Orin 的 INT8 / W8A8 部署指南（`deploy/dobottrack/README.md`），本页未读该文档，论文只说「优化部署」（表 IV 的延迟）。
-- **硬件与训练预算：** 8 张 B300、约 28,000 步、全局 batch 256（§V-A）。
-- **使用提示（本页判断）：** 推理依赖上一步缓存的框，部署时必须保留「无目标」回退路径与可见性阈值 0.5（§III-D）。
+| 对照 | 差异读法 |
+|------|----------|
+| [TrackVLA](./paper-trackvla.md) | EVT-Bench 的提出者与基线；本文沿用其评测，并增加掩码 / 框监督与历史压缩 |
+| [ReferTrack](./paper-refertrack.md) | 用外部检测框做索引式 referring，DT / AT SR 更高（表 I）；DobotTrack 无外部检测器，而由模型自己预测框和掩码 |
+| [Qwen-RobotNav](./qwen-robot-nav.md) | 通才导航模型同样报 EVT-Bench 数字（表 I），模型尺寸与协议不同 |
+| LightNav-0 | 使用 RVQ 动作 token 与 RL 后训练，STT / DT SR 更高（§V-B）；本文为纯监督 |
 
 ## 局限与未验证之处
 
@@ -177,15 +195,6 @@ L = L_traj + 0.001·L_seg + 0.01·L_box。轨迹 MSE 对 (x, y, θ) 加权 (1, 3
 - **仿真评测是 EVT-Bench 的 Habitat 虚拟人**，与真实行人外观和行为的差距，论文以定性图回应。
 - **数据集与权重未放出**，真实数据的标注质量（人工复核比例）论文未量化。
 - **性质：** 这是一篇带数据集的方法技术报告，单一骨干、单一仿真基准；未见多随机种子或置信区间。
-
-## 与其他工作对比
-
-| 对照 | 差异读法 |
-|------|----------|
-| [TrackVLA](./paper-trackvla.md) | EVT-Bench 的提出者与基线；本文沿用其评测，并增加掩码 / 框监督与历史压缩 |
-| [ReferTrack](./paper-refertrack.md) | 用外部检测框做索引式 referring，DT / AT SR 更高（表 I）；DobotTrack 无外部检测器，而由模型自己预测框和掩码 |
-| [Qwen-RobotNav](./qwen-robot-nav.md) | 通才导航模型同样报 EVT-Bench 数字（表 I），模型尺寸与协议不同 |
-| LightNav-0 | 使用 RVQ 动作 token 与 RL 后训练，STT / DT SR 更高（§V-B）；本文为纯监督 |
 
 ## 关联页面
 

@@ -1,14 +1,13 @@
 ---
 type: entity
 project_id: entangle-2611-28732
-arxiv: "2611.28732"
-project: https://entangle-robotics.github.io/
 tags: [paper, wam, flow-matching, tsinghua, shengshu]
 status: complete
-updated: 2026-11-30
+updated: 2026-12-10
+arxiv: "2611.28732"
+project: "https://entangle-robotics.github.io/"
 summary: "Entangle 从时间对齐的人类视频和机器人轨迹学习示范跟随，在不进行任务专属微调下联合预测未来视觉与动作；Astribot S1 六项未见任务均分 83.5/100。"
-original:
-  - ../../sources/papers/entangle-2611-28732.md
+original: ../../sources/papers/entangle-2611-28732.md
 sources:
   - ../../sources/papers/entangle-2611-28732.md
   - ../../sources/sites/entangle-2611-28732.md
@@ -17,6 +16,7 @@ related:
   - ../methods/diffusion-policy.md
   - ../tasks/manipulation.md
 ---
+
 # Entangle: Scaling Human-Video In-Context World-Action Models across Unseen Tasks and Contexts / 面向未见任务和情境的人类视频提示世界动作模型
 
 ## 一句话定义
@@ -59,19 +59,32 @@ flowchart LR
   C --> O
 ```
 
+## 工程实践
+
+优先保存源机器人时间戳、对齐片段和质量筛检决定；切分按任务及轨迹验证，避免同一执行越过训练和评测边界。用多路径或多顺序的同任务样本测试示范依赖，单条固定路线无法区分模型是否真正读了视频。论文附录列出推理与同步设置；本次未发现官方可运行代码入口，方法图不代表源码调用链或实测部署。
+
+### 源码运行时序图
+
+官方仓库 `shengshu-ai/Motubrain-2.0` 提供模型推理/评测/部署入口 `motubrain2/inference/__main__.py`、`motubrain2/inference/policy.py` 与 `motubrain2/deployment/policy_worker.py`（代码检出 `RawPolicy, ProcessPolicy, TrainRTC`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as motubrain2/inference/__main__.py
+    participant SRV as motubrain2/inference/policy.py
+    participant MOD as motubrain2/deployment/policy_worker.py
+    participant ROB as torch
+    CLI->>SRV: Start policy runner via add_policy_options
+    ROB->>SRV: Send multi-view image, state, and task instruction
+    SRV->>MOD: Forward world/action model RawPolicy
+    MOD-->>ROB: Return denoised / decoded action chunk for closed-loop step
+```
+
 ## 实验与评测
 
 - **RoboTwin**：七项未进入有监督微调的任务，按 Zero-WAM 的 demo_clean 协议，每任务每个种子 100 回合，共三个种子，每任务用一个固定生成上下文；平均成功率 69.52%，引用的 Zero-WAM 为 46.95%，差 22.57 个百分点。
 - **Astribot S1**：六项未见任务均分 83.5/100（按任务分项计分，不是 83.5% 二元成功率）；替换为同任务非严格配对上下文训练时均分 41.3；移除 InfoNCE 时均分 64.7。
 - **Context-OOD**：作者定性展示布局调整及工具替换，例如用香蕉替代刷子扫木块；不将示例转述为大规模统计成功率。
-
-## 工程实践
-
-优先保存源机器人时间戳、对齐片段和质量筛检决定；切分按任务及轨迹验证，避免同一执行越过训练和评测边界。用多路径或多顺序的同任务样本测试示范依赖，单条固定路线无法区分模型是否真正读了视频。论文附录列出推理与同步设置；本次未发现官方可运行代码入口，方法图不代表源码调用链或实测部署。
-
-## 局限
-
-真机只验证一种本体；合成数据受视频转换质量影响，跨场景迁移与生成提示使用主要是定性结果；更长流程的失败恢复及跨本体能力仍待验证。
 
 ## 与相关工作对比
 
@@ -80,6 +93,10 @@ flowchart LR
 ## 结论
 
 在本论文设置下，训练时做严格时序配对和同任务对比，比把示范当任务身份标签更能支持未见操作的执行。
+
+## 局限
+
+真机只验证一种本体；合成数据受视频转换质量影响，跨场景迁移与生成提示使用主要是定性结果；更长流程的失败恢复及跨本体能力仍待验证。
 
 ## 关联页面
 

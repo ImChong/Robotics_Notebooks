@@ -1,16 +1,15 @@
 ---
 type: entity
+project_id: mems-hec
 tags: [paper, polyu, whu]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-10
 arxiv: "2612.06050"
-venue: arXiv
-project_id: mems-hec
-original:
-  - ../../sources/papers/mems-hec_arxiv_2612_06050.md
+venue: "arXiv"
+summary: "把普通工作中记录、多段各自尺度未知的视觉重建与机器人运动汇入相对位姿图，估计各相机到所挂载连杆的外参。"
+original: ../../sources/papers/mems-hec_arxiv_2612_06050.md
 sources:
   - ../../sources/papers/mems-hec_arxiv_2612_06050.md
-summary: "把普通工作中记录、多段各自尺度未知的视觉重建与机器人运动汇入相对位姿图，估计各相机到所挂载连杆的外参。"
 ---
 
 # MEMS-HEC：用日常运动做无标靶多相机手眼标定 / Skip the Calibration Dance: Targetless Multi-Eye Hand-Eye Calibration from Routine Robot Motion
@@ -60,6 +59,10 @@ flowchart LR
 | 项目 | 核查结果 |
 | --- | --- |
 | 源码运行时序图 | **不适用**：未核实可运行的官方项目源码。上述流程是论文方法，不代表复现通过。 |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 评测与对比
 
