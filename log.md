@@ -567,6 +567,10 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-10] ingest | sources/repos/ — 完成 PR 4715 全部 173 个新增仓库与 23 个复用/关联页一手核对、流程图/源码运行时序图补齐，变更页与索引关联页全量 3/3
+
+## [2026-12-10] ingest | 按 22 类为 242 个唯一 GitHub 仓库关联独立详情，复用已有节点并校验一一对应
+
 ## [2026-12-10] ingest | 收录 Forget-Me-Not 人形长时视觉记忆
 
 ## [2026-12-10] ingest | 收录深蓝AI端到端驾驶路线解读，补建模与闭环验收对照
