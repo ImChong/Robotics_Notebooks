@@ -2,12 +2,13 @@
 type: comparison
 tags: [autonomous-driving, embodied-ai, robotaxi, vla, world-models, data-flywheel, commercialization, robotics-safety]
 status: complete
-updated: 2026-11-14
+updated: 2026-12-10
 summary: "2013–2026 智驾四阶段、Robotaxi 兴衰与具身智能六维映射：分离一手事实、技术类比和未经证实的商业预测。"
 original:
   - ../../sources/blogs/autonomous-driving-embodied-intelligence-evidence-2026-11-13.md
 sources:
   - ../../sources/blogs/autonomous-driving-embodied-intelligence-evidence-2026-11-13.md
+  - ../../sources/blogs/wechat-shenlan-e2e-driving-mechanisms-2026-12-10.md
 related:
   - ../queries/embodied-fm-taxonomy-loop.md
   - ../overview/autonomous-driving-core-algorithms-series.md
@@ -57,6 +58,29 @@ related:
 | ④ VLA/世界模型/规模化 | 2025–2026 | VLM 条件规划、生成式场景、世界-动作联合建模、Robotaxi 运营规模扩大 | 工信部 **2025-12-15** 附条件许可两款 L3 产品；小鹏 **2026-03** 推送第二代 VLA；Mobileye **2026-02-03** 完成 Mentee 收购 |
 
 **边界**：BEV 不是“取消高精地图”的充分条件；V12 的“替代30万行 C++”是其**城市街道驾驶栈**版本说明，不能概括所有车载软件；“2026 VLA 时代”是观察角度，不表示全行业已采用 VLA。Tesla 官方仍定义 **FSD (Supervised) 为 SAE L2，需要驾驶员全程监督**。
+
+## 建模取舍：从监督信号到执行边界
+
+深蓝AI的[路线解读归档](../../sources/blogs/wechat-shenlan-e2e-driving-mechanisms-2026-12-10.md)补充了一个工程视角：区分模型**学什么、产生什么、谁能否决动作**。这些维度可以交叉。
+
+| 维度 | 代表机制 | 验收时应分开问 |
+|---|---|---|
+| 监督和闭环数据 | 模仿专家示范；强化学习优化定义的回报 | [闭环偏移](../concepts/closed-loop-covariate-shift.md)时能否恢复？回报是否覆盖长尾，且未被策略钻空子？ |
+| 表征与候选 | [UniAD](../entities/paper-uniad.md) 用任务查询传递信息；[DiffusionDrive](../entities/paper-diffusiondrive.md) 从轨迹锚点生成候选 | 表征是显式还是潜在？输出单轨迹还是多候选？候选多样性不等于每条都可执行。 |
+| 语言与连续规划 | [Qwen-Drive-1.0](../entities/paper-qwen-drive-1-0.md) 共享视觉语言表征，再由流匹配专家生成轨迹 | 语义与运动边界分别如何测？端到端尾延迟不等于生成头耗时，快慢分层也不是安全证明。 |
+| 世界预测与安全校验 | [GAIA-1](../entities/paper-gaia1.md) 建模动作条件下的未来视频；工程系统可另设轨迹校验 | 画面合理、反事实可信、物理可行和法规约束分别验证；不能互相替代。 |
+
+```mermaid
+flowchart LR
+  O["观测与导航条件"] --> P["决策表征与轨迹候选"]
+  P --> V["可行性检查与执行授权"]
+  V -->|通过| E["控制执行"]
+  V -->|拒绝| F["按运行条件选择降级策略"]
+  E --> R["新观测与闭环记录"]
+  R --> O
+```
+
+图示是验收分工，不是上述论文的统一实现。评估生成式路线时，把**开环轨迹拟合、闭环任务表现、校验漏检和端到端尾延迟**分别报告，不用品质更好的生成画面替代闭环证据。
 
 ## 流程总览：历史经验如何投影到机器人决策
 
