@@ -657,6 +657,9 @@ sequenceDiagram
 
 ## 关联页面
 
+- [面向数字与物理环境多模态智能体的系统一决策模型](../entities/paper-vlx-decide.md)
+- [面向嵌入式 VLA 的硬件感知闭环评测](../entities/paper-vla-hil.md)
+
 - [What Transfers to Action](../entities/paper-what-transfers-to-action.md)：分别检验骨干操作问答成绩与下游闭环成功率、内部特征与动作之间的关系。
 
 - [ARISE](../entities/paper-arise.md)：用 AR 在执行前预览并修正策略动作，形成干预数据。

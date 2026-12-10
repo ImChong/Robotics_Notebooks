@@ -155,6 +155,8 @@ flowchart TB
 
 ## 关联页面
 
+- [从第一视角人类数据学习通用灵巧世界动作模型](../entities/paper-dexwam.md)
+
 - [State Estimation](../concepts/state-estimation.md) — 手/相机分轨估计与世界系融合的感知语境
 - [Motion Retargeting](../concepts/motion-retargeting.md) — 21 关节度量轨迹到机器人手/夹爪的下游接口
 - [WiLoR](./wilor.md) — 检测与逐帧重建基线；本配方只用其 **检测头** 并提高置信门槛

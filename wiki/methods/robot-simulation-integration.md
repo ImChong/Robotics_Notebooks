@@ -58,6 +58,8 @@ flowchart LR
 
 ## 关联页面
 
+- [实时多机械臂视觉多智能体控制基准](../entities/paper-roboteam.md)
+
 - [机器人仿真三层](../concepts/robot-simulation-three-layers.md)
 - [机器人模型描述](robot-model-description-workflow.md)
 - [Sim2Real 工作流](sim2real-transfer-workflow.md)
