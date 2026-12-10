@@ -5,14 +5,13 @@ arxiv: "2612.03794"
 tags: [paper, humanoid, badminton, reinforcement-learning, motion-prior, whole-body-control, phybot]
 institutions: [phybot]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-10
 summary: "Beyond Hitting 用三类对抗运动先验学习互补挥拍，用任务条件化选择器与落区指令协同决定怎么打、打到哪里。"
 related:
   - ../methods/amp-reward.md
   - ../tasks/loco-manipulation.md
   - ./paper-notebook-humanoid-whole-body-badminton-via-multi-stage-re.md
-original:
-  - ../../sources/papers/beyond-hitting-arxiv-2612-03794.md
+original: ../../sources/papers/beyond-hitting-arxiv-2612-03794.md
 sources:
   - ../../sources/papers/beyond-hitting-arxiv-2612-03794.md
 ---
@@ -80,6 +79,10 @@ flowchart TD
 1. **逐球锁定技能选择，避免帧级抖动** — 将高层技能效用选择器与底层 500 Hz 关节位置策略分离，按来球截击候选和落区指令一球一选。
 2. **分开评估有效击球与落区控制** — 仿真消融中无选择器基线已有 74.0% RSR，学习型选择器主要提升连续回合与选招稳定性（HpR 由 19.0 升至 52.7）。
 3. **不以仿真回球率替代真机定向精度** — 真机 VSR 保持 81.0%，但 RSR 降至 25.5%、落点误差达 1.218 m，需单独校准 EKF 预测与拍球碰撞动力学。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践与局限
 

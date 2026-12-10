@@ -3,12 +3,11 @@ type: entity
 project_id: apollo-world
 tags: [paper, baidu, autonomous-driving, world-models, simulation]
 status: complete
-updated: 2026-12-05
+updated: 2026-12-10
 arxiv: "2611.36445"
 project: https://apollogo.com/apolloworld
 summary: "百度 Apollo World 将反应式交通参与者、因果相机与 LiDAR 生成、实采道路高斯重建接入同一驾驶闭环，支持场景反事实对照与连续虚拟行程。"
-original:
-  - ../../sources/papers/apollo_world_2611_36445.md
+original: ../../sources/papers/apollo_world_2611_36445.md
 sources:
   - ../../sources/papers/apollo_world_2611_36445.md
   - ../../sources/sites/apollo_world.md
@@ -70,6 +69,10 @@ flowchart LR
 ```
 
 该图映射报告 §2–5 的系统机制，不代表可执行的公开源码入口。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

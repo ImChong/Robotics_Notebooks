@@ -16,8 +16,7 @@ related:
   - ../../roadmap/depth-rsi.md
 sources:
   - ../../sources/sites/openai-research-acceleration-jagged-frontier-2026.md
-original:
-  - ../../sources/sites/openai-research-acceleration-jagged-frontier-2026.md
+original: ../../sources/sites/openai-research-acceleration-jagged-frontier-2026.md
 ---
 
 # OpenAI 科研加速：参差不齐的能力前沿（Research acceleration: The jagged frontier）
@@ -94,6 +93,10 @@ flowchart LR
 - **与人力支出比：** 2026-09 Agent API 等值约为研究人员**非股权薪酬**的 2 倍，但报告称股权占目标薪酬约 70–80%，比较并不完整；内部 Agent 部署占研究算力约 2%。
 - **人员工作配置：** 2026-01 至 09，安全与对齐领域文档化工作周贡献增加 **77%**；这不是模型更安全 77% 的度量。
 - **活动与能力：** 截至 2026-10-18 四周，活跃实验人员均值实验次数为 2025 基线 **1.68 倍**。OECI 前沿自 2025-08 约 **16.4 分/年**，其基准混合与外部 ECI 不同，不宜直接排名比较。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

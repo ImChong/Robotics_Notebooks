@@ -1,4 +1,7 @@
 # Hiking in the Wild: A Scalable Perceptive Parkour Framework for Humanoids
+- **核对范围：** 已通读 arXiv:2601.07718 对应 PDF 全文（pdftotext 提取与正文核对）。
+- **通读：** 已完成
+
 
 > 来源归档（ingest · 人形 AMP 运动先验 19 篇 · 第 09/19）
 

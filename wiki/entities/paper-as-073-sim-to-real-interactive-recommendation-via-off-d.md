@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "NeurIPS 2021 Offline Reinforcement Learning Workshop"
 summary: "NeurIPS 2021 论文，针对交互式推荐系统（IRS）仿真与真实任务之间物品无重叠且用户交互动力学偏移的难题，提出联合动力学自适应（基于域判别器的奖励修正）与对抗表征对齐的 S2R-Rec 框架，在 Movielens-25M 与 ANIME 六组跨类 Sim2Real 迁移上较基线取得平均约 33.18% 提升。"
 related:
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_noarxiv_073_sim-to-real-interactive-recommendation-v.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+original: ../../sources/papers/lc_awesome_sim2real_noarxiv_073_sim-to-real-interactive-recommendation-v.md
 ---
 
 # Sim-to-Real Interactive Recommendation via Off-Dynamics Reinforcement Learning
@@ -97,6 +98,15 @@ flowchart LR
 
 - **对比静态矩阵分解与跨域推荐（MF / DARec [28]）**：MF 与 DARec 贪心单步匹配评分，缺乏多步长期交互规划，回报显著低于 RL 方案；且 DARec 仅对齐表征而不对齐转移概率。
 - **对比无自适应仿真 RL（DQN-R [31]）与两阶段分离版本（w/o JntTrn）**：DQN-R 直接把仿真器学到的策略用于新域，面对物品不重合与评分习惯差异时容易崩溃（如 Movie→TV 中甚至低于 DARec）；联合端到端训练使 S2R-Rec 在所有 6 个任务上均超越任意单模块消融与分离训练版本。同分组横向对照见 [技术地图](../overview/lc-awesome-sim2real-technology-map.md)。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 常见误区或局限
 

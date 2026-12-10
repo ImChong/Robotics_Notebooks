@@ -60,6 +60,24 @@ flowchart LR
 
 - 原文先说「万元级」又说「公开报道中单手价格约 5 万元级」，口径不一致，本页不判断实际价格。
 
+## 核心机制
+
+因时机器人（成立于 2016 年）把微型伺服电缸做成标准化产品，RH56 系列灵巧手是多根微型电缸加机构件的组合，主打「够用、可靠、买得到」。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
+
 ## 关联页面
 
 - [dexterous-hand-payload-core-metrics](../concepts/dexterous-hand-payload-core-metrics.md)
@@ -73,3 +91,8 @@ flowchart LR
 
 - [wechat_zane_hub_dexterous_hand_core_players_2026-11-03.md](../../sources/blogs/wechat_zane_hub_dexterous_hand_core_players_2026-11-03.md)
 - [原文（微信公众号）](https://mp.weixin.qq.com/s/GgZdcerpXldZ0C_KvwFBoA)
+
+## 推荐继续阅读
+
+- [dexterous-hand-payload-core-metrics](../concepts/dexterous-hand-payload-core-metrics.md)
+- [dexterous-kinematics](../concepts/dexterous-kinematics.md)

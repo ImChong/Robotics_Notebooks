@@ -6,6 +6,9 @@
 - **官方项目页：** <https://www.genrobot.ai/data/open-dataset>
 - **入库日期：** 2026-10-27
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://huggingface.co/datasets/genrobot2025/Gen-HumanWholeBody，HTTP 200 可读文本 3962 字符）。
+- **通读：** 已完成
+
 ## 官方资料摘要
 
 官方开放数据门户将其描述为全身操作数据集，标注 **600 小时**及全身重建 **MPJPE 约 3 cm**。门户提供 Hugging Face 数据集链接。

@@ -1,4 +1,7 @@
 # DexMimicGen: Automated Data Generation for Bimanual Dexterous Manipulation via Imitation Learning
+- **核对范围：** 已通读 arXiv:2410.24185 对应 PDF 全文（pdftotext 提取与正文核对）。
+- **通读：** 已完成
+
 
 > 来源归档（ingest · Robot Learning Paper Notebooks 深读笔记）
 

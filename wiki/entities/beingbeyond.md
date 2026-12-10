@@ -6,10 +6,7 @@ status: complete
 summary: "智在无界（BeingBeyond，北京）2025-01 成立（媒体口径），创始人为北大计算机学院副教授、前智源多模态交互研究中心负责人卢宗青。路线是以人为中心的具身基础模型：用大规模第一视角人类视频预训练灵巧操作 VLA / 潜空间 WAM（Being-H0 → H0.5 → H0.7 → H0.8），并行做人体动作生成到人形 WAM（Being-M）、人形全身控制（BumbleBee / FAST）与灵巧抓取 RL。Research 站 26 条研究；GitHub 27 个公开仓库，Being-H0 / H0.5 / TTP 权重在 HF。"
 updated: 2026-11-21
 institutions: [beingbeyond]
-original:
-  - ../../sources/sites/research-beingbeyond-com.md
-  - ../../sources/papers/being_h07.md
-  - ../../sources/papers/being_m07.md
+original: ../../sources/sites/research-beingbeyond-com.md
 related:
   - ./paper-notebook-being-h0-vision-language-action-pretraining-from.md
   - ./cn-os-being-h.md
@@ -154,6 +151,10 @@ H0.8 项目页写明沿用 H0.7 的先验–后验结构、以 TopoHand 替代 H
 | OpenT2M、RealDexUMI | 官网子页未列代码 | 官网子页 |
 
 **结论：** H0 / H0.5 / TTP 有可下载权重，适合直接复现；H0.7 以后的旗舰以技术报告为主，复现前逐仓核对 README，仓库存在不等于训练代码与数据完整开放。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

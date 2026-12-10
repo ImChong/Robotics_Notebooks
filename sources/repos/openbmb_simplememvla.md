@@ -1,4 +1,7 @@
 # OpenBMB/SimpleMemVLA
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://github.com/OpenBMB/SimpleMemVLA，39845 字符）。
+- **通读：** 已完成
+
 
 > 来源归档
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, dexterous-manipulation, cutting, deformable-object, real2sim2real, data-engine, sim2real]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
 project_id: dexninja
 arxiv: "2610.17208"
 related:
@@ -14,11 +14,16 @@ sources:
   - ../../sources/papers/dexninja_arxiv_2610_17208.md
   - ../../sources/raw/wechat_senlanke_manipulation_33_papers_2026-10-12_16.md
 summary: "DexNinja（arXiv:2610.17208）：real2sim2real 框架，用少量真实示范重建物体与场景，生成稠密的仿真训练分布，学习对可变形食物进行灵巧切割的鲁棒策略。"
+original: ../../sources/papers/dexninja_arxiv_2610_17208.md
 ---
 
 # DexNinja：真实到仿真再到真实的灵巧切割
 
 **DexNinja 用少量真实切割示范构建仿真数据引擎，再把仿真中学到的切割策略部署回真实机器人，缓解切割这类拓扑变化任务的数据稀缺问题。**
+
+## 一句话定义
+
+**DexNinja：真实到仿真再到真实的灵巧切割**：DexNinja（arXiv:2610.17208）：real2sim2real 框架，用少量真实示范重建物体与场景，生成稠密的仿真训练分布，学习对可变形食物进行灵巧切割的鲁棒策略。
 
 ## 英文缩写速查
 
@@ -61,6 +66,10 @@ flowchart TD
 1. **重建：** 从少量真实示范重建物体形态与材料参数（摘要称重建物体，细节以原文为准）。
 2. **仿真扩增：** 生成稠密、贴近真实的训练分布。
 3. **部署回真实：** 策略回到真实机器人上执行，结果再用于修正数据流程。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

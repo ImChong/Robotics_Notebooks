@@ -12,6 +12,7 @@ related:
 sources:
   - ../../sources/sites/featurize.md
 summary: "Featurize（featurize.cn）是面向 ML 研究者的在线实验室，预装主流框架，按量租用 3090/4090/PRO 6000，强调超大免费磁盘（最高约 1.2TB）与 30GB 长效云盘。"
+original: ../../sources/sites/featurize.md
 ---
 
 # Featurize（蒜粒方块）
@@ -60,13 +61,26 @@ flowchart LR
     Disk -->|"实验完成前手动备份权重"| Cloud["30GB 跨实例持久云盘"]
 ```
 
+## 核心机制
+
+Featurize（featurize.cn）是面向 ML 研究者的在线实验室，预装主流框架，按量租用 3090/4090/PRO 6000，强调超大免费磁盘（最高约 1.2TB）与 30GB 长效云盘。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
 ## 常见误区或局限
 
 - **大磁盘≠高速网盘**：仍是实例本地盘逻辑，释放实例前须自行备份关键权重。
 - **社区体量小于 AutoDL**：遇到问题时可对照 [国内 GPU 云平台选型](../comparisons/china-gpu-cloud-platforms.md) 选备选平台。
 - **图形仿真 GUI**：是否支持 Omniverse 远程桌面需实测镜像，不能仅凭大磁盘推断。
 
-## 与其他页面的关系
+## 关联页面
 
 - [国内 GPU 云平台选型](../comparisons/china-gpu-cloud-platforms.md)
 - [矩池云](./matpool.md)、[恒源云](./gpushare.md) — 磁盘与 OSS 策略不同的竞品

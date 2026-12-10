@@ -7,7 +7,7 @@ tags:
   - legged-robot
   - caltech
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
 arxiv: "2010.09259"
 venue: "arXiv 2020"
 related:
@@ -20,6 +20,7 @@ related:
 sources:
   - ../../sources/papers/autonomous_spot_arxiv_2010_09259.md
 summary: "JPL/Caltech NeBula 自主栈与 Boston Dynamics Spot 集成长距离地下探索；信念感知感知—规划—腿足机动闭环，面向 DARPA SubT 等极端环境。"
+original: ../../sources/papers/autonomous_spot_arxiv_2010_09259.md
 ---
 
 # Autonomous Spot（NeBula 长程探索）
@@ -102,6 +103,15 @@ flowchart TB
 - **vs BD 原生 AutoWalk：** AutoWalk 面向 **结构化工业巡检**（预录路径、可控环境）；NeBula 路线面向 **未知极端环境探索** 与 **多机器人信念共享**，属研究型自主栈而非出厂产品功能。
 - **vs 同平台低层 RL：** 本页侧重 **任务级探索自主**；同一 Spot 平台的 **端到端低层 RL locomotion** 见 [Spot RL 分布距离 Sim2Real](./paper-spot-rl-distributional-sim2real.md)，两者在栈层级上互补。
 - **vs 经典力控轨迹优化：** 低层执行器与在线轨迹优化细节见 [BD 足式控制专利栈](./patent-boston-dynamics-legged-control-stack.md)；本文不展开该层，聚焦上层自主。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 常见误区或局限
 

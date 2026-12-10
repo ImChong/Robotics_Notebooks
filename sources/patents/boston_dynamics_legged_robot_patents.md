@@ -1,5 +1,8 @@
 # Boston Dynamics 足式机器人控制与硬件专利摘录
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://patents.google.com/patent/US11833680B2/en，HTTP 200 可读文本 172250 字符）。
+- **通读：** 已完成
+
 > 专利来源归档（ingest）
 
 - **类型：** patent / quadruped / locomotion / actuator / trajectory-optimization

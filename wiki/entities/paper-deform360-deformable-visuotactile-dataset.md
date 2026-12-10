@@ -9,7 +9,7 @@ tags:
   - visuotactile
   - eccv
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
 arxiv: "2607.05390"
 related:
   - ../entities/paper-clothtransformer-unified-latent-cloth-simulation.md
@@ -21,8 +21,10 @@ related:
   - ../entities/paper-rynnworld-4d-rgb-depth-flow.md
   - ../entities/paper-vt-wam-visuotactile-contact-rich.md
 sources:
+  - ../../sources/papers/deform360_arxiv_2607_05390.md
   - ../../sources/blogs/wechat_embodied_ai_lab_robot_world_models_action_consequence_2026.md
 summary: "Deform360（arXiv:2607.05390）：198 类可变形物体、1980 序列、215.7h/23.3M 帧；41 环绕相机 + 双手 UMI 触觉夹爪；系统比较 2D 视频 WM vs 3D 粒子模型并演示 MPC 规划。"
+original: ../../sources/papers/deform360_arxiv_2607_05390.md
 ---
 
 # Deform360（Massive Multi-view Visuotactile Dataset · arXiv:2607.05390）
@@ -125,13 +127,26 @@ flowchart TB
 | **[RynnWorld-4D](./paper-rynnworld-4d-rgb-depth-flow.md)** | **RGB-DF 4D** 生成；Deform360 聚焦 **可变形体 + 粒子** |
 | **[ClothTransformer](./paper-clothtransformer-unified-latent-cloth-simulation.md)** | **仿真神经布料求解器** + 无穿透 GT；Deform360 偏 **真实布绳视触觉 WM** |
 
+## 核心机制
+
+Deform360（arXiv:2607.05390）：198 类可变形物体、1980 序列、215.7h/23.3M 帧；41 环绕相机 + 双手 UMI 触觉夹爪；系统比较 2D 视频 WM vs 3D 粒子模型并演示 MPC 规划。
+
+## 源码运行时序图
+
+**不适用**：本节点记录数据集本体规格、采集传感器配置、标注格式与使用许可，未伴随需独立编排的官方可运行策略/仿真源码实现（若含第三方引用工具链亦不冒充数据集本体源码）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
 ## 常见误区或局限
 
 - **误区：** 触觉覆盖 **全部接触力学**；论文明确 **切向 micro-slip 未观测**，主要为 **法向压力 cue**。
 - **误区：** 3D 粒子 **永远优于 2D**；结论为 **数据量依赖的 trade-off**，非单一赢家。
 - **局限：** 采集 **lab 固定**；action space 以 **human UMI 原语** 为主；WM 榜单 **未含最新 WAM 闭环**；许可证需 **按 HF 页面** 遵守学术/商用条款。
 
-## 与其他页面的关系
+## 关联页面
 
 - [Model Predictive Control (MPC，模型预测控制)](../methods/model-predictive-control.md) — 粒子/视频动态预测用于 MPC 时，需在同一可变形体任务上检验候选动作、接触和实际结果。
 
@@ -150,5 +165,6 @@ flowchart TB
 
 ## 参考来源
 
+- [deform360_arxiv_2607_05390](../../sources/papers/deform360_arxiv_2607_05390.md)
 - [具身智能研究室 · 世界模型动作后果专题导读（2026-07）](../../sources/blogs/wechat_embodied_ai_lab_robot_world_models_action_consequence_2026.md)
 - [Deform360 论文（arXiv:2607.05390）](https://arxiv.org/abs/2607.05390)

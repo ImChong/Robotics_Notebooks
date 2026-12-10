@@ -5,6 +5,9 @@
 - **代码：** 项目页显示 GitHub “Coming soon”；截至 2026-10-13 未列可访问的仓库地址。
 - **数据：** 项目页显示 Hugging Face dataset “Coming soon”；截至 2026-10-13 未列公开数据集地址。
 - **实体页：** [paper-splat2act-personalized-vla](../../wiki/entities/paper-splat2act-personalized-vla.md)
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://splat2act.github.io/，9681 字符）。
+- **通读：** 已完成
+
 
 ## 页面核查（2026-10-13）
 

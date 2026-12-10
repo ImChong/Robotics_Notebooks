@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, generative-animation, auto-rigging, mesh-sequence, gaussian-bones, vae, dit, snap, uiuc, ucsc, cmu, ntu, cvpr]
 status: complete
-updated: 2026-10-14
+updated: 2026-12-10
 venue: arXiv 2026 (CVPR 2026 per GitHub README)
 arxiv: "2601.06378"
 related:
@@ -17,11 +17,16 @@ sources:
   - ../../sources/sites/rigmo-page.md
   - ../../sources/repos/rigmo.md
 summary: "RigMo（arXiv:2601.06378）从原始变形 mesh 序列无标注地联合学习 Gaussian bones/skinning 与 SE(3) 运动（RigMo-VAE），并在结构感知潜空间上接 Motion-DiT；官方仓开源 VAE 训练与 HF 数据，DiT 未发布。"
+original: ../../sources/papers/rigmo_arxiv_2601_06378.md
 ---
 
 # RigMo：统一 Rig 与 Motion 的生成式动画
 
 **RigMo**（*Unifying Rig and Motion Learning for Generative Animation*，arXiv:2601.06378；GitHub 标注 CVPR 2026）是 Snap / UIUC 等提出的 **无人工骨架标注** 框架：从原始变形 mesh 序列 **feed-forward** 发现可解释的 **Gaussian bones + skinning**，并分解出局部/根部 **SE(3)** 运动；可选的 **Motion-DiT** 在该结构感知潜空间上做可控运动补全与生成。
+
+## 一句话定义
+
+**RigMo：统一 Rig 与 Motion 的生成式动画**：RigMo（arXiv:2601.06378）从原始变形 mesh 序列无标注地联合学习 Gaussian bones/skinning 与 SE(3) 运动（RigMo-VAE），并在结构感知潜空间上接 Motion-DiT；官方仓开源 VAE 训练与 HF 数据，DiT 未发布。
 
 ## 英文缩写速查
 

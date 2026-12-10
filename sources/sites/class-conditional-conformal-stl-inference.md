@@ -1,4 +1,7 @@
 # 类条件保形 STL 推断 项目页
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://sites.google.com/ucr.edu/multiclasswithconditionalcp?usp=sharing，4186 字符）。
+- **通读：** 已完成
+
 
 > 来源归档（site）
 

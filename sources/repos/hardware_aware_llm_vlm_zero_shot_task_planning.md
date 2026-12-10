@@ -1,4 +1,7 @@
 # 硬件感知 LLM-VLM 零样本规划 官方仓库
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://github.com/Ltankersley15/SK-Zero-Shot-Research，7214 字符）。
+- **通读：** 已完成
+
 
 > 来源归档（repo）
 

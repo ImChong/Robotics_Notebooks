@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, loco-manipulation, loco-manip-161-survey, humanoid]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 venue: curated
 summary: "ToddlerBot 主要解决数据闭环：用本体状态与关节序列、遥操作/外骨骼数据、仿真交互数据采集人类操作和机器人状态，再通过ACT/行为克隆模仿学习、扩散策略/流匹配、分层技能/专家策略转成可训练、可复用的地形/场景表征。关键点是把动作生成看成条件生成问题，用扩散或流匹配在多模态动作分布里采样可执行轨迹。"
 related:
@@ -13,6 +13,7 @@ sources:
   - ../../sources/papers/loco_manip_161_survey_141_toddlerbot.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_loco_manip_161_survey.md
   - ../../sources/papers/humanoid_loco_manip_161_catalog.md
+original: ../../sources/papers/loco_manip_161_survey_141_toddlerbot.md
 ---
 
 # ToddlerBot
@@ -78,7 +79,12 @@ flowchart LR
 - 同类可对照 [Handroid](./handroid.md)（桌面 ML 平台的双形态手/人形取舍）。
 - 边界：本条目为清单索引条目，硬件 BOM、成本与实机指标以 <https://toddlerbot.github.io> 为准。
 
-## 常见误区
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 1. 161 篇策展条目提供 **地图坐标**；量化 benchmark 与实机指标以原文 PDF / 项目页为准。
 2. Loco-manip 单篇工作不自动解决 **底层 WBC 鲁棒性**；须与运控/接触控制对照。

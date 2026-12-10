@@ -3,12 +3,11 @@ type: entity
 project_id: 3dgs-compression-survey
 tags: [paper, 3dgs, compression, rendering, uestc, kyung-hee]
 status: complete
-updated: 2026-12-06
+updated: 2026-12-10
 arxiv: "2502.19457"
 doi: "10.1109/TCSVT.2026.3676048"
 summary: "3DGS 压缩综述按是否建模高斯基元之间的关系区分技术路线，比较码率、画质与渲染开销。"
-original:
-  - ../../sources/papers/3dgs_compression_survey_2502_19457.md
+original: ../../sources/papers/3dgs_compression_survey_2502_19457.md
 sources:
   - ../../sources/papers/3dgs_compression_survey_2502_19457.md
 related:
@@ -61,6 +60,10 @@ flowchart LR
   File --> Decode["解码、显存上载及可见基元重建"]
   Decode --> Render["渲染并测文件大小、显存、画质与延迟"]
 ```
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

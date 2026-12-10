@@ -6,8 +6,7 @@ status: complete
 updated: 2026-12-06
 tags: [blog, anthropic, evaluation, scaling-laws]
 summary: "Jared Kaplan 发布 Anthropic 的预训练损失曲线，并主张将其作为早期能力信号而非唯一的治理阈值。"
-original:
-  - ../../sources/blogs/anthropic_measuring_capabilities_pacing_frontier_2026_12_04.md
+original: ../../sources/blogs/anthropic_measuring_capabilities_pacing_frontier_2026_12_04.md
 sources:
   - ../../sources/blogs/anthropic_measuring_capabilities_pacing_frontier_2026_12_04.md
 related:
@@ -58,6 +57,10 @@ flowchart LR
 ## 与其他评估口径对比
 
 单个基准容易饱和，聚合指标能补覆盖面，但仍依赖题目、权重和模型运行设置。训练算力衡量资源投入，不等价于能力，算法进展会改变两者关系。专门的监督与安全评估，不能由前两者间接替代。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

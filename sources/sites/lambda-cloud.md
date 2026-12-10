@@ -1,5 +1,8 @@
 # Lambda Cloud（Lambda Labs）
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://lambda.ai/service/gpu-cloud，HTTP 200 可读文本 5463 字符）。
+- **通读：** 已完成
+
 > 来源归档
 
 - **标题：** Lambda Cloud — GPU Cloud for AI

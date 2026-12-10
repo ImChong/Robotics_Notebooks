@@ -17,11 +17,16 @@ related:
 sources:
   - ../../sources/sites/every-joule.md
 summary: "Every Joule 是 Techartist 制作的 GCSE/IGCSE 能量主题互动 3D 物理书；作者称使用 Claude Opus 5.5 与 Three.js 构建，官方站已提供十课内容入口。"
+original: ../../sources/sites/every-joule.md
 ---
 
 # Every Joule：互动 3D 物理课本
 
 **Every Joule** 是 Techartist 制作的浏览器互动物理书，用十节课程讲解 GCSE/IGCSE 物理中的能量主题；作者称项目使用 Claude Opus 5.5 与 Three.js 构建。
+
+## 一句话定义
+
+**Every Joule：互动 3D 物理课本**：Every Joule 是 Techartist 制作的 GCSE/IGCSE 能量主题互动 3D 物理书；作者称使用 Claude Opus 5.5 与 Three.js 构建，官方站已提供十课内容入口。
 
 ## 英文缩写速查
 
@@ -49,6 +54,10 @@ flowchart LR
     Predict --> Test["在 3D 场景中交互测试"]
     Test --> Reveal["翻开答案并获得印章"]
 ```
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

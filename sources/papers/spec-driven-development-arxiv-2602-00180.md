@@ -1,4 +1,7 @@
 # Spec-Driven Development: From Code to Contract in the Age of AI Coding Assistants
+- **核对范围：** 已通读 arXiv:2602.00180 对应 PDF 全文（pdftotext 提取与正文核对）。
+- **通读：** 已完成
+
 
 > 来源归档（预印本摘要与方法框架；它提出的术语谱系是作者框架，不是行业标准）
 

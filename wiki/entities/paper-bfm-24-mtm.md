@@ -1,5 +1,4 @@
 ---
-
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, meta]
 status: complete
@@ -16,6 +15,7 @@ sources:
   - ../../sources/papers/bfm_awesome_mtm_arxiv_2305_02968.md
   - ../../sources/papers/bfm_awesome_41_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
+original: ../../sources/papers/bfm_awesome_mtm_arxiv_2305_02968.md
 ---
 
 # MTM
@@ -93,7 +93,12 @@ flowchart TD
 - 本页归入 awesome-bfm 的 **02 Goal-conditioned 学习** 是策展分类；论文本身是通用轨迹预训练框架，其「goal-conditioned」读法（如用 RTG 或参考轨迹作条件）以原文为准。
 - 本页为清单索引策展编译，量化 benchmark 与消融以 arXiv:2305.02968 原文及 `facebookresearch/mtm` 为准。
 
-## 常见误区
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 1. 不要把 MTM 读成人形全身跟踪控制器：论文实验面向通用 RL / 连续控制基准（依据 arXiv:2305.02968 §4），不含人形全身控制或实机结论。
 
@@ -101,6 +106,22 @@ flowchart TD
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant E as research/exorl/train_offline.py
+    participant T as research/mtm/train.py
+    participant M as 掩码生成器 (BC / ForwardDynamics / Random)
+    participant B as dmc + make_replay_loader
+    E->>B: 加载 ExoRL 离线轨迹回放缓冲区与 DMC 环境
+    T->>M: 切换 create_bc_mask / create_forward_dynamics_mask / create_full_random_masks
+    T->>B: 采样子轨迹 token 序列经双向 Transformer 重建被掩码状态与动作
+    B-->>T: 完成多任务零样本推理或下游策略微调评估
+```
+上述时序依据 `facebookresearch/mtm` 官方仓库 `research/mtm/train.py` 与 `research/exorl/train_offline.py`。
 
 ## 与其他页面的关系
 

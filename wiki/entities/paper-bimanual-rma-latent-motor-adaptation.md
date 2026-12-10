@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bimanual-manipulation, rapid-motor-adaptation, latent-adaptation, sim-to-real, contact-rich]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
 project_id: bimanual-rma
 arxiv: "2610.14833"
 related:
@@ -14,11 +14,16 @@ sources:
   - ../../sources/papers/bimanual-rma_arxiv_2610_14833.md
   - ../../sources/raw/wechat_senlanke_manipulation_33_papers_2026-10-12_16.md
 summary: "Scaling Latent Motor Adaptation（arXiv:2610.14833）：把 RMA 式潜在运动适应扩展到双臂协调操作，在 ManiSkill 三个接触丰富任务上以观测–动作历史与双腕深度图保持特权策略的性能（据摘要）。"
+original: ../../sources/papers/bimanual-rma_arxiv_2610_14833.md
 ---
 
 # 将潜在运动适应扩展到协调双臂操作
 
 **这篇工作检验 RMA 式的历史推断能否从单臂扩展到双臂：双臂策略需要从交互历史中推断物体质量、摩擦与形状等未观测属性。**
+
+## 一句话定义
+
+**将潜在运动适应扩展到协调双臂操作**：Scaling Latent Motor Adaptation（arXiv:2610.14833）：把 RMA 式潜在运动适应扩展到双臂协调操作，在 ManiSkill 三个接触丰富任务上以观测–动作历史与双腕深度图保持特权策略的性能（据摘要）。
 
 ## 英文缩写速查
 
@@ -75,6 +80,10 @@ flowchart LR
 - **设定：** 三个 ManiSkill 接触丰富任务，物体质量、摩擦、尺度与形状随机化（YCB 物体）。
 - **输入：** 观测–动作历史与双腕深度图。
 - **结论（摘要）：** 双臂 RMA 在双臂抓取与抬起上保持特权策略性能；摘要还与一个缺少历史推断的对照做了比较（摘要截断，具体结果以原文为准）。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

@@ -7,8 +7,7 @@ status: complete
 date: 2026-11-23
 updated: 2026-11-27
 summary: "以修复滑动平均函数为贯穿案例的 Agent 工程教材：模型提出动作，harness 组织上下文、守住权限和记录状态，独立评测按终态及重复试验判断是否真的完成。"
-original:
-  - ../../sources/books/the_little_book_of_agent_engineering_2026-11-23.md
+original: ../../sources/books/the_little_book_of_agent_engineering_2026-11-23.md
 sources:
   - ../../sources/books/the_little_book_of_agent_engineering_2026-11-23.md
 related:
@@ -65,6 +64,10 @@ flowchart TD
     Model -->|作答或异常停止| EndState
     EndState --> Grade["独立评分器核验终态"]
 ```
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

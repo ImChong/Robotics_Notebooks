@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, motion-tracking, motion-prior, physics-based-animation, reinforcement-learning, character-animation, eth, disney, sim2real]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 venue: "SCA 2024"
 related:
   - ../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md
@@ -16,6 +16,7 @@ related:
 sources:
   - ../../sources/papers/humanoid_pnb_vmp.md
 summary: "VMP（SCA 2024）：β-VAE 从未过滤动捕学 versatile motion prior，再条件 PPO 跟踪全身运动学参考；单一策略覆盖 11 h 多样技能，LIME 双足真机验证动态跟踪与艺术家导向接口。"
+original: ../../sources/papers/humanoid_pnb_vmp.md
 ---
 
 # VMP（Versatile Motion Priors）
@@ -130,6 +131,11 @@ flowchart TB
 - 真机侧 LIME（20-DoF、0.84 m、16.2 kg）证明这条路径能落地物理双足，但硬件缺踝 roll 时靠脚尖触地等自适应姿态逼近参考——是风格与平衡的折中，不是精确复现。
 - 对照定位：与 [ASE](../methods/ase.md)/[AMP](../methods/amp-reward.md) 的判别器路线目标不同（参考贴合 vs 风格分布）；相对 [SONIC](./nvidia-sonic.md) 等人形 scaling 线，VMP 强在动画接口与角色真机而非 AMASS 级工程栈。
 
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
 ## 常见误区或局限
 
 - **不是对抗 motion prior：** VMP 走 **显式跟踪 + 预训练 kinematic latent**，与 [AMP](../methods/amp-reward.md)/[ASE](../methods/ase.md) 的判别器路线目标不同——前者偏 **参考贴合**，后者偏 **风格分布**。
@@ -137,7 +143,7 @@ flowchart TB
 - **单 MLP 的记忆上限：** 论文承认需 hidden state 才能覆盖长飞行相特技；当前架构对 **即时跟踪** 足够，对 **长承诺特技** 不足。
 - **数据噪声未滤：** 刻意用未过滤 CMU 证明鲁棒性，但极端不可行动作仍会失败或近似跟踪。
 
-## 与其他页面的关系
+## 关联页面
 
 - [Whole-Body Tracking Pipeline](../concepts/whole-body-tracking-pipeline.md) — VMP 代表「**大库动捕 → latent prior → 显式跟踪 RL → 角色真机**」的动画侧 WBT 路径。
 - [DeepMimic](../methods/deepmimic.md) — 共享多 term 跟踪奖励与 RSI 式随机初始化；VMP 扩展为 **跨 clip 单一策略 + latent 条件**。

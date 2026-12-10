@@ -1,4 +1,7 @@
 # varungiridhar/qplanning-code
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://github.com/varungiridhar/qplanning-code，7648 字符）。
+- **通读：** 已完成
+
 
 > 来源归档
 

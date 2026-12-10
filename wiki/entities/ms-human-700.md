@@ -3,7 +3,7 @@ type: entity
 project_id: ms-human-700
 tags: [paper, biomechanics, human-motion, musculoskeletal-model, reinforcement-learning, mujoco, tsinghua]
 status: complete
-updated: 2026-10-27
+updated: 2026-12-10
 arxiv: "2312.05473"
 venue: "ICRA 2024"
 project: https://lnsgroup.cc/research/MS-Human-700
@@ -18,11 +18,16 @@ sources:
   - ../../sources/repos/lnsgroup-ms-human-700.md
   - ../../sources/repos/lnsgroup-msgym.md
 summary: "全身人体肌骨 MuJoCo 模型，含 90 个身体节段、206 个关节和 700 条肌腱单元；以层级低维表示和强化学习控制高维肌肉系统，并提供开放模型、任务环境与训练代码。"
+original: ../../sources/papers/ms_human_700_arxiv_2312_05473.md
 ---
 
 # MS-Human-700：全身人体肌骨模型
 
 **一句话定义：** MS-Human-700 是用于 MuJoCo 全身动力学与运动控制研究的人体肌骨模型，以 700 条肌腱单元驱动身体运动，并配套公开模型资产和强化学习环境。
+
+## 一句话定义
+
+**MS-Human-700：全身人体肌骨模型**：全身人体肌骨 MuJoCo 模型，含 90 个身体节段、206 个关节和 700 条肌腱单元；以层级低维表示和强化学习控制高维肌肉系统，并提供开放模型、任务环境与训练代码。
 
 ## 英文缩写速查
 

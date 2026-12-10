@@ -1,4 +1,7 @@
 # RigMo: Unifying Rig and Motion Learning for Generative Animation
+- **核对范围：** 已通读 arXiv:2601.06378 对应 PDF 全文（pdftotext 提取与正文核对）。
+- **通读：** 已完成
+
 
 > 来源归档（ingest）
 

@@ -1,5 +1,8 @@
 # CALM: Conditional Adversarial Latent Models for Directable Virtual Characters
 
+- **核对范围：** 已通读开放获取原文全文（OA_PDF，来源 https://arxiv.org/pdf/2305.02195）并核对标题与核心方法。
+- **通读：** 已完成
+
 > 来源归档（ingest · awesome-bfm-papers 第 19/41）
 
 - **标题：** CALM: Conditional Adversarial Latent Models for Directable Virtual Characters

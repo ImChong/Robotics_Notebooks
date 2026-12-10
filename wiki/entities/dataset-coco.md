@@ -13,7 +13,9 @@ related:
   - ../methods/object-detection.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
 sources:
+  - ../../sources/datasets/dataset-coco.md
   - ../../sources/courses/transformer_cv_applications_syllabus.md
+original: ../../sources/datasets/dataset-coco.md
 ---
 
 # MS COCO
@@ -59,6 +61,10 @@ flowchart LR
   TRAIN --> MET["官方指标评测"]
 ```
 
+## 源码运行时序图
+
+**不适用**：本节点记录数据集本体规格、采集传感器配置、标注格式与使用许可，未伴随需独立编排的官方可运行策略/仿真源码实现（若含第三方引用工具链亦不冒充数据集本体源码）。
+
 ## 工程实践
 
 | 项 | 建议 |
@@ -85,6 +91,7 @@ flowchart LR
 
 ## 参考来源
 
+- [dataset-coco](../../sources/datasets/dataset-coco.md)
 - [Transformer 视觉应用课程大纲](../../sources/courses/transformer_cv_applications_syllabus.md)
 
 ## 推荐继续阅读

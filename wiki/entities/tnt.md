@@ -7,14 +7,16 @@ tags:
   - image-classification
   - backbone
 status: complete
-updated: 2026-08-12
+updated: 2026-12-10
 summary: "TNT（Transformer-in-Transformer）在 patch 内再对 pixel token 做内层 Transformer，增强局部建模，是 ViT 之后的视觉 Transformer 变体。"
 related:
   - ../concepts/vision-transformer.md
   - ./cvt.md
   - ../entities/transformer-cv-curriculum.md
 sources:
+  - ../../sources/papers/tnt_arxiv_2103_00112.md
   - ../../sources/courses/transformer_cv_applications_syllabus.md
+original: ../../sources/papers/tnt_arxiv_2103_00112.md
 ---
 
 # TNT（Transformer-in-Transformer）
@@ -74,6 +76,7 @@ flowchart TB
 
 ## 参考来源
 
+- [tnt_arxiv_2103_00112](../../sources/papers/tnt_arxiv_2103_00112.md)
 - [Transformer 视觉应用课程大纲](../../sources/courses/transformer_cv_applications_syllabus.md)
 
 ## 推荐继续阅读

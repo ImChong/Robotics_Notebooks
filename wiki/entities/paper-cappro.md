@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, video-conditioned, one-shot-adaptation, human-video, manipulation, robotwin, lora]
 status: complete
-updated: 2026-10-15
+updated: 2026-12-10
 project_id: cappro
 arxiv: "2610.19746"
 project: https://chenqi20020226.github.io/cappro-project/
@@ -15,11 +15,16 @@ related:
 sources:
   - ../../sources/papers/cappro_arxiv_2610_19746.md
 summary: "CapPro（arXiv:2610.19746）：用一段人类视频做 VLA 的 one-shot 新任务适配，无目标机器人示范与微调；阶段描述监督的视频压缩表示接入动作前缀；RoboTwin 上 overall 42.6% vs π0.5 28.4%（据论文 HTML 摘录）；代码待发布。"
+original: ../../sources/papers/cappro_arxiv_2610_19746.md
 ---
 
 # CapPro：单段人类视频引导的 VLA 新任务适配
 
 **CapPro**（论文 *One-shot Human Video-Guided Adaptation for Vision-Language-Action Models*，[arXiv:2610.19746](https://arxiv.org/abs/2610.19746)，[项目页](https://chenqi20020226.github.io/cappro-project/)）是一种让预训练 VLA 只凭一段人类示范视频适配未见任务的方法：视频被压缩为阶段感知的紧凑表示，再经视频条件模块注入动作生成的上下文。
+
+## 一句话定义
+
+**CapPro：单段人类视频引导的 VLA 新任务适配**：CapPro（arXiv:2610.19746）：用一段人类视频做 VLA 的 one-shot 新任务适配，无目标机器人示范与微调；阶段描述监督的视频压缩表示接入动作前缀；RoboTwin 上 overall 42.6% vs π0.5 28.4%（据论文 HTML 摘录）；代码待发布。
 
 ## 英文缩写速查
 
@@ -80,6 +85,20 @@ flowchart TB
 - **阶段感知视频表示：** 每帧 token 加入归一化进度编码；训练时用阶段 caption 监督查询输出，结构化 mask 防止查询直接读取 caption token。
 - **视频条件适配：** 查询输出经可学习标量门控后拼入动作前缀，原动作生成器不改结构。
 - **训练损失：** 动作损失 + 0.1 × caption 损失；推理只需视频与当前观测。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as cappro/eval.sh / cappro/smoke_infer.py
+    participant P as cappro/deploy_policy.py
+    participant M as PI0 策略骨干 + Progress Head
+    U->>P: 启动真机或仿真部署并通过 smoke_infer.py 完成烟雾测试
+    P->>M: 调用 encode_obs 编码当前观测并由 get_chunk_progress 估计动作块进度
+    M-->>U: 按进度条件重对齐策略输出完成闭环控制与评测
+```
+上述时序依据 `chenqi20020226/cappro-project` 仓库 `cappro/eval.sh`、`cappro/smoke_infer.py` 与 `cappro/deploy_policy.py`。
 
 ## 工程实践
 

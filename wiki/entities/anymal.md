@@ -2,7 +2,7 @@
 type: entity
 tags: [robot, quadruped, hardware, platform, eth]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 related:
   - ./humanoid-robot.md
   - ./quadruped-robot.md
@@ -14,8 +14,7 @@ related:
 sources:
   - ../../sources/papers/anymal-iros-2016.md
   - ../../sources/papers/locomotion_rl.md
-original:
-  - ../../sources/papers/anymal-iros-2016.md
+original: ../../sources/papers/anymal-iros-2016.md
 summary: "ANYmal 是 ETH Zurich RSL 研发、ANYbotics 商业化的四足平台系列；2016 年原型以 ANYdrive SEA、力矩控制和 WBC 为核心，后续 D/X 工业巡检型号与学习式运动研究需分代区分。"
 ---
 
@@ -95,6 +94,10 @@ flowchart TD
 | **ANYmal D（工业巡检）** | ANYbotics [官方产品介绍](https://www.anybotics.com/robotics/anymal/)和 [2024 年规格资料](https://www.anybotics.com/ANYbotics_Specs_US.pdf)说明 IP67、LiDAR/多相机/热像、导航与自主巡检 | **IP67 不意味着防爆**；机载传感器与续航需按 D 的资料核查 |
 | **ANYmal X（防爆巡检）** | [ANYbotics 官方页](https://www.anybotics.com/robotics/anymal-x/)标明 **ATEX Zone 1/2、IIB T4**；其页面写明 IECEx 将在首批生产时提供，并区分 **IP65 机身 / IP67 载荷** | 防爆能力**针对 X 型号及对应认证范围**，不能泛化为所有 ANYmal |
 | **后续学习式运动论文** | ETH [2020 年复杂地形运动研究](https://rsl.ethz.ch/the-lab/news/2020/10/learning-locomotion-over-challenging-terrain.html)展示纯本体感知深度 RL；另见 [PACE](./paper-pace-sim2real-legged-robots.md) | RL 成果来自**各篇独立工作**，不是 2016 年平台论文提出的控制算法 |
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

@@ -6,12 +6,11 @@ venue: "IEEE Transactions on Robotics, 2024"
 code: https://github.com/HKUST-Aerial-Robotics/D2SLAM
 tags: [paper, slam, multi-robot, hkust, vio]
 status: complete
-updated: 2026-11-30
+updated: 2026-12-10
 summary: "用近场 D²VINS 提高共享视野下的相对定位精度，以远场 D²PGO 维护跨机器人轨迹的全局一致性。"
 sources:
   - ../../sources/papers/d2slam-arxiv-2211-01538.md
-original:
-  - ../../sources/papers/d2slam-arxiv-2211-01538.md
+original: ../../sources/papers/d2slam-arxiv-2211-01538.md
 related:
   - ../methods/robot-state-estimation-workflow.md
   - ../methods/visual-3d-reconstruction.md
@@ -45,6 +44,23 @@ related:
 flowchart LR
   A["相机与 IMU"] --> B["视觉前端及关键帧"] --> C["近场 D²VINS 估计"] --> D["远场 D²PGO 全局校正"] --> E["校正轨迹及可选稠密地图"]
 ```
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant L as d2vins/launch/quadcam.launch
+    participant F as d2frontend (SuperPoint/NetVLAD/SuperGlue)
+    participant V as d2vins_node
+    participant C as d2comm (LCM udpm://224.0.0.251:7667)
+    participant P as d2pgo (d2pgo.launch)
+    L->>F: 启动四目/双目图像前端与 ONNX 特征提取及回环描述子
+    F->>V: 发送关键帧与稀疏光流追踪特征进行分布式 VINS 滑动窗口优化
+    V->>C: 通过 LCM 组播同步跨机关键帧观测与先验信息
+    C->>P: 协同后端分布式位姿图优化输出全局一致多机轨迹
+```
+上述时序依据 `HKUST-Aerial-Robotics/D2SLAM` 仓库 `d2vins/launch/quadcam.launch` 与 `d2frontend` / `d2comm` / `d2pgo` 模块。
 
 ## 工程实践
 

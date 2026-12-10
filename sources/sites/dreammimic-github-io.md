@@ -6,6 +6,9 @@
 - **配套论文：** [DreamMimic（arXiv:2608.22278）](https://arxiv.org/abs/2608.22278) — 归档见 [`sources/papers/dreammimic_arxiv_2608_22278.md`](../papers/dreammimic_arxiv_2608_22278.md)
 - **代码：** <https://github.com/DreamMimic/DreamMimic> — 归档见 [`sources/repos/dreammimic.md`](../repos/dreammimic.md)
 - **入库日期：** 2026-08-26
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://dreammimic.github.io/，7997 字符）。
+- **通读：** 已完成
+
 
 ## 一句话摘要
 

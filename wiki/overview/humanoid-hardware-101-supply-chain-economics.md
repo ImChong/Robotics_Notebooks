@@ -21,6 +21,10 @@ sources:
 
 > **分类页**：**人形机器人产业格局、成本分析、地缘格局、潜在领先者** 及文末观察。
 
+## 一句话定义
+
+**Humanoid Hardware 101 · 07：产业与成本地缘**：Humanoid Hardware 101 · 07 产业与成本地缘 — 执行器难 10× 降本；传感器 3–5× 路径；中国靠 EV/无人机/消费电子供应链+产业密度，美国资本偏软件等待操作智能成熟。
+
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
@@ -73,6 +77,25 @@ flowchart TD
     CN & US --> MIX["混合分工观察点 (软件研发 × 硬件制造 · 区域组装)"]
 ```
 
+## 为什么重要
+
+- 为Humanoid Hardware 101 · 07：产业与成本地缘研究与工程实践提供明确的方法基线、系统边界与可复现参考。
+- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
+
+## 核心机制
+
+Humanoid Hardware 101 · 07 产业与成本地缘 — 执行器难 10× 降本；传感器 3–5× 路径；中国靠 EV/无人机/消费电子供应链+产业密度，美国资本偏软件等待操作智能成熟。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
+
 ## 关联页面
 
 - [Humanoid Hardware 101 技术地图](./humanoid-hardware-101-technology-map.md)
@@ -86,3 +109,8 @@ flowchart TD
 - [wechat_human_five_humanoid_hardware_101.md](../../sources/blogs/wechat_human_five_humanoid_hardware_101.md)
 - [wechat_humanoid_hardware_101_2026-06-01.md](../../sources/raw/wechat_humanoid_hardware_101_2026-06-01.md)
 - [wechat_zanehub_humanoid_mass_production_experience.md](../../sources/blogs/wechat_zanehub_humanoid_mass_production_experience.md) — 量产经验与三大核心件工艺
+
+## 推荐继续阅读
+
+- [humanoid-hardware-101-technology-map](./humanoid-hardware-101-technology-map.md)
+- [humanoid-hardware-101-integrated-actuators](./humanoid-hardware-101-integrated-actuators.md)

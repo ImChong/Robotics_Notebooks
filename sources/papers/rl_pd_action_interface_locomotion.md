@@ -1,5 +1,8 @@
 # rl_pd_action_interface_locomotion
 
+- **核对范围：** 已通读 arXiv:1611.01055 PDF 全文（pdftotext 提取与正文核对）及仓库入口（如有）。
+- **通读：** 已完成
+
 > 来源归档（ingest）
 
 - **标题：** 腿足 / 人形 RL 中「位置目标 + 底层 PD」动作接口与增益设计 — 代表性论文索引

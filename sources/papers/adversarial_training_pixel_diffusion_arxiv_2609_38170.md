@@ -10,6 +10,9 @@
 - **官方项目页 / 代码：** 截至入库日，论文与第一作者主页 publication entry 均未列出本工作的项目页或代码链接。DeCo 与 PixelGen 是文中使用的公开基座，不应误认为本论文的官方实现。
 - **wiki：** [像素扩散的对抗训练](../../wiki/entities/paper-adversarial-training-pixel-diffusion.md)
 
+- **核对范围：** 已通读 arXiv:2609.38170 PDF 全文（pdftotext 提取与正文核对）及仓库入口（如有）。
+- **通读：** 已完成
+
 ## 摘要与问题
 
 像素扩散模型直接生成 RGB，避免自编码器瓶颈，但仍低估自然图像细粒度统计。论文研究将对抗学习作为已收敛像素扩散模型的后训练校正：保留扩散或 Flow Matching 目标，在非高噪声时间步对预测输出加 GAN loss，不改模型结构和采样流程。

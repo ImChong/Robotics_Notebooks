@@ -1,5 +1,8 @@
 # Gilbert Strang · Introduction to Linear Algebra 5e Ch 6 + MIT 18.06 Lecture 21
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://math.mit.edu/~gs/linearalgebra/ila5/index.html，HTTP 200 可读文本 7707 字符）。
+- **通读：** 已完成
+
 > 来源归档（一手教材 + 课程）
 
 - **标题：** Eigenvalues and Eigenvectors（ILA 5th ed. Ch 6；MIT 18.06 Lecture 21）

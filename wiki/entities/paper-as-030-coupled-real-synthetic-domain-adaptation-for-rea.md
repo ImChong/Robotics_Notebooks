@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "IEEE Transactions on Image Processing"
 summary: "Xiao Gu 等（IEEE TIP 2020）：耦合真实-合成域适应的端到端真实世界深度增强框架，先通过 RGB CycleGAN 域迁移、UNet 深度空洞预测与 LSGAN+像素保结构损失将合成深度退化为真实噪声分布，再以彩色引导残差编解码器执行联合去噪与补洞，无需微调即可泛化至 ScanNet（RMSE 0.1511）与未见 RealSense D435 / NYU-V2 数据。"
 related:
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_noarxiv_030_coupled-real-synthetic-domain-adaptation.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+original: ../../sources/papers/lc_awesome_sim2real_noarxiv_030_coupled-real-synthetic-domain-adaptation.md
 ---
 
 # Coupled real-synthetic domain adaptation for real-world deep depth enhancement
@@ -105,6 +106,15 @@ flowchart LR
 - **对比通用风格迁移（CycleGAN）**：直接用无配对 CycleGAN 迁移深度（表 IV 的 `Cycle*` 与 `Cycle†`）虽能降低部分 FID（如 NYU-V2 上 `0.8275`），但会引入严重纹理伪影与绝对距离偏移（ScanNet RMSE 升至 `0.2322–0.2479`）；本文显式拆分「RGB 引导空洞预测 + 保结构 LSGAN 残差噪声」从而保持深度尺度与几何边界。
 - **对比真实配对监督路线（Refiner [35] / 真实数据直训 $G_{\text{En}}^d$）**：即使直接用 3000 对 ScanNet 真实配对训练同结构增强网络 $G_{\text{En}}^d$，RMSE 仍劣于本文（`0.1648` vs `0.1511`），印证真实多视角重建真值的边缘错位会限制上限，而高质量合成真值配合逼真退化反而更易学出锐利表面法向。
 - **对比单目深度估计（RSI [55]）**：纯 RGB 深度估计缺少原始深度尺度先验，难以匹配真实绝对深度范围；同分组工作可对照 [AwesomeSim2Real 技术地图](../overview/lc-awesome-sim2real-technology-map.md)。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 常见误区或局限
 

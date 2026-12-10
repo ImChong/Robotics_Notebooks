@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "Princeton University (preprint)"
 summary: "Princeton University 论文，提出利用 GPT-3.5/GPT-4 生成并迭代优化 Python 内在奖励函数代码 F_t(s, s') 的轻量单机 LLM 奖励塑形框架（顺序反馈 M1、树状演化反馈 M2、移动目标反馈 M3），并在 MountainCar-v0 与 Pokemon Showdown（poke-env）上结合 DQN 与 PPO 验证，在 Pokemon Showdown 对战基础 DQN 取得 >80% 胜率。"
 related:
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_noarxiv_081_a-simple-framework-for-intrinsic-reward.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+original: ../../sources/papers/lc_awesome_sim2real_noarxiv_081_a-simple-framework-for-intrinsic-reward.md
 ---
 
 # A simple framework for intrinsic reward-shaping for rl using llm feedback
@@ -102,6 +103,11 @@ flowchart LR
 - **对比 Eureka（Ma et al. 2023）与 Language to Rewards（Yu et al. 2023）**：Eureka 针对连续物理控制并强依赖大规模分布式 GPU 集群做高频演化搜索；本文聚焦非并行单卡训练流程（RTX 3080Ti），验证了离散/策略博弈域中无需多节点并发亦可通过 M1/M2/M3 显著提升样本效率。
 - **对比基于规则的启发式算法（Random / Random Attack / Max Attack，Fig. 6）**：所有 RL+LLM 变体均轻松击败 `Random` 并与 `Random Attack` 持平，但**均不敌 `Max Attack`**（基于属性克制倍率与技能威力的显式伤害计算启发式）——因为 10,000 回合内智能体倾向收敛到“多放攻击技能”的局部极小，且状态输入中未直接提供伤害乘数表。同分组横向对照见 [技术地图](../overview/lc-awesome-sim2real-technology-map.md)。
 
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
 ## 常见误区或局限
 
 1. **LLM 生成代码存在语法与 API 报错（Reproducibility 风险）**：作者明确指出 LLM 生成的奖励函数经常出现编译错误、语法错误或错误 API 调用，必须严格约束提示词“只输出函数代码、不执行、不附带解释”，且训练过程仍需人工从检查点重启兜底（三种方法中 M2 因每轮生成 5 个候选而最稳定）。
@@ -115,6 +121,20 @@ flowchart LR
 - 在样本效率受限的稀疏奖励任务中，优先使用**树状采样（M2）**过滤 LLM 偶发幻觉或低质奖励代码，或采用**移动目标（M3）**保留策略权重持续微调以兼顾稳定性（PPO+M3 综合胜率最优）。
 - 工程落地 LLM-in-the-loop 奖励生成时，必须在代码执行前加入自动化沙箱语法/API 校验与失败回退机制，不能假定大模型零样本输出 100% 可运行。
 - 当环境存在精确领域物理/规则乘数（如属性克制）而紧凑状态表征未显式暴露时，仅靠奖励塑形难以在有限步数内突破局部最优（仍不敌 `Max Attack` 规则基线），需同步丰富状态观测或引入显式前瞻搜索。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant M as pokeagent/main.py
+    participant L as pokeagent/utils/query_llm.py (query_gpt)
+    participant R as ShapedReward + PokeGen8Gym (PPO1 / DQNAgent)
+    M->>R: 从 PokéGen8 环境读取状态快照（对战数值与回合进展）
+    R->>L: 周期调用 query_gpt 依据文本游戏语义评估当前进度并塑形内在奖励
+    L-->>R: 将塑形内在奖励注入 PPO1 / DQNAgent 训练更新提升稀疏胜率
+```
+上述时序依据 `alexzhang13/reward-shaping-rl` 仓库 `pokeagent/main.py`、`pokeagent/utils/query_llm.py` 与 `ShapedReward` 封装。
 
 ## 关联页面
 

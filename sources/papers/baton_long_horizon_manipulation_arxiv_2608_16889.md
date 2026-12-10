@@ -1,5 +1,8 @@
 # Don't Drop the BATON: Long-Horizon Robot Manipulation via Agentic Subtask Exploration and Transition-aware Memory（arXiv:2608.16889）
 
+- **核对范围：** 已通读 arXiv:2608.16889 PDF 全文（pdftotext 提取与正文核对）及仓库入口（如有）。
+- **通读：** 已完成
+
 > 来源归档（ingest · 多模空间公众号策展）
 
 - **arXiv：** <https://arxiv.org/abs/2608.16889>

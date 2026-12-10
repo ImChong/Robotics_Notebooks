@@ -1,5 +1,4 @@
 ---
-
 type: entity
 tags:
   - paper
@@ -24,6 +23,7 @@ sources:
   - ../../sources/papers/autodidactwam_arxiv_2610_08119.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
 summary: "AutodidactWAM（arXiv:2610.08119）：从 Cosmos 3 Nano 自生成视频恢复 G1 手部伪动作，以冻结视频路径、DPO+SFT+DTW 微调动作侧；单任务小样本真机 pilot 显示收益但泛化有限。"
+original: ../../sources/papers/autodidactwam_arxiv_2610_08119.md
 ---
 
 # AutodidactWAM：从生成视频到机器人动作的跨模态自蒸馏
@@ -144,6 +144,14 @@ sequenceDiagram
 
 更宽的范式背景见 [World Action Models](../concepts/world-action-models.md)。
 
+## 核心机制
+
+AutodidactWAM（arXiv:2610.08119）：从 Cosmos 3 Nano 自生成视频恢复 G1 手部伪动作，以冻结视频路径、DPO+SFT+DTW 微调动作侧；单任务小样本真机 pilot 显示收益但泛化有限。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+
 ## 结论
 
 AutodidactWAM 提供了一种值得继续验证的监督构造方式：让生成视频成为动作学习的中间介质，再通过真机任务衡量动作是否真正可执行。当前证据来自单任务、小样本、单臂 G1 pilot；提取器重放不能替代策略指标，初始 embodiment adaptation 仍需要遥操作数据，因此不应将结果外推为通用 humanoid 操纵能力。
@@ -154,6 +162,11 @@ AutodidactWAM 提供了一种值得继续验证的监督构造方式：让生成
 - [arXiv HTML 全文](https://arxiv.org/html/2610.08119) — 完整正文与表格。
 - [来源归档](../../sources/papers/autodidactwam_arxiv_2610_08119.md) — 结构化摘录与指标口径。
 - [【10.5-10.9前沿论文动态】人形/四足44篇 综述条目](../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md)
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 关联页面
 

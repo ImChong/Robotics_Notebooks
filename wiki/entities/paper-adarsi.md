@@ -1,12 +1,11 @@
 ---
 type: entity
 project_id: adarsi
-status: draft
-updated: 2026-12-09
+status: complete
+updated: 2026-12-10
 tags: [paper, agibot, ucas, tsinghua, vla, agentic, physical-rsi]
 arxiv: "2610.20474"
-original:
-  - ../../sources/papers/adarsi_arxiv_2610_20474.md
+original: ../../sources/papers/adarsi_arxiv_2610_20474.md
 sources:
   - ../../sources/papers/adarsi_arxiv_2610_20474.md
 related:
@@ -84,6 +83,10 @@ flowchart TD
 ## 与相关工作对比
 
 [机器人执行框架](../methods/robot-agent-harness.md)解释技能调用、进度确认与限额恢复；[RoboEvo²](./paper-roboevo2-2611-34675.md)研究框架和底层策略如何一起改进。AdaRSI 的特殊之处是给训练加两个关口：换调用仍不稳，且新示范使临时探针的验证效果变好。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

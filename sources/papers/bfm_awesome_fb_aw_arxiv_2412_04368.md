@@ -1,5 +1,8 @@
 # Finer Behavioral Foundation Models via Auto-regressive Features and Advantage Weighting
 
+- **核对范围：** 已通读 arXiv:2412.04368 PDF 全文（pdftotext 提取与正文核对）及仓库入口（如有）。
+- **通读：** 已完成
+
 > 来源归档（ingest · awesome-bfm-papers 第 03/41）
 
 - **标题：** Finer Behavioral Foundation Models via Auto-regressive Features and Advantage Weighting

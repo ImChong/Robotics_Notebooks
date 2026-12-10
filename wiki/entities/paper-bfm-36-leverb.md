@@ -1,9 +1,8 @@
 ---
-
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, berkeley, cmu]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2506.13751"
 venue: "2025 · arXiv"
 summary: "视觉-语言指令压成适合全身的 latent；语义到身体接口。"
@@ -17,8 +16,7 @@ sources:
   - ../../sources/papers/bfm_awesome_leverb_arxiv_2506_13751.md
   - ../../sources/papers/bfm_awesome_41_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
-original:
-  - ../../sources/papers/bfm_awesome_leverb_arxiv_2506_13751.md
+original: ../../sources/papers/bfm_awesome_leverb_arxiv_2506_13751.md
 ---
 
 # LeVerb
@@ -98,6 +96,10 @@ flowchart TD
 - 真正决定可用性的是 **接口设计**——命令空间、时序与安全层，而非上层模型本身有多强。
 - 常见误读是把瓶颈归给上层 token 设计；实际更常卡在 **底层跟踪鲁棒性**。
 - 本页保留 survey 坐标（**#36/41，05 Hierarchical control**）与交叉引用，方法背景见通用方法页 [vla](../methods/vla.md)；机制细节与量化实验以原文为准。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

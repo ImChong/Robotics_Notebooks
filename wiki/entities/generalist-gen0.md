@@ -4,9 +4,7 @@ tags: [company, embodied-foundation-model, manipulation, scaling, scaling-laws, 
 status: complete
 title: GEN-0：随物理交互规模化的具身基础模型
 updated: 2026-11-21
-original:
-  - ../../sources/blogs/generalist_gen0.md
-  - ../../sources/blogs/generalist_gtc_demo_2026.md
+original: ../../sources/blogs/generalist_gen0.md
 institutions: [generalist-ai]
 related:
   - ./generalist-ai-robotics.md
@@ -150,6 +148,10 @@ $$
 - **任务：** 多步骤装盒，强调 **运动精度**（盒件公差紧）与 **力精度**（不压皱纸张与纸板）；现场用曲棍球杆施加干扰展示恢复能力。
 - **作者主张：** 重点不是演示本身，而是 GEN-0 带来的"**泛化速度阶跃**"——对新机器人、新环境足够快的适配，"几个月前还不可能"。
 - **边界：** 博文未说明这几天里是否在新平台上采集任务数据并做后训练、用了多少数据或步数，也无成功率统计。推测：较合理的读法是"预训练基座 + 新平台少量后训练"，而非零样本跨本体，但无法从公开材料确认。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

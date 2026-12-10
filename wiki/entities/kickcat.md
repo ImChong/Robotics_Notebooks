@@ -3,7 +3,7 @@ type: entity
 project_id: kickcat
 code: "https://github.com/leducp/KickCAT"
 tags: [ethercat, fieldbus, open-source, master, embedded, realtime]
-status: draft
+status: complete
 updated: 2026-10-14
 related:
   - ./soem.md

@@ -5,8 +5,7 @@ project: https://macrodata.co/blog/macrohands-3d-hands-and-camera-pose-from-egoc
 tags: [egocentric, hand-tracking, hand-pose, stereo-vision, camera-pose, robotics-data, human-to-robot]
 status: complete
 updated: 2026-11-15
-original:
-  - ../../sources/sites/macrohands_macrodata_20261110.md
+original: ../../sources/sites/macrohands_macrodata_20261110.md
 sources:
   - ../../sources/sites/macrohands_macrodata_20261110.md
 related:
@@ -106,6 +105,10 @@ flowchart TD
 | HOT3D stereo Action MPJPE @1s（mm） | **13.6** | HaWoR + 自有 SLAM/补帧 65.9 | 手 + 相机综合误差 |
 
 内部手部检测 benchmark：整体 AP50 75.8%（HaWoR 43.3%）；其他人的手误识别占输出 0.2%（HaWoR 23.6%）；遮挡条件的佩戴者手检出 80%（基线最高 59%）；戴手套 79%（基线最高 48%）。**该内部基准未公开，无法独立复算。**
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

@@ -9,7 +9,7 @@ tags:
   - world-model
   - nyu
 status: complete
-updated: 2026-11-11
+updated: 2026-12-10
 arxiv: "2611.11242"
 related:
   - ../concepts/state-estimation.md
@@ -20,8 +20,7 @@ related:
   - ./paper-vjepa2.md
   - ./paper-crvae-deformable-manipulation-partial-obs.md
   - ./paper-sa-2606-15338-simweaver-zero-shot-rgb-sim-to-real-for-deformab.md
-original:
-  - ../../sources/papers/deepsomo_arxiv_2611_11242.md
+original: ../../sources/papers/deepsomo_arxiv_2611_11242.md
 sources:
   - ../../sources/papers/deepsomo_arxiv_2611_11242.md
 summary: "DeepSoMo（arXiv:2611.11242，NYU）：用软球体内两个背对背相机的内部形变图像，经 ResNet-18 + LSTM 估计体坐标系位移 / 旋转增量、形状与接触；训练时让潜状态对齐未来 1~2 步编码特征，仿真（PolyFEM）中 ATE 比同构 LSTM 基线低 32.9%，无真机验证。"
@@ -107,6 +106,10 @@ ATE 降幅 32.9% / 23.6%（相对 ResLSTM / ObsPred，IV-D，与表数字复算�
 2. 接触分类三者都在 99% 左右，改进主要体现在轨迹与形状（CD 3.1 → 2.5），不在接触。
 3. 形状 / 材料变化需从规范 checkpoint 微调，ATE 仍优于基线（表 V），但不是零样本泛化。
 4. 局限：全部为 PolyFEM 仿真、单一球形物体、无噪声渲染，只与两个自建基线比较，代码与数据未发布。
+
+## 源码运行时序图
+
+**不适用**：项目页标明代码为 public soon，且关联仓 `ai4ce/DeepSoMo` 返回 HTTP 404，截至本次核查暂无公开可运行源码。
 
 ## 工程实践
 

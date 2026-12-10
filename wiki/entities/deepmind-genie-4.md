@@ -13,6 +13,7 @@ related:
   - ../overview/robot-world-models-training-loop-taxonomy.md
 sources:
   - ../../sources/blogs/deepmind_genie_4_world_simulation.md
+original: ../../sources/blogs/deepmind_genie_4_world_simulation.md
 ---
 
 # Genie 4（Google DeepMind · 交互世界模拟）
@@ -28,6 +29,11 @@ Genie 4 是实时生成交互画面与音频的世界模型；Gemini 可观察�
 | WM | World Model | 生成可交互环境的世界模型 |
 | AI | Artificial Intelligence | 通过环境交互学习或执行任务的智能系统 |
 | API | Application Programming Interface | 官方计划面向早期合作伙伴提供的接入方式 |
+
+## 为什么重要
+
+- 为Genie 4研究与工程实践提供明确的方法基线、系统边界与可复现参考。
+- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
 
 ## 核心机制与能力
 
@@ -51,6 +57,10 @@ flowchart LR
     Render --> Flash["Gemini 3.8 Flash (观察画面并核查步骤)"]
     Flash -->|"调整规划与文本引导"| Genie4
 ```
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践与局限
 

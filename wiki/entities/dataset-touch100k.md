@@ -5,7 +5,7 @@ tags:
   - tactile
   - language
   - vision-language
-status: draft
+status: complete
 updated: 2026-11-18
 summary: "约 10 万组触觉-语言-视觉配对数据，提供句子级与短语级多粒度触感描述。"
 related:
@@ -14,7 +14,9 @@ related:
   - ../concepts/visuo-tactile-fusion.md
   - ../tasks/manipulation.md
 sources:
+  - ../../sources/datasets/dataset-touch100k.md
   - ../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md
+original: ../../sources/datasets/dataset-touch100k.md
 ---
 
 # Touch100k
@@ -64,6 +66,19 @@ flowchart LR
   TLV --> TASK["下游任务\n材质属性识别 · 机器人抓取预测"]
 ```
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant B as data/build_datasets.py (process_vision/touch/text.py)
+    participant M as main.py (`create_vat_model`)
+    participant E as zero_shot/zeroshot_cls.py (`evaluate_t_cls`)
+    B->>M: 加载三模态触觉-视觉-文本数据构造多模态对齐编码器
+    M->>E: 执行分布式对比训练 `train_one_epoch` 并周期在材质/粗糙度零样本数据集验证
+```
+上述时序依据 `cocacola-lab/TLV-Link` 官方仓库 `data/build_datasets.py`、`main.py` 与 `zero_shot/zeroshot_cls.py`。
+
 ## 工程实践
 
 | 项 | 说明 |
@@ -87,6 +102,7 @@ flowchart LR
 
 ## 参考来源
 
+- [dataset-touch100k](../../sources/datasets/dataset-touch100k.md)
 - [2026-10-19 公众号综述：全球 85 个具身智能数据集全景](../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md)
 
 ## 推荐继续阅读

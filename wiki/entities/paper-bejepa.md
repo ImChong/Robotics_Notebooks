@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, rl, motion-control, world-model, jepa, bfm, sjtu, shanghai-innovation-institute, zju, tongji, fudan]
 status: complete
-updated: 2026-11-01
+updated: 2026-12-10
 project_id: bejepa
 arxiv: "2610.23127"
 project: https://ylyem9x.github.io/BeJEPA-project/
@@ -17,11 +17,16 @@ sources:
   - ../../sources/papers/bejepa_arxiv_2610_23127.md
   - ../../sources/sites/bejepa-project-page.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
+original: ../../sources/papers/bejepa_arxiv_2610_23127.md
 ---
 
 # BeJEPA
 
 **BeJEPA**（arXiv:2610.23127）是一个通过无监督强化学习训练的目标条件人形行为世界模型，用统一潜在表征连接身体姿态、世界位置与朝向控制。
+
+## 一句话定义
+
+**BeJEPA**：BeJEPA 用 Dynamic 一步物理预测与 Successor 长期行为摘要共同训练世界锚定的人形控制表征，在 G1 上实现姿态、位置和朝向联合控制。
 
 ## 英文缩写速查
 
@@ -104,6 +109,26 @@ flowchart TD
 4. **指标要按场景读** — 全局 MPJPE 与根误差揭示位置漂移，局部 MPJPE 测姿态；表内某一项变好不等于所有项都变好。
 5. **部署依赖世界位姿估计** — 真机使用 LiDAR/FAST-LIO 位置与朝向输入；定位误差、时延和失效恢复是复现时需单独验证的系统条件。
 6. **源码仍待核实** — 目前 arXiv 提供论文与 HTML；项目页内容未成功读取，不能据此判断代码是否已开放。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as humanoidverse/train_g1_jepa_successor_config.py
+    participant S as Isaac Sim 4.5 (Unitree G1)
+    participant J as Dynamic Predictor + Goal-Conditioned Successor
+    participant P as play.sh
+    U->>S: 构建 G1 仿真环境并接入参考动作与目标关键帧配置
+    U->>J: 联合训练动作条件动力学预测器与目标条件后继预测器表征
+    J-->>P: 导出检查点并由 play.sh 加载策略完成目标追踪滚动演示
+```
+上述时序依据 `ylyem9x/BeJEPA-project` 仓库 `humanoidverse/train_g1_jepa_successor_config.py` 与 `play.sh`。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 局限与风险
 

@@ -12,7 +12,7 @@ tags:
   - stanford
   - caltech
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 venue: "Project page September 2026"
 related:
   - ../tasks/loco-manipulation.md
@@ -27,6 +27,7 @@ sources:
   - ../../sources/sites/tml-stanford-homebody.md
   - ../../sources/repos/stanford-tml-homebody.md
 summary: "HomeBody：G1 探索、空间记忆、Real2Sim 与技能编排；官方已发布仿真、场景重建和真机部署代码。"
+original: ../../sources/papers/homebody_tml_stanford_2026.md
 ---
 
 # HomeBody（探索、记忆与自主行动的人形系统）

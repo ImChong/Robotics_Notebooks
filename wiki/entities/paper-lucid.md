@@ -13,7 +13,7 @@ tags:
   - university-of-manchester
   - iit
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2608.07746"
 related:
   - ../tasks/loco-manipulation.md
@@ -28,6 +28,7 @@ related:
 sources:
   - ../../sources/papers/lucid_arxiv_2608_07746.md
 summary: "LUCID（arXiv:2608.07746，曼彻斯特大学/IIT）：分层 model-based RL——对抗模仿训结构化 latent LLC 后冻结，联合训 macro-dynamics 世界模型与 Dreamer 式 HLC，用技能级想象 rollout 做长时程多物体重排；ID SR2 73.4% vs 最强基线 39.8%；截至入库日未开源。"
+original: ../../sources/papers/lucid_arxiv_2608_07746.md
 ---
 
 # LUCID：用想象的技能级动力学做长时程人形 Loco-Manipulation

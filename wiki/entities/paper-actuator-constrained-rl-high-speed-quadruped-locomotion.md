@@ -11,9 +11,8 @@ tags:
   - kaist
   - agency-for-defense-development
 status: complete
-updated: 2026-09-15
-original:
-  - ../../sources/papers/actuator_constrained_rl_high_speed_quadruped_arxiv_2312_17507.md
+updated: 2026-12-10
+original: ../../sources/papers/actuator_constrained_rl_high_speed_quadruped_arxiv_2312_17507.md
 arxiv: "2312.17507"
 venue: "arXiv 2023"
 related:
@@ -133,6 +132,10 @@ flowchart TB
 - **任务窄：** 侧重 **高速直线/跑步机**；无感知地形、无多步态切换（同团队 APT-RL 补足）。
 - **MOR 简化：** 准静态 DC 模型忽略电感动态；温升与 **τ_peak** 为推荐值而非硬物理极限。
 - **仿真器：** 基于 **RaiSim** 硬接触；与 Isaac Gym 栈团队需重做接触与 PD 接口。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

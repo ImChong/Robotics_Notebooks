@@ -15,6 +15,7 @@ related:
 sources:
   - ../../sources/courses/shenlan_humanoid_system_theory_practice.md
 summary: "空间视觉定位—线匹配：观测场地线/交点与已知场地模型建立数据关联并求位姿，是 RoboCup 风格视觉定位主步骤；课程 7.2。"
+original: ../../sources/courses/shenlan_humanoid_system_theory_practice.md
 ---
 
 # 线匹配视觉定位

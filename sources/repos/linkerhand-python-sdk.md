@@ -1,4 +1,7 @@
 # linkerhand-python-sdk
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://github.com/linker-bot/linkerhand-python-sdk，9863 字符）。
+- **通读：** 已完成
+
 
 > 来源归档（国内具身开源全景）
 

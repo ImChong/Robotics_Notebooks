@@ -20,11 +20,16 @@ sources:
   - ../../sources/sites/disney-research-la.md
   - ../../sources/sites/disney-research-la-holotile.md
 summary: "Disney Research Los Angeles 研究门户：Robotics / AI&ML / Immersive 三方向；近期以 Olaf、ReActor、接触估计等角色机器人论文为主，Holotile 为沉浸式硬件切片；本页作机构枢纽链到已升格 wiki。"
+original: ../../sources/sites/disney-research-la.md
 ---
 
 # Disney Research LA（研究门户）
 
 **一句话定义：** [Disney Research Los Angeles](https://la.disneyresearch.com/research/) 是迪士尼面向全球研究社区的 **产业实验室门户**：公开声明做基础与应用研究并部署到海量用户体验，当前站内三大方向为 **Robotics**、**Artificial Intelligence & Machine Learning**、**Immersive Technologies**。
+
+## 一句话定义
+
+**Disney Research LA**：Disney Research Los Angeles 研究门户：Robotics / AI&ML / Immersive 三方向；近期以 Olaf、ReActor、接触估计等角色机器人论文为主，Holotile 为沉浸式硬件切片；本页作机构枢纽链到已升格 wiki。
 
 ## 英文缩写速查
 
@@ -86,6 +91,14 @@ flowchart TB
 ### 近期出版物（门户首页，2026-08-01）
 
 除 Olaf / ReActor 外，首页还列出 **CoCo-InEKF**（接触丰富场景的学习接触协方差状态估计）与 **Autonomous Human-Robot Interaction via Operator Imitation**；完整列表见 [Publications Archive](https://la.disneyresearch.com/publication/)（Robotics 筛选项百余篇量级）。
+
+## 核心机制
+
+Disney Research Los Angeles 研究门户：Robotics / AI&ML / Immersive 三方向；近期以 Olaf、ReActor、接触估计等角色机器人论文为主，Holotile 为沉浸式硬件切片；本页作机构枢纽链到已升格 wiki。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

@@ -1,5 +1,8 @@
 # Fast Imitation via Behavior Foundation Models
 
+- **核对范围：** 已通读开放获取原文全文（HTML_OK，来源 https://openreview.net/pdf?id=qnWtw3l0jb）并核对标题与核心方法。
+- **通读：** 已完成
+
 > 来源归档（ingest · awesome-bfm-papers 第 04/41）
 
 - **标题：** Fast Imitation via Behavior Foundation Models

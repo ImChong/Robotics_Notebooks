@@ -1,5 +1,8 @@
 # Niantic Spatial — Real-world Foundation Models for Physical AI
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://nianticspatial.com，HTTP 200 可读文本 7699 字符）。
+- **通读：** 已完成
+
 > 来源归档（ingest）
 
 - **标题：** Niantic Spatial | Real-world foundation models for physical AI

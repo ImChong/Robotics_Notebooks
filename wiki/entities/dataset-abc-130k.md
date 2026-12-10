@@ -5,7 +5,7 @@ tags:
   - real-robot
   - bimanual
   - behavior-cloning
-status: draft
+status: complete
 updated: 2026-10-20
 summary: "ABC 开源行为克隆体系的核心数据：约 3,500 小时、13 万余条双臂遥操作轨迹、195 项任务。"
 related:
@@ -14,7 +14,9 @@ related:
   - ../tasks/teleoperation.md
   - ../methods/imitation-learning.md
 sources:
+  - ../../sources/datasets/dataset-abc-130k.md
   - ../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md
+original: ../../sources/datasets/dataset-abc-130k.md
 ---
 
 # ABC-130K
@@ -62,6 +64,10 @@ flowchart LR
   TRAIN --> EVAL["真机评测与评分规则 (100 余小时评测数据)"]
 ```
 
+## 源码运行时序图
+
+**不适用**：本节点记录数据集本体规格、采集传感器配置、标注格式与使用许可，未伴随需独立编排的官方可运行策略/仿真源码实现（若含第三方引用工具链亦不冒充数据集本体源码）。
+
 ## 工程实践
 
 | 项 | 说明 |
@@ -83,6 +89,7 @@ flowchart LR
 
 ## 参考来源
 
+- [dataset-abc-130k](../../sources/datasets/dataset-abc-130k.md)
 - [2026-10-19 公众号综述：全球 85 个具身智能数据集全景](../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md)
 
 ## 推荐继续阅读

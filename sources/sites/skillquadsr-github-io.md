@@ -6,6 +6,9 @@
 - **入库日期：** 2026-07-19
 - **配套论文：** [Science Robotics 2026 封面](https://doi.org/10.1126/scirobotics.adz7397) · [arXiv:2607.13579](https://arxiv.org/abs/2607.13579) — 归档见 [`sources/papers/apt_rl_science_robotics_2026.md`](../papers/apt_rl_science_robotics_2026.md)
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://skillquadsr.github.io/，HTTP 200 可读文本 7748 字符）。
+- **通读：** 已完成
+
 ## 一句话摘要
 
 KAIST 等团队提出的 **APT-RL**（Action Pretrained Transformer-based Reinforcement Learning）官方站点：展示 **轨迹优化预训练 + TVAE 力矩先验 + PPO 辅助动作 + 深度/LiDAR 感知蒸馏** 的统一四足控制栈，以及在 **KAIST HOUND** 上校园/森林 **1.1 km / 0.34 km** 户外零样本实机与 **6 m/s** 瞬时峰值速度演示。

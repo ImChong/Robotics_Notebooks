@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "IEEE Transactions on Emerging Topics in Computational Intelligence"
 summary: "IEEE TETCI 2024 论文（arXiv:2302.03385v2，中科院自动化所），提出集 Unity3D 高保真动力学/传感器仿真器与 RoboMaster EP 实体机器人平台于一体的混合 Sim2Real 导航基准 NeuronsGym，并定义路径长度加权安全性指标 SFPL 与轨迹分布间隙指标 TrajGap，系统评测 5 类主流 Sim2Real 算法在不同障碍难度与高速（最高 1.5 m/s）下的迁移退化。"
 related:
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_noarxiv_087_neuronsgym-a-hybrid-framework-and-benchm.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+original: ../../sources/papers/lc_awesome_sim2real_noarxiv_087_neuronsgym-a-hybrid-framework-and-benchm.md
 ---
 
 # NeuronsGym
@@ -100,6 +101,15 @@ flowchart LR
 
 - **对比常规视觉导航平台（Habitat、AI2-THOR、RoboTHOR / LoCoBot）与开源赛车/小车（Duckietown、DeepRacer）**：Habitat 等侧重视觉逼真度但缺乏精细麦轮摩擦/随机控制延迟及高机动实体对照；RoboTHOR/LoCoBot 上限仅 ~0.5 m/s，NeuronsGym 覆盖 1.0–1.5 m/s 区间并首次把物理安全性指标 **SFPL** 纳入基准评测核心。
 - **对比五种基准方法在高速（1.0 → 1.5 m/s）下的表现**：随着最大速度升高，电机高负载脱离线性区、打滑加剧、随机控制延迟效应放大且雷达点云运动畸变增大，**所有方法**的真实 SPL、SFPL 下降且 TrajGap 均上升；`UDR` 对速度变化的仿真-真机 gap 较稳定但保守度较高，而 `SimOpt` 和 `GAT` 在 1.0→1.5 m/s 区间性能落差急剧扩大。同分组横向对照见 [技术地图](../overview/lc-awesome-sim2real-technology-map.md)。
+
+## 源码运行时序图
+
+**不适用**：关联仓 `DRL-CASIA/NeuronsGym` 截至本次核查为空仓库（0 文件），尚无公开可执行代码。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 常见误区或局限
 

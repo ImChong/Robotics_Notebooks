@@ -7,7 +7,7 @@ tags:
   - deformable-attention
   - computer-vision
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
 summary: "Deformable DETR 用多尺度可变形注意力加速收敛并提升小目标，成为 DETR 族实用化的关键改进。"
 related:
   - ./detr.md
@@ -16,7 +16,9 @@ related:
   - ../entities/transformer-cv-curriculum.md
   - ../queries/robot-perception-stack-selection-loop.md
 sources:
+  - ../../sources/papers/deformable_detr_arxiv_2010_04159.md
   - ../../sources/courses/transformer_cv_applications_syllabus.md
+original: ../../sources/papers/deformable_detr_arxiv_2010_04159.md
 ---
 
 # Deformable DETR
@@ -50,6 +52,10 @@ flowchart LR
   Q["Queries"] --> MSDA --> DEC["Decoder 输出框"]
 ```
 
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
+
 ## 工程实践
 
 | 项 | 建议 |
@@ -74,6 +80,7 @@ flowchart LR
 
 ## 参考来源
 
+- [deformable_detr_arxiv_2010_04159](../../sources/papers/deformable_detr_arxiv_2010_04159.md)
 - [Transformer 视觉应用课程大纲](../../sources/courses/transformer_cv_applications_syllabus.md)
 
 ## 推荐继续阅读

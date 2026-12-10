@@ -3,7 +3,7 @@ type: entity
 project_id: cross-tokenizer-opd
 tags: [paper, on-policy-distillation, tokenizer-alignment, language-model, arxiv]
 status: complete
-updated: 2026-10-11
+updated: 2026-12-10
 arxiv: "2610.08448"
 project: https://arxiv.org/abs/2610.08448
 related:
@@ -12,11 +12,16 @@ related:
 sources:
   - ../../sources/papers/cross_tokenizer_opd_arxiv_2610_08448.md
 summary: "Cross-Tokenizer OPD（arXiv:2610.08448）：严格对齐位置的 student top-16 共享词表反向 KL 比扩展到错配 span 的监督更可靠。"
+original: ../../sources/papers/cross_tokenizer_opd_arxiv_2610_08448.md
 ---
 
 # Cross-Tokenizer OPD：从对齐覆盖转向监督可靠性
 
 这项工作指出，跨 tokenizer 的同策略蒸馏应优先保障严格对齐位置上的监督质量，而不是为了全覆盖引入可能冲突的训练信号。
+
+## 一句话定义
+
+**Cross-Tokenizer OPD：从对齐覆盖转向监督可靠性**：Cross-Tokenizer OPD（arXiv:2610.08448）：严格对齐位置的 student top-16 共享词表反向 KL 比扩展到错配 span 的监督更可靠。
 
 ## 英文缩写速查
 
@@ -66,6 +71,10 @@ flowchart TB
 ## 与其他工作对比
 
 [Self-Retrospection Distillation](./paper-self-retrospection-distillation.md) 研究如何把事后轨迹作为事前预测目标；本文关心不同 tokenizer 下的 token 级监督映射。[Shallow-π](./paper-shallow-pi.md) 使用蒸馏压缩 flow-based VLA，应用任务不同。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

@@ -16,11 +16,16 @@ related:
 sources:
   - ../../sources/sites/artificial-analysis.md
 summary: "Artificial Analysis 是独立 AI 模型与推理服务评测平台，汇总能力、价格、速度和延迟等信号，帮助团队比较模型与提供方。"
+original: ../../sources/sites/artificial-analysis.md
 ---
 
 # Artificial Analysis
 
 **Artificial Analysis** 是独立 AI 模型与推理服务评测平台，通过公开榜单、方法说明和结构化 API 汇总模型能力、定价及用户侧推理性能，帮助团队按质量、成本和响应速度选型。
+
+## 一句话定义
+
+**Artificial Analysis**：Artificial Analysis 是独立 AI 模型与推理服务评测平台，汇总能力、价格、速度和延迟等信号，帮助团队比较模型与提供方。
 
 ## 英文缩写速查
 
@@ -64,6 +69,14 @@ flowchart LR
 ```
 
 这是一条选型流程，不代表 Artificial Analysis 本身提供完整的机器人验证或部署工具链。
+
+## 核心机制
+
+Artificial Analysis 是独立 AI 模型与推理服务评测平台，汇总能力、价格、速度和延迟等信号，帮助团队比较模型与提供方。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

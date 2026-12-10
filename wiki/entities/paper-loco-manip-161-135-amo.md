@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, loco-manipulation, loco-manip-161-survey, humanoid]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 venue: curated
 summary: "AMO 把本体状态与关节序列、仿真交互数据、接触力/触觉信号转成可跟踪的身体目标，并通过PPO/RL 策略训练、ACT/行为克隆模仿学习、全身控制器/WBC/MPC训练或组合全身策略，最终输出全身轨迹/动作序列。关键点是把示范轨迹压成可监督的动作预测问题，再通过动作 chunk 或闭环执行降低时序抖动。"
 related:
@@ -15,6 +15,7 @@ sources:
   - ../../sources/papers/loco_manip_161_survey_135_amo.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_loco_manip_161_survey.md
   - ../../sources/papers/humanoid_loco_manip_161_catalog.md
+original: ../../sources/papers/loco_manip_161_survey_135_amo.md
 ---
 
 # AMO
@@ -78,7 +79,12 @@ flowchart LR
 - 训练栈是混合的（PPO/RL + ACT/行为克隆 + 全身控制器/WBC/MPC），调试面比单一端到端策略大，但也更容易在某一层单独替换。
 - 边界：归入 08 类（[硬件平台、感知配置与部署扩展](../overview/loco-manip-161-category-08-hardware-deployment.md)），本页为清单索引条目，hyper-dexterous 全身控制的量化口径以 <https://amo-humanoid.github.io/> 为准。
 
-## 常见误区
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 1. 161 篇策展条目提供 **地图坐标**；量化 benchmark 与实机指标以原文 PDF / 项目页为准。
 2. Loco-manip 单篇工作不自动解决 **底层 WBC 鲁棒性**；须与运控/接触控制对照。

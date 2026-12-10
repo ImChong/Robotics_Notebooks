@@ -1,5 +1,8 @@
 # Disney Research Los Angeles — Research 总览
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://la.disneyresearch.com/research/，HTTP 200 可读文本 1988 字符）。
+- **通读：** 已完成
+
 > 来源归档（ingest · 机构研究门户）
 
 - **标题：** Research - Disney Research

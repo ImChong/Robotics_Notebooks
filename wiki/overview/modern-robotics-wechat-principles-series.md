@@ -36,6 +36,10 @@ summary: "写个 goodMan 公众号《Modern Robotics 原理精读》专辑 10/10
 
 运动规划与控制的共同语言是 **位形空间上的几何**：先在 C-space 里理解 dof 与约束，再用 SE(3) 齐次矩阵描述位姿，用 twist/wrench 描述速度与力，最后用 PoE 把关节角连乘成末端位姿——这条链与 [深蓝《具身智能基础》](shenlan-embodied-ai-fundamentals-series.md) 的 L0 几何链互补，符号更贴近 *Modern Robotics* 原书。
 
+## 一句话定义
+
+**《Modern Robotics 原理精读》微信专辑地图**：写个 goodMan 公众号《Modern Robotics 原理精读》专辑 10/10：C-space → SE(2)/SO(3) → 齐次矩阵 → twist/wrench → PoE 正运动学；与教材 Lynch & Park 符号对齐，作深蓝几何专栏的 MR 侧姊妹链。
+
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
@@ -45,6 +49,11 @@ summary: "写个 goodMan 公众号《Modern Robotics 原理精读》专辑 10/10
 | PoE | Product of Exponentials | 指数积正运动学 |
 | FK | Forward Kinematics | 关节角 → 末端位姿 |
 | MR | Modern Robotics | Lynch & Park 教材简称 |
+
+## 为什么重要
+
+- 为《Modern Robotics 原理精读》微信专辑地图研究与工程实践提供明确的方法基线、系统边界与可复现参考。
+- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
 
 ## 流程总览
 
@@ -82,6 +91,24 @@ flowchart TB
 | [深蓝《具身智能基础》](shenlan-embodied-ai-fundamentals-series.md) | 具身 L0 工程直觉 + RL/运控接口；齐次/李群/ FK–IK–雅可比 |
 | **本专辑** | *Modern Robotics* 原书顺序的 twist/PoE/C-space 精读 |
 | [Modern Robotics 实体](../entities/modern-robotics-book.md) | 教材 PDF、视频与官方代码入口 |
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
+
+## 关联页面
+
+- [configuration-space](../concepts/configuration-space.md)
+- [spatial-twist-wrench-poe](../formalizations/spatial-twist-wrench-poe.md)
+- [homogeneous-coordinates-transform](../formalizations/homogeneous-coordinates-transform.md)
+- [lie-group-rigid-body-motions](../formalizations/lie-group-rigid-body-motions.md)
+- [forward-kinematics](../formalizations/forward-kinematics.md)
 
 ## 参考来源
 

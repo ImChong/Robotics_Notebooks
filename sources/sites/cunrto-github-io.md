@@ -1,5 +1,8 @@
 # 项目页：cuNRTO（GPU-Accelerated Nonlinear Robust Trajectory Optimization）
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://cunrto.github.io/，HTTP 200 可读文本 3904 字符）。
+- **通读：** 已完成
+
 > sources/sites 归档
 
 - **URL：** <https://cunrto.github.io/>

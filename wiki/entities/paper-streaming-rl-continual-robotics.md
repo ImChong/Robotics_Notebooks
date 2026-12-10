@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, reinforcement-learning, continual-learning, analysis]
 status: complete
-updated: 2026-09-27
+updated: 2026-12-10
 arxiv: "2609.28807"
 code: https://github.com/tjvitchutripop/stream-rl-robotics/
 related:
@@ -14,6 +14,7 @@ sources:
   - ../../sources/repos/stream-rl-robotics.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_recover_wam_2026-09-27.md
 summary: "Streaming RL 分析（2609.28807）：流式 DRL 适应目标/环境/身体变化；足式有潜力，操作任务可能先恢复后退化。"
+original: ../../sources/papers/streaming_rl_continual_robotics_arxiv_2609_28807.md
 ---
 
 # Streaming RL 分析
@@ -90,6 +91,16 @@ flowchart TD
 1. 与 [12 篇技术地图](../overview/embodied-research-12-papers-recover-wam-technology-map.md) 对照，避免与其它 arXiv 混淆。
 2. 开源为 **已开源** 时从项目页/GitHub 再核实一次再写复现计划。
 3. 涉及异步 WAM 或恢复评测时，同时记录 **正常起点 SR** 与 **偏差后恢复率**（若适用）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
 ## 关联页面
 

@@ -64,6 +64,24 @@ flowchart TD
 
 - 未访问企业官网或其他来源，文中数字均为作者表述，未核实。
 
+## 核心机制
+
+灵心巧手的 Linker Hand 系列覆盖 11 到 42 个自由度，用「自由度矩阵」覆盖长尾需求，并推开源灵巧手换取开发者与场景数据。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
+
 ## 关联页面
 
 - [dexterous-kinematics](../concepts/dexterous-kinematics.md)
@@ -78,3 +96,8 @@ flowchart TD
 
 - [wechat_zane_hub_dexterous_hand_core_players_2026-11-03.md](../../sources/blogs/wechat_zane_hub_dexterous_hand_core_players_2026-11-03.md)
 - [原文（微信公众号）](https://mp.weixin.qq.com/s/GgZdcerpXldZ0C_KvwFBoA)
+
+## 推荐继续阅读
+
+- [dexterous-kinematics](../concepts/dexterous-kinematics.md)
+- [cn-os-linkerhand-python-sdk](../entities/cn-os-linkerhand-python-sdk.md)

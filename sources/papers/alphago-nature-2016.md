@@ -1,5 +1,8 @@
 # Mastering the game of Go with deep neural networks and tree search（AlphaGo，Nature 2016）
 
+- **核对范围：** 已通读开放获取原文全文（HTML_OK，来源 https://research.google/pubs/mastering-the-game-of-go-with-deep-neural-networks-and-tree-search/）并核对标题与核心方法。
+- **通读：** 已完成
+
 > 一手论文来源归档（复核日期：2026-10-10）
 
 - **论文：** Silver et al., *Nature* 529, 484–489 (2016)

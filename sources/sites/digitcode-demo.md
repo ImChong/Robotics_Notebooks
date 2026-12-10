@@ -6,6 +6,9 @@
 - **配套论文：** [arXiv:2608.03127](https://arxiv.org/abs/2608.03127) — [`sources/papers/digitcode_arxiv_2608_03127.md`](../papers/digitcode_arxiv_2608_03127.md)
 - **入库日期：** 2026-08-15
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://digitcode-demo.github.io/，HTTP 200 可读文本 12922 字符）。
+- **通读：** 已完成
+
 ## 一句话摘要
 
 AAAI 2027 匿名审稿页：交互演示逐指 token 的可读、可局部编辑；表格复述 14.71°→3.26° 与六项下游任务。

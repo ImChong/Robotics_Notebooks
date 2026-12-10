@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "CoRR"
 summary: "OpenAI & CMU 经典 Sim2Real 论文（arXiv:1710.06542v1），提出利用仿真器特权全状态训练 Critic、仅用部分观测 RGBD 图像训练 Actor 的非对称演员–评论家（Asymmetric Actor-Critic）架构，结合 HER 与视觉域随机化实现 7-DOF Fetch 机械臂零真机样本抓取/推块（5/5 成功率）。"
 related:
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_noarxiv_044_asymmetric-actor-critic-for-image-based.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+original: ../../sources/papers/lc_awesome_sim2real_noarxiv_044_asymmetric-actor-critic-for-image-based.md
 ---
 
 # Asymmetric Actor Critic for Image-Based Robot Learning
@@ -97,6 +98,15 @@ flowchart LR
 - **对比对称视觉 RL（Sym HER / Sym DDPG）**：在真机三项任务上均仅获 `0/5`；Critic 缺少特权状态导致 Q 值估计方差大、稀疏奖励下几乎无法学出有效策略。
 - **对比全状态专家模仿学习（Vanilla BC / DAgger）**：即便先用特权状态练出完美专家再通过 DAgger 蒸馏给视觉 Actor，其在仿真中最终成功率仍低于 Asym HER，真机仅 Pick 拿到 `3/5`、推块和移块均为 `0/5`——因为专家动作可能依赖图像里不可见的状态细节。
 - **对比无视角随机化（w/o Viewpoint DR）与无随机化（w/o Any DR）**：去掉所有随机化后真机全部 `0/5`；去掉相机视角随机化导致 Pick 与 Forward Push 跌至 `0/5`，证明相机外参微扰随机化对 3D 空间对齐至关重要。同分组横向对照见 [技术地图](../overview/lc-awesome-sim2real-technology-map.md)。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 常见误区或局限
 

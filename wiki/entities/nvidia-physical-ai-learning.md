@@ -27,8 +27,7 @@ sources:
   - ../../sources/courses/nvidia_getting_started_isaac_lab.md
   - ../../sources/courses/nvidia_learn_openusd.md
   - ../../sources/sites/nvidia-isaac-sim-sil-tutorial.md
-original:
-  - ../../sources/sites/nvidia-physical-ai-learning.md
+original: ../../sources/sites/nvidia-physical-ai-learning.md
 summary: "NVIDIA Physical AI Learning 是官方免费自学门户，索引 Isaac Lab 入门四模块课、SO-101 操作臂 Sim2Real、OpenUSD 与医疗机器人等动手路径，并对接 Brev 云 GPU 环境。"
 ---
 
@@ -89,6 +88,10 @@ flowchart LR
 ## Robotics Fundamentals 播放列表（营销漏斗）
 
 NVIDIA [Robotics Fundamentals Learning page](https://resources.nvidia.com/en-us-playlist-for-robotics/robotics-1?xs=954362) 是 **resources.nvidia.com** 上的视频/演讲索引（仿真、ROS、机器人学习、Cosmos、Physical AI 愿景等），主 CTA 指向本门户。完整 **GTC On-Demand 播放列表与场次索引** 见 [NVIDIA GTC](./nvidia-gtc.md) 实体。它与 **docs.nvidia.com 可跟做课程** 分工明确：播放列表负责种草，动手课仍在本页下列路径（Isaac Sim/Lab/ROS、SO-101 等）。归档见 [`sources/sites/nvidia-robotics-fundamentals-playlist.md`](../../sources/sites/nvidia-robotics-fundamentals-playlist.md)。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践与局限与风险
 

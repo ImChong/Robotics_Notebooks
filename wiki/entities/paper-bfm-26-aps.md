@@ -1,5 +1,4 @@
 ---
-
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, berkeley]
 status: complete
@@ -16,6 +15,7 @@ sources:
   - ../../sources/papers/bfm_awesome_aps_icml_2021.md
   - ../../sources/papers/bfm_awesome_41_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
+original: ../../sources/papers/bfm_awesome_aps_icml_2021.md
 ---
 
 # Active Pretraining with Successor Features
@@ -88,7 +88,12 @@ flowchart TD
 - 收益点落在下游：给后续 **goal-conditioned 或 imitation** 降低冷启动样本需求，这也是它在 BFM taxonomy 中 **03 Intrinsic reward 预训练** 的位置。
 - 边界：intrinsic 预训练 **不替代任务奖励**，下游仍需任务或示范对齐；本页为 #26/41 清单索引策展编译，有 url_benchmark 开源实现可作对照基线，量化指标以原文 PDF 为准。
 
-## 常见误区
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 1. Intrinsic 预训练不替代任务奖励；它提供 **探索覆盖**，下游仍需任务或示范对齐。
 
@@ -97,7 +102,23 @@ flowchart TD
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 与其他页面的关系
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant P as pretrain.py
+    participant A as agent/aps.py (DDPGAgent + CriticSF)
+    participant R as ReplayBufferStorage
+    participant F as finetune.py
+    P->>A: 经后继特征 CriticSF 最大化可预测状态互信息与粒子熵无监督预训练
+    A->>R: 存储 DMC 状态转移序列与学到的任务无关技能嵌入 z
+    F->>R: 从预训练检查点加载权重并用稀疏下游任务奖励回归最优任务向量 w
+    R-->>F: 在指定环境步预算内输出评测得分
+```
+上述时序依据 `rll-research/url_benchmark` 官方仓库 `pretrain.py`、`finetune.py` 与 `agent/aps.py`。
+
+## 关联页面
 
 - [Reinforcement Learning (RL, 强化学习)](../methods/reinforcement-learning.md) — 内在奖励服务任务到来前的主动探索，下游外部回报与预训练目标需分别评测。
 - [ASE: 对抗性技能嵌入](../methods/ase.md) — 对照后继特征预训练与对抗技能嵌入的表示思路，二者的奖励和技能接口不同。

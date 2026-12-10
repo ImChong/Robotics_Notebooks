@@ -9,6 +9,7 @@ related:
   - ../tasks/manipulation.md
 sources:
   - ../../sources/blogs/leoinai_humanoid_robot_datacollection_2026-09-06.md
+original: ../../sources/blogs/leoinai_humanoid_robot_datacollection_2026-09-06.md
 ---
 
 # Dyson CameraJet
@@ -54,6 +55,24 @@ flowchart LR
     App -->|"固件与使用统计"| Cloud["云端同步"]
 ```
 
+## 核心机制
+
+Dyson CameraJet（2026-09）：带 100k 像素口腔相机与 Gap Optical Targeting AI 的电动牙刷；官方称图像不存云；机器人圈解读为潜在臂部运动数据采集形态。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
+
 ## 关联页面
 
 - [人形数据采集地图](../queries/humanoid-robot-data-collection-landscape.md)
@@ -64,3 +83,8 @@ flowchart LR
 
 - [LeoInAI Substack 摘录](../../sources/blogs/leoinai_humanoid_robot_datacollection_2026-09-06.md)
 - [Dyson 官方发布](https://www.dyson.com/discover/news/latest/introducing-camerajet)
+
+## 推荐继续阅读
+
+- [humanoid-robot-data-collection-landscape](../queries/humanoid-robot-data-collection-landscape.md)
+- [manipulation](../tasks/manipulation.md)

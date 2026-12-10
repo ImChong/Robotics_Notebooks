@@ -5,6 +5,9 @@
 - **范围：** 本轮 main 公司路线中 22 个空日期节点；18 个补齐事件月份，4 个保留空值。
 - **路线入口：** [公司路线对照](../../wiki/comparisons/robot-foundation-model-company-paths-2026.md)
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://github.com/isaac-sim/IsaacLab/releases/tag/v1.0.0，HTTP 200 可读文本 5023 字符）。
+- **通读：** 已完成
+
 ## 日期口径
 
 路线统一展示 YYYY-MM。优先官方 News、Release published_at 或 arXiv v1；缺少首发公告时，只将可核实的具体版本、含实现提交或官方演示作为事件，不声称它就是首次公开。GitHub 根提交可能来自迁移或私有开发，created_at / updated_at / README 当前修改日不能证明开源首发。Release 名称、正文事件日、UTC 提交时间分别注明，不把平台记录当成所有版本的共同发布日期。

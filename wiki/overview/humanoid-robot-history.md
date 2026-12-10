@@ -16,6 +16,7 @@ sources:
   - ../../sources/courses/shenlan_humanoid_system_theory_practice.md
   - ../../sources/papers/humanoid_hardware.md
 summary: "人形机器人发展简史：从早期双足样机、ASIMO/HRP 准静态时代，到 Atlas 高动态与 RL 量产科研平台（G1 等）；课程 1.1，标出控制范式转折。"
+original: ../../sources/courses/shenlan_humanoid_system_theory_practice.md
 ---
 
 # 人形机器人发展历史
@@ -57,6 +58,10 @@ flowchart LR
   E2 --> E3["2010s<br/>高动态力控演示"]
   E3 --> E4["2020s<br/>RL 与量产科研平台"]
 ```
+
+## 核心机制
+
+人形机器人发展简史：从早期双足样机、ASIMO/HRP 准静态时代，到 Atlas 高动态与 RL 量产科研平台（G1 等）；课程 1.1，标出控制范式转折。
 
 ## 工程实践（如何用这份历史）
 

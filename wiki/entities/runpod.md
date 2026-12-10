@@ -12,6 +12,7 @@ related:
 sources:
   - ../../sources/sites/runpod.md
 summary: "RunPod 是面向 AI/ML 的 GPU 云：Pods 交互容器、Serverless GPU 与 Secure/Community 双 tier；按秒计费、200+ 模板，机器人 RL headless 训练与推理的常见国外入口。"
+original: ../../sources/sites/runpod.md
 ---
 
 # RunPod
@@ -59,13 +60,22 @@ flowchart TD
     V["Network Volume 持久存储"] --> P
 ```
 
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
 ## 常见误区或局限
 
 - **Community 不适合生产推理**：无 SLA，可能抢占。
 - **≠ Omniverse 工作站**：图形仿真 GUI 需验证模板与显示转发。
 - **Instant Cluster 规模**：单机多卡为主；16+ 机集群见 [Lambda Cloud](./lambda-cloud.md)。
 
-## 与其他页面的关系
+## 核心机制
+
+RunPod 是面向 AI/ML 的 GPU 云：Pods 交互容器、Serverless GPU 与 Secure/Community 双 tier；按秒计费、200+ 模板，机器人 RL headless 训练与推理的常见国外入口。
+
+## 关联页面
 
 - [国外 GPU 云平台选型](../comparisons/international-gpu-cloud-platforms.md)
 - [Vast.ai](./vast-ai.md) — 更低价、更不稳定的市场

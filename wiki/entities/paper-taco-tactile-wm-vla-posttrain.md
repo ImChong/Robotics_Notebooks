@@ -10,7 +10,7 @@ tags:
   - manipulation
   - pku
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
 arxiv: "2607.02840"
 related:
   - ../overview/wm-action-consequence-category-02-contact-modeling.md
@@ -23,8 +23,10 @@ related:
   - ./paper-taco-tactile-sensor-benchmark.md
   - ./paper-lift-reactive-force-vla-posttrain.md
 sources:
+  - ../../sources/papers/taco_arxiv_2607_02840.md
   - ../../sources/blogs/wechat_embodied_ai_lab_robot_world_models_action_consequence_2026.md
 summary: "TACO（arXiv:2607.02840）：识别-想象-标注闭环——进度动作模型定位失败邻域，视触觉 WM 联合去噪视频+力矩并标注纠错动作；知识隔离触觉适应 + 优势条件训练；相对基础 VLA +44pp。"
+original: ../../sources/papers/taco_arxiv_2607_02840.md
 ---
 
 # TACO（TActile World Model as a Self-COrrector · arXiv:2607.02840）
@@ -103,6 +105,10 @@ flowchart TB
 | **任务例** | Wipe Whiteboard、Twist Bottle Cap、Insert Flower 等 |
 | **项目** | [taco-wm.github.io](https://taco-wm.github.io/) |
 
+## 核心机制
+
+TACO（arXiv:2607.02840）：识别-想象-标注闭环——进度动作模型定位失败邻域，视触觉 WM 联合去噪视频+力矩并标注纠错动作；知识隔离触觉适应 + 优势条件训练；相对基础 VLA +44pp。
+
 ## 结论
 
 **TACO 的定位是「数据引擎」而不是新策略架构：它把真机失败 rollout 回收成纠错监督，解决的是「接触恢复行为在成功示范里天然缺席」这个数据问题。**
@@ -124,13 +130,18 @@ flowchart TB
 | **Filtered BC / 纯成功 demo** | 强化窄流形；TACO **扩展失败邻域覆盖** |
 | **[LIFT（Reactive Force）](./paper-lift-reactive-force-vla-posttrain.md)** | **真机 DAgger + 6D 力 reactive chunk**；TACO **WM 合成纠错数据** |
 
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
 ## 常见误区或局限
 
 - **误区：** 认为 imagined data 可完全替代真人纠错；质量依赖 **WM 物理 fidelity** 与 **进度标注**。
 - **误区：** 知识隔离等于 **冻结全部**；仅 **VLM backbone** stop-gradient，action expert 仍学 tactile。
 - **局限：** 迭代多轮可能 **分布漂移**；力矩传感 **12-D 特定硬件**；长程全任务纠错未覆盖；WM 幻觉仍可能标注 **不可执行** 动作。
 
-## 与其他页面的关系
+## 关联页面
 
 - [Generative World Models (生成式世界模型)](../methods/generative-world-models.md) — 视触觉模型联合想象视频与力矩来产生纠错监督，需分别检查失败定位、动作标注和策略后训练。
 
@@ -149,5 +160,6 @@ flowchart TB
 
 ## 参考来源
 
+- [taco_arxiv_2607_02840](../../sources/papers/taco_arxiv_2607_02840.md)
 - [具身智能研究室 · 世界模型动作后果专题导读（2026-07）](../../sources/blogs/wechat_embodied_ai_lab_robot_world_models_action_consequence_2026.md)
 - [TACO 论文（arXiv:2607.02840）](https://arxiv.org/abs/2607.02840)

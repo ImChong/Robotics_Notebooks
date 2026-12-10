@@ -9,7 +9,7 @@ tags:
   - cmu
   - nvidia
 status: complete
-updated: 2026-10-27
+updated: 2026-12-10
 project_id: adadex
 arxiv: "2610.28628"
 project: https://yuxuank.com/AdaDex/
@@ -21,6 +21,7 @@ sources:
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md
   - ../../sources/papers/adadex_arxiv_2610_28628.md
 summary: "AdaDex（2026，CMU / NVIDIA）：用混合灵巧模仿，从单条数秒手-物轨迹训练一个共享的目标条件策略，学习可泛化的多指技能；代码标注 coming soon。"
+original: ../../sources/papers/adadex_arxiv_2610_28628.md
 ---
 
 # AdaDex（混合灵巧模仿学习可适应灵巧技能）
@@ -91,6 +92,10 @@ flowchart TD
 - 单条轨迹可以作为技能种子，但泛化依赖加噪起点与目标的训练环境。
 - 进度指标提升明显，但随机目标的成功率并未全面领先，应分开读。
 - 代码未公开，结果当前只能依据论文与项目页核对。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

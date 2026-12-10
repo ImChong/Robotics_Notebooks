@@ -1,9 +1,8 @@
 ---
-
 type: entity
 tags: [textbook, kinematics, dynamics, control, lie-group, screw-theory, foundational, northwestern]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 related:
   - ../overview/modern-robotics-wechat-principles-series.md
   - ./python-robotics.md
@@ -22,8 +21,7 @@ related:
 sources:
   - ../../sources/papers/modern_robotics_textbook.md
   - ../../sources/raw/wechat_modern_robotics_album_4521219024549937157.md
-original:
-  - ../../sources/papers/modern_robotics_textbook.md
+original: ../../sources/papers/modern_robotics_textbook.md
 summary: "Lynch & Park 的现代机器人学经典教材，独特之处是全程使用李群 / 螺旋理论作为统一数学语言，覆盖配置空间到全身控制、抓取、移动机器人的完整体系，是本知识库传统机器人学部分的主要参考底座。"
 ---
 
@@ -104,6 +102,10 @@ flowchart TD
 - **接触动力学浅尝辄止**：Ch 12 讲的是接触运动学、库仑摩擦、形封闭 / 力封闭与操作；教材 §12.5 明说基于互补问题（LCP / NCP）的摩擦接触仿真「本章未涉及」，完整接触动力学需要更专的资料（如 [MuJoCo 计算文档](../../sources/sites/mujoco_computation_docs.md) 对比 LCP 与凸模型）
 - **核对范围说明**：本页对 Ch 2–6、8（部分）、12（部分）与附录 B/C 的表述已对照官方 PDF；Ch 7、9、10、11、13 只依据目录核对，「配套 Coursera 6 门课」未在 PDF 内核实（以官方站点为准）。
 - **动力学只含固定基座开链**：Ch 8 的 $M(\theta)$、牛顿–欧拉算法针对基座固定的开链，浮动基系统见 [Floating Base Dynamics](../concepts/floating-base-dynamics.md)
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践（推荐使用方式）
 

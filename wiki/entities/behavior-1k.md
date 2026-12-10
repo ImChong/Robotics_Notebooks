@@ -1,9 +1,8 @@
 ---
-
 type: entity
 tags: [entity, simulator, benchmark, embodied-ai, omniverse, everyday-activities, nvidia]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
 related:
   - ../queries/embodied-eval-benchmark-selection-loop.md
   - ./nvidia-omniverse.md
@@ -15,6 +14,7 @@ sources:
   - ../../sources/repos/omnigibson.md
   - ../../sources/blogs/wechat_shenlan_sim_platforms_top8_decade.md
 summary: "斯坦福等 2023 年推出的具身 AI 基准：基于社会调查筛选 1000 种人类日常活动，在 Omniverse 上构建高逼真多物理仿真环境，评估开放世界综合能力。"
+original: ../../sources/repos/omnigibson.md
 ---
 
 # BEHAVIOR-1K
@@ -49,6 +49,11 @@ summary: "斯坦福等 2023 年推出的具身 AI 基准：基于社会调查筛
 - **BDDL 任务规范**：目标状态的形式化描述与自动成功判定。
 - **活动分层**：从原子技能到完整日常流程。
 
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
 ## 常见误区或局限
 
 - **误区：BEHAVIOR-1K = 单一仿真器品牌** — 它是 **基准 + 任务本体**；底层依赖 Omniverse 生态（见 [NVIDIA Omniverse](./nvidia-omniverse.md)）。
@@ -61,6 +66,10 @@ summary: "斯坦福等 2023 年推出的具身 AI 基准：基于社会调查筛
 主表分列「BEHAVIOR / OmniGibson」（任务规范与评测）与「OmniGibson」（仿真运行层）。二者同属 StanfordVL 生态：本页承载任务基准叙事；运行层代码入口为 [StanfordVL/OmniGibson](https://github.com/StanfordVL/OmniGibson)（及 BEHAVIOR-1K 仓）。不另建重复 `omnigibson` 实体。
 
 覆盖核对见 [HMI 开源项目主表覆盖索引](../queries/hmi-opensource-projects-coverage.md)。
+
+## 核心机制
+
+斯坦福等 2023 年推出的具身 AI 基准：基于社会调查筛选 1000 种人类日常活动，在 Omniverse 上构建高逼真多物理仿真环境，评估开放世界综合能力。
 
 ## 源码运行时序图
 
@@ -109,6 +118,7 @@ sequenceDiagram
 
 ## 参考来源
 
+- [omnigibson](../../sources/repos/omnigibson.md)
 - [sources/blogs/wechat_shenlan_sim_platforms_top8_decade.md](../../sources/blogs/wechat_shenlan_sim_platforms_top8_decade.md)
 - Li et al., *BEHAVIOR-1K: A Benchmark for Embodied AI with 1,000 Everyday Activities and Realistic Simulation* — [arXiv](https://arxiv.org/abs/2212.11794)
 - 源码核对（2026-11-02）：StanfordVL/OmniGibson@14bc29c，读过 README.md、OmniGibson/omnigibson/examples/environments/behavior_env_demo.py、OmniGibson/omnigibson/envs/env_base.py、OmniGibson/omnigibson/tasks/behavior_task.py、OmniGibson/omnigibson/tasks/task_base.py、OmniGibson/omnigibson/termination_conditions/predicate_goal.py；时序图依据以上文件，未运行代码。

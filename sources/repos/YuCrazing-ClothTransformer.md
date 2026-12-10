@@ -1,4 +1,7 @@
 # YuCrazing/ClothTransformer（仓库）
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://github.com/YuCrazing/ClothTransformer，6243 字符）。
+- **通读：** 已完成
+
 
 > 来源归档（ingest；论文策展见 `sources/papers/clothtransformer_arxiv_2605_27852.md`）
 

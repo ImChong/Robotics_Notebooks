@@ -1,5 +1,8 @@
 # NVIDIA Robotics Fundamentals Learning page（resources 播放列表）
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://resources.nvidia.com/en-us-playlist-for-robotics/robotics-1?xs=954362，HTTP 200 可读文本 225 字符）。
+- **通读：** 已完成
+
 > 来源归档
 
 - **标题：** Robotics Fundamentals Learning page

@@ -8,8 +8,7 @@ updated: 2026-11-30
 summary: "从抽样的历史轨迹建立分类，对抽样到的新对话持续归类并做趋势汇总。"
 sources:
   - ../../sources/sites/langsmith-langsmith-insights-official.md
-original:
-  - ../../sources/sites/langsmith-langsmith-insights-official.md
+original: ../../sources/sites/langsmith-langsmith-insights-official.md
 related:
   - ./langsmith.md
   - ../methods/ai-benchmark-evaluation.md
@@ -42,6 +41,10 @@ related:
 flowchart LR
   A["近期轨迹样本"] --> B["生成分类"] --> C["新对话抽样归类"] --> D["按类别趋势与原轨迹复核"]
 ```
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

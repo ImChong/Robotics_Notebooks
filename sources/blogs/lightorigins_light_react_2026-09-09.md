@@ -1,4 +1,7 @@
 # Light REACT：面向规模化部署的全身韧性智能
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://www.lightorigins.com/blog/light-react，31092 字符）。
+- **通读：** 已完成
+
 
 > 来源归档（blog / Light Origins Tech Blog）
 

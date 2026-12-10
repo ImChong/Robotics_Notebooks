@@ -8,6 +8,9 @@
 - **入库日期：** 2026-10-07
 - **项目实体：** [PixelUMM](../../wiki/entities/paper-pixelumm.md)
 - **论文摘录：** [arXiv 来源归档](../papers/pixelumm_arxiv_2609_38597.md)
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://nv-tlabs.github.io/PixelUMM/，10528 字符）。
+- **通读：** 已完成
+
 
 ## 项目页核查
 

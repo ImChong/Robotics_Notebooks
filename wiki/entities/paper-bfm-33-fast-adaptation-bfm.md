@@ -1,5 +1,4 @@
 ---
-
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, meta]
 status: complete
@@ -15,6 +14,7 @@ sources:
   - ../../sources/papers/bfm_awesome_fast_adaptation_bfm_corl_2025.md
   - ../../sources/papers/bfm_awesome_41_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
+original: ../../sources/papers/bfm_awesome_fast_adaptation_bfm_corl_2025.md
 ---
 
 # Fast Adaptation With Behavioral Foundation Models
@@ -95,7 +95,16 @@ flowchart TD
 - 前提条件不可忽略：这类工作默认**已有强预训练基座**，弱基座上 adapter 的收益有限——所以它衡量的是基座的可用性，而非替代基座本身。
 - 本页为清单索引策展编译，且未记录代码/项目入口；量化 benchmark 与消融以 arXiv:2504.07896 原文为准。
 
-## 常见误区
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 1. Fast adaptation 论文通常假设 **已有强预训练基座**；弱基座上 adapter 收益有限。
 
@@ -104,7 +113,7 @@ flowchart TD
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 与其他页面的关系
+## 关联页面
 
 - [Reinforcement Learning (RL, 强化学习)](../methods/reinforcement-learning.md) — 任务适配应同时报告新增交互样本和原基座能力的保留情况。
 - [Imitation Learning (IL, 模仿学习)](../methods/imitation-learning.md) — 若利用少量示范吸收新约束，需与从零学习及原模型直接调用分开比较。

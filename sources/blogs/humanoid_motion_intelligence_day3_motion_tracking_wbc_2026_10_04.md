@@ -6,6 +6,9 @@
 - **原项目：** <https://github.com/RealXiaoze/humanoid-motion-intelligence>
 - **归档依据：** 用户提供的 27 页 PDF；仅整理阅读索引，不转录原文。
 - **独立文章节点：** [Day 3 导读](../../wiki/overview/humanoid-motion-intelligence-day3-motion-tracking-wbc.md)
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://github.com/RealXiaoze/humanoid-motion-intelligence，18942 字符）。
+- **通读：** 已完成
+
 
 文章主线：动作参考闭环跟踪 → 稀疏目标补全全身动作 → 接入任务规划与环境反馈 → 跌倒恢复和命令重获。以下 29 项分别链接到唯一详情节点；已有页面直接复用。
 

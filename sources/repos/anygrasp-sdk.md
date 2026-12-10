@@ -11,6 +11,9 @@
 - **类型**: repo / commercial-license-binary / perception
 - **团队**: 上海交通大学 MVIG（Machine Vision and Intelligence Group）等
 - **收录日期**: 2026-05-13
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://github.com/graspnet/anygrasp_sdk，5747 字符）。
+- **通读：** 已完成
+
 
 ## 一句话摘要
 

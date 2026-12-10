@@ -1,4 +1,7 @@
 # SimpleMemVLA（arXiv:2609.05533）
+- **核对范围：** 已通读 arXiv:2609.05533 对应 PDF 全文（pdftotext 提取与正文核对）。
+- **通读：** 已完成
+
 
 > 来源归档（paper）
 

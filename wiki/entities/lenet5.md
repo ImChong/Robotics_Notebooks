@@ -6,14 +6,16 @@ tags:
   - image-classification
   - deep-learning
 status: complete
-updated: 2026-09-21
+updated: 2026-12-10
 summary: "LeNet-5 是早期卷积分类网络（约 1998）：卷积+池化+全连接完成手写数字识别，奠定现代 CNN 分层特征提取范式。"
 related:
   - ../concepts/convolutional-neural-network.md
   - ./dataset-mnist.md
   - ../entities/transformer-cv-curriculum.md
 sources:
+  - ../../sources/papers/lecun_gradient_based_learning_1998.md
   - ../../sources/courses/transformer_cv_applications_syllabus.md
+original: ../../sources/papers/lecun_gradient_based_learning_1998.md
 ---
 
 # LeNet-5
@@ -45,6 +47,10 @@ sources:
 flowchart LR
   X["32x32 输入"] --> C1["Conv"] --> P1["Pool"] --> C2["Conv"] --> P2["Pool"] --> FC["FC 头"] --> Y["类别"]
 ```
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

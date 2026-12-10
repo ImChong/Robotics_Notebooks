@@ -5,7 +5,7 @@ tags:
   - real-robot
   - humanoid
   - dexterous-hand
-status: draft
+status: complete
 updated: 2026-10-20
 summary: "傅利叶人形机器人灵巧手双臂 VR 遥操作数据，约 3 万条轨迹、140 小时。"
 related:
@@ -14,7 +14,9 @@ related:
   - ../tasks/teleoperation.md
   - ../methods/vla.md
 sources:
+  - ../../sources/datasets/dataset-fourier-actionnet.md
   - ../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md
+original: ../../sources/datasets/dataset-fourier-actionnet.md
 ---
 
 # Fourier ActionNet Dataset
@@ -61,6 +63,10 @@ flowchart LR
   TOOL --> TASK["6-DoF 与 12-DoF 手型差异下的策略迁移研究"]
 ```
 
+## 源码运行时序图
+
+**不适用**：本节点记录数据集本体规格、采集传感器配置、标注格式与使用许可，未伴随需独立编排的官方可运行策略/仿真源码实现（若含第三方引用工具链亦不冒充数据集本体源码）。
+
 ## 工程实践
 
 | 项 | 说明 |
@@ -81,6 +87,7 @@ flowchart LR
 
 ## 参考来源
 
+- [dataset-fourier-actionnet](../../sources/datasets/dataset-fourier-actionnet.md)
 - [2026-10-19 公众号综述：全球 85 个具身智能数据集全景](../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md)
 
 ## 推荐继续阅读

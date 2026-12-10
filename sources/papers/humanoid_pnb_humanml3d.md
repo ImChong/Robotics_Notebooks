@@ -1,4 +1,7 @@
 # Generating Diverse and Natural 3D Human Motions from Textual Descriptions
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/14_Human_Motion/HumanML3D/HumanML3D.html，30444 字符）。
+- **通读：** 已完成
+
 
 > 来源归档（ingest · Robot Learning Paper Notebooks 深读笔记）
 

@@ -15,8 +15,7 @@ related:
   - ../methods/egoscale.md
   - ../tasks/teleoperation.md
   - ../methods/macrodata-egocentric-hand-action.md
-original:
-  - ../../sources/sites/genrobot-das-2-0-official.md
+original: ../../sources/sites/genrobot-das-2-0-official.md
 sources:
   - ../../sources/sites/genrobot-das-2-0-official.md
   - ../../sources/blogs/qbitai-genrobot-das-2-human-data-2026-11-12.md
@@ -88,6 +87,10 @@ flowchart LR
 ### Whole-body 与下游
 
 一条完整的人类示范可能跨越：**靠近与站位（策略层）→ 躯干–肩臂–手协调（协调层）→ 起身、转向、搬运（执行层）**。这些运动记录对 loco-manipulation 有价值，但人体骨架并不能不经动力学/运动学约束直接映射到不同机器人；重定向和下游验证仍是独立环节。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

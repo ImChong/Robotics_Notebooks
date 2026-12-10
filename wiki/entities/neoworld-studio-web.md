@@ -6,8 +6,7 @@ tags: [simulation, 3d, tool, doxi-ai]
 status: complete
 updated: 2026-11-30
 summary: "NeoWorld Studio 的在线登录入口；区分产品入口、研究论文、数据集和自部署代码。"
-original:
-  - ../../sources/sites/neoworld-studio-web.md
+original: ../../sources/sites/neoworld-studio-web.md
 sources:
   - ../../sources/sites/neoworld-studio-web.md
   - ../../sources/sites/neoworld-3.md
@@ -46,6 +45,10 @@ flowchart LR
   U["公开登录入口"] --> S["登录后能力未核验"]
   D["官方文档和研究演示"] --> R["了解方法与资产，不替代登录实测"]
 ```
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

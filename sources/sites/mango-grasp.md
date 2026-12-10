@@ -6,6 +6,9 @@
 - **配套论文：** [arXiv:2608.02014](https://arxiv.org/abs/2608.02014) — [`sources/papers/mango_grasp_arxiv_2608_02014.md`](../papers/mango_grasp_arxiv_2608_02014.md)
 - **机构展示：** A*STAR-I2R · NTU · NUS Show Lab
 - **入库日期：** 2026-08-15
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://connor-zh.github.io/MANGO-Grasp/，4830 字符）。
+- **通读：** 已完成
+
 
 ## 一句话摘要
 

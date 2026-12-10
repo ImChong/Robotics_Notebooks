@@ -18,6 +18,7 @@ sources:
   - ../../sources/blogs/roboscience_vloa_embodied_world_model_part1.md
   - ../../sources/blogs/roboscience_vloa_general_manipulation_part2.md
 summary: "RoboScience（机科未来）VLOA 以物体中心 3D 点云轨迹串联具身世界模型与 >1B 通用操作模型，底层 RoboMirage 可微物理引擎与百万小时视频 + 百亿条仿真操纵数据双轨扩容；截至 2026-07 官网未开源代码与权重。"
+original: ../../sources/sites/roboscience.md
 ---
 
 # VLOA（RoboScience · Visics 通用具身栈）

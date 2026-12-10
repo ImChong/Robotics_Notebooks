@@ -18,6 +18,7 @@ sources:
   - ../../sources/courses/shenlan_humanoid_system_theory_practice.md
   - ../../sources/sites/realsense-d405-product.md
 summary: "Intel RealSense 深度相机族（D435/D455 等）：消费级 RGB-D，广泛用于人形头部/腕部、高度图导航与足球视觉；课程 6.1 传感器入口。"
+original: ../../sources/courses/shenlan_humanoid_system_theory_practice.md
 ---
 
 # Intel RealSense 深度相机
@@ -74,6 +75,10 @@ flowchart LR
   DEPTH --> ALIGN
   ALIGN --> APP["检测 / 导航"]
 ```
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

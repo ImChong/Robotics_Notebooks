@@ -9,6 +9,9 @@
 - **最近上游推送**：2026-09-07
 - **许可**：分层 — 原创解读 / 技术路线 / 产业与求职编排为 **CC BY-NC-SA 4.0**；公开校验脚本为 **MIT**；论文原图与第三方材料权利归原作者（见仓库 [`LICENSE.md`](https://github.com/RealXiaoze/humanoid-motion-intelligence/blob/main/LICENSE.md)）
 - **Tags**：#humanoid #motion-intelligence #curated-list #locomotion #loco-manipulation #vla #sim2real #dataset #career
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://github.com/RealXiaoze/humanoid-motion-intelligence，18942 字符）。
+- **通读：** 已完成
+
 
 ## 一句话
 

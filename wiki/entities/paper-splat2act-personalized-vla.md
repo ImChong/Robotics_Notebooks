@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, manipulation, 3dgs, real2sim2real, scene-personalization, stretch-3, georgia-tech, waymo, toyota-research]
 status: complete
-updated: 2026-10-13
+updated: 2026-12-10
 arxiv: "2610.13945"
 project_id: splat2act
 project: https://splat2act.github.io/
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/splat2act_arxiv_2610_13945.md
   - ../../sources/sites/splat2act-github-io.md
 summary: "Splat2Act（arXiv:2610.13945，Georgia Tech、Waymo、TRI）：以手机扫描建立楼宇级 3DGS 数字孪生和碰撞网格，由仿真 oracle 生成拾取示范，两阶段微调 π₀.₅；Stretch 3 真机 12 项任务成功率 63.9%。截至 2026-10-13，官方代码与数据仍标为即将发布。"
+original: ../../sources/papers/splat2act_arxiv_2610_13945.md
 ---
 
 # Splat2Act：从场景扫描到个性化 VLA 操作
@@ -118,6 +119,11 @@ flowchart LR
 3. **真机迁移值得关注。** 固定 12 项任务子集中，真机成功率 63.9%，仿真为 66.7%。
 4. **读数要区分覆盖范围。** 未见承载面表现下降，结果不等于开放世界泛化。
 5. **复现暂受开源状态限制。** 项目页仍标注代码和数据即将发布，当前不能独立复跑完整管线。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 局限与风险
 

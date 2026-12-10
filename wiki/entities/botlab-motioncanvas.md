@@ -14,8 +14,7 @@ related:
   - ./botworld.md
 sources:
   - ../../sources/sites/botlab_motioncanvas.md
-original:
-  - ../../sources/sites/botlab_motioncanvas.md
+original: ../../sources/sites/botlab_motioncanvas.md
 summary: "BotLab（站点内产品名 MotionCanvas）是地瓜机器人提供的浏览器端节点图工具：在网页里编排观测、历史堆叠、ONNX 策略与 MuJoCo 步进，早期资源含 MSCP 图与 Netron 预览；新版公开说明以三入口文件和 .botlab.zip 打包为主，面向 Unitree G1 / Go2 等策略的快速试验与教学演示。"
 ---
 
@@ -70,6 +69,10 @@ flowchart LR
   C --> M[MuJoCo 步进]
   M --> O
 ```
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

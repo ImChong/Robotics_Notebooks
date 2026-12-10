@@ -1,4 +1,7 @@
 # GAIA-1: GAIA-1: A Generative World Model for Autonomous Driving（arXiv:2309.17080）
+- **核对范围：** 已通读 arXiv:2309.17080 对应 PDF 全文（pdftotext 提取与正文核对）。
+- **通读：** 已完成
+
 
 > 来源归档（ingest）
 

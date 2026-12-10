@@ -1,9 +1,8 @@
 ---
-
 type: entity
 tags: [hardware, humanoid, industry, actuator, manipulation, dexterous-hand, wuji-robotics]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 related:
   - ./humanoid-robot.md
   - ./allegro-hand.md
@@ -26,6 +25,7 @@ sources:
   - ../../sources/repos/wuji-ego-mint.md
   - ../../sources/papers/coordex_arxiv_2606_23680.md
 summary: "舞肌科技（上海舞肌）面向具身机器人提供关节级电机（F 系列 / Pan Motor 叙事）与官方文档确认的五指灵巧手 Wuji Hand，配套 SDK、ROS2、MuJoCo 描述与遥操作 Retargeting；研发在上海、量产在常州。"
+original: ../../sources/sites/allhandsup-org.md
 ---
 
 # 舞肌科技（上海舞肌科技有限公司）
@@ -94,12 +94,21 @@ summary: "舞肌科技（上海舞肌）面向具身机器人提供关节级电�
 
 - **NE 时代** 产业链盘点稿在「舞肌科技」小节中另提到 **压阻方案触觉手套** 及多种掌内操作演示，并给出 **约 5 万元级** 定价等说法；该文属于 **媒体归纳**，与官方文档在 **自重（稿写约 600 g）** 等细节上不一致，**不宜单独作为验收依据**。
 
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
 ## 常见误区或局限
 
 - **「200 g / 8 N·m」≠ 可直接写进仿真 `motor` 块**：通常是 **电机本体质段** 的峰值指标，不含减速器、法兰、走线与散热边界；与 **连续扭矩、温升、母线电压、控制频率** 联合才有工程意义。
 - **媒体报道 ≠ 规格书**：转载稿可能含 **AI 生成说明**（例如网易该文脚注），引用融资与参数时应 **回链工商或官方新闻稿**。
 - **与「伏为电机」等 DD 马达厂商勿混淆**：中文「直驱 / 力矩电机」检索常混入 **工业 DD 马达** 供应商（域名、主体均不同），选型时应对照 **营业执照与商标**。
 - **灵巧手「盘点文章」≠ 官方 datasheet**：链长、背隙、温升与寿命等 **应以 docs.wuji.tech 与随货文件为准**。
+
+## 核心机制
+
+舞肌科技（上海舞肌）面向具身机器人提供关节级电机（F 系列 / Pan Motor 叙事）与官方文档确认的五指灵巧手 Wuji Hand，配套 SDK、ROS2、MuJoCo 描述与遥操作 Retargeting；研发在上海、量产在常州。
 
 ## 源码运行时序图
 

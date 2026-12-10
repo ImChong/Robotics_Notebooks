@@ -8,6 +8,9 @@
 - **开源状态：** 已开源；公开仓库提供 Specify CLI、模板、agent 集成与文档。
 - **许可证：** 以仓库当前 LICENSE 文件为准；第三方 agent / 模型服务有各自条款。
 - **一句话说明：** GitHub 维护的开源工具包，将面向编码代理的 SDD 具体化为 constitution、specify、clarify、plan、tasks、analyze、implement、converge 等阶段。
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://github.com/github/spec-kit，14558 字符）。
+- **通读：** 已完成
+
 
 ## 核心入口
 

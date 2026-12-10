@@ -1,5 +1,8 @@
 # AtomicRL：长程机器人操作的原子任务强化学习（arXiv:2610.30097）
 
+- **核对范围：** 已通读 arXiv:2610.30097 PDF 全文（pdftotext 提取与正文核对）及仓库入口（如有）。
+- **通读：** 已完成
+
 > 来源归档（ingest）
 
 - **标题：** AtomicRL: Atomic Reinforcement Learning for Long-Horizon Robotic Manipulation

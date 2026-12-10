@@ -12,7 +12,7 @@ tags:
   - buaa
   - science-robotics
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 doi: "10.1126/scirobotics.abm6695"
 venue: "Science Robotics 2022"
 related:
@@ -24,6 +24,7 @@ sources:
   - ../../sources/blogs/wechat_shenlan_scirobotics_china_top3_2026-07-02.md
   - ../../sources/papers/aerial_aquatic_remora_scirobotics_2022.md
 summary: "Science Robotics 2022：仿印鱼多层冗余密封吸盘+被动变形桨叶两栖多旋翼，0.35 s 空-水界面穿越，水中桨叶被动折叠降阻>60%，可吸附移动宿主搭便车，野外溪流与海洋实地验证。通讯作者：文力（北航）。"
+original: ../../sources/papers/aerial_aquatic_remora_scirobotics_2022.md
 ---
 
 # 空中-水中两栖搭便车机器人：仿印鱼吸盘+被动变形桨
@@ -119,6 +120,10 @@ flowchart LR
 - **完整系统代码未开源：** 截至 2026-07-20，**无官方代码或 CAD 文件公开**；论文 Supplementary 仅含结构参数与材料说明，不可直接复现。
 - **控制复杂度：** 四种运动模态切换需要精确的状态估计与模式切换逻辑；入水时有较大冲击，IMU/飞控需专门鲁棒化设计。
 - **载荷有限：** 多旋翼机体需承载防水舱 + 吸盘泵 + 电池，任务载荷（传感器）空间受限。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

@@ -1,10 +1,9 @@
 ---
-
 type: entity
 tags: [quadruped, reinforcement-learning, sim2real, generalization, legged-gym, mit]
 status: complete
 summary: "四足 MoB：单一策略嵌入多种步态与风格参数，部署时人类可调参以适配分布外地形与任务；开源 Walk These Ways 控制器。"
-updated: 2026-12-08
+updated: 2026-12-10
 arxiv: "2212.03238"
 related:
   - ./paper-raibo2-marathon-energy-efficient-quadruped.md
@@ -15,11 +14,16 @@ related:
   - ../tasks/stair-obstacle-perceptive-locomotion.md
 sources:
   - ../../sources/papers/rl_pd_action_interface_locomotion.md
+original: ../../sources/papers/rl_pd_action_interface_locomotion.md
 ---
 
 # Walk These Ways: Tuning Robot Control for Generalization with Multiplicity of Behavior
 
 **一句话定义**：学习 **单一条件策略** \(\pi(a|c,b)\)：在 **同一平坦训练分布** 上，用少量 **行为参数 \(b\)** 切换步态族（频率、摆腿高度、躯干姿态等），从而在 **未见地形与扰动** 上通过 **在线调参** 快速找到可行解，而不是立刻重训。
+
+## 一句话定义
+
+**Walk These Ways: Tuning Robot Control for Generalization with Multiplicity of Behavior**：四足 MoB：单一策略嵌入多种步态与风格参数，部署时人类可调参以适配分布外地形与任务；开源 Walk These Ways 控制器。
 
 ## 英文缩写速查
 
@@ -87,6 +91,16 @@ flowchart LR
 
 - [RL+PD 动作接口与增益设计论文索引](../../sources/papers/rl_pd_action_interface_locomotion.md)
 - Margolis & Agrawal, *Walk These Ways: Tuning Robot Control for Generalization with Multiplicity of Behavior*, [arXiv:2212.03238](https://arxiv.org/abs/2212.03238)
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
 ## 关联页面
 

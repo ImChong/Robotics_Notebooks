@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, loco-manipulation, loco-manip-161-survey, humanoid]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 venue: curated
 summary: "Robot Motion Diffusion Model 先从本体状态与关节序列、仿真交互数据、接触力/触觉信号恢复场景、目标或运动表征，再用PPO/RL 策略训练、ACT/行为克隆模仿学习、扩散策略/流匹配生成全身轨迹/动作序列。关键点是把动作生成看成条件生成问题，用扩散或流匹配在多模态动作分布里采样可执行轨迹。"
 related:
@@ -13,6 +13,7 @@ sources:
   - ../../sources/papers/loco_manip_161_survey_102_robot-motion-diffusion-model.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_loco_manip_161_survey.md
   - ../../sources/papers/humanoid_loco_manip_161_catalog.md
+original: ../../sources/papers/loco_manip_161_survey_102_robot-motion-diffusion-model.md
 ---
 
 # Robot Motion Diffusion Model
@@ -78,7 +79,12 @@ flowchart LR
 - 服务对象是 robotic characters 而非通用操作平台，这决定了它在 161 篇里落在 **04 生成式运动、语言控制与轨迹规划**，而非视觉操作或遥操作分支。
 - 本页机构与发表日期均标注「见原文」，量化 benchmark 与实机指标同样以 [原文 / 项目页](https://la.disneyresearch.com/publication/robot-motion-diffusion-model-motion-generation-for-robotic-characters/) 为准。
 
-## 常见误区
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 1. 161 篇策展条目提供 **地图坐标**；量化 benchmark 与实机指标以原文 PDF / 项目页为准。
 2. Loco-manip 单篇工作不自动解决 **底层 WBC 鲁棒性**；须与运控/接触控制对照。

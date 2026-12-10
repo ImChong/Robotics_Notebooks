@@ -5,7 +5,7 @@ tags:
   - whole-body-grasp
   - mocap
   - hand-object
-status: draft
+status: complete
 updated: 2026-10-20
 summary: "全身抓取动作数据：10 名受试者与 51 种日常物体交互，含全身、面部与双手网格。"
 related:
@@ -14,7 +14,9 @@ related:
   - ../methods/diffusion-policy.md
   - ../methods/vla.md
 sources:
+  - ../../sources/datasets/dataset-grab.md
   - ../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md
+original: ../../sources/datasets/dataset-grab.md
 ---
 
 # GRAB
@@ -60,6 +62,10 @@ flowchart LR
     CONTACT --> DOWN["GrabNet 手部抓取生成与全身抓取研究"]
 ```
 
+## 源码运行时序图
+
+**不适用**：本节点记录数据集本体规格、采集传感器配置、标注格式与使用许可，未伴随需独立编排的官方可运行策略/仿真源码实现（若含第三方引用工具链亦不冒充数据集本体源码）。
+
 ## 工程实践
 
 | 项 | 说明 |
@@ -81,6 +87,7 @@ flowchart LR
 
 ## 参考来源
 
+- [dataset-grab](../../sources/datasets/dataset-grab.md)
 - [2026-10-19 公众号综述：全球 85 个具身智能数据集全景](../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md)
 
 ## 推荐继续阅读

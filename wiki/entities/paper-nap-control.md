@@ -24,6 +24,7 @@ sources:
   - ../../sources/sites/nap-control-project.md
   - ../../sources/repos/nap_control.md
 summary: "NaP-Control（arXiv:2605.20209）用 PPO 在冻结扩散动作先验的初始噪声空间导航，一次前向去噪替代测试时梯度引导，在 Isaac Gym 多任务全身控制上实现更高成功率与约 7.7× 推理加速；官方训测代码已开源。"
+original: ../../sources/papers/nap_control_arxiv_2605_20209.md
 ---
 
 # NaP-Control：扩散先验噪声导航的快速全身角色控制
@@ -182,7 +183,7 @@ sequenceDiagram
 - **与 UniPhys 形成互补谱系：** 同一 ETH 团队线上，UniPhys 强调统一 planner–controller 扩散框架；NaP 专注 **如何高效调用** 已训练先验——读论文宜对照 [UniPhys](./paper-bfm-40-uniphys.md)。
 - **机器人读者应看方法而非平台：** latent noise steering、action chunking 与 compact state 设计可对照 [AMP 变体对比](../comparisons/amp-add-smp-motion-prior-variants.md)，但勿直接假设 G1 可复现。
 
-## 与其他页面的关系
+## 关联页面
 
 - [PPO（Proximal Policy Optimization）](../methods/ppo.md) — PPO 优化的是冻结扩散先验的初始噪声导航策略，需区分高层噪声与解码后的关节动作。
 

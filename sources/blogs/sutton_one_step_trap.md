@@ -6,6 +6,9 @@
 - **发布日期**：2024-07-18
 - **收录日期**：2026-07-14
 - **站点索引**：[incompleteideas-net-rich-sutton.md](../sites/incompleteideas-net-rich-sutton.md)
+- **核对范围：** 已核查并读取官方/仓库文档全文（http://incompleteideas.net/IncIdeas/OneStepTrap.html，2676 字符）。
+- **通读：** 已完成
+
 
 ## 一句话
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [entity, simulator, embodied-ai, manipulation, pybullet, stanford]
 status: complete
-updated: 2026-06-22
+updated: 2026-12-10
 related:
   - ./pybullet.md
   - ./ai2-thor.md
@@ -11,8 +11,10 @@ related:
   - ../tasks/loco-manipulation.md
   - ../overview/sim-platforms-decade-technology-map.md
 sources:
+  - ../../sources/papers/igibson_arxiv_2012_02924.md
   - ../../sources/blogs/wechat_shenlan_sim_platforms_top8_decade.md
 summary: "斯坦福等 2020 年推出的 iGibson：在 PyBullet 上融合大规模真实感室内场景与可交互日常物体，支持长视距操作任务，为 VLA 提供更贴近现实的测试环境。"
+original: ../../sources/papers/igibson_arxiv_2012_02924.md
 ---
 
 # iGibson
@@ -57,6 +59,19 @@ flowchart LR
     Sensors --> Task["长视距移动与操作复合任务 / VLA 仿真评测"]
 ```
 
+## 核心机制
+
+斯坦福等 2020 年推出的 iGibson：在 PyBullet 上融合大规模真实感室内场景与可交互日常物体，支持长视距操作任务，为 VLA 提供更贴近现实的测试环境。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
 ## 常见误区或局限
 
 - **误区：iGibson = Gibson 数据集** — Gibson 是 **场景资产**；iGibson 是 **可交互仿真环境**。
@@ -72,6 +87,7 @@ flowchart LR
 
 ## 参考来源
 
+- [igibson_arxiv_2012_02924](../../sources/papers/igibson_arxiv_2012_02924.md)
 - [sources/blogs/wechat_shenlan_sim_platforms_top8_decade.md](../../sources/blogs/wechat_shenlan_sim_platforms_top8_decade.md)
 - Shen et al., *iGibson 1.0: A Simulation Environment for Interactive Tasks in Large Realistic Scenes* — [arXiv](https://arxiv.org/abs/2012.02924)
 

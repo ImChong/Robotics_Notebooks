@@ -6,8 +6,7 @@ status: complete
 updated: 2026-12-03
 tags: [robot-learning, sim2real, manipulation, coding-agent, imitation-learning]
 summary: "Cléo 让编程智能体在开发阶段重建仿真、生成教师示范并迭代蒸馏，让快策略而不是开发智能体留在真机控制回路。"
-original:
-  - ../../sources/blogs/cleo-robot-dev-agents.md
+original: ../../sources/blogs/cleo-robot-dev-agents.md
 sources:
   - ../../sources/sites/guanya-shi-agentic-sim2real-2026-12-02.md
   - ../../sources/blogs/cleo-robot-dev-agents.md
@@ -68,6 +67,10 @@ flowchart LR
 ## 与其他工作对比
 
 [Real2Worlds2Real](./paper-real2worlds2real.md) 重点在重建并扩展场景分布；Cléo 同时让编程智能体开发任务教师，再从仿真数据训练快策略。[ENPIRE](./paper-enpire.md) 也通过失败状态收集改进数据，但其迭代面向真机；Cléo 报告把教师接管放在仿真，并利用真机失败修订仿真覆盖。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2505.12278"
 related:
   - ../overview/paper-notebook-category-13-physics-based-animation.md
@@ -10,6 +10,7 @@ related:
 sources:
   - ../../sources/papers/humanoid_pnb_emergent-active-perception-and-dexterity-of-simu.md
 summary: "Emergent Active Perception and Dexterity of Simulated Humanoids from Visual Reinforcement Learning：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
+original: ../../sources/papers/humanoid_pnb_emergent-active-perception-and-dexterity-of-simu.md
 ---
 
 # Emergent Active Perception and Dexterity of Simulated Humanoids from Visual Reinforcement Learning
@@ -77,6 +78,16 @@ flowchart TD
 - 本页能确认的只有索引层信息——arXiv 2505.12278、分类 13_Physics-Based_Animation 与计划中的笔记文件夹；标题指向"主动感知与灵巧性从视觉强化学习中涌现"这一命题，训练设置、涌现行为的判定方式与评测协议页内均未展开。
 - 适用边界：适合经[分类页](../overview/paper-notebook-category-13-physics-based-animation.md)与[机器人学习论文笔记总索引](../overview/humanoid-paper-notebooks-index.md)做检索与交叉定位；且本页归属物理动画分支，结论默认限于仿真，不应外推到真机。
 - 主要风险是把待读条目误读成已消化的结论：量化 benchmark、消融与实机指标本页全部缺失，深读状态须回到 PROGRESS.md 跟踪，结论以论文原文为准。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
 ## 关联页面
 

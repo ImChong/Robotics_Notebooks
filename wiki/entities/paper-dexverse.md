@@ -2,9 +2,8 @@
 type: entity
 tags: [paper, dexterous-manipulation, benchmark, imitation-learning, multi-embodiment, visuomotor, bimanual, contact-rich, isaac-lab, berkeley, hku, unc-chapel-hill]
 status: complete
-updated: 2026-11-18
-original:
-  - ../../sources/papers/dexverse_arxiv_2607_08751.md
+updated: 2026-12-10
+original: ../../sources/papers/dexverse_arxiv_2607_08751.md
 arxiv: "2607.08751"
 venue: "arXiv 2026"
 related:
@@ -141,6 +140,21 @@ flowchart TB
 - **Shadow 手主导示范：** 单目标任务 50/55 来自 Shadow Hand，跨手泛化仍需依赖 retarget 与 per-hand 少量轨迹——读表时注意 **具身分布偏斜**。
 - **与 loco-manipulation 正交：** 桌面臂–手设定；全身人形 dexterous loco-manip 见同团队系的 [CoorDex](./paper-coordex-dexterous-humanoid-loco-manipulation.md)。
 - **≠ DexBench：** [DexBench](./dexbench.md)（RLWRLD × NVIDIA，dexbench.org）是工业任务**规格**，官方评测仓与 Arena 集成仍标 coming soon；不要和本页已开源的 100 任务 Isaac Lab bench 混名。另有 `sail-ucf/dexbench`（LLM 推理）也无关。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant L as scripts/list_envs.py
+    participant T as scripts/teleop_agent.py (OpenXR)
+    participant R as scripts/record_demos.py (.pkl)
+    participant E as scripts/run_dexverse.py (Isaac Lab + Pinocchio)
+    L->>T: 列举注册任务并用 OpenXR VR/手部追踪启动远程遥操作
+    T->>R: 将灵巧操作双臂轨迹记录为离线 .pkl 示范数据包
+    R->>E: 加载 Pinocchio 运动学求解器在 Isaac Lab 复现、重放并训练策略
+```
+上述时序依据 `ycyao216/DexVerse` 仓库 `scripts/list_envs.py`、`teleop_agent.py`、`record_demos.py` 与 `run_dexverse.py`。
 
 ## 工程实践
 

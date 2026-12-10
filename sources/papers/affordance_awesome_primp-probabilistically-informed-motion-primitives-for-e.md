@@ -1,5 +1,9 @@
 # PRIMP: Probabilistically-Informed Motion Primitives for Efficient Affordance Learning from Demonstration
 
+- **arXiv 预印本：** <https://arxiv.org/abs/2305.15761>
+- **核对范围：** 已通读 PRIMP 对应 arXiv:2305.15761 PDF 全文（pdftotext 提取）与核心方法设计。
+- **通读：** 已完成
+
 > 来源归档（Awesome-Affordance-Learning 策展索引级）
 
 - **列表：** [Awesome-Affordance-Learning](https://github.com/hq-King/Awesome-Affordance-Learning)

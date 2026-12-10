@@ -1,5 +1,8 @@
 # A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play（AlphaZero，Science 2018）
 
+- **核对范围：** 已通读 arXiv:1712.01815 PDF 全文（pdftotext 提取与正文核对）及仓库入口（如有）。
+- **通读：** 已完成
+
 > 一手论文归档（复核日期：2026-10-10）
 
 - **论文：** Silver et al., *Science* 362(6419), 1140–1144 (2018)

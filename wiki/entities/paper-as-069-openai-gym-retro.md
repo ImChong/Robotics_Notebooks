@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "OpenAI technical report"
 summary: "OpenAI 2018 年技术报告（Alex Nichol 等，arXiv:1804.03720），基于支持 libretro 模拟器的 Gym Retro 平台发布旨在评测强化学习跨关卡泛化与少样本迁移能力的 Sonic 基准（3 款世嘉游戏共 58 个存档关卡：47 个训练关 + 11 个保留测试关，每关限 100 万时间步、含 0.25 概率粘性跳帧）。基准测试表明 Joint PPO（3127.9）大幅超越单关 PPO（1488.8）与非深度学习脚本 JERK（1904.0），而 Joint Rainbow（2969.2）并未超越 Joint PPO，且距人类水平（7438.2）仍有巨大差距。"
 related:
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_noarxiv_069_openai-gym-retro.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+original: ../../sources/papers/lc_awesome_sim2real_noarxiv_069_openai-gym-retro.md
 ---
 
 # OpenAI Gym Retro
@@ -99,6 +100,15 @@ flowchart LR
 
 - **对比 ALE（Atari）与 RLE（SNES）**：ALE 游戏间机制差异过大，迁移学习增益微弱；RLE 扩展性有限；`gym-retro` 借助 `libretro` 标准化数据/脚本描述，在保持真实像素视觉难度的同时构建了可系统评测同分布跨关泛化的基准。
 - **Joint PPO 反超 Joint Rainbow 的反直觉现象（§4.6）**：虽然单关从零训练时 Rainbow 大幅领先 PPO，但在 47 关多任务联合训练下，异策略（Off-policy）经验回放与分布式同步反而未能像策略梯度（Joint PPO）那样有效迁移表征，显示值函数多任务联合训练在探索迁移上存在明显瓶颈。同分组环境基准见 [AwesomeSim2Real 技术地图](../overview/lc-awesome-sim2real-technology-map.md)。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 常见误区或局限
 

@@ -7,8 +7,7 @@ status: complete
 date: 2026-11-25
 updated: 2026-11-28
 summary: "Movez 用 Gemini 4 Neon、Hydrogen 和独立验收者演示如何拆分、执行、验证和返工；区分 Antigravity Orchestrator、共享看板 Swarm 与 ADK 程序化工作流。"
-original:
-  - ../../sources/blogs/movez_gemini_4_neon_agent_team_2026-11-25.md
+original: ../../sources/blogs/movez_gemini_4_neon_agent_team_2026-11-25.md
 sources:
   - ../../sources/blogs/movez_gemini_4_neon_agent_team_2026-11-25.md
 related:
@@ -90,6 +89,10 @@ sequenceDiagram
 ```
 
 图依据教程的 ADK 草图和官方图工作流示例绘制。实际实现仍须显式把规划结果映射到各分支、把可核验的 diff 或测试证据传给验收者，并规定最多返工次数；示意图不是对原文代码的实测调用轨迹。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

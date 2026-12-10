@@ -1,5 +1,8 @@
 # AssistMimic: Learning to Assist — Physics-Grounded Human-Human Control via Multi-Agent RL
 
+- **核对范围：** 已通读 arXiv:2603.11346 PDF 全文（pdftotext 提取与正文核对）及仓库入口（如有）。
+- **通读：** 已完成
+
 > 来源归档（ingest）
 
 - **标题：** Learning to Assist: Physics-Grounded Human-Human Control via Multi-Agent Reinforcement Learning

@@ -7,6 +7,9 @@
 - **机构**: Seoul National University · RLWRLD
 - **收录日期**: 2026-07-01
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://snuvclab.github.io/HRDexDB/，HTTP 200 可读文本 3644 字符）。
+- **通读：** 已完成
+
 ## 一句话摘要
 
 首个在**相同物体**上配对采集人类与多种灵巧机器人手抓取序列的大规模数据集：**2.1K** sequences · **100+** objects · **5** embodiments · **23** 路同步相机 · 精确 **3D** 手/机/物标注 · Inspire / Allegro **触觉**流。

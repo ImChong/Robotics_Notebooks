@@ -1,9 +1,8 @@
 ---
-
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, stanford]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 venue: "2025 · CoRL"
 code: https://github.com/humanoid-clone/CLONE/
 summary: "长时程闭环遥操作；片段演示不足以支撑复杂任务级 BFM 数据。"
@@ -16,6 +15,7 @@ sources:
   - ../../sources/papers/bfm_awesome_clone_corl_2025.md
   - ../../sources/papers/bfm_awesome_41_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
+original: ../../sources/papers/bfm_awesome_clone_corl_2025.md
 ---
 
 # CLONE
@@ -79,7 +79,12 @@ flowchart LR
 - 边界要摆明：goal-conditioned 跟踪不等于无限技能，仍受数据分布、接触建模与实机 Sim2Real 约束——闭环遥操作扩的是 **数据覆盖**，不是物理可行域。
 - 工程状态可查：2025 · CoRL，代码开放于 <https://github.com/humanoid-clone/CLONE/>；本页为清单坐标（#12/41，**02 Goal-conditioned 学习**），量化 benchmark 与实机指标以原文与项目页为准。
 
-## 常见误区
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 1. Goal-conditioned 跟踪不等于 unlimited skills：仍受数据分布、接触建模与实机 Sim2Real 约束。
 
@@ -88,7 +93,22 @@ flowchart LR
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 与其他页面的关系
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant V as VisionWrapper (avp_stream / VUER)
+    participant L as deploy/onboard (FAST_LIO + Localization)
+    participant U as unitree_ros2 机载控制
+    participant G as Unitree G1 实机
+    V->>U: 通过头部/手部遥操作流发布相对位姿目标（deploy/README.md）
+    L->>U: 基于机载激光雷达里程计实时校正 G1 全局位置漂移
+    U->>G: 将闭合位置目标与关节状态指令下发实机执行（注：训练及 RoboVerse 仿真代码标注 TODO 暂未公开）
+```
+上述时序依据 `humanoid-clone/CLONE` 已公开的实机部署栈（`deploy/README.md`、`VisionWrapper` 与 `deploy/onboard`）；仓库中标注训练与仿真推理部分仍为待发布状态（部分开源）。
+
+## 关联页面
 
 - 技术地图：[bfm-41-papers-technology-map.md](../overview/bfm-41-papers-technology-map.md)
 - BFM 概念：[behavior-foundation-model.md](../concepts/behavior-foundation-model.md)

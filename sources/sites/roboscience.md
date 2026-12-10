@@ -4,6 +4,9 @@
 - **收录日期：** 2026-07-19
 - **主站：** <https://en.roboscience.co/>（中文：<http://www.roboscience.co/>）
 - **说明：** 北京机科未来科技有限公司（2024-12 成立），自研 **Visics** 通用具身模型、**VLOA**（Vision-Language-Object-Action）大模型栈与 **RoboMirage** 可微物理引擎；强调跨本体灵巧操作与「物理引擎–仿真数据–端到端训练」闭环。
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://en.roboscience.co/，2211 字符）。
+- **通读：** 已完成
+
 
 ## 一句话
 

@@ -6,7 +6,7 @@ tags:
   - hierarchical
   - long-horizon
 status: complete
-updated: 2026-10-12
+updated: 2026-12-10
 summary: "移动-抓取-放置等长流程任务的层次化 RL。"
 related:
   - ../overview/robot-control-paradigm-rl-intelligent-control.md
@@ -18,8 +18,8 @@ sources:
   - ../../sources/papers/vadar.md
   - ../../sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
   - ../../sources/papers/aware_arxiv_2604_23761.md
+original: ../../sources/papers/aware_arxiv_2604_23761.md
 ---
-
 
 # Hierarchical Reinforcement Learning（分层强化学习，HRL）
 

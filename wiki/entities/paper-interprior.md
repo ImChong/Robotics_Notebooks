@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, hoi, loco-manipulation, imitation-learning, reinforcement-learning, ppo, variational-policy, unitree-g1, physics-simulation, uiuc, amazon, cvpr2026]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2602.06035"
 venue: "CVPR 2026"
 related:
@@ -20,11 +20,16 @@ sources:
   - ../../sources/papers/interprior_arxiv_2602_06035.md
   - ../../sources/sites/sirui-xu-interprior-github-io.md
 summary: "InterPrior（arXiv:2602.06035，CVPR 2026 Highlight）提出物理 HOI 的规模化生成式控制：InterMimic+ 全参考 PPO 专家 → 掩码多模态目标条件变分蒸馏 → 带正则与失败态重置的 RL 微调，将模仿覆盖与 RL 鲁棒性结合，报告未见物体/目标下的全身 loco-manipulation 与用户交互控制，并展示 G1 sim-to-sim。"
+original: ../../sources/papers/interprior_arxiv_2602_06035.md
 ---
 
 # InterPrior（Scaling Generative Control for Physics-Based Human-Object Interactions）
 
 **InterPrior** 是 UIUC 与 Amazon 团队的 **物理仿真人–物交互（HOI）** 论文（arXiv:2602.06035，项目页标注 **CVPR 2026 Highlight**）：用 **大规模模仿预训练** 建立 **稀疏目标条件** 的 **生成式全身控制器**，再用 **RL 后训练** 缓解纯蒸馏在巨大 HOI 构型空间上的 **分布外脆性**，同时避免孤立 RL 的 **非自然奖励投机**。与 **InterMimic**（全参考共跟踪）形成「专家 → 可条件采样先验 → 可泛化流形」的前后级关系。
+
+## 一句话定义
+
+**InterPrior**：InterPrior（arXiv:2602.06035，CVPR 2026 Highlight）提出物理 HOI 的规模化生成式控制：InterMimic+ 全参考 PPO 专家 → 掩码多模态目标条件变分蒸馏 → 带正则与失败态重置的 RL 微调，将模仿覆盖与 RL 鲁棒性结合，报告未见物体/目标下的全身 loco-manipulation 与用户交互控制，并展示 G1 sim-to-sim。
 
 ## 英文缩写速查
 
@@ -106,6 +111,11 @@ flowchart TB
 - 适用边界在 **本体 + 几何交互特征（体段–物体有符号距离、接触指示）** 这一层，不与 RGB 像素端到端策略竞争同一接口。
 - 主要证据仍在 **物理仿真** 内：G1 上展示的是 sim-to-sim 与实时键盘交互，真机部署潜力应与后续系统线分开阅读；复现前提是并行仿真吞吐与高质量 HOI 参考数据管线。
 - 与 [ContactMimic](./paper-contactmimic.md) 互补：后者走稠密 keypoint+contact 跟踪与运行时接触开关，本页走稀疏条件下的生成式采样；相对 InterMimic 则是「专家 → 可条件采样先验」的下一级。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 常见误区或局限
 

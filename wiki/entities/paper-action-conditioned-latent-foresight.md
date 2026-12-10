@@ -6,7 +6,7 @@ tags:
   - world-model
   - control
 status: complete
-updated: 2026-11-05
+updated: 2026-12-10
 arxiv: "2611.04839"
 project: https://ju6276.github.io/Action-Grounded-Foresight/
 related:
@@ -20,6 +20,7 @@ sources:
   - ../../sources/sites/action-conditioned-latent-foresight.md
   - ../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
 summary: "Action-Conditioned Latent Foresight（arXiv:2611.04839）：先比较哪套走路与手部动作更接近示范的下一阶段，再执行开头几步。"
+original: ../../sources/papers/action_conditioned_latent_foresight_arxiv_2611_04839.md
 ---
 
 # Action-Conditioned Latent Foresight（arXiv:2611.04839）
@@ -81,6 +82,16 @@ flowchart LR
 1. 开源边界：**待发布** — 项目页 HTTP 200，代码入口标 Coming soon；数据集已在 Hugging Face（公众号资源链接，HTTP 200）。
 2. 核心机制：先比较哪套走路与手部动作更接近示范的下一阶段，再执行开头几步。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
 ## 关联页面
 

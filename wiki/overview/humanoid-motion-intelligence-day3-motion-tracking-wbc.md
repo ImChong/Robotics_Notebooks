@@ -11,6 +11,7 @@ related:
 sources:
   - ../../sources/blogs/humanoid_motion_intelligence_day3_motion_tracking_wbc_2026_10_04.md
 summary: "Day 3 独立导读：由参考跟踪、稀疏目标补全，延伸到规划反馈与跌倒恢复；原文 29 项工作分别链接至独立详情。"
+original: ../../sources/blogs/humanoid_motion_intelligence_day3_motion_tracking_wbc_2026_10_04.md
 ---
 
 # 具身智能从入门到精通 Day 3：动作跟踪与全身控制
@@ -20,6 +21,10 @@ summary: "Day 3 独立导读：由参考跟踪、稀疏目标补全，延伸到�
 ## 一句话观点
 
 动作跟踪需在参考动作与真实身体状态之间闭环。目标越稀疏，控制器需补全的身体自由度越多；进入导航与操作后，还要接入地形、视觉、接触和任务反馈。
+
+## 一句话定义
+
+**具身智能从入门到精通 Day 3：动作跟踪与全身控制**：Day 3 独立导读：由参考跟踪、稀疏目标补全，延伸到规划反馈与跌倒恢复；原文 29 项工作分别链接至独立详情。
 
 ## 英文缩写速查
 
@@ -78,12 +83,43 @@ flowchart TB
 | AnyBody | [独立详情](../entities/paper-anybody-keypoint-humanoid-control.md) | 任意关键点全身控制 |
 | FADA | [独立详情](../entities/paper-fada-humanoid.md) | 少样本动力学适配 |
 
+## 核心机制
+
+Day 3 独立导读：由参考跟踪、稀疏目标补全，延伸到规划反馈与跌倒恢复；原文 29 项工作分别链接至独立详情。
+
 ## 结论
 
 完整动作跟踪、稀疏命令补全、任务规划和跌倒恢复是相邻但不同的问题。选择方法时应分别检查参考来源、部署观测、未指定部位如何生成、失败后如何恢复，以及仿真与真机证据。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
+
+## 关联页面
+
+- [humanoid-motion-intelligence-day2-locomotion-motion-priors](./humanoid-motion-intelligence-day2-locomotion-motion-priors.md)
+- [humanoid-motion-intelligence-day4-loco-manipulation](./humanoid-motion-intelligence-day4-loco-manipulation.md)
+- [deepmimic](../methods/deepmimic.md)
+- [teleoperation](../tasks/teleoperation.md)
 
 ## 参考来源
 
 - [Day 3 原文与索引归档](../../sources/blogs/humanoid_motion_intelligence_day3_motion_tracking_wbc_2026_10_04.md)
 - [humanoid-motion-intelligence 项目](https://github.com/RealXiaoze/humanoid-motion-intelligence)
 - 下一篇：[Day 4：移动操作](./humanoid-motion-intelligence-day4-loco-manipulation.md)
+
+## 为什么重要
+
+- 为具身智能从入门到精通 Day 3：动作跟踪与全身控制研究与工程实践提供明确的方法基线、系统边界与可复现参考。
+- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
+
+## 推荐继续阅读
+
+- [humanoid-motion-intelligence-day2-locomotion-motion-priors](./humanoid-motion-intelligence-day2-locomotion-motion-priors.md)
+- [humanoid-motion-intelligence-day4-loco-manipulation](./humanoid-motion-intelligence-day4-loco-manipulation.md)

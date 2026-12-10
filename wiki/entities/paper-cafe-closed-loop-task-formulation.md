@@ -8,11 +8,10 @@ tags:
   - semantic-memory
   - ai2-thor
 status: complete
-updated: 2026-11-11
+updated: 2026-12-10
 arxiv: "2611.12983"
 code: https://github.com/submissionforpaper/CAFE-Closed-Loop-Autonomous-Task-Formulation-and-Execution-without-Instance-Specific-Instructions
-original:
-  - ../../sources/papers/cafe-closed-loop-task-formulation_arxiv_2611_12983.md
+original: ../../sources/papers/cafe-closed-loop-task-formulation_arxiv_2611_12983.md
 related:
   - ../entities/paper-saycan.md
   - ../entities/paper-palm-e-embodied-language-model.md
@@ -89,6 +88,21 @@ flowchart LR
 | Compound GCR：连续 / 仅失败 / 无反馈 | 0.889 / 0.802 / 0.684 | Table III(d) |
 | Complex 触发：选择性 5 s 对穷举 5 s sUC | 0.892 对 0.618；规划轮数 6.5 → 3.1（降 52.3%） | IV-D，Table III(e) |
 | 无示例 Complex sUC：Tri-LLM 对 Single-LLM | 0.634 对 0.392；加示例 Tri-LLM 0.892 | IV-D，Table III(f) |
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as CAFE/aithor2/main_with_depth.py
+    participant S as AI2-THOR 仿真器 (RGB-D)
+    participant V as VLM 闭环任务重构与规划器
+    U->>S: 初始化室内环境状态并采集第一视角 RGB-D 帧
+    S->>V: 输入当前视觉观测与自然语言高层目标生成可执行子任务与动作
+    V->>S: 执行原子动作并返回操作后新观测与成功判别结果
+    S-->>U: 依据闭环反馈动态修正下一轮任务规划直至收敛
+```
+上述时序依据 `submissionforpaper/CAFE-Closed-Loop-Autonomous-Task-Formulation-and-Execution-without-Instance-Specific-Instructions` 的 `CAFE/aithor2/main_with_depth.py`。
 
 ## 工程实践
 

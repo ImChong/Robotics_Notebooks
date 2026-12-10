@@ -1,5 +1,4 @@
 ---
-
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, shanghai-ai-lab]
 status: complete
@@ -16,6 +15,7 @@ sources:
   - ../../sources/papers/bfm_awesome_unihsi_arxiv_2309_07918.md
   - ../../sources/papers/bfm_awesome_41_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
+original: ../../sources/papers/bfm_awesome_unihsi_arxiv_2309_07918.md
 ---
 
 # Unified Human-Scene Interaction via Prompted Chain-of-Contacts
@@ -84,7 +84,16 @@ flowchart TD
 - 归因提醒同样适用：链条描述得再好，执行不下去时瓶颈通常在 **底层跟踪鲁棒性**，而非上层 token 或链式表示本身。
 - 本页为清单坐标（awesome-bfm #41/41，2023 · ICLR，代码 <https://github.com/OpenRobotLab/UniHSI>）；量化 benchmark、消融与实机指标以原文 PDF / 项目页为准。
 
-## 常见误区
+## 源码运行时序图
+
+**不适用**：仓库 `OpenRobotLab/UniHSI` 截至本次核查未见公开可运行源码文件（0 文件），仅依据论文 arXiv:2309.07918 整理原理与实验。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 1. 语言/VLA 调用身体时，瓶颈往往在 **底层跟踪鲁棒性**，而非上层 token 设计 alone。
 
@@ -93,7 +102,7 @@ flowchart TD
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 与其他页面的关系
+## 关联页面
 
 - [Loco-Manipulation (移动操作)](../tasks/loco-manipulation.md) — 接触链组织的人–场景交互要求同时满足身体移动、物体与接触顺序约束。
 - [Imitation Learning (IL, 模仿学习)](../methods/imitation-learning.md) — 低层可执行动作与上层接触计划承担不同职责，参考学习不能省略物理跟踪验证。

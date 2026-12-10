@@ -6,7 +6,7 @@ tags:
   - tactile
   - dexterous
 status: complete
-updated: 2026-11-04
+updated: 2026-12-10
 arxiv: "2611.03059"
 code: https://github.com/iit-DLSLab/BeyondContact
 related:
@@ -19,6 +19,7 @@ sources:
   - ../../sources/repos/beyondcontact.md
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
 summary: "BeyondContact（arXiv:2611.03059）：为Isaac Lab加入实验辨识的气流力模型，结合机械臂夹爪旁的风机训练推吹协作；通过真机零样本部署探索超出直接接触范围的物体操作。"
+original: ../../sources/papers/beyondcontact_arxiv_2611_03059.md
 ---
 
 # BeyondContact（arXiv:2611.03059）
@@ -87,6 +88,16 @@ sequenceDiagram
 1. 开源边界：**已开源** — 仓库可达（git ls-remote）。
 2. 核心机制：为Isaac Lab加入实验辨识的气流力模型，结合机械臂夹爪旁的风机训练推吹协作；通过真机零样本部署探索超出直接接触范围的物体操作。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
 ## 关联页面
 

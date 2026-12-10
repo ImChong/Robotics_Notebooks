@@ -6,7 +6,7 @@ tags:
   - cnn
   - deep-learning
 status: complete
-updated: 2026-08-12
+updated: 2026-12-10
 summary: "Mask R-CNN 在 Faster R-CNN 上增加并行掩码分支与 RoI Align，成为实例分割的长期标准两阶段框架。"
 related:
   - ../concepts/image-segmentation-taxonomy.md
@@ -14,7 +14,9 @@ related:
   - ../entities/dataset-ade20k.md
   - ../queries/robot-perception-stack-selection-loop.md
 sources:
+  - ../../sources/papers/mask_rcnn_arxiv_1703_06870.md
   - ../../sources/courses/transformer_cv_applications_syllabus.md
+original: ../../sources/papers/mask_rcnn_arxiv_1703_06870.md
 ---
 
 # Mask R-CNN
@@ -77,6 +79,7 @@ CNN 分割受感受野与多尺度模块设计约束；开放集与提示分割�
 
 ## 参考来源
 
+- [mask_rcnn_arxiv_1703_06870](../../sources/papers/mask_rcnn_arxiv_1703_06870.md)
 - [Transformer 视觉应用课程大纲](../../sources/courses/transformer_cv_applications_syllabus.md)
 
 ## 推荐继续阅读

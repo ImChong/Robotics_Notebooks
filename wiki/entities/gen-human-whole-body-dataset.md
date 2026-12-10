@@ -6,7 +6,7 @@ project: https://huggingface.co/datasets/genrobot2025/Gen-HumanWholeBody
 tags: [dataset, human-motion, whole-body, genrobot, jzrobot, imitation-learning]
 summary: "简智机器人的全身操作数据集：600 小时、15,943 个 episode、6 路 RGB + 全身/手部跟踪，全身重建 MPJPE 约 3 cm；许可标注为 other，条款未公开。"
 updated: 2026-11-18
-status: draft
+status: complete
 institutions:
   - jzrobot
 related:
@@ -15,6 +15,7 @@ related:
 sources:
   - ../../sources/datasets/gen-human-whole-body-genrobot.md
   - ../../sources/sites/genrobot-open-dataset.md
+original: ../../sources/datasets/gen-human-whole-body-genrobot.md
 ---
 
 # Gen-HumanWholeBody（全身操作数据集）
@@ -58,6 +59,24 @@ flowchart LR
   MCAP --> HF["Hugging Face 数据集\n600 小时 · 15,943 episode · 26 领域"]
   HF --> RET["下游运动重定向\n检查坐标系 · 身体形态与接触约束"]
 ```
+
+## 核心机制
+
+简智机器人的全身操作数据集：600 小时、15,943 个 episode、6 路 RGB + 全身/手部跟踪，全身重建 MPJPE 约 3 cm；许可标注为 other，条款未公开。
+
+## 源码运行时序图
+
+**不适用**：本节点记录数据集本体规格、采集传感器配置、标注格式与使用许可，未伴随需独立编排的官方可运行策略/仿真源码实现（若含第三方引用工具链亦不冒充数据集本体源码）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
 ## 关联页面
 

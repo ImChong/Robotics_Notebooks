@@ -3,8 +3,7 @@ type: entity
 tags: [humanoid, loco-manipulation, foundation-model, wearable, exoskeleton, world-model, dexterous-manipulation, wuji-hand, current-robotics]
 status: complete
 updated: 2026-08-17
-original:
-  - ../../sources/blogs/current_robotics_curr0_loco_dexterous_manipulation.md
+original: ../../sources/blogs/current_robotics_curr0_loco_dexterous_manipulation.md
 related:
   - ./current-robotics-currentworld.md
   - ../tasks/loco-manipulation.md
@@ -129,6 +128,10 @@ flowchart TB
 - **不等于「消灭真机」：** 世界模型环降低高频介入与重置成本，但 **grounding、校准与终验** 仍依赖硬件。
 - **硬件栈未完全公开：** 除 **Wuji Hand 21-DoF** 外，具体人形平台型号与完整驱动接口博客未给出 datasheet 级说明。
 - **与开源学术栈的接口未知：** 与 G1+SONIC、GR00T 等公开基线的 **同条件对比** 尚未见独立第三方报告。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

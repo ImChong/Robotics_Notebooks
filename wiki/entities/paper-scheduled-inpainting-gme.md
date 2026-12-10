@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, human-motion, motion-editing, diffusion, generative-animation, inpainting, disney, eth, vfx, dcc]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2607.29133"
 related:
   - ./generative-motion-rig.md
@@ -15,11 +15,16 @@ sources:
   - ../../sources/papers/scheduled_inpainting_arxiv_2607_29133.md
   - ../../sources/sites/disney-scheduled-inpainting-gme.md
 summary: "Scheduled inpainting（arXiv:2607.29133）：Disney/ETH 提出 interactive generative motion editing——用用户可控 inpainting 日程与时空 mask，在预训练 direct-manipulation 扩散模型上 training-free 保留并编辑已有 MoCap（延长/拼接/合成/拖拽）；代码未开源。"
+original: ../../sources/papers/scheduled_inpainting_arxiv_2607_29133.md
 ---
 
 # Scheduled Inpainting：交互式生成式运动编辑（GME）
 
 **Scheduled inpainting**（*Interactive Generative Motion Editing via Scheduled Inpainting*，[arXiv:2607.29133](https://arxiv.org/abs/2607.29133)，DisneyResearch\|Studios / ETH Zürich）定义 **interactive generative motion editing（GME）**：对 **外部来源** 的已有动画 clip，在 **实时交互** 下同时做 **大结构编辑**（延长、拼接、合成）与 **稀疏空间 direct manipulation**，并通过 **training-free 推理** 接在 IBMM、SF-control 等预训练模型之上。
+
+## 一句话定义
+
+**Scheduled Inpainting：交互式生成式运动编辑**：Scheduled inpainting（arXiv:2607.29133）：Disney/ETH 提出 interactive generative motion editing——用用户可控 inpainting 日程与时空 mask，在预训练 direct-manipulation 扩散模型上 training-free 保留并编辑已有 MoCap（延长/拼接/合成/拖拽）；代码未开源。
 
 ## 英文缩写速查
 

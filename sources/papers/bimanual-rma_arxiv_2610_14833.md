@@ -1,5 +1,8 @@
 # Scaling Latent Motor Adaptation to Coordinated Bimanual Manipulation
 
+- **核对范围：** 已通读 arXiv:2610.14833 PDF 全文（pdftotext 提取与正文核对）及仓库入口（如有）。
+- **通读：** 已完成
+
 > 来源归档（paper）
 
 - **标题：** Scaling Latent Motor Adaptation to Coordinated Bimanual Manipulation

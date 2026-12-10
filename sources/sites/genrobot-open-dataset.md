@@ -1,5 +1,8 @@
 # GenRobot RealOmni-Open DataSet（项目页）
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://www.genrobot.ai/data/open-dataset，HTTP 200 可读文本 1731 字符）。
+- **通读：** 已完成
+
 > 来源归档（项目页 + 开源核查，入库日 2026-09-23）
 
 - **标题：** RealOmni-Open DataSet / Gen-HumanEgo

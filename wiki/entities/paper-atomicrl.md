@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, VLA, reinforcement-learning, long-horizon, manipulation, sim2real]
 status: complete
-updated: 2026-11-06
+updated: 2026-12-10
 project_id: atomicrl-long-horizon-robotic-manipulation
 arxiv: "2610.30097"
 related:
@@ -13,11 +13,16 @@ sources:
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md
   - ../../sources/papers/atomicrl_arxiv_2610_30097.md
 summary: "AtomicRL post-trains VLA policies for long-horizon manipulation using atomic subtasks, boundary-aware credit assignment, and bottleneck-adaptive exploration."
+original: ../../sources/papers/atomicrl_arxiv_2610_30097.md
 ---
 
 # AtomicRL：长程操作的原子任务强化学习
 
 **一句话定义：** AtomicRL 把长程操作拆成原子子任务，并依据语义边界处理信用分配、根据薄弱子任务调整探索。
+
+## 一句话定义
+
+**AtomicRL：长程操作的原子任务强化学习**：AtomicRL post-trains VLA policies for long-horizon manipulation using atomic subtasks, boundary-aware credit assignment, and bottleneck-adaptive exploration.
 
 ## 英文缩写速查
 
@@ -96,6 +101,10 @@ flowchart TD
 | 标准 PPO 后训练 | 整任务 / 轨迹 | 依赖奖励与优势估计，未显式建模子任务边界 |
 | STARE-VLA / IG-RFT（论文 §2.1 所述） | 阶段 / 子任务 | 阶段级偏好优化、奖励塑形或轨迹与子任务奖励结合；论文认为稠密奖励无法消除后期失败的干扰 |
 | [VLA](../methods/vla.md) | 取决于策略和数据接口 | 可结合不同后训练方法 |
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

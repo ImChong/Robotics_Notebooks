@@ -6,8 +6,7 @@ status: complete
 updated: 2026-12-08
 tags: [blog, vla, action-representation, robot-learning]
 summary: "从机器人闭环的时延与动作接口出发，对比分箱、FAST、流匹配动作专家与快慢系统；配套 CPU 教学实验。"
-original:
-  - ../../sources/blogs/srinivasan_from_vlms_to_vlas.md
+original: ../../sources/blogs/srinivasan_from_vlms_to_vlas.md
 sources:
   - ../../sources/blogs/srinivasan_from_vlms_to_vlas.md
 related:
@@ -50,6 +49,10 @@ flowchart LR
     C --> N["更新观测并重规划"]
     N --> O
 ```
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

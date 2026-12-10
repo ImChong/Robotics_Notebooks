@@ -1,9 +1,8 @@
 ---
-
 type: entity
 tags: [software, simulation, optimization, trajectory-optimization, c++, toyota-research, mit]
 status: complete
-updated: 2026-11-21
+updated: 2026-12-10
 original: ../../sources/sites/drake_official_overview.md
 related:
   - ../methods/trajectory-optimization.md
@@ -61,6 +60,10 @@ flowchart TD
     OpenSolvers --> Tasks["直接配点法 / 接触隐式优化 / SOS Lyapunov 验证"]
     CommSolvers --> Tasks
 ```
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

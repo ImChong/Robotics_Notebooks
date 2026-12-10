@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2308.14284"
 venue: "Proceedings of the AAAI Conference on Artificial Intelligence"
 summary: "LongchaoDa AwesomeSim2Real 收录；分组 Transition / LLM-Enhanced Approaches。 本页是清单索引，细节以原文为准。"
@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_2308_14284_prompt-to-transfer-sim-to-real-transfer.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+original: ../../sources/papers/lc_awesome_sim2real_2308_14284_prompt-to-transfer-sim-to-real-transfer.md
 ---
 
 # Prompt to Transfer
@@ -98,10 +99,30 @@ LongchaoDa AwesomeSim2Real 收录；分组 Transition / LLM-Enhanced Approaches�
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的分组标签当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as sim2real.py
+    participant G as generator/ + Prompt Learning
+    participant A as agent/ + trainer/
+    participant L as LibSignal 交通仿真器
+    U->>G: 构建交通态势感知 prompt 并初始化动力学对齐表征
+    U->>A: 在 LibSignal 源域与拟真目标域间执行 RL 策略迭代训练
+    A->>L: 下发信号配时动作检验跨真实路口参数偏移下的收敛与通行表现
+```
+上述时序依据 `DaRL-LibSignal/PromptGAT` 仓库 `sim2real.py` 与 `generator/`、`agent/`、`trainer/` 结构。
 
 ## 关联页面
 

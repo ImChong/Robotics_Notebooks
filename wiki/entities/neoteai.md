@@ -2,7 +2,7 @@
 type: entity
 tags: [neoteai, fudan, tactile, visuo-tactile, vtla, world-action-models, contact-rich, foundation-model, sensor, dataset]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 related:
   - ./paper-n0-foundation.md
   - ./paper-n0-vtla.md
@@ -21,6 +21,7 @@ sources:
   - ../../sources/papers/n0_vtla.md
   - ../../sources/papers/n0_twam.md
 summary: "新智具身（NeoteAI）：复旦 TEAI 渊源的视触觉公司；InTac 传感器 + 数据平台 + N 系列 VTLA/TWAM；2026-11-19 复核 𝒩₀-Foundation（arXiv:2608.29601v2）：OpenNeoData 与 NeoForce 训练评测代码/权重、NeoSim 仿真代码已公开，VTLA/TWAM 与全量 30k h NeoData 仍未全部开源。"
+original: ../../sources/sites/neoteai-com.md
 ---
 
 # 新智具身智能（NeoteAI）
@@ -113,6 +114,10 @@ flowchart LR
 - 使命：「让机器感知世界，让智能触手可及」
 - **近亿元天使轮**；杨浦莱蒙国际中心；应用：智能制造 / 家纺服装 / 智能物流
 - CEO 公开活动：GEIA Asia 2026（赵世豪）等（新闻页）
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

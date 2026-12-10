@@ -1,5 +1,8 @@
 # Genie 4：新一代世界模拟
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/，HTTP 200 可读文本 23444 字符）。
+- **通读：** 已完成
+
 > 来源归档（ingest）
 
 - **标题：** Genie 4: A new generation of world simulation

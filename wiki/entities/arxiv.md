@@ -13,6 +13,7 @@ sources:
   - ../../sources/sites/arxiv-org.md
   - ../../sources/sites/robotics-venues-primary-refs.md
 summary: "arXiv 是物理、数学、计算机科学（含 cs.RO）等学科的免费开放获取预印本档案与分发服务：提供投稿、检索、Web/API 分发与长期保存；材料经 moderation 但不经同行评审。本库论文 ingest 的默认可引用层。"
+original: ../../sources/sites/arxiv-org.md
 ---
 
 # arXiv（arXiv.org）
@@ -84,6 +85,14 @@ flowchart TB
 - **创办**：1991，Paul Ginsparg。
 - **托管史**：长期与 [康奈尔大学](https://info.arxiv.org/about/) 合作；**2026** 起运行为 **独立非营利组织**（仍保留与学界成员机构、Simons Foundation International 等的资助/顾问结构）。
 - **边界一句话**：arXiv **分发与归档**；**不**对论文假设、方法与结论做同行评审背书。
+
+## 核心机制
+
+arXiv 是物理、数学、计算机科学（含 cs.RO）等学科的免费开放获取预印本档案与分发服务：提供投稿、检索、Web/API 分发与长期保存；材料经 moderation 但不经同行评审。本库论文 ingest 的默认可引用层。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

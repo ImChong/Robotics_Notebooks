@@ -7,8 +7,7 @@ status: complete
 updated: 2026-12-08
 tags: [book, llm, transformer, ai-education]
 summary: "高健坤主编的双册 AI 通识读物，用高中数学解释注意力、采样、模型表决和协作边界，配套 PDF 和互动实验。"
-original:
-  - ../../sources/books/gao-ai-xue.md
+original: ../../sources/books/gao-ai-xue.md
 sources:
   - ../../sources/books/gao-ai-xue.md
 related:
@@ -49,6 +48,10 @@ flowchart LR
     C --> D["用滑块检查公式的敏感性"]
     D --> E["真实任务另做对照与核验"]
 ```
+
+## 源码运行时序图
+
+**不适用**：该条目对应开源书籍仓库 `aporiafox/AI-Xue`（Typst 构建文档流），属于知识教材而非策略训练/机器人控制运行时。
 
 ## 工程实践
 

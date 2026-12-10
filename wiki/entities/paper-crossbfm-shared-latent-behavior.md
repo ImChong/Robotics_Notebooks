@@ -2,15 +2,15 @@
 type: entity
 tags: [paper, humanoid, behavior-foundation-model, cross-embodiment, distillation]
 status: complete
-updated: 2026-10-03
-original:
-  - ../../sources/papers/crossbfm_arxiv_2609_38087.md
+updated: 2026-12-10
+original: ../../sources/papers/crossbfm_arxiv_2609_38087.md
 arxiv: "2609.38087"
 related:
   - ./paper-behavior-foundation-model-humanoid.md
   - ./paper-any2any-cross-embodiment-wbt.md
   - ../concepts/motion-retargeting.md
 sources:
+  - ../../sources/papers/crossbfm_arxiv_2609_38087.md
   - ../../sources/blogs/humanoid_motion_intelligence_day2_locomotion_motion_priors_2026_10_03.md
 summary: "CrossBFM（arXiv:2609.38087）：用跨本体对应动作蒸馏共享潜在行为空间，同时保留各机器人专用的低层跟踪器。"
 ---
@@ -81,6 +81,10 @@ flowchart TD
 ## 结论
 
 CrossBFM把跨机器人复用放在共享行为表示上，同时让各本体保留自己的低层控制器。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

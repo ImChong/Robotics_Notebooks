@@ -1,5 +1,8 @@
 # Hugo（Dynamic Creatures 官方发布）
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://www.linkedin.com/company/dynamiccreatures/，HTTP 200 可读文本 9683 字符）。
+- **通读：** 已完成
+
 > 来源归档（site / product announcement）
 
 - **标题：** Meet Hugo — Dynamic Creatures 首款活体角色机器人

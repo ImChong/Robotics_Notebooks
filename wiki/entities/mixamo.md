@@ -1,5 +1,4 @@
 ---
-
 type: entity
 title: Mixamo（Adobe 在线角色与动画服务）
 tags: [commercial, animation, mocap-derived, character-rigging, game-pipeline, adobe, autodesk]
@@ -15,11 +14,16 @@ related:
   - ../methods/zest.md
 sources:
   - ../../sources/sites/mixamo.md
+original: ../../sources/sites/mixamo.md
 ---
 
 # Mixamo
 
 **Mixamo** 是 **Adobe** 旗下的 **Web 端角色动画服务**：浏览并下载带骨骼的 3D 角色与 **大量全身动作**（站点描述为专业演员动捕后迁移到角色），也支持上传自定义人形网格做 **Auto-Rigging**，并导出到常见 DCC 与游戏引擎工作流。
+
+## 一句话定义
+
+**Mixamo**：Mixamo 是 Adobe 运营的在线角色与动画库：提供预设绑定角色、自动骨骼绑定与大量全身动作下载；面向影视/游戏管线，属商业服务。机器人研究中多作快速视觉原型源，不等同于可自由再分发的原始 MoCap 档案。
 
 ## 英文缩写速查
 
@@ -45,6 +49,19 @@ flowchart LR
     Export --> Retarget["Motion Retargeting (骨骼拓扑与单位重定向)"]
     Retarget --> Sim["机器人仿真原型或异构 RL 先验 (如 ZEST 对照)"]
 ```
+
+## 核心机制
+
+Mixamo 是 Adobe 运营的在线角色与动画库：提供预设绑定角色、自动骨骼绑定与大量全身动作下载；面向影视/游戏管线，属商业服务。机器人研究中多作快速视觉原型源，不等同于可自由再分发的原始 MoCap 档案。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 常见误区或局限
 

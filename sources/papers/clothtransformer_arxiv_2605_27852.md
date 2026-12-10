@@ -1,4 +1,7 @@
 # ClothTransformer — Unified Latent-Space Transformers for Scalable Cloth Simulation
+- **核对范围：** 已通读 arXiv:2605.27852 对应 PDF 全文（pdftotext 提取与正文核对）。
+- **通读：** 已完成
+
 
 > 来源归档（ingest）
 

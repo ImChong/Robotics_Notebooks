@@ -1,5 +1,8 @@
 # NVIDIA GTC Berlin 2026：机器人与 Physical AI 相关动态
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://blogs.nvidia.com/gtc-berlin-2026-news/，HTTP 200 可读文本 54568 字符）。
+- **通读：** 已完成
+
 > 原始资料归档（仅摘录与 Robotics_Notebooks 主线相关内容，不转存整篇滚动新闻）
 
 - **标题：** NVIDIA GTC Berlin: Live Updates on What’s Next in AI

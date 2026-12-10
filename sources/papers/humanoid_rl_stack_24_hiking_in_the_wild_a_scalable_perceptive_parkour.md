@@ -1,4 +1,7 @@
 # Hiking in the Wild: A Scalable Perceptive Parkour Framework for Humanoids
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://project-instinct.github.io/hiking-in-the-wild，2590 字符）。
+- **通读：** 已完成
+
 
 > 来源归档（ingest · 人形 RL 身体系统栈 42 篇 · 第 24/42）
 

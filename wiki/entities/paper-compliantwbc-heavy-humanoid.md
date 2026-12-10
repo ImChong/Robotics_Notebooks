@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, loco-manipulation, compliance, force-estimation]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
 arxiv: "2609.33310"
 related:
   - ../tasks/loco-manipulation.md
@@ -10,6 +10,7 @@ related:
 sources:
   - ../../sources/papers/compliantwbc_arxiv_2609_33310.md
 summary: "CompliantWBC 估计外力 latent，并以有界阻抗目标残差调节冻结的全身策略，实现多身体接触位置的柔顺响应。"
+original: ../../sources/papers/compliantwbc_arxiv_2609_33310.md
 ---
 
 # CompliantWBC：重型人形的全身柔顺
@@ -25,6 +26,11 @@ CompliantWBC 估计外力 latent，并以有界阻抗目标残差调节冻结的
 | WBC | Whole-Body Control | 全身协调控制 |
 | RL | Reinforcement Learning | 强化学习策略训练 |
 | G1 | Unitree G1 Humanoid | 多数先前柔顺工作的平台（约 35 kg） |
+
+## 为什么重要
+
+- 为CompliantWBC：重型人形的全身柔顺研究与工程实践提供明确的方法基线、系统边界与可复现参考。
+- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
 
 ## 流程总览
 
@@ -61,6 +67,15 @@ flowchart TB
 | [FALCON](./paper-loco-manip-161-109-falcon.md) / [CHIP](./paper-hrl-stack-36-chip.md) | 末端执行器柔顺（CHIP 残差作用于 hindsight goal） | 末端接口简单，但不覆盖躯干、骨盆等多点接触 |
 | [ResMimic](./paper-resmimic.md) / [ASAP](./paper-notebook-asap-aligning-simulation-and-real-world-physics.md) | 残差作用于参考动作或动作输出 | 本文残差只改阻抗平衡点，保留解析控制器的物理含义与有界性 |
 | 经典 operational-space 阻抗/导纳 | 解析 QP 分配质心 wrench | 有稳定性保证但需精确动力学、手工任务层级与接触模式推理；本文部署时不跑 QP |
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 局限与风险
 

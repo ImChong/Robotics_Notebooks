@@ -6,6 +6,9 @@
 - **配套论文：** [SkillMimic（arXiv:2408.15270）](https://arxiv.org/abs/2408.15270) — 归档见 [`sources/papers/skillmimic_arxiv_2408_15270.md`](../papers/skillmimic_arxiv_2408_15270.md)
 - **代码：** <https://github.com/wyhuai/SkillMimic> — 归档见 [`sources/repos/skillmimic.md`](../repos/skillmimic.md)
 - **入库日期：** 2026-07-28
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://ingrid789.github.io/SkillMimic/，5103 字符）。
+- **通读：** 已完成
+
 
 ## 一句话摘要
 

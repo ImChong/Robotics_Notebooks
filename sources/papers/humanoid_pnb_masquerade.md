@@ -1,4 +1,7 @@
 # Masquerade: Learning from In-the-wild Human Videos using Data-Editing
+- **核对范围：** 已通读 arXiv:2508.09976 对应 PDF 全文（pdftotext 提取与正文核对）。
+- **通读：** 已完成
+
 
 > 来源归档（ingest · Robot Learning Paper Notebooks 深读笔记）
 

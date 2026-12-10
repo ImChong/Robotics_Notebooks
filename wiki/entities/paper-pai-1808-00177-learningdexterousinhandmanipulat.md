@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, paper, paper]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "1808.00177"
 summary: "Sim-to-real dexterous manipulation via automatic domain randomization."
 related:
@@ -18,6 +18,7 @@ sources:
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
   - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
+original: ../../sources/papers/pai_awesome_1808_00177_learning-dexterous-in-hand-manipulat.md
 ---
 
 # Learning Dexterous In-Hand Manipulation (OpenAI)
@@ -103,6 +104,11 @@ Sim-to-real dexterous manipulation via automatic domain randomization.
 ## 源码运行时序图
 
 **不适用**（本页未逐仓核对 README 里的训练 / 推理入口；清单标注的仓库链接可能滞后，复现前请先打开项目页核对）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 局限与风险
 

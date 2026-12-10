@@ -9,10 +9,9 @@ tags:
   - failure-recovery
   - iit
 status: complete
-updated: 2026-11-11
+updated: 2026-12-10
 arxiv: "2611.12409"
-original:
-  - ../../sources/papers/bridging-planning-execution-bimanual_arxiv_2611_12409.md
+original: ../../sources/papers/bridging-planning-execution-bimanual_arxiv_2611_12409.md
 related:
   - ../tasks/bimanual-manipulation.md
   - ../tasks/manipulation.md
@@ -103,6 +102,10 @@ flowchart LR
 2. repeat / modify / replan 分别平均 1 / 2 / 3 次查询，恢复类场景查询数下降（图 5、IV-B.1）。
 3. 并行调度在代表性样例中缩短执行时间 11%–40%（图 6）。
 4. 局限：基座固定、只支持平行面夹持、每场景单一初始配置 20 次、失败为人为注入，对 VLM 骨干高度敏感（GPT-5.2 仅 5.0%），代码未公开。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

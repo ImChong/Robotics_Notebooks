@@ -7,7 +7,7 @@ tags:
   - memory
   - manipulation
 status: complete
-updated: 2026-09-19
+updated: 2026-12-10
 arxiv: "2608.09410"
 related:
   - ../methods/vla.md
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/hymes-hybrid-memory-manipulation_arxiv_2608_09410.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md
 summary: "Skills in Weights, Memory in Code：VLA 学低层可复用动作，coding agent 学高层记忆管理规则，结合本体与多帧 VLM 判断阶段完成并更新记忆，完成多种长期记忆依赖任务。"
+original: ../../sources/papers/hymes-hybrid-memory-manipulation_arxiv_2608_09410.md
 ---
 
 # HyMeS（arXiv:2608.09410）
@@ -106,6 +107,16 @@ flowchart TD
 2. 开源结论：**待核实** — 以项目页/仓库实际链接为准。
 3. 横向对照见 [技术地图](../overview/vla-weekly-trends-2026-08-10-part1-technology-map.md)，避免与同 arXiv 重复造页。
 
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
+
 ## 关联页面
 
 - [VLA（Vision-Language-Action）](../methods/vla.md)
@@ -114,6 +125,7 @@ flowchart TD
 
 ## 参考来源
 
+- [hymes-hybrid-memory-manipulation_arxiv_2608_09410](../../sources/papers/hymes-hybrid-memory-manipulation_arxiv_2608_09410.md)
 - [wechat_duomo_vla_weekly_trends_2026-08-10_part1.md](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md)
 - [arXiv:2608.09410](https://arxiv.org/abs/2608.09410)
 - [arXiv PDF](https://arxiv.org/pdf/2608.09410)：已通读方法部分（实验与附录以略读为准）：Introduction、Problem Formulation、Method（权重空间运动技能学习、代码空间记忆策略学习、记忆条件动作 steering、PACE 多模态进度验证）、Experiments 实验设定

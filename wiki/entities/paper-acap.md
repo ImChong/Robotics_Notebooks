@@ -5,10 +5,9 @@ arxiv: "2611.31205"
 project: "https://projects.zxhezexin.com/acap/"
 tags: [paper, coding-agents, asynchronous, bimanual-manipulation, mobile-manipulation, robot-control]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 summary: "ACAP 让一个机器人内的多个持续编码智能体异步推进，协调者按物理依赖授权共享空间、委派或收回控制；相对 Direct，25 个任务/平台设置的任务均衡时间成本降低 28.2%。"
-original:
-  - ../../sources/papers/acap_arxiv_2611_31205.md
+original: ../../sources/papers/acap_arxiv_2611_31205.md
 sources:
   - ../../sources/papers/acap_arxiv_2611_31205.md
   - ../../sources/sites/acap.md
@@ -82,6 +81,10 @@ flowchart TD
 - **Direct Policy：** 单个编码智能体控制整机，可发并发硬件命令但推理上下文共用。ACAP 的对比同时改变推理组织和成员推理强度，不单独测量异步机制的因果贡献。
 - **Fixed Delegation：** 也有多个智能体、分工及同步，组命令仅由分配到该组的成员发出；论文以同模型配置比较动态接管的作用。
 - **[AgenticGenPlan](./paper-agenticgenplan-generalized-tamp-coding-agents.md)：** 在合成阶段迭代生成、测试并冻结程序，留出环境实例评估时不再调用语言模型；ACAP 在真机执行过程中持续观察、编程和修订，不是同一评估设定。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

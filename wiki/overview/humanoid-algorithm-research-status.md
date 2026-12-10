@@ -18,6 +18,7 @@ sources:
   - ../../sources/courses/shenlan_humanoid_system_theory_practice.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_rl_motion_survey.md
 summary: "人形算法研究现状鸟瞰：运动控制、loco-manip、导航探索、比赛感知与 VLA/VLN；课程 1.2，并指向本库更深路线图与课程后续章节。"
+original: ../../sources/courses/shenlan_humanoid_system_theory_practice.md
 ---
 
 # 人形机器人算法研究现状

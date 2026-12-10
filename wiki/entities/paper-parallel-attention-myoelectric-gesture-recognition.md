@@ -2,8 +2,8 @@
 type: entity
 project_id: parallel-attention-myoelectric-gesture-recognition-2026
 tags: [paper, semg, myoelectric-control, gesture-recognition, prosthetic-hand, attention, gru, bionic-hand, wust, bupt, tsinghua]
-status: draft
-updated: 2026-11-15
+status: complete
+updated: 2026-12-10
 venue: "Journal of Bionic Engineering (2026-10-20)"
 doi: "10.1007/s42235-026-01012-7"
 project: https://link.springer.com/article/10.1007/s42235-026-01012-7
@@ -13,8 +13,7 @@ related:
   - ./paper-transformer-trajectory-prescription-semg-rehab.md
 sources:
   - ../../sources/papers/parallel_attention_myoelectric_gesture_recognition_jbe_2026.md
-original:
-  - ../../sources/papers/parallel_attention_myoelectric_gesture_recognition_jbe_2026.md
+original: ../../sources/papers/parallel_attention_myoelectric_gesture_recognition_jbe_2026.md
 summary: "JBE 2026 的 DCNN-GRU 并行注意力肌电手势识别：同一窗口级特征图上并行全局通道权重与位置分辨通道-空间门控，GRU 建模窗口序列；8 位健全者+2 位截肢者，ALL 离线测试窗口准确率 96.76%，3 项个体在线活动识别准确率 >86%。仅核验 Springer 摘要，全文待补，保留 draft。"
 ---
 

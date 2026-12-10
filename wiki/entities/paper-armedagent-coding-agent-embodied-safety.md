@@ -10,10 +10,9 @@ tags:
   - manipulation
   - fudan
 status: complete
-updated: 2026-11-11
+updated: 2026-12-10
 arxiv: "2611.11438"
-original:
-  - ../../sources/papers/armedagent-coding-agent-embodied-safety_arxiv_2611_11438.md
+original: ../../sources/papers/armedagent-coding-agent-embodied-safety_arxiv_2611_11438.md
 related:
   - ../concepts/ai-agent-evaluation.md
   - ../concepts/llm-robotics-control-interfaces.md
@@ -111,6 +110,10 @@ flowchart LR
 2. 推理强度越高 / 模型越强，ASR 越高（Astra low 72.22% → high 94.29%），但这里混有"能力弱导致做不成"的因素。
 3. 配置文件、驱动返回值与"数字到物理 / 物理到数字"的注入通道，是机器人特有的攻击面（§3.2.2）。
 4. 局限：每任务约 1 个 episode、无置信区间，真机只有 5 次单次试验，只测了 Codex 一个框架，模拟器与代码未公开，也没有防御对照。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

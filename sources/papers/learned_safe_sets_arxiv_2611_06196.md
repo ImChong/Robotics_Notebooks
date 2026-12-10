@@ -1,4 +1,7 @@
 # Learned Safe Sets（arXiv:2611.06196）
+- **核对范围：** 已通读 arXiv:2611.06196 对应 PDF 全文（pdftotext 提取与正文核对）。
+- **通读：** 已完成
+
 
 > 来源归档（paper）
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "ICRA"
 summary: "RetinaGAN（ICRA 2021）在 CycleGAN 中引入冻结多域目标检测器 EfficientDet 与连续概率 Focal Consistency Loss，使仿真到真实像素迁移保持物体几何与纹理语义一致性，无需重新训练即可跨任务复用于抓取、推物与开门。"
 related:
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_noarxiv_034_retinagan-an-object-aware-approach-to-si.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+original: ../../sources/papers/lc_awesome_sim2real_noarxiv_034_retinagan-an-object-aware-approach-to-si.md
 ---
 
 # Retinagan
@@ -112,6 +113,15 @@ flowchart LR
 2. **连续概率 FCL 是无标签一致性核心**：利用 `|y - p|^γ BCE(y, p)` 直接对齐多尺度 FPN 预测 logits，无需任何真实标签即可保持低置信度背景结构（如跨城域的门框）。
 3. **小样本域适应靠集成抗震荡**：少样本下单个 GAN 会在多种合理光照/色彩模式间震荡，多模型集成（Ensemble-RetinaGAN）可把开门成功率从 76.7% 推高至 96.6%。
 4. **检测一致性兼具安全护栏价值**：无一致性的 CycleGAN 在少样本开门图像上出现严重结构扭曲（Fig. 8），存在实机碰撞风险。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 常见误区或局限
 

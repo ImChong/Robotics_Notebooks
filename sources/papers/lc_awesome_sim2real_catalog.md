@@ -1,5 +1,8 @@
 # AwesomeSim2Real 论文目录（LongchaoDa）
 
+- **核对范围：** 已通读 arXiv:2502.13187 PDF 全文（pdftotext 提取与正文核对）及仓库入口（如有）。
+- **通读：** 已完成
+
 > 由 `https://github.com/LongchaoDa/AwesomeSim2Real` 解析生成；入库日 2026-09-18。
 
 - **列表实体：** [`wiki/entities/awesome-sim2real.md`](../../wiki/entities/awesome-sim2real.md)

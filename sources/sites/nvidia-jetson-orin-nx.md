@@ -1,5 +1,8 @@
 # NVIDIA Jetson Orin NX（产品页）
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://developer.nvidia.com/embedded/jetson-orin，HTTP 200 可读文本 39962 字符）。
+- **通读：** 已完成
+
 > 来源归档
 
 - **标题：** NVIDIA Jetson Orin / Orin NX

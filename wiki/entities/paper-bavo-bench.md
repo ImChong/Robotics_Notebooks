@@ -6,9 +6,8 @@ project_id: bavo-bench
 arxiv: "2609.37292"
 project: "https://hcplab-sysu.github.io/BAVO-Bench/"
 code: "https://github.com/HCPLab-SYSU/BAVO-Bench"
-updated: 2026-12-07
-original:
-  - ../../sources/papers/bavo_bench_arxiv_2609_37292.md
+updated: 2026-12-10
+original: ../../sources/papers/bavo_bench_arxiv_2609_37292.md
 related:
   - ../tasks/bimanual-manipulation.md
   - ../methods/robot-visual-perception.md
@@ -16,6 +15,8 @@ related:
   - ../queries/embodied-eval-benchmark-selection-loop.md
   - ../queries/robot-perception-stack-selection-loop.md
 summary: "BAVO-Bench 在操作过程中插入外部遮挡，将相机运动带来的可见性增益与任务成功分开计量。A-FAR 用底座坐标系彩色点云及仅训练时的未来运动监督，联合生成观察臂和操作臂动作。"
+sources:
+  - ../../sources/papers/bavo_bench_arxiv_2609_37292.md
 ---
 
 # BAVO-Bench：机器人操作中的主动视觉遮挡恢复（Recovering the View: Benchmarking Physical Active Vision for Occlusion Recovery in Robotic Manipulation）
@@ -84,6 +85,10 @@ flowchart LR
 1. **可见性恢复不等于任务完成** — 应同步报告 CVG、阶段里程碑（TPS）与完整任务成功率（SR），以及被提前终止截断的无效窗口数量。
 2. **底座对齐降低视角漂移而非建全局地图** — 将运动相机 RGB-D 变换到底座坐标系配合仅训练期未来位移监督，可改善双臂协同恢复，但推理阶段不维护全局三维地图。
 3. **严格区分评测协议与真机迁移** — Stage 与 Random-time 遮挡及单操作臂真机结果不可混并；公开仓库仅提供基准环境与示教接口，不含 A-FAR 训练代码与权重。
+
+## 源码运行时序图
+
+**不适用**：官方仓 `HCPLab-SYSU/BAVO-Bench` 截至本次核查为空仓库（0 文件），尚无可运行基准脚本。
 
 ## 工程实践
 

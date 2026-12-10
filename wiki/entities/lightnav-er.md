@@ -7,9 +7,8 @@ tags:
   - vlm
   - light-origins
 status: complete
-updated: 2026-11-21
-original:
-  - ../../sources/papers/lightnav_er_lightorigins_2026.md
+updated: 2026-12-10
+original: ../../sources/papers/lightnav_er_lightorigins_2026.md
 related:
   - ./light-origins.md
   - ../overview/lightorigins-3blogs-technology-map.md
@@ -91,6 +90,22 @@ flowchart LR
 
 - **8 项具身推理基准（Table II）：** LightNav-ER 宏平均 **67.4**（Point-Bench **64.5**、RefSpatial **57.4**、RoboSpatial-POI **56.5**、RoboSpatial-VQA **71.9**、Where2Place **76.6**、CV-Bench **88.4**、ERQA **43.8**、EmbSpatial **79.8**）；其中 Where2Place（+12.6）与 RefSpatial（+11.9）相对 Qwen3-VL-4B 提升最显著。
 - **下游导航初始化消融（Table IX）：** 相对原始 Qwen3-VL-4B 初始化，LightNav-ER 初始化在 8 个设定（R2R、RxR、HM3D v1/v2、MP3D、OVON Seen/Synonyms/Unseen）上 SR 全部提升，均值 **60.8 → 63.1（+2.4 pt）**，MP3D（+4.2）与 OVON Unseen（+4.0）收益最大。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant H as habitat_server/lightnav_habitat/serve.py
+    participant W as src/lightnav/serving/ws_server.py
+    participant E as src/lightnav/inference/engine.py (Qwen3-VL + RVQ)
+    participant S as scripts/eval_habitat.sh / eval_evt_bench.sh
+    S->>H: 启动 Habitat ObjectNav / VLN-CE 或 EVT-Bench 仿真评测进程
+    H->>W: 通过 WebSocket 传输指数压缩的历史 RGB 帧与自然语言指令
+    W->>E: engine.py 解码双通道空间指向 token 与 3 级 RVQ 动作码为 10 步 SE(2) 航点
+    E-->>H: 异步回传轨迹点推进机器人在仿真环境闭环导航与评分
+```
+上述时序依据 `lightorigins/LightNav-0` 官方仓库 `src/lightnav/serving/ws_server.py`、`inference/engine.py`、`habitat_server/` 与 `scripts/eval_*.sh`。
 
 ## 工程实践
 

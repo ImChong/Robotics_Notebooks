@@ -5,6 +5,9 @@
 - **URL：** <https://swap-parkour.github.io/>
 - **入库日期：** 2026-06-19
 - **配套论文：** [SWAP（arXiv:2606.19928）](https://arxiv.org/abs/2606.19928) — 归档见 [`sources/papers/swap_parkour_arxiv_2606_19928.md`](../papers/swap_parkour_arxiv_2606_19928.md)
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://swap-parkour.github.io/，2415 字符）。
+- **通读：** 已完成
+
 
 ## 一句话摘要
 

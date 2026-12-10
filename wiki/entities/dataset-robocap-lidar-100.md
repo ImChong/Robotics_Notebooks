@@ -5,8 +5,7 @@ project: https://huggingface.co/datasets/BitRobot/RoboCap-LiDAR-100
 tags: [dataset, egocentric, lidar, point-cloud, rgb, imu, manipulation, bitrobot]
 status: complete
 updated: 2026-11-13
-original:
-  - ../../sources/datasets/robocap-lidar-100.md
+original: ../../sources/datasets/robocap-lidar-100.md
 sources:
   - ../../sources/datasets/robocap-lidar-100.md
 related:
@@ -80,6 +79,10 @@ flowchart TD
 - 固态 LiDAR 每帧输出 320×240 距离图，数据卡给出三种消息编码：原始 xyz 平面、distance_f32 加光线方向附件、少数 foxglove.PointCloud 打包数据。读取时必须分支处理，不能假设全部 MCAP 使用同一 protobuf schema。
 - 标定文件给出鱼眼相机内参与畸变、LiDAR 视场和相机到 LiDAR 的外参。头戴传感器向前下方取景，手与工作台居多；头后方和远角落覆盖有限。
 - 官方以 88.5 小时已核验的池子为基础，保留任务与动作标签多样性后选出首批 50 小时；余下 50 小时尚未列为已开放。
+
+## 源码运行时序图
+
+**不适用**：本节点记录数据集本体规格、采集传感器配置、标注格式与使用许可，未伴随需独立编排的官方可运行策略/仿真源码实现（若含第三方引用工具链亦不冒充数据集本体源码）。
 
 ## 工程实践
 

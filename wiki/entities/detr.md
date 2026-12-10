@@ -7,7 +7,7 @@ tags:
   - set-prediction
   - computer-vision
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
 summary: "DETR 将检测建模为集合预测：CNN 骨干 + Transformer 编解码器 + 可学习 object queries，以匈牙利匹配训练，推理无需 NMS。"
 related:
   - ../methods/object-detection.md
@@ -16,7 +16,9 @@ related:
   - ../entities/transformer-cv-curriculum.md
   - ../queries/robot-perception-stack-selection-loop.md
 sources:
+  - ../../sources/papers/detr_arxiv_2005_12872.md
   - ../../sources/courses/transformer_cv_applications_syllabus.md
+original: ../../sources/papers/detr_arxiv_2005_12872.md
 ---
 
 # DETR（DEtection TRansformer）
@@ -51,6 +53,21 @@ flowchart LR
   ENC --> DEC --> OUT["N 个框+类"]
 ```
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant M as main.py
+    participant D as datasets/ (COCO Loader)
+    participant N as models/ (detr.py + matcher.py)
+    participant E as engine.py (train_one_epoch / evaluate)
+    M->>D: 构建图像增广管线并加载批量标注框
+    D->>N: 图像过 CNN + Transformer 编解码器并由 Hungarian matcher 匹配 N 个 object queries
+    N->>E: 反向传播集合预测分类与 GIoU 损失并直接无 NMS 输出最终框
+```
+上述时序依据 `facebookresearch/detr` 官方仓库 `main.py`、`engine.py`、`models/` 与 `datasets/`。
+
 ## 工程实践
 
 | 项 | 建议 |
@@ -75,6 +92,7 @@ flowchart LR
 
 ## 参考来源
 
+- [detr_arxiv_2005_12872](../../sources/papers/detr_arxiv_2005_12872.md)
 - [Transformer 视觉应用课程大纲](../../sources/courses/transformer_cv_applications_syllabus.md)
 
 ## 推荐继续阅读

@@ -14,11 +14,16 @@ sources:
   - ../../sources/sites/disney-research-la-holotile.md
   - ../../sources/sites/disney-research-la.md
 summary: "Disney Research Holotile 是 Lanny Smoot 主导的模块化全向活动地板：六边形单元阵列可被动全向行走或主动编程搬运，面向 VR 无限步行与舞台/物体遥移；专利披露倾斜接触盘机构，官方未开源。"
+original: ../../sources/sites/disney-research-la-holotile.md
 ---
 
 # Disney Holotile（全向活动地板）
 
 **一句话定义：** Holotile 是 Disney Research / Imagineering 的 **模块化全向地板**：用大量六边形地砖单元形成可 **被动全向行走** 与 **主动可编程运动** 的支撑面，让人在有限房间内「任意方向无限步行」，并可用于物体「遥移」类演示。
+
+## 一句话定义
+
+**Disney Holotile**：Disney Research Holotile 是 Lanny Smoot 主导的模块化全向活动地板：六边形单元阵列可被动全向行走或主动编程搬运，面向 VR 无限步行与舞台/物体遥移；专利披露倾斜接触盘机构，官方未开源。
 
 ## 英文缩写速查
 
@@ -72,6 +77,10 @@ flowchart LR
 ```
 
 公开媒体（Fast Company 等）补充：原型约数英尺尺度圆台、多盘同步、可用外部手势/遥控驱动物体；**精确运动学未公开**。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

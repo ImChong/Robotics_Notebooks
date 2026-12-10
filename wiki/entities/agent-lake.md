@@ -8,8 +8,7 @@ updated: 2026-11-30
 summary: "把智能体轨迹及可验证业务结果存成可共用的数据，再用搜索、评测和训练改进智能体。"
 sources:
   - ../../sources/blogs/langsmith-agent-lake-official.md
-original:
-  - ../../sources/blogs/langsmith-agent-lake-official.md
+original: ../../sources/blogs/langsmith-agent-lake-official.md
 related:
   - ./langsmith.md
   - ../methods/ai-benchmark-evaluation.md
@@ -42,6 +41,10 @@ related:
 flowchart LR
   A["Trace、thread 与外部结果"] --> S["SmithDB 共享轨迹"] --> B["搜索、趋势与评测"] --> C["修复或筛选训练样本"] --> D["回归与上线后结果"] --> A
 ```
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

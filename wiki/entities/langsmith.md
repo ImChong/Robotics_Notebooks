@@ -10,8 +10,7 @@ related:
   - ./deep-agents.md
   - ./langchain-ai.md
   - ../concepts/ai-auto-research.md
-original:
-  - ../../sources/sites/langsmith.md
+original: ../../sources/sites/langsmith.md
 sources:
   - ../../sources/sites/langsmith.md
   - ../../sources/sites/langchain-com-ecosystem.md
@@ -79,6 +78,10 @@ flowchart TD
 | [Engine](./langsmith-engine.md) | 哪些重复失败值得处理，如何验证候选修复？ |
 | [SmithTune](./smithtune.md) | 改完流程后仍反复出错时，能否用合规的优质轨迹微调？ |
 | [Jev / 网关决策模型](./typesafe-jev.md) | 能否用有可校准阈值的分类结果筛选轨迹？ |
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

@@ -8,6 +8,9 @@
 - **入库日期：** 2026-10-14
 - **资料说明：** 页面保存了演讲摘要及讲者简介，不是演讲逐字稿，也未提供可复现实验数据。
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://bsac.berkeley.edu/news/bsac-technology-seminar-revolutionizing-micromachine-manufacturing-ai-driven-design-and-mems-20，HTTP 200 可读文本 4599 字符）。
+- **通读：** 已完成
+
 ## 摘要要点（归纳）
 
 - 演讲摘要将 Matter Compiler 描述为模块化、AI 驱动、实时数字制造平台，目标是自主设计和制造复杂的 3D 微型机器，并可扩展材料与工艺库。

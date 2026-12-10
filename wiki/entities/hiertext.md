@@ -5,8 +5,7 @@ code: https://github.com/google-research-datasets/hiertext
 tags: [dataset, ocr, scene-text, layout-analysis, computer-vision, benchmark]
 status: complete
 updated: 2026-11-15
-original:
-  - ../../sources/datasets/hiertext.md
+original: ../../sources/datasets/hiertext.md
 related:
   - ../queries/embodied-eval-benchmark-selection-loop.md
   - ../methods/yolo26-ocr-document-parsing.md
@@ -64,6 +63,10 @@ flowchart TD
 ```
 
 官方词多边形可包含超过四个顶点以表示曲线文本；段落中的各行未必按阅读顺序存储，不能未经处理就把标注数组顺序当作自然阅读序。
+
+## 源码运行时序图
+
+**不适用**：配套仓 `google-research-datasets/hiertext` 截至本次核查未检出可运行代码文件（空仓/仅标注说明），不构成可执行程序流水线。
 
 ## 工程实践
 

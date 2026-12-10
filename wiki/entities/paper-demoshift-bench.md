@@ -11,8 +11,7 @@ summary: "DemoShift-Bench 将真实人类视频配对到 RoboTwin 2.0 仿真操�
 related:
   - ../methods/imitation-learning.md
   - ../tasks/manipulation.md
-original:
-  - ../../sources/papers/demoshift-bench.md
+original: ../../sources/papers/demoshift-bench.md
 sources:
   - ../../sources/papers/demoshift-bench.md
 ---
@@ -49,6 +48,22 @@ flowchart LR
   F -->|否| E
   F -->|是| G[记为成功并按条件汇总]
 ```
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant M as eval.py
+    participant P as vlm_agent.py / zero_wam/server.py
+    participant B as benchmark/tools/bench_env.py (RoboTwin)
+    participant S as score.py
+    M->>P: 为待测 (condition, task) 启动对应 VLM 或 WAM 策略服务端
+    M->>B: 实例化 RoboTwin 仿真测试环境并执行多轮跨条件扰动交互
+    B->>P: 请求下一步动作并与环境状态完成闭环推演
+    B->>S: 汇总录制视频与成功率日志生成评测报告
+```
+上述时序依据 `MYMY-young/DemoShift-Bench` 仓库 `eval.py`、`benchmark/tools/bench_env.py`、`policies/` 与 `score.py`。
 
 ## 工程实践：源码运行时序图
 

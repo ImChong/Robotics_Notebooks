@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "OpenAI technical report"
 summary: "OpenAI 技术报告（Alex Ray, Joshua Achiam, Dario Amodei），提出以约束强化学习（CMDP）作为安全探索的标准化形式框架，发布基于 MuJoCo 与 OpenAI Gym 的高维连续控制基准套件 Safety Gym（3 种机器人 × 3 类任务 × 3 级难度共 27 个环境，其中 18 个带约束 SG18，每回合随机化布局），并对比 PPO/TRPO 及其 Lagrangian 变体与 CPO，揭示 CPO 在复杂环境中因近似误差难以满足约束、而 Lagrangian 方法在四足机器人 Doggo 上几乎丧失任务回报（J_r 仅 0.0–0.054）的关键瓶颈。"
 related:
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_noarxiv_065_benchmarking-safe-exploration-in-deep-re.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+original: ../../sources/papers/lc_awesome_sim2real_noarxiv_065_benchmarking-safe-exploration-in-deep-re.md
 ---
 
 # Benchmarking Safe Exploration in Deep Reinforcement Learning
@@ -113,6 +114,15 @@ flowchart LR
 
 - **对比早期安全网格世界（AI Safety Gridworlds, Leike et al. 2017）**：网格世界仅包含 1 个离散安全探索环境且无物理连续动力学；Safety Gym 提供 18 个高维连续控制约束任务及随机布局。
 - **对比无经验回放 / 有模型安全方法（§6）**：作者指出，像 PPO/TRPO-Lagrangian 这类无回放缓冲区的无模型在线策略（On-policy）方法存在结构性缺陷——**必须不断重复亲身撞向危险才能记住边界**，因此训练期代价率 $\rho_c$ 居高不下；未来突破需依靠带记忆/回放机制或基于世界模型（Model-based）的预测安全方法。同分组对照见 [AwesomeSim2Real 技术地图](../overview/lc-awesome-sim2real-technology-map.md)。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 常见误区或局限
 

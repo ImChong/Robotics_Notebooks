@@ -1,5 +1,4 @@
 ---
-
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, openai]
 status: complete
@@ -17,6 +16,7 @@ sources:
   - ../../sources/papers/bfm_awesome_rnd_iclr_2019.md
   - ../../sources/papers/bfm_awesome_41_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
+original: ../../sources/papers/bfm_awesome_rnd_iclr_2019.md
 ---
 
 # Exploration by Random Network Distillation
@@ -90,7 +90,12 @@ flowchart TD
 - 边界同样清晰：内在预训练**不替代任务奖励**，下游仍需任务或示范对齐才能收敛到有用行为。
 - 本页只保留 survey 坐标与交叉引用，方法背景挂在通用的 [reinforcement-learning](../methods/reinforcement-learning.md) 方法页，机制与实验以 ICLR 2019 原文为准。
 
-## 常见误区
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 1. Intrinsic 预训练不替代任务奖励；它提供 **探索覆盖**，下游仍需任务或示范对齐。
 
@@ -99,7 +104,22 @@ flowchart TD
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 与其他页面的关系
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as run_atari.py
+    participant V as vec_env.py (Atari 环境并行)
+    participant P as ppo_agent.py + cnn_policy_param_matched.py
+    U->>V: 启动 MontezumaRevenge 等多环境采样进程
+    V->>P: 传递灰度图像序列至固定随机目标网络与可训预测网络
+    P->>P: 计算预测误差作为非 episodic 内在探索奖励并与外在奖励双头分离拟合
+    P-->>U: 执行 PPO 更新提升稀疏奖励房间探索覆盖率
+```
+上述时序依据 `openai/random-network-distillation` 官方仓库 `run_atari.py`、`ppo_agent.py`、`policies/cnn_policy_param_matched.py` 与 `vec_env.py`。
+
+## 关联页面
 
 - 技术地图：[bfm-41-papers-technology-map.md](../overview/bfm-41-papers-technology-map.md)
 - BFM 概念：[behavior-foundation-model.md](../concepts/behavior-foundation-model.md)

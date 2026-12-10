@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, google-deepmind, alphazero, deep-rl, self-play, mcts]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
 project_id: alphazero
 arxiv: "1712.01815"
 doi: "10.1126/science.aar6404"
@@ -16,11 +16,16 @@ sources:
   - ../../sources/papers/alphazero-science-2018.md
   - ../../sources/sites/alphazero-deepmind.md
 summary: "AlphaZero（Science 2018）把 AlphaGo Zero 风格的自我对弈、策略/价值网络与 MCTS 推广到国际象棋、将棋和围棋。"
+original: ../../sources/papers/alphazero-science-2018.md
 ---
 
 # AlphaZero：跨棋类的自我对弈强化学习
 
 **一句话定义：** AlphaZero 是用同一套策略/价值网络与 MCTS、自我对弈闭环，在多种棋类中从规则而非人类棋谱学习的系统。
+
+## 一句话定义
+
+**AlphaZero：跨棋类的自我对弈强化学习**：AlphaZero（Science 2018）把 AlphaGo Zero 风格的自我对弈、策略/价值网络与 MCTS 推广到国际象棋、将棋和围棋。
 
 ## 英文缩写速查
 
@@ -71,6 +76,14 @@ flowchart LR
 3. 棋类间迁移的是算法框架，不是一个训练好的策略直接迁移到所有棋类。
 4. 结果必须连同基线版本、硬件和推理时间预算一起阅读。
 5. 对机器人而言可借鉴的是“策略—规划—数据生成”闭环，不是直接搬用棋类网络或胜率结论。
+
+## 核心机制
+
+AlphaZero（Science 2018）把 AlphaGo Zero 风格的自我对弈、策略/价值网络与 MCTS 推广到国际象棋、将棋和围棋。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践与开源状态
 

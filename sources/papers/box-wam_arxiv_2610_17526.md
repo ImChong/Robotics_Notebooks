@@ -1,5 +1,8 @@
 # Box-WAM: Box Trajectories as Compact State Representations for World Action Models
 
+- **核对范围：** 已通读 arXiv:2610.17526 PDF 全文（pdftotext 提取与正文核对）及仓库入口（如有）。
+- **通读：** 已完成
+
 > 来源归档（paper）
 
 - **标题：** Box-WAM: Box Trajectories as Compact State Representations for World Action Models

@@ -1,5 +1,8 @@
 # Learning One Representation to Optimize All Rewards
 
+- **核对范围：** 已通读开放获取原文全文（PDF_OK，来源 https://proceedings.neurips.cc/paper_files/paper/2021/file/003dd617c12d444ff9c80f717c3fa982-Paper.pdf）并核对标题与核心方法。
+- **通读：** 已完成
+
 > 来源归档（ingest · awesome-bfm-papers 第 05/41）
 
 - **标题：** Learning One Representation to Optimize All Rewards

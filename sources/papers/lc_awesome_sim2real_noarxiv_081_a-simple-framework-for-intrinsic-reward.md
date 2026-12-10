@@ -1,5 +1,8 @@
 # A simple framework for intrinsic reward-shaping for rl using llm feedback
 
+- **核对范围：** 已通读开放获取原文全文（PDF_OK，来源 https://alexzhang13.github.io/assets/pdfs/Reward_Shaping_LLM.pdf）并核对标题与核心方法。
+- **通读：** 已完成
+
 > 来源归档（LongchaoDa AwesomeSim2Real 策展索引级）
 
 - **列表：** [AwesomeSim2Real](https://github.com/LongchaoDa/AwesomeSim2Real)

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "The World Wide Web Conference (WWW)"
 summary: "WWW 2019 论文（arXiv:1905.05217v1），针对传统开源交通仿真器 SUMO 缺乏多线程且 Python 通信走 socket 导致难以扩展至城市级路网的痛点，提出基于链表+分段结构、路口预计算交叉点、弹道积分跟驰与 pybind11 原生接口的多线程微观交通仿真环境 CityFlow，在 30×30 路网上实现比 SUMO 快约 25 倍（72 步/秒）且平均通行时长误差不超过 1.06%。"
 related:
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_noarxiv_128_cityflow-a-multi-agent-reinforcement-lea.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+original: ../../sources/papers/lc_awesome_sim2real_noarxiv_128_cityflow-a-multi-agent-reinforcement-lea.md
 ---
 
 # CityFlow
@@ -93,6 +94,11 @@ flowchart LR
 - **对比 SUMO（Lopez et al. 2018）**：SUMO 功能全面且被交通领域广泛认可，但单线程瓶颈与 Python socket 交互开销使其难以支撑千路口级别深度 MARL 训练；CityFlow 在车辆通行统计与 SUMO 差异 $\le 1.06\%$ 的前提下，将城市级仿真吞吐量拉升至 25 倍以上。
 - **对比宏观/高度简化交通仿真器**：相比忽略单车跟驰与车道级变道逻辑的简化环境，CityFlow 保留了微观车辆动力学、碰撞安全约束与交叉口礼让逻辑，更贴近真实城市交通流。同分组横向对照见 [技术地图](../overview/lc-awesome-sim2real-technology-map.md)。
 
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
 ## 常见误区或局限
 
 1. **WWW '19 论文发布时的功能范围尚处于早期扩展期**：论文撰写时 Python 控制接口主要支持信号灯相位切换与在线加车，而车辆级行为控制、可变车道/限行策略以及利用真实观测数据自动标定仿真参数（Sim2Real 参数校准）均列为未来规划功能。
@@ -106,6 +112,20 @@ flowchart LR
 - 在大规模多智能体交通信号控制（MARL）或城市出行调度研究中，用 `CityFlow` 替代 `SUMO` 可直接消除 Python socket 通信与单线程仿真的采样瓶颈。
 - 工程实现高并发微观仿真器时，将车道检索切分为分段（Segment）以及预计算路口 `lanelink` 冲突点（`Cross`），是把动态碰撞检测从全量遍历降为局部常数/$O(N_{\text{crosspoints}})$ 复杂度的关键数据结构技巧。
 - 当仿真步长较大（如 $1\text{ s}$）时，应优先采用**弹道位置更新**而非欧拉积分，以减轻离散步长带来的车辆动力学失真；开源项目位于 `github.com/cityflow-project/CityFlow/`。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant P as Python RL Agent
+    participant B as src/cityflow.cpp (Engine 绑定)
+    participant E as src/engine/engine.cpp (threadController)
+    P->>B: 调用 get_lane_vehicles 与 set_traffic_light_phase 下发信号控制动作
+    B->>E: 通过线程池并发推进全城路网车辆跟驰/换道物理更新 nextStep()
+    E-->>P: 低延迟回传下一时刻路口观测、通行延误与队列长度
+```
+上述时序依据 `cityflow-project/CityFlow` 官方仓库 `src/cityflow.cpp` 与 `src/engine/engine.cpp`。
 
 ## 关联页面
 

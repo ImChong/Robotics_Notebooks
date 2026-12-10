@@ -2,13 +2,14 @@
 type: concept
 tags: [deep-rl, dqn, alphago, history, discrete-actions]
 status: complete
-updated: 2026-11-15
+updated: 2026-12-10
 summary: "DQN 与 AlphaGo 等里程碑证明了端到端深度强化学习在高维观测下的普适性，是后来「能否把同类范式搬到真实机器人」讨论的共同起点。"
 related:
   - ../methods/reinforcement-learning.md
   - ../methods/qt-opt.md
 sources:
   - ../../sources/blogs/ted_xiao_embodied_three_eras_primary_refs.md
+original: ../../sources/blogs/ted_xiao_embodied_three_eras_primary_refs.md
 ---
 
 # 深度强化学习游戏里程碑（DQN / AlphaGo）
@@ -44,6 +45,20 @@ flowchart LR
     Gap --> Next["推动具身控制后续演进: QT-Opt / Robotics Transformer + 物理仿真与系统栈"]
 ```
 
+## 核心机制
+
+DQN 与 AlphaGo 等里程碑证明了端到端深度强化学习在高维观测下的普适性，是后来「能否把同类范式搬到真实机器人」讨论的共同起点。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
+
 ## 关联页面
 
 - [Reinforcement Learning](../methods/reinforcement-learning.md)
@@ -53,3 +68,8 @@ flowchart LR
 ## 参考来源
 
 - [ted_xiao_embodied_three_eras_primary_refs.md](../../sources/blogs/ted_xiao_embodied_three_eras_primary_refs.md)
+
+## 推荐继续阅读
+
+- [reinforcement-learning](../methods/reinforcement-learning.md)
+- [qt-opt](../methods/qt-opt.md)

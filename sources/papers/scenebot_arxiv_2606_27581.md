@@ -1,4 +1,7 @@
 # SceneBot: Contact-Prompted General Humanoid Whole Body Tracking with Scene-Interaction
+- **核对范围：** 已通读 arXiv:2606.27581 对应 PDF 全文（pdftotext 提取与正文核对）。
+- **通读：** 已完成
+
 
 > 来源归档（ingest）
 

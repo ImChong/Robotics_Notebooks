@@ -1,13 +1,12 @@
 ---
 type: entity
 status: complete
-updated: 2026-11-30
+updated: 2026-12-10
 project_id: bapl-boundary-aware-policy-learning
 arxiv: "2611.32238"
 project: https://kaipengfang.github.io/bapl-agentic-manip/
 tags: [paper, vla, manipulation, agentic, robotwin, robodojo, uestc, shanghai-ai-lab, tongji, shanghai-innovation-institute]
-original:
-  - ../../sources/papers/bapl_arxiv_2611_32238.md
+original: ../../sources/papers/bapl_arxiv_2611_32238.md
 sources:
   - ../../sources/papers/bapl_arxiv_2611_32238.md
   - ../../sources/sites/bapl-agentic-manip.md
@@ -82,6 +81,10 @@ flowchart TD
 | 策略/协议消融（Fig. 6） | C2R 72.0% 基线，换策略 93.0%，仅换协议 86.0%，两项合用 98.4% | 每项配置各自探索；并非同一冻结记忆上的孤立干预 |
 | 扩边前后（Table S8） | RoboTwin easy 96.4%→97.2%、hard 93.6%→94.2%；每回合 API 成本/执行时间跨设置平均降 41.3%/37.5% | easy 是同随机化配置未见种子，hard 额外更换纹理、干扰物及灯光；不含训练与采集开销 |
 | 真机（App. E.2） | 双臂灵巧手用 40 条接触演示微调，公开展示一个把梨与橙放入碗的完整回合 | 与干净训练场景相比用了不同桌布与干扰物；无成组定量真机试验，不是成功率 |
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

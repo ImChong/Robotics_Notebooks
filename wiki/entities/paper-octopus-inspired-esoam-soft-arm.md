@@ -11,7 +11,7 @@ tags:
   - buaa
   - science-robotics
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 doi: "10.1126/scirobotics.adh7852"
 venue: "Science Robotics 2023"
 related:
@@ -24,6 +24,7 @@ sources:
   - ../../sources/blogs/wechat_shenlan_scirobotics_china_top3_2026-07-02.md
   - ../../sources/papers/octopus_inspired_esoam_scirobotics_2023.md
 summary: "Science Robotics 2023：E-SOAM 仿章鱼弯曲-伸长协同传播软手臂，液态金属柔性传感嵌于臂尖，7× 最大伸长、1.5× 臂长抓取范围，可穿戴触觉手套闭环遥操，空气与水下双场景验证。通讯作者：文力（北航）。"
+original: ../../sources/papers/octopus_inspired_esoam_scirobotics_2023.md
 ---
 
 # E-SOAM：仿章鱼可传感软臂的环境交互

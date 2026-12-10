@@ -2,13 +2,12 @@
 type: entity
 tags: [paper, sjtu, shanghai-innovation-institute, noematrix]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-10
 arxiv: "2612.00146"
 venue: arXiv
 project_id: arise
 project: https://seeple.github.io/arise/
-original:
-  - ../../sources/papers/arise_arxiv_2612_00146.md
+original: ../../sources/papers/arise_arxiv_2612_00146.md
 sources:
   - ../../sources/papers/arise_arxiv_2612_00146.md
   - ../../sources/sites/arise.md
@@ -54,6 +53,10 @@ flowchart LR
   M4["微调策略或训练冻结基座之上的残差"]
   M0 --> M1 --> M2 --> M3 --> M4
 ```
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

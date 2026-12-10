@@ -2,7 +2,7 @@
 type: method
 tags: [optimization, newton, newton-raphson, root-finding, inverse-kinematics, second-order, numerical-methods, trajectory-optimization]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 summary: "牛顿–拉夫森法用一阶 Taylor 线性化迭代求根；标量式为 NR，向量式即 Jacobian 伪逆 IK；在优化语境等价于 Hessian 牛顿步。"
 related:
   - ./gauss-newton.md
@@ -19,11 +19,16 @@ sources:
   - ../../sources/papers/modern_robotics_textbook.md
   - ../../sources/papers/second_order_optimizers.md
   - ../../sources/courses/numerical_optimization_foundations_robotics.md
+original: ../../sources/papers/modern_robotics_textbook.md
 ---
 
 # Newton's Method / Newton–Raphson（牛顿–拉夫森法）
 
 **牛顿–拉夫森法（Newton–Raphson method）**：对可微 $g(\theta)=0$，在当前点用 **一阶 Taylor 展开** 线性化并解修正量；标量式为经典 NR 迭代，向量式即 **Jacobian 伪逆** 数值 [逆运动学](../formalizations/inverse-kinematics.md)。在优化里令 $g=\nabla f$，同一思想给出 **Hessian 牛顿步** $p=-(\nabla^2 f)^{-1}\nabla f$。
+
+## 一句话定义
+
+**Newton's Method / Newton–Raphson**：牛顿–拉夫森法用一阶 Taylor 线性化迭代求根；标量式为 NR，向量式即 Jacobian 伪逆 IK；在优化语境等价于 Hessian 牛顿步。
 
 ## 英文缩写速查
 
@@ -108,6 +113,10 @@ flowchart LR
 **读法：** 第一步把初值沿 screw 轴大幅拉向目标（故 $v_{xb}>0$ 尽管目标在 $-\hat x_b$ 侧）；**三步** 即满足容差。多解时收敛到离 $\theta_0$ 最近 basin 内的根；初值落在「平台区」可能不收敛（教材 Figure 6.7 说明）。
 
 **标量玩具例（求 $\sqrt{2}$）：** 解 $g(x)=x^2-2=0$，$g'(x)=2x$，NR 为 $x_{k+1}=x_k-(x_k^2-2)/(2x_k)=\tfrac12(x_k+2/x_k)$。$x_0=1$ 时 $x_1=1.5$，$x_2\approx1.4167$，二次收敛至 $\sqrt{2}$——与 Raphson 原典代数求根精神一致。
+
+## 核心机制
+
+牛顿–拉夫森法用一阶 Taylor 线性化迭代求根；标量式为 NR，向量式即 Jacobian 伪逆 IK；在优化语境等价于 Hessian 牛顿步。
 
 ## 工程实践
 

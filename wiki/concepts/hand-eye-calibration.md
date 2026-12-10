@@ -2,7 +2,7 @@
 type: concept
 tags: [calibration, perception, manipulation, computer-vision, robotics]
 status: complete
-updated: 2026-09-27
+updated: 2026-12-10
 related:
   - ../formalizations/3d-coordinate-transforms-vision-robotics.md
   - ../formalizations/homogeneous-coordinates-transform.md
@@ -15,9 +15,11 @@ related:
   - ../queries/robot-perception-stack-selection-loop.md
   - ../queries/contact-wrench-closed-loop.md
 sources:
+  - ../../sources/sites/realsense-d405-product.md
   - ../../sources/sites/opencv-calib3d-hand-eye.md
   - ../../sources/papers/tsai_lenz_hand_eye_calibration_1989.md
 summary: "手眼标定求相机与机器人末端（或基座）固定外参；OpenCV calibrateHandEye / calibrateRobotWorldHandEye 实现多算法，Tsai–Lenz 为经典闭式解。"
+original: ../../sources/sites/realsense-d405-product.md
 ---
 
 # 手眼标定（Hand-Eye Calibration）

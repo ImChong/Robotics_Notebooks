@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, wuji, shanghaitech, tsinghua, hku, zju, egocentric, hand-pose, perception, manipulation, embodied-ai, camera-trajectory]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2609.04958"
 code: https://github.com/wuji-technology/wuji-ego-mint
 venue: "arXiv 2026 (under review)"
@@ -22,6 +22,7 @@ sources:
   - ../../sources/papers/mint_arxiv_2609_04958.md
   - ../../sources/sites/mint-project-page.md
   - ../../sources/repos/wuji-ego-mint.md
+original: ../../sources/papers/mint_arxiv_2609_04958.md
 ---
 
 # MINT — World-Space Camera and Hand Motion Estimation

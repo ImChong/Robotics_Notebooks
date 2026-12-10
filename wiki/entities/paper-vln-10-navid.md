@@ -1,9 +1,8 @@
 ---
-
 type: entity
 tags: [paper, vln, vln-survey, navigation, embodied-ai, pku]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2402.15852"
 summary: "将导航历史建模为视频流输入 Vicuna-7B VLM，仅依赖 RGB 视频流输出前进/转向等底层动作。"
 related:
@@ -14,6 +13,7 @@ sources:
   - ../../sources/papers/vln_survey_10_navid.md
   - ../../sources/blogs/wechat_shenlan_vln_10_papers_survey.md
   - ../../sources/papers/vln_10_papers_catalog.md
+original: ../../sources/papers/vln_survey_10_navid.md
 ---
 
 # NaVid
@@ -94,7 +94,12 @@ flowchart TD
 - 证据覆盖仿真与 Turtlebot4 真机，说明纯 RGB 输入在该设定下可行；代价是能力与算力负担都转移到了 VLM 侧。
 - 使用边界：本页为清单索引（RSS 2024，VLN 地图 [02 算法框架](../overview/vln-category-02-algorithm-frameworks.md) #10/10），量化指标以原文为准；benchmark 提升不等于真机部署。
 
-## 常见误区
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 1. VLN benchmark 提升不等于真机部署；连续环境 (VLN-CE) 与离散图设定不可直接混比。
 
@@ -103,7 +108,7 @@ flowchart TD
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 与其他页面的关系
+## 关联页面
 
 - 技术地图：[vln-10-papers-technology-map.md](../overview/vln-10-papers-technology-map.md)
 - 分类 hub：[vln-category-02-algorithm-frameworks.md](../overview/vln-category-02-algorithm-frameworks.md)

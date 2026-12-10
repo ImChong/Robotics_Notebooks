@@ -15,7 +15,7 @@ tags:
   - oxford
   - harvard
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2604.11386"
 related:
   - ../entities/robotwin.md
@@ -28,8 +28,7 @@ related:
   - ../entities/paper-sa-2606-02577-robodream-compositional-world-models-for-scalabl.md
 sources:
   - ../../sources/papers/comsim_arxiv_2604_11386.md
-original:
-  - ../../sources/papers/comsim_arxiv_2604_11386.md
+original: ../../sources/papers/comsim_arxiv_2604_11386.md
 summary: "ComSim（arXiv:2604.11386）：用 20 条真机演示对齐的 RoboTwin 回放训练「仿真视频转真实风格」神经模拟器，把批量仿真轨迹转成伪真实数据，与 10 条真机数据联合训练 Diffusion Policy；实验限于桌面双臂与单一策略。"
 ---
 
@@ -77,6 +76,10 @@ flowchart TD
 - **神经模拟器（§3.3、附录 8.1）：** 正文称 DiT 同时受 Control Dynamics（动作）与 Visual Dynamics（仿真观测）条件，在采样时组合两路分数（图 2 右）。附录给出的实现是 Stable Diffusion 1.5 微调加 FRESCO 推理，固定一条风格转换文本指令。
 - **大规模生成（§3.4）：** 在 RoboTwin 中定义动作原语（抓、推、对齐、叠放等），由 GPT-5 合成可执行代码并施加组合约束，覆盖不同物体与初始化。
 - **联合训练（算法 1）：** D_combined = α·D_real + (1−α)·P_pseudo，其中 α 为超参数，论文未给出具体取值。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

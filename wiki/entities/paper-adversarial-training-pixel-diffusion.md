@@ -3,7 +3,7 @@ type: entity
 project_id: adversarial-pixel-diffusion-posttraining
 tags: [paper, generative-model, diffusion, pixel-diffusion, gan, ucsd, adobe]
 status: complete
-updated: 2026-10-10
+updated: 2026-12-10
 arxiv: "2609.38170"
 venue: "arXiv 2026 (cs.CV)"
 related:
@@ -14,6 +14,7 @@ related:
 sources:
   - ../../sources/papers/adversarial_training_pixel_diffusion_arxiv_2609_38170.md
 summary: "UCSD、Adobe Research 与 UC Merced 的工作：保留扩散/Flow Matching 目标，在预测干净图像上以时间步门控加入 hinge GAN loss；DeCo 和 PixelGen 的联合质量提升伴随高频频谱恢复，而两种 latent 配置未见同类收益。"
+original: ../../sources/papers/adversarial_training_pixel_diffusion_arxiv_2609_38170.md
 ---
 
 # 像素扩散的对抗训练（Adversarial Training for Pixel Diffusion）
@@ -91,6 +92,10 @@ flowchart TB
 | 普通无 GAN SFT | 相同训练数据与步数，不用判别器 | 控制额外优化步数，GAN 仍有额外改善 |
 
 这组结果与「输出空间直接可达性」假设一致：像素模型的生成器预测、判别器输入和最终图像均处于 RGB；latent 模型的梯度要经冻结解码器才能影响像素细节。论文只测试特定 backbone、判别器与超参组合，不能据此推断所有 latent 生成模型都无法从 GAN 后训练受益。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

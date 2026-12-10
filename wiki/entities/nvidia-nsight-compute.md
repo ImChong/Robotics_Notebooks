@@ -8,8 +8,7 @@ status: complete
 project_id: nvidia-nsight-compute
 project: https://docs.nvidia.com/nsight-compute/index.html
 summary: "Nsight Compute 用硬件计数器和分析报告定位 CUDA kernel 的算力、访存与调度瓶颈；采集可能触发重放和改变缓存状态，不应把报告耗时当成机器人的闭环时延。"
-original:
-  - ../../sources/sites/nvidia-nsight-compute-docs.md
+original: ../../sources/sites/nvidia-nsight-compute-docs.md
 sources:
   - ../../sources/sites/nvidia-nsight-compute-docs.md
 related:
@@ -58,6 +57,10 @@ flowchart LR
 ```
 
 源码运行时序图不适用：官方文档给出可使用的 CLI/GUI 和扩展接口，但本次未核实可读的完整 profiler 实现。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

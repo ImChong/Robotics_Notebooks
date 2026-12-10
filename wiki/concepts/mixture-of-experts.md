@@ -2,7 +2,7 @@
 type: concept
 tags: [moe, mixture-of-experts, architecture, vla, scaling]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 summary: "混合专家用门控网络为每个样本稀疏选择若干专家子网，使参数容量与逐步算力解耦；机器人里它是多技能/跨本体动作专家，而不是低层力矩环的默认结构。"
 related:
   - ./mlp.md
@@ -13,6 +13,7 @@ related:
 sources:
   - ../../sources/papers/shazeer_moe_arxiv_1701_06538.md
   - ../../sources/papers/ai_architecture_foundations.md
+original: ../../sources/papers/ai_architecture_foundations.md
 ---
 
 # MoE（Mixture-of-Experts，混合专家）

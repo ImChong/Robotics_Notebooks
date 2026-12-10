@@ -9,9 +9,8 @@ tags:
   - object-goal-navigation
   - ucla
 status: complete
-original:
-  - ../../sources/papers/cpnav_arxiv_2611_10366.md
-updated: 2026-11-10
+original: ../../sources/papers/cpnav_arxiv_2611_10366.md
+updated: 2026-12-10
 arxiv: "2611.10366"
 code: https://github.com/practice-lab-ucla/CPnav
 related:
@@ -130,6 +129,22 @@ flowchart TD
 2. 校准层模型无关，但换 VLM（GPT-4o-mini 降到 71.3）或换相机配置需重跑 500 个 episode 的校准。
 3. 保证对象是「oracle 动作不被剪」，不等于「一定到达目标」。
 4. 真机仅 24 个 episode 且校准来自仿真，可交换性在硬件上基本未检验。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant R as CPnav/runner.py (Runner)
+    participant V as VoxelMap + ObjectNavEnv
+    participant G as ActionProposer + GPTAgent (共形预测)
+    participant T as ExplorationTree (online_exploration_tree.py)
+    R->>V: 初始化三维体素占据图与 Habitat/ObjectNavEnv 仿真回合
+    V->>G: 在不确定路口构造候选航点并由 GPTAgent 以共形校准筛选可靠置信子集
+    G->>T: 按校准风险上界扩展或回溯探索树节点
+    T-->>R: 选择最优无死锁探索分支驱动智能体抵达目标类别物体
+```
+上述时序依据 `practice-lab-ucla/CPnav` 官方仓库 `CPnav/runner.py` 与 `online_exploration_tree.py`。
 
 ## 工程实践
 

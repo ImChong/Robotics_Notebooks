@@ -14,6 +14,7 @@ sources:
   - ../../sources/courses/shenlan_humanoid_system_theory_practice.md
   - ../../sources/repos/navigation2.md
 summary: "动态障碍物剔除与二维导航地图制作：区分持久结构与行人/运动体，保持 static costmap 干净，避免 A* 被幽灵障碍永久挡死；课程 4.1 节。"
+original: ../../sources/courses/shenlan_humanoid_system_theory_practice.md
 ---
 
 # 动态障碍物滤波（导航地图制作）

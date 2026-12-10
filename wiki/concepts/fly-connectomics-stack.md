@@ -18,11 +18,16 @@ sources:
   - ../../sources/repos/neuroglancer.md
   - ../../sources/repos/dvid.md
 summary: "果蝇连接组研究的标准工具栈：DVID 管体数据版本 → Neuroglancer 浏览 → neuPrint 查连接 → FlyWire/MaleCNS 数据集 → FlyBrainLab 做可执行回路仿真。"
+original: ../../sources/sites/male-cns-connectome.md
 ---
 
 # 果蝇连接组工具栈（Fly Connectomics Stack）
 
 **果蝇连接组工具栈** 指围绕 *Drosophila* 突触分辨率连接组（以 **FlyWire 雌性全脑** 与 **Male CNS 雄性全 CNS** 为代表）形成的 **数据—存储—查询—可视化—仿真** 分层生态。对具身智能与生物启发控制研究者，它提供了 **可验证的完整神经布线 ground truth**，可作为 **结构约束下的回路建模、行为假说检验与跨性别比较** 的参考基础设施。
+
+## 一句话定义
+
+**果蝇连接组工具栈**：果蝇连接组研究的标准工具栈：DVID 管体数据版本 → Neuroglancer 浏览 → neuPrint 查连接 → FlyWire/MaleCNS 数据集 → FlyBrainLab 做可执行回路仿真。
 
 ## 英文缩写速查
 

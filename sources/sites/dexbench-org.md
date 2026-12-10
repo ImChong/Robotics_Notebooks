@@ -12,6 +12,9 @@
 - **配套产品：** 同机构 [All Hands Up](./allhandsup-org.md)（硬件档案）；[RLDX-1](../repos/rldx-1.md)（灵巧操作 VLA）
 - **代码：** 截至入库日 **无独立 GitHub 仓**。`RLWRLD/DexBench`、`RLWRLD/dexbench` 均 404；`RLWRLD` 组织公开仓仅 `RLDX-1`、`openarm_description`、`ethercat_driver_ros2`。NVIDIA [Isaac Lab-Arena](https://github.com/isaac-sim/IsaacLab-Arena) README 将 **NVIDIA DexBench** 列在 “coming soon” 清单（与 NIST Board 1、GR00T Industrial、RoboLab 并列）
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://dexbench.org/en/，HTTP 200 可读文本 9218 字符）。
+- **通读：** 已完成
+
 ## 一句话摘要
 
 RLWRLD 与 NVIDIA 发布的 **工业灵巧操作任务规范**：用 **物体状态复杂度（OSC）六轴** 诊断「为什么难」，用 **五种 Dexterity Regime** 规定「用什么能力吸收失败」，并给出 **18 项原子任务 / 55 个评测用例**、可采购实物清单与状态转移成功判据。它先是一份 **开放行业规格**，不是一份已开源、可一键跑的仿真排行榜。

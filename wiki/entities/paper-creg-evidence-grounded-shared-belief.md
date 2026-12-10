@@ -7,12 +7,11 @@ tags:
   - connected-robotics
   - tohoku
 status: complete
-updated: 2026-11-11
+updated: 2026-12-10
 project_id: creg-evidence-grounded-shared-belief
 arxiv: "2611.11842"
 code: https://github.com/RanulfoBezerra/Evidence-Graph-Toolkit
-original:
-  - ../../sources/papers/creg-evidence-grounded-shared-belief_arxiv_2611_11842.md
+original: ../../sources/papers/creg-evidence-grounded-shared-belief_arxiv_2611_11842.md
 related:
   - ../concepts/sensor-fusion.md
   - ../concepts/bayesian-belief-analysis.md
@@ -106,6 +105,10 @@ flowchart LR
 2. 关系内容有用（关系关联 regime 严格准确率 +0.153，Holm p = 0.0001），但图序列化本身无一致优势（Table III、Sec. V-B）。
 3. 信念准确率沿证据序列强烈非单调，第 3 个前缀图族条件只有 0.20–0.25（Sec. V-C）。
 4. 局限：全合成、二值状态、单目标实体，只测 1.5B–12B 四个开源模型且完整矩阵只在 Qwen-7B，无真机或仿真机器人实验，语义审计仅 1 位专家。
+
+## 源码运行时序图
+
+**不适用**：论文列出的仓库 `RanulfoBezerra/Evidence-Graph-Toolkit` 截至本次核查访问返回 Repository not found，尚无可公开拉取的源码实现。
 
 ## 工程实践
 

@@ -2,7 +2,7 @@
 type: concept
 tags: [software-engineering, specification-driven-development, coding-agents, requirements-engineering]
 status: complete
-updated: 2026-10-13
+updated: 2026-12-10
 related:
   - ./test-driven-development.md
   - ./behavior-and-acceptance-driven-development.md
@@ -12,11 +12,16 @@ sources:
   - ../../sources/papers/spec-driven-development-arxiv-2602-00180.md
   - ../../sources/repos/github-spec-kit.md
 summary: "规格驱动开发（SDD）把可维护的需求与验收规格置于实现之前或实现过程中，持续追踪规格、计划、任务、代码和验证；它是外层需求治理方式，可与 TDD / BDD 组合。"
+original: ../../sources/papers/spec-driven-development-arxiv-2602-00180.md
 ---
 
 # 规格驱动开发（SDD）
 
 **规格驱动开发（Specification-Driven Development, SDD）** 是将可审阅、可追溯的规格作为需求理解与实现之间的持久契约，并用规格引导计划、代码生成/修改和验证的开发方法；在 AI 编码场景下，它特别用于让 agent 在跨会话和多步执行中保留任务意图与验收边界。
+
+## 一句话定义
+
+**规格驱动开发**：规格驱动开发（SDD）把可维护的需求与验收规格置于实现之前或实现过程中，持续追踪规格、计划、任务、代码和验证；它是外层需求治理方式，可与 TDD / BDD 组合。
 
 ## 英文缩写速查
 
@@ -27,6 +32,11 @@ summary: "规格驱动开发（SDD）把可维护的需求与验收规格置于�
 | FR | Functional Requirement | 系统需提供的行为或能力 |
 | NFR | Non-Functional Requirement | 性能、安全、可用性等质量约束 |
 | CLI | Command-Line Interface | Spec Kit 等工具常用的命令行入口 |
+
+## 为什么重要
+
+- 为规格驱动开发研究与工程实践提供明确的方法基线、系统边界与可复现参考。
+- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
 
 ## 核心想法：规格成为可追溯的工作对象
 
@@ -75,6 +85,10 @@ flowchart LR
 | 来源链接 | 每条需求为何存在、由谁确认、对应哪项测试或证据 |
 
 例如机器人任务不能只写“G1 能推椅子”：还需约束目标区域、碰撞/接触边界、允许的底盘与手臂动作、完成判据、失败恢复和仿真/真机的验证范围。
+
+## 核心机制
+
+规格驱动开发（SDD）把可维护的需求与验收规格置于实现之前或实现过程中，持续追踪规格、计划、任务、代码和验证；它是外层需求治理方式，可与 TDD / BDD 组合。
 
 ## 工程实践与局限
 

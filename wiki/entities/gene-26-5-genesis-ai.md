@@ -1,9 +1,8 @@
 ---
-
 type: entity
 status: complete
 tags: [foundation-model, manipulation, dexterous-hand, teleoperation, industry, genesis-ai]
-updated: 2026-09-15
+updated: 2026-12-10
 related:
   - ./genesis-sim.md
   - ./genesis-world-10.md
@@ -13,11 +12,16 @@ related:
 sources:
   - ../../sources/papers/genesis_gene_ecosystem.md
 summary: "GENE-26.5 是 Genesis AI（公司）公开的机器人操作基础模型品牌，与开源仿真项目 Genesis-Embodied-AI 名称相近但主体不同；当前公开信息以演示与媒体报道为主，尚无同名 arXiv 论文入库。"
+original: ../../sources/papers/genesis_gene_ecosystem.md
 ---
 
 # GENE-26.5（Genesis AI 操作基础模型）
 
 **GENE-26.5** 指 **Genesis AI**（全栈机器人公司，官网域名 genesis-ai.company）在 2026 年前后对外发布的 **机器人操作基础模型** 品牌，与开源物理仿真项目 **[Genesis (仿真器)](genesis-sim.md)**（Genesis-Embodied-AI）仅英文名称相近，**并非同一产品**。
+
+## 一句话定义
+
+**GENE-26.5**：GENE-26.5 是 Genesis AI（公司）公开的机器人操作基础模型品牌，与开源仿真项目 Genesis-Embodied-AI 名称相近但主体不同；当前公开信息以演示与媒体报道为主，尚无同名 arXiv 论文入库。
 
 ## 英文缩写速查
 
@@ -62,7 +66,20 @@ flowchart LR
 - [Solving a Rubik's cube](https://youtu.be/y5wB2w99xSc)
 - [Wire Harnessing](https://youtu.be/oSmzFHclhMs)
 
-## 常见误区
+## 核心机制
+
+GENE-26.5 是 Genesis AI（公司）公开的机器人操作基础模型品牌，与开源仿真项目 Genesis-Embodied-AI 名称相近但主体不同；当前公开信息以演示与媒体报道为主，尚无同名 arXiv 论文入库。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 - 将 **GENE-26.5** 与 **Genesis 仿真器** 当作同一团队或同一代码基线。
 - 在未核对作者单位的情况下，用「Genesis」一词在论文 Related Work 中一笔带过。

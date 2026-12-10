@@ -8,7 +8,7 @@ tags:
   - reward-modeling
   - airoa
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2608.21740"
 project: https://counteralign.airoa.io
 related:
@@ -83,6 +83,10 @@ flowchart LR
 3. **奖励**（式 3）：r = (1−w)·log D_adv + w·log D_rel，w 平衡两个判别器。
 4. **离线 RL**（第 3.3 节）：IQL 加 clipped double Q；critic 的数据额外加入「近正样本」指令重标注（相似度 ≥ θ_max），不做动作重标注，因为换动作后没有对应的下一观测来算自举目标；actor 只用专家数据，损失为 exp(β(Q−V)) 加权的 flow matching（式 6）。
 5. **交替训练**（补充 4 算法 4）：判别器、critic、actor 轮流更新 K 次。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

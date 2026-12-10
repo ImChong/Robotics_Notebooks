@@ -9,7 +9,7 @@ tags:
   - data-quality
   - co-training
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2606.12365"
 venue: "CoRL 2026（据 Berseth 阅读清单）"
 related:
@@ -24,8 +24,7 @@ related:
   - ../entities/paper-notebook-sim-and-real-co-training-a-simple-recipe-for-vis.md
 sources:
   - ../../sources/papers/ambient-diffusion-policy_arxiv_2606_12365.md
-original:
-  - ../../sources/papers/ambient-diffusion-policy_arxiv_2606_12365.md
+original: ../../sources/papers/ambient-diffusion-policy_arxiv_2606_12365.md
 summary: "Ambient Diffusion Policy（arXiv:2606.12365，MIT）：把次优或分布偏移的动作数据只用于扩散训练的高噪声（可选再加低噪声）区间，高质量数据全程使用，只改数据采样器；在迷宫、运动规划、推 T、积木分拣与 OXE 真机任务上优于过滤与共训练基线。"
 ---
 
@@ -81,6 +80,10 @@ flowchart TD
 ```
 
 **理论（§5）：** 仅对零均值平稳高斯证明：谱幂律加低频一致推出经噪声快速收缩（定理 1，且收缩界不依赖原始距离），谱幂律推出最优去噪器低噪声下的局部性（定理 2）。附录 A 的证明本次未逐行核验。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

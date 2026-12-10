@@ -1,5 +1,8 @@
 # Mixamo（Adobe 在线角色与动画库）
 
+- **核对范围：** 受付费墙、登录/验证码拦截、访问失效或缺乏开放全文限制，暂未获取可核验的一手全文；仅保留既有元信息与公开摘要线索。
+- **通读：** 未完成
+
 - **标题**: Mixamo
 - **类型**: commercial-web-service / character-animation
 - **官网**: https://www.mixamo.com

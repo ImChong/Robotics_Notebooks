@@ -13,8 +13,7 @@ related:
   - ./paper-omnicontact-humanoid-loco-manipulation.md
 sources:
   - ../../sources/sites/extendbfm-project.md
-original:
-  - ../../sources/sites/extendbfm-project.md
+original: ../../sources/sites/extendbfm-project.md
 summary: "ExtendBFM 用附着于身体与物体的点集统一训练目标，用参考位姿与接触标签指挥同一个冻结的人形全身控制器。"
 ---
 
@@ -73,10 +72,15 @@ flowchart LR
 
 ## 参考来源与发布状态
 
+- [extendbfm-project](../../sources/sites/extendbfm-project.md)
 - [作者项目页（含技术正文、消融与视频）](https://extendbfm.github.io/)
 - [项目网站快照](https://github.com/extendbfm/extendbfm.github.io/blob/ee65f99f0b9c39cfc6ceff9b8e7df484374acb69/index.html)：归档的是网站，不是训练或真机运行代码。
 - 作者：Kangning Yin、Weishuai Zeng、Xiang Zhuo、Qiang Zhang、Yang Li、Kailin Li、Dahua Lin、Ming Zhou、Weinan Zhang。机构：上海交通大学、香港中文大学、上海人工智能实验室、上海创智学院、中国科学技术大学。
 - 截至 2026-12-08，官网的 Paper、arXiv、Code 均为待发布，未核实到可运行源码、检查点或完整论文。流程图依据项目正文，不当作源码运行时序。
+
+## 源码运行时序图
+
+**不适用**：链接仓 `extendbfm/extendbfm.github.io` 截至本次核查为空仓库（0 文件），无公开可执行源码。
 
 ## 工程实践与局限
 

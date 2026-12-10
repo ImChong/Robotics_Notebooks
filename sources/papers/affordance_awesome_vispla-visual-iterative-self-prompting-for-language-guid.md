@@ -1,5 +1,8 @@
 # ViSPLA: Visual Iterative Self-Prompting for Language-Guided 3D Affordance Learning
 
+- **核对范围：** 受付费墙、登录/验证码拦截、访问失效或缺乏开放全文限制，暂未获取可核验的一手全文；仅保留既有元信息与公开摘要线索。
+- **通读：** 未完成
+
 > 来源归档（Awesome-Affordance-Learning 策展索引级）
 
 - **列表：** [Awesome-Affordance-Learning](https://github.com/hq-King/Awesome-Affordance-Learning)

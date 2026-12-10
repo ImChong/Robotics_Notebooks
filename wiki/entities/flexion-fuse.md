@@ -14,8 +14,7 @@ related:
   - ../tasks/humanoid-locomotion.md
 sources:
   - ../../sources/blogs/flexion_fuse_2026-12-03.md
-original:
-  - ../../sources/blogs/flexion_fuse_2026-12-03.md
+original: ../../sources/blogs/flexion_fuse_2026-12-03.md
 summary: "Flexion Unified Skill Engine（FUSE）是 Flexion 的仿真强化学习技能后训练管线，把场景变体、并行训练、真机评估和跨本体重训接到一起。官方对八项选定技能各做 100 次真机评估，单项至少 96%，合计约 98%，不能外推到所有任务。"
 ---
 
@@ -53,6 +52,10 @@ flowchart LR
   C --> G["替换本体并复用任务配置"]
   G --> D
 ```
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践：怎样解读数字
 

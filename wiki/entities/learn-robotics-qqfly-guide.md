@@ -15,8 +15,7 @@ related:
   - ../methods/model-predictive-control.md
   - ../entities/moveit2.md
   - ../../roadmap/motion-control.md
-original:
-  - ../../sources/courses/learn_robotics_qqfly_guide.md
+original: ../../sources/courses/learn_robotics_qqfly_guide.md
 sources:
   - ../../sources/courses/learn_robotics_qqfly_guide.md
 summary: "qqfly 开源中文机器人学自学指南：非科班读者从 Craig 工业臂入门到 Modern Robotics、3D 视觉与 C-Space 运动规划，配编程/ROS 实践清单；与本库人形运动控制路线 L−1–L3 互补。"
@@ -100,6 +99,10 @@ flowchart TB
 - 动力学对参数线性：$\tau=A(q,\dot q,\ddot q)\Theta$，激励轨迹须使矩阵满秩；作者在单轴直驱平台上把计算力矩误差从约 50% 辨识到 8% 以内，但大减速比（如 86 倍行星传动）下摩擦不建模则完全无法拟合——「摩擦力，入坑需谨慎」。
 - 位置属于欧式空间而姿态不属于，故用 ⊕ / ⊖ / ⊙ 的群语言统一插值：$A(u)=A_1\oplus u\odot((\ominus A_1)\oplus A_2)$，姿态空间中即 $R_1(R_1^{-1}R_2)^u$，与 Slerp 一致；Slerp 只是姿态空间的「直线」，过渡点角速度仍突变，需李群 Bezier。
 - 规划按构形空间（C-Space）进行；六轴按 6° 离散会得到 $60^6\approx4.7\times10^{10}$ 个格点，故需采样 / 优化 / 学习；约束用零空间 $\dot q=J^\dagger\dot x+(I-J^\dagger J)v$ 或显式构造约束流形。
+
+## 源码运行时序图
+
+**不适用**：关联仓 `qqfly/how-to-learn-robotics` 为 MkDocs 学习路线文档站点源码，不含算法运行代码。
 
 ## 工程实践
 

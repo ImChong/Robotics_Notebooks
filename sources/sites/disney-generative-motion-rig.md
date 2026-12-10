@@ -8,6 +8,9 @@
 - **DOI：** <https://doi.org/10.1145/3799818.3812088>
 - **venue：** SIGGRAPH Talks 2026
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://studios.disneyresearch.com/2026/07/16/a-generative-motion-rig-for-artist-driven-motion-authoring/，HTTP 200 可读文本 2529 字符）。
+- **通读：** 已完成
+
 ## 一句话说明
 
 Disney Research Studios 将 **Generative Motion Rig** 作为 **Blender 插件**，架在通用运动模型之上，支持艺术家用稀疏姿态、Neural Motion Curves、窗口长度与噪声采样进行 **generative keyframing**，并编辑/延长 MoCap。

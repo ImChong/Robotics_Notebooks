@@ -1,4 +1,7 @@
 # RoboReward: General-Purpose Vision-Language Reward Models for Robotics（arXiv:2601.00675）
+- **核对范围：** 已通读 arXiv:2601.00675 对应 PDF 全文（pdftotext 提取与正文核对）。
+- **通读：** 已完成
+
 
 > 来源归档（paper）
 

@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
-status: stub
-updated: 2026-10-11
+status: complete
+updated: 2026-12-10
 arxiv: "2601.09518"
 related:
   - ../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md
@@ -11,6 +11,7 @@ related:
 sources:
   - ../../sources/papers/humanoid_pnb_learning-whole-body-human-humanoid-interaction-f.md
 summary: "让人形机器人与人发生物理交互是关键前沿，但人-人形交互（HHoI）数据极度稀缺。借用海量人-人交互（HHI）数据是可扩展替代，但作者发现：标准重定向会破坏交互中最关键的「接触」。为此提出 PAIR（Physics-Aware Interaction Retargeting）——一个以接触为中心的两阶段管线，跨形态差异保住接触语义，生成物理一致的 HHoI 数据。但高质量数据又暴露第二个失败：常规模仿学习只照搬轨迹、缺乏交互理解。于是再提出 D-STAR（Decoupled Spatio-Temporal Action Reasoner）——一个分层策略，把「何时动」与「何处动」解耦：相位注意力（Phase Attention）管时间、多尺度空间模块管空间，二者由扩散头融合，产出同步的全身行为而非简单模仿。解耦让模型学到鲁棒的时间相位而不被空间噪声干扰，带来响应式、同步的协作。仿真中显著优于基线，构成「从 HHI 数据学复杂全身交互」的完整有效流水线。"
+original: ../../sources/papers/humanoid_pnb_learning-whole-body-human-humanoid-interaction-f.md
 ---
 
 # Learning Whole-Body Human-Humanoid Interaction from Human-Human Demonstrations
@@ -100,6 +101,16 @@ flowchart TD
 - 借 HHI 数据补 HHoI 数据是规模化捷径，但整条链路押在转换保真度上：重定向一旦失真，后面再好的策略结构也救不回来。
 - 适用边界与风险：本页只报告仿真中显著优于基线，未涉及真机，把结论外推到实机人-人形物理交互需谨慎。
 - 与本页提到的 SUGAR / EgoHumanoid「借人类数据」同源，也与 LessMimic、HumanX 的交互方向呼应；差别在于本页把接触保真当成第一性问题。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
 ## 关联页面
 

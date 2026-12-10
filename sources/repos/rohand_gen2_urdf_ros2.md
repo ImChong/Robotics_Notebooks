@@ -1,4 +1,7 @@
 # rohand_gen2_urdf_ros2
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://github.com/oymotion/rohand_gen2_urdf_ros2，484 字符）。
+- **通读：** 已完成
+
 
 > 来源归档（国内具身开源全景）
 

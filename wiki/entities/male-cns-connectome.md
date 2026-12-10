@@ -13,11 +13,16 @@ related:
 sources:
   - ../../sources/sites/male-cns-connectome.md
 summary: "首个完整 proofread 的雄性果蝇 CNS（脑+视叶+VNC）突触分辨率连接组 v1.0，CC-BY 开放，可与雌性 FlyWire 跨性别比较二态回路。"
+original: ../../sources/sites/male-cns-connectome.md
 ---
 
 # Male CNS Connectome
 
 **Male CNS Connectome** 是 HHMI Janelia **FlyEM Project Team** 发布的 **雄性果蝇中枢神经系统** 全连接组（**v1.0**，2026-06-08），覆盖 **中枢脑、视叶与腹神经索（VNC）** 并保留完整 **颈部连接**。这是首个 **雄性** 全 CNS 突触分辨率布线资源，与 [FlyWire](./flywire.md) 等雌性连接组共同支持 **跨性别回路比较**。
+
+## 一句话定义
+
+**Male CNS Connectome**：首个完整 proofread 的雄性果蝇 CNS（脑+视叶+VNC）突触分辨率连接组 v1.0，CC-BY 开放，可与雌性 FlyWire 跨性别比较二态回路。
 
 ## 英文缩写速查
 
@@ -76,6 +81,10 @@ flowchart LR
 | 雌雄比较 | [Dimorphism Explorer](https://male-cns.janelia.org/build/dimorphism_overview/) |
 | Python | `neuprint-python`，`dataset='male-cns:v1.0'` |
 | 原始下载 | Feather 连接表、`gs://flyem-male-cns/` 体数据 |
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

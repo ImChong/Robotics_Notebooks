@@ -6,8 +6,7 @@ tags: [dataset, noitom, mocap, egocentric, dexterous-manipulation, hand-pose, st
 status: complete
 updated: 2026-11-25
 summary: "794 段、约 11 小时的同步双鱼眼第一视角视频与光学动捕双手 3D 标注，提供逐组相机标定；研究许可、门控下载。"
-original:
-  - ../../sources/datasets/hiphi-hand.md
+original: ../../sources/datasets/hiphi-hand.md
 sources:
   - ../../sources/datasets/hiphi-hand.md
 related:
@@ -59,6 +58,10 @@ flowchart LR
 ```
 
 每组的片段号从头编号，跨组比较用 `(dataset_id, clip_id)`。`mediapipe21.csv` 每帧 42 行；`vicon25.csv` 每帧 50 行，另有 `xyzw` 全局取向。Vicon 的 `Hand`（1）和 MediaPipe 的 `WRIST`（0）对应同一 3D 点。手侧按佩戴者定义，不按画面左右定义。
+
+## 源码运行时序图
+
+**不适用**：本节点记录数据集本体规格、采集传感器配置、标注格式与使用许可，未伴随需独立编排的官方可运行策略/仿真源码实现（若含第三方引用工具链亦不冒充数据集本体源码）。
 
 ## 工程实践
 

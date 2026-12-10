@@ -1,5 +1,8 @@
 # Axler LADR4e Ch 5 — Eigenvalues, Eigenvectors, and Invariant Subspaces
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://linear.axler.net/LADR4e.pdf，HTTP 200 可读文本 771744 字符）。
+- **通读：** 已完成
+
 > 来源归档（一手教材节选）
 
 - **标题：** Linear Algebra Done Right, 4th Edition — Chapter 5

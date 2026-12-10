@@ -9,9 +9,7 @@ related:
   - ../overview/ego-category-01-data-collection.md
   - ../concepts/embodied-scaling-laws.md
   - ./dyna-2.md
-original:
-  - ../../sources/sites/maxinsights-official.md
-  - ../../sources/blogs/maxinsights-beyond-1m-hours-physical-ai-data.md
+original: ../../sources/sites/maxinsights-official.md
 sources:
   - ../../sources/sites/maxinsights-official.md
   - ../../sources/blogs/maxinsights-beyond-1m-hours-physical-ai-data.md
@@ -88,6 +86,10 @@ flowchart LR
 Dyna Robotics 的 Dyna-2 官方报告称，模型使用超过 100 万小时的人类第一人称视频预训练，并报告了随数据规模上升的留出数据表现。报告提到语料来自未具名的数据合作方和 Dyna 内部采集；没有列出 Maxinsights。
 
 Maxinsights 的官方文章讨论了 Dyna-2，并提出“经验规模”和“经验密度”两个观察维度，但没有声称为 Dyna-2 供应数据。因此，**Dyna-2 的百万小时研究可作为该产业方向的背景，不能据此推定 Maxinsights 是其供应商**。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践与开放状态
 

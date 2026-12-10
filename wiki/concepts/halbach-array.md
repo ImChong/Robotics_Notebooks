@@ -2,7 +2,7 @@
 type: concept
 tags: [hardware, motor, magnetics, halbach, permanent-magnet, actuator, femm]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 related:
   - ../entities/paper-mallinson-one-sided-fluxes.md
   - ../entities/paper-halbach-permanent-multipole-magnets.md
@@ -18,6 +18,7 @@ sources:
   - ../../sources/papers/halbach_permanent_multipole_magnets_1980.md
   - ../../sources/papers/zhu_howe_halbach_pm_machines_review_2001.md
 summary: "Halbach 阵列：磁化方向空间旋转使一侧（或孔径内）聚磁、另一侧（或材料外）削弱；平面一手见 Mallinson 1973，圆柱/多极奠基见 Halbach 1980，电机实现见 Zhu & Howe 2001。"
+original: ../../sources/papers/halbach_permanent_multipole_magnets_1980.md
 ---
 
 # Halbach Array（哈尔巴赫阵列）

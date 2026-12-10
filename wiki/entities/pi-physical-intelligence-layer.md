@@ -4,8 +4,7 @@ tags: [company, vla, deployment, manipulation, physical-intelligence]
 title: The Physical Intelligence Layer
 status: complete
 updated: 2026-11-21
-original:
-  - ../../sources/blogs/pi_physical_intelligence_layer_2026-02-24.md
+original: ../../sources/blogs/pi_physical_intelligence_layer_2026-02-24.md
 related:
   - ../methods/pi0-policy.md
   - ./paper-pi05-open-world-vla.md

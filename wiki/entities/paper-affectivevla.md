@@ -10,7 +10,7 @@ tags:
   - safety
   - skoltech
 status: complete
-updated: 2026-11-09
+updated: 2026-12-10
 arxiv: "2611.07712"
 related:
   - ../methods/vla.md
@@ -28,8 +28,7 @@ related:
   - ./paper-notebook-learning-whole-body-human-humanoid-interaction-f.md
 sources:
   - ../../sources/papers/affectivevla_arxiv_2611_07712.md
-original:
-  - ../../sources/papers/affectivevla_arxiv_2611_07712.md
+original: ../../sources/papers/affectivevla_arxiv_2611_07712.md
 summary: "AffectiveVLA（arXiv:2611.07712，Skoltech）：在 Unitree G1 上用轻量 RGB 意图识别门控 VLA、按交互类型调手臂阻抗、语音锁存急停；约 1,300 条遥操作演示微调 4 个 VLA，GR00T 加意图识别后在线宏 F1 由 0.75 升到 0.90。"
 ---
 
@@ -90,6 +89,10 @@ flowchart TD
 | 被比 VLA | Being-H0.5、GR00T N1.6、RLDX-1、UnifoLM-VLA-0，统一 76 维动作空间（64 维运动 token 加每手 6 维），动作块 40 步，单张 A100 80GB 微调 30k 步（§3.3） |
 
 表 1 的档位（Kp 倍率, Kd 倍率）：Handshake 肩 (1.00, 1.00)、肘 (0.60, 0.83)、腕 (1.00, 1.00)；Hug 三关节均 (0.60, 0.83)；FistBump 肩肘 (0.60, 0.83)、腕 (1.00, 1.00)；Soft 三关节 (0.25, 0.50)。作者说明这些交互档位是「试点会话选定的临时值，最终值由用户研究决定」。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

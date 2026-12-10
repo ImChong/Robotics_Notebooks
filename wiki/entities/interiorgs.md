@@ -6,7 +6,7 @@ tags:
   - gaussian-splatting
   - simulation
 status: complete
-updated: 2026-09-23
+updated: 2026-12-10
 related:
   - ./light-origins.md
   - ../overview/lightorigins-3blogs-technology-map.md
@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/interiorgs_lightnav_2026.md
   - ../../sources/blogs/lightorigins_lightnav_0_2026-09-01.md
 summary: "InteriorGS：INSIGHT-Bench 训练 16.1% 来自 InteriorGS；可导入官方 3D bbox 或 Molmo2 开放词汇标注。"
+original: ../../sources/blogs/lightorigins_lightnav_0_2026-09-01.md
 ---
 
 # InteriorGS
@@ -62,6 +63,14 @@ flowchart LR
     Adapt --> VLN["INSIGHT-Bench 与 LightNav 导航训练"]
 ```
 
+## 核心机制
+
+InteriorGS：INSIGHT-Bench 训练 16.1% 来自 InteriorGS；可导入官方 3D bbox 或 Molmo2 开放词汇标注。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
+
 ## 结论
 
 **InteriorGS 是 LightNav / LightParkour 管线中的关键组件——读博客数字前先对齐本页定义与开源边界。**
@@ -69,6 +78,16 @@ flowchart LR
 1. 状态：**待核实**
 2. 与机构页 [亮源新创（Light Origins）](./light-origins.md) 三段范式对照阅读。
 3. 工程复现以官方后续发布为准。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
 ## 关联页面
 

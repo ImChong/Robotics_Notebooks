@@ -3,7 +3,7 @@ type: entity
 tags: [simulation, physics-engine, rendering, compiler, foundation-model, evaluation, genesis-ai]
 status: complete
 original: ../../sources/blogs/genesis_ai_simulation_world_10_blog.md
-updated: 2026-11-18
+updated: 2026-12-10
 related:
   - ../queries/embodied-eval-benchmark-selection-loop.md
   - ./genesis-sim.md
@@ -99,6 +99,10 @@ flowchart LR
 1. **规模化仿真 post-training RL**（评测环境兼作探索引擎）。
 2. **Hybrid simulator：** 经典可解释仿真 + 学习型世界模型，用多模态真机数据融合。
 3. **Self-evolving physical AI：** 仿真内 agent 自演化环境/课程/奖励；真机边缘案例回灌校准仿真。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

@@ -3,10 +3,9 @@ type: entity
 project_id: aic-adaptive-internal-computation
 tags: [paper, rl, ppo, adaptive-computation, iterative-policy, diffusion-policy, virginia-tech]
 status: complete
-updated: 2026-11-11
+updated: 2026-12-10
 arxiv: "2611.10822"
-original:
-  - ../../sources/papers/aic-adaptive-internal-computation_arxiv_2611_10822.md
+original: ../../sources/papers/aic-adaptive-internal-computation_arxiv_2611_10822.md
 sources:
   - ../../sources/papers/aic-adaptive-internal-computation_arxiv_2611_10822.md
 related:
@@ -101,6 +100,10 @@ flowchart TD
 2. 对按预算调参的固定基线 12 个任务中 9 个更高，但对最强固定基线只有 7 个领先、4 个落后（表 1）。
 3. 延迟收益取决于精炼在单决策耗时中的占比，冻结大编码器（GPT-2/RTE）会把节省稀释到 7.8%（附录 Q）。
 4. 局限：仅仿真与小型精炼模块，FourRooms 在所有权重下落后，析因未做等计算量对照，代码尚未发布。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

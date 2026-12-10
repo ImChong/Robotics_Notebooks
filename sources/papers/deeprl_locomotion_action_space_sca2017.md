@@ -1,5 +1,8 @@
 # deeprl_locomotion_action_space_sca2017
 
+- **核对范围：** 已通读 arXiv:1611.01055 PDF 全文（pdftotext 提取与正文核对）及仓库入口（如有）。
+- **通读：** 已完成
+
 > 来源归档（ingest）
 
 - **标题：** Learning Locomotion Skills Using DeepRL: Does the Choice of Action Space Matter?

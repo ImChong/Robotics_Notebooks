@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, deformable-object, cloth-simulation, neural-ode, physics-informed, continuous-time]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
 project_id: continuous-cloth-pinn
 arxiv: "2610.14342"
 related:
@@ -13,11 +13,16 @@ sources:
   - ../../sources/papers/continuous-cloth-pinn_arxiv_2610_14342.md
   - ../../sources/raw/wechat_senlanke_manipulation_33_papers_2026-10-12_16.md
 summary: "ContinuousCloth（arXiv:2610.14342）：在神经轨迹模型中嵌入弹簧–质点 ODE 的物理信息神经求解器，可在任意时间戳查询布料状态；摘要称纯物理设定下运行时间最多降低 17.4 倍，并给出插值与参数估计的收益。"
+original: ../../sources/papers/continuous-cloth-pinn_arxiv_2610_14342.md
 ---
 
 # 连续时间布料动力学：物理信息神经常微分方程
 
 **ContinuousCloth 把布料的弹簧–质点方程写进神经轨迹模型，使轨迹可以在任意时刻查询，并可通过自动微分得到速度与加速度。**
+
+## 一句话定义
+
+**连续时间布料动力学：物理信息神经常微分方程**：ContinuousCloth（arXiv:2610.14342）：在神经轨迹模型中嵌入弹簧–质点 ODE 的物理信息神经求解器，可在任意时间戳查询布料状态；摘要称纯物理设定下运行时间最多降低 17.4 倍，并给出插值与参数估计的收益。
 
 ## 英文缩写速查
 
@@ -62,6 +67,10 @@ flowchart TD
 - **连续时间：** 在任意时间戳查询位移、速度与加速度（通过自动微分）。
 - **物理约束：** 弹簧–质点 ODE 嵌入神经轨迹模型。
 - **稀疏观测：** 与稀疏、带噪声的观测融合时，该 ODE 作为归纳偏置用于插值与参数估计。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

@@ -1,5 +1,8 @@
 # COSMI 官方仓库
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://github.com/ptrvilya/cosmi，HTTP 200 可读文本 3999 字符）。
+- **通读：** 已完成
+
 > 来源归档（repo）
 
 - **标题：** COSMI: COmpositional Synthesis of Multi-object Interactions

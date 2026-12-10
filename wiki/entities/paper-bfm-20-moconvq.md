@@ -1,5 +1,4 @@
 ---
-
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, pku]
 status: complete
@@ -15,6 +14,7 @@ sources:
   - ../../sources/papers/bfm_awesome_moconvq_tog_2023.md
   - ../../sources/papers/bfm_awesome_41_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
+original: ../../sources/papers/bfm_awesome_moconvq_tog_2023.md
 ---
 
 # MoConVQ
@@ -99,7 +99,16 @@ flowchart TD
 - 边界：token 化不等于 unlimited skills，可覆盖范围仍受 **数据分布、接触建模与实机 Sim2Real** 约束。
 - 本页为 **#20/41 清单索引策展编译**（2023 · TOG），量化 benchmark 与消融以原文 PDF 为准。
 
-## 常见误区
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 1. Goal-conditioned 跟踪不等于 unlimited skills：仍受数据分布、接触建模与实机 Sim2Real 约束。
 
@@ -108,7 +117,7 @@ flowchart TD
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 与其他页面的关系
+## 关联页面
 
 - [Hierarchical Reinforcement Learning（分层强化学习，HRL）](../methods/hierarchical-reinforcement-learning.md) — 离散动作 token 可作为上层组织技能与下层连续执行之间的接口，需明确时间尺度。
 - [Imitation Learning (IL, 模仿学习)](../methods/imitation-learning.md) — token 表示仍需对应可执行参考运动，表示压缩与物理动作学习承担不同职责。

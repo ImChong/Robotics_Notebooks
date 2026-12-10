@@ -5,7 +5,7 @@ tags:
   - procedural
   - synthetic-scene
   - navigation
-status: draft
+status: complete
 updated: 2026-11-18
 summary: "程序化生成的 1 万个可交互家庭环境，用于训练零样本的具身导航策略。"
 related:
@@ -14,7 +14,9 @@ related:
   - ../tasks/vision-language-navigation.md
   - ../entities/matterport3d-simulator.md
 sources:
+  - ../../sources/datasets/dataset-procthor-10k.md
   - ../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md
+original: ../../sources/datasets/dataset-procthor-10k.md
 ---
 
 # ProcTHOR-10K
@@ -61,6 +63,10 @@ flowchart LR
     SIM --> BENCH["大规模具身训练与 6 项具身基准零样本迁移"]
 ```
 
+## 源码运行时序图
+
+**不适用**：本节点记录数据集本体规格、采集传感器配置、标注格式与使用许可，未伴随需独立编排的官方可运行策略/仿真源码实现（若含第三方引用工具链亦不冒充数据集本体源码）。
+
 ## 工程实践
 
 | 项 | 说明 |
@@ -83,6 +89,7 @@ flowchart LR
 
 ## 参考来源
 
+- [dataset-procthor-10k](../../sources/datasets/dataset-procthor-10k.md)
 - [2026-10-19 公众号综述：全球 85 个具身智能数据集全景](../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md)
 
 ## 推荐继续阅读

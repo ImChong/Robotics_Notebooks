@@ -5,11 +5,10 @@ arxiv: "2609.27450"
 project: https://genie-universal-algorithm.github.io/BEE/
 venue: AAAI 2027
 status: complete
-updated: 2026-12-09
+updated: 2026-12-10
 tags: [paper, agibot, vla, reinforcement-learning, manipulation, residual-policy]
 summary: "BEE 用人工纠正的逐动作维度分布约束冻结 VLA 上的残差强化学习，保留一致纠正并放宽高方差维度。"
-original:
-  - ../../sources/papers/agibot_bee_arxiv_2609_27450.md
+original: ../../sources/papers/agibot_bee_arxiv_2609_27450.md
 sources:
   - ../../sources/papers/agibot_bee_arxiv_2609_27450.md
 related:
@@ -71,6 +70,10 @@ flowchart LR
 - 每项三轮，每轮 20 次。每项真机训练总交互预算约 90 回合，BEE/RLT 约 20 回合做纠正种子、70 在线；仿真分别约 20 和 25。DSRL 没有纠正缓冲，改用额外在线回合。
 - 平均训练接管控制步占比 BEE 30.5%，RLT 49.0%，含仿真。摆碗单项 BEE 27.4% 高于 RLT 26.2%；不能说每项都减少。RLT 在约三倍预算的充电实验报告 96.7%，并非表 I 对照条件。
 - 作者项目页另报新增插头插入、双臂面板按压各 100/100；它们不是论文四项平均的一部分。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

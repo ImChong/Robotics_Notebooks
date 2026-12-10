@@ -5,8 +5,7 @@ updated: 2026-12-02
 project_id: nex-n3-266b-base
 project: https://github.com/sii-nex/Nex-N3-266B-Base
 tags: [llm, moe, long-context, shanghai-innovation-institute]
-original:
-  - ../../sources/models/nex-n3-266b-base.md
+original: ../../sources/models/nex-n3-266b-base.md
 sources:
   - ../../sources/models/nex-n3-266b-base.md
 related:
@@ -59,6 +58,10 @@ flowchart LR
 ```
 
 这是 README 的两组逐层配置，不是可运行源码的调用图。专家 top-6 选择用于前馈计算，注意力 top-512 属于另一条路径。README 未公开 CSA/HCA 的实现细节或完整公式。
+
+## 源码运行时序图
+
+**不适用**：官方仓 `sii-nex/Nex-N3-266B-Base` 仅发布基础模型权重与技术报告 PDF，无独立可运行训练/控制代码流水线。
 
 ## 工程实践
 

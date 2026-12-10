@@ -21,6 +21,7 @@ related:
 sources:
   - ../../sources/courses/quadruped_vln_embodied_workshop_2day.md
 summary: "四足×VLN×具身智能两日实战营技术地图：将日程中的技术点与项目一一映射到本库独立详情节点（TravExplorer、OpenClaw、Habitat、SAM3、BLIP-2、零样本 ObjectNav 等）。"
+original: ../../sources/courses/quadruped_vln_embodied_workshop_2day.md
 ---
 
 # 四足 × VLN × 具身智能实战营（技术地图）
@@ -96,9 +97,14 @@ flowchart TB
 2. [OpenClaw](../entities/openclaw.md) → 语音到导航技能  
 3. [Habitat](../entities/habitat-sim.md) + [语义认知地图](../concepts/embodied-semantic-cognitive-map.md)  
 4. [SAM 3](../entities/paper-sam3.md) + [BLIP-2](../entities/paper-blip2.md) → [零样本 ObjectNav](../tasks/zero-shot-object-navigation.md)  
-5. [TravExplorer](../entities/paper-travexplorer.md) / [ZONDA](../entities/paper-zonda.md) 做跨楼层对照  
+5. [TravExplorer](../entities/paper-travexplorer.md) / [ZONDA](../entities/paper-zonda.md) 做跨楼层对照
 
-## 常见误区
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 - **把 OpenClaw 当运动控制器** — 它是助手控制平面，不替代 RL loco / PD。  
 - **有 VLN 页就等于有 ObjectNav 页** — 任务接口与指标不同，已拆独立任务节点。  

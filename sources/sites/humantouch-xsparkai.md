@@ -16,6 +16,9 @@
 - **代码：** 项目页未列独立 HumanTouch 采集/处理代码仓；关联策略论文 Spark-0 的模型代码已公开
 - **相关论文：** [Spark-0, arXiv:2610.22342](https://arxiv.org/abs/2610.22342)（使用 HumanTouch 数据进行触觉预训练，不是 HumanTouch 采集系统的独立论文）
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://xsparkai.com/sparklab/humantouch/，HTTP 200 可读文本 29890 字符）。
+- **通读：** 已完成
+
 ## 一句话摘要
 
 Xspark AI SparkLAB 提出的 **人手可穿戴多模态触觉采集系统**：双手套压阻触觉（每手约 **360** 点）+ MANUS EMF 手姿 + 腕部 6-DoF + 头/腕多视角 RGB，强调 **可校准、可追溯、可质控** 的规模化接触数据，而非单纯堆小时数。

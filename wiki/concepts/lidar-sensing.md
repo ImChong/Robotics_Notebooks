@@ -2,7 +2,7 @@
 type: concept
 tags: [concept, lidar, sensing, perception, localization, mapping, quadruped, hardware]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-10
 related:
   - ../methods/lidar-odometry-fusion.md
   - ../comparisons/lidar-slam-lio-vio-selection.md
@@ -18,6 +18,7 @@ sources:
   - ../../sources/courses/quadruped_vln_embodied_workshop_2day.md
   - ../../sources/repos/point_lio_unilidar.md
 summary: "LiDAR 传感概念：用激光测距点云提供度量几何，支撑四足建图定位、可通行估计与动态避障；与相机语义互补，常与 IMU 组成 LIO。"
+original: ../../sources/repos/point_lio_unilidar.md
 ---
 
 # LiDAR 传感（Light Detection and Ranging）

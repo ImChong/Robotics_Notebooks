@@ -2,11 +2,10 @@
 type: entity
 tags: [paper, ace-robotics, ntu, zju, vlm, embodied-reasoning, task-planning, spatial-grounding, progress-estimation]
 status: complete
-updated: 2026-11-24
+updated: 2026-12-10
 project_id: ace-brain-0-7
 arxiv: "2611.26519"
-original:
-  - ../../sources/papers/ace_brain_0_7_arxiv_2611_26519.md
+original: ../../sources/papers/ace_brain_0_7_arxiv_2611_26519.md
 sources:
   - ../../sources/papers/ace_brain_0_7_arxiv_2611_26519.md
 related:
@@ -75,6 +74,10 @@ flowchart LR
 ```
 
 按论文图 1、图 2 和 §4 整理。约 370 万组是执行推理问答集合（含少量通用回放）。加入额外任务数据后，最终训练混合约 380 万组任务问答、350 万空间锚定样本和 20 万进度样本。下一步选择题使用当前任务的其他步骤作干扰项，失败记录和仿真为监督补充负状态。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

@@ -8,7 +8,7 @@ tags:
   - planning
   - utoronto
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2505.18083"
 original: ../../sources/papers/compositional-generalization-diffusion-planning_arxiv_2505_18083.md
 related:
@@ -72,6 +72,10 @@ flowchart LR
   B -.->|推理或训练补救| I[重规划 位置增广 加数据]
   I --> G
 ```
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

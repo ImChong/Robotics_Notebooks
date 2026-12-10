@@ -7,8 +7,7 @@ tags: [course, datawhale, agent, vla, simulation]
 status: complete
 updated: 2026-12-08
 summary: "Datawhale 的智能体设计手册：从旅行助手的运行循环到六个专题；具身章节以 SmolVLA 双臂装盘串起示范检查、微调和闭环评估。"
-original:
-  - ../../sources/courses/datawhale-how-agentic.md
+original: ../../sources/courses/datawhale-how-agentic.md
 sources:
   - ../../sources/courses/datawhale-how-agentic.md
 related:
@@ -18,6 +17,7 @@ related:
   - ../methods/action-chunking.md
   - ../methods/vla.md
 ---
+
 # How-Agentic: Designing an AI Agent from Scratch / 从零开始设计智能体
 
 ## 一句话定义
@@ -51,6 +51,19 @@ flowchart TD
     D --> E["开发场景选检查点"]
     E --> F["固定最终场景，闭环装盘并检查失败"]
 ```
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as code/chapter01|02/travel_assistant/main.py
+    participant H as harness.py + loop.py
+    participant M as model_client.py + plan_tools.py
+    C->>H: 初始化第 1–2 章旅行助手运行时与实验脚本 `run_experiment.py`
+    H->>M: 执行上下文管理、工具可见性与规划循环直到完成或恢复状态
+```
+上述时序依据 `datawhalechina/how-agentic` 仓库 `code/chapter01/` 与 `code/chapter02/` 示例脚本。
 
 ## 工程实践
 

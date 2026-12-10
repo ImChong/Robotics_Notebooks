@@ -18,6 +18,7 @@ related:
 sources:
   - ../../sources/courses/shenlan_humanoid_system_theory_practice.md
 summary: "感知后处理与坐标变换：检测框/线特征经相机模型与 TF 链进入 base/场地系，并做置信度与拓扑校验；课程 7.1，足球视觉闭环胶水层。"
+original: ../../sources/courses/shenlan_humanoid_system_theory_practice.md
 ---
 
 # 感知后处理与坐标变换

@@ -1,5 +1,8 @@
 # Learning Human Activities and Object Affordances from RGB-D Videos
 
+- **核对范围：** 已通读开放获取原文全文（OA_PDF，来源 https://arxiv.org/pdf/1210.1207）并核对标题与核心方法。
+- **通读：** 已完成
+
 > 来源归档（Awesome-Affordance-Learning 策展索引级）
 
 - **列表：** [Awesome-Affordance-Learning](https://github.com/hq-King/Awesome-Affordance-Learning)

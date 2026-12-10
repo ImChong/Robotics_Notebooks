@@ -10,7 +10,7 @@ tags:
   - ucsd
   - open-source
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2310.16828"
 related:
   - ../overview/world-model-physics-fidelity-outputs.md
@@ -30,6 +30,7 @@ sources:
   - ../../sources/papers/online_mbrl_robot_control_arxiv_2510_18518.md
 summary: "TD-MPC2（Hansen et al.，UCSD，arXiv:2310.16828，ICLR 2024 Spotlight）：隐式世界模型+潜空间局部轨迹优化；单一超参覆盖104任务，并可扩到317M多任务智能体；MIT开源+大量权重。"
 code: https://github.com/nicklashansen/tdmpc2
+original: ../../sources/papers/online_mbrl_robot_control_arxiv_2510_18518.md
 ---
 
 # TD-MPC2（Scalable, Robust World Models for Continuous Control）

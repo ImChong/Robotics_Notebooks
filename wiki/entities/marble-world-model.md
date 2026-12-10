@@ -2,7 +2,7 @@
 type: entity
 tags: [world-models, spatial-intelligence, 3dgs, generative-ai, marble, world-labs, real2sim]
 status: complete
-updated: 2026-11-07
+updated: 2026-12-10
 related:
   - ./world-labs.md
   - ./atlas-world-model.md
@@ -123,6 +123,10 @@ GA 博客把 Marble 写成：把手头模态 **抬成完整 3D 世界**，并随
 ### 与 Atlas 的关系
 
 [Atlas](./atlas-world-model.md)（2026-09）是后续 **omni** 底座叙事，早期访问；Marble 仍是当前可注册使用的产品。博客写 Atlas 将驱动 Marble 等产品，**不要**把 Atlas 权重当成 Marble 本地推理入口。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

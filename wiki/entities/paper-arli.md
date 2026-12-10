@@ -14,7 +14,7 @@ tags:
   - microsoft
   - eth
 status: complete
-updated: 2026-11-09
+updated: 2026-12-10
 arxiv: "2608.23831"
 related:
   - ../methods/vla.md
@@ -25,8 +25,7 @@ related:
   - ./paper-why-action-chunking-improves-bc.md
   - ../tasks/manipulation.md
   - ./paper-qplanning.md
-original:
-  - ../../sources/papers/arli_arxiv_2608_23831.md
+original: ../../sources/papers/arli_arxiv_2608_23831.md
 sources:
   - ../../sources/papers/arli_arxiv_2608_23831.md
   - ../../sources/sites/async-rl-intermediate-information.md
@@ -123,6 +122,10 @@ sequenceDiagram
 ```
 
 理论结论（§4.2、附录 D）：对满足 delayed oracle gap \(\omega_d\) 及**数据支持集覆盖、最优 chunk 补全可达**等条件的 action-chunk Q-learning，论文给出 \(\omega_d/(1-\gamma^{k-d})\) 型次优界；中间观测有助于减小有效延迟，但**不是任意环境下的无条件保证**。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

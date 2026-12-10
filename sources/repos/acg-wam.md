@@ -1,4 +1,7 @@
 # RoboOpus/ACG-WAM
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://github.com/RoboOpus/ACG-WAM，14229 字符）。
+- **通读：** 已完成
+
 
 > 来源归档（repo；官方训练与评测实现，核对日期：2026-10-08）
 

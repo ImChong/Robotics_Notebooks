@@ -7,8 +7,7 @@ status: complete
 updated: 2026-12-09
 tags: [company, embodied-foundation-model, pretraining, scaling, in-context-learning]
 summary: "Generalist 官方发布称 GEN-1.6 用更少预训练算力降低动作预测误差并提升多模态记忆，早期伙伴可访问。"
-original:
-  - ../../sources/blogs/generalist_gen16_pretraining.md
+original: ../../sources/blogs/generalist_gen16_pretraining.md
 sources:
   - ../../sources/blogs/generalist_gen16_pretraining.md
 related:
@@ -58,6 +57,10 @@ flowchart LR
 | 未见物理任务平均预测误差降低 15% | 不是闭环任务成功率；图 1 固定验证集另有数值，不与正文平均值合并 |
 | 多模态记忆 3.2 倍；长上下文回忆 99% 对此前模型 20% | 前者度量定义未公开；后者是大海捞针式回忆测试，不是长程物理任务成功率 |
 | 仍能一次示范学习 | 公告未给完整的真机新任务复测表，不能沿用旧版成功率 |
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

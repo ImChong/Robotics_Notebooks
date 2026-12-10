@@ -6,8 +6,7 @@ status: complete
 updated: 2026-12-09
 tags: [dataset, simulation, manipulation, robot-learning, cross-embodiment]
 summary: "Open X-Simulation 公开征集各实验室的机器人操作仿真轨迹，拟共同制定动作语义、成功标签和数据溯源的统一规范；尚未核实公开数据。"
-original:
-  - ../../sources/sites/open-x-simulation.md
+original: ../../sources/sites/open-x-simulation.md
 sources:
   - ../../sources/sites/open-x-simulation.md
 related:
@@ -55,6 +54,10 @@ flowchart LR
 | [Open X-Embodiment / RT-X](paper-open-x-embodiment.md) | 聚合真实机器人示范，已有论文、数据和跨本体实验；不能用它代替 OXS 的仿真资产或结果。 |
 | [SimScale](paper-simscale-agentic.md) | 通过生成任务资产和扩展示范来产出仿真数据，有个案式 Sim-to-Real 证据；OXS 侧重不同团队的既有数据如何组合。 |
 | OXS | 项目征集与规范设计。官网未链接独立论文、可下载数据、正式 schema、数据许可、验证工具或基线结果。 |
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

@@ -5,6 +5,9 @@
 - **URL：** <https://ericcsr.github.io/scenebot/>
 - **入库日期：** 2026-06-29
 - **配套论文：** [SceneBot（arXiv:2606.27581）](https://arxiv.org/abs/2606.27581) — 归档见 [`sources/papers/scenebot_arxiv_2606_27581.md`](../papers/scenebot_arxiv_2606_27581.md)
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://ericcsr.github.io/scenebot/，3299 字符）。
+- **通读：** 已完成
+
 
 ## 一句话摘要
 

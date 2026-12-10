@@ -8,8 +8,7 @@ tags: [paper, motion-retargeting, humanoid, pku, bigai, shanghaitech]
 status: complete
 updated: 2026-12-10
 summary: "把接触的功能和优先级而不只是几何位置迁移到新本体与新物体。"
-original:
-  - ../../sources/papers/beyondcontact_function_aware_hoi_arxiv_2612_08389.md
+original: ../../sources/papers/beyondcontact_function_aware_hoi_arxiv_2612_08389.md
 sources:
   - ../../sources/papers/beyondcontact_function_aware_hoi_arxiv_2612_08389.md
 related:
@@ -74,6 +73,10 @@ HOI-Retarget 用物体局部系中的接触点作目标；本文换物体时先�
 - 与[固定物体轨迹的 HOI-Retarget](./paper-hoi-retarget.md)和[联合求本体、物体轨迹的 OTRetarget](./paper-otretarget.md)分开选型。
 - 作者代码仓目前没有可执行链，不能加源码时序图。
 - [同名气流辅助操作研究](./paper-beyondcontact.md)是 arXiv:2611.03059，不是该论文的版本。
+
+## 源码运行时序图
+
+**不适用**：官方仓 `Daydreamer-f/BeyondContact` 截至本次核查声明代码清理发布中（being cleaned up for release），尚无可运行源码。
 
 ## 工程实践
 

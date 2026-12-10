@@ -5,9 +5,36 @@ status: complete
 created: 2026-04-14
 updated: 2026-10-29
 summary: 从模型使用方式、样本效率、模型偏差、工程复杂度与机器人部署约束对比 Model-Based 和 Model-Free RL；强调结论依赖任务、模型质量和算力预算。
+original: ../../sources/papers/model_based_rl.md
+sources:
+  - ../../sources/papers/model_based_rl.md
 ---
 
 # Model-Based vs Model-Free RL 对比
+
+## 一句话定义
+
+**Model-Based vs Model-Free RL 对比**：从模型使用方式、样本效率、模型偏差、工程复杂度与机器人部署约束对比 Model-Based 和 Model-Free RL；强调结论依赖任务、模型质量和算力预算。
+
+## 英文缩写速查
+
+| 缩写 | 英文全称 | 简要说明 |
+|------|----------|----------|
+| RL | Reinforcement Learning | 通过与环境交互最大化长期回报来学习策略的范式 |
+| PPO | Proximal Policy Optimization | 人形/足式 locomotion 中最常用的 on-policy 策略梯度算法 |
+| SAC | Soft Actor-Critic | 连续控制常用的 off-policy 最大熵算法 |
+| Dreamer | Dreamer (World Models) | 在潜空间想象中训练的 MBRL 代表 |
+| MPC | Model Predictive Control | 滚动时域内优化控制序列的预测控制 |
+| iLQR | iterative Linear Quadratic Regulator | 对非线性系统迭代线性化求解的轨迹优化方法 |
+| MBRL | Model-Based Reinforcement Learning | 先学/用环境模型再规划或想象 rollout 的强化学习 |
+| DreamerV3 | Dreamer version 3 | 在潜空间想象中训练、单一超参跨 150+ 任务通用的世界模型智能体 |
+| Sim2Real | Simulation to Real | 把仿真中学到的策略迁移落地真机的工程主线 |
+| IL | Imitation Learning | 从专家演示学习策略，奖励难定义时的主路线 |
+
+## 为什么重要
+
+- 为Model-Based vs Model-Free RL 对比研究与工程实践提供明确的方法基线、系统边界与可复现参考。
+- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
 
 ## 核心定义
 
@@ -112,21 +139,6 @@ flowchart TD
 
 原表将“样本效率高”“真机适用性强”等写成固定胜负，容易把特定论文结果误作算法类别保证。本次复核将结论改为依赖任务、模型误差、仿真能力、算力和安全预算；固定步数示例替换为可比性说明。
 
-## 英文缩写速查
-
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| RL | Reinforcement Learning | 通过与环境交互最大化长期回报来学习策略的范式 |
-| PPO | Proximal Policy Optimization | 人形/足式 locomotion 中最常用的 on-policy 策略梯度算法 |
-| SAC | Soft Actor-Critic | 连续控制常用的 off-policy 最大熵算法 |
-| Dreamer | Dreamer (World Models) | 在潜空间想象中训练的 MBRL 代表 |
-| MPC | Model Predictive Control | 滚动时域内优化控制序列的预测控制 |
-| iLQR | iterative Linear Quadratic Regulator | 对非线性系统迭代线性化求解的轨迹优化方法 |
-| MBRL | Model-Based Reinforcement Learning | 先学/用环境模型再规划或想象 rollout 的强化学习 |
-| DreamerV3 | Dreamer version 3 | 在潜空间想象中训练、单一超参跨 150+ 任务通用的世界模型智能体 |
-| Sim2Real | Simulation to Real | 把仿真中学到的策略迁移落地真机的工程主线 |
-| IL | Imitation Learning | 从专家演示学习策略，奖励难定义时的主路线 |
-
 ## 参考来源
 
 - Janner et al., *When to Trust Your Model* (MBPO, 2019) — MBRL 样本效率分析
@@ -136,6 +148,20 @@ flowchart TD
 
 ---
 
+## 核心机制
+
+从模型使用方式、样本效率、模型偏差、工程复杂度与机器人部署约束对比 Model-Based 和 Model-Free RL；强调结论依赖任务、模型质量和算力预算。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
+
 ## 关联页面
 
 - [Model-Based RL](../methods/model-based-rl.md) — MBRL 详细介绍
@@ -144,3 +170,7 @@ flowchart TD
 - [Policy Optimization](../methods/policy-optimization.md) — Model-Free 主要算法
 - [Sim2Real](../concepts/sim2real.md) — MF sim2real 是当前机器人主流路径
 - [RL vs IL](./rl-vs-il.md) — 另一个重要对比维度
+
+## 推荐继续阅读
+
+- [Sim2Real](../concepts/sim2real.md)

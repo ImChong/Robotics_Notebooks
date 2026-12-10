@@ -1,5 +1,8 @@
 # dreamwaqpp.github.io（DreamWaQ++ 项目页）
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://dreamwaqpp.github.io/，HTTP 200 可读文本 9244 字符）。
+- **通读：** 已完成
+
 > 来源归档（ingest）
 
 - **标题：** DreamWaQ++ — Obstacle-Aware Quadrupedal Locomotion

@@ -17,6 +17,7 @@ sources:
   - ../../sources/blogs/cadenkraft_coreless_axial_flux_motor_part1.md
   - ../../sources/sites/cadenkraft_coreless_axial_flux_motor_part1.md
 summary: "Caden Kraft 无铁芯轴向磁通 DIY：Halbach 替代铁芯聚磁；按文献估算 12 极/18 线圈与约 14 匝/线圈；3D 打印 + LCR；文内无 CAD/代码仓，作 Ironless QDD 前的磁路/制造练习。"
+original: ../../sources/blogs/cadenkraft_coreless_axial_flux_motor_part1.md
 ---
 
 # Caden Kraft Ironless Axial Flux Motor（无铁芯轴向磁通电机）
@@ -72,6 +73,10 @@ flowchart LR
 - **为何轴向：** 气隙近似二维，垫片调间隙；矩形磁钢免定制弧形磁钢。
 - **为何 Halbach：** 无铁芯时用磁钢阵列把主磁通压向线圈侧；相对 180° 交替阵列更「像铁芯」地塑形场。
 - **匝数链（作者口径）：** \(e_{ph}=N_{ph}A_{coil}\omega_e B_m\)，\(\omega_e\) 由轴速与极对数得到；母线电压按 Y 接相电压反解 \(N_{ph}\)。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

@@ -14,6 +14,7 @@ related:
 sources:
   - ../../sources/repos/tidewater.md
 summary: "Tidewater：MIT 开源浏览器 WebGPU 热带岛钓鱼游戏——自研 WGSL 引擎、四级联 FFT 海洋与浅水 swash、Hillaire 大气与体积云、完整钓具博弈与经济循环；GitHub Pages 即玩，可作实时流体/大气渲染与零安装交互 Demo 参照。"
+original: ../../sources/repos/tidewater.md
 ---
 
 # Tidewater

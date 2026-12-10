@@ -1,5 +1,8 @@
 # MoConVQ: Unified Physics-Based Motion Control via Scalable Discrete Representations
 
+- **核对范围：** 已通读 arXiv:2310.10198 PDF 全文（pdftotext 提取与正文核对）及仓库入口（如有）。
+- **通读：** 已完成
+
 > 来源归档（ingest · awesome-bfm-papers 第 20/41）
 
 - **标题：** MoConVQ: Unified Physics-Based Motion Control via Scalable Discrete Representations

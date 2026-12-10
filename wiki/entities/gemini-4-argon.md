@@ -3,7 +3,7 @@ type: entity
 tags: [gemini, google-deepmind, robotics, embodied-ai, physical-reasoning, simulation]
 title: Gemini 4 Argon
 status: complete
-updated: 2026-11-07
+updated: 2026-12-10
 project_id: gemini-4-argon-robotics
 project: https://developers.googleblog.com/gemini-4-argon-for-robotics/
 summary: "Gemini 4 Argon 是 Google 面向物理世界推理的通用模型；官方博客展示了它辅助机器人控制、Real2Sim、视频 hindsight 标注、仿真数据生成与真机迭代的工作流。"
@@ -14,6 +14,7 @@ related:
   - ../concepts/sim2real.md
 sources:
   - ../../sources/blogs/gemini_4_argon_robotics.md
+original: ../../sources/blogs/gemini_4_argon_robotics.md
 ---
 
 # Gemini 4 Argon
@@ -63,6 +64,10 @@ flowchart LR
     W2 --> Safe
     Safe --> Low["低层 VLA / 实时控制器 / 真机执行"]
 ```
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

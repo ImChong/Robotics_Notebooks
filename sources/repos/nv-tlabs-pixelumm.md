@@ -9,6 +9,9 @@
 - **项目实体：** [PixelUMM](../../wiki/entities/paper-pixelumm.md)
 - **入库日期：** 2026-10-07
 - **开放状态：** **代码已公开，权重另行提供且为非商业许可。** 官方仓库有推理入口、数据处理、评测工具及四步 toy training 示例。模型权重需从 Hugging Face 单独下载，使用 NVIDIA One-Way Noncommercial License。源码以 Apache-2.0 为主，但个别源文件保留不同第三方许可声明。
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://github.com/nv-tlabs/PixelUMM，7863 字符）。
+- **通读：** 已完成
+
 
 ## 仓库提供什么
 

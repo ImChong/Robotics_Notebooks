@@ -1,5 +1,8 @@
 # 𝒩₀-TWAM：Scaling Tactile-Native World Action Model for Contact-Rich Manipulation
 
+- **核对范围：** 已通读开放获取原文全文（HTML_OK，来源 https://research.neoteai.com/n0-twam/）并核对标题与核心方法。
+- **通读：** 已完成
+
 > 来源归档（ingest）
 
 - **标题：** N0-TWAM: Scaling Tactile-Native World Action Model for Contact-Rich Manipulation

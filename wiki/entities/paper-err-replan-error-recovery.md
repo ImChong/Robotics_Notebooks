@@ -8,7 +8,7 @@ tags:
   - reinforcement-learning
   - benchmark
 status: complete
-updated: 2026-10-22
+updated: 2026-12-10
 project_id: err-replan-error-recovery
 arxiv: "2610.27003"
 related:
@@ -18,6 +18,7 @@ related:
 sources:
   - ../../sources/papers/err_replan_error_recovery_arxiv_2610_27003.md
 summary: "ERR（2026）：用 ERR-Env/ERR-Bench 评测具身 VLM 的错误恢复，并以 AGT-GSPO（turn 级奖励 + action-grouped 优势）训练 2B 的 ERR-VLM，提升严格成功率与恢复率。"
+original: ../../sources/papers/err_replan_error_recovery_arxiv_2610_27003.md
 ---
 
 # ERR: Replan for Error Recovery（具身 VLM 在线错误恢复）

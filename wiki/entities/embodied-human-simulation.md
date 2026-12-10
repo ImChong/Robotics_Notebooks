@@ -3,7 +3,7 @@ type: entity
 project_id: embodied-human-simulation-interactive-robotics
 tags: [paper, human-robot-interaction, biomechanics, exoskeleton, simulation, reinforcement-learning, tsinghua]
 status: complete
-updated: 2026-10-27
+updated: 2026-12-10
 arxiv: "2603.09218"
 venue: "IROS 2026"
 project: https://lnsgroup.cc/research/HRI/
@@ -15,11 +15,16 @@ sources:
   - ../../sources/papers/embodied_human_simulation_arxiv_2603_09218.md
   - ../../sources/sites/embodied-human-simulation-hri.md
 summary: "以受强化学习控制的全身肌肉骨骼数字人作为预测性代理，在耦合仿真中量化人体与外骨骼/人形机器人的交互，并以预训练人体策略支持结构和控制参数协同优化；项目页标注代码即将开放。"
+original: ../../sources/papers/embodied_human_simulation_arxiv_2603_09218.md
 ---
 
 # Embodied Human Simulation：面向交互机器人的具身人体仿真
 
 **Embodied Human Simulation**（arXiv:2603.09218，清华大学 LNS Group，IROS 2026）用受强化学习控制的全身肌肉骨骼模型模拟人体对外骨骼及协作机器人的响应，并将人体内部生物力学量纳入机器人结构与控制设计评估。
+
+## 一句话定义
+
+**Embodied Human Simulation：面向交互机器人的具身人体仿真**：以受强化学习控制的全身肌肉骨骼数字人作为预测性代理，在耦合仿真中量化人体与外骨骼/人形机器人的交互，并以预训练人体策略支持结构和控制参数协同优化；项目页标注代码即将开放。
 
 ## 英文缩写速查
 
@@ -29,6 +34,11 @@ summary: "以受强化学习控制的全身肌肉骨骼数字人作为预测性�
 | RL | Reinforcement Learning | 通过交互奖励训练人体运动控制策略 |
 | MS-HRI | Musculoskeletal Human-Robot Interaction | 项目页对该研究方向的称呼 |
 | IROS | IEEE/RSJ International Conference on Intelligent Robots and Systems | 项目页标注的发表会议 |
+
+## 为什么重要
+
+- 为Embodied Human Simulation：面向交互机器人的具身人体仿真研究与工程实践提供明确的方法基线、系统边界与可复现参考。
+- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
 
 ## 核心思路
 
@@ -54,6 +64,14 @@ flowchart LR
     Optim -->|"更新结构与控制组合"| Robot
 ```
 
+## 核心机制
+
+以受强化学习控制的全身肌肉骨骼数字人作为预测性代理，在耦合仿真中量化人体与外骨骼/人形机器人的交互，并以预训练人体策略支持结构和控制参数协同优化；项目页标注代码即将开放。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
+
 ## 工程实践与开源状态
 
 项目页使用 MuJoCo 进行耦合仿真，适合关注生物力学指标的人机交互设计研究。项目页截至 2026-10-21 标注 **“Code Coming Soon”**，未提供该交互设计框架的公开代码、模型权重或数据下载入口，因此目前无法据公开资料复现其具体训练与优化实现；不能将演示结果直接视为真实人体实验或临床安全性结论。该工作使用的 [MS-Human-700 肌骨模型](./ms-human-700.md) 已有独立的公开 MuJoCo 模型和 Gymnasium 环境，两者开源状态应分开判断。
@@ -66,6 +84,11 @@ flowchart LR
 - 将肌肉力、关节负载、接触力及关节轴对齐作为互补指标，而非只看任务成功率。
 - 先验证数字人的步态跟踪和扰动恢复，再信任其作为设计评估器。
 - 目前代码未开放，落地复现需等待官方发布，或自行搭建肌肉骨骼模型与耦合控制环境。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
 ## 关联页面
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, magnetics, halbach, permanent-magnet, lbnl, berkeley, accelerator]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 venue: "Nucl. Instrum. Methods 1980"
 related:
   - ../concepts/halbach-array.md
@@ -14,6 +14,7 @@ related:
 sources:
   - ../../sources/papers/halbach_permanent_multipole_magnets_1980.md
 summary: "Halbach 1980：定向 REC 永磁多极奠基；易轴旋转定理、连续易轴 2N 极（外场理想为零）、分段近似；四极孔径约 1.2–1.4 T；绿色 OA（LBL-9604）。"
+original: ../../sources/papers/halbach_permanent_multipole_magnets_1980.md
 ---
 
 # Design of permanent multipole magnets with oriented REC（Halbach 1980）
@@ -98,6 +99,10 @@ flowchart LR
 - 易轴旋转定理是快速心算工具：转磁化 ≈ 反转外场方向。
 - 加速器四极特斯拉数 **不可** 直接当机器人关节气隙指标。
 - 全文可从 eScholarship 合法下载，优先精读 §3–§4。
+
+## 核心机制
+
+Halbach 1980：定向 REC 永磁多极奠基；易轴旋转定理、连续易轴 2N 极（外场理想为零）、分段近似；四极孔径约 1.2–1.4 T；绿色 OA（LBL-9604）。
 
 ## 源码运行时序图
 

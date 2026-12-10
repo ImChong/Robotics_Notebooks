@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, online-rl, action-chunking, asynchronous-inference, manipulation, astribot]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2608.29768"
 related:
   - ./paper-arli.md
@@ -20,6 +20,7 @@ sources:
   - ../../sources/sites/astribot-smoothrl.md
   - ../../sources/blogs/wechat_shenlan_embodied_six_routes_holes_2026-09-04.md
 summary: "SmoothRL（arXiv:2608.29768，Astribot）：异步 chunk 环内用 value-gradient 在线微调冻结 π₀.₅；∇ₐQ 仅经 execution region；S1 投掷/笔帽/开箱 250 ep 后 94%/83%/90%；2026-09-04 项目页已上线（hero+9 段对比视频），仍确认未开源。"
+original: ../../sources/papers/smoothrl_arxiv_2608_29768.md
 ---
 
 # SmoothRL：异步执行下的 VLA 在线强化学习

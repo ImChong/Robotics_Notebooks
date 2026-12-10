@@ -16,9 +16,7 @@ related:
   - ../tasks/bimanual-manipulation.md
   - ../../roadmap/depth-contact-manipulation.md
   - ../../roadmap/depth-teleoperation.md
-original:
-  - ../../sources/sites/manuprax-arc0-preview.md
-  - ../../sources/blogs/wechat_jushen_system0_arc0_2026-11-21.md
+original: ../../sources/sites/manuprax-arc0-preview.md
 sources:
   - ../../sources/sites/manuprax-arc0-preview.md
   - ../../sources/blogs/wechat_jushen_system0_arc0_2026-11-21.md
@@ -97,6 +95,10 @@ flowchart TB
 | 官方 2026-11-17 发布演示 | 三类有接触/工具使用的任务在展示系统中完成 | 未见公开重复试验次数、失败率或对照基线 |
 | 采访：320 物体 / 80 h / K≥50、46.6% | 报道声称同类别新实例上的连续目标跟踪已有进展 | 未核对物体拆分、统计置信区间、各 K 曲线与真机测试协议 |
 | [TeleDexter](./paper-teledexter.md) 论文：七任务平均 75.2% SR | 前身单物体 co-tracking 的真机遥操作证据 | **不是 ARC-0 的成功率**，也不与其连续目标指标横比 |
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

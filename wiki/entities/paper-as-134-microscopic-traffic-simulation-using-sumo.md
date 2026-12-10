@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "International Conference on Intelligent Transportation Systems (ITSC)"
 summary: "IEEE ITSC 2018 发表的开源微观交通仿真器 SUMO 核心综述，以 Real-World Bologna 为贯穿案例，系统阐述路网导入、需求生成与动态校准、多式联运与行人建模、数值积分/动作点优化，以及基于 TraCI 的网联仿真耦合接口。"
 related:
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_noarxiv_134_microscopic-traffic-simulation-using-sum.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+original: ../../sources/papers/lc_awesome_sim2real_noarxiv_134_microscopic-traffic-simulation-using-sum.md
 ---
 
 # Microscopic Traffic Simulation using SUMO
@@ -86,6 +87,10 @@ flowchart LR
   Sim <-->|"Socket 实时读写与控制"| TraCI["TraCI 接口 (Python RL / Veins OMNeT++ / iTETRIS ns-3 / Plexe)"]
   Sim --> Eval["验证与输出 (RMSE 对比 / 85% 测点偏差<15% / HBEFA-PHEM 排放)"]
 ```
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践与标定准则
 

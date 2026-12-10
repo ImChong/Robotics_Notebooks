@@ -15,7 +15,7 @@ tags:
   - agency-for-defense-development
   - diden-robotics
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 doi: "10.1126/scirobotics.adz7397"
 arxiv: "2607.13579"
 venue: "Science Robotics 2026"
@@ -36,6 +36,7 @@ sources:
   - ../../sources/papers/apt_rl_science_robotics_2026.md
   - ../../sources/sites/skillquadsr-github-io.md
 summary: "Science Robotics 2026 封面：APT-RL 用 TO+TVAE 力矩先验与深度/LiDAR 蒸馏，在 KAIST HOUND 上单策略实现感知条件下 trot/bound 与跳攀等技能切换，校园/森林零样本长程与 6 m/s 峰值。"
+original: ../../sources/papers/apt_rl_science_robotics_2026.md
 ---
 
 # APT-RL：野外敏捷感知多技能四足 Locomotion
@@ -135,6 +136,10 @@ flowchart TB
 - **运动覆盖：** 先验与部署侧重 **矢状面前后**；**横向行走/急转** 为未来工作；仅 **两种 gait**（虽论文对比过 pace/gallop/pronk）。
 - **平台绑定：** 实机为 **自研 HOUND**，迁移至 Unitree / ANYmal 需重训感知与动力学辨识。
 - **高速传感：** 减振器缓解 LiDAR 失效，但 **>10 g** 冲击下感知仍是最脆弱环节。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, rl, motion-control, perceptive-locomotion, depth, parkour, tsinghua, amp]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2601.07718"
 venue: arXiv
 summary: "Hiking in the Wild（arXiv:2601.07718）单阶段 E2E 深度+本体 RL，用地形边缘与足端体积点软约束实现野外 2.5 m/s 感知跑酷，含 AMP-style 自然性项与开源栈。"
@@ -25,6 +25,7 @@ sources:
   - ../../sources/papers/humanoid_amp_survey_19_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_rl_motion_survey.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_amp_motion_prior_survey.md
+original: ../../sources/papers/hiking_in_the_wild_arxiv_2601_07718.md
 ---
 
 # Hiking in the Wild：可扩展感知跑酷框架
@@ -118,7 +119,12 @@ flowchart TB
 - 定位差异在任务口径：强调楼梯、沟壑、高台、坡地等 **边缘密集区的持续通过**，而不是单障碍特技；MoE 与深度历史等模块在 10 类地形消融中均有贡献。
 - 与 [MoRE #08](./paper-amp-survey-08-more.md) 对照：那边是 **两阶段 + gait command + 多判别器**，本页是 **单阶段 + 单一 AMP-style 项 + Flat Patch 命令生成**，二者不是简化关系。
 
-## 常见误区
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 1. **纯感知不需要运动先验：** 消融 **去 AMP** 在 Small Box **成功率归零**——自然性项对窄障碍关键。
 2. **= MoRE 简化版：** MoRE **两阶段** + gait command + 多判别器；Hiking **单阶段** + 单一 AMP-style 项 + 不同命令生成（Flat Patch）。

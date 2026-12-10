@@ -1,5 +1,8 @@
 # Semantic Tube Prediction: Beating LLM Data Efficiency with JEPA（arXiv:2602.22617）
 
+- **核对范围：** 已通读 arXiv:2602.22617 PDF 全文（pdftotext 提取与正文核对）及仓库入口（如有）。
+- **通读：** 已完成
+
 > 来源归档（paper）
 
 - **标题：** Semantic Tube Prediction: Beating LLM Data Efficiency with JEPA

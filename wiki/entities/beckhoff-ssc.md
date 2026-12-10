@@ -2,7 +2,7 @@
 type: entity
 project_id: beckhoff-ssc
 tags: [ethercat, fieldbus, open-source, slave, embedded, realtime]
-status: draft
+status: complete
 updated: 2026-11-18
 related:
   - ./soes.md
@@ -47,6 +47,10 @@ flowchart LR
   SSC --> ESC["ESC 硬件芯片<br/>(ET1100 / LAN9252 / ET1815)"]
   ESC --> TEST["量产从站与一致性测试<br/>(原型阶段可先用 SOES)"]
 ```
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

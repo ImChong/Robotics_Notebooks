@@ -1,5 +1,8 @@
 # StellarNex Robotics（星际硅途）官网
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://stellarnexrobotics.com/，HTTP 200 可读文本 2741 字符）。
+- **通读：** 已完成
+
 > 来源归档（ingest）
 
 - **标题：** StellarNex Robotics / 星际硅途 — Physical AI Data Engine

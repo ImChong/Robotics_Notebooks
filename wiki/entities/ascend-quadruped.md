@@ -18,6 +18,7 @@ sources:
   - ../../sources/repos/ascend_quadruped.md
   - ../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md
 summary: "Ascend Quadruped 在文中被描述为南加州大学开发的低成本轮足平台，完整开源机械与电路设计（文章说法）。"
+original: ../../sources/repos/ascend_quadruped.md
 ---
 
 # Ascend Quadruped
@@ -63,6 +64,24 @@ flowchart TD
   Repo --> Check["入库日核查（2026-11-01）：git ls-remote 失败，README 与细节未核实"]
 ```
 
+## 核心机制
+
+Ascend Quadruped 在文中被描述为南加州大学开发的低成本轮足平台，完整开源机械与电路设计（文章说法）。
+
+## 源码运行时序图
+
+**不适用**：登记仓库 `DRCL-USC/Ascend_Quadruped` 截至本次核查返回 HTTP 404，暂无可核验源码。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
+
 ## 关联页面
 
 - [混合运动](../tasks/hybrid-locomotion.md) — 将开源轮足平台放到轮式滚动与腿式跨障的任务谱系中理解。
@@ -75,3 +94,8 @@ flowchart TD
 - [ascend_quadruped.md](../../sources/repos/ascend_quadruped.md)
 - [wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md](../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md)
 - [原文（微信公众号）](https://mp.weixin.qq.com/s/pRGoPm41qYCNyHPWR6Dl6A)
+
+## 推荐继续阅读
+
+- [quadruped-robot](../entities/quadruped-robot.md)
+- [locomotion](../tasks/locomotion.md)

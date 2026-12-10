@@ -7,8 +7,7 @@ tags: [paper, in-context-learning, world-action-model, mobile-manipulation, hku,
 status: complete
 updated: 2026-11-30
 summary: "Any2Act 在执行者的三相机和动作空间中预训练示范跟随，再用少量配对和按来源路由的适配器接入异源演示；部署时裁切示范窗口，失败可回退。"
-original:
-  - ../../sources/papers/any2act_arxiv_2611_32353.md
+original: ../../sources/papers/any2act_arxiv_2611_32353.md
 sources:
   - ../../sources/papers/any2act_arxiv_2611_32353.md
 related:
@@ -96,6 +95,10 @@ flowchart TD
 
 - [Entangle](paper-entangle-2611-28732.md) 以时间对齐的人类视频与机器人轨迹学习跟随；Any2Act 先用同本体配对训练，再单独引入人类、仿真、手持夹爪或其他机器人示范。二者平台、测试集与计分不一致。
 - [HOST](paper-host-one-shot-human-video.md) 从人类视频示范学习对齐；Any2Act 的粗跟踪器无需额外训练，依靠窗口训练及三视角覆盖处理不同速度。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

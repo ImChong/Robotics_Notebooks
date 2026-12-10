@@ -1,7 +1,7 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, 萝卜派对-roboparty]
-status: draft
+status: complete
 updated: 2026-09-06
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
@@ -13,6 +13,7 @@ sources:
 summary: "萝卜派对（RoboParty） 开源项目 rpo_hardware（硬件开源）：RPO 人形硬件设计文件：机械结构、PCB、BOM 与制造资产…"
 institutions:
   - roboparty
+original: ../../sources/repos/rpo_hardware.md
 ---
 
 # rpo_hardware
@@ -56,6 +57,10 @@ flowchart TD
   MECH --> OUT
   PCB --> OUT
 ```
+
+## 源码运行时序图
+
+**不适用**：官方仓 `Roboparty/rpo_hardware` 仅公开机械结构 CAD、PCB 与 URDF 硬件设计文件，不含闭环训练或控制软件运行时。
 
 ## 工程实践
 

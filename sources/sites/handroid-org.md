@@ -9,6 +9,9 @@
 - **配套 BOM：** <https://docs.google.com/spreadsheets/d/1ml2pJ9iSiDhcNiEPnRkoHqwzarEjfeZ8KSDNHGFpFh4/edit?usp=sharing>
 - **代码：** 截至 **2026-07-21** 复核查实：项目页 **Code 按钮仍为占位链（`href="#"`）**，**未列出 GitHub / Hugging Face 等代码仓库**；GitHub 组织 [`robot-handroid`](https://github.com/robot-handroid) 仅含静态站镜像 [`robot-handroid.github.io`](https://github.com/robot-handroid/robot-handroid.github.io)。
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://handroid.org/，HTTP 200 可读文本 3728 字符）。
+- **通读：** 已完成
+
 ## 一句话摘要
 
 UNC Chapel Hill × Stanford 团队 **Handroid**：桌面级 **27-DoF** 机电一体平台，可在 **灵巧手（20 指 DoF）** 与 **桌面人形（含 12-DoF 下肢）** 两种形态间 **滑轨重配置**；全 **3D 打印**、模块化；项目页聚合论文、Onshape CAD、BOM 与多段真机演示视频。

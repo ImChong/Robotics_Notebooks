@@ -7,14 +7,16 @@ tags:
   - deep-learning
   - foundation-model
 status: complete
-updated: 2026-08-12
+updated: 2026-12-10
 summary: "MiniGPT-4 将冻结视觉编码器与冻结 Vicuna 等 LLM 经单一投影层对齐，展示用较少可训参数即可获得类 GPT-4V 的图像对话能力。"
 related:
   - ../concepts/multimodality-basics.md
   - ../overview/multimodal-llm-development.md
   - ../entities/transformer-cv-curriculum.md
 sources:
+  - ../../sources/papers/minigpt4_arxiv_2304_10592.md
   - ../../sources/courses/transformer_cv_applications_syllabus.md
+original: ../../sources/papers/minigpt4_arxiv_2304_10592.md
 ---
 
 # MiniGPT-4
@@ -48,6 +50,10 @@ flowchart LR
   TXT["文本/指令"] --> LLM
 ```
 
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
+
 ## 工程实践
 
 | 项 | 建议 |
@@ -71,6 +77,7 @@ flowchart LR
 
 ## 参考来源
 
+- [minigpt4_arxiv_2304_10592](../../sources/papers/minigpt4_arxiv_2304_10592.md)
 - [Transformer 视觉应用课程大纲](../../sources/courses/transformer_cv_applications_syllabus.md)
 
 ## 推荐继续阅读

@@ -1,5 +1,8 @@
 # 项目页：DAPL（Dynamics-aware Policy Learning）
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://pku-epic.github.io/DAPL/，HTTP 200 可读文本 4095 字符）。
+- **通读：** 已完成
+
 > sources/sites 归档
 
 - **URL：** <https://pku-epic.github.io/DAPL/>

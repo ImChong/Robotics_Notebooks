@@ -1,5 +1,8 @@
 # Goosebumps: a Paradigm Shift is Occurring in Robotics（Ken Goldberg X Article）
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://x.com/ken_goldberg/status/2100986412762087909，HTTP 200 可读文本 14759 字符）。
+- **通读：** 已完成
+
 > 来源归档（social / X Article + ICRA 2026 plenary 摘要）
 
 - **标题：** Goosebumps: a Paradigm Shift is Occurring in Robotics

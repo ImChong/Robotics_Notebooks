@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, dexterous-grasping, cross-embodiment, 3dgs, astar, ntu, nus]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2608.02014"
 related:
   - ../methods/grasp-pose-estimation.md
@@ -15,6 +15,7 @@ sources:
   - ../../sources/sites/mango-grasp.md
   - ../../sources/blogs/wechat_embodied_station_ego2robot_mango_grasp_2026-08-11.md
 summary: "MANGO-Grasp（arXiv:2608.02014，A*STAR/NTU/NUS）：几何板状 3DGS + 形态–运动学手描述子，用马氏场做跨手型接触。见手仿真最高 +8.24 pp，未见 SharpaWave 零样本最高 +16.57 pp，真机 86%。代码宣称出版后开源。"
+original: ../../sources/papers/mango_grasp_arxiv_2608_02014.md
 ---
 
 # MANGO-Grasp：几何 3DGS 上的马氏场跨手型抓取

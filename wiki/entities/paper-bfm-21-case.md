@@ -1,9 +1,8 @@
 ---
-
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, hku]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2309.11351"
 venue: "2023 · SIGGRAPH Asia"
 code: https://github.com/Frank-ZY-Dou/CASE
@@ -17,6 +16,7 @@ sources:
   - ../../sources/papers/bfm_awesome_case_arxiv_2309_11351.md
   - ../../sources/papers/bfm_awesome_41_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
+original: ../../sources/papers/bfm_awesome_case_arxiv_2309_11351.md
 ---
 
 # CASE
@@ -93,7 +93,12 @@ flowchart TD
 - 它在 BFM taxonomy 中回答「身体能覆盖多少目标条件技能」，边界也正在此：条件技能嵌入不等于无限技能，仍受数据分布、接触建模与实机 Sim2Real 约束。
 - 本页为清单坐标（awesome-bfm #21/41，**02 Goal-conditioned 学习**，2023 · SIGGRAPH Asia，代码 <https://github.com/Frank-ZY-Dou/CASE>）；量化 benchmark、消融与实机指标以原文 PDF / 项目页为准。
 
-## 常见误区
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 1. Goal-conditioned 跟踪不等于 unlimited skills：仍受数据分布、接触建模与实机 Sim2Real 约束。
 
@@ -101,6 +106,22 @@ flowchart TD
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as case/run.py
+    participant D as amp_datasets.py
+    participant H as case/learning/case_hrl_agent.py
+    participant A as 低层 AMP 策略与物理仿真器
+    U->>D: 加载人体参考动作片段与物理仿真任务配置
+    U->>H: 初始化高层离散技能选择 c (Gumbel-Softmax) 与连续隐变量 z
+    H->>A: 将条件隐编码传入低层 AMP 策略输出关节动作并判别风格奖励
+    A-->>U: 回传环境状态与任务/风格奖励完成分层联合训练
+```
+上述时序依据 `Frank-ZY-Dou/CASE` 官方仓库 `case/run.py`、`case/learning/case_hrl_agent.py` 与 `amp_datasets.py`。
 
 ## 与其他页面的关系
 

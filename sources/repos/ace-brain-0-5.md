@@ -1,4 +1,7 @@
 # ACE-Brain-0.5
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://github.com/ACE-BRAIN-Team/ACE-Brain-0.5，5743 字符）。
+- **通读：** 已完成
+
 
 > 来源归档
 

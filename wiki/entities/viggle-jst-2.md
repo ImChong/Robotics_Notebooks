@@ -15,11 +15,16 @@ related:
 sources:
   - ../../sources/sites/viggle-jst-2.md
 summary: "Viggle JST-2 是闭源的 Joint Space-and-Time 世界模型产品：用 Physics-Native Tokens 表示持续存在的 3D atoms，统一生成和重建场景、可动角色与全身动作；官方称单场景生成约 1 秒，但尚无公开权重、源码或数据，且场景交互仍使用规则物理。"
+original: ../../sources/sites/viggle-jst-2.md
 ---
 
 # Viggle JST-2（Joint Space-and-Time 世界模型）
 
 **JST-2** 是 Viggle 于 2026 年发布的空间生成模型：它在共享的 3D 表示中处理场景、角色和动作，可从稀疏图像重建并扩展场景，也能从文本或视频生成角色动作。官方称其面向「物理原生」世界建模；这指模型表示包含空间位置与学习到的动态属性，不能直接理解为经过验证的刚体物理引擎或机器人仿真器。
+
+## 一句话定义
+
+**Viggle JST-2**：Viggle JST-2 是闭源的 Joint Space-and-Time 世界模型产品：用 Physics-Native Tokens 表示持续存在的 3D atoms，统一生成和重建场景、可动角色与全身动作；官方称单场景生成约 1 秒，但尚无公开权重、源码或数据，且场景交互仍使用规则物理。
 
 ## 英文缩写速查
 
@@ -62,6 +67,10 @@ flowchart LR
 | 角色生成 | 从文本或图像生成可动 3D 角色，官方称无需独立 rigging / skinning 步骤 | 角色基准为厂商设计的盲测；应留意测试集、基线版本和生成设置 |
 | 文本 / 视频到动作 | 生成或重建全身动作；动作可应用于 JST-2 角色和标准骨架角色 | 动作质量、脚底接触和快速复杂动作仍有局限，详见官方动作页 |
 | 场景中的交互动态 | token 含学习到的动态向量 | 官方说明 JST-2 的角色运动由学习动态驱动，但场景碰撞和物体交互仍依赖规则物理；JST-3 才计划替换这一部分 |
+
+## 核心机制
+
+Viggle JST-2 是闭源的 Joint Space-and-Time 世界模型产品：用 Physics-Native Tokens 表示持续存在的 3D atoms，统一生成和重建场景、可动角色与全身动作；官方称单场景生成约 1 秒，但尚无公开权重、源码或数据，且场景交互仍使用规则物理。
 
 ## 工程实践
 

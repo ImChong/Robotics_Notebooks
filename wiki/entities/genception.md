@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, computer-vision, foundation-model, video-generation, video-perception, segmentation, depth-estimation, pose-estimation, deepmind, instruction-tuning, zero-shot, eccv-2026]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2607.09024"
 venue: ECCV 2026
 related:
@@ -18,6 +18,7 @@ sources:
   - ../../sources/papers/genception_arxiv_2607_09024.md
   - ../../sources/sites/genception-project.md
 summary: "GenCeption（ECCV 2026，arXiv:2607.09024，DeepMind 等）将 WAN 2.1 视频扩散骨干改造成单步 feed-forward 统一视频感知模型，文本指令切换深度/法线/位姿/分割/3D 关键点等任务，合成数据训练下多项 benchmark 匹配或超越任务专家，并展示 sim-to-real 与 OOD 涌现泛化。"
+original: ../../sources/papers/genception_arxiv_2607_09024.md
 ---
 
 # GenCeption
@@ -131,6 +132,11 @@ flowchart LR
 - **OOD 类别：** 仅人类训练 → **动物、机器人、火箭** 等 **语言指代分割**。
 - **Grounded 4D：** 单视频预测几何 + 位姿 → **4D 点云** + 语言接地 fly-through（项目页演示）。
 
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
 ## 常见误区或局限
 
 - **误区：「任意视频扩散模型 zero-shot 就能统一感知。」** 需 **feed-forward 改造 + RGB/token 格式对齐 + 合成数据管线**；raw 多步生成 **太慢且难定量**。
@@ -138,7 +144,21 @@ flowchart LR
 - **局限：** 推理仍需 **14B 级 DiT + 81 帧视频**，真机 **实时闭环** 未验证；权重 **尚未公开**。
 - **局限：** 稀疏 token 路径与生成预训练 **架构张力** 提示：未来或需 **原生支持结构化输出** 的预训练目标。
 
-## 与其他页面的关系
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant B as WAN 2.1 视频生成扩散骨干
+    participant G as representations4d/genception/ (attention.py + embeddings.py)
+    participant E as representations4d/genception/evals/eval_camera_pose.py
+    B->>G: 加载预训练视频扩散特征作为文本条件化的前馈感知骨干
+    G->>E: 在深度、法线、指代分割、3D 关键点与相机位姿预测任务上执行统一文本指令推理
+    E-->>G: 输出几何精度指标（注：仓库还包含 MooG/RVM 4D 表征模块）
+```
+上述时序依据 `google-deepmind/representations4d` 官方仓库 `README.md` 与 `representations4d/genception/` 模块。
+
+## 关联页面
 
 - [生成式视觉预训练](../concepts/generative-vision-pretraining.md) — 范式：从图像到 **视频 feed-forward 统一感知**
 - [Vision Banana](./vision-banana.md) — **图像域** 姊妹工作（NBP + instruction-tuning）；本文扩展至 **视频 + 单步推理**

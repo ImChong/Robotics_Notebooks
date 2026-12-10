@@ -1,4 +1,7 @@
 # Tidewater（dgreenheck/tidewater）
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://github.com/dgreenheck/tidewater，7357 字符）。
+- **通读：** 已完成
+
 
 > 来源归档（repo）
 

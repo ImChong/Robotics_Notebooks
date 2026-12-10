@@ -5,7 +5,7 @@ tags:
   - 3d-scene
   - navigation
   - habitat
-status: draft
+status: complete
 updated: 2026-11-18
 summary: "1,000 个建筑级三维重建场景，可导航面积 11.25 万平方米，是 Habitat 导航训练的主流场景库。"
 related:
@@ -14,7 +14,9 @@ related:
   - ../tasks/vision-language-navigation.md
   - ../entities/matterport3d-simulator.md
 sources:
+  - ../../sources/datasets/dataset-hm3d.md
   - ../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md
+original: ../../sources/datasets/dataset-hm3d.md
 ---
 
 # HM3D（Habitat-Matterport 3D）
@@ -62,6 +64,10 @@ flowchart LR
     SIM --> NAV["具身导航智能体训练"]
 ```
 
+## 源码运行时序图
+
+**不适用**：本节点记录数据集本体规格、采集传感器配置、标注格式与使用许可，未伴随需独立编排的官方可运行策略/仿真源码实现（若含第三方引用工具链亦不冒充数据集本体源码）。
+
 ## 工程实践
 
 | 项 | 说明 |
@@ -85,6 +91,7 @@ flowchart LR
 
 ## 参考来源
 
+- [dataset-hm3d](../../sources/datasets/dataset-hm3d.md)
 - [2026-10-19 公众号综述：全球 85 个具身智能数据集全景](../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md)
 
 ## 推荐继续阅读

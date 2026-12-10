@@ -6,8 +6,7 @@ tags: [speech, multimodal, real-time, tool-use]
 status: complete
 updated: 2026-12-08
 summary: "OpenMOSS 的全双工实时交互系统：前台持续处理音视频与话轮，后台异步推理和调用工具，协调层交换上下文、记忆和任务状态。"
-original:
-  - ../../sources/sites/openmoss-moss-live.md
+original: ../../sources/sites/openmoss-moss-live.md
 sources:
   - ../../sources/sites/openmoss-moss-live.md
 related:
@@ -15,6 +14,7 @@ related:
   - ../methods/robot-agent-harness.md
   - ./paper-realtime-venus.md
 ---
+
 # MOSS-Live: A Full-Duplex Real-Time Interaction System / 全双工实时交互系统
 
 ## 一句话定义
@@ -45,6 +45,10 @@ flowchart TD
     E --> D
     D --> B
 ```
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

@@ -1,5 +1,8 @@
 # JEPA, from language models to world models（VideoDB）
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://www.videodb.io/blog/jepa-from-language-models-to-world-models，HTTP 200 可读文本 29557 字符）。
+- **通读：** 已完成
+
 > 来源归档（blog / VideoDB Labs）
 
 - **标题：** JEPA, from language models to world models

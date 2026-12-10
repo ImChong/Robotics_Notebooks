@@ -1,5 +1,8 @@
 # Dream-1 官方项目页
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://dreamlabs.ai/research/dream-1，HTTP 200 可读文本 21654 字符）。
+- **通读：** 已完成
+
 > 来源归档（site）
 
 - **标题：** Zero-Shot to New Robots: Introducing Dream-1

@@ -8,12 +8,11 @@ tags:
   - vla
   - u-tokyo
 status: complete
-updated: 2026-11-11
+updated: 2026-12-10
 project_id: cac-async-act
 arxiv: "2611.11089"
 code: https://github.com/TakaOsa/ACT_Async
-original:
-  - ../../sources/papers/cac-async-act_arxiv_2611_11089.md
+original: ../../sources/papers/cac-async-act_arxiv_2611_11089.md
 related:
   - ../methods/action-chunking.md
   - ../entities/paper-act.md
@@ -83,6 +82,22 @@ flowchart LR
 | 平滑性 | CAC 显著降低加速度与 jerk（图 7、8，仅图示） | §5.1、§5.2 |
 
 要点：pen storage 上 Async 本身就把成功率从 30% 提到 63.3%，作者解释为动作变快后抓握更稳（§5.1，「plausible explanation」，未做对照验证）。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant I as imitate_episodes_async.py
+    participant Q as OverwriteQueue
+    participant P as ACTPolicy / OpenVLA-OFT Server
+    participant E as run_aloha_eval_async_cac.py (get_aloha_env)
+    I->>P: 启动策略训练与后台异步块推理线程
+    E->>Q: 采集 ALOHA 观测通过 OverwriteQueue 覆盖写入最新观测
+    P-->>Q: 将最新生成的历史对齐动作块（CAC）异步写回队列
+    Q-->>E: 控制线程以固定高频节拍消费平滑动作块避免顿挫停顿
+```
+上述时序依据 `TakaOsa/ACT_Async` 仓库 `imitate_episodes_async.py`（`OverwriteQueue`、`ACTPolicy`）与 `run_aloha_eval_async_cac.py`。
 
 ## 工程实践
 

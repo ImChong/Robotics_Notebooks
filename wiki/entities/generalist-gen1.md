@@ -4,9 +4,7 @@ tags: [company, embodied-foundation-model, manipulation, foundation-policy, scal
 status: complete
 title: GEN-1：把具身基础模型扩展到 Mastery（Generalist AI）
 updated: 2026-11-21
-original:
-  - ../../sources/blogs/generalist_gen1.md
-  - ../../sources/blogs/generalist_beyond_world_models.md
+original: ../../sources/blogs/generalist_gen1.md
 institutions: [generalist-ai]
 related:
   - ./generalist-ai-robotics.md
@@ -160,6 +158,10 @@ flowchart LR
 ```
 
 与本库概念页的关系：[VLA](../methods/vla.md) 页描述的「VLM 初始化 + 动作专家」是 GEN-1 刻意回避的路径；[World Action Models](../concepts/world-action-models.md) 页的「预测 + 动作耦合」被作者视为可吸收的思路之一，而非模型类别。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

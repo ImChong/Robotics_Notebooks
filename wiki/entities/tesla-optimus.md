@@ -15,6 +15,7 @@ related:
 sources:
   - ../../sources/blogs/leoinai_humanoid_robot_datacollection_2026-09-06.md
   - ../../sources/blogs/wechat_zane_hub_dexterous_hand_core_players_2026-11-03.md
+original: ../../sources/blogs/leoinai_humanoid_robot_datacollection_2026-09-06.md
 ---
 
 # Tesla Optimus
@@ -59,6 +60,20 @@ flowchart LR
     Train --> Optimus["Tesla Optimus 通用人形机器人 (整机栈与数据集未开源)"]
 ```
 
+## 核心机制
+
+Tesla Optimus：特斯拉人形机器人项目；曾大规模招聘 VR/外骨骼遥操作员采集示范；车队相机附带行人行为数据用于驾驶与感知。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
+
 ## 关联页面
 
 - [模仿学习](../methods/imitation-learning.md) — 延伸阅读，理解示范数据如何用于策略训练。
@@ -70,3 +85,8 @@ flowchart LR
 ## 参考来源
 
 - [LeoInAI Substack 摘录](../../sources/blogs/leoinai_humanoid_robot_datacollection_2026-09-06.md)
+
+## 推荐继续阅读
+
+- [humanoid-robot](./humanoid-robot.md)
+- [figure-ai](./figure-ai.md)

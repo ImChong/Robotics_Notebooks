@@ -8,8 +8,7 @@ status: complete
 project_id: nvidia-nsight-systems
 project: https://docs.nvidia.com/nsight-systems/UserGuide/index.html
 summary: "NVIDIA Nsight Systems 将 CPU、CUDA API、GPU kernel、内存拷贝及 NVTX 业务区间放在时间线上，帮助机器人团队定位推理到执行链路上的空档、同步等待与尾延迟。"
-original:
-  - ../../sources/sites/nvidia-nsight-systems-user-guide.md
+original: ../../sources/sites/nvidia-nsight-systems-user-guide.md
 sources:
   - ../../sources/sites/nvidia-nsight-systems-user-guide.md
 related:
@@ -65,6 +64,10 @@ flowchart LR
 ```
 
 源码运行时序图不适用：本页核对的是公开的 CLI 和报告接口，未核实可读的官方采集器/GUI 实现。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

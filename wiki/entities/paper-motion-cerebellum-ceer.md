@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, motion-cerebellum-survey, loco-manip-contact-survey, humanoid, loco-manipulation, whole-body-control, compliance, end-effector-root-interface, hierarchical-control, duke]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2605.19981"
 venue: "arXiv 2026"
 related:
@@ -15,6 +15,7 @@ sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md
   - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
 summary: "CEER（arXiv:2605.19981）提出 compliant end-effector-root 控制抽象：高层/中层只产生根部运动与末端位姿命令，低层统一 CEER policy 输出关节动作；仿真/真机报告 3.3 cm EE 跟踪精度、更低 jerk，以及房间级单物体任务最高 70% 成功率。"
+original: ../../sources/papers/motion_cerebellum_survey_47_ceer.md
 ---
 
 # CEER

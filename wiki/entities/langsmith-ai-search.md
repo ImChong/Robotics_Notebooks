@@ -8,8 +8,7 @@ updated: 2026-11-30
 summary: "用结构化条件先缩小轨迹候选，再用决策模型逐条判断是否发生了指定行为。"
 sources:
   - ../../sources/blogs/langsmith-langsmith-ai-search-official.md
-original:
-  - ../../sources/blogs/langsmith-langsmith-ai-search-official.md
+original: ../../sources/blogs/langsmith-langsmith-ai-search-official.md
 related:
   - ./langsmith.md
   - ../methods/ai-benchmark-evaluation.md
@@ -42,6 +41,10 @@ SmithDB 将不同 SDK 的跟踪归一成去重 trajectory。结构化筛选候�
 flowchart LR
   A["轨迹归一与去重"] --> B["结构化候选筛选"] --> C["按预算组装轨迹"] --> D["决策模型逐条判断"] --> E["流式证据候选"]
 ```
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

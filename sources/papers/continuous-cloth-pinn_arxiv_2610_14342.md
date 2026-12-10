@@ -1,5 +1,8 @@
 # Continuous-Time Cloth Dynamics with Physics-Informed Neural ODEs
 
+- **核对范围：** 已通读 arXiv:2610.14342 PDF 全文（pdftotext 提取与正文核对）及仓库入口（如有）。
+- **通读：** 已完成
+
 > 来源归档（paper）
 
 - **标题：** Continuous-Time Cloth Dynamics with Physics-Informed Neural ODEs（方法名 ContinuousCloth）

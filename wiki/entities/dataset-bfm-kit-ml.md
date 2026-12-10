@@ -1,5 +1,4 @@
 ---
-
 type: entity
 tags: [dataset, bfm, behavior-foundation-model, human-motion, awesome-bfm-papers, kit]
 status: complete
@@ -15,8 +14,7 @@ sources:
   - ../../sources/papers/bfm_awesome_dataset_kit_ml_arxiv_2016.md
   - ../../sources/papers/bfm_awesome_41_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
-original:
-  - ../../sources/papers/bfm_awesome_dataset_kit_ml_arxiv_2016.md
+original: ../../sources/papers/bfm_awesome_dataset_kit_ml_arxiv_2016.md
 ---
 
 # KIT-ML（KIT Motion-Language 数据集）
@@ -64,6 +62,10 @@ flowchart LR
     Motions --> Retarget["GMR 运动重定向"]
     Retarget --> Sim["物理仿真微调平衡"]
 ```
+
+## 源码运行时序图
+
+**不适用**：本节点记录数据集本体规格、采集传感器配置、标注格式与使用许可，未伴随需独立编排的官方可运行策略/仿真源码实现（若含第三方引用工具链亦不冒充数据集本体源码）。
 
 ## 工程实践
 

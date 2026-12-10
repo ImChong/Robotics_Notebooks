@@ -8,8 +8,7 @@ status: complete
 updated: 2026-12-04
 tags: [paper, vision-to-code, agentic-rl, 3d-reconstruction, visual-representation]
 summary: "CodingDINO 让视觉语言模型经由写代码、执行渲染、对照目标与修订的多轮强化学习重建图像和视频，并用可编辑程序表达重建结果。"
-original:
-  - ../../sources/papers/codingdino_arxiv_2611_40817.md
+original: ../../sources/papers/codingdino_arxiv_2611_40817.md
 sources:
   - ../../sources/papers/codingdino_arxiv_2611_40817.md
 related:
@@ -53,6 +52,21 @@ flowchart LR
   render --> reward["有效性门控与终局视觉一致性"]
   reward -->|GRPO| agent
 ```
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant S as prepare_sft.sh + train_sft_h800.sh
+    participant R as train_rl.sh (GRPO)
+    participant I as ./v2c infer
+    participant B as research/vision2code_bench/scripts/score_worker.py
+    S->>R: 从 SFT 视觉代码生成数据训练初始化多模态权重后进入 Agentic RL（GRPO）
+    R->>I: 导出推理模型经命令行 ./v2c infer 执行多步渲染—修正编码循环
+    I->>B: 将生成网页/图表代码送入 score_worker.py 自动编译截图并量化视觉保真评分
+```
+上述时序依据 `Skywalker-yqz/CodingDINO` 仓库 `research/vision2code_sft/`、`vision2code_agentic_rl/` 与 `vision2code_bench/scripts/score_worker.py`。
 
 ## 工程实践
 

@@ -1,5 +1,8 @@
 # CraftNet CES 2026 新闻稿
 
+- **核对范围：** 受付费墙、登录/验证码拦截、访问失效或缺乏开放全文限制，暂未获取可核验的一手全文；仅保留既有元信息与公开摘要线索。
+- **通读：** 未完成
+
 - **标题：** Sharpa aims to manufacture time via its CraftNet VTLA model and stuns CES 2026 with live autonomous demos for fine manipulation
 - **类型：** site / press-release
 - **URL：** <https://technode.global/prnasia/sharpa-aims-to-manufacture-time-via-its-craftnet-vtla-model-and-stuns-ces-2026-with-live-autonomous-demos-for-fine-manipulation/>（PR Newswire 稿，日期 2026-01-19）

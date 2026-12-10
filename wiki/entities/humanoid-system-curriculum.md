@@ -20,8 +20,7 @@ related:
 sources:
   - ../../sources/courses/shenlan_humanoid_system_theory_practice.md
   - ../../sources/notes/know-how.md
-original:
-  - ../../sources/courses/shenlan_humanoid_system_curriculum_reading_hsc1.md
+original: ../../sources/courses/shenlan_humanoid_system_theory_practice.md
 summary: "深蓝学院《人形机器人系统—理论与实践》八章策展：G1 软硬件 → RL 双足 → LiDAR 定位 → A*/DWA → TARE/FAR 探索 → RealSense+YOLO 足球感知 → 大模型/VLN/NaVid，每节映射独立 wiki 节点。"
 ---
 
@@ -150,6 +149,10 @@ flowchart LR
 ## 核心原理
 
 课程把人形系统拆为「运动层（Ch2 RL 行走）→ 状态估计层（Ch3 LiDAR 建图定位、Ch7 线匹配 + EKF）→ 规划层（Ch4 A*/DWA、Ch5 TARE/FAR）→ 感知层（Ch6 RealSense + YOLO）→ 语义层（Ch8 语音/VLN）」，各层通过速度指令、位姿、地图等接口串联；每章配实践作业形成闭环（依据大纲归档）。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

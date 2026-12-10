@@ -2,7 +2,7 @@
 type: method
 tags: [evolutionary-computation, genetic-programming, program-synthesis, symbolic-regression, robotics]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 related:
   - ./genetic-algorithm.md
   - ./reinforcement-learning.md
@@ -12,6 +12,7 @@ sources:
   - ../../sources/papers/genetic_programming_foundations.md
   - ../../sources/papers/evolutionary_optimization_foundations.md
 summary: "遗传编程（GP）把程序/表达式本身当作个体，在函数与终端集合定义的语法空间中按适应度演化；它搜索程序结构，而不只是优化既定策略参数。"
+original: ../../sources/papers/genetic_programming_foundations.md
 ---
 
 # 遗传编程（Genetic Programming, GP）

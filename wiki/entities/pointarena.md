@@ -8,7 +8,7 @@ tags:
   - ai2
   - open-source
 status: complete
-updated: 2026-09-23
+updated: 2026-12-10
 arxiv: "2505.09990"
 code: https://github.com/pointarena/pointarena
 related:
@@ -23,6 +23,7 @@ sources:
   - ../../sources/sites/pointarena.md
   - ../../sources/repos/pointarena-pointarena.md
 summary: "PointArena（arXiv:2505.09990，UW+Ai2）：语言引导 pointing 的多模态 grounding 竞技场；探测 MLLM 将指令锚定到图像位置的能力。"
+original: ../../sources/papers/pointarena_arxiv_2505_09990.md
 ---
 
 # PointArena
@@ -64,6 +65,10 @@ summary: "PointArena（arXiv:2505.09990，UW+Ai2）：语言引导 pointing 的�
 - 与 RoboPoint affordance keypoint、RoboRefer 空间指代形成「点→区域→指代推理」谱系
 - 开源仓库支持 leaderboard 式横评
 - 读分时应区分 2D 图像 pointing 与 3D/度量指代（见 RoboRefer）
+
+## 核心机制
+
+PointArena（arXiv:2505.09990，UW+Ai2）：语言引导 pointing 的多模态 grounding 竞技场；探测 MLLM 将指令锚定到图像位置的能力。
 
 ## 源码运行时序图
 
@@ -109,6 +114,16 @@ sequenceDiagram
 ```
 
 图依据：pointarena/pointarena@16dab31，读过 README.md（Installation 与 Usage 命令段）、app.py（入口、ui_components 的按钮绑定、process_test、call_molmo、on_submit、on_manual_annotation_complete、save_to_json_file 等关键段）。未运行代码，未加载 Molmo 权重。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
 ## 关联页面
 

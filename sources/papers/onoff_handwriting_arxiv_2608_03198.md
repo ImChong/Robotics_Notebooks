@@ -1,4 +1,7 @@
 # OnOff: Bridging Online and Offline Handwriting via Differentiable Physical Rendering（arXiv:2608.03198）
+- **核对范围：** 已通读 arXiv:2608.03198 对应 PDF 全文（pdftotext 提取与正文核对）。
+- **通读：** 已完成
+
 
 > 来源归档（ingest）
 

@@ -3,10 +3,7 @@ type: entity
 tags: [entity, hardware, edge-ai, nvidia, jetson, onboard-compute, robotics, physical-ai]
 status: complete
 updated: 2026-11-07
-original:
-  - ../../sources/sites/nvidia-jetson-embedded-systems.md
-  - ../../sources/sites/nvidia-jetpack.md
-  - ../../sources/sites/jetson-linux-r392-welcome-and-can.md
+original: ../../sources/sites/nvidia-jetson-embedded-systems.md
 related:
   - ./jetson-ai-lab.md
   - ./holoscan-sensor-bridge.md
@@ -120,6 +117,10 @@ flowchart TB
 | **Thor SBSA** | Thor 走 **SBSA + CUDA 13** 统一安装器（与数据中心 Arm 栈对齐） |
 | **合作伙伴生态** | 工业 PC、边缘 appliance、整机方案 |
 | **NVIDIA IGX** | 工业级、功能安全导向的并行平台（门户另链） |
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

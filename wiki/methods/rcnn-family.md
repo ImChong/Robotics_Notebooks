@@ -7,7 +7,7 @@ tags:
   - two-stage
   - computer-vision
 status: complete
-updated: 2026-08-12
+updated: 2026-12-10
 summary: "R-CNN→Fast R-CNN→Faster R-CNN 两阶段检测演进：从外部区域提议到 RoI 池化共享卷积，再到 RPN 端到端提议，奠定现代检测精度基线。"
 related:
   - ../concepts/object-detection-metrics.md
@@ -18,7 +18,9 @@ related:
   - ../entities/transformer-cv-curriculum.md
   - ../queries/robot-perception-stack-selection-loop.md
 sources:
+  - ../../sources/papers/faster_rcnn_arxiv_1506_01497.md
   - ../../sources/courses/transformer_cv_applications_syllabus.md
+original: ../../sources/papers/faster_rcnn_arxiv_1506_01497.md
 ---
 
 # R-CNN 族（R-CNN / Fast R-CNN / Faster R-CNN）
@@ -92,6 +94,7 @@ flowchart LR
 
 ## 参考来源
 
+- [faster_rcnn_arxiv_1506_01497](../../sources/papers/faster_rcnn_arxiv_1506_01497.md)
 - [Transformer 视觉应用课程大纲](../../sources/courses/transformer_cv_applications_syllabus.md)
 
 ## 推荐继续阅读

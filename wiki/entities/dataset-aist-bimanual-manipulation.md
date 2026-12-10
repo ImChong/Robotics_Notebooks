@@ -5,7 +5,7 @@ tags:
   - real-robot
   - bimanual
   - aloha
-status: draft
+status: complete
 updated: 2026-10-20
 summary: "基于开源 ALOHA 主从遥操作采集的双臂数据集：1 万余条示范、100 余项任务，CC BY 4.0。"
 related:
@@ -14,7 +14,9 @@ related:
   - ../tasks/teleoperation.md
   - ../methods/imitation-learning.md
 sources:
+  - ../../sources/datasets/dataset-aist-bimanual-manipulation.md
   - ../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md
+original: ../../sources/datasets/dataset-aist-bimanual-manipulation.md
 ---
 
 # AIST Bimanual Manipulation Dataset
@@ -60,6 +62,10 @@ flowchart LR
   ORG --> DIST["CC BY 4.0 分发 (官网按任务预览 + 官方下载器批量获取)"]
 ```
 
+## 源码运行时序图
+
+**不适用**：本节点记录数据集本体规格、采集传感器配置、标注格式与使用许可，未伴随需独立编排的官方可运行策略/仿真源码实现（若含第三方引用工具链亦不冒充数据集本体源码）。
+
 ## 工程实践
 
 | 项 | 说明 |
@@ -80,6 +86,7 @@ flowchart LR
 
 ## 参考来源
 
+- [dataset-aist-bimanual-manipulation](../../sources/datasets/dataset-aist-bimanual-manipulation.md)
 - [2026-10-19 公众号综述：全球 85 个具身智能数据集全景](../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md)
 
 ## 推荐继续阅读

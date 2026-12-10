@@ -5,7 +5,7 @@ tags:
   - tactile
   - handheld-gripper
   - in-the-wild
-status: draft
+status: complete
 updated: 2026-11-18
 summary: "集成触觉传感器的手持夹爪采集的野外视觉触觉数据：2,700 余条示范、43 项任务。"
 related:
@@ -14,7 +14,9 @@ related:
   - ../concepts/visuo-tactile-fusion.md
   - ../tasks/manipulation.md
 sources:
+  - ../../sources/datasets/dataset-touch-in-the-wild.md
   - ../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md
+original: ../../sources/datasets/dataset-touch-in-the-wild.md
 ---
 
 # Touch in the Wild
@@ -61,6 +63,21 @@ flowchart LR
   PRE --> EVAL["精细操作验证\n试管插入 · 移液等"]
 ```
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as ROS 2 采集端 (GoPro + 触觉 JSON)
+    participant S as run_slam_pipeline.py / run_tactile_pipeline.py
+    participant Z as scripts_*_pipeline/*_generate_replay_buffer.py
+    participant P as python -m pretrain_mae.pretrain_mae
+    C->>S: 将录制会话整理至同目录并分别运行 SLAM 位姿配准或纯视触管线
+    S->>Z: 导出统一 Zarr 回放缓存 `dataset.zarr.zip`
+    Z->>P: 预训练 Visuo-Tactile MAE 并用于下游微调 Diffusion Policy 策略
+```
+上述时序依据 `YolandaXinyueZhu/touch_in_the_wild` 官方仓库 `run_slam_pipeline.py`、`run_tactile_pipeline.py`、`*_generate_replay_buffer.py` 与 `pretrain_mae.pretrain_mae`。
+
 ## 工程实践
 
 | 项 | 说明 |
@@ -84,6 +101,7 @@ flowchart LR
 
 ## 参考来源
 
+- [dataset-touch-in-the-wild](../../sources/datasets/dataset-touch-in-the-wild.md)
 - [2026-10-19 公众号综述：全球 85 个具身智能数据集全景](../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md)
 
 ## 推荐继续阅读

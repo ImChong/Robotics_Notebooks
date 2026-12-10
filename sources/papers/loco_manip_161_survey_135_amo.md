@@ -1,4 +1,7 @@
 # AMO
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://amo-humanoid.github.io/，3129 字符）。
+- **通读：** 已完成
+
 
 > 来源归档（ingest · 人形 Loco-Manip 161 篇长文 第 135/161）
 

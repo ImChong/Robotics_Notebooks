@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vision-language-model, multimodal, q-former, blip2, salesforce, zero-shot, foundation-model]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2301.12597"
 code: https://github.com/salesforce/LAVIS
 related:
@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/blip2_arxiv_2301_12597.md
   - ../../sources/repos/lavis-blip2.md
 summary: "BLIP-2（Salesforce，arXiv:2301.12597）：冻结图像编码器与 LLM，仅训 Q-Former 桥接模态；高效视觉–语言预训练，支撑零样本 caption/VQA；LAVIS 与 Hugging Face 已开源。"
+original: ../../sources/papers/blip2_arxiv_2301_12597.md
 ---
 
 # BLIP-2

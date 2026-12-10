@@ -1,5 +1,4 @@
 ---
-
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, meta]
 status: complete
@@ -16,6 +15,7 @@ sources:
   - ../../sources/papers/bfm_awesome_proto_rl_icml_2021.md
   - ../../sources/papers/bfm_awesome_41_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
+original: ../../sources/papers/bfm_awesome_proto_rl_icml_2021.md
 ---
 
 # Reinforcement Learning with Prototypical Representations
@@ -91,7 +91,12 @@ flowchart TD
 - 边界很硬：intrinsic 预训练不替代任务奖励，它提供的是 **探索覆盖**，下游仍需任务奖励（论文 §4.4 中为 r_t + α·r̂_t）。
 - 本页为清单坐标（awesome-bfm #27/41，**03 Intrinsic reward 预训练**，2021 · ICML，代码 <https://github.com/denisyarats/proto>）；量化 benchmark、消融与实机指标以原文 PDF 为准。
 
-## 常见误区
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 1. Intrinsic 预训练不替代任务奖励；它提供 **探索覆盖**，下游仍需任务奖励。
 
@@ -100,7 +105,21 @@ flowchart TD
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 与其他页面的关系
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as train.py (Workspace)
+    participant D as envs/dmc & ReplayBuffer
+    participant P as proto.py (Encoder + Prototypes)
+    U->>D: 初始化 DeepMind Control 环境并收集无监督探索轨迹
+    D->>P: 送入像素观测经 Encoder.encode 映射至嵌入并在线更新原型中心
+    P-->>U: 基于 k-NN 原型分布计算熵内在奖励驱动 RL 预训练与下游微调
+```
+上述时序依据 `denisyarats/proto` 官方仓库 `train.py` 与 `proto.py`（`Encoder.encode`、原型聚类内在奖励模块）。
+
+## 关联页面
 
 - [Reinforcement Learning (RL, 强化学习)](../methods/reinforcement-learning.md) — 编码器/原型预训练后冻结，下游再学习任务策略，不能把两个阶段的数据预算混算。
 - [Policy Optimization](../methods/policy-optimization.md) — kNN 状态熵改变探索奖励；表示学习不替代下游策略优化，需单独核对其更新目标。

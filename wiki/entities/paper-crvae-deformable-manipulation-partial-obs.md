@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, deformable, world-model, mpc, quadruped]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2609.10308"
 related:
   - ../tasks/manipulation.md
@@ -11,6 +11,7 @@ related:
 sources:
   - ../../sources/papers/crvae_deformable_manipulation_arxiv_2609_10308.md
 summary: "cRVAE Deformable Manipulation（arXiv:2609.10308）：cRVAE full-shape from corner nodes; 350x faster than XPBD rope; Go2 collaborative rope avoidance；截至入库日未见官方代码。"
+original: ../../sources/papers/crvae_deformable_manipulation_arxiv_2609_10308.md
 ---
 
 # cRVAE Deformable Manipulation（arXiv:2609.10308）

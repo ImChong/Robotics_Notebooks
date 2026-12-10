@@ -3,8 +3,7 @@ type: entity
 tags: [physical-ai, foundation-model, humanoid, china-embodied, light-origins, company]
 status: complete
 updated: 2026-12-03
-original:
-  - ../../sources/sites/lightorigins-about.md
+original: ../../sources/sites/lightorigins-about.md
 related:
   - ./light-o1.md
   - ./light-react.md
@@ -86,6 +85,10 @@ flowchart LR
   deploy --> loop["真实世界反馈 → 持续学习"]
   loop --> pre
 ```
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

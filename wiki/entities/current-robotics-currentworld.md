@@ -121,6 +121,10 @@ flowchart TB
 
 与 [GigaWorld-1](./paper-gigaworld-1-policy-evaluation.md) / [SC3-Eval](./paper-sc3-eval.md) 同属「WM 当策略评估器」；CurrentWorld-0 额外把 **人类接管纠正** 做成同一环境里的数据工厂，而不是只做离线打分。
 
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
+
 ## 工程实践
 
 | 检查项 | 截至 2026-08-17 的结论 |

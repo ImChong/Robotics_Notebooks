@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2304.11496"
 summary: "LongchaoDa AwesomeSim2Real 收录；分组 Transportation Environments。 本页是清单索引，细节以原文为准。"
 related:
@@ -15,6 +15,7 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_2304_11496_autovrl-a-high-fidelity-autonomous-groun.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+original: ../../sources/papers/lc_awesome_sim2real_2304_11496_autovrl-a-high-fidelity-autonomous-groun.md
 ---
 
 # AutoVRL
@@ -95,10 +96,30 @@ LongchaoDa AwesomeSim2Real 收录；分组 Transportation Environments。 本页
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的分组标签当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant T as AutoVRL_Train.py
+    participant S as Env/ (Bullet 物理 + XTENTH-CAR + GPS/IMU/LiDAR)
+    participant P as Stable-Baselines3 DRL
+    participant E as AutoVRL_Evaluate.py
+    T->>S: 启动 1/10 阿克曼小车数字孪生与 20m/50m 室外城市环境
+    S->>P: 输出多传感器观测驱动 SB3 策略训练并落盘权重
+    P->>E: 加载模型评估导航成功率、避障碰撞及向实体车迁移可行性
+```
+上述时序依据 `Shathushan-Sivashangaran/AutoVRL` 官方仓库 `AutoVRL_Train.py`、`Env/` 与 `AutoVRL_Evaluate.py`。
 
 ## 关联页面
 

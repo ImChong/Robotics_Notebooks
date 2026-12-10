@@ -4,10 +4,9 @@ project_id: cairn-frozen-vla-object-trajectory
 arxiv: "2611.34914"
 tags: [paper, vla, manipulation, flow-matching, motion-planning, upenn, athena-rc]
 status: complete
-updated: 2026-11-29
+updated: 2026-12-10
 summary: "Cairn 从抓取后的场景和物体点云生成 SE(3) 搬运路线，在测试时与冻结 π0.5 双向协商；1,941 个留出布局上由 24.5% 升至 95.1%，但从已抓起物体开始。"
-original:
-  - ../../sources/papers/cairn_arxiv_2611_34914.md
+original: ../../sources/papers/cairn_arxiv_2611_34914.md
 sources:
   - ../../sources/papers/cairn_arxiv_2611_34914.md
 related:
@@ -77,6 +76,10 @@ flowchart LR
 - [OmniGuide](paper-omniguide-spatial-guidance-fields.md) 同样给冻结策略做几何引导，但此论文的 OmniGuide 对照使用末端局部避障场及目标吸引项；Cairn 给的是持物整段路线和朝向，即使先知道目标位置，局部吸引也可能卡在挡板前。
 - 引用的 3D HAMSTER 对照给末端的位置路线，不包含物体旋转；论文将两者接在同一 Cairn 引导低层上比较。这个差异与门缝转向的任务要求有关，不能外推到所有末端规划。
 - 定死抓取时的路线后，在 LIBERO-PRO 被引导子集下降 2.3 个百分点；在 LIBERO-Shift 的单种子消融变化很小。双向耦合的收益不是所有模式都相同。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

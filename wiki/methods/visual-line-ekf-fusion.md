@@ -15,6 +15,7 @@ related:
 sources:
   - ../../sources/courses/shenlan_humanoid_system_theory_practice.md
 summary: "空间视觉定位—EKF 融合：运动模型预测 + 线匹配观测更新，输出平滑赛场位姿；课程 7.3，衔接检测/匹配与足球决策。"
+original: ../../sources/courses/shenlan_humanoid_system_theory_practice.md
 ---
 
 # 线特征视觉定位的 EKF 融合

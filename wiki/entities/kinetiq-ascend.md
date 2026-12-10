@@ -17,6 +17,7 @@ related:
 sources:
   - ../../sources/blogs/thehumanoid_kinetiq_ascend.md
 summary: "KinetIQ Ascend（Humanoid, 2026）在 CFM 基座操作 VLA 上叠加真机 24/7 PPO RL 后训练：解耦 Thor 采样/云端训练、prefix-CFM 稳定异步 chunk、稀疏奖励与在线 A/B 基线；Alpha 双臂三项产线任务数天 robot-time 达 42%–2× 吞吐与 10–20× 失败率下降。"
+original: ../../sources/blogs/thehumanoid_kinetiq_ascend.md
 ---
 
 # KinetIQ Ascend（Humanoid · 真机 VLA 强化学习后训练）
@@ -131,6 +132,15 @@ flowchart TB
 2. **车队 = rollout worker**；监督介入即奖励信号。
 3. **RL rollout → 下一代预训练数据**（零 embodiment gap）。
 4. **24/7 真机 RL** 作为部署前压力测试。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 常见误区或局限
 

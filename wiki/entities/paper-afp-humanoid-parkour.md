@@ -6,10 +6,9 @@ venue: "arXiv preprint"
 tags: [paper, humanoid, parkour, contact-force, locomotion, amp]
 status: complete
 date: 2026-12-04
-updated: 2026-12-09
+updated: 2026-12-10
 summary: "从仿真重放的人形越障示范中提取接触力与刚体加速度，与运动先验一起训练深度视觉策略；A3 Ultra 在四项训练范围边界条件中实机成功 19/20。"
-original:
-  - ../../sources/papers/afp_parkour_arxiv_2612_07133.md
+original: ../../sources/papers/afp_parkour_arxiv_2612_07133.md
 sources:
   - ../../sources/papers/afp_parkour_arxiv_2612_07133.md
 related:
@@ -80,6 +79,10 @@ flowchart TD
 - 接触二值标签不足以区分支撑效果：手在箱体上沿与正面的反力方向截然不同，训练期引入 13 个刚体的三维接触合力与线/角加速度分布（120 维）是关键增量。
 - 实机与仿真需分开读数：A3 Ultra 在四项边界条件实机总计 19/20，仿真同四项 400/400，但表 IV 的最大高度增量（+50 cm）与偏航端点（±30°）仅代表单次成功端点，不等于区间可靠性。
 - 工程复现需对齐动力学口径：区分环境施力反号、躯干轴旋转（不做相对加速度扣除）与 MuJoCo 比力读数，且对照实验须统一箱体、观测与试验预算。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

@@ -3,11 +3,10 @@ type: entity
 project_id: assembling-two-parts-in-one-hand
 tags: [paper, dexterous-manipulation, in-hand-assembly, reinforcement-learning, sim2real, hku, hkust-gz, hkust, eth]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2609.10137"
 code: https://github.com/LTBGbird/in-hand-assembly
-original:
-  - ../../sources/papers/assembling-two-parts-in-one-hand_arxiv_2609_10137.md
+original: ../../sources/papers/assembling-two-parts-in-one-hand_arxiv_2609_10137.md
 related:
   - ../tasks/manipulation.md
   - ../concepts/contact-rich-manipulation.md
@@ -75,6 +74,10 @@ flowchart TD
 ```
 
 图依据：论文 §3.1–§3.5、附录 A、B。
+
+## 源码运行时序图
+
+**不适用**：官方仓 `LTBGbird/in-hand-assembly` 截至本次核查仅含占位说明（计划 2026-11 前公开），尚无可执行训练或控制代码。
 
 ## 工程实践
 

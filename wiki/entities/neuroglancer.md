@@ -12,11 +12,16 @@ related:
 sources:
   - ../../sources/repos/neuroglancer.md
 summary: "Google 开源的 WebGL 体数据浏览器，支持 precomputed/N5/Zarr/DVID 等格式，是连接组 EM 与分割数据的标准交互前端。"
+original: ../../sources/repos/neuroglancer.md
 ---
 
 # Neuroglancer
 
 **Neuroglancer** 是 Google 开源的 **WebGL 体数据可视化客户端**（Apache-2.0），可显示任意朝向的截面、3D mesh 与 skeleton。它 **纯前端运行**，通过 HTTP 读取远程数据，被 [Male CNS](./male-cns-connectome.md)、[FlyWire](./flywire.md)、[neuPrint](./neuprint.md) 等 **嵌入为默认 3D 视图**。
+
+## 一句话定义
+
+**Neuroglancer**：Google 开源的 WebGL 体数据浏览器，支持 precomputed/N5/Zarr/DVID 等格式，是连接组 EM 与分割数据的标准交互前端。
 
 ## 英文缩写速查
 
@@ -60,6 +65,10 @@ python -m neuroglancer  # 本地启动查看器
 - **非官方 Google 产品：** 维护节奏依赖社区与 Google 贡献者。
 - **WebGL 要求：** 需 WebGL 2.0 + `EXT_color_buffer_float`；远程桌面或无 GPU 环境可能失败。
 - **大体积延迟：** TB 级数据仍受网络与 tile 缓存限制；离线分析应配合 DVID / 本地 precomputed。
+
+## 核心机制
+
+Google 开源的 WebGL 体数据浏览器，支持 precomputed/N5/Zarr/DVID 等格式，是连接组 EM 与分割数据的标准交互前端。
 
 ## 源码运行时序图
 

@@ -5,7 +5,7 @@ project: https://alignment.anthropic.com/2026/neuron-basis-applications/
 venue: Anthropic Alignment Science Blog（官方技术研究文章）
 tags: [anthropic, mechanistic-interpretability, neural-networks, ai-safety, llm]
 status: complete
-updated: 2026-11-29
+updated: 2026-12-10
 summary: "Anthropic 以原生神经元做零标签检测和行为引导，并用权重证据辅助 LoRA 审计，验证只看单一输出格式不足以证明遗忘。"
 related:
   - ./paper-anthropic-neuron-basis-theory.md
@@ -14,8 +14,7 @@ related:
   - ../concepts/out-of-distribution-generalization.md
 sources:
   - ../../sources/papers/anthropic-neuron-basis-applications.md
-original:
-  - ../../sources/papers/anthropic-neuron-basis-applications.md
+original: ../../sources/papers/anthropic-neuron-basis-applications.md
 ---
 
 # Returning to the Neuron Basis for Interpretability, Part 2: Using Neurons For Safety Applications｜回到神经元基底（下）：用神经元做安全研究
@@ -94,6 +93,10 @@ flowchart TD
 2. 按[模型基准评测](../methods/ai-benchmark-evaluation.md)分开报告低误报召回、排序效果和真实部署阈值。
 3. 对 LoRA 审计用可核验的基座、保留对照和独立复核；预先约束可用的评测数据。
 4. 对遗忘分开测试输出选择、保留能力和干扰因素；避免把单一分数变化误读成删除。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

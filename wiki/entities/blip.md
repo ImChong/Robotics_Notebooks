@@ -7,14 +7,16 @@ tags:
   - deep-learning
   - foundation-model
 status: complete
-updated: 2026-08-12
+updated: 2026-12-10
 summary: "BLIP 统一理解与生成的图文预训练：通过自举过滤噪声网图，并联合对比、匹配与语言模型目标，为后续 BLIP-2 奠基。"
 related:
   - ../concepts/multimodality-basics.md
   - ../overview/multimodal-llm-development.md
   - ../entities/transformer-cv-curriculum.md
 sources:
+  - ../../sources/papers/blip_arxiv_2201_12086.md
   - ../../sources/courses/transformer_cv_applications_syllabus.md
+original: ../../sources/papers/blip_arxiv_2201_12086.md
 ---
 
 # BLIP
@@ -48,6 +50,21 @@ flowchart LR
   TXT["文本/指令"] --> LLM
 ```
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant P as pretrain.py
+    participant F as CapFilt 自举数据过滤
+    participant T as train_caption.py / train_vqa.py / train_retrieval.py
+    participant I as predict.py / eval_nocaps.py
+    P->>F: 先训练 Captioner 与 Filter 清洗大规模嘈杂图文网页对
+    F->>T: 以清洗后的高纯度样本联合优化 ITC / ITM / LM 目标并按任务微调
+    T-->>I: 通过 predict.py 与 eval_nocaps.py 完成生成式描述与问答推理
+```
+上述时序依据 `salesforce/BLIP` 仓库（已归档集成至 LAVIS）`pretrain.py`、`train_*.py` 与 `predict.py`/`eval_nocaps.py`。
+
 ## 工程实践
 
 | 项 | 建议 |
@@ -71,6 +88,7 @@ flowchart LR
 
 ## 参考来源
 
+- [blip_arxiv_2201_12086](../../sources/papers/blip_arxiv_2201_12086.md)
 - [Transformer 视觉应用课程大纲](../../sources/courses/transformer_cv_applications_syllabus.md)
 
 ## 推荐继续阅读

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-models, survey-curated, embodied-wm-six-routes]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
 arxiv: "2206.14176"
 related:
   - ../overview/embodied-wm-six-routes-technology-map.md
@@ -10,8 +10,10 @@ related:
   - ../methods/generative-world-models.md
   - ../concepts/world-action-models.md
 sources:
+  - ../../sources/papers/daydreamer_arxiv_2206_14176.md
   - ../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
 summary: "DayDreamer（具身世界模型六路线专题）：世界模型直接在真实机器人上训练策略，无需仿真。"
+original: ../../sources/papers/daydreamer_arxiv_2206_14176.md
 ---
 
 # DayDreamer
@@ -58,6 +60,10 @@ flowchart LR
 | **出处** | [arXiv:2206.14176](https://arxiv.org/abs/2206.14176) |
 | **文内角色** | 世界模型直接在真实机器人上训练策略，无需仿真。 |
 
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+
 ## 结论
 
 **DayDreamer 在六路线框架下的读法：先看预测输出被谁消费，再看是否改善真实行动——而非只看网络新旧或画面观感。**
@@ -78,6 +84,16 @@ flowchart LR
 - **对照要点**：DayDreamer 把 Dreamer 的想象训练直接搬到 **真机在线学习**；GR00T-Dreams 一类是先 **离线生成轨迹再训练**——前者的瓶颈是真机安全与磨损，后者是生成数据的动作可执行性。
 - **跨路线区分**：学习主导型的闭环职责是「训练时用想象经验训练策略」；与其他路线的分界是 **预测结果被谁消费**，不是模型架构或参数量。定量对照回到各自原文，本页不做跨论文数字拼接。
 
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
+
 ## 关联页面
 
 - [具身世界模型六路线技术地图](../overview/embodied-wm-six-routes-technology-map.md)
@@ -88,6 +104,7 @@ flowchart LR
 
 ## 参考来源
 
+- [daydreamer_arxiv_2206_14176](../../sources/papers/daydreamer_arxiv_2206_14176.md)
 - [wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md](../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md)
 - [arXiv PDF](https://arxiv.org/pdf/2206.14176)：已通读方法部分（实验与附录以略读为准）：§1 引言（略读）、§2 Approach（World Model Learning、Actor Critic Learning、Fig.2–3）；实验仅略读
 

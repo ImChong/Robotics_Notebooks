@@ -6,6 +6,9 @@
 - **原项目：** <https://github.com/RealXiaoze/humanoid-motion-intelligence>
 - **归档依据：** 用户提供的 30 页 PDF；以下是跨主题索引和逐篇独立详情入口，不转录原文。
 - **独立文章节点：** [具身智能从入门到精通 Day 1：数据与重定向](../../wiki/overview/humanoid-motion-intelligence-day1-data-retargeting.md)
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://github.com/RealXiaoze/humanoid-motion-intelligence，18942 字符）。
+- **通读：** 已完成
+
 
 ## 主线
 

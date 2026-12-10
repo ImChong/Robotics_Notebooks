@@ -2,7 +2,7 @@
 type: entity
 tags: [planning, navigation, visibility-graph, cmu, open-source, exploration]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 related:
   - ./tare-planner.md
   - ../tasks/autonomous-exploration.md
@@ -16,6 +16,7 @@ sources:
   - ../../sources/sites/cmu-exploration.md
   - ../../sources/courses/shenlan_humanoid_system_theory_practice.md
 summary: "FAR Planner：CMU 动态可见图快速可尝试路由规划器，多边形障碍 + 局部/全局双层图更新，支持已知图与未知 attemptable 导航；课程 5.3，已开源。"
+original: ../../sources/repos/far_planner.md
 ---
 
 # FAR Planner

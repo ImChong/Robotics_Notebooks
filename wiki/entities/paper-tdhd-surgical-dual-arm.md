@@ -7,7 +7,7 @@ tags:
   - dual-arm
   - safety
 status: complete
-updated: 2026-10-16
+updated: 2026-12-10
 arxiv: "2608.09125"
 related:
   - ../methods/vla.md
@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/tdhd-surgical-dual-arm_arxiv_2608_09125.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md
 summary: "双臂手术 VLA 的轨迹分歧视界决策：生成两份轻微扰动的动作计划，分歧扩大时提前停下重规划，减少固定长度执行累积偏差，提升针与组织操作可靠性。"
+original: ../../sources/papers/tdhd-surgical-dual-arm_arxiv_2608_09125.md
 ---
 
 # TDHD（arXiv:2608.09125）
@@ -100,6 +101,16 @@ flowchart TD
 2. 开源结论：**待核实** — 以项目页/仓库实际链接为准。
 3. 横向对照见 [技术地图](../overview/vla-weekly-trends-2026-08-10-part1-technology-map.md)，避免与同 arXiv 重复造页。
 
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
+
 ## 关联页面
 
 - [VLA（Vision-Language-Action）](../methods/vla.md)
@@ -109,6 +120,7 @@ flowchart TD
 
 ## 参考来源
 
+- [tdhd-surgical-dual-arm_arxiv_2608_09125](../../sources/papers/tdhd-surgical-dual-arm_arxiv_2608_09125.md)
 - [wechat_duomo_vla_weekly_trends_2026-08-10_part1.md](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md)
 - [arXiv:2608.09125](https://arxiv.org/abs/2608.09125)
 - [arXiv PDF](https://arxiv.org/pdf/2608.09125)：已通读方法部分（实验与附录以略读为准）：§III 方法（A–C）、§IV.A 实验设置；§IV.B–E 实验与消融略读

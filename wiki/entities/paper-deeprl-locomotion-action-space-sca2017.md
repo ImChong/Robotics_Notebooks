@@ -1,10 +1,9 @@
 ---
-
 type: entity
 tags: [reinforcement-learning, locomotion, action-space, character-animation, pd-control, xbpeng, ubc]
 status: complete
 summary: "SCA 2017：在步态模仿任务上对比扭矩、肌肉激活、目标关节角（PD）与目标角速度四种 DeepRL 动作空间，论证带局部反馈的高层参数化通常学得更快、更鲁棒、运动质量更好。"
-updated: 2026-09-28
+updated: 2026-12-10
 arxiv: "1611.01055"
 venue: curated
 related:
@@ -17,11 +16,16 @@ related:
   - ../concepts/character-animation-vs-robotics.md
 sources:
   - ../../sources/papers/deeprl_locomotion_action_space_sca2017.md
+original: ../../sources/papers/deeprl_locomotion_action_space_sca2017.md
 ---
 
 # Learning Locomotion Skills Using DeepRL: Does the Choice of Action Space Matter?
 
 **一句话定义**：在 **平面物理角色** 的 **步态周期模仿** 上，用深度 RL **对照四种动作参数化**（扭矩、肌肉激活、**目标关节角 + PD**、目标关节角速度），从 **学习时间、鲁棒性、运动质量与策略查询率** 论证 **高层动作空间 + 局部反馈** 往往优于端到端扭矩控制。
+
+## 一句话定义
+
+**Learning Locomotion Skills Using DeepRL: Does the Choice of Action Space Matter?**：SCA 2017：在步态模仿任务上对比扭矩、肌肉激活、目标关节角（PD）与目标角速度四种 DeepRL 动作空间，论证带局部反馈的高层参数化通常学得更快、更鲁棒、运动质量更好。
 
 ## 英文缩写速查
 
@@ -86,11 +90,32 @@ flowchart TB
 - 它对比的是接口语义，**不含 Kp/Kd 扫参与随机化** 的工程细节 — 后者见 [Kp/Kd 设置 Query](../queries/legged-humanoid-rl-pd-gain-setting.md)。
 - 定位上是 [Xue Bin Peng](./xue-bin-peng.md) 研究线的起点，也是后续 Cassie / 四足文献里「目标角 + PD 内环 vs 直驱扭矩」之争的前史锚点。
 
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
 ## 常见误区或局限
 
 - **平面角色 ≠ 真机人形**：结论用于 **解释接口直觉**，迁移到 Cassie / Unitree 时必须叠加 **接触模型、执行器带宽与观测噪声** 单独验证。
 - **模仿步态 ≠ 奖励塑形 locomotion**：任务是 **跟踪周期步态**，与 **速度指令、地形课程** 等 RL locomotion 的 reward 设计不同；读此文应聚焦 **动作语义**，而非照搬 reward。
 - **PD 增益未单独扫参**：论文对比的是 **接口族**，不是 [Kp/Kd 随机化](../queries/domain-randomization-guide.md) 的工程细节 — 后者见后续 Cassie / legged_gym 文献。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant M as Main.cpp
+    participant S as DrawScenarioTrain* / DrawScenarioPoliEval
+    participant L as learning/ACTrainer.cpp (ACLearner)
+    participant B as BulletPhysics + Caffe
+    M->>S: 根据配置实例化 Actor-Critic 地形跑酷训练或评估场景
+    S->>B: 步进刚体物理并通过动作空间接口（关节力矩/PD 目标等）施加控制
+    B->>L: 将轨迹转移送入 ACLearner 在 Caffe 网络执行梯度更新
+    L-->>S: 下发新策略权重复测跨障碍奔跑与翻滚表现
+```
+上述时序依据 `xbpeng/DeepTerrainRL` 官方仓库 `Main.cpp`、`learning/ACTrainer.cpp` 与 Bullet/Caffe 场景接口。
 
 ## 与其他页面的关系
 

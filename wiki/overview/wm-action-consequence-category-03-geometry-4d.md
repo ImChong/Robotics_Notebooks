@@ -2,7 +2,7 @@
 type: overview
 tags: [world-models, world-action-models, category-hub, survey]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 summary: "世界模型动作后果专题 · 03（3 篇）— RGB 之外补深度、光流与可仿真世界"
 related:
   - ./robot-world-models-action-consequence-technology-map.md
@@ -12,11 +12,16 @@ related:
 sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_robot_world_models_action_consequence_2026.md
   - ../../sources/papers/4d_wam_arxiv_2608_08023.md
+original: ../../sources/papers/4d_wam_arxiv_2608_08023.md
 ---
 
 # 世界模型动作后果分类 03：3D/4D 几何与环境层
 
 > **分类页**：对应 [具身智能研究室 · 世界模型动作后果专题](https://mp.weixin.qq.com/s/a5ZDDv70CLDfY98mfviWuA) 的 **03 3D/4D 几何与环境层** 段；总地图见 [动作后果技术地图](./robot-world-models-action-consequence-technology-map.md)。
+
+## 一句话定义
+
+**世界模型动作后果分类 03：3D/4D 几何与环境层**：世界模型动作后果专题 · 03（3 篇）— RGB 之外补深度、光流与可仿真世界
 
 ## 英文缩写速查
 
@@ -46,6 +51,25 @@ flowchart LR
     Core --> L3["可仿真 3D 世界引擎: EmbodiedGen V2 (任务驱动生成 sim-ready 环境)"]
 ```
 
+## 为什么重要
+
+- 为世界模型动作后果分类 03：3D/4D 几何与环境层研究与工程实践提供明确的方法基线、系统边界与可复现参考。
+- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
+
+## 核心机制
+
+世界模型动作后果专题 · 03（3 篇）— RGB 之外补深度、光流与可仿真世界
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
+
 ## 关联页面
 
 - [World Action Models](../concepts/world-action-models.md)
@@ -56,3 +80,8 @@ flowchart LR
 
 - [wechat_embodied_ai_lab_robot_world_models_action_consequence_2026.md](../../sources/blogs/wechat_embodied_ai_lab_robot_world_models_action_consequence_2026.md)
 - [4D-WAM 论文摘录](../../sources/papers/4d_wam_arxiv_2608_08023.md)
+
+## 推荐继续阅读
+
+- [robot-world-models-action-consequence-technology-map](./robot-world-models-action-consequence-technology-map.md)
+- [wm-action-consequence-category-04-eval-posttrain](./wm-action-consequence-category-04-eval-posttrain.md)

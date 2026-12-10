@@ -1,4 +1,7 @@
 # D4RT — Efficiently Reconstructing Dynamic Scenes One D4RT at a Time
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://d4rt-paper.github.io/，4947 字符）。
+- **通读：** 已完成
+
 
 > 来源归档（ingest · 项目页）
 

@@ -1,5 +1,8 @@
 # LightNav-0：以规模化 Real2Sim2Real 实现零样本通用导航
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://www.lightorigins.com/blog/lightnav-0，HTTP 200 可读文本 19337 字符）。
+- **通读：** 已完成
+
 > 来源归档（blog / Light Origins Tech Blog）
 
 - **标题：** LightNav-0：以规模化 Real2Sim2Real 实现零样本通用导航

@@ -1,4 +1,7 @@
 # FlashDexRetarget（arXiv:2610.01849）
+- **核对范围：** 已通读 arXiv:2610.01849 对应 PDF 全文（pdftotext 提取与正文核对）。
+- **通读：** 已完成
+
 
 > 来源归档（ingest）
 
@@ -51,4 +54,3 @@
 - [项目主页](https://holiday-robot.github.io/FlashDexRetarget/)
 - [补充视频](https://holiday-robot.github.io/FlashDexRetarget/static/videos/flashdexretarget_supp.mp4)
 - **源码：** 待发布；状态见[官方仓库归档](../repos/flashdexretarget.md)。
-

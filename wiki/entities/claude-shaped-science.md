@@ -12,11 +12,16 @@ related:
 sources:
   - ../../sources/sites/anthropic-claude-shaped-science.md
   - ../../sources/sites/every-joule.md
+original: ../../sources/sites/every-joule.md
 ---
 
 # Claude-shaped science：适配 AI 能力的科研选题
 
 **Claude-shaped science** 是 Matthew Schwartz 在 Anthropic 发布的科研实践文章，主张先匹配代理的计算优势，再由人确定值得研究的问题；不是一项机器人控制算法。
+
+## 一句话定义
+
+**Claude-shaped science：适配 AI 能力的科研选题**：Matthew Schwartz 的客座文章：选择适合代理执行和外部核验的问题，并由领域专家判断科学价值；BootLoops 是相关工具实践。
 
 ## 英文缩写速查
 

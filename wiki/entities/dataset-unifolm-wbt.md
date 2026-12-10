@@ -5,7 +5,7 @@ tags:
   - real-robot
   - humanoid
   - whole-body
-status: draft
+status: complete
 updated: 2026-10-20
 summary: "宇树 G1 人形全身操作开源数据合集：55 个子数据集，约 1.26 万片段、132 小时（截至 2026-09）。"
 related:
@@ -14,7 +14,9 @@ related:
   - ../tasks/teleoperation.md
   - ../methods/vla.md
 sources:
+  - ../../sources/datasets/dataset-unifolm-wbt.md
   - ../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md
+original: ../../sources/datasets/dataset-unifolm-wbt.md
 ---
 
 # UnifoLM-WBT Dataset
@@ -62,6 +64,10 @@ flowchart LR
   ACT --> DS
 ```
 
+## 源码运行时序图
+
+**不适用**：本节点记录数据集本体规格、采集传感器配置、标注格式与使用许可，未伴随需独立编排的官方可运行策略/仿真源码实现（若含第三方引用工具链亦不冒充数据集本体源码）。
+
 ## 工程实践
 
 | 项 | 说明 |
@@ -82,6 +88,7 @@ flowchart LR
 
 ## 参考来源
 
+- [dataset-unifolm-wbt](../../sources/datasets/dataset-unifolm-wbt.md)
 - [2026-10-19 公众号综述：全球 85 个具身智能数据集全景](../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md)
 
 ## 推荐继续阅读

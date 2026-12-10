@@ -14,6 +14,7 @@ related:
 sources:
   - ../../sources/repos/anygrasp-sdk.md
 summary: "AnyGrasp 是面向平行夹爪的稠密 7-DoF 抓取感知与跨帧跟踪管线：单前向从深度点云预测大量候选并做时空关联，官方以 SDK（预编译库 + License）形式发布。"
+original: ../../sources/repos/anygrasp-sdk.md
 ---
 
 # AnyGrasp（抓取感知 SDK）
@@ -65,6 +66,10 @@ flowchart LR
 - **推理开关（面向集成方）**：`dense_grasp` 可输出更稠密候选但 **显存与速度代价大、质量可能下降**；`apply_object_mask`、`collision_detection` 等可在特殊场景关闭，**默认配置仍被官方推荐用于常见场景**。
 - **License**：因 **IP** 限制，**核心库为预编译二进制**，需按说明获取机器特征并填表申请；若需 **白盒网络结构**，可转向 **graspnet-baseline**、**graspness_unofficial** 等公开实现，但与 SDK 性能/权重不一定一致。
 
+## 核心机制
+
+AnyGrasp 是面向平行夹爪的稠密 7-DoF 抓取感知与跨帧跟踪管线：单前向从深度点云预测大量候选并做时空关联，官方以 SDK（预编译库 + License）形式发布。
+
 ## 源码运行时序图
 
 基于 `graspnet/anygrasp_sdk` 仓库已核查的 `README.md`、`grasp_detection/demo.sh`、`grasp_detection/demo.py` 与 `grasp_tracking/demo.py`，抓取检测与跨帧跟踪两条推理入口的源码调用时序如下（`gsnet` 与 `tracker` 核心网络以预编译 `.so` 形式分发）。
@@ -99,6 +104,11 @@ sequenceDiagram
     TrkDemo->>O3D: target_gg.to_open3d_geometry_list() 与点云渲染
   end
 ```
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 常见误区或局限
 

@@ -1,4 +1,7 @@
 # OTRetarget: Joint Robot and Object Motion Retargeting via Optimal Transport（arXiv:2609.36602）
+- **核对范围：** 已通读 arXiv:2609.36602 对应 PDF 全文（pdftotext 提取与正文核对）。
+- **通读：** 已完成
+
 
 > 来源归档（ingest）
 

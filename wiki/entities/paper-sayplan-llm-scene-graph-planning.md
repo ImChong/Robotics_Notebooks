@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-models, survey-curated, embodied-wm-six-routes]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2307.06135"
 related:
   - ../overview/embodied-wm-six-routes-technology-map.md
@@ -10,8 +10,10 @@ related:
   - ../methods/generative-world-models.md
   - ../concepts/world-action-models.md
 sources:
+  - ../../sources/papers/sayplan_arxiv_2307_06135.md
   - ../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
 summary: "SayPlan（具身世界模型六路线专题）：从大型场景图检索任务子图并用符号约束检查计划。"
+original: ../../sources/papers/sayplan_arxiv_2307_06135.md
 ---
 
 # SayPlan
@@ -88,6 +90,16 @@ flowchart TD
 - **对照要点**：SayPlan 消费的是 **已建好的场景图**，贡献在把大图折叠到 LLM 上下文里做规划；RoboMemory 的记忆不止空间语义，还含时间与任务经历——读时先分清「记住了什么」。
 - **跨路线区分**：上下文主导型的闭环职责是「持续运行维护 World Proxy 的状态与记忆」；与其他路线的分界是 **预测结果被谁消费**，不是模型架构或参数量。定量对照回到各自原文，本页不做跨论文数字拼接。
 
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
+
 ## 关联页面
 
 - [具身世界模型六路线技术地图](../overview/embodied-wm-six-routes-technology-map.md)
@@ -98,6 +110,7 @@ flowchart TD
 
 ## 参考来源
 
+- [sayplan_arxiv_2307_06135](../../sources/papers/sayplan_arxiv_2307_06135.md)
 - [wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md](../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md)
 - [arXiv PDF](https://arxiv.org/pdf/2307.06135)：已通读方法部分（实验与附录以略读为准）：摘要、§1、§3（问题定义、3DSG 与场景图模拟器、Semantic Search、Iterative Replanning、Algorithm 1）、§4 实验设置
 

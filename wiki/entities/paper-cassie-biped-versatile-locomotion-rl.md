@@ -1,10 +1,9 @@
 ---
-
 type: entity
 tags: [biped, cassie, reinforcement-learning, sim2real, pd-control, domain-randomization, berkeley]
 status: complete
 summary: "Cassie 双足：双历史 I/O 架构 + 任务随机化，统一多种动态技能；文中给出策略/PD 分频与 PD 增益缩放随机化等工程细节。"
-updated: 2026-11-18
+updated: 2026-12-10
 arxiv: "2401.16889"
 related:
   - ../queries/legged-humanoid-rl-pd-gain-setting.md
@@ -13,11 +12,16 @@ related:
   - ../concepts/sim2real.md
 sources:
   - ../../sources/papers/rl_pd_action_interface_locomotion.md
+original: ../../sources/papers/rl_pd_action_interface_locomotion.md
 ---
 
 # Reinforcement Learning for Versatile, Dynamic, and Robust Bipedal Locomotion Control（Cassie）
 
 **一句话定义**：在 Cassie 上，用 **长/短双历史** 的观测–动作序列输入统一表达周期与非周期运动，再配合 **任务层随机化**，在仿真中学会多技能并 **直接 sim2real** 到硬件。
+
+## 一句话定义
+
+**Reinforcement Learning for Versatile, Dynamic, and Robust Bipedal Locomotion Control**：Cassie 双足：双历史 I/O 架构 + 任务随机化，统一多种动态技能；文中给出策略/PD 分频与 PD 增益缩放随机化等工程细节。
 
 ## 英文缩写速查
 
@@ -66,6 +70,10 @@ flowchart TB
 
 - 量化指标、消融与 sim2real / 实机结果见 **原文 PDF** 与 [参考来源](#参考来源)；本页正文侧重方法结构与知识库交叉引用。
 
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+
 ## 结论
 
 **这篇对工程读者的价值，在于把「策略多慢、PD 多快、增益要不要随机化」这些通常被藏起来的接口细节写成公开数字；多技能统一是这套观测–接口设计的结果，而不是另加的技巧。**
@@ -84,6 +92,16 @@ flowchart TB
 
 - [RL+PD 动作接口与增益设计论文索引](../../sources/papers/rl_pd_action_interface_locomotion.md)
 - *Reinforcement Learning for Versatile, Dynamic, and Robust Bipedal Locomotion Control*, [arXiv:2401.16889](https://arxiv.org/abs/2401.16889)
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
 ## 关联页面
 

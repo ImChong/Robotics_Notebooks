@@ -32,6 +32,7 @@ sources:
   - ../../sources/papers/embspatial_bench_arxiv_2406_05756.md
   - ../../sources/papers/gemini_robotics_arxiv_2503_20020.md
 summary: "空间推理/指代/pointing benchmark 与 ER-VLA 模型阅读地图：RelateAnything、MolmoAct2、Gemini Robotics、RoboSpatial、RefSpatial、PointArena、RoboPoint、Cambrian/CV-Bench、EmbSpatial。"
+original: ../../sources/papers/relateanything_arxiv_2609_12552.md
 ---
 
 # 空间推理与指代 Benchmark 阅读地图
@@ -99,6 +100,25 @@ flowchart TB
 | PointArena / RoboPoint / EmbSpatial / Cambrian / RelateAnything | **已开源** | 多数已发布 |
 | Gemini Robotics | ER 样例 **部分** | VLA **未开源** |
 
+## 为什么重要
+
+- 为空间推理与指代 Benchmark 阅读地图研究与工程实践提供明确的方法基线、系统边界与可复现参考。
+- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
+
+## 核心机制
+
+空间推理/指代/pointing benchmark 与 ER-VLA 模型阅读地图：RelateAnything、MolmoAct2、Gemini Robotics、RoboSpatial、RefSpatial、PointArena、RoboPoint、Cambrian/CV-Bench、EmbSpatial。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
+
 ## 关联页面
 
 - [3D 空间 VQA](../concepts/3d-spatial-vqa.md)
@@ -107,6 +127,7 @@ flowchart TB
 
 ## 参考来源
 
+- [relateanything_arxiv_2609_12552](../../sources/papers/relateanything_arxiv_2609_12552.md)
 见 frontmatter `sources` 列表（本次 ingest 的 8 篇 arXiv 归档 + 项目页核查）。
 
 ## 推荐继续阅读

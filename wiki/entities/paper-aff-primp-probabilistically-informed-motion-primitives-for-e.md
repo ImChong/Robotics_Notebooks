@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 project_id: aff-primp-probabilistically-informed-motion-primitives-for-e
 doi: "10.1109/TRO.2024.3390052"
 venue: "IEEE T-RO 2024"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_primp-probabilistically-informed-motion-primitives-for-e.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_primp-probabilistically-informed-motion-primitives-for-e.md
 ---
 
 # PRIMP
@@ -89,6 +90,15 @@ flowchart LR
 - **相比 DMP / ProMP / Orientation-KMP**：无需设定基函数数量或核函数带宽超参数；因采用**相邻步相对位姿协方差**而非绝对位姿协方差，当起点或途经位姿大幅外推至示教包络之外时仍能保持整体几何形状不变（Fig. 11），且天然具备视角等变性与跨臂迁移能力。
 - **相比 Cartesian-STOMP**：Cartesian-STOMP 仅以单条确定性均值轨迹为参考代价，缺乏局部不确定度信息；Workspace-STOMP 利用 PRIMP 输出的多条分布采样自动在非关键段放宽偏离以避障，在狭窄障碍场景下兼顾成功率与动作保真度。
 - 更多同类基于基元或模仿学习的动作策略可参见 [imitation-learning.md](../methods/imitation-learning.md) 与 [Affordance 学习综述](../entities/paper-affordance-learning-embodied-ai-survey.md)。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 常见误区或局限
 

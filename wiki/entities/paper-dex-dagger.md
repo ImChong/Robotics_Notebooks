@@ -8,8 +8,7 @@ tags: [paper, dexterous-manipulation, imitation-learning, dagger, nvidia, berkel
 status: complete
 updated: 2026-12-10
 summary: "用 16 自由度主动手套在基策略持续推理时渲染策略意图和接触反馈；将小幅纠偏汇入 GR00T 2 后训练，并在六项灵巧操作任务上做真机比较。"
-original:
-  - ../../sources/papers/dex_dagger_arxiv_2612_10550.md
+original: ../../sources/papers/dex_dagger_arxiv_2612_10550.md
 sources:
   - ../../sources/papers/dex_dagger_arxiv_2612_10550.md
   - ../../sources/sites/nvidia-gear-dex-dagger.md
@@ -89,6 +88,10 @@ flowchart LR
 - 对照介入开始和交还分别记指令跳变，不只报成功率。
 - 纠偏回合数与人工成本是两个预算。
 - 这项研究不证明大幅换策略也适合被柔顺引导，更不证明对其他手型有同样收益。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

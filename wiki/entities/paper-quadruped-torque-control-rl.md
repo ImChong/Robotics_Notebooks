@@ -1,10 +1,9 @@
 ---
-
 type: entity
 tags: [quadruped, reinforcement-learning, sim2real, torque-control, berkeley]
 status: complete
 summary: "四足 RL：策略直接输出关节扭矩（高频），弱化固定 PD 内环，与位置目标+PD 路线形成对照，用于判断何时应弃用 PD 先验。"
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2203.05194"
 venue: "RSS 2018"
 related:
@@ -14,11 +13,16 @@ related:
   - ../tasks/locomotion.md
 sources:
   - ../../sources/papers/rl_pd_action_interface_locomotion.md
+original: ../../sources/papers/rl_pd_action_interface_locomotion.md
 ---
 
 # Learning Torque Control for Quadrupedal Locomotion
 
 **一句话定义**：用 **单网络策略直接预测关节扭矩**（相对高频），在仿真中训练并完成 **sim2real**，在多种地形与扰动下与 **位置+PD** 基线对比 **奖励与鲁棒性**。
+
+## 一句话定义
+
+**Learning Torque Control for Quadrupedal Locomotion**：四足 RL：策略直接输出关节扭矩（高频），弱化固定 PD 内环，与位置目标+PD 路线形成对照，用于判断何时应弃用 PD 先验。
 
 ## 英文缩写速查
 
@@ -76,6 +80,16 @@ flowchart TB
 
 - [RL+PD 动作接口与增益设计论文索引](../../sources/papers/rl_pd_action_interface_locomotion.md)
 - Chen et al., *Learning Torque Control for Quadrupedal Locomotion*, [arXiv:2203.05194](https://arxiv.org/abs/2203.05194)
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
 ## 关联页面
 

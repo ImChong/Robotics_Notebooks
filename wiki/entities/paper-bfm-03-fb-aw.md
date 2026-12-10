@@ -1,5 +1,4 @@
 ---
-
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, meta]
 status: complete
@@ -15,6 +14,7 @@ sources:
   - ../../sources/papers/bfm_awesome_fb_aw_arxiv_2412_04368.md
   - ../../sources/papers/bfm_awesome_41_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
+original: ../../sources/papers/bfm_awesome_fb_aw_arxiv_2412_04368.md
 ---
 
 # Finer Behavioral Foundation Models via Auto-regressive Features and Advantage Weighting
@@ -88,7 +88,16 @@ flowchart TD
 - 评价维度与单技能 motion tracking 不同：BFM 关心 **覆盖面与可组合性**，用「单条参考跟得多准」去衡量它会得出错误结论。
 - 本页是清单坐标（awesome-bfm #03/41，**01 Forward-backward 表征**，2024 · arXiv）；连续控制 benchmark 的具体数值、消融与实机指标需回原文 PDF 与 [BFM 41 篇技术地图](../overview/bfm-41-papers-technology-map.md) 的实验段落。
 
-## 常见误区
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 1. BFM-Zero 类工作不是「更大动作数据集」本身，而是 **潜空间可被 prompt 检索** 的身体接口。
 
@@ -97,7 +106,7 @@ flowchart TD
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 与其他页面的关系
+## 关联页面
 
 - [Reinforcement Learning (RL, 强化学习)](../methods/reinforcement-learning.md) — FB 表征将任务回报与可调用行为联系起来，应分别检查预训练覆盖和下游控制效果。
 - [AWR: 优势加权回归](../methods/awr.md) — 对照优势加权如何偏向高价值行为；FB-AW 的表示设计不能直接等同完整 AWR 算法。

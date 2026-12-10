@@ -5,7 +5,7 @@ tags:
   - egocentric
   - collaboration
   - mixed-reality
-status: draft
+status: complete
 updated: 2026-10-20
 summary: "头显采集的双人协作数据：350 对指导者-执行者，约 169 小时，含对话与动作标注。"
 related:
@@ -14,7 +14,9 @@ related:
   - ../methods/vla.md
   - ../concepts/embodied-scaling-laws.md
 sources:
+  - ../../sources/datasets/dataset-holoassist.md
   - ../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md
+original: ../../sources/datasets/dataset-holoassist.md
 ---
 
 # HoloAssist
@@ -62,6 +64,18 @@ flowchart LR
     ANNO --> BENCH["基准评测：错误检测、介入类型预测、手部动作预测"]
 ```
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant P as Microsoft PSI Exporter + cam_info.tar
+    participant H as PyHoloAssist (`hand_eye_project.py`)
+    P->>H: 导出多模态 HoloLens 流与标定相机参数包
+    H-->>H: 执行 hand_eye_project.py 将 3D 手部与注视点姿态投影至 2D 视角图像校验标注
+```
+上述时序依据 `taeinkwon/PyHoloAssist` 官方工具仓库 `README.md` 与 `hand_eye_project.py`。
+
 ## 工程实践
 
 | 项 | 说明 |
@@ -84,6 +98,7 @@ flowchart LR
 
 ## 参考来源
 
+- [dataset-holoassist](../../sources/datasets/dataset-holoassist.md)
 - [2026-10-19 公众号综述：全球 85 个具身智能数据集全景](../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md)
 
 ## 推荐继续阅读

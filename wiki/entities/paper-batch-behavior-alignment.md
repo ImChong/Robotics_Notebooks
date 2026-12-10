@@ -10,11 +10,10 @@ tags:
   - manipulation
   - stanford
 status: complete
-updated: 2026-11-10
+updated: 2026-12-10
 arxiv: "2611.10148"
 project: https://batch-embodiment.github.io/
-original:
-  - ../../sources/papers/batch-behavior-alignment_arxiv_2611_10148.md
+original: ../../sources/papers/batch-behavior-alignment_arxiv_2611_10148.md
 related:
   - ../methods/imitation-learning.md
   - ../methods/behavior-cloning.md
@@ -124,6 +123,10 @@ flowchart LR
 2. 策略层面两项真机任务均优于 EgoVerse 式协同训练、OT 对齐与仅机器人基线（作者汇总较协同训练平均 +45%）。
 3. 方法仍需机器人示范做预训练与后训练，且假设人机共享行为结构。
 4. 评测仅 20 / 30 次滚动、无置信区间，代码未放出，暂不可复现。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

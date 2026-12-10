@@ -1,5 +1,8 @@
 # Aerial-Aquatic Robots Capable of Crossing the Air-Water Boundary and Hitchhiking on Surfaces（Science Robotics, 2022）
 
+- **核对范围：** 已通读开放获取原文全文（PDF_OK，来源 https://www.dora.lib4ri.ch/empa/dload/empa:29419/PDF2/view）并核对标题与核心方法。
+- **通读：** 已完成
+
 > 来源归档（ingest）
 
 - **标题：** Aerial-aquatic robots capable of crossing the air-water boundary and hitchhiking on surfaces

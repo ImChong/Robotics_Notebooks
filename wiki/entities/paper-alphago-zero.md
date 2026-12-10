@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, google-deepmind, alphago-zero, deep-rl, self-play, mcts, go]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
 project_id: alphago-zero
 venue: "Nature 2017"
 doi: "10.1038/nature24270"
@@ -16,11 +16,16 @@ sources:
   - ../../sources/papers/alphago-zero-nature-2017.md
   - ../../sources/sites/alphago-zero-deepmind.md
 summary: "AlphaGo Zero（Nature 2017）从围棋规则出发，用单一策略/价值残差网络与 MCTS 做纯自我对弈强化学习，不依赖人类棋谱。"
+original: ../../sources/papers/alphago-zero-nature-2017.md
 ---
 
 # AlphaGo Zero：从规则开始的纯自我对弈
 
 **一句话定义：** AlphaGo Zero 以围棋规则为唯一先验，通过自我对弈训练策略/价值网络，并让 MCTS 在搜索时使用它们的输出。
+
+## 一句话定义
+
+**AlphaGo Zero：从规则开始的纯自我对弈**：AlphaGo Zero（Nature 2017）从围棋规则出发，用单一策略/价值残差网络与 MCTS 做纯自我对弈强化学习，不依赖人类棋谱。
 
 ## 英文缩写速查
 
@@ -69,6 +74,14 @@ flowchart LR
 2. 训练数据由搜索与自我对弈在线生成，系统成本远高于单纯监督训练。
 3. 100:0 是论文中的特定对手与计算设置，不能脱离训练预算作绝对排名。
 4. 这是完美信息离散博弈，不代表连续控制或真实机器人能直接复用。
+
+## 核心机制
+
+AlphaGo Zero（Nature 2017）从围棋规则出发，用单一策略/价值残差网络与 MCTS 做纯自我对弈强化学习，不依赖人类棋谱。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践与开源状态
 

@@ -10,7 +10,7 @@ tags:
   - eth
   - unitree-g1
 status: complete
-updated: 2026-10-10
+updated: 2026-12-10
 arxiv: "2609.34674"
 related:
   - ../methods/motion-retargeting-gmr.md
@@ -28,6 +28,7 @@ sources:
   - ../../sources/repos/hoi-retarget.md
   - ../../sources/papers/flashdexretarget_arxiv_2610_01849.md
 summary: "HOI-Retarget（arXiv:2609.34674，ETH RSL）：物体系接触目标 + 窗口 NLP 把人形 HOI 转为 G1/H2 参考；contact gap 0.5 cm vs OmniRetarget 18.3 cm、4.6× 更快；HF 发布 6,952 clips；GitHub BSD-3 已开源。"
+original: ../../sources/papers/hoi_retarget_arxiv_2609_34674.md
 ---
 
 # HOI-Retarget（arXiv:2609.34674）

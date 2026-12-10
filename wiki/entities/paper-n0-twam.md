@@ -13,7 +13,7 @@ tags:
 - awesome-touch
 - sun254667-touch
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 venue: Technical Report
 code: https://github.com/neoteai/N0-TWAM
 related:
@@ -42,6 +42,7 @@ sources:
 summary: 𝒩₀-TWAM（2026-07-25，NeoteAI×复旦 TEAI）：非对称 MoT 触觉原生 WAM；预测视触未来再去噪动作；双通路触觉；UniVTAC 84.5% / NeoSim 49.4% / 真机 46.3%；代码权重待 2026-07-31。
 project_id: n0-twam
 arxiv: '2607.23783'
+original: ../../sources/papers/n0_twam.md
 ---
 
 # 𝒩₀-TWAM（Tactile-Native World Action Model）

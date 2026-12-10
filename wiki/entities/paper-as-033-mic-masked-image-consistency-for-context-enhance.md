@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "CVPR"
 summary: "MIC（CVPR 2023）提出即插即用的掩码图像一致性（Masked Image Consistency）模块，利用 EMA 教师在完整目标域图像上的伪标签监督学生网络对随机掩码目标域图像的预测，迫使 UDA 模型学习目标域空间上下文线索。"
 related:
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_noarxiv_033_mic-masked-image-consistency-for-context.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+original: ../../sources/papers/lc_awesome_sim2real_noarxiv_033_mic-masked-image-consistency-for-context.md
 ---
 
 # MIC
@@ -112,11 +113,30 @@ flowchart LR
 3. **块大小与遮挡率需匹配任务稀疏度**：分割在 `b = 64, r = 0.7` 最优（`b = 256` 过大会伤及性能），稀疏目标检测需下调至 `r = 0.5`，分类需加快教师更新 `α = 0.9`。
 4. **低照度场景禁用颜色增强**：在 CS→ACDC 上开启颜色抖动会损坏夜图微弱对比度，使 mIoU 从 `59.8` 降至 `58.7`。
 
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
 ## 常见误区或局限
 
 1. **依赖上下文有效性假设**：对于主要依靠自身局部纹理即可区分的类别（如 `building`、`vegetation`）提升微弱；对极少见类别（如 CS→DarkZurich 中的 `truck`），可能学到虚假上下文共现偏置导致单类掉点。
 2. **异常共现（Out-of-Context）脆弱性**：补充材料 Sec. G 指出，若推理时目标出现在非常规上下文中，强依赖上下文先验的模型可能受误导；且当前 UDA 性能仍不足以无监督直接安全部署于真车自动驾驶极端长尾场景。
 3. **非独立 UDA 算法**：MIC 依赖 EMA 教师提供的合理初始伪标签与宿主 `L^T` 域对齐，伪标签严重坍塌时无法凭空完成跨模态对齐（虽对 20% 人工类别置换噪声仅掉点 `-4 mIoU`）。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as seg/run_experiments.py (或 cls / det/tools/train_net.py)
+    participant T as 教师模型 (EMA)
+    participant S as 学生模型 + Masked Target Image
+    U->>T: 对完整目标域图像生成伪标签权重图
+    U->>S: 对目标域图像施加分块空间掩码并推理预测上下文补全结果
+    S-->>U: 将掩码一致性损失与源域监督联合反传并指数滑动更新教师 EMA
+```
+上述时序依据 `lhoyer/MIC` 官方仓库 `seg/run_experiments.py`、`cls/run_experiments.py` 与 `det/tools/train_net.py`。
 
 ## 关联页面
 

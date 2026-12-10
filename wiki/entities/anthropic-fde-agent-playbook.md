@@ -6,8 +6,7 @@ tags: [anthropic, llm-agents, software-engineering, evaluation, deployment]
 status: complete
 updated: 2026-12-08
 summary: "Anthropic FDE 的企业智能体交付手册：先筛选用例与就绪条件，再约定验收、迭代评测、影子运行、签署上线和持续维护。"
-original:
-  - ../../sources/blogs/anthropic_fde_agent_playbook_2026_12_07.md
+original: ../../sources/blogs/anthropic_fde_agent_playbook_2026_12_07.md
 sources:
   - ../../sources/blogs/anthropic_fde_agent_playbook_2026_12_07.md
 related:
@@ -61,6 +60,10 @@ flowchart TD
     H -->|否| F
     H -->|是| I["分批上线，监控、回归与回滚"]
 ```
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

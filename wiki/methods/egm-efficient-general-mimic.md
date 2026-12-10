@@ -2,7 +2,7 @@
 type: method
 tags: [humanoid, motion-tracking, rl, ppo, dagger, moe, curriculum, unitree-g1, imitation-learning]
 status: complete
-updated: 2026-09-16
+updated: 2026-12-10
 related:
   - ../entities/paper-gmt.md
   - ./limmt-gqs-motion-curation.md
@@ -18,6 +18,7 @@ sources:
   - ../../sources/blogs/egm_themoonlight_literature_review_2512_19043.md
   - ../../sources/papers/gmt_arxiv_2506_14770.md
 summary: "EGM（Efficient General Mimic）：以 Bin 级跨动作课程自适应采样、上下身分组的复合解耦 MoE（CDMoE）与三阶段教师–学生训练，在少量高质量重定向动捕上学习可泛化的人形高动态全身跟踪策略。"
+original: ../../sources/papers/egm_arxiv_2512_19043.md
 ---
 
 # EGM（Efficient General Mimic，高效通用模仿跟踪）
@@ -82,6 +83,11 @@ flowchart LR
   MoE -.-> T1
   MoE -.-> T2
 ```
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 常见误区或局限
 

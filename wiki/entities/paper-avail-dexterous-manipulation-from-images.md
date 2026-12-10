@@ -3,14 +3,13 @@ type: entity
 project_id: avail-dexterous-manipulation-from-images
 tags: [paper, dexterous-manipulation, reinforcement-learning, real-world-rl, in-hand-reorientation, reward-learning]
 status: complete
-updated: 2026-11-28
+updated: 2026-12-10
 arxiv: "2212.09902"
 doi: "10.1109/ICRA48891.2023.10161493"
 venue: "ICRA 2023"
 project: https://sites.google.com/view/dexterous-avail/
 summary: "AVAIL 从人给的成功快照学子技能奖励与任务切换，使四指手能在真实环境中自主练习抓取、掉落后重抓、重定向和多阶段操作。"
-original:
-  - ../../sources/papers/avail_arxiv_2212_09902.md
+original: ../../sources/papers/avail_arxiv_2212_09902.md
 sources:
   - ../../sources/papers/avail_arxiv_2212_09902.md
   - ../../sources/sites/avail-dexterous.md
@@ -85,6 +84,10 @@ flowchart TD
 - 设计任务时，同步定义成功图像、常见失败状态和可以回到有效工作区的后继技能。
 - 评估时分别记录子技能成功率、完整任务成功率、掉落后的恢复率及人工介入次数。
 - 复现时把系绳、视角及夹具纳入实验条件，不把「无人工重置」解读为「无环境装置」。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践与开放状态
 

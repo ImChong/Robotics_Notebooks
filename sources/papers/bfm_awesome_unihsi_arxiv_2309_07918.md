@@ -1,5 +1,8 @@
 # Unified Human-Scene Interaction via Prompted Chain-of-Contacts
 
+- **核对范围：** 已通读 arXiv:2309.07918 PDF 全文（pdftotext 提取与正文核对）及仓库入口（如有）。
+- **通读：** 已完成
+
 > 来源归档（ingest · awesome-bfm-papers 第 41/41）
 
 - **标题：** Unified Human-Scene Interaction via Prompted Chain-of-Contacts

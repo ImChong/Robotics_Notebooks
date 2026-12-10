@@ -1,5 +1,8 @@
 # Flexion Reflect v1.0 — The Path Towards Long-Horizon Autonomous Humanoid Work
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://flexion.ai/news/flexion-reflect-v1.0，HTTP 200 可读文本 19852 字符）。
+- **通读：** 已完成
+
 > 来源归档（blog / Flexion 官方）
 
 - **标题：** Flexion Reflect v1.0 - The Path Towards Long-Horizon Autonomous Humanoid Work

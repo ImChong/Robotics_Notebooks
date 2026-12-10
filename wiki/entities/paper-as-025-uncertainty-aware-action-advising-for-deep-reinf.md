@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "Proceedings of the AAAI Conference on Artificial Intelligence"
 summary: "AAAI-20 论文，针对动作建议（Action Advising）中示教预算受限及传统 Importance Advising 仅从示教者视角触发的问题，提出由学习者自身认知不确定性驱动的 RCMP 框架：在多头价值网络上以预测方差度量不确定性，在 Gridworld（DQN）与 Atari Pong（A3C）上以更少示教预算超越随机建议与 Importance Advising。"
 related:
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_noarxiv_025_uncertainty-aware-action-advising-for-de.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+original: ../../sources/papers/lc_awesome_sim2real_noarxiv_025_uncertainty-aware-action-advising-for-de.md
 ---
 
 # Uncertainty-aware action advising for deep reinforcement learning agents
@@ -91,6 +92,15 @@ flowchart TD
 
 - **对比 Importance Advising（Torrey & Taylor 2013; Amir et al. 2016）**：Importance 依赖示教者暴露 Q 表且要求示教者全程监控所有时间步，容易在已收敛状态浪费预算；RCMP 仅要求黑盒动作采样接口，在 Gridworld 上用更少建议打平最优回报，在 Pong 上以更少建议全面反超。
 - **对比基于访问计数的 Ad Hoc Advising（Silva & Costa 2017; Ilhan et al. 2019）与监督不确定性示教（Thakur et al. 2019）**：状态访问次数不等于价值模型真实不确定性；Thakur 等人通过监督学习模仿示教，无法像 RCMP 那样通过后续自主探索超越次优示教者。同分组横向对照见 [技术地图](../overview/lc-awesome-sim2real-technology-map.md)。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 常见误区或局限
 

@@ -9,7 +9,7 @@ tags:
   - contact-rich
   - unc
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2607.03529"
 related:
   - ../overview/wm-action-consequence-category-02-contact-modeling.md
@@ -20,8 +20,10 @@ related:
   - ../entities/paper-vt-wam-visuotactile-contact-rich.md
   - ../entities/paper-deform360-deformable-visuotactile-dataset.md
 sources:
+  - ../../sources/papers/current_as_touch_arxiv_2607_03529.md
   - ../../sources/blogs/wechat_embodied_ai_lab_robot_world_models_action_consequence_2026.md
 summary: "Current as Touch（arXiv:2607.03529）：从电机电流与关节状态预测柔顺参考位置 CRP，标准 PD 位置控制间接产生合适抓取力；Dex3/LEAP 多手体验，覆盖纸杯、擦拭、薄片、动态负载，无需外置触觉/力传感器。"
+original: ../../sources/papers/current_as_touch_arxiv_2607_03529.md
 ---
 
 # Current as Touch（Proprioceptive Contact Feedback · arXiv:2607.03529）
@@ -120,13 +122,26 @@ flowchart LR
 | **Hybrid position/force control** | 经典 **力控**；需 F/T 或精确动力学 |
 | **Minimalist Compliance Control** | **显式 wrench + 导纳**；本文 **CRP 学习、无 wrench 恢复** |
 
+## 核心机制
+
+Current as Touch（arXiv:2607.03529）：从电机电流与关节状态预测柔顺参考位置 CRP，标准 PD 位置控制间接产生合适抓取力；Dex3/LEAP 多手体验，覆盖纸杯、擦拭、薄片、动态负载，无需外置触觉/力传感器。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
 ## 常见误区或局限
 
 - **误区：** 把电流当 **精确力估计**；论文目标是 **CRP 柔顺接口**，标定实验仅为动机。
 - **误区：** 认为必须切换 **力矩模式**；全程 **位置 PD**，兼容主流 IL stack。
 - **局限：** 电流信号受 **电机模型、温度、摩擦** 影响；**切向微滑** 观测弱于 dedicated tactile；多指复杂接触 **未与世界模型联合**；跨手迁移需 **重新采集**。
 
-## 与其他页面的关系
+## 关联页面
 
 - [wm-action-consequence-category-02-contact-modeling](../overview/wm-action-consequence-category-02-contact-modeling.md) — 电机电流接触信号
 - [动作后果技术地图](../overview/robot-world-models-action-consequence-technology-map.md) — 四类接触反馈索引
@@ -143,5 +158,6 @@ flowchart LR
 
 ## 参考来源
 
+- [current_as_touch_arxiv_2607_03529](../../sources/papers/current_as_touch_arxiv_2607_03529.md)
 - [具身智能研究室 · 世界模型动作后果专题导读（2026-07）](../../sources/blogs/wechat_embodied_ai_lab_robot_world_models_action_consequence_2026.md)
 - [Current as Touch 论文（arXiv:2607.03529）](https://arxiv.org/abs/2607.03529)

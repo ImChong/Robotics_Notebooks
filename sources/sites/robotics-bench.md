@@ -1,5 +1,8 @@
 # Robotics Bench（交互式机器人硬件学习演示）
 
+- **核对范围：** 受付费墙、登录/验证码拦截、访问失效或缺乏开放全文限制，暂未获取可核验的一手全文；仅保留既有元信息与公开摘要线索。
+- **通读：** 未完成
+
 - **类型：** 浏览器交互式硬件教学演示
 - **项目页：** https://robotics-engineer.vercel.app/
 - **创作工具：** [Colorfigures](https://april-zhu.com/colorfigures)

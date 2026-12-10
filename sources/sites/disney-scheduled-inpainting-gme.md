@@ -6,6 +6,9 @@
 - **归档日期：** 2026-08-21
 - **论文 PDF：** <https://studios.disneyresearch.com/app/uploads/2026/07/Interactive-Generative-Motion-Editing-via-Scheduled-Inpainting-Paper.pdf>
 - **arXiv：** <https://arxiv.org/abs/2607.29133>
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://studios.disneyresearch.com/2026/07/30/interactive-generative-motion-editing-via-scheduled-inpainting/，3333 字符）。
+- **通读：** 已完成
+
 
 ## 一句话说明
 

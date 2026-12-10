@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, deformable-object, mesh-refinement, contact-simulation, gpu, adaptive-resolution]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
 project_id: contact-adaptive-mesh
 arxiv: "2610.14142"
 related:
@@ -14,11 +14,16 @@ sources:
   - ../../sources/papers/contact-adaptive-mesh_arxiv_2610_14142.md
   - ../../sources/raw/wechat_senlanke_manipulation_33_papers_2026-10-12_16.md
 summary: "接触自适应网格细化（arXiv:2610.14142）：利用求解器已有的几何、弹性与接触量为候选边打分，在 GPU 上并行选择互不冲突的边进行细化，只在接触与形变关键区域增加分辨率。"
+original: ../../sources/papers/contact-adaptive-mesh_arxiv_2610_14142.md
 ---
 
 # 按需细化：可变形物体操作的接触自适应网格划分
 
 **这篇工作在仿真循环内按接触情况局部细化四面体网格，把自由度集中在发生接触与形变的区域。**
+
+## 一句话定义
+
+**按需细化：可变形物体操作的接触自适应网格划分**：接触自适应网格细化（arXiv:2610.14142）：利用求解器已有的几何、弹性与接触量为候选边打分，在 GPU 上并行选择互不冲突的边进行细化，只在接触与形变关键区域增加分辨率。
 
 ## 英文缩写速查
 
@@ -67,6 +72,10 @@ flowchart TD
 - **打分：** 用求解器已有的几何、弹性与接触量为候选边打分。
 - **并行选择：** GPU 上选出一组互不冲突的边。
 - **原地更新：** 在仿真循环中同时更新网格拓扑与物理状态。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

@@ -1,5 +1,8 @@
 # Learn OpenUSD（NVIDIA 官方 USD 自学路径）
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://docs.nvidia.com/learn-openusd/latest/index.html，HTTP 200 可读文本 5989 字符）。
+- **通读：** 已完成
+
 > 来源归档（course / NVIDIA Learn OpenUSD）
 
 - **标题：** Learn OpenUSD

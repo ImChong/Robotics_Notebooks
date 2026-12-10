@@ -3,7 +3,7 @@ type: entity
 project_id: gentlehumanoid
 tags: [paper, humanoid, motion-tracking, loco-manip-contact-survey, compliance, impedance-control, contact-rich, ppo, teacher-student, sim2real, unitree-g1, mjlab, human-robot-interaction, rl, motion-control, body-system-stack, stanford]
 status: complete
-updated: 2026-11-25
+updated: 2026-12-10
 arxiv: "2511.04679"
 venue: "arXiv 2025"
 code: https://github.com/Axellwppr/gentle-humanoid
@@ -40,6 +40,7 @@ sources:
   - ../../sources/papers/motion_cerebellum_64_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md
 summary: "GentleHumanoid（arXiv:2511.04679，Stanford 等）：把上半身阻抗参考动力学嵌入全身 motion tracking——统一弹簧式 resistive/guiding 交互力、肩肘腕链上运动学一致采样、5–15 N 可调安全阈值与 teacher–student PPO；Unitree G1 真机验证拥抱/坐–站/软物体操控，开源训练/部署双仓与 Axellwppr/motion_tracking（mjlab）。"
+original: ../../sources/papers/gentlehumanoid_upper_body_compliance.md
 ---
 
 # GentleHumanoid（上半身柔顺全身运动跟踪）

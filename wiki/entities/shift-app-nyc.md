@@ -10,6 +10,7 @@ related:
   - ../tasks/manipulation.md
 sources:
   - ../../sources/blogs/leoinai_humanoid_robot_datacollection_2026-09-06.md
+original: ../../sources/blogs/leoinai_humanoid_robot_datacollection_2026-09-06.md
 ---
 
 # Shift（shiftapp.nyc）
@@ -57,6 +58,20 @@ flowchart LR
     Labs -->|"数据授权收入"| Subsidy["补贴免费保洁服务成本"]
     Subsidy --> User
 ```
+
+## 核心机制
+
+Shift（shiftapp.nyc）：MicroAGI 旗下纽约免费家政，换取保洁员第一人称清洁录像；匿名化后授权给机器人/AI 实验室。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
 ## 关联页面
 

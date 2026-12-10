@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 venue: "CVPR 2022"
 related:
   - ../overview/paper-notebook-category-14-human-motion.md
@@ -13,6 +13,7 @@ related:
 sources:
   - ../../sources/papers/humanoid_pnb_humanml3d.md
 summary: "HumanML3D 是目前最主流的 3D 人体运动 - 文本数据集之一，提供了近 1.5 万个动作剪辑和 4.5 万条对应的自然语言描述，是研究文本生成动作（Text-to-Motion）的基石。"
+original: ../../sources/papers/humanoid_pnb_humanml3d.md
 ---
 
 # Generating Diverse and Natural 3D Human Motions from Textual Descriptions
@@ -101,6 +102,11 @@ flowchart LR
   - 完整 `Ours`：Top-1 **0.455** / FID **1.087**。
   - 去掉 Motion Snippet Codes（`w/o SnC`）：Top-1 大幅跌至 **0.370**（FID 1.200）；去掉局部词注意力（`w/o Att`）：Top-1 跌至 **0.396**、FID 恶化至 **1.833**；去掉 POS 标签（`w/o PoS`）与位置编码（`w/o PoE`）影响相对温和（Top-1 分别为 **0.443** / **0.444**，FID **1.157** / **1.229**）。
 - **主观用户评测（Fig. 5）**：50 条测试文本 × 5 位 AMT 评分者排序中，约 **72%** 的 `Ours` 生成动作被评为前二（与真实动作并列或仅次于真实动作）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 常见误区或局限
 

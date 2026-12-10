@@ -1,5 +1,8 @@
 # Weakly Supervised Multimodal Affordance Grounding for Egocentric Images
 
+- **核对范围：** 已通读开放获取原文全文（OA_PDF，来源 https://proceedings.iclr.cc/paper_files/paper/2025/file/13b28ea4105bf409ab6b8ac8184af812-Paper-Conference.pdf）并核对标题与核心方法。
+- **通读：** 已完成
+
 > 来源归档（Awesome-Affordance-Learning 策展索引级）
 
 - **列表：** [Awesome-Affordance-Learning](https://github.com/hq-King/Awesome-Affordance-Learning)

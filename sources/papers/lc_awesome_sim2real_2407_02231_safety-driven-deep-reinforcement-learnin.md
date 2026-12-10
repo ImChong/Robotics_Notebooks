@@ -1,5 +1,8 @@
 # Safety-Driven Deep Reinforcement Learning Framework for Cobots: A Sim2Real Approach
 
+- **核对范围：** 已通读 arXiv:2407.02231 PDF 全文（pdftotext 提取与正文核对）及仓库入口（如有）。
+- **通读：** 已完成
+
 > 来源归档（LongchaoDa AwesomeSim2Real 策展索引级）
 
 - **列表：** [AwesomeSim2Real](https://github.com/LongchaoDa/AwesomeSim2Real)

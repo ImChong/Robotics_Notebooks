@@ -14,7 +14,7 @@ tags:
   - purdue
   - columbia
 status: complete
-updated: 2026-09-25
+updated: 2026-12-10
 arxiv: "2607.15448"
 related:
   - ../concepts/visuo-tactile-fusion.md
@@ -33,6 +33,7 @@ sources:
   - ../../sources/papers/vtap_gripper_arxiv_2607_15448.md
   - ../../sources/sites/yuhao-zhou-vtap.md
 summary: "VTAP Gripper（arXiv:2607.15448，Purdue×Columbia，IROS 2026）：13-DoF 三指夹爪用视触觉主动掌 + FlexiTac 指尖阵列做指–掌协同与遥操作重定向；反应抓取 93.3%、注射器 65%、peg-in-hole 70%；截至入库日确认未开源。"
+original: ../../sources/papers/vtap_gripper_arxiv_2607_15448.md
 ---
 
 # VTAP Gripper（视触觉主动掌夹爪）

@@ -6,6 +6,9 @@
 - **机构：** Snap Inc. · UIUC · UC Santa Cruz · CMU · NTU
 - **归档日期：** 2026-07-23
 - **论文：** arXiv:2601.06378 · [`sources/papers/rigmo_arxiv_2601_06378.md`](../papers/rigmo_arxiv_2601_06378.md)
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://haoz19.github.io/RigMo-page/，4633 字符）。
+- **通读：** 已完成
+
 
 ## 一句话说明
 

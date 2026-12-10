@@ -1,5 +1,8 @@
 # CMRobot/MotionDecode
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://huggingface.co/datasets/CMRobot/MotionDecode，HTTP 200 可读文本 15638 字符）。
+- **通读：** 已完成
+
 > 来源归档
 
 - **标题：** ChingMu MotionDecode 具身运动数据集（Hugging Face）

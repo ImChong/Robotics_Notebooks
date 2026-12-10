@@ -18,6 +18,7 @@ sources:
   - ../../sources/courses/nvidia_gtc_2025_physical_ai_robotics_playlist.md
   - ../../sources/courses/nvidia_gtc_2025_humanoid_developer_day.md
 summary: "NVIDIA GTC 是官方 AI 大会与 On-Demand 回放门户；机器人线含 GTC 2025 Physical AI/Robotics 播放列表与 Humanoid Developer Day，并收录 GTC Berlin 2026 Agile ONE SN、Microduck 仿真训练和工厂数字孪生案例。"
+original: ../../sources/blogs/nvidia_gtc_berlin_2026_live_updates.md
 ---
 
 # NVIDIA GTC（机器人 / Physical AI 一手资料）
@@ -114,6 +115,14 @@ flowchart TB
 | An Introduction to Robot Simulation | [gtc26-s81488](https://www.nvidia.com/en-us/on-demand/session/gtc26-s81488/) | GTC 2026 |
 | AI for Humanoid Robots（Pieter Abbeel） | [gtc25-s73182](https://www.nvidia.com/en-us/on-demand/session/gtc25-s73182/) | GTC 2025 |
 | MuJoCo-Warp and Newton（Google × NVIDIA） | [gtc25-s72709](https://www.nvidia.com/en-us/on-demand/session/gtc25-s72709/) | GTC 2025 |
+
+## 核心机制
+
+NVIDIA GTC 是官方 AI 大会与 On-Demand 回放门户；机器人线含 GTC 2025 Physical AI/Robotics 播放列表与 Humanoid Developer Day，并收录 GTC Berlin 2026 Agile ONE SN、Microduck 仿真训练和工厂数字孪生案例。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

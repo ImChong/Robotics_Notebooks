@@ -1,6 +1,6 @@
 ---
 type: entity
-status: draft
+status: complete
 updated: 2026-10-22
 project_id: sharpa-craftnet
 project_distinction: "Sharpa 的 CES 2026 分层 VTLA 模型；与 arXiv 2609.07002 的 WM-CraftNet 是不同项目"
@@ -17,6 +17,7 @@ sources:
   - ../../sources/sites/sharpa-craftnet-ces-2026.md
   - ../../sources/blogs/wechat_tiannan_sharpa_academic_route_2026-10-22.md
 summary: "CraftNet：Sharpa 在 CES 2026 发布的端到端分层 VTLA 模型，官方新闻稿点名 System 0（交互）与 System 1（运动）；天南文章补充 System 2 约 1 Hz、System 1 含约 2 Hz 世界模型与约 10 Hz 动作专家、System 0 约 100 Hz；闭源，无论文或代码。"
+original: ../../sources/sites/sharpa-craftnet-ces-2026.md
 ---
 
 # CraftNet：Sharpa 的分层视觉-触觉-语言-动作模型
@@ -56,6 +57,10 @@ flowchart TB
   S1 --> S0["System 0 触觉接触控制 约100Hz"]
   S0 --> R["灵巧手 / 机器人"]
 ```
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

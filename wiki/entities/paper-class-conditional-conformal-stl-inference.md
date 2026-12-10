@@ -8,7 +8,7 @@ tags:
   - temporal-logic
   - ucr
 status: complete
-updated: 2026-10-14
+updated: 2026-12-10
 arxiv: "2610.14352"
 project: https://sites.google.com/ucr.edu/multiclasswithconditionalcp?usp=sharing
 related:
@@ -20,6 +20,7 @@ sources:
   - ../../sources/sites/class-conditional-conformal-stl-inference.md
   - ../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md
 summary: "类条件保形 STL 推断（arXiv:2610.14352）：指出时序逻辑分类的准确率与公式满足度错位，固定结构后调整谓词阈值并逐类校准预测集合。"
+original: ../../sources/papers/class_conditional_conformal_stl_inference_arxiv_2610_14352.md
 ---
 
 # 类条件保形 STL 推断（arXiv:2610.14352）
@@ -87,6 +88,16 @@ flowchart TD
 1. 开源边界：**项目页未列 GitHub** — 项目页（Google Sites）入库日未列 GitHub。
 2. 核心机制：有限样本覆盖依赖类内可交换性。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
 ## 关联页面
 
