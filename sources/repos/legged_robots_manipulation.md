@@ -10,6 +10,8 @@
 - **一句话说明：** legged-robots-manipulation 是 (轮)足机器人移动操作仓库（IROS 2024 Oral 项目的部分实现），基于 legged_gym，含 airbot、go2_arx、b2w_z1、aliengo_z1 与 b2w。
 - **最近提交：** 2025-07-10
 - **核查：** 仓库可达（`git ls-remote`，浅克隆读 README，不运行代码）
+- **核对范围：** `aCodeDog/legged-robots-manipulation@adf97d3` 的 `README.md`、`loco_manipulation_gym/scripts/train.py`、`loco_manipulation_gym/envs/__init__.py`、`loco_manipulation_gym/utils/task_registry.py`、`loco_manipulation_gym/envs/base/legged_robot.py`、`loco_manipulation_gym/envs/airbot/airbot_robot.py`
+- **通读：** 已完成
 - **文章星标（文章表述）：** （文中未给）
 - **沉淀到 wiki：** [`wiki/entities/legged-robots-manipulation.md`](../../wiki/entities/legged-robots-manipulation.md)
 

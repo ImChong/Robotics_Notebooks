@@ -6,6 +6,8 @@
 - **wiki 技术地图：** [humanoid-loco-manip-161-papers-technology-map.md](../../wiki/overview/humanoid-loco-manip-161-papers-technology-map.md)
 - **原始链接：** <https://mp.weixin.qq.com/s/pACh9EhsISiyPGdiiR0C3A>
 - **入库日期：** 2026-06-26
+- **核对范围：** 人形 Loco-Manip 161 篇策展总表全部十个分类条目与 canonical wiki 映射校验
+- **通读：** 已完成
 - **一句话说明：** 具身智能研究室 161 篇人形移动操作论文 **十类** 策展索引；**每篇** 对应 wiki 实体；与 42 篇栈 / BFM / AMP / loco-manip-8 等姊妹篇重叠时 **链接到既有 canonical 实体**（见 `scripts/dedupe_loco_manip_161_entities.py`）。
 
 ## 01. 运控基座与通用全身跟踪

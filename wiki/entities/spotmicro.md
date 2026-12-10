@@ -2,9 +2,11 @@
 type: entity
 tags: [quadruped, open-source, community, 3d-printing, raspberry-pi]
 status: complete
-updated: 2026-10-27
+updated: 2026-12-10
 project_id: spotmicro
 code: https://gitlab.com/custom_robots/spotmicroai
+original:
+  - ../../sources/sites/spotmicroai_docs.md
 summary: "SpotMicro：社区开源四足，外观参考 Boston Dynamics Spot Mini，12 舵机 + 3D 打印 + Raspberry Pi；主仓库已迁至 GitLab，GitHub 有旧仓库与大量个人实现。"
 related:
   - ./quadruped-robot.md
@@ -12,6 +14,7 @@ related:
   - ./mini-pupper.md
   - ../overview/robot-open-source-wechat-githubstore-18-projects.md
 sources:
+  - ../../sources/sites/spotmicroai_docs.md
   - ../../sources/blogs/wechat_githubstore_18_open_source_robot_projects.md
 ---
 
@@ -35,32 +38,28 @@ sources:
 - 社区驱动的低成本四足入门项目，同时是「分叉多、需甄别」的典型案例。
 - 在微信文章《想进入机器人领域吗？学习这18个开源项目就够了》中排第 **9** 位。
 
-## 核心要点（据文章）
+## 核心机制
 
-- 通常采用 12 个舵机，3D 打印结构，Raspberry Pi 控制。
-- 主开发仓库已迁移至 GitLab；GitHub 保留旧仓库 [FlorianWilk/SpotMicroAI](https://github.com/FlorianWilk/SpotMicroAI) 和大量个人实现（如 [SpotMicroESP32-Leika](https://github.com/runeharlyk/SpotMicroESP32-Leika)，ROS/ESP32/Teensy 等版本）。
-- 有仿真、Bezier 步态和强化学习相关工作。
-
-## 机制与架构图
+依据 [SpotMicroAI 官方文档](https://spotmicroai.readthedocs.io/en/latest/)，项目围绕 KDY0523 的 3D 打印结构构建低成本四足硬件与分层控制栈：执行层使用 Jetson Nano / Raspberry Pi 4 经 I2C PCA9685 驱动 12 路 MG996R 舵机，并接入 MPU-6050 IMU、超声波与摄像头；运动学层采用轻量化几何解析 3-DoF 腿部逆解输出 12 关节角；仿真与学习层在 PyBullet / OpenAI Gym 中结合 12 点 Bezier 步态（`env_tester.py`）与地形/动力学随机化的 ARS 强化学习（`spot_ars_eval.py`）进行策略训练与偏航纠偏，并配有早期 ROS 可视化入口（`spotmicroai showmodel.launch`）。
 
 ```mermaid
 flowchart TD
-    Design["KDY0523 原始 STL (3D 打印结构) + 12 个舵机"] --> MainRepo["GitLab 主仓库 (custom_robots/spotmicroai)"]
+    Design["KDY0523 原始 STL (3D 打印结构) + 12 路 MG996R 舵机"] --> MainRepo["GitLab 主仓库 (custom_robots/spotmicroai) 与 ReadTheDocs"]
     Design --> Forks["GitHub 旧仓与个人分支 (FlorianWilk / SpotMicroESP32-Leika)"]
-    MainRepo --> Ctrl["控制器选型 (Raspberry Pi / ESP32 / Teensy)"]
+    MainRepo --> Ctrl["控制器选型 (Jetson Nano / Raspberry Pi 4 + PCA9685)"]
     Forks --> Ctrl
-    Ctrl --> Software["控制与算法 (ROS / 仿真 / Bezier 步态 / RL)"]
+    Ctrl --> Software["控制与仿真 (解析 3-DoF IK / PyBullet Bezier + ARS / ROS)"]
 ```
 
 ## 工程实践
 
-- 选实现时先确认维护状态：版本分散，建议从 GitLab 主仓库入手再挑个人分支。
-- 以上规格与许可证均出自文章叙述，**未逐项核对官方仓库**；动手前请以官方 README/BOM 为准。
+- 选实现时先确认维护状态：版本分散，建议从 [SpotMicroAI 官方文档](https://spotmicroai.readthedocs.io/en/latest/) 与 GitLab 主仓库入口核对 BOM（12×MG996R、PCA9685、Jetson Nano/RPi4、7.4V 供电等）及各子仓分支状态。
+- PyBullet 仿真可先核对 `spot_bullet/src/env_tester.py` 与 `spot_ars_eval.py` 的高度场及参数随机化配置；若转到个人衍生仓（如 ESP32/ROS2），须单独核对其引脚与通信协议。
 
 ## 局限与风险
 
-- 本页仅基于一篇第三方公众号文章，规格数字可能随版本变化。
-- 仓库迁移、分叉和许可证以官方当前状态为准。
+- 社区分叉众多且部分旧仓库已停止活跃维护；GitLab 主站（`gitlab.com/custom_robots/spotmicroai`）受人机验证保护未能自动拉取源码逐行核对，本页硬件与仿真入口依据官方 ReadTheDocs 文档与 GitHub 迁移仓 README 整理。
+- 仓库迁移、分叉和许可证以官方当前状态为准；未作实机组装或仿真运行验证。
 
 ## 关联页面
 
@@ -77,4 +76,5 @@ flowchart TD
 
 ## 参考来源
 
+- [spotmicroai_docs.md](../../sources/sites/spotmicroai_docs.md)
 - [wechat_githubstore_18_open_source_robot_projects.md](../../sources/blogs/wechat_githubstore_18_open_source_robot_projects.md)

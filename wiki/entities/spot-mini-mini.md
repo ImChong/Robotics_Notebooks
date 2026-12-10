@@ -10,8 +10,10 @@ tags:
   - gym
   - spot-micro
 status: complete
-updated: 2026-11-01
+updated: 2026-12-10
 code: https://github.com/OpenQuadruped/spot_mini_mini
+original:
+  - ../../sources/repos/spot_mini_mini.md
 related:
   - ../methods/reinforcement-learning.md
   - ../concepts/domain-randomization.md
@@ -58,6 +60,17 @@ summary: "Spot Mini Mini 是为 Spot Micro 社区做的 PyBullet 仿真与 OpenA
 - **文章：** 文章称其核心贡献是展示域随机化：随机化质量、质心、连杆长度、摩擦、电机延迟、传感器噪声与地形等，以提高策略鲁棒性。
 - **README / 核查：** README 动机段说明作者为 Spot Micro 社区开发 PyBullet 仿真器并可作 Gym 环境；顶部声明开发因雇主 NDA 于 2020 年 11 月暂停。
 - **差异与保留：** 文章列举的具体随机化项（电机延迟、齿轮间隙等）未在已读 README 段落中逐项核对。
+
+## 核心机制
+
+仓库包含两条独立入口：训练链路 `spot_ars.py` 在 `spotBezierEnv`（PyBullet + OpenAI Gym 环境）中组合 `BezierStepper`、`BezierGait` 与 `ARSAgent`，通过多进程 `ParallelWorker` 对策略参数做正负扰动采样与更新；控制链路 `mini_ros/launch/spot_move.launch` 则将手柄 `Twist`/`Bool` 指令转为 `MiniCmd`，由 `spot_pybullet_interface` 以 600 Hz 调用 `bzg.GenerateTrajectory` 与 `spot.IK` 驱动仿真关节。
+
+```mermaid
+flowchart LR
+  ARS["spot_ars.py (ARSAgent + ParallelWorker)"] -->|"delta rollout"| ENV["spotBezierEnv (PyBullet + BezierGait)"]
+  JOY["joy_node / teleop_node / spot_sm"] -->|"MiniCmd"| IFACE["spot_pybullet_interface (600 Hz)"]
+  IFACE -->|"bzg.GenerateTrajectory + spot.IK"| ENV
+```
 
 ## 源码运行时序图
 
@@ -112,6 +125,16 @@ sequenceDiagram
 
 图依据：OpenQuadruped/spot_mini_mini@c7e4905，读过 `README.md`、`spot_bullet/src/spot_ars.py`、`spot_bullet/src/ars_lib/ars.py`（`deploy`、`train_parallel`）、`mini_ros/launch/spot_move.launch`、`mini_ros/src/spot_sm.cpp`（话题声明部分）、`mini_ros/src/spot_pybullet_interface`；`teleop_node.cpp`、`ParallelWorker` 函数体、`spotmicro/` 下的环境与步态实现未读，teleop_node 的 Joy 输入与 teleop 输出话题依据 launch 文件与 `spot_sm.cpp` 订阅名推断。
 
+## 工程实践
+
+- ARS 仿真训练入口位于 `spot_bullet/src/spot_ars.py`，ROS 手柄控制入口位于 `mini_ros/launch/spot_move.launch`，两者分别验证离线策略优化与实时运动学步态跟踪。
+- 如需迁移到实机或复现具体随机化项，应直接检查 `spotmicro/GymEnvs/` 与 `env_randomizer` 实现，不轻信二手综述对随机化项的列举。
+
+## 局限
+
+- 本页基于 `OpenQuadruped/spot_mini_mini@c7e4905` 源码静态核对，未运行 PyBullet 训练或 ROS 仿真节点。
+- 上游 README 顶部已声明因雇主 NDA 自 2020 年 11 月起暂停开发，依赖版本较旧；且 `teleop_node.cpp` 与 `spotmicro/` 内部步态实现未逐行核对。
+
 ## 关联页面
 
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，理解策略训练的优化目标。
@@ -127,3 +150,7 @@ sequenceDiagram
 - [wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md](../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md)
 - [原文（微信公众号）](https://mp.weixin.qq.com/s/pRGoPm41qYCNyHPWR6Dl6A)
 - 源码核对（2026-11-02）：OpenQuadruped/spot_mini_mini@c7e4905，读过 README.md、spot_bullet/src/spot_ars.py、spot_bullet/src/ars_lib/ars.py、mini_ros/launch/spot_move.launch、mini_ros/src/spot_sm.cpp、mini_ros/src/spot_pybullet_interface；时序图依据以上文件，未运行代码。
+
+## 推荐继续阅读
+
+- [OpenQuadruped/spot_mini_mini 官方仓库](https://github.com/OpenQuadruped/spot_mini_mini)

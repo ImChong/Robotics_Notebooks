@@ -7,6 +7,8 @@
 - **组织：** Dexmal（大晓智能）
 - **原始链接：** <https://www.dexmal.com/blog/dm0.5>（亦见 `/blog/dm0.5/index.html`、英文 `/blog/dm0.5/index_en.html`）
 - **入库日期：** 2026-07-09
+- **核对范围：** Dexmal DM0.5 官方技术博客全文（中/英文版本）及配套 OpenDM / Dexbotic 仓库 README 与权重卡核对
+- **通读：** 已完成
 - **修订日期：** 2026-08-08（补链官方开源仓 OpenDM 与 HF/ModelScope 权重集合）
 - **二次核查：** 2026-08-25（博客叙事与 OpenDM/HF 权重栈一致；无新增基准数值）
 - **三次核查：** 2026-09-15（补英文博客链、DM05-Lerobot、DM05-MEM-Robodojo-Sim、RoboColiseum 四榜 #1）

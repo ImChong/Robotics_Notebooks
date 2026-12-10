@@ -12,6 +12,8 @@
 - **作者：** Minghe Gao\*、Juncheng Li（通讯）、Yuze Lin\*、Xuqi Liu\*、Jiaming Ji\*、Xiaoran Pan、Zihan Xu、Xian Li、Mingjie Li、Wei Ji、Rong Wei、Rui Tang、Qizhou Wang、Kai Shen、Jun Xiao、Qi Wu、Siliang Tang、Yueting Zhuang（\*同等贡献；部分工作完成于宇树实习）
 - **机构：** 浙江大学（Zhejiang University）；宇树科技（Unitree）；北京大学（Peking University）；南京大学（Nanjing University）；群核科技（Manycore Tech）；字节跳动 Seed（ByteDance Seed）；阿德莱德大学（University of Adelaide）
 - **入库日期：** 2026-08-16
+- **核对范围：** `arXiv:2512.00076v1` HTML 全文（§1–§6 四段闭环方法、VLN/VLA 仿真与 G1 真机实验、消融、局限与结论）及 `Embodied-Arcadia/EmbodiedKit` 仓库目录与子模块入口
+- **通读：** 已完成
 - **一句话说明：** 把具身学习写成不可拆的四段闭环——自主采集、生成式重建、共享 VLN/VLA 骨干、Sim-from-Real 反馈；仿真导航/操作相对基线约 +7.07% / +11.08%，G1+Dex-3 真机 46/100 导航、27/100 操作；EmbodiedKit **部分开源**（训练/数据脚本可辨识，权重与完整闭环未发布）。
 
 ## 开源状态（核查 2026-08-16）

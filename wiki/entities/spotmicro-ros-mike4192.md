@@ -9,8 +9,10 @@ tags:
   - spot-micro
   - diy
 status: complete
-updated: 2026-11-01
+updated: 2026-12-10
 code: https://github.com/mike4192/spotMicro
+original:
+  - ../../sources/repos/spotmicro_ros_mike4192.md
 related:
   - ../entities/quadruped-robot.md
   - ../tasks/locomotion.md
@@ -57,6 +59,18 @@ summary: "mike4192/spotMicro 是基于 ROS 的 Spot Micro 四足机器人运动�
 - **文章：** 文章把它称作「开源界的波士顿动力」，强调完整 ROS 集成：`spot_micro_motion_cmd` 节点订阅 `/cmd_vel`，转成步态参数与足端轨迹，再经逆运动学发布关节角；并有完整 TF 树。
 - **README / 核查：** README 目录列有 ROS 节点说明、URDF、TF2 发布与里程计、SLAM 等章节，概述称实现了 3D 打印 Spot Micro 的坐、站、姿态角与行走控制。
 - **差异与保留：** 库内 `spotmicro` 节点对应的是 SpotMicroAI（GitLab 主仓库），与本仓库不同，故单独建节点。节点名 `spot_micro_motion_cmd` 与 `/cmd_vel` 流程来自文章，未在 README 前 700 字内逐项核对。
+
+## 核心机制
+
+仓库核心节点 `spot_micro_motion_cmd_node` 通过 `SpotMicroMotionCmd` 维护 `SpotMicroState` 有限状态机（Idle / Stand / Walk）：在每个周期 `dt` 内根据 `/stand_cmd`、`/walk_cmd`、`/idle_cmd`、`/angle_cmd` 与 `/cmd_vel` 话题输入计算机身位姿与 8 相步态参数，调用 `spot_micro_kinematics` 子模块求解 12 个腿部关节角，并发布 `servos_proportional`/`servos_absolute` 供 `i2cpwm_board` 驱动舵机，同时可选广播动态 TF 与里程计。
+
+```mermaid
+flowchart LR
+  IN["键盘 / 手柄指令 (/cmd_vel, /angle_cmd, 模式切换)"] --> CMD["SpotMicroMotionCmd + SpotMicroState (FSM)"]
+  CMD -->|"机身姿态 + 步态足端目标"| IK["spot_micro_kinematics"]
+  IK -->|"12 关节角"| PWM["i2cpwm_board (servos_proportional / absolute)"]
+  CMD -->|"TF2 / odom"| SLAM["Hector SLAM / RViz"]
+```
 
 ## 源码运行时序图
 
@@ -111,6 +125,16 @@ sequenceDiagram
 
 图依据：mike4192/spotMicro@2a34f5d，实际读过 `README.md`（前 120 行）、`spot_micro_launch/launch/keyboard_control_and_rviz.launch`、`spot_micro_launch/launch/motion_control_and_hector_slam.launch`、`spot_micro_motion_cmd/launch/motion_cmd.launch`、`spot_micro_keyboard_command/launch/keyboard_command.launch`、`spot_micro_joy/launch/everything.launch`、`spot_micro_motion_cmd/src/spot_micro_motion_cmd_node.cpp`、`spot_micro_motion_cmd/src/spot_micro_motion_cmd.cpp`（构造、runOnce、回调、servo 发布段）、`spot_micro_motion_cmd/src/smfsm/spot_micro_idle.cpp`、`spot_micro_stand.cpp`、`spot_micro_walk.cpp`（关键段）、`spot_micro_keyboard_command/scripts/spotMicroKeyboardMove.py`（关键段）；`spotMicroJoystickMove.py` 仅 grep 话题。未运行代码。
 
+## 工程实践
+
+- 克隆仓库时需拉取 `spot_micro_kinematics` 与 `i2cpwm_board` 两个 git 子模块，否则无法完整编译控制与驱动节点。
+- 启动前注意 `publishServoConfiguration()` 会调用 `servo_config` 服务，非 `debug`/`standalone` 模式下服务失败会直接退出节点。
+
+## 局限
+
+- 本页基于 `mike4192/spotMicro@2a34f5d` 源码静态核对，未进行 ROS 编译、仿真或实机舵机测试；且两个 git 子模块在当时检出中为空，内部实现未读。
+- 仓库最近提交停留在 2021-03，面向旧版 ROS 环境；与 GitLab 上的 SpotMicroAI 主线为不同工程实现，不可混用配置。
+
 ## 关联页面
 
 - [quadruped-robot](../entities/quadruped-robot.md)
@@ -126,3 +150,7 @@ sequenceDiagram
 - [wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md](../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md)
 - [原文（微信公众号）](https://mp.weixin.qq.com/s/pRGoPm41qYCNyHPWR6Dl6A)
 - 源码核对（2026-11-02）：mike4192/spotMicro@2a34f5d，读过 README.md（前 120 行）、spot_micro_launch 两个 launch、spot_micro_motion_cmd/launch/motion_cmd.launch、spot_micro_keyboard_command/launch/keyboard_command.launch、spot_micro_joy/launch/everything.launch、spot_micro_motion_cmd/src/spot_micro_motion_cmd_node.cpp、spot_micro_motion_cmd/src/spot_micro_motion_cmd.cpp（关键段）、spot_micro_motion_cmd/src/smfsm/spot_micro_idle.cpp、spot_micro_stand.cpp、spot_micro_walk.cpp（关键段）、spot_micro_keyboard_command/scripts/spotMicroKeyboardMove.py（关键段）；时序图依据以上文件，未运行代码。
+
+## 推荐继续阅读
+
+- [mike4192/spotMicro 官方仓库](https://github.com/mike4192/spotMicro)

@@ -10,6 +10,8 @@
 - **一句话说明：** CHAMP 是用于搭建新四足机器人与开发控制算法的 ROS 开源框架，控制框架基于 MIT Cheetah 的「模式调制 + 阻抗控制」分层控制器论文。
 - **最近提交：** 2024-07-04
 - **核查：** 仓库可达（`git ls-remote`，浅克隆读 README，不运行代码）
+- **核对范围：** `chvmp/champ@7f7d917` 的 `README.md`、`champ_config/launch/bringup.launch`、`champ_bringup/launch/bringup.launch`、`champ_base/src/quadruped_controller_node.cpp`、`champ_base/src/quadruped_controller.cpp`、`champ_base/src/state_estimation.cpp`、`champ_base/src/message_relay.cpp`
+- **通读：** 已完成
 - **文章星标（文章表述）：** 2196；分支 428
 - **沉淀到 wiki：** [`wiki/entities/champ-quadruped-controller.md`](../../wiki/entities/champ-quadruped-controller.md)
 

@@ -6,8 +6,10 @@ project: https://openmoss.github.io/FRoM-W1/
 code: https://github.com/OpenMOSS/FRoM-W1
 tags: [paper, humanoid, whole-body-control, language-conditioned-control, motion-generation, sim2real, deployment]
 status: complete
-updated: 2026-10-17
+updated: 2026-12-10
 venue: curated
+original:
+  - ../../sources/papers/loco_manip_161_survey_096_from-w1.md
 summary: "FRoM-W1 将语言驱动全身动作生成（H-GPT）、机器人重定向与强化学习运动跟踪（H-ACT）连接到 RoboJuDo 的仿真/真机部署，面向 Unitree H1、G1。"
 related:
   - ../overview/humanoid-loco-manip-161-papers-technology-map.md
@@ -47,7 +49,9 @@ FRoM-W1 把「语言指令 → 人体全身动作 → 机器人关节动作 → 
 - **不是单个端到端策略**：H-GPT 负责生成人体动作；H-ACT 负责重定向与机器人跟踪策略；RoboJuDo 负责策略运行时的仿真/真机环境和控制接口。
 - **提供部署代码入口**：FRoM-W1 官方项目页链接了代码；RoboJuDo 仓库作为独立模块公开，支持多策略和多环境部署。
 
-## 核心流程
+## 核心机制
+
+### 核心流程
 
 | 阶段 | 模块 | 输入 → 输出 |
 |------|------|-------------|
@@ -93,6 +97,16 @@ sequenceDiagram
 ```
 
 图示概括官方仓库的模块顺序；H-GPT 推理、H-ACT 重定向/训练和 RoboJuDo 部署分别按 [FRoM-W1 快速开始](https://github.com/OpenMOSS/FRoM-W1/blob/main/QUICKSTART.md) 与 [RoboJuDo README](https://github.com/HansZ8/RoboJuDo) 复现。
+
+## 工程实践
+
+- 复现时需将 H-GPT（语言生成人体动作）、H-ACT（SMPL-X 重定向与 RL 运动跟踪）和 RoboJuDo（`Controller` / `Environment` / `Policy` 解耦部署）分层配置与测试，先在 MuJoCo 仿真验证再上 Unitree H1/G1 真机。
+- 启动真机前必须逐项核对 RoboJuDo 对应机器人与策略矩阵以及急停安全检查；`HugWBC`、`GMT` 等 roadmap 待发布项不可当作已可用组件。
+
+## 局限
+
+- 论文工作仍受限于高质量人体动作数据集规模与语言描述对齐精度，生成动作噪声仍对底层跟踪策略鲁棒性提出较高要求。
+- FRoM-W1 仓库中部分训练数据受第三方许可限制未能公开；code、checkpoint 与数据的开放范围需分开核对。
 
 ## 结论
 

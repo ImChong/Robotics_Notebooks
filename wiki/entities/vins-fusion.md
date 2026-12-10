@@ -3,7 +3,9 @@
 type: entity
 tags: [repo, vio, visual-inertial, optimization, uav, hku]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
+original:
+  - ../../sources/repos/vins_fusion.md
 related:
   - ../entities/open-vins.md
   - ../entities/paper-co-calib-multi-fisheye-calibration.md
@@ -16,7 +18,9 @@ summary: "VINS-Fusion 是优化式多传感器状态估计器：单目/双目+IM
 
 # VINS-Fusion
 
-**VINS-Fusion** 提供 **滑动窗口优化** 的视觉-惯性里程计与可选 GPS 融合。
+## 一句话定义
+
+**VINS-Fusion** 是基于 **滑动窗口非线性优化** 的多传感器视觉-惯性里程计（单目/双目 + IMU），支持 `loop_fusion` 回环检测与可选 GPS 全局位姿图融合。
 
 ## 英文缩写速查
 
@@ -32,13 +36,27 @@ summary: "VINS-Fusion 是优化式多传感器状态估计器：单目/双目+IM
 - **工程常用 VIO**：HKUST 空中机器人实验室生态成熟。
 - **多传感器扩展**：相机、IMU、GPS 组合灵活。
 
-## 核心结构/机制
+## 核心机制
 
 | 模式 | 说明 |
 |------|------|
 | **VIO** | 单目/双目 + IMU |
 | **Global fusion** | GPS 与回环 |
 | **输出** | 里程计、路径、地图点 |
+
+```mermaid
+flowchart LR
+  CAM["单目/双目图像"] --> FT["FeatureTracker (LK 光流)"]
+  IMU["高频 IMU"] --> PRE["IMU 预积分"]
+  FT --> OPT["Ceres 滑动窗口优化"]
+  PRE --> OPT
+  OPT -->|"关键帧与里程计"| LF["loop_fusion (DBoW + 4/6DoF 位姿图)"]
+```
+
+## 工程实践
+
+- 上线前必须完成相机内参、相机-IMU 外参以及时间偏移标定（可启用在线外参/时延估计作初值微调，但初值误差过大会导致初始化失败）。
+- 可通过 `vins_node` 搭配对应平台 YAML 启动，并按需要挂载 `loop_fusion_node` 或 GPS 全局融合节点。
 
 ## 常见误区或局限
 

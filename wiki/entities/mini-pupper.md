@@ -2,9 +2,11 @@
 type: entity
 tags: [quadruped, open-source, education, ros2, sim2real, raspberry-pi]
 status: complete
-updated: 2026-11-01
+updated: 2026-12-10
 project_id: mini-pupper
 code: https://github.com/mangdangroboticsclub/mini_pupper
+original:
+  - ../../sources/repos/mini_pupper.md
 summary: "Mini Pupper：MangDang 的小型开源四足，自研 3-DoF coreless 智能舵机 + Raspberry Pi，支持 ROS/ROS2、OpenCV、OAK-D 与 MuJoCo/Isaac RL，Apache-2.0。"
 related:
   - ./quadruped-robot.md
@@ -14,6 +16,7 @@ related:
   - ../overview/robot-open-source-wechat-githubstore-18-projects.md
   - ../overview/quadruped-open-source-projects-technology-map.md
 sources:
+  - ../../sources/repos/mini_pupper.md
   - ../../sources/blogs/wechat_githubstore_18_open_source_robot_projects.md
   - ../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md
 ---
@@ -38,16 +41,14 @@ sources:
 - 价格门槛低于大型四足，又覆盖 ROS 与 RL 两条学习线。
 - 在微信文章《想进入机器人领域吗？学习这18个开源项目就够了》中排第 **6** 位。
 
-## 核心要点（据文章）
+## 核心机制
 
-- 自研 3-DoF coreless 智能舵机；基于 Raspberry Pi，支持 ROS/ROS2、OpenCV、OAK-D 相机和强化学习（MuJoCo / NVIDIA Isaac 环境）。
-- 强调 sim-to-real，有完整 BSP、文档和社区（Discord/Facebook）；许可证 Apache-2.0。
-- 有成品套件出售，也允许 DIY。
+Mini Pupper 围绕自研 3-DoF 无芯智能舵机 **MD-300-150** 与 Better Actuator Models（BAM）摩擦物理建模组织软硬件栈：`mangdangroboticsclub/mini_pupper` 主仓库托管项目总览、舵机规格与文档索引，具体可运行模块拆分为 `minipupper-4-mcu`（MCU 固件与 SPI 舵机 SDK）、`mini_pupper_ros`（ROS 2 Jazzy + micro-ROS 导航与 SLAM）、`mini_pupper_4_sim`（MuJoCo / Isaac RL 与 ONNX 导出）及 BSP 仓库。
 
 ## 工程实践
 
-- 适合学习 ROS 与物理 AI：先跑 BSP 与 ROS2 示例，再接 MuJoCo/Isaac 训练 RL 步态。
-- 以上规格与许可证均出自文章叙述，**未逐项核对官方仓库**；动手前请以官方 README/BOM 为准。
+- 适合学习 ROS 2 与物理 AI：先按 `mini_pupper` README 索引定位对应子仓库（`mini_pupper_ros`、`mini_pupper_4_sim`、`minipupper-4-mcu`），再沿在线手册跑通仿真与实机部署。
+- 实机调试前需结合 MD-300-150 规格书与 BAM 参数核对舵机零位和通信速率。
 
 ## 机制与架构图
 
@@ -83,4 +84,5 @@ flowchart LR
 
 ## 参考来源
 
+- [mini_pupper.md](../../sources/repos/mini_pupper.md)
 - [wechat_githubstore_18_open_source_robot_projects.md](../../sources/blogs/wechat_githubstore_18_open_source_robot_projects.md)

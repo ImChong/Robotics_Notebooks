@@ -11,6 +11,8 @@
 - **论文：** https://arxiv.org/abs/2502.16372
 - **许可证：** Apache 2.0
 - **入库日期：** 2026-09-06
+- **核对范围：** `arXiv:2502.16372v1` HTML 全文（§I–§VIII 三阶段方法、残差 RL、蒸馏、真机部署、讨论与结论）及 `NVlabs/COMPASS` 官方 README 与训练/蒸馏核心模块
+- **通读：** 已完成
 - **一句话说明：** 跨具身移动策略框架：单具身 IL（X-Mobility 世界模型+策略）→ 残差 RL 专精 → 蒸馏为具身嵌入条件通才策略；Docker + Isaac Lab 3.0 beta，含 agent skills、ROS2 部署与 GR00T 后训数据。
 - **代码：** https://github.com/NVlabs/COMPASS（**已开源** Apache 2.0）
 - **沉淀到 wiki：** [`wiki/entities/compass.md`](../../wiki/entities/compass.md)

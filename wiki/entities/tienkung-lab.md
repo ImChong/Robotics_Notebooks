@@ -2,7 +2,9 @@
 type: entity
 tags: [repo, humanoid, reinforcement-learning, isaac-lab, amp, x-humanoid, sustech]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
+original:
+  - ../../sources/repos/tienkung-lab.md
 related:
   - ./x-humanoid.md
   - ./tienkung-humanoid-open-source.md
@@ -39,6 +41,19 @@ summary: "Open-X-Humanoid/TienKung-Lab：北京人形创新中心 Isaac Lab + AM
 - **与宇树 official gym 对照：** 文章将其与 [unitree_rl_gym](./unitree-rl-gym.md) 并列为国人形 **工程基线**。
 - **机构官方栈：** 与 [X-Humanoid](./x-humanoid.md) 文档站、[Deploy_Tienkung](./cn-os-deploy-tienkung.md) 组成完整链。
 - **本体页分离：** URDF/硬件见 [天工开源](./tienkung-humanoid-open-source.md)；本页只覆盖 **训练代码仓**。
+
+## 核心机制
+
+TienKung-Lab 基于 Isaac Lab 的 `AppLauncher` 与 `task_registry` 注册天工双足任务（`walk`/`run` 及带传感器变体），环境步进按 `decimation` 驱动物理仿真，并由 `AmpOnPolicyRunner` 与 `AMPPPO` 判别器将任务奖励与参考动作风格奖励混合后更新 PPO 策略，训练结果可导出为 JIT/ONNX 供 MuJoCo `sim2sim.py` 与下游部署栈验证。
+
+```mermaid
+flowchart LR
+  REG["task_registry (walk / run)"] --> ENV["TienKungEnv (Isaac Lab)"]
+  EXP["AMP 专家动作文件"] --> DISC["AMPPPO Discriminator"]
+  ENV -->|"obs / task_reward"| RUN["AmpOnPolicyRunner"]
+  DISC -->|"style_reward"| RUN
+  RUN -->|"JIT / ONNX 导出"| SIM2SIM["MuJoCo sim2sim.py / Deploy_Tienkung"]
+```
 
 ## 工程实践
 

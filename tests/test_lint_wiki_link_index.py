@@ -54,3 +54,26 @@ def test_build_link_index_no_broken_when_target_exists_but_outside_page_set(
     page_set = {a.resolve()}
     _inbound, broken = lw._build_link_index(pages, page_set)
     assert not broken
+
+
+def test_exported_reference_index_supplies_real_inbound(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.setattr(lw, "REPO_ROOT", tmp_path)
+    repo = tmp_path / "wiki/entities/project.md"
+    index = tmp_path / "references/repos/index.md"
+    repo.parent.mkdir(parents=True)
+    index.parent.mkdir(parents=True)
+    repo.write_text("# Project\n")
+    index.write_text("[Project](../../wiki/entities/project.md)\n")
+    inbound, broken = lw._build_link_index([repo], {repo.resolve()})
+    assert inbound[repo.resolve()] == [index.resolve()]
+    assert not broken
+
+
+def test_repository_owner_requires_exact_upstream_owner() -> None:
+    template = "---\nrepository_owner: {}\ncode: https://github.com/Example/Robot\n---\n"
+    assert lw._has_repository_owner(template.format("example"))
+    assert not lw._has_repository_owner(template.format("Another"))
+    assert not lw._has_repository_owner(
+        template.format("example").replace("github.com", "example.org")
+    )
+    assert not lw._has_repository_owner("No attribution")

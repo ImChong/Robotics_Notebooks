@@ -14,8 +14,10 @@ tags:
   - striding-ai
   - zgca
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2606.15768"
+original:
+  - ../../sources/papers/lawam_arxiv_2606_15768.md
 venue: "CoRL 2026"
 code: https://github.com/RLinf/LaWAM
 related:

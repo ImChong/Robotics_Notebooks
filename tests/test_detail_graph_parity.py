@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -357,8 +358,28 @@ def test_validate_detail_graph_parity_rejects_missing_extra_duplicate_and_bad_ed
         ceq.validate_detail_graph_parity(exports_dir)
 
 
+def test_project_index_has_one_distinct_detail_per_repository() -> None:
+    index = REPO_ROOT / "references/repos/robotics-and-ai-project-links.md"
+    text = index.read_text(encoding="utf-8")
+    rows = re.findall(
+        r"^- \[[^\]]+\]\(https://github\.com/([^()\s]+)\)｜\[独立详情\]\(([^()\s]+)\)$",
+        text,
+        flags=re.MULTILINE,
+    )
+    assert len(rows) == 242
+    assert len(re.findall(r"^### \d+\. ", text, flags=re.MULTILINE)) == 22
+    slugs = {repo.lower() for repo, _ in rows}
+    assert len(slugs) == len(rows)
+    assert slugs.isdisjoint({"zichnw/my-stars", "imchong/robotics_notebooks"})
+    pages = [(index.parent / href).resolve() for _, href in rows]
+    assert len(set(pages)) == len(rows)
+    expected = set(em.collect_paths(REPO_ROOT))
+    assert all(p.is_file() and p.parent == REPO_ROOT / "wiki/entities" for p in pages)
+    assert set(pages) <= expected
+
+
 @pytest.mark.full_only
-def test_repo_exports_detail_graph_parity_and_33_governed_nodes() -> None:
+def test_repo_exports_detail_graph_parity_and_34_governed_nodes() -> None:
     exports_dir = REPO_ROOT / "exports"
     site_catalog_path = exports_dir / "site-catalog-v1.json"
     link_graph_path = exports_dir / "link-graph.json"
@@ -390,9 +411,10 @@ def test_repo_exports_detail_graph_parity_and_33_governed_nodes() -> None:
     tech_paths = sorted(
         p for p in expected_paths if p.relative_to(REPO_ROOT).parts[0] == "tech-map"
     )
-    assert len(ref_paths) == 16
+    assert len(ref_paths) == 17
+    assert REPO_ROOT / "references/repos/robotics-and-ai-project-links.md" in ref_paths
     assert len(tech_paths) == 17
-    assert len(ref_paths) + len(tech_paths) == 33
+    assert len(ref_paths) + len(tech_paths) == 34
 
     for p in ref_paths:
         did = path_to_id(p, REPO_ROOT)
