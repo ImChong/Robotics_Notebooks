@@ -1,4 +1,6 @@
 # Walk the PLANC: Physics-Guided RL for Agile Humanoid Locomotion on Constrained Footholds
+- **核对范围：** 已提取并核对 arXiv:2601.06286 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 > 来源归档（ingest · Robot Learning Paper Notebooks 深读笔记）
 

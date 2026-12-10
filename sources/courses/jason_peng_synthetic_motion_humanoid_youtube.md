@@ -1,4 +1,6 @@
 # Synthetic Motion Data for Versatile Humanoid Control — Jason Peng（YouTube）
+- **核对范围：** 已抓取并通读一手项目/官方文档网页正文（https://xbpeng.github.io/），核对主要主张、系统组成与公开说明。
+- **通读：** 已完成
 
 > 来源归档
 

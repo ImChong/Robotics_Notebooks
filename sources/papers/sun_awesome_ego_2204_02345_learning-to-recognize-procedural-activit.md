@@ -1,4 +1,6 @@
 # Learning To Recognize Procedural Activities with Distant Supervision
+- **核对范围：** 已提取并核对 arXiv:2201.10990 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 > 来源归档（sun254667 Awesome 策展索引级）
 

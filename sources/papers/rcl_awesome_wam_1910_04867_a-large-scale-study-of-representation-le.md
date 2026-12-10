@@ -1,4 +1,6 @@
 # A Large-scale Study of Representation Learning with the Visual Task Adaptation Benchmark
+- **核对范围：** 已提取并核对 arXiv:1910.04867 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 > 来源归档（RCL Awesome World-Action Models · ``docs/PAPERS.md`` / ``data/papers.json``）
 

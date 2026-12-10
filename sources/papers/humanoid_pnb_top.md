@@ -1,4 +1,6 @@
 # TOP: Time Optimization Policy for Stable and Accurate Standing Manipulation with Humanoid Robots
+- **核对范围：** 已提取并核对 arXiv:2508.00355 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 > 来源归档（ingest · Robot Learning Paper Notebooks 深读笔记）
 

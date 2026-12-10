@@ -1,4 +1,6 @@
 # 具身智能开源资源集中上新：9篇论文，WAM、VLA、跨本体一次看全
+- **核对范围：** 已通读仓库本地原始抓取正文（sources/raw/wechat_embodied_station_wam_vla_cross_embodiment_9_papers_2026-08-28.md），核对原文架构与结论。
+- **通读：** 已完成
 
 > 来源归档（blog / 微信公众号）
 

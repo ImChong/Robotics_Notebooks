@@ -1,4 +1,6 @@
 # Unitree H1 Humanoid Robot Whitepaper & Specifications
+- **核对范围：** 受付费墙、登录限制、404 失效或缺乏本地可读原文限制，暂未获取可核验的一手全文；仅保留既有摘要与线索。
+- **通读：** 未完成
 
 > 来源归档（ingest · Robot Learning Paper Notebooks 深读笔记）
 
@@ -22,4 +24,3 @@
 ## 参考来源（原始）
 
 - 深读笔记：<https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/12_Hardware_Design/Unitree_H1_Whitepaper/Unitree_H1_Whitepaper.html>
-
