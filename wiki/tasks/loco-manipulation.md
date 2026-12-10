@@ -388,6 +388,8 @@ flowchart TD
 
 ## 关联页面
 
+- [HuScale](../entities/paper-huscale.md)：物体系关键点标定与原子技能组合生成示教，区分数据采集的真机验证和 KeypointVLA 部署。
+
 - [AutoStageRL](../entities/paper-autostagerl.md)：用人类视频生成阶段奖励，在各本体冻结低层上分别训练；评测是仿真，并含环境提供行为。
 
 - [SParseToBody](../entities/paper-sparsetobody.md)：Agent 生成稀疏移动操作计划，冻结 WBC 通过四种机型的 MuJoCo 验证；真机只在后续计划。

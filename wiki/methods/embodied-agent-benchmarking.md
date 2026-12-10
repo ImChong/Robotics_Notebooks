@@ -84,6 +84,8 @@ RoboArena 的实证覆盖单一 DROID 类配置及其策略池；不能直接推
 
 ## 关联页面
 
+- [具身 AI 高效可信执行综述](../entities/paper-efficient-trustworthy-embodied-execution.md)：比较相同保障约束下的时延、资源和完整任务结果，不把单算子加速当作吞吐提升。
+
 - [评测机器人世界模型能否保留操作失败](../entities/paper-worldtruth.md)
 - [人形机器人全身控制的体育任务基准](../entities/olympicbench.md)
 

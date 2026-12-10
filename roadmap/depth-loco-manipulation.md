@@ -125,6 +125,8 @@ flowchart LR
 
 ### 推荐读什么
 
+- [HuScale：用物体关键点扩增移动操作数据](../wiki/entities/paper-huscale.md) — 以可复用原子技能生成全身参考，再用闭环跟踪器采样成功示教；与直接用人体动作训练区分。
+
 - [ReEnact](../wiki/entities/paper-reenact.md) — 先提取视频任务语义，再面向 G1 合成经仿真验收的示范；区分闭环模拟与真机。
 - [Teleoperation 任务页](../wiki/tasks/teleoperation.md)
 - [数据与遥操作（loco-manip 161 分类）](../wiki/overview/loco-manip-161-category-07-data-teleop.md) 与 [Loco-Manip 8 篇数据入口技术地图](../wiki/overview/loco-manip-8-papers-technology-map.md)

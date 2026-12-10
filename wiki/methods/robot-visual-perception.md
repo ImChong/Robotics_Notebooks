@@ -61,6 +61,8 @@ flowchart LR
 
 ## 关联页面
 
+- [MARS 1.0](../entities/paper-mars-correspondence-segmentation.md)：用正点附近的外观和位置找对应区并生成细粒度单物体 mask；mask 不等于可抓取点或接触模型。
+
 - [SAM1K](../entities/paper-sam1k.md)：看密集视频对象分割中身份关联、遮挡恢复和对象数量的影响。
 
 
