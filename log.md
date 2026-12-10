@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-10] ingest | 收录传统工业机械臂六步作业与验收流程
+
 ## [2026-12-10] ingest | 收录全板载导航、WorldTruth、Sight-RLT、Modo 与 OlympicBench
 
 ## [2026-12-10] ingest | 收录 12 月 10 日机器人热榜十项研究与项目
