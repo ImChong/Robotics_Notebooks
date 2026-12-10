@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-10
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -13,6 +13,7 @@ sources:
 summary: "智元机器人 开源项目 A3-A3U-robot-model（本体模型资产）：提供A3与A3 Ultra多个版本的URDF、MJCF、网格、RViz配置及部分SRDF，使机器人几何、关节和规划语义能够进入ROS、MuJoCo与MoveIt工具链。…"
 institutions:
   - agibot
+original: ../../sources/repos/a3-a3u-robot-model.md
 ---
 
 # A3-A3U-robot-model
@@ -67,6 +68,10 @@ flowchart LR
   MJCF_B --> MJ["MuJoCo 仿真加载"]
   MJCF_U --> MJ
 ```
+
+## 源码运行时序图
+
+**不适用**：经核查 `AgibotTech/A3-A3U-robot-model` 仓库目录与 `README.md`，仓内仅包含 `a3_*` / `a3_ultra_*` 各版本的 URDF、MJCF、SRDF、STL 网格及 `display.rviz` 静态资产，README 明确声明不包含控制器、硬件驱动或启动脚本。
 
 ## 工程实践
 

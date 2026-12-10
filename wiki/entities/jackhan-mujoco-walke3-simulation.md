@@ -14,9 +14,12 @@ related:
   - ../tasks/stair-obstacle-perceptive-locomotion.md
 sources:
   - ../../sources/repos/jackhan-mujoco-walke3-simulation.md
+original: ../../sources/repos/jackhan-mujoco-walke3-simulation.md
 ---
 
 # Mujoco-WalkerE3-Simulation（Walker 泰山手柄仿真）
+
+## 一句话定义
 
 本仓库在 MuJoCo 中加载 E3 地形与预训练 PyTorch 策略，用手柄发送速度指令，支持行走、跑步与扰动测试模式。
 
@@ -31,7 +34,11 @@ sources:
 | PD | Proportional–Derivative | 关节位置/阻抗底层控制，策略输出常为其 setpoint |
 | Locomotion | Robot Locomotion | 足式/人形等无轮移动能力的总称 |
 
-## 核心机制（工程切片）
+## 为什么重要
+
+提供开箱可运行的 MuJoCo + TorchScript 人形 locomotion 参考工程，便于对照观测缩放、PD 参数与手柄遥操作闭环。
+
+## 核心原理（工程切片）
 
 - **控制回路**：配置中的 `simulation_dt`、`control_decimation` 与 PD `kps`/`kds` 共同决定仿真步长、控制频率与关节阻抗；观测/动作维度在 `e3.yaml` 中显式给出（README 示例为 72 维观测、21 维动作）。
 - **输入层**：右摇杆平面速度、左摇杆偏航角速度；LB 循环模式；可选扰动模式下左摇杆映射到躯干外力。
@@ -91,6 +98,8 @@ sequenceDiagram
         MAIN->>MJ: viewer_utils.update_viewer_settings() 与 viewer.sync()
     end
 ```
+
+## 工程实践
 
 - **关键复现路径**：执行 `python deploy_mujoco_gamepad.py e3.yaml`；仿真步进频率 500 Hz（`dt=0.002`），手柄指令采样与策略推理均按 `control_decimation=10`（50 Hz）驱动预训练 TorchScript 模型 `policy/motion_5000.pt` 输出 21 自由度目标关节角，再由底层 PD 控制器转化为执行器力矩。
 

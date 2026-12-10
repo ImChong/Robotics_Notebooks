@@ -12,6 +12,7 @@ summary: "FreeCAD AI Skill（reyk）（reyk/freecad-ai-skill）是以“FreeCAD 
 sources:
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/reyk-freecad-ai-skill.md
+original: ../../sources/repos/reyk-freecad-ai-skill.md
 ---
 
 # FreeCAD AI Skill（reyk）（reyk/freecad-ai-skill）

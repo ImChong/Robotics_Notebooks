@@ -11,6 +11,8 @@
 - **论文：** <https://doi.org/10.1109/ICCV51701.2025.01368>
 - **代码：** 清单未标注（需到论文 / 项目页核实）
 - **沉淀到 wiki：** [`wiki/entities/paper-aff-2handedafforder-learning-precise-actionable-bimanual-aff.md`](../../wiki/entities/paper-aff-2handedafforder-learning-precise-actionable-bimanual-aff.md)
+- **核对范围：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-2handedafforder-learning-precise-actionable-bimanual-aff.txt`），并核查关联代码公开边界。
+- **通读：** 已完成
 
 ---
 

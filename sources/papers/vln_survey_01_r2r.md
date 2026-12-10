@@ -9,6 +9,8 @@
 - **出处：** CVPR 2018 · arXiv:1711.07280
 - **索引来源：** [wechat_shenlan_vln_10_papers_survey.md](../blogs/wechat_shenlan_vln_10_papers_survey.md)（<https://mp.weixin.qq.com/s/2_dYaN6IeWn_vvS_jmGqRQ>）
 - **入库日期：** 2026-06-20
+- **通读：** 已完成
+- **核对范围：** 已核对 `arXiv:1711.07280` 论文 PDF 全文（Matterport3D 导航图仿真、R2R 数据集、评测指标及 Seq2Seq 基线）。
 - **一句话说明：** 提出 R2R 数据集、Matterport3D 导航图仿真与 VLN 评测基准，将任务形式化为「全景序列 + 语言指令 → 逐步动作」。
 
 ## 核心摘录（策展，非全文）

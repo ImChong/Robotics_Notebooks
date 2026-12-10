@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 project_id: aff-visual-affordance-and-function-understanding-a-survey
 doi: "10.1145/3446370"
 venue: "ACM Computing Surveys 2021"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_visual-affordance-and-function-understanding-a-survey.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_visual-affordance-and-function-understanding-a-survey.md
 ---
 
 # Visual Affordance and Function Understanding
@@ -110,6 +111,14 @@ flowchart TD
 2. **多标签（SOML/MOML）与部位级粒度是刚需**：同一把刀既有握柄抓握标签又有刀刃切割标签，传统单标签分类与互斥语义分割范式会破坏并发 affordance。
 3. **纯外观特征存在物理盲区**：是否可坐、可搬运或可盛水取决于重量、材质（如纸杯 vs 玻璃杯）与容器内部状态，需引入多源属性与物理仿真。
 4. **室外、高阶链式 affordance 与大规模数据集严重匮乏**：2018–2021 年间绝大多数学术基准局限在室内桌面工具，缺少面向开放世界与端到端深度特征学习的超大规模标注集。
+
+## 工程实践
+
+- **复现定位：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-visual-affordance-and-function-understanding-a-survey.txt`）；当前条目的原始论文/目录档案未附带可直接运行且经验证的独立官方代码仓库（或仓库尚未开源），实际工程集成建议结合原文架构图自建模块并用本库相关可运行基线交叉对比。
+
+### 源码运行时序图
+
+**不适用**：已核对全文文本（`/tmp/b9_pdfs/paper-aff-visual-affordance-and-function-understanding-a-survey.txt`），原文与 `awesome-affordance-learning` 索引页未提供可独立下载运行并对齐的开源入口仓库（或作者尚未释出可运行源码），故不生成源码运行时序图。
 
 ## 常见误区或局限
 

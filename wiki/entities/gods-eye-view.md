@@ -7,7 +7,7 @@ tags:
   - open-source
   - voice-agent
 status: complete
-updated: 2026-10-01
+updated: 2026-12-10
 related:
   - ./archify.md
   - ./agent-reach.md
@@ -19,6 +19,9 @@ sources:
   - ../../sources/repos/gods-eye-view.md
   - ../../sources/sites/gods-eye-view-maptheworld.md
 summary: "God's Eye View（bilawalsidhu/gods-eye-view）是浏览器 3D 地球空间情报开源项目：叠加 ADS-B/AIS/卫星/地震/天气等公开或 live 层，支持跟机、HUD 皮肤、Scene Director 与语音 Agent 空间问答；可无 API key 本地运行，2026-10 Trendshift 约 +33.3k stars/月。"
+original:
+  - ../../sources/repos/gods-eye-view.md
+  - ../../sources/sites/gods-eye-view-maptheworld.md
 ---
 
 # God's Eye View
@@ -53,7 +56,7 @@ summary: "God's Eye View（bilawalsidhu/gods-eye-view）是浏览器 3D 地球�
 - **与 Archify / HyperFrames 分工：** [Archify](archify.md) 产出 **校验 JSON→静态 HTML 系统图**；[HyperFrames](hyperframes.md) 产出 **HTML→MP4 视频**；God's Eye View 是 **长时间运行、多源 live 的 3D 前端**，三者可组合做 demo（Archify 讲架构，GEV 演示空间层，HyperFrames 导出讲解片）。
 - **外网数据通道：** 扩展 layer 时可与 [Agent Reach](agent-reach.md) 等 **读搜工具** 互补（本项目本身已集成多 feed 模块）。
 
-## 核心结构
+## 核心原理：核心结构
 
 | 层次 | 内容 |
 |------|------|
@@ -79,6 +82,29 @@ flowchart LR
   VA --> GL
   GL --> UI
 ```
+
+## 源码运行时序图
+
+依据 `bilawalsidhu/gods-eye-view` `src/main.js`、`src/standalone/application.js` 与 `src/render/cesium/sceneRenderer.js`，展示浏览器入口加载多语言目录、初始化 Cesium/Stub 渲染器并启动实时数据层的流程。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant DOM as "浏览器页面 (index.html)"
+  participant Main as "src/main.js"
+  participant I18N as "startPageLocale (src/i18n/page.js)"
+  participant App as "createStandaloneApplication"
+  participant Render as "Cesium SceneRenderer & 数据层"
+  DOM->>Main: 加载前端主入口
+  Main->>I18N: 加载页面语言目录后创建应用实例
+  I18N->>App: 注入地理空间端点 (photonSetting) 与可选 Key
+  App->>Render: app.start() 挂载 3D 地球渲染器并订阅公开信号层
+```
+
+## 工程实践
+
+- **无密钥本地启动：** 按上游 `package.json`（要求 Node.js 24.x / 26.x）执行 `npm run doctor` 自检后即可运行本地服务；不内置 API Key 时也可先验证开源框架与内置地标检索。
+- **渲染器解耦验证：** 上游提供 `dev/stub-app/main.js` 与 `dev/conformance/main.js` 对比 Cesium 与 Stub 渲染接口契约，二次开发新增机器人/无人机遥测层时建议先用 conformance 基线验证坐标系与性能。
 
 ## 局限与风险
 

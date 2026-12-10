@@ -5,7 +5,7 @@ project: https://cn-mingzheliu.github.io/vistream/
 code: https://github.com/CN-MingZheLiu/vistream
 tags: [paper, visual-inertial, slam, state-estimation, foundation-model, streaming-reconstruction, imu, open-source, roboparty]
 status: complete
-updated: 2026-10-27
+updated: 2026-12-10
 related:
   - ./roboparty-rp1.md
   - ./roboparty.md
@@ -19,9 +19,14 @@ related:
 sources:
   - ../../sources/repos/vistream.md
 summary: "VIStream 在冻结的 LingBot-Map 视觉几何模型上接入已有视觉-惯性估计器（实现为 ORB-SLAM3）的标定运动：统一相机坐标系、保持持久度量尺度、只积分有效的旋转/平移增量并在失效时回退到视觉运动；论文报告在 17 条 EuRoC+TUM-VI 序列上 Sim(3) ATE 降低 64.97%；仓库为仅源码发布，权重/数据/环境需自备。"
+original: ../../sources/repos/vistream.md
 ---
 
 # VIStream：给流式几何基础模型接上惯性运动
+
+## 一句话定义
+
+VIStream 是一种免训练的视觉-惯性运动积分方法：保持 [LingBot-Map](./paper-lingbot-map.md) 等流式视觉几何模型冻结，将标定后的视觉-惯性估计器（ORB-SLAM3）运动增量经几何准入检查与有效性过滤融入，输出带度量尺度的相机轨迹。
 
 **一句话定义：** VIStream 是一种免训练的视觉-惯性运动积分方法：保持 [LingBot-Map](./paper-lingbot-map.md) 等流式视觉几何模型不动，把标定后的视觉-惯性估计器（论文实现用 ORB-SLAM3）的运动增量按“有效性检查”融入，得到带度量尺度的相机轨迹。
 
@@ -72,6 +77,25 @@ flowchart LR
 | 持久尺度 vs 每次重置重新估计尺度 | ATE 降低 41.32% |
 | EuRoC MH05 单序列回放 | 5.93 m → 0.32 m |
 | KITTI 00–10 完整重跑（后期离线修复配置，另行报告） | LingBot-Map 32.49 m；VIStream 回环关 15.25 m / 开 9.10 m |
+
+## 源码运行时序图
+
+依据 `CN-MingZheLiu/vistream` `core/native_stage/run_native.py`、`core/native_stage/run_fusion.py` 与 `core/evaluation/verify_results.py`，展示原生 ORB-SLAM3 导出、几何准入筛选与免训练融合的主流程（本仓仅源码发布，权重与数据集需外部配置）。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant CLI as "run_native.py / run_fusion.py"
+  participant ORB as "ORB-SLAM3 Native Stage (System.cc)"
+  participant Base as "冻结 LingBot-Map 视觉缓存 (load_base_entry)"
+  participant Gate as "geometry_admission / frozen_orb_gate"
+  participant Eval as "metrics_reference.py / verify_results.py"
+  CLI->>ORB: 执行原生视觉-惯性阶段并写出 native_stage_receipt.json
+  CLI->>CLI: 校验 SHA256 与 receipt 状态 (SUCCEEDED / UNAVAILABLE)
+  CLI->>Base: load_base_entry() 读取视觉支路并校验无 GT 泄漏
+  CLI->>Gate: admission_diagnostic() & apply_geometry_admission() 门控融合
+  Gate-->>Eval: 输出融合轨迹 manifest_before_gt.json 与 fusion_stage_receipt.json
+```
 
 ## 工程实践
 

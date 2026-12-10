@@ -7,7 +7,7 @@ tags:
 - embodied-ai
 - benchmark
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-10
 project_id: agentic-2602-01640
 arxiv: '2602.01640'
 sources:
@@ -22,6 +22,7 @@ related:
 - ../concepts/simulation-evaluation-infrastructure.md
 - ../methods/vla.md
 summary: A2Eval 提出首个面向“具身大脑”VLM 的智能体全自动评测框架，由 Data Agent（自主归纳 8 个正交能力维度并做多智能体投票与聚类多样性采样）和 Eval Agent（基于沙盒反馈迭代合成与校验推理/打分代码）组成，在 10 个基准上压缩 85% 样本并加速 4.6 倍，同时修正偏倚榜单排序使其更贴近人类评价。
+original: ../../sources/repos/awesome-agentic-robots-survey-index.md
 ---
 
 # A2Eval: Agentic and Automated Evaluation for Embodied Brain
@@ -61,7 +62,7 @@ A2Eval（Agentic and Automated Evaluation）是一个面向具身视觉-语言�
 2. **用智能体协商替代主观人工维度定义**：Data Agent 无需人工预设分类体系，通过 Proposer–Reviewer–Assigner 记忆驱动博弈自动收敛出 8 个覆盖“感知—推理—规划”全栈的能力维度（24,519 条样本中仅 19 条落入 `Other`）。
 3. **端到端打通“数据策展 + 代码合成”全链路**：Eval Agent 通过沙盒报错闭环自动生成并验证 `run_vlm_inference` 与 `eval_score` 函数，省去针对异构基准和模型框架逐个手写适配脚本的工程瓶颈。
 
-## 核心方法
+## 核心原理与方法
 
 A2Eval 由 **Data Agent**（基准策展）与 **Eval Agent**（代码合成与执行）两大模块构成（实验配置中 Assigner 使用 **GPT-4o**，Proposer、Reviewer 与 Eval Agent 均使用 **Gemini 3 Pro**）：
 
@@ -124,6 +125,14 @@ flowchart TD
 | 榜单公平性 | 易受占比 43.1% 的空间题主导而失真 | 仅反映新造题分布 | **提升物理/规划权重，人类相关性 $\tau$ 由 0.64 升至 0.72** |
 | 流水线工程自动化 | 需手工编写各基准加载与评分适配代码 | 侧重题目生成而非异构代码合成 | **Eval Agent 沙盒闭环自动生成代码（96.9% 保真度）** |
 
+## 工程实践
+
+- **实现与复现边界：** 已核对论文全文文本（`/tmp/b9_pdfs/2602.01640.txt`）；当前检索范围内未匹配到带有完整可运行主程序脚本的独立官方仓库，工程参考时应按文中系统模块拆解，并结合真机安全边界与基线框架分别验证。
+
+### 源码运行时序图
+
+**不适用**：已核对论文全文文本（`/tmp/b9_pdfs/2602.01640.txt`），未发现附带公开且可直接运行的独立官方仓库入口（部分项目仅发论文/展示页），故不构建源码运行时序图。
+
 ## 常见误区或局限
 
 1. **主要面向静态图像与离线视频问答，而非在线交互式具身控制**：虽然名为“Embodied Brain”评测，但所整合的 10 个源基准（VSI-Bench、ERQA、Where2Place 等）均为图文或短视频 VQA/指代预测，尚未涵盖需要在物理仿真器或真机中多步闭环执行动作的交互评测。
@@ -158,3 +167,8 @@ flowchart TD
 
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2602.01640v1 论文页面](https://arxiv.org/abs/2602.01640)（[PDF 原文](https://arxiv.org/pdf/2602.01640)）
+
+## 推荐继续阅读
+
+- [arXiv:2602.01640](https://arxiv.org/abs/2602.01640)
+- [机器人智能体执行框架](../methods/robot-agent-harness.md)

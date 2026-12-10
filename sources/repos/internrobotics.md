@@ -11,6 +11,8 @@
 - **开源状态（据主表）：** 已开源（以官方仓库 README 为准）
 - **策展入口：** [开源项目主表](https://github.com/RealXiaoze/humanoid-motion-intelligence/blob/main/%E8%AE%BA%E6%96%87%E4%B8%8E%E9%A1%B9%E7%9B%AE/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E4%B8%BB%E8%A1%A8.md)
 - **沉淀到 wiki：** 是 → [`wiki/entities/internrobotics.md`](../../wiki/entities/internrobotics.md)
+- **核对范围：** 核查 HMI 主表条目与 InternRobotics GitHub 组织索引归档。
+- **通读：** 已完成
 
 ## 为什么值得保留
 

@@ -8,6 +8,8 @@
 - **核验日期：** 2026-10-07
 - **文章来源：** [《我把全网 CAE、CFD相关的 Skill 扒了一遍，这份清单建议先收藏！》](../blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - **知识节点：** [Scientific Agents](../../wiki/entities/k-dense-ai-scientific-agents.md)
+- **核对范围：** 核查 `K-Dense-AI/scientific-agents` `README.md` 与 `scripts/build.py`（从 `AGENTS.md` + `catalog.json` 生成插件与技能文件）。
+- **通读：** 已完成
 
 ## 仓库说明
 

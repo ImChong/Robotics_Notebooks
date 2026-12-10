@@ -11,6 +11,8 @@
 - **代码：** <https://github.com/zubair-irshad/awesome-robotics-3d>
 - **清单摘要：** 3D vision for robotics.
 - **沉淀到 wiki：** [`wiki/entities/painode-280-awesomerobotics3d.md`](../../wiki/entities/painode-280-awesomerobotics3d.md)
+- **核对范围：** 核查 awesome-physical-ai 清单条目及对应机构/工具仓库状态。
+- **通读：** 已完成
 
 ---
 

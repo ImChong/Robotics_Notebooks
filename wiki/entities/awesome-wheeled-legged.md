@@ -8,7 +8,7 @@ tags:
   - awesome-list
   - resources
 status: complete
-updated: 2026-11-01
+updated: 2026-12-10
 code: https://github.com/XinLang2019/awesome-wheeled-legged
 related:
   - ../tasks/locomotion.md
@@ -18,6 +18,7 @@ sources:
   - ../../sources/repos/awesome_wheeled_legged.md
   - ../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md
 summary: "awesome-wheeled-legged 是轮足机器人资源清单：开源项目、论文、概览 PPT、硬件平台。"
+original: ../../sources/repos/awesome_wheeled_legged.md
 ---
 
 # awesome-wheeled-legged
@@ -54,7 +55,7 @@ summary: "awesome-wheeled-legged 是轮足机器人资源清单：开源项目�
 - **README / 核查：** README 目录为：Open Source Projects、Research Papers、OverView PPT、Hardware Platforms、License。
 - **差异与保留：** 这是资源索引而非可运行项目。
 
-## 机制与架构图
+## 核心原理与资源目录结构
 
 ```mermaid
 flowchart LR
@@ -64,6 +65,19 @@ flowchart LR
   Repo --> P4["Hardware Platforms（硬件平台）"]
   Repo --> P5["License（许可说明）"]
 ```
+
+## 工程实践与局限
+
+- **使用方式：** 直接通过上游 `README.md` 索引跳转到轮足机器人开源仿真/真机代码库（如 `Go2w-RL`、`Wheel-Legged-Gym`、`Tron1-IsaacGym`）及分类论文 PDF。
+- **局限与风险：** 本仓库为资源索引与 PDF/PPT 文献汇编（共 28 个文件），不包含可编译或可执行的控制算法实现。
+
+## 源码运行时序图
+
+**不适用**：经核查 `XinLang2019/awesome-wheeled-legged` 仓库目录，仓内仅包含 `README.md` 资源清单、示例图、模型控制/RL 论文 PDF 与概览 PPT，无可执行程序入口或脚本，因此不绘制源码运行时序图。
+
+## 推荐继续阅读
+
+- [awesome-wheeled-legged GitHub 仓库](https://github.com/XinLang2019/awesome-wheeled-legged)
 
 ## 关联页面
 

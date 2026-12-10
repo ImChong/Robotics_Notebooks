@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, resource]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-10
 code: https://github.com/idea-research/grounded-sam-2
 summary: "For robotics."
 related:
@@ -15,6 +15,7 @@ sources:
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/repos/pai_awesome_resource_004_grounded-sam-2.md
 ---
 
 # Grounded SAM 2
@@ -71,9 +72,26 @@ flowchart LR
 | 官方入口 | <https://github.com/IDEA-Research/Grounded-SAM-2> |
 | 代码/仓库 | <https://github.com/idea-research/grounded-sam-2> |
 | 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
+
+## 源码运行时序图
+
+依据 `IDEA-Research/Grounded-SAM-2` `grounded_sam2_local_demo.py`，展示文本提示触发 Grounding DINO 检测框再送入 SAM 2.1 生成实例掩码的组合流。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Script as "grounded_sam2_local_demo.py"
+  participant GDINO as "groundingdino.load_model & predict"
+  participant SAM2 as "build_sam2 & SAM2ImagePredictor"
+  participant Out as "supervision标注图 & JSON结果"
+  Script->>SAM2: 加载 sam2.1_hiera_large.pt 构建图像分割预测器
+  Script->>GDINO: 加载 GroundingDINO_SwinT_OGC 并按 TEXT_PROMPT 检测
+  GDINO-->>Script: 输出归一化 bbox 与 logits (按阈值过滤)
+  Script->>SAM2: set_image() 并以检测框作为 box_prompt 调用 predict()
+  SAM2-->>Out: 输出 RLE 掩码、可视化渲染图与 JSON 检测结果
+```
 
 ## 局限与风险
 

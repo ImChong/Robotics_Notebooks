@@ -17,10 +17,13 @@ related:
 sources:
   - ../../sources/papers/metagensim_arxiv_2610_19479.md
   - ../../sources/raw/wechat_embodied_station_robot_31_papers_2026-10-15.md
+original: ../../sources/papers/metagensim_arxiv_2610_19479.md
 summary: "MetaGenSim（arXiv:2610.19479）：把仿真数据生成分布当作待优化对象，用元梯度训练的 rater 网络给样本打效用分并做 KDE 定向采样；真机 Franka 4 任务全任务 58/80（均匀生成 23/80）；未发现官方代码。"
 ---
 
 # MetaGenSim：学习该在仿真里生成什么数据
+
+## 一句话定义
 
 **MetaGenSim** 把仿真器的数据生成分布当作待优化对象（论文称 Active Generative Simulation）：先在参数空间上均匀采样一个探针数据集，用元梯度训练一个 rater 网络给每条仿真样本打分，再把分数映射为生成参数的概率密度，只在高效用区域定向生成数据，与少量真实演示做 sim-and-real 协同训练。
 

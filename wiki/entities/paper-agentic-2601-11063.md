@@ -8,7 +8,7 @@ tags:
 - pddl
 - neuro-symbolic
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-10
 project_id: agentic-2601-11063
 arxiv: '2601.11063'
 sources:
@@ -22,6 +22,7 @@ related:
 - ../concepts/llm-robotics-control-interfaces.md
 - ../methods/vla.md
 summary: EmboTeam 提出非对称状态落地（Asymmetric State Grounding）神经符号框架：在全局信念空间由 LLM 生成结构化状态期望并经 PDDL 符号搜索消解时序/资源/状态冲突，再编译为带前置检查、局部重规划、效果验证与共享黑板同步的团队级并行行为树，在 MACE-THOR 上将多机任务成功率从 12% 提升至 55%。
+original: ../../sources/repos/awesome-agentic-robots-survey-index.md
 ---
 
 # EmboTeam: Asymmetric State Grounding for Heterogeneous Multi-Robot Collaboration
@@ -60,7 +61,7 @@ summary: EmboTeam 提出非对称状态落地（Asymmetric State Grounding）神
 2. **用行为树黑板显式锚定跨机中间状态**：异构协同中，上游机器人切片完成或腾出餐具后才能触发下游机器人装盘与收纳；EmboTeam 将跨机依赖显式编码为黑板上的 `wait`/`update` 事件与超时全局中止机制，兼顾并行效率与零死锁。
 3. **提供专门针对强时序依赖的 MACE-THOR 基准**：现有 SMART-LLM、MAT-THOR 依赖深度较浅（平均 4.28–4.94）；MACE-THOR 将平均子任务数提升至 14.60、依赖深度提升至 12.19（时序依赖子集达 16.67），有效区分“能动（Exec 高）”与“能成事（SR/ESC 高）”。
 
-## 核心方法
+## 核心原理与方法
 
 EmboTeam 将异构多机团队 $R = \{R_1, \dots, R_N\}$（各自拥有技能集 $\mathcal{A}(R_i)$）的协同拆分为**全局信念空间 $\mathcal{B}$** 与**反应式落地空间 $\mathcal{E}$**，通过三阶段“预测-验证”流水线运行：
 
@@ -137,6 +138,14 @@ flowchart TD
 | CABTO / LLM+BT 既有方法 | 将规划直接编译为单机静态 BT | 侧重单机技能逻辑，缺少跨机状态依赖 | 无全局 PDDL 期望合并与黑板防死锁广播 |
 | **EmboTeam (本文)** | **LLM 七元组期望 + PDDL 验证合并 + 并行 BT** | **共享黑板 `Wait/Update` + 超时全局中止** | **单机子树 `Check/Recover/Validate` 局部闭环修复** |
 
+## 工程实践
+
+- **实现与复现边界：** 已核对论文全文文本（`/tmp/b9_pdfs/2601.11063.txt`）；当前检索范围内未匹配到带有完整可运行主程序脚本的独立官方仓库，工程参考时应按文中系统模块拆解，并结合真机安全边界与基线框架分别验证。
+
+### 源码运行时序图
+
+**不适用**：已核对论文全文文本（`/tmp/b9_pdfs/2601.11063.txt`），未发现附带公开且可直接运行的独立官方仓库入口（部分项目仅发论文/展示页），故不构建源码运行时序图。
+
 ## 常见误区或局限
 
 1. **高度依赖预定义固定 PDDL 领域与恢复策略词表**：论文明确说明 PDDL 领域 $\mathcal{D}$ 与机器人技能/谓词词表在全部实验中固定不变且不由 LLM 修改，新环境或新技能接入仍需专家定义 PDDL 算子语义与预置恢复策略 $rec_k$。
@@ -168,3 +177,8 @@ flowchart TD
 
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2601.11063v3 论文原文](https://arxiv.org/abs/2601.11063)
+
+## 推荐继续阅读
+
+- [arXiv:2601.11063](https://arxiv.org/abs/2601.11063)
+- [机器人智能体执行框架](../methods/robot-agent-harness.md)

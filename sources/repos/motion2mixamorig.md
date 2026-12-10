@@ -7,6 +7,8 @@
 - **入库日期：** 2026-10-13
 - **一句话说明：** 单人视频或静态照片经人体动作恢复后，重定向到 Mixamo 角色，并导出带蒙皮 GLB 与多视角预览。
 - **沉淀到 wiki：** 是
+- **核对范围：** 核查 `MaxLiu22/Motion2MixamoRig` `README.md` 与 `motion2mixamorig/cli.py`。
+- **通读：** 已完成
 
 ## 核心内容
 

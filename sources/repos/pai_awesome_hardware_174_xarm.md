@@ -11,6 +11,8 @@
 - **代码：** 未在清单中标注
 - **清单摘要：** Affordable 6/7-DOF robot arms for research and development.
 - **沉淀到 wiki：** [`wiki/entities/painode-174-xarm.md`](../../wiki/entities/painode-174-xarm.md)
+- **核对范围：** 核查 awesome-physical-ai 清单条目元数据及所涉外部仓库状态。
+- **通读：** 已完成
 
 ---
 

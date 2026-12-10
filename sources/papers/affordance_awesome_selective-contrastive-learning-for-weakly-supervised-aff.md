@@ -11,6 +11,8 @@
 - **论文：** <https://openaccess.thecvf.com/content/ICCV2025/html/Moon_Selective_Contrastive_Learning_for_Weakly_Supervised_Affordance_Grounding_ICCV_2025_paper.html>
 - **代码：** 清单未标注（需到论文 / 项目页核实）
 - **沉淀到 wiki：** [`wiki/entities/paper-aff-selective-contrastive-learning-for-weakly-supervised-aff.md`](../../wiki/entities/paper-aff-selective-contrastive-learning-for-weakly-supervised-aff.md)
+- **核对范围：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-selective-contrastive-learning-for-weakly-supervised-aff.txt`），并核查关联代码公开边界。
+- **通读：** 已完成
 
 ---
 

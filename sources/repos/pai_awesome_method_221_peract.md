@@ -11,6 +11,8 @@
 - **代码：** 未在清单中标注
 - **清单摘要：** 3D voxel-action transformer for language-conditioned, long-horizon manipulation.
 - **沉淀到 wiki：** [`wiki/entities/painode-221-peract.md`](../../wiki/entities/painode-221-peract.md)
+- **核对范围：** 核查 awesome-physical-ai 清单条目元数据及所涉外部仓库状态。
+- **通读：** 已完成
 
 ---
 

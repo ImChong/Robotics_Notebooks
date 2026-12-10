@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-10
 project_id: aff-demo2vec-reasoning-object-affordances-from-online-videos
 url: "https://openaccess.thecvf.com/content_cvpr_2018/papers/Fang_Demo2Vec_Reasoning_Object_CVPR_2018_paper.pdf"
 venue: "CVPR 2018"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_demo2vec-reasoning-object-affordances-from-online-videos.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_demo2vec-reasoning-object-affordances-from-online-videos.md
 ---
 
 # Demo2Vec
@@ -117,7 +118,15 @@ flowchart LR
 - 对外型相似的多个部件或手势接近的动态动作（如旋转与握持）仍有误判，精细操作规划需配合更细粒度手部姿态或 3D 几何线索。
 - 论文图 1 提供了项目页 <https://sites.google.com/view/demo2vec/>，但本页未核查外部代码与数据下载可用性。
 
-## 常见误区
+## 工程实践
+
+- **复现定位：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-demo2vec-reasoning-object-affordances-from-online-videos.txt`）；当前条目的原始论文/目录档案未附带可直接运行且经验证的独立官方代码仓库（或仓库尚未开源），实际工程集成建议结合原文架构图自建模块并用本库相关可运行基线交叉对比。
+
+### 源码运行时序图
+
+**不适用**：已核对全文文本（`/tmp/b9_pdfs/paper-aff-demo2vec-reasoning-object-affordances-from-online-videos.txt`），原文与 `awesome-affordance-learning` 索引页未提供可独立下载运行并对齐的开源入口仓库（或作者尚未释出可运行源码），故不生成源码运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把分类标签当作论文结论；标签来自清单维护者的归类。
 2. 不要把本页当作方法证明；它只是清单入口。

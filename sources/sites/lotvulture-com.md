@@ -9,6 +9,8 @@
 - **Developer Cloud API：** <https://www.lotvulture.com/developer.html>（按图计费 REST，`/v1/detect`）
 - **入库日期：** 2026-10-01
 - **一句话说明：** 用现有 IP/RTSP 监控摄像头做车位级占用检测与运营分析；**本地边缘推理**，Raw 视频不出园区网。
+- **核对范围：** 对照 `lotvulture.com` 产品定位与 `lotvulture/lotvulture` 源码许可分层核对完成。
+- **通读：** 已完成
 
 ## 开源核查（步骤 2.5，截至 2026-10-01）
 

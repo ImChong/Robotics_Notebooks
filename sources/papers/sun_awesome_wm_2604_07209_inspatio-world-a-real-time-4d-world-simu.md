@@ -6,6 +6,8 @@
 - **分组：** 43 3D & 4D World Models General Purpose
 - **编号：** 097/571
 - **入库日期：** 2026-08-10
+- **通读：** 已完成
+- **核对范围：** 已核对 `arXiv:2604.07209` 论文 PDF 全文，并克隆查验官方仓库 `inspatio/inspatio-world @ 2d15b7c` 目录树与入口脚本。
 - **arXiv：** 2604.07209
 - **出处：** arXiv 2026
 - **论文：** <https://arxiv.org/abs/2604.07209>

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-10
 project_id: aff-affordance-benchmark-for-mllms
 arxiv: "2506.00893"
 venue: "ICASSP 2026"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_affordance-benchmark-for-mllms.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_affordance-benchmark-for-mllms.md
 ---
 
 # A4Bench
@@ -91,7 +92,15 @@ flowchart TD
 - 开源状态清单未标注，入库时未打开项目页核查，复现前请自行确认。
 - 要深读：从原文入手，再回综述实体页对照 perception → reasoning → action 的位置。
 
-## 常见误区
+## 工程实践
+
+- **开放状态核查：** 官方仓库当前仅发布项目说明/占位内容，尚未释放可执行脚本；复现时应先跟踪上游仓库后续更新或联系作者确认发布计划。
+
+### 源码运行时序图
+
+**不适用**：经核查 PDF（`/tmp/b9_pdfs/2506.00893.txt`）指向的官方仓库 `JunyingWang959/A4Bench`（4 个文件），目前仅包含 `README.md` 与项目概览图（`A4Bench.png`/`case.png`/`spot.png`），尚无评测代码入口。
+
+## 局限与风险：常见误区
 
 1. 不要把分类标签当作论文结论；标签来自清单维护者的归类。
 2. 不要把本页当作方法证明；它只是清单入口。

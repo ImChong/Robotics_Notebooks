@@ -7,8 +7,7 @@ tags: [motion-retargeting, trajectory-optimization, humanoid]
 status: complete
 updated: 2026-12-10
 summary: "将同一段动作的全部帧放进一个稀疏序列二次规划，同时约束姿态、地面和相邻帧速度。"
-original:
-  - ../../sources/repos/roto-motion-retargeting.md
+original: ../../sources/repos/roto-motion-retargeting.md
 sources:
   - ../../sources/repos/roto-motion-retargeting.md
 related:
@@ -54,7 +53,7 @@ flowchart LR
     N0 --> N1 --> N2 --> N3
 ```
 
-## 源码运行时序
+## 源码运行时序图
 
 ```mermaid
 sequenceDiagram

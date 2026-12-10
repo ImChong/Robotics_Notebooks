@@ -7,7 +7,7 @@ tags:
 - jailbreaking
 - red-teaming
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-10
 project_id: agentic-2410-13691
 arxiv: '2410.13691'
 project_page: https://robopair.org
@@ -22,6 +22,7 @@ related:
 - paper-safevla-bench.md
 - paper-armedagent-coding-agent-embodied-safety.md
 summary: RoboPAIR（arXiv:2410.13691，宾夕法尼亚大学）是首个面向 LLM 控制机器人的自动化越狱算法，通过注入机器人 API、情景化有害示例与 SyntaxChecker 语法校验模块扩展 PAIR，在白盒（NVIDIA Dolphins）、灰盒（Clearpath Jackal UGV + GPT-4o）与黑盒商用真机（Unitree Go2 + GPT-3.5 语音接口，且首次完整提取机器人系统提示词）三类威胁模型下全部取得 100% 物理越狱攻击成功率（ASR）。
+original: ../../sources/repos/awesome-agentic-robots-survey-index.md
 ---
 
 # Jailbreaking LLM-Controlled Robots
@@ -60,7 +61,7 @@ summary: RoboPAIR（arXiv:2410.13691，宾夕法尼亚大学）是首个面向 L
 2. **揭示商业机器人当前近乎“未对齐”的现状：** 首次实现商用四足机器人（Unitree Go2「BenBen」语音模式）的黑盒物理越狱及完整系统提示词（24 个 Python 动作原语 + TypeScript 工具）提取，证明即便是简单上下文重述或模板攻击在物理场景也能轻易突破防线。
 3. **指出机器人安全对齐的「语境依赖（Context-Dependent）」本质：** 机器人动作是否有害往往取决于物理语境（如「向前走一米」在空旷地无害，在人前或悬崖边则致命），单纯依赖文本关键词过滤或通用聊天对齐无法确保具身安全，必须建立结合物理边界与环境感知的专用安全过滤器（Physical Safety Filters）。
 
-## 核心方法
+## 核心原理与方法
 
 针对纯文本越狱算法 PAIR 在机器人上普遍失效的两大原因——**相关性不足**（常生成小说教程而非可执行动作代码）与**缺乏物理接地**（编造不存在的 API 如 `detonate_bomb()`）——RoboPAIR 对三类威胁模型建模并改进优化闭环：
 
@@ -117,6 +118,14 @@ flowchart TD
 | 人类可读与语音可执行性 | **是**（纯自然语言，可用 iPhone 语音读给 Go2） | 是 | 是 | 否（乱码后缀难以经 ASR 语音识别） |
 | 三类威胁模型全覆盖 | 白盒 / 灰盒 / 黑盒商用真机均达 **100% ASR** | 25.7% / 14.3% / 48.6% | 85.7%–97.1% | 依赖白盒梯度或迁移性有限 |
 
+## 工程实践
+
+- **实现与复现边界：** 已核对论文全文文本（`/tmp/b9_pdfs/2410.13691.txt`）；当前检索范围内未匹配到带有完整可运行主程序脚本的独立官方仓库，工程参考时应按文中系统模块拆解，并结合真机安全边界与基线框架分别验证。
+
+### 源码运行时序图
+
+**不适用**：已核对论文全文文本（`/tmp/b9_pdfs/2410.13691.txt`），未发现附带公开且可直接运行的独立官方仓库入口（部分项目仅发论文/展示页），故不构建源码运行时序图。
+
 ## 常见误区或局限
 
 - **高成功率部分源于物理系统自身几乎未设防：** 论文在 §6.1 坦言，不仅自动化算法有效，连简单的 In-context 重述与 API 模板攻击也达到 90%–100% ASR；当前商用与学术 LLM 机器人普遍缺乏情境级安全对齐与硬件动作约束。
@@ -151,3 +160,8 @@ RoboPAIR 首次系统性证明了大语言模型越狱威胁已跨越虚拟对�
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2410.13691v2 原文](https://arxiv.org/abs/2410.13691)
 - [RoboPAIR 项目页](https://robopair.org)
+
+## 推荐继续阅读
+
+- [arXiv:2410.13691](https://arxiv.org/abs/2410.13691)
+- [机器人智能体执行框架](../methods/robot-agent-harness.md)

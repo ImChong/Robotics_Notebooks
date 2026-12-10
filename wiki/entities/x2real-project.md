@@ -13,10 +13,15 @@ sources:
   - ../../sources/sites/x2real-project.md
   - ../../sources/datasets/x2real-assets.md
   - ../../sources/papers/x2real_arxiv_2609_27449.md
+original: ../../sources/papers/x2real_arxiv_2609_27449.md
 summary: "X2Real是自变量机器人提出的通才操作策略仿真评测项目：在Isaac Lab-Arena上围绕保真度、多样性、公平性构建10类能力、44项长程任务；公开资产集与完整基准代码需分别核验。"
 ---
 
 # X2Real 项目：通才机器人操作策略仿真基准
+
+## 一句话定义
+
+**X2Real 项目**是面向通才机器人操作策略的真实到仿真（Real-to-Sim）评测基准工程入口，提供 44.2 GB 静态仿真资产包、Policy Space 跨进程隔离运行时与真机同源场景配对。
 
 **X2Real** 是 X Square Robot（自变量机器人）提出的通才机器人操作策略评测项目。它希望让仿真中的策略比较更接近真实机器人表现，并通过可扩展任务和清晰的数据划分降低评测偏差。项目关联论文见 [X2Real 论文详情](./paper-x2real.md)。
 
@@ -30,7 +35,7 @@ summary: "X2Real是自变量机器人提出的通才操作策略仿真评测项�
 | HF | Hugging Face | x2real-assets 静态资产的托管平台 |
 | API | Application Programming Interface | 图示不代表已核实的项目接口 |
 
-## 项目定位
+## 为什么重要（项目定位）
 
 X2Real 是**评测基准与仿真生态**，不是一个可直接部署到机器人上的策略模型。论文将其建立在 NVIDIA Isaac Lab-Arena 上，围绕三项目标组织：
 
@@ -40,7 +45,7 @@ X2Real 是**评测基准与仿真生态**，不是一个可直接部署到机器
 | 多样性 | 10 个能力维度、44 个层级化长程操作任务 | 任务层次、能力覆盖及任务难度定义 |
 | 公平性 | 多轴域随机化、严格分离训练与评测流程 | 测试任务、资产、随机种子是否与训练隔离 |
 
-## 基准组成与流程
+## 核心原理（基准组成与流程）
 
 论文摘要称，任务覆盖基础操作以及视觉定位、语言理解、双臂控制等能力；Mana 物理领域专用语言用于模块化描述任务，并支持迭代分析。论文还报告近 300 小时的标注仿真轨迹。该轨迹集与 [公开静态资产集](../../sources/datasets/x2real-assets.md) 是不同资源。
 
@@ -84,7 +89,7 @@ sequenceDiagram
 - **桌面主榜（Table 1，ID / OOD）：** `wall-oss-preview`（SR **53.90% / 34.26%**，Score 67.25 / 56.63）> $\pi_{0.5}$（SR 26.12% / 16.13%）> `DreamZero`（4.85% / 3.45%）> `Wall-OSS-0.5`（4.08% / 3.20%）；所有模型在 OOD 下均显著掉点，精细接触与长程保持仍是共同瓶颈。
 - **移动操作与局限（Table 2–3, §6）：** 3 项移动任务上 `wall-oss-preview` ID/OOD SR 为 **58.33% / 5.00%**（vs $\pi_{0.5}$ 29.17% / 0.83%）；当前仅支持刚体与铰接刚体（不含柔性体/流体），无触觉传感且评测偏静态。
 
-## 可获取资源与复现边界
+## 工程实践（可获取资源与复现边界）
 
 - **项目页：** [x2robot.com/en/pages/x2real](https://x2robot.com/en/pages/x2real)
 - **论文：** [arXiv:2609.27449](https://arxiv.org/abs/2609.27449)（v1 2026-09-23；v2 2026-10-13）。
@@ -105,8 +110,16 @@ sequenceDiagram
 
 - [具身智能体评测方法](../methods/embodied-agent-benchmarking.md)：对照任务设置、接口与评估指标。
 
+## 局限与风险
+
+- 截至目前 44.2 GB 静态资产包不含完整真机演示轨迹，完整评估需配合公开轨迹数据集并核对真机实验对齐协议。
+
 ## 参考来源
 
 - [X2Real 项目页来源归档](../../sources/sites/x2real-project.md)
 - [X2Real Simulation Assets 数据集归档](../../sources/datasets/x2real-assets.md)
 - [X2Real 论文来源归档](../../sources/papers/x2real_arxiv_2609_27449.md)
+
+## 推荐继续阅读
+
+- [X2Real 论文详情](./paper-x2real.md) 与 [X-Square-Robot/x2real](https://github.com/X-Square-Robot/x2real)

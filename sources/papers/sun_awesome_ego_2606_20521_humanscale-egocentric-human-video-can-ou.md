@@ -6,6 +6,8 @@
 - **分组：** 27 Embodied AI & Vision-Language-Action Ego-VLA
 - **编号：** 089/249
 - **入库日期：** 2026-08-10
+- **通读：** 已完成
+- **核对范围：** 已核对 `arXiv:2606.20521` 论文 PDF 全文，并克隆查验官方仓库 `DAGroup-PKU/HumanNet @ a41f903` 目录树与入口脚本。
 - **arXiv：** 2606.20521
 - **出处：** arXiv 2026
 - **论文：** <https://arxiv.org/abs/2606.20521>

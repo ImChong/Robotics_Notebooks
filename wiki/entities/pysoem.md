@@ -62,6 +62,33 @@ flowchart LR
 - **权限与系统驱动依赖：** Linux 运行需要管理员（root / `CAP_NET_RAW`）权限；Windows 需要安装启用 WinPcap API 兼容模式的 Npcap 或 WinPcap。
 - EtherCAT 协议本身不开源，协议栈代码开源，ESC 硬件芯片需单独购买（文章避坑提醒）。
 
+## 源码运行时序图
+
+以下时序基于官方仓库 `bnjmnp/pysoem @ de6aff7` 中 `examples/basic_example.py` 与 `src/pysoem/pysoem.pyx` 整理（`usage: python basic_example.py <adapter>`）：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User as 运行脚本 basic_example.py
+    participant Ex as BasicExample (examples/basic_example.py)
+    participant M as pysoem.Master (src/pysoem/pysoem.pyx)
+    participant S as 底层 SOEM C 库 (cpysoem)
+
+    User->>Ex: python basic_example.py <adapter>
+    Ex->>M: master.open(ifname)
+    M->>S: ec_init / ec_init_redundant
+    Ex->>M: master.config_init() 扫描从站
+    Ex->>M: master.config_map() 与 config_dc() 映射 PDO / 分布式时钟
+    Ex->>M: master.state_check(SAFEOP_STATE)
+    Ex->>Ex: 启动 _check_thread 与 _processdata_thread
+    Ex->>M: master.state = OP_STATE 与 write_state()
+    loop _pdo_update_loop / _processdata_thread
+        Ex->>M: send_processdata() & receive_processdata()
+        M->>S: ec_send_processdata / ec_receive_processdata
+    end
+    Ex->>M: 退出前置 INIT_STATE 并 close()
+```
+
 ## 关联页面
 
 - [soem](./soem.md)

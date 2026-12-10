@@ -8,6 +8,8 @@
 - **项目文档：** <https://opencal-org.readthedocs.io/en/stable/>
 - **源码：** <https://github.com/computed-axial-lithography/OpenCAL>
 - **入库日期：** 2026-10-23
+- **核对范围：** 核对 `/tmp/b9_pdfs/2509.02865.txt` 全文与参考文献。
+- **通读：** 已完成
 
 ## 摘要要点
 

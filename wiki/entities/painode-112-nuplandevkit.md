@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, eval]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-10
 code: https://github.com/motional/nuplan-devkit
 summary: "End-to-end planning evaluation stack with documented metrics and simulation loops."
 related:
@@ -15,6 +15,7 @@ sources:
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/repos/pai_awesome_eval_112_nuplan-devkit.md
 ---
 
 # nuPlan Devkit
@@ -64,7 +65,6 @@ End-to-end planning evaluation stack with documented metrics and simulation loop
 | 官方入口 | <https://github.com/motional/nuplan-devkit> |
 | 代码/仓库 | <https://github.com/motional/nuplan-devkit> |
 | 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
 
@@ -76,6 +76,24 @@ flowchart LR
     B --> C["官方仓库 (github.com/motional/nuplan-devkit)"]
     B --> D["仿真循环执行与文档化指标评测"]
     D --> E["关联方向: RL / VLA 与 Sim2Real"]
+```
+
+## 源码运行时序图
+
+依据 `motional/nuplan-devkit` `nuplan/cli/nuplan_cli.py` 与 `nuplan/planning/script/`（`run_simulation.py` / `run_metric.py` / `run_nuboard.py`），展示 Hydra 配置驱动的规划仿真、指标汇总与 nuBoard 可视化流程。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant CLI as "run_simulation.py / run_nuboard.py"
+  participant DB as "nuplan_db (场景日志切片)"
+  participant Sim as "闭环/开环仿真器与 Planner"
+  participant Met as "run_metric.py (metric_engine.py)"
+  participant UI as "nuBoard 看板"
+  CLI->>DB: 加载测试划分场景与地图层
+  CLI->>Sim: 步进规划器轨迹与自车/交通流动力学
+  Sim-->>Met: 导出仿真轨迹日志并运行多维度指标引擎
+  Met-->>UI: 通过 run_nuboard.py 加载 Parquet 指标与轨迹回放
 ```
 
 ## 局限与风险

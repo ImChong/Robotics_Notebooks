@@ -10,6 +10,8 @@
 - **一句话说明：** Kotlin + Jetpack Compose + MVI 的 Android 遥控 App：双虚拟摇杆 / 实体手柄、50 Hz UDP 与 BLE 双通道、HMAC-SHA256 挑战应答认证、两阶段 ACK 技能动作、三步确认急停、OTA 自更新。
 - **沉淀到 wiki：** 是（[`wiki/entities/roboparty-joystick.md`](../../wiki/entities/roboparty-joystick.md)）
 - **上级目录：** [RP1 总览仓库归档](roboparty_rp1.md)
+- **核对范围：** 核查 `Roboparty/roboparty_joystick` `README.md` / `README_cn.md` 及 `WssControlChannel.kt`、`IdentityClient.kt`、`AppKeyStore.kt`（ECDSA + WSS Protobuf 控制信道）。
+- **通读：** 已完成
 
 ## 开源状态
 

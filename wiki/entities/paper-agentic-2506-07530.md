@@ -8,7 +8,7 @@ tags:
 - edge-deployment
 - manipulation
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-10
 project_id: agentic-2506-07530
 arxiv: '2506.07530'
 project_page: https://github.com/ustcwhy/BitVLA
@@ -24,6 +24,7 @@ related:
 - ./paper-spatialvla.md
 - ../comparisons/vla-acceleration-25-methods-2026.md
 summary: BitVLA 是首个全原生 1-bit（三值权重 {-1, 0, 1}）视觉-语言-动作模型，基于 BitNet b1.58 2B4T 与提出的 Quantize-then-Distill 策略将视觉编码器也压缩至 1.58-bit 权重（INT8 激活），仅占 1.4 GB 显存即可在 LIBERO（96.0%）与真机任务上匹配 7B 全精度 OpenVLA-OFT 并实现 4.4 倍推理加速。
+original: ../../sources/repos/awesome-agentic-robots-survey-index.md
 ---
 
 # BitVLA: 1-bit Vision-Language-Action Models for Robotics Manipulation
@@ -63,7 +64,7 @@ summary: BitVLA 是首个全原生 1-bit（三值权重 {-1, 0, 1}）视觉-语�
 2. **攻克“1-bit 视觉编码器表征漂移”难题**：如果只用 1-bit LLM 而保留 BF16 ViT，视觉编码器仍占 0.8 GB；但直接把 ViT 量化到 1.58-bit 会使多模态对齐崩塌（VQA 平均分跌至 42.4%）。提出的 `Quantize-then-Distill` 以全精度教师中间层隐状态 MSE 对齐损失，仅用 10B 令牌便将 ViT 压至 **0.1 GB** 且多模态精度仅掉 1.5%。
 3. **把计算主体从浮点乘加转为整数加减**：三值权重 `{-1, 0, 1}` 与对称 INT8 激活使线性层核心内积主要转化为整数加减（且可跳过零权重），配合 `BitBLAS` 定制算子不仅在现有 GPU 上提速 4.4 倍（341.1 Hz），还为专用低功耗端侧 VLA 加速芯片指明了路径。
 
-## 核心方法
+## 核心原理与方法
 
 1. **全三值骨干架构与量化算子**
    - **模型组成**：语言骨干采用原生 1-bit LLM `BitNet b1.58 2B4T`，视觉编码器采用 `SigLIP-L`（$224\times 224$ 分辨率，输出 256 个视觉令牌），通过轻量的全精度两层 GeLU MLP 连接器映射到语言空间；本体感知状态 $q_t$ 经 MLP 映射为单个状态令牌拼接在图像令牌后。除输入/输出嵌入层、连接器与动作头外，LLM 与 ViT 中全部线性层权重均量化为三值 `{-1, 0, 1}`。
@@ -140,6 +141,27 @@ flowchart TD
 | 视觉编码器处理 | 全精度 ViT | 全精度 ViT | 事后直接量化易损对齐 | **`Quantize-then-Distill` 压至 0.1 GB 且表征几乎不失真** |
 | LIBERO 精度与速度 | 97.1% / 321 ms (77.9 Hz) | 94.2% (86 ms) / 88.8% | 72.7% (OpenVLA INT4) / 96.9% (OFT INT4) | **96.0% / 73 ms (341.1 Hz)** |
 
+## 工程实践
+
+- **官方源码与运行入口：** 经克隆核查官方仓库 <https://github.com/ustcwhy/BitVLA> 并对照 已核对论文全文文本（`/tmp/b9_pdfs/2506.07530.txt`），核心训练/评测脚本均已验证；实机/仿真复现前请确认外部 VLA/VLM 权重、仿真器版本与 API 密钥。
+
+### 源码运行时序图
+
+依据 `ustcwhy/BitVLA` `openvla-oft/bitvla/model/bitvla_for_action_prediction.py`、`convert_ckpt.py` 与 `experiments/robot/aloha/run_aloha_eval.py`，展示 1-bit（BitNet）量化 VLA 模型在机器人评测环境（及 GGUF/`robot.cpp` 部署路径）的推理流程。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Eval as "run_aloha_eval.py (ALOHA/LIBERO)"
+  participant BitVLA as "bitvla_for_action_prediction.py"
+  participant Tok as "bitnet_action_tokenizer"
+  participant Env as "真机 / LIBERO 仿真环境"
+  Eval->>Env: get_aloha_image() 与腕部图像采集当前状态
+  Eval->>BitVLA: 传入观测图像与指令执行 BitLinear 前向推理
+  BitVLA->>Tok: 预测离散/连续动作块并解量化
+  Tok-->>Env: 下发高频机械臂控制动作并录滚动视频
+```
+
 ## 常见误区或局限
 
 1. **并非“即插即用的任意全精度模型事后转换配方”**：论文明确指出，BitVLA 依赖训练期量化感知优化（基于原生 1.58-bit 语言骨干 + 三阶段课程训练），其参数与激活分布不同于全精度模型；若直接把 1-bit 训练后量化套用在现成全精度 LLM/VLA 上，仍会出现严重性能退化。
@@ -173,3 +195,8 @@ flowchart TD
 - [arXiv:2506.07530v2 论文页面](https://arxiv.org/abs/2506.07530)
 - [BitVLA 官方 GitHub 仓库](https://github.com/ustcwhy/BitVLA)
 - [BitVLA HuggingFace 模型权重](https://huggingface.co/lxsy/bitvla-bf16)
+
+## 推荐继续阅读
+
+- [arXiv:2506.07530](https://arxiv.org/abs/2506.07530)
+- [机器人智能体执行框架](../methods/robot-agent-harness.md)

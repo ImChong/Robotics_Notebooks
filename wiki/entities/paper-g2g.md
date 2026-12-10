@@ -19,10 +19,15 @@ sources:
   - ../../sources/papers/g2g_arxiv_2606_08284.md
   - ../../sources/sites/g2g-weiyufei0217-github-io.md
   - ../../sources/repos/g2g.md
+original: ../../sources/papers/g2g_arxiv_2606_08284.md
 summary: "G2G（ZJU 等，arXiv:2606.08284）：冻结 MapAnything 多视图骨干，32M 跨组模块在已知组内几何上回归两组图像间相对 6-DoF 位姿，统一跨序列重定位与多相机 rig 里程计；四数据集 SOTA，代码与十组权重已开源（CC BY-NC）。"
 ---
 
 # G2G：利用组内几何做组间位姿估计
+
+## 一句话定义
+
+**G2G** 在冻结 MapAnything 多视图骨干之上加入约 32M 可训练跨组几何桥接模块，仅用相对位姿监督回归两组图像之间的 6-DoF 相对位姿，统一跨序列重定位与多相机 rig 里程计。
 
 **G2G**（*Exploiting Intra-Group Geometry for Inter-Group Pose Estimation*，[arXiv:2606.08284](https://arxiv.org/abs/2606.08284)，[项目页](https://weiyufei0217.github.io/G2G/)，[代码](https://github.com/WeiYuFei0217/G2G)）由 **浙江大学** 工业控制技术国家重点实验室（Yufei Wei、Shuhao Ye、Chenxiao Hu、Rong Xiong、Yue Wang）与 **浙江人形机器人创新中心**、**杭州师范大学**（Yanmei Jiao†）提出：在 **冻结 MapAnything**（DINOv2 ViT-L/14，539M）上，仅用 **~32M** 可训练参数（Perceiver resampler + 跨组合并 self-attention bridge + 多帧 pose head）估计 **两组多视图图像之间的相对 6-DoF 位姿**，且 **仅用 relative pose 监督**——同一架构覆盖 **跨序列重定位** 与 **多相机 rig 里程计** 两任务。
 
@@ -44,7 +49,7 @@ summary: "G2G（ZJU 等，arXiv:2606.08284）：冻结 MapAnything 多视图骨�
 - **低重叠鲁棒性：** 项目页显示在 **FoV overlap 下降** 时，G2G 相对 VGGT、LoMa、CoViS-Net、Reloc3R 等 **退化最缓**，NCLT 跨季节等 **median overlap 0.24** 场景尤为关键。
 - **工程可复现：** 官方仓 vendored **MapAnything v1.0.1 large/1024**、十组权重、HM3D 预处理 pipeline 与 `train/eval` 脚本齐全（**CC BY-NC 4.0**）。
 
-## 核心信息
+## 核心原理
 
 | 字段 | 内容 |
 |------|------|

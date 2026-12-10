@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-10
 project_id: aff-learning-to-segment-affordances
 url: "https://openaccess.thecvf.com/content_ICCV_2017_workshops/papers/w14/Luddecke_Learning_to_Segment_ICCV_2017_paper.pdf"
 venue: "ICCVW 2017"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_learning-to-segment-affordances.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_learning-to-segment-affordances.md
 ---
 
 # Learning to Segment Affordances
@@ -102,7 +103,15 @@ flowchart LR
 - **特征容量与分辨率权衡**：精炼通道倍率 `k = 3` 在真实分布 `HQ50` 上取得最高 `30.0%` mean IoU，过大容量会记忆代理标签伪影；提高输入分辨率（`352px` vs `224px`）对捕捉小部件至关重要。
 - **局限与开源状态**：极端稀疏/微小交互部件（如按钮、拉手）受限于训练样本与阈值标定精度依然偏低；全文未给出公开代码仓库链接，复现需自行实现 Transfer Table 与 Keras/Theano 架构细节。
 
-## 常见误区
+## 工程实践
+
+- **复现定位：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-learning-to-segment-affordances.txt`）；当前条目的原始论文/目录档案未附带可直接运行且经验证的独立官方代码仓库（或仓库尚未开源），实际工程集成建议结合原文架构图自建模块并用本库相关可运行基线交叉对比。
+
+### 源码运行时序图
+
+**不适用**：已核对全文文本（`/tmp/b9_pdfs/paper-aff-learning-to-segment-affordances.txt`），原文与 `awesome-affordance-learning` 索引页未提供可独立下载运行并对齐的开源入口仓库（或作者尚未释出可运行源码），故不生成源码运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把分类标签当作论文结论；标签来自清单维护者的归类。
 2. 不要把本页当作方法证明；它只是清单入口。

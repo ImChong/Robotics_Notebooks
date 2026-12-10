@@ -11,6 +11,8 @@
 - **论文：** <https://doi.org/10.1145/3446370>
 - **代码：** 清单未标注（需到论文 / 项目页核实）
 - **沉淀到 wiki：** [`wiki/entities/paper-aff-visual-affordance-and-function-understanding-a-survey.md`](../../wiki/entities/paper-aff-visual-affordance-and-function-understanding-a-survey.md)
+- **核对范围：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-visual-affordance-and-function-understanding-a-survey.txt`），并核查关联代码公开边界。
+- **通读：** 已完成
 
 ---
 

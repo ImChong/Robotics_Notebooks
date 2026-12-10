@@ -16,6 +16,7 @@ sources:
   - ../../sources/blogs/wechat_shenlan_vln_10_papers_survey.md
   - ../../sources/papers/vln_10_papers_catalog.md
   - ../../sources/papers/realm_last_3_meter_vln_arxiv_2607_03792.md
+original: ../../sources/papers/vln_survey_03_reverie.md
 ---
 
 # REVERIE
@@ -64,7 +65,7 @@ flowchart TD
 | 出处 | CVPR 2020 · arXiv:1904.10151 |
 | 机构 | Yuankai Qi, Qi Wu, Peter Anderson, Xin Wang 等 |
 
-## 核心机制（归纳）
+## 核心原理（归纳）
 
 ### 1）策展导读要点
 
@@ -87,7 +88,11 @@ flowchart TD
 - 最需警惕的评测陷阱：[REALM](../entities/paper-realm-last-3-meter-vln-grounding.md) 表明 REVERIE-CE 的 3 m SR 高不等于看清目标实例，多数高 SR 轨迹在 ONS@0.1m / OracleGS 下仍失败，REVERIE-AIM 为此补上实例中心终点与末段训练样本。
 - 离散图设定与连续环境（VLN-CE）不可直接混比，benchmark 提升也不等于真机部署。
 
-## 常见误区
+## 工程实践
+
+- Interactive Navigator-Pointer 模型联合训练导航交叉熵（+ progress monitor）与物体指代排序损失，每个 episode 在终止时输出目标边界框。
+
+## 局限与风险：常见误区
 
 1. VLN benchmark 提升不等于真机部署；连续环境 (VLN-CE) 与离散图设定不可直接混比。
 2. **REVERIE-CE 的 3 m SR 不等于看清目标实例：** [REALM](../entities/paper-realm-last-3-meter-vln-grounding.md) 表明多数高 SR 轨迹在 **ONS@0.1m / OracleGS** 下仍失败；评测应区分 **区域 waypoint 到达** 与 **实例可见接地**（REVERIE-AIM 数据集为此提供实例中心终点与末段训练样本）。
@@ -97,7 +102,7 @@ flowchart TD
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 与其他页面的关系
+## 关联页面
 
 - 技术地图：[vln-10-papers-technology-map.md](../overview/vln-10-papers-technology-map.md)
 - 分类 hub：[vln-category-01-datasets-platforms.md](../overview/vln-category-01-datasets-platforms.md)

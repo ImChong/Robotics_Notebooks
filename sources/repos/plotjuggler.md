@@ -11,6 +11,8 @@
 - **入库日期：** 2026-06-17
 - **最近复核：** 2026-08-10
 - **许可证：** Mozilla Public License 2.0（闭源插件可开发）；部分第三方依赖含 LGPL（含 Qt）
+- **通读：** 已完成
+- **核查说明：** 已核对 `PlotJuggler/PlotJuggler @ 75c5cd7` 仓库结构与版本线说明。
 - **一句话说明：** 跨平台 **时序 / 多模态** 可视化桌面工具：拖拽多曲线、离线文件与实时流、ROS1/ROS2 rosbag·topic、PX4 ULog、MCAP、MQTT/UDP/WebSocket 等；3.x 内置 Lua/Python 变换与插件架构；**PlotJuggler 4**（2026 起 beta）为从零重写，强调列式引擎、2D/3D 与 Extensions Marketplace。
 - **沉淀到 wiki：** 是 → [`wiki/entities/plotjuggler.md`](../../wiki/entities/plotjuggler.md)
 

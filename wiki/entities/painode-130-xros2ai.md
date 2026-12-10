@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, resource]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-10
 code: https://github.com/ros2/ros2_ai
 summary: "AI integration for ROS 2."
 related:
@@ -15,6 +15,7 @@ sources:
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/repos/pai_awesome_resource_130_ros-2-ai.md
 ---
 
 # ROS 2 AI
@@ -64,9 +65,12 @@ AI integration for ROS 2.
 | 官方入口 | <https://github.com/ros2/ros2_ai> |
 | 代码/仓库 | <https://github.com/ros2/ros2_ai> |
 | 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
+
+## 源码运行时序图
+
+**不适用**：经核查 upstream 清单指向的 `https://github.com/ros2/ros2_ai`，执行 `git ls-remote` 返回 `Repository not found`（仓库当前不可达/未公开），无法读取代码入口并绘制时序图。
 
 ## 局限与风险
 

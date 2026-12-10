@@ -13,6 +13,8 @@
 - **入库日期：** 2026-06-02
 - **一句话说明：** 浏览器内 Android 式移动仿真 + `bench_env` 评测/RL 运行时：28 App、416 任务模板、确定性状态裁判、Playwright 并行 rollout 与多 Agent 适配器。
 - **沉淀到 wiki：** [MobileGym](../../wiki/entities/mobilegym.md)
+- **核对范围：** 核查 `Purewhiter/mobilegym` `README.md` 与 `bench_env/run.py`。
+- **通读：** 已完成
 
 ---
 

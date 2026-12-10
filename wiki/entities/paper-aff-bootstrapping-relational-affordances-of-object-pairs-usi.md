@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 project_id: aff-bootstrapping-relational-affordances-of-object-pairs-usi
 doi: "10.1109/TCDS.2016.2616496"
 venue: "TCDS 2016"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_bootstrapping-relational-affordances-of-object-pairs-usi.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_bootstrapping-relational-affordances-of-object-pairs-usi.md
 ---
 
 # Bootstrapping Relational Affordances of Object Pairs Using Transfer
@@ -100,6 +101,14 @@ flowchart LR
 
 - **对比直接设计强特征（RHF）**：手写 318 维 RHF 虽在非自举情况下远胜 18 维 PCA，但计算与存储开销高且可能因维度膨胀在 `Take` 上产生负效应；PCA + 自举在 25 样本内即可追平 RHF。
 - **对比早期单任务自举工作（如 Do et al.、Ugur et al.）**：前者多局限于单对动作（如 `mixing→wiping` 或 `rollable→stackable`），本文在 9 类动作、36 个候选类别上系统揭示了正/负迁移规律与相关性剪枝策略。同分组横向对照见 [技术地图](../overview/affordance-awesome-technology-map.md)。
+
+## 工程实践
+
+- **复现定位：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-bootstrapping-relational-affordances-of-object-pairs-usi.txt`）；当前条目的原始论文/目录档案未附带可直接运行且经验证的独立官方代码仓库（或仓库尚未开源），实际工程集成建议结合原文架构图自建模块并用本库相关可运行基线交叉对比。
+
+### 源码运行时序图
+
+**不适用**：已核对全文文本（`/tmp/b9_pdfs/paper-aff-bootstrapping-relational-affordances-of-object-pairs-usi.txt`），原文与 `awesome-affordance-learning` 索引页未提供可独立下载运行并对齐的开源入口仓库（或作者尚未释出可运行源码），故不生成源码运行时序图。
 
 ## 常见误区或局限
 

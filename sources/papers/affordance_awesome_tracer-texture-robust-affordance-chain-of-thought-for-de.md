@@ -11,6 +11,8 @@
 - **论文：** <https://arxiv.org/abs/2601.20208>
 - **代码：** 清单未标注（需到论文 / 项目页核实）
 - **沉淀到 wiki：** [`wiki/entities/paper-aff-2601-20208-tracer-texture-robust-affordance-chain-of-thought-for-de.md`](../../wiki/entities/paper-aff-2601-20208-tracer-texture-robust-affordance-chain-of-thought-for-de.md)
+- **核对范围：** 已核对论文全文文本（`/tmp/b9_pdfs/2601.20208.txt`），并核查关联代码公开边界。
+- **通读：** 已完成
 
 ---
 

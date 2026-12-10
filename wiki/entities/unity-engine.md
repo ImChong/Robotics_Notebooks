@@ -16,10 +16,15 @@ related:
 sources:
   - ../../sources/sites/unity-com.md
   - ../../sources/sites/unity-manual-6-5.md
+original: ../../sources/sites/unity-com.md
 summary: "Unity（Unity 6/6.5）是全球主流的 C#/.NET 实时 3D 引擎：跨 25+ 平台构建，URP/HDRP 渲染与 Sentis 运行时推理；机器人栈中常作 Flightmare/AirSim/MuJoCo 插件/OpenLoong RL 的视觉与交互宿主，而非默认控制级万并行 RL 物理后端。"
 ---
 
 # Unity Engine（Unity Technologies 实时 3D 引擎）
+
+## 一句话定义
+
+**Unity Engine** 是基于 C# / .NET 与 URP/HDRP 渲染管线的跨平台实时 3D 引擎；在机器人仿真栈中主要承担高保真视觉渲染与交互宿主（Flightmare、AirSim Unity、MuJoCo Unity 插件等）。
 
 **Unity** 是 **Unity Technologies** 的 **实时 3D 创作与运行时平台**，以 **Unity Editor**、**C# / .NET 脚本** 与 **Package Manager** 生态支撑游戏、XR 与 **Unity Industry**（汽车、制造、零售、医疗等）应用。在机器人研究与工程中，Unity 更常作为 **高保真视觉、交互演示与仿真客户端** 的 **宿主引擎**，由 [Flightmare](./flightmare.md)、[AirSim](./airsim.md)（Unity 分支）、[MuJoCo](./mujoco.md) 官方 Unity 插件、[OpenLoong](./openloong.md) Unity-RL-Playground 等上层栈挂载具体 API，而非默认替代 [Isaac Lab](./isaac-gym-isaac-lab.md) / MuJoCo 的 **控制级、万并行 RL 物理后端**。
 
@@ -35,7 +40,7 @@ summary: "Unity（Unity 6/6.5）是全球主流的 C#/.NET 实时 3D 引擎：�
 | XR | Extended Reality | AR/MR/VR 统称；Unity 提供跨头显构建链 |
 | GT | Ground Truth | 仿真标注真值；视觉 Sim2Real 合成数据管线 |
 
-## 为什么对机器人栈重要
+## 为什么重要（对机器人栈的价值）
 
 1. **研究型视觉仿真客户端**：[Flightmare](./flightmare.md) 以 **Unity 渲染 + 独立动力学后端** 实现高并行四旋翼 RL；比纯 PyBullet 视觉更丰富，构建链通常轻于完整 UE 项目。
 2. **经典 UAV 视觉栈**：[AirSim](./airsim.md) 除 Unreal 主线外提供 **Unity 分支**，仍是 SLAM / 避障 / 视觉 Sim2Real 文献常见基线。
@@ -43,7 +48,7 @@ summary: "Unity（Unity 6/6.5）是全球主流的 C#/.NET 实时 3D 引擎：�
 4. **人形与具身 RL 演示**：[OpenLoong](./openloong.md) 生态含 **Unity-RL-Playground**；部分工作流用 Unity 做 **策略可视化或 embodied 交互**（常与 Isaac Gym 等后端分工，见 [乒乓球分层技能学习](../queries/table-tennis-hierarchical-skill-learning-guide.md)）。
 5. **跨平台 XR 与行业数字孪生**：Quest、Vision Pro、WebGL 等 **25+ 构建目标** 与 **Unity Industry** 线，适合遥操作界面、培训仿真与展示级数字孪生——与 [Unreal Engine 5](./unreal-engine-5.md) 形成 **双主流宿主** 选型。
 
-## 核心结构/机制
+## 核心原理（结构与机制）
 
 ### 产品代际（2026-07-14）
 
@@ -73,7 +78,7 @@ summary: "Unity（Unity 6/6.5）是全球主流的 C#/.NET 实时 3D 引擎：�
 | [docs.unity3d.com/Manual](https://docs.unity3d.com/Manual/index.html) | **引擎** Manual + Scripting API（物理、渲染、XR） |
 | [docs.unity.com](https://docs.unity.com/zh-cn) | **UGS / AI / Hub** 等产品线；支持 **中文** locale |
 
-## 流程总览（机器人研究中的典型分工）
+## 工程实践（机器人研究中的典型分工）
 
 ```mermaid
 flowchart TB
@@ -110,7 +115,7 @@ flowchart TB
 
 详见 [Unreal Engine 5](./unreal-engine-5.md) 与 [多旋翼栈总览](../overview/multirotor-simulation-planning-control-stack.md)。
 
-## 常见误区或局限
+## 局限与风险：常见误区或局限
 
 - **误区：Unity = 机器人仿真器** — 原生强项是 **实时 3D 内容与跨平台发布**；万并行 locomotion RL 默认仍看 Isaac Lab / MuJoCo；Unity 系工具需通过 Flightmare/AirSim 等 **暴露研究 API**。
 - **误区：内置 Physics = MuJoCo 精度** — Unity Physics 适合游戏级交互；人形/足式 **Sim2Real** 常外接 MuJoCo 或独立动力学后端。

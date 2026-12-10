@@ -11,6 +11,8 @@
 - **代码：** <https://github.com/berkeleylearnverify/verifai>
 - **清单摘要：** Falsification and formal-analysis toolkit for autonomy and cyber-physical systems.
 - **沉淀到 wiki：** [`wiki/entities/painode-325-verifai.md`](../../wiki/entities/painode-325-verifai.md)
+- **核对范围：** 核查 awesome-physical-ai 清单条目及对应机构/工具仓库状态。
+- **通读：** 已完成
 
 ---
 

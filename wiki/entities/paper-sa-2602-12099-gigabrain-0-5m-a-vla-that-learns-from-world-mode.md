@@ -18,6 +18,7 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2602_12099_gigabrain-0-5m-a-vla-that-learns-from-wo.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original: ../../sources/papers/sun_awesome_wm_2602_12099_gigabrain-0-5m-a-vla-that-learns-from-wo.md
 ---
 
 # GigaBrain-0.5M\*
@@ -99,10 +100,38 @@ VLA that learns from world model-based RL.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 工程实践
+
+- 源码提供 `configs/` 下各微调/后训练配置与 `scripts/compute_norm_stats_fast.py`（LeRobot Parquet 统计），可通过 `configs/robocoliseum_posttrain_release/train_manip.sh` 启动训练及 `configs/ebench_posttrain_release/eval_ebench/scripts/ebench_eval_client.py` 连线 EBench 评测。
+
+## 源码运行时序图
+
+以下时序基于 `open-gigaai/giga-brain-0 @ 5f450a9` 中的 `configs/robocoliseum_posttrain_release/train_manip.sh` 与 `configs/ebench_posttrain_release/eval_ebench/scripts/ebench_eval_client.py` 核对整理：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as 开发者 / 评测调度
+    participant Train as train_manip.sh / giga_brain_0
+    participant Norm as scripts/compute_norm_stats_fast.py
+    participant Client as ebench_eval_client.py
+    participant Server as GigaBrain VLA Inference Server
+
+    Dev->>Norm: 读取 LeRobot Parquet 数据并计算归一化统计
+    Dev->>Train: 启动后训练/微调配置 (需 GIGABRAIN_PROJECT_ROOT 与 GIGA_TRAIN_ROOT)
+    Dev->>Client: 启动 EBench 评测客户端 (STATE_DIM=14, ACTION_DIM=17)
+    Client->>Server: Ping 并执行 WARMUP_STEPS=3 次预热
+    loop 回合评测循环
+        Client->>Server: 发送多视角图像与本体状态
+        Server-->>Client: 返回动作块 (含双臂与底盘 step delta)
+        Client->>Client: 提交至 GenManip step 环境并记录成功率
+    end
+```
 
 ## 关联页面
 

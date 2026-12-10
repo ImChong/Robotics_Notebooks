@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-10
 project_id: aff-affordancenet-an-end-to-end-deep-learning-approach-for-o
 arxiv: "1709.07326"
 venue: "ICRA 2018"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_affordancenet-an-end-to-end-deep-learning-approach-for-o.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_affordancenet-an-end-to-end-deep-learning-approach-for-o.md
 ---
 
 # AffordanceNet
@@ -94,7 +95,27 @@ flowchart LR
 - 开源状态清单未标注，入库时未打开项目页核查，复现前请自行确认。
 - 要深读：从原文入手，再回综述实体页对照 perception → reasoning → action 的位置。
 
-## 常见误区
+## 工程实践
+
+- **官方代码与运行检查：** 官方实现位于 <https://github.com/nqanh/affordance-net>，已完成仓库目录、README 与核心入口脚本静态核对；使用前须自行准备对应数据集与预训练权重并确认各下游依赖许可。
+
+### 源码运行时序图
+
+依据 `nqanh/affordance-net` `experiments/scripts/`（`faster_rcnn_end2end.sh` / Caffe Python 层与 Fast R-CNN 库），展示端到端目标检测与像素级可交互性掩码联合预测流程。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Script as "experiments/scripts/faster_rcnn_end2end.sh"
+  participant Data as "lib/datasets (imdb / pascal_voc)"
+  participant Caffe as "caffe-affordance-net (Python Layers)"
+  participant Out as "lib/fast_rcnn/test.py (类别框 + Affordance 掩码)"
+  Script->>Data: 加载目标与像素级 Affordance 标注集 (IIT-AFF 等)
+  Script->>Caffe: 启动多任务 R-CNN 端到端训练与测试
+  Caffe->>Out: RoIAlign 后并行分支输出物体类别框与逐区域 Affordance 掩码
+```
+
+## 局限与风险：常见误区
 
 1. 不要把分类标签当作论文结论；标签来自清单维护者的归类。
 2. 不要把本页当作方法证明；它只是清单入口。

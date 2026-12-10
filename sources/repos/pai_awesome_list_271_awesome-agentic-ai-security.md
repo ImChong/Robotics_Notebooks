@@ -11,6 +11,8 @@
 - **代码：** <https://github.com/natnew/awesome-agentic-ai-security>
 - **清单摘要：** Security research, threat models, defenses, and governance for agentic AI systems.
 - **沉淀到 wiki：** [`wiki/entities/painode-271-awesomeagenticaisecurity.md`](../../wiki/entities/painode-271-awesomeagenticaisecurity.md)
+- **核对范围：** 核查 awesome-physical-ai 清单条目元数据及所涉外部仓库状态。
+- **通读：** 已完成
 
 ---
 

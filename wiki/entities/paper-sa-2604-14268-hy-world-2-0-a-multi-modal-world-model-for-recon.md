@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2604_14268_hy-world-2-0-a-multi-modal-world-model-f.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original: ../../sources/papers/sun_awesome_wm_2604_14268_hy-world-2-0-a-multi-modal-world-model-f.md
 ---
 
 # HY-World 2.0
@@ -103,10 +104,34 @@ Tencent Hunyuan's multi‑modal world model framework that accepts text, single�
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 工程实践
+
+- 官方仓拆分全景生成 `hyworld2/panogen/`（`pipeline.py`、`run_demo.sh`）、多视图 3DGS 生成与训练 `hyworld2/worldgen/`（`world_gs_trainer.py`、`traj_render.py`）与 `hyworld2/worldrecon/` 重建模块。
+
+## 源码运行时序图
+
+以下时序基于 `Tencent-Hunyuan/HY-World-2.0 @ df9988e` 中 `hyworld2/panogen/pipeline.py`、`hyworld2/worldgen/world_gs_trainer.py` 与 `hyworld2/worldgen/traj_render.py` 整理：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User as 开发者
+    participant Pano as hyworld2/panogen/pipeline.py (HunyuanPanoPipeline)
+    participant WGen as hyworld2/worldgen/world_gs_trainer.py
+    participant Traj as hyworld2/worldgen/traj_generate.py & traj_render.py
+    participant Recon as hyworld2/worldrecon/
+
+    User->>Pano: 输入文本或单图启动 run_demo.sh
+    Pano-->>User: 输出 360° 全景图与初始世界视图
+    User->>Recon: 调用 WorldMirror 2.0 多视图重建三维几何
+    User->>WGen: 使用 gsplat 训练与优化可导航 3D Gaussian 世界表示
+    WGen->>Traj: 按生成相机轨迹渲染新视角漫游视频或导出 splats
+```
 
 ## 关联页面
 

@@ -13,6 +13,8 @@
 - **一句话说明：** 浏览器里的「间谍卫星模拟器」：在 photorealistic 3D 地球上叠加 **真实或公开数据源**（航班 ADS-B、船舶 AIS、卫星轨道、地震、天气、公开摄像头等），支持 click-to-track、传感器 GLSL 皮肤、Scene Director 与 **免 API key 起步** 的本地运行；内置 **实时语音 Agent** 做空间问答与白板标注。
 - **为什么值得保留：** 与 [Archify](../../wiki/entities/archify.md)（描述驱动系统图）、[Agent Reach](../../wiki/entities/agent-reach.md)（外网读搜）不同，这是 **可交互、可扩展的 geospatial 前端 + 多源 live layer** 样板；对机器人/具身读者有 **空间态势、传感器 HUD、轨迹跟踪与 voice agent 编排** 的对照价值。
 - **沉淀到 wiki：** 是 → [`wiki/entities/gods-eye-view.md`](../../wiki/entities/gods-eye-view.md)
+- **核对范围：** 核查 `bilawalsidhu/gods-eye-view` `README.md`、`package.json` 与 `src/main.js`（`createStandaloneApplication`）。
+- **通读：** 已完成
 
 ## README 要点（归纳，2026-10-01）
 

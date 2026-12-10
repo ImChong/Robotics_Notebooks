@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, resource]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-10
 code: https://github.com/isl-org/midas
 summary: "Monocular depth estimation."
 related:
@@ -15,6 +15,7 @@ sources:
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/repos/pai_awesome_resource_005_midas.md
 ---
 
 # MiDaS
@@ -71,9 +72,26 @@ flowchart LR
 | 官方入口 | <https://github.com/isl-org/MiDaS> |
 | 代码/仓库 | <https://github.com/isl-org/midas> |
 | 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
+
+## 源码运行时序图
+
+依据 `isl-org/MiDaS` `run.py` 与 `midas/model_loader.py`，展示权重选择、多模型统一预处理及相对逆深度推理流程。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant CLI as "run.py"
+  participant Loader as "midas.model_loader.load_model"
+  participant Proc as "process() 预处理与前向推理"
+  participant Out as "相对深度输出 (PFM/PNG)"
+  CLI->>Loader: 按 model_type 加载权重与对应 Transform (DPT/Swin2/Beit/v21)
+  loop 图像目录或 VideoStream 帧
+    CLI->>Proc: 执行 transform 并送入 Torch/OpenVINO 推理
+    Proc-->>Out: 插值恢复 target_size 后保存深度图
+  end
+```
 
 ## 局限与风险
 

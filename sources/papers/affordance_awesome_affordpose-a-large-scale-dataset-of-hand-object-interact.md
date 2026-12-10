@@ -11,6 +11,8 @@
 - **论文：** <https://openaccess.thecvf.com/content/ICCV2023/html/Jian_AffordPose_A_Large-Scale_Dataset_of_Hand-Object_Interactions_with_Affordance-Driven_Hand_ICCV_2023_paper.html>
 - **代码：** 清单未标注（需到论文 / 项目页核实）
 - **沉淀到 wiki：** [`wiki/entities/paper-aff-affordpose-a-large-scale-dataset-of-hand-object-interact.md`](../../wiki/entities/paper-aff-affordpose-a-large-scale-dataset-of-hand-object-interact.md)
+- **核对范围：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-affordpose-a-large-scale-dataset-of-hand-object-interact.txt`），并核查关联代码公开边界。
+- **通读：** 已完成
 
 ---
 

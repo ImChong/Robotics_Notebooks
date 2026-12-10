@@ -10,6 +10,8 @@
 - **项目页：** <https://cea-list.github.io/cotograspweb/>
 - **代码：** 无公开仓库链（见项目页）
 - **入库日期：** 2026-08-22
+- **通读：** 已完成
+- **核对范围：** 已核对 `arXiv:2608.19776v3` 论文 PDF 全文（含接触拓扑定义、canonical workspace CVAE 合成及 DexGraspNet / Allegro Hand 实验）。
 - **索引来源：** [具身智能小站 10 篇盘点](../../sources/blogs/wechat_embodied_station_video_contact_control_10_papers_2026-08-22.md)（<https://mp.weixin.qq.com/s/EmC4gNgcQdPX34vxy-qSVQ>）
 - **一句话说明：** 见下方摘录与 wiki 映射。
 

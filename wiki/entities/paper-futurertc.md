@@ -22,6 +22,7 @@ related:
 sources:
   - ../../sources/papers/futurertc_arxiv_2607_24008.md
   - ../../sources/sites/futurertc-proj.md
+original: ../../sources/papers/futurertc_arxiv_2607_24008.md
 summary: "FutureRTC（arXiv:2607.24008，川大/UESTC/Alberta）：冻结 VLA 前挂 anticipatory adapter，预测执行时刻视觉 latent 与本体状态，缓解 prediction–execution misalignment；LIBERO d=20 上 π₀.₅ 88.5% vs naive async 68.3%；截至入库日代码待发布。"
 ---
 
@@ -89,6 +90,10 @@ flowchart TD
 1. **State Correction Module：** \(\tilde s\) 由 stale 状态 + 已提交动作 roll-forward；SCM 预测残差 \(\tilde s_\Delta\) 对齐真 \(s_{t+K}\)。
 2. **Observation Prediction Module：** 将 committed actions 编码为 motion prior → 2D flow + transport gate α warp stale 视觉特征；synthesis gate β 补接触 / 新露出区域；**绕过** vision encoder 直送 policy。
 3. **Policy consistency loss：** 预测上下文下单步 flow 近似，使 chunk 接近「真执行时刻输入」下的输出。
+
+## 工程实践
+
+- 即插即用适配器挂接在冻结的 LeRobot π₀.₅ / SmolVLA 等 VLA 策略前，推理增耗约 +3.04 ms（约 +5.19M 参数）；截至复核日项目页代码待发布。
 
 ## 评测（项目页摘要）
 

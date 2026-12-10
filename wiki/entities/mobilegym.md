@@ -4,7 +4,7 @@ type: entity
 tags: [benchmark, mobile-gui-agent, simulation, online-rl, grpo, evaluation, mllm, vlm, android, playwright, tsinghua]
 status: complete
 arxiv: "2605.26114"
-updated: 2026-09-15
+updated: 2026-12-10
 related:
   - ../queries/embodied-eval-benchmark-selection-loop.md
   - ../comparisons/online-vs-offline-rl.md
@@ -17,6 +17,9 @@ sources:
   - ../../sources/repos/purewhiter_mobilegym.md
   - ../../sources/sites/mobilegym-dev.md
 summary: "MobileGym（arXiv:2605.26114）是浏览器托管的日常 App 移动 GUI 仿真：全环境 JSON 状态支持确定性裁判与毫秒级分叉，单机数百并行；MobileGym-Bench 416 模板，GRPO 仿真 +12.8 pt SR、真机信号子集保留 95.1% 增益。"
+original:
+  - ../../sources/papers/mobilegym_arxiv_2605_26114.md
+  - ../../sources/repos/purewhiter_mobilegym.md
 ---
 
 # MobileGym（移动 GUI Agent 可验证仿真与基准）
@@ -45,7 +48,7 @@ summary: "MobileGym（arXiv:2605.26114）是浏览器托管的日常 App 移动 
 - **在线 RL 的资源账：** 单实例约 **400 MB RAM**、**~3 s** 冷启动，相对 Docker AndroidWorld（~4.5 GB、~78 s）约 **11×** 省内存、**26×** 快启动；论文报告单机 **256** 并行实例跑完 256 题评测约 **6 分钟**。
 - **Sim-to-Real 存在性验证：** Qwen3-VL-4B 经 **10 步 GRPO**（96 并行浏览器）在仿真 test 集 **+12.8 pt SR**；59 个真机可跑「信号桶」上仿真 **+42.8 pt** 对应真机 **+40.7 pt**（**95.1%** 保留），说明增益不完全是记忆固定 UI 布局。
 
-## 相对既有移动 Agent 环境（论文 Table 1 摘要）
+## 核心原理：分层状态与相对既有环境对比
 
 | 维度 | AndroidWorld | AndroidLab | MobileBench-OL | **MobileGym** |
 |------|--------------|------------|----------------|---------------|
@@ -98,12 +101,34 @@ flowchart TB
 
 **Leaderboard 快照（256 test）：** 专有模型最高 **Gemini 3.1 Pro 58.8% SR**；开源 GUI 专模约 **13–20%**；Qwen3-VL-4B 基线 **9.4%**，同设置 GRPO 后 **22.2%**。L4（最难 80 题）全体仍低，头部 Gemini 仅 **21.9%**，说明基准未顶穿天花板。
 
-## 工程复现要点
+## 工程实践与复现要点
 
 - **栈：** Node ≥ 22 构建前端；Python ≥ 3.11 + Playwright 跑 `bench_env`；可选 **~1.4 GB** `mobilegym-data`（CC BY-NC 4.0）。
 - **并行规模：** 轻量评测可用 `npm run preview`（约 ≤8 并行）；大规模用 **nginx gateway**（`https://localhost:4180`）。
 - **Agent：** 内置 autoglm、uitars、venus、gui_owl、generic、human 等；新适配器约百行。
 - **扩展：** 新 App 走 `apps/` manifest 自动发现；新任务见 `TASK_AUTHORING_GUIDE.md`。**Online RL 训练代码** README 标明尚未发布。
+
+## 源码运行时序图
+
+依据 `Purewhiter/mobilegym` `bench_env/run.py` 与 `bench_env/runner/`（`ExecRunner` / `SerialRunner` / `ParallelRunner`），展示参数化任务注入、Playwright 浏览器步进及确定性状态裁判闭环。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant CLI as "bench_env/run.py"
+  participant Runner as "SerialRunner / ParallelRunner"
+  participant Browser as "Playwright 浏览器 App 沙盒"
+  participant Agent as "Agent Adapter (autoglm / generic)"
+  participant Judge as "确定性 Judge (Runtime Overlay)"
+  CLI->>Runner: 解析 --suite / --split / --parallel 并构建任务列表
+  Runner->>Browser: 注入任务 JSON 初态并加载目标 App
+  loop 每个交互步长
+    Browser-->>Agent: 返回页面截图与归一化动作空间 (17 actions)
+    Agent-->>Browser: 执行点击/输入/滑动/导航动作并写入 Runtime Overlay
+  end
+  Runner->>Judge: 对比 World Data 与全环境状态 diff 计算 SR / USE / FC
+  Judge-->>CLI: 汇总评测指标并记录轨迹（支持 GRPO 同初态并行采样）
+```
 
 ## 常见误区或局限
 

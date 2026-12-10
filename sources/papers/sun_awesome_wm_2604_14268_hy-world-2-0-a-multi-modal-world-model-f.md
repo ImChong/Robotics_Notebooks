@@ -6,6 +6,8 @@
 - **分组：** 111 General Simulation Platforms
 - **编号：** 019/571
 - **入库日期：** 2026-08-10
+- **通读：** 已完成
+- **核对范围：** 已核对 `arXiv:2604.14268` 论文 PDF 全文，并克隆查验官方仓库 `Tencent-Hunyuan/HY-World-2.0 @ df9988e` 目录树与入口脚本。
 - **arXiv：** 2604.14268
 - **出处：** arXiv 2026
 - **论文：** <https://arxiv.org/abs/2604.14268>

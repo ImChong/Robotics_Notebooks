@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 project_id: aff-beyond-the-contact-discovering-comprehensive-affordance
 doi: "10.1007/978-3-031-72983-6_23"
 venue: "ECCV 2024"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_beyond-the-contact-discovering-comprehensive-affordance.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_beyond-the-contact-discovering-comprehensive-affordance.md
 ---
 
 # ComA
@@ -102,6 +103,14 @@ flowchart LR
 
 - **对比单图有监督接触预测（DECO、IAGNet）**：即使用本文合成的 2D HOI 图像输入 IAGNet/DECO（66.34% / 21.66%）已优于直接输入 BEHAVE 真图（63.86% / 17.39%），证明合成 2D 样本的高真实度；而 ComA 的 3D 提升表征在人体侧（52.82% vs 21.66%）与物体侧（70.55% vs 66.34%）均进一步大幅领先。
 - **对比纯接触表征**：能够额外表达非接触“注视屏幕”“使用望远镜”等朝向约束，使 T-pose 人体优化得以收敛到语义一致的交互姿态。同分组横向对照见 [技术地图](../overview/affordance-awesome-technology-map.md)。
+
+## 工程实践
+
+- **复现定位：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-beyond-the-contact-discovering-comprehensive-affordance.txt`）；当前条目的原始论文/目录档案未附带可直接运行且经验证的独立官方代码仓库（或仓库尚未开源），实际工程集成建议结合原文架构图自建模块并用本库相关可运行基线交叉对比。
+
+### 源码运行时序图
+
+**不适用**：已核对全文文本（`/tmp/b9_pdfs/paper-aff-beyond-the-contact-discovering-comprehensive-affordance.txt`），原文与 `awesome-affordance-learning` 索引页未提供可独立下载运行并对齐的开源入口仓库（或作者尚未释出可运行源码），故不生成源码运行时序图。
 
 ## 常见误区或局限
 

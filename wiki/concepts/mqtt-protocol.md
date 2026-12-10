@@ -19,6 +19,7 @@ sources:
   - ../../sources/sites/mqtt-oasis-primary-refs.md
   - ../../sources/sites/mqtt-org.md
   - ../../sources/repos/mosquitto.md
+original: ../../sources/sites/mqtt-oasis-primary-refs.md
 summary: "MQTT 是 OASIS 标准的 Client–Broker publish/subscribe 消息传输协议：Topic + 三级 QoS + Session/Will，运行于 TCP；适合 IoT 遥测、边云状态与远程运维，不适合 1 kHz 硬实时关节环。"
 ---
 

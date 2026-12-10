@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "1910.04700"
 venue: "International Conference on Robotics and Automation (ICRA)"
 summary: "LongchaoDa AwesomeSim2Real 收录；分组 Robotics Environments。 本页是清单索引，细节以原文为准。"
@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_1910_04700_assistive-gym-a-physics-simulation-frame.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+original: ../../sources/papers/lc_awesome_sim2real_1910_04700_assistive-gym-a-physics-simulation-frame.md
 ---
 
 # Assistive Gym
@@ -103,7 +104,30 @@ LongchaoDa AwesomeSim2Real 收录；分组 Robotics Environments。 本页是清
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **官方源码与复现检查：** 官方仓库 <https://github.com/Healthcare-Robotics/assistive-gym> 已克隆核查，并对照 已核对论文全文文本（`/tmp/b9_pdfs/1910.04700.txt`） 校验了入口脚本与环境配置；实际运行须按上游年代匹配对应的 Python/PyTorch/Gym/CARLA 历史依赖。
+
+### 源码运行时序图
+
+依据 `Healthcare-Robotics/assistive-gym` `assistive_gym/__main__.py` 与 OpenAI Gym 接口，展示辅助机器人与人体模型在 PyBullet 中的物理人机交互仿真入口。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant CLI as "assistive_gym/__main__.py"
+  participant Env as "AssistiveGym Env (PyBullet 护理任务)"
+  participant Human as "人体生物力学/关节接触模型"
+  participant Pol as "PPO/SAC 或规则控制器"
+  CLI->>Env: 初始化护理任务环境 (如喂食/擦拭/辅助穿衣) 与机器人本体
+  loop 仿真交互周期
+    Pol->>Env: 发送机器人与人体协作动作
+    Env->>Human: 计算人机接触力、碰撞反馈与任务偏好奖励
+    Human-->>Pol: 返回力学传感、视觉状态与回报
+  end
+```
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的分组标签当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

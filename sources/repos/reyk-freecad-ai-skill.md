@@ -4,6 +4,8 @@
 - **仓库：** <https://github.com/reyk/freecad-ai-skill>
 - **默认分支：** `main`
 - **源码状态：** 已公开；GitHub 仓库 API 可访问
+- **通读：** 已完成
+- **核对范围：** 已克隆核对 `reyk/freecad-ai-skill @ fa793cd`（`README.md`、`skills/freecad-ai/SKILL.md`、`freecad-server.py`、`freecad-client.py`）。
 - **许可证：** ISC
 - **核验日期：** 2026-10-07
 - **文章来源：** [《我把全网 CAE、CFD相关的 Skill 扒了一遍，这份清单建议先收藏！》](../blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)

@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/sun_awesome_ego_2606_20521_humanscale-egocentric-human-video-can-ou.md
   - ../../sources/papers/sun_awesome_ego_catalog.md
   - ../../sources/repos/awesome-egocentric-vision.md
+original: ../../sources/papers/sun_awesome_ego_2606_20521_humanscale-egocentric-human-video-can-ou.md
 ---
 
 # HumanScale
@@ -98,10 +99,34 @@ Systematic study comparing egocentric human video and teleoperated real-robot tr
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 工程实践
+
+- 官方仓聚焦 HumanNet / RoVid-X 大规模第一视角人类视频数据与 Open-HumanWAM 资产；源码包含 `src/dataset/rovid-x/infer_depth_multi_gpu.py`、`infer_track_cotracker_multi_gpu.py` 等多 GPU 几何/点跟踪标注管线。
+
+## 源码运行时序图
+
+以下时序基于 `DAGroup-PKU/HumanNet @ a41f903` 中的 `src/dataset/rovid-x/infer_depth_multi_gpu.py` 与 `infer_track_cotracker_multi_gpu.py` 整理：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Pipe as 数据处理调度
+    participant Dep as infer_depth_multi_gpu.py
+    participant Trk as infer_track_cotracker_multi_gpu.py
+    participant Tools as tools/ (VideoDepthAnything & CoTracker)
+    participant HF as Hugging Face (HumanNet / Open-HumanWAM)
+
+    Pipe->>Dep: 传入人类第一视角视频目录多卡并行推理解算深度
+    Dep->>Tools: 调用 Metric VideoDepthAnything (vitl/vits) 生成公制深度序列
+    Pipe->>Trk: 启动多卡 CoTracker 密集点跟踪标注
+    Trk->>Tools: 提取跨帧关键手物轨迹并写出标注文件
+    Tools-->>HF: 输出供 Open-HumanWAM 与 VLA 预训练的数据集资产
+```
 
 ## 关联页面
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, resource]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-10
 code: https://github.com/berkeleylearnverify/verifai
 summary: "Falsification and formal-analysis toolkit for autonomy and cyber-physical systems."
 related:
@@ -15,6 +15,7 @@ sources:
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/repos/pai_awesome_resource_325_verifai.md
 ---
 
 # VerifAI
@@ -64,7 +65,6 @@ Falsification and formal-analysis toolkit for autonomy and cyber-physical system
 | 官方入口 | <https://github.com/BerkeleyLearnVerify/VerifAI> |
 | 代码/仓库 | <https://github.com/berkeleylearnverify/verifai> |
 | 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
 
@@ -77,6 +77,24 @@ flowchart LR
     ENT --> SCOPE["适用对象 (自主系统与信息物理系统)"]
     ENT --> REPO["官方仓库 (BerkeleyLearnVerify/VerifAI)"]
     ENT --> MAP["站内关联 (Physical AI 技术地图 / Sim2Real / VLA)"]
+```
+
+## 源码运行时序图
+
+依据 `BerkeleyLearnVerify/VerifAI` `src/verifai/server.py`、`client.py`、`scenic_server.py` 与 `domain_sampler.py`，展示语义特征采样器驱动外部仿真器（CARLA/X-Plane/Webots）并检验时序逻辑规格（Falsification）的闭环。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Server as "verifai/server.py / scenic_server.py"
+  participant Samp as "FeatureSampler / DomainSampler"
+  participant Sim as "外部仿真器 Client (client.py)"
+  participant Spec as "STL/MTL 形式化监视器"
+  Server->>Samp: 根据 sampler_type (random/grid/halton/主动采样) 采样抽象场景参数
+  Samp-->>Sim: 通过 socket/dill 下发样本配置到仿真端
+  Sim-->>Server: 仿真运行并返回观测轨迹与 ML 感知系统输出
+  Server->>Spec: 评估时序逻辑规约稳健值 rho
+  Spec-->>Samp: 反馈反例/稳健度以引导下一轮参数 falsification
 ```
 
 ## 局限与风险

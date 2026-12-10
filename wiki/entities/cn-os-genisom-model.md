@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-10
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -13,6 +13,7 @@ sources:
 summary: "智身科技 开源项目 genisom_model（本体模型资产）：官方本体模型资产（URDF/MJCF/USD），供仿真、训练与部署引用…"
 institutions:
   - zsibot
+original: ../../sources/repos/genisom_model.md
 ---
 
 # genisom_model
@@ -56,6 +57,10 @@ flowchart LR
   ZSL1W --> ASSETS
   ASSETS --> SIM["RViz / Gazebo 仿真与集成项目"]
 ```
+
+## 源码运行时序图
+
+**不适用**：经核查 `zsibot/genisom_model` 仓库，仅包含 `zsl-1/` 与 `zsl-1w/` 四足机器人的 `.urdf`、`.csv` 与 STL 网格描述文件，供外部 RViz/Gazebo 加载，无运行脚本或控制器代码。
 
 ## 工程实践
 

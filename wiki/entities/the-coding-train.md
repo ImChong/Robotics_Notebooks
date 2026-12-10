@@ -5,7 +5,7 @@ project: https://thecodingtrain.com/
 code: https://github.com/CodingTrain/thecodingtrain.com
 tags: [creative-coding, education, javascript, open-source]
 status: complete
-updated: 2026-10-10
+updated: 2026-12-10
 related:
   - ./p5js.md
   - ./ml5js.md
@@ -13,9 +13,16 @@ sources:
   - ../../sources/sites/the-coding-train.md
   - ../../sources/repos/thecodingtrain-website.md
 summary: "The Coding Train 是 Daniel Shiffman 发起的创意编程学习社区，通过结构化视频 Track、单集教程、挑战和直播，教授 Processing、JavaScript、p5.js 与浏览器端机器学习；在机器人语境下适合作为交互可视化、模拟演示和初学者编程材料。"
+original:
+  - ../../sources/repos/thecodingtrain-website.md
+  - ../../sources/sites/the-coding-train.md
 ---
 
 # The Coding Train
+
+## 一句话定义
+
+The Coding Train 是面向初学者的创意编程与浏览器机器学习开源教学社区与静态站点（基于 Gatsby + React 构建），涵盖 p5.js 可视化与 ml5.js 姿态/手部模型教程。
 
 **The Coding Train** 是面向初学者与好奇学习者的创意编程社区，由 Daniel Shiffman 于 2015 年发起；以系列课程、Coding Challenges 和直播教授编程与数字创作。
 
@@ -34,7 +41,7 @@ summary: "The Coding Train 是 Daniel Shiffman 发起的创意编程学习社区
 - **有一条浏览器 ML 学习路径：** 官方站提供 ml5.js 课程，ml5.js 官网也将 The Coding Train 的姿态和手部检测内容列作示例，形成「库文档 + 逐步演示」的互补。
 - **机器人相关用途：** 可借其材料入门 JavaScript、视觉化演示和交互原型；它本身不是机器人中间件、仿真器或实时控制系统。
 
-## 核心结构与学习路径
+## 核心原理与学习路径
 
 官方站把内容组织为三类入口：按主题排序的视频 Track、独立 Coding Challenges、以及直播与社区支持。对机器人研究者，比较自然的路径是：
 
@@ -60,6 +67,22 @@ flowchart LR
 | 远程操作界面原型 | p5.js 画布与浏览器事件 | 鉴权、限速、断连保护和机器人侧急停 |
 
 开源核查：课程网站的官方源代码仓公开且采用 MIT；这一许可只说明网站代码仓，课程视频及第三方库各自遵循其发布条款。
+
+## 源码运行时序图
+
+依据 `CodingTrain/thecodingtrain.com` `package.json`（`build-ci` 与 `dev` 脚本）与 `gatsby` 构建约定，展示课程站点从内容预处理到静态发布的流程（该站点为教学静态站，不包含机器人控制运行时）。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Author as "课程/挑战 Markdown 与 JSON 内容"
+  participant Scripts as "node-scripts/ (redirects & tags-transforms)"
+  participant Gatsby as "gatsby build (Gatsby 5 + MDX)"
+  participant Browser as "学习者浏览器"
+  Author->>Scripts: 执行 generate-challenges-redirects 与 tags-transforms
+  Scripts->>Gatsby: 生成重定向与标签索引数据
+  Gatsby-->>Browser: 输出静态站点页面与 p5.js/ml5.js 交互教程入口
+```
 
 ## 局限与风险
 

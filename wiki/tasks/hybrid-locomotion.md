@@ -1,9 +1,9 @@
 ---
 type: task
 tags: [locomotion, hybrid, wheel-legged, transformable, whole-body]
-status: draft
+status: complete
 summary: "Hybrid Locomotion 关注结合不同运动模式（如轮腿结合、双足/四足切换）的机器人系统及其控制挑战。"
-updated: 2026-11-22
+updated: 2026-12-10
 sources:
   - ../../sources/papers/x2n_transformable.md
   - ../../sources/papers/mujica_arxiv_2605_13058.md
@@ -12,6 +12,7 @@ sources:
   - ../../sources/repos/tita_rl.md
   - ../../sources/repos/wheel_legged_genesis.md
   - ../../sources/repos/isaac_rl_two_wheel_legged_bot.md
+original: ../../sources/papers/aware_arxiv_2604_23761.md
 related:
   - ../concepts/wheel-legged-quadruped.md
   - ../concepts/wheel-legged-biped.md
@@ -26,6 +27,8 @@ related:
 
 # Hybrid Locomotion (混合运动)
 
+## 一句话定义
+
 **混合运动（Hybrid Locomotion）**：机器人系统能通过不同的机械模式进行运动，最常见的是轮腿混合（Wheel-legged）以及形态可变（Transformable）的设计。
 
 ## 英文缩写速查
@@ -36,7 +39,13 @@ related:
 | RL | Reinforcement Learning | 通过与环境交互最大化长期回报来学习策略的范式 |
 | Manipulation | Robot Manipulation | 抓取、移动、操作物体的任务总称 |
 
-## 核心挑战
+## 为什么重要
+
+将轮式高速高能效巡航与腿足高越障/上下楼能力结合在统一本体与策略下，是突破单一足式或纯轮式平台地形与续航瓶颈的核心路径。
+
+## 核心原理（技术路线与挑战）
+
+### 核心挑战
 
 1. **模态切换（Mode Transition / Transformation）：** 如何在不同结构形态或运动模式（例如，双足行走模式切换到带轮滑行模式）之间实现平稳和高效的转换。
 2. **全身协调（Whole-body Coordination）：** 在特定的形态下（特别是包含上肢和双腿的完整平台），如何实现下肢移动与上肢操作的协调。
@@ -59,7 +68,9 @@ flowchart TD
 
 - **基于强化学习的统一控制（RL-based Unified Control）：** 采用 RL 学习统一的全身控制（Whole-body control）策略，通过端到端的方式处理变形态、轮式移动、步行以及操作等多任务并发的需求。
 
-## 代表系统
+## 工程实践与代表系统
+
+### 代表系统
 
 ### MUJICA（Unitree Go2-W 轮足四足）
 
@@ -85,6 +96,10 @@ flowchart TD
 - 采用基于 RL 的控制框架统一处理 locomotion（运动）、transformation（变形）和 manipulation（操作）。
 - 展示了出色的动态滑行、爬楼梯和包裹配送等 Loco-manipulation 能力。
 
+## 局限与风险
+
+- 跨模态切换容易出现模式混淆与电机转速-扭矩包络越界；轮腿/变构形机械死重与密封可靠性常限制实际部署收益。
+
 ## 关联页面
 
 - [轮足四足机器人（四轮足）](../concepts/wheel-legged-quadruped.md)
@@ -108,3 +123,8 @@ flowchart TD
 - [tita_rl](../../sources/repos/tita_rl.md)
 - [wheel_legged_genesis](../../sources/repos/wheel_legged_genesis.md)
 - [Isaac-RL-Two-wheel-Legged-Bot](../../sources/repos/isaac_rl_two_wheel_legged_bot.md)
+
+## 推荐继续阅读
+
+- [轮腿四足概念页](../concepts/wheel-legged-quadruped.md) 与 [轮腿双足概念页](../concepts/wheel-legged-biped.md)
+- [X2-N（arXiv:2604.21541）](https://arxiv.org/abs/2604.21541) 与 [AWARE（arXiv:2604.23761）](https://arxiv.org/abs/2604.23761)

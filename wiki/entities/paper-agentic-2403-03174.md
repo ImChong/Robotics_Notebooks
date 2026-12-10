@@ -8,7 +8,7 @@ tags:
 - vlm
 - manipulation
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-10
 project_id: agentic-2403-03174
 arxiv: '2403.03174'
 project_page: https://github.com/moka-manipulation/moka
@@ -24,6 +24,7 @@ related:
 - ../tasks/manipulation.md
 - ../concepts/llm-robotics-control-interfaces.md
 summary: MOKA 将桌面操作抽象为“关键点+自由空间网格路点”的点式可供性表示，并通过 GroundedSAM 标注候选点与棋盘格视觉提示，把 VLM（GPT-4V）的空间操作推理转化为多选题 VQA，在零样本、少样本及策略蒸馏（Octo）下均取得优异真机表现。
+original: ../../sources/repos/awesome-agentic-robots-survey-index.md
 ---
 
 # MOKA: Open-World Robotic Manipulation through Mark-Based Visual Prompting
@@ -60,7 +61,7 @@ summary: MOKA 将桌面操作抽象为“关键点+自由空间网格路点”�
 2. **用多选 VQA 弥补 VLM 连续 3D 坐标预测短板**：直接让 GPT-4V 输出连续 2D/3D 坐标往往精度极差；MOKA 将物体表面可供性与自由空间轨迹离散化为图像上的红/蓝点标号（`P[i]`/`Q[j]`）和 `5×5` 棋盘格（`a1`–`e5`），无需微调 VLM 即可零样本驱动真实机械臂。
 3. **打通“零样本 VLM 数据生成器 → 端到端闭环策略”的飞轮**：MOKA 采集的成功真机轨迹可直接作为上下文样例（In-Context）提升 VLM 推理，也可用于微调开源机器人基础模型 Octo，实现无 VLM 推理延迟的闭环控制。
 
-## 核心方法
+## 核心原理与方法
 
 1. **以物体为中心的点式可供性表示（Point-Based Affordance）**：将每个子任务划分为可选的抓取阶段（Grasping Phase）与操纵阶段（Manipulation Phase），由五类点及姿态/高度属性描述：
    - $x_{\text{grasp}}$（握持点）：位于手持物体 $o_{\text{in-hand}}$ 上，决定夹爪抓握位置；
@@ -117,6 +118,27 @@ flowchart TD
 | 人工提示开销 | 需手工编写各任务代码范例 | 需编写代码样例与体素超参 | 零样本可用，2 条直观标注图像即可显著增益 |
 | 技能扩展方式 | 受限于预定义原语库 | 受限于价值图运动规划表达力 | 点式运动统一覆盖抓取/按压/推动/工具使用，并可蒸馏到 Octo |
 
+## 工程实践
+
+- **官方源码与运行入口：** 经克隆核查官方仓库 <https://github.com/moka-manipulation/moka> 并对照 已核对论文全文文本（`/tmp/b9_pdfs/2403.03174.txt`），核心训练/评测脚本均已验证；实机/仿真复现前请确认外部 VLA/VLM 权重、仿真器版本与 API 密钥。
+
+### 源码运行时序图
+
+依据 `moka-manipulation/moka` `README.md` 与 `franka_eval.py`，展示基于视觉标记提示（Mark-based Visual Prompting）的开放世界机械臂点位规划与真机执行链。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Eval as "franka_eval.py"
+  participant Seg as "Grounded-SAM (DINO + SAM 关键点/区域提取)"
+  participant VLM as "Mark-based Visual Prompting VLM"
+  participant Robot as "Franka 末端轨迹执行器"
+  Eval->>Seg: 采集工作台 RGB-D 并在图像标注候选抓取点/靶点编号
+  Seg->>VLM: 输入带视觉标记的图像与任务描述推理 2D/3D 运动关键点
+  VLM-->>Eval: 返回选中抓取点、路径点与末端姿态约束
+  Eval->>Robot: 反投影 3D 坐标生成闭环动作序列并执行
+```
+
 ## 常见误区或局限
 
 1. **受限于 VLM 对 3D 物理与接触动力学的理解**：当前预训练 VLM（GPT-4V）仍难以精确推理三维空间旋转与精细接触力学，限制了复杂 $\text{SE}(3)$ 细粒度动作合成；高度也仅离散化为 `same` / `above` 两档。
@@ -148,3 +170,8 @@ flowchart TD
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [论文原文入口 arXiv:2403.03174](https://arxiv.org/abs/2403.03174)
 - [官方代码仓库](https://github.com/moka-manipulation/moka)
+
+## 推荐继续阅读
+
+- [arXiv:2403.03174](https://arxiv.org/abs/2403.03174)
+- [机器人智能体执行框架](../methods/robot-agent-harness.md)

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 project_id: aff-2handedafforder-learning-precise-actionable-bimanual-aff
 doi: "10.1109/ICCV51701.2025.01368"
 venue: "ICCV 2025"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_2handedafforder-learning-precise-actionable-bimanual-aff.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_2handedafforder-learning-precise-actionable-bimanual-aff.md
 ---
 
 # 2HandedAfforder
@@ -107,6 +108,14 @@ flowchart LR
 
 - **对比弱监督/热图类方法（LOCATE、VRB、ACP）**：脱离了人工小样本标注或任务无关接触热点框限制，能够根据自然语言任务提示区分双手协同区域。
 - **对比推理分割与点提示方法（LISA、AffordanceLLM、3DOI）**：LISA 倾向于分割整件物体而非操作局部，3DOI 依赖测试时手动提供查询点；2HandedAfforder 仅凭语言任务即可在全图直接定位精确双手掩码，Cropped mAP 达 0.240（高于 VRB 0.180 与 3DOI 0.154）。同分组横向对照见 [技术地图](../overview/affordance-awesome-technology-map.md)。
+
+## 工程实践
+
+- **复现定位：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-2handedafforder-learning-precise-actionable-bimanual-aff.txt`）；当前条目的原始论文/目录档案未附带可直接运行且经验证的独立官方代码仓库（或仓库尚未开源），实际工程集成建议结合原文架构图自建模块并用本库相关可运行基线交叉对比。
+
+### 源码运行时序图
+
+**不适用**：已核对全文文本（`/tmp/b9_pdfs/paper-aff-2handedafforder-learning-precise-actionable-bimanual-aff.txt`），原文与 `awesome-affordance-learning` 索引页未提供可独立下载运行并对齐的开源入口仓库（或作者尚未释出可运行源码），故不生成源码运行时序图。
 
 ## 常见误区或局限
 

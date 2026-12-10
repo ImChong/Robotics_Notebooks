@@ -13,6 +13,8 @@
 - **一句话说明：** 面向设计工程的策展型 Agent Skills 目录，提供网站、CLI、技能内容 URL 和 MCP 工具，供编码代理发现与读取 UI 技能。
 - **为什么值得保留：** 将 UI / 前端设计指导作为可路由的 Markdown skills 提供，目录记录发布者、上游仓库、内容地址和主题；便于与通用发现工具、单项前端技能及全生命周期工程技能库比较。
 - **沉淀到 wiki：** 是 → [UI Skills（ibelick/ui-skills）](../../wiki/entities/ibelick-ui-skills.md)
+- **核对范围：** 核查 `ibelick/ui-skills` `README.md`、`bin/ui-skills.ts` 与 `src/lib/mcp-server.ts` 归档及源码条目。
+- **通读：** 已完成
 
 ## 仓库要点（归纳）
 

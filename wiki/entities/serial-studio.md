@@ -2,7 +2,7 @@
 type: entity
 tags: [software, independent-maintainer, visualization, debugging, telemetry, embedded, serial, can, mqtt]
 status: complete
-updated: 2026-11-16
+updated: 2026-12-10
 related:
   - ./plotjuggler.md
   - ./foxglove-studio.md
@@ -10,7 +10,8 @@ related:
   - ../concepts/can-bus-protocol.md
   - ../queries/robot-policy-debug-playbook.md
 original:
-  - ../../sources/repos/pcb-design-readme-review-2026-11-16.md
+  - ../../sources/repos/serial-studio.md
+  - ../../sources/sites/serial-studio.md
 sources:
   - ../../sources/repos/serial-studio.md
   - ../../sources/sites/serial-studio.md
@@ -78,6 +79,27 @@ flowchart TD
 | 记录与复盘 | GPL 导出 CSV；Pro 增加 SQLite 会话与 MDF4 等 | 可供离线分析的日志 |
 
 接收数据和发送控制是两条不同能力：Pro 输出控件可通过脚本发送设备命令；遥测界面本身不承担机器人底层实时闭环。
+
+## 源码运行时序图
+
+依据 `Serial-Studio/Serial-Studio` `app/src/main.cpp`（`runApplication` / `runConfiguredSession` / `bootstrapModuleManager` / `shutdownSession`），展示桌面应用启动、帧消费者生命周期与连接管理。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Main as "main() / runApplication (app/src/main.cpp)"
+  participant Sess as "runConfiguredSession"
+  participant Mod as "Misc::ModuleManager"
+  participant CLI as "Misc::CLI"
+  participant IO as "IO::ConnectionManager"
+  Main->>Sess: 启动 QApplication 与 CrashTracker 检查点
+  Sess->>Mod: bootstrapModuleManager() 初始化 QML 与 9 个核心模块
+  Sess->>CLI: applyProjectAndAutoConnect() / applyBusConfiguration()
+  CLI->>IO: 配置串口 / BLE / TCP 等驱动连接并进入 app.exec() 事件循环
+  Note over Mod,IO: 退出时由 shutdownSession() 逆序停帧工作线程并关闭驱动
+  Sess->>Mod: stopFrameConsumerWorkers() & releaseAnnunciator()
+  Sess->>IO: shutdownDrivers()
+```
 
 ## 工程实践
 

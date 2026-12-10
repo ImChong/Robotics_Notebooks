@@ -19,6 +19,7 @@ related:
 sources:
   - ../../sources/repos/ompl.md
   - ../../sources/blogs/wechat_qt_adventure_cpp_motion_control_libs_2026-11-02.md
+original: ../../sources/repos/ompl.md
 summary: "OMPL 是开源的采样式运动规划库：提供 40 多种规划算法（RRT-Connect、PRM、KPIECE、RRT* 等）与 20 多种状态空间（SE(3)、欧氏空间等），可用 Python 与 C++ 扩展自定义规划器与状态空间。"
 ---
 
@@ -41,7 +42,7 @@ summary: "OMPL 是开源的采样式运动规划库：提供 40 多种规划算�
 
 - 在文章的选型建议里属于「ROS / ROS2 运动控制栈」；横向对比见 [C/C++ 运动控制开源库地图：轨迹生成、动力学、工业总线与 ROS 栈（一手资料核对版）](../overview/cpp-motion-control-open-source-libraries-map.md)。
 
-## 一手资料
+## 核心原理
 
 | 项 | 内容 |
 |----|------|
@@ -105,7 +106,13 @@ sequenceDiagram
   Demo->>SS: getSolutionPath() 获取规划路径
 ```
 
+## 工程实践
+
 关键复现入口：编译运行 `demos/RigidBodyPlanning.cpp` 中的 `planWithSimpleSetup()`（也可直接调用 `ob::SpaceInformation` + `ob::ProblemDefinition` + `og::RRTConnect` 完成显式组装）。
+
+## 局限与风险
+
+- 采样规划器在默认几何路径模式下不做动力学平滑与时间最优参数化；复杂动力学约束与平滑执行通常需结合 [Ruckig](./ruckig.md) 或 [MoveIt 2](../entities/moveit2.md) 等下游模块。
 
 ## 关联页面
 - [RRT](../methods/rrt.md) / [RRT*](../methods/rrt-star.md) / [RRT-Connect](../methods/rrt-connect.md) / [Informed RRT*](../methods/informed-rrt-star.md) — OMPL 中常见采样规划算法的方法页
@@ -120,3 +127,7 @@ sequenceDiagram
 - [ompl.md](../../sources/repos/ompl.md)
 - [wechat_qt_adventure_cpp_motion_control_libs_2026-11-02.md](../../sources/blogs/wechat_qt_adventure_cpp_motion_control_libs_2026-11-02.md)
 - [原文（微信公众号）](https://mp.weixin.qq.com/s/RIXXIltQ0ABoBO_OVLZTZw)
+
+## 推荐继续阅读
+
+- [OMPL 官方仓库与文档](https://github.com/ompl/ompl)

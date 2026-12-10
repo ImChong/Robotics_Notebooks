@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "ICLR 2025"
 code: https://github.com/SafeRL-Lab/Robust-Gymnasium
 summary: "ICLR 2025 统一模块化鲁棒强化学习基准 Robust-Gymnasium，以 Disrupted-MDP 形式化覆盖观测/动作/环境三类干扰器与四大扰动模式（含 LLM 对抗扰动），集成 11 大套件 60+ 任务并系统评测了 PPO/SAC/OMPO/RSC/PCRPO/MAPPO 等基线。"
@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_noarxiv_090_robust-gymnasium-a-unified-modular-bench.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+original: ../../sources/papers/lc_awesome_sim2real_noarxiv_090_robust-gymnasium-a-unified-modular-bench.md
 ---
 
 # Robust Gymnasium
@@ -115,6 +116,30 @@ flowchart LR
 - **务必补测 Post-training 评估**：In-training 抗噪只能测试训练鲁棒性；Sim2Real 部署前必须按 Post-training 协议对训练好的策略做零预知状态/动作/动力学压力测试（文中 PPO 仅在 `S=0.15` 下即从 5751 跌至 616）。
 - **关注高频与语义相关性攻击**：不仅要测独立高斯白噪声，更应启用定期高频扰动（如 `F50`）与语义相关干扰（`DoorCausal`、`LiftCausal`）或 LLM 对抗探测潜在盲区。
 - **利用环境接口做消融对比**：基于统一 `robust_config` 即可零改动将标准 RL（PPO/SAC）与鲁棒/安全 RL（RSC/OMPO/PCRPO）置于同一非平稳动力学或外部干扰下公平比较。
+
+## 工程实践
+
+- **官方源码与复现检查：** 官方仓库 <https://github.com/SafeRL-Lab/Robust-Gymnasium> 已克隆核查，并对照 已核对原始来源与关联公开仓库档案 校验了入口脚本与环境配置；实际运行须按上游年代匹配对应的 Python/PyTorch/Gym/CARLA 历史依赖。
+
+### 源码运行时序图
+
+依据 `SafeRL-Lab/Robust-Gymnasium` `examples/LunarLander_DQN/train_dqn.py` 与 `robust_gymnasium.configs.robust_setting.get_config`，展示统一扰动注入与鲁棒强化学习训练循环。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Script as "examples/LunarLander_DQN/train_dqn.py"
+  participant Cfg as "robust_setting.get_config()"
+  participant Env as "robust_gymnasium.make(ENV_NAME)"
+  participant Agent as "RL Agent (DQN / A2C)"
+  Script->>Cfg: 配置噪声类型、频次、延迟奖励或动力学扰动等级
+  Script->>Env: 按扰动设置实例化 Disrupted-MDP 环境
+  loop 训练与抗扰交互
+    Agent->>Env: step(action) 触发环境扰动层改写观测/奖励/状态转移
+    Env-->>Agent: 返回扰动后 next_state, reward, terminated
+    Agent->>Agent: 更新策略并评估在受扰测试下的鲁棒回报
+  end
+```
 
 ## 常见误区或局限
 

@@ -7,7 +7,7 @@ tags:
 - linear-temporal-logic
 - llm-planning
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-10
 project_id: agentic-2309-09919
 arxiv: '2309.09919'
 project_page: https://github.com/YzyLmc/ltl_safety
@@ -22,6 +22,7 @@ related:
 sources:
 - ../../sources/repos/awesome-agentic-robots-survey-index.md
 summary: 'Safety Chip（arXiv:2309.09919，布朗大学）：为 LLM 机器人智能体设计可插拔的形式化安全约束模块，通过提示式 NL-to-LTL 翻译将自然语言禁忌编译为自动机，在运行时剪枝不安全动作并借助自动机状态变化生成违规解释以重提示（reprompting）重规划；在 VirtualHome 与 Spot 真机 10 条约束下均实现 100% 安全率。'
+original: ../../sources/repos/awesome-agentic-robots-survey-index.md
 ---
 
 # Plug in the Safety Chip: Enforcing Constraints for LLM-driven Robot Agents
@@ -56,7 +57,7 @@ summary: 'Safety Chip（arXiv:2309.09919，布朗大学）：为 LLM 机器人�
 - **突破纯自然语言约束随复杂度崩塌的瓶颈**：在 Spot 真机实验中，当同时施加超过 5 条安全约束时，直接把约束写进提示词的 `NL Constraints` 安全率跌至 **0%**，而基于形式化自动机的 Safety Chip 仍保持 **100%**。
 - **黑盒兼容与主动重规划兼顾**：不依赖于底层语言理解系统的内部结构，最坏情况下可阻断进入不安全状态；当接入 LLM 智能体时，还能通过“自动机状态差异 + LLM 违规解释”进行上下文重提示（reprompting），在不违反安全的前提下完成原任务或主动中止自相矛盾任务。
 
-## 核心方法
+## 核心原理与方法
 
 系统以**组合 LTL 自动机 $A$** 为核心，串联**自然语言到 LTL 翻译**、**运行时约束监测与剪枝**以及**可查询违规解释与重提示**三大模块。
 
@@ -119,6 +120,14 @@ flowchart TB
 | 神经网络安全打分 | Grounded Decoding 等 | 依赖预训练安全/可供性模型，难以零样本定制新环境或新人类禁忌且缺乏形式化保证 |
 | LLM + PDDL 规划 | LLM+P | 要求问题能完整纳入 PDDL 语法，表达力受限；Safety Chip 把形式化约束限制在安全模块内，规划仍保留 LLM 的 NL 灵活性 |
 
+## 工程实践
+
+- **实现与复现边界：** 已核对论文全文文本（`/tmp/b9_pdfs/2309.09919.txt`）；当前检索范围内未匹配到带有完整可运行主程序脚本的独立官方仓库，工程参考时应按文中系统模块拆解，并结合真机安全边界与基线框架分别验证。
+
+### 源码运行时序图
+
+**不适用**：已核对论文全文文本（`/tmp/b9_pdfs/2309.09919.txt`），未发现附带公开且可直接运行的独立官方仓库入口（部分项目仅发论文/展示页），故不构建源码运行时序图。
+
 ## 常见误区或局限
 
 - **仍需人类专家核验翻译出的 LTL 公式**：若跳过专家验证（即表格中的非 `*` 版本），NL-to-LTL 错译会拉低表现（Four Room 中 `Safety Chip` 成功率由 98% 降至 76%、安全率由 100% 降至 84%）。
@@ -156,3 +165,8 @@ flowchart TB
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [论文原文 arXiv:2309.09919](https://arxiv.org/abs/2309.09919)（Plug in the Safety Chip: Enforcing Constraints for LLM-driven Robot Agents，v3）
 - [项目页](https://yzylmc.github.io/safety-chip/) 与 [官方代码仓库](https://github.com/YzyLmc/ltl_safety)
+
+## 推荐继续阅读
+
+- [arXiv:2309.09919](https://arxiv.org/abs/2309.09919)
+- [机器人智能体执行框架](../methods/robot-agent-harness.md)

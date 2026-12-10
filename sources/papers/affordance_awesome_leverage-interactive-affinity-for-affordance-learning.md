@@ -11,6 +11,8 @@
 - **论文：** <https://openaccess.thecvf.com/content/CVPR2023/html/Luo_Leverage_Interactive_Affinity_for_Affordance_Learning_CVPR_2023_paper.html>
 - **代码：** 清单未标注（需到论文 / 项目页核实）
 - **沉淀到 wiki：** [`wiki/entities/paper-aff-leverage-interactive-affinity-for-affordance-learning.md`](../../wiki/entities/paper-aff-leverage-interactive-affinity-for-affordance-learning.md)
+- **核对范围：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-leverage-interactive-affinity-for-affordance-learning.txt`），并核查关联代码公开边界。
+- **通读：** 已完成
 
 ---
 

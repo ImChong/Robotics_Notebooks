@@ -7,7 +7,7 @@ tags:
 - embodied-reasoning
 - grasp-generation
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-10
 project_id: agentic-2601-16046
 arxiv: '2601.16046'
 project_page: https://junha-l.github.io/dexter/
@@ -24,6 +24,7 @@ related:
 - ../concepts/dexterous-kinematics.md
 - ../methods/vla.md
 summary: DextER 将具身思维链推理引入语言驱动的多指灵巧抓取生成，先自回归预测手部连杆与物体表面的接触连杆及 3D 接触位置 token，再生成完整手爪构型，并在部分接触约束下实现可控抓取生成。
+original: ../../sources/repos/awesome-agentic-robots-survey-index.md
 ---
 
 # DextER: Language-driven Dexterous Grasp Generation with Embodied Reasoning
@@ -63,7 +64,7 @@ DextER（Dexterous Grasp Generation with Embodied Reasoning）是一种基于视
 2. **提出本体感知的中间推理表示（Link-Position 接触对）**：不同于常规移动操作中使用的 2D 边界框或文本规划，20+ 自由度灵巧手的核心物理约束在于手部连杆与物体表面部件的接触拓扑。预测 `{(link, 3D position)}` 序列直接桥接高层功能意图（如按压扳机、握持手柄）与底层几何接触。
 3. **原生支持部分接触约束的可控生成（Steerable Generation）**：由于接触与动作统一在同一自回归词表内，用户或上游系统只需在推理前缀填入 1–5 个指定手指连杆及其 3D 表面接触坐标，模型即可自动补全其余手指接触与完整手部姿态，提供细粒度的交互式控制接口。
 
-## 核心方法
+## 核心原理与方法
 
 DextER 将给定目标点云 $P \in \mathbb{R}^{N \times 3}$ 与自然语言指令 $T$ 下的灵巧抓取位姿 $a \in \mathbb{R}^D$ 预测分解为先预测接触模式 $C$、再生成抓取动作的条件概率分解：
 
@@ -140,6 +141,14 @@ flowchart TD
 | 可控性与人机交互 | 难以直接按特定手指坐标施加硬约束 | 仅支持文本级粗粒度引导 | **支持 1–5 个连杆的局部接触前缀可控补全** |
 | 分布覆盖多样性 | 易受阶段误差或坍缩影响（$\delta_q=6.12$） | 较稳定但意图一致性较弱 | **高模态覆盖与意图对齐（P-FID 0.20，$\delta_q=13.63$）** |
 
+## 工程实践
+
+- **实现与复现边界：** 已核对论文全文文本（`/tmp/b9_pdfs/2601.16046.txt`）；当前检索范围内未匹配到带有完整可运行主程序脚本的独立官方仓库，工程参考时应按文中系统模块拆解，并结合真机安全边界与基线框架分别验证。
+
+### 源码运行时序图
+
+**不适用**：已核对论文全文文本（`/tmp/b9_pdfs/2601.16046.txt`），未发现附带公开且可直接运行的独立官方仓库入口（部分项目仅发论文/展示页），故不构建源码运行时序图。
+
 ## 常见误区或局限
 
 1. **量化离散化导致的穿透失败（14.7%）**：由于论文刻意关闭了基线常用的几何后处理优化以纯粹检验自回归推理效果，连续参数与坐标的 256 档离散化误差在失败案例中占 14.7%（表现为语义正确但手-物网格轻微穿透导致仿真失败）。
@@ -174,3 +183,8 @@ flowchart TD
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2601.16046v2 论文页面](https://arxiv.org/abs/2601.16046)（[PDF 原文](https://arxiv.org/pdf/2601.16046)）
 - [DextER 官方项目页](https://junha-l.github.io/dexter/)
+
+## 推荐继续阅读
+
+- [arXiv:2601.16046](https://arxiv.org/abs/2601.16046)
+- [机器人智能体执行框架](../methods/robot-agent-harness.md)

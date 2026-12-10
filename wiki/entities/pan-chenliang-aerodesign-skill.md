@@ -7,11 +7,12 @@ tags:
   - caa-cfd
   - engineering
 status: complete
-updated: 2026-10-07
+updated: 2026-12-10
 summary: "AeroDesign Skill（Pan-Chenliang/AeroDesign_skill）是将 Raymer《Aircraft Design: A Conceptual Approach》第六版知识组织为可路由技能文件，覆盖气动、总体布局、结构、稳定操纵、性能、推进、重量和成本"
 sources:
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/pan-chenliang-aerodesign-skill.md
+original: ../../sources/repos/pan-chenliang-aerodesign-skill.md
 ---
 
 # AeroDesign Skill（Pan-Chenliang/AeroDesign_skill）
@@ -57,6 +58,10 @@ flowchart TD
     BOUND --> RUN["小规模运行并逐项核对 (几何 / 网格 / 边界 / 求解状态 / 物理量)"]
     RUN --> EXPAND["确认证据可审查后再扩大任务"]
 ```
+
+## 源码运行时序图
+
+**不适用**：经核查 `Pan-Chenliang/AeroDesign_skill` 仓库目录（共 18 个文件），仓内仅含 `AeroDesign.agent.md` 提示词与 `aero-knowledge/00–12*.md` 飞机设计知识文档，不含可执行程序或脚本。
 
 ## 局限与风险
 

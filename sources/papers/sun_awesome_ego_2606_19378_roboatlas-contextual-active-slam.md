@@ -6,6 +6,8 @@
 - **分组：** Human Pose & Mesh Recovery
 - **编号：** 217/249
 - **入库日期：** 2026-08-10
+- **通读：** 已完成
+- **核对范围：** 已核对 `arXiv:2606.26046` 论文 PDF 全文（含摘要、核心方法与实验/局限节），论文及站内归档当前未列出可运行的官方训练/推理代码仓。
 - **arXiv：** 2606.26046
 - **编号核对：** 上游清单登记的 2606.19378 经 arXiv 官方记录核对为另一篇论文《A Hybrid GNN-FEM Framework for Phase-Field Fracture Simulation. Physics-Preserving Hybridization for Generalizable Surrogate Modeling》，与本条目不符；已更正为 2606.26046《RoboAtlas: Contextual Active SLAM》（核对日期 2026-11-02）。
 - **出处：** arXiv 2026

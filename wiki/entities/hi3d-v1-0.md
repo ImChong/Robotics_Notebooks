@@ -5,7 +5,7 @@ project: https://www.hi3d.ai/hi3d-1-0-open-source
 code: https://github.com/hi3d-official/Hi3Dv1.0
 tags: [3d-generation, mesh, geometry-refinement, generative-ai, open-source, robotics-assets]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-10
 related:
   - ./3dgenstudio.md
   - ./meshroom.md
@@ -14,9 +14,16 @@ sources:
   - ../../sources/sites/hi3d-v1-0-open-source.md
   - ../../sources/repos/hi3d-v1-0.md
 summary: "Hi3D v1.0 是基于 Sparc3D 的高分辨率三维几何细化模型：以物体参考图和粗网格为条件逐级生成细节网格，适合视觉资产生产；推理代码和权重已公开，训练代码与评测工具未随仓库发布。"
+original:
+  - ../../sources/repos/hi3d-v1-0.md
+  - ../../sources/sites/hi3d-v1-0-open-source.md
 ---
 
 # Hi3D v1.0
+
+## 一句话定义
+
+Hi3D v1.0 是基于 Sparc3D 表示与稀疏自剪枝 VAE 的高分辨率三维几何细化模型：以物体参考图与粗网格为条件，最高在 1536³ 名义稀疏提取网格上逐级生成细腻表面几何（仓库公开推理代码，未公开训练与评测代码）。
 
 **Hi3D v1.0** 是基于 Sparc3D 架构的高分辨率 3D 几何细化模型：给定同一物体的参考图像和粗网格，模型逐级补充几何细节，输出更高分辨率的网格。核心仓库公开推理代码和权重；它不是单独从文本生成机器人结构或仿真配置的工具。
 
@@ -56,6 +63,25 @@ flowchart LR
   C --> D["自剪枝稀疏 VAE 解码"]
   D --> E["网格提取与重新体素化"]
   E --> F["高分辨率几何网格"]
+```
+
+## 源码运行时序图
+
+依据 `hi3d-official/Hi3Dv1.0` `demo/image_to_mesh.py` 与 `demo/coarse_stage.py`，展示可选粗网格生成阶段与 `Sparc3DPipeline` 多档位（512³ / 1024³ / 1536³）稀疏流细化推理链。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant CLI as "demo/image_to_mesh.py"
+  participant Coarse as "coarse_stage.py (Hunyuan3D-2 mini)"
+  participant Pipe as "Sparc3DPipeline (sparc3d)"
+  participant Out as "高精度细化三角网格"
+  CLI->>Coarse: load_coarse_generator() & generate_coarse_mesh(image)
+  Coarse-->>CLI: 输出初始粗网格 trimesh.Trimesh
+  CLI->>Pipe: Sparc3DPipeline.from_pretrained(model) 加载推理权重
+  CLI->>Pipe: 传入参考图、粗网格与目标 resolution (512/1024/1536)
+  Pipe->>Pipe: 按分辨率依次运行 transformer_512 / 1024 稀疏流与 VAE 重建
+  Pipe-->>Out: 导出精细化 3D 网格文件
 ```
 
 ## 工程实践

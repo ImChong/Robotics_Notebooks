@@ -12,10 +12,13 @@ related:
 sources:
   - ../../sources/sites/p5js.md
   - ../../sources/repos/p5js.md
+original: ../../sources/repos/p5js.md
 summary: "p5.js 是面向浏览器的开源 JavaScript 创意编程库，以简洁的绘图与事件接口构建交互视觉、声音和 WebGL 作品；在机器人项目中适合教学模拟、遥操作界面原型和实验数据可视化。"
 ---
 
 # p5.js
+
+## 一句话定义
 
 **p5.js** 是 Processing 生态中的浏览器端创意编程库，让 JavaScript 草图通过逐帧绘制、输入事件和图形 API 构成交互式网页作品。
 

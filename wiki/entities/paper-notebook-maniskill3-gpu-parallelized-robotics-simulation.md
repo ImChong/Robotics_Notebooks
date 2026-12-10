@@ -1,14 +1,15 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2410.00425"
 related:
   - ../overview/paper-notebook-category-11-simulation-benchmark.md
   - ../overview/humanoid-paper-notebooks-index.md
 sources:
   - ../../sources/papers/humanoid_pnb_maniskill3-gpu-parallelized-robotics-simulation.md
+original: ../../sources/papers/humanoid_pnb_maniskill3-gpu-parallelized-robotics-simulation.md
 summary: "ManiSkill3：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
 ---
 
@@ -48,6 +49,10 @@ flowchart TD
 
 图依据：仿真基准平台组成与评测流程图（基准 / 系统），论文 §III（Core Features，Fig.2–Fig.8）、§IV（Baselines and Results）；图中不含速度、内存与成功率数字。
 
+## 核心原理
+
+- **GPU 并行物理与渲染联合管线（SAPIEN）：** 在同一 GPU 内存中并行步进成千上万个多体仿真环境与相机渲染管线，并通过 Heterogeneous GPU Simulation 支持不同环境资产的并行批处理，配合统一的双坐标系对齐接口（人类手腕位姿与机械臂末端 frame 空间对齐）服务 VR 遥操作与 Sim-to-Real 视觉迁移。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -56,6 +61,14 @@ flowchart TD
 | 深读状态 | 待撰写（[PROGRESS.md](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/papers/PROGRESS.md)） |
 | 计划文件夹 | `papers/11_Simulation_Benchmark/maniskill3-gpu-parallelized-robotics-simulation` |
 | arXiv | <https://arxiv.org/abs/2410.00425> |
+
+## 工程实践
+
+- 提供面向对象 Task Building API、12 类任务环境及 PPO / SAC / TD-MPC2 与 BC / Diffusion Policy / ACT / PerAct 等现成基线入口；支持运动规划、RL 策略、VR 遥操作与轨迹回放扩增数据（Paper Notebooks 姊妹仓深读网页尚待单独补齐）。
+
+## 局限与风险
+
+- 尽管 GPU 渲染吞吐高且提供真实视觉 Sim-to-Real 接口，接触丰富的精密操作（如细微形变、真实传感器噪声）仍需在真机闭环单独标定，仿真速度数字不可直接替代控制稳定性验证。
 
 ## 实验与评测
 

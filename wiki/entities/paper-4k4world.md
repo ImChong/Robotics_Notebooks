@@ -74,6 +74,8 @@ flowchart LR
 
 已标定相机可直接使用 OpenCV camera-to-world 位姿；无标定输入默认先尝试 [COLMAP](https://colmap.github.io/)，在不能完整注册时走 DA3。按 [官方代码](https://github.com/weiyixue999/4K4World/tree/5ae653ca08d6b80abd1c52471e689e86fdcb83f0) 默认使用 three-base、0 次细化；比对论文时应显式记录参考视锥模式、细化次数、分辨率、预处理及是否包含导出视频。先用仿真或获授权的照片做最小测试。
 
+### 源码运行时序图
+
 ```mermaid
 sequenceDiagram
     participant C as infer.py

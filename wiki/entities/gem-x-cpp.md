@@ -2,7 +2,7 @@
 type: entity
 tags: [robot-perception, human-motion, pose-estimation, ggml, cpp, vulkan, nvidia, repo]
 status: complete
-updated: 2026-10-09
+updated: 2026-12-10
 code: https://github.com/localai-org/gem-x.cpp
 related:
   - ../methods/genmo.md
@@ -14,9 +14,14 @@ sources:
   - ../../sources/repos/localai-gem-x-cpp.md
 summary: "LocalAI 社区维护的 NVIDIA GEM-X C++23/GGML 移植与浏览器 demo：从实时摄像头或录制视频推理 SOMA-77 全身骨架，可在 CPU 或 Vulkan 后端运行；离线视频可导出骨架动画 GLB。"
 project_id: gem-x-cpp
+original: ../../sources/repos/localai-gem-x-cpp.md
 ---
 
 # gem-x.cpp（GEM-X 的 GGML/C++ 本地实现）
+
+## 一句话定义
+
+`gem-x.cpp` 是 LocalAI 社区维护的 NVIDIA GEM-X C++23 + GGML 本地推理移植与浏览器 demo：在 CPU 或 Vulkan 后端运行 GGUF 转换模型，从摄像头或视频流实时输出 77 关节 SOMA 骨架并支持导出 SMPL 姿态与动画 GLB。
 
 [LocalAI/gem-x.cpp](https://github.com/localai-org/gem-x.cpp) 将 NVIDIA Research 的 [GEM-X](https://github.com/NVlabs/GEM-X) 推理管线移植到 **C++23 + GGML**，提供本机浏览器 demo 和可集成的原生 API。它面向单目视频中的人体全身姿态估计：输入摄像头画面或录制视频，输出 77 关节 SOMA 骨架。它是独立社区实现，不是 NVIDIA 发布的 GEM-X 代码或新训练模型。
 
@@ -38,7 +43,7 @@ project_id: gem-x-cpp
 - **覆盖实时与离线两种交互**：实时模式把最新姿态叠加在相机画面或 3D 视图中；离线模式处理完整短片、检查重建结果并导出骨架动画。
 - **输出可供下游消费**：原生接口可读写带时间戳的 SOMA 或 SMPL pose 流，便于动作工具接入；但这是姿态输出接口，不代表已集成具体人形机器人控制器。
 
-## 流程总览
+## 核心原理：流程总览
 
 ```mermaid
 flowchart TB
@@ -63,6 +68,28 @@ flowchart TB
 | 离线上下文 | SAM 3D Body pose feature + 完整视频片段 | 接触修正、grounding、IK；浏览器当前限制为最多 120 个采样帧 |
 
 检测间隔大于 1 时，系统会复用上次人体 crop，ViTPose 和 GEM-X 仍对每个处理帧运行。因此人物大幅移动时应选每帧检测；较大的间隔是以减少检测工作量换取 crop 更新频率。
+
+## 源码运行时序图
+
+依据 `localai-org/gem-x.cpp` `examples/live_stream.cpp` 与 `CMakeLists.txt` 中的原生流式 C API（`gemx_live_create` / `gemx_live_submit` / `gemx_live_result_copy` / `gemx_soma_to_smpl`），展示实时 RGB 帧到 SOMA-77 与 SMPL 骨架的调用链。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Client as "原生调用端 (examples/live_stream.cpp)"
+  participant Live as "gemx_live (src/live.cpp & src/inference.cpp)"
+  participant DetPose as "YOLOX + ViTPose (GGML/Vulkan or CPU)"
+  participant Adapt as "gemx_soma_to_smpl (src/smpl.cpp)"
+  Client->>Live: gemx_live_create(GEM/ViTPose/YOLOX gguf, device)
+  Live-->>Client: gemx_live_definition() 返回骨架拓扑定义
+  loop 逐帧提交 RGB 图像
+    Client->>Live: gemx_live_submit(rgb, w, h, sequence, timestamp)
+    Live->>DetPose: 2D 检测、ViTPose 热图与 GEM-X 时序窗口回归
+    DetPose-->>Live: 产生 GEMX_LIVE_POSE 结果帧
+    Client->>Live: gemx_live_result_copy() 提取 soma[231] 与 root[3]
+    Client->>Adapt: gemx_soma_to_smpl() 转换为 smpl[72] 与 anchor
+  end
+```
 
 ## 工程实践
 

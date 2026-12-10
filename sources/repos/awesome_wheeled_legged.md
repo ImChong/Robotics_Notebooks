@@ -12,6 +12,8 @@
 - **核查：** 仓库可达（`git ls-remote`，浅克隆读 README，不运行代码）
 - **文章星标（文章表述）：** 29
 - **沉淀到 wiki：** [`wiki/entities/awesome-wheeled-legged.md`](../../wiki/entities/awesome-wheeled-legged.md)
+- **核对范围：** 核查 `XinLang2019/awesome-wheeled-legged` `README.md` 与目录树（28 个 Markdown/PDF/PPT 资源文件，无执行代码）。
+- **通读：** 已完成
 
 ## README 摘录（入库日人工阅读）
 

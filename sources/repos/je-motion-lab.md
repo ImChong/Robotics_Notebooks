@@ -10,6 +10,8 @@
 - **入库日期：** 2026-10-29
 - **源码状态：** 仓库公开提供应用源码；匿名统计使用的 Cloudflare Worker 与数据库在仓库外管理。
 - **沉淀到 wiki：** [JE Motion Lab](../../wiki/entities/je-motion-lab.md)
+- **核对范围：** 核查 `JEBbecke/mocap-web-viewer` `README.md`、`package.json` 与 `scripts/reference-export.py`。
+- **通读：** 已完成
 
 ## 入口与结构
 

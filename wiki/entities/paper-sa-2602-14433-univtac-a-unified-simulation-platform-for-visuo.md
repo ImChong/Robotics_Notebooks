@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/sun_awesome_touch_2602_14433_univtac-a-unified-simulation-platform-fo.md
   - ../../sources/papers/sun_awesome_touch_catalog.md
   - ../../sources/repos/awesome-touch.md
+original: ../../sources/papers/sun_awesome_touch_2602_14433_univtac-a-unified-simulation-platform-fo.md
 ---
 
 # UniVTAC
@@ -107,10 +108,18 @@ Unified simulation platform with eight representative visuo-tactile manipulation
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 工程实践
+
+- 依据 [arXiv:2602.10093](https://arxiv.org/abs/2602.10093) 核对的方法与实验设置进行设计对比；复现前需重点核实输入观测分辨率、控制频率、训练数据配比与真机硬件接口约束。
+
+## 源码运行时序图
+
+**不适用**（经核对 arXiv:2602.10093 PDF 全文与相关归档，截至目前论文未发布可运行的官方开源代码/训练推理脚本或仓库仅含占位 README；工程复现需依据论文方法节自建或等待官方发布）。
 
 ## 关联页面
 

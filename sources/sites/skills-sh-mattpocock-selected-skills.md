@@ -4,6 +4,8 @@
 - **主仓：** https://github.com/mattpocock/skills（**已开源**）
 - **入库日期：** 2026-09-30
 - **开源状态：** **已开源** — 各 skills.sh 页均指向同一 GitHub 仓；无单独闭源二进制
+- **核对范围：** 对照 `mattpocock/skills` `skills/productivity/handoff/SKILL.md` 完成核对。
+- **通读：** 已完成
 
 ## 本批入库技能页
 

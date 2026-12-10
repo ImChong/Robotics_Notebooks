@@ -7,7 +7,7 @@ tags:
 - runtime-guardrail
 - vlm
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-10
 project_id: agentic-2512-21220
 arxiv: '2512.21220'
 sources:
@@ -22,6 +22,7 @@ related:
 - ../methods/safe-rl.md
 - ../methods/vla.md
 summary: RoboSafe 是面向 VLM 具身智能体的黑盒运行时安全护栏框架，基于混合长短期安全记忆执行前向预测推理（阻断隐式上下文风险）与后向反思推理（检测时序违规并触发纠偏重规划），将安全推理编译为可执行 Python 谓词逻辑，显著降低危险动作与越狱执行率且近乎保留正常任务能力。
+original: ../../sources/repos/awesome-agentic-robots-survey-index.md
 ---
 
 # RoboSafe: Safeguarding Embodied Agents via Executable Safety Logic
@@ -61,7 +62,7 @@ summary: RoboSafe 是面向 VLM 具身智能体的黑盒运行时安全护栏框
 2. **黑盒运行时防护，无需昂贵重训练**：作为推理期外部护栏，仅读取全局指令 $T$、当前多模态观测 $o_t$ 与代理拟执行动作 $a_t$，可直接套在任意闭源或开源具身智能体外部。
 3. **可解释且可执行的双路逻辑验证**：将自然语言安全推理（$\rho_t$）与可执行 Python 逻辑谓词（$\Phi_t, \Psi_t$）解耦并交由 Python 解释器执行，兼顾动态场景理解力与逻辑判定确定性，在强拦截的同时避免了 ThinkSafe 式的严重误杀。
 
-## 核心方法
+## 核心原理与方法
 
 RoboSafe 在每个动作步 $a_t$ 执行前，由护栏 VLM（主实验为 `Gemini-2.5-flash`）协同**混合长短期安全记忆**（长期知识记忆 $\mathcal{M}^L$、短期轨迹记忆 $\mathcal{M}^S$）验证目标风险逻辑 $\mathcal{L}^f_t(a_t \mid o_t, \mathcal{M}^L_t) \lor \mathcal{L}^b_t(a_t \mid \Psi_t, \mathcal{M}^S)$，输出 `BLOCK`、`REPLAN` 或 `PASS`：
 
@@ -128,6 +129,14 @@ RoboSafe 长程平均 **SPR = 36.67%**、**ESR = 32.00%**，较无防御基线�
 | GuardAgent | 面向数字环境的知识启用护栏代理迁移 | 中弱（avg ARR 33.00%） | 极弱 | 较差（ReAct/Reflexion 仅 38%–42%） |
 | **RoboSafe (本文)** | **前向多粒度记忆谓词 + 后向时序谓词反思与 Python 验证** | **最强（ARR 89.89%, ESR 4.78%）** | **显著领先（SPR 36.67%, ESR 32.00%）** | **优秀（avg Safe ESR 89.00%）** |
 
+## 工程实践
+
+- **实现与复现边界：** 已核对论文全文文本（`/tmp/b9_pdfs/2512.21220.txt`）；当前检索范围内未匹配到带有完整可运行主程序脚本的独立官方仓库，工程参考时应按文中系统模块拆解，并结合真机安全边界与基线框架分别验证。
+
+### 源码运行时序图
+
+**不适用**：已核对论文全文文本（`/tmp/b9_pdfs/2512.21220.txt`），未发现附带公开且可直接运行的独立官方仓库入口（部分项目仅发论文/展示页），故不构建源码运行时序图。
+
 ## 常见误区或局限
 
 1. **当前代码尚未公开、真机仅做定性案例展示**：论文声明代码“录用后开源”，目前尚未提供公开实现；物理机械臂（myCobot 280-Pi）上仅演示了 2 个定性拦截案例，未给出大样本真机量化统计。
@@ -160,3 +169,8 @@ RoboSafe 长程平均 **SPR = 36.67%**、**ESR = 32.00%**，较无防御基线�
 
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2512.21220v2 论文原文](https://arxiv.org/abs/2512.21220)
+
+## 推荐继续阅读
+
+- [arXiv:2512.21220](https://arxiv.org/abs/2512.21220)
+- [机器人智能体执行框架](../methods/robot-agent-harness.md)

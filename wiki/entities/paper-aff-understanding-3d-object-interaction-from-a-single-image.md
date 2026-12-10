@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 project_id: aff-understanding-3d-object-interaction-from-a-single-image
 doi: "10.1109/ICCV51070.2023.01988"
 venue: "ICCV 2023"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_understanding-3d-object-interaction-from-a-single-image.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_understanding-3d-object-interaction-from-a-single-image.md
 ---
 
 # Understanding 3D Object Interaction from a Single Image
@@ -123,6 +124,14 @@ flowchart LR
 2. **混合真实/渲染数据破除域差距**：即便不微调，3DOI 训练的模型在 WHIRL 机器人首帧上仍保持 70.2 Mask mIoU 与 80.0% 关节分类准确率。
 3. **Transformer 掩码解码是稠密预测关键**：与同数据训练的 COHESIV 相比，密集定位（Mask mIoU +31.5/+41.9）和 affordance SIM（0.015 → 0.148）拉开代差。
 4. **Affordance 绝对 SIM 仍有提升空间**：由于可形变物体交互点存在多解而真值仅标单关键点，SIM 仅达 0.167 / 0.148。
+
+## 工程实践
+
+- **复现定位：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-understanding-3d-object-interaction-from-a-single-image.txt`）；当前条目的原始论文/目录档案未附带可直接运行且经验证的独立官方代码仓库（或仓库尚未开源），实际工程集成建议结合原文架构图自建模块并用本库相关可运行基线交叉对比。
+
+### 源码运行时序图
+
+**不适用**：已核对全文文本（`/tmp/b9_pdfs/paper-aff-understanding-3d-object-interaction-from-a-single-image.txt`），原文与 `awesome-affordance-learning` 索引页未提供可独立下载运行并对齐的开源入口仓库（或作者尚未释出可运行源码），故不生成源码运行时序图。
 
 ## 常见误区或局限
 

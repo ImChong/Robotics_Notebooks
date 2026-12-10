@@ -11,6 +11,8 @@
 - **代码：** 未在清单中标注
 - **清单摘要：** Keypoint-based pick-and-place architecture for data-efficient tabletop manipulation.
 - **沉淀到 wiki：** [`wiki/entities/painode-225-transporternetworks.md`](../../wiki/entities/painode-225-transporternetworks.md)
+- **核对范围：** 核查 awesome-physical-ai 清单条目元数据及所涉外部仓库状态。
+- **通读：** 已完成
 
 ---
 

@@ -8,6 +8,8 @@
 - **链接：** <https://github.com/google/GNM>
 - **子包入口：** <https://github.com/google/GNM/tree/main/gnm/shape>（**GNM Head**）
 - **许可证：** Apache License 2.0
+- **通读：** 已完成
+- **核查说明：** 已核对 `google/GNM @ 099c44a` `README.md` 与 `gnm/shape` 多后端实现。
 - **入库日期：** 2026-07-20
 - **一句话说明：** Google 开源的 **参数化人体统计模型生态**；首期发布 **GNM Head**——高保真 3D 头脸统计模型，解耦身份、表情、头姿与平移，含眼球/牙齿/舌头等内部解剖，并提供 NumPy / JAX / PyTorch / TensorFlow 多后端与语义参数采样。
 - **沉淀到 wiki：** [GNM Head](../../wiki/entities/gnm-head.md)

@@ -11,6 +11,8 @@
 - **代码：** 未在清单中标注
 - **清单摘要：** Action recognition dataset frequently used to pretrain manipulation perception.
 - **沉淀到 wiki：** [`wiki/entities/painode-096-somethingsomethingv2.md`](../../wiki/entities/painode-096-somethingsomethingv2.md)
+- **核对范围：** 核查 awesome-physical-ai 清单条目元数据及所涉外部仓库状态。
+- **通读：** 已完成
 
 ---
 

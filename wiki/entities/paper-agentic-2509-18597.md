@@ -7,7 +7,7 @@ tags:
 - lifelong-learning
 - manipulation
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-10
 project_id: agentic-2509-18597
 arxiv: '2509.18597'
 project_page: https://github.com/Ghiara/LYRA
@@ -25,6 +25,7 @@ related:
 - ./paper-pi0.md
 - ./paper-openvla.md
 summary: LYRA 提出人类引导的终身技能代码生成框架，将人类交互纠错沉淀为可参数化复用的 Python 技能函数，结合双向量数据库（ChromaDB）RAG 检索与用户提示（hints），在超 20 个原语的“搭房子”及跨本体真机长程任务上显著超越闭环 LLM 代码基线与 VLA 模型。
+original: ../../sources/repos/awesome-agentic-robots-survey-index.md
 ---
 
 # Robotic Ultra-Long-Horizon Manipulation Skills via Human-guided Lifelong Code Generation
@@ -65,7 +66,7 @@ LYRA 是一个人类引导的机器人终身技能学习与代码生成框架，
 2. **用“参数化技能函数”固化人类偏好**：将人类多轮纠正（如角对角堆叠、固定间距排列、45° 旋转对齐）封装为带参数的 Python 技能函数 $z \in Z$，把几小时的模型微调周期压缩到秒级仿真/真机交互验证。
 3. **补足端到端 VLA 的超长程空白**：对比实验表明，OpenVLA 与 $\pi_0$ 在 LIBERO-long 仅达 0.65 / 0.60，而在“搭积木房子”“搭 Jenga 塔”“4×4×3 金字塔”等需 20+ 原语组合的超高复杂度任务上成功率均为 **0.00**；LYRA 则可稳定完成此类任务。
 
-## 核心方法
+## 核心原理与方法
 
 LYRA 将技能定义为可执行的参数化函数 $b = \text{Exec}(z, s)$（区别于单次扁平任务代码 $c$），构建了一个可回溯的三阶段终身学习流水线：
 
@@ -142,6 +143,14 @@ flowchart TD
 | 校验可靠性 | 无闭环 | LLM 易将歪斜/未完成状态误标为成功 | 依赖外部或 LLM 校验 | **人在回路（HITL）实时对齐空间与审美偏好** |
 | 超长程组合能力 | 仅限提示内任务（SR 0.45） | 易在底层抓取失败或长程卡死 | 受限于固定上下文窗口 | **支持 20+ 原语级联（搭房子 SR 0.80 / 真机 0.70）** |
 
+## 工程实践
+
+- **实现与复现边界：** 已核对论文全文文本（`/tmp/b9_pdfs/2509.18597.txt`）；当前检索范围内未匹配到带有完整可运行主程序脚本的独立官方仓库，工程参考时应按文中系统模块拆解，并结合真机安全边界与基线框架分别验证。
+
+### 源码运行时序图
+
+**不适用**：已核对论文全文文本（`/tmp/b9_pdfs/2509.18597.txt`），未发现附带公开且可直接运行的独立官方仓库入口（部分项目仅发论文/展示页），故不构建源码运行时序图。
+
 ## 常见误区或局限
 
 1. **并非全自动自进化系统**：LYRA 明确依赖人类在关键节点提供课程设计、偏好评判与 `hints` 引导；作者在结论与实验对比中论证“在长程与偏好敏感任务上，人在回路比纯 LLM 裁判更可靠”，因此它定位为高效人机共学而非无人监督系统。
@@ -178,3 +187,8 @@ flowchart TD
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2509.18597v3 论文页面](https://arxiv.org/abs/2509.18597)（[PDF 原文](https://arxiv.org/pdf/2509.18597)）
 - [官方代码仓库：Ghiara/LYRA](https://github.com/Ghiara/LYRA)
+
+## 推荐继续阅读
+
+- [arXiv:2509.18597](https://arxiv.org/abs/2509.18597)
+- [机器人智能体执行框架](../methods/robot-agent-harness.md)

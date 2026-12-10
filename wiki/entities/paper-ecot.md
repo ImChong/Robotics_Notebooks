@@ -25,6 +25,7 @@ sources:
   - ../../sources/papers/ecot_arxiv_2407_08693.md
   - ../../sources/repos/embodied-cot.md
   - ../../sources/sites/embodied-cot.md
+original: ../../sources/papers/ecot_arxiv_2407_08693.md
 summary: "ECoT（CoRL 2024，arXiv:2407.08693）：奠基具身思维链——VLA 在动作前自回归生成 plan/subtask/运动与 bbox 等接地推理；Bridge V2 合成标注；OpenVLA 绝对成功率 +28%；官方代码与 HF 权重已开源。"
 ---
 

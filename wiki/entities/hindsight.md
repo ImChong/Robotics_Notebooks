@@ -7,7 +7,7 @@ tags:
   - open-source
   - mcp
 status: complete
-updated: 2026-10-03
+updated: 2026-12-10
 related:
   - ./ecc.md
   - ./hermes-agent.md
@@ -19,6 +19,9 @@ sources:
   - ../../sources/repos/hindsight.md
   - ../../sources/sites/hindsight-vectorize.md
 summary: "Hindsight（vectorize-io/hindsight）是 MIT 开源的 Agent 记忆系统：强调 learn 而非只 remember，提供 retain/recall/reflect、memory banks 与 LongMemEval 基准叙事；Docker 自托管、LLM wrapper 与 MCP，2026-10 Trendshift 约 +20.6k/月。"
+original:
+  - ../../sources/repos/hindsight.md
+  - ../../sources/sites/hindsight-vectorize.md
 ---
 
 # Hindsight
@@ -38,7 +41,7 @@ summary: "Hindsight（vectorize-io/hindsight）是 MIT 开源的 Agent 记忆系
 | API | Application Programming Interface | 自托管默认 8888；UI 9999 |
 | LLM | Large Language Model | wrapper 可两行接入现有 Agent |
 
-## 流程总览
+## 核心原理与流程总览
 
 以下按本页已归纳的机制与资料绘制，表示模块或阅读路径关系。
 
@@ -83,6 +86,32 @@ flowchart TD
 | **retain** | 写入新经验/事实到 memory bank |
 | **recall** | 按任务检索相关记忆 |
 | **reflect** | 对记忆做归纳/更新 mental model |
+
+## 源码运行时序图
+
+依据 `vectorize-io/hindsight` `hindsight-all-npm/src/index.ts` 与 `hindsight-all-npm/src/server.ts`（`HindsightServer`），展示嵌入式守护进程配置、启动健康检查及客户端调用 `retain/recall/reflect` 的流程。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Host as "Node / Agent 宿主"
+  participant Srv as "HindsightServer (hindsight-all-npm/src/server.ts)"
+  participant Embed as "hindsight-embed (uvx / daemon)"
+  participant Client as "hindsight-client (HTTP :8888)"
+  Host->>Srv: new HindsightServer(opts).start()
+  Srv->>Embed: 执行 profile create <name> --merge --port <port>
+  Srv->>Embed: 执行 daemon --profile <name> start
+  loop 轮询 /health 至 readyTimeoutMs (默认30s)
+    Srv->>Embed: GET http://host:port/health -> 200 OK
+  end
+  Host->>Client: 调用 retain / recall / reflect 读写记忆库
+  Host->>Srv: 结束时调用 stop() 停止守护进程
+```
+
+## 工程实践
+
+- **本地无云自托管：** 可直接使用 Docker `ghcr.io/vectorize-io/hindsight:latest`（API `:8888` / UI `:9999`）或 Python/NPM 嵌入式包装器在本地运行；与业务代码解耦，客户端通过 `getBaseUrl()` 访问。
+- **权限与配置边界：** 生产集成时建议显式固定 `profile` 名称与环境变量传入，避免多 Agent 并发写同一本地存储目录引发锁竞争。
 
 ## 局限
 

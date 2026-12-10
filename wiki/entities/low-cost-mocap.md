@@ -14,9 +14,12 @@ related:
 sources:
   - ../../sources/sites/joshuabird-low-cost-mocap.md
   - ../../sources/repos/low-cost-mocap.md
+original: ../../sources/repos/low-cost-mocap.md
 ---
 
 # Low Cost Mocap
+
+## 一句话定义
 
 **Low Cost Mocap** 是 Joshua Bird 开源的室内光学动捕系统：多台改装 PS3 Eye 相机跟踪无人机上的红外 LED，通过多视角几何获得房间坐标中的目标位置，并经 ESP32 链路用于自主飞行。
 

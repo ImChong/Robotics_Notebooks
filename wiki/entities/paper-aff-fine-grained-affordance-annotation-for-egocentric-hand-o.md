@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-10
 project_id: aff-fine-grained-affordance-annotation-for-egocentric-hand-o
 url: "https://openaccess.thecvf.com/content/WACV2023/html/Yu_Fine-Grained_Affordance_Annotation_for_Egocentric_Hand-Object_Interaction_Videos_WACV_2023_paper.html"
 venue: "WACV 2023"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_fine-grained-affordance-annotation-for-egocentric-hand-o.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_fine-grained-affordance-annotation-for-egocentric-hand-o.md
 ---
 
 # Fine-Grained Affordance Annotation for Egocentric Hand-Object Interaction Videos
@@ -109,7 +110,15 @@ flowchart LR
 - 工程上，将抓握类型显式纳入标注能避免 `take`、`open` 等笼统动词在下游机器人抓握规划中混淆不同交互部位。
 - 原文声明标注发布于 <https://github.com/zch-yu/epic-affordance-annotation>，本页未打开仓库核验文件结构与授权协议，使用前请自行确认。
 
-## 常见误区
+## 工程实践
+
+- **复现定位：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-fine-grained-affordance-annotation-for-egocentric-hand-o.txt`）；当前条目的原始论文/目录档案未附带可直接运行且经验证的独立官方代码仓库（或仓库尚未开源），实际工程集成建议结合原文架构图自建模块并用本库相关可运行基线交叉对比。
+
+### 源码运行时序图
+
+**不适用**：已核对全文文本（`/tmp/b9_pdfs/paper-aff-fine-grained-affordance-annotation-for-egocentric-hand-o.txt`），原文与 `awesome-affordance-learning` 索引页未提供可独立下载运行并对齐的开源入口仓库（或作者尚未释出可运行源码），故不生成源码运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把分类标签当作论文结论；标签来自清单维护者的归类。
 2. 不要把本页当作方法证明；它只是清单入口。

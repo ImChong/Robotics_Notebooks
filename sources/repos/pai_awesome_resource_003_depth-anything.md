@@ -11,6 +11,8 @@
 - **代码：** <https://github.com/liheyoung/depth-anything>
 - **清单摘要：** Foundation model for depth estimation.
 - **沉淀到 wiki：** [`wiki/entities/painode-003-depthanything.md`](../../wiki/entities/painode-003-depthanything.md)
+- **核对范围：** 核查 awesome-physical-ai 清单条目元数据及所涉外部仓库状态。
+- **通读：** 已完成
 
 ---
 

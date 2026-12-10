@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 project_id: aff-building-affordance-relations-for-robotic-agents-a-revie
 doi: "10.24963/ijcai.2021/590"
 venue: "IJCAI 2021"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_building-affordance-relations-for-robotic-agents-a-revie.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_building-affordance-relations-for-robotic-agents-a-revie.md
 ---
 
 # Building Affordance Relations for Robotic Agents - A Review
@@ -93,6 +94,14 @@ flowchart TD
 
 - **对比早先形式化与分类综述（Chemero & Turvey 2007、Şahin et al. 2007、Min et al. 2016、Zech et al. 2017）**：早期综述聚焦心理学映射或计算模型分类学；本文首次将“设计选择组合 × 关系构建时机（先验 vs 在线）”直接与机器人对未知场景的泛化能力挂钩。
 - **对比同期站内新综述**：如面向 VLM/VLA 的最新综述（见 [Affordance 学习综述](../entities/paper-affordance-learning-embodied-ai-survey.md)）聚焦大模型驱动的感知–推理–动作三分法，本文则奠定了经典机器人认知与符号/概率关系建模脉络。同分组对照见 [技术地图](../overview/affordance-awesome-technology-map.md)。
+
+## 工程实践
+
+- **复现定位：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-building-affordance-relations-for-robotic-agents-a-revie.txt`）；当前条目的原始论文/目录档案未附带可直接运行且经验证的独立官方代码仓库（或仓库尚未开源），实际工程集成建议结合原文架构图自建模块并用本库相关可运行基线交叉对比。
+
+### 源码运行时序图
+
+**不适用**：已核对全文文本（`/tmp/b9_pdfs/paper-aff-building-affordance-relations-for-robotic-agents-a-revie.txt`），原文与 `awesome-affordance-learning` 索引页未提供可独立下载运行并对齐的开源入口仓库（或作者尚未释出可运行源码），故不生成源码运行时序图。
 
 ## 常见误区或局限
 

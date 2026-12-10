@@ -6,6 +6,8 @@
 - **入库日期：** 2026-10-01
 - **代码：** <https://github.com/bilawalsidhu/gods-eye-view>（归档 [`sources/repos/gods-eye-view.md`](../repos/gods-eye-view.md)）
 - **开源状态：** **已开源** — 站点为项目展示与体验入口，源码在 GitHub
+- **核对范围：** 对照 `maptheworld.ai` 与 `gods-eye-view` 官方仓库核对完成。
+- **通读：** 已完成
 
 ## 一句话摘要
 

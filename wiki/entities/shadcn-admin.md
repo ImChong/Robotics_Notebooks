@@ -4,13 +4,14 @@ project_id: shadcn-admin
 code: https://github.com/satnaing/shadcn-admin
 tags: [frontend, dashboard, open-source, developer-tools]
 status: complete
-updated: 2026-11-01
+updated: 2026-12-10
 related:
   - ./impeccable.md
   - ./anthropic-frontend-design-skill.md
 sources:
   - ../../sources/repos/shadcn-admin.md
 summary: "shadcn-admin 是基于 Shadcn UI 与 Vite 的开源管理后台界面集合，提供可复用页面和组件。"
+original: ../../sources/repos/shadcn-admin.md
 ---
 
 # shadcn-admin
@@ -32,7 +33,7 @@ summary: "shadcn-admin 是基于 Shadcn UI 与 Vite 的开源管理后台界面�
 
 制作机器人实验管理、设备台账或内部运营页面时，可参考现成的导航、表格和页面布局，减少重复搭建界面的工作；这些机器人场景是使用建议，不是上游声明的专用功能。
 
-## 核心结构
+## 核心原理：核心结构
 
 | 部分 | 内容 |
 |------|------|
@@ -59,6 +60,23 @@ flowchart TD
 2. 选择需要的布局、导航和表格，根据设备状态或实验数据调整页面，再接入自己的业务接口。
 3. 更新上游已定制的 Shadcn 组件时检查差异；README 提醒部分组件的 RTL 或其他修改可能需要手动合并。
 4. 按实际业务验证权限、数据处理、响应式与无障碍表现。
+
+## 源码运行时序图
+
+依据 `satnaing/shadcn-admin` `package.json` 与 `src/main.tsx`，展示 Vite 前端构建后的应用上下文嵌套与 TanStack Router 启动流程。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Browser as "浏览器 DOM (#root)"
+  participant Main as "src/main.tsx"
+  participant Providers as "QueryClient / Theme / Font / DirectionProvider"
+  participant Router as "RouterProvider (routeTree.gen)"
+  Browser->>Main: Vite 加载模块入口
+  Main->>Providers: 构建 QueryClient (10s staleTime & Axios 错误拦截)
+  Providers->>Router: createRouter({ routeTree, context: { queryClient } })
+  Router-->>Browser: 渲染侧边栏布局、RTL 支持组件与对应业务页面
+```
 
 ## 局限与风险
 

@@ -3,7 +3,7 @@
 type: entity
 tags: [repo, firmware, fpv, dji, digital-fpv, multirotor, uav, open-source, video-link, linux-foundation]
 status: complete
-updated: 2026-06-18
+updated: 2026-12-10
 related:
   - ../overview/multirotor-simulation-planning-control-stack.md
   - ./betaflight.md
@@ -12,9 +12,16 @@ sources:
   - ../../sources/repos/wtfos.md
   - ../../sources/sites/fpv-wtf.md
 summary: "wtfOS 是 DJI FPV 眼镜与 Air Unit 的社区固件改造框架：margerine root 之上提供防砖分区备份、opkg 包管理、dinit 服务与 modloader，经 fpv.wtf 配置器安装 MSP OSD 等扩展——属数字图传/显示端，非飞控或 MAVLink 栈。"
+original:
+  - ../../sources/repos/wtfos.md
+  - ../../sources/sites/fpv-wtf.md
 ---
 
 # wtfOS
+
+## 一句话定义
+
+wtfOS 是构建在 margerine root 之上的 DJI 数字 FPV 眼镜与图传社区固件改造框架，通过备份分区挂载、Entware/opkg 包管理、dinit 服务与 modloader 加载 MSP OSD 等扩展，属图传与显示端而非飞控栈。
 
 **wtfOS**（[fpv-wtf/wtfos](https://github.com/fpv-wtf/wtfos)）是在 [margerine](https://github.com/fpv-wtf/margerine) root 之上、面向 **DJI 数字 FPV 眼镜与 Air Unit** 的 **社区固件改造框架**；通过 [fpv.wtf](https://fpv.wtf/) 配置器管理 root、安装与 **opkg 社区包**。与 [Betaflight](./betaflight.md)（飞控姿态环）和 [PX4](./px4-autopilot.md)（自主导航）处于 **不同层级**——负责 **HD 图传与 OSD 显示端**，不负责电机混控或 Offboard 任务。
 
@@ -36,7 +43,7 @@ summary: "wtfOS 是 DJI FPV 眼镜与 Air Unit 的社区固件改造框架：mar
 - **防砖与可回退**：`wtfos-system` 在启动时用 **系统分区副本** 覆盖挂载，绑定向键开机可跳过修改回到可 ADB 状态；卸载流程可恢复纯 root 或移除 ADB（V1 设备）。
 - 在多旋翼栈中区分 **飞控（Betaflight/PX4）** 与 **图传/眼镜（wtfOS）**，避免把图传改造当成飞控替代方案（见 [多旋翼栈总览](../overview/multirotor-simulation-planning-control-stack.md)）。
 
-## 核心结构/机制
+## 核心原理与工程实践
 
 | 组件 | 说明 |
 |------|------|
@@ -64,6 +71,24 @@ flowchart LR
   WTF --> PKG
   PKG -.->|OSD 叠加等| AU
   PKG -.->|OSD 叠加等| GOG
+```
+
+## 源码运行时序图
+
+依据 `fpv-wtf/wtfos` `setup/bootstrap-wtfos.sh` 与 `wtfos-system/control/postinst`，展示在已 root 设备上挂载系统分区副本、安装 opkg 包源及注入启动钩子的运行时序。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Cfg as "fpv.wtf Configurator / ADB"
+  participant Boot as "bootstrap-wtfos.sh"
+  participant Post as "wtfos-system/postinst"
+  participant Dev as "DJI 设备 (/system & /blackbox/wtfos)"
+  Cfg->>Boot: 在 margerine root 代理下复制 busybox 到 /opt/bin
+  Boot->>Boot: 写入 http://repo.fpv.wtf/pigeon 到 opkg.conf 并安装 wtfos
+  Boot->>Post: 执行 devmem 关闭 SELinux 并校验槽位脚本
+  Post->>Dev: 向目标启动脚本注入 startup-tpl.sh，挂载系统副本以防砖
+  Note over Dev: 开机按住对频键听 3 短蜂鸣可跳过挂载回退原分区
 ```
 
 ## 常见误区或局限

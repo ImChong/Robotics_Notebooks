@@ -11,6 +11,8 @@
 - **论文：** <https://openaccess.thecvf.com/content/ICCV2023/html/Mur-Labadia_Multi-label_Affordance_Mapping_from_Egocentric_Vision_ICCV_2023_paper.html>
 - **代码：** 清单未标注（需到论文 / 项目页核实）
 - **沉淀到 wiki：** [`wiki/entities/paper-aff-multi-label-affordance-mapping-from-egocentric-vision.md`](../../wiki/entities/paper-aff-multi-label-affordance-mapping-from-egocentric-vision.md)
+- **核对范围：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-multi-label-affordance-mapping-from-egocentric-vision.txt`），并核查关联代码公开边界。
+- **通读：** 已完成
 
 ---
 

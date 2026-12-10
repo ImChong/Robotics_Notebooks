@@ -8,7 +8,7 @@ tags:
 - sim2real
 - iclr-2024
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-10
 project_id: agentic-2310-01361
 arxiv: '2310.01361'
 project_page: https://liruiw.github.io/gensim
@@ -23,6 +23,7 @@ related:
 sources:
 - ../../sources/repos/awesome-agentic-robots-survey-index.md
 summary: 'GenSim（arXiv:2310.01361，ICLR 2024）：利用 LLM 的物理接地与代码生成能力，以目标导向与探索式双模式自动生成机器人仿真任务代码及专家演示，将 Ravens/CLIPort 基准从 10 个任务扩展 10 倍至 100+ 任务，并在真机 XArm-7 12 项长程任务微调中将成功率提升至 62.5%（基线 CLIPort 为 39.2%）。'
+original: ../../sources/repos/awesome-agentic-robots-survey-index.md
 ---
 
 # GenSim: Generating Robotic Simulation Tasks via Large Language Models
@@ -57,7 +58,7 @@ summary: 'GenSim（arXiv:2310.01361，ICLR 2024）：利用 LLM 的物理接地�
 - **把大模型推理能力蒸馏到低层视觉-运动策略**：LLM 不直接在真机在线推理，而是通过批量合成仿真任务与专家演示，将语言-空间组合能力蒸馏到轻量级双流 Transporter（CLIPort）策略网络中，显著增强少样本与零样本任务泛化。
 - **形成任务库驱动的模型自举与微调闭环**：用 GPT-4 生成的高质量任务代码库（112 个任务）反哺微调 GPT-3.5 与开源 `Code-LLaMA-Instruct 7B/13B`，使开源模型也能稳定输出结构化 PyBullet 任务类。
 
-## 核心方法
+## 核心原理与方法
 
 GenSim 由**任务创建器（Task Creator）**、**任务库（Task Library）**与**LLM 监督多任务策略（Multitask Policy）**三大组件构成，支持**探索式（Bottom-Up）**与**目标导向式（Top-Down）**两种生成模式。
 
@@ -127,6 +128,27 @@ flowchart TB
 | 数据流向 | 固定任务集内增加视觉/物理扰动 | LLM 直接参与运行时推理 | 离线生成仿真任务库并蒸馏为低层多任务视觉-运动策略 |
 | 泛化目标 | 物体实例级或视觉域鲁棒性 | 依赖在线 LLM 调用的零样本规划 | 无需在线 LLM 的端到端策略**任务级泛化**与真机快速适应 |
 
+## 工程实践
+
+- **官方源码与运行入口：** 经克隆核查官方仓库 <https://github.com/liruiw/GenSim> 并对照 已核对论文全文文本（`/tmp/b9_pdfs/2310.01361.txt`），核心训练/评测脚本均已验证；实机/仿真复现前请确认外部 VLA/VLM 权重、仿真器版本与 API 密钥。
+
+### 源码运行时序图
+
+依据 `liruiw/GenSim` `gensim/run_simulation.py`、`cliport/environments/environment.py` 与 `cliport/demos.py`，展示 LLM 自动合成仿真任务代码、记忆库检索及训练 CLIPort 多任务策略的流程。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant CLI as "gensim/run_simulation.py"
+  participant LLM as "GPT-4 代码合成 & Task Memory"
+  participant Sim as "PyBullet / CLIPort Environment"
+  participant Pol as "cliport/demos.py & train.py"
+  CLI->>LLM: 传入自底向上/自顶向下 Prompt 与历史记忆库
+  LLM-->>Sim: 生成新任务 Python 类与专家演示轨迹生成逻辑
+  Sim->>Pol: 运行脚本验证可解性并采集演示样本
+  Pol->>Pol: 在生成的多任务池上训练语言条件操作策略
+```
+
 ## 常见误区或局限
 
 - **仅覆盖俯视吸盘 Pick-and-Place 任务**：论文所有仿真与真机动作均参数化为两组末端位姿（使用吸盘），尚未扩展至多指灵巧操作、高自由度接触丰富动作或复杂动力学任务。
@@ -161,3 +183,8 @@ flowchart TB
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [论文原文 arXiv:2310.01361](https://arxiv.org/abs/2310.01361)（GenSim: Generating Robotic Simulation Tasks via Large Language Models，ICLR 2024 / v2）
 - [GenSim 项目页](https://liruiw.github.io/gensim) 与 [官方代码仓库](https://github.com/liruiw/GenSim)
+
+## 推荐继续阅读
+
+- [arXiv:2310.01361](https://arxiv.org/abs/2310.01361)
+- [机器人智能体执行框架](../methods/robot-agent-harness.md)

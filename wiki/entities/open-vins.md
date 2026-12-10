@@ -9,10 +9,13 @@ related:
   - ../comparisons/lidar-slam-lio-vio-selection.md
 sources:
   - ../../sources/repos/open_vins.md
+original: ../../sources/repos/open_vins.md
 summary: "OpenVINS 是开源视觉-惯性导航研究平台：MSCKF 类滤波、可配置特征与 ROS 集成，便于算法对比实验。"
 ---
 
 # OpenVINS
+
+## 一句话定义
 
 **OpenVINS** 面向 **VIO 研究** 的可扩展滤波框架，强调可复现与模块配置。
 
@@ -29,7 +32,7 @@ summary: "OpenVINS 是开源视觉-惯性导航研究平台：MSCKF 类滤波、
 - **学术基准**：便于与优化式 VIO（如 VINS）对照。
 - **RPNG 实验室**：持续维护的 ROS 集成与数据集工具。
 
-## 核心结构/机制
+## 核心原理
 
 | 特性 | 说明 |
 |------|------|
@@ -88,6 +91,8 @@ sequenceDiagram
     end
     V->>V: visualize，发布里程计与特征
 ```
+
+## 工程实践
 
 图依据：rpng/open_vins@6948812，读过 `ov_msckf/launch/subscribe.launch.py`（节点与参数）、`ov_msckf/src/run_subscribe_msckf.cpp`（main）、`ov_msckf/src/ros/ROS2Visualizer.cpp`（订阅、回调、处理线程）、`ov_msckf/src/core/VioManager.cpp`（feed IMU、track_image_and_update、do_feature_propagate_update 片段）、`ov_msckf/src/core/VioManager.h`（feed_measurement_camera 转发）。
 

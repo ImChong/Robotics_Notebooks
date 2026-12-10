@@ -11,6 +11,8 @@
 - **最近提交：** 2025-04-15
 - **论文 / 文档：** 官方站点 roboticslibrary.org；本次未核对论文
 - **沉淀到 wiki：** [`wiki/entities/robotics-library-rl.md`](../../wiki/entities/robotics-library-rl.md)
+- **核对范围：** 核查 `roboticslibrary/rl` `README.md`、`CMakeLists.txt` 与 `demos/rlAxisControllerDemo/rlAxisControllerDemo.cpp`、`demos/rlCoachKin/MainWindow.cpp`。
+- **通读：** 已完成
 
 ## 一手描述（README / 官方文档）
 

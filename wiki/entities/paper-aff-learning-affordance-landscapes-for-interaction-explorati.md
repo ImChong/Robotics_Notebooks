@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-10
 project_id: aff-learning-affordance-landscapes-for-interaction-explorati
 url: "https://proceedings.neurips.cc/paper_files/paper/2020/hash/15825aee15eb335cc13f9b559f166ee8-Abstract.html"
 venue: "NeurIPS 2020"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_learning-affordance-landscapes-for-interaction-explorati.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_learning-affordance-landscapes-for-interaction-explorati.md
 ---
 
 # IntExp
@@ -111,7 +112,15 @@ flowchart LR
 - **跨步复杂交互仍是瓶颈**：像 `Slice`（需先找到并拿起刀再切物体，各方法覆盖率均 `< 1%`）与 `Wash`（`3.75%`）等强依赖历史持有状态的长链交互仍极易被探索策略忽略，原文指出未来需在可供性模型中引入手持状态与空间记忆。
 - **项目与源码**：论文给出项目主页 <http://vision.cs.utexas.edu/projects/interaction-exploration/>，实际代码开源状态请以该页为准。
 
-## 常见误区
+## 工程实践
+
+- **复现定位：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-learning-affordance-landscapes-for-interaction-explorati.txt`）；当前条目的原始论文/目录档案未附带可直接运行且经验证的独立官方代码仓库（或仓库尚未开源），实际工程集成建议结合原文架构图自建模块并用本库相关可运行基线交叉对比。
+
+### 源码运行时序图
+
+**不适用**：已核对全文文本（`/tmp/b9_pdfs/paper-aff-learning-affordance-landscapes-for-interaction-explorati.txt`），原文与 `awesome-affordance-learning` 索引页未提供可独立下载运行并对齐的开源入口仓库（或作者尚未释出可运行源码），故不生成源码运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把分类标签当作论文结论；标签来自清单维护者的归类。
 2. 不要把本页当作方法证明；它只是清单入口。

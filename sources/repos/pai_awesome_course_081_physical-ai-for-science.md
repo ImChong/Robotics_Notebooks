@@ -11,6 +11,8 @@
 - **代码：** <https://github.com/labclaw/awesome-physical-ai-for-science>
 - **清单摘要：** AI in scientific discovery.
 - **沉淀到 wiki：** [`wiki/entities/painode-081-physicalaiforscience.md`](../../wiki/entities/painode-081-physicalaiforscience.md)
+- **核对范围：** 核查 awesome-physical-ai 清单条目元数据及所涉外部仓库状态。
+- **通读：** 已完成
 
 ---
 

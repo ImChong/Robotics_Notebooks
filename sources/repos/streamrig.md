@@ -6,6 +6,8 @@
 - **论文：** <https://arxiv.org/abs/2609.40244>
 - **许可证：** CC BY-NC 4.0；仓库内 vendored MapAnything 保留 Apache 2.0，需分别遵守
 - **一句话说明：** 提供 StreamRig 的训练与评测代码、NCLT / KITTI-360 数据预处理说明及发布权重入口。
+- **核对范围：** 核查 `WeiYuFei0217/StreamRig` `README.md` 与 `scripts/eval_stream.py`（`build_stream_model`、`Kitti360StreamDataset`）。
+- **通读：** 已完成
 
 ## 仓库可复现入口
 

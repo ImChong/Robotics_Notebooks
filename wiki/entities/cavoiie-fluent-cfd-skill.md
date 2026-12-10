@@ -7,11 +7,12 @@ tags:
   - caa-cfd
   - cfd
 status: complete
-updated: 2026-10-07
+updated: 2026-12-10
 summary: "Fluent CFD Skill（cavoiie/fluent-cfd-skill）是面向 Ansys Fluent/PyFluent 的判断与流程指导，不打包 Fluent 本体"
 sources:
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/cavoiie-fluent-cfd-skill.md
+original: ../../sources/repos/cavoiie-fluent-cfd-skill.md
 ---
 
 # Fluent CFD Skill（cavoiie/fluent-cfd-skill）
@@ -55,6 +56,10 @@ flowchart LR
   S2 --> S3["3. 调用本机 Ansys Fluent / PyFluent（需有效许可）小规模运行"]
   S3 --> S4["4. 联合残差、守恒量与流场检查（诊断停滞、回流与发散）"]
 ```
+
+## 源码运行时序图
+
+**不适用**：经核查 `cavoiie/fluent-cfd-skill` 仓库目录（共 16 个文件），仓内仅含 `SKILL.md`、`PROMPTS.md`、`agents/openai.yaml` 与 `references/` 工作流判断文档，不含可执行的 Python/MCP 服务端代码；实际求解执行依赖外部安装的 Ansys Fluent 与独立 `pyfluent` MCP 服务器。
 
 ## 局限与风险
 

@@ -11,6 +11,8 @@
 - **代码：** 未在清单中标注
 - **清单摘要：** Deep reinforcement learning for real-world robots.
 - **沉淀到 wiki：** [`wiki/entities/painode-065-cs224rdeeprlforroboticsstanfor.md`](../../wiki/entities/painode-065-cs224rdeeprlforroboticsstanfor.md)
+- **核对范围：** 核查 awesome-physical-ai 清单条目元数据及所涉外部仓库状态。
+- **通读：** 已完成
 
 ---
 

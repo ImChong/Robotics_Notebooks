@@ -19,6 +19,7 @@ related:
 sources:
   - ../../sources/papers/face_anything_arxiv_2604_19702.md
   - ../../sources/sites/face-anything-project.md
+original: ../../sources/papers/face_anything_arxiv_2604_19702.md
 summary: "Face Anything（arXiv:2604.19702，TUM + 华为诺亚方舟）用 canonical facial point prediction 将动态人脸密集跟踪与 4D 重建统一为单次前向的 depth + 规范面部坐标联合预测，相对 V-DPM 等约 3× 更低对应误差且深度精度提升 16%。"
 ---
 
@@ -48,7 +49,7 @@ summary: "Face Anything（arXiv:2604.19702，TUM + 华为诺亚方舟）用 cano
 - **机器人/遥操作相关上游：** 全身重定向默认走 [GVHMR](./gvhmr.md) 等 **SMPL 恢复**；**表情丰富的面部 telepresence / 数字人驱动** 需要独立的 **面部 4D 对应**（见 [遥操作](../tasks/teleoperation.md) 与 [humanoid-training-data-pipeline](../queries/humanoid-training-data-pipeline.md)）。Face Anything 提供 **任意图像序列 → 时序一致面部几何+跟踪** 的候选模块。
 - **数据工程可复用：** 基于 **NeRSemble 多视角 + COLMAP + FLAME** 的 canonical map 合成流程，对构建 **面部稠密对应** 监督有参考价值；参数化头脸先验也可对照 [GNM Head](./gnm-head.md)（Google 开源 3DMM，Apache 2.0）。
 
-## 核心机制
+## 核心原理
 
 ### 1. Canonical facial point prediction
 
@@ -116,14 +117,18 @@ flowchart TB
 - 边界：监督来自 **NeRSemble 棚拍多视角 + COLMAP** 管线，野外单目、强遮挡、极端光照未系统报告；任务域限人脸，不宜当机器人场景点云重建的默认模块。
 - 在机器人语境里它是 **上游补丁而非替代**：全身重定向仍走 [GVHMR](./gvhmr.md) 的 world-grounded SMPL，Face Anything 补的是表情与面部几何这条通道。
 
-## 常见误区或局限
+## 工程实践
+
+- 采用两阶段训练（DAViD 预训练 + NeRSemble canonical 监督微调），推理为单次前向密集预测 depth 与规范面部坐标图；截至入库复核日项目页代码与权重待公开。
+
+## 局限与风险：常见误区
 
 - **误区：「规范坐标 = FLAME 参数回归。」** 本文输出的是 **稠密 per-pixel canonical map**，FLAME 主要用于 **训练监督与空间对齐**，推理仍是 **前馈密集预测**。
 - **误区：「可替代全身 HMR。」** 面部 4D 与 [GVHMR](./gvhmr.md) 的 **world-grounded SMPL** 互补；全身遥操作/重定向仍需要身体姿态链路，面部模块解决 **表情与面部几何**。
 - **局限：** 训练数据来自 **棚拍多视角 NeRSemble 管线**；野外单目、强遮挡、极端光照的 sim2real 尚未在 ingest 资料中系统报告。
 - **局限：** 与通用前馈几何（DA3/VGGT）相比 **任务域窄**（人脸），不宜直接当作机器人场景点云重建默认模块。
 
-## 与其他页面的关系
+## 关联页面
 
 - [GVHMR](./gvhmr.md) — **全身** 单目视频→SMPL；Face Anything 覆盖 **面部 4D** 分支
 - [4DAnyone](./paper-4danyone.md) — 全身外观多视角 / 4DGS；脸部细节点交给源视频，不走本页规范面部坐标

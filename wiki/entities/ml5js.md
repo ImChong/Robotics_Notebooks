@@ -12,10 +12,13 @@ related:
 sources:
   - ../../sources/sites/ml5js.md
   - ../../sources/repos/ml5js-library.md
+original: ../../sources/repos/ml5js-library.md
 summary: "ml5.js 是面向网页创作者的浏览器端机器学习 JavaScript 库，在 TensorFlow.js 之上提供姿态、手部、面部、图像和声音等模型入口；适合交互式教学与视觉原型，不替代机器人实时感知控制栈。"
 ---
 
 # ml5.js
+
+## 一句话定义
 
 **ml5.js** 是让创意编码者在浏览器中体验机器学习的 JavaScript 库，以易上手的 API、模型示例和教学资源，将部分预训练模型及神经网络能力带入网页草图。
 

@@ -11,6 +11,8 @@
 - **许可：** gem-x.cpp 原生代码贡献 Apache-2.0；转换模型 NVIDIA Open Model License；DINOv3、MHR、SAM 3D Body 和其他第三方组件另有条款。参阅仓库 docs/LICENSING.md、LICENSES/ 与模型卡。
 - **核查日期：** 2026-10-08
 - **Wiki 主节点：** [gem-x.cpp（GEM-X 的 GGML/C++ 本地实现）](../../wiki/entities/gem-x-cpp.md)
+- **核对范围：** 核查 `localai-org/gem-x.cpp` `README.md`、`CMakeLists.txt` 与 `examples/live_stream.cpp`（`gemx_live_create`/`gemx_live_submit`）。
+- **通读：** 已完成
 
 ## 一句话摘要
 

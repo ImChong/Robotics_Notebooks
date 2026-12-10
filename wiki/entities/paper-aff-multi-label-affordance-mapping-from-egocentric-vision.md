@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-10
 project_id: aff-multi-label-affordance-mapping-from-egocentric-vision
 url: "https://openaccess.thecvf.com/content/ICCV2023/html/Mur-Labadia_Multi-label_Affordance_Mapping_from_Egocentric_Vision_ICCV_2023_paper.html"
 venue: "ICCV 2023"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_multi-label-affordance-mapping-from-egocentric-vision.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_multi-label-affordance-mapping-from-egocentric-vision.md
 ---
 
 # EPIC-Aff
@@ -107,7 +108,15 @@ flowchart LR
 - 论文提供代码与数据集仓库入口（<https://github.com/lmur98/epic_kitchens_affordances>）。
 - 可结合综述实体页对照其在「空间交互驱动多标签感知」中的位置。
 
-## 常见误区
+## 工程实践
+
+- **复现定位：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-multi-label-affordance-mapping-from-egocentric-vision.txt`）；当前条目的原始论文/目录档案未附带可直接运行且经验证的独立官方代码仓库（或仓库尚未开源），实际工程集成建议结合原文架构图自建模块并用本库相关可运行基线交叉对比。
+
+### 源码运行时序图
+
+**不适用**：已核对全文文本（`/tmp/b9_pdfs/paper-aff-multi-label-affordance-mapping-from-egocentric-vision.txt`），原文与 `awesome-affordance-learning` 索引页未提供可独立下载运行并对齐的开源入口仓库（或作者尚未释出可运行源码），故不生成源码运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把分类标签当作论文结论；标签来自清单维护者的归类。
 2. 不要把本页当作方法证明；它只是清单入口。

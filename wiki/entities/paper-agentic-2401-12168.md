@@ -7,7 +7,7 @@ tags:
 - vlm
 - data-annotation
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-10
 project_id: agentic-2401-12168
 arxiv: '2401.12168'
 project_page: https://spatial-vlm.github.io/
@@ -22,6 +22,7 @@ related:
 sources:
 - ../../sources/repos/awesome-agentic-robots-survey-index.md
 summary: 'SpatialVLM（arXiv:2401.12168，Google DeepMind）：构建全自动 2D 互联网图像到 3D 度量点云的标注流水线，合成涵盖 1000 万图像、20 亿条定性/定量空间问答的数据集，并以此联合训练 PaLM 2-E-S；在空间关系定性判断（75.2%）与度量距离数值输出（99.0% 输出数字、37.2% 落入真值半倍至两倍区间）上显著超越 GPT-4V 等基线，且可作为机器人稠密奖励标注器与空间思维链子模块。'
+original: ../../sources/repos/awesome-agentic-robots-survey-index.md
 ---
 
 # SpatialVLM: Endowing Vision-Language Models with Spatial Reasoning Capabilities
@@ -56,7 +57,7 @@ summary: 'SpatialVLM（arXiv:2401.12168，Google DeepMind）：构建全自动 2
 - **首次在互联网规模把 2D 照片提升为 3D 度量空间 VQA 监督**：不依赖渲染器有限的合成资产，直接利用真实世界照片（WebLI 等）结合现成专家模型自动产出 20 亿条包含真实物理尺度单位的数据。
 - **零外部工具即可输出物理尺度，并解锁机器人稠密奖励与多跳推理**：训练后的 VLM 不仅自身具备直接空间推理能力（且不损伤通用 VQA 表现），还能直接担任桌面操作轨迹的开放词表稠密奖励标注器，或作为 LLM 思维链调用的空间测量工具。
 
-## 核心方法
+## 核心原理与方法
 
 SpatialVLM 包含两条主线：**3D 空间 VQA 自动数据合成流水线（§3.1–§3.2）**与**直接空间推理训练 + 空间思维链编排（§3.3）**。
 
@@ -136,6 +137,14 @@ flowchart TB
 | 传统 2D 空间 VQA 数据集 | Visual Genome、VSR、CLEVR | 局限于 2D 图像平面像素关系或合成渲染场景；SpatialVLM 面向真实互联网照片构建米级 3D 空间数据 |
 | 通用指令微调 VLM | GPT-4V、LLaVA-1.5、InstructBLIP、PaLM-E | 训练混比偏重语义描述，缺乏度量尺度监督导致 3D 距离表现差；SpatialVLM 注入 5% 空间数据即补齐短板且不损通用 VQA |
 
+## 工程实践
+
+- **实现与复现边界：** 已核对论文全文文本（`/tmp/b9_pdfs/2401.12168.txt`）；当前检索范围内未匹配到带有完整可运行主程序脚本的独立官方仓库，工程参考时应按文中系统模块拆解，并结合真机安全边界与基线框架分别验证。
+
+### 源码运行时序图
+
+**不适用**：已核对论文全文文本（`/tmp/b9_pdfs/2401.12168.txt`），未发现附带公开且可直接运行的独立官方仓库入口（部分项目仅发论文/展示页），故不构建源码运行时序图。
+
 ## 常见误区或局限
 
 - **误差特性直接继承自上游深度专家模型**：误差分析（Fig. 11）表明 SpatialVLM 在 **1–10 米**中距场景表现最好，这与 `ZoeDepth` 的度量精度区间一致；超远距离或非标准视场角图像的相对误差会明显放大。
@@ -171,3 +180,8 @@ flowchart TB
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [论文原文 arXiv:2401.12168](https://arxiv.org/abs/2401.12168)（SpatialVLM: Endowing Vision-Language Models with Spatial Reasoning Capabilities，v1）
 - [SpatialVLM 项目页](https://spatial-vlm.github.io/)
+
+## 推荐继续阅读
+
+- [arXiv:2401.12168](https://arxiv.org/abs/2401.12168)
+- [机器人智能体执行框架](../methods/robot-agent-harness.md)

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-10
 project_id: aff-weakly-supervised-affordance-detection
 url: "https://openaccess.thecvf.com/content_cvpr_2017/papers/Sawatzky_Weakly_Supervised_Affordance_CVPR_2017_paper.pdf"
 venue: "CVPR 2017"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_weakly-supervised-affordance-detection.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_weakly-supervised-affordance-detection.md
 ---
 
 # Weakly Supervised Affordance Detection
@@ -106,7 +107,15 @@ flowchart LR
 - **训练期 GrabCut 的场景依赖性**：训练期使用 GrabCut 精炼伪标签在两类数据集上均稳定大幅提分；但推理期叠加 GrabCut 仅在背景单一的 UMD 转盘图上有效（ResNet `novel split` 0.40→0.56），在杂乱真实的 CAD120 厨房场景中反而下降（ResNet `actor split` 0.30→0.26）。
 - **数据与代码已开源**：CAD120 可供性标注与实现代码已发布于 <https://github.com/ykztawas/Weakly-Supervised-Affordance-Detection>。
 
-## 常见误区
+## 工程实践
+
+- **复现定位：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-weakly-supervised-affordance-detection.txt`）；当前条目的原始论文/目录档案未附带可直接运行且经验证的独立官方代码仓库（或仓库尚未开源），实际工程集成建议结合原文架构图自建模块并用本库相关可运行基线交叉对比。
+
+### 源码运行时序图
+
+**不适用**：已核对全文文本（`/tmp/b9_pdfs/paper-aff-weakly-supervised-affordance-detection.txt`），原文与 `awesome-affordance-learning` 索引页未提供可独立下载运行并对齐的开源入口仓库（或作者尚未释出可运行源码），故不生成源码运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把分类标签当作论文结论；标签来自清单维护者的归类。
 2. 不要把本页当作方法证明；它只是清单入口。

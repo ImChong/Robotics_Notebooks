@@ -2,7 +2,7 @@
 type: entity
 tags: [software, game-engine, rendering, visualization, simulation, open-source, godot, community-maintainer]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 related:
   - ./unity-engine.md
   - ./unreal-engine-5.md
@@ -11,9 +11,12 @@ sources:
   - ../../sources/sites/redotengine-docs.md
   - ../../sources/repos/redot-engine.md
 summary: "Redot Engine 是从 Godot 分叉的 MIT 许可 2D/3D 游戏引擎，提供统一编辑器与桌面、移动端和 Web 导出；在机器人项目中可作为交互可视化宿主，机器人专用仿真和控制能力需另行集成与验证。"
+original: ../../sources/repos/redot-engine.md
 ---
 
 # Redot Engine（Godot 开源分支）
+
+## 一句话定义
 
 Redot Engine 是 2024 年从 Godot 分叉出来的社区维护 2D/3D 游戏引擎，采用 MIT 许可，以统一编辑器、渲染、物理、脚本和跨平台导出构建游戏与交互内容。
 
@@ -33,7 +36,7 @@ Redot 将 2D/3D 场景编辑、脚本、渲染和打包放在同一套工具里�
 
 对机器人研发来说，它可以用来制作机器人模型展示、操作交互界面、训练过程回放或浏览器演示。这些是基于通用引擎能力的工程用途；Redot 官方资料将其定位为游戏引擎，没有将其列为机器人动力学、ROS 或策略训练平台。
 
-## 核心结构与工作流
+## 核心原理：核心结构与工作流
 
 Redot 项目由场景、节点、资源与脚本组成。编辑器管理场景树、资源和调试；运行时把项目送入渲染与物理模块，最后由对应的导出模板生成平台构建物。
 
@@ -54,6 +57,28 @@ flowchart TB
   Render --> Export["平台导出模板"]
   Physics --> Export
   Export --> Targets["桌面 / Android / iOS / Web"]
+```
+
+## 源码运行时序图
+
+以下时序依据 `Redot-Engine/redot-engine` `main/main.cpp`（`Main::setup` / `Main::setup2` / `Main::start` / `Main::iteration`）与 `editor/run/editor_run_bar.cpp` 梳理，展示编辑器与运行时启动到主循环的调用链。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant OS as "OS / Host 入口"
+  participant Main as "Main (main/main.cpp)"
+  participant Proj as "ProjectSettings / SceneTree"
+  participant Ed as "EditorRunBar (editor/run/)"
+  OS->>Main: Main::setup(execpath, argc, argv)
+  Main->>Proj: 解析项目配置并初始化渲染/物理驱动
+  OS->>Main: Main::setup2() & Main::start()
+  Main->>Proj: 初始化主场景树与自动加载节点
+  Ed-->>Main: (编辑器模式) 触发运行/调试实例并建立调试会话
+  loop 每帧主循环
+    OS->>Main: Main::iteration()
+    Main->>Proj: 步进 PhysicsServer / SceneTree 与渲染帧输出
+  end
 ```
 
 ## 工程实践与版本

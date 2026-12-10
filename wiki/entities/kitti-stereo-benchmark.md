@@ -10,6 +10,7 @@ related:
   - ../queries/embodied-eval-benchmark-selection-loop.md
 sources:
   - ../../sources/sites/kitti_stereo_benchmark.md
+original: ../../sources/sites/kitti_stereo_benchmark.md
 summary: "KITTI Stereo 2012/2015：自动驾驶场景最常用双目立体 benchmark；D1-all、EPE 等指标。"
 ---
 
@@ -30,7 +31,9 @@ summary: "KITTI Stereo 2012/2015：自动驾驶场景最常用双目立体 bench
 | EPE | End-Point Error | 视差端点误差 |
 | SF | Scene Flow | 2015 评测含光流联合任务 |
 
-## 核心信息
+## 核心原理（平台信息与评测口径）
+
+### 核心信息
 
 | 字段 | 内容 |
 |------|------|
@@ -50,6 +53,14 @@ flowchart LR
     Model --> Eval["模块级指标评测 (D1-all / EPE)"]
     Eval -.->|"不能直接外推任务成功率"| Real["真机标定 + 自主探索与避障闭环测试"]
 ```
+
+## 工程实践
+
+- 立体视觉算法上线户外移动平台前，除汇报 KITTI D1-all 与 EPE 外，还需在实际车载基线、标定漂移、高速运动模糊与夜间低照条件下开展闭环感知验证。
+
+## 局限与风险
+
+- 数据集中驾驶场景光照与道路几何集中，且测试集真值不公开、排行榜聚焦局部视差/场景流，不能单独等价于下游自主导航避障成功率；与 ETH3D 等室内高分辨率数据集不可直接横比。
 
 ## 关联页面
 

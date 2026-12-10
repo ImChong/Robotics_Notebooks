@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-10
 project_id: aff-panoramic-affordance-prediction
 arxiv: "2603.15558"
 venue: "ECCV 2026"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_panoramic-affordance-prediction.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_panoramic-affordance-prediction.md
 ---
 
 # PAP
@@ -104,7 +105,26 @@ flowchart TD
 - 开源状态清单未标注，入库时未打开项目页核查，复现前请自行确认。
 - 要深读：从原文入手，再回综述实体页对照 perception → reasoning → action 的位置。
 
-## 常见误区
+## 工程实践
+
+- **官方代码与运行检查：** 官方实现位于 <https://github.com/EnVision-Research/PAP>，已完成仓库目录、README 与核心入口脚本静态核对；使用前须自行准备对应数据集与预训练权重并确认各下游依赖许可。
+
+### 源码运行时序图
+
+依据 `EnVision-Research/PAP` `run.py` 与 `demo/demo.py`，展示 360° 全景场景图像与交互提示驱动的全景 Affordance 预测入口流程。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant CLI as "run.py / demo/demo.py"
+  participant Input as "360° 全景图与交互提示 (classroom/kitchen/wild)"
+  participant Model as "全景 Affordance 预测网络"
+  CLI->>Input: 加载柱面/等距全景图像与动作文本条件
+  Input->>Model: 提取球面/全景空间上下文表征并解码可交互区域图
+  Model-->>CLI: 导出 360° 全局空间 Affordance 热图与掩码可视化
+```
+
+## 局限与风险：常见误区
 
 1. 不要把分类标签当作论文结论；标签来自清单维护者的归类。
 2. 不要把本页当作方法证明；它只是清单入口。

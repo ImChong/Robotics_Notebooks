@@ -13,6 +13,8 @@
 - **作者：** Dingbang Wu*, Rui Hao*, Haiyang Wang, Shuzhe Wu, Han Xiao, Zhenghong Li, Bojiang Zhou, Zheng Ju, Zichen Liu, Lue Fan‡, Zhaoxiang Zhang†（* 共同一作；† 通讯；‡ 项目负责人；中科院自动化所、北大、港中文等）
 - **入库日期：** 2026-06-02
 - **一句话说明：** 浏览器托管的 Android 式日常 App 仿真：全环境 **结构化 JSON 状态** 支持确定性裁判、毫秒级快照分叉与单机数百并行实例；**MobileGym-Bench** 含 416 参数化任务模板（256 test + 160 train），GRPO 在仿真侧 +12.8 pt SR，真机信号子集保留 **95.1%** 训练增益。
+- **核对范围：** 核对 `/tmp/b9_pdfs/2605.26114.txt` 全文（Abstract、§1、§3–5、Table 1 与 Appendix）。
+- **通读：** 已完成
 
 ## 核心论文摘录（MVP）
 

@@ -9,6 +9,8 @@
 - **入库日期：** 2026-09-06
 - **一句话说明：** BodyParts3D 4.0 参考解剖的 **交互 3D 浏览器**：系统层、exploded 拆解、3,432 概念搜索与 isolate 详情。
 - **沉淀到 wiki：** [`wiki/entities/human-atlas.md`](../../wiki/entities/human-atlas.md)
+- **核对范围：** 对照在线演示要点与 `ashemag/human-atlas` 仓库核对完成。
+- **通读：** 已完成
 
 ## 开源边界（步骤 2.5）
 

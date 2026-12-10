@@ -13,10 +13,15 @@ related:
 sources:
   - ../../sources/papers/verivla_arxiv_2610_21985.md
   - ../../sources/raw/wechat_senlanke_manipulation_33_papers_2026-10-12_16.md
+original: ../../sources/papers/verivla_arxiv_2610_21985.md
 summary: "VeriVLA（arXiv:2610.21985）：免训练的测试时验证，用两个初始采样检测关键状态，再由 JEPA 式潜在世界模型按预测任务进度对候选动作块排序。"
 ---
 
 # VeriVLA：Flow-VLA 的自适应测试时验证
+
+## 一句话定义
+
+**VeriVLA** 利用 Flow-VLA 生成的随机性，通过两轴触发器仅在关键步骤激活潜在世界模型验证器，从多个候选动作块中挑出预测任务进度最优的动作块执行。
 
 **VeriVLA 利用 Flow-VLA 生成的随机性：只在判断为关键的步骤上，从多个候选动作块中挑出预测进度最好的一个。**
 

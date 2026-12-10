@@ -11,6 +11,8 @@
 - **核查日期：** 2026-10-09
 - **README 归档范围：** 2025 年 6 月至 2026 年 9 月；当前可见最新月度文件为 `docs/2026/09.md`
 - **一句话说明：** 以月度 Markdown 档案整理开源模型发布信息，并通过轻量 React/Vite 阅读站生成时间导航、模型搜索与截图浏览体验。
+- **核对范围：** 核查 `liucongg/awesome-open-llms` `README.md`、`package.json` 与 `src/content.ts` 归档及 Vite 构建入口。
+- **通读：** 已完成
 
 ## 项目定位
 

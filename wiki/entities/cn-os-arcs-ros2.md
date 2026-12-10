@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-10
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -13,6 +13,7 @@ sources:
 summary: "遨博智能 开源项目 arcs_ros2（工程与工具）：面向AUBO ARCS控制系统提供ROS2硬件接口、机器人描述和轨迹控制示例。…"
 institutions:
   - aubo
+original: ../../sources/repos/arcs_ros2_git.md
 ---
 
 # arcs_ros2
@@ -48,6 +49,26 @@ institutions:
 flowchart LR
   ARCS["AUBO ARCS 控制系统"] <--> ROS["arcs_ros2<br/>(ROS 2 硬件接口 · 描述 · 轨迹示例)"]
   ROS --> INT["控制系统架构与软件系统集成"]
+```
+
+## 源码运行时序图
+
+依据 Gitee `aubo-nxrobo/arcs_ros2` `aubo_bringup/launch/aubo.launch.py`、`aubo_servoing.launch.py` 与 `aubo_controllers`、`aubo_description` 模块结构，展示 ROS 2 Humble 下的机械臂启动、控制器加载及 MoveIt2 Servo 实时伺服流。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Launch as "aubo_bringup/launch/aubo.launch.py"
+  participant Desc as "aubo_description (aubo.urdf.xacro)"
+  participant Ctrl as "ros2_control & aubo_controllers"
+  participant HW as "aubo_hardware (ARCS 驱动接口)"
+  participant Servo as "aubo_servoing.launch.py (MoveIt2 Servo)"
+  Launch->>Desc: 解析 URDF/SRDF 与 joint_limits.yaml 参数
+  Launch->>Ctrl: 启动 controller_manager 并加载位置/GPIO 控制器
+  Ctrl->>HW: 周期下发关节位置目标并读取机器人状态广播
+  opt 实时视觉/手柄伺服模式
+    Servo->>Ctrl: 将伺服速度/位姿增量发送给激活控制器
+  end
 ```
 
 ## 工程实践

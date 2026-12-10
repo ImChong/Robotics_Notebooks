@@ -9,6 +9,8 @@
 - **项目页：** <https://jianghaiscu.github.io/FutureRTC_proj/>
 - **机构：** 四川大学；电子科技大学（UESTC）；阿尔伯塔大学（University of Alberta）
 - **入库日期：** 2026-09-30
+- **通读：** 已完成
+- **核对范围：** 已核对 `arXiv:2607.24008v1` 论文 PDF 全文（含 SCM/OPM 适配器设计、policy consistency loss 及 LIBERO/Kinetix/真机延迟实验）。
 - **一句话说明：** 冻结 VLA 前挂 plug-and-play 适配器，预测执行时刻的视觉 latent 与本体状态，缓解异步 chunk 的 prediction–execution misalignment；LIBERO / Kinetix / 双臂真机延迟注入实验。
 
 ## 开源状态（步骤 2.5，2026-09-30）

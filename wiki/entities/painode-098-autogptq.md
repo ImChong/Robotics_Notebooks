@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, resource]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-10
 code: https://github.com/autogptq/autogptq
 summary: "GPTQ quantization."
 related:
@@ -15,6 +15,7 @@ sources:
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/repos/pai_awesome_resource_098_autogptq.md
 ---
 
 # AutoGPTQ
@@ -64,7 +65,6 @@ GPTQ quantization.
 | 官方入口 | <https://github.com/AutoGPTQ/AutoGPTQ> |
 | 代码/仓库 | <https://github.com/autogptq/autogptq> |
 | 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
 
@@ -77,6 +77,23 @@ flowchart LR
     B --> D["GPTQ 模型量化工具"]
     D --> E["面向边缘推理与端侧部署"]
     E --> F["关联技术方向: VLA 与 Sim2Real"]
+```
+
+## 源码运行时序图
+
+依据 `autogptq/AutoGPTQ` `examples/evaluation/run_language_modeling_task.py` 与 `auto_gptq` API（注意上游已标明停止维护并推荐迁移至 GPTQModel），展示校准量化与语言建模评测流。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Script as "run_language_modeling_task.py"
+  participant Cfg as "BaseQuantizeConfig & Tokenizer"
+  participant Model as "AutoGPTQForCausalLM"
+  participant Task as "LanguageModelingTask"
+  Script->>Cfg: 配置 bits/group_size 与 Alpaca 校准样本
+  Script->>Model: from_pretrained() / from_quantized() 加载模型 (可选 Marlin 内核)
+  Model->>Task: 传入量化后模型执行困惑度或生成评测
+  Task-->>Script: 输出量化评测指标
 ```
 
 ## 局限与风险

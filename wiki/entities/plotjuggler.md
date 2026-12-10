@@ -23,6 +23,7 @@ related:
 sources:
   - ../../sources/repos/plotjuggler.md
   - ../../sources/sites/plotjuggler-io.md
+original: ../../sources/repos/plotjuggler.md
 summary: "PlotJuggler 是跨平台时序可视化桌面工具：拖拽多曲线、离线 rosbag/ULog/CSV/MCAP 与实时 MQTT/UDP/ROS topic 流；3.x 内置 Lua/Python 变换与插件架构。PlotJuggler 4（2026 beta）为从零重写的多模态应用（列式引擎、2D/3D、Marketplace），与 Foxglove/Rerun 并列选型。"
 ---
 

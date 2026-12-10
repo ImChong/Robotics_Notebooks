@@ -11,6 +11,8 @@
 - **论文：** https://doi.org/10.1038/s42256-026-01272-2（Nature 页：https://www.nature.com/articles/s42256-026-01272-2）
 - **Stars：** ~5（2026-07）
 - **入库日期：** 2026-07-21
+- **通读：** 已完成
+- **核对范围：** 已克隆核对 `ami-iit/paper_sartore_2025_ergocub_nature_machine_intelligence @ ba233b9`（`OptimalHardware/OptimizerHumanRobot.py`、`PhysicalIntelligence/launch_lifting_controller_with_human.py` 等入口结构）。
 - **许可证：** BSD-3-Clause
 - **代码 / 开源状态：** **已开源** — 硬件优化脚本与输出模型、人机交互实验脚本、实验 `data/`；依赖 [adam](https://github.com/ami-iit/adam) 与 [shared-controllers](https://github.com/ami-iit/shared-controllers)
 - **一句话说明：** Nature MI ergoCub 论文的窄域复现仓：按「最优硬件 / 物理智能」两实例组织脚本与数据，不替代底层动力学与 WBC 库。

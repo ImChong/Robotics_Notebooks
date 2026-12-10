@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, resource]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-10
 code: https://github.com/copper-project/copper-rs
 summary: "OS for robots in Rust with deterministic replay."
 related:
@@ -15,6 +15,7 @@ sources:
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/repos/pai_awesome_resource_124_copper-rs.md
 ---
 
 # copper-rs
@@ -64,9 +65,29 @@ OS for robots in Rust with deterministic replay.
 | 官方入口 | <https://github.com/copper-project/copper-rs> |
 | 代码/仓库 | <https://github.com/copper-project/copper-rs> |
 | 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
+
+## 源码运行时序图
+
+依据 `copper-project/copper-rs` `README.md`、`core/cu29_derive/src/runtime_macro.rs` 与 `core/cu29_export/src/runs.rs`，展示从 RON 静态任务图编译期连线到零分配运行及统一日志离线回放的时序。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant RON as "任务图配置 (copperconfig.ron)"
+  participant Macro as "cu29_derive (编译期静态生成)"
+  participant RT as "CopperApp 运行时 (零堆分配热路径)"
+  participant Log as "UnifiedLoggerWrite (Bincode 日志)"
+  participant Exp as "cu29_export (runs.rs 确定性回放)"
+  RON->>Macro: 在 Rust 编译期解析节点连接与消息类型
+  Macro-->>RT: 生成静态调度执行代码
+  loop 实时控制周期
+    RT->>RT: 按有向无环图顺序执行 Task::process
+    RT->>Log: 写入时间戳与传感器/控制日志段
+  end
+  Log-->>Exp: 离线读取 MainHeader 与 Lifecycle 记录重放执行过程
+```
 
 ## 局限与风险
 

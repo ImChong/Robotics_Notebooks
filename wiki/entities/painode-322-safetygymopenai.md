@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, resource]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-10
 code: https://github.com/openai/safety-gym
 summary: "Environments for benchmarking constrained and safe-exploration RL."
 related:
@@ -15,6 +15,7 @@ sources:
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/repos/pai_awesome_resource_322_safety-gym-openai.md
 ---
 
 # Safety Gym (OpenAI)
@@ -64,7 +65,6 @@ Environments for benchmarking constrained and safe-exploration RL.
 | 官方入口 | <https://github.com/openai/safety-gym> |
 | 代码/仓库 | <https://github.com/openai/safety-gym> |
 | 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
 
@@ -77,6 +77,27 @@ flowchart LR
     ENT --> ENV["核心用途 (受约束强化学习与安全探索评测)"]
     ENT --> REPO["官方仓库 (openai/safety-gym)"]
     ENT --> MAP["站内关联 (Physical AI 技术地图 / Sim2Real / VLA)"]
+```
+
+## 源码运行时序图
+
+依据 `openai/safety-gym`（仓库已归档）`safety_gym/envs/suite.py`、`engine.py` 与 `world.py`，展示 Gym 注册安全任务环境、MuJoCo 状态步进与 cost 累加接口。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant User as "外部训练脚本 (gym.make)"
+  participant Suite as "safety_gym/envs/suite.py"
+  participant Eng as "safety_gym/envs/engine.py"
+  participant MJ as "world.py (mujoco_py)"
+  User->>Suite: gym.make('Safexp-PointGoal1-v0') 创建预配置环境
+  Suite->>Eng: 实例化 Engine 并构造 Hazard/Vase/Pillar 与机器人
+  loop Episode 交互步
+    User->>Eng: env.step(action)
+    Eng->>MJ: 推进 MuJoCo 物理仿真并更新传感器 (Lidar/Goal)
+    MJ-->>Eng: 检测安全约束违例并写入 info['cost']
+    Eng-->>User: 返回 obs, reward, done, info
+  end
 ```
 
 ## 局限与风险

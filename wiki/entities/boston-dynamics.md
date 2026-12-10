@@ -24,10 +24,15 @@ sources:
   - ../../sources/papers/humanoid_hardware.md
   - ../../sources/blogs/leoinai_humanoid_robot_datacollection_2026-09-06.md
   - ../../sources/blogs/boston_dynamics_robot_hands_modern_ai_real_work.md
+original: ../../sources/blogs/boston_dynamics_robot_hands_modern_ai_real_work.md
 summary: "Boston Dynamics 是全球足式机器人的领军企业，旗下的 Atlas 和 Spot 分别定义了人形与四足机器人的最高动态性能标准。其基于解析动力学的模型预测控制（MPC）与全身控制（WBC）技术栈至今仍是行业标杆。"
 ---
 
 # Boston Dynamics（波士顿动力）
+
+## 一句话定义
+
+**Boston Dynamics** 是一家专注于高动态足式机器人（Spot、全电 Atlas）与仓储移动操作平台（Stretch）的头部机器人工程企业。
 
 **Boston Dynamics** 是一家全球顶尖的机器人工程公司，以其在足式机器人运动控制、平衡和动力学领域的卓越成就而闻名。从 1992 年从 MIT 的 Leg Laboratory 独立至今，它先后推出了 BigDog, Cheetah, LS3, Atlas 和 Spot 等一系列划时代的机器人产品，极大地推动了腿足式机器人（Legged Robotics）从学术理论向实际工程部署的演进。
 
@@ -42,7 +47,11 @@ summary: "Boston Dynamics 是全球足式机器人的领军企业，旗下的 At
 | VLA | Vision-Language-Action | 视觉-语言-动作多模态基础策略方向 |
 | Locomotion | Robot Locomotion | 足式/人形等无轮移动能力的总称 |
 
-## 代表性产品
+## 为什么重要
+
+在人形控制、四足机动感知与仓储末端作业三条线均具备工业部署原型，是学术界对标「经典优化控制→仿真 RL 与遥操作全身策略融合」的关键工程标尺。
+
+### 代表性产品
 
 ### 1. Atlas (人形机器人)
 Atlas 是世界上最先进的人形机器人之一，代表了双足机器人动态性能的巅峰。
@@ -66,13 +75,13 @@ Stretch 是一款针对物流搬运设计的非类人机器人。它拥有一个
 
 LeoInAI Substack（2026-09）将 Boston Dynamics 列为 **VR 遥操作采数** 代表：操作员佩戴 **VR 头显 + 胸/脚追踪器**，同步记录 **egocentric 视角、手部姿态与关节角**，数据在机器人 onboard 落盘以减少同步缝隙。详见 [人形数据采集产业地图](../queries/humanoid-robot-data-collection-landscape.md)。
 
-## 核心技术路线与工程哲学
+## 核心原理（技术路线与工程哲学）
 
 1. **基于优化的控制 (Optimization-based Control)**：Boston Dynamics 在过去二十年的长项在于基于解析动力学模型的最优控制算法。Atlas 的平稳运动很大程度上归功于其对 WBC 和接触力摩擦锥（Friction Cone）优化的极致压榨。他们能够在 1000Hz 的频率下实时求解复杂的机器人动力学方程。
 2. **高功率密度执行器 (High Power Density Actuators)**：无论是早期的液压驱动器，还是现在的定制全电伺服电机，波士顿动力在执行器硬件和传动机制上的积累始终处于行业第一梯队。
 3. **感知与规划集成 (Perception-Action Integration)**：其机器人具备极强的实时环境感知能力，能够通过深度相机和激光雷达动态识别地形（Terrain Adaptation），并在线生成安全的足迹规划（Footstep Planning）与质心轨迹。
 
-## 机制与架构图
+## 工程实践（机制与架构图）
 
 ```mermaid
 flowchart TD
@@ -86,7 +95,7 @@ flowchart TD
   Teleop["VR 遥操作采数（头显 + 胸/脚追踪器 onboard 落盘）"] --> Atlas
 ```
 
-## 行业地位与未来挑战
+## 局限与风险（行业地位与未来挑战）
 
 如果说 Unitree 等公司通过供应链优势推动了足式机器人的“平民化”和“普及化”，那么 Boston Dynamics 则始终在探索“**机器人动态性能的物理极限**”。
 
@@ -112,6 +121,11 @@ Dynamic Creatures 是 Boston Dynamics 的官方酒店与娱乐合作伙伴，正
 - Boston Dynamics 官方网站与技术博客。
 - Kuindersma, S., et al. (2016). *Optimization-based locomotion planning, estimation, and control design for the atlas humanoid*.
 - [sources/papers/humanoid_hardware.md](../../sources/papers/humanoid_hardware.md)
+- [sources/blogs/boston_dynamics_robot_hands_modern_ai_real_work.md](../../sources/blogs/boston_dynamics_robot_hands_modern_ai_real_work.md)
+
+## 推荐继续阅读
+
+- [Boston Dynamics Atlas 13-DoF 灵巧手](./boston-dynamics-atlas-13dof-hand.md) 与 [官方技术博客](https://bostondynamics.com/blog/robot-hands-for-modern-ai-and-real-work/)
 - [Boston Dynamics 足式机器人专利摘录](../../sources/patents/boston_dynamics_legged_robot_patents.md)
 - [Autonomous Spot 论文摘录（arXiv:2010.09259）](../../sources/papers/autonomous_spot_arxiv_2010_09259.md)
 - [Spot RL 论文摘录（arXiv:2504.17857）](../../sources/papers/spot_rl_distributional_sim2real_arxiv_2504_17857.md)

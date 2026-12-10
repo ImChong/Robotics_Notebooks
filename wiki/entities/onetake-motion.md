@@ -59,7 +59,7 @@ flowchart LR
     E -->|通过后人工复看| F["最终成片"]
 ```
 
-## 源码运行时序
+## 源码运行时序图
 
 ```mermaid
 sequenceDiagram

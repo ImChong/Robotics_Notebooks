@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 project_id: aff-affordgrasp-in-context-affordance-reasoning-for-open-voc
 doi: "10.1109/IROS60139.2025.11245995"
 venue: "IROS 2025"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_affordgrasp-in-context-affordance-reasoning-for-open-voc.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_affordgrasp-in-context-affordance-reasoning-for-open-voc.md
 ---
 
 # AffordGrasp
@@ -104,6 +105,14 @@ flowchart LR
 - **对比纯 LLM 推理方案（LAN-Grasp、OVAL-Prompt）**：前者缺乏实时视觉场景联合推理，无法根据当前桌面摆放情况从隐式指令反推正确物体；AffordGrasp 利用 VLM 图文上下文同时消歧物体与部件。
 - **对比强杂乱基线（ThinkGrasp）**：ThinkGrasp 倾向选取图像最显著区域并用 3×3 网格中心选抓，导致杂乱场景下高脚杯完全失败（0.00）、螺丝刀仅 0.16；AffordGrasp 先框定物体再分割部件并做质心距离加权，在复杂几何与杂乱场景优势显著。
 - **对比无任务推理 6D 抓取/迁移方案（AnyGrasp、RAM）**：AnyGrasp 常抓在锅身或刀刃而非手柄；RAM 受限于小规模记忆库（仅瓶子 6/10，其余多类 0/10）。同分组横向对照见 [技术地图](../overview/affordance-awesome-technology-map.md)。
+
+## 工程实践
+
+- **复现定位：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-affordgrasp-in-context-affordance-reasoning-for-open-voc.txt`）；当前条目的原始论文/目录档案未附带可直接运行且经验证的独立官方代码仓库（或仓库尚未开源），实际工程集成建议结合原文架构图自建模块并用本库相关可运行基线交叉对比。
+
+### 源码运行时序图
+
+**不适用**：已核对全文文本（`/tmp/b9_pdfs/paper-aff-affordgrasp-in-context-affordance-reasoning-for-open-voc.txt`），原文与 `awesome-affordance-learning` 索引页未提供可独立下载运行并对齐的开源入口仓库（或作者尚未释出可运行源码），故不生成源码运行时序图。
 
 ## 常见误区或局限
 

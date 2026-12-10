@@ -13,10 +13,13 @@ related:
   - ../methods/wilor.md
 sources:
   - ../../sources/repos/gnm.md
+original: ../../sources/repos/gnm.md
 summary: "GNM Head 是 Google GNM 生态首期开源的高保真参数化 3D 头脸统计模型，解耦身份、表情、头姿与平移，含眼球/牙齿/舌头解剖，并提供多深度学习后端与语义表情/身份采样。"
 ---
 
 # GNM Head（GNM 生态）
+
+## 一句话定义
 
 **GNM**（**G**enerative a**N**thropometric **M**odel，读音类比 genome）是 Google 推进的 **参数化人体统计模型生态**；截至 2026-07-20，公开仓库 [google/GNM](https://github.com/google/GNM) 的首个完整子包是 **GNM Head**（`gnm/shape`）——从大规模 3D 扫描学习的 **高保真头部 3DMM**，在身份、表情、颈/眼头姿与全局平移上 **解耦控制**，并内置眼球、牙齿、舌头等内部几何。许可为 **Apache 2.0**，面向研究与商业集成。
 
@@ -37,7 +40,7 @@ summary: "GNM Head 是 Google GNM 生态首期开源的高保真参数化 3D 头
 - **开放许可与可复现资产：** 模型 `.npz`、纹理与语义采样器 `.h5` 随仓发布，CI 覆盖 Linux / macOS / Windows；与「仅论文描述、权重申请制」的 HMR 模型形成对照。
 - **与机器人感知链路的潜在接口：** 单目脸/头重建（如 [FaceAnything](../entities/paper-face-anything-4d-face-reconstruction.md)）或 telepresence 头可输出 GNM 参数，再驱动显示头或简化 rig；全身侧仍常用 [SAM 3D Body](./sam-3d-body.md) 等 HMR，二者粒度不同。若只需从图像估计头部朝向，可把 [HFHPE](./hfhpe.md) 作为轻量上游角度估计器；它输出 yaw/pitch/roll，不生成 3D 头网格或 GNM 参数。
 
-## 核心结构
+## 核心原理
 
 | 模块 | 路径 / 类 | 作用 |
 |------|-----------|------|

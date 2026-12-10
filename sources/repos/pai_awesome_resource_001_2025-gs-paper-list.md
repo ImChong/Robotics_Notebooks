@@ -11,6 +11,8 @@
 - **代码：** <https://github.com/lee-jaewon/2025-arxiv-paper-list-gaussian-splatting>
 - **清单摘要：** Updated daily.
 - **沉淀到 wiki：** [`wiki/entities/painode-001-2025gspaperlist.md`](../../wiki/entities/painode-001-2025gspaperlist.md)
+- **核对范围：** 核查 awesome-physical-ai 清单条目元数据及所涉外部仓库状态。
+- **通读：** 已完成
 
 ---
 

@@ -51,7 +51,7 @@ flowchart TD
     E --> F["按有效、计划和无效回合分开汇报"]
 ```
 
-## 源码运行时序
+## 源码运行时序图
 
 `exp_runner` 生成冻结配置并生成 episode 输入；`pi_rua.run --episode-spec` 校验规格后，`interfaces.session` 调用 `assemble_session` 组装会话，`runtime.runner._run_agent` 运行后端并清理资源。有模型端点配置时经 ProviderGateway；下面省略部署监督和超时分支。
 

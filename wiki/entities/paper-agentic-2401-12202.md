@@ -7,7 +7,7 @@ tags:
 - mobile-manipulation
 - systems-engineering
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-10
 project_id: agentic-2401-12202
 arxiv: '2401.12202'
 project_page: https://ok-robot.github.io
@@ -22,6 +22,7 @@ related:
 sources:
 - ../../sources/repos/awesome-agentic-robots-survey-index.md
 summary: 'OK-Robot（arXiv:2401.12202，NYU 与 AI at Meta）：无需任何微调或重训练，在 Hello Robot Stretch 上以线性状态机集成开放词表视觉语言模型（OWL-ViT、SAM、CLIP、LangSam）与机器人基元（VoxelMap + 加权 A* 导航、AnyGrasp 抓取与凹面容器投放启发式）；在 10 个未见真实家庭 171 次零样本测试中达 58.5% 成功率，整理去杂物与剔除对抗物体后升至 82.4%。'
+original: ../../sources/repos/awesome-agentic-robots-survey-index.md
 ---
 
 # OK-Robot: What Really Matters in Integrating Open-Knowledge Models for Robotics
@@ -56,7 +57,7 @@ summary: 'OK-Robot（arXiv:2401.12202，NYU 与 AI at Meta）：无需任何微�
 - **揭示模块级集成细节决定系统上限**：同等预训练模型下，导航站位代价函数、偏向水平抓取以容忍手眼标定误差（$S - \theta^4/10$）、凹面容器投放高度计算等工程细节直接决定真机成功率。
 - **用 171 次真机试验定量拆解长尾失败模式**：指出即便各单模块独立成功率 $\ge 80\%$，无错误恢复的线性状态机也会因乘法级误差累积（multiplicative error accumulation）把端到端成功率拉低至 60% 以下。
 
-## 核心方法
+## 核心原理与方法
 
 OK-Robot 解决 `"Pick up A (from B) and drop it on/in C"` 任务，由**开放词表物体导航**、**开放词表抓取**与**投放启发式**三个子系统通过线性状态机串联。
 
@@ -115,6 +116,14 @@ flowchart TB
 | SayPlan / GPT-4V 规划器 | 侧重多步高层任务规划与场景图推理 | 与 OK-Robot 互补：SayPlan 等不处理底层抓取与放置执行细节，OK-Robot 专注单步开放词表 pick-and-drop 物理落地 |
 | 端到端大模型（RT-1 / RT-2） | 需要大规模机器人示教数据训练动作输出 | OK-Robot **零机器人微调数据**，完全靠现成公开模型与几何/运动学启发式组合上线 |
 
+## 工程实践
+
+- **实现与复现边界：** 已核对论文全文文本（`/tmp/b9_pdfs/2401.12202.txt`）；当前检索范围内未匹配到带有完整可运行主程序脚本的独立官方仓库，工程参考时应按文中系统模块拆解，并结合真机安全边界与基线框架分别验证。
+
+### 源码运行时序图
+
+**不适用**：已核对论文全文文本（`/tmp/b9_pdfs/2401.12202.txt`），未发现附带公开且可直接运行的独立官方仓库入口（部分项目仅发论文/展示页），故不构建源码运行时序图。
+
 ## 常见误区或局限
 
 - **静态地图假设**：VoxelMap 与 2D 障碍栅格在首轮 iPhone 扫描后固定不变，无法动态更新日常家庭中被移动的物体或新障碍物。
@@ -150,3 +159,8 @@ flowchart TB
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [论文原文 arXiv:2401.12202](https://arxiv.org/abs/2401.12202)（OK-Robot: What Really Matters in Integrating Open-Knowledge Models for Robotics，v2）
 - [OK-Robot 项目页](https://ok-robot.github.io)
+
+## 推荐继续阅读
+
+- [arXiv:2401.12202](https://arxiv.org/abs/2401.12202)
+- [机器人智能体执行框架](../methods/robot-agent-harness.md)

@@ -6,6 +6,8 @@
 - **分组：** 812 Manipulation
 - **编号：** 332/571
 - **入库日期：** 2026-08-10
+- **通读：** 已完成
+- **核对范围：** 已核对 `arXiv:2607.06558` 论文 PDF 全文，并克隆查验官方仓库 `alibaba-damo-academy/RynnWorld-Teleop @ e0f4780` 目录树与入口脚本。
 - **arXiv：** 2607.06558
 - **出处：** arXiv 2026
 - **论文：** <https://arxiv.org/abs/2607.06558>

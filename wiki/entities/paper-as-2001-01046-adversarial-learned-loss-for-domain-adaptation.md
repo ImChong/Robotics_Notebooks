@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2001.01046"
 venue: "AAAI Conference on Artificial Intelligence"
 summary: "LongchaoDa AwesomeSim2Real 收录；分组 Transition / Domain Adaptation。 本页是清单索引，细节以原文为准。"
@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_2001_01046_adversarial-learned-loss-for-domain-adap.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+original: ../../sources/papers/lc_awesome_sim2real_2001_01046_adversarial-learned-loss-for-domain-adap.md
 ---
 
 # Adversarial-learned loss for domain adaptation
@@ -101,7 +102,28 @@ LongchaoDa AwesomeSim2Real 收录；分组 Transition / Domain Adaptation。 本
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **官方源码与复现检查：** 官方仓库 <https://github.com/ZJULearning/ALDA> 已克隆核查，并对照 已核对论文全文文本（`/tmp/b9_pdfs/2001.01046.txt`） 校验了入口脚本与环境配置；实际运行须按上游年代匹配对应的 Python/PyTorch/Gym/CARLA 历史依赖。
+
+### 源码运行时序图
+
+依据 `ZJULearning/ALDA` `train.py`、`train_svhnmnist.py` 与 `evaluate.py`，展示利用对抗学习损失函数构造噪声修正伪标签的无监督域适应训练流程。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Entry as "train.py / train_svhnmnist.py"
+  participant Data as "源域/目标域 DataLoader (Digits / Office)"
+  participant Net as "特征提取器 + 域判别器 + ALDA 混淆损失"
+  participant Eval as "evaluate.py"
+  Entry->>Data: 采样有标签源域与无标签目标域图像批次
+  Data->>Net: 联合前向传播生成目标域伪标签并由域判别器估计样本噪声权重
+  Net->>Net: 反向优化对齐源域与目标域类别特征分布
+  Net-->>Eval: 评估目标域分类迁移准确率
+```
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的分组标签当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

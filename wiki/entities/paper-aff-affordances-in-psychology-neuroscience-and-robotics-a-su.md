@@ -12,8 +12,7 @@ related:
   - ../overview/affordance-awesome-technology-map.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
-original:
-  - ../../sources/papers/jamone-affordances-survey.md
+original: ../../sources/papers/affordance_awesome_affordances-in-psychology-neuroscience-and-robotics-a-su.md
 sources:
   - ../../sources/papers/jamone-affordances-survey.md
   - ../../sources/papers/affordance_awesome_affordances-in-psychology-neuroscience-and-robotics-a-su.md
@@ -70,6 +69,10 @@ flowchart LR
 - 这是跨学科综述，不是统一训练协议或排行榜。人类实验、神经观察和机器人案例的证据类型不可互换。
 - 直接感知不等于没有中间计算；看到候选动作也不等于自动执行或一定成功。§VI 将概率表示、分阶段发展式学习、以及用效果预测支撑符号规则列为研究方向，未确立跨任务最优算法。
 - 未找到属于这篇综述的统一实现或权重，不将其中引用的各项研究误写为综述的复现代码。
+
+### 源码运行时序图
+
+**不适用**：已核对全文文本（`/tmp/b9_pdfs/paper-aff-affordances-in-psychology-neuroscience-and-robotics-a-su.txt`），未见可直接运行且完整开源的对应代码入口，故不绘制源码运行时序图。
 
 ## 关联页面
 

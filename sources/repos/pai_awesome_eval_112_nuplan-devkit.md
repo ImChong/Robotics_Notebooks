@@ -11,6 +11,8 @@
 - **代码：** <https://github.com/motional/nuplan-devkit>
 - **清单摘要：** End-to-end planning evaluation stack with documented metrics and simulation loops.
 - **沉淀到 wiki：** [`wiki/entities/painode-112-nuplandevkit.md`](../../wiki/entities/painode-112-nuplandevkit.md)
+- **核对范围：** 核查 awesome-physical-ai 清单条目元数据及所涉外部仓库状态。
+- **通读：** 已完成
 
 ---
 

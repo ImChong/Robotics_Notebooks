@@ -13,6 +13,8 @@
 - **为什么值得保留：** 它将品牌设计原则转成代理可执行的过程和 SVG 检查工具，并为机器人产品、实验室与开源项目提供一套可复用的视觉身份设计参考；与机器人控制和建模工具无直接集成。
 - **开源状态：** 已开源。README 同时说明 `assets/library/svg/` 内第三方品牌 Logo 属于其各自商标，仅用于参考与教育，不受仓库 MIT 许可覆盖。
 - **沉淀到 wiki：** 是 → [`wiki/entities/logo-design-skill.md`](../../wiki/entities/logo-design-skill.md)
+- **核对范围：** 核查 `kaankiziltug/logo-design-skill` `README.md` 与 `skills/logo-design/scripts/concept_sheet.py`。
+- **通读：** 已完成
 
 ## README 要点（归纳，2026-10-15）
 

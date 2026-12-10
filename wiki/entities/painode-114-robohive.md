@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, eval]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-10
 code: https://github.com/vikashplus/robohive
 summary: "Benchmarking suite with standardized tasks and scoring across manipulation and locomotion."
 related:
@@ -15,6 +15,7 @@ sources:
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/repos/pai_awesome_eval_114_robohive.md
 ---
 
 # RoboHive
@@ -64,9 +65,28 @@ Benchmarking suite with standardized tasks and scoring across manipulation and l
 | 官方入口 | <https://github.com/vikashplus/robohive> |
 | 代码/仓库 | <https://github.com/vikashplus/robohive> |
 | 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
+
+## 源码运行时序图
+
+依据 `vikashplus/robohive` `robohive/utils/examine_env.py`（官方 quickstart `python -m robohive.utils.examine_env -e FrankaReachRandom-v0`），展示 MuJoCo Gym 环境初始化、策略 rollout 与轨迹保存流程。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant CLI as "robohive/utils/examine_env.py"
+  participant Gym as "robohive.utils.gym.make(env_name)"
+  participant MJ as "MuJoCo 物理仿真"
+  participant Pol as "Policy (rand_policy / .pickle)"
+  participant Out as "paths.pickle & 2D 曲线"
+  CLI->>Gym: 解析 --env_name 与 --policy_path 并创建环境
+  loop 逐个 Episode 与步长
+    Gym->>Pol: 传入观测 obs 计算动作 action
+    Pol->>MJ: gym.step(action) 并推进物理状态
+  end
+  CLI-->>Out: 通过 paths_utils.plot 保存轨迹 pickle 与可视曲线
+```
 
 ## 局限与风险
 

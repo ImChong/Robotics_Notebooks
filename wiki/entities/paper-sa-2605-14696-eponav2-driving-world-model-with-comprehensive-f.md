@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2605_14696_eponav2-driving-world-model-with-compreh.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original: ../../sources/papers/sun_awesome_wm_2605_14696_eponav2-driving-world-model-with-compreh.md
 ---
 
 # EponaV2
@@ -97,10 +98,18 @@ Driving world model with comprehensive future reasoning.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 工程实践
+
+- 依据 [arXiv:2605.14696](https://arxiv.org/abs/2605.14696) 核对的方法与实验设置进行设计对比；复现前需重点核实输入观测分辨率、控制频率、训练数据配比与真机硬件接口约束。
+
+## 源码运行时序图
+
+**不适用**（已核查官方声明仓库 `JiaweiXu8/EponaV2 @ 3068e37`，目前仅含 2 个文件与占位 `README.md`，尚无可运行训练或推理入口）。
 
 ## 关联页面
 

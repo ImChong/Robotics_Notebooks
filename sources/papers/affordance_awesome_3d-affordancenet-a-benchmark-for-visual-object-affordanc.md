@@ -11,6 +11,8 @@
 - **论文：** <https://arxiv.org/abs/2103.16397>
 - **代码：** 清单未标注（需到论文 / 项目页核实）
 - **沉淀到 wiki：** [`wiki/entities/paper-aff-2103-16397-3d-affordancenet-a-benchmark-for-visual-object-affordanc.md`](../../wiki/entities/paper-aff-2103-16397-3d-affordancenet-a-benchmark-for-visual-object-affordanc.md)
+- **核对范围：** 已核对论文全文文本（`/tmp/b9_pdfs/2103.16397.txt`），并核查关联代码公开边界。
+- **通读：** 已完成
 
 ---
 

@@ -7,6 +7,8 @@
 - **模型权重：** <https://huggingface.co/hi3d-official/Hi3Dv1.0>
 - **在线体验：** <https://huggingface.co/spaces/ilcve21/Sparc3D>（由官方 GitHub README 列为 Live Demo）
 - **收录日期：** 2026-10-23
+- **核对范围：** 对照官方开源公告与 `hi3d-official/Hi3Dv1.0` 推理仓库核对完成。
+- **通读：** 已完成
 
 ## 一句话
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 project_id: aff-recent-advances-of-deep-robotic-affordance-learning-a-re
 doi: "10.1109/TCDS.2023.3277288"
 venue: "IEEE TCDS 2023"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_recent-advances-of-deep-robotic-affordance-learning-a-re.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_recent-advances-of-deep-robotic-affordance-learning-a-re.md
 ---
 
 # Recent Advances of Deep Robotic Affordance Learning
@@ -107,6 +108,14 @@ flowchart TD
 2. **仅知可行性不足以规划长程任务**：动作可能性图忽略动作对环境状态的改变，多步工具操作依赖结合 `p̂_AF` 过滤与部分动力学模型 `P̂_I`。
 3. **关键点表示存在几何与物理盲区**：稀疏关键点难以刻画柔性/形变物体受力与形变，需结合形状补全（如 kPAM-SC）或触觉/力觉模态。
 4. **观测假设隐含不可见物理属性**：RGB-D 无法感知温度、软硬、透明材质或反光，单纯视觉容易给出危险或错误的可抓取判断。
+
+## 工程实践
+
+- **复现定位：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-recent-advances-of-deep-robotic-affordance-learning-a-re.txt`）；当前条目的原始论文/目录档案未附带可直接运行且经验证的独立官方代码仓库（或仓库尚未开源），实际工程集成建议结合原文架构图自建模块并用本库相关可运行基线交叉对比。
+
+### 源码运行时序图
+
+**不适用**：已核对全文文本（`/tmp/b9_pdfs/paper-aff-recent-advances-of-deep-robotic-affordance-learning-a-re.txt`），原文与 `awesome-affordance-learning` 索引页未提供可独立下载运行并对齐的开源入口仓库（或作者尚未释出可运行源码），故不生成源码运行时序图。
 
 ## 常见误区或局限
 

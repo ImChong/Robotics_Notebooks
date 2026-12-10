@@ -5,6 +5,8 @@
 - **代码：** <https://github.com/Serial-Studio/Serial-Studio>；[仓库归档](../repos/serial-studio.md)
 - **入库日期：** 2026-10-02
 - **一句话说明：** 官方硬件遥测仪表盘入口，展示机器人、电机、IMU、工业总线的可视化与记录应用。
+- **核对范围：** 对照 `serial-studio.com` 产品定位与 `Serial-Studio/Serial-Studio` 仓库 GPL/Pro 分层核对完成。
+- **通读：** 已完成
 
 ## 项目页开放核查
 

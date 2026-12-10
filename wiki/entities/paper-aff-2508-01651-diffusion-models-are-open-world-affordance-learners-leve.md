@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-10
 project_id: aff-diffusion-models-are-open-world-affordance-learners-leve
 arxiv: "2508.01651"
 venue: "ECCV 2026"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_diffusion-models-are-open-world-affordance-learners-leve.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_diffusion-models-are-open-world-affordance-learners-leve.md
 ---
 
 # DAG
@@ -91,7 +92,26 @@ flowchart LR
 - 开源状态清单未标注，入库时未打开项目页核查，复现前请自行确认。
 - 要深读：从原文入手，再回综述实体页对照 perception → reasoning → action 的位置。
 
-## 常见误区
+## 工程实践
+
+- **官方代码与运行检查：** 官方实现位于 <https://github.com/hq-King/DAG>，已完成仓库目录、README 与核心入口脚本静态核对；使用前须自行准备对应数据集与预训练权重并确认各下游依赖许可。
+
+### 源码运行时序图
+
+依据 `hq-King/DAG` `model/DAG.py`、`data_utils/dataset_PIAD.py`、`inference.py` 与 `evalization.py`，展示扩散先验辅助开放世界 3D/2D Affordance 预测链路。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant CLI as "inference.py / evalization.py (config_*.yaml)"
+  participant Data as "data_utils/dataset_PIAD.py & dataset_point.py"
+  participant Model as "model/DAG.py & Longclip / SDXL 特征"
+  CLI->>Data: 按 seen/unseen 配置读取多模态点云与图像输入
+  Data->>Model: 提取扩散内部特征与文本提示语义并与点特征对齐
+  Model-->>CLI: 生成开放词汇 Affordance 响应并完成指标评估
+```
+
+## 局限与风险：常见误区
 
 1. 不要把分类标签当作论文结论；标签来自清单维护者的归类。
 2. 不要把本页当作方法证明；它只是清单入口。

@@ -11,6 +11,8 @@
 - **入库日期：** 2026-09-06
 - **一句话说明：** 浏览器 **3D 解剖探索器**：BodyParts3D 4.0 成人男性参考 **2,234** 可选 mesh、**15** 系统层、**3,432** FMA 概念检索与 exploded view；React + Three.js + shadcn/ui。
 - **沉淀到 wiki：** 是 → [`wiki/entities/human-atlas.md`](../../wiki/entities/human-atlas.md)
+- **核对范围：** 核查 `ashemag/human-atlas` `README.md`、`package.json` 与 `app/agent-tools.ts`（`registerAtlasTools`）。
+- **通读：** 已完成
 
 ## 开源边界（步骤 2.5）
 

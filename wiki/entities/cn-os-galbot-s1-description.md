@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-10
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -13,6 +13,7 @@ sources:
 summary: "银河通用 开源项目 galbot_s1_description（本体模型资产）：官方本体模型资产（URDF/MJCF/USD），供仿真、训练与部署引用…"
 institutions:
   - galbot
+original: ../../sources/repos/galbot_s1_description.md
 ---
 
 # galbot_s1_description
@@ -58,6 +59,10 @@ flowchart LR
   MJCF --> USE
   USD --> USE
 ```
+
+## 源码运行时序图
+
+**不适用**：经核查 `GalaxyGeneralRobotics/galbot_s1_description` 仓库，仅包含 Galbot S1 机器人的 URDF、MJCF、USD 及纹理网格静态描述文件，不含可独立运行的控制或仿真脚本。
 
 ## 工程实践
 

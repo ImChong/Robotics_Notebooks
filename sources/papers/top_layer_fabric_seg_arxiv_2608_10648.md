@@ -10,6 +10,8 @@
 - **作者：** Wenbo Dong、Dipankar Bhattacharya、Akinari Kobayashi、Akira Seino、Fuyuki Tokuda、Xuzhao Huang、Kai Tang、Norman C. Tien、Kazuhiro Kosuge
 - **机构：** 香港大学（HKU）；大阪大学（Osaka）
 - **入库日期：** 2026-08-18
+- **通读：** 已完成
+- **核对范围：** 已核对 `arXiv:2608.10648v1` 论文 PDF 全文并核实仓库 `bhattner143/top-layer-fab-seg` 为空仓。
 - **一句话说明：** 布料分拣要精确分割最上层；在 encoder-decoder 上加 edge-aware 与 shape-aware（CAD 参考 mask）两路监督。
 
 ## 开源状态（步骤 2.5）

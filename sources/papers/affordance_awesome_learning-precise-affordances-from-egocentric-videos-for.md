@@ -11,6 +11,8 @@
 - **论文：** <https://openaccess.thecvf.com/content/ICCV2025/html/Li_Learning_Precise_Affordances_from_Egocentric_Videos_for_Robotic_Manipulation_ICCV_2025_paper.html>
 - **代码：** 清单未标注（需到论文 / 项目页核实）
 - **沉淀到 wiki：** [`wiki/entities/paper-aff-learning-precise-affordances-from-egocentric-videos-for.md`](../../wiki/entities/paper-aff-learning-precise-affordances-from-egocentric-videos-for.md)
+- **核对范围：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-learning-precise-affordances-from-egocentric-videos-for.txt`），并核查关联代码公开边界。
+- **通读：** 已完成
 
 ---
 

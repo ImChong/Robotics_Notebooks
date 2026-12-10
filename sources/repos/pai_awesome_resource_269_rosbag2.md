@@ -11,6 +11,8 @@
 - **代码：** <https://github.com/ros2/rosbag2>
 - **清单摘要：** Standard ROS 2 recording and replay pipeline for debugging and incident analysis.
 - **沉淀到 wiki：** [`wiki/entities/painode-269-xrosbag2.md`](../../wiki/entities/painode-269-xrosbag2.md)
+- **核对范围：** 核查 awesome-physical-ai 清单条目元数据及所涉外部仓库状态。
+- **通读：** 已完成
 
 ---
 

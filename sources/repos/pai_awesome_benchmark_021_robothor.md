@@ -11,6 +11,8 @@
 - **代码：** 未在清单中标注
 - **清单摘要：** Navigation benchmark focused on sim-to-real transfer and unseen-scene generalization.
 - **沉淀到 wiki：** [`wiki/entities/painode-021-robothor.md`](../../wiki/entities/painode-021-robothor.md)
+- **核对范围：** 核查 awesome-physical-ai 清单条目元数据及所涉外部仓库状态。
+- **通读：** 已完成
 
 ---
 

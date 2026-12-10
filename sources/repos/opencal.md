@@ -9,6 +9,8 @@
 - **配套论文：** <https://arxiv.org/abs/2509.02865>
 - **入库日期：** 2026-10-23
 - **一句话说明：** 开源计算轴向光刻打印机项目，包含运行于 Raspberry Pi 5 的控制软件；配合 CAL-hardware、Tomo 与 VAMToolbox 完成机器搭建和投影打印。
+- **核对范围：** 核查 `computed-axial-lithography/OpenCAL` `README.md` 与 `opencal/__main__.py`。
+- **通读：** 已完成
 
 ## 开源状态核查（2026-10-23）
 

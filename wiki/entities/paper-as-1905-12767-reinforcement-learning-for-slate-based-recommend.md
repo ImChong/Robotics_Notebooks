@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "1905.12767"
 summary: "LongchaoDa AwesomeSim2Real 收录；分组 Recommender System Environments。 本页是清单索引，细节以原文为准。"
 related:
@@ -15,6 +15,7 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_1905_12767_reinforcement-learning-for-slate-based-r.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+original: ../../sources/papers/lc_awesome_sim2real_1905_12767_reinforcement-learning-for-slate-based-r.md
 ---
 
 # Reinforcement Learning for Slate-based Recommender Systems
@@ -93,7 +94,15 @@ LongchaoDa AwesomeSim2Real 收录；分组 Recommender System Environments。 �
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **工程应用边界：** 已核对论文全文文本（`/tmp/b9_pdfs/1905.12767.txt`）；当前核心思想适合作为域适应/域随机化或延迟/鲁棒性对照机制引入现代强化学习或仿真平台（如 Isaac Lab / MuJoCo），而不必照搬原文早期实验环境栈。
+
+### 源码运行时序图
+
+**不适用**：已核对论文全文文本（`/tmp/b9_pdfs/1905.12767.txt`），Awesome Sim2Real 目录与原文中未直接绑定单独维护至今的官方可运行入口仓库（或属于综述/早期未释出源码论文），故不生成源码运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的分组标签当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

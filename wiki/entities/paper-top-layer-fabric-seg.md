@@ -14,6 +14,7 @@ sources:
   - ../../sources/papers/top_layer_fabric_seg_arxiv_2608_10648.md
   - ../../sources/repos/top-layer-fab-seg.md
   - ../../sources/blogs/wechat_embodied_station_contact_predict_adapt_10_papers_2026-08-18.md
+original: ../../sources/papers/top_layer_fabric_seg_arxiv_2608_10648.md
 summary: "顶层布料分割（ICMA 2025，HKU/大阪）：edge-aware + shape-aware（CAD mask）监督 encoder-decoder。论文给 GitHub，入库日仓为空。"
 ---
 
@@ -73,9 +74,12 @@ flowchart LR
 
 | 项 | 建议 |
 |----|------|
-| 源码运行时序图 | **不适用**（GitHub 空仓） |
 | 落地 | 先自备真机叠布数据；不要等官方仓 |
 | 下游 | mask 之后才是吸盘/夹爪轨迹，本文停在感知 |
+
+## 源码运行时序图
+
+**不适用**（官方声明仓 `bhattner143/top-layer-fab-seg` 经核查为空仓库、无提交与源码文件，无法对齐可运行入口）。
 
 ## 实验与评测
 

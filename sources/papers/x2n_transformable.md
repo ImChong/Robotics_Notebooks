@@ -6,6 +6,8 @@
 - **类型：** paper
 - **来源：** arXiv (https://arxiv.org/abs/2604.21541)
 - **入库日期：** 2026-05-03
+- **通读：** 已完成
+- **核对范围：** 已核对 `arXiv:2604.21541v2` 论文 PDF 全文（X2-N 双模态变形机构与全身强化学习控制框架及多地形实机验证）。
 - **最后更新：** 2026-05-03
 - **一句话说明：** A high-DoF transformable robot with dual-mode locomotion (humanoid/wheel-legged) and an RL-based whole-body control framework.
 

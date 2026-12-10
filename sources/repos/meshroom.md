@@ -10,6 +10,8 @@
 - **后端算法库：** https://github.com/alicevision/AliceVision
 - **克隆：** `https://github.com/alicevision/Meshroom.git`
 - **许可：** MPL-2.0
+- **通读：** 已完成
+- **核查说明：** 已核对 `alicevision/Meshroom @ 972f199` `README.md` 与节点图架构说明。
 - **版本（入库时）：** 2025.1 系列（README / meshroom.org 新闻；GitHub `develop` 分支持续开发）
 - **入库日期：** 2026-09-08
 - **一句话说明：** 开源节点式视觉编程框架：用图（Graph）编排多视图摄影测量、相机跟踪、HDR 全景、纹理与插件化 ML 节点；默认捆绑 AliceVision 摄影测量管线，并可通过 MeshroomHub 插件扩展至 3DGS（MrGSplat）等。

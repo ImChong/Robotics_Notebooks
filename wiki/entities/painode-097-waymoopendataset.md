@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, dataset]
 status: complete
-updated: 2026-10-02
+updated: 2026-12-10
 summary: "Large-scale real-world driving dataset used for perception, motion forecasting, and closed-loop autonomy studies."
 related:
   - ../entities/awesome-physical-ai-natnew.md
@@ -14,6 +14,7 @@ sources:
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/repos/pai_awesome_dataset_097_waymo-open-dataset.md
 ---
 
 # Waymo Open Dataset
@@ -61,7 +62,6 @@ Large-scale real-world driving dataset used for perception, motion forecasting, 
 |------|------|
 | 官方入口 | <https://waymo.com/open/> |
 | 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
 | 数据模态 | **多路激光雷达点云 + 多路相机 RGB** + 3D/2D 标注；运动预测子集为目标轨迹 + 地图（据官方简介，以官方文档 / 数据卡为准） |
 | 重定向就绪度 | **不适用**：大规模驾驶感知 / 运动预测 / 闭环自主研究语料，**无** 机器人关节或手姿字段，不能重定向成本体动作（据清单与官方简介判断，以官方文档 / 数据卡为准） |
 
@@ -76,6 +76,10 @@ flowchart LR
     B --> C["驾驶感知 / 运动预测 / 闭环自主研究"]
     B --> D["重定向限制: 无机器人关节或手姿字段 (不适用本体动作重定向)"]
 ```
+
+## 源码运行时序图
+
+**不适用**：该条目在 `awesome-physical-ai` 清单中属于基准榜单、教材书籍、开源社区、企业/实验室机构、学术会议、课程、数据集或期刊目录条目，未绑定独立可运行的程序源代码仓库。
 
 ## 局限与风险
 

@@ -8,6 +8,8 @@
 - **原始链接：** https://current-robotics.com/blog/currentworld
 - **发表日期：** 2026-08（公司首页标注 August 2026 · World Model）
 - **入库日期：** 2026-08-17
+- **通读：** 已完成
+- **核查说明：** 已通读官方博客归档及开源边界核查（确认未开源）。
 - **抓取方式：** 官方博客页面直接抓取（WebFetch）；公司首页 <https://current-robotics.com/> 交叉核对产品/论文入口
 - **一句话说明：** Current Robotics 把 **Curr-0** 缺的评测—纠正—后训练环做成 **CurrentWorld-0**：跨本体、多视角、力/触觉联合的动作条件 **交互世界模拟器**，策略 / Agent / 人类均可接管；失败状态可保存、回滚、分支，用于规模化评测与 Human-in-the-World-Model 后训练。
 

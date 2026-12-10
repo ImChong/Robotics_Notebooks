@@ -6,6 +6,8 @@
 - **分组：** Tactile World Action Models WAM
 - **编号：** 055/065
 - **入库日期：** 2026-08-10
+- **通读：** 已完成
+- **核对范围：** 已核对 `arXiv:2606.08737` 论文 PDF 全文，并克隆查验官方仓库 `LYFCLOUDFAN/Dream-Tac @ 14bab51` 目录树与入口脚本。
 - **arXiv：** 2606.08737
 - **出处：** arXiv 2026
 - **论文：** <https://arxiv.org/abs/2606.08737>

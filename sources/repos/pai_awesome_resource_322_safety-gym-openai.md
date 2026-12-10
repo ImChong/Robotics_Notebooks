@@ -11,6 +11,8 @@
 - **代码：** <https://github.com/openai/safety-gym>
 - **清单摘要：** Environments for benchmarking constrained and safe-exploration RL.
 - **沉淀到 wiki：** [`wiki/entities/painode-322-safetygymopenai.md`](../../wiki/entities/painode-322-safetygymopenai.md)
+- **核对范围：** 核查 awesome-physical-ai 清单条目及对应机构/工具仓库状态。
+- **通读：** 已完成
 
 ---
 

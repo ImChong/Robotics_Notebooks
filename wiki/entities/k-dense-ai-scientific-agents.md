@@ -7,11 +7,12 @@ tags:
   - caa-cfd
   - engineering
 status: complete
-updated: 2026-10-07
+updated: 2026-12-10
 summary: "Scientific Agents（K-Dense-AI/scientific-agents）是以 AGENTS.md 配置集合教代理按资深科学家/工程师方式思考，属于专业人设与工作规则示例，不是专用 CAE 求解器"
 sources:
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/k-dense-ai-scientific-agents.md
+original: ../../sources/repos/k-dense-ai-scientific-agents.md
 ---
 
 # Scientific Agents（K-Dense-AI/scientific-agents）
@@ -54,6 +55,23 @@ flowchart LR
 3. 小规模运行并逐项核对几何、网格、边界、求解状态和物理量，再决定是否扩大任务。
 
 文章所述的项目特征：以 AGENTS.md 配置集合教代理按资深科学家/工程师方式思考，属于专业人设与工作规则示例，不是专用 CAE 求解器。
+
+## 源码运行时序图
+
+依据 `K-Dense-AI/scientific-agents` `scripts/build.py`，展示该仓如何从唯一的真源 `scientific-agents/<slug>/AGENTS.md` 与 `catalog.json` 校验并批量生成 `CLAUDE.md`、`SKILL.md` 与插件清单（科学推理本身由外部 LLM 代理宿主加载配置文件后执行）。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant CLI as "python3 scripts/build.py [--check]"
+  participant Src as "scientific-agents/<slug>/AGENTS.md & catalog.json"
+  participant Gen as "衍生配置生成器 (build.py)"
+  participant Out as "CLAUDE.md / SKILL.md / marketplace.json / README.md"
+  CLI->>Src: 读取全部专家画像元数据并校验 11 个标准学科领域 (DOMAINS)
+  CLI->>Gen: 按 slug 排序并补全每条目录的 path 字段
+  Gen->>Out: 生成字节一致的 CLAUDE.md、带 frontmatter 的 SKILL.md 与插件清单
+  Gen-->>CLI: --check 模式下对比文件一致性，若过期则退出码 1
+```
 
 ## 局限与风险
 

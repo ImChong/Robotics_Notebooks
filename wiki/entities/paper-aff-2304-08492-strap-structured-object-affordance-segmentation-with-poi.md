@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-10
 project_id: aff-strap-structured-object-affordance-segmentation-with-poi
 arxiv: "2304.08492"
 venue: "arXiv 2023"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_strap-structured-object-affordance-segmentation-with-poi.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_strap-structured-object-affordance-segmentation-with-poi.md
 ---
 
 # STRAP
@@ -95,7 +96,26 @@ flowchart TD
 - 开源状态清单未标注，入库时未打开项目页核查，复现前请自行确认。
 - 要深读：从原文入手，再回综述实体页对照 perception → reasoning → action 的位置。
 
-## 常见误区
+## 工程实践
+
+- **官方代码与运行检查：** 官方实现位于 <https://github.com/LeiyaoCui/STRAP>，已完成仓库目录、README 与核心入口脚本静态核对；使用前须自行准备对应数据集与预训练权重并确认各下游依赖许可。
+
+### 源码运行时序图
+
+依据 `LeiyaoCui/STRAP` `train.sh` 与 `configs/train_cad120_*.yaml`，展示仅基于点标注监督的结构化物体多标签 Affordance 分割训练链路。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Script as "train.sh & configs/train_cad120_*.yaml"
+  participant Prep as "datasets/preprocess/CAD120 (点标注 keypoints.txt)"
+  participant Net as "STRAP (Transformer + 标签共现/空间亲和损失)"
+  Script->>Prep: 读取 CAD120 actor/object 划分与稀疏点标签
+  Script->>Net: 输入局部视觉特征并通过双亲和正则化扩散稠密监督
+  Net-->>Script: 输出多标签像素分割结果与 TensorBoard 评测记录
+```
+
+## 局限与风险：常见误区
 
 1. 不要把分类标签当作论文结论；标签来自清单维护者的归类。
 2. 不要把本页当作方法证明；它只是清单入口。

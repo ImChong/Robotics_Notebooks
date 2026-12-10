@@ -11,6 +11,8 @@
 - **论文：** <https://doi.org/10.1109/ICRA57147.2024.10610008>
 - **代码：** 清单未标注（需到论文 / 项目页核实）
 - **沉淀到 wiki：** [`wiki/entities/paper-aff-language-conditioned-affordance-pose-detection-in-3d-poi.md`](../../wiki/entities/paper-aff-language-conditioned-affordance-pose-detection-in-3d-poi.md)
+- **核对范围：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-language-conditioned-affordance-pose-detection-in-3d-poi.txt`），并核查关联代码公开边界。
+- **通读：** 已完成
 
 ---
 

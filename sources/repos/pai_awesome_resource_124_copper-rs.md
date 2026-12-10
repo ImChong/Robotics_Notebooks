@@ -11,6 +11,8 @@
 - **代码：** <https://github.com/copper-project/copper-rs>
 - **清单摘要：** OS for robots in Rust with deterministic replay.
 - **沉淀到 wiki：** [`wiki/entities/painode-124-copperrs.md`](../../wiki/entities/painode-124-copperrs.md)
+- **核对范围：** 核查 awesome-physical-ai 清单条目元数据及所涉外部仓库状态。
+- **通读：** 已完成
 
 ---
 

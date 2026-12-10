@@ -11,6 +11,8 @@
 - **代码：** <https://github.com/zita-ch/bipedal-robot-learning-collection>
 - **清单摘要：** Curated bipedal/humanoid robot-learning papers with a sim-to-real focus.
 - **沉淀到 wiki：** [`wiki/entities/painode-283-bipedalrobotlearningcollection.md`](../../wiki/entities/painode-283-bipedalrobotlearningcollection.md)
+- **核对范围：** 核查 awesome-physical-ai 清单条目及对应机构/工具仓库状态。
+- **通读：** 已完成
 
 ---
 

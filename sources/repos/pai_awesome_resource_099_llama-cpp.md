@@ -11,6 +11,8 @@
 - **代码：** <https://github.com/ggerganov/llama.cpp>
 - **清单摘要：** Quantized LLM inference.
 - **沉淀到 wiki：** [`wiki/entities/painode-099-llamacpp.md`](../../wiki/entities/painode-099-llamacpp.md)
+- **核对范围：** 核查 awesome-physical-ai 清单条目元数据及所涉外部仓库状态。
+- **通读：** 已完成
 
 ---
 

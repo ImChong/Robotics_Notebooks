@@ -18,6 +18,7 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2607_13017_flowwam-optical-flow-as-a-unified-action.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original: ../../sources/papers/sun_awesome_wm_2607_13017_flowwam-optical-flow-as-a-unified-action.md
 ---
 
 # FlowWAM
@@ -103,10 +104,38 @@ Optical flow as a unified action representation for WAMs.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 工程实践
+
+- 官方仓在 `Wan2.2-TI2V-5B` 上实现光流统一动作表征：服务端入口 `inference/flow_action_server.py` 通过 WebSocket（`msgpack + numpy`）按观测执行「RGB+Flow 联合去噪 → t=0 中间特征捕获 → `ActionExpertIDM` 动作解码」三阶段推理。
+
+## 源码运行时序图
+
+以下时序基于官方仓库 `YixiangChen515/FlowWAM @ 68abaa2` 中的 `inference/flow_action_server.py` 与 `inference/action_dit.py` 整理：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Client as RoboTwin 评测客户端
+    participant Srv as inference/flow_action_server.py
+    participant DiT as 双流 Video DiT (RGB + Flow)
+    participant Cap as inference/dual_stream_capture.py
+    participant IDM as ActionExpertIDM (inference/action_dit.py)
+
+    Client->>Srv: 建立 WebSocket 并接收模型 metadata
+    loop 闭环观测-控制
+        Client->>Srv: 发送当前 RGB 观测序列 (msgpack + numpy)
+        Srv->>DiT: Stage 1 从噪声联合去噪生成未来 RGB 与光流视频
+        DiT->>Cap: Stage 2 在 t=0 捕获各层 [rgb, flow] 隐藏状态
+        Srv->>IDM: Stage 3 将捕获特征通过交叉注意力注入 ActionExpertIDM 去噪
+        IDM-->>Srv: 返回归一化后动作块
+        Srv-->>Client: 下发连续多步机械臂执行动作
+    end
+```
 
 ## 关联页面
 

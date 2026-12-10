@@ -14,6 +14,7 @@ sources:
   - ../../sources/papers/real_bi_dex_grasp_arxiv_2608_10383.md
   - ../../sources/repos/real-bi-dex-grasp.md
   - ../../sources/blogs/wechat_embodied_station_contact_predict_adapt_10_papers_2026-08-18.md
+original: ../../sources/papers/real_bi_dex_grasp_arxiv_2608_10383.md
 summary: "真机双臂灵巧抓取（IROS 2026）：单视角点云 + DDPM 关节配置 + 在线力细化。Apache-2.0 训练/推理已开源，全集约 40GB 网盘。"
 ---
 

@@ -11,6 +11,8 @@
 - **作者：** Liqian Ma、Vaibhav Saxena、Utkarsh Aashu Mishra、Shuo Cheng、Yongxin Chen、Danfei Xu
 - **机构：** Georgia Institute of Technology（项目页与论文一致）；资助：NSF Award 2409016
 - **入库日期：** 2026-10-15
+- **通读：** 已完成
+- **核对范围：** 已核对 `arXiv:2610.19479v1` 论文 PDF 全文（含双层优化形式、元学习 rater 网络、KDE 分布重构及 Franka/MimicLabs 实验）。
 - **一句话说明：** 把仿真器的数据生成分布当作待优化对象：用探针数据集上的元梯度训练一个 rater 网络给每条仿真样本打效用分，再把效用映射到生成参数的密度上，定向生成仿真数据与少量真实演示协同训练策略。
 
 ## 开源状态（步骤 2.5）

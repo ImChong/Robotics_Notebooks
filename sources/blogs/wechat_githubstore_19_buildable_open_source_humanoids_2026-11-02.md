@@ -8,7 +8,8 @@
 - **原始链接：** https://mp.weixin.qq.com/s/UUwUAcKdVrlo-N60Oar3Xg
 - **发表日期：** 2026-11-02
 - **入库日期：** 2026-11-02
-- **抓取方式：** `scripts/fetch_wechat_article.py`（Chromium + 微信内置 UA），正文 4598 字符
+- **通读：** 已完成
+- **抓取方式：** `scripts/fetch_wechat_article.py`（Chromium + 微信内置 UA），正文 4598 字符；已通读全文并交叉核查各开源仓库 README 与提交记录。
 - **一句话说明：** 按成本从低到高列 19 个能自己 3D 打印或组装的开源人形 / 类人形机器人，给出价格、核心配置与开源地址。
 - **说明：** 19 个项目 → 19 个唯一节点：**新建 13、复用 6**。价格为文章表述，入库日未核实；GitHub 仓库经 `git ls-remote` 与浅克隆 README 核对，无 GitHub 仓库的项目只记文章表述。
 

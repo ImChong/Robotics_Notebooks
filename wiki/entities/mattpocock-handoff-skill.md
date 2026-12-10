@@ -7,7 +7,7 @@ tags:
   - productivity
   - agent-infrastructure
 status: complete
-updated: 2026-10-03
+updated: 2026-12-10
 related:
   - ./mattpocock-skills.md
   - ./humanlayer-skills.md
@@ -17,6 +17,7 @@ sources:
   - ../../sources/repos/mattpocock-skills.md
   - ../../sources/sites/skills-sh-mattpocock-selected-skills.md
 summary: "handoff 把当前会话压缩为 OS 临时目录下的交接文档，引用已有 spec/ADR/issue 路径，并建议下一 agent 应调用的 skills；适合 Cloud Agent 换会话续作。"
+original: ../../sources/repos/mattpocock-skills.md
 ---
 
 # handoff（Matt Pocock Skill）
@@ -66,6 +67,14 @@ flowchart TD
 - 可选 `argument-hint`：用户描述 **下一 session 焦点**
 - **suggested skills** 段：明示下一 agent 应 `Skill tool` 的名称
 - 敏感信息 redact
+
+## 工程实践
+
+- **部署与上下文交接：** 通过 `npx skills add mattpocock/skills` 或复制 `skills/productivity/handoff/SKILL.md` 到本地技能目录，在长会话上下文接近上限前主动触发，生成包含文件引用、已做验证与待办队列的交接文档。
+
+## 源码运行时序图
+
+**不适用**：经核查 `mattpocock/skills` `skills/productivity/handoff/`（含 `SKILL.md` 与 `agents/openai.yaml`），该技能为纯 Markdown 提示词与交接协议规范，不包含独立运行的可执行源码，实际文件读写与状态整理均由宿主编码代理完成。
 
 ## 常见误区或局限
 

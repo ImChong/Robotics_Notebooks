@@ -9,6 +9,8 @@
 - **分发包：** <https://www.npmjs.com/package/rea-agents>
 - **文档：** <https://rea.tools/guides/>
 - **入库日期：** 2026-10-09
+- **通读：** 已完成
+- **核对范围：** 已克隆核对 `morluto/rea @ bd1db58`（`README.md`、`package.json`、`scripts/rea.mjs` 及 `src/cli/` / `src/server/` 运行分发入口）。
 - **一句话说明：** 把本机反汇编、程序结构分析和受控运行观测等能力封装为统一 MCP Server 与 CLI，让编码代理可以分步调查二进制、JavaScript/Electron、网站、.NET、APK、固件等目标，并获得带来源证据的结果。
 
 ## 官方仓库核查

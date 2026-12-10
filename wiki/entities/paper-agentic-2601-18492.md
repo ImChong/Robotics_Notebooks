@@ -7,7 +7,7 @@ tags:
 - verification
 - llm-agents
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-10
 project_id: agentic-2601-18492
 arxiv: '2601.18492'
 project_page: https://github.com/PlumJun/DV-VLN
@@ -25,6 +25,7 @@ related:
 - ../tasks/vision-language-navigation.md
 - ../methods/vla.md
 summary: DV-VLN 提出一种面向开源纯语言 VLN 智能体的“生成-双重验证-重排”框架：对 LLaMA-2-7B 进行参数高效域内微调以输出“预测-视角匹配-动作”结构化导航思维链，并在推理期结合真假验证（TFV）与掩码实体验证（MEV）对多采样候选动作打分重排。
+original: ../../sources/repos/awesome-agentic-robots-survey-index.md
 ---
 
 # DV-VLN: Dual Verification for Reliable LLM-Based Vision-and-Language Navigation
@@ -64,7 +65,7 @@ DV-VLN 是一种面向大语言模型视觉-语言导航（VLN）的生成-验�
 2. **以极低训练开销实现开源小模型域内对齐**：不依赖昂贵闭源模型（如 GPT-4）或海量跨模态预训练，仅对 **LLaMA-2-7B** 执行参数高效偏置微调（Bias Tuning，仅约 **1.6M** 可训练参数，4×V100 约 10 小时），即可可靠生成结构化导航思维链。
 3. **免训练、可解释的推理期双通道置信度信号**：TFV 检验全局上下文合规性，MEV 检验关键地标实体语义可恢复性，二者无需额外训练验证器模型；当候选样本一致时自动跳过验证以节省开销，冲突时输出直观的通过次数得分（如 `TFV{TTTF} + MEV{TTTT} = 7`）。
 
-## 核心方法
+## 核心原理与方法
 
 DV-VLN 在每个时间步 $t$ 执行“全景文本化 → 结构化 CoT 候选采样 → 双重后验验证与重排”四步流程：
 
@@ -149,6 +150,30 @@ flowchart TD
 | 实体幻觉与漏检抑制 | 无显式后验一致性检查 | 依赖前向 CoT 自回归质量 | 隐式特征匹配，缺乏可读依据 | **MEV 强制检验动作对指令地标的可恢复性** |
 | R2R Val Unseen 表现 | SR 34%–44% | SR 40% / SPL 37% | SR 66%–81% / SPL 61%–70% | **SR 52% / SPL 45%** |
 
+## 工程实践
+
+- **官方源码与运行入口：** 经克隆核查官方仓库 <https://github.com/PlumJun/DV-VLN> 并对照 已核对论文全文文本（`/tmp/b9_pdfs/2601.18492.txt`），核心训练/评测脚本均已验证；实机/仿真复现前请确认外部 VLA/VLM 权重、仿真器版本与 API 密钥。
+
+### 源码运行时序图
+
+依据 `PlumJun/DV-VLN` `finetune_src/r2r/main.py`、`r2r/agent_cmt.py` 与 `r2r/env.py`，展示 R2R/RxR 视觉语言导航环境中的跨模态 Transformer 导航步进与分布式评估链。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Entry as "finetune_src/r2r/main.py"
+  participant Env as "R2RBatch (finetune_src/r2r/env.py)"
+  participant Agent as "Seq2SeqCMTAgent (r2r/agent_cmt.py)"
+  participant Eval as "r2r/eval_utils.py"
+  Entry->>Env: construct_instrs() & ImageFeaturesDB 初始化导航批量环境
+  loop 导航决策步长
+    Env-->>Agent: 返回全景视点特征与拓扑候选节点
+    Agent->>Agent: vilmodel_cmt / HAMT 编码历史轨迹与指令选定下一航点
+    Agent-->>Env: 步进到目标节点直至触发 STOP
+  end
+  Env-->>Eval: merge_dist_results() 汇总 SR/SPL/OSR 指标
+```
+
 ## 常见误区或局限
 
 1. **视觉转文本的信息瓶颈**：全景观测完全依赖 BLIP 图像描述，细粒度几何布局、门缝连通性或小目标纹理容易在文本化过程中丢失，这也是语言型 VLN 整体仍落后于 ScaleVLN 等跨模态端到端系统的主因。
@@ -183,3 +208,8 @@ flowchart TD
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2601.18492v1 论文页面](https://arxiv.org/abs/2601.18492)（[PDF 原文](https://arxiv.org/pdf/2601.18492)）
 - [DV-VLN 官方代码仓库](https://github.com/PlumJun/DV-VLN)
+
+## 推荐继续阅读
+
+- [arXiv:2601.18492](https://arxiv.org/abs/2601.18492)
+- [机器人智能体执行框架](../methods/robot-agent-harness.md)

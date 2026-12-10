@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, list]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-10
 code: https://github.com/zubair-irshad/awesome-robotics-3d
 summary: "3D vision for robotics."
 related:
@@ -15,6 +15,7 @@ sources:
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/repos/pai_awesome_list_280_awesome-robotics-3d.md
 ---
 
 # Awesome Robotics 3D
@@ -64,9 +65,12 @@ sources:
 | 官方入口 | <https://github.com/zubair-irshad/Awesome-Robotics-3D> |
 | 代码/仓库 | <https://github.com/zubair-irshad/awesome-robotics-3d> |
 | 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
+
+## 源码运行时序图
+
+**不适用**：该条目所指向的仓库（https://github.com/zubair-irshad/awesome-robotics-3d）在 `awesome-physical-ai` 清单中定位为专题资源收集目录，不包含可独立运行的仿真/控制主循环代码。
 
 ## 局限与风险
 

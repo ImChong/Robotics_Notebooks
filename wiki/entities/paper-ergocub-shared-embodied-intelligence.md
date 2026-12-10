@@ -20,6 +20,7 @@ sources:
   - ../../sources/repos/paper-sartore-2025-ergocub-nmi.md
   - ../../sources/repos/ami-iit-adam.md
   - ../../sources/repos/gbionics-shared-controllers.md
+original: ../../sources/repos/paper-sartore-2025-ergocub-nmi.md
 summary: "ergoCub（IIT×INAIL，Nat Mach Intell 2026）：shared embodied intelligence 架构联合优化人形硬件连杆与分层控制参数，目标为人体 L5–S1 等生物力学指标与行走鲁棒性；论文脚本 + adam + shared-controllers 已开源。"
 ---
 

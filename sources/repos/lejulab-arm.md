@@ -8,6 +8,8 @@
 - **模型部署文档：** <https://www.lejubfm.lejurobot.com/docs/bfm/deployment>
 - **关联数据：** [LET-HumanMotion-Roban2](https://atomgit.com/OpenLET/LET-HumanMotion-Roban2.git)（数据需单独申请）
 - **一句话说明：** 乐聚公开的人形机器人运控部署平台；LejuBFM 文档指向该仓库中的 sonic/heft 基模、配套轨迹与 Roban 2.2 部署配置。
+- **核对范围：** 核查 `AtomGit:OpenLET/Lejulab_ARM` `README.md`、`CMakeLists.txt`、`src/leju_launch/launch/load_mujoco_sim.launch` 与 `demo/arm_sine_track/arm_sine_track.cpp`。
+- **通读：** 已完成
 
 ## 官方公开状态与边界
 

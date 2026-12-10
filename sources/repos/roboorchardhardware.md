@@ -10,6 +10,8 @@
 - **入库日期：** 2026-09-06
 - **一句话说明：** 地平线 开源项目 RoboOrchardHardware（本体模型资产），见 [国内具身开源全景](../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md)。
 - **沉淀到 wiki：** [`wiki/entities/cn-os-roboorchardhardware.md`](../../wiki/entities/cn-os-roboorchardhardware.md)
+- **核对范围：** 核查 `HorizonRobotics/RoboOrchardHardware` `README.md` 与 `3d_print_assets/*.step`（纯 3D 打印结构件）。
+- **通读：** 已完成
 
 ## 开源状态
 

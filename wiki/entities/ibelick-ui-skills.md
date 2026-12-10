@@ -11,7 +11,7 @@ tags:
   - mcp
   - agent-infrastructure
 status: complete
-updated: 2026-10-07
+updated: 2026-12-10
 related:
   - ./find-skills-skill.md
   - ./anthropic-frontend-design-skill.md
@@ -21,9 +21,16 @@ sources:
   - ../../sources/repos/ibelick-ui-skills.md
   - ../../sources/sites/ui-skills.md
 summary: "UI Skills 是面向设计工程的策展型 Agent Skills 目录，提供网站目录、CLI 与 MCP 入口，让编码代理按主题和任务发现并读取 UI 技能 Markdown。"
+original:
+  - ../../sources/repos/ibelick-ui-skills.md
+  - ../../sources/sites/ui-skills.md
 ---
 
 # UI Skills（ibelick/ui-skills）
+
+## 一句话定义
+
+UI Skills（`ibelick/ui-skills`）是一个面向设计工程（Design Engineering）的策展型 Agent Skills 目录与分发系统，提供网页目录、CLI（`ui-skills`）与远端 MCP（`list_skills`/`get_skill`）来按主题精确拉取 UI 设计约束技能。
 
 **UI Skills** 是一个面向设计工程的策展型 Agent Skills 目录：通过站点、CLI 和 MCP，让编码代理按任务查找、筛选并读取 UI 相关的技能说明；它提供目录与内容传递，不替代代理本身的代码执行能力。
 
@@ -36,7 +43,7 @@ summary: "UI Skills 是面向设计工程的策展型 Agent Skills 目录，提�
 | MCP | Model Context Protocol | 让兼容客户端通过工具调用读取目录与技能正文 |
 | MIT | Massachusetts Institute of Technology License | 仓库采用的宽松开源许可证名称 |
 
-## 核心信息
+## 为什么重要与核心信息
 
 | 项目 | 内容 |
 |------|------|
@@ -48,7 +55,7 @@ summary: "UI Skills 是面向设计工程的策展型 Agent Skills 目录，提�
 | 授权 | 仓库 package metadata 标为 MIT；目录中收录的第三方技能仍需分别遵循其各自来源许可 |
 | 核查版本 | 仓库 `package.json` 于 2026-10-07 查看为 `0.2.4`；目录会持续变化 |
 
-## 目录如何组织
+## 核心原理：目录与分发组织
 
 仓库将每个目录项整理成可检索的 registry 记录，包含 slug、发布者、上游仓库、原始文件地址、GitHub 页面、显示名称、描述和可选主题。主题覆盖 accessibility、motion、systems、visual、interaction、performance，以及多种前端框架和工具方向。
 
@@ -74,7 +81,7 @@ flowchart TD
 
 关键边界是目录返回可供代理使用的技能文本和定位信息；最终实现仍取决于代理、应用仓库上下文及开发者验证。
 
-## 使用方式
+## 工程实践与使用方式
 
 ### CLI
 
@@ -105,7 +112,7 @@ MCP 服务运行在 [`https://www.ui-skills.com/mcp`](https://www.ui-skills.com/
 - 为常见前端框架、Three.js、Remotion 等工作查找特定技能。
 - 将代理已有上下文限制在少数相关技能，减少一次性装入完整目录带来的噪声。
 
-## 运行时序
+## 源码运行时序图
 
 ```mermaid
 sequenceDiagram

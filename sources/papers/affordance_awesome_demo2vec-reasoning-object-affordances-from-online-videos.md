@@ -11,6 +11,8 @@
 - **论文：** <https://openaccess.thecvf.com/content_cvpr_2018/papers/Fang_Demo2Vec_Reasoning_Object_CVPR_2018_paper.pdf>
 - **代码：** 清单未标注（需到论文 / 项目页核实）
 - **沉淀到 wiki：** [`wiki/entities/paper-aff-demo2vec-reasoning-object-affordances-from-online-videos.md`](../../wiki/entities/paper-aff-demo2vec-reasoning-object-affordances-from-online-videos.md)
+- **核对范围：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-demo2vec-reasoning-object-affordances-from-online-videos.txt`），并核查关联代码公开边界。
+- **通读：** 已完成
 
 ---
 

@@ -7,6 +7,8 @@
 - **作者：** Boston Dynamics（官方团队）
 - **原始链接：** https://bostondynamics.com/blog/robot-hands-for-modern-ai-and-real-work/
 - **入库日期：** 2026-10-08
+- **通读：** 已完成
+- **核对范围：** 已通读 `bostondynamics.com/blog/robot-hands-for-modern-ai-and-real-work/` 全文（新一代 Atlas 13-DoF 直接驱动四指手设计取舍与 Sim2Real 可仿真性要点）。
 - **一句话说明：** 介绍新一代 Atlas 13-DoF 直接驱动灵巧手如何在操作能力、力量、耐用、成本、维修和感知间取舍，并将仿真保真度作为 sim-to-real 强化学习的硬件设计目标。
 
 ## 核心摘录（归纳，非全文）

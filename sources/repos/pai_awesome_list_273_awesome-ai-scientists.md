@@ -11,6 +11,8 @@
 - **代码：** <https://github.com/natnew/awesome-ai-scientists>
 - **清单摘要：** AI scientist systems for literature intelligence, hypothesis generation, experiment planning, and scientific communication.
 - **沉淀到 wiki：** [`wiki/entities/painode-273-awesomeaiscientists.md`](../../wiki/entities/painode-273-awesomeaiscientists.md)
+- **核对范围：** 核查 awesome-physical-ai 清单条目元数据及所涉外部仓库状态。
+- **通读：** 已完成
 
 ---
 

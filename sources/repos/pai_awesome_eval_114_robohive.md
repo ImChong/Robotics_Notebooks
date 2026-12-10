@@ -11,6 +11,8 @@
 - **代码：** <https://github.com/vikashplus/robohive>
 - **清单摘要：** Benchmarking suite with standardized tasks and scoring across manipulation and locomotion.
 - **沉淀到 wiki：** [`wiki/entities/painode-114-robohive.md`](../../wiki/entities/painode-114-robohive.md)
+- **核对范围：** 核查 awesome-physical-ai 清单条目元数据及所涉外部仓库状态。
+- **通读：** 已完成
 
 ---
 

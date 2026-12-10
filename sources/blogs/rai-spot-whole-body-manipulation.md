@@ -4,6 +4,8 @@
 - **机构：** 机器人与人工智能研究所（RAI Institute）
 - **发布日期：** 2026-10-27
 - **入库日期：** 2026-10-29
+- **通读：** 已完成
+- **核对范围：** 已通读 RAI Institute 官方技术博客 `whole-body-manipulation-outside-the-lab/` 全文（Spot 五目深度相机机载感知、Crossfade RL 蒸馏及 15 kg 轮胎室外全身操作验证）。
 - **原文：** <https://rai-inst.com/resources/blog/whole-body-manipulation-outside-the-lab/>
 - **主要贡献者：** Leonor Fermoselle、Maks Sorokin 等
 - **开放情况：** 截至入库日，文章未提供本系统训练、部署代码或权重链接；不据此推断其他项目的开放状态。

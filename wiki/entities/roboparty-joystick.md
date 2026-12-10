@@ -2,7 +2,7 @@
 type: entity
 tags: [humanoid, teleoperation, android, kotlin, ble, udp, control-interface, open-source, roboparty]
 status: complete
-updated: 2026-10-27
+updated: 2026-12-10
 project_id: roboparty-joystick
 code: https://github.com/Roboparty/roboparty_joystick
 related:
@@ -15,6 +15,7 @@ related:
 sources:
   - ../../sources/repos/roboparty_joystick.md
 summary: "roboparty_joystick 是 RoboParty 机器人的 Android 操控台：Kotlin + Jetpack Compose + MVI，50 Hz 控制包经 UDP 或 BLE 发送，HMAC-SHA256 挑战应答认证，两阶段 ACK 的技能动作、三步确认急停和 OTA 自更新；GPL-3.0-or-later，仅客户端源码，预共享密钥为占位值。"
+original: ../../sources/repos/roboparty_joystick.md
 ---
 
 # Roboparty Joystick（安卓手柄 / 控制 App）
@@ -40,7 +41,7 @@ summary: "roboparty_joystick 是 RoboParty 机器人的 Android 操控台：Kotl
 - 协议字段清晰（见下文报文），可作为自研机器人侧服务的对接参考，也是 [遥操作任务](../tasks/teleoperation.md) 里“低带宽手柄式操控”一类的开源实例（与动作捕捉/XR 全身遥操不同）。
 - 它是 [RP1](./roboparty-rp1.md) 总览“硬件与工具”表中唯一的操作终端类子项目。
 
-## 核心结构
+## 核心原理：核心结构
 
 ```mermaid
 flowchart TD
@@ -82,6 +83,28 @@ flowchart TD
 3. **分发**：打 tag 的 CI（`build-apk.yml`）校验 tag 与 `versionName` 一致，用持久 keystore（`KEYSTORE_BASE64`）签名后发布 `app-release.apk` 与 SHA-256；可经 Obtainium 订阅更新。
 4. **开源状态核查（2026-10-27）**：App 全部源码公开（GPL-3.0-or-later）；**机器人侧服务（UDP 9000 / OTA 9001）不在本仓**，需自行实现或另找 RoboParty 部署仓库（本次未确认哪一个仓库提供服务端）。
 5. **权限**：网络、Wi-Fi、BLE 扫描/连接、定位（BLE 扫描兼容）、振动、`REQUEST_INSTALL_PACKAGES`（OTA 安装）。
+
+## 源码运行时序图
+
+依据 `Roboparty/roboparty_joystick` 的 `IdentityClient.kt`、`AppKeyStore.kt`、`WssControlChannel.kt` 与 `EnvelopeMapping.kt`，展示与 `rp_server` 的安全配对与 50 Hz 控制链路。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant App as "GamepadControlApplication / UI"
+  participant Key as "AppKeyStore (AndroidKeyStore)"
+  participant Auth as "IdentityClient (HTTPS GET /identity)"
+  participant WSS as "WssControlChannel (WSS + SpkiPinTrustManager)"
+  participant Srv as "机器人端 rp_server"
+  App->>Key: ensurePublicKeyBase64() 生成 EC P-256 密钥对
+  App->>Auth: fetch(host, port, pinSha256) 读取设备身份与挑战
+  Auth->>WSS: 钉住 TLS SPKI 指纹建立 WSS 连接
+  Key-->>WSS: signBase64(challenge) 完成 ECDSA 挑战应答
+  loop 50 Hz 控制与遥测循环
+    App->>WSS: 发送 Protobuf ControlPacket / SkillActionPacket / Stop
+    Srv-->>WSS: 回传 BatteryData / ImuData / MotorStatusResponse Envelope
+  end
+```
 
 ## 局限与风险
 

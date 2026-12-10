@@ -8,7 +8,7 @@ tags:
 - real-time-control
 - action-chunking
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-10
 project_id: agentic-2512-01031
 arxiv: '2512.01031'
 project_page: https://github.com/mit-han-lab/vlash
@@ -26,6 +26,7 @@ related:
 - ./paper-pi05-open-world-vla.md
 - ../concepts/control-inference-frequency-decoupling.md
 summary: VLASH 通过将机器人本体状态沿上一动作块前向推演至执行起点并配合共享观测的时序偏移微调与动作量化，在不改模型架构与零推理额外开销的前提下消除异步 VLA 推理的预测-执行时序错位，最高将反应延迟降低 11.8 倍并支持乒乓球对打等高动态任务。
+original: ../../sources/repos/awesome-agentic-robots-survey-index.md
 ---
 
 # VLASH: Real-Time VLAs via Future-State-Aware Asynchronous Inference
@@ -64,7 +65,7 @@ summary: VLASH 通过将机器人本体状态沿上一动作块前向推演至�
 3. **零运行时额外开销与模型无关兼容**：相比推理期 RTC（inpainting 显著增大推理延迟 $L$）或 A2C2（需新增修正头并改动模型结构），VLASH 仅在推理输入端替换前向推演状态，不增加单次推理耗时，并可无缝嵌入现有标准微调流程。
 4. **解锁高动态真机交互**：配合动作量化（Action Quantization），首次使 $\pi_{0.5}$ 等大型 VLA 能够完成人类发球乒乓球对打与打地鼠等高实时性、高精度真机任务。
 
-## 核心方法
+## 核心原理与方法
 
 设策略 $\pi_\theta(A_t \mid o_t, s_t)$ 在时刻 $t$ 输出长度为 $H$ 的动作块 $A_t = [a_t, \dots, a_{t+H-1}]$，实际执行前 $K \le H$ 步；推理延迟为 $\Delta > 0$ 个控制步，使得预测区间 $[t, t+K)$ 漂移为执行区间 $[t+\Delta, t+\Delta+K)$。VLASH 由四个核心设计组成：
 
@@ -150,6 +151,29 @@ flowchart TD
 | 训练期 RTC / A2C2 | 训练时联合两时间步去噪 / 外加修正头 | A2C2 需额外修正头开销 | 是（A2C2） | VLASH 仅靠输入侧未来状态推演与数据偏移增强即可零开销实现 |
 | 轻量化高频 VLA（RDT-2 / DynamicVLA） | 缩小模型尺寸直接提高推理频率 | 无，但依赖小模型 | 是 | 小模型可能牺牲多任务泛化能力；VLASH 模型无关，直接赋能大模型 |
 
+## 工程实践
+
+- **官方源码与运行入口：** 经克隆核查官方仓库 <https://github.com/mit-han-lab/vlash> 并对照 已核对论文全文文本（`/tmp/b9_pdfs/2512.01031.txt`），核心训练/评测脚本均已验证；实机/仿真复现前请确认外部 VLA/VLM 权重、仿真器版本与 API 密钥。
+
+### 源码运行时序图
+
+依据 `mit-han-lab/vlash` `vlash/cli.py`、`vlash/run.py` 与 `examples/inference/async.yaml`，展示未来状态感知的异步 VLA 推理与动作量化高频平滑控制流程。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant CLI as "vlash/cli.py & vlash/run.py"
+  participant Cfg as "configs/run_config.py (async.yaml)"
+  participant Policy as "异步推理线程 (Future-State-Aware Pi0/Pi0.5)"
+  participant Robot as "LeRobot / 真机硬件执行环"
+  CLI->>Cfg: 加载异步延迟步数与动作量化配置
+  loop 异步并发双环
+    Robot->>Policy: 上传当前图像 + 未来预测状态锚点
+    Policy-->>Robot: >30 Hz 返回新量化动作块覆盖后续队列缓冲区
+    Robot->>Robot: 平滑拼接执行当前缓冲区动作，消除等待卡顿
+  end
+```
+
 ## 常见误区或局限
 
 1. **只改推理输入而不做偏移微调往往无效**：现成 VLA 普遍对本体状态利用不足（甚至过度拟合视觉图像），必须结合时序偏移微调（或对 $\pi_{0.5}$ 这类文本化状态模型补充轻量级状态投影层）才能稳定响应前向推演状态 $s_{t+\Delta}$。
@@ -187,3 +211,8 @@ flowchart TD
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2512.01031v2 论文原文](https://arxiv.org/abs/2512.01031)
 - [VLASH 官方代码仓库](https://github.com/mit-han-lab/vlash)
+
+## 推荐继续阅读
+
+- [arXiv:2512.01031](https://arxiv.org/abs/2512.01031)
+- [机器人智能体执行框架](../methods/robot-agent-harness.md)

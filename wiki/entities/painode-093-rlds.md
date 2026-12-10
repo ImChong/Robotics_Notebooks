@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, dataset]
 status: complete
-updated: 2026-10-02
+updated: 2026-12-10
 code: https://github.com/google-research/rlds
 summary: "Standardized format and tooling for logged trajectories used across robot-learning datasets."
 related:
@@ -15,6 +15,7 @@ sources:
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/repos/pai_awesome_dataset_093_rlds.md
 ---
 
 # RLDS
@@ -64,7 +65,6 @@ Standardized format and tooling for logged trajectories used across robot-learni
 | 官方入口 | <https://github.com/google-research/rlds> |
 | 代码/仓库 | <https://github.com/google-research/rlds> |
 | 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
 | 数据模态 | **格式层不限定模态**：episode/step 结构可承载图像、本体状态、动作、语言等任意观测字段，具体模态由装入的数据集决定（据官方简介，以官方文档 / 数据卡为准） |
 | 重定向就绪度 | **不适用（格式层）**：RLDS 是 episode 存储格式与工具链规范本身，重定向就绪度取决于装入其中的具体数据集，不由格式决定（据清单与官方简介判断，以官方文档 / 数据卡为准） |
 
@@ -78,6 +78,23 @@ flowchart LR
     B --> C["跨本体机器人学习数据集存储与读取 (如 OXE 等)"]
     C --> D["模仿学习 (IL) 与 VLA 训练消费"]
     B --> E["模态与重定向就绪度取决于装入其中的具体数据集"]
+```
+
+## 源码运行时序图
+
+依据 `google-research/rlds` `README.md` 与 `rlds/transformations/`（如 `dataset_truncate.py`），展示把 TFDS 回合数据集转为标准化 RL 步/回合变换管道的数据流。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Env as "EnvLogger / RLDS Creator / TFDS"
+  participant DS as "rl_ds (tf.data.Dataset Episode 表)"
+  participant Trans as "rlds.transformations (batched/truncate)"
+  participant Train as "Offline RL / IL 训练读取"
+  Env->>DS: 按 observation / action / reward / is_first / is_last 存储回合
+  Train->>Trans: 注册滑动窗口、截断或步长重组变换
+  Trans->>DS: 在图模式下惰性变换 step 嵌套数据集
+  DS-->>Train: 输出对齐批次张量供模仿学习或离线 RL 消费
 ```
 
 ## 局限与风险

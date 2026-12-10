@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-10
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -13,6 +13,7 @@ sources:
 summary: "松灵机器人 开源项目 ARIO（本体模型资产）：官方本体模型资产（URDF/MJCF/USD），供仿真、训练与部署引用…"
 institutions:
   - agilex
+original: ../../sources/repos/ario.md
 ---
 
 # ARIO
@@ -49,6 +50,10 @@ flowchart LR
   ORG["松灵机器人 agilexrobotics<br/>(国内开源全景 第五层)"] --> ASSET["ARIO 仓库<br/>(URDF / MJCF / USD 本体模型资产)"]
   ASSET --> USE["仿真、训练与部署引用<br/>(模型描述流程 · 软件系统集成)"]
 ```
+
+## 源码运行时序图
+
+**不适用**：经核查 `agilexrobotics/ARIO` 仓库目录，目前仅包含单个 `README.md` 项目倡议说明与主页链接（`ario-data.github.io`），尚无数据集下载脚本、处理代码或运行入口。
 
 ## 工程实践
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 project_id: aff-information-driven-affordance-discovery-for-efficient-ro
 doi: "10.1109/ICRA57147.2024.10611170"
 venue: "ICRA 2024"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_information-driven-affordance-discovery-for-efficient-ro.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_information-driven-affordance-discovery-for-efficient-ro.md
 ---
 
 # IDA
@@ -100,6 +101,14 @@ flowchart LR
 
 - **对比大型离线预训练（Contact-GraspNet）**：尽管 Contact-GraspNet 在 8,872 个网格上训练了 1,770 万次抓取，在 YCB（0.43）和 EGAD（0.52）上仍因仿真域差大幅落后交互学习 10k 轮的 IDA（0.91 / 0.86）。
 - **对比主动采样基线（Where2Act、Greedy）**：Where2Act 前 5000 步纯随机采样再用 Boltzmann 采样，在复杂 YCB（0.66）和 EGAD（0.70）收敛显著更慢；Greedy 易过早陷入局部最优，在难度较高的 `Open Drawer` 仅达 0.73。同分组横向对照见 [技术地图](../overview/affordance-awesome-technology-map.md)。
+
+## 工程实践
+
+- **复现定位：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-information-driven-affordance-discovery-for-efficient-ro.txt`）；当前条目的原始论文/目录档案未附带可直接运行且经验证的独立官方代码仓库（或仓库尚未开源），实际工程集成建议结合原文架构图自建模块并用本库相关可运行基线交叉对比。
+
+### 源码运行时序图
+
+**不适用**：已核对全文文本（`/tmp/b9_pdfs/paper-aff-information-driven-affordance-discovery-for-efficient-ro.txt`），原文与 `awesome-affordance-learning` 索引页未提供可独立下载运行并对齐的开源入口仓库（或作者尚未释出可运行源码），故不生成源码运行时序图。
 
 ## 常见误区或局限
 

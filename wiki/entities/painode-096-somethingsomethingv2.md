@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, dataset]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-10
 summary: "Action recognition dataset frequently used to pretrain manipulation perception."
 related:
   - ../entities/awesome-physical-ai-natnew.md
@@ -14,6 +14,7 @@ sources:
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/repos/pai_awesome_dataset_096_something-something-v2.md
 ---
 
 # Something-Something V2
@@ -61,7 +62,6 @@ Action recognition dataset frequently used to pretrain manipulation perception.
 |------|------|
 | 官方入口 | <https://developer.qualcomm.com/software/ai-datasets/something-something> |
 | 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
 | 重定向就绪度 | **需人→机重定向**：人手-物交互动作识别视频，**无** 机器人关节标签；常用于感知预训练，作动作监督须先做手姿与接触重定向（据清单与官方简介判断，以官方文档 / 数据卡为准） |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
@@ -77,6 +77,10 @@ flowchart LR
     C --> F["关联方向: VLA 与机器人操作"]
     E --> F
 ```
+
+## 源码运行时序图
+
+**不适用**：该条目在 `awesome-physical-ai` 清单中属于基准榜单、教材书籍、开源社区、企业/实验室机构、学术会议、课程、数据集或期刊目录条目，未绑定独立可运行的程序源代码仓库。
 
 ## 局限与风险
 

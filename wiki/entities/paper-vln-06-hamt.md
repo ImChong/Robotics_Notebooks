@@ -14,6 +14,7 @@ sources:
   - ../../sources/papers/vln_survey_06_hamt.md
   - ../../sources/blogs/wechat_shenlan_vln_10_papers_survey.md
   - ../../sources/papers/vln_10_papers_catalog.md
+original: ../../sources/papers/vln_survey_06_hamt.md
 ---
 
 # HAMT
@@ -70,7 +71,7 @@ flowchart TD
 | 出处 | NeurIPS 2021 · arXiv:2110.13309 |
 | 机构 | 法国国家信息与自动化研究所等 |
 
-## 核心机制（归纳）
+## 核心原理（归纳）
 
 ### 1）策展导读要点
 
@@ -92,7 +93,11 @@ flowchart TD
 - 它因此成为历史建模这一支的重要参考点，在 VLN 地图中归入 [02 算法框架](../overview/vln-category-02-algorithm-frameworks.md)（#06/10）。
 - 使用边界：本页为清单索引（NeurIPS 2021），量化 benchmark 与消融以原文为准；离散图设定下的提升不能直接推广到连续环境或真机部署。
 
-## 常见误区
+## 工程实践
+
+- 采用两阶段训练（先冻结 ViT 做多代理任务端到端预训练，再解冻并用 A3C 强化学习 + 模仿学习微调），以较高计算显存开销保留完整视觉历史。
+
+## 局限与风险：常见误区
 
 1. VLN benchmark 提升不等于真机部署；连续环境 (VLN-CE) 与离散图设定不可直接混比。
 
@@ -101,7 +106,7 @@ flowchart TD
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 与其他页面的关系
+## 关联页面
 
 - 技术地图：[vln-10-papers-technology-map.md](../overview/vln-10-papers-technology-map.md)
 - 分类 hub：[vln-category-02-algorithm-frameworks.md](../overview/vln-category-02-algorithm-frameworks.md)

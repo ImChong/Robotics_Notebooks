@@ -5,7 +5,7 @@ project: https://github.com/PINTO0309/High-Angle_Robust_Fast_Head_Pose_Estimatio
 code: https://github.com/PINTO0309/High-Angle_Robust_Fast_Head_Pose_Estimation
 tags: [perception, head-pose, computer-vision, onnx, open-source]
 status: complete
-updated: 2026-10-20
+updated: 2026-12-10
 related:
   - ./gnm-head.md
   - ./sam-3d-body.md
@@ -14,9 +14,14 @@ related:
 sources:
   - ../../sources/repos/hfhpe.md
 summary: "HFHPE 是一个针对整头图像 crop 的轻量头部姿态估计管线：用 DINOv3 教师蒸馏轻量学生，在单次姿态图推理中输出全角度 yaw、pitch、roll，并提供 ONNX/TFLite 模型。"
+original: ../../sources/repos/hfhpe.md
 ---
 
 # HFHPE：全角度头部姿态估计
+
+## 一句话定义
+
+HFHPE 是 PINTO0309 开源的强遮挡与全角度头部姿态估计流水线：将 DINOv3 ViT-L/16 教师蒸馏至轻量 ONNX 学生模型，支持整头裁剪输入下的全周 0–360° yaw/roll 与 −120°–+120° pitch 推理。
 
 **HFHPE（High-Angle Robust Fast Head Pose Estimation）** 是 PINTO0309 开源的头部姿态估计项目：检测器先定位整头 crop，轻量网络随后一次推理输出 yaw、pitch、roll，针对后脑、极端角度与遮挡设计；代码采用 MIT 许可证，模型权重可从发布页获取。
 
@@ -43,7 +48,7 @@ flowchart LR
 
 检测器是姿态模型之外的前置环节；整合后的姿态网络把 roll 估计、crop 反旋转与 yaw/pitch 回归封装在一次模型调用中。κ（von Mises 集中参数）为各角度提供置信度线索。
 
-## 核心机制
+## 为什么重要与核心机制
 
 - **覆盖整圈角度：** yaw、roll 的输出覆盖 0–360°，pitch 覆盖 −120° 至 +120°；后者超过常见正面俯仰范围，面向仰头等 back-tilt 情况。
 - **圆周角度表示：** 每个角度使用 biternion 的单位 cos/sin 对表达，并带 von Mises 集中参数 κ，避免把周期角度直接当普通标量回归。
@@ -61,6 +66,25 @@ flowchart LR
 | MBConv 学生 | 1.5M | 1.4 ms | 5.55° / 7.55° |
 
 表中角度误差来自项目自己的合成数据验证集，不能据此与使用不同数据集的论文结果直接比较。README 示例的 DEIMv2 检测步骤约需 24 ms，故姿态网络的 1–2.5 ms 不能代表完整视频处理延迟；检测器可另行替换。
+
+## 源码运行时序图
+
+依据 `PINTO0309/High-Angle_Robust_Fast_Head_Pose_Estimation` `demo/demo_hfhpe_onnx.py`，展示 DEIMv2 头部检测到整头归一化裁剪、一体化 ONNX 推理（含图内反旋转或联合预测）及角度解码时序。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant In as "图像 / 视频 / 摄像头帧"
+  participant Det as "DEIMv2-Wholebody49 ONNX (640x640)"
+  participant Crop as "整头扩展裁剪 (外扩5% + 边界复制 + center05)"
+  participant Pose as "HFHPE ONNX (64x64 / 128x128)"
+  participant Out as "角度恢复与可视化叠加"
+  In->>Det: 输入 BGR->RGB /255 帧
+  Det-->>Crop: 过滤 class 7 (head, score>=0.70) 输出 [1,Q,6]
+  Crop->>Pose: 批量提交 [N,3,S,S] 至 ONNXRuntime / TensorRT
+  Pose-->>Out: 返回 cos_sin [N,6] 与置信度 kappa [N,3]
+  Out->>Out: degrees(atan2(sin, cos)) 还原 yaw/pitch/roll 并绘制 3 轴
+```
 
 ## 工程实践与局限
 
