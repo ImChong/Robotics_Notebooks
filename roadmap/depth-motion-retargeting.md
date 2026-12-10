@@ -63,6 +63,7 @@ flowchart LR
 ### 推荐读什么
 - [Motion Retargeting](../wiki/concepts/motion-retargeting.md) — 概念主入口
 - [动作重定向知识链汇总](../wiki/overview/hub-motion-retargeting.md)
+- [2026 下半年动作重定向选型：17 项论文与工具](../wiki/overview/motion-retargeting-landscape-2026-h2.md) — 先按动捕／遥操、整库转换、交互接触与动力学精炼选工具，再在目标本体上验收。
 - [Character Animation vs Robotics](../wiki/concepts/character-animation-vs-robotics.md) — 两界评价标准差异
 - [UniRig：静态网格的自动绑定](../wiki/entities/paper-unirig-2504-12451.md) — 识别上游 rig 生成、动作输入与机器人运动重定向之间的边界。
 - [运动学可行与动力学可行](../wiki/concepts/kinematic-vs-dynamic-feasibility.md) — 「能摆出这个姿势」≠「站得住、跟得上」，与本页动画/机器人评价线差异同源
@@ -98,6 +99,7 @@ flowchart LR
 - [Gauss–Newton](../wiki/methods/gauss-newton.md)、[Levenberg–Marquardt](../wiki/methods/levenberg-marquardt.md)、[L-BFGS](../wiki/methods/l-bfgs.md) — 求解器族
 - [Motion Retargeting](../wiki/concepts/motion-retargeting.md) 的"主要方法"分节
 - [RoboKit（arXiv:2611.20185）](../wiki/entities/robokit-openrobokit.md) — Warp GPU 并行多初值 IK、GN/LM 与混合碰撞代价；适合复现实时手部/人形重定向的求解器选型，须区分批量总时间与单帧延迟。
+- [FRAX / frax.ik](../wiki/entities/frax.md) — 用 JAX 和 ElastiQP 求解差分 IK；先验证源坐标系，再观察关节限位与接触约束对解的影响。
 
 ### 学完输出什么
 - 一个能跑的末端约束 IK 重定向脚本
@@ -261,6 +263,8 @@ flowchart LR
 - [机器人关键帧与运动编辑工具（选型入口）](../wiki/entities/robot-motion-keyframe-editors.md) — 三条编辑链路的运行形态 / 描述格式 / 交换格式 / 物理与 IK 对照
 - [human-humanoid-tools（hhtools）](../wiki/entities/human-humanoid-tools.md) — 工作台级重定向：双后端、Any Motion / Any URDF、R2R 机器人互转
 - [SOMA Retargeter](../wiki/entities/soma-retargeter.md)、[robot_retargeter](../wiki/entities/robot-retargeter.md)、[mocap_retarget](../wiki/entities/mocap-retarget.md) — 库级与脚本级重定向器的一手实现
+- [FRDV](../wiki/entities/paper-fast-motion-retargeting-pipeline-humanoid.md) — 逐帧热启动、跨片段并行；公开的 FRDV 2.0 吞吐是运动学转换，不代表论文可选的动力学验证速度。
+- [roto](../wiki/entities/roto-motion-retargeting.md) — 把整个片段作为一个稀疏 SQP 问题，检查帧间速度、加加速度和约束余量；运动学可行与下游可跟踪性分开验收。
 - [human2humanoid](../wiki/entities/human2humanoid.md) 与 [MimicKit](../wiki/entities/mimickit.md) — 与遥操作栈 / 模仿训练框架同仓的重定向入口
 - [fairmotion](../wiki/entities/fairmotion.md) — BVH / AMASS IO 与 FK 的上游数据基础设施（已归档，仍是格式转换的参照实现）
 - [Blender](../wiki/entities/blender.md) 与 [Robot Viewer](../wiki/entities/robot-viewer.md) — 通用 DCC 侧骨骼编辑与多格式（URDF/MJCF/USD）快速查看
@@ -299,6 +303,8 @@ flowchart LR
 - [SONIC](../wiki/entities/nvidia-sonic.md) 与 [BeyondMimic](../wiki/methods/beyondmimic.md) — 跟踪侧消费者
 - [Query：人形动作跟踪方法选型](../wiki/queries/humanoid-motion-tracking-method-selection.md)
 - [Teleoperation](../wiki/tasks/teleoperation.md) — 实时重定向的应用面
+- [HoloRetarget（HoloMotion-1.5 的重定向模块）](../wiki/entities/paper-holomotion-1-5.md) — 对照 HoloSMPL、G1 参考轨迹和在线重定向接口；逆解耗时与传感器到电机的闭环延迟分开记录。
+- [blinkReactor](../wiki/entities/blinkreactor.md) — ReActor 的社区复现：双层参考修正、跟踪和 MuJoCo Warp 回放；筛查回放对残余辅助力的依赖，不把带辅助力的结果当实机证据。
 - [legged_gym](../wiki/entities/legged-gym.md)、[AMP 奖励设计](../wiki/methods/amp-reward.md) 与 [Locomotion](../wiki/tasks/locomotion.md) — 四足支线的跟踪训练侧与任务层落点
 
 ### 学完输出什么
@@ -318,6 +324,10 @@ flowchart LR
 
 **方向 B：灵巧手与交互保留重定向**
 - 手-物接触的拓扑保持：从全身骨架级映射细化到接触级映射
+- [HOI-Retarget](../wiki/entities/paper-hoi-retarget.md) — 物体轨迹固定时，用物体系锚点与窗口优化维持原有接触。
+- [PriMoRetarget](../wiki/entities/paper-primoretarget.md) — 用词典序优先级与阻尼零空间投影，在接触目标互相冲突时优先保住落脚。
+- [OTRetarget](../wiki/entities/paper-otretarget.md) — 联合重定向人形与物体轨迹，适合允许物体运动跟随交互调整的任务。
+- [BeyondContact：接触功能迁移](../wiki/entities/paper-beyondcontact-function-aware-hoi.md) — 更换物体后，按用途重新绑定接触区域（如承托、推拉），分别验收接触保留与功能达成；不是同名气流操作论文。
 - 关键词：[TopoRetarget](../wiki/methods/toporetarget-interaction-preserving-dexterous-retargeting.md)、[SPIDER](../wiki/methods/spider-physics-informed-dexterous-retargeting.md)、[DynaRetarget vs TopoRetarget 对比](../wiki/comparisons/dynaretarget-vs-toporetarget-retargeting.md)
 
 **方向 C：生成动作的重定向**
