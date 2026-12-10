@@ -1,9 +1,8 @@
 ---
-
 type: entity
 tags: [hardware, perception, tactile-sensing, vision-based-tactile, manipulation, dexterity, sensor, mit]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 related:
   - ../queries/robot-perception-stack-selection-loop.md
   - ../concepts/tactile-sensing.md
@@ -22,11 +21,16 @@ sources:
   - ../../sources/papers/contact_dynamics.md
   - ../../sources/papers/vtap_gripper_arxiv_2607_15448.md
 summary: "GelSlim 是 MIT 等团队提出的“薄片化”视觉触觉传感器系列，把 GelSight 的高分辨率接触成像压缩进可装到平行夹爪与灵巧手指节上的扁平外形，是当前接触丰富型操作的主流硬件之一。"
+original: ../../sources/papers/humanoid_touch_dream.md
 ---
 
 # GelSlim（薄片化视觉触觉传感器）
 
 **GelSlim** 是以 MIT 为主线的视觉触觉传感器（vision-based tactile sensor）家族，目标是把 [GelSight](../concepts/tactile-sensing.md) 那种"硅胶 + 内嵌相机"的高分辨率接触成像方案，压缩到**够薄、够窄、够鲁棒**的指节形态，从而能直接装到平行夹爪、Allegro/Shadow 等灵巧手以及人形末端执行器上。GelSlim 1.0 由 Donlon 等人于 2018 年提出，此后迭代到 GelSlim 2.0/3.0/4.0，已经成为 [Tactile Impedance Control](../methods/tactile-impedance-control.md)、[Visuo-Tactile Fusion](../concepts/visuo-tactile-fusion.md) 与 [HTD](../methods/humanoid-transformer-touch-dreaming.md) 等接触丰富型策略的标准实验硬件之一。
+
+## 一句话定义
+
+**GelSlim**：GelSlim 是 MIT 等团队提出的“薄片化”视觉触觉传感器系列，把 GelSight 的高分辨率接触成像压缩进可装到平行夹爪与灵巧手指节上的扁平外形，是当前接触丰富型操作的主流硬件之一。
 
 ## 英文缩写速查
 
@@ -105,6 +109,29 @@ GelSlim 在策略学习里最大的难题是**仿真**——硅胶的非线性�
 - **光照受装配影响**：组装时 LED 与相机的角度公差极小，建议每次更换硅胶后跑一组**自检图像**对比基线，再决定是否重新标定。
 - **不要泡水**：硅胶和外壳并非完全密封，演示前用酒精棉**擦表面而非冲洗**。
 - **指尖几何**：装到 [Allegro Hand](./allegro-hand.md) / [Shadow Hand](./shadow-hand.md) 时，要重新计算指尖坐标系到 TCP 的变换；GelSlim 的硅胶面与原指尖外壳并不重合，否则 IK 与触觉读数会"错位"几毫米。
+
+## 为什么重要
+
+- 为GelSlim研究与工程实践提供明确的方法基线、系统边界与可复现参考。
+- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
+
+## 核心机制
+
+GelSlim 是 MIT 等团队提出的“薄片化”视觉触觉传感器系列，把 GelSight 的高分辨率接触成像压缩进可装到平行夹爪与灵巧手指节上的扁平外形，是当前接触丰富型操作的主流硬件之一。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
 ## 关联页面
 

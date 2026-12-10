@@ -13,11 +13,16 @@ sources:
   - ../../sources/sites/neuprint.md
   - ../../sources/repos/neuprint-python.md
 summary: "Janelia 托管的连接组图数据库与 Web 查询服务；neuprint-python 为官方 Python 客户端，支持邻接查询与 ROI 统计。"
+original: ../../sources/sites/neuprint.md
 ---
 
 # neuPrint
 
 **neuPrint** 是 HHMI Janelia 提供的 **连接组图数据库与交互查询服务**（https://neuprint.janelia.org/），支持按细胞类型、连接模式与 ROI 检索神经元及突触邻接，并嵌入 [Neuroglancer](./neuroglancer.md) 做 3D 可视化。程序化访问通过开源客户端 **[neuprint-python](https://github.com/connectome-neuprint/neuprint-python)** 完成。
+
+## 一句话定义
+
+**neuPrint**：Janelia 托管的连接组图数据库与 Web 查询服务；neuprint-python 为官方 Python 客户端，支持邻接查询与 ROI 统计。
 
 ## 英文缩写速查
 
@@ -68,6 +73,10 @@ out_edges, meta = fetch_adjacencies("DNge104")
 - **托管服务依赖：** 无自托管 neuPrint 服务端开源替代时，需依赖 Janelia 在线可用性。
 - **Token 管理：** 脚本中勿提交 token；CI 用环境变量注入。
 - **数据集版本：** `dataset=` 字符串须与发布版本一致（如 `male-cns:v1.0`）。
+
+## 核心机制
+
+Janelia 托管的连接组图数据库与 Web 查询服务；neuprint-python 为官方 Python 客户端，支持邻接查询与 ROI 统计。
 
 ## 源码运行时序图
 

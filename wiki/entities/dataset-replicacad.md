@@ -5,7 +5,7 @@ tags:
   - 3d-scene
   - interactive-assets
   - rearrangement
-status: draft
+status: complete
 updated: 2026-11-18
 summary: "可交互公寓三维资产：Replica 扫描公寓的美术重建版本，含铰接家具与 105 种布局。"
 related:
@@ -14,7 +14,9 @@ related:
   - ../tasks/vision-language-navigation.md
   - ../entities/matterport3d-simulator.md
 sources:
+  - ../../sources/datasets/dataset-replicacad.md
   - ../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md
+original: ../../sources/datasets/dataset-replicacad.md
 ---
 
 # ReplicaCAD
@@ -61,6 +63,10 @@ flowchart LR
     LAY --> HAB["接入 Habitat 2.0 与 HAB 家庭助手基准（重排与移动操作任务）"]
 ```
 
+## 源码运行时序图
+
+**不适用**：本节点记录数据集本体规格、采集传感器配置、标注格式与使用许可，未伴随需独立编排的官方可运行策略/仿真源码实现（若含第三方引用工具链亦不冒充数据集本体源码）。
+
 ## 工程实践
 
 | 项 | 说明 |
@@ -83,6 +89,7 @@ flowchart LR
 
 ## 参考来源
 
+- [dataset-replicacad](../../sources/datasets/dataset-replicacad.md)
 - [2026-10-19 公众号综述：全球 85 个具身智能数据集全景](../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md)
 
 ## 推荐继续阅读

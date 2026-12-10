@@ -1,5 +1,4 @@
 ---
-
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, hku, upenn]
 status: complete
@@ -15,6 +14,7 @@ sources:
   - ../../sources/papers/bfm_awesome_modskill_arxiv_2502_14140.md
   - ../../sources/papers/bfm_awesome_41_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
+original: ../../sources/papers/bfm_awesome_modskill_arxiv_2502_14140.md
 ---
 
 # ModSkill
@@ -90,7 +90,16 @@ flowchart TD
 - 边界：模块化不等于 unlimited skills，覆盖面仍受 **数据分布、接触建模与实机 Sim2Real** 约束。
 - 本页为 **#16/41 清单索引策展编译**，未列开源代码；量化 benchmark 与消融以原文 PDF / 项目页为准。
 
-## 常见误区
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 1. Goal-conditioned 跟踪不等于 unlimited skills：仍受数据分布、接触建模与实机 Sim2Real 约束。
 

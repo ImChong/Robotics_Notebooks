@@ -7,8 +7,7 @@ status: complete
 updated: 2026-12-09
 tags: [paper, humanoid, loco-manipulation, residual-learning, sim2real]
 summary: "在本体感知的全身运动跟踪策略上叠加第一视角深度残差，修正接触时机与动作。"
-original:
-  - ../../sources/papers/curry_arxiv_2612_06923.md
+original: ../../sources/papers/curry_arxiv_2612_06923.md
 sources:
   - ../../sources/papers/curry_arxiv_2612_06923.md
 related:
@@ -64,6 +63,10 @@ flowchart LR
 ## 与其他工作对比
 
 论文将 ResMimic 的显式物体状态残差与本文深度条件残差区分开；本文也不把视觉输出压缩为低频动作块再交给跟踪器。这里的结果是各任务采用同一训练框架，不是一个通用检查点完成三项任务。
+
+## 源码运行时序图
+
+**不适用**：关联仓 `TerryZhang30/curry` 截至本次核查为空仓库（0 文件），尚无公开可执行代码。
 
 ## 工程实践
 

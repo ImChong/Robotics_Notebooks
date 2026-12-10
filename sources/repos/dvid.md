@@ -1,4 +1,7 @@
 # DVID
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://github.com/janelia-flyem/dvid，12504 字符）。
+- **通读：** 已完成
+
 
 > 来源归档
 

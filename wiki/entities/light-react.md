@@ -3,8 +3,7 @@ type: entity
 tags: [humanoid, whole-body-control, in-context-learning, resilient-control, transformer-policy, light-origins, deployment]
 status: complete
 updated: 2026-11-21
-original:
-  - ../../sources/sites/light-react.md
+original: ../../sources/sites/light-react.md
 related:
   - ./light-origins.md
   - ../concepts/robot-in-context-learning.md
@@ -115,6 +114,10 @@ flowchart TB
     act --> fb --> hist
   end
 ```
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

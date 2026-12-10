@@ -1,5 +1,4 @@
 ---
-
 type: entity
 tags: [textbook, linear-algebra, education, foundational, kinematics, control, georgia-tech]
 status: complete
@@ -12,8 +11,7 @@ related:
   - ./modern-robotics-book.md
   - ./pinocchio.md
   - ../../roadmap/motion-control.md
-original:
-  - ../../sources/courses/axler_linear_algebra_done_right_4e.md
+original: ../../sources/courses/axler_linear_algebra_done_right_4e.md
 sources:
   - ../../sources/courses/gatech_interactive_linear_algebra.md
   - ../../sources/courses/gatech_ila_sec5_1_eigenvalues_eigenvectors.md
@@ -82,6 +80,10 @@ flowchart LR
 | 最小二乘、伪逆、QR | 数值 IK、状态估计、批最小二乘标定 | [Trajectory Optimization](../methods/trajectory-optimization.md) |
 | 特征值、对称矩阵、SVD（LADR Ch5、7B 谱定理、7E SVD） | 线性系统稳定性、LQR、病态雅可比 | [特征值与特征向量](../formalizations/eigenvalues-eigenvectors.md) · [LQR / iLQR](../formalizations/lqr.md) |
 | 内积、正交投影、最小化问题（LADR 6A–6C，含伪逆） | 任务空间投影、QP 解的几何意义、最小范数解 | [Optimal Control](../concepts/optimal-control.md) |
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践：三套主教材怎么选（不必全读完）
 

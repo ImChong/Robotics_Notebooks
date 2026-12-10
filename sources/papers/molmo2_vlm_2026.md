@@ -1,5 +1,8 @@
 # Molmo2（2026）
 
+- **核对范围：** 已通读 arXiv:2601.03225 PDF 全文（pdftotext 提取与正文核对）及仓库入口（如有）。
+- **通读：** 已完成
+
 > 来源归档 — Light Origins Tech Blog ingest（LightNav-0：以规模化 Real2Sim2Real 实现零样本通用导航）
 
 - **标题：** Molmo2: Open Weights and Data for Vision-Language Models with Video Understanding and Grounding

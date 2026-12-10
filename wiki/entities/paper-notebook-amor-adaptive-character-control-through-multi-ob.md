@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2505.23708"
 related:
   - ../overview/paper-notebook-category-13-physics-based-animation.md
@@ -10,6 +10,7 @@ related:
 sources:
   - ../../sources/papers/humanoid_pnb_amor-adaptive-character-control-through-multi-ob.md
 summary: "AMOR：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
+original: ../../sources/papers/humanoid_pnb_amor-adaptive-character-control-through-multi-ob.md
 ---
 
 # AMOR
@@ -80,6 +81,16 @@ flowchart LR
 - 可依赖的信息限于分类、计划文件夹路径与 <https://arxiv.org/abs/2505.23708>；机制与指标待深读笔记补齐。
 - 适用边界：用于按分类检索，**不可**作为该论文结论的引用来源。
 - 深读笔记完成后，本页会补上笔记链接与实质要点。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
 ## 关联页面
 

@@ -1,5 +1,4 @@
 ---
-
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, google-deepmind]
 status: complete
@@ -86,6 +85,10 @@ flowchart TD
 ### 3）策展导读要点
 
 在 BFM taxonomy 中回答「身体能覆盖多少目标条件技能」。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [blog, jepa, world-model, representation-learning, robot-learning]
 status: complete
-updated: 2026-11-13
+updated: 2026-12-10
 related:
   - ./paper-semantic-tube-prediction.md
   - ./paper-when-does-lejepa-learn-world-model.md
@@ -20,6 +20,7 @@ sources:
   - ../../sources/papers/from_tokens_to_thoughts_arxiv_2505_17117.md
   - ../../sources/papers/vl_jepa_arxiv_2512_10942.md
 summary: "VideoDB Labs 2026 年技术长文，以 JEPA latent prediction 为线索串联语言、视觉表征、动作条件世界模型与分层规划；引用论文各有适用范围，latent prediction 本身不等于机器人控制能力。"
+original: ../../sources/blogs/videodb_jepa_from_language_models_to_world_models_2026-07-07.md
 ---
 
 # JEPA, from language models to world models（VideoDB）
@@ -29,6 +30,10 @@ VideoDB Labs 于 2026-07-07 发布的技术长文，从 next-token prediction �
 ## 一句话结论
 
 JEPA 的核心区别在于训练模型预测目标表征，而不一定重建目标像素或生成目标文字。要成为可用于机器人规划的 world model，还需要 latent state 保留任务相关结构、预测器接收动作条件，并通过规划器闭环验证后果预测。
+
+## 一句话定义
+
+**JEPA, from language models to world models**：VideoDB Labs 2026 年技术长文，以 JEPA latent prediction 为线索串联语言、视觉表征、动作条件世界模型与分层规划；引用论文各有适用范围，latent prediction 本身不等于机器人控制能力。
 
 ## 英文缩写速查
 
@@ -89,6 +94,29 @@ flowchart TB
 
 原文是 VideoDB Labs 的观点型技术文章，提出“从语言模型转向 world model”的架构判断，并串联多篇论文。文中对 LLM/VLA 的强判断属于作者观点；本文保留其问题框架，但不把预测当作研究共识。各论文页面分别记录原始实验、假设和限制。
 
+## 为什么重要
+
+- 为JEPA, from language models to world models研究与工程实践提供明确的方法基线、系统边界与可复现参考。
+- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
+
+## 核心机制
+
+VideoDB Labs 2026 年技术长文，以 JEPA latent prediction 为线索串联语言、视觉表征、动作条件世界模型与分层规划；引用论文各有适用范围，latent prediction 本身不等于机器人控制能力。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
+
 ## 关联页面
 
 - [Semantic Tube Prediction](./paper-semantic-tube-prediction.md)
@@ -107,3 +135,8 @@ flowchart TB
 
 - [VideoDB 原文归档](../../sources/blogs/videodb_jepa_from_language_models_to_world_models_2026-07-07.md)
 - 新建论文来源见上方关联工作页；LeJEPA、LeWorldModel 与 V-JEPA 2.1 复用站内已有详情页。
+
+## 推荐继续阅读
+
+- [paper-semantic-tube-prediction](./paper-semantic-tube-prediction.md)
+- [paper-when-does-lejepa-learn-world-model](./paper-when-does-lejepa-learn-world-model.md)

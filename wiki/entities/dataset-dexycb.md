@@ -5,7 +5,7 @@ tags:
   - hand-object
   - pose
   - grasp
-status: draft
+status: complete
 updated: 2026-10-20
 summary: "人手抓取 YCB 物体的多视角 RGB-D 数据：1,000 段序列、58.2 万帧，附手部与物体 6D 位姿。"
 related:
@@ -14,7 +14,9 @@ related:
   - ../methods/diffusion-policy.md
   - ../methods/vla.md
 sources:
+  - ../../sources/datasets/dataset-dexycb.md
   - ../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md
+original: ../../sources/datasets/dataset-dexycb.md
 ---
 
 # DexYCB
@@ -60,6 +62,19 @@ flowchart LR
   ANNO --> TASK["2D/6D/3D 手物姿态估计与面向机器人的人机交接抓取任务"]
 ```
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant F as dex_ycb_toolkit/factory.py
+    participant D as dex_ycb_toolkit/dex_ycb.py (YCB/MANO 数据加载)
+    participant E as bop_eval.py / hpe_eval.py / grasp_eval.py
+    F->>D: 按标准 split 注册并读取多视角 RGB-D 序列与 MANO/YCB 真值标注
+    D->>E: 向 2D 检测（coco_eval）、6D 物体（bop_eval）、3D 手势（hpe_eval）及人机交接（grasp_eval）评测器送入预测与真值
+```
+上述时序依据 `NVlabs/dex-ycb-toolkit` 官方工具箱 `dex_ycb_toolkit/` 模块入口。
+
 ## 工程实践
 
 | 项 | 说明 |
@@ -80,6 +95,7 @@ flowchart LR
 
 ## 参考来源
 
+- [dataset-dexycb](../../sources/datasets/dataset-dexycb.md)
 - [2026-10-19 公众号综述：全球 85 个具身智能数据集全景](../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md)
 
 ## 推荐继续阅读

@@ -2,7 +2,7 @@
 type: entity
 tags: [benchmark, stereo-matching, kitti, autonomous-driving, computer-vision]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
 related:
   - ../methods/stereo-matching-foundation-models.md
   - ./eth3d-stereo-benchmark.md
@@ -53,6 +53,10 @@ flowchart LR
     Model --> Eval["模块级指标评测 (D1-all / EPE)"]
     Eval -.->|"不能直接外推任务成功率"| Real["真机标定 + 自主探索与避障闭环测试"]
 ```
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

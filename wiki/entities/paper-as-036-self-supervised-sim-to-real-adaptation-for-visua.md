@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "ICRA"
 summary: "Jeong 等（ICRA 2020）提出两阶段自监督 Sim2Real 适应框架与对比前向动力学（CFD）损失：仅微调视觉编码器首层并联合保留仿真 RL+BC 任务目标，用 5 小时无标注真机数据将方块堆叠成功率从 DR 46% 提升至 62%。"
 related:
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_noarxiv_036_self-supervised-sim-to-real-adaptation-f.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+original: ../../sources/papers/lc_awesome_sim2real_noarxiv_036_self-supervised-sim-to-real-adaptation-f.md
 ---
 
 # Self-supervised sim-to-real adaptation for visual robotic manipulation
@@ -115,6 +116,15 @@ flowchart LR
 2. **两阶段冻结高层策略至关重要**：端到端放开全网用 TCN 适应会破坏决策逻辑导致掉点至 38.0%（低于 DR 的 46.0%）；冻结 `θ` 和 `φ_{2..L}` 仅调首层 `φ_1` 方能稳步提升至 54.0% / 62.0%。
 3. **适应期不能丢掉仿真 `L_RL + L_BC`**：只优化自监督损失 `L_SS` 会引发严重灾难性遗忘，真机成功率暴跌至 12.0%。
 4. **共享回放 + BC 蒸馏解决像素 RL 冷启动**：双路视觉 RL 从零难学长程堆叠，借助特权状态策略共享样本并做行为克隆是高效训练前提。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 常见误区或局限
 

@@ -5,7 +5,7 @@ tags:
   - real-robot
   - multi-embodiment
   - bimanual
-status: draft
+status: complete
 updated: 2026-10-20
 summary: "多本体双臂数据集：超 18 万示范、15 种平台、421 项双臂任务，附层级能力金字塔标注。"
 related:
@@ -14,7 +14,9 @@ related:
   - ../tasks/teleoperation.md
   - ../methods/imitation-learning.md
 sources:
+  - ../../sources/datasets/dataset-robocoin.md
   - ../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md
+original: ../../sources/datasets/dataset-robocoin.md
 ---
 
 # RoboCOIN
@@ -61,6 +63,10 @@ flowchart LR
     HIER --> LEARN["分层能力学习与双臂协作研究"]
 ```
 
+## 源码运行时序图
+
+**不适用**：本节点记录数据集本体规格、采集传感器配置、标注格式与使用许可，未伴随需独立编排的官方可运行策略/仿真源码实现（若含第三方引用工具链亦不冒充数据集本体源码）。
+
 ## 工程实践
 
 | 项 | 说明 |
@@ -81,6 +87,7 @@ flowchart LR
 
 ## 参考来源
 
+- [dataset-robocoin](../../sources/datasets/dataset-robocoin.md)
 - [2026-10-19 公众号综述：全球 85 个具身智能数据集全景](../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md)
 
 ## 推荐继续阅读

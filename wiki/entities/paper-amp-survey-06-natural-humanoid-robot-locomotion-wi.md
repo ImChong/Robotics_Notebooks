@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, amp, motion-prior, generative-prior, cvae, locomotion, zju, sim2real]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2503.09015"
 venue: arXiv
 summary: "GMP（arXiv:2503.09015）用冻结 CVAE 在线合成全身参考轨迹，以关节/关键点稠密 guidance reward 指导 PPO，相对 AMP 标量风格分提供更细粒度自然走跑监督。"
@@ -19,6 +19,7 @@ sources:
   - ../../sources/papers/humanoid_amp_survey_06_natural_humanoid_robot_locomotion_with_generativ.md
   - ../../sources/papers/humanoid_amp_survey_19_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_amp_motion_prior_survey.md
+original: ../../sources/papers/gmp_generative_motion_prior_arxiv_2503_09015.md
 ---
 
 # GMP：生成式运动先验与自然人形走跑
@@ -102,7 +103,16 @@ flowchart TB
 - 边界：管线本身平台无关，但 **跨形态需重训 CVAE 与 retarget**；命令区间为 $v_x \in [0, 1.5]$ m/s 一类走跑范围。
 - 与 [AMP #01](./paper-amp-survey-01-amp.md) 的对照定位：同解「自然性从哪来」，机制却是 **生成式参考 + 跟踪型 shaping** 而非对抗，是该问题的另一条支路而非改名。
 
-## 常见误区
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 1. **GMP = AMP 换名：** **无对抗判别器**；先验输出是 **显式参考轨迹** + 稠密 reward，机制完全不同。
 2. **生成先验一定更易训：** CVAE 离线质量上限锁死自然性；分布外命令仍可能参考漂移，需 command conditioning 与 scheduled sampling。
@@ -115,7 +125,7 @@ flowchart TB
 - **消融：** 去掉 guidance 或先验退化明显；与 AMP 标量项组合未必优于纯 GMP guidance（论文讨论）。
 - **真机：** 项目页展示自然走跑 sim2real。
 
-## 与其他页面的关系
+## 关联页面
 
 - 对抗对照：[AMP #01](./paper-amp-survey-01-amp.md)、[amp-reward.md](../methods/amp-reward.md)
 - 同段姊妹：[ALMI #07](./paper-amp-survey-07-adversarial-locomotion-and-motion-im.md)、[MoRE #08](./paper-amp-survey-08-more.md)、[SD-AMP #10](./paper-unified-walk-run-recovery-sdamp.md)

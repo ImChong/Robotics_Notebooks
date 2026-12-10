@@ -1,5 +1,8 @@
 # Know-How
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://roboparty.com/roboto_origin/doc，HTTP 200 可读文本 1400 字符）。
+- **通读：** 已完成
+
 > 本文件内容来自旧版 `README.md` 的 `Know-How` 部分，已归档至此。
 > 原位置：`sources/notes/legacy-readme-resource-map.md`
 

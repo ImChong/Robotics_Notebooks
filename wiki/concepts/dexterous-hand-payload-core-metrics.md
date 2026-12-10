@@ -166,6 +166,20 @@ flowchart TD
     D3 --> Long
 ```
 
+## 核心机制
+
+灵巧手的「最大负载」是任务结果而非产品属性：必须先区分抓握力/指尖力/被动载荷等口径，再结合自由度分层、力控、精度、触觉、寿命、轻量化、传动架构与系统边界，才能得到可比较的评价体系（Zane Hub 观点文章整理）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
+
 ## 关联页面
 - [灵巧手行业核心企业与工程约束（Zane Hub 综述）](./dexterous-hand-industry-core-players.md) — 五模块、四类阵营与四个工程矛盾（作者表述，未核实）
 
@@ -180,3 +194,8 @@ flowchart TD
 ## 参考来源
 
 - [Zane Hub：机器人灵巧手「卷」负载能力，其核心指标还应是什么？](../../sources/blogs/wechat_zane_hub_dexterous_hand_payload_core_metrics_2026-10-15.md)（原文：https://mp.weixin.qq.com/s/NpZV3edmsoHA65-PjTdLYA ，2026-10-15，个人观点）
+
+## 推荐继续阅读
+
+- [dexterous-hand-industry-core-players](./dexterous-hand-industry-core-players.md)
+- [dexterous-kinematics](./dexterous-kinematics.md)

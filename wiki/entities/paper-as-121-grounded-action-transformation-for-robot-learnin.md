@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 venue: "Thirty-First AAAI Conference on Artificial Intelligence"
 summary: "LongchaoDa AwesomeSim2Real 收录；分组 Transition / Grounding Methods。 本页是清单索引，细节以原文为准。"
 related:
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_noarxiv_121_grounded-action-transformation-for-robot.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+original: ../../sources/papers/lc_awesome_sim2real_noarxiv_121_grounded-action-transformation-for-robot.md
 ---
 
 # Grounded action transformation for robot learning in simulation
@@ -88,7 +89,16 @@ flowchart LR
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的分组标签当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

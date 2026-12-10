@@ -4,15 +4,14 @@ project_id: dejavenu
 arxiv: "2612.06469"
 project: https://ai4ce.github.io/DejaVenu/
 status: complete
-updated: 2026-12-08
+updated: 2026-12-10
 summary: "把多次巡访的 RGB 观测积累成语义地点图，以地点和时间查询物体状态，并为局部导航策略挑选视觉子目标。"
 related:
   - ../methods/robot-navigation-workflow.md
   - ../tasks/vision-language-navigation.md
 sources:
   - ../../sources/papers/dejavenu.md
-original:
-  - ../../sources/papers/dejavenu.md
+original: ../../sources/papers/dejavenu.md
 ---
 
 # DejaVenu：变化环境中的无度量空间记忆｜Metric-Free Dynamic Spatial Memory for Mobile Robots in Changing Environments
@@ -56,6 +55,10 @@ DejaZoo 的 12 个实景分为 3 个验证场景和 9 个测试场景；论文�
 ## 与其他工作对比
 
 对比使用稠密几何的 3D-Mem，DejaVenu 把持久记忆压缩到地点特征与拓扑关系；两者在 GOAT 同样的下游导航框架中测试。
+
+## 源码运行时序图
+
+**不适用**：项目链接仓 `ai4ce/DejaVenu` 截至本次核查访问返回 Repository not found，尚无公开可执行源码。
 
 ## 工程实践
 

@@ -10,9 +10,8 @@ tags:
   - cadence
   - msc-software
 status: complete
-updated: 2026-11-28
-original:
-  - ../../sources/papers/nasa_adams_ntrs_reading.md
+updated: 2026-12-10
+original: ../../sources/papers/nasa_adams_ntrs_reading.md
 related:
   - ./mujoco.md
   - ./drake.md
@@ -87,6 +86,10 @@ flowchart LR
 | 1976 | Mechanical Dynamics, Inc.（MDI）创办；Orlandea 为原初架构师 |
 | 1977 | ASME Part 1 / Part 2 发表 ADAMS 方法与实现 |
 | 其后 | MSC Software → Hexagon → **Cadence** 产品线；Adams Car、Adams Real Time 等 |
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

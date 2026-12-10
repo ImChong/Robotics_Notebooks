@@ -1,5 +1,8 @@
 # Artificial Analysis 官方平台与数据 API
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://artificialanalysis.ai/，HTTP 200 可读文本 12064 字符）。
+- **通读：** 已完成
+
 > 来源归档
 
 - **标题：** Artificial Analysis — Independent analysis of AI models

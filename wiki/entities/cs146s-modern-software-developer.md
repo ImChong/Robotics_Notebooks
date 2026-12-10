@@ -14,9 +14,7 @@ related:
 sources:
   - ../../sources/courses/cs146s-modern-software-developer.md
   - ../../sources/courses/cs146s-2026-lecture-slides-reading.md
-original:
-  - ../../sources/courses/cs146s-modern-software-developer.md
-  - ../../sources/courses/cs146s-2026-lecture-slides-reading.md
+original: ../../sources/courses/cs146s-modern-software-developer.md
 ---
 
 # 斯坦福 CS146S：现代软件开发者 / The Modern Software Developer
@@ -87,6 +85,21 @@ flowchart TD
 这些讲义共同形成的工程闭环：**理解工具调用 → 研究并写规格 → 组合工具/Skills → 配置可验证环境 → 执行多维审查 → 回写经验**。这是针对讲义的归纳，不能把课件中的生产力倍数或工具收益视为经过独立复现实验的数据。
 
 **未完成的讲义覆盖：** L06 的 Lee Robinson [官方 PDF 讲义](https://drive.google.com/file/d/1b8WiBk_lcB3ue-jZMLijSUMLj6SDiF6Z/view?usp=drive_link) 在当前抓取方式下未取得全文；L08、L10、L12、L13、L14、L15 尚未取得当期可公开阅读全文的官方幻灯片。L16–L20 为当日尚未核实或未来排定讲次。**因此不能宣称 2026 秋季所有讲义都已通读**，也不能用 2025 版讲义代替。公开范围可能随官方更新变化。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant S as poetry install + week*/assignment.md
+    participant A as week6/app/legacy/dispatcher/__main__.py
+    participant D as server.py + dispatch.py + signing.py
+    participant T as week6/app/legacy/tests/test_dispatch.py
+    S->>A: 按周配置 Python 3.12 实验环境并启动遗留调度服务示例
+    A->>D: 运行请求签名、持久化存储与派发链路
+    D-->>T: 运行 pytest 验证修复与重构后的调度正确性
+```
+上述时序依据 `mihail911/modern-software-dev-assignments` 官方仓库 `week6/app/legacy/dispatcher/` 与 `pyproject.toml`。
 
 ## 工程实践
 

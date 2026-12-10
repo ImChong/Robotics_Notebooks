@@ -4,7 +4,7 @@ tags:
   - dataset
   - real-robot
   - human-robot-interaction
-status: draft
+status: complete
 updated: 2026-10-20
 summary: "人机共处操作数据：协作者、同事、监督者三类角色各 20 项任务，共 160 余小时。"
 related:
@@ -13,7 +13,9 @@ related:
   - ../tasks/teleoperation.md
   - ../methods/vla.md
 sources:
+  - ../../sources/datasets/dataset-habit.md
   - ../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md
+original: ../../sources/datasets/dataset-habit.md
 ---
 
 # HABIT
@@ -60,6 +62,19 @@ flowchart LR
     DATA --> EVAL["比较策略学习的人类感知行为（时空同步、让行、手势理解）"]
 ```
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant D as LeRobot v2 格式 HABIT 双臂人-物交互数据
+    participant P as PI05/ (`python -m local_training.train_local`)
+    participant G as Gr00t-N1.6/ (`finetune_habit_1gpu.sh` + `habit_config.py`)
+    D->>P: 以单机局部配置微调 π0.5（OpenPI）双臂策略
+    D->>G: 通过 habit_config.py 对接 GR00T N1.6 完成单卡或单机微调
+```
+上述时序依据 `HABIT-dataset/HABIT-policy-training` 官方仓库 `README.md`、`PI05/` 与 `Gr00t-N1.6/` 目录。
+
 ## 工程实践
 
 | 项 | 说明 |
@@ -80,6 +95,7 @@ flowchart LR
 
 ## 参考来源
 
+- [dataset-habit](../../sources/datasets/dataset-habit.md)
 - [2026-10-19 公众号综述：全球 85 个具身智能数据集全景](../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md)
 
 ## 推荐继续阅读

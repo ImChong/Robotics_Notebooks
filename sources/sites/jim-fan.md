@@ -3,6 +3,9 @@
 - **类型**：学者个人站点 + 机构研究员页 + Google Scholar 索引（原始资料归档）
 - **收录日期**：2026-07-02
 - **主链接**：
+
+- **核对范围：** 已核查并读取官方/一手页面全文（https://jimfan.me/，HTTP 200 可读文本 11923 字符）。
+- **通读：** 已完成
   - 个人主页：<https://jimfan.me/>
   - NVIDIA Research：<https://research.nvidia.com/person/linxi-jim-fan>
   - Google Scholar：<https://scholar.google.com/citations?user=sljtWIUAAAAJ&hl=en>

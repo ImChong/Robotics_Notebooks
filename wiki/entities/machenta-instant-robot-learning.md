@@ -12,8 +12,7 @@ related:
   - ../methods/imitation-learning.md
   - ../tasks/manipulation.md
   - ./generalist-gen15-one-shot.md
-original:
-  - ../../sources/sites/machenta-instant-robot-learning.md
+original: ../../sources/sites/machenta-instant-robot-learning.md
 sources:
   - ../../sources/sites/machenta-instant-robot-learning.md
 summary: "Machenta 提出以仿真训练的 vision-demo-action 模型，从单次真实示范和实时图像闭环生成动作；六种机器人与可靠性结果来自公司自报演示。"
@@ -68,6 +67,10 @@ flowchart TD
 - **装配线：** 三台具有不同夹具、相机和示教方式的机器人，演示中两分钟内完成示教并自动工作。
 - **连续一小时测试：** 三个可自复位、相对简单的任务分别为放置积木 74/74、螺丝刀往返交接 78/78、瓶子扶正 97/99。数据为公司自报，不能外推到所有任务或长期生产。
 - **交互扩展：** 多次示范可用于消歧或拼接子任务，因此“一次示范”不意味着复杂任务均只需一次。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

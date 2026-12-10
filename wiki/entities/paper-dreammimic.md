@@ -12,7 +12,7 @@ tags:
   - intermimic
   - tsinghua
 status: complete
-updated: 2026-09-25
+updated: 2026-12-10
 arxiv: "2608.22278"
 related:
   - ../tasks/loco-manipulation.md
@@ -31,6 +31,7 @@ sources:
   - ../../sources/repos/dreammimic.md
   - ../../sources/blogs/wechat_embodied_station_10_papers_glancewam_vla_crew_2026-08-30.md
 summary: "DreamMimic（arXiv:2608.22278，Independent / 清华）：RSSM 潜动力学 + PCG 把 InterMimic 特权教师蒸馏成深度+分割学生；OMOMO Succ. 92.2%；代码 Coming soon，无真机。"
+original: ../../sources/papers/dreammimic_arxiv_2608_22278.md
 ---
 
 # DreamMimic：世界模型辅助的视觉全身 Mimic

@@ -5,7 +5,7 @@ tags:
   - hand-object
   - 4d
   - egocentric
-status: draft
+status: complete
 updated: 2026-10-20
 summary: "四维第一视角手-物交互数据：240 万帧 RGB-D、4,000 段序列、800 个物体实例。"
 related:
@@ -14,7 +14,9 @@ related:
   - ../methods/diffusion-policy.md
   - ../methods/vla.md
 sources:
+  - ../../sources/datasets/dataset-hoi4d.md
   - ../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md
+original: ../../sources/datasets/dataset-hoi4d.md
 ---
 
 # HOI4D
@@ -61,6 +63,19 @@ flowchart LR
     ANNO --> B3["基准 3：动作分割"]
 ```
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant M as modules/ (`pip install .` pointnet++ 扩展)
+    participant D as datasets/AS_base.py
+    participant T as train_pptr.py / train_p4.py
+    M->>D: 编译四维点云卷积扩展算子并装载 HOI4D 类别动作分割数据
+    D->>T: 训练 P4Transformer 或 PPTr 骨干输出 pred.npy (892x150) 用于榜单提交评测
+```
+上述时序依据 `hoi4d/HOI4D_ActionSeg` 官方基准仓库 `README.md`、`modules/`、`datasets/AS_base.py` 与 `train_pptr.py`/`train_p4.py`。
+
 ## 工程实践
 
 | 项 | 说明 |
@@ -81,6 +96,7 @@ flowchart LR
 
 ## 参考来源
 
+- [dataset-hoi4d](../../sources/datasets/dataset-hoi4d.md)
 - [2026-10-19 公众号综述：全球 85 个具身智能数据集全景](../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md)
 
 ## 推荐继续阅读

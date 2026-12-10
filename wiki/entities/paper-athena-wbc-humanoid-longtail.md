@@ -2,12 +2,11 @@
 type: entity
 tags: [paper, humanoid, whole-body-control, motion-tracking, long-tail, distillation, teacher-student, reinforcement-learning, xpeng, sonic]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2607.04837"
 institutions:
   - xpeng
-original:
-  - ../../sources/papers/athena_wbc_arxiv_2607_04837.md
+original: ../../sources/papers/athena_wbc_arxiv_2607_04837.md
 summary: "Athena-WBC（arXiv:2607.04837，小鹏机器人）针对大规模人形 tracking 的训练集长尾残余失败，用能力对齐的 dynamic/balance privileged expert（改奖励与重力课程）+ 按动作路由 DAgger 蒸馏 + RL 微调，在 80 kg 自研人形上相对 SONIC-Base 配方改善长尾恢复与 held-out 跟踪，并提出 STC/TIS/MPJPE-W 评测。"
 related:
   - ./nvidia-sonic.md
@@ -144,6 +143,10 @@ flowchart TB
 | 评测与平台口径 | 提出 STC/TIS/MPJPE-W；80 kg 闭链小鹏人形（AMASS-eval SR 99.26%、Omni-eval 94.89%） | 同平台对照（AMASS-eval SR 98.18%、Omni-eval 91.81%），非 NVIDIA G1 发布权重 | 多地形跑酷等特定场景 | 各自平台与协议，不可跨机器人直接对齐绝对 SR |
 
 > **核对边界**：据 [athena_wbc_arxiv_2607_04837.md](../../sources/papers/athena_wbc_arxiv_2607_04837.md) 核查，论文 v3 已于 2026-08-24 因实验数据集授权与治理问题撤稿，上表指标均摘自历史 v2 版本与同平台重实现基线，尚无系统真机定量验证，不可直接视为已定论基准。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

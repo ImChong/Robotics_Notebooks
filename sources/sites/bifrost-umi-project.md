@@ -1,5 +1,8 @@
 # BifrostUMI 项目页（baai-aether.github.io/BifrostUMI）
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://baai-aether.github.io/BifrostUMI/，HTTP 200 可读文本 8337 字符）。
+- **通读：** 已完成
+
 > 来源归档
 
 - **标题：** BifrostUMI: Bridging Robot-Free Demonstrations and Humanoid Whole-Body Manipulation

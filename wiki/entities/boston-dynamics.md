@@ -1,9 +1,8 @@
 ---
-
 type: entity
 tags: [robot, hardware, humanoid, quadruped, industry, mit]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 related:
   - ./nvidia-isaac-lab-spot-locomotion-sim2real.md
   - ./benjamin-katz.md
@@ -24,7 +23,7 @@ sources:
   - ../../sources/papers/humanoid_hardware.md
   - ../../sources/blogs/leoinai_humanoid_robot_datacollection_2026-09-06.md
   - ../../sources/blogs/boston_dynamics_robot_hands_modern_ai_real_work.md
-original: ../../sources/blogs/boston_dynamics_robot_hands_modern_ai_real_work.md
+original: ../../sources/blogs/leoinai_humanoid_robot_datacollection_2026-09-06.md
 summary: "Boston Dynamics 是全球足式机器人的领军企业，旗下的 Atlas 和 Spot 分别定义了人形与四足机器人的最高动态性能标准。其基于解析动力学的模型预测控制（MPC）与全身控制（WBC）技术栈至今仍是行业标杆。"
 ---
 
@@ -81,6 +80,10 @@ LeoInAI Substack（2026-09）将 Boston Dynamics 列为 **VR 遥操作采数** �
 2. **高功率密度执行器 (High Power Density Actuators)**：无论是早期的液压驱动器，还是现在的定制全电伺服电机，波士顿动力在执行器硬件和传动机制上的积累始终处于行业第一梯队。
 3. **感知与规划集成 (Perception-Action Integration)**：其机器人具备极强的实时环境感知能力，能够通过深度相机和激光雷达动态识别地形（Terrain Adaptation），并在线生成安全的足迹规划（Footstep Planning）与质心轨迹。
 
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
+
 ## 工程实践（机制与架构图）
 
 ```mermaid
@@ -118,6 +121,7 @@ Dynamic Creatures 是 Boston Dynamics 的官方酒店与娱乐合作伙伴，正
 - [人形数据采集产业地图](../queries/humanoid-robot-data-collection-landscape.md)
 
 ## 参考来源
+- [leoinai_humanoid_robot_datacollection_2026-09-06](../../sources/blogs/leoinai_humanoid_robot_datacollection_2026-09-06.md)
 - Boston Dynamics 官方网站与技术博客。
 - Kuindersma, S., et al. (2016). *Optimization-based locomotion planning, estimation, and control design for the atlas humanoid*.
 - [sources/papers/humanoid_hardware.md](../../sources/papers/humanoid_hardware.md)

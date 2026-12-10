@@ -27,6 +27,7 @@ related:
 sources:
   - ../../sources/blogs/ken_goldberg_agentic_robotics_goosebumps_2026-09-18.md
 summary: "Ken Goldberg（@Ken_Goldberg）2026-09 X 长文：Agentic Robotics 为 model-based 与 VLA 之间的第三条路——GaP 多 agent 离线编译计算图、逆物理 Real2Sim、产线数据雪崩；主张量产需 VLA+WM+GOFI 由 agentic coding 集成，非二选一。"
+original: ../../sources/blogs/ken_goldberg_agentic_robotics_goosebumps_2026-09-18.md
 ---
 
 # Ken Goldberg：Agentic Robotics 范式位移（Goosebumps）
@@ -125,6 +126,14 @@ sequenceDiagram
 - **Generalist 融资 vs 有用工作量：** 引 industry 观察——140+ 公司、数十亿美元估值，但 **paid useful work** 仍极小。
 - **VA 刻度：** 咖啡、分拣、洗箱、插线等 **variational automation** 是 AR/GaP 的 **现实靶场**（见 [VA 概念页](../concepts/variational-automation.md)）。
 - **作者态度：** 长期 cautious，现认为 **real robots timeline 显著提前**；**不等于** 通才/人形已解（脚注 6 仍开放）。
+
+## 核心机制
+
+Ken Goldberg（@Ken_Goldberg）2026-09 X 长文：Agentic Robotics 为 model-based 与 VLA 之间的第三条路——GaP 多 agent 离线编译计算图、逆物理 Real2Sim、产线数据雪崩；主张量产需 VLA+WM+GOFI 由 agentic coding 集成，非二选一。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践读法
 

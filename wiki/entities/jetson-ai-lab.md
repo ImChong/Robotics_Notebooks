@@ -19,9 +19,7 @@ sources:
   - ../../sources/sites/nvidia-jetpack.md
   - ../../sources/sites/jetson-linux-r392-developer-guide.md
   - ../../sources/sites/nvidia-jetson-embedded-systems.md
-original:
-  - ../../sources/sites/jetson-ai-lab.md
-  - ../../sources/courses/jetson_openpi_pi05_on_thor.md
+original: ../../sources/courses/jetson_openpi_pi05_on_thor.md
 summary: "Jetson AI Lab 2.0 是 NVIDIA 官方 Jetson 教程 hub：Getting Started/SSH/Agent Skills、GenAI 与 vLLM、Gemma/Cosmos Reason VLM、GR00T/OpenPi VLA on Thor、优化 workshop 与 Jetson Containers 索引。"
 code: https://www.jetson-ai-lab.com/tutorials/
 ---
@@ -85,6 +83,10 @@ flowchart TD
 | Applications | 6 | Multi-Modal AI Studio；NanoOWL；OpenClaw/NemoClaw；Reachy Mini |
 | Model Optimization | 5 | Fine-tune；**TensorRT Edge-LLM**；Model Optimizer；Speculative Decoding |
 | Workshops | 3 | **GTC 2026 Thor**；GTC DC 2025；Hackathon |
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

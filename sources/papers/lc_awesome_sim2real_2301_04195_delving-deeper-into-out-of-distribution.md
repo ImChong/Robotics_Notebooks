@@ -1,5 +1,8 @@
 # Delving Deeper into Out-of-Distribution Detection in Deep Neural Networks
 
+- **核对范围：** 已通读 arXiv:2301.04195 PDF 全文（pdftotext 提取与正文核对）及仓库入口（如有）。
+- **通读：** 已完成
+
 > 来源归档（LongchaoDa AwesomeSim2Real 策展索引级）
 
 - **上游清单原文：** 标题、出处与代码链接如下为 LongchaoDa/AwesomeSim2Real 第 094 条原文，保持原样。

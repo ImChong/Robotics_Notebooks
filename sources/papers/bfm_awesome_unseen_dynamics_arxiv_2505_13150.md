@@ -1,5 +1,8 @@
 # Zero-Shot Adaptation of Behavioral Foundation Models to Unseen Dynamics
 
+- **核对范围：** 已通读 arXiv:2505.13150 PDF 全文（pdftotext 提取与正文核对）及仓库入口（如有）。
+- **通读：** 已完成
+
 > 来源归档（ingest · awesome-bfm-papers 第 32/41）
 
 - **标题：** Zero-Shot Adaptation of Behavioral Foundation Models to Unseen Dynamics

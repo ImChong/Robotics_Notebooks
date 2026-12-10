@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, stanford, realab, manipulation]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2505.24853"
 venue: "ICML 2026"
 code: https://project-dexmachina.github.io/
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/dexmachina_arxiv_2505_24853.md
   - ../../sources/blogs/wechat_shenlan_realab_14_papers_2026.md
 summary: "DexMachina（ICML 2026）：VOC 课程+任务/运动/接触奖励的功能重定向；双手灵巧长时程 benchmark；仿真显著优于基线；真机鲁棒性待验。"
+original: ../../sources/papers/dexmachina_arxiv_2505_24853.md
 ---
 
 # DexMachina（arXiv:2505.24853）
@@ -88,6 +89,11 @@ DexMachina 把 VOC 课程做成可复现的灵巧功能重定向平台，但真�
 ## 源码运行时序图
 
 **不适用**（截至 2026-08-18：无统一公开可运行代码仓库，或本文为综述/控制器论文以项目页演示为主）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 局限与风险
 

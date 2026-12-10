@@ -9,7 +9,7 @@ tags:
   - independent-maintainer
   - open-source
 status: complete
-updated: 2026-09-23
+updated: 2026-12-10
 arxiv: "2609.12552"
 code: https://github.com/Maelic/RelateAnything
 related:
@@ -26,6 +26,7 @@ sources:
   - ../../sources/sites/relateanything-project.md
   - ../../sources/repos/maelic-relateanything.md
 summary: "RelateAnything（arXiv:2609.12552）：53M 实时开放词汇关系预测；像素+任意区域+推理时谓词字符串；RA-4M 语料与 OV-SGG-Bench 六轴评测；代码/权重/数据已开源。"
+original: ../../sources/papers/relateanything_arxiv_2609_12552.md
 ---
 
 # RelateAnything：实时开放词汇关系预测
@@ -129,6 +130,10 @@ flowchart LR
 - RA-4M 几何校验是 machine-annotated relation corpus 的 **可借鉴范式**
 - 读 leaderboard 时必须区分 **in-domain vs cross-dataset**（约 5× 高估）
 - 代码、权重、数据、浏览器 demo **均已发布**，Apache-2.0
+
+## 核心机制
+
+RelateAnything（arXiv:2609.12552）：53M 实时开放词汇关系预测；像素+任意区域+推理时谓词字符串；RA-4M 语料与 OV-SGG-Bench 六轴评测；代码/权重/数据已开源。
 
 ## 源码运行时序图
 

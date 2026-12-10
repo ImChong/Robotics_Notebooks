@@ -1,5 +1,8 @@
 # TeleDexter 项目页
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://bigai-dex.github.io/blog/teledexter/，HTTP 200 可读文本 13794 字符）。
+- **通读：** 已完成
+
 > 来源归档（site / project page）
 
 - **标题：** TeleDexter: Towards Human-level Dexterous Teleoperation

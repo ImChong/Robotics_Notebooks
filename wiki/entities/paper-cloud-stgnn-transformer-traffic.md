@@ -4,10 +4,9 @@ tags: [paper, time-series, forecasting, transformer]
 status: complete
 project_id: cloud-stgnn-transformer-traffic
 arxiv: "2510.27039"
-updated: 2026-12-07
+updated: 2026-12-10
 summary: "在道路有向图上聚合空间信号，以 Transformer 建模时间，再加入天气、节假日和事故等上下文预测流量。"
-original:
-  - ../../sources/papers/cloud-stgnn-transformer-traffic.md
+original: ../../sources/papers/cloud-stgnn-transformer-traffic.md
 sources:
   - ../../sources/papers/cloud-stgnn-transformer-traffic.md
 related:
@@ -49,6 +48,10 @@ flowchart LR
   N2["时间 Transformer 加外部情境"] --> N3
   N3["交通量预测"]
 ```
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

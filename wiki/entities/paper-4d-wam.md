@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-action-models, 4d-geometry, representation-alignment, libero, hkust-gz, adelaide]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2608.08023"
 code: https://github.com/lishanyqy/4DWAM
 related:
@@ -18,6 +18,7 @@ sources:
   - ../../sources/repos/4dwam.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_2026-08-17.md
 summary: "4D-WAM（arXiv:2608.08023，港科广 / 阿德莱德）：用轨迹场对 WAM 做 motion + destination alignment，不改推理图。LIBERO-Plus 62.2→71.0；C2R 均分 61.7。FastWAM / Lingbot-VA 后训练已开源。"
+original: ../../sources/papers/4d_wam_arxiv_2608_08023.md
 ---
 
 # 4D-WAM：用轨迹场给 WAM 补上局部运动和终点

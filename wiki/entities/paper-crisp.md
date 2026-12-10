@@ -7,7 +7,7 @@ tags:
   - manipulation
   - physics-engine
 status: complete
-updated: 2026-11-10
+updated: 2026-12-10
 arxiv: "2609.21761"
 code: https://github.com/INRoL/crisp
 related:
@@ -21,6 +21,7 @@ sources:
   - ../../sources/repos/crisp.md
   - ../../sources/blogs/wechat_embodied_station_contact_rich_sim_10_papers_2026-09-21.md
 summary: "CRISP（arXiv:2609.21761）：统一 mesh/SDF 几何 + CANAL/SubADMM 接触求解；50–200 μm peg-in-hole 与 bolt-nut 装配平均穿透深度低于 MuJoCo/Isaac Sim 对照。"
+original: ../../sources/papers/crisp_arxiv_2609_21761.md
 ---
 
 # CRISP（arXiv:2609.21761）
@@ -94,6 +95,16 @@ sequenceDiagram
 2. 与同专辑 [RAPID](./paper-rapid-vlm-rl.md) / [GALA](./paper-gala.md) / [CRISP](./paper-crisp.md) 形成「并行奖励 → 跨形态表征 → 接触仿真」阅读链。
 3. 若做工程选型，先对齐传感器栈、仿真器与任务是否匹配文内设定。
 4. 关注项目页/arXiv 版本更新与代码发布。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
 ## 关联页面
 

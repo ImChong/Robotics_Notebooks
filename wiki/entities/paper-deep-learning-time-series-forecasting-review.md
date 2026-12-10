@@ -5,10 +5,9 @@ status: complete
 project_id: deep-learning-time-series-forecasting-review
 doi: "10.1109/ACCESS.2025.3602791"
 venue: "IEEE Access 13:153696–153712 (2025)"
-updated: 2026-12-07
+updated: 2026-12-10
 summary: "按输入的时间结构、变量关系和计算约束梳理 CNN、循环网络、Transformer、GNN 与混合模型的适用条件。"
-original:
-  - ../../sources/papers/deep-learning-time-series-forecasting-review.md
+original: ../../sources/papers/deep-learning-time-series-forecasting-review.md
 sources:
   - ../../sources/papers/deep-learning-time-series-forecasting-review.md
 related:
@@ -50,6 +49,10 @@ flowchart LR
   N2["在同切分同预算下验证"] --> N3
   N3["核对误差、延迟和内存"]
 ```
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

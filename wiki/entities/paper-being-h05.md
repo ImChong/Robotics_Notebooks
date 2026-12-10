@@ -10,7 +10,7 @@ tags:
   - dexterous-manipulation
   - beingbeyond
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2601.12993"
 project: https://research.beingbeyond.com/being-h05
 code: https://github.com/BeingBeyond/Being-H
@@ -85,6 +85,21 @@ flowchart LR
 **模型（§5）。** 骨干由 InternVL-3.5 初始化；文本用 next-token，离散人手动作用掩码 token 预测，连续动作用 Rectified Flow；同一动作块同时受连续流匹配与掩码离散监督，二者通过注意力掩码互不可见（§5.2.3）。统一空间里动作为相对位移、旋转为轴角、关节为绝对弧度，且不做归一化（§5.1.1）。
 
 **后训练与部署（§5.3、§6）。** ESA 只更新活跃槽位的适配器；MPG 把可靠性门控放在投影之前，并保留一个不受门控的先验偏置作回退；推理用 K 小于 10 步的 Euler 去噪，MPG 做 1 到 3 轮精炼，UAC 在去噪时锁定已承诺前缀，双线程环形缓冲（缓冲至少 2 倍块长）。作者称可在 NVIDIA Orin-NX 边缘端以及 10 Hz 桌面臂到 50 Hz 人形上部署（§6.3）。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant T as BeingH/train/train.py (FSDP)
+    participant S as BeingH/inference/run_server_vla.py
+    participant B as BeingH/benchmark/libero|robocasa
+    T->>S: 以 FSDP DataLoader 完成 UniPost 预训练与真机/仿真微调并导出权重
+    S->>S: 初始化 BeingHPolicy 并启动 ZMQ 5555 端口推理服务端 BeingHInferenceServer
+    B->>S: 在评测脚本 run_libero_eval_fast.py / run_robocasa_eval_fast.py 中发送观测请求
+    S-->>B: 返回多步连续动作块推进仿真并统计任务成功率
+```
+上述时序依据 `BeingBeyond/Being-H` 仓库 `Being-H05/BeingH/` 下的训练、ZMQ 推理服务及 LIBERO/RoboCasa 快速评测入口。
 
 ## 工程实践
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, ace-robotics, embodied-foundation-model, vla, qwen, spatial-grounding, navigation, manipulation, progress-estimation, ssr, foundation-policy, flow-matching]
 status: complete
-updated: 2026-11-14
+updated: 2026-12-10
 project_id: ace-brain
 arxiv: "2607.04426"
 code: https://github.com/ACE-BRAIN-Team/ACE-Brain-0.5
@@ -24,6 +24,7 @@ sources:
   - ../../sources/repos/ace-brain-0-5.md
   - ../../sources/sites/ace-brain-0-6-launch-2026-10-19.md
 summary: "ACE-Brain（大晓 Ace Robotics）：0.5 为 Qwen3-VL 8B 统一具身脑（arXiv:2607.04426）；0.6 聚焦 grounding，媒体转述称基于 Qwen3.5-9B 和约百万条空间锚定数据；0.6 技术报告、代码与权重尚未公开。"
+original: ../../sources/papers/ace_brain_0_5_arxiv_2607_04426.md
 ---
 
 # ACE-Brain：统一具身基础模型（ACE-Brain-0.5 / ACE-Brain-0.6）

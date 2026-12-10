@@ -6,10 +6,10 @@ arxiv: "2612.05833"
 venue: "arXiv:2612.05833v1"
 project: "https://dnjsxor999.github.io/Agentic-Motion-Adaptation/"
 tags: ["paper", "gatech", "loco-manipulation", "hri"]
-status: "complete"
-updated: "2026-12-05"
+status: complete
+updated: 2026-12-10
 related: ["../tasks/loco-manipulation.md", "../methods/robot-agent-harness.md", "../methods/agent-planning-feedback.md"]
-original: ["../../sources/papers/adlib_arxiv_2612_05833.md"]
+original: ../../sources/papers/adlib_arxiv_2612_05833.md
 sources: ["../../sources/papers/adlib_arxiv_2612_05833.md", "../../sources/sites/adlib-project.md"]
 summary: "快速视觉决策模型在执行中编辑手部动作；没有可行编辑时才停下来请求语言智能体重选。"
 ---
@@ -59,6 +59,10 @@ flowchart TD
 | 总体消融 | 移除静默重编辑降为 39.3%；移除动作中重规划降为 58.7%。 |
 | 受控目标变化 | 目标仍可达时 96% 正确响应，约 0.3 s 局部修正；超出可达时 88% 正确响应、0.5 s 内停下，但新动作约 7.5 s 后才跟上。 |
 | Sprout 真机 | 展示抓摆动的香蕉、钻桌取玩具、放瓶到人手持的盘子等；不与 150 回合仿真成功率混合。 |
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

@@ -11,9 +11,9 @@ related:
   - ../methods/generative-world-models.md
   - ../concepts/world-action-models.md
 sources:
+  - ../../sources/papers/conceptgraphs_arxiv_2309_16650.md
   - ../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
-original:
-  - ../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
+original: ../../sources/papers/conceptgraphs_arxiv_2309_16650.md
 summary: "ConceptGraphs（具身世界模型六路线专题）：VLM 语义融入三维对象图，支持开放词汇空间查询。"
 ---
 
@@ -84,6 +84,10 @@ flowchart TD
 - **该路线该看的指标**：长时 / 多阶段任务成功率，以及记忆或场景图规模与检索开销的关系。
 - **综述的评价取向**：按文内判断「评价从画质转向行动效用」，读实验时先问预测是否改善了真实执行，再看画面观感（见 [六路线技术地图](../overview/embodied-wm-six-routes-technology-map.md)）。
 
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+
 ## 工程实践与局限
 
 - **建图前置条件：** 依赖带位姿的 RGB-D 序列与连续帧之间的几何/语义特征融合，动态遮挡或深度噪声大时需先稳住里程计与点云配准。
@@ -106,6 +110,7 @@ flowchart TD
 
 ## 参考来源
 
+- [conceptgraphs_arxiv_2309_16650](../../sources/papers/conceptgraphs_arxiv_2309_16650.md)
 - [wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md](../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md)
 - [arXiv PDF](https://arxiv.org/pdf/2309.16650)：已通读方法部分（实验与附录以略读为准）：§II-A 物体级 3D 建图、§II-B 场景图生成、§II-C LLM 任务规划、§II-D 实现细节
 

@@ -1,5 +1,8 @@
 # Learning Affordance Segmentation for Real-world Robotic Manipulation via Synthetic Images
 
+- **核对范围：** 已通读开放获取原文全文（HTML_OK，来源 https://sites.google.com/view/affordance-learn）并核对标题与核心方法。
+- **通读：** 已完成
+
 > 来源归档（Awesome-Affordance-Learning 策展索引级）
 
 - **列表：** [Awesome-Affordance-Learning](https://github.com/hq-King/Awesome-Affordance-Learning)

@@ -1,5 +1,4 @@
 ---
-
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, meta]
 status: complete
@@ -15,6 +14,7 @@ sources:
   - ../../sources/papers/bfm_awesome_successor_states_arxiv_2101_07123.md
   - ../../sources/papers/bfm_awesome_41_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
+original: ../../sources/papers/bfm_awesome_successor_states_arxiv_2101_07123.md
 ---
 
 # Learning Successor States and Goal-Dependent Values
@@ -87,7 +87,16 @@ flowchart TD
 - 定位是 **理论底座（2021 · arXiv）而非人形系统论文**，本页只保留 survey 坐标（#06/41）与交叉引用，未列代码/项目。
 - 边界：清单索引策展编译，量化 benchmark、消融与实机指标一律以原文 PDF 为准。
 
-## 常见误区
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 1. BFM-Zero 类工作不是「更大动作数据集」本身，而是 **潜空间可被 prompt 检索** 的身体接口。
 
@@ -96,7 +105,7 @@ flowchart TD
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 与其他页面的关系
+## 关联页面
 
 - [Reinforcement Learning (RL, 强化学习)](../methods/reinforcement-learning.md) — 后继状态表示描述长期交互结构，任务变化时仍需检查策略是否覆盖所需状态。
 - [Value-based Reinforcement Learning（基于值函数的强化学习）](../methods/value-based-reinforcement-learning.md) — 目标条件价值与未来状态分布的联系是阅读背景，不把状态预测误差直接当成任务回报。

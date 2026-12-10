@@ -1,5 +1,8 @@
 # CF-WAM 论文来源归档
 
+- **核对范围：** 已通读 arXiv:2609.34414 PDF 全文（pdftotext 提取与正文核对）及仓库入口（如有）。
+- **通读：** 已完成
+
 ## 元数据
 
 - **题目：** From World Models to World Action Models: Rethinking Next-State Prediction

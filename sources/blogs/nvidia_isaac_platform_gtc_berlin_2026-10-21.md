@@ -1,5 +1,8 @@
 # NVIDIA Advances Isaac Platform（GTC Berlin 2026 官方新闻稿）
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://nvidianews.nvidia.com/news/nvidia-advances-isaac-platform-for-general-purpose-robotics-with-new-reference-humanoid-frameworks-simulation-pipelines-and-data，HTTP 200 可读文本 18950 字符）。
+- **通读：** 已完成
+
 > 来源归档（blog / 厂商新闻稿）
 
 - **标题：** NVIDIA Advances Isaac Platform for General-Purpose Robotics with New Reference Humanoid, Frameworks, Simulation Pipelines and Data

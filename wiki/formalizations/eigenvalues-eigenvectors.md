@@ -2,7 +2,7 @@
 type: formalization
 tags: [linear-algebra, control, stability, spectral-theory, foundational]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 related:
   - ../entities/linear-algebra-curriculum.md
   - ./lqr.md
@@ -17,6 +17,7 @@ sources:
   - ../../sources/courses/strang_mit_18_06_ila5_eigenvalues.md
   - ../../sources/papers/cauchy_1829_1840_eigenvalue_history.md
 summary: "特征值 λ 与特征向量 v：Av=λv；谱决定线性系统稳定性、对称矩阵主方向与 PCA/SVD 等机器人常用谱工具的基础。"
+original: ../../sources/courses/gatech_ila_sec5_1_eigenvalues_eigenvectors.md
 ---
 
 # 特征值与特征向量（Eigenvalues & Eigenvectors）

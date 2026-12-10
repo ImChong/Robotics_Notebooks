@@ -5,7 +5,7 @@ tags:
   - tactile
   - whole-hand
   - egocentric
-status: draft
+status: complete
 updated: 2026-11-18
 summary: "首个野外第一视角全手触觉数据：5.1 小时视频、全手触觉与手部姿态同步。"
 related:
@@ -14,7 +14,9 @@ related:
   - ../concepts/visuo-tactile-fusion.md
   - ../tasks/manipulation.md
 sources:
+  - ../../sources/datasets/dataset-opentouch.md
   - ../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md
+original: ../../sources/datasets/dataset-opentouch.md
 ---
 
 # OpenTouch
@@ -60,6 +62,21 @@ flowchart LR
     ANNO --> BENCH["检索与分类基准（抓取理解）"]
 ```
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant D as scripts/download_data.sh
+    participant P as preprocess/load_data.py
+    participant T as python -m opentouch_train.main (scripts/train.sh)
+    participant E as scripts/eval.sh
+    D->>P: 拉取同步的第一视角 RGB、全手触觉压力图与手部姿态标注并预处理
+    P->>T: 训练跨模态检索（v2t / p2t / vp2t 等）及动作/抓握分类编码器
+    T->>E: 计算跨模态召回率与下游动作识别评测指标
+```
+上述时序依据 `OpenTouch-MIT/opentouch` 官方仓库 `scripts/download_data.sh`、`preprocess/load_data.py` 与 `scripts/train.sh`、`eval.sh`。
+
 ## 工程实践
 
 | 项 | 说明 |
@@ -83,6 +100,7 @@ flowchart LR
 
 ## 参考来源
 
+- [dataset-opentouch](../../sources/datasets/dataset-opentouch.md)
 - [2026-10-19 公众号综述：全球 85 个具身智能数据集全景](../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md)
 
 ## 推荐继续阅读

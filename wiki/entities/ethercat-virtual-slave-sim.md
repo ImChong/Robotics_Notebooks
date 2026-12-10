@@ -2,7 +2,7 @@
 type: entity
 project_id: ethercat-virtual-slave-sim
 tags: [ethercat, fieldbus, open-source, sim, embedded, realtime, independent-maintainer]
-status: draft
+status: complete
 updated: 2026-10-14
 related:
   - ./kickcat.md
@@ -47,6 +47,10 @@ flowchart LR
   MASTER["EtherCAT 主站代码<br/>(如 KickCAT)"] <--> VSIM["PC 端软件虚拟从站<br/>(无需真实 ESC 硬件)"]
   VSIM -. "仅功能联调，上真机仍需实物验证" .-> REAL["实物从站校验<br/>(DC 同步与通信抖动)"]
 ```
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2406.08406"
 summary: "LongchaoDa AwesomeSim2Real 收录；分组 Robotics Benchmarks。 本页是清单索引，细节以原文为准。"
 related:
@@ -15,6 +15,7 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_2406_08406_rrls-robust-reinforcement-learning-suite.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+original: ../../sources/papers/lc_awesome_sim2real_2406_08406_rrls-robust-reinforcement-learning-suite.md
 ---
 
 # RRLS
@@ -95,10 +96,30 @@ LongchaoDa AwesomeSim2Real 收录；分组 Robotics Benchmarks。 本页是清�
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的分组标签当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as gym.make("rrls/robust-ant-v0")
+    participant R as rrls/ Gymnasium 封装层
+    participant P as get_params() 动力学扰动器
+    participant M as MuJoCo 物理引擎
+    C->>R: 按标准 Gymnasium API 初始化连续控制任务实例
+    R->>P: 在每次 reset() 调用时依据扰动集合采样质量/摩擦/连杆长度误差
+    P->>M: 修改仿真物理属性执行鲁棒策略前向推演与评测
+```
+上述时序依据 `SuReLI/RRLS` 官方仓库 `rrls/` 包接口与 Gymnasium 包装文档。
 
 ## 关联页面
 

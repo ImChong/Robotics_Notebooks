@@ -3,7 +3,7 @@ type: entity
 project_id: dexforesight
 tags: [paper, dexterous-manipulation, world-action-models, vla, representation-alignment, sjtu, sharpa-robotics]
 status: complete
-updated: 2026-11-11
+updated: 2026-12-10
 arxiv: "2611.11166"
 project: https://dexforesight.github.io/
 original: ../../sources/papers/dexforesight_arxiv_2611_11166.md
@@ -80,6 +80,10 @@ flowchart LR
 4. **预测目标：** 手部点位移 F = P(t+δ) - P(t)，视觉残差 ΔV = Φ(I(t+δ)) - Φ(I(t))，Φ 为冻结 DINOv3 池化特征；世界模型损失含 hand、visual、context 三项（式 4）。
 5. **三阶段训练：** 预热、动力学预训练（均无深度）、深度注入（100 小时子集）。
 6. **策略对齐：** 世界模型冻结，策略 query 用 token 余弦损失加关系（pairwise 相似度矩阵）损失对齐教师，并拼接进动作专家上下文（式 5）；策略看不到 U_t，所以对齐只是辅助目标，不是对教师预测的精确重构（作者原话含义）。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

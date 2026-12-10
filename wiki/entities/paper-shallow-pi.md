@@ -7,7 +7,7 @@ tags:
   - edge-deployment
   - iros-2026
 status: complete
-updated: 2026-10-12
+updated: 2026-12-10
 arxiv: "2601.20262"
 code: https://icsl-jeon.github.io/shallow-pi/
 related:
@@ -21,6 +21,7 @@ sources:
   - ../../sources/sites/shallow-pi.md
   - ../../sources/blogs/wechat_ai_tech_review_iros_2026_six_trends_2026-09-25.md
 summary: "Shallow-π（arXiv:2601.20262，IROS 2026 最佳论文候选）：flow-based VLA 层蒸馏 18→6；>2× 推理加速、SR 绝对降幅 <1%；Jetson Orin/Thor 真机；代码待发布。"
+original: ../../sources/papers/shallow_pi_arxiv_2601_20262.md
 ---
 
 # Shallow-π：Flow-based VLA 的层蒸馏
@@ -101,6 +102,16 @@ flowchart TD
 ## 源码运行时序图
 
 不适用：截至 2026-09-25 无官方 GitHub 训练/推理仓库；待发布后按「教师 π 模型 → 联合层蒸馏 → 6 层学生 → Jetson 部署」补序图。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
 ## 关联页面
 

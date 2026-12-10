@@ -5,9 +5,8 @@ project_id: a-loam
 code: https://github.com/HKUST-Aerial-Robotics/A-LOAM
 tags: [paper, repo, lidar, loam, slam, ceres, ros, hkust]
 status: complete
-updated: 2026-11-18
-original:
-  - ../../sources/papers/a-loam.md
+updated: 2026-12-10
+original: ../../sources/papers/a-loam.md
 sources:
   - ../../sources/papers/a-loam.md
 related:
@@ -94,6 +93,22 @@ A-LOAM 只有代码仓库，**没有任何定量评测**：README 只提供 VLP-
 | [LeGO-LOAM](./lego-loam.md) | 地面车辆：点云分割与地面约束 | 多了地面分割与优化；A-LOAM 无地面处理、无回环 |
 | [LIO-SAM](./lio-sam.md) | 因子图 + IMU 紧耦合 | 引入 IMU 与后端；A-LOAM 是纯激光、无后端 |
 | [DLO](./paper-dlo-direct-lidar-odometry.md) | 不提特征的稠密 GICP 前端 | 直接配准稠密点云；A-LOAM 仍走曲率特征点路线 |
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant L as launch/aloam_velodyne_VLP_16.launch
+    participant R as ascanRegistration (src/scanRegistration.cpp)
+    participant O as alaserOdometry (src/laserOdometry.cpp)
+    participant M as alaserMapping (src/laserMapping.cpp)
+    L->>R: 启动点云预处理，读取 Velodyne 线数与 minimum_range
+    R->>O: 按曲率提取 sharp / less_sharp / flat / less_flat 特征点云
+    O->>M: 执行 scan-to-scan Ceres 优化输出 10Hz 里程计与局部特征
+    M-->>L: 在 50m 立方体地图上做 scan-to-map 优化并发布轨迹与全局地图
+```
+上述时序依据 `HKUST-Aerial-Robotics/A-LOAM` 的 `CMakeLists.txt`、`launch/aloam_velodyne_VLP_16.launch` 与 `src/*.cpp` 三节点实现。
 
 ## 工程实践
 

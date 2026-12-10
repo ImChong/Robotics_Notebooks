@@ -1,5 +1,8 @@
 # ChingMuVisionTech（GitHub SDK 组织）
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://github.com/ChingMuVisionTech，HTTP 200 可读文本 3810 字符）。
+- **通读：** 已完成
+
 > 来源归档
 
 - **标题：** CHINGMU | MOCAP — GitHub 集成 SDK

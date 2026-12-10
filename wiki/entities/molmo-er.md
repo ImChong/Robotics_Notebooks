@@ -6,7 +6,7 @@ tags:
   - ai2
   - open-source
 status: complete
-updated: 2026-11-13
+updated: 2026-12-10
 related:
   - ./paper-molmoact2.md
   - ./molmo2-vlm.md
@@ -19,6 +19,7 @@ sources:
   - ../../sources/papers/molmo_er_molmoact2_2026.md
   - ../../sources/blogs/lightorigins_lightnav_0_2026-09-01.md
 summary: "Molmo2-ER：Ai2 具身推理 VLM 骨干；MolmoAct2 的动作 reasoning 底座；ER 数据集已开源。"
+original: ../../sources/papers/molmoact2_arxiv_2605_02881.md
 ---
 
 # Molmo2-ER（MolmoER）
@@ -60,6 +61,14 @@ flowchart LR
     Backbone --> Expert["MolmoAct2 Flow-Matching 动作专家 (动作 SFT / post-training)"]
 ```
 
+## 核心机制
+
+Molmo2-ER：Ai2 具身推理 VLM 骨干；MolmoAct2 的动作 reasoning 底座；ER 数据集已开源。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
+
 ## 结论
 
 **读 MolmoAct2 应把 Molmo2-ER 当作独立 ER 层——不是普通 Molmo2 微调别名。**
@@ -67,6 +76,16 @@ flowchart LR
 - ER mid-training 与动作 SFT/post-training 分阶段
 - 与 LightNav-ER 八项 benchmark 可对照读空间能力来源
 - 开源 ER 数据支持复现 ablation
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
 ## 关联页面
 

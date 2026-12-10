@@ -3,7 +3,7 @@ type: entity
 project_id: robot-foundation-model-causal-analysis
 tags: [paper, vla, interpretability, robot-learning, goodfire]
 status: complete
-updated: 2026-10-17
+updated: 2026-12-10
 arxiv: "2610.20750"
 code: https://github.com/goodfire-ai/robotics_causal_analysis
 related:
@@ -14,6 +14,7 @@ sources:
   - ../../sources/papers/robot-foundation-model-causal-analysis_arxiv_2610_20750.md
   - ../../sources/repos/goodfire-robotics-causal-analysis.md
 summary: "因果分析机器人基础模型（arXiv:2610.20750）：通过 activation patching 找出 VLM 到动作专家的关键中后层连接，并裁剪非关键条件路径以降低推理 FLOPs。"
+original: ../../sources/papers/robot-foundation-model-causal-analysis_arxiv_2610_20750.md
 ---
 
 # VLA 因果分析：定位动作条件接口并压缩连接
@@ -42,6 +43,10 @@ VLA 的动作头可能只需读取骨干网络中特定层带的信息。若能�
 2. **层带扫描：** 分别逐连接和以三层窗口注入 VLM→AE 的激活，定位对动作影响最大的中后层“action-conditioning interface”。
 3. **信息分工：** 目标名词的较早层表征影响选取对象；中后层文本 token 的信息改变目标空间位置。空间信息的 token 位置因模型架构而异。
 4. **架构裁剪：** MolmoBot 将 36 条条件连接缩至 3 条，论文报告 FLOPs 降低最多 33%，在 3,000 个仿真评估 episode 上成功率 46.7% 对 46.9%；π₀.₅ 也展示了真机部署验证。
+
+## 核心机制
+
+因果分析机器人基础模型（arXiv:2610.20750）：通过 activation patching 找出 VLM 到动作专家的关键中后层连接，并裁剪非关键条件路径以降低推理 FLOPs。
 
 ## 源码运行时序图
 
@@ -96,6 +101,11 @@ sequenceDiagram
 ## 工程实践与开源状态
 
 截至 2026-10-17，官方 GitHub 仓库公开，含 `vla_patching/`、`data/`、`docs/` 与 `figures/`，MIT 许可。注意 `data/robot/franka_droid_kinematics.xml` 有单独的 Apache-2.0 许可。复现时应从仓库文档核对模型权重、仿真依赖与数据许可。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
 ## 关联页面
 

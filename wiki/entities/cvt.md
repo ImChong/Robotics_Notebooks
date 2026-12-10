@@ -7,7 +7,7 @@ tags:
   - convolution
   - image-classification
 status: complete
-updated: 2026-08-12
+updated: 2026-12-10
 summary: "CvT（Convolutional vision Transformer）把卷积引入 Transformer 的 token 嵌入与投影，兼得 CNN 局部偏置与注意力全局建模。"
 related:
   - ../concepts/vision-transformer.md
@@ -15,7 +15,9 @@ related:
   - ../comparisons/cnn-vs-vit-backbones.md
   - ../entities/transformer-cv-curriculum.md
 sources:
+  - ../../sources/papers/cvt_arxiv_2103_15808.md
   - ../../sources/courses/transformer_cv_applications_syllabus.md
+original: ../../sources/papers/cvt_arxiv_2103_15808.md
 ---
 
 # CvT（Convolutional Vision Transformer）
@@ -49,6 +51,10 @@ flowchart LR
   T1 --> E2["Conv 下采样嵌入"] --> T2["阶段2/3"] --> HEAD["分类"]
 ```
 
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
+
 ## 工程实践
 
 | 项 | 建议 |
@@ -72,6 +78,7 @@ flowchart LR
 
 ## 参考来源
 
+- [cvt_arxiv_2103_15808](../../sources/papers/cvt_arxiv_2103_15808.md)
 - [Transformer 视觉应用课程大纲](../../sources/courses/transformer_cv_applications_syllabus.md)
 
 ## 推荐继续阅读

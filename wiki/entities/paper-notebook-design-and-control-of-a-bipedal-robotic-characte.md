@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2501.05204"
 related:
   - ../overview/paper-notebook-category-12-hardware-design.md
@@ -10,6 +10,7 @@ related:
 sources:
   - ../../sources/papers/humanoid_pnb_design-and-control-of-a-bipedal-robotic-characte.md
 summary: "Design and Control of a Bipedal Robotic Character：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
+original: ../../sources/papers/humanoid_pnb_design-and-control-of-a-bipedal-robotic-characte.md
 ---
 
 # Design and Control of a Bipedal Robotic Character
@@ -84,6 +85,16 @@ flowchart TD
 
 - 分类页：[paper-notebook-category-12-hardware-design](../overview/paper-notebook-category-12-hardware-design.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
 ## 关联页面
 

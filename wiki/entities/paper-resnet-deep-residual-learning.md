@@ -1,5 +1,4 @@
 ---
-
 type: entity
 tags:
   - paper
@@ -10,7 +9,7 @@ tags:
   - perception
   - microsoft
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "1512.03385"
 venue: "CVPR 2016"
 code: https://github.com/KaimingHe/deep-residual-networks
@@ -25,6 +24,7 @@ sources:
   - ../../sources/papers/resnet_arxiv_1512_03385.md
   - ../../sources/papers/vision_backbone_detection_classics.md
 summary: "ResNet（arXiv:1512.03385，CVPR 2016）用残差映射与恒等捷径连接解决极深 CNN 的退化问题，使 152 层网络可训练并在 ImageNet/COCO 上成为后续视觉与机器人感知骨干的默认底座。"
+original: ../../sources/papers/resnet_arxiv_1512_03385.md
 ---
 
 # ResNet（Deep Residual Learning for Image Recognition）
@@ -97,6 +97,11 @@ flowchart LR
 - 相对 **plain net**：同深度残差网 **训练误差更低、验证精度更高**（34 层对比见论文 Table 2）。
 - 相对 **Highway Networks**：恒等捷径 **无门控、无额外参数**，且已验证 **100+ 层** 精度增益。
 - 相对 **VGG**：同精度下 **FLOPs 更低**（34 层 baseline 仅 VGG-19 的约 18%）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 常见误区或局限
 

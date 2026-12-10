@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, quadruped, reinforcement-learning, locomotion, perception, parkour, world-model, symmetry, equivariant, rssm, amp, sim2real, zju]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2606.19928"
 related:
   - ../queries/robot-perception-stack-selection-loop.md
@@ -19,6 +19,7 @@ sources:
   - ../../sources/papers/swap_parkour_arxiv_2606_19928.md
   - ../../sources/sites/swap-parkour-github-io.md
 summary: "SWAP（arXiv:2606.19928）在 RSSM 潜变量世界模型与 Actor-Critic 上硬嵌入左右镜像等变（SE-CNN/MLP/GRU），端到端训练四足极限跑酷；Apollo 实机 2.13 m 远跳 / 1.63 m 攀台，并对镜像地形与户外场景零样本泛化。"
+original: ../../sources/papers/swap_parkour_arxiv_2606_19928.md
 ---
 
 # SWAP：对称等变世界模型四足跑酷
@@ -119,6 +120,11 @@ flowchart TB
 - 成本可控（Isaac Gym 6000 环境、RTX 4090 ~10 h 端到端），真机 2.13 m 远跳 / 1.63 m 攀台建立在 72 kg 的 Apollo 大机体上，跨机体直接比绝对数值需谨慎。
 - 边界在 **结构化 box/gap 跑酷课**：论文自承离散踏脚石等非结构化场景尚未充分评测，代码开源状态以项目页为准。
 - 与 [Extreme Parkour](./extreme-parkour.md) 的分野是有无多步 latent 想象；与 [MUJICA](./paper-mujica-wheel-legged-multi-skill.md) 的高台对照要先看机体与感知栈差异（轮足纯本体 vs 四足 + 深度 WM）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 常见误区或局限
 

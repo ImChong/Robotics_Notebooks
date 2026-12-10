@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, rl, motion-control, body-system-stack, loco-manip-contact-survey, compliance, hindsight-perturbation, force-control, vla, nvidia, stanford, ut-austin]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2512.14689"
 venue: "arXiv 2025"
 related:
@@ -16,6 +16,7 @@ sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_rl_motion_survey.md
   - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
 summary: "CHIP（arXiv:2512.14689）通过 hindsight perturbation 给通用 humanoid motion tracking controller 增加连续可调末端柔顺，不需要改参考动作或额外 reward；项目页展示 GR00T N1.5 VLA 用 CHIP 数据完成白板擦拭 80%/60%、箱子搬运 90%，官方代码仍为 Coming Soon。"
+original: ../../sources/papers/humanoid_rl_stack_36_chip_adaptive_compliance_for_humanoid_control_th.md
 ---
 
 # CHIP

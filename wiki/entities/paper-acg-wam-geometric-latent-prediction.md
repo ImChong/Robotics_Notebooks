@@ -3,7 +3,7 @@ type: entity
 project_id: acg-wam-geometric-prediction
 tags: [paper, world-action-models, wam, geometry, vla, robot-manipulation, limx]
 status: complete
-updated: 2026-10-09
+updated: 2026-12-10
 arxiv: "2610.06965"
 project: https://RoboOpus.github.io/ACG-WAM/
 code: https://github.com/RoboOpus/ACG-WAM
@@ -17,6 +17,7 @@ sources:
   - ../../sources/sites/acg-wam-project.md
   - ../../sources/repos/acg-wam.md
 summary: "ACG-WAM 在 Motus 训练中增加动作条件几何预测：冻结 VGGT 从头部与腕部视角提供多时域几何目标，监督共享视觉表征；部署时剥离教师与辅助头。"
+original: ../../sources/papers/acg_wam_arxiv_2610_06965.md
 ---
 
 # ACG-WAM：用几何后果监督世界动作模型
@@ -36,6 +37,11 @@ summary: "ACG-WAM 在 Motus 训练中增加动作条件几何预测：冻结 VGG
 | VGGT | Visual Geometry Grounded Transformer | 生成冻结的几何教师目标 |
 | WAM | World-Action Model | 联合建模未来观测与机器人动作 |
 | Motus | A Unified Latent Action World Model | ACG-WAM 所基于的策略骨干 |
+
+## 为什么重要
+
+- 为ACG-WAM：用几何后果监督世界动作模型研究与工程实践提供明确的方法基线、系统边界与可复现参考。
+- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
 
 ## 核心信息
 
@@ -74,6 +80,10 @@ flowchart TB
 ```
 
 VGGT 仅用于训练期构造监督；学生预测分支不读取未来图像。这样避免辅助预测器从策略已经混合过的未来 token 中“偷看答案”。
+
+## 核心机制
+
+ACG-WAM 在 Motus 训练中增加动作条件几何预测：冻结 VGGT 从头部与腕部视角提供多时域几何目标，监督共享视觉表征；部署时剥离教师与辅助头。
 
 ## 源码运行时序图
 

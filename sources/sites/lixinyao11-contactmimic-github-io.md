@@ -6,6 +6,9 @@
 - **入库日期：** 2026-07-12
 - **配套论文：** [ContactMimic（arXiv:2607.08742）](https://arxiv.org/abs/2607.08742) — 归档见 [`sources/papers/contactmimic_arxiv_2607_08742.md`](../papers/contactmimic_arxiv_2607_08742.md)
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://lixinyao11.github.io/contactmimic-page/，HTTP 200 可读文本 7505 字符）。
+- **通读：** 已完成
+
 ## 一句话摘要
 
 UIUC（Saurabh Gupta 组）**ContactMimic** 官方站点：提供 **方法概述与真机 contact controllability 补充视频**、contact-aware 奖励与三种轨迹增广说明、仿真四组轨迹 contact ✔/✘ 可视化、BeyondMimic 对照与增广消融图，以及真机 5 条动作成功率表（每条展示 5 次 trial）。

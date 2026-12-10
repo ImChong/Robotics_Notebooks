@@ -11,7 +11,7 @@ tags:
   - zju
   - cmu
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 doi: "10.1126/scirobotics.adm8484"
 venue: "Science Robotics 2024"
 related:
@@ -21,6 +21,7 @@ sources:
   - ../../sources/blogs/wechat_shenlan_scirobotics_china_top3_2026-07-02.md
   - ../../sources/papers/bistable_soft_jumper_scirobotics_2024.md
 summary: "Science Robotics 2024：ZJU+CMU 提出磁场驱动双稳态软跳跃机器人，3D 折叠结构snap-through 爆发释放弹性势能，实现 >2 m/s 起跳速度、<15 ms 响应时间、>108 倍体高跳跃，并演示两栖管道全向跳跃。"
+original: ../../sources/papers/bistable_soft_jumper_scirobotics_2024.md
 ---
 
 # 双稳态软跳跃机器人（Bistable Soft Jumper）
@@ -107,6 +108,10 @@ flowchart LR
 - **闭环控制缺失：** 演示为开环磁场脉冲触发；具备感知（力/位移/图像）的闭环反馈控制为后续工作。
 - **单体独立运动局限：** 跳跃后姿态难以精准控制（软体弹性变形带来随机性）；精确落点控制是开放问题。
 - **规模化制造：** 磁化方向设计对制造精度敏感；批量制造一致性待验证。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

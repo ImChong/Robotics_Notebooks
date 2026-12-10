@@ -1,5 +1,8 @@
 # BeJEPA 官方项目页
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://ylyem9x.github.io/BeJEPA-project/，HTTP 200 可读文本 6497 字符）。
+- **通读：** 已完成
+
 > 来源归档（site）；论文方法与实验数字以配套 arXiv 原文为准。
 
 - **项目标题：** BeJEPA: A Goal-Conditioned Humanoid Behavior World Model via Unsupervised RL

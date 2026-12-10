@@ -6,8 +6,7 @@ tags: [physical-ai, robotics, deployment, hardware, robot-data, industrial-robot
 status: complete
 updated: 2026-12-03
 summary: "Core Matter 的年度物理智能产业报告，用模型评测、部署阶段、硬件供应链、数据基础设施与融资口径解释规模化落地，并给出待验证的 2027 年预测。"
-original:
-  - ../../sources/sites/core-matter-state-of-physical-ai-2026.md
+original: ../../sources/sites/core-matter-state-of-physical-ai-2026.md
 sources:
   - ../../sources/sites/core-matter-state-of-physical-ai-2026.md
 related:
@@ -60,6 +59,10 @@ flowchart LR
 ```
 
 该图是本库对报告证据与复查路径的整理，不是发布方的可执行系统。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

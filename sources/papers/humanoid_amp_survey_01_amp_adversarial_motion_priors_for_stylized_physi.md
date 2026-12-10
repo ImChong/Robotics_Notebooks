@@ -1,5 +1,8 @@
 # AMP: Adversarial Motion Priors for Stylized Physics-Based Character Control
 
+- **核对范围：** 已通读开放获取原文全文（OA_PDF，来源 https://arxiv.org/pdf/2308.07200）并核对标题与核心方法。
+- **通读：** 已完成
+
 > 来源归档（ingest · 人形 AMP 运动先验 19 篇 · 第 01/19）
 
 - **标题：** AMP: Adversarial Motion Priors for Stylized Physics-Based Character Control

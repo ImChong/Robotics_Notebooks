@@ -21,6 +21,7 @@ sources:
   - ../../sources/repos/isaac_gr00t.md
   - ../../sources/blogs/nvidia_develop_humanoid_robot_policies_isaac_gr00t.md
 summary: "NVIDIA 官方 Unitree G1 GR00T 1.7 端到端参考课：仿真与真机两条独立路径，经 Teleop 采数、LeRobot 转换、N1.7 后训练、Arena 评测或 Jetson Thor + Isaac ROS 部署，完成静态 apple→plate 桌面 manipulation。"
+original: ../../sources/courses/nvidia_gr00t_e2e_g1_workflow.md
 ---
 
 # NVIDIA GR00T G1 端到端参考 workflow

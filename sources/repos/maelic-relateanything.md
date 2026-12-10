@@ -7,6 +7,9 @@
 - **关联论文：** [relateanything_arxiv_2609_12552](../papers/relateanything_arxiv_2609_12552.md)
 - **HF 模型：** <https://huggingface.co/collections/maelic/relateanything>
 - **HF 数据集：** <https://huggingface.co/datasets/maelic/RA-4M>
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://github.com/Maelic/RelateAnything，12673 字符）。
+- **通读：** 已完成
+
 
 ## 运行入口（README）
 

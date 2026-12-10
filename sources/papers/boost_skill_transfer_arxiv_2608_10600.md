@@ -1,5 +1,8 @@
 # BooST: Bridging Semantics and Motions for Efficient Skill Transfer（arXiv:2608.10600）
 
+- **核对范围：** 已通读 arXiv:2608.10600 PDF 全文（pdftotext 提取与正文核对）及仓库入口（如有）。
+- **通读：** 已完成
+
 > 来源归档（ingest）
 
 - **标题：** BooST: Bridging Semantics and Motions for Efficient Skill Transfer

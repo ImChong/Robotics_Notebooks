@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, rl, motion-control, whole-body-tracking, perceptive-locomotion, parkour, sim2real, unitree-g1, tsinghua, shanghai-pil]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
 arxiv: "2601.07701"
 venue: arXiv
 summary: "Deep Whole-body Parkour（arXiv:2601.07701）：深度感知 + 全身运动跟踪统一框架，单策略在多障碍几何上完成 vault、dive-roll 等多接触跑酷；Isaac Lab + 自定义分组 Warp 射线投射。"
@@ -25,6 +25,7 @@ sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_rl_motion_survey.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_amp_motion_prior_survey.md
   - ../../sources/papers/motion_cerebellum_64_catalog.md
+original: ../../sources/papers/deep_whole_body_parkour_arxiv_2601_07701.md
 ---
 
 # Deep Whole-body Parkour：感知式全身跑酷
@@ -100,7 +101,12 @@ flowchart TB
 - 静态地形 group $=-1$（全员可见）；每机器人唯一 group（不见其他 env 的 ghost 机体）。
 - 预计算 hash 表避免每射线遍历全局 mesh——大规模并行训练可行。
 
-## 常见误区
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 1. **不是经典 AMP 论文：** 主奖励是 **参考跟踪** + 感知，非对抗运动先验；AMP 专题将其作为 **感知×全身** 收束参考。
 2. **≠ 仅足式跑酷：** 强调 **手、躯干接触** 的 vault/翻滚；与 [Hiking in the Wild](./paper-hiking-in-the-wild.md) 踏板落脚跑酷互补。
@@ -123,7 +129,22 @@ flowchart TB
 4. **分组 Warp 射线投射是吞吐关键** — 预计算 group→mesh 表，万级并行深度约 10× 加速。
 5. **定位与数据边界要认清** — 主奖励是参考跟踪而非 AMP；强调手 / 躯干接触，与足式 Hiking 互补；数据为定制接触丰富小集，质量优先于规模。
 
-## 与其他页面的关系
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant T as instinct_rl/train.py (InstinctLab)
+    participant P as play.py --exportonnx
+    participant C as g1_parkour.py (ParkourAgent + UnitreeNode)
+    participant R as depth_latent_publisher.py (RealsenseMPCamera)
+    T->>P: 训练感知全身跑酷策略并导出静态 ONNX 部署图
+    R->>C: 从实机 Realsense 提取压缩深度特征隐向量
+    C->>C: ParkourAgent 结合本体状态与深度特征推理全身关节目标通过 UnitreeNode 下发执行
+```
+上述时序依据 `project-instinct/InstinctLab`（`scripts/instinct_rl/train.py`、`play.py`）与 `project-instinct/instinct_onboard`（`scripts/g1_parkour.py`、`depth_latent_publisher.py`）。
+
+## 关联页面
 
 - 团队门户：[project-instinct.md](./project-instinct.md)
 - RL 栈：[humanoid-rl-motion-control-body-system-stack.md](../overview/humanoid-rl-motion-control-body-system-stack.md)（#23/42）

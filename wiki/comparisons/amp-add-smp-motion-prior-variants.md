@@ -2,7 +2,7 @@
 type: comparison
 tags: [amp, motion-prior, rl, humanoid, imitation-learning, comparison]
 status: complete
-updated: 2026-12-03
+updated: 2026-12-10
 summary: "AMP / ADD / SMP 三种对抗式运动先验变体：判别器形式、多目标解耦与模块化 reward model 的选型对比；旁注 ADP / CMP / PFM-HR。"
 sources:
   - ../../sources/papers/amp.md
@@ -18,6 +18,7 @@ related:
   - ../entities/paper-adp.md
   - ../entities/paper-cmp.md
   - ../entities/paper-pfm-hr.md
+original: ../../sources/papers/amp.md
 ---
 
 # AMP vs ADD vs SMP：运动先验变体对比
@@ -27,6 +28,26 @@ related:
 > **一句话区分**：AMP 是「标准判别器先验」；ADD 是「用差分对抗减轻 reward 纠缠」；SMP 是「把先验拆成独立可插拔模块」。
 
 ---
+
+## 一句话定义
+
+**AMP vs ADD vs SMP：运动先验变体对比**：AMP / ADD / SMP 三种对抗式运动先验变体：判别器形式、多目标解耦与模块化 reward model 的选型对比；旁注 ADP / CMP / PFM-HR。
+
+## 英文缩写速查
+
+| 缩写 | 英文全称 | 简要说明 |
+|------|----------|----------|
+| AMP | Adversarial Motion Prior | 用对抗判别约束状态转移接近专家运动分布的先验 |
+| ADD | Adversarial Differential Discriminator | 差分判别、减少碎片化 reward 的 AMP 演进 |
+| SMP | Score-Matching Motion Prior | 可复用的 score-matching 运动先验模块 |
+| RL | Reinforcement Learning | 通过与环境交互最大化长期回报来学习策略的范式 |
+| PPO | Proximal Policy Optimization | 人形/足式 locomotion 中最常用的 on-policy 策略梯度算法 |
+| G1 | Unitree G1 Humanoid | 宇树入门级教育科研人形平台 |
+
+## 为什么重要
+
+- 为AMP vs ADD vs SMP：运动先验变体对比研究与工程实践提供明确的方法基线、系统边界与可复现参考。
+- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
 
 ## 核心维度对比
 
@@ -75,6 +96,10 @@ flowchart TD
 
 ---
 
+## 核心机制
+
+AMP / ADD / SMP 三种对抗式运动先验变体：判别器形式、多目标解耦与模块化 reward model 的选型对比；旁注 ADP / CMP / PFM-HR。
+
 ## 结论
 
 - **默认起点**：[AMP](../methods/amp-reward.md)
@@ -85,17 +110,6 @@ flowchart TD
 
 ---
 
-## 英文缩写速查
-
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| AMP | Adversarial Motion Prior | 用对抗判别约束状态转移接近专家运动分布的先验 |
-| ADD | Adversarial Differential Discriminator | 差分判别、减少碎片化 reward 的 AMP 演进 |
-| SMP | Score-Matching Motion Prior | 可复用的 score-matching 运动先验模块 |
-| RL | Reinforcement Learning | 通过与环境交互最大化长期回报来学习策略的范式 |
-| PPO | Proximal Policy Optimization | 人形/足式 locomotion 中最常用的 on-policy 策略梯度算法 |
-| G1 | Unitree G1 Humanoid | 宇树入门级教育科研人形平台 |
-
 ## 参考来源
 
 - [AMP 论文摘要](../../sources/papers/amp.md)
@@ -103,6 +117,16 @@ flowchart TD
 - [ADP（arXiv:2607.03454）](../../sources/papers/adp_arxiv_2607_03454.md) — 动力学特征对抗先验（旁注对照）
 - [CMP（arXiv:2608.03234）](../../sources/papers/cmp_arxiv_2608_03234.md) — 上下文条件适配（旁注对照）
 - [PFM-HR（arXiv:2608.03227）](../../sources/papers/pfm_hr_arxiv_2608_03227.md) — 冻结姿态 Flow Matching 先验（旁注对照）
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
 ## 关联页面
 
@@ -116,3 +140,8 @@ flowchart TD
 - [DeepMimic](../methods/deepmimic.md)
 - [人形运动跟踪方法选型](../queries/humanoid-motion-tracking-method-selection.md)
 - [人形 AMP 先验综述](../overview/humanoid-amp-motion-prior-survey.md)
+
+## 推荐继续阅读
+
+- [amp-reward](../methods/amp-reward.md)
+- [add](../methods/add.md)

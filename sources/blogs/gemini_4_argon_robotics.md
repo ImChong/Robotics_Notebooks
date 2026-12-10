@@ -1,5 +1,8 @@
 # Gemini 4 Argon for Robotics
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://developers.googleblog.com/gemini-4-argon-for-robotics/，HTTP 200 可读文本 26073 字符）。
+- **通读：** 已完成
+
 > 来源归档（blog / Google Developers 官方）
 
 - **标题：** Gemini 4 Argon for Robotics

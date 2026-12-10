@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, soft-robot, mpc, ethz]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
 arxiv: "2609.14376"
 code: https://github.com/karakaron/aSSMPy
 related:
@@ -12,6 +12,7 @@ sources:
   - ../../sources/papers/assmpy_arxiv_2609_14376.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_resources_effvla_2026-09-15.md
 summary: "aSSMPy（arXiv:2609.14376）：扩展 aSSM 降阶 + 姿态控制；FEM 相对误差 2.6%/2.4%；100 Hz；文内 GitHub 入库日 404。"
+original: ../../sources/papers/assmpy_arxiv_2609_14376.md
 ---
 
 # aSSMPy：软体机器人姿态 aSSM-MPC
@@ -104,6 +105,20 @@ flowchart TD
 1. 先核对项目页与仓库是否已更新（尤其待发布项）。
 2. 读数时区分仿真主结果与真机/feasibility 子集。
 3. 交叉对比同盘点内相关工作，避免孤立引用单点数字。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant E as example/sopra_example.py
+    participant C as critical_manifold.py (CriticalManifold)
+    participant A as assm.py (aSSM 降阶模型)
+    E->>C: 加载软体机器人在极限构型流形附近的轨迹校准数据
+    C->>A: 计算不变临界流形降维坐标系与一阶姿态/模态投影
+    A-->>E: 运行校准控制率（control calibration）闭环验证朝向/构型控制误差
+```
+上述时序依据 `karakaron/aSSMPy` 仓库 `example/sopra_example.py`、`critical_manifold.py` 与 `assm.py`。
 
 ## 工程实践
 

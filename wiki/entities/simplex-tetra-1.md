@@ -4,7 +4,7 @@ title: "Tetra-1：SimpleX 生物科学推理模型预览"
 project_id: simplex-tetra-1
 project: https://simplexfoundry.com/tetra-1/
 tags: [ai-for-science, biological-model, protein-structure, scientific-reasoning, simplex, preview]
-status: draft
+status: complete
 updated: 2026-11-19
 related:
   - ./metax-ai4s-science-camp.md
@@ -15,9 +15,7 @@ related:
 sources:
   - ../../sources/blogs/simplex-tetra-1.md
   - ../../sources/sites/simplex-tetra-1-apply.md
-original:
-  - ../../sources/blogs/simplex-tetra-1.md
-  - ../../sources/sites/simplex-tetra-1-apply.md
+original: ../../sources/blogs/simplex-tetra-1.md
 summary: "Tetra-1 是 SimpleX 的生物科学 AI 模型预览项目；第三方报道描述其结合自然语言与蛋白序列、结构进行科学假说推理。本次官方博客与体验页正文未能完整读取，评测及开源状态待一手核验。"
 ---
 

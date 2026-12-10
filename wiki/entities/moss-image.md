@@ -8,7 +8,7 @@ tags:
   - layout-control
   - mosi
 status: complete
-updated: 2026-10-22
+updated: 2026-12-10
 project_id: moss-image
 project: https://openmoss.ai/MOSS-Image/
 code: https://github.com/OpenMOSS/MOSS-Image
@@ -22,11 +22,16 @@ sources:
   - ../../sources/sites/moss-image-project.md
   - ../../sources/papers/moss_image_arxiv_2610_23374.md
 summary: "OpenMOSS 的 5B 单流 DiT 文生图模型，支持中英文长文本渲染、自然语言或 JSON 布局控制；Base 与 SFT 权重已公开，主要面向信息密集型图像生成。"
+original: ../../sources/repos/moss-image.md
 ---
 
 # MOSS-Image
 
 **MOSS-Image** 是 OpenMOSS 的 5B 单流 Diffusion Transformer 文生图模型家族，目标是生成含有长文本与复杂布局的信息密集型图像。
+
+## 一句话定义
+
+**MOSS-Image**：OpenMOSS 的 5B 单流 DiT 文生图模型，支持中英文长文本渲染、自然语言或 JSON 布局控制；Base 与 SFT 权重已公开，主要面向信息密集型图像生成。
 
 ## 英文缩写速查
 

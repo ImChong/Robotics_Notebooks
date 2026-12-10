@@ -11,6 +11,7 @@ related:
 sources:
   - ../../sources/courses/numerical_optimization_foundations_robotics.md
 summary: "KKT 条件：约束优化问题的一阶最优性条件，是理解 QP 对偶、NMPC 拉格朗日乘子与 WBC 约束活跃集的基础。"
+original: ../../sources/courses/numerical_optimization_foundations_robotics.md
 ---
 
 # KKT Conditions（KKT 条件）
@@ -81,13 +82,22 @@ flowchart TD
     D -->|"一般 NLP / NMPC"| E2["内点法 / SQP / 增广拉格朗日 (ALM) 迭代逼近 KKT 点"]
 ```
 
-## 常见误区
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 - **KKT 点不一定是全局最优**（非凸 NLP）。
 - **互补松弛不等于约束 inactive**：等式约束无互补项。
 - **忽略 LICQ / Slater**：病态约束下 KKT 可能不适用。
 
-## 与其他页面的关系
+## 核心机制
+
+KKT 条件：约束优化问题的一阶最优性条件，是理解 QP 对偶、NMPC 拉格朗日乘子与 WBC 约束活跃集的基础。
+
+## 关联页面
 
 - [Constrained Optimization](../concepts/constrained-optimization.md)
 - [Quadratic Programming](./quadratic-programming.md)

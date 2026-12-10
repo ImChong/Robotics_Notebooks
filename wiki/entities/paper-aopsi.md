@@ -5,9 +5,8 @@ project_id: aopsi-2612-07980
 arxiv: "2612.07980"
 tags: [paper, world-action-model, imitation-learning, manipulation, simulation]
 status: complete
-updated: 2026-12-08
-original:
-  - ../../sources/papers/aopsi-2612.07980.md
+updated: 2026-12-10
+original: ../../sources/papers/aopsi-2612.07980.md
 sources:
   - ../../sources/papers/aopsi-2612.07980.md
 related:
@@ -53,6 +52,10 @@ flowchart LR
   D --> H["增量更新 Cosmos Policy"]
   H --> B
 ```
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

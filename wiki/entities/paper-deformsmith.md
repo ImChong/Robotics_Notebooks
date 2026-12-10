@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'simulation', 'deformable', 'manipulation', 'nankai']
 status: complete
-updated: 2026-09-20
+updated: 2026-12-10
 arxiv: "2609.18620"
 related:
   - ../tasks/manipulation.md
@@ -15,6 +15,7 @@ sources:
   - ../../sources/sites/deformsmith.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_perception_action_transfer_2026-09-17.md
 summary: "DeformSmith（arXiv:2609.18620）：physics harness 引导的分层 agent 生成可变形交互资产；文本/单图输入；代码待发布。"
+original: ../../sources/papers/deformsmith_arxiv_2609_18620.md
 ---
 
 # DeformSmith（arXiv:2609.18620）
@@ -87,6 +88,16 @@ flowchart TB
 1. 与刚性 mesh 增广（如 [FPSA R2S2R](./paper-fpsa-r2s2r.md)）互补：一个管软体生成，一个管接口保持。
 2. 分层 agent 便于 debug 哪一层导致物理失败。
 3. 待代码发布后再评估与 Isaac/MuJoCo 等栈的导入成本。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
 ## 关联页面
 

@@ -1,5 +1,4 @@
 ---
-
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, meta]
 status: complete
@@ -16,6 +15,7 @@ sources:
   - ../../sources/papers/bfm_awesome_hgap_arxiv_2312_02682.md
   - ../../sources/papers/bfm_awesome_41_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
+original: ../../sources/papers/bfm_awesome_hgap_arxiv_2312_02682.md
 ---
 
 # H-GAP
@@ -93,7 +93,12 @@ flowchart TD
 - 分层视角下瓶颈仍在底层——抗扰、恢复与跨参考泛化决定上层规划器能不能稳定使唤这具身体。
 - 代码公开（<https://github.com/facebookresearch/hgap>），但本页只保留 survey 坐标与机制归纳，实验与消融请回原文。
 
-## 常见误区
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 1. Goal-conditioned 跟踪不等于 unlimited skills：仍受数据分布、接触建模与实机 Sim2Real 约束。
 
@@ -102,7 +107,23 @@ flowchart TD
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 与其他页面的关系
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant T1 as scripts/train.py
+    participant T2 as scripts/trainprior.py
+    participant P as scripts/humanoid_plan.py
+    participant E as 物理仿真与参考数据集
+    T1->>E: 构造离线轨迹窗口训练 VQContinuousVAE 离散潜码
+    T2->>E: 在潜码序列上训练 TransformerPrior 条件转移模型
+    P->>T2: 调用 sample_with_prior / beam_with_prior 在潜空间束搜索规划
+    P-->>E: 解码未来动作并在人形环境下完成轨迹评估
+```
+上述时序依据 `facebookresearch/hgap` 仓库 `scripts/train.py`、`scripts/trainprior.py` 与 `scripts/humanoid_plan.py`。
+
+## 关联页面
 
 - [Hierarchical Reinforcement Learning（分层强化学习，HRL）](../methods/hierarchical-reinforcement-learning.md) — generalist planner 与低层身体能力之间需明确技能接口和时序约束。
 - [DeepMimic: 示例引导的技能学习](../methods/deepmimic.md) — 以参考动作跟踪为低层控制背景，区分规划覆盖与单段物理跟踪质量。

@@ -1,5 +1,4 @@
 ---
-
 type: entity
 tags: [repo, lidar, loam, ground-vehicle, slam, hku]
 status: complete
@@ -10,11 +9,16 @@ related:
 sources:
   - ../../sources/repos/lego_loam.md
 summary: "LeGO-LOAM 是轻量地面优化激光 SLAM：点云分割与地面约束，适合起伏地形上的地面车辆。"
+original: ../../sources/repos/lego_loam.md
 ---
 
 # LeGO-LOAM
 
 **LeGO-LOAM** 在 LOAM 基础上增加 **地面分割与地面优化**，降低起伏地形的漂移。
+
+## 一句话定义
+
+**LeGO-LOAM**：LeGO-LOAM 是轻量地面优化激光 SLAM：点云分割与地面约束，适合起伏地形上的地面车辆。
 
 ## 英文缩写速查
 
@@ -39,10 +43,19 @@ summary: "LeGO-LOAM 是轻量地面优化激光 SLAM：点云分割与地面约�
 | **Segmentation** | 地面/非地面 |
 | **Optimization** | scan-to-scan + mapping |
 
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
 ## 常见误区或局限
 
 - **地面假设**：空中或楼梯密集场景假设失效。
 - **ROS2**：社区以 ROS1 为主，迁移需评估。
+
+## 核心机制
+
+LeGO-LOAM 是轻量地面优化激光 SLAM：点云分割与地面约束，适合起伏地形上的地面车辆。
 
 ## 源码运行时序图
 

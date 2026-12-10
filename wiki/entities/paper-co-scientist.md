@@ -5,11 +5,10 @@ arxiv: "2502.18864"
 doi: "10.1038/s41586-026-10644-y"
 venue: Nature
 status: complete
-updated: 2026-12-03
+updated: 2026-12-10
 tags: [paper, ai-auto-research, multi-agent, google, test-time-compute]
 summary: "用异步分工与候选锦标赛改进科研假设，区别内部排序、盲评与独立实验三类证据。"
-original:
-  - ../../sources/papers/co_scientist_nature_10644_y.md
+original: ../../sources/papers/co_scientist_nature_10644_y.md
 sources:
   - ../../sources/papers/co_scientist_nature_10644_y.md
 related:
@@ -64,6 +63,10 @@ flowchart LR
 ## 与其他工作对比
 
 [Robin](paper-robin-scientific-discovery.md) 将研究者提交的实测数据及分析结果接回下一轮建议。Co-Scientist 更突出候选集合中的成对选择和修订；二者不能用各自的自动评分直接比较。设计[智能体规划与反馈](../methods/agent-planning-feedback.md)时，可把候选排序和验收证据设成两个接口。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

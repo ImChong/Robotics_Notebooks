@@ -20,8 +20,7 @@ sources:
   - ../../sources/blogs/wechat_embodied_heart_robot_icl_gen15_survey_2026-08-25.md
   - ../../sources/blogs/skild_s1_in_context_learning.md
 summary: "Generalist GEN-1.5 博客（2026-08）：8+ 月持续预训练后涌现 physical prompting——3–12 秒单次示范无梯度达约 59% 成功率，10 步微调约 83%；并报告组合示范、仿真提示零样本真机、人→机示范与即兴工具使用。"
-original:
-  - ../../sources/blogs/generalist_gen15_one_shot.md
+original: ../../sources/blogs/generalist_gen15_one_shot.md
 ---
 
 # GEN-1.5 一次示范学习（Physical Prompting）
@@ -111,6 +110,10 @@ flowchart TB
 
 - 微调步数 **越少**，越依赖预训练先验 → **即兴**更频（未见工具、清障、双手策略、自发分类）。
 - 与 [GEN-1 千手](./generalist-gen1-thousand-hands.md) 中「涌现行为可能有害」同一风险族；部署需任务级约束。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

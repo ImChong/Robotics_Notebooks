@@ -6,8 +6,7 @@ tags: [dataset, simulation, 3d, robotics]
 status: complete
 updated: 2026-11-30
 summary: "Doxi AI 的关节化仿真资产库；公开 v0.1 清单有 1,324 个实例和 632 个叶类，物性为估计，采用 CC BY 4.0。"
-original:
-  - ../../sources/datasets/neoworld-10k.md
+original: ../../sources/datasets/neoworld-10k.md
 sources:
   - ../../sources/datasets/neoworld-10k.md
   - ../../sources/papers/neoworld_3_arxiv_2610_27690.md
@@ -46,6 +45,10 @@ flowchart LR
   B --> C["几何、人审与试验"]
   C --> D["清单与可移植资产"]
 ```
+
+## 源码运行时序图
+
+**不适用**：本节点记录数据集本体规格、采集传感器配置、标注格式与使用许可，未伴随需独立编排的官方可运行策略/仿真源码实现（若含第三方引用工具链亦不冒充数据集本体源码）。
 
 ## 工程实践
 

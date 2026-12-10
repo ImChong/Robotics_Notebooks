@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, amp, multi-skill, policy-distillation, conditional-gan, sdu, unitree-g1]
 status: complete
-updated: 2026-11-25
+updated: 2026-12-10
 venue: MDPI Actuators 2026
 doi: "10.3390/act15040212"
 summary: "HAML（MDPI 2026）两阶段：条件对抗多技能 teacher（错配 transition–label 防条件坍缩）→ 历史本体蒸馏 student，G1 单策略覆盖走舞挥手等技能切换。"
@@ -19,6 +19,7 @@ sources:
   - ../../sources/papers/humanoid_amp_survey_12_haml_humanoid_adversarial_multi_skill_learning_v.md
   - ../../sources/papers/humanoid_amp_survey_19_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_amp_motion_prior_survey.md
+original: ../../sources/papers/haml_humanoid_adversarial_multi_skill_learning_mdpi_2026.md
 ---
 
 # HAML：单策略人形对抗多技能学习
@@ -106,7 +107,16 @@ flowchart TB
 - 评测口径是 **技能覆盖率 / 转移覆盖率 / 运动真实感**，不是单条参考的跟踪误差——要比「跟得准不准」需换其他工作。
 - 与姊妹篇分工：[MoRE #08](./paper-amp-survey-08-more.md)、[SD-AMP #10](./paper-unified-walk-run-recovery-sdamp.md) 走 **多判别器单阶段**，[AHC #11](./paper-adaptive-humanoid-control.md) 是 **专精蒸馏 + 地形微调**，HAML 占 **单条件判别器 + 两阶段蒸馏** 这一格。
 
-## 常见误区
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 1. **多判别器 = HAML：** [MoRE](./paper-amp-survey-08-more.md) / [SD-AMP](./paper-unified-walk-run-recovery-sdamp.md) 用 **多个判别器**；HAML 用 **单个条件判别器** + 技能 one-hot。
 2. **Teacher 直接部署：** 真机走 **Student**；Teacher 阶段允许更强观测。
@@ -119,7 +129,7 @@ flowchart TB
 - **真机 G1：** 100 Hz；延迟 15–25 ms；多技能切换视频（项目页）。
 - **消融：** 去掉错配或 condition-aware loss，条件坍缩加剧（论文讨论）。
 
-## 与其他页面的关系
+## 关联页面
 
 - [Imitation Learning (IL, 模仿学习)](../methods/imitation-learning.md) — 特权 teacher 的强化学习与历史本体 student 的蒸馏分属不同阶段，技能标签与观测也须保持一致。
 

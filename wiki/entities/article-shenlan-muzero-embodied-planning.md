@@ -6,8 +6,9 @@ tags: [blog, world-model, mcts, model-based-rl, planning]
 status: complete
 updated: 2026-12-04
 summary: "深蓝具身智能技术文章，从 MuZero 的决策导向建模出发，比较潜空间树搜索、连续控制的滚动规划和对象表征，并分辨棋类结果与真机部署要求。"
-original:
-  - ../../sources/blogs/wechat_shenlan_muzero_embodied_planning_2026-12-04.md
+original: ../../sources/papers/muzero_arxiv_1911_08265.md
+sources:
+  - ../../sources/papers/muzero_arxiv_1911_08265.md
 ---
 
 # 从 MuZero 到机器人搜索规划 / From MuZero to Search-Based Planning in Robotics
@@ -48,6 +49,10 @@ flowchart LR
 ```
 
 最后两步是把规划器接入机器人时的设计建议，不是原版 MuZero 的已验证架构。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

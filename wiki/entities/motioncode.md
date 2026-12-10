@@ -1,5 +1,4 @@
 ---
-
 type: entity
 tags: [industry, motion-capture, dataset, humanoid, sim2real, motioncode]
 status: complete
@@ -14,6 +13,7 @@ related:
 sources:
   - ../../sources/repos/motioncode.md
 summary: "MotionCode 是宣称专注人体运动数字化的公司，公开分为 Move（采集与标注）、Media（内容）、Mind（机器人与 AI 运动学习）三线，并强调数据可对接 Isaac、MuJoCo 及主流 DCC/实时引擎管线。"
+original: ../../sources/repos/motioncode.md
 ---
 
 # MotionCode™

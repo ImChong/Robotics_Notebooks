@@ -7,14 +7,16 @@ tags:
   - deep-learning
   - backbone
 status: complete
-updated: 2026-08-12
+updated: 2026-12-10
 summary: "ChangeMamba 将 Mamba 用于遥感/视频变化检测，建模双时相长程依赖以突出变化区域。"
 related:
   - ../concepts/state-space-model-ssm.md
   - ../comparisons/rnn-cnn-transformer-mamba.md
   - ../entities/transformer-cv-curriculum.md
 sources:
+  - ../../sources/papers/changemamba_arxiv_2404_03425.md
   - ../../sources/courses/transformer_cv_applications_syllabus.md
+original: ../../sources/papers/changemamba_arxiv_2404_03425.md
 ---
 
 # ChangeMamba
@@ -47,6 +49,10 @@ flowchart LR
   X["视觉特征"] --> SCAN["扫描顺序"] --> SSM["Mamba/SSM 块"] --> Y["任务头"]
 ```
 
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
+
 ## 工程实践
 
 | 项 | 建议 |
@@ -69,6 +75,7 @@ flowchart LR
 
 ## 参考来源
 
+- [changemamba_arxiv_2404_03425](../../sources/papers/changemamba_arxiv_2404_03425.md)
 - [Transformer 视觉应用课程大纲](../../sources/courses/transformer_cv_applications_syllabus.md)
 
 ## 推荐继续阅读

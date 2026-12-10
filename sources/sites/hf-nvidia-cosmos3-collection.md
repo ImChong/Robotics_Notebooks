@@ -1,5 +1,8 @@
 # Hugging Face Collection — NVIDIA Cosmos3
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://huggingface.co/collections/nvidia/cosmos3，HTTP 200 可读文本 3639 字符）。
+- **通读：** 已完成
+
 > 来源归档
 
 - **标题：** Cosmos3（Hugging Face Collection）

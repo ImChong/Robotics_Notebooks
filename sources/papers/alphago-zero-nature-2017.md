@@ -1,5 +1,8 @@
 # Mastering the game of Go without human knowledge（AlphaGo Zero，Nature 2017）
 
+- **核对范围：** 已通读开放获取原文全文（HTML_OK，来源 https://deepmind.google/blog/alphago-zero-starting-from-scratch/）并核对标题与核心方法。
+- **通读：** 已完成
+
 > 一手论文归档（复核日期：2026-10-10）
 
 - **论文：** Silver et al., *Nature* 550, 354–359 (2017)

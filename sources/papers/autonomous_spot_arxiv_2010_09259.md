@@ -1,5 +1,8 @@
 # Autonomous Spot：NeBula 长程地下探索（arXiv:2010.09259）
 
+- **核对范围：** 已通读 arXiv:2010.09259 PDF 全文（pdftotext 提取与正文核对）及仓库入口（如有）。
+- **通读：** 已完成
+
 > 论文来源归档（ingest）
 
 - **标题：** Autonomous Spot: Long-Range Autonomous Exploration of Extreme Environments with Legged Locomotion

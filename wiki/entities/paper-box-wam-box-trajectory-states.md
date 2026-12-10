@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-action-models, object-centric, bounding-box, compact-state-representation, manipulation]
 status: complete
-updated: 2026-10-22
+updated: 2026-12-10
 project_id: box-wam
 arxiv: "2610.17526"
 project: https://box-wam.github.io
@@ -15,11 +15,16 @@ sources:
   - ../../sources/papers/box-wam_arxiv_2610_17526.md
   - ../../sources/raw/wechat_senlanke_manipulation_33_papers_2026-10-12_16.md
 summary: "Box-WAM（arXiv:2610.17526）：用任务相关物体的有向边界框轨迹替代稠密未来帧，作为世界动作模型的紧凑预测目标；项目页链接的 GitHub 仓库可达（2026-10-21 核查）。"
+original: ../../sources/papers/box-wam_arxiv_2610_17526.md
 ---
 
 # Box-WAM：边界框轨迹作为世界动作模型的紧凑状态
 
 **Box-WAM 把"未来会怎样"压缩为任务相关物体的有向边界框轨迹，既保留物理变化信息，又避免全帧视频预测的计算开销。**
+
+## 一句话定义
+
+**Box-WAM：边界框轨迹作为世界动作模型的紧凑状态**：Box-WAM（arXiv:2610.17526）：用任务相关物体的有向边界框轨迹替代稠密未来帧，作为世界动作模型的紧凑预测目标；项目页链接的 GitHub 仓库可达（2026-10-21 核查）。
 
 ## 英文缩写速查
 
@@ -66,6 +71,21 @@ flowchart TD
 - **预测目标：** 用任务相关物体的边界框轨迹替代稠密未来帧。
 - **动机：** 框轨迹保留机器人动作引起的关键物理变化（物体位置与运动）。
 - **效果（摘要）：** 框轨迹预测显著降低计算开销，同时提升操作表现。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant T as boxwam/training/train.py
+    participant M as DinoPatchEncoder + BoxWAM (Rectified Flow)
+    participant E as boxwam/robotwin/evaluate.py
+    participant P as boxwam/robotwin/boxwam_policy.py
+    T->>M: 提取冻结 DINOv3 局部特征以 flow_matching_loss 训练 BoxWAM 变换器
+    M->>E: 保存检查点并通过 evaluate.py 连接 RoboTwin 仿真测试环境
+    E->>P: 调用 boxwam_policy.py（经 openpi-client）预测物体 3D 包围盒轨迹状态并控制机械臂
+```
+上述时序依据 `quincy-u/box-wam` 仓库 `boxwam/training/train.py`、`boxwam/robotwin/evaluate.py` 与 `boxwam_policy.py`。
 
 ## 工程实践
 

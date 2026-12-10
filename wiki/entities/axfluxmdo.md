@@ -16,6 +16,7 @@ sources:
   - ../../sources/sites/axfluxmdo_docs.md
   - ../../sources/personal/open_source_torque_motor_em_design_curator.md
 summary: "axfluxmdo：轴向磁通永磁电机开源 Python MDO 工具链（MIT）；解析+2.5D、热/损耗/脉动/轴向力、Pareto 与 Gmsh/GetDP；面向关节早期权衡，不替代高保真 3D 瞬态 FEA，无固定加工样机。"
+original: ../../sources/repos/axfluxmdo.md
 ---
 
 # axfluxmdo（轴向磁通电机多学科优化工具包）

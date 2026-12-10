@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-models, survey-curated, embodied-wm-six-routes]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
 arxiv: "2009.11193"
 related:
   - ../overview/embodied-wm-six-routes-technology-map.md
@@ -10,8 +10,10 @@ related:
   - ../methods/generative-world-models.md
   - ../concepts/world-action-models.md
 sources:
+  - ../../sources/papers/contactnets_arxiv_2009_11193.md
   - ../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
 summary: "ContactNets（具身世界模型六路线专题）：结构化状态空间学习接触几何与物理约束的动力学；以预测精度与穿透检验为终点。"
+original: ../../sources/papers/contactnets_arxiv_2009_11193.md
 ---
 
 # ContactNets
@@ -60,6 +62,10 @@ flowchart TD
 | **出处** | [arXiv:2009.11193](https://arxiv.org/abs/2009.11193) |
 | **文内角色** | 结构化状态空间学习接触几何与物理约束的动力学；以预测精度与穿透检验为终点。 |
 
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+
 ## 结论
 
 **ContactNets 在六路线框架下的读法：先看预测输出被谁消费，再看是否改善真实行动——而非只看网络新旧或画面观感。**
@@ -80,6 +86,16 @@ flowchart TD
 - **对照要点**：ContactNets 验证的是 **接触动力学的物理参数**，视频生成路线验证的是 **画面可交互性**；同属「开发时验证预测器本身」，但被验证的对象不是一类量，不能用同一套指标横比。
 - **跨路线区分**：模型构建型的闭环职责是「开发时验证预测器本身」；与其他路线的分界是 **预测结果被谁消费**，不是模型架构或参数量。定量对照回到各自原文，本页不做跨论文数字拼接。
 
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
+
 ## 关联页面
 
 - [Model-Based RL（基于模型的强化学习）](../methods/model-based-rl.md) — 结构化接触动态可作为学习控制的模型背景；本文以预测与穿透检查为终点，并不等于已验证策略学习效果。
@@ -91,6 +107,7 @@ flowchart TD
 
 ## 参考来源
 
+- [contactnets_arxiv_2009_11193](../../sources/papers/contactnets_arxiv_2009_11193.md)
 - [wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md](../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md)
 - [arXiv PDF](https://arxiv.org/pdf/2009.11193)：已通读方法部分（实验与附录以略读为准）：§4 Approach、§5 Experimental procedure、§6 Results、§7 Conclusion（§1–§3 与附录未细读）
 

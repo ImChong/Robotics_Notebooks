@@ -6,10 +6,8 @@ tags:
   - hardware
   - light-origins
 status: complete
-updated: 2026-11-21
-original:
-  - ../../sources/papers/lightbot_0_lightorigins_2026.md
-  - ../../sources/blogs/lightorigins_lightparkour_2026-08-03.md
+updated: 2026-12-10
+original: ../../sources/papers/lightbot_0_lightorigins_2026.md
 related:
   - ./light-origins.md
   - ../overview/lightorigins-3blogs-technology-map.md
@@ -87,6 +85,10 @@ flowchart LR
   policy -->|"关节 PD 目标"| lower
   policy -->|"关节 PD 目标"| upper
 ```
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

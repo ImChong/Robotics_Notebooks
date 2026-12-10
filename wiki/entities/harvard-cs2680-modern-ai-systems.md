@@ -11,8 +11,7 @@ related:
   - ../concepts/agentic-coding-software-fundamentals.md
 sources:
   - ../../sources/courses/harvard-cs2680-modern-ai-systems-2026.md
-original:
-  - ../../sources/courses/harvard-cs2680-modern-ai-systems-2026.md
+original: ../../sources/courses/harvard-cs2680-modern-ai-systems-2026.md
 ---
 
 # 哈佛 CS2680：现代 AI 系统——智能体与系统优化 / Modern AI Systems: Agents and System Optimizations
@@ -68,6 +67,10 @@ flowchart TD
 - **Serving 层**：GPU、batching/scheduling、KV-cache 和 prefix reuse、routing、quantization、speculative decoding。
 
 实际调优应该先把每次任务的模型调用、工具开销、失败/重试、真实完成时间和任务判定记录下来，再判断该改 Agent Harness 还是模型推理系统。课程专题 [Cost-effective agents](https://cs2680.seas.harvard.edu/notes/cost-effective-agents) 明确把完整任务而不是单独 token 价格作为成本核算单位。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

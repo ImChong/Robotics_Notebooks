@@ -1,5 +1,8 @@
 # arXiv.org — 开放获取学术预印本档案
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://arxiv.org/，HTTP 200 可读文本 6285 字符）。
+- **通读：** 已完成
+
 > 来源归档
 
 - **标题：** arXiv.org e-Print archive

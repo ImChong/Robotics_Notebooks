@@ -1,9 +1,8 @@
 ---
-
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, berkeley]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2504.21738"
 venue: "2025 · arXiv"
 summary: "语言直接进入端到端 WBC；难在语义进入身体后不打散稳定性。"
@@ -16,8 +15,7 @@ sources:
   - ../../sources/papers/bfm_awesome_langwbc_arxiv_2504_21738.md
   - ../../sources/papers/bfm_awesome_41_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
-original:
-  - ../../sources/papers/bfm_awesome_langwbc_arxiv_2504_21738.md
+original: ../../sources/papers/bfm_awesome_langwbc_arxiv_2504_21738.md
 ---
 
 # LangWBC
@@ -91,6 +89,10 @@ flowchart TD
 - 它归在 **05 Hierarchical control**：语言、VLA、扩散或规划器作为上层 **调用** 已封装的底层全身能力，而接口设计（命令空间、时序、安全层）决定上层智能能否稳定使用身体。
 - 最常见的归因错误也在这里：语言调用身体不顺时，瓶颈往往在 **底层跟踪鲁棒性**，而不只是上层 token 设计——先看 WBC，再调 prompt。
 - 本页保留 survey 坐标（#37/41，2025 · arXiv）与交叉引用，方法背景见通用方法页 [vla](../methods/vla.md)；本文机制与实验以原文为准，量化指标不在本页。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

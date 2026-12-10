@@ -1,5 +1,4 @@
 ---
-
 type: entity
 tags: [repo, lidar, graph-slam, ndt, outdoor, hku]
 status: complete
@@ -10,11 +9,16 @@ related:
 sources:
   - ../../sources/repos/hdl_graph_slam.md
 summary: "hdl_graph_slam 是 3D 激光图 SLAM：NDT 扫描匹配 + g2o 位姿图，适合室外大场景与 koide3 点云工具链。"
+original: ../../sources/repos/hdl_graph_slam.md
 ---
 
 # hdl_graph_slam
 
 **hdl_graph_slam** 以 **NDT 配准 + 位姿图优化** 构建室外 3D 激光 SLAM。
+
+## 一句话定义
+
+**hdl_graph_slam**：hdl_graph_slam 是 3D 激光图 SLAM：NDT 扫描匹配 + g2o 位姿图，适合室外大场景与 koide3 点云工具链。
 
 ## 英文缩写速查
 
@@ -40,10 +44,19 @@ summary: "hdl_graph_slam 是 3D 激光图 SLAM：NDT 扫描匹配 + g2o 位姿�
 | **Backend** | g2o pose graph |
 | **GPS/IMU** | 可选约束 |
 
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
 ## 常见误区或局限
 
 - **ROS1 遗产**：ROS2 迁移需查社区 fork。
 - **实时性**：大场景图优化可能成为瓶颈。
+
+## 核心机制
+
+hdl_graph_slam 是 3D 激光图 SLAM：NDT 扫描匹配 + g2o 位姿图，适合室外大场景与 koide3 点云工具链。
 
 ## 源码运行时序图
 

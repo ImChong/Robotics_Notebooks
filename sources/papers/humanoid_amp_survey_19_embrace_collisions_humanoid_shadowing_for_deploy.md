@@ -1,5 +1,8 @@
 # Embrace Collisions: Humanoid Shadowing for Deployable Contact-Agnostics Motions
 
+- **核对范围：** 已通读 arXiv:2502.01465 PDF 全文（pdftotext 提取与正文核对）及仓库入口（如有）。
+- **通读：** 已完成
+
 > 来源归档（ingest · 人形 AMP 运动先验 19 篇 · 第 19/19）
 
 - **标题：** Embrace Collisions: Humanoid Shadowing for Deployable Contact-Agnostics Motions

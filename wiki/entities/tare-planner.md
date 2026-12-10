@@ -15,6 +15,7 @@ sources:
   - ../../sources/sites/cmu-exploration.md
   - ../../sources/courses/shenlan_humanoid_system_theory_practice.md
 summary: "TARE Planner：CMU 分层自主探索框架（局部密表示细规划 + 全局稀表示粗规划 + 双层 TSP），RSS 2021 最佳论文，已开源；课程 5.2。"
+original: ../../sources/repos/tare_planner.md
 ---
 
 # TARE Planner

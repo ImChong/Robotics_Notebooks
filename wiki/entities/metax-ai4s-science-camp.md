@@ -12,8 +12,7 @@ related:
   - ./simplex-tetra-1.md
 sources:
   - ../../sources/sites/metax-ai4s-science-camp.md
-original:
-  - ../../sources/sites/metax-ai4s-science-camp.md
+original: ../../sources/sites/metax-ai4s-science-camp.md
 summary: "沐曦与 Datawhale 等联合主办的国产 GPU 加速科研线上实战营官方活动计划，六节课覆盖科学模型服务、科研 Skills、蛋白设计工作流与性能分析；课程尚未开营，暂无统一官方可运行源码入口。"
 ---
 
@@ -53,6 +52,10 @@ flowchart TD
 ```
 
 *来源边界：* 这是根据主办方公开的**拟定课表**绘制的教学步骤图，未运行示例、未验证模型间 API；不能当成已经开源的工作流源码图。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

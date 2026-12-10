@@ -2,7 +2,7 @@
 type: entity
 tags: [human-object-interaction, human-motion, diffusion, dataset, generative-model]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
 project_id: cosmi
 arxiv: "2610.03252"
 project: https://ptrvilya.github.io/cosmi/
@@ -17,11 +17,16 @@ sources:
   - ../../sources/papers/cosmi_arxiv_2610_03252.md
   - ../../sources/sites/cosmi-project-page.md
   - ../../sources/repos/cosmi.md
+original: ../../sources/papers/cosmi_arxiv_2610_03252.md
 ---
 
 # COSMI：多物体人–物交互的组合式合成
 
 COSMI（COmpositional Synthesis of Multi-object Interactions）从已有单物体交互动作中组合多物体序列，并以文本条件扩散 Transformer 生成人体与对象的同步运动。
+
+## 一句话定义
+
+**COSMI：多物体人–物交互的组合式合成**：COSMI 从单物体交互捕获组合出多物体动作数据，再用共享对象槽位的文本条件扩散 Transformer 生成 1–5 个物体的人体交互。
 
 ## 英文缩写速查
 
@@ -96,6 +101,14 @@ flowchart TD
 3. **接触引导是采样期几何修正。** 它解决部分手物间隙与足滑问题，但论文明确指出手指精度仍低于专门的抓取合成方法。
 4. **评测证明的是人体交互生成泛化。** 未见对象与未见组合测试支持组合泛化，不能直接推导为机器人策略或真机控制能力。
 5. **当前仍无法复现官方实现。** 截至 2026-10-22，代码、模型与数据流水线在官方页面均标为待发布。
+
+## 核心机制
+
+COSMI 从单物体交互捕获组合出多物体动作数据，再用共享对象槽位的文本条件扩散 Transformer 生成 1–5 个物体的人体交互。
+
+## 源码运行时序图
+
+**不适用**：官方仓 `ptrvilya/cosmi` 截至本次核查仅放占位说明（will be released），尚无可执行训练或推理实现。
 
 ## 工程实践
 

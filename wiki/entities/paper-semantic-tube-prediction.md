@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, jepa, language-model, representation-learning, nyu, brown]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2602.22617"
 venue: "arXiv 2026"
 code: https://github.com/galilai-group/llm-jepa
@@ -13,11 +13,16 @@ related:
 sources:
   - ../../sources/papers/semantic_tube_prediction_arxiv_2602_22617.md
 summary: "Semantic Tube Prediction 将 JEPA 式轨迹正则引入语言模型训练，约束隐藏状态在语义轨迹附近；作者在 NL-RX-SYNTH 上报告约 16 倍训练数据效率。"
+original: ../../sources/papers/semantic_tube_prediction_arxiv_2602_22617.md
 ---
 
 # Semantic Tube Prediction（STP）
 
 **Semantic Tube Prediction: Beating LLM Data Efficiency with JEPA**（arXiv:2602.22617）由 Hai Huang、Yann LeCun、Randall Balestriero 提出。论文把“token 序列的隐藏状态沿语义流形形成平滑路径”作为假设，再以 Semantic Tube Prediction（STP）约束隐藏状态轨迹不要偏离该路径太远。
+
+## 一句话定义
+
+**Semantic Tube Prediction**：Semantic Tube Prediction 将 JEPA 式轨迹正则引入语言模型训练，约束隐藏状态在语义轨迹附近；作者在 NL-RX-SYNTH 上报告约 16 倍训练数据效率。
 
 ## 英文缩写速查
 
@@ -48,6 +53,20 @@ flowchart TB
 ## 与机器人世界模型的关系
 
 STP 的“预测目标不只看表面 token，还约束内部状态轨迹”的观点可作为表征学习的概念参照，但该工作没有机器人观测、动作条件状态转移、规划器或真机实验。不能把它当作机器人的 latent dynamics 模型。
+
+## 为什么重要
+
+- 为Semantic Tube Prediction研究与工程实践提供明确的方法基线、系统边界与可复现参考。
+- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
+
+## 核心机制
+
+Semantic Tube Prediction 将 JEPA 式轨迹正则引入语言模型训练，约束隐藏状态在语义轨迹附近；作者在 NL-RX-SYNTH 上报告约 16 倍训练数据效率。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 局限与验证问题
 
@@ -80,3 +99,8 @@ STP 把 JEPA 式“约束表征而非只预测表面 token”的思路引入语�
 - [论文来源归档](../../sources/papers/semantic_tube_prediction_arxiv_2602_22617.md)
 - [arXiv:2602.22617](https://arxiv.org/abs/2602.22617)
 - [作者代码仓库](https://github.com/galilai-group/llm-jepa)
+
+## 推荐继续阅读
+
+- [article-videodb-jepa-world-models](./article-videodb-jepa-world-models.md)
+- [paper-lejepa](./paper-lejepa.md)

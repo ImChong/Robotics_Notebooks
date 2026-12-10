@@ -13,11 +13,16 @@ related:
 sources:
   - ../../sources/blogs/boston_dynamics_robot_hands_modern_ai_real_work.md
 summary: "Boston Dynamics 官方博客介绍的新一代 Atlas 13-DoF 直接驱动灵巧手：在精细操作、工具使用、耐用、维护与制造成本之间取舍，并将运动学、动力学及接触建模纳入 sim-to-real 强化学习设计。"
+original: ../../sources/blogs/boston_dynamics_robot_hands_modern_ai_real_work.md
 ---
 
 # Boston Dynamics Atlas 13-DoF 灵巧手
 
 **Boston Dynamics Atlas 13-DoF 灵巧手**是新一代 Atlas 面向实物工作的末端操作器：通过四指布局、直接驱动和可回驱交互支持捏取、三点抓握、物体重定位与工具操作，并将仿真保真度、鲁棒性和量产维护纳入同一设计问题。
+
+## 一句话定义
+
+**Boston Dynamics Atlas 13-DoF 灵巧手**：Boston Dynamics 官方博客介绍的新一代 Atlas 13-DoF 直接驱动灵巧手：在精细操作、工具使用、耐用、维护与制造成本之间取舍，并将运动学、动力学及接触建模纳入 sim-to-real 强化学习设计。
 
 ## 英文缩写速查
 
@@ -70,6 +75,10 @@ flowchart TD
     F --> G["物体操作与工具任务"]
     G -->|暴露差距| E
 ```
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

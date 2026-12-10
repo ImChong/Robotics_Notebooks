@@ -9,7 +9,7 @@ tags:
   - unitree-g1
   - eth
 status: complete
-updated: 2026-11-25
+updated: 2026-12-10
 arxiv: "2609.00677"
 related:
   - ./unitree-g1.md
@@ -24,6 +24,7 @@ sources:
   - ../../sources/papers/adapt_arxiv_2609_00677.md
   - ../../sources/sites/adapt-project.md
 summary: "ADAPT（arXiv:2609.00677，ETH）：端到端文本条件扩散技能先验 + 下肢残差 RL + 噪声转向；G1 50 Hz 在线换 prompt，仿真成功率 0.984；项目页未列代码。勿与网球 AdaPT（2608.20087）混淆。"
+original: ../../sources/papers/adapt_arxiv_2609_00677.md
 ---
 
 # ADAPT：端到端文本驱动人形控制

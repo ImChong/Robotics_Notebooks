@@ -106,6 +106,20 @@ flowchart TD
     Trade --> Camp["产业分工趋向: 零部件厂供传动结构 + 感知厂供触觉接口 + 整机厂定义集成"]
 ```
 
+## 核心机制
+
+依据 Zane Hub 综述梳理灵巧手五模块（传动 / 驱动 / 减速丝杠 / 感知 / 控制）、四类企业阵营与四个工程矛盾；12 家企业各有独立节点（企业数据为作者表述，未核实）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
+
 ## 关联页面
 
 - [灵巧手负载核心指标](./dexterous-hand-payload-core-metrics.md)
@@ -121,3 +135,8 @@ flowchart TD
 
 - [wechat_zane_hub_dexterous_hand_core_players_2026-11-03.md](../../sources/blogs/wechat_zane_hub_dexterous_hand_core_players_2026-11-03.md)
 - [原文（微信公众号）](https://mp.weixin.qq.com/s/GgZdcerpXldZ0C_KvwFBoA)
+
+## 推荐继续阅读
+
+- [zhaowei-zwhand-dexterous-hand](../entities/zhaowei-zwhand-dexterous-hand.md)
+- [inspire-robots-rh56-dexterous-hand](../entities/inspire-robots-rh56-dexterous-hand.md)

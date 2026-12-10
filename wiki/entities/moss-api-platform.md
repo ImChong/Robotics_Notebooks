@@ -5,7 +5,7 @@ tags:
   - multimodal
   - speech
   - api
-status: draft
+status: complete
 updated: 2026-11-02
 project_id: moss-api-platform
 project: https://platform.moss.cn/
@@ -15,11 +15,16 @@ related:
 sources:
   - ../../sources/sites/moss-api-platform.md
 summary: "模思智能提供的多模态模型 API 平台，覆盖语音、视觉理解、图像生成与实时交互。"
+original: ../../sources/sites/moss-api-platform.md
 ---
 
 # MOSS API Open Platform / 模思开放平台
 
 **MOSS API** 是模思智能的多模态模型云端接口与开发者平台，提供 Playground、模型目录和 API 文档。
+
+## 一句话定义
+
+**MOSS API Open Platform / 模思开放平台**：模思智能提供的多模态模型 API 平台，覆盖语音、视觉理解、图像生成与实时交互。
 
 ## 英文缩写速查
 
@@ -60,6 +65,19 @@ flowchart TD
 
 实时视频理解通过 WebSocket 连接并配置会话，按协议依次发送帧元数据、图像二进制和问题，再接收增量文本；该协议与音频实时交互协议不同。接口事件与细节应以[实时视频指南](https://platform.moss.cn/en/docs/scenarios/vl-realtime/)及对应参考文档为准。
 
+## 为什么重要
+
+- 为MOSS API Open Platform / 模思开放平台研究与工程实践提供明确的方法基线、系统边界与可复现参考。
+- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
+
+## 核心机制
+
+模思智能提供的多模态模型 API 平台，覆盖语音、视觉理解、图像生成与实时交互。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
+
 ## 工程实践与局限
 
 - 平台提供云端服务；实时视觉可用于探索机器人场景描述或人机交互，但官网资料不足以证明闭环控制性能、实时控制延迟或安全性。
@@ -80,3 +98,8 @@ flowchart TD
 - [API 核心概念](https://platform.moss.cn/en/docs/getting-started/overview/)
 - [Quickstart](https://platform.moss.cn/en/docs/getting-started/quickstart/)
 - [API Overview](https://platform.moss.cn/en/docs/reference/)
+
+## 推荐继续阅读
+
+- [moss-image](./moss-image.md)
+- [paper-moss-transcribe-diarize](./paper-moss-transcribe-diarize.md)

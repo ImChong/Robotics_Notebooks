@@ -1,5 +1,8 @@
 # BeJEPA: A Goal-Conditioned Humanoid Behavior World Model via Unsupervised RL（arXiv:2610.23127）
 
+- **核对范围：** 已通读 arXiv:2610.23127 PDF 全文（pdftotext 提取与正文核对）及仓库入口（如有）。
+- **通读：** 已完成
+
 > 来源归档（paper）；以下摘要按 arXiv v1 原文整理。
 
 - **标题：** BeJEPA: A Goal-Conditioned Humanoid Behavior World Model via Unsupervised RL

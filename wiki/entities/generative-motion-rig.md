@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, generative-animation, motion-authoring, blender, dcc, disney, eth, siggraph, keyframing]
 status: complete
-updated: 2026-11-15
+updated: 2026-12-10
 venue: SIGGRAPH Talks 2026
 doi: "10.1145/3799818.3812088"
 related:
@@ -91,6 +91,10 @@ flowchart LR
 - Freestyle：专业艺术家约两天完成 ~22s 双角色追逐（含学习工具）。
 - Guided：艺术家偏 ML-Poser 全身关键帧；非艺术家更依赖全 NMC + 混合稀疏约束。
 - Motion editing：改跳跃距离并加后退步，对接 Synth2Track 等 MoCap 工具链；同组后续 [Scheduled Inpainting / GME](./paper-scheduled-inpainting-gme.md) 把 **exemplar 保留式 generative 编辑** 形式化为 training-free 推理框架（延长/拼接/合成）。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践（速览）
 

@@ -8,7 +8,7 @@ tags:
   - robust-control
   - rss2026
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2603.02642"
 venue: RSS 2026
 related:
@@ -23,6 +23,7 @@ sources:
   - ../../sources/papers/cunrto_arxiv_2603_02642.md
   - ../../sources/sites/cunrto-github-io.md
 summary: "cuNRTO（arXiv:2603.02642 · RSS 2026 Finalist）：CUDA 并行化的非线性鲁棒轨迹优化；Douglas-Rachford SOCP 投影 + 反馈增益联合优化；规划时间从数小时压缩至秒级；不确定性感知规划服务 sim2real 鲁棒性。"
+original: ../../sources/papers/cunrto_arxiv_2603_02642.md
 ---
 
 # cuNRTO：GPU 加速非线性鲁棒轨迹优化（CUDA Nonlinear Robust Trajectory Optimization）
@@ -110,6 +111,10 @@ flowchart LR
 - **相较传统 CPU 版 NRTO：** 传统实现需 **数小时** 求解同类非线性鲁棒轨迹优化；cuNRTO 通过算法级 GPU 并行（SOCP 投影 + 反馈增益联合优化）将规划时间压缩到 **秒级**，实现数量级加速。
 - **加速使新用法成为可能：** 此前受计算代价所限「不可行」的用法——在 RL 训练循环中嵌套鲁棒规划、部署时在线重规划——在秒级求解下变为可行（详见下文「典型使用场景」对照表）。
 - **加速来源（并行结构）：** ① SOCP 投影子问题间无数据依赖 → 完全并行；② Douglas-Rachford 每步迭代计算量均匀 → 高 GPU 利用率；③ 反馈增益候选批量并行评估 → 避免顺序搜索。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

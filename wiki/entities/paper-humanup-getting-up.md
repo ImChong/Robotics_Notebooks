@@ -7,7 +7,7 @@ tags:
   - getting-up
   - unitree-g1
 status: complete
-updated: 2026-09-23
+updated: 2026-12-10
 arxiv: "2502.12152"
 related:
   - ./light-origins.md
@@ -19,6 +19,7 @@ sources:
   - ../../sources/papers/humanup_getting_up_arxiv_2502_12152.md
   - ../../sources/blogs/lightorigins_light_react_2026-09-09.md
 summary: "HUMANUP：两阶段 RL：先发现起身轨迹再 refine 为可部署策略；G1 六地形俯卧/仰卧起身 78.3% 成功率。"
+original: ../../sources/blogs/lightorigins_light_react_2026-09-09.md
 ---
 
 # HUMANUP
@@ -107,6 +108,16 @@ flowchart TD
 1. 开源：**待核实**；勿凭博客脚注臆断可复现性。
 2. 与 [Light REACT](./light-react.md) / [LightNav-0](./paper-lightnav-0.md) / [Light-Loco-Parkour](./paper-light-loco-parkour.md) 按能力轴交叉阅读。
 3. 定量指标以原文 PDF 为准；本页为博客 ingest 级摘要。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
 ## 关联页面
 

@@ -17,12 +17,17 @@ sources:
   - ../../sources/papers/kalman_filter_ekf_primary_refs.md
   - ../../sources/blogs/sutton_one_step_trap.md
 summary: "贝叶斯分析在机器人与 RL 中指用 belief（状态后验分布）递推不确定性并支撑决策；与 GVF 直接长期预测形成方法论对照。"
-updated: 2026-10-05
+updated: 2026-12-10
+original: ../../sources/papers/bayesian_analysis_rl_primary_refs.md
 ---
 
 # Bayesian Belief Analysis（贝叶斯信念分析）
 
 **贝叶斯信念分析**：在 **部分可观测** 或 **模型不确定** 的序贯决策中，用 **概率分布 $b_t$** 表示对隐状态（或参数）的信念，并按 **Bayes 规则** 随观测递推更新，再在 belief 空间上选动作或规划——涵盖 POMDP belief-MDP、Bayes 滤波（KF/EKF）与 Bayesian RL。
+
+## 一句话定义
+
+**Bayesian Belief Analysis**：贝叶斯分析在机器人与 RL 中指用 belief（状态后验分布）递推不确定性并支撑决策；与 GVF 直接长期预测形成方法论对照。
 
 ## 英文缩写速查
 

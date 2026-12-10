@@ -1,5 +1,8 @@
 # ACCRUE: Continual Off-Policy Reinforcement Learning for Robot Foundation Models（arXiv:2610.18596）
 
+- **核对范围：** 已通读 arXiv:2610.18596 PDF 全文（pdftotext 提取与正文核对）及仓库入口（如有）。
+- **通读：** 已完成
+
 > 来源归档（ingest）
 
 - **短名：** ACCRUE

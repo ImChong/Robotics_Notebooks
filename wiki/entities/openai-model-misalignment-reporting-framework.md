@@ -7,8 +7,7 @@ tags: [blog, openai, evaluation, alignment]
 status: complete
 updated: 2026-12-06
 summary: "把异常行为的发现、调查分流和公开报告分开，使读者能区分确认事实、解释和仍待调查的问题。"
-original:
-  - ../../sources/blogs/openai-model-misalignment-reporting-framework.md
+original: ../../sources/blogs/openai-model-misalignment-reporting-framework.md
 sources:
   - ../../sources/blogs/openai-model-misalignment-reporting-framework.md
 related:
@@ -49,6 +48,10 @@ flowchart LR
 ## 评测与证据
 
 框架同时公布六个训练或评估中观察到的初始案例，明确这些是个案而不是频率统计，也不是全面事件目录。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

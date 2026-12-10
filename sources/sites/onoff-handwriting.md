@@ -6,6 +6,9 @@
 - **配套论文：** [arXiv:2608.03198](https://arxiv.org/abs/2608.03198) — [`sources/papers/onoff_handwriting_arxiv_2608_03198.md`](../papers/onoff_handwriting_arxiv_2608_03198.md)
 - **机构展示：** 1 GIST · 2 CMU · 3 Yonsei · 4 KENTECH
 - **入库日期：** 2026-08-15
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://seonmip.github.io/onoff/，3584 字符）。
+- **通读：** 已完成
+
 
 ## 一句话摘要
 

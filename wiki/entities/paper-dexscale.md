@@ -5,10 +5,9 @@ arxiv: "2612.04162"
 project: https://dex-scale-framework.github.io/
 tags: [paper, nvidia, reinforcement-learning, distributed-training, humanoid]
 status: complete
-updated: 2026-12-04
+updated: 2026-12-10
 summary: "把强化学习的仿真采样、GPU 经验缓存和学习器拆分为各自可编辑和扩缩容的组件。"
-original:
-  - ../../sources/papers/dexscale_arxiv_2612_04162.md
+original: ../../sources/papers/dexscale_arxiv_2612_04162.md
 sources:
   - ../../sources/papers/dexscale_arxiv_2612_04162.md
 related:
@@ -65,6 +64,10 @@ flowchart LR
 ## 与其他工作对比
 
 不同于紧耦合采样与更新的 [PPO](../methods/ppo.md) 常规运行配方，解耦改变的是组件生命周期与经验搬运方式；当物理引擎或渲染器不同，仍要求数据共享坐标系、单位、动作约定。双引擎评测的 ADR 难度各自定义，报告中的跨引擎表现不等于已证实跨仿真到真机迁移。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

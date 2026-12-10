@@ -8,7 +8,7 @@ tags:
   - task-planning
   - isaac-sim
 status: complete
-updated: 2026-10-14
+updated: 2026-12-10
 arxiv: "2610.14106"
 code: https://github.com/Ltankersley15/SK-Zero-Shot-Research
 related:
@@ -21,6 +21,7 @@ sources:
   - ../../sources/repos/hardware_aware_llm_vlm_zero_shot_task_planning.md
   - ../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md
 summary: "硬件感知 LLM-VLM 零样本规划（arXiv:2610.14106）：LLM 输出符号任务，VLM 确认语义，确定性模块处理坐标、抓取、碰撞与可达性；在 Isaac Sim FR3 数字孪生验证。"
+original: ../../sources/papers/hardware_aware_llm_vlm_zero_shot_task_planning_arxiv_2610_14106.md
 ---
 
 # 硬件感知 LLM-VLM 零样本规划（arXiv:2610.14106）
@@ -91,6 +92,16 @@ sequenceDiagram
 1. 开源边界：**已开源** — 仓库可达。
 2. 核心机制：仿真操作方案。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
 ## 关联页面
 

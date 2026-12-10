@@ -23,9 +23,11 @@ related:
   - ../methods/vla.md
   - ../concepts/behavior-foundation-model.md
 sources:
+  - ../../sources/sites/agibot-world.md
   - ../../sources/blogs/wechat_embodied_ai_lab_agibot_june_2026_release.md
   - ../../sources/raw/wechat_agibot_june_2026_release_2026-06-26.md
 summary: "依据具身智能研究室 2026-06 智元发布解读，把七段落地链路整理为「数据 → 仿真 → 世界模型 → 执行 → 身体底座 → 应用交付」技术地图；核心判断：智元正把落地从单点 demo 拆成分层模块，但各层闭合仍须真机验证。"
+original: ../../sources/sites/agibot-world.md
 ---
 
 # 智元 2026-06 发布技术地图
@@ -35,6 +37,10 @@ summary: "依据具身智能研究室 2026-06 智元发布解读，把七段落�
 ## 一句话观点
 
 智元 2026-06 发布把机器人落地拆成 **可独立演进的分层模块**：真实数据入口（AGIBOT WORLD 2026）→ 仿真训练评测（Genie Sim 3.0）→ 动作条件世界模型（GE-Sim 2.0）→ 语义–动作执行基座（GO-2）→ **两个身体能力底座**（BFM-2 运控小脑、AGILE 感控闭环）→ 应用编排交付（Genie Studio Agent）——方向是 **全链路底座化**，但单层指标不能替代长期真机稳定性。
+
+## 一句话定义
+
+**智元 2026-06 发布技术地图**：依据具身智能研究室 2026-06 智元发布解读，把七段落地链路整理为「数据 → 仿真 → 世界模型 → 执行 → 身体底座 → 应用交付」技术地图；核心判断：智元正把落地从单点 demo 拆成分层模块，但各层闭合仍须真机验证。
 
 ## 英文缩写速查
 
@@ -52,6 +58,11 @@ summary: "依据具身智能研究室 2026-06 智元发布解读，把七段落�
 - [训练栈分层](./robot-training-stack-layers-technology-map.md) 回答 **行业通用仿真/训练工具如何分层**；本页聚焦 **智元生态内七段落地链路** 如何自洽串联。
 - [世界模型训练闭环 taxonomy](./robot-world-models-training-loop-taxonomy.md) 已覆盖 GE-Sim 2.0 等方法位；本页补 **与 Genie Sim、GO-2、数据入口的同发布会语境**。
 - **命名辨析：** [BFM-2](../entities/agibot-bfm-2.md)（智元运控基座产品）≠ [paper-bfm-*](../overview/bfm-41-papers-technology-map.md)（学术 awesome 索引）≠ 泛称 [行为基础模型](../concepts/behavior-foundation-model.md)。
+
+## 为什么重要
+
+- 为智元 2026-06 发布技术地图研究与工程实践提供明确的方法基线、系统边界与可复现参考。
+- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
 
 ## 流程总览：七段落地链路
 
@@ -114,6 +125,16 @@ flowchart TB
 | 两底座 | BFM-2 补 **动作间过渡**；AGILE 补 **视觉–控制闭环** |
 | 谨慎验证 | GE-Sim「训练场替代真机」、BFM-2/AGILE 视频叙事须 **更多公开材料与复现** |
 | 与 BFM 学术线 | [BFM 41 篇地图](./bfm-41-papers-technology-map.md) 提供学术脉络；本页补 **智元产品化落点** |
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
 ## 关联页面
 

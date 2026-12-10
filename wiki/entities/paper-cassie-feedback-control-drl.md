@@ -1,10 +1,9 @@
 ---
-
 type: entity
 tags: [cassie, reinforcement-learning, biped, sim2real, pd-control, oregon-state, ubc]
 status: complete
 summary: "高保真 Cassie 模型上的 DRL 反馈控制：跟踪参考运动、扰动与延迟鲁棒性，为「PD 目标空间」提供早期清晰 MDP 表述。"
-updated: 2026-09-28
+updated: 2026-12-10
 arxiv: "1803.05580"
 related:
   - ../queries/legged-humanoid-rl-pd-gain-setting.md
@@ -15,11 +14,16 @@ related:
 sources:
   - ../../sources/papers/rl_pd_action_interface_locomotion.md
   - ../../sources/papers/deeprl_locomotion_action_space_sca2017.md
+original: ../../sources/papers/rl_pd_action_interface_locomotion.md
 ---
 
 # Feedback Control For Cassie With Deep Reinforcement Learning
 
 **一句话定义**：在 **贴近硬件的 Cassie 仿真** 中，把 **反馈跟踪参考步态** 表述为 MDP，用深度 RL 学得 **关节级目标 + 底层跟踪（PD 语义）** 的策略，并系统测试 **延迟、盲不规则地形、骨盆扰动** 等鲁棒性。
+
+## 一句话定义
+
+**Feedback Control For Cassie With Deep Reinforcement Learning**：高保真 Cassie 模型上的 DRL 反馈控制：跟踪参考运动、扰动与延迟鲁棒性，为「PD 目标空间」提供早期清晰 MDP 表述。
 
 ## 英文缩写速查
 
@@ -63,6 +67,10 @@ flowchart LR
 
 - 量化指标、消融与 sim2real / 实机结果见 **原文 PDF** 与 [参考来源](#参考来源)；本页正文侧重方法结构与知识库交叉引用。
 
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+
 ## 结论
 
 **这篇的价值在于把「策略输出关节目标、底层 PD 跟踪」立成一个清晰可部署的 MDP 表述，而不在于某个 SOTA 数字。**
@@ -81,6 +89,16 @@ flowchart LR
 
 - [RL+PD 动作接口与增益设计论文索引](../../sources/papers/rl_pd_action_interface_locomotion.md)
 - Xie et al., *Feedback Control For Cassie With Deep Reinforcement Learning*, [arXiv:1803.05580](https://arxiv.org/abs/1803.05580)
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
 ## 关联页面
 

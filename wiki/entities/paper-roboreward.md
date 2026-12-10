@@ -3,7 +3,7 @@ type: entity
 project_id: roboreward
 tags: [paper, reward-modeling, progress-reward, vlm, robotics, reinforcement-learning, stanford, berkeley]
 status: complete
-updated: 2026-10-07
+updated: 2026-12-10
 arxiv: "2601.00675"
 project: https://crfm.stanford.edu/helm/robo-reward-bench/
 related:
@@ -15,6 +15,7 @@ sources:
   - ../../sources/papers/roboreward_arxiv_2601_00675.md
   - ../../sources/sites/roboreward-benchmark.md
 summary: "RoboReward（arXiv:2601.00675，Stanford/UC Berkeley）：用反事实重标注和时间裁剪从成功轨迹构造 negatives 与 near-misses，发布机器人奖励数据/基准及 4B/8B VLM；8B 真机 RL 优于 Gemini Robotics-ER 1.5 基线。"
+original: ../../sources/papers/roboreward_arxiv_2601_00675.md
 ---
 
 # RoboReward：面向机器人的通用视觉语言奖励模型

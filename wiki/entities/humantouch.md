@@ -13,7 +13,7 @@ tags:
   - xspark-ai
   - sparklab
 status: complete
-updated: 2026-10-25
+updated: 2026-12-10
 related:
   - ../concepts/tactile-sensing.md
   - ../concepts/visuo-tactile-fusion.md
@@ -27,6 +27,7 @@ related:
 sources:
   - ../../sources/sites/humantouch-xsparkai.md
 summary: "HumanTouch（Xspark AI SparkLAB）：约 360 点/手的压阻触觉手套 + EMF 手姿 + 多视角 RGB；ModelScope 已发布约 100 h 首批数据，HF 镜像同步中，独立采集代码未列。"
+original: ../../sources/sites/humantouch-xsparkai.md
 ---
 
 # HumanTouch（可规模化人手触觉采集系统）
@@ -145,6 +146,10 @@ flowchart TB
 ### 5）DcSNR
 
 将文件级动态接触向量（手内百分位幅度归一 → 固定网格）相对匹配条件重复试验变异，得到任务级 **Dynamic Contact SNR**。十规范任务约 **3.61–7.19 dB**；32 操作者小时级轨迹中位数稳定在约 **7–8 dB** 带，无持续下滑。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

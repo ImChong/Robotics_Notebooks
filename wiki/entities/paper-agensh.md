@@ -7,7 +7,7 @@ tags:
   - agent-harness
   - microsoft
 status: complete
-updated: 2026-10-22
+updated: 2026-12-10
 project_id: agensh
 arxiv: "2609.26781"
 project: https://agens-harness.github.io/project/
@@ -18,6 +18,7 @@ related:
 sources:
   - ../../sources/papers/agensh_arxiv_2609_26781.md
 summary: "Agensh（2026，Microsoft Research）：无中心 orchestrator 的多 agent harness，通过共享工作区、消息与共享上下文协调，最多 1,024 个 agent；pandoc 通过率 33.89% → 55.06%。"
+original: ../../sources/papers/agensh_arxiv_2609_26781.md
 ---
 
 # Agensh（多 agent 组织智能扩展）
@@ -86,6 +87,22 @@ flowchart TD
 - 去中心的协调可以不依赖中心 orchestrator 而随规模提升结果。
 - 共享工作区与共享上下文是协调的关键组件（据摘要的组件划分）。
 - 证据来自两个编程任务，尚未在机器人任务上验证。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant D as agensh/ Team Driver
+    participant B as board-service/ + Gitea/Mattermost
+    participant R as mini-router/
+    participant A as agent/ (Copilot/Pi/Codex/Claude ACP Workers)
+    D->>B: 启动容器化协作服务并拉取任务看板与团队成员角色定义
+    B->>R: 分发对话消息与代码库事件路由请求
+    R->>A: 按能力与权限唤醒 ACP Worker 智能体读写仓内分支并回传产物
+    A-->>B: 提交结果至 Gitea 仓并更新团队状态流
+```
+上述时序依据 `microsoft/Agensh` 仓库 `REPRODUCE.md` 与 `agensh/`、`board-service/`、`mini-router/`、`agent/` 服务模块。
 
 ## 工程实践
 

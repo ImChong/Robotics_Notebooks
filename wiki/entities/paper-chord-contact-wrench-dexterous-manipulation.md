@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, dexterous-manipulation, contact-rich, imitation-learning, reinforcement-learning, benchmark, bimanual, nvidia, isaac-lab, sim2real]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 project_id: chord-contact-wrench
 arxiv: "2607.00033"
 project: https://nvidia-isaac.github.io/video_to_data/chord/
@@ -11,8 +11,7 @@ code_scope: "robotic_grounding/（CHORD 接触力旋量空间 CWS 奖励与灵�
 project_distinction: "CHORD 技术报告与论文实体（arXiv:2607.00033）；聚焦 Video-to-Data 三阶段管线中的 Robotic Grounding（CWS 奖励灵巧手 RL），与同仓生成多视角 HOI 原始标注的数据集 FORM-HOI（dataset-form-hoi）职责独立。"
 venue: "2026 · NVIDIA（arXiv:2607.00033，cs.RO）"
 summary: "CHORD 以物体中心接触力旋量（CWS）空间奖励把人类双手演示迁移到灵巧手 RL 策略，在 4,739 项 benchmark 上训练、1,831 项评测达 82.12% 平均成功率，并扩展到 G1 全身与 Sharpa 真机。"
-original:
-  - ../../sources/papers/chord_nvidia_video_to_data_2026.md
+original: ../../sources/papers/chord_nvidia_video_to_data_2026.md
 related:
   - ./paper-dexmachina.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
@@ -106,6 +105,20 @@ flowchart TB
 
 - 汇集 ARCTIC、TACO、HOT3D、OakInk2、DexYCB、GRAB、H2O 七个动捕数据集，经 IK 重定向到 Sharpa-Wave 手，筛选后得 4,739 个可仿真任务，另加自研视频重建；HOT3D 约 294 段长录像切成约 4,045 个原子片段（附录 D）。
 - 与 DexMachina、ManipTrans、SPIDER 的任务库比，作者称时长更长、接触事件更密（Fig.3，Ferrari-Canny epsilon 也给出分布）。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant R as reconstruction/ (多目真机视频重建)
+    participant G as robotic_grounding/flash_chord/
+    participant V as Viser 3D/物理可视化 (port 8080)
+    R->>G: 输出物体与手指精确几何运动学轨线作为伪真值数据
+    G->>G: 加载 Sharpa / G1 配置并反演接触与力矩一致性策略
+    G-->>V: 通过 Viser port 8080 实时交互检查三维接触力矩与手物姿态
+```
+上述时序依据 `nvidia-isaac/video_to_data` 官方仓库 `reconstruction/` 与 `robotic_grounding/flash_chord/` 运行说明。
 
 ## 工程实践
 

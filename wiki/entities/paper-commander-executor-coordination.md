@@ -3,7 +3,7 @@ type: entity
 project_id: commander-executor-coordination
 tags: [paper, manipulation, multi-agent, humanoid, physics-based-animation, rl, tju]
 status: complete
-updated: 2026-10-19
+updated: 2026-12-10
 arxiv: "2610.14911"
 topic: [manipulation]
 related:
@@ -13,11 +13,16 @@ related:
 sources:
   - ../../sources/papers/commander_executor_coordination_arxiv_2610_14911.md
 summary: "天津大学的 Commander–Executor 多角色协作操作框架：LLM 语义规划与几何规划生成共享物体协调线索，PPO 策略经单角色预训练再迁移到多角色仿真操作；未验证真实机器人部署。"
+original: ../../sources/papers/commander_executor_coordination_arxiv_2610_14911.md
 ---
 
 # Commander–Executor：多角色协作操作的规划与策略迁移
 
 **一句话定义：** 该方法把长程协作操作拆成「Commander 规划共享物体轨迹与角色线索」和「Executor 用共享物理策略完成仿真人形角色交互」两层。
+
+## 一句话定义
+
+**Commander–Executor：多角色协作操作的规划与策略迁移**：天津大学的 Commander–Executor 多角色协作操作框架：LLM 语义规划与几何规划生成共享物体协调线索，PPO 策略经单角色预训练再迁移到多角色仿真操作；未验证真实机器人部署。
 
 ## 英文缩写速查
 
@@ -60,6 +65,10 @@ flowchart LR
   solo --> coop["多角色协作微调"]
   coop --> result["仿真搬运 / 交接"]
 ```
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

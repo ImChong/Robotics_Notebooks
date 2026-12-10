@@ -1,4 +1,7 @@
 # ViTacWorld: Scaling Visuo-Tactile World Models for Contact-Rich Robot Manipulation
+- **核对范围：** 已通读 arXiv:2607.22530 对应 PDF 全文（pdftotext 提取与正文核对）。
+- **通读：** 已完成
+
 
 > 来源归档（ingest）
 

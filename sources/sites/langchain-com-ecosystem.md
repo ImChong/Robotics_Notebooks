@@ -1,5 +1,8 @@
 # LangChain 公司产品页（langchain.com 生态）
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://github.com/langchain-ai，HTTP 200 可读文本 6106 字符）。
+- **通读：** 已完成
+
 > 来源归档（项目页核查，2026-09-29）
 
 - **类型：** site

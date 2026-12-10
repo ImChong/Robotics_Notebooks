@@ -2,7 +2,7 @@
 type: entity
 tags: [entity, hardware, edge-ai, nvidia, jetson, orin, onboard-compute, robotics]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 related:
   - ./nvidia-jetson.md
   - ./jetson-ai-lab.md
@@ -21,6 +21,7 @@ sources:
   - ../../sources/sites/nvidia-jetson-orin-nx.md
   - ../../sources/courses/quadruped_vln_embodied_workshop_2day.md
 summary: "NVIDIA Jetson Orin NX：机器人常用机载边缘 AI 模组，承担四足感知/轻量 VLM/导航推理；与桌面 RTX 工作站形成机载–离板分工。"
+original: ../../sources/sites/nvidia-jetson-embedded-systems.md
 ---
 
 # NVIDIA Jetson Orin NX
@@ -67,6 +68,14 @@ flowchart TB
   NAV --> QUAD["四足底层控制"]
   ORIN <-.-> WS["RTX 工作站<br/>训练 / 重 VLM"]
 ```
+
+## 核心机制
+
+NVIDIA Jetson Orin NX：机器人常用机载边缘 AI 模组，承担四足感知/轻量 VLM/导航推理；与桌面 RTX 工作站形成机载–离板分工。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

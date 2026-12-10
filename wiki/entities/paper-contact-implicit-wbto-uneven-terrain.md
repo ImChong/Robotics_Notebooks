@@ -11,7 +11,7 @@ tags:
   - university-of-manchester
   - university-of-pisa
 status: complete
-updated: 2026-11-09
+updated: 2026-12-10
 arxiv: "2611.05585"
 doi: "10.1109/LRA.2025.3614066"
 venue: "IEEE Robotics and Automation Letters (vol. 10, no. 11, 2025)"
@@ -29,8 +29,7 @@ related:
   - ../tasks/locomotion.md
 sources:
   - ../../sources/papers/contact-implicit-wbto-uneven-terrain_arxiv_2611_05585.md
-original:
-  - ../../sources/papers/contact-implicit-wbto-uneven-terrain_arxiv_2611_05585.md
+original: ../../sources/papers/contact-implicit-wbto-uneven-terrain_arxiv_2611_05585.md
 summary: "接触隐式全身轨迹优化（arXiv:2611.05585，RA-L 2025 作者修订版）：用 exp(-g^s)·平面 的光滑曲面表示台阶 / 坡道，配合广义接触约束与质心动力学质量缩放，由 IPOPT 离线同时求出动作、接触位置与时序；ErgoCub 真机仅验证低动态开环动作。"
 ---
 
@@ -104,6 +103,10 @@ flowchart TD
 ### 4. 初值（第 III-F 节）
 
 非凸 NLP 对初值敏感。初值取起止两个静力平衡构型的插值（线性 + 四元数 slerp），行走时双脚接触力交替置零，跳跃时腾空相置零；论文称把初始接触力置零可得到真实感跳跃，起跳与着地阶段的初始接触力取静平衡值的 2 到 15 倍（第 IV-A 节）。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践与实验结果
 

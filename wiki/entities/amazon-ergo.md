@@ -5,8 +5,7 @@ updated: 2026-12-02
 project_id: amazon-ergo
 project: https://www.aboutamazon.com/amazon-ergo
 tags: [llm, moe, coding-agent, open-weights, amazon, inference]
-original:
-  - ../../sources/models/amazon-ergo.md
+original: ../../sources/models/amazon-ergo.md
 sources:
   - ../../sources/models/amazon-ergo.md
 related:
@@ -53,6 +52,10 @@ flowchart LR
 ## 实验与评测
 
 Amazon 模型卡报告 DeepSWE **74.2% pass@1**、FrontierSWE v2 **31.5 分**、Terminal-Bench 4.0 **46.2% pass@1**。同表的 Kimi K3.1 Pro 在 DeepSWE 和 Terminal-Bench 4.0 更高。FMR-Bench AI SWE 的 **65.4% pass@1** 是内部评测，不与公开榜单混算。不同基准的指标不同；分数不代表对本仓库或真机系统的表现。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

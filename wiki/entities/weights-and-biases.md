@@ -14,6 +14,7 @@ related:
 sources:
   - ../../sources/sites/weights-and-biases.md
 summary: "Weights & Biases（W&B）是云端优先的 AI 实验追踪与制品协作平台：run 配置/标量/媒体日志、Artifacts 版本化、团队 Reports 与 sweep；机器人 RL 仓库常通过 wandb SDK 或 Lightning/HF 集成做跨机对比与 checkpoint 共享。"
+original: ../../sources/sites/weights-and-biases.md
 ---
 
 # Weights & Biases（W&B）
@@ -94,6 +95,11 @@ flowchart LR
   ART --> EVAL
 ```
 
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
 ## 常见误区或局限
 
 - **不是真机调试 GUI**：W&B 记录的是 **训练/离线评估** 指标；真机 obs/action 时序对比仍用 [PlotJuggler](./plotjuggler.md) 或 rerun（见 [调试 Playbook](../queries/robot-policy-debug-playbook.md)）。
@@ -115,6 +121,10 @@ flowchart LR
 - [W&B 官方产品站](https://wandb.ai/site/)
 - [W&B PyTorch 快速入门](https://docs.wandb.ai/quickstart)
 - [Holosoma README — Wandb 视频与 checkpoint](https://github.com/amazon-science/holosoma)
+
+## 核心机制
+
+Weights & Biases（W&B）是云端优先的 AI 实验追踪与制品协作平台：run 配置/标量/媒体日志、Artifacts 版本化、团队 Reports 与 sweep；机器人 RL 仓库常通过 wandb SDK 或 Lightning/HF 集成做跨机对比与 checkpoint 共享。
 
 ## 关联页面
 

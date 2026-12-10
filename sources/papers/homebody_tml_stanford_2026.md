@@ -1,4 +1,7 @@
 # HomeBody: A Humanoid That Explores, Remembers, and Acts on Its Own（TML Stanford，2026）
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://tml.stanford.edu/homebody/，13608 字符）。
+- **通读：** 已完成
+
 
 > 来源归档（ingest）
 

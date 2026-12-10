@@ -1,9 +1,8 @@
 ---
-
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, nvidia]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 venue: "2024 · SIGGRAPH"
 code: https://github.com/NVlabs/CALM
 summary: "可指挥 latent skill；BFM 前史：技能空间先于大基座。"
@@ -16,6 +15,7 @@ sources:
   - ../../sources/papers/bfm_awesome_calm_siggraph_2024.md
   - ../../sources/papers/bfm_awesome_41_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
+original: ../../sources/papers/bfm_awesome_calm_siggraph_2024.md
 ---
 
 # CALM
@@ -81,7 +81,12 @@ flowchart LR
 - 局限与同族一致：条件化跟踪不等于 unlimited skills，仍受数据分布、接触建模与实机 Sim2Real 约束。
 - 本页为清单索引策展编译，机制细节与实验以 SIGGRAPH 原文 PDF 及 `NVlabs/CALM` 为准。
 
-## 常见误区
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 1. Goal-conditioned 跟踪不等于 unlimited skills：仍受数据分布、接触建模与实机 Sim2Real 约束。
 
@@ -90,7 +95,23 @@ flowchart LR
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 与其他页面的关系
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as calm/run.py
+    participant R as rl_games.torch_runner.Runner
+    participant A as calm/learning/calm_agent.py
+    participant H as hrl_conditioned_agent.py
+    U->>R: 解析任务/网络 YAML 启动 rl_games Runner
+    R->>A: 第一阶段从动作编码器与 AMP 判别器学习连续潜空间低层技能
+    A->>H: 冻结低层技能策略并接入条件化高层控制器完成下游任务
+    H-->>U: 输出测试滚动轨迹与成功率日志
+```
+上述时序依据 `NVlabs/CALM` 仓库 `calm/run.py`、`calm/learning/calm_agent.py` 与 `hrl_conditioned_agent.py`。
+
+## 关联页面
 
 - 技术地图：[bfm-41-papers-technology-map.md](../overview/bfm-41-papers-technology-map.md)
 - BFM 概念：[behavior-foundation-model.md](../concepts/behavior-foundation-model.md)

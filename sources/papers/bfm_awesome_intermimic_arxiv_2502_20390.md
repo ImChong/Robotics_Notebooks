@@ -1,5 +1,8 @@
 # InterMimic: Towards Universal Whole-Body Control for Physics-Based Human-Object Interactions
 
+- **核对范围：** 已通读 arXiv:2502.20390 PDF 全文（pdftotext 提取与正文核对）及仓库入口（如有）。
+- **通读：** 已完成
+
 > 来源归档（ingest · awesome-bfm-papers 第 15/41）
 
 - **标题：** InterMimic: Towards Universal Whole-Body Control for Physics-Based Human-Object Interactions

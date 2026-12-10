@@ -1,10 +1,9 @@
 ---
-
 type: entity
 tags: [quadruped, anymal, reinforcement-learning, isaac-gym, legged-gym, sim2real, eth]
 status: complete
 summary: "ANYmal：单机 GPU 上千并行环境与课程式地形，在分钟级训练出行走策略；开源 legged_gym，成为 RL+PD 配置与消融的教科书入口。"
-updated: 2026-11-18
+updated: 2026-12-10
 arxiv: "2109.11978"
 related:
   - ../entities/legged-gym.md
@@ -16,11 +15,16 @@ sources:
   - ../../sources/papers/freedof_sim2real_44_catalog.md
   - ../../sources/papers/rl_pd_action_interface_locomotion.md
   - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
+original: ../../sources/papers/rl_pd_action_interface_locomotion.md
 ---
 
 # Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning
 
 **一句话定义**：用 **Isaac Gym 大规模并行** 与 **游戏式课程地形**，在 **数分钟（平地）/ 约二十分钟（粗糙地形）** 内为 ANYmal 训出可迁移策略，并开源 **legged_gym** 作为可复现工程栈。
+
+## 一句话定义
+
+**Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning**：ANYmal：单机 GPU 上千并行环境与课程式地形，在分钟级训练出行走策略；开源 legged_gym，成为 RL+PD 配置与消融的教科书入口。
 
 ## 英文缩写速查
 
@@ -68,6 +72,10 @@ flowchart TB
 
 - 量化指标、消融与 sim2real / 实机结果见 **原文 PDF** 与 [参考来源](#参考来源)；本页正文侧重方法结构与知识库交叉引用。
 
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+
 ## 结论
 
 **这篇的真正遗产不是「分钟级学会走路」这个数字，而是把并行度 × 课程 × 网络结构对样本效率的影响拆开给读者看，并以 legged_gym 固化成可复现工程栈——后续大量足式 RL 工作的共同起点。**
@@ -84,6 +92,16 @@ flowchart TB
 
 - [RL+PD 动作接口与增益设计论文索引](../../sources/papers/rl_pd_action_interface_locomotion.md)
 - Rudin et al., *Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning*, [arXiv:2109.11978](https://arxiv.org/abs/2109.11978)
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
 ## 关联页面
 

@@ -1,5 +1,9 @@
 # ST-HOI: A Spatial-Temporal Baseline for Human-Object Interaction Detection in Videos
 
+- **arXiv 预印本：** <https://arxiv.org/abs/2105.11731>
+- **核对范围：** 已通读 ST-HOI 对应 arXiv:2105.11731 PDF 全文（pdftotext 提取）与核心方法设计。
+- **通读：** 已完成
+
 > 来源归档（Awesome-Affordance-Learning 策展索引级）
 
 - **列表：** [Awesome-Affordance-Learning](https://github.com/hq-King/Awesome-Affordance-Learning)

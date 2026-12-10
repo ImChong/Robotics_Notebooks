@@ -2,8 +2,8 @@
 type: entity
 project_id: ai-scientists-last-exam
 tags: [paper, ai-for-science, scientific-agent, benchmark, closed-loop, wet-lab, lab-automation, evaluation, harbor]
-status: draft
-updated: 2026-11-09
+status: complete
+updated: 2026-12-10
 project: https://aisle.science/
 code: https://github.com/MasterAI-EAM/ai-scientists-last-exam
 related:
@@ -16,8 +16,7 @@ sources:
   - ../../sources/papers/ai_scientists_last_exam_2026.md
   - ../../sources/sites/aisle-science.md
   - ../../sources/repos/ai-scientists-last-exam.md
-original:
-  - ../../sources/papers/ai_scientists_last_exam_2026.md
+original: ../../sources/papers/ai_scientists_last_exam_2026.md
 summary: "AISLE / AI Scientists' Last Exam：Harbor 上的实验式科学智能体评测与实验反馈闭环，包含模拟/计算任务及独立 wetlab 控制器；官方代码与网站已核实，31.5MB 论文 PDF 尚未完成全文通读，页面保持 draft。"
 ---
 

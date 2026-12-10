@@ -16,6 +16,7 @@ related:
 sources:
   - ../../sources/courses/shenlan_humanoid_system_theory_practice.md
 summary: "大模型赋能人形的实现方法总览：语音 agent、VLA 操作、VLN 导航与 NaVid 视频导航等路径；课程 8.1 选型地图，对接 8.2–8.4 实践。"
+original: ../../sources/courses/shenlan_humanoid_system_theory_practice.md
 ---
 
 # 大模型赋能人形机器人

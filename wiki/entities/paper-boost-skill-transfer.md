@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, skill-transfer, vq-vae, imitation-learning, libero, snu, georgia-tech]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2608.10600"
 related:
   - ../methods/imitation-learning.md
@@ -15,6 +15,7 @@ sources:
   - ../../sources/sites/boost-robots.md
   - ../../sources/blogs/wechat_embodied_station_contact_predict_adapt_10_papers_2026-08-18.md
 summary: "BooST（RA-L 2026，SNU/Georgia Tech）：跨模态 VQ-VAE 统一语义意图与运动动态，再蒸馏约 60 Hz 策略。LIBERO-90 10 demo 0.70。项目页已发，训练仓未开。"
+original: ../../sources/papers/boost_skill_transfer_arxiv_2608_10600.md
 ---
 
 # BooST：技能要同时记住「做什么」和「怎么动」
@@ -66,6 +67,10 @@ flowchart LR
   lib["LIBERO / UR3"]
   droid --> vq --> dist --> lib
 ```
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

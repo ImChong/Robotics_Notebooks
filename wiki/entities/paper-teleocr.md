@@ -8,7 +8,7 @@ tags:
   - teleai
   - china-telecom-ai
 status: complete
-updated: 2026-09-30
+updated: 2026-12-10
 arxiv: "2608.12898"
 related:
   - ../methods/auto-labeling-pipelines.md
@@ -19,6 +19,7 @@ sources:
   - ../../sources/repos/teleocr.md
   - ../../sources/sites/teleai-docparse.md
 summary: "TeleOCR（arXiv:2608.12898，TeleAI）：~1.2B 文档专用 VLM，统一数字与拍摄畸变文档解析；OmniDocBench v1.6 Overall 96.87；GitHub + HF 已开源，TeleAI 提供在线 demo。"
+original: ../../sources/papers/teleocr_arxiv_2608_12898.md
 ---
 
 # TeleOCR（arXiv:2608.12898）

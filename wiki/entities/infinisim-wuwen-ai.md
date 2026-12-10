@@ -6,9 +6,7 @@ updated: 2026-12-08
 project_id: infinisim-wuwen-ai
 project: https://www.wuwen-ai.com/wuyin-platform/evaluation-standards/
 summary: "无问智科 InfiniSim 将任务提示和机器人型号转成仿真资产、场景及评测协议，并按成功、进度、效率、平滑、安全、泛化和人工干预拆开记录具身策略表现。"
-original:
-  - ../../sources/blogs/embodied_intelligence_heart_astra_infinisim_2026_12_08.md
-  - ../../sources/sites/wuwen_ai_simulation_evaluation.md
+original: ../../sources/blogs/embodied_intelligence_heart_astra_infinisim_2026_12_08.md
 sources:
   - ../../sources/blogs/embodied_intelligence_heart_astra_infinisim_2026_12_08.md
   - ../../sources/sites/wuwen_ai_simulation_evaluation.md
@@ -57,6 +55,10 @@ flowchart LR
 - **准备成本：** 报道给出的某次同规模准备对照是人工 591 分钟对系统 30 分钟，按原数值约 **19.7 倍**，度量的是协议准备而非仿真或机器人执行速度。资产生成、后续修整与整套场景组装也是不同耗时口径。
 - **桌面与扩展场景：** 桌面案例中 Astra+EEF 的 SR 最高，Astra+OpenPI 的综合分最高；扩展到两个厨房、两个工业任务后，报道的 Astra 变体成功率范围从约 83%–97% 降至 40%–52%，SR 榜首换为 Astra+Demo。该比较是 **Franka 仿真任务**，不是上产线后的实测。
 - **值守成本：** Astra+EEF 的 MTBI 从 1127.27 仿真秒降至 92.05，ATI 从 29 降至 0.829。ATI 小于 1 表示按该组汇总口径，干预事件数多于自主任务数，不表示每一个回合都发生了干预。没有干预时应同时公布任务数及暴露时间，不把除零写成常规分数。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

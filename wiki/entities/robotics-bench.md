@@ -11,6 +11,7 @@ related:
 sources:
   - ../../sources/sites/robotics-bench.md
 summary: "Robotics Bench 是以 Colorfigures 制作的浏览器交互式硬件教学演示，用逐步操作的等距插画展示 Arduino、Raspberry Pi 与常见电子模块；目前未确认其是否运行真实电路仿真。"
+original: ../../sources/sites/robotics-bench.md
 ---
 
 # Robotics Bench（交互式机器人硬件学习演示）

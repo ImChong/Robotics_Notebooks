@@ -1,4 +1,7 @@
 # Action-Conditioned Latent Foresight 项目页
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://ju6276.github.io/Action-Grounded-Foresight/，13899 字符）。
+- **通读：** 已完成
+
 
 > 来源归档（site）
 

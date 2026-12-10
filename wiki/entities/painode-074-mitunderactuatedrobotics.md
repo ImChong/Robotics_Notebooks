@@ -23,11 +23,16 @@ sources:
   - ../../sources/courses/mit_underactuated_kalman_lqr.md
   - ../../sources/repos/pai_awesome_course_074_mit-underactuated-robotics.md
 summary: "MIT Underactuated Robotics（Russ Tedrake）公开在线教材：欠驱动模型系统 → 非线性规划/控制 → 估计与学习；Drake 代码贯穿，与 CMU 16-745 互补。"
+original: ../../sources/courses/mit_underactuated_robotics.md
 ---
 
 # MIT Underactuated Robotics 学习策展
 
 **一句话：** [Russ Tedrake](https://groups.csail.mit.edu/locomotion/russt.html) 的 [Underactuated Robotics](https://underactuated.mit.edu/index.html) 是 MIT 公开 **在线教材 + 录像 + Drake 示例** 的一体课：从单摆、Cart-Pole、Acrobot 到步行/跑步简化模型、ZMP/WBC、TrajOpt/MPC、Lyapunov/SOS、接触混杂系统，再到系统辨识、KF、策略梯度与 **Behavior Cloning / Diffusion Policy**；Preface 强调 **计算优化 + 结构动力学** 与学习并重，且 **HTML 版为权威主版本**。
+
+## 一句话定义
+
+**MIT Underactuated Robotics 学习策展**：MIT Underactuated Robotics（Russ Tedrake）公开在线教材：欠驱动模型系统 → 非线性规划/控制 → 估计与学习；Drake 代码贯穿，与 CMU 16-745 互补。
 
 ## 英文缩写速查
 
@@ -120,6 +125,10 @@ flowchart LR
 - **作业非全公开**：勿假设全部 MIT 内部作业可复现。
 - **域名混用**：历史链接常见 `underactuated.csail.mit.edu`；2024 起官方域名为 [`underactuated.mit.edu`](https://underactuated.mit.edu/index.html)。
 - **勿与 CMU Optimal Control 2025 playlist 混淆**：后者属 **CMU 16-745 / Manchester**（见 [`cmu-optimal-control-curriculum.md`](./cmu-optimal-control-curriculum.md)）。
+
+## 核心机制
+
+MIT Underactuated Robotics（Russ Tedrake）公开在线教材：欠驱动模型系统 → 非线性规划/控制 → 估计与学习；Drake 代码贯穿，与 CMU 16-745 互补。
 
 ## 源码运行时序图
 

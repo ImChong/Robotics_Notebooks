@@ -6,8 +6,7 @@ tags: [article, commentary, robotics, imitation-learning, reinforcement-learning
 status: complete
 updated: 2026-11-30
 summary: "Kyle Vedder 从语言模型训练类比出发，主张用大规模模仿预训练加传统物理仿真中的强化学习后训练；这是研究路线判断，不是三种路线已被同条件实验排出优劣。"
-original:
-  - ../../sources/blogs/vedder_end_of_robot_learning.md
+original: ../../sources/blogs/vedder_end_of_robot_learning.md
 sources:
   - ../../sources/blogs/vedder_end_of_robot_learning.md
 related:
@@ -66,6 +65,10 @@ flowchart TD
 | 真机 | 观测真实接触、时延和失败 | 稀缺数据、复位、磨损与安全约束；不能只算策略运行分钟 |
 | 学习型仿真 | 易从数据生成多样视觉和交互 | 必须检查动作反事实、接触先后和物体状态一致性；视觉真实并不证明动力学正确 |
 | 传统物理仿真 | 可显式干预、并行滚动和复位 | 精细接触和域差并未自动解决；把资产、系统辨识、回放差异和维护成本计入 |
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

@@ -1,4 +1,7 @@
 # sirui-xu.github.io/InterPrior（InterPrior 项目页）
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://sirui-xu.github.io/InterPrior/，4508 字符）。
+- **通读：** 已完成
+
 
 > 来源归档（ingest）
 

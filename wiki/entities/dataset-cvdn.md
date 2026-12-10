@@ -5,7 +5,7 @@ tags:
   - navigation
   - dialog
   - vln
-status: draft
+status: complete
 updated: 2026-10-20
 summary: "家庭场景中人与人对话导航数据：2,050 段对话，7,000 余条穿插问答的导航轨迹。"
 related:
@@ -14,7 +14,9 @@ related:
   - ../entities/habitat-sim.md
   - ../entities/matterport3d-simulator.md
 sources:
+  - ../../sources/datasets/dataset-cvdn.md
   - ../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md
+original: ../../sources/datasets/dataset-cvdn.md
 ---
 
 # CVDN（Cooperative Vision-and-Dialog Navigation）
@@ -60,6 +62,10 @@ flowchart LR
   DS --> TASK["基于目标与对话历史的视觉语言导航 (VLN) 动作推断"]
 ```
 
+## 源码运行时序图
+
+**不适用**：本节点记录数据集本体规格、采集传感器配置、标注格式与使用许可，未伴随需独立编排的官方可运行策略/仿真源码实现（若含第三方引用工具链亦不冒充数据集本体源码）。
+
 ## 工程实践
 
 | 项 | 说明 |
@@ -82,6 +88,7 @@ flowchart LR
 
 ## 参考来源
 
+- [dataset-cvdn](../../sources/datasets/dataset-cvdn.md)
 - [2026-10-19 公众号综述：全球 85 个具身智能数据集全景](../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md)
 
 ## 推荐继续阅读

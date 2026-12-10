@@ -1,5 +1,8 @@
 # COWBOY（官方项目页）
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://cowboy-manip.com/，HTTP 200 可读文本 6018 字符）。
+- **通读：** 已完成
+
 > 来源归档（ingest）
 
 - **标题：** COWBOY: A Scalable Sim-to-Real Framework for Learning Contextual Whole-Body Manipulation

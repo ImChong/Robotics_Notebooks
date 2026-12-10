@@ -13,6 +13,7 @@ sources:
   - ../../sources/datasets/human-body-and-accessories.md
   - ../../sources/sites/ultralytics-human-body-and-accessories.md
 summary: "Ultralytics Platform 上的 19 类人体部件与服饰分割数据集；公开索引/截图显示 33,141 张图像、826,524 个标注，实际访问权限与数据许可需进一步核实。"
+original: ../../sources/datasets/human-body-and-accessories.md
 ---
 
 # Human Body And Accessories（人体部件与服饰分割数据集）
@@ -67,6 +68,14 @@ flowchart TB
 ```
 
 此类标签把“一个人”拆成细粒度区域。部署时输出的类别掩码仍需结合目标跟踪、相机标定和下游任务逻辑，不能直接视作机器人状态或人体姿态估计。
+
+## 核心机制
+
+Ultralytics Platform 上的 19 类人体部件与服饰分割数据集；公开索引/截图显示 33,141 张图像、826,524 个标注，实际访问权限与数据许可需进一步核实。
+
+## 源码运行时序图
+
+**不适用**：本节点记录数据集本体规格、采集传感器配置、标注格式与使用许可，未伴随需独立编排的官方可运行策略/仿真源码实现（若含第三方引用工具链亦不冒充数据集本体源码）。
 
 ## 工程实践
 

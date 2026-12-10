@@ -1,5 +1,8 @@
 # GaP（Graph-as-Policy）项目页归档
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://graph-robots.github.io/gap/，HTTP 200 可读文本 11369 字符）。
+- **通读：** 已完成
+
 > 来源：<https://graph-robots.github.io/gap/>（ingest 快照）
 
 - **标题：** GaP — Graph-as-Policy

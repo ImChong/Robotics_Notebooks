@@ -1,4 +1,7 @@
 # Hierarchical Intention-Aware Expressive Motion Generation for Humanoid Robots
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/progress.json，1371 字符）。
+- **通读：** 已完成
+
 
 > 来源归档（ingest · Robot Learning Paper Notebooks progress 待深读）
 
@@ -24,4 +27,3 @@
 ## 参考来源（原始）
 
 - [Robot Learning Paper Notebooks · progress.json](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/progress.json)
-

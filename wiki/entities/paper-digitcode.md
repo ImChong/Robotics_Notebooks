@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, hand-motion, tokenization, retargeting, dexterous-hand, symbolic]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2608.03127"
 related:
   - ../methods/uhas-unified-hand-action-space.md
@@ -15,6 +15,7 @@ sources:
   - ../../sources/sites/digitcode-demo.md
   - ../../sources/blogs/wechat_embodied_station_ego2robot_mango_grasp_2026-08-11.md
 summary: "DigitCode（arXiv:2608.03127，AAAI 2027）：在 HL 骨向网格上按骨/指/整手分层符号化；杠杆在解剖单元而非量化器。DigitCode-H 将误差 14.71°→3.26°；逐指 token 可无训练编辑、修手并编译到机器人。HandTok 待发布。"
+original: ../../sources/papers/digitcode_arxiv_2608_03127.md
 ---
 
 # DigitCode：按解剖单元做手部动作符号化
@@ -69,6 +70,10 @@ flowchart TB
   f --> edit
   f --> robot
 ```
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

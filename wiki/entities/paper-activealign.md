@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, fudan, vla, active-perception, manipulation, imitation-learning]
 status: complete
-updated: 2026-10-20
+updated: 2026-12-10
 project_id: activealign-observation-aligned-data-adaptation
 arxiv: "2610.23378"
 related:
@@ -14,11 +14,16 @@ related:
 sources:
   - ../../sources/papers/activealign_arxiv_2610_23378.md
 summary: "ActiveAlign 通过闭环对齐主动视角轨迹终点与既有示范，并用成功续接片段微调 VLA；在 40 个 LIBERO 任务上 π₀/π₀.₅ 成功率分别为 70.7%/72.7%，实物遮挡测试由 35/90 提升到 83/90。"
+original: ../../sources/papers/activealign_arxiv_2610_23378.md
 ---
 
 # ActiveAlign：主动感知后的 VLA 观测对齐
 
 **一句话定义：** ActiveAlign 在 VLA 前增加主动相机视角选择，并用从该视角终点成功续接到的示范数据微调 VLA，使策略适应相机动作改变后的首帧观测与机器人状态。
+
+## 一句话定义
+
+**ActiveAlign：主动感知后的 VLA 观测对齐**：ActiveAlign 通过闭环对齐主动视角轨迹终点与既有示范，并用成功续接片段微调 VLA；在 40 个 LIBERO 任务上 π₀/π₀.₅ 成功率分别为 70.7%/72.7%，实物遮挡测试由 35/90 提升到 83/90。
 
 ## 英文缩写速查
 
@@ -54,6 +59,10 @@ flowchart LR
 ```
 
 训练中的关键不是缩短动作前缀，而是让操作策略训练时见到由视角选择实际产生的观测和机器人状态。论文通过匹配状态与匹配数据量对照检验这一区分。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

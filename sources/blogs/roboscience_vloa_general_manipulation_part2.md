@@ -1,4 +1,7 @@
 # General Manipulation Model — Introducing the VLOA Large Model (Part 2)
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://en.roboscience.co/jishu_detail/20.html，16303 字符）。
+- **通读：** 已完成
+
 
 > 来源归档（blog / RoboScience 官方英文站）
 

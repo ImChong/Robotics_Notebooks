@@ -1,5 +1,8 @@
 # Dyna-2: A 1-Million-Hour Scaling Law for World-Action Models
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://www.dyna.co/dyna-2，HTTP 200 可读文本 118814 字符）。
+- **通读：** 已完成
+
 > 来源归档（Dyna Robotics 官方技术报告）
 
 - **原文：** <https://www.dyna.co/dyna-2>

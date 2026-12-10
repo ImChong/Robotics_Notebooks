@@ -2,7 +2,7 @@
 type: entity
 tags: [humanoid, reinforcement-learning, motion-imitation, sim2real, character-animation, sfu, nvidia, berkeley]
 status: complete
-updated: 2026-09-28
+updated: 2026-12-10
 related:
   - ../overview/jason-peng-flexible-motion-skill-learning.md
   - ./paper-deeprl-locomotion-action-space-sca2017.md
@@ -21,6 +21,7 @@ sources:
   - ../../sources/papers/deeprl_locomotion_action_space_sca2017.md
   - ../../sources/blogs/wechat_human_five_jason_peng_flexible_motion_skills.md
 summary: "彭学斌（Xue Bin Peng）为 SFU 助理教授兼 NVIDIA 研究科学家，博士师从 Levine / Abbeel；以 DeepMimic、AMP、ASE、动力学随机化 Sim2Real 等工作定义了物理角色与腿式机器人 RL 运动控制的一条主干研究线，并通过 MimicKit 统一开源实现。"
+original: ../../sources/papers/deeprl_locomotion_action_space_sca2017.md
 ---
 
 # Xue Bin Peng（彭学斌）
@@ -63,10 +64,19 @@ flowchart LR
     Sim2Real --> Code["开源收敛与扩展 (MimicKit / ProtoMotions / PARC 合成运动迭代)"]
 ```
 
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
 ## 常见误区或局限
 
 - **主页年份表 ≠ 引用格式**：会议全名、页码与 arXiv 版本应以 **最终 PDF** 或 DBLP 为准。
 - **角色 vs 机器人**：部分论文以 **物理角色** 为实验体，结论迁移到硬件人形时需结合接触模型、执行器与观测差异单独评估。
+
+## 核心机制
+
+彭学斌（Xue Bin Peng）为 SFU 助理教授兼 NVIDIA 研究科学家，博士师从 Levine / Abbeel；以 DeepMimic、AMP、ASE、动力学随机化 Sim2Real 等工作定义了物理角色与腿式机器人 RL 运动控制的一条主干研究线，并通过 MimicKit 统一开源实现。
 
 ## 关联页面
 

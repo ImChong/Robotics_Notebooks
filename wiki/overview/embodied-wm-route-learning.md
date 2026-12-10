@@ -15,6 +15,10 @@ sources:
 
 > **分类页**：对应 [六路线综述](https://mp.weixin.qq.com/s/mmIJRp9g6NqblMCjd9D5GQ) 的 **学习主导型** 段；总地图见 [embodied-wm-six-routes-technology-map](./embodied-wm-six-routes-technology-map.md)。
 
+## 一句话定义
+
+**具身世界模型六路线 · 学习主导型**：具身世界模型六路线 · 学习主导型 — 训练时在想象经验中优化另一套策略。
+
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
@@ -57,6 +61,25 @@ flowchart TD
     PolicyRef --> P1["RISE (VLA 想象自改进) · World4RL (扩散操作后训练) · Robotic World Model (腿足/人形)"]
 ```
 
+## 为什么重要
+
+- 为具身世界模型六路线 · 学习主导型研究与工程实践提供明确的方法基线、系统边界与可复现参考。
+- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
+
+## 核心机制
+
+具身世界模型六路线 · 学习主导型 — 训练时在想象经验中优化另一套策略。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
+
 ## 关联页面
 
 - [六路线技术地图](./embodied-wm-six-routes-technology-map.md)
@@ -65,3 +88,8 @@ flowchart TD
 ## 参考来源
 
 - [wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md](../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md)
+
+## 推荐继续阅读
+
+- [embodied-wm-six-routes-technology-map](./embodied-wm-six-routes-technology-map.md)
+- [generative-world-models](../methods/generative-world-models.md)

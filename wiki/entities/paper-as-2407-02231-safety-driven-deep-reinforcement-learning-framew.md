@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2407.02231"
 venue: "IEEE/IFAC International Conference on Control, Decision, and Information Technol"
 summary: "LongchaoDa AwesomeSim2Real 收录；分组 Action / Action Space Scale。 本页是清单索引，细节以原文为准。"
@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_2407_02231_safety-driven-deep-reinforcement-learnin.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+original: ../../sources/papers/lc_awesome_sim2real_2407_02231_safety-driven-deep-reinforcement-learnin.md
 ---
 
 # Safety-Driven Deep Reinforcement Learning Framework for Cobots
@@ -95,10 +96,29 @@ LongchaoDa AwesomeSim2Real 收录；分组 Action / Action Space Scale。 本页
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的分组标签当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant G as ur_gazebo / ur_openai_gym
+    participant D as safety_standard_drl/ (TQC 算法)
+    participant C as ur_control / trac_ik
+    G->>D: 提供 Reach/Grasp/Pick&Place 带人机及障碍碰撞探测的状态观测
+    D->>C: 结合安全惩罚阈值更新截断分位数 Critic (TQC) 安全策略
+    C-->>G: 通过逆解与底层控制实现从 Gazebo 仿真向真实 UR 机械臂的零样本迁移
+```
+上述时序依据 `ammar-n-abbas/sim2real-ur-gym-gazebo` 仓库 `safety_standard_drl/`、`ur_openai_gym/`、`ur_gazebo/` 与 `ur_control/`。
 
 ## 关联页面
 

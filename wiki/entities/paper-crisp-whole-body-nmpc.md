@@ -8,7 +8,7 @@ tags:
   - whole-body-control
   - bimanual
 status: complete
-updated: 2026-11-10
+updated: 2026-12-10
 arxiv: "2611.07268"
 related:
   - ../methods/nonlinear-model-predictive-control.md
@@ -28,8 +28,7 @@ related:
   - ../entities/paper-crisp.md
 sources:
   - ../../sources/papers/crisp-whole-body-nmpc_arxiv_2611_07268.md
-original:
-  - ../../sources/papers/crisp-whole-body-nmpc_arxiv_2611_07268.md
+original: ../../sources/papers/crisp-whole-body-nmpc_arxiv_2611_07268.md
 summary: "CRISP（arXiv:2611.07268，UTEP）：把人形拆成躯干 SRB 与浮动基座手臂，用完整约束连接，约束乘子即肩部与双手相互作用旋量，NMPC 联合优化旋量、手臂力矩与 GRF；G1 实机验证，但无基线对比与定量指标，下肢为准静态映射。"
 ---
 
@@ -111,6 +110,10 @@ flowchart TD
 论文在 I-A 把已有工作分为几类：依赖腕部力 / 力矩传感器或力估计器的方法、针对固定基座双臂的方法、处理环境接触或机体内置闭链的方法；作者称在**浮动基座全身优化**里联合求解双臂 + 物体诱导的内部相互作用旋量「相对较少被探索」。CRISP 的差异在于不靠力传感器，把旋量作为 [NMPC](../methods/nonlinear-model-predictive-control.md) 的决策变量直接求出。
 
 但论文**没有做任何基线实验对比**（见局限）；与 [MPC 与 WBC 集成](../concepts/mpc-wbc-integration.md) 中常见的「质心 MPC + 全身 QP」分层相比，CRISP 把手臂动力学放进 NMPC、下肢只做准静态映射，这一结构差异是读法上的区分，不是论文的实验结论。基于学习的路线可参考 [MPC 与 RL 对比](../comparisons/mpc-vs-rl.md)。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

@@ -1,5 +1,8 @@
 # Human Body And Accessories — Ultralytics Platform
 
+- **核对范围：** 受付费墙、登录/验证码拦截、访问失效或缺乏开放全文限制，暂未获取可核验的一手全文；仅保留既有元信息与公开摘要线索。
+- **通读：** 未完成
+
 > 来源归档（ingest 配套数据集）
 
 - **标题：** Human Body And Accessories

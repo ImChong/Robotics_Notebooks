@@ -19,8 +19,7 @@ related:
 sources:
   - ../../sources/blogs/flexion_reflect_v1_0.md
   - ../../sources/blogs/flexion_niantic_nvidia_sim2real_rgb_2026-07-20.md
-original:
-  - ../../sources/blogs/flexion_niantic_nvidia_sim2real_rgb_2026-07-20.md
+original: ../../sources/blogs/flexion_reflect_v1_0.md
 summary: "Flexion Reflect v1.0（2026-06）是人形长程自主智能平台：Reflect-VLM 任务级 tool 推理 + VLA/RL 运动层 + Reflex 全身控制 + FlexComm 运行时与 3DGS 全栈仿真；单条 NL 指令跨楼层取件—乘梯—开箱—上架全程无人工介入，16 步 mission 评测 SFT+RL 90% 完成率。"
 ---
 
@@ -142,6 +141,10 @@ flowchart TB
 ### 与 Niantic × NVIDIA RGB 导航管线（2026-07）
 
 [Flexion × Niantic Spatial × NVIDIA RGB Sim2Real 管线](./flexion-niantic-nvidia-rgb-sim2real-pipeline.md) 把 Reflect 栈中的 **3DGS 仿真理念** 落到可复制的 **部署现场数字孪生**：360° 扫描 → NuRec USDZ → Isaac Lab **纯 RGB 局部导航 RL** → **零样本真机**。联合文将 **全任务仿真评测**（导航 + 交互 + 规划 + 恢复）列为下一步，与 Reflect v1.0 长程自主方向直接衔接。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

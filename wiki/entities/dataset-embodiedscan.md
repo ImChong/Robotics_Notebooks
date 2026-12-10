@@ -5,7 +5,7 @@ tags:
   - 3d-perception
   - rgb-d
   - embodied
-status: draft
+status: complete
 updated: 2026-11-18
 summary: "第一视角多模态三维感知数据：5,000 余次扫描、100 万帧 RGB-D，标注 16 万个三维有向包围框。"
 related:
@@ -15,7 +15,9 @@ related:
   - ../entities/matterport3d-simulator.md
   - ../queries/robot-perception-stack-selection-loop.md
 sources:
+  - ../../sources/datasets/dataset-embodiedscan.md
   - ../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md
+original: ../../sources/datasets/dataset-embodiedscan.md
 ---
 
 # EmbodiedScan
@@ -60,6 +62,19 @@ flowchart LR
   REC --> BASE["Embodied Perceptron 基线与基础感知 / 语言引导三维感知基准"]
 ```
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as configs/{detection,grounding,occupancy}/
+    participant T as MMEngine/EmbodiedScan 训练测试流
+    participant D as demo/demo.py
+    C->>T: 加载多视角 RGB-D 与点云 9-DoF 检测 / 3D 视觉定位 / 占用网格配置
+    T->>D: 输出预测 3D 边界框或语义占用并调用 demo.py 执行点云场景可视化验证
+```
+上述时序依据 `OpenRobotLab/EmbodiedScan` 官方仓库 `configs/`、`demo/demo.py` 与 README。
+
 ## 工程实践
 
 | 项 | 说明 |
@@ -83,6 +98,7 @@ flowchart LR
 
 ## 参考来源
 
+- [dataset-embodiedscan](../../sources/datasets/dataset-embodiedscan.md)
 - [2026-10-19 公众号综述：全球 85 个具身智能数据集全景](../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md)
 
 ## 推荐继续阅读

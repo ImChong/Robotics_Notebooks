@@ -71,6 +71,20 @@ flowchart LR
 - **预测值准≠梯度准**：状态 MSE 小不保证对动作的导数准确，文中给出误差为 0 而梯度方向相反的反例，梯度错则 Actor 会朝错误方向优化。
 - 这也是 PPO 在大规模并行仿真（如 [Isaac Lab](../entities/isaac-lab.md)）里仍是主流的原因之一：它既不需要可微模型，也不需要准确的动力学预测。
 
+## 核心机制
+
+BPTT（通过时间反向传播）是把多个时间步的计算图展开后用链式法则回传梯度；在可微 Model-Based RL 中使未来奖励的梯度穿过动力学模型回到 Actor，但依赖模型梯度（而非仅预测值）准确。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
+
 ## 关联页面
 
 - 可微仿真路线：[Differentiable Simulation](./differentiable-simulation.md)；同类思路的人形案例（短时想象 rollout 上的解析梯度）：[SuperMimic](../entities/paper-supermimic.md)。
@@ -79,3 +93,8 @@ flowchart LR
 ## 参考来源
 
 - [senlanke 公众号复习文章归档](../../sources/blogs/wechat_senlanke_supermimic_model_based_bptt_review_2026-10-29.md)
+
+## 推荐继续阅读
+
+- [backpropagation](./backpropagation.md)
+- [differentiable-simulation](./differentiable-simulation.md)

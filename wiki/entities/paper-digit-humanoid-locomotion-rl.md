@@ -1,5 +1,4 @@
 ---
-
 type: entity
 tags: [humanoid, reinforcement-learning, sim2real, legged, digit, pd-control, berkeley]
 status: complete
@@ -17,9 +16,7 @@ sources:
   - ../../sources/papers/freedof_sim2real_44_catalog.md
   - ../../sources/papers/rl_pd_action_interface_locomotion.md
   - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
-original:
-  - ../../sources/papers/freedof_sim2real_44_catalog.md
-  - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
+original: ../../sources/papers/rl_pd_action_interface_locomotion.md
 ---
 
 # Real-World Humanoid Locomotion with Reinforcement Learning（Digit）
@@ -71,6 +68,10 @@ flowchart LR
   S --> M --> H
   H --> PD
 ```
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践（Kp / Kd 设置与部署流水线）
 

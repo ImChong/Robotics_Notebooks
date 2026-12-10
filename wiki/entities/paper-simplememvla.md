@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, manipulation, long-horizon, memory, flow-matching, tsinghua, modelbest, open-source]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-10
 arxiv: "2609.05533"
 venue: "arXiv 2026"
 related:
@@ -19,6 +19,7 @@ sources:
   - ../../sources/papers/simplememvla_arxiv_2609_05533.md
   - ../../sources/repos/openbmb_simplememvla.md
 summary: "SimpleMemVLA（arXiv:2609.05533，清华/面壁智能 OpenBMB）为无专用记忆模块的 VLA：历史以带时间戳原生视频进 Qwen3.5-4B，sub-task span 隐状态条件 DiT flow-matching 动作头；四套记忆基准 SOTA、LIBERO 97.5 无损；官方训练/评测/权重已开源。"
+original: ../../sources/papers/simplememvla_arxiv_2609_05533.md
 ---
 
 # SimpleMemVLA（Native-Video Memory for VLA）
@@ -193,7 +194,7 @@ sequenceDiagram
 - **sub-task 依赖数据标注：** LeRobot v3 需 `subtask` 列；新基准须自带 sub-task 监督或改 prompt 设计。
 - **真机仍难：** 同色盖/空垫等 **纯视觉不可分** 任务仿真近满分、真机仅中等成功率。
 
-## 与其他页面的关系
+## 关联页面
 
 - 方法谱系：[VLA](../methods/vla.md) — 长程记忆增强与 foundation policy 选型。
 - 稀疏记忆对照：[KEMO](./paper-kemo-event-driven-keyframe-memory-vla.md)、[EventVLA](./paper-eventvla-visual-evidence-memory.md) — 选帧/拼接 vs 全历史 native video。

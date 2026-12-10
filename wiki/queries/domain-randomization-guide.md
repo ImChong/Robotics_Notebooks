@@ -2,7 +2,7 @@
 type: query
 tags: [sim2real, domain-randomization, rl, locomotion, training, parameters]
 status: complete
-updated: 2026-09-28
+updated: 2026-12-10
 summary: "如何为 sim2real 任务设计 domain randomization 参数与分布范围：涵盖物理参数、延迟、感知噪声和几何随机化的完整指导手册。"
 sources:
   - ../../sources/papers/locomotion_rl.md
@@ -11,6 +11,7 @@ related:
   - ../concepts/domain-randomization.md
   - ../concepts/sim2real.md
   - ./sim2real-checklist.md
+original: ../../sources/papers/privileged_training.md
 ---
 
 # Query：sim2real Domain Randomization 参数设计指南
@@ -271,6 +272,10 @@ flowchart TD
     Prio --> Val["通过 SysID 核对真机参数落在 DR 分布内并在真机测试"]
 ```
 
+## 一句话定义
+
+**Query：sim2real Domain Randomization 参数设计指南**：如何为 sim2real 任务设计 domain randomization 参数与分布范围：涵盖物理参数、延迟、感知噪声和几何随机化的完整指导手册。
+
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
@@ -296,8 +301,32 @@ flowchart TD
 - Tobin et al., *Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World* (IROS 2017)
 - Kumar et al., *RMA: Rapid Motor Adaptation for Legged Robots* (RSS 2021) — DR 配合自适应模块的完整流程
 
+## 为什么重要
+
+- 为Query：sim2real Domain Randomization 参数设计指南研究与工程实践提供明确的方法基线、系统边界与可复现参考。
+- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
+
+## 核心机制
+
+如何为 sim2real 任务设计 domain randomization 参数与分布范围：涵盖物理参数、延迟、感知噪声和几何随机化的完整指导手册。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
+
 ## 关联页面
 
 - [Domain Randomization（概念）](../concepts/domain-randomization.md) — DR 核心概念与主要类型
 - [Sim2Real（概念）](../concepts/sim2real.md) — Sim2Real 全景：DR 在其中的位置
 - [Query：Sim2Real 工程 Checklist](./sim2real-checklist.md#快速部署检查) — 部署前的逐项验证流程（含快速部署检查）
+
+## 推荐继续阅读
+
+- [domain-randomization](../concepts/domain-randomization.md)
+- [sim2real](../concepts/sim2real.md)

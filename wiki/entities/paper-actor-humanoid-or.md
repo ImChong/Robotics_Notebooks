@@ -9,10 +9,9 @@ tags:
   - medical
   - mobile-manipulation
 status: complete
-updated: 2026-11-09
+updated: 2026-12-10
 arxiv: "2611.04255"
-original:
-  - ../../sources/papers/actor-humanoid-or_arxiv_2611_04255.md
+original: ../../sources/papers/actor-humanoid-or_arxiv_2611_04255.md
 related:
   - ./unitree-g1.md
   - ./humanoid-robot.md
@@ -129,6 +128,10 @@ flowchart LR
 | 失败处理 | 技能失败 / 场景变化回灌 LLM 重试或重规划 | 本页未核对 | 本页未核对 |
 
 作者在第 1、2 节的定位是：相关 LLM 规划工作通常只用机载感知并依赖探索，ActOR 把原本服务临床团队的环境感知基础设施变成机器人感知的一部分。论文的实验没有直接与这些工作比较，只与自身的 Robot-only、Open-loop 两个消融基线比较（4.1）。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

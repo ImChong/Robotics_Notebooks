@@ -1,5 +1,8 @@
 # Nova Desktop Humanoid 来源归档
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://www.novarobot.co.uk/，HTTP 200 可读文本 4188 字符）。
+- **通读：** 已完成
+
 > 来源归档（repo / site）
 
 - **标题：** Nova Desktop Humanoid

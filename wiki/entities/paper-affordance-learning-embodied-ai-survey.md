@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, survey, affordance-learning, embodied-ai, robot-learning, manipulation, perception, reasoning]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-10
 project_id: affordance-learning-embodied-ai-survey
 project: "https://jingliangli.com/affordance-survey/"
 venue: "Preprints.org preprint, v1 (2026-10-07)"
@@ -11,8 +11,7 @@ related:
   - ../tasks/manipulation.md
   - ../methods/vla.md
   - ../overview/affordance-awesome-technology-map.md
-original:
-  - ../../sources/papers/affordance_learning_embodied_ai_survey_preprints_2026100392.md
+original: ../../sources/papers/affordance_learning_embodied_ai_survey_preprints_2026100392.md
 sources:
   - ../../sources/papers/affordance_learning_embodied_ai_survey_preprints_2026100392.md
 summary: "综述以 affordance 感知、任务相关推理、引导动作三段组织具身交互文献，解释 affordance 如何从被动视觉区域预测发展为接地的规划与策略接口。"
@@ -96,6 +95,10 @@ flowchart LR
 | 项目主页 | [affordance-survey](https://jingliangli.com/affordance-survey/) |
 | 资源列表 | [Awesome-Affordance-Learning](https://github.com/hq-King/Awesome-Affordance-Learning)；站内逐篇节点见 [技术地图](../overview/affordance-awesome-technology-map.md) |
 | 新算法 / 新实验 | 本文为综述，不提出新的控制策略或统一性能基准 |
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, whole-body-control, contact-rich, shadowing, sim2real, unitree-g1, tsinghua, shanghai-pil]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2502.01465"
 venue: "CoRL 2025"
 summary: "Embrace Collisions（arXiv:2502.01465，CoRL 2025）：关键帧基座系运动命令 + Transformer 编码 + 多 critic advantage mixing，G1 零样本部署坐、爬、地面翻滚与起身等全身多接触 shadowing。"
@@ -20,6 +20,7 @@ sources:
   - ../../sources/papers/humanoid_amp_survey_19_embrace_collisions_humanoid_shadowing_for_deploy.md
   - ../../sources/papers/humanoid_amp_survey_19_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_amp_motion_prior_survey.md
+original: ../../sources/papers/embrace_collisions_arxiv_2502_01465.md
 ---
 
 # Embrace Collisions：可部署的接触无关人形 Shadowing
@@ -112,7 +113,12 @@ flowchart TB
 - 部署边界：仿真用简化凸碰撞体、不建模橡胶手，真机差异在讨论中单列；不依赖全局 MoCap，基座目标靠仿真录制轨迹 + IMU yaw 对齐。
 - 定位澄清：它是 AMP 专题 **#19 收束篇但本身无对抗判别器**；与 [CLOT #16](./paper-amp-survey-16-clot.md) 的 AMP + 全局闭环遥操作互补，与 [Deep Parkour](./paper-deep-whole-body-parkour.md) 组成地面多接触 × 障碍感知双翼。
 
-## 常见误区
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 1. **不是 AMP / 对抗先验：** 专题 #19 强调的是 **接触无关 shadowing 系统**；勿在文中强行写成判别器方法。
 2. **≠ 实时上层规划：** 高层命令可非实时生成/回放；低层 50 Hz 级跟踪执行。
@@ -124,6 +130,21 @@ flowchart TB
 - **Table I（同迭代/同奖励配置）：** Multi-critic + 精选动作：起身 **94.3%**、地面交互 **98.3%**、站立舞 **100%**；全 AMASS multi-critic 起身仅 **1.45%**。
 - **定性：** breaking 舞等膝/肘/髋/手触地；仿真刚体手 vs 真机橡胶手差异在讨论中说明。
 - **CoRL 2025 +** [embrace-collisions 项目页](https://project-instinct.github.io/embrace-collisions)。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant D as scripts/amass_filter.py + GMR_to_instinct.py
+    participant T as scripts/instinct_rl/train.py
+    participant P as scripts/multi_play.py --exportonnx
+    participant O as instinct_onboard/scripts/g1_track.py
+    D->>T: 过滤并重定向 AMASS 接触动作生成基座系关键帧与运动元数据集
+    T->>P: 用 Transformer 编码可变长参考目标与多 critic advantage mixing 训练 shadowing 策略并导出 ONNX
+    P-->>O: 部署至 Unitree G1 机载节点 g1_track.py / g1_perceptive_track.py 零样本复现多接触起身与爬行
+```
+上述时序依据 `project-instinct/instinctlab`（`scripts/amass_filter.py`、`GMR_to_instinct.py`、`instinct_rl/train.py`、`multi_play.py`）与 `project-instinct/instinct_onboard`（`g1_track.py`）。
 
 ## 与其他页面的关系
 

@@ -1,5 +1,8 @@
 # yutoshibata07.github.io/AssistMimic（AssistMimic 项目页）
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://yutoshibata07.github.io/AssistMimic/，HTTP 200 可读文本 6720 字符）。
+- **通读：** 已完成
+
 > 来源归档（ingest）
 
 - **标题：** AssistMimic — CMU × Keio

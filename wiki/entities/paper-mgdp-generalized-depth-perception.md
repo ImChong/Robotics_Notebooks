@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, quadruped, locomotion, perceptive-locomotion, reinforcement-learning, depth, contrastive-learning, sim2real, isaac-gym, nvidia, hku, bit]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 doi: "10.1002/advs.202524345"
 venue: "Advanced Science 2026"
 related:
@@ -22,6 +22,7 @@ sources:
   - ../../sources/sites/mgdp.md
   - ../../sources/repos/mgdp.md
 summary: "MGDP（Adv. Sci. 2026）：对比学习深度+高程通用感知、Warp 并行深度与显式去噪；两阶段解耦训练；9 构型跨平台微调、10 类极端地形；arclab-hku/MGDP 已开源。"
+original: ../../sources/sites/mgdp.md
 ---
 
 # MGDP：四足通用深度感知模型

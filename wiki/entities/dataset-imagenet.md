@@ -8,7 +8,7 @@ tags:
   - stanford
   - princeton
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
 summary: "WordNet 层次上的大规模图像本体；ILSVRC-1K（约 1.46M/1000 类竞赛子集）与全库 21K+ synset 支撑视觉预训练与 benchmark 对照。"
 related:
   - ../entities/transformer-cv-curriculum.md
@@ -20,6 +20,7 @@ sources:
   - ../../sources/papers/imagenet_hierarchical_database_cvpr_2009.md
   - ../../sources/papers/imagenet_ilsvrc_arxiv_1409_0575.md
   - ../../sources/sites/image-net-org.md
+original: ../../sources/papers/imagenet_ilsvrc_arxiv_1409_0575.md
 ---
 
 # ImageNet / ImageNet-21K
@@ -71,6 +72,10 @@ flowchart TB
   COMP --> PT[预训练骨干权重]
   PT --> FT[机器人/COCO 等下游微调]
 ```
+
+## 源码运行时序图
+
+**不适用**：本节点记录数据集本体规格、采集传感器配置、标注格式与使用许可，未伴随需独立编排的官方可运行策略/仿真源码实现（若含第三方引用工具链亦不冒充数据集本体源码）。
 
 ## 工程实践
 

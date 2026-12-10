@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, compliance, impedance, admittance, loco-manipulation, teacher-student, unitree-g1, tohoku]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2608.25405"
 code: https://github.com/lac-humanoid/lac-code
 related:
@@ -19,6 +19,7 @@ sources:
   - ../../sources/sites/lac-humanoid.md
   - ../../sources/repos/lac-code.md
 summary: "LAC（arXiv:2608.25405，东北大学）：单策略执行上身线+角刚度；角通道用被动运动链虚拟力矩。G1 拧腕 10→100 N·m/rad ≈ 84°→15°。部分开源：推理/sim2sim/ROS 2 已放，Isaac Lab 训练未发布。"
+original: ../../sources/papers/lac_arxiv_2608_25405.md
 ---
 
 # LAC：人形全身线角柔顺

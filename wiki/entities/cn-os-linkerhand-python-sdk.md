@@ -1,7 +1,7 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
+status: complete
 updated: 2026-09-06
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
@@ -13,6 +13,7 @@ sources:
 summary: "灵心巧手 开源项目 linkerhand-python-sdk（SDK/驱动）：提供LinkerHand的Python控制接口，用于关节命令、状态读取和机器人应用集成。…"
 institutions:
   - linkerbot
+original: ../../sources/repos/linkerhand-python-sdk.md
 ---
 
 # linkerhand-python-sdk

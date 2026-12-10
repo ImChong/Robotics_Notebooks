@@ -7,8 +7,7 @@ tags: [system-card, openai, evaluation, alignment]
 status: complete
 updated: 2026-12-06
 summary: "记录 11 月 23 日 ChatGPT 聊天版本的风险评估、防护和行为测试，明确模型能力和部署后的受约束行为是两类证据。"
-original:
-  - ../../sources/sites/openai-gpt-6-2-chatgpt-system-card.md
+original: ../../sources/sites/openai-gpt-6-2-chatgpt-system-card.md
 sources:
   - ../../sources/sites/openai-gpt-6-2-chatgpt-system-card.md
 related:
@@ -49,6 +48,10 @@ flowchart LR
 ## 评测与证据
 
 卡片 §5.1.1.1 页报告：定向合规通过率由 GPT-6 Sol（10 月 7 日）的 76.6% 变为 GPT-6.2（11 月 23 日）的 78.1%；可操控性测试则由 60.6% 降至 48.6%。参与测试的模型使用聊天指令，但没有生产工具访问。 同一系统卡对话重放是另一套样本和标准，报告 75.5/100 对 73.5/100，不可与定向测试通过率拼成同一指标。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

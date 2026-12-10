@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, physics-based-animation, human-object-interaction, imitation-learning, hierarchical-rl, basketball, isaac-gym, contact-graph, cvpr2025, hkust, unitree, pku, tsinghua, idea, tencent, cmu]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2408.15270"
 venue: "CVPR 2025 Highlight"
 code: https://github.com/wyhuai/SkillMimic
@@ -22,6 +22,7 @@ sources:
   - ../../sources/repos/skillmimic.md
   - ../../sources/sites/ingrid789-skillmimic-github-io.md
 summary: "SkillMimic（arXiv:2408.15270，CVPR 2025 Highlight）：统一 HOI 模仿奖励 + Contact Graph 从人–球演示学可复用篮球技能，HLC 组合完成连续得分；Isaac Gym 开源训练/评测与 BallPlay-M 子集。"
+original: ../../sources/papers/skillmimic_arxiv_2408_15270.md
 ---
 
 # SkillMimic（Learning Basketball Interaction Skills from Demonstrations）
@@ -179,7 +180,7 @@ sequenceDiagram
 - **依赖 Isaac Gym 闭源预览包：** 环境门槛高于纯 MuJoCo pip 栈。
 - **HLC 技能空间受 LLC 覆盖限制：** 未在演示中出现、且 LLC 学不好的交互，高层无法「发明」出来。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-13-physics-based-animation](../overview/paper-notebook-category-13-physics-based-animation.md)
 - 技能嵌入 / 代码基座：[ASE](../methods/ase.md)

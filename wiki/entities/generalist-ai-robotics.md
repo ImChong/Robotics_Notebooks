@@ -5,16 +5,7 @@ title: Generalist AI（机器人）
 status: complete
 summary: "Generalist AI（2024 年成立）是以超大规模真实交互数据预训练具身基础模型的商业团队；官网早期博文覆盖 2025-06 Research Preview、乐高 one-shot 拼装评测、GEN-0 → GEN-1 → GEN-1.5 → GEN-1.6、物理常识、千手与 2026-06 融资公告，引用应以官网博客为准且注意闭源边界。"
 updated: 2026-12-09
-original:
-  - ../../sources/sites/generalistai-blog-index.md
-  - ../../sources/blogs/generalist_research_preview.md
-  - ../../sources/blogs/generalist_robots_build_now_too.md
-  - ../../sources/blogs/generalist_accelerating_physical_ai.md
-  - ../../sources/blogs/generalist_gen0.md
-  - ../../sources/blogs/generalist_physical_commonsense_2026.md
-  - ../../sources/blogs/generalist_gen1.md
-  - ../../sources/blogs/generalist_thousand_hands.md
-  - ../../sources/blogs/generalist_gen16_pretraining.md
+original: ../../sources/sites/generalistai-blog-index.md
 related:
   - ./generalist-gen16.md
   - ./generalist-gen0.md
@@ -152,6 +143,10 @@ flowchart LR
 2. **端到端高频控制**：自 Research Preview 起一贯表述为像素等传感 → **100 Hz** 动作。
 3. **末端多样性** 作为接触物理数据轴（对照 [跨具身知识链](../overview/hub-cross-embodiment.md)）。
 4. **与开源 foundation policy** 的选型分工：要复现选 OXE/Octo/π 系开源代码；本页仅作产业对照。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

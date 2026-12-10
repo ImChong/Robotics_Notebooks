@@ -1,5 +1,8 @@
 # Holotile — Disney Research（项目页）
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://la.disneyresearch.com/holotile/，HTTP 200 可读文本 1042 字符）。
+- **通读：** 已完成
+
 > 来源归档（ingest · 机构项目页）
 
 - **标题：** Holotile

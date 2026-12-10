@@ -4,6 +4,9 @@
 - **机构：** 苏黎世联邦理工（ETH Zürich）
 - **关联论文：** [adapt_arxiv_2609_00677](../papers/adapt_arxiv_2609_00677.md)
 - **代码：** 截至 2026-09-03 **未列** GitHub / Hugging Face
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://wuyan01.github.io/ADAPT-project/，7951 字符）。
+- **通读：** 已完成
+
 
 ## 一句话说明
 

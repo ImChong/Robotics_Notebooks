@@ -12,6 +12,7 @@ related:
 sources:
   - ../../sources/sites/dynamic-creatures-hugo.md
 summary: "Dynamic Creatures 的 Hugo 是首款公开的活体角色机器人原型，使用 SnowJay 平台并配有 43 个执行器，面向主题公园、度假村、赌场与零售等访客场景；官方称其情境理解和实时回应能力仍在开发中。"
+original: ../../sources/sites/dynamic-creatures-hugo.md
 ---
 
 # Dynamic Creatures：Hugo 与 SnowJay
@@ -64,6 +65,14 @@ flowchart TD
     Hugo --> HRI["访客面对面互动 (主题公园 / 度假村 / 赌场 / 零售)"]
     HRI -.->|"情境理解与实时回应 (开发中)"| SJ
 ```
+
+## 核心机制
+
+Dynamic Creatures 的 Hugo 是首款公开的活体角色机器人原型，使用 SnowJay 平台并配有 43 个执行器，面向主题公园、度假村、赌场与零售等访客场景；官方称其情境理解和实时回应能力仍在开发中。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践与开放状态
 

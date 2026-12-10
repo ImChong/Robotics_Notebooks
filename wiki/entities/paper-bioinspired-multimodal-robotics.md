@@ -14,7 +14,7 @@ tags:
   - dut
   - epfl
 status: complete
-updated: 2026-10-22
+updated: 2026-12-10
 doi: "10.1126/scirobotics.aea7639"
 venue: "Science Robotics 2026"
 related:
@@ -31,6 +31,7 @@ sources:
   - ../../sources/papers/bioinspired_multimodal_robotics_scirobotics_2026.md
   - ../../sources/blogs/wechat_robot_lecture_bioinspired_multimodal_2026-07-25.md
 summary: "Science Robotics 2026 Review：仿生多模态机器人（≥2 模态或移动+操作、可切换）的三阶段历史、六大设计权衡、五项量化指标（含样机数值）与「全局规划/执行/感知」三模块架构；主张物理×计算智能融合。"
+original: ../../sources/papers/bioinspired_multimodal_robotics_scirobotics_2026.md
 ---
 
 # 仿生多模态机器人综述：五项指标与软硬智能融合

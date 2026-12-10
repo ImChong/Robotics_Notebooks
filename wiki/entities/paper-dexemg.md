@@ -3,9 +3,8 @@ type: entity
 project_id: dexemg
 tags: [paper, teleoperation, dexterous-teleoperation, emg, hand-pose-estimation, motion-retargeting, dexterous-manipulation, sharpa-robotics, sjtu]
 status: complete
-updated: 2026-11-21
-original:
-  - ../../sources/papers/dexemg_arxiv_2603_05861.md
+updated: 2026-12-10
+original: ../../sources/papers/dexemg_arxiv_2603_05861.md
 arxiv: "2603.05861"
 venue: "arXiv 2026（cs.RO；仅 v1，2026-03-06）"
 related:
@@ -161,6 +160,10 @@ flowchart TB
 - **精度上限：** sEMG 信噪比不足以支撑极致触觉精度，高精度任务仍需人在回路；Irregular 类物体最差（训练物体 50.0%、新场景 25.0%）。
 - **证据口径窄：** 评测是单一桌面抓取放置与两个长程任务，每格 20 次试验；未披露训练数据时长、受试者人数，也没有与手套 / 视觉遥操作并列对比。
 - **二手转述的数字口径：** Sharpa 研究博客把 MAE 0.09 rad 写成灵巧手本身的精度；论文原文该数字是 EMG2Pose 在抓取任务上的关节角误差，引用时以论文为准。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

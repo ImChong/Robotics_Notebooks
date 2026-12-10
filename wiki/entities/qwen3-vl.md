@@ -5,7 +5,7 @@ tags:
   - vlm
   - open-weights
 status: complete
-updated: 2026-09-21
+updated: 2026-12-10
 related:
   - ./light-origins.md
   - ../overview/lightorigins-3blogs-technology-map.md
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/qwen3_vl_lightnav_2026.md
   - ../../sources/blogs/lightorigins_lightnav_0_2026-09-01.md
 summary: "Qwen3-VL：LightNav-ER 自 Qwen3-VL 初始化；博客报告 ER 中期训练平均 +4.3 分提升。"
+original: ../../sources/blogs/lightorigins_lightnav_0_2026-09-01.md
 ---
 
 # Qwen3-VL
@@ -59,6 +60,10 @@ flowchart LR
     ER --> LN["LightNav-0 / LightParkour (Real2Sim2Real 管线)"]
 ```
 
+## 核心机制
+
+Qwen3-VL：LightNav-ER 自 Qwen3-VL 初始化；博客报告 ER 中期训练平均 +4.3 分提升。
+
 ## 结论
 
 **Qwen3-VL 是 LightNav / LightParkour 管线中的关键组件——读博客数字前先对齐本页定义与开源边界。**
@@ -66,6 +71,16 @@ flowchart LR
 1. 状态：**部分开源**
 2. 与机构页 [亮源新创（Light Origins）](./light-origins.md) 三段范式对照阅读。
 3. 工程复现以官方后续发布为准。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
 ## 关联页面
 

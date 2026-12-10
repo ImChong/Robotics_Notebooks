@@ -11,6 +11,7 @@ related:
 sources:
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
 summary: "从接触前图像预测五类本体交互指标，并通过证据回归、经验回放和验证门控控制模型更 新"
+original: ../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
 ---
 
 # 基于经验驱动持续学习的四足地形可通行性预测

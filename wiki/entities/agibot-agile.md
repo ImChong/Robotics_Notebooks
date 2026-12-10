@@ -3,8 +3,7 @@ type: entity
 tags: [agibot, perception, whole-body-control, visuomotor]
 status: complete
 updated: 2026-11-21
-original:
-  - ../../sources/sites/agibot-agile-official.md
+original: ../../sources/sites/agibot-agile-official.md
 related:
   - ../queries/robot-perception-stack-selection-loop.md
   - ../overview/agibot-june-2026-release-technology-map.md
@@ -53,6 +52,10 @@ flowchart LR
   WBC --> BOT["灵犀 X2 等人形本体\n踩球行走 / 跳长绳 / 多机协同搬箱"]
   BOT -->|"毫秒级闭环反馈"| VIS
 ```
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

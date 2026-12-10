@@ -1,4 +1,7 @@
 # ACG-WAM（arXiv:2610.06965）
+- **核对范围：** 已通读 arXiv:2610.06965 对应 PDF 全文（pdftotext 提取与正文核对）。
+- **通读：** 已完成
+
 
 > 来源归档（paper；2026-10-08 核对）
 
@@ -20,4 +23,3 @@
 4. **部署：** VGGT teacher、cache、adapter 和 predictor 在推理时移除，已训练的共享视觉表征与 Motus backbone 保留。
 5. **实验：** RoboTwin 2.0 的 Clean / Randomized / Mean 成功率为 93.46 / 92.68 / 93.07%；TRON2 + WUJI hands 三项真机任务平均 SR 85.00%、PCS 91.67%。
 6. **开放边界：** 仓库为 Apache-2.0，权重可从 HF 下载；RoboTwin 示教数据、teacher cache 和上游基础模型需另行获取。
-

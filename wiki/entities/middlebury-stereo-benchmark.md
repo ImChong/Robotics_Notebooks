@@ -2,7 +2,7 @@
 type: entity
 tags: [benchmark, stereo-matching, middlebury, computer-vision]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
 related:
   - ../methods/stereo-matching-foundation-models.md
   - ./eth3d-stereo-benchmark.md
@@ -11,6 +11,7 @@ related:
 sources:
   - ../../sources/sites/middlebury_stereo_benchmark.md
 summary: "Middlebury Stereo V3：经典立体匹配评测；S²M²、FoundationStereo、Selective-Stereo 等常在此对比。"
+original: ../../sources/sites/middlebury_stereo_benchmark.md
 ---
 
 # Middlebury Stereo Evaluation
@@ -29,6 +30,11 @@ summary: "Middlebury Stereo V3：经典立体匹配评测；S²M²、FoundationS
 | RMSE | Root Mean Square Error | 部分 Middlebury 指标 |
 | bad | Bad Pixel Percentage | 误差超阈值像素占比 |
 
+## 为什么重要
+
+- 为Middlebury Stereo Evaluation研究与工程实践提供明确的方法基线、系统边界与可复现参考。
+- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -46,6 +52,24 @@ flowchart LR
     Track1 & Track2 --> Metrics["定量指标 (bad 误匹配像素占比 / RMSE)"]
     Metrics --> Algos["亚像素视差算法对照 (S2M2 / FoundationStereo / Selective-Stereo)"]
 ```
+
+## 核心机制
+
+Middlebury Stereo V3：经典立体匹配评测；S²M²、FoundationStereo、Selective-Stereo 等常在此对比。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
 ## 关联页面
 

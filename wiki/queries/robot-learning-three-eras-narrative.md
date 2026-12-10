@@ -2,7 +2,7 @@
 type: query
 tags: [history, embodied-ai, vla, imitation-learning, reinforcement-learning, scaling, google-deepmind, ted-xiao]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 summary: "把『存在性证明 / 基础模型 / Scaling』当作阅读透镜：串联 QT-Opt→SayCan/RT/DIAL/OXE→Gemini 与社区评测，事实以论文与官方发布为准；组织叙事单独标注来源。"
 sources:
   - ../../sources/blogs/ted_xiao_embodied_three_eras_primary_refs.md
@@ -29,12 +29,17 @@ related:
   - ../methods/imitation-learning.md
   - ../methods/reinforcement-learning.md
   - ../concepts/embodied-scaling-laws.md
+original: ../../sources/blogs/ted_xiao_embodied_three_eras_primary_refs.md
 ---
 
 > **Query 产物**：本页由以下问题触发：「围绕 Ted Xiao 访谈编译稿中出现的机器人学习话题，能否用一手文献串联成可维护的知识索引？」  
 > 综合来源：[Foundation Policy](../concepts/foundation-policy.md)、[VLA](../methods/vla.md)、[Imitation Learning](../methods/imitation-learning.md)、[Reinforcement Learning](../methods/reinforcement-learning.md)、[Embodied Scaling Laws](../concepts/embodied-scaling-laws.md)、以及 [`ted_xiao_embodied_three_eras_primary_refs.md`](../../sources/blogs/ted_xiao_embodied_three_eras_primary_refs.md) 中的论文指针。
 
 # 机器人学习「三个时代」：叙事透镜与一手文献
+
+## 一句话定义
+
+**机器人学习「三个时代」：叙事透镜与一手文献**：把『存在性证明 / 基础模型 / Scaling』当作阅读透镜：串联 QT-Opt→SayCan/RT/DIAL/OXE→Gemini 与社区评测，事实以论文与官方发布为准；组织叙事单独标注来源。
 
 ## 英文缩写速查
 
@@ -111,6 +116,25 @@ flowchart LR
 ```
 
 ---
+
+## 为什么重要
+
+- 为机器人学习「三个时代」：叙事透镜与一手文献研究与工程实践提供明确的方法基线、系统边界与可复现参考。
+- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
+
+## 核心机制
+
+把『存在性证明 / 基础模型 / Scaling』当作阅读透镜：串联 QT-Opt→SayCan/RT/DIAL/OXE→Gemini 与社区评测，事实以论文与官方发布为准；组织叙事单独标注来源。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
 ## 关联页面
 

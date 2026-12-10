@@ -7,14 +7,16 @@ tags:
   - deep-learning
   - foundation-model
 status: complete
-updated: 2026-08-12
+updated: 2026-12-10
 summary: "InstructBLIP 在 BLIP-2 上做视觉指令调优：用指令感知 Q-Former 抽取与任务相关的视觉特征，提升零样本与指令跟随。"
 related:
   - ../concepts/multimodality-basics.md
   - ../overview/multimodal-llm-development.md
   - ../entities/transformer-cv-curriculum.md
 sources:
+  - ../../sources/papers/instructblip_arxiv_2305_06500.md
   - ../../sources/courses/transformer_cv_applications_syllabus.md
+original: ../../sources/papers/instructblip_arxiv_2305_06500.md
 ---
 
 # InstructBLIP
@@ -48,6 +50,21 @@ flowchart LR
   TXT["文本/指令"] --> LLM
 ```
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as run_scripts/ (InstructBLIP YAML)
+    participant T as train.py / lavis/
+    participant Q as Instruction-aware Q-Former + Vicuna/FlanT5
+    participant E as evaluate.py
+    C->>T: 解析视觉指令微调数据集与 Q-Former + LLM 组合任务配置
+    T->>Q: 将用户指令文本同步输入 Q-Former 与语言模型，抽取任务聚焦视觉特征
+    Q-->>E: 在多视觉问答基准执行零样本或指令跟随评测
+```
+上述时序依据 `salesforce/LAVIS` 官方仓库 `train.py`、`evaluate.py`、`run_scripts/` 与 `lavis/` 核心结构。
+
 ## 工程实践
 
 | 项 | 建议 |
@@ -71,6 +88,7 @@ flowchart LR
 
 ## 参考来源
 
+- [instructblip_arxiv_2305_06500](../../sources/papers/instructblip_arxiv_2305_06500.md)
 - [Transformer 视觉应用课程大纲](../../sources/courses/transformer_cv_applications_syllabus.md)
 
 ## 推荐继续阅读

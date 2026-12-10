@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, dexterous-manipulation, human-video, skill-segmentation, skill-composition, inpainting]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
 project_id: dexstitch
 arxiv: "2610.17789"
 related:
@@ -15,11 +15,16 @@ sources:
   - ../../sources/papers/dexstitch_arxiv_2610_17789.md
   - ../../sources/raw/wechat_senlanke_manipulation_33_papers_2026-10-12_16.md
 summary: "DexStitch（arXiv:2610.17789）：把长时程人类视频切分为技能与过渡，经接触感知的机器人补全转为对齐的观测–动作–技能数据，并把学到的技能按指定顺序拼接。"
+original: ../../sources/papers/dexstitch_arxiv_2610_17789.md
 ---
 
 # DexStitch：从人类视频学习并组合灵巧技能
 
 **DexStitch 把长视频切成技能段与过渡段，再把人类手部示范转换成机器人可用的数据，使单个技能可以按需串联。**
+
+## 一句话定义
+
+**DexStitch：从人类视频学习并组合灵巧技能**：DexStitch（arXiv:2610.17789）：把长时程人类视频切分为技能与过渡，经接触感知的机器人补全转为对齐的观测–动作–技能数据，并把学到的技能按指定顺序拼接。
 
 ## 英文缩写速查
 
@@ -66,6 +71,10 @@ flowchart TD
 1. **技能分割：** 技能分类器把视频切分为操作技能与过渡段。
 2. **转换：** 把人类示范转为机器人观测与动作，同时保留技能标签；转换时逐指记录人–物接触。
 3. **拼接：** 把学到的技能按请求的顺序串联。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

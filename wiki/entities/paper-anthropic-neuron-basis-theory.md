@@ -5,7 +5,7 @@ project: https://alignment.anthropic.com/2026/neuron-basis-theory/
 venue: Anthropic Alignment Science Blog（官方技术研究文章）
 tags: [anthropic, mechanistic-interpretability, neural-networks, llm]
 status: complete
-updated: 2026-11-29
+updated: 2026-12-10
 summary: "Anthropic 用带符号输出方向、J-lens 和因果消融重审神经元多义性、跨层基底与事实回忆，证据限于实验模型与筛选范围。"
 related:
   - ./paper-anthropic-neuron-basis-applications.md
@@ -15,8 +15,7 @@ related:
   - ../methods/ai-benchmark-evaluation.md
 sources:
   - ../../sources/papers/anthropic-neuron-basis-theory.md
-original:
-  - ../../sources/papers/anthropic-neuron-basis-theory.md
+original: ../../sources/papers/anthropic-neuron-basis-theory.md
 ---
 
 # Returning to the Neuron Basis for Interpretability, Part 1: Answering Three Objections｜回到神经元基底（上）：重新检验三项质疑
@@ -94,6 +93,10 @@ flowchart LR
 2. 跨层可迁移与在每层写入同一语义并不等价；报告层区间及筛选条件。
 3. 多条因果路径可能共同支撑答案；同时观察排名、概率与提示改写，不将一次失效作永久删除证据。
 4. 做机器人模型迁移时，用环境状态、动作和成功率验证，而不把文本词汇读出当作控制证据。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

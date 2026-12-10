@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, mobile-manipulation, whole-body-manipulation, grasping, sim2real, active-vision, reinforcement-learning, cmu]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-10
 project_id: cowboy-contextual-whole-body-manipulation
 arxiv: "2610.28948"
 project: https://cowboy-manip.com/
@@ -15,6 +15,7 @@ sources:
   - ../../sources/papers/cowboy_arxiv_2610_28948.md
   - ../../sources/sites/cowboy-manip.md
 summary: "COWBOY 用环境感知 WBC 负责无碰接近、局部 RL 专家负责接触抓取，再蒸馏成协调移动底座、手臂、灵巧手和主动视觉的单一策略；项目页报告 24 个真实场景、100 多种物体上 91% 成功率。"
+original: ../../sources/papers/cowboy_arxiv_2610_28948.md
 ---
 
 # COWBOY：上下文全身操作的仿真到现实框架
@@ -65,6 +66,14 @@ flowchart LR
 
 这些数字来自官方项目页摘要；页面未提供逐场景分项结果，不能从总体成功率推断每种物体或每类布局均达到相同表现。
 
+## 核心机制
+
+COWBOY 用环境感知 WBC 负责无碰接近、局部 RL 专家负责接触抓取，再蒸馏成协调移动底座、手臂、灵巧手和主动视觉的单一策略；项目页报告 24 个真实场景、100 多种物体上 91% 成功率。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+
 ## 工程实践与开放状态
 
 - **系统拆解可借鉴：** 让全身控制器处理碰撞约束和接近，把局部学习策略的容量留给难以手工建模的接触动作。
@@ -87,6 +96,11 @@ COWBOY 的关键价值是把场景适配显式分配给环境感知 WBC，再让
 - 若完整场景探索过难，可先训练局部接触策略，再用规划或控制器把局部专家嵌入多样布局。
 - 复用总体 91% 结果时应注明官方评测覆盖 24 个场景和 100 多种物体；需要逐场景结果才能判断边界。
 - 在官方代码与数据入口公开前，把方法视为论文级系统方案，不据此宣称可直接复现或部署。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
 ## 关联页面
 

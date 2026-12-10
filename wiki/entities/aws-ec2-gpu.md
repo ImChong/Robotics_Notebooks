@@ -11,6 +11,7 @@ related:
 sources:
   - ../../sources/sites/aws-ec2-gpu.md
 summary: "AWS EC2 GPU 实例（g4dn/g5/p4d/p5 等）按秒计费，可与 Spot、Reserved 及 SageMaker 集成；适合数据与合规已在 AWS 的企业级训练与推理。"
+original: ../../sources/sites/aws-ec2-gpu.md
 ---
 
 # AWS EC2 GPU
@@ -62,13 +63,26 @@ flowchart LR
   Bill["计费与运维（On-Demand / Spot 需 checkpoint / Reserved + Deep Learning AMI）"] --> Compute
 ```
 
+## 核心机制
+
+AWS EC2 GPU 实例（g4dn/g5/p4d/p5 等）按秒计费，可与 Spot、Reserved 及 SageMaker 集成；适合数据与合规已在 AWS 的企业级训练与推理。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
 ## 常见误区或局限
 
 - **标价远高于 neocloud**：p5 8×H100 按需可达数十美元/小时量级。
 - **自己管环境**：除非用 Deep Learning AMI 或 SageMaker。
 - **Spot 可中断**：长跑需 checkpoint（与 Vast 类似逻辑）。
 
-## 与其他页面的关系
+## 关联页面
 
 - [国外 GPU 云平台选型](../comparisons/international-gpu-cloud-platforms.md)
 - [Google Cloud GPU](./google-cloud-gpu.md) — 超大规模云对照

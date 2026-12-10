@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "IJCAI-23 AISafety-SafeRL Workshop (CEUR-WS Vol-3505)"
 summary: "IJCAI-23 AISafety-SafeRL Workshop 论文，针对 Shielded RL 在环境动力学突变（如 Sim2Real 落差或地面变滑）期间因转移模型过时而失效的问题，提出根据预测状态与真实状态偏差自适应扩展安全边界的 Fear Field 框架，在改进 Frozen Lake 上将不安全状态访问率比纯 Shield 降低约一个数量级（0.0156% → 0.00179%）。"
 related:
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_noarxiv_017_fear-field-adaptive-constraints-for-safe.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+original: ../../sources/papers/lc_awesome_sim2real_noarxiv_017_fear-field-adaptive-constraints-for-safe.md
 ---
 
 # Fear Field
@@ -98,6 +99,15 @@ flowchart TD
 
 - **对比重合成 Shield（Zhu et al. [22]）与模型预测屏蔽（MPS, Bastani [2]）**：重合成新 Shield 在等待合成期间无法保证安全；MPS 虽能维持安全保证但累计回报显著下滑；Fear Field 在重训练缓冲期内即时扩张禁区以保底安全。
 - **对比静态安全包络切换（RTSA, Lazarus et al. [15]）**：RTSA 依赖手工超参 $\delta$ 收缩安全包络且无自适应性，越界后直接执行停桨开伞等硬恢复策略；FF 的 $\delta_t$ 由在线预测误差自动驱动，并在模型收敛后自动撤销。同分组横向对照见 [技术地图](../overview/lc-awesome-sim2real-technology-map.md)。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 常见误区或局限
 

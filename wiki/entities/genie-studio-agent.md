@@ -3,8 +3,7 @@ type: entity
 tags: [agibot, deployment, robotics-platform, low-code]
 status: complete
 updated: 2026-11-21
-original:
-  - ../../sources/sites/agibot-genie-studio-agent.md
+original: ../../sources/sites/agibot-genie-studio-agent.md
 related:
   - ../overview/agibot-june-2026-release-technology-map.md
   - ../overview/agibot-release-category-06-application-delivery.md
@@ -62,6 +61,10 @@ flowchart LR
   FIELD["产线现场"]
   DATA & SIM & VLA & BODY --> STUDIO --> FIELD
 ```
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

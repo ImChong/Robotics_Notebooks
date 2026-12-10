@@ -1,4 +1,7 @@
 # PaLM-E: An Embodied Multimodal Language Model（PaLM-E，HMI P053）
+- **核对范围：** 已通读 arXiv:2303.03378 对应 PDF 全文（pdftotext 提取与正文核对）。
+- **通读：** 已完成
+
 
 > 来源归档（ingest）— 策展解读编译，非原文镜像
 

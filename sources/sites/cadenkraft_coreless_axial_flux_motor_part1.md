@@ -1,5 +1,8 @@
 # Ironless Axial Flux Motor 项目页
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://cadenkraft.com/designing-a-coreless-axial-flux-motor-part-1/，HTTP 200 可读文本 11174 字符）。
+- **通读：** 已完成
+
 > 来源归档
 
 - **标题：** Ironless Axial Flux Motor / Designing a Coreless Axial Flux Motor Part 1

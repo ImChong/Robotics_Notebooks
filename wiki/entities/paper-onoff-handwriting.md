@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, robotic-calligraphy, differentiable-rendering, handwriting, gist, cmu, yonsei, kentech]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2608.03198"
 related:
   - ../concepts/differentiable-simulation.md
@@ -14,6 +14,7 @@ sources:
   - ../../sources/sites/onoff-handwriting.md
   - ../../sources/blogs/wechat_embodied_station_ego2robot_mango_grasp_2026-08-11.md
 summary: "OnOff（arXiv:2608.03198，ECCV 2026，GIST/CMU/Yonsei/KENTECH）：六参数可微物理笔刷统一 online 轨迹与 offline 手写图像；Lite 6 真机书法。项目页已发，代码未列。"
+original: ../../sources/papers/onoff_handwriting_arxiv_2608_03198.md
 ---
 
 # OnOff：可微物理笔刷打通在线轨迹与离线手写

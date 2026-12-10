@@ -2,9 +2,8 @@
 type: entity
 tags: [paper, humanoid, motion-tracking, contact-rich, loco-manipulation, hoi, reinforcement-learning, unitree-g1, uiuc, sim2real]
 status: complete
-updated: 2026-09-15
-original:
-  - ../../sources/papers/contactmimic_arxiv_2607_08742.md
+updated: 2026-12-10
+original: ../../sources/papers/contactmimic_arxiv_2607_08742.md
 arxiv: "2607.08742"
 venue: "2026 · arXiv"
 summary: "ContactMimic（arXiv:2607.08742）在 keypoint tracking 外显式跟踪 per-body 二值接触指令；以 contact-following 奖励与三种轨迹增广打破关键点–接触相关性，使同一参考下可开启或抑制任务相关物理接触；HUMOTO 10 条仿真与 G1 真机 5 条验证 contact controllability，显著优于 BeyondMimic 且无需任务专用奖励即可完成搬箱等操作。"
@@ -183,6 +182,10 @@ flowchart TB
 
 - [contactmimic_arxiv_2607_08742.md](../../sources/papers/contactmimic_arxiv_2607_08742.md) — arXiv 策展摘录
 - [lixinyao11-contactmimic-github-io.md](../../sources/sites/lixinyao11-contactmimic-github-io.md) — 项目页视频与真机成功率表
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

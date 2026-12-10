@@ -2,7 +2,7 @@
 type: entity
 project_id: cherryecat
 tags: [ethercat, fieldbus, open-source, master, embedded, realtime]
-status: draft
+status: complete
 updated: 2026-11-18
 related:
   - ./igh-ethercat-master.md
@@ -48,6 +48,10 @@ flowchart LR
   CHERRY --> RTOS["MCU + RTOS<br/>(FreeRTOS / RT-Thread)"]
   RTOS --> BUS["EtherCAT 现场总线<br/>(具体仓库待核实)"]
 ```
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

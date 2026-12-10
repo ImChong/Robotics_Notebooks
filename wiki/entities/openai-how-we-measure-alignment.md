@@ -7,8 +7,7 @@ tags: [blog, openai, evaluation, alignment]
 status: complete
 updated: 2026-12-06
 summary: "把已知风险的可重复测试、接近部署的行为观察和主动寻找未知失效组合成发布证据。"
-original:
-  - ../../sources/blogs/openai-how-we-measure-alignment.md
+original: ../../sources/blogs/openai-how-we-measure-alignment.md
 sources:
   - ../../sources/blogs/openai-how-we-measure-alignment.md
 related:
@@ -51,6 +50,10 @@ flowchart LR
 ## 评测与证据
 
 原文对照表给的是方法适用问题及限制，不是数字排行榜。静态测试可能受评测目标推断影响；生产流量会变化，防护拦截也会影响可观测的频率。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

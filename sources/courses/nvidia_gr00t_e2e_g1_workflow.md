@@ -1,5 +1,8 @@
 # NVIDIA：GR00T 端到端 G1 人形 manipulation 动手课
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://docs.nvidia.com/learning/physical-ai/gr00t-e2e-workflow/latest/index.html，HTTP 200 可读文本 3036 字符）。
+- **通读：** 已完成
+
 > 来源归档
 
 - **标题：** How to Develop and Deploy Humanoid Robots End-to-End with NVIDIA Isaac GR00T and Unitree G1

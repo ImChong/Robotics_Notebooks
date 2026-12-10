@@ -15,9 +15,7 @@ project_id: lightwheel-simreadygen
 project: https://lightwheel.ai/simreadygen/
 status: complete
 updated: 2026-11-21
-original:
-  - ../../sources/blogs/lightwheel_simreadygen.md
-  - ../../sources/blogs/lightwheel_simready.md
+original: ../../sources/blogs/lightwheel_simreadygen.md
 related:
   - ./lightwheel.md
   - ./lightwheel-simready.md
@@ -140,6 +138,20 @@ sequenceDiagram
 | 生成资产数据集 | **未公开** |
 | 依赖组件 [USD Content Agents](https://github.com/nvidia-omniverse/content-agents) | **已开源**（NVIDIA，Apache 2.0；Material / Physics agent 为 Beta，Geometry / Texture / Joint / Validation 为 Research Preview） |
 | 底层实测资产 | 商业 [SimReady Library](./lightwheel-simready.md)；免费子集见 [Lightwheel-simready-asset](./cn-os-lightwheel-simready-asset.md)（CC BY-NC） |
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant A as agentic/ (Agentic Content Workflow)
+    participant F as .agents/skills/fixed-pipeline/
+    participant G as run_gate3a.py 等几何/材质/物理校验节点
+    A->>F: 按资产描述编排 OpenUSD 资产生成、分段标注与材质绑定子任务
+    F->>G: 调用固定确定性 CLI 节点完成 PBR 材质、碰撞体与物理属性校验
+    G-->>A: 返回带审计证据链的 SimReady OpenUSD 资产用于仿真与强化学习训练
+```
+上述时序依据 `nvidia-omniverse/content-agents` 仓库 `README.md`、`agentic/` 与 `.agents/skills/fixed-pipeline/` 工作流。
 
 ## 工程实践
 

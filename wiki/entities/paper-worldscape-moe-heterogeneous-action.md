@@ -9,7 +9,7 @@ tags:
   - tsinghua
   - manifold
 status: complete
-updated: 2026-11-14
+updated: 2026-12-10
 arxiv: "2607.03964"
 related:
   - ../overview/wm-action-consequence-category-01-wam-action-prediction.md
@@ -20,8 +20,10 @@ related:
   - ../entities/paper-gigaworld-1-policy-evaluation.md
   - ../entities/paper-worldscape-policy-2.md
 sources:
+  - ../../sources/papers/worldscape_moe_arxiv_2607_03964.md
   - ../../sources/blogs/wechat_embodied_ai_lab_robot_world_models_action_consequence_2026.md
 summary: "Worldscape-MoE（arXiv:2607.03964）：DiT 共享专家学通用场景动力学 + 控制专属专家处理相机/关节/手部异构动作；WorldArena EWM 62.84、locomotion 0.7556；渐进 MoE 微调可扩展新模态。"
+original: ../../sources/papers/worldscape_moe_arxiv_2607_03964.md
 ---
 
 # Worldscape-MoE（Unified Mixture-of-Experts World Model · arXiv:2607.03964）
@@ -109,6 +111,10 @@ flowchart TB
 | **机构** | 清华大学、Manifold AI |
 | **项目** | [worldscape-moe.com](https://worldscape-moe.com) |
 
+## 核心机制
+
+Worldscape-MoE（arXiv:2607.03964）：DiT 共享专家学通用场景动力学 + 控制专属专家处理相机/关节/手部异构动作；WorldArena EWM 62.84、locomotion 0.7556；渐进 MoE 微调可扩展新模态。
+
 ## 结论
 
 **Worldscape-MoE 的核心不是把 DiT 做大，而是把「世界规律共享」与「控制语义专属」在结构上因子化——让相机轨迹、双臂关节、hand-map 这三类原本各自成岛的监督互相增强而不是互相干扰。**
@@ -129,6 +135,11 @@ flowchart TB
 | **Hand2World / Generated Reality** | **仅 egocentric hand 岛** |
 | **[WorldScape Policy 2.0](./paper-worldscape-policy-2.md)** | **同 Manifold AI 的下游 WAM 策略**：本文解异构动作**接口**，2.0 解长程**历史组织**（事件记忆 + 视觉记忆分层）并直出动作 |
 | **DSWAM / DynaWM** | **下游 WAM 策略**；Worldscape 偏 **上游可控视频 WM** |
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 常见误区或局限
 
@@ -158,5 +169,6 @@ flowchart TB
 
 ## 参考来源
 
+- [worldscape_moe_arxiv_2607_03964](../../sources/papers/worldscape_moe_arxiv_2607_03964.md)
 - [具身智能研究室 · 世界模型动作后果专题导读（2026-07）](../../sources/blogs/wechat_embodied_ai_lab_robot_world_models_action_consequence_2026.md)
 - [Worldscape-MoE 论文（arXiv:2607.03964）](https://arxiv.org/abs/2607.03964)

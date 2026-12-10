@@ -1,5 +1,8 @@
 # rpo_hardware
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://github.com/Roboparty/rpo_hardware，HTTP 200 可读文本 7471 字符）。
+- **通读：** 已完成
+
 > 来源归档（国内具身开源全景）
 
 - **标题：** rpo_hardware

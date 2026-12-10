@@ -3,7 +3,7 @@ type: entity
 project_id: axis-bench-quality-aware-vla
 tags: [paper, benchmark, vla, imitation-learning, data-quality]
 status: complete
-updated: 2026-10-14
+updated: 2026-12-10
 arxiv: "2610.18869"
 project: https://axis-bench.github.io/
 summary: "AXIS-Bench 在固定训练预算下比较 VLA 示范质量的加权、过滤与条件化；发现标签粒度的平均偏好随方法而变，代码和数据目前仍待发布。"
@@ -17,11 +17,16 @@ related:
 sources:
   - ../../sources/papers/axis_bench_arxiv_2610_18869.md
   - ../../sources/sites/axis-bench-project.md
+original: ../../sources/papers/axis_bench_arxiv_2610_18869.md
 ---
 
 # AXIS-Bench：质量感知 VLA 预训练实证研究
 
 **AXIS-Bench** 是一套研究 VLA 预训练中示范质量如何使用的基准与受控比较：它对齐数据量和训练预算，比较加权、过滤和条件化，并用可回放轨迹支持重新计算质量标签。
+
+## 一句话定义
+
+**AXIS-Bench：质量感知 VLA 预训练实证研究**：AXIS-Bench 在固定训练预算下比较 VLA 示范质量的加权、过滤与条件化；发现标签粒度的平均偏好随方法而变，代码和数据目前仍待发布。
 
 ## 英文缩写速查
 
@@ -94,6 +99,21 @@ AXIS-Bench 使用 5,000 条自然次优人类示范和 24 个目标任务，在�
 | [RoboDrop VLA 后训练筛选](./paper-robodrop-vla-post-training.md) | RoboDrop 从梯度兼容性筛选后训练轨迹；AXIS-Bench系统比较示范质量的加权、过滤和条件化，并研究标签粒度 |
 | [Splat2Act](./paper-splat2act-personalized-vla.md) | Splat2Act 自动生成目标场景成功演示用于个性化；AXIS-Bench研究混合质量演示应如何进入预训练 |
 | [VLA 方法](../methods/vla.md) | AXIS-Bench提供数据质量维度的训练选择证据，不是新的 VLA 主干架构 |
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as axis_qvla/cli.py (qvla)
+    participant T as train (质量加权 VLA 微调)
+    participant L as bench/launch.py + openpi_serve.py
+    participant R as results (24 项留出仿真任务评分)
+    C->>T: 执行质量感知预训练与数据子集筛选
+    T->>L: 部署微调后的 OpenPI / LeRobot 策略服务进程
+    L->>R: 在 24 个留出基准任务上执行标准化闭环评估并聚合成功指标
+```
+上述时序依据 `axis-bench/axis-bench` 仓库 `axis_qvla/cli.py`、`bench/launch.py` 与 `openpi_serve.py`。
 
 ## 工程实践
 

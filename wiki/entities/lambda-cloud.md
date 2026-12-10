@@ -11,6 +11,7 @@ related:
 sources:
   - ../../sources/sites/lambda-cloud.md
 summary: "Lambda Cloud 面向 AI 生产级 GPU 云：Lambda Stack 预装环境，支持 A100/H100 与 1-Click Clusters（16–2000+ GPU、InfiniBand），适合多节点分布式训练与长跑。"
+original: ../../sources/sites/lambda-cloud.md
 ---
 
 # Lambda Cloud
@@ -56,13 +57,26 @@ flowchart LR
     Net --> Workload["Headless 大规模 RL 并行仿真与 VLA 分布式预训练"]
 ```
 
+## 核心机制
+
+Lambda Cloud 面向 AI 生产级 GPU 云：Lambda Stack 预装环境，支持 A100/H100 与 1-Click Clusters（16–2000+ GPU、InfiniBand），适合多节点分布式训练与长跑。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
 ## 常见误区或局限
 
 - **即时 H100 常缺货**：会议季可能连续数日无 8×SXM；需预订或改 RunPod。
 - **卡型目录窄**：偏高端；轻量 4090 实验未必最便宜。
 - **图形仿真**：仍以 headless 训练为主；Omniverse GUI 非其卖点。
 
-## 与其他页面的关系
+## 关联页面
 
 - [国外 GPU 云平台选型](../comparisons/international-gpu-cloud-platforms.md)
 - [RunPod](./runpod.md) — 卡型更全、按秒灵活

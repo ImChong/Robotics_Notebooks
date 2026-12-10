@@ -13,8 +13,7 @@ related:
   - ../methods/reinforcement-learning.md
 sources:
   - ../../sources/blogs/openai-perplexity-and-intelligence-2026.md
-original:
-  - ../../sources/blogs/openai-perplexity-and-intelligence-2026.md
+original: ../../sources/blogs/openai-perplexity-and-intelligence-2026.md
 summary: "OpenAI 首席科学家 Jakub Pachocki（2026-11-22）披露内部代码留出集 log-PPL 进展，建议以预训练压缩质量配合下游和安全评估设立行业共识门槛；数字不可直接外推至具身策略。"
 ---
 
@@ -101,6 +100,10 @@ flowchart TD
 | 核心用途 | 用内部留出 PPL 观察潜在能力与安全治理风险 | 通过 N/D/C 扫描拟合语言模型 CE 缩放规律 | 同时观察预训练目标、迁移与控制效果 |
 | 证据形式 | 官方纵向模型观察与作者推断 | 可读方法/实验/附录的技术论文 | VLA/WAM 各自不同任务与数据协议 |
 | 不能直接推出 | 具体能力涌现的必要充分阈值 | 任意模型/数据下的通用幂律指数 | 真机可靠性、接触稳定性和安全性 |
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践（面向机器人模型研究）
 

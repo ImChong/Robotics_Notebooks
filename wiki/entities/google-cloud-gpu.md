@@ -10,6 +10,7 @@ related:
 sources:
   - ../../sources/sites/google-cloud-gpu.md
 summary: "Google Cloud GPU VM 与 Vertex AI 提供 L4/A100/H100 及 TPU v5e/v5p/v6e；适合 GCS 数据栈、JAX/TensorFlow TPU 训练与 Vertex 托管 MLOps。"
+original: ../../sources/sites/google-cloud-gpu.md
 ---
 
 # Google Cloud GPU
@@ -57,13 +58,26 @@ flowchart LR
     TPU --> Vertex
 ```
 
+## 核心机制
+
+Google Cloud GPU VM 与 Vertex AI 提供 L4/A100/H100 及 TPU v5e/v5p/v6e；适合 GCS 数据栈、JAX/TensorFlow TPU 训练与 Vertex 托管 MLOps。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
 ## 常见误区或局限
 
 - **H100 按需价仍高**：8×H100 a3 公开报价比 AWS p5 更贵的情形存在（需实时比价）。
 - **TPU ≠ 通用**：自定义 CUDA 内核多的机器人仿真栈仍偏 GPU。
 - **运维复杂度**：裸 VM 与 Vertex 托管能力差距大。
 
-## 与其他页面的关系
+## 关联页面
 
 - [国外 GPU 云平台选型](../comparisons/international-gpu-cloud-platforms.md)
 - [Google Colab](./google-colab.md) — 轻量入口

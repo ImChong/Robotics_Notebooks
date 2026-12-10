@@ -12,6 +12,7 @@ related:
 sources:
   - ../../sources/blogs/leoinai_humanoid_robot_datacollection_2026-09-06.md
   - ../../sources/blogs/wechat_zane_hub_dexterous_hand_core_players_2026-11-03.md
+original: ../../sources/blogs/leoinai_humanoid_robot_datacollection_2026-09-06.md
 ---
 
 # Paxini（帕西尼感知科技）
@@ -57,6 +58,20 @@ flowchart LR
     C --> D["具身基础模型训练 (OmniVTLA / IL)"]
     C --> E["具身数据商城分发 (京东云/腾讯云/百度云)"]
 ```
+
+## 核心机制
+
+帕西尼 Paxini：触觉传感器–灵巧手–人形矩阵 + 万㎡级全模态实景采集工厂（津/汉等）；PXCap 手套采集视触关节数据；与京东云等共建数据商城。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
 ## 关联页面
 

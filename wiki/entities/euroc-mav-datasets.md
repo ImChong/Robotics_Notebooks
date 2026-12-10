@@ -10,7 +10,7 @@ tags:
   - ijrr2016
   - test-of-time
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
 doi: "10.1177/0278364915620033"
 venue: IJRR 2016
 related:
@@ -96,6 +96,10 @@ flowchart LR
 - **ATE（Absolute Trajectory Error）：** 全轨迹绝对位置 RMSE，衡量全局一致性
 - **RTE（Relative Trajectory Error）：** 局部段位姿漂移，衡量短期精度
 - 旋转误差（deg）作为辅助指标
+
+## 源码运行时序图
+
+**不适用**：官方 ETH ASL 发布页面仅提供多目+IMU 数据集序列与 Leica/Vicon 真值文件，不附带独立运行软件；实际轨迹评测通常配合第三方 `evo` 或 `uzh-rpg/rpg_trajectory_evaluation`。
 
 ## 工程实践
 

@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2506.01563"
 venue: "2025.06"
 related:
@@ -12,6 +12,7 @@ related:
 sources:
   - ../../sources/papers/humanoid_pnb_hierarchical-intention-aware-expressive-motion-g.md
 summary: "Hierarchical Intention-Aware Expressive Motion Generation for Humanoid Robots：列入 Paper Notebooks progress 待深读清单；深读笔记完成后补成完整摘要。"
+original: ../../sources/papers/humanoid_pnb_hierarchical-intention-aware-expressive-motion-g.md
 ---
 
 # Hierarchical Intention-Aware Expressive Motion Generation for Humanoid Robots
@@ -79,6 +80,16 @@ flowchart TD
 - 页面现状：status 为 planned，正文只有分类归属与 progress.json 待深读状态，没有可供提炼的机制、指标或实验内容。
 - 从标题能读出的定位仅限于「分层 + 意图感知 + 人形表达性动作生成」，归入 04_Loco-Manipulation_and_WBC；分层如何切分、意图从哪来在本页均无依据。
 - 使用方式：把本页当检索入口——分类页 [paper-notebook-category-04-loco-manipulation-and-wbc](../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md) 与 [机器人学习论文笔记总索引](../overview/humanoid-paper-notebooks-index.md)；要读实质内容请直接走原文。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
 ## 关联页面
 

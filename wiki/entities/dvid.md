@@ -11,11 +11,16 @@ related:
 sources:
   - ../../sources/repos/dvid.md
 summary: "Janelia FlyEM 开源的分布式分支版本化图像数据服务（Go），统一托管 TB 级 EM 体数据、labelmap、突触注释与 JSON 元数据。"
+original: ../../sources/repos/dvid.md
 ---
 
 # DVID
 
 **DVID**（*Distributed, Versioned, Image-oriented Dataservice*）是 HHMI Janelia FlyEM 团队开发的 **大尺度科学数据版本化服务**（Go 实现）。它为神经重建提供 **分支版本化** 的 HTTP API，统一托管 **TB 级 EM 体数据、分割 labelmap、突触点注释与 JSON 元数据**，并被 [Neuroglancer](./neuroglancer.md) 等客户端直接读取。
+
+## 一句话定义
+
+**DVID**：Janelia FlyEM 开源的分布式分支版本化图像数据服务（Go），统一托管 TB 级 EM 体数据、labelmap、突触注释与 JSON 元数据。
 
 ## 英文缩写速查
 
@@ -59,6 +64,10 @@ bin/dvid about
 - **运维复杂度高：** 需规划 datastore 分片、备份与监控（见 README Monitoring 节）。
 - **无 GitHub 式 PR diff：** 版本可并存，但缺少域专用协作 diff 工具。
 - **学习曲线：** 科学 API 与 datatype 概念需阅读 GUIDE.md。
+
+## 核心机制
+
+Janelia FlyEM 开源的分布式分支版本化图像数据服务（Go），统一托管 TB 级 EM 体数据、labelmap、突触注释与 JSON 元数据。
 
 ## 源码运行时序图
 

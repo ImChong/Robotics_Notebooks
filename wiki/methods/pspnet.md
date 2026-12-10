@@ -6,7 +6,7 @@ tags:
   - cnn
   - deep-learning
 status: complete
-updated: 2026-08-12
+updated: 2026-12-10
 summary: "PSPNet 通过金字塔池化模块聚合多尺度全局上下文，显著提升场景解析类语义分割精度。"
 related:
   - ../concepts/image-segmentation-taxonomy.md
@@ -14,7 +14,9 @@ related:
   - ../entities/dataset-ade20k.md
   - ../queries/robot-perception-stack-selection-loop.md
 sources:
+  - ../../sources/papers/pspnet_arxiv_1612_01105.md
   - ../../sources/courses/transformer_cv_applications_syllabus.md
+original: ../../sources/papers/pspnet_arxiv_1612_01105.md
 ---
 
 # PSPNet
@@ -77,6 +79,7 @@ CNN 分割受感受野与多尺度模块设计约束；开放集与提示分割�
 
 ## 参考来源
 
+- [pspnet_arxiv_1612_01105](../../sources/papers/pspnet_arxiv_1612_01105.md)
 - [Transformer 视觉应用课程大纲](../../sources/courses/transformer_cv_applications_syllabus.md)
 
 ## 推荐继续阅读

@@ -12,11 +12,16 @@ related:
 sources:
   - ../../sources/sites/dream-labs-dream-1.md
 summary: "Dream-1 是 Dream Labs 面向双臂平行夹爪机器人的 World Action Model API，官方称可零样本尝试未见机器人、任务与环境；目前以研究 beta 公共 API 提供，未列出开源代码或权重。"
+original: ../../sources/sites/dream-labs-dream-1.md
 ---
 
 # Dream-1
 
 **Dream-1 是 Dream Labs 提供的 World Action Model API，目标是让双臂平行夹爪机器人通过公共 API 尝试执行未见任务，而无需先为新机器人单独训练模型。**
+
+## 一句话定义
+
+**Dream-1**：Dream-1 是 Dream Labs 面向双臂平行夹爪机器人的 World Action Model API，官方称可零样本尝试未见机器人、任务与环境；目前以研究 beta 公共 API 提供，未列出开源代码或权重。
 
 ## 英文缩写速查
 
@@ -74,6 +79,10 @@ flowchart LR
 | Mantis | 45.8% |
 
 这组分数说明迁移能力因机器人本体而变化；不能将相对分数直接解释成真实环境的绝对成功率。官方页面还展示多地点测试案例，但这些示例不能替代统一的实机基准。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

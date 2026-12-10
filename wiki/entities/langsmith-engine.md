@@ -8,8 +8,7 @@ updated: 2026-11-30
 summary: "聚合重复失败，关联轨迹和代码诊断，并生成供团队审阅的修复或评测建议。"
 sources:
   - ../../sources/blogs/langsmith-langsmith-engine-official.md
-original:
-  - ../../sources/blogs/langsmith-langsmith-engine-official.md
+original: ../../sources/blogs/langsmith-langsmith-engine-official.md
 related:
   - ./langsmith.md
   - ../methods/ai-benchmark-evaluation.md
@@ -42,6 +41,10 @@ related:
 flowchart LR
   A["跟踪、反馈和评分"] --> B["聚合重复失败"] --> C["关联代码与根因假设"] --> D["候选修复与评测"] --> E["人工核对与上线后验证"]
 ```
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

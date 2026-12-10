@@ -6,7 +6,7 @@ tags:
   - imagenet
   - image-classification
 status: complete
-updated: 2026-10-01
+updated: 2026-12-10
 summary: "AlexNet（2012）以深层 CNN+ReLU+Dropout+GPU 训练在 ImageNet 上取得突破，引爆现代深度视觉浪潮。"
 related:
   - ./lenet5.md
@@ -14,7 +14,9 @@ related:
   - ../concepts/convolutional-neural-network.md
   - ../entities/transformer-cv-curriculum.md
 sources:
+  - ../../sources/papers/alexnet_nips_2012.md
   - ../../sources/courses/transformer_cv_applications_syllabus.md
+original: ../../sources/papers/alexnet_nips_2012.md
 ---
 
 # AlexNet
@@ -47,6 +49,10 @@ flowchart LR
   IMG["224 级输入"] --> CONV["多层 Conv+ReLU"] --> FC["FC+Dropout"] --> SOFT["Softmax 1000 类"]
 ```
 
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
+
 ## 工程实践
 
 | 项 | 建议 |
@@ -70,6 +76,7 @@ flowchart LR
 
 ## 参考来源
 
+- [alexnet_nips_2012](../../sources/papers/alexnet_nips_2012.md)
 - [Transformer 视觉应用课程大纲](../../sources/courses/transformer_cv_applications_syllabus.md)
 
 ## 推荐继续阅读

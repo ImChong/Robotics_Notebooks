@@ -6,8 +6,7 @@ tags: [dataset, simulation, tactile, contact-force, dexterous-manipulation]
 status: complete
 updated: 2026-11-25
 summary: "Dex-X 多任务策略在 FR3 + Sharpa 仿真中生成的 10,343 条抓举执行轨迹；同步保存五指三维接触力、机器人及物体状态和动作，主要用于力监督与接触行为学习。"
-original:
-  - ../../sources/datasets/dexx-force.md
+original: ../../sources/datasets/dexx-force.md
 sources:
   - ../../sources/datasets/dexx-force.md
   - ../../sources/papers/dex-x_arxiv_2609_07747.md
@@ -62,6 +61,10 @@ flowchart LR
 ```
 
 作者以 120 Hz 进行物理仿真，约 30 Hz 保存状态。筛选要求从首帧完整执行，无记录的交互失败，最终物体误差低于 3 cm / 30°，抬升超过 3 cm 且无记录的抬升后掉落。此门槛用于选公开样本，不代表策略成功率。
+
+## 源码运行时序图
+
+**不适用**：本节点记录数据集本体规格、采集传感器配置、标注格式与使用许可，未伴随需独立编排的官方可运行策略/仿真源码实现（若含第三方引用工具链亦不冒充数据集本体源码）。
 
 ## 工程实践
 

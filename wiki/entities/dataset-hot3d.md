@@ -5,7 +5,7 @@ tags:
   - hand-object
   - egocentric
   - tracking
-status: draft
+status: complete
 updated: 2026-10-20
 summary: "头戴设备采集的手-物三维追踪数据：833 分钟、370 万张以上图像、33 种刚体物体。"
 related:
@@ -14,7 +14,9 @@ related:
   - ../methods/diffusion-policy.md
   - ../methods/vla.md
 sources:
+  - ../../sources/datasets/dataset-hot3d.md
   - ../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md
+original: ../../sources/datasets/dataset-hot3d.md
 ---
 
 # HOT3D
@@ -61,6 +63,21 @@ flowchart LR
     OUT --> TRACK["第一视角三维手部与物体追踪基准"]
 ```
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant D as hot3d/data_downloader/dataset_downloader_base_main.py
+    participant L as hot3d/data_loaders/AriaDataProvider.py
+    participant V as hot3d/Hot3DVisualizer.py
+    participant B as hot3d/clips/bop_format_converters/
+    D->>L: 下载并按 VRS 原生格式解析 Aria/Quest3 多目流、手部与物体 6D 标注
+    L->>V: 通过 Rerun-SDK 在 Hot3DVisualizer.py 渲染时间同步三维交互可视化
+    L->>B: 也可经 hot3d_clips_to_bop_scenewise.py 转为标准 BOP 评测片段格式
+```
+上述时序依据 `facebookresearch/hot3d` 官方工具箱 `hot3d/data_downloader/`、`data_loaders/`、`Hot3DVisualizer.py` 与 `clips/bop_format_converters/`。
+
 ## 工程实践
 
 | 项 | 说明 |
@@ -81,6 +98,7 @@ flowchart LR
 
 ## 参考来源
 
+- [dataset-hot3d](../../sources/datasets/dataset-hot3d.md)
 - [2026-10-19 公众号综述：全球 85 个具身智能数据集全景](../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md)
 
 ## 推荐继续阅读

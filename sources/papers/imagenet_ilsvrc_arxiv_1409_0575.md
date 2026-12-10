@@ -1,5 +1,8 @@
 # ImageNet Large Scale Visual Recognition Challenge（IJCV 2015 / arXiv:1409.0575）
 
+- **核对范围：** 已通读 arXiv:1409.0575 PDF 全文（pdftotext 提取与正文核对）及仓库入口（如有）。
+- **通读：** 已完成
+
 > 论文来源归档（ingest · 数据集 / benchmark 一手资料）
 
 - **标题：** ImageNet Large Scale Visual Recognition Challenge

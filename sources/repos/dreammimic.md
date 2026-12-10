@@ -1,4 +1,7 @@
 # DreamMimic（视觉全身 Mimic 占位仓）
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://github.com/DreamMimic/DreamMimic，5824 字符）。
+- **通读：** 已完成
+
 
 > 来源归档
 

@@ -10,7 +10,7 @@ tags:
   - westlake
   - sjtu
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2610.14564"
 original: ../../sources/papers/cmpo-chunk-wise-model-based-policy-optimization_arxiv_2610_14564.md
 related:
@@ -76,6 +76,10 @@ flowchart LR
   V --> G[梯度回传到 actor]
   A --> X[只执行第一个动作]
 ```
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

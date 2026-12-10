@@ -1,5 +1,8 @@
 # GenCeption 项目页（genception.github.io）
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://genception.github.io/，HTTP 200 可读文本 8040 字符）。
+- **通读：** 已完成
+
 > 来源归档（ingest 配套站点）
 
 - **URL：** <https://genception.github.io/>

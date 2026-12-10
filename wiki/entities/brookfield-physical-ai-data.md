@@ -10,6 +10,7 @@ related:
   - ../concepts/data-flywheel.md
 sources:
   - ../../sources/blogs/leoinai_humanoid_robot_datacollection_2026-09-06.md
+original: ../../sources/blogs/leoinai_humanoid_robot_datacollection_2026-09-06.md
 ---
 
 # Brookfield Physical AI Data（地产数据场景）
@@ -53,6 +54,24 @@ flowchart LR
   Note["对照轴：复用既有物业网络 vs Paxini 自建工厂"] -.-> Sites
 ```
 
+## 核心机制
+
+Brookfield 等地产运营商：跨大型物业组合采集机器人训练数据的合作叙事；与 Paxini 自建工厂形成「地产即数据车间」对照轴。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
+
 ## 关联页面
 
 - [Paxini](./paxini.md)
@@ -64,3 +83,8 @@ flowchart LR
 ## 参考来源
 
 - [LeoInAI Substack 摘录](../../sources/blogs/leoinai_humanoid_robot_datacollection_2026-09-06.md)
+
+## 推荐继续阅读
+
+- [paxini](./paxini.md)
+- [humanoid-robot-data-collection-landscape](../queries/humanoid-robot-data-collection-landscape.md)

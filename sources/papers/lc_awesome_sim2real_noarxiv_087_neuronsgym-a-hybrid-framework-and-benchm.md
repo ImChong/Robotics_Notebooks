@@ -1,5 +1,8 @@
 # NeuronsGym: A Hybrid Framework and Benchmark for Robot Tasks with Sim2Real Policy Learning
 
+- **核对范围：** 已通读开放获取原文全文（OA_PDF，来源 https://arxiv.org/pdf/2302.03385）并核对标题与核心方法。
+- **通读：** 已完成
+
 > 来源归档（LongchaoDa AwesomeSim2Real 策展索引级）
 
 - **列表：** [AwesomeSim2Real](https://github.com/LongchaoDa/AwesomeSim2Real)

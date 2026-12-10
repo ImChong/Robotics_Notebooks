@@ -5,7 +5,7 @@ tags:
   - real-robot
   - bimanual
   - vla
-status: draft
+status: complete
 updated: 2026-10-20
 summary: "腾讯 HyVLA-0.5 预训练用双臂操作数据：指尖式 UMI 采集加光学动捕，本次开源 2,163 小时。"
 related:
@@ -14,7 +14,9 @@ related:
   - ../tasks/manipulation.md
   - ../methods/imitation-learning.md
 sources:
+  - ../../sources/datasets/dataset-hy-embodied-0-5-vla-data.md
   - ../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md
+original: ../../sources/datasets/dataset-hy-embodied-0-5-vla-data.md
 ---
 
 # Hy-Embodied-0.5-VLA-Data
@@ -61,6 +63,10 @@ flowchart LR
     CORPUS --> OPEN["开源约 20% 子集（2,163 小时 / 25 万+ 片段，LeRobot v3.0 结构）"]
 ```
 
+## 源码运行时序图
+
+**不适用**：本节点记录数据集本体规格、采集传感器配置、标注格式与使用许可，未伴随需独立编排的官方可运行策略/仿真源码实现（若含第三方引用工具链亦不冒充数据集本体源码）。
+
 ## 工程实践
 
 | 项 | 说明 |
@@ -82,6 +88,7 @@ flowchart LR
 
 ## 参考来源
 
+- [dataset-hy-embodied-0-5-vla-data](../../sources/datasets/dataset-hy-embodied-0-5-vla-data.md)
 - [2026-10-19 公众号综述：全球 85 个具身智能数据集全景](../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md)
 
 ## 推荐继续阅读

@@ -4,10 +4,9 @@ project_id: alphanav-route-bearing-vln
 arxiv: "2611.34561"
 tags: [paper, vln, navigation, imitation-learning, dagger, qwen]
 status: complete
-updated: 2026-11-29
+updated: 2026-12-10
 summary: "AlphaNav 以 Qwen3-VL-2B 和 LoRA 预测机体系路线方位，结合 DAgger 重标注偏航或离开专家路线的状态。R2R-CE 未见建筑三种子 53.3% 成功；验证限于仿真。"
-original:
-  - ../../sources/papers/alphanav_arxiv_2611_34561.md
+original: ../../sources/papers/alphanav_arxiv_2611_34561.md
 sources:
   - ../../sources/papers/alphanav_arxiv_2611_34561.md
 related:
@@ -78,6 +77,10 @@ flowchart LR
 
 - 论文对照 [StreamVLN](paper-rcl-2507-05240-streamvln-streaming-vision-and-language-navigati.md) 与 [NaVILA](paper-notebook-navila-legged-robot-vision-language-action-model.md)：分别报告 52.8% 和 54.0% R2R-CE SR，AlphaNav 使用更小的骨干达到相近成功率；不同论文训练数据及测时硬件不可视为同机对照。
 - 输出机体系方向的作用不同于仅生成图像平面目标像素：同权重扫描对照直接测了改变转向规则的效果，没有证明每种方位模型都优于图像路点。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

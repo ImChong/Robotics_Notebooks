@@ -23,11 +23,16 @@ sources:
   - ../../sources/sites/gpushare.md
   - ../../sources/sites/ai-galaxy.md
 summary: "国内 GPU 云租卡全景选型：AutoDL、算力自由、矩池云、Featurize、恒源云、智星云六平台并列对比；机器人 RL 须区分 headless 训练、图形仿真桌面链路与存储/OSS 路径差异。"
+original: ../../sources/sites/autodl.md
 ---
 
 # 国内 GPU 云平台选型（机器人学习与仿真）
 
 本地工作站不足以支撑 [Isaac Lab](../entities/isaac-lab.md)、mjlab 或多卡 [PPO](../methods/reinforcement-learning.md) 时，国内研究者常租用 **GPU 容器云/算力市场**。本页并列六类主流平台；**国外平台**见 [国外 GPU 云平台选型](international-gpu-cloud-platforms.md)。
+
+## 一句话定义
+
+**国内 GPU 云平台选型**：国内 GPU 云租卡全景选型：AutoDL、算力自由、矩池云、Featurize、恒源云、智星云六平台并列对比；机器人 RL 须区分 headless 训练、图形仿真桌面链路与存储/OSS 路径差异。
 
 ## 英文缩写速查
 
@@ -51,6 +56,11 @@ summary: "国内 GPU 云租卡全景选型：AutoDL、算力自由、矩池云�
 | **Featurize** | [featurize](../entities/featurize.md) | 在线实验室、**超大免费磁盘**、PRO 6000 96GB |
 | **恒源云** | [gpushare](../entities/gpushare.md) | **OSS 先传后开实例**、包周灵活 |
 | **智星云** | [ai-galaxy](../entities/ai-galaxy.md) | 云主机 + **裸金属** + **NVLink 容器** |
+
+## 为什么重要
+
+- 为国内 GPU 云平台选型研究与工程实践提供明确的方法基线、系统边界与可复现参考。
+- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
 
 ## 核心特性对比
 
@@ -107,7 +117,12 @@ flowchart TD
 5. **自动释放**：关机 10–15 天策略各异；长期闲置须释放或备份。
 6. **实验追踪**：租卡只解决算力；曲线与 checkpoint 仍用 [TensorBoard](../entities/tensorboard.md) / [W&B](../entities/weights-and-biases.md)。
 
-## 常见误区
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 - **「平台榜第一名 = 你的最优解」**：竞价/活动价、区域库存、镜像版本差异很大，应用小额试跑验证。
 - **「关机就不花钱」**：扩展存储、部分预留实例仍计费。
@@ -117,6 +132,10 @@ flowchart TD
 - **「公共模型存储一定是加分项」**：不同卡型所需的二次量化模型往往不通用，公共盘里的权重常只适配特定场景；有平台（如[算力自由](../entities/gpufree.md)）明确选择不做公共模型库，把成本压到卡时价格上。
 - **「文档给几颗星」不适合当选型依据**：各家文档受众不同（新手教学 vs 假定用户是专家的结论型文档），本页已把打分改为**风格描述**，实际以官方文档 + 小额试跑为准。
 - **价格要现查**：本页不维护实时价格；卡时价、活动价与库存变动快（算力自由自述同规格比同类低 30%–60%，属**厂商说法**，未经本站独立比价）。
+
+## 核心机制
+
+国内 GPU 云租卡全景选型：AutoDL、算力自由、矩池云、Featurize、恒源云、智星云六平台并列对比；机器人 RL 须区分 headless 训练、图形仿真桌面链路与存储/OSS 路径差异。
 
 ## 关联页面
 

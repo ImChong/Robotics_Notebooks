@@ -8,7 +8,7 @@ tags:
   - video
   - wayve
 status: complete
-updated: 2026-11-06
+updated: 2026-12-10
 venue: "Technical Report"
 arxiv: "2309.17080"
 related:
@@ -23,6 +23,7 @@ sources:
   - ../../sources/papers/e2e_ad_gaia1.md
   - ../../sources/sites/wayve-gaia1.md
 summary: "GAIA-1（arXiv:2309.17080，Technical Report）：约 90 亿参数的驾驶世界模型：把历史视频、文本指令与自车动作编成离散 token，像语言模型一样预测未来视频帧。 开源：未开源。"
+original: ../../sources/papers/e2e_ad_gaia1.md
 ---
 
 # GAIA-1（GAIA-1: A Generative World Model for Autonomous Driving · arXiv:2309.17080）

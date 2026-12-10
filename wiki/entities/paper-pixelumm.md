@@ -3,7 +3,7 @@ type: entity
 project_id: pixelumm
 tags: [paper, multimodal, vision, image-generation, video-generation, nvidia]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
 arxiv: "2609.38597"
 project: "https://nv-tlabs.github.io/PixelUMM/"
 code: "https://github.com/nv-tlabs/PixelUMM"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/sites/pixelumm-project.md
   - ../../sources/repos/nv-tlabs-pixelumm.md
 summary: "PixelUMM 以 16×16 RGB patch 和 4×16×16 视频 tubelet 直接建模像素；Qwen3-8B MoT 将理解与生成参数分工、共享自注意力，统一图像/视频理解和生成。"
+original: ../../sources/papers/pixelumm_arxiv_2609_38597.md
 ---
 
 # PixelUMM：Encoder-Free Unified Image and Video Understanding and Generation
@@ -158,3 +159,8 @@ sequenceDiagram
 - [官方项目页与实验汇总](../../sources/sites/pixelumm-project.md)
 - [官方源码与权重许可核查](../../sources/repos/nv-tlabs-pixelumm.md)
 - [arXiv:2609.38597](https://arxiv.org/abs/2609.38597) · [项目页](https://nv-tlabs.github.io/PixelUMM/) · [代码](https://github.com/nv-tlabs/PixelUMM) · [模型卡](https://huggingface.co/nvidia/PixelUMM)
+
+## 推荐继续阅读
+
+- [hub-vision-backbone](../overview/hub-vision-backbone.md)
+- [generative-vision-pretraining](../concepts/generative-vision-pretraining.md)

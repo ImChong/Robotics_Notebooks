@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, marl, motion-tracking, imitation-learning, reinforcement-learning, ppo, caregiving, human-human-interaction, phc, cvpr2026, cmu, keio]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2603.11346"
 venue: "CVPR 2026"
 related:
@@ -20,11 +20,16 @@ sources:
   - ../../sources/papers/assistmimic_arxiv_2603_11346.md
   - ../../sources/sites/yutoshibata07-assistmimic-github-io.md
 summary: "AssistMimic（arXiv:2603.11346，CVPR 2026）将紧密接触的双人 assistive 动作模仿表述为 MARL：联合训练 supporter/recipient 的 PHC 式 tracking 策略，以单人 prior 零填充初始化、recipient-adaptive 动态参考重定向与接触促进奖励解决高接触探索，在 Inter-X / HHI-Assist 上首次稳定跟踪力交换参考并泛化至未见动力学与扩散生成交互。"
+original: ../../sources/papers/assistmimic_arxiv_2603_11346.md
 ---
 
 # AssistMimic（Learning to Assist: Physics-Grounded Human-Human Control）
 
 **AssistMimic** 是 CMU 与庆应等团队的 **物理仿真双人 assistive 交互 tracking** 论文（arXiv:2603.11346，项目页标注 **CVPR 2026**）：把 **扶起、床椅护理** 等 **力交换、紧密接触** 的人–人 MoCap 序列，从「单人 GMT + kinematic replay」推进到 **supporter 与 recipient 联合优化的 MARL**，并报告在 **Inter-X Help-up** 与 **HHI-Assist** 基准上 **首次** 稳定复现 assistive 参考。
+
+## 一句话定义
+
+**AssistMimic**：AssistMimic（arXiv:2603.11346，CVPR 2026）将紧密接触的双人 assistive 动作模仿表述为 MARL：联合训练 supporter/recipient 的 PHC 式 tracking 策略，以单人 prior 零填充初始化、recipient-adaptive 动态参考重定向与接触促进奖励解决高接触探索，在 Inter-X / HHI-Assist 上首次稳定跟踪力交换参考并泛化至未见动力学与扩散生成交互。
 
 ## 英文缩写速查
 
@@ -111,6 +116,15 @@ flowchart TB
 - 主要风险是 **reward hacking**：去掉 contact reward 后 HHI-Assist seen SR 反升到 **97.7%**，说明高 SR 不等于交互正确，ablation 必须分数据集读。
 - 适用边界：主证据在 **物理引擎人形 avatar**，与真机护理部署仍隔 sim2real、感知与安全层；观测是本体 + 伙伴 kinematics/力，不解决视觉遮挡下的 online 估计；极端错误的 MoCap 参考仍会失败。
 - 与相邻工作的分工：[InterMimic](./paper-bfm-15-intermimic.md) / [InterPrior](./paper-interprior.md) 做 **人–物 HOI**，[Rhythm](./paper-rhythm-dual-humanoid-interaction.md) 做 **对称双 humanoid 社交且有双 G1 真机**；本文占 **非对称护理角色 + 力交换** 这一格。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 常见误区或局限
 

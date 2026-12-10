@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, google-deepmind, alphago, deep-rl, mcts, go]
 status: complete
-updated: 2026-10-10
+updated: 2026-12-10
 project_id: alphago
 venue: "Nature 2016"
 doi: "10.1038/nature16961"
@@ -15,11 +15,16 @@ sources:
   - ../../sources/papers/alphago-nature-2016.md
   - ../../sources/sites/alphago-deepmind.md
 summary: "AlphaGo（Silver et al., Nature 2016）将人类棋谱监督学习、自我对弈强化学习、策略/价值网络与蒙特卡洛树搜索组合，首次击败职业围棋选手。"
+original: ../../sources/papers/alphago-nature-2016.md
 ---
 
 # AlphaGo：深度策略/价值网络与树搜索
 
 **一句话定义：** AlphaGo 是一个围棋系统，用策略网络缩小搜索范围、用价值网络估计局面，再以蒙特卡洛树搜索（MCTS）挑选落子。
+
+## 一句话定义
+
+**AlphaGo：深度策略/价值网络与树搜索**：AlphaGo（Silver et al., Nature 2016）将人类棋谱监督学习、自我对弈强化学习、策略/价值网络与蒙特卡洛树搜索组合，首次击败职业围棋选手。
 
 ## 英文缩写速查
 
@@ -72,6 +77,14 @@ flowchart LR
 2. 人类棋谱提供启动信号，自我对弈再把策略推到人类数据之外。
 3. MCTS 是执行时决策的一部分；只复现网络并不等于复现完整 AlphaGo。
 4. 结果来自可模拟、规则明确的棋类，迁移到机器人时还要补连续动作、真实动力学与安全约束。
+
+## 核心机制
+
+AlphaGo（Silver et al., Nature 2016）将人类棋谱监督学习、自我对弈强化学习、策略/价值网络与蒙特卡洛树搜索组合，首次击败职业围棋选手。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践与开源状态
 

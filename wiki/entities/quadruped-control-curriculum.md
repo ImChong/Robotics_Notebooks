@@ -1,5 +1,4 @@
 ---
-
 type: entity
 tags: [course, quadruped, reinforcement-learning, sim2real, locomotion, curriculum, motrix]
 status: complete
@@ -22,6 +21,10 @@ summary: "四足控制 L0 策展：具身智能研究室《从动力学建模到
 # 四足控制学习策展（仿真 → RL → 实机）
 
 **一句话：** 四足 loco 的完整工程闭环是 **建模 → 辨识 → 并行 RL → 域随机化 → 摩擦补偿与蒸馏 → 导航集成**；本页把 [《四足机器人：从动力学建模到强化学习》](../../sources/courses/quadruped_control_simulation_rl_curriculum.md) 八章大纲整理成可执行路线，并接到 [运动控制成长路线](../../roadmap/motion-control.md) 与 [四足机器人](./quadruped-robot.md)。
+
+## 一句话定义
+
+**四足控制学习策展**：四足控制 L0 策展：具身智能研究室《从动力学建模到强化学习》八章大纲，映射 URDF/SysID/PPO/DR/Sim2Real/分层导航与四个 Project。
 
 ## 英文缩写速查
 
@@ -112,13 +115,22 @@ flowchart LR
 - 8.1 IROS 案例 → [Quadruped Robot](./quadruped-robot.md)、[MATRiX](./matrix-simulation-platform.md)
 - Project 4 → [Navigation SLAM Autonomy Stack](../overview/navigation-slam-autonomy-stack.md)
 
-## 常见误区
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 - **跳过 Ch2 直接 PPO**：不懂 $M$、$g$ 与欠驱动结构，奖励和 obs 设计只能靠试错。
 - **只做 DR 不做 SysID**：随机化范围与真机参数脱节，反而训练更慢。
 - **导航与运动策略硬耦合**：应通过分层栈把 VLN/规划与 RL loco 解耦（见第 7 章）。
 
-## 与其他页面的关系
+## 核心机制
+
+四足控制 L0 策展：具身智能研究室《从动力学建模到强化学习》八章大纲，映射 URDF/SysID/PPO/DR/Sim2Real/分层导航与四个 Project。
+
+## 关联页面
 
 - 平台：[四足机器人](./quadruped-robot.md)、[Unitree](./unitree.md)、[Legged Gym](./legged-gym.md)
 - 对比：[MPC vs RL](../comparisons/mpc-vs-rl.md)、[PPO vs SAC](../comparisons/ppo-vs-sac.md)

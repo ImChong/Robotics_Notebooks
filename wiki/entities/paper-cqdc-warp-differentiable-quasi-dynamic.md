@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, simulation, differentiable-simulation, quasi-dynamic, gpu, model-predictive-control, contact-rich]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
 project_id: cqdc-warp
 arxiv: "2610.21349"
 related:
@@ -14,11 +14,16 @@ sources:
   - ../../sources/papers/cqdc-warp_arxiv_2610_21349.md
   - ../../sources/raw/wechat_senlanke_manipulation_33_papers_2026-10-12_16.md
 summary: "CQDC-Warp（arXiv:2610.21349）：GPU 加速的可微准动态仿真器，用于批量 MPC 与接触引导的轨迹优化；摘要报告在 Allegro 手内旋转基准的 17,408 次试验中成功率 79.8%，高于 CFree（73.7%）与 IMPACT（65.2%）。"
+original: ../../sources/papers/cqdc-warp_arxiv_2610_21349.md
 ---
 
 # CQDC-Warp：GPU 加速的可微准动态仿真
 
 **CQDC-Warp 把准动态接触仿真放到 GPU 上并保持可微，使接触引导的轨迹优化可以批量运行。**
+
+## 一句话定义
+
+**CQDC-Warp：GPU 加速的可微准动态仿真**：CQDC-Warp（arXiv:2610.21349）：GPU 加速的可微准动态仿真器，用于批量 MPC 与接触引导的轨迹优化；摘要报告在 Allegro 手内旋转基准的 17,408 次试验中成功率 79.8%，高于 CFree（73.7%）与 IMPACT（65.2%）。
 
 ## 英文缩写速查
 
@@ -68,6 +73,10 @@ flowchart TD
 
 - **批量可微仿真：** GPU 上并行运行多条候选轨迹。
 - **接触引导：** 在规划前指定意图接触，并以软代价鼓励其出现；接触几何与摩擦响应由仿真动力学决定，不预设接触模式时间表。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

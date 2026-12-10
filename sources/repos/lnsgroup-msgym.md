@@ -1,4 +1,7 @@
 # LNSGroup/msgym
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://github.com/LNSGroup/msgym，6153 字符）。
+- **通读：** 已完成
+
 
 > 来源归档
 

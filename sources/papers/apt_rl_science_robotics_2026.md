@@ -1,5 +1,8 @@
 # Agile Perceptive Multi-Skill Locomotion for Quadrupedal Robots in the Wild（Science Robotics, 2026）
 
+- **核对范围：** 已通读 arXiv:2607.13579 PDF 全文（pdftotext 提取与正文核对）及仓库入口（如有）。
+- **通读：** 已完成
+
 > 来源归档（ingest）
 
 - **标题：** Agile perceptive multi-skill locomotion for quadrupedal robots in the wild

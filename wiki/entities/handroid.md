@@ -2,7 +2,7 @@
 type: entity
 tags: [humanoid, dexterous-hand, hardware, open-source, desktop-scale, morphology-reconfiguration, reinforcement-learning, imitation-learning, teleoperation, unc-chapel-hill, stanford]
 status: complete
-updated: 2026-11-15
+updated: 2026-12-10
 related:
   - ../tasks/manipulation.md
   - ../tasks/loco-manipulation.md
@@ -11,8 +11,7 @@ related:
   - ./paper-loco-manip-161-141-toddlerbot.md
   - ./open-source-humanoid-hardware.md
   - ../queries/dexterous-data-collection-guide.md
-original:
-  - ../../sources/papers/handroid_arxiv_2607_16187.md
+original: ../../sources/papers/handroid_arxiv_2607_16187.md
 sources:
   - ../../sources/papers/handroid_arxiv_2607_16187.md
   - ../../sources/sites/handroid-org.md
@@ -118,6 +117,10 @@ flowchart LR
 | **人形** | 行走、转向、蹲起 | **ZMP 规划** → **LIPM+LQR** CoM → **Mink IK** → **RL 跟踪** |
 | **人形** | 俯卧撑、引体向上 | **Viser 关键帧** 插值或作 RL 参考 |
 | **跨形态** | 切换 → 行走 → Franka 对接 → 灵巧放置 | 长时程 **loco-manipulation** 演示 |
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

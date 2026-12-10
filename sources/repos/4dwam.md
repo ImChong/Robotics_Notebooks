@@ -6,6 +6,9 @@
 - **许可：** 仓内无根级 SPDX LICENSE；`FastWAM/` 子树含 LICENSE 文件
 - **配套论文：** [arXiv:2608.08023](https://arxiv.org/abs/2608.08023) — [`sources/papers/4d_wam_arxiv_2608_08023.md`](../papers/4d_wam_arxiv_2608_08023.md)
 - **入库日期：** 2026-08-17
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://github.com/lishanyqy/4DWAM，6752 字符）。
+- **通读：** 已完成
+
 
 ## 一句话说明
 

@@ -1,5 +1,8 @@
 # Asymmetric Actor Critic for Image-Based Robot Learning
 
+- **核对范围：** 已通读开放获取原文全文（OA_PDF，来源 https://doi.org/10.15607/rss.2018.xiv.008）并核对标题与核心方法。
+- **通读：** 已完成
+
 > 来源归档（LongchaoDa AwesomeSim2Real 策展索引级）
 
 - **列表：** [AwesomeSim2Real](https://github.com/LongchaoDa/AwesomeSim2Real)

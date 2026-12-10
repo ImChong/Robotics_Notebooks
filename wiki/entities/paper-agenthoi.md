@@ -4,15 +4,14 @@ project_id: agenthoi
 arxiv: "2612.07435"
 project: https://agenthoi.github.io/
 status: complete
-updated: 2026-12-08
+updated: 2026-12-10
 summary: "在冻结的全身行为基础模型上，用仿真验证并保存新的接触交互程序，无需为每项新技能重训控制器。"
 related:
   - ../methods/agentic-manipulation-policies.md
   - ../tasks/loco-manipulation.md
 sources:
   - ../../sources/papers/agenthoi.md
-original:
-  - ../../sources/papers/agenthoi.md
+original: ../../sources/papers/agenthoi.md
 ---
 
 # AgentHOI：为冻结的全身控制器扩展交互技能｜A Promptable Agentic Framework for Robust Humanoid-Object Interaction
@@ -60,6 +59,10 @@ flowchart LR
 ## 与其他工作对比
 
 与只调单一奖励的对照不同，AgentHOI 允许不同阶段切换潜变量；论文也单列固定程序的基线。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

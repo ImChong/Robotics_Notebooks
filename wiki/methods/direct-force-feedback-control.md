@@ -16,7 +16,6 @@ sources:
   - ../../sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
 ---
 
-
 # Direct Force Feedback Control（直接力反馈控制）
 
 直接力反馈：以目标接触力为设定值，力传感器闭环直接调节执行器输出，结构最简单。

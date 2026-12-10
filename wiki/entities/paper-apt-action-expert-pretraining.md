@@ -8,7 +8,7 @@ tags:
   - corl-2026
   - zju
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2606.12366"
 related:
   - ../methods/vla.md
@@ -77,6 +77,22 @@ flowchart TD
 - **层级门控融合：** h_in^(i+1) = h_out^(i) + σ(ŵ_i)·φ_i(v,ℓ)，ŵ_i 为可学习标量，从 Qwen3-VL 等间隔取 N 个中间层特征。
 - **两阶段落在同一网络：** Stage 1 只激活 N/2 层且屏蔽语言；Stage 2 在每层后插入新层，原层从 Stage 1 初始化，新层用 mRoPE 专管语言对齐。与 BayesVLA 冻结先验不同，APT 联合优化全部层。
 - **动作表示：** 相机坐标系下 3 维平移 + 6D 旋转 + 夹爪宽度共 10 维，动作块长 32。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant T as scripts/train.sh / apt/train.py
+    participant V as vlm.py (Qwen3-VL) + action_expert.py
+    participant S as apt.infer.remote_service (Pyro4 + shm_transport)
+    participant E as examples/libero/eval_libero_pred.py
+    T->>V: 通过 train.sh / finetune.sh 联合训练两阶段门控融合 Action Expert 与 VLA
+    V->>S: 启动命名服务 pyro4-ns 与共享内存远程推理服务
+    E->>S: 评测客户端通过 shm_transport 提交多视角图像与文本指令
+    S-->>E: 异步回传高频预测动作序列完成 LIBERO 与真机任务评测
+```
+上述时序依据 `xukechun/APT` 仓库 `scripts/train.sh`、`apt/train.py`、`apt/infer/remote_service` 与 `examples/libero/eval_libero_pred.py`。
 
 ## 工程实践
 

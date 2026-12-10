@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, amp, motion-prior, adversarial-imitation, dynamic-interaction, goalkeeper, sim2real, unitree-g1, hku, shanghai-ai-lab]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2510.18002"
 venue: arXiv
 code: https://github.com/InternRobotics/Humanoid-Goalkeeper
@@ -21,6 +21,7 @@ sources:
   - ../../sources/papers/humanoid_amp_survey_13_humanoid_goalkeeper_learning_from_position_condi.md
   - ../../sources/papers/humanoid_amp_survey_19_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_amp_motion_prior_survey.md
+original: ../../sources/papers/humanoid_goalkeeper_arxiv_2510_18002.md
 ---
 
 # Humanoid Goalkeeper：位置条件化任务–运动约束守门
@@ -113,7 +114,16 @@ flowchart TB
 - 能力边界要按数字读：仿真 $E_{\text{succ}}\approx 80.9\%$、真机 MoCap **21/30**，属于「宽范围内可用」而非「可靠拦截」；非分区基线还会过拟合一侧，说明路由信号一旦缺失能力就塌回单侧。
 - 与 [MoRE #08](./paper-amp-survey-08-more.md) 同为多判别器，但路由信号从用户 gait 命令换成球落点区域，面向的是 **动态物体交互** 而非地形 locomotion；同一框架已泛化到躲球与抓球。
 
-## 常见误区
+## 源码运行时序图
+
+**不适用**：官方仓 `InternRobotics/Humanoid-Goalkeeper` 截至本次核查为空仓库（0 文件），尚无可运行代码。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 1. **不是相位跟踪守门动画：** 无固定 time phase；AMP 约束 **风格分布**，任务奖励决定 **何时伸手、哪只手**。
 2. **≠ MoRE 步态命令：** MoRE 按 **用户 gait** 切换判别器；本文按 **球落点区域** 切换，且面向 **动态物体交互** 而非地形 locomotion。
@@ -127,7 +137,7 @@ flowchart TB
 - **真机：** 5 人制门 3 m×2 m；MoCap **21/30**；右侧非分区基线易 **过拟合一侧**（Fig. 6 轨迹对比）。
 - **扩展任务：** 躲球（跳/蹲）、抓球——同一框架泛化。
 
-## 与其他页面的关系
+## 关联页面
 
 - [Humanoid Soccer](../tasks/humanoid-soccer.md) — 守门任务需同时检查落点条件、扑救覆盖与扑救后稳定，不能仅用动作自然度评价。
 

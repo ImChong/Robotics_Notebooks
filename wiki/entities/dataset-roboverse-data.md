@@ -5,7 +5,7 @@ tags:
   - sim
   - cross-embodiment
   - benchmark
-status: draft
+status: complete
 updated: 2026-10-20
 summary: "统一格式仿真机器人数据集：约 50 万条轨迹、276 类任务，配套 MetaSim 多模拟器统一接口。"
 related:
@@ -15,7 +15,9 @@ related:
   - ../methods/imitation-learning.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
 sources:
+  - ../../sources/datasets/dataset-roboverse-data.md
   - ../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md
+original: ../../sources/datasets/dataset-roboverse-data.md
 ---
 
 # RoboVerse Data
@@ -61,6 +63,10 @@ flowchart LR
     DATA --> EVAL["跨仿真与跨本体任务迁移（IL / RL）与按泛化层级统一评测"]
 ```
 
+## 源码运行时序图
+
+**不适用**：本节点记录 RoboVerse Data 合成轨迹数据规格（未在本批检出并审计上游 `RoboVerseOrg/RoboVerse` 全量代码入口，故暂不附源码运行时序）。
+
 ## 工程实践
 
 | 项 | 说明 |
@@ -83,6 +89,7 @@ flowchart LR
 
 ## 参考来源
 
+- [dataset-roboverse-data](../../sources/datasets/dataset-roboverse-data.md)
 - [2026-10-19 公众号综述：全球 85 个具身智能数据集全景](../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md)
 
 ## 推荐继续阅读

@@ -1,5 +1,4 @@
 ---
-
 type: entity
 tags:
   - quadruped
@@ -11,7 +10,7 @@ tags:
   - point-cloud
   - kaist
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2409.19709"
 venue: "IEEE T-RO 2026"
 related:
@@ -24,8 +23,7 @@ related:
   - ../tasks/stair-obstacle-perceptive-locomotion.md
   - ./unitree.md
   - ./paper-walk-these-ways-quadruped-mob.md
-original:
-  - ../../sources/papers/dreamwaq_plus_arxiv_2409_19709.md
+original: ../../sources/papers/dreamwaq_plus_arxiv_2409_19709.md
 sources:
   - ../../sources/papers/dreamwaq_plus_arxiv_2409_19709.md
   - ../../sources/sites/dreamwaqpp-github-io.md
@@ -122,6 +120,10 @@ flowchart TB
 | **Walk These Ways** | 本体 + 命令条件步态 | Teacher–Student | 侧重 **步态参数化**，非 3D 障碍前瞻 |
 | **高度图 / elevation map RL** | 2.5D 地图 | 多为单阶段或蒸馏 | 依赖 **地图维护**；本文用 **原始点云 + 短记忆** |
 | **极端跑酷 / parkour** | 深度端到端 | 单阶段 | 更重 **极限动作**；DreamWaQ++ 强调 **多模态弹性与传感器失效回退** |
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

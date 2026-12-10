@@ -4,7 +4,7 @@ tags:
   - dataset
   - articulated-object
   - simulation-asset
-status: draft
+status: complete
 updated: 2026-10-20
 summary: "2,346 个可交互铰接三维模型、覆盖 46 类，标注部件运动类型、关节轴与运动范围。"
 related:
@@ -13,7 +13,9 @@ related:
   - ../methods/diffusion-policy.md
   - ../methods/vla.md
 sources:
+  - ../../sources/datasets/dataset-partnet-mobility.md
   - ../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md
+original: ../../sources/datasets/dataset-partnet-mobility.md
 ---
 
 # PartNet-Mobility（SAPIEN）
@@ -60,6 +62,10 @@ flowchart LR
     SIM --> TASK2["ManiSkill 等铰接物体操作仿真基准"]
 ```
 
+## 源码运行时序图
+
+**不适用**：本节点记录数据集本体规格、采集传感器配置、标注格式与使用许可，未伴随需独立编排的官方可运行策略/仿真源码实现（若含第三方引用工具链亦不冒充数据集本体源码）。
+
 ## 工程实践
 
 | 项 | 说明 |
@@ -80,6 +86,7 @@ flowchart LR
 
 ## 参考来源
 
+- [dataset-partnet-mobility](../../sources/datasets/dataset-partnet-mobility.md)
 - [2026-10-19 公众号综述：全球 85 个具身智能数据集全景](../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md)
 
 ## 推荐继续阅读

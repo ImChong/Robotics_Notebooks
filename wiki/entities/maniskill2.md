@@ -1,10 +1,9 @@
 ---
-
 type: entity
 tags: [entity, simulator, manipulation, benchmark, sapien, generalization, ucsd]
 status: complete
 updated: 2026-12-10
-original: ../../sources/blogs/wechat_shenlan_sim_platforms_top8_decade.md
+original: ../../sources/papers/maniskill2_arxiv_2302_04659.md
 related:
   - ../queries/embodied-eval-benchmark-selection-loop.md
   - ./sapien.md
@@ -13,6 +12,7 @@ related:
   - ./paper-imitator-game.md
   - ../overview/sim-platforms-decade-technology-map.md
 sources:
+  - ../../sources/papers/maniskill2_arxiv_2302_04659.md
   - ../../sources/blogs/wechat_shenlan_sim_platforms_top8_decade.md
 summary: "2023 年基于 SAPIEN 的统一机械臂操作基准：跨类别/几何物体、多观测模态与一致评估协议，系统性考察操作技能泛化与模仿学习数据质量。"
 ---
@@ -58,6 +58,19 @@ flowchart LR
     Obs & Demo --> Eval["标准化评估脚本与统一 Leaderboard (IL / RL 泛化评测)"]
 ```
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant S as SAPIEN 物理引擎与渲染器
+    participant M as ManiSkill Gym Wrapper (v0.5.3)
+    participant A as IL / RL 策略脚本
+    S->>M: 初始化跨类别刚体/软体物体资产并渲染 RGB-D 或点云观测
+    A->>M: 下发机械臂与夹爪控制动作并读取奖励、成功判定及回放示范轨迹
+```
+上述时序依据 `haosulab/ManiSkill2`（已迁移归档至 `haosulab/ManiSkill` `v0.5.3` 分支）与 ManiSkill2（arXiv:2302.04659）环境交互契约。
+
 ## 工程实践
 
 - 依赖 [SAPIEN](./sapien.md) 物理仿真与渲染后端；跨类别刚体/软体任务可直接使用标准化轨迹数据集和评测协议运行 IL/RL 基准测试。
@@ -79,6 +92,7 @@ flowchart LR
 
 ## 参考来源
 
+- [maniskill2_arxiv_2302_04659](../../sources/papers/maniskill2_arxiv_2302_04659.md)
 - [sources/blogs/wechat_shenlan_sim_platforms_top8_decade.md](../../sources/blogs/wechat_shenlan_sim_platforms_top8_decade.md)
 - Gu et al., *ManiSkill2: A Unified Benchmark for Generalizable Manipulation Skills* — [arXiv](https://arxiv.org/abs/2302.04659)
 

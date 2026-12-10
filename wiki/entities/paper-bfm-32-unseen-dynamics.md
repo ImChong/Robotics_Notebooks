@@ -1,5 +1,4 @@
 ---
-
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, meta]
 status: complete
@@ -17,6 +16,7 @@ sources:
   - ../../sources/papers/bfm_awesome_unseen_dynamics_arxiv_2505_13150.md
   - ../../sources/papers/bfm_awesome_41_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
+original: ../../sources/papers/bfm_awesome_unseen_dynamics_arxiv_2505_13150.md
 ---
 
 # Zero-Shot Adaptation of Behavioral Foundation Models to Unseen Dynamics
@@ -92,7 +92,16 @@ flowchart TD
 - 前提条件很硬：这类工作默认 **已有强预训练基座**，弱基座上加 adapter 收益有限——所以它检验的其实是基座质量。
 - 与 [Any2Any](../entities/paper-any2any-cross-embodiment-wbt.md) 同题材但 **并非同一工作**：后者是本库对跨具身适配的深读页，本页只保留 survey 坐标，量化结论回原文。
 
-## 常见误区
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 1. Fast adaptation 论文通常假设 **已有强预训练基座**；弱基座上 adapter 收益有限。
 
@@ -101,7 +110,7 @@ flowchart TD
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 与其他页面的关系
+## 关联页面
 
 - [Reinforcement Learning (RL, 强化学习)](../methods/reinforcement-learning.md) — 零样本适应需在负载、地面或硬件变化下验证策略表现，不能只看原训练环境回报。
 - [Joint Actuator Parameter Identification（关节执行器参数辨识）](../methods/joint-actuator-parameter-identification.md) — 与显式关节参数辨识对照，行为适应不要求输出可解释物理参数，二者验收指标不同。

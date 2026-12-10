@@ -10,7 +10,7 @@ tags:
   - extrinsic-dexterity
   - rss2026
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2603.09882"
 venue: RSS 2026
 related:
@@ -24,6 +24,7 @@ sources:
   - ../../sources/papers/dapl_extrinsic_dexterity_arxiv_2603_09882.md
   - ../../sources/sites/dapl-pku-epic-github-io.md
 summary: "DAPL（arXiv:2603.09882 · RSS 2026 Finalist）：世界模型学习杂乱场景中接触诱导动力学表示，RL 以表示引导策略；仿真 >25% 增益，真机 ~50% 成功率（10 个场景）；无抓取的推/拨/翻转取物覆盖货架杂货场景。"
+original: ../../sources/papers/dapl_extrinsic_dexterity_arxiv_2603_09882.md
 ---
 
 # DAPL：杂乱场景中的外在灵巧性（Emerging Extrinsic Dexterity in Cluttered Scenes via Dynamics-aware Policy Learning）
@@ -89,6 +90,20 @@ flowchart TB
 $$z_t = \text{Enc}(o_{t-k:t},\, a_{t-k:t-1})$$
 
 表示 $z_t$ 捕获过去 $k$ 步动作序列在场景中引发的接触历史，相当于策略对「我刚才如何影响了周围物体」的感知——这正是外在灵巧性的决策依据。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant T as scripts/train.py (AppLauncher + RSL-RL)
+    participant E as scripts/eval.py
+    participant P as scripts/play.py
+    T->>T: 启动 Isaac Lab 非抓持/外在灵巧度强化学习训练循环
+    T->>E: 加载训练检查点在多物体杂乱桌面环境做闭环成功率评测
+    E->>P: 通过 play.py 可视化策略滚动并支持 JIT / ONNX 模型导出
+```
+上述时序依据 `SteveOUO/IsaacLab-nonPrehensile` 仓库 `scripts/train.py`、`scripts/eval.py` 与 `scripts/play.py`。
 
 ## 工程实践
 

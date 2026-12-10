@@ -10,10 +10,9 @@ tags:
   - nyu
   - laas
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2602.06219"
-original:
-  - ../../sources/papers/coupled-local-global-world-models_arxiv_2602_06219.md
+original: ../../sources/papers/coupled-local-global-world-models_arxiv_2602_06219.md
 related:
   - ../methods/model-based-rl.md
   - ../methods/ppo.md
@@ -90,6 +89,10 @@ flowchart TD
 **局部模型（III-E）：** DreamerV3 RSSM，先在 play 数据上预训练，RL 期间用全局模型生成的轨迹继续微调；只需单步精度；图像编码器把观测投到紧凑潜空间，策略梯度不经过编码器。
 
 **算法（III-F、算法 1、式 4-6）：** 在 DMO 上加入 SAPO 熵正则目标，评论家用 λ-return 的 TD 误差训练；RL 期间世界模型上下文从真实轨迹采样 L_init = 32 帧预填 KV cache。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

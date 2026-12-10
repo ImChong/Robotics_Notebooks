@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 project_id: aff-st-hoi-a-spatial-temporal-baseline-for-human-object-inte
 url: "https://dl.acm.org/doi/10.1145/3463944.3469097"
 venue: "ACM ICDAR 2021"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_st-hoi-a-spatial-temporal-baseline-for-human-object-inte.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_st-hoi-a-spatial-temporal-baseline-for-human-object-inte.md
 ---
 
 # ST-HOI
@@ -107,6 +108,11 @@ flowchart LR
 - **对比静态图像 HOI 模型（PMFNet [39] 2D baseline 等）**：2D 模型逐帧独立推理且受限于共现偏置；ST-HOI 利用时序轨迹与 ToIPool 在时序谓词（`towards / away / push / pull / lift`）上取得 +73.5% 相对 mAP 跃升，并大幅减少相邻帧假阳性。
 - **对比早期视频 HOI 与 STAD/STSGG（LIGHTEN [35]、SlowFast [7]、Action Genome [20]）**：LIGHTEN 依赖 CAD-120 的 RGB-D 深度/3D 姿态且需 $M\times N$ 次单独特征提取；常规 3D STAD 模型的“先时间池化再 RoI 池化”导致时序谓词倒退（3D Temporal mAP 从 8.3 降至 7.7，-7.2%），ST-HOI 用纯 RGB + ToIPool 纠正该结构缺陷。同分组横向对照见 [技术地图](../overview/affordance-awesome-technology-map.md)。
 
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
 ## 常见误区或局限
 
 1. **Detection 与 Oracle 模式存在巨大鸿沟**：Full mAP 从 Oracle 的 **17.6** 骤降至 Detection 模式的 **3.1–3.2**（且 Ours-T+P 3.2 略高于完整模型 3.1），说明上游视频目标检测与跨帧轨迹追踪质量（及短轨迹直接用整图填充的退化处理）是现实部署的最大瓶颈。
@@ -121,6 +127,20 @@ flowchart LR
 - 仅使用原始轨迹坐标 `j_s, j_o` 已能带来最大单步增益（Oracle +22.7% Full mAP），而时空姿态与空间掩码对区分静态/空间类谓词（Spatial mAP 24.7 → 25.0）不可或缺。
 - 若要把 ST-HOI 迁移至机器人从人类视频学习交互策略，首要工程优化点在于提升真实检测–追踪轨迹的连续性（减少整图回退填充），其次才是叠加长时特征记忆或交互性分支。
 - 官方数据集与代码已开源于 `github.com/coldmanck/VidHOI`，可直接作为 VideoHOI 评测与预训练起点。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as configs/ (SlowFast 时空配置)
+    participant M as SlowFast HOI 检测骨干
+    participant E as vidor_eval.ipynb
+    C->>M: 加载视频分段人-物边界框提案与慢快双流时空特征提取配置
+    M->>M: 聚合跨帧轨迹对齐人手与受操作物体表征并输出交互动作分类
+    M-->>E: 在 VidHOI / VidOR 验证集上按长时序交互指标导出评测得分
+```
+上述时序依据 `coldmanck/VidHOI` 官方仓库 SlowFast `configs/` 与 `vidor_eval.ipynb`。
 
 ## 关联页面
 

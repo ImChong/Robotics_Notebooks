@@ -4,8 +4,7 @@ tags: [company, embodied-foundation-model, cross-embodiment, manipulation, end-e
 status: complete
 title: GEN-1 千手（跨末端执行器泛化）
 updated: 2026-11-21
-original:
-  - ../../sources/blogs/generalist_thousand_hands.md
+original: ../../sources/blogs/generalist_thousand_hands.md
 related:
   - ./generalist-ai-robotics.md
   - ./generalist-gen15-one-shot.md
@@ -102,6 +101,10 @@ flowchart LR
 ### 4. 任务中途换手
 
 混合多手数据迫使策略 **条件化于当前所见末端**；演示中模型在换手后改轨迹与接触策略完成同一目标。工程读法：部署侧若搭配 tool changer，策略需把「我现在是什么手」当作可观测条件，而非隐式写死在 checkpoint 身份里。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

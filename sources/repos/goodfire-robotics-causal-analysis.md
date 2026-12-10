@@ -6,6 +6,9 @@
 - **许可：** MIT；仓库中派生的 `data/robot/franka_droid_kinematics.xml` 标注 Apache-2.0
 - **源码状态：** 已公开（核验日期：2026-10-17）
 - **知识节点：** [VLA 因果分析论文](../../wiki/entities/paper-robot-foundation-model-causal-analysis.md)
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://github.com/goodfire-ai/robotics_causal_analysis，1548 字符）。
+- **通读：** 已完成
+
 
 ## 仓库要点
 

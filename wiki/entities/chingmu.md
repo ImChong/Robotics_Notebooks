@@ -15,11 +15,16 @@ sources:
   - ../../sources/repos/cmrobot-motiondecode.md
   - ../../sources/repos/chingmu-github-sdks.md
 summary: "青瞳视觉（CHINGMU）：自研光学动捕全栈厂商，面向人形/具身场景提供评测、遥操作、DAQ 采集场与 MotionDecode 千小时运动数据；核心软件商业授权，SDK 插件与 HF 数据集部分开放。"
+original: ../../sources/repos/cmrobot-motiondecode.md
 ---
 
 # 青瞳视觉（CHINGMU Vision）
 
 **青瞳视觉**（[en.chingmu.com](https://en.chingmu.com/)，上海青瞳视觉科技有限公司）是国内 **光学动作捕捉（MoCap）全栈自研** 供应商：自 **2015** 年起覆盖相机硬件、实时求解软件与行业方案，并将 **具身智能 / 人形机器人** 列为核心应用之一——从 **运动真值评测**、**遥操作映射** 到 **多模态 DAQ 数据采集场**，并运营 **MotionDecode** 千小时人体运动数据计划。
+
+## 一句话定义
+
+**青瞳视觉**：青瞳视觉（CHINGMU）：自研光学动捕全栈厂商，面向人形/具身场景提供评测、遥操作、DAQ 采集场与 MotionDecode 千小时运动数据；核心软件商业授权，SDK 插件与 HF 数据集部分开放。
 
 ## 英文缩写速查
 
@@ -57,6 +62,20 @@ flowchart LR
   D --> E["重定向<br/>例：Unitree G1 CSV"]
   E --> F["下游 IL / RL / Sim 验证<br/>ROS · Python · MuJoCo 等"]
 ```
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as CMAvatar / CMServer (动捕主机)
+    participant D as ChingmuDLL/CMVrpn.dll (VRPN 动态库)
+    participant P as Demo/get_body_data.py|callback_data.py (ctypes)
+    C->>D: 实时解算光学标记点与人体骨骼流并经 VRPN 协议广播
+    P->>D: 通过 ctypes 绑定加载相对路径下 CMVrpn.dll 建立数据接收句柄
+    D-->>P: 回调输出刚体位姿、骨骼层级与标记点 3D 坐标供上层控制或录制
+```
+上述时序依据 `ChingMuVisionTech/ChingMuPythonSDKs` 仓库 `README.md`、`ChingmuDLL/CMVrpn.dll` 与 `Demo/*.py` 演示代码。
 
 ## 工程实践
 

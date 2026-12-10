@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)"
 summary: "提出面向多源激光雷达（机载+WiFi环境传感器）机器人控制的早/晚融合 DQN 架构，并通过两阶段 DropPath 正则化使策略在享受多传感器融合增益的同时对运行时远程传感器掉线保持鲁棒。"
 related:
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_noarxiv_063_sensor-fusion-for-robot-control-through.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+original: ../../sources/papers/lc_awesome_sim2real_noarxiv_063_sensor-fusion-for-robot-control-through.md
 ---
 
 # Sensor fusion for robot control through deep reinforcement learning
@@ -121,6 +122,15 @@ flowchart LR
 - **训练策略落地**：切勿直接在原始 TD 残差训练中硬加高比例特征分支丢弃；先在全传感器下训出稳定教师 Q 网络，再用固定教师输出做 MSE 蒸馏重建。
 - **Sim2Real 感知补丁**：真机传感器存在材质吸光/零值缺测问题时，可在精调阶段叠加单射线级随机 DropOut（文中 0.025）配合物理表面处理与末段闭环微调。
 - **任务适用边界**：本文仅验证了 7 维离散移动操作动作与 1D 激光雷达，向连续控制与 RGB-D 视觉融合扩展仍需替换控制头与异构编码分支。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 常见误区或局限
 

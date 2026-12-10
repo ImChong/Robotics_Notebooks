@@ -8,12 +8,11 @@ tags:
   - controllability
   - manipulation
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 project_id: aim-action-influence-maximization
 arxiv: "2610.27387"
 code: https://github.com/princeton-prism/action-influence-maximization
-original:
-  - ../../sources/papers/aim_action_influence_maximization_arxiv_2610_27387.md
+original: ../../sources/papers/aim_action_influence_maximization_arxiv_2610_27387.md
 related:
   - ../concepts/world-action-models.md
   - ../methods/generative-world-models.md
@@ -80,6 +79,10 @@ flowchart TD
 ```
 
 图依据：论文 §3.3-3.4 与附录 C 的算法 1/2。实际使用的奖励（式 C.2）是 z_score(log q − log β) 减 z_score(log d)；ρ_eval 取目标状态空间上的均匀分布，在式中是常数（§3.4）。
+
+## 源码运行时序图
+
+**不适用**：官方仓 `princeton-prism/action-influence-maximization` 截至本次核查仅含 README 占位声明（Code coming soon），尚无公开可运行代码。
 
 ## 工程实践
 

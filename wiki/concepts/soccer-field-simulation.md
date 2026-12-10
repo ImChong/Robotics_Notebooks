@@ -17,6 +17,7 @@ related:
 sources:
   - ../../sources/courses/shenlan_humanoid_system_theory_practice.md
 summary: "足球场仿真环境：含标准线、球门、球体与相机模型的教学/RoboCup 世界，支撑检测、线定位与踢球闭环；课程 6.3，与 RL 足球 Gym 互补。"
+original: ../../sources/courses/shenlan_humanoid_system_theory_practice.md
 ---
 
 # 足球场仿真环境

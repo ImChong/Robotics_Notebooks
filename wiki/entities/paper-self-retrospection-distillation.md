@@ -3,7 +3,7 @@ type: entity
 project_id: self-retrospection-distillation
 tags: [paper, agent-learning, reinforcement-learning, distillation, foresight, arxiv, salesforce]
 status: complete
-updated: 2026-10-11
+updated: 2026-12-10
 arxiv: "2610.08077"
 project: https://arxiv.org/abs/2610.08077
 related:
@@ -12,11 +12,16 @@ related:
 sources:
   - ../../sources/papers/self_retrospection_distillation_arxiv_2610_08077.md
 summary: "Self-Retrospection Distillation（arXiv:2610.08077）：将 rollout 事后经验转成事前 foresight 目标，在奖励一致或全失败 rollout 中提供学习信号。"
+original: ../../sources/papers/self_retrospection_distillation_arxiv_2610_08077.md
 ---
 
 # Self-Retrospection Distillation：将事后经验蒸馏为事前预见
 
 SRD 把完成轨迹中揭示的知识和陷阱蒸馏回同一策略，使策略训练时学会预测需求，而非推理时额外运行反思模型。
+
+## 一句话定义
+
+**Self-Retrospection Distillation：将事后经验蒸馏为事前预见**：Self-Retrospection Distillation（arXiv:2610.08077）：将 rollout 事后经验转成事前 foresight 目标，在奖励一致或全失败 rollout 中提供学习信号。
 
 ## 英文缩写速查
 

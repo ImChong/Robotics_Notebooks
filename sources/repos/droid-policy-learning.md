@@ -1,4 +1,7 @@
 # DROID Policy Learning
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://github.com/droid-dataset/droid_policy_learning，10069 字符）。
+- **通读：** 已完成
+
 
 > 来源归档（Humanoid Motion Intelligence 开源项目主表）
 

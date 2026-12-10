@@ -7,12 +7,11 @@ tags:
   - odometry
   - loop-closure
 status: complete
-updated: 2026-11-11
+updated: 2026-12-10
 project_id: ct-icp
 arxiv: "2109.12979"
 code: https://github.com/jedeschaud/ct_icp
-original:
-  - ../../sources/papers/ct-icp_arxiv_2109_12979.md
+original: ../../sources/papers/ct-icp_arxiv_2109_12979.md
 related:
   - ./lego-loam.md
   - ./lio-sam.md
@@ -110,6 +109,22 @@ flowchart TD
 - 消融（V-B）：把弹性换成纯常速去畸变，KITTI-raw 0.55% 变 0.79%，KITTI-360 0.45% 变 0.60%。
 - 回环（V-C，Table II）：KITTI-360 00 的 ATE 由 29.87 降到 1.07 m；KITTI-CARLA Town01 和 NCD 01 回环后 ATE 略增。
 - 注意：在已运动校正的 KITTI-corrected 上与对照持平，论文自己说明这时弹性公式用不上（V-B）。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as command/cmd_run_odometry.cpp / run.py
+    participant D as Dataset::LoadDataset
+    participant O as src/ct_icp/odometry.cpp (OdometryRunner)
+    participant B as slam/backend.py (pyLiDAR-SLAM)
+    C->>D: 解析 Hydra/命令行配置并加载 LiDAR 扫描序列
+    D->>O: 按单帧扫描构造弹性连续轨迹采样并调用 Ceres 求解点到面约束
+    O->>B: 传出逐帧连续位姿与去畸变局部地图点云
+    B-->>C: 完成后端地图更新并支持 replay.py 离线回放评测
+```
+上述时序依据 `jedeschaud/ct_icp`（`command/cmd_run_odometry.cpp`、`src/ct_icp/odometry.cpp`）与配套 `Kitware/pyLiDAR-SLAM`（`run.py`、`slam/backend.py`）。
 
 ## 工程实践
 

@@ -1,5 +1,8 @@
 # AlphaZero 官方研究资料（Google DeepMind）
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://deepmind.google/blog/alphazero-shedding-new-light-on-chess-shogi-and-go/，HTTP 200 可读文本 16012 字符）。
+- **通读：** 已完成
+
 > 一手项目来源归档（复核日期：2026-10-10）
 
 - **DeepMind 官方解读：** <https://deepmind.google/blog/alphazero-shedding-new-light-on-chess-shogi-and-go/>

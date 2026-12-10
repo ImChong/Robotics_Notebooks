@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, egocentric, exocentric, view-translation, diffusion, latent-diffusion, hand-pose, point-cloud, hoi, image-generation, iclr, lg-electronics, kaist, oxford]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 date: 2026-07-24
 arxiv: "2506.17896"
 venue: "ICLR 2026"
@@ -22,6 +22,7 @@ sources:
   - ../../sources/repos/egoworld.md
   - ../../sources/papers/vbot_exo2ego_arxiv_2611_16417.md
 summary: "EgoWorld（ICLR 2026，arXiv:2506.17896，LG/KAIST/Oxford）：单张第三人称图经点云重投影稀疏 egocentric RGB、3D 第一人称手姿与 VLM 文本，条件化潜扩散生成稠密第一人称视图；H2O/TACO/Assembly101/Ego-Exo4D SOTA；代码与权重已开源（MIT）。与 StellarNex EgoWorld-100W 数据集同名异物。"
+original: ../../sources/papers/vbot_exo2ego_arxiv_2611_16417.md
 ---
 
 # EgoWorld（exo→ego 视图翻译）

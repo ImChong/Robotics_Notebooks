@@ -1,5 +1,8 @@
 # Male CNS Connectome
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://male-cns.janelia.org/，HTTP 200 可读文本 1702 字符）。
+- **通读：** 已完成
+
 > 来源归档
 
 - **标题：** Male CNS Connectome（果蝇雄性中枢神经系统连接组）

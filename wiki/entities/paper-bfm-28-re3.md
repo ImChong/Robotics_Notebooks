@@ -1,5 +1,4 @@
 ---
-
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, berkeley]
 status: complete
@@ -17,6 +16,7 @@ sources:
   - ../../sources/papers/bfm_awesome_re3_icml_2020.md
   - ../../sources/papers/bfm_awesome_41_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
+original: ../../sources/papers/bfm_awesome_re3_icml_2020.md
 ---
 
 # State Entropy Maximization with Random Encoders for Efficient Exploration
@@ -85,7 +85,12 @@ flowchart LR
 - 论文实验环境为 DMControl / MiniGrid / Atari，无人形实验；「人形需覆盖更多姿态」属策展延伸，论文未验证。
 - 边界很明确——intrinsic 预训练 **不替代任务奖励**，下游仍需任务奖励；代码见 <https://github.com/younggyoseo/RE3>，量化结果以原文为准。
 
-## 常见误区
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 1. Intrinsic 预训练不替代任务奖励；它提供 **探索覆盖**，下游仍需任务奖励。
 
@@ -94,7 +99,21 @@ flowchart LR
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 与其他页面的关系
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as rad_re3 / dreamer_re3 / a2c_re3
+    participant E as envs/dm_control
+    participant K as 冻结随机编码器 + k-NN 状态熵计算
+    U->>E: 采集无奖励图像/状态转移轨迹
+    E->>K: 通过随机初始化 CNN 映射观测并在回放缓冲区计算 k 近邻熵奖励
+    K-->>U: 将内在熵奖励直接或加权外在奖励用于下游策略更新
+```
+上述时序依据 `younggyoseo/RE3` 官方仓库 `rad_re3/`、`dreamer_re3/`、`a2c_re3/` 与 `envs/dm_control` 实现。
+
+## 关联页面
 
 - [Policy Optimization](../methods/policy-optimization.md) — 随机编码器上的熵奖励改变探索目标，策略更新仍由所接 RL 后端承担，不能据此推断人形控制结果。
 

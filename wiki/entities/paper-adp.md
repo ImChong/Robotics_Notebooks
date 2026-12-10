@@ -152,6 +152,10 @@ Dynamics Reward 基线用同一特征与参考做 **点式高斯式匹配**，�
 | Dynamics Reward（本文基线） | 同动力学特征、点式匹配 | 无对抗贴合 | 证明需分布级窗先验 |
 | [Heracles](./paper-heracles-humanoid-diffusion.md) | 扩散参考中间层 | 恢复轨迹生成 | 不同抽象层；可串联 |
 
+## 源码运行时序图
+
+**不适用**：项目仓 `seokju-lee/adp` 截至本次核查仅含项目静态展示网页 HTML，未发布模型训练或推理运行代码。
+
 ## 工程实践
 
 | 项 | 内容 |

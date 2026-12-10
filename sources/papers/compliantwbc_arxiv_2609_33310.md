@@ -1,5 +1,8 @@
 # CompliantWBC（arXiv:2609.33310）
 
+- **核对范围：** 已通读 arXiv:2609.33310 PDF 全文（pdftotext 提取与正文核对）及仓库入口（如有）。
+- **通读：** 已完成
+
 > 来源归档（ingest）
 
 - **标题：** CompliantWBC: Whole-Body Compliance for Heavy Humanoids via Force Latent Estimation and Residual Impedance Targets

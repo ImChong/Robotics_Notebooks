@@ -1,4 +1,7 @@
 # GPT-6 Astra: 3D, Embodied AI, and Beyond（Walter Zhu X 长文）
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://x.com/walterzhu8/status/2100255999365964113，17692 字符）。
+- **通读：** 已完成
+
 
 > 来源归档（social / X Article）
 

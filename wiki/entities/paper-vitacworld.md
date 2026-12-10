@@ -13,7 +13,7 @@ tags:
   - shanghaitech
   - instadapt
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2607.22530"
 related:
   - ../concepts/visuo-tactile-fusion.md
@@ -35,6 +35,7 @@ sources:
   - ../../sources/papers/vitacworld_arxiv_2607_22530.md
   - ../../sources/sites/vitacworld-github-io.md
 summary: "ViTacWorld（arXiv:2607.22530，ShanghaiTech×InstAdapt）：动作条件视触觉 WM；触觉作独立生成视图；公开+仿真预训→真机微调；π₀.₅+触觉四任务平均 42.5%→67.5%（Round-2 80%）；代码 coming soon。"
+original: ../../sources/papers/vitacworld_arxiv_2607_22530.md
 ---
 
 # ViTacWorld（视触觉世界模型 · arXiv:2607.22530）

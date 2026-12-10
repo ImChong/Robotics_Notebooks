@@ -9,6 +9,9 @@
 - **入库日期：** 2026-06-29
 - **配套论文归档：** [`sources/papers/chord_nvidia_video_to_data_2026.md`](../papers/chord_nvidia_video_to_data_2026.md)
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://nvidia-isaac.github.io/video_to_data/chord/，HTTP 200 可读文本 7310 字符）。
+- **通读：** 已完成
+
 ## 一句话摘要
 
 NVIDIA 官方 CHORD 站点：以 **物体中心接触力旋量（contact wrench）空间引导** 把人类双手演示迁移到灵巧手 RL 策略；开源 **4,739** 项双手灵巧操作 benchmark，在 **1,831** 项评测上报告 **82.12%** 平均成功率，并展示全身人形（G1+Dex3）与真机 Sharpa 双手部署。

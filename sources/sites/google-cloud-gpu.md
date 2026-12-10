@@ -1,5 +1,8 @@
 # Google Cloud GPU
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://cloud.google.com/compute/docs/gpus，HTTP 200 可读文本 71665 字符）。
+- **通读：** 已完成
+
 > 来源归档
 
 - **标题：** Google Cloud GPU / Vertex AI

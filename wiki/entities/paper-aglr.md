@@ -3,13 +3,12 @@ type: entity
 project_id: aglr
 title_en: "AGLR: Attribute-Guided Latent Refinement for Fine-Grained Humanoid Motion Generation and Editing"
 status: complete
-updated: 2026-11-29
+updated: 2026-12-10
 arxiv: "2611.34519"
 project: https://syuan8889.github.io/AGLR-project/
 tags: [paper, humanoid, motion-generation, motion-editing, ucas, ict, noetix]
 summary: "用 21 维时变几何属性指定要改的动作，在源潜变量上单次预测残差，同时约束非目标属性和关节；生成的参考由独立跟踪策略执行。"
-original:
-  - ../../sources/papers/aglr_arxiv_2611_34519.md
+original: ../../sources/papers/aglr_arxiv_2611_34519.md
 sources:
   - ../../sources/papers/aglr_arxiv_2611_34519.md
   - ../../sources/sites/aglr.md
@@ -71,6 +70,10 @@ flowchart LR
     DECODE --> TRACK["独立 MimicLite 跟踪器"]
     TRACK --> G1["Unitree G1"]
 ```
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

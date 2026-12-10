@@ -3,11 +3,10 @@ type: entity
 project_id: champ-2611-30449
 tags: [paper, humanoid, loco-manipulation, vla, d-robotics, casia]
 status: complete
-updated: 2026-11-25
+updated: 2026-12-10
 arxiv: "2611.30449"
 project: https://han-li-jun.github.io/CHAMP/index.html
-original:
-  - ../../sources/papers/champ_arxiv_2611_30449.md
+original: ../../sources/papers/champ_arxiv_2611_30449.md
 sources:
   - ../../sources/papers/champ_arxiv_2611_30449.md
   - ../../sources/sites/champ-2611-30449.md
@@ -71,6 +70,10 @@ flowchart LR
 1. **运动预训练（§3.2、附录 A）**。九个数据集约 2,298 小时，有完整身体与手部标注的时长占 56.4%，只有手部或身体标注各占 29.0% 与 14.6%。模型从单帧 RGB、指令和可用姿态预测 5 个未来时刻（间隔 0.2 秒）；身体和手各用独立 FAST 词表，只监督已标注项。这是运动学预测，而非显式学习物体动力学。
 2. **闭环动作接地（§3.3、附录 A.3）**。将机器人身体轨迹编码成 64 维 SONIC 潜变量，在仿真 G1 上闭环回放，检查跌倒与根漂移，留下 40,016 段、约 254.5 小时。监督含潜变量和来源对应的末端命令，不把全部 2,298 小时当作 G1 动作示范。
 3. **跨层动作专家（§3.3、附录 B）**。冻结 Qwen3-VL-2B-Instruct，读取第 4、12、20、28 层；逐 token 先在每层挑两个专家，再从四层挑两层，对保留四个层–专家对统一归一化。投影融合特征与独立机器人状态一起输入动作 DiT。任务遥操作用于微调 CAE，VLM 保持冻结。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

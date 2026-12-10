@@ -1,5 +1,4 @@
 ---
-
 type: entity
 tags: [dataset, bfm, behavior-foundation-model, human-motion, awesome-bfm-papers, berkeley]
 status: complete
@@ -15,8 +14,7 @@ sources:
   - ../../sources/papers/bfm_awesome_dataset_babel_cvpr_2021.md
   - ../../sources/papers/bfm_awesome_41_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
-original:
-  - ../../sources/papers/bfm_awesome_dataset_babel_cvpr_2021.md
+original: ../../sources/papers/bfm_awesome_dataset_babel_cvpr_2021.md
 ---
 
 # BABEL（AMASS 帧级与序列级动作语义数据集）
@@ -65,6 +63,10 @@ flowchart LR
     Frame --> Retarget
     Retarget --> Sim["人形物理仿真器 (Isaac Gym / Isaac Lab / MuJoCo)"]
 ```
+
+## 源码运行时序图
+
+**不适用**：本节点记录数据集本体规格、采集传感器配置、标注格式与使用许可，未伴随需独立编排的官方可运行策略/仿真源码实现（若含第三方引用工具链亦不冒充数据集本体源码）。
 
 ## 工程实践
 

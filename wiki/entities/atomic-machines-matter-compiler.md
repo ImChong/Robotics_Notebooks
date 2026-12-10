@@ -12,11 +12,16 @@ related:
 sources:
   - ../../sources/sites/atomic-machines-matter-compiler.md
   - ../../sources/talks/atomic-machines-matter-compiler-berkeley-seminar.md
+original: ../../sources/sites/atomic-machines-matter-compiler.md
 ---
 
 # Atomic Machines Matter Compiler
 
 **Matter Compiler** 是 Atomic Machines 宣称的 AI 原生微型机器制造系统：它把设备设计转换为可执行的制造步骤，制造后测量实体结果，并将反馈用于后续迭代。公司公布的首个产品是 PrimeSwitch 微型机电继电器。
+
+## 一句话定义
+
+**Atomic Machines Matter Compiler**：Matter Compiler 是 Atomic Machines 宣称的 AI 原生数字微型机器制造系统；首个公开产品 PrimeSwitch 是微型机电继电器，prompt-to-product 目前仍是公司的目标愿景。
 
 ## 英文缩写速查
 
@@ -60,6 +65,10 @@ flowchart LR
 | 封装 | 9.5 mm × 3 mm，表面贴装、密封 | 公司称已向早期客户提供评估 |
 
 官方设想的应用场景包括 AI 数据中心 800 V 直流配电保护。系统级方案仍可能需要固态旁路等配套部件；不能把继电器的单体参数直接等同于整套断路器的性能。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践与证据边界
 

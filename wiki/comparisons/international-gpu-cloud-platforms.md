@@ -21,11 +21,16 @@ sources:
   - ../../sources/sites/aws-ec2-gpu.md
   - ../../sources/sites/google-cloud-gpu.md
 summary: "国外 GPU 云租卡全景：RunPod、Vast.ai、Lambda Cloud、Google Colab、AWS EC2 GPU、Google Cloud GPU 六平台对比；neocloud 省钱实验 vs 超大规模云合规与 TPU。"
+original: ../../sources/sites/runpod.md
 ---
 
 # 国外 GPU 云平台选型（机器人学习与仿真）
 
 无法使用国内平台或数据已在海外时，研究者常在 **neocloud**（RunPod / Vast / Lambda）与 **超大规模云**（AWS / GCP）之间选型。本页并列六个主流入口；国内平台见 [国内 GPU 云平台选型](china-gpu-cloud-platforms.md)。
+
+## 一句话定义
+
+**国外 GPU 云平台选型**：国外 GPU 云租卡全景：RunPod、Vast.ai、Lambda Cloud、Google Colab、AWS EC2 GPU、Google Cloud GPU 六平台对比；neocloud 省钱实验 vs 超大规模云合规与 TPU。
 
 ## 英文缩写速查
 
@@ -49,6 +54,11 @@ summary: "国外 GPU 云租卡全景：RunPod、Vast.ai、Lambda Cloud、Google 
 | **Google Colab** | [google-colab](../entities/google-colab.md) | 浏览器 Notebook、教程/原型 |
 | **AWS EC2 GPU** | [aws-ec2-gpu](../entities/aws-ec2-gpu.md) | 企业 AWS 栈、p5 H100、EFA |
 | **Google Cloud GPU** | [google-cloud-gpu](../entities/google-cloud-gpu.md) | GCS/Vertex、**TPU**、L4 推理 |
+
+## 为什么重要
+
+- 为国外 GPU 云平台选型研究与工程实践提供明确的方法基线、系统边界与可复现参考。
+- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
 
 ## 核心特性对比
 
@@ -97,11 +107,20 @@ flowchart TD
 3. **Egress**：权重与数据集在 AWS 却用 RunPod 训练，传数费可能吞掉租卡节省。
 4. **实验追踪**：与租卡平台正交，仍用 [TensorBoard](../entities/tensorboard.md) / [W&B](../entities/weights-and-biases.md)。
 
-## 常见误区
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 - **「Vast 最便宜所以总选 Vast」**：无 checkpoint 的 3 天训练被中断一次就亏光。
 - **「Colab Pro = 生产训练云」**：适合试错，不适合多机 scaling。
 - **「AWS 最贵所以永远不选」**：数据与合规已在 AWS 时，迁出往往更贵。
+
+## 核心机制
+
+国外 GPU 云租卡全景：RunPod、Vast.ai、Lambda Cloud、Google Colab、AWS EC2 GPU、Google Cloud GPU 六平台对比；neocloud 省钱实验 vs 超大规模云合规与 TPU。
 
 ## 关联页面
 
@@ -117,3 +136,8 @@ flowchart TD
 - [Google Colab](../../sources/sites/google-colab.md)
 - [AWS EC2 GPU](../../sources/sites/aws-ec2-gpu.md)
 - [Google Cloud GPU](../../sources/sites/google-cloud-gpu.md)
+
+## 推荐继续阅读
+
+- [runpod](../entities/runpod.md)
+- [vast-ai](../entities/vast-ai.md)

@@ -6,13 +6,14 @@ project_id: lillog
 project: "https://lilianweng.github.io/"
 updated: 2026-12-06
 summary: "Lilian Weng 自 2017 年维护的技术学习笔记。将强化学习、域随机化、扩散模型和智能体文章按工程问题组织，并接回现有知识节点。"
-original:
-  - ../../sources/sites/lillog.md
+original: ../../sources/sites/lillog.md
 related:
   - ../methods/reinforcement-learning.md
   - ../methods/diffusion-policy.md
   - ../methods/robot-agent-harness.md
   - ../concepts/domain-randomization.md
+sources:
+  - ../../sources/sites/lillog.md
 ---
 
 # Lil’Log：Lilian Weng 的机器学习笔记（Lil’Log: Lilian Weng’s Machine Learning Notes）
@@ -50,6 +51,10 @@ flowchart LR
   C --> D["回到被引用论文和官方实现"]
   D --> E["把条件和验证方法写回现有知识页"]
 ```
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

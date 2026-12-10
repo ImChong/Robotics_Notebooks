@@ -1,4 +1,7 @@
 # Robot Motion Diffusion Model
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://la.disneyresearch.com/publication/robot-motion-diffusion-model-motion-generation-for-robotic-characters/，3000 字符）。
+- **通读：** 已完成
+
 
 > 来源归档（ingest · 人形 Loco-Manip 161 篇长文 第 102/161）
 

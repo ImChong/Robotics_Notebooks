@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, bimanual-manipulation, dexterous-hands, action-representation, action-tokenization]
 status: complete
-updated: 2026-10-22
+updated: 2026-12-10
 project_id: coordi-pi
 arxiv: "2610.19753"
 related:
@@ -13,11 +13,16 @@ sources:
   - ../../sources/papers/coordi-pi_arxiv_2610_19753.md
   - ../../sources/raw/wechat_senlanke_manipulation_33_papers_2026-10-12_16.md
 summary: "Coordi-π（arXiv:2610.19753）：面向双臂灵巧操作的协调感知动作表示，把左右手动作拆成独立 token 并交错排列，用可学习的手部身份嵌入与同步信息显式表达双手协作。"
+original: ../../sources/papers/coordi-pi_arxiv_2610_19753.md
 ---
 
 # Coordi-π：双臂灵巧操作的协调感知动作表示
 
 **Coordi-π 不再把左右手动作拼成一个向量，而是把每只手的动作作为独立 token 交错排列，让双手关系出现在动作序列里。**
+
+## 一句话定义
+
+**Coordi-π：双臂灵巧操作的协调感知动作表示**：Coordi-π（arXiv:2610.19753）：面向双臂灵巧操作的协调感知动作表示，把左右手动作拆成独立 token 并交错排列，用可学习的手部身份嵌入与同步信息显式表达双手协作。
 
 ## 英文缩写速查
 
@@ -61,6 +66,10 @@ flowchart TD
 - **交错动作序列：** 左右手动作各自成为 token，按序排列。
 - **手部身份嵌入：** 可学习嵌入区分两只手。
 - **时序同步：** 摘要提到序列–控制的同步编码，用于对齐两手的时间关系。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

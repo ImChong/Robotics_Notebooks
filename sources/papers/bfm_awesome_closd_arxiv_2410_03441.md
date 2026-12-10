@@ -1,5 +1,8 @@
 # CloSD: Closing the Loop between Simulation and Diffusion for Multi-task Character Control
 
+- **核对范围：** 已通读 arXiv:2410.03441 PDF 全文（pdftotext 提取与正文核对）及仓库入口（如有）。
+- **通读：** 已完成
+
 > 来源归档（ingest · awesome-bfm-papers 第 39/41）
 
 - **标题：** CloSD: Closing the Loop between Simulation and Diffusion for Multi-task Character Control

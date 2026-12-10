@@ -9,7 +9,7 @@ tags:
   - llava
   - curriculum
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 summary: "多模态大模型发展路线：对比学习对齐（CLIP）→ 桥接生成（BLIP/BLIP-2）→ 视觉指令微调（LLaVA/InstructBLIP）→ 分割/编辑等具身友好下游（LISA 等）。"
 related:
   - ../concepts/multimodality-basics.md
@@ -22,6 +22,7 @@ sources:
   - ../../sources/papers/clip_arxiv_2103_00020.md
   - ../../sources/papers/llava_arxiv_2304_08485.md
   - ../../sources/courses/transformer_cv_applications_syllabus.md
+original: ../../sources/papers/clip_arxiv_2103_00020.md
 ---
 
 # 多模态 LLM 发展路线

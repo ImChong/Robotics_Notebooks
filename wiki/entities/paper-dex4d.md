@@ -9,7 +9,7 @@ tags:
   - video-generation
   - cmu
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2602.15828"
 original: ../../sources/papers/dex4d_arxiv_2602_15828.md
 related:
@@ -74,6 +74,21 @@ flowchart LR
 - **教师（§III-C1）：** PPO，特权状态加全物体点（128 点），三阶段课程（表 IV：瓶子类 → 放宽重置并降低臂速 → 全部物体、30 Hz 降到 5 Hz），奖励基于点距离（式 2）。
 - **学生（§III-C2）：** DAgger 蒸馏，输入本体感觉、上一动作、遮罩后的配对点（64 点）；Transformer 同时预测动作与下一步关节角/速度（式 3）；随机平面 + 高度遮罩模拟单视角与手指遮挡（附录 H）。
 - **闭环执行（§IV-B，式 4）：** 可见点平均距离低于阈值就切换到下一组目标点。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant V as Dex4D-Vision (realsense -> run.py -> cotracker3.py)
+    participant S as Dex4D-Simulation (run_train_ppo_stage_1_2/3.sh)
+    participant D as run_train_dagger.sh (AP2AP 学生策略)
+    participant P as play_dagger.sh / real_time_tracking.py
+    S->>D: 在 Isaac Gym 3200+ 物体上先训练三阶段 PPO 教师策略再蒸馏为学生点轨迹策略
+    V->>P: 真机侧经 VideoDepthAnything (run.py) + CoTracker3 生成目标点云轨迹
+    D-->>P: 学生策略按在线实时追踪点轨迹输出机械臂与灵巧手控制指令
+```
+上述时序依据 `Dex4D/Dex4D-Simulation`（`dex4d_policy/dex4d/train.py` 与 `script/*.sh`）和 `Dex4D/Dex4D-Vision`（`realsense.py`、`run.py`、`cotracker3.py`、`real_time_tracking.py`）；硬件部署仓库 `Dex4D-Hardware` 当前标注 Coming Soon。
 
 ## 工程实践
 

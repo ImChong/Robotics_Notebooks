@@ -1,5 +1,8 @@
 # HAML: Humanoid Adversarial Multi-Skill Learning via a Single Policy
 
+- **核对范围：** 已通读开放获取原文全文（PDF_FOUND，来源 https://www.mdpi.com/2076-0825/15/4/212/pdf）并核对标题与核心方法。
+- **通读：** 已完成
+
 > 来源归档（ingest · 人形 AMP 运动先验 19 篇 · 第 12/19）
 
 - **标题：** HAML: Humanoid Adversarial Multi-Skill Learning via a Single Policy

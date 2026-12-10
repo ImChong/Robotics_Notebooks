@@ -11,7 +11,7 @@ tags:
   - ntu
   - shanghai-ai-lab
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2605.27852"
 related:
   - ../queries/robot-perception-stack-selection-loop.md
@@ -24,6 +24,7 @@ related:
 sources:
   - ../../sources/papers/clothtransformer_arxiv_2605_27852.md
 summary: "ClothTransformer（arXiv:2605.27852）：潜空间自回归 Transformer 统一人体着装/机器人抓布/刚体碰撞三场景布料仿真；~493.4k 帧 GIPC 无穿透数据 + 可微 CCD；MVE 较 GNN/MAT/LayersNet 基线约低 4–9×。"
+original: ../../sources/papers/clothtransformer_arxiv_2605_27852.md
 ---
 
 # ClothTransformer（Unified Latent-Space Cloth Simulation · arXiv:2605.27852）
@@ -89,6 +90,10 @@ flowchart LR
   enc --> temp --> dec
   CCD[CCD loss / post-process] -.-> OUT
 ```
+
+## 核心机制
+
+ClothTransformer（arXiv:2605.27852）：潜空间自回归 Transformer 统一人体着装/机器人抓布/刚体碰撞三场景布料仿真；~493.4k 帧 GIPC 无穿透数据 + 可微 CCD；MVE 较 GNN/MAT/LayersNet 基线约低 4–9×。
 
 ## 源码运行时序图
 

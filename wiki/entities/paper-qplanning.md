@@ -9,7 +9,7 @@ tags:
   - action-chunking
   - georgia-tech
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2608.21204"
 code: https://github.com/varungiridhar/qplanning-code
 related:
@@ -27,6 +27,7 @@ sources:
   - ../../sources/repos/qplanning_code.md
   - ../../sources/blogs/wechat_embodied_station_8_papers_open_source_2026-08-25.md
 summary: "Q-Planning（arXiv:2608.21204，Georgia Tech）：冻结大型 BC/VLA + 小型离策略 Q-chunking；推理 Q 加权平均 N 个 BC 采样；在线只微调 Q、吸收失败 rollout；LIBERO-10 93→99%、双臂真机 stack-cups 40→90%；代码已开源。"
+original: ../../sources/papers/qplanning_arxiv_2608_21204.md
 ---
 
 # Q-Planning：冻结 VLA 的离策略 Q 函数自改进

@@ -25,6 +25,7 @@ related:
 sources:
   - ../../sources/blogs/walterzhu8_gpt6_astra_embodied_ai_2026-09-16.md
 summary: "Walter Zhu（@walterzhu8）2026-09 X 长文：从逆图形/逆物理与具身编排两轴解读 GPT-6 Astra——agentic RL 于 3D/computer sandbox、tool 粒度下沉、VLA 蒸馏与 real-to-sim-to-real；预测低 DoF 操纵泛化将很快解决、具身 GPT moment 或来自 LLM 侧。"
+original: ../../sources/blogs/walterzhu8_gpt6_astra_embodied_ai_2026-09-16.md
 ---
 
 # Walter Zhu：GPT-6 Astra, 3D, Embodied AI, and Beyond
@@ -118,6 +119,10 @@ flowchart LR
 | 当 **world model** | 逆物理 = WM 终态组件 | [Generative World Models](../methods/generative-world-models.md)、[World-Action Models](../concepts/world-action-models.md) |
 
 读分时不应把本文 **预测句** 与上表 **成功率数字** 混为同一证据级别。
+
+## 核心机制
+
+Walter Zhu（@walterzhu8）2026-09 X 长文：从逆图形/逆物理与具身编排两轴解读 GPT-6 Astra——agentic RL 于 3D/computer sandbox、tool 粒度下沉、VLA 蒸馏与 real-to-sim-to-real；预测低 DoF 操纵泛化将很快解决、具身 GPT moment 或来自 LLM 侧。
 
 ## 工程实践（读文/引用时）
 

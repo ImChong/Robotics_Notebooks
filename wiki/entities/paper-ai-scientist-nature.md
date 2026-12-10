@@ -1,7 +1,7 @@
 ---
 type: entity
 status: complete
-updated: 2026-12-03
+updated: 2026-12-10
 tags: [ai-for-science, scientific-discovery, recursive-self-improvement, sakana-ai, oxford]
 project_id: ai-scientist-nature
 doi: "10.1038/s41586-026-10265-5"
@@ -10,8 +10,7 @@ venue: Nature 2026
 project: https://sakana.ai/ai-scientist-nature/
 code: https://github.com/SakanaAI/AI-Scientist-v2
 summary: "在固定基础模型上组织文献检索、计算实验搜索和写作，区分自动评审与真实同行评审的证据边界。"
-original:
-  - ../../sources/papers/ai_scientist_nature_2026.md
+original: ../../sources/papers/ai_scientist_nature_2026.md
 sources:
   - ../../sources/papers/ai_scientist_nature_2026.md
 related:
@@ -88,6 +87,23 @@ sequenceDiagram
         end
     end
 ```
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant L as launch_scientist_bfts.py
+    participant E as perform_experiments_bfts (AgentManager + Journal)
+    participant P as perform_plotting.py
+    participant W as perform_writeup.py
+    participant R as perform_llm_review.py / perform_vlm_review.py
+    L->>E: 按最优优先树搜索（BFTS）调度代码智能体提出假设并并行跑通实验
+    E->>P: 从收敛分支提取指标结果并生成论文图表
+    P->>W: 驱动 LaTeX 论文撰写与文献引用整合
+    W->>R: 启动多模态同行评审检查实验逻辑、图表一致性和排版缺陷
+```
+上述时序依据 `SakanaAI/AI-Scientist-v2` 官方仓库 `launch_scientist_bfts.py` 与 `perform_*.py` 全流程管线。
 
 ## 工程实践
 

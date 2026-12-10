@@ -7,7 +7,7 @@ tags:
   - image-classification
   - backbone
 status: complete
-updated: 2026-08-12
+updated: 2026-12-10
 summary: "VGGNet 用堆叠 3×3 小卷积构建 16/19 层深网，结构规整，曾广泛用作检测/分割特征骨干与迁移学习默认编码器。"
 related:
   - ./alexnet.md
@@ -15,7 +15,9 @@ related:
   - ../concepts/vision-backbones.md
   - ../entities/transformer-cv-curriculum.md
 sources:
+  - ../../sources/papers/vggnet_arxiv_1409_1556.md
   - ../../sources/courses/transformer_cv_applications_syllabus.md
+original: ../../sources/papers/vggnet_arxiv_1409_1556.md
 ---
 
 # VGGNet
@@ -71,6 +73,7 @@ flowchart LR
 
 ## 参考来源
 
+- [vggnet_arxiv_1409_1556](../../sources/papers/vggnet_arxiv_1409_1556.md)
 - [Transformer 视觉应用课程大纲](../../sources/courses/transformer_cv_applications_syllabus.md)
 
 ## 推荐继续阅读

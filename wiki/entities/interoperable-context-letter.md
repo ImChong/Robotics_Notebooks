@@ -6,8 +6,7 @@ updated: 2026-12-08
 summary: "OpenAI、Notion、Microsoft、NVIDIA 列为合作方的联合公开信，倡议用户按需在 AI 智能体之间复用知识库、指令、技能、插件和工作产物，不承诺强制迁移聊天记录或内部记忆。"
 sources:
   - ../../sources/sites/interoperable-context-letter.md
-original:
-  - ../../sources/sites/interoperable-context-letter.md
+original: ../../sources/sites/interoperable-context-letter.md
 related:
   - ../methods/agent-skill-packaging.md
   - ../methods/agent-tool-use-interface.md
@@ -46,6 +45,10 @@ flowchart LR
 ```
 
 上图是根据公开信整理的接入思路，不代表该倡议发布了参考实现。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

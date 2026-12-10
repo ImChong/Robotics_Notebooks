@@ -9,9 +9,11 @@ related:
   - ../tasks/manipulation.md
   - ../overview/open-source-buildable-humanoids-19-technology-map.md
 sources:
+  - ../../sources/sites/inmoov_official.md
   - ../../sources/blogs/wechat_jixie_robot_open_source_treasury_issue02_10_robots.md
   - ../../sources/blogs/wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md
 summary: "InMoov：Gael Langevin 发起的开源 3D 打印真人比例人形，Arduino + MyRobotLab；官网与分步组装指南为主入口，模型文件常以云盘分发。"
+original: ../../sources/sites/inmoov_official.md
 ---
 
 # InMoov（开源 3D 打印人形）
@@ -51,6 +53,24 @@ flowchart LR
     Ctrl --> Platform["低成本开源人形平台 (感知–控制–外观耦合研究)"]
 ```
 
+## 核心机制
+
+InMoov：Gael Langevin 发起的开源 3D 打印真人比例人形，Arduino + MyRobotLab；官网与分步组装指南为主入口，模型文件常以云盘分发。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
+
 ## 关联页面
 
 - [人形机器人](./humanoid-robot.md)
@@ -64,4 +84,5 @@ flowchart LR
 
 ## 参考来源
 
+- [inmoov_official](../../sources/sites/inmoov_official.md)
 - [wechat_jixie_robot_open_source_treasury_issue02_10_robots.md](../../sources/blogs/wechat_jixie_robot_open_source_treasury_issue02_10_robots.md)

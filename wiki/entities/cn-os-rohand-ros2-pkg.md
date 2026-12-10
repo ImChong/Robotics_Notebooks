@@ -1,7 +1,7 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
+status: complete
 updated: 2026-09-06
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
@@ -13,6 +13,7 @@ sources:
 summary: "傲意科技 开源项目 rohand_ros2_pkg（SDK/驱动）：ROHand 仿生灵巧手 ROS2 包…"
 institutions:
   - ohand
+original: ../../sources/repos/rohand_ros2_pkg.md
 ---
 
 # rohand_ros2_pkg

@@ -1,5 +1,8 @@
 # ADP 项目页（seokju-lee.github.io/adp）
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://seokju-lee.github.io/adp，HTTP 200 可读文本 8294 字符）。
+- **通读：** 已完成
+
 > 来源归档
 
 - **标题：** ADP: Adversarial Dynamics Priors for Physically Grounded Humanoid Locomotion

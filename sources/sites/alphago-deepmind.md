@@ -1,5 +1,8 @@
 # AlphaGo 官方研究资料（Google DeepMind）
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://deepmind.google/blog/innovations-of-alphago/，HTTP 200 可读文本 14328 字符）。
+- **通读：** 已完成
+
 > 一手项目来源归档（复核日期：2026-10-10）
 
 - **DeepMind 研究博客：** <https://deepmind.google/blog/innovations-of-alphago/>

@@ -1,4 +1,7 @@
 # 贝叶斯分析（Belief / Bayesian RL）一手资料索引
+- **核对范围：** 已通读 https://people.csail.mit.edu/lpk/papers/aij98-pomdp.pdf 对应 PDF 全文（pdftotext 提取与正文核对）。
+- **通读：** 已完成
+
 
 > 来源归档（ingest）
 

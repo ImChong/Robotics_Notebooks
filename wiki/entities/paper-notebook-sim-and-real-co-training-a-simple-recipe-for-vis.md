@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, manipulation, humanoid, sim2real, co-training, synthetic-data, diffusion-policy, nvidia, ut-austin, berkeley, fourier]
 status: complete
-updated: 2026-09-28
+updated: 2026-12-10
 arxiv: "2503.24361"
 related:
   - ../overview/paper-notebook-category-06-manipulation.md
@@ -15,6 +15,7 @@ related:
 sources:
   - ../../sources/papers/humanoid_pnb_sim-and-real-co-training.md
 summary: "大规模真实机器人数据集潜力大，但真实人类数据采集费时费力。本文主张：与其只做 sim-to-real 迁移，不如在训练时直接把「仿真」与「真实」数据集混合协同训练（co-training）。通过在机械臂与人形系统、多样操作任务上的系统实验，作者证明：即便仿真与真实数据有明显差异，仿真数据也能把真实任务表现平均提升 38%。这给出一个简单有效的视觉操作训练配方。"
+original: ../../sources/papers/humanoid_pnb_sim-and-real-co-training.md
 ---
 
 # Sim-and-Real Co-Training
@@ -133,6 +134,11 @@ flowchart TD
 - 适用范围由实验覆盖界定：机械臂与人形系统、多样操作任务、基于视觉的策略；本页没有承诺在此之外同样成立，最优混合配方也需按系统重新试。
 - 对人形尤其划算：真实采集本就更难，这条配方直接降低对昂贵真机数据的依赖。
 - 与 DreamGen、DexMimicGen 等「用仿真/合成数据扩规模」的路线互补——那些工作解决数据从哪来，本文解决数据怎么混。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 局限与风险
 

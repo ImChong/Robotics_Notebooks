@@ -10,9 +10,7 @@ tags:
   - behavior-foundation-model
 status: complete
 updated: 2026-11-21
-original:
-  - ../../sources/blogs/deltai_delta_0_blog_2026-09.md
-  - ../../sources/sites/deltai-com.md
+original: ../../sources/blogs/deltai_delta_0_blog_2026-09.md
 related:
   - ../concepts/world-action-models.md
   - ../concepts/whole-body-control.md
@@ -113,6 +111,10 @@ flowchart TB
 - **Value 模型** 从视觉、短历史与本体估计 **cost-to-go**；progress 增益大的 action chunk 正条件， setbacks 负条件。
 - **HIL correction chunk** 直接正条件，与自主 rollout 并列。
 - **洗碗机镜像厨房**：仅原场景 teleop SFT **4/20**；目标 OOD 布局采集纠正 + RL 后 **13/20**（同条件）。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

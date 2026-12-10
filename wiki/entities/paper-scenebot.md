@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, motion-tracking, contact-rich, loco-manipulation, scene-interaction, reinforcement-learning, unitree-g1, amazon-far, stanford, cmu]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2606.27581"
 venue: "2026 · arXiv"
 summary: "SceneBot（arXiv:2606.27581）以 per-link contact label 将自由空间、地形与全身物体操作统一到单一 PPO motion tracker；hindsight scene reconstruction 从 retarget 运动反推交互图并合成场景资产，7.5 小时数据上自由空间媲美 SONIC、场景交互显著领先。"
@@ -23,11 +23,16 @@ related:
 sources:
   - ../../sources/papers/scenebot_arxiv_2606_27581.md
   - ../../sources/sites/scenebot-ericcsr-github-io.md
+original: ../../sources/papers/scenebot_arxiv_2606_27581.md
 ---
 
 # SceneBot（Contact-Prompted Whole-Body Tracking with Scene-Interaction）
 
 **SceneBot**（arXiv:2606.27581，Amazon FAR / Stanford / CMU）提出 **接触条件化（contact-prompted）** 的通用人形全身运动跟踪框架：在参考运动之外，高层只需指定 **哪些 body link 应与 terrain 或 object 建立接触**，单一 PPO 策略即可覆盖 **自由空间 locomotion、不平地形穿越与双手搬箱等全身操作**；训练数据来自 **hindsight scene reconstruction**——从 retarget 后机器人运动反推 **robot-scene interaction graph** 并合成地形与物体资产，无需大规模带场景标注的动捕库。
+
+## 一句话定义
+
+**SceneBot**：SceneBot（arXiv:2606.27581）以 per-link contact label 将自由空间、地形与全身物体操作统一到单一 PPO motion tracker；hindsight scene reconstruction 从 retarget 运动反推交互图并合成场景资产，7.5 小时数据上自由空间媲美 SONIC、场景交互显著领先。
 
 ## 英文缩写速查
 
@@ -124,6 +129,11 @@ flowchart TB
 3. **手部 contact label 不可省** — 无手部标签训练时物体抓取成功率近零；\(c_t\) 只定义在机器人侧 link，不绑定具体物体 mesh，高层可用规则/规划/遥操作生成。
 4. **数据引擎约 7.5 小时** — 从无场景上下文的人体运动反推 interaction graph 并合成 2.5D 地形与平行板物体；相对 scene-aware retarget，论文主张重建场景更利于 RL 收敛。
 5. **仍是低层 tracker** — 部署自由空间可令 \(c_t\equiv 0\)；不是端到端视觉 loco-manip policy。代码/数据截至入库日未开源。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 常见误区或局限
 

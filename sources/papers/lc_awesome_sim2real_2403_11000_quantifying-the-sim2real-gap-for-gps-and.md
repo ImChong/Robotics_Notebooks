@@ -1,5 +1,8 @@
 # Quantifying the sim2real gap for GPS and IMU sensors
 
+- **核对范围：** 已通读 arXiv:2403.11000 PDF 全文（pdftotext 提取与正文核对）及仓库入口（如有）。
+- **通读：** 已完成
+
 > 来源归档（LongchaoDa AwesomeSim2Real 策展索引级）
 
 - **列表：** [AwesomeSim2Real](https://github.com/LongchaoDa/AwesomeSim2Real)

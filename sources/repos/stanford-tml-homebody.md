@@ -1,4 +1,7 @@
 # Stanford-TML/homebody
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://tml.stanford.edu/homebody/，13608 字符）。
+- **通读：** 已完成
+
 
 > 来源归档；2026-11-06 核查官方 README、`pyproject.toml`、`src/homebody/__main__.py` 和 `guides/architecture.md`。
 

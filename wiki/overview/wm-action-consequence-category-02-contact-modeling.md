@@ -16,6 +16,10 @@ sources:
 
 > **分类页**：对应 [具身智能研究室 · 世界模型动作后果专题](https://mp.weixin.qq.com/s/a5ZDDv70CLDfY98mfviWuA) 的 **02 接触状态建模** 段；总地图见 [动作后果技术地图](./robot-world-models-action-consequence-technology-map.md)。
 
+## 一句话定义
+
+**世界模型动作后果分类 02：接触状态建模**：世界模型动作后果专题 · 02（4 篇）— 触觉、电流与形变如何进入状态转移？
+
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
@@ -44,6 +48,25 @@ flowchart LR
     Policy --> M3["Current as Touch: 电机电流/关节状态预测柔顺参考位置"]
 ```
 
+## 为什么重要
+
+- 为世界模型动作后果分类 02：接触状态建模研究与工程实践提供明确的方法基线、系统边界与可复现参考。
+- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
+
+## 核心机制
+
+世界模型动作后果专题 · 02（4 篇）— 触觉、电流与形变如何进入状态转移？
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
+
 ## 关联页面
 
 - [World Action Models](../concepts/world-action-models.md)
@@ -52,3 +75,8 @@ flowchart LR
 ## 参考来源
 
 - [wechat_embodied_ai_lab_robot_world_models_action_consequence_2026.md](../../sources/blogs/wechat_embodied_ai_lab_robot_world_models_action_consequence_2026.md)
+
+## 推荐继续阅读
+
+- [robot-world-models-action-consequence-technology-map](./robot-world-models-action-consequence-technology-map.md)
+- [wm-action-consequence-category-03-geometry-4d](./wm-action-consequence-category-03-geometry-4d.md)

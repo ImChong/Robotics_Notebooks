@@ -7,6 +7,9 @@
 - **配套仓：** 组织 [boost-robots](https://github.com/boost-robots) 仅静态站仓，无训练实现
 - **入库日期：** 2026-08-18
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://boost-robots.github.io/，HTTP 200 可读文本 8100 字符）。
+- **通读：** 已完成
+
 ## 一句话摘要
 
 首尔大学 / Georgia Tech：语义+运动统一技能码本，再蒸馏轻量策略；LIBERO 少样本与 UR3 跨本体。

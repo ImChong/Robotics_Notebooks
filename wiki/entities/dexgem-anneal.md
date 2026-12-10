@@ -6,8 +6,7 @@ tags: [dexgem-lab, egocentric, hand-pose, data-annotation, model]
 status: complete
 updated: 2026-11-30
 summary: "DexGEM Anneal 基于 Cosmos 3，在同一第一视角视频窗口内联合输出双手三维姿态、米制相机轨迹与有时间戳的子任务文本。"
-original:
-  - ../../sources/blogs/dexgem-introducing-anneal.md
+original: ../../sources/blogs/dexgem-introducing-anneal.md
 sources:
   - ../../sources/blogs/dexgem-introducing-anneal.md
 related:
@@ -16,6 +15,7 @@ related:
   - ./cosmos-3.md
   - ./paper-mint-ego-world-space-camera-hand-motion.md
 ---
+
 # Anneal: One Model Annotates Egocentric Video · 第一视角视频联合标注
 
 ## 一句话定义
@@ -75,6 +75,10 @@ flowchart LR
 | 世界系手部：同 211 个窗口 | ARCTIC 首帧对齐 W-MPJPE 105.2 mm，加 BA 后 58.0 mm；HOT3D 加 BA 后 60.6 mm | HOT3D 同指标 HaWoR 为 54.6 mm；全轨迹对齐的 WA 与首帧对齐不能混读 |
 | AnnealBench：24 段、18 类，约 40 分钟 | Anneal 80.57，FLORA 80.3，GPT-6 Astra 83.36；Anneal 服务 16 秒片段中位 6.7 秒 | 由视觉语言评委检查时间切点、粒度、内容和具体性；不是对人工事实标注的普适胜出，时延也不是同硬件离线对照 |
 | 规模观察 | 数据增加到 20,000 小时，腕部位置误差 57.9→22.5 mm，手指姿态误差 12.7→6.6 mm | 为报告中的留出集标注误差，不能外推为机器人策略成功率 |
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

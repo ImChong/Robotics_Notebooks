@@ -2,7 +2,7 @@
 type: entity
 tags: [benchmark, stereo-matching, depth-estimation, eth3d, computer-vision]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
 related:
   - ./paper-nbs-no-bias-stereo.md
   - ../methods/stereo-matching-foundation-models.md
@@ -12,6 +12,7 @@ related:
 sources:
   - ../../sources/sites/eth3d_stereo_benchmark.md
 summary: "ETH3D Two-View Stereo：高分辨率室内外两视图立体 benchmark；EPE/bad@X 像素指标；NBS 报告该榜 SOTA。"
+original: ../../sources/sites/eth3d_stereo_benchmark.md
 ---
 
 # ETH3D Two-View Stereo Benchmark
@@ -53,6 +54,24 @@ flowchart LR
     Disp --> Metrics["模块级视差评测 (EPE / bad@1 / bad@4)"]
     Metrics -.->|"不直接等同下游任务表现"| ClosedLoop["视觉伺服与策略闭环成功率测试"]
 ```
+
+## 核心机制
+
+ETH3D Two-View Stereo：高分辨率室内外两视图立体 benchmark；EPE/bad@X 像素指标；NBS 报告该榜 SOTA。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
 ## 关联页面
 

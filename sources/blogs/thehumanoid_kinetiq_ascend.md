@@ -1,5 +1,8 @@
 # KinetIQ Ascend: Towards 100% Manipulation Reliability and Superhuman Speed
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://thehumanoid.ai/technology/kinetiq-ascend/，HTTP 200 可读文本 42965 字符）。
+- **通读：** 已完成
+
 > 来源归档（blog / Humanoid 官方）
 
 - **标题：** KinetIQ Ascend: Towards 100% Manipulation Reliability and Superhuman Speed

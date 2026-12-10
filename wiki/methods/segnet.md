@@ -6,7 +6,7 @@ tags:
   - cnn
   - deep-learning
 status: complete
-updated: 2026-08-12
+updated: 2026-12-10
 summary: "SegNet 用编码器池化索引指导解码器非对称上采样，节省存储的同时恢复边界，是早期高效语义分割架构。"
 related:
   - ../concepts/image-segmentation-taxonomy.md
@@ -14,7 +14,9 @@ related:
   - ../entities/dataset-ade20k.md
   - ../queries/robot-perception-stack-selection-loop.md
 sources:
+  - ../../sources/papers/segnet_arxiv_1511_00561.md
   - ../../sources/courses/transformer_cv_applications_syllabus.md
+original: ../../sources/papers/segnet_arxiv_1511_00561.md
 ---
 
 # SegNet
@@ -77,6 +79,7 @@ CNN 分割受感受野与多尺度模块设计约束；开放集与提示分割�
 
 ## 参考来源
 
+- [segnet_arxiv_1511_00561](../../sources/papers/segnet_arxiv_1511_00561.md)
 - [Transformer 视觉应用课程大纲](../../sources/courses/transformer_cv_applications_syllabus.md)
 
 ## 推荐继续阅读

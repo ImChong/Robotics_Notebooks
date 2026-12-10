@@ -1,5 +1,8 @@
 # ARLI Project Page
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://async-rl-intermediate-information.github.io/，HTTP 200 可读文本 7972 字符）。
+- **通读：** 已完成
+
 > 来源归档
 
 - **标题：** Learning to Act While Waiting: RL Finetuning Under Inference Latency

@@ -1,5 +1,8 @@
 # Transformer 架构及其在计算机视觉中的应用（课程大纲）
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://www.shenlanxueyuan.com/course/922，HTTP 200 可读文本 4063 字符）。
+- **通读：** 已完成
+
 > 来源归档（ingest）
 
 - **类型：** course

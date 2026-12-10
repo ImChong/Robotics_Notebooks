@@ -8,6 +8,9 @@
 - **项目页**: <https://heft.axell.top/>
 - **许可证**: MIT
 - **收录日期**: 2026-07-04
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://github.com/Axellwppr/motion_tracking，7302 字符）。
+- **通读：** 已完成
+
 
 ## 一句话摘要
 

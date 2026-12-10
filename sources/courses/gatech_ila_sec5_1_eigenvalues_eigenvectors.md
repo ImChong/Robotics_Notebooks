@@ -1,5 +1,8 @@
 # Georgia Tech ILA §5.1 — Eigenvalues and Eigenvectors
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://textbooks.math.gatech.edu/ila/eigenvectors.html，HTTP 200 可读文本 12039 字符）。
+- **通读：** 已完成
+
 > 来源归档（一手教材节选）
 
 - **标题：** Interactive Linear Algebra, Section 5.1 — Eigenvalues and Eigenvectors

@@ -5,7 +5,7 @@ tags:
   - tactile
   - visuo-tactile
   - in-the-wild
-status: draft
+status: complete
 updated: 2026-11-18
 summary: "自然场景视觉触觉数据：采集者手持 GelSight 传感器按压各种物体，同步录制第一视角视频。"
 related:
@@ -14,7 +14,9 @@ related:
   - ../concepts/visuo-tactile-fusion.md
   - ../tasks/manipulation.md
 sources:
+  - ../../sources/datasets/dataset-touch-and-go.md
   - ../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md
+original: ../../sources/datasets/dataset-touch-and-go.md
 ---
 
 # Touch and Go
@@ -60,6 +62,19 @@ flowchart LR
     ANNO --> TASK["自监督视觉触觉特征学习、触觉驱动图像风格化与未来触觉预测"]
 ```
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant G as datasets/touch_and_go/generate_train_test.py
+    participant D as data/touch_and_go_dataset.py
+    participant M as models/TDIS_model.py
+    G->>D: 生成成对视觉-触觉划分清单并加载同步裁剪样本
+    D->>M: 运行自监督跨模态对比表征学习与触觉驱动图像风格化生成
+```
+上述时序依据 `fredfyyang/Tactile-Driven-Image-Stylization` 官方仓库 `Tactile-driven image stylization/` 子目录下的脚本与模型实现。
+
 ## 工程实践
 
 | 项 | 说明 |
@@ -83,6 +98,7 @@ flowchart LR
 
 ## 参考来源
 
+- [dataset-touch-and-go](../../sources/datasets/dataset-touch-and-go.md)
 - [2026-10-19 公众号综述：全球 85 个具身智能数据集全景](../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md)
 
 ## 推荐继续阅读

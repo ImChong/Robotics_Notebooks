@@ -8,6 +8,9 @@
 - **配套公司站：** [neoteai-com.md](./neoteai-com.md)
 - **一句话说明：** 2026-07-25 同日发布 **𝒩₀-Foundation / 𝒩₀-VTLA / 𝒩₀-TWAM** 三篇技术报告项目页，构成「触觉基础设施 → 预测触觉 VTLA → 触觉原生 WAM」研究栈。
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://research.neoteai.com，HTTP 200 可读文本 461 字符）。
+- **通读：** 已完成
+
 ## 项目页核查（步骤 2.5 · 2026-07-26）
 
 | 子页 | Technical Report | Dataset | Code | Checkpoints |

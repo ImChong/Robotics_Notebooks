@@ -7,14 +7,16 @@ tags:
   - deep-learning
   - backbone
 status: complete
-updated: 2026-08-12
+updated: 2026-12-10
 summary: "MambaIR 把 Mamba/SSM 用于图像恢复（去噪、超分等），利用长程建模改善伪影与全局一致性。"
 related:
   - ../concepts/state-space-model-ssm.md
   - ../comparisons/rnn-cnn-transformer-mamba.md
   - ../entities/transformer-cv-curriculum.md
 sources:
+  - ../../sources/papers/mambair_arxiv_2402_15648.md
   - ../../sources/courses/transformer_cv_applications_syllabus.md
+original: ../../sources/papers/mambair_arxiv_2402_15648.md
 ---
 
 # MambaIR
@@ -47,6 +49,20 @@ flowchart LR
   X["视觉特征"] --> SCAN["扫描顺序"] --> SSM["Mamba/SSM 块"] --> Y["任务头"]
 ```
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant O as options/ (YAML 任务配置)
+    participant R as basicsr/ (Train & Test Pipeline)
+    participant M as MambaIR / MambaIRv2 扫描 SSM 块
+    O->>R: 加载图像超分/去噪/JPEG 去伪影配置与数据集切片
+    R->>M: 将二维图像特征多方向展开为序列经选择性状态空间模型聚合长程依赖
+    M-->>R: 复原高清纹理并输出 PSNR / SSIM 定量与可视化结果
+```
+上述时序依据 `csguoh/MambaIR` 官方仓库 `options/`、`basicsr/` 与 `realDenoising/` 目录结构。
+
 ## 工程实践
 
 | 项 | 建议 |
@@ -69,6 +85,7 @@ flowchart LR
 
 ## 参考来源
 
+- [mambair_arxiv_2402_15648](../../sources/papers/mambair_arxiv_2402_15648.md)
 - [Transformer 视觉应用课程大纲](../../sources/courses/transformer_cv_applications_syllabus.md)
 
 ## 推荐继续阅读

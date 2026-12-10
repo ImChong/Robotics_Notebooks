@@ -7,6 +7,9 @@
 - **代码：** <https://github.com/YuCrazing/ClothTransformer> — 归档见 [`sources/repos/YuCrazing-ClothTransformer.md`](../repos/YuCrazing-ClothTransformer.md)
 - **数据集：** <https://huggingface.co/datasets/YuCrazing1/ClothTransformer-dataset>
 - **入库日期：** 2026-07-20
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://yucrazing.github.io/clothtransformer/，6440 字符）。
+- **通读：** 已完成
+
 
 ## 一句话摘要
 

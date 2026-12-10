@@ -9,6 +9,9 @@
 - **数据集 RA-4M：** <https://huggingface.co/datasets/maelic/RA-4M>
 - **浏览器 demo：** <https://maelic.github.io/RelateAnythingProject/demo/>
 - **入库日期：** 2026-09-21
+- **核对范围：** 已核查并读取官方/仓库文档全文（https://maelic.github.io/RelateAnythingProject/，22009 字符）。
+- **通读：** 已完成
+
 
 ## 开源核查（2026-09-21）
 

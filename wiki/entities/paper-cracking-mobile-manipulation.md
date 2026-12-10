@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, mobile-manipulation, vla, long-horizon, failure-analysis, agentic, robocasa, behavior-1k]
 status: complete
-updated: 2026-10-15
+updated: 2026-12-10
 project_id: cracking-mobile-manipulation
 arxiv: "2610.19600"
 code: https://github.com/PKU-VaLuE-Lab/Cracking-Mobile-Manipulation
@@ -16,11 +16,16 @@ sources:
   - ../../sources/papers/cracking_mobile_manipulation_arxiv_2610_19600.md
   - ../../sources/raw/wechat_embodied_station_robot_31_papers_2026-10-15.md
 summary: "Cracking Mobile Manipulation（arXiv:2610.19600）：先诊断长程移动操作的规划、底盘定位与局部操作三类失效，再对固定子任务 VLA 加四类针对性干预；RoboCasa365 从 19% 升至 47%，真机 5/20 升至 13/20；官方代码截至 2026-10-15 待发布。"
+original: ../../sources/papers/cracking_mobile_manipulation_arxiv_2610_19600.md
 ---
 
 # Cracking Mobile Manipulation：从失效诊断到 agentic 机器人系统
 
 **本文先诊断长程移动操作的失效来源，再在不改动子任务 VLA 的前提下，用四类针对失效的 agentic 干预把成功率从 19% 提升到 47%（RoboCasa365）。**
+
+## 一句话定义
+
+**Cracking Mobile Manipulation：从失效诊断到 agentic 机器人系统**：Cracking Mobile Manipulation（arXiv:2610.19600）：先诊断长程移动操作的规划、底盘定位与局部操作三类失效，再对固定子任务 VLA 加四类针对性干预；RoboCasa365 从 19% 升至 47%，真机 5/20 升至 13/20；官方代码截至 2026-10-15 待发布。
 
 ## 英文缩写速查
 
@@ -70,6 +75,10 @@ flowchart TD
 - **自适应视觉记忆：** 只存当前回合已观测的画面；规划器请求历史时，由视觉语言模型筛出最相关的 16 帧并附轨迹摘要，不使用未来帧或仿真器状态。
 - **可达性感知底盘调整：** 用检测与分割模块把站位标为可达、边缘、不可达；边缘站位做小幅修正，不可达则重新选站位并用 A* 规划路径。
 - **局部末端调整：** 从分割深度掩码估计目标的三维位置与表面法向，施加有界修正；子任务 VLA 保持固定。
+
+## 源码运行时序图
+
+**不适用**：官方仓 `PKU-VaLuE-Lab/Cracking-Mobile-Manipulation` 截至本次核查仅含占位（Coming soon），尚无可运行源码。
 
 ## 工程实践
 

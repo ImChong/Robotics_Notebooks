@@ -7,8 +7,7 @@ tags: [google, llm, distillation, model-tuning, serving]
 status: complete
 updated: 2026-11-27
 summary: "Google Cloud 的 Gemini 托管文本蒸馏早期试用，将教师采样、学生调优与检查点评估端点放在同一作业。"
-original:
-  - ../../sources/sites/google-gemini-distillation-service.md
+original: ../../sources/sites/google-gemini-distillation-service.md
 sources:
   - ../../sources/sites/google-gemini-distillation-service.md
 related:
@@ -78,6 +77,10 @@ sequenceDiagram
     U->>J: POST 作业的 cancel 操作
   end
 ```
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践
 

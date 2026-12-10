@@ -13,9 +13,7 @@ sources:
   - ../../sources/sites/motion-between-bfm-2.md
   - ../../sources/blogs/wechat_embodied_ai_lab_agibot_june_2026_release.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
-original:
-  - ../../sources/sites/motion-between-bfm-2.md
-  - ../../sources/blogs/wechat_embodied_ai_lab_agibot_june_2026_release.md
+original: ../../sources/sites/motion-between-bfm-2.md
 summary: "BFM-2 是智元公开的运动小脑运控基座：二阶段 Motion-Between 设计，强调动作间稳定过渡与动态任务闭环；与 awesome-bfm-papers 学术索引及 paper-bfm-* 实体不同物。"
 ---
 
@@ -55,6 +53,10 @@ flowchart TB
   GEN --> MB["二阶段 Motion-Between 推演\n高维运动流形动态规划过渡轨迹"]
   MB --> EXEC["连续稳定全身关节指令\n(静态 / 抗扰 / 极端姿态自恢复)"]
 ```
+
+## 源码运行时序图
+
+**不适用**：该条目属于商用/预研世界或行为基础模型体系整理，引用清单仓非本体可运行控制源码，暂无独立开源训练与部署入口。
 
 ## 工程实践
 

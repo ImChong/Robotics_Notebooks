@@ -1,5 +1,8 @@
 # COWBOY：Contextual Whole-Body Manipulation（CoRL 2026）
 
+- **核对范围：** 已通读 arXiv:2610.28948 PDF 全文（pdftotext 提取与正文核对）及仓库入口（如有）。
+- **通读：** 已完成
+
 > 来源归档（ingest）
 
 - **英文标题：** COWBOY: A Scalable Sim-to-Real Framework for Learning Contextual Whole-Body Manipulation

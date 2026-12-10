@@ -12,7 +12,7 @@ tags:
   - buaa
   - science-robotics
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 doi: "10.1126/scirobotics.adp7821"
 venue: "Science Robotics 2025"
 related:
@@ -23,6 +23,7 @@ sources:
   - ../../sources/blogs/wechat_shenlan_scirobotics_china_top3_2026-07-02.md
   - ../../sources/papers/miniature_deep_sea_morphable_scirobotics_2025.md
 summary: "Science Robotics 2025：无刚性耐压舱的仿生深海软体可变形机器人，压力等效设计在深渊级水压下工作，融合游泳/爬行/滑翔三模态，深海现场验证。通讯作者：文力与丁希仑（北航）。"
+original: ../../sources/papers/miniature_deep_sea_morphable_scirobotics_2025.md
 ---
 
 # 深海软体可变形机器人：压力等效多模态运动

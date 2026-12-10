@@ -5,7 +5,7 @@ tags:
   - real-robot
   - multi-embodiment
   - data-standard
-status: draft
+status: complete
 updated: 2026-10-20
 summary: "统一具身数据标准与大规模汇集数据集：约 300 万片段、258 个系列、覆盖 5 类模态。"
 related:
@@ -14,7 +14,9 @@ related:
   - ../tasks/manipulation.md
   - ../methods/imitation-learning.md
 sources:
+  - ../../sources/datasets/dataset-ario.md
   - ../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md
+original: ../../sources/datasets/dataset-ario.md
 ---
 
 # ARIO（All Robots In One）
@@ -60,6 +62,19 @@ flowchart LR
   HIER --> DS["ARIO 数据集 (约 300 万片段 / 258 个系列 / 321,064 项任务, 启智社区下载)"]
 ```
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant L as roslaunch collect_data run_data_capture.launch
+    participant N as C++ 节点 (dataCapture / dataSync / dataPublish)
+    participant S as scripts/data_to_hdf5_example.py & load_data_example.py
+    L->>N: 订阅三目深度相机与双臂遥操作 ROS 话题按集落盘采集
+    N->>S: 经时间同步后转换为标准 ARIO HDF5 轨迹并供下游策略示例加载训练
+```
+上述时序依据 `ario-dataset/ARIO-dataset-agilex` 官方采集仓库 `src/collect_data/` 的 ROS launch、C++ 节点与 Python 脚本。
+
 ## 工程实践
 
 | 项 | 说明 |
@@ -80,6 +95,7 @@ flowchart LR
 
 ## 参考来源
 
+- [dataset-ario](../../sources/datasets/dataset-ario.md)
 - [2026-10-19 公众号综述：全球 85 个具身智能数据集全景](../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md)
 
 ## 推荐继续阅读

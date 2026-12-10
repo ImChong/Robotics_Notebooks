@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, google, texas-am, stereo-matching, depth-estimation, vision-transformer, dinov2, dpt, scaling-laws, intrinsic]
 status: complete
-updated: 2026-12-08
+updated: 2026-12-10
 arxiv: "2608.28933"
 related:
   - ../methods/stereo-matching-foundation-models.md
@@ -18,6 +18,7 @@ sources:
   - ../../sources/sites/nbs-intrinsic-experimental.md
   - ../../sources/papers/stereo_matching_ecosystem_bibliography.md
 summary: "NBS（Intrinsic×Texas A&M，arXiv:2608.28933）：无相关体/无迭代 refinement 的纯 ViT 立体匹配——DINOv2-L + 局部/全局交替 attention + DPT 头；2.4M 合成+13 公共集规模化训练；ETH3D/SimpleProc/XYZ-IBD SOTA，FP16 0.060 s@966×546；截至入库日官方未公开 GitHub。"
+original: ../../sources/papers/nbs_arxiv_2608_28933.md
 ---
 
 # NBS：No Bias Stereo

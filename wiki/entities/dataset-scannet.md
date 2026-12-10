@@ -5,7 +5,7 @@ tags:
   - 3d-scene
   - rgb-d
   - semantic-segmentation
-status: draft
+status: complete
 updated: 2026-11-18
 summary: "大规模室内 RGB-D 扫描数据集：1,513 次扫描、250 万帧视图，含位姿、重建与实例语义标注。"
 related:
@@ -15,7 +15,9 @@ related:
   - ../entities/matterport3d-simulator.md
   - ../queries/robot-perception-stack-selection-loop.md
 sources:
+  - ../../sources/datasets/dataset-scannet.md
   - ../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md
+original: ../../sources/datasets/dataset-scannet.md
 ---
 
 # ScanNet
@@ -61,6 +63,10 @@ flowchart LR
     CROWD --> DOWN["三维场景理解基准（并支撑 ScanRefer、EmbodiedScan 等衍生数据）"]
 ```
 
+## 源码运行时序图
+
+**不适用**：本节点记录数据集本体规格、采集传感器配置、标注格式与使用许可，未伴随需独立编排的官方可运行策略/仿真源码实现（若含第三方引用工具链亦不冒充数据集本体源码）。
+
 ## 工程实践
 
 | 项 | 说明 |
@@ -84,6 +90,7 @@ flowchart LR
 
 ## 参考来源
 
+- [dataset-scannet](../../sources/datasets/dataset-scannet.md)
 - [2026-10-19 公众号综述：全球 85 个具身智能数据集全景](../../sources/datasets/wechat-embodied-dataset-panorama-2026-10-19.md)
 
 ## 推荐继续阅读

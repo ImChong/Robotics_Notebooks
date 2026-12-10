@@ -1,9 +1,8 @@
 ---
-
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, nus]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2503.19901"
 venue: "2025 · CVPR"
 code: https://github.com/liangpan99/TokenHSI
@@ -19,6 +18,7 @@ sources:
   - ../../sources/papers/bfm_awesome_41_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
   - ../../sources/papers/lucid_arxiv_2608_07746.md
+original: ../../sources/papers/bfm_awesome_tokenhsi_arxiv_2503_19901.md
 ---
 
 # Tokenhsi
@@ -95,7 +95,12 @@ flowchart TD
 - 归位在 awesome-bfm 的 **05 Hierarchical control** 是策展分类；论文策略本身是单一 Transformer 策略，长程任务靠 FSM 切换任务标签。
 - 与 [COINS](./paper-coins-compositional-human-scene-interaction.md) 的对照定位：后者做静态语义姿态生成，本文是 **task token 驱动的控制**；代码见 <https://github.com/liangpan99/TokenHSI>。
 
-## 常见误区
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 1. 不要把 TokenHSI 读成「语言 / VLA 上层 + WBC 下层」的分层系统：它是仿真角色上的 Transformer 多任务策略与 adapter 适配（依据 §3.3–§3.4）。
 
@@ -104,7 +109,23 @@ flowchart TD
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 与其他页面的关系
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant G as tokenhsi/scripts/gen_data.sh
+    participant U as tokenhsi/run.py (parse_task.py)
+    participant A as tokenhsi/learning/amp_agent.py
+    participant S as Isaac Gym 物理环境
+    G->>U: 生成多任务交互参考数据并解析任务注册配置
+    U->>A: 将本体感知 token 与任务 token 统一送入 Transformer AMP 策略
+    A->>S: 输出通用人形控制动作并采样状态转移轨迹
+    S-->>A: 回传判别器风格奖励与任务奖励更新统一策略权重
+```
+上述时序依据 `liangpan99/TokenHSI` 仓库 `tokenhsi/run.py`、`tokenhsi/utils/parse_task.py`、`tokenhsi/learning/amp_agent.py` 与 `tokenhsi/scripts/gen_data.sh`。
+
+## 关联页面
 
 - [PPO（Proximal Policy Optimization）](../methods/ppo.md) — 统一多任务策略用 PPO 更新，并配合任务条件化判别器，需核对任务掩码和奖励。
 - [Loco-Manipulation (移动操作)](../tasks/loco-manipulation.md) — 坐、攀爬、搬运等场景交互要求同时满足身体运动、物体与接触约束。
@@ -116,6 +137,7 @@ flowchart TD
 
 ## 参考来源
 
+- [lucid_arxiv_2608_07746](../../sources/papers/lucid_arxiv_2608_07746.md)
 - [bfm_awesome_tokenhsi_arxiv_2503_19901.md](../../sources/papers/bfm_awesome_tokenhsi_arxiv_2503_19901.md) — awesome-bfm 策展摘录
 - [bfm_awesome_41_catalog.md](../../sources/papers/bfm_awesome_41_catalog.md) — 41+10 总表
 - [wechat_embodied_ai_lab_bfm_41_papers_survey.md](../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md) — 微信公众号编译导读

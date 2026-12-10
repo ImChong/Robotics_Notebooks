@@ -3,7 +3,7 @@ type: entity
 project_id: accrue-continual-off-policy-rl
 tags: [paper, reinforcement-learning, continual-learning, off-policy, manipulation]
 status: complete
-updated: 2026-10-14
+updated: 2026-12-10
 arxiv: "2610.18596"
 project: https://accrue-rl.github.io/
 summary: "ACCRUE 在任务间继承轻量 actor/critic，以当前任务离策略更新结合少量旧 episode 蒸馏；真机接触装配训练时间报告减少 31.0%–68.5%，近零遗忘。"
@@ -16,11 +16,16 @@ related:
 sources:
   - ../../sources/papers/accrue_arxiv_2610_18596.md
   - ../../sources/sites/accrue-project.md
+original: ../../sources/papers/accrue_arxiv_2610_18596.md
 ---
 
 # ACCRUE：机器人基础模型的持续离策略强化学习
 
 **ACCRUE**（*Continual Off-Policy Reinforcement Learning for Robot Foundation Models*，arXiv:2610.18596）让轻量 actor 与 critic 跨连续任务继承，并用少量旧任务 episode 保持既有行为，从而提高后续机器人任务的离策略学习效率。
+
+## 一句话定义
+
+**ACCRUE：机器人基础模型的持续离策略强化学习**：ACCRUE 在任务间继承轻量 actor/critic，以当前任务离策略更新结合少量旧 episode 蒸馏；真机接触装配训练时间报告减少 31.0%–68.5%，近零遗忘。
 
 ## 英文缩写速查
 
@@ -85,6 +90,10 @@ flowchart TD
 | [Streaming RL for Continual Robotics](./paper-streaming-rl-continual-robotics.md) | 两者都关注连续任务与遗忘；ACCRUE 主张在机器人基础模型上跨任务继承 actor/critic 并用离策略转移学习 |
 | [Experience-Driven Continual Learning](./paper-experience-driven-continual-learning-of.md) | ACCRUE 将持续性用于机器人基础模型的 RL 后训练，并保留小型旧行为回放 |
 | [Model-Based RL](../methods/model-based-rl.md) | ACCRUE 是策略与价值网络跨任务复用的 model-free 路线，不依赖显式世界模型规划 |
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
 
 ## 工程实践
 

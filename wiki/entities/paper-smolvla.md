@@ -9,7 +9,7 @@ tags:
   - lerobot
   - open-source
 status: complete
-updated: 2026-11-07
+updated: 2026-12-10
 arxiv: "2506.01844"
 code: https://github.com/huggingface/lerobot
 related:
@@ -30,6 +30,7 @@ sources:
   - ../../sources/repos/lerobot.md
   - ../../sources/blogs/wechat_xinjiqishijue_embodied_algorithm_stack_2026-11-04.md
 summary: "SmolVLA（arXiv:2506.01844）：SmolVLA 是小而高效、由社区数据驱动的 VLA：可在单 GPU 上训练、在消费级 GPU 甚至 CPU 上部署，并用解耦感知/动作预测与执行的异步推理栈提高控制频率。"
+original: ../../sources/papers/smolvla_arxiv_2506_01844.md
 ---
 
 # SmolVLA
@@ -194,6 +195,16 @@ sequenceDiagram
 - 异步推理成功率相近、完成时间约快 30%，且与模型无关、可迁移
 - 局限（论文 §5.1）：预训练只有 SO-100 单一本体、约 23k 轨迹；主要验证短时程任务；VLM 骨干偏 OCR/文档预训练，未必最适合机器人
 
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
+
 ## 关联页面
 
 - [vla](../methods/vla.md)
@@ -214,3 +225,8 @@ sequenceDiagram
 - [lerobot 仓库归档](../../sources/repos/lerobot.md)：固定提交 `9e5ee98…` 的 `policies/smolvla/` 源码与 `docs/source/smolvla.mdx`、`remote_inference.mdx`
 - [arXiv:2506.01844](https://arxiv.org/abs/2506.01844)
 - [arXiv PDF](https://arxiv.org/pdf/2506.01844)（24 页）：2026-11-07 读完摘要、§1 引言、§2 相关工作、§3 方法（模型结构、社区数据预训练、异步推理）、§4 实验（Table 2–13、Fig.5）、§5 讨论与局限；附录 A 的 481 个社区数据集清单与任务标注提示词只浏览
+
+## 推荐继续阅读
+
+- [vla](../methods/vla.md)
+- [action-chunking](../methods/action-chunking.md)

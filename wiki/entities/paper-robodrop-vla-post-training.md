@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, post-training, data-curation, tsinghua]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2609.10021"
 related:
   - ../tasks/manipulation.md
@@ -11,6 +11,7 @@ related:
 sources:
   - ../../sources/papers/robodrop_vla_post_training_arxiv_2609_10021.md
 summary: "RoboDrop（arXiv:2609.10021）：gradient compatibility vs semantic/visual val samples; real robot SR 35%→67.5%；截至入库日未见官方代码。"
+original: ../../sources/papers/robodrop_vla_post_training_arxiv_2609_10021.md
 ---
 
 # RoboDrop（arXiv:2609.10021）

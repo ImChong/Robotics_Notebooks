@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 project_id: aff-3d-affordance-keypoint-detection-for-robotic-manipulatio
 doi: "10.1109/IROS58592.2024.10801792"
 venue: "IROS 2024"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_3d-affordance-keypoint-detection-for-robotic-manipulatio.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_3d-affordance-keypoint-detection-for-robotic-manipulatio.md
 ---
 
 # FAKP-Net
@@ -111,6 +112,15 @@ flowchart LR
 
 - **对比 2D 关键点工作（AffKP）**：AffKP 仅靠外观特征容易将碗内番茄误判为碗的图案，或受杯柄遮挡把 `grasp` 错分进 `contain` 区域；FAKP-Net 融合点云与法线几何特征后，在依赖尺寸与曲率的 `w-grasp`（97.10% vs 71.06%）和 `contain`（82.96% vs 58.49%）上获得显著提升。
 - **对比类别级关键点方法（kPAM-SC 等）**：无需预设类别级 3D 形状先验或形状补全即可推广到全新 IKEA 物体实例。同分组横向对照见 [技术地图](../overview/affordance-awesome-technology-map.md)。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 常见误区或局限
 

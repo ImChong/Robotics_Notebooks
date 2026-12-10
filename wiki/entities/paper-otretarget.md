@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, motion-retargeting, human-object-interaction, unitree-g1]
 status: complete
-updated: 2026-10-09
+updated: 2026-12-10
 arxiv: "2609.36602"
 related:
   - ./paper-hrl-stack-03-omniretarget.md
@@ -12,6 +12,7 @@ sources:
   - ../../sources/sites/otretarget-project.md
   - ../../sources/papers/otretarget_arxiv_2609_36602.md
 summary: "OTRetarget 用表面距离与最优传输同步重定向机器人和多个物体动作，保持接触而不固定物体原轨迹。"
+original: ../../sources/blogs/humanoid_motion_intelligence_day1_data_retargeting_2026_10_02.md
 ---
 
 # OTRetarget：Joint Robot and Object Motion Retargeting via Optimal Transport

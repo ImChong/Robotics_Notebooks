@@ -10,11 +10,10 @@ tags:
   - tool-use
   - simulation
 status: complete
-updated: 2026-11-10
+updated: 2026-12-10
 arxiv: "2611.10451"
 code: https://github.com/WillChan9/DexWriting
-original:
-  - ../../sources/papers/dexwriting_arxiv_2611_10451.md
+original: ../../sources/papers/dexwriting_arxiv_2611_10451.md
 related:
   - ./paper-rapid-dexterous-pen-writing.md
   - ./paper-onoff-handwriting.md
@@ -109,6 +108,21 @@ r_t = λC·ΔC_t − λP·ΔP_t − λE·ΔE_t − λτ·Δτ_t + λq·(‖p_{t�
 - 零样本（表 1 右三列）：未见英文词完成度 IK 87.7 / BC 87.2 / RL 91.6；成语 92.1 / 91.6 / 92.9；未见汉字 87.7 / 86.9 / 91.6。这三列不计入均值。
 - BC 本身略低于 IK，作者将其定位为初始化（§3.1）。IK 与 BC 轨迹有可见的笔画抖动，导致脱靶墨迹，RL 抑制了这一点（图 6，附录 C.2）。
 - 训练成本：39,845,888 个 transition、193.8 分钟（表 3）。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant B as dexcraft.bc (BC 预热 + shard_*.npz)
+    participant T as train_ppo
+    participant E as dexcraft.env.DexCraftEnv (MuJoCo)
+    participant V as dexcraft.evaluate
+    B->>E: 从示范分片执行行为克隆预训练初始化 25-DoF 灵巧手与 UR5e 策略
+    T->>E: 在 DexCraftEnv 物理环境中进行接触笔迹强化学习微调
+    E-->>V: 评估不同字体与笔刷阻力下的书写轨迹跟踪精度
+```
+上述时序依据 `WillChan9/DexWriting` 仓库 `dexcraft.bc`、`dexcraft.env.DexCraftEnv`、`train_ppo` 与 `dexcraft.evaluate`。
 
 ## 工程实践
 

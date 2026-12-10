@@ -1,9 +1,8 @@
 ---
-
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, sjtu]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2502.20390"
 venue: "2025 · CVPR"
 code: https://github.com/Sirui-Xu/InterMimic
@@ -19,6 +18,7 @@ sources:
   - ../../sources/papers/bfm_awesome_41_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
   - ../../sources/papers/lucid_arxiv_2608_07746.md
+original: ../../sources/papers/bfm_awesome_intermimic_arxiv_2502_20390.md
 ---
 
 # InterMimic
@@ -104,7 +104,12 @@ flowchart TD
 - 在 BFM taxonomy 中它回答的是「身体能覆盖多少目标条件技能」；同类接触技能可与 [SkillMimic](./paper-notebook-skillmimic-learning-basketball-interaction-skill.md) 的篮球 HOI 模仿对照阅读。
 - 本页为清单索引策展编译，量化 benchmark 与消融以原文 PDF 及 `Sirui-Xu/InterMimic` 为准。
 
-## 常见误区
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 1. Goal-conditioned 跟踪不等于 unlimited skills：仍受数据分布、接触建模与实机 Sim2Real 约束。
 
@@ -113,7 +118,21 @@ flowchart TD
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 与其他页面的关系
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant R as InterAct/OMOMO_retarget
+    participant T as isaacgym/ 教师与学生 PPO 策略
+    participant I as isaaclab/ 跨引擎推理入口
+    R->>T: 将 OMOMO 人-物交互参考动作重定向至仿真人形与物体模板
+    T->>T: 训练含完美状态的教师策略并蒸馏至部分观测学生策略
+    T->>I: 导出策略权重并在 Isaac Lab 环境下完成迁移推理验证
+```
+上述时序依据 `Sirui-Xu/InterMimic` 官方仓库 `InterAct/OMOMO_retarget`、`isaacgym/` 与 `isaaclab/` 目录结构及说明。
+
+## 关联页面
 
 - 技术地图：[bfm-41-papers-technology-map.md](../overview/bfm-41-papers-technology-map.md)
 - BFM 概念：[behavior-foundation-model.md](../concepts/behavior-foundation-model.md)
@@ -125,6 +144,7 @@ flowchart TD
 
 ## 参考来源
 
+- [lucid_arxiv_2608_07746](../../sources/papers/lucid_arxiv_2608_07746.md)
 - [bfm_awesome_intermimic_arxiv_2502_20390.md](../../sources/papers/bfm_awesome_intermimic_arxiv_2502_20390.md) — awesome-bfm 策展摘录
 - [bfm_awesome_41_catalog.md](../../sources/papers/bfm_awesome_41_catalog.md) — 41+10 总表
 - [wechat_embodied_ai_lab_bfm_41_papers_survey.md](../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md) — 微信公众号编译导读

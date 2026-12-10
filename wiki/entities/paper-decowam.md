@@ -12,7 +12,7 @@ tags:
   - hit
   - deep-robotics
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2608.20114"
 venue: "arXiv 2026"
 related:
@@ -27,6 +27,7 @@ related:
 sources:
   - ../../sources/papers/decowam_arxiv_2608_20114.md
 summary: "DECOWAM（arXiv:2608.20114，清华 / 上海 AI Lab / 哈工大 / 云深处）：腿足移动操作解耦全身 WAM——冻结 FastWAM 后仅训 25.95M 适配参数，分离 base/arm latent 与 ego-motion 条件；ARMDOG 217 集真机数据；action MSE −21.7%，79 次闭环全身协调领先。"
+original: ../../sources/papers/decowam_arxiv_2608_20114.md
 ---
 
 # DECOWAM（腿足移动操作解耦全身 WAM）
@@ -104,6 +105,14 @@ flowchart TB
 - **真机协调 > 单点成功率** — 在需 **静止基座伸臂** 等全身协调场景，DECOWAM 定性优于惯性移动的 FastWAM/X-VLA。
 - **开源空白** — 截至入库日 **无项目页/代码/ARMDOG 公开链**；复现需等待作者发布。
 
+## 核心机制
+
+DECOWAM（arXiv:2608.20114，清华 / 上海 AI Lab / 哈工大 / 云深处）：腿足移动操作解耦全身 WAM——冻结 FastWAM 后仅训 25.95M 适配参数，分离 base/arm latent 与 ego-motion 条件；ARMDOG 217 集真机数据；action MSE −21.7%，79 次闭环全身协调领先。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+
 ## 工程实践与开源状态
 
 | 项 | 状态 |
@@ -117,7 +126,7 @@ flowchart TB
 - **误区：** 把 FastWAM 微调结果当作 DECOWAM 复现。
 - **局限：** ARMDOG 规模有限；仅四足+臂一种 embodiment；延迟仍受 6.7B 级骨干制约。
 
-## 与其他页面的关系
+## 关联页面
 
 - [World Action Models](../concepts/world-action-models.md) — Joint WAM 族
 - [MotionWAM](./paper-motionwam-humanoid-loco-manipulation-wam.md) — 人形全身 WAM 对照（双足 vs 四足）

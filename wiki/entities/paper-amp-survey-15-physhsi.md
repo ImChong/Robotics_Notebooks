@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, amp, motion-prior, adversarial-imitation, hsi, sim2real, unitree-g1, shanghai-ai-lab, hkust]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2510.11072"
 venue: arXiv
 summary: "PhysHSI（arXiv:2510.11072）：AMP+混合 RSI 学搬箱/坐/躺/站起，判别器含物体位姿；真机 LiDAR+相机粗细分层定位，G1 室内外自然 HSI。"
@@ -22,6 +22,7 @@ sources:
   - ../../sources/papers/humanoid_amp_survey_15_physhsi_towards_a_real_world_generalizable_and_n.md
   - ../../sources/papers/humanoid_amp_survey_19_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_amp_motion_prior_survey.md
+original: ../../sources/papers/physhsi_arxiv_2510_11072.md
 ---
 
 # PhysHSI：可部署的真实世界人形–场景交互
@@ -98,7 +99,12 @@ flowchart TB
 | 动态箱 | 抓取后超阈值则 mask 物体位姿，靠本体完成 |
 | 训练对齐 | 位姿噪声/延迟 + 与真机一致的 mask 规则 |
 
-## 常见误区
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 1. **≠ 纯 MoCap 跟踪：** AMP 学 **风格分布**，任务奖驱动物体交互；不是逐帧硬跟踪 AMASS。
 2. **≠ DIMOS：** [DIMOS](./paper-dimos-human-scene-motion-synthesis.md) 为 **SMPL 运动学合成**；PhysHSI 是 **物理 G1 + RL + 真机**。
@@ -122,7 +128,21 @@ flowchart TB
 5. **真机感知** — LiDAR/FAST-LIO 粗定位 → AprilTag 细定位；丢检用里程计传播，抓取后可 mask 物体位姿；全栈 Jetson Orin NX。
 6. **评测口径** — 仿真相对无 AMP/无 RSI/无物体判别等基线，$R_{\text{succ}}$ 与 $S_{\text{human}}$ 双高；真机验证室内外多样尺寸与目标。
 
-## 与其他页面的关系
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant D as legged_gym/resources/dataset/
+    participant G as legged_gym (Isaac Gym Preview 4)
+    participant R as rsl_rl (PPO + HSI 模块)
+    G->>D: 加载 Unitree G1 场景交互与人-物参考动作集
+    G->>R: 在 Isaac Gym 6 类室内交互任务上并行步进环境观测
+    R-->>G: 回传物理可行的全身交互动作策略并保存可渲染检查点
+```
+上述时序依据 `InternRobotics/PhysHSI` 官方仓库说明与 `legged_gym` + `rsl_rl` 训练栈组织结构。
+
+## 关联页面
 
 - [AMP & HumanX: 判别器驱动的风格学习](../methods/amp-reward.md) — 判别器加入物体位姿，并结合混合 RSI 与风格权重课程，需和场景定位误差分开检查。
 

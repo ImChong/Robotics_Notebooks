@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 project_id: aff-learning-human-activities-and-object-affordances-from-rg
 url: "https://dl.acm.org/doi/abs/10.1177/0278364913478446"
 venue: "IJRR 2013"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_learning-human-activities-and-object-affordances-from-rg.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_learning-human-activities-and-object-affordances-from-rg.md
 ---
 
 # Learning Human Activities and Object Affordances from RGB-D Videos
@@ -121,6 +122,15 @@ flowchart LR
 2. **间接交互依赖物体–物体边**：未直接被手触碰的物体（如被倒水的杯子 `pour-to`）依赖物体–物体关系边推断，移除该边会使 affordance macro recall 下降 14.9 个百分点。
 3. **多分割潜变量融合有效缓解边界噪声**：相比单次最佳切分，多分割融合将 affordance 与子活动的 macro precision 分别提高 5.8% 与 9.1%。
 4. **前置感知误差是主要掉点来源**：从 GT 跟踪切到自动跟踪会导致 affordance / 子活动掉点约 3.5%，高层活动掉点约 5.7%。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 常见误区或局限
 

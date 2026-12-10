@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2412.05789"
 summary: "LongchaoDa AwesomeSim2Real 收录；分组 Observation / Foundation Models。 本页是清单索引，细节以原文为准。"
 related:
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_2412_05789_infiniteworld-a-unified-scalable-simulat.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+original: ../../sources/papers/lc_awesome_sim2real_2412_05789_infiniteworld-a-unified-scalable-simulat.md
 ---
 
 # InfiniteWorld
@@ -100,10 +101,30 @@ LongchaoDa AwesomeSim2Real 收录；分组 Observation / Foundation Models。 �
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的分组标签当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant R as real2sim/ + generation scene/
+    participant B as benchmark/Benchmark1.py|Benchmark2.py
+    participant K as demo_keyboard_control.py / demo_keyboard_control_h1.py
+    participant I as Isaac Sim + HSSD USD 场景
+    R->>I: 经实景重建或程序化生成构筑包含全局占用图的可交互场景 USD
+    B->>I: 加载任务 JSON 驱动多智能体与移动操作评估基准
+    K-->>I: 支持 Stretch 与 Unitree H1 在开放场景中的交互控制及测试
+```
+上述时序依据 `pzhren/InfiniteWorld` 仓库 `real2sim/`、`generation scene/` 与 `benchmark/` 脚本说明。
 
 ## 关联页面
 

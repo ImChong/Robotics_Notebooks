@@ -2,7 +2,7 @@
 type: overview
 tags: [world-models, category-hub, virtual-sandbox, model-based-rl, policy-evaluation, dreamer, shenlan-survey]
 status: complete
-updated: 2026-12-08
+updated: 2026-12-10
 summary: "深蓝世界模型 15 项目 · 03 虚拟沙盒（3 篇）— 世界模型作 RL 想象环境或策略评估靶场，用 rollout 替代昂贵真机试错；代表 DreamerV3、RLVR-World、WorldGym。"
 related:
   - ./world-models-15-open-source-technology-map.md
@@ -34,11 +34,16 @@ sources:
   - ../../sources/blogs/current_robotics_currentworld.md
   - ../../sources/repos/open-dreamer.md
   - ../../sources/sites/open-dreamer.md
+original: ../../sources/papers/ctrl_world_arxiv_2510_10125.md
 ---
 
 # 世界模型路线 03：虚拟沙盒
 
 > **分类页**：**03 虚拟沙盒**；总地图见 [世界模型 15 项目技术地图](./world-models-15-open-source-technology-map.md)。
+
+## 一句话定义
+
+**世界模型路线 03：虚拟沙盒**：深蓝世界模型 15 项目 · 03 虚拟沙盒（3 篇）— 世界模型作 RL 想象环境或策略评估靶场，用 rollout 替代昂贵真机试错；代表 DreamerV3、RLVR-World、WorldGym。
 
 ## 英文缩写速查
 
@@ -48,6 +53,11 @@ sources:
 | DreamerV3 | Dreamer version 3 | 在潜空间想象中训练、单一超参跨 150+ 任务通用的世界模型智能体 |
 | WM | World Model | 学习环境动态以供想象/规划的世界模型 |
 | VLM | Vision-Language Model | 视觉-语言多模态理解模型，VLA 的上游 |
+
+## 为什么重要
+
+- 为世界模型路线 03：虚拟沙盒研究与工程实践提供明确的方法基线、系统边界与可复现参考。
+- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
 
 ## 核心问题
 
@@ -97,6 +107,20 @@ flowchart TD
     Eval --> Ev1["策展核心: WorldGym (VLM 奖励策略评估靶场)"]
     Eval --> Ev2["路线外延: OSCAR, DriftWorld (GPC-RANK), Masked Visual Actions, CLAP, WALL-SS, SC3-Eval"]
 ```
+
+## 核心机制
+
+深蓝世界模型 15 项目 · 03 虚拟沙盒（3 篇）— 世界模型作 RL 想象环境或策略评估靶场，用 rollout 替代昂贵真机试错；代表 DreamerV3、RLVR-World、WorldGym。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
 ## 关联页面
 

@@ -3,7 +3,7 @@ type: entity
 project_id: dexdice-dual-expert-offline-il
 tags: [paper, safety, imitation-learning, offline-rl, mobile-robot, kaist, kist]
 status: complete
-updated: 2026-11-10
+updated: 2026-12-10
 arxiv: "2611.09433"
 code: https://github.com/tzs930/dexdice
 related:
@@ -15,8 +15,7 @@ related:
   - ../entities/paper-learned-safe-sets.md
 sources:
   - ../../sources/papers/dexdice_arxiv_2611_09433.md
-original:
-  - ../../sources/papers/dexdice_arxiv_2611_09433.md
+original: ../../sources/papers/dexdice_arxiv_2611_09433.md
 summary: "DexDICE（arXiv:2611.09433）：用安全示范估计允许的状态-动作支撑集，用高收益示范经 DICE 学表现，不需手写奖励或代价；理想解有高概率零不安全访问保证，真机移动导航 10/10 无违规（10 次试验）。"
 ---
 
@@ -105,6 +104,21 @@ flowchart LR
 2. 真机移动导航 10 次试验 10/10 成功、违规 0.00%，但样本小、只有单一场景与操作者。
 3. 零不安全访问保证只针对理想策略，加权 BC 得到的策略需部署时投影才能减小失配。
 4. κ 是唯一安全旋钮，仿真 0.01、真机 0.2，换平台需重选；N_DS=2 或高收益示范质量 ≤5% 时失效。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant P as dsrl_code/preprocess.py
+    participant T as dsrl_code/train.py
+    participant R as real_code/train_dexdice.py
+    participant E as mobile_env_2d.py (JAX/Flax)
+    P->>T: 将离线轨迹数据按质量切分为 D_S / D_P / D_U 子集
+    T->>E: 基于半监督优势估计与平稳分布比（DICE）在仿真任务训练稳健策略
+    R->>E: 在 real_code/mobile_env_2d.py 验证跨领域/噪声数据上的最优策略提取
+```
+上述时序依据 `tzs930/dexdice` 仓库 `dsrl_code/preprocess.py`、`dsrl_code/train.py` 与 `real_code/train_dexdice.py`。
 
 ## 工程实践
 

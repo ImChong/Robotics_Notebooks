@@ -14,8 +14,7 @@ related:
   - ../concepts/sim2real.md
   - ../methods/vla.md
   - ../tasks/manipulation.md
-original:
-  - ../../sources/sites/hf-nvidia-physical-ai-collection.md
+original: ../../sources/sites/hf-nvidia-physical-ai-collection.md
 sources:
   - ../../sources/sites/hf-nvidia-physical-ai-collection.md
   - ../../sources/sites/nvidia-simready-central.md
@@ -111,6 +110,10 @@ flowchart TB
 | `Anchor-Lab` | sim-to-real RL 相关数据（H1/G1/SO101，Isaac Lab、Newton） | Apache-2.0 |
 
 注意：卡片或标题与仓库名并不总一致（例如 `Teleop-Sim` 的卡片正文自称 `Teleop-GR1`），下载前以实际文件结构为准。
+
+## 源码运行时序图
+
+**不适用**：本节点记录数据集本体规格、采集传感器配置、标注格式与使用许可，未伴随需独立编排的官方可运行策略/仿真源码实现（若含第三方引用工具链亦不冒充数据集本体源码）。
 
 ## 工程实践
 

@@ -4,8 +4,7 @@ project_id: worldscape-r2si-manifold-ai
 tags: [entity, embodied-ai, recursive-self-improvement, agent-harness, manipulation, robodojo, world-action-model, manifold]
 status: complete
 updated: 2026-10-17
-original:
-  - ../../sources/blogs/zpotentials-manifold-worldscape-r2si-2026-10-17.md
+original: ../../sources/blogs/zpotentials-manifold-worldscape-r2si-2026-10-17.md
 related:
   - ./paper-worldscape-policy-2.md
   - ./paper-worldscape-moe-heterogeneous-action.md
@@ -85,6 +84,10 @@ flowchart TB
 ### 排名主张与官方榜单
 
 报道声称 WorldScape R²SI 在 RoboDojo 排名第一并超过 GPT-6 Astra、GR00T-N1.7。此说法尚未在本次检索到的官方榜单页面中独立确认。详见 [官方榜单核查归档](../../sources/sites/robodojo-leaderboard-r2si-check-2026-10-17.md)；榜单会变化，应按分区和提交日期复核。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
 ## 工程实践与开放状态
 

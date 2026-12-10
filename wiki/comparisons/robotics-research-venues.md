@@ -9,11 +9,18 @@ related:
   - ../entities/xue-bin-peng.md
   - ../entities/arxiv.md
 summary: "ICRA、IROS、CoRL、RSS 与 T-RO、IJRR、Science Robotics 的官方定位、审稿形态与论文集托管对比，便于选题与引用溯源；预印本层见 arXiv 实体页。"
+original: ../../sources/sites/robotics-venues-primary-refs.md
+sources:
+  - ../../sources/sites/robotics-venues-primary-refs.md
 ---
 
 # 机器人顶会顶刊发表渠道对比
 
 在机器人学习与系统方向投稿或引用时，**会议**（ICRA、IROS、CoRL、RSS）与 **期刊**（T-RO、IJRR、Science Robotics）的 **主办方、审稿节奏、论文集托管** 差异很大。本页依据各渠道 **官网一手介绍** 归纳，便于快速选型；具体截止日以当届 CFP 为准。
+
+## 一句话定义
+
+**机器人顶会顶刊发表渠道对比**：ICRA、IROS、CoRL、RSS 与 T-RO、IJRR、Science Robotics 的官方定位、审稿形态与论文集托管对比，便于选题与引用溯源；预印本层见 arXiv 实体页。
 
 ## 英文缩写速查
 
@@ -101,7 +108,12 @@ flowchart LR
 - 官方范围覆盖 **机构、传感、学习、控制、导航** 及 **政策、伦理、社会** 议题；与 T-RO/IJRR 等工程期刊相比，更强调 **科学叙事、交叉学科与高水平展示**（参见 [创刊社论](https://www.science.org/doi/10.1126/scirobotics.aal2099) 与 [Grand Challenges](https://www.science.org/doi/10.1126/scirobotics.aar7650)）。
 - 入口：[science.org/journal/scirobotics](https://www.science.org/journal/scirobotics)。
 
-## 常见误区
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 | 误区 | 澄清 |
 |------|------|
@@ -124,7 +136,23 @@ flowchart LR
 - [OpenReview CoRL 组](https://openreview.net/group?id=robot-learning.org/CoRL/2026/Conference) — 当年投稿与开放评审状态
 - [arXiv.org](https://arxiv.org/) — 预印本检索与 cs.RO 分类浏览
 
+## 关联页面
+
+- [reinforcement-learning](../methods/reinforcement-learning.md)
+- [sim2real](../concepts/sim2real.md)
+- [xue-bin-peng](../entities/xue-bin-peng.md)
+- [arxiv](../entities/arxiv.md)
+
 ## 参考来源
 
 - [机器人顶会顶刊官方一手资料索引](../../sources/sites/robotics-venues-primary-refs.md)
 - [arXiv.org 来源归档](../../sources/sites/arxiv-org.md)
+
+## 为什么重要
+
+- 为机器人顶会顶刊发表渠道对比研究与工程实践提供明确的方法基线、系统边界与可复现参考。
+- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
+
+## 核心机制
+
+ICRA、IROS、CoRL、RSS 与 T-RO、IJRR、Science Robotics 的官方定位、审稿形态与论文集托管对比，便于选题与引用溯源；预印本层见 arXiv 实体页。

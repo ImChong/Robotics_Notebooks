@@ -29,6 +29,7 @@ sources:
   - ../../sources/sites/wholebodywam.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_vla_deploy_2026-09-16.md
 summary: "WholeBodyWAM（arXiv:2609.16644，CUHK/HKU/PKU/Φ）：保留预训练 WAM 先验，用 UWBC 语义接口 + CASA 协调将桌面世界—动作模型泛化到人形 loco-manipulation；仿真 91.9%、真机 OOD 68.8%；代码待发布。"
+original: ../../sources/papers/wholebodywam_arxiv_2609_16644.md
 ---
 
 # WholeBodyWAM：预训练 WAM 先验 × WBC 接地协调

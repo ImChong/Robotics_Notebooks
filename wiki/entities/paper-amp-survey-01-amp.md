@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, amp, motion-prior, adversarial-imitation, berkeley, sjtu, siggraph]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 venue: SIGGRAPH 2021
 summary: "AMP（SIGGRAPH 2021）用对抗判别器约束状态转移接近 MoCap 分布，而非逐帧跟踪参考 clip，奠定人形/角色 physics-based 风格先验范式。"
 related:
@@ -20,6 +20,7 @@ sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_amp_motion_prior_survey.md
   - ../../sources/papers/motion_cerebellum_64_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md
+original: ../../sources/papers/amp.md
 ---
 
 # AMP：对抗运动先验与风格化物理角色控制
@@ -101,7 +102,16 @@ flowchart TB
 - 主要风险是单一全局判别器硬套全身：[Selective AMP](../methods/amp-reward.md) 与 [SD-AMP](./paper-unified-walk-run-recovery-sdamp.md) 表明稳态 walk 与高动态 recovery 可能需要不同先验或门控。
 - 今天它的角色更像 **模块而非完整方案**：MimicKit / ProtoMotions 等栈已把 AMP 奖励标准化，[AMP_mjlab](../entities/amp-mjlab.md) 与 SD-AMP 在 G1 上仍把它当 loco+recovery 的常用正则，而具体任务配方由后续工作各自补齐。
 
-## 常见误区
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 常见误区与局限
 
 1. **AMP = 动作克隆：** 核心是**分布匹配**，不是 replay 某条参考；同一策略可完成参考库中未出现的任务（如 dodge、新速度）。
 2. **判别器可永久冻结：** 经典 AMP 中判别器与策略**共训**；与 [SMP #03](../methods/smp.md)「预训练冻结先验」是不同工程路线。
@@ -114,7 +124,7 @@ flowchart TB
 - **消融：** 去掉 AMP 风格项通常导致高频抖动、滑步或不自然姿态；判别器结构（状态维度、窗口长度）影响稳定性。
 - **后人形复现：** [AMP_mjlab](../entities/amp-mjlab.md)、[SD-AMP](./paper-unified-walk-run-recovery-sdamp.md) 等在 G1 上验证 AMP 模块仍为人形 loco+recovery 的常用正则。
 
-## 与其他页面的关系
+## 关联页面
 
 - 方法归纳（主阅读）：[amp-reward.md](../methods/amp-reward.md)
 - 作者线演进：[ADD #02](../methods/add.md)、[SMP #03](../methods/smp.md)

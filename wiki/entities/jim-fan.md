@@ -19,6 +19,7 @@ related:
 sources:
   - ../../sources/sites/jim-fan.md
 summary: "范林熹（Linxi Jim Fan）为 NVIDIA Senior Research Scientist、AI Agents Initiative 负责人，与 Yuke Zhu 共同领导 GEAR；公开使命是在物理与虚拟世界构建通才具身智能体基础模型，代表作含 Voyager、MineDojo、Eureka、VIMA 与 GR00T N1。"
+original: ../../sources/sites/jim-fan.md
 ---
 
 # Linxi "Jim" Fan（范林熹）
@@ -91,6 +92,19 @@ flowchart TB
 ## GEAR 合作者网络（本库已索引）
 
 Fan 领导的 GEAR 与 CMU / 产业界人形研究网络高度重叠，本库已有人物节点包括 [Zhengyi Luo](./zhengyi-luo.md)、[Tairan He](./tairan-he.md) 等；阅读 GEAR 系论文时宜同时对照 **作者页职业阶段**（如 He 已转 OpenAI）与 **论文署名机构**。
+
+## 核心机制
+
+范林熹（Linxi Jim Fan）为 NVIDIA Senior Research Scientist、AI Agents Initiative 负责人，与 Yuke Zhu 共同领导 GEAR；公开使命是在物理与虚拟世界构建通才具身智能体基础模型，代表作含 Voyager、MineDojo、Eureka、VIMA 与 GR00T N1。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 常见误区或局限
 

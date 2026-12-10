@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, loco-manipulation, compliance]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
 arxiv: "2609.38709"
 related:
   - ../tasks/loco-manipulation.md
@@ -10,6 +10,7 @@ related:
 sources:
   - ../../sources/papers/ceer2_arxiv_2609_38709.md
 summary: "CEER2 在固定全身跟踪策略上叠加分层控制，分别调节末端方向柔顺性和根部顺应行为。"
+original: ../../sources/papers/ceer2_arxiv_2609_38709.md
 ---
 
 # CEER2：方向可调的人形末端与根部柔顺
@@ -25,6 +26,11 @@ CEER2 在固定全身跟踪策略上叠加分层控制，分别调节末端方�
 | WBC | Whole-Body Control | 全身协调控制 |
 | RL | Reinforcement Learning | 强化学习策略训练 |
 | G1 | Unitree G1 Humanoid | 相关论文的真机平台 |
+
+## 为什么重要
+
+- 为CEER2：方向可调的人形末端与根部柔顺研究与工程实践提供明确的方法基线、系统边界与可复现参考。
+- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
 
 ## 流程总览
 
@@ -61,6 +67,15 @@ flowchart TB
 | [SoftMimic](./paper-notebook-softmimic-learning-compliant-whole-body-control.md) | 用 IK 柔顺增强生成参考，刚度范围 40–1000 N/m，但不保留通用动作跟踪 | SoftMimic 范围更宽；CEER2 范围 100–600 N/m 但保留通用跟踪与方向性 |
 | [LAC](./paper-lac.md) | 覆盖手臂 + 躯干并支持角柔顺（10–500 N/m） | LAC 有 angular compliance，CEER2 没有；CEER2 独有方向刚度与 root 柔顺 |
 | SONIC（通用跟踪器） | 无显式柔顺；自然表观刚度分布宽且不可控（中位数 192.3 N/m） | 作为低层骨干对照，被 3-kp stiff 策略取代 |
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 局限与风险
 

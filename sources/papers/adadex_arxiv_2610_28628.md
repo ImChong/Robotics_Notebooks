@@ -1,5 +1,8 @@
 # AdaDex 论文来源归档
 
+- **核对范围：** 已通读 arXiv:2610.28628 PDF 全文（pdftotext 提取与正文核对）及仓库入口（如有）。
+- **通读：** 已完成
+
 ## 元数据
 
 - **题目：** AdaDex: Learning Adaptable Dexterous Skills via Hybrid Dexterous Mimicking

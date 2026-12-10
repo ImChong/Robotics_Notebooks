@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, amp, motion-prior, adversarial-imitation, multi-agent, hoi, transformer, sea-ai-lab, nus]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2603.07988"
 venue: "CVPR 2026"
 code: https://github.com/sail-sg/TeamHOI
@@ -20,9 +20,7 @@ sources:
   - ../../sources/papers/humanoid_amp_survey_17_teamhoi_learning_a_unified_policy_for_cooperativ.md
   - ../../sources/papers/humanoid_amp_survey_19_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_amp_motion_prior_survey.md
-original:
-  - ../../sources/papers/teamhoi_arxiv_2603_07988.md
-  - ../../sources/papers/humanoid_amp_survey_17_teamhoi_learning_a_unified_policy_for_cooperativ.md
+original: ../../sources/papers/teamhoi_arxiv_2603_07988.md
 ---
 
 # TeamHOI：任意队形的协作人–物交互统一策略
@@ -99,6 +97,22 @@ flowchart TB
 - **无 oracle 手位：** 桌缘 64 候选接触点，智能体自主围桌。
 - $r_{\text{ang}}$：相邻队友角间隔趋近 $2\pi/m$。
 - $r_{\text{cov}}$：支撑凸包相对桌 CoM **主轴覆盖**；$r_{\text{form}}=0.25 r_{\text{ang}}+0.75 r_{\text{cov}}$。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as teamhoi/run.py
+    participant A as teamhoi/learning/amp_agent_multi.py
+    participant M as teamhoi_transformer
+    participant S as 物理仿真环境 (多智能体协同搬运)
+    U->>A: 初始化多智能体 AMPAgent 与团队交互任务配置
+    A->>M: 通过 teamhoi_transformer 编码多人形相对位姿与被交互物体状态
+    M->>S: 输出协同肢体动作推进协同搬运/传递并收集团队任务奖与 AMP 风格奖
+    S-->>A: 更新共享或去中心化策略网络参数
+```
+上述时序依据 `sail-sg/TeamHOI` 仓库 `teamhoi/run.py`、`teamhoi/learning/amp_agent_multi.py` 与 `teamhoi_transformer` 模块。
 
 ## 工程实践
 

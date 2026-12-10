@@ -1,5 +1,8 @@
 # CLONE: Closed-Loop Whole-Body Humanoid Teleoperation for Long-Horizon Tasks
 
+- **核对范围：** 已通读开放获取原文全文（PDF_FOUND，来源 https://raw.githubusercontent.com/mlresearch/v305/main/assets/li25h/li25h.pdf）并核对标题与核心方法。
+- **通读：** 已完成
+
 > 来源归档（ingest · awesome-bfm-papers 第 12/41）
 
 - **标题：** CLONE: Closed-Loop Whole-Body Humanoid Teleoperation for Long-Horizon Tasks

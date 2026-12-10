@@ -4,7 +4,7 @@ title: ZEST (Zero-shot Embodied Skill Transfer)
 tags: [robot-learning, humanoid, locomotion, atlas, sim2real, multi-contact, rai-institute, boston-dynamics]
 status: complete
 summary: "ZEST（Science Robotics 2026）用自适应采样与辅助扳手课程，把 MoCap / 视频 / 动画变成 Atlas、G1、Spot 上的零样本高动态技能。论文实体见 paper-zest；确认未开源。"
-updated: 2026-11-22
+updated: 2026-12-10
 related:
   - ../entities/paper-zest.md
   - ./mtrg-reference-goal-driven-rl.md
@@ -16,11 +16,16 @@ related:
 sources:
   - ../../sources/papers/zest.md
   - ../../sources/blogs/wechat_embodied_ai_lab_scirobotics_three_humanoid_papers_2026.md
+original: ../../sources/papers/zest.md
 ---
 
 # ZEST (Zero-shot Embodied Skill Transfer)
 
 **ZEST** 是 RAI Institute 与 Boston Dynamics 的统一具身技能迁移配方：用强化学习把 MoCap、单目视频（ViCap）和关键帧动画变成高动态、多接触全身技能，并在全电 Atlas、Unitree G1、Spot 上**零样本**部署。期刊标题为 *Embodied skill transfer for locomotion control*（[*Science Robotics* 11(117)](https://doi.org/10.1126/scirobotics.aec7695)）；机制、表格与开源结论见 [论文实体](../entities/paper-zest.md)。
+
+## 一句话定义
+
+**ZEST (Zero-shot Embodied Skill Transfer)**：ZEST（Science Robotics 2026）用自适应采样与辅助扳手课程，把 MoCap / 视频 / 动画变成 Atlas、G1、Spot 上的零样本高动态技能。论文实体见 paper-zest；确认未开源。
 
 ## 英文缩写速查
 
@@ -96,6 +101,20 @@ flowchart LR
 | [MTRG](./mtrg-reference-goal-driven-rl.md) | G1 箱式跑酷 OOD 泛化 | **仅 goal**；参考只参与训练奖励 |
 
 MTRG 复用 ZEST 的 assistive-wrench \(\lambda\) 课程；beyond-nominal 下相对「ZEST mocap + 参考输入跟踪」成功率更高（MTRG Table I：walk-jump 0.62 vs 0.17）。
+
+## 核心机制
+
+ZEST（Science Robotics 2026）用自适应采样与辅助扳手课程，把 MoCap / 视频 / 动画变成 Atlas、G1、Spot 上的零样本高动态技能。论文实体见 paper-zest；确认未开源。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 局限与风险
+
+- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
+- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
 ## 关联页面
 

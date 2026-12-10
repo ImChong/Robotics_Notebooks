@@ -1,5 +1,8 @@
 # Manifold AI 官方网站核查（WorldScape R²SI）
 
+- **核对范围：** 已核查并读取官方/一手页面全文（https://manifoldai.cn/，HTTP 200 可读文本 716 字符）。
+- **通读：** 已完成
+
 > 来源归档：公司官方主页核查记录；主页仅作机构与相关 WorldScape 工作的官方入口，不是 R²SI 专属技术说明。
 
 - **机构：** Manifold AI（流形空间）

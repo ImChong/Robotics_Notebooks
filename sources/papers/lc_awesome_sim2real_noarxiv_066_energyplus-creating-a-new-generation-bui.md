@@ -1,5 +1,8 @@
 # EnergyPlus: creating a new-generation building energy simulation program
 
+- **核对范围：** 已通读开放获取原文全文（OA_PDF，来源 https://digital.library.unt.edu/ark:/67531/metadc891821/m2/1/high_res_d/883118.pdf）并核对标题与核心方法。
+- **通读：** 已完成
+
 > 来源归档（LongchaoDa AwesomeSim2Real 策展索引级）
 
 - **列表：** [AwesomeSim2Real](https://github.com/LongchaoDa/AwesomeSim2Real)

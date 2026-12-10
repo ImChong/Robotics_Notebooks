@@ -1,5 +1,8 @@
 # Fear Field: Adaptive constraints for safe environment transitions in Shielded Reinforcement Learning
 
+- **核对范围：** 已通读开放获取原文全文（PDF_OK，来源 https://ceur-ws.org/Vol-3505/paper_3.pdf）并核对标题与核心方法。
+- **通读：** 已完成
+
 > 来源归档（LongchaoDa AwesomeSim2Real 策展索引级）
 
 - **列表：** [AwesomeSim2Real](https://github.com/LongchaoDa/AwesomeSim2Real)

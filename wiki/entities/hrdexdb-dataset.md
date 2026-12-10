@@ -92,6 +92,20 @@ flowchart LR
 
 **配对协议（robot-driven mimicry）**：先由机器人完成一次抓取，再由人类操作者 **复现相同抓取意图**；允许执行速度与微动力学差异，但保持任务语义与物体条件一致。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant D as Hugging Face / rclone 下载的 HRDexDB 数据切片
+    participant H as hrdexdb_contact_heatmaps/generate_contact_heatmaps.py
+    participant V as visualize_trajectory.py (hrdexdb/viser_viewer.py)
+    D->>H: 读取手/机械手与物体 6D 轨迹生成接触热图标注 (hrdexdb_io.py)
+    D->>V: 启动 Viser 网页交互后端同步渲染 5 类夹爪/手部与物体的三维抓取过程
+    H-->>V: 叠加 visualize_heatmap.py 接触分布便于跨本体抓取核验
+```
+上述时序依据 `snuvclab/HRDexDB` 官方仓库 `visualize_trajectory.py`、`hrdexdb/viser_viewer.py` 与 `hrdexdb_contact_heatmaps/`。
+
 ## 工程实践
 
 - 跨具身抓取接触迁移与检索辅助抓取可利用统一世界坐标系下的物体 6D 位姿轨迹、MANO 手部几何与机器人关节状态对齐不同手型策略。

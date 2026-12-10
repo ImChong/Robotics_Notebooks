@@ -17,7 +17,9 @@ related:
   - ../entities/transformer-cv-curriculum.md
   - ../queries/robot-perception-stack-selection-loop.md
 sources:
+  - ../../sources/datasets/human-body-and-accessories.md
   - ../../sources/courses/transformer_cv_applications_syllabus.md
+original: ../../sources/datasets/human-body-and-accessories.md
 ---
 
 # 图像分割任务分类（语义 / 实例 / 全景）

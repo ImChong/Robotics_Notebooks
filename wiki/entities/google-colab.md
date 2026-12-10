@@ -12,6 +12,7 @@ related:
 sources:
   - ../../sources/sites/google-colab.md
 summary: "Google Colab 是浏览器内 Jupyter GPU 环境：免费档可用有限 GPU，Pro/Pro+ 提供优先高端卡与更长会话；本库多项目 Colab 教程的默认托管算力入口。"
+original: ../../sources/sites/google-colab.md
 ---
 
 # Google Colab
@@ -58,13 +59,26 @@ flowchart LR
     NB -.->|"长跑或多机训练迁移"| Cloud["GCP / RunPod / Lambda Cloud"]
 ```
 
+## 核心机制
+
+Google Colab 是浏览器内 Jupyter GPU 环境：免费档可用有限 GPU，Pro/Pro+ 提供优先高端卡与更长会话；本库多项目 Colab 教程的默认托管算力入口。
+
+## 源码运行时序图
+
+**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
 ## 常见误区或局限
 
 - **不是裸机**：无法任意改内核/驱动；复杂 Isaac Sim 安装常失败。
 - **会话会断**：长跑须定期保存到 Drive。
 - **多卡训练**：请迁移 [RunPod](./runpod.md) / [Lambda Cloud](./lambda-cloud.md)。
 
-## 与其他页面的关系
+## 关联页面
 
 - [国外 GPU 云平台选型](../comparisons/international-gpu-cloud-platforms.md)
 - [Google Cloud GPU](./google-cloud-gpu.md) — 完整 VM/TPU/Vertex 路径

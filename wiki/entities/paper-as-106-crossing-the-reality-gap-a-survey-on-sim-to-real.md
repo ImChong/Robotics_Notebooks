@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "IEEE Access"
 summary: "Erica Salvato 等（IEEE Access 2021）：面向强化学习机器人控制器的现实差距（Reality Gap）综述，提出离散时间动力学形式化检验闭环与四步 RG 检测流程，并将现有方法系统划分为域随机化（DR）、对抗强化学习（ARL）与迁移学习（TL，按内容/时机/方向/真机主体四维刻画）三大类，指出缺少跨任务统一基准与定量 RG 指标是当前核心瓶颈。"
 related:
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_noarxiv_106_crossing-the-reality-gap-a-survey-on-sim.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+original: ../../sources/papers/lc_awesome_sim2real_noarxiv_106_crossing-the-reality-gap-a-survey-on-sim.md
 ---
 
 # Crossing the reality gap
@@ -105,6 +106,15 @@ flowchart TB
 
 - **对比早期 Sim2Real 综述（Zhao et al., 2020 [22]）**：[22] 仅对深度学习时代的 Sim2Real 做了简要概览；本文聚焦**机器人控制 + 强化学习**交集，给出了严格的离散时间环境与受损仿真器数学定义，并将 TL 细分为 4 维属性（内容、时机 `C-TL/1-TL`、方向 `2D/1D`、真机侧主体）。
 - **对比进化计算 / MPC 领域**：本文指出现实差距最早源于进化机器人学（Jakobi et al., 1995 [9]）并在 MPC 模型–工厂失配（model-plant mismatch）中长期研究，但 RL 的连续高维无模型试错特性使真机训练风险与耗时尤为突出。同分组综述可参考 [AwesomeSim2Real 技术地图](../overview/lc-awesome-sim2real-technology-map.md)。
+
+## 源码运行时序图
+
+**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 常见误区或局限
 

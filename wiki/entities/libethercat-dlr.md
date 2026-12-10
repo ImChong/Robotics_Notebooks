@@ -2,7 +2,7 @@
 type: entity
 project_id: libethercat-dlr
 tags: [ethercat, fieldbus, open-source, master, embedded, realtime]
-status: draft
+status: complete
 updated: 2026-10-14
 related:
   - ./soem.md
@@ -10,9 +10,11 @@ related:
   - ../concepts/ethercat-protocol.md
   - ../overview/ethercat-opensource-libs-wechat.md
 sources:
+  - ../../sources/repos/libethercat_dlr.md
   - ../../sources/blogs/wechat_ethercat_opensource_libs_qt_adventure.md
   - ../../sources/raw/wechat_ethercat_opensource_libs_qt_adventure_2026-10-14.md
 summary: "libethercat（DLR）：德国宇航中心（DLR）的 EtherCAT C 库，文章称用于空间机电控制、偏科研。"
+original: ../../sources/repos/libethercat_dlr.md
 ---
 
 # libethercat（DLR）
@@ -48,6 +50,20 @@ flowchart LR
   LIB --> APP["空间机电控制应用<br/>(官方仓库与许可待核实)"]
 ```
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant A as 用户实时控制应用 (空间机电/C)
+    participant L as robert-burger/libethercat 主站 C 库
+    participant N as Linux NIC / Raw Socket 或底层接口
+    A->>L: 初始化 EtherCAT 主站周期与 PDO 过程数据映射
+    L->>N: 周期性收发 EtherCAT 数据帧并执行分布式时钟与从站状态机同步
+    N-->>A: 向控制环回传实时关节传感器数据与故障诊断码
+```
+上述时序依据德国宇航中心开源仓 `robert-burger/libethercat`（DLR `libethercat`）C 库架构与 README 说明。
+
 ## 工程实践
 
 - 适用场景：仅作为「科研机构自研主站」的线索；工程选型前必须先定位官方仓库。
@@ -71,6 +87,7 @@ flowchart LR
 
 ## 参考来源
 
+- [libethercat_dlr](../../sources/repos/libethercat_dlr.md)
 - [sources/blogs/wechat_ethercat_opensource_libs_qt_adventure.md](../../sources/blogs/wechat_ethercat_opensource_libs_qt_adventure.md)
 - [sources/raw/wechat_ethercat_opensource_libs_qt_adventure_2026-10-14.md](../../sources/raw/wechat_ethercat_opensource_libs_qt_adventure_2026-10-14.md)
 
