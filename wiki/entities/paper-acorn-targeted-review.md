@@ -119,6 +119,7 @@ oracle 是全标注条件下同类统计模型的后验，不是独立观测的�
 
 - [AI 模型与智能体基准评测](../methods/ai-benchmark-evaluation.md)
 - [机器人学习数据管线](../methods/robot-learning-data-pipelines.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)
 
 ## 参考来源
 

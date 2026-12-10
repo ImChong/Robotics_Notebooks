@@ -2,7 +2,7 @@
 type: method
 tags: [vla, vision-language-action, foundation-policy, manipulation, rt2, pi0, pi07, vam]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-10
 summary: "VLA（Vision-Language-Action）把语言、视觉和动作统一进一个多模态策略模型，是 manipulation、loco-manipulation 与端到端驾驶等任务上最具代表性的 foundation policy 实例化路径，使机器人能够直接从自然语言与图像条件生成控制动作；真机部署受推理延迟约束，常以 action chunk 异步执行衔接低层控制器。"
 related:
   - ../entities/paper-what-transfers-to-action.md
@@ -909,3 +909,4 @@ sequenceDiagram
 ## BEHAVIOR 2026：单 VLA 覆盖 100 项家务任务
 
 - [One Policy for 100 Household Tasks](../entities/paper-behavior-2026-one-policy-100-tasks.md)（arXiv:2611.14432）使用共享约 2.9B VLA checkpoint 覆盖 100 项 OmniGibson 家务任务；纯 VLA 本地 Q-score 为 0.392，公开榜 0.446 则包含额外 14 项任务的 LLM Agent，不能直接视作同一纯策略性能。
+- [Phi-WM 1.0 ActEffect](../entities/paper-phi-wm-acteffect.md)：将受控世界模型用作训练期后果反馈（三档 MIP 提案在冻结 DINOv3 隐空间排序，部署时卸掉 WM 与未来观测支路）。

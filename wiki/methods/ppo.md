@@ -2,7 +2,7 @@
 type: method
 tags: [rl, policy-optimization, ppo, on-policy, locomotion]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 summary: "PPO 用 clip 代理目标约束策略更新幅度，兼顾稳定性与实现简单，是人形/足式机器人大规模并行 RL 训练的事实标准算法。"
 related:
   - ./flashsac.md
@@ -209,6 +209,7 @@ $\gamma$ 的有效视野约 $1/(1-\gamma)$ **步**。50 Hz 下 $\gamma=0.99$ 大
 - [特权训练](../concepts/privileged-training.md) — 非对称 critic vs Teacher-Student
 - [RL 超参数指南](../queries/rl-hyperparameter-guide.md) — clip / GAE / $\gamma$ 与控制频率
 - [RSL-RL](../entities/rsl-rl.md) — ETH RSL GPU PPO / 蒸馏库；BF16 只加速 `update()`
+- [Terminal-RSI](../entities/paper-terminal-rsi.md) — 通过验证轨迹重写与 RPR/TB-GAE（先适配 critic 再联合更新）精炼终端智能体策略
 
 ## 参考来源
 

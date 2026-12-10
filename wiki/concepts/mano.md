@@ -9,7 +9,7 @@ tags:
   - hand-object-interaction
   - max-planck
 status: complete
-updated: 2026-12-08
+updated: 2026-12-10
 original:
   - ../../sources/papers/mano_embodied_hands_arxiv_2201_02610.md
   - ../../sources/sites/mano-is-tue.md
@@ -138,5 +138,5 @@ flowchart LR
 
 ## 推荐继续阅读
 
-- [MANO 官方项目页与下载/许可入口](https://mano.is.tue.mpg.de/) — 获取 v1.1/v1.2 模型文件、3D viewer 与最新 SMPL+H 更新记录
+- [MANO 官方项目页与下载/许可入口](https://mano.is.tue.mpg.de/) — 获取 v1.1/v1.2 模型文件、3D viewer 与 SMPL+H 版本更新记录
 - [SMPL-X 官方模型转换工具（smplx / transfer_model）](https://github.com/vchoutas/smplx/tree/master/transfer_model) — 在 SMPL / SMPL+H / SMPL-X 拓扑之间迁移参数

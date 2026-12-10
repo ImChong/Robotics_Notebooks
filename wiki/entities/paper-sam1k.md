@@ -5,7 +5,7 @@ arxiv: "2612.01656"
 project: https://fudancvl.github.io/robotics/sam1k/
 code: https://github.com/FudanCVL/SAM1K
 status: complete
-updated: 2026-12-09
+updated: 2026-12-10
 tags: [paper, perception, segmentation, tracking, benchmark]
 summary: "SAM1K 保留 SAM 2.1 或 SAM 3 权重，通过自适应对象窗口、共享背景记忆与分块输出扩展首帧提示的视频实例跟踪。"
 original:
@@ -91,6 +91,14 @@ sequenceDiagram
 
 公开版 SAM 2.1、SAM 3.1、SAM-MT 在 MOSE1K 每段视频上 OOM 是所测版本和协议的结果；部分其他基线通过切块或缩短缓存取得精度，不能解释为原版无论如何都无法运行。
 
+## 对比
+
+| 对照维度 | SAM1K（自适应窗口 + 共享背景记忆） | 原生全窗口 / 基线对比 | 论文实测口径 |
+|---|---|---|---|
+| **千目标帧耗时（48 GiB RTX 4090, BF16）** | SAM1K-2.1 `441 ms/帧`；SAM1K-3 `892 ms/帧` | 同实现全窗口：SAM 2.1 `6446 ms/帧`（14.6×）；SAM 3 `11922 ms/帧`（13.4×） | 7 个 1,024 目标压力片段（含编码与预热后帧耗时） |
+| **MOSE1K 显存可达性** | Short J&F `61.5` / `65.3`（SAM1K-2.1 / SAM1K-3）；Long `53.1` / `59.8` | 公开版 SAM 2.1、SAM 3.1、SAM-MT 在所测每段视频与协议下 OOM | Short 300 帧（1,028–1,636 目标）；Long 1,000 帧 |
+| **稀疏与稠密实景 VOS** | 保留冻结上游权重与共享背景记忆 | 原版全帧推理 | 论文报告数据集级精度变化均在 `1.5` 点以内 |
+
 ## 工程实践
 
 - 代码和评测工具采用 Apache-2.0；MOSE1K 数据另为 CC BY-NC-SA 4.0。没有额外 SAM1K 权重，需自行安装上游 SAM 和模型检查点。
@@ -119,6 +127,8 @@ SAM1K 的价值是以相同基础权重缩小每对象的计算范围，而不�
 - [SAM 2](paper-sam2.md)
 - [SAM 3](paper-sam3.md)
 - [机器人视觉感知](../methods/robot-visual-perception.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)
+- [机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md)
 
 ## 推荐继续阅读
 

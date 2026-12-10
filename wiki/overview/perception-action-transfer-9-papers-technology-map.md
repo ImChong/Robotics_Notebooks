@@ -2,7 +2,7 @@
 type: overview
 tags: [overview, survey, vla, active-perception, cross-embodiment, sim2real, technology-map]
 status: complete
-updated: 2026-11-30
+updated: 2026-12-10
 related:
   - ../entities/paper-recmorph.md
   - ../entities/paper-activescale.md
@@ -89,7 +89,7 @@ flowchart TB
 |---|------|----------------|------|
 | 02 | ActiveScale | **代码/权重已发布；任务数据目录可获取（2026-10-10 重查）** | [paper-activescale](../entities/paper-activescale.md) |
 | 03 | Real-Time EXPO-FT | **初收录待发布；后续入口见详情页** | [paper-real-time-expo-ft](../entities/paper-real-time-expo-ft.md) |
-| 04 | FIERCE | **部分开源** | [paper-fierce](../entities/paper-fierce.md) |
+| 04 | FIERCE | **部分开源**（仓库仅 README，v1 全文已核对） | [paper-fierce](../entities/paper-fierce.md) |
 
 ### 物理可信数据与仿真资产
 

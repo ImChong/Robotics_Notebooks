@@ -84,6 +84,7 @@ flowchart TD
 - [世界动作模型（WAM）](./world-action-models.md)：潜动作可作为前向预测条件，但并非所有 WAM 都用它。
 - [行为克隆](../methods/behavior-cloning.md)：区分代理标签模仿与真动作模仿。
 - [视觉–语言–动作模型（VLA）](../methods/vla.md)：潜动作可用于预训练，部署动作接口仍需落地。
+- [具身大模型分类学选型闭环](../queries/embodied-fm-taxonomy-loop.md)：在 VLA 与世界动作模型谱系中定位潜动作预训练接口。
 
 ## 参考来源
 

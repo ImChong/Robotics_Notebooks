@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, robot-description, urdf, urdd, preprocessing, yale, apollo-lab, rust, bevy, three-js, collision-geometry, forward-kinematics, arxiv-2512-23135, linux-foundation]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-10
 original:
   - ../../sources/papers/urdd_beyond_urdf_arxiv_2512_23135.md
 arxiv: "2512.23135"
