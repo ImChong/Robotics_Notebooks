@@ -185,6 +185,8 @@ $$
 
 ## 关联页面
 
+- [面向富接触操作的分层视触觉世界动作模型](../entities/paper-touch-in-the-loop.md)
+
 - [TacSlim 多功能触觉夹爪（全文待核验）](../entities/paper-tacslim-multifunctional-tactile-gripper.md)：单伺服连杆构型切换与触觉变阻抗的研究。
 
 - [Impedance Control（阻抗控制）](../concepts/impedance-control.md)

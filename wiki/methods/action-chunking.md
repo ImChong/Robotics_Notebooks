@@ -285,6 +285,9 @@ ACT 评测中开启 temporal_agg 时每步查询策略并重叠融合。同时�
 
 ## 关联页面
 
+- [用于实时工业操作的紧凑任务条件视觉动作策略](../entities/paper-liteva.md)
+- [异步世界动作模型的云边接口学习](../entities/paper-leapbot-ce.md)
+
 - [The Illusion of Success](../entities/paper-illusion-of-success.md)：当示范停顿覆盖整个动作执行窗口时，区分动作块冻结和任务示范本身成功。
 
 - [From VLMs to VLAs](../entities/blog-srinivasan-from-vlms-to-vlas.md)：用 CPU 教学实验分开看块长、时延、控制频率和扰动后的响应。

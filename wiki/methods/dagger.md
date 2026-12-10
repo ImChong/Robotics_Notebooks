@@ -175,6 +175,9 @@ flowchart LR
 
 ## 关联页面
 
+- [从专家干预转向纠错视觉监督的迭代策略改进](../entities/paper-revise.md)
+- [机器人操作的自改进智能体 DAgger 框架](../entities/paper-coevodagger.md)
+
 - [Live Imitation](../entities/paper-live-imitation.md) — 在真机中并行采集人工接管和训练，从随机权重起步，每次推理查询使用最新可用快照。
 - [Behavior Cloning](./behavior-cloning.md)
 - [RL Runner（训练循环编排）](../concepts/rl-runner.md) — Imitation Runner 的在线形态：学生 rollout + 专家回标

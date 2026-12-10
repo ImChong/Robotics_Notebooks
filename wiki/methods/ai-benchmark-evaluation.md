@@ -69,6 +69,8 @@ flowchart LR
 
 ## 关联页面
 
+- [可复现场景、自动换景与过程理解的真机机器人评测](../entities/paper-prototypebench.md)
+
 - [ACORN](../entities/paper-acorn-targeted-review.md)：用生态结论的一致度评估主动复核，而不是用逐条分类准确率代替下游推断。
 
 - [具身智能体评测](embodied-agent-benchmarking.md)
