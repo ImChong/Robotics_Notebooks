@@ -81,7 +81,7 @@ summary: "NVIDIA Isaac Sim 是基于 Omniverse / OpenUSD 的机器人仿真应�
 | 资产导入与场景配置 | URDF / MJCF / CAD / USD → 共享 stage |
 | 物理与传感器仿真 | PhysX / Newton + RTX / 物理传感器 |
 | 合成数据 | Replicator 标注与随机化写出 |
-| Software-in-the-loop | ROS 2 / 外部控制栈预硬件验证 | [Software-in-the-Loop](../concepts/software-in-the-loop.md) + [OmniGraph](./omnigraph.md) |
+| Software-in-the-loop | ROS 2 / 外部控制栈预硬件验证；[Software-in-the-Loop](../concepts/software-in-the-loop.md) + [OmniGraph](./omnigraph.md) |
 | 为学习准备场景 | 给 Isaac Lab 准备可训练机器人与环境 |
 
 ## 核心类图

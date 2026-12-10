@@ -86,7 +86,7 @@ flowchart LR
    - Level 1（20 trials，1 m/s）消融中，无动力学与无雷达模型（`None`）仿真虚高过拟合，真机 SR 跌至 `0.90`、SPL `0.70`、SFPL `0.38`；仅加动力学（`w. RD`）真机 SR `0.85`、SPL `0.65`、SFPL `0.40`；仅加雷达模型（`w. LiDAR`）真机 SR 升至 `1.0`、SPL `0.80`、SFPL `0.49`；两者全开（`w. ALL`）达到最佳：**SR 1.0（gap 0.0）、SPL 0.83（gap 0.11）、SFPL 0.51（gap 0.29）**。
 3. **五种 Sim2Real 算法三难度对比（Table V，2000 轮训练，最高速 1.0 m/s，真机测试均值）**：
 
-| 场景难度 | 方法 | SR (sim / real) | SPL (sim / real / |gap|↓) | SFPL (sim / real / |gap|↓) | Velocity (sim / real) | TrajGap ↓ |
+| 场景难度 | 方法 | SR (sim / real) | SPL (sim / real / \|gap\|↓) | SFPL (sim / real / \|gap\|↓) | Velocity (sim / real) | TrajGap ↓ |
 |------|------|------|------|------|------|------|
 | **Level 1** | None | 1.0 / 1.0 | 0.94 / 0.83 / 0.11 | 0.80 / 0.51 / 0.29 | 1.10 / 0.93 | 1.77 |
 | **Level 1** | UDR | 1.0 / 1.0 | 0.86 / 0.79 / 0.07 | 0.75 / 0.75 / **0.0** | 1.16 / 0.99 | 1.90 |

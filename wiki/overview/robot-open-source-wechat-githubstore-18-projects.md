@@ -52,8 +52,8 @@ summary: "微信公众号 GitHubStore《想进入机器人领域吗？学习这1
 
 ## 为什么重要与 18 项一览
 
-| # | 实体页 | 项目 | 一句话 |
-|---|--------|------|--------|
+| # | 项目（实体页） | 一句话 |
+|---|----------------|--------|
 | 1 | [Microban](../entities/microban-humanoid.md) | 30 cm 人形，<$600，MuJoCo RL |
 | 2 | [MiniLoong](../entities/miniloong-humanoid.md) | 55 cm / 22 DoF，OpenLoong 生态 |
 | 3 | [Poppy Humanoid](../entities/poppy-project-robots.md) | Inria 教育人形（既有节点） |
