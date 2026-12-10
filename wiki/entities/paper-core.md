@@ -299,6 +299,22 @@ sequenceDiagram
 
 - [mujoco](./mujoco.md)
 
+## RIMKit 公开版本更新
+
+[固定源码快照](../../sources/repos/rimkit-core-2026-12.md)中 RIMKit README 列 17 个目标本体，CoRe 是其中的接触感知方法。旧版 v0.1.0 的 11 个配置描述旧版本。配置数不是实机验证覆盖面。
+
+```mermaid
+sequenceDiagram
+    participant C as rimkit CLI
+    participant R as Pipeline runner
+    participant A as 输入适配器
+    participant F as CoRe 阶段与导出
+    C->>R: 传入 source 和 robot profile
+    R->>A: 归一 Kimodo 或 GEM-X 到 SOMA77
+    A->>F: 运动学映射、支撑与碰撞精炼
+    F->>R: 输出带关节名和哈希的 NPZ
+```
+
 ## 参考来源
 
 - [CoRe Humanoids 2025 论文归档](../../sources/papers/core_humanoids_2025.md)
