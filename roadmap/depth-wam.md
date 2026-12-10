@@ -273,6 +273,7 @@ flowchart LR
 - [VT-WAM](../wiki/entities/paper-vt-wam-visuotactile-contact-rich.md) · [MECo-WAM](../wiki/entities/paper-meco-wam-4d-geometry-cotraining.md)
 - [VTAM v2](../wiki/entities/paper-sa-2603-23481-vtam-video-tactile-action-models-for-complex-phy.md) — Stage I 训练视触觉未来预测、Stage II 训练动作专家；推理跳过完整视频去噪，适合比较触觉世界监督与部署延迟。
 - [DexTacWAM](../wiki/entities/paper-dextacwam.md) — 十指触觉以手指/姿态感知压缩为双手 latent 并预测未来接触演化；对照仅触觉条件化的消融。
+- [TouchWAM](../wiki/entities/paper-touchwam.md) — 统一触觉 latent、手关节槽位和机械臂坐标，分开读主真机结果、触觉消融与推理延迟。
 - [先排演三维交互，再生成视频](../wiki/entities/paper-rehearsalworld.md)：先获得满足物体结构、抓持记忆和接触约束的 3D 交互轨迹，再把其投影用作 2D 视频生成条件。
 - [只在预测可靠时修正动作](../wiki/entities/paper-aegis-vla.md)：用目标和末端轨迹预测提出有限动作修正，再以可靠性门控决定是否应用。
 - [nopeworld](../wiki/entities/paper-nopeworld.md) — 冻结视频生成器的物理约束与动作筛选边界。
