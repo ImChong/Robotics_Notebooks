@@ -132,6 +132,7 @@ flowchart LR
 
 ### 推荐读什么
 
+- [Forget-Me-Not](../wiki/entities/paper-forget-me-not.md)：对照短窗与长时视觉记忆，检验已离开视野的踏石在等待、倒退和搬箱时能否复用。
 - [G1-SSR 双向台阶](../wiki/entities/g1-ssr.md)：前视深度与地形记忆支持倒退，比较新旧观测接口。
 - [InstinctMJ SuperMimic](../wiki/entities/instinctmj-supermimic.md)：区分仿真渲染深度、模型预测深度潜变量与独立 AMP 目标跑酷。
 
