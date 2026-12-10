@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-10] ingest | 收录下半年动作重定向选型与独立项目
+
 ## [2026-12-10] ingest | 收录 NVIDIA cuGeo 地理空间库与真实发布边界
 
 ## [2026-12-10] ingest | 收录 Paras Chopra 非步行物体强化学习原片
