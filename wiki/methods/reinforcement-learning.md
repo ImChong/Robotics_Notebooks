@@ -2,7 +2,7 @@
 type: method
 tags: [rl, locomotion, policy-optimization, model-free]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-10
 related:
   - ../entities/paper-cl1-biological-neural-platform-kagan-2025.md
   - ../entities/paper-kamino.md
@@ -54,6 +54,7 @@ related:
 original:
   - ../../sources/papers/ppo_reading_arxiv_1707_06347.md
 sources:
+  - ../../sources/videos/paraschopra-making-non-walking-objects-walk-2026-12-07.md
   - ../../sources/personal/rl_runner_types.md
   - ../../sources/blogs/wechat_shenlan_robot_learning_five_paradigms.md
   - ../../sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
@@ -237,6 +238,22 @@ flowchart TD
 - **高速无人机竞速：** [MonoRace](../entities/paper-monorace-champion-level-drone-racing.md) 用强化学习训练的小型神经网络以 500 Hz 直接输出电机命令，并在论文中报告 2025 年 A2RL 竞赛结果。
 - **微型机器人导航：** [Minute-scale training for microrobot navigation](../entities/paper-minute-scale-microrobot-navigation.md) 通过向量化血管仿真和 TSR 奖励，将导航策略训练压缩至 10 分钟以内，并在不同微机器人形态与未见场景中验证零样本迁移。
 
+### 动作空间受形态约束的例子 · Making non-walking objects walk (weirdly)
+
+[Paras Chopra 的仿真演示](../../sources/videos/paraschopra-making-non-walking-objects-walk-2026-12-07.md)展示办公用品只使用自身可驱动的部件，也能产生位移：台灯用灯罩着地翻过去，文件柜靠抽屉往复移动，笔记本用上盖的摆动跳动；办公椅最后翻倒，订书机翻过后停止。这里最有用的区别是：**学出位移不等于学出稳定、可恢复的移动**。视频只证明这些运动被展示，没有公开奖励细节、训练源码、评测分布或真机数据。
+
+```mermaid
+flowchart LR
+  body["每种形态允许驱动的关节或部件"]
+  learn["仿真中的强化学习，训练细节未披露"]
+  behavior["演示输出：滚、跳、翻或停止"]
+  checks["工程复核建议：位移、保持直立、重复性"]
+  body --> learn --> behavior
+  behavior -.-> checks
+```
+
+最后一项是评估建议，不是视频公开的测量。若拿这类任务比较策略，应区分有效前进、翻倒与回合末状态，在不同初值、摩擦系数下复查，不能按剪辑中的表现排性能榜。
+
 ## 优势
 
 - 能处理高维状态/动作空间
@@ -296,6 +313,7 @@ flowchart LR
 - **残差式用法**：已有控制器/先验打底时，RL 只学补偿量 $a=a_{\text{base}}+\Delta a$，样本效率与安全性同时改善。见 [Residual Policy Learning](./residual-policy-learning.md) 及谱系论文（[Residual RL](../entities/paper-residual-rl-robot-control.md)、[RPL](../entities/paper-residual-policy-learning.md)、[ResMimic](../entities/paper-resmimic.md)、[RuN](../entities/paper-notebook-run-residual-policy-for-natural-humanoid-locomot.md)）。
 
 ## 参考来源
+- [Paras Chopra：非步行物体的强化学习仿真演示](../../sources/videos/paraschopra-making-non-walking-objects-walk-2026-12-07.md)
 - [DiscoRL Nature 2025](../../sources/papers/discorl_nature_2025.md) — 自动发现学习规则的双层优化与跨环境证据
 - [RobotsHub：万字解析运控 PPO](../../sources/blogs/wechat_robotshub_ppo_locomotion_fundamentals.md) — MDP → 策略梯度 → GAE → PPO 的运控教学链
 - [sources/personal/rl_runner_types.md](../../sources/personal/rl_runner_types.md) — Runner 类型谱系（On-policy / Off-policy / 蒸馏 / 评测）
