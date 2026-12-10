@@ -24,6 +24,7 @@
 
 | 你的目标 | 从这里进入 |
 |---------|-----------|
+| 想按主题浏览机器人与 AI 的 242 个项目链接 | [机器人与 AI 项目链接索引](robotics-and-ai-project-links.md) |
 | 想找仿真平台 | [Simulation](simulation.md) |
 | 想找 RL 训练框架 | [RL Frameworks](rl-frameworks.md) |
 | 想找 humanoid / legged 项目 | [Humanoid Projects](humanoid-projects.md) |
