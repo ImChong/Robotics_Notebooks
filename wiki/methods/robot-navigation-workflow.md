@@ -66,6 +66,8 @@ flowchart LR
 
 ## 关联页面
 
+- [EchoNav](../entities/paper-echonav.md)：从短 RGB 历史估计局部占用及可靠性，保留未知区域后交给路径规划器。
+
 - [DejaVenu：变化环境中的无度量空间记忆](../entities/paper-dejavenu.md)：把多次巡访的 RGB 观测积累成语义地点图，以地点和时间查询物体状态，并为局部导航策略挑选视觉子目标。
 - [InJePA](../entities/paper-injepa.md)：图像目标下先提局部潜态，再用动作预测结果更新后续候选。
 
