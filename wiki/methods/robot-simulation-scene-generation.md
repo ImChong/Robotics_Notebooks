@@ -58,6 +58,8 @@ flowchart LR
 
 ## 关联页面
 
+- [WorldScape 3.0](../entities/paper-worldscape-3.md)：用版本化白盒场景连接建场、物理与神经呈现；网页查看器不等同于论文运行栈。
+
 - [Scene-Designer](../entities/paper-scene-designer.md)：用同父候选比较与父子改进评价室内布局；设计得分与可交互仿真验收分开。
 
 - [RealMobility-117K](../entities/paper-realmobility-117k.md)：从多状态运动恢复关节，结构验收和物性估计分开。

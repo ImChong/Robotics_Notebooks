@@ -85,6 +85,8 @@ SayCan 是“技能提议与可行性结合”的论文实例：对同一技能�
 
 ## 关联页面
 
+- [Phycoder](../entities/paper-phycoder.md)：用有界执行回执替代全历史，直接输出 6DoF 路点块；仿真 RL 的训练信号与真机定性演示分开评估。
+
 - [从行动十年到交互十年](../entities/paper-robot-learning-decade-of-interaction.md)：区分单机执行闭环与人、机器人、代理之间可问、可教、可复用的知识接口。
 
 - [Genie Master-Harness](../entities/paper-genie-master-harness.md)：以具身执行协议组织技能引导、物理反馈以及多机插单后的任务续接。
