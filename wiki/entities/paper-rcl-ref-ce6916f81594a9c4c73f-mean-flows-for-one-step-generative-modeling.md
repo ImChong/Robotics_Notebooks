@@ -2,8 +2,12 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "NeurIPS 2025"
+arxiv: "2505.13447"
+code: https://github.com/Gsunshine/meanflow
+original:
+  - ../../sources/papers/rcl_awesome_wam_ref_ce6916f81594a9c4c73f_mean-flows-for-one-step-generative-model.md
 summary: "MeanFlow（NeurIPS 2025）：提出建模任意时间区间 [r,t] 上的「平均速度场 u(z_t,r,t)」以取代 Flow Matching 的瞬时速度，推导充要等价的 MeanFlow 恒等式并通过单次轻量化 JVP（仅约 16% 额外训练开销）实现从零单阶段训练；在 ImageNet 256×256 上无需预训练、蒸馏或课程学习即取得 1-NFE FID 3.43（原生支持单步 CFG）与 2-NFE FID 2.20。"
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
@@ -14,6 +18,7 @@ related:
   - ../tasks/locomotion.md
 sources:
   - ../../sources/papers/rcl_awesome_wam_ref_ce6916f81594a9c4c73f_mean-flows-for-one-step-generative-model.md
+  - ../../sources/repos/gsunshine-meanflow.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
@@ -82,6 +87,32 @@ flowchart LR
   Loss --> Infer["推理期 1-NFE 采样: x_hat = e - u_theta(e, r=0, t=1) (原生含 CFG)"]
 ```
 
+## 源码运行时序图
+
+基于官方 JAX 仓 [`Gsunshine/meanflow`](https://github.com/Gsunshine/meanflow)（核对提交 `d70cb55`；作者另提供 PyTorch 仓 `Gsunshine/py-meanflow`）`main.py`、`train.py` 与 `meanflow.py` 整理：
+
+```mermaid
+sequenceDiagram
+    participant CLI as main.py / train.py (train_and_evaluate)
+    participant Step as train_step_with_vae()
+    participant MF as MeanFlow (meanflow.py / models_dit.py)
+    participant JVP as jax.jvp 前向自动微分
+    participant Sample as sample_util.generate_fid_samples
+
+    CLI->>Step: 从 LatentDataset 读取潜空间 batch 与时间采样 (r, t)
+    Step->>MF: 构造线性插值 z_t 与条件速度 v_g
+    MF->>JVP: jax.jvp(u_fn, (z_t, t, r), (v_g, dt_dt, dr_dt))
+    JVP-->>MF: 平均速度 u_tr 与全导数 du_dt
+    MF-->>Step: stop_gradient 目标 u_tgt = v_eff - (t-r)*du_dt + 自适应加权 L2 损失
+    Step->>Step: 优化参数并更新 EMA 状态
+    CLI->>Sample: 推理期调用 generate() 一步输出 x_hat = e - u_theta(e, 0, 1)
+```
+
+## 工程实践
+
+- **切向量与 $r \neq t$ 配比**：`jax.jvp` / `torch.func.jvp` 切向量必须严格设为 `(v_g, 1, 0)`（对应 $(z_t, t, r)$ 顺序）并对 $u_{\text{tgt}}$ 加 `stop_gradient`；保留约 25%–75% $r \neq t$ 样本并与 $r=t$ 瞬时流锚点混训；
+- **自定义注意力算子兼容**：若替换 DiT 为自定义 FlashAttention 内核，须确认前向自动微分（JVP）已注册导数规则。
+
 ## 评测与指标
 
 ### 1. ImageNet 256×256 类别条件生成（从零训练，FID-50K ↓，Table 2）
@@ -144,7 +175,8 @@ flowchart LR
 
 ## 参考来源
 
-- [`sources/papers/rcl_awesome_wam_ref_ce6916f81594a9c4c73f_mean-flows-for-one-step-generative-model.md`](../../sources/papers/rcl_awesome_wam_ref_ce6916f81594a9c4c73f_mean-flows-for-one-step-generative-model.md) — 本条目策展摘录
+- [`sources/papers/rcl_awesome_wam_ref_ce6916f81594a9c4c73f_mean-flows-for-one-step-generative-model.md`](../../sources/papers/rcl_awesome_wam_ref_ce6916f81594a9c4c73f_mean-flows-for-one-step-generative-model.md) — 原文全文与清单摘录归档
+- [`sources/repos/gsunshine-meanflow.md`](../../sources/repos/gsunshine-meanflow.md) — 官方开源仓库核对归档（提交 `d70cb55`）
 - [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-action-models-rcl.md`](../../sources/repos/awesome-world-action-models-rcl.md)
 - [`docs/PAPERS.md`](https://github.com/RCL-Robotics/Awesome-World-Action-Models/blob/main/docs/PAPERS.md) — 上游论文目录

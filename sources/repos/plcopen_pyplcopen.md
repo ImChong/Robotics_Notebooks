@@ -5,13 +5,14 @@
 - **标题：** pyplcopen / plcopen 运动控制内核
 - **类型：** repo
 - **链接：** <https://github.com/lusipad/plcopen>
+- **核对快照：** [`a0a1c47`](https://github.com/lusipad/plcopen/tree/a0a1c4749d80402ed9ad0ee99907d5771d84e9bf)（对应发布版本 `v0.22.0`）
 - **入库日期：** 2026-11-03
 - **线索来源：** [wechat_qt_adventure_cpp_motion_control_libs_2026-11-02.md](../blogs/wechat_qt_adventure_cpp_motion_control_libs_2026-11-02.md)
-- **许可（核查）：** Apache-2.0（LICENSE：Apache License 2.0；README「许可：Apache License 2.0」）
-- **最近提交：** 2026-11-02
-- **论文 / 文档：** 无论文；PyPI 项目页 pypi.org/project/pyplcopen（摘要：PLCopen motion control kernel — Python simulation facade）
+- **许可（核查）：** Apache-2.0（`LICENSE`：Apache License 2.0）
+- **核对范围：** `README.md`、`STATUS.md`、`core/{otg,axis,fb,st,exec,stream}`、`python/{pyplcopen.cpp,plcopen_lsp/}`、`tools/plcopen_trace.py`。
+- **通读：** 已完成
 - **沉淀到 wiki：** [`wiki/entities/plcopen-pyplcopen.md`](../../wiki/entities/plcopen-pyplcopen.md)
 
-## 一手描述（README / 官方文档）
+## 一手描述（README / 源码核对）
 
-README：C++17 header-only 运动控制内核；实时基础设施、时间最优 OTG 与前瞻规划、轴 / 组状态机、PLCopen 风格功能块与 ST 编译器 + 字节码 VM；周期路径零分配 / 零锁 / 无异常；是可嵌入库而非完整 PLC 运行时；PyPI 包为 `pyplcopen`，作者 lusipad。
+`core/` 提供 C++17 header-only 运动控制内核：时间最优 OTG（`core/otg/time_optimal.h`）、轴与组状态机（`core/axis/`）、PLCopen 功能块（`core/fb/`）及 IEC 61131-3 ST 编译器与确定性字节码 VM（`core/st/{compile.h,vm.h}`）；`python/pyplcopen.cpp` 通过 pybind11 暴露 `AxisSim`、`JointStreamSim`、`LanguageDocument` 与 `CycleConfig` 供仿真测试调用。

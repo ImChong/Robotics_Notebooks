@@ -2,8 +2,12 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "NeurIPS 2017"
+arxiv: "1706.03741"
+code: https://github.com/nottombrown/rl-teacher
+original:
+  - ../../sources/papers/rcl_awesome_wam_ref_2062ffd7f6397312bd01_deep-reinforcement-learning-from-human-p.md
 summary: "利用非专家人类对成对轨迹片段的偏好比较训练奖励模型，并与 A2C/TRPO 异步闭环优化以学习无显式奖励的任务与新颖行为。"
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
@@ -14,6 +18,7 @@ related:
   - ../tasks/locomotion.md
 sources:
   - ../../sources/papers/rcl_awesome_wam_ref_2062ffd7f6397312bd01_deep-reinforcement-learning-from-human-p.md
+  - ../../sources/repos/rl-teacher.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
@@ -51,6 +56,7 @@ sources:
 | 出处 | NeurIPS 2017 |
 | 作者 | Paul F. Christiano, Jan Leike, Miljan Martic, Shane Legg, Tom B. Brown, Dario Amodei（OpenAI / DeepMind / Google Brain） |
 | 论文 | <https://proceedings.neurips.cc/paper/2017/hash/d5e2c0adad503c91f91df240d0cd4e49-Abstract.html> |
+| 代码 | [nottombrown/rl-teacher](https://github.com/nottombrown/rl-teacher)（合著者 Tom B. Brown 维护） |
 | 子类 / 象限 | 训练优化与蒸馏 · 偏好学习与奖励建模 |
 
 ## 核心机制（归纳）
@@ -76,6 +82,33 @@ flowchart LR
     U -->|"仅占交互 <1% 的高分歧查询"| H["非专家人类比较 (3-5 秒/次)"]
     H -->|"三元组数据库 D (含平局/去重)"| R["Bradley-Terry 交叉熵拟合 (10% 噪声模型 + L2 正则)"]
     R -->|"归一化非平稳奖励 r_hat (零均值/定方差)"| P
+```
+
+## 源码运行时序图
+
+基于官方 `rl-teacher` 仓库 [`nottombrown/rl-teacher`](https://github.com/nottombrown/rl-teacher)（核对提交 `b2c2201`）入口 `rl_teacher/teach.py` 整理：
+
+```mermaid
+sequenceDiagram
+    participant CLI as rl_teacher/teach.py (main)
+    participant Collector as Synthetic / HumanComparisonCollector
+    participant Web as human-feedback-api (Django UI)
+    participant RM as ComparisonRewardPredictor
+    participant Agent as train_parallel_trpo / train_pposgd_mpi
+
+    CLI->>Collector: 初始化比较收集器并设定 LabelAnnealer 预算
+    CLI->>CLI: segments_from_rand_rollout() 生成随机预训练轨迹片段对
+    CLI->>Collector: add_segment_pair() 注册待对比片段
+    alt --predictor human
+        Collector->>Web: 上传视频片段，等待人工二选一比较标注
+        Web-->>Collector: 返回 labeled_comparisons
+    else --predictor synth
+        Collector->>Collector: 使用环境真实奖励函数生成合成偏好标签
+    end
+    loop pretrain_iters 次热身迭代
+        CLI->>RM: train_predictor() 按 Bradley-Terry 交叉熵拟合 MLP 奖励网络
+    end
+    CLI->>Agent: 启动并盲化真实环境奖励，交互过程调用 RM 输出 r_hat 并异步增量重训
 ```
 
 ## 工程实践
@@ -137,7 +170,8 @@ flowchart LR
 
 ## 参考来源
 
-- [`sources/papers/rcl_awesome_wam_ref_2062ffd7f6397312bd01_deep-reinforcement-learning-from-human-p.md`](../../sources/papers/rcl_awesome_wam_ref_2062ffd7f6397312bd01_deep-reinforcement-learning-from-human-p.md) — 本条目策展摘录
+- [`sources/papers/rcl_awesome_wam_ref_2062ffd7f6397312bd01_deep-reinforcement-learning-from-human-p.md`](../../sources/papers/rcl_awesome_wam_ref_2062ffd7f6397312bd01_deep-reinforcement-learning-from-human-p.md) — 原文全文与清单摘录归档
+- [`sources/repos/rl-teacher.md`](../../sources/repos/rl-teacher.md) — 官方代码仓核对归档（`nottombrown/rl-teacher@b2c2201`）
 - [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-action-models-rcl.md`](../../sources/repos/awesome-world-action-models-rcl.md)
 - [`docs/PAPERS.md`](https://github.com/RCL-Robotics/Awesome-World-Action-Models/blob/main/docs/PAPERS.md) — 上游论文目录

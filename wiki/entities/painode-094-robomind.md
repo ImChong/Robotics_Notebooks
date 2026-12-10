@@ -6,7 +6,10 @@ arxiv: "2412.13877"
 papers: ["2412.13877", "2512.24653"]
 tags: [dataset, manipulation, multi-embodiment, imitation-learning, vla, tactile, mobile-manipulation, x-humanoid]
 status: complete
-updated: 2026-10-26
+updated: 2026-12-10
+original:
+  - ../../sources/papers/robomind-v1-rss21.md
+  - ../../sources/papers/robomind-v2-arxiv-2512-24653.md
 summary: "X-Humanoid 多本体机器人操作数据集与基准；RoboMIND 1.x 提供跨任务示范，2.0 扩展至双臂移动操作、触觉和仿真数据。"
 related:
   - ../tasks/manipulation.md
@@ -20,6 +23,8 @@ sources:
 ---
 
 # RoboMIND
+
+## 一句话定义
 
 **RoboMIND** 是北京人形机器人创新中心（X-Humanoid）发布的多本体机器人操作数据集与基准，提供真实遥操作轨迹、语言任务描述和多视角观测；2.0 扩展了双臂移动操作、触觉和数字孪生数据。
 
@@ -72,7 +77,7 @@ RoboMIND 2.0 面向更长程的双臂和移动操作任务，并加入触觉及�
 - 官方 GitHub 组织已有数据集校验与末端位姿重算工具；这些仓库与数据发布入口分开，使用时应分别核对工具仓 README、依赖和许可证。
 - ModelScope 集合页与数据卡可能持续更新，记录实验时应保存使用的集合版本或下载快照。
 
-## 机制与架构图
+## 核心原理与流程总览
 
 ```mermaid
 flowchart LR
@@ -83,6 +88,16 @@ flowchart LR
     G["多视角观测与本体状态"] --> F
     F --> H["机器人电机动作输出"]
 ```
+
+## 原文核对
+
+已通读 `arXiv:2412.13877v3`（1.0）与 `arXiv:2512.24653v3`（2.0）。2.0 表 4 在三项多机协同任务（Supermarket / Industrial / Chemical Lab）上对比显示：直接微调 InternVL3 + $\pi_{0.5}$ 的 MIND-2（Post Training）成功率为 `0.6 / 0.6 / 0.4`；在全量移动操作数据集预训练后，结合 IQL 离线 RL 在失败与成功轨迹 1:1 配比下取得最高性能（表 5）。
+
+## 源码运行时序图
+
+**不适用**。本条目归档的是 RoboMIND 1.0/2.0 论文与数据集基准；项目页关联的 `x-humanoid-robomind.github.io` 为静态站点源码，而数据集质量校验与末端位姿重算脚本位于独立仓库 [`RoboMIND-dataset-utils`](./cn-os-robomind-dataset-utils.md)（其运行时序已在该实体页单独核对），MIND-2 独立公开训练仓尚未随论文发布。
+
+> 核对依据（2026-12-10）：<https://x-humanoid-robomind.github.io/>、<https://arxiv.org/abs/2412.13877v3>、<https://arxiv.org/abs/2512.24653v3>。
 
 ## 局限与风险
 

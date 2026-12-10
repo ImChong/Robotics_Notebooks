@@ -2,8 +2,11 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "IEEE Transactions on Intelligent Vehicles"
+arxiv: "2305.01263"
+original:
+  - ../../sources/papers/lc_awesome_sim2real_noarxiv_107_how-simulation-helps-autonomous-driving.md
 summary: "面向自动驾驶跨越现实鸿沟（Reality Gap）的系统综述，首次从 Sim2Real（六类算法迁移）、数字孪生（DT，五维建模与 AR/MR/V2X 实时同步）及平行智能（PI，ACP 描述-预测-引导闭环）三大范式统一梳理方法、应用与十大仿真器。"
 related:
   - ../entities/awesome-sim2real.md
@@ -89,6 +92,15 @@ flowchart LR
     P3 --> SIM
     SIM --> DEP["Autonomous Vehicle Planning, Control & Testing"]
 ```
+
+## 源码运行时序图
+
+**不适用**：本文为领域综述论文（已通读 `arXiv:2305.01263v2` 全文），仅整理 Sim2Real、Digital Twins 与 Parallel Intelligence 文献及第三方开源仿真器生态，无自身对应的官方独立可运行代码仓库。
+
+## 工程实践
+
+- **按目标分层选型仿真底座**：大规模强化学习训练优先轻量化且原生支持随机生成路网的 `MetaDrive`；端到端视觉/雷达感知与 OpenScenario 场景回放选用 `CARLA` 或 `AirSim`；城市混合车流博弈叠加 `SUMO` / `SUMMIT`；
+- **由单向离线扩展到闭环 Twin**：在纯离线域随机化基础上接入实车日志回注与 V2X 数据同步接口，避免极端长尾事故被单一随机分布遗漏。
 
 ## 评测与指标
 

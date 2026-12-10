@@ -48,7 +48,7 @@ flowchart LR
 | Learning Latent Dynamics for Planning from Pixels | [独立详情](../entities/paper-planet-latent-dynamics.md) | latent dynamics for planning |
 | Dream to Control | [独立详情](../entities/paper-dreamer-latent-imagination.md) | behavior learning through latent imagination |
 | Learning Universal Policies via Text-Guided Video Generation | [独立详情](../entities/paper-rcl-2302-00111-learning-universal-policies-via-text-guided-vide.md) | text-guided video policy transfer |
-| Unleashing Large-Scale Video Generative Pre-training for Visual Robot Manipulation | [独立详情](../entities/paper-rcl-ref-e1a2abbaffcea1e2e971-unleashing-large-scale-video-generative-pre-trai.md) | large-scale video pretraining |
+| Unleashing Large-Scale Video Generative Pre-training for Visual Robot Manipulation | [独立详情](../entities/paper-shenlan-wm-09-gr1.md) | large-scale video pretraining |
 | Video Prediction Policy | [独立详情](../entities/paper-shenlan-wm-02-vpp.md) | predictive visual representations |
 | Unified World Models | [独立详情](../entities/paper-shenlan-wm-08-uwm.md) | joint video and action diffusion |
 | Cosmos Policy | [独立详情](../entities/paper-shenlan-wm-11-cosmos-policy.md) | video-model fine-tuning for control |

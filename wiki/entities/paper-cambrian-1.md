@@ -8,9 +8,11 @@ tags:
   - open-source
   - nyu
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
 arxiv: "2406.16860"
 code: https://github.com/cambrian-mllm/cambrian
+original:
+  - ../../sources/papers/cambrian_1_arxiv_2406_16860.md
 related:
   - ./cv-bench-embodied.md
   - ../concepts/3d-spatial-vqa.md
@@ -72,6 +74,32 @@ flowchart TB
 
 图依据：论文 §3.2–§3.5、§4（SVA）、§5（指令数据）、§6（最终模型设置）及 Fig.8。
 
+## 源码运行时序图
+
+基于官方仓 [`cambrian-mllm/cambrian`](https://github.com/cambrian-mllm/cambrian)（核对提交 `539ffc3`）的 `scripts/cambrian/`、`cambrian/train/` 与 `cambrian/model/cambrian_arch.py` 调用链整理：
+
+```mermaid
+sequenceDiagram
+    participant Script as scripts/cambrian/pretrain & finetune_*.sh
+    participant Train as train_mem.py / train_fsdp.py (train)
+    participant Arch as CambrianMetaForCausalLM
+    participant Enc as vision_tower_aux_list (CLIP/SigLIP/DINOv2/ConvNeXt)
+    participant SVA as SVA & mm_projector
+
+    Script->>Train: 启动两阶段训练 (Stage1 adapter / Stage2 SFT)
+    Train->>Arch: prepare_inputs_labels_for_multimodal(input_ids, images)
+    Arch->>Enc: encode_images(image_aux_list) 并行提取多分辨率视觉特征
+    Enc-->>Arch: 多塔空间特征列表
+    Arch->>SVA: Latent Query 跨注意力聚合 + mm_projector 映射至 LLM 维
+    SVA-->>Arch: 压缩视觉 token（并在采样 LLM 层重复注入）
+    Arch-->>Train: 计算多模态自回归因果语言建模损失
+```
+
+## 工程实践
+
+- **两阶段训练与解冻策略**：Stage 1 使用 `pretrain_cambrian_8b.sh` 仅训练视觉–语言连接器（`mm_projector` / SVA query）；Stage 2 用 `finetune_cambrian_8b.sh` 基于 Cambrian-7M 数据混合解冻 LLM（与可选视觉塔）做指令微调；
+- **多塔组合与分辨率权衡**：四塔组合（SigLIP + CLIP + DINOv2 + ConvNeXt-XXL）带来最强 OCR 与视觉中心表现，但显著增加 TPU/FSDP 显存与前向延迟，轻量部署可裁减为双塔或高分单塔 + SVA。
+
 ## 核心信息
 
 | 项 | 内容 |
@@ -99,6 +127,11 @@ flowchart TB
 - **命名坑：** 站内两个 CV-Bench 必须分清——本页是 **Cambrian 原版**，[cv-bench-embodied](./cv-bench-embodied.md) 是 LightNav-ER 套件里的具身版；读 LightNav 博客的 CV-Bench 分数时不要回填到本文表格。
 - **能力边界：** 本文是 **MLLM 侧** 的开源基线与标尺，不含动作输出；它的 CV-Bench 分数属 [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) 的 ① 认知层，**不蕴含** 下游策略成功率。
 - **与 Molmo 系的关系：** [Molmo2](./molmo2-vlm.md) 等后续视觉中心 MLLM 在数据配方讨论上与本文同源；横比时先对齐视觉塔与数据规模，否则比的是数据不是方法。
+
+## 局限
+
+- **纯多模态表征底座而非机器人策略**：Cambrian-1 仅产出自然语言/VQA 回复，不含机器人控制动作空间或动力学约束，具身部署需外接下游动作头或策略网络；
+- **多编码器计算成本**：默认四视觉塔 + 多层 SVA 插入会推高推理延迟与显存占用，需按实时性需求裁剪。
 
 ## 结论
 

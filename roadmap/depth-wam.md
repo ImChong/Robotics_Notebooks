@@ -164,6 +164,7 @@ flowchart LR
 - [Being-M0.7（人形潜空间 World–Action Model）](../wiki/entities/paper-being-m07-humanoid-latent-wam.md) — Cascaded WAM 人形实例：人中心 video-motion 先验预训练 + future-conditioned action expert，三阶段训练与门控视觉预测上下文；新版 SIMPLE 合计最高，G1 真机与 GR00T-N1.6 并列
 - [μ₀：三维交互轨迹世界模型](../wiki/entities/paper-mu0-wm.md) — Stage 2 的级联运动先验对照：冻结视频预训练的 Trace Expert，下游动作专家使用一次部分去噪特征；并非动作与未来联合预测，目标本体仍需动作监督。
 - [TrAct（视觉轨迹桥接控制与预测）](../wiki/entities/paper-tract.md) — VLAT 在 π₀.₅ 上联合采样动作–轨迹对，TWM 轨迹条件世界模型滚未来视频，VLAC 选最高分 rollout 执行；2D 轨迹作具身无关中间接口，LIBERO-INTEGRAL 27%→55%、真机 49%→76%；代码已公开，检查点及部分数据仍缺
+- [LVP（Large Video Planner）](../wiki/entities/paper-sa-2512-15840-lvp-large-video-planner-enables-generalizable-ro.md) — 大规模视频规划器先预测跨场景未来动作视频，再由光流追踪与位姿重定向解算可执行轨迹；`buoyancy99/large-video-planner` 已开源推理与视频生成管线
 - [动作后果技术地图](../wiki/overview/robot-world-models-action-consequence-technology-map.md) — 与 Joint / 部署横切对照
 
 ### 学完输出什么
@@ -234,6 +235,7 @@ flowchart LR
 - [Praxis-1（Runway）](../wiki/entities/runway-praxis-1.md) — 大规模视频生成预训练 + 具身视频/动作联合中训，从共享视频骨干中间特征耦合未来预测与动作块生成；官方已发布模型与推理/微调源码（`runwayml/praxis-1-oss`）
 - [MemE-WAM](../wiki/entities/paper-meme-wam.md) — 清华/Spirit AI 等：多尺度时空历史压缩 + 训练期过去/未来潜在转移监督整形历史表达，推理期仅运行 5 步流匹配动作专家；项目页仓库当前仅静态站
 - [GRAVIS](../wiki/entities/paper-gravis-world-action-model.md) — 先从真实交互视频学习物理视觉先验，再用统一动作与显式形态条件对齐人类、机器人与便携示教数据
+- [Light-WAM](../wiki/entities/paper-rcl-2606-08242-light-wam-efficient-world-action-models-with-sta.md) — 状态感知高效世界–动作模型，以轻量条件化与动态压缩缓解视频 WAM 推理开销；`L1ziang/Light-WAM` 已开源训练与评测脚本
 
 ### 学完输出什么
 - 能比较至少两种 Joint 实现（扩散双塔 vs 潜自回归闭环）的延迟与闭环形态
@@ -278,6 +280,7 @@ flowchart LR
 - [ThinkWAM：提议—再思考—精炼](../wiki/entities/paper-thinkwam-2611-21258.md) — 执行前以预测未来与动作残差重新生成动作；两遍推理的真机 101.2 ms 与 LIBERO 153.48 ms 不同口径。
 - [SANA-Robot：混合记忆与异步执行](../wiki/entities/paper-sana-robot-2611-28943.md) — 对照有状态策略如何按相位缓冲历史；区分 115 ms/块、30 Hz 真机执行和低位量化折中。
 - [WASD（Writing Agents Steer Dreams）](../wiki/entities/paper-wasd-writing-agents-steer-dreams.md) — 推理智能体查看 WAM 预测的未来视频并改写潜变量帧，冻结模型据此生成纠偏动作而不逐帧遥控；项目页仓库当前仅静态站
+- [VLA-MBPO](../wiki/entities/paper-rcl-2603-20607-towards-practical-world-model-based-reinforcemen.md) — 将世界模型动力学预测接入 VLA 的实际 MBPO 策略优化闭环；`LAMDA-RL/VLA-MBPO` 已开源模型训练与策略微调流程
 - [接触操作纵深](depth-contact-manipulation.md) — 力 / 触觉工程侧展开
 
 ### 学完输出什么

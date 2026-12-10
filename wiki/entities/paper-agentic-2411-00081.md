@@ -12,7 +12,11 @@ updated: '2026-11-26'
 project_id: agentic-2411-00081
 arxiv: '2411.00081'
 project_page: https://github.com/facebookresearch/partnr-planner
+original:
+- ../../sources/papers/agentic-2411-00081-partnr_arxiv_2411_00081.md
 sources:
+- ../../sources/papers/agentic-2411-00081-partnr_arxiv_2411_00081.md
+- ../../sources/repos/facebookresearch-partnr-planner.md
 - ../../sources/repos/awesome-agentic-robots-survey-index.md
 related:
 - ./paper-towards-agentic-robots-survey.md
@@ -62,7 +66,7 @@ PARTNR（Planning And Reasoning Tasks in humaN-Robot collaboration）是由 Meta
 2. **建立“仿真在环 + 检索增强评估生成 + 可视化人工核验”的数据工厂**：结合 `Llama3-70B-Instruct` 任务生成、`CodeLlama-70B-Instruct` 评估函数生成与 `PrediViz` 2D 谓词可视化标注，把评估代码准确率从 50% 提升到 92%（联合准确率 83%），将高错率自由生成（约 90% 需清洗）收敛到可规模化扩展（仅约 10% 需过滤）。
 3. **用真人实验刺破“LLM 协作已足够好用”的幻觉**：尽管单智能体或特权条件下 LLM 成功率可达 73%–74%，一旦撤除特权感知与神谕技能，成功率骤降至 **30%**（人类高达 93%）；且去中心化 LLM 产生高达 **300% 额外无效工作量**，与真人搭档时甚至拖慢真人完成任务的速度（比单人独立完成更慢）。
 
-## 核心方法
+## 核心原理与方法
 
 PARTNR 的方法体系由“半自动任务与评估生成管线”和“分层多智能体基线架构”两部分构成：
 
@@ -93,6 +97,35 @@ flowchart TD
     SKILL -->|"执行反馈与状态序列"| EVAL["计算 PC / Success / 协同效率（Offloading / Extraneous Effort）"]
     EVAL -->|"未结束"| WG
 ```
+
+## 源码运行时序图
+
+基于官方仓 [`facebookresearch/partnr-planner`](https://github.com/facebookresearch/partnr-planner)（核对提交 `ddfff19`）入口 `habitat_llm/examples/planner_demo.py` 与 `habitat_llm/evaluation/`、`habitat_llm/planner/` 调用链整理：
+
+```mermaid
+sequenceDiagram
+    participant CLI as planner_demo.py (run_planner)
+    participant Env as EnvironmentInterface
+    participant Runner as Centralized / DecentralizedEvaluationRunner
+    participant Planner as LLMPlanner (constrained RAG / ReAct)
+    participant World as WorldGraph / ConceptGraphs
+
+    CLI->>Env: initialize_perception_and_world_graph()
+    CLI->>Runner: 实例化评估器并启动 run_instruction()
+    loop episode 步进直到 Done 或步数上限
+        Runner->>World: 读取或更新当前多智能体感知世界图
+        Runner->>Planner: get_next_action(world_graph, history)
+        Planner->>Planner: build_tool_grammar() / parse_thought()
+        Planner-->>Runner: 受限合法高层技能原语
+        Runner->>Env: 执行 DD-PPO / Oracle 底层技能并推进仿真
+        Env-->>Runner: 新观测、PC 进度与 Failure Explanation
+    end
+```
+
+## 工程实践
+
+- **本地安装与数据集**：遵循 `habitat-lab` 与 `habitat-sim v0.3.2` 环境配置，加载扩展 HSSD 场景资产、100k PARTNR 任务集以及微调后的 `Llama3.1-8B` / `DD-PPO` 底层技能权重；
+- **关闭特权测试必启模块**：切换 `world_model.partial_obs=True` 与 `ConceptGraphs` 视觉管线，并将 `planner.plan_config` 中的语法约束解码器（`transformers-CFG`）绑定至实时更新的世界图实体集合，防止模型输出场景中未出现或不可达的实体标识。
 
 ## 实验与评测
 
@@ -171,7 +204,14 @@ flowchart TD
 
 ## 参考来源
 
+- [arXiv:2411.00081 论文归档](../../sources/papers/agentic-2411-00081-partnr_arxiv_2411_00081.md)
+- [官方代码仓归档：facebookresearch/partnr-planner](../../sources/repos/facebookresearch-partnr-planner.md)
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2411.00081v1 论文页面](https://arxiv.org/abs/2411.00081)（[PDF 原文](https://arxiv.org/pdf/2411.00081)）
 - [PARTNR 官方代码库](https://github.com/facebookresearch/partnr-planner)
 - [PARTNR 官方项目页](https://aihabitat.org/partnr)
+
+## 推荐继续阅读
+
+- [PARTNR GitHub](https://github.com/facebookresearch/partnr-planner) · [aihabitat.org/partnr](https://aihabitat.org/partnr)
+- [Agentic Robots 综述](paper-towards-agentic-robots-survey.md)

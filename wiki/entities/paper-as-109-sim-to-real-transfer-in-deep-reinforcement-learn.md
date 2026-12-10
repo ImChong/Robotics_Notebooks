@@ -2,8 +2,11 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "IEEE Symposium Series on Computational Intelligence"
+arxiv: "2009.13303"
+original:
+  - ../../sources/papers/lc_awesome_sim2real_noarxiv_109_sim-to-real-transfer-in-deep-reinforceme.md
 summary: "面向机器人深度强化学习的 Sim2Real 迁移综述，系统整理域随机化、域适应、模仿学习、元学习与知识蒸馏五大方法体系，并按灵巧操作、导航与仿真器生态进行横向对比与挑战梳理。"
 related:
   - ../entities/awesome-sim2real.md
@@ -94,6 +97,15 @@ flowchart TD
     R5 --> SIM
     SIM --> APP["Real Deployment (Manipulation, Navigation, Tactile & Multi-Agent)"]
 ```
+
+## 源码运行时序图
+
+**不适用**：本文为机器人 DRL Sim2Real 领域综述（已通读 `arXiv:2009.13303v2` 全文），系统对比各路迁移方法与第三方仿真器，无自身对应的官方可运行算法代码仓库。
+
+## 工程实践
+
+- **按主导虚实差距定制迁移手段**：纹理/光照敏感的视觉感知任务优先视觉域随机化或像素级域适应（PixelDA/CycleGAN），动力学失配主导的控制任务优先质心/摩擦/延迟随机化或少量真机数据适应；
+- **规避高维图像端到端直接部署开销**：在仿真中先训特权全状态教师策略，再以策略蒸馏压缩为机载推理友好的轻量学生策略。
 
 ## 评测与指标
 

@@ -221,6 +221,7 @@ flowchart LR
   - [NSDL（多机器人任务规划的神经符号分工）](../wiki/entities/paper-nsdl-multirobot-2611-16671.md) — VLM 现场草案 + 符号求解器补全协作依赖
   - [分层 LLM + Fast Downward PDDL 规划（ICRA 2026）](../wiki/entities/paper-agentic-2602-21670.md) — TextGrad 闭环纠错与类 MAML 元提示
   - [IMR-LLM（工业多臂产线规划与无冲突调度）](../wiki/entities/paper-agentic-2603-02669.md) — 析取图 FIFO 无冲突排程与三臂真机搬运
+  - [PARTNR（人机/异构多智能体具身规划基准）](../wiki/entities/paper-agentic-2411-00081.md) — Habitat 3.0 下的依赖图分解、工具调用与动态重规划基线（`facebookresearch/partnr-planner` 已开源）
 - **探索、搜救与编队/人群群控优化**：
   - [H-TRIP（精确多对多测地距离索引）](../wiki/entities/paper-htrip-distance-index.md) · [PA-SaR（感知感知多机搜救框架）](../wiki/entities/paper-pa-sar.md) — 前沿探索分配与信赖感知搜救仿真经验
   - [SRL-MPC（形状感知 HOCBF-MPC 群控）](../wiki/entities/paper-srl-mpc.md) · [扩展社会力 MPC-CBF 人形群体重定位](../wiki/entities/paper-social-force-mpc-cbf-group.md) — 带真实外形占空与社会规范的多机轨迹安全滤波

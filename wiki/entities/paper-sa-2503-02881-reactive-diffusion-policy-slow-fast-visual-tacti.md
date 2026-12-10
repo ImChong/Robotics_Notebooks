@@ -83,6 +83,28 @@ flowchart TB
 
 训练分两阶段：先训练快策略的 asymmetric tokenizer，再训练慢速 latent diffusion policy；推理时慢策略利用低频视觉生成动作块，快策略在 chunk 执行过程中根据高频触觉/力条件逐步自回归地细化该 chunk。慢层决定行为与时间结构，快层在接触反馈下调节动作。
 
+## 源码运行时序图
+
+基于官方仓 [`xiaoxiaoxh/reactive_diffusion_policy`](https://github.com/xiaoxiaoxh/reactive_diffusion_policy)（核对提交 `824c5e8`）`train.py`、`eval_real_robot_flexiv.py`、`train_at_workspace.py` 与 `latent_diffusion_unet_image_policy.py` 整理：
+
+```mermaid
+sequenceDiagram
+    participant Train as train.py (Hydra main)
+    participant ATW as TrainATWorkspace (Stage 1)
+    participant DPW as TrainDiffusionUnetImageWorkspace (Stage 2)
+    participant Eval as eval_real_robot_flexiv.py
+    participant Pol as LatentDiffusionUnetImagePolicy (LDP + AT)
+
+    Train->>ATW: 训练非对称 Tokenizer AT (视觉/触觉->隐动作重构)
+    Train->>DPW: 加载冻结 AT 后训练慢扩散策略 compute_loss(batch)
+    Eval->>Pol: 加载 EMA 检查点并注入 normalizer (num_inference_steps=8)
+    loop Flexiv 真机闭环 (env_runner.run)
+        Eval->>Pol: 低频 (12 FPS 动作步) predict_action() 采样 latent action chunk
+        Pol->>Pol: 快层 AT 以高频触觉/力 (24 FPS) 自回归逐帧修正输出物理动作
+        Pol-->>Eval: 下发高响应安全力/位姿目标
+    end
+```
+
 ## TactAR 遥操作系统
 
 - 将光学触觉或力传感器信号表示成三维形变/力场，并以 AR 叠加到机器人末端附近。

@@ -18,7 +18,7 @@
 
 ## 对 wiki 的映射
 
-- [paper-loco-manip-161-069-humanoid](../../wiki/entities/paper-loco-manip-161-069-humanoid.md)
+- [humanoid-everyday-dataset](../../wiki/entities/humanoid-everyday-dataset.md)
 - [loco-manip-161-category-03-visuomotor](../../wiki/overview/loco-manip-161-category-03-visuomotor.md)
 
 ## 参考来源（原始）

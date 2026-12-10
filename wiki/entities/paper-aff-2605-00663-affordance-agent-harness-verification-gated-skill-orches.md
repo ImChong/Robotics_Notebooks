@@ -2,11 +2,16 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-10
 project_id: aff-affordance-agent-harness-verification-gated-skill-orches
 arxiv: "2605.00663"
 venue: "arXiv 2026"
-summary: "arXiv 2026 的 affordance 论文，清单分组：Reasoning（Reasoning Subcategory: Agentic Affordance Reasoning）。"
+code: https://github.com/tenplusgood/A-Harness
+project: https://tenplusgood.github.io/a-harness-page/
+original:
+  - ../../sources/papers/aff-2605-00663-a-harness_arxiv_2605_00663.md
+  - ../../sources/repos/tenplusgood-a-harness.md
+summary: "A-Harness（arXiv:2605.00663）：以预算受限动态技能路由 + 三维验证门控（一致性/跨尺度稳定性/证据充分度）+ 双层检索记忆取代固定 affordance 流水线，ReasonAff 达 69.68 gIoU / 70.88 cIoU。"
 related:
   - ../entities/paper-affordance-learning-embodied-ai-survey.md
   - ../overview/affordance-awesome-technology-map.md
@@ -16,6 +21,8 @@ sources:
   - ../../sources/papers/affordance_awesome_affordance-agent-harness-verification-gated-skill-orches.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+  - ../../sources/papers/aff-2605-00663-a-harness_arxiv_2605_00663.md
+  - ../../sources/repos/tenplusgood-a-harness.md
 ---
 
 # A-Harness
@@ -69,30 +76,66 @@ flowchart TD
 
 ## 核心机制（归纳）
 
-清单只给出标题、出处与分类标签，没有方法摘要；网络结构与流程见上方「流程总览」（依据论文方法部分），训练细节与实验请读 [原文](https://arxiv.org/abs/2605.00663)。
+A-Harness 将 affordance grounding 从固定流水线改造为「预算受限闭环技能编排运行时」：通过 DINO-v3 + SigLIP 检索双层记忆（常识库 $M_{cs}$ 与测试时记忆 $M_{tt}$），由路由器按收益/成本比按需调用检测、分割、放大、搜索或交互想象技能并写入带来源的 Evidence Store；提交前由 Verifier 评估一致性 $\omega$、跨尺度稳定性 $\zeta$ 与证据充分度 $\mu$，未过阈则诊断短板并触发针对性补救。
 
 ## 评测与指标
 
-- 本页没有搬运原文的 benchmark 与实机指标；评测口径以 [原文](https://arxiv.org/abs/2605.00663) 为准。
-- 综述本身不提供跨论文性能排名（见 [综述实体页](../entities/paper-affordance-learning-embodied-ai-survey.md)），不同设置下的数字不可直接比较。
+- **ReasonAff 与 UMD（Table 1）**：以 Claude-Opus-4.6 为决策核心在 ReasonAff 取得 **69.68 gIoU / 70.88 cIoU / 77.50 P50**（Claude-Sonnet-4.6 为 66.48 / 62.82 / 73.19，GPT-4o 为 60.53 / 54.91 / 66.73）；在 UMD 以 Qwen-3.5-397B 取得 **57.61 gIoU / 67.71 P50**。
+- **消融实验（Table 2 & Table 3）**：关闭 Verifier 保留自适应路由会引起全面掉点，甚至逊于两技能基线；换用更强检测/分割骨干可进一步放大精度；常识记忆源的领域匹配度影响迁移效果（混合源可能引入检索噪声）。
+
+## 原文核对
+
+通读 `arXiv:2605.00663v2` 正文 §1–§5 与 Table 1–3。[原文归档](../../sources/papers/aff-2605-00663-a-harness_arxiv_2605_00663.md)
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor Caller as agent.py (detect_affordance)
+  participant Mem as MemoryManager (MCS / MTT)
+  participant LLM as _call_llm_with_tools
+  participant Skills as SkillRegistry (检测/SAM2/想象/搜索)
+  participant Ver as 验证与来源可靠度检查
+  Caller->>Mem: retrieve_common_sense_templates & get_relevant_memories
+  Mem-->>Caller: 返回常识模板与历史示例上下文
+  loop 技能预算与重试上限内
+    Caller->>LLM: 发送图像、任务与已收集工具结果
+    LLM-->>Caller: 返回下一步技能调用请求
+    Caller->>Skills: 执行检测/分割/辅助技能并缓存至 _tool_results_storage
+    Caller->>Ver: _evaluate_source_reliability & _build_detection_verification_message
+    alt 验证未通过且未超 detection_max_retries
+      Ver-->>LLM: 返回 _build_reflection_message 触发补救调用
+    else 验证通过或达上限
+      Caller-->>Caller: 输出最终 affordance 掩码并按需蒸馏写入经验池
+    end
+  end
+```
+
+> 核对依据（2026-12-10）：[`tenplusgood/A-Harness@37d2be14`](https://github.com/tenplusgood/A-Harness/tree/37d2be149940871c6358c6fe7e49397418779ca7) · [`agent.py`](https://github.com/tenplusgood/A-Harness/blob/37d2be149940871c6358c6fe7e49397418779ca7/agent.py)。
+
+## 工程实践
+
+- 通过 `detection_max_retries`（源码硬上限设为 3 次）与 `min_reliable_sources_before_detection` 控制工具调用预算与检测前证据充足度，避免无限反思死循环。
+- 对比 [A4-Agent](./paper-aff-2512-14442-a4-agent-an-agentic-framework-for-zero-shot-affordance-r.md) 的固定三段式调用，A-Harness 在简单样本上节省工具调用，在难例上依赖 Verifier 拦截错误。
 
 ## 与其他工作对比
 
 - 本页不做与具体基线的数值对比；同分组横向对照见 [技术地图](../overview/affordance-awesome-technology-map.md)。
-- 若站内另有这篇的深读页，以那一页为准。
+- 相比固定流水线代理（如 A4-Agent），A-Harness 在精度–调用次数 Pareto 前沿上更优，但路由与验证阈值目前仍依赖启发式与预训练骨干能力。
 
 ## 结论
 
-**本页只提供「A-Harness」在 affordance 综述清单中的坐标与原文入口，不能替代原文。**
+**A-Harness 证明了「按实例难度自适应路由技能 + 相对证据验证门控 + 失败诊断重试」能在更少平均调用次数下稳定超越固定 affordance 代理流水线。**
 
-- 可确证的有标题、出处与分类标签，以及「流程总览」所述方法流程（依据论文方法部分）；实验结果未经本页核实。
-- 开源状态清单未标注，入库时未打开项目页核查，复现前请自行确认。
-- 要深读：从原文入手，再回综述实体页对照 perception → reasoning → action 的位置。
+- **验证门控比单纯路由更重要**：Table 2 表明去掉 Verifier 会让错误在晚期融合放大，性能跌破简单两技能基线。
+- **决策骨干选型存在任务偏好**：复杂推理（ReasonAff）受益于顶级推理模型，类别多样定位（UMD）则对视觉检测配合更敏感。
+- **经验记忆需匹配目标分布**：低相关性常识模板可能注入检索噪声，空记忆库基线已具备较强鲁棒性。
 
-## 常见误区
+## 局限与风险
 
-1. 不要把分类标签当作论文结论；标签来自清单维护者的归类。
-2. 不要把本页当作方法证明；它只是清单入口。
+1. 现有 affordance 数据集对长尾物体与罕见交互覆盖有限，尚未充分压力测试极端场景下的记忆与验证阈值。
+2. 路由与验证策略尚未从大规模交互反馈中端到端学习，目前依赖预训练基础模型与人工约束重试上限（≤3）。
 
 ## 关联页面
 

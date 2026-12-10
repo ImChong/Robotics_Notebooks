@@ -370,6 +370,11 @@
     "entity-linger-personal-agent": "entity-linger-simplexai",
     "entity-painode-050-sundayrobotics": "entity-sunday-robotics",
     "entity-paper-rcl-ref-23813a5cbed0b2b6d37e-dream-to-control-learning-behaviors-by-latent-im": "entity-paper-dreamer-latent-imagination",
-    "entity-paper-rcl-ref-e1815cc67e6f9fc2bb7e-mastering-atari-with-discrete-world-models": "entity-paper-sa-2010-02193-dreamerv2-mastering-atari-with-discrete-world-mo"
+    "entity-paper-rcl-ref-e1815cc67e6f9fc2bb7e-mastering-atari-with-discrete-world-models": "entity-paper-sa-2010-02193-dreamerv2-mastering-atari-with-discrete-world-mo",
+    "entity-paper-agentic-2601-02078": "entity-genie-sim-3",
+    "entity-paper-loco-manip-161-069-humanoid": "entity-humanoid-everyday-dataset",
+    "entity-paper-rcl-ref-024007cef3657e49b45b-uncertainty-aware-robotic-world-model-makes-offl": "entity-paper-sa-2504-16680-rwm-o-offline-robotic-world-model-learning-robot",
+    "entity-paper-rcl-ref-6f620ba80d9567d982a6-learning-transferable-visual-models-from-natural": "entity-paper-clip",
+    "entity-paper-rcl-ref-e1a2abbaffcea1e2e971-unleashing-large-scale-video-generative-pre-trai": "entity-paper-shenlan-wm-09-gr1"
   }
 }

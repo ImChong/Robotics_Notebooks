@@ -20,6 +20,7 @@ related:
   - ../tasks/locomotion.md
 sources:
   - ../../sources/papers/light-wam_arxiv_2606_08242.md
+  - ../../sources/repos/light-wam.md
   - ../../sources/papers/rcl_awesome_wam_2606_08242_light-wam-efficient-world-action-models.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
@@ -75,13 +76,38 @@ flowchart TD
 - **动作解码（§3.4、附录 A）：** 每层 Nq=16 个 query、8 头注意力，池化后每层投影到 4608 维，三层拼接投影到 6144 维，一个残差 MLP 块，加步位置 embedding，输出 MLP 逐步预测；RoboTwin 2.0 动作块为 24x14。
 - **推理（Algorithm 2）：** 单帧 latent 加上下文，一次骨干前向，一次专家前向，无未来视频 rollout、无迭代动作去噪。
 
+## 源码运行时序图
+
+基于官方仓 [`L1ziang/Light-WAM`](https://github.com/L1ziang/Light-WAM)（核对提交 `db7d05e`）训练入口 `scripts/train.py`、`src/lightwam/runtime.py`、`src/lightwam/models/wan22/lightwam.py` 与 LIBERO 评测入口 `experiments/libero/eval_libero_single.py` 整理：
+
+```mermaid
+sequenceDiagram
+    participant TrainCLI as scripts/train.py -> runtime.run_training
+    participant Model as LightWAM (wan22/lightwam.py)
+    participant Wan as Wan2.1-T2V-1.3B (LoRA + WAM adapter)
+    participant Head as StateFusionActionExpert
+    participant Eval as eval_libero_single.py (run_single_episode)
+
+    TrainCLI->>Model: training_loss(sample) -> _training_loss_state_fusion()
+    Model->>Wan: 冻结骨干前向 (输入 2x 下采样视频 latent + 上下文 C)
+    Wan-->>Model: 层 8/16/24 adapted state 与视频 flow matching 损失 L_video
+    Model->>Head: learned-query 池化多层 state 一次性前向输出动作块
+    Head-->>TrainCLI: L = L_video + lambda * L_action
+    loop 闭环评测 (replan_steps 步一查询)
+        Eval->>Model: _predict_action_chunk() -> infer_action(prompt, input_image, proprio)
+        Model->>Wan: 单帧观测 VAE 编码 + 一次骨干前向 (无未来视频 rollout)
+        Model->>Head: 单次前向解码 K 步动作块
+        Head-->>Eval: 反归一化执行 action_chunk[:replan_steps]
+    end
+```
+
 ## 工程实践
 
 - 训练：AdamW，学习率 1e-4，权重衰减 1e-2，cosine 调度，1,000 步 warmup；4×H100；全局 batch LIBERO 64、RoboTwin 128；训练用缓存的 Wan2.1 VAE latent，评测用在线 VAE（附录 B）。
 - 检查点：LIBERO 按套件选（Spatial/Goal 60K、Object 12.5K、Long 80K 步），RoboTwin 2.0 为 460K 步（附录 B）。逐套件选检查点是论文写明的做法，复现时需对齐。
 - RoboTwin 2.0 协议：单策略训 50 任务，2,500 条 clean + 25,000 条 randomized 演示（§4.1）。
 - 效率数字口径：推理延迟在单卡 RTX 4090 48GB 上测，每次动作查询含 VAE 编码与策略前向，不含仿真与 I/O（Table 4）；训练吞吐的 Light-WAM 变体对照里，部分行为避免 OOM 用 batch 8/卡加梯度累积 2（Table 3 脚注）。
-- 代码：[L1ziang/Light-WAM](https://github.com/L1ziang/Light-WAM)（论文摘要给出；本页未读代码）。
+- 代码：[L1ziang/Light-WAM](https://github.com/L1ziang/Light-WAM)（已核对提交 `db7d05e` 的训练、评测与真机部署入口）。
 
 ### 主要结果（均来自论文）
 
@@ -139,6 +165,7 @@ Light-WAM 通过冻结视频骨干与单次动作专家前向降低可训练规�
 ## 参考来源
 
 - [`sources/papers/light-wam_arxiv_2606_08242.md`](../../sources/papers/light-wam_arxiv_2606_08242.md) — 论文通读归档
+- [`sources/repos/light-wam.md`](../../sources/repos/light-wam.md) — 官方仓库源码入口核对归档（提交 `db7d05e`）
 - [`sources/papers/rcl_awesome_wam_2606_08242_light-wam-efficient-world-action-models.md`](../../sources/papers/rcl_awesome_wam_2606_08242_light-wam-efficient-world-action-models.md) — 清单策展摘录
 - [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-action-models-rcl.md`](../../sources/repos/awesome-world-action-models-rcl.md)

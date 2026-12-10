@@ -3,17 +3,27 @@ type: entity
 title: Humanoid Everyday（开放世界人形操作数据集）
 tags: [dataset, humanoid, manipulation, loco-manipulation, teleoperation, multimodal, usc, tri]
 summary: "USC/TRI 大规模人形真机操作集：260 任务、10.3k 轨迹、300 万+ 帧多模态（RGB/深度/LiDAR/触觉+语言），含 loco-manipulation 与人–机交互，附云端标准化评测平台。"
-updated: 2026-11-15
+updated: 2026-12-10
 status: complete
+arxiv: "2510.08807"
+code: https://github.com/ausbxuse/Humanoid-Everyday
+project: https://humanoideveryday.github.io/
 related:
   - ../tasks/loco-manipulation.md
   - ../tasks/teleoperation.md
   - ../comparisons/humanoid-reference-motion-datasets.md
   - ../concepts/embodied-data-cleaning.md
+  - ../overview/humanoid-loco-manip-161-papers-technology-map.md
+  - ../overview/loco-manip-161-category-03-visuomotor.md
 sources:
   - ../../sources/sites/humanoideveryday.md
+  - ../../sources/repos/humanoid-everyday.md
+  - ../../sources/papers/loco_manip_161_survey_069_humanoid.md
+  - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_loco_manip_161_survey.md
+  - ../../sources/papers/humanoid_loco_manip_161_catalog.md
 original:
   - ../../sources/sites/humanoideveryday.md
+  - ../../sources/repos/humanoid-everyday.md
 ---
 
 # Humanoid Everyday
@@ -66,6 +76,27 @@ flowchart LR
 
 - **多模态对齐使用**：数据集以 30 Hz 同步记录 RGB、深度、LiDAR、触觉与语言指令，训练端到端 VLA 或 loco-manipulation 策略时可直接按任务子集（260 任务 / 7 大类）切分。
 - **云端标准化评测**：复现或对比策略时优先接入官方 cloud evaluation 平台，避免各实验室硬件与场景差异导致的不可比问题。
+- **官方数据加载与转换**：`ausbxuse/Humanoid-Everyday` 提供 `Dataloader` 按 episode/帧懒加载压缩深度（LZMA）与 PCD 点云，另附 `scripts/he2lerobot.py` 将本地解压轨迹转换为 LeRobot 格式（或直接从 Hugging Face `USC-GVL/humanoid-everyday` 拉取约 1 TB 完整集及 H1/G1 轻量状态–动作子集）。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor User as 用户脚本 / 转换任务
+  participant DL as humanoid_everyday.Dataloader
+  participant FS as 任务目录 / data.json
+  participant Conv as scripts/he2lerobot.py
+  User->>DL: Dataloader(task_zip_path)
+  DL->>FS: 解压 zip 并遍历检索 data.json 索引 episodes_index
+  User->>DL: 读取 episode[idx] 切片
+  DL->>FS: _load_frame 同步解码 PNG RGB、LZMA 深度与 PCD 点云
+  DL-->>User: 返回含 states / actions / image / depth / lidar 的字典
+  User->>Conv: 运行 HE2LeRobotConverter 转换本地目录
+  Conv->>FS: 校验 robot_type(h1/g1) 与关节/力矩序列并打包输出
+```
+
+> 核对依据（2026-12-10）：[`ausbxuse/Humanoid-Everyday@7c427fdb`](https://github.com/ausbxuse/Humanoid-Everyday/tree/7c427fdb01a919dfd1b0697353e41b689a0f7e26) · [`humanoid_everyday/core.py`](https://github.com/ausbxuse/Humanoid-Everyday/blob/7c427fdb01a919dfd1b0697353e41b689a0f7e26/humanoid_everyday/core.py)、[`scripts/he2lerobot.py`](https://github.com/ausbxuse/Humanoid-Everyday/blob/7c427fdb01a919dfd1b0697353e41b689a0f7e26/scripts/he2lerobot.py)、[`USC-GVL/Humanoid-Teleop@28d38d6c`](https://github.com/USC-GVL/Humanoid-Teleop/tree/28d38d6cd3be8995e7e91f34ababa99234f49d5a)。
 
 ## 常见误区或局限
 
@@ -82,7 +113,11 @@ flowchart LR
 ## 参考来源
 
 - [Humanoid Everyday 项目页归档](../../sources/sites/humanoideveryday.md)
+- [Humanoid Everyday 源码归档](../../sources/repos/humanoid-everyday.md)
+- [人形 Loco-Manip 161 篇 #069 策展摘录](../../sources/papers/loco_manip_161_survey_069_humanoid.md)
+- [人形 Loco-Manip 161 篇总表](../../sources/papers/humanoid_loco_manip_161_catalog.md)
 - 项目页：<https://humanoideveryday.github.io/>
+- 论文：<https://arxiv.org/abs/2510.08807>
 
 ## 关联页面
 
@@ -90,6 +125,7 @@ flowchart LR
 - [Teleoperation](../tasks/teleoperation.md)
 - [AMASS](./amass.md) — 人体 MoCap 参考库对照
 - [PHUMA](./dataset-bfm-phuma.md) — 预重定向 G1 locomotion 对照
+- [人形 Loco-Manip 161 篇 · 03 视觉感知驱动](../overview/loco-manip-161-category-03-visuomotor.md)
 
 ## 推荐继续阅读
 

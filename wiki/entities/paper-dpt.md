@@ -2,9 +2,11 @@
 type: entity
 tags: [paper, dense-prediction, depth-estimation, vision-transformer, monocular-depth]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2103.13413"
 code: https://github.com/isl-org/DPT
+original:
+  - ../../sources/papers/dpt_arxiv_2103_13413.md
 related:
   - ./paper-dinov2.md
   - ./paper-nbs-no-bias-stereo.md
@@ -64,6 +66,27 @@ flowchart LR
 
 图依据：论文 §3 Architecture 与 Fig.1（左：整体架构，中：Reassemble，右：Fusion）。
 
+## 源码运行时序图
+
+基于官方仓 [`isl-org/DPT`](https://github.com/isl-org/DPT)（核对提交 `cd3fe90`）推理脚本 `run_monodepth.py` 与 `dpt/models.py`、`dpt/vit.py`、`dpt/blocks.py` 整理：
+
+```mermaid
+sequenceDiagram
+    participant CLI as run_monodepth.py / run_segmentation.py
+    participant Model as DPTDepthModel / DPTSegmentationModel
+    participant ViT as pretrained.model (ViT / ResNet-ViT hooks)
+    participant Reasm as reassemble (Read + Concat + Resample)
+    participant Fusion as FeatureFusionBlock_custom (RefineNet)
+
+    CLI->>Model: forward(sample) (经 Resize + NormalizeImage + PrepareForNet)
+    Model->>ViT: forward_flex() 提取 4 个指定编码层 activations
+    ViT-->>Model: layer_1..layer_4 tokens
+    Model->>Reasm: Readout 投影与空间插值重组为 4 尺度特征图
+    Reasm->>Fusion: scratch.refinenet4 -> 3 -> 2 -> 1 残差卷积与逐级 2× 上采样
+    Fusion->>Model: scratch.output_conv (3 层卷积 + 上采样输出密集预测)
+    Model-->>CLI: 相对逆深度图或逐像素语义 logits (双三次插值回原尺寸)
+```
+
 ## 实验与评测
 
 > **归档口径提醒：** 本库的 [DPT 论文摘录](../../sources/papers/dpt_arxiv_2103_13413.md) 是**书目型归档**，未收录原文指标表。下面只写「在哪些轴上被评」与**库内可核的间接证据**，具体数值以 [原文](https://arxiv.org/abs/2103.13413) 为准，不要引用本页当数据源。
@@ -94,6 +117,11 @@ flowchart LR
 | **单目深度** | 直接用 `isl-org/DPT` 预训练与推理脚本 |
 | **立体（NBS 式）** | 等 NBS 官方代码；结构为 ViT 特征 → DPT head → disparity |
 | **与 DINOv2** | NBS 用 DINOv2 初始化 ViT-L，再接 DPT 式多尺度融合 |
+
+## 局限
+
+- **依赖 ViT token 层次与外部训练数据**：原生模型未开源 MIX 6 百万级深度训练管线（仅开源推理与架构）；且全局注意力显存与算力开销高于纯轻量 CNN（如 FastDepth），高分辨率实时部署受硬件算力约束；
+- **单目尺度模糊性**：零样本单目深度版本输出的是仿射不变逆深度（relative inverse depth），用于真实三维度量重建前需与双目视差（如 [NBS](./paper-nbs-no-bias-stereo.md)）或相机标定/稀疏深度融合。
 
 ## 结论
 

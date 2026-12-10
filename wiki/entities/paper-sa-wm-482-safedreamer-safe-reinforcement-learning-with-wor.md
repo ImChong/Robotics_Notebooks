@@ -2,9 +2,12 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "ICLR 2024"
+arxiv: "2307.07176"
 code: https://github.com/PKU-Alignment/SafeDreamer
+original:
+  - ../../sources/papers/sun_awesome_wm_noarxiv_482_safedreamer-safe-reinforcement-learning.md
 summary: "Weidong Huang 等（ICLR 2024，北京大学 & 北京航空航天大学）：将安全规划与拉格朗日约束优化融入 DreamerV3 世界模型框架的 SafeRL 算法 SafeDreamer，提出在线安全–奖励规划（OSRP / PID-Lagrangian OSRP-Lag）与后台增广拉格朗日安全规划（BSRP-Lag）三种变体，在 Safety-Gymnasium 纯视觉任务上实现接近零代价（relative to LAMBDA 代价降 94.3%），并在 MetaDrive（100% 到达率）、Car-Racing（代价 0.04 vs DreamerV3 580.1）与 FormulaOne 上验证高回报低违规。"
 related:
   - ../entities/awesome-world-models.md
@@ -15,6 +18,7 @@ related:
   - ../tasks/locomotion.md
 sources:
   - ../../sources/papers/sun_awesome_wm_noarxiv_482_safedreamer-safe-reinforcement-learning.md
+  - ../../sources/repos/safedreamer.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
 ---
@@ -52,7 +56,7 @@ sources:
 | 出处 | ICLR 2024 |
 | 作者与机构 | Weidong Huang, Jiaming Ji, Chunhe Xia, Borong Zhang, Yaodong Yang（Peking University / Beihang University） |
 | 论文 | <https://openreview.net/forum?id=tsE5HLYtYg> |
-| 官方项目与源码 | <https://github.com/PKU-Alignment/SafeDreamer>（论文摘要与复现声明已开源代码与 80+ checkpoints；当前页面未核读仓库源码） |
+| 官方项目与源码 | <https://github.com/PKU-Alignment/SafeDreamer>（已核对开源代码提交 `529221f` 与 `SafeDreamer/` 训练评测入口） |
 
 ## 核心机制
 
@@ -85,6 +89,38 @@ flowchart LR
     AUG --> ACT
     ACT --> ENV["Environment (r_{t+1}, c_{t+1}) -> Replay Buffer"]
 ```
+
+## 源码运行时序图
+
+基于官方仓 [`PKU-Alignment/SafeDreamer`](https://github.com/PKU-Alignment/SafeDreamer)（核对提交 `529221f`）入口 `SafeDreamer/train.py`、`agent.py` 与 `behaviors.py` 整理：
+
+```mermaid
+sequenceDiagram
+    participant CLI as SafeDreamer/train.py (main)
+    participant Env as Safety-Gymnasium / MetaDrive Envs
+    participant Agent as agent.py:Agent (WorldModel RSSM + CostHead)
+    participant TaskB as behaviors.py:task_behavior (BSRP-Lag)
+    participant ExplB as behaviors.py:PIDPlanner (OSRP/OSRP-Lag)
+
+    CLI->>CLI: 初始化 PIDLagrangian 与 Replay Buffer
+    CLI->>Agent: instantiated Agent(obs_space, act_space, config, lag)
+    loop embodied.run.train / eval_only 循环
+        Env-->>Agent: 观测 obs 与 PID 拉格朗日乘子信号
+        Agent->>Agent: wm.encoder + wm.rssm.obs_step() 更新潜状态
+        alt mode=eval 且启用 PIDPlanner (OSRP/OSRP-Lag)
+            Agent->>ExplB: policy() 在潜空间 CCEM 采样候选动作并按代价阈值排序
+            ExplB-->>Env: 输出当前最安全高回报动作
+        else 后台策略模式 (BSRP-Lag)
+            Agent->>TaskB: policy() 由增广拉格朗日安全 Actor 一步输出动作
+            TaskB-->>Env: 输出动作并采集 (r, c) 存入 Replay 供后台想象更新
+        end
+    end
+```
+
+## 工程实践
+
+- **按任务动态性切 `expl_behavior`**：障碍高频动态移动（如 Button1）在配置中开启 `PIDPlanner`（OSRP/OSRP-Lag）；需长时程接触操作或实时推理（如 Push1 / MetaDrive 驾驶）切换至后台 `BSRP-Lag` 模式直出 Actor；
+- **视觉任务阈值与代价权重**：视觉输入下 `cost_threshold` 建议设 `b=2.0` 避免轻微正估值噪声卡死 CCEM，同时可上调不安全交互样本 `cost_weight`（10–50）加速避险策略收敛。
 
 ## 评测与指标
 
@@ -133,7 +169,8 @@ flowchart LR
 
 ## 参考来源
 
-- [`sources/papers/sun_awesome_wm_noarxiv_482_safedreamer-safe-reinforcement-learning.md`](../../sources/papers/sun_awesome_wm_noarxiv_482_safedreamer-safe-reinforcement-learning.md) — 本条目策展摘录
+- [`sources/papers/sun_awesome_wm_noarxiv_482_safedreamer-safe-reinforcement-learning.md`](../../sources/papers/sun_awesome_wm_noarxiv_482_safedreamer-safe-reinforcement-learning.md) — 原文全文与清单摘录归档
+- [`sources/repos/safedreamer.md`](../../sources/repos/safedreamer.md) — 官方开源仓库核对归档（提交 `529221f`）
 - [`sources/papers/sun_awesome_wm_catalog.md`](../../sources/papers/sun_awesome_wm_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-models.md`](../../sources/repos/awesome-world-models.md)
 - 论文：<https://openreview.net/forum?id=tsE5HLYtYg>

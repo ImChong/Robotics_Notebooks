@@ -88,7 +88,7 @@ sources:
 | EngineAI Native SDK | SDK/驱动 | [EngineAI Native SDK](../entities/engineai-native-sdk.md) |
 | EngineAI GMR | 动作重定向 | [EngineAI GMR](../entities/cn-os-engineai-gmr.md) |
 | engineai_amp | 运动RL/技能训练 | [engineai_amp](../entities/cn-os-engineai-amp.md) |
-| engineai_humanoid | 部署运行时 | [engineai_humanoid](../entities/paper-loco-manip-161-069-humanoid.md) |
+| engineai_humanoid | 部署运行时 | [engineai_humanoid](../entities/cn-os-engineai-ros2-workspace.md) |
 | engineai_ros2_workspace | SDK/驱动 | [engineai_ros2_workspace](../entities/cn-os-engineai-ros2-workspace.md) |
 | engineai_robotics_description | 本体模型资产 | [engineai_robotics_description](../entities/cn-os-engineai-robotics-description.md) |
 
@@ -138,7 +138,7 @@ sources:
 | TienKung-Lab | 运动RL/技能训练 | [TienKung-Lab](../entities/tienkung-humanoid-open-source.md) |
 | xMimic | 全身动作跟踪/技能训练 | [xMimic](../entities/cn-os-xmimic.md) |
 | Deploy_Tienkung | 仿真环境 | [Deploy_Tienkung](../entities/cn-os-deploy-tienkung.md) |
-| x-humanoid-training-toolchain | 运动RL/技能训练 | [x-humanoid-training-toolchain](../entities/paper-loco-manip-161-069-humanoid.md) |
+| x-humanoid-training-toolchain | 运动RL/技能训练 | [x-humanoid-training-toolchain](../entities/x-humanoid.md) |
 | HEX | VLA/操作模型 | [HEX](../entities/paper-loco-manip-161-038-hex.md) |
 | XR-1 | VLA/操作模型 | [XR-1](../entities/cn-os-xr-1.md) |
 | Pelican-VLA 0.5 | VLA/操作模型 | [Pelican-VLA 0.5](../entities/cn-os-pelican-vla-0-5.md) |
@@ -147,10 +147,10 @@ sources:
 | xSIM_MUJOCO | 仿真环境 | [xSIM_MUJOCO](../entities/mujoco.md) |
 | RoboMIND-Sim | 仿真环境 | [RoboMIND-Sim](../entities/cn-os-robomind-sim.md) |
 | RoboMIND-dataset-utils | 数据集/Benchmark | [RoboMIND-dataset-utils](../entities/cn-os-robomind-dataset-utils.md) |
-| x-humanoid-vla-simulation-benchmark | VLA/操作模型 | [x-humanoid-vla-simulation-benchmark](../entities/paper-loco-manip-161-069-humanoid.md) |
+| x-humanoid-vla-simulation-benchmark | VLA/操作模型 | [x-humanoid-vla-simulation-benchmark](../entities/x-humanoid.md) |
 | embodied-skill-kit | 具身Agent/规划 | [embodied-skill-kit](../entities/cn-os-embodied-skill-kit.md) |
 | Robo-ValueRL | 评测 | [Robo-ValueRL](../entities/cn-os-robo-valuerl.md) |
-| xhumanoid_sdk | SDK/驱动 | [xhumanoid_sdk](../entities/paper-loco-manip-161-069-humanoid.md) |
+| xhumanoid_sdk | SDK/驱动 | [xhumanoid_sdk](../entities/x-humanoid.md) |
 | Humanoid-Occupancy | 工程与工具 | [Humanoid-Occupancy](../entities/paper-notebook-humanoid-occupancy-enabling-a-generalized-multim.md) |
 
 #### 宇树科技（16）
@@ -200,7 +200,7 @@ sources:
 | video-prediction-policy | VLA/操作模型 | [video-prediction-policy](../entities/paper-shenlan-wm-02-vpp.md) |
 | teleop_client | 遥操作与数据采集 | [teleop_client](../entities/cn-os-teleop-client.md) |
 | xbot_sdk_api | SDK/驱动 | [xbot_sdk_api](../entities/cn-os-xbot-sdk-api.md) |
-| humanoid-lab | 运动RL/技能训练 | [humanoid-lab](../entities/paper-loco-manip-161-069-humanoid.md) |
+| humanoid-lab | 运动RL/技能训练 | [humanoid-lab](../entities/robotera.md) |
 | robotera_vla | VLA/操作模型 | [robotera_vla](../entities/cn-os-robotera-vla.md) |
 
 #### 星尘智能（3）
@@ -278,7 +278,7 @@ sources:
 
 | 项目 | 类别 | 站内详情页 |
 | --- | --- | --- |
-| zj_humanoid_sdk_ros | SDK/驱动 | [zj_humanoid_sdk_ros](../entities/paper-loco-manip-161-069-humanoid.md) |
+| zj_humanoid_sdk_ros | SDK/驱动 | [zj_humanoid_sdk_ros](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md) |
 
 #### 萝卜派对（RoboParty）（10）
 
@@ -321,10 +321,10 @@ sources:
 | TRON1 RL Isaac Gym | 运动RL/技能训练 | [TRON1 RL Isaac Gym](../entities/isaac-gym.md) |
 | TRON1 RL Deploy ROS2 | 仿真环境 | [TRON1 RL Deploy ROS2](../entities/cn-os-tron1-rl-deploy-ros2.md) |
 | FluxVLA Engine | VLA/操作模型 | [FluxVLA Engine](../entities/fluxvla-engine.md) |
-| humanoid-description | 本体模型资产 | [humanoid-description](../entities/paper-loco-manip-161-069-humanoid.md) |
-| humanoid-mujoco-sim | 仿真环境 | [humanoid-mujoco-sim](../entities/paper-loco-manip-161-069-humanoid.md) |
-| humanoid-rl-deploy-python | 部署运行时 | [humanoid-rl-deploy-python](../entities/paper-loco-manip-161-069-humanoid.md) |
-| humanoid-rl-isaaclab | 运动RL/技能训练 | [humanoid-rl-isaaclab](../entities/paper-loco-manip-161-069-humanoid.md) |
+| humanoid-description | 本体模型资产 | [humanoid-description](../entities/limx-cosa.md) |
+| humanoid-mujoco-sim | 仿真环境 | [humanoid-mujoco-sim](../entities/limx-cosa.md) |
+| humanoid-rl-deploy-python | 部署运行时 | [humanoid-rl-deploy-python](../entities/limx-cosa.md) |
+| humanoid-rl-isaaclab | 运动RL/技能训练 | [humanoid-rl-isaaclab](../entities/limx-cosa.md) |
 | limxsdk-lowlevel | SDK/驱动 | [limxsdk-lowlevel](../entities/cn-os-limxsdk-lowlevel.md) |
 | tron1-agent | 具身Agent/规划 | [tron1-agent](../entities/cn-os-tron1-agent.md) |
 | tron1-mujoco-sim | 仿真环境 | [tron1-mujoco-sim](../entities/mujoco.md) |
@@ -343,7 +343,7 @@ sources:
 | Ti5HandROS2SDK | SDK/驱动 | [Ti5HandROS2SDK](../entities/cn-os-ros2-sdk.md) |
 | mechanical_arm_5_0_SDK | SDK/驱动 | [mechanical_arm_5_0_SDK](../entities/cn-os-mechanical-arm-5-0-sdk.md) |
 | mechanical_arm_5_0_python | SDK/驱动 | [mechanical_arm_5_0_python](../entities/cn-os-mechanical-arm-5-0-python.md) |
-| HumanoidDualArmSolver | 工程与工具 | [HumanoidDualArmSolver](../entities/paper-loco-manip-161-069-humanoid.md) |
+| HumanoidDualArmSolver | 工程与工具 | [HumanoidDualArmSolver](../entities/cn-os-ros2ti5dualarmmanipulation.md) |
 | LeftArmMotionSolver | 工程与工具 | [LeftArmMotionSolver](../entities/cn-os-leftarmmotionsolver.md) |
 | RightArmMotionSolver | 工程与工具 | [RightArmMotionSolver](../entities/cn-os-rightarmmotionsolver.md) |
 | ROS2Ti5DualArmManipulation | SDK/驱动 | [ROS2Ti5DualArmManipulation](../entities/cn-os-ros2ti5dualarmmanipulation.md) |

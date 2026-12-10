@@ -131,6 +131,7 @@ flowchart LR
 
 - [FBI](../wiki/entities/paper-sa-2508-14441-fbi-learning-dexterous-in-hand-manipulation-with.md) — 用点云场景流估计密集接触，和实测触觉输入做对照。
 - [VLA-Touch](../wiki/entities/paper-sa-2507-17294-vla-touch-enhancing-vision-language-action-model.md) — 分别用触觉描述修正高层计划、用插值控制修正低层动作。
+- [Reactive Diffusion Policy (RDP)](../wiki/entities/paper-sa-2503-02881-reactive-diffusion-policy-slow-fast-visual-tacti.md) — 慢频潜空间视觉扩散策略 + 快频触觉/力矩反馈闭合控制（`xiaoxiaoxh/reactive_diffusion_policy` 已开源完整采集、训练与真机推理链）。
 - [ImplicitRDP：视觉和力的异步扩散策略](../wiki/entities/paper-implicitrdp-visual-force-diffusion-policy.md) — 对照显式慢快架构，核对 chunk 内使用新力反馈的条件。
 - [Toccata](../wiki/entities/paper-toccata.md) — 用可微接触世界模型训练灵巧手跟踪；对比 PPO 时分别报告成功率和预算。
 - [CaTS](../wiki/entities/paper-cats-tactile-supervisor.md) — 对照示范提供的阶段计划、共享的触觉模式和运行时监督规则，逐层定位接触失败。

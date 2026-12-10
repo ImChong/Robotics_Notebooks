@@ -7,12 +7,18 @@ tags:
 - vlm
 - data-generation
 status: complete
-updated: '2026-11-26'
+updated: '2026-12-10'
 project_id: agentic-2410-00371
 arxiv: '2410.00371'
+code: https://github.com/NVlabs/AHA
 project_page: https://aha-vlm.github.io/
+original:
+  - ../../sources/papers/agentic-2410-00371-aha_arxiv_2410_00371.md
+  - ../../sources/repos/nvlabs-aha.md
 sources:
 - ../../sources/repos/awesome-agentic-robots-survey-index.md
+- ../../sources/papers/agentic-2410-00371-aha_arxiv_2410_00371.md
+- ../../sources/repos/nvlabs-aha.md
 related:
 - paper-towards-agentic-robots-survey.md
 - ../overview/awesome-agentic-robots-node-index.md
@@ -59,7 +65,7 @@ summary: AHA（arXiv:2410.00371，NVIDIA×UW×MIT 等）通过仿真程序化扰
 2. **用程序化仿真扰动低成本规模化造失败数据：** 真实世界安全、密集地采集各类错误轨迹成本极高；FailGen 直接包裹 RLBench/ManiSkill 的关键帧演示，通过 YAML 配置系统性注入 7 类标准失败模式，并验证了在纯仿真失败数据上微调的模型能够零样本迁移至全新仿真器（ManiSkill-Fail）与真机 UR5 数据集（RoboFail）。
 3. **验证对下游代理系统的实质增益：** 不止于离线基准打分，论文将 AHA-13B 直接嵌入 Eureka（RL 奖励反思）、PRoC3S（TAMP 规划反馈）与 Manipulate-Anything（零样本子任务验证），在真实控制闭环中稳定超越 GPT-4o / GPT-4V。
 
-## 核心方法
+## 核心原理与方法
 
 AHA 的核心由**七类失败分类体系**、**FailGen 程序化数据管线**与**时空矩阵化指令微调**三部分组成：
 
@@ -85,6 +91,29 @@ flowchart TD
     MODEL --> OUT["输出: Yes/No 判定 + 自由文本失败归因"]
     OUT --> DOWN["下游闭环反馈 (Eureka 奖励反思 / PRoC3S 重规划 / 子任务验证)"]
 ```
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor Gen as ex_data_generator_eval.sh
+  participant FG as ex_custom_data_generator.py (RLBench FailGen)
+  participant JSON as make_json.py / process_data.py
+  participant FT as RoboPoint finetune_vicuna.sh
+  participant Eval as eval_metrics (LLM_fuzzy / ROGUE / Yes_No)
+  Gen->>FG: 按任务列表在 CoppeliaSim 中注入失败扰动生成轨迹
+  FG->>JSON: 导出多视角时空图像矩阵与失败问答对 JSON
+  JSON->>FT: 联合通用 VQA 数据指令微调 AHA-13B
+  FT->>Eval: 在 AHA Test / REFLECT 上输出推理 JSON 并计算三项指标
+```
+
+> 核对依据（2026-12-10）：[`NVlabs/AHA@0d39c059`](https://github.com/NVlabs/AHA/tree/0d39c0591566ddaf997be5822f3dead8e08501aa) · [`README.md`](https://github.com/NVlabs/AHA/blob/0d39c0591566ddaf997be5822f3dead8e08501aa/README.md)、[`aha/Data_Generation/rlbench-failgen/examples/ex_data_generator_eval.sh`](https://github.com/NVlabs/AHA/blob/0d39c0591566ddaf997be5822f3dead8e08501aa/aha/Data_Generation/rlbench-failgen/examples/ex_data_generator_eval.sh)、[`aha/evaluation/eval_metrics/LLM_fuzzy.py`](https://github.com/NVlabs/AHA/blob/0d39c0591566ddaf997be5822f3dead8e08501aa/aha/evaluation/eval_metrics/LLM_fuzzy.py)。
+
+## 工程实践
+
+- 数据生成依赖 CoppeliaSim v4.1 + PyRep（`xvfb-run` 无头运行），ManiSkill FailGen 另见独立子仓 `wpumacay/maniskill-failgen`。
+- 微调复用 RoboPoint（13B）全量指令微调配置（global batch 128、lr 2e-5、1 epoch），评测时按需分别运行 `LLM_fuzzy.py`、`check_answer_ROGUE.py` 与 `check_answer_Yes_No.py`。
 
 ## 实验与评测
 
@@ -146,6 +175,12 @@ AHA 证明了利用仿真器程序化注入操作失败模式（FailGen）并联
 
 ## 参考来源
 
+- [原文归档](../../sources/papers/agentic-2410-00371-aha_arxiv_2410_00371.md)
+- [官方源码归档](../../sources/repos/nvlabs-aha.md)
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2410.00371v1 原文](https://arxiv.org/abs/2410.00371)
 - [AHA 项目页](https://aha-vlm.github.io/)
+
+## 推荐继续阅读
+
+- [NVlabs/AHA 官方仓库](https://github.com/NVlabs/AHA)

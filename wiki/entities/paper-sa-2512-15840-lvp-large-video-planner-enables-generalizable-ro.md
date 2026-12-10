@@ -5,6 +5,7 @@ status: complete
 updated: 2026-11-12
 arxiv: "2512.15840"
 project_id: lvp-large-video-planner
+code: https://github.com/buoyancy99/large-video-planner
 venue: "arXiv 2025"
 summary: "LVP（arXiv:2512.15840）：在 Wan 2.1 14B 上用 Diffusion Forcing 与 History Guidance 继续预训练的视频规划模型，生成零样本人手视频计划，再经手部重建与重定向开环驱动机器人；论文自述 100 条第三方任务上 Level 3 成功率 59.3%。"
 related:
@@ -26,6 +27,7 @@ original:
   - ../../sources/papers/lvp-large-video-planner_arxiv_2512_15840.md
 sources:
   - ../../sources/papers/lvp-large-video-planner_arxiv_2512_15840.md
+  - ../../sources/repos/large-video-planner.md
   - ../../sources/papers/sun_awesome_wm_2512_15840_lvp-large-video-planner-enables-generali.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
@@ -106,7 +108,29 @@ flowchart TD
 - 机器人侧：Franka Panda + 平行夹爪控制频率 15 Hz，Unitree G1 + Inspire 灵巧手 5 Hz（附录 F）。
 - 动作提取依赖三个第三方模型（HaMeR、MegaSaM、Dex-Retargeting），任一出错都可能导致任务失败（§5）。
 - 评测协议：第三方众包 200 条、筛到 100 条；每方法每提示生成 4 段，四级打分（正确接触、正确终态、任务完成、完美完成），报告平均与 Best@4（§4.1–4.2）。
-- 开源：论文声称开源模型、数据与训练代码，但正文只给项目页 <https://www.boyuan.space/large-video-planner/>，未给仓库地址，本页不填 `code:`。
+- 开源：项目页已正式链接训练与视频推理仓库 [buoyancy99/large-video-planner](https://github.com/buoyancy99/large-video-planner)（核对提交 `2f2cce7`）及 Hugging Face 演示空间。
+
+## 源码运行时序图
+
+基于官方仓 [`buoyancy99/large-video-planner`](https://github.com/buoyancy99/large-video-planner)（核对提交 `2f2cce7`）入口 `main.py`、`experiments/exp_video.py` 与 `algorithms/wan/{wan_t2v.py,wan_i2v.py}` 整理（注：下游 HaMeR/MegaSaM/Dex-Retargeting 重定向需额外组合相应第三方库）：
+
+```mermaid
+sequenceDiagram
+    participant CLI as main.py (run_local / Hydra)
+    participant Exp as VideoPredictionExperiment (exp_video.py)
+    participant Model as WanImageToVideo (wan_i2v.py)
+    participant VAE as 3D VAE + UMT5/CLIP
+
+    CLI->>Exp: build_experiment() 加载 Wan 2.1 I2V 14B 配置与 LVP-1M 数据混合物
+    Exp->>Model: configure_model() 构建 Diffusion Forcing Transformer
+    alt 训练阶段 (training_step)
+        Model->>VAE: encode_video() / encode_text() / clip_features()
+        Model->>Model: add_training_noise() 为历史帧与未来帧独立加噪计算 flow matching 损失
+    else 采样视频计划 (validation_step / test_step)
+        Model->>Model: sample_seq() 以 History Guidance + text CFG 迭代去噪生成 24 帧潜视频
+        Model->>VAE: decode_video() 输出人手操作视频 (供 HaMeR+MegaSaM+IK 离线提取动作)
+    end
+```
 
 ### 关键结果（论文数字）
 
@@ -168,6 +192,7 @@ LVP 展示了生成视频计划经重建和重定向驱动机器人，但分钟�
 ## 参考来源
 
 - [`sources/papers/lvp-large-video-planner_arxiv_2512_15840.md`](../../sources/papers/lvp-large-video-planner_arxiv_2512_15840.md) — 全文通读归档
+- [`sources/repos/large-video-planner.md`](../../sources/repos/large-video-planner.md) — 官方代码仓核对归档（提交 `2f2cce7`）
 - [`sources/papers/sun_awesome_wm_2512_15840_lvp-large-video-planner-enables-generali.md`](../../sources/papers/sun_awesome_wm_2512_15840_lvp-large-video-planner-enables-generali.md) — 清单策展摘录
 - [`sources/papers/sun_awesome_wm_catalog.md`](../../sources/papers/sun_awesome_wm_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-models.md`](../../sources/repos/awesome-world-models.md)

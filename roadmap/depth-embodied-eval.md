@@ -196,6 +196,7 @@ flowchart LR
 - [LADDER](../wiki/entities/paper-ladder-long-horizon-benchmark.md) — 同场景内子目标 1–10 级长程压力测试；分开记录完整成功与部分进度，并区分按回合聚合的论文总分和三套件等权榜单。与按四难度级校准的 ManiLadder 不同。
 - [ManiLadder](../wiki/entities/paper-maniladder-manipulation-benchmark.md) — Stage 3 将 112 项操作任务按四难度级及任务族校准，用 AL@50 暴露平均成功率无法体现的能力短板（[官方代码](https://github.com/HeegerGao/ManiLadder-Benchmark) MIT 开源，依赖 `genesis-maniladder` CUDA 分支，与 HF 数据/模型均已公开，复测须对齐 50 回合与峰值口径）
 - [RoboWild（XLANG Lab）](../wiki/entities/paper-robowild.md) — Stage 3 的 VLM-工具调用长程操作压力测试：38 个复杂仿真场景、341 个任务–本体组合，区分 ReAct 加权成功率与抓取/接触恢复和安全副作用；官方论文 PDF 尚待读，非真机成绩。
+- [Spotter](../wiki/entities/paper-spotter.md) — 从执行轨迹中自动发现物理关键阶段与评测验证信号（`zqc3117/Spotter` 已开源训练与评测脚本）。
 - [Harness VLA](../wiki/entities/paper-harness-vla.md) · [StarVLA-α](../wiki/entities/paper-starvla-alpha.md) — 分别核对记忆条件、任务覆盖与聚合权重，以及单基准/联合训练、成功率/进度分的区别。
 - [PRM-as-a-Judge](../wiki/entities/paper-prm-as-a-judge.md) — 把 rollout 视频打成进度曲线做过程评测（OPD / FNS / DRR / SQS），在 RoboDojo 上**打乱了 SR 排名**
 - [NimCritic：动作感知长程进度建模](../wiki/entities/paper-nimcritic.md) — 对操作中的有效推进/失败尝试/破坏回撤显式记账；结合 VLM 物体分段和视频-进度联合 critic 产生曲线与完成判断，适合 Stage 3 的过程评分与 rollout 筛选

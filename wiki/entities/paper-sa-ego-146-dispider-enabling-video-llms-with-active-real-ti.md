@@ -2,8 +2,12 @@
 type: entity
 tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "CVPR 2025"
+arxiv: "2501.03218"
+code: https://github.com/Mark12Ding/Dispider
+original:
+  - ../../sources/papers/sun_awesome_ego_noarxiv_146_dispider-enabling-video-llms-with-active.md
 summary: "CVPR 2025（arXiv:2501.03218）提出 Dispider，将流式视频大模型的感知、决策与反应三大能力解耦并异步执行：利用 SigLip 场景边界非均匀切分与 Qwen2-1.5B 实现非阻塞实时决策（<TODO>/<ANS> 交错序列），再由 Qwen2-7B 异步召回多跳历史片段生成精准回答（含 <SILENT> 二次过滤），在 StreamingBench PO 主动输出上达 25.34，大幅超越 VideoLLM-online（3.92）。"
 related:
   - ../entities/awesome-egocentric-vision.md
@@ -14,6 +18,7 @@ related:
   - ../tasks/teleoperation.md
 sources:
   - ../../sources/papers/sun_awesome_ego_noarxiv_146_dispider-enabling-video-llms-with-active.md
+  - ../../sources/repos/mark12ding-dispider.md
   - ../../sources/papers/sun_awesome_ego_catalog.md
   - ../../sources/repos/awesome-egocentric-vision.md
 ---
@@ -84,6 +89,35 @@ flowchart LR
     H -- "有效文本" --> J["输出实时主动回复 (更新 ANS 位置)"]
 ```
 
+## 源码运行时序图
+
+基于官方仓 [`Mark12Ding/Dispider`](https://github.com/Mark12Ding/Dispider)（核对提交 `803f6b4`）入口 `stream_inference.py` 与 `dispider/streaming/{session.py,dispider_adapter.py}` 整理：
+
+```mermaid
+sequenceDiagram
+    participant CLI as stream_inference.py (run)
+    participant Sess as StreamingSession & DispiderAdapter
+    participant Perc as perception.py (SigLip + CLIP + Qwen2-1.5B)
+    participant Dec as decision.py (Decision Cache)
+    participant React as reaction.py (Qwen2-7B 异步线程)
+
+    CLI->>Sess: new_session(window_seconds, frames_per_window)
+    loop 连续按帧窗流入视频chunk
+        CLI->>Sess: streamer() 推入帧窗
+        Sess->>Perc: 提取场景切分片段特征 F_i 与指示器 F_hat_i
+        Sess->>Dec: 拼接 M + Q + ANS + F_i + TODO (启用 decision_kv_cache) 判定 wait/respond
+        opt 触发 respond
+            Sess->>React: 异步检索历史片段并解码主动文本回复 (或输出 SILENT 抑制误触发)
+            React-->>CLI: 输出 StreamingEvent(timestamp_s, answer) 并更新 ANS 锚点
+        end
+    end
+```
+
+## 工程实践
+
+- **Decision KV Cache 加速与严格静默过滤**：推理时启用 `enable_decision_kv_cache`（对应 `dispider/streaming/decision_cache.py`）复用历史决策前缀缓存，并保留反应端 `<SILENT>` 过滤以抑制轻决策头误报；
+- **双卡/显存分配**：Qwen2-1.5B 决策线程与 Qwen2-7B 反应线程常驻加载时需分卡或预留足够显存避免异步解码抢占感知延迟。
+
 ## 评测与指标
 
 以下指标均来自原文表格：
@@ -152,7 +186,8 @@ flowchart LR
 
 ## 参考来源
 
-- [`sources/papers/sun_awesome_ego_noarxiv_146_dispider-enabling-video-llms-with-active.md`](../../sources/papers/sun_awesome_ego_noarxiv_146_dispider-enabling-video-llms-with-active.md) — 本条目策展摘录
+- [`sources/papers/sun_awesome_ego_noarxiv_146_dispider-enabling-video-llms-with-active.md`](../../sources/papers/sun_awesome_ego_noarxiv_146_dispider-enabling-video-llms-with-active.md) — 原文全文与清单摘录归档
+- [`sources/repos/mark12ding-dispider.md`](../../sources/repos/mark12ding-dispider.md) — 官方开源仓库核对归档（提交 `803f6b4`）
 - [`sources/papers/sun_awesome_ego_catalog.md`](../../sources/papers/sun_awesome_ego_catalog.md) — 列表总表
 - [`sources/repos/awesome-egocentric-vision.md`](../../sources/repos/awesome-egocentric-vision.md)
 - 论文：<https://dispider.github.io/>

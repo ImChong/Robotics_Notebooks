@@ -147,7 +147,7 @@ flowchart LR
 ## 与其他工作对比
 
 - **对比 GPT-3.5 / PaLM / Chinchilla**：在所有报告的学术与多语言 MMLU 基准上均显著领先，并将 Bar Exam 从后 10% 推升至前 10%；仅在 DROP 上低于任务专用微调模型 QDGAT（80.9 vs 88.4）。
-- **对比同组视觉–语言编码器（如 [CLIP](paper-rcl-ref-6f620ba80d9567d982a6-learning-transferable-visual-models-from-natural.md)）**：CLIP 提供双塔对比特征嵌入用于开放词表匹配，而 GPT-4 将视觉直接统一进生成式多模态序列解码框架，支持图文混排推理与复杂上下文指令遵循。
+- **对比同组视觉–语言编码器（如 [CLIP](paper-clip.md)）**：CLIP 提供双塔对比特征嵌入用于开放词表匹配，而 GPT-4 将视觉直接统一进生成式多模态序列解码框架，支持图文混排推理与复杂上下文指令遵循。
 - **站内对照**：可结合 [AwesomeSim2Real 技术地图](../overview/lc-awesome-sim2real-technology-map.md) 与 [Sim2Real 概念页](../concepts/sim2real.md) 评估多模态大模型在仿真到真机迁移中的上层语义接口价值与校准风险。
 
 ## 结论
@@ -171,7 +171,7 @@ flowchart LR
 
 - 列表实体：[AwesomeSim2Real](../entities/awesome-sim2real.md)
 - 技术地图：[AwesomeSim2Real 技术地图](../overview/lc-awesome-sim2real-technology-map.md)
-- 相关基础模型：[Learning Transferable Visual Models From Natural Language Supervision（CLIP）](paper-rcl-ref-6f620ba80d9567d982a6-learning-transferable-visual-models-from-natural.md)
+- 相关基础模型：[Learning Transferable Visual Models From Natural Language Supervision（CLIP）](paper-clip.md)
 - 方法/任务：[sim2real.md](../concepts/sim2real.md)、[reinforcement-learning.md](../methods/reinforcement-learning.md)、[locomotion.md](../tasks/locomotion.md)、[manipulation.md](../tasks/manipulation.md)
 
 ## 参考来源

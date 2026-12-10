@@ -17,7 +17,7 @@ related:
   - ../concepts/latent-imagination.md
   - ./paper-online-mbrl-robot-control.md
   - ./paper-sa-2501-10100-robotic-world-model-a-neural-network-simulator-f.md
-  - ./paper-rcl-ref-024007cef3657e49b45b-uncertainty-aware-robotic-world-model-makes-offl.md
+  - ./paper-sa-2504-16680-rwm-o-offline-robotic-world-model-learning-robot.md
 sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_wam_motion_control_five_paths.md
   - ../../sources/repos/leggedrobotics_robotic_world_model.md
@@ -179,7 +179,7 @@ sequenceDiagram
 - [Unitree G1](./unitree-g1.md) — v2.0 新增与 RWM/RWM-U 论文共同验证的人形平台
 - [Latent Imagination（潜空间想象）](../concepts/latent-imagination.md) — 其他「在模型中 rollout」范式对照
 - [Online MBRL via Online Optimization](./paper-online-mbrl-robot-control.md) — 同属 ETH RSL 脉络的「真机轨迹一阶更新」对照（液压/软臂；不靠想象 PPO）
-- [Robotic World Model 论文索引](./paper-sa-2501-10100-robotic-world-model-a-neural-network-simulator-f.md) · [RWM-U 论文详情](./paper-rcl-ref-024007cef3657e49b45b-uncertainty-aware-robotic-world-model-makes-offl.md)
+- [Robotic World Model 论文索引](./paper-sa-2501-10100-robotic-world-model-a-neural-network-simulator-f.md) · [RWM-U / RWM-O 论文详情](./paper-sa-2504-16680-rwm-o-offline-robotic-world-model-learning-robot.md)
 
 ## 参考来源
 

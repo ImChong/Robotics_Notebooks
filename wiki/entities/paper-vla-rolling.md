@@ -8,11 +8,13 @@ tags:
   - action-chunking
   - zju
 status: complete
-updated: 2026-10-22
+updated: 2026-12-10
 project_id: vla-rolling
 arxiv: "2610.25043"
 project: https://chenbao123ww.github.io/VLA-Rolling/
 code: https://github.com/ZJU-OmniAI/VLA-Rolling
+original:
+  - ../../sources/papers/vla_rolling_arxiv_2610_25043.md
 related:
   - ../methods/vla.md
   - ../methods/action-chunking.md
@@ -78,6 +80,29 @@ flowchart TD
 - **逐动作置信度估计。**
 - **置信度引导的重加噪与去噪：** 对低置信部分重新去噪，高置信部分保留。
 
+## 源码运行时序图
+
+基于官方仓 [`ZJU-OmniAI/VLA-Rolling`](https://github.com/ZJU-OmniAI/VLA-Rolling)（核对提交 `8fdc5d7`）入口 `scripts/finetune/train_ace.py`、`scripts/inference/{libero_ace_rollout.py,pi05_instrumented_eval.py}`、`model/ace_model.py` 与 `utils/adaptive_inference.py` 整理：
+
+```mermaid
+sequenceDiagram
+    participant Train as scripts/finetune/train_ace.py
+    participant Eval as libero_ace_rollout.py / pi05_instrumented_eval.py
+    participant ACE as ACEModel (model/ace_model.py)
+    participant Util as utils/adaptive_inference.py
+    participant Base as 冻结 VLA 适配器 (model/pi05/adapter.py 等)
+
+    Train->>ACE: 基于离线示范尾部误差分位数归一化目标训练置信度头
+    Eval->>Base: patch_ace_policy() 挂载上一轮尾部 _ace_prev_action_chunk 与视觉缓存
+    loop 滚动闭环推理
+        Eval->>Base: compute_prefix() 提取当前观测与本体状态特征
+        Eval->>ACE: 传入当前/历史视觉与 delta 状态预测逐位置置信度 c
+        Eval->>Util: build_confidence_guided_init() 加权混合尾部与噪声 + confidence_to_denoise_steps()
+        Eval->>Base: denoise_with_prefix() 仅用自适应步数 N_adapt (<=10) 局部重去噪
+        Base-->>Eval: 返回可执行前缀并缓存新尾部 _ace_prev_action_chunk
+    end
+```
+
 ## 实验与评测
 
 - 模型与基准：π0.5、SmolVLA、X-VLA、MolmoAct2；四个基准，共 16 个组合。
@@ -99,14 +124,14 @@ flowchart TD
 
 ## 工程实践
 
-- 代码与模型链接见项目页（代码 `ZJU-OmniAI/VLA-Rolling`，模型 `Chenbao77/VLA-Rolling`）；仓库内容与许可未核实。
-- 复现前需要：所用 VLA（π0.5、SmolVLA 等）的权重与各基准的评测设置。
+- 代码与模型已开源核实：代码 [`ZJU-OmniAI/VLA-Rolling`](https://github.com/ZJU-OmniAI/VLA-Rolling)（提交 `8fdc5d7`），预训练 ACE 权重托管于 `Chenbao77/VLA-Rolling`；仓内内置 $\pi_{0.5}$、SmolVLA、X-VLA 与 MolmoAct2 四套轻量适配器，安装后可用 `scripts/inference/libero_ace_rollout.py` 或 `scripts/finetune/train_ace.py` 启动。
+- 复现前需按目标平台准备对应基础 VLA 检查点与环境依赖（如 LIBERO / RoboTwin2.0 扩展补丁 `scripts/install_robotwin_extensions.sh`）。
 
 ## 局限与风险
 
-- 仓库内容与许可未在本次核实。
-- 摘要只报告了一组真机结果，真机延迟与成功率的提升幅度较小（70% → 75%）。
-- 推测：置信度估计的误差会决定哪些尾部被复用，错误复用可能在动作切换处造成不连续。
+- 已通读 `arXiv:2610.25043` 全文与官方仓 `ZJU-OmniAI/VLA-Rolling@8fdc5d7` 源码，实际推理吞吐提升依赖宿主策略在未执行尾部上维持较低状态漂移；
+- 论文仅在 AgileX PiPER 真机验证了一组 $\pi_{0.5}$ 结果（70% → 75%），跨高速高频任务的外推边界仍待补测；
+- 置信度高估会导致陈旧尾部过度继承并在动作 chunk 切换边界造成不连续。
 
 ## 关联页面
 
@@ -117,7 +142,7 @@ flowchart TD
 
 - [VLA-Rolling 论文来源归档](../../sources/papers/vla_rolling_arxiv_2610_25043.md)
 - [VLA-Rolling 代码与模型](../../sources/repos/vla_rolling.md)
-- [arXiv PDF](https://arxiv.org/pdf/2610.25043)：已通读方法部分（实验与附录以略读为准）：§3 方法（§3.1-3.3）；§2 可行性分析与 §4 实验略读
+- [arXiv PDF](https://arxiv.org/pdf/2610.25043)：已通读全文并核对 [`ZJU-OmniAI/VLA-Rolling@8fdc5d7`](https://github.com/ZJU-OmniAI/VLA-Rolling) 源码实现
 
 ## 推荐继续阅读
 

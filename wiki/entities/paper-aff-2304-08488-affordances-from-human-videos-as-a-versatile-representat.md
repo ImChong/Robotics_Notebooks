@@ -2,11 +2,16 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-10
 project_id: aff-affordances-from-human-videos-as-a-versatile-representat
 arxiv: "2304.08488"
 venue: "CVPR 2023"
-summary: "CVPR 2023 的 affordance 论文，清单分组：Action（Architecture: Hierarchical model；Affordance Usage: explicit；Action Subcategory: Hierarchical affordance-to-action）。"
+code: https://github.com/shikharbahl/vrb
+project: https://robo-affordances.github.io/
+original:
+  - ../../sources/papers/aff-2304-08488-vrb_arxiv_2304_08488.md
+  - ../../sources/repos/shikharbahl-vrb.md
+summary: "VRB（CVPR 2023）：从第一视角人类视频中提取接触点 c 与后接触轨迹 τ，并映射回无人入镜的首帧消除人-机域差，支撑无奖励探索、离线采数、目标条件学习与动作空间搜索四类机器人范式。"
 related:
   - ../entities/paper-affordance-learning-embodied-ai-survey.md
   - ../overview/affordance-awesome-technology-map.md
@@ -16,6 +21,8 @@ sources:
   - ../../sources/papers/affordance_awesome_affordances-from-human-videos-as-a-versatile-representat.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+  - ../../sources/papers/aff-2304-08488-vrb_arxiv_2304_08488.md
+  - ../../sources/repos/shikharbahl-vrb.md
 ---
 
 # VRB
@@ -74,30 +81,60 @@ flowchart TD
 
 ## 核心机制（归纳）
 
-清单只给出标题、出处与分类标签，**没有**方法摘要。方法流程见上方「流程总览」（依据论文方法部分）；需要机制与实验请读 [原文](https://arxiv.org/abs/2304.08488)。
+VRB 将第一视角人类操作视频中首次接触时刻的皮肤分割接触点 $c$ 与后续手腕轨迹 $\tau$（经单应矩阵补偿相机自运动）映射回「无人手遮挡的起始帧」，训练 ResNet + 反卷积空间热图 + Transformer 轨迹预测网络 $f_\theta(I_t) \to (c, \tau)$，并用于离线数据采集、无奖励探索、目标条件策略与 GMM 动作搜索四种下游范式。
 
 ## 评测与指标
 
-- 本页没有搬运原文的 benchmark 与实机指标；评测口径以 [原文](https://arxiv.org/abs/2304.08488) 为准。
-- 综述本身不提供跨论文性能排名（见 [综述实体页](../entities/paper-affordance-learning-embodied-ai-survey.md)），不同设置下的数字不可直接比较。
+- **离线模仿学习数据采集（Table 1）**：在 8 个未见真实场景上用各模型先采数再训练 k-NN 与行为克隆，VRB 采集数据的策略成功率大幅领先仅预测接触点的 HAP、Hotspots 及 HOI / Random 基线。
+- **冻结表征微调对比（Table 2）**：在三个 Franka 仿真环境上仅微调 2K 步（R3M 原论文需 20K 步），VRB 视觉表征在全部任务上超越 R3M，表明其学到了与交互强相关的结构化特征。
+
+## 原文核对
+
+通读 `arXiv:2304.08488v1` 正文 §1–§5、Algorithm 1 与 Table 1–4。[原文归档](../../sources/papers/aff-2304-08488-vrb_arxiv_2304_08488.md)
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor User as demo.py CLI
+  participant Net as VRBModel (TrajAffCVAE + ResNet)
+  participant Inf as inference.py (run_inference)
+  participant Seg as LangSAM 物体检测
+  User->>Net: 加载权重并读入目标图像 (resize 1008x756)
+  User->>Inf: run_inference(net, image_pil)
+  Inf->>Seg: 对预设物体词表预测检测框 bboxes
+  loop 每个物体裁剪框
+    Inf->>Net: net.inference(inp_img) 输出接触热图 pc 与轨迹 ic
+    Inf->>Inf: GaussianMixture 拟合采样接触点并叠加箭矢轨迹
+  end
+  Inf-->>User: 保存叠加可视化结果 kitchen_out.png
+```
+
+> 核对依据（2026-12-10）：[`shikharbahl/vrb@a3aaa272`](https://github.com/shikharbahl/vrb/tree/a3aaa272fddfa6c766d1a0069b486c6cece60f31) · [`demo.py`](https://github.com/shikharbahl/vrb/blob/a3aaa272fddfa6c766d1a0069b486c6cece60f31/demo.py)、[`inference.py`](https://github.com/shikharbahl/vrb/blob/a3aaa272fddfa6c766d1a0069b486c6cece60f31/inference.py)。
+
+## 工程实践
+
+- 公开仓 `shikharbahl/vrb` 覆盖预训练模型推理与可视化（`demo.py`）；实机部署时需将二维图像接触点与轨迹投影到 3D 深度点云并接入末端位姿/力控闭环。
+- 面向不同下游任务可结合 Table 4 的数据量设置迭代收集（如门/抽屉/锅盖等场景按轮次 `Ns` 增量拟合探索分布）。
 
 ## 与其他工作对比
 
 - 本页不做与具体基线的数值对比；同分组横向对照见 [技术地图](../overview/affordance-awesome-technology-map.md)。
-- 若站内另有这篇的深读页，以那一页为准。
+- 与仅输出 2D 接触热图的 Hotspots / HAP 相比，VRB 同时预测后接触手部运动方向 $\tau$ 并通过首帧重投影消除了人手遮挡带来的视觉域差。
 
 ## 结论
 
-**本页只提供「VRB」在 affordance 综述清单中的坐标与原文入口，不能替代原文。**
+**VRB 证明了「将人类视频中的接触点与后接触轨迹重投影回无手首帧」可同时作为高效的机器人交互先验、数据采集引导与迁移表征。**
 
-- 可确证的有标题、出处与分类标签，以及「流程总览」所述方法流程（依据论文方法部分）；实验结果未经本页核实。
-- 开源状态清单未标注，入库时未打开项目页核查，复现前请自行确认。
-- 要深读：从原文入手，再回综述实体页对照 perception → reasoning → action 的位置。
+- **人–机视觉域差可通过时间重投影低成本消解**：把 $t_{\text{contact}}$ 的信息投回无人手入镜帧，直接让训练表征适配机器人初始观测。
+- **接触点 + 后接触方向比静态热图更接近可执行动作**：无须人工写死后接触运动原语即可支持开抽屉、提锅盖等铰接操作。
+- **开源仓以推理入口为主**：公开脚本验证视觉 affordance 预测与叠加渲染，完整真机硬件与探索脚本需按各自平台接口对接。
 
-## 常见误区
+## 局限与风险
 
-1. 不要把分类标签当作论文结论；标签来自清单维护者的归类。
-2. 不要把本页当作方法证明；它只是清单入口。
+1. 人类视频单应矩阵运动补偿假定场景近似静态刚体，相机剧烈旋转或动态背景可能引入轨迹投影漂移。
+2. 公开仓 `inference.py` 的物体词表与参数偏向厨房/日常刚体交互，迁移到精细双臂或柔性物体需重新微调。
 
 ## 关联页面
 

@@ -15,7 +15,7 @@
 
 - **子类 / 象限：** 联合视频动作建模 · Q1 · One Model × 联合预测
 - **Contribution（清单）：** RCL Awesome WAM 清单收录（WAMs）；细节以原文 PDF / 项目页为准。
-- **沉淀到 wiki：** [`wiki/entities/paper-rcl-ref-e1a2abbaffcea1e2e971-unleashing-large-scale-video-generative-pre-trai.md`](../../wiki/entities/paper-rcl-ref-e1a2abbaffcea1e2e971-unleashing-large-scale-video-generative-pre-trai.md)
+- **沉淀到 wiki：** [`wiki/entities/paper-shenlan-wm-09-gr1.md`](../../wiki/entities/paper-shenlan-wm-09-gr1.md)
 
 ---
 
@@ -28,5 +28,5 @@
 
 ## 对 wiki 的映射
 
-- 实体页：[`wiki/entities/paper-rcl-ref-e1a2abbaffcea1e2e971-unleashing-large-scale-video-generative-pre-trai.md`](../../wiki/entities/paper-rcl-ref-e1a2abbaffcea1e2e971-unleashing-large-scale-video-generative-pre-trai.md)
+- 实体页：[`wiki/entities/paper-shenlan-wm-09-gr1.md`](../../wiki/entities/paper-shenlan-wm-09-gr1.md)
 - 列表实体：[`wiki/entities/paper-rcl-wam-robot-learning-control-survey.md`](../../wiki/entities/paper-rcl-wam-robot-learning-control-survey.md)

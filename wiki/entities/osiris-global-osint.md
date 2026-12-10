@@ -2,8 +2,10 @@
 type: entity
 tags: [osint, geospatial, visualization, dashboard, repo]
 status: complete
-updated: 2026-10-13
+updated: 2026-12-10
 institutions: [independent-maintainer]
+original:
+  - ../../sources/repos/osiris-ai.md
 related:
   - ../overview/navigation-slam-autonomy-stack.md
   - ./geo-sleuth.md
@@ -71,6 +73,29 @@ flowchart LR
 | 地球与环境 | USGS 地震、NASA FIRMS 火点、NASA EONET 自然事件/天气 | 事件图层不是长期气候变化分析产品 |
 | 地缘与新闻 | 冲突/前线、GDELT、公开新闻流与广播 | 地图聚合不构成独立验证或情报判断 |
 | 网络威胁 | NVD、abuse.ch 等公开 feed，以及仓库描述的扫描工具 | 漏洞公告、恶意基础设施列表与实际攻击事件不是同一概念 |
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor User as 浏览器用户
+  participant Page as src/app/page.tsx (MapLibre GL)
+  participant Flights as src/app/api/flights/route.ts
+  participant Sats as src/app/api/satellites/route.ts
+  participant Orbit as src/lib/orbit.ts (satellite.js)
+  participant Feeds as 上游公开数据源
+  User->>Page: 切换地图图层与空间区域 (AOI)
+  Page->>Flights: GET /api/flights
+  Flights->>Feeds: 按 30 个航域抓取航班轨迹（失败返回 stale 缓存）
+  Flights-->>Page: 返回航迹与 GPS 干扰网格
+  Page->>Sats: GET /api/satellites
+  Sats->>Feeds: 获取 TLE 两行轨道根数
+  Sats->>Orbit: propagateTLE() 执行 SGP4 轨道传播
+  Orbit-->>Page: WGS84 经纬高与任务分类图层渲染
+```
+
+> 核对依据（2026-12-10）：[`simplifaisoul/osiris@e2dfebee`](https://github.com/simplifaisoul/osiris/tree/e2dfebeea6be406d46dec896819e245465de5e0e) · [`src/app/page.tsx`](https://github.com/simplifaisoul/osiris/blob/e2dfebeea6be406d46dec896819e245465de5e0e/src/app/page.tsx)、[`src/app/api/flights/route.ts`](https://github.com/simplifaisoul/osiris/blob/e2dfebeea6be406d46dec896819e245465de5e0e/src/app/api/flights/route.ts)、[`src/app/api/satellites/route.ts`](https://github.com/simplifaisoul/osiris/blob/e2dfebeea6be406d46dec896819e245465de5e0e/src/app/api/satellites/route.ts)、[`src/lib/orbit.ts`](https://github.com/simplifaisoul/osiris/blob/e2dfebeea6be406d46dec896819e245465de5e0e/src/lib/orbit.ts)。
 
 ## 工程实践
 

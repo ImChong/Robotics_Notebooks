@@ -3,7 +3,9 @@
 - **标题**: FMPose3D: monocular 3D pose estimation via flow matching
 - **论文**: <https://arxiv.org/abs/2602.05755>（CVPR 2026）
 - **项目页**: <https://xiu-cs.github.io/FMPose3D/>
-- **代码**: <https://github.com/AdaptiveMotorControlLab/FMPose3D>
+- **代码**: <https://github.com/AdaptiveMotorControlLab/FMPose3D>（核对快照 [`cdf9159`](https://github.com/AdaptiveMotorControlLab/FMPose3D/tree/cdf915922836250906729c32722b61c06f7fadd1)）
+- **核对范围**: `README.md`、`fmpose3d/inference_api/fmpose3d.py`、`scripts/FMPose3D_main.py`、`fmpose3d/models/fmpose3d/model_GAMLP.py`
+- **通读**: 已完成
 - **类型**: code-release（与 `sources/papers/fmpose3d_arxiv_2602_05755.md` 分工：本文件聚焦仓库、权重与 demo 入口）
 - **机构**: 洛桑联邦理工学院（EPFL），Adaptive Motor Control Lab
 - **License**: 代码 **Apache-2.0**；预训练模型 **CC BY-NC-ND（NC）**

@@ -7,7 +7,7 @@ tags:
 - vla
 - dual-system
 status: complete
-updated: 2026-12-08
+updated: 2026-12-10
 project_id: agentic-2410-05273
 arxiv: '2410.05273'
 venue: CoRL 2024
@@ -96,6 +96,12 @@ flowchart TD
 ## 工程实践
 
 检查 InstructBLIP 刷新间隔、图像上下文和轻量策略的推理耗时，不要把模型频率当机械臂闭环带宽。表 2 的时间是在相同场景完成准静态任务的参考时间，移动物体口径只用于成功率。
+
+## 源码运行时序图
+
+**待核对**。已通读 `arXiv:2410.05273v3` 原文，论文未提供官方项目主页或公开代码仓库链接，GitHub 亦未定位到作者发布的 HiRT 训练与部署实现。
+
+> 核对依据（2026-12-10）：<https://arxiv.org/abs/2410.05273v3>、[论文全文核对归档](../../sources/papers/primary-audit-arxiv-2410.05273v3.md)。
 
 ## 实验与评测
 

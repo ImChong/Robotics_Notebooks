@@ -1,26 +1,24 @@
 # Stochastic grounded action transformation for robot learning in simulation
 
-> 来源归档（LongchaoDa AwesomeSim2Real 策展索引级）
+> 来源归档（LongchaoDa AwesomeSim2Real · 原文 PDF 核对）
 
 - **列表：** [AwesomeSim2Real](https://github.com/LongchaoDa/AwesomeSim2Real)
 - **分组：** Transition / Grounding Methods
 - **编号：** 123/139
-- **入库日期：** 2026-09-18
-- **arXiv：** （无 / 非 arXiv）
-- **出处：** IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)
+- **arXiv：** <https://arxiv.org/abs/2008.01281>（v1，2020-08-04）
+- **出处：** IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS 2020)
 - **论文：** <https://ieeexplore.ieee.org/document/9340780>
-- **代码：** 未在清单中标注
-- **Highlights（清单）：** LongchaoDa AwesomeSim2Real 收录；分组 Transition / Grounding Methods。 本页为策展索引级节点，细节以原文为准。
+- **代码：** 全文仅引用 `Stable Baselines` 基线实现，论文原文与 UT Austin AI Lab / UT-Austin-RPL 公开页面未提供 SGAT 官方开源代码仓库（待核对/未开源）。
+- **核对范围：** 通读 arXiv:2008.01281v1 PDF §I–V、Algorithm 1、Table I 及 Cliff Walking / MuJoCo / SoftBank NAO 实验结果。
+- **通读：** 已完成
 - **沉淀到 wiki：** [`wiki/entities/paper-as-123-stochastic-grounded-action-transformation-for-ro.md`](../../wiki/entities/paper-as-123-stochastic-grounded-action-transformation-for-ro.md)
-
----
 
 ## 开源边界（步骤 2.5）
 
 | 已发布 | 备注 |
 |--------|------|
-| 清单条目元数据 | 本 source 为策展摘录，非全文转存 |
-| 代码/权重 | 以项目页 / GitHub 实际链接为准；清单标注见上 |
+| 论文全文（IROS 2020 / arXiv:2008.01281v1） | 算法与实验参数已公开 |
+| 官方 SGAT 代码仓库 | 未公开（原文仅引用 `Stable Baselines`；UT-Austin-RPL 未挂出独立 SGAT 仓库） |
 
 ## 对 wiki 的映射
 

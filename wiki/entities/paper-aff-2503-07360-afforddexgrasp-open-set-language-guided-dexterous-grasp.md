@@ -2,11 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-10
 project_id: aff-afforddexgrasp-open-set-language-guided-dexterous-grasp
 arxiv: "2503.07360"
 venue: "ICCV 2025"
-summary: "ICCV 2025 的 affordance 论文，清单分组：Action（Architecture: Hierarchical model；Affordance Usage: explicit；Action Subcategory: Hierarchical affordance-to-action）。"
+project: https://isee-laboratory.github.io/AffordDexGrasp/
+original:
+  - ../../sources/papers/aff-2503-07360-afforddexgrasp_arxiv_2503_07360.md
+summary: "AffordDexGrasp（ICCV 2025）：通过 MLLM 意图解析 + Affordance Flow Matching (AFM) + Grasp Flow Matching (GFM) 与非参数接触优化实现开集语言引导灵巧抓取；项目页标注 Code/Dataset Coming soon。"
 related:
   - ../entities/paper-affordance-learning-embodied-ai-survey.md
   - ../overview/affordance-awesome-technology-map.md
@@ -16,6 +19,8 @@ sources:
   - ../../sources/papers/affordance_awesome_afforddexgrasp-open-set-language-guided-dexterous-grasp.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+  - ../../sources/papers/aff-2503-07360-afforddexgrasp_arxiv_2503_07360.md
+  - ../../sources/sites/aff-2503-07360-afforddexgrasp-project.md
 ---
 
 # AffordDexGrasp
@@ -70,30 +75,45 @@ flowchart TD
 
 ## 核心机制（归纳）
 
-清单只给出标题、出处与分类标签，**没有**方法摘要；方法流程见上方「流程总览」，更多机制与实验请读 [原文](https://arxiv.org/abs/2503.07360)。
+AffordDexGrasp 将开集语言引导灵巧抓取拆分为三阶段：先由 MLLM（GPT-4o）结合视觉提示解析物体类别、接触部位与 6 个离散接近方向；再通过 Affordance Flow Matching（PointNet++ + CLIP + Perceiver IO）预测可泛化的部位级 affordance；最后以 Grasp Flow Matching（GFM）生成灵巧手位姿 $(r, t, q)$ 并进行测试时无参数接触/穿透优化。
 
 ## 评测与指标
 
-- 本页没有搬运原文的 benchmark 与实机指标；评测口径以 [原文](https://arxiv.org/abs/2503.07360) 为准。
-- 综述本身不提供跨论文性能排名（见 [综述实体页](../entities/paper-affordance-learning-embodied-ai-survey.md)），不同设置下的数字不可直接比较。
+- **开集与闭集生成评测（Table 1 & Table 3）**：在语言指令与生成抓取匹配度（R-Precision）及分布相似度（FID）上显著优于将通用抓取网络直接拼接语言特征的基线。
+- **Affordance 必要性消融（Table 2）**：移除中间可泛化指令 affordance 后模型无法迁移到未见物体类别；相比仅预测物体部件名或普通接触图，显式 AFM 阶段对跨类别泛化最为关键。
+
+## 原文核对
+
+通读 `arXiv:2503.07360v2` 正文 §1–§5、Table 1–3 与 Fig. 3–4。[原文归档](../../sources/papers/aff-2503-07360-afforddexgrasp_arxiv_2503_07360.md)
+
+## 源码运行时序图
+
+**待核对**。作者项目页当前以 `Code (Coming soon)` 与 `Dataset (Coming soon)` 标注代码与数据集，未定位到可公开访问的仓库或运行入口。
+
+> 核对依据（2026-12-10）：<https://isee-laboratory.github.io/AffordDexGrasp/>、<https://arxiv.org/abs/2503.07360v2>。
+
+## 工程实践
+
+- 两阶段独立训练（AFM → GFM）使视觉点云部位识别与灵巧手关节生成解耦，便于分别替换为更强的点云/多模态先验。
+- 测试时无参数优化需权衡指尖接触损失与手–物穿透、自穿透及关节限位惩罚系数，以防物理不可行姿态。
 
 ## 与其他工作对比
 
 - 本页不做与具体基线的数值对比；同分组横向对照见 [技术地图](../overview/affordance-awesome-technology-map.md)。
-- 若站内另有这篇的深读页，以那一页为准。
+- 相比直接由点云+语言端到端回归灵巧手动作的方法，中间显式部位 affordance 作为语义-几何桥梁降低了开集泛化难度。
 
 ## 结论
 
-**本页只提供「AffordDexGrasp」在 affordance 综述清单中的坐标与原文入口，不能替代原文。**
+**AffordDexGrasp 验证了「MLLM 意图解析 + 流匹配部位 affordance + 流匹配灵巧手姿态 + 测试时物理约束优化」在开集语言引导灵巧抓取中的分层优势。**
 
-- 可确证的有标题、出处与分类标签，以及「流程总览」所述方法流程（依据论文方法部分）；实验结果未经本页核实。
-- 开源状态清单未标注，入库时未打开项目页核查，复现前请自行确认。
-- 要深读：从原文入手，再回综述实体页对照 perception → reasoning → action 的位置。
+- **中间可泛化 affordance 是开集泛化的决定因素**：Table 2 消融证实直接跨过 affordance 会导致未见类别大幅退化。
+- **将抓取方向离散为 6 方向提示降低多模态歧义**：让 MLLM 先选定大方向与接触部位，再交由 Flow Matching 生成精细连续手形。
+- **当前复现受限于代码待发布**：截至核对日项目页尚未放出仓库与数据集，只能按论文 §3 结构自行搭设。
 
-## 常见误区
+## 局限与风险
 
-1. 不要把分类标签当作论文结论；标签来自清单维护者的归类。
-2. 不要把本页当作方法证明；它只是清单入口。
+1. 截至核对日（2026-12-10）官方代码与数据集均标注 Coming soon，尚无公开实现可验证训练超参。
+2. 第一阶段依赖外部 MLLM（GPT-4o）做 CoT 与视觉提示预理解，端到端推理延迟与云端依赖需在真机闭环中额外评估。
 
 ## 关联页面
 

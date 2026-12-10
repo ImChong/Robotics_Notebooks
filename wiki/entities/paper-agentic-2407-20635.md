@@ -7,12 +7,18 @@ tags:
 - self-improvement
 - goal-conditioned-rl
 status: complete
-updated: '2026-11-26'
+updated: '2026-12-10'
 project_id: agentic-2407-20635
 arxiv: '2407.20635'
+code: https://github.com/rail-berkeley/soar
 project_page: https://github.com/rail-berkeley/soar
+original:
+  - ../../sources/papers/agentic-2407-20635-soar_arxiv_2407_20635.md
+  - ../../sources/repos/rail-berkeley-soar.md
 sources:
 - ../../sources/repos/awesome-agentic-robots-survey-index.md
+- ../../sources/papers/agentic-2407-20635-soar_arxiv_2407_20635.md
+- ../../sources/repos/rail-berkeley-soar.md
 related:
 - paper-towards-agentic-robots-survey.md
 - ../overview/awesome-agentic-robots-node-index.md
@@ -60,7 +66,7 @@ summary: SOAR（arXiv:2407.20635，UC Berkeley，CoRL 2024）将语言指令跟�
 2. **语义与控制解耦的抗噪机制：** 直接对语言条件策略（LCBC）做自主自训练高度依赖精准的轨迹成功标签与语言标注，VLM 误判会导致性能退化；SOAR 将语义泛化交给冻结的图像编辑扩散模型（SuSIE），底层控制只需用事后重标注图像目标（hindsight goals）做自监督 GCBC，对 VLM 成功检测中的假阳性具有强鲁棒性。
 3. **无复位（Reset-Free）连续采集：** 轨迹失败后无需人工恢复初始桌面状态，VLM 会根据当前新场景直接提议下一步可行任务，使 5 台机械臂得以长期自主运行（1K 轨迹/机/天量级）。
 
-## 核心方法
+## 核心原理与方法
 
 SOAR 系统包含四个协同模块：预训练底座、VLM 任务提议与成功检测、解耦的指令跟随执行、以及基于成功轨迹的混合共训练（Co-Training）。
 
@@ -94,6 +100,33 @@ flowchart TD
     PRE["BridgeData v2 预训练数据"] --> COTRAIN
     COTRAIN -.->|更新策略权重| GCBC
 ```
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor Main as data_collection/orchestrator/robot/main.py
+  participant TP as task_proposers / SuccessPredictor (CogVLM)
+  participant SP as SubgoalPredictor (SuSIE)
+  participant GC as gc_policies & WidowXClient
+  participant Train as model_training/experiments/train.py (JAX/Flax)
+  Main->>TP: 基于当前桌面图像提议可执行任务 (UCB)
+  loop 5 个子目标，每个 20 步
+    Main->>SP: 生成下一子目标图像 image_goal
+    Main->>GC: rollout_subgoal() 5 Hz 采样状态并执行底层 GCBC 动作
+  end
+  Main->>TP: 末帧判定任务是否成功并写入 Logger
+  Main->>Main: 定期执行 reboot_joints 防电机过热/故障
+  Train->>Train: 加载 WidowXDataset (BridgeData v2 + SOAR-Data) 共训练 GCBC
+```
+
+> 核对依据（2026-12-10）：[`rail-berkeley/soar@eabd5f16`](https://github.com/rail-berkeley/soar/tree/eabd5f16a856e484884a22e257a941bb358cea08) · [`data_collection/orchestrator/robot/main.py`](https://github.com/rail-berkeley/soar/blob/eabd5f16a856e484884a22e257a941bb358cea08/data_collection/orchestrator/robot/main.py)、[`model_training/experiments/train.py`](https://github.com/rail-berkeley/soar/blob/eabd5f16a856e484884a22e257a941bb358cea08/model_training/experiments/train.py)。
+
+## 工程实践
+
+- 运行自主采数需分别启动 `cogvlm_server`、`susie_server` 与 `widowx_envs` 服务后执行 `orchestrator/robot/main.py`，并配置 `joints_reboot_interval` 周期重启 WidowX 电机防止长时过热。
+- 复用公开 **SOAR-Data**（RLDS 136 GB）可直接运行 `soar_data/rlds/download_dataset.sh` 并通过 `model_training/experiments/train.py` 训练 JAX/Flax 策略。
 
 ## 实验与评测
 
@@ -150,6 +183,12 @@ SOAR 证明了「互联网预训练视觉生成/理解大模型 + 事后目标�
 
 ## 参考来源
 
+- [原文归档](../../sources/papers/agentic-2407-20635-soar_arxiv_2407_20635.md)
+- [官方源码归档](../../sources/repos/rail-berkeley-soar.md)
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2407.20635v2 原文](https://arxiv.org/abs/2407.20635)
 - [SOAR 项目页](https://auto-improvement.github.io) 与 [官方 GitHub 仓库](https://github.com/rail-berkeley/soar)
+
+## 推荐继续阅读
+
+- [SOAR-Data 发布说明](https://rail.eecs.berkeley.edu/datasets/soar_release/)

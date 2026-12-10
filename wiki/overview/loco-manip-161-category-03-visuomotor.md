@@ -52,7 +52,7 @@ sources:
 | 066 | HiWET | [paper-loco-manip-161-066-hiwet](../entities/paper-loco-manip-161-041-hiwet.md) |
 | 067 | HumanoidExo | [paper-loco-manip-161-067-humanoidexo](../entities/paper-loco-manip-161-067-humanoidexo.md) |
 | 068 | HumanoidMimicGen | [paper-loco-manip-161-068-humanoidmimicgen](../entities/paper-humanoidmimicgen.md) |
-| 069 | Humanoid | [paper-loco-manip-161-069-humanoid](../entities/paper-loco-manip-161-069-humanoid.md) |
+| 069 | Humanoid | [humanoid-everyday-dataset](../entities/humanoid-everyday-dataset.md) |
 | 070 | OASIS | [paper-loco-manip-161-070-oasis](../entities/paper-loco-manip-04-oasis.md) |
 | 071 | OmniDP | [paper-loco-manip-161-071-omnidp](../entities/paper-loco-manip-161-071-omnidp.md) |
 | 072 | Opt2Skill | [paper-loco-manip-161-072-opt2skill](../entities/paper-loco-manip-161-072-opt2skill.md) |

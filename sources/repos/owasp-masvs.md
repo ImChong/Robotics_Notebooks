@@ -12,6 +12,8 @@
 - **入库日期：** 2026-09-29
 - **一句话说明：** 移动应用安全 **验证标准** 正文与版本发布源；与 MASWE、MASTG 配套使用。
 - **沉淀到 wiki：** 是 → [`wiki/entities/owasp-mas.md`](../../wiki/entities/owasp-mas.md)
+- **通读：** 已完成
+- **核对范围：** 核对 `OWASP/owasp-masvs@be0ff49e`、`OWASP/owasp-mastg@57813a2a`、`OWASP/maswe@16bf1375` 仓库目录结构与 `tools/` 脚本（均为 Markdown/YAML 标准文档及构建工具，无独立运行时移动应用）。
 
 ## 开源状态（2026-09-29）
 

@@ -7,12 +7,18 @@ tags:
 - embodiment-awareness
 - llm-agents
 status: complete
-updated: '2026-11-26'
+updated: '2026-12-10'
 project_id: agentic-2410-22662
 arxiv: '2410.22662'
+code: https://github.com/SgtVincent/EMOS
 project_page: https://emos-project.github.io/
+original:
+  - ../../sources/papers/agentic-2410-22662-emos_arxiv_2410_22662.md
+  - ../../sources/repos/sgtvincent-emos.md
 sources:
 - ../../sources/repos/awesome-agentic-robots-survey-index.md
+- ../../sources/papers/agentic-2410-22662-emos_arxiv_2410_22662.md
+- ../../sources/repos/sgtvincent-emos.md
 related:
 - ./paper-towards-agentic-robots-survey.md
 - ../overview/awesome-agentic-robots-node-index.md
@@ -61,7 +67,7 @@ EMOS 是一种面向异构多机器人系统（HMRS）的本体感知型 LLM 多
 2. **揭示“纯文本描述不足以支撑精确几何操作”**：消融实验表明，去掉正运动学数值与代码推理后，单层与多层协同重排成功率分别暴跌 67.5%（`28.35% → 9.20%`）与 71.4%（`13.46% → 3.85%`），证明空间可达性判定必须结合精确数学计算而非仅靠语言常识。
 3. **补齐多层室内异构协同基准空白**：Habitat-MAS 围绕移动（跨楼层）、感知（视锥视角）、操作（工作空间）和综合重排构建了 4 类刚需异构协作的任务，且经过反作弊过滤确保单个机器人或随机策略无法完成，为后续 HMRS 规划研究提供了标准化测试平台。
 
-## 核心方法
+## 核心原理与方法
 
 EMOS 运行在底层场景构建之上，整体包含三个级联阶段（论文指出场景构建集成于 Habitat-MAS 平台，EMOS 核心为阶段 2 与阶段 3）：
 
@@ -95,6 +101,33 @@ flowchart TD
     WAIT -->|"否"| EXEC
     WAIT -->|"是"| DONE["基于 PDDL 子目标评估 SR 与效率指标"]
 ```
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor CLI as habitat_baselines.run (social_rearrange/*.yaml)
+  participant Env as Habitat-MAS Env (MP3D / HSSD / ReplicaCAD)
+  participant Agents as habitat_mas/agents (Central / Robot LLM)
+  participant Crab as crab_core.py (Action Schema)
+  participant Skills as habitat_mas/actions & capabilities
+  CLI->>Env: 加载多机配置 json 与场景 episodes
+  CLI->>Agents: 基于 URDF/正运动学初始化各机器人 JSON 简历
+  Agents->>Agents: 集中讨论分配子任务并生成几何校验代码自省
+  loop 分布式异步执行直至全部 WaitState
+    Agents->>Crab: FunctionCall 请求导航 / 视角 / 抓取动作
+    Crab->>Skills: 校验参数并注入 env 执行运动学与技能步进
+    Skills-->>Env: 更新多智能体位姿与 PDDL 子目标状态
+  end
+```
+
+> 核对依据（2026-12-10）：[`SgtVincent/EMOS@e9501db4`](https://github.com/SgtVincent/EMOS/tree/e9501db45d634b087bf5d1a14228266685e8feeb) · [`habitat-mas/README.md`](https://github.com/SgtVincent/EMOS/blob/e9501db45d634b087bf5d1a14228266685e8feeb/habitat-mas/README.md)、[`habitat-mas/habitat_mas/agents/crab_core.py`](https://github.com/SgtVincent/EMOS/blob/e9501db45d634b087bf5d1a14228266685e8feeb/habitat-mas/habitat_mas/agents/crab_core.py)。
+
+## 工程实践
+
+- 安装需配合特定版本 `habitat-sim v0.3.1`（无头服务器加装 `withbullet headless`）、`habitat-lab` 与 `habitat-mas`，并在 `habitat_mas/utils/models.py` 配置 LLM API 密钥。
+- 下载 MP3D、HSSD、ReplicaCAD 场景与多机配置后，通过 `habitat_baselines.run` 按四类任务配置（Perception / Mobility / Manipulation / Rearrange）分别评测。
 
 ## 实验与评测
 
@@ -161,6 +194,12 @@ flowchart TD
 
 ## 参考来源
 
+- [原文归档](../../sources/papers/agentic-2410-22662-emos_arxiv_2410_22662.md)
+- [官方源码归档](../../sources/repos/sgtvincent-emos.md)
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2410.22662v2 论文页面](https://arxiv.org/abs/2410.22662)（[PDF 原文](https://arxiv.org/pdf/2410.22662)）
 - [EMOS 官方项目页](https://emos-project.github.io/)
+
+## 推荐继续阅读
+
+- [SgtVincent/EMOS 官方仓库](https://github.com/SgtVincent/EMOS)

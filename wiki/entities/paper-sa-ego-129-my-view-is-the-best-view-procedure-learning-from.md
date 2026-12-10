@@ -2,8 +2,12 @@
 type: entity
 tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "ECCV 2022"
+arxiv: "2207.10883"
+code: https://github.com/Sid2697/EgoProceL-egocentric-procedure-learning
+original:
+  - ../../sources/papers/sun_awesome_ego_noarxiv_129_my-view-is-the-best-view-procedure-learn.md
 summary: "arXiv:2207.10883v1 针对第一视角视频中的关键步骤发现与排序，构建 62 小时 / 130 人 / 16 任务的 EgoProceL 数据集，并提出纯视觉自监督框架 Correspond and Cut (CnC)：用 TC3I 损失跨视频学习步骤嵌入，再以基于图割的 ProCut 模块定位关键步骤并按视频独立推断执行顺序。"
 related:
   - ../entities/awesome-egocentric-vision.md
@@ -14,6 +18,7 @@ related:
   - ../tasks/teleoperation.md
 sources:
   - ../../sources/papers/sun_awesome_ego_noarxiv_129_my-view-is-the-best-view-procedure-learn.md
+  - ../../sources/repos/egoprocel.md
   - ../../sources/papers/sun_awesome_ego_catalog.md
   - ../../sources/repos/awesome-egocentric-vision.md
 ---
@@ -51,7 +56,7 @@ sources:
 | 出处 | ECCV 2022（arXiv:2207.10883v1） |
 | 作者与机构 | Siddhant Bansal¹, Chetan Arora², C.V. Jawahar¹（¹IIIT Hyderabad CVIT，²IIT Delhi） |
 | 数据规模（EgoProceL） | **62 小时**第一视角视频、**130** 名受试者、**16** 项任务（平均每任务 **8.7** 个关键步骤，平均视频长度 **769.2 s** ≈ 13 分钟）；融合 CMU-MMAC、EGTEA Gaze+、MECCANO、EPIC-Tents 标注并新采集 PC Assembly / PC Disassembly |
-| 开源状态 | 已开源（数据集与代码）：<https://sid2697.github.io/egoprocel/> · 镜像 <http://cvit.iiit.ac.in/research/projects/cvit-projects/egoprocel> |
+| 开源状态 | 已开源（数据集与代码）：<https://sid2697.github.io/egoprocel/> · [Sid2697/EgoProceL-egocentric-procedure-learning](https://github.com/Sid2697/EgoProceL-egocentric-procedure-learning) |
 
 ## 核心机制
 
@@ -79,6 +84,29 @@ flowchart LR
     E --> F["alpha-Expansion 多标签图割 -> 帧到 K 个关键步骤的分配"]
     F --> G["按各步骤平均归一化时间排序 -> 逐视频顺序与高频流程榜单"]
 ```
+
+## 源码运行时序图
+
+基于项目主页指向的官方仓 [`Sid2697/EgoProceL-egocentric-procedure-learning`](https://github.com/Sid2697/EgoProceL-egocentric-procedure-learning)（核对提交 `734c490`）入口 `datasets/construct_loader.py`、`RepLearn/TCC/main.py` 与 `evaluate/metrics.py` 整理：
+
+```mermaid
+sequenceDiagram
+    participant Train as RepLearn/TCC/main.py
+    participant Loader as datasets/construct_loader.py (get_loader)
+    participant Net as models.py / losses.py (TCC + ResNet-50/3D-Conv)
+    participant Proc as RepLearn/TCC/procedure_learning.py
+    participant Eval as evaluate/metrics.py (procl_eval)
+
+    Train->>Loader: 加载 EgoProceL 多视角视频片段与帧级注释
+    Train->>Net: 采样同任务视频对训练帧级循环一致嵌入 (ResNet-50 conv4c + 3D Conv)
+    Train->>Proc: 基于帧嵌入执行聚类 / ProCut 步骤分割并按归一化时刻排序
+    Proc->>Eval: 调用 procl_eval() / compute_align_MoF_UoI() 按关键步骤独立统计 F1 / IoU
+```
+
+## 工程实践
+
+- **按步骤单独算 F1 防背景吞没**：直接复现时建议优先调用 `evaluate/metrics.py:procl_eval()` 而非全局帧匹配准确率，否则未裁剪长视频的大量背景帧会掩盖错分；
+- **固定步骤数超参 $K$ 调优**：默认 $K=7$ 针对 EgoProceL 16 项任务平均，对于步骤数显著偏多/偏少的任务（如 4 步 vs 17 步）需通过 `configs/config.py` 调整簇数。
 
 ## 评测与指标
 
@@ -128,10 +156,11 @@ flowchart LR
 
 ## 参考来源
 
-- [`sources/papers/sun_awesome_ego_noarxiv_129_my-view-is-the-best-view-procedure-learn.md`](../../sources/papers/sun_awesome_ego_noarxiv_129_my-view-is-the-best-view-procedure-learn.md) — 本条目策展摘录
+- [`sources/papers/sun_awesome_ego_noarxiv_129_my-view-is-the-best-view-procedure-learn.md`](../../sources/papers/sun_awesome_ego_noarxiv_129_my-view-is-the-best-view-procedure-learn.md) — 原文全文与清单摘录归档
+- [`sources/repos/egoprocel.md`](../../sources/repos/egoprocel.md) — 官方开源仓库核对归档（提交 `734c490`）
 - [`sources/papers/sun_awesome_ego_catalog.md`](../../sources/papers/sun_awesome_ego_catalog.md) — 列表总表
 - [`sources/repos/awesome-egocentric-vision.md`](../../sources/repos/awesome-egocentric-vision.md)
-- 论文：<https://github.com/ShyamNarasimhan/Procedure-Learning-from-Egocentric-Videos>
+- 论文：<https://arxiv.org/abs/2207.10883>（注：上游清单索引误填 `github.com/ShyamNarasimhan/Procedure-Learning-from-Egocentric-Videos` 已 404，实际代码位于 [Sid2697/EgoProceL-egocentric-procedure-learning](https://github.com/Sid2697/EgoProceL-egocentric-procedure-learning)）
 
 ## 推荐继续阅读
 

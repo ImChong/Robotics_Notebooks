@@ -64,6 +64,10 @@ flowchart LR
   T -->|新观测| V
 ```
 
+## 源码运行时序图
+
+**待核对（官方仓暂无可运行实现）**：已核查 [`louiszengCN/LeadVLA_CODE`](https://github.com/louiszengCN/LeadVLA_CODE)（提交 `b91a061`），仓库当前仅为包含 README 与配图的发布占位仓，模型权重、训练脚本、LeadInfra 与 LeadBench 评测均处于未发布勾选状态，因此暂无可核验的源码调用时序图。
+
 ## 工程实践
 
 论文真机用 G1、前后 D455 的 RGB，先用 SLAM 与 ROS move_base 得到名义路线，运行时不再全局或障碍重规划；原生控制器跟踪局部路点。RTX 5090 服务推理约 100–200 ms，WebSocket 往返另约 100 ms。深度用于线下 SCS，不是策略输入。上图依据论文，不是源码时序：官方仓只有介绍与配图，代码、权重和 benchmark 尚未发布。

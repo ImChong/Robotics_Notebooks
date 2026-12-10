@@ -9,7 +9,7 @@
 - **分类：** 部署运行时
 - **入库日期：** 2026-09-06
 - **一句话说明：** 众擎机器人 开源项目 engineai_humanoid（部署运行时），见 [国内具身开源全景](../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md)。
-- **沉淀到 wiki：** [`wiki/entities/paper-loco-manip-161-069-humanoid.md`](../../wiki/entities/paper-loco-manip-161-069-humanoid.md)
+- **沉淀到 wiki：** [`wiki/entities/cn-os-engineai-ros2-workspace.md`](../../wiki/entities/cn-os-engineai-ros2-workspace.md)
 
 ## 开源状态
 
@@ -17,4 +17,4 @@
 
 ## 对 wiki 的映射
 
-- [wiki/entities/paper-loco-manip-161-069-humanoid.md](../../wiki/entities/paper-loco-manip-161-069-humanoid.md)
+- [wiki/entities/cn-os-engineai-ros2-workspace.md](../../wiki/entities/cn-os-engineai-ros2-workspace.md)

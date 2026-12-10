@@ -13,6 +13,13 @@
 - **一句话说明：** 将航班、卫星、公开摄像头、地震、火点、天气、冲突与网络威胁等多源信息叠加到 WebGL 全球地图的 OSINT 仪表盘。
 - **项目页归档：** [OSIRIS 官网与文档](../sites/osirisai-live.md)
 - **沉淀到 wiki：** [OSIRIS 全球 OSINT 情报地图](../../wiki/entities/osiris-global-osint.md)
+- **通读：** 已完成
+- **核对范围：** 通读 `simplifaisoul/osiris@e2dfebee` 的 `README.md`、`package.json`、`src/app/page.tsx`、`src/app/api/flights/route.ts`、`src/app/api/satellites/route.ts` 与 `src/lib/orbit.ts`。
+
+## OSIRIS 的运行入口核对
+
+- **提交及入口：** [`simplifaisoul/osiris@e2dfebee`](https://github.com/simplifaisoul/osiris/tree/e2dfebeea6be406d46dec896819e245465de5e0e) · [`src/app/page.tsx`](https://github.com/simplifaisoul/osiris/blob/e2dfebeea6be406d46dec896819e245465de5e0e/src/app/page.tsx)、[`src/app/api/flights/route.ts`](https://github.com/simplifaisoul/osiris/blob/e2dfebeea6be406d46dec896819e245465de5e0e/src/app/api/flights/route.ts)、[`src/app/api/satellites/route.ts`](https://github.com/simplifaisoul/osiris/blob/e2dfebeea6be406d46dec896819e245465de5e0e/src/app/api/satellites/route.ts)、[`src/lib/orbit.ts`](https://github.com/simplifaisoul/osiris/blob/e2dfebeea6be406d46dec896819e245465de5e0e/src/lib/orbit.ts)
+- **核对结果：** Next.js 前端通过 `src/app/page.tsx` 挂载 MapLibre WebGL 地图与各情报图层，经 `/api/flights`（30 航域轮询与 stale-cache 回退）与 `/api/satellites`（拉取 TLE 并调用 `satellite.js` SGP4 传播轨道）向前端返回 GeoJSON/点位。
 
 ## 开源状态
 

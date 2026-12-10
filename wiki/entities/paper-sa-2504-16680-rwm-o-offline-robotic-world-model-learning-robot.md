@@ -2,8 +2,9 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-12-08
+updated: 2026-12-10
 arxiv: "2504.16680"
+code: https://github.com/leggedrobotics/robotic_world_model
 venue: "arXiv 2025"
 summary: "RWM-U 在静态数据上学习带认知不确定性的机器人世界模型，通过 MOPO-PPO 在不确定性惩罚的潜在环境内更新策略，并验证四足与人形部署。"
 related:
@@ -13,12 +14,18 @@ related:
   - ../methods/model-based-rl.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+  - ./robotic-world-model-eth-rsl.md
+  - ./paper-rcl-wam-robot-learning-control-survey.md
+  - ../overview/rcl-awesome-wam-technology-map.md
 sources:
   - ../../sources/papers/sun_awesome_wm_2504_16680_rwm-o-offline-robotic-world-model-learni.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
   - ../../sources/papers/sa-2504-16680-rwm-o-offline-robotic-world-model-learning-robot_arxiv_2504_16680.md
   - ../../sources/sites/sa-2504-16680-rwm-o-offline-robotic-world-model-learning-robot-project.md
+  - ../../sources/papers/rcl_awesome_wam_ref_024007cef3657e49b45b_uncertainty-aware-robotic-world-model-ma.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 original:
   - ../../sources/papers/sa-2504-16680-rwm-o-offline-robotic-world-model-learning-robot_arxiv_2504_16680.md
 ---
@@ -108,7 +115,7 @@ Learning robotic policies without a physics simulator.
 
 ## 源码运行时序图
 
-**待核对**。论文称代码将通过项目页发布。已打开该页，未核实 RWM-U 和 MOPO-PPO 的公开运行入口。
+**待核对**（针对独立论文页入口）。论文称代码将通过项目页发布；项目页暂未直链专属 RWM-U 仓库，而 ETH RSL 后续在 [`leggedrobotics/robotic_world_model`](https://github.com/leggedrobotics/robotic_world_model)（v2.0）与 Lite 仓提供了统一的 RWM / RWM-U 离线训练入口，完整源码时序见 [ETH RSL Robotic World Model 实体页](./robotic-world-model-eth-rsl.md)。
 
 > 核对依据（2026-12-08）：<https://sites.google.com/view/uncertainty-aware-rwm>、<https://arxiv.org/abs/2504.16680v3>。
 
@@ -123,8 +130,11 @@ Learning robotic policies without a physics simulator.
 
 ## 关联页面
 
-- 列表实体：[Awesome World Models](../entities/awesome-world-models.md)
-- 技术地图：[Awesome World Models 技术地图](../overview/sun-awesome-wm-technology-map.md)
+- [ETH RSL Robotic World Model（RWM / RWM-U 源码与工程页）](./robotic-world-model-eth-rsl.md)
+- [Awesome World Models](../entities/awesome-world-models.md)
+- [Awesome World Models 技术地图](../overview/sun-awesome-wm-technology-map.md)
+- [Awesome World-Action Models（RCL）](./paper-rcl-wam-robot-learning-control-survey.md)
+- [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md)
 - 方法/任务：[generative-world-models.md](../methods/generative-world-models.md)、[manipulation.md](../tasks/manipulation.md)
 
 ## 参考来源
@@ -134,6 +144,9 @@ Learning robotic policies without a physics simulator.
 - [`sources/papers/sun_awesome_wm_2504_16680_rwm-o-offline-robotic-world-model-learni.md`](../../sources/papers/sun_awesome_wm_2504_16680_rwm-o-offline-robotic-world-model-learni.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_wm_catalog.md`](../../sources/papers/sun_awesome_wm_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-models.md`](../../sources/repos/awesome-world-models.md)
+- [`sources/papers/rcl_awesome_wam_ref_024007cef3657e49b45b_uncertainty-aware-robotic-world-model-ma.md`](../../sources/papers/rcl_awesome_wam_ref_024007cef3657e49b45b_uncertainty-aware-robotic-world-model-ma.md) — RCL 策展摘录
+- [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — RCL 列表总表
+- [`sources/repos/awesome-world-action-models-rcl.md`](../../sources/repos/awesome-world-action-models-rcl.md)
 - 论文：<https://arxiv.org/abs/2504.16680>
 - [arXiv PDF](https://arxiv.org/pdf/2504.16680)：已通读方法部分（实验与附录以略读为准）：摘要、§1、§3 Preliminaries、§4 Approach（4.1–4.2）、Algorithm 1、§5.4 开头
 - 编号说明：arXiv 2504.16680 当前版本题为 Uncertainty-Aware Robotic World Model Makes Offline Model-Based RL Work on Real Robots（RWM-U / MOPO-PPO），与页面标题 RWM-O 不一致，图按该编号 PDF 绘制。

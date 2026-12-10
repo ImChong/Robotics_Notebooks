@@ -2,8 +2,12 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "ICML 2024"
+arxiv: "2402.16801"
+code: https://github.com/MichaelTMatthews/Craftax
+original:
+  - ../../sources/papers/rcl_awesome_wam_ref_3145193f87c43012f17a_craftax-a-lightning-fast-benchmark-for-o.md
 summary: "基于 JAX 端到端 GPU 编译的开放式强化学习基准，包含 257x 加速的 Craftax-Classic 与融合 NetHack 9 层地下城的 Craftax（169x 加速），支持 10 亿步单卡小时级实验。"
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
@@ -14,6 +18,7 @@ related:
   - ../tasks/locomotion.md
 sources:
   - ../../sources/papers/rcl_awesome_wam_ref_3145193f87c43012f17a_craftax-a-lightning-fast-benchmark-for-o.md
+  - ../../sources/repos/craftax.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
@@ -79,6 +84,30 @@ flowchart LR
     Next -->|"否则保留 s_t+1 继续"| S
 ```
 
+## 源码运行时序图
+
+基于官方仓 [`MichaelTMatthews/Craftax`](https://github.com/MichaelTMatthews/Craftax)（核对提交 `d8499d3`）入口 `craftax/craftax_env.py` 与 `craftax/craftax/envs/craftax_symbolic_env.py` 整理：
+
+```mermaid
+sequenceDiagram
+    participant Runner as RL / JaxUED 训练循环 (PureJaxRL)
+    participant Factory as make_craftax_env_from_name (craftax_env.py)
+    participant Env as CraftaxSymbolicEnv
+    participant Logic as game_logic.py / world_gen.py
+
+    Runner->>Factory: make_craftax_env_from_name("Craftax-Symbolic-v1", auto_reset=True)
+    Factory-->>Runner: 实例化函数式 JAX 环境对象
+    Runner->>Env: vmap(reset_env)(rng, params)
+    Env->>Logic: generate_world() 生成 9 层地下城初始 EnvState
+    Env->>Logic: render_craftax_symbolic(state) 输出 8,268 维符号观测
+    loop jax.lax.scan 向量化步进 (4096 workers)
+        Runner->>Env: vmap(step_env)(rng, state, action, params)
+        Env->>Logic: craftax_step() 更新状态并统计 65 项成就/血量奖励
+        Env->>Logic: is_terminal() 判定 done 并触发 Optimistic Reset 抽样重置
+        Env-->>Runner: (next_obs, next_state, reward, done, info)
+    end
+```
+
 ## 工程实践
 
 - **基准评测协议选择**：
@@ -140,7 +169,8 @@ flowchart LR
 
 ## 参考来源
 
-- [`sources/papers/rcl_awesome_wam_ref_3145193f87c43012f17a_craftax-a-lightning-fast-benchmark-for-o.md`](../../sources/papers/rcl_awesome_wam_ref_3145193f87c43012f17a_craftax-a-lightning-fast-benchmark-for-o.md) — 本条目策展摘录
+- [`sources/papers/rcl_awesome_wam_ref_3145193f87c43012f17a_craftax-a-lightning-fast-benchmark-for-o.md`](../../sources/papers/rcl_awesome_wam_ref_3145193f87c43012f17a_craftax-a-lightning-fast-benchmark-for-o.md) — 原文全文与清单摘录归档
+- [`sources/repos/craftax.md`](../../sources/repos/craftax.md) — 官方开源仓库核对归档（提交 `d8499d3`）
 - [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-action-models-rcl.md`](../../sources/repos/awesome-world-action-models-rcl.md)
 - [`docs/PAPERS.md`](https://github.com/RCL-Robotics/Awesome-World-Action-Models/blob/main/docs/PAPERS.md) — 上游论文目录

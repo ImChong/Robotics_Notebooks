@@ -1,27 +1,30 @@
 ---
 type: entity
-tags: [repo, unitree, unitreerobotics, quadruped, open-hardware, education]
+tags: [repo, unitree, unitreerobotics, biped, open-hardware, education]
 status: complete
-updated: 2026-11-02
+updated: 2026-12-10
+code: https://github.com/unitreerobotics/Qmini
+original:
+  - ../../sources/repos/Qmini.md
 related:
   - ./unitree.md
-  - ./quadruped-robot.md
   - ../tasks/locomotion.md
+  - ../methods/reinforcement-learning.md
   - ../overview/open-source-buildable-humanoids-19-technology-map.md
 sources:
   - ../../sources/repos/Qmini.md
   - ../../sources/repos/unitree.md
   - ../../sources/blogs/wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md
-summary: "Qmini 是宇树相关的小型开源四足平台：BOM、STEP、URDF 与 DIY 文档齐全，默认参考树莓派 4B，执行器使用 Unitree 8010 电机；软件核心另见 RoboTamer4Qmini。"
+summary: "Qmini 是宇树开源的低成本 3D 打印双足机器人平台：BOM、STEP、URDF 与 DIY 文档齐全，默认参考树莓派 4B，11 个 Unitree 8010 电机（10 腿部 + 1 颈部扩展）；RL 仿真训练软件栈在 vsislab/RoboTamer4Qmini。"
 ---
 
 # Qmini
 
-**Qmini** 面向爱好者、教育与科研的小型四足开源项目：强调可 3D 打印结构、一站式零件清单与模块化扩展。
+**Qmini** 是宇树（Unitree）开源的低成本、全 3D 打印双足机器人项目：强调模块化组装、一站式零件清单与可编程扩展接口（原网页摘要曾误作四足，经核对 `unitreerobotics/Qmini` 英文 README 与 `Qmini_DIY.pdf` 确认实为双足平台）。
 
 ## 一句话定义
 
-「乐高式」可组装开源小四足——硬件 BOM + 机械 STEP + URDF，配合社区/配套软件快速上手动态步态实验。
+「乐高式」可组装开源双足机器人——硬件 BOM + 机械 STEP + URDF，配合配套 RL 仓库 `RoboTamer4Qmini` 快速上手双足动态步态实验。
 
 ## 英文缩写速查
 
@@ -36,7 +39,7 @@ summary: "Qmini 是宇树相关的小型开源四足平台：BOM、STEP、URDF �
 
 ## 为什么重要
 
-- 降低「买整机才能做四足实验」的门槛；适合课程与原型。
+- 降低「买整机才能做双足步态实验」的门槛；适合课程与原型。
 - 使用与商业平台同源的 **Unitree 8010** 电机体验，利于迁移到更大机型。
 - 在组织仓中社区热度高（星标显著），是硬件开源叙事的代表节点。
 
@@ -67,6 +70,33 @@ flowchart LR
     C --> D["外部控制与 RL 栈 (RoboTamer4Qmini)"]
 ```
 
+## 源码运行时序图
+
+`unitreerobotics/Qmini`（提交 `f6f3fef`）本身为纯硬件/CAD/URDF 资料仓；基于其 README 指定的核心软件栈 [`vsislab/RoboTamer4Qmini`](https://github.com/vsislab/RoboTamer4Qmini)（核对提交 `1aed648`）入口 `train.py`、`play.py` 与 `env/legged_robot.py` 整理：
+
+```mermaid
+sequenceDiagram
+    participant CLI as train.py / play.py
+    participant Sim as env/legged_robot.py (LeggedRobotEnv)
+    participant Task as GymEnvWrapper & Task (BIRL / NullTask)
+    participant RL as rl/alg/PPO (Actor + Critic)
+
+    CLI->>Sim: parse_sim_params() 加载 Qmini URDF 与仿真参数
+    CLI->>Task: GymEnvWrapper(env, task) 封装观测历史与动作限幅
+    alt train.py 训练阶段
+        loop iteration in 1..max_iterations
+            loop num_steps_per_env
+                CLI->>RL: alg.act(obs, cri_obs) 采样双足关节目标
+                CLI->>Task: gym_env.step(act) 推进仿真并返回奖惩与 done
+                CLI->>RL: process_env_step() 写入 rollout 存储
+            end
+            CLI->>RL: compute_returns() -> alg.update() 更新 PPO 策略并导出 checkpoint
+        end
+    else play.py / export_pt2onnx.py 评测与部署
+        CLI->>Task: 加载策略权重执行闭环 rollout（支持导出 ONNX 部署）
+    end
+```
+
 ## 局限与风险
 
 - 本仓偏硬件与入门软件入口，**不等于**官方 Go2 RL 部署栈。
@@ -75,10 +105,8 @@ flowchart LR
 
 ## 关联页面
 
-- [四足机器人](./quadruped-robot.md)
-- [Locomotion](../tasks/locomotion.md)
-- [Unitree](./unitree.md)
-- [unitree_sdk2](./unitree-sdk2.md)
+- [Unitree](./unitree.md) · [unitree_sdk2](./unitree-sdk2.md)
+- [Locomotion](../tasks/locomotion.md) · [Reinforcement Learning](../methods/reinforcement-learning.md)
 - [Robot Model Description and Asset Integration · 机器人模型描述与资产接入](../methods/robot-model-description-workflow.md)：对照 Qmini 提供的全零件 STEP、BOM 与 URDF 模型资产接入流程，完成仿真加载与外部控制栈衔接。
 
 ## 参考来源
@@ -89,4 +117,12 @@ flowchart LR
 ## 推荐继续阅读
 
 - RoboTamer4Qmini：<https://github.com/vsislab/RoboTamer4Qmini>
+- Unitree Qmini 官方仓：<https://github.com/unitreerobotics/Qmini>
+
+## 结论
+
+**Qmini 通过全 3D 打印结构、11 颗 Unitree 8010 电机与完整 BOM/STEP/URDF 资料降低了开源双足硬件门槛，控制算法则依托独立的 `RoboTamer4Qmini`（PPO + LeggedRobotEnv）仓库实现仿真训练与 ONNX 导出。**
+
+- 打印与装配前务必按 `Qmini_DIY.pdf` 表 1.1.1 校准各结构件填充密度与碳纤耗材选型（如侧摆连接件需 PLA-CF/PETG-CF）；
+- 算法训练与仿真部署请直接对接 `vsislab/RoboTamer4Qmini` 的 `train.py` / `export_pt2onnx.py` 链路，主硬件仓仅提供硬件设计与 URDF。
 
