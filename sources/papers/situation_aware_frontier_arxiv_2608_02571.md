@@ -1,4 +1,6 @@
 # Situation Aware Frontier Prioritization for Quadruped Search and Rescue（arXiv:2608.02571）
+- **核对范围：** 已提取并核对 arXiv:2608.02571 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 > 来源归档（ingest）
 

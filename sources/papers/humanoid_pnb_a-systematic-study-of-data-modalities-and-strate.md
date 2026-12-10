@@ -1,4 +1,6 @@
 # A Systematic Study of Data Modalities and Strategies for Co-training Large Behavior Models for Robot Manipulation
+- **核对范围：** 已提取并核对 arXiv:2602.01067 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 > 来源归档（ingest · Robot Learning Paper Notebooks 深读笔记）
 

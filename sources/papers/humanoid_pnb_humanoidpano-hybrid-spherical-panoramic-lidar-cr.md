@@ -1,4 +1,6 @@
 # HumanoidPano: Hybrid Spherical Panoramic-LiDAR Cross-Modal Perception for Humanoid Robots
+- **核对范围：** 已提取并核对 arXiv:2503.09010 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 > 来源归档（ingest · Robot Learning Paper Notebooks progress 待深读）
 

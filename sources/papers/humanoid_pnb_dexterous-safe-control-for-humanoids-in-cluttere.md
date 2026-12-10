@@ -1,4 +1,6 @@
 # Dexterous Safe Control for Humanoids in Cluttered Environments via Projected Safe Set Algorithm
+- **核对范围：** 已提取并核对 arXiv:2502.02858 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 > 来源归档（ingest · Robot Learning Paper Notebooks 深读笔记）
 

@@ -1,4 +1,6 @@
 # Beyond Future Prediction: Denoising as Generative Adaptation for Robot Control
+- **核对范围：** 已提取并核对 arXiv:2609.28339 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 > 来源：[具身智能小站 · 13 篇盘点](../../sources/blogs/wechat_embodied_13_papers_forgetmimic_2026-09-24.md)（2026-09-24）
 

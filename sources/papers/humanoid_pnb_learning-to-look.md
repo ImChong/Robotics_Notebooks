@@ -1,4 +1,6 @@
 # Learning to Look: Seeking Information for Decision Making via Policy Factorization
+- **核对范围：** 已提取并核对 arXiv:2410.18964 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 > 来源归档（ingest · Robot Learning Paper Notebooks 深读笔记）
 

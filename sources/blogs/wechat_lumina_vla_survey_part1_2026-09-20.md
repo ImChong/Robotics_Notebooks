@@ -1,4 +1,6 @@
 # VLA综述：具身智能路线梳理 (一) - 建议收藏
+- **核对范围：** 已通读仓库本地原始抓取正文（sources/raw/wechat_lumina_embodied_practice_album_4608355279393816579.md），核对原文架构与结论。
+- **通读：** 已完成
 
 > 来源归档（blog / 微信公众号 · Lumina 机器人技术指南）
 

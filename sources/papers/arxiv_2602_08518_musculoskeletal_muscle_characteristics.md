@@ -1,4 +1,6 @@
 # Characteristics, Management, and Utilization of Muscles in Musculoskeletal Humanoids: Empirical Study on Kengoro and Musashi
+- **核对范围：** 已提取并核对 arXiv:2602.08518 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 > 来源归档（ingest · arXiv 原文）
 

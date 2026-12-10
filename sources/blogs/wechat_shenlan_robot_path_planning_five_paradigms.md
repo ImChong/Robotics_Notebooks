@@ -1,4 +1,6 @@
 # 机器人路径规划5大主流算法详解：MPC、强化学习、图搜索等
+- **核对范围：** 已通读仓库本地原始抓取正文（sources/raw/wechat_shenlan_robot_path_planning_five_paradigms_2026-09-01.md），核对原文架构与结论。
+- **通读：** 已完成
 
 > 来源归档（blog / 微信公众号）
 

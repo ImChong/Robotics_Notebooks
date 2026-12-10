@@ -1,4 +1,6 @@
 # From RT1 to MolMoAct2: A brief history of VLAs
+- **核对范围：** 已通读仓库本地原始抓取正文（sources/raw/x_starlitmatcha_vla_history_rt1_to_molmoact2_2026-11-01.json），核对原文架构与结论。
+- **通读：** 已完成
 
 > 来源归档（X Article / 个人博客）
 

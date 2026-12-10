@@ -1,4 +1,6 @@
 # HYPERmotion
+- **核对范围：** 已通读仓库本地原始抓取正文（sources/raw/wechat_humanoid_loco_manip_161_2026-06-26.md），核对原文架构与结论。
+- **通读：** 已完成
 
 > 来源归档（ingest · 人形 Loco-Manip 161 篇长文 第 065/161）
 

@@ -1,4 +1,6 @@
 # Sharpa第一次披露学术路线，顺手开源最大的灵巧手触觉数据集
+- **核对范围：** 已通读仓库本地原始抓取正文（sources/raw/wechat_tiannan_sharpa_route_2026-10-22/article.md），核对原文架构与结论。
+- **通读：** 已完成
 
 > 来源归档（blog / 微信公众号）
 

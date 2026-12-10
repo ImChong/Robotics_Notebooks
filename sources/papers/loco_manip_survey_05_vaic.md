@@ -1,4 +1,6 @@
 # VAIC: Vision-Guided Humanoid Agile Object Interaction Control via Decoupled Commands
+- **核对范围：** 已提取并核对 arXiv:2606.09286 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 > 来源归档（ingest · Loco-Manip 8 篇周报 第 05/8）
 

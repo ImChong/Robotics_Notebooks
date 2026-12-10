@@ -1,4 +1,6 @@
 # 机器人数据不是一个池子：示范、失败和接管分别教会模型什么
+- **核对范围：** 已通读仓库本地原始抓取正文（sources/raw/wechat_jushen_qianyan_robot_data_supervision_types_2026-09-14.md），核对原文架构与结论。
+- **通读：** 已完成
 
 > 来源归档（blog / 微信公众号）
 

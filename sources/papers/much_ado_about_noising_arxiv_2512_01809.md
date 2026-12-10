@@ -1,4 +1,6 @@
 # Much Ado About Noising: Dispelling the Myths of Generative Robotic Control（arXiv:2512.01809）
+- **核对范围：** 已提取并核对 arXiv:2512.01809 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 > 来源归档（ingest）
 
