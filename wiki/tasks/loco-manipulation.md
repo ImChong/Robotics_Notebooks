@@ -388,6 +388,8 @@ flowchart TD
 
 ## 关联页面
 
+- [AutoStageRL](../entities/paper-autostagerl.md)：用人类视频生成阶段奖励，在各本体冻结低层上分别训练；评测是仿真，并含环境提供行为。
+
 - [SParseToBody](../entities/paper-sparsetobody.md)：Agent 生成稀疏移动操作计划，冻结 WBC 通过四种机型的 MuJoCo 验证；真机只在后续计划。
 
 - [Ψ0.1](../entities/paper-psi-01.md)：短期视觉目标引导全身动作，区分五分钟例程的里程碑进度与无协助完成。
