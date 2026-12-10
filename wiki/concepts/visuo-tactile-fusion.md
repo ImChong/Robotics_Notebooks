@@ -259,6 +259,8 @@ flowchart LR
 
 ## 关联页面
 
+- [TouchWAM](../entities/paper-touchwam.md) — 区分实测与视频估触，用统一触觉表示和手槽位汇集异构数据。
+
 - [Tacinf](../entities/paper-tacinf.md)：对照触觉适配、目标力监督与低层反馈，以配对仿真／实物协议分别验证。
 
 - [触觉多模态融合综述](../entities/paper-tactile-multimodal-fusion-survey.md) — 从数据、方法、硬件与评测维度组织触觉视觉语言融合；用于区分语义对齐与接触控制证据。

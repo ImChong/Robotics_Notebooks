@@ -85,6 +85,7 @@ SayCan 是“技能提议与可行性结合”的论文实例：对同一技能�
 
 ## 关联页面
 
+- [MobileRUA](../entities/paper-mobilerua.md) — 把跨房间移动与双臂操作拆给目标级和运动级原语；明确区分原语运行频率与模型等待。
 - [机器人使用智能体（RUA）](../concepts/robot-use-agent.md) — RUA 决定要做什么，Harness 规定请求怎么进入执行以及失败如何返回。
 
 - [Phycoder](../entities/paper-phycoder.md)：用有界执行回执替代全历史，直接输出 6DoF 路点块；仿真 RL 的训练信号与真机定性演示分开评估。

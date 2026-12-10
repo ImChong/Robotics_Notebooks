@@ -80,6 +80,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [同作者：VLM 内部发生了什么](./blog-srinivasan-what-happens-inside-a-vlm.md) — 先查视觉证据有没有影响回答，再进入动作表征与物理闭环。
+
 - [动作分块](../methods/action-chunking.md)
 - [视觉语言动作模型](../methods/vla.md)
 - [模仿学习](../methods/imitation-learning.md)
