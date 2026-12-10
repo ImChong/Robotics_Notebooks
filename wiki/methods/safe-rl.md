@@ -109,6 +109,8 @@ CPO 是一种更为严谨的自然梯度法。它在每次更新策略参数 $\t
 
 ## 关联页面
 
+- [人形机器人视觉闪避与姿态恢复](../entities/paper-humanoid-boxing-defense.md) — 用安全到达目标合并过程约束和最终站姿，通过仿真与小样本真机实验分开核对。
+
 - [SAE DQN 换道决策（摘要核验）](../entities/paper-sae-lane-change-dqn-2022.md)：公开摘要提到台架和实车，不能据此推出安全保证。- [Reinforcement Learning](./reinforcement-learning.md)
 - [Control Barrier Function](../concepts/control-barrier-function.md)
 - [Safety Filter](../concepts/safety-filter.md)
