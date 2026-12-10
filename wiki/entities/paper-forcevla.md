@@ -10,7 +10,8 @@ tags:
   - neurips
   - sjtu
 status: complete
-updated: 2026-09-27
+updated: 2026-12-10
+original: ../../sources/papers/forcevla_arxiv_2505_22159.md
 arxiv: "2505.22159"
 venue: "NeurIPS 2025"
 summary: "ForceVLA（NeurIPS 2025，arXiv:2505.22159，SJTU/上海 AI Lab 等）：π₀ 上 FVLMoE 将 6 轴外载 wrench 作 VLM 后一等模态；五任务平均 60.5%（+23.2 pt）；plug 消融 80%；代码待发布。"
@@ -143,6 +144,10 @@ flowchart TB
 ## 源码运行时序图
 
 **不适用**（截至 **2026-09-23**：[项目页](https://sites.google.com/view/forcevla2025) **未列** 官方 GitHub/HF；论文声明 code/data will be released at website）。
+
+## 工程实践
+
+- 系统要求在 π₀ 基座上接入 6 轴外载 F/T wrench（经线性投影进入 VLM 后的 FVLMoE `E=4, top-1` 稀疏混合专家层）；实验表明切忌在 VLM 前做早期力特征融合（plug 任务归零）。
 
 ## 局限与风险
 

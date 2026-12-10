@@ -21,6 +21,8 @@ related:
   - ../../roadmap/depth-embodied-data.md
 sources:
   - ../../sources/blogs/wechat_airs_embodied_data_five_routes_2026-09-15.md
+original:
+  - ../../sources/blogs/wechat_airs_embodied_data_five_routes_2026-09-15.md
 ---
 
 > **Query 产物**：本页由以下问题触发：「具身智能数据采集有哪些技术路线？各路线装备分支与代表案例是什么？」

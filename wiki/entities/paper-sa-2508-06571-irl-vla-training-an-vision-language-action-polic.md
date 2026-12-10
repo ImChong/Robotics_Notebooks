@@ -19,6 +19,7 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2508_06571_irl-vla-training-an-vision-language-acti.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original: ../../sources/papers/sun_awesome_wm_2508_06571_irl-vla-training-an-vision-language-acti.md
 ---
 
 # IRL-VLA
@@ -101,7 +102,15 @@ Training a VLA policy via reward world model.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **奖励世界模型（RWM）与闭环 PPO 微调**：依据 `arXiv:2508.06571`，IRL-VLA 先构建逆向强化学习驱动的奖励世界模型对多候选自车轨迹打分，再以闭环 PPO 微调 VLA 驾驶策略；经核查清单元数据所附 `https://github.com/lidarcrafter/toolkit` 实为另一篇论文 `LiDARCrafter`（`arXiv:2508.03692`）工具包，IRL-VLA 本身暂未挂载对应官方代码仓。
+
+## 源码运行时序图
+
+> 不适用：经核查，清单元数据所列 `https://github.com/lidarcrafter/toolkit`（`f42985a`）实为 `LiDARCrafter: Dynamic 4D World Modeling from LiDAR Sequences`（`arXiv:2508.03692`）代码仓，并非 `IRL-VLA`（`arXiv:2508.06571`）官方实现，故无对应可运行官方源码入口可供绘制时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

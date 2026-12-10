@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2507_19468_dino-world-back-to-the-features-dino-as.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original: ../../sources/papers/sun_awesome_wm_2507_19468_dino-world-back-to-the-features-dino-as.md
 ---
 
 # DINO-World
@@ -99,7 +100,15 @@ Uses DINO features as a foundation for video world models.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **冻结 DINOv2 特征空间与世界预测器规模权衡**：依据 `arXiv:2507.19468`，DINO-World 在冻结 DINOv2 表征上训练未来特征预测器，可在不重建像素的情况下同时兼顾 IntPhys 物理直觉评测与中期语义分割预测；扩展时需注意预测器容量对长时程一致性的边际效应（清单未附带公开源码）。
+
+## 源码运行时序图
+
+> 不适用：本条目为基于 `arXiv:2507.19468` 的论文实体节点，清单元数据未绑定可运行官方源码仓库，无源码入口可供绘制运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

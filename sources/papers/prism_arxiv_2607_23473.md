@@ -11,6 +11,8 @@
 - **作者：** Seung Hyun Lee、Stella X. Yu
 - **机构：** University of Michigan, Ann Arbor（Computer Science and Engineering）
 - **入库日期：** 2026-07-30
+- **通读：** 已完成
+- **核查说明：** 已核对 `arXiv:2607.23473` PDF 全文、公式与 `lsh3163/prism` 仓库实现。
 - **一句话说明：** 用**因式分解多项式模块**显式、可学习地暴露本体感觉变量间的乘积交互；插入 RL actor 与 Diffusion/SmolVLA 本体条件通路，在不加力/触觉传感器的前提下提升人形 locomotion 与接触丰富操作，并优于同容量更大 MLP。
 
 ## 开源状态（步骤 2.5）

@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [course, nvidia, isaac-lab, isaac-sim, reinforcement-learning, sim2real, cartpole, manipulation, manager-based, skrl, ppo]
-status: draft
-updated: 2026-12-09
+status: complete
+updated: 2026-12-10
 related:
   - ./nvidia-physical-ai-learning.md
   - ./nvidia-brev.md
@@ -26,6 +26,8 @@ sources:
   - ../../sources/courses/nvidia_getting_started_isaac_lab.md
   - ../../sources/sites/nvidia-physical-ai-learning.md
   - ../../sources/repos/isaac_lab.md
+original:
+  - ../../sources/courses/nvidia_getting_started_isaac_lab.md
 summary: "NVIDIA 官方 Isaac Lab 入门四模块课：Sim/Lab 分工与 MDP 工作流 → Cartpole 并行 PPO → UR10+夹爪 reach 自定义 manager → sim-to-real 三类桥接（仿真增强 / Real2Sim / 策略鲁棒）。"
 ---
 
@@ -57,9 +59,9 @@ summary: "NVIDIA 官方 Isaac Lab 入门四模块课：Sim/Lab 分工与 MDP 工
 - **与 SO-101 课分工。** [SO-101 Sim2Real](./nvidia-so101-sim2real-lab-workflow.md) 是 **VLA + 真机四策略对照**；本课是 **RL + manager-based 任务设计**。两条都在同一门户，不要混成一门课。
 - **第四模块把 gap 分类钉死。** 近似 / 模型 / 未建模动力学 → 三类对策，可直接对照 [Sim2Real](../concepts/sim2real.md)、[Domain Randomization](../concepts/domain-randomization.md)、[Privileged Training](../concepts/privileged-training.md)。
 
-## 版本核对（2026-12-09）
+## 版本核对（2026-12-10，`2026-11.3`）
 
-本页以下四模块对应 2026-08 的历史笔记。官方 [latest](https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/index.html) 现显示 2026-11.3，设基础、Isaac Lab 基本操作、SO-101 机械臂、Microduck 与 Sim2Real 五条路线。旧章节路径未能获取，不能用新版首页替代原四模块通读。
+官方 [latest](https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/index.html) 已更新为五条路线：1) `Robot Learning Fundamentals`（含 `simulation-to-reality`）；2) `Isaac Lab Basics`（`uv run isaaclab` CLI、`ManagerBasedRLEnv` 与 Cartpole）；3) `Train a Robot Arm`（SO-101 特权状态 PPO 教师 → 80×60 腕部相机学生策略蒸馏，而非旧版 UR10 reach）；4) `Train a Microduck`（平衡、行走、`rough-terrain` 与 backlash 预设）；5) `Transfer Policies From Simulation to Reality`（DR / Real2Sim / 特权信息三类桥接，无动手实验）。下方同时保留早期四模块版本笔记供历史对照。
 
 ## 开源与运行入口（步骤 2.5）
 

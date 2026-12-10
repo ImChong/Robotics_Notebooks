@@ -3,7 +3,8 @@
 type: entity
 tags: [repo, mavlink, px4, api, uav, offboard, companion-computer, linux-foundation]
 status: complete
-updated: 2026-09-05
+updated: 2026-12-10
+original: ../../sources/repos/mavsdk.md
 related:
   - ../overview/multirotor-simulation-planning-control-stack.md
   - ./px4-autopilot.md
@@ -17,7 +18,9 @@ summary: "MAVSDK 是 MAVLink 兼容飞控（PX4、ArduPilot）的 C++20 库与�
 
 # MAVSDK
 
-**MAVSDK**（[mavlink/MAVSDK](https://github.com/mavlink/MAVSDK)）把 **MAVLink** 报文封装为可维护的 **插件式服务**，是伴机电脑、地面站原型与自动化测试里连接 [PX4 Autopilot](./px4-autopilot.md) 的主流 API 层之一。
+## 一句话定义
+
+**MAVSDK**（[mavlink/MAVSDK](https://github.com/mavlink/MAVSDK)）是将 **MAVLink** 报文封装为类型化插件服务（Action、Offboard、Mission、Telemetry、Param）的 C++20 库与多语言绑定，用于在伴机侧安全对接 PX4 与 ArduPilot 飞控。
 
 ## 英文缩写速查
 
@@ -32,7 +35,7 @@ summary: "MAVSDK 是 MAVLink 兼容飞控（PX4、ArduPilot）的 C++20 库与�
 - **与规划栈解耦**：[EGO-Planner Swarm](./ego-planner-swarm.md) 等输出位置/速度设定点后，常经 MAVSDK **Offboard** 送入飞控。
 - 与 [XTDrone](./xtdrone.md) 教程栈中的 MAVROS 为 **同层替代**（MAVSDK 更轻，MAVROS 与 ROS 生态绑定更深）。
 
-## 核心结构/机制
+## 核心原理与结构/机制
 
 | 插件/服务 | 典型用途 |
 |-----------|----------|
@@ -44,7 +47,12 @@ summary: "MAVSDK 是 MAVLink 兼容飞控（PX4、ArduPilot）的 C++20 库与�
 
 连接方式：UDP（SITL 默认 `14540`）、串口或 TCP；支持 C++、Python、Swift 等绑定。
 
-## 常见误区或局限
+## 工程实践
+
+- 通过 `add_any_connection("udp://:14540")` 连接 SITL 或串口/TCP 飞控节点，注册 `Offboard` / `Action` / `Mission` 插件并周期发送位置或速度设定点。
+- Offboard 链路中断时需在飞控侧保留 failsafe（悬停、降落或返航），避免单靠伴机脚本决定安全动作。
+
+## 局限与风险：常见误区或局限
 
 - **误区：MAVSDK 等于飞控** — 它只在伴机侧；闭环仍在 PX4 固件内。
 - **局限：Offboard 超时** — 设定点中断需有 failsafe 策略（悬停/降落/返航）。

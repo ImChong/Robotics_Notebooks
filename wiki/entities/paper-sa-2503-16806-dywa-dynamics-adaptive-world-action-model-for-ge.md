@@ -24,6 +24,7 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_ref_283b7da95c4145cf56d0_dywa-dynamics-adaptive-world-action-mode.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+original: ../../sources/papers/sun_awesome_wm_2503_16806_dywa-dynamics-adaptive-world-action-mode.md
 ---
 
 # DyWA
@@ -107,7 +108,27 @@ Dynamics-adaptive world action model for generalizable non-prehensile manipulati
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **两阶段 Teacher RL + 多视角视觉蒸馏**：官方仓（`jiangranlv/DyWA @ 52eeee0`）在 `dywa/exp/train/` 组织了完整的 `train_teacher_stage1.sh` / `train_teacher_stage2.sh`（调用 `train_ppo_arm.py` 与 `rma.py` 特权动力学适配器）与 `train_distill_*.sh`（调用 `distill_ppo_arm.py` / `distill.py`），最后通过 `eval_student_unseen_obj.sh` 验证对未见非抓取操作物体的动力学适应性。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    participant Teacher as train_teacher_stage1/2.sh (train_ppo_arm.py)
+    participant RMA as dywa/exp/train/rma.py & cube/push_env_wrappers
+    participant Distill as train_distill_*.sh (distill_ppo_arm.py)
+    participant Eval as eval_student_unseen_obj.sh (test_rma.py)
+
+    Note over Teacher,Eval: 依据 jiangranlv/DyWA @ 52eeee0
+    Teacher->>RMA: 以特权物理参数 + 点云观察训练 Teacher PPO 与动力学编码器
+    RMA-->>Distill: 导出 Teacher 策略与特权潜空间特征目标
+    Distill->>Distill: 从单目/三视角RGB与历史动作蒸馏视觉 Student 世界动作策略
+    Distill-->>Eval: 在 unseen object 非抓握推拉任务上运行闭环评测
+```
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

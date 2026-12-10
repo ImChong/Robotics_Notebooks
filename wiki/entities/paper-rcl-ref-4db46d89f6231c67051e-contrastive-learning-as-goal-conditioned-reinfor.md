@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_ref_4db46d89f6231c67051e_contrastive-learning-as-goal-conditioned.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+original: ../../sources/papers/rcl_awesome_wam_ref_4db46d89f6231c67051e_contrastive-learning-as-goal-conditioned.md
 ---
 
 # Contrastive Learning as Goal-Conditioned Reinforcement Learning
@@ -119,7 +120,15 @@ flowchart LR
 - **离线扩展与容量效应**：加入行为克隆正则并将 critic 集成从 2 个扩展到 5 个网络后，在 D4RL AntMaze 5/6 基准上超越 IQL 与 TD3+BC。
 - **适用边界**：论文方法与理论推导目前仅适用于目标条件（goal-conditioned）RL 设定，向任意通用奖励函数的 RL 推广仍为开放问题；理论收敛证明所需的轨迹过滤 `ExcludeTraj` 在实际训练中被移除（消融显示会降性能）。
 
-## 常见误区
+## 工程实践
+
+- **清单/论文落地检查**：以对比表示学习等价拟合目标条件折扣状态占据测度 $Q^\pi_{s_g}(s, a)$ 时，负样本与未来视野几何分布采样比直接决定价值尺度校准精度；本清单索引节点未挂载本地官方仓库，具体超参需回查 NeurIPS 2022 原文与配套实现。
+
+## 源码运行时序图
+
+> 不适用：本条目为基于 NeurIPS 2022 原文索引的论文实体节点，清单元数据未绑定可运行官方源码仓库，无源码入口可供绘制运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

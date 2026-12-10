@@ -8,6 +8,8 @@
 - **官方文档：** <https://developers.openai.com/codex>
 - **许可证：** Apache-2.0
 - **入库日期：** 2026-10-03
+- **通读：** 已完成
+- **核查说明：** 已检出 `openai/codex @ d808db4` 核对 `README.md`、`codex-cli/`、`codex-rs/` 与 `sdk/typescript/` 结构。
 - **一句话说明：** OpenAI 开源的本地编码代理命令行实现，包含 Rust 工作区、跨平台 CLI 安装包装层与调用 CLI 的 TypeScript SDK。
 
 ## 仓库结构与运行方式

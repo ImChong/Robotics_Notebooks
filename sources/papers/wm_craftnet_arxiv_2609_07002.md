@@ -8,6 +8,8 @@
 - **arXiv abs：** <https://arxiv.org/abs/2609.07002>
 - **PDF：** <https://arxiv.org/pdf/2609.07002>
 - **提交日期：** 2026-09-07
+- **通读：** 已完成
+- **核查说明：** 已核对 `arXiv:2609.07002v1` PDF 全文 WSM+PPO 两阶段手内旋转与 `sharpa-robotics/WM-Craftnet`。
 - **会议：** CoRL 2026（Austin, Texas, USA）
 - **项目页：** <https://wmcraftnet.github.io/>
 - **机构：** Sharpa Robotics

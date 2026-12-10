@@ -9,7 +9,7 @@ tags:
   - survey
   - technology-map
 status: complete
-updated: 2026-09-24
+updated: 2026-12-10
 related:
   - ../concepts/tactile-sensing.md
   - ../concepts/visuo-tactile-fusion.md
@@ -36,13 +36,18 @@ sources:
   - ../../sources/papers/touchworld_arxiv_2607_07287.md
   - ../../sources/papers/vitacworld_arxiv_2607_22530.md
   - ../../sources/papers/vision_based_tactile_intelligence_arxiv_2608_15490.md
+original:
+  - ../../sources/papers/vision_based_tactile_intelligence_arxiv_2608_15490.md
+  - ../../sources/papers/touchworld_arxiv_2607_07287.md
 ---
 
 # 触觉智能九篇论文阅读地图
 
 > **本页定位**：为 **2026-09-23 九篇触觉 batch ingest** 提供按 **硬件/SSL → VTLA → Foundation/WM → Survey** 四层组织的阅读坐标；方法细节与实验表见各实体页，不复述公式。
 
-## 一句话观点
+## 一句话定义
+
+**触觉智能九篇地图**按「硬件/SSL 表征 → VTLA 策略 → 触觉世界模型 → VBTS 综述」组织九篇代表工作，给出选型与开源核查坐标。
 
 **触觉智能正从「传感器单点」走向「可维护硬件 + SSL 表征 + 力/语义对齐 VTLA + 触觉世界模型」的分层栈——选型时先定层（硬件/表征/策略/WM），再打开对应实体页核对开源状态与指标。**
 
@@ -57,7 +62,7 @@ sources:
 | MoE | Mixture of Experts | ForceVLA FVLMoE |
 | TaF | Tactile-Force | TaF-VLA 对齐范式 |
 
-## 为什么单独做这张地图
+## 为什么重要（为何单独做这张地图）
 
 - 九篇覆盖 **磁皮肤、VBTS SSL、四条 VTLA 路线、两个 WM/foundation、一篇 VBTS 综述**，横向对照成本高。
 - 各实体页已写入 **开源核查（2026-09-23）** 与 **可引用指标**；本页只做分层索引与选型提示。
@@ -137,6 +142,11 @@ flowchart TB
 - [接触丰富操作](../concepts/contact-rich-manipulation.md) — 插入/擦板/fragile 任务语境
 - [VLA](../methods/vla.md) — π₀、flow matching、VTLA 骨干
 - [Awesome Touch 技术地图](./sun-awesome-touch-technology-map.md) — 65 篇策展清单
+
+## 工程实践与局限与风险
+
+- **复现起步：** 若需马上跑通开源依赖，先从 AnySkin（磁皮肤硬件）与 Sparsh（SSL 编码器）入手；多数 VTLA 与触觉世界模型截止入库日仅开放项目页/部分脚本，需先核对各自实体页的源码状态。
+- **局限：** 本地图不替代各篇消融详情；不同传感器模态（磁阵列 vs VBTS vs 6 轴 F/T）下的实验任务与评估协议不完全可比。
 
 ## 结论
 

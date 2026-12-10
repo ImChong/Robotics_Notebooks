@@ -27,6 +27,7 @@ sources:
   - ../../sources/papers/proactive_ai_superintelligent_agents.md
   - ../../sources/sites/proactive-ai-superintelligent-agents-site.md
   - ../../sources/repos/proactive-ai-superintelligent-agents.md
+original: ../../sources/papers/proactive_ai_superintelligent_agents.md
 summary: "Proactive AI for Superintelligent Agents（UIUC / Google / Stanford / Berkeley / CMU，2026，203 页综述）：把主动性定义为行使被委托的剩余裁量，提出六项能力（感知、预判、议程、裁决、行动、适应）与三层评估，并比较 13 个应用领域的主动性与授权。"
 ---
 
@@ -212,9 +213,13 @@ flowchart LR
 1. 对机器人：论文判断已部署的具身系统多为反应式自主或有界主动（§6.4、表 16），本页数字都是论文引述他人的结果，不是本文实验。
 2. 论文的六项能力与三层评估是组织文献的框架，没有在统一基准上验证；引用时宜作为分析语言，而不是结论性证据。
 
-## 官方仓库与源码运行时序图
+## 工程实践
 
-仓库是**综述配套资源**（文献库、网站、PDF），**没有可运行的主动式智能体实现**；唯一脚本 `scripts/papers.py` 是文献库工具。以下时序图来自对 `readme` 子命令的静态阅读（**未运行**，本环境拒绝执行仓库代码）：
+- **以文献索引与校准光谱作系统设计对照：** 综述整理 6 项主动能力、4 道裁决门及 13 领域自主梯度，适合作为机器人/AI 系统架构设计检查表，但各行业案例数据仍须回溯原始部署系统。
+
+## 源码运行时序图
+
+仓库（`EmpathYang/Proactive-AI-for-Superintelligent-Agents @ 92b51a6`）是**综述配套资源**（文献库、网站、PDF），**没有可运行的主动式智能体实现**；唯一脚本 `scripts/papers.py` 是文献库工具。以下时序图来自对 `readme` 子命令的静态阅读（**未运行**，本环境拒绝执行仓库代码）：
 
 ```mermaid
 sequenceDiagram

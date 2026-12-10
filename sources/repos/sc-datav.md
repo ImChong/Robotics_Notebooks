@@ -7,6 +7,8 @@
 - **作者：** knight-L
 - **链接：** https://github.com/knight-L/sc-datav
 - **演示：** https://knight-l.github.io/sc-datav/（归档：[sites/sc-datav.md](../sites/sc-datav.md)）
+- **通读：** 已完成
+- **核查说明：** 已核对 `knight-L/sc-datav @ c1aebf1` `README.md` 与前端源码入口。
 - **入库日期：** 2026-09-29
 - **一句话说明：** **Three.js + React 19 + ECharts** 的 3D 地图数据可视化大屏：四川省 GeoJSON 轮廓精确挤出、飞线/扫光动画、多图表联动、Leva 实时调参、autofit 多分辨率适配。
 - **开源状态：** **已开源** — Apache-2.0；`pnpm dev` / `pnpm build` 可本地复现；无后端与实时数据管道（演示数据在前端静态 JSON）。

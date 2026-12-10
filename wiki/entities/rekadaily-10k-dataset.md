@@ -18,6 +18,7 @@ related:
 sources:
   - ../../sources/sites/rekadaily-10k.md
   - ../../sources/datasets/rekadaily-10k-raw.md
+original: ../../sources/sites/rekadaily-10k.md
 ---
 
 # RekaDaily-10k（家务第一人称视频数据集）

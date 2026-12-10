@@ -7,6 +7,8 @@
 - **类型：** paper / sequence-modeling / empirical-comparison
 - **arXiv：** <https://arxiv.org/abs/1412.3555> · PDF：<https://arxiv.org/pdf/1412.3555.pdf>
 - **入库日期：** 2026-09-21
+- **核对范围：** 核对 [arXiv:1412.3555v1](https://arxiv.org/abs/1412.3555) 全文 PDF（23,960 字：GRU vs LSTM vs tanh-RNN 在 polyphonic music 与语音建模的消融比较）。
+- **通读：** 已完成
 - **一句话说明：** 在 **polyphonic music modeling** 与 **speech signal modeling** 上系统对比 **tanh RNN / LSTM / GRU**，结论：**门控单元显著优于 tanh RNN，GRU 与 LSTM 性能相当**。
 
 ## 核心摘录（面向 wiki 编译）

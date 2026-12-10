@@ -6,6 +6,8 @@
 - **类型：** 开源 C++ 推理框架（无第三方运行时依赖）
 - **仓库：** https://github.com/Tencent/ncnn
 - **入库日期：** 2026-06-25
+- **通读：** 已完成
+- **核查说明：** 已检出 `Tencent/ncnn @ 3c87e84` 核对 `README.md`、`src/net.cpp` 与 `examples/yolov8.cpp`。
 - **一句话说明：** 腾讯开源的 **移动端/嵌入式高性能推理框架**：纯 C++、**无 BLAS 等第三方依赖**，深度优化 **ARM NEON** 与 **Vulkan GPU**；通过 **pnnx** 等工具从 **PyTorch / ONNX** 转换；广泛用于 **Android/iOS 感知**（YOLO 系、人脸检测等）；机器人语境下适合 **ARM 机载视觉、资源极紧的 CNN 推理**，与人形 **高频策略 C++ 环**（多走 ORT/TRT）形成分工。
 - **沉淀到 wiki：** [ncnn](../../wiki/entities/ncnn.md)
 

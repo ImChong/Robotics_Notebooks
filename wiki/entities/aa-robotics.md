@@ -2,7 +2,8 @@
 type: entity
 tags: [robotics, embodied-ai, benchmark, manipulation, coding-agent, physical-evaluation]
 status: complete
-updated: 2026-10-21
+updated: 2026-12-10
+original: ../../sources/sites/artificial-analysis-aa-robotics.md
 project_id: aa-robotics
 project: https://artificialanalysis.ai/articles/aa-robotics
 related:
@@ -18,6 +19,8 @@ summary: "Artificial Analysis 的 AA-Robotics v0.1：用 coding-agent Harness �
 
 # AA-Robotics v0.1
 
+## 一句话定义
+
 **AA-Robotics v0.1** 是 Artificial Analysis 于 2026-10-14 发布的具身智能研究预览：让通用语言模型在 coding-agent Harness 中直接操控真机械臂，测量其理解、规划和物理执行能力。
 
 ## 英文缩写速查
@@ -30,7 +33,11 @@ summary: "Artificial Analysis 的 AA-Robotics v0.1：用 coding-agent Harness �
 | HTTP | Hypertext Transfer Protocol | 控制容器与机械臂之间的接口协议 |
 | Zero-shot | Zero-shot evaluation | 任务执行前不针对该任务进行示例训练 |
 
-## 评测设置
+## 为什么重要
+
+它在统一 HTTP API 与四视角相机输入下量化通用 coding agent 控制真机的能力与时间/成本开销（每项任务平均约 30 分钟 vs 人工 20 秒），把「推理正确率」与「执行延迟、接触恢复」并置为可见指标。
+
+## 核心原理：评测设置
 
 模型运行在隔离容器，得到简短的机械臂型号、HTTP 控制 API 与任务完成提交方式说明；可读取桌面三台相机与机械臂腕部相机画面，并在容器内编写、运行代码来规划和发送动作。硬件为 Hiwonder NexArm，文章仅注明 6 轴（5 关节与夹爪），没有提供更多规格。GPT 系列通过 Codex，Claude 系列通过 Claude Code，Gemini 4 Argon 通过 Antigravity，均设置为 high effort。
 
@@ -74,13 +81,18 @@ flowchart LR
   Container -->|"提交任务完成"| Score["评测计分（完成 100 分 / 部分进度得分 -> 跨任务平均分）"]
 ```
 
-## 如何解读
+## 工程实践与局限
+
+### 工程实践
 
 - **速度不是独立于能力的维度。** 长时间观察和推理、反复试探与恢复都会拉长任务耗时；效率优化不能只缩短模型思考，也需减少无效动作。
+- **开源与复现：** 截至 2026-10-21，官方文章未列公开代码仓库或可复现实验 Harness；评测 API 与容器细节也未完全披露。
+
+### 局限与风险
+
 - **抓取只是失败链的一环。** 原文错误记录包含空抓、夹持后滑落、错位放置，以及接触时推走其他物体等问题。
 - **判断与控制耦合。** 识别几何关系、预测碰撞、判断是否完成、根据反馈改变策略共同决定最终得分。八项任务覆盖面有限，不能直接外推到移动操作、人机协作或开放环境。
 - **分数应与设置一起读。** 这是一个机械臂、八个桌面任务、各家 coding-agent 产品与 high-effort 配置下的研究预览，不是通用机器人能力的完整排名。
-- **开源与复现：** 截至 2026-10-21，官方文章未列公开代码仓库或可复现实验 Harness；评测 API 与容器细节也未完全披露。
 
 ## 与相关基准的关系
 
@@ -96,3 +108,8 @@ AA-Robotics 是以语言模型 coding agent 为控制主体的真机桌面操作
 - [Artificial Analysis 原文](https://artificialanalysis.ai/articles/aa-robotics)
 - [Manipulation](../tasks/manipulation.md)
 - [仿真 vs 真机评测 gap](../concepts/sim-vs-real-eval-gap.md)
+
+## 推荐继续阅读
+
+- [Artificial Analysis: AA-Robotics v0.1](https://artificialanalysis.ai/articles/aa-robotics)
+- [RoboDojo](./robodojo.md)

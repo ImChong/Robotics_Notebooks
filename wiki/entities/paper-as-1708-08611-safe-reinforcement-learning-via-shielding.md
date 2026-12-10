@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_1708_08611_safe-reinforcement-learning-via-shieldin.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+original: ../../sources/papers/lc_awesome_sim2real_1708_08611_safe-reinforcement-learning-via-shieldin.md
 ---
 
 # Safe reinforcement learning via shielding
@@ -102,7 +103,15 @@ LongchaoDa AwesomeSim2Real 收录；分组 Action / Action Space Scale。 本页
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **安全规范前置核验：** 将 Shielding 机制接入强化学习策略前，需对照 `arXiv:1708.08611` 严格形式化定义安全片段 $\varphi_s$、状态抽象粒度与真机硬约束边界，不能以清单导读替代形式化安全证明。
+
+## 源码运行时序图
+
+不适用：本页为 `LongchaoDa/AwesomeSim2Real @ 8bad5c3` 策展清单论文索引节点（清单未绑定独立官方代码仓库）；原理核对请以 `arXiv:1708.08611` 原文为准。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的分组标签当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

@@ -2,7 +2,8 @@
 type: entity
 tags: [benchmark, navigation, habitat, system-one-model, jev, dimos, quadruped, object-goal-navigation]
 status: complete
-updated: 2026-10-01
+updated: 2026-12-10
+original: ../../sources/sites/dimensional_research_can_jev_nav.md
 related:
   - ./dimensionalos-dimos.md
   - ./typesafe-jev.md
@@ -44,7 +45,7 @@ summary: "Dimensional「Can Jev Nav? / Nav Arena」：133 Habitat 家庭、327 o
 - **工具 vs 纯推理的分工证据：** **Dimcode + Navigate()** 仍 **~0.74 mean SPL / 88.4% arrived**，高于 **Astra Pi（0.52 / 76%）** 与 **Jev（0.26 / 46%）**——支持「**毫秒级规划/技能 + 慢环 LLM**」分层，而非让 S1 单独闭环长距导航。
 - **复现锚在 dimOS：** 套件 `dimos.evals.suites.habitat_nav`、分支 `feat/typesafe-world-state` 与 [DimOS 导航能力文档](https://github.com/dimensionalOS/dimos/blob/main/docs/capabilities/navigation/index.md) 绑定，便于对照 **Go2 真机栈** 与 **habitat-nav 仿真蓝图**。
 
-## 核心结构
+## 核心原理与结构
 
 | 模块 | 作用 |
 |------|------|

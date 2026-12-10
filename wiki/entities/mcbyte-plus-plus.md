@@ -4,7 +4,8 @@ project_id: mcbyte-plus-plus
 arxiv: "2608.15688"
 tags: [tracking, multi-object-tracking, computer-vision, sports-analytics, re-identification, inria, opensource]
 status: complete
-updated: 2026-10-08
+updated: 2026-12-10
+original: ../../sources/papers/mcbyte-plus-plus_arxiv_2608_15688.md
 project: https://github.com/tstanczyk95/McBytePlusPlus
 code: https://github.com/tstanczyk95/McBytePlusPlus
 related:
@@ -19,7 +20,9 @@ summary: "McByte++ 是 Inria STARS 的免训练体育多目标跟踪系统，在
 
 # McByte++：无训练的长时体育多目标跟踪
 
-**McByte++** 是 Inria STARS 开发的体育视频多目标跟踪系统：它在 McByte 的检测跟踪框架上整合轻量掩码传播、条件相机运动补偿和在线行人再识别（Re-ID），以便球员被遮挡或离开画面后重新出现时继续沿用原 ID。
+## 一句话定义
+
+**McByte++** 是 Inria STARS 开发的无训练多目标跟踪管线，在 McByte 基础上结合轻量掩码传播、条件相机运动补偿（CMC）与在线 Re-ID，用于在长时遮挡与目标出入画面后恢复原 ID。
 
 ## 英文缩写速查
 

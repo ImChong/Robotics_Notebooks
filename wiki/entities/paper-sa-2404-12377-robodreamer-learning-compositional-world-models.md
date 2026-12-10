@@ -18,6 +18,7 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2404_12377_robodreamer-learning-compositional-world.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original: ../../sources/papers/sun_awesome_wm_2404_12377_robodreamer-learning-compositional-world.md
 ---
 
 # RoboDreamer
@@ -98,7 +99,27 @@ Learns compositional world models for robot imagination.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **组合文本解析与 DDP 训练配置**：官方仓（`rainbow979/robodreamer @ 62aeebc`）通过 `train_rtx.py`（依赖 `LOCAL_RANK`/`WORLD_SIZE` 环境变量，默认 `--image_size 64 --H 8 --skip 8`）训练 `GoalGaussianDiffusion` 与 `Unet` 组合视频扩散模型；多模态组合条件解析需先用 `datasets_rtx.py` 对齐语言与边界框/分割等辅助条件。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    participant Script as bash_slurm.sh / train_rtx.py
+    participant Data as datasets_rtx.py & T5/CLIP TextEncoder
+    participant Diff as goal_diffusion_rtx.py (GoalGaussianDiffusion + Trainer)
+    participant Net as unet.py (Unet) & validation.py
+
+    Note over Script,Net: 依据 rainbow979/robodreamer @ 62aeebc
+    Script->>Data: init_config(save_id) 初始化 DDP 并读取 RT-X 视频帧与多条件标签
+    Data-->>Diff: 传入语言拆分短语、BBox/掩码条件与目标帧序列
+    Diff->>Net: 组合条件去噪预测未来机器人操作视频帧
+    Net-->>Script: Trainer 周期性保存样本并通过 validation.py 检验框条件对齐
+```
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

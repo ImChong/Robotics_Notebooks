@@ -12,6 +12,8 @@
 - **项目页：** https://phonebot.dev（归档见 [phonebot-project.md](../sites/phonebot-project.md)）
 - **开放状态：** 论文称软硬件完全开源；项目页现列硬件 CAD、BOM、STEP、打印件与装配教程，许可为 CC BY-NC 4.0。页面仍未提供可核验的软件源码仓库链接（核查日 2026-10-22）
 - **入库日期：** 2026-10-12
+- **核对范围：** 核对 [arXiv:2610.08737v1](https://arxiv.org/abs/2610.08737) 全文 PDF（42,174 字：机械规格、Android TFLite + UDP 架构、MuJoCo/MJX 非对称 PPO 与矢状面镜像消融、手机 CPU 实测及 CC BY-NC 4.0 硬件开放状态）。
+- **通读：** 已完成
 
 ## 论文要解决的问题
 

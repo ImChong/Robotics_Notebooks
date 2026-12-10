@@ -11,6 +11,8 @@
 - **维护者 / 机构：** OpenAI（`openai`）
 - **语言：** TypeScript（主）+ 捆绑 plugin（含 Python 脚本）
 - **入库日期：** 2026-08-08
+- **通读：** 已完成
+- **核查说明：** 已核查 `openai/codex-security @ 8c336b9` 仓库结构与 `developers.openai.com/codex/security` 文档。
 - **核查日规模：** 约 9.3k★ / 639 forks；发布 **0.1.8**（2026-08-07）
 - **一句话说明：** OpenAI 开源的应用安全扫描 CLI 与 TypeScript SDK：用 Codex agent 发现、校验并辅助修复代码漏洞；支持 SARIF/CSV/JSON 导出、deep scan、容器化 bulk-scan 与 CI 严重度门禁。
 

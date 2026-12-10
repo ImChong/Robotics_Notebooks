@@ -8,6 +8,8 @@
 - **编号：** 454/564
 - **入库日期：** 2026-09-25
 - **arXiv：** 2412.15109
+- **通读：** 已完成
+- **核查说明：** 已提取并核对 `arXiv:2412.15109` 论文 PDF 全文及官方仓库 `InternRobotics/Seer @ ee228e1`（`eval_calvin.py`、`eval_libero.py`、`deploy.py`）。
 - **出处：** ICLR 2025
 - **提交日：** —
 - **论文：** <https://iclr.cc/virtual/2025/poster/28455>

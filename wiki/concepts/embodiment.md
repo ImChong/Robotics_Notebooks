@@ -2,7 +2,7 @@
 type: concept
 tags: [robotics, cross-embodiment, morphology, policy-interface]
 status: complete
-updated: 2026-11-17
+updated: 2026-12-10
 summary: "机器人本体（embodiment）指约束策略感知与行动的身体、传感器、执行器及控制接口；跨本体数据格式一致不保证动作语义、时序或任务可行性一致。"
 related:
   - ./urdf-robot-description.md
@@ -11,6 +11,9 @@ related:
   - ../entities/inspect-robots.md
   - ../entities/paper-saycan.md
   - ../methods/vla.md
+original:
+  - ../../sources/papers/saycan_arxiv_2204_01691.md
+  - ../../sources/blogs/ted_xiao_embodied_three_eras_primary_refs.md
 sources:
   - ../../sources/repos/robocurve_inspect_robots_unitree_g1.md
   - ../../sources/papers/saycan_arxiv_2204_01691.md

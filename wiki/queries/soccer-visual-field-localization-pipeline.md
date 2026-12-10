@@ -2,7 +2,7 @@
 type: query
 tags: [soccer, localization, perception, ekf, robocup, humanoid, computer-vision, selection-loop]
 status: complete
-updated: 2026-09-05
+updated: 2026-12-10
 related:
   - ../methods/soccer-field-line-detection.md
   - ../methods/visual-line-matching-localization.md
@@ -15,6 +15,9 @@ related:
   - ../entities/tennis-vision.md
 sources:
   - ../../sources/courses/shenlan_humanoid_system_theory_practice.md
+  - ../../sources/repos/roboflow_sports.md
+  - ../../sources/repos/tennis-vision.md
+original:
   - ../../sources/repos/roboflow_sports.md
   - ../../sources/repos/tennis-vision.md
 summary: "足球机器人视觉场线定位端到端流水线：场线/交点检测 → 线匹配数据关联 → EKF 融合，合三个课程方法为一条抗抖 (x,y,θ) 位姿落地。"

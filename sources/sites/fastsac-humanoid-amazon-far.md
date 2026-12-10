@@ -10,6 +10,8 @@
 - **机构：** Amazon FAR（Frontier AI & Robotics）
 - **作者（页面）：** Younggyo Seo*, Carmelo Sferrazza*, Juyue Chen, Guanya Shi, Rocky Duan, Pieter Abbeel（* equal contribution）
 - **入库日期：** 2026-09-21
+- **核对范围：** 核对 [arXiv:2512.01996](https://arxiv.org/abs/2512.01996) 全文 PDF（40,567 字）及开源仓库 [`amazon-far/holosoma`](https://github.com/amazon-far/holosoma) 目录与入口配方。
+- **通读：** 已完成
 - **一句话说明：** 面向 **Unitree G1 / Booster T1** 的 **FastSAC / FastTD3** 人形 sim-to-real 配方：单张 **RTX 4090**、数千并行环境、极简奖励 + 强域随机化，**约 15 分钟**训出全关节行走；同一栈可加速 **whole-body tracking**；官方实现落在 **Holosoma** 开源仓。
 
 ---

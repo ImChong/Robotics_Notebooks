@@ -18,6 +18,7 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_2606_17046_geometric-action-model-for-robot-policy.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+original: ../../sources/papers/rcl_awesome_wam_2606_17046_geometric-action-model-for-robot-policy.md
 ---
 
 # Geometric Action Model for Robot Policy Learning
@@ -102,7 +103,31 @@ We propose the Geometric Action Model (GAM), a language-conditioned manipulation
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **配置与评估入口（`cvlab-kaist/Geometric-Action-Model @ 58bb91e`）**：官方仓库提供 `src/train_robot.py`（支持 DeepSpeed ZeRO-2 多卡训练）与独立 LIBERO-Plus 评测入口 `scripts/run_hf_gam_libero_plus_eval.sh`；运行前须先运行 `scripts/setup_sources.sh` 与 `scripts/setup_libero_plus.sh --download-assets` 备齐预训练初始化权重。
+
+## 源码运行时序图
+
+以下对齐 `cvlab-kaist/Geometric-Action-Model @ 58bb91e` 中训练（`src/train_robot.py`）与 LIBERO-Plus 评测（`scripts/run_hf_gam_libero_plus_eval.sh`）的实际启动链：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as 开发者 shell / DeepSpeed
+    participant Setup as scripts/setup_sources.sh & setup_libero_plus.sh
+    participant Train as src/train_robot.py
+    participant Eval as scripts/run_hf_gam_libero_plus_eval.sh
+    participant Sim as LIBERO-Plus + CuRobo 规划/环境
+
+    CLI->>Setup: 下载预训练初始化权重 pretrained-gam.pt 与基准资产
+    CLI->>Train: 传入 configs/training/libero_unified/*.yaml 启动策略训练
+    Train-->>CLI: 输出联合几何与动作预测权重检查点
+    CLI->>Eval: 设置 GAM_EVAL_GPUS 与任务子集运行独立闭环评测
+    Eval->>Sim: 执行视角与环境扰动下的策略 rollout 并输出成功率汇总
+```
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

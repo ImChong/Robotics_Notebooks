@@ -2,7 +2,7 @@
 type: concept
 tags: [middleware, software, lcm, communication, realtime, mit]
 status: complete
-updated: 2026-07-28
+updated: 2026-12-10
 related:
   - ../comparisons/ros2-vs-lcm.md
   - ./ros2-basics.md
@@ -13,12 +13,19 @@ related:
 sources:
   - ../../sources/sites/lcm-proj-github-io.md
   - ../../sources/repos/lcm.md
+original:
+  - ../../sources/sites/lcm-proj-github-io.md
+  - ../../sources/repos/lcm.md
 summary: "LCM（Lightweight Communications and Marshalling）是面向高带宽低延迟实时系统的轻量 pub/sub + 类型安全编解码库；默认 UDP 组播、无中心 hub、无 daemon，是足式/人形底层运控的常用中间件。"
 ---
 
 # LCM (Lightweight Communications and Marshalling) 基础
 
 **LCM** 是一套面向实时系统的消息传递与数据编解码库：提供 publish/subscribe，并用类型描述语言自动生成多语言的强类型序列化代码；传输默认走 **UDP 组播**，无中心数据库、无守护进程。
+
+## 一句话定义
+
+**LCM** 是面向高带宽低延迟实时系统的轻量 publish/subscribe 与类型安全序列化库，默认走无中心 UDP 组播且无守护进程，广泛用于足式/人形运控内环通信。
 
 ## 英文缩写速查
 

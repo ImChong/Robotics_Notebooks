@@ -11,6 +11,8 @@
 - **作者：** Kai Sheng, Liuyi Wang†, Jinlong Li, Haojie Dai, Chengju Liu, Qijun Chen†
 - **机构：** 同济大学（Tongji University）电子与信息工程学院
 - **入库日期：** 2026-09-30
+- **通读：** 已完成
+- **核查说明：** 已核对 `arXiv:2609.34969` PDF 全文 ACVC/DASM 设计、R2R-CE 与真机实验结论。
 - **一句话说明：** **零样本 VLN-CE** 框架：用 **ACVC** 把 waypoint 几何 + **BLIP**  caption + **RAM** 标签压成 **动作中心文本 state**，**DASM** 滤除共享语义、保留判别性动作证据，再由 **Jev** 做 **typed waypoint/STOP 选择**；R2R-CE 上 **27.0% SR / 22.4% SPL**，**0.65 s/步**，显著低于代表性 MLLM VLN 的步级延迟与成本。
 
 ## 核心论文摘录（MVP）

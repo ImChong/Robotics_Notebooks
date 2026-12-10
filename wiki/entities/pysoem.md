@@ -1,17 +1,20 @@
 ---
 type: entity
 project_id: pysoem
+code: https://github.com/bnjmnp/pysoem
 tags: [ethercat, fieldbus, open-source, binding, embedded, realtime]
-status: draft
-updated: 2026-10-14
+status: complete
+updated: 2026-12-10
 related:
   - ./soem.md
   - ./soem-qt.md
   - ../concepts/ethercat-protocol.md
   - ../overview/ethercat-opensource-libs-wechat.md
 sources:
+  - ../../sources/repos/pysoem.md
   - ../../sources/blogs/wechat_ethercat_opensource_libs_qt_adventure.md
   - ../../sources/raw/wechat_ethercat_opensource_libs_qt_adventure_2026-10-14.md
+original: ../../sources/repos/pysoem.md
 summary: "pysoem：SOEM 的 Python 绑定，用于快速脚本化调试 EtherCAT 网络。"
 ---
 
@@ -36,10 +39,7 @@ SOEM 的 Python 绑定，用于快速脚本化调试 EtherCAT 网络。（分类
 
 ## 核心原理
 
-文章对该项目的描述（以下均为文章声明，未独立核查）：
-
-- 文章称为 Python 绑定 SOEM，适合上位机快速验证。
-- 文章未给仓库地址。
+- **技术实现（经官方仓与 PyPI 核实）：** `bnjmnp/pysoem`（PyPI `pysoem` 1.1.14）是围绕 [SOEM](./soem.md) 的 **Cython** 封装，提供 Python 接口调用输入/输出过程数据（PDO）、SDO、EEPROM 与 FoE 读写；EoE 在仓库 `README.rst` 中仍列为待办（Todo）。
 
 ### 架构流程图
 
@@ -52,15 +52,14 @@ flowchart LR
 
 ## 工程实践
 
-- 适用场景：上位机脚本里扫描从站、读写 PDO/SDO 做联调；不适合硬实时周期环。
-- 官方地址：文章未给出，本页不臆造 URL
+- 适用场景：上位机脚本里扫描从站、读写 PDO/SDO/EEPROM/FoE 做快速验证与系统测试；`README.rst` 明确提示实时应用需特殊考量，不适合硬实时周期环。
+- 官方地址：<https://github.com/bnjmnp/pysoem>（PyPI `pysoem` 1.1.14；文档 <https://pysoem.readthedocs.io>）。
 - 协议背景见 [EtherCAT 协议基础](../concepts/ethercat-protocol.md)；主站实时调优见 [主站优化指南](../queries/ethercat-master-optimization.md)。
 
 ## 局限与风险
 
-- **开源状态：** **入库日（2026-10-14）未能确认官方仓库与开源程度**，需补查；本页仅编译文章线索。
-- **推测/待核查：** 入库日未核实官方仓库与许可证；因底层是 [SOEM](./soem.md)，许可边界很可能随 SOEM（推测，未核查）。
-- **推测/待核查：** 用户态 raw socket 通常需要 root 或 CAP_NET_RAW，Python 层不能绕开（推测，源于 SOEM 页已记载的权限要求）。
+- **开源与许可：** 官方绑定仓 `bnjmnp/pysoem` 已开源，Python 绑定层 `LICENSE` 为 **MIT**；底层封装的 [SOEM](./soem.md) 为 GPLv2+ link exception。
+- **权限与系统驱动依赖：** Linux 运行需要管理员（root / `CAP_NET_RAW`）权限；Windows 需要安装启用 WinPcap API 兼容模式的 Npcap 或 WinPcap。
 - EtherCAT 协议本身不开源，协议栈代码开源，ESC 硬件芯片需单独购买（文章避坑提醒）。
 
 ## 关联页面
@@ -74,6 +73,7 @@ flowchart LR
 
 ## 参考来源
 
+- [sources/repos/pysoem.md](../../sources/repos/pysoem.md)
 - [sources/blogs/wechat_ethercat_opensource_libs_qt_adventure.md](../../sources/blogs/wechat_ethercat_opensource_libs_qt_adventure.md)
 - [sources/raw/wechat_ethercat_opensource_libs_qt_adventure_2026-10-14.md](../../sources/raw/wechat_ethercat_opensource_libs_qt_adventure_2026-10-14.md)
 

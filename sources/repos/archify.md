@@ -9,6 +9,8 @@
 - **克隆：** `https://github.com/tt-a1i/archify.git`
 - **项目页：** https://tt-a1i.github.io/archify/ — [`sources/sites/archify-github-io.md`](../sites/archify-github-io.md)
 - **许可：** MIT
+- **通读：** 已完成
+- **核查说明：** 已核查 `tt-a1i/archify @ 528adc4` README、项目页与 CLI 结构。
 - **版本（入库时）：** 稳定发布 **v2.15.0**（2026-08-17）；默认分支开发号 **v2.16.0-dev.0**；`SKILL.md` metadata.version = `2.16`
 - **入库日期：** 2026-08-30
 - **热度快照（2026-10-01）：** Trendshift 叙事约 **+45.2k stars/月**；GitHub API 约 **75.3k** stars

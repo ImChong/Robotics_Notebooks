@@ -15,6 +15,7 @@ sources:
   - ../../sources/repos/llada2-x.md
   - ../../sources/sites/huggingface-inclusionai-llada2-2-flash.md
   - ../../sources/sites/modelscope-inclusionai-llada2-2-flash.md
+original: ../../sources/papers/llada2_2_tech_report.md
 summary: "LLaDA2.2-flash 是 Inclusion AI / 蚂蚁集团的 100B MoE 离散扩散语言模型：128K 上下文、Block Routing、Levenshtein Editing（DELETE/INSERT）与 L-EBPO agentic RL；Apache-2.0 开放权重，面向长程工具调用与高吞吐 coding agent。"
 ---
 
@@ -95,9 +96,9 @@ flowchart LR
 
 CPT 数据：300B@64K + 200B@128K（末段含 agent / 仓库级代码 / 浏览轨迹）。L-EBPO 动作空间 \(A=V\cup\{\mathrm{DELETE},\mathrm{INSERT}\}\)；奖励来自工具正确性、格式与任务完成。
 
-## 推理部署时序（开放权重）
+## 源码运行时序图
 
-入口仓 **无训练脚本**；最小可运行路径是 HF custom `generate`（或后续官方 SGLang / [dInfer](https://github.com/inclusionAI/dInfer)）。
+入口仓 `inclusionAI/LLaDA2.X @ a798329` 无训练/推理源码；开源并行推理路径位于系列推理仓 `inclusionAI/dInfer @ 1ffeb96`（如 `benchmarks/benchmark_dataset.py` 调用 `dinfer.model.LLaDA2MoeModelLM`、`BlockIteratorFactory`、`KVCacheFactory` 与 `ThresholdParallelDecoder`/`BlockWiseDiffusionLLM`），或使用 HF custom `generate`。
 
 ```mermaid
 sequenceDiagram

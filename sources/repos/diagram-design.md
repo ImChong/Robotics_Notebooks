@@ -11,6 +11,8 @@
 - **许可：** MIT
 - **版本（入库时）：** v2.5.10（README / gallery；GitHub API `updated_at` 2026-09-08）
 - **入库日期：** 2026-09-08
+- **通读：** 已完成
+- **核查说明：** 已核查 `cathrynlavery/diagram-design @ 74df943` README、`SKILL.md` 及在线画廊入口。
 - **一句话说明：** 42/44 种（仓库简介 / 当前 Skill 口径不同）editorial 图表类型的 Agent Skill：自包含 HTML + SVG，无阴影、无「Mermaid slop」；可从网站 onboarding 品牌色，并把 draw.io / Mermaid 源 **重绘** 为同一设计系统下的交付物（HTML / SVG / PNG）。
 - **开源状态：** **已开源** — MIT；`skills/diagram-design/` 为共享 Skill 根；本地 gallery `skills/diagram-design/assets/index.html` 可直接浏览器打开，无构建步骤。
 - **沉淀到 wiki：** 是 → [`wiki/entities/diagram-design.md`](../../wiki/entities/diagram-design.md)

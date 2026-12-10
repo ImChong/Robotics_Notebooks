@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2508_17600_gwm-towards-scalable-gaussian-world-mode.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original: ../../sources/papers/sun_awesome_wm_2508_17600_gwm-towards-scalable-gaussian-world-mode.md
 ---
 
 # GWM
@@ -97,7 +98,15 @@ A 3D Gaussian Splatting‑based world model that enhances visual representation 
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **3D 高斯神经模拟器兼作视觉 RL 环境**：依据 `arXiv:2508.17600`，GWM 基于 3D Gaussian Splatting 联合预测动作后场景几何与外观演化，可同时为模仿学习提供几何表征并为视觉 RL 提供高吞吐神经仿真 rollout（清单未绑定源码仓库）。
+
+## 源码运行时序图
+
+> 不适用：本条目为基于 `arXiv:2508.17600` 的论文实体节点，清单元数据未绑定可运行官方源码仓库，无源码入口可供绘制运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

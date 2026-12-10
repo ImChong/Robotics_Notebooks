@@ -3,8 +3,9 @@ type: entity
 title: HRDexDB（人–机器人配对灵巧抓取数据集）
 tags: [dataset, dexterous, manipulation, cross-embodiment, teleoperation, tactile, snu, allegro-hand]
 summary: "SNU/RLWRLD 首个同物体配对的人–灵巧机器人抓取序列集：100+ 物体、多种手形态、23 路同步相机与统一世界坐标系 3D 标注，含 Inspire/Allegro 触觉与成败标签。"
-updated: 2026-08-29
+updated: 2026-12-10
 status: complete
+original: ../../sources/papers/hrdexdb_arxiv_2604_14944.md
 related:
   - ../tasks/manipulation.md
   - ../queries/dexterous-data-collection-guide.md
@@ -19,6 +20,8 @@ sources:
 ---
 
 # HRDexDB（人–机器人配对灵巧抓取数据集）
+
+## 一句话定义
 
 **HRDexDB**（Lim et al., arXiv:[2604.14944](https://arxiv.org/abs/2604.14944)，2026；<https://snuvclab.github.io/HRDexDB/>）是首尔大学 SNU VC Lab 与 RLWRLD 发布的 **首个在相同物体上配对采集人类与多种灵巧机器人手抓取轨迹** 的大规模多模态数据集，强调 **markerless** 高精度 3D 标注与跨 embodiment 可比性。
 
@@ -41,7 +44,7 @@ sources:
 - **触觉 + 视觉 + 3D 一体**：Inspire 指尖触觉与 23 路同步 RGB 对齐，弥补多数 HOI/机器人集缺力交互或缺 3D 手重建的问题。
 - **密集多视角抗遮挡**：21 路第三人称 + 2 路 ego 立体 RGB（**2048×1536**），针对灵巧抓取中指尖严重遮挡设计。
 
-## 核心信息
+## 核心原理与核心信息
 
 | 字段 | 内容 |
 |------|------|
@@ -89,7 +92,12 @@ flowchart LR
 
 **配对协议（robot-driven mimicry）**：先由机器人完成一次抓取，再由人类操作者 **复现相同抓取意图**；允许执行速度与微动力学差异，但保持任务语义与物体条件一致。
 
-## 常见误区或局限
+## 工程实践
+
+- 跨具身抓取接触迁移与检索辅助抓取可利用统一世界坐标系下的物体 6D 位姿轨迹、MANO 手部几何与机器人关节状态对齐不同手型策略。
+- 若使用 Inspire 指尖触觉模态或扩展统计版本（项目页 2.1K/5 类与 arXiv v3 的 3.2K trials 口径），应先以官方发布包标注清单为准。
+
+## 局限与风险：常见误区或局限
 
 - **不是全身 loco-manipulation 集**：聚焦 **桌面/台架灵巧抓取**，不含人形下肢移动或大范围 loco-manip（对照 [Humanoid Everyday](./humanoid-everyday-dataset.md)）。
 - **人类侧无触觉**：触觉仅机器人 embodiment（主要为 Inspire）；人类 trial 为视觉 + MANO + 物体 6D。

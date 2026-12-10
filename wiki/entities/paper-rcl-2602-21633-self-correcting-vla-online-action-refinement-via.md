@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_2602_21633_self-correcting-vla-online-action-refine.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+original: ../../sources/papers/rcl_awesome_wam_2602_21633_self-correcting-vla-online-action-refine.md
 ---
 
 # Self-Correcting VLA
@@ -108,7 +109,15 @@ SC-VLA adds progress and end-effector-change predictions to a GR00T N1.5-based f
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **在线稀疏世界想象修正：** 在推理期使用世界模型采样重排/纠正动作时，须结合 `arXiv:2602.21633` 评估前向稀疏滚动耗时，确保不突破控制频率周期预算。
+
+## 源码运行时序图
+
+不适用：本页为 RCL Awesome World-Action Models 清单论文索引节点（清单未绑定可运行代码仓）；方法详见 `arXiv:2602.21633` 原文。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

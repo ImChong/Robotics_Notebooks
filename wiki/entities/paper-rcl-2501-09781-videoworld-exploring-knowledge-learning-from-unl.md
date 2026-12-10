@@ -29,6 +29,7 @@ sources:
 - ../../sources/repos/awesome-world-action-models-rcl.md
 - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
 - ../../sources/repos/videoworld.md
+original: ../../sources/papers/rcl_awesome_wam_2501_09781_videoworld-exploring-knowledge-learning.md
 institutions:
 - bytedance
 project_id: rcl-2501-09781-videoworld-exploring-knowledge-learning-from-unl
@@ -109,7 +110,7 @@ flowchart LR
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
@@ -124,11 +125,32 @@ flowchart LR
 | 类别 | 世界模型 |
 | 官方组织 | https://github.com/ByteDance-Seed、https://github.com/bytedance |
 
-### 工程实践
+## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `VideoWorld` 仓库并核对 README 许可与依赖。
+1. 从官方 GitHub/Gitee 组织检索 `VideoWorld` 仓库（`ByteDance-Seed/VideoWorld @ 3dc3e56`）并核对 README 许可与依赖（含 CALVIN 与 KataGo 测试环境）。
 2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
 3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+
+## 源码运行时序图
+
+以下对齐 `ByteDance-Seed/VideoWorld @ 3dc3e56`（`VideoWorld/README.md`）中 CALVIN 机器人控制任务的二阶段训练与仿真测试入口：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as 开发者 shell
+    participant LDM as ./LDM/tools/calvin_ldm_train.sh
+    participant TR as ./tools/calvin_train.sh
+    participant EV as ./tools/calvin_test.sh
+    participant CAL as CALVIN 仿真与策略模块
+
+    CLI->>LDM: 阶段 1：训练 Latent Dynamics Model (基于 Magvit 权重压缩视觉动态)
+    LDM-->>CLI: 保存 calvin_fsq.pth 隐动态码本与编码器权重
+    CLI->>TR: 阶段 2：启动自回归 Transformer 世界模型训练
+    TR-->>CLI: 保存 calvin_model.pth
+    CLI->>EV: 替换评估脚本 multistep_sequences.py 并启动测试
+    EV->>CAL: 多步规划 rollout 并输出 CALVIN 操作任务成功率
+```
 
 ### 局限与风险
 

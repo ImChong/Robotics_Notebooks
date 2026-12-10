@@ -10,7 +10,8 @@ tags:
   - agent-infrastructure
   - open-source
 status: complete
-updated: 2026-10-01
+updated: 2026-12-10
+original: ../../sources/repos/archify.md
 related:
   - ./hyperframes.md
   - ./gods-eye-view.md

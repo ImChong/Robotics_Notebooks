@@ -6,6 +6,8 @@
 - **分组：** Manipulation
 - **编号：** 214/384
 - **入库日期：** 2026-09-20
+- **通读：** 已完成
+- **核查说明：** 已检出 `natnew/awesome-physical-ai @ 57063b6` 与 `nvlabs/contact_graspnet @ 7217060` 核对 `contact_graspnet/inference.py` 推理入口。
 - **arXiv：** （无 / 非 arXiv）
 - **主链接：** <https://github.com/NVlabs/contact_graspnet>
 - **代码：** <https://github.com/nvlabs/contact_graspnet>

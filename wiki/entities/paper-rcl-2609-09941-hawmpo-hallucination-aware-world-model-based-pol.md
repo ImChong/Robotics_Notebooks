@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_2609_09941_hawmpo-hallucination-aware-world-model-b.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+original: ../../sources/papers/rcl_awesome_wam_2609_09941_hawmpo-hallucination-aware-world-model-b.md
 ---
 
 # HaWMPO
@@ -102,7 +103,15 @@ HaWMPO post-trains OpenVLA-OFT inside a frozen video world model. A separate hal
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **清单/论文落地检查**：按 `arXiv:2609.09941` 在冻结视频世界模型内使用 GRPO 后训练 OpenVLA-OFT 时，须对齐幻觉检测器的不确定性阈值与奖励折扣系数（注意原文惩罚项超参描述存在不一致之处），并在实机/高保真仿真回验安全边界；目前未提供官方代码。
+
+## 源码运行时序图
+
+> 不适用：本条目为基于 `arXiv:2609.09941` 的论文实体节点，清单元数据未提供可运行官方源码仓库，无代码调用入口可供绘制运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

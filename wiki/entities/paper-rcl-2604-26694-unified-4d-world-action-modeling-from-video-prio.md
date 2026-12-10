@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_2604_26694_unified-4d-world-action-modeling-from-vi.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+original: ../../sources/papers/rcl_awesome_wam_2604_26694_unified-4d-world-action-modeling-from-vi.md
 ---
 
 # Unified 4D World Action Modeling from Video Priors with Asynchronous Denoising
@@ -96,7 +97,15 @@ X-WAM adapts a pretrained video diffusion transformer to predict robot actions, 
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **4D 异步去噪配置：** 融合几何点追踪/深度特征与异步动作预测头时，须结合 `arXiv:2604.26694` 原文核对时空对齐精度与异频采样步长。
+
+## 源码运行时序图
+
+不适用：本页为 RCL Awesome World-Action Models 清单论文索引节点（清单未绑定可运行代码仓）；方法细节以 `arXiv:2604.26694` 原文为准。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

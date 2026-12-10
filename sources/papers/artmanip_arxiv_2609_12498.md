@@ -3,6 +3,8 @@
 > 来源归档
 
 - **arXiv：** <https://arxiv.org/abs/2609.12498>
+- **通读：** 已完成
+- **核查说明：** 已核对 `arXiv:2609.12498` PDF 全文关键机制/真机结果与 `youngcv/artgym @ 63b94fb` 实现。
 - **PDF：** <https://arxiv.org/pdf/2609.12498>
 - **项目页：** <https://artmanip.github.io/>
 - **代码：** <https://github.com/youngcv/artgym>（ArtGym，官方实现）

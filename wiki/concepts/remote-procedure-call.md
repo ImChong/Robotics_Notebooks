@@ -2,7 +2,7 @@
 type: concept
 tags: [systems-engineering, networking, rpc, grpc, middleware, ros2, google, ietf, xerox-parc, cncf]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 related:
   - ../entities/grpc.md
   - ../entities/protocol-buffers.md
@@ -23,6 +23,9 @@ sources:
   - ../../sources/repos/grpc.md
   - ../../sources/sites/ros2-official-documentation.md
   - ../../sources/sites/modelcontextprotocol-io.md
+original:
+  - ../../sources/papers/birrell_nelson_implementing_rpc_tocs_1984.md
+  - ../../sources/repos/grpc.md
 summary: "Remote Procedure Call（RPC）：把本地过程调用语义扩展到网络——请求/响应、stub、绑定与失败语义；现代默认见 gRPC，机器人中常对应 ROS Service 风格原语（勿与腿足 Regularized Predictive Control 的 RPC 缩写混淆）。"
 ---
 

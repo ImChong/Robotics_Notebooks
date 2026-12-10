@@ -10,6 +10,8 @@
 - **仓库 HEAD：** [16fb2cb](https://github.com/microsoft/VibeVoice/commit/16fb2cb1217c9934a886e1948ffb06120caa2df5)（2026-10-08）
 - **代码协议：** MIT（仓库根目录 LICENSE）
 - **入库日期：** 2026-10-09
+- **通读：** 已完成
+- **核查说明：** 已检出 `microsoft/VibeVoice @ 16fb2cb` 核对 `README.md` 与 `demo/` 推理入口。
 - **一句话说明：** VibeVoice 是 Microsoft 的开源语音模型系列；截图对应的 VibeVoice-ASR 面向长音频转写，在一次推理中输出说话人、时间戳与文本，并支持用户热词/上下文。
 - **关键模型：** [VibeVoice-ASR 7B（Hugging Face）](https://huggingface.co/microsoft/VibeVoice-ASR)，模型卡标注 MIT、51 种语言及 arXiv:2601.18184。
 - **为什么值得保留：** 它把 ASR、说话人归因和时间定位整合到长上下文识别中，且提供非流式、流式及 CPU 量化方向；适合会议记录与具身语音接口选型。它不是无算力成本的桌面小工具，官方 GPU 环境要求需仔细核对。

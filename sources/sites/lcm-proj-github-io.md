@@ -8,6 +8,8 @@
 - **链接：** https://lcm-proj.github.io/lcm/
 - **代码：** https://github.com/lcm-proj/lcm（已开源，见 [repos/lcm.md](../repos/lcm.md)）
 - **入库日期：** 2026-07-28
+- **核对范围：** 核对 [lcm-proj.github.io/lcm/](https://lcm-proj.github.io/lcm/) 目录与安装/协议索引。
+- **通读：** 已完成
 - **一句话说明：** Lightweight Communications and Marshalling 的权威文档入口：特性、安装、类型语言、UDP 组播协议、日志格式与多语言教程。
 
 ## 为什么值得保留

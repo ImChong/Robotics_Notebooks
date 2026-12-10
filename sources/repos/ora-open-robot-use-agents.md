@@ -7,6 +7,8 @@
 - **链接：** <https://github.com/hao-ai-lab/ORA>
 - **许可证：** Apache-2.0（README 提示第三方代码保留原许可）
 - **入库日期：** 2026-10-19
+- **通读：** 已完成
+- **核查说明：** 已检出 `hao-ai-lab/ORA @ ccd1801` 核对 `README.md` 与 `ora/` 运行入口。
 - **关联资料：** [官方项目页](../sites/ora-open-robot-use-agents.md) · [官方博客](../blogs/ora-open-robot-use-agents.md)
 - **一句话说明：** 开源机器人使用 agent harness，将模型 API、机器人任务上下文、感知/动作工具、动作监督器和 benchmark runtime 接成可回放的逐步闭环。
 

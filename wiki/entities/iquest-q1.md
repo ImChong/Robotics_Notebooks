@@ -2,7 +2,8 @@
 type: entity
 tags: [foundation-model, llm, moe, coding-agents, cli-agents, agentic, open-source, iquest]
 status: complete
-updated: 2026-09-29
+updated: 2026-12-10
+original: ../../sources/repos/iquest-q1.md
 related:
   - ./kimi-k3.md
   - ./deepseek-harness.md

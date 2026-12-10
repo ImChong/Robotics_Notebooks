@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_2409_18382_curricullm-automatic-task-curricula-desi.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+original: ../../sources/papers/lc_awesome_sim2real_2409_18382_curricullm-automatic-task-curricula-desi.md
 ---
 
 # CurricuLLM
@@ -94,7 +95,15 @@ LongchaoDa AwesomeSim2Real 收录；分组 Reward / LLM-Based Reward Design。 �
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **LLM 自动课程校验：** 将 CurricuLLM 课程生成应用于复杂机器人技能训练时，须结合 `arXiv:2409.18382` 原文核对任务分解粒度与奖励一致性校验，避免 LLM 提案脱离物理可行域。
+
+## 源码运行时序图
+
+不适用：本页为 `LongchaoDa/AwesomeSim2Real @ 8bad5c3` 策展清单论文索引节点（清单未绑定独立官方代码仓库）；方法与实验详见 `arXiv:2409.18382` 原文。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的分组标签当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

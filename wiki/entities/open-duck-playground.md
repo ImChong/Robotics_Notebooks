@@ -3,7 +3,8 @@
 type: entity
 tags: [rl, mujoco, mjx, locomotion, imitation, open-source, jax, disney, open-duck]
 status: complete
-updated: 2026-09-07
+updated: 2026-12-10
+original: ../../sources/repos/open_duck_playground.md
 related:
   - ./open-duck-mini.md
   - ./open-duck-reference-motion-generator.md
@@ -22,7 +23,9 @@ summary: "Open Duck Playground 在 MuJoCo Playground/MJX 上提供 open_duck_min
 
 # Open Duck Playground
 
-**Open Duck Playground** 是 Open Duck 项目的 **MuJoCo Playground 训练仓**：在 JAX/MJX 并行仿真里训练 `open_duck_mini_v2` 的 locomotion 策略，并导出 ONNX 供 [Open Duck Mini Runtime](./open-duck-mini-runtime.md) 使用。
+## 一句话定义
+
+**Open Duck Playground**（[apirrone/Open_Duck_Playground](https://github.com/apirrone/Open_Duck_Playground)）是 Open Duck 开源双足机器人的 **MuJoCo Playground / MJX** 并行训练仓库，支持摇杆速度跟踪、多项式参考运动模仿奖励以及向真机运行时导出 ONNX 策略。
 
 ## 英文缩写速查
 
@@ -44,7 +47,7 @@ summary: "Open Duck Playground 在 MuJoCo Playground/MJX 上提供 open_duck_min
 - **模仿奖励**与 [Reference Motion Generator](./open-duck-reference-motion-generator.md) 解耦：多项式系数文件可独立迭代，不必重训整个 MJCF 管线。
 - 提供 **flat_terrain_backlash** 等任务与 3e8 步量级训练示例，便于复现社区「当前最佳行走」配置。
 
-## 核心结构/机制
+## 核心原理/机制
 
 | 模块 | 路径 / 作用 |
 |------|-------------|
@@ -62,7 +65,11 @@ uv run playground/open_duck_mini_v2/runner.py --task flat_terrain_backlash --num
 
 启用模仿奖励：在 `joystick.py` 设 `USE_IMITATION_REWARD=True`，并确保 `data/` 内系数文件与当前步态 sweep 一致。
 
-## 常见误区或局限
+## 工程实践
+
+- 标准训练命令为 `uv run playground/open_duck_mini_v2/runner.py --task flat_terrain_backlash --num_timesteps 300000000`，训练过程中同步导出 ONNX 与 Orbax checkpoint；启用模仿奖励前需确认多项式系数与电机模型对齐。
+
+## 局限与风险：常见误区或局限
 
 - **硬编码与 WIP：** 新机器人需复制 `open_duck_mini_v2` 并改 geom/sensor 命名；部分常量仍待清理。
 - **模仿奖励非万能：** 需与 BAM 标定后的 MJCF 联调；电机模型不准时模仿项无法单独救场。

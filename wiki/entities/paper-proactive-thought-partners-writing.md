@@ -2,7 +2,8 @@
 type: entity
 tags: [paper, human-ai-interaction, llm-agents, proactive-assistant, user-study, google-deepmind, cornell]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-10
+original: ../../sources/papers/proactive_thought_partners_arxiv_2609_01588.md
 arxiv: "2609.01588"
 project_id: proactive-thought-partners-writing
 related:

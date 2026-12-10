@@ -2,7 +2,8 @@
 type: entity
 tags: [paper, loco-manipulation, loco-manip-161-survey, humanoid]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
+arxiv: "2507.12440"
 venue: curated
 summary: "EgoVLA 的实现路径是先把语言指令、相机图像/多视角观测、本体状态与关节序列编码成多模态表征，再用ACT/行为克隆模仿学习、VLA 多模态动作模型、潜变量/动作 token预测全身轨迹/动作序列、末端执行器/腕手目标。关键点是保留 VLM 的语义理解，同时增加机器人状态和动作头，避免只停留在语言规划。"
 related:
@@ -13,6 +14,9 @@ sources:
   - ../../sources/papers/loco_manip_161_survey_161_egovla.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_loco_manip_161_survey.md
   - ../../sources/papers/humanoid_loco_manip_161_catalog.md
+original:
+  - ../../sources/papers/loco_manip_161_survey_161_egovla.md
+  - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_loco_manip_161_survey.md
 ---
 
 # EgoVLA
@@ -77,6 +81,10 @@ flowchart LR
 - 固有代价是跨形态对齐：数据源是人类第一视角视频，人手到机器人腕手的映射是这条路线绕不开的问题。
 - 作为 161 篇的收尾条目，它代表 10「从人类第一视角视频学习」整组的坐标；有项目页与外部深读笔记入口，量化指标以原文为准。
 
+## 工程实践与常见误区
+
+- **共训与对齐前提：** 将人类第一视角腕/手动作映射到双臂或人形策略前，须对齐相机视角与关节/末端控制空间；仅保留语言规划而不加动作头无法直接落到真机连续控制。
+
 ## 常见误区
 
 1. 161 篇策展条目提供 **地图坐标**；量化 benchmark 与实机指标以原文 PDF / 项目页为准。
@@ -86,7 +94,11 @@ flowchart LR
 
 - [模仿学习](../methods/imitation-learning.md) — 延伸阅读，了解从示范或参考动作学习。
 
-## 与其他页面的关系
+## 局限与风险与与其他页面的关系
+
+- 跨人类形态与真实机器人之间的动力学、手部运动学和接触遮挡差异仍需真实机器人数据协同锚定；当前条目偏策展定位，具体消融表格以 arXiv:2507.12440 原文为准。
+
+### 与其他页面的关系
 
 - 技术地图：[humanoid-loco-manip-161-papers-technology-map.md](../overview/humanoid-loco-manip-161-papers-technology-map.md)
 - 分类 hub：[loco-manip-161-category-10-ego-video.md](../overview/loco-manip-161-category-10-ego-video.md)

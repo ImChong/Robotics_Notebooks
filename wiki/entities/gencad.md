@@ -13,13 +13,15 @@ tags:
 status: complete
 arxiv: "2409.16294"
 date: 2026-05-21
-updated: 2026-11-22
+updated: 2026-12-10
 related:
   - ../concepts/text-to-cad.md
   - ./multi-agent-cad.md
   - ./gencad-3d.md
   - ./urdf-studio.md
   - ../concepts/sim2real.md
+original:
+  - ../../sources/papers/gencad_arxiv_2409_16294.md
 sources:
   - ../../sources/papers/gencad_arxiv_2409_16294.md
   - ../../sources/sites/gencad-github-io.md
@@ -51,7 +53,7 @@ summary: "GenCAD（arXiv:2409.16294）：图像条件生成参数化 CAD 命令�
 - **可检索：** 除生成外，同一框架支持 **图像条件 CAD 检索**（项目 Demo 在约 **7k** 级程序库上做 top-k），适合 **零件库复用** 与 **相似件查找** 场景。
 - **与 3D 扩展的关系：** 后续 **GenCAD-3D** 将同一 **「对比对齐 + 条件扩散 + 冻结 CAD 解码器」** 骨架推广到 **点云/网格**（见 [GenCAD-3D](./gencad-3d.md)），形成 **2D 渲染 → 3D 扫描** 的逆向工程谱系。
 
-## 核心结构
+## 核心原理与结构
 
 | 阶段 | 作用 |
 |------|------|
@@ -104,6 +106,11 @@ sequenceDiagram
     end
   end
 ```
+
+## 工程实践与常见误区
+
+- **仿真导出衔接：** 推理通过 `inference_gencad.py` 支持 `-export_img` 与 `-export_stl`；若导入 MuJoCo / Isaac 仿真器，仍需配合凸分解与惯性参数校验。
+- **训练阶段依赖：** 三阶段脚本 `train_gencad.py` 需按 `csr` → `ccip` → `dp` 顺序训练自编码器、图文对比适配器与扩散先验。
 
 ## 常见误区或局限
 

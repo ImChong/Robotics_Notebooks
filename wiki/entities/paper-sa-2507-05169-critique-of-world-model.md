@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2507_05169_critique-of-world-model.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original: ../../sources/papers/sun_awesome_wm_2507_05169_critique-of-world-model.md
 ---
 
 # Critique of World Model
@@ -95,7 +96,15 @@ Argues that the primary goal of world models is to simulate all actionable possi
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **世界模型构建与评测理论框架**：依据 `arXiv:2507.05169`，该综述/观点论文提出以「全局可模拟—局部因果动力学—通用可评测指标（含反事实检验）」审视现代世界模型边界，适合作为世界模型系统验收维度的检查表（观点类文章无配套源码仓库）。
+
+## 源码运行时序图
+
+> 不适用：本条目为基于 `arXiv:2507.05169` 的理论评述与设计准则论文节点，无配套可运行官方源码仓库可供绘制运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

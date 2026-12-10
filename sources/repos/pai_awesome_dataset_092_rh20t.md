@@ -6,6 +6,8 @@
 - **分组：** Datasets
 - **编号：** 092/384
 - **入库日期：** 2026-09-20
+- **通读：** 已完成
+- **核查说明：** 已检出 `natnew/awesome-physical-ai @ 57063b6` 对应条目并抓取 <https://rh20t.github.io/> 首页核验。
 - **arXiv：** （无 / 非 arXiv）
 - **主链接：** <https://rh20t.github.io/>
 - **代码：** 未在清单中标注

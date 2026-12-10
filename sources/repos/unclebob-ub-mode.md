@@ -7,6 +7,8 @@
 - **已核对原文：** [README.md](https://github.com/unclebob/ub-mode/blob/master/README.md)（blob `c54164fb5a21a0f917e081fd54c959d4d235ea01`）；[SKILL.md](https://github.com/unclebob/ub-mode/blob/master/SKILL.md)（blob `9ac940b23b61d77e8e5192721d7b6066357f892c`）
 - **入库日期：** 2026-11-02
 - **开放状态：** 仓库公开，包含 README 与技能文本；配套工具位于独立仓库。
+- **通读：** 已完成
+- **核查说明：** 已检出 `unclebob/ub-mode @ 3da62bf` 核对 `README.md` 与 `SKILL.md`。
 - **许可：** 所核对的仓库文件列表未见 LICENSE，不推断授权条款。
 - **一句话说明：** 以三阶段原则指导编码代理，并提出使用独立质量工具检查复杂度、重复和变异测试。
 - **沉淀到 wiki：** [ub-mode](../../wiki/entities/ub-mode.md)

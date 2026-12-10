@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_2607_04265_halo-wa-hybrid-attention-latent-guided-o.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+original: ../../sources/papers/rcl_awesome_wam_2607_04265_halo-wa-hybrid-attention-latent-guided-o.md
 ---
 
 # HALO-WA
@@ -99,7 +100,29 @@ We propose HALO-WA, a hybrid-attention latent-guided online reinforcement learni
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **RLinf 包装层与工件拉取（`YeanRoot/HALO-WA @ 6110081`）**：实际在线 RL 训练源码位于 `rlinf/` 子目录，经 `scripts/download_artifacts.sh` 拉取外部资产后，分别由 `scripts/run_hammer.sh`、`scripts/run_bell.sh` 调用 `train_embodied_agent_gigawa.py` 启动。
+
+## 源码运行时序图
+
+以下对齐 `YeanRoot/HALO-WA @ 6110081`（`README.md` 与 `rlinf/`）的模型拉取及在线强化学习微调入口：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as 开发者 shell
+    participant DL as scripts/download_artifacts.sh
+    participant Sh as scripts/run_hammer.sh / run_bell.sh
+    participant Tr as train_embodied_agent_gigawa.py (rlinf/)
+
+    CLI->>DL: 配置环境后下载基础模型与世界模型构件
+    CLI->>Sh: 选择任务脚本 (支持 runner.resume_dir 断点续训)
+    Sh->>Tr: 初始化混合注意力潜空间引导 RLinf 分布式训练循环
+    Tr-->>Sh: 在线采集交互 rollout、更新动作策略并定期落盘检查点
+```
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

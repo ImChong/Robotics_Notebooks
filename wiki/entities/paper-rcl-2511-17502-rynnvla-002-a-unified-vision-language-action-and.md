@@ -29,6 +29,7 @@ sources:
 - ../../sources/repos/awesome-world-action-models-rcl.md
 - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
 - ../../sources/repos/rynnvla-002.md
+original: ../../sources/papers/rcl_awesome_wam_2511_17502_rynnvla-002-a-unified-vision-language-ac.md
 institutions:
 - alibaba
 project_id: rcl-2511-17502-rynnvla-002-a-unified-vision-language-action-and
@@ -111,7 +112,7 @@ flowchart TD
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
@@ -126,11 +127,32 @@ flowchart TD
 | 类别 | VLA/操作模型 |
 | 官方组织 | https://github.com/amap-cvlab、https://github.com/alibaba-damo-academy |
 
-### 工程实践
+## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `RynnVLA-002` 仓库并核对 README 许可与依赖。
+1. 从官方 GitHub 组织检索 `alibaba-damo-academy/RynnVLA-002 @ e548ccc` 并核对 Chameleon 权重与 `Pretokenize` / `NoPretokenize` 两条训练管线。
 2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
 3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+
+## 源码运行时序图
+
+以下对齐 `alibaba-damo-academy/RynnVLA-002 @ e548ccc`（`README.md` 与 `rynnvla-002/`）的 Pretokenize 联合训练与 LIBERO 仿真评估流程：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as 开发者 shell
+    participant Prep as action_state_model_conv_generation.py / world_model_bi_views_conv_generation.py
+    participant Tok as pretoken_state_action_model.py / pretoken_world_model.py
+    participant Tr as libero_goal_his_2_*.sh (联合训练)
+    participant Ev as evals_libero/eval_libero_goal_*_{continous,discrete}.sh
+
+    CLI->>Prep: 预处理 LIBERO 与生成 VLA + World Model 对话样本
+    Prep->>Tok: 用 Chameleon 分词器将图像/动作离散化并 concate_record_libero.sh 拼接
+    Tok-->>Tr: 输入统一多模态 token 数据
+    Tr->>Tr: 共享 Chameleon 骨干联合训练动作与视觉预测
+    CLI->>Ev: 配置 checkpoint_path 启动连续或离散动作头 LIBERO 评估
+    Ev-->>CLI: 返回各任务套件操作成功率与视觉生成评估
+```
 
 ### 局限与风险
 

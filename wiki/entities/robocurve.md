@@ -15,6 +15,7 @@ related:
 sources:
   - ../../sources/sites/robocurve-org.md
   - ../../sources/repos/robocurve_inspect_robots.md
+original: ../../sources/sites/robocurve-org.md
 summary: "Robocurve 是 YC 支持的 Public Benefit Corporation，独立测量并向公众报告 physical AI 真机能力；旗舰开源工具 Inspect Robots（MIT）提供可审计评测与 Rerun 可视化。"
 ---
 
@@ -50,7 +51,7 @@ summary: "Robocurve 是 YC 支持的 Public Benefit Corporation，独立测量�
 - **开源工具 + 公开报告双轨：** 不只发图表——[Inspect Robots](./inspect-robots.md) 让第三方能在 **同一套 EvalLog / Rerun** 口径下复跑或扩展 benchmark。
 - **与 METR 叙事对齐：** 首页引用 METR「task-completion time horizon」曲线，强调 **任务长度 @ 50% 成功率** 随模型迭代拉长——Robocurve 把同类 **能力计量** 思维带到 **物理执行** 层。
 
-## 公开能力报告（站点 2026-09-06）
+## 核心原理与公开能力报告（站点 2026-09-06）
 
 | 主题 | 观测 |
 |------|------|

@@ -18,6 +18,7 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2311_16038_occworld-learning-a-3d-occupancy-world-m.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original: ../../sources/papers/sun_awesome_wm_2311_16038_occworld-learning-a-3d-occupancy-world-m.md
 ---
 
 # OccWorld
@@ -100,7 +101,28 @@ Learns a 3D occupancy world model.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **VQVAE 与世界模型两阶段训练**：官方仓（`wzzheng/OccWorld @ 1ee7f77`）基于 `mmengine.Config` 与 DDP（`train.py`），需先以 `config/train_vqvae.py` 训练 `TransVQVAE` 学习离散 3D 语义占据码本，再以 `config/train_occworld.py` 冻结码本训练时空自回归预测，并用 `eval_metric_stp3.py` 评测轨迹规划与占据重构指标。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    participant CLI as train.py / eval_metric_stp3.py
+    participant Cfg as mmengine Config (train_vqvae / train_occworld)
+    participant VAE as model/TransVQVAE (quantizer + vae_2d_resnet)
+    participant WM as PlanUtransformer & pose_encoder/pose_decoder
+
+    Note over CLI,WM: 依据 wzzheng/OccWorld @ 1ee7f77
+    CLI->>Cfg: 解析 --py_config 并初始化 DDP / MODELS registry
+    CLI->>VAE: 阶段1 训练 3D Occupancy Tokenizer 与语义重构损失
+    VAE-->>WM: 提供离散占据 token 与压缩特征映射
+    CLI->>WM: 阶段2 联合时空 Transformer 自回归预测未来占据与自车位姿
+    CLI->>WM: eval_metric_stp3.py 计算 mIoU / IoU 与 STP-3 规划 L2/碰撞率
+```
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

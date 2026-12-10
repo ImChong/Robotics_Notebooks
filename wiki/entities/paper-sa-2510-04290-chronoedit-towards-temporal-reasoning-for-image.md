@@ -18,6 +18,7 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2510_04290_chronoedit-towards-temporal-reasoning-fo.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original: ../../sources/papers/sun_awesome_wm_2510_04290_chronoedit-towards-temporal-reasoning-fo.md
 ---
 
 # ChronoEdit
@@ -103,7 +104,27 @@ Temporal reasoning for image editing and world simulation.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **时间推理中间帧与物理连续性约束**：官方仓（`nv-tlabs/ChronoEdit @ 37b0da5`）基于 Imaginaire/Diffusers/DiffSynth 三套后端，提供 `scripts/extract_umt5.py`、`scripts/train.py`（及 `train_diffsynth.py`）和 `scripts/run_inference.py`（含 Prompt Enhancer 与可选时空推理中间帧）。推理须配置 80GB 显存级环境并正确加载 UMT5 文本嵌入。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    participant CLI as scripts/run_inference.py / run_inference_diffusers.py
+    participant Text as get_text_embedding (UMT5) & prompt_enhancer
+    participant Img as read_and_process_image & VIDEO_RES_SIZE_INFO
+    participant Model as load_model_from_checkpoint (ChronoEdit DiT)
+
+    Note over CLI,Model: 依据 nv-tlabs/ChronoEdit @ 37b0da5（Apache-2.0）
+    CLI->>Img: 缩放首帧图像并编码为条件潜张量
+    CLI->>Text: 生成编辑/物理变化文本提示的 UMT5 语义嵌入
+    CLI->>Model: 以中间推理时间步联合去噪（先推演时序过程帧再精炼目标帧）
+    Model-->>CLI: save_img_or_video 导出编辑后目标帧与可选推演视频
+```
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

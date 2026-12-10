@@ -63,7 +63,11 @@ flowchart TD
   - **LIBERO**：双视角平均成功率 **96.8%**，单视角 **92.4%**；
   - **RoboCasa**：平均成功率 **45.8%**（高于 $\pi_{0.5}$ 的 `41.4%`）；
   - **真机实验（Franka FR3 + Inspire Hand）**：在 Wipe-Board 任务中 Seen 达 **83%**、Unseen 泛化达 **60%**（显著高于 Being-H0 `40% / 10%` 与 GR00T N1.5 `57% / 30%`）。
-- **开源状态核查**：**源码运行时序图：不适用**（截至 2026-11-21，官方仓库 [BeingBeyond/VIPA-VLA](https://github.com/BeingBeyond/VIPA-VLA) commit `33e9e48` 仅包含 `README.md`、`LICENSE` 与 `docs/assets/` 静态图片，README 声明 *"Code is coming soon!"*，尚未释放 Hand3D 管线与模型源码；已据此更正早期“已开源”归档偏差）。
+- **开源状态核查**：截至 2026-11-21，官方仓库 [BeingBeyond/VIPA-VLA](https://github.com/BeingBeyond/VIPA-VLA) commit `33e9e48` 仅包含 `README.md`、`LICENSE` 与 `docs/assets/` 静态图片与视频，README 声明 *"Code is coming soon!"*，尚未释放 Hand3D 管线与模型源码；已据此更正早期“已开源”归档偏差。
+
+## 源码运行时序图
+
+不适用：截至 `BeingBeyond/VIPA-VLA @ 33e9e48`，官方仓库仅包含项目主页媒体资源与 `README.md`，无模型定义、Hand3D 数据构建或训练推理代码入口。
 
 ## 结论
 

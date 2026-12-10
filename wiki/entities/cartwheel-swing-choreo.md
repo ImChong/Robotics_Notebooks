@@ -76,6 +76,10 @@ flowchart LR
 - **评测多为发布方自测**：盲测成对偏好（与前代 Swing Sketch 对比：整体 88%、复合 92%、手指 94%、多人 100%）及 61/100 匿名对照内部基准尚缺独立公开数据集与可复现评测脚本（API 文档站点 `api-docs.getcartwheel.com` 为客户端 SPA，无头文本抓取未展开端点明细）。
 - **非实时控制器**：数分钟级云端生成耗时仅面向动画生产管线，不能直接用于人形机器人在环实时控制或高频重规划。
 
+## 源码运行时序图
+
+不适用：Swing Choreo 模型权重、训练及服务推理源码均未开源，仅以商业闭源 Web/API 形式提供调用；外部仓库 Cartwheel MCP 仅为 API 封装客户端，不承载模型内部执行逻辑。
+
 ## 关联页面
 
 - [Character Animation vs Robotics](../concepts/character-animation-vs-robotics.md) — 区分角色表演生成与机器人可控动作

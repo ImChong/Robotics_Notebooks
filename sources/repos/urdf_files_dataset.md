@@ -11,6 +11,8 @@
 - **Stars：** 572（2026-08-17 核查）；forks 72
 - **默认分支：** `main`（最近推送 **2024-04-06** — 相对 Awesome / robot_descriptions.py 是冻结快照）
 - **入库日期：** 2026-08-17
+- **通读：** 已完成
+- **核查说明：** 已检出 `Daniella1/urdf_files_dataset @ 81f4cda` 核对 `README.md` 与 `scripts/` 脚本入口。
 - **一句话说明：** 322 份 URDF Bundle（195 个独特机型）+ 分析脚本：用来研究 URDF 怎么被写、怎么被解析、同机型跨源有何差异，而不是给仿真日常 `import`。
 - **开源状态：** **已开源**（MIT；`urdf_files/` + `scripts/`）。无独立项目页。
 - **论文摘录：** [understanding_urdf_dataset_arxiv_2308_00514](../papers/understanding_urdf_dataset_arxiv_2308_00514.md)

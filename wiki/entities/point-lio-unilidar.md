@@ -14,6 +14,7 @@ sources:
   - ../../sources/repos/point_lio_unilidar.md
   - ../../sources/repos/unitree.md
   - ../../sources/repos/autonomy_stack_go2.md
+original: ../../sources/repos/point_lio_unilidar.md
 summary: "point_lio_unilidar 将 Point-LIO 适配到 Unitree L1/L2 雷达，提供高带宽激光惯性里程计与建图能力；推荐 Ubuntu 20.04 + ROS Noetic。"
 ---
 

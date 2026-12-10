@@ -8,6 +8,8 @@
 - **PDF：** <https://arxiv.org/pdf/2610.22131>
 - **提交日期：** 2026-10-15
 - **代码：** <https://github.com/InternLM/Intern-Decision>
+- **通读：** 已完成
+- **核查说明：** 已提取并核对 `arXiv:2610.22131` 论文 PDF 全文及官方仓库 `InternLM/Intern-Decision @ a7b01e2`。
 - **项目页：** <https://github.com/InternLM/Intern-Decision>
 - **演示 / 权重：** <https://huggingface.co/spaces/internlm/intern-decision> / <https://huggingface.co/collections/internlm/intern-decision>
 - **机构：** 上海人工智能实验室（Shanghai AI Lab；以项目官方仓库标识为准）

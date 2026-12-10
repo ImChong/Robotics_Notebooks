@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_2608_04404_faster-wam-efficient-inference-time-futu.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+original: ../../sources/papers/rcl_awesome_wam_2608_04404_faster-wam-efficient-inference-time-futu.md
 ---
 
 # Faster-WAM
@@ -99,7 +100,32 @@ Specifically, we propose SparseMoT to replace ubiquitous layer-wise fusion with 
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **骨干裁剪与 Hydra 训练入口**：官方仓库（`hustvl/FasterWAM @ 658fce0`）需先运行 `scripts/preprocess_sparse_action_dit_backbone.py` 从 `Wan-AI/Wan2.2-TI2V-5B` 初始化 `SparseActionDiT` 权重，再由 `scripts/train.py` 读取 `configs/train.yaml` 并调用 `fasterwam.runtime.run_training`。
+- **SparseMoT 层选择约束**：`FasterWAM.from_wan22_pretrained` 强制校验 `video_dit_config['action_conditioned'] == false`，并通过 `condition_layers` 与 `video_kv_fusion` 控制区间 KV 融合，推理/评测入口（如 `scripts/eval_fasterwam_libero.sh`）依赖 `experiments/libero/run_libero_manager.py` 与对应 `dataset_stats.json`。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    participant Script as scripts/preprocess_*.py / train.py / eval_fasterwam_libero.sh
+    participant Loader as load_wan22_ti2v_5b_components
+    participant Runtime as fasterwam.runtime.run_training / Wan22Trainer
+    participant Model as FasterWAM (SparseActionDiT + SparseMoT + Wan22)
+    participant Eval as experiments/libero/run_libero_manager.py
+
+    Note over Script,Eval: 依据 hustvl/FasterWAM @ 658fce0
+    Script->>Loader: preprocess_sparse_action_dit_backbone.py 加载 Wan2.2-TI2V-5B
+    Loader-->>Script: 导出裁剪后 SparseActionDiT 初始检查点
+    Script->>Runtime: train.py (@hydra configs/train) 启动训练调度
+    Runtime->>Model: FasterWAM.from_wan22_pretrained() 构建双流 SparseMoT 与 Interval KV-Fusion
+    Model-->>Runtime: 计算 video + action 流匹配联合损失并保存 checkpoint
+    Script->>Eval: configure_libero.py 后启动多卡 run_libero_manager.py
+    Eval->>Model: 加载 CKPT_PATH 与 dataset_stats.json 执行闭环动作推演
+```
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

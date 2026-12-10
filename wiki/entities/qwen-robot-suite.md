@@ -2,7 +2,7 @@
 type: entity
 tags: [qwen, embodied-ai, vla, navigation, world-models, agentic, foundation-model]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 related:
   - ./qwen-robot-nav.md
   - ./qwen-robot-manip.md
@@ -19,6 +19,8 @@ sources:
   - ../../sources/blogs/qwen_robot_manip.md
   - ../../sources/blogs/qwen_robot_world.md
   - ../../sources/papers/navmcp_arxiv_2608_30396.md
+original:
+  - ../../sources/blogs/qwen_robot_suite.md
 summary: "Qwen-Robot Suite 是通义团队的具身基础模型套件：Qwen-RobotNav（可配置上下文导航）、Qwen-RobotManip（跨本体操作 VLA）、Qwen-RobotWorld（语言条件具身世界模型），三者均以语言优先接口暴露，可与通用 Qwen 规划器组合成 agentic 物理智能闭环。"
 ---
 
@@ -83,7 +85,11 @@ flowchart TB
   R -->|观测| P
 ```
 
-## 与 Qwen-VLA 的分工
+## 工程实践与 Qwen-VLA 的分工
+
+- **分域调用选型：** 需要导航与主动探索时接 [Qwen-RobotNav](./qwen-robot-nav.md)（`QwenLM/Qwen-RobotNav`），需要跨本体抓取/操作时接 [Qwen-RobotManip](./qwen-robot-manip.md)（`QwenLM/Qwen-RobotManip`），避免强行混用单一动作头。
+
+### 与 Qwen-VLA 的分工
 
 - **[Qwen-VLA](./qwen-vla.md)：** **单 checkpoint** 覆盖操作 + VLN + 轨迹的 **通才 actor**（embodiment prompt 切换平台）。
 - **Suite：** **三个专精 foundation**，强调 **分域 scaling 叙事**（Nav 的 context MCP、Manip 的 OOD 对齐与 H2R 合成、World 的跨场景视频物理）；Manip 与 VLA **架构相近** 但 **数据与评测哲学** 更偏 manipulation foundation。

@@ -8,6 +8,8 @@
 - **作者（页脚）：** Max Chang Hwan Kim · Mark Seungjae Lee
 - **联系：** partnership@rlwrld.ai
 - **入库日期：** 2026-08-15
+- **通读：** 已完成
+- **核查说明：** 已核对 `allhandsup.org/zh/` 档案页面、§1/§2 长文与开源状态说明。
 - **配套产品：** [RLDX-1](https://rlwrld.ai/rldx-1)（同机构灵巧操作 VLA）；任务基准 [DexBench](https://dexbench.org)
 - **代码：** 截至入库日 **无独立 GitHub 仓**（`RLWRLD/allhandsup`、`RLWRLD/AllHandsUp` 均 404）。画廊 URDF / 网格与 Kapandji JSON **可经站点 HTTP 下载**，许可按手标注（厂商 robot description 许可证，非站点统一许可证）
 

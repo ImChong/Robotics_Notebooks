@@ -8,7 +8,8 @@ tags:
   - zte
   - step-grpo
 status: complete
-updated: 2026-09-24
+updated: 2026-12-10
+original: ../../sources/papers/embodiedbrain_arxiv_2510_20578.md
 arxiv: "2510.20578"
 code: https://github.com/ZTERobot/EmbodiedBrain1.0
 related:
@@ -74,6 +75,15 @@ sequenceDiagram
 
 图下说明：复现以 [`sources/repos/embodiedbrain.md`](../../sources/repos/embodiedbrain.md) 与官方 README 为准。
 
+
+## 工程实践
+
+- 依赖安装、HF EmbodiedBrain-7B 权重下载与 VLM-PlanSim-99 / 规划评测入口以 `ZTERobot/EmbodiedBrain1.0` 官方 README 与配置为准。
+
+## 局限与风险
+
+- Step-GRPO 把前序步骤作为 Guided Precursors，依赖任务具备明确步骤边界；长程模糊指令上信号会减弱。
+- VLM-PlanSim-99 属于 AI2-THOR 端到端仿真规划评测，不能直接替代真机 VLA 成功率验证。
 
 ## 实验与评测
 

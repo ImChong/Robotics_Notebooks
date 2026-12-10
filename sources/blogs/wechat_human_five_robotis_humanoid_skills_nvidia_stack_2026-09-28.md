@@ -10,6 +10,8 @@
 - **入库日期：** 2026-09-28
 - **抓取方式：** [wechat-article-for-ai](https://github.com/bzd6661/wechat-article-for-ai) + Camoufox（`playwright==1.49.1`）
 - **原始抓取落盘：** [`sources/raw/wechat_human_five_robotis_humanoid_skills_2026-09-28.md`](../raw/wechat_human_five_robotis_humanoid_skills_2026-09-28.md)
+- **核对范围：** Camoufox 全文抓取并存档（426 行正文），涵盖 AI Sapiens K1 全身运动与 AI Worker Cosmos Transfer 2.5 数据增广闭环。
+- **通读：** 已完成
 - **一句话说明：** ROBOTIS 在 **AI Sapiens K1**（全身 BeyondMimic + Isaac Lab + Newton 后端 + QDD 阻抗）与 **AI Worker**（268 条遥操作 + GR00T 1.7 + Cosmos Transfer 2.5 增广）两条 pipeline 上的 NVIDIA 物理 AI 栈落地复盘；核心判断：**全身靠可规模化仿真，操作靠可规模化真机数据（含合成视觉增广）**。
 
 ## 对 wiki 的映射

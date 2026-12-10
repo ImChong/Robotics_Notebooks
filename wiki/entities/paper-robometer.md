@@ -12,7 +12,8 @@ tags:
   - lerobot
   - open-source
 status: complete
-updated: 2026-11-05
+updated: 2026-12-10
+original: ../../sources/papers/robometer_arxiv_2603_02115.md
 arxiv: "2603.02115"
 code: https://github.com/robometer/robometer
 related:
@@ -86,7 +87,7 @@ flowchart TB
 
 图依据：论文 §III-B/C/D、Fig. 2、附录 Fig. 11 的描述。
 
-## 核心方法
+## 核心原理与方法
 
 ### 1. token 设计与架构（论文 §III-B）
 
@@ -202,7 +203,7 @@ sequenceDiagram
 
 以上只来自该仓库 README 的命令与目录说明（2026-11-05 读取）；README 训练示例里写的 `training.max_steps=15000` 与论文附录的 6500 步不一致，未核实原因（可能是示例配置而非论文复现配置，推测）。
 
-## LeRobot 实现要点
+## 工程实践：LeRobot 实现要点
 
 | 项 | 内容（固定提交 `9e5ee98`） |
 |----|------|
@@ -284,3 +285,8 @@ sequenceDiagram
 - [官方 README](https://github.com/robometer/robometer)：仅读 README
 - [LeRobot `robometer.mdx`（固定提交）](https://github.com/huggingface/lerobot/blob/9e5ee9859480e425a97a6836bb3fee479539beb5/docs/source/robometer.mdx)
 - LeRobot 源码（固定提交）：`src/lerobot/rewards/robometer/`、`src/lerobot/rewards/factory.py`、`src/lerobot/rewards/pretrained.py`
+
+## 推荐继续阅读
+
+- [Robometer 论文（arXiv:2603.02115）](https://arxiv.org/abs/2603.02115)
+- [Robometer 官方代码仓库](https://github.com/robometer/robometer)

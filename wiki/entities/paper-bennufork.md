@@ -59,6 +59,8 @@ flowchart LR
 
 仓库公开的是 [RoboDojo](./robodojo.md) 评测适配器与冻结技能。源码中 `deploy.py` 循环取观测并执行动作，`model.py` 用指令及首帧选择技能，进程桥接载入技能 worker。复现成本应同时预算策略侧感知与 Isaac Sim，不能由“零 LLM 调用”推断低显存。
 
+## 源码运行时序图
+
 ```mermaid
 sequenceDiagram
   participant R as RoboDojo 评测环境

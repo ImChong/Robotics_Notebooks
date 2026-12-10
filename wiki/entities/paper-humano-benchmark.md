@@ -59,7 +59,9 @@ flowchart LR
     G --> H["任务判定、套件与条件等权汇总"]
 ```
 
-## 运行时序：自定义策略与仿真评测
+## 源码运行时序图
+
+以下对齐 `Symbiosis-Robotics/HUMANO @ 8632138` 的自定义策略与仿真评测入口（`baselines/examples/policy_adapter.py`）：
 
 ```mermaid
 sequenceDiagram

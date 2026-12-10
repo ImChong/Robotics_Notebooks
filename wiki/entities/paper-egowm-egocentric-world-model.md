@@ -11,7 +11,8 @@ tags:
   - cmu
   - uiuc
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
+original: ../../sources/papers/egowm_arxiv_2601_15284.md
 arxiv: "2601.15284"
 venue: "ECCV 2026"
 code: https://github.com/miccooper9/egowm

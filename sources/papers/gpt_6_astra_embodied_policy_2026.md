@@ -10,6 +10,8 @@
 - **作者：** Yu-Mool Shu、Lipxin Zheng
 - **年份：** 2026
 - **入库日期：** 2026-09-14
+- **通读：** 已完成
+- **核查说明：** 已核对官方双语报告、`arXiv:2609.24170v2` 与 `eval-of-gpt-6-astra-as-policy @ 8f3d362`。
 - **一句话说明：** 独立双语技术报告：在 RoboDojo 与 RoboLab 各选十任务、每任务 5 实例，系统比较 **GPT 6 Astra Direct** 与 **π0.5 + GPT 6 Astra** 混合闭环——混合在 RoboDojo 上以仅 14.4% GPT 修正步达 48% 成功率，Direct 在 RoboLab 语义抓放子集接近 98%。
 
 ## 核心摘录（面向 wiki 编译）

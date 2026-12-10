@@ -12,7 +12,8 @@ tags:
   - alibaba
   - amap
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
+original: ../../sources/papers/abot_world_0_arxiv_2607_19191.md
 arxiv: "2607.19191"
 code: https://github.com/amap-cvlab/ABot-World
 related:

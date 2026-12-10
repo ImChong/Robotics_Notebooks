@@ -24,6 +24,7 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_ref_eb71134f4ab2c037bb71_drivedreamer-2-llm-enhanced-world-models.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+original: ../../sources/papers/sun_awesome_wm_2403_06845_drivedreamer-2-llm-enhanced-world-models.md
 ---
 
 # DriveDreamer-2
@@ -113,7 +114,15 @@ LLM-enhanced world models for diverse driving video generation.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **清单/论文落地检查**：依据 `arXiv:2403.06845`，DriveDreamer-2 先利用微调 LLM 将文本描述翻译为前景目标轨迹，再以 HDMap 生成与统一多视角扩散（UniMVM）合成自定义驾驶视频；`code` 字段仅指向项目主页 `https://drivedreamer2.github.io/`，工程落地需对照原论文与项目页发布状态核实代码可用性。
+
+## 源码运行时序图
+
+> 不适用：本条目 `code` 字段为项目展示页 `https://drivedreamer2.github.io/`，尚未在本地挂载并核验独立可运行官方代码仓库，无源码入口可供绘制运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

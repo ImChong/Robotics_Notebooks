@@ -2,7 +2,8 @@
 type: entity
 tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
+original: ../../sources/papers/sun_awesome_ego_noarxiv_002_egonormia-benchmarking-physicalsocial-no.md
 venue: "ACL 2025 Findings"
 summary: "Constructs a norm understanding benchmark with **1,853 multiple‑choice questions** covering seven norm categories (safety, privacy, proxemics, politeness, cooperation, coordination/proactivity, and communication/readabil"
 related:
@@ -112,7 +113,11 @@ flowchart LR
 - **RAG 与后训练方向**：`NormThinker` 仅通过检索近邻规范语境示例即可使 `GPT-4o` 在域内提升 `+9.4%`、在域外机器人视频上接近翻倍以上提升，说明面向物理社会规范的检索增强与后训练存在较大提升空间。
 - **局限与资源入口**：数据完全源于 Ego4D 且未纳入音频线索，标注员全部来自美国（存在文化规范偏置）；项目主页与数据/代码入口为 <https://egonormia.org>。
 
-## 常见误区
+## 工程实践
+
+- 评测协议统一采用 `1 FPS` 采样并拼接 `5 × n` 时序网格图像输入 VLM，同时配合 NormThinker 检索 Top-5 语境示例作多样本上下文提示（可在 GPT-4o 上将域内 Both 提升 +9.4%）。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

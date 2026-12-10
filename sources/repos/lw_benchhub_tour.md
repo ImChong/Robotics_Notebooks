@@ -8,7 +8,8 @@
 - **作者：** GimpelZhang
 - **许可：** Apache-2.0
 - **Stars：** 3（2026-08-17 核查）
-- **默认分支：** `main`（最近推送 2026-07-19）
+- **默认分支：** `main`（最近推送 2026-07-19；2026-12-10 复核 `GimpelZhang/lw_benchhub_tour` @ `e88ba359` `README.md` 及入口脚本清单）
+- **通读：** 已完成
 - **入库日期：** 2026-08-17
 - **一句话说明：** 在光轮 LW-BenchHub + Isaac Lab-Arena + LeRobot 上，把 SmolVLA 双臂 Piper 厨房 PnP 跑成 headless 闭环评测，再用 LLM 场景生成 + cuRobo 可达性闸门与自过滤数据飞轮做工程探索。
 - **沉淀到 wiki：** [lw-benchhub-tour](../../wiki/entities/lw-benchhub-tour.md)

@@ -9,6 +9,8 @@
 - **发表日期：** 2026-11-06
 - **入库日期：** 2026-11-06
 - **抓取方式：** `scripts/fetch_wechat_article.py`（Chromium + 微信 UA）
+- **核对范围：** 核对原始抓取全文本（`sources/raw/wechat_embodied_station_20_papers_curobov2_fast_halo_humanwam_2026-11-06.md`）、20 篇独立节点及开源核查状态。
+- **通读：** 已完成
 - **原始抓取落盘：** [`sources/raw/wechat_embodied_station_20_papers_curobov2_fast_halo_humanwam_2026-11-06.md`](../raw/wechat_embodied_station_20_papers_curobov2_fast_halo_humanwam_2026-11-06.md)
 - **一句话说明：** 本期主线是把规划、仿真训练和评测的耗时与失败边界拆开看：cuRoboV2-Fast 把规划耗时与真机抓放周期分开计时，HALO 把虚拟房间里的训练带到真机，Open-HumanWAM 检验人类第一人称视频对陌生场景的帮助；其余覆盖交互式世界模型、导航与闭环评测。深读 cuRoboV2-Fast，跟进 HALO 与 Open-HumanWAM。 共 20 篇；**20/20 独立详情节点**（本 ingest **新建 16**、**复用 4**）。
 

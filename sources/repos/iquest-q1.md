@@ -10,6 +10,8 @@
 - **项目页：** <https://iquestlab.github.io/>
 - **License：** **iquest-q1**（HF / 仓内 LICENSE 链）
 - **入库日期：** 2026-09-29
+- **通读：** 已完成
+- **核查说明：** 已核查 `IQuestLab/IQuest-Q1 @ 1815b60` README、`iquestlab.github.io` 页面与 HF 开放状态。
 - **一句话说明：** IQuest-Q1 官方入口仓：模型规格、评测说明、SGLang/vLLM 启动命令（含 MTP/EAGLE 草稿）、OpenAI 兼容 Python 示例，以及 Claude Code / Codex CLI 经网关接入的环境变量模板。
 
 ## 开源核查（2026-09-29）

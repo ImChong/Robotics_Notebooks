@@ -17,6 +17,7 @@ sources:
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
   - ../../sources/blogs/wechat_githubstore_18_open_source_robot_projects.md
+original: ../../sources/repos/pai_awesome_hardware_170_so-arm100.md
 ---
 
 # SO-ARM100
@@ -65,10 +66,13 @@ Open-source anthropomorphic robot arm.
 |------|------|
 | 官方入口 | <https://github.com/TheRobotStudio/SO-ARM100> |
 | 代码/仓库 | <https://github.com/therobotstudio/so-arm100> |
-| 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
+| 开源核查 | 已检出 `therobotstudio/so-arm100 @ 141aea7` 核对：仓库公开 CAD（STEP/STL）、BOM、组装指南（`SO100.md`）与 `Simulation/`（SO100/SO101 URDF 与 MJCF）；控制软件在下游 [LeRobot](./lerobot.md) 等栈完成 |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
+
+## 源码运行时序图
+
+不适用：`therobotstudio/so-arm100 @ 141aea7` 为开源机械臂硬件工程与仿真模型仓库（含 `STEP/`、`STL/`、`3DPRINT.md`、`Simulation/SO100` 与 `Simulation/SO101` URDF/MJCF 模型，文档说明用 `rerun` 可视化 URDF），本身不包含舵机闭环控制节点或策略训练代码。
 
 ## 局限与风险
 

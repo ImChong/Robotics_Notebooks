@@ -2,7 +2,8 @@
 type: entity
 tags: [paper, vln, vision-language-navigation, system-one-model, jev, zero-shot, tongji]
 status: complete
-updated: 2026-10-01
+updated: 2026-12-10
+original: ../../sources/papers/navjev_arxiv_2609_34969.md
 arxiv: "2609.34969"
 related:
   - ./typesafe-jev.md

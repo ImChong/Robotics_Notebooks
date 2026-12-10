@@ -18,6 +18,7 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_1709_06158_matterport3d-learning-from-rgb-d-data-in.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+original: ../../sources/papers/rcl_awesome_wam_1709_06158_matterport3d-learning-from-rgb-d-data-in.md
 ---
 
 # Matterport3D
@@ -96,7 +97,15 @@ RCL Awesome WAM 清单收录（Datasets）；细节以原文 PDF / 项目页为�
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **室内 RGB-D 数据与 GAPS 工具链（`niessner/Matterport @ 8cd7c81`）**：官方仓库提供 Matterport3D 数据组织文档、`metadata/` 统计及 `code/gaps/` C++ 几何处理库，部署到具体 VLA/导航训练时须结合 `arXiv:1709.06158` 原文与项目页许可条款下载。
+
+## 源码运行时序图
+
+不适用（策略/模型训练侧）：`niessner/Matterport @ 8cd7c81` 主要包含数据集元数据、`data_organization.md` 与 `code/gaps/` 几何网格/视角处理 C++ 库，并非端到端学习策略训练或推理框架；其数据读取与标注接口请参照 `README.md`。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

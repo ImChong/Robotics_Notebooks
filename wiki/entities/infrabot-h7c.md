@@ -62,6 +62,10 @@ flowchart LR
 
 ## 工程实践
 
+初次验证建议先接入官方 mock hardware 确认 ROS 2 topic/service 与 SDK 握手正常，再连接实机总线并配独立急停与机械隔离。
+
+## 源码运行时序图
+
 下图对应公开 ROS 2 驱动的 RT joint 路径。SDK 握手检查协议主版本，固件 `AppTasks_ControlTask` 周期执行 `AppTasks_ControlTick`，读取反馈并监督命令和故障。ROS 2 `read` 检查遥测时效，活动时退出目标模式会回报错误。实机 launch 会使能电机；初次验证先用官方 mock hardware，接实物前按安全文档隔离工作区并配独立急停。
 
 ```mermaid

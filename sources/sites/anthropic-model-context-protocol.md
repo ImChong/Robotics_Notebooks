@@ -8,6 +8,8 @@
 - **链接：** https://www.anthropic.com/news/model-context-protocol
 - **发布日期：** 2024-11-25
 - **入库日期：** 2026-08-03
+- **核对范围：** 核对 [Anthropic MCP 官方发布公告](https://www.anthropic.com/news/model-context-protocol) 原文（4,939 字）。
+- **通读：** 已完成
 - **一句话说明：** Anthropic 宣布 **开源 Model Context Protocol（MCP）**——用统一开放标准连接 AI 助手与内容库、业务工具与开发环境，替代「每个数据源一套自定义集成」的碎片化模式。
 - **开源状态：** **已开源** — 公告同时推出规范与 SDK、Claude Desktop 本地 MCP server 支持，以及预构建 MCP servers 开源仓；协议后续演进见 [modelcontextprotocol.io](./modelcontextprotocol-io.md) 与 [spec 仓库](../repos/modelcontextprotocol.md)。
 - **沉淀到 wiki：** [Model Context Protocol](../../wiki/concepts/model-context-protocol.md)

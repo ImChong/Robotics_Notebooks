@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2411_08027_llmphy-complex-physical-reasoning-using.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original: ../../sources/papers/sun_awesome_wm_2411_08027_llmphy-complex-physical-reasoning-using.md
 ---
 
 # LLMPhy
@@ -103,7 +104,15 @@ A zero‑shot black‑box optimisation framework that combines LLMs’ physical 
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **LLM 程序综合与物理参数辨识闭环**：依据 `arXiv:2411.08027`，LLMPhy 让 LLM 生成带待辨识质量/摩擦参数 $\theta$ 的仿真代码，并用 CMA-ES 等黑盒优化迭代对齐观测轨迹与物理引擎回放；工程实现须控制仿真重放预算上限（清单未直接挂载 Git 源码）。
+
+## 源码运行时序图
+
+> 不适用：本条目为基于 `arXiv:2411.08027` 的论文实体节点，清单元数据与归档未直接绑定可运行 Git 源码仓库，无源码入口可供绘制运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

@@ -2,7 +2,8 @@
 type: entity
 tags: [repo, mujoco, mjlab, reinforcement-learning, locomotion, unitree, booster]
 status: complete
-updated: 2026-11-09
+updated: 2026-12-10
+original: ../../sources/repos/mjlab_playground.md
 related:
   - ./mjlab.md
   - ./unitree-rl-mjlab.md
@@ -18,7 +19,9 @@ summary: "mujocolab 维护的 mjlab 任务集合仓库：从 MuJoCo Playground �
 
 # mjlab_playground（mjlab 任务集合）
 
-**mjlab_playground** 是 [mjlab](./mjlab.md) 之上的 **示例任务仓库**：把 [MuJoCo Playground](https://playground.mujoco.org/) 中的部分任务端口到 mjlab 的 manager-based RL 管线，便于在 **MuJoCo Warp GPU 仿真** 上快速复现「训练 → 回放」闭环。
+## 一句话定义
+
+**mjlab_playground** 是构建在 [mjlab](./mjlab.md) 之上的足式机器人示例任务集合，移植自 MuJoCo Playground 的部分任务，提供由 `uv run train/play` 驱动的并行训练与策略回放闭环。
 
 ## 英文缩写速查
 
@@ -118,6 +121,15 @@ sequenceDiagram
 | `Mjlab-Getup-Flat-Booster-T1` | Booster T1 | 平地摔倒恢复 |
 
 README 给出了在 **NVIDIA 5090** 上的粗量级收敛时间（Go1 getup 约 2 分钟、T1 约 8 分钟）并强调 **继续训练** 时收紧动作变化率与功率相关惩罚以换更平滑策略；具体耗时随 GPU、环境数与随机种子变化，只宜作数量级参考。2026-11-09 复核上游 README：任务表与命令未变。
+
+## 工程实践
+
+- 训练与回放由 `mjlab.tasks` entry-point 自动注册，常用入口为 `uv run train Mjlab-Getup-Flat-Unitree-Go1 --num_envs 4096` 与 `uv run play Mjlab-Getup-Flat-Unitree-Go1`。
+- 继续训练微调阶段可通过收紧 action rate、关节速度与功耗惩罚来平滑动作输出。
+
+## 局限与风险
+
+- 当前仓库主公开任务仍以 Go1 / Booster T1 两个平地 getup 任务为主，并非 Playground 全量任务镜像；官方给出的 RTX 5090 收敛时长仅作量级参考，非硬基准。
 
 ## 关联页面
 

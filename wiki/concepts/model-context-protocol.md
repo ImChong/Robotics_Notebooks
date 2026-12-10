@@ -30,6 +30,10 @@ sources:
   - ../../sources/repos/paper2agent.md
   - ../../sources/sites/unreal-mcp-in-unreal-editor.md
   - ../../sources/sites/anthropic-model-hardware-standard.md
+original:
+  - ../../sources/sites/modelcontextprotocol-io.md
+  - ../../sources/repos/modelcontextprotocol.md
+  - ../../sources/sites/anthropic-model-context-protocol.md
 summary: "Model Context Protocol（MCP）是连接 AI 应用与外部数据/工具的开放标准：Host 经 Client 用 JSON-RPC 对接 Server；官方传输为 stdio 与 Streamable HTTP；Server 暴露 Tools / Resources / Prompts。2024-11 Anthropic 开源，规范与文档以 modelcontextprotocol.io 与 schema 版本目录为真源。"
 ---
 

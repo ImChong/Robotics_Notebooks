@@ -5,6 +5,8 @@
 - **标题：** DexHoldem: Playing Texas Hold'em with Dexterous Embodied System
 - **类型：** paper / dexterous-manipulation / embodied-agent / benchmark / teleoperation / vla
 - **arXiv abs：** <https://arxiv.org/abs/2605.18727>
+- **通读：** 已完成
+- **核查说明：** 已核对 `arXiv:2605.18727` PDF 全文框架、评测实验与配套开源仓库/数据集边界。
 - **PDF：** <https://arxiv.org/pdf/2605.18727>
 - **HTML：** <https://arxiv.org/html/2605.18727v1>
 - **项目页：** <https://dexholdem.github.io/Dexholdem/> — 归档见 [`sources/sites/dexholdem-github-io.md`](../sites/dexholdem-github-io.md)

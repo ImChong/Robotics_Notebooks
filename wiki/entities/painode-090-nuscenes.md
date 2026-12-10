@@ -29,6 +29,7 @@ sources:
 - ../../sources/repos/awesome-world-action-models-rcl.md
 project_id: 090-nuscenes
 venue: CVPR 2020
+original: ../../sources/repos/pai_awesome_dataset_090_nuscenes.md
 ---
 
 # nuScenes
@@ -80,12 +81,15 @@ Multisensor autonomous-driving dataset with rich annotations for perception and 
 | 字段 | 内容 |
 |------|------|
 | 官方入口 | <https://www.nuscenes.org/> |
-| 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
+| 开源核查 | 归档源自策展清单 `natnew/awesome-physical-ai @ 57063b6`；自动驾驶多模态感知与预测数据集（<https://www.nuscenes.org/> 可达） |
 | 数据模态 | **6 路相机 RGB、激光雷达点云、毫米波雷达、GPS/IMU** + 3D 框标注与地图（据官方简介，以官方文档 / 数据卡为准） |
 | 重定向就绪度 | **不适用**：多传感器驾驶感知 / 规划标注，**无** 机器人关节或手姿字段；属感知与规划语料，不能重定向成本体动作（据清单与官方简介判断，以官方文档 / 数据卡为准） |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
+
+## 源码运行时序图
+
+不适用：nuScenes 为自动驾驶多传感器标注数据集（含官方 SDK/devkit），本 `awesome-physical-ai` 清单条目为数据集索引，无单篇绑定可运行策略训练仓。
 
 ## 机制与架构图
 

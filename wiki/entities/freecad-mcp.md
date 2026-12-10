@@ -2,7 +2,7 @@
 type: entity
 tags: [software, cad, mcp, llm-agents, freecad, parametric-modeling, open-source, hardware, fem]
 status: complete
-updated: 2026-09-05
+updated: 2026-12-10
 related:
   - ./freecad.md
   - ./cad-skills.md
@@ -19,6 +19,8 @@ related:
   - ../concepts/remote-procedure-call.md
   - ./grpc.md
   - ../queries/simulation-physics-fidelity.md
+original:
+  - ../../sources/repos/freecad-mcp.md
 sources:
   - ../../sources/repos/freecad-mcp.md
   - ../../sources/repos/3dgenstudio.md
@@ -32,6 +34,10 @@ summary: "FreeCAD MCP（neka-nat/freecad-mcp）用 Addon RPC + PyPI MCP server �
 
 **FreeCAD MCP** 是 [neka-nat/freecad-mcp](https://github.com/neka-nat/freecad-mcp) 开源的 **Model Context Protocol（MCP）桥接栈**：在已安装的 [FreeCAD](./freecad.md) 内加载 **MCP Addon 工作台** 并启动 **RPC 服务**，同时用 PyPI 包 **`freecad-mcp`**（`uvx freecad-mcp`）向 Claude Desktop 等 MCP 宿主注册工具，使编码代理能以自然语言 **创建/编辑 CAD 对象、执行 FreeCAD Python、截取视图、插入标准件、触发 CalculiX FEM**——无需另起 build123d 或商业 CAD 会话。
 
+## 一句话定义
+
+FreeCAD MCP 用桌面 Addon RPC 服务与 `freecad-mcp` MCP Server 把本地 FreeCAD 桌面会话直接暴露给编码代理，实现对话式建模、截图审图与 CalculiX FEM 结构初评。
+
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
@@ -44,7 +50,7 @@ summary: "FreeCAD MCP（neka-nat/freecad-mcp）用 Addon RPC + PyPI MCP server �
 | STEP | Standard for the Exchange of Product model data | 工业 B-rep 零件/装配交换格式 |
 | LLM | Large Language Model | 大语言模型，常作自然语言 CAD 接口 |
 
-## 为什么对机器人栈重要
+## 为什么重要（对机器人栈）
 
 1. **复用桌面 CAD 真值：** 机器人夹具、法兰、支架常在 [FreeCAD](./freecad.md) 中参数化建模并导出 **STEP/STL**；本桥让代理直接操作 **同一 FreeCAD 会话**，而不是在 headless 脚本栈与 GUI 真值之间漂移。
 2. **与 Text-to-CAD 路线互补：** [文字生成 CAD](../concepts/text-to-cad.md) 强调 **LLM + 参数化脚本**；FreeCAD MCP 走 **「已有专业 CAD + MCP 工具」**——适合工程师本机已装 FreeCAD、希望用 Claude/Cursor 等 **对话式改模型** 的场景（README 演示含法兰、玩具车、**2D 工程图转 3D**）。
@@ -147,7 +153,7 @@ sequenceDiagram
 
 **推荐心智：** 本机已深度使用 FreeCAD 做硬件且宿主走 MCP → **FreeCAD MCP**；要可安装 CLI + Hub/SKILL 生态 → [CLI-Anything](./cli-anything.md)；从零脚本化、要 URDF skill 与切片链 → **CAD Skills**；可 **串联**（MCP/CLI 出 STEP → step2urdf）。
 
-## 部署要点
+## 工程实践与部署要点
 
 - **Addon 路径（因 OS/发行版而异）：** Linux `~/.FreeCAD/Mod/` 或 `~/.local/share/FreeCAD/v1-1/Mod/`；macOS `~/Library/Application Support/FreeCAD/v1-1/Mod/`；Windows `%APPDATA%\FreeCAD\Mod\`。
 - **宿主依赖：** [uv](https://docs.astral.sh/uv/) / `uvx`；Python **≥3.12**。

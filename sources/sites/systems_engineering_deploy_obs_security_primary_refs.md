@@ -5,6 +5,8 @@
 - **标题：** Docker / Kubernetes / CI·CD、Logs·Metrics·Tracing、认证授权密钥与供应链安全一手依据
 - **类型：** official docs / standard（合集）
 - **入库日期：** 2026-07-21
+- **核对范围：** 核对 [OpenTelemetry Signals 官方概念页](https://opentelemetry.io/docs/concepts/signals/) 与 Docker/OCI 文档入口，对照可观测性三支柱边界。
+- **通读：** 已完成
 - **一句话说明：** 支撑机器人训练集群、仿真 farm、边缘网关与发布流水线的部署与安全基线。
 - **沉淀到 wiki：** 是 → [container-orchestration-cicd](../../wiki/concepts/container-orchestration-cicd.md)、[observability-logs-metrics-tracing](../../wiki/concepts/observability-logs-metrics-tracing.md)、[software-security-basics](../../wiki/concepts/software-security-basics.md)
 

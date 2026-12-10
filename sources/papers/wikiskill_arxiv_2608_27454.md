@@ -8,6 +8,8 @@
 - **作者：** Liyan Tang、Cyrus Rashtchian、Chun-Sung Ferng、Andrew Tomkins、Da-Cheng Juan、Tu Vu（通讯）
 - **机构：** 谷歌研究院（Google Research）；弗吉尼亚理工学院（Virginia Tech，Tu Vu）
 - **入库日期：** 2026-08-31
+- **通读：** 已完成
+- **核查说明：** 已核对 `arXiv:2608.27454` PDF 全文三层工作区与 validation gating。
 - **一句话说明：** 在 agent 工作区引入 **持久 Wiki 层**，把执行轨迹编译为可复利知识，再驱动 **可执行 skill** 的提出与 validation gating；在五套 benchmark、五类推理模型上稳定优于 EvoSkill / SkillOpt / Trace2Skill，并展示跨模型 skill 迁移与「技能进化补模型规模」现象。
 
 ## 开源状态（步骤 2.5，2026-08-31）

@@ -13,7 +13,8 @@ tags:
   - agent-infrastructure
   - open-source
 status: complete
-updated: 2026-11-11
+updated: 2026-12-10
+original: ../../sources/repos/diagram-design.md
 related:
   - ./mermaid-js.md
   - ./archify.md

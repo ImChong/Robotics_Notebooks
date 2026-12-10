@@ -17,11 +17,19 @@ sources:
   - ../../sources/papers/humannet.md
   - ../../sources/papers/egoverse_arxiv_2604_07607.md
   - ../../sources/papers/ego4d_arxiv_2110_07058.md
+original:
+  - ../../sources/papers/humannet.md
+  - ../../sources/papers/ego4d_arxiv_2110_07058.md
+  - ../../sources/papers/egoverse_arxiv_2604_07607.md
 ---
 
 # HumanNet Table 1：代表性人类视频语料与具身向关系
 
 **HumanNet** 在与既有语料对比时，用一张表同时强调 **规模、视点、活动语义粒度** 以及论文中称为 **Embodied Use** 的定性列（与「能否直接支撑机器人学习接口」相关，但仍是作者视角下的归类）。本页把该表 **提炼为阅读框架**，完整转录与链接索引见下方参考来源中的原始资料文件。
+
+## 一句话定义
+
+围绕 HumanNet Table 1 将代表性人类视频语料按视点、动作语义粒度与 Embodied Use 三档可迁移性分类对照，为 VLA / IL 数据选型提供统一坐标系。
 
 ## 英文缩写速查
 
@@ -37,7 +45,7 @@ sources:
 - **视点决定缺失信息**：第三人称擅长场景与全身运动上下文，但手指–物体接触常被遮挡；第一人称利于手–物关系，却可能缺少全局导航上下文——**Ego-Exo4D**、**HumanNet** 等混合视点路线试图折中。
 - **Embodied Use 是「地图」不是「评分」**：论文用 Limited / Indirect / Direct 区分语料与机器人学习链路的距离；**Direct 也不等于开箱即用**，仍取决于标注字段、时间对齐、许可与分布偏移。
 
-## 如何读论文里的三档 Embodied Use？
+## 核心原理：如何读论文里的三档 Embodied Use？
 
 ```mermaid
 flowchart LR
@@ -70,6 +78,11 @@ flowchart LR
 各数据集 **项目页、论文与常用下载入口** 已整理在单一索引页，避免本页变成纯外链列表：
 
 - 见 [HumanNet Table 1 语料链接与规模转录](../../sources/papers/humannet_table1_benchmark_corpora.md)。
+
+## 工程实践与局限与风险
+
+- **语料选型核查：** 标记 `Direct` 不等于免校准直接训练，引入策略前须核对其手/末端坐标系定义、时间同步与商用许可；完整链接清单见 [Table 1 转录](../../sources/papers/humannet_table1_benchmark_corpora.md)。
+- **局限：** 三档归类来自 HumanNet 论文作者视角与发表时点切片，不能替代下游具体基准上的闭环消融对照。
 
 ## 与其他页面的关系
 

@@ -2,7 +2,7 @@
 type: overview
 tags: [wechat-curator, microduck, pollen-robotics, sim2real, ppo, onnx, rust-runtime, tutorial]
 status: complete
-updated: 2026-10-02
+updated: 2026-12-10
 related:
   - ./zhixing-microduck-primer-part1-zero-hardware-start.md
   - ./zhixing-microduck-primer-part2-play-without-code.md
@@ -19,6 +19,10 @@ sources:
   - ../../sources/blogs/wechat_zhixing_microduck_primer_part3a_cloud_gpu_ppo_2026-10-02.md
   - ../../sources/blogs/wechat_zhixing_microduck_primer_part3b_ppo_logs_onnx_2026-10-02.md
   - ../../sources/blogs/wechat_zhixing_microduck_primer_part4_rust_runtime_onnx_2026-10-02.md
+  - ../../sources/repos/microduck_rl.md
+original:
+  - ../../sources/blogs/wechat_zhixing_microduck_primer_part4_rust_runtime_onnx_2026-10-02.md
+  - ../../sources/repos/microduck_rl.md
 summary: "智践行微信专辑 5 篇 Microduck 入门链：零硬件认知 → 仿真玩策略 → 云 GPU PPO → 日志与 ONNX → Rust mock 部署对齐；每篇独立 wiki 详情节点 + 官方两仓实体。"
 ---
 
@@ -48,7 +52,7 @@ summary: "智践行微信专辑 5 篇 Microduck 入门链：零硬件认知 → 
 | 3下 | 日志与 ONNX | [链接](https://mp.weixin.qq.com/s?__biz=Mzk2NDU0MzA3OA==&mid=2247492496&idx=1&sn=767310ed64bd0345a7dc42381f9fe597) | [part3b](../../sources/blogs/wechat_zhixing_microduck_primer_part3b_ppo_logs_onnx_2026-10-02.md) | [part3b](./zhixing-microduck-primer-part3b-ppo-logs-onnx-export.md) |
 | 4 | Rust 运行时 | [链接](https://mp.weixin.qq.com/s?__biz=Mzk2NDU0MzA3OA==&mid=2247492524&idx=1&sn=03dfcab89f09e598d946cb073c69ae5e) | [part4](../../sources/blogs/wechat_zhixing_microduck_primer_part4_rust_runtime_onnx_2026-10-02.md) | [part4](./zhixing-microduck-primer-part4-rust-runtime-onnx.md) |
 
-## 流程总览
+## 核心原理：流程总览
 
 ```mermaid
 flowchart LR
@@ -63,6 +67,11 @@ flowchart LR
 
 - **5/5 独立节点**：每篇公众号对应唯一 wiki 页，避免与 [pollen-microduck](../entities/pollen-microduck.md) 实体重复叙事。
 - **零硬件可走到 ④**：系列刻意在 Rust mock 闭合推理链，再谈奖励调参与真机。
+
+## 工程实践与局限
+
+- **实践顺序：** 按 ① 理解两仓 → ② `infer_policy.py` 仿真跑通 → ③ 云端 GPU 训练并经唯一安全导出脚本 `scripts/export.py` 导出 → ④ Rust `policy-rehearsal` 离线数值对齐。
+- **局限：** 第 ①–③ 下篇原文归档时因微信端触发验证码，仅第 ④ 篇留存 Camoufox 全文落盘；技术参数均应回溯 Pollen 官方仓库与 `microduck_rl` 实体页复核。
 
 ## 关联页面
 

@@ -2,7 +2,8 @@
 type: entity
 tags: [security, appsec, cli, sdk, typescript, cicd, openai, supply-chain, devops, systems-engineering]
 status: complete
-updated: 2026-08-08
+updated: 2026-12-10
+original: ../../sources/repos/codex-security.md
 related:
   - ../concepts/software-security-basics.md
   - ../concepts/container-orchestration-cicd.md
@@ -41,7 +42,7 @@ summary: "OpenAI Codex Security（Apache-2.0）：CLI + TypeScript SDK，用 Cod
 2. **机器人研发栈同样有 Web/云边代码面**：遥操作网关、OTA 服务、训练 farm API、数据集门户——都需要依赖扫描与授权检查之外的 **业务逻辑漏洞** 发现。
 3. **工程闭环完整**：scan → validate → patch → `scans compare`（根因匹配）→ SARIF 导出，适合与 [容器与 CI/CD](../concepts/container-orchestration-cicd.md) 流水线衔接。
 
-## 核心结构 / 机制
+## 核心原理 / 机制
 
 | 层次 | 内容 |
 |------|------|

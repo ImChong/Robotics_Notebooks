@@ -2,7 +2,7 @@
 type: overview
 tags: [hub, hub-state-estimation, slam, odometry, ekf, perception]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 summary: "状态估计知识链汇总：本体感知融合、SLAM/VIO/LIO 选型与 Kalman/优化估计框架，服务 locomotion 与导航中的位姿与速度估计。"
 related:
   - ./vggt-geometric-state-survey.md
@@ -14,6 +14,9 @@ related:
   - ../entities/streamrig.md
   - ../methods/lingbot-map.md
   - ../queries/slam-second-spring-embodied.md
+original:
+  - ../../sources/papers/state_estimation.md
+  - ../../sources/papers/ultra_fusion_arxiv_2606_21223.md
 ---
 
 # 状态估计（知识链汇总）
@@ -51,7 +54,7 @@ related:
 | 对比 | LiDAR SLAM 选型 | [LiDAR SLAM / LIO / VIO Selection](../comparisons/lidar-slam-lio-vio-selection.md) |
 | 导航栈 | SLAM 与自主导航 | [Navigation SLAM Autonomy Stack](./navigation-slam-autonomy-stack.md) |
 
-## 架构与路线图
+## 核心原理与架构路线图
 
 ```mermaid
 flowchart LR
@@ -62,6 +65,11 @@ flowchart LR
 
     Sens --> Calib --> Geom --> Out
 ```
+
+## 工程实践与局限与风险
+
+- **时钟与外参先行：** 多传感器融合落地前必须对齐硬件触发/时间戳与相机-IMU/LiDAR 外参；在足式接触抖动期需结合脚部接触可信度门控而非盲信运动学约束。
+- **局限与风险：** 不同传感模态在退化走廊、无纹理烟尘或动态冲击下的失效模式不同，仿真理想高斯噪声往往低估真机标定漂移与外参松动风险。
 
 ## 与其他知识链的关系
 
@@ -95,3 +103,8 @@ flowchart LR
 - 本库归纳自 [State Estimation](../concepts/state-estimation.md) 及 SLAM/VIO 对比页
 - 知识链定义：[docs/depth-filters.js](../../docs/depth-filters.js)（`state-estimation` 命中规则）
 - 上游原始资料（本链概念页共同的 ingest 来源）：[线性 / 扩展卡尔曼滤波一手资料索引](../../sources/papers/kalman_filter_ekf_primary_refs.md)、[机器人状态估计核心论文](../../sources/papers/state_estimation.md)、[Ultra-Fusion：韧性紧耦合多传感器融合 SLAM（arXiv:2606.21223）](../../sources/papers/ultra_fusion_arxiv_2606_21223.md)
+
+## 推荐继续阅读
+
+- [State Estimation 概念总览](../concepts/state-estimation.md)
+- [导航与 SLAM 自主栈](./navigation-slam-autonomy-stack.md)

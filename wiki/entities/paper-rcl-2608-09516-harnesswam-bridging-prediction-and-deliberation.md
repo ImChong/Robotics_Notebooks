@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_2608_09516_harnesswam-bridging-prediction-and-delib.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+original: ../../sources/papers/rcl_awesome_wam_2608_09516_harnesswam-bridging-prediction-and-delib.md
 ---
 
 # HarnessWAM
@@ -104,7 +105,15 @@ HarnessWAM 是面向 WAM 的 agentic 框架，弥合有限视野预测与全局�
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **清单/论文落地检查**：实施前先核对 `arXiv:2608.09516`（区分 v1/v2）中长时记忆管理、子任务验证与恢复触发阈值对底层 WAM（如 LingBot-VA / FastWAM）推理延迟的约束，目前未附带可运行官方源码，集成前需明确高层调度频率。
+
+## 源码运行时序图
+
+> 不适用：本条目为基于 `arXiv:2608.09516` 的论文实体节点，清单元数据未提供可运行官方源码仓库，无具体代码调用入口可供绘制运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

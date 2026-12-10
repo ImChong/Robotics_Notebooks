@@ -9,6 +9,8 @@
 - **作者：** Martsinian Letunouski（Head of IT & AI Automation, Unidata）
 - **发布日期：** 2026-08-21
 - **入库日期：** 2026-09-14
+- **通读：** 已完成
+- **核查说明：** 已抓取并核对 Unidata 官方博客原文 HTML（`unidata.pro/blog/pico-4-ultra-for-egocentric-data-collection/`）。
 - **公司页：** <https://unidata.pro/>（归档见 [unidata-pro.md](../sites/unidata-pro.md)）
 - **一句话说明：** Unidata 以 **Pico 4 Ultra** 为量产 egocentric 采集平台，给出双 rig（头显-only vs ZED 多相机）、episode 数据格式、跨设备时钟同步 QA 与 **Quest 3 / Vision Pro / Project Aria** 选型对照；截至博客日已采 **4,050 h** 商业语料。
 

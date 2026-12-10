@@ -8,6 +8,8 @@
 - **发布说明：** <https://aka.ms/winui-releasenotes>
 - **路线图：** <https://aka.ms/winappsdk/plans>
 - **入库日期：** 2026-08-31
+- **通读：** 已完成
+- **核查说明：** 已抓取 `microsoft/microsoft-ui-xaml` `winui3/main` `README.md` 并核对 `GettingStarted.md` 摘要归档。
 - **一句话说明：** MIT 开源的 **WinUI 3** UI 层：Fluent Design 控件与样式，随 **Windows App SDK** 交付，供 C# / C++ 构建高性能 Windows 桌面应用；仓库亦含 WinUI 2（UWP）历史分支。
 - **沉淀到 wiki：** 是 → [`wiki/entities/winui.md`](../../wiki/entities/winui.md)
 

@@ -10,6 +10,8 @@
 - **技术报告：** [`LLaDA2_2_tech_report.pdf`](https://github.com/inclusionAI/LLaDA2.X/blob/main/LLaDA2_2_tech_report.pdf)
 - **License：** Apache License 2.0
 - **入库日期：** 2026-07-28
+- **通读：** 已完成
+- **核查说明：** 已检出 `inclusionAI/LLaDA2.X @ a798329`、`inclusionAI/dInfer @ 1ffeb96` 与 `inclusionAI/dFactory @ b0d2ed6` 核对入口。
 - **一句话说明：** LLaDA2 系列官方入口仓：README（系列叙事 / 模型表 / 部署指针）、多版 tech report PDF、`figures/`；**不含**训练脚本与权重分片。LLaDA2.2 主打 **Levenshtein Editing** 的 agent-oriented dLLM。
 
 ## 开源核查（2026-07-28）

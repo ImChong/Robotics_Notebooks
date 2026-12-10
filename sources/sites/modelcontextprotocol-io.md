@@ -8,6 +8,8 @@
 - **入口：** <https://modelcontextprotocol.io>
 - **文档索引（LLM）：** <https://modelcontextprotocol.io/llms.txt>
 - **入库日期：** 2026-08-03
+- **核对范围：** 核对 [modelcontextprotocol.io/llms.txt](https://modelcontextprotocol.io/llms.txt) 官方全站文档目录（51,306 字）。
+- **通读：** 已完成
 - **一句话说明：** MCP 的 **权威工程入口**：Getting Started、Architecture、Server/Client Concepts、多语言 SDK、Inspector、Registry、Extensions，以及按日期版本化的 **Specification**（TypeScript schema 为真源）。
 - **开源状态：** **已开源** — 规范 / schema / 文档见 [modelcontextprotocol/modelcontextprotocol](../repos/modelcontextprotocol.md)；参考 servers、SDKs、Inspector 等见同组织公开仓。
 - **沉淀到 wiki：** [Model Context Protocol](../../wiki/concepts/model-context-protocol.md)

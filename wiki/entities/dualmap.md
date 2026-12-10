@@ -2,7 +2,8 @@
 type: entity
 tags: [repo, semantic-mapping, open-vocabulary, sam, ros, navigation, clip, hkust-gz, hkust]
 status: complete
-updated: 2026-07-26
+updated: 2026-12-10
+original: ../../sources/repos/dualmap.md
 related:
   - ../queries/robot-perception-stack-selection-loop.md
   - ../queries/go2-3d-semantic-mapping-sam-pipeline.md

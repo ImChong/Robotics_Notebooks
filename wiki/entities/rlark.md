@@ -17,6 +17,7 @@ sources:
   - ../../sources/repos/rlark.md
   - ../../sources/sites/rlark-readthedocs.md
   - ../../sources/repos/rlinf.md
+original: ../../sources/repos/rlark.md
 summary: "RLark（RLinf/RLark，2026-09 开源）是跨集群具身智能云原生平台：kcp 控制面与 Domain/Job/Task CRD 统一云 GPU 训练与边缘机械臂/传感器部署；TUN+gVisor netstack+SSH 隧道实现跨集群 Pod 直连；Read the Docs 提供一键 CLI 与 Web UI Quick Start。"
 ---
 
@@ -76,7 +77,9 @@ flowchart TB
   edge -.->|"APXInf 等推理"| dev
 ```
 
-### 跨集群 Job 调度（概念流）
+## 源码运行时序图
+
+以下对齐 `RLinf/RLark @ d06745e` 的跨集群控制面、TUN/gVisor 虚拟网与 `embodied-runtime` 边缘调度流程：
 
 ```mermaid
 sequenceDiagram

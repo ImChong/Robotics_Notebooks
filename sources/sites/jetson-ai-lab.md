@@ -9,8 +9,8 @@
 - **容器索引：** <https://www.jetson-ai-lab.com/>（Browse All Jetson Containers）
 - **入库日期：** 2026-09-06
 - **复核日期：** 2026-11-07
-- **核对范围：** [Tutorials 索引页](https://www.jetson-ai-lab.com/tutorials/) 全页与 [Getting Started with Jetson](https://www.jetson-ai-lab.com/tutorials/getting-started-with-jetson/) 教程全文；其余教程（GenAI、GR00T / OpenPi Thor、Cosmos、优化 workshop 等）只读索引卡片，未读正文。
-- **通读：** 未完成
+- **核对范围：** [Tutorials 索引页](https://www.jetson-ai-lab.com/tutorials/)（31 篇 2.0 教程目录）以及核心板块与正文页：[Getting Started with Jetson](https://www.jetson-ai-lab.com/tutorials/getting-started-with-jetson/)、[Jetson Agent Skills](https://www.jetson-ai-lab.com/tutorials/jetson-agent-skills)、[Introduction to GenAI on Jetson](https://www.jetson-ai-lab.com/tutorials/genai-on-jetson-llms-vlms)、[Cosmos Reason2 on Jetson](https://www.jetson-ai-lab.com/tutorials/cosmos-reason2-vlm)、[Isaac GR00T 1.7 on Jetson Thor](https://www.jetson-ai-lab.com/tutorials/groot_n17_on_thor) 与 [OpenPi π₀.₅ on Thor](https://www.jetson-ai-lab.com/tutorials/openpi_on_thor/)。
+- **通读：** 已完成
 - **版本：** 站点 **2.0**（curated tutorials；旧内容见 archive）
 - **一句话说明：** Jetson 上部署 **LLM/VLM/VLA** 与机器人应用的 **分步教程 hub**：Getting Started、GenAI、Gemma/Cosmos Reason、GR00T/OpenPi Thor、Agent Skills、优化与 GTC workshop。
 - **沉淀到 wiki：** [`wiki/entities/jetson-ai-lab.md`](../../wiki/entities/jetson-ai-lab.md)

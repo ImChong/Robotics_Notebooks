@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, loco-manip-contact-survey, humanoid, loco-manipulation, ego-exo, vla, imitation-learning, data-pipeline, motion-retargeting, ik, fk, primeu, zgc-embodyai]
 status: complete
-updated: 2026-09-26
+updated: 2026-12-10
 venue: "2026 · project preprint"
 related:
   - ../overview/loco-manip-contact-technology-map.md
@@ -16,6 +16,8 @@ related:
 sources:
   - ../../sources/papers/human_as_humanoid_zgc_2026.md
   - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
+original:
+  - ../../sources/papers/human_as_humanoid_zgc_2026.md
 summary: "Human-as-Humanoid（ZGC EmbodyAI，2026）以 PrimeU 60-DoF 人形对齐本体把同步 Ego-Exo 人类视频转成控制器对齐动作标签：外视角恢复人体运动，分阶段 IK 生成机器人关节块，PhysDex 用 DS-HKC 可微 FK 保持腕/指尖几何；采集链路约 20 FPS，示范吞吐较遥操作高 4.8–7.2×，支持目标任务无机器人示范的真实高 DoF 操作部署。"
 ---
 

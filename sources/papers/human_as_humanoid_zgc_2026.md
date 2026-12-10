@@ -8,6 +8,8 @@
 - **机构：** ZGC EmbodyAI 等
 - **入库日期：** 2026-07-03
 - **更新日期：** 2026-07-22
+- **核对范围：** 核对官方项目页全文（`zgc-embodyai.github.io/Human-as-Humanoid/`：Overview、PrimeU 60-DoF 本体参数、Ego-Exo Validation 误差与吞吐、Action Space 与 Limitations）。
+- **通读：** 已完成
 - **开源状态：** 未开源；截至 2026-07-22，项目页未列官方 GitHub、代码仓库、数据下载或可运行 README，仅提供项目页视频、摘要和 BibTeX。
 - **一句话说明：** 以 **PrimeU** 人形对齐本体为底座，将同步 **Ego-Exo** 人类视频经运动恢复与分阶段 IK 转为 **60-DoF 控制器对齐动作块**，训练 **PhysDex**（DS-HKC FK 感知监督）；转换链约 **20 FPS**，示范吞吐较遥操作高 **4.8–7.2×**，可在无目标任务机器人示范下部署真实高 DoF 操作策略。
 

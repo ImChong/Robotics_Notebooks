@@ -14,7 +14,8 @@ tags:
   - tum
   - kth
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
+original: ../../sources/papers/hydrogym_nature_s41586_026_10917_6.md
 doi: "10.1038/s41586-026-10917-6"
 arxiv: "2512.17534"
 venue: "Nature 2026"
@@ -150,7 +151,11 @@ sequenceDiagram
 - 工程层：`dynamicslab/hydrogym` **MIT 开源**，HF checkpoint + Docker 降低上手门槛；但 MAIA/NEK 仍依赖 GPU/HPC，与机器人 Isaac/MuJoCo 栈 **正交** — 读作 **RL 环境文化** 在 CFD 的落地，而非腿足/操作 benchmark 的延伸。
 - 开放获取：全文推荐 **arXiv:2512.17534**；Nature 排版版可通过 DOI / 作者共享链阅读；前序 **L4DC 2025** 会议版与 arXiv 为同一平台主线早期公开。
 
-## 常见误区或局限
+## 工程实践
+
+- 推荐通过 `examples/firedrake/getting_started/run_example_docker.sh train` 或 `examples/nek/3_ppo/run_ppo_docker.sh` 以 Docker 启动依赖后端，首次实例化 `FlowEnv` 时会自动从 HF Hub 拉取网格与初场 checkpoint。
+
+## 局限与风险：常见误区或局限
 
 - **误区：「HydroGym = 机器人仿真环境」。** 物理内核是 **Navier-Stokes CFD**，与 [Gymnasium](./gymnasium.md) 的关系是 **API 层同构**，任务域在 **减阻/稳载/混合**，不是 locomotion/manipulation。
 - **误区：「零样本等于任意翼型任意 Re 即插即用」。** 论文强调的是 **近壁湍流结构相似性** 下的迁移；几何、压力梯度与作动器布局差异过大时，仍需 **微调** 或重新训练。

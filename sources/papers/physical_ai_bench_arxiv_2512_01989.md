@@ -12,6 +12,8 @@
 - **代码：** <https://github.com/SHI-Labs/physical-ai-bench>
 - **Leaderboard：** <https://huggingface.co/spaces/shi-labs/physical-ai-bench-leaderboard>
 - **入库日期：** 2026-09-06
+- **通读：** 已完成
+- **核查说明：** 已核对 `arXiv:2512.01989` PDF 全文、三轨基准任务与 `SHI-Labs/physical-ai-bench`。
 - **一句话说明：** 首个统一评测 Physical AI **感知（MLLM 视频理解）** 与 **预测（VGM 生成/条件生成）** 的基准：2,808 真实场景案例，三轨 G/C/U + Domain/Quality 或控制保真指标；大规模实验显示 VGM 画质高但物理一致性弱，MLLM 远落后人类。
 - **沉淀到 wiki：** 是 → [`wiki/entities/paper-sa-2512-01989-pai-bench-a-comprehensive-benchmark-for-physical-ai.md`](../../wiki/entities/paper-sa-2512-01989-pai-bench-a-comprehensive-benchmark-for-physical-ai.md)
 

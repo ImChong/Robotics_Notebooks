@@ -5,6 +5,8 @@
 - **标题：** gRPC Documentation — Introduction & Core Concepts
 - **类型：** site（官方文档）
 - **来源：** gRPC 项目（Google 发起；CNCF incubating）
+- **核对范围：** 核对 [grpc.io/docs/what-is-grpc/core-concepts/](https://grpc.io/docs/what-is-grpc/core-concepts/) 官方核心概念页（11,321 字：Unary/Streaming RPC 生命周期、Deadline 与序列化契约）。
+- **通读：** 已完成
 - **链接：**
   - 首页：https://grpc.io/
   - 文档入口：https://grpc.io/docs/

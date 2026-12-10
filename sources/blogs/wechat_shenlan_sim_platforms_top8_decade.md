@@ -9,6 +9,8 @@
 - **发表日期：** 2026-06-22
 - **入库日期：** 2026-06-22
 - **抓取方式：** [Agent Reach](https://github.com/Panniantong/Agent-Reach) v1.5.0（`pip install` + 手动安装 [wechat-article-for-ai](https://github.com/bzd6661/wechat-article-for-ai) 至 `~/.agent-reach/tools/`（Camoufox））；正文约 0.52 万字 / 15 图；Jina Reader 对 `mp.weixin.qq.com` 返回 CAPTCHA，未采用
+- **核对范围：** Camoufox 抓取全文本并落盘 `sources/raw/wechat_sim_platforms_top8_2026-06-22.md`，提炼 2010 年后八大仿真平台演进与十年迁移脉络。
+- **通读：** 已完成
 - **姊妹篇：** [训练栈分层解读](wechat_embodied_ai_lab_robot_training_stack_layers_2026.md)（`Z9pgVa48wQKLYVRD3psnhw`）；[VLN 10 篇盘点](wechat_shenlan_vln_10_papers_survey.md)（`2_dYaN6IeWn_vvS_jmGqRQ`）
 - **一句话说明：** 按 2010 年后具身智能演进脉络盘点 **TOP 8 仿真平台**（MuJoCo → BEHAVIOR-1K），从设计初衷、核心贡献与社区推动作用梳理；核心判断：仿真平台轨迹反映研究重心从底层物理精度 → 视觉交互 → 渲染吞吐 → GPU 并行 → 泛化基准 → 人类需求对齐的迁移。
 

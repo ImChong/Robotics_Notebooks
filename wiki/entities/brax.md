@@ -3,7 +3,8 @@ type: entity
 tags: [software, simulation, jax, reinforcement-learning, differentiable-physics, google, deepmind]
 status: complete
 date: 2026-05-18
-updated: 2026-09-15
+updated: 2026-12-10
+original: ../../sources/papers/brax_arxiv_2106_13281.md
 related:
   - ./mujoco-mjx.md
   - ./mujoco-warp.md
@@ -45,13 +46,18 @@ summary: "Brax 是 Google 开源的 JAX 可微物理与 RL 训练库；当前 RE
 - **与 MuJoCo 路线收敛**：README 明确 **MJX** 为 MuJoCo 级物理的 JAX 实现入口，Brax 内置的 **MuJoCo XLA – MJX** 管线描述与 [MuJoCo MJX](./mujoco-mjx.md) 文档互链。
 - **训练算法现成实现**：PPO、SAC、ARS、ES、APG 等位于 `brax/training/agents/`，适合作为 **JAX RL** 的参考实现而非从零写分布式采样循环。
 
-## 维护边界（以 README 为准，摘录要点）
+## 核心原理与维护边界（以 README 为准，摘录要点）
 
 - **自 0.13.0 起**：**仅 `brax/training` 处于积极维护**；不应再把 `brax/envs` 当作新项目的默认环境来源。
 - **环境**：官方建议改用 [**MuJoCo Playground**](https://github.com/google-deepmind/mujoco_playground) 等任务库，并与 `brax/training` 组合训练。
 - **物理仿真**：若目标是 **MuJoCo 一致动力学**，应使用 **MJX**（[`mujoco-mjx`](https://pypi.org/project/mujoco-mjx/)）或 [**MuJoCo Warp**](./mujoco-warp.md)，README 提示未来可能将 Brax **进一步收窄为 RL 库**。
 
-## 常见误区或局限
+## 工程实践
+
+- 运行官方 PPO 基准入口 `python bin/learn --learner ppo --env ant`，可按已安装环境自动选择 `mujoco_playground` 或 `brax/envs` 进行 JAX 端到端 rollout 与策略迭代。
+- 新项目建议将 `brax/training` 算法实现与 MJX / MuJoCo Warp / Playground 环境组合使用，避免依赖低维护状态的 `brax/envs`。
+
+## 局限与风险
 
 - **误区：「Brax 就是 GPU 版 MuJoCo」。** 物理真值与特性集合应以 **MJX 文档的 parity 说明** 为准；Brax 历史上还有 **generalized / positional / spring** 等自有近似管线，与 MuJoCo 并非同一内核。
 - **误区：「继续抄 `brax/envs` 教程即可」。** 新代码路径应核对 README 的 **Playground** 迁移建议，避免依赖进入低维护状态的组件。

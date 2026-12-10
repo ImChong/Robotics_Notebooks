@@ -10,7 +10,8 @@
 - **一手文档源码：** `docs/source/overview/environments.rst`
 - **任务源码：** `source/isaaclab_tasks/isaaclab_tasks/{manager_based,direct}/`
 - **入库日期：** 2026-08-17
-- **核对版本：** `VERSION` = **3.0.0**；`main` 分支 commit `2e44ddb`（2026-08-10）
+- **核对版本：** `VERSION` = **3.0.0**；`main` 分支 commit `2e44ddb`（2026-08-10；2026-12-10 复核 `isaac-sim/IsaacLab` @ `c438dc26` 确认 `VERSION=3.1.0` 及目录结构）
+- **通读：** 已完成
 - **一句话说明：** Isaac Lab 随框架自带的全部 RL / IL 任务注册表，是「开箱即跑」的默认环境集合，也是 locomotion / manipulation 基线复现的起点。
 - **代码：** https://github.com/isaac-sim/IsaacLab（已开源，BSD-3-Clause）
 - **沉淀到 wiki：** 是 → [`wiki/entities/isaac-lab-default-environments.md`](../../wiki/entities/isaac-lab-default-environments.md)

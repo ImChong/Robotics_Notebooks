@@ -7,6 +7,8 @@
 - **链接：** https://github.com/bitcraze/crazyflie-firmware
 - **Stars：** ~1.5k（2026-05）
 - **入库日期：** 2026-05-27
+- **通读：** 已完成
+- **核查说明：** 已核查 `bitcraze/crazyflie-firmware @ 2231bbf` README 与核心调度入口源码。
 - **一句话说明：** Bitcraze Crazyflie 2.x / Bolt / Roadrunner 的嵌入式飞控固件：STM32 上姿态控制、CRTP 无线协议、扩展甲板与定位支持。
 - **沉淀到 wiki：** [crazyflie-firmware](../../wiki/entities/crazyflie-firmware.md)、[multirotor-simulation-planning-control-stack](../../wiki/overview/multirotor-simulation-planning-control-stack.md)
 

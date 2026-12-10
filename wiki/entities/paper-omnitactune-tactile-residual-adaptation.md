@@ -11,7 +11,7 @@ tags:
   - imitation-learning
   - georgia-tech
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2607.03723"
 related:
   - ../concepts/visuo-tactile-fusion.md
@@ -29,6 +29,8 @@ sources:
   - ../../sources/papers/omnitactune_arxiv_2607_03723.md
   - ../../sources/sites/omnitactune-project.md
   - ../../sources/papers/tacrefinenet_arxiv_2509_25746.md
+original:
+  - ../../sources/papers/omnitactune_arxiv_2607_03723.md
 summary: "OmniTacTune（arXiv:2607.03723，UMD / Georgia Tech）：策略无关两阶段真机 RL，冻结视觉基策略（Flow/ACT/DP/π₀.₅），用触觉残差在线修正接触丰富操作；无需离线触觉演示，四任务 40–80 min 内 5–40%→85–100% 成功率。"
 ---
 
@@ -82,7 +84,7 @@ summary: "OmniTacTune（arXiv:2607.03723，UMD / Georgia Tech）：策略无关�
 | **物体流接口** | DINOv2+SAM+CoTracker3 关键点流 → 共享子目标与 **flow 匹配稠密奖励** |
 | **多感官奖励** | 到达 + 抓取/接触 + flow 跟踪 + 触觉稳定 − 安全惩罚 + 终端成功 |
 
-## 方法
+## 核心原理与方法
 
 ### 视觉基策略（冻结）
 
@@ -133,7 +135,7 @@ flowchart TB
 
 **刻意不读** 基策略隐状态、视觉 token 或架构专有中间量——因此 **同一残差头** 可接 Flow、ACT、DP、π₀.₅。
 
-## 实验要点
+## 工程实践与实验要点
 
 ### 四接触丰富真机任务
 

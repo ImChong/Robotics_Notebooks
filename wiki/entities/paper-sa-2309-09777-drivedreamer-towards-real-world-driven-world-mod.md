@@ -24,6 +24,7 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_ref_604316201f6ab37b2f9a_drivedreamer-towards-real-world-driven-w.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+original: ../../sources/papers/sun_awesome_wm_2309_09777_drivedreamer-towards-real-world-driven-w.md
 ---
 
 # DriveDreamer
@@ -111,7 +112,28 @@ Towards real-world-driven world models.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **两阶段配置与数据预处理**：官方仓（`JeffWang987/DriveDreamer @ da1ca92`）须先通过 `dreamer-datasets/dd_scripts/main.py` 将 nuScenes 转换为结构化数据集，再依次用 `dreamer-train/projects/launch.py` 运行阶段一单帧图像扩散（`drivedreamer-img_sd15_corners_hdmap_res448`）与阶段二 32 帧视频扩散（`drivedreamer-video_sd15_corners_hdmap_res448-f32`），并在视频配置中正确指定 `ckpt_2d`。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    participant CLI as dreamer-train/projects/launch.py
+    participant ENV as ENV.init_paths & dreamer_train.launch_from_config
+    participant Data as dreamer_datasets (nuscenes_converter / collators)
+    participant Model as DriveDreamerTrainer / DriveDreamerTester (drivedreamer.py)
+
+    Note over CLI,Model: 依据 JeffWang987/DriveDreamer @ da1ca92
+    CLI->>ENV: 解析 --project_name DriveDreamer --config_name <img|video> --runners
+    ENV->>Data: 加载 3D box / HDMap 条件与 nuScenes 时序切片
+    Data-->>Model: 返回多视角图像与结构化交通条件张量
+    Model->>Model: 阶段1 GroundingDownsampler/PositionNet + SD1.5 去噪，阶段2 时序视频扩散
+    Model-->>CLI: DriveDreamerTester 导出可控驾驶视频与评测指标
+```
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

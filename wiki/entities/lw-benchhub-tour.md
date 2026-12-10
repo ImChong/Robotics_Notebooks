@@ -14,7 +14,7 @@ tags:
   - huggingface
   - open-source
 status: complete
-updated: 2026-09-14
+updated: 2026-12-10
 related:
   - ./lerobot.md
   - ./isaac-lab.md
@@ -34,6 +34,8 @@ sources:
   - ../../sources/repos/lw_benchhub_tour.md
   - ../../sources/repos/lw-benchhub.md
   - ../../sources/sites/lightwheel-platform.md
+original:
+  - ../../sources/repos/lw_benchhub_tour.md
 summary: "LW BENCHHUB TOUR 把 SmolVLA 接到光轮 LW-BenchHub 的双臂 Piper 厨房任务：EnvHub 闭环评测基线 40%，LLM 场景 + cuRobo 可达性闸门，以及自过滤 LeRobot 数据飞轮；scripted 规划器抓碗失败是关键反例。"
 ---
 

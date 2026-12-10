@@ -20,6 +20,7 @@ sources:
   - ../../sources/papers/sun_awesome_r2s2r_catalog.md
   - ../../sources/repos/awesome-real2sim2real.md
   - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
+original: ../../sources/papers/sun_awesome_r2s2r_2503_01255_impact-of-static-friction-on-sim2real-in.md
 ---
 
 # Impact of Static Friction on Sim2Real in Robotic Reinforcement Learning
@@ -101,7 +102,15 @@ Investigates the underexplored impact of Static friction on the Sim2Real gap, pr
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **静摩擦域差异建模与校准**：依据 `arXiv:2503.01255`，刚体接触仿真中的静摩擦与动态/黏滞摩擦耦合失配是造成 RL 策略真机起步失败的主因，工程标定建议按关节空载与带载分段辨识并配合对称摩擦 randomize（清单未挂载官方源码）。
+
+## 源码运行时序图
+
+> 不适用：本条目为基于 `arXiv:2503.01255` 的论文实体节点，清单元数据未绑定可运行官方源码仓库，无源码入口可供绘制运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

@@ -69,6 +69,10 @@ flowchart LR
 - 博客约 **26.6 分钟**是另外带工程优化的 H100 曲线，对照论文约 3 小时的回报门槛，排除评测；不要当成纯结构消融或与[竞速的 27.57 / 16.08 分钟](./metacircle-supermimic-speedrun.md)共用计时定义。
 - 只有控制案例的实验实现可在 Speedrun 仓库核对；其[源码运行时序](./metacircle-supermimic-speedrun.md#源码运行时序图)不适用于 CLEVRER 或 DIAMOND。博客仓库只构建静态文章，不是训练入口。
 
+## 源码运行时序图
+
+不适用：`MetaCircleAI/better-world-models @ 504aa15` 仅为博客静态站点源码（`build.py` 与 `content/`）；其中控制对比实验的可运行训练与评测入口（`run.sh` → `tools/run_record.py`）位于独立竞赛仓库 `MetaCircleAI/supermimic-speedrun @ d5a9519`。
+
 ## 局限
 
 博客开篇的 49.6% 概括了异构案例，不能当作统一指标上的平均提升或机器人成功率。CLEVRER 对照是缩小版 V-JEPA、非官方 V-JEPA 2 大模型，warmup 配置亦不同；Krull 是单游戏且给定测试真动作，画质改进未验证能提高 Atari 策略得分。控制侧固定动作库回报不能推导未见动作或真机鲁棒性。

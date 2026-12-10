@@ -5,6 +5,8 @@
 - **链接：** https://huggingface.co/docs/lerobot/lerobot-dataset-v3
 - **代码仓：** https://github.com/huggingface/lerobot（已开源，Apache 2.0）
 - **入库日期：** 2026-09-24
+- **核对范围：** 核对 Hugging Face LeRobot v3.0 官方文档（21,988 字：Parquet + MP4 + meta 目录规范、`StreamingLeRobotDataset`、`finalize()` 与 v2.1→v3 转换）及源码仓 `huggingface/lerobot` @ `7317d6a0`。
+- **通读：** 已完成
 - **一句话说明：** LeRobot **v3.0** 机器人学习数据集格式：Parquet 表数据 + 分相机 MP4 视频 + 关系型元数据；支持 Hub 流式 `StreamingLeRobotDataset`、训练期图像增广、`v2.1→v3` 转换与 `finalize()` 推送约束。
 - **沉淀到 wiki：** 是 → [`wiki/concepts/lerobot-dataset-v3.md`](../../wiki/concepts/lerobot-dataset-v3.md)
 

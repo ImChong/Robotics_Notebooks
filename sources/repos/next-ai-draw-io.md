@@ -10,6 +10,8 @@
 - **克隆：** `https://github.com/DayuanJiang/next-ai-draw-io.git`
 - **许可：** Apache-2.0
 - **入库日期：** 2026-09-21
+- **通读：** 已完成
+- **核查说明：** 已核查 `DayuanJiang/next-ai-draw-io @ 0fcab5c` README、Next.js/MCP 架构与许可证说明。
 - **一句话说明：** Next.js 聊天界面 + **react-drawio** 画布，经 **Vercel AI SDK** 多 provider 流式生成/修改 **draw.io XML**；另发 **`@next-ai-drawio/mcp-server`**，嵌入 HTTP 服务在浏览器实时预览，供 Cursor / Claude Desktop / VS Code 等 MCP 客户端建图。
 - **开源状态：** **已开源** — Apache-2.0；Web 源码、MCP 包、Docker/桌面 Release 均可获取。项目页 [`sources/sites/next-ai-drawio-jiang-jp.md`](../sites/next-ai-drawio-jiang-jp.md) 链回 GitHub。
 - **沉淀到 wiki：** 是 → [`wiki/entities/next-ai-draw-io.md`](../../wiki/entities/next-ai-draw-io.md)

@@ -2,7 +2,8 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, humanoid, manipulation, impedance-control, vlm, rag, contact-rich, unitree]
 status: complete
-updated: 2026-09-28
+updated: 2026-12-10
+original: ../../sources/papers/humanoid_pnb_humanoidvlm-vision-language-guided-impedance-con.md
 arxiv: "2601.14874"
 venue: "HRI 2026 (Late-Breaking Report)"
 related:
@@ -120,6 +121,10 @@ flowchart LR
 - 适用边界由数据库覆盖决定：任务或物体落在 9+9 之外时管线没有外推机制，这是最直接的失败模式。
 - 定位是接触富集人形操作里替代手调参数的**轻量管线**，价值在工程可用而非方法新颖；执行侧 z 向误差 1–3.5 cm、虚拟力随增益一致变化，但没有实测接触力验证。
 
+## 工程实践
+
+- 部署分两级异步协作：外部 RTX 4090 工作站运行 4-bit Molmo-7B 分层问答与 all-MiniLM + FAISS 两级数据库（9 任务阻抗参数 / 9 物体夹爪闭合角）检索，机载 PC 以 50 Hz 运行任务空间阻抗控制生成关节参考。
+
 ## 局限与风险
 
 - **评估规模小**：14 张测试图、9 类任务，论文结论节也提醒结果应在有限规模下解读。
@@ -129,7 +134,7 @@ flowchart LR
 - **遮挡敏感**：唯一的检索失败来自目标被部分遮挡。
 - **开源边界**：未见代码；源码运行时序图 **不适用**。
 
-## 与其他页面的关系
+## 关联页面：与其他页面的关系
 
 - 分类父节点：[paper-notebook-category-06-manipulation](../overview/paper-notebook-category-06-manipulation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

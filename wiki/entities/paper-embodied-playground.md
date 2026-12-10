@@ -64,7 +64,9 @@ flowchart LR
 
 先按官方建议用 EP-20 做诊断，或用一个非发射类任务检查连接。每个条件和尝试由宿主创建独立环境及被测会话，被测侧只接收公开任务约定、SDK 与允许的观测。把环境版本、权限、初始化、有效重试口径、超时机制和覆盖率固定下来；存在未解决条件时报告 partial，不把缺失项当作成功或直接删除分母。
 
-### 源码运行时序
+## 源码运行时序图
+
+以下对齐 `Winniechen2002/Embodied-Playground @ 45993d4`（含 `env/maniskill_lgd/agentbench_maniskill/__main__.py`）的宿主与环境交互时序：
 
 ```mermaid
 sequenceDiagram

@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_2112_10752_high-resolution-image-synthesis-with-lat.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+original: ../../sources/papers/rcl_awesome_wam_2112_10752_high-resolution-image-synthesis-with-lat.md
 ---
 
 # High-Resolution Image Synthesis With Latent Diffusion Models
@@ -97,7 +98,15 @@ RCL Awesome WAM 清单收录（Components of WAMs）；细节以原文 PDF / 项
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **潜空间扩散基座选型：** 复用 LDM（Latent Diffusion）结构时须结合 `arXiv:2112.10752` 原文核对感知压缩 VAE 下采样倍率、条件交叉注意力注入方式与显存开销。
+
+## 源码运行时序图
+
+不适用：本页为 RCL Awesome World-Action Models 清单论文索引节点（清单未绑定官方代码仓）；方法实现请参照 `arXiv:2112.10752` 及站内后续扩散世界模型实体页。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

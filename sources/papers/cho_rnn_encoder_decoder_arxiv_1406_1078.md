@@ -8,6 +8,8 @@
 - **arXiv：** <https://arxiv.org/abs/1406.1078> · PDF：<https://arxiv.org/pdf/1406.1078.pdf>
 - **会议：** EMNLP 2014
 - **入库日期：** 2026-09-21
+- **核对范围：** 核对 [arXiv:1406.1078](https://arxiv.org/abs/1406.1078) 全文 PDF（46,291 字：RNN Encoder–Decoder、GRU 门控更新公式及 SMT log-linear 实验结果）。
+- **通读：** 已完成
 - **一句话说明：** 提出 **RNN Encoder–Decoder** 与 **GRU（Gated Recurrent Unit）** 门控循环单元，用固定长度向量编码变长短语并在统计机器翻译 log-linear 系统中作为额外特征显著提升 BLEU。
 
 ## 核心摘录（面向 wiki 编译）

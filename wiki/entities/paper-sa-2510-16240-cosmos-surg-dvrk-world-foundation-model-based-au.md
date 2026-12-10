@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2510_16240_cosmos-surg-dvrk-world-foundation-model.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original: ../../sources/papers/sun_awesome_wm_2510_16240_cosmos-surg-dvrk-world-foundation-model.md
 ---
 
 # Cosmos-Surg-dVRK
@@ -96,7 +97,15 @@ World foundation model-based automated online evaluation of surgical robot polic
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **手术域世界模型自动化在线评测与合规**：依据 `arXiv:2510.16240`，Cosmos-Surg-dVRK 用面向 dVRK 手术台的定制 Cosmos 世界基础模型执行在线策略闭环评估与二元结果分类，降低高频活体测试依赖（医疗伦理及 IRB 监管仍是实际落地前置约束；清单未附带公开源码）。
+
+## 源码运行时序图
+
+> 不适用：本条目为基于 `arXiv:2510.16240` 的论文实体节点，清单元数据未绑定可运行官方源码仓库，无源码入口可供绘制运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

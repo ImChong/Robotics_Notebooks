@@ -10,6 +10,8 @@
 - **作者：** Jongbin Lim*, Taeyun Ha*, Mingi Choi, Jisoo Kim, Byungjun Kim, Subin Jeon, Kanghyeon Cho, Seongho Cha, Hanbyul Joo（* equal）
 - **机构：** Seoul National University；RLWRLD（Hanbyul Joo 第二单位）
 - **入库日期：** 2026-07-01
+- **通读：** 已完成
+- **核查说明：** 已核对 `arXiv:2604.14944v3` PDF 全文关键设计/数据集统计与 `snuvclab.github.io/HRDexDB/` 项目页。
 - **一句话说明：** 首个在**相同 100 种物体**上 **markerless 配对采集** 人类与多种灵巧机器人手抓取序列的大规模多模态数据集：23 路同步相机 + 统一世界坐标系下的 3D 手/机/物轨迹 + Inspire 系列触觉 + 成败标注，服务跨 embodiment 灵巧操作学习。
 
 ## 相关资料（策展）

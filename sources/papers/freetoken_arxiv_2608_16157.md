@@ -11,6 +11,8 @@
 - **代码：** <https://github.com/FlashML-org/FreeToken>
 - **支持模型列表：** <https://github.com/FlashML-org/FreeToken/blob/main/docs/models.md>
 - **入库日期：** 2026-09-15
+- **通读：** 已完成
+- **核查说明：** 已核对 `arXiv:2608.16157` PDF 全文带宽自适应协同框架与 `FlashML-org/FreeToken @ 9c39148`。
 - **一句话说明：** 把个人电脑当作统一弹性推理平台，用带宽自适应 CPU–GPU 协同、专家缓存与语义锚点 KV 复用，在 8GB 笔电到单卡工作站上本地跑 35B–753B 级前沿 MoE；Apache-2.0 已开源。
 
 ## 核心摘录（MVP）

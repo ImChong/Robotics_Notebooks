@@ -18,6 +18,7 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2507_04447_dreamvla-a-vision-language-action-model.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original: ../../sources/papers/sun_awesome_wm_2507_04447_dreamvla-a-vision-language-action-model.md
 ---
 
 # DreamVLA
@@ -108,7 +109,27 @@ VLA dreamed with comprehensive world knowledge.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **多维世界知识预处理与扩散动作解码**：官方仓（`Zhangwenyao1/DreamVLA @ 2318020`）通过 `data_process/`（`cotrack_extractor.py`、`dino_extractor.py`、`sam_extractor.py`）预先抽取动态区域、语义与深度伪标签，再运行 `train.py` 训练 `DreamVLA` 与 `ActionModel`，评测通过 `eval_calvin.py` / `eval_libero.py` 配合 `action_ensemble.py` 执行。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    participant Prep as data_process/* (cotrack / dino / sam)
+    participant Train as train.py -> train_one_epoch_calvin
+    participant Model as models/dreamvla_model.py (DreamVLA + ActionModel)
+    participant Eval as eval_calvin.py / eval_libero.py (action_ensemble)
+
+    Note over Prep,Eval: 依据 Zhangwenyao1/DreamVLA @ 2318020
+    Prep->>Train: 抽取区域 CoTracker 光流轨迹与 DINO/SAM 未来特征目标
+    Train->>Model: DDP 下联合优化未来世界知识预测头与扩散动作头（gaussian_diffusion）
+    Eval->>Model: 输入单/双视角当前观测与语言指令执行世界想象加动作集成
+    Model-->>Eval: 输出闭环执行动作并在 CALVIN / LIBERO 套件汇总成功率
+```
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

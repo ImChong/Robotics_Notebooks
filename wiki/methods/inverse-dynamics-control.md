@@ -6,13 +6,15 @@ tags:
   - inverse-dynamics
   - manipulation
 status: complete
-updated: 2026-09-28
+updated: 2026-12-10
 summary: "以前馈逆动力学为主、弱反馈为辅的轨迹跟踪控制。"
 related:
   - ../overview/robot-control-paradigm-model-based-nonlinear-dynamics.md
   - ./computed-torque-control.md
   - ../concepts/gravity-compensation.md
 sources:
+  - ../../sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
+original:
   - ../../sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
 ---
 

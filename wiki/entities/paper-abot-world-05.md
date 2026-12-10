@@ -55,6 +55,8 @@ flowchart LR
 
 [Iris 权重](https://huggingface.co/acvlab/ABot-World-0-5-5B-Iris) 和 [Iris-BiT 双向教师](https://huggingface.co/acvlab/ABot-World-0-5-5B-Iris-BiT) 有公开链接。CLI 接收初始图、参考图、文本和键盘条件，输出 origin.mp4 与 result.json，可选逐块张量哈希和计时。Halo 是官方线上演示，未见可下载 Halo 权重；500h/4D 数据入口并非报告的全部训练语料。
 
+## 源码运行时序图
+
 [公开源码](https://github.com/amap-cvlab/ABot-World/tree/ad97aac0bf68ad3751e8927da2699f42fc5637b7)的运行主链：
 
 ```mermaid

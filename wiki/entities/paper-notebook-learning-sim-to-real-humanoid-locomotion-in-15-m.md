@@ -3,7 +3,7 @@ type: entity
 project_id: fastsac-humanoid-15m
 tags: [paper, humanoid, rl, sim2real, off-policy, fastsac, unitree-g1, booster-t1, amazon-far]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2512.01996"
 project: https://younggyo.me/fastsac-humanoid/
 code: https://github.com/amazon-far/holosoma
@@ -25,6 +25,9 @@ sources:
   - ../../sources/repos/holosoma.md
   - ../../sources/papers/flashsac_arxiv_2604_04539.md
   - ../../sources/papers/fddc_arxiv_2608_00500.md
+original:
+  - ../../sources/sites/fastsac-humanoid-amazon-far.md
+  - ../../sources/repos/holosoma.md
 summary: "Amazon FAR：单张 RTX 4090 + 数千并行仿真下，用为大规模并行调参的 FastSAC/FastTD3、极简奖励与强域随机化，约 15 分钟训出 G1/T1 全关节 sim-to-real 行走；同一配方加速 WBT；官方实现已开源于 Holosoma。"
 ---
 

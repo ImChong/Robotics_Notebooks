@@ -125,7 +125,7 @@ flowchart TB
   compile --> mjcf --> evaluate
 ```
 
-## 源码运行时序
+## 源码运行时序图
 
 ```mermaid
 sequenceDiagram

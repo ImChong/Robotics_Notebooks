@@ -6,6 +6,8 @@
 - **分组：** Robot Platforms
 - **编号：** 294/384
 - **入库日期：** 2026-09-20
+- **通读：** 已完成
+- **核查说明：** 已检出 `aichr/awesome-physical-ai @ 7dc6a69` 对应条目并核验 Amazon 官方公告页（200 OK）。
 - **arXiv：** （无 / 非 arXiv）
 - **主链接：** <https://www.aboutamazon.com/news/operations/amazon-million-robots-ai-foundation-model>
 - **代码：** 未在清单中标注

@@ -9,7 +9,8 @@ tags:
   - manipulation
   - rlwrld
 status: complete
-updated: 2026-12-08
+updated: 2026-12-10
+original: ../../sources/sites/allhandsup-org.md
 related:
   - ./allegro-hand.md
   - ./orca-hand.md

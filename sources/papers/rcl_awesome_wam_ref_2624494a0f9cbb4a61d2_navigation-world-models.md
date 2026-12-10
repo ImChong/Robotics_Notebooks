@@ -8,6 +8,8 @@
 - **编号：** 438/564
 - **入库日期：** 2026-09-25
 - **arXiv：** （无 / 非 arXiv）
+- **通读：** 已完成
+- **核查说明：** 已核对 RCL 清单条目及 CVPR 2025 Open Access 官方论文页（<https://openaccess.thecvf.com/content/CVPR2025/html/Bar_Navigation_World_Models_CVPR_2025_paper.html>）。
 - **出处：** CVPR 2025
 - **提交日：** —
 - **论文：** <https://openaccess.thecvf.com/content/CVPR2025/html/Bar_Navigation_World_Models_CVPR_2025_paper.html>

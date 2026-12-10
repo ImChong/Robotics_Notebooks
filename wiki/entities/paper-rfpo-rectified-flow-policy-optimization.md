@@ -2,7 +2,8 @@
 type: entity
 tags: [paper, project, humanoid, locomotion, flow-matching, reinforcement-learning, policy-distillation, unitree-go2, unitree-g1, pku]
 status: complete
-updated: 2026-10-11
+updated: 2026-12-10
+original: ../../sources/papers/rfpo_arxiv_2610_10453.md
 project_id: rfpo-rectified-flow-policy-optimization
 arxiv: "2610.10453"
 project: "https://aigeeksgroup.github.io/RFPO/"
@@ -31,9 +32,9 @@ summary: "RFPO：面向具身控制的 reward-aware online reflow 与多预算�
 - **来源与日期：** arXiv 预印本，提交于 2026-10-07（arXiv:2610.10453）。
 - **平台：** Unitree Go2、Boston Dynamics Spot、Unitree H1、Unitree G1（29 DoF）。
 
-## 一句话理解
+## 一句话定义
 
-**把 64 步生成式动作积分成本，转化为训练期的策略蒸馏问题，让部署时只执行一次 Euler 更新。**
+**RFPO** 面向实时具身控制中的流匹配策略，将 64 步 ODE 采样成本转化为训练期的 reward-aware online reflow 与多预算动作蒸馏问题，从而实现部署时单步 Euler 推理且在 Go2 上保留 98.5% 回报。
 
 ## 英文缩写速查
 
@@ -45,7 +46,11 @@ summary: "RFPO：面向具身控制的 reward-aware online reflow 与多预算�
 | Reflow | Rectified Flow | 重新学习更直、更易少步积分的流轨迹 |
 | Isaac Lab | Isaac Lab simulation framework | 官方代码提供的主要并行仿真实验环境 |
 
-## 问题与方法
+## 为什么重要
+
+多步流策略虽能表达多模态连续动作，但迭代积分开销阻碍其直接落地上机高频闭环；RFPO 证明可通过冻结 Gaussian PPO teacher 引导直线化流轨迹与单步蒸馏，在不牺牲控制性能的前提下将板载延迟压低约 54.9×（Go2 4.39 ms → 0.08 ms）。
+
+## 核心原理与方法：问题与方法
 
 标准 flow policy 通过沿连续时间向量场积分生成动作。训练时若用较多积分步，动作质量可以较好，但实时机器人控制会付出逐步推理成本；直接把推理步数砍到 1，则会出现论文所称的 few-step discretization gap。RFPO 用在线奖励与策略动作作为监督，重整学生流轨迹，而不是直接把 64 步模型硬截成一步。
 
@@ -86,7 +91,7 @@ flowchart TB
 
 以上数值是论文指定平台与协议下的结果，不应直接外推为所有 flow policy 或控制任务都能无损单步化。
 
-## 代码与复现状态
+## 工程实践：代码与复现状态
 
 官方 [GitHub 仓库](https://github.com/AIGeeksGroup/RFPO)提供 Isaac Lab locomotion 与 manipulation 实验代码；README 将其描述为 FPO++ 实验代码，含 Go2/G1 方法实现。仓库文档给出 submodule 初始化、环境安装、训练和不同 Euler 步数评估的入口。**论文覆盖 Spot/H1 的结果不等于仓库已提供这些本体的实现；README 明确说明部署包未包含。**因此，本页把代码定位为训练 / 仿真复现实验，而非可直接刷入机器人运行的完整部署栈。
 
@@ -120,7 +125,7 @@ sequenceDiagram
     Eval-->>Researcher: 汇总 64 至 1 步的结果
 ```
 
-## 局限与阅读边界
+## 局限与风险：局限与阅读边界
 
 - 论文强调的是受控任务内的少步流策略优化；具体泛化能力仍取决于任务、控制器及训练数据。
 - “单步”指一次 Euler 更新，并不表示整个机器人系统只进行一次计算或不需要底层伺服控制。

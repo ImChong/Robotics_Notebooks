@@ -2,7 +2,8 @@
 type: entity
 tags: [framework, open-source, agent, navigation, unitree, quadruped, humanoid, mcp, middleware]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
+original: ../../sources/repos/dimensionalos_dimos.md
 related:
   - ../concepts/ros2-basics.md
   - ../concepts/model-context-protocol.md
@@ -50,7 +51,7 @@ summary: "DimOS（Dimensional）是 agent-native 的物理空间操作系统：P
 - **跨形态硬件目录：** 同一框架覆盖 **四足（Go2 stable、B1 experimental）**、**人形 G1（beta）**、**xArm / AgileX Piper**、**MAVLink / DJI 无人机（alpha）**，适合作为 **Unitree 生态的 ROS-optional 集成层** 对照 [unitree_ros](./unitree-ros.md) 遗产栈。
 - **空间记忆与导航并重：** 除 SLAM + A* 导航外，强调 **spatio-temporal RAG**、动态记忆与物体持久性——把「会走的机器人」推进到「记得环境的 agent」。
 
-## 核心结构
+## 核心原理与结构
 
 | 组件 | 作用 |
 |------|------|
@@ -135,7 +136,12 @@ sequenceDiagram
 - **最短复现路径：** 由 `pyproject.toml` 定义的 `dimos` 入口进入 `dimos/cli/entry.py` → `dimos/cli/dimos.py` → `dimos/cli/commands/lifecycle.py:run`，将所选蓝图（如 `dimos/robot/unitree/go2/blueprints/smart/unitree_go2.py` 中的 `unitree_go2`）固化后交给 `ModuleCoordinator` 管理进程、传输与 MCP skills。
 - **本次核查源码文件（`dimensionalOS/dimos` `main`）：** `pyproject.toml`、`dimos/cli/entry.py`、`dimos/cli/dimos.py`、`dimos/cli/commands/lifecycle.py`、`dimos/cli/commands/mcp.py`、`dimos/core/daemon.py`、`dimos/core/coordination/blueprints.py`、`dimos/agents/mcp/mcp_server.py`、`dimos/robot/unitree/go2/blueprints/smart/unitree_go2.py`。
 
-## 常见误区或局限
+## 工程实践
+
+- 安装可选 extras 后通过 `dimos run <blueprint>` 启动蓝图，硬件缺席时先加 `--simulation` 或 `--replay` 在仿真/回放中验证数据流，真机测试需保留急停与限速保护。
+- 通过 `dimos mcp list-tools` 与 `dimos agent-send` 调试自然语言技能到 `Twist` 指令的调用链。
+
+## 局限与风险
 
 - **≠ ICCV DIMOS：** 图形学 **human-scene interaction 运动合成** 论文实现是另一项目；检索「DIMOS」时需看组织名 **dimensionalOS** vs **zkf1997**。
 - **Pre-Release Beta：** API、硬件成熟度矩阵（🟩/🟨/🟧/🟥）仍在快速迭代；G1/B1/无人机等多为 beta 以下。

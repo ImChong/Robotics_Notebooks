@@ -8,6 +8,8 @@
 - **俯卧撑实现说明：** https://github.com/jeremyipark/vision-demos/blob/main/push_ups/how-it-works.md
 - **入库日期：** 2026-10-28
 - **开源状态：** 示例代码公开，Apache-2.0；模型通过 VLM Run Gateway 调用。3D 攀岩使用带深度图和相机标定的采集数据；README 称采集应用细节可按请求分享，不应据此推断数据或采集应用已公开。
+- **通读：** 已完成
+- **核查说明：** 已检出 `jeremyipark/vision-demos @ a8d6ebe` 核对 `README.md` 与 `app.py` 入口。
 - **沉淀到 wiki：** [vision-demos](../../wiki/entities/vision-demos.md)
 
 ## 内容与运行入口

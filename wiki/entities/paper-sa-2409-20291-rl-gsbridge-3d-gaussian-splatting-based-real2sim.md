@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/sun_awesome_r2s2r_2409_20291_rl-gsbridge-3d-gaussian-splatting-based.md
   - ../../sources/papers/sun_awesome_r2s2r_catalog.md
   - ../../sources/repos/awesome-real2sim2real.md
+original: ../../sources/papers/sun_awesome_r2s2r_2409_20291_rl-gsbridge-3d-gaussian-splatting-based.md
 ---
 
 # RL-GSBridge
@@ -104,7 +105,15 @@ A novel real-to-sim-to-real framework incorporating 3D Gaussian Splatting into c
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **3DGS 渲染资产与 PyBullet 刚体耦合**：依据 `arXiv:2409.20291`，RL-GSBridge 在真实场景采集后重建背景与可操作物体 3DGS，再与仿真刚体状态实时绑定渲染用于 RL 策略 Zero-Shot 迁移；受限于 PyBullet 对软体仿真的约束，主要覆盖刚体操作（清单未附带公开源码）。
+
+## 源码运行时序图
+
+> 不适用：本条目为基于 `arXiv:2409.20291` 的论文实体节点，清单元数据未绑定可运行官方源码仓库，无源码入口可供绘制运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

@@ -2,7 +2,8 @@
 type: entity
 tags: [software, simulation, mujoco, web, wasm, javascript, deepmind]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
+original: ../../sources/repos/mujoco_wasm.md
 related:
   - ./mujoco.md
   - ./mujoco-mjx.md
@@ -21,7 +22,9 @@ summary: "MuJoCo WASM 指 DeepMind 官方 @mujoco/mujoco JavaScript/WebAssembly 
 
 # MuJoCo WASM（浏览器物理仿真）
 
-**MuJoCo WASM** 是把 [MuJoCo](./mujoco.md) C 核心编译为 **WebAssembly**、并通过 **JavaScript/TypeScript** 暴露 `MjModel` / `MjData` / `mj_step` 等 API 的部署形态。官方 canonical 实现位于主仓 [`google-deepmind/mujoco` 的 `wasm/` 子树](https://github.com/google-deepmind/mujoco/tree/main/wasm)，以 npm 包 **`@mujoco/mujoco`** 分发；社区项目 [zalo/mujoco_wasm](https://github.com/zalo/mujoco_wasm) 在官方绑定成熟后转为 **Three.js + 示例套件**，仍是许多 Web 集成方的参考起点。
+## 一句话定义
+
+**MuJoCo WASM** 是把 [MuJoCo](./mujoco.md) C 核心编译为 **WebAssembly** 并通过 JavaScript/TypeScript 暴露 `MjModel` / `MjData` / `mj_step` API 的浏览器物理仿真运行时，用于零安装论文展示、教学与轻量级 Web Sim2Sim。
 
 ## 英文缩写速查
 
@@ -41,7 +44,7 @@ summary: "MuJoCo WASM 指 DeepMind 官方 @mujoco/mujoco JavaScript/WebAssembly 
 - **Sim2Sim / 部署前验**：与 [ONNX Runtime Web](./onnxruntime.md) 组合，可在浏览器跑 **obs → policy → ctrl → mj_step** 闭环（见 [BotLab MotionCanvas](./botlab-motioncanvas.md)、[RL Sim2Sim 在线演示](https://imchong.github.io/RL_Sim2Sim_Demo_Website/index.html)）。
 - **与原生 MuJoCo 对齐**：npm 版本号 **跟随 MuJoCo 发行版**，便于与桌面 `pip install mujoco` 对照调试。
 
-## 核心结构
+## 核心原理与结构
 
 | 组件 | 说明 |
 |------|------|
@@ -51,9 +54,12 @@ summary: "MuJoCo WASM 指 DeepMind 官方 @mujoco/mujoco JavaScript/WebAssembly 
 | **数据缓冲区** | `qpos`、`qvel`、`ctrl`、`xpos` 等为 **TypedArray**，便于与 Three.js 渲染或 JS 策略桥接 |
 | **社区 demo 层** | [zalo/mujoco_wasm](https://github.com/zalo/mujoco_wasm)（MIT）、[mjswan](./mjswan.md)（Apache-2.0：实时 ONNX 策略 + WebXR 交互 demo）等 |
 
-## 选型与局限
+## 工程实践与选型
 
 - **优先官方包**：新集成应使用 **`@mujoco/mujoco`**，而非维护自编译 WASM fork；zalo 仓 README 已声明角色转为 **examples 演示**。
+- **典型集成栈**：将 MJCF 与 mesh 挂载至 Emscripten 虚拟 `FS`，在前端联合 Three.js 渲染与 ONNX Runtime Web 推理。
+
+## 局限与风险
 - **成熟度 WIP**：官方 `wasm/README` 标明绑定 **尚未完备**（部分 `mjspec` 等 API、Windows 环境仍粗糙）；生产集成需预留回归测试。
 - **性能与规模**：浏览器 WASM **单线程吞吐** 远低于原生 CPU MuJoCo 或 [MJX](./mujoco-mjx.md) GPU 批量；适合 **可视化、轻量 Sim2Sim、教学**，不适合大规模并行 RL 训练。
 - **安全与部署**：多线程版对 HTTP 头有要求；静态站托管（GitHub Pages、Vercel）需单独配置 COOP/COEP。

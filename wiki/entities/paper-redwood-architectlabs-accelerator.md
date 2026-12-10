@@ -9,7 +9,8 @@ tags:
   - accelerator
   - architect-labs
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
+original: ../../sources/papers/redwood_arxiv_2608_26418.md
 arxiv: "2608.26418"
 related:
   - ./jetson-orin-nx.md

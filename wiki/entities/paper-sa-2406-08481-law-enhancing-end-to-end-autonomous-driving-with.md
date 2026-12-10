@@ -18,6 +18,7 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2406_08481_law-enhancing-end-to-end-autonomous-driv.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original: ../../sources/papers/sun_awesome_wm_2406_08481_law-enhancing-end-to-end-autonomous-driv.md
 ---
 
 # LAW
@@ -100,7 +101,28 @@ Enhances end-to-end autonomous driving with latent world models.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **MMDetection3D/VAD 管线与潜空间世界监督**：官方仓（`BraveGroup/LAW @ b2f6a78`）基于 OpenMMLab（`tools/train.py` 与 `projects/configs/law/default.py`），`LAW` 继承自 `VAD` 检测器并通过 `wm_loss_weight`、`waypoint_query_decoder.py` 与 `wm_loss_hook.py` 注入未来潜特征自监督损失，训练/评测入口由 `tools/dist_train.sh` 与 `tools/test.py` 调度。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    participant CLI as tools/train.py / tools/test.py
+    participant Data as nuscenes_vad_dataset / builder
+    participant Model as projects/mmdet3d_plugin/LAW/LAW.py (subclass of VAD)
+    participant Head as waypoint_query_decoder & PlanningMetric
+
+    Note over CLI,Head: 依据 BraveGroup/LAW @ b2f6a78
+    CLI->>Data: 解析 projects/configs/law/default.py 并构建 nuScenes 数据管线
+    Data-->>Model: 输入多视角图像与历史上下文特征
+    Model->>Head: 提取视觉特征 + WaypointQueryDecoder 预测自车轨迹并 rollout 未来潜表征
+    Head-->>Model: 计算规划损失与 wm_loss_weight 加权的未来潜表征 MSE 监督
+    CLI->>Head: test.py 调用 PlanningMetric 评测开环轨迹 L2 与碰撞率
+```
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

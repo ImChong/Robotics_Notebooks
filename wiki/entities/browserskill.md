@@ -14,6 +14,7 @@ related:
   - ../concepts/llm-wiki-karpathy.md
 sources:
   - ../../sources/repos/browserskill.md
+original: ../../sources/repos/browserskill.md
 summary: "BrowserSkill（Tencent/BrowserSkill，MIT）用 bsk CLI + 浏览器扩展把任意 shell-capable agent 接到用户已登录 Chrome/Edge：任务在独立 Agent Window 运行，按需 borrow tab，内置 human-in-loop 与多 harness 技能安装；DeepSeek Harness 有一等 npm 插件。"
 ---
 

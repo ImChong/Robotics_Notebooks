@@ -8,6 +8,8 @@
 - **编号：** 373/564
 - **入库日期：** 2026-09-25
 - **arXiv：** 2606.17046
+- **通读：** 已完成
+- **核查说明：** 已提取并核对 `arXiv:2606.17046` 论文 PDF 全文及官方仓库 `cvlab-kaist/Geometric-Action-Model @ 58bb91e`。
 - **出处：** ECCV 2026 Workshop: 3D in the Era of World Models (non-archival)
 - **提交日：** 2026-06-22
 - **论文：** <https://arxiv.org/abs/2606.17046>

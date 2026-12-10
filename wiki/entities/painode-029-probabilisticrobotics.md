@@ -22,6 +22,7 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_ref_47f59ffa32a9f466d486_probabilistic-robotics.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+original: ../../sources/repos/pai_awesome_book_029_probabilistic-robotics.md
 ---
 
 # Probabilistic Robotics
@@ -68,10 +69,13 @@ Thrun, Burgard, Fox. Essential text on probabilistic methods for robotics.
 | 字段 | 内容 |
 |------|------|
 | 官方入口 | <https://mitpress.mit.edu/9780262201629/> |
-| 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
+| 开源核查 | 归档源自策展清单 `natnew/awesome-physical-ai @ 57063b6`；经典教材专著非开源训练代码库 |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
+
+## 源码运行时序图
+
+不适用：《Probabilistic Robotics》为概率机器人学经典教材与理论参考著作，非对应可运行开源软件代码仓。
 
 ## 机制与架构图
 

@@ -9,6 +9,8 @@
 - **机构：** Astribot Team（星尘智能）
 - **平台：** 当前实现面向 **Astribot S1**；网关契约可扩展异构机器人
 - **入库日期：** 2026-07-16
+- **通读：** 已完成
+- **核查说明：** 已核对 `arXiv:2607.11377` 技术报告 PDF 全文 OpenClaw+Robot Gateway 架构与 Playbook 说明。
 - **一句话说明：** **Agent–Runtime 解耦** 的多机器人助手：**OpenClaw** 控制平面 + **Robot Gateway** 能力清单；五段式 **capability-grounded dispatch**；记忆只经规划间接影响物理执行；策略以 capability 暴露并支持 **SFT → 部署 rollout + 人工干预 → advantage-conditioned 离线后训练** 与 **训练时 RTC + 运行时轨迹滤波**。
 
 ## 核心摘录（面向 wiki 编译）

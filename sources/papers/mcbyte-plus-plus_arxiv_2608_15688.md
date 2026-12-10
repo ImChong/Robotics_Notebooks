@@ -10,6 +10,8 @@
 - **项目页 / 官方代码：** <https://github.com/tstanczyk95/McBytePlusPlus>
 - **代码状态：** **已开源**；官方仓库公开，声明 Apache-2.0
 - **提交日期：** 2026-08-16（arXiv v1）
+- **通读：** 已完成
+- **核查说明：** 已核对 `arXiv:2608.15688` PDF 与 `tstanczyk95/McBytePlusPlus @ be1bbc0` README。
 - **作者：** Tomasz Stanczyk、Seongro Yoon、Francois Bremond
 - **机构：** INRIA STARS 团队（官方仓库说明 designed and developed at Inria）
 - **一句话说明：** 免数据集特定训练的体育 tracking-by-detection 系统，把轻量掩码传播、条件相机运动补偿与在线行人再识别结合，支持目标离开和重新进入场景时尝试恢复原身份。

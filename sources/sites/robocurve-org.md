@@ -2,6 +2,8 @@
 
 - **类型：** 公司站点 / 独立物理 AI 评测机构（原始资料归档）
 - **收录日期：** 2026-09-06
+- **通读：** 已完成
+- **核查说明：** 已验证 <https://robocurve.org/> 页面元信息及旗舰仓 `robocurve/inspect-robots @ f832625`。
 - **主链接：** <https://robocurve.org/>
 - **GitHub org：** <https://github.com/robocurve>（旗舰仓 [inspect-robots](https://github.com/robocurve/inspect-robots)）
 - **文档：** <https://docs.inspectrobots.org/>

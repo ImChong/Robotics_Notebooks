@@ -10,6 +10,8 @@
 - **入库日期：** 2026-08-24
 - **抓取方式：** [Agent Reach](https://github.com/Panniantong/Agent-Reach) v1.5.0 + `wechat-article-for-ai`（Camoufox）；`--no-images`；Jina Reader 对该链接触发微信 CAPTCHA，未采用
 - **原始抓取落盘：** [`sources/raw/wechat_embodied_station_9_papers_vla_predict_grasp_2026-08-24.md`](../raw/wechat_embodied_station_9_papers_vla_predict_grasp_2026-08-24.md)
+- **核对范围：** 核对 Camoufox 抓取全文与落盘文件 `sources/raw/wechat_embodied_station_9_papers_vla_predict_grasp_2026-08-24.md`，及 9 篇实体节点与开源结论核查。
+- **通读：** 已完成
 - **一句话说明：** 汇总 9 篇近期机器人/具身论文，主线覆盖 VLA 跨本体适配、动态反应、层级/视频世界模型、双臂与灵巧抓取、平面物体基准、无障碍 CPS 与低成本机械臂；**9/9 均有独立 `paper-*` 详情节点**（本 ingest **新建 6**、**复用 3 既有 complete**；同一 arXiv **不重复造页**）。
 
 ## 核心摘录（归纳，非全文）

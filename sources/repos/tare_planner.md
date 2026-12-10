@@ -10,6 +10,8 @@
 - **Stars：** ~687（核查日 2026-07）
 - **入库日期：** 2026-07-23
 - **开源状态：** **已开源**（ROS Melodic/Noetic 分支）
+- **核对范围：** 核对 [`caochao39/tare_planner`](https://github.com/caochao39/tare_planner) @ `44500592` README 及 [CMU Exploration TARE 页](https://www.cmu-exploration.com/tare-planner)。
+- **通读：** 已完成
 - **一句话说明：** CMU 分层自主探索规划器：局部密表示细路径 + 全局稀表示粗路径，两层均以 TSP 近似最优游览未知空间；DARPA SubT 实战验证。
 - **沉淀到 wiki：** [tare-planner](../../wiki/entities/tare-planner.md)、[autonomous-exploration](../../wiki/tasks/autonomous-exploration.md)
 

@@ -2,7 +2,8 @@
 type: entity
 tags: [paper, humanoid, locomotion, sprint, spectral-prior, sim2real, unitree-g1, isaac-gym, ppo, lafan1, gmr]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
+original: ../../sources/papers/sprint_arxiv_2605_28549.md
 arxiv: "2605.28549"
 related:
   - ../tasks/humanoid-locomotion.md
@@ -22,7 +23,9 @@ summary: "SPRINT（arXiv:2605.28549）用 5 条 LAFAN1 重定向步态训练频�
 
 # SPRINT：人形竞技冲刺的高效频谱先验
 
-**SPRINT**（*Efficient Spectral Priors for Humanoid Athletic Sprints*，国防科大 / 湖南大学，arXiv:2605.28549）针对「**参考极少 + 极速不稳定 + 步态难连续切换**」三条瓶颈：用 **频域周期性** 替代大规模 MoCap 或对抗先验，在 **仅 5 条单周期参考** 上训练 **频率自适应频谱生成器**，再与 **残差 RL** 分层，在 **Unitree G1** 真机实现 **峰值 6 m/s** 冲刺与 **0–6 m/s 无缝变速**，并报告 **零样本 sim2real**。
+## 一句话定义
+
+**SPRINT**（arXiv:[2605.28549](https://arxiv.org/abs/2605.28549)）用仅 5 条 LAFAN1 单周期步态训练频率自适应 VAE 频谱先验，再以冻结先验 + 非对称 Actor–Critic PPO 残差在 Unitree G1 上实现 0–6 m/s 连续变速与零样本真机 6 m/s 冲刺。
 
 ## 英文缩写速查
 
@@ -98,7 +101,11 @@ flowchart TB
 - **非对称 Actor–Critic**：actor 仅本体感觉 + 命令 + 上步残差；critic 额外见线速度与先验参考。
 - **渐进速度课程** + 质量/摩擦/电机延迟等 **动力学随机化** → 论文报告 **零样本** 真机，指标与仿真在全速域一致。
 
-## 常见误区
+## 工程实践
+
+- 仿真训练以 200 Hz 物理 / 50 Hz 控制在 Isaac Gym 单卡 RTX 4090 上约 6.5 小时收敛；Stage II 仅需 5 条覆盖 0.66–3.40 m/s 的单周期重定向参考与 0.6–2.3 Hz 频率外推训练，Stage III 需冻结频谱先验后单独开启渐进速度课程。
+
+## 局限与风险：常见误区
 
 1. **「5 条 clip = 只能复现 5 个速度」：** 先验在 **连续频率** 上生成轨迹；5 条仅提供 **归纳偏置**，外推至 6 m/s 是论文主 claim之一（需用 $E_{\mathrm{BA}}$、FID 等核对）。
 2. **SPRINT = 又一个 AMP：** 先验是 **监督式频谱生成器**，非对抗分布匹配；与 [SD-AMP](./paper-unified-walk-run-recovery-sdamp.md) 的 **双判别器路由** 也不同。

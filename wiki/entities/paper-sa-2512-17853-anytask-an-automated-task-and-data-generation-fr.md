@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/sun_awesome_r2s2r_2512_17853_anytask-an-automated-task-and-data-gener.md
   - ../../sources/papers/sun_awesome_r2s2r_catalog.md
   - ../../sources/repos/awesome-real2sim2real.md
+original: ../../sources/papers/sun_awesome_r2s2r_2512_17853_anytask-an-automated-task-and-data-gener.md
 ---
 
 # AnyTask
@@ -100,7 +101,15 @@ Introduces three AnyTask agents for generating expert demonstrations, trains beh
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **VLM 辅助任务与成功判据自动化生成**：依据 `arXiv:2512.17853`（RA-L 接收版本），AnyTask 让 VLM 仅生成 `compose_state()`、`reset()` 与 `check_success()` 等状态与任务—运动规划谓词并迭代自检代码可运行性，大幅缩短面向 Sim-to-Real 的仿真数据扩展周期（清单未绑定源码仓）。
+
+## 源码运行时序图
+
+> 不适用：本条目为基于 `arXiv:2512.17853` 的论文实体节点，清单元数据未绑定可运行官方源码仓库，无源码入口可供绘制运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

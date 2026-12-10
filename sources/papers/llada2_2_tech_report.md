@@ -11,6 +11,8 @@
 - **关联仓：** <https://github.com/inclusionAI/LLaDA2.X>
 - **前序：** LLaDA2.0（arXiv:2512.15745）、LLaDA2.1（arXiv:2602.08676）
 - **入库日期：** 2026-07-28
+- **通读：** 已完成
+- **核查说明：** 已核对仓内 `inclusionAI/LLaDA2.X @ a798329:LLaDA2_2_tech_report.pdf` 原文及 LLaDA2.0/2.1 原论文文本。
 - **一句话说明：** 在 block-diffusion MoE dLLM 上引入 **Levenshtein editing**（KEEP / SUBSTITUTE / DELETE / INSERT）与 **L-EBPO** agentic RL，并把上下文扩到 **128K**、改用 **block routing**；发布 **LLaDA2.2-flash（100B）** 的 agentic 评测与吞吐结果。
 
 ## 开源与可用性（与报告同步核查，2026-07-28）

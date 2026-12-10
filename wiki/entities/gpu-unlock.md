@@ -8,7 +8,8 @@ date: 2026-10-25
 tags: [gpu, cuda, nvidia, performance, linux]
 status: complete
 summary: "GPU Unlock 是一个在 NVIDIA 驱动初始化前设置 SM speed-select 的 Linux 内核模块；Ampere 上游和 RTX 4090 Ada 移植均报告特定 FP16/BF16 指令吞吐提升，但不代表整应用等比例加速。"
-updated: 2026-10-25
+updated: 2026-12-10
+original: ../../sources/sites/gpu-unlock.md
 related:
   - ./nvidia-cuda.md
   - ./tensorrt.md
@@ -36,7 +37,7 @@ sources:
 | TF32 | TensorFloat-32 | Ampere 上 Tensor Core 支持的矩阵运算格式 |
 | FLR | Function Level Reset | PCIe 设备级功能复位；上游模块在驱动绑定前执行 |
 
-## 为什么值得关注
+## 为什么重要：为什么值得关注
 
 消费级显卡的实际表现不只由芯片峰值决定，某些输入/累加精度组合的指令发射速率也可能影响矩阵运算。GPU Unlock 提供了可审阅的 Linux 内核模块和用户基准，展示驱动加载前的寄存器配置对特定设备和工作负载的影响。
 

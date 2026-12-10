@@ -2,7 +2,7 @@
 type: overview
 tags: [overview, iros-2026, technology-map, manipulation, planning, world-model]
 status: complete
-updated: 2026-10-03
+updated: 2026-12-10
 related:
   - ../entities/paper-lt-mem.md
   - ../entities/paper-flatness-preserving-quadrotor-formation.md
@@ -16,6 +16,8 @@ related:
   - ../overview/iros-2026-six-trends-technology-map.md
 sources:
   - ../../sources/blogs/wechat_iros_2026_awards_9_papers_2026-10-02.md
+original:
+  - ../../sources/blogs/wechat_iros_2026_awards_9_papers_2026-10-02.md
 summary: "具身智能研究室 IROS 2026 九项获奖/高关注论文：记忆、编队、人形运动/操作、人类视频、多感官 RL、神经符号规划、主动感知 TAMP、3D 轨迹 WM。"
 ---
 
@@ -23,7 +25,7 @@ summary: "具身智能研究室 IROS 2026 九项获奖/高关注论文：记忆�
 
 > **本页定位**：[具身智能研究室 · IROS 2026 最佳论文揭晓](https://mp.weixin.qq.com/s/iNL8tMNdUA87-xU3vzy9Ig)（2026-10-02）九篇 **独立详情节点** 索引。
 
-## 一句话观点
+## 一句话定义
 
 **IROS 2026 主会/workshop 获奖线同时覆盖「长期记忆、毫秒级传统控制+学习、人形 loco-manip、人类视频与轨迹 WM、接触 RL 表示、执行期 TAMP」——没有单一赢家范式。**
 
@@ -36,12 +38,12 @@ summary: "具身智能研究室 IROS 2026 九项获奖/高关注论文：记忆�
 | WM | World Model | 世界模型 |
 | WS | Workshop | 研讨会论文/奖项 |
 
-## 为什么单独做这张地图
+## 为什么重要（为何单独做这张地图）
 
 - 公众号一次列齐 **9 项不同奖项**；需要按 **问题类型** 而非奖项名称检索。
 - **9/9 各有一页**，可核对 arXiv 与开源状态。
 
-## 结构与流程图
+## 核心原理：结构与流程图
 
 以下按本页已归纳的机制与资料绘制，表示模块或阅读路径关系。
 
@@ -78,6 +80,11 @@ flowchart TD
 | 07 | ReS AI WS 最佳 | [iflax](../entities/paper-iflax.md) | 在线双层物体重要性 + 3R 符号规划，Spot 验证。 |
 | 08 | Full-Shift Co-Workers WS 最佳 | [vap-tamp](../entities/paper-vap-tamp.md) | 场景图 TAMP + VLM 谓词验证与主动视点。 |
 | 09 | RoboWoMo WS 最佳 | [mu0-wm](../entities/paper-mu0-wm.md) | 3D 交互轨迹 WM + TraceExtract，冻结 WM 接动作专家。 |
+
+## 工程实践与局限
+
+- **按问题检索：** 需长程场景记忆与 TAMP 规划直接对照 LT-Mem / iFlax / VAP-TAMP，需端到端人形运动控制/操作再下钻 LATENT / SteadyTray / MSDP 等详情节点。
+- **局限：** 奖项归类沿用盘点文章口径，各篇实验消融与真机约束须回到独立实体页与论文全文核验。
 
 ## 关联页面
 

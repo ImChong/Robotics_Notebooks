@@ -2,7 +2,7 @@
 type: concept
 tags: [gru, rnn, lstm, sequence-modeling, deep-learning, pytorch, recurrent]
 status: complete
-updated: 2026-09-21
+updated: 2026-12-10
 summary: "GRU（门控循环单元）用 reset/update 两门在 RNN 隐状态中选择性写入与保留信息，参数少于 LSTM；Cho et al. (2014) 提出，Chung et al. (2014) 证实在序列建模上与 LSTM 相当，机器人栈常用作历史观测/深度 latent 的轻量时序编码。"
 related:
   - ./transformer.md
@@ -16,11 +16,18 @@ sources:
   - ../../sources/papers/cho_rnn_encoder_decoder_arxiv_1406_1078.md
   - ../../sources/papers/chung_gated_rnn_arxiv_1412_3555.md
   - ../../sources/sites/pytorch_nn_gru_docs.md
+original:
+  - ../../sources/papers/cho_rnn_encoder_decoder_arxiv_1406_1078.md
+  - ../../sources/papers/chung_gated_rnn_arxiv_1412_3555.md
 ---
 
 # GRU（Gated Recurrent Unit，门控循环单元）
 
 **GRU** 是一种 **门控循环神经网络（gated RNN）** 单元：用 **reset 门 $r_t$** 与 **update 门 $z_t$** 控制新信息与旧隐状态 $h_{t-1}$ 的混合，缓解 vanilla RNN 的梯度消失，又比 LSTM **少一个 cell 状态与门**，在相似精度下更省参数与算力。
+
+## 一句话定义
+
+**GRU** 用 reset 门和 update 门在隐状态中选择性写入与保留历史信息，无需 LSTM 额外记忆单元即可缓解梯度消失并支持 50 Hz 轻量时序策略编码。
 
 ## 英文缩写速查
 
@@ -39,7 +46,7 @@ sources:
 - **相对 LSTM 的工程优势：** [Chung et al. (2014)](../../sources/papers/chung_gated_rnn_arxiv_1412_3555.md) 在 music / speech 建模上显示 **GRU 与 LSTM 可比**；更少参数 → 更易在机载 GPU/Orin 上跑 50 Hz 闭环。
 - **与 Transformer 的分工：** 短–中程历史、小 batch 在线推理仍常见 GRU；长上下文与大规模预训练更多走 [Transformer](./transformer.md) / SSM（见 [RNN vs CNN vs Transformer vs Mamba](../comparisons/rnn-cnn-transformer-mamba.md)）。
 
-## 核心机制
+## 核心原理与机制
 
 ### 1. 更新方程（与 PyTorch 文档对齐）
 

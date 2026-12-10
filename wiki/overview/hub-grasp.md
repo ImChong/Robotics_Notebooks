@@ -2,7 +2,12 @@
 type: overview
 tags: [hub, hub-grasp, manipulation, dexterous, grasp]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
+sources:
+  - ../../sources/papers/tacrefinenet_arxiv_2509_25746.md
+  - ../../sources/papers/transgraspnet_arxiv_2607_29567.md
+original:
+  - ../../sources/papers/tacrefinenet_arxiv_2509_25746.md
 summary: "抓取与操作感知知识链汇总：从接触建模、灵巧手运动学到 GraspNet/AnyGrasp 等感知抓取栈，覆盖 pick-place、双手协作与 loco-manip 中的操作子问题。"
 ---
 
@@ -47,7 +52,7 @@ summary: "抓取与操作感知知识链汇总：从接触建模、灵巧手运�
 | 末段精修 | 纯触觉目标条件 regrasp | [TacRefineNet](../entities/paper-tacrefinenet-tactile-grasp-refinement.md)（板/盘/杆 · Siamese · arXiv:2509.25746） |
 | 方法 | 视触觉物理属性条件化抓取 | [ViTacPhys](../entities/paper-vitacphys.md)（人体示范 → 质量/刚度/摩擦 · ACT · arXiv:2608.21355） |
 
-## 架构与路线图
+## 核心原理：架构与路线图
 
 ```mermaid
 flowchart LR
@@ -63,6 +68,11 @@ flowchart LR
     Ctrl --> Task
     Ctrl -->|"滑移/触觉反馈"| Method
 ```
+
+## 工程实践与局限
+
+- **闭环抓取选型：** 刚体桌面件可直接采用 6-DoF 感知抓取候选加力控下降；遇到透明/反光材质或末段遮挡时，应串联边缘/深度补全（如 TransGraspNet）或纯触觉局部精修头（如 TacRefineNet）。
+- **局限：** 本知识链索引跨模态（视觉/触觉/几何）抓持工作，单一策略或抓取检测器通常只解决开环候选或局部微调环节，真机稳定度仍高度依赖夹爪动力学与滑动反馈响应。
 
 ## 与其他知识链的关系
 
@@ -85,3 +95,8 @@ flowchart LR
 - **ingest 档案：** [sources/papers/tacrefinenet_arxiv_2509_25746.md](../../sources/papers/tacrefinenet_arxiv_2509_25746.md) — TacRefineNet（arXiv:2509.25746）
 - **ingest 档案：** [sources/papers/transgraspnet_arxiv_2607_29567.md](../../sources/papers/transgraspnet_arxiv_2607_29567.md) — TransGraspNet（arXiv:2607.29567）
 - 知识链定义：[docs/depth-filters.js](../../docs/depth-filters.js)（`grasp` 命中规则）
+
+## 推荐继续阅读
+
+- [Manipulation 任务页](../tasks/manipulation.md)
+- [AnyGrasp vs GraspNet 选型对比](../comparisons/anygrasp-vs-graspnet.md)

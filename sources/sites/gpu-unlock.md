@@ -7,6 +7,8 @@
 - **链接：** <https://github.com/Zagitta/gpu-unlock>
 - **Ada 移植与 RTX 4090 资料：** <https://github.com/JustAResearcher/gpu-unlock-ada>
 - **入库日期：** 2026-10-25
+- **通读：** 已完成
+- **核查说明：** 已核对 `Zagitta/gpu-unlock @ 7eb51bc` 与 `JustAResearcher/gpu-unlock-ada` 官方入口及内核源码时序。
 - **一句话说明：** Linux 内核模块在 NVIDIA 驱动绑定前调整特定 GPU 的 SM speed-select 配置；图中 RTX 30 系列与 RTX 4090 的结果来自两个不同仓库。
 - **代码：** [Zagitta/gpu-unlock](https://github.com/Zagitta/gpu-unlock)（**已开源**）
 - **Ada 移植代码：** [JustAResearcher/gpu-unlock-ada](https://github.com/JustAResearcher/gpu-unlock-ada)（**已开源**）

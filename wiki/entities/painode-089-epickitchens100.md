@@ -14,6 +14,7 @@ sources:
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/repos/pai_awesome_dataset_089_epic-kitchens-100.md
 ---
 
 # EPIC-KITCHENS-100
@@ -60,11 +61,14 @@ Egocentric video corpus useful for action understanding and embodied perception 
 | 字段 | 内容 |
 |------|------|
 | 官方入口 | <https://epic-kitchens.github.io/2021> |
-| 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
+| 开源核查 | 归档源自策展清单 `natnew/awesome-physical-ai @ 57063b6`；已核对 <https://epic-kitchens.github.io/2021> 主页可达 |
 | 重定向就绪度 | **需人→机重定向**：第一视角人类视频，**无** 机器人关节 / 夹爪标签；用于感知预训练可直接消费，作动作监督须先做手姿与接触重定向（据清单与官方简介判断，以官方文档 / 数据卡为准） |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
+
+## 源码运行时序图
+
+不适用：本页为 `awesome-physical-ai` 策展清单数据集条目索引（对应第一人称人类操作视频语料，不含直接可运行的策略训练框架），详情请见数据集官方主页。
 
 ## 机制与架构图
 

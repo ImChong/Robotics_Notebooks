@@ -14,6 +14,7 @@ sources:
   - ../../sources/papers/embodiedvae_arxiv_2608_02990.md
   - ../../sources/repos/embodiedvae.md
   - ../../sources/blogs/wechat_embodied_station_ego2robot_mango_grasp_2026-08-11.md
+original: ../../sources/papers/embodiedvae_arxiv_2608_02990.md
 summary: "EmbodiedVAE（arXiv:2608.02990，ECCV 2026）：双编码器解耦臂运动与背景，非对称时空压缩 + OT 一致性；挂 IRASim-L 后动作可控生成约 +2 dB PSNR。仓 Coming Soon。"
 ---
 
@@ -77,10 +78,13 @@ flowchart LR
 
 | 项 | 建议 |
 |----|------|
-| 源码运行时序图 | **不适用**（仓 Coming Soon） |
 | 何时用 | 要训动作条件视频世界模型，且痛点是「控不住臂」而不是「画面不够锐」 |
 | 接入 | 保持下游 DiT 参数共享，只换 VAE；动作注入走臂 latent |
 | 训练 mask | 只在解耦阶段用；部署编码器吃整帧 |
+
+## 源码运行时序图
+
+不适用：已检出 `Mutual-Luo/EmbodiedVAE @ 65f5ccb`，仓库当前仅含 `README.md`（标注 `Coming Soon!`），尚未发布双编码器、OT 一致性损失与统一解码器实现代码。
 
 ## 实验与评测
 

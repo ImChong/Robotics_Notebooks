@@ -32,6 +32,7 @@ sources:
 project_id: 104-bench2drive
 arxiv: '2406.03877'
 venue: NeurIPS 2024 Datasets and Benchmarks Track
+original: ../../sources/repos/pai_awesome_eval_104_bench2drive.md
 ---
 
 # Bench2Drive
@@ -84,10 +85,32 @@ Closed-loop evaluation protocol for end-to-end driving policies.
 |------|------|
 | 官方入口 | <https://github.com/Thinklab-SJTU/Bench2Drive> |
 | 代码/仓库 | <https://github.com/thinklab-sjtu/bench2drive> |
-| 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
+| 开源核查 | 已检出 `thinklab-sjtu/bench2drive @ 55831bf`，包含 CARLA 闭环评测脚本 `leaderboard/scripts/run_evaluation.sh` 与 `leaderboard_evaluator.py` |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
+
+## 源码运行时序图
+
+以下对齐 `thinklab-sjtu/bench2drive @ 55831bf` 中 `leaderboard/scripts/run_evaluation.sh` 启动 `leaderboard/leaderboard/leaderboard_evaluator.py` 的 CARLA 闭环评测链路：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant SH as run_evaluation.sh
+    participant Eval as leaderboard_evaluator.py
+    participant SR as ScenarioRunner (CARLA)
+    participant Agent as TEAM_AGENT (端到端驾驶策略)
+
+    SH->>Eval: 配置 CARLA_ROOT / ROUTES / TEAM_AGENT 并启动评测
+    Eval->>SR: 加载 220 条 Bench2Drive 路由与交通流场景
+    loop 每个时间步与场景路线
+        SR-->>Eval: 输出多视角相机传感器与状态观测
+        Eval->>Agent: agent.run_step(input_data, timestamp)
+        Agent-->>Eval: 返回转向/油门/刹车或规划轨迹控制
+        Eval->>SR: 在 CARLA 中步进车辆动力学并记录碰撞/偏离
+    end
+    Eval-->>SH: 汇总多能力闭环驾驶得分写入 CHECKPOINT_ENDPOINT
+```
 
 ## 机制与架构图
 

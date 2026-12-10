@@ -3,6 +3,8 @@
 > 来源归档
 
 - **arXiv：** <https://arxiv.org/abs/2609.10522>
+- **通读：** 已完成
+- **核查说明：** 已核对 `arXiv:2609.10522` PDF 全文与 `showlab/Show-Harness`。
 - **PDF：** <https://arxiv.org/pdf/2609.10522>
 - **项目页：** <https://showlab.github.io/Show-Harness/>
 - **代码：** <https://github.com/showlab/Show-Harness>

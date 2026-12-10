@@ -61,9 +61,9 @@ flowchart LR
   G --> H["流式返回文本"]
 ```
 
-## 源码运行时序
+## 源码运行时序图
 
-以下对应 [固定提交](https://github.com/Niko1221/Strata/tree/3f72fa282604d2405e00a73c928c5076bc0c0df0) 中 `terminal/strata_cli/launch/cmd.py`、`terminal/strata_control/runtime.py` 和 `terminal/serve/server.py` 的本地常驻引擎路径。它不描述所有模型及批处理模式。
+以下对应 [固定提交](https://github.com/Niko1221/Strata/tree/3f72fa282604d2405e00a73c928c5076bc0c0df0) 中 `terminal/strata_cli/launch/cmd.py`、`terminal/strata_control/runtime.py` 和 `terminal/serve/server.py` 的本地常驻引擎路径（同步核查 `Niko1221/Strata @ 3c18849` 已拆分为 `engine/` C++ 内核与 `app/` 宿主端）。它不描述所有模型及批处理模式。
 
 ```mermaid
 sequenceDiagram

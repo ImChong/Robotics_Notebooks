@@ -82,7 +82,11 @@ flowchart TD
 - **Robomimic 设置**（附录 B）：Lift、Can、Square、Transport，稀疏奖励，state 与 pixel 输入；动作块 H = 4（Transport 为 8）；在线样本预算 4.86M 到 32.16M（表 3）。RoboFFT-F 主要超参：η = 0.25，10 个采样步，α_ratio 为 2（Transport 为 1），裁剪系数 0.02，10 个更新轮（表 4、附录 B.5）；RoboFFT-D：state 输入 20 个去噪步微调后 10 步，pixel 输入 100 步微调后 5 步（表 5）。
 - **VLA 设置**（第 5.2 节，附录 F）：基于 RLinf 实现，只替换对数概率计算；与 πRL 的配置差异为 KL 系数 0.5 对 0.0、PPO 裁剪 0.05 对 0.20、N_mc = 8（表 7）。作者提到动作块高维时对损失直接求和会使幅值过大，是扩展难点。
 - **真机流程**（第 5.4 节，附录 G.2）：不是纯在线 PPO。每任务 50 条 SpaceMouse 示范，预训练 rectified-flow 策略与 IQL critic，离线 RoboFFT 更新，部署收集 1 轮 30 条轨迹，与示范合并模仿学习，再做 5 次在线迭代；奖励为人工判定的 0/1。
-- **代码**：仓库归档记录 Robomimic flow 与 diffusion 入口可运行，论文中的 VLA 与真机代码不在当前 release（见 [官方代码归档](../../sources/repos/robofft.md)；这是仓库 README 信息，本次通读论文未再核实）。运行入口时序如下，同样来自仓库归档，未逐行核对源码。
+- **代码与分支**：仓库归档记录 Robomimic flow（`robofft-f/script/run.py`）与 diffusion（`robofft-d/script/run.py`）入口可运行，论文中的 VLA 与真机代码不在当前 `release`（见 [官方代码归档](../../sources/repos/robofft.md)）。
+
+## 源码运行时序图
+
+以下依据 `shshsunny/RoboFFT @ a9ca8c8`（`robofft-f/script/run.py` 与 `robofft-d/script/run.py`）核对实际配置注册（`OmegaConf` resolvers / `MUJOCO_GL`）、资产按需下载及 Hydra `agent.run()` 主循环：
 
 ```mermaid
 sequenceDiagram

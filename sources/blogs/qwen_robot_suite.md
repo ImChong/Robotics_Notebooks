@@ -8,6 +8,8 @@
 - **原始链接：** <https://qwen.ai/blog?id=qwen-robotsuite>
 - **镜像：** <https://qwenlm.github.io/blog/qwen-robotsuite/>
 - **入库日期：** 2026-06-16
+- **核对范围：** 核对总览博客归档及一手仓与技术报告：[QwenLM/Qwen-RobotNav](https://github.com/QwenLM/Qwen-RobotNav)（@ `f74cf1f6`，arXiv:2606.18112）、[QwenLM/Qwen-RobotManip](https://github.com/QwenLM/Qwen-RobotManip)（@ `37f40630`，arXiv:2606.17846）及 `Qwen_RobotWorld.pdf`（83,452 字）。
+- **通读：** 已完成
 - **一句话说明：** 通义 **Qwen-Robot Suite** 以 **Qwen-RobotNav / Qwen-RobotManip / Qwen-RobotWorld** 三模型分别对齐 **移动、操作、世界预测** 三类物理动作，并可通过 **语言优先接口** 与通用 Qwen 规划器（如 Qwen3.5 / Qwen3.7-Plus / Qwen-Omni）组合成 agentic 闭环。
 
 ## 子节点（深度博客）

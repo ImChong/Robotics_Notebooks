@@ -80,7 +80,7 @@ flowchart LR
 - 协调器把人的决策集中到一个入口，但注意力节约仍需真实用户研究。
 - 对成功工作流做复用时，把维护与上下文成本一并计入。
 
-## 源码运行时序
+## 源码运行时序图
 
 固定源码快照 [328e8f7](https://github.com/MiniMax-AI/minimax-code/tree/328e8f73de9aa993a94533d7f387b953cd0d0456)。核对的是普通 `mcode exec` 单会话路径，不把 Bunny 或桌面产品服务混进来。
 

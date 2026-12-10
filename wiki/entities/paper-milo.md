@@ -21,6 +21,7 @@ sources:
   - ../../sources/sites/ac5113-milo.md
   - ../../sources/repos/ac5113-milo.md
   - ../../sources/blogs/wechat_embodied_station_clap_9_papers_open_source_2026-08-31.md
+original: ../../sources/papers/milo_arxiv_2608_27407.md
 summary: "MILO（arXiv:2608.27407，UT Austin / ECCV 2026）：用 LRM 联合网格作 HOI 脚手架，60 视角解释后拟合 SMPL-H 与可选模板；无需 GT 接触；InterCap 联合 PA-CD 7.45 cm（有模板）/ 9.36 cm（无模板）；ac5113/MILO MIT 已开源。"
 ---
 

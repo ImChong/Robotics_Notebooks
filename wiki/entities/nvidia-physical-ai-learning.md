@@ -2,7 +2,7 @@
 type: entity
 tags: [course, nvidia, isaac, omniverse, openusd, physical-ai, sim2real]
 status: complete
-updated: 2026-09-23
+updated: 2026-12-10
 related:
   - ./nvidia-gr00t-e2e-g1-workflow.md
   - ./nvidia-so101-sim2real-lab-workflow.md
@@ -27,6 +27,8 @@ sources:
   - ../../sources/courses/nvidia_getting_started_isaac_lab.md
   - ../../sources/courses/nvidia_learn_openusd.md
   - ../../sources/sites/nvidia-isaac-sim-sil-tutorial.md
+original:
+  - ../../sources/sites/nvidia-physical-ai-learning.md
 summary: "NVIDIA Physical AI Learning 是官方免费自学门户，索引 Isaac Lab 入门四模块课、SO-101 操作臂 Sim2Real、OpenUSD 与医疗机器人等动手路径，并对接 Brev 云 GPU 环境。"
 ---
 
@@ -58,7 +60,7 @@ NVIDIA 官方的 Physical AI 自学路径总入口：按主题选课后，用 Is
 - **与仓库已有实体互补：** 本库已有 [Isaac Gym / Isaac Lab](./isaac-gym-isaac-lab.md)、[Omniverse](./nvidia-omniverse.md)、[GR00T-VisualSim2Real](./gr00t-visual-sim2real.md) 等 **研究/产品** 页；本门户页负责 **自学路径选型**，避免把课程目录散落在各实体页脚注里。
 - **三条 VLA / RL 动手主线：** [Getting Started With Isaac Lab](./nvidia-getting-started-isaac-lab.md) 走 **RL + manager-based 任务设计**；[SO-101 Sim2Real 实验课](./nvidia-so101-sim2real-lab-workflow.md) 走 **操作臂 VLA + 四类 gap 策略**；[GR00T G1 端到端参考课](./nvidia-gr00t-e2e-g1-workflow.md) 走 **人形 G1 + GR00T 1.7 + 仿真/真机双路径部署**。
 
-## 门户内的主要学习路径（摘要）
+## 核心原理：门户内的主要学习路径（摘要）
 
 | 路径 | 侧重 | 与本库关联 |
 |------|------|------------|
@@ -87,6 +89,11 @@ flowchart LR
 ## Robotics Fundamentals 播放列表（营销漏斗）
 
 NVIDIA [Robotics Fundamentals Learning page](https://resources.nvidia.com/en-us-playlist-for-robotics/robotics-1?xs=954362) 是 **resources.nvidia.com** 上的视频/演讲索引（仿真、ROS、机器人学习、Cosmos、Physical AI 愿景等），主 CTA 指向本门户。完整 **GTC On-Demand 播放列表与场次索引** 见 [NVIDIA GTC](./nvidia-gtc.md) 实体。它与 **docs.nvidia.com 可跟做课程** 分工明确：播放列表负责种草，动手课仍在本页下列路径（Isaac Sim/Lab/ROS、SO-101 等）。归档见 [`sources/sites/nvidia-robotics-fundamentals-playlist.md`](../../sources/sites/nvidia-robotics-fundamentals-playlist.md)。
+
+## 工程实践与局限与风险
+
+- **算力与环境选型：** 无本地工作站 GPU 时优先通过 [Isaac Launchable](./isaac-launchable.md) 或 [NVIDIA Brev](./nvidia-brev.md) 启动云端预配置环境，再对照本机 [Isaac Lab](./isaac-lab.md) 版本锁定分支。
+- **局限：** 门户侧重官方推荐路径和快速上手指南，底层的算法超参调优、跨硬件执行器标定及真机安全护栏仍需回到对应任务仓库与论文核对。
 
 ## 与「生成式 AI」的边界（课程共性）
 

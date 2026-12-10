@@ -11,6 +11,8 @@
 - **项目页：** <https://martinpeticco.com/karma/>
 - **代码：** <https://github.com/mfpeticco/karma-hand-metric>
 - **入库日期：** 2026-09-17
+- **通读：** 已完成
+- **核查说明：** 已核对 `arXiv:2605.15548v2` PDF 全文三阶段搜索/16 手评测与 `mfpeticco/karma-hand-metric`。
 - **一句话说明：** 仅 URDF 运动学、无控制器/策略，在拇指–食指 rolling pinch 上 BFS 平移 + HEALPix 228 姿态分区旋转探索，输出 KaRMA-T/R/S 三分数；16 手 leaderboard 显示平移与旋转可解耦、DoF/Jacobian 代理指标易误判。
 
 ## 开源核查（2026-09-17）

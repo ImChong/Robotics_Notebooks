@@ -12,6 +12,8 @@
 - **入库日期：** 2026-07-25
 - **一句话说明：** 交流电机几何参数化 + FEMM/JMAG 自动优化与报告框架；含 BH 曲线与 Pareto；环境依赖偏旧，适合研究优化流程而非入门硬件。
 - **开源状态：** **已开源**（公开仓库；无 SPDX license 元数据）
+- **通读：** 已完成
+- **核查说明：** 已核查 `horychen/ACMOP @ 745c241` README 与 `codes3/`、`test.py` 入口。
 - **沉淀到 wiki：** [acmop](../../wiki/entities/acmop.md)
 
 ---

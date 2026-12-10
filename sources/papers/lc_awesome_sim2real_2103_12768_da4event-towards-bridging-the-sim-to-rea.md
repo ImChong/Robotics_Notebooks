@@ -7,6 +7,8 @@
 - **编号：** 031/139
 - **入库日期：** 2026-09-18
 - **arXiv：** 2103.12768
+- **通读：** 已完成
+- **核查说明：** 已检出 `LongchaoDa/AwesomeSim2Real @ 8bad5c3` 条目并提取核对 `arXiv:2103.12768` 论文 PDF 全文。
 - **出处：** IEEE Robotics and Automation Letters
 - **论文：** <https://arxiv.org/abs/2103.12768>
 - **代码：** 未在清单中标注

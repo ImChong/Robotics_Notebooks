@@ -8,6 +8,8 @@
 - **原始链接：** <https://stellarnexrobotics.com/blog>
 - **公司主页：** <https://stellarnexrobotics.com/>
 - **入库日期：** 2026-07-24
+- **通读：** 已完成
+- **核查说明：** 已核对 `stellarnexrobotics.com/blog` 官方介绍正文、四维结构说明与 HaMeR 保真度口径。
 - **一句话说明：** 介绍 **EgoWorld-100W**——头戴单目采集的百万级第一人称操作视频语料；用 **场景 × 物体 × 动作 × 手性** 四维结构化覆盖支撑泛化研究与预训练，并给出保真度（HaMeR 手姿）与合作申请入口。
 - **同名消歧：** 与 ICLR 2026 论文 [EgoWorld（exo→ego 视图翻译）](../papers/egoworld_arxiv_2506_17896.md) **无关**。
 

@@ -2,7 +2,7 @@
 type: overview
 tags: [overview, survey, embodied-ai, vla, world-model, grasping, technology-map]
 status: complete
-updated: 2026-08-24
+updated: 2026-12-10
 related:
   - ../entities/paper-self-supervised-control.md
   - ../entities/paper-cps4all.md
@@ -20,6 +20,8 @@ related:
 sources:
   - ../../sources/blogs/wechat_embodied_station_9_papers_vla_predict_grasp_2026-08-24.md
   - ../../sources/raw/wechat_embodied_station_9_papers_vla_predict_grasp_2026-08-24.md
+original:
+  - ../../sources/blogs/wechat_embodied_station_9_papers_vla_predict_grasp_2026-08-24.md
 summary: "依据具身智能小站 2026-08-24 九篇盘点，把近期工作读成 VLA 部署闭环、世界模型与逻辑约束、抓取整机可执行、基准与低成本工程四组。"
 ---
 
@@ -27,7 +29,7 @@ summary: "依据具身智能小站 2026-08-24 九篇盘点，把近期工作读�
 
 > **本页定位**：为 [具身智能小站 · 9 篇盘点](https://mp.weixin.qq.com/s/e0yXB8Rz4ma3CCPX8HN2CQ)（2026-08-24）提供 **按四类问题组织的阅读坐标**；不复述每篇方法细节。姊妹近期盘点见 [视频–接触–控制（2026-08-22）](./video-contact-control-10-papers-technology-map.md)、[VLA 可执行性与鲁棒性（2026-08-23）](./vla-robustness-9-papers-technology-map.md)。
 
-## 一句话观点
+## 一句话定义
 
 **具身智能正从「扩大模型与数据」转向部署闭环：本体迁移、动态时延、长时序约束、整机可执行抓取，以及基准与低成本任务工程共同定义真实价值。**
 
@@ -41,13 +43,13 @@ summary: "依据具身智能小站 2026-08-24 九篇盘点，把近期工作读�
 | CPS | Cyber-Physical System | 赛博物理系统 |
 | FC | Force Closure | 力闭合抓取约束 |
 
-## 为什么单独做这张地图
+## 为什么重要（为何单独做这张地图）
 
 - 公众号把 9 篇放在 VLA、预测控制、双臂/灵巧抓取与任务工程同一叙事里。
 - 站内已有 VLA、世界模型、抓取页面；这张地图把 9 篇与它们放在一起对照。
 - **PartialBiGrasp / ReflexVLA / DreamX-Phi** 站内已有完整详情页，可直接点开深读。
 
-## 流程总览
+## 核心原理：流程总览
 
 ```mermaid
 flowchart TB
@@ -105,7 +107,9 @@ flowchart TB
 | 4-DoF 笔具分拣 | [paper-4dof-pen-sorting](../entities/paper-4dof-pen-sorting.md) | 已开源 |
 | CPS4All | [paper-cps4all](../entities/paper-cps4all.md) | 不适用（工作坊） |
 
-## 阅读建议
+## 工程实践与局限
+
+### 阅读建议
 
 1. **做 VLA 后训练** — 先 [Self-Demonstrated Control](../entities/paper-self-supervised-control.md)，再对照 [ReflexVLA](../entities/paper-reflexvla.md) 的动态时延维度。
 2. **做长时序合规** — [hint²](../entities/paper-hint2.md) vs 语言条件策略；视频 WM 看 [DreamX-Phi](../entities/paper-dreamx-phi.md)。

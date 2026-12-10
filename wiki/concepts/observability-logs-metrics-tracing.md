@@ -2,7 +2,7 @@
 type: concept
 tags: [systems-engineering, observability, logging, metrics, tracing, opentelemetry]
 status: complete
-updated: 2026-10-10
+updated: 2026-12-10
 related:
   - ./container-orchestration-cicd.md
   - ./operating-system-basics.md
@@ -12,6 +12,8 @@ related:
 sources:
   - ../../sources/sites/systems_engineering_deploy_obs_security_primary_refs.md
   - ../../sources/sites/aveva_pi_swinging_door_compression.md
+original:
+  - ../../sources/sites/systems_engineering_deploy_obs_security_primary_refs.md
 summary: "可观测性（日志、Metrics、Tracing）：云边服务用 OpenTelemetry 三支柱；运控环路用周期/抖动直方图，避免同步埋点拖垮实时性。"
 ---
 

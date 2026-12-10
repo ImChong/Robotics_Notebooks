@@ -20,6 +20,7 @@ related:
   - ./xpad.md
 sources:
   - ../../sources/repos/microsoft-ui-xaml.md
+original: ../../sources/repos/microsoft-ui-xaml.md
 summary: "WinUI 3（microsoft/microsoft-ui-xaml，MIT）是 Windows App SDK 的现代 Fluent UI 层：C#/C++ 原生控件与 XAML 样式，供高性能 Windows 桌面应用使用；机器人栈里它是 Windows 工控机操作员控制台/HMI 的官方 UI 选项，不是 ROS 或实时控制中间件。"
 ---
 
@@ -54,7 +55,7 @@ summary: "WinUI 3（microsoft/microsoft-ui-xaml，MIT）是 Windows App SDK 的�
 | 许可 | MIT |
 | 开源结论 | **已开源**（可本地构建）；**外部代码 PR 暂不接受**（OSS 流程推进中） |
 
-## 为什么对机器人栈重要
+## 为什么重要（对机器人栈）
 
 1. **Windows 工控机 HMI 的官方现代路径：** 许多实验室在 **Windows x64 工控机** 上跑策略推理（常配 [ONNX Runtime](./onnxruntime.md) C#）、相机 SDK 与手柄输入；WinUI 3 提供 **多窗格布局、实时图表、MediaPlayerElement 视频预览** 等原生控件，适合遥操作状态面板与数据采集前台——与 [Teleoperation](../tasks/teleoperation.md) 中「操作员能否看懂界面」的问题直接相关（参见 [非专家遥操作 GUI 论文笔记](./paper-notebook-intuitive-gui-for-non-expert-teleoperation-of-hu.md)）。
 2. **与 Linux 输入栈分工：** Linux 侧 USB Xbox 手柄多经 [xpad](./xpad.md) 暴露 evdev；Windows 侧手柄走 XInput / `Windows.Gaming.Input`。WinUI 负责 **任务模式、参数、急停与可视化**，不替代底层 IO 框架（如 [RIO](./robot-io-rio.md)）。
@@ -137,7 +138,7 @@ sequenceDiagram
 - **实时性：** UI 框架不保证硬实时；毫秒级控制环应在 **C++ 本地服务或 ROS 节点** 内闭环，WinUI 只做监控与慢速指令。
 - **WinUI 2 vs 3：** 旧 UWP 项目可能仍钉 WinUI 2（`winui2/main`）；新桌面 HMI 应默认 **WinUI 3 + Windows App SDK**。
 
-## 与其他页面的关系
+## 关联页面（与其他页面的关系）
 
 - [Teleoperation](../tasks/teleoperation.md) — 操作员界面与输入设备分层
 - [ONNX Runtime](./onnxruntime.md) — 同栈 Windows 策略推理

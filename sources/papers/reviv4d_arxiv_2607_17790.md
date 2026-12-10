@@ -11,6 +11,8 @@
 - **机构：** ETH Zürich · Delft University of Technology · Microsoft
 - **会议：** ECCV 2026
 - **入库日期：** 2026-09-07
+- **通读：** 已完成
+- **核查说明：** 已核对 `arXiv:2607.17790` PDF 全文 MGET 模型、`lvsean/reviv4d` 开源实现与非商用权重约束。
 - **一句话说明：** 首个从单目 egocentric RGB 统一重建 wearer 全身/双手/注视与场景深度、相机轨迹的 feed-forward 框架；Masked Generative Egocentric Transformer（MGET）在 7B unique tokens / 500B training tokens 上学习多模态联合分布，推理比 EgoAllo 快 100×、比 Dyn-HaMR 快 400×；代码与权重已开源（权重限非商用）。
 
 ## 核心摘录（MVP）

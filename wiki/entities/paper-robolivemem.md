@@ -70,10 +70,14 @@ flowchart LR
 
 从官方仓的二维 tabletop 协议小样开始，不需 GPU 或在线模型；再选相应三维层级的服务和模型。记录最后观测、事件结束与命令生效三个时间戳，另报取消后成功和仍因目标身份错误失败的比例。参考[具身智能体评测方法](../methods/embodied-agent-benchmarking.md)及[机器人操作任务](../tasks/manipulation.md)的试验拆分。
 
+## 源码运行时序图
+
+官方仓（`RoboLiveMem/RoboLiveMem @ 7c5f2e3`）通过 `robolivemem.serve` 启动环境协议服务，并由 `robolivemem.eval`（`run_job`）按任务与时钟条件闭环调用环境与 Agent：
+
 ```mermaid
 sequenceDiagram
-  participant E as robolivemem.eval
-  participant S as 层级环境服务
+  participant E as robolivemem.eval (run_job)
+  participant S as robolivemem.serve / 层级环境服务
   participant A as Agent
   E->>S: reset（任务、种子、条件、时钟）
   S-->>E: 返回观测

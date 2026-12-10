@@ -11,6 +11,8 @@
 - **代码：** https://github.com/ob-f/OpenBot（归档见 [openbot.md](../repos/openbot.md)）
 - **开源状态：** 论文、项目页和仓库入口相互印证；仓库含硬件设计、Android/iOS/Linux 应用、Arduino/ESP32 固件与策略训练代码。仓库 LICENSE 为 MIT。
 - **入库日期：** 2026-10-25
+- **通读：** 已完成
+- **核查说明：** 已提取并核对 `arXiv:2008.10631` PDF 全文及官方仓库 `ob-f/OpenBot @ 16e3d34`。
 
 ## 论文要解决的问题
 

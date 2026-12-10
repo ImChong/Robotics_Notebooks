@@ -14,6 +14,7 @@ summary: "官方介绍 VLX-Flow 的流式输入、双层记忆与训练数据范
 # VLX-Flow 官方技术文章
 
 - **原文：** <https://om-ai-lab.github.io/2026_06_26_vlx_flow_zh.html>，2026-06-26；全文核查于 2026-11-04。
+- **通读：** 已完成
 - **英文版本：** <https://huggingface.co/blog/omlab/vlx-flow>。
 - **官方仓库：** <https://github.com/om-ai-lab/VLX-Flow>；[仓库归档](../repos/vlx-flow.md)。
 - **开放状态：** 截至核查日仓库未提供可运行模型实现；权重标为即将发布，文章未提供数据下载入口。

@@ -12,7 +12,8 @@ tags:
   - shengshu
   - tsinghua
 status: complete
-updated: 2026-11-14
+updated: 2026-12-10
+original: ../../sources/papers/wam_realtime_async_arxiv_2608_01880.md
 arxiv: "2608.01880"
 related:
   - ./paper-gwm-first-principles.md
@@ -75,7 +76,7 @@ summary: "WAM 实时异步部署实证（生数 Motubrain Team，arXiv:2608.0188
 | 平台 | 双臂末端 10 Hz；chunk \(H=24\)；\(s=4\)；\(d_{\mathrm{est}}=8\) |
 | 开源（截至 2026-08-13） | **未发布实验代码**；[`shengshu-ai/Motubrain`](https://github.com/shengshu-ai/Motubrain) 仅报告 PDF |
 
-## 方法与核心结构
+## 核心原理与核心结构
 
 | 代号 | 做什么 | 重训？ |
 |------|--------|--------|

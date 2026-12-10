@@ -8,6 +8,8 @@
 - **链接：** https://github.com/wy51ai/floorplan-3d
 - **在线体验：** https://wy51ai.github.io/floorplan-3d/
 - **入库日期：** 2026-10-14
+- **通读：** 已完成
+- **核查说明：** 已核对 `wy51ai/floorplan-3d @ 730ec09` README 与单文件 HTML/Three.js 入口实现。
 - **一句话说明：** 在 2D 平面图上摆放家具、拆改墙体、测量尺寸，并一键切换到 Three.js 3D 场景鸟瞰或第一人称漫游；整个应用是一个 `index.html`，无需构建。
 - **开源状态：** **已开源** — MIT。
 - **沉淀到 wiki：** 是 → [`wiki/entities/floorplan-3d-wy51ai.md`](../../wiki/entities/floorplan-3d-wy51ai.md)

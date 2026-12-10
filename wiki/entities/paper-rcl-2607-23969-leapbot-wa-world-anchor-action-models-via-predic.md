@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_2607_23969_leapbot-wa-world-anchor-action-models-vi.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+original: ../../sources/papers/rcl_awesome_wam_2607_23969_leapbot-wa-world-anchor-action-models-vi.md
 ---
 
 # LeapBot-WA
@@ -101,7 +102,15 @@ In this paper, we propose LeapBot-WA, which establishes a novel Predictive-Laten
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **清单/论文落地检查**：实施前先核对 `arXiv:2607.23969` 中 JEPA 预测隐空间到扩散先验（ISAE）与非对称潜在动力学蒸馏的损失权重及投影维度配置，目前实体未声明公开官方源码，复现需自建观测编码器与扩散动作头。
+
+## 源码运行时序图
+
+> 不适用：本条目为基于 `arXiv:2607.23969` 的论文实体节点，清单元数据与原文均未附带可运行官方代码仓库，无源码入口可供绘制运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

@@ -15,6 +15,8 @@
 - **工程文章:** https://dev.to/nandakishor_m_6cc0adfde9f/i-built-non-autoregressive-decision-models-a-year-ago-then-a-frontier-lab-called-it-a-18me
 - **最后核查:** 2026-09-20
 - **入库日期:** 2026-09-20
+- **通读：** 已完成
+- **核查说明:** 已核查 `NandhaKishorM/laya @ a3f64e7` README、Apache-2.0 许可、PyPI/HF 分发与边界说明。
 
 ## 开源状态（步骤 2.5）
 

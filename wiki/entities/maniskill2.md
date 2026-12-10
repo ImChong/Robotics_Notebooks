@@ -3,7 +3,8 @@
 type: entity
 tags: [entity, simulator, manipulation, benchmark, sapien, generalization, ucsd]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
+original: ../../sources/blogs/wechat_shenlan_sim_platforms_top8_decade.md
 related:
   - ../queries/embodied-eval-benchmark-selection-loop.md
   - ./sapien.md
@@ -42,7 +43,7 @@ summary: "2023 年基于 SAPIEN 的统一机械臂操作基准：跨类别/几�
 3. **演示 + 评测一体**：提供模仿学习数据，并在刚体/软体等子任务上维持 **一致 leaderboard**。
 4. **后继演进**：社区已有 ManiSkill3 等 GPU 并行扩展（见 [paper-notebook-maniskill3](./paper-notebook-maniskill3-gpu-parallelized-robotics-simulation.md)），本节点锚定 **ManiSkill2 论文基准**。
 
-## 核心结构/机制
+## 核心原理与机制
 
 - **SAPIEN 后端**：关节体交互与渲染。
 - **任务套件**：抓取、放置、工具使用等多类操作 primitive。
@@ -57,7 +58,11 @@ flowchart LR
     Obs & Demo --> Eval["标准化评估脚本与统一 Leaderboard (IL / RL 泛化评测)"]
 ```
 
-## 常见误区或局限
+## 工程实践
+
+- 依赖 [SAPIEN](./sapien.md) 物理仿真与渲染后端；跨类别刚体/软体任务可直接使用标准化轨迹数据集和评测协议运行 IL/RL 基准测试。
+
+## 局限与风险：常见误区或局限
 
 - **误区：ManiSkill2 = SAPIEN** — SAPIEN 是 **引擎**；ManiSkill2 是 **基准与任务层**。
 - **局限：人形全身 loco-manip** — 见 [BEHAVIOR-1K](./behavior-1k.md)、[Isaac Lab](./isaac-lab.md) 等更厚栈。

@@ -5,6 +5,8 @@
 - **类型：** paper
 - **arXiv：** <https://arxiv.org/abs/2611.06447>（核对时仅有 v1；`/abs/2611.06447v2` 返回 404）
 - **PDF：** <https://arxiv.org/pdf/2611.06447>（v1，cs.RO，2026-11-04 提交；PDF 页眉标注 NeurIPS 2026 第 40 届会议格式）
+- **通读：** 已完成
+- **核查说明：** 已通读 `arXiv:2611.06447` PDF 全文（`78965` bytes 提取文本）。
 - **标题（arXiv 元数据）：** $A^3$-VLA: Automatic Perception-Guided Attention Alignment for Robot Manipulation
 - **作者：** Shengzhe Zhang（中国科学技术大学）、Qi Zhang（上海人工智能实验室）、Dazhong Shen（南京航空航天大学）、Chao Wang（中国科学技术大学；认知智能全国重点实验室）、Shaopeng Zhai（上海人工智能实验室）、Hui Xiong（香港科技大学（广州）/香港科技大学）；通讯作者为 Qi Zhang、Chao Wang、Hui Xiong
 - **代码 / 项目页：** 论文与 PDF 元数据中均**未给出 URL**；NeurIPS Checklist 第 13 条称代码放在「anonymous GitHub repository」，但正文无链接。本次核查未找到公开仓库（见 [sources/sites/a3-vla-attention-alignment.md](../sites/a3-vla-attention-alignment.md)）

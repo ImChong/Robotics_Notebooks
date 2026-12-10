@@ -2,7 +2,8 @@
 type: entity
 tags: [paper, online-rl, real-world-rl, systems, vla, human-in-the-loop, open-source, tsinghua, infinigence, bit, zju, pku, striding, shlab, zhongguancun-academy, rlinf, manipulation]
 status: complete
-updated: 2026-09-29
+updated: 2026-12-10
+original: ../../sources/papers/rlinf_user_arxiv_2602_07837.md
 arxiv: "2602.07837"
 venue: RSS 2026
 code: https://github.com/RLinf/RLinf
@@ -65,7 +66,7 @@ summary: "RLinf-USER（arXiv:2602.07837，RSS 2026，清华等）：真机在线
 - **与 RLinf 算法栈互补：** 同仓 **[STEAM](./paper-steam-advantage-modeling.md)** 等走 **离线 advantage + CFGRL**；USER 管 **在线 env/rollout/actor 运行时**——部署闭环常两者都要，但职责不同。
 - **生态位：** **[RLark](./rlark.md)** 偏 **K8s/kcp 跨集群 CRD**；USER 论文栈为 **Ray + EasyTier 隧道**——同属 RLinf 组织，选型看现有运维体系。
 
-## 系统架构（核心结构）
+## 核心原理与系统架构（核心结构）
 
 | 层 | 组件 | 作用 |
 |----|------|------|
@@ -155,7 +156,11 @@ sequenceDiagram
 6. **奖励/策略/算法可插拔** — 同一 pipeline 跑 **规则 RLPD、人类稀疏奖励、ResNet18 reward model** 与 **π₀ HG-DAgger**。
 7. **工程入口是 RLinf 主仓** — 与 **[STEAM](./paper-steam-advantage-modeling.md)** 离线管线、[RLark](./rlark.md) K8s 编排并列索引，勿混为单一「策略权重库」。
 
-## 常见误区或局限
+## 工程实践
+
+- 云–边跨域在线策略学习通过 EasyTier 隧道、分布式 data channel 与限 SM 预算 NCCL 权重同步避免阻塞真机 rollout；长程视觉演示采用持久化 cache-aware buffer 支持崩溃恢复。
+
+## 局限与风险：常见误区或局限
 
 - **误区：** 把 USER 当成新算法论文——贡献在 **HAL、通信、buffer、异步**；SAC/RLPD/HG-DAgger 为 **可插拔模块**。
 - **误区：** 认为 RLinf = USER——RLinf 还包含 **仿真 GRPO、STEAM、Harness/RPent** 等；USER 专指 **真机在线系统架构**（见 [RLinf 归档](../../sources/repos/rlinf.md)）。

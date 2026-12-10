@@ -13,6 +13,7 @@ related:
   - ./paper-galaxea-g05.md
 sources:
   - ../../sources/repos/valen.md
+original: ../../sources/repos/valen.md
 summary: "Valen（万澜，Apache 2.0）：受 Jev 启发的多模态 System One——Qwen3.5-2B + 共享决策头，文本/图/视频 state 进、Choice/Noul/Score 概率出；Preview-0923 在 Sokoban 单步 87.6%、~125 ms/步，代码+权重+100k 数据+HF Space 已开源。"
 ---
 
@@ -52,7 +53,7 @@ summary: "Valen（万澜，Apache 2.0）：受 Jev 启发的多模态 System One
 | **许可** | 代码 **Apache-2.0**；Qwen3.5 与源数据各自许可 |
 | **开源** | **已开源**（代码 + 权重 + 数据 + Space） |
 
-## 方法与核心结构
+## 核心原理与方法结构
 
 | 模块 | 作用 |
 |------|------|

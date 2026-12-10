@@ -13,6 +13,8 @@
 - **Python：** 3.10–3.13
 - **状态：** alpha；README 提醒 API 仍可能变化，部署前应锁定版本
 - **入库日期：** 2026-09-06；复核：2026-10-04
+- **通读：** 已完成
+- **核查说明：** 已检出 `robocurve/inspect-robots @ f832625` 核对 `README.md` 与 `src/inspect_robots/` 结构。
 - **最近复核的主仓提交：** d08442a（2026-10-03，公开 rig 文档与 Pi 0.5 示例更新）
 - **一句话说明：** **Physical AI 策略评测框架**：把 Task/Scene、Policy 与 Embodiment 解耦，在兼容性预检后执行仿真或真机 rollout，并生成可复核 EvalLog 与 Rerun 记录。
 - **沉淀到 wiki：** [Inspect Robots](../../wiki/entities/inspect-robots.md)、[Robocurve](../../wiki/entities/robocurve.md)

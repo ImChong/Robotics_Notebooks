@@ -11,7 +11,7 @@ tags:
   - stanford
   - tsinghua
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2510.10125"
 related:
   - ../methods/generative-world-models.md
@@ -37,6 +37,8 @@ sources:
   - ../../sources/papers/ctrl_world_arxiv_2510_10125.md
   - ../../sources/repos/ctrl-world.md
   - ../../sources/sites/ctrl-world-github-io.md
+original:
+  - ../../sources/papers/ctrl_world_arxiv_2510_10125.md
 summary: "Ctrl-World（arXiv:2510.10125，ICLR 2026，Stanford×Tsinghua）：SVD 初始化的可控多视角动作条件 WM；帧级动作条件 + 位姿记忆检索，支撑 VLA policy-in-the-loop 评估与合成轨迹 SFT（π₀.₅ 新指令 38.7%→83.4%）。"
 ---
 

@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_ref_2624494a0f9cbb4a61d2_navigation-world-models.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+original: ../../sources/papers/rcl_awesome_wam_ref_2624494a0f9cbb4a61d2_navigation-world-models.md
 ---
 
 # Navigation World Models
@@ -118,7 +119,15 @@ flowchart LR
 - **无动作视频迁移收益**：混入无动作标签的 Ego4D 视频可提升未知环境（GO Stanford）的想象生成质量，但在已知域 RECON 上存在轻度域分配权衡（LPIPS 0.295 $\to$ 0.368）。
 - **当前边界**：在分布外长程滚动中会出现向训练集模式坍塌（mode collapse）的现象，对行人等动态主体动力学建模仍有限，且当前动作空间局限于平面 3-DoF 导航；项目主页见 <https://amirbar.net/nwm>。
 
-## 常见误区
+## 工程实践
+
+- **清单/论文落地检查**：构建线性复杂度 Conditional Diffusion Transformer（CDiT）导航世界模型并接入 CEM 推理期轨迹重排时，需控制上下文帧数与滚动采样步数以匹配导航控制周期；本条目未绑定本地可运行代码库，工程参数应以 CVPR 2025 原文及官方公布仓库为准。
+
+## 源码运行时序图
+
+> 不适用：本条目为基于 CVPR 2025 开放获取原文索引的论文实体节点，清单元数据未绑定可运行官方源码仓库，无实际代码入口可供绘制运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

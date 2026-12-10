@@ -2,7 +2,8 @@
 type: entity
 tags: [paper, vla, agentic, manipulation, frozen-policy, in-context-learning, robotwin, robodojo, tsinghua, tencent]
 status: complete
-updated: 2026-09-24
+updated: 2026-12-10
+original: ../../sources/papers/robodawn_arxiv_2609_22966.md
 arxiv: "2609.22966"
 code: https://github.com/Hugo-AGI/RoboDawn
 related:

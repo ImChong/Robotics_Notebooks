@@ -10,6 +10,8 @@
 - **许可证：** 仓库根目录 LICENSE 为 MIT；README 声明课程免费、无需账号或付费墙。
 - **源码状态：** 已开源；课程正文、代码、练习、quiz、skills、prompts、learning paths 与网站实现公开。
 - **入库日期：** 2026-10-09
+- **通读：** 已完成
+- **核查说明：** 已检出 `rohitg00/ai-engineering-from-scratch @ 3d031aa` 核对 `README.md` 与 Phase 9 Sim-to-Real 示例入口。
 - **一句话说明：** 从数学与机器学习基础一路组织到深度学习、强化学习、LLM、Agent、工具协议和生产部署的多语言 AI 工程课程。
 - **沉淀到 wiki：** 是 → [AI Engineering from Scratch 实体页](../../wiki/entities/ai-engineering-from-scratch.md)
 

@@ -9,6 +9,8 @@
 - **项目页：** <https://robodawn.top> · [全部评测轨迹](https://robodawn.top/results)
 - **代码：** <https://github.com/Hugo-AGI/RoboDawn>（MIT，2026-09-22 发布）
 - **入库日期：** 2026-09-24
+- **通读：** 已完成
+- **核查说明：** 已核对 `arXiv:2609.22966` PDF 全文、GIP 语义动作接口评测与 `Hugo-AGI/RoboDawn`。
 - **一句话说明：** 冻结 agentic VLM + 人类直觉语义动作接口（GIP 平移/旋转/夹爪）+ ICL 演示；零训练机器人参数；RoboTwin 2.0 C2R 53.2%→73.6%（1-shot），RoboDojo 35.67%→47.17%；Franka 真机零样本 9/10。
 
 ## 核心摘录（面向 wiki 编译）

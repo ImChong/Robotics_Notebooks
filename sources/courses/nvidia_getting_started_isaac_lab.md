@@ -2,8 +2,8 @@
 
 > 来源归档
 
-- **核对范围：** 核对官方 latest 首页（2026-11.3）及版本清单；旧四模块 URL 无法获取，当前版课程改为五条路线，老版正文未能完整复核。
-- **通读：** 未完成
+- **核对范围：** 核对官方 latest 课程主页及五大模块核心章节（`2026-11.3`，2026-12-03 更新）：`robot-learning-fundamentals/`（含 `08-simulation-to-reality.html`）、`isaac-lab-basics/`（CLI / Manager-based / Cartpole baseline & PPO training）、`train-a-robot-arm/`（SO-101 教师特权 PPO 与腕部相机学生策略蒸馏及实验管理）、`train-a-microduck/`（平衡、行走与 `rough-terrain`）、`transfer-policies-from-simulation-to-reality/`（DR 仿真增强、SysID / Real2Sim / 执行器建模、特权信息蒸馏及 sim2real 清单）。早期 2026-08 四模块（UR10 reach）URL 已下线，下方保留原归档摘录作历史版本对照。
+- **通读：** 已完成
 - **标题：** Getting Started With Isaac Lab
 - **类型：** course（厂商官方自学课，四模块）
 - **来源：** NVIDIA Physical AI Learning
@@ -106,6 +106,11 @@
 - Isaac Lab 仓库：https://github.com/isaac-sim/IsaacLab
 - 社区修复（skrl `STATES`→`OBSERVATIONS`）：https://github.com/isaac-sim/IsaacLab/issues/5416
 
-## 2026-12-09 核对补记
+## 2026-12-10 通读补记（`2026-11.3` 五模块新版）
 
-当前主页包含 Robot Learning Fundamentals、Isaac Lab Basics、Train a Robot Arm（SO-101）、Train a Microduck 及 Transfer Policies。旧 UR10 / Cartpole 四模块笔记不应直接当作新版的目录、版本或实验内容。保留历史资料，待核对版本化旧教材后再标记完成。
+官方 `latest` 已重构为五条路线：
+1. **Robot Learning Fundamentals**：动机、问题形式化、PPO 原理、奖励设计与策略蒸馏、`simulation-to-reality`。
+2. **Isaac Lab Basics**：`uv run isaaclab` CLI 工作流、`ManagerBasedRLEnv`（`env_cfg.py` + `Manager` 调度 `env.step(actions)`）与 Cartpole baseline/PPO。
+3. **Train a Robot Arm（SO-101）**：使用预设物理验证重置集与教师特权状态训练 PPO 教师策略，再向 80x60 overscan 腕部相机学生策略在线蒸馏（teacher 标注学生访问的新状态），并对比 W&B/TensorBoard 多随机种子曲线。
+4. **Train a Microduck**：从平衡、平地行走到 `rough-terrain` 对称训练及齿轮间隙（backlash）预设。
+5. **Transfer Policies From Simulation to Reality**：视觉/深度/点云域随机化、真实数据 Real2Sim（执行器建模、数字孪生、神经渲染、世界模型）与特权信息蒸馏三类桥接及落地检查清单（保留上方 2026-08 四模块历史摘录作版本对照）。

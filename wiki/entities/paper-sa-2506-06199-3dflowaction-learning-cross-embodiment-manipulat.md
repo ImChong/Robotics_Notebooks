@@ -18,6 +18,7 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2506_06199_3dflowaction-learning-cross-embodiment-m.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original: ../../sources/papers/sun_awesome_wm_2506_06199_3dflowaction-learning-cross-embodiment-m.md
 ---
 
 # 3DFlowAction
@@ -105,7 +106,27 @@ Learns cross-embodiment manipulation from 3D flow world model.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **跨本体 3D 光流解耦为两级流水线**：官方仓（`Hoyyyaard/3DFlowAction @ b00c555`）基于 `im2flow2act` 体系将管线分为两段：先经 `scripts/data_script/data_pipeline.py` 与 `scripts/flow_generation/train_flow_generation.py` 学习无关本体的 3D 物体运动流预测，再以 `scripts/controll/train_flow_conditioned_diffusion_policy.py` 训练流条件扩散策略，最后通过 `scripts/controll/evaluate_flow_diffusion_policy.py` 执行推理与动作回放验证。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    participant Prep as scripts/data_script/data_pipeline.py
+    participant Flow as scripts/flow_generation/train_flow_generation.py & inference.py
+    participant Pol as scripts/controll/train_flow_conditioned_diffusion_policy.py
+    participant Eval as scripts/controll/evaluate_flow_diffusion_policy.py
+
+    Note over Prep,Eval: 依据 Hoyyyaard/3DFlowAction @ b00c555
+    Prep->>Flow: 提取 SAM 掩码与点追踪生成 3D 点流训练样本
+    Flow->>Flow: 训练 3D 光流生成模型并在推理时输出预测点流轨迹
+    Flow-->>Pol: 将 3D 点流与 xyz_scale 条件传入 FlowDiffusionPolicy
+    Pol-->>Eval: 在仿真/真机任务闭环中解码动作块并评测成功率
+```
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

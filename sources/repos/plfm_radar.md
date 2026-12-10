@@ -6,6 +6,8 @@
 - **类型：** repo / open-hardware
 - **链接：** https://github.com/NawfalMotii79/PLFM_RADAR
 - **Stars：** ~22k（2026-07）
+- **通读：** 已完成
+- **核查说明：** 已核查 `NawfalMotii79/PLFM_RADAR @ 58fb4d5` README 与 `9_Firmware/` GUI/MCU/FPGA 主入口。
 - **入库日期：** 2026-07-08
 - **一句话说明：** 开源、低成本 10.5 GHz 脉冲线性调频（PLFM）相控阵雷达：双版本（3 km / 20 km）、FPGA 片上脉冲压缩与 CFAR、Python 地图 GUI，面向研究者与无人机开发者。
 - **沉淀到 wiki：** [aeris-10-plfm-radar](../../wiki/entities/aeris-10-plfm-radar.md)、[navigation-slam-autonomy-stack](../../wiki/overview/navigation-slam-autonomy-stack.md)、[multirotor-simulation-planning-control-stack](../../wiki/overview/multirotor-simulation-planning-control-stack.md)

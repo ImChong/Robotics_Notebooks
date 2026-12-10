@@ -10,6 +10,8 @@
 - **License：** GPL-3.0
 - **Stars / Forks：** ~55 / 5（2026-06-30 快照）
 - **入库日期：** 2026-06-30
+- **通读：** 已完成
+- **核查说明：** 已核查 `Westwood-Robotics/EN02-OP @ 9517ce7` README 与机械/电子文件清单。
 - **一句话说明：** 面向通用机械臂/人形末端的 **开源三指夹爪**：7 DoF、Dynamixel XL/XC-330 舵机、3D 打印 + 单块 EN02-PWR 电源/通信板；官方宣称 DIY 成本可低至约 **200 USD**（全 XL-330 配置）。
 - **沉淀到 wiki：** 是 → [`wiki/entities/en02-op.md`](../../wiki/entities/en02-op.md)
 

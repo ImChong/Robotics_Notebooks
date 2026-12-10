@@ -6,6 +6,8 @@
 - **分组：** Safety & Robustness
 - **编号：** 323/384
 - **入库日期：** 2026-09-20
+- **通读：** 已完成
+- **核查说明：** 已检出 `natnew/awesome-physical-ai @ 57063b6` 与 `pku-alignment/safety-gymnasium @ ae966e5` 核对环境入口。
 - **arXiv：** （无 / 非 arXiv）
 - **主链接：** <https://github.com/PKU-Alignment/safety-gymnasium>
 - **代码：** <https://github.com/pku-alignment/safety-gymnasium>

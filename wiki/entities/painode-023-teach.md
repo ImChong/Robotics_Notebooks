@@ -15,6 +15,7 @@ sources:
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/repos/pai_awesome_benchmark_023_teach.md
 ---
 
 # TEACh
@@ -61,10 +62,13 @@ Interactive benchmark for embodied dialog and task execution in household enviro
 | 字段 | 内容 |
 |------|------|
 | 官方入口 | <https://teach.cs.washington.edu/> |
-| 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
+| 开源核查 | 归档源自策展清单 `natnew/awesome-physical-ai @ 57063b6` |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
+
+## 源码运行时序图
+
+不适用：本页为 `awesome-physical-ai` 策展清单基准条目索引，未直接收录独立可运行代码仓与启动入口。
 
 ## 机制与架构图
 

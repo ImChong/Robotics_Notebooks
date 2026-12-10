@@ -11,6 +11,8 @@
 - **评测基准：** <https://github.com/RoboDojo-Benchmark/RoboDojo>
 - **作者：** Hongcheng Gao、Alex Zhou、Jay Zhu、Zelin Zheng、Shijia Ge、Xiping Li、Di Wu、Yazhe Wang、Jianshu Zeng、Xuan Shangguan、Yongli Wang、Yexing Wan、Lingyu He、Zhiqi Jia、Sihang Wu、Xiao He
 - **入库日期：** 2026-10-21
+- **通读：** 已完成
+- **核查说明：** 已核对 `arXiv:2610.23479` PDF 全文与 `HexaFuture/HexaShell @ 23ec5df` 公开工具与 EpisodeAPI 边界。
 - **一句话说明：** 研究视觉语言模型编码 Agent 如何通过单一机器人命令行控制双臂操作，并把失败经验写成可复用 Python 工具；公开论文复测在 RoboDojo 42 项任务上达到 39.7% 成功率、48.0 进度分。
 
 ## 核心摘录（面向 wiki 编译）

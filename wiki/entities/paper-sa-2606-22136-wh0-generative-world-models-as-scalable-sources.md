@@ -2,7 +2,8 @@
 type: entity
 tags: [paper, vla, dexterity, egocentric, world-models, synthetic-data, sim2real, open-source, nju, sjtu, shanghai-innovation-institute]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
+original: ../../sources/papers/wh0_arxiv_2606_22136.md
 arxiv: "2606.22136"
 venue: "Under review (arXiv 2026-06)"
 project: https://chenyt31.github.io/wh0.github.io/

@@ -6,6 +6,8 @@
 - **分组：** Edge AI & Inference
 - **编号：** 102/384
 - **入库日期：** 2026-09-20
+- **通读：** 已完成
+- **核查说明：** 已检出 `aichr/awesome-physical-ai @ 7dc6a69` 对应条目并核验 NVIDIA 开发者博客主页（200 OK）。
 - **arXiv：** （无 / 非 arXiv）
 - **主链接：** <https://developer.nvidia.com/blog/accelerating-llm-and-vlm-inference-for-automotive-and-robotics-with-nvidia-tensorrt-edge-llm>
 - **代码：** 未在清单中标注

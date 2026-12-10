@@ -15,6 +15,7 @@ related:
 sources:
   - ../../sources/blogs/unidata_pico_4_ultra_egocentric_data_collection.md
   - ../../sources/sites/unidata-pro.md
+original: ../../sources/blogs/unidata_pico_4_ultra_egocentric_data_collection.md
 ---
 
 # Pico 4 Ultra（Egocentric 采集）

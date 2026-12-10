@@ -14,6 +14,8 @@
 - **Prompt 重写（Edit）：** <https://huggingface.co/Qwen/Qwen-Image-2.1-PE-I2I>
 - **许可证：** Qwen Research License Agreement
 - **入库日期：** 2026-09-20
+- **通读：** 已完成
+- **核查说明：** 已检出 `QwenLM/Qwen-Image-2.1 @ ab96caa` 核对 `README.md` 与 `prompt_rewrite/` 目录。
 - **一句话说明：** 7B Single-Stream DiT（32 层）统一文生图与图像编辑；Qwen3-VL 8B 文本/条件编码 + 64 通道 RGBA VAE（16× 压缩）；原生 2K 多宽高比；Diffusers / ComfyUI / vLLM-Omni / SGLang / LightX2V Day-0 支持。
 
 ## 步骤 2.5 开源核查（2026-09-20）
