@@ -2,104 +2,87 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-10
 project_id: aff-affordances-in-psychology-neuroscience-and-robotics-a-su
 doi: "10.1109/TCDS.2016.2594134"
 venue: "IEEE TCDS 2018"
-summary: "IEEE TCDS 2018 的 affordance 论文，清单分组：Related Surveys（Focus: Cross-disciplinary foundations spanning psychology, neuroscience, and robotics）。"
+summary: "跨心理学、神经科学与机器人学的经典综述，解释行动可能性如何依赖具身能力，并梳理从感觉运动探索到结果预测与规划的研究路线。"
 related:
   - ../entities/paper-affordance-learning-embodied-ai-survey.md
   - ../overview/affordance-awesome-technology-map.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
+original:
+  - ../../sources/papers/jamone-affordances-survey.md
 sources:
+  - ../../sources/papers/jamone-affordances-survey.md
   - ../../sources/papers/affordance_awesome_affordances-in-psychology-neuroscience-and-robotics-a-su.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
 ---
 
-# Affordances in Psychology, Neuroscience, and Robotics
+# 可供性的心理学、神经科学与机器人学综述 / Affordances in Psychology, Neuroscience, and Robotics: A Survey
 
-**Affordances in Psychology, Neuroscience, and Robotics: A Survey**（IEEE TCDS 2018）收录于 [Awesome-Affordance-Learning](https://github.com/hq-King/Awesome-Affordance-Learning)，属于具身 AI affordance 学习综述的配套论文清单。本页是 **清单索引**：给出它在综述分类里的位置与原文入口，方法细节和量化结果请看原文。
+Lorenzo Jamone、Emre Uğur、Angelo Cangelosi、Luciano Fadiga、Alexandre Bernardino、Justus Piater、José Santos-Victor。发表于 *IEEE Transactions on Cognitive and Developmental Systems*, 10(1), 4–25（2018），DOI：[10.1109/TCDS.2016.2594134](https://doi.org/10.1109/TCDS.2016.2594134)。下文依据曼彻斯特大学存档的作者接受稿，章节编号与该开放全文对应。
 
 ## 一句话定义
 
-Affordances in Psychology, Neuroscience, and Robotics: A Survey——在清单中归入 **Related Surveys（Focus: Cross-disciplinary foundations spanning psychology, neuroscience, and robotics）**（清单未附方法摘要，此处不替原文概括贡献）。
+可供性（affordance）描述环境对**特定具身主体**提供的行动机会。它不只取决于物体，也取决于主体能感知什么、能做什么。综述追踪这个概念如何从人体实验与神经证据进入机器人交互建模。
 
 ## 英文缩写速查
 
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| Affordance | Action possibility (Gibson) | 环境/物体对 agent 提供的可交互机会 |
-| HOI | Human-Object Interaction | 人–物交互，常作 affordance 监督来源 |
-| VLM | Vision-Language Model | 视觉–语言模型，用于 affordance 推理与接地 |
-| VLA | Vision-Language-Action | 视觉–语言–动作策略 |
+| 缩写 | 英文全称 | 在本文中的意义 |
+|---|---|---|
+| HRI | Human–Robot Interaction | 人类交流与机器人行动之间的联系（§V-F） |
+| SMCT | Sensorimotor Contingencies Theory | 用行动相关的感觉变化理解感知与预测（§V-E） |
+| VLA | Vision–Language–Action | 站内延伸阅读；不是这篇综述提出的模型 |
 
 ## 为什么重要
 
-- 综述把 affordance 学习拆成感知、推理、引导动作三段（见 [综述实体页](../entities/paper-affordance-learning-embodied-ai-survey.md)），本条目是其中一段的代表文献之一。
-- 可顺着 [技术地图](../overview/affordance-awesome-technology-map.md) 的同分组条目横向阅读同方向工作。
+同一个台阶对高个成年人、幼儿与小型机器人并非同一项能力测试。§III-A 回顾 Warren 的台阶实验：台阶高度相对于腿长的比例，比单独的绝对高度更能说明主体如何判断可攀登性。机器人训练若把可供性写成无条件的物体标签，换夹具、换体型或换动作范围时就容易失效。
 
-## 核心信息
+## 核心原理
 
-| 字段 | 内容 |
-|------|------|
-| 出处 | IEEE TCDS 2018 |
-| 方法名（清单标注） | - |
-| 分组 1 | Related Surveys · Focus: Cross-disciplinary foundations spanning psychology, neuroscience, and robotics |
-| 论文 | <https://doi.org/10.1109/TCDS.2016.2594134> |
+| 原文章节 | 证据或讨论 | 给机器人设计的启发 |
+|---|---|---|
+| §II–III | 多种可供性定义；身体尺度、心理物理与发育研究 | 把动作能力写入可供性判断，同时区分主观判断与实际成功 |
+| §IV | 灵长类视觉通路、视觉运动神经元与物体识别 | 可从视觉线索快速激活候选动作，不必把完整的语义识别设为每种动作的前置条件 |
+| §V-A–D | 主动探索、动作效果表征、抓取、工具与多物体交互 | 同时记录环境、实际执行的动作及效果；预测目标物体的变化，不只拟合末端动作 |
+| §V-E–G、§VI–VII | 多步规划、交互与发展建模；开放问题 | 用前一步预测的后置条件检查后一步前置条件，并显式处理感知或执行不确定性 |
 
-## 核心机制（归纳）
-
-清单只给出标题、出处与分类标签，**没有**方法摘要。本页不凭标题推测网络结构或训练细节；需要机制与实验请读 [原文](https://doi.org/10.1109/TCDS.2016.2594134)。
-
-### 清单定位与阅读导航
+下面是按原文整理的概念闭环，不是论文发布的统一算法或源码时序。
 
 ```mermaid
 flowchart LR
-  LIST["Awesome-Affordance-Learning 清单<br/>分组: Related Surveys · Focus: Cross-disciplinary foundat…"] --> NODE["Affordances in Psychology, Neuroscience, and Ro…<br/>(IEEE TCDS 2018)<br/>(清单索引 · 细节以原文为准)"]
-  NODE --> MAP["Affordance 技术地图 · 综述页"]
-  NODE --> REL["manipulation / vla 延伸阅读"]
-  NODE --> ORIG["原文 / 项目页<br/>(方法与实验核对入口)"]
+  S["具身能力与当前环境"] --> O["选择动作或主动探索"]
+  O --> E["观测动作效果"]
+  E --> M["学习行动与效果的关联"]
+  M --> P["根据目标预测与筛选动作"]
+  P --> O
 ```
 
-## 评测与指标
+## 工程实践
 
-- 本页没有搬运原文的 benchmark 与实机指标；评测口径以 [原文](https://doi.org/10.1109/TCDS.2016.2594134) 为准。
-- 综述本身不提供跨论文性能排名（见 [综述实体页](../entities/paper-affordance-learning-embodied-ai-survey.md)），不同设置下的数字不可直接比较。
+例如，要让机器人利用工具拨动手够不到的物体，可将记录拆为三部分：夹具和工具/物体的状态、实际执行的抓取和拨动、目标物体的位移或失败原因。先验证「能否握稳工具」和「能否触达目标」，再验证「拨动是否产生所需位移」。这例是根据 §V-D–E 提炼的工程检查，不是原论文的新增实验。跨平台对比应分别记录各平台条件，并报告执行失败与效果预测误差，不能只报感知分类准确率。
 
-## 与其他工作对比
+## 局限
 
-- 本页不做与具体基线的数值对比；同分组横向对照见 [技术地图](../overview/affordance-awesome-technology-map.md)。
-- 若站内另有这篇的深读页，以那一页为准。
-
-## 结论
-
-**本页只提供「Affordances in Psychology, Neuroscience, and Robotics」在 affordance 综述清单中的坐标与原文入口，不能替代原文。**
-
-- 可确证的只有标题、出处与分类标签；方法与结果未经本页核实。
-- 开源状态清单未标注，入库时未打开项目页核查，复现前请自行确认。
-- 要深读：从原文入手，再回综述实体页对照 perception → reasoning → action 的位置。
-
-## 常见误区
-
-1. 不要把分类标签当作论文结论；标签来自清单维护者的归类。
-2. 不要把本页当作方法证明；它只是清单入口。
+- 这是跨学科综述，不是统一训练协议或排行榜。人类实验、神经观察和机器人案例的证据类型不可互换。
+- 直接感知不等于没有中间计算；看到候选动作也不等于自动执行或一定成功。§VI 将概率表示、分阶段发展式学习、以及用效果预测支撑符号规则列为研究方向，未确立跨任务最优算法。
+- 未找到属于这篇综述的统一实现或权重，不将其中引用的各项研究误写为综述的复现代码。
 
 ## 关联页面
 
-- [Affordance 学习综述](../entities/paper-affordance-learning-embodied-ai-survey.md)
+- [具身 AI 可供性学习综述](../entities/paper-affordance-learning-embodied-ai-survey.md)
 - [Awesome-Affordance-Learning 技术地图](../overview/affordance-awesome-technology-map.md)
-- [manipulation.md](../tasks/manipulation.md)、[vla.md](../methods/vla.md)
+- [机器人操作](../tasks/manipulation.md) · [视觉语言动作模型](../methods/vla.md)
 
 ## 参考来源
 
-- [`sources/papers/affordance_awesome_affordances-in-psychology-neuroscience-and-robotics-a-su.md`](../../sources/papers/affordance_awesome_affordances-in-psychology-neuroscience-and-robotics-a-su.md) — 本条目策展摘录
-- [`sources/papers/affordance_awesome_catalog.md`](../../sources/papers/affordance_awesome_catalog.md) — 列表总表
-- [`sources/repos/awesome-affordance-learning.md`](../../sources/repos/awesome-affordance-learning.md)
-- 论文：<https://doi.org/10.1109/TCDS.2016.2594134>
+- [IEEE 出版记录与 DOI](https://doi.org/10.1109/TCDS.2016.2594134)
+- [曼彻斯特大学机构库：作者接受稿全文](https://pure.manchester.ac.uk/ws/portalfiles/portal/76585946/77602011.pdf)
+- [全文核对记录](../../sources/papers/jamone-affordances-survey.md) · [原清单归档](../../sources/papers/affordance_awesome_affordances-in-psychology-neuroscience-and-robotics-a-su.md)
 
 ## 推荐继续阅读
 
-- [Awesome-Affordance-Learning 仓库](https://github.com/hq-King/Awesome-Affordance-Learning)
-- [原文](https://doi.org/10.1109/TCDS.2016.2594134)
+由原文 §III-A 的身体尺度实验出发，再读 §V-B 的效果表征与 §V-E 的多步规划，最后和[现代可供性学习综述](../entities/paper-affordance-learning-embodied-ai-survey.md)对照。
