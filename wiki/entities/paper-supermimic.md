@@ -22,6 +22,7 @@ related:
   - ../methods/imitation-learning.md
   - ../overview/embodied-algorithm-stack-2026-vla-diffusion-rl-world-model.md
 sources:
+  - ../../sources/talks/wechat-shima-qiayuan-liao-supermimic-interview-2026-12-10.md
   - ../../sources/blogs/wechat_senlanke_supermimic_model_based_bptt_review_2026-10-29.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md
   - ../../sources/papers/supermimic_arxiv_2610_28480.md
@@ -231,6 +232,12 @@ sequenceDiagram
 - **代码变更：** 默认分支提交 `5fb9229` 在 11 月 21 日北京时间 16:54 修正相对偏航下的速度奖励：对参考线速度和角速度施加与参考姿态相同的偏航旋转，避免把同一个全局航向误差重复罚进局部速度项。见[公开源码归档](../../sources/repos/supermimic-hybridrobotics.md)。不是论文性能提升的证据。
 - **口径：** 129,514 段是训练运动库覆盖；作者与发布版 SONIC 在该库的归一化回报对照不等于同硬件同训练数据。另读 §4.1 的 LAFAN1 受控对照来区分算法收益。
 
+## 作者访谈：为什么先从动作跟踪做起（2026-12-10）
+
+- **任务决定世界模型需要学什么。** 廖洽源用 [BeyondMimic](../methods/beyondmimic.md) 的参考动作附近重置、偏离过大后终止与密集奖励，解释为什么跟踪比无参考、稀疏奖励任务更适合先验证这条路线。迁到新任务时，先检查仿真接触与目标状态分布，再判断学习式动力学是否有优势。
+- **把短时展开和长期恢复分开。** 仿真器提供转移监督，策略对冻结参数的世界模型做短时可微展开；访谈用受推后需要迈步的例子说明，critic 给末端状态提供长期价值，避免只优化眼前跟踪。约 32 步 / 0.64 秒是训练时的想象长度，不是真机在线规划或安全承诺。
+- **两种规模不能混看。** 单卡 3 小时超过已发布 SONIC checkpoint 的归一化回报；零失败来自双卡 9.8 小时，仍在同一个 129,514 段评估运动库上。访谈另谈长尾再采样、全身与手部接触数据短缺，以及 Real2Sim 扩展，后两项不是本论文的新实证。
+
 ## 关联页面
 
 - [SuperMimic Speedrun](./metacircle-supermimic-speedrun.md) — MetaCircle AI 基于独立复现和 BONES-SEED 固定任务的单 H100 竞速；计时、动作库和失败计数不沿用原论文口径。
@@ -247,6 +254,7 @@ sequenceDiagram
 - [模仿学习](../methods/imitation-learning.md) — 从参考动作学习跟踪策略的相关方法。
 
 ## 参考来源
+- [石麻笔记：廖洽源 SuperMimic 作者访谈](../../sources/talks/wechat-shima-qiayuan-liao-supermimic-interview-2026-12-10.md)
 - [HybridRobotics/supermimic 研究团队开源代码及源码核查](../../sources/repos/supermimic-hybridrobotics.md)
 - [CoRL 2026 官方 Program 直播/议程入口](../../sources/sites/corl-2026-program.md)
 - [CoRL 2026 最佳论文获奖报道与官方公告访问记录](../../sources/sites/corl-2026-supermimic-award.md)
