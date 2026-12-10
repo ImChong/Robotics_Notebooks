@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-10] ingest | 收录 MiniMax Code 技术报告与公开运行时
+
 ## [2026-12-10] ingest | 收录 EchoNav 原文与时序占用补全评测
 
 ## [2026-12-10] ingest | 复核 Embo-Harness 的公开源码与实验口径
