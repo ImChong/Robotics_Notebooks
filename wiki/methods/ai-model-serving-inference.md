@@ -97,3 +97,5 @@ flowchart LR
 ## 推荐继续阅读
 
 - [NVIDIA Triton Inference Server：Batchers](https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/batcher.html)
+
+本地生成式服务案例：[Atomic Chat](../entities/atomic-chat.md) 区分客户端、模型路由核心与推理进程；热解码吞吐不能替代首 token 延迟，模型体积也不能直接视为显存占用。
