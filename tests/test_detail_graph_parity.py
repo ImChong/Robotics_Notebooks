@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -355,6 +356,26 @@ def test_validate_detail_graph_parity_rejects_missing_extra_duplicate_and_bad_ed
     )
     with pytest.raises(ValueError, match="node_count"):
         ceq.validate_detail_graph_parity(exports_dir)
+
+
+def test_project_index_has_one_distinct_detail_per_repository() -> None:
+    index = REPO_ROOT / "references/repos/robotics-and-ai-project-links.md"
+    text = index.read_text(encoding="utf-8")
+    rows = re.findall(
+        r"^- \[[^\]]+\]\(https://github\.com/([^()\s]+)\)｜\[独立详情\]\(([^()\s]+)\)$",
+        text,
+        flags=re.MULTILINE,
+    )
+    assert len(rows) == 242
+    assert len(re.findall(r"^### \d+\. ", text, flags=re.MULTILINE)) == 22
+    slugs = {repo.lower() for repo, _ in rows}
+    assert len(slugs) == len(rows)
+    assert slugs.isdisjoint({"zichnw/my-stars", "imchong/robotics_notebooks"})
+    pages = [(index.parent / href).resolve() for _, href in rows]
+    assert len(set(pages)) == len(rows)
+    expected = set(em.collect_paths(REPO_ROOT))
+    assert all(p.is_file() and p.parent == REPO_ROOT / "wiki/entities" for p in pages)
+    assert set(pages) <= expected
 
 
 @pytest.mark.full_only

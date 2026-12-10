@@ -62,6 +62,7 @@ flowchart LR
 - 用 [六条研究路线对照](../wiki/comparisons/agentic-robotics-six-paths-2026.md) 梳理清楚「系统编排 / 机器人使用后训练 / 超大 VLA / 全身跟踪 / 触觉 / Real2Sim」六类工作的接口边界。
 
 ### 推荐读什么
+- [机器人使用智能体（RUA）](../wiki/concepts/robot-use-agent.md) — 从 JustRUA、X-Harness 与后训练论文区分决策主体、执行框架和动作模型。
 - [Envisioning Agentic Robotics：展望智能体机器人](../wiki/entities/paper-envisioning-agentic-robotics.md) — 确立 Embodied S2（FM + 具身 harness）、S2/S1/S0 分层、四层完成核验、9 维评测与 L1–L4 职责阶梯（核心立场与路线框架）。
 - [Towards Agentic Robots：模型、数据、环境与编排综述](../wiki/entities/paper-towards-agentic-robots-survey.md) — 按 Model / Data / Environment / Harness 四域十七个非互斥类别绘制全领域功能地图。
 - [Awesome Agentic Robots 330 条独立节点导航](../wiki/overview/awesome-agentic-robots-node-index.md) — 固定快照 330 项工作的规范入口索引，按四域十七类检索并跟踪开源与核读进度。
@@ -136,6 +137,7 @@ flowchart LR
 
 #### 推荐读什么
 - [Agentic Manipulation Policies：可编程的智能体机器人操作策略](../wiki/methods/agentic-manipulation-policies.md) — 综述代码生成型、固定原语型、异构路由与结构化演化四类操作代理接口及延时边界。
+- [Freehand](../wiki/entities/paper-freehand.md) — 数字任务上的少预设框架对照；用来思考权限、接口与模型能力，不是真机证据。
 - [RoboAgentLab](../wiki/entities/paper-roboagentlab.md) — 按执行（Acting）、建设（Building）和演进（Evolving）三角色组织智能体机器人平台与 Pi 扩展（`RoboAgentLab/RoboAgentLab` 已开源）。
 - [Apple AMP1：面向机器人操作的智能体策略](../wiki/entities/paper-apple-amp1.md) — 前沿模型在持久 Python 环境中编排感知/几何/轨迹 SDK；记录 RoboLab-120 高成功率背后的 211 s 平均推理耗时与 AMP1+ 练习记忆。
 - [CaP-X：机器人编码智能体统一评测与改进框架](../wiki/entities/paper-agentic-2603-22435.md) — 继承 Code as Policies 思路，提供 CaP-Gym、三轴 CaP-Bench、CaP-Agent0 及可验证环境奖励强化学习 CaP-RL。
