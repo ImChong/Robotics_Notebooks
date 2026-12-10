@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-10] ingest | 收录 MIT 人形机器人视觉闪避与姿态恢复，区分预计接触时间与处理延迟
+
 ## [2026-12-10] ingest | 收录廖洽源 SuperMimic 作者访谈，补充任务建模、恢复时域与交互数据边界
 
 ## [2026-12-10] ingest | 推进第11批500个实体节点源码运行时序图（含76个可运行开源仓真实时序图及424个不适用原因核实），补全一手来源归档与1-hop关联邻居页面健康度
