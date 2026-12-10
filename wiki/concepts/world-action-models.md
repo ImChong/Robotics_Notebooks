@@ -539,6 +539,8 @@ flowchart TB
 
 ## 关联页面
 
+- [Φ-WAM](../entities/paper-phi-wam.md)：潜在转移条件化未来特征，保留当前观测并用预测一致性监督残差门控。
+
 - [SpecWAM](../entities/paper-specwam.md)：动作块整段起草后，在一次教师调用中同时算纠偏与重绘；应分开计算法和推理引擎的延迟收益。
 
 - [HOG-WAM](../entities/paper-hog-wam.md) — 以未来帧方向梯度直方图作为训练期结构监督，部署时保留动作路径。

@@ -3,7 +3,7 @@ type: entity
 project_id: drivesta
 tags: [paper, autonomous-driving, end-to-end-driving, imitation-learning, trajectory-planning, navsim, jepa, diffusion, nju, pku]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 arxiv: "2611.27515"
 project: https://rtwotwo.github.io/DriveSTA/
 code: https://github.com/Rtwotwo/DriveSTA
@@ -147,6 +147,8 @@ sequenceDiagram
 | DriveSTA Refinement | 95.14 | — | — | 55.22 | 44.05 |
 | DriveSTA-Scale Proposal | 95.09 | 91.32 | 56.13 | 54.05 | 43.97 |
 | DriveSTA-Scale Refinement | **95.55** | — | — | **56.09** | **46.69** |
+
+**后续发布（2026-11-27/29，区别于 v1 上表）：** [作者仓库公告](https://github.com/Rtwotwo/DriveSTA/blob/a572c4edd3e93082e9109b1ed13a53388b42197d/README.md#news) 报告扩到约 30.8 万训练场景后的 S1/S2 在 NAVTEST（12,146 场景）为 **95.51/95.85 PDMS**；HUGSIM（345 场景）S1 为 **55.02 RC / 46.34 HD-Score**，S2 为 **57.71 / 48.45**。另有 AlpaSim、1,485 个 nuPlan 场景的 **95.20/100 scene score**；公告未将它定为同一 308k 设置，亦不能与 PDMS 横比。当前发行表和 Hub 仍列旧四套 checkpoint，未核实 308k 权重或该次逐场结果公开。
 
 **演示不等于全量结果：** [官方 HUGSIM 演示](https://rtwotwo.github.io/DriveSTA/#hugsim) 选取 51 个高分闭环片段，11 月 24 日更新为叠加逐帧记录的 8 点预测。它们是 345 个评测场景的子集；按公开逐场分数重算，整体 RC 56.09、HD-Score 46.69，并未重跑仿真。
 

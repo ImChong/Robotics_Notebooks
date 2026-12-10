@@ -59,6 +59,8 @@ flowchart LR
 
 ## 关联页面
 
+- [Zero-Tracker](../entities/paper-zero-tracker.md)：用雅可比双空间接口把同一策略用于不同本体；区分 27 种未见仿真机型和 v2 单台 G1 实机。
+
 - [MotionRelay](../entities/paper-motionrelay.md)：以执行时钟接续异步生成的动作参考，保留已提交前缀。
 
 - [Thor2：对齐运动—力先验的人形全身控制](../entities/paper-thor2.md)：在动作跟踪中区分无载精度、外载抗扰和持续接触补偿。

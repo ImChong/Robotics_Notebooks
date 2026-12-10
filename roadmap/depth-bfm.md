@@ -114,6 +114,8 @@ flowchart LR
 - 对比"单片段模仿"与"全库跟踪"策略在未见动作上的表现
 
 ### 推荐读什么
+
+- [Zero-Tracker：显式运动学支持跨本体跟踪](../wiki/entities/paper-zero-tracker.md) — 共享策略权重，按本体计算雅可比；v2 真机仅验证 G1，其他未见机型结果来自仿真。
 - 谱系锚点：[DeepMimic](../wiki/methods/deepmimic.md)、[ASE](../wiki/methods/ase.md)、[PHC](../wiki/entities/phc.md)、[MaskedMimic](../wiki/entities/paper-bfm-17-maskedmimic.md)、[HOVER](../wiki/entities/paper-bfm-14-hover.md)
 - [SONIC](../wiki/entities/nvidia-sonic.md)、[BeyondMimic](../wiki/methods/beyondmimic.md) 与 [Holosoma](../wiki/entities/holosoma.md)（Amazon FAR 开源人形全身 RL 训练、推理与 OmniRetarget 一体化框架，支持 IsaacSim/MJWarp/MuJoCo 与 G1/T1 部署）— 工程可用的跟踪基座
 - [Whole-Body Tracking Pipeline](../wiki/concepts/whole-body-tracking-pipeline.md)

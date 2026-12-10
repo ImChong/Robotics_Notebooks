@@ -3,7 +3,7 @@ type: entity
 project_id: spark-h3-2611-24256
 tags: [paper, attention, sparse-attention, diffusion, video-generation, minimax-h3, open-source, inference-acceleration]
 status: complete
-updated: 2026-11-23
+updated: 2026-12-10
 arxiv: "2611.24256"
 venue: "arXiv 2026"
 project: https://zechengtang.github.io/Spark-H3/
@@ -129,10 +129,12 @@ sequenceDiagram
 | 安装 | 先依照上游 MiniMax-H3 配置模型和 CUDA，再在 Spark-H3 目录 `python -m pip install -e '.[cuda]'` |
 | Diffusers | `from h3_sparse_attention import install_h3_spark_attn`；`with install_h3_spark_attn(pipe.transformer, num_denoise_steps=19, warmup_steps=4, warmup_mode="warmup_steps", dense_layers=0, topk_ratio=0.1)` |
 | 调度约定 | `MiniMaxH3Scheduler` 包含 σ=0 终点；`num_inference_steps=20` 表示 19 次真实去噪调用，须与论文 20-step benchmark 标注区分 |
-| Sparse 作用域 | 目标视频 token 稀疏，文本/音频上下文查询仍 dense；Ref2VA 有可配置 scope，必要时保留条件视频精确计算 |
+| Sparse 作用域 | 原论文推理路径对目标视频 token 做稀疏；ComfyUI 源码当前默认 joint-video，可将参考视频纳入稀疏域，文本/音频和静态参考图仍 exact |
 | 社区集成 | 代码提供 Ref2VA、ComfyUI 后端及社区 LoRA 联用；部分 GPU/ComfyUI 版本须匹配相应 release |
 | 开源程度 | **推理后端已开源**，Hugging Face 不是 H3 基础权重镜像；权重从 [MiniMaxAI/MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) 获取 |
 | 迁移边界 | 此项是视频 DiT 的推理加速，不具备机器人 action-conditioned 物理闭环或直接执行输出 |
+
+**ComfyUI 主分支更新（2026-12-06）：** [固定源码 ca1c187](https://github.com/zechengtang/Spark-H3/tree/ca1c187bd2954564a6da55ac19b841820b4b3db9) 将未显式设置时的默认值改为 `joint-video`。Ref2VA 把参考视频与目标视频一起纳入 Reblock、Top-K 与 Reweight；旧工作流保存的 `target-video` 继续生效。没有参考视频时，二者使用相同布局。这个默认值属于当前源码，不能自动套用到早先的 v0.2.0 发布包。对固定快照运行 48 项 Node 工作流读写测试均通过，未启动 ComfyUI 服务或运行 GPU。
 
 完整用法和 kernel 支持矩阵见 [官方代码归档](../../sources/repos/zechengtang-spark-h3.md)。
 

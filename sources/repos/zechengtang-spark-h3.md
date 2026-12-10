@@ -53,6 +53,11 @@ with install_h3_spark_attn(
 - 默认较短序列可回退 dense；保留 warmup 与上下文密集区域。
 - 尚未实机执行或验证端到端时延，使用论文 Table 1 时引用论文固定测试口径。
 
+## 2026-12-10 源码更新复核
+
+- 以 [ca1c187](https://github.com/zechengtang/Spark-H3/tree/ca1c187bd2954564a6da55ac19b841820b4b3db9) 的 `comfyui_nodes.py`、`web/spark_mode_widgets.js`、`docs/sparse_scope.en.md` 交叉核查：节点 scope 默认 `joint-video`，恢复旧工作流时不覆盖用户已保存的规范值；没有参考视频时复用原目标视频布局。论文的 Diffusers 调用链仍单独记录。
+- 对固定版 `node --test tests/comfyui_sparse_scope.cjs` 跑得 48 通过、0 失败，覆盖 SM86/89/120 节点的载入与保存行为；这是模拟前端节点测试，不是三类 GPU 实测。
+
 ## 对 wiki 的映射
 
 - [Spark-H3 论文与工程实体](../../wiki/entities/paper-spark-h3.md)

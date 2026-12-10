@@ -72,6 +72,10 @@ GPUS_PER_NODE=1 bash scripts/evaluation/run_drivesta_pdm_score_evaluation.sh bas
 
 **依赖边界：** 官方 PDMS 还需要匹配的 NAVSIM 地图、metric cache 和日志；全量 NAVTEST 需 12,146 场景齐全。官方 VALIDATION.md 记录 2026-11-18 的发布验证，但**未重新跑整套训练或全基准**。
 
+## 2026-12-10 发行核对
+
+- 固定到 [a572c4e README](https://github.com/Rtwotwo/DriveSTA/blob/a572c4edd3e93082e9109b1ed13a53388b42197d/README.md#news) 核对 11 月 27 日 AlpaSim 和 29 日 308k 新实验公告。同页的 released profiles 仍为旧 103,263 / 232,672 配方；[固定 Hub 文件清单](https://huggingface.co/Rtwotwo/DriveSTA/tree/792e1a4c6f4be3beb1cdf40bd34342207b16782a/weights/Checkpoints) 未见新增 308k checkpoint。不可用旧 Scale 权重预期复现新公告分数。
+
 ## 对 wiki 的映射
 
 - [DriveSTA](../../wiki/entities/paper-drivesta.md)

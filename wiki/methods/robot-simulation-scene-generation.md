@@ -58,6 +58,8 @@ flowchart LR
 
 ## 关联页面
 
+- [Scene-Designer](../entities/paper-scene-designer.md)：用同父候选比较与父子改进评价室内布局；设计得分与可交互仿真验收分开。
+
 - [RealMobility-117K](../entities/paper-realmobility-117k.md)：从多状态运动恢复关节，结构验收和物性估计分开。
 - [USDCraft v2](../entities/paper-usdcraft-v2.md)：把对象部件的物理类型和连接编成可编辑程序，用 PhysX 动作测试区分仿真稳定与实际可交互。
 
