@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-10] ingest | 收录微软 Freehand、模型规模反转与源码运行时序
+
 ## [2026-12-10] ingest | 收录 SLAM-All-In-One 中文资料汇编与配准示例边界
 
 ## [2026-12-10] ingest | 收录机器人使用智能体 RUA 概念与一手论文对照
