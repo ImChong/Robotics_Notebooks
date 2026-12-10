@@ -196,7 +196,7 @@ sequenceDiagram
 | 多物理 | 布料走 Style3D / VBD（`cloth_*`）；颗粒 / 雪 / 水走 ImplicitMPM（`mpm_*`） |
 | 约束机构 | Kamino 示例：`kamino_basic_fourbar`、`kamino_robot_anymal_d`；闭链理论与 BETA 状态见 [Kamino](./paper-kamino.md) |
 | Isaac Lab | 官方 CTA 指向 `IsaacLab` 的 `feature/newton`；Lab 环境 preset 含 `newton_mjwarp` / `newton_kamino` |
-| ROBOTIS K1 全身 | [Humanoid Skills 技术地图](../overview/robotis-humanoid-skills-nvidia-stack-technology-map.md) | 同一 BeyondMimic 任务换 **Newton** 后端后真机平衡/接触优于默认 PhysX（厂商案例，非独立 benchmark） |
+| ROBOTIS K1 全身 | [Humanoid Skills 技术地图](../overview/robotis-humanoid-skills-nvidia-stack-technology-map.md)：同一 BeyondMimic 任务换 **Newton** 后端后真机平衡/接触优于默认 PhysX（厂商案例，非独立 benchmark） |
 | 硬件 | NVIDIA Maxwell+、驱动 545+（CUDA 12）；无需本机 CUDA Toolkit；macOS 仅 CPU |
 
 ## 与相近工具的分工

@@ -24,7 +24,7 @@
 |------|------|
 | 几何读法 | \(Av\) 与 \(v\) 共线（过原点同一直线）；\(\lambda\) 为伸缩因子 |
 | \(\lambda\)-eigenspace | \(\mathrm{Nul}(A-\lambda I)\) 的子空间；特征向量 = 该零空间非零元 |
-| \(\lambda\) 是特征值 \(\Leftrightarrow\) \(A-\lambda I\) 不可逆 |
+| 特征值判据 | \(\lambda\) 是特征值 \(\Leftrightarrow\) \(A-\lambda I\) 不可逆 |
 | 不同特征值的特征向量 | 线性无关 |
 | 特征值个数 | \(n\times n\) 矩阵至多有 \(n\) 个特征值 |
 

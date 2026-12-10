@@ -2428,7 +2428,7 @@
    * CommonMark (brackets via \u005b/\u005d for ESLint).
    */
   function unescapeMarkdownEscapes(text) {
-    return String(text || '').replace(/\\([\\`*_{}()#+\-.!|\u005b\u005d])/g, function (_m, ch) {
+    return String(text || '').replace(/\\([\\`*_{}()#+$\-.!|\u005b\u005d])/g, function (_m, ch) {
       return '&#' + ch.charCodeAt(0) + ';';
     });
   }
@@ -2476,7 +2476,7 @@
         mathTokens.push({ token: token, html: '\\(' + expr + '\\)' });
         return token;
       })
-      .replace(/\$\s*([^$]+?)\s*\$/g, function (match, expr) {
+      .replace(/(?<!\\)\$((?:\\.|[^\\$])+?)\$/g, function (match, expr) {
         const trimmed = String(expr || '').trim();
         if (!trimmed) return match;
         if (isCurrencyDollarPair(trimmed)) return match;
@@ -2630,83 +2630,60 @@
     return rendered;
   }
 
-  /** Split a markdown table row on column pipes, respecting $...$, \\(...\\), and \\| escapes. */
+  /** Split top-level pipes; only complete code or math spans can protect a pipe. */
   function splitMarkdownTableCells(row) {
+    const source = String(row || '').trim();
     const cells = [];
-    let current = '';
-    let inInlineMath = false;
-    let inDisplayMath = false;
-    let inParenMath = false;
-    let inCode = false;
-    const source = String(row || '');
-    let i = 0;
+    let start = source.startsWith('|') ? 1 : 0;
+    let i = start;
+
+    const codeSpan = /(`+)(?!`).*?(?<!`)\1(?!`)/y;
+    const doubleDollar = /\$\$(?:\\.|[^\\$]|\$(?!\$))+?\$\$/y;
+    const singleDollar = /\$((?:\\.|[^\\$])+?)\$/y;
+    const parenMath = /\\\(.*?\\\)/y;
+    const bracketMath = /\\\[.*?\\\]/y;
 
     while (i < source.length) {
       const ch = source[i];
       const next = source[i + 1];
-
-      if (!inCode && !inInlineMath && !inDisplayMath && !inParenMath && ch === '\\' && next === '|') {
-        current += '\\|';
-        i += 2;
-        continue;
+      let span = null;
+      if (ch === '`' && source[i - 1] !== '`') {
+        span = codeSpan;
+      } else if (ch === '$') {
+        span = next === '$' ? doubleDollar : source[i - 1] === '$' ? null : singleDollar;
+      } else if (ch === '\\') {
+        if (next === '(' || next === '[') {
+          span = next === '(' ? parenMath : bracketMath;
+        } else if ('\\|`$'.includes(next || '\0')) {
+          i += 2;
+          continue;
+        }
       }
 
-      if (!inInlineMath && !inDisplayMath && !inParenMath && ch === '`') {
-        inCode = !inCode;
-        current += ch;
-        i++;
-        continue;
+      if (span) {
+        span.lastIndex = i;
+        const match = span.exec(source);
+        if (match) {
+          // The next dollar may be a price in another cell, not a closing math
+          // delimiter. Numeric amounts including ranges/units are ordinary text.
+          const expr = match[1];
+          const priceAcrossPipe = span === singleDollar && expr.includes('|')
+            && /^\s*\d[\d,.]*(?:[kKmMbB])?(?=\s|[–—/|\u3400-\u9fff-])/.test(expr);
+          if (span !== singleDollar || (!priceAcrossPipe && (!expr.includes('|') || !isCurrencyDollarPair(expr)))) {
+            i = span.lastIndex;
+            continue;
+          }
+        }
       }
 
-      if (!inCode && !inInlineMath && !inParenMath && ch === '$' && next === '$') {
-        inDisplayMath = !inDisplayMath;
-        current += '$$';
-        i += 2;
-        continue;
+      if (ch === '|') {
+        cells.push(source.slice(start, i).trim());
+        start = i + 1;
       }
-
-      if (!inCode && !inDisplayMath && ch === '$' && !inParenMath) {
-        inInlineMath = !inInlineMath;
-        current += ch;
-        i++;
-        continue;
-      }
-
-      if (!inCode && !inInlineMath && !inDisplayMath && ch === '\\' && next === '(') {
-        inParenMath = true;
-        current += '\\(';
-        i += 2;
-        continue;
-      }
-
-      if (inParenMath && ch === '\\' && next === ')') {
-        inParenMath = false;
-        current += '\\)';
-        i += 2;
-        continue;
-      }
-
-      if (!inCode && !inInlineMath && !inDisplayMath && !inParenMath && ch === '|') {
-        cells.push(current);
-        current = '';
-        i++;
-        continue;
-      }
-
-      current += ch;
       i++;
     }
-    cells.push(current);
-
-    // ⚡ Bolt Optimization: Replace .map with standard for loop
-    // Expected impact: Eliminates function closure allocation and invocation overhead in hot text parsing loops.
-    const trimmed = [];
-    for (let j = 0; j < cells.length; j++) {
-      trimmed.push(cells[j].trim());
-    }
-    if (trimmed.length > 0 && trimmed[0] === '') trimmed.shift();
-    if (trimmed.length > 0 && trimmed[trimmed.length - 1] === '') trimmed.pop();
-    return trimmed;
+    if (start < source.length) cells.push(source.slice(start).trim());
+    return cells;
   }
 
   function normalizeCodeLang(lang) {

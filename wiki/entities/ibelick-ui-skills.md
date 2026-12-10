@@ -89,10 +89,10 @@ README 给出的调用形式包括：
 
 | 命令 | 用途 |
 |------|------|
-| ``npx ui-skills start` | 输出目录入口技能，用于引导路由 |
-| ``npx ui-skills categories` | 列出可用主题 |
-| ``npx ui-skills list --category motion` | 按主题筛选目录 |
-| ``npx ui-skills get baseline-ui` | 输出指定技能的完整 Markdown |
+| `npx ui-skills start` | 输出目录入口技能，用于引导路由 |
+| `npx ui-skills categories` | 列出可用主题 |
+| `npx ui-skills list --category motion` | 按主题筛选目录 |
+| `npx ui-skills get baseline-ui` | 输出指定技能的完整 Markdown |
 
 CLI 先获取站点 registry，再根据路径或 slug 定位技能，通过站点的技能内容 URL 取回正文。CLI 也支持 `UI_SKILLS_SITE_URL` 环境变量覆盖站点地址，方便测试或接入兼容环境。
 
