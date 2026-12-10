@@ -153,6 +153,8 @@ flowchart TD
 
 ## 关联页面
 
+- [MiniMax Code](../entities/paper-minimax-code.md)：用冻结验收器和统一模型比较多个执行框架，区分质量、原始 token 和计价。
+
 - [BennuFork](../entities/paper-bennufork.md)：用预注册的成对仿真验收决定是否合回开发分支；公开种子自测不等于官方隐藏评测。
 
 - [Poke & Wiggle 真机复现](../entities/paw-agent-native-cern.md)：方法与基线配对复测，先审查会改变原主张的实现偏差。
