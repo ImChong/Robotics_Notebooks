@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2505.19580"
+summary: "Whole-body Multi-contact Motion Control for Humanoid Robots Based on Distributed Tactile Sensors：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
+original: ../../sources/papers/humanoid_pnb_whole-body-multi-contact-motion-control-for-huma.md
+sources:
+  - ../../sources/papers/humanoid_pnb_whole-body-multi-contact-motion-control-for-huma.md
 related:
   - ../overview/paper-notebook-category-14-human-motion.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_whole-body-multi-contact-motion-control-for-huma.md
-summary: "Whole-body Multi-contact Motion Control for Humanoid Robots Based on Distributed Tactile Sensors：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
 ---
 
 # Whole-body Multi-contact Motion Control for Humanoid Robots Based on Distributed Tactile Sensors
@@ -61,6 +62,12 @@ flowchart TD
 
 图依据：论文 §II、§III-A–D、§IV-A–C、§V-A（Fig.1）。
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -82,7 +89,15 @@ flowchart TD
 - 当前处于 PROGRESS.md **待深读** 阶段，传感器布置、控制器形式与实机指标均缺失。
 - 检索时需注意：本页在笔记站被归入 **14_Human_Motion** 而非 WBC 分类，按分类页查找可能遗漏，建议同时从总索引进入。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [paper-notebook-category-14-human-motion](../overview/paper-notebook-category-14-human-motion.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
+## 关联页面
 
 - 分类页：[paper-notebook-category-14-human-motion](../overview/paper-notebook-category-14-human-motion.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

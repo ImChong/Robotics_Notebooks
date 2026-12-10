@@ -1,21 +1,20 @@
 ---
 type: entity
+project_id: robomo
 tags: [paper, world-model, whole-body-control, humanoid]
 status: complete
-updated: 2026-12-09
-project_id: robomo
+updated: 2026-12-10
 arxiv: "2612.06159"
-project: https://robo-mo.github.io/
+project: "https://robo-mo.github.io/"
+summary: "RoboMo 以掩码潜空间扩散合成人形全身参考，用跟踪策略与可微状态世界模型回传闭环跟踪误差，并在 Unitree G1 展示文本与音乐驱动动作。"
+original: ../../sources/papers/robomo-arxiv-2612-06159.md
+sources:
+  - ../../sources/papers/robomo-arxiv-2612-06159.md
+  - ../../sources/sites/robomo.md
 related:
   - ../methods/generative-world-models.md
   - ../tasks/humanoid-locomotion.md
   - ../methods/whole-body-motion-tracking.md
-sources:
-  - ../../sources/papers/robomo-arxiv-2612-06159.md
-  - ../../sources/sites/robomo.md
-original:
-  - ../../sources/papers/robomo-arxiv-2612-06159.md
-summary: "RoboMo 以掩码潜空间扩散合成人形全身参考，用跟踪策略与可微状态世界模型回传闭环跟踪误差，并在 Unitree G1 展示文本与音乐驱动动作。"
 ---
 
 # RoboMo：用跟踪器引导的可微世界模型连接人形运动生成与全身动力学 | RoboMo: Bridging Humanoid Motion Generation and Whole-Body Dynamics via a Motion-Tracker-Guided Differentiable World Model
@@ -52,6 +51,14 @@ flowchart LR
     C --> F["部署时交给全身动作跟踪器"]
 ```
 
+## 工程实践
+
+迁移时将生成器、跟踪器、世界模型及两套评测分别锁版本。先在仿真按参考轨迹和过渡段汇报提前终止率、跟踪误差，再看真机定性样例。已核对论文和项目页的原始 HTML；该页面提供 PDF、方法图和演示，但未见可运行训练/推理代码或检查点。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 评测与对比
 
 | 比较（作者报告） | 无物理引导 → RoboMo |
@@ -62,18 +69,14 @@ flowchart LR
 
 99.16% 是 Isaac Gym 文本参考的跟踪成功率，较无物理引导高 4.02 个百分点；同一消融中根位置误差由 312.62 降至 213.44 mm。论文未给可单独重算该比例的完整分母与判据。作者新增的[状态预测图](https://robo-mo.github.io/#world-model-accuracy)报告文本／音乐多步状态预测 MSE 分别低于 0.019／0.023，参照是仿真状态，不是实机跟踪误差。新增[长序列展示](https://robo-mo.github.io/#long-horizon)仍不提供真机成功率。
 
-## 工程实践
+## 结论
 
-迁移时将生成器、跟踪器、世界模型及两套评测分别锁版本。先在仿真按参考轨迹和过渡段汇报提前终止率、跟踪误差，再看真机定性样例。已核对论文和项目页的原始 HTML；该页面提供 PDF、方法图和演示，但未见可运行训练/推理代码或检查点。
+先合成想要的动作，再用该机器人可执行的闭环状态约束生成器，可减小运动学参考到全身执行之间的落差。
 
 ## 局限与风险
 
 - 仿真成功率不能视作真机可靠性；真实支撑、滑动和扰动的鲁棒性还依赖具体跟踪器与本体。
 - 世界模型多步滚动有模型偏差；不能把代理跟踪误差当作真实碰撞或稳定性保证。
-
-## 结论
-
-先合成想要的动作，再用该机器人可执行的闭环状态约束生成器，可减小运动学参考到全身执行之间的落差。
 
 ## 关联页面
 

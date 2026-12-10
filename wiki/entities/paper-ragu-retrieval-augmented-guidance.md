@@ -1,18 +1,13 @@
 ---
 type: entity
 project_id: ragu-retrieval-augmented-guidance
-tags:
-  - paper
-  - vla
-  - retrieval
-  - flow-matching
-  - inference-time-steering
-  - cross-embodiment
-  - upenn
+tags: [paper, vla, retrieval, flow-matching, inference-time-steering, cross-embodiment, upenn]
 status: complete
-updated: 2026-11-11
+updated: 2026-12-10
 arxiv: "2611.10894"
-original:
+summary: "RAGu（arXiv:2611.10894，UPenn）：冻结 VLA 权重，从 DROID 等域不匹配演示库经语义对应 warp、DTW 粗筛与梯度范数细选得到参考轨迹，在 flow-matching 去噪中做能量引导；真机平均 20% 到 80%，RoboLab、人形与 sim-to-real 均有增益，依赖任务类别匹配的示范库与对应质量。"
+original: ../../sources/papers/ragu-retrieval-augmented-guidance_arxiv_2611_10894.md
+sources:
   - ../../sources/papers/ragu-retrieval-augmented-guidance_arxiv_2611_10894.md
 related:
   - ../methods/vla.md
@@ -25,9 +20,6 @@ related:
   - ../entities/paper-pi05-open-world-vla.md
   - ../entities/paper-gr00t-n1-5.md
   - ../entities/paper-gr00t-n1-7.md
-sources:
-  - ../../sources/papers/ragu-retrieval-augmented-guidance_arxiv_2611_10894.md
-summary: "RAGu（arXiv:2611.10894，UPenn）：冻结 VLA 权重，从 DROID 等域不匹配演示库经语义对应 warp、DTW 粗筛与梯度范数细选得到参考轨迹，在 flow-matching 去噪中做能量引导；真机平均 20% 到 80%，RoboLab、人形与 sim-to-real 均有增益，依赖任务类别匹配的示范库与对应质量。"
 ---
 
 # RAGu：用检索到的轨迹零样本引导 VLA（arXiv:2611.10894）
@@ -76,6 +68,18 @@ flowchart LR
 2. **推理时：** 在第一个去噪步用 VLA 预测的动作块经 FK 得 X_t，选使 ||∇_{A0} C_i(X_t)||2 最小的 i*（式 3-4），此后固定；L_warp = C_{i*}(X_t)，v_guided = v − γ∇L（式 2、5）。作者解释：梯度范数估计「需要把 VLA 拉离原意图多少」，越小越贴合其先验。
 3. **超参（表 IX）：** top-N 为 8（真机）/ 16（RoboLab）/ 3（GR-1），λ=1.0，γ 0.2-2.0 等。
 
+## 工程实践
+
+- **基础策略：** 真机 π0.5-DROID，仿真 GR00T-N1.7 / π0.5，人形用 GR00T-N1.5 的预训练与后训练检查点（V-A 节）；真机为 DROID 硬件（Franka + Robotiq 2F-85 + ZED 相机，图 7）。
+- **需要的前置：** 多相机标定后的三角化投影得到目标路点（附录失败模式提到 triangulation / 跨视角一致性）；人形实现里需要两个固定的 60 度 warp 相机、右手掌点的可微 FK（附录）。
+- **开销：** 作者称每 episode 墙钟时间与无引导基线差在 6 s 内（表 VI 与正文）。
+- **评测规模小：** 真机每任务仅 10 次 rollout，仿真 25 次；表 VII 附 95% Wilson 区间，9 任务均值 100 条为 36.4%（[30.4, 42.9]）。
+- **复现：** 无代码仓库；HF 数据集仅供查看真机 rollout 视频与 action_history，我只读了文件清单（400 文件，ours / pi05 / ricl / vlm 四个方法 × 5 个任务）。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验结果（V 节、附录）
 
 | 设置 | 基础策略 / 规模 | 结果 | 出处 |
@@ -88,14 +92,6 @@ flowchart LR
 | 次级检索消融 | min grad 对 min dist | 路径长度相近（5.67 / 5.79 m），min dist 更慢、更不平滑（EE SPARC −11.74 对 −10.30） | 表 III |
 
 附录的失败模式分析显示 RoboLab 900 次 warp 尝试只有 65.1% 成功（图 8），这是 warp 成功率，不是任务成功率。
-
-## 工程实践
-
-- **基础策略：** 真机 π0.5-DROID，仿真 GR00T-N1.7 / π0.5，人形用 GR00T-N1.5 的预训练与后训练检查点（V-A 节）；真机为 DROID 硬件（Franka + Robotiq 2F-85 + ZED 相机，图 7）。
-- **需要的前置：** 多相机标定后的三角化投影得到目标路点（附录失败模式提到 triangulation / 跨视角一致性）；人形实现里需要两个固定的 60 度 warp 相机、右手掌点的可微 FK（附录）。
-- **开销：** 作者称每 episode 墙钟时间与无引导基线差在 6 s 内（表 VI 与正文）。
-- **评测规模小：** 真机每任务仅 10 次 rollout，仿真 25 次；表 VII 附 95% Wilson 区间，9 任务均值 100 条为 36.4%（[30.4, 42.9]）。
-- **复现：** 无代码仓库；HF 数据集仅供查看真机 rollout 视频与 action_history，我只读了文件清单（400 文件，ours / pi05 / ricl / vlm 四个方法 × 5 个任务）。
 
 ## 与文章说法的核对
 
@@ -111,12 +107,6 @@ flowchart LR
 | 文章未提的限定 | 摘要「20% 到 80%」是 5 个真机任务、每任务 10 次、对 π0.5-DROID 的平均；基线 RICL 为已训练的检查点，在此设置下 0%。不能理解为任何 VLA 或任何场景都能提升：个别条件下反而下降（表 II 的 1 条轨迹 PlateToPlate −12；表 VII 个别任务）。 |
 
 文章的说法与论文没有发现冲突；它没有给出数字和任务规模。
-
-## 局限
-
-- **论文自述（VI 节）：** 假设源库含类别近似匹配的演示；对相机位置与遮挡不具不变性；引导只能在 VLA 先验内重塑运动。
-- **我看到的未验证之处：** 真机每任务仅 10 次；RoboLab 上自测 π0.5 为 14.0%，与 RoboLab 原文 28.0% 不一致（表 VIII，作者归因于原文样本少，我未独立核实）；表 I 的 3 任务均值（5.33% 到 25.33%）与 9 任务均值（23.6% 到 36.4%）口径不同，对比时需分清；跨形态人形只在仿真（RoboCasa）；次级检索为何有效的解释为作者「plausible explanation」，属推测；无公开代码，我没有运行验证；项目页署名为 Anonymous Authors。
-- **性质：** 方法型论文，非数据集或硬件论文；HF 链接是评测 rollout 记录。
 
 ## 与其他工作对比
 
@@ -134,6 +124,12 @@ flowchart LR
 2. 笛卡尔轨迹作中间表示，使仿真来源与异形态演示也能作引导，人形与 sim-to-real 均有增益（表 II、图 6）。
 3. 每 episode 额外墙钟时间在 6 s 以内，部署成本低（表 VI）。
 4. 局限：需类别匹配的示范库，warp 成功率仅 65.1%，对相机位置与遮挡不鲁棒，真机每任务仅 10 次，无公开代码（VI 节、附录）。
+
+## 局限
+
+- **论文自述（VI 节）：** 假设源库含类别近似匹配的演示；对相机位置与遮挡不具不变性；引导只能在 VLA 先验内重塑运动。
+- **我看到的未验证之处：** 真机每任务仅 10 次；RoboLab 上自测 π0.5 为 14.0%，与 RoboLab 原文 28.0% 不一致（表 VIII，作者归因于原文样本少，我未独立核实）；表 I 的 3 任务均值（5.33% 到 25.33%）与 9 任务均值（23.6% 到 36.4%）口径不同，对比时需分清；跨形态人形只在仿真（RoboCasa）；次级检索为何有效的解释为作者「plausible explanation」，属推测；无公开代码，我没有运行验证；项目页署名为 Anonymous Authors。
+- **性质：** 方法型论文，非数据集或硬件论文；HF 链接是评测 rollout 记录。
 
 ## 关联页面
 

@@ -1,18 +1,15 @@
 ---
 type: entity
-tags:
-  - paper
-  - manipulation
-  - tactile-sensing
-  - reinforcement-learning
-  - residual-policy
-  - contact-rich
-  - visuo-tactile-fusion
-  - imitation-learning
-  - georgia-tech
+tags: [paper, manipulation, tactile-sensing, reinforcement-learning, residual-policy, contact-rich, visuo-tactile-fusion, imitation-learning, georgia-tech]
 status: complete
 updated: 2026-12-10
 arxiv: "2607.03723"
+summary: "OmniTacTune（arXiv:2607.03723，UMD / Georgia Tech）：策略无关两阶段真机 RL，冻结视觉基策略（Flow/ACT/DP/π₀.₅），用触觉残差在线修正接触丰富操作；无需离线触觉演示，四任务 40–80 min 内 5–40%→85–100% 成功率。"
+original: ../../sources/papers/omnitactune_arxiv_2607_03723.md
+sources:
+  - ../../sources/papers/omnitactune_arxiv_2607_03723.md
+  - ../../sources/sites/omnitactune-project.md
+  - ../../sources/papers/tacrefinenet_arxiv_2509_25746.md
 related:
   - ../concepts/visuo-tactile-fusion.md
   - ../concepts/contact-rich-manipulation.md
@@ -25,13 +22,6 @@ related:
   - ../methods/vla.md
   - ../entities/paper-trex-tactile-reactive-dexterous-manipulation.md
   - ../entities/paper-tacrefinenet-tactile-grasp-refinement.md
-sources:
-  - ../../sources/papers/omnitactune_arxiv_2607_03723.md
-  - ../../sources/sites/omnitactune-project.md
-  - ../../sources/papers/tacrefinenet_arxiv_2509_25746.md
-original:
-  - ../../sources/papers/omnitactune_arxiv_2607_03723.md
-summary: "OmniTacTune（arXiv:2607.03723，UMD / Georgia Tech）：策略无关两阶段真机 RL，冻结视觉基策略（Flow/ACT/DP/π₀.₅），用触觉残差在线修正接触丰富操作；无需离线触觉演示，四任务 40–80 min 内 5–40%→85–100% 成功率。"
 ---
 
 # OmniTacTune：视觉策略的触觉残差真机适应
@@ -54,16 +44,6 @@ summary: "OmniTacTune（arXiv:2607.03723，UMD / Georgia Tech）：策略无关�
 | SAC | Soft Actor-Critic | 残差 RL 常用的 off-policy actor–critic 骨架 |
 | IL | Imitation Learning | 视觉基策略主要来自模仿学习或 SFT |
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 机构 | 马里兰大学帕克分校（University of Maryland, College Park）、佐治亚理工学院（Georgia Institute of Technology） |
-| 平台 | xArm7 + 夹爪 + GelSight Mini + RealSense D435 第三视角 |
-| 数据采集 | Meta Quest 人演示（第三视角 RGB + 手姿重定向）；OpenTeach VR 遥操 |
-| 基策略 | Human/Teleop **Flow Policy**、ACT、DP、fine-tuned **π₀.₅** |
-| 训练预算 | 12 min warm-start + 28–68 min 在线 RL（任务依难度 40–80 min 总计） |
-
 ## 为什么重要
 
 - **解决视觉–触觉规模鸿沟：** 触觉数据比视觉小几个数量级；OmniTacTune **不追求把触觉数据扩到视觉规模**，而是让 **已有视觉策略当运动先验**，只在线补接触策略。
@@ -72,17 +52,6 @@ summary: "OmniTacTune（arXiv:2607.03723，UMD / Georgia Tech）：策略无关�
 - **样本效率实证：** 四接触丰富真机任务平均 **93.75%**，显著高于 PLD* / ViTAL；且 **比再给 IL 基线 50 min 遥操数据** 仍高 **20–30 pt**，说明 **接触修正更适合试错而非堆演示**。
 - **与 [T-Rex](./paper-trex-tactile-reactive-dexterous-manipulation.md) 互补：** T-Rex 走 **大规模触觉 mid-training + 端到端 VLA**；OmniTacTune 走 **轻量残差 + 短真机 RL**——对应「有触觉数据预算」vs「只有视觉策略、想快速补触觉」两种部署路径。
 - **与 [TacRefineNet](./paper-tacrefinenet-tactile-grasp-refinement.md) 互补：** TacRefineNet 用 **仿真 BC + 零样本** 做抓取末段局部精修头；OmniTacTune 用 **真机残差 RL** 修接触丰富技能——分别适合「固定几何精修」与「策略无关在线补触觉」。
-
-## 核心贡献
-
-| 模块 | 要点 |
-|------|------|
-| **残差 formulation** | 最终动作 $\mathbf{a}_t=\mathbf{a}_t^b+s_t\mathbf{a}_t^r$；基策略 $\pi_b$ **全程冻结** |
-| **Stage I warm-start** | 自主 rollout → replay buffer；联合 bootstrap **flow-tactile critic** + 微调 **触觉编码器**（接触帧监督） |
-| **ControlTac 增广** | 轨迹级合成 $\Delta F$ 触觉图像，扩少量真实接触对 |
-| **Stage II 残差 RL** | 接触门控 $g_t$ 的 flow-tactile residual actor；有界动作尺度（如 0–0.15）+ scheduler |
-| **物体流接口** | DINOv2+SAM+CoTracker3 关键点流 → 共享子目标与 **flow 匹配稠密奖励** |
-| **多感官奖励** | 到达 + 抓取/接触 + flow 跟踪 + 触觉稳定 − 安全惩罚 + 终端成功 |
 
 ## 核心原理与方法
 
@@ -167,6 +136,31 @@ flowchart TB
 
 在 Peg-in-Hole 上，即使给 ACT+触觉拼接、RDP、π₀.₅+触觉 **额外 50 min 遥操**（演示 50→90），成功率仍 **落后 OmniTacTune 20–30 pt**——**在线残差试错** 优于 **继续堆 visuo-tactile 模仿数据**。
 
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 机构 | 马里兰大学帕克分校（University of Maryland, College Park）、佐治亚理工学院（Georgia Institute of Technology） |
+| 平台 | xArm7 + 夹爪 + GelSight Mini + RealSense D435 第三视角 |
+| 数据采集 | Meta Quest 人演示（第三视角 RGB + 手姿重定向）；OpenTeach VR 遥操 |
+| 基策略 | Human/Teleop **Flow Policy**、ACT、DP、fine-tuned **π₀.₅** |
+| 训练预算 | 12 min warm-start + 28–68 min 在线 RL（任务依难度 40–80 min 总计） |
+
+## 核心贡献
+
+| 模块 | 要点 |
+|------|------|
+| **残差 formulation** | 最终动作 $\mathbf{a}_t=\mathbf{a}_t^b+s_t\mathbf{a}_t^r$；基策略 $\pi_b$ **全程冻结** |
+| **Stage I warm-start** | 自主 rollout → replay buffer；联合 bootstrap **flow-tactile critic** + 微调 **触觉编码器**（接触帧监督） |
+| **ControlTac 增广** | 轨迹级合成 $\Delta F$ 触觉图像，扩少量真实接触对 |
+| **Stage II 残差 RL** | 接触门控 $g_t$ 的 flow-tactile residual actor；有界动作尺度（如 0–0.15）+ scheduler |
+| **物体流接口** | DINOv2+SAM+CoTracker3 关键点流 → 共享子目标与 **flow 匹配稠密奖励** |
+| **多感官奖励** | 到达 + 抓取/接触 + flow 跟踪 + 触觉稳定 − 安全惩罚 + 终端成功 |
+
 ## 结论
 
 **接触丰富操作不必重训端到端视触策略：冻结视觉先验，用短时真机触觉残差 RL 专修接触段。**
@@ -178,7 +172,11 @@ flowchart TB
 5. **试错优于堆演示** — 再给 IL 基线 50 min 视触遥操仍落后 **20–30 pt**。
 6. **选型边界** — 适合「已有视觉策略、快速补触觉」；与 T-Rex 大规模触觉 mid-training、TacRefineNet 仿真精修头预算区间不同。
 
-## 常见误区
+## 与其他工作对比
+
+- 正文已给出与相邻路线 / baseline 的 **定性对照**；定量表格与 ablation 见原文（[参考来源](#参考来源)）。
+
+## 常见误区与局限
 
 - **误区 1：「有 GelSight 就把触觉拼进 VLA token 再 SFT。」** 本文 π₀.₅+触觉 与 OmniTacTune(π₀.₅) 对比表明：**短预算下残差 RL > 多演示 SFT**；与 T-Rex 的「触觉必须架构上对」形成不同预算区间的证据。
 - **误区 2：「残差只能修 locomotion/WBC。」** OmniTacTune 把 **残差 + 真机 RL** 推到 **桌面接触丰富 manipulation**，且 **插件式** 接 IL/VLA。
@@ -200,17 +198,14 @@ flowchart TB
 - [TacRefineNet](./paper-tacrefinenet-tactile-grasp-refinement.md) — 仿真 BC 局部触觉抓取精修对照
 - [Diffusion Policy](../methods/diffusion-policy.md) — 支持的基策略之一
 
+## 参考来源
+
+- [OmniTacTune 论文归档](../../sources/papers/omnitactune_arxiv_2607_03723.md)
+- [OmniTacTune 项目页归档](../../sources/sites/omnitactune-project.md)
+- [tacrefinenet_arxiv_2509_25746](../../sources/papers/tacrefinenet_arxiv_2509_25746.md)
+
 ## 推荐继续阅读
 
 - 论文 PDF：<https://arxiv.org/pdf/2607.03723>
 - 项目页（含 40 min 一镜到底训练视频）：<https://colinyu1.github.io/omnitactune-site/>
 - PLD（残差真机 RL 前身）：<https://arxiv.org/abs/2303.03381>（对比引用 [57]）
-
-## 与其他工作对比
-
-- 正文已给出与相邻路线 / baseline 的 **定性对照**；定量表格与 ablation 见原文（[参考来源](#参考来源)）。
-
-## 参考来源
-
-- [OmniTacTune 论文归档](../../sources/papers/omnitactune_arxiv_2607_03723.md)
-- [OmniTacTune 项目页归档](../../sources/sites/omnitactune-project.md)

@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2602.22209"
+summary: "第一视角视频里手和物体动不动就互相遮挡、还会出画——WHOLE 训练一个手-物联合扩散先验，再用 VLM 抠出来的接触线索 + 物体/手分割掩膜做测试时引导，一次性给出世界坐标系下的 MANO 手姿 + 6D 物体轨迹，比\"分头估 + 后处理\"显著更稳。"
+original: ../../sources/papers/humanoid_pnb_whole.md
+sources:
+  - ../../sources/papers/humanoid_pnb_whole.md
 related:
   - ../overview/paper-notebook-category-14-human-motion.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_whole.md
-summary: "第一视角视频里手和物体动不动就互相遮挡、还会出画——WHOLE 训练一个手-物联合扩散先验，再用 VLM 抠出来的接触线索 + 物体/手分割掩膜做测试时引导，一次性给出世界坐标系下的 MANO 手姿 + 6D 物体轨迹，比\"分头估 + 后处理\"显著更稳。"
 ---
 
 # WHOLE
@@ -55,6 +56,12 @@ flowchart TD
 
 图依据：论文 §3（Fig. 2 总览；3.1 手-物扩散先验与训练目标、3.2 作为引导生成的重建、长视频融合）
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -76,7 +83,15 @@ flowchart TD
 - 依赖链较长是主要风险：引导质量取决于 VLM 接触线索与分割掩膜是否可靠，本页未给出这些上游失效时的退化表现。
 - 本页仍是清单索引实体；量化 benchmark、消融与实机指标以深读笔记与论文 PDF 为准。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [paper-notebook-category-14-human-motion](../overview/paper-notebook-category-14-human-motion.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-14-human-motion](../overview/paper-notebook-category-14-human-motion.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

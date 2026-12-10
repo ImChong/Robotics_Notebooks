@@ -1,8 +1,12 @@
 ---
 type: overview
-status: complete
-updated: 2026-10-22
 tags: [sharpa-robotics, dexterous-manipulation, tactile, data-collection, overview]
+status: complete
+updated: 2026-12-10
+summary: "天南《Sharpa第一次披露学术路线》阅读坐标：三个数据断点 → 三条路线（数据从哪来 / 动作如何落地 / 经验如何复用），文中 15 个项目逐个指向独立详情节点。"
+original: ../../sources/blogs/wechat_tiannan_sharpa_academic_route_2026-10-22.md
+sources:
+  - ../../sources/blogs/wechat_tiannan_sharpa_academic_route_2026-10-22.md
 related:
   - ../entities/sharpa-robotics.md
   - ../entities/sharpadex.md
@@ -20,9 +24,6 @@ related:
   - ../entities/paper-tacbpm.md
   - ../entities/paper-sa-2602-16710-egoscale-scaling-dexterous-manipulation-with-div.md
   - ../entities/paper-ftp-1.md
-sources:
-  - ../../sources/blogs/wechat_tiannan_sharpa_academic_route_2026-10-22.md
-summary: "天南《Sharpa第一次披露学术路线》阅读坐标：三个数据断点 → 三条路线（数据从哪来 / 动作如何落地 / 经验如何复用），文中 15 个项目逐个指向独立详情节点。"
 ---
 
 # Sharpa 学术路线：三个数据断点、三条路线
@@ -41,6 +42,20 @@ Sharpa 把灵巧操作的数据问题拆成三个断点（遥操作无触觉、�
 | EMG | Electromyography | DexEMG 用肌电恢复手型 |
 | WM | World Model | WM-CraftNet 的核心 |
 | Sim2Real | Simulation to Real | 路线二的共同落地方式 |
+
+## 为什么重要
+
+- 为Sharpa 学术路线：三个数据断点、三条路线研究与工程实践提供明确的方法基线、系统边界与可复现参考。
+- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
+
+## 核心机制
+
+天南《Sharpa第一次披露学术路线》阅读坐标：三个数据断点 → 三条路线（数据从哪来 / 动作如何落地 / 经验如何复用），文中 15 个项目逐个指向独立详情节点。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 总览
 
@@ -82,20 +97,6 @@ flowchart TB
 - 接口演进：开关 → 轨迹 → 潜变量；上层能传给底层的信息越来越多。
 - 规模悬念：文内转述 Sharpa 称现有约 2 万小时量级数据，in-context learning 所需可能 1000 万小时以上。
 - 以上是作者与 Sharpa 的判断，不是实验结论。
-
-## 为什么重要
-
-- 为Sharpa 学术路线：三个数据断点、三条路线研究与工程实践提供明确的方法基线、系统边界与可复现参考。
-- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
-
-## 核心机制
-
-天南《Sharpa第一次披露学术路线》阅读坐标：三个数据断点 → 三条路线（数据从哪来 / 动作如何落地 / 经验如何复用），文中 15 个项目逐个指向独立详情节点。
-
-## 工程实践
-
-- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
-- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 局限与风险
 

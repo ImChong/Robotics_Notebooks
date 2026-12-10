@@ -1,27 +1,23 @@
 ---
 type: entity
 project_id: compactsplat
-tags:
-  - paper
-  - 3dgs
-  - gaussian-splatting
-  - feed-forward-reconstruction
-  - sjtu
+tags: [paper, 3dgs, gaussian-splatting, feed-forward-reconstruction, sjtu]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-10
 arxiv: "2610.13177"
-project: https://hebing-sjtu.github.io/CompactSplat-website/
-code: https://github.com/hebing-sjtu/CompactSplat
+project: "https://hebing-sjtu.github.io/CompactSplat-website/"
+code: "https://github.com/hebing-sjtu/CompactSplat"
+summary: "CompactSplat（上海交通大学，NeurIPS 2026 Poster；arXiv:2610.13177）以纹理分区与层级采样自适应分配前馈 3D 高斯，支持推理期稀疏度控制；代码与权重公开，复现配置仍需对照论文核验。"
+original: ../../sources/papers/compactsplat_arxiv_2610_13177.md
+sources:
+  - ../../sources/papers/compactsplat_arxiv_2610_13177.md
+  - ../../sources/sites/compactsplat-project-page.md
+  - ../../sources/repos/compactsplat.md
 related:
   - ../concepts/embodied-perception-six-spatial-representations.md
   - ./paper-instant-nurec.md
   - ./paper-rcl-2308-04079-3d-gaussian-splatting-for-real-time-radiance-fie.md
   - ./gs-playground.md
-sources:
-  - ../../sources/papers/compactsplat_arxiv_2610_13177.md
-  - ../../sources/sites/compactsplat-project-page.md
-  - ../../sources/repos/compactsplat.md
-summary: "CompactSplat（上海交通大学，NeurIPS 2026 Poster；arXiv:2610.13177）以纹理分区与层级采样自适应分配前馈 3D 高斯，支持推理期稀疏度控制；代码与权重公开，复现配置仍需对照论文核验。"
 ---
 
 # CompactSplat
@@ -46,17 +42,6 @@ summary: "CompactSplat（上海交通大学，NeurIPS 2026 Poster；arXiv:2610.1
 - **稀疏度可调：** 论文将推理期稀疏控制作为框架能力，使用户可在原语数量、显存占用和渲染保真度之间选点，而不必为不同阈值重新训练。
 - **前馈重建补充：** 它与 [Instant NuRec](./paper-instant-nurec.md) 一样采用前馈高斯重建思路，但面向稀疏视图通用重建；Instant NuRec 针对驾驶场景、长片段分层与仿真消费。
 
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **作者** | Bing He、Jingnan Gao、Yunuo Chen、Zhengxue Cheng、Rong Xie、Li Song、Wenjun Zhang |
-| **机构** | 上海交通大学（Shanghai Jiao Tong University） |
-| **发表** | NeurIPS 2026 Poster；arXiv:2610.13177 |
-| **输入 / 输出** | 稀疏、已标定的多视图图像 → 场景 3D 高斯表示与新视角渲染 |
-| **代码与权重** | [官方 GitHub](https://github.com/hebing-sjtu/CompactSplat)；[Hugging Face 权重](https://huggingface.co/binghe-sjtu/compactsplat)；已公开 |
-| **数据集** | RealEstate10K、DL3DV、ScanNet；数据需按仓库说明自行准备 |
-
 ## 核心原理
 
 ### TAP：图像内容决定分区
@@ -80,28 +65,6 @@ flowchart LR
   scene --> render["新视角与高分辨率渲染"]
 ```
 
-## 源码运行时序图
-
-官方仓库提供 `src.main` 训练 / 评估入口、配置、数据加载、模型与自定义高斯分区模块；以下按仓库入口概括离线训练和评估调用关系。输入数据和训练权重需按 README 另行准备。
-
-```mermaid
-sequenceDiagram
-  autonumber
-  participant User as "用户 / CLI"
-  participant Main as "src.main"
-  participant Data as "数据集与 view sampler"
-  participant Model as "encoder + TAP/HPS"
-  participant Render as "Gaussian rasterizer"
-  participant Store as "checkpoint / metrics"
-  User->>Main: 选择 experiment 与 train/test 模式
-  Main->>Data: 载入已准备的多视图样本
-  Data-->>Main: 图像、相机内参与位姿
-  Main->>Model: 前向编码并生成自适应高斯
-  Model->>Render: 提交高斯与目标相机
-  Render-->>Main: 合成视图与评测损失 / 图像
-  Main->>Store: 训练时保存 checkpoint；评估时写出指标
-```
-
 ## 工程实践
 
 | 项 | 建议 |
@@ -111,6 +74,17 @@ sequenceDiagram
 | **权重** | 从 [官方 Hugging Face 仓](https://huggingface.co/binghe-sjtu/compactsplat) 下载，并让模型变体与配置匹配。 |
 | **复现核查** | 官方 README 明确指出当前分区判据和默认阈值与论文设定不同；训练 smoke test 也不是论文完整训练课表。对照仓内 `docs/REPRODUCIBILITY.md`、模型配置与评估命令再比较论文数字。 |
 | **机器人消费** | 新视角外观重建不能直接当作可碰撞地图；导航与操作仍需额外校验尺度、占据、碰撞几何和动态更新。 |
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **作者** | Bing He、Jingnan Gao、Yunuo Chen、Zhengxue Cheng、Rong Xie、Li Song、Wenjun Zhang |
+| **机构** | 上海交通大学（Shanghai Jiao Tong University） |
+| **发表** | NeurIPS 2026 Poster；arXiv:2610.13177 |
+| **输入 / 输出** | 稀疏、已标定的多视图图像 → 场景 3D 高斯表示与新视角渲染 |
+| **代码与权重** | [官方 GitHub](https://github.com/hebing-sjtu/CompactSplat)；[Hugging Face 权重](https://huggingface.co/binghe-sjtu/compactsplat)；已公开 |
+| **数据集** | RealEstate10K、DL3DV、ScanNet；数据需按仓库说明自行准备 |
 
 ## 实验与评测
 

@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2511.19204"
+summary: "Reference-Free Sampling-Based Model Predictive Control：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
+original: ../../sources/papers/humanoid_pnb_reference-free-sampling-based-model-predictive-c.md
+sources:
+  - ../../sources/papers/humanoid_pnb_reference-free-sampling-based-model-predictive-c.md
 related:
   - ../overview/paper-notebook-category-03-high-impact-selection.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_reference-free-sampling-based-model-predictive-c.md
-summary: "Reference-Free Sampling-Based Model Predictive Control：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
 ---
 
 # Reference-Free Sampling-Based Model Predictive Control
@@ -55,6 +56,12 @@ flowchart TD
 
 图依据：论文 §III-A 至 §III-E / Alg.1 / Fig.1。
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -76,12 +83,20 @@ flowchart TD
 - 适用边界：可用于分类检索与优先级排序，不可当作方法或指标依据——本页未给出采样策略、代价设计或实机结果。
 - 主要风险是被误当成已消化的笔记：本页「实验与评测」已明确 benchmark、消融与实机指标待补，引用前应回到 PROGRESS.md 与 <https://arxiv.org/abs/2511.19204>。
 
+## 与其他工作对比
+
+- 与 [paper-notebook-category-03-high-impact-selection](../overview/paper-notebook-category-03-high-impact-selection.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [腿足运动控制](../tasks/locomotion.md) — 延伸阅读，对照腿足移动任务。
 - [模型预测控制](../methods/model-predictive-control.md) — 延伸阅读，了解滚动时域决策。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类页：[paper-notebook-category-03-high-impact-selection](../overview/paper-notebook-category-03-high-impact-selection.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

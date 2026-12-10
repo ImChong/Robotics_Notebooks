@@ -1,22 +1,21 @@
 ---
 type: entity
 project_id: robota-rsi
-arxiv: "2612.13193"
-project: https://robota-ai.github.io/robota-rsi/
-status: complete
-updated: 2026-12-09
 tags: [paper, agentic-robotics, robot-use-agent, harness, recursive-self-improvement]
+status: complete
+updated: 2026-12-10
+arxiv: "2612.13193"
+project: "https://robota-ai.github.io/robota-rsi/"
 summary: "Robota-RSI 用执行反馈修改固定模型的策略文档与工具库，将执行经验固化为原生技能，再用独立副本适配目标任务。"
+original: ../../sources/papers/robota-rsi-arxiv-2612-13193.md
+sources:
+  - ../../sources/papers/robota-rsi-arxiv-2612-13193.md
 related:
   - ../methods/robot-agent-harness.md
   - ./robodojo.md
   - ./paper-robowild.md
   - ./paper-pear-robot-use-rl.md
   - ./libero-benchmark.md
-sources:
-  - ../../sources/papers/robota-rsi-arxiv-2612-13193.md
-original:
-  - ../../sources/papers/robota-rsi-arxiv-2612-13193.md
 ---
 
 # Robota-RSI：机器人智能体执行框架的预训练、整合和后训练 | Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents
@@ -56,6 +55,16 @@ flowchart LR
   D --> G["直接迁移骨干，或接入新平台适配器"]
 ```
 
+## 工程实践
+
+区分「同一个工具库」「同一个策略文档」「同一个平台配置」三种可复用程度。迁移验证应固定任务集、初始布局和各骨干的终止预算，单独报告原生成功、部分任务进度与失败类型。仅在共同成功集合测成本时，同时列出集合大小和各自遗漏，不将费用降幅泛化至所有尝试。
+
+**发布边界：** [官方仓库固定提交 7abbcd1](https://github.com/robota-ai/robota/tree/7abbcd1a169019d2d8bac21ebfa2d770c05ec94b) 只有 README、引用及展示素材；团队列出 42 个原生工具并预告两周后发布实现。未发现可独立运行的工具库、训练循环或权重，本次流程图对应论文方法，不是已核验的源码调用时序。
+
+### 源码运行时序图
+
+**不适用**：官方入口 https://github.com/robota-ai/robota 经核查仅包含项目静态主页或占位说明，未提供可独立运行的训练/推理代码入口。
+
 ## 评测与对比
 
 | 设置 | 论文报告 | 阅读边界 |
@@ -67,16 +76,6 @@ flowchart LR
 | [RoboWild](paper-robowild.md) / Mobile ALOHA | 整合版后训练后平均进度 0.488、原生成功 6/40；从头开始 0.293、1/40 | 10 个任务各 30 次策略更新，按开发进度选策略，再每项独立运行 4 次。复用同一设计场景；进度不等于成功率。 |
 | 实机 / 双臂 YAM | 演示麻将杠牌后补牌、拼装标志两项任务 | 独立副本在 real-to-sim 中做任务适配，实机失败可回流；报告未给任务成功率或对照分母。 |
 
-## 工程实践
-
-区分「同一个工具库」「同一个策略文档」「同一个平台配置」三种可复用程度。迁移验证应固定任务集、初始布局和各骨干的终止预算，单独报告原生成功、部分任务进度与失败类型。仅在共同成功集合测成本时，同时列出集合大小和各自遗漏，不将费用降幅泛化至所有尝试。
-
-**发布边界：** [官方仓库固定提交 7abbcd1](https://github.com/robota-ai/robota/tree/7abbcd1a169019d2d8bac21ebfa2d770c05ec94b) 只有 README、引用及展示素材；团队列出 42 个原生工具并预告两周后发布实现。未发现可独立运行的工具库、训练循环或权重，本次流程图对应论文方法，不是已核验的源码调用时序。
-
-## 局限
-
-公开的实验仍以仿真为主。RoboDojo 作者排除 14 项有明显物理或接触设置问题的任务，另排除 1 项未发现物理缺陷的投币任务；并非完整 42 项榜单；RoboWild 的重试与最终评估使用相同设计场景。动作检查、拒绝和后退策略是具体实验工具实现，不是形式安全保证。
-
 ## 结论
 
 Robota-RSI 的证据表明，可执行技能的整合能让共享框架比只积累说明与底层例程更有用，同时提供一个可解释的迁移边界。
@@ -84,6 +83,10 @@ Robota-RSI 的证据表明，可执行技能的整合能让共享框架比只积
 - 先按同布局测共享框架的增益，再按共同成功集度量执行成本。
 - 将可复用的感知、运动和校验置于技能内部，目标任务适配尽量先改调用策略。
 - 分开记录迁移骨干、迁移平台和仿真到真机；两项实机演示不能替代统计验证。
+
+## 局限
+
+公开的实验仍以仿真为主。RoboDojo 作者排除 14 项有明显物理或接触设置问题的任务，另排除 1 项未发现物理缺陷的投币任务；并非完整 42 项榜单；RoboWild 的重试与最终评估使用相同设计场景。动作检查、拒绝和后退策略是具体实验工具实现，不是形式安全保证。
 
 ## 关联页面
 

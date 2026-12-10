@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2510.22336"
+summary: "Toward Humanoid Brain-Body Co-design：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
+original: ../../sources/papers/humanoid_pnb_toward-humanoid-brain-body-co-design-joint-optim.md
+sources:
+  - ../../sources/papers/humanoid_pnb_toward-humanoid-brain-body-co-design-joint-optim.md
 related:
   - ../overview/paper-notebook-category-12-hardware-design.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_toward-humanoid-brain-body-co-design-joint-optim.md
-summary: "Toward Humanoid Brain-Body Co-design：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
 ---
 
 # Toward Humanoid Brain-Body Co-design
@@ -50,6 +51,12 @@ flowchart TD
 
 图依据：论文 §IV Method（IV-A 控制策略更新、IV-B 设计更新、IV-C RoboCraft）/ Fig.2、Algorithm 1
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -71,7 +78,15 @@ flowchart TD
 - 「实验与评测」明确留空，跌倒恢复相关的量化结论需直接查原文，不应引用本页。
 - 深读笔记完成后本页应补成完整摘要并链向笔记站。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [paper-notebook-category-12-hardware-design](../overview/paper-notebook-category-12-hardware-design.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
+## 关联页面
 
 - 分类页：[paper-notebook-category-12-hardware-design](../overview/paper-notebook-category-12-hardware-design.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

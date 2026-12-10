@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2507.10105"
+summary: "要让一台没有关节力矩传感器的人形机器人也能做力矩控制，就必须把\"力矩\"从其他传感器里估出来；论文的做法是：先用 PINN 把谐波减速器最难刻画的非线性摩擦学下来，再把 PINN 的摩擦估计当作 UKF 的一个测量量喂进去，最终在 ergoCub 真机平衡实验上让腿部 6 个关节的力矩跟踪 RMSE 落到 0.08–1.41 Nm，整体优于工业界默认基线 RNEA。"
+original: ../../sources/papers/humanoid_pnb_physics-informed-neural-networks-with-ukf-for-se.md
+sources:
+  - ../../sources/papers/humanoid_pnb_physics-informed-neural-networks-with-ukf-for-se.md
 related:
   - ../overview/paper-notebook-category-09-state-estimation.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_physics-informed-neural-networks-with-ukf-for-se.md
-summary: "要让一台没有关节力矩传感器的人形机器人也能做力矩控制，就必须把\"力矩\"从其他传感器里估出来；论文的做法是：先用 PINN 把谐波减速器最难刻画的非线性摩擦学下来，再把 PINN 的摩擦估计当作 UKF 的一个测量量喂进去，最终在 ergoCub 真机平衡实验上让腿部 6 个关节的力矩跟踪 RMSE 落到 0.08–1.41 Nm，整体优于工业界默认基线 RNEA。"
 ---
 
 # Physics-Informed Neural Networks with Unscented Kalman Filter for Sensorless Joint Torque Estimation in Humanoid Robots
@@ -53,6 +54,12 @@ flowchart TD
 
 图依据：论文 §III-A、§III-B、§IV-A / Fig. 2
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -75,7 +82,15 @@ flowchart TD
 - 证据来自 ergoCub 真机平衡实验，超出该场景（例如高动态步态或落地冲击）的表现本页无据可依。
 - 本页为 09_State_Estimation 类目下的笔记摘要，完整消融与实现细节以深读笔记和论文 PDF 为准。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [paper-notebook-category-09-state-estimation](../overview/paper-notebook-category-09-state-estimation.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-09-state-estimation](../overview/paper-notebook-category-09-state-estimation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

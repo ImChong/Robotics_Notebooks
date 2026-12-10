@@ -1,15 +1,13 @@
 ---
 type: entity
-title: "PAT: A Local Physical Agent That Teaches Its Own VLA｜在本地编排闭环中自举动作策略"
 project_id: pat-local-physical-agent
-arxiv: "2612.04896"
-project: https://lukelin-web.github.io/pat-website/
 tags: [paper, vla, agentic-robotics, manipulation, imitation-learning]
 status: complete
-updated: 2026-12-08
+updated: 2026-12-10
+arxiv: "2612.04896"
+project: "https://lukelin-web.github.io/pat-website/"
 summary: "PAT 保持高层编排器不变，采集自身成功且无工具代做的回合，用实际部署时的子目标微调执行层 π₀.₅；将编排器蒸馏到本地 VLM，部署无需云 API。"
-original:
-  - ../../sources/papers/pat-local-physical-agent.md
+original: ../../sources/papers/pat-local-physical-agent.md
 sources:
   - ../../sources/papers/pat-local-physical-agent.md
 related:
@@ -17,6 +15,7 @@ related:
   - ../methods/behavior-cloning.md
   - ../tasks/manipulation.md
   - ./paper-pi05-open-world-vla.md
+title: "PAT: A Local Physical Agent That Teaches Its Own VLA｜在本地编排闭环中自举动作策略"
 ---
 
 # PAT: A Local Physical Agent That Teaches Its Own VLA｜在本地编排闭环中自举动作策略
@@ -58,6 +57,10 @@ flowchart LR
 ## 工程实践
 
 复用 [π₀.₅](./paper-pi05-open-world-vla.md) 思路时，先把「编排器不变、只改执行器」做成对照，同时记录执行器、工具、等待三类动作来源。在[机械臂操作](../tasks/manipulation.md)中至少分别报告全系统成功、纯 VLA 完成和阶段进度，避免恢复行为遮住底层误差。未找到 PAT 自身的公开代码，图为论文流程，不是源码时序。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 实验与对比
 

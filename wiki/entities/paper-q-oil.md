@@ -1,19 +1,14 @@
 ---
 type: entity
-tags:
-  - paper
-  - human-in-the-loop
-  - reinforcement-learning
-  - intervention-learning
-  - manipulation
-  - vla
-  - corl2026
-status: complete
-updated: 2026-11-09
-arxiv: "2611.08576"
 project_id: q-oil
+tags: [paper, human-in-the-loop, reinforcement-learning, intervention-learning, manipulation, vla, corl2026]
+status: complete
+updated: 2026-12-10
+arxiv: "2611.08576"
 venue: "CoRL 2026"
-original:
+summary: "Q-OIL（arXiv:2611.08576，CoRL 2026，华盛顿大学与丰田研究院）：真人数据显示人在进度停滞时才接管且纠正次优；据此提出进度感知的合成接管模型 PAM，并给接管转移加乐观奖励、用任务/乐观双评价器解耦，在仿真、Franka 真机和双臂 VLA 残差微调上优于 HIL、HG-DAgger、BC+RL 等基线。"
+original: ../../sources/papers/q-oil_arxiv_2611_08576.md
+sources:
   - ../../sources/papers/q-oil_arxiv_2611_08576.md
 related:
   - ../methods/reinforcement-learning.md
@@ -28,9 +23,6 @@ related:
   - ./paper-rcl-2401-16013-serl-a-software-suite-for-sample-efficient-robot.md
   - ./paper-ross-dagger.md
   - ./paper-simpt-intervention-based-vla-post-training.md
-sources:
-  - ../../sources/papers/q-oil_arxiv_2611_08576.md
-summary: "Q-OIL（arXiv:2611.08576，CoRL 2026，华盛顿大学与丰田研究院）：真人数据显示人在进度停滞时才接管且纠正次优；据此提出进度感知的合成接管模型 PAM，并给接管转移加乐观奖励、用任务/乐观双评价器解耦，在仿真、Franka 真机和双臂 VLA 残差微调上优于 HIL、HG-DAgger、BC+RL 等基线。"
 ---
 
 # Q-OIL：把人工接管当作探索线索（arXiv:2611.08576）
@@ -108,6 +100,19 @@ flowchart TD
 
 冻结的 VLA（25 条示教微调 20k 步）输出长度 32 的动作块，残差策略以长度 8 的短块做闭环修正：A_t = A_base + η·π_res(o, A_base)。Q-OIL 的两个评价器作用于实际执行动作，策略用 Q_Opt 更新并对接管动作做 BC，b=0.1，UTD=2，评价器集成 2 个（附录表 3）。
 
+## 工程实践
+
+- **基础栈：** JAX 实现，基于 RLPD；真机沿用 HIL-SERL 系统（Franka Panda，SpaceMouse 干预，手眼相机加可选侧视相机，动作为 3 自由度笛卡尔位置增量加二值夹爪，去掉旋转，学习器与执行器同步，UTD=10，上限 10k 环境步，附录 E）。
+- **热启动：** Franka 任务用 10-20 条示教初始化；稀疏奖励，Pen-in-Bowl 的奖励由分类器判定（附录 G，沿用 HIL-SERL）。
+- **双臂 YAM：** 主从式 leader-follower 遥操作，自主时 leader 臂跟随 follower，人可随时接管；关节空间控制，外部场景相机 RGB，每回合手动复位（附录 E.1）。
+- **仿真人类实验：** SpaceMouse 控制 4 自由度（笛卡尔位置增量加夹爪），固定起始位姿与目标位置以加速收敛（附录 C、D.1）。
+- **复现：** 论文给出算法 1、2 与超参表（附录 I）。截至 2026-11-09，项目页的 Code 按钮为禁用状态，未见代码链接；见 [来源归档](../../sources/papers/q-oil_arxiv_2611_08576.md)「开源状态」（只静态读了项目页 HTML）。
+- 如果要把 Q-OIL 思路接到别的离线策略 RL 上，关键是为接管转移打标并维护两套评价器，不必改动策略网络结构（推测，论文只演示了 RLPD 与残差 SAC）。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验结果速览（第 6 节）
 
 | 设置 | 论文数字 | 出处 |
@@ -118,15 +123,6 @@ flowchart TD
 | 双臂 Bag assembly | 完整任务 50% 对 BC+RL 的 0%（30 回合）；介入步占比 18.1% 对 25.2% | 图 9b、附录 E.1 |
 | 双臂 Coffee pouring | 完整任务 70% 对 BC+RL 的 30%（10 回合）；介入步占比 10.7% 对 23.8% | 图 9b、附录 E.1 |
 | 解耦消融 | b 在 [0.01, 0.5] 内带解耦稳定，无解耦在大 b 时退化 | 图 10 |
-
-## 工程实践
-
-- **基础栈：** JAX 实现，基于 RLPD；真机沿用 HIL-SERL 系统（Franka Panda，SpaceMouse 干预，手眼相机加可选侧视相机，动作为 3 自由度笛卡尔位置增量加二值夹爪，去掉旋转，学习器与执行器同步，UTD=10，上限 10k 环境步，附录 E）。
-- **热启动：** Franka 任务用 10-20 条示教初始化；稀疏奖励，Pen-in-Bowl 的奖励由分类器判定（附录 G，沿用 HIL-SERL）。
-- **双臂 YAM：** 主从式 leader-follower 遥操作，自主时 leader 臂跟随 follower，人可随时接管；关节空间控制，外部场景相机 RGB，每回合手动复位（附录 E.1）。
-- **仿真人类实验：** SpaceMouse 控制 4 自由度（笛卡尔位置增量加夹爪），固定起始位姿与目标位置以加速收敛（附录 C、D.1）。
-- **复现：** 论文给出算法 1、2 与超参表（附录 I）。截至 2026-11-09，项目页的 Code 按钮为禁用状态，未见代码链接；见 [来源归档](../../sources/papers/q-oil_arxiv_2611_08576.md)「开源状态」（只静态读了项目页 HTML）。
-- 如果要把 Q-OIL 思路接到别的离线策略 RL 上，关键是为接管转移打标并维护两套评价器，不必改动策略网络结构（推测，论文只演示了 RLPD 与残差 SAC）。
 
 ## 与其他工作对比
 
@@ -151,6 +147,13 @@ flowchart TD
 4. 次要成本：两套评价器集成（各 10 个）与接管转移打标；PAM 依赖预训练的 V*，新任务上需要代理。
 5. 部署读法：摘要「10-50% 更高成功率」对应 Franka 三任务，VLA 实验口径不同，不要混读；代码截至 2026-11-09 未公开。
 
+## 与「具身智能小站」说法的核对
+
+- 「人常在机器人停滞后才接管，纠正动作并非最优」：与论文发现 1、2 相符（第 4.1 节）。
+- 「乐观奖励和解耦评价器引导探索」：与第 5 节相符。
+- 「评估覆盖仿真、真实用户及双臂 VLA 微调」：相符；注意「真实用户」实际是 4 名参与者操作仿真机器人（第 6.2 节），真机 Franka 实验为单个人类。
+- 「用户研究规模仍有限」：与第 7 节自述相符（8 人，24 次运行）。
+
 ## 局限与风险
 
 **论文自述（第 7 节）：**
@@ -166,13 +169,6 @@ flowchart TD
 - 图 4 中另两种合成模型的具体 ρ 数值，本页未从正文文字读到，仅在图中给出。
 - 摘要「10-50% 更高成功率」在第 6.2 节对应 Franka 三任务；VLA 实验的提升幅度更大（图 9b），二者口径不同，不要混读。
 - 论文未提供公开代码（项目页未列）。
-
-## 与「具身智能小站」说法的核对
-
-- 「人常在机器人停滞后才接管，纠正动作并非最优」：与论文发现 1、2 相符（第 4.1 节）。
-- 「乐观奖励和解耦评价器引导探索」：与第 5 节相符。
-- 「评估覆盖仿真、真实用户及双臂 VLA 微调」：相符；注意「真实用户」实际是 4 名参与者操作仿真机器人（第 6.2 节），真机 Franka 实验为单个人类。
-- 「用户研究规模仍有限」：与第 7 节自述相符（8 人，24 次运行）。
 
 ## 关联页面
 

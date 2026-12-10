@@ -1,9 +1,30 @@
 ---
 type: entity
-tags: [paper, humanoid, locomotion, perception, depth, foothold-guidance, symmetry, amp, open-world, stairs, parkour, sim2real, agibot, zju]
+tags:
+  - paper
+  - humanoid
+  - locomotion
+  - perception
+  - depth
+  - foothold-guidance
+  - symmetry
+  - amp
+  - open-world
+  - stairs
+  - parkour
+  - sim2real
+  - agibot
+  - zju
 status: complete
-updated: 2026-12-08
+updated: 2026-12-10
 arxiv: "2605.30770"
+summary: "SSR（arXiv:2605.30770）用单阶段第一视角深度 PPO，以想象落脚点引导、等变潜空间对称增广与分地形多判别器 AMP 联合学习安全落脚与自然全身运动，在 AgiBot X2 上零样本穿越楼梯/沟壑/高台并完成 1.3 km 户外长程。"
+original: ../../sources/papers/ssr_arxiv_2605_30770.md
+sources:
+  - ../../sources/papers/ssr_arxiv_2605_30770.md
+  - ../../sources/sites/ssr-humanoid-github-io.md
+  - ../../sources/papers/motion_cerebellum_64_catalog.md
+  - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md
 related:
   - ./paper-cref.md
   - ../queries/robot-perception-stack-selection-loop.md
@@ -23,17 +44,15 @@ related:
   - ./paper-explicit-stair-geometry-humanoid-locomotion.md
   - ./isaac-gym-isaac-lab.md
   - ./paper-solo.md
-sources:
-  - ../../sources/papers/ssr_arxiv_2605_30770.md
-  - ../../sources/sites/ssr-humanoid-github-io.md
-  - ../../sources/papers/motion_cerebellum_64_catalog.md
-  - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md
-summary: "SSR（arXiv:2605.30770）用单阶段第一视角深度 PPO，以想象落脚点引导、等变潜空间对称增广与分地形多判别器 AMP 联合学习安全落脚与自然全身运动，在 AgiBot X2 上零样本穿越楼梯/沟壑/高台并完成 1.3 km 户外长程。"
 ---
 
 # SSR：开放世界人形安全对称穿越
 
 **SSR**（*Scaling Surefooted and Symmetric Humanoid Traversal to the Open World*，浙江大学，arXiv:2605.30770）提出 **单阶段端到端** 第一视角深度人形穿越框架：从 **本体 + 36×36 深度** 直接学 **可靠落脚** 与 **协调、自然全身运动**，在 **AgiBot X2** 上零样本完成多样楼梯、**90 cm 沟壑**、**45 cm 高台** 与 **1.3 km 户外长程**；并报告 **1.8 m / 70 kg** 全尺寸人形跨形态验证。
+
+## 一句话定义
+
+**SSR：开放世界人形安全对称穿越**：SSR（arXiv:2605.30770）用单阶段第一视角深度 PPO，以想象落脚点引导、等变潜空间对称增广与分地形多判别器 AMP 联合学习安全落脚与自然全身运动，在 AgiBot X2 上零样本穿越楼梯/沟壑/高台并完成 1.3 km 户外长程。
 
 ## 英文缩写速查
 
@@ -56,18 +75,6 @@ summary: "SSR（arXiv:2605.30770）用单阶段第一视角深度 PPO，以想�
 | PHP | Perceptive Humanoid Parkour | 感知人形跑酷多阶段对照路线 |
 | DCM | Divergent Component of Motion | 发散运动分量；FastStair 等路线的规划监督用语 |
 | DAgger | Dataset Aggregation | 数据集聚合蒸馏（多阶段感知 locomotion 对照） |
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 浙江大学（Ruiqi Yu*、Yiwen Wang*、Yuan Hao、Jun Wu、Qiuguo Zhu†） |
-| **发表** | arXiv 预印本 [2605.30770](https://arxiv.org/abs/2605.30770)，2026 |
-| **平台** | AgiBot X2（训练与主实机）；跨形态验证 **1.8 m / 70 kg** 全尺寸人形 |
-| **栈** | Isaac Gym + NVIDIA Warp 自遮挡深度；单阶段 PPO + MoE Actor + 三 Critic |
-| **机载** | 腰部 RealSense D435i（60 Hz）→ **36×36** 深度；Jetson AGX Orin **50 Hz** |
-| **训练** | 4096 并行 AgiBot X2；约 **20k** PPO 迭代 / RTX 4090 |
-| **开源** | **确认未开源**（截至 2026-09-01）：[项目页](https://ssr-humanoid.github.io/) 仅 GitHub Pages 静态站与演示视频，无 GitHub / Hugging Face 训练或推理仓 |
 
 ## 为什么重要
 
@@ -114,10 +121,6 @@ flowchart TB
   train --> dep
 ```
 
-## 源码运行时序图
-
-**不适用。** 截至 2026-09-01，[项目页](https://ssr-humanoid.github.io/) 与 [arXiv:2605.30770](https://arxiv.org/abs/2605.30770) 均未列出可辨识的训练 / 推理脚本、部署入口或公开 checkpoint；仅有论文 PDF 与演示视频。
-
 ## 核心机制（归纳）
 
 ### 1）想象落脚点引导（Imagined Foothold Guidance）
@@ -157,12 +160,17 @@ flowchart TB
 | 源码运行时序图 | **不适用**（无官方可运行仓） |
 | 复现边界 | 需自建 Isaac Gym 任务、X2 资产、Warp 深度与 MoE/PPO 三 critic 栈；无公开 checkpoint |
 
-## 常见误区
+## 核心信息
 
-1. **「想象落脚点 = 在线规划器」** — 想象模型仅在 **训练期** 用特权信息塑形 $r^f$；部署是 **端到端深度策略**，不运行显式落点优化。
-2. **「对称增广 = 数据翻倍」** — 关键在 **等变结构** 使潜变量镜像合法，避免对整张深度图与 RNN 状态做昂贵镜像前向。
-3. **「单阶段 = 没有课程」** — 仍有 **地形难度课程** 与落脚引导的 **可靠性门控**；「单阶段」指相对 HPL 等 **无分阶段蒸馏/专家管线**。
-4. **与 [FastStair](./paper-faststair-humanoid-stair-ascent.md) 混淆** — FastStair 用 **DCM 规划监督 + 分速专家 LoRA** 追 **高速上楼**（LimX Oli）；SSR 用 **深度端到端 + 想象落脚 + 对称 + 分地形 AMP** 覆盖 **上下楼梯、沟壑、高台与户外长程**（AgiBot X2）。
+| 项 | 内容 |
+|----|------|
+| **机构** | 浙江大学（Ruiqi Yu*、Yiwen Wang*、Yuan Hao、Jun Wu、Qiuguo Zhu†） |
+| **发表** | arXiv 预印本 [2605.30770](https://arxiv.org/abs/2605.30770)，2026 |
+| **平台** | AgiBot X2（训练与主实机）；跨形态验证 **1.8 m / 70 kg** 全尺寸人形 |
+| **栈** | Isaac Gym + NVIDIA Warp 自遮挡深度；单阶段 PPO + MoE Actor + 三 Critic |
+| **机载** | 腰部 RealSense D435i（60 Hz）→ **36×36** 深度；Jetson AGX Orin **50 Hz** |
+| **训练** | 4096 并行 AgiBot X2；约 **20k** PPO 迭代 / RTX 4090 |
+| **开源** | **确认未开源**（截至 2026-09-01）：[项目页](https://ssr-humanoid.github.io/) 仅 GitHub Pages 静态站与演示视频，无 GitHub / Hugging Face 训练或推理仓 |
 
 ## 实验与评测（索引）
 
@@ -203,6 +211,13 @@ flowchart TB
 | [SOLO](./paper-solo.md) | 胸挂 D455 → 16×32 高程 | **逐格查询 + TA-MSE 蒸馏** | 三阶段教师–学生 | Omni **1.5 km**（未开源） |
 | [FootQuery](./paper-footquery-perceptive-humanoid-locomotion.md) | 深度 **历史 token** | **下一触地点 → 历史 cross-attention**（部署期检索） | 单阶段 PPO | G1 楼梯/平台/沟（无官方代码） |
 
+## 常见误区与局限
+
+1. **「想象落脚点 = 在线规划器」** — 想象模型仅在 **训练期** 用特权信息塑形 $r^f$；部署是 **端到端深度策略**，不运行显式落点优化。
+2. **「对称增广 = 数据翻倍」** — 关键在 **等变结构** 使潜变量镜像合法，避免对整张深度图与 RNN 状态做昂贵镜像前向。
+3. **「单阶段 = 没有课程」** — 仍有 **地形难度课程** 与落脚引导的 **可靠性门控**；「单阶段」指相对 HPL 等 **无分阶段蒸馏/专家管线**。
+4. **与 [FastStair](./paper-faststair-humanoid-stair-ascent.md) 混淆** — FastStair 用 **DCM 规划监督 + 分速专家 LoRA** 追 **高速上楼**（LimX Oli）；SSR 用 **深度端到端 + 想象落脚 + 对称 + 分地形 AMP** 覆盖 **上下楼梯、沟壑、高台与户外长程**（AgiBot X2）。
+
 ## 局限与风险
 
 - **确认未开源**：项目页不能当复现入口；数字与视频仅作选型对照。
@@ -210,12 +225,6 @@ flowchart TB
 - **前向单相机盲区**：腰部 D435i 无前向以外视野；后退换向与侧向障碍风险高于多向感知路线。
 - **户外长程为个案展示**：1.3 km / 40 min 为工业遗产公园单次穿越；不同地貌与天气未必可外推。
 - **跨形态验证尺度有限**：1.8 m / 70 kg 人形为项目页演示；与 X2 主数字的定量对比未完全展开。
-
-## 参考来源
-
-- [SSR 论文摘录（arXiv:2605.30770）](../../sources/papers/ssr_arxiv_2605_30770.md)
-- [ssr-humanoid.github.io 项目页归档](../../sources/sites/ssr-humanoid-github-io.md)
-- Yu et al., *SSR: Scaling Surefooted and Symmetric Humanoid Traversal to the Open World*, arXiv:2605.30770, 2026. <https://arxiv.org/abs/2605.30770>
 
 ## 关联页面
 
@@ -226,6 +235,14 @@ flowchart TB
 - [CReF](./paper-cref.md) — 同 X2 平台的单阶段 raw 深度；落脚用足端点云奖励而非想象接触；强调室内 OOD 与无几何中间层
 - [SOLO](./paper-solo.md) — 教师–学生 + 显式高程；天工 Omni 连续 **1.5 km**（未开源）
 - [FootQuery](./paper-footquery-perceptive-humanoid-locomotion.md) — 触地前瞻 query 深度历史；与 SSR「想象落脚→奖励」形成部署检索对照
+
+## 参考来源
+
+- [SSR 论文摘录（arXiv:2605.30770）](../../sources/papers/ssr_arxiv_2605_30770.md)
+- [ssr-humanoid.github.io 项目页归档](../../sources/sites/ssr-humanoid-github-io.md)
+- Yu et al., *SSR: Scaling Surefooted and Symmetric Humanoid Traversal to the Open World*, arXiv:2605.30770, 2026. <https://arxiv.org/abs/2605.30770>
+- [motion_cerebellum_64_catalog](../../sources/papers/motion_cerebellum_64_catalog.md)
+- [wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey](../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md)
 
 ## 推荐继续阅读
 

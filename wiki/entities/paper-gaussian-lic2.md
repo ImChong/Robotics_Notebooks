@@ -1,19 +1,16 @@
 ---
 type: entity
-tags:
-  - paper
-  - slam
-  - 3dgs
-  - lidar
-  - multi-sensor-fusion
-  - state-estimation
-  - mapping
-  - zju
-  - mbzuai
+tags: [paper, slam, 3dgs, lidar, multi-sensor-fusion, state-estimation, mapping, zju, mbzuai]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2507.04004"
 venue: "IJRR 2026 (extension); ICRA 2025 (Gaussian-LIC predecessor)"
+summary: "Gaussian-LIC2（arXiv:2507.04004）：实时 LiDAR-Inertial-Camera 3D Gaussian Splatting SLAM；连续时间紧耦合里程计 + 零样本深度补全初始化 + LiDAR 深度监督建图 + 高斯地图光度反馈，兼顾照片级 RGB/深度渲染与几何精度。"
+original: ../../sources/papers/gaussian_lic2_arxiv_2507_04004.md
+sources:
+  - ../../sources/papers/gaussian_lic2_arxiv_2507_04004.md
+  - ../../sources/sites/gaussian-lic2.md
+  - ../../sources/repos/gaussian-lic.md
 related:
   - ../concepts/state-estimation.md
   - ../comparisons/lidar-slam-lio-vio-selection.md
@@ -21,11 +18,6 @@ related:
   - ../overview/hub-state-estimation.md
   - ./paper-ultra-fusion-multi-sensor-slam.md
   - ./fast-lio.md
-sources:
-  - ../../sources/papers/gaussian_lic2_arxiv_2507_04004.md
-  - ../../sources/sites/gaussian-lic2.md
-  - ../../sources/repos/gaussian-lic.md
-summary: "Gaussian-LIC2（arXiv:2507.04004）：实时 LiDAR-Inertial-Camera 3D Gaussian Splatting SLAM；连续时间紧耦合里程计 + 零样本深度补全初始化 + LiDAR 深度监督建图 + 高斯地图光度反馈，兼顾照片级 RGB/深度渲染与几何精度。"
 ---
 
 # Gaussian-LIC2（LiDAR-Inertial-Camera 3DGS-SLAM）
@@ -55,6 +47,28 @@ summary: "Gaussian-LIC2（arXiv:2507.04004）：实时 LiDAR-Inertial-Camera 3D 
 - **LiDAR 盲区是增量 3DGS 的结构性短板：** 仅从 LiDAR 点初始化高斯会在稀疏/窄 FoV LiDAR 下欠重建；在线 ADC 在增量 SLAM 中滞后且对成熟度不一的高斯不友好。
 - **里程计与建图可闭环：** 多数 LIC 3DGS-SLAM 解耦前后端；本文探索 **增量高斯地图光度约束** 反哺连续时间跟踪，在 LiDAR 退化且缺纹理时仍有价值。
 - **评测维度补齐：** 自采 LIC 数据集支持 **序列外（out-of-sequence）** RGB/深度 NVS，填补公开基准缺口。
+
+## 核心机制
+
+Gaussian-LIC2（arXiv:2507.04004）：实时 LiDAR-Inertial-Camera 3D Gaussian Splatting SLAM；连续时间紧耦合里程计 + 零样本深度补全初始化 + LiDAR 深度监督建图 + 高斯地图光度反馈，兼顾照片级 RGB/深度渲染与几何精度。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践
+
+| 项 | 说明 |
+|----|------|
+| **平台** | Ubuntu 20.04；RTX 3090 / 4090 实测 |
+| **依赖链** | CUDA 11.7、cuDNN、OpenCV 4.7（CUDA）、LibTorch 2.0.1、TensorRT 8.6.1、ROS catkin |
+| **前端** | [Coco-LIC](https://github.com/APRIL-ZJU/Coco-LIC) 独立 catkin 工作空间 |
+| **深度权重** | `ckpt/Large_300.pth`（Google Drive）+ ONNX/TensorRT 导出脚本 |
+| **数据** | FAST-LIVO(2)、R3LIVE、MCD、M2DGR 等 ROS bag；**自采 LIC 评测集待发布** |
+| **输出** | `result/` 下映射与渲染结果 |
+| **许可** | GPL-3 |
 
 ## 核心信息
 
@@ -104,33 +118,6 @@ flowchart TB
   render -.->|光度反馈| photo
 ```
 
-## 源码运行时序图
-
-复现路径对齐官方 README：先启动 **Gaussian-LIC** 建图节点，再启动 **Coco-LIC** 里程计向 ROS 话题喂入 LIC 数据；深度补全权重需预先 TensorRT 部署。
-
-```mermaid
-sequenceDiagram
-    autonumber
-    participant Bag as ROS bag / 真机
-    participant Coco as Coco-LIC 里程计
-    participant GLIC as Gaussian-LIC 建图
-    participant SPNet as SPNet 深度补全 (TensorRT)
-    participant GS as 3D Gaussian 地图
-
-    Bag->>Coco: LiDAR + IMU + Camera
-    Coco->>Coco: 连续时间因子图优化位姿
-    Coco->>GLIC: 位姿 + 同步传感器数据
-    GLIC->>SPNet: RGB + 稀疏 LiDAR 深度
-    SPNet-->>GLIC: 稠密深度 D_c
-    GLIC->>GS: 初始化 / 增密高斯
-    GLIC->>GS: LiDAR 深度监督 + RGB 光度优化
-    GS-->>GLIC: 渲染 RGB / 深度
-    GLIC-->>Coco: 可选：高斯地图光度约束
-    GLIC->>GLIC: 保存 result/ 映射与渲染
-```
-
-关键复现命令：`roslaunch gaussian_lic fastlivo2.launch`（建图）+ `roslaunch cocolic odometry.launch`（里程计）；FAST-LIVO2 等公开 bag 可直接评测。
-
 ## 实验与评测（论文报告摘要）
 
 | 基准 / 场景 | 指标 | Gaussian-LIC | Gaussian-LIC2 | 读法 |
@@ -144,25 +131,6 @@ sequenceDiagram
 
 **消融要点：** 深度补全对 LiDAR 盲区初始化关键；opacity-scaled 深度缓解增量插入低估；CUDA 策略（tile culling 等）在几乎不损精度下缩短建图时间。
 
-## 工程实践
-
-| 项 | 说明 |
-|----|------|
-| **平台** | Ubuntu 20.04；RTX 3090 / 4090 实测 |
-| **依赖链** | CUDA 11.7、cuDNN、OpenCV 4.7（CUDA）、LibTorch 2.0.1、TensorRT 8.6.1、ROS catkin |
-| **前端** | [Coco-LIC](https://github.com/APRIL-ZJU/Coco-LIC) 独立 catkin 工作空间 |
-| **深度权重** | `ckpt/Large_300.pth`（Google Drive）+ ONNX/TensorRT 导出脚本 |
-| **数据** | FAST-LIVO(2)、R3LIVE、MCD、M2DGR 等 ROS bag；**自采 LIC 评测集待发布** |
-| **输出** | `result/` 下映射与渲染结果 |
-| **许可** | GPL-3 |
-
-## 局限与风险
-
-- **重依赖与部署成本：** GPU + TensorRT + 双 catkin 工作空间，真机集成门槛高于纯 LIO（如 [FAST-LIO](./fast-lio.md)）。
-- **自采数据集未公开：** out-of-sequence NVS 定量结论暂难完全第三方复现。
-- **GPL-3 许可：** 衍生分发需注意传染性。
-- **与专用 LIVO 的定位差异：** 若只需厘米级定位、不需照片级地图，[FAST-LIVO2](https://github.com/hku-mars/FAST-LIVO2) 等更轻量；Gaussian-LIC2 的价值在 **辐射场地图 + 实时 LIC 跟踪** 一体。
-
 ## 结论
 
 **Gaussian-LIC2 把 LIC 3DGS-SLAM 从「能看清」推进到「几何也可用」：深度补全填盲区、LiDAR 深度监督守几何、高斯光度反馈稳退化跟踪，并在 RTX 4090 上维持实时。**
@@ -174,7 +142,18 @@ sequenceDiagram
 - **与辐射场 SLAM 谱系：** 相对 MonoGS / GS-SLAM（室内 RGB-D）与 GS-LIVM（非实时或几何弱），本文强调 **LIC + 实时 + 双模态 NVS**。
 - **下游：** 连续时间轨迹天然支持帧插值；高斯地图可快速抽网格，利于数字孪生与可视化，但障碍物几何仍须结合任务验证。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [state-estimation](../concepts/state-estimation.md)、[lidar-slam-lio-vio-selection](../comparisons/lidar-slam-lio-vio-selection.md)、[navigation-slam-autonomy-stack](../overview/navigation-slam-autonomy-stack.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限与风险
+
+- **重依赖与部署成本：** GPU + TensorRT + 双 catkin 工作空间，真机集成门槛高于纯 LIO（如 [FAST-LIO](./fast-lio.md)）。
+- **自采数据集未公开：** out-of-sequence NVS 定量结论暂难完全第三方复现。
+- **GPL-3 许可：** 衍生分发需注意传染性。
+- **与专用 LIVO 的定位差异：** 若只需厘米级定位、不需照片级地图，[FAST-LIVO2](https://github.com/hku-mars/FAST-LIVO2) 等更轻量；Gaussian-LIC2 的价值在 **辐射场地图 + 实时 LIC 跟踪** 一体。
+
+## 关联页面
 
 - [导航·SLAM 栈总览](../overview/navigation-slam-autonomy-stack.md) — Nav2 上游里程计/建图分层；辐射场 SLAM 属 **稠密感知建图** 支路
 - [LiDAR SLAM / LIO / VIO 选型](../comparisons/lidar-slam-lio-vio-selection.md) — 开源 LIC/LIVO 横向对照

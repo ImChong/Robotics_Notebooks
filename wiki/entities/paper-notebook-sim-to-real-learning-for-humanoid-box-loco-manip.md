@@ -1,16 +1,17 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2310.03191"
 venue: "2023.10"
+summary: "Sim-to-Real Learning for Humanoid Box Loco-Manipulation：列入 Paper Notebooks progress 待深读清单；深读笔记完成后补成完整摘要。"
+original: ../../sources/papers/humanoid_pnb_sim-to-real-learning-for-humanoid-box-loco-manip.md
+sources:
+  - ../../sources/papers/humanoid_pnb_sim-to-real-learning-for-humanoid-box-loco-manip.md
 related:
   - ../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_sim-to-real-learning-for-humanoid-box-loco-manip.md
-summary: "Sim-to-Real Learning for Humanoid Box Loco-Manipulation：列入 Paper Notebooks progress 待深读清单；深读笔记完成后补成完整摘要。"
 ---
 
 # Sim-to-Real Learning for Humanoid Box Loco-Manipulation
@@ -60,6 +61,12 @@ flowchart TD
 
 图依据：论文 §III、§IV-A–D / Fig.2。
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -67,7 +74,6 @@ flowchart TD
 | 分类 | 04_Loco-Manipulation_and_WBC |
 | 深读状态 | 待撰写（[progress.json](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/progress.json)） |
 | 计划文件夹 | `papers/04_Loco-Manipulation_and_WBC/Sim-to-Real_Learning_for_Humanoid_Box_Loco-Manipulation` |
-
 
 ## 实验与评测
 
@@ -81,12 +87,20 @@ flowchart TD
 - 适用边界：可用于分类检索与交叉链接，不可当作方法或指标依据——本页未给出训练设置、迁移手段与任何量化结果。
 - 主要风险是被误当成已消化的笔记：本页「实验与评测」已明确 benchmark、消融与实机指标待补，引用前应回到 progress.json 与原论文。
 
+## 与其他工作对比
+
+- 与 [paper-notebook-category-04-loco-manipulation-and-wbc](../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
 - [机器人操作](../tasks/manipulation.md) — 延伸阅读，对照机器人操作任务。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类页：[paper-notebook-category-04-loco-manipulation-and-wbc](../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

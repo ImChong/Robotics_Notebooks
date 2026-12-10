@@ -1,16 +1,15 @@
 ---
 type: entity
+project_id: proxy2policy
 tags: [paper, sustech, samsung]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-10
 arxiv: "2612.00289"
-venue: arXiv
-project_id: proxy2policy
-original:
-  - ../../sources/papers/proxy2policy_arxiv_2612_00289.md
+venue: "arXiv"
+summary: "从一张 RGB-D 图像建立够用的可交互三维代理，用它产生验证过的动作，再用沿这些动作渲染的几何条件生成腕视角训练视频。"
+original: ../../sources/papers/proxy2policy_arxiv_2612_00289.md
 sources:
   - ../../sources/papers/proxy2policy_arxiv_2612_00289.md
-summary: "从一张 RGB-D 图像建立够用的可交互三维代理，用它产生验证过的动作，再用沿这些动作渲染的几何条件生成腕视角训练视频。"
 ---
 
 # Proxy2Policy：用单张图像的代理场景合成机器人示范 / From a Single Image to Robot Policies via a Proxy Scene
@@ -60,6 +59,10 @@ flowchart LR
 | 项目 | 核查结果 |
 | --- | --- |
 | 源码运行时序图 | **不适用**：未核实可运行的官方项目源码。上述流程是论文方法，不代表复现通过。 |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 评测与对比
 

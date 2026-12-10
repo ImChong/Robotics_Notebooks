@@ -1,18 +1,14 @@
 ---
 type: entity
 project_id: otql-flow-policy-steering
-tags:
-  - paper
-  - rl
-  - flow-matching
-  - vla
-  - manipulation
-  - fine-tuning
-  - edinburgh
+tags: [paper, rl, flow-matching, vla, manipulation, fine-tuning, edinburgh]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2607.06262"
+summary: "OTQL（arXiv:2607.06262）：用优势加权的条件最优传输流匹配（wCOT-CFM）对次优 flow 策略做 RL 后训练并同时拉直积分路径，2 到 3 步推理；真机单任务 36% 到 86%，SmolVLA 38% 到 76%。"
 original: ../../sources/papers/otql-flow-policy-steering_arxiv_2607_06262.md
+sources:
+  - ../../sources/papers/otql-flow-policy-steering_arxiv_2607_06262.md
 related:
   - ../concepts/flow-matching-embodied-policy.md
   - ../methods/diffusion-policy.md
@@ -24,9 +20,6 @@ related:
   - ../concepts/safe-real-world-rl-fine-tuning.md
   - ../entities/paper-smolvla.md
   - ../entities/paper-rlinf-vla.md
-sources:
-  - ../../sources/papers/otql-flow-policy-steering_arxiv_2607_06262.md
-summary: "OTQL（arXiv:2607.06262）：用优势加权的条件最优传输流匹配（wCOT-CFM）对次优 flow 策略做 RL 后训练并同时拉直积分路径，2 到 3 步推理；真机单任务 36% 到 86%，SmolVLA 38% 到 76%。"
 ---
 
 # OTQL：Optimal Transport Q-Learning（arXiv:2607.06262）
@@ -94,6 +87,10 @@ flowchart TD
 - **半离线协议（§4.3）：** 每 10 个 rollout 才训练一次（每次 20k 步），训练期间不控制机器人。作者称这样减少人工监督时间，并允许更高的部署频率。
 - **调参提示（附录 C）：** lambda 过大使耦合集中在少数样本，有效 batch 变小、收敛慢（图 6 中 lambda=1.5）；过小则不偏向高优势样本。作者建议 chunk=10、episode 约 100 到 200 步时 lambda 取 0.4 到 1.0。
 - **代码：** 项目页未见代码仓库链接，本页未写 `code:`。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 评测证据与清单说法的对比核对
 

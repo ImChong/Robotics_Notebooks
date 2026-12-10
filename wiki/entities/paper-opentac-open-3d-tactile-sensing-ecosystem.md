@@ -1,24 +1,22 @@
 ---
 type: entity
-tags:
-  - paper
-  - cross-embodiment
-  - manipulation
-status: complete
-updated: 2026-10-29
-arxiv: "2610.31661"
 project_id: opentac-open-3d-tactile-sensing-ecosystem
-project: https://opentac.github.io
+tags: [paper, cross-embodiment, manipulation]
+status: complete
+updated: 2026-12-10
+arxiv: "2610.31661"
+project: "https://opentac.github.io"
+summary: "OpenTac：可定制、可扩展、可迁移的三维触觉感知开放生态（arXiv:2610.31661）：OpenTac 构建开放的三维触觉感知生态，重点支持传感器定制、规模化部署与跨设备迁移，并提供开源软硬件和演示资源。"
+original: ../../sources/papers/opentac-open-3d-tactile-sensing-ecosystem_arxiv_2610_31661.md
+sources:
+  - ../../sources/papers/opentac-open-3d-tactile-sensing-ecosystem_arxiv_2610_31661.md
+  - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md
+  - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
 related:
   - ../overview/senlanke-weekly-2026-10-19-23-manipulation-technology-map.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
   - ../overview/embodied-station-2026-10-29-58-papers-technology-map.md
-sources:
-  - ../../sources/papers/opentac-open-3d-tactile-sensing-ecosystem_arxiv_2610_31661.md
-  - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md
-  - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
-summary: "OpenTac：可定制、可扩展、可迁移的三维触觉感知开放生态（arXiv:2610.31661）：OpenTac 构建开放的三维触觉感知生态，重点支持传感器定制、规模化部署与跨设备迁移，并提供开源软硬件和演示资源。"
 ---
 
 # OpenTac：可定制、可扩展、可迁移的三维触觉感知开放生态
@@ -78,9 +76,9 @@ flowchart TD
 
 > We present OpenTac, a novel sensor and a full-stack ecosystem for tactile skins that are highly customizable, scalable, and readily deployed in downstream robot control and learning applications. Our core contribution is twofold.
 
-## 源码运行时序图
+## 工程实践
 
-**不适用**：arXiv 摘要页/评论给出项目页或外链（https://opentac.github.io）；未发现代码仓库链接，无可对齐的官方代码流程。
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 实验与评测
 
@@ -102,6 +100,10 @@ flowchart TD
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [senlanke-weekly-2026-10-19-23-manipulation-technology-map](../overview/senlanke-weekly-2026-10-19-23-manipulation-technology-map.md)
@@ -114,6 +116,7 @@ flowchart TD
 - [wechat_senlanke_weekly_manipulation_2026-10-19_23.md](../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md)
 - [arXiv:2610.31661](https://arxiv.org/abs/2610.31661)
 - [arXiv PDF](https://arxiv.org/pdf/2610.31661)：已通读方法部分：摘要、§1 引言、§3 方法（3.1 传感器原理、3.2 OpenTac-CAD、3.3 Sim、3.4 Transfer、3.5 Xampling）；实验与附录未读
+- [wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29](../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md)
 
 ## 推荐继续阅读
 

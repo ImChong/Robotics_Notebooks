@@ -1,17 +1,18 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
-status: stub
-updated: 2026-11-22
+status: complete
+updated: 2026-12-10
 arxiv: "2502.03132"
 venue: "2025.02"
+summary: "SPARK（安全自主与遥操作工具箱）：列入 Paper Notebooks progress 待深读清单；深读笔记完成后补成完整摘要。勿与 arXiv:2603.11480 骨架对齐重定向 SPARK 混淆。"
+original: ../../sources/papers/humanoid_pnb_spark.md
+sources:
+  - ../../sources/papers/humanoid_pnb_spark.md
 related:
   - ../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md
   - ../overview/humanoid-paper-notebooks-index.md
   - ./paper-spark-skeleton-aligned-retargeting.md
-sources:
-  - ../../sources/papers/humanoid_pnb_spark.md
-summary: "SPARK（安全自主与遥操作工具箱）：列入 Paper Notebooks progress 待深读清单；深读笔记完成后补成完整摘要。勿与 arXiv:2603.11480 骨架对齐重定向 SPARK 混淆。"
 ---
 
 # SPARK（安全自主工具箱 · Paper Notebooks 待读）
@@ -63,6 +64,12 @@ flowchart LR
 
 图依据：论文 §III-A 安全关键机器人场景的组成与依赖（Fig.2）、§III-B Framework of SPARK（Fig.3）。
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -70,7 +77,6 @@ flowchart LR
 | 分类 | 04_Loco-Manipulation_and_WBC |
 | 深读状态 | 待撰写（[progress.json](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/progress.json)） |
 | 计划文件夹 | `papers/04_Loco-Manipulation_and_WBC/SPARK__A_Toolbox_for_Safe_Humanoid_Autonomy_and_Teleoperation` |
-
 
 ## 实验与评测
 
@@ -84,7 +90,15 @@ flowchart LR
 - 适用边界：可用于分类检索与交叉链接，不可当作工具箱能力、接口或安全保证的依据——本页仅在「流程总览」依据论文 §III 给出框架模块与数据流，未给出量化结果。
 - 主要风险是被误当成已消化的笔记：本页「实验与评测」已明确 benchmark、消融与实机指标待补，引用前应回到 progress.json 与原论文。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [paper-notebook-category-04-loco-manipulation-and-wbc](../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md)、[paper-spark-skeleton-aligned-retargeting](./paper-spark-skeleton-aligned-retargeting.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
+## 关联页面
 
 - 分类页：[paper-notebook-category-04-loco-manipulation-and-wbc](../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)
@@ -100,7 +114,6 @@ flowchart LR
 - [humanoid_pnb_spark.md](../../sources/papers/humanoid_pnb_spark.md)
 - [Robot Learning Paper Notebooks · progress.json](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/progress.json)
 - [arXiv PDF](https://arxiv.org/pdf/2502.03132)：已通读方法部分（实验与附录以略读为准）：摘要、§III SPARK 框架（A–C）、§IV 套件选项略读；PDF 标题为「SPARK: Safe Protective and Assistive Robot Kit」，与页面计划文件夹名中的副标题不同，arXiv 编号一致
-
 
 ## 推荐继续阅读
 

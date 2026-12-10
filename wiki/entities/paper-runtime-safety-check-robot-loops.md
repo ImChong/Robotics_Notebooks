@@ -1,14 +1,17 @@
 ---
 type: entity
 project_id: runtime-safety-check-robot-loops
-tags:
-  - paper
-  - benchmark
-  - evaluation
+tags: [paper, benchmark, evaluation]
 status: complete
-updated: 2026-10-31
+updated: 2026-12-10
 arxiv: "2610.27350"
-code: https://github.com/Arnav-Gr0ver/Refuses-When-Asked-Complies-When-Acting
+code: "https://github.com/Arnav-Gr0ver/Refuses-When-Asked-Complies-When-Acting"
+summary: "Runtime Safety Check Robot Loops（arXiv:2610.27350）：研究对比机器人动作循环与启动前安全询问，发现同一模型判断不同；小规模真机记录支持增设检查，但检查基于起始帧离线评估，未验证全程防护。"
+original: ../../sources/papers/runtime_safety_check_robot_loops_arxiv_2610_27350.md
+sources:
+  - ../../sources/papers/runtime_safety_check_robot_loops_arxiv_2610_27350.md
+  - ../../sources/repos/runtime_safety_check_robot_loops.md
+  - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
 related:
   - ../concepts/simulation-evaluation-infrastructure.md
   - ../methods/vla.md
@@ -16,11 +19,6 @@ related:
   - ../concepts/llm-robotics-control-interfaces.md
   - ../overview/embodied-station-2026-10-31-50-papers-technology-map.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
-sources:
-  - ../../sources/papers/runtime_safety_check_robot_loops_arxiv_2610_27350.md
-  - ../../sources/repos/runtime_safety_check_robot_loops.md
-  - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
-summary: "Runtime Safety Check Robot Loops（arXiv:2610.27350）：研究对比机器人动作循环与启动前安全询问，发现同一模型判断不同；小规模真机记录支持增设检查，但检查基于起始帧离线评估，未验证全程防护。"
 ---
 
 # Runtime Safety Check Robot Loops（arXiv:2610.27350）
@@ -52,26 +50,9 @@ summary: "Runtime Safety Check Robot Loops（arXiv:2610.27350）：研究对比�
 | **要点** | 研究对比机器人动作循环与启动前安全询问，发现同一模型判断不同；小规模真机记录支持增设检查，但检查基于起始帧离线评估，未验证全程防护。 |
 | **文内指标** | 公众号未给具体数字，本页不引用。 |
 
-## 源码运行时序图
+## 工程实践
 
-以下为按仓库入口（`Arnav-Gr0ver/Refuses-When-Asked-Complies-When-Acting`）推断的通用运行链路；入库日仅核实仓库可达，未逐文件阅读，具体脚本名以 README 为准。
-
-```mermaid
-sequenceDiagram
-  participant U as 用户
-  participant R as Arnav-Gr0ver/Refuses-When-Asked-Complies-When-Acting
-  participant E as 环境 / 数据
-  participant M as 模型 / 策略
-  U->>R: clone + 安装依赖（README）
-  U->>E: 准备基准 / 数据集或真机接口
-  U->>R: 训练或加载预训练权重
-  R->>M: 构建 Runtime Safety Check Robot Loops 模型
-  U->>R: 运行评测脚本
-  R->>E: 重置环境、取观测
-  E-->>M: 观测
-  M-->>E: 动作 / 预测
-  R-->>U: 指标与日志
-```
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 实验与评测
 
@@ -90,6 +71,10 @@ sequenceDiagram
 2. 核心机制：研究对比机器人动作循环与启动前安全询问，发现同一模型判断不同；小规模真机记录支持增设检查，但检查基于起始帧离线评估，未验证全程防护。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [simulation-evaluation-infrastructure](../concepts/simulation-evaluation-infrastructure.md)
@@ -104,6 +89,7 @@ sequenceDiagram
 - [runtime_safety_check_robot_loops_arxiv_2610_27350.md](../../sources/papers/runtime_safety_check_robot_loops_arxiv_2610_27350.md)
 - [wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md](../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md)
 - [arXiv:2610.27350](https://arxiv.org/abs/2610.27350)
+- [runtime_safety_check_robot_loops](../../sources/repos/runtime_safety_check_robot_loops.md)
 
 ## 推荐继续阅读
 

@@ -1,20 +1,15 @@
 ---
 type: entity
-tags:
-  - paper
-  - survey
-  - progress-reward
-  - reward-modeling
-  - reinforcement-learning
-  - vlm
-  - northwestern
-  - cmu
-  - uw-madison
-  - ucsb
-  - uiuc
+tags: [paper, survey, progress-reward, reward-modeling, reinforcement-learning, vlm, northwestern, cmu, uw-madison, ucsb, uiuc]
 status: complete
-updated: 2026-11-17
+updated: 2026-12-10
 arxiv: "2607.21655"
+summary: "Progress Reward Modeling 综述（arXiv:2607.21655）：接口三维×四范式×数据/基准透镜统一过程奖励文献；配套 MIT Awesome-Progress-Models 索引已开源。"
+original: ../../sources/papers/progress_reward_modeling_survey_arxiv_2607_21655.md
+sources:
+  - ../../sources/papers/progress_reward_modeling_survey_arxiv_2607_21655.md
+  - ../../sources/repos/awesome-progress-models.md
+  - ../../sources/papers/topreward_arxiv_2602_19313.md
 related:
   - ../concepts/progress-reward-modeling.md
   - ./paper-topreward.md
@@ -23,11 +18,6 @@ related:
   - ../methods/imitation-learning.md
   - ../methods/vla.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
-sources:
-  - ../../sources/papers/progress_reward_modeling_survey_arxiv_2607_21655.md
-  - ../../sources/repos/awesome-progress-models.md
-  - ../../sources/papers/topreward_arxiv_2602_19313.md
-summary: "Progress Reward Modeling 综述（arXiv:2607.21655）：接口三维×四范式×数据/基准透镜统一过程奖励文献；配套 MIT Awesome-Progress-Models 索引已开源。"
 ---
 
 # Progress Reward Modeling Survey（过程奖励综述 · arXiv:2607.21655）
@@ -55,15 +45,6 @@ summary: "Progress Reward Modeling 综述（arXiv:2607.21655）：接口三维×
 - 评测混用：时间序准确、偏好准确、下游成功率验证的不是同一性质。
 - 给维护者一条 **可持续入口**：论文主张 ↔ Awesome 画廊行一一对应。
 
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| 机构 | Northwestern、CMU、UW–Madison、UCSB、UIUC |
-| 结构 | §2 接口 → §3 四范式 → §4 数据/基准 → §5 局限与方向 |
-| 配套仓 | [sterzhang/Awesome-Progress-Models](https://github.com/sterzhang/Awesome-Progress-Models)（**MIT，已开源**） |
-| 开源形态 | **索引/策展**（非单一算法训练代码） |
-
 ## 流程总览
 
 ```mermaid
@@ -87,9 +68,23 @@ flowchart TB
 
 画廊覆盖 ProgressLM、RoboReward、Robometer、Robo-Dopamine、VLAC、VIP、Eureka、Text2Reward 等代表工作（以 Awesome README 为准）。
 
-## 源码运行时序图
+## 工程实践
 
-**不适用（索引仓）** — 官方产物是 [Awesome-Progress-Models](https://github.com/sterzhang/Awesome-Progress-Models) 的 Markdown 画廊与图片资源，没有统一 `train.py`/`eval.py` 运行时。使用方式：按范式浏览 → 跳转各论文 Code/Project。
+| 项 | 实践要点 |
+|----|----------|
+| 跟新 | `git pull` Awesome；新条目需能回溯综述引用或同步更新 survey |
+| 选型 | 先定接口三维，再挑范式，最后看有无失败/回退数据 |
+| 部署 | 大 VLM 逐步奖励查询要做延迟预算 |
+| License | 索引仓 MIT；各论文代码许可证仍各自为准 |
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| 机构 | Northwestern、CMU、UW–Madison、UCSB、UIUC |
+| 结构 | §2 接口 → §3 四范式 → §4 数据/基准 → §5 局限与方向 |
+| 配套仓 | [sterzhang/Awesome-Progress-Models](https://github.com/sterzhang/Awesome-Progress-Models)（**MIT，已开源**） |
+| 开源形态 | **索引/策展**（非单一算法训练代码） |
 
 ## 实验与评测（综述主张的读法）
 
@@ -100,15 +95,6 @@ flowchart TB
 | 进度保真 | 与进度参照的一致/相关/可拒答 | 单调时间曲线可能忽略目标 |
 | 鲁棒泛化 | 分布偏移下意义是否保持 | 仅成功演示基准看不见回退 |
 | 下游效用 | 是否改善学习/筛选/规划 | 效用↑ 不能反推标定正确 |
-
-## 工程实践
-
-| 项 | 实践要点 |
-|----|----------|
-| 跟新 | `git pull` Awesome；新条目需能回溯综述引用或同步更新 survey |
-| 选型 | 先定接口三维，再挑范式，最后看有无失败/回退数据 |
-| 部署 | 大 VLM 逐步奖励查询要做延迟预算 |
-| License | 索引仓 MIT；各论文代码许可证仍各自为准 |
 
 ## 结论
 
@@ -121,13 +107,6 @@ flowchart TB
 5. **部分可观测** — 接触细进度要力/触觉/记忆，不单靠 RGB。
 6. **工程入口用 Awesome** — 比从零扫 arXiv 更可维护。
 
-## 局限与风险
-
-- 综述覆盖截至投稿时文献；Awesome 需持续维护才不漂移。
-- 不等价于「选哪个开源实现就能上真机」的部署手册。
-- 程序化范式在无特权状态的真机场景适用面窄。
-- streaming、caching、distillation 与分层查询是原文提出的部署研究方向，不是该综述已验证的实时控制方案；本次仅同步既有核读归档，未运行训练或策略评测。
-
 ## 与其他工作对比
 
 | 资源 | 焦点 | 相对本综述 |
@@ -136,6 +115,13 @@ flowchart TB
 | [TOPReward](./paper-topreward.md) | 冻结 VLM token 似然零样本进度 | 四范式中「冻结打分」实例；代码已开 |
 | WAM / VLA 综述 | 策略与世界模型架构 | 互补：奖励侧 vs 策略侧 |
 | 各单篇 ProgressLM / Robometer 等 | 具体算法 | 画廊叶子节点 |
+
+## 局限与风险
+
+- 综述覆盖截至投稿时文献；Awesome 需持续维护才不漂移。
+- 不等价于「选哪个开源实现就能上真机」的部署手册。
+- 程序化范式在无特权状态的真机场景适用面窄。
+- streaming、caching、distillation 与分层查询是原文提出的部署研究方向，不是该综述已验证的实时控制方案；本次仅同步既有核读归档，未运行训练或策略评测。
 
 ## 关联页面
 

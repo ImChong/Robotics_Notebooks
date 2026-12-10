@@ -1,28 +1,33 @@
 ---
 type: entity
-tags: [paper, humanoid, fall-recovery, perception, motion-steering, unitree-g1]
-status: draft
-updated: 2026-10-29
 project_id: rise-humanoid-fall-recovery
+tags: [paper, humanoid, fall-recovery, perception, motion-steering, unitree-g1]
+status: complete
+updated: 2026-12-10
 arxiv: "2610.30061"
-project: https://osheraz.github.io/RISE/
+project: "https://osheraz.github.io/RISE/"
+summary: "RISE uses visual prediction of future body states and test-time task costs to steer how a fallen Unitree G1 recovers, without retraining for each recovery objective."
+original: ../../sources/papers/rise_fall_recovery_arxiv_2610_30061.md
+sources:
+  - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md
+  - ../../sources/papers/rise_fall_recovery_arxiv_2610_30061.md
+  - ../../sources/sites/osheraz-rise.md
+  - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
 related:
   - ../queries/robot-perception-stack-selection-loop.md
   - ./paper-host-humanoid-standingup.md
   - ./paper-unified-walk-run-recovery-sdamp.md
   - ./unitree-g1.md
   - ../overview/embodied-station-2026-10-29-58-papers-technology-map.md
-sources:
-  - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md
-  - ../../sources/papers/rise_fall_recovery_arxiv_2610_30061.md
-  - ../../sources/sites/osheraz-rise.md
-  - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
-summary: "RISE uses visual prediction of future body states and test-time task costs to steer how a fallen Unitree G1 recovers, without retraining for each recovery objective."
 ---
 
 # RISE：感知式人形起身的测试时运动引导
 
 **一句话定义：** RISE 把未来身体状态作为可引导的运动意图，在测试时按目标路径、朝向或起身速度选择人形机器人的起身方式。
+
+## 一句话定义
+
+**RISE：感知式人形起身的测试时运动引导**：RISE uses visual prediction of future body states and test-time task costs to steer how a fallen Unitree G1 recovers, without retraining for each recovery objective.
 
 ## 英文缩写速查
 
@@ -69,6 +74,16 @@ RISE 先从兼容动作片段构建可组合的恢复动作库，再训练动作
 - **动作词汇：** 教师策略学习执行参考恢复动作；词汇与反馈解码器从教师执行中学习运动表示。
 - **测试时引导：** 视觉规划器使用任务代价引导未来身体状态，覆盖目标朝向、起身速度及路径。
 
+## 工程实践
+
+- 输入需要包含身体状态及视觉深度观测，才能利用地形与障碍信息。
+- 如果任务要求指定恢复方向或通行路线，测试时任务代价可作为可调接口。
+- **代码不适用：** 项目页标注 “Code Coming soon”，本次核查没有可运行官方代码入口。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验与评测
 
 论文摘要报告了仿真中的多样化恢复、地形适应、无需重训的测试时引导，以及 Unitree G1 真机演示。项目页展示深度感知绕障与不同恢复路线。详细量化结果应回到论文全文表格核对。
@@ -80,12 +95,6 @@ RISE 先从兼容动作片段构建可组合的恢复动作库，再训练动作
 | RISE | 感知 + 未来状态意图引导 | 测试时指定路径、朝向或速度 |
 | [HoST](./paper-host-humanoid-standingup.md) | 多初始姿态的多阶段强化学习起身 | 策略按学到的奖励恢复 |
 | [SD-AMP](./paper-unified-walk-run-recovery-sdamp.md) | AMP 先验统一走、跑与起身 | 统一运动策略内恢复 |
-
-## 工程实践
-
-- 输入需要包含身体状态及视觉深度观测，才能利用地形与障碍信息。
-- 如果任务要求指定恢复方向或通行路线，测试时任务代价可作为可调接口。
-- **代码不适用：** 项目页标注 “Code Coming soon”，本次核查没有可运行官方代码入口。
 
 ## 结论
 
@@ -117,6 +126,8 @@ RISE 先从兼容动作片段构建可组合的恢复动作库，再训练动作
 - [RISE 官方项目页归档](../../sources/sites/osheraz-rise.md)
 - [arXiv:2610.30061](https://arxiv.org/abs/2610.30061)
 - [arXiv PDF](https://arxiv.org/pdf/2610.30061)：已通读方法部分（实验与附录以略读为准）：摘要、§I 引言、§II 相关工作、§III 方法（A–D）、§IV-A 实验设定
+- [wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md)
+- [wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29](../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md)
 
 ## 推荐继续阅读
 

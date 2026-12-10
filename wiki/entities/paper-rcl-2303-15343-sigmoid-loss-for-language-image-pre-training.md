@@ -2,11 +2,16 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2303.15343"
 venue: "ICCV 2023"
-code: https://github.com/google-research/big_vision
+code: "https://github.com/google-research/big_vision"
 summary: "RCL Awesome WAM 清单收录（Components of WAMs）；细节以原文 PDF / 项目页为准。"
+original: ../../sources/papers/rcl_awesome_wam_2303_15343_sigmoid-loss-for-language-image-pre-trai.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_2303_15343_sigmoid-loss-for-language-image-pre-trai.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -14,10 +19,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_2303_15343_sigmoid-loss-for-language-image-pre-trai.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # Sigmoid Loss for Language Image Pre-Training
@@ -62,6 +63,33 @@ flowchart TD
 
 图依据：论文 §3.2 Sigmoid 损失、§3.3 分块实现 / Algorithm 1、Fig.1
 
+## 核心机制（归纳）
+
+### 策展导读要点
+
+RCL Awesome WAM 清单收录（Components of WAMs）；细节以原文 PDF / 项目页为准。
+
+本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
+
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `google-research/big_vision` 提供基准运行与评测脚本 `big_vision/trainers/proj/paligemma/run.py`、`big_vision/configs/proj/clippo/train_clippo.py` 与 `big_vision/train.py`（检出入口符号 `Evaluator, load_model, get_config`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as big_vision/trainers/proj/paligemma/run.py
+    participant HARN as big_vision/configs/proj/clippo/train_clippo.py
+    participant AGT as big_vision/train.py
+    participant MET as absl
+    RUN->>HARN: Load benchmark manifest and task suite via load_model
+    HARN->>AGT: Dispatch task observation and query Evaluator
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -72,14 +100,6 @@ flowchart TD
 | 论文 | <https://openaccess.thecvf.com/content/ICCV2023/html/Zhai_Sigmoid_Loss_for_Language_Image_Pre-Training_ICCV_2023_paper.html> |
 | 代码/项目 | <https://github.com/google-research/big_vision> |
 | 子类 / 象限 | 视觉编码器与表征 · 语言与VLM Backbone · 不适用 |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-RCL Awesome WAM 清单收录（Components of WAMs）；细节以原文 PDF / 项目页为准。
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
 
 ## 评测与指标
 
@@ -101,7 +121,7 @@ RCL Awesome WAM 清单收录（Components of WAMs）；细节以原文 PDF / 项
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

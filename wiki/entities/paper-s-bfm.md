@@ -1,13 +1,15 @@
 ---
 type: entity
+project_id: s-bfm
 tags: [paper, humanoid, bfm, whole-body-control, motion-tracking, reinforcement-learning, imitation-learning, hkust-gz, ntu, smsu-bit, agibot]
 status: complete
-updated: 2026-11-24
-project_id: s-bfm
+updated: 2026-12-10
 arxiv: "2611.27552"
 venue: "arXiv v1 (2026-11-20)"
-original: ../../sources/papers/s_bfm_arxiv_2611_27552.md
 summary: "S-BFM 用空间约束 FB 表征、时间条件闭环蒸馏和生成式微调，将稀疏目标姿态、世界系位置、朝向及到达时间转换为全身 PD 关节目标；仿真 G1 与真机 AGIBOT A3 验证。"
+original: ../../sources/papers/s_bfm_arxiv_2611_27552.md
+sources:
+  - ../../sources/papers/s_bfm_arxiv_2611_27552.md
 related:
   - ../concepts/behavior-foundation-model.md
   - ../concepts/whole-body-control.md
@@ -16,8 +18,6 @@ related:
   - ../tasks/locomotion.md
   - ./paper-bfm-zero.md
   - ./nvidia-sonic.md
-sources:
-  - ../../sources/papers/s_bfm_arxiv_2611_27552.md
 ---
 
 # S-BFM：基于稀疏时空目标的人形机器人行为基础模型 / A Behavioral Foundation Model for Humanoid Control from Sparse Spatiotemporal Goals
@@ -37,16 +37,6 @@ S-BFM 是从稀疏时空目标直接生成全身过渡动作的低层控制器�
 | MPJPE | Mean Per-Joint Position Error | 平均关节位置误差 |
 | AR / OTR | Arrival Rate / On-Time Rate | 到达率 / 准时到达率 |
 | DAgger | Dataset Aggregation | 学生访问状态上的教师标注 |
-
-## 核心信息
-
-| 字段 | 内容 |
-|---|---|
-| 论文 | [arXiv:2611.27552v1](https://arxiv.org/abs/2611.27552)，2026-11-20 |
-| 机构 | 香港科技大学（广州）、南洋理工大学、深圳北理莫斯科大学、智元机器人（AGIBOT） |
-| 作者 | Kun Yang、Xuanyu Chen、Jing Tan、Yanjing Liu、Yubo Zhao、Renjing Xu、Addison Lin Wang |
-| 平台 | Unitree G1（29 DoF）仿真；AGIBOT A3 真机 |
-| 开放状态 | 2026-11-24 未发现官方项目页、可运行 S-BFM 源码或权重链接 |
 
 ## 为什么重要
 
@@ -106,6 +96,30 @@ flowchart TB
 
 用蒸馏自 Kimodo 的条件运动生成器，在相同端点姿态下改变距离与时长，结合文本模板及数值约束生成不同过渡；经边界一致性与物理跟踪筛选后，与真实运动混合继续蒸馏。新时序生成参考使用 0.6 s 教师预览，其他参考保持 0.02 s 单步目标。部署不需要生成器、密集教师或空间 readout（Eq. 12–13）。
 
+## 工程实践
+
+| 项目 | 部署与复现边界 |
+|---|---|
+| 输入 | 本体观测、估计根位姿、观测及动作历史、目标 code、剩余时间、保持模式 |
+| 输出 | 关节目标，交给低层 PD 控制 |
+| 频率 | 论文仿真控制 50 Hz；不据此推断真机总线频率 |
+| 状态估计 | 根位姿在初始坐标系中统一，实际系统须关注估计漂移 |
+| 源码运行时序图 | **不适用**：截至 2026-11-24 未找到官方可运行实现，流程总览仅基于论文方法，不声称代码级验证 |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|---|---|
+| 论文 | [arXiv:2611.27552v1](https://arxiv.org/abs/2611.27552)，2026-11-20 |
+| 机构 | 香港科技大学（广州）、南洋理工大学、深圳北理莫斯科大学、智元机器人（AGIBOT） |
+| 作者 | Kun Yang、Xuanyu Chen、Jing Tan、Yanjing Liu、Yubo Zhao、Renjing Xu、Addison Lin Wang |
+| 平台 | Unitree G1（29 DoF）仿真；AGIBOT A3 真机 |
+| 开放状态 | 2026-11-24 未发现官方项目页、可运行 S-BFM 源码或权重链接 |
+
 ## 实验与评测
 
 论文 §4、表 1–4，未独立复现。仿真为 29 DoF G1、MuJoCo 50 Hz 控制与 2 ms 物理步长，评测动作来自 LAFAN、BONES-SEED。
@@ -136,16 +150,6 @@ S-BFM 将空间到达与过渡节奏统一到低层策略，但准时到达仍�
 - P3 在短时指令下大幅改善目标保持，但并非所有消融指标都单调提升。
 - 实际部署需区分 AR、OTR、Reach 与 Hold5，不能用单一成功率概括。
 - 高层可以考虑稀疏姿态和时间接口，当前论文尚未验证 VLA/WAM 集成。
-
-## 工程实践
-
-| 项目 | 部署与复现边界 |
-|---|---|
-| 输入 | 本体观测、估计根位姿、观测及动作历史、目标 code、剩余时间、保持模式 |
-| 输出 | 关节目标，交给低层 PD 控制 |
-| 频率 | 论文仿真控制 50 Hz；不据此推断真机总线频率 |
-| 状态估计 | 根位姿在初始坐标系中统一，实际系统须关注估计漂移 |
-| 源码运行时序图 | **不适用**：截至 2026-11-24 未找到官方可运行实现，流程总览仅基于论文方法，不声称代码级验证 |
 
 ## 局限与风险
 

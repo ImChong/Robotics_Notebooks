@@ -1,16 +1,15 @@
 ---
 type: entity
-title: "RoboImagine"
 project_id: roboimagine
-arxiv: "2611.07850"
-tags:
-  - paper
-  - world-model
-  - rl
-  - manipulation
+tags: [paper, world-model, rl, manipulation]
 status: complete
-updated: 2026-11-09
-code: https://github.com/Alexander-wu/RoboImagine
+updated: 2026-12-10
+arxiv: "2611.07850"
+code: "https://github.com/Alexander-wu/RoboImagine"
+summary: "RoboImagine（arXiv:2611.07850）：对自回归机器人世界模型做后训练，用分组多样化束搜索生成候选未来，以冻结多模态评判器的成对语义偏好加像素 / 感知一致性构造组相对优势；RT-1 上相对继续 SFT 提高 1.26 dB PSNR，但训练开销约 27 倍，且仅验证离线视频预测。"
+original: ../../sources/papers/roboimagine_arxiv_2611_07850.md
+sources:
+  - ../../sources/papers/roboimagine_arxiv_2611_07850.md
 related:
   - ../methods/generative-world-models.md
   - ../methods/grpo.md
@@ -20,11 +19,7 @@ related:
   - ./paper-ctrl-world.md
   - ./paper-rt-1.md
   - ./robocasa.md
-sources:
-  - ../../sources/papers/roboimagine_arxiv_2611_07850.md
-original:
-  - ../../sources/papers/roboimagine_arxiv_2611_07850.md
-summary: "RoboImagine（arXiv:2611.07850）：对自回归机器人世界模型做后训练，用分组多样化束搜索生成候选未来，以冻结多模态评判器的成对语义偏好加像素 / 感知一致性构造组相对优势；RT-1 上相对继续 SFT 提高 1.26 dB PSNR，但训练开销约 27 倍，且仅验证离线视频预测。"
+title: RoboImagine
 ---
 
 # RoboImagine（arXiv:2611.07850）
@@ -75,6 +70,30 @@ flowchart TD
 5. **融合与优化（§3.3–3.4）：** 两分支组内标准化后按 (wJ, wV)=(0.25, 0.75) 加权，再做组内标准化得优势；裁剪比 η=0.2、双重裁剪 3、λ_KL=1e-3；只更新主干与文本交叉注意力；奖励与统计量均不反传，不需要穿过评判器或解码器求导。
 6. **理论补充（§3.5、附录 E）：** 在固定候选集上，奖励梯度可写成候选间 (r_i−r_j)(v_i−v_j) 的成对差分形式；全部奖励相同或全部候选得分梯度相同时该梯度为零。这只是对经验替代目标的恒等式，不证明收敛或性能（论文自己也说差异不保证非零梯度）。
 
+## 工程实践
+
+- **默认配置（§4.1、附录 A.3 表 6）：** AdamW、学习率 1e-6、全局批大小 8、500 次更新；训练时每个候选 10 帧，评测 32 帧、帧级普通束宽 4；评测不使用评判器或真值未来。
+- **BridgeV2 的初始化与选点：** 先视觉 - 动作 SFT，再 500 次文本适配更新；后训练学习率 2e-7，按 32 条验证轨迹上的 LPIPS 选检查点（附录 A.2–A.3）。
+- **复现入口（附录 D，论文自述）：** 仓库含模型实现、推理接口与实验源码；Hugging Face 含各数据集的主 / SFT 预测器与演示输入；并**不含**每个消融检查点与完整缓存。我入库日未打开这些链接核实。
+- **硬件（附录 C.6）：** 窗口效率测量用 4 张 H20，峰值显存 W=6 约 2.3 GiB（§4.5）。
+
+### 源码运行时序图
+
+官方仓库 `Alexander-wu/RoboImagine` 提供基准运行与评测脚本 `experiments/executed_sources/rt1_hybrid/judge_client.py`、`experiments/executed_sources/rt1_visual/judge_client.py` 与 `experiments/executed_sources/rt1_semantic/judge_client.py`（检出入口符号 `Judge`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as experiments/executed_sources/rt1_hybrid/judge_cl
+    participant HARN as experiments/executed_sources/rt1_visual/judge_cl
+    participant AGT as experiments/executed_sources/rt1_semantic/judge_
+    participant MET as common
+    RUN->>HARN: Load benchmark manifest and task suite via main
+    HARN->>AGT: Dispatch task observation and query Judge
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
+
 ## 关键结果（均为论文数字）
 
 | 内容 | 数字 | 出处 |
@@ -109,12 +128,17 @@ flowchart TD
 | RoboAlign-R1 | 评判器给单个视频绝对打分；RoboImagine 改为组内成对比较，RoboAlign-Judge 总分 8.98 对 8.52（表 1） |
 | [iVideoGPT](./paper-sa-2405-15223-ivideogpt-interactive-videogpts-are-scalable-wor.md) | RoboImagine 的视觉编码沿用 iVideoGPT 式上下文条件双分支编码器加 FSQ（§3.1），新增的是后训练阶段而非架构 |
 
-## 工程实践
+## 与周报说法的核对
 
-- **默认配置（§4.1、附录 A.3 表 6）：** AdamW、学习率 1e-6、全局批大小 8、500 次更新；训练时每个候选 10 帧，评测 32 帧、帧级普通束宽 4；评测不使用评判器或真值未来。
-- **BridgeV2 的初始化与选点：** 先视觉 - 动作 SFT，再 500 次文本适配更新；后训练学习率 2e-7，按 32 条验证轨迹上的 LPIPS 选检查点（附录 A.2–A.3）。
-- **复现入口（附录 D，论文自述）：** 仓库含模型实现、推理接口与实验源码；Hugging Face 含各数据集的主 / SFT 预测器与演示输入；并**不含**每个消融检查点与完整缓存。我入库日未打开这些链接核实。
-- **硬件（附录 C.6）：** 窗口效率测量用 4 张 H20，峰值显存 W=6 约 2.3 GiB（§4.5）。
+| 周报（具身运控lab，Y21u 来源）说法 | 核对 |
+|------|------|
+| 机构「待核实」 | 补全：CMU、纽约城市学院、NTU、UW-Madison、UC Merced（论文首页脚注） |
+| 世界模型只优化视频重建误差 | 与论文引言一致（最大似然 / 重建 / 感知目标），但论文并非说「只」优化重建；RLVR-World、RoboAlign-R1 已有奖励式后训练 |
+| 为相同动作条件生成多个候选 | 一致，且方法名是 GDBS，4 候选 |
+| 语义偏好 + 像素误差 + 感知一致性 + 组相对优势 | 一致 |
+| PSNR +1.26 dB | 一致，但**基准是继续 SFT**，非任意基线；绝对值 22.57 dB |
+| LPIPS −11.93% | 摘要一致，同为相对继续 SFT；相对共享初始化为 −11.15%（图 8） |
+| 周报未提 | 代价是约 27 倍训练 GPU 小时；仅离线视频预测，无闭环验证 |
 
 ## 局限与风险
 
@@ -132,18 +156,6 @@ flowchart TD
 - 奖励融合权重 (0.25, 0.75) 与等权 L1+LPIPS 为经验选择（附录 B.4 承认），论文未给出权重敏感性扫描。
 - 仅视觉反馈在所有视觉指标上最好（表 3A）；混合反馈的收益主要体现在外部 Qwen 评分（8.30 vs 7.97），而 Qwen 与训练用评判器同属 Qwen3-VL 系，二者是否相互独立我无法确认（推测存在共同偏差的可能）。
 - 视觉奖励依赖真值未来帧，所以这是有真值数据的后训练，不适用于无真值的在线想象场景。
-
-## 与周报说法的核对
-
-| 周报（具身运控lab，Y21u 来源）说法 | 核对 |
-|------|------|
-| 机构「待核实」 | 补全：CMU、纽约城市学院、NTU、UW-Madison、UC Merced（论文首页脚注） |
-| 世界模型只优化视频重建误差 | 与论文引言一致（最大似然 / 重建 / 感知目标），但论文并非说「只」优化重建；RLVR-World、RoboAlign-R1 已有奖励式后训练 |
-| 为相同动作条件生成多个候选 | 一致，且方法名是 GDBS，4 候选 |
-| 语义偏好 + 像素误差 + 感知一致性 + 组相对优势 | 一致 |
-| PSNR +1.26 dB | 一致，但**基准是继续 SFT**，非任意基线；绝对值 22.57 dB |
-| LPIPS −11.93% | 摘要一致，同为相对继续 SFT；相对共享初始化为 −11.15%（图 8） |
-| 周报未提 | 代价是约 27 倍训练 GPU 小时；仅离线视频预测，无闭环验证 |
 
 ## 关联页面
 

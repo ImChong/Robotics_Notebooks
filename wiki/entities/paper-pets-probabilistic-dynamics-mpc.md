@@ -2,16 +2,18 @@
 type: entity
 tags: [paper, world-models, survey-curated, embodied-wm-six-routes]
 status: complete
-updated: 2026-08-25
+updated: 2026-12-10
 arxiv: "1805.12114"
+summary: "PETS（具身世界模型六路线专题）：概率动力学集成+不确定性传播增强 CEM，真机样本高效 MBRL 代表。"
+original: ../../sources/papers/pets-probabilistic-dynamics-mpc_arxiv_1805_12114.md
+sources:
+  - ../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
+  - ../../sources/papers/pets-probabilistic-dynamics-mpc_arxiv_1805_12114.md
 related:
   - ../overview/embodied-wm-six-routes-technology-map.md
   - ../overview/embodied-wm-route-planning.md
   - ../methods/generative-world-models.md
   - ../concepts/world-action-models.md
-sources:
-  - ../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
-summary: "PETS（具身世界模型六路线专题）：概率动力学集成+不确定性传播增强 CEM，真机样本高效 MBRL 代表。"
 ---
 
 # PETS
@@ -55,6 +57,12 @@ flowchart TD
 
 图依据：论文 §4 Uncertainty-aware dynamics models（PE）/ §5 Planning and control（TS、CEM）/ §6 Algorithm 1
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 项 | 内容 |
@@ -83,6 +91,10 @@ flowchart TD
 - **对照要点**：PETS 用 **概率集成显式建模模型不确定性**，把不确定性直接写进 MPC 目标；视觉/隐空间路线则先解决「从高维观测里学出可规划的状态」。
 - **跨路线区分**：规划主导型的闭环职责是「执行时预测后果、由外部规划或验证裁决动作」；与其他路线的分界是 **预测结果被谁消费**，不是模型架构或参数量。定量对照回到各自原文，本页不做跨论文数字拼接。
 
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [具身世界模型六路线技术地图](../overview/embodied-wm-six-routes-technology-map.md)
@@ -96,6 +108,7 @@ flowchart TD
 
 - [wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md](../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md)
 - [arXiv PDF](https://arxiv.org/pdf/1805.12114)：已通读方法部分（实验与附录以略读为准）：§3 MBRL 框架、§4 不确定性感知动力学模型、§5 规划与控制（含 5.1–5.2）、§6 算法摘要；§7 实验与附录略读
+- [pets-probabilistic-dynamics-mpc_arxiv_1805_12114](../../sources/papers/pets-probabilistic-dynamics-mpc_arxiv_1805_12114.md)
 
 ## 推荐继续阅读
 

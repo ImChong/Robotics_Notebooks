@@ -1,23 +1,21 @@
 ---
 type: entity
-tags:
-  - paper
-  - vla
-  - manipulation
-status: complete
-updated: 2026-11-04
-arxiv: "2610.40373"
 project_id: hifor-hierarchical-foresight-vla
+tags: [paper, vla, manipulation]
+status: complete
+updated: 2026-12-10
+arxiv: "2610.40373"
+summary: "HiFOR：面向视觉语言动作模型的分层未来预测与动作引导世界信息关联（arXiv:2610.40373）：提出分层未来预测框架，同时预测短期状态、语义里程碑和最终目标。通过结构化潜在世界表示组织不同时间尺度的信息，再由动作生成过程动态检索相关未来特征，减少无关预测信息对动作决策的干扰。"
+original: ../../sources/papers/hifor-hierarchical-foresight-vla_arxiv_2610_40373.md
+sources:
+  - ../../sources/papers/hifor-hierarchical-foresight-vla_arxiv_2610_40373.md
+  - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
+  - ../../sources/blogs/wechat_xinjiqishijue_embodied_algorithm_stack_2026-11-04.md
 related:
   - ../overview/senlanke-weekly-2026-10-26-30-manipulation-technology-map.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
   - ../overview/embodied-algorithm-stack-2026-vla-diffusion-rl-world-model.md
-sources:
-  - ../../sources/papers/hifor-hierarchical-foresight-vla_arxiv_2610_40373.md
-  - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
-  - ../../sources/blogs/wechat_xinjiqishijue_embodied_algorithm_stack_2026-11-04.md
-summary: "HiFOR：面向视觉语言动作模型的分层未来预测与动作引导世界信息关联（arXiv:2610.40373）：提出分层未来预测框架，同时预测短期状态、语义里程碑和最终目标。通过结构化潜在世界表示组织不同时间尺度的信息，再由动作生成过程动态检索相关未来特征，减少无关预测信息对动作决策的干扰。"
 ---
 
 # HiFOR：面向视觉语言动作模型的分层未来预测与动作引导世界信息关联
@@ -76,9 +74,9 @@ flowchart TD
 
 > Vision-Language-Action (VLA) models have demonstrated promising capabilities in robotic manipulation by integrating visual perception, language understanding, and action generation. Recent advances have further incorporated future prediction to enhance the understanding of environmental dynamics and task progression.
 
-## 源码运行时序图
+## 工程实践
 
-**不适用**：arXiv 摘要页与评论未见代码或项目页链接（仅核对 arXiv 摘要页，不代表未发布），无可对齐的官方代码流程。
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 实验与评测
 
@@ -100,6 +98,10 @@ flowchart TD
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [senlanke-weekly-2026-10-26-30-manipulation-technology-map](../overview/senlanke-weekly-2026-10-26-30-manipulation-technology-map.md)
@@ -112,6 +114,7 @@ flowchart TD
 - [wechat_senlanke_weekly_manipulation_2026-10-26_30.md](../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md)
 - [arXiv:2610.40373](https://arxiv.org/abs/2610.40373)
 - [arXiv PDF](https://arxiv.org/pdf/2610.40373)：已通读方法部分（实验与附录以略读为准）：方法 §3.1–3.6（里程碑数据构造、层次前瞻预测、结构化潜世界、AWR）、训练目标 (12) 与 §4 实验设定
+- [wechat_xinjiqishijue_embodied_algorithm_stack_2026-11-04](../../sources/blogs/wechat_xinjiqishijue_embodied_algorithm_stack_2026-11-04.md)
 
 ## 推荐继续阅读
 

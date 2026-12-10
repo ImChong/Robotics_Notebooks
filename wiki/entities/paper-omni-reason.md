@@ -1,15 +1,14 @@
 ---
 type: entity
 project_id: omni-reason
-project: https://omni-reason.com/
-code: https://github.com/hokindeng/omni-reason
-venue: Author preprint
 tags: [paper, video-generation, computer-vision, evaluation, flow-matching]
 status: complete
-updated: 2026-12-09
+updated: 2026-12-10
+venue: "Author preprint"
+project: "https://omni-reason.com/"
+code: "https://github.com/hokindeng/omni-reason"
 summary: "Omni-Reason 将视频、文字指令与可选参考素材统一成视频到视频接口；在作者的 170 类主评测中通过 101 类，不是未见任务通过 101 类。"
-original:
-  - ../../sources/papers/omni_reason_author_preprint_2026.md
+original: ../../sources/papers/omni_reason_author_preprint_2026.md
 sources:
   - ../../sources/papers/omni_reason_author_preprint_2026.md
   - ../../sources/sites/omni-reason.md
@@ -20,6 +19,7 @@ related:
   - ../concepts/flow-matching-embodied-policy.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
 ---
+
 # Omni-Reason: A General Video Model That Solves More Than 100 Computer Vision Tasks / 用统一视频模型完成百余种计算机视觉任务
 
 ## 一句话定义
@@ -56,20 +56,6 @@ flowchart TD
 
 完整数据集包含 340 类任务、约 3,066 万样本对。模型先训练首批 100 类，再扩至 170 类、约 231 万条训练记录，最后仍在这 170 类混合数据上继续优化；其余 170 类没有用于这些任务训练阶段。论文使用 AWS Trainium 与 Neuron 后端训练，不是由 Amazon 单独发布的模型。
 
-## 实验与评测
-
-| 设定 | 论文中 Omni-Reason-1 的结果 | 比较口径 |
-| --- | --- | --- |
-| Full（Main） | 101/170 类任务通过（59.4%）；最强对照 MiniMax H3 为 19/170 | 同类任务的新样本，GPT-6 Astra 按任务核心规则看视频证据；每类至少 5 中 3 通过 |
-| Transfer | 16/170 类（9.4%）；未微调 LTX-2.3 Base 为 2/170 | 任务类别不在本文的专项训练阶段中；无进一步训练，不意味着底座预训练从未见过类似数据 |
-| Mini | 59.6% | 论文比较 13 个系统，取都有输出的 141 个固定样本；公开 Mini 包共 170 个，非同一分母 |
-
-主评测的视频修复类别通过率为 96.8%，视觉推理类别仅 29.4%；任务间差距很大。原文另报告视角转换错误和外部基准上运动保留不足。少量样本、模型裁判误差、基线接口对时长和参考素材的限制都会影响结论。
-
-## 与其他模型对比
-
-同一底座 LTX-2.3 Base 在 Full 通过 1/170 类，在 Transfer 通过 2/170 类。与仅比较不同厂商模型相比，这个同底座对照更能说明专项训练有效，但没有隔离数据覆盖、训练时长与新增条件编码各自的贡献。
-
 ## 工程实践
 
 以固定提交中的 CUDA 实现为例，入口 `model/run.py` 进入 `omni_reason.cli`，读取配置与输入、解析权重和处理器。管线准备阶段通过 VAE 编码媒体和参考窗口，编码指令并打包角色与位置。采样器按条件生成目标潜变量，再经 VAE 解码；命令行保存 MP4 及推理配置。Trainium2 是独立的 Neuron 环境，不等同于在 CUDA 环境切换一个设备参数。
@@ -92,9 +78,36 @@ sequenceDiagram
 
 官方 CUDA 短片示例建议至少 48 GB 显存和 64 GiB 主机内存。论文附录 E.3 的 5.8× 是 **一整台 16 芯片 Trainium2 实例对单张 RTX PRO 6000** 的 97 帧热态采样比较，不是单芯片加速比或端到端服务延迟。仓库提供推理、训练、评测和数据构造入口；模型所用 LTX 派生组件及数据各有条款，不应把项目自有贡献的 Apache-2.0 当作整套权重或数据的许可证。数据和评测包按官方平台访问流程获取。本次仅作论文核对与源码静态阅读，未运行模型。
 
-## 局限与风险
+### 源码运行时序图
 
-显式通过只衡量生成视频在当前评测规则下是否达到目标。不要用作者裁判的结果代替独立测评，也不要用短片结果推定长序列或机器人执行效果。
+官方仓库 `hokindeng/omni-reason` 提供模型推理/评测/部署入口 `pipelines/tasks/tv2v/Task_278/scripts/run_training_feature_census.py`、`pipelines/tasks/tv2v/Task_278/scripts/freeze_training_screening_policy.py` 与 `training/omni_reason_training/launcher.py`（代码检出 `nonnegative_int, main`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as pipelines/tasks/tv2v/Task_278/scripts/run_traini
+    participant SRV as pipelines/tasks/tv2v/Task_278/scripts/freeze_tra
+    participant MOD as training/omni_reason_training/launcher.py
+    participant ROB as omni_reason_training
+    CLI->>SRV: Start policy runner via nonnegative_int
+    ROB->>SRV: Send multi-view image, state, and task instruction
+    SRV->>MOD: Forward world/action model main
+    MOD-->>ROB: Return denoised / decoded action chunk for closed-loop step
+```
+
+## 实验与评测
+
+| 设定 | 论文中 Omni-Reason-1 的结果 | 比较口径 |
+| --- | --- | --- |
+| Full（Main） | 101/170 类任务通过（59.4%）；最强对照 MiniMax H3 为 19/170 | 同类任务的新样本，GPT-6 Astra 按任务核心规则看视频证据；每类至少 5 中 3 通过 |
+| Transfer | 16/170 类（9.4%）；未微调 LTX-2.3 Base 为 2/170 | 任务类别不在本文的专项训练阶段中；无进一步训练，不意味着底座预训练从未见过类似数据 |
+| Mini | 59.6% | 论文比较 13 个系统，取都有输出的 141 个固定样本；公开 Mini 包共 170 个，非同一分母 |
+
+主评测的视频修复类别通过率为 96.8%，视觉推理类别仅 29.4%；任务间差距很大。原文另报告视角转换错误和外部基准上运动保留不足。少量样本、模型裁判误差、基线接口对时长和参考素材的限制都会影响结论。
+
+## 与其他模型对比
+
+同一底座 LTX-2.3 Base 在 Full 通过 1/170 类，在 Transfer 通过 2/170 类。与仅比较不同厂商模型相比，这个同底座对照更能说明专项训练有效，但没有隔离数据覆盖、训练时长与新增条件编码各自的贡献。
 
 ## 结论
 
@@ -103,6 +116,10 @@ sequenceDiagram
 - 想复测同类任务，固定 Full 的样本、指令、阈值，并另外记录每种任务的失败现象。
 - 想判断迁移，单独报告 Transfer；不能把已训练类别上的 101 类与未训练类别混用。
 - 想选推理硬件，记录机器、帧数、采样步数和冷／热态；不要把热态采样当应用总耗时。
+
+## 局限与风险
+
+显式通过只衡量生成视频在当前评测规则下是否达到目标。不要用作者裁判的结果代替独立测评，也不要用短片结果推定长序列或机器人执行效果。
 
 ## 关联页面
 

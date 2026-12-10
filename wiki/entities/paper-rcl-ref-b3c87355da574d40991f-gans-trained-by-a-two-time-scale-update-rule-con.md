@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 venue: "NeurIPS 2017"
 summary: "RCL Awesome WAM 清单收录（Evaluation metrics）；细节以原文 PDF / 项目页为准。"
+original: ../../sources/papers/rcl_awesome_wam_ref_b3c87355da574d40991f_gans-trained-by-a-two-time-scale-update.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_b3c87355da574d40991f_gans-trained-by-a-two-time-scale-update.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_b3c87355da574d40991f_gans-trained-by-a-two-time-scale-update.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilib...
@@ -41,17 +42,6 @@ sources:
 - **解决一般 GAN 收敛性理论难题**：此前 GAN 训练收敛证明往往受限于线性判别器或全样本期望假设；本文借助双时间尺度随机逼近理论证明任意常见 GAN 损失在小批量随机梯度（及 Adam）下均能收敛到局部纳什均衡。
 - **确立生成式图像评估工业标准（FID）**：Inception Score 完全不使用真实数据分布统计，而 FID 直接度量生成样本与真实样本在 Inception-v3 特征空间的多维高斯分布距离，成为图像生成与生成式世界模型（Video/Image World Models）的核心量化标准。
 - 想横向对照同一分组的其他工作，可以从 [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 逐条展开，或顺着列表实体 [Awesome World-Action Models](paper-rcl-wam-robot-learning-control-survey.md) 接回对应主线。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 137/564 |
-| 分组 | Evaluation metrics |
-| 出处 | NeurIPS 2017 (31st NIPS) |
-| 作者 / 机构 | Martin Heusel, Hubert Ramsauer, Thomas Unterthiner, Bernhard Nessler, Sepp Hochreiter（LIT AI Lab & Institute of Bioinformatics, JKU Linz） |
-| 论文 | <https://proceedings.neurips.cc/paper_files/paper/2017/hash/8a1d694707eb0fefe65871369074926d-Abstract.html> |
-| 子类 / 象限 | 图像质量指标 · 评估指标与协议 · 训练优化与蒸馏 · 不适用 |
 
 ## 核心机制（归纳）
 
@@ -91,6 +81,23 @@ flowchart LR
 
 关于生成式世界模型与分布距离评测，可对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 与 [generative-world-models.md](../methods/generative-world-models.md)。
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 137/564 |
+| 分组 | Evaluation metrics |
+| 出处 | NeurIPS 2017 (31st NIPS) |
+| 作者 / 机构 | Martin Heusel, Hubert Ramsauer, Thomas Unterthiner, Bernhard Nessler, Sepp Hochreiter（LIT AI Lab & Institute of Bioinformatics, JKU Linz） |
+| 论文 | <https://proceedings.neurips.cc/paper_files/paper/2017/hash/8a1d694707eb0fefe65871369074926d-Abstract.html> |
+| 子类 / 象限 | 图像质量指标 · 评估指标与协议 · 训练优化与蒸馏 · 不适用 |
+
 ## 评测与指标
 
 - **FID 扰动单调性验证（Fig. 3）**：对图像施加逐渐增强的 6 类退化（高斯噪声、高斯模糊、植入黑块、漩涡扭曲、椒盐噪声、用 ImageNet 污染 CelebA），FID 随扰动强度严格单调上升，比 Inception Score 与人类感知退化保持更高一致性。
@@ -121,7 +128,7 @@ flowchart LR
 3. **关注 FID 监控早停**：即便使用 TTUR，固定学习率下的实际训练仍可能在后期出现 FID 上升或发散（如论文按 FID/JSD 停止不再下降的节点做模型选择）。
 4. **理论假设与工程调参边界**：定理要求梯度 Lipschitz 光滑（ELU 满足而 ReLU 严格不满足）与衰减步长；实际工程中仍需根据架构（如 DCGAN 中 $a > b$ 而 WGAN-GP 中 $b > a$）实测校准双端学习率。
 
-## 常见误区
+## 常见误区与局限
 
 1. **误以为 TTUR 必然要求 $b > a$（判别器学习率数值必须大于生成器）**：论文明确指出学习率数值本身不能直接等同于扰动大小，在 DCGAN 实验中生成器学习率（如 $5\times 10^{-4}$）反而高于判别器（$10^{-5}\text{–}10^{-4}$），关键是慢更新一方对快更新一方造成的参数扰动足够小。
 2. **用少量样本（如几百张图）直接比较 FID 绝对值**：高维协方差估计在小样本下存在严重正偏（finite-sample bias），不同样本数或不同 Inception 权重/预处理实现的 FID 不可直接横向对比。

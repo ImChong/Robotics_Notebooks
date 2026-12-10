@@ -1,9 +1,26 @@
 ---
 type: entity
-tags: [paper, humanoid-paper-notebooks, humanoid, manipulation, bimanual, embodied-planning, mllm, simulation-benchmark, pku, beingbeyond, baai, casia, ucas]
+tags:
+  - paper
+  - humanoid-paper-notebooks
+  - humanoid
+  - manipulation
+  - bimanual
+  - embodied-planning
+  - mllm
+  - simulation-benchmark
+  - pku
+  - beingbeyond
+  - baai
+  - casia
+  - ucas
 status: complete
-updated: 2026-09-28
+updated: 2026-12-10
 arxiv: "2510.07882"
+summary: "近年多模态大模型（MLLM）能做高层规划，让机器人遵从复杂人类指令。但在涉及双臂人形的长时程任务上效果仍有限——原因是仿真平台不足与当前 MLLM 的具身感知（embodiment awareness）欠缺。本文用一个新的双臂人形模拟器 DualTHOR（带连续过渡与意外机制），并提出 Proprio-MLLM：一个融合本体感受信息、基于运动的位置嵌入、跨空间编码器（cross-spatial encoder）的增强模型，以提升具身感知。在 DualTHOR 环境中，Proprio-MLLM 的规划性能平均提升 19.75%（相比现有 MLLM）。"
+original: ../../sources/papers/humanoid_pnb_towards-proprioception-aware-embodied-planning-f.md
+sources:
+  - ../../sources/papers/humanoid_pnb_towards-proprioception-aware-embodied-planning-f.md
 related:
   - ../overview/paper-notebook-category-06-manipulation.md
   - ../overview/humanoid-paper-notebooks-index.md
@@ -13,9 +30,6 @@ related:
   - ./paper-notebook-endowing-gpt-4-with-a-humanoid-body-building-the.md
   - ./paper-notebook-hierarchical-vision-language-planning-for-multi.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
-sources:
-  - ../../sources/papers/humanoid_pnb_towards-proprioception-aware-embodied-planning-f.md
-summary: "近年多模态大模型（MLLM）能做高层规划，让机器人遵从复杂人类指令。但在涉及双臂人形的长时程任务上效果仍有限——原因是仿真平台不足与当前 MLLM 的具身感知（embodiment awareness）欠缺。本文用一个新的双臂人形模拟器 DualTHOR（带连续过渡与意外机制），并提出 Proprio-MLLM：一个融合本体感受信息、基于运动的位置嵌入、跨空间编码器（cross-spatial encoder）的增强模型，以提升具身感知。在 DualTHOR 环境中，Proprio-MLLM 的规划性能平均提升 19.75%（相比现有 MLLM）。"
 ---
 
 # Towards Proprioception-Aware Embodied Planning for Dual-Arm Humanoid Robots
@@ -69,12 +83,6 @@ flowchart TD
 
 图依据：论文 §IV（Fig. 4）、§III-C/D（Fig. 3）；闭环回到观测为 Fig. 3 对重规划的描述的推断
 
-## 解决什么问题
-
-MLLM 做双臂人形长时程规划受限： - **仿真平台不足**（缺连续过渡/意外）； - MLLM **缺具身感知**，不"知道"自己身体状态，规划脱离物理。
-
-论文要：① 更好的双臂人形仿真（DualTHOR）；② 让 MLLM **感知本体状态**以改进规划。
-
 ## 核心机制
 
 1. **DualTHOR 双臂人形模拟器**：连续过渡 + 意外机制；
@@ -83,6 +91,18 @@ MLLM 做双臂人形长时程规划受限： - **仿真平台不足**（缺连�
 4. **+19.75% 规划性能**：相比现有 MLLM。
 
 方法拆解（深读笔记小节）：DualTHOR 双臂人形模拟器；Proprio-MLLM：注入本体感受；结果；🧭 整体流程（mermaid）。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+MLLM 做双臂人形长时程规划受限： - **仿真平台不足**（缺连续过渡/意外）； - MLLM **缺具身感知**，不"知道"自己身体状态，规划脱离物理。
+
+论文要：① 更好的双臂人形仿真（DualTHOR）；② 让 MLLM **感知本体状态**以改进规划。
 
 ## 核心信息
 
@@ -97,7 +117,6 @@ MLLM 做双臂人形长时程规划受限： - **仿真平台不足**（缺连�
 | 笔记阅读日期 | 2026-06-21 |
 
 ## 实验与评测
-
 
 **设置**：DualTHOR 中 359 个任务、10 个房间、68 种物体，分三类：双臂必需、双臂可选、单臂；每个任务在 X1 与 H1 两种人形上各测 50 次。所有基线温度 0、最多 2048 token、图像 500×500、高层规划最多 50 步。Proprio-MLLM 基于 Qwen2.5-VL，加入本体感受、基于运动的位置嵌入（MPE）与跨空间编码器（CSE，融合 CUT3R 单帧 3D 点图特征）。
 
@@ -142,7 +161,7 @@ MLLM 做双臂人形长时程规划受限： - **仿真平台不足**（缺连�
 - **平台仍在完善**：资产生成工具、更多机器人、可控失败模式、多房间环境与多智能体评估都列为后续工作。
 - **开源边界**：只有匿名审稿链接，未见正式仓库；源码运行时序图 **不适用**。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-06-manipulation](../overview/paper-notebook-category-06-manipulation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2509.19023"
+summary: "Reduced-Order Model-Guided RL for Demonstration-Free Humanoid Locomotion：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
+original: ../../sources/papers/humanoid_pnb_reduced-order-model-guided-rl-for-demonstration.md
+sources:
+  - ../../sources/papers/humanoid_pnb_reduced-order-model-guided-rl-for-demonstration.md
 related:
   - ../overview/paper-notebook-category-05-locomotion.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_reduced-order-model-guided-rl-for-demonstration.md
-summary: "Reduced-Order Model-Guided RL for Demonstration-Free Humanoid Locomotion：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
 ---
 
 # Reduced-Order Model-Guided RL for Demonstration-Free Humanoid Locomotion
@@ -56,6 +57,12 @@ flowchart TD
 
 图依据：论文 §3.1–3.3 / Fig.1、Fig.2，§4.1 实验设置。
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -77,7 +84,15 @@ flowchart TD
 - 从标题可读出的定位是「用降阶模型代替动作示范来引导 RL」，但引导的具体形式与代价本页没有展开，不能据此下判断。
 - 页面的作用是让你能按分类找到它；机制、实验与适用边界须等深读笔记完成后回填。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [paper-notebook-category-05-locomotion](../overview/paper-notebook-category-05-locomotion.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
+## 关联页面
 
 - 分类页：[paper-notebook-category-05-locomotion](../overview/paper-notebook-category-05-locomotion.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

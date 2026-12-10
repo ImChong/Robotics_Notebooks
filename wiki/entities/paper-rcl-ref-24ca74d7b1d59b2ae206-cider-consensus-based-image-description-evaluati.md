@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 venue: "CVPR 2015"
 summary: "RCL Awesome WAM 清单收录（Evaluation metrics）；细节以原文 PDF / 项目页为准。"
+original: ../../sources/papers/rcl_awesome_wam_ref_24ca74d7b1d59b2ae206_cider-consensus-based-image-description.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_24ca74d7b1d59b2ae206_cider-consensus-based-image-description.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_24ca74d7b1d59b2ae206_cider-consensus-based-image-description.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # CIDEr
@@ -40,17 +41,6 @@ sources:
 - **区分“人喜欢的”与“像人写的”**：传统图像描述评测常依赖 1–5 分主观打分，但人类觉得“好”的句子往往不同于多数人会写的“自然共识”表达；CIDEr 引入三元组 2AFC 共识标注协议，客观量化“类人性（human-likeness）”。
 - **证明 5 条参考句不足以捕捉共识**：本文发布含每图 50 条描述的 **PASCAL-50S** 与 **ABSTRACT-50S**，证实评测准确率随参考句数量增至 ~50 条才趋于饱和（直接推动 MS COCO 测试集提供 40 条参考描述）。
 - **具身/世界模型基准对照入口**：想横向对照同一分组的其他工作，可以从 [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 逐条展开，或顺着列表实体 [Awesome World-Action Models](paper-rcl-wam-robot-learning-control-survey.md) 接回对应主线。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 135/564 |
-| 分组 | Evaluation metrics |
-| 出处 | CVPR 2015 |
-| 作者 / 机构 | Ramakrishna Vedantam, C. Lawrence Zitnick, Devi Parikh（Virginia Tech, Microsoft Research） |
-| 论文 | <https://openaccess.thecvf.com/content_cvpr_2015/html/Vedantam_CIDEr_Consensus-Based_Image_2015_CVPR_paper.html> |
-| 子类 / 象限 | 语言生成指标 · 评估指标与协议 · 不适用 |
 
 ## 核心机制（归纳）
 
@@ -90,6 +80,23 @@ flowchart LR
 
 关于生成式世界模型与多模态评价协议的联系，可对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 与 [generative-world-models.md](../methods/generative-world-models.md)。
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 135/564 |
+| 分组 | Evaluation metrics |
+| 出处 | CVPR 2015 |
+| 作者 / 机构 | Ramakrishna Vedantam, C. Lawrence Zitnick, Devi Parikh（Virginia Tech, Microsoft Research） |
+| 论文 | <https://openaccess.thecvf.com/content_cvpr_2015/html/Vedantam_CIDEr_Consensus-Based_Image_2015_CVPR_paper.html> |
+| 子类 / 象限 | 语言生成指标 · 评估指标与协议 · 不适用 |
+
 ## 评测与指标
 
 - **参考句数量影响（50 图 179 句对预实验）**：从 1 句增加到 5 句参考描述时 ROUGE-1 准确率从 0.63 升至 0.77；CIDEr-1 与 ROUGE-1 在增至 **50 句**时持续上升并在 50 句后饱和，而 BLEU-1 因对参考句取最大值反而随参考数增加出现下降。
@@ -116,7 +123,7 @@ flowchart LR
 3. **小参考集或 HM 判别可配合 METEOR**：当参考句仅有 5 条或需区分人类与机器句子（HM）时，结合带有同义词/词干软匹配的 METEOR 能提供有效补充。
 4. **IDF 依赖评测集分布**：TF-IDF 权重受全库词频统计影响，跨领域或极小数据集计算 CIDEr 时需保证参考语料库规模与分布代表性。
 
-## 常见误区
+## 常见误区与局限
 
 1. **误以为 CIDEr 衡量的是“最高分单句创意度”**：CIDEr 度量的是“符合大众共识的常见描述方式”，富有创意但偏离大多数人措辞的正确描述得分可能并不高。
 2. **混淆 CIDEr 与 CIDEr-D 的数值尺度**：CIDEr-D 乘以了尺度因子 10（因此常见得分可达上百），且去除了词干化与截断了重复 n-gram，不可与未缩放的原版 CIDEr 直接比数值。

@@ -1,22 +1,19 @@
 ---
 type: entity
-tags:
-  - paper
-  - humanoid
-  - rl
-  - motion-tracking
-  - sim2real
-  - keyframing
-  - time-warping
-  - unitree-g1
-  - shanghai-ai-lab
-  - sjtu
-  - humanoid-paper-notebooks
+tags: [paper, humanoid, rl, motion-tracking, sim2real, keyframing, time-warping, unitree-g1, shanghai-ai-lab, sjtu, humanoid-paper-notebooks]
 status: complete
-updated: 2026-09-16
+updated: 2026-12-10
 arxiv: "2510.14454"
 venue: "ICRA 2026 Oral"
-code: https://github.com/InternRobotics/AdaMimic
+code: "https://github.com/InternRobotics/AdaMimic"
+summary: "AdaMimic（arXiv:2510.14454，上海 AI Lab / 上交，ICRA 2026 Oral）：单条参考运动经关键帧稀疏化与轻量编辑，两阶段 RL（双 critic 跟踪 + phase/tracking 适配器 time warping）在 G1 上实现敏捷全身适应模仿；GitHub 已开源训练/play（CC BY-NC-SA）。"
+original: ../../sources/papers/adamimic_arxiv_2510_14454.md
+sources:
+  - ../../sources/papers/adamimic_arxiv_2510_14454.md
+  - ../../sources/sites/adamimic-github-io.md
+  - ../../sources/repos/adamimic.md
+  - ../../sources/papers/humanoid_pnb_adamimic.md
+  - ../../sources/papers/humanoid_pnb_towards-adaptable-humanoid-control-via-adaptive.md
 related:
   - ../methods/beyondmimic.md
   - ../methods/amp-reward.md
@@ -31,13 +28,6 @@ related:
   - ../../sources/papers/humanoid_pnb_adamimic.md
   - ../../sources/papers/adamimic_arxiv_2510_14454.md
   - ../../sources/papers/humanoid_pnb_towards-adaptable-humanoid-control-via-adaptive.md
-sources:
-  - ../../sources/papers/adamimic_arxiv_2510_14454.md
-  - ../../sources/sites/adamimic-github-io.md
-  - ../../sources/repos/adamimic.md
-  - ../../sources/papers/humanoid_pnb_adamimic.md
-  - ../../sources/papers/humanoid_pnb_towards-adaptable-humanoid-control-via-adaptive.md
-summary: "AdaMimic（arXiv:2510.14454，上海 AI Lab / 上交，ICRA 2026 Oral）：单条参考运动经关键帧稀疏化与轻量编辑，两阶段 RL（双 critic 跟踪 + phase/tracking 适配器 time warping）在 G1 上实现敏捷全身适应模仿；GitHub 已开源训练/play（CC BY-NC-SA）。"
 ---
 
 # AdaMimic：单条参考运动上的自适应全身跟踪
@@ -65,17 +55,6 @@ summary: "AdaMimic（arXiv:2510.14454，上海 AI Lab / 上交，ICRA 2026 Oral�
 - **折中 motion prior 与 motion tracking：** AMP 类方法适应广但模仿糙；DeepMimic 类精度高但需多 clip 或测试时完整参考。AdaMimic 用 **单 clip + 关键帧编辑** 覆盖 easy/hard 适应区间。
 - **Time warping 可解释：** Stage II 的 phase adapter 调节 \(\Delta\phi\)，tracking adapter 补偿低层动作；相对规则轨迹插值（DeepMimic-Adapt）在 hard 适应与真机稳定性上更稳。
 - **工程可复现：** [InternRobotics/AdaMimic](https://github.com/InternRobotics/AdaMimic) 提供 stage1/stage2 训练与 play 脚本及多任务 `g1_dof27` 配置；[AdaPT](./paper-adapt.md) 等后续工作将发球残差跟踪建立在 AdaMimic 式速度自适应之上。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 上海人工智能实验室（Shanghai AI Lab）；上海交通大学（SJTU） |
-| **会议** | IEEE **ICRA 2026**（**Oral**） |
-| **平台** | Unitree G1，**29 DoF**；真机 **锁定腰部 roll/pitch** |
-| **控制频率** | 策略 50 Hz；底层 PD 500 Hz；FastLIO 里程计 10 Hz |
-| **仿真** | Isaac Gym，4096 并行环境，PPO，3 层 MLP |
-| **开源** | **已开源**（CC BY-NC-SA 4.0，**禁止商业使用**）— [InternRobotics/AdaMimic](https://github.com/InternRobotics/AdaMimic) |
 
 ## 核心原理
 
@@ -126,40 +105,27 @@ flowchart TB
   end
 ```
 
-## 源码运行时序图
+## 工程实践
 
-官方仓库 [InternRobotics/AdaMimic](https://github.com/InternRobotics/AdaMimic)（归档见 [sources/repos/adamimic.md](../../sources/repos/adamimic.md)）：
+| 项 | 建议 |
+|----|------|
+| 环境 | `conda env create -f conda_env.yml`；**手动安装 Isaac Gym**（非 pip 一键） |
+| 训练顺序 | **必须先 stage1 再 stage2**；stage2 需 `checkpoint_path` 指向 stage1 |
+| 任务选择 | `legged_gym/legged_gym/configs/dataset/g1_dof27/` 列表中选 `${task}` |
+| 许可 | **CC BY-NC-SA 4.0** — 商业场景需另行授权 |
+| 真机 | 锁腰 roll/pitch；5 步历史；FastLIO 全局定位；PD 增益参考论文硬件配置 |
+| 扩展 | 关键帧 \(\Phi^{\mathrm{key}}\) 与编辑函数 \(f_{\mathrm{edit}}\) 目前 **任务相关**，新技能需自定义语义关键帧 |
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Dev as 开发者
-    participant Env as conda + Isaac Gym
-    participant DS as legged_gym/configs/dataset/g1_dof27
-    participant S1 as train.py +algorithm=adamimic/stage1
-    participant IG as Isaac Gym / legged_gym
-    participant CK1 as stage1 checkpoint
-    participant S2 as train.py +algorithm=adamimic/stage2
-    participant CK2 as stage2 checkpoint
-    participant Play as play.py +algorithm=adamimic/stage2
-    participant G1 as Unitree G1 真机
-    Dev->>Env: conda env create -f conda_env.yml
-    Dev->>DS: 选择任务 ${task}
-    Dev->>S1: +dataset=g1_dof27/${task}
-    S1->>IG: PPO 双 critic 关键帧跟踪
-    IG-->>S1: 回报 / 终止
-    S1->>CK1: 写出 checkpoint
-    Dev->>S2: checkpoint_path=${CK1}
-    S2->>IG: 训练 phase + tracking adapters
-    S2->>CK2: 写出 stage2 ckpt
-    Dev->>Play: resume_path=${CK2}
-    Play->>IG: 仿真回放策略
-    Note over Dev,G1: 真机：策略 50 Hz + FastLIO + PD（论文 §IV-E；部署脚本以仓库为准）
-    Dev->>G1: 加载 stage2 策略直部署
-```
+## 核心信息
 
-- **最短复现路径：** 安装 Isaac Gym → `conda activate adamimic` → stage1 `train.py` → stage2 `train.py checkpoint_path=...` → `play.py resume_path=...`。
-- **基线对照：** 同入口 `+algorithm=${baseline}`（DeepMimic、AMP 等配置在 `configs/algorithm/`）。
+| 项 | 内容 |
+|----|------|
+| **机构** | 上海人工智能实验室（Shanghai AI Lab）；上海交通大学（SJTU） |
+| **会议** | IEEE **ICRA 2026**（**Oral**） |
+| **平台** | Unitree G1，**29 DoF**；真机 **锁定腰部 roll/pitch** |
+| **控制频率** | 策略 50 Hz；底层 PD 500 Hz；FastLIO 里程计 10 Hz |
+| **仿真** | Isaac Gym，4096 并行环境，PPO，3 层 MLP |
+| **开源** | **已开源**（CC BY-NC-SA 4.0，**禁止商业使用**）— [InternRobotics/AdaMimic](https://github.com/InternRobotics/AdaMimic) |
 
 ## 实验与评测
 
@@ -187,17 +153,6 @@ sequenceDiagram
 - **Hard 适应：** 跳高 AdaMimic **5/6** vs DeepMimic-Adapt **0/6**；远跳 **5/6** vs **3/6**；网球/羽毛球 hard **6/6**。
 - **读法：** Stage1 在 easy 场景已强，但 hard 适应与落地稳定性依赖 Stage II adapters；规则编辑轨迹在真机易出现物理不可信中间帧（Fig. 7）。
 
-## 工程实践
-
-| 项 | 建议 |
-|----|------|
-| 环境 | `conda env create -f conda_env.yml`；**手动安装 Isaac Gym**（非 pip 一键） |
-| 训练顺序 | **必须先 stage1 再 stage2**；stage2 需 `checkpoint_path` 指向 stage1 |
-| 任务选择 | `legged_gym/legged_gym/configs/dataset/g1_dof27/` 列表中选 `${task}` |
-| 许可 | **CC BY-NC-SA 4.0** — 商业场景需另行授权 |
-| 真机 | 锁腰 roll/pitch；5 步历史；FastLIO 全局定位；PD 增益参考论文硬件配置 |
-| 扩展 | 关键帧 \(\Phi^{\mathrm{key}}\) 与编辑函数 \(f_{\mathrm{edit}}\) 目前 **任务相关**，新技能需自定义语义关键帧 |
-
 ## 与其他工作对比
 
 | 对照 | 差异读法 |
@@ -209,14 +164,6 @@ sequenceDiagram
 | [YAHMP](./paper-yahmp.md) | 大规模 GMT 设计消融试验台；AdaMimic 是 **单动作适应** 范式 |
 | UniTracker 等大数据跟踪 | 需大规模库与测试时目标；AdaMimic 单 clip 即可 specialization |
 
-## 局限与风险
-
-- **任务定制关键帧：** \(\Phi^{\mathrm{key}}\) 与 \(f_{\mathrm{edit}}\) 需按跳远/击球等手工定义，泛化到新任务非自动。
-- **许可限制：** CC BY-NC-SA 禁止商业使用。
-- **依赖 Isaac Gym：** 栈较旧（legged_gym 系），迁移到 Isaac Lab / mjlab 需自行适配。
-- **全局定位：** 真机依赖 FastLIO；无准确里程计时论文仅报成功率、局部误差与平滑度。
-- **与大数据跟踪分工：** 若目标是任意 MoCap 库上的 generalist GMT，应看 SONIC / BeyondMimic / YAHMP；AdaMimic 适合 **「一条示范 → 多条件适应」** 的 agile skill。
-
 ## 结论
 
 **单条参考运动 + 关键帧编辑 + 两阶段 time warping，是在模仿精度与测试时适应之间更可落地的折中——尤其 hard 适应真机场景。**
@@ -227,6 +174,14 @@ sequenceDiagram
 4. **真机可直部署** — G1 上多任务 hard 适应成功率优于基线；跳高等极端 hard 场景优势最明显。
 5. **开源可跑** — stage1/stage2 train + play 齐全；注意 NC 许可与 Isaac Gym 依赖。
 6. **后续谱系** — [AdaPT](./paper-adapt.md) 将类似速度/残差思想用于网球发球跟踪。
+
+## 局限与风险
+
+- **任务定制关键帧：** \(\Phi^{\mathrm{key}}\) 与 \(f_{\mathrm{edit}}\) 需按跳远/击球等手工定义，泛化到新任务非自动。
+- **许可限制：** CC BY-NC-SA 禁止商业使用。
+- **依赖 Isaac Gym：** 栈较旧（legged_gym 系），迁移到 Isaac Lab / mjlab 需自行适配。
+- **全局定位：** 真机依赖 FastLIO；无准确里程计时论文仅报成功率、局部误差与平滑度。
+- **与大数据跟踪分工：** 若目标是任意 MoCap 库上的 generalist GMT，应看 SONIC / BeyondMimic / YAHMP；AdaMimic 适合 **「一条示范 → 多条件适应」** 的 agile skill。
 
 ## 关联页面
 

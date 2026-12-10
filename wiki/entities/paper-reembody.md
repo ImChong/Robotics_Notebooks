@@ -1,15 +1,14 @@
 ---
 type: entity
 project_id: reembody
-arxiv: "2612.11007"
-project: https://dagroup-pku.github.io/ReEmbody.github.io/
-code: https://github.com/DAGroup-PKU/ReEmbody
-status: complete
-updated: 2026-12-09
 tags: [paper, sim2real, cross-embodiment, data-generation, manipulation]
+status: complete
+updated: 2026-12-10
+arxiv: "2612.11007"
+project: "https://dagroup-pku.github.io/ReEmbody.github.io/"
+code: "https://github.com/DAGroup-PKU/ReEmbody"
 summary: "固定任务关系、重用源示范接触，在目标物理与相机模型中重做并验收轨迹，用合成数据训练真实目标机器人。"
-original:
-  - ../../sources/papers/reembody_arxiv_2612_11007.md
+original: ../../sources/papers/reembody_arxiv_2612_11007.md
 sources:
   - ../../sources/papers/reembody_arxiv_2612_11007.md
 related:
@@ -51,6 +50,27 @@ flowchart LR
     G --> H["目标 π₀.₅ 策略微调及独立评测"]
 ```
 
+## 工程实践
+
+先用官方 FR3 杯叠放样例确认三个相机与动作共用帧序。本地 CPU 运行官方预打包数据检查，4/4 样例通过；未运行仿真资产检查或重渲染。公开样例 FR3 是 16 维状态和动作，S1 则是 32 维状态、22 维动作；不要把两者直接拼接为同一动作训练集。扩大采集前，分别验收任务关系、碰撞与关节边界、复位回放、视角帧同步和最终闭环成功率。
+
+### 源码运行时序图
+
+官方仓库 `DAGroup-PKU/ReEmbody` 提供仿真训练与策略运行入口 `scripts/run_example_pipeline.py`、`stages/02_sim1_to_sim2/rssr_augment/vendor/runtime/rssr_evidence_retrieval.py` 与模块 `stages/02_sim1_to_sim2/rssr_augment/vendor/runtime/agent.py`（检出类/函数 `prepare_portable_scene, cmd_inspect, outcome`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as scripts/run_example_pipeline.py
+    participant ENV as stages/02_sim1_to_sim2/rssr_augment/vendor/runti
+    participant POL as stages/02_sim1_to_sim2/rssr_augment/vendor/runti
+    participant SIM as reembody
+    CLI->>ENV: Parse args & initialize environment via prepare_portable_scene
+    ENV->>SIM: Step physics & sample observations/rewards
+    SIM-->>POL: Feed proprioception / visual observation tensor
+    POL->>ENV: Compute action via cmd_inspect and log rollout/checkpoint
+```
+
 ## 公开代码运行时序
 
 以下基于公开 FR3 样例的离线路径，CPU 预览默认不是整段视频。
@@ -77,14 +97,6 @@ sequenceDiagram
 - 真机仅用合成目标数据微调，每任务 20 次：Astribot S1 杯／块／抽屉为 14/20、15/20、18/20（合计 **47/60**）；Franka 双臂为 16/20、16/20、19/20（**51/60**）。同任务 MuJoCo 留出场景分别为 84.0%、90.0%，不能作为真机成绩。
 - RoboTwin 2.0 的 16 个任务—本体组合：检查后的程序控制器平均 **67.7% vs 50.9%**，视觉策略 **51.8% vs 33.3%**（对比作者的 RoboTwin 代码生成基线）。Franka 交接尤其能说明差别：程序 98%，视觉策略仅 22%。对照比较的是完整生成流程，不是单变量消融。
 
-## 工程实践
-
-先用官方 FR3 杯叠放样例确认三个相机与动作共用帧序。本地 CPU 运行官方预打包数据检查，4/4 样例通过；未运行仿真资产检查或重渲染。公开样例 FR3 是 16 维状态和动作，S1 则是 32 维状态、22 维动作；不要把两者直接拼接为同一动作训练集。扩大采集前，分别验收任务关系、碰撞与关节边界、复位回放、视角帧同步和最终闭环成功率。
-
-## 局限与风险
-
-零样本的是目标机器人的任务示范，不是免训练、免场景标定或免控制器开发。新任务仍需要模板和对象绑定，新机器人仍需描述、控制接口与相机标定，换场地要重新准备几何、外观和视角。MIT 仓库公开数据管线、资产和四条端到端样例，不含下游 π₀.₅ 训练；不能把样例当作完整训练集。本条目未自行训练或运行真机。
-
 ## 对比与选型
 
 程序控制器和从程序生成数据微调的视觉策略是两个验收对象。Franka 交接的 98% 与 22% 就说明，验证过的程序轨迹并不自动产生同等表现的视觉策略。
@@ -93,16 +105,20 @@ sequenceDiagram
 
 跨本体迁移更适合复用目标关系和交互证据，而不是复用动作数值。是否值得扩展取决于目标场景准备成本和生成数据能否转化成闭环策略。
 
+## 局限与风险
+
+零样本的是目标机器人的任务示范，不是免训练、免场景标定或免控制器开发。新任务仍需要模板和对象绑定，新机器人仍需描述、控制接口与相机标定，换场地要重新准备几何、外观和视角。MIT 仓库公开数据管线、资产和四条端到端样例，不含下游 π₀.₅ 训练；不能把样例当作完整训练集。本条目未自行训练或运行真机。
+
 ## 关联页面
 
 - [仿真到真机工作流](../methods/sim2real-transfer-workflow.md)
 - [机器人策略学习](../methods/robot-policy-learning.md)
 
-## 推荐继续阅读
-
-先看论文算法 1 和表 1–2，再对照固定提交的管线说明及公开样例清单，确认各阶段能复现到哪一步。
-
 ## 参考来源
 
 - [原文与源码核对](../../sources/papers/reembody_arxiv_2612_11007.md)
 - [固定提交的官方管线手册](https://github.com/DAGroup-PKU/ReEmbody/blob/7c9aa2b43cd29ae5da4bb0140f3771cfb737fa00/docs/PIPELINE.md)
+
+## 推荐继续阅读
+
+先看论文算法 1 和表 1–2，再对照固定提交的管线说明及公开样例清单，确认各阶段能复现到哪一步。

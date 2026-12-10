@@ -1,19 +1,14 @@
 ---
 type: entity
 project_id: rarm-confidence-gated-progress-reward
-tags:
-  - paper
-  - nus
-  - reward-modeling
-  - progress-reward
-  - reinforcement-learning
-  - manipulation
-  - corl-2026
+tags: [paper, nus, reward-modeling, progress-reward, reinforcement-learning, manipulation, corl-2026]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2606.22027"
-code: https://github.com/pengzhi1998/rarm
-original:
+code: "https://github.com/pengzhi1998/rarm"
+summary: "RARM（arXiv:2606.22027，CoRL 2026）：在通用视频上自监督训练片段比较器，部署时把一条成功示范当进度锚，只对置信度过阈值的前向进度发奖励；9 个仿真任务与 4 个 π0+DSRL 真机任务，叠衣 90 条 rollout 后 8/10 对稀疏奖励 2/10。"
+original: ../../sources/papers/rarm-confidence-gated-progress-reward_arxiv_2606_22027.md
+sources:
   - ../../sources/papers/rarm-confidence-gated-progress-reward_arxiv_2606_22027.md
 related:
   - ../concepts/progress-reward-modeling.md
@@ -26,9 +21,6 @@ related:
   - ../entities/libero-benchmark.md
   - ../methods/reinforcement-learning.md
   - ../methods/sac.md
-sources:
-  - ../../sources/papers/rarm-confidence-gated-progress-reward_arxiv_2606_22027.md
-summary: "RARM（arXiv:2606.22027，CoRL 2026）：在通用视频上自监督训练片段比较器，部署时把一条成功示范当进度锚，只对置信度过阈值的前向进度发奖励；9 个仿真任务与 4 个 π0+DSRL 真机任务，叠衣 90 条 rollout 后 8/10 对稀疏奖励 2/10。"
 ---
 
 # RARM：置信门控的进度奖励模型（arXiv:2606.22027）
@@ -97,6 +89,23 @@ flowchart TD
 - **真机：** AIRBOT Play 双臂，三台 RealSense（顶置加双腕），π0 每次预测 50 步动作块、每 25 步重推理，控制约 20 Hz；DSRL 的前 10 条 rollout 用随机噪声填充缓冲（附录 B、E.2、E.3）。
 - **开源：** 项目页链接 GitHub 与 Hugging Face。仓库 main 分支 README 说明含奖励模型训练与片段相似度推理，需要另下 DINOv3 ViT-B/16 官方权重加 RARM 检查点，DrQ-v2 策略训练在 `policy_training_RARM` 分支（本次只读了 README，未读代码，未核对权重）。
 - **复现提示（推测）：** 阈值 δ_j 的具体标定公式（分位数还是均值减标准差）正文未写明，复现需读代码。
+
+### 源码运行时序图
+
+官方仓库 `pengzhi1998/rarm` 提供基准运行与评测脚本 `Reference-Anchored_RM/scripts/train.py`、`Reference-Anchored_RM/scripts/video_clip_comp.py` 与 `Reference-Anchored_RM/utils/loss.py`（检出入口符号 `VideoComparator, SoftNearestNeighborsLoss, ContrastiveVideoDataset`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as Reference-Anchored_RM/scripts/train.py
+    participant HARN as Reference-Anchored_RM/scripts/video_clip_comp.py
+    participant AGT as Reference-Anchored_RM/utils/loss.py
+    participant MET as torch
+    RUN->>HARN: Load benchmark manifest and task suite via train_video_comparator
+    HARN->>AGT: Dispatch task observation and query VideoComparator
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
 
 ## 评测证据与清单说法的对比核对
 

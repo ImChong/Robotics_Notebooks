@@ -1,18 +1,15 @@
 ---
 type: entity
-tags:
-  - paper
-  - humanoid
-  - loco-manipulation
-  - teacher-student
-  - depth
-  - sim2real
-  - unitree-g1
-status: complete
-updated: 2026-11-09
 project_id: regate
+tags: [paper, humanoid, loco-manipulation, teacher-student, depth, sim2real, unitree-g1]
+status: complete
+updated: 2026-12-10
 arxiv: "2611.02871"
 venue: "2026 · arXiv"
+summary: "ReGATE（arXiv:2611.02871，ZHAW）：Unitree G1 的人形物体交互全身控制器，teacher-student 框架下用循环门控适配器融合 egocentric 深度与本体，预测物体几何与接触；MuJoCo 静态箱子 85.2%（VisualMimic 48.5%），真机展示相机遮挡后取箱。"
+original: ../../sources/papers/regate_arxiv_2611_02871.md
+sources:
+  - ../../sources/papers/regate_arxiv_2611_02871.md
 related:
   - ../tasks/loco-manipulation.md
   - ../concepts/privileged-training.md
@@ -28,11 +25,6 @@ related:
   - ./paper-resmimic.md
   - ./paper-loco-manip-161-074-pro-hoi.md
   - ./unitree-g1.md
-sources:
-  - ../../sources/papers/regate_arxiv_2611_02871.md
-original:
-  - ../../sources/papers/regate_arxiv_2611_02871.md
-summary: "ReGATE（arXiv:2611.02871，ZHAW）：Unitree G1 的人形物体交互全身控制器，teacher-student 框架下用循环门控适配器融合 egocentric 深度与本体，预测物体几何与接触；MuJoCo 静态箱子 85.2%（VisualMimic 48.5%），真机展示相机遮挡后取箱。"
 ---
 
 # ReGATE（arXiv:2611.02871）
@@ -91,6 +83,18 @@ flowchart LR
 - **阶段感知 RSI（III-C3）：** 示范分为 approach、pre-contact、interact、pre-release、release 五阶段，先按任务分布采阶段再在阶段内均匀选帧，以提高短接触过渡的覆盖。
 - **奖励（III-D）：** 保留运动跟踪与运动正则奖励，阶段 II 增加五类命令条件的交互奖励（末端靠近、物体靠近、朝向对齐、接触正确、接触恢复）。
 
+## 工程实践
+
+- **部署链路：** 深度在真机上预处理为 64×36，30 Hz 采集后以 15 Hz 放入策略并保持，与训练节奏对齐（IV-A2）。
+- **域随机化：** 训练随机化深度噪声、偏置、延迟、遮挡、黑屏与相机参数（IV-A1），参见 [域随机化](../concepts/domain-randomization.md)。
+- **命令时机：** 接触命令约在示范接触前 60 至 70 帧激活，给策略留出接近与对齐时间（IV-A1）。
+- **数据：** 沿用 VAIC 的交互动作并增加物体接触标签与期望接触命令（IV-A1）。
+- **开源状态：** 论文未给出代码或项目页链接，入库日（2026-11-09）未核查到公开仓库，复现需自行实现。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验与评测（均来自论文第 IV 节）
 
 | 项 | 设置 / 结果 |
@@ -125,14 +129,6 @@ flowchart LR
 | [HAIC](./paper-haic.md)、[HDMI](./paper-hrl-stack-06-hdmi.md)、[ResMimic](./paper-resmimic.md)、[Pro-HOI](./paper-loco-manip-161-074-pro-hoi.md) 等 HOI 系统 | 相关工作；论文概括此类系统多跟踪预设动作或依赖动捕 / 外部位姿估计（第 I 节） | 无实验对比 |
 
 ReGATE 的差异化定位（作者自述）是只用机载 egocentric 深度与本体、由用户命令在线决定接触时机，并显式处理深度中断；这些优势中仅「相对 VisualMimic 的成功率」有定量支撑。
-
-## 工程实践
-
-- **部署链路：** 深度在真机上预处理为 64×36，30 Hz 采集后以 15 Hz 放入策略并保持，与训练节奏对齐（IV-A2）。
-- **域随机化：** 训练随机化深度噪声、偏置、延迟、遮挡、黑屏与相机参数（IV-A1），参见 [域随机化](../concepts/domain-randomization.md)。
-- **命令时机：** 接触命令约在示范接触前 60 至 70 帧激活，给策略留出接近与对齐时间（IV-A1）。
-- **数据：** 沿用 VAIC 的交互动作并增加物体接触标签与期望接触命令（IV-A1）。
-- **开源状态：** 论文未给出代码或项目页链接，入库日（2026-11-09）未核查到公开仓库，复现需自行实现。
 
 ## 局限
 

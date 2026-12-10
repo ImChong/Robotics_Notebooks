@@ -1,29 +1,20 @@
 ---
 type: entity
-tags:
-  - paper
-  - humanoid
-  - locomotion
-  - reinforcement-learning
-  - amp
-  - passive-wheel
-  - roller-skating
-  - booster-t1
-  - isaac-lab
-  - tsinghua
+tags: [paper, humanoid, locomotion, reinforcement-learning, amp, passive-wheel, roller-skating, booster-t1, isaac-lab, tsinghua]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2607.10815"
+summary: "清华 Booster T1 被动轮滑：切片圆柱轮仿真 + GMR 人体 MoCap → 独立 AMP 参考集，分别学 Pump Glide / Push Glide；真机验证速度跟踪与长程滑行（arXiv:2607.10815）。"
+original: ../../sources/papers/roller_skating_amp_arxiv_2607_10815.md
+sources:
+  - ../../sources/papers/roller_skating_amp_arxiv_2607_10815.md
+  - ../../sources/sites/cyk579-roller-skating-github-io.md
 related:
   - ../tasks/humanoid-locomotion.md
   - ../tasks/locomotion.md
   - ../methods/reinforcement-learning.md
   - ../concepts/sim2real.md
   - ./paper-notebook-skater-synthesized-kinematics-for-advanced-trave.md
-sources:
-  - ../../sources/papers/roller_skating_amp_arxiv_2607_10815.md
-  - ../../sources/sites/cyk579-roller-skating-github-io.md
-summary: "清华 Booster T1 被动轮滑：切片圆柱轮仿真 + GMR 人体 MoCap → 独立 AMP 参考集，分别学 Pump Glide / Push Glide；真机验证速度跟踪与长程滑行（arXiv:2607.10815）。"
 ---
 
 # 被动轮人形轮滑 AMP（Tsinghua）
@@ -46,6 +37,32 @@ summary: "清华 Booster T1 被动轮滑：切片圆柱轮仿真 + GMR 人体 Mo
 | DoF | Degrees of Freedom | T1 23 主动关节 + 每脚 4 被动轮 |
 | Sim2Real | Simulation to Real | Isaac Lab 训练后在改装 T1 真机部署 |
 
+## 为什么重要
+
+- **被动轮仿真瓶颈：** 窄轮滚动接触若用整球碰撞，约一半体积提供虚假侧向支撑；**9 片圆柱** 是论文给出的可训练折中，直接影响 sim2real 可信度。
+- **双推进机制对照：** Pump（对称开合）与 Push（蹬滑交替）**不可共用同一任务奖励**；独立 AMP 数据集/判别器/策略避免手工相位规则。
+- **与 SKATER 互补：** [SKATER](./paper-notebook-skater-synthesized-kinematics-for-advanced-trave.md) 侧重回形轮滑效率；本文强调 **AMP 风格约束 + 被动轮动力学建模 + 双 gait 真机**。
+- **轮足交叉文献：** 连接 wheeled-legged **被动轮** 综述脉络与 humanoid dynamic skill 的 AMP 族（DeepMimic → AMP → 本文）。
+
+## 核心机制
+
+清华 Booster T1 被动轮滑：切片圆柱轮仿真 + GMR 人体 MoCap → 独立 AMP 参考集，分别学 Pump Glide / Push Glide；真机验证速度跟踪与长程滑行（arXiv:2607.10815）。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践与开源状态
+
+- **开源状态（2026-07-20）：** 项目页 <https://cyk579.github.io/Roller-Skating/> **未列出 GitHub / 权重 / 数据集** → 按 **未开源** 标注；真机视频与方法框图可作为复现需求参考。
+- **硬件：** Booster Robotics 提供 T1 平台与实验环境（论文致谢）。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -56,13 +73,6 @@ summary: "清华 Booster T1 被动轮滑：切片圆柱轮仿真 + GMR 人体 Mo
 | 仿真 | Isaac Lab（训练）；MuJoCo（Push Glide 评测） |
 | 控制 | 50 Hz；策略输出 21 非轮关节 PD 目标 |
 | 项目页 | <https://cyk579.github.io/Roller-Skating/> |
-
-## 为什么重要
-
-- **被动轮仿真瓶颈：** 窄轮滚动接触若用整球碰撞，约一半体积提供虚假侧向支撑；**9 片圆柱** 是论文给出的可训练折中，直接影响 sim2real 可信度。
-- **双推进机制对照：** Pump（对称开合）与 Push（蹬滑交替）**不可共用同一任务奖励**；独立 AMP 数据集/判别器/策略避免手工相位规则。
-- **与 SKATER 互补：** [SKATER](./paper-notebook-skater-synthesized-kinematics-for-advanced-trave.md) 侧重回形轮滑效率；本文强调 **AMP 风格约束 + 被动轮动力学建模 + 双 gait 真机**。
-- **轮足交叉文献：** 连接 wheeled-legged **被动轮** 综述脉络与 humanoid dynamic skill 的 AMP 族（DeepMimic → AMP → 本文）。
 
 ## 方法
 
@@ -146,11 +156,6 @@ flowchart TB
 - **误区：「一个策略学两种滑法」。** 推进与接触时序不同，论文使用 **完全独立** 的参考集、判别器与奖励。
 - **误区：「轮用球体碰撞差不多」。** 整球会显著夸大侧向支撑，策略会学到不真实平衡。
 - **局限：** 截至入库日 **项目页未列代码**；速度跟踪在 Push 场景仍有 sim/real 与跨物理引擎偏差。
-
-## 工程实践与开源状态
-
-- **开源状态（2026-07-20）：** 项目页 <https://cyk579.github.io/Roller-Skating/> **未列出 GitHub / 权重 / 数据集** → 按 **未开源** 标注；真机视频与方法框图可作为复现需求参考。
-- **硬件：** Booster Robotics 提供 T1 平台与实验环境（论文致谢）。
 
 ## 关联页面
 

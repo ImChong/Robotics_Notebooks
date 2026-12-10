@@ -1,18 +1,19 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
-status: stub
-updated: 2026-10-06
+status: complete
+updated: 2026-12-10
 arxiv: "2604.11090"
-related:
-  - ../overview/paper-notebook-category-10-sim-to-real.md
-  - ../overview/humanoid-paper-notebooks-index.md
-  - ../overview/freedof-sim2real-44-papers-technology-map.md
+summary: "仿真训出来的腿足策略一上真机就掉点，根源是仿真与真实动力学有偏差。常见做法是去改策略（域随机化、在线适配），本文反其道：去改仿真器——让仿真更像真机，再在校准后的仿真里训策略就能直接迁移。难点在于「怎么衡量仿真像不像真机」：传统做法要逐时刻对齐轨迹，依赖动捕/特权传感、对时间对齐敏感。本文提出本体感知分布匹配（Proprioceptive Distribution Matching）：把真机与仿真各自跑一段，只看「关节观测 + 动作」的统计分布像不像，无需时间对齐、无需外部传感。用黑盒优化在这个分布距离上辨识仿真参数（或学习 action-delta / 残差执行器模型），不到 5 分钟真机数据就能显著降低漂移，效果可比肩用特权状态对齐的基线。"
+original: ../../sources/papers/humanoid_pnb_simulator-adaptation-via-proprioceptive-distribu.md
 sources:
   - ../../sources/papers/freedof_sim2real_44_catalog.md
   - ../../sources/papers/humanoid_pnb_simulator-adaptation-via-proprioceptive-distribu.md
   - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
-summary: "仿真训出来的腿足策略一上真机就掉点，根源是仿真与真实动力学有偏差。常见做法是去改策略（域随机化、在线适配），本文反其道：去改仿真器——让仿真更像真机，再在校准后的仿真里训策略就能直接迁移。难点在于「怎么衡量仿真像不像真机」：传统做法要逐时刻对齐轨迹，依赖动捕/特权传感、对时间对齐敏感。本文提出本体感知分布匹配（Proprioceptive Distribution Matching）：把真机与仿真各自跑一段，只看「关节观测 + 动作」的统计分布像不像，无需时间对齐、无需外部传感。用黑盒优化在这个分布距离上辨识仿真参数（或学习 action-delta / 残差执行器模型），不到 5 分钟真机数据就能显著降低漂移，效果可比肩用特权状态对齐的基线。"
+related:
+  - ../overview/paper-notebook-category-10-sim-to-real.md
+  - ../overview/humanoid-paper-notebooks-index.md
+  - ../overview/freedof-sim2real-44-papers-technology-map.md
 ---
 
 # Simulator Adaptation for Sim-to-Real Learning of Legged Locomotion via Proprioceptive Distribution Matching
@@ -69,12 +70,6 @@ flowchart TD
 
 图依据：论文 §III（问题设定与迭代流程）、§IV-A（Wasserstein 代价）、§IV-B（三类仿真器修改）、§IV-C（CMA-ES 优化）
 
-## 解决什么问题
-
-- **现象**：仿真训练的腿足策略在硬件上常**性能下降**，因为仿真与真实**动力学不一致**（摩擦、电机、延迟等）。 - **两条路线**：① 改**策略**（域随机化让策略变鲁棒 / 在线适配）；② 改**仿真器**（系统辨识让仿真更准）。本文走**第二条**：校准仿真器后，标准 RL 训出的策略可直接迁移。 - **传统系统辨识的痛点**：多数方法靠**逐时刻轨迹对齐**来比较仿真与真机，需要**精确时间对齐**和**特权/外部传感（动捕等）**，工程上昂贵且脆弱。
-
-**目标**：找一种**只用机载本体感知、少量真机数据、无需时间对齐**的方式，衡量并缩小仿真-真实差距。
-
 ## 核心机制
 
 1. **分布匹配替代轨迹匹配**：用「本体感知 (观测+动作) 的统计分布」衡量 sim-real 差距，**摆脱时间对齐与特权/外部传感**依赖，工程上更易落地。
@@ -83,6 +78,18 @@ flowchart TD
 4. **可比肩特权基线**：在仅用本体感知的前提下，效果接近用「特权状态对齐」的方法；并成功适配**双腿站立行走**等高难行为。
 
 方法拆解（深读笔记小节）：A. 核心思想：分布匹配，而非轨迹匹配；B. 三种仿真器自适应手段；C. 黑盒优化闭环。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+- **现象**：仿真训练的腿足策略在硬件上常**性能下降**，因为仿真与真实**动力学不一致**（摩擦、电机、延迟等）。 - **两条路线**：① 改**策略**（域随机化让策略变鲁棒 / 在线适配）；② 改**仿真器**（系统辨识让仿真更准）。本文走**第二条**：校准仿真器后，标准 RL 训出的策略可直接迁移。 - **传统系统辨识的痛点**：多数方法靠**逐时刻轨迹对齐**来比较仿真与真机，需要**精确时间对齐**和**特权/外部传感（动捕等）**，工程上昂贵且脆弱。
+
+**目标**：找一种**只用机载本体感知、少量真机数据、无需时间对齐**的方式，衡量并缩小仿真-真实差距。
 
 ## 核心信息
 
@@ -111,12 +118,20 @@ flowchart TD
 - 适用边界与推广：本页验证在腿足运动（含双腿站立行走这类高难行为），方法本身不限四足，「少量本体数据 + 分布匹配」的范式可推广到人形 sim-to-real 校准。
 - 落地状态需注意：截至记录日无项目主页、未检索到官方仓库，短期内只能按论文自行复现。
 
+## 与其他工作对比
+
+- 与 [paper-notebook-category-10-sim-to-real](../overview/paper-notebook-category-10-sim-to-real.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md)、[freedof-sim2real-44-papers-technology-map](../overview/freedof-sim2real-44-papers-technology-map.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
 - [腿足运动控制](../tasks/locomotion.md) — 延伸阅读，对照腿足移动任务。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-10-sim-to-real](../overview/paper-notebook-category-10-sim-to-real.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)
@@ -127,6 +142,8 @@ flowchart TD
 - 深读笔记：<https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/10_Sim-to-Real/Simulator_Adaptation_via_Proprioceptive_Distribution_Matching/Simulator_Adaptation_via_Proprioceptive_Distribution_Matching.html>
 - 论文：<https://arxiv.org/abs/2604.11090>
 - [arXiv PDF](https://arxiv.org/pdf/2604.11090)：已通读方法部分（实验与附录以略读为准）：§III 问题设定、§IV 分布式 sim-to-real 方法（A 代价函数、B 仿真器修改、C 优化）
+- [freedof_sim2real_44_catalog](../../sources/papers/freedof_sim2real_44_catalog.md)
+- [wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23](../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md)
 
 ## 推荐继续阅读
 

@@ -3,10 +3,14 @@ type: entity
 project_id: r3-robotic-reasoner
 tags: [paper, vlm, reasoning, reinforcement-learning, long-horizon, cmu]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2608.26053"
-original:
+summary: "R³（arXiv:2608.26053）：Qwen3.5-4B 高层 VLM 先 mid-train 专家推理轨迹、再做单步量表 RL，输出自然语言推理与指令去驱动冻结低层策略；仿真 Language Table 与双臂杂货打包，打包成功率 47.9% vs 指令模仿 38.0%；代码待发布。"
+original: ../../sources/papers/r3_robotic_reasoner_arxiv_2608_26053.md
+sources:
   - ../../sources/papers/r3_robotic_reasoner_arxiv_2608_26053.md
+  - ../../sources/sites/r3-robotic-reasoner.md
+  - ../../sources/blogs/wechat_embodied_station_wam_vla_cross_embodiment_9_papers_2026-08-28.md
 related:
   - ../methods/vla.md
   - ../methods/reinforcement-learning.md
@@ -19,11 +23,6 @@ related:
   - ./paper-ma-vla.md
   - ./paper-ecot.md
   - ./paper-rlinf-vla.md
-sources:
-  - ../../sources/papers/r3_robotic_reasoner_arxiv_2608_26053.md
-  - ../../sources/sites/r3-robotic-reasoner.md
-  - ../../sources/blogs/wechat_embodied_station_wam_vla_cross_embodiment_9_papers_2026-08-28.md
-summary: "R³（arXiv:2608.26053）：Qwen3.5-4B 高层 VLM 先 mid-train 专家推理轨迹、再做单步量表 RL，输出自然语言推理与指令去驱动冻结低层策略；仿真 Language Table 与双臂杂货打包，打包成功率 47.9% vs 指令模仿 38.0%；代码待发布。"
 ---
 
 # R³
@@ -91,6 +90,10 @@ flowchart TB
 | **过滤重复步** | 专家轨迹含大量重复指令，不过滤时模型会靠重复上一指令拿奖励（第 3.3 节） |
 | **检查点选择** | RL 取验证集平均奖励最高者；IL 基线取验证损失最低者以求强基线（附录 A.6） |
 | **评审器验证** | 100 对样本，Qwen3.5-35B-A3B 与人类多数票一致 90/100，κ=0.837（附录 B.3 Table 13） |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 评测结果摘要
 

@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "NeurIPS 2010"
 summary: "提出 POMCP 算法，将基于动作-观测历史树的 PO-UCT 搜索与共享仿真的无权重粒子滤波器结合，仅靠黑盒模拟器即可打破维数灾难与历史灾难，在 10^18 至 10^56 状态大规模未分解 POMDP 中实现秒级在线规划。"
+original: ../../sources/papers/rcl_awesome_wam_ref_f81b18b1d9818e0e2585_monte-carlo-planning-in-large-pomdps.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_f81b18b1d9818e0e2585_monte-carlo-planning-in-large-pomdps.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_f81b18b1d9818e0e2585_monte-carlo-planning-in-large-pomdps.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # Monte-Carlo Planning in Large POMDPs
@@ -41,18 +42,6 @@ sources:
 - **同时打破 POMDP 的「维数灾难」与「历史灾难」**：传统点值迭代规划器（如 PBVI、HSVI、SARSOP）需对 $|S|$ 维显式信念向量做全宽度备份并依赖精确因式分解概率表 $\langle P, R, Z, I\rangle$，状态数上百万即无法运行；POMCP 通过抽样状态与抽样历史将样本复杂度与 $|S|$ 解耦。
 - **零显式概率模型需求**：仅需调用黑盒生成式模拟器 $(s', o, r) \sim \mathcal{G}(s, a)$，天然适配复杂物理仿真器或基于学习的[生成式世界模型](../methods/generative-world-models.md)作为规划底座。
 - **理论收敛保障与实时任意时间（Anytime）特性**：证明了在真实信念下 PO-UCT 以概率收敛至最优历史价值函数 $V^*(h)$，同时复用同一批搜索轨迹完成粒子信念更新，在真实交互中实现秒级在线决策。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 169/564 |
-| 分组 | Foundational work |
-| 出处 | NeurIPS 2010 |
-| 作者 | Joel Veness（UNSW）, David Silver（MIT） |
-| 论文 | <https://proceedings.neurips.cc/paper/2010/hash/edfbe1afcf9246bb0d40eb4d8027d90f-Abstract.html> |
-| 关联源码 | <http://www.cs.ucl.ac.uk/staff/D.Silver/web/Applications.html>（论文提及提供实时演示与源码） |
-| 子类 / 象限 | 理论与规划 · 部分可观测树搜索 |
 
 ## 核心机制（归纳）
 
@@ -89,6 +78,22 @@ flowchart LR
 - **领域先验注入（Preferred Actions $A_p$）**：在不破坏渐近收敛性的前提下，可定义偏好动作集合 $A_p$，并将新节点初始化为 $V_{\text{init}}(ha) = R_{\text{hi}}, N_{\text{init}}(ha) = 10$（对 $a \in A_p$）与 $V_{\text{init}}(ha) = R_{\text{lo}}, N_{\text{init}}(ha) = 0$（其他动作），同时让 Rollout 优先从 $A_p$ 均匀采样，显著压缩早期无效搜索分支。
 - **粒子再生变换设计**：由于纯无权重拒绝采样会在长时域或低概率观测下耗尽粒子，工程部署中必须结合具体问题设计保约束的局部状态扰动（如 Battleship 中交换不同尺寸船只位置、PocMan 中随机瞬移 1–2 个幽灵并检验观测一致性）。
 - **向世界模型规划（MBRL / WAM）迁移**：当把 $\mathcal{G}(s,a)$ 替换为学得的潜在空间动力学模型时，POMCP 范式允许机器人针对遮挡（部分可观测接触、盲抓取、隐藏物体搜寻）在线生成应急分支规划。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 169/564 |
+| 分组 | Foundational work |
+| 出处 | NeurIPS 2010 |
+| 作者 | Joel Veness（UNSW）, David Silver（MIT） |
+| 论文 | <https://proceedings.neurips.cc/paper/2010/hash/edfbe1afcf9246bb0d40eb4d8027d90f-Abstract.html> |
+| 关联源码 | <http://www.cs.ucl.ac.uk/staff/D.Silver/web/Applications.html>（论文提及提供实时演示与源码） |
+| 子类 / 象限 | 理论与规划 · 部分可观测树搜索 |
 
 ## 评测与指标
 

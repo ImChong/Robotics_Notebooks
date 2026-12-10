@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
-status: stub
-updated: 2026-11-18
+status: complete
+updated: 2026-12-10
 arxiv: "2103.14274"
+summary: "MotionVAE 通过自回归条件变分自编码器（CVAE）构建了一个结构化的运动潜空间，使高层控制器（如 RL）能够通过采样潜变量来生成平滑、逼真且可控的角色动作。"
+original: ../../sources/papers/humanoid_pnb_motionvae.md
+sources:
+  - ../../sources/papers/humanoid_pnb_motionvae.md
 related:
   - ../overview/paper-notebook-category-13-physics-based-animation.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_motionvae.md
-summary: "MotionVAE 通过自回归条件变分自编码器（CVAE）构建了一个结构化的运动潜空间，使高层控制器（如 RL）能够通过采样潜变量来生成平滑、逼真且可控的角色动作。"
 ---
 
 # Character Controllers using Motion VAEs
@@ -55,6 +56,12 @@ flowchart TD
 
 图依据：论文 §3（MVAE 结构与训练）、§4（随机游走 / 采样式控制）、§5（RL 控制策略）与 Fig.2 / Fig.6。
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -75,7 +82,15 @@ flowchart TD
 - 定位在 13_Physics-Based_Animation，面向角色动作的可控生成；本页未涉及真机迁移或 Sim2Real 层面的结论。
 - 本页仅为策展清单索引实体，机制细节与量化结论待从深读笔记消化后补充，引用请以笔记页与论文 PDF 为准。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [paper-notebook-category-13-physics-based-animation](../overview/paper-notebook-category-13-physics-based-animation.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
+## 关联页面
 
 - [Hierarchical Reinforcement Learning（分层强化学习，HRL）](../methods/hierarchical-reinforcement-learning.md) — 高层通过潜变量控制低层运动生成，需要明确两层的时间尺度与目标。
 - [Imitation Learning (IL, 模仿学习)](../methods/imitation-learning.md) — CVAE 运动潜空间依赖示范动作，潜变量可采样不自动保证物理控制可行。

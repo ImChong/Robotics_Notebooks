@@ -1,21 +1,17 @@
 ---
 type: method
-tags:
-  - control
-  - machine-learning
-  - neural-network
-  - residual-learning
+tags: [control, machine-learning, neural-network, residual-learning]
 status: complete
-updated: 2026-07-18
+updated: 2026-12-10
 summary: "用 NN 拟合摩擦/柔性等建模残差，与传统控制器并联。"
+original: ../../sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
+sources:
+  - ../../sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
 related:
   - ../overview/robot-control-paradigm-ml-driven-control.md
   - ../concepts/neural-feedback-controller.md
   - ./computed-torque-control.md
-sources:
-  - ../../sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
 ---
-
 
 # Neural Network Compensation Control（神经网络补偿控制）
 
@@ -81,4 +77,3 @@ flowchart LR
 ## 推荐继续阅读
 
 - 深蓝具身智能原文：<https://mp.weixin.qq.com/s/Kp12BMBiC7YiIiDPi_P8-g>
-

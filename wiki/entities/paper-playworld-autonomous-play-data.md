@@ -1,12 +1,16 @@
 ---
 type: entity
+project_id: playworld
 tags: [paper, world-models, video-generation, autonomous-data-collection, princeton, survey-curated, embodied-wm-six-routes]
 status: complete
-updated: 2026-11-12
-venue: arXiv 2026
-project_id: playworld
+updated: 2026-12-10
 arxiv: "2603.09030"
+venue: "arXiv 2026"
+summary: "PlayWorld（arXiv:2603.09030，普林斯顿）：VLM 提任务加 VLA 执行的 30 小时无监督机器人自玩数据，微调 SVD 视频世界模型并配课程学习，改善漏抓/滑动/碰撞/形变预测，用于策略评估与模型内 RL 微调。"
 original: ../../sources/papers/playworld_arxiv_2603_09030.md
+sources:
+  - ../../sources/papers/playworld_arxiv_2603_09030.md
+  - ../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
 related:
   - ../overview/embodied-wm-six-routes-technology-map.md
   - ../overview/embodied-wm-route-outlook.md
@@ -20,10 +24,6 @@ related:
   - ../entities/paper-shenlan-wm-15-worldgym.md
   - ../entities/paper-gr00t-dreams-synthetic-trajectories.md
   - ../entities/gigaworld-0.md
-sources:
-  - ../../sources/papers/playworld_arxiv_2603_09030.md
-  - ../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
-summary: "PlayWorld（arXiv:2603.09030，普林斯顿）：VLM 提任务加 VLA 执行的 30 小时无监督机器人自玩数据，微调 SVD 视频世界模型并配课程学习，改善漏抓/滑动/碰撞/形变预测，用于策略评估与模型内 RL 微调。"
 ---
 
 # PlayWorld（arXiv:2603.09030）
@@ -81,6 +81,10 @@ flowchart LR
 - **DSRL 微调（§4.5，附录 D）：** 起点为 5–10 条示教的扩散策略；10–20 个初始物体构型作为世界模型起点；基于进度差分的稠密奖励 r_t = p̂(s_{t+1}) − p̂(s_t)；每个检查点做 20 次真机试验。作者称 VLM 奖励不稳、稀疏 0/1 奖励需更多交互（附录 D）。
 - **采集 prompt：** 提示 VLM 在胶带标记的方形区域内随机操作物体，越界则输出「move the <> towards the center of the table」（附录 A）。
 - **代码：** 论文首页给出项目页 robot-playworld.github.io；本次未见公开仓库链接，故 frontmatter 不写 code。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 评测证据与清单说法的对比核对
 

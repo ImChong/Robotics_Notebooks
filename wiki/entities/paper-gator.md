@@ -1,29 +1,21 @@
 ---
 type: entity
 project_id: gator-3d-object-reconstruction
-project: https://research.nvidia.com/labs/lpr/gator/
-tags:
-  - paper
-  - 3d-reconstruction
-  - scene-reconstruction
-  - generative-model
-  - agentic-refinement
-  - simulation
-  - embodied-ai
-  - nvidia
-  - sfu
+tags: [paper, 3d-reconstruction, scene-reconstruction, generative-model, agentic-refinement, simulation, embodied-ai, nvidia, sfu]
 status: complete
-updated: 2026-10-16
+updated: 2026-12-10
 arxiv: "2610.11215"
+project: "https://research.nvidia.com/labs/lpr/gator/"
+summary: "GATOR（NVIDIA × SFU，arXiv:2610.11215）：从随手拍多视图 RGB、目标 mask 与 pointmap 生成有纹理且场景对齐的 3D 物体，再用 Blender agent 按图像证据修复网格和纹理；主页演示 Isaac Sim 场景与人形交互，代码待发布。"
+original: ../../sources/papers/gator_arxiv_2610_11215.md
+sources:
+  - ../../sources/papers/gator_arxiv_2610_11215.md
+  - ../../sources/sites/nvidia-gator-project.md
 related:
   - ./paper-physforge-physics-grounded-3d-assets.md
   - ./paper-simfoundry-real2sim-scene-generation.md
   - ../concepts/sim2real.md
   - ../tasks/manipulation.md
-sources:
-  - ../../sources/papers/gator_arxiv_2610_11215.md
-  - ../../sources/sites/nvidia-gator-project.md
-summary: "GATOR（NVIDIA × SFU，arXiv:2610.11215）：从随手拍多视图 RGB、目标 mask 与 pointmap 生成有纹理且场景对齐的 3D 物体，再用 Blender agent 按图像证据修复网格和纹理；主页演示 Isaac Sim 场景与人形交互，代码待发布。"
 ---
 
 # GATOR：从随手拍图像重建仿真场景中的 3D 物体
@@ -113,10 +105,6 @@ GATOR 将 RGB、目标 mask 和 pointmap 的 patch 对齐特征进行局部混�
 | **GATOR** | 场景中的一张或多张随手拍图像 → 完整、带纹理且场景对齐的物体 | 生成后用 Blender agent 按图像证据做局部网格与纹理精修；主页演示场景级仿真。 |
 | [PhysForge](./paper-physforge-physics-grounded-3d-assets.md) | 单视图 → 部件化、含材料 / 功能 / 关节语义的对象资产 | 重点是生成可交互关节体的结构化物理属性；GATOR 更强调重建已有场景中的实例与摆放。 |
 | [SimFoundry](./paper-simfoundry-real2sim-scene-generation.md) | 真实操作观察 → 可用于操作任务的 Real2Sim 场景 / episode | 关注场景和任务数据管线；GATOR 的主要对象是单个物体资产及其场景相对位姿。 |
-
-## 源码运行时序图
-
-**不适用**（截至 2026-10-16）：官方项目页标注代码待发布且没有提供仓库链接，尚无可核对的训练、推理或部署入口。当前只能依据项目页梳理“图像与空间线索 → 生成资产 → Blender agent 精修 → 场景仿真演示”的方法关系；这不代表公开源码运行流程。
 
 ## 结论
 

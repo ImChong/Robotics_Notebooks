@@ -1,18 +1,14 @@
 ---
 type: entity
 project_id: pa-sar
-tags:
-  - paper
-  - multi-robot
-  - search-and-rescue
-  - mpc
-  - reinforcement-learning
-  - tudelft
+tags: [paper, multi-robot, search-and-rescue, mpc, reinforcement-learning, tudelft]
 status: complete
-updated: 2026-11-11
+updated: 2026-12-10
 arxiv: "2611.11648"
-code: https://github.com/svenschoonebeek/Perception-Aware-Search-and-Rescue
-original:
+code: "https://github.com/svenschoonebeek/Perception-Aware-Search-and-Rescue"
+summary: "PA-SaR（arXiv:2611.11648，TU Delft）：把真值环境、机器人感知与模拟受害者行为分开建模的多机器人搜救仿真框架，含 MPC / 循环 PPO 局部控制、感知屏蔽、集中式事件触发任务分配与信任感知引导；结论仅限自建网格仿真，且发现多探索不等于多救援。"
+original: ../../sources/papers/pa-sar_arxiv_2611_11648.md
+sources:
   - ../../sources/papers/pa-sar_arxiv_2611_11648.md
 related:
   - ../methods/model-predictive-control.md
@@ -24,9 +20,6 @@ related:
   - ../concepts/recurrent-neural-network.md
   - ./paper-rl-heterogeneous-task-allocation-spatio-temporal.md
   - ./paper-as-1708-08611-safe-reinforcement-learning-via-shielding.md
-sources:
-  - ../../sources/papers/pa-sar_arxiv_2611_11648.md
-summary: "PA-SaR（arXiv:2611.11648，TU Delft）：把真值环境、机器人感知与模拟受害者行为分开建模的多机器人搜救仿真框架，含 MPC / 循环 PPO 局部控制、感知屏蔽、集中式事件触发任务分配与信任感知引导；结论仅限自建网格仿真，且发现多探索不等于多救援。"
 ---
 
 # PA-SaR：感知感知的多机器人搜救学习、控制与协调（arXiv:2611.11648）
@@ -88,6 +81,31 @@ flowchart TD
 - **引导（2.3.3）：** 引导分式 (15) 由机器人—受害者真值距离变化更新；低于 θ_lead 用接近策略，否则用带领策略（受害者在 leash 距离内才走）。引导使用受害者的**真值位置**（含机器人传感范围之外）。
 - **受害者模型（2.2.3）：** 年龄组 × 互动策略（利他 / 利己 / 自私）；信任 θ_v 由机器人接近量与感知安全变化更新（式 7），θ ≥ θ_follow（0.4）才可能跟随。
 
+## 工程实践
+
+- **环境：** 程序生成的「房间 + 走廊」网格地图，易损度取 0 / 0.6 / 1，火按元胞自动机扩散（第 2.2.1、3.1 节，表 B1）。
+- **配置差异：** 不同研究的地图尺寸、传感半径（3 或 4）、距离衰减开关、火参数各不相同（表 B1），跨研究数字不可直接比较。
+- **计算：** 决策时间在单个 AMD EPYC 7B13 CPU 核上测得（第 3.4 节）；监督者每任务 50.6 次干预、每次约 11 ms（第 3.5.1 节）。
+- **复现：** 论文给出代码仓库地址；本次查看到仓库 README 仅一行标题，内容未核实，未运行代码。
+- 补充材料中 RL 超参与网络结构在表 B1（附录 B）。
+
+### 源码运行时序图
+
+官方仓库 `svenschoonebeek/Perception-Aware-Search-and-Rescue` 包含可执行模块与脚本入口 `research/adaptive-victim-guidance/src/main.py`、`research/supervisory-task-allocation/src/main.py` 与 `research/shielded-reinforcement-learning/src/main.py`（检出符号 `main, setup_logging, run_single`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant ENT as research/adaptive-victim-guidance/src/main.py
+    participant COR as research/supervisory-task-allocation/src/main.py
+    participant MOD as research/shielded-reinforcement-learning/src/mai
+    participant OUT as numpy
+    ENT->>COR: Load config & launch pipeline via main
+    COR->>MOD: Execute core step with setup_logging
+    MOD-->>COR: Return intermediate state and predictions
+    COR->>OUT: Emit outputs, metrics, or artifacts
+```
+
 ## 论文给出的主要结果
 
 | 研究 | 设置 | 结果（出处） |
@@ -101,14 +119,6 @@ flowchart TD
 | 救援队规模 | 45×45，10 个动态受害者，100 个种子 | 式 (17) 二次拟合，4→6 台救出 3.08→3.35（第 3.6 节，图 9） |
 | 自适应 vs 始终带领 | 4 机器人，100 个种子 | 救出 3.08 vs 2.34（+0.74，CI [0.51,0.96]）；死亡无显著差（p=0.402）；信任无检出提升（表 A2、A3） |
 
-## 工程实践
-
-- **环境：** 程序生成的「房间 + 走廊」网格地图，易损度取 0 / 0.6 / 1，火按元胞自动机扩散（第 2.2.1、3.1 节，表 B1）。
-- **配置差异：** 不同研究的地图尺寸、传感半径（3 或 4）、距离衰减开关、火参数各不相同（表 B1），跨研究数字不可直接比较。
-- **计算：** 决策时间在单个 AMD EPYC 7B13 CPU 核上测得（第 3.4 节）；监督者每任务 50.6 次干预、每次约 11 ms（第 3.5.1 节）。
-- **复现：** 论文给出代码仓库地址；本次查看到仓库 README 仅一行标题，内容未核实，未运行代码。
-- 补充材料中 RL 超参与网络结构在表 B1（附录 B）。
-
 ## 与文章说法的核对
 
 文章（公众号《机器人动作块太长，什么时候该重新规划？》2026-11-11 的 53 篇速览，第 46 条）对该论文的说法逐条对照：
@@ -121,6 +131,23 @@ flowchart TD
 | 「救援数量、覆盖率和碰撞应分别衡量」 | 与作者主张一致（摘要、结论）。 |
 | 「更多发现并不自动意味着更低伤亡」 | 论文原话是「increased exploration does not necessarily yield more rescues」（摘要）：监督组探索更优但救出更少（2.21 vs 2.83，第 3.5.2 节）。论文没有测「伤亡」随发现数的变化；死亡数只在引导消融里报告且无显著差（表 A2）。文章把「救出数」换成了「伤亡」，是改写，不是论文结论。 |
 | 未提及 | 论文还写明：自适应引导提升了救出数，但未检出信任或死亡的改善；监督者并非处处占优（救援数更低）；纯 RL 碰撞 117.7 次 / 局（表 14）。读者若只看文章，容易漏掉这些限定。 |
+
+## 与其他工作对比
+
+| 工作 | 关注点 | 与本文的区别 |
+|------|--------|--------------|
+| [Situation-aware Frontier](./paper-situation-aware-frontier-quadruped-sar.md) | Go2 四足室内搜救，frontier 排序加入救援相关性等五项 | 单机器人、有真机评测；PA-SaR 是多机器人、仅网格仿真，还建模了受害者信任与引导 |
+| [Safe RL via Shielding](./paper-as-1708-08611-safe-reinforcement-learning-via-shielding.md) | 运行时屏蔽 RL 策略的不安全动作 | PA-SaR 的屏蔽依据的是机器人自己带噪、会过期的感知而非真值，失败时调用固定管 TMPC 备份（第 2.3.2 节），因此不给真值安全保证 |
+| [异构任务分配 RL](./paper-rl-heterogeneous-task-allocation-spatio-temporal.md) | 去中心化 RL 分配异构无人艇任务 | PA-SaR 的分配是集中式监督者 + 顺序单项拍卖 + 事件触发，RL 只用于局部探索控制 |
+
+## 结论
+
+**PA-SaR 的主要价值是把真值、机器人感知与受害者行为分开建模，让「覆盖、发现、碰撞、救出」可以分开测量，并在仿真中显示多探索不等于多救援。**
+
+1. 局部控制上，SDD-TMPC 在完成率与无碰撞完成率之间取得最好平衡（81.6 / 81.2，表 11）；感知屏蔽把 RL 碰撞降到 0 但成功率也低（表 14）。
+2. 监督协调提高检测完成率（91.7 对无监督 50.5，表 15），但在异构队伍中救出数反而更低（2.21 对 2.83，第 3.5.2 节）。
+3. 自适应引导比始终带领多救出 0.74 人，但未检出死亡或信任的改善（表 A2、A3）。
+4. 局限：仅自建网格仿真，受害者模型为人为设计，RL 单种子，完整组合未一起评估，无递归可行性证明（第 4 节）。
 
 ## 局限
 
@@ -140,23 +167,6 @@ flowchart TD
 - 假设受害者身份可持久关联（第 2.3.3 节）。
 - 多个比较的 p 值未做多重比较校正（第 3.5 节）。
 - 代码仓库内容未核实，复现性无法判断。
-
-## 与其他工作对比
-
-| 工作 | 关注点 | 与本文的区别 |
-|------|--------|--------------|
-| [Situation-aware Frontier](./paper-situation-aware-frontier-quadruped-sar.md) | Go2 四足室内搜救，frontier 排序加入救援相关性等五项 | 单机器人、有真机评测；PA-SaR 是多机器人、仅网格仿真，还建模了受害者信任与引导 |
-| [Safe RL via Shielding](./paper-as-1708-08611-safe-reinforcement-learning-via-shielding.md) | 运行时屏蔽 RL 策略的不安全动作 | PA-SaR 的屏蔽依据的是机器人自己带噪、会过期的感知而非真值，失败时调用固定管 TMPC 备份（第 2.3.2 节），因此不给真值安全保证 |
-| [异构任务分配 RL](./paper-rl-heterogeneous-task-allocation-spatio-temporal.md) | 去中心化 RL 分配异构无人艇任务 | PA-SaR 的分配是集中式监督者 + 顺序单项拍卖 + 事件触发，RL 只用于局部探索控制 |
-
-## 结论
-
-**PA-SaR 的主要价值是把真值、机器人感知与受害者行为分开建模，让「覆盖、发现、碰撞、救出」可以分开测量，并在仿真中显示多探索不等于多救援。**
-
-1. 局部控制上，SDD-TMPC 在完成率与无碰撞完成率之间取得最好平衡（81.6 / 81.2，表 11）；感知屏蔽把 RL 碰撞降到 0 但成功率也低（表 14）。
-2. 监督协调提高检测完成率（91.7 对无监督 50.5，表 15），但在异构队伍中救出数反而更低（2.21 对 2.83，第 3.5.2 节）。
-3. 自适应引导比始终带领多救出 0.74 人，但未检出死亡或信任的改善（表 A2、A3）。
-4. 局限：仅自建网格仿真，受害者模型为人为设计，RL 单种子，完整组合未一起评估，无递归可行性证明（第 4 节）。
 
 ## 关联页面
 

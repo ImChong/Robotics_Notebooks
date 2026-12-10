@@ -2,11 +2,16 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2603.19370"
 venue: "2026"
-code: https://github.com/OpenHelix-Team/VAMPO
+code: "https://github.com/OpenHelix-Team/VAMPO"
 summary: "RCL Awesome WAM 清单收录（WAMs）；细节以原文 PDF / 项目页为准。"
+original: ../../sources/papers/rcl_awesome_wam_2603_19370_vampo-policy-optimization-for-improving.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_2603_19370_vampo-policy-optimization-for-improving.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -14,10 +19,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_2603_19370_vampo-policy-optimization-for-improving.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # VAMPO
@@ -60,6 +61,33 @@ flowchart TD
 
 图依据：论文 §2.2、§3.1–3.3 / Algorithm 1（VPM→AGM 的连接取自 §2.2 的两阶段范式）
 
+## 核心机制（归纳）
+
+### 策展导读要点
+
+RCL Awesome WAM 清单收录（WAMs）；细节以原文 PDF / 项目页为准。
+
+本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
+
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `OpenHelix-Team/VAMPO` 提供模型推理/评测/部署入口 `scripts/train_policy.sh`、`policy_evaluation/utils.py` 与 `policy_training/training.py`（代码检出 `load_class, load_evaluation_checkpoint, get_checkpoint_i_from_dir`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as scripts/train_policy.sh
+    participant SRV as policy_evaluation/utils.py
+    participant MOD as policy_training/training.py
+    participant ROB as cv2
+    CLI->>SRV: Start policy runner via load_class
+    ROB->>SRV: Send multi-view image, state, and task instruction
+    SRV->>MOD: Forward world/action model load_evaluation_checkpoint
+    MOD-->>ROB: Return denoised / decoded action chunk for closed-loop step
+```
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -70,14 +98,6 @@ flowchart TD
 | 论文 | <https://arxiv.org/abs/2603.19370> |
 | 代码/项目 | <https://github.com/OpenHelix-Team/VAMPO> |
 | 子类 / 象限 | 策略后训练与WM-RL · 视觉规划与IDM · Q4 · Dual-system × IDM |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-RCL Awesome WAM 清单收录（WAMs）；细节以原文 PDF / 项目页为准。
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
 
 ## 评测与指标
 
@@ -99,7 +119,7 @@ RCL Awesome WAM 清单收录（WAMs）；细节以原文 PDF / 项目页为准�
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

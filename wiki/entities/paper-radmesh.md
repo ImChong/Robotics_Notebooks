@@ -2,10 +2,16 @@
 type: entity
 tags: [paper, 3d-generation, mesh-deformation, remeshing, score-distillation, eccv2026, uchicago, usc, technion]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2608.17182"
 venue: "ECCV 2026 (Oral)"
-code: https://github.com/threedle/radmesh
+code: "https://github.com/threedle/radmesh"
+summary: "RADmesh（ECCV 2026 Oral，Threedle/UChicago）：per-vertex Q 形变 + 周期 Botsch–Kobbelt remesh 与 Adam 状态插值，CSD+DeepFloyd IF 文本引导局部生长/全局 detailization；官方 threedle/radmesh 已开源。"
+original: ../../sources/papers/radmesh_arxiv_2608_17182.md
+sources:
+  - ../../sources/papers/radmesh_arxiv_2608_17182.md
+  - ../../sources/sites/radmesh-threedle-github-io.md
+  - ../../sources/repos/radmesh.md
 related:
   - ./paper-diffgi.md
   - ./paper-physforge-physics-grounded-3d-assets.md
@@ -13,11 +19,6 @@ related:
   - ./paper-embodiedgen-v2-sim-ready-world-engine.md
   - ../concepts/differentiable-simulation.md
   - ../tasks/manipulation.md
-sources:
-  - ../../sources/papers/radmesh_arxiv_2608_17182.md
-  - ../../sources/sites/radmesh-threedle-github-io.md
-  - ../../sources/repos/radmesh.md
-summary: "RADmesh（ECCV 2026 Oral，Threedle/UChicago）：per-vertex Q 形变 + 周期 Botsch–Kobbelt remesh 与 Adam 状态插值，CSD+DeepFloyd IF 文本引导局部生长/全局 detailization；官方 threedle/radmesh 已开源。"
 ---
 
 # RADmesh（Remesh-Aware Mesh Deformation · ECCV 2026 Oral）
@@ -46,17 +47,6 @@ summary: "RADmesh（ECCV 2026 Oral，Threedle/UChicago）：per-vertex Q 形变 
 - **固定连通性的天花板：** 大尺度生长若不改 triangulation，单元会被拉爆；inverse rendering remesh 又多以顶点位置为变量，难接生成式 **Jacobian / rotation** 表示。
 - **工程可跑：** 官方 [threedle/radmesh](https://github.com/threedle/radmesh) 提供 `run_optimization.py`、示例配置与 `radmesh/deformations.py` 几何核（可单独复用）。
 - **与 ECCV 2026 薄壳生成互补：** [DiffGI](./paper-diffgi.md) 从 **2D TSDF GI** 生成薄壳；RADmesh 从 **已有 mesh + prompt** 做 **局部/全局形变**——一条偏「生成」，一条偏「编辑」。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 芝加哥大学（University of Chicago，Threedle Lab）；南加州大学（USC）；以色列理工学院（Technion） |
-| **Venue** | ECCV 2026 **Oral** |
-| **监督** | CSD + DeepFloyd IF；可微渲染 nvdiffrast |
-| **Remesh** | 每 **100** epoch、**2** 次 BK 迭代；粗到细 target edge length |
-| **任务** | 局部选区生长（≤2600 epoch）；全局 detailization（≤2200 epoch） |
-| **开源** | **已开源** — [threedle/radmesh](https://github.com/threedle/radmesh)；需 HF DeepFloyd IF + **48GB 级 GPU**（README：A40/L40S） |
 
 ## 流程总览
 
@@ -108,51 +98,6 @@ flowchart TB
 | 隐式 / 多视图生成 | TRELLIS、多阶段 2D inpainting→3D | 非直接 mesh 优化；RADmesh **纯 mesh 路径** |
 | 薄壳潜扩散 | [DiffGI](./paper-diffgi.md) | 从 GI 生成服装；RADmesh 从 **已有 mesh 编辑** |
 
-## 与其他工作对比
-
-| 维度 | RADmesh | DiffGI | PhysForge / Articraft |
-|------|---------|--------|------------------------|
-| 输入 | 已有三角 mesh + 文本 | 图像/标签/图案 | 文本/图像 → sim-ready 资产 |
-| 连通性 | **周期 remesh** | 固定 GI 栅格 | 生成阶段定拓扑 |
-| 监督 | CSD + DeepFloyd IF | 潜扩散 + DMS | 物理 grounded 训练 |
-| 开源 | **已开源**（threedle/radmesh） | 待发布（入库日） | 视各项目页 |
-
-## 源码运行时序图
-
-官方仓 [threedle/radmesh](https://github.com/threedle/radmesh)（归档见 [sources/repos/radmesh.md](../../sources/repos/radmesh.md)）：
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Dev as 开发者
-    participant CFG as example-config-*.json
-    participant Env as conda + env_setup.sh<br/>HF DeepFloyd IF
-    participant Run as run_optimization.py
-    participant Def as radmesh/deformations.py
-    participant Rend as nvdiffrast + CSD
-    participant BK as Botsch–Kobbelt remesh
-    participant Out as drmsh-*.npz / psrec-*.npz
-    Dev->>Env: HF login + 下载 IF-I/IF-II
-    Dev->>CFG: mesh 路径 / 选区 .npy / prompt
-    Dev->>Run: python run_optimization.py -c CFG
-    Run->>Def: 预处理 inflation + 初始 remesh
-    loop 每 epoch
-        Run->>Def: Q → dARAP 形变
-        Run->>Rend: 多视角渲染 + CSD 反传
-        Run->>Def: Adam 更新 Q
-        alt 每 100 epoch
-            Run->>BK: isotropic remesh
-            BK->>Def: 插值 Q + optimizer state
-        end
-    end
-    Run->>Out: 定期保存 drmsh；完整 psrec 录像
-    Dev->>Out: thlog replay / view_drmsh_npz.py
-```
-
-- **最短复现：** `env_setup.sh` → HF 许可 + login → `python run_optimization.py -c example-config-localized.json`（headless 设 `NO_POLYSCOPE=1`）。
-- **仅几何核：** `radmesh/deformations.py` 可单独依赖（numpy/scipy/torch/libigl/cholespy/thlog）。
-- **输入建议：** 8k–20k 面各向同性 mesh 更稳；非各向同性或超高分辨率需调 `targetlen_schedule`。
-
 ## 工程实践
 
 | 项 | 建议 |
@@ -163,6 +108,26 @@ sequenceDiagram
 | 随机性 | GPU 稀疏 op 导致 **非确定性**；不满意可 **多次 run**（README Caveats） |
 | UV 工作流 | 选区外 corner UV/纹理 **不变**；新区需用户自行 unwrap/贴图 |
 | 与 sim-ready 资产 | 输出是 **编辑后三角网**；物理属性/关节/碰撞仍要 [PhysForge](./paper-physforge-physics-grounded-3d-assets.md) 等下游 |
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 芝加哥大学（University of Chicago，Threedle Lab）；南加州大学（USC）；以色列理工学院（Technion） |
+| **Venue** | ECCV 2026 **Oral** |
+| **监督** | CSD + DeepFloyd IF；可微渲染 nvdiffrast |
+| **Remesh** | 每 **100** epoch、**2** 次 BK 迭代；粗到细 target edge length |
+| **任务** | 局部选区生长（≤2600 epoch）；全局 detailization（≤2200 epoch） |
+| **开源** | **已开源** — [threedle/radmesh](https://github.com/threedle/radmesh)；需 HF DeepFloyd IF + **48GB 级 GPU**（README：A40/L40S） |
+
+## 与其他工作对比
+
+| 维度 | RADmesh | DiffGI | PhysForge / Articraft |
+|------|---------|--------|------------------------|
+| 输入 | 已有三角 mesh + 文本 | 图像/标签/图案 | 文本/图像 → sim-ready 资产 |
+| 连通性 | **周期 remesh** | 固定 GI 栅格 | 生成阶段定拓扑 |
+| 监督 | CSD + DeepFloyd IF | 潜扩散 + DMS | 物理 grounded 训练 |
+| 开源 | **已开源**（threedle/radmesh） | 待发布（入库日） | 视各项目页 |
 
 ## 实验与评测
 

@@ -1,18 +1,16 @@
 ---
 type: entity
 project_id: prts-primitive-reasoning-tasking-system
-tags:
-  - paper
-  - vla
-  - contrastive-rl
-  - goal-conditioned-rl
-  - teleai
+tags: [paper, vla, contrastive-rl, goal-conditioned-rl, teleai]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2604.27472"
-code: https://github.com/TeleHuman/PRTS
-original:
+code: "https://github.com/TeleHuman/PRTS"
+summary: "PRTS（arXiv:2604.27472）：中国电信 TeleAI 的 VLA 预训练框架，在行为克隆之外加语言目标条件的对比 RL，用角色感知因果掩码在同一次前向里取出状态-动作与目标嵌入，内积近似对数折扣目标占据度；Qwen3-VL-4B，167.8B token，LIBERO 98.4%、真机 RealMan 95.9%。"
+original: ../../sources/papers/prts-primitive-reasoning-tasking-system_arxiv_2604_27472.md
+sources:
   - ../../sources/papers/prts-primitive-reasoning-tasking-system_arxiv_2604_27472.md
+  - ../../sources/repos/telehuman_prts_smart_vla.md
 related:
   - ../methods/vla.md
   - ../methods/behavior-cloning.md
@@ -22,10 +20,6 @@ related:
   - ../concepts/flow-matching-embodied-policy.md
   - ../entities/libero-benchmark.md
   - ../entities/paper-rlinf-vla.md
-sources:
-  - ../../sources/papers/prts-primitive-reasoning-tasking-system_arxiv_2604_27472.md
-  - ../../sources/repos/telehuman_prts_smart_vla.md
-summary: "PRTS（arXiv:2604.27472）：中国电信 TeleAI 的 VLA 预训练框架，在行为克隆之外加语言目标条件的对比 RL，用角色感知因果掩码在同一次前向里取出状态-动作与目标嵌入，内积近似对数折扣目标占据度；Qwen3-VL-4B，167.8B token，LIBERO 98.4%、真机 RealMan 95.9%。"
 ---
 
 # PRTS（arXiv:2604.27472）
@@ -99,6 +93,23 @@ flowchart TD
 - **系统优化（§3.3、§6.7）：** 自定义 CuTe 融合内核把五角色掩码编码到块级，只算非屏蔽块；每层前向 0.531 ms，对比 FA3 BC-only 的 0.45 ms（1.18 倍），两种 FlexAttention 后端分别为 1.23 ms 与 3.95 ms（图 10a 读数，哪个对应 Triton 以原图为准）；吞吐扩展效率 32 卡 95.2%、64 卡 85.1%（以 2 卡为线性基准）。
 - **复现入口：** 论文给出代码 https://github.com/TeleHuman/PRTS 与权重 PRTS-4B。仓库侧入口（训练、`serve_policy.py` 推理服务）与注意事项已有 [归档](../../sources/repos/telehuman_prts_smart_vla.md)，本页作者未运行任何代码。
 - **读取价值信号（§6.6）：** 预训练后可直接算 φ(s,a)ᵀψ(l) 作为进度分数；论文只在一条留出的 Pick Shoes 轨迹上展示。
+
+### 源码运行时序图
+
+官方仓库 `TeleHuman/PRTS` 提供模型推理/评测/部署入口 `examples/libero/run_libero_server.sh`、`scripts/train.py` 与 `examples/libero/main.py`（代码检出 `MemoryMonitorCallback, Args, TrainConfig`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as examples/libero/run_libero_server.sh
+    participant SRV as scripts/train.py
+    participant MOD as examples/libero/main.py
+    participant ROB as torch
+    CLI->>SRV: Start policy runner via run
+    ROB->>SRV: Send multi-view image, state, and task instruction
+    SRV->>MOD: Forward world/action model MemoryMonitorCallback
+    MOD-->>ROB: Return denoised / decoded action chunk for closed-loop step
+```
 
 ## 评测证据与清单说法的对比核对
 

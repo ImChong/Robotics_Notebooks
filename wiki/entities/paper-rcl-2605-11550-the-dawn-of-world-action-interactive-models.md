@@ -2,10 +2,15 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2605.11550"
-code: https://github.com/COOWAI/DAWN
+code: "https://github.com/COOWAI/DAWN"
 summary: "Experiments show that DAWN achieves strong planning performance and favorable safety-related results across multiple autonomous driving benchmarks."
+original: ../../sources/papers/rcl_awesome_wam_2605_11550_the-dawn-of-world-action-interactive-mod.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_2605_11550_the-dawn-of-world-action-interactive-mod.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -13,10 +18,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_2605_11550_the-dawn-of-world-action-interactive-mod.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # The DAWN of World-Action Interactive Models
@@ -63,6 +64,33 @@ flowchart TD
 
 图依据：论文 §2.2–2.4 / Fig.2、Eq.9–13
 
+## 核心机制（归纳）
+
+### 策展导读要点
+
+Experiments show that DAWN achieves strong planning performance and favorable safety-related results across multiple autonomous driving benchmarks.
+
+本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
+
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `COOWAI/DAWN` 提供模型推理/评测/部署入口 `app/vjepa_cowa_world_model/training/main_encoder_runtime.py`、`app/vjepa_cowa_world_model/training/lewm_stage_runtime.py` 与 `app/vjepa_cowa_world_model/training/encoder_direct_runtime.py`（代码检出 `MainEncoderTimeline, PredictorTimelineInputs, weights`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as app/vjepa_cowa_world_model/training/main_encoder
+    participant SRV as app/vjepa_cowa_world_model/training/lewm_stage_r
+    participant MOD as app/vjepa_cowa_world_model/training/encoder_dire
+    participant ROB as torch
+    CLI->>SRV: Start policy runner via weights
+    ROB->>SRV: Send multi-view image, state, and task instruction
+    SRV->>MOD: Forward world/action model MainEncoderTimeline
+    MOD-->>ROB: Return denoised / decoded action chunk for closed-loop step
+```
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -73,14 +101,6 @@ flowchart TD
 | 论文 | <https://arxiv.org/abs/2605.11550> |
 | 代码/项目 | <https://github.com/COOWAI/DAWN> |
 | 子类 / 象限 | 自动驾驶 · 潜空间预测与JEPA · 联合视频动作建模 · Q3 · Dual-system × 联合预测 |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-Experiments show that DAWN achieves strong planning performance and favorable safety-related results across multiple autonomous driving benchmarks.
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
 
 ## 评测与指标
 
@@ -102,7 +122,7 @@ Experiments show that DAWN achieves strong planning performance and favorable sa
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

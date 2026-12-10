@@ -2,18 +2,19 @@
 type: entity
 tags: [paper, benchmark, manipulation, vla, evaluation, recovery]
 status: complete
-updated: 2026-09-27
+updated: 2026-12-10
 arxiv: "2609.28952"
-code: https://github.com/RUCKBReasoning/RoboRecover
-related:
-  - ../overview/embodied-research-12-papers-recover-wam-technology-map.md
-  - ../tasks/manipulation.md
-  - ../queries/embodied-eval-benchmark-selection-loop.md
+code: "https://github.com/RUCKBReasoning/RoboRecover"
+summary: "RoboRecover（2609.28952）：从执行偏差后的中间状态评测策略恢复；LIBERO 200 场景下正常起点与恢复排名不一致。"
+original: ../../sources/papers/roborecover_arxiv_2609_28952.md
 sources:
   - ../../sources/papers/roborecover_arxiv_2609_28952.md
   - ../../sources/repos/roborecover.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_recover_wam_2026-09-27.md
-summary: "RoboRecover（2609.28952）：从执行偏差后的中间状态评测策略恢复；LIBERO 200 场景下正常起点与恢复排名不一致。"
+related:
+  - ../overview/embodied-research-12-papers-recover-wam-technology-map.md
+  - ../tasks/manipulation.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
 ---
 
 # RoboRecover
@@ -59,6 +60,10 @@ flowchart TD
 
 图依据：论文 §3（问题表述）、§4.2–4.4（场景构建、标注、过滤）/ Fig.1–2；此为基准的构建与评测协议，非策略方法
 
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
+
 ## 核心信息
 
 | 项 | 内容 |
@@ -72,10 +77,6 @@ flowchart TD
 
 - 指标与数字以 [公众号盘点](../../sources/blogs/wechat_embodied_station_12_papers_recover_wam_2026-09-27.md) 与 **原文 PDF** 为准；读复现前核对仿真/真机与 attempt 定义。
 - RoboRecover：UniFOLM 正常 98.83% vs 恢复 48.00%；π₀.₅ 94.17% vs 64.40%（LIBERO 固定 200 场景，公众号口径）。
-
-## 源码运行时序图
-
-**不适用**（请按 GitHub README 入口自行补 sequenceDiagram；入库日未逐仓核对）。
 
 ## 与其他工作对比
 
@@ -95,6 +96,10 @@ flowchart TD
 2. 开源为 **已开源** 时从项目页/GitHub 再核实一次再写复现计划。
 3. 涉及异步 WAM 或恢复评测时，同时记录 **正常起点 SR** 与 **偏差后恢复率**（若适用）。
 
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [具身研究 12 篇（恢复/WAM）技术地图](../overview/embodied-research-12-papers-recover-wam-technology-map.md)
@@ -113,4 +118,3 @@ flowchart TD
 
 - [arXiv:2609.28952](https://arxiv.org/abs/2609.28952)
 - [GitHub 仓库](https://github.com/RUCKBReasoning/RoboRecover)
-

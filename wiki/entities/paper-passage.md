@@ -15,8 +15,13 @@ tags:
   - nankai
   - shanghai-pil
 status: complete
-updated: 2026-09-20
+updated: 2026-12-10
 arxiv: "2609.18732"
+summary: "PASSAGE（arXiv:2609.18732）：VR+动捕 100 h 场景对齐 motion 训练 flow-matching planner（6.25 Hz）+ 50 Hz 感知 WBC tracker；Jetson Orin 全 onboard 50 布局穿越；6→100 h scaling 48.1%→68.9% contact-free SR。"
+original: ../../sources/papers/passage_arxiv_2609_18732.md
+sources:
+  - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md
+  - ../../sources/papers/passage_arxiv_2609_18732.md
 related:
   - ../tasks/stair-obstacle-perceptive-locomotion.md
   - ../tasks/humanoid-locomotion.md
@@ -25,10 +30,6 @@ related:
   - ../methods/reinforcement-learning.md
   - ../concepts/terrain-adaptation.md
   - ../queries/robot-perception-stack-selection-loop.md
-sources:
-  - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md
-  - ../../sources/papers/passage_arxiv_2609_18732.md
-summary: "PASSAGE（arXiv:2609.18732）：VR+动捕 100 h 场景对齐 motion 训练 flow-matching planner（6.25 Hz）+ 50 Hz 感知 WBC tracker；Jetson Orin 全 onboard 50 布局穿越；6→100 h scaling 48.1%→68.9% contact-free SR。"
 ---
 
 # PASSAGE：场景对齐的人形感知 clutter 穿越
@@ -56,15 +57,6 @@ summary: "PASSAGE（arXiv:2609.18732）：VR+动捕 100 h 场景对齐 motion �
 - **数据 scaling 有量化曲线：** 6 h → 100 h 使 held-out **contact-free success** 从 **48.1%** 到 **68.9%**（三 seed）；加 scene augmentation **70.3%**。
 - **全 onboard 实机：** 3D LiDAR + occupancy map + **6.25 Hz** 规划 + **50 Hz** 控制，Jetson AGX Orin；**50** 未见布局零预建图。
 - **与 [SSR](./paper-ssr-humanoid-open-world-traversal.md) 对照：** SSR 走单阶段深度 PPO；PASSAGE 走 **demonstration scaling + flow planner + tracker** 分层。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 银河通用（Galbot）；北京大学；清华大学；上海交通大学；南开大学；上海期智研究院（作者网络与 HumanTracker 重叠） |
-| **数据** | 100 h human motion，1500 cluttered scenes，scene-aligned |
-| **机载** | Egocentric 3D LiDAR，online occupancy mapping，Jetson AGX Orin |
-| **开源** | **截至 2026-09-18 arXiv v1 未列项目页或 GitHub** |
 
 ## 核心原理（方法）
 
@@ -96,6 +88,19 @@ flowchart LR
 | onboard 预算 | 6.25 Hz 规划 + 50 Hz 控制需分开 profiling |
 | 对照 | [SSR](./paper-ssr-humanoid-open-world-traversal.md) 单阶段 RL；PHP 多阶段跑酷管线 |
 | 复现 | 代码未发布 — 仅作架构与 scaling 参考 |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 银河通用（Galbot）；北京大学；清华大学；上海交通大学；南开大学；上海期智研究院（作者网络与 HumanTracker 重叠） |
+| **数据** | 100 h human motion，1500 cluttered scenes，scene-aligned |
+| **机载** | Egocentric 3D LiDAR，online occupancy mapping，Jetson AGX Orin |
+| **开源** | **截至 2026-09-18 arXiv v1 未列项目页或 GitHub** |
 
 ## 实验与评测
 
@@ -145,6 +150,7 @@ flowchart LR
 ## 参考来源
 
 - [passage_arxiv_2609_18732](../../sources/papers/passage_arxiv_2609_18732.md)
+- [wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md)
 
 ## 推荐继续阅读
 

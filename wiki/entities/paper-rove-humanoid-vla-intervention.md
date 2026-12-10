@@ -1,12 +1,29 @@
 ---
-
 type: entity
-tags: [paper, humanoid, vla, reinforcement-learning, post-training, human-in-the-loop, teleoperation, dexterous-manipulation, advantage-conditioning, offline-rl, experience-learning, xpeng-robotics, contact-rich-manipulation, xpeng]
+tags:
+  - paper
+  - humanoid
+  - vla
+  - reinforcement-learning
+  - post-training
+  - human-in-the-loop
+  - teleoperation
+  - dexterous-manipulation
+  - advantage-conditioning
+  - offline-rl
+  - experience-learning
+  - xpeng-robotics
+  - contact-rich-manipulation
+  - xpeng
 status: complete
-updated: 2026-11-15
+updated: 2026-12-10
 arxiv: "2606.17011"
-original: ../../sources/papers/rove_arxiv_2606_17011.md
 venue: "arXiv 2026"
+summary: "ROVE（arXiv:2606.17011，XPENG Robotics 等）为人形 VLA 部署后训练提出人机闭环 RL：全身 MoCap 干预采集将轨迹分为 rollout/adaptation/recovery，以 OVE 状态价值 critic 与跨 embodiment 人类视频从混合质量经验中提取 advantage-conditioned 策略，真机接触丰富与精细操作任务上优于 SFT 与 HG-DAgger/Filtered BC/RECAP，并随三轮 rollout–intervention 迭代持续提升。"
+original: ../../sources/papers/rove_arxiv_2606_17011.md
+sources:
+  - ../../sources/papers/rove_arxiv_2606_17011.md
+  - ../../sources/sites/xpeng-robotics-rove.md
 related:
   - ../methods/vla.md
   - ../methods/reinforcement-learning.md
@@ -18,10 +35,6 @@ related:
   - ../methods/lwd.md
   - ./paper-bifrost-umi.md
   - ./paper-legs-embodied-gaussian-splatting-vla.md
-sources:
-  - ../../sources/papers/rove_arxiv_2606_17011.md
-  - ../../sources/sites/xpeng-robotics-rove.md
-summary: "ROVE（arXiv:2606.17011，XPENG Robotics 等）为人形 VLA 部署后训练提出人机闭环 RL：全身 MoCap 干预采集将轨迹分为 rollout/adaptation/recovery，以 OVE 状态价值 critic 与跨 embodiment 人类视频从混合质量经验中提取 advantage-conditioned 策略，真机接触丰富与精细操作任务上优于 SFT 与 HG-DAgger/Filtered BC/RECAP，并随三轮 rollout–intervention 迭代持续提升。"
 ---
 
 # ROVE（Unlocking Human Interventions for Humanoid Manipulation via RL）
@@ -105,6 +118,16 @@ flowchart TB
 - Actor 在 **advantage conditioning** 下微调，强调 **高价值 chunk**，避免 Filtered BC 式「只丢坏样本」仍均匀模仿剩余动作。
 - **实现细节：** 50-D 本体状态/动作；训练时对高维本体做 **dropout/扰动**，减轻对脆弱关节级线索过拟合，更依赖视觉任务进度。
 
+## 工程实践
+
+- **硬件：** IRON-R01-1.11 人形 + 灵巧手；全身 MoCap 干预采集，VR 对齐后由操作者接管 VLA。
+- **管线：** VLA 暂停 → VR 对齐 → 全身遥操作接管 → 后处理去暂停；轨迹分 rollout / adaptation / recovery 三阶段，再以 OVE 价值 critic 做迭代离线 RL。
+- **边界：** 人类视频当前仅训 critic；缺腕部相机/触觉；平台绑定 IRON-R01；复现前先核对 [项目页](https://xpeng-robotics.github.io/rove/) 的开放状态。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验与基线（摘要）
 
 - **硬件：** IRON-R01-1.11 人形 + 灵巧手。
@@ -141,20 +164,6 @@ flowchart TB
 5. **仅演示数据上已优于 SFT** — 说明人形遥操作示范本身次优，value-guided 提取是默认更好起点。
 6. **工程边界** — 人类视频当前只训 critic；缺腕部相机/触觉；未覆盖 loco-manip；平台绑定 IRON-R01。
 
-## 工程实践
-
-- **硬件：** IRON-R01-1.11 人形 + 灵巧手；全身 MoCap 干预采集，VR 对齐后由操作者接管 VLA。
-- **管线：** VLA 暂停 → VR 对齐 → 全身遥操作接管 → 后处理去暂停；轨迹分 rollout / adaptation / recovery 三阶段，再以 OVE 价值 critic 做迭代离线 RL。
-- **边界：** 人类视频当前仅训 critic；缺腕部相机/触觉；平台绑定 IRON-R01；复现前先核对 [项目页](https://xpeng-robotics.github.io/rove/) 的开放状态。
-
-## 常见误区或局限
-
-- **「干预数据越多越好」：** 若不做阶段分解与价值筛选，更多干预反而教会 **犹豫与错误纠正**（HG-DAgger 反例）。
-- **人类视频直接训 policy：** 论文明确当前人类经验 **仅训 critic**；representation 级蒸馏留作未来工作。
-- **感知栈：** 缺腕部相机与触觉，精细操作上限仍受传感约束。
-- **范围：** 尚未覆盖 **loco-manipulation**；框架偏 **离线/迭代离线 RL**，非部署时在线探索。
-- **平台绑定：** 实验集中在 XPENG IRON-R01；换机体需重估 teleoperation gap 与价值标注边界。
-
 ## 与其他工作对比
 
 | 路线 | 干预假设 | 价值学习 | 人形全身 + 灵巧手 |
@@ -165,6 +174,14 @@ flowchart TB
 | **ROVE** | **混合质量 + 三阶段** | **OVE + 人类视频 $V(s)$** | **真机双任务 + 三轮迭代** |
 
 与 [BifrostUMI](./paper-bifrost-umi.md) / [LEGS](./paper-legs-embodied-gaussian-splatting-vla.md) 的对照：后两者聚焦 **如何采高质量示范或合成数据**；ROVE 聚焦 **已有 VLA 部署后，如何从必然次优的干预经验中 RL 式提纯**，与 [Teleoperation](../tasks/teleoperation.md) 数据飞轮的 **后段** 衔接。
+
+## 常见误区或局限
+
+- **「干预数据越多越好」：** 若不做阶段分解与价值筛选，更多干预反而教会 **犹豫与错误纠正**（HG-DAgger 反例）。
+- **人类视频直接训 policy：** 论文明确当前人类经验 **仅训 critic**；representation 级蒸馏留作未来工作。
+- **感知栈：** 缺腕部相机与触觉，精细操作上限仍受传感约束。
+- **范围：** 尚未覆盖 **loco-manipulation**；框架偏 **离线/迭代离线 RL**，非部署时在线探索。
+- **平台绑定：** 实验集中在 XPENG IRON-R01；换机体需重估 teleoperation gap 与价值标注边界。
 
 ## 关联页面
 
@@ -177,15 +194,15 @@ flowchart TB
 - [BifrostUMI](./paper-bifrost-umi.md) — 人形操作数据采集对照
 - [AutoIntervene](./paper-autointervene.md) — 双臂桌面 chunk 策略的检索式支持监控与双向接管（对照人形全身干预）
 
+## 参考来源
+
+- [ROVE 论文摘录](../../sources/papers/rove_arxiv_2606_17011.md)
+- [ROVE 项目页归档](../../sources/sites/xpeng-robotics-rove.md)
+- Xiao et al., *ROVE: Unlocking Human Interventions for Humanoid Manipulation via Reinforcement Learning*, arXiv:2606.17011, 2026. <https://arxiv.org/abs/2606.17011>
+
 ## 推荐继续阅读
 
 - 项目页：<https://xpeng-robotics.github.io/rove/>
 - arXiv：<https://arxiv.org/abs/2606.17011>
 - Kelly et al., *HG-DAgger: Interactive Imitation Learning with Human Experts* (ICRA 2019) — ROVE 对比的干预模仿基线
 - Physical Intelligence, *π\*0.6: a VLA that learns from experience* (2025) — VLA 部署经验学习谱系
-
-## 参考来源
-
-- [ROVE 论文摘录](../../sources/papers/rove_arxiv_2606_17011.md)
-- [ROVE 项目页归档](../../sources/sites/xpeng-robotics-rove.md)
-- Xiao et al., *ROVE: Unlocking Human Interventions for Humanoid Manipulation via Reinforcement Learning*, arXiv:2606.17011, 2026. <https://arxiv.org/abs/2606.17011>

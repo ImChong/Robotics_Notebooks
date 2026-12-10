@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 venue: "ICCV 2019"
 summary: "RCL Awesome WAM 清单收录（Datasets）；细节以原文 PDF / 项目页为准。"
+original: ../../sources/papers/rcl_awesome_wam_ref_887c80067c952c4655d9_howto100m-learning-a-text-video-embeddin.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_887c80067c952c4655d9_howto100m-learning-a-text-video-embeddin.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_887c80067c952c4655d9_howto100m-learning-a-text-video-embeddin.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # HowTo100M
@@ -40,18 +41,6 @@ sources:
 
 - 将视频-文本数据规模一举扩大 **3 个数量级**（`136.6M` 片段 vs 同期最大 `How2 185k`），且零人工标注成本，证明了互联网噪声旁白（尽管仅 51% 片段直接可视对应语义）在大规模预训练下能涌现超越小规模全监督模型的视频理解能力。
 - 开创了大规模教学视频作为机器人操作/具身视频表征预训练底座的路线（广泛支撑后续视频-语言模型、动作步骤定位与任务规划研究）；可顺着 [Awesome World-Action Models](paper-rcl-wam-robot-learning-control-survey.md) 与 [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 对照阅读。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 111/564 |
-| 分组 | Datasets |
-| 出处 | ICCV 2019 (pp. 2630–2640) |
-| 作者与机构 | Antoine Miech*, Dimitri Zhukov*, Jean-Baptiste Alayrac, Ivan Laptev, Josef Sivic et al. (ENS / Inria / CIIRC CTU) |
-| 论文 | <https://openaccess.thecvf.com/content_ICCV_2019/papers/Miech_HowTo100M_Learning_a_Text-Video_Embedding_by_Watching_Hundred_Million_Narrated_ICCV_2019_paper.pdf> |
-| 项目主页 | <https://www.di.ens.fr/willow/research/howto100m>（含数据特征与预训练模型） |
-| 子类 / 象限 | 视频语言预训练数据 · 语言标注与再标注 · 视频动作理解数据 · 弱监督对比学习 |
 
 ## 核心机制（归纳）
 
@@ -84,6 +73,24 @@ flowchart LR
     CG --> LOSS["双向 Max-Margin 损失 (δ=0.1) + 50% 同视频内负采样"]
 ```
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 111/564 |
+| 分组 | Datasets |
+| 出处 | ICCV 2019 (pp. 2630–2640) |
+| 作者与机构 | Antoine Miech*, Dimitri Zhukov*, Jean-Baptiste Alayrac, Ivan Laptev, Josef Sivic et al. (ENS / Inria / CIIRC CTU) |
+| 论文 | <https://openaccess.thecvf.com/content_ICCV_2019/papers/Miech_HowTo100M_Learning_a_Text-Video_Embedding_by_Watching_Hundred_Million_Narrated_ICCV_2019_paper.pdf> |
+| 项目主页 | <https://www.di.ens.fr/willow/research/howto100m>（含数据特征与预训练模型） |
+| 子类 / 象限 | 视频语言预训练数据 · 语言标注与再标注 · 视频动作理解数据 · 弱监督对比学习 |
+
 ## 评测与指标
 
 - **同视频负采样消融（Table 3）**：启用 intra-negative 后，`YouCook2 R@10` 从 `18.1` 提升至 **`24.8`**，`CrossTask AVG Recall` 从 `25.7` 提升至 **`33.6`**，`LSMDC R@10` 从 `12.3` 提升至 **`14.0`**（`MSR-VTT R@10` 为 `30.1 -> 29.6`）。
@@ -113,7 +120,7 @@ flowchart LR
 3. **特征复用性价比高**：基于预提取 ResNet-152 + ResNeXt-101 特征在单张 P100 上不到 3 天即可完成亿级片段对齐训练。
 4. **领域与特征边界**：数据集高度偏向生活手工与烹饪类教学（三类合计占 >80% 片段），迁移至电影等远域视频仍需下游微调；且受限于 51% 视觉弱对齐率，需大批量与强排序/对比损失配合。
 
-## 常见误区
+## 常见误区与局限
 
 1. **误以为 1.36 亿字幕与视频画面强对齐**：人工抽检表明仅 **51%** 片段-字幕对在视觉上出现对应动作或物体，其余常存在旁白提前/滞后或口语寒暄噪声，不能直接当作强监督定位标签使用。
 2. **忽略模型骨干本身是冻结预提取特征**：论文中 67M 参数的训练仅优化投影门控层与 1D-CNN 文本分支，视觉特征来自固定的 ImageNet ResNet-152 与 Kinetics ResNeXt-101，端到端微调需另行加载原视频。

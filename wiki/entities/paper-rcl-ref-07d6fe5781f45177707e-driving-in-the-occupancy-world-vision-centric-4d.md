@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "AAAI 2025"
 summary: "Drive-OccWorld（ZJU & Huawei, AAAI 2025, arXiv:2408.14197v3）：面向自动驾驶的纯视觉 4D 语义占据预测与端到端规划世界模型，凭借语义/运动条件归一化与统一动作条件交叉注意力，在 nuScenes 膨胀 GMO 预测上 $\\text{mIoU}_f$ 达 36.3（较 Cam4DOcc +9.5 个百分点），规划碰撞率低至 0.11%（TemAvg）。"
+original: ../../sources/papers/rcl_awesome_wam_ref_07d6fe5781f45177707e_driving-in-the-occupancy-world-vision-ce.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_07d6fe5781f45177707e_driving-in-the-occupancy-world-vision-ce.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_07d6fe5781f45177707e_driving-in-the-occupancy-world-vision-ce.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # Driving in the Occupancy World
@@ -43,17 +44,6 @@ Drive-OccWorld 是一种纯视觉（Vision-Centric）4D 语义占据与 3D 运�
 - 早期自动驾驶世界模型（如 GAIA-1、DriveDreamer、Vista）多聚焦 2D 视频生成或视觉预训练，难以直接提供几何精确的 3D 障碍物碰撞约束；而传统端到端规划模型（UniAD、VAD）缺少按不同动作假设连续推演未来 4D 场景的能力。
 - Drive-OccWorld 把**可控 4D 语义占据/向心流预测**与**基于占据栅格的端到端规划器**打通成闭环自回归推演系统，在不使用激光雷达输入且不泄露真值自车轨迹的条件下，同时刷新了 4D 占据预测与 nuScenes 开环规划精度/安全率纪录。
 - 可顺着 [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 与 [Awesome World-Action Models](paper-rcl-wam-robot-learning-control-survey.md) 对照同组三维世界模型条目。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 / 分组 | 327/564 · WAMs |
-| 作者与机构 | Yu Yang*, Jianbiao Mei*, Yukai Ma, Siliang Du†, Wenqing Chen, Yijie Qian, Yuxiang Feng, Yong Liu†（浙江大学 & 华为） |
-| 出处 / 编号 | AAAI 2025 · arXiv:2408.14197v3（2025-01-17） |
-| 论文链接 | <https://ojs.aaai.org/index.php/AAAI/article/view/33010> / <https://arxiv.org/abs/2408.14197> |
-| 项目主页 | <https://drive-occworld.github.io/> |
-| 子类 / 象限 | 自动驾驶 · 三维多视角建模 · 四象限外 |
 
 ## 核心机制
 
@@ -84,6 +74,23 @@ flowchart LR
     COST --> REFINE["BEV Refinement 交叉注意力输出规划轨迹 tau_{+t}"]
     REFINE -->|"规划轨迹作为下一帧动作条件 a_{t+1}"| WD
 ```
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 / 分组 | 327/564 · WAMs |
+| 作者与机构 | Yu Yang*, Jianbiao Mei*, Yukai Ma, Siliang Du†, Wenqing Chen, Yijie Qian, Yuxiang Feng, Yong Liu†（浙江大学 & 华为） |
+| 出处 / 编号 | AAAI 2025 · arXiv:2408.14197v3（2025-01-17） |
+| 论文链接 | <https://ojs.aaai.org/index.php/AAAI/article/view/33010> / <https://arxiv.org/abs/2408.14197> |
+| 项目主页 | <https://drive-occworld.github.io/> |
+| 子类 / 象限 | 自动驾驶 · 三维多视角建模 · 四象限外 |
 
 ## 实验与评测
 

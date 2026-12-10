@@ -2,20 +2,21 @@
 type: entity
 tags: [paper, vla, multi-arm, compositional-generalization, dut]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2608.25864"
-code: https://github.com/zhangzaibin/future-robots
+code: "https://github.com/zhangzaibin/future-robots"
+summary: "MA-VLA（arXiv:2608.25864，ECCV 2026）：逐臂原子动作 + Arm Shuffle；未见协作模式上既有 VLA 大多失败；future-robots 已开源训练/部署。"
+original: ../../sources/papers/ma_vla_arxiv_2608_25864.md
+sources:
+  - ../../sources/papers/ma_vla_arxiv_2608_25864.md
+  - ../../sources/repos/future-robots-ma-vla.md
+  - ../../sources/blogs/wechat_embodied_station_wam_vla_cross_embodiment_9_papers_2026-08-28.md
 related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../overview/wam-vla-cross-embodiment-9-papers-technology-map.md
   - ./paper-r3-robotic-reasoner.md
   - ./paper-ucag-p.md
-sources:
-  - ../../sources/papers/ma_vla_arxiv_2608_25864.md
-  - ../../sources/repos/future-robots-ma-vla.md
-  - ../../sources/blogs/wechat_embodied_station_wam_vla_cross_embodiment_9_papers_2026-08-28.md
-summary: "MA-VLA（arXiv:2608.25864，ECCV 2026）：逐臂原子动作 + Arm Shuffle；未见协作模式上既有 VLA 大多失败；future-robots 已开源训练/部署。"
 ---
 
 # MA-VLA
@@ -40,6 +41,26 @@ summary: "MA-VLA（arXiv:2608.25864，ECCV 2026）：逐臂原子动作 + Arm Sh
 - 纳入 [具身智能小站 2026-08-28 九篇盘点](../../sources/blogs/wechat_embodied_station_wam_vla_cross_embodiment_9_papers_2026-08-28.md)：多臂子目标显式化。
 - 开源状态（入库日）：**已开源**。
 
+## 核心机制
+
+MA-VLA（arXiv:2608.25864，ECCV 2026）：逐臂原子动作 + Arm Shuffle；未见协作模式上既有 VLA 大多失败；future-robots 已开源训练/部署。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践
+
+| 项 | 内容 |
+|----|------|
+| **训练模式** | Unified（一模型控全臂）或 Separate（每臂一模型） |
+| **入口** | `uv run scripts/train.py pi0_base_3arms_stackcubes_mavla` |
+| **数据** | `scripts/tasks/convert_h5_lerobot_stackcubes.py --use_phase` |
+| **增强** | 图像遮蔽、高斯噪声、agent order shuffling |
+| **许可证** | LICENSE 为 Apache-2.0（README 徽章写 MIT，以 LICENSE 为准） |
+
 ## 核心信息
 
 | 项 | 内容 |
@@ -58,16 +79,6 @@ flowchart LR
   shuffle --> policy[统一或多模型策略]
   policy --> arms[2–4 臂协同]
 ```
-
-## 工程实践
-
-| 项 | 内容 |
-|----|------|
-| **训练模式** | Unified（一模型控全臂）或 Separate（每臂一模型） |
-| **入口** | `uv run scripts/train.py pi0_base_3arms_stackcubes_mavla` |
-| **数据** | `scripts/tasks/convert_h5_lerobot_stackcubes.py --use_phase` |
-| **增强** | 图像遮蔽、高斯噪声、agent order shuffling |
-| **许可证** | LICENSE 为 Apache-2.0（README 徽章写 MIT，以 LICENSE 为准） |
 
 ## 评测
 
@@ -88,35 +99,16 @@ flowchart LR
 3. MACG 基准专门打「训练时没见过的协作模式」。
 4. 开源仓可跑 2–4 臂训练；权重是否随仓发布需对照 README / LFS。
 
-## 源码运行时序图
+## 与其他工作对比
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Dev as 开发者
-    participant Conv as convert_h5_lerobot_stackcubes.py
-    participant Stats as compute_norm_stats.py
-    participant Train as scripts/train.py
-    participant Cfg as src/openpi/training/config.py
-    Dev->>Conv: H5 + phase → LeRobot 原子动作集
-    Dev->>Stats: 计算归一化统计
-    Dev->>Cfg: pi0_base_*_mavla 配置
-    Dev->>Train: unified 或 separate 训练
-    Train-->>Dev: checkpoint
-```
-
-关键复现路径：先转 phase 标注的原子动作数据，再走 `*_mavla` 配置；Arm Shuffle 在 unified 训练中默认开启。
+- 相对全局单指令 VLA：显式按臂分配子目标。
+- 相对 [UCAG-P](./paper-ucag-p.md)：一个解**异构本体动作几何**，一个解**同构多臂角色组合**。
 
 ## 局限与风险
 
 - README Quick Start 仍写 `yourusername/multivla-pi0` 占位 clone 路径。
 - 单臂迁移与 5+ 臂仍在 Roadmap。
 - 论文定量细节需读 PDF / 复跑，摘要只给定性对照。
-
-## 与其他工作对比
-
-- 相对全局单指令 VLA：显式按臂分配子目标。
-- 相对 [UCAG-P](./paper-ucag-p.md)：一个解**异构本体动作几何**，一个解**同构多臂角色组合**。
 
 ## 关联页面
 

@@ -2,10 +2,15 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 venue: "ICCV 2023"
-code: https://github.com/wz0919/ScaleVLN
+code: "https://github.com/wz0919/ScaleVLN"
 summary: "RCL Awesome WAM 清单收录（Datasets）；细节以原文 PDF / 项目页为准。"
+original: ../../sources/papers/rcl_awesome_wam_ref_3fa175f81e25ece6b23f_scaling-data-generation-in-vision-and-la.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_3fa175f81e25ece6b23f_scaling-data-generation-in-vision-and-la.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -13,10 +18,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_3fa175f81e25ece6b23f_scaling-data-generation-in-vision-and-la.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # Scaling Data Generation in Vision-and-Language Navigation
@@ -41,17 +42,6 @@ RCL Awesome WAM 清单收录（Datasets）；细节以原文 PDF / 项目页为�
 - RCL Awesome WAM 清单收录（Datasets）；细节以原文 PDF / 项目页为准。
 - 想横向对照同一分组的其他工作，可以从 [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 逐条展开。
 - 顺着列表实体 [Awesome World-Action Models](paper-rcl-wam-robot-learning-control-survey.md) 与站内 WAM / VLA 方法页，可以接回对应的学习主线。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 123/564 |
-| 分组 | Datasets |
-| 出处 | ICCV 2023 |
-| 论文 | <https://openaccess.thecvf.com/content/ICCV2023/papers/Wang_Scaling_Data_Generation_in_Vision-and-Language_Navigation_ICCV_2023_paper.pdf> |
-| 代码/项目 | <https://github.com/wz0919/ScaleVLN> |
-| 子类 / 象限 | 合成数据与数据生成 · 视觉语言导航数据 · 语言标注与再标注 · 不适用 |
 
 ## 核心机制（归纳）
 
@@ -87,6 +77,36 @@ flowchart LR
 
 若需对照世界模型与具身导航主线，可参见站内 [World Action Models（WAM）](../concepts/world-action-models.md) 与 [generative-world-models.md](../methods/generative-world-models.md)。
 
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `wz0919/ScaleVLN` 提供基准运行与评测脚本 `VLN-DUET/pretrain_src/run_r2r_b16.sh`、`VLN-DUET/pretrain_src/run_r2r_h14.sh` 与 `VLN-DUET/pretrain_src/parser.py`（检出入口符号 `load_parser, create_dataloaders, main`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as VLN-DUET/pretrain_src/run_r2r_b16.sh
+    participant HARN as VLN-DUET/pretrain_src/run_r2r_h14.sh
+    participant AGT as VLN-DUET/pretrain_src/parser.py
+    participant MET as easydict
+    RUN->>HARN: Load benchmark manifest and task suite via load_parser
+    HARN->>AGT: Dispatch task observation and query create_dataloaders
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 123/564 |
+| 分组 | Datasets |
+| 出处 | ICCV 2023 |
+| 论文 | <https://openaccess.thecvf.com/content/ICCV2023/papers/Wang_Scaling_Data_Generation_in_Vision-and-Language_Navigation_ICCV_2023_paper.pdf> |
+| 代码/项目 | <https://github.com/wz0919/ScaleVLN> |
+| 子类 / 象限 | 合成数据与数据生成 · 视觉语言导航数据 · 语言标注与再标注 · 不适用 |
+
 ## 评测与指标
 
 - **评测基准与指标**：在 **R2R**、**REVERIE**、**CVDN** 和连续环境 **R2R-CE** 上评估，主要指标包括路径长度 TL（m）、导航误差 NE（m，↓）、Oracle 成功率 OSR（%↑）、成功率 SR（%↑）、路径加权成功率 SPL（%↑）、归一化动态时间规整 nDTW（↑）及对话目标进度 GP（m，↑）。
@@ -111,7 +131,7 @@ flowchart LR
 - **训练配方关键**：预训练仅需 MLM + SAP（去掉 MRM 噪声更少），融合 MP3D、HM3D 与 Gibson 全部数据；微调阶段应仅保留域内最干净的 R2R + HM-E，避免对小规模 MP3D 过拟合及受 Gibson 噪声干扰。
 - **后续瓶颈与局限**：即使在 494 万条数据下，Agent 的 OSR（86%）与实际 SR（80%）之间仍存在约 6% 差距，表明在正确“停止决策（stopping problem）”与更高质量指令生成上仍有改进空间。
 
-## 常见误区
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

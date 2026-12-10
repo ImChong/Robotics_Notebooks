@@ -1,22 +1,20 @@
 ---
 type: entity
-tags:
-  - paper
-  - humanoid
-  - locomotion
+tags: [paper, humanoid, locomotion]
 status: complete
-updated: 2026-10-18
+updated: 2026-12-10
 arxiv: "2609.24552"
+summary: "DeCap 平滑约束（arXiv:2609.24552）：DeCap：上下半身分别设物理运动约束，有界屏障惩罚接近边界前介入；可跨地形迁移。"
+original: ../../sources/papers/smoothness-constraint-locomotion_arxiv_2609_24552.md
+sources:
+  - ../../sources/papers/smoothness-constraint-locomotion_arxiv_2609_24552.md
+  - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md
+  - ../../sources/blogs/wechat_embodied_station_26_papers_embodiedswe_2026-10-18.md
 related:
   - ../tasks/humanoid-locomotion.md
   - ../methods/reinforcement-learning.md
   - ../concepts/sim2real.md
   - ../overview/embodied-station-2026-10-18-26-papers-technology-map.md
-sources:
-  - ../../sources/papers/smoothness-constraint-locomotion_arxiv_2609_24552.md
-  - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md
-  - ../../sources/blogs/wechat_embodied_station_26_papers_embodiedswe_2026-10-18.md
-summary: "DeCap 平滑约束（arXiv:2609.24552）：DeCap：上下半身分别设物理运动约束，有界屏障惩罚接近边界前介入；可跨地形迁移。"
 ---
 
 # DeCap 平滑约束（arXiv:2609.24552）
@@ -68,9 +66,9 @@ flowchart TD
 | **开源** | **待发布**（步骤 2.5，2026-09-28） |
 | **方法摘要** | DeCap constrained RL with upper/lower body separate smoothness barriers. |
 
-## 源码运行时序图
+## 工程实践
 
-**不适用**（截至 2026-09-28 未发布可运行官方代码或待核实）。
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 实验与评测
 
@@ -92,6 +90,10 @@ flowchart TD
 2. 指标须连同实验条件解读（仿真/真机、平台、成功阈值）。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [humanoid-locomotion](../tasks/humanoid-locomotion.md)
@@ -103,6 +105,7 @@ flowchart TD
 - [smoothness-constraint-locomotion_arxiv_2609_24552.md](../../sources/papers/smoothness-constraint-locomotion_arxiv_2609_24552.md)
 - [wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md)
 - [arXiv:2609.24552](https://arxiv.org/abs/2609.24552)
+- [wechat_embodied_station_26_papers_embodiedswe_2026-10-18](../../sources/blogs/wechat_embodied_station_26_papers_embodiedswe_2026-10-18.md)
 
 ## 推荐继续阅读
 

@@ -3,20 +3,21 @@ type: entity
 project_id: fpl
 tags: [paper, preference-learning, reward-modeling, reinforcement-learning, manipulation, vla, stanford]
 status: complete
-updated: 2026-10-07
+updated: 2026-12-10
 arxiv: "2606.32027"
-project: https://freeform-pl.github.io/fpl.website/
-code: https://github.com/freeform-pl/fpl
+project: "https://freeform-pl.github.io/fpl.website/"
+code: "https://github.com/freeform-pl/fpl"
+summary: "FPL（arXiv:2606.32027 v3，Stanford）：标注者按自然语言定义多轴偏好并分别比较轨迹，学习轴条件奖励与 reward-conditioned 策略；4 项真机和 2 项仿真长程操作平均比最佳基线高 38 个百分点。"
+original: ../../sources/papers/fpl_arxiv_2606_32027.md
+sources:
+  - ../../sources/papers/fpl_arxiv_2606_32027.md
+  - ../../sources/sites/fpl-project.md
+  - ../../sources/repos/fpl.md
 related:
   - ../concepts/progress-reward-modeling.md
   - ../concepts/reward-design.md
   - ../methods/reinforcement-learning.md
   - ../tasks/manipulation.md
-sources:
-  - ../../sources/papers/fpl_arxiv_2606_32027.md
-  - ../../sources/sites/fpl-project.md
-  - ../../sources/repos/fpl.md
-summary: "FPL（arXiv:2606.32027 v3，Stanford）：标注者按自然语言定义多轴偏好并分别比较轨迹，学习轴条件奖励与 reward-conditioned 策略；4 项真机和 2 项仿真长程操作平均比最佳基线高 38 个百分点。"
 ---
 
 # Freeform Preference Learning：用多轴偏好训练机器人策略
@@ -40,16 +41,6 @@ summary: "FPL（arXiv:2606.32027 v3，Stanford）：标注者按自然语言定�
 
 长程任务只用“成功/失败”标注往往太稀疏；把轨迹压成单一偏好，又会隐藏速度、安全、摆放质量等冲突。FPL 允许标注者直接定义这些偏好轴，既把监督变得更清楚，也为策略提供更密集的学习信号。
 
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| 作者 / 机构 | Marcel Torne、Anubha Mahajan、Abhijnya Bhat、Chelsea Finn；斯坦福大学（Stanford University） |
-| 论文 | [arXiv:2606.32027 v3](https://arxiv.org/abs/2606.32027) |
-| 项目页 | [FPL](https://freeform-pl.github.io/fpl.website/) |
-| 代码 | 仿真 [fpl](https://github.com/freeform-pl/fpl)；真机 [fpl_real](https://github.com/freeform-pl/fpl_real) |
-| arXiv 状态 | 2026-06-30 提交 v1，2026-08-01 更新至 v3 |
-
 ## 核心原理
 
 1. **定义评价轴：** 标注者写出“速度”“摆放质量”“安全”等任务相关轴；允许在标注中逐步发现新轴。
@@ -69,25 +60,24 @@ flowchart LR
   action --> traj
 ```
 
-## 源码运行时序图
+## 工程实践
 
-项目页同时链接仿真与真机仓库；下图概括数据—偏好—奖励—策略的运行接口。仓库中的可执行命令、机器人驱动和环境细节以对应 README 为准。
+| 场景 | 建议 |
+|------|------|
+| 人类标注 | 先写清偏好轴，再逐轴比较；避免让标注者同时权衡安全、速度和结果 |
+| 策略训练 | 对照 sparse success 与 single overall preference，测多轴监督的实际增益 |
+| 行为定制 | 将期望属性作为文本轴/目标条件输入同一策略，检查是否出现未见组合 |
+| 代码复现 | 区分仿真仓和真机仓；后者需要对应硬件、相机和控制环境 |
 
-```mermaid
-sequenceDiagram
-  autonumber
-  actor Annotator as 标注者
-  participant Data as 轨迹 / 偏好数据
-  participant Reward as 轴条件奖励模型
-  participant Policy as Reward-conditioned policy
-  participant Env as 仿真 / Franka 真机
-  Annotator->>Data: 创建偏好轴并逐轴比较轨迹
-  Data->>Reward: 提供轨迹与轴标签
-  Reward-->>Policy: 生成多轴奖励监督
-  Policy->>Env: 执行策略
-  Env-->>Data: 收集新的轨迹
-  Note over Policy,Env: 测试时改变目标轴条件，可调节行为而不重训
-```
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| 作者 / 机构 | Marcel Torne、Anubha Mahajan、Abhijnya Bhat、Chelsea Finn；斯坦福大学（Stanford University） |
+| 论文 | [arXiv:2606.32027 v3](https://arxiv.org/abs/2606.32027) |
+| 项目页 | [FPL](https://freeform-pl.github.io/fpl.website/) |
+| 代码 | 仿真 [fpl](https://github.com/freeform-pl/fpl)；真机 [fpl_real](https://github.com/freeform-pl/fpl_real) |
+| arXiv 状态 | 2026-06-30 提交 v1，2026-08-01 更新至 v3 |
 
 ## 实验与评测
 
@@ -109,22 +99,6 @@ sequenceDiagram
 - **与 [RoboReward](./paper-roboreward.md) / [TOPReward](./paper-topreward.md) 的分工：** 后两者回答「任务完成了多少」（单一进度/终局分），FPL 回答「在哪个质量维度上更好」；前者偏通用奖励模型，FPL 偏把人类多目标偏好显式化并接到可条件化策略。
 - **横比注意：** 项目页 75 vs 37 是 task progress 汇总分，与其他论文报告的成功率不可直接比较。
 
-## 工程实践
-
-| 场景 | 建议 |
-|------|------|
-| 人类标注 | 先写清偏好轴，再逐轴比较；避免让标注者同时权衡安全、速度和结果 |
-| 策略训练 | 对照 sparse success 与 single overall preference，测多轴监督的实际增益 |
-| 行为定制 | 将期望属性作为文本轴/目标条件输入同一策略，检查是否出现未见组合 |
-| 代码复现 | 区分仿真仓和真机仓；后者需要对应硬件、相机和控制环境 |
-
-## 局限与风险
-
-- 偏好轴仍由人类定义；轴覆盖不足时，模型无法自动补出未表达的价值约束。
-- 单轴奖励相加时，尺度和权重会影响权衡，部署前需显式校准。
-- 项目页报告的 75 与 37 是 task progress 汇总分，不应误读为成功率百分比。
-- 真实任务数量为四项，跨本体、更多环境和长期稳定性仍需进一步验证。
-
 ## 结论
 
 **FPL 用可读、可组合的多轴人类偏好学习稠密奖励，让机器人行为在训练后仍能按目标偏好调整。**
@@ -134,6 +108,13 @@ sequenceDiagram
 3. **策略条件化支持测试时转向**，避免为每个偏好单独训练一个策略。
 4. **38 个百分点是任务进展指标差值**，不是成功率差值。
 5. **复现入口分仿真与真机两仓**，部署成本需按本体和设备计算。
+
+## 局限与风险
+
+- 偏好轴仍由人类定义；轴覆盖不足时，模型无法自动补出未表达的价值约束。
+- 单轴奖励相加时，尺度和权重会影响权衡，部署前需显式校准。
+- 项目页报告的 75 与 37 是 task progress 汇总分，不应误读为成功率百分比。
+- 真实任务数量为四项，跨本体、更多环境和长期稳定性仍需进一步验证。
 
 ## 关联页面
 

@@ -1,18 +1,13 @@
 ---
 type: entity
-tags:
-  - paper
-  - humanoid
-  - locomotion
-  - reinforcement-learning
-  - physics-informed
-  - ground-reaction-force
-  - unitree-g1
-  - isaac-sim
-  - ucas
+tags: [paper, humanoid, locomotion, reinforcement-learning, physics-informed, ground-reaction-force, unitree-g1, isaac-sim, ucas]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2604.23702"
+summary: "QuietWalk（arXiv:2604.23702，NIMTE·UCAS·Westlake）：逆动力学约束 PINN 从本体感知估计双足竖直 GRF，冻结后作 RL 冲击惩罚；G1 真机 1.2 m/s 下平均降噪 7.17 dB（MNL），跨赤脚/滑板鞋/运动鞋/高跟鞋与多地面材质鲁棒行走，部署无需力传感器。"
+original: ../../sources/papers/quietwalk_arxiv_2604_23702.md
+sources:
+  - ../../sources/papers/quietwalk_arxiv_2604_23702.md
 related:
   - ../tasks/humanoid-locomotion.md
   - ../tasks/locomotion.md
@@ -25,9 +20,6 @@ related:
   - ./isaac-gym-isaac-lab.md
   - ./paper-learning-quiet-walking-aibo.md
   - ./paper-tactilestep.md
-sources:
-  - ../../sources/papers/quietwalk_arxiv_2604_23702.md
-summary: "QuietWalk（arXiv:2604.23702，NIMTE·UCAS·Westlake）：逆动力学约束 PINN 从本体感知估计双足竖直 GRF，冻结后作 RL 冲击惩罚；G1 真机 1.2 m/s 下平均降噪 7.17 dB（MNL），跨赤脚/滑板鞋/运动鞋/高跟鞋与多地面材质鲁棒行走，部署无需力传感器。"
 ---
 
 # QuietWalk：面向多样鞋型的物理感知低噪人形行走
@@ -54,6 +46,30 @@ summary: "QuietWalk（arXiv:2604.23702，NIMTE·UCAS·Westlake）：逆动力学
 | DLS | Damped Least Squares | 阻尼最小二乘，稳定接触力伪逆重构 |
 | KAN | Kolmogorov–Arnold Network | 可学习 B-spline 映射层，用于 $M(q)$/$V(q)$ |
 
+## 为什么重要
+
+- **填补「室内低噪行走」空白：** 多数人形 locomotion 论文优化速度/鲁棒/感知，较少把 **足地冲击噪声** 作为一等公民；QuietWalk 面向 **家庭/医院/办公室** 等人机共处场景的 **声学舒适度与硬件寿命**。
+- **比运动学代理更直接：** 传统低噪路线惩罚 **足端接触速度**（如 [Sony aibo QuietWalk](./paper-learning-quiet-walking-aibo.md)、Olaf），易牺牲敏捷与稳定；本文用 **物理一致的竖直 GRF 惩罚** $r_{\mathrm{impact}}=-\alpha\sum (f_z)^2$，在任务奖励之外 **直接对准冲击瞬态**。
+- **传感器无关部署：** 力传感器噪声大、易损，直接进 RL 奖励常致训练不稳；**预训练 + 冻结 PINN** 在训练与部署间保持 **一致的力反馈语义**，且部署 **不需力传感硬件**。
+- **新鲁棒维度——鞋型：** 将 **鞋诱导的接触动力学变化** 系统纳入课程与评测（含 **高跟鞋** 极端情形），类比人类 **换鞋仍稳走** 的泛化能力，区别于仅关注 **外部地形** 的 locomotion 工作。
+- **与 [MPC-RL](./paper-mpc-rl-humanoid-locomotion-manipulation.md) 互补：** 后者在仿真 critic 中用 **特权真实 GRF** 做 `mpc_grf` 软对齐；QuietWalk 探索 **无特权传感、用学习力估计器作奖励 critic** 的第三条力感知 RL 轴。
+
+## 核心机制
+
+QuietWalk（arXiv:2604.23702，NIMTE·UCAS·Westlake）：逆动力学约束 PINN 从本体感知估计双足竖直 GRF，冻结后作 RL 冲击惩罚；G1 真机 1.2 m/s 下平均降噪 7.17 dB（MNL），跨赤脚/滑板鞋/运动鞋/高跟鞋与多地面材质鲁棒行走，部署无需力传感器。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -65,14 +81,6 @@ summary: "QuietWalk（arXiv:2604.23702，NIMTE·UCAS·Westlake）：逆动力学
 | 动作 | 关节位置增量 $\Delta q$ + 固定 PD |
 | 训练力传感 | 足底八单元植埋式力传感鞋垫（仅 GRF 预测器监督） |
 | 部署传感 | **仅本体感知**，无外部力传感器 |
-
-## 为什么重要
-
-- **填补「室内低噪行走」空白：** 多数人形 locomotion 论文优化速度/鲁棒/感知，较少把 **足地冲击噪声** 作为一等公民；QuietWalk 面向 **家庭/医院/办公室** 等人机共处场景的 **声学舒适度与硬件寿命**。
-- **比运动学代理更直接：** 传统低噪路线惩罚 **足端接触速度**（如 [Sony aibo QuietWalk](./paper-learning-quiet-walking-aibo.md)、Olaf），易牺牲敏捷与稳定；本文用 **物理一致的竖直 GRF 惩罚** $r_{\mathrm{impact}}=-\alpha\sum (f_z)^2$，在任务奖励之外 **直接对准冲击瞬态**。
-- **传感器无关部署：** 力传感器噪声大、易损，直接进 RL 奖励常致训练不稳；**预训练 + 冻结 PINN** 在训练与部署间保持 **一致的力反馈语义**，且部署 **不需力传感硬件**。
-- **新鲁棒维度——鞋型：** 将 **鞋诱导的接触动力学变化** 系统纳入课程与评测（含 **高跟鞋** 极端情形），类比人类 **换鞋仍稳走** 的泛化能力，区别于仅关注 **外部地形** 的 locomotion 工作。
-- **与 [MPC-RL](./paper-mpc-rl-humanoid-locomotion-manipulation.md) 互补：** 后者在仿真 critic 中用 **特权真实 GRF** 做 `mpc_grf` 软对齐；QuietWalk 探索 **无特权传感、用学习力估计器作奖励 critic** 的第三条力感知 RL 轴。
 
 ## 方法
 
@@ -143,13 +151,6 @@ flowchart TB
 - 主要局限集中在建模范围与可复现性：只用竖直 GRF，切向摩擦与扭矩未入奖励；训练期力数据依赖专用传感鞋垫；暂无开源代码。
 - 定位上，与 [MPC-RL](./paper-mpc-rl-humanoid-locomotion-manipulation.md) 的仿真特权 GRF 路线互补，QuietWalk 代表「无特权传感、用学习到的力估计器充当奖励 critic」的第三条力感知 RL 轴。
 
-## 常见误区或局限
-
-- **误区：「降噪 = 只调麦克风」。** 论文强调 A 加权 SPL 在 **一致录制设置** 下做 **相对比较**；跨平台绝对 dBA 可比性有限。
-- **误区：「PINN 预测器部署时还要跑」。** 部署期 **策略本身** 已内化低冲击步态；预测器主要服务 **训练期奖励**（冻结），推理闭环 **不需** 力传感或显式 GRF 前向（除非做监控）。
-- **误区：「高跟鞋结果说明能穿高跟鞋干活」。** 高跟鞋是 **接触动力学极端扰动** 的 stress test，噪声仍显著高于缓冲鞋型。
-- **局限：** 当前仅 **法向 GRF**；切向摩擦与扭矩未入奖励；真机力数据收集依赖 **专用鞋垫**；暂无开源代码。
-
 ## 与其他工作对比
 
 | 维度 | QuietWalk（本文） | [aibo QuietWalk](./paper-learning-quiet-walking-aibo.md) | MPC-RL | OpenCap Monocular |
@@ -160,6 +161,13 @@ flowchart TB
 | 平台 | **G1** | Sony aibo | Themis | 人体 |
 
 同平台 **G1 低冲击** 的另一路线：[TactileStep](./paper-tactilestep.md) 把 **足底压力特征** 直接进部署 actor，面向感知跑酷而非常规 1.2 m/s 行走。
+
+## 常见误区或局限
+
+- **误区：「降噪 = 只调麦克风」。** 论文强调 A 加权 SPL 在 **一致录制设置** 下做 **相对比较**；跨平台绝对 dBA 可比性有限。
+- **误区：「PINN 预测器部署时还要跑」。** 部署期 **策略本身** 已内化低冲击步态；预测器主要服务 **训练期奖励**（冻结），推理闭环 **不需** 力传感或显式 GRF 前向（除非做监控）。
+- **误区：「高跟鞋结果说明能穿高跟鞋干活」。** 高跟鞋是 **接触动力学极端扰动** 的 stress test，噪声仍显著高于缓冲鞋型。
+- **局限：** 当前仅 **法向 GRF**；切向摩擦与扭矩未入奖励；真机力数据收集依赖 **专用鞋垫**；暂无开源代码。
 
 ## 关联页面
 

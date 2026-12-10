@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2605.06222"
 summary: "In this work, we formulate adaptive WAM execution as a future-reality verification problem: the robot should execute longer when the WAM-predicted future remains reliable, and replan earlier when reality deviates from im"
+original: ../../sources/papers/rcl_awesome_wam_2605_06222_when-to-trust-imagination-adaptive-actio.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_2605_06222_when-to-trust-imagination-adaptive-actio.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_2605_06222_when-to-trust-imagination-adaptive-actio.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # When to Trust Imagination
@@ -59,6 +60,20 @@ flowchart TD
 
 图依据：论文 §3.1（自适应执行，式 3–4）、§3.2 / Fig. 2（FFDC 验证器与 KV cache）。训练侧（Mixture-of-Horizon 与验证器二分类数据）见 §3.3，未画入图。
 
+## 核心机制（归纳）
+
+### 策展导读要点
+
+In this work, we formulate adaptive WAM execution as a future-reality verification problem: the robot should execute longer when the WAM-predicted future remains reliable, and replan earlier when reality deviates from imagination. To this end, we propose Future Forward Dynamics Causal Attention (FFDC), a lightweight...
+
+本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -68,14 +83,6 @@ flowchart TD
 | 出处 | 见清单 / 原文 |
 | 论文 | <https://arxiv.org/abs/2605.06222> |
 | 子类 / 象限 | 记忆与长时序 · 高效推理与实时控制 · 策略后训练与WM-RL · 四象限外 |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-In this work, we formulate adaptive WAM execution as a future-reality verification problem: the robot should execute longer when the WAM-predicted future remains reliable, and replan earlier when reality deviates from imagination. To this end, we propose Future Forward Dynamics Causal Attention (FFDC), a lightweight...
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
 
 ## 评测与指标
 
@@ -97,7 +104,7 @@ In this work, we formulate adaptive WAM execution as a future-reality verificati
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

@@ -2,8 +2,16 @@
 type: entity
 tags: [paper, residual-learning, reinforcement-learning, td3, manipulation, assembly, real-world-rl, siemens, berkeley]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "1812.03201"
+summary: "Residual Reinforcement Learning for Robot Control（ICRA 2019，Siemens/UC Berkeley/Hamburg TU）：u=π_H(s_m)+π_θ(s_m,s_o)，传统反馈控制器打底、TD3 残差处理接触与摩擦；Sawyer 真机积木插入约 3 小时学会，初姿扰动下 15/20 vs 手工控制器 2/20；官方代码未开源。"
+original: ../../sources/papers/freedof_sim2real_32_residual-rl-robot-control.md
+sources:
+  - ../../sources/papers/freedof_sim2real_44_catalog.md
+  - ../../sources/personal/residual-policy-reading-list.md
+  - ../../sources/sites/residualrl-github-io.md
+  - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
+  - ../../sources/papers/freedof_sim2real_32_residual-rl-robot-control.md
 related:
   - ../methods/residual-policy-learning.md
   - ./paper-residual-policy-learning.md
@@ -12,17 +20,15 @@ related:
   - ../concepts/contact-rich-manipulation.md
   - ./paper-reskill-residual-skill-policies.md
   - ../overview/freedof-sim2real-44-papers-technology-map.md
-sources:
-  - ../../sources/papers/freedof_sim2real_44_catalog.md
-  - ../../sources/personal/residual-policy-reading-list.md
-  - ../../sources/sites/residualrl-github-io.md
-  - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
-summary: "Residual Reinforcement Learning for Robot Control（ICRA 2019，Siemens/UC Berkeley/Hamburg TU）：u=π_H(s_m)+π_θ(s_m,s_o)，传统反馈控制器打底、TD3 残差处理接触与摩擦；Sawyer 真机积木插入约 3 小时学会，初姿扰动下 15/20 vs 手工控制器 2/20；官方代码未开源。"
 ---
 
 # Residual Reinforcement Learning for Robot Control（Residual RL，ICRA 2019）
 
 **Residual Reinforcement Learning for Robot Control**（Tobias Johannink, Shikhar Bahl, Ashvin Nair 共同一作；Siemens Corporation / UC Berkeley / Hamburg University of Technology，ICRA 2019，[arXiv:1812.03201](https://arxiv.org/abs/1812.03201)，[项目页](https://residualrl.github.io/)）把控制问题分解为**传统反馈控制器可解的部分**与**RL 学习的残差部分**，最终控制量为两者叠加。在 Sawyer 真机积木装配任务上，Residual RL 用约 **3 小时（约 8k 样本）** 学会在积木朝向随机扰动下完成插入，而手工控制器在同样扰动下仅 **2/20** 成功。
+
+## 一句话定义
+
+**Residual Reinforcement Learning for Robot Control（Residual RL，ICRA 2019）**：Residual Reinforcement Learning for Robot Control（ICRA 2019，Siemens/UC Berkeley/Hamburg TU）：u=π_H(s_m)+π_θ(s_m,s_o)，传统反馈控制器打底、TD3 残差处理接触与摩擦；Sawyer 真机积木插入约 3 小时学会，初姿扰动下 15/20 vs 手工控制器 2/20；官方代码未开源。
 
 ## 英文缩写速查
 
@@ -78,6 +84,10 @@ $$u = \pi_H(s_m) + \pi_\theta(s_m, s_o)$$
 - **观测**：夹爪位置 + z 向力、视觉跟踪系统估计的积木位姿、目标位置。
 - **奖励**：$r_t=-\|x_g-x_t\|_2-\lambda(\|\theta_l\|_1+\|\theta_r\|_1)-\mu\|X_g-X_t\|_2-\beta(\|\phi_l\|_1+\|\phi_r\|_1)$（位置误差 + 倾倒/偏航惩罚）。
 
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
+
 ## 实验与评测
 
 | 实验 | 设置 | 结果 |
@@ -86,10 +96,6 @@ $$u = \pi_H(s_m) + \pi_\theta(s_m, s_o)$$
 | 初姿扰动（真机） | 积木 ±20° 随机倾斜 | **Residual RL 15/20 vs 手工控制器 2/20**；约 8k 样本（≈3 h）学会轻推积木纠偏的接触行为 |
 | 控制噪声（仿真） | $u'=u+\mathcal{N}(\mu,\sigma^2)$ | 残差对零均值噪声与**递增偏置**均保持性能；手工控制器随偏置增大急剧退化 |
 | Sim2Real 初始化 | 仿真预训练策略当初始化 | **<1000 步**真机交互即解决任务（3 seeds） |
-
-## 源码运行时序图
-
-**不适用**（截至 2026-07-28 项目页 [residualrl.github.io](https://residualrl.github.io/) 仅提供论文与视频，未发布官方代码）。思想同源的同期工作 [Residual Policy Learning](./paper-residual-policy-learning.md) 有官方开源实现（[k-r-allen/residual-policy-learning](https://github.com/k-r-allen/residual-policy-learning)，归档见 [`sources/repos/residual-policy-learning.md`](../../sources/repos/residual-policy-learning.md)），可作为残差训练管线的可运行参照。
 
 ## 结论
 
@@ -101,12 +107,6 @@ $$u = \pi_H(s_m) + \pi_\theta(s_m, s_o)$$
 4. **Sim 初始化 + 真机残差 = 高效迁移** — 仿真预训练做 base，真机残差 <1000 步收敛，是后续 sim2real 残差工作（ASAP、ResMimic）的先声。
 5. **复现门槛** — 官方未开源；TD3（rlkit）+ 阻抗控制 + 视觉跟踪的组合需要自行搭建，环境建模成本主要在接触丰富的积木系统。
 
-## 常见误区或局限
-
-- **依赖定制视觉跟踪**：真机观测依赖外部相机跟踪积木位姿/角度，端到端视觉残差留作未来工作。
-- **不是通用装配方案**：任务为单一积木插入族；多步装配序列未涉及。
-- **base 设计仍要领域知识**：阻抗控制器与奖励塑形都需人工设计，只是「比从零 RL 便宜」而非「免设计」。
-
 ## 与其他工作对比
 
 | 维度 | 本文（Residual RL） | [Silver RPL](./paper-residual-policy-learning.md) | 纯 TD3 | 手工控制器 |
@@ -117,6 +117,12 @@ $$u = \pi_H(s_m) + \pi_\theta(s_m, s_o)$$
 | RL 算法 | TD3 | DDPG + HER | TD3 | — |
 | 开源 | 未开源 | 已开源 | — | — |
 
+## 常见误区或局限
+
+- **依赖定制视觉跟踪**：真机观测依赖外部相机跟踪积木位姿/角度，端到端视觉残差留作未来工作。
+- **不是通用装配方案**：任务为单一积木插入族；多步装配序列未涉及。
+- **base 设计仍要领域知识**：阻抗控制器与奖励塑形都需人工设计，只是「比从零 RL 便宜」而非「免设计」。
+
 ## 关联页面
 
 - [Residual Policy Learning 方法页](../methods/residual-policy-learning.md)
@@ -125,12 +131,6 @@ $$u = \pi_H(s_m) + \pi_\theta(s_m, s_o)$$
 - [Reinforcement Learning](../methods/reinforcement-learning.md)
 - [Contact-Rich Manipulation](../concepts/contact-rich-manipulation.md)
 
-## 推荐继续阅读
-
-- 项目页与真机视频：<https://residualrl.github.io/>
-- 同期 RPL 开源实现：<https://github.com/k-r-allen/residual-policy-learning>
-- rlkit（TD3 实现基础）：<https://github.com/rail-berkeley/rlkit>
-
 ## 参考来源
 
 - [Residual Policy / Residual RL 论文精读清单摘录](../../sources/personal/residual-policy-reading-list.md)
@@ -138,3 +138,12 @@ $$u = \pi_H(s_m) + \pi_\theta(s_m, s_o)$$
 - Johannink et al., *Residual Reinforcement Learning for Robot Control*, ICRA 2019. <https://arxiv.org/abs/1812.03201>
 
 - [arXiv PDF](https://arxiv.org/pdf/1812.03201)：已通读方法部分（实验与附录以略读为准）：§III 方法、§IV 实验设置、§V–VI 实验与结果
+- [freedof_sim2real_44_catalog](../../sources/papers/freedof_sim2real_44_catalog.md)
+- [wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23](../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md)
+- [freedof_sim2real_32_residual-rl-robot-control](../../sources/papers/freedof_sim2real_32_residual-rl-robot-control.md)
+
+## 推荐继续阅读
+
+- 项目页与真机视频：<https://residualrl.github.io/>
+- 同期 RPL 开源实现：<https://github.com/k-r-allen/residual-policy-learning>
+- rlkit（TD3 实现基础）：<https://github.com/rail-berkeley/rlkit>

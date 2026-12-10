@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "Foundations and Trends in Robotics"
 summary: "Frank Dellaert 与 Michael Kaess 2017 年经典专著（FnT Robotics Vol. 6, No. 1-2, pp. 1–139），系统阐述因子图作为机器人感知与 SLAM 统一概率图模型在非线性最小二乘 MAP 推断、稀疏变量消元（Cholesky/QR/COLAMD/嵌套剖分）、Bayes Tree 增量平滑建图（iSAM2）、李群流形（SO(2)/SO(3)/SE(2)/SE(3)/S^2）局部坐标优化与大规模/分布式/非高斯感知中的数学基础与工程实践。"
+original: ../../sources/papers/rcl_awesome_wam_ref_dcea01617aaebb6971e4_factor-graphs-for-robot-perception.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_dcea01617aaebb6971e4_factor-graphs-for-robot-perception.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_dcea01617aaebb6971e4_factor-graphs-for-robot-perception.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # Factor Graphs for Robot Perception
@@ -44,17 +45,6 @@ sources:
 - **统一建模语言**：不同于需要保留显式观测变量的贝叶斯网络，因子图仅保留未知状态变量 $X$ 并将已知观测 $Z$ 吸收进似然因子 $l(X_i; z_i)$，直接揭示优化目标的稀疏结构与条件独立性。
 - **打通图模型与稀疏线性代数**：专著严格证明**变量消元算法**与稀疏 **QR / Cholesky 分解**一一等价，并以此引出连通二者的数据结构 **Bayes Tree**，解决了传统增量矩阵分解难以增量重线性化的根本痛点。
 - **奠基现代工业级感知库**：文中体系直接对应 GTSAM、iSAM 与 g2o 等核心后端的数学与软件架构，支撑惯性预积分（VIO）、密集三维重建、水下/农业场机器人及大规模多机协同 SLAM。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 158/564 |
-| 分组 | Foundational work |
-| 出处 | Foundations and Trends in Robotics, Vol. 6, No. 1-2 (2017), pp. 1–139 |
-| 作者与机构 | Frank Dellaert（Georgia Institute of Technology）、Michael Kaess（Carnegie Mellon University） |
-| DOI / 论文 | DOI: `10.1561/2300000043` · <https://www.cs.cmu.edu/~kaess/pub/Dellaert17fnt.html> |
-| 子类 / 象限 | 三维表示与状态估计 · 理论与规划 · 不适用 |
 
 ## 核心机制
 
@@ -92,6 +82,23 @@ flowchart LR
     UPD -- "收敛" --> MAP["输出全局 MAP 轨迹与地图估计"]
 ```
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 158/564 |
+| 分组 | Foundational work |
+| 出处 | Foundations and Trends in Robotics, Vol. 6, No. 1-2 (2017), pp. 1–139 |
+| 作者与机构 | Frank Dellaert（Georgia Institute of Technology）、Michael Kaess（Carnegie Mellon University） |
+| DOI / 论文 | DOI: `10.1561/2300000043` · <https://www.cs.cmu.edu/~kaess/pub/Dellaert17fnt.html> |
+| 子类 / 象限 | 三维表示与状态估计 · 理论与规划 · 不适用 |
+
 ## 评测与指标
 
 本专著以理论推导与代表性基准/实车系统案例交叉验证核心机制（非单一基准刷榜论文），正文直接给出的关键量化对比与工程指标如下：
@@ -112,13 +119,6 @@ flowchart LR
 - **对比早期矩阵更新派 iSAM1 与直接库（CHOLMOD / SuiteSparseQR）**：iSAM1 基于 Givens 旋转维护扁平矩阵 $R$，必须周期性停顿做全局批重排与重线性化；iSAM2 通过 **Bayes Tree** 将图模型与矩阵分解融合，天然支持局部重线性化与局部回代更新。
 - **对比开源非线性后端（GTSAM / g2o / Ceres）**：专著以 GTSAM 为主要思想载体（`g2o` 使用“超图”概念），同样强调鲁棒核函数（Huber / Pseudo-Huber）与块稀疏线性求解器在实车异常值抑制中的必要性；同分组工作可参见 [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md)。
 
-## 常见误区或局限
-
-1. **误将“消元顺序”等同于改变最优解**：在无舍入误差下，任意变量消元顺序都给出完全相同的 MAP 估计与边缘分布；排序（COLAMD / ND）改变的是**图拓扑、填充量（Fill-in）与分解速度**，而非目标函数最优值。
-2. **在固定滞后平滑中“直接删掉旧位姿”而非边际化**：Ch. 5.3.2 明确指出，直接丢弃因子图中的最早位姿会彻底损失历史观测信息；正确做法是先通过消元得到条件密度，再作为叶子节点安全边际化（或转为先验因子保留信息）。
-3. **误以为标准 Gauss-Newton / Dogleg 适用欠约束系统**：Ch. 2.5.4 指出 GN 与 Powell's Dogleg 要求雅可比 $A$ 列满秩（$A^\top A$ 可逆）；若出现单目尺度/深度退化等欠约束情况，必须切换为带阻尼的 Levenberg-Marquardt 或补充先验因子。
-4. **纯最小二乘对数据关联外点敏感**：高斯假设下的二次代价会被错误闭环严重拉偏；工程中需结合鲁棒代价函数（Pseudo-Huber 等）、离散开关变量（Switchable Constraints / Max-Mixture）或非高斯 Bayes Tree（mmiSAM）。
-
 ## 结论
 
 **《Factor Graphs for Robot Perception》构建了从二分因子图建模、稀疏变量消元与排序、Bayes Tree 增量平滑（iSAM2）到李群流形局部坐标优化的完整理论与算法闭环，是现代机器人状态估计与 SLAM 后端工程的标准基石。**
@@ -127,6 +127,13 @@ flowchart LR
 - **在线实时建图采用 Bayes Tree 增量更新而非周期性全量批重算**：借助局部受影响路径重消元与流式重线性化，兼顾全局一致性与实时性，避免 EKF 式不可逆线性化漂移。
 - **长期运行系统必须叠加图稀疏化与抗外点机制**：单纯增量平滑随时间仍会无界增长且受闭环外点威胁，生产部署应结合固定滞后平滑（SRIS）、GLC 图稀疏化或鲁棒核函数（Pseudo-Huber）。
 - **涉及 3D 姿态/旋转状态时严禁直接欧氏向量加减**：统一通过李代数切空间坐标 $\xi$ 与指数映射或一致收缩 $R_a(\xi)$ 构造局部雅可比与状态更新，彻底规避欧拉角奇异与正交约束破坏。
+
+## 常见误区或局限
+
+1. **误将“消元顺序”等同于改变最优解**：在无舍入误差下，任意变量消元顺序都给出完全相同的 MAP 估计与边缘分布；排序（COLAMD / ND）改变的是**图拓扑、填充量（Fill-in）与分解速度**，而非目标函数最优值。
+2. **在固定滞后平滑中“直接删掉旧位姿”而非边际化**：Ch. 5.3.2 明确指出，直接丢弃因子图中的最早位姿会彻底损失历史观测信息；正确做法是先通过消元得到条件密度，再作为叶子节点安全边际化（或转为先验因子保留信息）。
+3. **误以为标准 Gauss-Newton / Dogleg 适用欠约束系统**：Ch. 2.5.4 指出 GN 与 Powell's Dogleg 要求雅可比 $A$ 列满秩（$A^\top A$ 可逆）；若出现单目尺度/深度退化等欠约束情况，必须切换为带阻尼的 Levenberg-Marquardt 或补充先验因子。
+4. **纯最小二乘对数据关联外点敏感**：高斯假设下的二次代价会被错误闭环严重拉偏；工程中需结合鲁棒代价函数（Pseudo-Huber 等）、离散开关变量（Switchable Constraints / Max-Mixture）或非高斯 Bayes Tree（mmiSAM）。
 
 ## 关联页面
 

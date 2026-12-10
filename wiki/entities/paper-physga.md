@@ -1,26 +1,31 @@
 ---
 type: entity
+project_id: physga
 tags: [paper, 3d-composition, agentic, physics-simulation, isaac-sim, tsinghua, zju]
 status: complete
-updated: 2026-10-15
-project_id: physga
+updated: 2026-12-10
 arxiv: "2610.20560"
-code: https://github.com/AgenticEI/PhySGA
-project: https://agenticei.github.io/PhySGA-page/
+project: "https://agenticei.github.io/PhySGA-page/"
+code: "https://github.com/AgenticEI/PhySGA"
+summary: "PhySGA（arXiv:2610.20560）：清华×浙大的物理空间智能体 3D 组合框架；Assembly Agent 规划 + Critic Agent 基于接触反馈细修 + 动作路由 + 自进化技能库，在 Isaac Sim 中组合刚体/铰接/可变形物体；官方 GitHub 仓库目前仅有 README，代码待发布。"
+original: ../../sources/papers/physga_arxiv_2610_20560.md
+sources:
+  - ../../sources/papers/physga_arxiv_2610_20560.md
 related:
   - ../concepts/contact-dynamics.md
   - ../entities/isaac-sim.md
   - ../concepts/physics-fidelity-sim2real-gap.md
   - ./paper-sceneagent-real2sim-capture-physics.md
   - ./paper-simfoundry-real2sim-scene-generation.md
-sources:
-  - ../../sources/papers/physga_arxiv_2610_20560.md
-summary: "PhySGA（arXiv:2610.20560）：清华×浙大的物理空间智能体 3D 组合框架；Assembly Agent 规划 + Critic Agent 基于接触反馈细修 + 动作路由 + 自进化技能库，在 Isaac Sim 中组合刚体/铰接/可变形物体；官方 GitHub 仓库目前仅有 README，代码待发布。"
 ---
 
 # PhySGA：物理空间中的智能体式 3D 组合
 
 **PhySGA**（*Physics-Space Grounded Agentic Framework*；论文 *PhySGA: A Physics-Space Grounded Agentic Framework for Generalizable and Interactive 3D Composition*，[arXiv:2610.20560](https://arxiv.org/abs/2610.20560)，[项目页](https://agenticei.github.io/PhySGA-page/)）把 3D 物体组合从"一次性预测最终位姿"改为在仿真器中的交互式装配过程：智能体逐步放置、仿真、观察、修正，直到形成指令要求的稳定关系。
+
+## 一句话定义
+
+**PhySGA：物理空间中的智能体式 3D 组合**：PhySGA（arXiv:2610.20560）：清华×浙大的物理空间智能体 3D 组合框架；Assembly Agent 规划 + Critic Agent 基于接触反馈细修 + 动作路由 + 自进化技能库，在 Isaac Sim 中组合刚体/铰接/可变形物体；官方 GitHub 仓库目前仅有 README，代码待发布。
 
 ## 英文缩写速查
 
@@ -36,14 +41,6 @@ summary: "PhySGA（arXiv:2610.20560）：清华×浙大的物理空间智能体 
 - **组合是数字内容与机器人仿真的共同基础：** 场景搭建需要处理悬挂、重力沉降、隐藏容纳等接触密集的关系。
 - **静态先验不够：** 直接让 LLM 预测坐标或用扩散先验合成图像，缺少物理交互过程。
 - **可作为物理智能的测试床：** 论文把组合任务当作检验基础模型物理理解能力的环境。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 清华大学（Tsinghua University）；浙江大学（Zhejiang University） |
-| **平台 / 数据** | Isaac Sim 内的刚体、铰接与可变形物体组合任务 |
-| **开源** | **待发布**：项目页与论文均指向 `AgenticEI/PhySGA`（Apache-2.0）；2026-10-15 浅克隆仓库，仅含 README、LICENSE 与两张方法图，**无训练或仿真代码** |
 
 ## 核心原理
 
@@ -72,6 +69,18 @@ flowchart TB
 | 仿真环境 | 物理结果依赖 Isaac Sim 的接触与刚体设置，迁移到其他仿真器前需重新验证 |
 | 评测 | 用组合关系保真度、物理合理性与渲染质量三类指标，而非单一成功率 |
 | 源码运行时序图 | **不适用**（官方仓库仅含 README 与许可证，未发布可运行入口；已在本页说明，待代码发布后补充） |
+
+### 源码运行时序图
+
+**不适用**：官方入口 https://github.com/AgenticEI/PhySGA 经核查仅包含项目静态主页或占位说明，未提供可独立运行的训练/推理代码入口。
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 清华大学（Tsinghua University）；浙江大学（Zhejiang University） |
+| **平台 / 数据** | Isaac Sim 内的刚体、铰接与可变形物体组合任务 |
+| **开源** | **待发布**：项目页与论文均指向 `AgenticEI/PhySGA`（Apache-2.0）；2026-10-15 浅克隆仓库，仅含 README、LICENSE 与两张方法图，**无训练或仿真代码** |
 
 ## 实验与评测
 

@@ -2,11 +2,16 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "1908.03568"
 venue: "ICLR 2020"
-code: https://github.com/deepmind/bsuite
+code: "https://github.com/deepmind/bsuite"
 summary: "RCL Awesome WAM 清单收录（Benchmarks & simulators）；细节以原文 PDF / 项目页为准。"
+original: ../../sources/papers/rcl_awesome_wam_1908_03568_behaviour-suite-for-reinforcement-learni.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_1908_03568_behaviour-suite-for-reinforcement-learni.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -14,10 +19,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_1908_03568_behaviour-suite-for-reinforcement-learni.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # Behaviour Suite for Reinforcement Learning
@@ -61,6 +62,33 @@ flowchart LR
 
 图依据：论文 §2（实验 = 环境 + 交互 + 分析）、§3（使用方式）、§4（代码结构）、Fig.5。
 
+## 核心机制（归纳）
+
+### 策展导读要点
+
+RCL Awesome WAM 清单收录（Benchmarks & simulators）；细节以原文 PDF / 项目页为准。
+
+本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
+
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `deepmind/bsuite` 提供基准运行与评测脚本 `run_on_gcp.sh`、`bsuite/baselines/random/run.py` 与 `bsuite/baselines/tf/dqn/run.py`（检出入口符号 `run, main`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as run_on_gcp.sh
+    participant HARN as bsuite/baselines/random/run.py
+    participant AGT as bsuite/baselines/tf/dqn/run.py
+    participant MET as absl
+    RUN->>HARN: Load benchmark manifest and task suite via run
+    HARN->>AGT: Dispatch task observation and query main
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -71,14 +99,6 @@ flowchart LR
 | 论文 | <https://iclr.cc/virtual/2020/poster/1492> |
 | 代码/项目 | <https://github.com/deepmind/bsuite> |
 | 子类 / 象限 | 强化学习基准 · 评测协议与诊断 · 不适用 |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-RCL Awesome WAM 清单收录（Benchmarks & simulators）；细节以原文 PDF / 项目页为准。
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
 
 ## 评测与指标
 
@@ -100,7 +120,7 @@ RCL Awesome WAM 清单收录（Benchmarks & simulators）；细节以原文 PDF 
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

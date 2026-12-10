@@ -1,17 +1,13 @@
 ---
 type: entity
 project_id: ros2mr
-tags:
-  - paper
-  - ros2
-  - mixed-reality
-  - motion-planning
-  - visualization
-  - tum
+tags: [paper, ros2, mixed-reality, motion-planning, visualization, tum]
 status: complete
-updated: 2026-11-11
+updated: 2026-12-10
 arxiv: "2611.11830"
-original:
+summary: "ROS2MR（arXiv:2611.11830）：把 YAML 序列化的 ROS 2 / MoveIt 关节轨迹转成 MR-Robotics LAB 的 JSON 回放文件，按 30 Hz 重采样（有速度用三次 Hermite，无则线性）并支持夹爪序列与 Apple Vision Pro；评测仅限数值与单元测试，无真机、头显计时或用户研究。"
+original: ../../sources/papers/ros2mr_arxiv_2611_11830.md
+sources:
   - ../../sources/papers/ros2mr_arxiv_2611_11830.md
 related:
   - ../concepts/ros2-basics.md
@@ -19,9 +15,6 @@ related:
   - ./ros2-control.md
   - ./paper-notebook-armada-augmented-reality-for-robot-manipulation.md
   - ./paper-sysml-v2-ros-2-library.md
-sources:
-  - ../../sources/papers/ros2mr_arxiv_2611_11830.md
-summary: "ROS2MR（arXiv:2611.11830）：把 YAML 序列化的 ROS 2 / MoveIt 关节轨迹转成 MR-Robotics LAB 的 JSON 回放文件，按 30 Hz 重采样（有速度用三次 Hermite，无则线性）并支持夹爪序列与 Apple Vision Pro；评测仅限数值与单元测试，无真机、头显计时或用户研究。"
 ---
 
 # ROS2MR（arXiv:2611.11830）
@@ -80,6 +73,17 @@ flowchart LR
 | 序列导出 | 段间位置差超 1e-4 rad 拒绝；夹爪切换处插入 1/30 s 保持点，且前段末端速度超 1e-6 rad/s 拒绝 | 3.2、3.5 |
 | Vision Pro | Unity PolySpatial 加 RealityKit；Firebase 改走 REST；交互改为注视加捏合 | 3.7 |
 
+## 工程实践
+
+- **使用路径：** 在 ROS 脚本里用导出助手生成 YAML，上传网页应用并选虚拟机器人模型与夹爪模型（3.1）。平台有 12 款 KUKA 与 1 款 UR5e 模型（表 2）。
+- **评测设计（3.6）：** RQ1 用 6 关节、8 秒三次参考轨迹，三种输入密度（401 点 50 Hz、5 点、7 个不规则点）各带 / 不带速度；RQ2 用两份 UR5e 样条夹具；RQ3 查段边界、夹爪序列与 31 个 JS 加 19 个 Python 测试。
+- **复现注意：** 代码未公开（见局限），表中数字只能对照论文，本页未复现。
+- **使用建议（我的判断，非论文结论）：** 若要看速度曲线，应导出带速度的轨迹；论文数据显示位置吻合不保证速度吻合（4.2）。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 评测结果（数值与单元测试）
 
 论文只评测导出的 JSON 文件本身，不含真机、头显播放计时或用户研究（5.5）。
@@ -110,13 +114,6 @@ flowchart LR
 2. 带速度的输入用三次 Hermite 插值，位置误差在 1e-5 度量级；不带速度时稀疏输入误差可达约 0.85 度（表 3）。
 3. 位置吻合不保证速度吻合：UR5e 夹具位置 RMSE 7.06e-4 度，速度最大误差却达 1.07 度/秒（表 4）。
 4. 局限：评测只覆盖三次参考与预设路点样条，没有 MoveIt 规划集、真机、头显计时与用户研究，代码也未公开（5.5）。
-
-## 工程实践
-
-- **使用路径：** 在 ROS 脚本里用导出助手生成 YAML，上传网页应用并选虚拟机器人模型与夹爪模型（3.1）。平台有 12 款 KUKA 与 1 款 UR5e 模型（表 2）。
-- **评测设计（3.6）：** RQ1 用 6 关节、8 秒三次参考轨迹，三种输入密度（401 点 50 Hz、5 点、7 个不规则点）各带 / 不带速度；RQ2 用两份 UR5e 样条夹具；RQ3 查段边界、夹爪序列与 31 个 JS 加 19 个 Python 测试。
-- **复现注意：** 代码未公开（见局限），表中数字只能对照论文，本页未复现。
-- **使用建议（我的判断，非论文结论）：** 若要看速度曲线，应导出带速度的轨迹；论文数据显示位置吻合不保证速度吻合（4.2）。
 
 ## 与文章说法的核对
 

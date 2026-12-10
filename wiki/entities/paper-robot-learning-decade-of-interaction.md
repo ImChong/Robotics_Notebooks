@@ -1,14 +1,12 @@
 ---
 type: entity
 project_id: robot-learning-decade-of-interaction
-doi: "10.1126/scirobotics.aej9312"
-venue: "Science Robotics 11(121), Viewpoint"
 tags: [paper, robot-learning, embodied-ai, human-robot-interaction, stanford, berkeley, ut-austin]
 status: complete
 updated: 2026-12-10
+venue: "Science Robotics 11(121), Viewpoint"
 summary: "从直接感知—行动与主动内部建模两条脉络回顾机器人学习，提出可引导、可探询、可修正和可迁移的交互议程。"
-original:
-  - ../../sources/papers/robot_learning_interaction_science_robotics_aej9312.md
+original: ../../sources/papers/robot_learning_interaction_science_robotics_aej9312.md
 sources:
   - ../../sources/papers/robot_learning_interaction_science_robotics_aej9312.md
 related:
@@ -16,6 +14,7 @@ related:
   - ../methods/embodied-agent-benchmarking.md
   - ./paper-vabar-variational-automation-benchmark.md
   - ./paper-evolving-grand-challenges-of-robotics.md
+doi: 10.1126/scirobotics.aej9312
 ---
 
 # 机器人学习：从行动十年到交互十年｜Robot learning: From the decade of action to the decade of interaction
@@ -62,6 +61,14 @@ flowchart LR
 
 上图是根据原文两条脉络与图 1 重画的概念图，不是执行架构或源码时序。
 
+## 工程实践
+
+可以用同一工位做四步验收：先测长时间运行和人工介入，再注入可描述的失败；给一次修正后换新样件，最后在不同本体上复测。这里是依据文章议程提出的工程读法，并非作者已执行的实验或统一标准。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 对比：指令执行与能力交互
 
 | 操作 | 要区分的能力 |
@@ -79,17 +86,13 @@ flowchart LR
 
 作者还把同一任务在物体、姿态、布置和光照变化下可靠运行称为变体自动化，区别于固定布置的自动化；更复杂的灵巧操作另有接触、滑动、力控和仿真保真度瓶颈。
 
-## 工程实践
+## 结论
 
-可以用同一工位做四步验收：先测长时间运行和人工介入，再注入可描述的失败；给一次修正后换新样件，最后在不同本体上复测。这里是依据文章议程提出的工程读法，并非作者已执行的实验或统一标准。
+将技能训练得更准与将技能做成可检查、可修正和可移交的能力，是两个验收目标。不把观点文章当性能对照，也不把“同任务泛化”当任意新任务通用。
 
 ## 局限与风险
 
 两条思想史是作者用来解释技术取舍的视角，边界会重叠。灵巧手、接触控制、记忆与在线适应都不是单靠换接口就能解决。文中没有随附新模型、源码、权重或数据；也没有证明跨本体交互一定可在不更新参数的情况下完成。
-
-## 结论
-
-将技能训练得更准与将技能做成可检查、可修正和可移交的能力，是两个验收目标。不把观点文章当性能对照，也不把“同任务泛化”当任意新任务通用。
 
 ## 关联页面
 

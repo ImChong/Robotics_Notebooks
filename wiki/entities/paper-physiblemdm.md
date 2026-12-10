@@ -1,24 +1,19 @@
 ---
 type: entity
 project_id: physiblemdm
-tags:
-  - paper
-  - human-motion
-  - motion-generation
-  - diffusion
-  - physics-guided
-  - humanoid
+tags: [paper, human-motion, motion-generation, diffusion, physics-guided, humanoid]
 status: complete
-updated: 2026-10-24
+updated: 2026-12-10
 arxiv: "2610.30500"
+summary: "PhysibleMDM（arXiv:2610.30500）冻结动作扩散模型，在推理时用 Sep-CMA-ES 搜索初始与后验噪声，以运动学惩罚和锥规划逆动力学约束提升动作可行性；论文报告 SMPL 与自定义双足机器人上的可行性改善，但未列作者代码入口。"
+original: ../../sources/papers/physiblemdm_arxiv_2610_30500.md
+sources:
+  - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md
+  - ../../sources/papers/physiblemdm_arxiv_2610_30500.md
 related:
   - ./paper-notebook-physdiff-physics-guided-human-motion-diffusion-m.md
   - ../methods/diffusion-motion-generation.md
   - ./paper-notebook-guided-motion-diffusion-for-controllable-human-m.md
-sources:
-  - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md
-  - ../../sources/papers/physiblemdm_arxiv_2610_30500.md
-summary: "PhysibleMDM（arXiv:2610.30500）冻结动作扩散模型，在推理时用 Sep-CMA-ES 搜索初始与后验噪声，以运动学惩罚和锥规划逆动力学约束提升动作可行性；论文报告 SMPL 与自定义双足机器人上的可行性改善，但未列作者代码入口。"
 ---
 
 # PhysibleMDM：推理时优化动作扩散噪声以提升物理可行性
@@ -90,6 +85,10 @@ Sep-CMA-ES 并行采样噪声候选，生成对应动作并按目标函数排序
 
 **源码运行时序图：不适用。** 截至入库日未发现作者公开的可运行仓库或命令行入口，无法把论文方法映射到实际源码模块；上方流程图表示论文算法而非源码运行路径。
 
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验与评测
 
 - **SMPL 人体模型，100 种动作风格：** 相对未优化扩散输出，平均地面穿透、自碰撞穿透、地面滑动分别降低 **75%、92%、74%**。
@@ -133,6 +132,7 @@ Sep-CMA-ES 并行采样噪声候选，生成对应动作并按目标函数排序
 - [PhysibleMDM 论文来源归档](../../sources/papers/physiblemdm_arxiv_2610_30500.md)
 - [arXiv:2610.30500](https://arxiv.org/abs/2610.30500)
 - [arXiv HTML 全文](https://arxiv.org/html/2610.30500)
+- [wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md)
 
 ## 推荐继续阅读
 

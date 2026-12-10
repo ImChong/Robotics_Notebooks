@@ -2,16 +2,18 @@
 type: entity
 tags: [paper, world-models, survey-curated, embodied-wm-six-routes]
 status: complete
-updated: 2026-08-25
+updated: 2026-12-10
 arxiv: "2205.02909"
+summary: "RoboCraft（具身世界模型六路线专题）：粒子图预测弹塑性物体形变与接触。"
+original: ../../sources/papers/robocraft-particle-graph-dynamics_arxiv_2205_02909.md
+sources:
+  - ../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
+  - ../../sources/papers/robocraft-particle-graph-dynamics_arxiv_2205_02909.md
 related:
   - ../overview/embodied-wm-six-routes-technology-map.md
   - ../overview/embodied-wm-route-planning.md
   - ../methods/generative-world-models.md
   - ../concepts/world-action-models.md
-sources:
-  - ../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
-summary: "RoboCraft（具身世界模型六路线专题）：粒子图预测弹塑性物体形变与接触。"
 ---
 
 # RoboCraft
@@ -56,6 +58,12 @@ flowchart TD
 
 图依据：论文 §III-A–E / Fig.2、Fig.3
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 项 | 内容 |
@@ -84,6 +92,10 @@ flowchart TD
 - **对照要点**：RoboCraft 用 **粒子图** 显式表示可形变物体的结构，形变与接触是图上的关系；像素式 WM 把同样的信息隐式压进画面，难以直接读出「哪块材料被推到哪」。
 - **跨路线区分**：规划主导型的闭环职责是「执行时预测后果、由外部规划或验证裁决动作」；与其他路线的分界是 **预测结果被谁消费**，不是模型架构或参数量。定量对照回到各自原文，本页不做跨论文数字拼接。
 
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [具身世界模型六路线技术地图](../overview/embodied-wm-six-routes-technology-map.md)
@@ -97,6 +109,7 @@ flowchart TD
 
 - [wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md](../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md)
 - [arXiv PDF](https://arxiv.org/pdf/2205.02909)：已通读方法部分（实验与附录以略读为准）：§III Method（A–E）、§IV-A/B 实验设定与数据采集
+- [robocraft-particle-graph-dynamics_arxiv_2205_02909](../../sources/papers/robocraft-particle-graph-dynamics_arxiv_2205_02909.md)
 
 ## 推荐继续阅读
 

@@ -1,22 +1,27 @@
 ---
 type: entity
+project_id: pipe-centerline-refinement
 tags: [paper, pipe-routing, centerline-refinement, topology-preservation, tubular-occupancy, additive-manufacturing, path-smoothing]
 status: complete
-updated: 2026-10-15
-project_id: pipe-centerline-refinement
+updated: 2026-12-10
 arxiv: "2610.19403"
+summary: "拓扑保持的多用途管路中心线精修（arXiv:2610.19403）：在给定路由拓扑与粗布局后，用主干共享 / 分支汇合参数化、软几何代价与硬间隙验收精修永久占据管路的中心线；报告硬接受成功率、κr ≲ 1 与软目标约 95% 下降；论文未公布代码，文章所附仓库未核实关联。"
+original: ../../sources/papers/pipe_centerline_arxiv_2610_19403.md
+sources:
+  - ../../sources/papers/pipe_centerline_arxiv_2610_19403.md
 related:
   - ../concepts/collision-distance-optimization.md
   - ../concepts/constrained-optimization.md
   - ../concepts/configuration-space.md
-sources:
-  - ../../sources/papers/pipe_centerline_arxiv_2610_19403.md
-summary: "拓扑保持的多用途管路中心线精修（arXiv:2610.19403）：在给定路由拓扑与粗布局后，用主干共享 / 分支汇合参数化、软几何代价与硬间隙验收精修永久占据管路的中心线；报告硬接受成功率、κr ≲ 1 与软目标约 95% 下降；论文未公布代码，文章所附仓库未核实关联。"
 ---
 
 # 拓扑保持的多用途管路中心线精修
 
 **拓扑保持的多用途管路中心线精修**（*Topology-Preserving Multi-Usage Pipe Centerline Refinement under Permanent Tubular Occupancy*，[arXiv:2610.19403](https://arxiv.org/abs/2610.19403)）针对已经给定路由拓扑与可行粗布局的分支管路，在永久管状占据的约束下，精修每根管的中心线，减少离散布线留下的直角转折。
+
+## 一句话定义
+
+**拓扑保持的多用途管路中心线精修**：拓扑保持的多用途管路中心线精修（arXiv:2610.19403）：在给定路由拓扑与粗布局后，用主干共享 / 分支汇合参数化、软几何代价与硬间隙验收精修永久占据管路的中心线；报告硬接受成功率、κr ≲ 1 与软目标约 95% 下降；论文未公布代码，文章所附仓库未核实关联。
 
 ## 英文缩写速查
 
@@ -29,16 +34,6 @@ summary: "拓扑保持的多用途管路中心线精修（arXiv:2610.19403）：
 ## 为什么重要
 
 离散的多组管路布线（网格或粗图上）能得到可行路径，但路径常含大量轴向直角转折，对永久占据的流体管路，会损害几何公平性与流动质量。经典机器人路径平滑处理的是单条临时开放轨迹，与"带终端用途、跨组静态占据的分支管网"不是同一问题。本文把这一下游精修阶段形式化，对管路设计与布线自动化有参考价值。
-
-## 核心信息
-
-| 项目 | 内容 |
-|------|------|
-| 论文 | Topology-Preserving Multi-Usage Pipe Centerline Refinement under Permanent Tubular Occupancy，arXiv:2610.19403（2026-10-14 提交，cs.RO） |
-| 作者 | Deng Quan（提交记录中署名 Quan Deng），单人署名 |
-| 机构 | 论文页未列出（未核实） |
-| 数据/平台 | 多组套件（8 组 × 8 终端，管半径 r = 2，胶囊体净空）；未命名公开数据集 |
-| 开源状态 | **未开源**：论文页只列 PDF、TeX 源码与 DOI，未声明代码；文章所附 `bladesaber/MAPF_Pipeline` 与本文的对应关系未核实（2026-10-15 核查） |
 
 ## 核心原理
 
@@ -70,6 +65,20 @@ flowchart TD
 | 指标 | 完全硬接受成功率；软目标相对下降（论文报告约 95%） |
 | 代码 | 论文未公布代码；文章所附仓库无描述、无许可证可见，且与论文关联未核实，不可直接复现 |
 | 源码运行时序图 | **不适用**（论文未声明官方代码，所附仓库未能确认对应本文） |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 项目 | 内容 |
+|------|------|
+| 论文 | Topology-Preserving Multi-Usage Pipe Centerline Refinement under Permanent Tubular Occupancy，arXiv:2610.19403（2026-10-14 提交，cs.RO） |
+| 作者 | Deng Quan（提交记录中署名 Quan Deng），单人署名 |
+| 机构 | 论文页未列出（未核实） |
+| 数据/平台 | 多组套件（8 组 × 8 终端，管半径 r = 2，胶囊体净空）；未命名公开数据集 |
+| 开源状态 | **未开源**：论文页只列 PDF、TeX 源码与 DOI，未声明代码；文章所附 `bladesaber/MAPF_Pipeline` 与本文的对应关系未核实（2026-10-15 核查） |
 
 ## 实验与评测
 

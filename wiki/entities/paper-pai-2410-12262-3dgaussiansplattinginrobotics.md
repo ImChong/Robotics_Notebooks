@@ -2,19 +2,20 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, paper, paper]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-10
 arxiv: "2410.12262"
 summary: "Survey on gaussian splatting applications in robotics."
-related:
-  - ../entities/awesome-physical-ai-natnew.md
-  - ../overview/awesome-physical-ai-technology-map.md
-  - ../methods/vla.md
-  - ../concepts/sim2real.md
+original: ../../sources/papers/pai_awesome_2410_12262_3d-gaussian-splatting-in-robotics.md
 sources:
   - ../../sources/papers/pai_awesome_2410_12262_3d-gaussian-splatting-in-robotics.md
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+related:
+  - ../entities/awesome-physical-ai-natnew.md
+  - ../overview/awesome-physical-ai-technology-map.md
+  - ../methods/vla.md
+  - ../concepts/sim2real.md
 ---
 
 # 3D Gaussian Splatting in Robotics
@@ -63,6 +64,18 @@ flowchart TD
 
 图依据：综述分类体系图，依据论文 Fig. 1（A taxonomy of 3DGS in Robotics）与 §1 末段对 §2-§7 的章节说明；节点名取自图中原文。
 
+## 核心机制（归纳）
+
+### 策展导读要点
+
+Survey on gaussian splatting applications in robotics.
+
+本页不复述论文公式与完整实验表；工程落地请回到原文 / 项目页，并对照站内 VLA、Sim2Real 或任务页。
+
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -72,14 +85,6 @@ flowchart TD
 | 来源清单 | natnew |
 | 主链接 | <https://arxiv.org/abs/2410.12262> |
 | arXiv | 2410.12262 |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-Survey on gaussian splatting applications in robotics.
-
-本页不复述论文公式与完整实验表；工程落地请回到原文 / 项目页，并对照站内 VLA、Sim2Real 或任务页。
 
 ## 评测与指标
 
@@ -101,10 +106,6 @@ Survey on gaussian splatting applications in robotics.
 2. **适用边界** — 本页不能替代原文 PDF / 官方文档；开源状态以项目页实际链接为准。
 3. **以深读页为准** — 若站内已有这篇的深读页，以那一页为准；本页只是清单入口。
 4. **怎么深读** — 要深读这篇，建议直接从原文入手。
-
-## 源码运行时序图
-
-**不适用**（本页未逐仓核对 README 里的训练 / 推理入口；清单标注的仓库链接可能滞后，复现前请先打开项目页核对）。
 
 ## 局限与风险
 

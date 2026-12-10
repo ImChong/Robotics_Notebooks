@@ -15,8 +15,13 @@ tags:
   - sony
   - nus
 status: complete
-updated: 2026-11-07
+updated: 2026-12-10
 arxiv: "2502.10983"
+summary: "Learning Quiet Walking（arXiv:2502.10983，ETH·Sony·NUS，ICRA 2025）：在 Sony aibo 上用 sim-to-real RL 惩罚足端接触速度，配合可变 PD gain、足底开关接触与 noisy→quiet 课程；真机比 RL 基线与索尼商用控制器更安静，并揭示安静度–鲁棒性权衡。训练代码未开源。"
+original: ../../sources/papers/learning_quiet_walking_aibo_arxiv_2502_10983.md
+sources:
+  - ../../sources/papers/learning_quiet_walking_aibo_arxiv_2502_10983.md
+  - ../../sources/sites/sony-quietwalk-github-io.md
 related:
   - ../tasks/locomotion.md
   - ./quadruped-robot.md
@@ -30,10 +35,6 @@ related:
   - ./isaac-gym-isaac-lab.md
   - ../concepts/contact-dynamics.md
   - ../concepts/humanoid-policy-reward-functions.md
-sources:
-  - ../../sources/papers/learning_quiet_walking_aibo_arxiv_2502_10983.md
-  - ../../sources/sites/sony-quietwalk-github-io.md
-summary: "Learning Quiet Walking（arXiv:2502.10983，ETH·Sony·NUS，ICRA 2025）：在 Sony aibo 上用 sim-to-real RL 惩罚足端接触速度，配合可变 PD gain、足底开关接触与 noisy→quiet 课程；真机比 RL 基线与索尼商用控制器更安静，并揭示安静度–鲁棒性权衡。训练代码未开源。"
 ---
 
 # Learning Quiet Walking：Sony aibo 家庭四足低噪行走
@@ -64,19 +65,6 @@ summary: "Learning Quiet Walking（arXiv:2502.10983，ETH·Sony·NUS，ICRA 2025
 - **可仿真的声学代理：** 不在 Isaac Gym 里建声场，而用生物力学相关的 $\|\sim\mathbf{v}_{f}\|^2$ 等可观测量，并在真机上验证代理与听感一致——可迁移到「仿真难直接建模、但有相关物理量」的其他目标（文中举例能耗↔力矩）。
 - **消费级传感现实：** 无力/力矩传感时，用 **廉价开关接触** + **可变阻抗式 PD** 完成敏感触地任务，对量产小机器人有工程参考。
 - **显式安静–鲁棒权衡：** 最安静策略坡度能力最弱；**调 DR（摩擦/地形高度）** 可在 Pareto 前沿上取点——比只报降噪百分比更贴近部署选型。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 机构 | 苏黎世联邦理工（ETH Zürich）、索尼（Sony）、新加坡国立大学（NUS）等 |
-| 会议 | ICRA 2025 |
-| 平台 | Sony aibo；12 腿关节；足底开关接触；无力传感 |
-| 仿真 / 频率 | Isaac Gym；物理 400 Hz / 策略 100 Hz |
-| 策略 | PPO；actor–critic MLP 3×128 + ELU |
-| 动作 | 每关节目标位置 + PD gain scale（单标量同时调 $P,D$） |
-| 部署传感 | IMU / 关节编码器 / **二进制足底接触** |
-| 开源 | **确认未开源可运行训练/部署代码**（截至 2026-08-02；仅有项目页） |
 
 ## 核心原理（方法）
 
@@ -138,6 +126,19 @@ flowchart TB
 | 声学评测 | 机载麦 48 kHz、听阈 20 Hz–20 kHz、Welch；注意麦距足约 10 cm，**相对比较**为主 |
 | 复现边界 | 无公开代码/权重；需自备 aibo 开发栈与 Isaac Gym aibo 模型 |
 
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 机构 | 苏黎世联邦理工（ETH Zürich）、索尼（Sony）、新加坡国立大学（NUS）等 |
+| 会议 | ICRA 2025 |
+| 平台 | Sony aibo；12 腿关节；足底开关接触；无力传感 |
+| 仿真 / 频率 | Isaac Gym；物理 400 Hz / 策略 100 Hz |
+| 策略 | PPO；actor–critic MLP 3×128 + ELU |
+| 动作 | 每关节目标位置 + PD gain scale（单标量同时调 $P,D$） |
+| 部署传感 | IMU / 关节编码器 / **二进制足底接触** |
+| 开源 | **确认未开源可运行训练/部署代码**（截至 2026-08-02；仅有项目页） |
+
 ## 实验与评测
 
 | 对比项 | 结果要点 |
@@ -158,14 +159,6 @@ flowchart TB
 5. **部署要谈权衡** — 报告「比商用 quiet 更安静」时，应同时看坡度/扰动能力与 DR 设定。
 6. **与人形 QuietWalk 分工** — 需要力物理一致冲击塑形且无力传感部署时看 [PINN-GRF QuietWalk](./paper-quietwalk-humanoid-locomotion.md)；消费四足/运动学代理路线看本文。
 
-## 局限与风险
-
-- **训练代码未开源**，工程复现依赖自建仿真与 aibo 软件集成。
-- **代理非声学本身**：执行器啸叫、机械摩擦等非脚步源未系统处理。
-- **鲁棒性代价**：室内平地安静策略可能在更大坡度/未知地面上失效；勿默认「越安静越好」。
-- **评测距离**：机载麦近场结果，不宜直接当成人耳远处绝对 dB。
-- **命名冲突风险**：检索「QuietWalk」时需用 arXiv 号或平台（aibo vs G1）消歧。
-
 ## 与其他工作对比
 
 | 维度 | 本文（aibo QuietWalk） | [人形 QuietWalk](./paper-quietwalk-humanoid-locomotion.md) | [Disney Olaf](../methods/disney-olaf-character-robot.md) | 标准 legged RL |
@@ -175,6 +168,14 @@ flowchart TB
 | PD | **策略调制 gain** | 固定 PD + 位置增量 | 分层 + 约束项 | 多为固定 PD |
 | 部署力传感 | 开关接触 | **无需**力传感 | 平台相关 | 常特权接触力仅训练 |
 | 开源 | 仅项目页 | 暂无代码 | 见对应页 | 视项目而定 |
+
+## 局限与风险
+
+- **训练代码未开源**，工程复现依赖自建仿真与 aibo 软件集成。
+- **代理非声学本身**：执行器啸叫、机械摩擦等非脚步源未系统处理。
+- **鲁棒性代价**：室内平地安静策略可能在更大坡度/未知地面上失效；勿默认「越安静越好」。
+- **评测距离**：机载麦近场结果，不宜直接当成人耳远处绝对 dB。
+- **命名冲突风险**：检索「QuietWalk」时需用 arXiv 号或平台（aibo vs G1）消歧。
 
 ## 关联页面
 

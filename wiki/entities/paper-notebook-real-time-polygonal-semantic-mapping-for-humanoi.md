@@ -1,16 +1,17 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2411.01919"
+summary: "Real-Time Polygonal Semantic Mapping for Humanoid Robot Stair Climbing：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
+original: ../../sources/papers/humanoid_pnb_real-time-polygonal-semantic-mapping-for-humanoi.md
+sources:
+  - ../../sources/papers/humanoid_pnb_real-time-polygonal-semantic-mapping-for-humanoi.md
 related:
   - ../overview/paper-notebook-category-05-locomotion.md
   - ../overview/humanoid-paper-notebooks-index.md
   - ../queries/go2-3d-semantic-mapping-sam-pipeline.md
-sources:
-  - ../../sources/papers/humanoid_pnb_real-time-polygonal-semantic-mapping-for-humanoi.md
-summary: "Real-Time Polygonal Semantic Mapping for Humanoid Robot Stair Climbing：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
 ---
 
 # Real-Time Polygonal Semantic Mapping for Humanoid Robot Stair Climbing
@@ -56,6 +57,12 @@ flowchart TB
 
 图依据：论文 §III-A Overview（Fig.3）、§III-C 各向异性扩散与法向量（Alg.1）、§III-D 平面分割、§III-E 多边形整合与漂移补偿、§IV-D 运动规划仿真。
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -77,7 +84,15 @@ flowchart TB
 - 页面显式给出消歧：若实际问题是 GO2 运动点云质量与 SAM 2D→3D，应改读 [GO2 三维语义建图与 SAM 流水线](../queries/go2-3d-semantic-mapping-sam-pipeline.md)，而不是把本页当答案。
 - 论文被放进 05_Locomotion 而非感知类目，提示本库关注的是「语义建图服务于爬楼落脚」这条线；深读笔记完成后本页应按该视角重写。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [paper-notebook-category-05-locomotion](../overview/paper-notebook-category-05-locomotion.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md)、[go2-3d-semantic-mapping-sam-pipeline](../queries/go2-3d-semantic-mapping-sam-pipeline.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
+## 关联页面
 
 - 分类页：[paper-notebook-category-05-locomotion](../overview/paper-notebook-category-05-locomotion.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

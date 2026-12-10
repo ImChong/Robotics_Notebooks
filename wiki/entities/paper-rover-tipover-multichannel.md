@@ -3,10 +3,10 @@ type: entity
 project_id: rover-tipover-multichannel
 tags: [paper, safety, rover, planetary, imu, anomaly-detection, dfki]
 status: complete
-updated: 2026-11-11
+updated: 2026-12-10
 arxiv: "2611.12261"
-original:
-  - ../../sources/papers/rover-tipover-multichannel_arxiv_2611_12261.md
+summary: "DFKI 的行星车倾覆预警：TCN 预测倾覆概率、GRU 预测正常动力学并以残差报异常，两路隔离训练、只在决策层加权融合并按优先级仲裁；在 Asguardv4 的 IMU 记录上 124 个事件覆盖 121 个、中位提前量 1.82 s。"
+original: ../../sources/papers/rover-tipover-multichannel_arxiv_2611_12261.md
 sources:
   - ../../sources/papers/rover-tipover-multichannel_arxiv_2611_12261.md
 related:
@@ -19,7 +19,6 @@ related:
   - ./paper-terrain-aware-autonomous-planetary-exploration.md
   - ./paper-runtime-safety-check-robot-loops.md
   - ./paper-foresight-action-conditioned-failure-monitoring.md
-summary: "DFKI 的行星车倾覆预警：TCN 预测倾覆概率、GRU 预测正常动力学并以残差报异常，两路隔离训练、只在决策层加权融合并按优先级仲裁；在 Asguardv4 的 IMU 记录上 124 个事件覆盖 121 个、中位提前量 1.82 s。"
 ---
 
 # 分层多通道倾覆预测（arXiv:2611.12261）
@@ -84,6 +83,10 @@ flowchart LR
 - **划分：** 按时间顺序切 训练 / 验证 / 测试 / 训练 四块，窗口分区内生成，跨界窗口丢弃；论文明说这不是按 session 或地形划分（III）。复现或迁移时要意识到相邻时间块可能来自同一次行驶。
 - **阈值与 α：** α 由验证集确定；GRU 的触发阈值来自正常残差统计；多种运行配置（保守、早预警、高召回、敏感融合）在 F1 与提前量间权衡（V-C，图 6）。
 - **没有代码：** 论文与 Zenodo 都没给实现，要复现只能按 IV 节自己写；超参（卷积层数、隐藏维度、阈值数值、持续性窗口长度）论文正文未给出，因此未核实。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 结果摘要（Table I，共 124 个倾覆事件）
 

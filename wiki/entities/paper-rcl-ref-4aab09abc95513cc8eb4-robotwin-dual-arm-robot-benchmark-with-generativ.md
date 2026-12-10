@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 venue: "CVPR 2025"
 summary: "RCL Awesome WAM 清单收录（Benchmarks & simulators）；细节以原文 PDF / 项目页为准。"
+original: ../../sources/papers/rcl_awesome_wam_ref_4aab09abc95513cc8eb4_robotwin-dual-arm-robot-benchmark-with-g.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_4aab09abc95513cc8eb4_robotwin-dual-arm-robot-benchmark-with-g.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_4aab09abc95513cc8eb4_robotwin-dual-arm-robot-benchmark-with-g.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # RoboTwin
@@ -40,17 +41,6 @@ RCL Awesome WAM 清单收录（Benchmarks & simulators）；细节以原文 PDF 
 - RCL Awesome WAM 清单收录（Benchmarks & simulators）；细节以原文 PDF / 项目页为准。
 - 想横向对照同一分组的其他工作，可以从 [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 逐条展开。
 - 顺着列表实体 [Awesome World-Action Models](paper-rcl-wam-robot-learning-control-survey.md) 与站内 WAM / VLA 方法页，可以接回对应的学习主线。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 051/564 |
-| 分组 | Benchmarks & simulators |
-| 出处 | CVPR 2025 |
-| 论文 | <https://openaccess.thecvf.com/content/CVPR2025/papers/Mu_RoboTwin_Dual-Arm_Robot_Benchmark_with_Generative_Digital_Twins_CVPR_2025_paper.pdf> |
-| 项目页 | <https://robotwin-benchmark.github.io> |
-| 子类 / 象限 | 机器人操作基准 · 物理仿真 · 合成数据与数据生成 · 不适用 |
 
 ## 核心机制（归纳）
 
@@ -85,6 +75,23 @@ flowchart LR
   SimData -->|"Pretrain 300 Sim + Finetune 20 Real"| Policy["IL Policy Deployment (COBOT Magic Dual-Arm)"]
 ```
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 051/564 |
+| 分组 | Benchmarks & simulators |
+| 出处 | CVPR 2025 |
+| 论文 | <https://openaccess.thecvf.com/content/CVPR2025/papers/Mu_RoboTwin_Dual-Arm_Robot_Benchmark_with_Generative_Digital_Twins_CVPR_2025_paper.pdf> |
+| 项目页 | <https://robotwin-benchmark.github.io> |
+| 子类 / 象限 | 机器人操作基准 · 物理仿真 · 合成数据与数据生成 · 不适用 |
+
 ## 评测与指标
 
 - **仿真模仿学习基准评测（14 项任务，D435 相机设定，分别使用 20 / 50 / 100 条专家示范、3 随机种子，Table 1）**：
@@ -115,7 +122,7 @@ flowchart LR
 - **双臂强协同仍存显著短板**：两臂动作空间可解耦且按距离分区完成的任务成功率较高，但像 `Dual Shoes Place` 这类需强时空耦合/闭链协同的任务，现有模仿学习算法成功率仍低于 15%；倒卧瓶子等复杂初始姿态泛化也仍有明显提升空间。
 - 项目主页见 <https://robotwin-benchmark.github.io>，对应代码、仿真器与数据集入口以项目页发布为准。
 
-## 常见误区
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

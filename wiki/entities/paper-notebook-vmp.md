@@ -4,6 +4,10 @@ tags: [paper, humanoid-paper-notebooks, motion-tracking, motion-prior, physics-b
 status: complete
 updated: 2026-12-10
 venue: "SCA 2024"
+summary: "VMP（SCA 2024）：β-VAE 从未过滤动捕学 versatile motion prior，再条件 PPO 跟踪全身运动学参考；单一策略覆盖 11 h 多样技能，LIME 双足真机验证动态跟踪与艺术家导向接口。"
+original: ../../sources/papers/humanoid_pnb_vmp.md
+sources:
+  - ../../sources/papers/humanoid_pnb_vmp.md
 related:
   - ../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md
   - ../overview/humanoid-paper-notebooks-index.md
@@ -13,10 +17,6 @@ related:
   - ../methods/ase.md
   - ../queries/humanoid-motion-tracking-method-selection.md
   - ../entities/paper-loco-manip-161-102-robot-motion-diffusion-model.md
-sources:
-  - ../../sources/papers/humanoid_pnb_vmp.md
-summary: "VMP（SCA 2024）：β-VAE 从未过滤动捕学 versatile motion prior，再条件 PPO 跟踪全身运动学参考；单一策略覆盖 11 h 多样技能，LIME 双足真机验证动态跟踪与艺术家导向接口。"
-original: ../../sources/papers/humanoid_pnb_vmp.md
 ---
 
 # VMP（Versatile Motion Priors）
@@ -107,6 +107,15 @@ flowchart TB
 - 硬件缺踝 roll 时，策略用 **脚尖触地** 等自适应姿态逼近参考并保持平衡。
 - 动态踢腿、舞蹈类动作在物理力矩极限内仍保持风格跟踪。
 
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验与评测
 
 | 设置 | 要点 |
@@ -131,10 +140,9 @@ flowchart TB
 - 真机侧 LIME（20-DoF、0.84 m、16.2 kg）证明这条路径能落地物理双足，但硬件缺踝 roll 时靠脚尖触地等自适应姿态逼近参考——是风格与平衡的折中，不是精确复现。
 - 对照定位：与 [ASE](../methods/ase.md)/[AMP](../methods/amp-reward.md) 的判别器路线目标不同（参考贴合 vs 风格分布）；相对 [SONIC](./nvidia-sonic.md) 等人形 scaling 线，VMP 强在动画接口与角色真机而非 AMASS 级工程栈。
 
-## 工程实践
+## 与其他工作对比
 
-- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
-- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+- 与 [paper-notebook-category-04-loco-manipulation-and-wbc](../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md)、[whole-body-tracking-pipeline](../concepts/whole-body-tracking-pipeline.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
 
 ## 常见误区或局限
 

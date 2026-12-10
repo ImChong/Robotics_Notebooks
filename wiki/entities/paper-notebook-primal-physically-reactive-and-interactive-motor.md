@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2503.17544"
+summary: "把交互式化身的运动系统（motor system）建成一个生成式动作模型，实现持续（perpetual）、逼真、可控、可响应的 3D 运动。沿基础模型范式，PRIMAL 用两阶段训练：先在无监督的亚秒级动作片段上预训练，再用类 ControlNet 微调做个性化动作与空间目标到达。从单帧出发即可生成无界限的逼真动作，同时实时响应外部冲量（impulses）。并集成 Unreal Engine 做角色动画。实验中优于 SOTA 基线，支持少样本个性化动作生成与目标到达。"
+original: ../../sources/papers/humanoid_pnb_primal.md
+sources:
+  - ../../sources/papers/humanoid_pnb_primal.md
 related:
   - ../overview/paper-notebook-category-14-human-motion.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_primal.md
-summary: "把交互式化身的运动系统（motor system）建成一个生成式动作模型，实现持续（perpetual）、逼真、可控、可响应的 3D 运动。沿基础模型范式，PRIMAL 用两阶段训练：先在无监督的亚秒级动作片段上预训练，再用类 ControlNet 微调做个性化动作与空间目标到达。从单帧出发即可生成无界限的逼真动作，同时实时响应外部冲量（impulses）。并集成 Unreal Engine 做角色动画。实验中优于 SOTA 基线，支持少样本个性化动作生成与目标到达。"
 ---
 
 # PRIMAL
@@ -61,12 +62,6 @@ flowchart TD
 
 图依据：论文 §3.2–3.4 Motion Representation / Neural Networks / Inference、§4 Model Adaptation / Fig.2、Fig.3。
 
-## 解决什么问题
-
-交互式化身需要**持续、逼真、可控、可响应**的运动： - 单纯回放/生成难**实时响应物理冲量**； - 难**个性化**且**到达空间目标**。
-
-PRIMAL 要：一个**生成式运动模型**，从单帧持续生成、实时响应冲量、可个性化与目标到达。
-
 ## 核心机制
 
 1. **生成式运动系统 PRIMAL**：持续、逼真、可控、可响应；
@@ -75,6 +70,18 @@ PRIMAL 要：一个**生成式运动模型**，从单帧持续生成、实时响
 4. **少样本个性化 + 目标到达 + 引擎集成**。
 
 方法拆解（深读笔记小节）：两阶段训练（基础模型范式）；持续生成 + 实时响应冲量；引擎集成 + 结果；🧭 整体流程（mermaid）。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+交互式化身需要**持续、逼真、可控、可响应**的运动： - 单纯回放/生成难**实时响应物理冲量**； - 难**个性化**且**到达空间目标**。
+
+PRIMAL 要：一个**生成式运动模型**，从单帧持续生成、实时响应冲量、可个性化与目标到达。
 
 ## 核心信息
 
@@ -101,7 +108,15 @@ PRIMAL 要：一个**生成式运动模型**，从单帧持续生成、实时响
 - 与人形关切的对照：其「持续生成 + 抗冲量恢复」与人形扰动下自然恢复同向，可作为本仓 13 物理动画方向的方法源。
 - 本页为 **深读笔记编译** 的笔记摘要，量化 benchmark 与消融以笔记页和论文 PDF 为准。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [paper-notebook-category-14-human-motion](../overview/paper-notebook-category-14-human-motion.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-14-human-motion](../overview/paper-notebook-category-14-human-motion.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

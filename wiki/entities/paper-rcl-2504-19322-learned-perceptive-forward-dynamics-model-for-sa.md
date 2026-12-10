@@ -2,11 +2,16 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2504.19322"
 venue: "Robotics: Science and Systems (RSS) 2025"
-code: https://github.com/leggedrobotics/fdm
+code: "https://github.com/leggedrobotics/fdm"
 summary: "RCL Awesome WAM 清单收录（WAMs）；细节以原文 PDF / 项目页为准。"
+original: ../../sources/papers/rcl_awesome_wam_2504_19322_learned-perceptive-forward-dynamics-mode.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_2504_19322_learned-perceptive-forward-dynamics-mode.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -14,10 +19,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_2504_19322_learned-perceptive-forward-dynamics-mode.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # Learned Perceptive Forward Dynamics Model for Safe and Platform-aware Robotic...
@@ -65,6 +66,33 @@ flowchart TD
 
 图依据：论文 §V-A 数据采集、§V-B 模型结构、§V-C 损失、§V-D 路径规划 / Fig. 2、Fig. 3。
 
+## 核心机制（归纳）
+
+### 策展导读要点
+
+RCL Awesome WAM 清单收录（WAMs）；细节以原文 PDF / 项目页为准。
+
+本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
+
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `leggedrobotics/fdm` 提供仿真训练与策略运行入口 `exts/fdm/fdm/runner/trainer/utils.py`、`exts/fdm/fdm/runner/trainer/trainer.py` 与模块 `exts/fdm/fdm/runner/trainer/trainer_cfg.py`（检出类/函数 `Trainer, TrainerBaseCfg, EarlyStopping`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as exts/fdm/fdm/runner/trainer/utils.py
+    participant ENV as exts/fdm/fdm/runner/trainer/trainer.py
+    participant POL as exts/fdm/fdm/runner/trainer/trainer_cfg.py
+    participant SIM as torch
+    CLI->>ENV: Parse args & initialize environment via combined_dataloader
+    ENV->>SIM: Step physics & sample observations/rewards
+    SIM-->>POL: Feed proprioception / visual observation tensor
+    POL->>ENV: Compute action via Trainer and log rollout/checkpoint
+```
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -75,14 +103,6 @@ flowchart TD
 | 论文 | <https://www.roboticsproceedings.org/rss21/p001.html> |
 | 代码/项目 | <https://github.com/leggedrobotics/fdm> |
 | 子类 / 象限 | 导航 · 三维多视角建模 · 四象限外 |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-RCL Awesome WAM 清单收录（WAMs）；细节以原文 PDF / 项目页为准。
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
 
 ## 评测与指标
 
@@ -104,7 +124,7 @@ RCL Awesome WAM 清单收录（WAMs）；细节以原文 PDF / 项目页为准�
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

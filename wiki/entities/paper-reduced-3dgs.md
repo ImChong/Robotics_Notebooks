@@ -3,19 +3,20 @@ type: entity
 project_id: reduced-3dgs
 tags: [paper, 3dgs, gaussian-splatting, compression]
 status: complete
-updated: 2026-10-27
-project: https://repo-sam.inria.fr/fungraph/reduced_3dgs/
-code: https://github.com/graphdeco-inria/reduced-3dgs
+updated: 2026-12-10
 venue: "I3D 2024"
-related:
-  - ./paper-rcl-2308-04079-3d-gaussian-splatting-for-real-time-radiance-fie.md
-  - ./paper-compactsplat.md
-  - ../concepts/embodied-perception-six-spatial-representations.md
+project: "https://repo-sam.inria.fr/fungraph/reduced_3dgs/"
+code: "https://github.com/graphdeco-inria/reduced-3dgs"
+summary: "Reduced 3DGS 通过高斯剪枝、球谐系数自适应和量化压缩场景表示，降低存储与传输成本。"
+original: ../../sources/papers/reduced_3dgs.md
 sources:
   - ../../sources/papers/reduced_3dgs.md
   - ../../sources/sites/reduced-3dgs.md
   - ../../sources/repos/reduced-3dgs.md
-summary: "Reduced 3DGS 通过高斯剪枝、球谐系数自适应和量化压缩场景表示，降低存储与传输成本。"
+related:
+  - ./paper-rcl-2308-04079-3d-gaussian-splatting-for-real-time-radiance-fie.md
+  - ./paper-compactsplat.md
+  - ../concepts/embodied-perception-six-spatial-representations.md
 ---
 
 # Reducing the Memory Footprint of 3D Gaussian Splatting
@@ -33,6 +34,24 @@ summary: "Reduced 3DGS 通过高斯剪枝、球谐系数自适应和量化压缩
 | NVS | Novel View Synthesis | 合成未见视角的图像 |
 | PLY | Polygon File Format | 仓库保存点云和高斯属性的文件格式 |
 
+## 为什么重要
+
+- **研究与工程定位：** Reduced 3DGS 通过高斯剪枝、球谐系数自适应和量化压缩场景表示，降低存储与传输成本。
+- **知识网络作用：** 补充同类方法、系统边界与选型证据，支撑下游控制器或系统集成设计。
+
+## 核心原理
+
+1. **原语剪枝：** 训练期间结合分辨率移除贡献较小的高斯，降低数量。
+2. **球谐系数分配：** 每个高斯按需选择方向外观的球谐阶数，减少不必要的系数。
+3. **量化：** 优化后用码本量化和半精度表示进一步压缩属性。
+
+## 工程实践
+
+- 递归克隆仓库及子模块，按 README 配置环境并准备场景数据。
+- 改版 PLY 与原始 3DGS 格式不兼容；旧文件需用仓库提供的转换脚本处理。
+- 许可与数据使用条件应分别查看官方代码及数据集说明。
+- 视觉质量和文件大小不能证明生成的场景可用于碰撞检查或导航；机器人使用需另行验证几何、尺度与动态更新。
+
 ## 核心信息
 
 | 项 | 内容 |
@@ -42,39 +61,6 @@ summary: "Reduced 3DGS 通过高斯剪枝、球谐系数自适应和量化压缩
 | 发表 | I3D 2024 |
 | 输入与输出 | 已标定多视图场景 → 优化、压缩后的高斯表示 |
 | 代码与数据 | [官方代码](https://github.com/graphdeco-inria/reduced-3dgs)公开；仓库数据集链接标记 TODO，数据需另行准备 |
-
-## 核心原理
-
-1. **原语剪枝：** 训练期间结合分辨率移除贡献较小的高斯，降低数量。
-2. **球谐系数分配：** 每个高斯按需选择方向外观的球谐阶数，减少不必要的系数。
-3. **量化：** 优化后用码本量化和半精度表示进一步压缩属性。
-
-## 源码运行时序图
-
-```mermaid
-sequenceDiagram
-  participant U as 用户
-  participant T as train.py
-  participant S as scene
-  participant C as compress.py
-  participant R as render.py
-  participant M as metrics.py
-  U->>T: 指定已准备的场景数据
-  T->>S: 加载图像与相机并优化高斯
-  T-->>U: 保存训练结果
-  U->>C: 压缩训练结果
-  U->>R: 渲染目标视角
-  U->>M: 评估渲染结果
-```
-
-具体命令、依赖与数据路径以官方 README 为准。
-
-## 工程实践
-
-- 递归克隆仓库及子模块，按 README 配置环境并准备场景数据。
-- 改版 PLY 与原始 3DGS 格式不兼容；旧文件需用仓库提供的转换脚本处理。
-- 许可与数据使用条件应分别查看官方代码及数据集说明。
-- 视觉质量和文件大小不能证明生成的场景可用于碰撞检查或导航；机器人使用需另行验证几何、尺度与动态更新。
 
 ## 实验与评测
 
@@ -96,6 +82,10 @@ sequenceDiagram
 1. 同时比较文件大小、画质与渲染速度，避免只看压缩倍数。
 2. 确认 PLY 格式、查看器和压缩模型之间的兼容性。
 3. 部署前在目标数据和硬件上实测，机器人规划仍需独立验证几何。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 

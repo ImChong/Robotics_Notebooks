@@ -2,19 +2,20 @@
 type: entity
 tags: [paper, loco-manipulation, loco-manip-161-survey, loco-manip-contact-survey, contact-representation, root-trajectory, digital-twin, recovery, reinforcement-learning, unitree-g1, humanoid]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2603.01126"
 venue: "arXiv 2026"
+summary: "Pro-HOI（arXiv:2603.01126）以 root trajectory + contact state 作为高层接口，用参考全身运动只做奖励而非观测，并结合 FoundationPose、FAST-LIO2 与 MuJoCo digital twin 实现箱子搬运、避障和掉落后 re-grasp；OOD MuJoCo 任务 Ours w/ FR. 99.93% grasp success、88.38% task success。"
+original: ../../sources/papers/loco_manip_161_survey_074_pro-hoi.md
+sources:
+  - ../../sources/papers/loco_manip_161_survey_074_pro-hoi.md
+  - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_loco_manip_161_survey.md
+  - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
 related:
   - ../overview/humanoid-loco-manip-161-papers-technology-map.md
   - ../overview/loco-manip-161-category-03-visuomotor.md
   - ../overview/loco-manip-contact-category-02-contact-representation.md
   - ../tasks/loco-manipulation.md
-sources:
-  - ../../sources/papers/loco_manip_161_survey_074_pro-hoi.md
-  - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_loco_manip_161_survey.md
-  - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
-summary: "Pro-HOI（arXiv:2603.01126）以 root trajectory + contact state 作为高层接口，用参考全身运动只做奖励而非观测，并结合 FoundationPose、FAST-LIO2 与 MuJoCo digital twin 实现箱子搬运、避障和掉落后 re-grasp；OOD MuJoCo 任务 Ours w/ FR. 99.93% grasp success、88.38% task success。"
 ---
 
 # Pro-HOI
@@ -77,6 +78,16 @@ critic 可访问 privileged 信息，actor 只用真机可得观测；训练时�
 
 掉落检测逻辑：当期望接触 `c_t=1` 但相对物体位置偏差在窗口 `N=10` 内超过安全区域（约 **0.4 × 0.2 × 0.4 m**）时触发。Digital Twin 用最近物体状态和速度在 MuJoCo 中模拟落体/碰撞，预测最终落点后让机器人转头重新检测并 re-grasp。
 
+## 工程实践（含开源状态）
+
+| 项 | 结论 |
+|----|------|
+| 项目页 | <https://pro-hoi.github.io/> |
+| 代码 | 截至 2026-07-22 未确认官方可运行仓库 |
+| 硬件 | Unitree G1，D435i，Mid-360 LiDAR，Jetson Orin/NX 级 onboard compute |
+| 软件模块 | FoundationPose、FAST-LIO2、MuJoCo digital twin、TEB local planner、LCM 通信 |
+| 训练 | Isaac Lab，高性能平台 8×RTX 3090；PPO Actor MLP `[512,256,128]` |
+
 ## 关键实验数字
 
 | 指标 | 结果 |
@@ -88,20 +99,6 @@ critic 可访问 privileged 信息，actor 只用真机可得观测；训练时�
 | 真机速度档 | Slow 0.2 m/s、Middle 0.4 m/s、Fast 0.6 m/s |
 | 真机中速长测 | **21/28** grasp success，placement precision **0.16 m** |
 | 连续搬运 | 论文/图示报告 **over 15 continuous carrying cycles** |
-
-## 源码运行时序图
-
-**不适用**：官方项目页 <https://pro-hoi.github.io/> 在本次核查中未确认可运行 GitHub 仓库；arXiv HTML 仅提供方法与项目页说明。若后续项目页补代码，应增加 `train/play/deploy` 运行图。
-
-## 工程实践（含开源状态）
-
-| 项 | 结论 |
-|----|------|
-| 项目页 | <https://pro-hoi.github.io/> |
-| 代码 | 截至 2026-07-22 未确认官方可运行仓库 |
-| 硬件 | Unitree G1，D435i，Mid-360 LiDAR，Jetson Orin/NX 级 onboard compute |
-| 软件模块 | FoundationPose、FAST-LIO2、MuJoCo digital twin、TEB local planner、LCM 通信 |
-| 训练 | Isaac Lab，高性能平台 8×RTX 3090；PPO Actor MLP `[512,256,128]` |
 
 ## 结论
 

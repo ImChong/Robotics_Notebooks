@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2608.06994"
 summary: "We propose PILOT (Physical Inference for Latent Optimized Trajectories), whose core Representational Deduction (RD) bridges this gap by integrating motion thought-of-chain (CoT) guidance as a native model capability."
+original: ../../sources/papers/rcl_awesome_wam_2608_06994_decoupling-intention-from-trajectory-a-r.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_2608_06994_decoupling-intention-from-trajectory-a-r.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_2608_06994_decoupling-intention-from-trajectory-a-r.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # Decoupling Intention from Trajectory
@@ -67,6 +68,20 @@ flowchart TD
 
 图依据：方法流程图，依据论文 §3 Method（§3.1 问题形式化、§3.3 Motion-CoT 与流匹配动作解码、§3.4 CDE 与 L_RD、§3.5 世界模型分支与总目标/推理）与 Fig. 3 的三分支描述。
 
+## 核心机制（归纳）
+
+### 策展导读要点
+
+We propose PILOT (Physical Inference for Latent Optimized Trajectories), whose core Representational Deduction (RD) bridges this gap by integrating motion thought-of-chain (CoT) guidance as a native model capability.
+
+本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：论文对应 arXiv 条目已撤稿（withdrawn），无公开 PDF 或官方可执行源码仓库。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -77,14 +92,6 @@ flowchart TD
 | 论文 | <https://arxiv.org/abs/2608.06994> |
 | 项目页 | <https://pilot-wam-2026.github.io/> |
 | 子类 / 象限 | 潜空间预测与JEPA · 高效推理与实时控制 · Q4 · Dual-system × IDM |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-We propose PILOT (Physical Inference for Latent Optimized Trajectories), whose core Representational Deduction (RD) bridges this gap by integrating motion thought-of-chain (CoT) guidance as a native model capability.
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
 
 ## 评测与指标
 
@@ -106,7 +113,7 @@ We propose PILOT (Physical Inference for Latent Optimized Trajectories), whose c
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

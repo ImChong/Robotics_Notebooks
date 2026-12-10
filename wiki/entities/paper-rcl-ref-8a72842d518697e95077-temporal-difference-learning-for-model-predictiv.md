@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 venue: "ICML 2022"
 summary: "RCL Awesome WAM 清单收录（Foundational work）；细节以原文 PDF / 项目页为准。"
+original: ../../sources/papers/rcl_awesome_wam_ref_8a72842d518697e95077_temporal-difference-learning-for-model-p.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_8a72842d518697e95077_temporal-difference-learning-for-model-p.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_8a72842d518697e95077_temporal-difference-learning-for-model-p.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # Temporal Difference Learning for Model Predictive Control
@@ -40,17 +41,6 @@ RCL Awesome WAM 清单收录（Foundational work）；细节以原文 PDF / 项�
 - RCL Awesome WAM 清单收录（Foundational work）；细节以原文 PDF / 项目页为准。
 - 想横向对照同一分组的其他工作，可以从 [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 逐条展开。
 - 顺着列表实体 [Awesome World-Action Models](paper-rcl-wam-robot-learning-control-survey.md) 与站内 WAM / VLA 方法页，可以接回对应的学习主线。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 184/564 |
-| 分组 | Foundational work |
-| 出处 | ICML 2022 |
-| 论文 | <https://proceedings.mlr.press/v162/hansen22a.html> |
-| 项目页 | <https://nicklashansen.github.io/td-mpc> |
-| 子类 / 象限 | 经典WM与模型式RL · 理论与规划 · 不适用 |
 
 ## 核心机制（归纳）
 
@@ -92,6 +82,23 @@ flowchart LR
     TRAIN -.->|"Update weights theta and EMA target theta-"| ENC
 ```
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 184/564 |
+| 分组 | Foundational work |
+| 出处 | ICML 2022 |
+| 论文 | <https://proceedings.mlr.press/v162/hansen22a.html> |
+| 项目页 | <https://nicklashansen.github.io/td-mpc> |
+| 子类 / 象限 | 经典WM与模型式RL · 理论与规划 · 不适用 |
+
 ## 评测与指标
 
 - **基准与任务规模（共 92 个连续控制任务）**：
@@ -121,7 +128,7 @@ flowchart LR
 - **推理预算可在线调节**：推理时可在不重训下缩放视野与迭代步数（20 ms/step 至 12 ms/step，或直接回退至 $\pi_\theta$ 提速近 6 倍）。
 - **局限与后续方向**：在强探索困难任务（如 `Finger Turn Hard`）上样本效率仍弱于 `SAC` 与 `LOOP`，说明单纯依靠高斯规划方差在稀疏探索场景下仍有提升空间。
 
-## 常见误区
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

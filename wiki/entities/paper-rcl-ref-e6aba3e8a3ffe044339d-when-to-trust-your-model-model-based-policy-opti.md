@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 venue: "NeurIPS 2019"
 summary: "RCL Awesome WAM 清单收录（Foundational work）；细节以原文 PDF / 项目页为准。"
+original: ../../sources/papers/rcl_awesome_wam_ref_e6aba3e8a3ffe044339d_when-to-trust-your-model-model-based-pol.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_e6aba3e8a3ffe044339d_when-to-trust-your-model-model-based-pol.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_e6aba3e8a3ffe044339d_when-to-trust-your-model-model-based-pol.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # When to Trust Your Model
@@ -40,16 +41,6 @@ RCL Awesome WAM 清单收录（Foundational work）；细节以原文 PDF / 项�
 - RCL Awesome WAM 清单收录（Foundational work）；细节以原文 PDF / 项目页为准。
 - 想横向对照同一分组的其他工作，可以从 [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 逐条展开。
 - 顺着列表实体 [Awesome World-Action Models](paper-rcl-wam-robot-learning-control-survey.md) 与站内 WAM / VLA 方法页，可以接回对应的学习主线。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 186/564 |
-| 分组 | Foundational work |
-| 出处 | NeurIPS 2019 |
-| 论文 | <https://proceedings.neurips.cc/paper_files/paper/2019/hash/5faf461eff3099671ad63c6f3f094f7f-Abstract.html> |
-| 子类 / 象限 | 经典WM与模型式RL · 训练优化与蒸馏 · 不适用 |
 
 ## 核心机制（归纳）
 
@@ -85,6 +76,22 @@ flowchart LR
     POL -->|"Collect new trajectories"| REAL
 ```
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 186/564 |
+| 分组 | Foundational work |
+| 出处 | NeurIPS 2019 |
+| 论文 | <https://proceedings.neurips.cc/paper_files/paper/2019/hash/5faf461eff3099671ad63c6f3f094f7f-Abstract.html> |
+| 子类 / 象限 | 经典WM与模型式RL · 训练优化与蒸馏 · 不适用 |
+
 ## 评测与指标
 
 - **评测基准与基线**：在 **6 个标准全长（1000 步）MuJoCo 连续控制任务**（不截断任务视野、不假设已知解析奖励或特权信息，5 次随机种子报告均值与标准差）上，对比无模型 SOTA（`SAC`、`PPO`）与基于模型方法（`PETS`、`STEVE`、`SLBO`）。
@@ -114,7 +121,7 @@ flowchart LR
 - **同时兼具效率与高维扩展性**：在 Hopper/Walker2d/Ant 等全长 MuJoCo 任务上超越 `PETS`、`STEVE`、`SLBO` 等早期模型方法并追平 `SAC` 的最终性能。
 - **适用边界**：论文假设低维连续状态空间，直接向高维像素观测扩展需要额外表征或潜空间机制；且最佳 rollout 长度调度（如 $1 \to 15$）随环境复杂程度而异。
 
-## 常见误区
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

@@ -2,16 +2,18 @@
 type: entity
 tags: [paper, humanoid, loco-manipulation, egocentric-video, interaction]
 status: complete
-updated: 2026-10-05
+updated: 2026-12-10
 venue: "Unverified (Day 4 article; project page shows a different title)"
+summary: "Day 4 文章所述 Praxis 从第一视角交互视频提炼操作先验；给出的项目链接当前标题不同，身份与结果待一手来源核实。"
+original: ../../sources/papers/praxis_day4_project_title_mismatch_2026_10_05.md
+sources:
+  - ../../sources/papers/praxis_day4_project_title_mismatch_2026_10_05.md
 related:
   - ../tasks/loco-manipulation.md
   - ../overview/humanoid-motion-intelligence-day4-loco-manipulation.md
   - ./paper-dexroam-mobile-bimanual-manipulation.md
-sources:
-  - ../../sources/papers/praxis_day4_project_title_mismatch_2026_10_05.md
-summary: "Day 4 文章所述 Praxis 从第一视角交互视频提炼操作先验；给出的项目链接当前标题不同，身份与结果待一手来源核实。"
 ---
+
 # Praxis：第一视角交互先验与全身操作（待核）
 
 > **来源边界**：此条按 Day 4 PDF 原样归档。项目 URL 当前展示另一标题和作者单位，二者是否同一工作尚未确认。
@@ -28,6 +30,11 @@ summary: "Day 4 文章所述 Praxis 从第一视角交互视频提炼操作先�
 | IK | Inverse Kinematics | 检查操作姿态是否可达 |
 | WBC | Whole-Body Control | 协调身体与手部操作 |
 
+## 为什么重要
+
+- **研究与工程定位：** Day 4 文章所述 Praxis 从第一视角交互视频提炼操作先验；给出的项目链接当前标题不同，身份与结果待一手来源核实。
+- **知识网络作用：** 补充同类方法、系统边界与选型证据，支撑下游控制器或系统集成设计。
+
 ## 流程总览
 
 ```mermaid
@@ -37,6 +44,12 @@ flowchart TB
     C --> D["抓取和灵巧操作"]
     D --> E["视觉/触觉检查任务进度"]
 ```
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 文章报告的评测与核查状态
 
@@ -55,6 +68,10 @@ PDF 报告躯干相机导航、头部相机近距离操作、五指手触觉反�
 - 项目页标题与文章标题不一致；需要作者或论文标识符消除歧义。
 - 76.97% 为文章转述，尚未独立核实。
 
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [Day 4：移动操作](../overview/humanoid-motion-intelligence-day4-loco-manipulation.md)
@@ -67,3 +84,9 @@ PDF 报告躯干相机导航、头部相机近距离操作、五指手触觉反�
 - [Praxis 标题核查记录](../../sources/papers/praxis_day4_project_title_mismatch_2026_10_05.md)
 - [Day 4 文章来源](../../sources/blogs/humanoid_motion_intelligence_day4_loco_manipulation_2026_10_05.md)
 - [文章所给项目 URL](https://edem-ai.github.io/Praxis/)
+
+## 继续阅读
+
+- [loco-manipulation](../tasks/loco-manipulation.md)
+- [humanoid-motion-intelligence-day4-loco-manipulation](../overview/humanoid-motion-intelligence-day4-loco-manipulation.md)
+- [paper-dexroam-mobile-bimanual-manipulation](./paper-dexroam-mobile-bimanual-manipulation.md)
