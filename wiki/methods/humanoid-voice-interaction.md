@@ -147,6 +147,8 @@ flowchart LR
 
 ## 关联页面
 
+- [NemotronLabs VoiceChat](../entities/paper-nemotronlabs-voicechat.md)：原生流式听说另设函数输出；工具执行中的打断与任务成功需单独验收。
+
 - [MOSS-Live](../entities/moss-live.md)：对照全双工话轮、流式播放确认与后台工具调度。
 - [Sage-Interaction](../entities/paper-sage-interaction.md)：用全双工前台接住用户插话，让慢任务在后台异步完成。
 
