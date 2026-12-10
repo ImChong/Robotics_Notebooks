@@ -84,6 +84,9 @@ RoboArena 的实证覆盖单一 DROID 类配置及其策略池；不能直接推
 
 ## 关联页面
 
+- [评测机器人世界模型能否保留操作失败](../entities/paper-worldtruth.md)
+- [人形机器人全身控制的体育任务基准](../entities/olympicbench.md)
+
 - [无问智科 InfiniSim](../entities/infinisim-wuwen-ai.md)：按需生成仿真压力场景，并区分任务成功、执行质量和人工干预。
 
 - [Pi-RUA](../entities/pi-rua.md)：把模型、任务、工具协议和运行时版本分别固定，再做同协议对照，保留可复核轨迹。

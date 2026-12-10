@@ -56,6 +56,8 @@ flowchart LR
 
 ## 关联页面
 
+- [Modo 混合仿真与策略排序保真度评测](../entities/modo-sim.md)
+
 - [FormalGen](../entities/paper-formalgen.md) — 将给定假设下的形式证明与有限元验证分开记录。
 - [NeDO](../entities/paper-nedo.md)：学习隐式 Euler 势能的迭代更新，保留碰撞截断并分别验收残差与穿透。
 
