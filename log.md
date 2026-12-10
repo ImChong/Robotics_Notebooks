@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-10] ingest | 收录 Forget-Me-Not 人形长时视觉记忆
+
 ## [2026-12-10] ingest | 收录深蓝AI端到端驾驶路线解读，补建模与闭环验收对照
 
 ## [2026-12-10] ingest | 收录微软 Freehand、模型规模反转与源码运行时序
