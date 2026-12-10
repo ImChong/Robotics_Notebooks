@@ -567,6 +567,10 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-10] ingest | 收录 EchoNav 原文与时序占用补全评测
+
+## [2026-12-10] ingest | 复核 Embo-Harness 的公开源码与实验口径
+
 ## [2026-12-10] ingest | 收录 Atomic Chat 本地推理与 8 GB 显存基准
 
 ## [2026-12-10] ingest | SRL-MPC：补核 NeurIPS 2026 论文 v2、真机配对评测与源码开放状态
