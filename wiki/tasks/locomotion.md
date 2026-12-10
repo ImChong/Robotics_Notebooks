@@ -420,6 +420,8 @@ flowchart TD
 
 ## 关联页面
 
+- [嵌入式硬件上的全板载实时多模态 VLA 导航](../entities/paper-fully-on-board.md)
+
 - [Jumper 六足机器人与训练部署栈](../entities/jumper-crab-robot.md) — 开源 MuJoCo/mjlab、PPO 与导出/打包工作流；板端和真机闭环待验证
 - [senlanke 周更论文索引（2026-09-21–25）](../overview/senlanke-weekly-2026-09-21-25-technology-map.md) — 腿式 35 篇 arXiv 唯一节点
 - [senlanke 周更论文索引（2026-09-14–18）](../overview/senlanke-weekly-2026-09-14-18-technology-map.md) — 腿式 28 篇 arXiv 唯一节点

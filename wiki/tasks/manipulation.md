@@ -594,6 +594,8 @@ Manipulation 不是单个「抓取策略」，而是感知 → 抓取 → 接触
 
 ## 关联页面
 
+- [从冻结视觉语言动作模型提取面向控制的强化学习表征](../entities/paper-sight-rlt.md)
+
 - [mobile-robot-gripper](../entities/mobile-robot-gripper.md)：可更换支撑模块的多形物体搬运原型，提供机械设计与联调资料。
 
 - [Sequential Dexterity / SeqDex](../entities/paper-sequential-dexterity.md)：用下游技能的可行性反向调节抓取等上游技能的终态，并把该评分用于执行时的技能切换。
