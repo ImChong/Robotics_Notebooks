@@ -2,7 +2,11 @@
 type: entity
 tags: [repo, framework, canopen, can-bus, fieldbus, embedded, open-source, middleware, robotics, canfestival, beremiz]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
+original:
+  - ../../sources/repos/canfestival.md
+  - ../../sources/sites/canfestival-org.md
+code: https://github.com/beremiz/canfestival
 related:
   - ../overview/motor-drive-firmware-bus-protocols.md
   - ../concepts/can-bus-protocol.md
@@ -21,6 +25,10 @@ summary: "CanFestival 是自 2001 年开源的 ANSI-C、平台无关 CANopen 协
 ---
 
 # CanFestival
+
+## 一句话定义
+
+**CanFestival 是面向 PC、实时工控机与微控制器的开源 ANSI-C CANopen 协议栈（Master/Slave），配套对象字典编辑与 C 代码生成工具。**
 
 **CanFestival** 是面向 PC、实时工控机与微控制器的 **开源 CANopen® 协议栈**：用 ANSI-C 实现可配置为 **NMT Master 或 Slave** 的节点，并配套对象字典编辑与 C 代码生成工具。项目站 [canfestival.org](https://canfestival.org/)；当前常用 Git/CMake 树为 [beremiz/canfestival](https://github.com/beremiz/canfestival)。
 
@@ -75,9 +83,9 @@ flowchart TB
 
 典型复现路径（beremiz CMake 仓）：`cmake` 选 `CF_CAN_DRIVER=socket` 或 `virtual` → 构建 `libcanfestival*.a` → 用 objdictgen 生成节点 → 链接应用或跑 `examples/`。
 
-### 源码运行时序图
+## 源码运行时序图
 
-对齐 [beremiz/canfestival](https://github.com/beremiz/canfestival) README：`objdictgen` → 链接 `libcanfestival` → SocketCAN/`virtual` 收发。
+对齐 [`beremiz/canfestival`](https://github.com/beremiz/canfestival)（`c41b9cc7`）README：`objdictgen` → 链接 `libcanfestival` → SocketCAN/`virtual` 收发。
 
 ```mermaid
 sequenceDiagram

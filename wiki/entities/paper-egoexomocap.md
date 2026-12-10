@@ -2,7 +2,11 @@
 type: entity
 tags: [paper, human-motion, egocentric, exocentric, ego-exo, hmd, mocap, meta, eth, embodied-ai]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-10
+original:
+  - ../../sources/papers/egoexomocap_arxiv_2607_15868.md
+  - ../../sources/repos/egoexomocap.md
+code: https://github.com/eth-siplab/EgoExoMoCap
 arxiv: "2607.15868"
 venue: "ECCV 2026 Spotlight"
 related:
@@ -142,8 +146,31 @@ observer 转头时 wearer 可能部分或完全出视野；家具遮挡会使 Vi
 | **标定/同步** | 依赖 Aria 工厂内外参与 Gen2 分布式同步工具链 |
 | **外部依赖** | ViTPose 2D、冻结 DINOv3、SMPL FK；训练数据 Nymeria SMPL（NymeriaPlus 重定向） |
 | **部署形态** | 论文聚焦**野外 GT 采集**（离线重建），非在线实时跟踪 |
-| **开源状态** | GitHub [`eth-siplab/EgoExoMoCap`](https://github.com/eth-siplab/EgoExoMoCap) 已建仓（MIT），README **Code coming soon** → **待发布** |
-| **源码运行时序图** | **不适用**（截至 2026-09-05 无可运行官方训练/推理入口，见 [sources/repos/egoexomocap.md](../../sources/repos/egoexomocap.md)） |
+| **开源状态** | GitHub [`eth-siplab/EgoExoMoCap`](https://github.com/eth-siplab/EgoExoMoCap)（`99576ed5`，MIT）**源码已开源**（含 `main_train.py`、`main_test.py`、`networks/egoexomocap.py` 与 `data_prep/`）；依赖 **SMPL-H body models** 需自行向 `mano.is.tue.mpg.de` 注册下载 |
+
+## 源码运行时序图
+
+对齐 [`eth-siplab/EgoExoMoCap`](https://github.com/eth-siplab/EgoExoMoCap)（`99576ed5`）中 `main_train.py`、`main_test.py`、`models/model_egoexomocap.py`（`ModelEgoExoMoCap`）与 `networks/egoexomocap.py`（`EgoNet` / `FusionNet` / `AvatarNet`）：
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Prep as data_prep/shared/<br/>rerun_vitpose_dino_egonet_bbox.py
+  participant Train as main_train.py / main_test.py
+  participant DS as data_loaders/<br/>define_Dataset
+  participant EgoNet as networks/egoexomocap.py<br/>(EgoNet MLP-Mixer)
+  participant Fusion as FusionNet<br/>(DINO ScoreNet + Spatial/Temporal Trans.)
+  participant SMPL as SMPL-H FK (body_model)
+
+  Prep->>DS: 提取 ViTPose + DINOv3 + EgoNet BBox 特征
+  Train->>DS: 加载 Ego 头/腕轨迹与 Observer 观测射线
+  Train->>EgoNet: 稀疏 ego 信号 → 粗全身姿态与辅助损失
+  EgoNet->>Fusion: Ego Token + SMPL-H 关节位置 (keep_pos)
+  DS->>Fusion: 外部关键点射线 exo_rays + dino_cls + bbox_valid
+  Fusion->>Fusion: DINO 置信门控 + Spatial/Temporal Transformer
+  Fusion->>SMPL: 前向运动学解码全身姿态与局部速度
+  SMPL-->>Train: sequence_metrics / MPJPE（支持 --multi_observer）
+```
 
 ## 局限与风险
 

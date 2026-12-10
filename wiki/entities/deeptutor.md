@@ -10,7 +10,10 @@ tags:
   - open-source
 status: complete
 arxiv: "2604.26962"
-updated: 2026-09-30
+updated: 2026-12-10
+original:
+  - ../../sources/repos/hkuds_deeptutor.md
+  - ../../sources/papers/deeptutor_arxiv_2604_26962.md
 related:
   - ./cli-anything.md
   - ./hermes-agent.md
@@ -121,7 +124,9 @@ flowchart TB
 | **多用户** | `auth.json` 开启后首注册用户为 admin；`data/users/<uid>/` 隔离工作区 |
 | **开源状态** | **已开源**。详见 [仓库归档](../../sources/repos/hkuds_deeptutor.md) |
 
-### 源码运行时序（`deeptutor start` 后一次 Chat 回合）
+## 源码运行时序图
+
+对齐 [`HKUDS/DeepTutor`](https://github.com/HKUDS/DeepTutor)（`2f3eada2`）中 `deeptutor/api/main.py`、`deeptutor/runtime/agentic/client.py` 与 `deeptutor start` 后的一次 Chat 回合：
 
 ```mermaid
 sequenceDiagram

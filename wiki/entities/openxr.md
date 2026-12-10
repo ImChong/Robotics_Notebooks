@@ -2,7 +2,10 @@
 type: entity
 tags: [openxr, xr, ar, vr, teleoperation, middleware, khronos, standards, human-computer-interaction]
 status: complete
-updated: 2026-09-27
+updated: 2026-12-10
+original:
+  - ../../sources/sites/khronos-openxr.md
+  - ../../sources/repos/khronos_openxr_sdk.md
 related:
   - ../tasks/teleoperation.md
   - ./paper-xrobotoolkit.md
@@ -113,9 +116,9 @@ Khronos 将大量 **vendor extensions** 并入 **1.1 core**，降低「功能仅
 3. **仿真 / NVIDIA**：工作站 [Isaac Teleop](./isaac-teleop.md) + CloudXR 仍属 OpenXR 生态，但与「裸 Quest 直连臂」部署模型不同。
 4. **Linux 开发机**：可装 **Monado** 做 API 调试，**不能**替代目标头显 runtime 做最终延迟标定。
 
-### 源码运行时序图
+## 源码运行时序图
 
-**不适用**（OpenXR 为标准与 Loader/SDK 集合，非单一可运行应用仓库；实现分散在各 vendor runtime 与 Monado。复现入口见 [OpenXR-SDK 示例](https://github.com/KhronosGroup/OpenXR-SDK) HelloXR。）
+**不适用**（OpenXR 为标准规范与 [`KhronosGroup/OpenXR-SDK`](https://github.com/KhronosGroup/OpenXR-SDK) `24a1f2b9` Loader/SDK 集合，而非单一可执行机器人应用；设备 runtime 由 Meta/PICO/Valve/Monado 等独立实现）。
 
 ## 局限与风险
 

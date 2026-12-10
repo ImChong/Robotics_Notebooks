@@ -82,7 +82,9 @@ flowchart LR
 
 在 Isaac Lab 环境可用 `scripts/play.py --show_footholds` 检查预测足点和 patch 对齐，再分别用官方走廊、通用行走和足点预测脚本做仿真对照。固定地形配置与随机种子，分别记预测距离误差、方向位移比、跌倒率。仓库 `demo/` 的配对权重是演示版，不是论文最终策略，也不是完整真机部署套件。
 
-### 源码运行时序图
+## 源码运行时序图
+
+对齐 [`leggedrobotics/foothold-prediction-model`](https://github.com/leggedrobotics/foothold-prediction-model)（`284555bd`）：
 
 ```mermaid
 sequenceDiagram

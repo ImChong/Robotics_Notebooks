@@ -77,6 +77,10 @@ flowchart LR
 
 ## 工程实践
 
+## 源码运行时序图
+
+> 源码依据：[`NPCLEI/KungFuAthleteBot@3048c9f8`](https://github.com/NPCLEI/KungFuAthleteBot/tree/3048c9f8) `retarget/scripts/gvhmr_to_qpos.py`、`scripts/train.py` 与 `scripts/play.py`。
+
 官方仓库当前含 retarget/height-adjustment 脚本、Unitree RL Mjlab 训练代码、训练配置、1307 长时程恢复 checkpoint 和回放/部署说明。README 提供 `scripts/train.py` 的 Stage I–III 入口与 `scripts/play.py` 的 MuJoCo 回放，并接 Unitree RL Mjlab 部署路径。不要据此声称任一预训练权重都对应新论文所有实验。
 
 ```mermaid

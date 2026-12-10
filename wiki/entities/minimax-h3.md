@@ -101,7 +101,9 @@ flowchart LR
   base --> out768["768p 输出"]
 ```
 
-### 开源推理路径（本地 Comfy / 脚本）
+## 源码运行时序图
+
+对齐 [`MiniMax-AI/MiniMax-H3`](https://github.com/MiniMax-AI/MiniMax-H3)（`199b7d0e`）开源本地推理路径（Comfy / 脚本）：
 
 ```mermaid
 sequenceDiagram

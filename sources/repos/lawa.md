@@ -9,7 +9,9 @@
 - **论文：** <https://arxiv.org/abs/2608.24882>
 - **许可：** 入库日未见 LICENSE
 - **入库日期：** 2026-08-27
-- **一句话说明：** 截至 2026-08-27 只托管项目页静态资源，不是可运行训练/推理代码。
+- **通读：** 已完成
+- **核对范围：** 2026-12-10 复核 `getterupper/LAWA@6779e033`（140 files，已开源 MIT 代码），核查 `README.md`、`scripts/train.py`、`src/lawa/runtime.py`、`scripts/eval_robocasa.sh` 与 `experiments/robotcasa/deployment/model_server/server_policy.py`（注：LAQ 预训练与 HF 权重仍标注 `Coming soon`）。
+- **一句话说明：** 2026-08-27 入库时仅项目页；后续已发布训练/推理源码（`scripts/train.py`、`src/lawa/`、`experiments/robotcasa/`、`experiments/libero_plus/`），LAQ 预训练与 HF 权重仍待补充。
 
 ## 开源核查（2026-08-27）
 

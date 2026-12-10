@@ -2,7 +2,9 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, hardware]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-10
+original:
+  - ../../sources/repos/pai_awesome_hardware_151_gelsight.md
 summary: "Gel-based tactile sensors."
 related:
   - ../entities/awesome-physical-ai-aichr.md
@@ -61,9 +63,12 @@ Gel-based tactile sensors.
 |------|------|
 | 官方入口 | <https://www.gelsight.com/gelsightmini/> |
 | 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
+
+## 源码运行时序图
+
+**不适用**（硬件触觉传感器词条，来自 `awesome-physical-ai` 策展清单，暂无独立可运行策略训练源码入口）。
 
 ## 局限与风险
 

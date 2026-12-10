@@ -141,7 +141,10 @@ $$\mathcal{L}(\Theta) = -\sum_{j=1}^{L} \log P_\Theta\left(y_j \mid X_Q, \hat{y}
 | 数据构建 | 网络视频（论文称收集 2000 万+ 视频）→ 关键词过滤 → YOLO 跟踪与切片 → 关键点置信度与时长过滤 → WHAM 估计 SMPL → PHC 优化 → Gemini 1.5 Pro + PoseScript 生成文本（阈值未在正文给出（未核实）） |
 | 调试与评测指标 | 生成：FID、R-Precision、MMDist；重建与预测：MPJPE、FID；部位控制：左右互换测试成功率（50 句，论文报告 76%） |
 | 机器人应用 | 论文未给出真机结果；动作为人体 SMPL 表示，映射到人形本体需另加重定向与可行性过滤（属于推断，未在论文中验证） |
-| 源码运行时序图 | **不适用**（代码与部分数据尚未发布，README 仅有占位说明，无可运行训练 / 推理入口；步骤 2.5 判定为未开源） |
+
+## 源码运行时序图
+
+**不适用**（截至 2026-12-10 复核 [`BeingBeyond/Being-M0.5`](https://github.com/BeingBeyond/Being-M0.5) commit `67dec3c5` 仅含 `README.md` 与 `docs/` 项目页静态资源，无可运行训练 / 推理入口）。
 
 ## 实验与评测
 

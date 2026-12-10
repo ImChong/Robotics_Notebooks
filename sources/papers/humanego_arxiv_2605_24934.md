@@ -12,6 +12,8 @@
 - **数据：** [HF `Leo-TX/HumanEgo`](https://huggingface.co/datasets/Leo-TX/HumanEgo)（dataset）
 - **权重：** [HF `Leo-TX/HumanEgo`](https://huggingface.co/Leo-TX/HumanEgo)（checkpoints）
 - **入库日期：** 2026-09-29
+- **通读：** 已完成
+- **核对范围：** 已核查 `arXiv:2605.24934` PDF 提取文本（92,614 字节）及 `TX-Leo/HumanEgo@320a5a62`。
 - **机构（README）：** Zhi (Leo) Wang, Botao He, Kelin Yu, Seungjae Lee, Ruohan Gao, Furong Huang, Yiannis Aloimonos 等
 - **一句话说明：** 仅用 **~30 分钟/任务** 的 **人类 egocentric 视频**（默认 **Project Aria + MPS**），通过 **实体级 HOI 表征 + Interaction-Centric Tokens（ICT）** 与 **flow-matching 策略**，在 **无机器人演示数据** 前提下实现 **零样本 human→robot** 部署；论文报告四任务平均 **~92.5%** 成功率。
 

@@ -12,7 +12,9 @@ tags:
   - omnilink
   - apache-2
 status: complete
-updated: 2026-08-28
+updated: 2026-12-10
+original:
+  - ../../sources/repos/omnisim.md
 related:
   - ./webots.md
   - ./newton-physics.md
@@ -107,9 +109,9 @@ flowchart LR
 
 第四个协议面 **Twin Shadow**（真机关节硬对齐）在 `PROTOCOL.md` 里是保留设计，**仓库内无实现**；不要把它读成已交付的数字孪生。
 
-### 源码运行时序图
+## 源码运行时序图
 
-入口对齐官方 README / `AGENTS.md`：`python -m omnisim` 与 `packages/omnisim-mcp/`、`scripts/harness/`。
+入口对齐 [`omnilink-tech/omnisim`](https://github.com/omnilink-tech/omnisim)（`241b1aed`）官方 README / `AGENTS.md`：`python -m omnisim` 与 `packages/omnisim-mcp/`、`packages/omnisim-bridges/`、`scripts/harness/`。
 
 ```mermaid
 sequenceDiagram

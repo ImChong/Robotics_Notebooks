@@ -111,9 +111,9 @@ flowchart LR
 | 生产长尾集 | 收集失败初始状态，对新策略做反事实回放 |
 | 开源可玩部分 | `1xgpt`：token 化 EVE 数据 + GENIE 训练/采样；**勿等同**生产 1XWM |
 
-### 源码运行时序图
+## 源码运行时序图
 
-**不适用（完整 Redwood 评测引擎）**：发现页与技术报告未提供与报告一一对应的官方训练/评测仓。公开可运行路径仅 Challenge 基线：
+**不适用（完整 Redwood 评测引擎）**：发现页与技术报告未提供与报告一一对应的官方训练/评测仓。公开可运行路径仅 Challenge 基线（[`1x-technologies/1xgpt`](https://github.com/1x-technologies/1xgpt) `00697344`）：
 
 ```mermaid
 sequenceDiagram

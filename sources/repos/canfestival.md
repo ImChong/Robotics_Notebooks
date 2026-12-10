@@ -10,6 +10,8 @@
   - 历史 Mercurial 主线（官网 Code 页）：<http://hg.beremiz.org/canfestival>
 - **Stars / 活跃度（beremiz/canfestival，核查日 2026-08-12）：** ~14 stars；`pushed_at` 2026-07-10；default branch `default`；许可证 SPDX `LGPL-2.1`
 - **入库日期：** 2026-08-12
+- **通读：** 已完成
+- **核对范围：** 已核查 `beremiz/canfestival@c41b9cc7` 目录（226 files）与 `CMakeLists.txt` 构建入口。
 - **一句话说明：** ANSI-C CANopen 协议栈（Master/Slave）与 Python 对象字典编辑/代码生成工具；现代入口以 Beremiz 组织的 CMake 仓为准，官网仍索引多处历史克隆。
 - **沉淀到 wiki：** [wiki/entities/canfestival.md](../../wiki/entities/canfestival.md)
 

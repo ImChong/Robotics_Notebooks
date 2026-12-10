@@ -11,7 +11,8 @@
   - 项目页：<https://egoverse.ai/>
   - 代码：<https://github.com/GaTech-RL2/EgoVerse>
   - 数据浏览器：<https://partners.mecka.ai/egoverse>
-- **入库日期：** 2026-07-24
+- **入库日期：** 2026-07-24（2026-12-10 核读 PDF `arXiv:2604.07607v2` 全文）
+- **通读：** 已完成
 - **一句话说明：** 提出 **活的** egocentric 人类示教生态（EgoVerse-A 标准化学术采集 + EgoVerse-I 产业野外规模）与 **EgoDB** 统一接入；当前释放约 **1,362 h / 80k episodes / 1,965 tasks / 240 scenes / 2,087 demonstrators**；并在多实验室、三具身上复现协议，证明 **人–机协同训练有效**，但 **缩放收益依赖域对齐人数据锚定**，且 **场景多样性** 在有限预算下主导泛化。
 
 ## 核心论文摘录（MVP）

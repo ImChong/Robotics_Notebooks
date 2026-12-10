@@ -3,7 +3,9 @@ type: entity
 tags: [site, project, semantic-mapping, open-vocabulary, sam, tum, eth]
 status: complete
 arxiv: "2504.08603"
-updated: 2026-07-26
+updated: 2026-12-10
+original:
+  - ../../sources/sites/findanything.md
 related:
   - ../queries/robot-perception-stack-selection-loop.md
   - ../queries/go2-3d-semantic-mapping-sam-pipeline.md
@@ -79,6 +81,10 @@ flowchart LR
    - 更新本页「代码仓」行与开源状态
    - 补「源码运行时序图 / README 入口分析」
 3. **接到 GO2：** 仍建议先 Point-LIO 几何锐利，再评估机载语义帧率。
+
+## 源码运行时序图
+
+**待核对**（[项目页](https://ethz-mrl.github.io/findanything/) 声明代码将合入 `OKVIS2-X` 仓库，但截至当前仍未发布独立 `FindAnything` 开源代码仓库或可复现运行入口）。
 
 ## 局限与风险
 

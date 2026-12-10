@@ -2,7 +2,10 @@
 type: entity
 tags: [entity, llm-agents, agent-infrastructure, deep-agents, langgraph, skills, mcp]
 status: complete
-updated: 2026-09-29
+updated: 2026-12-10
+original:
+  - ../../sources/repos/deepagents.md
+  - ../../sources/repos/deep-agents-from-scratch.md
 code: https://github.com/langchain-ai/deepagents
 summary: "Deep Agents 是基于 LangGraph 的开箱 agent harness（Py deepagents / npm deepagents）：子 agent、文件系统、shell、HITL、Skills 与 MCP；教程仓 deep-agents-from-scratch 从零实现同类模式。"
 related:
@@ -43,7 +46,7 @@ sources:
 - **与本库其他 agent OS 对照：** [Hermes Agent](./hermes-agent.md) / [OpenClaw](./openclaw.md) 是 **独立运行时**；Deep Agents 是 **LangChain 公司栈内** 的 harness，Skills/MCP 叙事与 [agentskills.io](https://agentskills.io/) 生态可对照阅读。
 - **教学：** [deep-agents-from-scratch](https://github.com/langchain-ai/deep-agents-from-scratch) 用 LangGraph **从零实现** TODO、文件 offload、子 agent——适合理解 Deep Agents 默认行为从哪来。
 
-## 核心结构
+## 核心机制
 
 | 模块 | 说明 |
 |------|------|
@@ -77,7 +80,9 @@ flowchart TB
 | **理解原理** | 克隆 `deep-agents-from-scratch`，Python 3.11+，`uv sync` |
 | **机器人** | 适合 **高层任务 agent**；运动与安全仍下沉到 Gateway/ROS |
 
-### 源码运行时序图（概念级）
+## 源码运行时序图
+
+对齐 [`langchain-ai/deepagents`](https://github.com/langchain-ai/deepagents)（`019342e8`）主入口 `libs/deepagents/deepagents/graph.py`（`create_deep_agent`）与 LangGraph 编译图调度链路：
 
 ```mermaid
 sequenceDiagram

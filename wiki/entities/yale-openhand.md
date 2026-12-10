@@ -2,7 +2,10 @@
 type: entity
 tags: [hardware, manipulation, underactuated, gripper, open-source, dexterous-hand, yale, grablab, dynamixel]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
+original:
+  - ../../sources/repos/openhand_node.md
+  - ../../sources/repos/openhand-hardware.md
 related:
   - ../tasks/manipulation.md
   - ../overview/hub-grasp.md
@@ -112,7 +115,9 @@ flowchart TB
 | F3 视觉力估论文与代码 | **审稿中 / 未随硬件仓发布**（截至 2026-07-26） |
 | 许可（硬件） | **CC BY-NC 3.0** — **禁止商业使用**；学术需按 LICENSE 引用 |
 
-### 复刻最小路径
+## 源码运行时序图
+
+对齐控制仓库 [`grablab/openhand_node`](https://github.com/grablab/openhand_node)（`a7feecf0`，`nodes/openhandNode.py` / `src/openhand_node/hands.py`）与 CAD 仓库 [`grablab/openhand-hardware`](https://github.com/grablab/openhand-hardware)（`b10197dc`）：
 
 ```mermaid
 sequenceDiagram

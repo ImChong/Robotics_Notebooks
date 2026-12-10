@@ -11,6 +11,8 @@
 - **License：** **Kimi K3 License**（Modified MIT 风格；含 MaaS 营收门槛与大产品署名条款）— <https://github.com/MoonshotAI/Kimi-K3/blob/main/LICENSE>
 - **技术博客：** <https://www.kimi.com/blog/kimi-k3>
 - **入库日期：** 2026-07-27
+- **通读：** 已完成
+- **核对范围：** 已核查 `MoonshotAI/Kimi-K3@3cb39dfd` 目录文件（`README.md`、`k3_tech_report.pdf`、`LICENSE`、`assets/kimi-logo.png`）。
 - **一句话说明：** Kimi K3 官方开源入口仓：README（模型卡摘要 / 评测 / 部署指针）、**技术报告 PDF**、**Kimi K3 License**；完整 **MXFP4** 权重在 Hugging Face / ModelScope，本仓**不含**训练代码与权重分片。
 
 ## 开源核查（2026-07-27）

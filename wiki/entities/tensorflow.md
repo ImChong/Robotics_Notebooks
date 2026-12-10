@@ -5,7 +5,10 @@ title: TensorFlow
 date: 2026-06-25
 tags: [framework, deep-learning, tensorflow, deployment, edge-inference, google, mlops]
 summary: "TensorFlow 是由 Google 发起、社区维护的端到端开源机器学习平台，以 Keras 高层 API 与 TFX/LiteRT/TF.js 等子项目覆盖从研究训练到生产与边端部署的完整链路，在机器人栈中尤其常见于嵌入式推理导出。"
-updated: 2026-06-25
+updated: 2026-12-10
+original:
+  - ../../sources/repos/tensorflow-official.md
+code: https://github.com/tensorflow/tensorflow
 ---
 
 # TensorFlow
@@ -37,7 +40,7 @@ updated: 2026-06-25
 - **高层 API 友好**：`tf.keras` 与 Sequential/Functional API 降低入门成本，教学与快速原型仍广泛采用。
 - **子生态覆盖 RL 与图学习**：**TensorFlow Agents** 支持强化学习实验；**TensorFlow GNN** 面向关系数据，与交通预测、发现类任务相关。
 
-## 核心结构（官网与 README 归纳）
+## 核心机制（官网与 README 归纳）
 
 1. **核心运行时**：`tensorflow` PyPI 包提供张量运算、自动求导与设备放置；稳定 **Python / C++** API，其他语言 API 不保证向后兼容。
 2. **建模层**：**`tf.keras`** 为官方推荐的高层 API；教程常以 MNIST + `Sequential` 展示 `compile` / `fit` / `evaluate` 闭环。
@@ -61,6 +64,33 @@ updated: 2026-06-25
 - **训练生态份额**：机器人学习社区新论文代码 **PyTorch 占比更高**；选 TensorFlow 训练前应确认 **复现栈、checkpoint 格式、分布式与仿真接口** 是否匹配。
 - **Nightly 与 Stable**：`tf-nightly` 未完全测试；复现应锁定 Stable 版本并记录 `tensorflow.__version__`。
 - **算子与量化限制**：并非所有训练图算子都能无损转 TFLite；部署前需在目标 delegate 上做 **代表性输入 benchmark**。
+
+## 工程实践
+
+- 安装稳定版本并固定 `tensorflow.__version__`；训练侧 `tf.keras` 支持 `model.fit()` 与 SavedModel 导出，嵌入式/边端部署通过 `tensorflow/lite/python/convert.py`（`TFLiteConverter.from_saved_model`）转为 `.tflite`，再在目标设备上经 `Interpreter` / LiteRT 执行。
+
+## 源码运行时序图
+
+对齐 [`tensorflow/tensorflow`](https://github.com/tensorflow/tensorflow)（`8e2f3a48`）中模型构建、SavedModel 导出及 `tensorflow/lite/python/convert.py` / `interpreter.py` 边端部署链路：
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor Dev as 开发者
+  participant Keras as tf.keras.Model
+  participant Data as tf.data / tf.function
+  participant SM as tf.saved_model.save
+  participant Conv as tflite convert.py<br/>(TFLiteConverter)
+  participant Edge as 嵌入式 / Orin / ARM<br/>(interpreter.py / LiteRT)
+
+  Dev->>Data: 构建输入管线并追踪计算图
+  Dev->>Keras: compile() + fit() 训练并评估
+  Keras->>SM: 导出 SavedModel 计算图
+  Dev->>Conv: TFLiteConverter.from_saved_model() + 量化校准
+  Conv-->>Dev: model.tflite 扁平缓冲模型
+  Dev->>Edge: Interpreter.allocate_tensors() + invoke()
+  Edge-->>Dev: 量化推理输出（控制/感知部署）
+```
 
 ## 流程总览（实验 → 生产 → 边端）
 

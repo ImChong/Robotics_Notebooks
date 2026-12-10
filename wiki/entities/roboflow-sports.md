@@ -2,7 +2,9 @@
 type: entity
 tags: [repo, tooling, computer-vision, object-detection, keypoint-detection, soccer, basketball, ocr, sports-analytics, tracking, perception, roboflow, mit]
 status: complete
-updated: 2026-10-08
+updated: 2026-12-10
+original:
+  - ../../sources/repos/roboflow_sports.md
 code: https://github.com/roboflow/sports
 related:
   - ../queries/robot-perception-stack-selection-loop.md
@@ -145,7 +147,9 @@ flowchart LR
 | 分队 | KMeans `n_clusters=2` 假设两队主色可分；裁判/门将需按 class id 排除后再拟合 |
 | 数据集 | 见下节 **Universe 数据集**；篮球侧已归档球场关键点（850 图量级）与球衣 OCR 集 |
 
-### 源码运行时序图
+## 源码运行时序图
+
+对齐 [`roboflow/sports`](https://github.com/roboflow/sports)（`e9335901`）中 `examples/soccer/main.py`、`setup.sh` 与 `sports.common.*` 调用路径：
 
 ```mermaid
 sequenceDiagram

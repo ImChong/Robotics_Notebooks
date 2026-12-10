@@ -12,7 +12,9 @@ tags:
   - open-source
   - agent-infrastructure
 status: complete
-updated: 2026-08-30
+updated: 2026-12-10
+original:
+  - ../../sources/repos/drawio-scientific-illustrator.md
 related:
   - ./next-ai-draw-io.md
   - ./freecad-mcp.md
@@ -100,9 +102,9 @@ flowchart TD
   I --> J[validate + export<br/>PNG/SVG/PDF/JPG]
 ```
 
-### 源码运行时序图
+## 源码运行时序图
 
-主仓 **已开源**（MIT，v1.0.0）。下列时序对齐 README / `SKILL.md` 与插件内 MCP 入口。
+主仓 **已开源**（MIT，`icebird1998/drawio-scientific-illustrator@9bbeca93`）。下列时序对齐 README / `SKILL.md` 与插件内 MCP 入口 `plugins/drawio-scientific-illustrator/scripts/live-server.mjs`、`server.mjs`。
 
 ```mermaid
 sequenceDiagram

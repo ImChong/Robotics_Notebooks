@@ -12,6 +12,8 @@
 - **作者：** Shiyuan Yang\*、Borong Zhang\*、Jizheng Zhang\*、Zhijia Tao\*、Junfei Guo、Donglai Ran、Xu Bian†、Qingbiao Li†（\*共一；†通讯）
 - **机构：** 澳门大学；Mese Technology Limited Co., Ltd.；优艾智合 Youibot Robotics / FabriX 团队
 - **入库日期：** 2026-07-23
+- **通读：** 已完成
+- **核对范围：** 已核查 `arXiv:2607.08575` PDF 提取文本（44,043 字节）与 `Youi-FabriX/FabriVLA@95609d27`。
 - **一句话说明：** **0.89B** 轻量 VLA：InternVL3.5-1B（保留 14 层）+ **gated self-attention** flow-matching 动作头 + **shallow VLM layer fusion（layer 6⊕14）**；在公开 **Evo-1 Meta-World** 演示集上 **单阶段联合微调**（无机器人预训练），MT50 **tier-average 90.0%** / episode-level **92.0%**。
 
 ## 开源状态（步骤 2.5）

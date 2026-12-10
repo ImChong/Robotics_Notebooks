@@ -12,6 +12,8 @@
 - **项目页：** <https://egosteer.github.io/>
 - **许可：** Apache-2.0
 - **入库日期：** 2026-07-23
+- **通读：** 已完成
+- **核对范围：** 已核查 `egosteer/robot-stack@5af0c63f` 目录树（185 files）及 SteamVR / udev / tracker 入口。
 - **一句话说明：** ROS 2 Humble Docker 栈；同一低层控制节点服务遥操作采集、策略推理客户端与脚踏 HITL DAgger，相对运动映射保证接管平滑。
 
 ## 入口速查（对齐 README）

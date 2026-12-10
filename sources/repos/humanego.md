@@ -8,6 +8,8 @@
 - **论文：** <https://arxiv.org/abs/2605.24934>
 - **项目页：** <https://humanego-ai.github.io/>
 - **入库日期：** 2026-09-29
+- **通读：** 已完成
+- **核对范围：** 已核查 `TX-Leo/HumanEgo@320a5a62` 目录（280 files）、`README.md`、`preprocess/` 与 `inference/run_inference.py`。
 - **一句话说明：** 官方实现：**预处理 → FlowMatching 训练 → 双臂推理模板**；含 `scripts/download_data.py`、示例任务 `serve_bread` / `water_flowers`。
 
 ## 三条使用路径（README）

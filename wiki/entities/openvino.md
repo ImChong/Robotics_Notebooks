@@ -5,7 +5,10 @@ title: OpenVINO
 date: 2026-06-25
 tags: [framework, deployment, openvino, inference, edge-ai, intel, physical-ai]
 summary: "OpenVINO 是 Intel 开源推理工具包，优化 ONNX/PyTorch 等模型在 Intel CPU/GPU/NPU 上的部署，含 GenAI 与 Physical AI（机器人 VLA 控制环），亦常作为 ONNX Runtime 的 OpenVINO EP。"
-updated: 2026-09-09
+updated: 2026-12-10
+original:
+  - ../../sources/repos/openvino.md
+  - ../../sources/repos/openvino-official.md
 ---
 
 # OpenVINO
@@ -115,7 +118,9 @@ flowchart LR
 | **压缩** | 延迟敏感路径用 NNCF INT8，须代表性校准集 |
 | **遥测** | 默认开启；合规环境可 `opt_in_out --opt_out` |
 
-### 源码运行时序（通用推理 vs Physical AI）
+## 源码运行时序图
+
+对齐 [`openvinotoolkit/openvino`](https://github.com/openvinotoolkit/openvino)（`efbb9104`）通用推理入口及 `openvinotoolkit/physicalai` 机器人运行时：
 
 ```mermaid
 sequenceDiagram

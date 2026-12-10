@@ -54,7 +54,9 @@ flowchart LR
     F --> G["按机器人负载、开门力、可达性选样"]
 ```
 
-## 源码运行时序
+## 源码运行时序图
+
+对齐 [`sjauhri/simsure`](https://github.com/sjauhri/simsure)（`1f256994`）中 `simsure verify` / `cmd_verify` / `gate_mjcf` / `criteria.judge_object` 执行链路：
 
 ```mermaid
 sequenceDiagram

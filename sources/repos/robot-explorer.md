@@ -4,6 +4,8 @@
 - **链接**: https://github.com/ferrolho/robot-explorer
 - **类型**: repo / utility
 - **作者**: ferrolho
+- **通读：** 已完成
+- **核对范围：** 已核查 `ferrolho/robot-explorer@830403da` 目录（83 files）、`package.json` 与 `src/app.ts` / `src/robotics/` 源码入口。
 - **核心关注点**: 动力学分析、教育可视化、Web 端交互式机械臂探索
 
 ## 核心内容摘要

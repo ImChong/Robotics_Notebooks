@@ -126,6 +126,10 @@ flowchart TB
 - **接口选型（作者读法）：** seen 任务上视频 / 技能族更强，π0.5 在仿真 few-shot 上领先（Scr. 0.80、P+FT 0.85）；但真机零样本 π0.5 约 0.04，视频族更强（§4.2、附录 C.3）。
 - **复现路径（来自仓库归档，非论文正文）：**
 
+## 源码运行时序图
+
+> 源码依据：[`imitator-game/The-Imitator-Game@5f397a2a`](https://github.com/imitator-game/The-Imitator-Game/tree/5f397a2a) `scripts/collect_data.py`、`examples/baselines/lerobot_dataset/h5_to_lerobot.py` 与 `examples/baselines/diffusion_policy/eval_dp_imitator.py`。
+
 ```mermaid
 sequenceDiagram
     autonumber

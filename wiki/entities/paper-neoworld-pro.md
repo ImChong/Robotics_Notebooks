@@ -57,7 +57,11 @@ flowchart LR
 
 ## 工程实践
 
-作者测试环境为 Linux、Python 3.13、Blender 4.1.1、Isaac Sim 5.1.0；需另配模型 API、GPU、编译器与媒体工具。先检查各阶段交接产物，再检查终态测量与接受状态，不以“能交付文件”替代通过物理检查。以下时序核对固定提交的入口与主调度，未运行。
+作者测试环境为 Linux、Python 3.13、Blender 4.1.1、Isaac Sim 5.1.0；需另配模型 API、GPU、编译器与媒体工具。先检查各阶段交接产物，再检查终态测量与接受状态，不以“能交付文件”替代通过物理检查。
+
+## 源码运行时序图
+
+以下时序核对固定提交 [`NeoWorldProject/NeoWorld-Pro`](https://github.com/NeoWorldProject/NeoWorld-Pro)（`990e8b10`）的入口与主调度，未运行：
 
 ```mermaid
 sequenceDiagram

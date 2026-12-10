@@ -2,7 +2,9 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, method]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-10
+original:
+  - ../../sources/repos/pai_awesome_method_218_graspnet-1billion.md
 summary: "Large-scale benchmark and dataset for robust 6-DoF grasp planning."
 related:
   - ../entities/awesome-physical-ai-natnew.md
@@ -61,9 +63,12 @@ Large-scale benchmark and dataset for robust 6-DoF grasp planning.
 |------|------|
 | 官方入口 | <https://graspnet.net/> |
 | 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
+
+## 源码运行时序图
+
+**待核对**（当前仅完成 `awesome-physical-ai` #218 策展清单条目与 `graspnet.net` 数据集/基准入口归档，尚未接入独立 GraspNet baseline 训练仓库进行分析）。
 
 ## 局限与风险
 

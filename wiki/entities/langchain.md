@@ -12,7 +12,9 @@ tags:
 - awesome-physical-ai
 - resource
 status: complete
-updated: 2026-11-25
+updated: 2026-12-10
+original:
+  - ../../sources/repos/langchain.md
 code: https://github.com/langchain-ai/langchain
 summary: LangChain（langchain-ai/langchain）是 MIT 开源的 agent 工程框架：统一模型/embedding/向量库/工具/检索器组件；复杂编排见 LangGraph，开箱 harness 见 Deep Agents，生产观测见 LangSmith。
 related:
@@ -63,7 +65,7 @@ project_id: langchain
 - **与具身控制栈正交：** 四足/人形 **cmd_vel、策略网络、sim 物理** 仍由 RL/VLA/ROS 栈负责；LangChain 多出现在 **自然语言任务接口、安全模板检索、运维 runbook agent**（例：SafeHumanoid 式 FAISS 模板库在概念上接近 RAG，实现未必用 LC）。
 - **对照自研 agent 环：** [OpenClaw](./openclaw.md)、[ScienceDiscovery](./sciencediscovery.md) 文档明确 **不用 LangChain/LangGraph**——选型时需分清 **「集成广度」** vs **「单一运行时可控性」**。
 
-## 核心结构
+## 核心机制
 
 ### 生态分层（官方文档）
 
@@ -112,7 +114,9 @@ flowchart LR
 | **生产** | latency、retrieval hit rate、faithfulness；LangSmith 或自建 tracing |
 | **机器人项目** | 把 LC 放在 **语义/运维/agent 层**；真机安全闸门仍在 **Gateway / 运动 SDK**（对照 [Philia](./philia.md) 叙事） |
 
-### 源码运行时序图（最小 invoke）
+## 源码运行时序图
+
+对齐 [`langchain-ai/langchain`](https://github.com/langchain-ai/langchain)（`044f21ae`）主线包入口 `libs/langchain_v1/langchain/chat_models/__init__.py`（`init_chat_model`）：
 
 ```mermaid
 sequenceDiagram

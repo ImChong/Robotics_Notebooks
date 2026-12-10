@@ -106,9 +106,9 @@ flowchart LR
 | 上线 | `/ship` + 4 persona 并行 | code-reviewer / test-engineer / security-auditor / web-performance-auditor |
 | 本 wiki 维护 | 借鉴 `spec-driven-development` + `git-workflow-and-versioning` | **不能** 替代 `make ci-preflight` / ingest schema |
 
-### 源码运行时序图（`/build auto` 概念级）
+## 源码运行时序图
 
-官方仓 **已开源**；下列时序对齐 README 对 **`/build auto`** 的叙述（计划一次批准 →  autonomous 执行 → 每 task 仍 TDD + commit）：
+> 说明：[`addyosmani/agent-skills`](https://github.com/addyosmani/agent-skills)（快照 [`57d90c8b`](https://github.com/addyosmani/agent-skills/tree/57d90c8b)，`plugin.json` v0.6.19）主要交付编程代理用的 `skills/*/SKILL.md` 工作流规范、eval fixtures（`evals/fixtures/`）与辅助校验脚本（如 `skills/constraint-driven-development/scripts/quality-gate.mjs`），由目标编码宿主代理按命令路由执行；下列时序对应仓库 README 对 `/build auto` 工作流的编排契约（非独立后台守护进程）。
 
 ```mermaid
 sequenceDiagram

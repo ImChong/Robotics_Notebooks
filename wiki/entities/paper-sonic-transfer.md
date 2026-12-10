@@ -112,9 +112,9 @@ flowchart LR
 
 与 [Any2Any](./paper-any2any-cross-embodiment-wbt.md) 同是「对齐 + LoRA」，但本文对齐 **无可学参数**，LoRA **只进一个 decoder**。companion [冻结规划器页](https://sonic-agibot-x2.github.io/kplanner/) 把残差头放在输出侧——规划器有下游 tracker 当安全网；闭环 WBC 没有，校正必须进 decoder 隐状态。
 
-### 源码运行时序图
+## 源码运行时序图
 
-官方可运行入口是 [`meetsitaram/sonic-x2`](https://github.com/meetsitaram/sonic-x2) 的 **MuJoCo ONNX 回放**（归档见 [`sources/repos/sonic-x2.md`](../../sources/repos/sonic-x2.md)）。**不适用训练复现**（LoRA / Isaac Lab 脚本不在该仓）。
+官方可运行入口是 [`meetsitaram/sonic-x2@c9959443`](https://github.com/meetsitaram/sonic-x2/tree/c9959443) 的 **MuJoCo ONNX 回放**（归档见 [`sources/repos/sonic-x2.md`](../../sources/repos/sonic-x2.md)）。**不适用训练复现**（LoRA / Isaac Lab 脚本不在该仓）。
 
 ```mermaid
 sequenceDiagram

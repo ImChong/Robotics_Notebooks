@@ -11,6 +11,8 @@
 - **许可：** Apache License 2.0
 - **主语言：** TypeScript（pnpm monorepo）+ Python sidecar（MCP / PDF worker / Gateway 解释器环境）
 - **入库日期：** 2026-09-04
+- **通读：** 已完成
+- **核对范围：** 已核查 `openJiuwen-ai/sciencediscovery@e269669e` 目录与 `scripts/start-stack.sh`、`services/api/src/index.ts` 入口。
 - **一句话说明：** 面向科学研究的本地单用户 AI 工作台：文献 Connector、Bubblewrap 沙箱跑 Python/R/Shell、Node 内原生 agent 环拆解任务，产物走 CAS 溯源；默认只监听回环、单 bearer token、无 TLS。
 - **沉淀到 wiki：** [`wiki/entities/sciencediscovery.md`](../../wiki/entities/sciencediscovery.md)；平台总览见 [`wiki/entities/openjiuwen.md`](../../wiki/entities/openjiuwen.md)
 

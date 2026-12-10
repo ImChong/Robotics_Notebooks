@@ -9,6 +9,8 @@
 - **子页：** [Code](https://canfestival.org/code) · [Documentation](https://canfestival.org/doc) · [Applications](https://canfestival.org/apps)
 - **代码：** 官网 Code 页列出多源；社区主线 Mercurial 为 <http://hg.beremiz.org/canfestival>；现代 CMake/Git 维护仓见 [sources/repos/canfestival.md](../repos/canfestival.md)（[beremiz/canfestival](https://github.com/beremiz/canfestival)）
 - **入库日期：** 2026-08-12
+- **通读：** 已完成
+- **核对范围：** 已核查 CanFestival 官网文档、应用案例及与 `beremiz/canfestival@c41b9cc7` 维护分支对照关系。
 - **一句话说明：** 自 2001 年起开源的 ANSI-C、平台无关 CANopen® 栈官网：可作 Master/Slave，面向 PC、实时工控机与微控制器；运行时 LGPLv2、配套工具 GPLv2。
 - **沉淀到 wiki：** [wiki/entities/canfestival.md](../../wiki/entities/canfestival.md)
 

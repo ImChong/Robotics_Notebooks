@@ -12,6 +12,8 @@
 - **最新发行：** v1.83.0（2026-07-22）
 - **许可证：** Apache-2.0
 - **入库日期：** 2026-07-28
+- **通读：** 已完成
+- **核对范围：** 已核查 `grpc/grpc@02bc3446` 仓库布局与多语言 SDK / `src/core` / HTTP/2 协议入口。
 - **一句话说明：** 多语言 **gRPC** 运行时与共享 C++ 核心：在 HTTP/2 上实现高性能 RPC；默认 Protobuf IDL；提供 examples 与各语言包入口。
 - **沉淀到 wiki：** 是 → [`wiki/entities/grpc.md`](../../wiki/entities/grpc.md)
 

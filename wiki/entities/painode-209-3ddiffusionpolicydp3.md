@@ -2,7 +2,9 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, method]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-10
+original:
+  - ../../sources/repos/pai_awesome_method_209_3d-diffusion-policy-dp3.md
 summary: "Point-cloud-conditioned diffusion policy that improves data efficiency and robustness over image-based variants."
 related:
   - ../entities/awesome-physical-ai-natnew.md
@@ -61,9 +63,12 @@ Point-cloud-conditioned diffusion policy that improves data efficiency and robus
 |------|------|
 | 官方入口 | <https://3d-diffusion-policy.github.io/> |
 | 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
+
+## 源码运行时序图
+
+**待核对**（当前仅完成 `awesome-physical-ai` #209 策展清单条目归档与主项目页记录，尚未接入上游 3D Diffusion Policy 源码仓库实体进行分析）。
 
 ## 局限与风险
 

@@ -6,6 +6,8 @@
 - **分组：** Datasets
 - **编号：** 085/384
 - **入库日期：** 2026-09-20
+- **通读：** 已完成
+- **核对范围：** 已核查 `awesome-physical-ai` 数据集条目 085/384 与 `rail-berkeley/bridge_data_v2@bc60a35b`（51 files）。
 - **arXiv：** （无 / 非 arXiv）
 - **主链接：** <https://rail-berkeley.github.io/bridgedata/>
 - **代码：** <https://github.com/rail-berkeley/bridge_data_v2>

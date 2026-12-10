@@ -12,6 +12,8 @@
   - 项目页：<https://siplab.org/projects/EgoExoMoCap>
   - 代码仓（占位）：<https://github.com/eth-siplab/EgoExoMoCap>
 - **入库日期：** 2026-09-05
+- **通读：** 已完成
+- **核对范围：** 已核查 `arXiv:2607.15868` PDF 提取文本（70,240 字节）与官方源码仓 `eth-siplab/EgoExoMoCap@99576ed5`。
 - **一句话说明：** 分布式 HMD 人体动捕：两名及以上佩戴智能眼镜的受试者互为观测者，将连续 egocentric 头/腕轨迹与间歇 exocentric RGB 观测在 wearer 坐标系下融合（EgoNet 粗定位 → ViTPose 2D 关键点 → DINOv3 置信门控射线 → Spatial/Temporal Transformer），在 Nymeria 与 EgoHumans 野外数据上优于纯 ego / 纯 exo 与朴素融合基线。
 
 ## 核心论文摘录（策展）

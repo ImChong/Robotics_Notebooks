@@ -3,6 +3,8 @@ type: entity
 tags: [software, reinforcement-learning, api, benchmark, farama]
 status: complete
 updated: 2026-11-18
+original:
+  - ../../sources/repos/gymnasium.md
 related:
   - ../queries/embodied-eval-benchmark-selection-loop.md
   - ../methods/reinforcement-learning.md
@@ -75,7 +77,7 @@ flowchart TD
   q3 -->|"自研任务"| customEnv["继承 Env 后 register"]
 ```
 
-## 核心结构（读者心智模型）
+## 核心机制（读者心智模型）
 
 ### 从 MDP 到 Env：接口映射
 
@@ -143,9 +145,9 @@ env.close()
 | `gymnasium.Wrapper` | 不改底层代码即可改观测、奖励、动作缩放或记录视频 |
 | `make_vec()` | 同步/异步向量化环境，便于批量采样（CPU 侧常见） |
 
-### 单回合运行时序
+## 源码运行时序图
 
-节点名对齐官方文档的四个入口：`make` / `reset` / `step` / `render`。训练时通常把 `render_mode` 设为 `None` 以加速；评测或录视频再单独 `make(..., render_mode="human"|"rgb_array")`。
+节点名对齐 [`Farama-Foundation/Gymnasium@87e6a07d`](https://github.com/Farama-Foundation/Gymnasium/tree/87e6a07d) `gymnasium/core.py`（`Env` / `Wrapper`）及官方文档的四个入口：`make` / `reset` / `step` / `render`。训练时通常把 `render_mode` 设为 `None` 以加速；评测或录视频再单独 `make(..., render_mode="human"|"rgb_array")`。
 
 ```mermaid
 sequenceDiagram

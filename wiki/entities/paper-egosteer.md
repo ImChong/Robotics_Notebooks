@@ -2,7 +2,11 @@
 type: entity
 tags: [paper, vla, egocentric-video, dexterous-manipulation, world-model, flow-matching, dagger, teleoperation, human-robot-transfer, qwen, pku, psibot, upenn]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
+original:
+  - ../../sources/papers/egosteer_arxiv_2607_09701.md
+  - ../../sources/repos/egosteer.md
+  - ../../sources/repos/egosteer-robot-stack.md
 arxiv: "2607.09701"
 code: https://github.com/egosteer/egosteer
 related:
@@ -90,9 +94,9 @@ flowchart LR
   robot --> dag --> vla
 ```
 
-### 源码运行时序图
+## 源码运行时序图
 
-对齐 [`egosteer/egosteer`](https://github.com/egosteer/egosteer) README：`train.py` 训练与 `run_server.sh` 服务；真机侧见 [`egosteer/robot-stack`](https://github.com/egosteer/robot-stack)。
+对齐 [`egosteer/egosteer`](https://github.com/egosteer/egosteer)（`f6455b32`）README / `scripts/train_egosteer_fsdp2*.sh` / `scripts/run_server.sh`；真机侧见 [`egosteer/robot-stack`](https://github.com/egosteer/robot-stack)（`5af0c63f`）。
 
 ```mermaid
 sequenceDiagram

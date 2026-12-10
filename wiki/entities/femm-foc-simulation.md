@@ -45,7 +45,11 @@ summary: "FEMM-FOC-Simulation：开源教学仓，用定/转子 DXF + 已配置 
 - 成本接近零，比直接上 Maxwell/Motor-CAD 更适合 [力矩电机纵深 Stage 2](../../roadmap/depth-torque-motor-design.md) 入门。
 - 与 [Ironless](./ironless-qdd-actuator.md) 的静态 FEMM 对照互补：本仓强调 **随转子角变化的 FOC 转矩**。
 
-## 核心原理与源码运行时序图
+## 核心机制
+
+源码核对（`yoga-cycle/FEMM-FOC-Simulation@a7f9fd93` `resources/FOC_sim.lua`）：模型为 **14 极 12 槽**电机（1 机械度 = 7 电度），叠长约 **10 mm**，固定设 `I_d = 0`、`I_q = 20 A`，每步调用 `mo_blockintegral(22)`（Weighted Stress Tensor 转矩积分）输出离散角度—转矩表。
+
+## 源码运行时序图
 
 ```mermaid
 sequenceDiagram

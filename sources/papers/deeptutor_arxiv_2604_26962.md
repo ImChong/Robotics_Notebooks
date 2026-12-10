@@ -11,6 +11,8 @@
 - **作者：** Bingxi Zhao、Jiahao Zhang、Xubin Ren、Zirui Guo、Tianzhe Chu、Yi Ma、Chao Huang
 - **机构：** 香港大学（HKU）/ HKUDS 开源组织语境（以作者与 GitHub org 为准）
 - **入库日期：** 2026-08-31
+- **通读：** 已完成
+- **核对范围：** 已核查 `arXiv:2604.26962` PDF 提取文本（134,284 字节）及官方代码仓库 `HKUDS/DeepTutor@2f3eada2`。
 - **一句话说明：** 提出 **全开源 agentic 辅导框架**，统一引用落地的解题辅导与难度校准出题，并以静态知识 grounding + 动态 learner memory 的混合个性化引擎驱动自适应工作流；配套 **TutorBench** 与 profile-driven 学生模拟评测协议。
 
 ## 开源状态（步骤 2.5）

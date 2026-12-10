@@ -137,6 +137,10 @@ flowchart TB
 
 Water Flower、Tabletop Clearing、Cup Insertion、Power Plug Insertion、Pot Wiping、Tissue Pulling。
 
+## 源码运行时序图
+
+**待核对**（项目页 [phanes-lab.github.io/TouchWorld-website](https://phanes-lab.github.io/TouchWorld-website/) 仅提供 arXiv:2607.07287 PDF，截至 2026-12-10 仍未公开官方 GitHub 代码仓、权重或数据集入口）。
+
 ## 工程实践与开源状态
 
 - **项目页核查（2026-07-16）：** [phanes-lab.github.io/TouchWorld-website](https://phanes-lab.github.io/TouchWorld-website/) 资源区 **仅有 Paper 链至 arXiv PDF**；**未见** 官方 GitHub、Hugging Face 或数据集下载。**复现入口暂不可用**；后续若发布代码/权重，应补 `sources/repos/` 并更新本页。

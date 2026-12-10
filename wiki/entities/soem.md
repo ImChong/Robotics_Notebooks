@@ -3,6 +3,8 @@ type: entity
 tags: [repo, framework, ethercat, fieldbus, embedded, open-source, middleware, robotics, realtime, soem, rt-labs]
 status: complete
 updated: 2026-11-18
+original:
+  - ../../sources/repos/soem.md
 related:
   - ../concepts/ethercat-protocol.md
   - ../queries/ethercat-master-optimization.md
@@ -24,6 +26,10 @@ summary: "SOEM（Simple Open EtherCAT Master）是 OpenEtherCATsociety / RT-Labs
 # SOEM
 
 **SOEM（Simple Open EtherCAT Master）** 是面向实时嵌入式与通用 OS 的 **开源 EtherCAT MainDevice 库**：以 ANSI-C 实现用户态主站，通过 raw socket / 平台 nicdrv 独占网口收发过程数据。官方仓 [OpenEtherCATsociety/SOEM](https://github.com/OpenEtherCATsociety/SOEM)；介绍页 [openethercatsociety.github.io](https://openethercatsociety.github.io/)；由 [RT-Labs](http://www.rt-labs.com) 维护文档与商业支持。
+
+## 一句话定义
+
+**SOEM 是一个用 ANSI-C 编写、不依赖内核模块的用户态轻量级 EtherCAT 主站协议栈库，经 raw socket 独占网卡收发 PDO/SDO 并支持分布式时钟同步。**
 
 ## 英文缩写速查
 
@@ -77,9 +83,9 @@ flowchart TB
 
 典型复现：`cmake -DSOEM_BUILD_SAMPLES=ON` → `slaveinfo <ifname>` 确认拓扑 → 基于 `ec_sample` 接自己的 PDO / CiA 402 状态机。
 
-### 源码运行时序图
+## 源码运行时序图
 
-对齐 [OpenEtherCATsociety/SOEM](https://github.com/OpenEtherCATsociety/SOEM) 的 `samples/ec_sample`：映射完成后 RT 线程循环 `ecx_receive_processdata` →（可选）DC `ec_sync` → `ecx_send_processdata`。
+对齐 [`OpenEtherCATsociety/SOEM@49fc3492`](https://github.com/OpenEtherCATsociety/SOEM/tree/49fc3492) 的 `samples/ec_sample/ec_sample.c` 与 `src/ec_main.c`：映射完成后 RT 线程循环 `ecx_receive_processdata` →（可选）DC `ec_sync` → `ecx_send_processdata`。
 
 ```mermaid
 sequenceDiagram

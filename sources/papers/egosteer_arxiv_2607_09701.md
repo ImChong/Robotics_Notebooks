@@ -13,6 +13,8 @@
 - **作者：** Yifan Zhong\*、Zhang Chen\*、Tianrui Guan\*、Fanlian Zeng\*、Yuyao Ye、Tianjia He、Ka Nam Lui、Jiayi Li、Tingrui Zhang、Ruilin Yan、Xinhao Ji、Guangyu Zhao、Wenjie Lou、Jiayuan Zhang、Yuanpei Chen†、Yaodong Yang†（\*共一；†通讯）
 - **机构：** 北京大学人工智能研究院；PKU–PsiBot Joint Lab；宾夕法尼亚大学（UPenn，Zeng）
 - **入库日期：** 2026-07-23
+- **通读：** 已完成
+- **核对范围：** 已提取核读 `arXiv:2607.09701` PDF 全文（129,538 字节）与官方仓库 `egosteer/egosteer@f6455b32`、`egosteer/robot-stack@5af0c63f`、`egosteer/egosmith`。
 - **一句话说明：** 用 **EgoSmith** 把野外 egocentric 视频策展成 **9.6K h** 全标注预训练语料，经 **统一 Robot Stack**（遥操作 + HITL DAgger）与 **世界模型增强的 flow-VLA（EgoSteer）** 落地到双灵巧手，在 **40+** 自由语言任务上约 **75%** 成功率，并支持双具身长程 few-shot。
 
 ## 开源状态（步骤 2.5）

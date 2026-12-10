@@ -2,7 +2,10 @@
 type: entity
 tags: [foundation-model, llm, moonshot, coding-agents, multimodal, moe, open-source]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
+original:
+  - ../../sources/repos/kimi-k3.md
+  - ../../sources/papers/kimi_k3_tech_report.md
 related:
   - ../methods/muon.md
   - ../queries/real-robot-policy-autoresearch-harness.md
@@ -51,7 +54,7 @@ summary: "Kimi K3 是月之暗面 2.8T（激活 104B）、1M 上下文、原生�
 - **训练方法交叉：** K3 使用 **[Per-Head Muon](../methods/muon.md)**、Quantile Balancing、Stable LatentMoE 等，是 Moonshot 在 [Muon 规模化 LLM 训练](../entities/paper-muon-scalable-llm-training.md) 之后的工程延续。
 - **评测语境：** [ENPIRE](../methods/enpire.md) 的 AutoEnvBench 已跟踪 **Kimi Code** 系列 coding agent；K3 是同一产品线的旗舰推理后端。
 
-## 核心结构
+## 核心机制
 
 ### 架构主干
 
@@ -95,9 +98,9 @@ flowchart TB
 | **Knowledge work** | Kimi Work：多轮研究、交互可视化、Widgets / Dashboard |
 | **Multimodal** | 文本 + 图像 + 视频统一输入；motion design / 视频剪辑案例 |
 
-## 推理部署时序（开放权重）
+## 源码运行时序图
 
-官方推荐经 **vLLM / SGLang / TokenSpeed** 加载 HF 权重；GitHub 仓本身**无可运行训练脚本**。自托管最小路径：
+官方仓 [`MoonshotAI/Kimi-K3`](https://github.com/MoonshotAI/Kimi-K3)（`3cb39dfd`）发布 `README.md`、`k3_tech_report.pdf` 与 `LICENSE`；开放权重托管于 Hugging Face / ModelScope，推理运行时推荐使用 **vLLM / SGLang / TokenSpeed**（本仓库无独立训练脚本）。自托管推理最小路径：
 
 ```mermaid
 sequenceDiagram

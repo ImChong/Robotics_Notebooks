@@ -3,7 +3,10 @@ type: entity
 project_id: yolo26
 tags: [paper, computer-vision, object-detection, instance-segmentation, real-time, perception, robotics, ultralytics]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
+original:
+  - ../../sources/papers/yolo26_arxiv_2606_03748.md
+  - ../../sources/repos/ultralytics.md
 arxiv: "2606.03748"
 code: https://github.com/ultralytics/ultralytics
 code_scope: "YOLO26 模型家族与端到端 NMS-free/DFL-free 检测头、MuSGD/Progressive Loss/STAL 训练配方及 yolo26*.pt 权重"
@@ -113,7 +116,9 @@ COCO val2017 **Detection**（官方表 · T4 TensorRT10 · 单模型单尺度）
 | 许可 | **AGPL-3.0**；闭源产品需 Enterprise 或换栈 |
 | 对照 | 要 **DINOv2 域迁移** → [RF-DETR](./rf-detr.md)；要 **最大生态** → 本族 + [Ultralytics](./ultralytics.md) |
 
-### 源码运行时序图
+## 源码运行时序图
+
+对齐 [`ultralytics/ultralytics`](https://github.com/ultralytics/ultralytics)（`7124f21d`）与 `sources/repos/ultralytics.md` 中 `predict` / `export` 入口：
 
 ```mermaid
 sequenceDiagram

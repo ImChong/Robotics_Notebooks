@@ -12,6 +12,8 @@
 - **默认分支：** `master`
 - **最近推送：** 2025-03-25（含 Model F3 README 更新）
 - **入库日期：** 2026-07-26
+- **通读：** 已完成
+- **核对范围：** 已核查 `grablab/openhand-hardware@b10197dc` 仓库目录结构（861 files）及 `model f3` 等型号 CAD 布局。
 - **一句话说明：** OpenHand 各型号的 **SolidWorks + STL** CAD 仓库；打印件在对应文件夹 `.stl`，改型看 SolidWorks 装配；控制代码不在本仓，见 `openhand_node`。
 - **沉淀到 wiki：** 是 → [`wiki/entities/yale-openhand.md`](../../wiki/entities/yale-openhand.md)
 

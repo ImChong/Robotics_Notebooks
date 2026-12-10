@@ -12,6 +12,8 @@
 - **安装：** `pip install -e .` → `tennis-vision` CLI（Python 3.12 实测）
 - **项目页：** 无独立 `*.github.io`；以 GitHub README + [`docs/public/TECHNICAL_OVERVIEW.md`](https://github.com/HarshTomar1234/Tennis-Vision/blob/main/docs/public/TECHNICAL_OVERVIEW.md) 为入口
 - **入库日期：** 2026-09-05
+- **通读：** 已完成
+- **核对范围：** 已核查 `HarshTomar1234/Tennis-Vision@beef3daf` 中 `cli.py`、`trackers/tracknet_ball_tracker.py` 与 `court_line_detector/court_line_detector.py`。
 - **一句话说明：** 单路广播相机网球分析管线：TrackNet 检球、ResNet-50 球场 14 点 + 单应、YOLOv8x+ByteTrack 选球员，再做击球/弹跳检测、发球速度与闭合弹道三维重建；**测不到的数一律拒报**。
 - **为什么值得保留：** 为人形足球 / RoboCup / 体育 CV 提供 **第三人称广播视角** 对照，且把「单应只在拟合平面上有效」「重投影误差不能当有效性」「检测率 ≠ 定位精度」写成可复现的负结果。与本库 [Roboflow Sports](../../wiki/entities/roboflow-sports.md)、[场线检测](../../wiki/methods/soccer-field-line-detection.md)、[感知坐标后处理](../../wiki/concepts/perception-coordinate-postprocessing.md) 直接互补。
 - **开源状态（2026-09-05 核查）：** **已开源** — 训练/推理/评测脚本齐全，409 个 pytest；`tennis-vision download-models` 拉约 140 MB 权重。TrackNet 球权重版权未声明、不随仓再分发（从原作者仓拉取）。可选 [SAM 3D Body](https://github.com/facebookresearch/sam-3d-body) 权重走 Meta SAM License，默认关闭。球场微调权重在 Hugging Face [`Coddieharsh/tennis-court-keypoints`](https://huggingface.co/Coddieharsh/tennis-court-keypoints)。完整 TrackNet / TennisCourtDetector 评测集 >7 GB、不可再分发，见仓内 `datasets/README.md`。

@@ -11,6 +11,8 @@
 - **关联权重：** <https://huggingface.co/moonshotai/Kimi-K3>
 - **关联博客：** <https://www.kimi.com/blog/kimi-k3>
 - **入库日期：** 2026-07-27
+- **通读：** 已完成
+- **核对范围：** 已从 `MoonshotAI/Kimi-K3@3cb39dfd` 提取并核读 `k3_tech_report.pdf` 全文文本（190,302 字节）。
 - **一句话说明：** Kimi K3 官方技术报告：2.8T MoE（激活 **104B**）、KDA + AttnRes + Stable LatentMoE、预训练 / 后训练 RL、基础设施与评测；宣布 **完整开放权重**。截至入库日 **无 arXiv id**。
 
 ## 开源与可用性（与报告同步核查）

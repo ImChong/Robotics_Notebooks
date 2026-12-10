@@ -4,6 +4,8 @@ tags: [vla, inference, edge, jetson, open-source, infinigence, tsinghua, sjtu, r
 status: complete
 updated: 2026-11-07
 code: https://github.com/RLinf/APXinf-robo
+original:
+  - ../../sources/repos/apxinf-robo.md
 related:
   - ../methods/vla.md
   - ../methods/pi0-policy.md
@@ -78,9 +80,9 @@ flowchart TD
 
 **文内营销对照（双视角 π₀.₅ + FP8 + Thor）：** OpenPI 端侧 **~278 ms** → APXInf **~26 ms**（约 **10.7×**）。**官方 README 稳态 P50（224×224，10 flow steps）：** Thor FP8 **41.16 ms**；加 **onestep** 剪枝 **26.32 ms**——与文内 **26 ms** 量级一致。
 
-### 源码运行时序图
+## 源码运行时序图
 
-对齐 [`APXinf-robo` README](https://github.com/RLinf/APXinf-robo) **L2 policy + OpenPI serve** 路径：
+对齐 [`RLinf/APXinf-robo@6d324aac`](https://github.com/RLinf/APXinf-robo/tree/6d324aac) 与底层 Rust CUDA 引擎 [`infinigence/ApxInf@3146b51b`](https://github.com/infinigence/ApxInf/tree/3146b51b) **L2 policy + OpenPI serve** 路径：
 
 ```mermaid
 sequenceDiagram

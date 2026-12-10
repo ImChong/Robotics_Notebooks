@@ -13,6 +13,8 @@
 - **Homepage 字段：** <https://www.omnilink-agents.com/omnisim>
 - **默认分支：** `main`
 - **入库日期：** 2026-08-28
+- **通读：** 已完成
+- **核对范围：** 已核查 `omnilink-tech/omnisim@241b1aed` 中 `AGENTS.md`、`PROTOCOL.md` 及 `packages/omnisim-bridges/` 等模块入口。
 - **一句话说明：** Webots 的独立 Apache-2.0 fork：面向编码代理，用 HTTP/JSON + 一等 MCP 驱动场景与机器人；物理后端现为 **Newton 唯一**（ODE 已删除），默认 MuJoCo Warp，wgpu 实时光栅渲染。
 - **沉淀到 wiki：** 是 → [`wiki/entities/omnisim.md`](../../wiki/entities/omnisim.md)
 

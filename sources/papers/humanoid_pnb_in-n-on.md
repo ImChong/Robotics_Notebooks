@@ -8,6 +8,8 @@
 - **分类：** 06_Manipulation
 - **arXiv：** <https://arxiv.org/abs/2511.15704>
 - **入库日期：** 2026-07-10
+- **通读：** 已完成
+- **核对范围：** 已核查 `arXiv:2511.15704` PDF 提取文本（52,617 字节）与 `XiongyiCai/Human0@18874505`（4 files，仅 README 与展示视频）。
 - **项目页：** <https://xiongyicai.github.io/In-N-On/>
 - **代码：** <https://github.com/XiongyiCai/Human0>；数据 <https://huggingface.co/datasets/XiongyiC/PHSD>；模型 <https://huggingface.co/XiongyiC/Human0>
 - **开源核查（2026-09-28）：** 仓库 / 数据 / 模型已发布；README 未给训练与部署命令

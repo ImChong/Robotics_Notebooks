@@ -4,7 +4,7 @@ type: entity
 tags: [world-models, spatial-intelligence, generative-ai, 3dgs, 3d-reconstruction, real-to-sim, diffusion, transformer]
 status: complete
 arxiv: "2612.12474"
-updated: 2026-12-09
+updated: 2026-12-10
 original:
   - ../../sources/papers/worldlabs-atlas-arxiv-2612-12474.md
   - ../../sources/blogs/worldlabs_atlas_omni_world_model.md
@@ -144,7 +144,9 @@ flowchart LR
 
 **渲染与碰撞分开验收。** 3DGS 表示外观，并不自带碰撞；Atlas 网格任务从可见表面提取网格，也可另输出拟合碰撞盒 GLB。先用源图、补拍图或量测检查坐标尺度、地面连续性、窄口净空和碰撞代理边界，再考虑导入仿真。挡住相机的门后区域是推断，不是已扫描或可安全通行的空间。浏览器渲染已导出场景和 Frameboy 云端生成实时预览也不是同一条链路。
 
-### 官方客户端示例时序
+## 源码运行时序图
+
+（注：World Labs 官方未开源 Atlas 模型训练/推理源码与权重，本节对齐公开客户端工作流与 Viewfinder/CLI 交互。）
 
 对应官方 `atlas-splats` 的 CLI 调用与请求 JSON；不推测 Viewfinder 私有实现。下图未在本次实际发起生成或下载。
 

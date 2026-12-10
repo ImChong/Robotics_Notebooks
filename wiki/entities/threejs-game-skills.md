@@ -96,9 +96,9 @@ flowchart TD
   O --> P[证据 artifact + 风险报告]
 ```
 
-### 源码运行时序图
+## 源码运行时序图
 
-主仓 **已开源**（MIT）。下列时序对齐 README 与 `create_threejs_game.py` / QA 脚本：用户通过代理 prompt 驱动，脚本负责脚手架与验证机械步骤。
+主仓 **已开源**（[`majidmanzarpour/threejs-game-skills@04a71a7c`](https://github.com/majidmanzarpour/threejs-game-skills/tree/04a71a7c)，MIT）。下列时序对齐 README 与 `create_threejs_game.py` / QA 脚本：用户通过代理 prompt 驱动，脚本负责脚手架与验证机械步骤。
 
 ```mermaid
 sequenceDiagram

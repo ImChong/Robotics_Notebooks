@@ -10,6 +10,8 @@
 - **Physical AI 运行时：** https://github.com/openvinotoolkit/physicalai
 - **Hugging Face 预优化模型：** OpenVINO 模型集（文档首页入口）
 - **入库日期：** 2026-06-25；**续更：** 2026-09-09（2026.3 + Physical AI 专章复核）
+- **通读：** 已完成
+- **核对范围：** 已核查 OpenVINO 2026.3 文档索引与 `openvinotoolkit/openvino@efbb9104` / `openvinotoolkit/physicalai` 仓库布局。
 - **开源状态：** **已开源**（Apache 2.0；主仓 + physicalai + nncf + genai + model_server 等子仓）
 - **一句话说明：** Intel 开源的 **跨云/PC/边端/Physical AI** 推理工具包：将 ONNX、TensorFlow、Paddle、PyTorch 等模型 **转换或直连** 为 OpenVINO 表示，在 **Intel CPU/GPU/NPU** 上优化推理；**2026.3** 文档突出 **OpenVINO GenAI**、**OpenVINO Physical AI（机器人 VLA 部署）** 与 **OpenVINO Model Server**；亦常作为 [ONNX Runtime](../../wiki/entities/onnxruntime.md) 的 **OpenVINO EP** 后端。
 - **沉淀到 wiki：** [OpenVINO](../../wiki/entities/openvino.md)（延伸 runtime，与 TensorRT/MNN 并列选型）

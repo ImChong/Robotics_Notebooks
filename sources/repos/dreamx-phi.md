@@ -6,14 +6,12 @@
 - **许可：** MIT
 - **配套论文：** [arXiv:2608.13489](https://arxiv.org/abs/2608.13489) — [`sources/papers/dreamx_phi_arxiv_2608_13489.md`](../papers/dreamx_phi_arxiv_2608_13489.md)
 - **入库日期：** 2026-08-18
+- **通读：** 已完成
+- **核对范围：** 2026-12-10 复核 `AMAP-ML/DreamX-Phi@1ff8d394`（53 files，已发布推理代码），核查 `INFERENCE.md`、`infer.py`、`configs/ckpt6000.json`、`jf_world/` 与 `videox_fun/`。
 
 ## 一句话说明
 
-动作条件视频世界模型技术报告仓；权重与推理代码宣称赛后公开。
-
-## 仓库状态（2026-08-18 核查）
-
-仅 `.gitignore`、`LICENSE`、`README.md`（约 1.6 KB）。README 写明待 WorldArena 2.0 IROS Challenge 结束后发布。**结论：部分开源 / 占位。**
+动作条件视频世界模型官方仓，已发布本地推理入口 `infer.py` 与 `jf_world/` / `videox_fun/` 模块；Wan2.2 基座与 `ckpt-6000` 权重资产按 `INFERENCE.md` 另行获取。
 
 ## 与 wiki 的关系
 

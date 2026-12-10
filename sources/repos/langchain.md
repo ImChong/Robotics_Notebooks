@@ -9,6 +9,8 @@
 - **许可：** MIT（以仓库 `LICENSE` 为准）
 - **文档：** <https://docs.langchain.com/oss/python/langchain/overview>（见 [`sources/sites/langchain-docs.md`](../sites/langchain-docs.md)）
 - **入库日期：** 2026-09-29
+- **通读：** 已完成
+- **核对范围：** 已核查 `langchain-ai/langchain@044f21ae` monorepo `libs/langchain_v1/langchain/chat_models/__init__.py` 及 README Quickstart。
 - **一句话说明：** **Agent 工程平台**：用可互操作的组件与海量集成，把 LLM、工具、向量库、检索器串成 **agent 与 LLM 应用**；monorepo 内 `langchain_v1` 为当前主线包，复杂可控工作流推荐 **LangGraph**（独立仓），观测与评测走 **LangSmith** 生态。
 
 ## 开源边界（步骤 2.5）

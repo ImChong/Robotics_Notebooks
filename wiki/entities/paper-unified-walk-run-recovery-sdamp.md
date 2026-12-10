@@ -4,6 +4,8 @@ tags: [paper, humanoid, amp, locomotion, fall-recovery, unitree-g1, isaac-lab, p
 status: complete
 updated: 2026-12-08
 arxiv: "2605.18611"
+original:
+  - ../../sources/papers/unified_walk_run_recovery_sdamp_arxiv_2605_18611.md
 related:
   - ../overview/humanoid-amp-motion-prior-survey.md
   - ../overview/humanoid-rl-motion-control-body-system-stack.md
@@ -32,6 +34,10 @@ summary: "SD-AMP（arXiv:2605.18611）用投影重力门控在训练期切换 re
 # SD-AMP：统一走、跑与起身的对抗运动先验
 
 **State-Dependent Adversarial Motion Priors（SD-AMP）** 是香港大学（HKU）团队提出的统一人形控制框架（arXiv:2605.18611，2026）：在 **Unitree G1** 上用 **PPO + 状态相关 AMP** 训练**单一策略**，覆盖行走、跑步与 **俯卧/仰卧** 跌倒恢复，真机验证且**部署期无需显式模式命令**。核心是把经典 [AMP](../methods/amp-reward.md) 的全局参考分布换成**训练期投影重力门控**，使 recovery 与 locomotion 各走独立判别器。
+
+## 一句话定义
+
+**通过训练期投影重力门控（$|g_z + 1| > 0.6$）切换跌倒恢复判别器与速度条件运动判别器，仅用三条 LAFAN1 参考动作即可让 Unitree G1 单一 50 Hz ONNX 策略无缝覆盖走、跑与跌倒起身。**
 
 ## 核心信息
 
@@ -142,7 +148,21 @@ $g_z$ 为投影重力 $z$ 分量；阈值落在经验分布低占用区，作者
 | arXiv | <https://arxiv.org/abs/2605.18611> |
 | 官方代码 | **未发布** — arXiv HTML / abs **无** GitHub、Hugging Face 或项目页 Code 链 |
 | **第三方 code** | [AMP_mjlab](./amp-mjlab.md)（[`ccrpRepo/AMP_mjlab`](https://github.com/ccrpRepo/AMP_mjlab)）— **已开源**；工程侧 **统一 walk/run/recovery 单策略**，**单 AMP 判别器 + WalkRun/Recovery 分区参考**；**未实现** 本文 **双判别器 + \(\|g_z+1\|>0.6\) 重力门控** |
-| 源码运行时序图 | **不适用**（无官方可运行仓）；第三方训练–部署流程见 [AMP_mjlab](./amp-mjlab.md) Mermaid |
+
+## 工程实践
+
+- **训练配置：** Isaac Lab 并行仿真 + PPO，单帧 96 维本体观测（4 帧历史堆叠为 384 维），输出 29 维关节目标角经底层 PD 执行；仅需 LAFAN1 的 `walk1_subject1`、`run1_subject2` 与 `fallAndGetUp2_subject2` 三条重定向片段。
+- **部署边界：** 训练收敛后导出为 50 Hz ONNX 在 Unitree G1 板载 C++ FSM 运行；推理阶段无需运行判别器或显式切换行走/起身模式。
+- **第三方工程参照：** [`ccrpRepo/AMP_mjlab`](https://github.com/ccrpRepo/AMP_mjlab)（[`6c7a2947`](https://github.com/ccrpRepo/AMP_mjlab/tree/6c7a2947fccc973e4af8e6d90e550400f1b6fcfc)）提供了 `mjlab` + `rsl_rl/algorithms/amp_ppo.py` 的单判别器统一走跑起身实现及 `ccrpRepo/wbc_fsm` 部署接口。
+
+## 源码运行时序图
+
+**待核对**。已通读 `arXiv:2605.18611v1` 全文，作者未发布官方训练与部署代码仓库；表格中的第三方 [`ccrpRepo/AMP_mjlab`](https://github.com/ccrpRepo/AMP_mjlab)（[`6c7a2947`](https://github.com/ccrpRepo/AMP_mjlab/tree/6c7a2947fccc973e4af8e6d90e550400f1b6fcfc)）实现的是 `AMPPPO` 单判别器 + 延迟重置策略（详见 [AMP_mjlab](./amp-mjlab.md)），未实现本文双判别器与投影重力门控，故本页不以第三方仓替代官方时序图。
+
+## 局限与风险
+
+- **无官方代码：** 无法独立复现原论文的双判别器超参与 Isaac Lab 域随机化细节；安全加速模式（`[-1.5, 3.0]` m/s）需操作员显式开启。
+- **状态判据依赖倾角阈值：** $|g_z+1|>0.6$（约 37°）假设典型直立与跌倒姿态可分，遇斜坡或受外力卡住时仍需配合安全保护壳。
 
 ## 实验与评测
 

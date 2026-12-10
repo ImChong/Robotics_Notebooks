@@ -2,7 +2,10 @@
 type: entity
 tags: [paper, world-models, video-generation, action-conditioned, manipulation, alibaba]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
+original:
+  - ../../sources/papers/dreamx_phi_arxiv_2608_13489.md
+  - ../../sources/repos/dreamx-phi.md
 arxiv: "2608.13489"
 code: https://github.com/AMAP-ML/DreamX-Phi
 related:
@@ -52,7 +55,7 @@ summary: "DreamX-Phi 1.0（阿里 AMAP，arXiv:2608.13489）：动作条件视�
 |----|------|
 | **机构** | 阿里巴巴（Alibaba / AMAP） |
 | **骨干** | Wan2.2-TI2V-5B |
-| **开源** | **部分开源**（占位 README；权重待赛后） |
+| **开源** | **已开源推理源码**（[`AMAP-ML/DreamX-Phi`](https://github.com/AMAP-ML/DreamX-Phi) `1ff8d394`，含 `infer.py`、`jf_world/`、`videox_fun/`；Wan2.2 底座与 `ckpt-6000` 权重资产按 `INFERENCE.md` 另行准备） |
 
 ## 核心原理
 
@@ -76,9 +79,32 @@ flowchart LR
 
 | 项 | 建议 |
 |----|------|
-| 源码运行时序图 | **不适用**（截至入库日无可运行推理） |
 | 读榜 | 先看动作忠实/赛道名次，再看视频观感 |
 | 对照 | 与 Ctrl-World 一样，问「策略闭环能不能用」而不是「像不像」 |
+
+## 源码运行时序图
+
+对齐已开源官方仓 [`AMAP-ML/DreamX-Phi`](https://github.com/AMAP-ML/DreamX-Phi)（`1ff8d394`）本地推理入口 `infer.py`（默认preset `configs/ckpt6000.json`）、`jf_world/validation.py`、`jf_world/runtime.py` 与 `videox_fun/pipeline/pipeline_wan2_2_flow_ti2v.py`：
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor U as 开发者
+  participant Sh as run_h20_infer.sh
+  participant Inf as infer.py
+  participant Val as jf_world/validation.py
+  participant RT as jf_world/runtime.py<br/>+ Wan2.2 Flow/Camera TI2V
+  participant Out as 专用输出目录
+
+  U->>Sh: 准备 Wan2.2 基座与 ckpt-6000 权重并运行推理
+  Sh->>Inf: --base-model --checkpoint --input --output
+  Inf->>Val: load_input_records + validate_checkpoint/records
+  Inf->>RT: 加载 PRoPE SE(3) + 帧/光流/多臂条件
+  loop num_chunks 滚动生成
+    RT->>RT: Wan2.2 TI2V 多步或 DMD 少步去噪
+  end
+  RT->>Out: 写入预测未来帧序列与 rollout 记录
+```
 
 ## 实验与评测
 

@@ -142,9 +142,9 @@ sequenceDiagram
 
 这一路径说明了「异步」并非让模型更新与在途推理无协调地并发：Gateway 的 pause / drain 边界用于管理共享 GPU 上的权重更新。
 
-### 源码运行时序图
+## 源码运行时序图
 
-典型 **本地 Calc-X** 路径（[v1.0.1 固定提交](https://github.com/microsoft/agent-lightning/blob/8435586d147b4cf7bff33e687d7317149e79cbb8/examples/calc_x/run_local.sh)）：脚本依次启动服务、等待 `/healthz`、启动 local Controller，再调用 `train_calc_agent.py`。以下只核对源码，未运行训练或沙箱。
+典型 **本地 Calc-X** 路径（[v1.0.1 固定提交](https://github.com/microsoft/agent-lightning/blob/8435586d147b4cf7bff33e687d7317149e79cbb8/examples/calc_x/run_local.sh)，主仓 [`6a48944c`](https://github.com/microsoft/agent-lightning/tree/6a48944c)）：脚本依次启动服务、等待 `/healthz`、启动 local Controller，再调用 `train_calc_agent.py`。以下只核对源码，未运行训练或沙箱。
 
 ```mermaid
 sequenceDiagram

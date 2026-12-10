@@ -131,7 +131,9 @@ flowchart TB
   L --> H
 ```
 
-### 源码运行时序图
+## 源码运行时序图
+
+> 源码依据：[`isaac-sim/IsaacLab-Arena@ce15a0da`](https://github.com/isaac-sim/IsaacLab-Arena/tree/ce15a0da) `isaaclab_arena/cli/isaaclab_arena_cli.py` 与 `ArenaEnvBuilder` / `policy_runner.py`。
 
 ```mermaid
 sequenceDiagram

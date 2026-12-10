@@ -90,9 +90,9 @@ flowchart TD
 
 其中 `task` 与 `device` 为拆分后的逻辑层；图示表达**工作流可组合性**，并非声称训练脚本自动直接启动真机。`mujoco.sysid` 是额外的系统辨识工具链，可使用硬件轨迹修正动力学参数。
 
-### 源码运行时序图
+## 源码运行时序图
 
-已核对官方 `main` 入口、注册表、环境包装器和训练/部署分支（详见 [源码归档](../../sources/repos/mujoco_playground.md)）。下图按**两个独立 CLI 运行**绘制，而非臆造跨进程函数调用。
+已核对官方 `main`（[`google-deepmind/mujoco_playground@0f1d65e7`](https://github.com/google-deepmind/mujoco_playground/tree/0f1d65e7)）入口 `mujoco_playground/_src/cli.py`、注册表、环境包装器和训练/部署分支（详见 [源码归档](../../sources/repos/mujoco_playground.md)）。下图按**两个独立 CLI 运行**绘制，而非臆造跨进程函数调用。
 
 ```mermaid
 sequenceDiagram

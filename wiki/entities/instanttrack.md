@@ -66,7 +66,9 @@ flowchart LR
 
 复现先固定 `v1.4.1` 或上述提交，按 README 建环境、获取 G1 的 LAFAN1 重定向与资产，运行 `tools/test_env.py` 检查运动学和状态恢复。旧版 v1.2 的参数和权重规格不要直接套进 v1.3/1.4；研究历史结果应切回对应标签。对比 GPU 吞吐时固定仿真频率、并行环境、显存、编译缓存以及是否独占 GPU。
 
-### 源码运行时序图
+## 源码运行时序图
+
+对齐 [`Huy-Quang-Dao/instantTrack`](https://github.com/Huy-Quang-Dao/instantTrack)（`cf3dfd24`）：
 
 ```mermaid
 sequenceDiagram

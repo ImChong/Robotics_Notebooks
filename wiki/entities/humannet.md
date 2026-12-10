@@ -92,9 +92,9 @@ flowchart LR
 
 **复现建议：** 优先根据[Open-HumanWAM](paper-open-humanwam.md) 已有的模型训练、推理与评测入口，使用其 [50K 数据归档](../../sources/datasets/open-humanwam-50k.md)中的 LeRobot v3 格式和 subset index；不能默认能下载 HumanNet 全量 1M 小时。数据条款与代码 Apache-2.0 不应混用。
 
-### 源码运行时序图
+## 源码运行时序图
 
-**不适用（HumanNet 原始数据本体）：** 官方 main 文档仍将完整 HumanNet 数据下载及处理部署留作待发布事项，没有可核验的完整独立运行入口。上方 Mermaid 为论文管线抽象，不冒充运行源码。相关可运行训练/推理源码及其真实时序图见[Open-HumanWAM](paper-open-humanwam.md)独立分支。
+**不适用（HumanNet 原始数据本体）**。经核查 [`DAGroup-PKU/HumanNet@a41f9038`](https://github.com/DAGroup-PKU/HumanNet/tree/a41f9038)（`main` 分支），主仓当前公开的是 `src/dataset/rovid-x/`（`infer_depth_multi_gpu.py`、`infer_track_cotracker_multi_gpu.py`）及 RoVid-X 工具脚本，完整 1M 小时 HumanNet 数据下载与全套处理管线仍在 README TODO 中，无独立完整的端到端运行入口（`Open-HumanWAM` 训练代码分支 [`48389c97`](https://github.com/DAGroup-PKU/HumanNet/tree/48389c97) 见 [Open-HumanWAM](paper-open-humanwam.md)）。上方 Mermaid 为论文管线抽象，不冒充运行源码。
 
 ## 常见误区或局限
 

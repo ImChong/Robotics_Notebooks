@@ -12,6 +12,8 @@
 - **Stars：** ~13（2026-07-26 快照）
 - **最近推送：** 2022-02-10
 - **入库日期：** 2026-07-26
+- **通读：** 已完成
+- **核对范围：** 已核查 `grablab/openhand_node@a7feecf0` 中 `nodes/openhandNode.py` 与 `src/openhand_node/hands.py`。
 - **一句话说明：** OpenHand **活跃控制仓**：Python 对象 + ROS 节点，支持 **Model O / T / T42**；兼容 Dynamixel Protocol 1（RX/MX）与 Protocol 2（X 系列）；经 U2D2 + 外供电 hub 通信。
 - **沉淀到 wiki：** 是 → [`wiki/entities/yale-openhand.md`](../../wiki/entities/yale-openhand.md)（工程实践 / 控制栈）
 

@@ -8,6 +8,8 @@
 - **链接：** https://mscvprojects.ri.cmu.edu/f23team17/sample-page/
 - **项目索引：** https://mscvprojects.ri.cmu.edu/
 - **入库日期：** 2026-07-26
+- **通读：** 已完成
+- **核对范围：** 已核查 CMU MSCV F23 Team 17 项目页公开方法描述与硬件实验条件（无关联 GitHub 源码仓库）。
 - **一句话说明：** 用 DETR 做二维检测框、以框提示 SAM 得实例 mask，再经相机外参与位姿把 2D 标签投影到 3D 点云，作稀疏 LiDAR（如 VLP-16）室内伪标注与检测管线说明。
 - **沉淀到 wiki：** [cmu-mscv-semantic-3d-mapping](../../wiki/entities/cmu-mscv-semantic-3d-mapping.md)（site/项目实体）；[GO2 三维语义建图 Query](../../wiki/queries/go2-3d-semantic-mapping-sam-pipeline.md)
 

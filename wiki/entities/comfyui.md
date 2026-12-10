@@ -114,9 +114,9 @@ flowchart LR
   I --> AUG[视觉数据增强]
 ```
 
-### 源码运行时序图
+## 源码运行时序图
 
-主仓 **已开源**（GPL-3.0）。下列时序对齐 [固定源码 c43d1de](https://github.com/Comfy-Org/ComfyUI/tree/c43d1de3ed96be7a556a6d97aa6cba85b5e86065) 的 `server.py`、`main.py`、`execution.py` 和 API 示例；未运行模型。
+主仓 **已开源**（GPL-3.0）。下列时序对齐 [固定源码 c43d1de](https://github.com/Comfy-Org/ComfyUI/tree/c43d1de3ed96be7a556a6d97aa6cba85b5e86065) 的 `server.py`、`main.py`、`execution.py`（并于最新快照 [`4db96197`](https://github.com/Comfy-Org/ComfyUI/tree/4db96197) 复核 `main.py` 与 `execution.py` 入口一致）；未运行模型。
 
 ```mermaid
 sequenceDiagram

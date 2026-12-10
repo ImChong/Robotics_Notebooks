@@ -7,6 +7,8 @@
 - **仓库：** https://github.com/openvinotoolkit/openvino
 - **许可：** Apache License 2.0
 - **入库日期：** 2026-09-09
+- **通读：** 已完成
+- **核对范围：** 已核查 `openvinotoolkit/openvino@efbb9104` README 与 `src/bindings/python/` 接口结构。
 - **开源状态：** **已开源**（完整 C++/Python/C/Node.js 运行时、转换器、样例与开发者文档）
 - **一句话说明：** Intel 开源的 **深度学习推理优化与部署工具包**：将 PyTorch、TensorFlow、ONNX、PaddlePaddle、JAX/Flax、TFLite 等训练产物 **转换或直连** 为 OpenVINO 模型，在 **Intel CPU / GPU / NPU**（及 ARM CPU）上执行硬件加速推理；配套 **NNCF 压缩**、**GenAI**、**Physical AI 机器人运行时** 与 **Model Server** 生态。
 - **沉淀到 wiki：** [OpenVINO](../../wiki/entities/openvino.md)

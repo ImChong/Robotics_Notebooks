@@ -8,6 +8,8 @@
 - **Stars / Forks：** 372 / 96（2026-09-05）
 - **许可：** CERN-OHL-S-2.0（CERN Open Hardware Licence Version 2 — Strongly Reciprocal）
 - **入库日期：** 2026-09-05
+- **通读：** 已完成
+- **核对范围：** 已核查 `Arrow-air/project-quiver@7b36f70c` 仓库结构（1,189 files）、`README.md` 与 `src/quiver/`、`src/pcb/` 模块。
 - **一句话说明：** Arrow Air 的 **25 kg MTOW** 开源模块化四旋翼：三接口热插拔载荷、四块可单独更换的定制 PCB、build123d 参数化 CAD + KiCad + 装配文档；飞控跑 **ArduPilot**（Pix32 V6），地面站走 QGroundControl / Mission Planner。
 - **项目页：** [arrowair.com/quiver](https://arrowair.com/quiver)（归档：[arrowair-quiver.md](../sites/arrowair-quiver.md)）
 - **代码：** https://github.com/Arrow-air/project-quiver

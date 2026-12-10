@@ -6,6 +6,8 @@
 - **分组：** Hardware & Actuation
 - **编号：** 151/384
 - **入库日期：** 2026-09-20
+- **通读：** 已完成
+- **核对范围：** 已核查 `awesome-physical-ai` 硬件条目 151/384 元数据及 GelSight Mini 官方入口，确认非开源策略代码仓库。
 - **arXiv：** （无 / 非 arXiv）
 - **主链接：** <https://www.gelsight.com/gelsightmini/>
 - **代码：** 未在清单中标注
