@@ -10,6 +10,8 @@
 - **入库日期：** 2026-08-19
 - **抓取方式：** [Agent Reach](https://github.com/Panniantong/Agent-Reach) v1.5.0 + `wechat-article-for-ai`（Camoufox）；`--no-images`；Jina Reader 对该链接触发微信 CAPTCHA，未采用
 - **原始抓取落盘：** [`sources/raw/wechat_embodied_station_world_model_exec_10_papers_2026-08-19.md`](../raw/wechat_embodied_station_world_model_exec_10_papers_2026-08-19.md)
+- **核对范围：** Camoufox 全文抓取与 `sources/raw/` 归档校验，对应 10 篇独立 `paper-*` 实体映射与开源状态标注。
+- **通读：** 已完成
 - **一句话说明：** 汇总 10 篇近期具身/机器人论文（文内均给项目页或代码链），主线从「看懂场景」推进到 **跨本体世界模型、社会/类人导航、空间记忆、开词汇主动感知、合成数据真机裁决、SMPC 示范 + 稀疏 RL、统一 VLA token 流、运动提示与手部可见性**；**10/10 均有独立 `paper-*` 详情节点**（本 ingest **新建 6**、**既有 complete 4**；同一 arXiv **不重复造页**）。
 
 ## 核心摘录（归纳，非全文）

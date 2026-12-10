@@ -2,7 +2,7 @@
 type: overview
 tags: [overview, motion-control, cpp, open-source, trajectory-generation, ethercat, ros2, wechat]
 status: complete
-updated: 2026-11-03
+updated: 2026-12-10
 related:
   - ../entities/ruckig.md
   - ../entities/plcopen-pyplcopen.md
@@ -12,6 +12,8 @@ related:
   - ../methods/model-predictive-control.md
 sources:
   - ../../sources/blogs/wechat_qt_adventure_cpp_motion_control_libs_2026-11-02.md
+original:
+  - ../../sources/blogs/wechat_qt_adventure_cpp_motion_control_libs_2026-11-02.md
 summary: "Qt历险记 C/C++ 运动控制开源库清单的阅读坐标：14 个有仓库 / 官方文档的项目逐个回到一手资料核对（LICENSE / README / 官方文档 / 论文），新建 7 / 复用 7 个节点，并列出文章与一手资料不一致之处（Ruckig 许可、pyplcopen 许可与名称、SOEM 双许可等）。"
 ---
 
@@ -19,7 +21,7 @@ summary: "Qt历险记 C/C++ 运动控制开源库清单的阅读坐标：14 个�
 
 > **本页定位**：为 [C/C++ 运动控制开源库分类整理](https://mp.weixin.qq.com/s/RIXXIltQ0ABoBO_OVLZTZw)（Qt历险记，2026-11-02）提供一手资料核对后的阅读坐标。文章是转述式清单、没有给出处，本页对每个项目都回到仓库 LICENSE / README 或官方文档核对；**以一手资料为准，文章说法仅作对照**。
 
-## 一句话观点
+## 一句话定义
 
 **这份清单能用，但「许可」和「实时 / 可用性」两列不能直接信：Ruckig 与 pyplcopen 的许可写错，Ruckig 社区版带中间路点不是实时的，pyplcopen 的 EtherCAT 尚未完成，SOEM 商用需商业许可。**
 
@@ -33,12 +35,12 @@ summary: "Qt历险记 C/C++ 运动控制开源库清单的阅读坐标：14 个�
 | MPC | Model Predictive Control | 模型预测控制 |
 | FOC | Field-Oriented Control | 磁场定向控制 |
 
-## 为什么单独做这张地图
+## 为什么重要（为何单独做这张地图）
 
 - 文章把许可当「选型快照」给出，但其中有一手资料不支持的说法；运动控制库的许可（尤其 GPL / 双许可）与「社区版 vs Pro 版」直接影响能否商用与能否硬实时。
 - 全库已有 7 个相关节点分散在各处，新增 7 个后需要统一入口。
 
-## 项目一览（许可为一手核对结果）
+## 核心原理与项目一览（许可为一手核对结果）
 
 | 项目 | 类别 | 节点 | 状态 | 许可（核查） |
 |------|------|------|------|--------------|
@@ -59,7 +61,7 @@ summary: "Qt历险记 C/C++ 运动控制开源库清单的阅读坐标：14 个�
 
 > 「WBC Whole-Body Control」文章只给通用名、无仓库，不能对应唯一项目，请见概念页 [全身控制](../concepts/whole-body-control.md)。
 
-## 文章选型建议与核对
+## 工程实践（文章选型建议与核对）
 
 | 场景 | 文章建议 | 核对 |
 |------|----------|------|
@@ -81,6 +83,10 @@ flowchart TD
     Traj -.-> Note1["注意: Ruckig 带中间路点实时需 Pro; pyplcopen EtherCAT 未开工"]
 ```
 
+## 局限与风险
+
+- 原文属二手转述清单且未列仓库出处，部分许可与实时性声明（如 Ruckig 中间路点实时性、SOEM 商用双许可、pyplcopen EtherCAT 完成度）与上游仓库存在偏差。
+
 ## 关联页面
 
 - [全身控制](../concepts/whole-body-control.md)
@@ -90,3 +96,8 @@ flowchart TD
 ## 参考来源
 
 - [wechat_qt_adventure_cpp_motion_control_libs_2026-11-02.md](../../sources/blogs/wechat_qt_adventure_cpp_motion_control_libs_2026-11-02.md)
+
+## 推荐继续阅读
+
+- [Ruckig 实体页](../entities/ruckig.md)
+- [SOEM 用户态 EtherCAT 主站](../entities/soem.md)

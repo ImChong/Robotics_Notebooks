@@ -8,6 +8,8 @@
 - **编号：** 074/564
 - **入库日期：** 2026-09-25
 - **arXiv：** 2112.10752
+- **通读：** 已完成
+- **核查说明：** 已提取并核对 `arXiv:2112.10752`（Latent Diffusion Models）论文 PDF 全文及 RCL 清单条目。
 - **出处：** CVPR 2022
 - **提交日：** —
 - **论文：** <https://openaccess.thecvf.com/content/CVPR2022/html/Rombach_High-Resolution_Image_Synthesis_With_Latent_Diffusion_Models_CVPR_2022_paper.html>

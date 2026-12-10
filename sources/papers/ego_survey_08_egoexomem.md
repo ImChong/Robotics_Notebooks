@@ -10,6 +10,8 @@
 - **代码/项目：** <https://github.com/RuipingL/EgoExoMem>
 - **索引来源：** [wechat_embodied_ai_lab_ego_9_papers_survey.md](../blogs/wechat_embodied_ai_lab_ego_9_papers_survey.md)（<https://mp.weixin.qq.com/s/4JQ1xa-cJ7J1ep_e4txNnA>）
 - **入库日期：** 2026-06-01
+- **通读：** 已完成
+- **核查说明：** 已核对 `arXiv:2605.18734v2` PDF 摘要、引言与 §4 E2-Select 算法公式及 `RuipingL/EgoExoMem @ c5fb50a`。
 - **一句话说明：** 同步 ego-exo 视频上的跨视角记忆推理；提醒 Ego 需 Exo 补全空间结构。
 
 ## 核心摘录（策展，非全文）

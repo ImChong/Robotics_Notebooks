@@ -18,6 +18,7 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2503_10370_lumos-language-conditioned-imitation-lea.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original: ../../sources/papers/sun_awesome_wm_2503_10370_lumos-language-conditioned-imitation-lea.md
 ---
 
 # LUMOS
@@ -105,7 +106,28 @@ Language-conditioned imitation learning with world models.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **世界模型与想象空间策略解耦训练**：官方仓（`nematoli/lumos @ 1d23fbe`）先以 `scripts/preprocess_calvin_dataset.py` 与 `scripts/train_wm.py`（`config/train_wm.yaml`）训练 `lumos/world_models` RSSM 世界模型，再通过 `scripts/featurizer.py`、`scripts/train_ag.py`（`config/train_ag.yaml`）在想象 rollout 中优化 `actor_critic` 行为策略，最后由 `scripts/evaluate_policy.py` 执行 CALVIN 评测。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    participant Prep as scripts/preprocess_calvin_dataset.py
+    participant WM as scripts/train_wm.py & lumos/world_models
+    participant AG as scripts/train_ag.py & lumos/behavior_models
+    participant Eval as scripts/evaluate_policy.py
+
+    Note over Prep,Eval: 依据 nematoli/lumos @ 1d23fbe
+    Prep->>WM: 生成 CALVIN 多视角/语言特征分片供 wm_disk_dataset 读取
+    WM->>WM: 依据 config/train_wm.yaml 训练潜空间世界模型（RSSM）
+    WM-->>AG: featurizer.py 导出世界模型潜特征并冻结编码
+    AG->>AG: 依据 config/train_ag.yaml 在想象 rollout 中训练 actor_critic 与 goal_encoders
+    AG-->>Eval: 加载评估 checkpoint 在 CALVIN 长程任务上测量成功率
+```
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

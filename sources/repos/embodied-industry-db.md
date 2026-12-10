@@ -4,6 +4,8 @@
 - **类型**：repo / 结构化产业数据库 + 入库工具链
 - **维护方**：MasashiToda1（独立维护；上游 README 致谢 ImChong/Robotics_Notebooks 与 RealXiaoze/humanoid-motion-intelligence）
 - **收录日期**：2026-09-23
+- **通读：** 已完成
+- **核查说明：** 已核对 `MasashiToda1/embodied-industry-db @ 7ba6306` README、仓库结构与静态站点入口。
 - **Stars / Forks（入库核查）**：3 ★ / 0 forks
 - **许可**：数据与文档 **CC BY 4.0**；代码 **MIT**
 - **在线站点**：<https://embodied.menily.ai>（GitHub Pages，纯静态）

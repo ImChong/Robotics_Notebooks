@@ -9,6 +9,8 @@
 - **IJRR DOI：** <https://doi.org/10.1177/0278364915592961>
 - **作者：** Raphael Deimel, Oliver Brock（TU Berlin，Robotics and Biology Lab）
 - **入库日期：** 2026-07-20
+- **通读：** 已完成
+- **核查说明：** 已核对 RSS 2014 官方开放获取 PDF（`roboticsproceedings.org/rss10/p18.pdf`，Deimel & Brock）全文设计与抓取实验。
 - **奖项：** RSS 2026 Test of Time Award
 - **一句话说明：** 高度顺应性欠驱动气动拟人手；少量气动执行器通过自然机械耦合 + 接触力学自适应抓取；轻量安全廉价；奠定后续软体手（RBO Hand 系列）研究基础；RSS 2026 Test of Time Award 肯定十二年影响。
 

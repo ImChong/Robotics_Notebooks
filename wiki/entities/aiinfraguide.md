@@ -79,7 +79,7 @@ flowchart TD
   J --> L["验证 TTFT、TPOT、吞吐、显存"]
 ```
 
-### 官方文档站源码运行时序图
+## 源码运行时序图
 
 以下时序**仅描述已核对的 Astro 站点路径**：`package.json` 的 `npm run dev`、`src/content/config.ts` 的 Markdown glob loader、`src/pages/guides/[...slug].astro` / `src/pages/cuda/[...slug].astro` 的 `getCollection` 和 `GuideContent`。不是 CUDA Kernel、vLLM 或训练框架的执行时序；也没有宣称已经在本地运行网站。
 

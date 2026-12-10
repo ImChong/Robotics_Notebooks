@@ -12,6 +12,7 @@ related:
   - ../overview/sim-platforms-decade-technology-map.md
 sources:
   - ../../sources/blogs/wechat_shenlan_sim_platforms_top8_decade.md
+original: ../../sources/blogs/wechat_shenlan_sim_platforms_top8_decade.md
 summary: "LLM 驱动的机器人任务与场景自动生成框架：程序化扩展仿真任务与训练数据，面向 VLA 等数据饥渴范式，减轻人工环境搭建成本。"
 ---
 
@@ -42,7 +43,7 @@ summary: "LLM 驱动的机器人任务与场景自动生成框架：程序化扩
 
 [十年仿真盘点](../../sources/blogs/wechat_shenlan_sim_platforms_top8_decade.md) 将其与 CARLA、Genesis 等并列为 **近年各方向重要贡献**。
 
-## 核心结构/机制
+## 核心原理与结构/机制
 
 - **LLM 规划层**：任务语言 → 结构化场景/技能规格。
 - **仿真执行层**：调用仿真器运行并记录轨迹。
@@ -58,7 +59,12 @@ flowchart LR
     F -->|"通过"| D["多样化合成演示轨迹 (供 VLA / IL 训练)"]
 ```
 
-## 常见误区或局限
+## 工程实践
+
+- **后端对接要点：** 实际复现时需依据任务类型选择对应仿真后端（如刚体/关节操作常用 [SAPIEN](./sapien.md) 或 [Genesis](./genesis-sim.md)），并确认关节驱动参数、相机位姿与物理步长配置。
+- **自动筛选不可跳过：** 建议先跑小批量生成脚本验证成功率阈值与动作轨迹连续性，再放大规模采集演示数据用于下游训练。
+
+## 局限与风险：常见误区或局限
 
 - **误区：RoboGen = 新物理引擎** — 它是 **数据生成框架**，依赖既有仿真后端。
 - **局限：物理可行性** — 生成任务须经仿真验证；高保真日常活动评测见 [BEHAVIOR-1K](./behavior-1k.md)。

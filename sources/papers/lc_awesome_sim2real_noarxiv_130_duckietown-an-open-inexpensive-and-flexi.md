@@ -7,6 +7,8 @@
 - **编号：** 130/139
 - **入库日期：** 2026-09-18
 - **arXiv：** （无 / 非 arXiv）
+- **通读：** 已完成
+- **核查说明：** 已检出 `LongchaoDa/AwesomeSim2Real @ 8bad5c3` 对应条目并核对 Duckietown 官方站及文档（`duckietown.com` / `docs.duckietown.org`）。
 - **出处：** IEEE International Conference on Robotics and Automation
 - **论文：** <https://ieeexplore.ieee.org/document/7989179>
 - **代码：** 未在清单中标注

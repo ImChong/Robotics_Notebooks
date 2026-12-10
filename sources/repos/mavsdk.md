@@ -7,6 +7,8 @@
 - **链接：** https://github.com/mavlink/MAVSDK
 - **Stars：** ~0.9k（2026-05）
 - **入库日期：** 2026-05-27
+- **通读：** 已完成
+- **核查说明：** 已核查 `mavlink/MAVSDK @ b248d96` README 与 C++ Offboard 核心源码入口。
 - **一句话说明：** 面向 MAVLink 兼容飞控（PX4、ArduPilot）的 C++20 库与多语言绑定，提供高层异步 API（起飞、任务、Offboard、遥测订阅）。
 - **沉淀到 wiki：** [mavsdk](../../wiki/entities/mavsdk.md)、[multirotor-simulation-planning-control-stack](../../wiki/overview/multirotor-simulation-planning-control-stack.md)
 

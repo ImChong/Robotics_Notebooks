@@ -9,6 +9,8 @@
 - **Brev Deploy：** https://brev.nvidia.com/launchable/deploy/now?launchableID=env-35JP2ywERLgqtD0b0MIeK1HnF46
 - **许可证：** Other（GitHub API：`NOASSERTION`；部署需接受 [Isaac Sim Additional Software License](https://www.nvidia.com/en-us/agreements/enterprise-software/isaac-sim-additional-software-and-materials-license/)）
 - **入库日期：** 2026-09-06
+- **通读：** 已完成
+- **核查说明：** 已核查 `isaac-sim/isaac-launchable @ 16d908f` README、Compose 容器编排与 Brev Deploy 入口。
 - **一句话说明：** 浏览器内跑 Isaac Lab + Isaac Sim 的 Brev Launchable 模板：VS Code 开发 tab + Kit App Streaming `/viewer` 视口；Docker 钉 **Lab 3.0.0-beta2-post1**、**Sim 6.0.1**；仅学习用途，按小时计费。
 - **代码：** https://github.com/isaac-sim/isaac-launchable（**已开源** 仓库可 fork；Isaac/Sim 组件受 NVIDIA 许可约束）
 - **沉淀到 wiki：** [`wiki/entities/isaac-launchable.md`](../../wiki/entities/isaac-launchable.md)

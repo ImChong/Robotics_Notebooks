@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_2608_00793_dynamicwam-dual-path-motion-conditioning.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+original: ../../sources/papers/rcl_awesome_wam_2608_00793_dynamicwam-dual-path-motion-conditioning.md
 ---
 
 # DynamicWAM
@@ -98,7 +99,33 @@ We propose DynamicWAM, a compact WAM for dynamic object manipulation with dual-p
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **阶段化训练与配置注入**：官方仓库（`Autumn1337/DynamicWAM @ db91c4f`）通过 `scripts/train.py` 分发 `stage1_pca`、`stage1`、`stage2`、`stage3` 四阶段，未传 `--config` 时默认挂载 `configs/absolute_motion_v2.yaml`；数据准备需先执行 `scripts/precompute_language.py` 与 `scripts/precompute_motion.py`。
+- **DOMINO Level 1 可断点评测**：`scripts/eval_domino.py` 调用 `run_domino_level1_suite.py`，内置多卡任务聚合校验（`valid_task_aggregate`）与同步部署流适配器（`deploy_policy_sync_flow.py`），适合长时间 35 任务套组恢复执行。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    participant CLI as scripts/precompute_*.py / train.py / eval_domino.py
+    participant Prep as dynamicwam.training.data / prepare_stage1_pca
+    participant Trainer as run_video_action_training
+    participant Model as CompactWan / DistillHeads + VideoActionObjective
+    participant Eval as run_domino_level1_suite & ciwam.adapters.domino
+
+    Note over CLI,Eval: 依据 Autumn1337/DynamicWAM @ db91c4f（MIT）
+    CLI->>Prep: 预处理（language / absolute motion / pack_dataset / stage1_pca）
+    Prep-->>Trainer: 返回打包训练分片与 Stage-1 PCA 基
+    CLI->>Trainer: train.py <stage1|stage2|stage3> --config absolute_motion_v2.yaml
+    Trainer->>Model: 前向双路径运动条件化与蒸馏/联合视频动作损失
+    Model-->>Trainer: 返回 checkpoint 供 stage1->stage2->stage3 递进
+    CLI->>Eval: eval_domino.py 启动 35 任务 DOMINO Level 1 评测
+    Eval->>Model: 通过 ciwam.wam.policy 与 deploy_policy_sync_flow 推理动作块
+    Eval-->>CLI: 写入每任务 JSON 聚合结果
+```
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

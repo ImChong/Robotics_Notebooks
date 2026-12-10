@@ -8,6 +8,8 @@
 - **分类：** 06_Manipulation
 - **arXiv：** <https://arxiv.org/abs/2503.13441>
 - **入库日期：** 2026-07-10
+- **通读：** 已完成
+- **核查说明：** 已核对 `arXiv:2503.13441` PDF 全文 HAT 模型/PH2D 数据实验与 `RogerQi/human-policy` 开源入口。
 - **项目页：** <https://human-as-robot.github.io/>
 - **代码：** <https://github.com/RogerQi/human-policy>；数据 <https://huggingface.co/datasets/RogerQi/PH2D>
 - **开源核查（2026-09-28）：** 已开源——训练框架、MuJoCo rollout、人类数据采集脚本与 PH2D 数据均公开

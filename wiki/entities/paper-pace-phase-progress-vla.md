@@ -15,6 +15,7 @@ related:
 sources:
   - ../../sources/papers/pace-phase-progress-vla_arxiv_2608_15026.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part4.md
+original: ../../sources/papers/pace-phase-progress-vla_arxiv_2608_15026.md
 summary: "PACE（VLA 长程信用）（arXiv:2608.15026）：融合局部视觉–动作变化识别阶段与进度，修正剩余代价并为每步生成信用；先保护预训练再高信用增强推理。"
 ---
 
@@ -89,6 +90,14 @@ flowchart TD
 |------|----------|
 | [第四篇技术地图](../overview/vla-weekly-trends-2026-08-10-part4-technology-map.md) | 同批 14 篇横向索引；本文属 **长程记忆** |
 | [VLA 方法页](../methods/vla.md) | 单篇机制细节以原文为准 |
+
+## 工程实践
+
+- **GLC-Critic 与 PPD 覆盖率自适应路由**：依据 `arXiv:2608.15026`，GLC-Critic 结合局部窗口相邻帧运动差分、阶段头 $z_t$ 与阶段进度头 $p_t$ 修正分布式剩余代价期望并输出按任务分位数归一化的步级信用 $s_t$；后训练阶段由 PPD 依据当前 rollout 成功率（约 50% 阈值）在 PR-CFG（仅正信用残差引导）与 FACD（正/负信用加 0.3 条件丢弃）之间可逆切换。
+
+## 局限与风险
+
+- **阶段标注依赖与开源状态待核实**：GLC-Critic 对局部视觉–动作变化的感知能力受腕部/第三视角遮挡及分位数重标注噪声影响，且在极低基线覆盖率下若负信用样本过早注入可能破坏预训练 VLA 先验；截至整理日官方代码尚未确认开源，指标以原文 PDF 为准。
 
 ## 结论
 

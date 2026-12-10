@@ -8,6 +8,8 @@
 - **链接：** https://github.com/hasaneyldrm/exercises-dataset
 - **配套应用：** [LogPress](https://github.com/hasaneyldrm/logpress-public)（AI 辅助健身记录；本仓为其 exercise data layer）
 - **入库日期：** 2026-07-23
+- **通读：** 已完成
+- **核查说明：** 已检出 `hasaneyldrm/exercises-dataset @ 7455efa` 核对 `README.md` 与仓内静态目录结构。
 - **一句话说明：** 面向健身 App / 推荐 / 识别原型的 **结构化动作目录**：1,324 条记录含部位、器械、目标肌群、10 语说明与逐步步骤，并附 180×180 缩略图与动画 GIF（媒体 © Gym visual，非 MIT）。
 - **开源状态：** **已开源（分层许可）** — 代码、JSON 结构与说明文本为 **MIT**；`images/`、`videos/` 媒体 © [Gym visual](https://gymvisual.com/)，以仓库 `LICENSE` 媒体例外 + `NOTICE.md` 为准，克隆仓库 **不** 自动授予媒体商用/再分发权。
 - **沉淀到 wiki：** 是 → [`wiki/entities/exercises-dataset.md`](../../wiki/entities/exercises-dataset.md)

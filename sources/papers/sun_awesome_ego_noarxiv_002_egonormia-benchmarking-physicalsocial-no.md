@@ -9,6 +9,8 @@
 - **arXiv：** （无 / 非 arXiv）
 - **出处：** ACL 2025 Findings
 - **论文：** <https://aclanthology.org/2025.findings-acl.985/>
+- **通读：** 已完成
+- **核查说明：** 已核对 ACL 2025 Findings 开放获取论文 PDF（1,853 题物理–社会规范评测集、NormThinker RAG 与完整定量指标）。
 - **代码：** 未在清单中标注
 
 - **Highlights（清单）：** Constructs a norm understanding benchmark with **1,853 multiple‑choice questions** covering seven norm categories (safety, privacy, proxemics, politeness, cooperation, coordination/proactivity, and communication/readability). Evaluation shows that state‑of‑the‑art VLMs achieve only **54%** on EgoNormia, revealing si...

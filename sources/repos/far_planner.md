@@ -10,6 +10,8 @@
 - **机构：** Carnegie Mellon University Robotics Institute（CMU）
 - **入库日期：** 2026-07-23
 - **开源状态：** **已开源**
+- **核对范围：** 核对 [`MichaelFYang/far_planner`](https://github.com/MichaelFYang/far_planner) @ `3776b83b`、`arXiv:2110.09460` PDF 及 [CMU Exploration 站](https://www.cmu-exploration.com/)。
+- **通读：** 已完成
 - **一句话说明：** 基于动态可见图（visibility graph）的快速可尝试路径规划：多边形障碍表示、局部/全局双层图更新，支持已知图与未知环境 attemptable 导航。
 - **沉淀到 wiki：** [far-planner](../../wiki/entities/far-planner.md)、[autonomous-exploration](../../wiki/tasks/autonomous-exploration.md)
 

@@ -7,6 +7,8 @@
 - **作者：** Yuval Tassa, Yotam Doron, Alistair Muldal, Tom Erez, Yazhe Li, Diego de Las Casas, David Budden, Abbas Abdolmaleki, Josh Merel, Andrew Lefrancq, Timothy Lillicrap, Martin Riedmiller
 - **链接：** https://arxiv.org/abs/1801.00690
 - **入库日期：** 2026-05-11
+- **通读：** 已完成
+- **核查说明：** 已核对 `arXiv:1801.00690` PDF 全文关键设计、`google-deepmind/dm_control @ 12bffc5` README 与核心模块源码。
 - **一句话说明：** 提出基于 MuJoCo 的连续控制 RL 基准套件：统一任务结构、可解释奖励与 Python/MuJoCo API，并给出多域基准与基线实验。
 
 ## 核心论文摘录

@@ -10,6 +10,8 @@
 - **Quick Start：** <https://rlark.readthedocs.io/en/latest/quickstart/>（仓库 [README Quick Start](https://github.com/RLinf/RLark#quick-start) 指向同一套已验证流程）
 - **许可：** Apache-2.0
 - **入库日期：** 2026-09-29
+- **通读：** 已完成
+- **核查说明：** 已检出 `RLinf/RLark @ d06745e` 核对 `README.md`、控制面与边缘组件结构。
 - **一句话说明：** **跨站点 GPU 集群与边缘设备** 的统一云原生编排：kcp 控制面 + Domain/Node/Job/Task CRD；跨集群 Pod 直连（TUN + gVisor netstack + SSH 隧道）；云侧 RL/LLM 训练到机械臂/相机/传感器边缘部署的 **声明式 Job** 抽象。
 - **步骤 2.5（开源核查）：** **已开源**（2026-09 GitHub 复核）— 2026/09 公告开源；完整 Go 控制面/agent、React 控制台、embodied-runtime（ROS/相机）、Python/Go SDK 与 Read the Docs 指南；Quick Start 含 **一键 CLI**（控制面 + 双 kind 数据面 + 跨集群连通验证）与 **Web UI** 建集群/Domain/Job 流程。
 

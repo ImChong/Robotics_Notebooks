@@ -23,12 +23,17 @@ sources:
   - ../../sources/sites/vibevoice-asr-huggingface.md
   - ../../sources/papers/vibevoice_asr_arxiv_2601_18184.md
   - ../../sources/papers/vibevoice_asr_streaming_arxiv_2609_02812.md
+original: ../../sources/repos/microsoft-vibevoice.md
 summary: "Microsoft VibeVoice 是开源语音模型系列；VibeVoice-ASR 7B 将长音频转写、说话人归因与时间戳联合输出，支持自定义热词和 50+ 语言；独立的 Streaming checkpoint 面向逐块实时转写。"
 ---
 
 # Microsoft VibeVoice
 
 **VibeVoice** 是 Microsoft 的开放语音模型系列；其中截图对应的 **VibeVoice-ASR** 将长音频的文字、说话人及时间戳共同解码，支持自定义热词和多语言，面向会议级录音转写。上游另有独立的 streaming ASR 与 TTS/量化模型路线。
+
+## 一句话定义
+
+Microsoft 开源的多语言长音频与流式语音 AI 模型系列，其中 VibeVoice-ASR 7B 可在单次 64K token 上下文中联合输出转写文本、说话人标签与时间戳。
 
 ## 英文缩写速查
 
@@ -47,7 +52,7 @@ summary: "Microsoft VibeVoice 是开源语音模型系列；VibeVoice-ASR 7B 将
 - **有离线与流式两条部署路线：** ASR checkpoint 用于完整录音；ASR-Streaming checkpoint 逐块产出，不能把二者的延迟、上下文长度和语言支持合并成一个规格。
 - **可私有化与可扩展：** 代码和 VibeVoice-ASR 模型卡标注 MIT；仓库还提供 vLLM/Transformers、微调与 CPU 量化链接，便于按算力预算选择。
 
-## 架构与输入输出
+## 核心原理与架构与输入输出
 
 VibeVoice-ASR 对音频进行统一编码与解码，按结构标记输出文本、时间戳和说话人。上游强调长音频单次处理、用户上下文/热词提示及语言自动适配；工程上可从 Gradio demo 或文件推理脚本开始。
 
@@ -60,7 +65,9 @@ flowchart LR
   D --> E[会议记录 / 检索 / 下游语音理解]
 ```
 
-### 本地推理时序
+## 源码运行时序图
+
+以下对齐 `microsoft/VibeVoice @ 16fb2cb` 的 `demo/vibevoice_asr_inference_from_file.py` 本地长音频推理入口：
 
 ```mermaid
 sequenceDiagram

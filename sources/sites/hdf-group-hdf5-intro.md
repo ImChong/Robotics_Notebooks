@@ -6,6 +6,8 @@
 - **链接：** https://support.hdfgroup.org/documentation/hdf5/latest/_intro_h_d_f5.html
 - **用户指南索引：** https://docs.hdfgroup.org/hdf5/develop/index.html
 - **入库日期：** 2026-09-24
+- **核对范围：** 核对 [HDF5 官方 Intro 文档](https://support.hdfgroup.org/documentation/hdf5/latest/_intro_h_d_f5.html)（19,263 字：Group/Dataset 数据模型、chunking 与压缩、compound datatype）。
+- **通读：** 已完成
 - **一句话说明：** HDF5 **文件格式 + 逻辑数据模型 + C/h5py 等库**：以 **Group/Dataset** 组织异构数组与元数据；支持 **chunk + 压缩**、compound datatype、可扩展 dataspace；机器人栈常用作 **仿真/遥操作 episode 容器**（与 MP4 外挂或组内数组并存）。
 - **沉淀到 wiki：** 是 → [`wiki/concepts/hdf5-file-format.md`](../../wiki/concepts/hdf5-file-format.md)
 

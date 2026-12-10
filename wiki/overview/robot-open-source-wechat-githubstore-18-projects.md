@@ -2,7 +2,7 @@
 type: overview
 tags: [open-source, hardware, humanoid, quadruped, manipulator, mobile-robot, wechat-curator, education]
 status: complete
-updated: 2026-10-27
+updated: 2026-12-10
 related:
   - ./open-source-buildable-humanoids-19-technology-map.md
   - ./robot-open-source-wechat-issue01-curator.md
@@ -30,6 +30,8 @@ related:
   - ../entities/duckietown-duckiebot.md
 sources:
   - ../../sources/blogs/wechat_githubstore_18_open_source_robot_projects.md
+original:
+  - ../../sources/blogs/wechat_githubstore_18_open_source_robot_projects.md
 summary: "微信公众号 GitHubStore《想进入机器人领域吗？学习这18个开源项目就够了》：人形、四足、机械臂、移动平台 18 个开源项目的独立实体索引（12 个新节点 + 6 个既有节点复用）。"
 ---
 
@@ -48,7 +50,7 @@ summary: "微信公众号 GitHubStore《想进入机器人领域吗？学习这1
 | BOM | Bill of Materials | 物料清单 |
 | LeRobot | Hugging Face LeRobot | 开源机器人学习框架 |
 
-## 18 项一览
+## 为什么重要与 18 项一览
 
 | # | 实体页 | 项目 | 一句话 |
 |---|--------|------|--------|
@@ -71,13 +73,13 @@ summary: "微信公众号 GitHubStore《想进入机器人领域吗？学习这1
 | 17 | [OpenBot](../entities/paper-openbot-smartphone-mobile-robot.md) | 手机作大脑的 $50 小车（既有节点） |
 | 18 | [Duckiebot](../entities/duckietown-duckiebot.md) | 自动驾驶教学小车 |
 
-## 选型提示（据原文，未核对官方）
+## 工程实践：选型提示（据原文，未核对官方）
 
 - 人形入门：Microban（<$600、有 RL）→ MiniLoong（VLA/IL）→ pib（教育）。
 - 四足：Mini Pupper（ROS/RL）、OpenQuadruped（经典控制）、Puguette（高扭矩执行器）；Bittle 硬件非开源。
 - 机械臂/移动操作：SO-ARM100 → LeKiwi；OpenMANIPULATOR-X 偏 ROS/MoveIt 教学。
 
-## 架构与路线图
+## 核心原理：架构与路线图
 
 ```mermaid
 flowchart TD
@@ -90,6 +92,10 @@ flowchart TD
     Arm --> ArmN["SO-ARM100(101) / RoArm-M2 / OpenMANIPULATOR-X"]
     Mob --> MobN["LeKiwi / TurtleBot3 Burger / OpenBot / Duckiebot"]
 ```
+
+## 局限与风险
+
+- 列表规格与许可证转述自微信公众号科普盘点（如 Bittle 硬件闭源差异、部分早期仓库维护状态变动），实际制作 BOM 与复用前须点击对应实体页核对上游 GitHub 仓库。
 
 ## 关联页面
 - [能自己造的开源人形机器人 19 款（同账号后续一篇）](./open-source-buildable-humanoids-19-technology-map.md)

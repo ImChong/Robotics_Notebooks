@@ -18,6 +18,7 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_2412_15109_predictive-inverse-dynamics-models-are-s.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+original: ../../sources/papers/rcl_awesome_wam_2412_15109_predictive-inverse-dynamics-models-are-s.md
 ---
 
 # Predictive Inverse Dynamics Models are Scalable Learners for Robotic Manipula...
@@ -98,7 +99,41 @@ RCL Awesome WAM 清单收录（WAMs）；细节以原文 PDF / 项目页为准�
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **仿真评测与真机控制入口（`InternRobotics/Seer @ ee228e1`）**：官方仓库将 CALVIN（`eval_calvin.py`）与 LIBERO（`eval_libero.py`）DDP 评估及真机控制入口（`deploy.py` 封装 `SeerController` 6D 姿态转换）分开组织；实际部署须核对相机外参标定与逆动力学前向预测窗口。
+
+## 源码运行时序图
+
+以下对齐 `InternRobotics/Seer @ ee228e1` 的仿真评估（`eval_calvin.py` / `eval_libero.py`）与真机控制（`deploy.py`）主调用链：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as eval_calvin.py / eval_libero.py / deploy.py
+    participant Agent as SeerAgent (models/seer_model.py)
+    participant Eval as eval_one_epoch_*_ddp
+    participant Env as CALVIN / LIBERO Env 或 SeerController
+
+    alt 仿真评估路径 (DDP)
+        CLI->>CLI: get_parser() 解析配置并 init_distributed_device
+        CLI->>Agent: 初始化 SeerAgent 并包装 DDP
+        CLI->>Eval: eval_one_epoch_calvin_ddp / eval_one_epoch_libero_ddp
+        loop Rollout 评测步
+            Eval->>Agent: 传入多视角观测与语言指令预测未来图像及逆动力学动作
+            Agent-->>Eval: 输出连续动作序列
+            Eval->>Env: 步进仿真环境并记录任务成功率
+        end
+    else 真机部署路径 (deploy.py)
+        CLI->>Env: 初始化 SeerController
+        loop 控制循环
+            Env-->>CLI: 获取观测并调用 pose6d <-> 4x4 矩阵变换
+            CLI->>Env: 发送机械臂目标位姿与夹爪控制命令
+        end
+    end
+```
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

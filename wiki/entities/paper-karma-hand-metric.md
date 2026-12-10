@@ -11,7 +11,8 @@ tags:
   - mit
   - open-source
 status: complete
-updated: 2026-09-17
+updated: 2026-12-10
+original: ../../sources/papers/karma_hand_metric_arxiv_2605_15548.md
 arxiv: "2605.15548"
 venue: "IROS 2026"
 code: https://github.com/mfpeticco/karma-hand-metric

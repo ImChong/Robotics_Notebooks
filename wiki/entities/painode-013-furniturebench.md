@@ -15,6 +15,7 @@ sources:
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/repos/pai_awesome_benchmark_013_furniturebench.md
 ---
 
 # FurnitureBench
@@ -61,10 +62,13 @@ Real-world long-horizon furniture assembly benchmark.
 | 字段 | 内容 |
 |------|------|
 | 官方入口 | <https://clvrai.github.io/furniture-bench/> |
-| 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
+| 开源核查 | 归档源自策展清单 `natnew/awesome-physical-ai @ 57063b6`；已核对 <https://clvrai.github.io/furniture-bench/> 主页可达 |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
+
+## 源码运行时序图
+
+不适用：本页为 `awesome-physical-ai` 策展清单基准条目索引（无独立绑定官方仿真代码仓库），细节请参照官方基准主页。
 
 ## 机制与架构图
 

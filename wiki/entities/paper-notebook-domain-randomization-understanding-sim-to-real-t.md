@@ -11,6 +11,7 @@ related:
   - ../concepts/sim2real.md
 sources:
   - ../../sources/papers/humanoid_pnb_domain-randomization-understanding-sim-to-real-t.md
+original: ../../sources/papers/humanoid_pnb_domain-randomization-understanding-sim-to-real-t.md
 summary: "Domain Randomization（DR）是 sim-to-real 领域最常用的方法之一，但这篇论文提供了理论框架来解释为什么 DR 能在不需要任何现实数据的情况下成功迁移，并证明了使用记忆（历史依赖策略）对 DR 的成功至关重要。"
 ---
 

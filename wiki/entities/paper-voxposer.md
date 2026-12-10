@@ -2,7 +2,8 @@
 type: entity
 tags: [paper, llm, 3d, manipulation, stanford, nvidia]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-10
+original: ../../sources/papers/voxposer_arxiv_2307_05973.md
 arxiv: "2307.05973"
 code: https://github.com/huangwl18/VoxPoser
 related:
@@ -11,6 +12,7 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
 sources:
+  - ../../sources/papers/voxposer_arxiv_2307_05973.md
   - ../../sources/blogs/wechat_lumina_embodied_practice_part2_code_as_policy_2026-09-20.md
 summary: "VoxPoser（arXiv:2307.05973）：LLM/VLM 把语言约束转为 3D value map，再交 motion planner 生成轨迹；huangwl18/VoxPoser 已开源。"
 ---
@@ -39,6 +41,23 @@ summary: "VoxPoser（arXiv:2307.05973）：LLM/VLM 把语言约束转为 3D valu
 | **机构** | Stanford / NVIDIA 等 |
 | **arXiv** | [2307.05973](https://arxiv.org/abs/2307.05973) |
 | **开源** | **已开源** |
+
+## 为什么重要
+
+在早期 LLM 驱动操作范式中，系统往往受限于人工预设运动原语；VoxPoser 将 LLM 语义推理与 VLM 视觉感知桥接为统一的三维体素价值场，使模型能在零样本自由语言指令下合成抗动态扰动的闭环 6-DoF 末端轨迹。
+
+## 核心原理与机制
+
+- **三维价值图组合**：LLM 生成 Python 代码查询 VLM 识别相关物体边界与部位，进而构建三维空间的 Affordance Map（目标吸引）、Avoidance Map（障碍排斥）、Rotation Map 与 Gripper/Velocity Map。
+- **零样本运动规划与在线动力学**：将组合后的价值图输入基于模型的轨迹规划框架，以梯度或采样方式生成密集 6-DoF 末端轨迹；在接触丰富场景下可进一步利用在线试错数据学习局部动力学以补偿静态体素假设的不足。
+
+## 工程实践
+
+- 依赖高精度 RGB-D / 深度点云与视觉基础模型（如开源代码仓库 `huangwl18/VoxPoser` 提供的 RLBench 仿真与真机提示词模板 `planner / composer / affordance / avoidance`）协同运转。
+
+## 局限与风险
+
+- 运行延迟受限于 VLM 前向检测与 LLM 多次代码生成迭代频率；依赖相机标定与开放词汇感知准确度，对高度柔性形变或高频动态微操作泛化有限。
 
 ## 实验与评测
 
@@ -91,6 +110,7 @@ sequenceDiagram
 
 ## 参考来源
 
+- [VoxPoser 论文归档（arXiv:2307.05973）](../../sources/papers/voxposer_arxiv_2307_05973.md)
 - [wechat_lumina_embodied_practice_part2_code_as_policy_2026-09-20.md](../../sources/blogs/wechat_lumina_embodied_practice_part2_code_as_policy_2026-09-20.md)
 
 ## 推荐继续阅读

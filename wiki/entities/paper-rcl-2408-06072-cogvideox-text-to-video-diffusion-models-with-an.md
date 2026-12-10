@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_2408_06072_cogvideox-text-to-video-diffusion-models.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+original: ../../sources/papers/rcl_awesome_wam_2408_06072_cogvideox-text-to-video-diffusion-models.md
 ---
 
 # CogVideoX
@@ -104,7 +105,15 @@ RCL Awesome WAM 清单收录（Components of WAMs）；细节以原文 PDF / 项
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **3D 全注意力视频生成：** 将 CogVideoX 作为具身视频先验或视觉生成骨干时，需对照 `arXiv:2408.06072` 评估 3D causal VAE 压缩损失与推理显存带宽预算。
+
+## 源码运行时序图
+
+不适用：本页为 RCL Awesome World-Action Models 清单论文索引节点（清单未直接绑定官方训练仓）；具体实验设置详见 `arXiv:2408.06072` 原文。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

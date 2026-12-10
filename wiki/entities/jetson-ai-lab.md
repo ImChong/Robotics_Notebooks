@@ -2,7 +2,7 @@
 type: entity
 tags: [nvidia, jetson, edge-ai, physical-ai, tutorials, open-source, llm, vla, robotics]
 status: complete
-updated: 2026-09-28
+updated: 2026-12-10
 related:
   - ./nvidia-jetson.md
   - ./jetson-orin-nx.md
@@ -19,6 +19,9 @@ sources:
   - ../../sources/sites/nvidia-jetpack.md
   - ../../sources/sites/jetson-linux-r392-developer-guide.md
   - ../../sources/sites/nvidia-jetson-embedded-systems.md
+original:
+  - ../../sources/sites/jetson-ai-lab.md
+  - ../../sources/courses/jetson_openpi_pi05_on_thor.md
 summary: "Jetson AI Lab 2.0 是 NVIDIA 官方 Jetson 教程 hub：Getting Started/SSH/Agent Skills、GenAI 与 vLLM、Gemma/Cosmos Reason VLM、GR00T/OpenPi VLA on Thor、优化 workshop 与 Jetson Containers 索引。"
 code: https://www.jetson-ai-lab.com/tutorials/
 ---

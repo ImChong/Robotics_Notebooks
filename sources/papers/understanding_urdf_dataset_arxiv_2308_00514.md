@@ -8,6 +8,8 @@
 - **作者：** Daniella Tola（奥尔胡斯大学 ECE）、Peter Corke（昆士兰科技大学 QUT Centre for Robotics）；Innovation Foundation Denmark / MADE FAST 资助
 - **代码 / 数据：** https://github.com/Daniella1/urdf_files_dataset（MIT）
 - **入库日期：** 2026-08-17
+- **通读：** 已完成
+- **核查说明：** 已提取并核对 `arXiv:2308.00514` PDF 全文及分析脚本仓库 `Daniella1/urdf_files_dataset @ 81f4cda`。
 - **一句话说明：** 给出据称首份带元数据的公开 URDF Bundle 语料（322 文件 / 195 独特机型），并分析 xacro 生成、网格类型、跨源重复、ROS 解析失败与多 parser 不一致。
 
 ## 核心论文摘录（MVP）

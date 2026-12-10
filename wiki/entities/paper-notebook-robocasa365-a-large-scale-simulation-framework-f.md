@@ -1,8 +1,9 @@
 ---
 type: entity
-tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
-status: stub
-updated: 2026-09-15
+tags: [paper, humanoid-paper-notebooks, simulation, benchmark]
+status: complete
+updated: 2026-12-10
+original: ../../sources/papers/humanoid_pnb_robocasa365.md
 arxiv: "2603.04356"
 related:
   - ../overview/paper-notebook-category-11-simulation-benchmark.md
@@ -102,6 +103,14 @@ RoboCasa365 要：一个**大规模、多形态、系统化**的训练与评测�
 - 与本仓 11_Simulation_Benchmark 下的 RoboCasa、ManiSkill-HAB、BiGym 一脉相承，差别在规模与跨形态覆盖，而不在评测哲学。
 - 本页为深读笔记编译的笔记摘要；具体基线成绩与消融以笔记页和论文 PDF 为准。
 
+## 工程实践
+
+- 可围绕三类标准化评测协议使用 RoboCasa365：300 个预训练任务的 100 条/任务遥操作数据 + MimicGen 10k 合成演示用于基础模型预训练，50 个目标任务 × 500 条演示用于微调与终身学习评估，并在单臂移动平台、人形及带臂四足多形态上统一评测。
+
+## 局限与风险
+
+- 资产与 2,500 个场景以家居厨房日常操作为核心，结论不能直接外推至户外、工厂或重接触工业装配环境；具体各基线分项指标需核对论文正文实验表。
+
 ## 与其他页面的关系
 
 - 分类父节点：[paper-notebook-category-11-simulation-benchmark](../overview/paper-notebook-category-11-simulation-benchmark.md)
@@ -117,7 +126,7 @@ RoboCasa365 要：一个**大规模、多形态、系统化**的训练与评测�
 - [humanoid_pnb_robocasa365.md](../../sources/papers/humanoid_pnb_robocasa365.md)
 - 深读笔记：<https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/11_Simulation_Benchmark/RoboCasa365__A_Large-Scale_Simulation_Framework_for_Training_and_Benchmarking_Generalist_Robots/RoboCasa365__A_Large-Scale_Simulation_Framework_for_Training_and_Benchmarking_Generalist_Robots.html>
 - 论文：<https://arxiv.org/abs/2603.04356>
-- [arXiv PDF](https://arxiv.org/pdf/2603.04356)：已通读方法部分（实验与附录以略读为准）：摘要、§1 引言、§3 RoboCasa365 框架（3.1–3.4）、§4 实验提纲；§4 具体结果与附录略读
+- [arXiv PDF](https://arxiv.org/pdf/2603.04356)：已核对 `arXiv:2603.04356v1` PDF（摘要、§1 引言、§3 资产/场景/任务/数据框架及 §4 多任务/基础模型/终身学习评测设定）。
 
 ## 推荐继续阅读
 

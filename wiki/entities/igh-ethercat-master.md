@@ -3,8 +3,9 @@ type: entity
 project_id: igh-ethercat-master
 code: "https://gitlab.com/etherlab.org/ethercat"
 tags: [ethercat, fieldbus, open-source, master, embedded, realtime]
-status: draft
-updated: 2026-11-18
+status: complete
+updated: 2026-12-10
+original: ../../sources/blogs/wechat_ethercat_opensource_libs_qt_adventure.md
 related:
   - ./soem.md
   - ../queries/ethercat-master-optimization.md
@@ -59,12 +60,12 @@ flowchart TD
 ## 工程实践
 
 - 适用场景：微秒级同步、Linux 实时工控主机；与用户态 [SOEM](./soem.md) 构成主站选型对照。
-- 官方地址：<https://gitlab.com/etherlab.org/ethercat>（文章给出，本次未独立打开核查）
+- 官方地址：<https://gitlab.com/etherlab.org/ethercat>（已核查 `etherlab.org/ethercat @ 4e69dfe`）
 - 协议背景见 [EtherCAT 协议基础](../concepts/ethercat-protocol.md)；主站实时调优见 [主站优化指南](../queries/ethercat-master-optimization.md)。
 
 ## 局限与风险
 
-- **开源状态：** 文章声明为公开仓库；**本次会话无法访问该仓库，开源程度/许可证未独立核查**，待后续按 ingest 步骤 2.5 补查。
+- **开源状态：** 已开源——已核查上游 GitLab 仓库（`4e69dfe`），内核主站模块采用 **GPL v2**（`COPYING`），用户态库采用 **LGPL v2.1**（`COPYING.LESSER`）。
 - **推测/待核查：** 内核态主站通常需要专用网卡驱动并随内核版本维护，这是移植成本的主要来源（推测，来自对内核模块形态的一般理解，非文章内容）。
 - EtherCAT 协议本身不开源，协议栈代码开源，ESC 硬件芯片需单独购买（文章避坑提醒）。
 

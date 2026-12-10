@@ -5,7 +5,8 @@ project: https://drawnix.com/
 code: https://github.com/plait-board/drawnix
 tags: [visualization, diagramming, whiteboard, mind-map, flowchart, mermaid, open-source]
 status: complete
-updated: 2026-10-09
+updated: 2026-12-10
+original: ../../sources/repos/drawnix.md
 related:
   - ./mermaid-js.md
   - ./gitdiagram.md
@@ -17,6 +18,8 @@ summary: "Drawnix 是基于 Plait 的开源白板应用，支持思维导图、�
 ---
 
 # Drawnix（开源一体化白板）
+
+## 一句话定义
 
 **Drawnix** 是一个基于 Plait 插件框架的开源白板应用：用户可在同一无限画布上制作思维导图、流程图和自由绘图，并把 Mermaid / Markdown 内容转换为可编辑的画布元素。
 
@@ -30,13 +33,13 @@ summary: "Drawnix 是基于 Plait 的开源白板应用，支持思维导图、�
 | UI | User Interface | React 画板界面承载工具栏、编辑交互和插件能力 |
 | MIT | Massachusetts Institute of Technology License | 仓库根目录采用的宽松开源许可证 |
 
-## 为什么值得关注
+## 为什么重要：为什么值得关注
 
 机器人研究与工程会反复处理控制流程、系统架构、实验计划和动作层级。Drawnix 提供一个把结构图与自由批注放在同一画布上的编辑器；对机器人学习者，它适合把 Mermaid 草图继续编辑成图形、把 Markdown 大纲变成思维导图，或在方案评审中快速组合流程与图片。
 
 它的价值在于**将结构化文本和视觉编辑接起来**：Mermaid / Markdown 是快速生成起点，白板是人工整理和补充空间。它不是机器人仿真、控制或知识图谱系统。
 
-## 核心能力与数据流
+## 核心原理：核心能力与数据流
 
 | 能力 | 输入 | 输出 / 结果 | 依据 |
 |------|------|-------------|------|
@@ -94,7 +97,7 @@ npm run start
 
 根目录 package 脚本将 start 映射为 nx serve web --host=0.0.0.0。Docker 用户可参考官方 README 的 pubuzhixing/drawnix:latest 镜像入口；镜像标签可变，部署前应核对所用版本。
 
-## 开源状态与局限
+## 局限与风险：开源状态与局限
 
 - **已开源，MIT。** 根目录 LICENSE 给出 MIT 文本，仓库同时提供可运行的 Web 应用源码。许可证适用于代码再利用，不代表托管服务本身具有相同服务条款。
 - **本地保存边界清楚。** 当前 Web App 将画板内容、工具状态和偏好写入 IndexedDB / LocalStorage；不要把浏览器自动保存理解成账号云同步或异地备份。重要画板应主动导出并保管。
@@ -102,7 +105,7 @@ npm run start
 - **通用白板，不是机器人专用软件。** 它不能代替代码评审、仿真器、CAD 或正式实验记录系统；机器人项目中的流程图应继续与代码、参数和测试证据关联。
 - **在线服务状态需单独核验。** 仓库列出 drawnix.com 作为在线应用入口；本次检索没有取得网页正文，因此不据此推断云同步、协作或服务可用性。
 
-## 使用建议
+## 工程实践：使用建议
 
 1. 用 Mermaid 起草系统的数据流或策略运行流程；若需进一步排版，可转换进画布，再手动调整布局、颜色与注释。
 2. 把 Markdown 学习大纲导入为思维导图，按控制、学习、部署等主题分组；保留原 Markdown 作为版本可追踪的源文件。

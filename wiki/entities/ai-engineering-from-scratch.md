@@ -13,12 +13,17 @@ related:
 sources:
   - ../../sources/repos/ai-engineering-from-scratch.md
   - ../../sources/sites/ai-engineering-from-scratch.md
+original: ../../sources/repos/ai-engineering-from-scratch.md
 summary: "AI Engineering from Scratch 是从数学、ML、RL 到 LLM Agent 和生产部署的开源多语言课程，配套可运行 lesson、skills 与 prompts。"
 ---
 
 # AI Engineering from Scratch（AI 工程开源课程）
 
 **AI Engineering from Scratch** 是一门以可运行代码为主线的 AI 工程课程，从数学和机器学习基础逐步覆盖深度学习、强化学习、LLM、Agent、工具协议和生产系统。
+
+## 一句话定义
+
+面向开发者的开源 AI 全栈实战课程（20 阶段 / MIT），通过独立可运行代码单元覆盖基础机器学习、PPO / Sim-to-Real、LLM 与 Agent 工程部署。
 
 ## 英文缩写速查
 
@@ -31,13 +36,13 @@ summary: "AI Engineering from Scratch 是从数学、ML、RL 到 LLM Agent 和�
 | MCP | Model Context Protocol | 课程作为工具协议之一教授和生成练习产物的开放协议 |
 | PPO | Proximal Policy Optimization | RL 阶段的策略优化 lesson；需结合原论文与机器人实现学习 |
 
-## 项目定位
+## 为什么重要
 
 项目 README 当前展示 20 个阶段、523 节课、约 342 小时，覆盖 Python、TypeScript、Rust 与 Julia。它将 AI 学习组织成一条从基础数学到 Agent 和生产部署的渐进路线；README 同时提供学习路径选择、命令行技能安装、可运行代码与课程网站。
 
 它与机器人研究的连接主要在基础知识与少数直接相关 lesson：强化学习阶段涵盖 PPO 与 Sim-to-Real，视觉阶段涉及 3D vision / NeRF 和世界模型，边缘推理章节连接 Jetson 等部署主题。它不是机器人专用课程，也不提供完整的人形机器人控制栈。
 
-## 课程结构与学习闭环
+## 核心原理与课程结构闭环
 
 README 采用“先理解，再从头构建，再使用生产库，最后交付可复用产物”的组织方式。单节课按 Motto、Problem、Concept、Build It、Use It、Ship It 六个步骤展开；学习者被要求运行 lesson 命令、留存输出证据，并能够解释结果后再推进。
 
@@ -67,7 +72,9 @@ flowchart TD
 | Computer Vision / World Models | 补 3D 视觉、NeRF、视频生成与世界模型的基础 | 选读与当前感知 / 预测任务相邻的 lesson |
 | Agent Engineering / Edge Inference | 补工具循环、评测、部署与设备推理思路 | 服务于训练工具、模型应用和推理侧工程 |
 
-## 可运行的 Sim-to-Real lesson 时序
+## 源码运行时序图
+
+以下对齐 `rohitg00/ai-engineering-from-scratch @ 3d031aa` 中 Phase 9 的 `11-sim-to-real-transfer/code/main.py` 教学示例调用流程：
 
 配套源码位于 Phase 9 的 Sim-to-Real lesson。代码用 5×5 GridWorld 的侧滑概率模拟环境差异，分别训练固定参数策略与每回合随机化 slip 的 Q-learning 策略，再评估不同测试 slip 下的回报。
 
@@ -105,14 +112,14 @@ python3 phases/09-reinforcement-learning/11-sim-to-real-transfer/code/main.py
 
 该代码为标准库 GridWorld 教学实验，不需要 GPU、机器人驱动或外部仿真器。它用来解释“训练中覆盖参数变化可提升对参数偏移的鲁棒性”，不能作为真实机器人的系统辨识、硬件迁移或性能证据。
 
-## 工程阅读建议
+## 工程实践与阅读建议
 
 1. 先跑 Phase 9 Sim-to-Real 脚本，查看固定 slip 与随机 slip 策略在训练分布内外的回报差异。
 2. 对照 [强化学习方法页](../methods/reinforcement-learning.md) 和 [Sim2Real](../concepts/sim2real.md)，把 lesson 里的域随机化映射到机器人动力学参数、观测噪声和执行延迟。
 3. 读取课程内 PPO / Actor-Critic lesson，并对照原论文、训练框架文档和已有机器人实现；课程中的简化实现适合建立直觉，不能替代工程复现。
 4. 需要做 LLM 工具链或训练脚本时，再选读 Agent Engineering 与 Infrastructure / Edge Inference 路线。
 
-## 开源状态与局限
+## 局限与开源边界
 
 - **代码与课程：已开源，MIT。** GitHub 仓库公开，根目录 LICENSE 明确采用 MIT。
 - **课程规模：动态快照。** 20 阶段、523 课和约 342 小时为 README 当前展示值；课程目录会更新。

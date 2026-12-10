@@ -25,6 +25,7 @@ related:
 sources:
   - ../../sources/repos/qwen-image-2-1.md
   - ../../sources/blogs/qwen_image_2_1_blog.md
+original: ../../sources/repos/qwen-image-2-1.md
 summary: "Qwen-Image-2.1（2026-09-20）：7B Single-Stream DiT 统一文生图与图像编辑，原生 RGBA 透明、最多 10 参考图与局部标注编辑；Qwen3-VL 8B 条件编码 + prefix KV cache；Diffusers/ComfyUI/vLLM-Omni Day-0 开源。"
 ---
 
@@ -66,7 +67,7 @@ summary: "Qwen-Image-2.1（2026-09-20）：7B Single-Stream DiT 统一文生图�
 | **开源** | **已开源** — GitHub + HF + ModelScope + Demo Space |
 | **许可证** | Qwen Research License Agreement |
 
-## 核心结构
+## 核心原理与结构
 
 | 模块 | 作用 |
 |------|------|
@@ -117,7 +118,9 @@ flowchart TB
 | 批量 serving | vLLM-Omni `vllm serve Qwen/Qwen-Image-2.1 --omni` | FP8 / TP / CUDA Graph |
 | 节点工作流 | ComfyUI [T2I](https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_qwen_image_2_1_t2i.json) / [Edit](https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_qwen_image_2_1_image_edit.json) | Day-0 模板 |
 
-### 推理运行时序（Diffusers 最小路径）
+## 源码运行时序图
+
+以下对齐 `QwenLM/Qwen-Image-2.1 @ ab96caa` 中的 `QwenImage21Pipeline` 最小推理与可选 `prompt_rewrite/run_vllm.py` 调用流程：
 
 ```mermaid
 sequenceDiagram

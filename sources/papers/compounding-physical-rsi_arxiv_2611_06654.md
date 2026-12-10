@@ -5,6 +5,8 @@
 - **类型：** paper（技术报告）
 - **arXiv：** <https://arxiv.org/abs/2611.06654>（最新版本 v1，摘要页仅列 [v1]）
 - **PDF：** <https://arxiv.org/pdf/2611.06654>（10 页，无附录）
+- **通读：** 已完成
+- **核查说明：** 已通读 `arXiv:2611.06654v1` PDF 全文（`42431` bytes 提取文本）。
 - **提交日期：** 2026-11-04，cs.RO
 - **作者：** Yixuan Yang, Qiang Chen, Run Shao, Shuwei Dong, Wenhao Li, Yunpeng Wang, Wenhan Fang, Haomiao Wu, Xingyu Wang, Lichen Man, Rong Zhang, Xuezhi Cui, Yuan Liu, Bingyan Lu, Jiawei Ma, Xiaoyang Ma, Zhemin Sun, Yichong Mu 等共 34 位（arXiv 元数据）；通讯作者 Xiu Su
 - **署名：** CSU MinosLab；题头标注「ECCV 2026 RoboDojo Safe World Models Challenge | Champion | CSU-AI-07」。作者上标 1–6 在 PDF 中为贡献角色而非机构编号；CSU 全称论文未展开

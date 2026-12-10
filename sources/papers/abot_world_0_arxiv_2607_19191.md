@@ -12,6 +12,8 @@
 - **权重：** Hugging Face [`acvlab/ABot-World-0-5B-LF`](https://huggingface.co/acvlab/ABot-World-0-5B-LF)；ModelScope [`amap_cvlab/ABot-World-0-5B-LF`](https://modelscope.cn/models/amap_cvlab/ABot-World-0-5B-LF)
 - **作者 / 团队：** ABot-World Team（Fan Jiang 等）；**阿里巴巴高德 AMAP CV Lab**
 - **入库日期：** 2026-07-26
+- **通读：** 已完成
+- **核查说明：** 已核对 `arXiv:2607.19191` PDF 关键章节及 `amap-cvlab/ABot-World @ ad97aac` README 开源清单。
 - **一句话说明：** 在单卡 NVIDIA RTX 5090 上实现键盘动作条件、长程闭环交互式视频世界模型；多源数据基建 + 双向教师→因果学生蒸馏（含 LongForcing）+ 全栈低比特流式推理，720P 最高约 16 FPS、1.2 s 首帧延迟、峰值显存约 19 GiB。
 
 ## 开源状态（步骤 2.5）

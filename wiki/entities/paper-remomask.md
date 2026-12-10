@@ -72,6 +72,8 @@ flowchart LR
 
 原仓包含训练、评测和 `demo.py`，官方模型仓有 HumanML3D 提供的权重和检索数组。启动前核对文本/动作编码器、掩码和残差模型、码本与均值方差是否同版本；默认 `exp1` 路径与发布目录不一致，不能把目录可见视作一键可跑。本次只做了源码静态核对，未执行模型、渲染或真机。
 
+## 源码运行时序图
+
 ```mermaid
 sequenceDiagram
     participant U as demo.py

@@ -2,7 +2,8 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, humanoid, manipulation, human-video, co-training, cross-embodiment, ucsd, cmu, unitree]
 status: complete
-updated: 2026-09-28
+updated: 2026-12-10
+original: ../../sources/papers/humanoid_pnb_humanoid-policy.md
 arxiv: "2503.13441"
 code: https://github.com/RogerQi/human-policy
 related:
@@ -126,6 +127,10 @@ sequenceDiagram
 - 与 H-RDT、Being-H0、In-N-On 同属「人类数据驱动人形操作」方法簇（作者群高度重叠），本页的区分点是可微重定向 + 统一状态-动作表示。
 - 量化上看收益集中在分布外：I.D. 42→49/60 变化不大，O.O.D. 59→101/170 近乎翻倍；不对人类动作减速、或人与人形用不同状态表示，都会把这部分收益吃掉。
 
+## 工程实践
+
+- 官方仓库 `RogerQi/human-policy` 提供完整训练与仿真闭环：`data/recordings/download_data.sh` 拉取 PH2D 与机器人数据后，用 `hdt/main.py` 协同训练并导出 JIT traced 模型，再通过 `cet/mujoco_rollout_replay.py` 在 MuJoCo 中回放验证；人类动作分支需减速插值并与分具身归一化统计配合。
+
 ## 局限与风险
 
 - **策略架构较简单**：论文重点在具身差距，未训练语言条件的大模型（作者列为下一步）。
@@ -134,7 +139,7 @@ sequenceDiagram
 - **I.D. 收益有限**：场景与机器人数据接近时，加不加人类数据结果相近——价值集中在 O.O.D.。
 - **复现门槛**：训练需 ≥24 GB 显存；人类数据采集依赖 ZED 头戴支架与 OpenTV 子模块。
 
-## 与其他页面的关系
+## 关联页面：与其他页面的关系
 
 - 分类父节点：[paper-notebook-category-06-manipulation](../overview/paper-notebook-category-06-manipulation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

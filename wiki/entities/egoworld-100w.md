@@ -2,7 +2,8 @@
 type: entity
 tags: [dataset, egocentric, egocentric-video, manipulation, data-engine, vla, imitation-learning, handedness, stellarnex-robotics]
 status: complete
-updated: 2026-09-14
+updated: 2026-12-10
+original: ../../sources/blogs/stellarnex_egoworld_100w.md
 date: 2026-07-24
 related:
   - ./paper-egoworld.md

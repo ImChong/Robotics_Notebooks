@@ -2,7 +2,8 @@
 type: entity
 tags: [repo, go2, unitree, lidar, slam, navigation, cmu, quadruped]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
+original: ../../sources/repos/autonomy_stack_go2.md
 related:
   - ./point-lio-unilidar.md
   - ./unitree.md

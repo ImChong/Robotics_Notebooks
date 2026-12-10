@@ -12,7 +12,8 @@ tags:
   - microsoft
   - tudelft
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
+original: ../../sources/papers/reviv4d_arxiv_2607_17790.md
 arxiv: "2607.17790"
 venue: "ECCV 2026"
 related:

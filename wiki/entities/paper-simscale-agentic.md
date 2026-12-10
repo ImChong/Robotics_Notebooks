@@ -50,7 +50,9 @@ flowchart LR
     A --> B --> C --> D
 ```
 
-## 公开基础设施的运行时序
+## 源码运行时序图
+
+以下对齐 `ARISE-Initiative/simscale @ 5b9bdd7` 的公开标注（`scripts/mimic/annotate_demos.py`）、数据扩增（`scripts/mimic/generate_dataset.py`）与批量评估（`scripts/eval/evaluate.py`）调用链路：
 
 ```mermaid
 sequenceDiagram

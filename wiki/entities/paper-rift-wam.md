@@ -12,7 +12,8 @@ tags:
   - latency
   - anu
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
+original: ../../sources/papers/rift_wam_arxiv_2608_11521.md
 arxiv: "2608.11521"
 related:
   - ../concepts/world-action-models.md
@@ -26,6 +27,9 @@ related:
   - ./robotwin.md
   - ../tasks/manipulation.md
   - ../methods/generative-world-models.md
+sources:
+  - ../../sources/papers/rift_wam_arxiv_2608_11521.md
+summary: "Rift（ANU，arXiv:2608.11521）：用 anticipation tokens 一次 prefill 写出固定未来 K/V cache，在 LIBERO/RoboTwin 上实现 1.1× current-only 延迟且保留 98.8% 成功率；尚未开源。"
 sources:
   - ../../sources/papers/rift_wam_arxiv_2608_11521.md
 summary: "Rift（ANU，arXiv:2608.11521）：干预证明 WAM 动作专家读位置绑定的未来 K/V，一份干净 cache 几乎等于迭代 rollout。Anticipation token 一次写出 cache，LIBERO 98.8% / 247.9 ms（1.1× current-only）。确认未开源。"
@@ -68,7 +72,7 @@ summary: "Rift（ANU，arXiv:2608.11521）：干预证明 WAM 动作专家读位
 | 接口尺寸 | LIBERO \(m=196\)；RoboTwin \(m=240\) 满对齐 anticipation |
 | 开源（截至 2026-08-14） | **确认未开源** |
 
-## 方法与核心结构
+## 核心原理与方法结构
 
 ### 干预：消费侧
 

@@ -6,6 +6,9 @@
 - **类型：** blog
 - **来源：** 微信公众号文章（Yuanxq）
 - **原始链接：** https://mp.weixin.qq.com/s/MNwq3k8MiNHMLuleDyFiHw?poc_token=HEZG5GmjQ4vz-AX9DP8Ok8m-sV4FonbPeeGbhgUw
+- **原论文：** [arXiv:2604.11251](https://arxiv.org/abs/2604.11251)（Cao et al., 2026）
+- **核对范围：** 核对 [arXiv:2604.11251v3](https://arxiv.org/abs/2604.11251) 全文 PDF（25,167 字：Nanjing Univ. / UC Berkeley §I–§IV 可组合全身动作基元、MuJoCo 物理规划合成与自动语言标注管线）。
+- **通读：** 已完成
 - **入库日期：** 2026-04-19
 - **最后更新：** 2026-04-19
 - **一句话说明：** 这篇文章介绍了 CLAW：一个面向宇树 G1 的网页交互式数据生成管线，用物理仿真替代传统动捕，自动生成带语言标签的全身运动数据。

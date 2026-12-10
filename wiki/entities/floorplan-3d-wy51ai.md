@@ -3,7 +3,8 @@ type: entity
 project_id: floorplan-3d-wy51ai
 tags: [floorplan, interior-design, 2d-editor, threejs, svg, browser-app, visualization]
 status: complete
-updated: 2026-10-14
+updated: 2026-12-10
+original: ../../sources/repos/wy51ai-floorplan-3d.md
 related:
   - ./sc-datav.md
   - ./threejs-game-skills.md
@@ -37,7 +38,7 @@ summary: "纯前端户型装修设计工具：在 2D 平面图中布置家具、
 - **同一方案双视图：** 2D 布置与 3D 场景同步，便于从平面布局和空间效果两侧检查方案。
 - **边界明确：** 内置户型可直接体验；自定义几何需编辑源码数据，不应误认为图像识别/AI 自动建模。
 
-## 项目信息
+## 核心原理与项目信息
 
 | 项目 | 内容 |
 |---|---|
@@ -59,14 +60,17 @@ flowchart TB
   E --> F["漫游、估算材料或导出"]
 ```
 
-## 功能与边界
+## 工程实践与局限
+
+### 功能特性与工程实践
 
 - **2D 布局：** 按 1:60 或 1:100 比例展示，单位为毫米；从 60 余种家具/家电中拖放、移动、旋转或改尺寸，支持贴墙吸附。
 - **墙体和测量：** 可测量距离、切换标注图层，并拆改非承重墙；承重墙单独标示。
-- **3D 查看：** 鸟瞰、斜视、俯视与房间定位；桌面端支持 WASD + 鼠标漫游，触屏设备提供虚拟摇杆，也可点击门进行开关交互。
-- **联动编辑：** 在 3D 场景中选中或拖动家具，修改会同步回 2D 方案。
-- **材料与统计：** 自动统计房间及套内使用面积，可逐房间选择地面材料并按面积估算材料成本（含 5% 损耗）。
-- **保存和交付：** 撤销/重做、浏览器本地自动保存、导出 PNG、导入/导出 JSON；界面支持中英文切换。
+- **3D 查看与联动编辑：** 鸟瞰、斜视、俯视与房间定位；桌面端支持 WASD + 鼠标漫游，触屏提供虚拟摇杆；在 3D 中选中或拖动家具可同步回 2D 方案。
+- **材料统计与保存：** 自动统计面积与材料成本（含 5% 损耗），支持撤销/重做、浏览器 `localStorage` 自动保存、PNG 与 JSON 导入/导出。
+
+### 局限与风险
+
 - **自定义户型：** README 指出户型几何、家具清单和材料配置定义在 `index.html` 的 `ROOMS`、`WALLS`、`WINS`、`MATS`、`LIB` 等数据中；要换成自己的户型，需要修改这些数据，并非通过上传平面图自动识别。
 - **网络依赖：** 3D 使用 Three.js CDN，首次进入 3D 场景需要网络连接；其他核心交互在浏览器端运行。
 
@@ -101,3 +105,8 @@ flowchart TB
 - [源码入口 `index.html`](https://github.com/wy51ai/floorplan-3d/blob/master/index.html)
 - [MIT License](https://github.com/wy51ai/floorplan-3d/blob/master/LICENSE)
 - [在线体验](https://wy51ai.github.io/floorplan-3d/)
+
+## 推荐继续阅读
+
+- [wy51ai/floorplan-3d 仓库主页](https://github.com/wy51ai/floorplan-3d)
+- [在线 Demo 入口](https://wy51ai.github.io/floorplan-3d/)

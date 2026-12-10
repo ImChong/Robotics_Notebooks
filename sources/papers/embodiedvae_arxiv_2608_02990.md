@@ -11,6 +11,8 @@
 - **作者：** Jiayi Luo、Hanxin Zhu\*、Chen Gao、Jiankun Wang、Cong Wang、Tianyu He、Jianxin Li†、Zhibo Chen†
 - **机构：** 北京航空航天大学（BUAA）；中关村人工智能研究院（ZGCA）；中国科学技术大学（USTC）；新加坡国立大学（NUS）；中国科学院自动化研究所（CASIA）；微软亚洲研究院（Microsoft Research Asia）
 - **入库日期：** 2026-08-15
+- **通读：** 已完成
+- **核查说明：** 已提取并核对 `arXiv:2608.02990` PDF 全文及占位于 `Mutual-Luo/EmbodiedVAE @ 65f5ccb`。
 - **一句话说明：** 为操作世界模型重做 video VAE：双编码器单解码器 + 非对称时空压缩，自动解耦机械臂运动与背景，并用最优传输一致性约束运动保真；相对主流 video VAE 约 **+2 dB PSNR** 的动作可控生成。
 
 ## 开源状态（步骤 2.5）

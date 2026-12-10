@@ -7,7 +7,8 @@ project: https://ardupilot.org/
 code: https://github.com/ArduPilot/ardupilot
 tags: [repo, autopilot, ardupilot, mavlink, uav, multirotor, open-source, sitl]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
+original: ../../sources/repos/ardupilot.md
 related:
   - ../overview/multirotor-simulation-planning-control-stack.md
   - ./px4-autopilot.md
@@ -21,11 +22,25 @@ summary: "ArduPilot 是覆盖多旋翼、固定翼、地面与水下车辆的开
 
 # ArduPilot
 
-**ArduPilot**（[官方文档](https://ardupilot.org/) · [ArduPilot/ardupilot](https://github.com/ArduPilot/ardupilot)）是一个开源自动驾驶仪软件项目。它为不同载具提供对应固件，并运行在兼容的自动驾驶仪硬件上；项目采用 **GPL-3.0** 许可证。
+## 一句话定义
+
+**ArduPilot**（[官方文档](https://ardupilot.org/) · [ArduPilot/ardupilot](https://github.com/ArduPilot/ardupilot)）是一个覆盖多旋翼、固定翼、地面车与水下航行器的 **GPL-3.0** 开源自动驾驶仪软件栈，通过 HAL 适配飞控硬件与 SITL 仿真，并以 MAVLink 连接地面站与伴机。
+
+## 英文缩写速查
+
+| 缩写 | 英文全称 | 简要说明 |
+|------|----------|----------|
+| MAVLink | Micro Air Vehicle Link | 飞行器与地面站、伴机之间常用的消息协议 |
+| SITL | Software in the Loop | 在软件仿真环境中运行固件的测试方式 |
+| GPL | GNU General Public License | ArduPilot 主仓库采用的开源许可证系列 |
+
+## 为什么重要
+
+它提供了横跨四类载具的统一飞控代码库与成熟地面站/伴机生态，并借助 `AP_HAL_SITL` 让控制、路径规划与状态估计模块能在无真机飞控板时先行闭环验证。
 
 ArduPilot 是社区开发的项目；官方捐赠说明将 ArduPilot Foundation 列为优先捐赠对象，该澳大利亚非营利协会承担项目资金支持。所属机构记录用于标识这一项目支持关系。
 
-## 覆盖的载具
+## 核心原理：覆盖的载具与飞控调度
 
 | 固件 | 载具类型 |
 |------|----------|
@@ -51,14 +66,6 @@ ArduPilot 是社区开发的项目；官方捐赠说明将 ArduPilot Foundation 
 ArduPilot 与 [PX4 Autopilot](./px4-autopilot.md) 是两套独立的开源飞控软件栈，均可通过 MAVLink 与地面站和伴机系统集成。它们在固件架构、参数体系、板卡支持、仿真工作流和工具生态上各有实现，工程选型应按目标载具、硬件与已有流程验证，不能把两者的参数或固件直接互换。
 
 [Project Quiver](./project-quiver.md) 是一个采用 ArduPilot 的开源机架项目；机架设计与飞控固件是不同层级的资源。
-
-## 英文缩写速查
-
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| MAVLink | Micro Air Vehicle Link | 飞行器与地面站、伴机之间常用的消息协议 |
-| SITL | Software in the Loop | 在软件仿真环境中运行固件的测试方式 |
-| GPL | GNU General Public License | ArduPilot 主仓库采用的开源许可证系列 |
 
 ## 源码运行时序图
 
@@ -97,6 +104,16 @@ sequenceDiagram
 
 图依据：ArduPilot/ardupilot@5fdd5da，读过 ArduCopter/Copter.cpp（scheduler_tasks、read_AHRS、AP_HAL_MAIN_CALLBACKS）、ArduCopter/system.cpp（init_ardupilot、startup_INS_ground）、ArduCopter/Attitude.cpp（run_rate_controller_main）、ArduCopter/motors.cpp（motors_output_main）、ArduCopter/mode.cpp（update_flight_mode）、ArduCopter/mode_stabilize.cpp（片段）、libraries/AP_Vehicle/AP_Vehicle.cpp（setup、loop）、libraries/AP_Scheduler/AP_Scheduler.cpp（loop）、libraries/AP_HAL_SITL/HAL_SITL_Class.cpp（run）、Tools/autotest/sim_vehicle.py（函数清单与 waf 调用行）。`using_rate_thread` 为真时速率控制与电机输出改由独立线程执行（此处按 `!using_rate_thread` 的主循环路径画），该线程与 EKF 内部、MAVLink 处理细节未读。
 
+## 工程实践
+
+- 多旋翼无真机仿真调试可通过 `Tools/autotest/sim_vehicle.py -v ArduCopter` 编译并拉起 SITL 与 MAVProxy。
+- 伴机自主导航开发通常通过 MAVLink / MAVSDK 对接飞控外环接口，内环姿态与角速度 PID 仍在飞控固件参数体系内整定。
+
+## 局限与风险
+
+- 采用 **GPL-3.0** 许可证，商业产品固件集成需遵守开源传染性条款。
+- 与 PX4 参数体系、模块架构和驱动生态互不兼容，工程选型与参数调优不可直接互换。
+
 ## 参考来源
 
 - [ArduPilot 官方文档](https://ardupilot.org/)
@@ -114,3 +131,8 @@ sequenceDiagram
 - [MAVSDK](./mavsdk.md) — 通过 MAVLink 调用飞控能力的伴机 API
 - [Project Quiver](./project-quiver.md) — 使用 ArduPilot 的开源多旋翼机架
 - [多旋翼仿真—规划—飞控栈总览](../overview/multirotor-simulation-planning-control-stack.md)
+
+## 推荐继续阅读
+
+- [ArduPilot 官方文档](https://ardupilot.org/)
+- [ArduPilot SITL 仿真指南](https://ardupilot.org/dev/docs/sitl-simulator-software-in-the-loop.html)

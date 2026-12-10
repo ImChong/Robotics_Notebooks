@@ -2,7 +2,7 @@
 type: overview
 tags: [egocentric, ego-survey, category-hub, imitation-learning, vla, mobile-manipulation]
 status: complete
-updated: 2026-11-15
+updated: 2026-12-10
 summary: "Ego 9 篇专题 · 02 人→机器人（3 篇）— 第一视角视频须经对齐与共训才进策略；EgoMimic/EMMA 证 IL 缩放，Gaze2Act 补 VLA 空间意图。"
 related:
   - ./ego-9-papers-technology-map.md
@@ -21,11 +21,18 @@ sources:
   - ../../sources/papers/ego_9_papers_catalog.md
   - ../../sources/papers/egoverse_arxiv_2604_07607.md
   - ../../sources/blogs/macrodata_egocentric_video_3d_hand_actions.md
+original:
+  - ../../sources/papers/ego_survey_03_egomimic.md
+  - ../../sources/blogs/macrodata_egocentric_video_3d_hand_actions.md
 ---
 
 # Ego 分类 02：人→机器人
 
 > **分类页**：**02 人→机器人**；总地图见 [Ego 9 篇技术地图](./ego-9-papers-technology-map.md)。
+
+## 一句话定义
+
+把人类第一视角视频与机器人观测/动作空间对齐并共训，是跨形态操作数据缩放的核心桥梁。
 
 ## 英文缩写速查
 
@@ -35,7 +42,7 @@ sources:
 | IL | Imitation Learning | 从专家演示学习策略，奖励难定义时的主路线 |
 | VLA | Vision-Language-Action | 视觉-语言-动作多模态基础策略方向 |
 
-## 核心问题
+## 为什么重要与核心问题
 
 **人类第一视角怎么变成机器人可用的策略数据？** 手、身体、视角与机器人不一致；隐含的准备动作与视线需在管线中显式处理。
 
@@ -47,7 +54,7 @@ sources:
 | 04 | EMMA | [paper-ego-04-emma.md](../entities/paper-ego-04-emma.md) | [source](../../sources/papers/ego_survey_04_emma.md) |
 | 05 | Gaze2Act | [paper-ego-05-gaze2act.md](../entities/paper-ego-05-gaze2act.md) | [source](../../sources/papers/ego_survey_05_gaze2act.md) |
 
-## 架构与路线图
+## 核心原理与路线图
 
 ```mermaid
 flowchart LR
@@ -55,6 +62,11 @@ flowchart LR
     Prep --> Align["域对齐与人–机共训 (EgoMimic / EMMA / EgoVerse / JoyAI-RA 0.5)"]
     Align --> Policy["机器人策略: IL 缩放与 VLA 空间意图增强"]
 ```
+
+## 工程实践与局限与风险
+
+- **共训前提：** 人视频与遥操数据直接混训前需显式对齐手部/末端坐标系、视角差异与动作时间尺度，不能忽略隐含准备动作。
+- **局限：** 专题综述仅提供 3 篇代表作地图坐标与外链入口，各篇定量指标及真实硬件收益须回到对应实体页及原论文核查。
 
 ## 关联页面
 

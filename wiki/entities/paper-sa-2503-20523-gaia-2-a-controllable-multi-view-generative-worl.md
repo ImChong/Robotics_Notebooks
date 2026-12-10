@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2503_20523_gaia-2-a-controllable-multi-view-generat.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original: ../../sources/papers/sun_awesome_wm_2503_20523_gaia-2-a-controllable-multi-view-generat.md
 ---
 
 # GAIA-2
@@ -97,7 +98,15 @@ Controllable multi-view generative world model for autonomous driving.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **多视角时空一致性与条件解耦**：依据 `arXiv:2503.20523`，GAIA-2 面向自动驾驶提供相机几何、智能体行为与环境语境多维条件生成，实作闭环仿真需保证跨相机时空注意力计算带宽与场景布局几何一致性（清单未附带公开源码）。
+
+## 源码运行时序图
+
+> 不适用：本条目为基于 `arXiv:2503.20523` 的论文实体节点，清单元数据未绑定可运行官方源码仓库，无源码入口可供绘制运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

@@ -7,13 +7,15 @@ tags:
   - compliance
   - collaborative-robot
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 summary: "力输入、运动输出的柔顺控制，适合协作臂与人机交互。"
 related:
   - ../concepts/impedance-control.md
   - ../overview/robot-control-paradigm-hybrid-position-force.md
   - ./direct-force-feedback-control.md
 sources:
+  - ../../sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
+original:
   - ../../sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
 ---
 

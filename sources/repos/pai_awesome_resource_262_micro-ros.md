@@ -6,6 +6,8 @@
 - **分组：** Production Patterns / Reference Architectures
 - **编号：** 262/384
 - **入库日期：** 2026-09-20
+- **通读：** 已完成
+- **核查说明：** 已检出 `natnew/awesome-physical-ai @ 57063b6` 对应条目并核验 <https://micro.ros.org/> 主页（200 OK）。
 - **arXiv：** （无 / 非 arXiv）
 - **主链接：** <https://micro.ros.org/>
 - **代码：** 未在清单中标注

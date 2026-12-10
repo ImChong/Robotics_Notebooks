@@ -13,7 +13,8 @@ tags:
 - awesome-world-action-models-rcl
 - rcl-wam-catalog
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
+original: ../../sources/papers/dm_control_suite.md
 related:
 - ../queries/embodied-eval-benchmark-selection-loop.md
 - ./mujoco.md
@@ -86,7 +87,7 @@ code: https://github.com/google-deepmind/dm_control
 - **方法论参考**：任务设计经过多智能体反复试练，以降低物理发散与「投机解」风险，对自建自定义环境具有工程借鉴意义。
 - **栈完整**：除 `suite` 外，仓库还提供交互式 `viewer`、Python 侧 MJCF 编辑 `mjcf`、组件化环境 `composer` 与 `locomotion` 扩展（详见仓库 README）。
 
-## 核心结构（读者心智模型）
+## 核心原理（读者心智模型）
 
 | 组件 | 作用 |
 |------|------|
@@ -97,7 +98,12 @@ code: https://github.com/google-deepmind/dm_control
 
 **域（domain）与任务（task）**：同一刚体模型可对应不同 MDP（例如 cartpole 的 swingup 与 balance），便于在同一物理系统上比较不同控制难点。与 Gymnasium / Isaac Lab 的平衡版对照见 [Cartpole 问题](../concepts/cartpole.md)。
 
-## 常见误区或局限
+## 工程实践
+
+- 标准控制基准通过 `from dm_control import suite; env = suite.load(domain, task)` 挂载并迭代 `TimeStep`；自定义机器人或复杂多主体环境可改用 `dm_control.mjcf` 与 `dm_control.composer`。
+- 按官方 README 安装方式使用发布包（勿使用已弃用或冲突的 `-e` 安装写法），并结合 `env.physics.render()` 核对观测渲染。
+
+## 局限与风险
 
 - **不等价于「整个 MuJoCo」**：dm_control 是 **库与任务**；物理内核仍依赖 MuJoCo 本体与模型文件（MJCF）。
 - **无限视界 vs 实现截断**：论文设定为无终端的无限视界目标，实现上仍用有限长度回合做训练与评估代理，读论文与看曲线时需区分「优化目标」与「实现截断」。

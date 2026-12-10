@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_ref_4482db2c9a502c2e3bae_a0-an-affordance-aware-hierarchical-mode.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+original: ../../sources/papers/rcl_awesome_wam_ref_4482db2c9a502c2e3bae_a0-an-affordance-aware-hierarchical-mode.md
 ---
 
 # A0
@@ -117,7 +118,15 @@ flowchart LR
 - **大规模单点预训练有效缓解 Sim-to-Real 与 Real-to-Sim 鸿沟**：1M PixMo-One-Point 预训练在三组跨域离线评测上均大幅降低航点误差。
 - **当前局限（§6）**：长程任务规划及朝向敏感操作仍依赖外部 VLM 分解阶段，面向动态与非结构化环境的鲁棒性有待进一步拓展；项目主页见 <https://a-embodied.github.io/A0/>。
 
-## 常见误区
+## 工程实践
+
+- **清单/论文落地检查**：部署 $A_0$ 的「2D 可供性预测 + 航点扩散（DiT/POA/SIAL）+ 深度反投影与 GraspNet 执行」分层架构时，跨本体复用高层接触规划仍依赖准确的相机内参/外参与深度补全质量；本条目清单元数据未附带可执行代码仓。
+
+## 源码运行时序图
+
+> 不适用：本条目为基于 ICCV 2025 开放获取原文索引的论文实体节点，清单元数据未绑定可运行官方源码仓库，无实际代码入口可供绘制运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

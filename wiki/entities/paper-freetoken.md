@@ -10,7 +10,8 @@ tags:
   - mit
   - open-source
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
+original: ../../sources/papers/freetoken_arxiv_2608_16157.md
 arxiv: "2608.16157"
 code: https://github.com/FlashML-org/FreeToken
 related:

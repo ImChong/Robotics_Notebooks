@@ -18,6 +18,7 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2509_18428_lawm-latent-action-pretraining-through-w.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original: ../../sources/papers/sun_awesome_wm_2509_18428_lawm-latent-action-pretraining-through-w.md
 ---
 
 # LAWM
@@ -109,7 +110,27 @@ Latent action pretraining through world modeling.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **DreamerV3 世界模型 + 多策略底座对齐**：官方仓（`baheytharwat/lawm @ ddb7b7f`）集成 `dreamerv3/` 与 `lawm/algos/`（含 ACT、BAKU、Diffusion Policy、Diffuser-Actor），通过 `scripts/process_libero_data.py` 等脚本预处理，以 Hydra `scripts/train.py`（`config/train*.yaml`）联合预训练多步潜动作世界表征并由 `scripts/evaluate.py` 完成基准评估。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    participant Prep as scripts/process_libero_data.py / prepare_*.py
+    participant CLI as scripts/train.py (@hydra config/*.yaml)
+    participant WM as dreamerv3/models.py & WorldModel
+    participant Pol as lawm/algos/* (ACT/BAKU/DP) & evaluate.py
+
+    Note over Prep,Pol: 依据 baheytharwat/lawm @ ddb7b7f
+    Prep->>CLI: 标准化 LIBERO / Bridge / SSv2 观测与动作序列
+    CLI->>WM: instantiate(cfg.algo.policy) 构建世界模型潜状态预测分支
+    WM-->>Pol: 输出多步未来潜动作条件与逆动力学表征监督模仿策略
+    Pol-->>CLI: evaluate.py 在仿真环境闭环 rollout 并聚合成功率均值
+```
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

@@ -9,6 +9,8 @@
 - **官网：** <https://dimensionalos.com/>
 - **Stars：** ~3647（2026-07-09）
 - **入库日期：** 2026-07-09
+- **通读：** 已完成
+- **核查说明：** 已核查 `dimensionalOS/dimos @ 6a10043` README、`pyproject.toml`、`dimos/cli`、`dimos/core` 与官网页面。
 - **一句话说明：** **DimOS** 是 Dimensional 推出的 **agent-native 物理空间操作系统**：纯 Python 模块 + Blueprint 编排，默认无需 ROS，即可在 Unitree Go2/G1、机械臂、无人机等平台上做导航、感知、空间记忆与 MCP/自然语言 agent 控制。
 - **沉淀到 wiki：** [wiki/entities/dimensionalos-dimos.md](../../wiki/entities/dimensionalos-dimos.md)
 

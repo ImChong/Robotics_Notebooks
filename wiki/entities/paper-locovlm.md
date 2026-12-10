@@ -27,6 +27,7 @@ sources:
   - ../../sources/papers/locovlm_arxiv_2602_10399.md
   - ../../sources/sites/locovlm.md
   - ../../sources/repos/anahrendra-locovlm.md
+original: ../../sources/papers/locovlm_arxiv_2602_10399.md
 summary: "LocoVLM（arXiv:2602.10399，KAIST）：离线 LLM 构建指令–motion descriptor 技能库，机载 BLIP-2 混合精度检索 + 风格条件腿足策略；87% 指令跟随、50 Hz 控制且推理不查云 LLM；Go1 实机与 H1 仿真验证。"
 ---
 
@@ -139,10 +140,13 @@ flowchart TB
 
 | 项 | 内容 |
 |----|------|
-| 源码运行时序图 | **不适用** — 项目页无官方 Code 链，GitHub 占位仓库无可运行入口（见 [anahrendra-locovlm.md](../../sources/repos/anahrendra-locovlm.md)）。 |
 | 频率分工 | VLM 检索慢于控制环 → 与 [控制/推理频率解耦](../concepts/control-inference-frequency-decoupling.md) 同构：语义层可低于 50 Hz，步态环保持固定频率。 |
 | 技能库维护 | 库规模增大时必须 **两阶段检索**；纯余弦在项目页实验中仅 ~20% 量级平均准确率。 |
 | 安全与 workshop 语境 | SafeVLMs workshop 强调视觉–语言模型在机器人中的安全使用；本文通过 **离线 LLM + 有界低层参数** 限制在线 Foundation Model 暴露面。 |
+
+## 源码运行时序图
+
+不适用：项目页未提供官方 Code 链接，`anahrendra/locovlm @ d9a2b87` 仅为占位 `README.md`（见 [anahrendra-locovlm.md](../../sources/repos/anahrendra-locovlm.md)），无可运行训练或推理入口。
 
 ## 局限与风险
 

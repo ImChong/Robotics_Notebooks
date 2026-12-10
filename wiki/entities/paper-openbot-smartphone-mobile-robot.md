@@ -21,11 +21,16 @@ sources:
   - ../../sources/sites/openbot-project.md
   - ../../sources/repos/openbot.md
   - ../../sources/blogs/wechat_githubstore_18_open_source_robot_projects.md
+original: ../../sources/papers/openbot_arxiv_2008_10631.md
 ---
 
 # OpenBot：把智能手机变成低成本移动机器人
 
 **OpenBot**（*OpenBot: Turning Smartphones into Robots*，[arXiv:2008.10631](https://arxiv.org/abs/2008.10631)，ICRA 2021，Intel Labs）把普通 Android 手机作为轮式机器人的感知、计算与通信核心，并设计约 **$50**（不含手机）的四轮车体，验证手机端视觉跟人和室内自主导航。论文、车体资料、固件、手机应用与训练代码均可从[官方仓库](https://github.com/ob-f/OpenBot)获取，仓库采用 MIT License。
+
+## 一句话定义
+
+把普通 Android 手机用作约 $50 四轮差速车体的感知、计算与推理终端，配套微控制器固件与 CIL 训练脚本形成完整开源低成本移动机器人平台。
 
 ## 英文缩写速查
 
@@ -52,7 +57,9 @@ sources:
 1. **跟人：** SSD-MobileNet 检测 person 类目标，筛掉低于 50% 置信度的检测，跨帧保持目标并选择置信度最高者；以目标框中心相对图像中心的误差做视觉伺服。
 2. **走廊导航：** 小型条件驾驶网络读取相机帧和高层转向指令，预测车辆控制。作者报告不到 30 分钟标注驾驶数据即可训练出有效策略，并在办公走廊的直行和路口转弯任务中评估。
 
-### 运行时序
+## 源码运行时序图
+
+以下对齐 `ob-f/OpenBot @ 16e3d34` 的离线策略训练（`policy/openbot/train.py`）与手机-MCU 在线控制主循环：
 
 ```mermaid
 sequenceDiagram

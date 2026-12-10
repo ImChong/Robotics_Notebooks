@@ -9,6 +9,8 @@
 - **arXiv：** <https://arxiv.org/abs/1710.06537>
 - **入库日期：** 2026-09-20
 - **开源状态：** 待核实
+- **通读：** 已完成
+- **核查说明：** 已核对 `arXiv:1710.06537v3` PDF 全文核心方法与结论（`44840` bytes 提取文本）。
 - **一句话说明：** 将域随机化从视觉扩展到质量、摩擦、时延等动力学参数，训练对参数分布鲁棒的策略。
 - **沉淀到 wiki：** [`wiki/entities/paper-peng-dynamics-randomization-sim2real.md`](../../wiki/entities/paper-peng-dynamics-randomization-sim2real.md)
 

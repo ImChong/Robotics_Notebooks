@@ -9,6 +9,8 @@
 - **主页：** https://projectsuperdex.com/
 - **Stars：** ~691（2026-09-28）
 - **最新发布：** [v1.0.0](https://github.com/facebookresearch/project_superdex/releases/tag/v1.0.0)（2026-08-24）；`stable` 分支对齐发布
+- **通读：** 已完成
+- **核查说明：** 已核对 `facebookresearch/project_superdex @ 1f8d46d` `README.md` 与发布模块化结构。
 - **入库日期：** 2026-09-09（2026-09-28 复核更新）
 - **一句话说明：** Meta 开源的灵巧操作统一仿真平台：自研接触优先物理引擎 + 机器人 SDK + Studio 资产工具 + Gymnasium 风格 Lab，打通场景搭建、仿真、遥操作（计划）到 RL 策略训练。
 - **代码：** https://github.com/facebookresearch/project_superdex（**已开源**，Apache 2.0）

@@ -11,7 +11,8 @@ tags:
   - georgia-tech
   - cmu
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
+original: ../../sources/papers/physical_ai_bench_arxiv_2512_01989.md
 arxiv: "2512.01989"
 venue: "CVPR 2026 Oral"
 code: https://github.com/SHI-Labs/physical-ai-bench

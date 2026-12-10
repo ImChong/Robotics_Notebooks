@@ -2,7 +2,8 @@
 type: entity
 tags: [software, simulation, gpu, warp, differentiable, nvidia, python]
 status: complete
-updated: 2026-09-05
+updated: 2026-12-10
+original: ../../sources/repos/nvidia-warp.md
 related:
   - ./newton-physics.md
   - ./mujoco-warp.md

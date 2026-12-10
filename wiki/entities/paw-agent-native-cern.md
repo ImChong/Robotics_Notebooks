@@ -55,7 +55,11 @@ flowchart TD
 
 ## 工程实践
 
-先按 [编码智能体验证闭环](../methods/coding-agent-verification-loops.md) 定义阻塞偏差，再按 [机器人 Agent Harness](../methods/robot-agent-harness.md) 划分权限。公开 DSD 分支的 `configs/florence_bin_q01.json` 明示 1/99 分位与裁剪语义；`train/__main__.py` 解析数据与预设，`inference/serve.py` 加载 LeRobot checkpoint 对接策略请求，`inference/validate.py` 使用记录观测验证 gRPC 结果。下图只对应公开实验分支的本地训练和推理入口，不假设 Poker 人机调度接口也已开源。
+先按 [编码智能体验证闭环](../methods/coding-agent-verification-loops.md) 定义阻塞偏差，再按 [机器人 Agent Harness](../methods/robot-agent-harness.md) 划分权限。公开 DSD 分支的 `configs/florence_bin_q01.json` 明示 1/99 分位与裁剪语义；`train/__main__.py` 解析数据与预设，`inference/serve.py` 加载 LeRobot checkpoint 对接策略请求，`inference/validate.py` 使用记录观测验证 gRPC 结果。
+
+## 源码运行时序图
+
+注：`pokeandwiggle/papers-public @ 6f4cc12` 默认主分支仅为索引表，各独立研究的复现代码分布于 `papers/*` 主题分支；下图对应公开 DSD 实验分支的本地训练和推理入口，不假设 Poker 人机调度接口也已开源。
 
 ```mermaid
 sequenceDiagram

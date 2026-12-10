@@ -4,6 +4,8 @@
 - **发布：** 2026-10-14
 - **项目：** [Artificial Analysis](https://artificialanalysis.ai/articles/aa-robotics)
 - **代码：** 截至 2026-10-21，文章及其官方页面未列公开源码仓库；复现实验所需的 Harness/API 细节未完全公开。
+- **通读：** 已完成
+- **核查说明：** 已核对 Artificial Analysis 官方文章全文与数据口径。
 - **说明：** 研究预览，报道首批 8 项桌面真机任务。
 
 ## 内容摘录

@@ -11,7 +11,8 @@ tags:
   - open-source
   - fudan
 status: complete
-updated: 2026-10-09
+updated: 2026-12-10
+original: ../../sources/papers/moss_transcribe_diarize_arxiv_2601_01554.md
 arxiv: "2601.01554"
 code: https://github.com/OpenMOSS/MOSS-Transcribe-Diarize
 related:

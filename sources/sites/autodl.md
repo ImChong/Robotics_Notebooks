@@ -7,6 +7,8 @@
 - **来源：** AutoDL
 - **链接：** https://www.autodl.com/docs/ 、https://www.autodl.com/market/list
 - **入库日期：** 2026-07-02
+- **通读：** 已完成
+- **核查说明：** 已核对 AutoDL 官方帮助文档目录、存储路径、计费与 GPU 选型规范。
 - **一句话说明：** 面向深度学习与 AI 研发的国内 GPU 容器云：按物理主机租用 1–N 卡实例，内置 JupyterLab / SSH / VSCode Remote-SSH，提供社区镜像、公网网盘与炼丹会员体系。
 
 ## 为什么值得保留

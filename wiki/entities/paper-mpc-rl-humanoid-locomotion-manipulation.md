@@ -13,7 +13,8 @@ tags:
   - training-time-guidance
   - eth
 status: complete
-updated: 2026-11-07
+updated: 2026-12-10
+original: ../../sources/papers/mpc_rl_arxiv_2606_05687.md
 arxiv: "2606.05687"
 code: https://github.com/junhengl/mpc-rl
 related:
@@ -65,7 +66,7 @@ summary: "MPC-RL（arXiv:2606.05687）：训练期质心 MPC 预测地标奖励�
 - **从 locomotion 推到 loco-manipulation：** 除行走、推恢复、未知负重外，真机 **290 kg 推车**（约为机器人体重 829%）展示 MPC 接触/交互模型对 **操作任务** 的训练指导价值。
 - **与 [MPC vs RL](../comparisons/mpc-vs-rl.md) 选型互补：** 不是「在线 MPC 还是 RL」，而是 **MPC 当训练教师、RL 当执行者** 的第三条混合轴。
 
-## 方法
+## 核心原理与方法
 
 | 模块 | 作用 |
 |------|------|
@@ -159,7 +160,11 @@ sequenceDiagram
 5. **真机能力按页内口径** — Themis：跑步机行走、未知 **10 kg** 背心/载荷、推恢复、**290 kg** 推车。
 6. **算力瓶颈在批量 QP** — πⁿ MPC 强调相对 qpth/qpax 等的批扩展性；locomotion 与 loco-manip 是不同任务名、共享求解器栈。
 
-## 常见误区或局限
+## 工程实践
+
+- 官方仓库入口为 `uv run train Mjlab-MPC-Guided-Locomotion-Themis`（及 loco-manip 变体）与 `uv run play ... --wandb-run-path ...`；训练算力瓶颈主要在 GPU 批量 QP-MPC 求解，推理导出后策略完全脱离 MPC 独立运行。
+
+## 局限与风险：常见误区或局限
 
 - **误区：** 认为部署仍需在线 MPC；本文 **测试时无 MPC**，MPC 仅 **训练期奖励与 critic 特权信息**。
 - **误区：** 把 landmark reward 等同于逐步 MPC 跟踪；**confidence weighting** 刻意 **降权远端地标**，避免质心模型失配拖累策略。

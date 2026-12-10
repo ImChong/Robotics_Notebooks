@@ -5,6 +5,8 @@
 - **标题：** 乐聚机器人官网
 - **类型：** site
 - **官方入口：** <https://www.lejurobot.com/zh>
+- **核对范围：** [HTML 官网](https://www.lejurobot.com/zh) 首页（KUAVO 4 Pro、KUAVO 5/5-W 轮臂双形态及四大场景方案）并交叉核对 [letools.lejurobot.com](https://www.letools.lejurobot.com/)。
+- **通读：** 已完成
 - **入库日期：** 2026-07-17
 - **一句话说明：** 国内全尺寸人形机器人产业化公司：以 **KUAVO（夸父）** 系列（4 Pro、5、5-W 轮臂双形态）覆盖科研开箱平台、商服导览、工业分拣/上下料与训练场数据生态；牵头运营 [OpenLET](../sites/openlet-openatom.md) 具身智能开源数据社区。
 

@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/sun_awesome_touch_2506_06361_tactile-mnist-benchmarking-active-tactil.md
   - ../../sources/papers/sun_awesome_touch_catalog.md
   - ../../sources/repos/awesome-touch.md
+original: ../../sources/papers/sun_awesome_touch_2506_06361_tactile-mnist-benchmarking-active-tactil.md
 ---
 
 # Tactile MNIST
@@ -98,7 +99,15 @@ Open-source, Gymnasium-compatible benchmark for active tactile perception tasks 
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **主动触觉采样预算基准设计**：依据 `arXiv:2506.06361`，Tactile MNIST 将主动探索步数与多模态触觉分类准确率分离评测，工程对比主动探索策略时应固定每次轻触接触力上限与观测窗口长度（清单未附带公开源码）。
+
+## 源码运行时序图
+
+> 不适用：本条目为基于 `arXiv:2506.06361` 的论文实体节点，清单元数据未绑定可运行官方源码仓库，无源码入口可供绘制运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

@@ -9,6 +9,8 @@
 - **项目页 / 数据：** <https://www.projectaria.com/datasets/nymeria/>
 - **代码：** <https://github.com/facebookresearch/nymeria_dataset>
 - **入库日期：** 2026-09-21
+- **通读：** 已完成
+- **核查说明：** 已核对 `arXiv:2406.09905v2` PDF 全文数据集设计、同步管线与 `facebookresearch/nymeria_dataset`。
 - **一句话说明：** 野外最大规模多模态 egocentric 人类运动数据集论文：300 h 日常活动、Aria + miniAria + XSens GT + observer 第三人称，全设备同步定位到统一度量 3D 世界，并附层级 motion-language 标注（310.5K 句 / 8.64M 词）。
 
 ## 核心摘录（面向 wiki 编译）

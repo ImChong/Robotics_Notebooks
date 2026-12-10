@@ -15,6 +15,7 @@ sources:
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/repos/pai_awesome_method_214_contact-graspnet.md
 ---
 
 # Contact-GraspNet
@@ -63,10 +64,34 @@ Grasp pose generation directly from partial point clouds.
 |------|------|
 | 官方入口 | <https://github.com/NVlabs/contact_graspnet> |
 | 代码/仓库 | <https://github.com/nvlabs/contact_graspnet> |
-| 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
+| 开源核查 | 已检出 `nvlabs/contact_graspnet @ 7217060` 核对 `README.md` 与 `contact_graspnet/inference.py` |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
+
+## 源码运行时序图
+
+以下对齐 `nvlabs/contact_graspnet @ 7217060` 中 `contact_graspnet/inference.py`（`inference()`）的 6-DoF 抓取预测流程：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as inference.py (inference)
+    participant Data as data.py (load_available_input_data)
+    participant Est as GraspEstimator (contact_grasp_estimator.py)
+    participant TF as TensorFlow Session
+
+    CLI->>Est: 构建网络 build_network() 并加载 checkpoint (load_weights)
+    loop 遍历 input_paths 测试样本
+        CLI->>Data: 加载深度图/点云、相机内参 K 与 segmap
+        opt 无预生成完整点云
+            CLI->>Est: extract_point_clouds(depth, K, segmap, z_range)
+        end
+        CLI->>Est: predict_scene_grasps(sess, pc_full, pc_segments, local_regions)
+        Est->>TF: 前向预测接触点置信度与 6-DoF 夹爪姿态
+        TF-->>CLI: pred_grasps_cam, scores, contact_pts
+    end
+    CLI->>CLI: 保存 results/ 并可选 visualize_grasps
+```
 
 ## 局限与风险
 

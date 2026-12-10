@@ -9,7 +9,7 @@ tags:
   - vla
   - open-source
 status: complete
-updated: 2026-09-06
+updated: 2026-12-10
 related:
   - ../entities/lerobot.md
   - ./lerobot-dataset-v3.md
@@ -23,6 +23,8 @@ related:
 sources:
   - ../../sources/sites/lerobot-envhub-docs.md
   - ../../sources/repos/lerobot.md
+original:
+  - ../../sources/sites/lerobot-envhub-docs.md
 summary: "LeRobot EnvHub 用 Hugging Face Git 仓 + env.py/make_env 契约，把仿真环境从策略代码里解耦出来：一行加载、commit 钉扎、lerobot-eval 闭环，是通才 VLA 与 Isaac Lab-Arena 等重型仿真的共享分发层。"
 ---
 
@@ -158,7 +160,7 @@ flowchart LR
 | [`nvidia/isaaclab-arena-envs`](https://huggingface.co/nvidia/isaaclab-arena-envs) | Isaac Lab-Arena | GR1 微波炉、G1 loco-manip 等 |
 | [`LightwheelAI/lw_benchhub_env`](https://huggingface.co/LightwheelAI/lw_benchhub_env) | LW-BenchHub + Arena | 双臂 SmolVLA 厨房闭环 |
 
-## 常见误区
+## 局限与常见误区
 
 - **把 EnvHub 当数据集 Hub：** 环境仓分发的是 **可执行仿真**；演示数据仍在 LeRobotDataset 仓。
 - **省略 `trust_remote_code`：** 默认拒绝执行远程代码，报错 "Refusing to execute remote code"。

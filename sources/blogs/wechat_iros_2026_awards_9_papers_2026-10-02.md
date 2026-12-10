@@ -10,6 +10,8 @@
 - **入库日期：** 2026-10-02
 - **抓取方式：** Playwright 移动端 UA（本环境未预装 Camoufox/wechat-article-for-ai）
 - **原始抓取落盘：** [`sources/raw/wechat_iros_2026_awards_2026-10-02/body.txt`](../raw/wechat_iros_2026_awards_2026-10-02/body.txt)
+- **核对范围：** 核对 Playwright 抓取的微信正文（`sources/raw/wechat_iros_2026_awards_2026-10-02/body.txt`）与 9 篇 IROS 2026 获奖/高关注论文映射。
+- **通读：** 已完成
 - **一句话说明：** IROS 2026 九项主会/workshop 获奖或高关注论文：LT-Mem、紧密编队残差学习、LATENT 人形网球、SteadyTray、HumanEgo、MSDP、iFlax、VAP-TAMP、μ₀；**9/9 独立详情节点**（本 ingest **新建 5**、**复用/升级 4**）。
 
 ## 九篇 → 本库节点

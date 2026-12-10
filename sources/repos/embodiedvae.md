@@ -5,6 +5,8 @@
 - **URL：** <https://github.com/Mutual-Luo/EmbodiedVAE>
 - **配套论文：** [arXiv:2608.02990](https://arxiv.org/abs/2608.02990) — [`sources/papers/embodiedvae_arxiv_2608_02990.md`](../papers/embodiedvae_arxiv_2608_02990.md)
 - **入库日期：** 2026-08-15
+- **通读：** 已完成
+- **核查说明：** 已检出 `Mutual-Luo/EmbodiedVAE @ 65f5ccb` 核实仓库仅含 `README.md`。
 
 ## 一句话说明
 

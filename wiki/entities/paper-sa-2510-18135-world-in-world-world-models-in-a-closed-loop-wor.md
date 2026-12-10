@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2510_18135_world-in-world-world-models-in-a-closed.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original: ../../sources/papers/sun_awesome_wm_2510_18135_world-in-world-world-models-in-a-closed.md
 ---
 
 # World-in-World
@@ -94,7 +95,15 @@ The first open platform for benchmarking world models in a closed‑loop world, 
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **闭环具身控制替代离线 FVD 评测**：依据 `arXiv:2510.18135`（ICLR 2026），World-in-World 将视频生成世界模型置于闭环主动控制回路下评测「生成后训练比纯数据扩容更决定控制成功」，在迁移网络视频预训练模型至具身环境时须重点验证动作可控性与物理一致性（清单未绑定源码仓）。
+
+## 源码运行时序图
+
+> 不适用：本条目为基于 `arXiv:2510.18135` 的论文实体节点，清单元数据未绑定可运行官方源码仓库，无源码入口可供绘制运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

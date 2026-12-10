@@ -57,7 +57,9 @@ flowchart LR
     C --> G["限次数留出评分与选取策略"]
 ```
 
-## 开源运行时序
+## 源码运行时序图
+
+以下结合 `XinyueZhuXY/agentic-data-curation @ fb81d72`（`agent/driver/drive.sh`、`agent/controller/ctl.py` 与 `agent/controller/autoeval.py`）整理编排与控制调用链：
 
 ```mermaid
 sequenceDiagram

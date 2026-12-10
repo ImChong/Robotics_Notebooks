@@ -6,6 +6,8 @@
 - **分组：** Frameworks & Libraries
 - **编号：** 129/384
 - **入库日期：** 2026-09-20
+- **通读：** 已完成
+- **核查说明：** 已检出 `natnew/awesome-physical-ai @ 57063b6` 与 `robotecai/rai @ 0b19ba9` 核对 `README.md` 与 `src/rai_core/rai/__init__.py`。
 - **arXiv：** （无 / 非 arXiv）
 - **主链接：** <https://github.com/RobotecAI/rai>
 - **代码：** <https://github.com/robotecai/rai>

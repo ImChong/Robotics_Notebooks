@@ -2,7 +2,8 @@
 type: entity
 tags: [entity, tooling, cloud, nvidia, isaac-lab, isaac-sim, brev, docker, streaming]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
+original: ../../sources/repos/isaac_launchable.md
 related:
   - ./nvidia-brev.md
   - ./nvidia-physical-ai-learning.md
@@ -39,7 +40,7 @@ summary: "Isaac Launchable 是 isaac-sim/isaac-launchable 提供的 Brev Launcha
 - **双 tab 工作流可复用：** 训练在 VS Code 里 `--headless`；需要看行为时加 `--livestream 2` 并开 `/viewer`——与本地安装命令几乎相同，只多流式参数。
 - **可 fork 定制：** 仓库开源可改 `docker-compose`、换算力规格或加课程依赖；与 [COMPASS](./compass.md) 等「自备 Docker」路径互补。
 
-## 核心结构
+## 核心原理与架构
 
 ```mermaid
 flowchart LR

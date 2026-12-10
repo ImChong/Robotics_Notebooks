@@ -6,6 +6,8 @@
 - **分组：** Evaluation Methodology
 - **编号：** 104/384
 - **入库日期：** 2026-09-20
+- **通读：** 已完成
+- **核查说明：** 已检出 `natnew/awesome-physical-ai @ 57063b6` 与 `thinklab-sjtu/bench2drive @ 55831bf` 核对 `leaderboard/scripts/run_evaluation.sh` 评测入口。
 - **arXiv：** （无 / 非 arXiv）
 - **主链接：** <https://github.com/Thinklab-SJTU/Bench2Drive>
 - **代码：** <https://github.com/thinklab-sjtu/bench2drive>

@@ -9,6 +9,8 @@
 - **许可证：** MIT
 - **平台：** Bilibili、抖音、YouTube、小红书
 - **入库日期：** 2026-10-25
+- **通读：** 已完成
+- **核查说明：** 已核查 `lucky-Luor/bilibili-douyin-notes @ 59fadaa` README、`SKILL.md` 及 `scripts/` 主流程。
 - **沉淀到 wiki：** 是 → [bilibili-douyin-notes](../../wiki/entities/bilibili-douyin-notes.md)
 
 ---

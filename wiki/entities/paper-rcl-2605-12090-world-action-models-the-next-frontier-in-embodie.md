@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_2605_12090_world-action-models-the-next-frontier-in.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+original: ../../sources/papers/rcl_awesome_wam_2605_12090_world-action-models-the-next-frontier-in.md
 ---
 
 # World Action Models: The Next Frontier in Embodied AI（arXiv:2605.12090）
@@ -111,7 +112,15 @@ Vision-Language-Action (VLA) models have achieved strong semantic generalization
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **系统性分类与榜单索引（`OpenMOSS/Awesome-WAM @ aa6cd05`）**：综述将世界-动作模型划分为级联与联合（Cascaded / Joint WAMs）两类，配套仓库维护交互式文献清单与评测对比前端（`index.html`、`leaderboard/`、`script.js`）。
+
+## 源码运行时序图
+
+不适用：本页对应的论文（`arXiv:2605.12090`）为世界-动作模型领域系统综述，`OpenMOSS/Awesome-WAM @ aa6cd05` 为论文文献目录及静态排行榜前端源码，不含可运行的策略训练或控制源码。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

@@ -18,6 +18,7 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2503_17973_phystwin-physics-informed-reconstruction.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original: ../../sources/papers/sun_awesome_wm_2503_17973_phystwin-physics-informed-reconstruction.md
 ---
 
 # PhysTwin
@@ -103,7 +104,27 @@ Physics-informed reconstruction and simulation of deformable objects from videos
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **多阶段物理参数反演与 Gaussian 重建**：官方仓（`Jianghanxiao/PhysTwin @ 81c7187`）采用清晰的多脚本串行流水线：`process_data.py`（SAM/GroundingDINO 分割与点追踪）→ `script_optimize.py`（`optimize_cma.py` CMA-ES 粗辨识）→ `script_train.py`（`train_warp.py` 可微 Warp 弹簧-质点精细拟合）→ `gs_train.py` / `gs_run_simulate.sh`（`gs_render_dynamics.py` 高斯形变驱动渲染）。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    participant Data as process_data.py (data_process/*)
+    participant CMAOpt as script_optimize.py -> optimize_cma.py
+    participant Warp as script_train.py -> train_warp.py (qqtt)
+    participant GS as gs_train.py & gs_render_dynamics.py
+
+    Note over Data,GS: 依据 Jianghanxiao/PhysTwin @ 81c7187
+    Data->>CMAOpt: 提取掩码、稠密点追踪与训练集时间切片 split.json
+    CMAOpt->>Warp: CMA-ES 输出物理弹性/阻尼初值供 Warp 可微仿真精细反演
+    Warp-->>GS: 导出标定后的弹簧-质点物理数字孪生参数
+    GS->>GS: gs_train 绑定 3D 高斯并在新力/动作下实时动态渲染评估
+```
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

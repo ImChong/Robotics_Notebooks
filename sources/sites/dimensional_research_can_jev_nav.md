@@ -8,6 +8,8 @@
 - **链接：** <https://research.dimensional.org/system-one-navigation>
 - **关联代码：** [dimensionalOS/dimos](https://github.com/dimensionalOS/dimos)（评测与 `WorldState` / Habitat 套件；复现分支 `feat/typesafe-world-state`）
 - **入库日期：** 2026-09-30
+- **通读：** 已完成
+- **核查说明：** 已核对 Dimensional Research 在线报告全文、`dimensionalOS/dimos @ 6a10043` 与 HSSD-200 (`arXiv:2306.11290`) 论文参照。
 - **一句话说明：** Dimensional 在 **133 个 Habitat 家庭场景、327 项 object-goal 导航任务** 上对比 **Dimcode 导航技能**、**TypeSafe Jev（2 Hz typed drive）** 与 **Pi 系 coding agent（Astra / Fable / GPT-5.6 / Opus）**；统一 **文本 WorldState** 与 **SPL / SoftSPL** 轨迹评分，结论为 **工具化导航仍显著领先纯 LLM/Jev 闭环**，但 Jev 在 **短路径、成本与延迟** 上接近部分 coding agent。
 
 ## 核心摘录（MVP）

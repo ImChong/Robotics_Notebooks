@@ -18,6 +18,7 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2506_19842_manigaussian-general-robotic-bimanual-ma.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original: ../../sources/papers/sun_awesome_wm_2506_19842_manigaussian-general-robotic-bimanual-ma.md
 ---
 
 # ManiGaussian++
@@ -102,7 +103,27 @@ General robotic bimanual manipulation with hierarchical Gaussian world model.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **双臂层级高斯世界模型与标定要求**：官方仓（`April-Yz/ManiGaussian_Bimanual @ 093c55b`）继承 `peract_config` + `YARR` 训练框架，由 `train.py` 读取 Hydra `conf/` 配置并调用 `run_seed_fn.run_seed` 启动 `OfflineTrainRunner` 与 `CustomMultiTaskRLBenchEnv`；真机迁移须注意原文指出的「需已标定多视角相机监督」。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    participant CLI as train.py (@hydra conf/config)
+    participant Seed as run_seed_fn.run_seed
+    participant Env as CustomMultiTaskRLBenchEnv & TaskUniformReplayBuffer
+    participant Agent as agent_factory & OfflineTrainRunner
+
+    Note over CLI,Agent: 依据 April-Yz/ManiGaussian_Bimanual @ 093c55b
+    CLI->>Seed: peract_config.on_config(cfg) 并初始化 DDP 进程组
+    Seed->>Env: 构建 RLBench 多视角相机配置与回放缓冲区
+    Seed->>Agent: agent_factory 构建双臂 PerAct/ManiGaussian++ 智能体与世界模型渲染监督
+    Agent->>Env: OfflineTrainRunner 采样专家双臂演示片段并联合优化动作与高斯形变场预测
+```
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

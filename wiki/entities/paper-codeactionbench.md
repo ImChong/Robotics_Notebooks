@@ -12,6 +12,7 @@ sources:
   - ../../sources/papers/codeactionbench_arxiv_2609_33807.md
   - ../../sources/sites/codeactionbench-org.md
   - ../../sources/repos/codeactionbench.md
+original: ../../sources/papers/codeactionbench_arxiv_2609_33807.md
 summary: "CodeActionBench 用 25 个固定仿真操作任务评测通用多模态 agent 能否在没有专用感知/抓取输出、特权场景状态和预设策略时，通过代码把视觉理解变成可验证的机器人操作。"
 project_id: codeactionbench
 arxiv: '2609.33807'
@@ -51,7 +52,9 @@ CodeActionBench 将「模型会写代码」变成可以在物理结果上检验�
 
 agent 可见多视角 RGB、标定几何运算结果、机器人状态/接触反馈和受限运动结果；接口不暴露深度图、精确物体姿态、任务专属目标、外部专用感知/抓取候选或 verifier 状态。agent 自己选择视觉证据并构造 3D 估计和操作目标。它可以直接发工具调用，也可以把工具组合成含分支、循环和计算的 Python 程序。
 
-### 运行闭环
+## 源码运行时序图
+
+以下结合 `lyhkk/CodeActionBench @ bacf13e`（`benchmark/` 与 `backend/`）整理评测闭环与受限运动接口交互链路：
 
 ```mermaid
 sequenceDiagram

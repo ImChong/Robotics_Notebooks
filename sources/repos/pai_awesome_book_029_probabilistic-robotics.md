@@ -6,6 +6,8 @@
 - **分组：** Books
 - **编号：** 029/384
 - **入库日期：** 2026-09-20
+- **通读：** 已完成
+- **核查说明：** 已检出 `natnew/awesome-physical-ai @ 57063b6` 核对 Books 分组 Probabilistic Robotics 条目正文；出版社页面返回 403。
 - **arXiv：** （无 / 非 arXiv）
 - **主链接：** <https://mitpress.mit.edu/9780262201629/>
 - **代码：** 未在清单中标注

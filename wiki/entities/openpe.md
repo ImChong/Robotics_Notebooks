@@ -69,7 +69,7 @@ flowchart LR
   P --> G
 ```
 
-### 运行时序：布局建议与复核
+## 源码运行时序图
 
 ```mermaid
 sequenceDiagram

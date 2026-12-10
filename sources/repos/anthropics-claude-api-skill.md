@@ -7,6 +7,8 @@
 - **作者：** Anthropic（技能维护含 Misha Khalman 等）
 - **链接：** https://github.com/anthropics/skills/tree/main/skills/claude-api
 - **许可：** 见仓库 `LICENSE.txt`（Complete terms）
+- **通读：** 已完成
+- **核查说明：** 已核查 `anthropics/skills @ c82f95b` 下 `skills/claude-api/SKILL.md` 及归档博文。
 - **入库日期：** 2026-09-30
 - **一句话说明：** Anthropic 官方 Claude API / SDK 参考技能：模型 ID、定价、流式、工具/MCP、缓存、迁移与 **build-eval / hillclimb / cost-optimize / prompt-audit** 等子命令，把平台最佳实践编译进 `SKILL.md` 与 `shared/` 指南。
 - **为什么值得保留：** 与本站 coding agent 评测（[RLE-Bench](../../wiki/entities/rle-bench.md)）、真机 autoresearch（[ENPIRE](../../wiki/methods/enpire.md)）及 [Agent Skills 生态](../../wiki/entities/agent-skills-addyosmani.md) 直接相关；是 **API 漂移**（adaptive thinking、web_search 工具版本等）的权威对照。

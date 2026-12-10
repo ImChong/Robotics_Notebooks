@@ -8,7 +8,7 @@ tags:
   - moonshot
   - moe
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2502.16982"
 venue: "arXiv preprint"
 code: https://github.com/MoonshotAI/Moonlight
@@ -18,6 +18,8 @@ related:
   - ../methods/adamw.md
   - ../concepts/transformer.md
 sources:
+  - ../../sources/papers/muon_optimizer_primary_refs.md
+original:
   - ../../sources/papers/muon_optimizer_primary_refs.md
 summary: "Moonshot AI 证明 Muon 可扩展至 Billion-scale LLM：解耦 WD + per-parameter update scale 两技巧使大模型开箱可训；Moonlight 3B/16B MoE 相对 AdamW 约 2× 计算效率。"
 ---
@@ -47,7 +49,7 @@ summary: "Moonshot AI 证明 Muon 可扩展至 Billion-scale LLM：解耦 WD + p
 - **工程可复现：** 开源 **内存最优、通信高效** 的分布式 Muon；发布 Moonlight **预训练 / 指令微调 / 中间 checkpoint**。
 - **Pareto 前沿：** Moonlight 3B/16B（5.7T tokens）在更少 FLOPs 下超越同期模型。
 
-## 核心贡献
+## 核心原理与贡献
 
 | 贡献 | 说明 |
 |------|------|
@@ -95,6 +97,15 @@ flowchart TD
 - Scaling law：相对 AdamW 约 **2×** 计算效率（compute-optimal training）。
 - Moonlight 3B/16B MoE（5.7T tokens）刷新 Pareto 前沿。
 - 对照基线：AdamW + 同等数据与算力预算。
+
+## 工程实践与对比
+
+- **落地范围：** 仅用于矩阵型 2D 隐藏层权重；Embedding、LayerNorm 缩放/偏置与 1D 参数仍应搭配 [AdamW](../methods/adamw.md) 混合使用。
+- **稳定性约束：** 大模型规模必须开启解耦 Weight Decay 与按参数形状调节的 per-parameter update scale，否则训练易发散。
+
+## 局限与风险
+
+- 本文验证重点在 LLM 预训练（Moonlight 3B/16B MoE），面向策略微调与小批量强化学习的超参迁移仍需结合具体网络结构单独验证。
 
 ## 对比
 

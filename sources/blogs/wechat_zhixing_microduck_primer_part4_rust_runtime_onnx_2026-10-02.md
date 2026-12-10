@@ -10,6 +10,8 @@
 - **专辑：** [wechat_zhixing_microduck_primer_album](../raw/wechat_zhixing_microduck_primer_album_4688586645438726146.md)
 - **入库日期：** 2026-10-02
 - **抓取方式：** wechat-article-for-ai（Camoufox，`--no-images`）**成功**；全文另存 [raw](../raw/wechat_zhixing_microduck_primer_part4_rust_runtime_onnx_2026-10-02.md)
+- **核对范围：** Camoufox 全文抓取第 ④ 篇 `sources/raw/` 正文及对照 `microduck_rl`（已通读）接口契约。
+- **通读：** 已完成
 - **一句话说明：** 在 Mac/本机用 `duck-control` 的 `policy-rehearsal` 离线加载 ONNX（`Policy::load` 即校验 61→14），装 ONNX Runtime 动态库，mock 轨迹推理并与 Python `infer_policy` CSV 对齐到 1e-9 量级。
 
 ## 核心摘录

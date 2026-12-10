@@ -9,7 +9,7 @@ tags:
   - model-based-rl
   - vla
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 related:
   - ../concepts/world-action-models.md
   - ./robot-world-models-training-loop-taxonomy.md
@@ -28,6 +28,8 @@ related:
   - ../tasks/loco-manipulation.md
   - ../concepts/whole-body-control.md
 sources:
+  - ../../sources/blogs/wechat_embodied_ai_lab_wam_motion_control_five_paths.md
+original:
   - ../../sources/blogs/wechat_embodied_ai_lab_wam_motion_control_five_paths.md
 summary: "把「人形运动控制如何进入 WAM」整理为五种系统位置：在线规划、模型式 RL/动力学适配、内部动力学估计、带未来预测的动作策略、策略评估与动作表示；每条挂已有/新建非 stub 论文节点，避免重复造页。"
 ---
@@ -81,7 +83,7 @@ flowchart TB
 | **④ 未来预测进策略** | 训练目标/潜特征携带未来；部署更像动作策略 | [MotionWAM](../entities/paper-motionwam-humanoid-loco-manipulation-wam.md)、[Being-M0.7](../entities/paper-being-m07-humanoid-latent-wam.md)、[Being-H0.7](../methods/being-h07.md) |
 | **⑤ 评估与表示** | 评测排序、动作条件视频、跨本体分词——暂在控制回路外侧 | [1XWM](../entities/paper-1xwm-redwood-world-model.md)、[EgoWM](../entities/paper-egowm-egocentric-world-model.md)、[UniT](../entities/paper-unit-unified-physical-language.md) |
 
-## 核心读法（按位置）
+## 核心原理：核心读法（按位置）
 
 ### ① 在线规划：模型有决策权
 

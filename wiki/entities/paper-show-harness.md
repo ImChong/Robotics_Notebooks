@@ -2,7 +2,8 @@
 type: entity
 tags: [paper, vlm, manipulation, discrete-actions, franka, agent, nus]
 status: complete
-updated: 2026-09-27
+updated: 2026-12-10
+original: ../../sources/papers/show-harness_arxiv_2609_10522.md
 arxiv: "2609.10522"
 code: https://github.com/showlab/Show-Harness
 related:

@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/sun_awesome_r2s2r_2512_12437_sim2real-reinforcement-learning-for-socc.md
   - ../../sources/papers/sun_awesome_r2s2r_catalog.md
   - ../../sources/repos/awesome-real2sim2real.md
+original: ../../sources/papers/sun_awesome_r2s2r_2512_12437_sim2real-reinforcement-learning-for-socc.md
 ---
 
 # Sim2Real Reinforcement Learning for Soccer Skills
@@ -98,7 +99,15 @@ Presents a more efficient and effective approach to training control-related tas
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **AMP 对抗运动先验与足球技能课程训练**：依据 `arXiv:2512.12437`，针对人形踢球、行走与跳跃技能通过课程学习与 AMP 风格约束实现动态鲁棒的 Sim-to-Real 迁移，实机落地需标定足端碰撞摩擦与推力干扰裕度（清单未绑定源码仓）。
+
+## 源码运行时序图
+
+> 不适用：本条目为基于 `arXiv:2512.12437` 的论文实体节点，清单元数据未绑定可运行官方源码仓库，无源码入口可供绘制运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

@@ -24,6 +24,7 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_ref_ca883d875395dd7ff120_adaworld-learning-adaptable-world-models.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+original: ../../sources/papers/sun_awesome_wm_2503_18938_adaworld-learning-adaptable-world-models.md
 ---
 
 # AdaWorld
@@ -103,7 +104,27 @@ Learns adaptable world models with latent actions.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **潜动作预训练 + 少样本连续/离散动作适配**：官方仓（`Little-Podi/AdaWorld @ fe3701e`）将工程流拆为 `lam/` 与 `worldmodel/` 两层：先经 `lam/train.sh`（`lam/main.py`）训练无监督潜动作模型（LAM），再经 `worldmodel/run_train.sh`（`worldmodel/train.py`）构建上下文自适应世界模型，并支持 `run_adaptation_continuous.sh` / `run_adaptation_discrete.sh`（`train_adapt.py`）快速适配真机/仿真控制空间。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    participant LAM as lam/train.sh (lam/main.py)
+    participant WM as worldmodel/run_train.sh (train.py + vwm)
+    participant Adapt as worldmodel/train_adapt.py
+    participant Eval as worldmodel/eval.py & sample.py
+
+    Note over LAM,Eval: 依据 Little-Podi/AdaWorld @ fe3701e
+    LAM->>WM: 训练自监督潜动作词表并导出 LAM 权重至 worldmodel/external/lam
+    WM->>WM: 结合上下文条件微调自适应视频世界模型（configs/training/adaworld.yaml）
+    WM-->>Adapt: 以少量目标环境交互轨迹通过 fast_init_mlp 对齐连续/离散动作空间
+    Adapt-->>Eval: 执行少样本新环境 rollout 采样与 FVD/规划评估
+```
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

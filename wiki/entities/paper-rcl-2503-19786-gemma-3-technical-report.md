@@ -101,6 +101,10 @@ Gemma 3 可作为图文理解与任务编排骨干；实际控制需要动作生
 
 技术报告评测是语言、视觉与上下文任务：Gemma 3 不直接输出机器人关节动作，报告不证明闭环操作性能或真机部署安全。
 
+## 源码运行时序图
+
+不适用：本页为 RCL Awesome World-Action Models 清单论文索引节点（Gemma 3 官方技术报告）；推理集成详见模型官方仓库或对应深读实体页。
+
 ## 关联页面
 
 - 列表实体：[Awesome World-Action Models（RCL）](paper-rcl-wam-robot-learning-control-survey.md)

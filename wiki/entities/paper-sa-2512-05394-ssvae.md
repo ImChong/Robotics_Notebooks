@@ -2,7 +2,8 @@
 type: entity
 tags: [paper, video-vae, world-model, diffusion]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
+original: ../../sources/papers/ssvae_video_vae_diffusability_arxiv_2512_05394.md
 arxiv: "2512.05394"
 venue: "arXiv 2025"
 code: https://github.com/zai-org/SSVAE

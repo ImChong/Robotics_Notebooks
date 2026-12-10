@@ -6,7 +6,8 @@
 - **作者：** Chao Zhang, Abe Davis, Chih-Wei Chen, Chin-Chia Hsu
 - **单位：** Cornell University（Zhang 为 Google DeepMind 实习期间完成；Davis 在 Cornell）；Chen、Hsu 的单位字段在 HTML 页为未渲染占位，未核实
 - **预印本：** https://arxiv.org/abs/2609.01588（30 页、5 图）
-- **HTML：** https://arxiv.org/html/2609.01588v1（约 14.6 万字符；已读前 10 万字符，后 4.6 万字符附录未读）
+- **HTML：** https://arxiv.org/html/2609.01588v1（并已核对 `arXiv:2609.01588` PDF 正文、§7 讨论、§9 局限与 §10 结论）
+- **通读：** 已完成
 - **代码与材料：** 页内无代码/数据/演示链接；正文提到的提示词、预设伙伴与访谈提纲在补充材料中，未读到。
 - **入库日期：** 2026-10-12
 

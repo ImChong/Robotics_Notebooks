@@ -5,7 +5,10 @@ title: MNN
 date: 2026-06-25
 tags: [framework, deployment, mnn, edge-inference, mobile, alibaba, quantization]
 summary: "MNN 是阿里巴巴开源的轻量深度学习推理引擎，经大规模移动端生产验证，支持 ONNX 等格式转入 .mnn，配套量化、NPU 后端与 MNN-LLM 端侧大模型运行时。"
-updated: 2026-06-25
+updated: 2026-12-10
+original: ../../sources/repos/mnn-official.md
+sources:
+  - ../../sources/repos/mnn-official.md
 ---
 
 # MNN
@@ -35,7 +38,7 @@ updated: 2026-06-25
 - **生产验证充分**：官方强调在电商、视频、搜索等 **高 QPS 真实业务** 中打磨，而非仅实验室 benchmark。
 - **LLM / 多模态扩展**：MNN-LLM 与 Diffusion 子项目表明同一引擎在 **端侧 VLA 原型** 中具备探索价值（成熟度因任务而异）。
 
-## 核心结构（文档与 README 归纳）
+## 核心原理与结构（文档与 README 归纳）
 
 1. **模型格式 `.mnn`**：内部图与权重表示，针对移动端加载与执行优化。
 2. **mnnconvert**：CLI 转换；示例：`mnnconvert -f ONNX --modelFile model.onnx --MNNModel model.mnn --weightQuantBits 8`。
@@ -47,14 +50,14 @@ updated: 2026-06-25
 5. **Python 生态**：`pip install MNN`；`cv` / `numpy` 子模块便于前后处理；**MNNTools** 封装 `mnnquant` 等。
 6. **Workbench**：[mnn.zone](http://www.mnn.zone) 提供可视化训练与一键下发（与机器人流水线集成度需自行评估）。
 
-## 与机器人研究与工程的关系
+## 工程实践：与机器人研究与工程的关系
 
 - **与 ORT 的分工**：本库人形 **C++ 高频控制**（G1 WBC、AMP 部署）更常见 [ONNX Runtime](./onnxruntime.md) + TensorRT；MNN 更适合 **ARM 手机级算力、国产 NPU、极端体积约束** 的感知或轻量策略。
 - **转换链**：PyTorch → ONNX（[PyTorch](./pytorch.md)）→ MNN → 机载；每步都可能引入数值误差，须做 **固定观测向量对齐测试**。
 - **量化风险**：INT8 可能改变策略边界行为；locomotion 等闭环任务须在 **仿真或吊架** 上回归后再落地。
 - **LLM 机器人**：MNN-LLM 可作为 **端侧语言模型** 实验栈，与云端 VLA 分工不同（延迟、内存、能力权衡）。
 
-## 常见误区或局限
+## 局限与风险：常见误区或局限
 
 - **「MNN 等于 ONNX」**：MNN 是 **runtime + 转换器**；仍需理解 `.mnn` 与 `.onnx` 的差异及二次转换损失。
 - **桌面 GPU 首选未必是 MNN**：NVIDIA Jetson 上 **TensorRT / ORT** 生态更厚；MNN 优势在移动与特定 NPU。

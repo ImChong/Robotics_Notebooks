@@ -18,6 +18,7 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2511_07732_vipra-video-prediction-for-robot-actions.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original: ../../sources/papers/sun_awesome_wm_2511_07732_vipra-video-prediction-for-robot-actions.md
 ---
 
 # ViPRA
@@ -100,7 +101,27 @@ Video prediction for robot actions.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **两阶段 LAQ 潜动作 + JAX/Flax 连续流匹配策略**：官方仓（`sroutray/vipra @ 216c5da`）拆分为 PyTorch 侧 `laq/train_laq.py`（结合光流引导离散潜动作量化 `LAQ`）与 JAX/Flax 侧 `vipra/policy/train.py`（支持 `FlaxDynamicsActionContLLaMAForCausalLMModule` 与 `FlowMatchingSamplerConfig` 连续控制解码），评估通过 `dynamics_action_cont_server.py` / `client.py` 闭环服务联调。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    participant LAQ as laq/run_train_laq.sh (train_laq.py)
+    participant Prep as vipra/data/* (dynamics14_libero / preprocess)
+    participant Pol as vipra/policy/train.py (FlaxDynamicsActionContLLaMA)
+    participant Srv as vipra/inference/dynamics_action_cont_server.py & client.py
+
+    Note over LAQ,Srv: 依据 sroutray/vipra @ 216c5da
+    LAQ->>LAQ: PyTorch DDP 训练图像/光流潜动作量化码本 LAQTrainer
+    LAQ-->>Prep: laq/inference/*/rollout 导出视频帧离散潜动作伪标签
+    Prep->>Pol: JAX/Flax pjit 联合微调视频未来预测与FlowMatching连续动作头
+    Pol-->>Srv: 启动异步预测服务端并响应仿真/真机环境 client 闭环动作请求
+```
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

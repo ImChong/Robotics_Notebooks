@@ -2,7 +2,7 @@
 type: overview
 tags: [overview, survey, humanoid, motion-control, locomotion, loco-manipulation, retargeting, wam, vla, technology-map, embodied-ai-lab]
 status: complete
-updated: 2026-09-18
+updated: 2026-12-10
 related:
   - ../entities/humanoid-motion-intelligence.md
   - ./humanoid-rl-motion-control-body-system-stack.md
@@ -15,6 +15,8 @@ related:
 sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_30_papers_humanoid_motion_control_2026-09-18.md
   - ../../sources/raw/wechat_embodied_ai_lab_30_papers_humanoid_motion_control_2026-09-18.md
+original:
+  - ../../sources/blogs/wechat_embodied_ai_lab_30_papers_humanoid_motion_control_2026-09-18.md
 summary: "具身智能研究室 2026-09-18 三十篇盘点：从数据表达到连续任务六条问题线；30 篇各有一页，可逐篇点开深读。"
 ---
 
@@ -24,7 +26,7 @@ summary: "具身智能研究室 2026-09-18 三十篇盘点：从数据表达到�
 >
 > **怎么用：** 30 篇 **各有一页**，可从下表直接点开；Riemann 以 [paper-riemann-1](../entities/paper-riemann-1.md) 为准，别与清单摘要页混读。
 
-## 一句话观点
+## 一句话定义
 
 **搬一次箱子的完整任务，把「数据怎么表达 → 动作带来什么后果 → 感知怎么修正控制 → 身体怎么借环境支撑 → 全身怎么协调操作 → 连续运行怎么扛切换与停止」串成一条可检查的链路——这 30 篇分别补链路上的一环。**
 
@@ -39,7 +41,7 @@ summary: "具身智能研究室 2026-09-18 三十篇盘点：从数据表达到�
 | RL | Reinforcement Learning | 强化学习训练/微调 |
 | Sim2Real | Simulation to Real | 仿真到真机迁移 |
 
-## 为什么单独做这张地图
+## 为什么重要（为何单独做这张地图）
 
 - 公众号把跨度极大的 30 篇放进 **同一任务叙事**（搬箱 loco-manip），这里按问题线重排，便于按需取用。
 - 与 [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md) GitHub 知识库同源；本页只给 **入口与坐标**，方法细节在各篇详情页里。
@@ -156,7 +158,9 @@ flowchart TB
 | 29 | SmoothRL | [paper-smoothrl](../entities/paper-smoothrl.md) |
 | 30 | Safe-Stop | [paper-safe-stop-humanoid](../entities/paper-safe-stop-humanoid.md) |
 
-## 综合观察（策展）
+## 工程实践与局限
+
+### 综合观察（策展）
 
 1. **共享动作语义：** UMR 表面对应、UCAG-P 操作锚点、X-WBC 运动表示、WholeBodyWAM 全身命令、VLAct 表征预训练——都在回答「跨本体共享什么、差异由谁接」。
 2. **反馈贯穿执行：** FOCUS（足端可靠性）→ TemporalFlow-VLA（进度）→ SOLO（误差累积）→ STAR（触觉变化）→ SkillX / SmoothRL（切换与异步）——评估应覆盖过程而非单帧。

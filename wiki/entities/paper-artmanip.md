@@ -10,7 +10,8 @@ tags:
   - tsinghua
   - pku
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
+original: ../../sources/papers/artmanip_arxiv_2609_12498.md
 arxiv: "2609.12498"
 related:
   - ../tasks/manipulation.md
@@ -136,6 +137,10 @@ sequenceDiagram
 | 定性 | 项目页视频：knife / stapler / tong 等开合与手内操作 |
 
 - **读法：** 定量 baseline 与逐项成功率以 **原文 PDF** 为准；开源后可用 ArtGym `eval_consecutive` 复现 **连续开合** 指标。
+
+## 局限与风险
+
+- 仓库当前主线为仿真训练与 Student `proprio_only` 评测，复现依赖额外准备 `assets/hands`、`assets/objects` 与初始抓取缓存；真机部署中的接触冲击与摩擦失配仍受仿真随机化范围限制。
 
 ## 与其他工作对比
 

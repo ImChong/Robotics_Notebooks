@@ -10,7 +10,9 @@ related:
   - ../tasks/locomotion.md
   - ../concepts/sim2real.md
 sources:
+  - ../../sources/repos/unitree-app-templates.md
   - ../../sources/sites/unitree-unistore.md
+original: ../../sources/repos/unitree-app-templates.md
 summary: "UniStore 是宇树科技的官方机器人应用平台：通过手机 App 将云端动作算法一键部署到 G1 / H1 / B2 / Go2，把「买硬件」延伸为「装技能」的消费与研究入口。"
 ---
 
@@ -65,7 +67,7 @@ flowchart LR
   PLAZA -.->|"社区展示"| LIB
 ```
 
-## 核心结构
+## 核心原理与核心结构
 
 ### 四大模块
 
@@ -107,20 +109,50 @@ flowchart LR
 
 组织仓 [`unitree-app-templates`](https://github.com/unitreerobotics/unitree-app-templates) 提供 UniStore / App Store 应用模板；**不单独建 wiki 节点**，归档见 [sources/repos/unitree-app-templates.md](../../sources/repos/unitree-app-templates.md)。上架与分成规则以 UniStore 开发者中心为准。
 
-## 常见误区
+## 工程实践
+
+- **应用打包与上线（`unitreerobotics/unitree-app-templates @ 7b3edef`）**：UniStore 分发应用基于 Docker 运行，示例目录 `g1_mimic_demo/` 展示从 FastAPI 控制服务（`cmd_server.py`）下发并由 `g1_ctrl` 执行 C++ FSM（`CtrlFSM` → `State_RLBase` / `State_Mimic` 加载 MNN/ONNX 策略）的规范模板。
+
+## 源码运行时序图
+
+以下对齐 `unitreerobotics/unitree-app-templates @ 7b3edef` 中 `g1_mimic_demo` 的应用运行时入口（注：`unistore.unitree.com` Web 门户服务端为闭源平台，此图对应官方公开的机载应用模板调用链）：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Client as Unitree App / REST 请求
+    participant Py as cmd_server.py (FastAPI)
+    participant Sh as run_g1_ctrl.sh
+    participant Cpp as g1_ctrl (deploy_template/main.cpp)
+    participant FSM as CtrlFSM (State_RLBase / State_Mimic)
+    participant DDS as unitree::robot::g1 (LowCmd/LowState)
+
+    Client->>Py: 发送技能启动/动作指令
+    Py->>Sh: 触发 taskset 调度可执行程序
+    Sh->>Cpp: 启动 ./g1_ctrl 并初始化 LowCmd/LowState
+    Cpp->>FSM: 注册 State_Passive / FixStand / RLBase / Mimic
+    loop 控制周期循环
+        DDS-->>FSM: 读取关节与 IMU LowState 反馈
+        FSM->>FSM: 运行 gangnam_style / policy (ONNX / MNN)
+        FSM->>DDS: 发布 LowCmd 下行控制帧
+    end
+```
+
+## 局限与风险：常见误区
 
 1. **以为 UniStore 等于宇树全部开源代码：** 商店分发的是 **封装后的技能商品**，不替代 [unitree_ros](./unitree-ros.md)、[unitree_rl_mjlab](../../sources/repos/unitree_rl_mjlab.md) 等研发仓库。
 2. **以为所有上架应用都是舞蹈武术：** 2025 年底报道中 **物流/制造类应用占多数**，娱乐动作是拉新与演示抓手。
 3. **忽略版本门槛：** G1 若 App 或 OTA 低于公告版本，会出现无法安装或模式切换失败——应先对照 App 内机器人信息页。
 4. **把「全球首个」等同于「生态已成熟」：** 全面开放初期开发者规模、审核周期与付费模式仍在演进，科研复现应锁定 **具体动作包版本** 与 **固件快照**。
 
-## 与其他页面的关系
+## 关联页面
 
-- [Unitree](./unitree.md) — 品牌与硬件主线；UniStore 是其 **软件分发层**。
+- [Unitree（宇树科技）](./unitree.md) — 品牌与硬件主线；UniStore 是其 **软件分发层**。
 - [Unitree G1](./unitree-g1.md) — 公测与开放公告中最常提及的部署平台。
+- [unitree_ros（ROS1 / Gazebo）](./unitree-ros.md) — 对比研发级 ROS 栈与应用商店成品分发。
 - [Locomotion](../tasks/locomotion.md) — 走跑模式与武术/舞蹈技能包的 **模式切换** 属于运动能力商品化。
 - [Sim2Real](../concepts/sim2real.md) — 开发者可用平台数据集迭代后再上架；终端用户则直接跳过训练链。
-- [REK](./rek.md) — 人形娱乐化的 **赛事/租赁** 路径，与 **应用商店装技能** 互补。
+- [REK（人形格斗联赛）](./rek.md) — 人形娱乐化的 **赛事/租赁** 路径，与 **应用商店装技能** 互补。
 
 ## 推荐继续阅读
 
@@ -131,6 +163,7 @@ flowchart LR
 
 ## 参考来源
 
+- [unitree-app-templates 官方仓库归档](../../sources/repos/unitree-app-templates.md)
 - [UniStore 官方门户归档](../../sources/sites/unitree-unistore.md)
 - 智东西：《刚刚，王兴兴给机器人搞的 App Store，开放了》（2026-05-07）
 - 与非网：《宇树全面开放 UniStore，人形机器人迈入「APP 时代」》（2026-05-09）

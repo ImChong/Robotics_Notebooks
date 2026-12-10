@@ -2,7 +2,7 @@
 type: comparison
 tags: [hardware, middleware, fieldbus, ethercat, ethernet-ip, realtime, deployment]
 status: complete
-updated: 2026-08-12
+updated: 2026-12-10
 related:
   - ../concepts/ethercat-protocol.md
   - ../queries/ethercat-master-optimization.md
@@ -14,6 +14,9 @@ related:
 sources:
   - ../../sources/papers/sim2real.md
   - ../../sources/repos/soem.md
+original:
+  - ../../sources/papers/sim2real.md
+  - ../../sources/repos/soem.md
 summary: "工业以太网双雄选型：EtherCAT 用 on-the-fly 主站帧实现 100 轴 250 µs 级硬实时刷新；EtherNet/IP 走标准 TCP/IP + CIP，生态广但确定性需要 CIP Sync/TSN 才能逼近 EtherCAT。在双足/人形机器人 1 kHz+ 闭环里 EtherCAT 是默认解，EtherNet/IP 更适合产线集成与低频运动协调。"
 ---
 
@@ -21,9 +24,9 @@ summary: "工业以太网双雄选型：EtherCAT 用 on-the-fly 主站帧实现 
 
 在人形机器人、工业机械臂、移动操作平台落地时，"主控板 ↔ 关节驱动器"的连接几乎都跑在工业以太网上。**EtherCAT** 和 **EtherNet/IP** 是当前装机量最大的两种以太网现场总线协议，但它们解决问题的路径完全不同：EtherCAT 在物理层动了手脚以追求极限确定性，EtherNet/IP 则坚持"标准以太网 + 上层协议"以最大化生态兼容。
 
-> 一句话定位：**EtherCAT 把以太网"重做了一次"以换硬实时；EtherNet/IP 让以太网"保持原样"以换通用性。**
+## 一句话定义
 
----
+**EtherCAT 把以太网"重做了一次"以换硬实时；EtherNet/IP 让以太网"保持原样"以换通用性。**
 
 ## 英文缩写速查
 
@@ -34,7 +37,11 @@ summary: "工业以太网双雄选型：EtherCAT 用 on-the-fly 主站帧实现 
 | ROS 2 | Robot Operating System 2 | 机器人系统集成与通信的常用中间件 |
 | CPU | Central Processing Unit | 中央处理器 |
 
-## 核心维度对比
+## 为什么重要
+
+在人形机器人与多自由度操作臂中，主站与关节驱动器间的闭环周期（1 kHz+）与微秒级同步抖动直接决定控制稳定性，明确 EtherCAT 与 EtherNet/IP 的物理层与同步机制差异可避免架构选型返工。
+
+## 核心原理与维度对比
 
 | 维度 | EtherCAT | EtherNet/IP (CIP) |
 |------|----------|-------------------|
@@ -78,7 +85,7 @@ summary: "工业以太网双雄选型：EtherCAT 用 on-the-fly 主站帧实现 
 
 ---
 
-## 决策要点
+## 工程实践与决策要点
 
 ```mermaid
 flowchart TD
@@ -122,7 +129,7 @@ EtherCAT 选型几乎决定了上层中间件的形态：
 
 ---
 
-## 常见误区
+## 局限与常见误区
 
 1. **"EtherNet/IP 就是普通以太网，所以一定不实时"**：不准确。叠加 CIP Sync + TSN 交换机后，EtherNet/IP 可以做到 ms 级运动控制，但代价是基础设施投入显著上升。
 2. **"EtherCAT 因为是专有协议所以封闭"**：EtherCAT 由 ETG 维护，规范公开；ESC 芯片需要授权，但 [SOEM](../entities/soem.md)/IgH 主站均为开源。
@@ -147,3 +154,8 @@ EtherCAT 选型几乎决定了上层中间件的形态：
 - ODVA, *EtherNet/IP Specification* and *CIP Motion / CIP Sync* 技术报告。
 - [sources/papers/sim2real.md](../../sources/papers/sim2real.md) — Sim2Real 部署中关于硬件实时栈的论述。
 - [sources/repos/soem.md](../../sources/repos/soem.md) — SOEM 用户态主站归档。
+
+## 推荐继续阅读
+
+- [EtherCAT 协议基础](../concepts/ethercat-protocol.md)
+- [EtherCAT 主站优化指南](../queries/ethercat-master-optimization.md)

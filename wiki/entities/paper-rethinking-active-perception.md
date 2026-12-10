@@ -55,6 +55,8 @@ flowchart LR
 
 固定源码覆盖 ESI-Bench 仿真，按题运行 pipeline.run_one，可重用同场景；保存问题结果供 evaluation 评分。依赖经固定版本的 ESI-Bench 和 OmniGibson，以及 OpenAI 兼容的模型服务；不是可直接部署真机的控制包。
 
+## 源码运行时序图
+
 [公开源码](https://github.com/Leesangoh/rethinking-active-perception-code/tree/f88cb53fe8a31fa84a72eee2d1b7903ae3adc591)的运行主链：
 
 ```mermaid

@@ -12,6 +12,8 @@
 - **机构：** Shanghai Jiao Tong University；Shanghai AI Lab；Fudan University；Shanghai Innovation Institute；Noematrix Intelligence 等
 - **通讯作者：** Qiaojun Yu（yqjllxs@alumni.sjtu.edu.cn）
 - **入库日期：** 2026-09-23
+- **通读：** 已完成
+- **核查说明：** 已核对 `arXiv:2505.22159v3` PDF 全文 FVLMoE 架构、ForceVLA-Data 与五任务消融结论。
 - **一句话说明：** 在 **π₀** 框架上将 **6 轴外载力/力矩** 提升为一等模态，**FVLMoE** 在 VLM 编码后动态路由融合力 token 与视–语嵌入；**ForceVLA-Data**（5 任务 / 244 轨迹 / 140k 步）上平均成功率 **60.5%**，较 π₀-base w/ force **+23.2 pt**；插头插入等最高 **80%**。
 
 ## 开源核查（2026-09-23）

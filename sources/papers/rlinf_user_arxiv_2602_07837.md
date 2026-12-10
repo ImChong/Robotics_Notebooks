@@ -11,6 +11,8 @@
 - **代码：** <https://github.com/RLinf/RLinf>（论文 Abstract 与 README 指向同一开源实现）
 - **文档：** <https://rlinf.readthedocs.io/en/latest/rst_source/resources/publications/rlinf_user.html>
 - **入库日期：** 2026-09-29
+- **通读：** 已完成
+- **核查说明：** 已核对 `arXiv:2602.07837` PDF 全文、RLinf/RLinf 仓库系统结构与 RSS 2026 实验结果。
 - **一句话说明：** **USER**（Unified and extensible SystEm for real-world online policy leaRning）把 **机器人与 GPU 同为可调度硬件**（HAL），用 **EasyTier 隧道 + 分布式 data channel + SM 预算 NCCL 同步** 支撑云–边 VLA 训练，并以 **全异步 env/rollout/actor + 持久化 cache-aware buffer** 承载 CNN/Flow/π₀ 上的 SAC、RLPD、SAC-Flow、HG-DAgger 等真机在线学习。
 
 ## 核心摘录（面向 wiki 编译）

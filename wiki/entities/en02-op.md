@@ -2,7 +2,8 @@
 type: entity
 tags: [manipulation, end-effector, gripper, hardware, open-source, dynamixel, westwood-robotics]
 status: complete
-updated: 2026-07-26
+updated: 2026-12-10
+original: ../../sources/repos/en02-op.md
 related:
   - ../tasks/manipulation.md
   - ../overview/hub-grasp.md
@@ -40,7 +41,7 @@ summary: "EN02-OP（Westwood Robotics）：GPL 开源三指 7-DoF 末端执行�
 - **电源适配机器人母线**：EN02-PWR 接受 **20–36 V** 输入、输出 **5 V/10A** 供舵机，便于接到现成移动底座或人形 DC 母线；BOM 另给 **12 V** 改板表以换用其他 XC330 型号。
 - **控制栈极简**：无专用策略仓库；直接用 [Robotis Dynamixel SDK](https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/) 做位置/力矩级关节控制，适合与自研 IL/RL 或 MoveIt 臂端规划拼接。
 
-## 核心信息
+## 核心原理与规格
 
 | 维度 | 规格（公开 README / 仓库） |
 |------|---------------------------|
@@ -79,7 +80,12 @@ flowchart LR
 | [Orca Hand](./orca-hand.md) | 仿生灵巧手 | 官网 BOM | orcahand 生态 | 仿生五指复刻 |
 | [Allegro Hand](./allegro-hand.md) | 四指 **16 DoF** | 约 16K USD 级 | 研究社区驱动 | 标准灵巧操作 benchmark |
 
-## 常见误区
+## 工程实践
+
+- 按目标机械臂法兰尺寸修改 `EN02-PALM_BASE` STEP 后再 3D 打印；近端受力件建议使用碳纤维/玻纤增强耗材。
+- 组装 EN02-PWR 电源板前核对 5 V 与 12 V BOM 版本，上电前用万用表测量输出电压后再连接 Dynamixel XL/XC-330 舵机。
+
+## 局限与风险：常见误区
 
 - **掌座不能直接打印**：默认 STEP **无安装孔**；跳过改模会导致无法可靠固定到臂法兰。
 - **电压与舵机型号必须一致**：12 V 改板后只能配对应 12 V XC330；上电前应用万用表 **实测 EN02-PWR 输出**，避免 5 V 舵机误接 12 V。

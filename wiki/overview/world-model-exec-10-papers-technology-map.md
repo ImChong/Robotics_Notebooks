@@ -2,7 +2,7 @@
 type: overview
 tags: [overview, survey, embodied-ai, world-models, navigation, vla, technology-map]
 status: complete
-updated: 2026-08-19
+updated: 2026-12-10
 related:
   - ../entities/paper-h2r-bench.md
   - ../entities/paper-drl-proxemics-social-nav.md
@@ -19,6 +19,8 @@ related:
 sources:
   - ../../sources/blogs/wechat_embodied_station_world_model_exec_10_papers_2026-08-19.md
   - ../../sources/raw/wechat_embodied_station_world_model_exec_10_papers_2026-08-19.md
+original:
+  - ../../sources/blogs/wechat_embodied_station_world_model_exec_10_papers_2026-08-19.md
 summary: "依据具身智能小站 2026-08-19 十篇盘点，把近期工作读成评测与数据、导航与空间、控制与策略、感知可靠性四组；强调真实执行闭环。"
 ---
 
@@ -26,7 +28,7 @@ summary: "依据具身智能小站 2026-08-19 十篇盘点，把近期工作读�
 
 > **本页定位**：为 [具身智能小站 · 10 篇盘点](https://mp.weixin.qq.com/s/NJ6M3CnsmDrtu9baRo8lgQ)（2026-08-19）提供 **按四类问题组织的阅读坐标**；不复述每篇方法细节。姊妹近期盘点见 [接触–预测–适应（2026-08-18）](./contact-predict-adapt-10-papers-technology-map.md)、[8 篇世界模型/长期记忆（2026-08-21）](../../sources/blogs/wechat_embodied_station_8_papers_world_model_memory_2026-08-21.md)、[9 篇 WAM/控制（2026-08-17）](../../sources/blogs/wechat_embodied_station_9_papers_2026-08-17.md)。
 
-## 一句话观点
+## 一句话定义
 
 **世界模型很热，但真实执行才是硬门槛：跨本体生成要可诊断，导航要社会/类人/主动感知，策略要 SMPC 或统一 token 流，感知还要可见性与运动证据。**
 
@@ -40,12 +42,12 @@ summary: "依据具身智能小站 2026-08-19 十篇盘点，把近期工作读�
 | VLA | Vision-Language-Action | 统一推理–动作 token 流（G0.5） |
 | MaP | Motion-as-Prompt | 运动轨迹 visual prompting |
 
-## 为什么单独做这张地图
+## 为什么重要（为何单独做这张地图）
 
 - 公众号把 10 篇放在 **「看懂 → 真实执行」** 叙事里：世界模型、导航、VLA、控制、感知可靠性四条线并进。
 - **10 篇各有一页**，其中 HumanoidVLN、SMPC2RL、G0.5、Hand Visibility 已是完整深读页，可直接点开。
 
-## 流程总览：四组问题
+## 核心原理：四组问题
 
 ```mermaid
 flowchart TB
@@ -107,7 +109,9 @@ flowchart TB
 | 09 | Motion-as-Prompt | 已开源 | [paper-motion-as-prompt](../entities/paper-motion-as-prompt.md) |
 | 10 | Hand Visibility | 已开源（既有 complete） | [paper-hand-visibility-detector](../entities/paper-hand-visibility-detector.md) |
 
-## 读法建议
+## 工程实践与局限
+
+### 读法建议
 
 1. **先定你的瓶颈：** 是 WM 数据（E 组）、导航协议（N 组）、控制接口（C 组）还是感知噪声（P 组）？
 2. **开源优先：** 本专辑 10 篇里 **5 篇已开源/部分开源可跟进**（RoboSyn、MaP、G0.5、SMPC2RL、Hand Visibility）；4 篇待发布/未开源只宜读协议与数字。

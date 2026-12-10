@@ -82,7 +82,9 @@ flowchart LR
 
 [Embodied Playground](./paper-embodied-playground.md) 偏向长时程、多阶段仿真操作与权限/评分；ICLWorld 的控制变量是同目标下局部规则及示例，设计了从原场景到新实例、对应环境的迁移，并对比软件与仿真机器人。二者的成功率受观测、控制界面、任务组成和预算影响，不应横向排名。
 
-## 工程实践：源码运行时序
+## 工程实践与开源运行时序
+
+## 源码运行时序图
 
 以下是 [公开提交 2ce5316](https://github.com/ICLWorld/ICLWorld/tree/2ce5316c33da9b2eeb2cb22164e40ab02ea6b044) 的 Web/OS 入口静态阅读。机器人分支独立走 `robot/scripts/prepare.py` 和 `robot/harness/pool_verified.py`（IsaacSim/IsaacLab 与 GUI）；不是同一个 Docker 执行器或软件 runner。未在本地发起模型请求或运行仿真。
 

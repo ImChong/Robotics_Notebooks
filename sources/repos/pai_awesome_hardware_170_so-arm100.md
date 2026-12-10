@@ -6,6 +6,8 @@
 - **分组：** Hardware Platforms
 - **编号：** 170/384
 - **入库日期：** 2026-09-20
+- **通读：** 已完成
+- **核查说明：** 已检出 `natnew/awesome-physical-ai @ 57063b6` 与 `therobotstudio/so-arm100 @ 141aea7` 核对 `README.md`、`SO100.md` 与 `Simulation/README.md`。
 - **arXiv：** （无 / 非 arXiv）
 - **主链接：** <https://github.com/TheRobotStudio/SO-ARM100>
 - **代码：** <https://github.com/therobotstudio/so-arm100>

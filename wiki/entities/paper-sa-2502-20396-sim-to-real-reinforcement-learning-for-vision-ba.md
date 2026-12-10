@@ -20,6 +20,7 @@ sources:
   - ../../sources/papers/sun_awesome_r2s2r_catalog.md
   - ../../sources/repos/awesome-real2sim2real.md
   - ../../sources/papers/humanoid_pnb_sim-to-real-reinforcement-learning-for-vision-ba.md
+original: ../../sources/papers/sun_awesome_r2s2r_2502_20396_sim-to-real-reinforcement-learning-for-v.md
 ---
 
 # Sim-to-Real Reinforcement Learning for Vision-Based Dexterous Manipulation on...
@@ -114,7 +115,15 @@ Introduces a practical sim-to-real RL recipe that trains a humanoid robot to per
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **人形视觉灵巧操作 Sim-to-Real 配方**：依据 `arXiv:2502.20396`，多相机延迟对齐、域随机化、视觉蒸馏与动作滤波共同决定真机泛化表现，部署前需严格复核指尖接触与视觉遮挡边界（清单未直接挂载独立 Git 源码）。
+
+## 源码运行时序图
+
+> 不适用：本条目为基于 `arXiv:2502.20396` 的论文实体节点，清单元数据未绑定可运行官方源码仓库，无源码入口可供绘制运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

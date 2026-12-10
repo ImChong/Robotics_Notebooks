@@ -81,6 +81,10 @@ flowchart LR
 
 官方 `demo.py` 的 HumanML3D 示例提供固定权重、数据库、查询投影器和统计量；还要准备 CLIP，导出 MP4 需 ffmpeg，完整评估另需要上游数据及评估模型。默认检索 1 个近邻、10 步掩码采样。固定版本已对照发布清单，未实际运行 GPU 推理。
 
+## 源码运行时序图
+
+以下对齐 `AIGeeksGroup/ReMoMask-2 @ 48abb7a` 中 `demo.py` 主入口、编码检索器 `ZeRetriever` 与两分支生成器的实际调用链路：
+
 ```mermaid
 sequenceDiagram
     participant D as demo.py

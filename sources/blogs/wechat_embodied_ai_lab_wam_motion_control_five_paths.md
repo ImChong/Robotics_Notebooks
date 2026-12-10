@@ -8,6 +8,8 @@
 - **原始链接：** https://mp.weixin.qq.com/s/2pP9LWlsTmTAgTglFuLwSA
 - **发表日期：** 2026-07-26
 - **入库日期：** 2026-07-26
+- **核对范围：** Camoufox 全文抓取并提炼人形运动控制接入 WAM 的五种系统位置与 10 篇工作映射。
+- **通读：** 已完成
 - **抓取方式：** [Agent Reach](https://github.com/Panniantong/Agent-Reach) v1.5.0 + `wechat-article-for-ai`（Camoufox）；`--no-images`；Jina Reader 对 `mp.weixin.qq.com` 返回 CAPTCHA，未采用
 - **一句话说明：** 判断 **WAM 进入物理世界时运动控制会逐渐成为其一部分**；按 **五种系统位置** 串读 10 篇工作：在线规划（Ego-VCP）、模型式 RL/动力学适配（RWM-U、LIFT）、内部动力学估计（HAIC）、带未来预测的动作策略（MotionWAM、Being-M0.7、Being-H0.7）、策略评估与动作表示（1XWM、EgoWM、UniT）。
 

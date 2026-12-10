@@ -17,6 +17,7 @@ sources:
   - ../../sources/blogs/ora-open-robot-use-agents.md
   - ../../sources/sites/ora-open-robot-use-agents.md
   - ../../sources/repos/ora-open-robot-use-agents.md
+original: ../../sources/repos/ora-open-robot-use-agents.md
 ---
 
 # ORA: Open Robot-Use Agents
@@ -44,7 +45,9 @@ ORA（Open Robot-Use Agents）是将开放权重语言模型接入机器人环�
 
 ## 核心机制
 
-### 逐工具调用闭环
+## 源码运行时序图
+
+以下对齐 `hao-ai-lab/ORA @ ccd1801` 中 `ora/` Agent 工具调用闭环、Supervisor 有界动作执行与环境回执路径：
 
 每轮模型接收当前观测与任务上下文，再发出工具调用。只读感知和测量工具可独立组合；改变环境的动作单独执行。环境返回相机图像、机器人状态、动作回执和剩余预算，作为下一轮证据。
 

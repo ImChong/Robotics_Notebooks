@@ -5,7 +5,8 @@ project: https://rsasaki0109.github.io/Calibrex/
 code: https://github.com/rsasaki0109/Calibrex
 tags: [sensor-fusion, calibration, robotics, open-source]
 status: complete
-updated: 2026-10-27
+updated: 2026-12-10
+original: ../../sources/repos/calibrex.md
 summary: "Calibrex 是基于机器人录包估计、检查和追踪多传感器标定的开源工具，逐轴报告可观测性与判定。"
 related:
   - ../concepts/sensor-fusion.md
@@ -31,20 +32,27 @@ Calibrex 从机器人录制的传感器数据估计或检查外参，比较已�
 | GNSS | Global Navigation Satellite System | 全球导航卫星系统 |
 | ROS | Robot Operating System | 机器人软件生态；bag 可记录传感器数据 |
 
-## 工作流程
+## 为什么重要
+
+多传感器系统常因机械形变或配置漂移出现外参偏差，Calibrex 通过逐轴可观测性检验与 pass/warn/fail 判定避免将退化轨迹误当成标定通过。
+
+## 核心原理：工作流程
 
 1. **estimate：** 从录包估计传感器间变换，输出估计值、各轴不确定度与可观测状态；未观测到的轴不会冒充测量结果。
 2. **check：** 从 `/tf_static` 或 `--tf` 文件读取候选外参，按可用传感器对比较估计与部署值，输出逐轴 pass、warn、fail 或 inconclusive。
 3. **drift：** 比较同一传感器组合的多次录制，检查外参是否随时间发生变化。
 4. 证据包括留出数据、已知错误对照和可观测性，而不只依赖优化器收敛或训练残差。
 
-## 工程实践与限制
+## 工程实践
 
 - 使用 `calibrex check my_bag/ --plan` 先查看可检查的传感器对及跳过原因；车辆相关对需显式指定 `--vehicle-frame base_link`，其方法依赖地面车辆运动假设。
+- 估计和验证尽量使用不同录制，并检查各轴覆盖、阈值和检测能力；不要将该工具等同于在线 SLAM 融合器。
+
+## 局限与风险
+
 - **部分通过不代表完整通过。** 官方说明 camera-LiDAR 只判断旋转、不判断平移；平面行驶无法观测车辆相关对的 roll。运动激励不足时应补充合适数据，而不是把 inconclusive 当作 pass。
 - 官方 KITTI 开发数据示例中，对 LiDAR 安装外参注入 +3° yaw 后，lidar-vehicle 判为 fail；这是注入错误的实验，不是所有配置的检测保证。
 - 官方代码已公开、Apache-2.0，项目标为 alpha。README 将部分新能力标注为 main 分支功能，使用时应核对发布版与输入格式。浏览器页面按项目说明本地处理数据；大录包的耗时与浏览器资源限制仍需实际评估。
-- 估计和验证尽量使用不同录制，并检查各轴覆盖、阈值和检测能力；不要将该工具等同于在线 SLAM 融合器。
 
 ## 源码运行时序图
 

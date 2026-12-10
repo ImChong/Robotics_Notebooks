@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, nvidia, world-models, physical-ai, wfm, sim2real, video-generation, open-source]
 status: complete
-updated: 2026-11-07
+updated: 2026-12-10
 arxiv: "2503.14492"
 venue: "arXiv 2025"
 code: https://github.com/nvidia-cosmos/cosmos-transfer1
@@ -23,6 +23,8 @@ sources:
   - ../../sources/papers/cosmos_transfer1_arxiv_2503_14492.md
   - ../../sources/sites/cosmos-transfer1-project.md
   - ../../sources/repos/nvidia_cosmos_transfer1.md
+original:
+  - ../../sources/papers/cosmos_transfer1_arxiv_2503_14492.md
 summary: "Cosmos-Transfer1（arXiv:2503.14492）：在 Predict1 DiT 上分模态训 ControlNet，推理时用时空权重图融合。TransferBench 均匀四控 Quality 8.54；Isaac Lab 厨房 Setting2 Quality 10.42；64×B200 生成 5 秒 720p 仅 4.2 s。官方仓已引导迁移 Cosmos 3。"
 ---
 

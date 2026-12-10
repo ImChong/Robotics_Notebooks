@@ -12,7 +12,8 @@ tags:
   - hku
   - berkeley
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
+original: ../../sources/papers/dexholdem_arxiv_2605_18727.md
 arxiv: "2605.18727"
 code: https://github.com/DexHoldem/Dexholdem-Policy
 related:

@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2408_14197_drive-occworld-driving-in-the-occupancy.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original: ../../sources/papers/sun_awesome_wm_2408_14197_drive-occworld-driving-in-the-occupancy.md
 ---
 
 # Drive-OccWorld
@@ -98,7 +99,15 @@ Vision-centric 4D occupancy forecasting and planning.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **4D 占据预测与条件轨迹规划**：依据 `arXiv:2408.14197`，Drive-OccWorld 将显式动作轨迹与历史 BEV 记忆队列注入 4D 占据预测器并服务端到端规划选优；工程迁移需对齐多视角历史帧步长与语义占据网格分辨率（本清单索引未绑定公开源码）。
+
+## 源码运行时序图
+
+> 不适用：本条目为基于 `arXiv:2408.14197` 的论文实体节点，清单元数据未绑定可运行官方源码仓库，无源码入口可供绘制运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

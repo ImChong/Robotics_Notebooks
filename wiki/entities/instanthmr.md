@@ -89,7 +89,9 @@ flowchart LR
 
 **版本差异**：论文 v1 的主体模型基准是网络直接推理（`--fit 0`）；官方仓库 **2026-11-08 v1.1** 新增网络图内的 kinematic fit，`--fit 2` 成为 demo 默认。拟合采用 1 步 Levenberg–Marquardt，利用网络自己输出的 2D 关键点优化 MHR 姿态；它**不是额外联合训练的神经网络**，也不能把 fit 后精度和论文 fit0 延迟混用。
 
-### 源码时序图（`demo.py` / `PosePipeline` / `InstantHMR.predict`）
+## 源码运行时序图
+
+对应 `demo.py` / `PosePipeline` / `InstantHMR.predict` 的实际源码调用链：
 
 ```mermaid
 sequenceDiagram

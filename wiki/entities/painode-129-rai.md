@@ -15,6 +15,7 @@ sources:
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/repos/pai_awesome_resource_129_rai.md
 ---
 
 # RAI
@@ -63,10 +64,34 @@ Vendor-agnostic agentic framework for ROS 2.
 |------|------|
 | 官方入口 | <https://github.com/RobotecAI/rai> |
 | 代码/仓库 | <https://github.com/robotecai/rai> |
-| 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
+| 开源核查 | 已检出 `robotecai/rai @ 0b19ba9`（Apache-2.0），包含 `rai_core`、`rai_sim`、`rai_bench`、`rai_perception` 等 ROS 2 具身智能体包 |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
+
+## 源码运行时序图
+
+以下对齐 `robotecai/rai @ 0b19ba9`（`src/rai_core/rai/__init__.py` 与 `README.md`）的多模态 Agent 运行与工具执行链路：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant User as 操作员 / ROS 任务消息
+    participant Init as rai.initialization
+    participant Agent as AgentRunner / ReActAgent
+    participant Tools as rai_perception / ROS 2 Tools
+    participant Sim as rai_sim / ROS 2 机器人接口
+
+    User->>Init: 加载配置 (get_llm_model / get_embeddings_model)
+    Init-->>Agent: 注入 LLM 客户端与 Tracing 回调
+    User->>Agent: 提交自然语言任务指令
+    loop ReAct 推理-执行步
+        Agent->>Tools: 调用视觉感知 (Grounded SAM 2) 或 ROS 状态查询工具
+        Tools-->>Agent: 返回结构化感知观测与本体状态
+        Agent->>Sim: 下发动作工具调用 (导航 / 机械臂控制)
+        Sim-->>Agent: 返回执行回执与新观测
+    end
+    Agent-->>User: 返回任务结果与轨迹状态
+```
 
 ## 局限与风险
 

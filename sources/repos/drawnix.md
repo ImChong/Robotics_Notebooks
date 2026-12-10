@@ -8,6 +8,8 @@
 - **官方在线应用：** <https://drawnix.com/>
 - **许可证：** MIT（根目录 LICENSE，版权标注 Drawnix 2024）
 - **入库日期：** 2026-10-09
+- **通读：** 已完成
+- **核查说明：** 已核查 `plait-board/drawnix @ b138ff8` README、插件架构与浏览器本地持久化入口。
 - **一句话说明：** Drawnix 是基于 Plait 的开源白板应用，把思维导图、流程图、自由绘图和图片放在同一无限画布，并支持 Mermaid / Markdown 转画布、浏览器保存和图像 / JSON 导出。
 
 ## 一手资料

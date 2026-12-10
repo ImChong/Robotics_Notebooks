@@ -66,6 +66,10 @@ flowchart TD
 
 ## 工程实践
 
+课程提供网页端仿真预览与模块化案例，复现前应先核对具体示例的依赖与浏览器 WebGPU / WASM 运行时支持。
+
+## 源码运行时序图
+
 仿真的页面入口是 `src/pages/simulation.tsx`；以 Go2 路径为例，`useSimulation.ts` 启动 Worker，Worker 初始化 MuJoCo 模型与 WASM ONNX 推理会话，按仿真节奏调用控制器并回传状态。不是每台展示机器都使用同一策略实现。
 
 ```mermaid

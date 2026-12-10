@@ -17,6 +17,7 @@ related:
   - ../concepts/model-context-protocol.md
 sources:
   - ../../sources/repos/openai-codex-cli.md
+original: ../../sources/repos/openai-codex-cli.md
 summary: "OpenAI Codex CLI（openai/codex）是可在本机运行的开源编码代理：npm 启动层按平台拉起 Rust CLI，TypeScript SDK 可通过 JSONL 事件接口嵌入应用；推理服务和模型不随 CLI 源码开源。"
 ---
 
@@ -41,7 +42,7 @@ summary: "OpenAI Codex CLI（openai/codex）是可在本机运行的开源编码
 
 它对机器人研发的价值在于软件工程协作层，不替代仿真验证、控制器验收或真机安全测试。开源 CLI 让团队能审查启动器与本地客户端实现；模型推理服务与模型权重不因 CLI 仓库开源而自动开放。
 
-## 核心结构
+## 核心原理与结构
 
 | 层 | 位置 / 行为 |
 |----|-------------|
@@ -51,7 +52,9 @@ summary: "OpenAI Codex CLI（openai/codex）是可在本机运行的开源编码
 | 工作区 | 代理以本地项目目录为主要代码上下文；命令执行与文件写入受配置的沙箱和审批策略约束 |
 | 认证服务 | 可通过 ChatGPT 登录或 API key 使用；CLI 源码不包含在线模型权重 |
 
-## 运行路径
+## 源码运行时序图
+
+以下对齐 `openai/codex @ d808db4`（`codex-cli/bin/codex.js` 平台启动器 → `codex-rs/` Rust CLI 工作区 → `sdk/typescript/` JSONL 事件流）：
 
 ```mermaid
 sequenceDiagram

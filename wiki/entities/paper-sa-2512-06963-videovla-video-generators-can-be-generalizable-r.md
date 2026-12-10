@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2512_06963_videovla-video-generators-can-be-general.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original: ../../sources/papers/sun_awesome_wm_2512_06963_videovla-video-generators-can-be-general.md
 ---
 
 # VideoVLA
@@ -101,7 +102,15 @@ Video generators as generalizable robot manipulators.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **视频生成骨干直接作为联合视觉—动作去噪器**：依据 `arXiv:2512.06963`，VideoVLA 联合去噪未来视频帧序列与机械臂动作块，借助视频生成先验提升跨任务与新物体操作泛化；实机运行需关注多步采样对控制周期的限制（清单未绑定源码仓）。
+
+## 源码运行时序图
+
+> 不适用：本条目为基于 `arXiv:2512.06963` 的论文实体节点，清单元数据未绑定可运行官方源码仓库，无源码入口可供绘制运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

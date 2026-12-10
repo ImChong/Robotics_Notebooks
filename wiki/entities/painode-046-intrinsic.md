@@ -62,10 +62,13 @@ Alphabet-backed software platform focused on scalable industrial robotics develo
 | 字段 | 内容 |
 |------|------|
 | 官方入口 | <https://www.intrinsic.ai/> |
-| 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
+| 开源核查 | 归档源自策展清单 `natnew/awesome-physical-ai @ 57063b6`；商业工业机器人软件平台（首页 <https://www.intrinsic.ai/> 可达） |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
+
+## 源码运行时序图
+
+不适用：Intrinsic 为商业机器人软件与工业工作流平台（本条源自 `awesome-physical-ai` 公司名录），无公开统一策略训练源码入口。
 
 ## 机制与架构图
 

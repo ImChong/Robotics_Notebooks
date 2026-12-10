@@ -2,7 +2,8 @@
 type: entity
 tags: [paper, dexterous-manipulation, in-hand-rotation, world-model, visuotactile, rssm, reinforcement-learning, sim2real, sharpa-robotics]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
+original: ../../sources/papers/wm_craftnet_arxiv_2609_07002.md
 arxiv: "2609.07002"
 venue: "CoRL 2026"
 related:

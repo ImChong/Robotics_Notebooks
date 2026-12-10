@@ -8,6 +8,8 @@
 - **链接：** https://github.com/apirrone/Open_Duck_Playground
 - **Stars：** ~150+（2026-05）
 - **入库日期：** 2026-05-28
+- **通读：** 已完成
+- **核查说明：** 已核查 `apirrone/Open_Duck_Playground @ b9be205` README、`runner.py`/`joystick.py` 入口与 ONNX 导出链。
 - **一句话说明：** 基于 [MuJoCo Playground](https://github.com/google-deepmind/mujoco_playground) 的 Open Duck 专用 RL 环境：JAX/MJX 并行训练、摇杆速度跟踪任务、Disney BDX 风格模仿奖励与 ONNX 导出，当前主力机型为 `open_duck_mini_v2`。
 - **沉淀到 wiki：** 是 → [`wiki/entities/open-duck-playground.md`](../../wiki/entities/open-duck-playground.md)
 

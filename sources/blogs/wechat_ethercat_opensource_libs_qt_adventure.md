@@ -8,6 +8,8 @@
 - **原始链接：** https://mp.weixin.qq.com/s/C34QLsVb7Sd-GlvPvQlGKQ
 - **入库日期：** 2026-10-14
 - **抓取方式：** WebFetch 被微信「环境异常」验证页拦截；改用 curl + 微信客户端 User-Agent 取得 HTML，提取 `js_content` 正文
+- **核对范围：** 核对提取的正文与留存线索（`sources/raw/wechat_ethercat_opensource_libs_qt_adventure_2026-10-14.md`），及 14 个对应开源仓/官方入口核查。
+- **通读：** 已完成
 - **原始抓取落盘：** [`sources/raw/wechat_ethercat_opensource_libs_qt_adventure_2026-10-14.md`](../raw/wechat_ethercat_opensource_libs_qt_adventure_2026-10-14.md)
 - **一句话说明：** EtherCAT 主站 / 从站 / 语言绑定 / CiA402 伺服 / 仿真五类开源库清单，附 GitHub 地址与选型一句话。
 - **沉淀到 wiki：** [`wiki/overview/ethercat-opensource-libs-wechat.md`](../../wiki/overview/ethercat-opensource-libs-wechat.md)

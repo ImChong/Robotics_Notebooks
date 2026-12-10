@@ -2,7 +2,7 @@
 type: overview
 tags: [overview, survey, embodied-ai, vla, world-model, benchmark, technology-map, wechat]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 related:
   - ../entities/paper-event2reward.md
   - ../entities/paper-tacos.md
@@ -12,6 +12,9 @@ related:
 sources:
   - ../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md
   - ../../sources/papers/worldflow_arxiv_2610_39278.md
+original:
+  - ../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md
+  - ../../sources/papers/worldflow_arxiv_2610_39278.md
 summary: "具身智能小站 2026-10-30 盘点：Event2Reward 用进度关系监督稠密奖励（深读）、TACOS 接触监督落脚预测与 Kairos 规划引擎调度（跟进），以及 VLA 量化与推理设置、示范评测与采集、世界模型、人形与灵巧操作、多机器人协作等 28 篇；28/28 独立节点（新建 28）。"
 ---
 
@@ -19,7 +22,9 @@ summary: "具身智能小站 2026-10-30 盘点：Event2Reward 用进度关系监
 
 > **本页定位**：为 [具身智能小站 · 机器人做错了，奖励为什么还在增加？｜附代码与项目入口](https://mp.weixin.qq.com/s/dxeEQnbdviUi4D4LuTfEhw)（2026-10-30）提供按研究方向组织的阅读坐标；28 篇全部有独立详情节点。
 
-## 一句话观点
+## 一句话定义
+
+**进度奖励、接触监督与规划验证（10-30 28 篇地图）**：本期按「奖励学习 / 运控落脚 / 规划建图 / 世界模型 / 示范评测 / 多机交互 / 灵巧抓取」七组梳理 28 篇新工作并逐篇验证开源入口与独立节点映射。
 
 **奖励做错了还在涨，往往是把示范时间当成了进度：本期深读 Event2Reward 用停滞、倒退与恢复事件校正进度奖励；跟进 TACOS 的接触残差监督与 Kairos 的规划语义调度；其余篇幅覆盖 VLA 量化与推理设置、示范评测与采集、世界模型、人形与灵巧操作、建图与多机器人协作。**
 
@@ -31,7 +36,7 @@ summary: "具身智能小站 2026-10-30 盘点：Event2Reward 用进度关系监
 | WAM | World Action Model | 世界–动作联合模型 |
 | VLM | Vision-Language Model | 视觉语言模型 |
 
-## 为什么单独做这张地图
+## 为什么重要（为何单独做这张地图）
 
 - 公众号一次列出 28 篇（1 深读 + 2 跟进 + 25 扫读）、方向跨度大，需要横切面索引；每篇只保留一个判断，细节在各节点。
 - 节点内的数字为公众号转述，未核验原文表格（其中 WorldFlow 已于 2026-11-20 补齐 arXiv v2 原文核对）；开源结论为入库日或最近复核日核查结果，见各节点「为什么重要」及独立复核归档。
@@ -114,6 +119,11 @@ flowchart TB
 | Catch It All | [paper-catch-it-all](../entities/paper-catch-it-all.md) | 部分开源 |
 | Skeleton-Guided Grasp Auto-Labeling | [paper-skeleton-guided-grasp-auto-labeling](../entities/paper-skeleton-guided-grasp-auto-labeling.md) | 已开源 |
 | DexSuite | [paper-dexsuite](../entities/paper-dexsuite.md) | 待发布 |
+
+## 工程实践与局限
+
+- **使用指南：** 查找代码优先从表内「已开源」条目及各论文 `wiki/entities/paper-*.md` 的源码时序图切入；遇到「待发布」或仅项目页展示的仓库须以实际代码分支为准。
+- **局限：** 本总览仅提供方向坐标与开源核查结果，各工作实验定量表格与详细消融需回到独立实体页与原文 PDF 核验（除已标注全文复核的 WorldFlow 等少数条目外）。
 
 ## 关联页面
 

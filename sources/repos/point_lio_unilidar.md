@@ -11,6 +11,8 @@
 - **主要语言：** C++
 - **分类：** LiDAR 感知
 - **入库日期：** 2026-07-24
+- **通读：** 已完成
+- **核查说明：** 已检出 `unitreerobotics/point_lio_unilidar @ 18ed597` 并核对 `README.md` 与目录结构。
 - **一句话说明：** 面向 Unitree LiDAR 产品的 Point-LIO 定位建图实现。
 - **沉淀到 wiki：** 是 → [`wiki/entities/point-lio-unilidar.md`](../../wiki/entities/point-lio-unilidar.md)
 - **组织地图：** [`sources/repos/unitree.md`](unitree.md)

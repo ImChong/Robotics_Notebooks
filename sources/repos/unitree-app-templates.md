@@ -11,6 +11,8 @@
 - **主要语言：** C++
 - **分类：** UniStore / App
 - **入库日期：** 2026-07-24
+- **通读：** 已完成
+- **核查说明：** 已检出 `unitreerobotics/unitree-app-templates @ 7b3edef` 核对 `readme.md` 与 `g1_mimic_demo/` 结构。
 - **一句话说明：** UniStore / Unitree App Store 应用模板。
 - **沉淀到 wiki：** 是 → [`wiki/entities/unitree-unistore.md`](../../wiki/entities/unitree-unistore.md)
 - **组织地图：** [`sources/repos/unitree.md`](unitree.md)

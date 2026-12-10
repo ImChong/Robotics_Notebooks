@@ -2,7 +2,7 @@
 type: task
 tags: [exploration, navigation, autonomy, lidar, planning, cmu]
 status: complete
-updated: 2026-07-23
+updated: 2026-12-10
 related:
   - ../entities/tare-planner.md
   - ../entities/far-planner.md
@@ -16,6 +16,9 @@ related:
 sources:
   - ../../sources/courses/shenlan_humanoid_system_theory_practice.md
   - ../../sources/sites/cmu-exploration.md
+  - ../../sources/repos/tare_planner.md
+  - ../../sources/repos/far_planner.md
+original:
   - ../../sources/repos/tare_planner.md
   - ../../sources/repos/far_planner.md
 summary: "机器人自主探索任务：未知环境中主动选视点/路径最大化信息增益并保持可通行；课程 Ch5 以 TARE（探索）+ FAR（路由）为教学栈。"

@@ -2,7 +2,7 @@
 type: concept
 tags: [systems-engineering, networking, tcp, udp, http, tls, dns, load-balancing]
 status: complete
-updated: 2026-07-28
+updated: 2026-12-10
 related:
   - ./operating-system-basics.md
   - ./dds-communication.md
@@ -13,6 +13,9 @@ related:
   - ../overview/hub-systems-engineering.md
 sources:
   - ../../sources/sites/systems_engineering_os_network_primary_refs.md
+  - ../../sources/sites/grpc-io-docs.md
+  - ../../sources/sites/rfc-5531-onc-rpc.md
+original:
   - ../../sources/sites/grpc-io-docs.md
   - ../../sources/sites/rfc-5531-onc-rpc.md
 summary: "网络协议栈基础（TCP、UDP、HTTP、DNS、TLS、负载均衡）：区分机器人可靠回传面与实时数据面，避免把 TCP/TLS 语义误用于力矩环。"

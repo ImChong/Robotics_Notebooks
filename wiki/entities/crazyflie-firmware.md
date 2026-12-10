@@ -2,7 +2,8 @@
 type: entity
 tags: [repo, firmware, crazyflie, micro-quadrotor, embedded, bitcraze]
 status: complete
-updated: 2026-09-05
+updated: 2026-12-10
+original: ../../sources/repos/crazyflie_firmware.md
 related:
   - ../overview/multirotor-simulation-planning-control-stack.md
   - ./crazyswarm2.md
@@ -16,7 +17,9 @@ summary: "crazyflie-firmware 是 Bitcraze Crazyflie 2.x / Bolt 的机载飞控�
 
 # Crazyflie Firmware
 
-**crazyflie-firmware**（[bitcraze/crazyflie-firmware](https://github.com/bitcraze/crazyflie-firmware)）是 **Bitcraze** 微四轴平台的 **机载实时固件**，与 [PX4](./px4-autopilot.md) 同属「飞控层」但面向 **27g 级微机体** 与 **CRTP** 生态。
+## 一句话定义
+
+**crazyflie-firmware**（[bitcraze/crazyflie-firmware](https://github.com/bitcraze/crazyflie-firmware)）是 **Bitcraze** 微四轴平台的 **机载实时固件**，在 STM32 MCU 上以 1 kHz 闭环执行姿态估计、PID 控制、电机混控及 CRTP 无线通信。
 
 ## 英文缩写速查
 
@@ -30,7 +33,7 @@ summary: "crazyflie-firmware 是 Bitcraze Crazyflie 2.x / Bolt 的机载飞控�
 - **教学与研究友好**：成本低、风险可控，适合控制与 swarm 算法入门。
 - [gym-pybullet-drones](./gym-pybullet-drones.md) 提供 **Crazyflie 尺度** 动力学选项，可与真机对照。
 
-## 核心结构/机制
+## 核心原理/机制
 
 | 模块 | 说明 |
 |------|------|
@@ -42,7 +45,12 @@ summary: "crazyflie-firmware 是 Bitcraze Crazyflie 2.x / Bolt 的机载飞控�
 
 上位机常用 **cfclient**、**cflib**（Python）发送设定点或高层命令。
 
-## 常见误区或局限
+## 工程实践
+
+- 通过根目录 `Makefile` 编译固件后刷写机载 STM32，并结合上位机 `cfclient` 或 Python `cflib` 经 CRTP 协议下发设定点与参数日志采样。
+- 多机协同场景常接入 UWB/Lighthouse/OptiTrack 扩展甲板并与 [Crazyswarm2](./crazyswarm2.md) 配合运行。
+
+## 局限与风险
 
 - **误区：Crazyflie = PX4 小飞机** — 协议、算力、任务模式完全不同，勿混用工具链。
 - **局限：室外长航程** — 微型机体受风与续航限制大。

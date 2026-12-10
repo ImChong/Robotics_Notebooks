@@ -2,7 +2,7 @@
 type: query
 tags: [go2, unitree, lidar, slam, sam, semantic-mapping, quadruped, perception, lio]
 status: complete
-updated: 2026-08-02
+updated: 2026-12-10
 related:
   - ../entities/point-lio-unilidar.md
   - ../entities/autonomy-stack-go2.md
@@ -31,6 +31,9 @@ sources:
   - ../../sources/sites/findanything.md
   - ../../sources/papers/segment_anything_arxiv_2304_02643.md
   - ../../sources/papers/sam2_arxiv_2408_00714.md
+original:
+  - ../../sources/papers/sam2_arxiv_2408_00714.md
+  - ../../sources/sites/cmu-mscv-semantic-3d-mapping.md
 summary: "GO2 三维语义建图选型：先 Point-LIO 几何（时间同步/去畸变/外参），再检测器+SAM 投影融合；CMU 几何导航栈与 DETR+SAM 伪标注是两条线；推荐 DualMap/OVO/OV-SAM3D/FindAnything。"
 ---
 

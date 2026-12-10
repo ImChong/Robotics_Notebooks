@@ -12,6 +12,8 @@
 - **作者：** Junheng Li†, Liang Wu†, Sergio A. Esteban, Lizhi Yang, Ján Drgoňa, Aaron D. Ames（† 共同一作）
 - **机构：** Caltech；Johns Hopkins University
 - **入库日期：** 2026-06-10
+- **通读：** 已完成
+- **核查说明：** 已核对 `arXiv:2606.05687` PDF 全文公式、πⁿ MPC 批求解器与 `junhengl/mpc-rl` 仓库入口。
 - **一句话说明：** 训练期 **质心 MPC（CD-MPC）** 为大规模并行 PPO 提供 **预测地标奖励**；配套 **πⁿ MPC** GPU 批求解器实现 **无构造、并行于时域** 的长时域 MPC；部署时 **纯 RL 策略**（无 MPC 在线）；Themis 真机验证行走、推恢复、负重与 **290 kg 推车** loco-manipulation。
 
 ## 核心论文摘录（MVP）

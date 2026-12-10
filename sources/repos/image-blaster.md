@@ -8,6 +8,8 @@
 - **链接：** https://github.com/neilsonnn/image-blaster
 - **许可：** MIT
 - **入库日期：** 2026-09-07
+- **通读：** 已完成
+- **核查说明：** 已核查 `neilsonnn/image-blaster @ 4acb43b` README、开源组件矩阵与技能调用链。
 - **一句话说明：** 面向 **Claude Code** 的 **image-to-world** 技能集：从单张参考图经代理分析 → 动态物体 **Hunyuan3D**（FAL）→ 静态环境 **World Labs Marble**（`.spz` splat）→ **ElevenLabs SFX**（FAL），约 5 分钟内产出可嵌入 Unity/Unreal/Godot/Blender/Three.js 的网格 + splat + 音效资产包。
 - **为什么值得保留：** 把 [Marble](../../wiki/entities/marble-world-model.md) / Hunyuan3D / FAL 等 **闭源 API** 编排成 **可版本化的 Agent Skills + 确定性 Node 脚本**；与 [img2threejs](../../wiki/entities/img2threejs.md)（程序化 Three.js 代码）和 [CAD Skills](../../wiki/entities/cad-skills.md)（STEP/URDF 制造链）形成 **「照片→可漫游 3D 世界」** 对照样本；README 明确 **机器人环境概念图 / 建筑渲染 / 关卡原型** 等用例。
 - **沉淀到 wiki：** 是 → [`wiki/entities/image-blaster.md`](../../wiki/entities/image-blaster.md)

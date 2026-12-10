@@ -7,6 +7,8 @@
 - **仓库：** https://github.com/foxglove/mcap（**MIT**）
 - **Kaitai 定义：** https://github.com/foxglove/mcap/blob/main/website/docs/spec/mcap.ksy
 - **入库日期：** 2026-09-24
+- **核对范围：** 核对 [mcap.dev/spec](https://mcap.dev/spec) 官方格式规范全文（20,825 字：Header/Data/Summary/Footer 分段、Schema/Channel/Message/Chunk 索引约定）。
+- **通读：** 已完成
 - **一句话说明：** **序列化无关** 的 timestamped pub/sub **日志容器**：Magic + Header/Data/Summary/Footer；**Schema + Channel + Message** 多通道；可选 **Chunk** 索引与压缩；适合机器人 **高吞吐录制与按时间/主题随机读**。
 - **沉淀到 wiki：** 是 → [`wiki/entities/mcap-log-format.md`](../../wiki/entities/mcap-log-format.md)
 

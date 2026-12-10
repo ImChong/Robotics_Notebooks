@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2510_26583_emu3-5-native-multimodal-models-are-worl.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original: ../../sources/papers/sun_awesome_wm_2510_26583_emu3-5-native-multimodal-models-are-worl.md
 ---
 
 # Emu3.5
@@ -96,7 +97,15 @@ Native multimodal models are world learners.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **原生多模态下一状态统一预测与 DiDA 解码**：依据 `arXiv:2510.26583`，Emu3.5 在统一自回归框架中融合视觉—语言推理与多模态世界状态预测并辅以离散扩散加速（DiDA），落地长上下文交互推理需关注 KV cache 与图像词元码率预算（清单未绑定源码仓）。
+
+## 源码运行时序图
+
+> 不适用：本条目为基于 `arXiv:2510.26583` 的论文实体节点，清单元数据未绑定可运行官方源码仓库，无源码入口可供绘制运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

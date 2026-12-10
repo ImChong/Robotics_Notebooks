@@ -2,7 +2,7 @@
 type: entity
 tags: [humanoid, hardware, open-source, leju, kuavo, dataset-ecosystem]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 related:
   - ./humanoid-robot.md
   - ./openlet.md
@@ -18,6 +18,9 @@ sources:
   - ../../sources/sites/lejurobot.md
   - ../../sources/sites/openlet-openatom.md
   - ../../sources/sites/letools-lejurobot.md
+original:
+  - ../../sources/sites/lejurobot.md
+  - ../../sources/sites/openlet-openatom.md
 summary: "乐聚机器人：KUAVO（夸父）全尺寸人形与轮臂双形态产品线，覆盖科研开箱、商服导览、工业分拣与训练场数据生态；牵头运营 OpenLET 开源真机数据集社区。"
 ---
 
@@ -46,7 +49,7 @@ summary: "乐聚机器人：KUAVO（夸父）全尺寸人形与轮臂双形态�
 - **数据不只是宣传：** [OpenLET](./openlet.md) 在开放原子社区发布 **>60,000 分钟** LET 系列真机数据，并配套 **AtomGit 仓库 + LeRobot 转换/部署**——降低「有整机但缺可训练数据」的摩擦。
 - **学术—产业交叉：** 与哈工大等联合的人形运动控制论文（如 [GuideWalk](./paper-motion-cerebellum-guidewalk.md)）说明其在 **运动控制研究圈** 亦有持续曝光。
 
-## 核心产品/方案（策展）
+## 核心原理与产品方案（策展）
 
 | 层级 | 代表 | 要点 |
 |------|------|------|
@@ -56,7 +59,7 @@ summary: "乐聚机器人：KUAVO（夸父）全尺寸人形与轮臂双形态�
 | **数据生态** | [OpenLET](./openlet.md) | LET 全身运控、灵巧手、轮臂基础操作 + 挑战赛；**模态**含 VR 遥操 RGB 视觉、全身动捕重定向与力触觉灵巧手数据 |
 | **软件层** | [LeTools](./letools.md) | Learning（rosbag→LeRobot v3→ACT/π/GR00T/LingbotVLA）+ Skills（SkillBase 行为树）；门户 <https://www.letools.lejurobot.com/> |
 
-## 开源与复现入口
+## 工程实践与开源入口
 
 | 类型 | 入口 | 说明 |
 |------|------|------|

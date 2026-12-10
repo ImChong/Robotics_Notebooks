@@ -18,6 +18,7 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2412_19505_drivingworld-constructing-world-model-fo.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original: ../../sources/papers/sun_awesome_wm_2412_19505_drivingworld-constructing-world-model-fo.md
 ---
 
 # DrivingWorld
@@ -100,7 +101,28 @@ Constructs world models for autonomous driving via Video GPT.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **空间—时间融合注意力与位姿/图像离散编码**：官方仓（`YvanYin/DrivingWorld @ faceb98`）通过 `datasets/create_dataset.py` 与 `datasets/dataset_nuplan.py` 准备 nuPlan 视频与位姿序列，使用 `modules/tokenizers/vq_model.py` 与 `pose_tokenizer.py`（`poses_to_indices`、`yaws_to_indices`）编码状态词元，最终通过 `models/model.py` 中的 `TrainTransformers` 推理长时程驾驶视频（如 `tools/test_long_term_demo.py`）。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    participant CLI as tools/test_long_term_demo.py / test_change_road_demo.py
+    participant Data as datasets/create_dataset.py (dataset_nuplan)
+    participant Tok as modules/tokenizers (vq_model + pose_tokenizer)
+    participant AR as models/model.py (TrainTransformers / ar.py)
+
+    Note over CLI,AR: 依据 YvanYin/DrivingWorld @ faceb98
+    CLI->>Data: 解析 Config 并构建 nuPlan 条件帧与历史位姿流
+    Data->>Tok: 将历史图像编码为 VQ tokens，(pose, yaw) 离散化为动作 tokens
+    Tok-->>AR: 拼接多帧 [pose_tokens, yaw_token, img_tokens] 交错序列
+    AR->>AR: 内部时空注意力自回归预测下一帧图像与位姿 tokens 并 pk_sampling
+    AR-->>Tok: VQ 解码还原未来场景帧序列并写出演示 MP4
+```
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

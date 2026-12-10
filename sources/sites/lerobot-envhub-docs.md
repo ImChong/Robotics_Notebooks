@@ -5,6 +5,8 @@
 - **链接：** https://huggingface.co/docs/lerobot/envhub
 - **代码仓：** https://github.com/huggingface/lerobot（已开源，Apache 2.0）
 - **入库日期：** 2026-09-06
+- **核对范围：** 核对 Hugging Face EnvHub 官方文档（23,585 字：`env.py` / `make_env` 契约、`lerobot-eval --env.hub_path=...`、`trust_remote_code=True` 安全约束与 Hub commit 钉扎）及 `huggingface/lerobot` @ `7317d6a0`。
+- **通读：** 已完成
 - **一句话说明：** LeRobot 从 Hugging Face Hub 动态加载仿真环境的机制：Hub 仓只需 `env.py` 暴露 `make_env`，策略侧一行 `make_env("user/repo", trust_remote_code=True)` 即可评测，无需 PyPI 打包。
 - **沉淀到 wiki：** 是 → [`wiki/concepts/lerobot-envhub.md`](../../wiki/concepts/lerobot-envhub.md)
 

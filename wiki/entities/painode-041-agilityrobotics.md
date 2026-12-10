@@ -18,6 +18,7 @@ sources:
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/repos/pai_awesome_company_041_agility-robotics.md
 ---
 
 # Agility Robotics
@@ -64,10 +65,13 @@ Maker of Digit, a bipedal logistics robot deployed in commercial warehouses.
 | 字段 | 内容 |
 |------|------|
 | 官方入口 | <https://agilityrobotics.com/> |
-| 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
+| 开源核查 | 归档源自策展清单 `natnew/awesome-physical-ai @ 57063b6`；商业实体与闭源商业机器人平台 |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
+
+## 源码运行时序图
+
+不适用：Agility Robotics（Digit 商用仓储双足机器人）属于商用闭源硬件与控制系统，无公开官方控制器源码仓库。
 
 ## 机制与架构图
 

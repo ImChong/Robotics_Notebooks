@@ -10,7 +10,8 @@ tags:
 - motion-language
 - mocap
 status: complete
-updated: 2026-10-07
+updated: 2026-12-10
+original: ../../sources/papers/nymeria_arxiv_2406_09905.md
 arxiv: '2406.09905'
 venue: ECCV 2024
 code: https://github.com/facebookresearch/nymeria_dataset
@@ -64,7 +65,7 @@ project_id: nymeria
 | **语言** | 310.5K sentences · 8.64M words |
 | **开源** | **已开源** 数据 + [nymeria_dataset](https://github.com/facebookresearch/nymeria_dataset) 工具 |
 
-## 方法贡献（相对「只有视频的数据集」）
+## 核心原理与方法贡献（相对「只有视频的数据集」）
 
 1. **硬件同步栈：** Aria + **miniAria** 腕带 + **XSens** + **observer** → 统一坐标 + 时间对齐。
 2. **Momentum 重定向：** 将 skeleton motion 映射到 **参数化人体模型** 便于 learning-friendly 表示。
@@ -129,7 +130,7 @@ flowchart TB
   world --> lang["层级 motion-language 标注"]
 ```
 
-### 工程实践
+## 工程实践
 
 | 步骤 | 要点 |
 |------|------|
@@ -139,7 +140,7 @@ flowchart TB
 | 隐私 | 官方 **EgoBlur** 人脸/车牌；遵守 Research 伦理条款 |
 | 机器人用法 | 人类 motion / 语言 / ego 视频作 **预训练或 scaling 探针**；上机需重定向 |
 
-### 局限与风险
+## 局限与风险
 
 - **非机器人动作空间**：SMPL/MHR 轨迹 **≠** 关节角命令；迁移需 retarget + 控制栈。
 - **NC 许可**：商用与再分发受限。

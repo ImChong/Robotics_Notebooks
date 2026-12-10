@@ -18,6 +18,7 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2507_00603_world4drive-end-to-end-autonomous-drivin.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original: ../../sources/papers/sun_awesome_wm_2507_00603_world4drive-end-to-end-autonomous-drivin.md
 ---
 
 # World4Drive
@@ -103,7 +104,28 @@ End-to-end autonomous driving via intention-aware physical latent world models.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **意图引导潜世界模型免昂贵感知标注**：官方仓（`ucaszyp/World4Drive @ cffb51a`）基于 `custom_mmdet3d` 与 `projects/configs/w4d/default.py`，通过 `train.sh` / `train.py` 训练以自车多模态驾驶意图先验条件化的物理潜世界模型，并由 `test.py` 评估 L2 轨迹误差与碰撞率。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    participant CLI as train.py / test.py (train.sh)
+    participant Cfg as projects/configs/w4d/default.py
+    participant Data as custom_mmdet3d.datasets (build_dataset)
+    participant Model as projects/mmdet3d_plugin (build_model + VAD/W4D)
+
+    Note over CLI,Model: 依据 ucaszyp/World4Drive @ cffb51a
+    CLI->>Cfg: 读取 w4d/default.py 配置与分布式 DDP 参数
+    CLI->>Data: build_dataset 加载无高阶感知框/地图标注的多视角驾驶视频序列
+    Data-->>Model: 输入图像特征并生成意图锚定候选动作集合
+    Model->>Model: 在物理潜世界模型中想象未来潜表征演化并打分规划最优轨迹
+    CLI->>Model: test.py 评测开环规划 L2 与碰撞率指标
+```
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

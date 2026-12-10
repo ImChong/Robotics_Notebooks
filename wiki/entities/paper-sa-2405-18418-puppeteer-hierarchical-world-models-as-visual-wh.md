@@ -18,6 +18,7 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2405_18418_puppeteer-hierarchical-world-models-as-v.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original: ../../sources/papers/sun_awesome_wm_2405_18418_puppeteer-hierarchical-world-models-as-v.md
 ---
 
 # Puppeteer
@@ -97,7 +98,15 @@ Hierarchical world models as visual whole-body humanoid controllers.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **分层世界模型训练解耦**：依据 `arXiv:2405.18418`，Puppeteer 先训练低层本体感知跟踪世界模型，再在其固定技能空间上训练高层视觉决策世界模型；清单中 `code` 仅指向项目主页 `https://nicklashansen.com/rlpuppeteer`，部署与环境版本需核对项目页发布的独立仓库。
+
+## 源码运行时序图
+
+> 不适用：本条目 `code` 字段为项目主页 `https://nicklashansen.com/rlpuppeteer`，清单元数据未直接挂载 Git 源码仓库，无本地核实的代码入口可供绘制运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

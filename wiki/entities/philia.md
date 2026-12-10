@@ -2,7 +2,8 @@
 type: entity
 tags: [llm-agents, agent-infrastructure, multi-robot, manipulation, humanoid, astribot, persistent-memory, messaging-gateway]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
+original: ../../sources/papers/philia_arxiv_2607_11377.md
 arxiv: "2607.11377"
 related:
   - ./lumo-2.md
@@ -47,7 +48,7 @@ summary: "Philia（Astribot, arXiv:2607.11377）：OpenClaw 控制平面 + Robot
 - **与 Lumo 栈闭环：** Philia 论文将 **Lumo 系基础模型** 作为零样本 executor，并描述 **SFT → rollout 干预 → advantage-conditioned 后训练** 的部署闭环；与 [Lumo-2](./lumo-2.md) 模型论文形成 **模型 + 系统** 双子报告。
 - **对照开源 Agent OS：** 与 [Hermes Agent](./hermes-agent.md) 同属「助手运行时」族，但 Philia 强调 **物理 gateway 契约、多 actor 安全信封与真机导航/manifest**。
 
-## 核心结构/机制
+## 核心原理与结构/机制
 
 ### 三层架构
 

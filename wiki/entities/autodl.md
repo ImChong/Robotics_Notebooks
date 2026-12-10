@@ -2,7 +2,8 @@
 type: entity
 tags: [infrastructure, gpu-cloud, training, china, docker, jupyter, vscode]
 status: complete
-updated: 2026-07-02
+updated: 2026-12-10
+original: ../../sources/sites/autodl.md
 related:
   - ./gpufree.md
   - ./matpool.md
@@ -47,7 +48,7 @@ summary: "AutoDL 是国内面向深度学习的 GPU 容器云平台：按主机�
 - **成熟运维文档**：计费、数据盘路径、守护进程、15 天保留策略、公网网盘与社区镜像均有说明，适合作为工程 checklist 外挂。
 - **本库历史入口**：旧版训练资源列表已指向 AutoDL 算力市场；同类平台见 [国内 GPU 云平台选型](../comparisons/china-gpu-cloud-platforms.md)。
 
-## 核心结构 / 机制
+## 核心原理：核心结构 / 机制
 
 ### 实例模型
 
@@ -88,7 +89,7 @@ flowchart LR
 
 官方强调：**CPU 与 DataLoader** 常是瓶颈；可尝试 **NVIDIA DALI** 加速数据读取。
 
-### 推荐工作流（机器人 RL）
+## 工程实践：推荐工作流（机器人 RL）
 
 1. 按显存选卡（单卡 24GB 起较常见；大规模并行考虑 4–8 卡）。
 2. 选带目标 **CUDA + PyTorch** 的社区镜像，或自建 conda 环境。
@@ -96,14 +97,14 @@ flowchart LR
 4. **VSCode Remote-SSH** 或 Jupyter 终端启动训练；长任务用 `screen`/`tmux` 防 SSH 断开。
 5. 实验结束 **关机**；长期不用注意 15 天释放与存储费。
 
-## 常见误区或局限
+## 局限与风险
 
 - **容器内不能跑 Docker**：Isaac/Omniverse 若强依赖嵌套容器，需改裸金属方案（平台客服路径）或本地工作站。
 - **系统盘有限**：把整套 Isaac Sim 装进系统盘易满；大权重与数据集应放数据盘或网盘。
 - **≠ 实验追踪**：训练监控仍用 [TensorBoard](./tensorboard.md) / [W&B](./weights-and-biases.md)；AutoDL 只提供算力与 shell。
 - **区域与库存波动**：热门卡型（4090）可能抢不到；需备选地区或卡型。
 
-## 与其他页面的关系
+## 关联页面与其他页面的关系
 
 - [算力自由（GPUFree）](./gpufree.md) — 同类国内 GPU 云；大显存 L40/L40S 与仿真桌面镜像为其差异点
 - [国内 GPU 云平台选型](../comparisons/china-gpu-cloud-platforms.md) — 六平台并列对比

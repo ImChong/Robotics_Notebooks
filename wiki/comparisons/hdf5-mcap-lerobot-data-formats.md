@@ -3,7 +3,7 @@ type: comparison
 tags: [dataset, hdf5, mcap, lerobot, teleoperation, imitation-learning, storage]
 status: complete
 topic: [teleop-data]
-updated: 2026-09-24
+updated: 2026-12-10
 related:
   - ../concepts/hdf5-file-format.md
   - ../entities/mcap-log-format.md
@@ -15,6 +15,10 @@ sources:
   - ../../sources/sites/hdf-group-hdf5-intro.md
   - ../../sources/sites/mcap-spec.md
   - ../../sources/sites/lerobot-dataset-v3-docs.md
+original:
+  - ../../sources/sites/mcap-spec.md
+  - ../../sources/sites/lerobot-dataset-v3-docs.md
+  - ../../sources/sites/hdf-group-hdf5-intro.md
 summary: "HDF5 vs MCAP vs LeRobotDataset v3：仿真/IL 数组容器 vs 序列化无关日志 vs Hub 训练集；NVIDIA 栈 HDF5/MCAP 双入口 converging 到 LeRobot。"
 ---
 
@@ -22,11 +26,9 @@ summary: "HDF5 vs MCAP vs LeRobotDataset v3：仿真/IL 数组容器 vs 序列�
 
 三种格式在具身数据管线中 **常串联出现**，但 **设计目标不同**：HDF5 是 **通用科学数组容器**；MCAP 是 **多通道时间序列日志**；LeRobot v3 是 **面向 IL/RL 训练与 Hub 分发** 的 **Parquet + MP4 + meta** 约定。
 
-## 一句话概括
+## 一句话定义
 
-- **HDF5**：Group/Dataset **层次存储** + chunk/压缩；schema **项目自定义**；仿真 teleop、MimicGen 等 **中间/训练源** 常见。  
-- **MCAP**：**Serialization-agnostic** pub/sub **日志**；Schema/Channel/Message + 可选 **索引**；真机录制与 Foxglove 复盘。  
-- **LeRobot v3**：**训练 API 统一**（`LeRobotDataset`）；Parquet 表 + MP4 视频 + **`meta/`**；Hub **流式** 与 v2.1 **迁移工具**。
+**HDF5** 是结构自定的科学数组容器，**MCAP** 是时间索引的多通道传感器日志格式，**LeRobotDataset v3** 是面向 IL/RL 训练与 Hub 流式分发的 Parquet+MP4 标准数据集布局——工程实践中常通过「MCAP/HDF5 采集 → LeRobot v3 训练」串联使用。
 
 ## 英文缩写速查
 
@@ -39,6 +41,16 @@ summary: "HDF5 vs MCAP vs LeRobotDataset v3：仿真/IL 数组容器 vs 序列�
 | Hub | Hugging Face Hub | LeRobot 数据集托管 |
 | MP4 | MPEG-4 Part 14 | LeRobot v3 视频 shard |
 
+## 为什么重要
+
+跨仿真与真机采集若混用文件角色，极易陷入「用日志格式硬训」或「用 HDF5 做长程流式回放/共享」的返工；三方对照可对齐时间索引、视频分片与 Schema 边界。
+
+### 概要对比
+
+- **HDF5**：Group/Dataset **层次存储** + chunk/压缩；schema **项目自定义**；仿真 teleop、MimicGen 等 **中间/训练源** 常见。  
+- **MCAP**：**Serialization-agnostic** pub/sub **日志**；Schema/Channel/Message + 可选 **索引**；真机录制与 Foxglove 复盘。  
+- **LeRobot v3**：**训练 API 统一**（`LeRobotDataset`）；Parquet 表 + MP4 视频 + **`meta/`**；Hub **流式** 与 v2.1 **迁移工具**。
+
 ## 一手规范入口
 
 | 格式 | 权威来源 | 本库归档 |
@@ -47,7 +59,7 @@ summary: "HDF5 vs MCAP vs LeRobotDataset v3：仿真/IL 数组容器 vs 序列�
 | MCAP | [mcap.dev/spec](https://mcap.dev/spec) | [mcap-spec.md](../../sources/sites/mcap-spec.md) |
 | LeRobot v3 | [HF docs lerobot-dataset-v3](https://huggingface.co/docs/lerobot/lerobot-dataset-v3) | [lerobot-dataset-v3-docs.md](../../sources/sites/lerobot-dataset-v3-docs.md) |
 
-## 核心差异
+## 核心原理与核心差异
 
 | 维度 | HDF5 | MCAP | LeRobotDataset v3 |
 |------|------|------|-------------------|
@@ -80,7 +92,7 @@ flowchart TB
 
 （真机 MCAP → LeRobot 见 [Isaac GR00T](../entities/isaac-gr00t.md) 与 Isaac ROS 参考工作流；仿真 HDF5 见同页 **`convert_hdf5_to_lerobot.py`**。）
 
-## 选型建议
+## 工程实践与选型建议
 
 ### 优先 HDF5
 
@@ -100,7 +112,7 @@ flowchart TB
 - 需要 **Hub 共享**、**StreamingLeRobotDataset**、社区数据集互操作  
 - 已确定 **v3 meta/stats/tasks** 工作流（含 **`finalize()`** 推送）
 
-## 常见误区
+## 局限与常见误区
 
 - **「MCAP 可以直接 lerobot-train」** — 通常需 **转换** 与字段映射；LeRobot 读的是 v3 目录布局。  
 - **「HDF5 与 LeRobot 键名一致」** — HDF5 键 **项目自定义**；转换靠 YAML（如 GR00T config）。  

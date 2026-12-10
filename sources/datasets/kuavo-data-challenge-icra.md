@@ -9,6 +9,8 @@
 - **本体：** Kuavo 4 Pro
 - **许可：** HF 卡 **无 license 元数据**（截至 2026-08-17）；使用前核对赛事手册
 - **门控：** **ungated**
+- **核对范围：** 核对 Hugging Face 仓库 `LejuRobotics/kuavo_data_challenge_icra` `README.md` 与数据集卡（REAL-I 赛制、`sim/` 三任务各 1000 bag、`real/` 尚未更新、`vienna/` 401 bag 及 Kuavo 4 Pro 规格）。
+- **通读：** 已完成
 - **入库日期：** 2026-08-17
 - **一句话说明：** 工业操作挑战赛数据包：仿真三任务各约 1000 条 rosbag；真机三任务目录声明但 **real 尚未更新**；另有未写入 README 的 `vienna/` 附加包。
 

@@ -2,7 +2,8 @@
 type: entity
 tags: [framework, system-one, decision-engine, llm-agents, open-source, multilingual, convai, rlcd]
 status: complete
-updated: 2026-09-21
+updated: 2026-12-10
+original: ../../sources/repos/laya.md
 related:
   - ./laya-mlx.md
   - ./laya-coreml.md

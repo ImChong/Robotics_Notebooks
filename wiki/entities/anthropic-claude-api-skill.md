@@ -9,7 +9,8 @@ tags:
   - evaluation
   - agent-infrastructure
 status: complete
-updated: 2026-11-04
+updated: 2026-12-10
+original: ../../sources/repos/anthropics-claude-api-skill.md
 related:
   - ./anthropic-frontend-design-skill.md
   - ./agent-skills-addyosmani.md
@@ -56,7 +57,7 @@ summary: "anthropics/skills 的 claude-api 是 Anthropic 官方 Claude API 技�
 - **技能生态位：** 相对 [Agent Skills（Addy Osmani）](agent-skills-addyosmani.md) 的 **全 SDLC 25 技能** 与 [mattpocock/skills](mattpocock-skills.md) 的 **工程习惯片**，claude-api 是 **Anthropic 官方 API + 平台运维** 专用包，宜与 SDLC 技能 **叠加** 而非互替。
 - **Anthropic 垂直工作流对照：** [Claude for Legal](./claude-for-legal.md) 将同一类可复用技能思路用于法律领域，把团队规则写入 practice profile，并组合插件、工具连接与代理工作流。
 
-## 核心结构
+## 核心原理：核心结构
 
 | 层次 | 内容 |
 |------|------|
@@ -110,7 +111,7 @@ flowchart LR
 - **域偏 Web/API 工程：** 示例与 cost-optimize 基准含 LegalBench、SWE-bench 等；迁移到 Isaac/MuJoCo 脚本时需 **重写 eval task 与 outcome 检查**。
 - **许可：** 技能包许可见仓库 `LICENSE.txt`；与 Remotion 等第三方框架许可无关。
 
-## 与其他页面的关系
+## 关联页面与与其他页面的关系
 
 - [FlashProve](flashprove.md) — 对模型推理结果提供密码学验证的研究原型。
 

@@ -6,6 +6,8 @@
 - **缩写：** **PhysForge**
 - **类型：** paper / 3D 资产生成 / 物理交互 / 具身 AI 仿真数据
 - **arXiv：** <https://arxiv.org/abs/2605.05163>（PDF：<https://arxiv.org/pdf/2605.05163>）
+- **通读：** 已完成
+- **核查说明：** 已核对 `arXiv:2605.05163` PDF 全文 KineVoxel Injection、PhysDB 四档物理标注与评测边界。
 - **项目页：** <https://hku-mmlab.github.io/PhysForge/>
 - **作者：** Yunhan Yang, Chunshi Wang, Junliang Ye, Yang Li, Zanxin Chen, Zehuan Huang, Yao Mu, Zhuo Chen, Chunchao Guo, Xihui Liu（HKU、腾讯混元、ZJU、THU、SJTU、BUAA 等；\* 同等贡献，通讯作者以论文为准）
 - **入库日期：** 2026-05-18

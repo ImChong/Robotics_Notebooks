@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2602_02393_infinite-world-scaling-interactive-world.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original: ../../sources/papers/sun_awesome_wm_2602_02393_infinite-world-scaling-interactive-world.md
 ---
 
 # Infinite-World
@@ -107,7 +108,15 @@ Extends interactive world models to 1000‑frame horizons through pose‑free hi
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **无显式位姿层级记忆压缩突破千帧视野**：依据 `arXiv:2602.02393`，Infinite-World 通过 Pose-Free Hierarchical Memory 将长时交互视频世界模型扩展至 1000 帧以上并保持场景回环一致性，推理实现须限制高层记忆稀疏检索的显存常驻规模（清单未绑定源码仓）。
+
+## 源码运行时序图
+
+> 不适用：本条目为基于 `arXiv:2602.02393` 的论文实体节点，清单元数据未绑定可运行官方源码仓库，无源码入口可供绘制运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

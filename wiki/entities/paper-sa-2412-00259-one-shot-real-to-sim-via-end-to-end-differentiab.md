@@ -18,6 +18,7 @@ sources:
   - ../../sources/papers/sun_awesome_r2s2r_2412_00259_one-shot-real-to-sim-via-end-to-end-diff.md
   - ../../sources/papers/sun_awesome_r2s2r_catalog.md
   - ../../sources/repos/awesome-real2sim2real.md
+original: ../../sources/papers/sun_awesome_r2s2r_2412_00259_one-shot-real-to-sim-via-end-to-end-diff.md
 ---
 
 # One-Shot Real-to-Sim via End-to-End Differentiable Simulation and Rendering
@@ -110,7 +111,15 @@ One-shot real-to-sim via end-to-end differentiable simulation and rendering
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **可微物理与可微渲染单次辨识**：依据 `arXiv:2412.00259`，该工作联合有向点云、物体外观网格与物理参数 $\theta$ 通过端到端梯度回传反演接触力学参数，优化易受几何遮挡局部极小影响，实作建议结合平滑接触模型（清单未挂载官方源码）。
+
+## 源码运行时序图
+
+> 不适用：本条目为基于 `arXiv:2412.00259` 的论文实体节点，清单元数据未绑定可运行官方源码仓库，无源码入口可供绘制运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

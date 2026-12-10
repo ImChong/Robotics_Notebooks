@@ -17,6 +17,7 @@ related:
 sources:
   - ../../sources/repos/sc-datav.md
   - ../../sources/sites/sc-datav.md
+original: ../../sources/repos/sc-datav.md
 summary: "sc-datav（knight-L/sc-datav）：Apache-2.0 的 React 19 + Three.js + ECharts 3D 地理大屏样板，含飞线/扫光、图表联动与 autofit 适配；适合机队/园区运营视图，非仿真视口。"
 ---
 

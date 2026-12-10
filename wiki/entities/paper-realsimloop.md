@@ -4,7 +4,8 @@ title: RealSimLoop
 project_id: realsimloop
 tags: [paper, real2sim, sim2real, deformable-object, differentiable-simulation, 3dgs, manipulation, scut, cuhk, hkust-gz]
 status: complete
-updated: 2026-10-26
+updated: 2026-12-10
+original: ../../sources/papers/realsimloop_arxiv_2609_09828.md
 arxiv: "2609.09828"
 venue: "SIGGRAPH Asia 2026 Conference Papers"
 summary: "RealSimLoop 用视觉反馈、可微渲染和神经降阶软体仿真，在滑动时间窗内在线校准时变材料参数。"

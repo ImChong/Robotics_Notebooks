@@ -14,6 +14,7 @@ sources:
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/repos/pai_awesome_dataset_092_rh20t.md
 ---
 
 # RH20T
@@ -60,12 +61,15 @@ Robot manipulation dataset with paired human demonstrations for one-shot learnin
 | 字段 | 内容 |
 |------|------|
 | 官方入口 | <https://rh20t.github.io/> |
-| 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
+| 开源核查 | 归档源自策展清单 `natnew/awesome-physical-ai @ 57063b6`；已核对 <https://rh20t.github.io/> 主页可达 |
 | 数据模态 | **多视角 RGB-D、力/力矩、音频、本体关节状态** + 配对人类演示视频与语言描述（据官方简介，以官方文档 / 数据卡为准） |
 | 重定向就绪度 | **需适配**：真机操作轨迹与配对人类演示并存，同构机型可直接训练；配对的人类演示一侧与跨机型使用均须先重定向（据清单与官方简介判断，以官方文档 / 数据卡为准） |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
+
+## 源码运行时序图
+
+不适用：本页为 `awesome-physical-ai` 策展清单数据集条目索引（数据集项目主页索引，非训练框架代码仓），下载与加载方式以官方主页说明为准。
 
 ## 机制与架构图
 

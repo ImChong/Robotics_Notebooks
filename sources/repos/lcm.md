@@ -13,6 +13,8 @@
 - **最新发行：** v1.5.2（2025-10-23）
 - **许可证：** LGPL-2.1
 - **入库日期：** 2026-07-28
+- **核对范围：** 核对 `lcm-proj/lcm` @ `7768cb4f` README 与官方发布文档入口。
+- **通读：** 已完成
 - **一句话说明：** 面向高带宽、低延迟实时系统的 pub/sub + 类型安全 marshalling 库；UDP 组播、无 daemon、多语言绑定。
 - **沉淀到 wiki：** 是 → [`wiki/concepts/lcm-basics.md`](../../wiki/concepts/lcm-basics.md)
 

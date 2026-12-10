@@ -14,12 +14,17 @@ related:
 sources:
   - ../../sources/repos/fineenvs.md
   - ../../sources/sites/fineenvs-rl-environments-guide.md
+original: ../../sources/repos/fineenvs.md
 summary: "FineEnvs 是面向 LLM agent 的开源 RL 环境、训练与评测配方库，覆盖环境设计、多框架适配、rollout、训练和部署。"
 ---
 
 # FineEnvs（LLM 强化学习环境与端到端配方）
 
 **FineEnvs** 是一组面向 LLM agent 的开源强化学习环境和端到端训练配方，包含任务实现、框架适配、notebook、训练脚本、评测与部署资源。
+
+## 一句话定义
+
+面向 LLM 智能体的开源强化学习环境与端到端训练配方库（Apache-2.0），覆盖跨框架环境适配、rollout 验证、GRPO 训练与部署测试。
 
 ## 英文缩写速查
 
@@ -32,13 +37,13 @@ summary: "FineEnvs 是面向 LLM agent 的开源 RL 环境、训练与评测配�
 | MCP | Model Context Protocol | README 描述的部分环境接口/技能生态可使用的工具协议 |
 | HF | Hugging Face | FineEnvs 发布环境、数据、模型、Space 与训练资源的平台 |
 
-## 项目定位
+## 为什么重要
 
 FineEnvs 针对 LLM 强化学习的一项工程瓶颈：环境设计、奖励、状态管理和部署往往比算法本身更难复用。仓库按端到端项目组织，既提供环境，也展示从一次 rollout 到模型训练和托管部署的配方。它不是单一 RL 算法或机器人仿真器；机器人研究者可借鉴其任务封装、奖励验证和 rollout 工程，不能据此推断所有环境都具备物理仿真或 Gymnasium 兼容性。
 
 截至 2026-10-08，仓库首页列出七组项目，覆盖环境 API 教程、公式 OCR、代码绘画、地理定位、数据分析、multi-harness RL 和港口调度模拟；项目状态和 Hub 资源以仓库首页与 Hugging Face 组织当前发布为准。
 
-## 核心结构与数据流
+## 核心原理与数据流
 
 环境作者先把任务拆成任务数据、动作工具、观测、执行后端、持久状态、奖励和终止条件，再按部署和训练需求选择框架。一个项目可包含多个环境适配器；同一环境逻辑通过不同 harness 运行时，需特别检查工具语义、状态隔离和奖励时机是否保持一致。
 
@@ -61,9 +66,9 @@ flowchart TD
 - **SmolDataEnvs**：将数据分析问题包装为 sandbox 任务，提供精确答案对照、轨迹与 Harbor 数据集。
 - **PortSimEnv v1**：把港口泊位重规划包装成工具调用任务，用 CP-SAT 求解的最优值进行确定性评分，是与机器人 RL 相邻的规划模拟例子，而非实体机器人仿真器。
 
-## 一次可运行 rollout 的时序
+## 源码运行时序图
 
-下面对齐仓库中 Wordle + Verifiers 的示例入口：rollout.py 驱动多轮模型工具调用；WordleToolkit 管理游戏状态并反馈奖励。它适合验证环境闭环，运行时需要模型服务令牌。
+以下对齐 `adithya-s-k/FineEnvs @ fee6f71` 中 Wordle + Verifiers 的可运行示例入口 `00-environments-101/envs/wordle/verifiers/rollout.py`；运行时需要模型服务令牌。
 
 ```mermaid
 sequenceDiagram
@@ -97,14 +102,14 @@ uv run python rollout.py
 
 该示例是模型服务驱动的 in-process 环境，Wordle 本身是纯 Python，不需要 E2B。使用 Desktop 或 Jupyter agent 等隔离执行后端时，按对应环境 README 配置凭证和服务。
 
-## 工程阅读顺序
+## 工程实践与阅读顺序
 
 1. 从 [Wordle / Verifiers README](https://github.com/adithya-s-k/FineEnvs/blob/main/00-environments-101/envs/wordle/verifiers/README.md) 跑通一次小型多轮 rollout，读懂工具 schema、状态和结束条件。
 2. 阅读仓库中的 [RL 环境设计指南](https://huggingface.co/spaces/AdithyaSK/rl-environments-guide)，先定义任务接口，再决定框架。
 3. 对照 [RL Environments 101 README](https://github.com/adithya-s-k/FineEnvs/blob/main/00-environments-101/README.md) 比较六种框架的抽象和运行边界。
 4. 再进入 [LaTeX OCR](https://github.com/adithya-s-k/FineEnvs/tree/main/01-latex-ocr) 看环境服务、奖励与训练 runner 如何连成闭环。
 
-## 开源状态与局限
+## 局限与开源边界
 
 - **代码：已开源。** GitHub 仓库公开且根目录为 Apache-2.0；指南内容目录单独声明 CC-BY-4.0。
 - **模型、数据与服务：部分外部托管。** 仓库 README 将环境、数据集、模型与演示指向 Hugging Face；它们的版本和许可证应按各自 Hub 仓库核验。

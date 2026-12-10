@@ -55,7 +55,11 @@ flowchart LR
 
 ## 工程实践
 
-按作者 README 依次做 `uv sync`、`tools/download_data.sh` 和 `tools/urdf_to_mjcf.py`，由 `bash scripts/train.sh macmimic logs/macmimic_s0 --seed 0` 启动。下载资源需要网络，训练无需云算力；评测后用 `tools/time_to_target.py` 复核耗时。下面只描绘源码已开放的训练和仿真路径。
+按作者 README 依次做 `uv sync`、`tools/download_data.sh` 和 `tools/urdf_to_mjcf.py`，由 `bash scripts/train.sh macmimic logs/macmimic_s0 --seed 0` 启动。下载资源需要网络，训练无需云算力；评测后用 `tools/time_to_target.py` 复核耗时。
+
+## 源码运行时序图
+
+下面只描绘源码已开放的训练和仿真路径（基于 `air23zj/macmimic` 仓库代码）：
 
 ```mermaid
 sequenceDiagram

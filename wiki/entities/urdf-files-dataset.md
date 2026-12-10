@@ -16,6 +16,7 @@ related:
 sources:
   - ../../sources/repos/urdf_files_dataset.md
   - ../../sources/papers/understanding_urdf_dataset_arxiv_2308_00514.md
+original: ../../sources/repos/urdf_files_dataset.md
 ---
 
 # URDF Files Dataset
@@ -83,7 +84,30 @@ flowchart LR
 3. **11 个失败样本是回归金矿：** 写自己的 URDF parser 时，先过这 11 个再谈「支持 URDF」。
 4. **多重定义：** 比较 FK 或惯量前，先确认比的是同一 variant（碰撞凸包 vs 原始网格会改几何，不一定改运动学树）。
 
-源码运行时序图：**不适用**（无训练/推理入口；可运行的是分析脚本而非策略栈）。
+## 源码运行时序图
+
+以下对齐 `Daniella1/urdf_files_dataset @ 81f4cda` 的静态语料解析检查（`scripts/bash_scripts/ros_urdf_checker.sh`）与论文指标统计脚本（`scripts/paper_results/`）执行流程；本仓无策略训练或实时控制入口：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant User as 研究者 shell
+    participant SH as ros_urdf_checker.sh
+    participant CHK as ROS check_urdf CLI
+    participant PY as scripts/paper_results/*.py
+    participant DATA as urdf_files/ Bundles
+
+    User->>SH: 指定 URDF 目录路径
+    SH->>DATA: find 搜索全部 *.urdf 文件
+    loop 逐文件校验
+        SH->>CHK: check_urdf <FILE> -a
+        CHK-->>SH: 写入 urdf_checker.txt 诊断结果
+    end
+    User->>PY: 运行论文统计脚本 (如 contact_information.py)
+    PY->>DATA: _get_files_with(urdf_files, "*.urdf")
+    DATA-->>PY: 解析 XML 与统计跨源重复 / 网格类别
+    PY-->>User: 输出表 II–XV 复现统计结果
+```
 
 ## 局限与风险
 

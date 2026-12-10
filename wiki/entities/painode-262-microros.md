@@ -14,6 +14,7 @@ sources:
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/repos/pai_awesome_resource_262_micro-ros.md
 ---
 
 # micro-ROS
@@ -60,10 +61,13 @@ ROS 2 client stack for microcontrollers and embedded real-time robot components.
 | 字段 | 内容 |
 |------|------|
 | 官方入口 | <https://micro.ros.org/> |
-| 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
+| 开源核查 | 归档源自策展清单 `natnew/awesome-physical-ai @ 57063b6`；面向微控制器的 ROS 2 开源中间件生态门户 |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
+
+## 源码运行时序图
+
+不适用：本页为 `awesome-physical-ai` 清单中指向 micro-ROS 官网生态门户的条目索引，未在本条目直接绑定单一代码仓库与运行入口。
 
 ## 局限与风险
 

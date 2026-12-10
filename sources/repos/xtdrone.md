@@ -7,6 +7,8 @@
 - **链接：** https://github.com/robin-shaun/XTDrone
 - **Stars：** ~1.6k（2026-05）
 - **入库日期：** 2026-05-27
+- **通读：** 已完成
+- **核查说明：** 已检出 `robin-shaun/XTDrone @ 68c2bc6` 并核对 `README.en.md`、`README.md` 与仿真目录结构。
 - **一句话说明：** 基于 **PX4 + ROS + Gazebo** 的无人机仿真平台：多机型、视觉 SLAM、目标检测、编队与强化学习实验教程（中文社区友好）。
 - **沉淀到 wiki：** [xtdrone](../../wiki/entities/xtdrone.md)、[multirotor-simulation-planning-control-stack](../../wiki/overview/multirotor-simulation-planning-control-stack.md)
 

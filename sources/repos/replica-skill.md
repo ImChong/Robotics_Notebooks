@@ -9,6 +9,8 @@
 - **许可证：** MIT
 - **源码状态：** 已公开；README 列出 11 个技能目录和 6 个标准库 Python 工具
 - **核验日期：** 2026-10-27
+- **通读：** 已完成
+- **核查说明：** 已检出 `Jakeschincariol/replica-skill @ 77c9436` 并核对 `README.md` 与目录入口。
 - **一句话说明：** 一组从目标应用调研、技术设计、界面与后端实现，到测试、差异评估、品牌和部署的 Claude Skills。
 - **知识节点：** [Replica Skill（app 克隆 Agent Skills）](../../wiki/entities/replica-skill.md)
 

@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/sun_awesome_touch_2411_06408_visuotactile-based-learning-for-insertio.md
   - ../../sources/papers/sun_awesome_touch_catalog.md
   - ../../sources/repos/awesome-touch.md
+original: ../../sources/papers/sun_awesome_touch_2411_06408_visuotactile-based-learning-for-insertio.md
 ---
 
 # Visuotactile-Based Learning for Insertion with Compliant Hands
@@ -108,7 +109,15 @@ Simulation-based multimodal policy learning with all-around tactile sensing and 
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **欠驱动柔顺手视触融合插拔**：依据 `arXiv:2411.06408`（IEEE RA-L 2025），针对缺乏精密手指本体反馈的欠驱动柔顺抓手，通过视触觉传感与扩散策略闭环完成接触富插拔；硬件复现须保证触觉传感器零点标定与外相机时间同步（清单未附带公开源码）。
+
+## 源码运行时序图
+
+> 不适用：本条目为基于 `arXiv:2411.06408` 的论文实体节点，清单元数据未绑定可运行官方源码仓库，无源码入口可供绘制运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

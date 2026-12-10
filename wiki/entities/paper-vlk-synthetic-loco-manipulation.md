@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, loco-manip-contact-survey, humanoid, loco-manipulation, vla, vlk, 3dgs, synthetic-data, scene-reconstruction, whole-body-tracking, scenebot, unitree-g1, uc-berkeley, stanford, cmu, amazon-far]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2606.30645"
 venue: "2026 · arXiv"
 related:
@@ -17,6 +17,8 @@ related:
 sources:
   - ../../sources/papers/vlk_arxiv_2606_30645.md
   - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
+original:
+  - ../../sources/papers/vlk_arxiv_2606_30645.md
 summary: "VLK（arXiv:2606.30645）在 iPhone/Polycam 重建的 metric-scale 3DGS 室内场景中，用语义 3D boxes、walkable regions 和特权几何合成 Unitree G1 导航/搬箱运动，再 hindsight 渲染 ego RGB 与语言指令，形成每环境 48k vision-language-kinematics 三元组；π0.5 初始化的 VLK policy 预测 1 秒 30 Hz 全身运动学与腕接触标签，SceneBot tracker 50 Hz 转成关节命令，实现零真实微调的 G1 真机导航与单物体搬运。"
 ---
 

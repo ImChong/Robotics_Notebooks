@@ -6,6 +6,8 @@
 - **链接：** https://github.com/modelcontextprotocol/modelcontextprotocol
 - **主页：** https://modelcontextprotocol.io
 - **入库日期：** 2026-08-03
+- **核对范围：** 核对 `modelcontextprotocol/modelcontextprotocol` @ `8ac6f19d` README 与 Schema 真源结构。
+- **通读：** 已完成
 - **一句话说明：** MCP 的 **规范与文档真源仓**：TypeScript schema（`schema/<YYYY-MM-DD>/schema.ts`）为一手协议定义，并生成 JSON Schema；Mintlify 文档构建后发布到 modelcontextprotocol.io。
 - **开源状态：** **已开源** — 仓库公开；LICENSE 注明项目正从 **MIT → Apache-2.0** 过渡（新贡献 Apache-2.0；文档贡献多为 CC-BY-4.0；未同意再授权的历史 MIT 贡献仍按 MIT）。
 - **关联站点：** [modelcontextprotocol-io.md](../sites/modelcontextprotocol-io.md)、[Anthropic 公告](../sites/anthropic-model-context-protocol.md)

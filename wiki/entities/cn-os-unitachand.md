@@ -61,7 +61,11 @@ flowchart LR
   - **零样本纯人类策略迁移**：SoftHardPickPlace（软硬分拣）成功率 **85%**、ObjectLocating **100%**、CompliantControl（柔顺力控）**40%**（大幅超越 PatchMatch 基线 `10%`），真实物体分类零样本达 **38.6%**；
   - **人机混合 1-shot 协同训练**：仅补充 1 条真机演示共训即可达到 **73.3%** 成功率，相对纯视觉基线（`43.3%`）提升 +30 个百分点。
 - **下游生态复用**：[TTP](cn-os-ttp.md) 直接继承 UniTacHand 的 **351 维 MANO UV 税素空间**构造 160 小时 `H-Tac` 预训练库，兼容压阻阵列、视触传感器（DM-Tac）与三指/五指机械手。
-- **开源状态核查**：**源码运行时序图：不适用**（截至 2026-11-21，官方仓库 [BeingBeyond/UniTacHand](https://github.com/BeingBeyond/UniTacHand) commit `f8fa22b` 仅含 `README.md` 与 `docs/` 展示静态文件，无 UV 投影或对齐训练代码；已据此修正早期误标的“已开源”状态。可执行参考代码可参照其直接继承者 [BeingBeyond/TTP](https://github.com/BeingBeyond/TTP)）。
+- **开源状态核查**：截至 2026-11-21，官方仓库 [BeingBeyond/UniTacHand](https://github.com/BeingBeyond/UniTacHand) commit `f8fa22b` 仅含 `README.md` 与 `docs/` 展示静态文件，无 UV 投影或对齐训练代码；已据此修正早期误标的“已开源”状态。可执行参考代码可参照其直接继承者 [BeingBeyond/TTP](https://github.com/BeingBeyond/TTP)。
+
+## 源码运行时序图
+
+不适用：截至 `BeingBeyond/UniTacHand @ f8fa22b`，官方仓库仅包含项目展示页与静态文档，尚未发布 MANO UV 投影、配对对齐训练或策略推理源码；若需复用其后续 351 维 MANO UV 接口，可参考 [BeingBeyond/TTP @ 591815c](https://github.com/BeingBeyond/TTP) 中的 `BeingH/benchmark/libero/run_libero_eval.py`。
 
 ## 结论
 

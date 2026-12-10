@@ -12,6 +12,8 @@
 - **项目页：** <https://codeactionbench.org/>
 - **代码：** <https://github.com/lyhkk/CodeActionBench>
 - **发表日期：** 2026-09-27（arXiv v1）
+- **通读：** 已完成
+- **核查说明：** 已提取并核对 `arXiv:2609.33807` 论文 PDF 全文及官方仓库 `lyhkk/CodeActionBench @ bacf13e`。
 - **入库日期：** 2026-10-15
 - **再核日期：** 2026-10-15（项目页 + GitHub + arXiv）
 - **一句话说明：** 用 25 个固定仿真操作任务评测通用多模态 agent 在没有特权场景状态、专用感知/抓取输出与预设策略时，能否通过可执行代码从视觉观察构造并修订机器人操作策略。

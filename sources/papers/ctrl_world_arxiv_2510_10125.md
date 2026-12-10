@@ -5,6 +5,8 @@
 - **标题：** Ctrl-World: A Controllable Generative World Model for Robot Manipulation
 - **类型：** paper / controllable world model / policy evaluation / policy improvement / multi-view
 - **arXiv：** <https://arxiv.org/abs/2510.10125>（PDF：<https://arxiv.org/pdf/2510.10125.pdf>；v3 修订至 2026-03-01）
+- **核对范围：** 核对 ICLR 2026 / arXiv:2510.10125v3 全文 PDF（§1–§6 问题定义、多视角联合预测与位姿条件记忆检索、DROID / π₀.₅ 实验与局限）。
+- **通读：** 已完成
 - **会议：** ICLR 2026
 - **项目页：** <https://ctrl-world.github.io/>
 - **代码：** <https://github.com/Robert-gyj/Ctrl-World>

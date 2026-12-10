@@ -8,7 +8,8 @@ tags:
   - rss2014
   - test-of-time
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
+original: ../../sources/papers/deimel_compliant_underactuated_hand_rss2014.md
 doi: "10.15607/rss.2014.x.018"
 venue: RSS 2014
 related:

@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_2309_14594_learning-vision-based-bipedal-locomotion.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+original: ../../sources/papers/lc_awesome_sim2real_2309_14594_learning-vision-based-bipedal-locomotion.md
 ---
 
 # Learning Vision-Based Bipedal Locomotion for Challenging Terrain
@@ -108,7 +109,15 @@ LongchaoDa AwesomeSim2Real 收录；分组 Observation / Domain Randomization。
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **复杂地形视觉双足迁移：** 复现基于机载深度/高度图与本体反馈的双足行走策略时，应核对 `arXiv:2309.14594` 中的地形课程参数、相机延迟及域随机化范围。
+
+## 源码运行时序图
+
+不适用：本页为 `LongchaoDa/AwesomeSim2Real @ 8bad5c3` 策展清单论文索引节点（清单未绑定独立官方代码仓库）；策略与实验细节见 `arXiv:2309.14594` 原文。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的分组标签当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

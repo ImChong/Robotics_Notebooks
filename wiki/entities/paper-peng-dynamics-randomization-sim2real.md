@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/freedof_sim2real_10_peng-dynamics-randomization-sim2real.md
   - ../../sources/papers/freedof_sim2real_44_catalog.md
   - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
+original: ../../sources/papers/freedof_sim2real_10_peng-dynamics-randomization-sim2real.md
 summary: "将域随机化从视觉扩展到质量、摩擦、时延等动力学参数，训练对参数分布鲁棒的策略。"
 ---
 
@@ -85,6 +86,14 @@ flowchart TD
 | **文内路线** | 归类 **域随机化**；同路线其他节点见 [44 篇技术地图](../overview/freedof-sim2real-44-papers-technology-map.md) 与 [四条路线对比](../comparisons/sim2real-four-routes-identifiability.md) |
 | **横比口径** | 随机化范围是针对该机型标定出来的；范围数字不可跨平台搬用——范围过窄迁不过去，过宽则牺牲标称性能。 |
 | **开源状态** | **待核实** — 部署 / 复现前以项目页或原文 Code availability 为准 |
+
+## 工程实践
+
+- **非对称 Actor-Critic 与记忆随机化范围校准**：按 `arXiv:1710.06537`，训练时可向 Critic 输入仿真特权物理参数 $\mu$ 加速拟合，而 Actor 仅保留历史观测/动作序列经 LSTM 隐式辨识环境动力学；动力学参数采样区间须贴近目标机型物理测算边界（过宽将显著损害标称精度）。
+
+## 局限与风险
+
+- **分布包络假设与保守策略退化**：当真实系统参数（如未建模柔性形变、非稳态摩擦或执行器非线性死区）超出仿真随机化区间，或采样范围设得过于宽泛时，零样本策略要么失效要么趋于过度保守；本条目为论文实体索引，源码可用性需以项目页公布为准。
 
 ## 结论
 

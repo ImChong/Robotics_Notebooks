@@ -2,7 +2,8 @@
 type: entity
 tags: [software, motor, optimization, femm, jmag, open-source, research, pmsm, acmop]
 status: complete
-updated: 2026-07-25
+updated: 2026-12-10
+original: ../../sources/repos/acmop.md
 related:
   - ../comparisons/open-source-torque-motor-em-design.md
   - ../comparisons/motor-em-simulation-software.md

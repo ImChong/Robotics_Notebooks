@@ -8,6 +8,8 @@
 - **机构：** Xerox Palo Alto Research Center（Xerox PARC）
 - **出处：** ACM Transactions on Computer Systems, Vol. 2, No. 1, February 1984, pp. 39–59
 - **DOI / 检索：** ACM 0734-2071/84/0200-0039；常见镜像 [birrell.org PDF](http://birrell.org/andrew/papers/ImplementingRPC.pdf)
+- **核对范围：** 核对 1984 TOCS 全文 PDF（§1 Introduction、§2 Binding / Grapevine、§3 Packet-Level Transport Protocol、§4 Performance、§5 Status and Discussions）。
+- **通读：** 已完成
 - **入库日期：** 2026-07-28
 - **一句话说明：** 把 **本地过程调用语义扩展到网络**：挂起调用方、参数跨机传递、被调用方执行、结果返回后恢复——奠定现代 RPC / stub / binding / 故障语义讨论的经典工程报告。
 - **沉淀到 wiki：** 是 → [`wiki/concepts/remote-procedure-call.md`](../../wiki/concepts/remote-procedure-call.md)

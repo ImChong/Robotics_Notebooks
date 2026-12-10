@@ -10,6 +10,8 @@
 - **许可：** MIT（仓库 LICENSE）
 - **代码状态：** 已公开；含 `body/`、`firmware/`、`robot/`、`controller/`、`open-code/` 与 `policy/` 等实现目录。
 - **核查日期：** 2026-10-25
+- **通读：** 已完成
+- **核查说明：** 已检出 `ob-f/OpenBot @ 16e3d34` 核对 `README.md` 与 `policy/openbot/train.py`。
 - **一句话说明：** 从低成本轮式机器人车体、Arduino/ESP32 控制固件、手机应用到学习型驾驶策略的完整开源实现。
 - **沉淀到 wiki：** [OpenBot 论文实体页](../../wiki/entities/paper-openbot-smartphone-mobile-robot.md)
 

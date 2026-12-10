@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/sun_awesome_ego_2508_21556_echo-ego-centric-modeling-of-human-objec.md
   - ../../sources/papers/sun_awesome_ego_catalog.md
   - ../../sources/repos/awesome-egocentric-vision.md
+original: ../../sources/papers/sun_awesome_ego_2508_21556_echo-ego-centric-modeling-of-human-objec.md
 ---
 
 # ECHO
@@ -95,7 +96,15 @@ The first unified framework to jointly recover human pose, object motion, and co
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **无全身 IMU/预建场景的第一视角人—物交互预测**：依据 `arXiv:2508.21556`，ECHO 仅凭头显位姿与视觉观测合成全身手—物接触交互轨迹，避免全身穿戴传感与预设 3D 场景初始化开销（清单未附带公开源码）。
+
+## 源码运行时序图
+
+> 不适用：本条目为基于 `arXiv:2508.21556` 的论文实体节点，清单元数据未绑定可运行官方源码仓库，无源码入口可供绘制运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

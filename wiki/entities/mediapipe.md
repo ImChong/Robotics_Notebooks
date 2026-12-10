@@ -2,7 +2,8 @@
 type: entity
 tags: [perception, computer-vision, hand-tracking, pose-estimation, open-source, google, on-device-ml]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
+original: ../../sources/repos/mediapipe.md
 related:
   - ../queries/robot-perception-stack-selection-loop.md
   - ../queries/dexterous-data-collection-guide.md
@@ -21,7 +22,9 @@ summary: "MediaPipe 是 Google 开源的跨平台端侧 ML 框架与 Solutions �
 
 # MediaPipe
 
-**MediaPipe** 是 Google 维护的 **端侧机器学习** 开源项目：既有可即插即用的 **Solutions / Tasks**（视觉、文本、音频），也有底层的 **Framework** 图计算运行时，目标是在手机、浏览器、桌面与边缘设备上 **低延迟、可定制** 地跑感知模型。在机器人研究与工程中，它最常出现在 **单目摄像头遥操作、人手轨迹采集与重定向 warm-start** 链路里，而不是作为整机控制或仿真框架。
+## 一句话定义
+
+**MediaPipe**（[google/mediapipe](https://github.com/google/mediapipe)）是 Google 开源的端侧机器学习框架与即插即用 **Tasks / Solutions** 套件，在机器人视觉遥操作中常用于单目 RGB 低延迟提取 21 点手部关键点与 33 点全身姿态。
 
 ## 英文缩写速查
 
@@ -40,7 +43,7 @@ summary: "MediaPipe 是 Google 开源的跨平台端侧 ML 框架与 Solutions �
 - **生态成熟、示例多：** 官方提供 Android / Web / Python 等多平台 **Tasks** 与 **Model Maker** 微调路径；社区大量 teleop / retargeting 项目默认对接 MediaPipe 输出格式。
 - **与专用动捕正交：** 相比光学动捕或 MANUS 手套，MediaPipe 精度与遮挡鲁棒性有限，但 **硬件成本与部署复杂度** 显著更低，常作原型与开源栈默认选项（如 [MIDAS Hand](./midas-hand.md) 的 `midas_hand_teleop`）。
 
-## 核心结构
+## 核心原理与结构
 
 MediaPipe 现分两层理解（2023 年后文档以 [developers.google.com/mediapipe](https://developers.google.com/mediapipe) 为主）：
 

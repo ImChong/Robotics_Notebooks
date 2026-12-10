@@ -21,6 +21,7 @@ sources:
   - ../../sources/papers/intern_decision_arxiv_2610_22131.md
   - ../../sources/sites/intern-decision.md
   - ../../sources/repos/intern-decision.md
+original: ../../sources/papers/intern_decision_arxiv_2610_22131.md
 summary: "Intern-Decision 将有限候选决策编码进 JSON 字段，用 Qwen3.5 的掩码式自回归目标在一次前向中输出 choice、score、是非答案及概率；代码和评测工具开放，权重单独发布。"
 ---
 
@@ -67,7 +68,9 @@ summary: "Intern-Decision 将有限候选决策编码进 JSON 字段，用 Qwen3
 | 输出 | 每个字段的合法候选标签与对应概率 |
 | 运行方式 | 所有字段在一次因果前向中评分，不依赖逐字段自由文本生成 |
 
-## 流程总览
+## 源码运行时序图
+
+以下对齐 `InternLM/Intern-Decision @ a7b01e2` 的 `src.inference` 与 `Qwen3.5` JSON `<decision>` logits 单前向概率映射链路：
 
 ```mermaid
 sequenceDiagram

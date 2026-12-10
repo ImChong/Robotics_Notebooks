@@ -6,7 +6,8 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-11-01
+updated: 2026-12-10
+original: ../../sources/papers/libero_pro2_0_arxiv_2610_24587.md
 arxiv: "2610.24587"
 project: https://racingemperor.github.io/LIBERO-Pro2.0/
 code: https://github.com/LIBERO-Pro-Team/LIBERO-Pro2.0
@@ -78,6 +79,14 @@ sequenceDiagram
 
 - 公众号未给具体数字，本页不引用。
 - **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+
+## 工程实践
+
+- 套件将初始化分布偏移（S01–S22）与阶段触发的运行期干扰（D01–D20）解耦，评测时可结合 live/freeze 视觉对照检验策略是否真正利用闭环反馈恢复，而非开环背诵动作块（action chunk）。
+
+## 局限与风险
+
+- 尽管模型标称 LIBERO 成功率可达 63.8%–98.5%，引入组合静态/动态干扰后普遍大幅退化；且当前基准聚焦 LIBERO 桌面仿真任务，真机动力学与传感器延迟仍需独立标定。
 
 ## 与其他工作对比
 

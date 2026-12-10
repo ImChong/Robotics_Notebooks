@@ -6,6 +6,8 @@
 - **类型：** site（厂商官方自学课程门户）
 - **来源：** NVIDIA
 - **链接：** https://docs.nvidia.com/learning/physical-ai/
+- **核对范围：** 核对 Physical AI Learning 门户首页完整目录（OpenUSD、Robotics / Isaac Sim / Isaac Lab / Newton、Train an SO-101 Robot、GR00T Reference Workflow、Going Further With Robotics、Isaac for Healthcare、Isaac ROS、Seeed reBot VLA Pipeline 等）及 Brev / Jetson AI Lab 资源入口。
+- **通读：** 已完成
 - **入库日期：** 2026-05-21（2026-08-28 补链 Getting Started With Isaac Lab 全系列）
 - **一句话说明：** NVIDIA 面向 Physical AI 的免费自学路径索引：Isaac Sim/Lab/ROS、OpenUSD 数字孪生、医疗机器人、Isaac Lab 入门四模块课与 SO-101 操作臂 Sim2Real 等，并指向 Brev 云 GPU 环境与社区支持。
 - **沉淀到 wiki：** 是 → [`wiki/entities/nvidia-physical-ai-learning.md`](../../wiki/entities/nvidia-physical-ai-learning.md)

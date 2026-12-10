@@ -16,6 +16,7 @@ related:
   - ../concepts/agentic-coding-software-fundamentals.md
 sources:
   - ../../sources/repos/replica-skill.md
+original: ../../sources/repos/replica-skill.md
 summary: "Replica Skill 是 11 个 Claude Skills 组成的应用重建工作流：从界面与功能调研、架构设计、实现和测试，到差异评分、品牌重塑与部署；适合原型开发参考，不是机器人控制栈。"
 ---
 
@@ -35,13 +36,13 @@ summary: "Replica Skill 是 11 个 Claude Skills 组成的应用重建工作流�
 | UX | User Experience | 工作流关注的交互体验与任务流程 |
 | MIT | Massachusetts Institute of Technology License | 仓库使用的宽松开源许可证 |
 
-## 为什么重要（对本知识库读者）
+## 为什么重要
 
 - **适合做机器人周边软件原型：** 若团队要快速构建设备管理面板、数据标注界面或实验室工具，分阶段拆解需求、界面和测试的做法可作为 coding-agent 工作流参考。
 - **与通用编码技能包侧重点不同：** [Agent Skills（Addy Osmani）](agent-skills-addyosmani.md)强调软件开发生命周期与工程质量门禁；Replica Skill 聚焦将一个既有应用的功能与交互转化为新实现，并覆盖产品定位和发布准备。
 - **技术边界清晰：** 仓库不是机器人 SDK、仿真器或控制框架，不提供运动控制算法、机器人模型、策略或硬件接口。
 
-## 核心流程
+## 核心原理与流程总览
 
 | 阶段 | 技能 | 产物或作用 |
 |------|------|------------|

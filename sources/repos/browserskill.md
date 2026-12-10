@@ -6,6 +6,8 @@
 - **机构:** 腾讯（Tencent）
 - **许可:** MIT
 - **CLI:** `bsk`（`curl …/install.sh | sh` 安装至 `~/.local/bin`）
+- **通读：** 已完成
+- **核查说明：** 已核对 `Tencent/BrowserSkill @ e870a06` `README.md` 与 `crates/bsk-cli` / `packages/dsh-plugin-browserskill` 结构。
 - **浏览器扩展:** [Chrome Web Store](https://chromewebstore.google.com/detail/hhcmgoofomhgciiibhipgmgkgnoenaoi) / [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/browserskill/emacgiaaaiojkkpkddmmdfhmokgmnikg)
 - **DeepSeek Harness 插件:** `@wxg-prc-cpg/browser-skill-dsh-plugin`（npm）
 - **最后核查:** 2026-09-20

@@ -13,7 +13,8 @@ tags:
   - kaust
   - snap
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
+original: ../../sources/papers/raga_arxiv_2606_29329.md
 arxiv: "2606.29329"
 venue: "ECCV 2026"
 related:
@@ -147,7 +148,11 @@ flowchart LR
 | **RAGA** | line integral RT | **~50 FPS 可信阴影** | **纯 3DGS** |
 | Real2Sim 管线 | [RL-GSBridge](./paper-sa-2409-20291-rl-gsbridge-3d-gaussian-splatting-based-real2sim.md) | 侧重 RL 视觉域 | 3DGS in sim |
 
-## 常见误区与局限
+## 工程实践
+
+- 基于纯 3DGS 场景与动态 avatar Gaussian 直接做阴影光线追踪，无需表面提取或网格重建代理；管线延迟受 Gaussians 密度与 BVH/相交核实现影响（论文报告 ~50 FPS 级）。
+
+## 局限与风险：常见误区与局限
 
 - **不是新 3DGS 重建方法** — 假设 **已有** 场景与 avatar Gaussian；贡献在 **shadow casting**。
 - **不是机器人策略论文** — 服务 **渲染 / sim 视觉 fidelity**；到 loco-manip 策略需另接数据管线。

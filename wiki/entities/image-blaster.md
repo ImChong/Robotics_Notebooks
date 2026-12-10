@@ -12,7 +12,8 @@ tags:
   - agent-infrastructure
 status: complete
 date: 2026-09-07
-updated: 2026-09-07
+updated: 2026-12-10
+original: ../../sources/repos/image-blaster.md
 related:
   - ./marble-world-model.md
   - ./world-labs.md

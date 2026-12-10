@@ -20,6 +20,8 @@ summary: "开源自动驾驶仪软件栈，覆盖多旋翼、固定翼、地面�
 - **代码仓库：** https://github.com/ArduPilot/ardupilot
 - **官方文档：** https://ardupilot.org/
 - **许可证：** GPL-3.0
+- **通读：** 已完成
+- **核查说明：** 已核查 `ArduPilot/ardupilot @ e14e58d` README、文档与 Copter SITL 入口。
 - **一句话说明：** 开源自动驾驶仪软件栈，覆盖多旋翼与直升机（Copter）、固定翼（Plane）、地面车辆（Rover）、水下车辆（Sub）等，并提供仿真、地面站和伴机 API 生态。
 - **沉淀到 wiki：** [ardupilot](../../wiki/entities/ardupilot.md)、[multirotor-simulation-planning-control-stack](../../wiki/overview/multirotor-simulation-planning-control-stack.md)
 

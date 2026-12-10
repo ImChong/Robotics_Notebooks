@@ -52,7 +52,9 @@ flowchart LR
 
 官方引用文件标注发布方为 DuoRT Team、v0.1.0 日期为 2026-11-29；这与仓库创建日期、LingBot-VLA2 合入日期不是同一事件。
 
-### 源码运行时序（OpenPI 兼容服务）
+## 源码运行时序图
+
+以下为 OpenPI 兼容服务推理调用链：
 
 ```mermaid
 sequenceDiagram

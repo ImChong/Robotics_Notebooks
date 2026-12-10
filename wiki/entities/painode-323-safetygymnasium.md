@@ -15,6 +15,7 @@ sources:
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/repos/pai_awesome_resource_323_safety-gymnasium.md
 ---
 
 # Safety-Gymnasium
@@ -63,10 +64,33 @@ Modern safe-RL benchmark suite extending Safety Gym with richer constraints and 
 |------|------|
 | 官方入口 | <https://github.com/PKU-Alignment/safety-gymnasium> |
 | 代码/仓库 | <https://github.com/pku-alignment/safety-gymnasium> |
-| 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
+| 开源核查 | 已检出 `pku-alignment/safety-gymnasium @ ae966e5`（Apache-2.0），基于 Gymnasium 与 MuJoCo 提供安全约束强化学习基准环境 |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
+
+## 源码运行时序图
+
+以下对齐 `pku-alignment/safety-gymnasium @ ae966e5` 中 `safety_gymnasium/__init__.py`（`gymnasium_make` / `wrappers`）的标准安全 RL 交互步循环：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Agent as RL 策略 / Safe-RL 算法
+    participant Make as safety_gymnasium.make
+    participant Wrap as wrappers / SafetyEnv
+    participant Task as BaseTask (MuJoCo)
+
+    Agent->>Make: safety_gymnasium.make(env_id)
+    Make->>Task: 实例化对应安全约束任务与 MuJoCo 场景
+    Make-->>Agent: 返回封装后的 env
+    Agent->>Wrap: obs, info = env.reset()
+    loop 回合交互循环
+        Agent->>Wrap: action = policy(obs)
+        Wrap->>Task: step(action) 计算物理步与碰撞/安全代价
+        Task-->>Wrap: obs, reward, cost, terminated, truncated, info
+        Wrap-->>Agent: 返回双信号 (reward 与安全 cost)
+    end
+```
 
 ## 机制与架构图
 

@@ -10,6 +10,8 @@
 - **代码：** <https://github.com/miccooper9/egowm>
 - **权重：** <https://huggingface.co/anuragba/egowm/>
 - **入库日期：** 2026-07-26
+- **通读：** 已完成
+- **核查说明：** 已核对 `arXiv:2601.15284` PDF 全文关键机制/局限与 `miccooper9/egowm @ 4a24b6f` 实现。
 - **一句话说明：** 给任意预训练视频扩散模型加轻量动作条件层，把它变成 egocentric 动作条件世界模型；覆盖 3-DoF 移动到 25-DoF 人形关节轨迹，并提出 Structural Consistency Score（SCS）评结构一致性。
 
 ## 核心论文摘录（MVP）

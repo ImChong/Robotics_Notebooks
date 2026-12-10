@@ -2,7 +2,7 @@
 type: entity
 tags: [framework, physical-ai, vla, behavior-tree, ros2, open-source, robotis, lerobot, groot, docker]
 status: complete
-updated: 2026-09-05
+updated: 2026-12-10
 summary: "Cyclo Intelligence 是 ROBOTIS 开源 Physical AI 全栈：数据录制、训练、容器化 VLA/GR00T 推理与真机执行；orchestrator 用行为树编排策略生命周期与宏动作，对接 AI Worker 等硬件。"
 related:
   - ./robotis.md
@@ -19,6 +19,8 @@ related:
   - ../queries/vla-with-low-level-controller.md
   - ../methods/action-chunking.md
   - ../tasks/teleoperation.md
+original:
+  - ../../sources/repos/cyclo_intelligence.md
 sources:
   - ../../sources/repos/cyclo_intelligence.md
 ---
@@ -56,7 +58,7 @@ sources:
 - **训练与推理后端可切换**：钉版本子模块集成 [LeRobot](./lerobot.md) 与 **Isaac-GR00T**，`model` 端口支持 `lerobot:act|smolvla|xvla|pi0|pi05|diffusion`、`groot:n17` 等，降低「换策略就要 fork 部署仓」的摩擦。
 - **与 ROBOTIS 生态闭环**：配套 [ai_worker](https://github.com/ROBOTIS-GIT/ai_worker) ROS 2 包、Hugging Face [ROBOTIS 模型与数据集](https://huggingface.co/ROBOTIS)、教程视频与 MuJoCo 资产。
 
-## 模块与数据流
+## 核心原理与模块数据流
 
 ```mermaid
 flowchart LR
@@ -152,7 +154,7 @@ sequenceDiagram
 - **已核对源码路径：** `orchestrator/orchestrator/bt/bt_node.py`、`orchestrator/orchestrator/bt/actions/send_command.py`、`orchestrator/orchestrator/orchestrator_node.py`、`cyclo_brain/policy/common/runtime/main_runtime/main.py`、`cyclo_brain/policy/common/runtime/main_runtime/control_loop.py`、`cyclo_brain/policy/common/runtime/main_runtime/inference_requester.py`、`cyclo_brain/policy/common/runtime/engine_process/worker.py`、`cyclo_brain/policy/groot/groot_engine/engine.py`。
 - **关键入口：** 行为树节点经 `/bt/load_and_run` 或 `/bt/set_running` 激活后由 `BehaviorTreeNode.tick_callback()`（默认 30 Hz）驱动；`LOAD` 在 `SendCommand.COMMAND_STAGES` 中拆分为 `START_INFERENCE` + `STOP_INFERENCE` 两阶段，使模型驻留内存并处于 `PAUSED` 等待 `RESUME`。
 
-## 快速启动（摘要）
+## 工程实践与快速启动（摘要）
 
 ```bash
 git clone --recurse-submodules https://github.com/ROBOTIS-GIT/cyclo_intelligence.git

@@ -9,6 +9,8 @@
 - **在线 Demo：** https://zalo.github.io/mujoco_wasm/
 - **许可：** MIT
 - **入库日期：** 2026-06-30
+- **通读：** 已完成
+- **核查说明：** 已核查 `zalo/mujoco_wasm @ ae457df` README 与官方 `@mujoco/mujoco` WASM 绑定入口。
 - **一句话说明：** 基于 **DeepMind 官方 MuJoCo WASM 绑定** 的浏览器端 MuJoCo 演示套件（Three.js 渲染 + `examples/`）；项目早期曾自行编译 WASM，现转为官方 `@mujoco/mujoco` 之上的轻量示例与教学入口。
 - **沉淀到 wiki：** 是 → [`wiki/entities/mujoco-wasm.md`](../../wiki/entities/mujoco-wasm.md)
 

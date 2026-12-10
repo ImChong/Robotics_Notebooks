@@ -2,7 +2,8 @@
 type: entity
 tags: [paper, humanoid, locomotion, amp, push-recovery, centroidal, trajectory-optimization, ppo, unitree-g1, kaist, samsung, hanyang, kimm, sim2real]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
+original: ../../sources/papers/adp_arxiv_2607_03454.md
 arxiv: "2607.03454"
 venue: "arXiv 2026"
 related:

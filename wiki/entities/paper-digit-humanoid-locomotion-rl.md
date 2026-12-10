@@ -4,7 +4,7 @@ type: entity
 tags: [humanoid, reinforcement-learning, sim2real, legged, digit, pd-control, berkeley]
 status: complete
 summary: "UC Berkeley：全尺寸 Digit 人形上大规模并行 RL + 因果 Transformer 策略，零样本户外行走与 sim2real 流水线（含关节 PD 部署链）。"
-updated: 2026-11-18
+updated: 2026-12-10
 arxiv: "2303.03381"
 related:
   - ../queries/legged-humanoid-rl-pd-gain-setting.md
@@ -17,11 +17,16 @@ sources:
   - ../../sources/papers/freedof_sim2real_44_catalog.md
   - ../../sources/papers/rl_pd_action_interface_locomotion.md
   - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
+original:
+  - ../../sources/papers/freedof_sim2real_44_catalog.md
+  - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
 ---
 
 # Real-World Humanoid Locomotion with Reinforcement Learning（Digit）
 
-**一句话定义**：在 Agility Digit 全尺寸人形上，用 **大规模并行仿真 + 域随机化** 训练 **因果 Transformer**，从本体感觉与动作历史自回归预测下一步关节指令，经 **低层 PD/跟踪** 上真机，实现零样本户外行走与扰动恢复。
+## 一句话定义
+
+在 Agility Digit 全尺寸人形上，用 **大规模并行仿真 + 域随机化** 训练 **因果 Transformer**，从本体感觉与动作历史自回归预测下一步关节指令，经 **低层 PD/跟踪** 上真机，实现零样本户外行走与扰动恢复。
 
 ## 英文缩写速查
 
@@ -67,7 +72,9 @@ flowchart LR
   H --> PD
 ```
 
-## 与 Kp / Kd 设置的关系
+## 工程实践（Kp / Kd 设置与部署流水线）
+
+### 与 Kp / Kd 设置的关系
 
 - [Teacher-Student 与 DAgger 训练](../methods/teacher-student-dagger-training.md) — 可对照特权教师到本体历史学生的蒸馏职责；本文学生还结合 POMDP 强化目标，不直接等同纯 DAgger。
 
@@ -87,6 +94,10 @@ flowchart LR
 - 适用边界是 **盲走 / POMDP 设定**：观测不含外感知，对需要地形前瞻规划的场景不适用；Digit 的闭链机构在仿真中需专门处理，换本体不能照搬。
 - 对 Kp/Kd 的引用要克制：本页只把它当 **人形 PD 量级的文献锚点**，逐关节增益以原文附录表为准，流传的髋部 \(K_p\approx 200\) 只是可读锚点，且必须与 **策略时间步 / 仿真子步 / PD 更新率** 放在同一张系统图里核对。
 - 本页为方法结构与交叉引用层面的整理，定量指标、消融与实机结果不在正文，需回到 [参考来源](#参考来源) 的原文。
+
+## 局限与风险
+
+- 属于纯本体盲走 POMDP 设定，无法依靠视觉/高程提前规避大落差障碍；且强依赖针对 Digit 闭链脚踝/传动的仿真高保真闸门与逐关节差异化 PD 增益标定，直接迁往异构人形需重新整定内环带宽。
 
 ## 与其他工作对比
 

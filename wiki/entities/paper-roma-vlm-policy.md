@@ -76,9 +76,9 @@ LIBERO-Pro 从 100 扩至 5,000 个训练环境时由 11.07% 至 56.07%；RoboLa
 
 复现时把检验器与生成器分离，用边界和失败样例检查目标谓词；部署前校验相机标定、坐标约定及操作原语的运动限位。
 
-## 公开实现与源码运行时序
+## 源码运行时序图
 
-官方固定提交 [ba319ba](https://github.com/vlm-as-policy/RoMA/tree/ba319ba89e96b3c39543cf869662906fdf916d01) 已提供推理服务、闭环评测、SFT/GRPO 配方和 CPU 参考仿真器；[RoMA-27B](https://huggingface.co/h-siyuan/RoMA-27B/tree/336086278fe11521dac72adc2f524754b34a742c) 模型 API 列 20 个可公开访问的权重分片。下图是发布的闭环客户端调用路径，不是论文 SAPIEN 环境生成器。
+官方固定提交 [ba319ba](https://github.com/vlm-as-policy/RoMA/tree/ba319ba89e96b3c39543cf869662906fdf916d01)（工作区基线 `2773e9f`）已提供 `examples/models/qwen3_8_27b_roma/deploy/run_server.sh`、`roma/deploy/runner.py`、`examples/models/qwen3_8_27b_roma/train/run_rl.sh` 与 CPU 参考仿真器；[RoMA-27B](https://huggingface.co/h-siyuan/RoMA-27B/tree/336086278fe11521dac72adc2f524754b34a742c) 模型 API 列 20 个可公开访问的权重分片。下图是发布的闭环客户端调用路径（`roma.deploy.runner`），不是论文 SAPIEN 环境生成器。
 
 ```mermaid
 sequenceDiagram

@@ -12,7 +12,8 @@ tags:
   - articulated-objects
   - hku
 status: complete
-updated: 2026-10-16
+updated: 2026-12-10
+original: ../../sources/papers/physforge_arxiv_2605_05163.md
 arxiv: "2605.05163"
 related:
   - ../concepts/sim2real.md
@@ -84,7 +85,11 @@ flowchart LR
 - 定位对照：与 [Articraft](./articraft.md) 的 Agent + SDK 程序化路线、[PhysX-Omni](./physx-omni.md) 的 sim-ready 统一生成，构成「学习式端到端 vs 符号程序 + 验证闭环 vs PhysX 系统一生成」的谱系。
 - 本页正文侧重方法结构与知识库交叉引用；定量表格与 ablation 见原文 PDF。
 
-## 常见误区或局限
+## 工程实践
+
+- 基于单视图图像经 VLM 物理蓝图预测与 KineVoxel 扩散生成可直接导出带运动学关节与碰撞属性的 URDF 资产，用于 SAPIEN 或 RoboTwin 操作仿真集成；实际部署前仍需人工抽检轴线精度。
+
+## 局限与风险：常见误区或局限
 
 - **误区：** 把 **PhysDB 规模**直接等同于 **任意类别上关节数值标注都已精确到可用真值**；论文明确大规模下 **精确 3D 轴** 标注困难，需 **PartNet-Mobility 等**补运动学监督。
 - **局限：** 管线依赖 **VLM 微调、多数据源与扩散训练栈**，复现与算力门槛高；与 **纯程序化资产生成**相比，**可解释编辑**（逐字段人工改蓝图）的工具体验需结合官方代码评估（以仓库为准）。

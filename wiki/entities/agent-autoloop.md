@@ -2,8 +2,9 @@
 type: entity
 project_id: agent-autoloop
 tags: [repo, llm-agents, agent-infrastructure, automation, orchestration, independent-maintainer]
-status: draft
-updated: 2026-11-04
+status: complete
+updated: 2026-12-10
+original: ../../sources/repos/agent-autoloop.md
 code: https://github.com/KKKKhazix/agent-autoloop
 related:
   - ./langgraph.md
@@ -31,7 +32,11 @@ summary: "Agent Autoloop：以事件、规则和回执调度命令行 Agent，�
 
 项目由 GitHub 用户 [KKKKhazix](https://github.com/KKKKhazix) 的个人账号发布；机构归属未注明。
 
-## 核心机制
+## 为什么重要
+
+在多步骤 CLI Agent 工作流中，长等待与人工审批会持续占用终端与 Token；Agent Autoloop 通过纯 HTTP + JSON 协议解耦来源、中台与执行进程，在提问或定时复查期间释放进程与上下文开销，并通过本地规则硬约束工作目录、Skill 与高风险确认清单。
+
+## 核心原理：核心机制
 
 事件来自定时、Webhook 或其他来源，规则决定 Agent、工作目录和权限；同一事项的事件可以合并处理。Agent 每轮作为进程执行，最后一条消息可包含 `ask`、`notice`、`resolve`、`later` 和 `events` 回执。提问后本轮结束，回答作为新事件触发后续工作，会话接续失败时可启用新会话。
 
@@ -76,12 +81,17 @@ sequenceDiagram
 
 源码路径基于 `cecec75` 的 `host/up.ts`、`worker/worker.ts` 和 `worker/contract.ts`；图展示有任务时的主路径，不表示每次轮询都返回任务。
 
-## 工程实践与局限
+## 工程实践
 
-- 官方要求 Node.js 24、Git、curl 和已配置的命令行 Agent；支持 macOS、Linux。源码 MIT 开放，模型使用与权限由用户环境决定。
+- 官方要求 Node.js 24、Git、curl 和已配置的命令行 Agent；支持 macOS、Linux（并附 Windows 测试与烟雾脚本）。源码 MIT 开放，运行时零外部依赖，模型使用与权限由用户环境决定。
 - 官方称 Claude Code、Codex、ACP 的多轮会话与飞书通道经过实测；其他 Webhook 模板只在本地模拟服务验证，通用 Agent 命令未逐个实测。
+- 生产接入高频自动化时建议配合 API Key（避免个人订阅配额冲突），并通过 `agent-autoloop check` 与 `emit --dry-run` 先验证规则再上线。
+
+## 局限与风险
+
 - 这是任务编排工具，不是机器人实时控制器。规则授权、消息通道及副作用幂等应由部署者验证。
-- 协议全文尚未逐节复核，未实机运行；性能数字和全部故障恢复路径尚未独立验证，本页保留草稿。
+- 跳数熔断按 TTL 累加上限（8 层）阻断无限循环；外部事件中的不可信字段（如 `cwd`、`agent`、`access`）会被协议拒绝并仅将文本写入上下文资料文件，但仍无法消除全部提示注入风险。
+- 本库按上游 `@ 80d54e4` 协议、README 与 `cli/` / `host/` / `worker/` 入口代码完成整理；Benchmark 数值（如 Apple M5 Pro 上冷启动 88.78 ms、2394 条/秒持久化写入）源自官方声明，未在本机复现全量压测。
 
 ## 关联页面
 

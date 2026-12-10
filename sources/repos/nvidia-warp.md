@@ -11,6 +11,8 @@
 - **PyPI：** `warp-lang`
 - **Stars：** ~7.1k（2026-09-05）
 - **入库日期：** 2026-09-05
+- **通读：** 已完成
+- **核查说明：** 已核查 `NVIDIA/warp @ adcbec7` README、Apache-2.0 许可边界与 PyPI `warp-lang` 架构说明。
 - **许可证：** Apache-2.0（代码）；源码构建会再拉 libmathdx（NVIDIA SLA，不随本仓条款覆盖）
 - **一句话说明：** 把普通 Python 函数 JIT 成 CPU/GPU kernel 的可微计算框架，面向仿真、机器人与机器学习；Newton / MuJoCo Warp 的计算底座。
 - **沉淀到 wiki：** 是 → [`wiki/entities/nvidia-warp.md`](../../wiki/entities/nvidia-warp.md)

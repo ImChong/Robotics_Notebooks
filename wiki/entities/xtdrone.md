@@ -11,12 +11,17 @@ related:
   - ./ego-planner-swarm.md
 sources:
   - ../../sources/repos/xtdrone.md
+original: ../../sources/repos/xtdrone.md
 summary: "XTDrone 是基于 PX4 + ROS + Gazebo 的无人机仿真教学平台，提供多机型、视觉 SLAM/检测与编队实验教程，适合中文社区从仿真到真机的全链路入门。"
 ---
 
 # XTDrone
 
 **XTDrone**（[robin-shaun/XTDrone](https://github.com/robin-shaun/XTDrone)）把 **[PX4](./px4-autopilot.md) SITL**、**ROS** 与 **Gazebo** 组织成可复现的 **教学与实验平台**，覆盖视觉、控制与多机场景。
+
+## 一句话定义
+
+基于 PX4 SITL、ROS 与 Gazebo 的开源无人机综合仿真教学与实验平台，内置通信节点、键盘/机载控制与视觉集群示例。
 
 ## 英文缩写速查
 
@@ -31,14 +36,19 @@ summary: "XTDrone 是基于 PX4 + ROS + Gazebo 的无人机仿真教学平台，
 - **与工业栈一致**：飞控仍是 PX4，而非「玩具仿真器」；算法可向真机延续。
 - 与 [AirSim](./airsim.md) 对比：XTDrone 走 **Gazebo 生态**，画质一般但 ROS 集成直接。
 
-## 核心结构/机制
+## 核心原理与结构/机制
 
 - **仿真**：Gazebo 世界 + iris/typhoon 等机型模型  
 - **飞控**：PX4 SITL，MAVROS 通信  
 - **实验模块**：目标跟踪、降落、多机编队、强化学习示例等（以仓库当前教程为准）  
 - **定位**：常配合 SLAM / 视觉估计包完成自主任务  
 
-## 常见误区或局限
+## 工程实践
+
+- **通信与控制启动：** 按仓库结构，通常在启动 PX4 SITL 与 Gazebo 后，运行 `communication/multirotor_communication.py <机型> <编号>` 并配合 `control/` 下的控制脚本发送目标运动指令。
+- **环境版本锁定：** 部署前须按文档严格匹配 Ubuntu、ROS（Melodic/Noetic）与 PX4 Firmware 版本，再运行集群或视觉 SLAM 包。
+
+## 局限与风险：常见误区或局限
 
 - **误区：XTDrone 是独立飞控** — 飞控核心仍是 PX4；XTDrone 是集成与教程层。
 - **局限：Gazebo 版本与 ROS 发行版** — 需按文档锁定 Melodic/Noetic 等组合。

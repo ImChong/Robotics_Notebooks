@@ -12,7 +12,8 @@ tags:
   - agent-infrastructure
   - productivity
 status: complete
-updated: 2026-09-21
+updated: 2026-12-10
+original: ../../sources/repos/next-ai-draw-io.md
 related:
   - ./drawio-scientific-illustrator.md
   - ./archify.md

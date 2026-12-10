@@ -15,12 +15,15 @@ related:
 sources:
   - ../../sources/repos/pageindex.md
   - ../../sources/sites/pageindex-ai.md
+original: ../../sources/repos/pageindex.md
 summary: "PageIndex 是 VectifyAI 开源的无向量、基于推理的 RAG 引擎：为文档生成分层树索引，再由 LLM agent 在树上搜索并返回可追溯到原文的答案。"
 ---
 
 # PageIndex（VectifyAI）
 
-**PageIndex** 是 VectifyAI 开源的无向量 RAG 引擎。它把长文档组织成分层树索引，再让 LLM 基于问题在树上推理检索，返回可追溯到原文位置的答案。官方 Python SDK 支持本地模型 API 调用，也可接入 PageIndex Cloud。
+## 一句话定义
+
+**PageIndex** 是 VectifyAI 开源的无向量 RAG 引擎：把长文档组织成分层树索引，再让 LLM 基于问题在树上推理检索，返回可追溯到原文位置的答案。官方 Python SDK 支持本地模型 API 调用，也可接入 PageIndex Cloud。
 
 ## 英文缩写速查
 
@@ -55,7 +58,9 @@ PageIndex 属于文档检索基础设施，可作为机器人研究者处理论�
 | 许可证 | MIT；官方 GitHub 仓库公开可用 |
 | 适用资料 | 长篇专业文档，尤其需要沿章节结构检索和核验出处的场景 |
 
-树上多步推理可能增加单次查询的模型调用与延迟；使用前宜用自身文档和问题集评估召回质量、引用准确性、成本和响应时间。无需向量库不等于无需 LLM API 或无需索引预处理。
+## 局限与风险
+
+树上多步推理可能增加单次查询的模型调用与延迟；使用前宜用自身文档和问题集评估召回质量、引用准确性、成本和响应时间。无需向量库不等于无需 LLM API 或无需索引预处理；此外本地模式当前仅接收 PDF 文本流，复杂排版表格与扫描件依赖前置解析质量。
 
 ## 与其他知识页的关系
 

@@ -108,6 +108,10 @@ RoboNet pools robot experience to make visual control transferable. Pretraining 
 
 - **跨平台预训练子集选择：** 论文实证表明盲目混入所有异构机械臂未必最优；在目标硬件上微调时，优先过滤与目标夹爪几何、相机视角相近的高相关性子集往往超过全量池混合效果。
 
+## 源码运行时序图
+
+不适用：本页为 RCL Awesome World-Action Models 清单数据集索引节点（RoboNet 多机数据集）；对应数据读取请参照原文 `arXiv:1910.11215` 与官方项目入口。
+
 ## 关联页面
 
 - 列表实体：[Awesome World-Action Models（RCL）](paper-rcl-wam-robot-learning-control-survey.md)

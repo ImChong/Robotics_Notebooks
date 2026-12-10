@@ -8,6 +8,8 @@
 - **编号：** 149/564
 - **入库日期：** 2026-09-25
 - **arXiv：** （无 / 非 arXiv）
+- **通读：** 已完成
+- **核查说明：** 已核对 RCL 清单条目及 NeurIPS 2022 官方论文摘要与 PDF 入口。
 - **出处：** NeurIPS 2022
 - **提交日：** —
 - **论文：** <https://proceedings.neurips.cc/paper_files/paper/2022/hash/e7663e974c4ee7a2b475a4775201ce1f-Abstract-Conference.html>

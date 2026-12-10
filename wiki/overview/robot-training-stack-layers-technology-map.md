@@ -2,7 +2,7 @@
 type: overview
 tags: [simulation, training-stack, isaac-lab, mujoco, mjlab, unilab, newton, genesis, reinforcement-learning, survey]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 related:
   - ../concepts/robot-simulation-three-layers.md
   - ../entities/isaac-lab.md
@@ -24,6 +24,9 @@ sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_robot_training_stack_layers_2026.md
   - ../../sources/blogs/wechat_realxiaoze_robot_simulation_stack_2026-09-20.md
   - ../../sources/papers/deepinsight_arxiv_2606_17574.md
+original:
+  - ../../sources/blogs/wechat_embodied_ai_lab_robot_training_stack_layers_2026.md
+  - ../../sources/papers/deepinsight_arxiv_2606_17574.md
 summary: "依据具身智能研究室 2026-06 长文，把 Isaac Lab、MuJoCo 生态、mjlab、UniLab、Newton、Genesis World 整理为六层训练–评估基础设施地图；主判断：框架未洗牌，但最贵成本正从峰值仿真速度转向整条闭环返工。"
 ---
 
@@ -31,9 +34,9 @@ summary: "依据具身智能研究室 2026-06 长文，把 Isaac Lab、MuJoCo �
 
 > **本页定位**：为微信公众号 [**具身智能研究室**](https://mp.weixin.qq.com/s/Z9pgVa48wQKLYVRD3psnhw) 2026-06 长文提供 **训练栈分层阅读坐标**；不复述各项目安装细节，只保留 **层级分工、成本重心转移、按目标选入口** 与和本库实体页的挂接。
 
-## 一句话观点
+## 一句话定义
 
-仿真框架**没有突然洗牌**，但机器人学习工具链正在**变厚**：竞争焦点从「谁每秒仿真步数更高」转向「整条训练–评估–真机闭环的返工成本谁更低」——大平台、物理验证、任务入口、异构运行时、底层连接器与闭环评估基础设施**分层共存**。若只需 **物理 / 平台 / 学习框架** 三层入门坐标，见 [机器人仿真三层分工](../concepts/robot-simulation-three-layers.md)。
+**机器人训练栈分层技术地图**按「大平台 / 物理与 sim2sim / 任务与训练入口 / 异构调度 / 底层连接器 / 闭环评估」六层划分主流仿真与 RL 基础设施，指明成本焦点正从单纯 FPS 转向整条训练–评估–真机闭环返工率。
 
 ## 英文缩写速查
 
@@ -45,6 +48,12 @@ summary: "依据具身智能研究室 2026-06 长文，把 Isaac Lab、MuJoCo �
 | GPU | Graphics Processing Unit | 并行仿真与策略学习算力 |
 | VLA | Vision-Language-Action | 多模态策略，依赖厚训练栈的传感与评估 |
 | USD | Universal Scene Description | OpenUSD 场景与资产表达（Isaac / Newton 线） |
+
+## 为什么重要
+
+在 Isaac Lab、MuJoCo 之外涌现 mjlab、UniLab、Newton 与 Genesis World 等工具时，按层级定位职责可避免将互补组件误判为替代关系，并以真实全栈返工成本作选型准绳。
+
+仿真框架**没有突然洗牌**，但机器人学习工具链正在**变厚**：竞争焦点从「谁每秒仿真步数更高」转向「整条训练–评估–真机闭环的返工成本谁更低」——大平台、物理验证、任务入口、异构运行时、底层连接器与闭环评估基础设施**分层共存**。若只需 **物理 / 平台 / 学习框架** 三层入门坐标，见 [机器人仿真三层分工](../concepts/robot-simulation-three-layers.md)。
 
 ## 流程总览：六层栈
 
@@ -95,7 +104,7 @@ flowchart TB
 |------|--------|------|
 | 具身智能研究室长文 | [wechat_embodied_ai_lab_robot_training_stack_layers_2026.md](../../sources/blogs/wechat_embodied_ai_lab_robot_training_stack_layers_2026.md) | `Z9pgVa48wQKLYVRD3psnhw` |
 
-## 按目标选入口
+## 工程实践（按目标选入口与研究判断）
 
 | 你的目标 | 从哪开始 |
 |----------|----------|
@@ -118,7 +127,7 @@ flowchart TB
 4. **评估层正在长高：** Genesis 线把仿真推向 **可信闭环评测**；与 [仿真评测基础设施](../concepts/simulation-evaluation-infrastructure.md) 概念对齐。在 [DeepInsight](../../sources/papers/deepinsight_arxiv_2606_17574.md) 全文复核（2026-11-18）中，System 0 聚合 SR 达 97.90% 时轨迹级诊断仍可能判 Fail，跨层 96 次评测通过率 60.4%（38 次失败主要落在 System 1 与跨层交接），提示聚合榜单不可替代轨迹与交接诊断；同时 DeepInsight 目前尚未见可确认的官方可运行源码或启动入口。
 5. **与人形/VLA 的关系：** 身体系统栈成熟后，VLA/世界模型才稳定调用底层能力——训练栈厚度决定「能否持续返工、验证、接近真实任务」。
 
-## 常见误区
+## 局限与常见误区
 
 1. **「新框架取代 Isaac / MuJoCo」** — 更准确是 **同一牌桌上的分层补厚**。
 2. **「Playground 与 Isaac Lab 二选一」** — 可先 Playground 原型，再迁移重平台；亦常并存（sim2sim 用 MuJoCo）。

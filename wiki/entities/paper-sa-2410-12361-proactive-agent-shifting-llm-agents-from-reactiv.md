@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/sun_awesome_ego_2410_12361_proactive-agent-shifting-llm-agents-from.md
   - ../../sources/papers/sun_awesome_ego_catalog.md
   - ../../sources/repos/awesome-egocentric-vision.md
+original: ../../sources/papers/sun_awesome_ego_2410_12361_proactive-agent-shifting-llm-agents-from.md
 ---
 
 # Proactive Agent
@@ -101,7 +102,15 @@ Paradigm shifting LLM agents from reactive response to proactive procedural assi
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **主动触发精度与打扰率权衡**：依据 `arXiv:2410.12361`，Proactive Agent 在连续事件流（ProactiveBench 6,790 事件）中预测何时介入辅助；落地时须结合人类拒绝对话奖励微调触发阈值，防止高频误触发引起体验下降（清单条目未绑定公开源码）。
+
+## 源码运行时序图
+
+> 不适用：本条目为基于 `arXiv:2410.12361` 的论文实体节点，清单元数据未绑定可运行官方源码仓库，无源码入口可供绘制运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

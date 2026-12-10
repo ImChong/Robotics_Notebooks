@@ -10,6 +10,8 @@
 - **文档：** <https://docs.pageindex.ai/>
 - **Python 包：** `pageindex`（`pip install -U pageindex`）
 - **许可：** MIT（以仓库 LICENSE 为准）
+- **通读：** 已完成
+- **核查说明：** 已核对 `VectifyAI/PageIndex @ cab68f6` `README.md` 及 `pageindex/` 客户端实现。
 - **复核日期：** 2026-10-25（GitHub 显示约 39.6k stars）
 - **一句话说明：** 以分层文档树和 LLM 推理检索替代向量相似度检索，面向长篇专业文档提供带原文引用的答案；SDK 支持本地 API 调用与 PageIndex Cloud。
 

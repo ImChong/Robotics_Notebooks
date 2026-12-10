@@ -14,9 +14,12 @@ related:
   - ../concepts/motion-data-quality.md
 sources:
   - ../../sources/repos/jeremyipark-vision-demos.md
+original: ../../sources/repos/jeremyipark-vision-demos.md
 ---
 
 # vision-demos（视频运动分析示例）
+
+## 一句话定义
 
 **vision-demos** 是 Jeremy Park 的开源计算机视觉示例集，从运动视频提取姿态或物体分割结果，再计算健身、跑步、舞蹈和攀岩指标。
 

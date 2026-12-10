@@ -14,6 +14,7 @@ sources:
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/repos/pai_awesome_resource_102_tensorrt-llm-for-edge.md
 ---
 
 # TensorRT-LLM for Edge
@@ -60,10 +61,13 @@ NVIDIA's edge inference optimization.
 | 字段 | 内容 |
 |------|------|
 | 官方入口 | <https://developer.nvidia.com/blog/accelerating-llm-and-vlm-inference-for-automotive-and-robotics-with-nvidia-tensorrt-edge-llm> |
-| 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
+| 开源核查 | 归档源自策展清单 `aichr/awesome-physical-ai @ 7dc6a69`；博客技术发布条目 |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
+
+## 源码运行时序图
+
+不适用：本页为 `awesome-physical-ai` 清单中指向 NVIDIA 官方技术博文的条目索引，未在本条目绑定可运行的独立源代码仓库。
 
 ## 机制与架构图
 

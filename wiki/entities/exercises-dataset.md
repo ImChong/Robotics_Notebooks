@@ -13,11 +13,16 @@ related:
   - ../concepts/motion-data-quality.md
 sources:
   - ../../sources/repos/exercises-dataset.md
+original: ../../sources/repos/exercises-dataset.md
 ---
 
 # Exercises Dataset（健身动作目录）
 
 **Exercises Dataset**（[hasaneyldrm/exercises-dataset](https://github.com/hasaneyldrm/exercises-dataset)）是面向健身应用的 **结构化动作目录**：1,324 条记录提供部位、器械、目标肌群、10 语说明与逐步步骤，并附带 180×180 缩略图与动画 GIF；它是 [LogPress](https://github.com/hasaneyldrm/logpress-public) 的 exercise data layer，**不是** SMPL/BVH 动捕或机器人关节参考库。
+
+## 一句话定义
+
+1,324 条健身动作的结构化 JSON 目录（含 10 语说明与 180×180 演示媒体），面向健身应用/分类原型，不含动捕骨架或机器人关节轨迹。
 
 ## 英文缩写速查
 
@@ -86,7 +91,10 @@ flowchart LR
 | 接入后端 | `setup.html` 生成多库 SQL INSERT，并带 JS/Python/C#/Java/PHP/Go/cURL 示例 |
 | 校验 | 用任意 JSON Schema 2020-12 校验器对照 `exercises.schema.json` |
 | 机器人侧可用边界 | 仅作 **动作名/肌群/器械 taxonomy** 或演示 UI；若要从 GIF 估姿态，需另接 HMR（如 GVHMR）且质量远逊于光学 MoCap |
-| 源码运行时序图 | **不适用** — 本仓是数据 + 静态 HTML 工具，无可训练策略 / 仿真部署入口 |
+
+## 源码运行时序图
+
+不适用：已核查 `hasaneyldrm/exercises-dataset @ 7455efa`（含 `data/`、`images/`、`videos/`、`index.html`、`setup.html`），仓库为静态 JSON 动作目录与纯客户端浏览/SQL 导出页，无模型训练、策略推理或仿真运行入口。
 
 **Python 加载（README 摘录要点）：**
 

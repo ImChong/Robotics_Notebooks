@@ -9,6 +9,8 @@
 - **发表日期：** 2026-06-01
 - **入库日期：** 2026-06-01
 - **抓取方式：** [Agent Reach](https://github.com/Panniantong/Agent-Reach) v1.4.0 + `wechat-article-for-ai`（Camoufox）；正文约 0.94 万字 / 10 图；Jina Reader 对 `mp.weixin.qq.com` 返回 CAPTCHA，未采用
+- **核对范围：** Camoufox 抓取全文（约 0.94 万字）及 9 篇分篇索引（涵盖 EgoExoMem 与 E³C）。
+- **通读：** 已完成
 - **关联姊妹篇：** [42 篇 humanoid RL 身体系统栈](wechat_embodied_ai_lab_humanoid_rl_motion_survey.md)、[机器人世界模型训练闭环](wechat_embodied_ai_lab_robot_world_model_training_loop.md)、[BFM 41 篇专题](wechat_embodied_ai_lab_bfm_41_papers_survey.md)
 - **一句话说明：** 按 **四个问题**（Ego 数据怎么采、人→机策略数据、世界模型里 world/ego 分工、Ego 是否足够）串读 9 篇论文；核心判断：**Ego 是具身智能规模化数据入口，但不会自动变成机器人数据**——中间需手部追踪、重定向、物理过滤与世界模型推演。
 

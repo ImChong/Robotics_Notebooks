@@ -14,6 +14,7 @@ sources:
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/repos/pai_awesome_hardware_294_amazon-robotics.md
 ---
 
 # Amazon Robotics
@@ -60,10 +61,13 @@ sources:
 | 字段 | 内容 |
 |------|------|
 | 官方入口 | <https://www.aboutamazon.com/news/operations/amazon-million-robots-ai-foundation-model> |
-| 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
+| 开源核查 | 归档源自策展清单 `aichr/awesome-physical-ai @ 7dc6a69`；工业商业仓储系统与闭源基础模型报道 |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
+
+## 源码运行时序图
+
+不适用：Amazon Robotics 百万台仓储机器人车队与工业基础模型为商业闭源部署系统，无公开源代码仓库。
 
 ## 局限与风险
 

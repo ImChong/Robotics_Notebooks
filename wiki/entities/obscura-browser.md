@@ -64,7 +64,11 @@ flowchart LR
 
 ## 工程实践
 
-核对 `obscura-cdp` 的 `server.rs`、`dispatch.rs`、`domains/page.rs` 与 `obscura-browser/src/page.rs`。下图是公开源码中的正常导航链路，不代表编译运行结果。用于自有或获准网页时，先用小样本夹具比较标题、文本、关键 DOM、截图和错误路径；涉及三维模型的任务另测 Web API 和渲染，不把浏览器协议握手视为全功能通过。
+核对 `obscura-cdp` 的 `server.rs`、`dispatch.rs`、`domains/page.rs` 与 `obscura-browser/src/page.rs`。用于自有或获准网页时，先用小样本夹具比较标题、文本、关键 DOM、截图和错误路径；涉及三维模型的任务另测 Web API 和渲染，不把浏览器协议握手视为全功能通过。
+
+## 源码运行时序图
+
+下图是公开源码中的正常导航链路，不代表编译运行结果：
 
 ```mermaid
 sequenceDiagram

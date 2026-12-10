@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/sun_awesome_touch_2506_15953_vitacformer-learning-cross-modal-represe.md
   - ../../sources/papers/sun_awesome_touch_catalog.md
   - ../../sources/repos/awesome-touch.md
+original: ../../sources/papers/sun_awesome_touch_2506_15953_vitacformer-learning-cross-modal-represe.md
 ---
 
 # ViTacFormer
@@ -106,7 +107,15 @@ Cross-modal representation learning for visuo-tactile dexterous manipulation.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **细粒度视触表征与泛化控制对齐**：依据 `arXiv:2506.15953`，ViTacFormer 通过跨模态 Transformer 与掩码重构对齐多路腕部视觉和触觉阵列表征，部署前须校准双指触觉图像坐标映射（清单未绑定源码仓）。
+
+## 源码运行时序图
+
+> 不适用：本条目为基于 `arXiv:2506.15953` 的论文实体节点，清单元数据未绑定可运行官方源码仓库，无源码入口可供绘制运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

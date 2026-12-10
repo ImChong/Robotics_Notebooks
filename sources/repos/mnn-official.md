@@ -10,6 +10,8 @@
 - **PyPI：** https://pypi.org/project/mnn/（`pip install MNN`）
 - **维护方：** 阿里巴巴 MNN Team
 - **入库日期：** 2026-06-25
+- **通读：** 已完成
+- **核查说明：** 已核查 `alibaba/MNN @ 20ff07b` README、Express `Module` 推理源码与 `mnnconvert` 工具链。
 - **一句话说明：** 阿里开源的 **高效轻量深度学习推理引擎**，在移动端与嵌入式场景经大规模生产验证（淘宝、天猫、优酷等 30+ App）；支持 **CNN / Transformer / LLM / Diffusion**；提供 **`mnnconvert`** 从 **ONNX / TensorFlow / PyTorch / Caffe** 等转入 **`.mnn`**，并配套 **权重量化、离线量化、NPU 后端** 与 **MNN-LLM** 本地大模型运行时。
 - **沉淀到 wiki：** [MNN](../../wiki/entities/mnn.md)
 

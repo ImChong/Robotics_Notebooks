@@ -10,7 +10,8 @@ tags:
   - html
   - visual-explanation
 status: complete
-updated: 2026-10-17
+updated: 2026-12-10
+original: ../../sources/repos/qingyuna-answer-me-with-html.md
 related:
   - ./agent-skills-addyosmani.md
   - ./vercel-agent-browser-skill.md

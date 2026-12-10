@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, computer-vision, object-detection, real-time, perception, robotics, ultralytics]
 status: complete
-updated: 2026-11-05
+updated: 2026-12-10
 project_id: yolo27
 project: https://docs.ultralytics.com/models/yolo27/
 venue: "Figshare preprint 2026 (alphaXiv overview, DOI 10.6084/m9.figshare.33916828)"
@@ -36,6 +36,11 @@ YOLO27 是 Ultralytics 预告的实时视觉模型族；Ranjan Sapkota 的综述
 | DETR | DEtection TRansformer | 基于集合预测与对象查询的 Transformer 检测器 |
 | FLOPs | Floating-Point Operations | 浮点运算量，衡量计算复杂度 |
 
+## 为什么重要
+
+- **揭示大小模型路线分叉：** 同家族内小模型（n/s）走双尺度 CNN 与一对多/可选一对一检测头，中大模型（m/l）切入多尺度特征融合 + 查询解码器，可对照单一缩放的 [YOLO26](./paper-yolo26-unified-realtime-e2e-vision.md)。
+- **工程预期校准：** 综述同时对齐并记录论文预览数据与 Ultralytics 官方文档预览数值差异，防止在模型和权重尚未发布前误把预览指标当可复现基线。
+
 ## 流程总览
 
 按论文检测架构绘制，模型具体实现尚未公开。
@@ -60,6 +65,11 @@ flowchart TB
 - **双尺度：** n/s 保留细尺度与粗尺度，移除中间预测层；前期高分辨率阶段增宽。论文给出的特征缩放与前景损失公式是概念性描述，并非公开实现的精确规格。
 - **训练与推理：** 前景对齐只用于训练；n/s 默认一对多加 NMS，可选一对一无 NMS。m/l 通过查询解码直接预测类别和框。
 - **架构版本差异：** 论文称 m 为 CNN 骨干、l 为 UltraViT；官方预览描述 m/l 均采用 UltraViT。论文将双架构限定在检测，官方预览还将实例分割和姿态列入；以各自版本为准，发布后需复核。
+
+## 工程实践
+
+- **落地核对：** 截至核对日（2026-11-05）模型配置与权重均未公开发布；选型前先对照 [Ultralytics](./ultralytics.md) 官方发布页确认实际可用版本，勿直接复用未发布的配置键或推理时延标称值。
+- **对比基准对齐：** 若对比 n/s（默认 NMS vs 可选 `nms=False`）与 m/l（查询解码），需锁定输入分辨率（640 vs 800）、TensorRT FP16 条件及端到端感知时延，并参考 [视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md)。
 
 ## 源码运行时序图
 

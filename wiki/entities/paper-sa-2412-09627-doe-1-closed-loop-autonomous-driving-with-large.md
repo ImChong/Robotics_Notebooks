@@ -18,6 +18,7 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2412_09627_doe-1-closed-loop-autonomous-driving-wit.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original: ../../sources/papers/sun_awesome_wm_2412_09627_doe-1-closed-loop-autonomous-driving-wit.md
 ---
 
 # Doe-1
@@ -102,7 +103,29 @@ Closed-loop autonomous driving with large world models.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **多模态 Token 微调与闭环自回归评测**：官方仓（`wzzheng/Doe @ 11ea5d9`）基于 Chameleon / Lumina-mGPT 统一离散架构，通过 `dataset/gen_data.py` 生成包含感知、预测与规划任务的 QA 数据，经 `model/xllmx/solvers/finetune/finetune.py` FSDP 微调后，由 `inference/eval.py` 调用 `FlexARInferenceSolver` 与 `PlanningMetric` 评测多任务规划与 L2 指标。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    participant Prep as dataset/gen_data.py
+    participant Train as model/xllmx/solvers/finetune/finetune.py
+    participant Eval as inference/eval.py
+    participant Model as FlexARInferenceSolver (Lumina-mGPT/Chameleon)
+    participant Metric as planning_utils.PlanningMetric & metrics
+
+    Note over Prep,Metric: 依据 wzzheng/Doe @ 11ea5d9
+    Prep->>Train: 生成感知/未来预测/规划多模态 token 样本
+    Train->>Model: 以 FSDP + FlexARItemProcessor 微调统一自回归 Transformer
+    Eval->>Model: 按 configs/nusc.py 任务提示编码多视角前视帧并自回归采样输出
+    Model-->>Eval: 解码边界框/文本描述/自车规划路径
+    Eval->>Metric: eval_qa & calc_l2 计算 QA 指标与开环规划 L2/碰撞率
+```
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

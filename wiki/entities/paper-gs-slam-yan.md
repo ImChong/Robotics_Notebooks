@@ -68,7 +68,9 @@ flowchart TD
  BA --> G
 ```
 
-## 公开源码运行时序图（*仅 rasterizer 内核*）
+## 源码运行时序图
+
+说明：以下仅覆盖已公开的 *rasterizer 内核*（`yanchi-3dv/diff-gaussian-rasterization-for-gsslam @ 164d243`）。
 
 **发布范围限定**：`https://github.com/yanchi-3dv/diff-gaussian-rasterization-for-gsslam` 不包含整套 SLAM 前后端，不能声称下面是论文完整 Tracking/Mapping 的真实源码序列。核对 `diff_gaussian_rasterization/__init__.py`、`ext.cpp`、`rasterize_points.cu` 和 CUDA rasterizer 核心接口。
 

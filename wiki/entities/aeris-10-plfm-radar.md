@@ -2,7 +2,8 @@
 type: entity
 tags: [repo, radar, open-hardware, perception, uav, sdr, phased-array, abac-industry]
 status: complete
-updated: 2026-09-05
+updated: 2026-12-10
+original: ../../sources/repos/plfm_radar.md
 related:
   - ../queries/robot-perception-stack-selection-loop.md
   - ../overview/navigation-slam-autonomy-stack.md
@@ -19,7 +20,9 @@ summary: "AERIS-10（PLFM_RADAR）是开源 10.5 GHz 脉冲 LFM 相控阵雷达�
 
 # AERIS-10（PLFM_RADAR）
 
-**AERIS-10** 是 GitHub 上高关注度的 **开源脉冲线性调频（PLFM）相控阵雷达** 全栈：从原理图、PCB、FPGA 固件到 Python 可视化一应俱全，适合研究 **波束赋形、脉冲压缩、多普勒检测** 或评估 **主动雷达 vs LiDAR** 在野外机器人/无人机上的感知取舍。
+## 一句话定义
+
+**AERIS-10**（[NawfalMotii79/PLFM_RADAR](https://github.com/NawfalMotii79/PLFM_RADAR)）是一套开源 **10.5 GHz 脉冲线性调频（PLFM）相控阵雷达**全栈硬件与固件系统，包含 Nexus（3 km）与 Extended（20 km）双版本、FPGA 片上信号处理及 Python 地图可视化 GUI。
 
 | 字段 | 内容 |
 |------|------|
@@ -45,7 +48,7 @@ summary: "AERIS-10（PLFM_RADAR）是开源 10.5 GHz 脉冲 LFM 相控阵雷达�
 - **机器人相关场景**：README 明确面向 **大学研究者、无人机创业团队、高级 maker**；可与 [PX4](../entities/px4-autopilot.md) 伴机或地面机器人导航实验组合，但 **不替代** [FAST-LIO](../entities/fast-lio.md) 等 LiDAR SLAM 栈——二者测距原理、角分辨率与 ROS 生态成熟度不同。
 - **片上信号处理示范**：FPGA 完成 chirp 生成、脉冲压缩、多普勒 FFT、MTI、CFAR，是理解 **感知前端算力边界** 的硬件案例（对比纯 CPU/GPU 点云管线）。
 
-## 核心结构/机制
+## 核心原理：硬件结构与信号处理机制
 
 | 子系统 | 关键器件 / 职责 |
 |--------|------------------|
@@ -88,7 +91,12 @@ flowchart LR
   end
 ```
 
-## 常见误区或局限
+## 工程实践
+
+- **硬件与开发栈**：主控为 XC7A50T FPGA + STM32F746 MCU，通过 FT2232H USB FIFO 与上位机 Python 3.8+ PyQt GUI（`9_Firmware/9_3_GUI/GUI_V7_PyQt.py`）通信。
+- **户外定位集成**：支持 UM982 GPS + GY-85 IMU + BMP180 姿态与高度补偿，可在实测中把动目标点迹叠加到地理地图上。
+
+## 局限与风险
 
 - **不是即插即用 ROS 2 传感器**：无官方 `sensor_msgs`/`nav2` 桥接；接入 [导航栈总览](../overview/navigation-slam-autonomy-stack.md) 需自建驱动、时间同步与 `tf`。
 - **Alpha 状态**：功能与文档仍在迭代；硬件组装需 RF/PCB 经验，Extended 版涉及 **高功率 RF** 安全与法规（频段、辐射合规需自行确认）。

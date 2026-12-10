@@ -9,6 +9,8 @@
   - <https://architectlabs.com/blog/redwood>
 - **机构：** Architect Labs
 - **入库日期：** 2026-09-07
+- **通读：** 已完成
+- **核查说明：** 已核对 `arXiv:2608.26418` PDF 全文 ALP 自主生成流程、Redwood Nano FPGA 实测与对比边界。
 - **一句话说明：** Architect Labs 用端到端 AI 芯片设计系统（ALP）在两周内从高层规格自主生成性能模型、RTL、UVM、形式验证、固件与内核；首颗成果 Redwood 面向 physical AI 单 batch 超低延迟推理，Redwood Nano 已在 FPGA 跑 Qwen3/Llama，投影 Samsung 8 nm 相对 Jetson Orin Nano 达 3.4× 能效。
 
 ## 核心摘录（MVP）

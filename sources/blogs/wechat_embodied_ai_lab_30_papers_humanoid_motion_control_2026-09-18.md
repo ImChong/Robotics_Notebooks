@@ -9,6 +9,8 @@
 - **发表日期：** 2026-09-18（入库日推断）
 - **入库日期：** 2026-09-18
 - **抓取方式：** WebFetch
+- **核对范围：** 核对原始抓取全文本（`sources/raw/wechat_embodied_ai_lab_30_papers_humanoid_motion_control_2026-09-18.md`）与 `RealXiaoze/humanoid-motion-intelligence` 30 篇目录索引。
+- **通读：** 已完成
 - **原始抓取落盘：** [`sources/raw/wechat_embodied_ai_lab_30_papers_humanoid_motion_control_2026-09-18.md`](../raw/wechat_embodied_ai_lab_30_papers_humanoid_motion_control_2026-09-18.md)
 - **关联 GitHub 知识库：** <https://github.com/RealXiaoze/humanoid-motion-intelligence/tree/main>
 - **一句话说明：** 30 篇论文按六条问题线（数据可用 → 动作后果 → 感知接入控制 → 身体接触环境 → 调动整个身体 → 连续任务）策展；**30/30 独立 canonical 详情节点均已在本库**（本 ingest **0 新建实体**、**30 复用**）。

@@ -28,6 +28,7 @@ related:
 sources:
   - ../../sources/papers/a3_vla_attention_alignment_arxiv_2611_06447.md
   - ../../sources/sites/a3-vla-attention-alignment.md
+original: ../../sources/papers/a3_vla_attention_alignment_arxiv_2611_06447.md
 summary: "A³-VLA（arXiv:2611.06447 v1）：用交互前后的逐 patch 帧间差生成目标/机器人候选区域，经 SAM2 离线传播为伪掩码，再以注意力下界损失和语言-区域对比损失微调 π0、OpenVLA-OFT、π0.5；推理无额外开销。"
 ---
 
@@ -171,6 +172,10 @@ flowchart TD
 - 论文正文称 VLABench 相对三个骨干平均提升 16.4%、24.0%、25.2%，RoboTwin 为 9.8、7.0、6.5 个百分点；用表内两位小数相减得 17 / 24 / 26 与 10 / 7 / 7 个百分点，论文数字应来自未四舍五入的原始值，**表内数字相减与正文有 ±1 点出入**。摘要「6.5%–25.2%」即这六个数的最小与最大。
 - 表 3 之外所有数字没有误差条；Checklist 第 7 条明确答「No」（作者理由：每任务评测数十次取平均）。VLABench 仅 50 episode / 任务套件，真机仅 20 次 / 任务，小数差异（如 0.02–0.06）不宜过度解读（我的判断）。
 - 论文在 Table 1 中给出的基线（Octo、OpenVLA、RDT、π0-FAST）数字是各方法在该基准上的微调结果，未列训练细节（附录 A.5 仅称「所有基线均用基准数据微调」）。
+
+## 工程实践
+
+- **交互帧检测与 SAM2 离线伪掩码缓存**：复现 `arXiv:2611.06447` 时，需先依据夹爪开合或接触状态定位交互时刻 $t_k$，在静止背景与固定机位前提下计算交互前后 patch 帧差阈值（$\tau=10$），再用 SAM2 传播并预先缓存二值掩码网格（$\rho=0.25$）；训练微调需开启 VLM 最后一层注意力输出并权衡 $\mathcal{L}_{l2i}/\mathcal{L}_{s2i}/\mathcal{L}_{cl}$ 损失权重，推理阶段无需额外模块。
 
 ## 局限
 

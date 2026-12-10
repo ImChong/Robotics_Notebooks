@@ -11,7 +11,8 @@ tags:
   - mixture-of-transformers
   - dino
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
+original: ../../sources/papers/ld4wam_arxiv_2608_22403.md
 arxiv: "2608.22403"
 related:
   - ../concepts/world-action-models.md

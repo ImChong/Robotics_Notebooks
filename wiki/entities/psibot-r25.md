@@ -2,7 +2,7 @@
 type: entity
 tags: [psibot, vla, world-action-models, human-robot-transfer, dexterous-manipulation, pair-data, closed-source, qwen, wan]
 status: complete
-updated: 2026-09-23
+updated: 2026-12-10
 related:
   - ../concepts/strong-pair-data.md
   - ../methods/egoscale.md
@@ -15,6 +15,8 @@ related:
 sources:
   - ../../sources/blogs/psibot_scaling_pair_data_embodied_intelligence_zh.md
   - ../../sources/sites/psibot-scaling-pair-data-zh.md
+original:
+  - ../../sources/blogs/psibot_scaling_pair_data_embodied_intelligence_zh.md
 summary: "Psi-R2.5（PsiBot, 2026-09）：QwenVL3.5-4B 规划层 + Wan2.2-IT2V-5B 轨迹层；10 万小时质量复盘 + 强 pair 人–机对齐；Psi-W0 蒸馏转换器与 ICL；商业闭源。"
 ---
 

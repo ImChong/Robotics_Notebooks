@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2501_06605_robohorizon-an-llm-assisted-multi-view-w.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original: ../../sources/papers/sun_awesome_wm_2501_06605_robohorizon-an-llm-assisted-multi-view-w.md
 ---
 
 # RoboHorizon
@@ -96,7 +97,15 @@ LLM-assisted multi-view world model for long-horizon robotic manipulation.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **多视角 RSPA 阶段协同**：依据 `arXiv:2501.06605`，RoboHorizon 以 Recognize-Sense-Plan-Act 管线融合 LLM 子目标分解与多视角世界模型（稀疏奖励与长程视觉特征建模），实作需重点平衡多视角重建开销与控制闭环频率（清单未挂载官方源码）。
+
+## 源码运行时序图
+
+> 不适用：本条目为基于 `arXiv:2501.06605` 的论文实体节点，清单元数据未绑定可运行官方源码仓库，无源码入口可供绘制运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

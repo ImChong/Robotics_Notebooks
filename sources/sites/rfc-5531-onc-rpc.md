@@ -9,6 +9,8 @@
 - **HTML：** https://www.rfc-editor.org/rfc/rfc5531.html
 - **Info：** https://www.rfc-editor.org/info/rfc5531/
 - **入库日期：** 2026-07-28
+- **核对范围：** 核对 [RFC 5531](https://www.rfc-editor.org/rfc/rfc5531.txt) 原文（161,720 字：ONC RPC v2 报文头、XDR 编解码及程序号/版本号约定）。
+- **通读：** 已完成
 - **一句话说明：** **Open Network Computing (ONC) RPC v2** 线上消息协议的权威定义（用 XDR 描述）；区分「RPC 概念模型」与「可互操作的线格式」，并明确推荐 Birrell & Nelson 作为概念背景。
 - **沉淀到 wiki：** 是 → [`wiki/concepts/remote-procedure-call.md`](../../wiki/concepts/remote-procedure-call.md)
 

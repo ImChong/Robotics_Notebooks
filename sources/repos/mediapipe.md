@@ -9,6 +9,8 @@
 - **开发者文档：** <https://developers.google.com/mediapipe>
 - **许可证：** Apache License 2.0（见仓内 `LICENSE`）
 - **入库日期：** 2026-07-20
+- **通读：** 已完成
+- **核查说明：** 已核查 `google/mediapipe @ aaf5bf0` README、Tasks/Framework 层架构与手部检测相关论文/文档。
 - **一句话说明：** Google 开源的跨平台端侧 ML 框架与 **Solutions / Tasks** 套件：在移动、Web、桌面与边缘设备上提供可定制的视觉、文本与音频流水线；机器人栈中常用于 **手部 21 关键点、全身姿态、人脸** 等低成本感知输入。
 - **沉淀到 wiki：** [MediaPipe](../../wiki/entities/mediapipe.md)
 - **交叉归档：** [MediaPipe 开发者文档站](../sites/mediapipe-developers-google.md)

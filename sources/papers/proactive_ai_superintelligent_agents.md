@@ -11,6 +11,8 @@
 - **项目页：** <https://empathyang.github.io/Proactive-AI-for-Superintelligent-Agents/>
 - **官方仓库：** <https://github.com/EmpathYang/Proactive-AI-for-Superintelligent-Agents>
 - **入库日期：** 2026-11-05
+- **通读：** 已完成
+- **核查说明：** 已核对 203 页综述正文归档（含仓库内 `EmpathYang/Proactive-AI-for-Superintelligent-Agents @ 92b51a6` PDF 与页面目录）。
 
 ## 已核对内容
 

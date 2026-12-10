@@ -2,7 +2,7 @@
 type: overview
 tags: [robotis, humanoid, nvidia, isaac-lab, groot, cosmos, sim2real, whole-body, manipulation, human-five]
 status: complete
-updated: 2026-09-28
+updated: 2026-12-10
 related:
   - ../entities/robotis.md
   - ../entities/robotis-ai-sapiens.md
@@ -22,6 +22,8 @@ related:
 sources:
   - ../../sources/blogs/wechat_human_five_robotis_humanoid_skills_nvidia_stack_2026-09-28.md
   - ../../sources/raw/wechat_human_five_robotis_humanoid_skills_2026-09-28.md
+original:
+  - ../../sources/blogs/wechat_human_five_robotis_humanoid_skills_nvidia_stack_2026-09-28.md
 summary: "human five 编译 ROBOTIS 案例：AI Sapiens K1 走 Kimodo/GEM-X→SOMA→Isaac Lab BeyondMimic→Jetson+QDD 阻抗；AI Worker 走遥操作→Cosmos Transfer→GR00T 1.7；Sim2Real 需仿真保真（Newton）与可预测执行器（QDD）双向对齐。"
 ---
 
@@ -29,7 +31,7 @@ summary: "human five 编译 ROBOTIS 案例：AI Sapiens K1 走 Kimodo/GEM-X→SO
 
 > **本页定位**：为 [human five · Humanoid Skills](https://mp.weixin.qq.com/s/JcaBxH1xBmRdEFjesOTC7A) 提供 **按「全身 vs 操作」分叉组织的阅读坐标**；不复述全文图表，只保留 **瓶颈判断、关键数字、失效模式与 wiki 挂接**。硬件 BOM 见 [Hardware 101](./humanoid-hardware-101-technology-map.md)；NVIDIA 全栈索引见 [Physical AI 工具链地图](./nvidia-physical-ai-toolchain-technology-map.md)。
 
-## 一句话观点
+## 一句话定义
 
 人形要同时学会 **whole-body motion** 与 **manipulation**，但规模化路径不同：**全身技能靠 Isaac Lab 里成千上万随机化仿真试错**；**操作技能靠少量高保真遥操作 + GR00T 微调，并用 Cosmos Transfer 扩视觉分布而不重采轨迹**——高接触操作的下一条瓶颈是 **动作如何改变世界**（World-Action Models），而不只是换外观。
 
@@ -45,13 +47,15 @@ summary: "human five 编译 ROBOTIS 案例：AI Sapiens K1 走 Kimodo/GEM-X→SO
 | SOMA | （NVIDIA 人体运动统一表征） | 77 关节旋转 + 根轨迹，接 SOMA Retargeter |
 | IMU | Inertial Measurement Unit | K1 部署栈姿态估计（文内 8 Hz 更新） |
 
-## 为何单独做这张地图
+## 为什么重要（为何单独做这张地图）
 
 - 文章是 **ROBOTIS 在自家 K1 / AI Worker 上的 NVIDIA 组件选型复盘**，不是单篇论文 ingest。
 - 站内已有 [ROBOTIS hub](../entities/robotis.md)、[BeyondMimic](../methods/beyondmimic.md)、[Cosmos Transfer](../entities/cosmos-transfer.md)，缺 **「同一厂商两条产品线如何拼 NVIDIA 栈」** 的端到端坐标。
 - 与 [human five · Actuator 102](./humanoid-actuator-102-technology-map.md) 呼应：文内把 **QDD + 阻抗** 写成 Sim2Real 的硬件半解。
 
-## 流程总览：两条 pipeline
+## 核心原理：两条 pipeline
+
+### 流程总览：两条 pipeline
 
 ```mermaid
 flowchart TB
@@ -137,7 +141,9 @@ flowchart TB
 - **保留轨迹，改视觉**：同一动作在不同外观/光照下复用标签。
 - **观测改善（文内）**：更少追阴影；抓取失败后更常重新趋近物体（恢复行为为实证现象，非受控实验结论）。
 
-## 规模化判断与开放问题
+## 工程实践与局限
+
+### 规模化判断与开放问题
 
 | 技能类 | 规模化载体 | 下一瓶颈 |
 |--------|------------|----------|

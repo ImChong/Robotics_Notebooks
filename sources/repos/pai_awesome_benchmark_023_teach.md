@@ -6,6 +6,8 @@
 - **分组：** Benchmarks
 - **编号：** 023/384
 - **入库日期：** 2026-09-20
+- **通读：** 已完成
+- **核查说明：** 已检出 `natnew/awesome-physical-ai @ 57063b6` 核对 Benchmarks 分组 TEACh 条目正文；官方站点 SSL 握手未通。
 - **arXiv：** （无 / 非 arXiv）
 - **主链接：** <https://teach.cs.washington.edu/>
 - **代码：** 未在清单中标注

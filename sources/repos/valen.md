@@ -14,6 +14,8 @@
 - **设计参照:** [TypeSafe Jev / System One Models](https://typesafe.ai/blog/introducing-system-one-models-and-jev)
 - **最后核查:** 2026-09-26
 - **入库日期:** 2026-09-26
+- **通读：** 已完成
+- **核查说明:** 已检出 `Liuziyu77/Valen @ 2d7e296` 核对 `README.md` 与工程目录。
 
 ## 开源状态（步骤 2.5）
 

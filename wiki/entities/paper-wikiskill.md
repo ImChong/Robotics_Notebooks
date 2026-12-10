@@ -10,7 +10,8 @@ tags:
   - google
   - virginia-tech
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
+original: ../../sources/papers/wikiskill_arxiv_2608_27454.md
 arxiv: "2608.27454"
 related:
   - ../concepts/llm-wiki-karpathy.md

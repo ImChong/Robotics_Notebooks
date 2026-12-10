@@ -9,6 +9,8 @@
 - **发表日期：** 2026-06-08（frontmatter）
 - **入库日期：** 2026-06-08
 - **抓取方式：** [Agent Reach](https://github.com/Panniantong/Agent-Reach) v1.4.0（修复 hatchling `force-include` 重复后 `pip install -e` + `agent-reach install --channels=wechat`）；微信正文经 `~/.agent-reach/tools/wechat-article-for-ai`（Camoufox）；Jina Reader 对该链接触发微信 CAPTCHA，未采用
+- **核对范围：** Camoufox 全文抓取并提炼六层训练栈分工、核心判断与交叉映射，并与 DeepInsight 原论文全文核对（`arXiv:2606.17574v1`）联动。
+- **通读：** 已完成
 - **姊妹篇：** [42 篇 humanoid RL 身体系统栈](wechat_embodied_ai_lab_humanoid_rl_motion_survey.md)（`hz9JXtJeUPRfUGzfD-pZuA`）；[机器人世界模型训练闭环](wechat_embodied_ai_lab_robot_world_model_training_loop.md)（`0edW0GhwtyNc5nF6RDIfuw`）
 - **一句话说明：** 克制地重框「仿真框架变天」叙事：Isaac Lab / MuJoCo 仍是主流牌桌，mjlab、UniLab、Newton、Genesis World 等是在**不同层级**补厚训练–评估闭环；核心判断是机器人学习最贵之处正从**单次仿真速度**转向**整条闭环返工成本**，训练栈正从训练工具演变为覆盖物理、渲染、运行时、评估与真机闭环的基础设施。
 

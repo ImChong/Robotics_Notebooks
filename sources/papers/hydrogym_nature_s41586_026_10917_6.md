@@ -5,6 +5,8 @@
 - **标题：** The HydroGym reinforcement learning platform for fluid dynamics
 - **类型：** paper / reinforcement-learning / flow-control / cfd / benchmark-platform / sim2real-transfer
 - **期刊：** *Nature*（2026）
+- **通读：** 已完成
+- **核查说明：** 已核对 `arXiv:2512.17534v2` PDF 全文关键机制/零样本翼型结果与 `dynamicslab/hydrogym`。
 - **DOI：** <https://doi.org/10.1038/s41586-026-10917-6>
 - **Nature 页：** <https://www.nature.com/articles/s41586-026-10917-6>
 - **开放获取（核查结论）：**

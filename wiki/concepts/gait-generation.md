@@ -2,8 +2,12 @@
 type: concept
 tags: [locomotion, gait, CPG, rhythm, legged-robots, mpc]
 status: complete
-updated: 2026-12-08
+updated: 2026-12-10
 summary: "Gait Generation 研究步态时序和足端节律如何组织，是 locomotion 高层模式设计的重要模块。"
+sources:
+  - ../../sources/papers/mpc.md
+original:
+  - ../../sources/papers/mpc.md
 ---
 
 # Gait Generation（步态生成）
@@ -14,7 +18,24 @@ summary: "Gait Generation 研究步态时序和足端节律如何组织，是 lo
 
 > 步态生成决定的是"腿的节律"——哪条腿先动、动多久、多快——是比步位规划更高层的时序编排，也是机器人从慢走到疾跑的关键调节器。
 
+## 英文缩写速查
+
+| 缩写 | 英文全称 | 简要说明 |
+|------|----------|----------|
+| ANYmal | ANYbotics Quadruped | ANYbotics 的四足机器人研究平台 |
+| legged_gym | Legged Gym | 足式机器人 RL 训练的常用开源框架 |
+| RL | Reinforcement Learning | 通过与环境交互最大化长期回报来学习策略的范式 |
+| MPC | Model Predictive Control | 滚动时域内优化控制序列的预测控制 |
+| Locomotion | Robot Locomotion | 足式/人形等无轮移动能力的总称 |
+| DCM | Divergent Component of Motion | 质心发散分量，用于落脚点与平衡调节 |
+| MuJoCo | Multi-Joint dynamics with Contact | 接触丰富的刚体物理仿真引擎 |
+| Reward | Reward Function | 塑造强化学习策略行为的标量反馈 |
+
 ---
+
+## 为什么重要
+
+步态生成处于高层速度指令与底层落脚点/WBC 之间，决定机器人在静止、慢走与高速奔跑间的支撑相时序转换，直接约束稳定性、峰值功率与机械冲击。
 
 ## 常见步态类型
 
@@ -31,7 +52,7 @@ summary: "Gait Generation 研究步态时序和足端节律如何组织，是 lo
 
 ---
 
-## 主流方法
+## 核心原理与主流方法
 
 ### 1. 中枢模式生成器（CPG, Central Pattern Generator）
 
@@ -70,7 +91,7 @@ summary: "Gait Generation 研究步态时序和足端节律如何组织，是 lo
 
 ---
 
-## 步态生成在控制栈中的位置
+## 工程实践（控制栈定位与 RL 诱导）
 
 ```
 速度命令（高层导航）
@@ -101,18 +122,9 @@ RL 策略通常不显式区分步态生成和策略执行——步态由奖励�
 
 ---
 
-## 英文缩写速查
+## 局限与风险
 
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| ANYmal | ANYbotics Quadruped | ANYbotics 的四足机器人研究平台 |
-| legged_gym | Legged Gym | 足式机器人 RL 训练的常用开源框架 |
-| RL | Reinforcement Learning | 通过与环境交互最大化长期回报来学习策略的范式 |
-| MPC | Model Predictive Control | 滚动时域内优化控制序列的预测控制 |
-| Locomotion | Robot Locomotion | 足式/人形等无轮移动能力的总称 |
-| DCM | Divergent Component of Motion | 质心发散分量，用于落脚点与平衡调节 |
-| MuJoCo | Multi-Joint dynamics with Contact | 接触丰富的刚体物理仿真引擎 |
-| Reward | Reward Function | 塑造强化学习策略行为的标量反馈 |
+- 显式时钟调度的步态切换边界需手工标定，强扰动下可能与真实接触状态脱节；纯 RL 涌现步态则可能在未训练速度区间出现非对称或高频颤振。
 
 ## 机制与关系图
 

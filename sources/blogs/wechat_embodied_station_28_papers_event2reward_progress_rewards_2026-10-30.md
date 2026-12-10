@@ -9,6 +9,8 @@
 - **发表日期：** 2026-10-30
 - **入库日期：** 2026-10-30
 - **抓取方式：** `scripts/fetch_wechat_article.py`（Chromium + 微信 UA）
+- **核对范围：** 核对原始抓取全文本（`sources/raw/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md`）、28 篇 arXiv 索引及公开项目页/GitHub 开源核查结果。
+- **通读：** 已完成
 - **原始抓取落盘：** [`sources/raw/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md`](../raw/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md)
 - **一句话说明：** 奖励做错了还在涨，往往是把示范时间当成了进度：本期深读 Event2Reward 用停滞、倒退与恢复事件校正进度奖励；跟进 TACOS 的接触残差监督与 Kairos 的规划语义调度；其余篇幅覆盖 VLA 量化与推理设置、示范评测与采集、世界模型、人形与灵巧操作、建图与多机器人协作。 共 28 篇；**28/28 独立详情节点**（本 ingest **新建 28**、**复用 0**）。
 

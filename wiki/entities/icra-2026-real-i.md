@@ -11,7 +11,7 @@ tags:
   - icra
   - imitation-learning
 status: complete
-updated: 2026-08-17
+updated: 2026-12-10
 related:
   - ./openlet.md
   - ./leju-robotics.md
@@ -23,6 +23,9 @@ related:
   - ../concepts/sim2real.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
 sources:
+  - ../../sources/datasets/kuavo-data-challenge-icra.md
+  - ../../sources/sites/openlet-openatom.md
+original:
   - ../../sources/datasets/kuavo-data-challenge-icra.md
   - ../../sources/sites/openlet-openatom.md
 summary: "ICRA 2026 REAL-I 是乐聚主办的真机具身挑战：HF 包给出仿真三任务各 1000 条 rosbag（玩具分拣/称重/传送带），真机三任务目录尚未更新；另有未文档化的 vienna/ 附加包。"
@@ -51,7 +54,7 @@ summary: "ICRA 2026 REAL-I 是乐聚主办的真机具身挑战：HF 包给出�
 - **评测协议公开：** 仿真三任务均给出 100 分拆分（放置正确 vs 超时罚分），便于复现排行而不是只看宣传片。
 - **和 LET-Base 分工：** [LET-Base](./let-base-dataset.md) 是广覆盖小时库；本包是 **固定任务、固定 episode 配额** 的竞赛集。
 
-## 数据集速查
+## 核心原理与数据集速查
 
 | 维度 | 内容 |
 |------|------|

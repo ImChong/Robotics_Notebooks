@@ -25,6 +25,7 @@ related:
 sources:
   - ../../sources/repos/project-superdex.md
   - ../../sources/sites/projectsuperdex-com.md
+original: ../../sources/repos/project-superdex.md
 summary: "Meta 开源的灵巧操作统一仿真平台：自研接触优先物理引擎 SuperDex Physics 为底座，叠加 Robotics SDK、Studio 资产 GUI 与 Gymnasium 风格 Lab，打通接触密集型任务从场景搭建、仿真到 RL 策略开发；VR 遥操作计划 Q4 2026。"
 ---
 
@@ -75,7 +76,7 @@ summary: "Meta 开源的灵巧操作统一仿真平台：自研接触优先物�
 | **SuperDex Lab** | Gymnasium 风格 RL / MPC / system-ID 接口 | **Early preview** |
 | **SuperDex Teleop** | Quest 3 VR 遥操作 | **计划 Q4 2026** |
 
-### 流程总览
+## 流程总览
 
 ```mermaid
 flowchart LR

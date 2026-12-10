@@ -8,8 +8,9 @@ tags:
   - open-source
   - deployment
   - sim2real
-status: draft
-updated: 2026-09-23
+status: complete
+updated: 2026-12-10
+original: ../../sources/repos/embodied-industry-db.md
 related:
   - ./humanoid-motion-intelligence.md
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md

@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_2609_02159_world-coherent-decoding-self-verifying-t.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+original: ../../sources/papers/rcl_awesome_wam_2609_02159_world-coherent-decoding-self-verifying-t.md
 ---
 
 # World-Coherent Decoding
@@ -99,7 +100,15 @@ We propose World-Coherent-Decoding (WCD), a self-verifying test-time planning fr
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **清单/论文落地检查**：测试时自验证规划（WCD）将 WAM 推演作为可证伪的未来—动作假设分支，落地时需在分支采样数、验证器算力预算与闭环控制频率间设定严格超时上限；目前本条未提供独立源码仓库。
+
+## 源码运行时序图
+
+> 不适用：本条目为基于 `arXiv:2609.02159` 的论文实体节点，清单元数据未附带可运行官方源码仓库，无源码入口可供绘制运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

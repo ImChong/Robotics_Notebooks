@@ -2,7 +2,7 @@
 type: task
 tags: [locomotion, balance, microduck, motrixlab, motrixsim, fastsac, contact-rich, pollen-robotics, motphys]
 status: complete
-updated: 2026-09-13
+updated: 2026-12-10
 related:
   - ../entities/pollen-microduck.md
   - ../entities/pollen-microduck-rl.md
@@ -13,6 +13,8 @@ related:
 sources:
   - ../../sources/repos/motrixlab.md
   - ../../sources/blogs/motphys-microduck-ball-balance-motrixsim.md
+original:
+  - ../../sources/repos/motrixlab.md
 summary: "Microduck 双脚站在自由篮球上全身协调保持平衡：MotrixLab 的 microduck-ball-balance 环境 + FastSAC，约 5–10 min 可训出可玩策略。"
 ---
 
@@ -105,7 +107,7 @@ python scripts/play.py env=microduck-ball-balance
 
 前置：Python 3.10、`uv`、Git LFS、NVIDIA CUDA 或 AMD ROCm。任务固定 `num_envs=2048`、`num_learning_iterations=20000`；同步 baseline 可 `algo.asynchronous=false`。
 
-### 局限
+## 局限与风险
 
 - **本任务无物理域随机化**，策略更偏仿真 showcase；真机站球需另做接触/执行器建模（可参考 [Microduck RL](../entities/pollen-microduck-rl.md) 的 BAM 与 DR 课）。
 - **仅 FastSAC 配方**；若要 PPO 需自行接 `skrl.ppo` / `rslrl.ppo` 任务 yaml（官方未提供）。

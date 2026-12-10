@@ -2,15 +2,21 @@
 type: overview
 tags: [humanoid-paper-notebooks, paper-index, overview]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 related:
   - ./humanoid-paper-notebooks-index.md
+original:
+  - ../../sources/sites/humanoid-robot-learning-paper-notebooks.md
 summary: "Paper Notebooks 分类 01：基础强化学习（15 篇深读笔记索引）。"
 ---
 
 # Paper Notebooks · Foundational RL
 
 **Foundational RL**（`01_Foundational_RL`）是 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html) 主页面的第 **01** 类。Foundational RL theory and classic algorithms — essential prerequisites for understanding subsequent research
+
+## 一句话定义
+
+本页索引 `Robot Learning Paper Notebooks` 中 `01_Foundational_RL` 的 15 篇前置经典与角色物理运动先验深读笔记，串联算法基础、运动先验与 Sim2Real 平滑三大分支。
 
 ## 英文缩写速查
 
@@ -20,7 +26,7 @@ summary: "Paper Notebooks 分类 01：基础强化学习（15 篇深读笔记索
 | WBC | Whole-Body Control | 协调全身关节满足多任务/约束的控制基础设施 |
 | Sim2Real | Simulation to Real | 把仿真中学到的策略迁移落地真机的工程主线 |
 
-## 本类论文索引
+## 为什么重要与本类论文索引
 
 - [ADD](../methods/add.md) — 见 wiki 实体页
 - [AMP](../entities/paper-amp-survey-01-amp.md) — 见 wiki 实体页
@@ -38,7 +44,7 @@ summary: "Paper Notebooks 分类 01：基础强化学习（15 篇深读笔记索
 - [Proximal Policy Optimization Algorithms](../methods/reinforcement-learning.md) — 见 wiki 实体页
 - [Understanding Domain Randomization for Sim-to-real Transfer](../entities/paper-notebook-domain-randomization-understanding-sim-to-real-t.md) — [深读笔记](https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/01_Foundational_RL/Domain_Randomization_Understanding_Sim-to-Real_Transfer/Domain_Randomization_Understanding_Sim-to-Real_Transfer.html)
 
-## 架构与路线图
+## 核心原理与架构路线图
 
 ```mermaid
 flowchart LR
@@ -56,7 +62,12 @@ flowchart LR
     SIM --> NEXT
 ```
 
-## 与其他页面的关系
+## 工程实践与局限与风险
+
+- **阅读顺序：** 先补齐 PPO / AWR 与 DeepMimic / AMP 等先验原语，再衔接 LCP 动作平滑与域随机化，便于后续精读人形控制论文时分清先验来源与正则边界。
+- **局限：** 本页仅做跨主题目录导航；各篇核心公式与完整消融实验均保留在对应 `wiki/entities/` 节点与外部深读笔记站点，不在此重复展开。
+
+## 关联页面与与其他页面的关系
 
 - 总索引：[humanoid-paper-notebooks-index.md](./humanoid-paper-notebooks-index.md)
 - 笔记主页：<https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html>

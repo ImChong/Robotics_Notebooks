@@ -2,7 +2,8 @@
 type: entity
 tags: [ai-agents, agent-skills, video-notes, speech-recognition, knowledge-management]
 status: complete
-updated: 2026-10-25
+updated: 2026-12-10
+original: ../../sources/repos/bilibili-douyin-notes.md
 project_id: bilibili-douyin-notes
 code: https://github.com/lucky-Luor/bilibili-douyin-notes
 summary: "bilibili-douyin-notes 是一个多平台 Agent Skill：先取视频字幕，无字幕时走本地 faster-whisper，再结合抽帧和模板生成课堂 Markdown 笔记。"
@@ -37,7 +38,7 @@ sources:
 - 字幕优先可以减少 ASR 等待与识别错误；无字幕时 `faster-whisper` 在本地运行，项目不依赖付费语音 API。
 - 模板包含知识地图、概念卡、自测题和时间索引，产物可回到原视频核对，而非只有一段泛化摘要。
 
-## 核心流程
+## 核心原理：核心流程
 
 ```mermaid
 flowchart LR

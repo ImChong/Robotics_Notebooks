@@ -18,6 +18,7 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_2603_16195_s-vam-shortcut-video-action-model-by-sel.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+original: ../../sources/papers/rcl_awesome_wam_2603_16195_s-vam-shortcut-video-action-model-by-sel.md
 ---
 
 # S-VAM
@@ -106,7 +107,29 @@ RCL Awesome WAM 清单收录（WAMs）；细节以原文 PDF / 项目页为准�
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **三阶段解耦训练与快捷推理（`Haodong-Yan/S-VAM @ 70e89a0`）**：仓内提供 `data_collector.py` 采样视频特征、独立解耦器（`hidden2dino/`、`hidden2dpa/`）蒸馏几何与语义预见、动作训练（`step2_train_action_calvin.py`）与 `policy_evaluation/calvin_evaluate_our.py`；运行前需按 README 安装 CALVIN 与 ModelScope `s-vam-weights`。
+
+## 源码运行时序图
+
+以下对齐 `Haodong-Yan/S-VAM @ 70e89a0` 的三阶段训练及 CALVIN 评测主链路：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Col as data_collector.py
+    participant Dec as hidden2dino / hidden2dpa (train_new_st.py)
+    participant Act as step2_train_action_calvin.py
+    participant Eval as policy_evaluation/calvin_evaluate_our.py
+
+    Col->>Col: 收集 CALVIN 轨迹并缓存中间潜变量特征
+    Col->>Dec: 训练自蒸馏几何与语义解耦预见头 (shortcut foresight)
+    Dec->>Act: 加载解耦预见器联合训练 CALVIN 动作策略
+    Act->>Eval: 启动 --force_eval 验证快捷单前向闭环任务成功率
+```
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

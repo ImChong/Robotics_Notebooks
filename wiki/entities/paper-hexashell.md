@@ -7,7 +7,8 @@ tags:
   - tool-use
   - open-source
 status: complete
-updated: 2026-11-02
+updated: 2026-12-10
+original: ../../sources/papers/hexashell_arxiv_2610_23479.md
 related:
   - ./robodojo.md
   - ./paper-embodiedlab.md
@@ -28,6 +29,8 @@ code: https://github.com/HexaFuture/HexaShell
 ---
 
 # HexaShell：探索视觉语言模型机器人编码能力的轻量框架
+
+## 一句话定义
 
 *HexaShell: A Thin Harness for Exploring the Limits of VLM Agents as Robot Coding Agents*
 
@@ -112,6 +115,11 @@ sequenceDiagram
 ```
 
 公开代码包括已冻结工具、Open 任务共享配置和 EpisodeAPI 接口；完整服务器、执行器、Agent 容器与进化循环不在仓库内。复现需要 RoboDojo Isaac Sim 运行环境及兼容 Harness。
+
+## 工程实践
+
+- 公开代码提供已冻结工具集、Open 任务共享配置与 EpisodeAPI 契约（通过 `robo` CLI 触发）；复现时需自行对接 RoboDojo Isaac Sim 运行环境及完整 Harness。
+- 引用榜单数字时应严格区分开发外新布局复测（39.7% / 48.0）与 RoboDojo 官方评测（46.9% / 53.2）两套口径。
 
 ## 局限与风险
 

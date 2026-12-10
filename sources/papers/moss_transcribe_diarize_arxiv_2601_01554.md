@@ -11,6 +11,8 @@
 - **代码：** <https://github.com/OpenMOSS/MOSS-Transcribe-Diarize>
 - **权重：** <https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize>
 - **入库日期：** 2026-09-07
+- **通读：** 已完成
+- **核查说明：** 已核对 `arXiv:2601.01554` PDF 全文、OpenMOSS 开源仓库推理/微调文档与 HF 0.9B 权重范围。
 - **一句话说明：** 0.9B 统一 MLLM，端到端完成 Speaker-Attributed Time-Stamped Transcription（SATS）；128k 上下文可单次处理最长约 90 分钟多说话人音频；在 AISHELL-4 / Podcast / Movies 上优于多家闭源商用系统。
 
 ## 开源状态（核查，2026-09-07）

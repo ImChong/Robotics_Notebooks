@@ -2,7 +2,7 @@
 type: overview
 tags: [overview, survey, embodied-ai, vla, world-model, benchmark, technology-map, wechat]
 status: complete
-updated: 2026-11-08
+updated: 2026-12-10
 related:
   - ../entities/paper-curobov2-fast.md
   - ../entities/paper-halo-perceptive-humanoid-motion-sim.md
@@ -11,6 +11,8 @@ related:
   - ../concepts/world-action-models.md
 sources:
   - ../../sources/blogs/wechat_embodied_station_20_papers_curobov2_fast_halo_humanwam_2026-11-06.md
+original:
+  - ../../sources/blogs/wechat_embodied_station_20_papers_curobov2_fast_halo_humanwam_2026-11-06.md
 summary: "具身智能小站 2026-11-06 盘点：cuRoboV2-Fast 受力矩约束的按路段调速规划（深读）、HALO 虚拟房间到真机的人形动作、Open-HumanWAM（公众号写作 Open-HumanScale）人类视频缩放，以及交互式世界模型、导航与闭环评测等 20 篇；20/20 独立节点（新建 16 / 复用 4）。"
 ---
 
@@ -18,7 +20,7 @@ summary: "具身智能小站 2026-11-06 盘点：cuRoboV2-Fast 受力矩约束�
 
 > **本页定位**：为 [具身智能小站 · 只在虚拟房间练习，人形机器人走进陌生房间能做什么？](https://mp.weixin.qq.com/s/bS_fZx7sMtiE2B4Yd8NNVA)（2026-11-06）提供按研究方向组织的阅读坐标；20 篇全部有独立详情节点。
 
-## 一句话观点
+## 一句话定义
 
 **本期主线是把规划、仿真训练和评测的耗时与失败边界拆开看：cuRoboV2-Fast 把规划耗时与真机抓放周期分开计时，HALO 把虚拟房间里的训练带到真机，Open-HumanWAM 检验人类第一人称视频对陌生场景的帮助；其余覆盖交互式世界模型、导航与闭环评测。深读 cuRoboV2-Fast，跟进 HALO 与 Open-HumanWAM。**
 
@@ -30,7 +32,7 @@ summary: "具身智能小站 2026-11-06 盘点：cuRoboV2-Fast 受力矩约束�
 | WAM | World Action Model | 世界–动作联合模型 |
 | VLM | Vision-Language Model | 视觉语言模型 |
 
-## 为什么单独做这张地图
+## 为什么重要（为何单独做这张地图）
 
 - 公众号一次列出 20 篇（1 深读 + 2 跟进 + 17 扫读）、方向跨度大，需要横切面索引；每篇只保留一个判断，细节在各节点。
 - 节点内的数字为公众号转述，未核验原文表格；开源结论为入库日核查结果，见各节点「为什么重要」。
@@ -87,6 +89,11 @@ flowchart TB
 | Commodity-Price Closed-Loop Evaluation | [paper-commodity-price-closed-loop-evaluation](../entities/paper-commodity-price-closed-loop-evaluation.md) | 已开源 |
 | MessyNav | [paper-messynav](../entities/paper-messynav.md) | 待发布 |
 | VABAR | [paper-vabar-variational-automation-benchmark](../entities/paper-vabar-variational-automation-benchmark.md)（复用） | 已开源 |
+
+## 工程实践与局限
+
+- **选读路径：** 想评估运动规划或全身轨迹加速先读已开源条目（如 cuRoboV2-Fast / HALO）；涉及评测与世界模型工作时以各实体页核查后的仓库和分支状态为准。
+- **局限：** 本地图主要转录与归类公众号导读坐标，各篇量化数字、实验设定与复现限制应回到独立 `wiki/entities/` 节点及原论文核实。
 
 ## 关联页面
 

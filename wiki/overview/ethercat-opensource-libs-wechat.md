@@ -1,8 +1,8 @@
 ---
 type: overview
 tags: [ethercat, fieldbus, open-source, curated-index, wechat-curator, realtime]
-status: draft
-updated: 2026-10-14
+status: complete
+updated: 2026-12-10
 related:
   - ../entities/soem.md
   - ../entities/igh-ethercat-master.md
@@ -23,6 +23,8 @@ related:
 sources:
   - ../../sources/blogs/wechat_ethercat_opensource_libs_qt_adventure.md
   - ../../sources/raw/wechat_ethercat_opensource_libs_qt_adventure_2026-10-14.md
+original:
+  - ../../sources/blogs/wechat_ethercat_opensource_libs_qt_adventure.md
 summary: "微信公众号「Qt历险记」EtherCAT 开源库清单：主站/从站/绑定/CiA402/仿真共 14 个独立详情节点（含已有 SOEM），附文章选型句与未核查项标注。"
 ---
 

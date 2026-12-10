@@ -2,7 +2,8 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks]
 status: complete
-updated: 2026-11-06
+updated: 2026-12-10
+original: ../../sources/papers/humanoid_pnb_avatarposer.md
 arxiv: "2207.13784"
 code: "https://github.com/eth-siplab/AvatarPoser"
 related:

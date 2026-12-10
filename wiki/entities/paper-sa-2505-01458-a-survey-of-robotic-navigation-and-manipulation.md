@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/sun_awesome_r2s2r_2505_01458_a-survey-of-robotic-navigation-and-manip.md
   - ../../sources/papers/sun_awesome_r2s2r_catalog.md
   - ../../sources/repos/awesome-real2sim2real.md
+original: ../../sources/papers/sun_awesome_r2s2r_2505_01458_a-survey-of-robotic-navigation-and-manip.md
 ---
 
 # A Survey of Robotic Navigation and Manipulation with Physics Simulators in th...
@@ -101,7 +102,15 @@ Examines how physics simulators address the sim-to-real gap by analyzing their p
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **综述类导航与操作分类索引使用**：作为面向基础模型时代的机器人导航与操作综述（`arXiv:2505.01458`），宜将其作为 Real2Sim2Real 与 VLA 评测口径核对目录；工程实现需跳转各具体工作源码节点（综述本身无统一可运行代码仓）。
+
+## 源码运行时序图
+
+> 不适用：本条目为基于 `arXiv:2505.01458` 的综述类论文实体节点，无单一可运行官方代码仓库或主执行入口可供绘制运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
