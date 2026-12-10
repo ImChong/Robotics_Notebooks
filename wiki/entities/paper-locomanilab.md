@@ -99,6 +99,8 @@ Kimodo 的 39.7%–90.7% 是论文表 5 这一动作生成实验的指标（30 �
 
 ## 与其他工作对比
 
+- [HumanoidDojo](./paper-humanoiddojo.md) 用工作流阶段的加权进度补充整任务成功率；四项真机任务并非仿真任务的一一配对，不能与 LocoManiLab 的有限配对排序证据混用。
+
 | 工作 | 评测对象 | 分层方式 | 开放状态 | 与 LocoManiLab 的区别 |
 |------|----------|----------|----------|-----------------------|
 | [HumanoidArena](./paper-humanoidarena.md) | 7 项下肢关键 HOI/HSI 任务，视觉 / 语义 / 执行扰动与跨 GMT 迁移 | 高层策略输出中间全身动作，低层 GMT（TWIST2 / SONIC）执行 | 代码 / 数据 / 模型已开源 | HumanoidArena 聚焦 egocentric 高层策略与跟踪器接口；LocoManiLab 覆盖 234 个家庭场景任务，并显式做「固定控制器比策略 / 固定策略比控制器」两组对照 |

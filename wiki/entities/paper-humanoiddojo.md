@@ -90,6 +90,7 @@ flowchart LR
 
 ## 关联页面
 
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：按任务成功率和阶段进度定位；真机套件不用于配对排名校准。
 - [具身模型测评纵深路线](../../roadmap/depth-embodied-eval.md)
 - [LocoManiLab](./paper-locomanilab.md) · [Humanoid World](./paper-humanoid-world.md)
 
