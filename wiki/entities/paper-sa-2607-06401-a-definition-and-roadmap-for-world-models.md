@@ -19,7 +19,9 @@ tags:
     sun254667-wm,
   ]
 status: complete
-updated: 2026-11-07
+updated: 2026-12-10
+original:
+  - ../../sources/papers/world_model_definition_roadmap_arxiv_2607_06401.md
 arxiv: "2607.06401"
 venue: "arXiv 2026"
 summary: "上海人工智能实验室 perspective：世界模型是有限算力下对物理状态转移的压缩；在 Fei-Fei 渲染/模拟/规划功能轴上补观测级/潜空间/3D 架构轴；WAM 不是第四列；倒金字塔数据与三阶段路线。Awesome Surveys 第 532 条升格。"
@@ -158,7 +160,9 @@ flowchart TD
 | 项目页 | 仅 arXiv abs / HTML / PDF |
 | 可复现实验 | 无（无新实验） |
 
-**源码运行时序图**：不适用。
+## 源码运行时序图
+
+**不适用**（arXiv:2607.06401 为视角综述文章，arXiv abs / HTML 均无官方 GitHub 仓库、预训练权重或可运行实验脚本）。
 
 ## 工程实践
 

@@ -137,7 +137,9 @@ Python 等价：`TypeSafeClient.system_one` + `Choice`（见 [`typesafe-sdk-pyth
 | **Workflow 组合** | 多字段独立 question + 代码侧概率阈值 → 离散分支（见官方 workflow evals） |
 | **高基数选择** | cardinality **≤255**；更高基数可用两阶段 score-then-choose |
 
-### 源码运行时序图
+## 源码运行时序图
+
+> 源码依据：[`typesafe-ai/typesafe-sdk-python@023fdc92`](https://github.com/typesafe-ai/typesafe-sdk-python/tree/023fdc92) `src/typesafe_sdk/_core/client/sync/client.py`（`TypeSafeClient.system_one`）与 `_core/transport.py`。
 
 ```mermaid
 sequenceDiagram

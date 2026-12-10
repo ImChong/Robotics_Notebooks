@@ -88,6 +88,10 @@ flowchart LR
 
 [官方 deviceQuery 源码](https://github.com/NVIDIA/cuda-samples/blob/0ec046d5e99d7214cc8e9fbac2cc1e66f3019878/cpp/1_Utilities/deviceQuery/deviceQuery.cpp) 的执行顺序如下。它用于枚举设备与核对版本，排查时应同时确认设备数大于零；`PASS` 不意味着模型已运行或满足控制周期。
 
+## 源码运行时序图
+
+> 源码依据：[`NVIDIA/cuda-samples@0ec046d5`](https://github.com/NVIDIA/cuda-samples/tree/0ec046d5) `cpp/1_Utilities/deviceQuery/deviceQuery.cpp`（与 `CUDA Toolkit` 驱动/运行时兼容性检查对齐）。
+
 ```mermaid
 sequenceDiagram
   participant App as deviceQuery

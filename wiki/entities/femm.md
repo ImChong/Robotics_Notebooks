@@ -83,7 +83,9 @@ flowchart LR
 | 自动化 | 内嵌 Lua 4.0；OctaveFEMM / MathFEMM / **pyFEMM**；命令行可 `-lua-script=` |
 | 社区 | [groups.io/g/femm](https://groups.io/g/femm/) |
 
-### 人形关节学习路径（与本库对齐）
+## 源码运行时序图
+
+以 `femm.info` 发布的 Windows/Wine 核心软件与 `-lua-script=` / `pyFEMM` 批处理接口为主执行流，并对齐教学仓库 [`yoga-cycle/FEMM-FOC-Simulation`](https://github.com/yoga-cycle/FEMM-FOC-Simulation)（`a7f9fd93`，`resources/FOC_sim.lua`）及参数化扩展 [`Eomys/pyleecan`](https://github.com/Eomys/pyleecan)（`1e940df9`）。
 
 ```mermaid
 sequenceDiagram

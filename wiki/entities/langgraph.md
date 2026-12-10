@@ -2,7 +2,9 @@
 type: entity
 tags: [entity, llm-agents, agent-infrastructure, langgraph, stateful-agents, orchestration]
 status: complete
-updated: 2026-09-29
+updated: 2026-12-10
+original:
+  - ../../sources/repos/langgraph.md
 code: https://github.com/langchain-ai/langgraph
 summary: "LangGraph 是 MIT 开源的有状态 agent 低层编排框架：持久执行、人机回路、记忆与 checkpoint；长时 workflow 与 Deep Agents 的图运行时。"
 related:
@@ -42,7 +44,7 @@ sources:
 - **Deep Agents 的运行时：** [Deep Agents](./deep-agents.md) 开箱 harness **构建在 LangGraph 之上**（streaming、persistence、checkpointing）。
 - **机器人侧读法：** 可用于 **运维 runbook agent、多阶段诊断、长时任务规划**；不替代运动控制环。CAD/多 agent 示例见 [Multi-Agent CAD](./multi-agent-cad.md)（仓库 topic 含 `langgraph`）。
 
-## 核心结构
+## 核心机制
 
 | 能力 | 文档主题（归纳） |
 |------|------------------|
@@ -74,7 +76,9 @@ flowchart TB
 | **学习实现** | [deep-agents-from-scratch](https://github.com/langchain-ai/deep-agents-from-scratch) 教程仓 |
 | **生产 trace** | LangSmith 或自建 OpenTelemetry |
 
-### 源码运行时序图（概念级 invoke）
+## 源码运行时序图
+
+对齐 [`langchain-ai/langgraph`](https://github.com/langchain-ai/langgraph)（`65bed234`）状态图入口 `libs/langgraph/langgraph/graph/state.py`（`StateGraph`）与 checkpoint 执行流程：
 
 ```mermaid
 sequenceDiagram

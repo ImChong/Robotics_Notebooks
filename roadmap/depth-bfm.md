@@ -209,6 +209,7 @@ flowchart LR
 - [PERA：面向持续全身控制的可插拔动作专家](../wiki/entities/paper-pera-plugin-experts.md) — 冻结预训练 MoE 全身策略，以约 1.03% 参数插件专家学新任务且关闭即可无损恢复旧动作路径。
 - [Thor2：对齐运动—力先验的人形全身控制](../wiki/entities/paper-thor2.md) — BAAI：同步人体姿态与双手三维力先验 + 动力学可行缩放 + 有界特征残差训练 G1 带载跟踪；真机从观测历史估计潜变量，不读手部力传感器。
 - [Safety-Conditioned Motion Tracking](../wiki/entities/paper-safety-conditioned-motion-tracking.md) — Amazon FAR/Stanford/UCB/NVIDIA：先学无障碍跟踪专家，再零初始化引入 10 球近接观测与概率终止训练 G1 避障（`amazon-far/safe_motion_tracking` 已开源）。
+- [FAST](../wiki/entities/cn-os-fast.md)（BeingBeyond，CoRL 2026 / arXiv:2602.11929）— Stage 4 OOD 快速适配案例：12 专家 CoM-Aware MoE 预训练基座 + Parseval 正交与 KL 双约束 3 层残差支路快速适配未见动作并保持原能力。
 
 ### 学完输出什么
 - 能为"人形 + 语言任务"设计一套分层方案，并说清接口选型的取舍

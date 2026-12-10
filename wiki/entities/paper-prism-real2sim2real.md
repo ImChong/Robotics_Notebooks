@@ -95,9 +95,9 @@ flowchart LR
 
 256 条生成视频中只有 137 条得到可行的机器人–物体轨迹（求解器失败主因是严重碰撞，部分生成物体对 G1 过大），teacher 在其上训练后得到 129 条成功 rollout，这 129 条才是 student 的演示。「4 seed 扩成 256 条」不等于 256 条训练数据。
 
-### 源码运行时序图
+## 源码运行时序图
 
-**不适用**：论文称训练细节见其代码库（§4.1），但项目页链接的 [`amazon-far/PRISM-Real2Sim2Real`](https://github.com/amazon-far/PRISM-Real2Sim2Real) 在 2026-09-30 入库时匿名访问为 404，2026-11-12 本次经代理访问返回 403，仍无法确认公开状态，因此无源码可对齐，不画 `sequenceDiagram`。
+**待核对**：论文称训练细节见其代码库（§4.1），但项目页链接的 [`amazon-far/PRISM-Real2Sim2Real`](https://github.com/amazon-far/PRISM-Real2Sim2Real) 在 2026-09-30 匿名访问为 404，2026-11-12 及 2026-12-10 复核 git 克隆均返回鉴权/不可公开访问，尚无源码可对齐，不画 `sequenceDiagram`。
 
 ## 工程实践
 

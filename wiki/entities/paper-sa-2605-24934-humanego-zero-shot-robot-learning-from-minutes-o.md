@@ -2,7 +2,10 @@
 type: entity
 tags: [paper, ego-vla, human-video, zero-shot, flow-matching, manipulation, umd, awesome-egocentric-vision, iros-2026]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
+original:
+  - ../../sources/papers/humanego_arxiv_2605_24934.md
+  - ../../sources/repos/humanego.md
 arxiv: "2605.24934"
 venue: "arXiv 2026"
 code: https://github.com/TX-Leo/HumanEgo
@@ -124,7 +127,9 @@ flowchart LR
 | 预训练策略 | `huggingface-cli download Leo-TX/HumanEgo --include "serve_bread/*"` |
 | 真机 | `SKIP_HARDWARE=0 bash setup.sh` → `inference/run_inference.py` |
 
-### 源码运行时序图
+## 源码运行时序图
+
+对齐 [`TX-Leo/HumanEgo`](https://github.com/TX-Leo/HumanEgo)（`320a5a62`）中的 `preprocess/`、`train` 与 `inference/run_inference.py`（默认支持 `RobotArmTrossen.py`）：
 
 ```mermaid
 sequenceDiagram

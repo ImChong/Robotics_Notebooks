@@ -2,7 +2,9 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub, curated-index, awesome-sim2real]
 status: complete
-updated: 2026-11-06
+updated: 2026-12-10
+original:
+  - ../../sources/papers/humanoid_pnb_domain-randomization-for-transferring-deep-neura.md
 arxiv: "1703.06907"
 related:
   - ../overview/paper-notebook-category-01-foundational-rl.md
@@ -89,7 +91,10 @@ flowchart TD
 | 优化器 | Adam，学习率约 1e-4（标准 1e-3 易陷入"全部映射到桌面中心"的局部最优）；超参搜索 lr∈{1e-4, 2e-4}，batch∈{25, 50, 100} | 论文报告最好的网络 |
 | 真实测试集 | 480 张网络摄像头图，距离 70–105 cm，未控制光照与背景；每类物体 60 张标注图（单独 / 干扰 / 遮挡各 20） | 标注通过将物体对齐到桌面网格获得 |
 | 机器人闭环 | 检测位置交给现成运动规划（MoveIt）抓取，Fetch 机器人 | 论文报告的是检测后规划抓取，不是端到端控制策略 |
-| 源码运行时序图 | **不适用**（截至核查日未找到官方代码仓库，见下方"开源状态"） | 无法对齐官方运行入口，故不绘制时序图 |
+
+## 源码运行时序图
+
+**不适用**（截至核查日未找到官方代码仓库，`arXiv:1703.06907` 摘要及项目页均无公开 GitHub 源码入口）。
 
 **开源状态（步骤 2.5 核查）**：原文脚注给出项目页 <https://sites.google.com/view/domainrandomization/>。核查时该页面 HTML 中未发现 GitHub 或其他代码 / 数据仓库链接（页面为脚本渲染，核查可能不完整，未核实）；arXiv 摘要页未列出官方代码。因此本页记为 **未找到官方代码链接**，不写"已开源"。
 

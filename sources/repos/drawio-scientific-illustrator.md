@@ -10,6 +10,8 @@
 - **许可：** MIT
 - **版本（入库时）：** v1.0.0（2026-07-12 首发）
 - **入库日期：** 2026-07-28
+- **通读：** 已完成
+- **核对范围：** 已核查 `icebird1998/drawio-scientific-illustrator@9bbeca93` 目录与 `plugins/drawio-scientific-illustrator/scripts/live-server.mjs`、`server.mjs` 及 `SKILL.md`。
 - **一句话说明：** 让 **Codex** 经本机 **MCP** 直接调用桌面版 **draw.io** 的图模型 API，在**可见画布**上逐步绘制可编辑科研插图；不是 OS 键鼠自动化，也不是「先写 XML 再打开」。
 - **开源状态：** **已开源** — MIT；含 `drawio-live` / `drawio-file-utils` MCP、`recreate-scientific-figure-in-drawio` Skill、安装脚本与 CI smoke test。无独立项目页（`homepage` 为空，以 GitHub README 为准）。
 - **沉淀到 wiki：** 是 → [`wiki/entities/drawio-scientific-illustrator.md`](../../wiki/entities/drawio-scientific-illustrator.md)

@@ -64,7 +64,9 @@ flowchart LR
 
 先核对 G1 MJCF、50 Hz 序列及 xyzw 约定，再分开记录编译、训练和评估。外部动作配方为 30 段行走/跑步约 156 秒和 6 段 LAFAN1 起身约 935 秒，动作数据不随仓库提供。依赖声明列出 Python 3.11、JAX 0.7.2、MuJoCo Warp 3.17.0 与 Warp 1.19.0；应据驱动与 CUDA 版本选择环境。训练输出日志和 EMA/live 权重，评估脚本写 `eval.jsonl`，可按直立移动和倒地重启分别汇总。
 
-### 源码运行时序图
+## 源码运行时序图
+
+对齐 [`RoboticsResearchHubVN/InstantAMP`](https://github.com/RoboticsResearchHubVN/InstantAMP)（`9fc80310`）：
 
 ```mermaid
 sequenceDiagram

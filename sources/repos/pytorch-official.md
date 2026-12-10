@@ -11,7 +11,8 @@
 - **稳定版文档：** https://pytorch.org/docs/stable/index.html
 - **核心代码：** https://github.com/pytorch/pytorch
 - **基金会：** https://pytorch.org/foundation/（站点首页「Join PyTorch Foundation」入口；治理与成员权益以基金会页为准）
-- **入库日期：** 2026-05-15
+- **入库日期：** 2026-05-15（2026-12-10 核查主仓快照 [`48481799`](https://github.com/pytorch/pytorch/tree/48481799) `torch/nn/modules/module.py`、`torch/autograd/__init__.py`、`torch/_dynamo/eval_frame.py`）
+- **通读：** 已完成
 - **一句话说明：** 以 **Python 优先、动态图（eager）友好** 为主线的开源深度学习框架；官网强调 **研究与生产衔接**（eager / graph、TorchScript、TorchServe）、**可扩展分布式训练**（`torch.distributed`）、**云厂商快速上手** 与 **周边生态**（如 Captum、PyTorch Geometric、skorch）；并持续通过 **ExecuTorch** 等方向扩展 **边端推理** 叙事。
 - **沉淀到 wiki：** [PyTorch](../../wiki/entities/pytorch.md)
 

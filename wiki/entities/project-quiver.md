@@ -2,7 +2,9 @@
 type: entity
 tags: [repo, hardware, platform, uav, multirotor, open-hardware, ardupilot, mavlink, companion-computer, arrow-air]
 status: complete
-updated: 2026-09-05
+updated: 2026-12-10
+original:
+  - ../../sources/repos/project-quiver.md
 related:
   - ../overview/multirotor-simulation-planning-control-stack.md
   - ./px4-autopilot.md
@@ -23,6 +25,10 @@ summary: "Project Quiver 是 Arrow Air 的开源 25 kg MTOW 模块化四旋翼�
 ---
 
 # Project Quiver
+
+## 一句话定义
+
+**Arrow Air 开源的 25 kg 级模块化多用途四旋翼硬件平台（build123d 参数化 CAD + 四块定制 KiCad PCB + 三路热插拔附件口），飞控直接采用上游 ArduPilot。**
 
 **Project Quiver**（[Arrow-air/project-quiver](https://github.com/Arrow-air/project-quiver)）是 Arrow Air（箭头航空）发布的 **开源多用途四旋翼机架**：最大起飞重量 **25 kg**、载荷 **5–8 kg**，三路快拆附件口 + 分布式定制 PCB，飞控跑 [**ArduPilot**](./ardupilot.md)（Pix32 V6），地面站用 QGroundControl / Mission Planner。它补的是本库多旋翼栈里长期空着的 **「ArduPilot 真机机架」** 层，而不是再做一个 [PX4](./px4-autopilot.md) 或 [Betaflight](./betaflight.md) 固件分叉。
 
@@ -137,7 +143,9 @@ flowchart TB
 | 总线 | GNSS / 附件走 [DroneCAN](../../sources/sites/cia_dronecan_uavcan.md)，对照 [电机协议总览](../overview/motor-drive-firmware-bus-protocols.md) 的 DroneCAN 行；勿与 CiA 402 关节伺服混用工具链。 |
 | 调试指标 | 悬停时间（相对 25–31 min）、RTK 固定解、雷达高度与气压计残差、附件口电压、Battery PCB 温度与 SOC。 |
 
-源码运行时序图：**不适用**（本仓是机架 / PCB / CAD，无可训练策略或官方推理入口）。可运行路径是 **装配导出 + 刷上游 ArduPilot + QGC**。
+## 源码运行时序图
+
+**不适用**（[`Arrow-air/project-quiver`](https://github.com/Arrow-air/project-quiver) `7b36f70c` 是机架 `src/quiver/` build123d CAD、PCB KiCad 与装配文档仓库，无可训练策略或自研飞控固件代码；可运行路径为 `python -m quiver.assembly` 导出 STEP + 刷上游 ArduPilot + QGC 地面站）。
 
 ## 局限与风险
 

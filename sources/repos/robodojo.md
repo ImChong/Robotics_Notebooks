@@ -11,7 +11,9 @@
 - **Stars：** ~304（2026-07-27）
 - **License：** 根目录 `LICENSE` 为 **MIT**（版权声明 Yue Chen, 2025）；README 徽章/文案另写 Non-Commercial Research — **以 LICENSE 文件为准**，引用时注明 README 文案不一致
 - **技术栈徽章：** Python 3.11 · Isaac Sim 5.1 · Isaac Lab 2.3
-- **入库日期：** 2026-07-27
+- **入库日期：** 2026-07-27（2026-12-10 核查快照 [`a2bf7a7e`](https://github.com/RoboDojo-Benchmark/RoboDojo/tree/a2bf7a7e)）
+- **核对范围：** 通读 `README.md`、`scripts/robodojo.sh`、`scripts/internal/run_policy_eval.sh` 与 `env/environment/task_env.py`。
+- **通读：** 已完成
 - **一句话说明：** RoboDojo **评测侧**开源仓：Isaac Sim 异构并行仿真客户端、42/18 任务与资产配置、结果汇总；**策略集成与训推**归 [XPolicyLab](https://github.com/XPolicyLab/XPolicyLab)。
 
 ## 仓库结构（README）

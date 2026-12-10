@@ -102,7 +102,9 @@ flowchart LR
 3. **记录后评分**：TrialRecord 保存步骤、策略 transcript、推理延迟等；Scorer 读取记录，避免评分器依赖瞬时环境状态。
 4. **留下可复核产物**：EvalLog JSON 保存规范化配置、状态、样本与指标；Rerun 负责时间序列可视化。Rerun 反压时可丢帧或 step，不能替代 JSON 评测日志。
 
-### 3. 源码运行时序（CoRL-harness-rework）
+## 源码运行时序图
+
+对齐 [`robocurve/inspect-robots`](https://github.com/robocurve/inspect-robots)（`f832625a`，原名对应记录为 `CoRL-harness-rework`）：
 
 ```mermaid
 sequenceDiagram

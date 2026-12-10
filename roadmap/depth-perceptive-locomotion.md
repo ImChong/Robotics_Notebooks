@@ -155,6 +155,7 @@ flowchart LR
 - [CMoE](../wiki/entities/paper-cmoe.md)（Fudan，ICRA 2026）— 单阶段 PPO + 高程图 MoE，用 SwAV 式地形对比学习解决 vanilla MoE 门控均匀激活；G1 真机 20 cm 台阶、80 cm 沟；官方 Isaac Gym 代码已开源
 - [CReF](../wiki/entities/paper-cref.md)（浙大/山大）— 单阶段前向深度 + 本体交叉注意力与 GRU highway 融合，不做 2.5D 建图或几何辅助目标；AgiBot X2 Ultra 零样本楼梯/40 cm 台/80 cm 沟；训练代码未开源
 - [SOLE Searching](../wiki/entities/paper-sole-searching.md) — 用仿真落足生成支撑概率图并由机载 LiDAR/深度预测，供统一 G1 步态策略在稀疏支撑地形选落脚点，真机零样本验证
+- [Watch Your Step](../wiki/entities/paper-watch-your-step.md)（ETH LEG，arXiv:2610.29612）— 步进前通过 `FootPredictionSupervisor` 在线重训落脚点预测模型并查询高程片区给 PPO 行走策略；G1 `leggedrobotics/foothold-prediction-model` 已开源（含演示权重）
 
 ### 推荐做什么
 - 复现一个开源 parkour 工作（Extreme Parkour / humanoid parkour）在仿真里的训练

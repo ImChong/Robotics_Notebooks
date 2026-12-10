@@ -166,6 +166,10 @@ flowchart LR
 | [sail-ucf/dexbench](https://github.com/sail-ucf/dexbench) | LLM 程序推理，无关 |
 | 第三方仓里的 `source/dexbench` | 例如 DexCompose 的本地扩展包名，不是官方仓 |
 
+## 源码运行时序图
+
+**不适用**。截至当前核查（2026-12-10），DexBench 为 RLWRLD × NVIDIA 发布的工业灵巧操作开放任务规格与实物采购清单，尚无官方开源评测代码仓；同名 [`sail-ucf/dexbench`](https://github.com/sail-ucf/dexbench)（[`af7fca84`](https://github.com/sail-ucf/dexbench/tree/af7fca84)）经核查为 LLM 程序推理 `CRUXEval` 仓库，`RLWRLD/RLDX-1`（[`021f7761`](https://github.com/RLWRLD/RLDX-1/tree/021f7761)）公开的评测脚本 `rldx/eval/` 面向 LIBERO / RoboCasa 而非 DexBench，Isaac Lab-Arena 中 NVIDIA DexBench 集成仍标 `coming soon`。
+
 ## 局限与风险
 
 - **开源边界：** 规范页 **已开放**；截至 2026-08-29 **无官方 GitHub**。`RLWRLD` 组织公开仓不含 DexBench。[Isaac Lab-Arena](https://github.com/isaac-sim/IsaacLab-Arena) 将其列为 coming soon。不要写成「已开源评测栈」或「已在 Arena 可跑」。

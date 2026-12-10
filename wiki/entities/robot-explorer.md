@@ -4,10 +4,17 @@ status: complete
 title: Robot Explorer
 tags: [utility, kinematics, visualization, education]
 summary: "Robot Explorer 是基于 Web 的交互式 3D 机器人探索工具，支持运动学可视化、可操纵性分析及力多胞体展示。"
-updated: 2026-10-29
+updated: 2026-12-10
+original:
+  - ../../sources/repos/robot-explorer.md
+code: https://github.com/ferrolho/robot-explorer
 ---
 
 # Robot Explorer
+
+## 一句话定义
+
+**Robot Explorer 是基于 TypeScript + Three.js 的浏览器端交互式 3D 机器人运动学工具，支持 81+ URDF 模型的实时 FK/IK、可操纵性椭球、工作空间点云与力多胞体分析。**
 
 **Robot Explorer** 是一个基于 Web 的交互式 3D 机器人探索工具，专注于机器人运动学可视化、可操纵性分析与教育演示。它由开发者 `ferrolho` 维护，支持在浏览器中直接操控 81+ 个 URDF 机器人模型。
 
@@ -26,14 +33,15 @@ updated: 2026-10-29
 - **力多胞体可视化**：基于 URDF 中定义的关节力矩限制（effort limits），计算并展示末端执行器可达的输出力集合。
 - **质心可视化**：根据 URDF 惯性参数显示机器人质心。
 
-## 教育与工程价值
+## 为什么重要
 
-- **数学背景说明**：工具内置了详细的数学面板，解释了 IK 求解、雅可比矩阵以及椭球体计算的底层逻辑。
+- **零安装教学与直观诊断**：直接在浏览器加载 URDF，无需配置 ROS / C++ 后端即可观察雅可比退化与力传递特性。
+- **数学 background 说明**：工具内置了详细的数学面板，解释了 IK 求解、雅可比矩阵以及椭球体计算的底层逻辑。
 - **广泛的模型支持**：从独立的模型仓库 [robot-explorer-models](https://github.com/ferrolho/robot-explorer-models) 加载来自 35+ 品牌的 81+ 机器人 URDF 模型（README 截图示例含 Franka Panda、ABB IRB 1200、NASA Valkyrie、Unitree Go2）。
 - **运动录制**：支持记录与回放运动关键点，并将其凸包导出为 STL，适合快速原型设计和教学演示。
 - **多语言界面**：支持英文、日文与简体中文。
 
-## 技术架构
+## 核心机制
 
 - **前端**：TypeScript, Vite, **Three.js**, `@tweenjs/tween.js`。
 - **URDF 解析**：使用 `urdf-loader` 加载模型。
@@ -50,6 +58,38 @@ flowchart LR
     A --> E
 ```
 
+## 源码运行时序图
+
+对齐 [`ferrolho/robot-explorer`](https://github.com/ferrolho/robot-explorer)（`830403da`）前端模块 `src/app.ts`、`src/ModelLoader.ts`、`src/robotics/IkSolver.ts` 与 `src/scene.ts`：
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor User as 用户浏览器
+  participant App as src/app.ts<br/>& gallery.ts
+  participant ML as ModelLoader.ts<br/>(urdf-loader)
+  participant Rob as robotics/Robot.ts<br/>& IkSolver.ts
+  participant Scene as Three.js scene.ts
+
+  User->>App: 从品牌网格选择 URDF 模型
+  App->>ML: 拉取 robot-explorer-models 资产并解析 URDF
+  ML-->>App: Robot 实例 + 关节限位/惯性参数
+  loop 交互帧
+    User->>Scene: 拖动 TransformControls 末端目标
+    App->>Rob: solve IK（零空间限位规避）/ 算雅可比椭球
+    Rob-->>Scene: 更新关节角、质心与力多胞体网格
+  end
+  User->>App: 导出 STL 凸包 (STLExporter)
+```
+
+## 工程实践
+
+- 通过 `npm install && npm run dev` 在本地 Vite 服务启动，模型资产来自伴生仓库 `ferrolho/robot-explorer-models`。
+
+## 局限与风险
+
+- 运行在纯前端浏览器的自研 `src/robotics/` 数值库上，不替代真机高频动力学/MPC 控制器（如 Pinocchio/MuJoCo 后端）。
+
 ## 关联页面
 
 - [urdf-studio](urdf-studio.md) (专业设计工作站)
@@ -61,3 +101,8 @@ flowchart LR
 ## 参考来源
 - [Robot Explorer 原始资料](../../sources/repos/robot-explorer.md)
 - [Robot Explorer GitHub](https://github.com/ferrolho/robot-explorer)
+
+## 推荐继续阅读
+
+- [ferrolho/robot-explorer](https://github.com/ferrolho/robot-explorer)
+- [ferrolho/robot-explorer-models](https://github.com/ferrolho/robot-explorer-models)

@@ -13,6 +13,8 @@
 - **项目页：** <https://egosteer.github.io/>
 - **许可：** Apache-2.0
 - **入库日期：** 2026-07-23
+- **通读：** 已完成
+- **核对范围：** 已核查 `egosteer/egosteer@f6455b32` 目录树（105 files）及 `scripts/` 训练/服务脚本。
 - **一句话说明：** Qwen3-VL-2B + DiT flow-matching 动作专家 + 训练-only DINOv3 世界专家；提供单机/多机 FSDP2 训练、离线评测与 WebSocket 策略服务，默认可对接 RealMan。
 
 ## 入口速查（对齐 README）

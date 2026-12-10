@@ -147,6 +147,10 @@ flowchart LR
 - [数据飞轮](../concepts/data-flywheel.md) 关注经验回流；本文把数据、场景和评测构建也分为独立功能域。
 - [行为树 VLA 编排](../concepts/behavior-tree-vla-orchestration.md) 是一类工程实现，不能等同于本文覆盖更广的 Harness 概念。
 
+## 源码运行时序图
+
+**不适用**。本条目归档的是领域综述论文 *Towards Agentic Robots*（`arXiv:2610.20442`）及其配套文献索引 [`chonghanqin/Awesome-Agentic-Robots`](https://github.com/chonghanqin/Awesome-Agentic-Robots)（快照 [`6a4038a3`](https://github.com/chonghanqin/Awesome-Agentic-Robots/tree/6a4038a38d19e9b5331b9d5e62a4360866db8c8c)）；仓库仅维护 `data/papers.yaml` 与表格生成脚本 `scripts/generate_readme.py`，不含可运行的智能体机器人策略或仿真系统，各引用系统分别在其独立实体页核对。
+
 ## 局限与风险
 
 - **概念框架：** 17 类是作者的研究组织法，不是互斥的系统架构标准。

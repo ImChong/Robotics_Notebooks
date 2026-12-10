@@ -12,7 +12,9 @@ tags:
   - openjiuwen
   - open-source
 status: complete
-updated: 2026-09-04
+updated: 2026-12-10
+original:
+  - ../../sources/repos/sciencediscovery.md
 code: https://github.com/openJiuwen-ai/sciencediscovery
 related:
   - ./openjiuwen.md
@@ -117,9 +119,9 @@ flowchart TB
 
 路径：`Agent MCP tool → Node McpGovernanceBroker → 进程内 Node MCP client → Python MCP server → CAS/缓存/权限/审计`。文献：PubMed、arXiv、Europe PMC、bioRxiv、medRxiv。库：UniProt、PDB、Ensembl、Reactome、ClinVar、ChEMBL、GEO。缺失或不兼容的 tool 会让该源对 Agent **不可见**（治理边界是隐藏，不是跑起来再拒）。
 
-### 源码运行时序图
+## 源码运行时序图
 
-官方仓可运行（二进制 `serve` / 源码 `start-stack.sh` / Docker）。下面按文档中的主路径画运行时交互，节点对齐 `services/api`、`services/runner`、bundled MCP 与 `paper_worker.py`。
+官方仓 [`openJiuwen-ai/sciencediscovery`](https://github.com/openJiuwen-ai/sciencediscovery)（`e269669e`）可运行（二进制 `serve` / 源码 `scripts/start-stack.sh` / `services/api/src/index.ts` / Docker）。下面按文档与源码主路径画运行时交互，节点对齐 `services/api`、`services/runner`、bundled MCP 与 `paper_worker.py`。
 
 ```mermaid
 sequenceDiagram

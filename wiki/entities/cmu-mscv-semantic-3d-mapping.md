@@ -2,7 +2,9 @@
 type: entity
 tags: [site, project, semantic-mapping, sam, lidar, cmu, detr]
 status: complete
-updated: 2026-07-26
+updated: 2026-12-10
+original:
+  - ../../sources/sites/cmu-mscv-semantic-3d-mapping.md
 related:
   - ../queries/robot-perception-stack-selection-loop.md
   - ../queries/go2-3d-semantic-mapping-sam-pipeline.md
@@ -81,6 +83,10 @@ flowchart LR
   Pose["相机外参与机器人位姿（可接 point_lio_unilidar）"] --> Proj
   Proj --> Out["3D 点云语义伪标注"]
 ```
+
+## 源码运行时序图
+
+**待核对**（CMU MSCV F23 Team 17 课程项目页目前仅展示方法说明与流水线演示，暂无独立开源 GitHub 代码仓或可运行推理/训练入口）。
 
 ## 局限与风险
 

@@ -157,6 +157,10 @@ SMPC-to-RL 把可交互规划专家转成高效策略，收益主要在既有数
 - 把仿真任务时长与真机成功率分开汇报，不能由仿真更快推断真机更快。
 - 新物体或户外部署需补做感知与低层适配，并明确项目视频和 judo 不等于官方可运行实现。
 
+## 源码运行时序图
+
+**待核对**。已通读 `arXiv:2608.12063v2` 论文全文；作者未开源论文中的 tiled GPU SMPC 专家采集管线、稀疏 FastTD3 与冻结 ReLIC 低层联合训练代码。对照引用仓 [`rai-opensource/judo`](https://github.com/rai-opensource/judo)（核查快照 [`96d6f451`](https://github.com/rai-opensource/judo/tree/96d6f451)）提供 `dora` 节点的通用采样 MPC 工具箱（`judo/app/benchmark.py` 与控制器节点），并非 SMPC-to-RL 论文训练入口，故本页不以 `judo` 冒充论文时序图。
+
 ## 局限与风险
 
 **作者自述（§6）：**

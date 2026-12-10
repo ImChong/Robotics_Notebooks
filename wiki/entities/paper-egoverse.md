@@ -23,6 +23,9 @@ arxiv: "2604.07607"
 venue: arxiv
 updated: 2026-12-08
 code: https://github.com/GaTech-RL2/EgoVerse
+original:
+  - ../../sources/papers/egoverse_arxiv_2604_07607.md
+  - ../../sources/repos/egoverse.md
 related:
   - ./paper-egowam-egocentric-human-wam-co-training.md
   - ./humannet.md
@@ -94,7 +97,7 @@ summary: "EgoVerse（Georgia Tech 等联盟，arXiv:2604.07607）：活的 egoce
 | **双轨** | **EgoVerse-A**（Aria、标准旗舰任务、受控多样性）+ **EgoVerse-I**（产业野外、开放任务、稠密语言） |
 | **开源** | 代码 **MIT 已开源**；数据受控同步（见工程实践） |
 
-## 核心结构与方法
+## 核心机制（核心结构与方法）
 
 | 模块 | 作用 |
 |------|------|
@@ -132,9 +135,9 @@ flowchart TB
   POL --> EVAL[跨实验室 ID/OOD rollout]
 ```
 
-### 源码运行时序图
+## 源码运行时序图
 
-对齐官方仓库 [GaTech-RL2/EgoVerse](https://github.com/GaTech-RL2/EgoVerse)：`egomimic/trainHydra.py` + `training.md` 中的 BC / 人–机共训配置。
+对齐官方仓库 [`GaTech-RL2/EgoVerse@9a4194b1`](https://github.com/GaTech-RL2/EgoVerse/tree/9a4194b1)：`egomimic/trainHydra.py` + `training.md` 中的 BC / 人–机共训配置。
 
 ```mermaid
 sequenceDiagram

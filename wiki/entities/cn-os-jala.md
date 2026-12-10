@@ -62,7 +62,10 @@ flowchart TD
   - **RoboCasa**：Human 分支 **35.42%**、Syn 分支 **27.58%**；
   - **GR1（仿人双手灵巧操作）**：达 **26.33%**，超过同期直接人类预训练基线 Being-H0（`12.91%`）与隐动作基线 LAPA†（`13.50%`）逾一倍；
   - **真机测试（Franka FR3 + Inspire Hand）**：在 Wipe-Board 任务上 Seen 达 **83.3%**、Unseen 泛化达 **80.0%**，显著改善遗漏污渍补擦与桌布纹理偏移自适应。
-- **开源状态核查**：**源码运行时序图：不适用**（截至 2026-11-21，官方仓库 [BeingBeyond/JALA](https://github.com/BeingBeyond/JALA) commit `d80a1c6` 仅含 `README.md`、`LICENSE` 与 `docs/assets/` 展示图片，无训练或 DiT 微调脚本；已据此修正早期全景自动归档中的“已开源”误标）。
+
+## 源码运行时序图
+
+**不适用**（截至 2026-12-10 复核，官方仓库 [`BeingBeyond/JALA`](https://github.com/BeingBeyond/JALA) commit `d80a1c62` 共 12 files，仅含 `README.md`、`LICENSE` 与 `docs/assets/` 展示图片，无训练或 DiT 微调脚本；已据此修正早期全景自动归档中的“已开源”误标）。
 
 ## 结论
 

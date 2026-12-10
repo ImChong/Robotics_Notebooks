@@ -2,7 +2,9 @@
 type: entity
 tags: [repo, cad, text-to-cad, llm-agents, langgraph, build123d, manufacturing, tsinghua, mit]
 status: complete
-updated: 2026-09-05
+updated: 2026-12-10
+original:
+  - ../../sources/repos/multi-agent-cad.md
 code: https://github.com/Pan-Chera/Multi-Agent-CAD
 related:
   - ./langgraph.md
@@ -88,7 +90,9 @@ flowchart TB
 
 相对 [CAD Skills](./cad-skills.md) 的单 agent「brief 散文 → 手写源码 → inspect/snapshot」：MAC **不提供** URDF / SRDF / SDF / DXF / 切片 / 标准件检索。产物停在 **可打印 STEP**；进仿真仍要走 [step2urdf](./step2urdf.md) 或 Skills 的 `gen_urdf()`。
 
-### 源码运行时序图
+## 源码运行时序图
+
+对齐 [`Pan-Chera/Multi-Agent-CAD`](https://github.com/Pan-Chera/Multi-Agent-CAD)（`fa279076`）中 `mac_assembly/graph_assembly.py` 闭环 LangGraph 状态机与 CLI 入口 `python -m mac_assembly`：
 
 ```mermaid
 sequenceDiagram

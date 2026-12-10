@@ -134,6 +134,10 @@ flowchart LR
 
 官方推理在 `docs/inference.md`。单卡 2B 约 **65.4 GB**；720p / 16 fps / 93 帧 segmentation：B200 扩散约 92 s。蒸馏 Edge 4 step，单卡相对 base 约 **7.4–7.8×**。
 
+## 源码运行时序图
+
+> 源码依据：[`nvidia-cosmos/cosmos-transfer2.5@2ff49d07`](https://github.com/nvidia-cosmos/cosmos-transfer2.5/tree/2ff49d07) `cosmos_transfer2/_src/predict2/action/inference/inference_pipeline.py` 与 `docs/inference.md`。
+
 ```mermaid
 sequenceDiagram
     autonumber

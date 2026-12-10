@@ -84,9 +84,9 @@ flowchart LR
 | TensorRT FP8 | ~54 ms | cosine 更稳 |
 | TensorRT FP8 + NVFP4 | ~49 ms | 教程推荐最快路径 |
 
-### 源码运行时序图
+## 源码运行时序图
 
-对齐教程 **TensorRT 推理 + 可选 WebSocket serve**（Thor 部署脚本在 pin commit + `download.sh` 之后）：
+对齐教程 **TensorRT 推理 + 可选 WebSocket serve**（基于 [`Physical-Intelligence/openpi`](https://github.com/Physical-Intelligence/openpi) pin commit `15a9616` / 最新核查 `215abfb2` 与 `download.sh` 注入的 Thor 部署脚本）：
 
 ```mermaid
 sequenceDiagram

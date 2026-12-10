@@ -10,6 +10,8 @@
 - **论文：** <https://arxiv.org/abs/2607.08575>
 - **许可：** Apache-2.0
 - **入库日期：** 2026-07-23
+- **通读：** 已完成
+- **核对范围：** 已核查 `Youi-FabriX/FabriVLA@95609d27` 目录（18 files）、`fabri-vla/src/train.py` 与 `evaluations/metaworld/evaluate_mt50.py`。
 - **一句话说明：** FabriVLA 官方训练/评测代码：InternVL3.5-1B + gated self-attention flow-matching 动作头 + shallow layer fusion；LeRobot 格式 Meta-World 数据；DeepSpeed ZeRO-2 + FP32 master weights 单阶段联合微调；`evaluations/metaworld/evaluate_mt50.py` 复现 MT50。
 - **沉淀到 wiki：** [FabriVLA（论文实体）](../../wiki/entities/paper-fabrivla.md)
 

@@ -3,6 +3,8 @@ type: entity
 tags: [rl, mujoco, mjlab, locomotion, sim2real, pollen-robotics, pollen, onnx, bam, reward-design]
 status: complete
 updated: 2026-11-18
+original:
+  - ../../sources/repos/microduck_rl.md
 related:
   - ./pollen-microduck.md
   - ./motrix.md
@@ -52,7 +54,9 @@ summary: "Microduck 的 mjlab + PPO 训练仓：共享 61 维观测、BAM XL330�
 
 ## 核心原理
 
-### 源码运行时序
+## 源码运行时序图
+
+> 源码依据：[`pollen-robotics/microduck_rl@5cb94acc`](https://github.com/pollen-robotics/microduck_rl/tree/5cb94acc) 训练与导出脚本 `scripts/export.py`、`scripts/infer_policy.py` 及 `mjlab`（[`mujocolab/mjlab@447b0edb`](https://github.com/mujocolab/mjlab/tree/447b0edb)）入口。
 
 ```mermaid
 sequenceDiagram

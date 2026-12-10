@@ -10,6 +10,8 @@
 - **Stars：** ~1.1k（2026-09）
 - **许可证：** Apache-2.0（Khronos 标准实现组件常见许可）
 - **入库日期：** 2026-09-27
+- **通读：** 已完成
+- **核对范围：** 已核查 `KhronosGroup/OpenXR-SDK@24a1f2b9` 目录（432 files）与 OpenXR Loader / 示例构成。
 - **一句话说明：** 官方 **OpenXR Loader** 与生成头文件/源码：应用链到系统已安装的 Conformant runtime；含示例与构建脚本，是 C/C++ 直接对接 OpenXR 的默认起点。
 - **沉淀到 wiki：** 是 → [`wiki/entities/openxr.md`](../../wiki/entities/openxr.md)
 

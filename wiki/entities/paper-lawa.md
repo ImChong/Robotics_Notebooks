@@ -15,8 +15,11 @@ tags:
   - nus
   - buaa
 status: complete
-updated: 2026-10-06
 arxiv: "2608.24882"
+updated: 2026-12-10
+original:
+  - ../../sources/papers/lawa_arxiv_2608_24882.md
+  - ../../sources/repos/lawa.md
 related:
   - ../concepts/world-action-models.md
   - ../concepts/latent-imagination.md
@@ -90,10 +93,37 @@ DINOv2 帧差量化 + 下一帧重建；辅助 **SAM 2 自动掩码** 把码偏�
 
 | 项 | 说明 |
 |----|------|
-| 源码运行时序图 | **不适用**（GitHub 仅项目页，无可运行训练/推理入口） |
 | 部署形态 | 推理不生成未来观测；延迟介于 Fast 与 Joint 之间 |
 | 预训练杠杆 | 没有 ego 视频时不要指望 latent 分支自动赢 Joint |
 | 功能检验 | 推理扰动 latent（高斯 / 时序打乱）会把 RoboCasa full 从 80.8% 打到 52–56%——动作头确实在用这条通路 |
+
+## 源码运行时序图
+
+对齐已开源官方仓 [`getterupper/LAWA`](https://github.com/getterupper/LAWA)（`6779e033`，MIT）中训练入口 `scripts/train.py`（`lawa.runtime.run_training`）与 RoboCasa 评估服务端入口 `scripts/eval_robocasa.sh` / `experiments/robotcasa/deployment/model_server/server_policy.py`（注：`laq/` 仅含冻结 tokenizer 与 checkpoint loader，LAQ 预训练与 Hugging Face 权重仍标记 `Coming soon`）：
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant User as 开发者
+  participant Pre as scripts/precompute_text_embeds.py
+  participant Train as scripts/train.py<br/>(lawa.runtime.run_training)
+  participant Trainer as Wan22Trainer + LAQ
+  participant Eval as scripts/eval_robocasa.sh
+  participant Srv as server_policy.py<br/>(LAWAServerPolicyAdapter)
+  participant Sim as RoboCasa Env
+
+  User->>Pre: 缓存指令文本嵌入
+  User->>Train: accelerate launch scripts/train.py task=robocasa_full
+  Train->>Trainer: Wan2.2-TI2V + 冻结 LAQ 联合去噪训练
+  Trainer-->>User: runs/ checkpoint
+  User->>Eval: bash eval_robocasa.sh ckpt stats.json
+  Eval->>Srv: 拉起 WebsocketPolicyServer
+  loop 每轮控制 chunk
+    Sim->>Srv: 当前观测 + 指令
+    Srv->>Srv: 去噪 latent intention + 动作块 (丢弃未来视频)
+    Srv-->>Sim: action_chunk
+  end
+```
 
 ## 实验与评测
 

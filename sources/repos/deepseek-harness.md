@@ -7,7 +7,8 @@
 - **npm：** `@deepseek-ai/dsh`（`npx @deepseek-ai/dsh web`）
 - **Python SDK：** `deepseek-harness-sdk`（`from deepseek_harness import DeepSeekHarness`）
 - **项目页：** 无独立 `*.github.io` / 产品站；文档在仓内 `docs/` + `website/`（VitePress）
-- **入库日期：** 2026-08-13
+- **入库日期：** 2026-08-13（2026-12-10 核查快照 [`da0d9842`](https://github.com/deepseek-ai/deepseek-harness/tree/da0d9842) `apps/cli/src/bin.ts` 与 `packages/core`）
+- **通读：** 已完成
 - **一句话说明：** DeepSeek 官方 **插件化 agent harness**：一切皆插件，内核为 vendored [Cordis](https://github.com/cordiverse/cordis)；提供 Web UI、headless CLI、Python SDK 与 ACP。
 - **沉淀到 wiki：** 是 → [`wiki/entities/deepseek-harness.md`](../../wiki/entities/deepseek-harness.md)
 

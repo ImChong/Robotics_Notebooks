@@ -91,6 +91,10 @@ flowchart TD
 
 课内把栈写成：OpenUSD → Omniverse → Isaac Sim → Isaac Lab。Sim 管 **资产、物理、渲染**；Lab 管 **任务设计**：读状态、加噪声、做成观测、包一层 RL/IL 库、把动作写回 Sim。
 
+## 源码运行时序图
+
+> 源码依据：核查课程依赖的底层框架 [`isaac-sim/IsaacLab@35cd43bd`](https://github.com/isaac-sim/IsaacLab/tree/35cd43bd)（`scripts/reinforcement_learning/train.py`、`play.py`、`ManagerBasedRLEnv`）；课程自身仅提供文档与外部模板脚手架。
+
 ```mermaid
 sequenceDiagram
     autonumber

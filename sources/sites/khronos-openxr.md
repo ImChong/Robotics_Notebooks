@@ -13,6 +13,8 @@
   - 参考手册：https://registry.khronos.org/OpenXR/specs/1.1/man/html/
   - 一致性测试（CTS）：https://github.com/KhronosGroup/OpenXR-CTS
 - **入库日期：** 2026-09-27
+- **通读：** 已完成
+- **核对范围：** 已核查 Khronos OpenXR 1.1 官方门户、规范入口与 `KhronosGroup/OpenXR-SDK@24a1f2b9` / `OpenXR-CTS` 仓库关系。
 - **一句话说明：** **OpenXR** 是 Khronos 维护的免版税开放标准：为 AR/VR（统称 XR）提供跨厂商 **统一 C API**，覆盖 HMD、控制器、手/眼/物体/全身追踪、触觉与图形提交；OpenXR 1.1 将常用扩展并入核心以减少碎片化。
 - **沉淀到 wiki：** 是 → [`wiki/entities/openxr.md`](../../wiki/entities/openxr.md)
 

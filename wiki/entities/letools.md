@@ -13,6 +13,9 @@ tags:
   - ros
 status: complete
 updated: 2026-11-15
+original:
+  - ../../sources/repos/letools-learning.md
+  - ../../sources/repos/letools_opensource.md
 related:
   - ./leju-robotics.md
   - ./openlet.md
@@ -142,6 +145,10 @@ python3 apps/test_upper_init/run_behavior_tree_json.py \
 | 外部模型 | `kuavo_model/external_models/`：先起 server，再 `inference.policy_type: client` |
 
 `--mode simple` 先读 `total/_total.yaml` 再被短 yaml 覆盖；多卡用 `--launcher accelerate`。末端与平台必须在转换/部署配置里对齐（4pro/5/5w × 夹爪类型），否则关节维与归一化会 silently 错位。
+
+## 源码运行时序图
+
+> 源码依据：[`LejuRobotics/LeTools-Learning@8647bc58`](https://github.com/LejuRobotics/LeTools-Learning/tree/8647bc58) 入口 `kuavo_data/CvtRosbag2Lerobot.py`、`kuavo_model/train.py`、`kuavo_deploy/eval.py`；上位机原子技能/行为树栈见 [`LejuRobotics/letools_opensource@08a02118`](https://github.com/LejuRobotics/letools_opensource/tree/08a02118)。
 
 ```mermaid
 sequenceDiagram

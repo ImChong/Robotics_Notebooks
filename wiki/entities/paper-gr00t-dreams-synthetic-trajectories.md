@@ -70,9 +70,9 @@ flowchart LR
 - [视频生成与编辑](../methods/video-generation-workflow.md)：先检查输入格式。公开转换器的 `--cosmos_predict2` 按 93 帧、16 FPS 建时间戳，并以零填充初始化动作；不经 IDM 写标签的中间数据不能当作动作真值。
 - 固定提交的 `dump_idm_actions.py` 静态核查发现：并发预取按 `as_completed` 收集，再按顺序写步号。并发完成顺序不保证等于帧顺序。复现时先测帧与标签映射；本次未执行 GPU 路径，未测其发生率或影响。
 
-### 源码运行时序图
+## 源码运行时序图
 
-对应公开仓的 GR-1 路径，不是 NVIDIA 内部 N1.5 配置；上游环境与权重需另行加载。
+对应公开仓 [`NVIDIA/GR00T-Dreams`](https://github.com/NVIDIA/GR00T-Dreams)（`ec3881d4`）的 GR-1 路径（`IDM_dump/dump_idm_actions.py`），不是 NVIDIA 内部 N1.5 配置；上游环境与权重需另行加载。
 
 ```mermaid
 sequenceDiagram

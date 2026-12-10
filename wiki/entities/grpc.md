@@ -2,7 +2,9 @@
 type: entity
 tags: [middleware, rpc, grpc, networking, systems-engineering, google, cncf]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
+original:
+  - ../../sources/repos/grpc.md
 related:
   - ../concepts/remote-procedure-call.md
   - ../concepts/ros2-basics.md
@@ -53,6 +55,10 @@ summary: "gRPC：CNCF 孵化中的高性能 RPC 框架；Protobuf IDL + HTTP/2�
 | API 风格 | 同步阻塞 ≈ 过程调用；异步适合网络现实 |
 | 传输 | 抽象双向消息流 → 映射到 HTTP/2 streams |
 | 横切 | Deadline、metadata、cancellation、channel 状态 |
+
+## 源码运行时序图
+
+对齐 [`grpc/grpc`](https://github.com/grpc/grpc)（`02bc3446`）共享 C++ 核心 `src/core` 与多语言 stub / HTTP/2 传输栈的调用链路：
 
 ```mermaid
 sequenceDiagram

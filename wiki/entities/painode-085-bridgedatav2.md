@@ -8,7 +8,9 @@ tags:
 - awesome-world-action-models-rcl
 - rcl-wam-catalog
 status: complete
-updated: 2026-11-15
+updated: 2026-12-10
+original:
+  - ../../sources/repos/pai_awesome_dataset_085_bridgedata-v2.md
 code: https://github.com/rail-berkeley/bridge_data_v2
 summary: Diverse manipulation behaviours designed to support broad generalisation.
 related:
@@ -83,12 +85,15 @@ Diverse manipulation behaviours designed to support broad generalisation.
 |------|------|
 | 官方入口 | <https://rail-berkeley.github.io/bridgedata/> |
 | 代码/仓库 | <https://github.com/rail-berkeley/bridge_data_v2> |
-| 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
+| 开源核查 | **已开源**（`rail-berkeley/bridge_data_v2@bc60a35b`，51 files；主要是数据结构与 JAX/Flax 示范训练/数据处理脚本） |
 | 数据模态 | **多视角 RGB（部分含深度）+ 自然语言指令 + 末端执行器动作**（WidowX 机械臂真机遥操作）（据官方简介，以官方文档 / 数据卡为准） |
 | 重定向就绪度 | **需适配**：真机操作演示自带动作标签，同构机型可直接训练；换本体须核对动作空间（末端位姿 vs 关节）与夹爪定义后再重定向（据清单与官方简介判断，以官方文档 / 数据卡为准） |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
+
+## 源码运行时序图
+
+**不适用**（BridgeData V2 核心为大规模真实机械臂操作数据集与基准规范；[`rail-berkeley/bridge_data_v2`](https://github.com/rail-berkeley/bridge_data_v2) `bc60a35b` 主要提供数据集加载/格式转换脚本与参考 JaxRL 训练示例，而非独立策略框架单入口）。
 
 ## 机制与架构图
 

@@ -11,6 +11,8 @@
 - **JS 仓：** <https://github.com/langchain-ai/langgraphjs>
 - **许可：** MIT（以仓库 `LICENSE` 为准）
 - **入库日期：** 2026-09-29
+- **通读：** 已完成
+- **核对范围：** 已核查 `langchain-ai/langgraph@65bed234` 仓库与 `libs/langgraph/langgraph/graph/state.py` 入口。
 - **一句话说明：** **有状态 agent 的低层编排框架**：持久执行、人机回路、短期/长期记忆；面向长时 workflow 与 production deployment（常与 LangSmith 联用）。
 
 ## 开源边界

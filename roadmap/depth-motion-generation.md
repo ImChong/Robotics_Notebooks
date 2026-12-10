@@ -121,6 +121,7 @@ flowchart LR
 - [HY-Motion vs GENMO vs Kimodo 选型对比](../wiki/comparisons/hy-motion-vs-genmo-vs-kimodo.md) — 谱系主入口
 - [Guided Motion Diffusion](../wiki/entities/paper-notebook-guided-motion-diffusion-for-controllable-human-m.md) 与 [OmniControl](../wiki/entities/paper-notebook-omnicontrol-control-any-joint-at-any-time-for-hu.md) — 可控生成机制
 - [Flexible Motion In-betweening](../wiki/entities/paper-notebook-flexible-motion-in-betweening-with-diffusion-mod.md) — 关键帧补全
+- [Being-M0.5](../wiki/entities/paper-notebook-being-m0-5-a-real-time-controllable-vision-langu.md)（arXiv:2508.07863）— 部位感知残差量化（PRQ4）+ 500 万动作序列 HuMo100M 数据集；4-bit `llama.cpp` 实时生成，官方代码仓未开放。
 
 ### 学完输出什么
 - 一个跑通的文本-动作生成 demo 与生成质量的定性判断标准

@@ -8,7 +8,8 @@
 - **链接：** https://gymnasium.farama.org/
 - **代码仓库：** https://github.com/Farama-Foundation/Gymnasium
 - **前身：** OpenAI Gym（Gymnasium 为社区维护的延续 fork）
-- **入库日期：** 2026-06-28
+- **入库日期：** 2026-06-28（2026-12-10 核查快照 [`87e6a07d`](https://github.com/Farama-Foundation/Gymnasium/tree/87e6a07d) `README.md` 与 `gymnasium/core.py`）
+- **通读：** 已完成
 - **一句话说明：** 定义单智能体 RL 环境与训练代码之间的标准 Python 接口（`make` / `reset` / `step` / `render`），并附带经典控制、MuJoCo、Atari 等参考环境；多智能体场景由姊妹项目 PettingZoo 覆盖。
 - **沉淀到 wiki：** 是 → [`wiki/entities/gymnasium.md`](../../wiki/entities/gymnasium.md)
 

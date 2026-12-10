@@ -43,6 +43,7 @@ related:
 - ../tasks/locomotion.md
 original:
 - ../../sources/papers/robodojo_arxiv_2607_04434_reading_rdx7.md
+- ../../sources/repos/robodojo.md
 sources:
 - ../../sources/papers/robodojo_arxiv_2607_04434.md
 - ../../sources/papers/coap_embodied_turing_machines_arxiv_2610_12369.md
@@ -181,35 +182,31 @@ flowchart TB
 | **种子与布局** | 公开布局可本地复现；官方榜另做隐藏布局一致性检查 |
 | **上榜路径** | 云评测通过 → XPolicyLab PR 附 checkpoint 下载脚本 → 公布视频 → verified 榜 |
 
-### 源码运行时序（评测闭环）
+## 源码运行时序图
 
 ```mermaid
 sequenceDiagram
   autonumber
-  participant User as 用户/提交方
-  participant XP as XPolicyLab policy/NAME
-  participant PS as Policy Server ws
-  participant RD as RoboDojo eval client
+  participant User as 提交方 / CLI (scripts/robodojo.sh)
+  participant Eval as run_policy_eval.sh
+  participant XP as XPolicyLab Policy Server (ws)
+  participant RD as TaskEnv / RobotManager / CameraManager
   participant Sim as Isaac Sim / RealEval
-  participant LB as Leaderboard
 
-  User->>XP: install.sh / 加载 checkpoint
-  User->>XP: eval.sh + deploy.yml
-  XP->>PS: 启动 server
-  PS->>RD: 注册 / 等待观测
-  RD->>Sim: 加载任务与布局 seed
+  User->>Eval: bash scripts/robodojo.sh eval / benchmark
+  Eval->>XP: 启动策略服务端（conda env + deploy.yml）
+  Eval->>RD: 启动仿真客户端（加载 task/RoboDojo/*.yaml 与 env_cfg）
+  RD->>Sim: 初始化 InteractiveSceneCfg、SceneManager 与 seed
   loop episode
-    Sim->>RD: obs
-    RD->>PS: update_obs
-    PS->>RD: get_action chunk
-    RD->>Sim: 执行动作
+    Sim->>RD: CameraManager / 物理观测状态
+    RD->>XP: WebSocket 发送 obs（update_obs）
+    XP-->>RD: 返回 action chunk（get_action）
+    RD->>Sim: ControlSeq 步进执行并监测 contact/placement
   end
-  RD->>User: 结果产物 / summarize
-  Note over User,LB: Verified 上榜：云管线+hidden layout后<br/>经 XPolicyLab 开源训推与权重并公布视频
-  User->>LB: 官方公布 verified 条目
+  RD-->>User: 输出 _result.json（summarize / VLM rubric 汇总）
 ```
 
-关键复现路径：以 [XPolicyLab README](https://github.com/XPolicyLab/XPolicyLab) 的 `demo_policy` 与 [RoboDojo 文档 Usage](https://robodojo-benchmark.com/doc/usage/) 为准；官方榜分以云评测管线为准，本地分数用于迭代。
+> 源码依据：[`RoboDojo-Benchmark/RoboDojo@a2bf7a7e`](https://github.com/RoboDojo-Benchmark/RoboDojo/tree/a2bf7a7e) 根目录 `scripts/robodojo.sh`、`scripts/internal/run_policy_eval.sh` 与 `env/environment/task_env.py`（`TaskEnv`），策略端适配见 [`XPolicyLab`](./xpolicylab.md)；官方榜分仍须经云评测管线与 hidden layout 验证。
 
 ## 局限与风险
 

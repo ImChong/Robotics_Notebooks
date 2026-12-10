@@ -63,9 +63,9 @@ flowchart LR
 
 代码块首行的 Mermaid 是 Markdown 围栏的语言标记；下一行的 flowchart LR 才是 Mermaid 图表定义。节点 ID（如 A、B、C）用于连线，方括号内文本作为显示标签。
 
-### 源码运行时序图
+## 源码运行时序图
 
-下图对照官方主库 `packages/mermaid/src/mermaid.ts`、`packages/mermaid/src/mermaidAPI.ts`，以网页 `mermaid.run()` 的执行路径为例；CLI 导出是独立项目的另一条入口。
+下图对照官方主库 [`mermaid-js/mermaid`](https://github.com/mermaid-js/mermaid)（`b0511683`）`packages/mermaid/src/mermaid.ts`、`mermaidAPI.ts`（注：新版包结构亦将核心 API 重构至 `api.ts`），以网页 `mermaid.run()` 的执行路径为例；CLI 导出是独立项目的另一条入口。
 
 ```mermaid
 sequenceDiagram

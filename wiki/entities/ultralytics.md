@@ -116,7 +116,9 @@ flowchart TB
 | 许可 | 内部工具/闭源量产：**先过法务**（AGPL vs Enterprise） |
 | 对照选型 | 要 **无 NMS + DINOv2 域迁移** 时评估 [RF-DETR](./rf-detr.md) |
 
-### 源码运行时序（推理 / 训练 / 导出）
+## 源码运行时序图
+
+> 源码依据：[`ultralytics/ultralytics@7124f21d`](https://github.com/ultralytics/ultralytics/tree/7124f21d) `ultralytics/engine/model.py`（`Model` 统一入口）、`predictor.py` 与 `trainer.py`。
 
 ```mermaid
 sequenceDiagram

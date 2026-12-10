@@ -13,6 +13,8 @@
 - **API 文档（Python）：** https://www.tensorflow.org/api_docs/python
 - **核心代码：** https://github.com/tensorflow/tensorflow
 - **入库日期：** 2026-06-25
+- **通读：** 已完成
+- **核对范围：** 已核查 `tensorflow/tensorflow@8e2f3a48` README 与 `tensorflow/lite/python/`（`convert.py`、`interpreter.py`）边端转化入口。
 - **一句话说明：** 由 Google Brain 团队发起、现由社区维护的 **端到端开源机器学习平台**；以 **Keras 高层 API** 降低建模门槛，并通过 **TFX / LiteRT / TensorFlow.js** 等子项目覆盖 **生产 MLOps、移动与边端、浏览器** 等部署形态；在机器人栈中常见于 **嵌入式推理（TFLite/LiteRT）** 与部分 **感知/RL 遗留代码**。
 - **沉淀到 wiki：** [TensorFlow](../../wiki/entities/tensorflow.md)
 

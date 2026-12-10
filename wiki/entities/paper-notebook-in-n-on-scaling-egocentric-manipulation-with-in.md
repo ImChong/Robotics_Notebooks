@@ -2,7 +2,9 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, humanoid, manipulation, egocentric, human-video, vla, co-training, ucsd, unitree, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
+original:
+  - ../../sources/papers/humanoid_pnb_in-n-on.md
 arxiv: "2511.15704"
 code: https://github.com/XiongyiCai/Human0
 related:
@@ -153,9 +155,17 @@ In-N-On 要：一套**可扩展配方**（野外 + 任务对齐）+ 数据集 + 
 - **不能仅靠人类数据学新行为**：需要至少少量机器人演示；1-shot 倾倒只有 5/20。
 - **on-task 数据仍需专门采集**：20+ 小时任务对齐数据是鲁棒性的来源，换任务就要重录。
 - **训练成本**：基座训练 8×H200；后训练可单卡，但依赖基座权重。
-- **开源边界**：仓库、数据、模型均已发布，但 README 未给运行命令；源码运行时序图 **不适用**（无可辨识的训练 / 部署入口）。
 
-## 与其他页面的关系
+## 工程实践
+
+- 数据集（`XiongyiC/PHSD`）与策略模型权重（`XiongyiC/Human0`）已上线 Hugging Face，训练配方分 in-the-wild 预训练与 on-task 人机混合后训练。
+- 官方代码仓库 [`XiongyiCai/Human0`](https://github.com/XiongyiCai/Human0)（`18874505`）目前仅含 `README.md`、`LICENSE` 与两段展示视频（共 4 files），尚未放出训练/部署脚本。
+
+## 源码运行时序图
+
+**不适用**（截至 2026-12-10 复核，[`XiongyiCai/Human0`](https://github.com/XiongyiCai/Human0) `18874505` 仅有展示 README 与视频资产，无可辨识的训练、微调或机器人部署代码入口）。
+
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-06-manipulation](../overview/paper-notebook-category-06-manipulation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

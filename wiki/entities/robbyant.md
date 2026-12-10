@@ -370,6 +370,10 @@ flowchart LR
 | LingBot-VLA 1.0 | [2601.18692](https://arxiv.org/abs/2601.18692) | [lingbot-vla](https://github.com/robbyant/lingbot-vla) | [vla-4b](https://huggingface.co/robbyant/lingbot-vla-4b) | [link](https://technology.robbyant.com/lingbot-vla) |
 | LingBot-VLA 2.0 | [2607.06403](https://arxiv.org/abs/2607.06403) | [lingbot-vla-v2](https://github.com/robbyant/lingbot-vla-v2) | [vla-v2-6b](https://huggingface.co/robbyant/lingbot-vla-v2-6b) | [link](https://technology.robbyant.com/lingbot-vla-v2) |
 
+## 源码运行时序图
+
+**不适用**。本页为蚂蚁灵波（Robbyant）公司级全景索引，汇总了 `LingBot-VLA`、`LingBot-VA`、`LingBot-Depth`、`LingBot-Map`、`LingBot-World`、`LingBot-Touch` 等各自独立的模型与代码仓库，公司层面没有单一串联全部产品线的统一可运行程序入口；各开源仓库的真实运行时序已在对应独立实体页分别核对。
+
 ## 局限与风险
 
 - **公司信息有限：** 关于页未写成立时间与融资，本页不引用二手媒体数字。

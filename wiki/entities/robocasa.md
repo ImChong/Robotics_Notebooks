@@ -167,6 +167,30 @@ sequenceDiagram
 | 对标论文 | 报榜数字时写明 RoboCasa 版本与 50 任务协议 |
 | 迁移到 Isaac | 走 Lightwheel [LW-BenchHub](./lw-benchhub-tour.md) / Arena EnvHub，**不是**直接 `import robocasa` 进 Isaac Lab |
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant CLI as demo_tasks.py / collect_demos.py
+  participant Env as robosuite.make / Kitchen (KitchenEnvMeta)
+  participant Sim as MuJoCo / robosuite MjSim
+  participant Wrap as DataCollectionWrapper / EnclosingWallRenderWrapper
+  participant Data as robomimic HDF5 / LeRobot
+
+  CLI->>Env: 创建任务环境（split="pretrain" 或 "target"）
+  Env->>Sim: _setup_model() 加载厨房 MJCF 布局与 Fixture 物体
+  Env->>Wrap: 可选挂载渲染/示范采集封装
+  loop 示范采集或策略评测回合
+    CLI->>Wrap: step(action_dict)（SpaceMouse / 策略动作）
+    Wrap->>Sim: 步进物理与机器人合成控制器
+    Sim-->>CLI: 返回相机观测、本体状态与任务完成标记
+    CLI->>Data: playback_dataset.py / convert_to_robomimic_format 写入示范或导出标注
+  end
+```
+
+> 源码依据：[`robocasa/robocasa@8471065f`](https://github.com/robocasa/robocasa/tree/8471065f) 入口脚本 `robocasa/demos/demo_tasks.py`、`robocasa/scripts/collect_demos.py` 与 `robocasa/environments/kitchen/kitchen.py`（`Kitchen` / `KitchenEnvMeta`）。
+
 ## 与 DexBench 的对照（勿混名）
 
 | | **RoboCasa365** | **[DexBench](./dexbench.md)** |

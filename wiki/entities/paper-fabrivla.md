@@ -2,7 +2,10 @@
 type: entity
 tags: [paper, vla, lightweight-vla, flow-matching, behavior-cloning, manipulation, meta-world, internvl, umac, youibot, mese, lerobot]
 status: complete
-updated: 2026-10-04
+updated: 2026-12-10
+original:
+  - ../../sources/papers/fabrivla_arxiv_2607_08575.md
+  - ../../sources/repos/fabrivla.md
 arxiv: "2607.08575"
 code: https://github.com/Youi-FabriX/FabriVLA
 related:
@@ -100,16 +103,16 @@ flowchart TB
   vel --> exec["反归一化 + receding horizon 执行"]
 ```
 
-### 源码运行时序图
+## 源码运行时序图
 
-对齐 [`Youi-FabriX/FabriVLA`](https://github.com/Youi-FabriX/FabriVLA) README：`accelerate` 训练与 `evaluations/metaworld/evaluate_mt50.py` 评测。
+对齐 [`Youi-FabriX/FabriVLA`](https://github.com/Youi-FabriX/FabriVLA)（`95609d27`）实际代码入口 `fabri-vla/src/train.py`（`accelerate` + DeepSpeed ZeRO-2，`FabriVLAFlowPolicy` / `InternVL3Embedder`）与 `evaluations/metaworld/evaluate_mt50.py`：
 
 ```mermaid
 sequenceDiagram
   autonumber
   actor U as 用户
   participant ACC as accelerate + DeepSpeed
-  participant TR as metawold-vla/src/train.py
+  participant TR as fabri-vla/src/train.py
   participant DS as LeRobot Meta-World 数据
   participant VLM as InternVL embedder
   participant AH as action_head<br/>gated SA + FM

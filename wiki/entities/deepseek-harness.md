@@ -11,6 +11,8 @@ tags:
   - open-source
 status: complete
 updated: 2026-09-19
+original:
+  - ../../sources/repos/deepseek-harness.md
 related:
   - ./browserskill.md
   - ./hermes-agent.md
@@ -140,9 +142,9 @@ flowchart TB
   TOOL --> seams
 ```
 
-### 源码运行时序图
+## 源码运行时序图
 
-对齐官方 [agent-lifecycle](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/agent-lifecycle.md)：一个 **turn** 含零个或多个 **step**（一次模型请求 + 其工具调用）。`turn/*`、`step/*`、`user/message`、`assistant/*`、`tool/*` 是可回放的 session 事件；`agent/*` 与 `tools/*` 是运行中扩展点。
+对齐官方 [`deepseek-ai/deepseek-harness@da0d9842`](https://github.com/deepseek-ai/deepseek-harness/tree/da0d9842) 入口 `apps/cli/src/bin.ts`（`runCli` → `profile-boot.ts` `runProfile`）与 [agent-lifecycle](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/agent-lifecycle.md)：一个 **turn** 含零个或多个 **step**（一次模型请求 + 其工具调用）。`turn/*`、`step/*`、`user/message`、`assistant/*`、`tool/*` 是可回放的 session 事件；`agent/*` 与 `tools/*` 是运行中扩展点。
 
 ```mermaid
 sequenceDiagram

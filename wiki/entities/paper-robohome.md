@@ -62,6 +62,10 @@ flowchart LR
 - 公开软件的可核验流程只到场景。入口 `scene_workflow.py` 运行 `src/scene_workflow.py`，后者分发建筑壳体、任务场景流水线与渲染进程。核对 `execution_summary.json` 的退出码、最终产物和警告；机器人任务说明文件并非真实执行记录。
 - [Party OS](./party-os.md) 把 RoboHome 列为 Infra 数据生成项目，[RoboParty Lab](https://lab.roboparty.com/) 是研发门户。两者不是论文代码的替代入口。
 
+## 源码运行时序图
+
+对齐 [`Roboparty/RoboHome`](https://github.com/Roboparty/RoboHome)（`890816a0`）中 `scene_workflow.py` 调度链路：
+
 ```mermaid
 sequenceDiagram
   participant U as 调用者

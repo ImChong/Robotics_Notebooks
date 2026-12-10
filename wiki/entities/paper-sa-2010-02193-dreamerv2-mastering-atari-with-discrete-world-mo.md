@@ -85,6 +85,8 @@ flowchart TD
 
 [官方 train.py](https://github.com/danijar/dreamerv2/blob/07d906e9c4322c6fc2cd6ed23e247ccd6b7c8c41/dreamerv2/train.py) 将训练环境步注册为回放写入与学习回调；[agent.py](https://github.com/danijar/dreamerv2/blob/07d906e9c4322c6fc2cd6ed23e247ccd6b7c8c41/dreamerv2/agent.py) 中世界模型和行为更新分别执行。作者报告在单 V100、单环境实例上用不到十天完成 2 亿环境步；约 4680 亿潜状态是模型内部想象，不是额外环境交互。
 
+## 源码运行时序图
+
 ```mermaid
 sequenceDiagram
   participant D as train_driver

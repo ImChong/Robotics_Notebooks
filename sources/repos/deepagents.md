@@ -9,6 +9,8 @@
 - **文档：** <https://docs.langchain.com/oss/python/deepagents/overview>
 - **许可：** MIT
 - **入库日期：** 2026-09-29
+- **通读：** 已完成
+- **核对范围：** 已核查 `langchain-ai/deepagents@019342e8` 中 `libs/deepagents/deepagents/graph.py`（`create_deep_agent`）与多包目录。
 - **一句话说明：** *The batteries-included agent harness* — 基于 **LangGraph** 的开箱 agent：子 agent、可插拔文件系统、上下文摘要、shell、持久 memory、HITL、Skills、MCP/自定义工具。
 
 ## 开源边界

@@ -14,6 +14,8 @@
 - **许可：** Apache-2.0（以仓库 `LICENSE` 为准）
 - **入库日期：** 2026-08-31
 - **复核日期：** 2026-09-30（release **v1.6.12** / GitHub stars ~40k+）
+- **通读：** 已完成
+- **核对范围：** 已核查 `HKUDS/DeepTutor@2f3eada2` 目录（5,472 files）、`deeptutor/api/main.py` 与 `deeptutor/runtime/agentic/` 入口。
 - **一句话说明：** **agent-native 终身个性化辅导工作区**——在统一 capability runtime 下贯通 Chat、测验、研究、可视化、解题、课程、Book、Partner IM 与三层可审计 Memory，并以多引擎 RAG、MCP/CLI Apps 与 EduHub skills 扩展；可 **consult** 本机 Claude Code / Codex / Hermes / OpenClaw 等子代理。
 
 ## 开源状态（步骤 2.5）

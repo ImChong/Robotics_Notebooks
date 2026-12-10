@@ -10,7 +10,8 @@
 - **数据浏览器：** <https://partners.mecka.ai/egoverse>
 - **许可证：** MIT
 - **默认分支：** `main`
-- **入库日期：** 2026-07-24
+- **入库日期：** 2026-07-24（2026-12-10 核查快照 [`9a4194b1`](https://github.com/GaTech-RL2/EgoVerse/tree/9a4194b1) `egomimic/trainHydra.py`）
+- **通读：** 已完成
 - **一句话说明：** EgoVerse 官方仓库：统一 zarr 数据处理、EgoDB/SQL 元数据访问、人–机协同训练（HPT + flow matching BC）与可视化工具；训练入口 `egomimic/trainHydra.py`。
 
 ## 开源边界（入库日核实）

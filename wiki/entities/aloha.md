@@ -6,6 +6,9 @@ title: ALOHA (双臂遥操作硬件)
 tags: [hardware, teleoperation, dual-arm, dataset-collection, deepmind, stanford, google]
 original:
   - ../../sources/papers/aloha_act_reading_arxiv_2304_13705_reading_teleop.md
+  - ../../sources/repos/aloha.md
+sources:
+  - ../../sources/repos/aloha.md
 summary: "ALOHA 是 Tony Z. Zhao 等研究者提出的低成本、开源双臂遥操作硬件系统，与 ACT 配套；原始项目与后续 ALOHA 2 应区分。"
 updated: 2026-11-22
 ---
@@ -71,6 +74,31 @@ flowchart LR
   Sim["RoboTwin 2.0（ALOHA 仿真版本）"] -->|"仿真数据增强"| ACT
 ```
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Op as 操作员
+  participant Run as aloha_scripts/one_side_teleop.py / record_episodes.py
+  participant Master as InterbotixManipulatorXS (Master Arm)
+  participant Puppet as InterbotixManipulatorXS (Follower Arm)
+  participant Env as real_env.py (RealEnv + ImageRecorder)
+  participant HDF5 as episode_*.hdf5
+
+  Op->>Run: prep_robots() 初始化力矩与操作模式并归位
+  Run->>Master: disable gripper torque，等待 press_to_start() 闭合阈值
+  loop 控制周期 DT (50 Hz)
+    Run->>Master: get_arm_joint_positions() / get_arm_gripper_positions()
+    Run->>Run: MASTER2PUPPET_JOINT_FN 映射夹爪角并透传臂关节角
+    Run->>Puppet: set_joint_positions() + set_single_command("gripper", ...)
+    Env->>Puppet: step(action) 读取状态与 4 路相机图像
+    Run->>HDF5: record_episodes.py 同步写入 qpos/qvel/action 与观测
+  end
+```
+
+> 源码依据：[`tonyzhaozh/aloha@06369f03`](https://github.com/tonyzhaozh/aloha/tree/06369f03cd8e0a47e16d3a90167853fd33af7557) `aloha_scripts/one_side_teleop.py`（`prep_robots`、`press_to_start`、`teleop`）、`aloha_scripts/record_episodes.py` 与 `aloha_scripts/real_env.py`（来源归档见 [`sources/repos/aloha.md`](../../sources/repos/aloha.md)）。
+
 ## 局限与风险
 
 - 硬件参数与成本以 [原文通读归档](../../sources/papers/aloha_act_reading_arxiv_2304_13705_reading_teleop.md) 为准；ALOHA 2 与 Mobile ALOHA 未纳入该次通读。
@@ -86,6 +114,7 @@ flowchart LR
 - [χ₀ / kai0](paper-kai0.md) — 两套协作双臂（ALOHA 系布局；Piper / ARX X5）上的长时程服装操作
 
 ## 参考来源
+- [ALOHA 官方代码仓库归档](../../sources/repos/aloha.md)
 - [Embodied-AI-Guide](../../sources/repos/embodied-ai-guide.md)
 - [ALOHA 2 项目页归档](../../sources/sites/aloha-2-github-io.md)
 - [ALOHA Project Page](https://tonyzhaozh.github.io/aloha/)

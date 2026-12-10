@@ -107,9 +107,12 @@ flowchart TB
 
 ## 工程实践
 
-- **官方发布形态（2026-11 实查）：** [`sjtuyinjie/Ultra-Fusion`](https://github.com/sjtuyinjie/Ultra-Fusion) 以 **预编译 Debian 包与 Docker** 形式分发——提供 **ROS1 Noetic（v0.1.3，含 Ultra-Fusion-Omni UFO 360° 相机 + LiDAR）** 与 **ROS2 Humble（v0.2.2）** 镜像（`ultrafusion_0.1.3_amd64.deb` / `ultrafusion-ros2_0.2.2_amd64.deb`），统一通过 `uf_node` + YAML 切换 WIO / VIO / LIO / LVIO 与轮速/GNSS 开关。
-- **源码运行时序图说明（不适用）：** 仓库公开 `Dockerfile`、`Dockerfile.ros2` 与 `scripts/`，估计器核心 C++ 源码当前未在仓库内公布，故未绘制 C++ 内部函数级时序图。
+- **官方发布形态（2026-11 实查）：** [`sjtuyinjie/Ultra-Fusion`](https://github.com/sjtuyinjie/Ultra-Fusion)（`9235a960`）以 **预编译 Debian 包与 Docker** 形式分发——提供 **ROS1 Noetic（v0.1.3，含 Ultra-Fusion-Omni UFO 360° 相机 + LiDAR）** 与 **ROS2 Humble（v0.2.2）** 镜像（`ultrafusion_0.1.3_amd64.deb` / `ultrafusion-ros2_0.2.2_amd64.deb`），统一通过 `uf_node` + YAML 切换 WIO / VIO / LIO / LVIO 与轮速/GNSS 开关。
 - **实机部署核查点：** 在启动自定义硬件前，先核实 YAML 内相机内参/外参、GNSS 开关与时间偏移初始边界，并按需开启 PCD 地图导出标志。
+
+## 源码运行时序图
+
+**不适用**（`sjtuyinjie/Ultra-Fusion@9235a960` 仅公开 `Dockerfile`、`Dockerfile.ros2`、`README.md` 与 `scripts/`，并分发预编译 `.deb` 二进制；估计器核心 C++ 源码当前闭源未公开，无法绘制可靠源码级函数调用时序）。
 
 ## 实验与评测（论文报告摘要）
 

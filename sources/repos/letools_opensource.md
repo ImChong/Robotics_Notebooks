@@ -11,7 +11,9 @@
 - **Stars（入库快照）：** 3
 - **创建：** 2026-07-23 · **默认分支：** `main`
 - **许可：** GitHub API **无 SPDX**；README 写「由乐聚机器人维护」，**未**给出 GPL/Apache/MIT 文本
-- **入库日期：** 2026-08-17
+- **入库日期：** 2026-08-17（2026-12-10 核查快照 [`08a02118`](https://github.com/LejuRobotics/letools_opensource/tree/08a02118)）
+- **核对范围：** 通读 `README.md` 与 `adapters/hardware/` 目录分层结构。
+- **通读：** 已完成
 - **一句话说明：** Kuavo **上位机侧**分层框架：`core` 接口 → `adapters` 硬件 → **`skills` 原子技能** → `orchestration` 行为树 → `apps` 示例；支持 dry-run / MuJoCo / 真机。
 
 ## 开源状态（步骤 2.5）

@@ -11,7 +11,8 @@
 - **作者：** Yidan Lu, Yichao Zhong, Liu Zhao, Wanyue Li, Peng Lu（通讯）
 - **年份：** 2026（arXiv v1 2026-05）
 - **硬件：** Unitree G1（真机验证，无部署期显式模式切换）
-- **入库日期：** 2026-05-25（2026-09-20 再核刷新）
+- **入库日期：** 2026-05-25（2026-12-10 通读 PDF `arXiv:2605.18611v1` 全文并复核 `ccrpRepo/AMP_mjlab@6c7a2947`）
+- **通读：** 已完成
 - **开源状态（2026-09-20 步骤 2.5）：** 论文 HTML / abs **无** 官方 GitHub 或项目页 Code 链；**第三方** [AMP_mjlab](../repos/amp_mjlab.md)（`ccrpRepo/AMP_mjlab`）实现 **统一 walk/run/recovery 单策略 + 单判别器 + 分区参考库**，**未实现** 本文 **双判别器 + 投影重力门控**。
 - **一句话说明：** 用**状态相关 AMP（SD-AMP）**在训练期按投影重力门控切换 recovery / 速度条件 locomotion 两个判别器，**三条 LAFAN1 参考片段**即可让**单一策略**在 G1 上统一走、跑与俯卧/仰卧起身，部署为 50 Hz 冻结 ONNX、无运行时 FSM。
 

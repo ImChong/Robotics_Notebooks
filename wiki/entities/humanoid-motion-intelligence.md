@@ -149,7 +149,11 @@ flowchart TB
 | 数据选型 | 先分清原始数据集 / 训练配方 / rollout 日志 / 仿真资产（见上游数据集 README），再打开数据卡核对许可与本体依赖 |
 | 求职准备 | 面经与招聘快照仅作线索；投递前回公司招聘页确认 |
 
-**开源状态（本仓自身，2026-09-10）：** 知识库内容 **已公开**；分层许可见上游 [`LICENSE.md`](https://github.com/RealXiaoze/humanoid-motion-intelligence/blob/main/LICENSE.md)。**无可运行训练入口**（不是算法实现仓）；复现走各论文官方代码链接。源码运行时序图 **不适用**。
+**开源状态（本仓自身，2026-09-10）：** 知识库内容 **已公开**；分层许可见上游 [`LICENSE.md`](https://github.com/RealXiaoze/humanoid-motion-intelligence/blob/main/LICENSE.md)。**无可运行训练入口**（不是算法实现仓）；复现走各论文官方代码链接。
+
+## 源码运行时序图
+
+**不适用**。经核查 [`RealXiaoze/humanoid-motion-intelligence`](https://github.com/RealXiaoze/humanoid-motion-intelligence)（快照 [`ab443e52`](https://github.com/RealXiaoze/humanoid-motion-intelligence/tree/ab443e52531dd3cab3cb884407d55c2ea514402e)，共 916 个文件），仓库内容为结构化 Markdown 知识库、论文逐篇解读与主表索引，仅包含 1 个仓库结构校验脚本 `.github/scripts/validate_public_tree.py`，不提供可运行的机器人算法训练或部署程序；各论文及工程栈的运行时序见对应官方实体页。
 
 ## 局限与风险
 

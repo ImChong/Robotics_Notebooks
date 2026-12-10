@@ -61,7 +61,10 @@ flowchart TD
 - **基准评测定量表现**：
   - **MuJoCo 跨引擎零样本跟踪（AMASS / MotionX 成功率）**：FAST 分别取得 **87.14% / 51.46%**，显着超越同时期强基线 GMT（`77.55% / 38.91%`）与 TWIST2（`72.61% / 31.82%`）；
   - **OOD 快速残差微调与抗遗忘（LaFan1）**：残差适配后在未见 LaFan1 集上取得 **90.60%** 成功率，同时对预训练 AMASS 动作的保持率高达 **96.92%**；并完成 Unitree G1 真实硬件部署。
-- **开源状态核查**：**源码运行时序图：不适用**（截至 2026-11-21，官方仓库 [BeingBeyond/FAST](https://github.com/BeingBeyond/FAST) commit `20c8537` 仅含 `README.md` 与 `docs/` 静态项目页资产，暂无 IsaacGym/MuJoCo MoE-PPO 与残差微调代码；已据此修正早期全景自动归档中的“已开源”误标）。
+
+## 源码运行时序图
+
+**不适用**（截至 2026-12-10 复核，官方仓库 [`BeingBeyond/FAST`](https://github.com/BeingBeyond/FAST) commit `20c85376` 共 33 files，仅含 `README.md` 与 `docs/` 静态项目页资产，暂无 IsaacGym/MuJoCo MoE-PPO 与残差微调代码；已据此修正早期全景自动归档中的“已开源”误标）。
 
 ## 结论
 

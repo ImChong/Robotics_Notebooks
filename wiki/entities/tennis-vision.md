@@ -2,7 +2,9 @@
 type: entity
 tags: [repo, tooling, computer-vision, object-detection, tracking, sports-analytics, tennis, homography, yolo, perception, mit]
 status: complete
-updated: 2026-09-05
+updated: 2026-12-10
+original:
+  - ../../sources/repos/tennis-vision.md
 code: https://github.com/HarshTomar1234/Tennis-Vision
 related:
   - ../queries/robot-perception-stack-selection-loop.md
@@ -99,7 +101,9 @@ flowchart TB
 
 广播窗若含回放/切镜，场地门按中位帧判整段：held-out 14 个 15 s 窗口 **14/14 拒报、0 次编造数字**。剪到连续回合后，5/5 场地与球员门通过。
 
-### 源码运行时序图
+## 源码运行时序图
+
+对齐 [`HarshTomar1234/Tennis-Vision`](https://github.com/HarshTomar1234/Tennis-Vision)（`beef3daf`）中 `cli.py`、`trackers/tracknet_ball_tracker.py` 与 `court_line_detector/court_line_detector.py`。
 
 ```mermaid
 sequenceDiagram

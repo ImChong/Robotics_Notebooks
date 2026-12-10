@@ -62,9 +62,13 @@ flowchart LR
 
 **工作区不等于隔离边界。** 同一机器上的 Git worktree 分开检出目录和分支，不隔离环境变量、挂载、宿主进程或凭据。需要更强隔离时，应选独立执行环境并限制联网与授权，而非把 worktree 当作安全沙箱。
 
-## 工程实践：CLI 启动的静态源码时序
+## 工程实践
 
-以下限定固定提交的「创建 worktree 并启动已配置 Agent」路径，非实测、非所有 Bot 路径。
+在机器人仓库中，建议把文档、测试和仿真回归分到各自分支，指定测试场景及产物，再人工核对 diff 与运行日志。
+
+## 源码运行时序图
+
+以下限定 [`stablyai/orca`](https://github.com/stablyai/orca)（`8039ca42`）的 CLI「创建 worktree 并启动已配置 Agent」静态源码路径，非实测、非所有 Bot 路径。
 
 ```mermaid
 sequenceDiagram

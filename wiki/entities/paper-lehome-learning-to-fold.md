@@ -132,9 +132,9 @@ flowchart TB
   TR --> CKPT
 ```
 
-### 源码运行时序图
+## 源码运行时序图
 
-对齐 [`IliaLarchenko/lehome_solution`](https://github.com/IliaLarchenko/lehome_solution) README 三入口：`run_rl_pipeline.py`、`run_eval.py`、`serve.py` + `record_real_dagger.py`。
+对齐 [`IliaLarchenko/lehome_solution@ca73828d`](https://github.com/IliaLarchenko/lehome_solution/tree/ca73828d) 与赛事底座 [`lehome-official/lehome-challenge@a805ad2f`](https://github.com/lehome-official/lehome-challenge/tree/a805ad2f) README 三入口：`run_rl_pipeline.py`、`run_eval.py`、`serve.py` + `record_real_dagger.py`。
 
 ```mermaid
 sequenceDiagram

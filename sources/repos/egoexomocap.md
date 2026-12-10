@@ -10,7 +10,9 @@
 - **项目页：** <https://siplab.org/projects/EgoExoMoCap>
 - **许可：** MIT
 - **入库日期：** 2026-09-05
-- **一句话说明：** ECCV 2026 Spotlight 官方 GitHub 占位仓；截至 2026-09-05 README 仅声明 **Code coming soon**，尚无可辨识训练/推理脚本或 checkpoint 下载。
+- **通读：** 已完成
+- **核对范围：** 2026-12-10 复核 `eth-siplab/EgoExoMoCap@99576ed5`（57 files，源码已发布），核查 `README.md`、`main_train.py`、`main_test.py`、`models/model_egoexomocap.py` 与 `networks/egoexomocap.py`。
+- **一句话说明：** ECCV 2026 Spotlight 官方源码仓库（MIT）；已发布训练/评测/多视角融合模型与数据预处理脚本，SMPL-H 人体模型需向 MPII 注册获取。
 
 ## 入口速查（对齐 README · 2026-09-05）
 
