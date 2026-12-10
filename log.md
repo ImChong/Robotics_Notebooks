@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-10] ingest | 收录 NVIDIA NemotronLabs VoiceChat v2、工具指标和推理时序
+
 ## [2026-12-10] ingest | 收录 Phycoder 与 WorldScape 3.0 原文、证据边界及预览时序
 
 ## [2026-12-10] ingest | 完成 Batch 10 共 500 个实体节点源码运行时序图、原文通读校验与全量 1-hop 关联页（51/54 可修复页、1-hop 并集 805/806 页）3/3 健康度修复
