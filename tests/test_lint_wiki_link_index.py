@@ -73,5 +73,7 @@ def test_repository_owner_requires_exact_upstream_owner() -> None:
     template = "---\nrepository_owner: {}\ncode: https://github.com/Example/Robot\n---\n"
     assert lw._has_repository_owner(template.format("example"))
     assert not lw._has_repository_owner(template.format("Another"))
-    assert not lw._has_repository_owner(template.format("example").replace("github.com", "example.org"))
+    assert not lw._has_repository_owner(
+        template.format("example").replace("github.com", "example.org")
+    )
     assert not lw._has_repository_owner("No attribution")
