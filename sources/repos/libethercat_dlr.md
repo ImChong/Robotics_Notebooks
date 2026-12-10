@@ -7,7 +7,7 @@
 
 ## 一手核对摘要
 
-URL: https://github.com/robert-burger/libethercat/raw/master/README.md # libethercat [![Build and Publish Debian Package](https://github.com/robert-burger/libethercat/actions/workflows/build-deb.yaml/badge.svg)](https://github.com/robert-burger/libethercat/actions/workflows/build-deb.yaml) [![License: LGPL-V3](https://img.shields.io/badge/license-LGPL--V3-green.svg)](LICENSE) [![Linux](https://img.shields.io/badge/Linux-FCC624?logo=linux&logoColor=black)](#) [![Debian](https://img.shields.io/bad
+URL: <https://github.com/robert-burger/libethercat/raw/master/README.md>；由德国宇航中心（DLR）机器人与机电一体化研究所开源（LGPL v3）。库提供 EtherCAT 主站与从站通信能力，支持 Distributed Clocks、CoE/SoE/FoE 邮箱队列、`INIT -> PREOP -> SAFEOP -> OP` 总线扫描/PDO 映射/FMMU 配置及循环组帧发送 `hw_tx()`，底层支持 `raw socket`、`raw_socket_mmaped`、专用网卡 `file` 驱动以及 `pikeos`。
 
 ## 对 wiki 的映射
 
