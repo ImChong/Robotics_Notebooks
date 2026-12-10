@@ -178,6 +178,7 @@ flowchart LR
 - [SplitAdapter](../wiki/entities/paper-splitadapter-load-aware-loco-manipulation.md)
 - [PushMimic：自适应人形推箱](../wiki/entities/paper-pushmimic.md) — 动态参考增强与单阶段蒸馏；跑台验证仍需动捕与改装平掌。
 - [重箱支点交替搬运](../wiki/entities/paper-pivot-walking-heavy-box-transport.md) — 对照推滑：地面承重、进度相位训练与无箱体观测部署；真机步态迁移不等于能受控停车。
+- [AutoStageRL：视频生成阶段奖励与技能接续](../wiki/entities/paper-autostagerl.md) — 对照基于示范轨迹的训练：视频只提取意图，先检查奖励形状再短训筛选；仿真换本体需分别重训，供给行为与学习策略分开验收。
 - [SMPC-to-RL](../wiki/entities/paper-smpc2rl-loco-manipulation.md) — 仿真 SMPC 当可交互专家数据机，稀疏奖励 offline-to-online FastTD3 接冻结低层；Spot 推箱/扶胎与 G1 推箱真机可部署，策略比教师更快
 - [FetchMan](../wiki/entities/paper-fetchman.md) — MolmoSpaces 15 万场景脚本演示 → BC → Flow-GRPO 突破 BC 天花板；G1 真机 loco-manip 零样本 73.3%；仿真源码、权重与固定 reset 基准已公开
 - [OCLO](../wiki/entities/paper-oclo-online-posture-compliant-loco-manipulation.md) — 不用人体动作数据：从双末端目标在线生成骨盆/躯干姿态，并以力反馈参考偏移实现全身顺应
