@@ -567,6 +567,10 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-10] ingest | 收录 onetake 一镜到底动效与验收脚本
+
+## [2026-12-10] ingest | 补齐下半年动作重定向成果的纵深路线入口
+
 ## [2026-12-10] ingest | 补充 LocoManiLab 的具身模型测评路线入口
 
 ## [2026-12-10] ingest | 收录下半年动作重定向选型与独立项目
