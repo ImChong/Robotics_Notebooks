@@ -61,6 +61,8 @@ flowchart LR
 
 ## 关联页面
 
+- [Freehand](../entities/paper-freehand.md) — 比较少预设的通用工具与不同模型规模，明确外部权限边界不随接口简化而取消。
+
 - [Interoperable Context 公开信](../entities/interoperable-context-letter.md)：跨工具共享上下文的行业倡议；能读到相同资料不等于获得相同的工具权限。
 - [SALMONN-duo](../entities/paper-salmonn-duo.md)：全双工语音前端持续互动，异步后端按需执行工具任务。
 
