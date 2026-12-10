@@ -16,6 +16,7 @@ related:
 original:
   - ../../sources/sites/qiayuan-liao-homepage.md
 sources:
+  - ../../sources/talks/wechat-shima-qiayuan-liao-supermimic-interview-2026-12-10.md
   - ../../sources/sites/qiayuan-liao-homepage.md
 ---
 
@@ -98,6 +99,8 @@ flowchart TD
 - [全身控制](../concepts/whole-body-control.md) · [强化学习](../methods/reinforcement-learning.md)
 
 ## 参考来源
+
+- [石麻笔记：廖洽源 SuperMimic 作者访谈](../../sources/talks/wechat-shima-qiayuan-liao-supermimic-interview-2026-12-10.md)（解释动作跟踪的任务建模、短时展开与长期恢复，也讨论 [Specialist](./specialist-umi.md) 的人类示范采集；行业判断保留为个人观点）。
 
 - [Qiayuan Liao 主页全文与链接核验归档](../../sources/sites/qiayuan-liao-homepage.md)（2026-11-11，记录阅读范围、来源勘误与源码开放边界）。
 - [Walking in Narrow Spaces 原论文](https://arxiv.org/abs/2212.14199v3)；[开源仓库 README](https://github.com/HybridRobotics/quadruped_nmpc_dcbf_duality)。
