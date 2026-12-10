@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-10] ingest | 收录 Dex-DAgger 主动手套纠偏与交还控制
+
 ## [2026-12-10] ingest | 收录 onetake 一镜到底动效与验收脚本
 
 ## [2026-12-10] ingest | 补齐下半年动作重定向成果的纵深路线入口
