@@ -1,6 +1,6 @@
 ---
 type: entity
-status: draft
+status: complete
 project_id: repo-geographiclib-geographiclib
 updated: '2026-12-10'
 tags:
@@ -36,7 +36,23 @@ related:
 
 ## 核心机制与资料入口
 
-本次未从 README 可见段落确认标准运行入口。 已核对范围：上游仓主页和 README 可见段落。
+GeographicLib 的测地线正解从起点、方位和距离求终点；反解从两端坐标求距离。机器人定位常用的 LocalCartesian 是另一套接口：以给定经纬度和椭球高建立原点，将观测转到地心直角坐标，减去原点再旋转到本地东、北、天坐标。经纬度输入为度，椭球高和位置输出为米；不是海拔，也不等于 NED。核对的是 C++ 库接口与官方示例，不代表验证了任一定位算法精度。
+
+### 源码调用时序
+
+```mermaid
+sequenceDiagram
+    participant App as 调用方
+    participant Local as LocalCartesian
+    participant Earth as Geocentric
+    App->>Local: 传入原点经纬度和椭球高
+    Local->>Earth: 计算原点地心坐标
+    Local->>Local: 保存原点和局部旋转
+    App->>Local: Forward 传入观测经纬高
+    Local->>Earth: 转换观测为地心坐标
+    Local->>Local: 减去原点并旋转
+    Local-->>App: 返回局部东、北、天坐标
+```
 
 ## 工程实践
 
@@ -44,7 +60,7 @@ related:
 
 ## 局限
 
-这是基于公开文档的仓库级详情，不是源码通读或运行报告。未安装依赖、下载权重或做仿真、硬件验证；未核对许可条款时也不据此判断可商用。
+本页基于固定版本的上游资料；文档核对不是运行验证。未安装依赖、下载权重或做仿真、硬件验证；未核对许可条款时也不据此判断可商用。
 
 ## 关联页面
 

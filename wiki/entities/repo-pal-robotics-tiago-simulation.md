@@ -1,6 +1,6 @@
 ---
 type: entity
-status: draft
+status: complete
 project_id: repo-pal-robotics-tiago-simulation
 updated: '2026-12-10'
 tags:
@@ -38,7 +38,23 @@ related:
 
 ## 核心机制与资料入口
 
-官方 README 可见入门指引。 已核对范围：上游仓主页和 README 可见段落。
+这是 PAL Robotics 的 TIAGo ROS 2 Humble 仿真启动仓，模型、控制和示例依赖其他包，不是单仓可直接运行的仿真器。启动文件启用模拟时钟、构造资源路径并包含 Gazebo world，随后声明生成机器人与 bringup；导航和 MoveIt 分别由开关启用，公开导航路径才传入相应公开仿真配置。README 推荐 Cyclone DDS 是其环境观察而非所有部署硬性要求。启动图描述 include 和条件，不保证节点就绪顺序；未启动 Gazebo。
+
+### 源码调用时序
+
+```mermaid
+sequenceDiagram
+    participant CLI as ROS 2 launch
+    participant Main as TIAGo 主启动文件
+    participant Sim as Gazebo 与机器人启动
+    participant Apps as 导航或 MoveIt
+    CLI->>Main: 传入机器人与场景配置
+    Main->>Main: 启用模拟时钟并检查公开仿真
+    Main->>Sim: 包含 world、生成与 bringup
+    opt 显式启用导航或规划
+        Main->>Apps: 包含对应的启动描述
+    end
+```
 
 ## 工程实践
 
@@ -46,7 +62,7 @@ related:
 
 ## 局限
 
-这是基于公开文档的仓库级详情，不是源码通读或运行报告。未安装依赖、下载权重或做仿真、硬件验证；未核对许可条款时也不据此判断可商用。
+本页基于固定版本的上游资料；文档核对不是运行验证。未安装依赖、下载权重或做仿真、硬件验证；未核对许可条款时也不据此判断可商用。
 
 ## 关联页面
 

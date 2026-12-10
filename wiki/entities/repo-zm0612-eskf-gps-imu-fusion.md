@@ -1,6 +1,6 @@
 ---
 type: entity
-status: draft
+status: complete
 project_id: repo-zm0612-eskf-gps-imu-fusion
 updated: '2026-12-10'
 tags:
@@ -36,7 +36,27 @@ related:
 
 ## 核心机制与资料入口
 
-本次未从 README 可见段落确认标准运行入口。 文档提及 `config.yaml`，实际路径与依赖以该提交为准。 已核对范围：上游仓主页和 README 可见段落。
+仓库是从记录文件读取数据的 C++ 示例，不是 ROS 在线节点。主程序接收 YAML 和数据目录；运行循环以 50 ms 以内的首对观测初始化，根据队首时间推进 IMU 预测，并在处理 GPS 时按配置执行位置校正。误差状态包含位置、速度、姿态及两类 IMU 偏置。源码的起始速度取自记录中的 true_velocity，因此不能把样例当作完全不依赖参考数据的自主初始化。输出 TUM 格式的融合、GPS 和参考轨迹供离线比较；未运行数据回放。
+
+### 源码调用时序
+
+```mermaid
+sequenceDiagram
+    participant App as gps_imu_fusion
+    participant Flow as ESKFFlow
+    participant Filter as 误差状态滤波器
+    App->>Flow: 读取配置与传感器记录
+    Flow->>Filter: 用首对近时观测初始化
+    loop 两个观测缓冲均未耗尽
+        Flow->>Filter: 按时间推进 IMU 预测
+        opt 到达 GPS 处理分支且启用校正
+            Flow->>Filter: 用位置观测更新误差并注入
+        end
+        opt 处理 GPS 记录
+            Flow->>Flow: 写出三条 TUM 轨迹
+        end
+    end
+```
 
 ## 工程实践
 
@@ -44,7 +64,7 @@ related:
 
 ## 局限
 
-这是基于公开文档的仓库级详情，不是源码通读或运行报告。未安装依赖、下载权重或做仿真、硬件验证；未核对许可条款时也不据此判断可商用。
+本页基于固定版本的上游资料；文档核对不是运行验证。未安装依赖、下载权重或做仿真、硬件验证；未核对许可条款时也不据此判断可商用。
 
 ## 关联页面
 
