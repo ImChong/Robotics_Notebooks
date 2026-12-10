@@ -98,6 +98,8 @@ flowchart LR
 
 ## 关联页面
 
+- [VLM 内部发生了什么](../entities/blog-srinivasan-what-happens-inside-a-vlm.md) — 用无图对照、线性探针与激活补丁把“可读取”与“实际使用”分开。
+
 - [研究蒸馏与公开技术解释（Chris Olah / Distill）](./research-distillation-public-explanations.md) — 解释为什么原文、可视化与因果核验要共同出现；不把职业成长故事当作算法证据。
 - [深度学习基础](./deep-learning-foundations.md)
 - [Neurons as an Interpretable Basis](../entities/paper-neurons-as-interpretable-basis.md)
