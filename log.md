@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-10] ingest | 收录 AutoStageRL 人类视频分阶段奖励与跨本体移动操作
+
 ## [2026-12-10] ingest | 第九批核对与补全 200 个 wiki 实体节点（全部达标 3/3 健康度并补充基于已核验源码或原文核查的源码运行时序图），同步补全第八批与第九批共 794/799 个一跳关联知识页至 3/3 满分（剩余 5 篇为真实闭源或付费墙受阻来源：HWM-0、DeepSeek Harness SuperAgent 与 3 门付费课程摘要）
 
 ## [2026-12-10] ingest | 收录 Science Robotics 机器人学习从行动到交互的观点
