@@ -2,8 +2,11 @@
 type: overview
 tags: [overview, technology-map, nvidia, isaac, isaac-sim, isaac-lab, cosmos, physical-ai, toolchain, sim2real, data-pipeline, deployment]
 status: complete
-updated: 2026-12-09
+updated: 2026-12-10
 related:
+  - ../entities/webdataset.md
+  - ../entities/nvidia-dali.md
+  - ../entities/nvidia-nvdec.md
   - ../entities/isaac-sim.md
   - ../entities/isaac-lab.md
   - ../entities/isaac-lab-arena.md
@@ -156,6 +159,10 @@ flowchart LR
 | 多机器人车队（Mega） | 数字孪生场景、车队任务及传感/执行接口 | 分别检查任务调度和数据时序，不把车队演示当作单机策略成绩或实车安全证明。 |
 
 [Isaac ROS 5.1 发布说明](https://nvidia-isaac-ros.github.io/v/release-5.1/releases/index.html)记录了 G1 的 GR00T 参考架构回归，以及部署侧从 LEAPP 元数据设置输入发布频率和输出轨迹时序的支持。把软件和导出包版本一起固定，不把该版的接口能力直接套到其他发行版或任意机器人上。
+### 数据已备齐但训练卡等数据
+
+先用 [WebDataset](../entities/webdataset.md) 整理训练样本和 I/O；让 [DALI](../entities/nvidia-dali.md) 调度批加载、裁剪、缩放和归一化；视频占比高且设备支持时，用 [NVDEC](../entities/nvidia-nvdec.md) 做解码。三者分别解决存储读取、预处理编排和视频码流解码，不是 Cosmos 策展的替代品，也不是实时机器人策略推理链。参见[机器人学习数据管线](../methods/robot-learning-data-pipelines.md)的对齐与测量口径。
+
 
 ## 局限与风险
 
