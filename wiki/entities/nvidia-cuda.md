@@ -116,6 +116,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [NVIDIA cuGeo 地理空间处理库](./nvidia-cugeo.md) — CUDA 加速的矢量空间 SQL、坐标转换和栅格处理。
+
 - [TensorRT](./tensorrt.md) — 建立在 CUDA 上的推理编译/runtime
 - [NVIDIA Warp](./nvidia-warp.md) — Python JIT 到 CUDA kernel
 - [NVIDIA Jetson](./nvidia-jetson.md) — JetPack 捆绑 CUDA 的机载平台
