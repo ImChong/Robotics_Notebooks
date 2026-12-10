@@ -136,6 +136,7 @@ flowchart LR
 
 #### 推荐读什么
 - [Agentic Manipulation Policies：可编程的智能体机器人操作策略](../wiki/methods/agentic-manipulation-policies.md) — 综述代码生成型、固定原语型、异构路由与结构化演化四类操作代理接口及延时边界。
+- [Freehand](../wiki/entities/paper-freehand.md) — 数字任务上的少预设框架对照；用来思考权限、接口与模型能力，不是真机证据。
 - [RoboAgentLab](../wiki/entities/paper-roboagentlab.md) — 按执行（Acting）、建设（Building）和演进（Evolving）三角色组织智能体机器人平台与 Pi 扩展（`RoboAgentLab/RoboAgentLab` 已开源）。
 - [Apple AMP1：面向机器人操作的智能体策略](../wiki/entities/paper-apple-amp1.md) — 前沿模型在持久 Python 环境中编排感知/几何/轨迹 SDK；记录 RoboLab-120 高成功率背后的 211 s 平均推理耗时与 AMP1+ 练习记忆。
 - [CaP-X：机器人编码智能体统一评测与改进框架](../wiki/entities/paper-agentic-2603-22435.md) — 继承 Code as Policies 思路，提供 CaP-Gym、三轴 CaP-Bench、CaP-Agent0 及可验证环境奖励强化学习 CaP-RL。
