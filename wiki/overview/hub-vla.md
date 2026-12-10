@@ -100,6 +100,7 @@ flowchart TD
 
 ## 关联页面
 
+- [ICLR 2027 机器人 VLA/WAM 研究现状](./iclr-2027-robot-vla-wam-state.md) — 投稿与开放数据的统计口径、智能体和纯策略的评测协议。
 - [VLA / 世界模型 14 篇阅读路线](./vla-wm-reading-roadmap-14-papers-technology-map.md)
 - [统一机器人学习综述](../entities/paper-unified-robot-learning-survey.md) — 表征–VLA–WM 耦合诊断（TMLR 2026）
 - [VLA Open-Source Landscape 2025](./vla-open-source-repro-landscape-2025.md)
