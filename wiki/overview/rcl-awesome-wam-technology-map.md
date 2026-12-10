@@ -163,7 +163,7 @@ flowchart TD
 | 075 | [LLaMA: Open and Efficient Foundation Language Models](../entities/paper-rcl-2302-13971-llama-open-and-efficient-foundation-language-mod.md) |
 | 076 | [Language Models are Few-Shot Learners](../entities/paper-rcl-2005-14165-language-models-are-few-shot-learners.md) |
 | 077 | [Latent Action Pretraining from Videos](../entities/paper-shenlan-wm-03-lapa.md) |
-| 078 | [Learning Transferable Visual Models From Natural Language Supervision](../entities/paper-rcl-ref-6f620ba80d9567d982a6-learning-transferable-visual-models-from-natural.md) |
+| 078 | [Learning Transferable Visual Models From Natural Language Supervision](../entities/paper-clip.md) |
 | 079 | [Mixture-of-Transformers: A Sparse and Scalable Architecture for Multi-Modal Foundation Mod](../entities/paper-rcl-ref-c3cbdc6867eb310bf60b-mixture-of-transformers-a-sparse-and-scalable-ar.md) |
 | 080 | [Neural Discrete Representation Learning](../entities/paper-rcl-1711-00937-neural-discrete-representation-learning.md) |
 | 081 | [PaLM-E: An Embodied Multimodal Language Model](../entities/paper-palm-e-embodied-language-model.md) |
@@ -621,7 +621,7 @@ flowchart TD
 | 498 | [Towards Surgical World-Action Modeling: A Preliminary Joint Visual-Trajectory Forecasting ](../entities/paper-rcl-2608-20284-towards-surgical-world-action-modeling-a-prelimi.md) |
 | 499 | [Towards a Generalizable Bimanual Foundation Policy via Flow-based Video Prediction](../entities/paper-rcl-2505-24156-towards-a-generalizable-bimanual-foundation-poli.md) |
 | 500 | [UNIVERSE: Unified Video Action Models for Autonomous Driving with Flexible Mask-Modulated ](../entities/paper-rcl-2607-05133-universe-unified-video-action-models-for-autonom.md) |
-| 501 | [Uncertainty-Aware Robotic World Model Makes Offline Model-Based Reinforcement Learning Wor](../entities/paper-rcl-ref-024007cef3657e49b45b-uncertainty-aware-robotic-world-model-makes-offl.md) |
+| 501 | [Uncertainty-Aware Robotic World Model Makes Offline Model-Based Reinforcement Learning Wor](../entities/paper-sa-2504-16680-rwm-o-offline-robotic-world-model-learning-robot.md) |
 | 502 | [Understanding and Mitigating the Video-Action Generalization Gap via Temporal Ratio](../entities/paper-rcl-2607-08127-understanding-and-mitigating-the-video-action-ge.md) |
 | 503 | [Uni-World VLA: Interleaved World Modeling and Planning for Autonomous Driving](../entities/paper-rcl-2603-27287-uni-world-vla-interleaved-world-modeling-and-pla.md) |
 | 504 | [UniDrive-WM: Unified Understanding, Planning and Generation World Model for Autonomous Dri](../entities/paper-rcl-2601-04453-unidrive-wm-unified-understanding-planning-and-g.md) |
@@ -630,7 +630,7 @@ flowchart TD
 | 507 | [Unified Video Action Model](../entities/paper-shenlan-wm-10-uva.md) |
 | 508 | [Unified Video-Action Joint Denoising for Dexterous Action and Data Generation](../entities/paper-rcl-2606-03868-unified-video-action-joint-denoising-for-dextero.md) |
 | 509 | [Unified World Models: Coupling Video and Action Diffusion for Pretraining on Large Robotic](../entities/paper-shenlan-wm-08-uwm.md) |
-| 510 | [Unleashing Large-Scale Video Generative Pre-training for Visual Robot Manipulation](../entities/paper-rcl-ref-e1a2abbaffcea1e2e971-unleashing-large-scale-video-generative-pre-trai.md) |
+| 510 | [Unleashing Large-Scale Video Generative Pre-training for Visual Robot Manipulation](../entities/paper-shenlan-wm-09-gr1.md) |
 | 511 | [V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning](../entities/paper-vjepa2.md) |
 | 512 | [VAG: Dual-Stream Video-Action Generation for Embodied Data Synthesis](../entities/paper-rcl-2604-09330-vag-dual-stream-video-action-generation-for-embo.md) |
 | 513 | [VAMPO: Policy Optimization for Improving Visual Dynamics in Video Action Models](../entities/paper-rcl-2603-19370-vampo-policy-optimization-for-improving-visual-d.md) |

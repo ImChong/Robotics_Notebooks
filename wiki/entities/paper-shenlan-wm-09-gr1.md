@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, world-models, shenlan-survey, open-source, bytedance]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-10
 arxiv: "2312.13139"
 venue: ICLR 2024
 summary: "GPT 风格端到端预测动作+未来图像；大规模视频预训练后机器人微调。"
@@ -13,12 +13,18 @@ related:
   - ../overview/robot-world-models-training-loop-taxonomy.md
   - ../methods/generative-world-models.md
   - ../concepts/world-action-models.md
+  - ./paper-rcl-wam-robot-learning-control-survey.md
+  - ../overview/rcl-awesome-wam-technology-map.md
+  - ../overview/humanoid-motion-intelligence-day5-world-models-decision.md
 sources:
   - ../../sources/papers/shenlan_wm_survey_09_gr1.md
   - ../../sources/papers/shenlan_world_models_15_reference_catalog.md
   - ../../sources/blogs/wechat_shenlan_world_models_15_open_source_2026.md
   - ../../sources/repos/gr-1.md
   - ../../sources/repos/paper_shenlan_wm_09_gr1.md
+  - ../../sources/papers/rcl_awesome_wam_ref_e1a2abbaffcea1e2e971_unleashing-large-scale-video-generative.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 original:
   - ../../sources/papers/shenlan_wm_survey_09_gr1.md
 ---
@@ -127,8 +133,11 @@ sequenceDiagram
 
 ## 实验与评测
 
-- 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
-- 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
+- **CALVIN 长程语言操作基准（Table 1，仅用 1% 带语言标注轨迹微调）**：
+  - `ABCD→D`：连续完成 1–5 项任务成功率 **94.9% / 89.6% / 84.4% / 78.9% / 73.1%**，平均完成长度 **Avg. Len. = 4.21**（优于 `HULC` 3.06、`RT-1` 2.45、`MT-R3M` 2.08）。
+  - `ABC→D`（零样本未见场景 D）：1–5 任务连续完成率 **85.4% / 71.2% / 59.6% / 49.7% / 40.1%**，Avg. Len. **3.06**（优于 `RT-1` 0.90、`MT-R3M` 0.93、`HULC` 0.67）。
+  - 消融（Table 4–5）：去掉 Ego4D 视频预训练仅保留未来帧预测时，`ABCD→D` Avg. Len. 降至 **3.82**；同时去掉视频预测降至 **3.33**。
+- **真机实验（7-DoF Kinova Gen2，Table 2）**：物体搬运 `Seen Objects` **0.79**、`Unseen Instances` **0.73**、`Unseen Categories` **0.30**；铰接物体开/关抽屉 **0.75**。
 
 ## 与其他页面的关系
 
@@ -154,6 +163,9 @@ CALVIN 的连续任务平均完成数在 ABCD→D 为 4.21，在未见场景 ABC
 
 - [视觉表征学习](../methods/visual-representation-learning.md)：对照图像特征与下游视觉任务。
 - [机器人视觉感知](../methods/robot-visual-perception.md)：了解视觉观测与机器人接口。
+- [Awesome World-Action Models（RCL）](./paper-rcl-wam-robot-learning-control-survey.md)
+- [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md)
+- [人形运动智能 Day 5：世界模型与决策](../overview/humanoid-motion-intelligence-day5-world-models-decision.md)
 
 ## 参考来源
 
@@ -164,6 +176,9 @@ CALVIN 的连续任务平均完成数在 ABCD→D 为 4.21，在未见场景 ABC
 - [shenlan_wm_survey_09_gr1.md](../../sources/papers/shenlan_wm_survey_09_gr1.md)
 - [shenlan_world_models_15_reference_catalog.md](../../sources/papers/shenlan_world_models_15_reference_catalog.md)
 - [wechat_shenlan_world_models_15_open_source_2026.md](../../sources/blogs/wechat_shenlan_world_models_15_open_source_2026.md)
+- [RCL Awesome WAM 策展摘录](../../sources/papers/rcl_awesome_wam_ref_e1a2abbaffcea1e2e971_unleashing-large-scale-video-generative.md)
+- [RCL Awesome WAM 列表总表](../../sources/papers/rcl_awesome_wam_catalog.md)
+- [RCL Awesome WAM 仓库归档](../../sources/repos/awesome-world-action-models-rcl.md)
 - 核对（2026-11-02）：对照 arXiv:2312.13139 摘要、§3.2–§3.3，核心机制「扩散/自回归骨干」改为 GPT 风格因果 Transformer（MSE / Smooth-L1 / BCE，无扩散）；流程图与论文一致，未改。
 - [arXiv PDF](https://arxiv.org/pdf/2312.13139)：已通读方法部分（实验与附录以略读为准）：§3.1 问题定义、§3.2 架构（输入/网络/输出）、§3.3 训练
 

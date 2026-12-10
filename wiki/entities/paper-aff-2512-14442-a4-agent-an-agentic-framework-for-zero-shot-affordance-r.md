@@ -2,11 +2,15 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-10
 project_id: aff-a4-agent-an-agentic-framework-for-zero-shot-affordance-r
 arxiv: "2512.14442"
 venue: "ECCV 2026"
-summary: "ECCV 2026 的 affordance 论文，清单分组：Reasoning（Reasoning Subcategory: Agentic Affordance Reasoning）。"
+code: https://github.com/EnVision-Research/A4-Agent
+original:
+  - ../../sources/papers/aff-2512-14442-a4-agent_arxiv_2512_14442.md
+  - ../../sources/repos/envision-research-a4-agent.md
+summary: "A4-Agent（ECCV 2026）：无训练零样本 affordance 推理代理，按 Dreamer（图像交互想象）→ Thinker（MLLM 语义对比）→ Spotter（Rex-Omni + SAM2 接地）解耦执行，ReasonAff 达 70.52 gIoU。"
 related:
   - ../entities/paper-affordance-learning-embodied-ai-survey.md
   - ../overview/affordance-awesome-technology-map.md
@@ -16,6 +20,8 @@ sources:
   - ../../sources/papers/affordance_awesome_a4-agent-an-agentic-framework-for-zero-shot-affordance-r.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+  - ../../sources/papers/aff-2512-14442-a4-agent_arxiv_2512_14442.md
+  - ../../sources/repos/envision-research-a4-agent.md
 ---
 
 # A4-Agent
@@ -65,30 +71,60 @@ flowchart TD
 
 ## 核心机制（归纳）
 
-清单本身只给出标题、出处与分类标签；机制见上方「流程总览」（依据论文方法部分），实验细节请读 [原文](https://arxiv.org/abs/2512.14442)。
+A4-Agent 将零样本 affordance 推理拆分为无须微调的三阶段代理协作：**Dreamer** 借助图像编辑扩散模型生成人/手与物体交互后的想象图；**Thinker**（MLLM）对比原图与想象图推理目标可操作部件描述；**Spotter** 通过开放词汇检测器 Rex-Omni 提取边界框与关键点并提示 SAM2 输出像素级掩码。
 
 ## 评测与指标
 
-- 本页没有搬运原文的 benchmark 与实机指标；评测口径以 [原文](https://arxiv.org/abs/2512.14442) 为准。
-- 综述本身不提供跨论文性能排名（见 [综述实体页](../entities/paper-affordance-learning-embodied-ai-survey.md)），不同设置下的数字不可直接比较。
+- **ReasonAff 零样本基准（Table 1）**：取得 **70.52 gIoU / 64.62 cIoU / 75.24 P50 / 55.22 P50-95**，无须任何训练即超越微调的 AffordanceLLM（48.49 gIoU）与 Affordance-R1（67.41 gIoU）。
+- **RAGNet-3DOI 与 HANDAL（Table 2）**：在 3DOI 取得 **63.9 gIoU**，较 Vision-Reasoner 提升逾 24 点，并在 HANDAL-easy/hard 取得最优零样本表现。
+- **UMD 数据集（Table 3）**：零样本超越同批微调基线 **15.53 gIoU**，验证「高层想象–语义推理与底层视觉基础模型解耦」的迁移优势。
+
+## 原文核对
+
+通读 `arXiv:2512.14442v1` 正文 §1–§5 与 Table 1–3。[原文归档](../../sources/papers/aff-2512-14442-a4-agent_arxiv_2512_14442.md)
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor CLI as inference/agent.py
+  participant D as Dreamer (QwenImageEditPlusPipeline)
+  participant T as Thinker MLLM (generate_response)
+  participant R as Spotter (RexOmniWrapper)
+  participant S as SAM2ImagePredictor
+  CLI->>D: 若启用 --use_dreamer，根据原图与指令生成交互想象图
+  CLI->>T: 传入原图与想象图推理目标部件名称 (post_process)
+  CLI->>R: spotter_detection() 分别执行 detection(box) 与 pointing(point)
+  R-->>CLI: 返回 bboxes 与 points
+  CLI->>S: spotter_segmentation() 以 box+point 提示预测多候选掩码
+  S-->>CLI: 聚合最优 mask 并保存 mask.png
+```
+
+> 核对依据（2026-12-10）：[`EnVision-Research/A4-Agent@cb83d39f`](https://github.com/EnVision-Research/A4-Agent/tree/cb83d39f8dbe30896b2e42eb27debf724bf8a7f1) · [`inference/agent.py`](https://github.com/EnVision-Research/A4-Agent/blob/cb83d39f8dbe30896b2e42eb27debf724bf8a7f1/inference/agent.py)、[`demo/demo.py`](https://github.com/EnVision-Research/A4-Agent/blob/cb83d39f8dbe30896b2e42eb27debf724bf8a7f1/demo/demo.py)。
+
+## 工程实践
+
+- 运行前需在 `.env` 配置 MLLM API、图像编辑模型（Dreamer）与 Rex-Omni/SAM2 权重；若追求低延迟可关闭 `--use_dreamer` 退化为两段式推理。
+- 输出目录按 `output/<dataset>/<model>/<sample>` 组织并支持 `--resume` 断点续跑。
 
 ## 与其他工作对比
 
 - 本页不做与具体基线的数值对比；同分组横向对照见 [技术地图](../overview/affordance-awesome-technology-map.md)。
-- 若站内另有这篇的深读页，以那一页为准。
+- 与微调单一端到端 VLM 的 AffordanceLLM / Affordance-R1 不同，A4-Agent 完全无须训练，通过模块化工具组合吸收通用基础模型升级红利；与后续 [A-Harness](./paper-aff-2605-00663-affordance-agent-harness-verification-gated-skill-orches.md) 相比，A4-Agent 采用固定三步流水线，尚无自适应验证门控重试机制。
 
 ## 结论
 
-**本页只提供「A4-Agent」在 affordance 综述清单中的坐标与原文入口，不能替代原文。**
+**A4-Agent 证明「交互视觉想象（Dreamer）+ 语义归因（Thinker）+ 基础检测分割（Spotter）」的无训练解耦管线，可在多项 affordance 基准上零样本击败有监督微调模型。**
 
-- 可确证的有标题、出处与分类标签，以及「流程总览」所述方法流程（依据论文方法部分）；实验结果未经本页核实。
-- 开源状态清单未标注，入库时未打开项目页核查，复现前请自行确认。
-- 要深读：从原文入手，再回综述实体页对照 perception → reasoning → action 的位置。
+- **推理与接地解耦避免训练退化**：把语义理解留给 MLLM、把像素边界留给 Rex-Omni + SAM2，直接省去高成本像素级微调。
+- **反事实交互想象提升隐式指令定位**：在 ReasonAff 等需要功能联想的场景，Dreamer 生成的交互状态大幅降低了 Thinker 的指代歧义。
+- **固定流水线延迟与失败传播需在后续架构中补齐**：多模型串行调用成本较高，且缺少中间验证门控（后续 A-Harness 即针对此痛点改进）。
 
-## 常见误区
+## 局限与风险
 
-1. 不要把分类标签当作论文结论；标签来自清单维护者的归类。
-2. 不要把本页当作方法证明；它只是清单入口。
+1. 串行调用扩散编辑、MLLM、Rex-Omni 与 SAM2 导致单图推理时间与显存/API 成本显著高于单模型前向。
+2. 固定三阶段无自适应回退机制：若 Dreamer 产生不合理交互幻觉或 Rex-Omni 漏检，误差会直接传入 SAM2。
 
 ## 关联页面
 

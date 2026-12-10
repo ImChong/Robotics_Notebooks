@@ -2,11 +2,16 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-10
 project_id: aff-scaling-egocentric-vision-the-epic-kitchens-dataset
 arxiv: "1804.02748"
 venue: "ECCV 2018"
-summary: "ECCV 2018 的 affordance 论文，清单分组：Datasets / Benchmarks（Data Modality: video）。"
+code: https://github.com/epic-kitchens/epic-kitchens-download-scripts
+project: https://epic-kitchens.github.io/
+original:
+  - ../../sources/papers/aff-1804-02748-epic-kitchens_arxiv_1804_02748.md
+  - ../../sources/repos/epic-kitchens-download-scripts.md
+summary: "ECCV 2018 大规模原生厨房第一视角数据集 EPIC-KITCHENS：32 名受试者 55 小时视频、39,596 动作片段与 454,255 物体框，划分 Seen(S1)/Unseen(S2) 评测基准。"
 related:
   - ../entities/paper-affordance-learning-embodied-ai-survey.md
   - ../overview/affordance-awesome-technology-map.md
@@ -16,6 +21,8 @@ sources:
   - ../../sources/papers/affordance_awesome_scaling-egocentric-vision-the-epic-kitchens-dataset.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+  - ../../sources/papers/aff-1804-02748-epic-kitchens_arxiv_1804_02748.md
+  - ../../sources/repos/epic-kitchens-download-scripts.md
 ---
 
 # EPIC-KITCHENS
@@ -67,30 +74,56 @@ flowchart TD
 
 ## 核心机制（归纳）
 
-清单只给出标题、出处与分类标签，没有方法摘要；论文自述的数据集采集与标注流程见上方「流程总览」，实验数字仍以原文为准；需要机制与实验请读 [原文](https://arxiv.org/abs/1804.02748)。
+数据集采用「无剧本原生环境拍摄 + 参与者事后即时语音旁白 + AMT 四人一致性起止时间与物体框标注」四步管线，避免实验室摆拍偏差；通过词干归并得到 **125 个动词类与 331 个名词类**，共 **39,596** 个动作片段与 **454,255** 个物体边界框（55 小时 / 1,150 万帧）。
 
 ## 评测与指标
 
-- 本页没有搬运原文的 benchmark 与实机指标；评测口径以 [原文](https://arxiv.org/abs/1804.02748) 为准。
-- 综述本身不提供跨论文性能排名（见 [综述实体页](../entities/paper-affordance-learning-embodied-ai-survey.md)），不同设置下的数字不可直接比较。
+- **测试划分（Table 4）**：区分 **Seen Kitchens (S1)**（28 个已见厨房，8,069 动作片段）与 **Unseen Kitchens (S2)**（4 个完全未见受试者厨房，2,939 动作片段），用于检验跨环境泛化能力。
+- **物体检测基线（Table 5）**：Faster R-CNN 在 `IoU > 0.5` 下的全类 mAP 在 S1 为 **35.41%**（高频类如 `tap` 73.04%、`pan` 70.63%，而 `few-shot` 类别仅 **20.72%**）。
+
+## 原文核对
+
+通读 `arXiv:1804.02748v2` 正文 §1–§5 与 Table 1–5。[原文归档](../../sources/papers/aff-1804-02748-epic-kitchens_arxiv_1804_02748.md)
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor User as 用户 CLI
+  participant DL as epic_downloader.py (EpicDownloader)
+  participant CSV as data/splits & md5/errata CSV
+  participant Mirror as data.bris.ac.uk 数据镜像
+  User->>DL: 传入 --rgb-frames / --flow-frames / --videos 与 --output-path
+  DL->>CSV: parse_splits()、load_md5()、load_errata()
+  DL->>Mirror: 按 S1/S2 与 EPIC-55/100 清单下载 tar/mp4 分块
+  DL->>DL: 逐文件计算 MD5 校验并输出本地 EPIC-KITCHENS 目录
+```
+
+> 核对依据（2026-12-10）：[`epic-kitchens/epic-kitchens-download-scripts@4f11fb2b`](https://github.com/epic-kitchens/epic-kitchens-download-scripts/tree/4f11fb2b579833f360c3c7bb917bf1e24a9787b5) · [`epic_downloader.py`](https://github.com/epic-kitchens/epic-kitchens-download-scripts/blob/4f11fb2b579833f360c3c7bb917bf1e24a9787b5/epic_downloader.py)。
+
+## 工程实践
+
+- 下载大规模视频/帧特征时优先使用 `epic_downloader.py` 的校验与勘误过滤选项，并区分 **EPIC-KITCHENS-55**（本页 `1804.02748`）与后续扩充的 **EPIC-KITCHENS-100**。
+- 将该语料用于机器人第一视角预训练或 affordance 抽取时，应按 S1/S2 切分对齐跨场景评估口径。
 
 ## 与其他工作对比
 
 - 本页不做与具体基线的数值对比；同分组横向对照见 [技术地图](../overview/affordance-awesome-technology-map.md)。
-- 若站内另有这篇的深读页，以那一页为准。
+- 与后续扩展版 [EPIC-KITCHENS-100](./painode-089-epickitchens100.md)（100 小时）及 [Ego4D](./paper-ego4d.md) 构成第一视角视频预训练谱系。
 
 ## 结论
 
-**本页只提供「EPIC-KITCHENS」在 affordance 综述清单中的坐标与原文入口，不能替代原文。**
+**EPIC-KITCHENS 用「原生厨房无剧本采集 + 参与者事后旁白」打破了小规模摆拍数据集的天花板，确立了第一视角人–物交互与 affordance 研究的 S1/S2 评测范式。**
 
-- 可确证的有标题、出处与分类标签，以及「流程总览」所述方法流程（依据论文方法部分）；实验结果未经本页核实。
-- 开源状态清单未标注，入库时未打开项目页核查，复现前请自行确认。
-- 要深读：从原文入手，再回综述实体页对照 perception → reasoning → action 的位置。
+- **划分 S1 与 S2 是检验环境泛化的核心设计**：同一模型在未见厨房（S2）往往显著掉点，不能只看 S1 指标。
+- **长尾物体（few-shot）仍是主要瓶颈**：即便在 45 万框规模下，低频工具/食材检测（20.72 mAP）仍远落后高频类（38.81 mAP）。
+- **下游机器人迁移需注意域差**：人类手部高速运动模糊与厨房第一视角遮挡较重，直接提取接触轨迹需配合相机运动补偿。
 
-## 常见误区
+## 局限与风险
 
-1. 不要把分类标签当作论文结论；标签来自清单维护者的归类。
-2. 不要把本页当作方法证明；它只是清单入口。
+1. 标注基于受试者口述旁白对齐，存在时间边界模糊与部分无旁白动作漏标。
+2. 数据集仅含人类日常操作视频，不包含机器人本体动作与力矩标签，用于策略学习需经重定向或自监督表征提取。
 
 ## 关联页面
 

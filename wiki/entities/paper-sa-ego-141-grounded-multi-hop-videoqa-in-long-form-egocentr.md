@@ -2,8 +2,12 @@
 type: entity
 tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "AAAI 2025"
+arxiv: "2408.14469"
+code: https://github.com/qirui-chen/MultiHop-EgoQA
+original:
+  - ../../sources/papers/sun_awesome_ego_noarxiv_141_grounded-multi-hop-videoqa-in-long-form.md
 summary: "AAAI 2025（arXiv:2408.14469，上海交通大学）正式定义长程第一视角多跳接地视频问答（MH-VidQA）任务，通过“旁白句法树动作场景图挖掘离散复现节点 + GPT-4o 生成过滤 + 人工精修”构建 MultiHop-EgoQA 基准（360 段 3 分钟视频 / 1,080 题，均值 2.1 跳、最多 6 跳）与 14,397 条自动训练数据，并提出在词表引入成对接地标记 <T>...</T> 配合显著性/相似度双分支模块定位多段证据的基线模型 GeLM-7B。"
 related:
   - ../entities/awesome-egocentric-vision.md
@@ -14,6 +18,7 @@ related:
   - ../tasks/teleoperation.md
 sources:
   - ../../sources/papers/sun_awesome_ego_noarxiv_141_grounded-multi-hop-videoqa-in-long-form.md
+  - ../../sources/repos/multihop-egoqa.md
   - ../../sources/papers/sun_awesome_ego_catalog.md
   - ../../sources/repos/awesome-egocentric-vision.md
 ---
@@ -80,6 +85,30 @@ flowchart LR
     H --> I
 ```
 
+## 源码运行时序图
+
+基于官方仓 [`qirui-chen/MultiHop-EgoQA`](https://github.com/qirui-chen/MultiHop-EgoQA)（核对提交 `95732fe`）`baseline/gelm/train/train.py`、`model/gelm_arch.py`、`model/grounding_head.py` 与 `eval/inference_multihop_qa.py` 整理：
+
+```mermaid
+sequenceDiagram
+    participant CLI as baseline/gelm/train/train.py / inference_multihop_qa.py
+    participant Arch as GelmMetaForCausalLM (gelm_arch.py)
+    participant LLM as gelm_llama.py (Vicuna-7B + <T>/</T>)
+    participant Head as grounding_head.py (Saliency + Similarity)
+
+    CLI->>Arch: initialize_time_tokenizer() 注册成对接地特殊标记
+    CLI->>Arch: 送入 180 帧 InternVideo 视觉特征 (visual_to_tokens) 与问题文本
+    Arch->>LLM: 多模态序列自回归解码含 <Tk>...</Tk> 的回答并收集隐状态 H_g / h_v
+    LLM->>Head: Saliency 分支 (3层 Transformer + Conv1D) 计算 BCE 帧显著性分数
+    LLM->>Head: Similarity 分支 (余弦矩阵 + MIL-NCE) 对齐各子陈述时间区间
+    Head-->>CLI: 阈值平滑合并输出非重叠多跳时间窗与 QA 文本
+```
+
+## 工程实践
+
+- **多段离散证据阈值后处理**：推理时需同时对 Saliency（0.7）与经过 3 步平滑 + Softmax 归一化的 Similarity 矩阵（0.10）联合筛选合并，防止单一阈值漏检短片段；
+- **严格区分微调域**：第一视角 MultiHop-EgoQA 与第三视角 ActivityNet-RTL 联合混训会出现轻微负迁移，上线前按部署视角单独微调。
+
 ## 评测与指标
 
 以下指标均来自原文表格：
@@ -139,7 +168,8 @@ flowchart LR
 
 ## 参考来源
 
-- [`sources/papers/sun_awesome_ego_noarxiv_141_grounded-multi-hop-videoqa-in-long-form.md`](../../sources/papers/sun_awesome_ego_noarxiv_141_grounded-multi-hop-videoqa-in-long-form.md) — 本条目策展摘录
+- [`sources/papers/sun_awesome_ego_noarxiv_141_grounded-multi-hop-videoqa-in-long-form.md`](../../sources/papers/sun_awesome_ego_noarxiv_141_grounded-multi-hop-videoqa-in-long-form.md) — 原文全文与清单摘录归档
+- [`sources/repos/multihop-egoqa.md`](../../sources/repos/multihop-egoqa.md) — 官方开源仓库核对归档（提交 `95732fe`）
 - [`sources/papers/sun_awesome_ego_catalog.md`](../../sources/papers/sun_awesome_ego_catalog.md) — 列表总表
 - [`sources/repos/awesome-egocentric-vision.md`](../../sources/repos/awesome-egocentric-vision.md)
 - 论文：<https://ojs.aaai.org/index.php/AAAI/article/view/33925>

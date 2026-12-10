@@ -2,8 +2,12 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "ICML 2020"
+arxiv: "1912.01588"
+code: https://github.com/openai/procgen
+original:
+  - ../../sources/papers/rcl_awesome_wam_ref_5c37def65669693c1520_leveraging-procedural-generation-to-benc.md
 summary: "提出包含 16 个程序化生成游戏环境的 Procgen Benchmark，以统一接口同步评测 RL 样本效率与零样本泛化能力，并揭示放大网络容量与关卡分布多样性对抑制过拟合的决定作用。"
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
@@ -14,6 +18,7 @@ related:
   - ../tasks/locomotion.md
 sources:
   - ../../sources/papers/rcl_awesome_wam_ref_5c37def65669693c1520_leveraging-procedural-generation-to-benc.md
+  - ../../sources/repos/openai-procgen.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
@@ -78,6 +83,28 @@ flowchart LR
     Policy -->|"训练分布评估 (样本效率) vs 未见种子 (零样本泛化)"| Score["归一化均值得分 R_norm"]
 ```
 
+## 源码运行时序图
+
+基于官方仓 [`openai/procgen`](https://github.com/openai/procgen)（核对提交 `37b521d`）`procgen/env.py` 与 `procgen/gym_registration.py` 整理：
+
+```mermaid
+sequenceDiagram
+    participant Agent as RL 训练器 (PPO / Rainbow)
+    participant Gym as gym_registration.py / ProcgenEnv (env.py)
+    participant Build as builder.py (C++ libenv 扩展)
+    participant Engine as C++ PCG 游戏引擎 (16 款环境)
+
+    Agent->>Gym: make_env() / ProcgenEnv(num_envs, env_name, num_levels, start_level)
+    Gym->>Build: builder.build() 确保/加载编译后的 C++ 仿真动态库
+    Gym->>Engine: 传入分布模式与关卡种子范围初始化 CEnv 向量化实例
+    loop Rollout 步进
+        Agent->>Gym: act(15 维离散动作数组)
+        Gym->>Engine: libenv 并行步进与 PCG 状态转移
+        Engine-->>Gym: 渲染统一 64×64×3 RGB 帧 + 奖励 + done
+        Gym-->>Agent: 返回多环境批观测与转移元组
+    end
+```
+
 ## 工程实践
 
 - **网络结构与超参缩放法则**：
@@ -129,7 +156,8 @@ flowchart LR
 
 ## 参考来源
 
-- [`sources/papers/rcl_awesome_wam_ref_5c37def65669693c1520_leveraging-procedural-generation-to-benc.md`](../../sources/papers/rcl_awesome_wam_ref_5c37def65669693c1520_leveraging-procedural-generation-to-benc.md) — 本条目策展摘录
+- [`sources/papers/rcl_awesome_wam_ref_5c37def65669693c1520_leveraging-procedural-generation-to-benc.md`](../../sources/papers/rcl_awesome_wam_ref_5c37def65669693c1520_leveraging-procedural-generation-to-benc.md) — 原文全文与清单摘录归档
+- [`sources/repos/openai-procgen.md`](../../sources/repos/openai-procgen.md) — 官方开源仓库核对归档（提交 `37b521d`）
 - [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-action-models-rcl.md`](../../sources/repos/awesome-world-action-models-rcl.md)
 - [`docs/PAPERS.md`](https://github.com/RCL-Robotics/Awesome-World-Action-Models/blob/main/docs/PAPERS.md) — 上游论文目录

@@ -11,7 +11,11 @@ updated: '2026-11-26'
 project_id: agentic-2510-26742
 arxiv: '2510.26742'
 project_page: https://github.com/Dexmal/realtime-vla
+original:
+- ../../sources/papers/agentic-2510-26742-realtime-vla_arxiv_2510_26742.md
 sources:
+- ../../sources/papers/agentic-2510-26742-realtime-vla_arxiv_2510_26742.md
+- ../../sources/repos/dexmal-realtime-vla.md
 - ../../sources/repos/awesome-agentic-robots-survey-index.md
 related:
 - ./paper-towards-agentic-robots-survey.md
@@ -62,7 +66,7 @@ summary: Dexmal 等人通过 CUDA Graph、计算图等价折叠、Triton 算子�
 2. **给出算子级 Roofline 理论下界**：基于 RTX 4090 实测算力（91.4 TMAC/s @ 2.79 GHz，1.01 TB/s 显存带宽）与 1,378 次 matmul 同步开销建模，明确得出单/双/三视角理论极限为 13.7 / 20.6 / 27.6 ms，证明当前实现距离物理极限仅剩 ≤30% 空间，避免盲目调优。
 3. **重塑 VLA 在控制层级中的位置**：通过“算力受限的 VLM”与“访存带宽受限的 AE”双流并行执行，提出 **480 Hz 高频力/触觉回路 + 30 Hz 视觉回路 + <1 Hz 文本推理回路** 的全流式架构，使 VLA 得以触及传统力矩控制频段。
 
-## 核心方法
+## 核心原理与方法
 
 以 $\pi_0$（PaliGemma 3B [SigLIP 400M + Gemma 2.6B] + 300M 流匹配 Action Expert，10 步去噪，chunk 长度 63）为基准，优化与架构设计分四层推进：
 
@@ -95,6 +99,35 @@ flowchart TD
     AE -->|"渐进式流匹配更新未提交节点 (<2ms 快速响应)"| BUF["480 Hz 环形时间戳轨迹缓冲区"]
     BUF -->|"独立发送线程下发控制指令"| ROB["机器人执行器 (实现 <200ms 端到端反应)"]
 ```
+
+## 源码运行时序图
+
+基于官方仓 [`Dexmal/realtime-vla`](https://github.com/Dexmal/realtime-vla)（核对提交 `eb46c8d`）推理入口 `pi0_infer.py` 与测速入口 `benchmark.py` 整理（仓内同步包含 `pi05_infer.py` 与 `dm0_infer.py`）：
+
+```mermaid
+sequenceDiagram
+    participant Caller as benchmark.py / 上层控制进程
+    participant Infer as Pi0Inference (pi0_infer.py)
+    participant Triton as Triton PDL Fused Kernels
+    participant Graph as CUDA Static Graph
+
+    Caller->>Infer: __init__(checkpoint, num_views, chunk_size, optimized=True)
+    Infer->>Infer: 预分配静态权重与中间 activation 张量字典
+    Infer->>Triton: record_run() 预热编译 PDL 融合 GEMM / Norm / Activation
+    Infer->>Graph: record_infer_graph() 捕获静态 GPU 执行图
+    loop 实时 30 Hz 视觉闭环
+        Caller->>Infer: forward(obs_imgs_bf16, obs_state_bf16, diff_noise_bf16)
+        Infer->>Graph: 回放 CUDA Graph (零 Python kernel 启动开销)
+        Graph->>Triton: SigLIP + Gemma KV Cache + Action Expert 10 步去噪
+        Triton-->>Infer: 输出去噪动作块
+        Infer-->>Caller: action chunk tensor (RTX 4090 双视角 ~27.3 ms)
+    end
+```
+
+## 工程实践
+
+- **权重转换与数值校验**：先用 `convert_from_jax.py` / `convert_from_jax_pi05.py` 将原始 `openpi` JAX 检查点转为预折叠静态权重文件，再用 `test.py` 校验 Triton 与 JAX 输出 MAE；
+- **固定形状与低延迟相机配平**：`CUDA Graph` 与静态 buffer 要求输入视图数、分辨率（`224×224`）及 `chunk_size` 固定；实机应优先使用近分辨率 ISP + 30 FPS 低延迟 USB 相机（规避 RealSense >100 ms 链路阻塞）。
 
 ## 实验与评测
 
@@ -161,6 +194,13 @@ flowchart TD
 
 ## 参考来源
 
+- [arXiv:2510.26742 论文归档](../../sources/papers/agentic-2510-26742-realtime-vla_arxiv_2510_26742.md)
+- [官方代码仓归档：Dexmal/realtime-vla](../../sources/repos/dexmal-realtime-vla.md)
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2510.26742v1 论文页面](https://arxiv.org/abs/2510.26742)（[PDF 原文](https://arxiv.org/pdf/2510.26742)）
 - [官方代码仓库：Dexmal/realtime-vla](https://github.com/Dexmal/realtime-vla)
+
+## 推荐继续阅读
+
+- [Dexmal/realtime-vla GitHub](https://github.com/Dexmal/realtime-vla) · [OpenPI](https://github.com/Physical-Intelligence/openpi)
+- [VLA 推理加速 25 种方法对比](../comparisons/vla-acceleration-25-methods-2026.md)

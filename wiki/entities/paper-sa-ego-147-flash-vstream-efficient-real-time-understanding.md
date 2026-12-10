@@ -2,8 +2,12 @@
 type: entity
 tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "ICCV 2025"
+arxiv: "2506.23825"
+code: https://github.com/IVGSZ/Flash-VStream
+original:
+  - ../../sources/papers/sun_awesome_ego_noarxiv_147_flash-vstream-efficient-real-time-unders.md
 summary: "ICCV 2025（arXiv:2506.23825v2，清华大学 & 字节跳动）提出双进程异步实时长视频理解模型 Flash-VStream：帧处理进程持续提取高低双分辨率特征并更新固定容量（11,520 tokens）的 Flash Memory（1/3 为 K-means 聚类的上下文摘要记忆 CSM，2/3 为按最大簇质心检索高分关键帧的细节增强记忆 DAM，配合 AM-RoPE 位置编码）；问答进程读取固定记忆实现单 A100 下 <1s 首 token 实时响应，在 EgoSchema（68.2%）、MLVU（66.3%）、LVBench（42.0%）、MVBench（65.4%）及 Video-MME（61.2% w/o, 67.0% w/）全面超越等预算在线与多项离线旗舰。"
 related:
   - ../entities/awesome-egocentric-vision.md
@@ -14,6 +18,7 @@ related:
   - ../tasks/teleoperation.md
 sources:
   - ../../sources/papers/sun_awesome_ego_noarxiv_147_flash-vstream-efficient-real-time-unders.md
+  - ../../sources/repos/flash-vstream.md
   - ../../sources/papers/sun_awesome_ego_catalog.md
   - ../../sources/repos/awesome-egocentric-vision.md
 ---
@@ -80,6 +85,36 @@ flowchart LR
     F --> H
 ```
 
+## 源码运行时序图
+
+基于官方仓 [`IVGSZ/Flash-VStream`](https://github.com/IVGSZ/Flash-VStream)（核对提交 `8f6bde2`）入口 `Flash-VStream-Qwen/cli_server_2gpu.py` 与 `models/vstream_qwen2vl_realtime.py` 整理：
+
+```mermaid
+sequenceDiagram
+    participant Main as cli_server_2gpu.py (Question Handler 主进程)
+    participant Sim as video_stream_similator (子进程)
+    participant MemProc as frame_memory_manager (子进程)
+    participant Mem as FlashMemory (CSM + DAM + AM-RoPE)
+    participant Qwen as FlashVStreamQwen2VLModel
+
+    Main->>Sim: 启动视频流采集进程 (video_fps 抽帧写入 frame_queue)
+    Main->>MemProc: 启动记忆管理进程 (共享 manager.list)
+    loop 视频流持续到来
+        Sim->>MemProc: 推入新视频帧
+        MemProc->>Mem: 3D-ViT 编码高/低分辨率特征 -> K-means 更新 CSM 并反查 DAM 关键帧
+        MemProc->>MemProc: 写入/刷新 model.video_embedding_memory
+    end
+    loop 用户提问到达
+        Main->>Mem: get_video_embedding_memory_cuda_list() 读取定长 <=11,520 记忆 token
+        Main->>Qwen: 异步零等待解码回复 (<1s 首 token)
+    end
+```
+
+## 工程实践
+
+- **多卡异步服务脚本**：实时服务推荐运行 `Flash-VStream-Qwen/scripts/cli_server_2gpu.sh`，将视觉编码/记忆聚类进程与 Qwen2-VL 问答进程拆卡，防止编码尖峰拉高首 token 延迟；
+- **超长流内存控制**：开启 Feature Bank 磁盘卸载并将视觉 token 预算上限控制在 11,520（`N_CSM=60`, `N_DAM=30`）以内。
+
 ## 评测与指标
 
 以下指标均来自原文表格（零样本多选评测，1 FPS）：
@@ -134,10 +169,11 @@ flowchart LR
 
 ## 参考来源
 
-- [`sources/papers/sun_awesome_ego_noarxiv_147_flash-vstream-efficient-real-time-unders.md`](../../sources/papers/sun_awesome_ego_noarxiv_147_flash-vstream-efficient-real-time-unders.md) — 本条目策展摘录
+- [`sources/papers/sun_awesome_ego_noarxiv_147_flash-vstream-efficient-real-time-unders.md`](../../sources/papers/sun_awesome_ego_noarxiv_147_flash-vstream-efficient-real-time-unders.md) — 原文全文与清单摘录归档
+- [`sources/repos/flash-vstream.md`](../../sources/repos/flash-vstream.md) — 官方开源仓库核对归档（提交 `8f6bde2`）
 - [`sources/papers/sun_awesome_ego_catalog.md`](../../sources/papers/sun_awesome_ego_catalog.md) — 列表总表
 - [`sources/repos/awesome-egocentric-vision.md`](../../sources/repos/awesome-egocentric-vision.md)
-- 论文：<https://github.com/yydlm/Flash-VStream>
+- 论文：<https://arxiv.org/abs/2506.23825> · 官方代码：<https://github.com/IVGSZ/Flash-VStream>（原索引链接 `yydlm/Flash-VStream`）
 
 ## 推荐继续阅读
 

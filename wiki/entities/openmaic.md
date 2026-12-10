@@ -7,7 +7,9 @@ tags:
   - education
   - open-source
 status: complete
-updated: 2026-10-03
+updated: 2026-12-10
+original:
+  - ../../sources/repos/openmaic.md
 related:
   - ./openclaw.md
   - ./paperclip.md
@@ -85,6 +87,33 @@ flowchart TD
 | **Agent Workbench（v1.0+）** | Chat-first 规划/修订全课；server-backed session |
 | **Hosted vs self-host** | access code 或 Vercel/Docker 自部署 |
 | **导出** | `.pptx`、交互 `.html`、视频导出（见 CHANGELOG） |
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor Client as 客户端 / Skill 调用方
+  participant API as app/api/generate-classroom/route.ts
+  participant Start as lib/server/generation/run/start.ts
+  participant Store as generation/run/store.ts (PostgreSQL)
+  participant Runner as generation/run/runner.ts
+  participant Engine as generation/run/engine.ts
+  Client->>API: POST { requirement, materialIds? }
+  API->>API: withRequestOwner + parseClassroomJobBody + requiredModelRefusal
+  API->>Start: startGenerationRun(ownerId, input)
+  Start->>Store: createGenerationRun 持久化任务状态
+  Start->>Runner: wakeGenerationRunner() 返回 202 jobView
+  Runner->>Store: claimNextGenerationRun 获取租约与心跳
+  Runner->>Engine: executeGenerationRun 推进大纲与课件生成
+```
+
+> 核对依据（2026-12-10）：[`THU-MAIC/OpenMAIC@27ef69a7`](https://github.com/THU-MAIC/OpenMAIC/tree/27ef69a70a49918ed49cdf360db82cbf6b080620) · [`app/api/generate-classroom/route.ts`](https://github.com/THU-MAIC/OpenMAIC/blob/27ef69a70a49918ed49cdf360db82cbf6b080620/app/api/generate-classroom/route.ts)、[`lib/server/generation/run/start.ts`](https://github.com/THU-MAIC/OpenMAIC/blob/27ef69a70a49918ed49cdf360db82cbf6b080620/lib/server/generation/run/start.ts)、[`lib/server/generation/run/runner.ts`](https://github.com/THU-MAIC/OpenMAIC/blob/27ef69a70a49918ed49cdf360db82cbf6b080620/lib/server/generation/run/runner.ts)。
+
+## 工程实践
+
+- 自部署先配置 `openmaic.yml` 模型槽位与外部 PostgreSQL（`pnpm db:up`），通过 `pnpm dev` / `pnpm build && pnpm start` 启动服务；长程生成依赖服务端 `GenerationRunner` 租约心跳，关闭标签页不中断任务。
+- 升级 v1.1+ / v1.5+ 前务必核对 README Release Notes 中的 Breaking Changes 与 `NEXT_PUBLIC_WORKBENCH_ENABLED` 开关。
 
 ## 局限
 

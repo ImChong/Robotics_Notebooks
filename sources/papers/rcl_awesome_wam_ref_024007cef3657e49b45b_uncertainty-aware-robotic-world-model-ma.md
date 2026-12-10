@@ -15,7 +15,7 @@
 - **项目页：** <https://sites.google.com/view/uncertainty-aware-rwm>
 - **子类 / 象限：** 策略后训练与WM-RL · 四象限外
 - **Contribution（清单）：** RCL Awesome WAM 清单收录（WAMs）；细节以原文 PDF / 项目页为准。
-- **沉淀到 wiki：** [`wiki/entities/paper-rcl-ref-024007cef3657e49b45b-uncertainty-aware-robotic-world-model-makes-offl.md`](../../wiki/entities/paper-rcl-ref-024007cef3657e49b45b-uncertainty-aware-robotic-world-model-makes-offl.md)
+- **沉淀到 wiki：** [`wiki/entities/paper-sa-2504-16680-rwm-o-offline-robotic-world-model-learning-robot.md`](../../wiki/entities/paper-sa-2504-16680-rwm-o-offline-robotic-world-model-learning-robot.md)
 
 ---
 
@@ -28,5 +28,5 @@
 
 ## 对 wiki 的映射
 
-- 实体页：[`wiki/entities/paper-rcl-ref-024007cef3657e49b45b-uncertainty-aware-robotic-world-model-makes-offl.md`](../../wiki/entities/paper-rcl-ref-024007cef3657e49b45b-uncertainty-aware-robotic-world-model-makes-offl.md)
+- 实体页：[`wiki/entities/paper-sa-2504-16680-rwm-o-offline-robotic-world-model-learning-robot.md`](../../wiki/entities/paper-sa-2504-16680-rwm-o-offline-robotic-world-model-learning-robot.md)
 - 列表实体：[`wiki/entities/paper-rcl-wam-robot-learning-control-survey.md`](../../wiki/entities/paper-rcl-wam-robot-learning-control-survey.md)

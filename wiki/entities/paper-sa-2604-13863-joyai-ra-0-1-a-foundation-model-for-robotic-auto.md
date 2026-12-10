@@ -104,6 +104,10 @@ flowchart TD
 - [JoyAI-RA 0.5](./paper-joyai-ra-05.md) 是后续不同论文，不以其配置或结果回填 0.1。
 - [Ego-02 / EgoLive](./paper-ego-02-egolive.md) 是独立的数据相关工作；它的发布或实验不能证明本论文的模型权重、训练配方或评测代码可下载。
 
+## 源码运行时序图
+
+**待核对（官方模型、权重与代码均未发布）**：已核对 [arXiv:2604.20100v2](https://arxiv.org/abs/2604.20100v2) 及作者项目页仓库 [`JoyAI-RA/JoyAI-RA.github.io`](https://github.com/JoyAI-RA/JoyAI-RA.github.io/blob/f73f87c7d3227d7801b9eebaa2f2f69bc30981d0/site.config.js)：站点 `site.config.js` 的 Code/Hugging Face/ModelScope 字段均为空占位，目前尚无可运行的源码入口，暂无法绘制源码运行时序图。
+
 ## 工程实践
 
 若借鉴其动作接口，先验证相机外参与姿态约定，再按本体映射动作槽、遮蔽不具备的自由度；把目标本体的后训练数据单独做版本记录。

@@ -8,14 +8,17 @@ tags:
 - manipulation
 - articulated-objects
 status: complete
-updated: 2026-12-08
+updated: 2026-12-10
 project_id: agentic-2402-16117
 arxiv: '2402.16117'
+code: https://github.com/RoboCodeX-source/RoboCodeX_code
 project_page: https://sites.google.com/view/robocodexplus
 original:
   - ../../sources/papers/primary-audit-arxiv-2402.16117v1.md
+  - ../../sources/repos/robocodex-code.md
 sources:
 - ../../sources/papers/primary-audit-arxiv-2402.16117v1.md
+- ../../sources/repos/robocodex-code.md
 - ../../sources/repos/awesome-agentic-robots-survey-index.md
 related:
 - paper-towards-agentic-robots-survey.md
@@ -98,6 +101,29 @@ flowchart TD
 
 对照附录 A、D–F 分别验证仿真、抓取姿态与目标 API 的衔接。换成 UR5 时复用的是生成代码及 API 约定，而非已经校准的控制接口；表 1 的仿真结果不能视为真机成功率。
 
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor ROS as run_eval.sh (rosrun instruct_to_policy)
+  participant Eval as eval_generated_code.py
+  participant Env as TrueGroundingEnv (MoveIt / Gazebo)
+  participant Ev as Evaluator
+  participant Sub as grasp_detection / joint_prediction / franka_policy
+  ROS->>Eval: 设置 world_name 与 code_to_eval 参数并启动节点
+  Eval->>Eval: load_config() 加载 YAML 并读取 raw JSON 与 eval_items
+  Eval->>Env: 初始化 TrueGroundingEnv 仿真环境与感知接口
+  loop 每个测试任务条目
+    Eval->>Ev: 运行生成策略代码 (调用 grasp/joint/MoveIt API)
+    Ev->>Sub: 请求抓取位姿或关节轴预测
+    Sub-->>Env: 下发 MoveIt 规划与 OSC/Gazebo 控制指令
+  end
+  Ev-->>Eval: 汇总成功率写入 eval_results JSON
+```
+
+> 核对依据（2026-12-10）：[`RoboCodeX-source/RoboCodeX_code@d5b3f198`](https://github.com/RoboCodeX-source/RoboCodeX_code/tree/d5b3f198f081a999879bb9ade2128a56277fd58e) · [`instruct_to_policy/scripts/eval_generated_code.py`](https://github.com/RoboCodeX-source/RoboCodeX_code/blob/d5b3f198f081a999879bb9ade2128a56277fd58e/instruct_to_policy/scripts/eval_generated_code.py)、[`instruct_to_policy/scripts/run_eval.sh`](https://github.com/RoboCodeX-source/RoboCodeX_code/blob/d5b3f198f081a999879bb9ade2128a56277fd58e/instruct_to_policy/scripts/run_eval.sh)。
+
 ## 实验与评测
 
 ### 1. Gazebo 仿真操作任务对比（50 次试验平均成功率，Table 1）
@@ -140,7 +166,7 @@ RoboCodeX 在 Pick & Place 上相对 GPT-4V 提升 **+17 个百分点**（0.80 v
 
 1. **高度依赖外部视觉与抓取几何工具链**：代码执行正确性依赖 GLIP-Large、AnyGrasp（仅适用平行夹爪）、微调 GAMMA 及 MoveIt/OMPL；任一底层模块失效仍会导致抓取或轨迹失败。
 2. **闭环感知更新仍依赖显式代码调用**：策略在物体中心单元间需通过 `detect_objects()` 重新感知环境，缺乏高频视觉闭环力控，难以应对高动态或易变形/滑动的精细接触操作。
-3. **代码开源状态需核查**：项目页给出 `robocodexplus`，但论文本身（arXiv v1）未直接提供 GitHub 仓库链接与可运行入口细节。
+3. **代码开源状态**：项目页 `robocodexplus` 已链接官方仓库 [RoboCodeX-source/RoboCodeX_code](https://github.com/RoboCodeX-source/RoboCodeX_code)（基于 ROS 1 Noetic + MoveIt + Gazebo）。
 4. **真机评估为定性展示**：论文在 Franka 与 UR5 真机上展示了跨本体零样本成功样例，但未给出真机与仿真同口径的大样本定量成功率对比表。
 
 ## 结论
@@ -167,6 +193,7 @@ RoboCodeX 在 Pick & Place 上相对 GPT-4V 提升 **+17 个百分点**（0.80 v
 ## 参考来源
 
 - [固定版论文全文核对](../../sources/papers/primary-audit-arxiv-2402.16117v1.md)
+- [RoboCodeX 源码归档](../../sources/repos/robocodex-code.md)
 
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [论文原文入口 arXiv:2402.16117](https://arxiv.org/abs/2402.16117)

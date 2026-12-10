@@ -99,7 +99,31 @@ flowchart TD
 - **仿真成败判定：** 环境没有失败检测，超时未成功才算失败，只存终止帧；作者说整条失败轨迹入负缓冲区会误罚也出现在成功轨迹里的正常中间状态（附录 A.1）。
 - **真机配置（附录 A.2）：** I2RT YAM 6 自由度臂，两个 RealSense 相机；示教 Bottle 117 条、Hanoi 50 条；20 个热身回合后，每 1000 步训练采 10 个新回合，批大小 256；正缓冲区 4096、负缓冲区 320，取失败回合最后 16 帧，κ+ = 10，κ− = 1，λ = 0.1；成败由人工标注；单张 RTX 5090。
 - **超参敏感度（附录 C.1，图 9）：** 多阶段任务对 λ 不敏感；Threading 对减小 λ 或放大负缓冲区（512）更敏感；Tool_Hang 上 λ = 0.9 无法持续提升，故 λ 取小。
-- 代码仓库本次未读，复现细节以论文附录与仓库 README 为准。
+
+## 源码运行时序图
+
+基于官方仓 [`HiRE-Project/HiRE`](https://github.com/HiRE-Project/HiRE)（核对提交 `302e315`）入口 `scripts/run.py`、`backends/dice_rl/src/hire_dice_rl/runner.py`、`integration/reward.py` 与核心库 `src/hire/` 整理：
+
+```mermaid
+sequenceDiagram
+    participant CLI as scripts/run.py (Hydra main)
+    participant Runner as hire_dice_rl.runner.run
+    participant Adapter as HiRERewardAdapter (integration/reward.py)
+    participant Core as src/hire (encoders / potential / shaping)
+    participant Agent as TrainDistillResidualFlowImgAgent
+
+    CLI->>Runner: 解析 experiment/reward/task 配置启动训练
+    Runner->>Adapter: configure_reward(cfg) 初始化正/负缓冲与编码器
+    Adapter->>Core: build_similarity_encoder(sim_encoder="dino")
+    Runner->>Agent: agent.run() 启动 DICE-RL 残差策略微调
+    loop 在线回合收集与策略更新
+        Agent->>Adapter: 送入环境子步图像 info["dino_chunk_images"]
+        Adapter->>Core: smooth_max / contrastive_score 计算势函数与 potential_difference (PBRS)
+        Core-->>Agent: 对比塑形奖励 + 稀疏成败信号
+        Agent->>Adapter: 回合终止帧按成败写入 Online 正/负 FIFO 缓冲
+        Agent->>Agent: 更新 critic 集成与残差 actor
+    end
+```
 
 ## 评测证据与清单说法的对比核对
 
@@ -130,7 +154,7 @@ HiRE 用在线成败轨迹修正视觉势函数，减少了奖励模型训练，
 - 真机基线只有稀疏与 RoboMeter；TOPReward 与 GCR 的真机表现未知。GCR 由作者自行复现（附录 A.3 称无官方实现可用），结果受复现质量影响。
 - 消融中奖励组合对比（图 10）各组奖励缩放与回放设置不同，作者自己注明不是单变量消融；「价值函数坍缩」「奖励被利用」的归因（图 4、第 5.3 节）为作者推断，措辞带 probably，没有专门实验证实。
 - 方法超参（κ+、κ−、λ、缓冲区大小）按任务调过的迹象：附录 C.1 显示高精度任务较敏感；跨任务是否无需调参未验证。
-- 兼容 PPO、TD3、SAC 等算法的说法是方法抽象，实验未做；代码仓库未读。
+- 兼容 PPO、TD3、SAC 等算法的说法是方法抽象，实验未做（官方仓库当前聚焦 `dice_rl` 后端实现）。
 
 ## 关联页面
 

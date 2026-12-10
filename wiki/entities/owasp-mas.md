@@ -2,7 +2,9 @@
 type: entity
 tags: [security, mobile, owasp, systems-engineering, standards]
 status: complete
-updated: 2026-09-29
+updated: 2026-12-10
+original:
+  - ../../sources/repos/owasp-masvs.md
 related:
   - ../concepts/software-security-basics.md
   - ../concepts/edge-cloud-robotics.md
@@ -67,6 +69,12 @@ flowchart LR
 | MASVS-PRIVACY | 隐私控制 |
 
 一手结构见 [mas.owasp.org 归档](../../sources/sites/owasp-mas.md)。
+
+## 源码运行时序图
+
+**不适用**。MASVS、MASTG 与 MASWE 三个仓库维护的是移动应用安全标准、测试方法、弱点枚举的 Markdown/YAML 文档及站点/PDF 构建脚本（`tools/`），不提供独立的运行时应用程序或机器人控制入口。
+
+> 核对依据（2026-12-10）：[`OWASP/owasp-masvs@be0ff49e`](https://github.com/OWASP/owasp-masvs/tree/be0ff49e28466ecb9588b1fe2e41de08c6201127)、[`OWASP/owasp-mastg@57813a2a`](https://github.com/OWASP/owasp-mastg/tree/57813a2a01b61f75633a5adc57f1c970b442dc0b)、[`OWASP/maswe@16bf1375`](https://github.com/OWASP/maswe/tree/16bf1375ebbfc9bcacb9d8751e8c8870ab7ec720)。
 
 ## 工程实践
 

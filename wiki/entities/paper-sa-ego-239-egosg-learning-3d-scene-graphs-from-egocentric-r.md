@@ -2,8 +2,10 @@
 type: entity
 tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "CVPR 2024"
+original:
+  - ../../sources/papers/sun_awesome_ego_noarxiv_239_egosg-learning-3d-scene-graphs-from-egoc.md
 summary: "Chaoyi Zhang 等（CVPRW 2024，University of Sydney & Meta FAIR/GenAI）：免重建（reconstruction-free）的第一视角 3D 场景图预测框架 EgoSG，直接从无位姿 RGB-D 帧序列（甚至纯 RGB+MiDaS 估计深度）提取逐帧点云实例特征，经帧级局部图推理（GR_local）、跨帧节点关联与视频级全局图推理（GR_global）及无参分组 node2edge 聚合器输出 3D 场景图，在 3RScan 上相对估计位姿 SLAM 基线 SGFusion 取得 +44.63 Object R@1 与 +22.74 Predicate R@1 提升，Relationship R@1 达 91.58。"
 related:
   - ../entities/awesome-egocentric-vision.md
@@ -50,7 +52,7 @@ sources:
 | 分组 | Scene Reconstruction & Egocentric SLAM |
 | 出处 | CVPR Workshop 2024 (pp. 2535–2545) |
 | 作者与机构 | Chaoyi Zhang, Weidong Cai（University of Sydney）；Xitong Yang, Kris Kitani, Fu-Jen Chu（FAIR at Meta）；Ji Hou（Meta GenAI） |
-| 论文 | <https://openaccess.thecvf.com/content/CVPR2024/html/EgoSG_Learning_3D_Scene_Graphs_from_Egocentric_RGB-D_Sequences_CVPR_2024_paper.html> |
+| 论文 | <https://openaccess.thecvf.com/content/CVPR2024W/SG2RL/html/Zhang_EgoSG_Learning_3D_Scene_Graphs_from_Egocentric_RGB-D_Sequences_CVPRW_2024_paper.html>（[PDF](https://openaccess.thecvf.com/content/CVPR2024W/SG2RL/papers/Zhang_EgoSG_Learning_3D_Scene_Graphs_from_Egocentric_RGB-D_Sequences_CVPRW_2024_paper.pdf)） |
 
 ## 核心机制
 
@@ -85,6 +87,15 @@ flowchart LR
     GRG --> HEADS["Two MLP Heads (Object + Multi-Label Predicate)"]
     HEADS --> SG["3D Scene Graph G = (N, E)"]
 ```
+
+## 源码运行时序图
+
+**待核对（官方代码尚未公开）**：已通读 CVPRW 2024 SG2RL 官方论文 PDF 全文并检索公开索引，论文原文未给出官方独立开源代码仓库链接，暂无法核实和绘制源码运行时序图。
+
+## 工程实践
+
+- **免位姿点云/单目深度切换**：实机或穿戴式设备缺乏稳定 SLAM 外参时，优先使用每帧针孔反投影部分点云配 PointNet 骨干；若完全缺失深度传感器，可在同框架下替换为 MiDaS 单目估计深度兜底（3RScan Rel R@1 仍可达 `89.32`）；
+- **上线需补齐跨帧关联模块**：主实验依赖真值 CAIM；在真实连续视频部署时需外接在线实例分割与强跨帧物体追踪器，否则跨帧关联漂移会明显拉低场景图召回（Table 6）。
 
 ## 评测与指标
 
@@ -133,12 +144,12 @@ flowchart LR
 
 ## 参考来源
 
-- [`sources/papers/sun_awesome_ego_noarxiv_239_egosg-learning-3d-scene-graphs-from-egoc.md`](../../sources/papers/sun_awesome_ego_noarxiv_239_egosg-learning-3d-scene-graphs-from-egoc.md) — 本条目策展摘录
+- [`sources/papers/sun_awesome_ego_noarxiv_239_egosg-learning-3d-scene-graphs-from-egoc.md`](../../sources/papers/sun_awesome_ego_noarxiv_239_egosg-learning-3d-scene-graphs-from-egoc.md) — 原文全文与清单摘录归档
 - [`sources/papers/sun_awesome_ego_catalog.md`](../../sources/papers/sun_awesome_ego_catalog.md) — 列表总表
 - [`sources/repos/awesome-egocentric-vision.md`](../../sources/repos/awesome-egocentric-vision.md)
-- 论文：<https://openaccess.thecvf.com/content/CVPR2024/html/EgoSG_Learning_3D_Scene_Graphs_from_Egocentric_RGB-D_Sequences_CVPR_2024_paper.html>
+- 论文：<https://openaccess.thecvf.com/content/CVPR2024W/SG2RL/html/Zhang_EgoSG_Learning_3D_Scene_Graphs_from_Egocentric_RGB-D_Sequences_CVPRW_2024_paper.html>
 
 ## 推荐继续阅读
 
 - [Awesome Egocentric Vision 仓库](https://github.com/sun254667/awesome-egocentric-vision)
-- [原文（CVF Open Access）](https://openaccess.thecvf.com/content/CVPR2024/html/EgoSG_Learning_3D_Scene_Graphs_from_Egocentric_RGB-D_Sequences_CVPR_2024_paper.html)
+- [原文（CVF Open Access CVPRW 2024）](https://openaccess.thecvf.com/content/CVPR2024W/SG2RL/papers/Zhang_EgoSG_Learning_3D_Scene_Graphs_from_Egocentric_RGB-D_Sequences_CVPRW_2024_paper.pdf)

@@ -289,6 +289,8 @@ flowchart LR
 - [RePace](../wiki/entities/paper-repace-demonstration-speedup.md) — 离线重新分配示范速度，使策略少走步；不同于推理提速，需同时读成功率及成功步数。
 - [FastRoverVLA](../wiki/entities/paper-fastrovervla.md) — 免训练动作缓存、每步速度–曲率对齐与写回；对照冻结预测重放和串行实际请求，尚无闭环驾驶验证。
 - [VLA 加速 25 法：模型内部、异步执行、动作头与云边协同](../wiki/comparisons/vla-acceleration-25-methods-2026.md) — 按耗时位置选择优化层，保留硬件、动作可用延迟、任务完成时间与成功率的可比口径（Turing Post 2026-11-22 原文策展）。
+- [Real-Time Execution of Action Chunking Flow Policies（RTC）](../wiki/entities/paper-agentic-2510-26742.md) — 在推理延迟下用伪修补引导（pseudoinverse guidance）平滑拼接流匹配动作块，与 `Dexmal/realtime-vla` 的异步推理实现对照。
+- [VLA-Rolling](../wiki/entities/paper-vla-rolling.md) — 滚动复用动作块去噪状态、降低流式策略闭环延迟；`ZJU-OmniAI/VLA-Rolling` 已开源推理入口。
 
 ### 学完输出什么
 - 一份目标平台上的 VLA 部署延迟分解与优化清单
@@ -323,6 +325,7 @@ flowchart LR
 - [HyWorldVLA：自动驾驶 VLA 的像素–潜变量混合世界建模](../wiki/entities/paper-hyworldvla.md) — 预训练时联合未来像素 token 与 latent 监督，规划时仅预测未来 latent；NAVSIM v1 PDMS 90.59、v2 EPDMS 89.71。**驾驶域**案例，非桌面操作策略。
 - 把"预测未来"并入策略训练或推理时预演——完整 Stage 路径见 [WAM 纵深路线](depth-wam.md)
 - [VLAW：VLA 与世界模型迭代协同后训练](../wiki/entities/paper-rcl-2602-12063-vlaw-iterative-co-improvement-of-vision-language.md) — 少量真机成功/失败 rollout 校准 Ctrl-World；Qwen3-VL 奖励筛选合成成功轨迹后微调 π₀.₅，属于训练期世界模型辅助而非 Joint WAM。
+- [VLA-MBPO：面向现实世界模型的 VLA 基于模型强化学习](../wiki/entities/paper-rcl-2603-20607-towards-practical-world-model-based-reinforcemen.md) — 以真实世界模型回滚替代部分真机采样改进 VLA 策略（`LAMDA-RL/VLA-MBPO` 已开源）。
 - 关键词：[Generative World Models](../wiki/methods/generative-world-models.md)、[World Action Models](../wiki/concepts/world-action-models.md)、[WAM 纵深](depth-wam.md)、[τ₀-VLA](../wiki/entities/paper-tau0-vla.md)（记忆增强高层子任务策略 + 世界模型引导 TTC beam search，长程真机分层 45.0% vs 直出 27.5%；`sii-research/tau-0-vla` 已开源低层 MoT、Proposal 与世界模型 LoRA，Value/Reflective/Router/TTC 搜索未公开）
 
 **方向 C：全身与移动操作扩展**

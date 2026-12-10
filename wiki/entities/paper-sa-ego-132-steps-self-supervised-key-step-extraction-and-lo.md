@@ -2,8 +2,12 @@
 type: entity
 tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "ICCV 2023"
+arxiv: "2301.00794"
+code: https://github.com/anshulbshah/STEPs
+original:
+  - ../../sources/papers/sun_awesome_ego_noarxiv_132_steps-self-supervised-key-step-extractio.md
 summary: "arXiv:2301.00794v3 提出面向 AR 职业培训的轻量自监督关键步骤提取与定位框架 STEPs：冻结预训练多模态特征提取器，仅训练 1.8M 参数的逐模态 Transformer 时序编码器，并引入自举多线索对比损失 BMC2 消除重复步骤假负样本，在 EgoProceL 四大第一视角基准上大幅超越 CnC（F1 提升 +5.6 至 +25.0）。"
 related:
   - ../entities/awesome-egocentric-vision.md
@@ -14,6 +18,7 @@ related:
   - ../tasks/teleoperation.md
 sources:
   - ../../sources/papers/sun_awesome_ego_noarxiv_132_steps-self-supervised-key-step-extractio.md
+  - ../../sources/repos/anshulbshah-steps.md
   - ../../sources/papers/sun_awesome_ego_catalog.md
   - ../../sources/repos/awesome-egocentric-vision.md
 ---
@@ -78,6 +83,35 @@ flowchart LR
     D --> H["推理阶段: K-Means 聚类 + 背景剔除 + 分段中心帧采样输出关键步骤"]
 ```
 
+## 源码运行时序图
+
+基于官方仓 [`anshulbshah/STEPs`](https://github.com/anshulbshah/STEPs)（核对提交 `3eb0af4`）入口 `main.py` 与 `methods/`、`models/` 整理：
+
+```mermaid
+sequenceDiagram
+    participant CLI as main.py
+    participant Opts as opts.py (parse_args)
+    participant Train as methods/selfsup.py (STEPs_training)
+    participant Loss as methods/losses.py (BMC2)
+    participant Eval as methods/evaluation.py & clustering.py
+
+    CLI->>Opts: 解析特征路径、模态数与块数 N=1024
+    opt --train
+        CLI->>Train: 加载预提取多线索特征 (RGB / OF / Gaze / Depth)
+        Train->>Loss: 自举扩展正样本集 + 计算 BMC2 同/跨模态对比损失
+        Loss-->>Train: 更新 1.8M 参数轻量 Transformer 编码器
+    end
+    opt --test
+        CLI->>Eval: evaluate(args, model) 读取 RGB 适配特征
+        Eval->>Eval: K-Means / FINCH 聚类与背景剔除，按 KSL_metrics.py 输出 F1 / IoU
+    end
+```
+
+## 工程实践
+
+- **训练前特征离线抽提**：主训练不端到端微调 `ResNet-50 conv5c` 或 `RAFT`，先离线抽提并缓存各线索时间序列特征，即可在单张消费级 GPU 数分钟内跑完 1,024 时间块训练；
+- **位置编码接线位置**：在 `models/transformer.py` 配置中需保留先对原始特征直接加正弦位置编码再映射的路径，先过线性层再加位置编码易引发表示坍缩。
+
 ## 评测与指标
 
 ### 1. 第一视角关键步骤定位（KSL）主结果（原文 Table 1，$K=7$，测试期仅用 RGB 外观特征，3 次随机种子均值）
@@ -135,7 +169,8 @@ flowchart LR
 
 ## 参考来源
 
-- [`sources/papers/sun_awesome_ego_noarxiv_132_steps-self-supervised-key-step-extractio.md`](../../sources/papers/sun_awesome_ego_noarxiv_132_steps-self-supervised-key-step-extractio.md) — 本条目策展摘录
+- [`sources/papers/sun_awesome_ego_noarxiv_132_steps-self-supervised-key-step-extractio.md`](../../sources/papers/sun_awesome_ego_noarxiv_132_steps-self-supervised-key-step-extractio.md) — 原文全文与清单摘录归档
+- [`sources/repos/anshulbshah-steps.md`](../../sources/repos/anshulbshah-steps.md) — 官方开源仓库核对归档（提交 `3eb0af4`）
 - [`sources/papers/sun_awesome_ego_catalog.md`](../../sources/papers/sun_awesome_ego_catalog.md) — 列表总表
 - [`sources/repos/awesome-egocentric-vision.md`](../../sources/repos/awesome-egocentric-vision.md)
 - 论文：<https://steps-procedural.github.io/>

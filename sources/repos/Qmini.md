@@ -1,36 +1,14 @@
 # Qmini
 
-> 来源归档
+> 来源归档（repo）
 
 - **标题：** Qmini
 - **类型：** repo
 - **来源：** unitreerobotics（Unitree 官方 GitHub 组织）
-- **链接：** https://github.com/unitreerobotics/Qmini
-- **星标（截至 2026-07-24）：** ~722
-- **最近推送：** 2025-09-17
-- **主要语言：** N/A
-- **分类：** 开源平台/整机
-- **入库日期：** 2026-07-24
-- **一句话说明：** 宇树相关小型四足开源项目（社区热度高）。
-- **沉淀到 wiki：** 是 → [`wiki/entities/qmini.md`](../../wiki/entities/qmini.md)
+- **链接：** <https://github.com/unitreerobotics/Qmini>
+- **核对快照：** [`f6f3fef`](https://github.com/unitreerobotics/Qmini/tree/f6f3feff5bb8c5b6c2ed3c22e954f6835be59ad8)（配合软件仓库 <https://github.com/vsislab/RoboTamer4Qmini> [`1aed648`](https://github.com/vsislab/RoboTamer4Qmini/tree/1aed648115fbaf49b86751edd293d94dbb2b3fc5)）
+- **分类：** 开源平台/双足整机（11 个 Unitree 8010 电机的 3D 打印双足/模块化研究平台）
+- **核对范围：** 通读 `unitreerobotics/Qmini` 的 `README.md`、`Qmini_DIY.pdf` 目录及 `STEP_file/`，并核对软件配套仓 `vsislab/RoboTamer4Qmini` 的 `train.py`、`play.py` 与 `env/legged_robot.py`。
+- **通读：** 已完成
+- **沉淀到 wiki：** [`wiki/entities/qmini.md`](../../wiki/entities/qmini.md)
 - **组织地图：** [`sources/repos/unitree.md`](unitree.md)
-
----
-
-## README 要点（编译自上游）
-
-- Complete Bill of Materials (BOM)
-- Electrical system block diagram
-- DIY instructions
-- STEP files for all mechanical components
-- Assembly SOP (Standard Operating Procedure)
-
-## 开源状态
-
-- **已开源**：公开 GitHub 仓库（unitreerobotics/Qmini）。
-
-
-## 对 wiki 的映射
-
-- 实体页：[`wiki/entities/qmini.md`](../../wiki/entities/qmini.md)
-- 组织枢纽：[`wiki/entities/unitree.md`](../../wiki/entities/unitree.md)

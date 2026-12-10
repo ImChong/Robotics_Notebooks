@@ -11,6 +11,8 @@
 - **RoboMIND 2.0 数据集合：** https://modelscope.cn/collections/X-Humanoid/RoboMIND20
 - **RoboMIND 1.x 数据卡：** https://huggingface.co/datasets/x-humanoid-robomind/RoboMIND
 - **入库日期：** 2026-10-26
+- **通读：** 已完成
+- **核对范围：** 通读 `arXiv:2512.24653v3`（RoboMIND 2.0）正文、Table 1–2、Table 4–5 与 Table 7，核对 310K+ 双臂轨迹、12K 触觉与 20K 移动操作/仿真扩展及 MIND-2 分层系统（Post-Training / Full-scale / IQL Offline RL）评测。
 - **一句话说明：** 将 RoboMIND 扩展为多模态双臂移动操作数据集，并提出结合高层语义规划与低层视觉语言动作执行的 MIND-2 系统。
 
 ## 论文摘录要点

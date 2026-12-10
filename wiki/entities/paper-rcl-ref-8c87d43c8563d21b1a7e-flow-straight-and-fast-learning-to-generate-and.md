@@ -2,8 +2,12 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "ICLR 2023"
+arxiv: "2209.03003"
+code: https://github.com/gnobitab/RectifiedFlow
+original:
+  - ../../sources/papers/rcl_awesome_wam_ref_8c87d43c8563d21b1a7e_flow-straight-and-fast-learning-to-gener.md
 summary: "Rectified Flow（ICLR 2023）：通过无约束最小二乘学习沿两点线性插值方向行驶的神经 ODE 速度场，经轨迹「重连防交叉」实现边缘分布保持与凸传输代价单调非增，再以迭代 Reflow 直线化轨迹（O(1/K) 收敛率），在 CIFAR-10 上实现 1 步蒸馏 FID 4.85 / Recall 0.50 并统一图像生成、迁移与域适应。"
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
@@ -14,6 +18,7 @@ related:
   - ../tasks/locomotion.md
 sources:
   - ../../sources/papers/rcl_awesome_wam_ref_8c87d43c8563d21b1a7e_flow-straight-and-fast-learning-to-gener.md
+  - ../../sources/repos/gnobitab-rectifiedflow.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
@@ -82,6 +87,29 @@ flowchart LR
   Reflow -->|"可选末期单步蒸馏 (LPIPS / t=0)"| Fast["1-Step Euler 推理: Z_1 = Z_0 + v(Z_0, 0)"]
 ```
 
+## 源码运行时序图
+
+基于官方仓 [`gnobitab/RectifiedFlow`](https://github.com/gnobitab/RectifiedFlow)（核对提交 `5a1fd4d`）`ImageGeneration/main.py`、`run_lib.py` 与 `run_lib_reflow.py` 整理：
+
+```mermaid
+sequenceDiagram
+    participant CLI as ImageGeneration/main.py (main)
+    participant Train as run_lib.train / run_lib_pytorch.train
+    participant Reflow as run_lib_reflow.finetune_reflow
+    participant Eval as run_lib.evaluate / ODE Sampler
+
+    CLI->>Train: --mode train 回归线性插值速度场 v_theta(X_t, t) ~ (X_1 - X_0)
+    Train->>Train: 更新 DDPM++/NCSN++ U-Net 参数与 EMA
+    CLI->>Reflow: --mode reflow 先采样生成配对 (Z_0^k, Z_1^k) 再微调拉直或单步蒸馏
+    CLI->>Eval: --mode eval 运行 Euler (N=1) 或 RK45 自适应 ODE 采样
+    Eval-->>CLI: 计算 IS / FID / Recall 指标
+```
+
+## 工程实践
+
+- **两阶段配方选型**：优先使用 **2-Rectified Flow + 末期 LPIPS 单步蒸馏**（CIFAR-10 1-NFE FID 达 **4.85**）；避免做超过 2–3 轮 Reflow 以免合成样本累积教师模型拟合偏差；
+- **单步与高维迁移扩展**：域适应与无配对图像翻译可直接将源域样本分布作为 $\pi_0$ 复用同一训练入口。
+
 ## 评测与指标
 
 ### 1. CIFAR-10 无条件图像生成对比（DDPM++ 统一架构，Table 1a & 1b）
@@ -134,7 +162,8 @@ flowchart LR
 
 ## 参考来源
 
-- [`sources/papers/rcl_awesome_wam_ref_8c87d43c8563d21b1a7e_flow-straight-and-fast-learning-to-gener.md`](../../sources/papers/rcl_awesome_wam_ref_8c87d43c8563d21b1a7e_flow-straight-and-fast-learning-to-gener.md) — 本条目策展摘录
+- [`sources/papers/rcl_awesome_wam_ref_8c87d43c8563d21b1a7e_flow-straight-and-fast-learning-to-gener.md`](../../sources/papers/rcl_awesome_wam_ref_8c87d43c8563d21b1a7e_flow-straight-and-fast-learning-to-gener.md) — 原文全文与清单摘录归档
+- [`sources/repos/gnobitab-rectifiedflow.md`](../../sources/repos/gnobitab-rectifiedflow.md) — 官方开源仓库核对归档（提交 `5a1fd4d`）
 - [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-action-models-rcl.md`](../../sources/repos/awesome-world-action-models-rcl.md)
 - [`docs/PAPERS.md`](https://github.com/RCL-Robotics/Awesome-World-Action-Models/blob/main/docs/PAPERS.md) — 上游论文目录

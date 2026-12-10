@@ -1,27 +1,15 @@
 # EgoSG: Learning 3D Scene Graphs from Egocentric RGB-D Sequences
 
-> 来源归档（sun254667 Awesome 策展索引级）
+> 来源归档（sun254667 Awesome · 原文全文核对）
 
 - **列表：** [Awesome Egocentric Vision](https://github.com/sun254667/awesome-egocentric-vision)
-- **分组：** Scene Reconstruction & Egocentric SLAM
-- **编号：** 239/249
-- **入库日期：** 2026-08-10
-- **arXiv：** （无 / 非 arXiv）
-- **出处：** CVPR 2024
-- **论文：** <https://openaccess.thecvf.com/content/CVPR2024/html/EgoSG_Learning_3D_Scene_Graphs_from_Egocentric_RGB-D_Sequences_CVPR_2024_paper.html>
-- **代码：** 未在清单中标注
-
-- **Highlights（清单）：** Proposes EgoSG to estimate 3D scene graphs directly from egocentric frame sequences
+- **分组：** Scene Reconstruction & Egocentric SLAM · **编号：** 239/249
+- **出处：** CVPR Workshop 2024（SG2RL，pp. 2535–2545）
+- **论文：** <https://openaccess.thecvf.com/content/CVPR2024W/SG2RL/html/Zhang_EgoSG_Learning_3D_Scene_Graphs_from_Egocentric_RGB-D_Sequences_CVPRW_2024_paper.html>（[PDF](https://openaccess.thecvf.com/content/CVPR2024W/SG2RL/papers/Zhang_EgoSG_Learning_3D_Scene_Graphs_from_Egocentric_RGB-D_Sequences_CVPRW_2024_paper.pdf)）
+- **代码：** 原文 PDF 与公开检索均未提供官方独立开源代码仓库（待核对/未开源）。
+- **核对范围：** 通读 CVPRW 2024 SG2RL 论文 PDF 全文（摘要、§1–5、Table 1–6，含无位姿 4D 部分点云、$GR_{\text{local}}$/$GR_{\text{global}}$ TripletGCN、无参分组 `node2edge` 与 3RScan/NYU40/EgoVRD 实验）。
+- **通读：** 已完成
 - **沉淀到 wiki：** [`wiki/entities/paper-sa-ego-239-egosg-learning-3d-scene-graphs-from-egocentric-r.md`](../../wiki/entities/paper-sa-ego-239-egosg-learning-3d-scene-graphs-from-egocentric-r.md)
-
----
-
-## 开源边界（步骤 2.5）
-
-| 已发布 | 备注 |
-|--------|------|
-| 清单条目元数据 | 本 source 为策展摘录，非全文转存 |
-| 代码/权重 | 以项目页 / GitHub 实际链接为准；清单标注见上 |
 
 ## 对 wiki 的映射
 

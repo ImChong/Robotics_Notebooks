@@ -116,6 +116,7 @@ flowchart LR
 - [Safe RL](../wiki/methods/safe-rl.md)
 - [CMDP 形式化](../wiki/formalizations/cmdp.md)
 - [安全的真机 RL 微调](../wiki/concepts/safe-real-world-rl-fine-tuning.md)
+- [SafeDreamer：安全世界模型强化学习](../wiki/entities/paper-sa-wm-482-safedreamer-safe-reinforcement-learning-with-wor.md) — 将 Dreamer 世界模型与 Lagrangian / OSRP 安全规划约束结合（`PKU-Alignment/SafeDreamer` 基于 Safety-Gymnasium 开源）。
 - Garcia & Fernandez, *A Comprehensive Survey on Safe RL* (2015)
 - [Reinforcement Learning](../wiki/methods/reinforcement-learning.md)
 

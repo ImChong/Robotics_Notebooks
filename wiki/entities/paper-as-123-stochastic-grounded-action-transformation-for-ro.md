@@ -2,8 +2,11 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)"
+arxiv: "2008.01281"
+original:
+  - ../../sources/papers/lc_awesome_sim2real_noarxiv_123_stochastic-grounded-action-transformatio.md
 summary: "提出随机接地动作变换（SGAT）算法，以输出多元高斯分布并采样下一状态的随机前向动力学模型改进 GAT，在 Cliff Walking、高随机噪声 MuJoCo 与 NAO 双足机器人不平草地行走上显著提升策略稳健性。"
 related:
   - ../entities/awesome-sim2real.md
@@ -79,6 +82,15 @@ flowchart LR
     SIM -->|"Next State s_{t+1} & Reward"| UPD["Policy Improvement (TRPO / CMA-ES)"]
     UPD -->|"Updated pi_theta"| PI
 ```
+
+## 源码运行时序图
+
+**待核对（官方独立实现未开源）**：已通读 `arXiv:2008.01281v1` 全文并核查 UT Austin AI Lab / `UT-Austin-RPL` 公开仓库，原文仅标注复用 `Stable Baselines` 的 TRPO 基线超参，未公布 SGAT（及 NAO SimSpark/rUNSWift 接地模块）独立官方源码仓库，暂无法绘制源码级运行时序图。
+
+## 工程实践
+
+- **以少量真实 rollout 对黑盒确定性仿真器做随机接地**：在无法修改仿真器物理内核时，用两层 64 维 MLP 拟合带对角高斯的真实单步前向分布 $(\mu, \log\sigma)$ 并从分布中采样 $\hat{s}_{t+1}$，再经过确定性仿真逆模型还原为变换动作 $\hat{a}_t$；
+- **结合真实多模态接触特性扩展**：对强非高斯或双峰碰撞接触域，可将末层输出升级为混合密度网络（MDN）并适当提高策略探索熵正则，避免低估稀少高代价跌倒事件。
 
 ## 评测与指标
 

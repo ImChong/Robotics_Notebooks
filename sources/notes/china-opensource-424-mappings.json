@@ -356,7 +356,7 @@
     "org_url": "https://github.com/Open-X-Humanoid",
     "name": "x-humanoid-training-toolchain",
     "category": "运动RL/技能训练",
-    "slug": "paper-loco-manip-161-069-humanoid",
+    "slug": "x-humanoid",
     "new": false
   },
   {
@@ -437,7 +437,7 @@
     "org_url": "https://github.com/Open-X-Humanoid",
     "name": "x-humanoid-vla-simulation-benchmark",
     "category": "VLA/操作模型",
-    "slug": "paper-loco-manip-161-069-humanoid",
+    "slug": "x-humanoid",
     "new": false
   },
   {
@@ -464,7 +464,7 @@
     "org_url": "https://github.com/Open-X-Humanoid",
     "name": "xhumanoid_sdk",
     "category": "SDK/驱动",
-    "slug": "paper-loco-manip-161-069-humanoid",
+    "slug": "x-humanoid",
     "new": false
   },
   {
@@ -671,7 +671,7 @@
     "org_url": "https://github.com/engineai-robotics",
     "name": "engineai_humanoid",
     "category": "部署运行时",
-    "slug": "paper-loco-manip-161-069-humanoid",
+    "slug": "cn-os-engineai-ros2-workspace",
     "new": false
   },
   {
@@ -860,7 +860,7 @@
     "org_url": "https://github.com/roboterax",
     "name": "humanoid-lab",
     "category": "运动RL/技能训练",
-    "slug": "paper-loco-manip-161-069-humanoid",
+    "slug": "robotera",
     "new": false
   },
   {
@@ -1067,7 +1067,7 @@
     "org_url": "https://github.com/limxdynamics、https://github.com/FluxVLA",
     "name": "humanoid-description",
     "category": "本体模型资产",
-    "slug": "paper-loco-manip-161-069-humanoid",
+    "slug": "limx-cosa",
     "new": false
   },
   {
@@ -1076,7 +1076,7 @@
     "org_url": "https://github.com/limxdynamics、https://github.com/FluxVLA",
     "name": "humanoid-mujoco-sim",
     "category": "仿真环境",
-    "slug": "paper-loco-manip-161-069-humanoid",
+    "slug": "limx-cosa",
     "new": false
   },
   {
@@ -1085,7 +1085,7 @@
     "org_url": "https://github.com/limxdynamics、https://github.com/FluxVLA",
     "name": "humanoid-rl-deploy-python",
     "category": "部署运行时",
-    "slug": "paper-loco-manip-161-069-humanoid",
+    "slug": "limx-cosa",
     "new": false
   },
   {
@@ -1094,7 +1094,7 @@
     "org_url": "https://github.com/limxdynamics、https://github.com/FluxVLA",
     "name": "humanoid-rl-isaaclab",
     "category": "运动RL/技能训练",
-    "slug": "paper-loco-manip-161-069-humanoid",
+    "slug": "limx-cosa",
     "new": false
   },
   {
@@ -1301,7 +1301,7 @@
     "org_url": "https://github.com/ZJ-Humanoid",
     "name": "zj_humanoid_sdk_ros",
     "category": "SDK/驱动",
-    "slug": "paper-loco-manip-161-069-humanoid",
+    "slug": "humanoid-everyday-dataset",
     "new": false
   },
   {
@@ -1724,7 +1724,7 @@
     "org_url": "https://github.com/ti5robot",
     "name": "HumanoidDualArmSolver",
     "category": "工程与工具",
-    "slug": "paper-loco-manip-161-069-humanoid",
+    "slug": "cn-os-ros2ti5dualarmmanipulation",
     "new": false
   },
   {

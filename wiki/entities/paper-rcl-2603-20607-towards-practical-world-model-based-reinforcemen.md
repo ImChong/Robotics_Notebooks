@@ -4,6 +4,7 @@ tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog, v
 status: complete
 updated: 2026-11-08
 arxiv: "2603.20607"
+code: https://github.com/LAMDA-RL/VLA-MBPO
 venue: "ICML 2026"
 summary: "VLA-MBPO（arXiv:2603.20607）：以统一多模态模型（Bagel）为世界模型，交错解码 head / wrist 视角并预测成败奖励，用 chunk 级分支 rollout 限制误差累积，在想象数据上以 Flow-Noise PPO 微调 π0.5；LIBERO 平均 76.8 到 85.9，另有五个真机任务。"
 original: ../../sources/papers/vla_mbpo_arxiv_2603_20607.md
@@ -25,6 +26,7 @@ related:
   - paper-rlinf-vla.md
 sources:
   - ../../sources/papers/vla_mbpo_arxiv_2603_20607.md
+  - ../../sources/repos/lamda-rl-vla-mbpo.md
   - ../../sources/papers/rcl_awesome_wam_2603_20607_towards-practical-world-model-based-rein.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
@@ -86,7 +88,34 @@ flowchart TD
 | 出处 | 清单标注 ICML 2026（PDF 首页只写 Preprint, March 24, 2026） |
 | 论文 | <https://arxiv.org/abs/2603.20607> |
 | 子类 / 象限 | 策略后训练与WM-RL · 三维多视角建模 · 四象限外 |
-| 代码 | 论文全文未给出代码 / 项目页链接 |
+| 代码 | [LAMDA-RL/VLA-MBPO](https://github.com/LAMDA-RL/VLA-MBPO)（官方已开源） |
+
+## 源码运行时序图
+
+基于官方仓 [`LAMDA-RL/VLA-MBPO`](https://github.com/LAMDA-RL/VLA-MBPO)（核对提交 `5e2b210`）训练主入口 `scripts/train_libero_rl.py` 与世界模型服务 `world_model/world_model_client/websocket_world_model_server.py` 整理：
+
+```mermaid
+sequenceDiagram
+    participant Train as scripts/train_libero_rl.py (main)
+    participant Buffer as TrajectoryBuffer / _libero_rl_utils
+    participant Env as LiberoRLEnvironment
+    participant WM as WebsocketWorldModelServer (Bagel UMM)
+    participant JAX as jax.jit(ppo_train_step)
+
+    Train->>WM: init_world_model_client(config) 建立 WebSocket 连接
+    Train->>Env: 连接 LIBERO 环境服务并加载任务与 norm_stats
+    loop step in 0..num_train_steps
+        opt should_refill_buffer 触发重采样
+            Train->>Buffer: refill_trajectory_buffer(..., use_world_model=True)
+            Buffer->>Env: 采真机/仿真起始观测或真实片段
+            Buffer->>WM: WebSocket 请求 handle_request(edit) 交错视角预测未来帧
+            Buffer->>WM: WebSocket 请求 handle_request(understand) 预测奖励
+            WM-->>Buffer: 分支 rollout 想象轨迹写入 TrajectoryBuffer
+        end
+        Train->>Buffer: trajectory_buffer.sample(mini_batch_size)
+        Train->>JAX: ppo_train_step(..., trajectories, critic_warmup) 更新 π 与价值头
+    end
+```
 
 ## 核心机制
 
@@ -161,7 +190,7 @@ flowchart TD
 - **数据流：** LIBERO 行为数据为 π0.5 单轨迹 SFT 策略采集的每任务 50 episode（§5.2）；真机为示教 SFT 加少量自采 rollout（附录 C）。
 - **提示词（附录 D）：** 世界模型提示让模型「扮演物理模拟器」，输入多视角观测与整数动作序列；奖励提示要求严格输出 Yes. / No.，其中环境描述写的是 LIBERO 工作区。
 - **时序：** 控制频率 ARX-X5 为 15 Hz，Galaxy-R1 控制环 100 Hz、数据记录 10 Hz（附录 C）。
-- 想动手复现：论文未给出代码，复现需自行搭建 Bagel 微调与 Flow-Noise PPO 管线；PPO 与 GAE 基础见 [ppo.md](../methods/ppo.md)、[gae.md](../methods/gae.md)，动作分块见 [action-chunking.md](../methods/action-chunking.md)。
+- 想动手复现：参考官方开源实现 [LAMDA-RL/VLA-MBPO](https://github.com/LAMDA-RL/VLA-MBPO)（基于 OpenPI 的 RL 训练脚本 `scripts/train_libero_rl.py` 与 WebSocket 世界模型服务），PPO 与 GAE 基础见 [ppo.md](../methods/ppo.md)、[gae.md](../methods/gae.md)，动作分块见 [action-chunking.md](../methods/action-chunking.md)。
 
 ## 与其他工作对比
 
@@ -220,6 +249,7 @@ flowchart TD
 ## 参考来源
 
 - [`sources/papers/vla_mbpo_arxiv_2603_20607.md`](../../sources/papers/vla_mbpo_arxiv_2603_20607.md) — 论文全文核对归档（核对范围与通读状态见该文件）
+- [`sources/repos/lamda-rl-vla-mbpo.md`](../../sources/repos/lamda-rl-vla-mbpo.md) — 官方开源代码仓核对归档（提交 `5e2b210`）
 - [`sources/papers/rcl_awesome_wam_2603_20607_towards-practical-world-model-based-rein.md`](../../sources/papers/rcl_awesome_wam_2603_20607_towards-practical-world-model-based-rein.md) — 本条目策展摘录
 - [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-action-models-rcl.md`](../../sources/repos/awesome-world-action-models-rcl.md)

@@ -2,8 +2,12 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 venue: "CVPR 2017"
+arxiv: "1612.00593"
+code: https://github.com/charlesq34/pointnet
+original:
+  - ../../sources/papers/rcl_awesome_wam_ref_a6e65f34d4c161a2ba59_pointnet-deep-learning-on-point-sets-for.md
 summary: "RCL Awesome WAM 清单收录（Components of WAMs）；细节以原文 PDF / 项目页为准。"
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
@@ -14,6 +18,7 @@ related:
   - ../tasks/locomotion.md
 sources:
   - ../../sources/papers/rcl_awesome_wam_ref_a6e65f34d4c161a2ba59_pointnet-deep-learning-on-point-sets-for.md
+  - ../../sources/repos/charlesq34-pointnet.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
@@ -91,6 +96,31 @@ flowchart LR
     CAT --> SEG["分割分支: 共享 MLP (512, 256, 128, m) -> 逐点标签"]
 ```
 
+## 源码运行时序图
+
+基于官方仓 [`charlesq34/pointnet`](https://github.com/charlesq34/pointnet)（核对提交 `2618f72`）分类入口 `train.py`、`evaluate.py` 与 `models/{pointnet_cls.py,transform_nets.py}` 整理：
+
+```mermaid
+sequenceDiagram
+    participant Train as train.py / evaluate.py
+    participant Model as models/pointnet_cls.py (get_model)
+    participant TNet as models/transform_nets.py
+    participant Loss as get_loss (Softmax + Ortho Reg)
+
+    Train->>Model: 输入无序点云张量 placeholder (B, N, 3)
+    Model->>TNet: input_transform_net() 预测 3×3 空间对齐矩阵
+    Model->>Model: 共享 Conv2d (1×1 逐点 MLP: 64, 64)
+    Model->>TNet: feature_transform_net() 预测 64×64 特征变换矩阵 K
+    Model->>Model: 共享 MLP (64, 128, 1024) + tf.nn.max_pool 聚合全局特征
+    Model->>Model: 全连接分类头 (512, 256, 40) 输出 logits 与 end_points
+    Model->>Loss: 计算交叉熵与 ||I - K K^T||_F^2 正交正则损失并反向更新
+```
+
+## 工程实践
+
+- **必开双 T-Net 正交约束与单位球归一化**：64×64 特征对齐须搭配正交正则（`||I - AA^T||_F^2`）防优化失稳；输入点云统一缩放到零均值单位球，训练期施加随机旋转与坐标抖动增强；
+- **部件/场景局部扩展**：标准 PointNet 无邻域 kNN 聚合，大场景分割（如 S3DIS）须按 `1m×1m` 滑窗采样或切换至分层 PointNet++ 架构。
+
 ## 评测与指标
 
 - **ModelNet40 3D 形状分类（Table 1, 12,311 CAD 模型：9,843 train / 2,468 test，采样 1,024 点）**：
@@ -120,7 +150,7 @@ flowchart LR
 3. **局部几何扩展方向**：由于底层未显式构造 kNN 或球邻域层级聚合，遇到大尺度复杂场景或需细粒度局部曲率时，应升级采用分层点集网络（如 PointNet++ 或局部图卷积）。
 4. **稀疏骨架特性**：全局决策依赖不超过 `1024` 个关键骨架点，天然适合存在部分遮挡与传感丢点的真实机器人/车载点云，但训练时需覆盖相应噪点分布。
 
-## 常见误区
+## 常见误区与局限
 
 1. **误以为 PointNet 能直接提取多尺度局部邻域结构**：原文在 Sec 4.1 指出了点间交互的重要性，但基础版 PointNet 在全局 Max Pooling 之前各点特征完全独立计算（无 kNN 局部聚合），因此在复杂大场景精细分割上往往需要切分局部块（如 `1m×1m`）或升级为 PointNet++。
 2. **忽视特征 T-Net 的正交约束**：直接启用高维特征变换矩阵容易优化失稳，必须保留正交正则项 $L_{\text{reg}}=\|I-AA^T\|_F^2$。
@@ -134,7 +164,8 @@ flowchart LR
 
 ## 参考来源
 
-- [`sources/papers/rcl_awesome_wam_ref_a6e65f34d4c161a2ba59_pointnet-deep-learning-on-point-sets-for.md`](../../sources/papers/rcl_awesome_wam_ref_a6e65f34d4c161a2ba59_pointnet-deep-learning-on-point-sets-for.md) — 本条目策展摘录
+- [`sources/papers/rcl_awesome_wam_ref_a6e65f34d4c161a2ba59_pointnet-deep-learning-on-point-sets-for.md`](../../sources/papers/rcl_awesome_wam_ref_a6e65f34d4c161a2ba59_pointnet-deep-learning-on-point-sets-for.md) — 原文全文与清单摘录归档
+- [`sources/repos/charlesq34-pointnet.md`](../../sources/repos/charlesq34-pointnet.md) — 官方开源仓库核对归档（提交 `2618f72`）
 - [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-action-models-rcl.md`](../../sources/repos/awesome-world-action-models-rcl.md)
 - [`docs/PAPERS.md`](https://github.com/RCL-Robotics/Awesome-World-Action-Models/blob/main/docs/PAPERS.md) — 上游论文目录

@@ -131,6 +131,29 @@ flowchart TB
 - [GENMO](../methods/genmo.md)
 - [HTD-Refine](./paper-htd-refine-monocular-hmr.md)
 
+## 源码运行时序图
+
+基于官方仓 [`AdaptiveMotorControlLab/FMPose3D`](https://github.com/AdaptiveMotorControlLab/FMPose3D)（核对提交 `cdf9159`）高层 API `fmpose3d/inference_api/fmpose3d.py` 与训练入口 `scripts/FMPose3D_main.py` 整理：
+
+```mermaid
+sequenceDiagram
+    participant Caller as 调用方 (demo / DeepLabCut / pipeline)
+    participant API as FMPose3DInference (fmpose3d/inference_api/fmpose3d.py)
+    participant Est2D as HRNetEstimator / SuperAnimalEstimator
+    participant Lifter as FMPose3D 3D Lifting Model (euler_sample)
+    participant Post as HumanPostProcessor / AnimalPostProcessor
+
+    Caller->>API: predict(source) (或 prepare_2d() + pose_3d())
+    API->>API: _ingest_input(source) 与 setup_runtime() 惰性加载权重
+    API->>Est2D: predict() 检测 2D 关键点并映射骨架 (COCO->H36M / Quadruped80K->Animal3D)
+    Est2D-->>API: Pose2DResult (keypoints, scores)
+    API->>API: _normalize_3d_input() + 构造多假设种子 (含可选 FHA 翻转)
+    API->>Lifter: _run_euler_sample() S=3 步 Euler 积分 ODE 速度场 (GCN+Attention)
+    Lifter-->>API: N 条候选 3D 姿态假设 + RPEA 重投影权重聚合
+    API->>Post: 后处理 (人域 root-relative+camera_to_world / 动物肢体垂直正则)
+    Post-->>Caller: Pose3DResult (pose_3d, pose_world)
+```
+
 ## 工程实践与开源状态
 
 **截至 2026-07-17 项目页核查：已开源。**

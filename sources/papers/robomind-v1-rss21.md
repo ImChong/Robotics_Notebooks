@@ -11,6 +11,8 @@
 - **项目页：** https://x-humanoid-robomind.github.io/
 - **数据集：** https://huggingface.co/datasets/x-humanoid-robomind/RoboMIND
 - **入库日期：** 2026-10-26
+- **通读：** 已完成
+- **核对范围：** 通读 `arXiv:2412.13877v3`（RoboMIND 1.0，RSS 2025）正文与实验节，核对数据规模、4 种本体、失败演示标注、数字孪生及 OpenVLA/RDT-1B/CrossFormer 微调评测设置。
 - **一句话说明：** 以统一遥操作采集协议构建跨机器人本体操作数据集，并提供多视角观测、本体状态、语言描述、失败演示和数字孪生评测资源。
 
 ## 论文摘录要点

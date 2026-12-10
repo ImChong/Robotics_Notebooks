@@ -15,7 +15,7 @@
 
 - **子类 / 象限：** 视觉编码器与表征 · 语言与VLM Backbone · 不适用
 - **Contribution（清单）：** RCL Awesome WAM 清单收录（Components of WAMs）；细节以原文 PDF / 项目页为准。
-- **沉淀到 wiki：** [`wiki/entities/paper-rcl-ref-6f620ba80d9567d982a6-learning-transferable-visual-models-from-natural.md`](../../wiki/entities/paper-rcl-ref-6f620ba80d9567d982a6-learning-transferable-visual-models-from-natural.md)
+- **沉淀到 wiki：** [`wiki/entities/paper-clip.md`](../../wiki/entities/paper-clip.md)
 
 ---
 
@@ -28,5 +28,5 @@
 
 ## 对 wiki 的映射
 
-- 实体页：[`wiki/entities/paper-rcl-ref-6f620ba80d9567d982a6-learning-transferable-visual-models-from-natural.md`](../../wiki/entities/paper-rcl-ref-6f620ba80d9567d982a6-learning-transferable-visual-models-from-natural.md)
+- 实体页：[`wiki/entities/paper-clip.md`](../../wiki/entities/paper-clip.md)
 - 列表实体：[`wiki/entities/paper-rcl-wam-robot-learning-control-survey.md`](../../wiki/entities/paper-rcl-wam-robot-learning-control-survey.md)

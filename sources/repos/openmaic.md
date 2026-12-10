@@ -25,7 +25,14 @@
 
 ## 开源状态
 
-- **已开源（MIT）** — 完整应用与 `skills/openmaic/`；需自备 LLM API 与外部 Postgres（部署文档 `.env.example`）。
+- **开源状态：** **已开源（MIT）** — 完整应用与 `skills/openmaic/`；需自备 LLM API 与外部 Postgres（部署文档 `.env.example`）。
+- **通读：** 已完成
+- **核对范围：** 通读 `THU-MAIC/OpenMAIC@27ef69a7` 的 `README.md`、`package.json`、`app/api/generate-classroom/route.ts`、`lib/server/generate-classroom-job.ts`、`lib/server/generation/run/start.ts`、`lib/server/generation/run/runner.ts` 与 `lib/orchestration/types.ts`。
+
+## OpenMAIC 的运行入口核对
+
+- **提交及入口：** [`THU-MAIC/OpenMAIC@27ef69a7`](https://github.com/THU-MAIC/OpenMAIC/tree/27ef69a70a49918ed49cdf360db82cbf6b080620) · [`app/api/generate-classroom/route.ts`](https://github.com/THU-MAIC/OpenMAIC/blob/27ef69a70a49918ed49cdf360db82cbf6b080620/app/api/generate-classroom/route.ts)、[`lib/server/generation/run/start.ts`](https://github.com/THU-MAIC/OpenMAIC/blob/27ef69a70a49918ed49cdf360db82cbf6b080620/lib/server/generation/run/start.ts)、[`lib/server/generation/run/runner.ts`](https://github.com/THU-MAIC/OpenMAIC/blob/27ef69a70a49918ed49cdf360db82cbf6b080620/lib/server/generation/run/runner.ts)
+- **核对结果：** `POST /api/generate-classroom` 解析 `{ requirement, materialIds? }` 后调用 `startGenerationRun` 写入 PostgreSQL 并唤醒进程内 `GenerationRunner`；runner 以租约心跳驱动 `executeGenerationRun` 顺序推进大纲、内容与交互生成。
 
 ## 对 wiki 的映射
 

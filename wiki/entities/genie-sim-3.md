@@ -2,7 +2,9 @@
 type: entity
 tags: [agibot, simulation, benchmark, sim2real, open-source]
 status: complete
-updated: 2026-11-21
+updated: 2026-12-10
+arxiv: "2601.02078"
+code: https://github.com/AgibotTech/genie_sim
 original:
   - ../../sources/papers/genie_sim_3_arxiv_2601_02078.md
   - ../../sources/repos/genie_sim.md
@@ -15,6 +17,8 @@ related:
   - ./go-2.md
   - ../queries/simulator-selection-guide.md
   - ../overview/robot-training-stack-layers-technology-map.md
+  - ./paper-towards-agentic-robots-survey.md
+  - ../overview/awesome-agentic-robots-node-index.md
 sources:
   - ../../sources/papers/genie_sim_3_arxiv_2601_02078.md
   - ../../sources/blogs/wechat_embodied_ai_lab_agibot_june_2026_release.md
@@ -23,6 +27,7 @@ sources:
   - ../../sources/repos/genie_sim_3.md
   - ../../sources/repos/genie_sim_robocoliseum.md
   - ../../sources/sites/robocoliseum.md
+  - ../../sources/repos/awesome-agentic-robots-survey-index.md
 summary: "Genie Sim 3.0 是智元开源的仿真训练与评测平台：支持自然语言/图像生成可交互三维场景，提供 Genie Sim Benchmark 五类能力评测，并对接 RLinf、并行仿真与在线微调。"
 ---
 
@@ -48,7 +53,7 @@ summary: "Genie Sim 3.0 是智元开源的仿真训练与评测平台：支持�
 - **Genie Sim Benchmark：** 五类核心能力——指令跟随、空间理解、操作执行、扰动适应、Sim2Real 迁移。
 - **RoboColiseum 在线挑战赛：** [RoboColiseum](./robocoliseum.md) 把仿真评测产品化为 **四块独立能力榜**（instruction / spatial / manip / robust）+ **WebSocket 隧道远程推理** + ModelScope **LeRobot v2.1** 训练数据；skill 集成于 genie_sim 开源仓。
 - **训练栈：** 支持 RLinf、并行仿真、标准 Gym 接口与 **在线微调**。
-- **Sim2Real 叙事：** 材料称相同模型在仿真与真机评测差异 **<10%**（策展文建议等待更多任务验证）。
+- **Sim2Real 叙事（论文 Table I–II）：** 在 4 任务 × 4 数据配置（32 组实验，$\pi_{0.5}$）中，仿真与真机线性相关性达 **$R^2 = 0.931$**（斜率 $\approx 1.023$）；等量（500 eps）合成数据略弱于真机，但放量至 **1500 eps** 后在 8 任务平均达 **0.83（sim-to-real）**，超越 500 eps 真机微调基线（0.75）。Agibot G2 四维基准测试显示 `Instruction`（0.76）/ `Robust` 表现较稳，但相机/位姿扰动与连续整理/空间堆叠（≤0.30）仍是短板。
 
 ## 核心原理
 
@@ -139,7 +144,8 @@ sequenceDiagram
 ## 关联页面
 
 - [仿真训练与评测分类 hub](../overview/agibot-release-category-02-sim-training-eval.md)
-- [Genie Sim 3.0 论文节点（Agentic Stub）](./paper-agentic-2601-02078.md)
+- [Agentic Robots 综述](./paper-towards-agentic-robots-survey.md)
+- [Awesome Agentic Robots 独立项目节点导航](../overview/awesome-agentic-robots-node-index.md)
 - [训练栈分层地图](../overview/robot-training-stack-layers-technology-map.md)
 - [RoboColiseum](./robocoliseum.md) — Genie Sim 在线仿真挑战赛与四榜
 - [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 本页可归入其 ③ / ④ 层：Genie Sim Benchmark 五类能力仿真评测与 sim2real 对接
@@ -158,6 +164,7 @@ sequenceDiagram
 - [Genie Sim 项目页归档](../../sources/sites/genie_sim.md)
 
 - [wechat_embodied_ai_lab_agibot_june_2026_release.md](../../sources/blogs/wechat_embodied_ai_lab_agibot_june_2026_release.md)
+- [Awesome Agentic Robots 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 
 - 源码核对（2026-11-02）：AgibotTech/genie_sim@f2d37a7，读过 README.md、source/geniesim_benchmark/benchmark_test_docs.md、source/geniesim_cli/src/geniesim_cli/commands/benchmark.py、geniesim_benchmark/app/{app.py,task_manager.py}、benchmark/task_benchmark.py、benchmark/policy/corobotpolicy.py、benchmark/envs/pi_env.py（片段）；时序图依据以上文件，未运行代码。
 
