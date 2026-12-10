@@ -9,7 +9,9 @@ related:
   - ../methods/vla.md
   - ../overview/frontier-manipulation-2026-09-28-10-02.md
 sources:
+  - ../../sources/papers/safevla_bench_arxiv_2606_00773.md
   - ../../sources/blogs/frontier_manipulation_2026_09_28_10_02.md
+original: ../../sources/papers/safevla_bench_arxiv_2606_00773.md
 summary: "SafeVLA-Bench 把 Manipulation Safety 写成 Signal Temporal Logic （ STL ）不变量，在原有 LIBERO 、 RoboCasa-365 rollout 上进行 post-hoc safety evaluation，不需要重新设计整个 Benchmark。除了 Success，还报告 Safety R"
 ---
 

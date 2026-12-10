@@ -11,6 +11,8 @@
 - **论文：** <https://doi.org/10.1109/TCDS.2016.2594134>
 - **代码：** 清单未标注（需到论文 / 项目页核实）
 - **沉淀到 wiki：** [`wiki/entities/paper-aff-affordances-in-psychology-neuroscience-and-robotics-a-su.md`](../../wiki/entities/paper-aff-affordances-in-psychology-neuroscience-and-robotics-a-su.md)
+- **核对范围：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-affordances-in-psychology-neuroscience-and-robotics-a-su.txt`），并核查关联代码公开边界。
+- **通读：** 已完成
 
 ---
 

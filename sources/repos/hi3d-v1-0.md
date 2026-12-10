@@ -9,6 +9,8 @@
 - **在线体验：** <https://huggingface.co/spaces/ilcve21/Sparc3D>
 - **入库日期：** 2026-10-23
 - **一句话说明：** 基于 Sparc3D 的高分辨率 3D 几何细化模型；以同一物体的参考图和粗网格为条件，逐级生成更细的网格几何。
+- **核对范围：** 核查 `hi3d-official/Hi3Dv1.0` `README.md`、`demo/coarse_stage.py` 与 `demo/image_to_mesh.py`（`Sparc3DPipeline`）。
+- **通读：** 已完成
 
 ## 开源状态核查（2026-10-23）
 

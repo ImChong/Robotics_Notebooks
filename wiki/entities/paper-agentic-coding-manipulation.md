@@ -20,6 +20,7 @@ sources:
   - ../../sources/papers/agentic-coding-manipulation_arxiv_2609_26499.md
   - ../../sources/sites/agentic-coding-manipulation.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_collab_wm_2026-09-23.md
+original: ../../sources/papers/agentic-coding-manipulation_arxiv_2609_26499.md
 summary: "Agentic Coding Agent（arXiv:2609.26499）：本地 Qwen3.8-27B + coding-agent harness 控制 UR3e，自行编写/调试代码；9 玩具任务 45 次试验完成 30 次泛化。"
 ---
 
@@ -64,7 +65,7 @@ flowchart TD
 
 图依据：论文 §III-A/B（Fig. 2、TABLE I–II）
 
-## 核心机制
+## 核心原理
 
 | 项 | 内容 |
 |----|------|
@@ -76,6 +77,14 @@ flowchart TD
 ## 源码运行时序图
 
 **不适用**（入库日模型/训练权重未公开，或仅有 API/CLI 封装；无可运行官方训练/推理入口。）
+
+## 工程实践
+
+- Platform HTTP 服务提供 9 个运动/感知原语及安全包络（工作空间盒 + 速度/力上限），agent 在隔离 workspace 中调用 SDK 编写并调试执行脚本；目前平台与 agent 代码未开源。
+
+## 局限与风险
+
+- 视觉感知误读与缺乏机器人本体（body schema）模型是主要失败来源；局部 coding-agent 依赖预写 Manual 与 Skills 文档覆盖度。
 
 ## 实验与评测
 

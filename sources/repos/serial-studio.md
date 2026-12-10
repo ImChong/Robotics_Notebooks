@@ -7,6 +7,8 @@
 - **入库日期：** 2026-10-02
 - **核查分支：** master；功能描述来自入库时 README，稳定发布版本可能不同。
 - **一句话说明：** 用项目文件定义硬件数据格式，把串口、网络及工业协议遥测变成实时曲线、仪表和可导出日志。
+- **核对范围：** 核查 `Serial-Studio/Serial-Studio` `README.md` 与 `app/src/main.cpp`（`runApplication` / `runConfiguredSession` / `ConnectionManager`）。
+- **通读：** 已完成
 
 ## 原始资料入口
 

@@ -12,6 +12,7 @@ summary: "FreeCAD MCP（sandraschi）（sandraschi/freecad-mcp）是通过 FastM
 sources:
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/sandraschi-freecad-mcp.md
+original: ../../sources/repos/sandraschi-freecad-mcp.md
 ---
 
 # FreeCAD MCP（sandraschi）（sandraschi/freecad-mcp）

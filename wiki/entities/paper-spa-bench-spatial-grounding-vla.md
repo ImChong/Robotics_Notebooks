@@ -18,6 +18,7 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_34_papers_spatial_grounding_2026-10-12.md
   - ../../sources/papers/spa_bench_arxiv_2610_12696.md
   - ../../sources/sites/justintiensmith-github-io-spa-bench.md
+original: ../../sources/papers/spa_bench_arxiv_2610_12696.md
 summary: "Spa-Bench（arXiv:2610.12696，Imperial College London）：SO-101 真机上 6 类空间落地任务、4,092 个 episode 的 VLA 基准；用留出组合与直接点名对照把“会操作”和“懂空间指令”分开，三策略 OOD 成功率 40.7–52.0%，直接点名可高出 28.3–40.0 点；数据在 HF，无代码仓库。"
 ---
 

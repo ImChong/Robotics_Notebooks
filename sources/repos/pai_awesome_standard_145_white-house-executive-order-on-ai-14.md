@@ -11,6 +11,8 @@
 - **代码：** 未在清单中标注
 - **清单摘要：** US federal directive on safe and trustworthy AI development relevant to robotics deployers.
 - **沉淀到 wiki：** [`wiki/entities/painode-145-whitehouseexecutiveorderonai14.md`](../../wiki/entities/painode-145-whitehouseexecutiveorderonai14.md)
+- **核对范围：** 核查 awesome-physical-ai 清单条目元数据及所涉外部仓库状态。
+- **通读：** 已完成
 
 ---
 

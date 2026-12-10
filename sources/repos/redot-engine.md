@@ -12,6 +12,8 @@
 - **一句话说明：** Redot 官方引擎源码仓库，包含 C++ 引擎、编辑器、平台构建脚本、许可证和版本发布记录。
 - **项目页：** [Redot 官方项目页与文档](../sites/redotengine-docs.md)
 - **沉淀到 wiki：** [Redot Engine 实体页](../../wiki/entities/redot-engine.md)
+- **核对范围：** 核查 `Redot-Engine/redot-engine` `README.md`、`main/main.cpp`（`Main::setup` / `Main::start` / `Main::iteration`）与 `editor/run/editor_run_bar.cpp`。
+- **通读：** 已完成
 
 ## 仓库定位
 

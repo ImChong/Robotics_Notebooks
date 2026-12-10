@@ -14,6 +14,7 @@ related:
 sources:
   - ../../sources/repos/meshroom.md
   - ../../sources/sites/meshroom-org.md
+original: ../../sources/repos/meshroom.md
 summary: "Meshroom 是 AliceVision 生态的开源节点式视觉编程工具箱：用 Graph 编排多视图摄影测量（SfM/MVS）、相机跟踪、HDR 与纹理管线，并借 MeshroomHub 插件扩展至 3DGS（MrGSplat）等——机器人 Real2Sim 常见的「照片/视频 → 几何与外观资产」上游。"
 ---
 

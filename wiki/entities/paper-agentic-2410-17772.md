@@ -8,7 +8,7 @@ tags:
 - imitation-learning
 - foundation-models
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-10
 project_id: agentic-2410-17772
 arxiv: '2410.17772'
 project_page: http://robottasklabeling.github.io
@@ -22,6 +22,7 @@ related:
 - ../methods/vla.md
 - ./paper-octo.md
 summary: NILS（CoRL 2024，KIT & UC Berkeley）是一个无需人工干预或额外训练的零样本机器人演示自动标注框架，通过多帧 VLM 物体检索、跨帧分割追踪与深度空间关系提取检测关键状态，并由 LLM 生成多粒度自然语言指令，累计标注逾 11.5 万条（430+ 小时）机器人轨迹。
+original: ../../sources/repos/awesome-agentic-robots-survey-index.md
 ---
 
 # Scaling Robot Policy Learning via Zero-Shot Labeling with Foundation Models
@@ -61,7 +62,7 @@ NILS（Natural language Instruction Labeling for Scalability）是一种面向�
 2. **揭示单一大模型 VLM 在机器人视频时空接地上的不足**：直接向 Gemini 1.5、GPT-4o 等视频 VLM 输入多帧画面往往难以切分长时程演示并准确推理细粒度空间动作变化（即使给定真值关键帧，Gemini 1.5 接地准确率仅 0.16、GPT-4o 仅 0.51）；NILS 证明将冻结基础模型模块化组合并引入显式 3D/光流/追踪后处理可大幅超越端到端 VLM（达 0.84）。
 3. **支持完全离线且粒度可控的大规模数据飞轮**：无需任何域内微调或机器人本体专属训练，即可从纯 RGB 视频（可选融合夹爪闭合本体信号）切分出单步任务并进一步聚合为高层多步指令，为 Octo、BESO 等策略提供可扩展的语言标注供给。
 
-## 核心方法
+## 核心原理与方法
 
 NILS 采用全冻结预训练基础模型的三阶段流水线，所有模块均支持按同类模型无缝替换：
 
@@ -153,6 +154,14 @@ flowchart TD
 | 真机长时程纯 RGB 视频适用性 | 仅切分关键帧，无法生成任务语义 | 依赖仿真状态，真机难以直接迁移 | 受限于特定域微调分布 | **已在 BridgeV2 / Fractal / 真机厨房验证** |
 | 指令颗粒度与多样性 | 无指令生成 | 固定模板失败解释 | 依赖训练标注粒度 | **支持单步→复合任务聚合，同义词丰富** |
 
+## 工程实践
+
+- **实现与复现边界：** 已核对论文全文文本（`/tmp/b9_pdfs/2410.17772.txt`）；当前检索范围内未匹配到带有完整可运行主程序脚本的独立官方仓库，工程参考时应按文中系统模块拆解，并结合真机安全边界与基线框架分别验证。
+
+### 源码运行时序图
+
+**不适用**：已核对论文全文文本（`/tmp/b9_pdfs/2410.17772.txt`），未发现附带公开且可直接运行的独立官方仓库入口（部分项目仅发论文/展示页），故不构建源码运行时序图。
+
 ## 常见误区或局限
 
 1. **离线算力开销大，不适合在线实时标注**：NILS 串联了 Gemini 1.5/Pro、GroundingDINO、OWLv2、SigLIP、DEVA、DepthAnything v2、GMFlow 等多个大模型，在单张 RTX 3090 GPU 上标注一条含 50 个任务的 8 分钟长轨迹需约 **7 分钟**，定位为离线数据管线而非在线控制模块。
@@ -185,3 +194,8 @@ flowchart TD
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2410.17772v2 论文页面](https://arxiv.org/abs/2410.17772)（[PDF 原文](https://arxiv.org/pdf/2410.17772)）
 - [NILS 官方项目页](http://robottasklabeling.github.io)
+
+## 推荐继续阅读
+
+- [arXiv:2410.17772](https://arxiv.org/abs/2410.17772)
+- [机器人智能体执行框架](../methods/robot-agent-harness.md)

@@ -8,7 +8,7 @@ tags:
 - imitation-learning
 - data-collection
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-10
 project_id: agentic-2503-16408
 arxiv: '2503.16408'
 project_page: https://iranqin.github.io/robofactory/
@@ -24,6 +24,7 @@ related:
 - ./paper-notebook-maniskill3-gpu-parallelized-robotics-simulation.md
 - ./paper-agentic-2412-04455.md
 summary: RoboFactory 提出“组合约束（逻辑/空间/时序）”与物理约束接口，构建 RoboBrain+RoboChecker 闭环自动化采集多具身协同操作数据，并发布首个面向 1–4 臂协同的 ManiSkill 基准（11 任务、每任务 150 条演示）及多智能体模仿学习架构评测。
+original: ../../sources/repos/awesome-agentic-robots-survey-index.md
 ---
 
 # RoboFactory: Exploring Embodied Agent Collaboration with Compositional Constraints
@@ -63,7 +64,7 @@ summary: RoboFactory 提出“组合约束（逻辑/空间/时序）”与物理
 2. **提出将抽象语言约束落地到物理校验的“组合约束接口”**：VLM 生成的文本约束无法直接约束连续关节轨迹；RoboFactory 将协同约束系统化拆解为**逻辑、空间、时序**三类，并用可计算的物理表征（交互点/法向、5 cm 离散体素占用、时序动态占用）实时拦截违规轨迹并触发重规划。
 3. **填补“高层次多智能体协同规划 + 底层控制”基准空白，并给出多臂模仿学习架构实证规律**：系统对比了全局/局部视角与共享/独立策略四种组合，定量揭示现有扩散策略随智能体数量增至 3–4 个时成功率断崖下跌（49% → 10%）以及长程交接任务（`Long Pipeline Delivery` 0%）的瓶颈。
 
-## 核心方法
+## 核心原理与方法
 
 1. **三类组合约束（Compositional Constraints）形式化**
    - **逻辑约束（$C_l$）**：规定合法的交互对象、接触点及夹爪朝向（如夹爪垂直于牛排、双臂分别抓相机左右手柄并保持水平高度一致）。
@@ -147,6 +148,14 @@ flowchart TD
 | 任务层级 | 偏规划或单臂技能 | 规划与控制 | 故障检测监控 | **高层协同规划 + 运动原语数据生成 + IL 策略评测** |
 | 约束机制 | 依赖固定脚本或手工环境 | 数字孪生与代码生成 | 单臂关键点/约束监控 | **逻辑+空间（5 cm 体素）+时序（动态占用调度）三维组合约束** |
 
+## 工程实践
+
+- **实现与复现边界：** 已核对论文全文文本（`/tmp/b9_pdfs/2503.16408.txt`）；当前检索范围内未匹配到带有完整可运行主程序脚本的独立官方仓库，工程参考时应按文中系统模块拆解，并结合真机安全边界与基线框架分别验证。
+
+### 源码运行时序图
+
+**不适用**：已核对论文全文文本（`/tmp/b9_pdfs/2503.16408.txt`），未发现附带公开且可直接运行的独立官方仓库入口（部分项目仅发论文/展示页），故不构建源码运行时序图。
+
 ## 常见误区或局限
 
 1. **多臂模仿学习基线仍未解决“分散感知-独立决策”的协同瓶颈**：基准测试的 Arch4 为每台机械臂单独训练独立策略且完全不交换其他臂的状态或动作，导致跨臂时序协调困难（4 臂均分仅 10%，`Long Pipeline Delivery` 为 0%）。
@@ -179,3 +188,8 @@ flowchart TD
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2503.16408v1 论文页面](https://arxiv.org/abs/2503.16408)
 - [RoboFactory 官方项目页](https://iranqin.github.io/robofactory/)
+
+## 推荐继续阅读
+
+- [arXiv:2503.16408](https://arxiv.org/abs/2503.16408)
+- [机器人智能体执行框架](../methods/robot-agent-harness.md)

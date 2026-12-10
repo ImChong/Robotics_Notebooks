@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 project_id: aff-open-vocabulary-3d-affordance-understanding-via-function
 url: "https://eprints.gla.ac.uk/360521/"
 code: "https://github.com/wulin97/Aff3DFunc"
@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/affordance_awesome_open-vocabulary-3d-affordance-understanding-via-function.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_open-vocabulary-3d-affordance-understanding-via-function.md
 ---
 
 # Aff3DFunc
@@ -123,6 +124,14 @@ flowchart LR
 3. **局部到全局的跨层对齐很关键** — 多层级（2048/512/128）监督对比损失与集合间注意力（CA）形成互补，仅移除 CA 会使 Full-view mIoU 从 0.2942 降至 0.2653。
 4. **轻量化可部署是核心优势** — 3.20M 参数与 104.4 ms 延迟使其能直接部署在移动操作平台（如 Unitree GO2 + D1 机械臂）进行实时安全区域筛选。
 5. **绝对精度仍有提升空间** — 零样本 mIoU 仍低于 0.30（0.2942），在极端微小区域（如刀尖 `jab`）与长文本语义理解上仍受限。
+
+## 工程实践
+
+- **开放状态核查：** 官方仓库当前仅发布项目说明/占位内容，尚未释放可执行脚本；复现时应先跟踪上游仓库后续更新或联系作者确认发布计划。
+
+### 源码运行时序图
+
+**不适用**：经核查官方仓库 `wulin97/Aff3DFunc`（3 个文件），目前仅含 `readme.md` 与 `imgs/` 示意图，未包含可运行模型代码。
 
 ## 常见误区或局限
 

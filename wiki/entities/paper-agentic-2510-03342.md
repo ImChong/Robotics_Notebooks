@@ -7,7 +7,7 @@ tags:
 - embodied-reasoning
 - multi-embodiment
 status: complete
-updated: '2026-11-28'
+updated: 2026-12-10
 project_id: agentic-2510-03342
 arxiv: '2510.03342'
 sources:
@@ -22,6 +22,7 @@ related:
 - ./paper-saycan.md
 - ./paper-agentic-2502-05485.md
 summary: Gemini Robotics 1.5 构建了由具身推理编排模型 GR-ER 1.5 与多构型 Thinking VLA 模型 GR 1.5 组成的物理智能体系统，通过 Motion Transfer 实现跨 ALOHA 2、双臂 Franka 与 Apollo 人形机器人的零样本技能迁移，并以双层具身思维链和 ASIMOV-2.0 / 自动红队体系支撑长程泛化与物理安全。
+original: ../../sources/repos/awesome-agentic-robots-survey-index.md
 ---
 
 # Gemini Robotics 1.5: Pushing the Frontier of Generalist Robots with Advanced Embodied Reasoning, Thinking, and Motion Transfer
@@ -61,7 +62,7 @@ Gemini Robotics 1.5（GR 1.5）是 Google DeepMind 推出的新一代具身基�
 2. **确立“编排器 VLM + 思考型 VLA”分层物理智能体范式**：实验证明单靠 Thinking VLA 在长程复杂任务中进度得分上限约 44%，而将通用 Frontier VLM（如 Gemini 2.5 Flash）直接拼在 VLA 上层也会因缺乏具身空间推理导致 44.5% 的子任务失败率；必须由专精具身推理的 GR-ER 1.5 承担编排与成功检测，才能将长程进度推近 80%。
 3. **验证具身推理的测试时计算缩放（Inference-time Compute Scaling）**：GR-ER 1.5 证明思考 token 预算不仅在数学与编程有效，在开放世界空间指点（Complex Pointing）、进度估计、多视角成功检测与物理安全约束推理上同样具备清晰的计算缩放收益。
 
-## 核心方法
+## 核心原理与方法
 
 Gemini Robotics 1.5 采用双层“具身思考（Embodied Thinking）”与双模型物理智能体架构：
 
@@ -139,6 +140,14 @@ flowchart TD
 | 长程失败率 | 不支持原生双层工具编排 | 子任务总失败率 44.5%（规划错占 25.5%） | 依赖单模型容量，复杂任务进度上限 ~44% | **总失败率降至 22%（规划错仅 9%），复杂任务进度近 80%** |
 | 安全与评估体系 | ASIMOV 1.0 | 缺少物理安全专项基准 | 较少系统性物理安全评测 | **ASIMOV-2.0（含 Veo 视频）+ 三模型 Auto-Red-Teaming** |
 
+## 工程实践
+
+- **实现与复现边界：** 已核对论文全文文本（`/tmp/b9_pdfs/2510.03342.txt`）；当前检索范围内未匹配到带有完整可运行主程序脚本的独立官方仓库，工程参考时应按文中系统模块拆解，并结合真机安全边界与基线框架分别验证。
+
+### 源码运行时序图
+
+**不适用**：已核对论文全文文本（`/tmp/b9_pdfs/2510.03342.txt`），未发现附带公开且可直接运行的独立官方仓库入口（部分项目仅发论文/展示页），故不构建源码运行时序图。
+
 ## 常见误区或局限
 
 1. **人形平台跨构型对齐仍有鸿沟**：作者明确指出，当本体形态差异极大时（如双臂桌面臂 vs. 全身多指人形机器人 Apollo），Motion Transfer 带来的跨本体对齐增益不如机械臂之间显著，目前数据稀缺条件下人形主要仍受益于外部数据补充而非完美动作对齐。
@@ -172,3 +181,8 @@ flowchart TD
 
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2510.03342v3 论文页面](https://arxiv.org/abs/2510.03342)（[PDF 原文](https://arxiv.org/pdf/2510.03342)）
+
+## 推荐继续阅读
+
+- [arXiv:2510.03342](https://arxiv.org/abs/2510.03342)
+- [机器人智能体执行框架](../methods/robot-agent-harness.md)

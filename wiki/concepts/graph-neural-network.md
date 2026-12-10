@@ -12,6 +12,7 @@ related:
 sources:
   - ../../sources/papers/kipf_gcn_arxiv_1609_02907.md
   - ../../sources/papers/ai_architecture_foundations.md
+original: ../../sources/papers/kipf_gcn_arxiv_1609_02907.md
 ---
 
 # GNN（Graph Neural Network，图神经网络）

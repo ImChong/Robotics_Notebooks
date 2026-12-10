@@ -13,9 +13,14 @@ related:
 sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md
   - ../../sources/papers/motion_cerebellum_64_catalog.md
+original: ../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md
 ---
 
 # 运动小脑分类 A：走路底座
+
+## 一句话定义
+
+对应「运动小脑 64 篇长文」的走路底座（A 组 10 篇），梳理从导航速度/路径参考到地形自适应人形步态底座的技术谱系。
 
 > **分类页**：对应 [具身智能研究室 · 运动小脑 64 篇长文](https://mp.weixin.qq.com/s/Kx9myecE1Z0eGqOapoqQnA) 的 **A 走路底座** 分组；总地图见 [运动小脑技术地图](./humanoid-motion-cerebellum-technology-map.md)。
 
@@ -27,7 +32,9 @@ sources:
 | RL | Reinforcement Learning | 通过与环境交互学习策略的范式 |
 | VLA | Vision-Language-Action | 上层策略调用身体 API 的典型形态 |
 
-## 核心问题
+## 为什么重要与核心原理
+
+### 核心问题
 
 底座：把导航接口接到地形自适应步态。输入是导航速度/路径参考、地形几何和机器人状态；实现上把参考轨迹投到可落脚地形上，再训练低层策略跟踪 SE(2) 速度接口；这样标准导航栈可以调用人形步态。
 
@@ -45,6 +52,10 @@ sources:
 | 08 | Deep Whole-body Parkour | [paper-deep-whole-body-parkour.md](../entities/paper-deep-whole-body-parkour.md) | [catalog](../../sources/papers/motion_cerebellum_64_catalog.md) |
 | 09 | TAGA | [paper-motion-cerebellum-taga.md](../entities/paper-motion-cerebellum-taga.md) | [catalog](../../sources/papers/motion_cerebellum_survey_09_taga.md) |
 | 10 | SSR | [paper-ssr-humanoid-open-world-traversal.md](../entities/paper-ssr-humanoid-open-world-traversal.md) | [catalog](../../sources/papers/motion_cerebellum_64_catalog.md) |
+
+## 工程实践与局限
+
+- 底座策略多将参考轨迹投到可落脚地形后以 SE(2) 速度接口训练，但高动态跑酷/越障仍受地形感知延迟、足底冲击与跨本体动力学差异约束。
 
 ## 架构与路线图
 

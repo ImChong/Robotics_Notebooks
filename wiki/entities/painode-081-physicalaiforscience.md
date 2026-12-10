@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, course]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-10
 code: https://github.com/labclaw/awesome-physical-ai-for-science
 summary: "AI in scientific discovery."
 related:
@@ -15,6 +15,7 @@ sources:
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/repos/pai_awesome_course_081_physical-ai-for-science.md
 ---
 
 # Physical AI for Science
@@ -64,7 +65,6 @@ AI in scientific discovery.
 | 官方入口 | <https://github.com/labclaw/awesome-physical-ai-for-science> |
 | 代码/仓库 | <https://github.com/labclaw/awesome-physical-ai-for-science> |
 | 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
 
@@ -78,6 +78,10 @@ flowchart LR
     D --> E["Physical AI 技术地图"]
     E --> F["关联技术方向: VLA 与 Sim2Real"]
 ```
+
+## 源码运行时序图
+
+**不适用**：该条目所指向的仓库（https://github.com/labclaw/awesome-physical-ai-for-science）在 `awesome-physical-ai` 清单中定位为文献/工具资源策展列表（awesome list），不包含独立的软件可执行主循环，故不绘制源码运行时序图。
 
 ## 局限与风险
 

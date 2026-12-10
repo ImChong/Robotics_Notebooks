@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-10
 project_id: aff-token-based-affordance-grounding-with-large-vision-langu
 arxiv: "2607.03595"
 venue: "ECCV 2026"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_token-based-affordance-grounding-with-large-vision-langu.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_token-based-affordance-grounding-with-large-vision-langu.md
 ---
 
 # TokAG
@@ -90,7 +91,27 @@ flowchart TD
 - 开源状态清单未标注，入库时未打开项目页核查，复现前请自行确认。
 - 要深读：从原文入手，再回综述实体页对照 perception → reasoning → action 的位置。
 
-## 常见误区
+## 工程实践
+
+- **官方代码与运行检查：** 官方实现位于 <https://github.com/DrFirstLee/tokAG>，已完成仓库目录、README 与核心入口脚本静态核对；使用前须自行准备对应数据集与预训练权重并确认各下游依赖许可。
+
+### 源码运行时序图
+
+依据 `DrFirstLee/tokAG` `config.py` 与 `main.py`，展示免训练框架下利用大视觉语言模型（2B/32B）视觉 Token 注意力完成 Affordance 区域定位的过程。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Entry as "main.py & config.py"
+  participant Data as "AGD20K / HICO-IIF 测试集"
+  participant LVLM as "Qwen-VL (2B / 32B) 免训练前向"
+  participant Out as "result/ 输出目录"
+  Entry->>Data: 读取 AGD20K / HICO_PATH 配置路径与 seen/unseen 图像
+  Entry->>LVLM: 构造 Affordance 查询 Prompt 并提取底层 Token 归因热图
+  LVLM-->>Out: 后处理归一化并写出分割图与 benchmark 指标
+```
+
+## 局限与风险：常见误区
 
 1. 不要把分类标签当作论文结论；标签来自清单维护者的归类。
 2. 不要把本页当作方法证明；它只是清单入口。

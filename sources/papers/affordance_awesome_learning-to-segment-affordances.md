@@ -11,6 +11,8 @@
 - **论文：** <https://openaccess.thecvf.com/content_ICCV_2017_workshops/papers/w14/Luddecke_Learning_to_Segment_ICCV_2017_paper.pdf>
 - **代码：** 清单未标注（需到论文 / 项目页核实）
 - **沉淀到 wiki：** [`wiki/entities/paper-aff-learning-to-segment-affordances.md`](../../wiki/entities/paper-aff-learning-to-segment-affordances.md)
+- **核对范围：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-learning-to-segment-affordances.txt`），并核查关联代码公开边界。
+- **通读：** 已完成
 
 ---
 

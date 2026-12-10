@@ -7,11 +7,12 @@ tags:
   - caa-cfd
   - cad
 status: complete
-updated: 2026-10-07
+updated: 2026-12-10
 summary: "FreeCAD AI Skill（shanputaoye）（shanputaoye/freecad-ai-skill）是与 reyk 的同名项目独立"
 sources:
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/shanputaoye-freecad-ai-skill.md
+original: ../../sources/repos/shanputaoye-freecad-ai-skill.md
 ---
 
 # FreeCAD AI Skill（shanputaoye）（shanputaoye/freecad-ai-skill）
@@ -56,6 +57,24 @@ flowchart LR
 3. 小规模运行并逐项核对几何、网格、边界、求解状态和物理量，再决定是否扩大任务。
 
 文章所述的项目特征：与 reyk 的同名项目独立；仓库描述更偏 WorkBuddy、FreeCAD Python 脚本、插件开发和 PySide6 Copilot 集成。
+
+## 源码运行时序图
+
+依据 `shanputaoye/freecad-ai-skill` `SKILL.md` 与 `scripts/ai_copilot_template.py`，展示 FreeCAD 1.1 PySide6 AI Copilot 面板从自然语言提问到执行建模脚本的交互路径。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant User as "CAD 工程师 (FreeCAD Dock)"
+  participant Panel as "QDockWidget (ai_copilot_template.py)"
+  participant Worker as "QThread LLM 请求线程"
+  participant FC as "FreeCAD / Part / PartDesign API"
+  User->>Panel: 输入建模需求并可选附加 .md/.py 上下文
+  Panel->>Worker: 拼接 SYSTEM_PROMPT (Qt6/PySide6 约束) 并调用 LLM API
+  Worker-->>Panel: 返回流式回答与 ```python 代码块
+  User->>Panel: 审核并点击执行代码块
+  Panel->>FC: 在 FreeCAD 文档上下文执行参数化建模并导出 STEP/STL
+```
 
 ## 局限与风险
 

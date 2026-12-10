@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, resource]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-10
 code: https://github.com/pku-alignment/omnisafe
 summary: "Open-source safe-RL training framework with strong baseline implementations."
 related:
@@ -15,6 +15,7 @@ sources:
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/repos/pai_awesome_resource_314_omnisafe.md
 ---
 
 # OmniSafe
@@ -64,7 +65,6 @@ Open-source safe-RL training framework with strong baseline implementations.
 | 官方入口 | <https://github.com/PKU-Alignment/omnisafe> |
 | 代码/仓库 | <https://github.com/pku-alignment/omnisafe> |
 | 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
 
@@ -77,6 +77,26 @@ flowchart LR
     ENT --> BASE["核心能力 (强基线算法实现)"]
     ENT --> REPO["官方仓库 (PKU-Alignment/omnisafe)"]
     ENT --> MAP["站内关联 (Physical AI 技术地图 / Sim2Real / VLA)"]
+```
+
+## 源码运行时序图
+
+依据 `PKU-Alignment/omnisafe` `examples/train_policy.py`、`examples/evaluate_saved_policy.py` 与 `omnisafe/evaluator.py`，展示算法选择、约束环境包装与安全策略训练/评测循环。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant CLI as "examples/train_policy.py"
+  participant Agent as "omnisafe.Agent (PPO-Lag / CPO 等)"
+  participant Env as "omnisafe/envs (Safety Gym 等安全约束环境)"
+  participant Eval as "omnisafe/evaluator.py"
+  CLI->>Agent: 解析算法名、env_id 与 custom_cfgs 启动 Agent
+  loop 安全强化学习采样与约束更新
+    Agent->>Env: 交互采样观测、奖励 reward 与安全代价 cost
+    Env-->>Agent: 累积代价约束轨迹
+    Agent->>Agent: 按拉格朗日乘子 / 置信域约束更新策略与安全价值网络
+  end
+  CLI->>Eval: evaluate_saved_policy() 加载权重回放并统计 reward/cost 均值
 ```
 
 ## 局限与风险

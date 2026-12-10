@@ -11,6 +11,8 @@
 - **代码：** <https://github.com/mrnerf/awesome-3d-gaussian-splatting>
 - **清单摘要：** Curated paper list.
 - **沉淀到 wiki：** [`wiki/entities/painode-002-awesome3dgaussiansplatting.md`](../../wiki/entities/painode-002-awesome3dgaussiansplatting.md)
+- **核对范围：** 核查 awesome-physical-ai 清单条目元数据及所涉外部仓库状态。
+- **通读：** 已完成
 
 ---
 

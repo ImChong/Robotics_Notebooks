@@ -11,6 +11,8 @@
 - **代码：** <https://github.com/utiasdsl/safe-control-gym>
 - **清单摘要：** Benchmark suite for safe learning-based control with constraints and disturbances.
 - **沉淀到 wiki：** [`wiki/entities/painode-320-safecontrolgym.md`](../../wiki/entities/painode-320-safecontrolgym.md)
+- **核对范围：** 核查 awesome-physical-ai 清单条目及对应机构/工具仓库状态。
+- **通读：** 已完成
 
 ---
 

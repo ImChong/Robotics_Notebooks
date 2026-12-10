@@ -11,6 +11,8 @@
 - **一句话说明：** 项目主页与技能目录浏览入口，展示 CLI / MCP 使用方式、主题分类和设计工程 Playbook。
 - **源码开放：** 已开源。官网链接到公开 MIT 仓库；站点和 CLI / MCP 实现可在仓库中查阅。
 - **沉淀到 wiki：** [UI Skills（ibelick/ui-skills）](../../wiki/entities/ibelick-ui-skills.md)
+- **核对范围：** 对照 `ui-skills.com` 文档与 `ibelick/ui-skills` 仓库核对完成。
+- **通读：** 已完成
 
 ## 页面内容（归纳）
 

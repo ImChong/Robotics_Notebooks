@@ -8,6 +8,8 @@
 - **官网 / 文档：** https://mosquitto.org/ · https://mosquitto.org/documentation/
 - **最近复核：** 2026-09-17
 - **许可证：** Eclipse Public License 2.0（broker/libmosquitto）；部分组件 EDL 1.0
+- **通读：** 已完成
+- **核查说明：** 已核对 `eclipse/mosquitto @ 6e68a2b` `README.md` 与 CLI/Broker 组件结构。
 - **一句话说明：** 最流行的开源 **MQTT Broker** 与 C 客户端库之一；支持 MQTT 3.1.1/5.0、TLS、WebSocket、桥接；本地调试与 CI 冒烟的默认参考实现。
 - **沉淀到 wiki：** 是 → [`wiki/concepts/mqtt-protocol.md`](../../wiki/concepts/mqtt-protocol.md)
 

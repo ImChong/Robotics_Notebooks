@@ -9,6 +9,8 @@
 - **出处：** NeurIPS 2021 · arXiv:2110.13309
 - **索引来源：** [wechat_shenlan_vln_10_papers_survey.md](../blogs/wechat_shenlan_vln_10_papers_survey.md)（<https://mp.weixin.qq.com/s/2_dYaN6IeWn_vvS_jmGqRQ>）
 - **入库日期：** 2026-06-20
+- **通读：** 已完成
+- **核对范围：** 已核对 `arXiv:2110.13309v2` 论文 PDF 全文（HAMT 层次化 ViT 历史编码、预训练代理任务及 R2R/REVERIE 评测）。
 - **一句话说明：** 层次化 ViT 编码完整历史全景序列，与历史动作、当前观测一同输入跨模态 Transformer。
 
 ## 核心摘录（策展，非全文）

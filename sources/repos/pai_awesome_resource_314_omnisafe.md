@@ -11,6 +11,8 @@
 - **代码：** <https://github.com/pku-alignment/omnisafe>
 - **清单摘要：** Open-source safe-RL training framework with strong baseline implementations.
 - **沉淀到 wiki：** [`wiki/entities/painode-314-omnisafe.md`](../../wiki/entities/painode-314-omnisafe.md)
+- **核对范围：** 核查 awesome-physical-ai 清单条目及对应机构/工具仓库状态。
+- **通读：** 已完成
 
 ---
 

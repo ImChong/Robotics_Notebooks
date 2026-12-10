@@ -22,9 +22,12 @@ sources:
   - ../../sources/repos/jackhan-algorithm-template-for-developer.md
   - ../../sources/repos/jackhan-feap-mujoco-deployment.md
   - ../../sources/repos/jackhan-feapvision-mujoco-deployment.md
+original: ../../sources/repos/jackhan-mujoco-walke3-simulation.md
 ---
 
 # JackHan-Sdu WalkE3 / HumanoidE3 工具链生态
+
+## 一句话定义
 
 将 JackHan-Sdu 维护的 WalkE3 数据、MuJoCo 手柄仿真、WalkE3 控制器、LCM 算法模板与两条 FEAP 部署仓组织成一条可读的人形工程工具链。
 
@@ -127,6 +130,8 @@ sequenceDiagram
     Main->>MJ: viewer.sync 刷新视图与相机跟踪
   end
 ```
+
+## 工程实践
 
 - **最短复现路径：** 手柄若非默认 Logitech / Betop 映射先运行 `python calibrate_gamepad.py`，随后执行 `python deploy_mujoco_gamepad.py e3.yaml`。
 - **已核查仓库文件（`JackHan-Sdu/Mujoco-WalkerE3-Simulation` @ `main`）：** `README.md`、`deploy_mujoco_gamepad.py`、`configs/e3.yaml`、`calibrate_gamepad.py`、`utils/gamepad_utils.py`、`utils/disturbance_utils.py`、`utils/math_utils.py`、`utils/mode_utils.py`、`utils/plot_utils.py`、`utils/viewer_utils.py`。

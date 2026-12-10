@@ -11,6 +11,8 @@
 - **开源状态（据主表）：** 待发布 / 未开源或仅有项目页
 - **策展入口：** [开源项目主表](https://github.com/RealXiaoze/humanoid-motion-intelligence/blob/main/%E8%AE%BA%E6%96%87%E4%B8%8E%E9%A1%B9%E7%9B%AE/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E4%B8%BB%E8%A1%A8.md)
 - **沉淀到 wiki：** 是 → [`wiki/entities/x-loco-humanoid.md`](../../wiki/entities/x-loco-humanoid.md)
+- **核对范围：** 核查 HMI 主表条目与 `x-loco-humanoid.github.io` 档案（无直接关联可运行源码仓）。
+- **通读：** 已完成
 
 ## 为什么值得保留
 

@@ -11,6 +11,8 @@
 - **论文：** <https://openaccess.thecvf.com/content_ICCV_2019/html/Nagarajan_Grounded_Human-Object_Interaction_Hotspots_From_Video_ICCV_2019_paper.html>
 - **代码：** 清单未标注（需到论文 / 项目页核实）
 - **沉淀到 wiki：** [`wiki/entities/paper-aff-grounded-human-object-interaction-hotspots-from-video.md`](../../wiki/entities/paper-aff-grounded-human-object-interaction-hotspots-from-video.md)
+- **核对范围：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-grounded-human-object-interaction-hotspots-from-video.txt`），并核查关联代码公开边界。
+- **通读：** 已完成
 
 ---
 

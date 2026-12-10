@@ -11,6 +11,8 @@
 - **代码：** 未在清单中标注
 - **清单摘要：** Andra Keay (Silicon Valley Robotics). Robot startups and industry trends from the epicenter of the robot revolution.
 - **沉淀到 wiki：** [`wiki/entities/painode-237-robotsstartups.md`](../../wiki/entities/painode-237-robotsstartups.md)
+- **核对范围：** 核查 awesome-physical-ai 清单条目元数据及所涉外部仓库状态。
+- **通读：** 已完成
 
 ---
 

@@ -19,6 +19,7 @@ sources:
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
   - ../../sources/repos/rynnworld-teleop.md
+original: ../../sources/papers/sun_awesome_wm_2607_06558_rynnworld-teleop-an-action-conditioned-w.md
 ---
 
 # RynnWorld-Teleop
@@ -108,10 +109,34 @@ Action-conditioned world model for digital teleoperation.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 工程实践
+
+- 官方仓采用两阶段训练+蒸馏路线：Stage 0/1 由 `finetune.py`（及 `scripts/rynnworld_teleop_stage1_*.sh`）训练双向控制世界模型，Stage 2 经 `core/streaming/train_distill.py` 蒸馏为因果流式生成模型，推理入口为 `core/inference/rynnworld_teleop.py`。
+
+## 源码运行时序图
+
+以下时序基于 `alibaba-damo-academy/RynnWorld-Teleop @ e0f4780` 中的 `finetune.py`、`core/streaming/train_distill.py` 与 `core/inference/rynnworld_teleop.py` 整理：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User as 遥操作者 / 开发者
+    participant FT as finetune.py (Stage 1 LoRA/SFT)
+    participant Dist as core/streaming/train_distill.py (Stage 2 蒸馏)
+    participant Inf as core/inference/rynnworld_teleop.py
+    participant Stream as core/streaming/model.py & cache.py
+
+    User->>FT: 运行 rynnworld_teleop_stage1_sft.sh 微调 WanI2V 控制器
+    FT-->>Dist: 输出双向教师权重 checkpoint
+    User->>Dist: 蒸馏因果流式学生模型以支持低延迟交互
+    User->>Inf: 提供参考首帧与连续手部姿态/动作流
+    Inf->>Stream: 维护 KV/特征缓存逐块生成第一视角机器人交互视频
+```
 
 ## 关联页面
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [entity, paper, repo, robotics, visual-odometry, state-estimation, multi-camera, foundation-model, zju, scut]
 status: complete
-updated: 2026-10-10
+updated: 2026-12-10
 project_id: streamrig
 arxiv: "2609.40244"
 code: https://github.com/WeiYuFei0217/StreamRig
@@ -19,9 +19,17 @@ sources:
   - ../../sources/sites/streamrig-weiyufei0217-github-io.md
   - ../../sources/papers/streamrig_arxiv_2609_40244.md
 summary: "StreamRig开源仓库提供多相机流式里程计训练、评测和权重；使用冻结MapAnything特征、G2G重定位warm-start和周期重锚，CC BY-NC 4.0，当前公开脚本重点覆盖NCLT与KITTI-360。"
+original:
+  - ../../sources/papers/streamrig_arxiv_2609_40244.md
+  - ../../sources/repos/streamrig.md
+  - ../../sources/sites/streamrig-weiyufei0217-github-io.md
 ---
 
 # StreamRig 项目：多相机流式视觉里程计
+
+## 一句话定义
+
+StreamRig 面向多相机刚性相机组（camera rig）的因果流式视觉里程计任务：冻结多视图 3D 基础模型前端联合编码单时刻内参/外参已标定视图，仅训练约 74.6M 参数的 Rig-Resampler、CausalBridge 与 pose head，通过周期性重锚输出连续低漂移轨迹。
 
 **StreamRig**（*Exploiting Intra-Rig Geometry for Streaming Multi-Camera Odometry*，[arXiv:2609.40244](https://arxiv.org/abs/2609.40244)）由浙江大学、华南理工大学团队提出。作者包括一作魏雨飞（Yufei Wei，浙江大学博士研究生）及通讯作者王越（Yue Wang）。论文与代码、项目页、权重在本页合并收录。它利用冻结的多视图 3D 基础模型和因果时序模块，从同步标定的多相机图像流估计 rig 位姿；**输出是视觉里程计，不是机器人控制动作**。
 
@@ -57,7 +65,7 @@ summary: "StreamRig开源仓库提供多相机流式里程计训练、评测和�
 | 发布权重 | [Hugging Face: feixue22/StreamRig](https://huggingface.co/feixue22/StreamRig) | NCLT、KITTI-360 checkpoint；README 也提供百度网盘入口 |
 | 代码许可 | [CC BY-NC 4.0](https://github.com/WeiYuFei0217/StreamRig/blob/main/LICENSE) | 非商业许可；另含 MapAnything 代码，其 Apache 2.0 许可继续适用 |
 
-## 方法：从 rig 图像到连续位姿
+## 核心原理与为什么重要：从 rig 图像到连续位姿
 
 1. **联合编码相机组：** 冻结的 MapAnything 多视图 3D 前端以同步图像及相机 rig 几何作为输入，避免将每台相机当作互不相关的单目视频。
 2. **压缩 rig 特征：** Rig-Resampler 将各相机视觉特征压缩成紧凑 tokens；项目页报告每台相机使用 16 个 tokens。
@@ -78,7 +86,7 @@ flowchart LR
   G --> D
 ```
 
-### 训练到评测的数据流
+### 源码运行时序图：训练到评测的数据流
 
 ```mermaid
 sequenceDiagram
@@ -95,7 +103,7 @@ sequenceDiagram
   Eval->>Researcher: t_rel / r_rel / ATE
 ```
 
-## 复现路径
+## 工程实践与复现路径
 
 仓库 README 的基本流程为：
 
@@ -129,7 +137,7 @@ README 命令示例使用 4 张 GPU。大数据缓存和 GPU 要求意味着复�
 
 项目页还列出 TartanGround 与 ZJH 人形机器人数据集；README 当前公开的训练 / 评测脚本与权重表重点列出 NCLT、KITTI-360。ZJH 结果为仿真训练权重在真机上的零样本评测，不表示代码仓已提供该私有 / 自采数据。
 
-## 资源成本与部署边界
+## 局限与风险：资源成本与部署边界
 
 - **特征缓存：** NCLT 约 470 GiB；KITTI-360 约 104 GiB。
 - **评测内存：** NCLT 评测约需 35 GB 主机内存。
@@ -170,3 +178,8 @@ StreamRig 把冻结多视图 3D 基础模型、rig 特征压缩、因果缓存�
 - [官方代码仓库归档](../../sources/repos/streamrig.md)
 - [官方项目页归档](../../sources/sites/streamrig-weiyufei0217-github-io.md)
 - [论文题录来源](../../sources/papers/streamrig_arxiv_2609_40244.md)
+
+## 推荐继续阅读
+
+- [StreamRig 官方代码仓库](https://github.com/WeiYuFei0217/StreamRig)
+- [arXiv:2609.40244 论文全文](https://arxiv.org/abs/2609.40244)

@@ -11,6 +11,8 @@
 - **论文：** <https://doi.org/10.24963/ijcai.2021/590>
 - **代码：** 清单未标注（需到论文 / 项目页核实）
 - **沉淀到 wiki：** [`wiki/entities/paper-aff-building-affordance-relations-for-robotic-agents-a-revie.md`](../../wiki/entities/paper-aff-building-affordance-relations-for-robotic-agents-a-revie.md)
+- **核对范围：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-building-affordance-relations-for-robotic-agents-a-revie.txt`），并核查关联代码公开边界。
+- **通读：** 已完成
 
 ---
 

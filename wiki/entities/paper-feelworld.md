@@ -23,6 +23,7 @@ related:
   - ./paper-vt-wam-visuotactile-contact-rich.md
 sources:
   - ../../sources/papers/feelworld_arxiv_2607_24267.md
+original: ../../sources/papers/feelworld_arxiv_2607_24267.md
 summary: "FeelWorld（arXiv:2607.24267v1，CASIA/ImprintX/BAAI）：分层 contact+tactile latent+slip 的视触觉 WM，contact-gated attention + contact-aware CEM；10-step LPIPS 0.058、80-step 仍比视觉基线低 61%；真机三任务 CEM 均值 81.7%；截至入库日无官方代码仓。"
 ---
 
@@ -63,7 +64,7 @@ summary: "FeelWorld（arXiv:2607.24267v1，CASIA/ImprintX/BAAI）：分层 conta
 - **规划可解释分段：** contact 前纯视觉 goal；contact 后加 tactile goal + slip cost — USB 成功率 **37.5%→75.0%**（Table IV）。
 - **真机 zero-shot：** 无任务专用 policy，仅 subgoal + CEM over WM；三任务平均 **81.7%**。
 
-## 核心方法结构
+## 核心原理（方法结构）
 
 | 模块 | 作用 |
 |------|------|

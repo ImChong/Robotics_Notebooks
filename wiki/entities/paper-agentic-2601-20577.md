@@ -7,7 +7,7 @@ tags:
 - memory
 - llm-agents
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-10
 project_id: agentic-2601-20577
 arxiv: '2601.20577'
 project_page: https://github.com/TomWang-NPU/MeCo
@@ -23,6 +23,7 @@ related:
 - ../tasks/bimanual-manipulation.md
 - ../methods/vla.md
 summary: MeCo 将“缓存与复用（记忆化）”引入基于 LLM 的多机器人协作规划，按工作空间重叠度区分相似性检验准则，并配合 S-Planner 相似运动规划器、连续失败断点续规划与 LFU 选择性缓存，在 MeCoBench 上显著提升成功率并大幅削减规划耗时与 token 消耗。
+original: ../../sources/repos/awesome-agentic-robots-survey-index.md
 ---
 
 # MeCo: Enhancing LLM-Empowered Multi-Robot Collaboration via Similar Task Memoization
@@ -62,7 +63,7 @@ MeCo 是一种面向大语言模型（LLM）多机器人协作的相似任务记
 2. **超越“完全相同缓存”的相似性适配与理论下界支撑**：不同于简单精确匹配，MeCo 针对多机器人场景区分“低工作空间重叠”与“高工作空间重叠”两类几何交互特征，推导出子任务成功概率下界随历史轨迹复用率 $\alpha_i$ 单调递增的数学性质，并能自动截断碰撞段复用有效路径。
 3. **与底层现有 LLM 规划器正交可插拔**：MeCo 作为外围记忆化与运动适配层，无需修改内部对话或推理机制即可直接包裹 RoCo、Central Plan、HMAS-2 与 ReAct，并同步提升成功率与执行效率。
 
-## 核心方法
+## 核心原理与方法
 
 MeCo 将任务形式化为 $T = (C, E)$（文本需求 $C$ 与环境元素 $E = (R, O, D, S)$），围绕四大组件协同运行：
 
@@ -128,6 +129,14 @@ flowchart TD
 | 缓存过载控制 | 不适用 | 离线经验回放易过拟合 | **双表 LFU 频次去重 + 有效步数阈值质检** |
 | 任务适应性 | 通用性强但延迟与成本高 | 泛化受限于训练场景 | **与底层 LLM 规划器正交，S1/S2 降耗提效且 S3 不退化** |
 
+## 工程实践
+
+- **实现与复现边界：** 已核对论文全文文本（`/tmp/b9_pdfs/2601.20577.txt`）；当前检索范围内未匹配到带有完整可运行主程序脚本的独立官方仓库，工程参考时应按文中系统模块拆解，并结合真机安全边界与基线框架分别验证。
+
+### 源码运行时序图
+
+**不适用**：已核对论文全文文本（`/tmp/b9_pdfs/2601.20577.txt`），未发现附带公开且可直接运行的独立官方仓库入口（部分项目仅发论文/展示页），故不构建源码运行时序图。
+
 ## 常见误区或局限
 
 1. **超参数（$\alpha$ 与 $k$）依赖分任务手工标定**：高重叠任务的相似度阈值（如 Pack Grocery 取 0.85、Move Rope 取 0.7）以及最优缓存上限 $k$（从 9 到 700 跨度极大，见 Fig. 4 中 Pack Grocery 超过 30 后检索耗时反超缓存收益）需按任务类型离线实验调优，限制了对全新任务类别的零配置自适应。
@@ -162,3 +171,8 @@ flowchart TD
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2601.20577v2 论文页面](https://arxiv.org/abs/2601.20577)（[PDF 原文](https://arxiv.org/pdf/2601.20577)）
 - [MeCo 官方代码仓库](https://github.com/TomWang-NPU/MeCo)
+
+## 推荐继续阅读
+
+- [arXiv:2601.20577](https://arxiv.org/abs/2601.20577)
+- [机器人智能体执行框架](../methods/robot-agent-harness.md)

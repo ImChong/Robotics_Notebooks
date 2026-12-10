@@ -11,6 +11,8 @@
 - **代码：** <https://github.com/isl-org/midas>
 - **清单摘要：** Monocular depth estimation.
 - **沉淀到 wiki：** [`wiki/entities/painode-005-midas.md`](../../wiki/entities/painode-005-midas.md)
+- **核对范围：** 核查 awesome-physical-ai 清单条目元数据及所涉外部仓库状态。
+- **通读：** 已完成
 
 ---
 

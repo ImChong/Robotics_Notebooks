@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2606_00113_world-models-for-robotic-manipulation-a.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original: ../../sources/papers/sun_awesome_wm_2606_00113_world-models-for-robotic-manipulation-a.md
 ---
 
 # World Models for Robotic Manipulation
@@ -106,10 +107,18 @@ Surveys world models for robotic manipulation through three questions: what futu
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 工程实践
+
+- 本文为世界模型/世界动作模型方向综述与方法分类框架；工程选型建议先依据文中评测维度划分（前向预测 vs 策略联合训练 vs 规划仿真器），再回查对应代表系统源码仓。
+
+## 源码运行时序图
+
+**不适用**（本文为系统性综述/概念教程论文，无独立端到端控制器或仿真代码实现）。
 
 ## 关联页面
 

@@ -7,7 +7,7 @@ tags:
 - task-planning
 - manipulation
 status: complete
-updated: '2026-11-28'
+updated: 2026-12-10
 project_id: agentic-2506-17561
 arxiv: '2506.17561'
 project_page: https://github.com/HeegerGao/VLA-OS
@@ -22,6 +22,7 @@ related:
 - ./paper-openvla.md
 - ./paper-agentic-2502-05485.md
 summary: VLA-OS 构建了统一 VLM 主干与可插拔规划头/动作头的受控实验框架，系统拆解 ActionOnly、Integrated（隐式/显式）与 Hierarchical 三类 VLA 范式及语言、视觉推理、未来图像三类规划表征，证明视觉落地规划表征优于纯语言规划，分层范式综合表现与泛化最优但训练与推理开销更高。
+original: ../../sources/repos/awesome-agentic-robots-survey-index.md
 ---
 
 # VLA-OS: Structuring and Dissecting Planning Representations and Paradigms in Vision-Language-Action Models
@@ -63,7 +64,7 @@ VLA-OS 是一个统一且可组合的视觉-语言-动作（VLA）模型家族�
 2. **回答 VLA 规划设计的五大核心争议**：系统回答了规划表征选择（语言 vs. 视觉 vs. 未来图像）、架构范式（端到端 vs. 单模型集成 vs. 双模型分层）、系统瓶颈（规划 vs. 策略学习）、扩展性与预训练收益（数据/模型缩放）、以及泛化与持续学习权衡。
 3. **揭示“大模型盲目缩放”陷阱**：在约 4,500–5,000 条示范轨迹从头训练时，将 LLM 主干从 0.5B 扩增到 1.5B/3B/7B 反而无益甚至受限，证明当前数据体量下架构与表征设计仍比单纯增大参数更关键。
 
-## 核心方法
+## 核心原理与方法
 
 VLA-OS 将带规划的 VLA 统一拆解为可组合的视觉语言主干、三类规划头与 2D/3D 动作头，对应三种主流范式（排除无法在给定动作数据集上协同训练的 PlanningOnly-VLA）：
 
@@ -152,6 +153,14 @@ flowchart TD
 | 误差传播特性 | 无规划累积误差 | 规划 token 累积误差污染动作隐状态 | 梯度隔离，但此前缺乏受控对比 | **证实 I-I（隐式辅助）与 H（梯度隔离）显著优于 I-E** |
 | 灵活性 | $\pi_0$ 绑定 PaliGemma | 特定分词扩展 | 需定制桥接接口 | **支持 HuggingFace 任意 LLM 与 2D/3D 动作头** |
 
+## 工程实践
+
+- **实现与复现边界：** 已核对论文全文文本（`/tmp/b9_pdfs/2506.17561.txt`）；当前检索范围内未匹配到带有完整可运行主程序脚本的独立官方仓库，工程参考时应按文中系统模块拆解，并结合真机安全边界与基线框架分别验证。
+
+### 源码运行时序图
+
+**不适用**：已核对论文全文文本（`/tmp/b9_pdfs/2506.17561.txt`），未发现附带公开且可直接运行的独立官方仓库入口（部分项目仅发论文/展示页），故不构建源码运行时序图。
+
 ## 常见误区或局限
 
 1. **未涵盖所有新兴规划表征**：论文明确指出 VLA-OS 尚未纳入基于隐动作（latent actions）的视频/图像生成方案、完整视频生成规划（video generation）以及 3D 场景流（scene flow）规划。
@@ -185,3 +194,8 @@ flowchart TD
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2506.17561v1 论文页面](https://arxiv.org/abs/2506.17561)（[PDF 原文](https://arxiv.org/pdf/2506.17561)）
 - [官方代码仓库：HeegerGao/VLA-OS](https://github.com/HeegerGao/VLA-OS)
+
+## 推荐继续阅读
+
+- [arXiv:2506.17561](https://arxiv.org/abs/2506.17561)
+- [机器人智能体执行框架](../methods/robot-agent-harness.md)

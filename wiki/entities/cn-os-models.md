@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project, realman]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-10
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -13,6 +13,7 @@ sources:
 summary: "星动纪元 开源项目 models（本体模型资产）：官方本体模型资产（URDF/MJCF/USD），供仿真、训练与部署引用…"
 institutions:
   - roboterax
+original: ../../sources/repos/models.md
 ---
 
 # models
@@ -59,6 +60,10 @@ flowchart LR
   ARMS --> USE
   LEGS --> USE
 ```
+
+## 源码运行时序图
+
+**不适用**：经核查 `roboterax/models` 仓库，仅包含 55-DoF 人形机器人 `star1/` 的 URDF 与 STL 网格描述文件，用于运动学可视化与外部仿真器加载，无可执行源码。
 
 ## 工程实践
 

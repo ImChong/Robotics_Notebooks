@@ -13,6 +13,7 @@ sources:
   - ../../sources/papers/cotograsp_arxiv_2608_19776.md
   - ../../sources/sites/cotograsp-cea-list.md
   - ../../sources/blogs/wechat_embodied_station_video_contact_control_10_papers_2026-08-22.md
+original: ../../sources/papers/cotograsp_arxiv_2608_19776.md
 summary: "CoToGrasp（arXiv:2608.19776，ECCV 2026）：接触拓扑条件 + canonical workspace 物体无关训练；DexGraspNet SOTA；截至入库日项目页未开源。"
 ---
 
@@ -36,6 +37,10 @@ summary: "CoToGrasp（arXiv:2608.19776，ECCV 2026）：接触拓扑条件 + can
 
 - 纳入 [具身智能小站 2026-08-22 十篇盘点](../../sources/blogs/wechat_embodied_station_video_contact_control_10_papers_2026-08-22.md) 的「视频→接触→控制→VLA 持续学习」主线。
 - 开源状态（入库日）：**未开源**。
+
+## 核心原理
+
+将特征化的 canonical workspace 与接触拓扑条件解耦：在夹爪中心参考域用 CVAE 生成接触模板，结合 label-consistency 与 force closure 过滤后再能量优化关节角配置。
 
 ## 核心信息
 
@@ -79,7 +84,15 @@ flowchart LR
 
 **不适用**（截至 **2026-08-22**）：项目页未列可运行代码仓库。
 
-## 与其他页面的关系
+## 工程实践
+
+- 训练阶段不依赖目标物体标注，推理阶段直接以 zero-shot 方式匹配未见物体几何并优化 Allegro Hand 等多指灵巧手构型；截至目前未开源代码与权重。
+
+## 局限与风险
+
+- 依赖高精度点云或完整表面接触候选质量；项目页尚无公开代码仓库，复现需自行实现 canonical workspace 映射与能量优化目标。
+
+## 关联页面
 
 - [Grasp Pose Estimation（抓取位姿估计）](../methods/grasp-pose-estimation.md) — 对照接触拓扑条件的灵巧抓取与 6-DoF 抓取候选生成，不能只用腕部位姿描述全部接触。
 

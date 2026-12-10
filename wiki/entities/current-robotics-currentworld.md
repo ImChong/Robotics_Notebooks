@@ -25,6 +25,7 @@ sources:
   - ../../sources/blogs/current_robotics_currentworld.md
   - ../../sources/sites/current-robotics-com.md
   - ../../sources/blogs/current_robotics_curr0_loco_dexterous_manipulation.md
+original: ../../sources/blogs/current_robotics_currentworld.md
 summary: "CurrentWorld-0（Current Robotics, 2026-08）是跨本体、多视角、力/触觉联合的动作条件交互世界模拟器：策略/Agent/人类均可接管；失败态可保存、回滚、分支，用于规模化评测与 Human-in-the-World-Model 后训练。确认未开源。"
 ---
 

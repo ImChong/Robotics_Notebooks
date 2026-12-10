@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2604_07209_inspatio-world-a-real-time-4d-world-simu.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+original: ../../sources/papers/sun_awesome_wm_2604_07209_inspatio-world-a-real-time-4d-world-simu.md
 ---
 
 # InSpatio-World
@@ -102,10 +103,35 @@ Translates user interactions into camera trajectories for high-precision camera-
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 工程实践
+
+- 官方仓支持通过 `bash run_test_pipeline.sh --input_dir ... --traj_txt_path ./traj/x_y_circle_cycle.txt` 跑通单目视频深度估计（`depth/depth_predict_da3_cli.py`）与因果自回归 4D 场景生成（`inference_causal_test.py`）。
+
+## 源码运行时序图
+
+以下时序基于官方仓库 `inspatio/inspatio-world @ 2d15b7c` 中的 `run_example.sh`、`depth/depth_predict_da3_cli.py` 与 `inference_causal_test.py` 整理：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User as 用户
+    participant SH as run_test_pipeline.sh / run_example.sh
+    participant DA as depth/depth_predict_da3_cli.py
+    participant Inf as inference_causal_test.py
+    participant Pipe as pipeline/causal_inference.py
+
+    User->>SH: 指定 --input_dir 与 --traj_txt_path (如 x_y_circle_cycle.txt)
+    SH->>DA: Step 1-2 提取输入视频帧几何/深度先验
+    SH->>Inf: 加载 OmegaConf 配置、safetensors 权重与相机轨迹关键帧
+    Inf->>Pipe: 因果自回归执行时空点云记忆更新与新视角渲染
+    Pipe-->>Inf: 生成沿目标轨迹连续视频帧
+    Inf-->>User: write_video 保存输出至 ./output/
+```
 
 ## 关联页面
 

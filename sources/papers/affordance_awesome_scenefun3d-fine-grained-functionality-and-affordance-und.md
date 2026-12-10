@@ -11,6 +11,8 @@
 - **论文：** <https://openaccess.thecvf.com/content/CVPR2024/papers/Delitzas_SceneFun3D_Fine-Grained_Functionality_and_Affordance_Understanding_in_3D_Scenes_CVPR_2024_paper.pdf>
 - **代码：** 清单未标注（需到论文 / 项目页核实）
 - **沉淀到 wiki：** [`wiki/entities/paper-aff-scenefun3d-fine-grained-functionality-and-affordance-und.md`](../../wiki/entities/paper-aff-scenefun3d-fine-grained-functionality-and-affordance-und.md)
+- **核对范围：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-scenefun3d-fine-grained-functionality-and-affordance-und.txt`），并核查关联代码公开边界。
+- **通读：** 已完成
 
 ---
 

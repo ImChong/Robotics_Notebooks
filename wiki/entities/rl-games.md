@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [sim2real, tooling, deployment, hmi-opensource-table, repo, linux-foundation]
-status: draft
-updated: 2026-11-18
+status: complete
+updated: 2026-12-10
 summary: "rl_games：提供面向GPU环境的PPO、A2C等训练实现，强调大批量采样、RNN策略、分布式训练和Isaac任务适配；适合需要直接查看训练循环、归一化与多设备组织方式的工程基线。"
 related:
   - ../concepts/sim2real.md
@@ -12,6 +12,7 @@ related:
 sources:
   - ../../sources/repos/rl-games.md
   - ../../sources/repos/humanoid-motion-intelligence.md
+original: ../../sources/repos/rl-games.md
 ---
 
 # rl_games
@@ -75,6 +76,28 @@ flowchart LR
 | 许可与星标时效 | 以官方仓库页面为准 |
 | 支持机器人 / 仿真 | 读 assets 与 task 配置 |
 | 真机入口 | 查找 SDK、ROS、ONNX/JIT 导出说明 |
+
+## 源码运行时序图
+
+依据 `Denys88/rl_games` `rl_games/torch_runner.py`（`Runner`）与 `rl_games/algos_torch/a2c_continuous.py`（`A2CAgent`），展示配置注册、模型构建及 PPO 训练循环入口。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Caller as "训练入口 / YAML 配置"
+  participant Run as "Runner (rl_games/torch_runner.py)"
+  participant Fac as "algo_factory / env_configurations"
+  participant Agent as "A2CAgent (a2c_continuous.py)"
+  participant Env as "GPU Vector Env (Isaac Lab / MJLab)"
+  Caller->>Run: load_config(params) & run(args)
+  Run->>Fac: 注册 vecenv_type、algo_observer 与 algo_factory('a2c_continuous')
+  Fac-->>Agent: 初始化 ContinuousA2CBase 与 network.build(build_config)
+  loop 每个 Epoch
+    Agent->>Env: 批量采样 horizon_length 步观测与动作
+    Env-->>Agent: obs / rewards / dones
+    Agent->>Agent: 计算 GAE、策略裁剪与价值/熵损失并更新优化器
+  end
+```
 
 ## 局限与风险
 

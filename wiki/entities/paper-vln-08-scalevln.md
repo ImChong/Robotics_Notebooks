@@ -14,6 +14,7 @@ sources:
   - ../../sources/papers/vln_survey_08_scalevln.md
   - ../../sources/blogs/wechat_shenlan_vln_10_papers_survey.md
   - ../../sources/papers/vln_10_papers_catalog.md
+original: ../../sources/papers/vln_survey_08_scalevln.md
 ---
 
 # ScaleVLN
@@ -62,7 +63,7 @@ flowchart TD
 | 出处 | ICCV 2023 · arXiv:2307.15644 |
 | 机构 | 澳大利亚国立大学、上海 AI Lab |
 
-## 核心机制（归纳）
+## 核心原理（归纳）
 
 ### 1）策展导读要点
 
@@ -84,7 +85,11 @@ flowchart TD
 - 收益口径必须绑定设定：抬升发生在 **R2R 等离散图 benchmark** 上，而 benchmark 提升不等于真机部署，连续环境（VLN-CE）与离散图设定不可直接混比。
 - 本页为清单索引（ICCV 2023，澳大利亚国立大学 + 上海 AI Lab，归入 **02 算法框架**）：**完整指标与消融以原文 PDF / 项目页为准**。
 
-## 常见误区
+## 工程实践
+
+- 从 HM3D / Gibson（1,200+ 场景）自动构建导航图并结合 Co-Mod GAN 修复渲染图像与 EnvDrop Speaker 生成 490 万预训练样本；随后在目标 benchmark 上微调。
+
+## 局限与风险：常见误区
 
 1. VLN benchmark 提升不等于真机部署；连续环境 (VLN-CE) 与离散图设定不可直接混比。
 
@@ -93,7 +98,7 @@ flowchart TD
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 与其他页面的关系
+## 关联页面
 
 - 技术地图：[vln-10-papers-technology-map.md](../overview/vln-10-papers-technology-map.md)
 - 分类 hub：[vln-category-02-algorithm-frameworks.md](../overview/vln-category-02-algorithm-frameworks.md)

@@ -45,7 +45,7 @@ cuGeo 是 NVIDIA 的 GPU 地理空间开发者预览源码仓，包含处理平�
 | Proj | 源/目标 CRS 与坐标数组 → 转换坐标，可取状态 | GPU/主机接口不混用；显式核查轴顺序与单位 |
 | Raster | 支持的栅格影像 → 像素、重采样或正射结果 | 解码支持与设备路径取决于构建和输入 |
 
-### 源码运行时序：Geometry 本地文件 SQL、主机返回
+### 源码运行时序图：Geometry 本地文件 SQL、主机返回
 
 静态核对 d0a34a0 的 [query_cli.rs](https://github.com/NVIDIA/cugeo/blob/d0a34a048af674127f75e24915722771f4b40e98/cugeo-geometry/crates/execution/src/query_cli.rs)。该入口默认使用本地设备索引 0，并请求 EWKB 主机输出；不是所有数据框/设备接口的统一时序。
 

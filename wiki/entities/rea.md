@@ -14,6 +14,7 @@ related:
 sources:
   - ../../sources/repos/morluto-rea.md
   - ../../sources/sites/rea-tools.md
+original: ../../sources/repos/morluto-rea.md
 summary: "REA 是 MIT 开源的本机软件逆向调查工具：用统一 MCP/CLI 把已有分析器与目标应用接给编码代理，返回带证据的发现；它编排调查，不是能自动还原原始源码的反编译器。"
 ---
 
@@ -75,6 +76,33 @@ flowchart LR
 - **安全边界：** REA 声明目标分析在本机进行，但工具结果会交给所连接的 Agent/model provider；若启用进程或浏览器交互，目标程序会以当前用户权限执行。仅分析有权检查的软件，运行未知样本前使用隔离环境。
 - **复现记录：** 固定 REA 与 provider 版本，保存输入目标摘要、调查命令/问题、原始工具结果与证据，再记录 Agent 的解释；这样可区分分析器事实与模型推断。
 - **开源状态：** REA 主仓库与 npm 分发均公开（MIT）。分析引擎的授权与条款由各上游 provider 单独决定；“REA 开源”不等于 Hopper、IDA 等依赖免费或开源。
+
+## 源码运行时序图
+
+以下时序基于官方仓库 `morluto/rea @ bd1db58` 的 `package.json`（`rea-agents`）与 CLI/MCP 入口 `scripts/rea.mjs`（调度 `src/cli/` 与 `src/server/`）：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Agent as Coding Agent / 终端用户
+    participant Entry as scripts/rea.mjs
+    participant CLI as Incur CLI (src/cli/)
+    participant MCP as MCP Server (src/server/)
+    participant Tool as 本机分析器 (Ghidra/JADX/Node/Browser)
+
+    Agent->>Entry: rea <cmd> 或 rea mcp (--http)
+    Entry->>Entry: prepareCliProcessEnvironment() 与 compiledRuntimeExists()
+    alt CLI 命令路径
+        Entry->>CLI: 路由到 src/cli/* 具体子命令
+        CLI->>Tool: 调用对应分析器执行静态/动态探测
+        Tool-->>CLI: 返回原始结构化证据
+        CLI-->>Agent: 输出文本/artifact 结果
+    else MCP Server 路径 (stdio / HTTP)
+        Entry->>MCP: 启动 MCP tool catalog 服务
+        Agent->>MCP: 调用反汇编/进程/APK 调查工具
+        MCP->>Tool: 本机隔离执行并将带溯源发现返回给 Agent
+    end
+```
 
 ## 局限与风险
 

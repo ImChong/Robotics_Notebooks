@@ -60,6 +60,27 @@ flowchart TB
   E --> F["漫游、估算材料或导出"]
 ```
 
+## 源码运行时序图
+
+依据 `wy51ai/floorplan-3d` 单文件源码 `index.html`（`load` / `fixState` / `commit` / `renderWalls` / `startLoop` / `stepWalk`），展示纯前端 2D SVG 编辑与 Three.js 3D 漫游状态同步链路。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant User as "浏览器交互 (2D/3D UI)"
+  participant Init as "load() & fixState() & bindUI()"
+  participant State as "mutate() / commit() & undo/redo"
+  participant SVG as "2D SVG (renderWalls/renderFurn/renderRooms)"
+  participant Three as "3D 渲染循环 (startLoop / loop / stepWalk)"
+  User->>Init: 打开 index.html，初始化状态与多语言文案 (applyStaticLang)
+  User->>State: 拖拽家具、拆改墙体或测量 (commit 并持久化本地)
+  State->>SVG: 触发 2D 户型平面与尺寸标注重绘
+  State->>Three: 同步更新 3D 场景模型与材质状态
+  loop Three.js requestAnimationFrame
+    Three->>Three: loop() 处理 WASD/摇杆步进 stepWalk 与视野更新
+  end
+```
+
 ## 工程实践与局限
 
 ### 功能特性与工程实践

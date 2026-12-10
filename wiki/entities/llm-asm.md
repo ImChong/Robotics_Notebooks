@@ -5,10 +5,9 @@ status: complete
 project_id: llm-asm
 project: "https://github.com/alesha-pro/llm.asm/tree/main/00-engine"
 code: "https://github.com/alesha-pro/llm.asm"
-updated: 2026-12-06
+updated: 2026-12-10
 summary: "llm.asm 的 00-engine 用 NASM 搭建主机程序、用手写 GPU SASS 实现推理内核，区分 Linux 静态可执行文件和 UEFI 裸机两条运行路径。"
-original:
-  - ../../sources/repos/llm-asm-00-engine.md
+original: ../../sources/repos/llm-asm-00-engine.md
 related:
   - ../methods/ai-model-serving-inference.md
   - ../methods/robot-software-integration.md
@@ -52,6 +51,8 @@ flowchart LR
 ```
 
 ## 工程实践
+
+### 源码运行时序图
 
 `runtime/cli` 是验证成本最低的入口。下面序列描述公开 Linux CLI 的命令分流，不是裸机启动时序。
 

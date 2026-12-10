@@ -7,6 +7,8 @@
 - **入库日期：** 2026-10-01
 - **代码：** <https://github.com/vectorize-io/hindsight>（归档 [`sources/repos/hindsight.md`](../repos/hindsight.md)）
 - **开源状态：** **已开源** 核心；Cloud UI 为可选托管
+- **核对范围：** 对照 Hindsight 文档站与 `vectorize-io/hindsight` 仓库核对完成。
+- **通读：** 已完成
 
 ## 一句话摘要
 

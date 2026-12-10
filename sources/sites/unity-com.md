@@ -8,7 +8,8 @@
   - 许可与方案：<https://unity.com/products>
 - **主体**：Unity Technologies
 - **收录日期**：2026-07-14
-- **抓取说明**：以 **2026-07-14** 对首页与 Engine 产品页的公开文案为准；版本号与 Beta 功能以 [Unity Manual 6.5](https://docs.unity3d.com/Manual/index.html) 交叉核对。
+- **通读：** 已完成
+- **抓取说明**：以 **2026-07-14** 对首页与 Engine 产品页公开文案为准，并交叉核对 `docs.unity.com/llms.txt` 全栈产品文档目录及 Unity Manual 6.5。
 
 ## 一句话
 

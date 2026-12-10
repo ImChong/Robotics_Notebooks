@@ -6,6 +6,8 @@
 - **类型：** blog / benchmark report（Concept，与 Mecka 合作）
 - **链接：** <https://concept.dev/blog/dense-captioning>
 - **发布日期：** 2026-10-12
+- **通读：** 已完成
+- **核查说明：** 已通读 `concept.dev/blog/dense-captioning` 归档全文与评测指标口径。
 - **入库日期：** 2026-10-13
 - **一句话说明：** 在 200 段第一视角操作视频上对比通用前沿模型与 Mecka 专用标注模型，显示细粒度动作识别仍是主要错误来源，提示机器人数据标注需专用模型与人工复核。
 - **开源状态：** 文章未链接评测代码、完整数据集或可运行实现；文中只说明部分实验使用 ffmpeg、Python、SAM 3.1 与 Grounding DINO。

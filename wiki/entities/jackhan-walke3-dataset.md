@@ -3,7 +3,7 @@ type: entity
 title: WalkE3-Dataset（E3 运动 CSV 与 MuJoCo 回放）
 tags: [dataset, humanoid, mujoco, csv, motion, jackhan-sdu, walke3]
 summary: "以 CSV 记录根位姿、四元数与 21 关节角；脚本将序列转为含体坐标系线角速度与关节速度的 JSON 运动文件，并在 MuJoCo 中按帧回放，附带 Matplotlib 速度曲线。"
-updated: 2026-11-13
+updated: 2026-12-10
 status: complete
 related:
   - ./jackhan-walke3-e3-ecosystem.md
@@ -12,9 +12,14 @@ related:
   - ../tasks/locomotion.md
 sources:
   - ../../sources/repos/jackhan-walke3-dataset.md
+original: ../../sources/repos/jackhan-walke3-dataset.md
 ---
 
 # WalkE3-Dataset（E3 运动 CSV 与 MuJoCo 回放）
+
+## 一句话定义
+
+WalkE3-Dataset 是针对 E3 人形机器人的运动数据转换与仿真回放工具集：将 28 列 CSV 动作帧（根位置 + 四元数 + 21 关节角）转换为含体坐标系线速度/角速度的 JSON 格式，并在 MuJoCo 中逐帧运动学回放。
 
 本仓库提供 E3 人形运动的 CSV 列定义、体坐标速度估计与 JSON 运动导出，并可在 MuJoCo 中回放轨迹。
 
@@ -29,7 +34,7 @@ sources:
 | DoF | Degrees of Freedom | 自由度，人形通常 20–50+ 关节 |
 | Retargeting | Motion Retargeting | 将人体/动物动作映射到目标机器人骨架 |
 
-## 核心机制（工程切片）
+## 为什么重要与核心原理
 
 - **数值微分**：中间帧用中心差分估计线速度；四元数差分换算角速度；边界帧用前向/后向差分（README「Technical Details」节）。
 - **坐标变换**：将世界系速度左乘姿态逆，得到 README 所称 body frame 速度，便于与策略观测约定对齐。
@@ -46,6 +51,29 @@ flowchart LR
 
   csv --> c2t --> txt --> vis
 ```
+
+## 源码运行时序图
+
+依据 `JackHan-Sdu/WalkE3-Dataset` `csv2txt.py` 与 `visualize_txt.py`，展示 CSV 运动数据经体坐标系速度换算后写入 JSON 并在 MuJoCo 被动查看器回放的链路。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant CSV as "28列 CSV 动作数据 (30 Hz)"
+  participant Conv as "csv2txt.py (convert_csv_to_motion_txt)"
+  participant TXT as "JSON 运动文件 (Frames)"
+  participant Vis as "visualize_txt.py (mj_play_from_txt)"
+  participant MJ as "MuJoCo (mujoco.viewer.launch_passive)"
+  CSV->>Conv: 读取位置、四元数与 21 DoF 关节角
+  Conv->>Conv: world_to_body() & quat_diff_to_angular_velocity() 计算体速度
+  Conv-->>TXT: 按 target_fps 抽样写入 JSON Frames
+  TXT->>Vis: 加载 Frames 与 robot_models/e3/scene.xml
+  Vis->>MJ: 设置 timestep = 1/fr 并按帧写入状态与相机追踪 pelvis_link
+```
+
+## 工程实践
+
+- **帧率与四元数约定：** `csv2txt.py` 要求 `original_fps % target_fps == 0`，且 CSV/SciPy 默认采用 `(x, y, z, w)` 四元数顺序，接入 MuJoCo `qpos`（通常为 `w, x, y, z`）前须检查模型配置文件与转换脚本映射一致。
 
 ## 常见误区或局限
 

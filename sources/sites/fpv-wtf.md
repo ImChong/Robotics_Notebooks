@@ -10,6 +10,8 @@
 - **入库日期：** 2026-06-18
 - **一句话说明：** DJI FPV 眼镜与 Air Unit 的 **wtfOS 官方 Web 配置器**：USB 连接已 root 设备后完成 Root、wtfOS 安装维护、**opkg 包管理**、启动服务、CLI 与 OSD DVR 叠加；社区包索引指向 [repo.fpv.wtf](https://repo.fpv.wtf/pigeon/)。
 - **沉淀到 wiki：** [wtfos](../../wiki/entities/wtfos.md)
+- **核对范围：** 对照 fpv.wtf 配置器功能与 `fpv-wtf/wtfos` 固件框架核对完成。
+- **通读：** 已完成
 
 ---
 

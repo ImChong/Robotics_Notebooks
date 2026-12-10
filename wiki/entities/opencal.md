@@ -12,7 +12,7 @@ tags:
   - open-source
   - berkeley
 status: complete
-updated: 2026-10-23
+updated: 2026-12-10
 related:
   - ./blender.md
   - ./freecad.md
@@ -23,9 +23,16 @@ sources:
   - ../../sources/papers/opencal_arxiv_2509_02865.md
   - ../../sources/papers/cal_original_science_2019.md
 summary: "OpenCAL 是面向研究与教育的计算轴向光刻（CAL）打印机项目：旋转光敏树脂容器并投射按层析重建计算的二维图案，使目标体积整体固化；配套 Raspberry Pi 5 控制软件、Tomo 与 VAMToolbox。"
+original:
+  - ../../sources/repos/opencal.md
+  - ../../sources/papers/opencal_arxiv_2509_02865.md
 ---
 
 # OpenCAL：计算轴向光刻打印机
+
+## 一句话定义
+
+OpenCAL 是 UC Berkeley 开源的计算轴向光刻（CAL）体积 3D 打印机与后处理平台，结合 Tomo/VAMToolbox 计算多角度二维投影序列，在 Raspberry Pi 5 上同步驱动树脂容器旋转与光投射使目标体积整体固化。
 
 **OpenCAL** 是一套开源 CAL（Computed Axial Lithography）体积打印机与后处理平台。打印时旋转装有光敏树脂的容器，并从多个角度投射计算出的二维光图案；当目标区域累积足够光剂量后，零件在体积内形成，而不是逐层堆叠。OpenCAL 以低成本商用光学组件和可快速制造的零件为基础，面向研究、教育与创客空间复现。
 
@@ -47,7 +54,11 @@ summary: "OpenCAL 是面向研究与教育的计算轴向光刻（CAL）打印�
 | 论文 | [arXiv:2509.02865](https://arxiv.org/abs/2509.02865) |
 | 控制软件 | [computed-axial-lithography/OpenCAL](https://github.com/computed-axial-lithography/OpenCAL) |
 
-## 核心结构 / 机制
+## 为什么重要
+
+提供了低成本商用光学件 + Raspberry Pi 5 控制软件 + 投影优化工具链的完整教学与研究复现底座，可用于快速制造定制软体或复杂三维几何实验件。
+
+## 核心原理与结构机制
 
 1. **模型与剂量目标：** 将三维目标转换为体素/剂量分布。
 2. **投影优化：** [VAMToolbox](../../sources/repos/vamtoolbox.md) 从目标体计算不同角度所需的投影序列，并考虑光学与树脂模型。
@@ -74,12 +85,35 @@ flowchart LR
 | Tomo | 提供投影生成的图形化操作界面 |
 | VAMToolbox | 提供投影序列计算与优化算法 |
 
-## 工程实践与开放状态
+## 工程实践
 
 - OpenCAL 控制软件、硬件设计、Tomo 与 VAMToolbox 均有公开代码或设计资料；各仓库的许可不完全相同。
 - OpenCAL 面向研究用途。实际复现需自行核对光学组件、树脂化学、投影标定和硬件安全要求。
 - VAMToolbox README 表明该库不是 OSI-approved open source；不要将其许可与 OpenCAL 主仓库混为一谈。
 - CAL 的体积曝光速度来自多角度同时构造目标，而具体打印精度、树脂兼容性与成功率取决于光学、剂量优化和材料参数，不能仅凭“无层打印”推断。
+
+## 源码运行时序图
+
+依据 `computed-axial-lithography/OpenCAL` `opencal/__main__.py`，展示 Raspberry Pi 5 控制器初始化、旋转编码器菜单状态机与同步投影曝光的运行时序。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Main as "opencal/__main__.py (main)"
+  participant Conf as "load_config() (config.json)"
+  participant PC as "PrintController (opencal.hardware)"
+  participant GUI as "LCDGui & build_menu_tree()"
+  participant Proj as "PygameApp (投影视频播放)"
+  Main->>Conf: 读取打印机与硬件参数配置
+  Main->>PC: 初始化 PrintController 与 video_playing 事件
+  Main->>GUI: 构建 20x4 I2C LCD 菜单树并绑定旋转编码器队列
+  GUI->>PC: 用户选定投影文件并触发启动（电机旋转 + 光源/投影同步）
+  PC->>Proj: 按配置帧率输出 VAMToolbox/Tomo 生成的投影视频序列
+```
+
+## 局限与风险
+
+- 打印质量高度依赖光化学剂量标定、光学对准与树脂配方；且上游投影优化依赖 `VAMToolbox` 非 OSI 开源许可，使用前须分别核对各组件许可证与光学安全规范。
 
 ## 关联页面
 

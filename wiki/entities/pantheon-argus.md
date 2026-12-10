@@ -4,7 +4,7 @@ title: Argus（Pantheon）：机器人数据标注与质量审计
 tags: [robot-learning, dataset, open-source, manipulation, vlm]
 status: complete
 summary: "Argus 将多相机、机器人状态/动作和任务指令联合审计，用 VLM 稠密标注与确定性检查识别演示失误、录制故障及目标完成区间。"
-updated: 2026-10-02
+updated: 2026-12-10
 code: https://github.com/Pantheon-Industries-Inc/argus
 related:
   - ./lerobot.md
@@ -13,9 +13,14 @@ related:
 sources:
   - ../../sources/repos/pantheon_argus.md
   - ../../sources/sites/pantheon-argus.md
+original: ../../sources/repos/pantheon_argus.md
 ---
 
 # Argus（Pantheon）：机器人数据标注与质量审计
+
+## 一句话定义
+
+Argus（`Pantheon-Industries-Inc/argus`）是一套面向 LeRobot/MCAP/视频示范数据的开源审计流水线，联合确定性传感器/相机一致性检查与 VLM 密集时间轴标注来识别失误与录制故障。
 
 **Argus** 是 Pantheon 的开源机器人数据审计流水线：联合查看录像、状态/动作及指令，输出时间轴标注、成功区间、操作失误和录制故障，帮助训练前选择或修复数据。
 
@@ -74,6 +79,25 @@ flowchart TD
 4. 把裁剪、重标指令、过滤的决策另存为可追溯版本；用干净子集与原始子集对比下游成功率。
 
 官方审计覆盖九个数据集的 3,546 个片段、66.5 小时，27% 被标出至少一项中/高严重度问题。应将其理解为该审计样本的结果，不外推为所有机器人数据集缺陷率。
+
+### 源码运行时序图
+
+依据 `Pantheon-Industries-Inc/argus` `prepare/__main__.py`、`checks/__main__.py`、`label/run.py`、`board/__main__.py` 与 `review/__main__.py`，展示多模态示范数据的标准化审计链路。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant CLI as "python -m review / prepare"
+  participant Prep as "prepare (episode sidecar 解析)"
+  participant Chk as "checks (相机/位姿/夹爪确定性校验)"
+  participant Lbl as "label/run.py (按 PTS 解码 + VLM API 标注)"
+  participant Board as "board/__main__.py (一致性审计面板)"
+  CLI->>Prep: 读取 LeRobot/MCAP/MP4 并写出 episode sidecar
+  Prep->>Chk: 执行相机配对、跳变、冻结夹爪与硬件故障检查
+  Prep->>Lbl: 按 PTS 抽帧组网格并调用 OpenAI/OpenRouter VLM 标注
+  Chk->>Board: 汇总确定性故障标签与 VLM 时间轴事件/严重度
+  Lbl->>Board: 展示审计网格并支持导出 JSON / JSONL 清洗子集
+```
 
 ## 局限与风险
 

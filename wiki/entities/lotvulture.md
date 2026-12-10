@@ -2,7 +2,7 @@
 type: entity
 tags: [software, computer-vision, edge-ai, parking, onnxruntime, mqtt, docker, source-available, lotvulture]
 status: complete
-updated: 2026-10-01
+updated: 2026-12-10
 related:
   - ./onnxruntime.md
   - ./onnx.md
@@ -15,6 +15,9 @@ sources:
   - ../../sources/repos/lotvulture.md
   - ../../sources/sites/lotvulture-com.md
 summary: "Lot Vulture 将现有 RTSP/IP 安防摄像头变成车位级占用地图：本地 C++ ONNX Runtime 推理（vulturevision）、Vue 仪表盘与历史 scrubber，经 MQTT/Webhook 对接路侧屏与 Home Assistant；Community 免费自托管，Commercial 解锁 GPU 与高精度权重。"
+original:
+  - ../../sources/repos/lotvulture.md
+  - ../../sources/sites/lotvulture-com.md
 ---
 
 # Lot Vulture
@@ -84,6 +87,29 @@ flowchart LR
 | **网络** | 推理与存储 **离线本地**；仅许可校验需间歇外网 |
 | **与 ORT 选型** | Community 走 CPU EP；若已有 NVIDIA 边缘盒，Commercial GPU 路径与 [ONNX Runtime vs MNN vs TensorRT](../comparisons/onnxruntime-vs-mnn-vs-tensorrt.md) 中 **ORT + CUDA** 同一类集成问题 |
 | **Cloud API** | 无本地 infra 时可接 [Developer API](https://www.lotvulture.com/developer.html)（按图 ROI 检测），与自托管栈 **并行产品** |
+
+## 源码运行时序图
+
+依据 `lotvulture/lotvulture` `backend/app.py`、`backend/stream_manager.py` 与 `backend/alerts/dispatcher.py`，展示 FastAPI 服务端启动摄像流管理、边缘推理及异步告警分发器轮询发送的多通道链路。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant FastAPI as "backend/app.py (lifespan)"
+  participant Stream as "stream_manager (RTSP / 快照拉流)"
+  participant Inf as "vulturevision (C++ ONNX Runtime + 滞回状态机)"
+  participant DB as "SQLite / alert_events (status='fired')"
+  participant Disp as "backend/alerts/dispatcher.py (asyncio 2s 轮询)"
+  FastAPI->>Stream: 启动 RTSP/ONVIF 相机拉流任务与后台调度器
+  loop 连续推理周期
+    Stream->>Inf: 送入视频帧与多边形车位 ROI 区域
+    Inf->>DB: 状态跳变触发事件并写入 fired 告警记录
+  end
+  loop 每 2 秒轮询 alert_events
+    Disp->>DB: 查询待发送记录 (支持指数退避重试至 MAX_ATTEMPTS=4)
+    Disp->>Disp: 查 CHANNEL_DISPATCH 分发至 webhook / email / mqtt
+  end
+```
 
 ## 局限与风险
 

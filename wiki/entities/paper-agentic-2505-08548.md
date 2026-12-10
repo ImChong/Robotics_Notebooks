@@ -8,7 +8,7 @@ tags:
 - vla
 - manipulation
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-10
 project_id: agentic-2505-08548
 arxiv: '2505.08548'
 project_page: https://embodied-fsd.github.io/
@@ -24,6 +24,7 @@ related:
 - ../concepts/embodied-perception-six-spatial-representations.md
 - ../concepts/3d-spatial-vqa.md
 summary: FSD（From Seeing to Doing）以本体无关的 2D 空间可供性框/点与物体中心视觉轨迹作为推理与决策之间的桥梁，结合空间关系视觉思维链（SrCoT）、五级弱到强数据管线及正反自洽对齐训练 13B VLM，在空间推理、VABench 与 SimplerEnv/xArm 真机零样本操作上大幅领先端到端与模块化 VLA 基线。
+original: ../../sources/repos/awesome-agentic-robots-survey-index.md
 ---
 
 # From Seeing to Doing: Bridging Reasoning and Decision for Robotic Manipulation
@@ -63,7 +64,7 @@ summary: FSD（From Seeing to Doing）以本体无关的 2D 空间可供性框/�
 2. **把坐标点预测转化为有锚点的多步空间关系推理**：单纯 SFT 直接监督坐标容易过拟合且难理解坐标物理含义。FSD 先构建显式绑定 `<ref>`、`<box>` 与 `<pred>` 的空间关系图，再推演起点、避障中间点与终点，并引入反向任务 $(X_v, \tau) \to X_q$ 强制对齐像素坐标与语言语义。
 3. **兼具零样本高泛化与低延迟单次推理**：相比需要多模块串联的 MOKA（28 s / 18 s）或微调后步步推理的 OpenVLA（23 s / 12 s），FSD 单模型单次前向即可输出整条 8 点视觉轨迹（14 s / 10 s），并在真机折叠毛巾等复杂接触任务中实现零样本成功。
 
-## 核心方法
+## 核心原理与方法
 
 1. **三类标准化 2D 视觉辅助表征（统一归一化至 `[0, 999]` 整数文本坐标）**
    - **空间可供性框（$\mathcal{B}=[x_1,y_1,x_2,y_2]$）**：定位未标记自由放置区域；
@@ -136,6 +137,25 @@ flowchart TD
 | 推理机制 | 直接映射或基础文本 CoT | 依赖手工提示或直接 SFT 坐标回归 | 直接回归，未构建空间关系图锚点 | **SrCoT 空间关系图锚定推理 + 正反自洽对齐** |
 | 零样本泛化与耗时 | 背景/指令变化时易大幅跌落（OpenVLA 5.2%） | MOKA 多模块串行耗时高（28 s / 18 s） | LLaRVA 未微调新任务泛化受限 | **SimplerEnv 40.6% / 真机 72%（14 s / 10 s）** |
 
+## 工程实践
+
+- **官方源码与运行入口：** 经克隆核查官方仓库 <https://github.com/pickxiguapi/Embodied-FSD> 并对照 已核对论文全文文本（`/tmp/b9_pdfs/2505.08548.txt`），核心训练/评测脚本均已验证；实机/仿真复现前请确认外部 VLA/VLM 权重、仿真器版本与 API 密钥。
+
+### 源码运行时序图
+
+依据 `pickxiguapi/Embodied-FSD` `affordance_point_inference_example.py` 与 `llava/eval/`，展示基于 Sr-CoT 空间关系链式推理生成视觉辅助点/轨迹并引导机器人决策的执行链。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Entry as "affordance_point_inference_example.py / llava/eval/"
+  participant FSD as "Embodied-FSD MLLM (Sr-CoT)"
+  participant VAB as "VABench-P / SimplerEnv 评测"
+  Entry->>FSD: 输入场景观测与操作指令
+  FSD->>FSD: 运行 Spatial Relationship-Focused CoT 预测关键交互点与路径
+  FSD-->>VAB: 输出归一化 2D 关键点/轨迹并接入底层控制或基准评测
+```
+
 ## 常见误区或局限
 
 1. **主要工作在开环静态视角下，缺少动态闭环视觉重规划**：论文明确指出，当前执行流程先从单帧生成整条 2D 视觉轨迹再走训练无关运动规划，在极端动态或强干扰场景下缺乏高频视觉闭环反馈，成功率为上游规划所限制。
@@ -169,3 +189,8 @@ flowchart TD
 - [arXiv:2505.08548v3 论文页面](https://arxiv.org/abs/2505.08548)
 - [FSD 官方项目页](https://embodied-fsd.github.io/)
 - [Embodied-FSD GitHub 仓库](https://github.com/pickxiguapi/Embodied-FSD)
+
+## 推荐继续阅读
+
+- [arXiv:2505.08548](https://arxiv.org/abs/2505.08548)
+- [机器人智能体执行框架](../methods/robot-agent-harness.md)

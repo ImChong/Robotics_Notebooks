@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 project_id: aff-a-multi-scale-cnn-for-affordance-segmentation-in-rgb-ima
 url: "https://web.engr.oregonstate.edu/~sinisa/research/publications/eccv16_affordance.pdf"
 venue: "ECCV 2016"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_a-multi-scale-cnn-for-affordance-segmentation-in-rgb-ima.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_a-multi-scale-cnn-for-affordance-segmentation-in-rgb-ima.md
 ---
 
 # A Multi-scale CNN for Affordance Segmentation in RGB Images
@@ -114,6 +115,14 @@ flowchart LR
 
 - **对比能量最小化“闭环”场景解析（Hoiem et al.）与人体骨架幻想法（Gupta et al. / Fouhey et al.）**：骨架拟合会把桌面上方误标为 `walkable/standable`，且忽略椅子上杂物对 `sittable` 的阻挡；本文严格结合高度、凸面积与上下/四周净空约束定义真值，并以前馈 CNN 避免迭代优化的高耗时（单图 ~0.15 s）。
 - **对比小物体工具部位 affordance（Myers et al. / Zhu et al.）**：前者聚焦 `graspable / cuttable / scoopable` 等手持工具局部功能，本文聚焦室内全身尺度及可及空间布局下的场景 affordance；因任务定义与真值格式不同，本文未与外部方法做同表跨集对比。同分组横向对照见 [技术地图](../overview/affordance-awesome-technology-map.md)。
+
+## 工程实践
+
+- **复现定位：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-a-multi-scale-cnn-for-affordance-segmentation-in-rgb-ima.txt`）；当前条目的原始论文/目录档案未附带可直接运行且经验证的独立官方代码仓库（或仓库尚未开源），实际工程集成建议结合原文架构图自建模块并用本库相关可运行基线交叉对比。
+
+### 源码运行时序图
+
+**不适用**：已核对全文文本（`/tmp/b9_pdfs/paper-aff-a-multi-scale-cnn-for-affordance-segmentation-in-rgb-ima.txt`），原文与 `awesome-affordance-learning` 索引页未提供可独立下载运行并对齐的开源入口仓库（或作者尚未释出可运行源码），故不生成源码运行时序图。
 
 ## 常见误区或局限
 

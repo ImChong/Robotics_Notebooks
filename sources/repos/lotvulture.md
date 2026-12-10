@@ -12,6 +12,8 @@
 - **一句话说明：** 边缘端车位占用 CV：RTSP/快照相机 → `vulturevision`（C++ **ONNX Runtime**）→ Vue 3 仪表盘、历史 scrubber、MQTT/Webhook 告警。
 - **代码：** https://github.com/lotvulture/lotvulture（**源码可得**，Lot Vulture Source License 1.0 / PolyForm Shield 衍生）
 - **沉淀到 wiki：** [lotvulture](../../wiki/entities/lotvulture.md)
+- **核对范围：** 核查 `lotvulture/lotvulture` `README.md`、`backend/app.py` 与 `backend/alerts/dispatcher.py`。
+- **通读：** 已完成
 
 ---
 

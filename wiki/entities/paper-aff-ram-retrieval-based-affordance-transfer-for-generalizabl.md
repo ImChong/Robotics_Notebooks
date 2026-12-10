@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-10
 project_id: aff-ram-retrieval-based-affordance-transfer-for-generalizabl
 url: "https://proceedings.mlr.press/v270/kuang25a.html"
 venue: "CoRL 2024"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_ram-retrieval-based-affordance-transfer-for-generalizabl.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_ram-retrieval-based-affordance-transfer-for-generalizabl.md
 ---
 
 # RAM
@@ -120,7 +121,15 @@ flowchart LR
 - 主要局限在于长程任务依赖外部 VLM（如 GPT-4V）按步串联导致动作不够连贯，且难以处理拧旋（screwing）等复杂连续操作；极端视角（如门扇几乎平行视线）与低对比度暗色把手仍易引起检索或对应偏移。
 - 原文附项目主页 <https://yuxuank.com/RAM/>，具体代码发布与依赖版本以项目页为准。
 
-## 常见误区
+## 工程实践
+
+- **复现定位：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-ram-retrieval-based-affordance-transfer-for-generalizabl.txt`）；当前条目的原始论文/目录档案未附带可直接运行且经验证的独立官方代码仓库（或仓库尚未开源），实际工程集成建议结合原文架构图自建模块并用本库相关可运行基线交叉对比。
+
+### 源码运行时序图
+
+**不适用**：已核对全文文本（`/tmp/b9_pdfs/paper-aff-ram-retrieval-based-affordance-transfer-for-generalizabl.txt`），原文与 `awesome-affordance-learning` 索引页未提供可独立下载运行并对齐的开源入口仓库（或作者尚未释出可运行源码），故不生成源码运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把分类标签当作论文结论；标签来自清单维护者的归类。
 2. 不要把本页当作方法证明；它只是清单入口。

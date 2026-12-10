@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, resource]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-10
 code: https://github.com/hiyouga/llamafactory
 summary: "Unified fine-tuning of 100+ LLMs."
 related:
@@ -15,6 +15,7 @@ sources:
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/repos/pai_awesome_resource_126_llamafactory.md
 ---
 
 # LlamaFactory
@@ -64,9 +65,24 @@ Unified fine-tuning of 100+ LLMs.
 | 官方入口 | <https://github.com/hiyouga/LlamaFactory> |
 | 代码/仓库 | <https://github.com/hiyouga/llamafactory> |
 | 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
+
+## 源码运行时序图
+
+依据 `hiyouga/LLaMA-Factory` `src/llamafactory/cli.py`，展示 CLI 命令路由至 v1 或标准 `launcher.launch()` 执行训练、微调、导出或 WebUI 的入口流程。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant CLI as "llamafactory-cli (cli.py::main)"
+  participant Env as "is_env_enabled('USE_V1')"
+  participant Launch as "launcher.launch()"
+  participant WF as "train / eval / webui / api 工作流"
+  CLI->>Env: 检查环境变量切换 v1 或默认入口
+  Env->>Launch: 分发 CLI 子命令与 YAML 超参数配置
+  Launch->>WF: 执行 LoRA/QLoRA/SFT/DPO 训练、推理服务或 Gradio UI
+```
 
 ## 局限与风险
 

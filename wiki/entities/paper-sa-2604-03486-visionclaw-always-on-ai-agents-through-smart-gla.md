@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/sun_awesome_ego_2604_03486_visionclaw-always-on-ai-agents-through-s.md
   - ../../sources/papers/sun_awesome_ego_catalog.md
   - ../../sources/repos/awesome-egocentric-vision.md
+original: ../../sources/papers/sun_awesome_ego_2604_03486_visionclaw-always-on-ai-agents-through-s.md
 ---
 
 # VisionClaw
@@ -94,10 +95,35 @@ Persistent background wearable agent enabling hands-free multi-scenario task exe
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 工程实践
+
+- 官方仓面向 Meta Ray-Ban 智能眼镜（iOS/Android）与 Gemini Live API 实时连接，配合 `agent/main.py` 与 `gateway/src/apps.ts` 接入 OpenClaw 外部工具网关（~1 fps 视频帧 + 双向 PCM 音频流）。
+
+## 源码运行时序图
+
+以下时序基于 `Intent-Lab/VisionClaw @ 3f39807` 的 README、移动端采样链路、`agent/main.py` 及 `gateway/src/apps.ts` 整理：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User as 佩戴者
+    participant App as iOS/Android 客户端 (Wearables DAT SDK)
+    participant Gemini as Gemini Live API (WebSocket)
+    participant GW as OpenClaw Gateway (gateway/src/apps.ts & agent/main.py)
+
+    User->>App: 唤醒智能眼镜语音指令与视频采集
+    App->>Gemini: 上行 ~1 fps JPEG 视频帧与 16 kHz PCM 音频
+    Gemini-->>App: 下行 24 kHz PCM 语音回复或工具调用请求
+    opt 触发外部技能执行
+        App->>GW: 转发 tool call 至 OpenClaw Gateway
+        GW-->>App: 执行外部工具并将结构化结果回传 App/Gemini
+    end
+```
 
 ## 关联页面
 

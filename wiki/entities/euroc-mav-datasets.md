@@ -22,6 +22,7 @@ sources:
   - ../../sources/blogs/wechat_qbitai_rss2026_awards_2026-07-16.md
   - ../../sources/papers/euroc_mav_datasets_ijrr_2016.md
   - ../../sources/datasets/euroc_mav.md
+original: ../../sources/datasets/euroc_mav.md
 summary: "EuRoC MAV Datasets（IJRR 2016；IJRR Test of Time Award 2026）：ETH ASL / Siegwart 发布的 11 序列同步立体相机 + IMU + 真值基准数据集；工厂与动捕实验室场景；十年来 VIO/SLAM 算法基准标准。"
 ---
 

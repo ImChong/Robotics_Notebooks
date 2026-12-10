@@ -14,6 +14,8 @@
 - **一句话说明：** 面向 Agent 的 **会学习的记忆系统**（非单纯聊天历史 RAG）：核心操作 **retain / recall / reflect**，含 memory banks、observations、mental models；Docker 自托管或 embedded Python；提供 LLM wrapper、MCP、编码 Agent 文档 skill 与 LongMemEval 等基准叙事。
 - **为什么值得保留：** 与 [Hermes Agent](../../wiki/entities/hermes-agent.md) 运行时记忆、[Deep Agents](../../wiki/entities/deep-agents.md) 文件系统记忆形成对照；对 **长期 ingest / 多会话维护** 的「经验沉淀」选型有参考价值。
 - **沉淀到 wiki：** 是 → [`wiki/entities/hindsight.md`](../../wiki/entities/hindsight.md)
+- **核对范围：** 核查 `vectorize-io/hindsight` `README.md` 与 `hindsight-all-npm/src/server.ts`（`HindsightServer`）。
+- **通读：** 已完成
 
 ## README 要点（归纳）
 

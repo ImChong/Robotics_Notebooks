@@ -11,6 +11,8 @@
 - **论文：** <https://openaccess.thecvf.com/content_cvpr_2018/html/Chuang_Learning_to_Act_CVPR_2018_paper.html>
 - **代码：** 清单未标注（需到论文 / 项目页核实）
 - **沉淀到 wiki：** [`wiki/entities/paper-aff-learning-to-act-properly-predicting-and-explaining-affor.md`](../../wiki/entities/paper-aff-learning-to-act-properly-predicting-and-explaining-affor.md)
+- **核对范围：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-learning-to-act-properly-predicting-and-explaining-affor.txt`），并核查关联代码公开边界。
+- **通读：** 已完成
 
 ---
 

@@ -5,6 +5,8 @@
 - **标题：** OASIS MQTT 3.1.1 / 5.0 标准与 mqtt.org 官方入口
 - **类型：** standard（OASIS Standard）
 - **入库日期：** 2026-09-17
+- **通读：** 已完成
+- **核查说明：** 已核对 OASIS MQTT v3.1.1 / v5.0 规范索引及 `eclipse/mosquitto @ 6e68a2b`。
 - **一句话说明：** MQTT 发布/订阅消息传输协议的权威定义：Client–Server 模型、Topic、三级 QoS、Session/Will、MQTT 5.0 扩展属性；作为 `wiki/concepts/mqtt-protocol.md` 的原始依据。
 - **沉淀到 wiki：** 是 → [mqtt-protocol](../../wiki/concepts/mqtt-protocol.md)
 

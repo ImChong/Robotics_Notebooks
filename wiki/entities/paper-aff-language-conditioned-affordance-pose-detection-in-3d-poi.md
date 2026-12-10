@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 project_id: aff-language-conditioned-affordance-pose-detection-in-3d-poi
 doi: "10.1109/ICRA57147.2024.10610008"
 venue: "ICRA 2024"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_language-conditioned-affordance-pose-detection-in-3d-poi.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_language-conditioned-affordance-pose-detection-in-3d-poi.md
 ---
 
 # 3DAPNet
@@ -114,6 +115,14 @@ flowchart LR
 2. **ContextNet 对位姿生成不可或缺**：移除 ContextNet 改用特征直接相加后，mESM 恶化至 0.433（差于 6D-GraspNet），mCR 暴跌至 12.61%。
 3. **文本编码器决定跨词泛化上限**：预训练视觉–语言对齐的 CLIP 显著优于纯文本模型 BERT 与 RoBERTa（mCR 44.63% vs 30.46% / 30.11%）。
 4. **真机部署需前置检测裁剪**：网络以单物体 2,048 点云为输入，杂乱场景必须串联上游 3D 定位（如 VoxelNet）并配合运动学轨迹优化。
+
+## 工程实践
+
+- **复现定位：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-language-conditioned-affordance-pose-detection-in-3d-poi.txt`）；当前条目的原始论文/目录档案未附带可直接运行且经验证的独立官方代码仓库（或仓库尚未开源），实际工程集成建议结合原文架构图自建模块并用本库相关可运行基线交叉对比。
+
+### 源码运行时序图
+
+**不适用**：已核对全文文本（`/tmp/b9_pdfs/paper-aff-language-conditioned-affordance-pose-detection-in-3d-poi.txt`），原文与 `awesome-affordance-learning` 索引页未提供可独立下载运行并对齐的开源入口仓库（或作者尚未释出可运行源码），故不生成源码运行时序图。
 
 ## 常见误区或局限
 

@@ -15,6 +15,7 @@ sources:
   - ../../sources/papers/streamsplat_iclr_2026.md
   - ../../sources/sites/streamsplat3d-github-io.md
   - ../../sources/repos/dsl_lab_streamsplat.md
+original: ../../sources/papers/streamsplat_iclr_2026.md
 summary: "StreamSplat（ICLR 2026）：从未标定视频流在线构建动态 3D Gaussian 表示，以概率式高斯采样、双向形变和自适应融合提升长序列重建稳定性。"
 ---
 
@@ -37,7 +38,7 @@ summary: "StreamSplat（ICLR 2026）：从未标定视频流在线构建动态 3
 
 动态场景建模同时要处理相机运动、物体运动与时间跨度增长。StreamSplat 以逐帧前馈方式维护动态高斯表示，尝试避开传统方法的整段视频逐场景优化，使在线处理长流成为可能。论文讨论了机器人应用动机，但其贡献是通用视频重建方法；机器人导航或操控系统仍需另行验证感知、定位与控制闭环。
 
-## 核心机制
+## 核心原理
 
 ### 1. 概率式静态高斯编码
 
@@ -125,6 +126,10 @@ sequenceDiagram
 3. **复现入口：** 从官方仓库的环境文件、DAVIS 深度预处理、两阶段训练脚本和 splat_inference.py 开始。
 4. **适用边界：** 可作为动态场景表示与重建的参考；机器人导航、仿真或操控需要将其接入位姿估计、地图构建或规划链路后再评估。
 5. **证据范围：** 论文在静态和动态视频数据集评测，不能据此推断真机机器人闭环性能。
+
+## 局限与风险
+
+- 逐帧推理仍需外部深度先验（如 Depth Anything V2 伪深度）及 GPU 渲染缓存；输出仅限场景可微渲染表示，不含机器人定位、地图规划与闭环控制模块。
 
 ## 关联页面
 

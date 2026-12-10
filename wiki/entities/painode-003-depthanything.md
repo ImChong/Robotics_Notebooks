@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, resource]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-10
 code: https://github.com/liheyoung/depth-anything
 summary: "Foundation model for depth estimation."
 related:
@@ -15,6 +15,7 @@ sources:
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/repos/pai_awesome_resource_003_depth-anything.md
 ---
 
 # Depth Anything
@@ -71,9 +72,27 @@ flowchart LR
 | 官方入口 | <https://github.com/LiheYoung/Depth-Anything> |
 | 代码/仓库 | <https://github.com/liheyoung/depth-anything> |
 | 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
+
+## 源码运行时序图
+
+依据 `LiheYoung/Depth-Anything` `run.py` 与 `depth_anything/dpt.py`，展示单目深度估计 CLI 从图像预处理到推理输出的调用流。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant CLI as "run.py (--img-path --encoder)"
+  participant Model as "DepthAnything.from_pretrained"
+  participant Prep as "Resize / NormalizeImage / PrepareForNet"
+  participant Out as "vis_depth/*.png"
+  CLI->>Model: 加载 LiheYoung/depth_anything_{vits|vitb|vitl}14 至 CUDA/CPU
+  loop 逐张图像读取 (cv2.imread)
+    CLI->>Prep: 缩放 (518 等宽对齐) 与归一化输入张量
+    Prep->>Model: 前向传播预测相对深度图
+    Model-->>Out: 双线性插值回原分辨率并输出伪彩或灰度深度图
+  end
+```
 
 ## 局限与风险
 

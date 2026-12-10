@@ -11,6 +11,8 @@
 - **代码：** <https://github.com/ros2/ros2_ai>
 - **清单摘要：** AI integration for ROS 2.
 - **沉淀到 wiki：** [`wiki/entities/painode-130-xros2ai.md`](../../wiki/entities/painode-130-xros2ai.md)
+- **核对范围：** 核查 awesome-physical-ai 清单条目元数据及所涉外部仓库状态。
+- **通读：** 已完成
 
 ---
 

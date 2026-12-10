@@ -83,9 +83,11 @@ flowchart LR
 | 报告 §5：CPU 调度 | 绑核加隔离在 512 卡报告提升 1–2%，8,192 卡提升 5–10% | 集群、任务和对照配置限定结论 |
 | Preview 模型卡：编码与 Agent | SWE-Bench Pro V2 Hard51 74.5、Terminal-Bench 2.1 80.8、AA.LCR 79.67 | 发布方评估；Hard51 是子集，Terminal-Bench 的模型间对照还用了不同 harness |
 
-## 工程实践：公开推理链路
+## 工程实践与源码运行时序图
 
 对照 [官方部署指南与插件源码](../../sources/repos/xing4-1-preview.md)：以 vLLM 为例，插件在服务和工作进程启动时注册模型配置识别和 Xing 系列解析器，模型执行走上游 `DeepseekV32ForCausalLM`。复用 `xing4_0` 解析器名称不意味着加载了 4.0 权重。工具调用解析成结构化输出后，是否授权并执行仍由调用方决定，不由模型插件完成。
+
+## 源码运行时序图
 
 ```mermaid
 sequenceDiagram

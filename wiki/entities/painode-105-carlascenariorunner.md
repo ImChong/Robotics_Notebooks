@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, eval]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-10
 code: https://github.com/carla-simulator/scenario_runner
 summary: "Scenario-based closed-loop evaluation harness for safety-critical driving behaviors."
 related:
@@ -15,6 +15,7 @@ sources:
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/repos/pai_awesome_eval_105_carla-scenariorunner.md
 ---
 
 # CARLA ScenarioRunner
@@ -64,7 +65,6 @@ Scenario-based closed-loop evaluation harness for safety-critical driving behavi
 | 官方入口 | <https://github.com/carla-simulator/scenario_runner> |
 | 代码/仓库 | <https://github.com/carla-simulator/scenario_runner> |
 | 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
 
@@ -76,6 +76,27 @@ flowchart LR
     B --> C["官方仓库 (github.com/carla-simulator/scenario_runner)"]
     B --> D["基于场景的闭环仿真评测"]
     D --> E["关联方向: RL / VLA 与 Sim2Real"]
+```
+
+## 源码运行时序图
+
+依据 `carla-simulator/scenario_runner` `scenario_runner.py` 与 `srunner/`，展示连接 CARLA 服务器、加载 OpenSCENARIO/Python 场景及执行被测自主智能体的时序。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Entry as "scenario_runner.py"
+  participant Client as "CARLA World / Client"
+  participant Mgr as "ScenarioManager (srunner/)"
+  participant Agent as "AutonomousAgent (agent_wrapper.py)"
+  Entry->>Client: get_carla_version() 检查并连接运行中的 CARLA 服务端
+  Entry->>Mgr: 解析 XML / OpenSCENARIO (.xosc) 构建场景行为树
+  Mgr->>Agent: 绑定传感器与载体并初始化 AgentWrapper
+  loop 仿真 Tick 循环
+    Client-->>Agent: 传入传感器观测 Tick 数据
+    Agent-->>Client: 返回油门/转向/刹车控制命令
+    Mgr->>Mgr: 评估碰撞、越界、超时与场景完成判据
+  end
 ```
 
 ## 局限与风险

@@ -55,6 +55,8 @@ flowchart LR
 
 固定源码架构明确区分生成和重建，以及相同 Host 经 Codex 或 API provider 的运行路径。Host 只检查模型能执行和导出、引用可解析，没有质量打分，不能取代 usdcraft eval；动态检查要求 NVIDIA GPU 与项目指定的 Isaac Sim 和 Isaac Lab。数据集 [USDCraft-Daily-10K](https://huggingface.co/datasets/nvidia/USDCraft-Daily-10K) 有 2,500 类、每类 4 件；代码与数据条款分别查看。
 
+## 源码运行时序图
+
 [公开源码](https://github.com/NVlabs/USDCraft/tree/8522224eb333df7752bd7b8fe291720e3e54e467)的运行主链：
 
 ```mermaid

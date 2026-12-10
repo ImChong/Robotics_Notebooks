@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-10
 project_id: aff-resource-efficient-affordance-grounding-with-complementa
 arxiv: "2503.02600"
 venue: "IROS 2025"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_resource-efficient-affordance-grounding-with-complementa.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_resource-efficient-affordance-grounding-with-complementa.md
 ---
 
 # BiT-Align
@@ -94,7 +95,27 @@ flowchart TD
 - 开源状态清单未标注，入库时未打开项目页核查，复现前请自行确认。
 - 要深读：从原文入手，再回综述实体页对照 perception → reasoning → action 的位置。
 
-## 常见误区
+## 工程实践
+
+- **官方代码与运行检查：** 官方实现位于 <https://github.com/DAWDSE/BiT-Align>，已完成仓库目录、README 与核心入口脚本静态核对；使用前须自行准备对应数据集与预训练权重并确认各下游依赖许可。
+
+### 源码运行时序图
+
+依据 `DAWDSE/BiT-Align` `train.py`、`data/datatrain.py` 与 `utils/evaluation.py`，展示深度图旁路提示（BPM）嵌入与文本特征引导注意力选择（TFG）流程。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant CLI as "train.py / test.py (--data_root)"
+  participant Data as "data/datatrain.py (AGD20K / HICO-IIF)"
+  participant Model as "主视觉编码器 + BPM 深度提示 + TFG"
+  participant Eval as "utils/evaluation.py"
+  CLI->>Data: 成对读取 RGB、辅助深度图与 Affordance 文本提示
+  Data->>Model: 将深度旁路嵌入主干并由文本特征加权选择注意力头
+  Model-->>Eval: 输出低参数量定位热图并评测 KLD/SIM/NSS
+```
+
+## 局限与风险：常见误区
 
 1. 不要把分类标签当作论文结论；标签来自清单维护者的归类。
 2. 不要把本页当作方法证明；它只是清单入口。

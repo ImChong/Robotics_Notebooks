@@ -7,7 +7,7 @@ tags:
 - video-reasoning
 - value-learning
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-10
 project_id: agentic-2508-01943
 arxiv: '2508.01943'
 project_page: https://rover-vlm.github.io
@@ -21,6 +21,7 @@ related:
 - ./paper-notebook-robocasa-large-scale-simulation-of-everyday-task.md
 - ./paper-agentic-2502-09560.md
 summary: ROVER（Reasoning Over VidEo Recursively）提出面向具身长程视频的递归子任务分解推理框架，结合限定 3 帧的子任务滑动上下文窗口，将推理复杂度从视频长度的平方级降至线性级，显著减少非专家失败轨迹中的 VLM 幻觉。
+original: ../../sources/repos/awesome-agentic-robots-survey-index.md
 ---
 
 # ROVER: Recursive Reasoning Over Videos with Vision-Language Models for Embodied Tasks
@@ -60,7 +61,7 @@ ROVER 是一个面向具身长程视频的递归推理框架，通过让视觉�
 2. **定位长上下文感知退化阈值**：作者通过精细错误分析发现，GVL 在真实视频中有 47% 存在感知幻觉，且 **83% 的感知错误出现在上下文超过 10 帧之后**；将单次上下文严控在 3 帧以内可系统性抑制此类幻觉。
 3. **提供带稠密真值进度的非专家评测基准**：现有数据集多偏重成功专家演示，难以评测模型在失败或偏离态下的鲁棒性；本文通过向 RoboCasa 专家轨迹注入随机偏离与插值恢复，构建了含 543 条不同熟练度视频与几何真值进度的评测集。
 
-## 核心方法
+## 核心原理与方法
 
 ROVER 通过无训练的上下文内学习（In-Context Learning）实现递归视频推理与线性上下文控制，主要包含三部分设计：
 
@@ -143,6 +144,14 @@ flowchart TD
 | 计算复杂度 | $O(T)$ | $O(T^2)$ | $O(T^2)$ | **$O(T)$（虽调用次数略多 ~1.13–1.2×，总 Token 少 3–5×）** |
 | 鲁棒性维度 | 对帧率/长度敏感 | 超过 10 帧后感知严重退化 | 240 帧高帧率下性能大幅滑坡 | **在 30–240 帧率与多视角下保持稳定优势** |
 
+## 工程实践
+
+- **实现与复现边界：** 已核对论文全文文本（`/tmp/b9_pdfs/2508.01943.txt`）；当前检索范围内未匹配到带有完整可运行主程序脚本的独立官方仓库，工程参考时应按文中系统模块拆解，并结合真机安全边界与基线框架分别验证。
+
+### 源码运行时序图
+
+**不适用**：已核对论文全文文本（`/tmp/b9_pdfs/2508.01943.txt`），未发现附带公开且可直接运行的独立官方仓库入口（部分项目仅发论文/展示页），故不构建源码运行时序图。
+
 ## 常见误区或局限
 
 1. **引入子任务分解错误风险**：虽然感知错误大幅降低（47%→7%），但递归机制引入了 7–9% 的“错误子任务”和 3–4% 的“冗余子任务”分解误差；若分解错误，后续推理会围绕错误子目标碎片化。
@@ -174,3 +183,8 @@ flowchart TD
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2508.01943v2 论文页面](https://arxiv.org/abs/2508.01943)（[PDF 原文](https://arxiv.org/pdf/2508.01943)）
 - [ROVER 官方项目页](https://rover-vlm.github.io)
+
+## 推荐继续阅读
+
+- [arXiv:2508.01943](https://arxiv.org/abs/2508.01943)
+- [机器人智能体执行框架](../methods/robot-agent-harness.md)

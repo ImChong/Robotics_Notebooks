@@ -2,7 +2,7 @@
 type: entity
 tags: [visualization, anatomy, education, open-source, web, threejs, humanoid]
 status: complete
-updated: 2026-09-06
+updated: 2026-12-10
 related:
   - ./humanoid-robot.md
   - ../concepts/motion-retargeting.md
@@ -15,6 +15,9 @@ sources:
   - ../../sources/sites/human-atlas-demo.md
 summary: "Human Atlas（ashemag/human-atlas）：浏览器 3D 解剖探索器，BodyParts3D 4.0 成人男性 2,234 mesh + 15 系统层 + FMA 概念搜索；MIT 代码 + CC BY 4.0 数据，~33MB 压缩几何。"
 code: https://github.com/ashemag/human-atlas
+original:
+  - ../../sources/repos/ashemag_human_atlas.md
+  - ../../sources/sites/human-atlas-demo.md
 ---
 
 # Human Atlas（3D 解剖探索器）
@@ -77,6 +80,25 @@ flowchart LR
 ```
 
 **读法：** 渲染侧 merge 降 draw call；GPU texture 驱动平移/可见/选中；exploded 只对 **当前可见** 结构做 spaced pack，保证移动端 inventory 不重叠。
+
+## 源码运行时序图
+
+依据 `ashemag/human-atlas` `package.json`、`app/agent-tools.ts`（`atlasTools` / `registerAtlasTools`）与交互流程，展示本地浏览器渲染并向 WebMCP 暴露结构查询与 3D 选中工具的时序。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Browser as "浏览器 Three.js / React 视图"
+  participant Data as "BodyParts3D 4.0 数据 (2234 mesh / 3432 概念)"
+  participant WebMCP as "app/agent-tools.ts (document.modelContext)"
+  participant Agent as "兼容 WebMCP 的浏览器代理"
+  Browser->>Data: 加载解剖网格与 15 个系统概念映射
+  Browser->>WebMCP: registerAtlasTools(atlas, inspect) 注册工具 (含 AbortController)
+  Agent->>WebMCP: 调用 find_anatomy(query) 检索概念 id 与 pieces 数
+  WebMCP-->>Agent: 返回匹配概念列表 (最多 30 条)
+  Agent->>WebMCP: 调用 inspect_anatomical_structure(id)
+  WebMCP->>Browser: 触发 inspect(concept) 在 3D 场景高亮隔离并展开侧栏详情
+```
 
 ## 工程实践
 

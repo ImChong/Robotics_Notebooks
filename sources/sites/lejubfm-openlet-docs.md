@@ -11,6 +11,8 @@
 - **代码仓库：** <https://atomgit.com/OpenLET/Lejulab_ARM>
 - **入库日期：** 2026-10-17
 - **一句话说明：** 乐聚官方通用小脑运控基座模型与工具链资料，涵盖 sonic/heft 模型、Roban 2.2 部署、全身遥操与 OpenLET 动作数据。
+- **核对范围：** 对照 LejuBFM 文档与 `OpenLET/Lejulab_ARM` 仓库结构核对完成。
+- **通读：** 已完成
 
 ## 基模与部署要点
 

@@ -12,6 +12,8 @@
 - **一句话说明：** 将 DINOv3 ViT-L/16 教师模型蒸馏到轻量学生网络，以整头 crop 一次推理输出 0–360° yaw、−120° 至 +120° pitch 与 0–360° roll，并提供 ONNX/TFLite 部署权重。
 - **开放状态：** 已开源；代码仓库为 MIT，README 链出 ONNX/TFLite 权重发布包。
 - **沉淀到 wiki：** 是 → [HFHPE 实体页](../../wiki/entities/hfhpe.md)
+- **核对范围：** 核查 `PINTO0309/High-Angle_Robust_Fast_Head_Pose_Estimation` `README.md` 与 `demo/demo_hfhpe_onnx.py`。
+- **通读：** 已完成
 
 ---
 

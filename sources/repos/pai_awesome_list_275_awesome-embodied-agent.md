@@ -11,6 +11,8 @@
 - **代码：** <https://github.com/zchoi/awesome-embodied-robotics-and-agent>
 - **清单摘要：** Embodied AI with VLMs and LLMs.
 - **沉淀到 wiki：** [`wiki/entities/painode-275-awesomeembodiedagent.md`](../../wiki/entities/painode-275-awesomeembodiedagent.md)
+- **核对范围：** 核查 awesome-physical-ai 清单条目元数据及所涉外部仓库状态。
+- **通读：** 已完成
 
 ---
 

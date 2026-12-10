@@ -11,6 +11,8 @@
 - **论文：** <https://arxiv.org/abs/2411.16310>
 - **代码：** 清单未标注（需到论文 / 项目页核实）
 - **沉淀到 wiki：** [`wiki/entities/paper-aff-2411-16310-functionality-understanding-and-segmentation-in-3d-scene.md`](../../wiki/entities/paper-aff-2411-16310-functionality-understanding-and-segmentation-in-3d-scene.md)
+- **核对范围：** 已核对论文全文文本（`/tmp/b9_pdfs/2411.16310.txt`），并核查关联代码公开边界。
+- **通读：** 已完成
 
 ---
 

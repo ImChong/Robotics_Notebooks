@@ -71,7 +71,9 @@ flowchart LR
   S --> N["结构图与可选语义标签"]
 ```
 
-### 运行时序：已发布代码
+## 源码运行时序图
+
+已发布代码 `davidegardenal/TIPO @ 15494a9` 运行主入口为 `main.py`：
 
 ```mermaid
 sequenceDiagram

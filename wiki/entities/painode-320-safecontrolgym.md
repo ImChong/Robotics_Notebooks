@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, resource]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-10
 code: https://github.com/utiasdsl/safe-control-gym
 summary: "Benchmark suite for safe learning-based control with constraints and disturbances."
 related:
@@ -15,6 +15,7 @@ sources:
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/repos/pai_awesome_resource_320_safe-control-gym.md
 ---
 
 # Safe Control Gym
@@ -64,7 +65,6 @@ Benchmark suite for safe learning-based control with constraints and disturbance
 | 官方入口 | <https://github.com/utiasDSL/safe-control-gym> |
 | 代码/仓库 | <https://github.com/utiasdsl/safe-control-gym> |
 | 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
 
@@ -77,6 +77,25 @@ flowchart LR
     ENT --> BENCH["测试维度 (带约束与扰动的安全学习控制)"]
     ENT --> REPO["官方仓库 (utiasDSL/safe-control-gym)"]
     ENT --> MAP["站内关联 (Physical AI 技术地图 / Sim2Real / VLA)"]
+```
+
+## 源码运行时序图
+
+依据 `utiasdsl/safe-control-gym` `safe_control_gym/experiments/train_rl_controller.py` 与 `safe_control_gym/envs/constraints.py`，展示配置合成、约束注入与 PyBullet/CasADi 闭环训练或 MPSC/MPC 验证流程。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant CLI as "train_rl_controller.py (ConfigFactory)"
+  participant Env as "PyBullet CartPole/Quadrotor + constraints.py"
+  participant Dyn as "CasADi 符号先验动力学"
+  participant Ctrl as "RL / LQR / MPC / MPSC 控制器"
+  CLI->>Env: ConfigFactory.merge() 注入扰动与状态/输入符号安全约束
+  loop 仿真控制步长
+    Env-->>Ctrl: 返回当前观测与安全约束集合
+    Ctrl->>Dyn: (可选模型/MPSC路径) 检查先验模型或安全过滤器修正输入
+    Ctrl->>Env: 执行步进并记录越界/扰动指标
+  end
 ```
 
 ## 局限与风险

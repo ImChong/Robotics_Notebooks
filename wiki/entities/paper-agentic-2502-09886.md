@@ -8,7 +8,7 @@ tags:
 - sim2real
 - vlm
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-10
 project_id: agentic-2502-09886
 arxiv: '2502.09886'
 project_page: https://yewr.github.io/video2policy
@@ -22,6 +22,7 @@ related:
 - ../concepts/video-as-simulation.md
 - ../concepts/sim2real.md
 summary: Video2Policy 将互联网人类操作视频重建为 Isaac Gym 仿真场景，通过 VLM 一次性生成包含成功判据与奖励函数的完整任务代码并迭代反思优化 RL 策略，作为数据引擎规模化产出专家轨迹以训练可 Sim2Real 迁移的通用操作策略。
+original: ../../sources/repos/awesome-agentic-robots-survey-index.md
 ---
 
 # Video2Policy: Scaling up Manipulation Tasks in Simulation through Internet Videos
@@ -61,7 +62,7 @@ Video2Policy 是一个从互联网 RGB 视频自动构建机器人仿真操作�
 2. **摆脱对人工编写成功判据函数的依赖**：不同于 Eureka 依赖预先写好的真值任务代码与人工成功判据来迭代奖励，Video2Policy 利用视频首尾帧的 6D 位姿变化和视觉先验，让 GPT-4o 端到端生成包含重置、观测、成功判据与奖励在内的全部可执行任务代码。
 3. **打通“视频 → 仿真 RL 数据引擎 → 通用视觉策略 → 真机”闭环**：单个仿真任务学会后可大规模采样专家轨迹，用于行为克隆（BC）训练跨物体/新类别泛化的通用策略，并结合分割掩码表征与域随机化迁移回真实 Franka 机械臂。
 
-## 核心方法
+## 核心原理与方法
 
 Video2Policy 由三大阶段构成：
 
@@ -141,6 +142,14 @@ flowchart TD
 | 动态/复杂接触任务 | 难以控制速度，投掷等任务 0.00 | 多物体与投掷任务明显退化（0.03–0.37） | 缺乏视频视觉先验，方差较大 | **可自动生成速度与接触奖励，12 任务均值 0.88** |
 | 通用策略数据引擎 | 未构建跨场景图像 BC 数据引擎 | 以单任务技能生成为主 | 聚焦单任务奖励搜索 | **百级视频规模化生成轨迹并验证 Sim2Real 迁移** |
 
+## 工程实践
+
+- **实现与复现边界：** 已核对论文全文文本（`/tmp/b9_pdfs/2502.09886.txt`）；当前检索范围内未匹配到带有完整可运行主程序脚本的独立官方仓库，工程参考时应按文中系统模块拆解，并结合真机安全边界与基线框架分别验证。
+
+### 源码运行时序图
+
+**不适用**：已核对论文全文文本（`/tmp/b9_pdfs/2502.09886.txt`），未发现附带公开且可直接运行的独立官方仓库入口（部分项目仅发论文/展示页），故不构建源码运行时序图。
+
 ## 常见误区或局限
 
 1. **视觉重建管线累计失效率高**：附录 Table 4 显示在 20 条 SSv2 抽样视频中，Grounding DINO（0.60）与 FoundationPose（0.55）失效率较高，整体视觉前端平均失效率达 42%；对于严重遮挡的视频还需人工挑选首帧或末帧用于网格重建。
@@ -174,3 +183,8 @@ flowchart TD
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2502.09886v1 论文页面](https://arxiv.org/abs/2502.09886)
 - [Video2Policy 官方项目页](https://yewr.github.io/video2policy)
+
+## 推荐继续阅读
+
+- [arXiv:2502.09886](https://arxiv.org/abs/2502.09886)
+- [机器人智能体执行框架](../methods/robot-agent-harness.md)

@@ -6,6 +6,8 @@
 - **分组：** Natural Wearable Human-Computer Interaction
 - **编号：** 229/249
 - **入库日期：** 2026-08-10
+- **通读：** 已完成
+- **核对范围：** 已核对 `arXiv:2604.03486` 论文 PDF 全文，并克隆查验官方仓库 `Intent-Lab/VisionClaw @ 3f39807` 目录树与入口脚本。
 - **arXiv：** 2604.03486
 - **出处：** arXiv 2026
 - **论文：** <https://arxiv.org/abs/2604.03486>

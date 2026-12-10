@@ -11,6 +11,8 @@
 - **代码：** <https://github.com/hiyouga/llamafactory>
 - **清单摘要：** Unified fine-tuning of 100+ LLMs.
 - **沉淀到 wiki：** [`wiki/entities/painode-126-llamafactory.md`](../../wiki/entities/painode-126-llamafactory.md)
+- **核对范围：** 核查 awesome-physical-ai 清单条目元数据及所涉外部仓库状态。
+- **通读：** 已完成
 
 ---
 

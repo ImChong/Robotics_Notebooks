@@ -11,6 +11,8 @@
 - **论文：** <https://proceedings.mlr.press/v270/kuang25a.html>
 - **代码：** 清单未标注（需到论文 / 项目页核实）
 - **沉淀到 wiki：** [`wiki/entities/paper-aff-ram-retrieval-based-affordance-transfer-for-generalizabl.md`](../../wiki/entities/paper-aff-ram-retrieval-based-affordance-transfer-for-generalizabl.md)
+- **核对范围：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-ram-retrieval-based-affordance-transfer-for-generalizabl.txt`），并核查关联代码公开边界。
+- **通读：** 已完成
 
 ---
 

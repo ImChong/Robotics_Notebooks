@@ -2,7 +2,7 @@
 type: entity
 tags: [humanoid, leju, motion-control, whole-body-control, locomotion, foundation-model, open-source]
 status: complete
-updated: 2026-10-17
+updated: 2026-12-10
 project_id: lejubfm-motion-control
 project: https://www.lejubfm.lejurobot.com/
 code: https://atomgit.com/OpenLET/Lejulab_ARM
@@ -15,6 +15,9 @@ sources:
   - ../../sources/sites/lejubfm-openlet-docs.md
   - ../../sources/repos/lejulab-arm.md
 summary: "LejuBFM 是乐聚面向人形机器人发布的通用小脑运控基座模型与部署工具链；官方当前提供 sonic/heft 配套模型、轨迹与 Roban 2.2 仿真/真机部署说明。"
+original:
+  - ../../sources/sites/lejubfm-openlet-docs.md
+  - ../../sources/repos/lejulab-arm.md
 ---
 
 # LejuBFM 通用小脑运控基座模型
@@ -68,6 +71,25 @@ flowchart LR
 | 安全验证 | 先仿真逐条检查动作范围与衔接，再上真机；高动态动作需保护吊架 |
 
 LejuBFM 首页同时介绍 OpenLET 小脑动作集：800 多类动作、39,692 条数据；数据获取采用申请制。数据页说明动作重定向至鲁班机型并按 120 fps 重采样。该数据集规模与获取边界应以官方页面和审批结果为准。
+
+## 源码运行时序图
+
+依据 `OpenLET/Lejulab_ARM` `CMakeLists.txt`、`src/leju_launch/launch/load_mujoco_sim.launch` 与 `demo/arm_sine_track/arm_sine_track.cpp`（当前检出分支为 `master`；LejuBFM 文档另指明 `sonic`/`heft` 基模资源位于 `beta` 分支），展示 MuJoCo 仿真与 DDS 控制器启动链路。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Launch as "leju_launch/launch/load_mujoco_sim.launch"
+  participant Sim as "leju-mujoco-sim (MuJoCo 物理引擎)"
+  participant Ctrl as "run_rl_controller / leju-joystick (DDS)"
+  participant Real as "load_real.launch & leju-hardware (RK3588)"
+  Launch->>Launch: 执行 cleanup.sh 清理旧日志与 MCAP 记录
+  Launch->>Sim: 传入 mujoco_xml_file 启动仿真节点
+  Launch->>Ctrl: 启动手柄控制 / 强化学习控制器节点 (CycloneDDS 通信)
+  Sim->>Ctrl: 通过 DDS 话题发布关节观测状态
+  Ctrl->>Sim: 下发控制力矩与关节位置目标
+  Note over Ctrl,Real: 真机验证切换至 load_real.launch + 匹配模型的 beta 分支策略权重
+```
 
 ## 局限与风险
 

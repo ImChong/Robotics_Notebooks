@@ -1,13 +1,12 @@
 ---
 type: entity
 status: complete
-updated: 2026-12-03
+updated: 2026-12-10
 project_id: koshiro-ball-screw-leg-module
 project: https://github.com/KoshiroRobot/Leg-module
 tags: [hardware, quadruped, ball-screw, cad]
 summary: "Koshiro 公开的滚珠丝杠四足单腿装配 STEP，区别于用摆线旋转执行器驱动膝连杆的 KRC Leg。"
-original:
-  - ../../sources/repos/koshiro_ball_screw_leg_module.md
+original: ../../sources/repos/koshiro_ball_screw_leg_module.md
 sources:
   - ../../sources/repos/koshiro_ball_screw_leg_module.md
 related:
@@ -55,6 +54,10 @@ flowchart LR
 ## 局限与风险
 
 未公开零件规格清单、整机图纸、软件标定或可重复的负载试验。该设计不能被当作后来视频中 KRC Leg 的驱动配置，也不能直接用 STEP 作为可运行的仿真模型。
+
+## 源码运行时序图
+
+**不适用**：经核查 `KoshiroRobot/Leg-module` 仓库（共 2 个文件），仓内仅包含机械结构 CAD/说明资产，无嵌入式固件、驱动或仿真可执行程序代码。
 
 ## 结论
 

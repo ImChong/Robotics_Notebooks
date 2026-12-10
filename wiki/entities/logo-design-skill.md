@@ -11,7 +11,7 @@ tags:
   - svg
   - design-tools
 status: complete
-updated: 2026-10-15
+updated: 2026-12-10
 related:
   - ./cad-skills.md
   - ./threejs-game-skills.md
@@ -21,6 +21,7 @@ related:
 sources:
   - ../../sources/repos/kaankiziltug-logo-design-skill.md
 summary: "Logo Design Skill（kaankiziltug/logo-design-skill）把品牌 brief、概念生成、SVG 精修、尺寸与单色测试、用户选向检查点和品牌套件交付组织成跨代理 Agent Skill，并附带 SVG 检查工具与 1,400 多个第三方 Logo 参考库。"
+original: ../../sources/repos/kaankiziltug-logo-design-skill.md
 ---
 
 # Logo Design Skill
@@ -79,6 +80,25 @@ flowchart TD
 - **审查与测试：** 对 SVG 运行 `python3 scripts/svg_audit.py logo.svg`，并以 `preview_sheet.py` 生成尺寸和背景测试页。
 - **导出：** 可用 `render_png.py` 输出指定尺寸 PNG，或用 `export_variants.py` 生成单色、方形图标、favicon 和网站图标集。
 - **源代码状态：** 项目页面为公开 GitHub 仓库，README 声明技能文本、脚本、模板与目录数据使用 MIT。Logo SVG 参考库不包含在该 MIT 许可内；应把它当作学习素材，避免复制到产品中，并独立核对商标、近似性和字体许可。
+
+## 源码运行时序图
+
+依据 `kaankiziltug/logo-design-skill` `skills/logo-design/scripts/concept_sheet.py`（及 `svglib.py` / `render_png.py`），展示概念方案从多个独立 SVG 到带 ID 命名空间隔离的预览图并停在用户决策检查点的脚本管线。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Agent as "AI 编码代理"
+  participant CS as "scripts/concept_sheet.py"
+  participant SVG as "svglib.py & embed()"
+  participant PNG as "render_png.py (Cairo/Inkscape/Chrome)"
+  participant User as "用户检查点 (Checkpoint)"
+  Agent->>CS: 传入 3 份候选 SVG、标题、推荐项与可选锁定稿 (--lockups)
+  CS->>SVG: svglib.load_svg() 解析 viewBox 并加前缀重命名 id/url(#...) 避免冲突
+  SVG-->>CS: 排版为含 64/32/16px 尺度对比的合页 SVG
+  CS->>PNG: 调用可用后端栅格化为 concepts.png
+  PNG-->>User: 向用户展示对比图并停止等待选定方向，之后再生成全套品牌图标
+```
 
 ## 局限与风险
 

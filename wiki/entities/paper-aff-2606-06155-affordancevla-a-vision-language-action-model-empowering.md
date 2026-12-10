@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-10
 project_id: aff-affordancevla-a-vision-language-action-model-empowering
 arxiv: "2606.06155"
 venue: "arXiv 2026"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_affordancevla-a-vision-language-action-model-empowering.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_affordancevla-a-vision-language-action-model-empowering.md
 ---
 
 # AffordanceVLA
@@ -92,7 +93,27 @@ flowchart TD
 - 开源状态清单未标注，入库时未打开项目页核查，复现前请自行确认。
 - 要深读：从原文入手，再回综述实体页对照 perception → reasoning → action 的位置。
 
-## 常见误区
+## 工程实践
+
+- **官方代码与运行检查：** 官方实现位于 <https://github.com/Skywalker-yqz/AffordanceVLA>，已完成仓库目录、README 与核心入口脚本静态核对；使用前须自行准备对应数据集与预训练权重并确认各下游依赖许可。
+
+### 源码运行时序图
+
+依据 `Skywalker-yqz/AffordanceVLA` `src/train.py`、`src/processors/training_schedule.py` 与 `src/utils/model_utils.py::make_att_2d_masks`，展示 Understanding–Affordance–Action（UAA）渐进式因果注意力三专家协同链。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Entry as "src/train.py & training_schedule.py"
+  participant Und as "Understanding Expert (PaliGemma: SigLIP+Gemma)"
+  participant Gen as "Affordance Gen Expert (Which/Where/How2Act)"
+  participant Act as "Action Expert (Flow Matching)"
+  Entry->>Und: 输入图像 O_t 与语言指令 l 得到 h_und
+  Und->>Gen: 通过 make_att_2d_masks 单向因果注意力生成 Â_t
+  Gen->>Act: 将 h_und、Â_t 与本体状态 s_t 联合条件预测动作块 â_{t:t+k}
+```
+
+## 局限与风险：常见误区
 
 1. 不要把分类标签当作论文结论；标签来自清单维护者的归类。
 2. 不要把本页当作方法证明；它只是清单入口。

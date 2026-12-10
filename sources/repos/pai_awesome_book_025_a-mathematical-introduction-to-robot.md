@@ -11,6 +11,8 @@
 - **代码：** 未在清单中标注
 - **清单摘要：** Murray, Li, Sastry. Free online textbook on manipulation.
 - **沉淀到 wiki：** [`wiki/entities/painode-025-amathematicalintroductiontorobot.md`](../../wiki/entities/painode-025-amathematicalintroductiontorobot.md)
+- **核对范围：** 核查 awesome-physical-ai 清单条目元数据及所涉外部仓库状态。
+- **通读：** 已完成
 
 ---
 

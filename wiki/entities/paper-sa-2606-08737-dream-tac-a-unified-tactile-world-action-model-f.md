@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/sun_awesome_touch_2606_08737_dream-tac-a-unified-tactile-world-action.md
   - ../../sources/papers/sun_awesome_touch_catalog.md
   - ../../sources/repos/awesome-touch.md
+original: ../../sources/papers/sun_awesome_touch_2606_08737_dream-tac-a-unified-tactile-world-action.md
 ---
 
 # Dream-Tac
@@ -100,10 +101,34 @@ Unified Tactile-World Action Model jointly modeling actions, future visual obser
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 工程实践
+
+- 官方仓基于 Cosmos-Policy 构建触觉世界动作模型，配置位于 `cosmos_policy/config/config_v2.py`（含 `franka_cut_banana` 等带触觉/无触觉消融配置），推理脚本入口在 `cosmos_policy/_src/predict2/action/inference/inference.py`。
+
+## 源码运行时序图
+
+以下时序基于 `LYFCLOUDFAN/Dream-Tac @ 14bab51` 的 `README.md`、`cosmos_policy/config/config_v2.py` 与 `cosmos_policy/_src/predict2/action/inference/inference.py` 整理：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as 开发者
+    participant Cfg as cosmos_policy/config/config_v2.py
+    participant Train as cosmos_policy/_src/imaginaire/trainer.py
+    participant Inf as cosmos_policy/_src/predict2/action/inference/inference.py
+    participant Env as Franka/ALOHA/LIBERO 评测环境
+
+    Dev->>Cfg: 选择带触觉模态或 no_tactile 消融配置
+    Dev->>Train: 调用联合训练器预测未来视觉、未来触觉与动作块
+    Dev->>Inf: 加载训练检查点执行开环/策略评估
+    Env-->>Inf: 提供当前视觉观测、触觉信号与本体状态
+    Inf-->>Env: 解码并输出后续多步控制动作
+```
 
 ## 关联页面
 

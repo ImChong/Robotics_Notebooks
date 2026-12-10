@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [locomotion, rl, humanoid, motion-prior, hmi-opensource-table, project]
-status: draft
-updated: 2026-07-30
+status: complete
+updated: 2026-12-10
 summary: "X-Loco：为多类地形训练不同特权专家，再根据当前场景自适应选取教师并协同蒸馏成单个视觉速度跟踪策略；最终能力是无参考动作的G1感知行走，项目页已有实机证据但未开放代码。"
 related:
   - ../tasks/humanoid-locomotion.md
@@ -12,6 +12,7 @@ related:
 sources:
   - ../../sources/sites/x-loco-humanoid.md
   - ../../sources/repos/humanoid-motion-intelligence.md
+original: ../../sources/sites/x-loco-humanoid.md
 ---
 
 # X-Loco
@@ -75,6 +76,10 @@ flowchart LR
 | 许可与星标时效 | 以官方仓库页面为准 |
 | 支持机器人 / 仿真 | 读 assets 与 task 配置 |
 | 真机入口 | 查找 SDK、ROS、ONNX/JIT 导出说明 |
+
+## 源码运行时序图
+
+**不适用**：经核查 [`sources/sites/x-loco-humanoid.md`](../../sources/sites/x-loco-humanoid.md) 与官方项目页（`x-loco-humanoid.github.io`），目前仅发布项目展示页与实机视频，未开放可运行训练/推理代码仓库，故无源码级运行时序图。
 
 ## 局限与风险
 

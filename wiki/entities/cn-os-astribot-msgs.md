@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-10
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -13,6 +13,7 @@ sources:
 summary: "星尘智能 开源项目 astribot_msgs（仿真环境）：公开星尘智能机器人软件栈使用的自定义消息定义，为仿真与上层模块通信提供接口基础。…"
 institutions:
   - astribot
+original: ../../sources/repos/astribot_msgs.md
 ---
 
 # astribot_msgs
@@ -56,6 +57,10 @@ flowchart LR
   SUB --> SIM["astribot_simulation (仿真通信)"]
   SUB --> SDK["astribot_sdk (ros1 分支: 真机控制通信)"]
 ```
+
+## 源码运行时序图
+
+**不适用**：经核查 `Astribot-Dev/astribot_msgs` 仓库（`README.md`、`CMakeLists_ros2.txt`、`msg/*.msg`、`srv/*.srv`、`action/*.action`），该仓仅为 ROS1/ROS2 接口数据结构定义包，供上游 `astribot_simulation` 与 `astribot_sdk` 作为子模块引用，自身不包含可执行节点。
 
 ## 工程实践
 

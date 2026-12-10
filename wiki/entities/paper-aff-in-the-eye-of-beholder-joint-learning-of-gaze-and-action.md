@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-10
 project_id: aff-in-the-eye-of-beholder-joint-learning-of-gaze-and-action
 url: "https://openaccess.thecvf.com/content_ECCV_2018/html/Yin_Li_In_the_Eye_ECCV_2018_paper.html"
 venue: "ECCV 2018"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_in-the-eye-of-beholder-joint-learning-of-gaze-and-action.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_in-the-eye-of-beholder-joint-learning-of-gaze-and-action.md
 ---
 
 # Gaze + Action
@@ -116,7 +117,15 @@ flowchart LR
 - 测试期利用线性分类器凸性直接传入期望视线图 $q_\pi$，消除采样随机性且保持单次前向推理开销。
 - 本页核对自 CVF 开放获取原文，原文注明数据集发布于 <http://cbi.gatech.edu/fpv>；开源代码实现与权重需另行查阅作者主页确认。
 
-## 常见误区
+## 工程实践
+
+- **复现定位：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-in-the-eye-of-beholder-joint-learning-of-gaze-and-action.txt`）；当前条目的原始论文/目录档案未附带可直接运行且经验证的独立官方代码仓库（或仓库尚未开源），实际工程集成建议结合原文架构图自建模块并用本库相关可运行基线交叉对比。
+
+### 源码运行时序图
+
+**不适用**：已核对全文文本（`/tmp/b9_pdfs/paper-aff-in-the-eye-of-beholder-joint-learning-of-gaze-and-action.txt`），原文与 `awesome-affordance-learning` 索引页未提供可独立下载运行并对齐的开源入口仓库（或作者尚未释出可运行源码），故不生成源码运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把分类标签当作论文结论；标签来自清单维护者的归类。
 2. 不要把本页当作方法证明；它只是清单入口。

@@ -11,6 +11,8 @@
 - **代码：** 未在清单中标注
 - **清单摘要：** Standardized autonomous-driving benchmark emphasizing closed-loop safety and robustness.
 - **沉淀到 wiki：** [`wiki/entities/painode-011-carlaleaderboard.md`](../../wiki/entities/painode-011-carlaleaderboard.md)
+- **核对范围：** 核查 awesome-physical-ai 清单条目元数据及所涉外部仓库状态。
+- **通读：** 已完成
 
 ---
 

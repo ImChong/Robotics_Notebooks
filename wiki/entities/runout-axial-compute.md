@@ -4,11 +4,10 @@ project_id: runout-axial-compute
 project: https://github.com/Axial-Compute/runout
 code: https://github.com/Axial-Compute/runout
 status: complete
-updated: 2026-12-04
+updated: 2026-12-10
 tags: [open-source, cad, collision, gpu, mujoco, mesh]
 summary: "Axial Compute 的 CAD 装配几何验收库，用三角网格检查间隙、碰撞、拆装路径与壁厚，并可把指定网格接入 MuJoCo Warp 接触路径。"
-original:
-  - ../../sources/repos/runout-axial-compute.md
+original: ../../sources/repos/runout-axial-compute.md
 sources:
   - ../../sources/repos/runout-axial-compute.md
 related:
@@ -53,7 +52,7 @@ flowchart LR
 - 干涉体积和导出走可选布尔网格后端，双精度距离并不要求安装该后端；STEP 读取同样有独立依赖。
 - 接触桥针对 **MuJoCo Warp ≥4.0**。它使用指定网格对生成接触，不自动补齐材质、质量、摩擦或执行器模型。
 
-### 源码运行时序（单对间隙 CLI）
+### 源码运行时序图（单对间隙 CLI）
 
 ```mermaid
 sequenceDiagram

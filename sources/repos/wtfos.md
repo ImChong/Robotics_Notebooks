@@ -12,6 +12,8 @@
 - **许可证：** MIT
 - **一句话说明：** 面向 **DJI FPV 眼镜与 Air Unit** 的社区固件改造框架：在 [margerine](https://github.com/fpv-wtf/margerine) root 之上提供 **防砖备份分区、opkg 包管理、dinit 服务管理、厂商服务 modloader** 与 Web 配置器，可安装 MSP OSD 等社区包——与 [Betaflight](betaflight.md) 飞控层、PX4 自主栈 **不同层级**（图传/显示端而非飞控）。
 - **沉淀到 wiki：** [wtfos](../../wiki/entities/wtfos.md)、[multirotor-simulation-planning-control-stack](../../wiki/overview/multirotor-simulation-planning-control-stack.md)
+- **核对范围：** 核查 `fpv-wtf/wtfos` `README.md`、`setup/bootstrap-wtfos.sh` 与 `wtfos-system/control/postinst`。
+- **通读：** 已完成
 
 ---
 

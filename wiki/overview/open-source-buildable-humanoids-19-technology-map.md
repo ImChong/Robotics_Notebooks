@@ -12,6 +12,7 @@ related:
   - ./robot-open-source-wechat-githubstore-18-projects.md
 sources:
   - ../../sources/blogs/wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md
+original: ../../sources/blogs/wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md
 summary: "GitHubStore 清单《19 款能自己造的开源人形机器人》的阅读坐标：按文章标价从 $50 到 $900 排序，新建 13 / 复用 6 个独立节点，并标出文章归类、价格与 README 不一致之处。"
 ---
 
@@ -19,7 +20,7 @@ summary: "GitHubStore 清单《19 款能自己造的开源人形机器人》的�
 
 > **本页定位**：为 [19款能自己造的开源人形机器人](https://mp.weixin.qq.com/s/UUwUAcKdVrlo-N60Oar3Xg)（2026-11-02）提供阅读坐标；19 个项目均有唯一详情节点。价格为文章表述，未核实。
 
-## 一句话观点
+## 一句话定义（观点）
 
 **这份清单把「能自己造」的机器人按成本从几十美元的 Arduino 玩具人形排到近千美元的 InMoov 上半身；其中数个项目（Bambot、Valera、Reachy Mini、XLeRobot）按 README 并非人形。**
 
@@ -31,12 +32,12 @@ summary: "GitHubStore 清单《19 款能自己造的开源人形机器人》的�
 | BOM | Bill of Materials | 物料清单 |
 | STL | Stereolithography file | 3D 打印网格文件 |
 
-## 为什么单独做这张地图
+## 为什么重要（为何单独做这张地图）
 
 - 库内已有 6 个相关节点分散在各处，新增 13 个后需要一个统一入口；
 - 文章的归类（人形）与若干项目的 README 自述不一致，需要显式标注。
 
-## 项目一览
+## 核心原理（项目一览）
 
 | # | 项目 | 价格（文章） | 节点 | 状态 |
 |---|------|-------------|------|------|
@@ -60,7 +61,7 @@ summary: "GitHubStore 清单《19 款能自己造的开源人形机器人》的�
 | 18 | XLeRobot | 约 $660 | [xlerobot](../entities/xlerobot.md) | 新建 |
 | 19 | InMoov | 上半身约 $900 | [inmoov-humanoid](../entities/inmoov-humanoid.md) | 复用 |
 
-## 文章说法与核查的差异
+## 工程实践（文章说法与核查的差异）
 
 | 项目 | 文章说法 | 核查 | 处理 |
 |------|----------|------|------|
@@ -72,7 +73,7 @@ summary: "GitHubStore 清单《19 款能自己造的开源人形机器人》的�
 | PLEN2 / Halley / RoboPrime / Zowi | 文章呈现为现成项目 | 仓库最近提交分别为 2018 / 2015 / 2017 / 2026（zowi 为个人源文件仓库，官方 zowiLibs 为 2016） | 标注停更时间 |
 | Nova / Rapiro（官方）/ InMoov 官网 | 文章给官网或第三方站点 | 无 GitHub 官方仓库，未访问官网 | 只记文章表述，标未核实 |
 
-## 架构与路线图
+## 局限与风险（架构与路线图）
 
 ```mermaid
 flowchart TD
@@ -99,3 +100,7 @@ flowchart TD
 ## 参考来源
 
 - [wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md](../../sources/blogs/wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md)
+
+## 推荐继续阅读
+
+- [原文推文（19 款开源人形机器人）](https://mp.weixin.qq.com/s/UUwUAcKdVrlo-N60Oar3Xg) 与 [开源人形硬件对比](../entities/open-source-humanoid-hardware.md)

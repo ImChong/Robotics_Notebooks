@@ -11,6 +11,8 @@
 - **代码：** <https://github.com/openhands/openhands>
 - **清单摘要：** AI-driven development.
 - **沉淀到 wiki：** [`wiki/entities/painode-128-openhands.md`](../../wiki/entities/painode-128-openhands.md)
+- **核对范围：** 核查 awesome-physical-ai 清单条目元数据及所涉外部仓库状态。
+- **通读：** 已完成
 
 ---
 

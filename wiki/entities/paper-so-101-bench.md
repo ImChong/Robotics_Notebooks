@@ -71,9 +71,9 @@ flowchart LR
 - 公开仓提供 135 个验证回合、45 个跨域布局以及仿真/真机示教、资产和检查点入口。论文 §3.7 的 39 个选检查点回合、当前公开 135 验证集和 916 主榜不可混作一个集合；主榜含私有测试物品、外观等。
 - 公开参考流程使用 Isaac Sim 5.1；LeRobot 适配器可借独立进程跨 Python 版本。作者仓许可以 Apache-2.0 为主，资产与模型看各自条款。
 
-### 源码运行时序
+## 源码运行时序图
 
-固定提交的 GR00T 回合入口为 `scripts/groot_eval.py`，后处理为 `scripts/score_eval.py`：
+固定提交 `5hadytru/so101_bench @ 470e09e` 的 GR00T 回合入口为 `scripts/groot_eval.py`，后处理为 `scripts/score_eval.py`：
 
 ```mermaid
 sequenceDiagram

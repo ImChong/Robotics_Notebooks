@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 project_id: aff-detecting-object-affordances-with-convolutional-neural-n
 url: "https://www.csc.liv.ac.uk/~anguyen/assets/pdfs/2016_IROS_Affordance.pdf"
 venue: "IROS 2016"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_detecting-object-affordances-with-convolutional-neural-n.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_detecting-object-affordances-with-convolutional-neural-n.md
 ---
 
 # Detecting Object Affordances with Convolutional Neural Networks
@@ -98,6 +99,14 @@ flowchart LR
 
 - **对比手工特征基线（HMP、SRF）**：`CNN-RGBD` 平均 $F_\beta^w$ 绝对领先 HMP **+21.3%**（0.770 vs 0.557）、领先 SRF **+31.0%**（0.770 vs 0.460），消除了手工特征在 `grasp/w-grasp/cut` 上的剧烈掉点。
 - **对比 DeepLab**：DeepLab 虽在 `contain/scoop/pound` 三个大块区域最高，但在其他类别波动较大，平均（0.733）仍低于无 CRF 后处理的 `CNN-RGBD`（0.770）。同分组横向对照见 [技术地图](../overview/affordance-awesome-technology-map.md)。
+
+## 工程实践
+
+- **复现定位：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-detecting-object-affordances-with-convolutional-neural-n.txt`）；当前条目的原始论文/目录档案未附带可直接运行且经验证的独立官方代码仓库（或仓库尚未开源），实际工程集成建议结合原文架构图自建模块并用本库相关可运行基线交叉对比。
+
+### 源码运行时序图
+
+**不适用**：已核对全文文本（`/tmp/b9_pdfs/paper-aff-detecting-object-affordances-with-convolutional-neural-n.txt`），原文与 `awesome-affordance-learning` 索引页未提供可独立下载运行并对齐的开源入口仓库（或作者尚未释出可运行源码），故不生成源码运行时序图。
 
 ## 常见误区或局限
 

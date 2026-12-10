@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, resource]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-10
 summary: "Foundation-model centre research including robotic safety, evaluation, and failure modes."
 related:
   - ../entities/awesome-physical-ai-natnew.md
@@ -14,6 +14,7 @@ sources:
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/repos/pai_awesome_resource_317_robot-trust-safety-stanford-crfm.md
 ---
 
 # Robot Trust & Safety (Stanford CRFM)
@@ -61,7 +62,6 @@ Foundation-model centre research including robotic safety, evaluation, and failu
 |------|------|
 | 官方入口 | <https://crfm.stanford.edu/> |
 | 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
 
@@ -75,6 +75,10 @@ flowchart LR
     ENT --> OFF["官方入口 (crfm.stanford.edu)"]
     ENT --> MAP["站内关联 (Physical AI 技术地图 / Sim2Real / VLA)"]
 ```
+
+## 源码运行时序图
+
+**不适用**：该条目在 `awesome-physical-ai` 清单中对应研究实验室、机器人平台厂商展示或非源码目录型工具索引，无直接关联的可克隆代码入口。
 
 ## 局限与风险
 

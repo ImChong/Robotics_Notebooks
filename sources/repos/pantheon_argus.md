@@ -10,6 +10,8 @@
 - **开源状态：** 已开源；代码 Apache-2.0，公开标注 CC BY 4.0；原始录像保留各数据集许可。
 - **交叉归档：** [官方文章](../sites/pantheon-argus.md)
 - **沉淀到 wiki：** [Argus 工具详情](../../wiki/entities/pantheon-argus.md)
+- **核对范围：** 核查 `Pantheon-Industries-Inc/argus` `README.md` 与 `prepare/__main__.py`、`label/run.py`、`board/__main__.py`、`gate/__main__.py`、`review/__main__.py`。
+- **通读：** 已完成
 
 ## README 核查
 

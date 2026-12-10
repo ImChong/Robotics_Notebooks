@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [locomotion, rl, humanoid, motion-prior, hmi-opensource-table, repo, shanghai-ai-lab]
-status: draft
-updated: 2026-07-30
+status: complete
+updated: 2026-12-10
 summary: "InternRobotics运动控制开源生态：组织内的HIMLoco、OpenHomie等仓库分别覆盖感知行走和同构外骨骼Loco-Manip，可沿各自代码库比较训练框架、遥操作接口与真机部署边界，不能把组织主页当作单一算法实现。"
 related:
   - ../tasks/humanoid-locomotion.md
@@ -12,6 +12,7 @@ related:
 sources:
   - ../../sources/repos/internrobotics.md
   - ../../sources/repos/humanoid-motion-intelligence.md
+original: ../../sources/repos/internrobotics.md
 ---
 
 # InternRobotics运动控制开源生态
@@ -75,6 +76,10 @@ flowchart LR
 | 许可与星标时效 | 以官方仓库页面为准 |
 | 支持机器人 / 仿真 | 读 assets 与 task 配置 |
 | 真机入口 | 查找 SDK、ROS、ONNX/JIT 导出说明 |
+
+## 源码运行时序图
+
+**不适用**：本节点对应 `github.com/InternRobotics` 组织级开放生态入口（聚合了 `HIMLoco`、`OpenHomie` 等多个彼此独立的下游研究仓库），并非单个独立软件仓库或可执行入口；具体运行时序应下钻到对应子项目节点查看。
 
 ## 局限与风险
 

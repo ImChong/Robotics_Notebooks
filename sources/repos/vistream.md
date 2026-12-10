@@ -12,6 +12,8 @@
 - **许可：** 仓库根目录未见 LICENSE 文件；`core/licenses/README.md` 声明保留各第三方组件的原许可，不授予统一许可；模型权重另行获取
 - **一句话说明：** 在冻结的 LingBot-Map 流式视觉几何模型上，接入已有视觉-惯性估计器（实现中为 ORB-SLAM3）的标定运动，输出带持久度量尺度的相机轨迹；无需重训任何上游模型。
 - **沉淀到 wiki：** [`wiki/entities/vistream.md`](../../wiki/entities/vistream.md)
+- **核对范围：** 核查 `CN-MingZheLiu/vistream` `README.md`、`core/native_stage/run_native.py` 与 `core/native_stage/run_fusion.py`。
+- **通读：** 已完成
 
 ---
 

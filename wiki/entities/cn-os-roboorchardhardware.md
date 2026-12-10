@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-10
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -13,6 +13,7 @@ sources:
 summary: "地平线 开源项目 RoboOrchardHardware（本体模型资产）：官方本体模型资产（URDF/MJCF/USD），供仿真、训练与部署引用…"
 institutions:
   - horizon-robotics
+original: ../../sources/repos/roboorchardhardware.md
 ---
 
 # RoboOrchardHardware
@@ -56,6 +57,10 @@ flowchart LR
   GRP --> PRINT
   PRINT --> USE["机器人标定、仿真训练与真机部署引用"]
 ```
+
+## 源码运行时序图
+
+**不适用**：经核查 `HorizonRobotics/RoboOrchardHardware` 仓库目录（21 个文件），仅包含 `3d_print_assets/*.step`（标定板、D405/D435/D455 相机支架与夹爪套筒 CAD 文件）和对应预览图，无软件源码。
 
 ## 工程实践
 

@@ -5,7 +5,7 @@ project: https://gitcode.com/openharmony-robot
 code: https://gitcode.com/openharmony-robot/manifest
 tags: [openharmony, robotics, embedded, ros2, middleware, ethercat]
 status: complete
-updated: 2026-11-30
+updated: 2026-12-10
 summary: "开源鸿蒙社区的机器人系统发行方案：2.0 以 OpenHarmony 6.1 LTS 为基线，组合 RoboFrame、IBMW、板卡适配与机器人通信组件。"
 original:
   - ../../sources/sites/robooh-2-release.md
@@ -70,7 +70,9 @@ flowchart TB
 
 ## 工程实践
 
-**源码运行时序：选用具身 Agent 的 Program 路径。** `embodied_pipeline.launch.py` 先编排本体与运行时就绪检查；在核对的 RoboFrame 提交里，`RosBridge` 向 `/embodied/execute_program` 请求，`skill_executor_node.py` 校验注册表身份、运行时与运动授权，获取执行租约后派发子技能并反馈。普通策略推理、遥操作和记录则从 `robot_config/launch/robot.launch.py` 进入，不必经过此 Program 路径。该时序为源码静态核对，未在板上运行。
+### 源码运行时序图
+
+**选用具身 Agent 的 Program 路径。** `embodied_pipeline.launch.py` 先编排本体与运行时就绪检查；在核对的 RoboFrame 提交里，`RosBridge` 向 `/embodied/execute_program` 请求，`skill_executor_node.py` 校验注册表身份、运行时与运动授权，获取执行租约后派发子技能并反馈。普通策略推理、遥操作和记录则从 `robot_config/launch/robot.launch.py` 进入，不必经过此 Program 路径。该时序为源码静态核对，未在板上运行。
 
 ```mermaid
 sequenceDiagram

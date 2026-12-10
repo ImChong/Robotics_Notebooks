@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-10
 project_id: aff-affordance-grounding-from-demonstration-video-to-target
 arxiv: "2303.14644"
 venue: "CVPR 2023"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_affordance-grounding-from-demonstration-video-to-target.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_affordance-grounding-from-demonstration-video-to-target.md
 ---
 
 # Afformer
@@ -94,7 +95,26 @@ flowchart TD
 - 开源状态清单未标注，入库时未打开项目页核查，复现前请自行确认。
 - 要深读：从原文入手，再回综述实体页对照 perception → reasoning → action 的位置。
 
-## 常见误区
+## 工程实践
+
+- **官方代码与运行检查：** 官方实现位于 <https://github.com/showlab/Afformer>，已完成仓库目录、README 与核心入口脚本静态核对；使用前须自行准备对应数据集与预训练权重并确认各下游依赖许可。
+
+### 源码运行时序图
+
+依据 `showlab/Afformer` `main.py` 与 `demo.py`（基于 PyTorch Lightning 2.0），展示示范视频交互动作知识向目标静止图像迁移的训练与演示链路。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Entry as "main.py / demo.py (PyTorch Lightning 2.0)"
+  participant Data as "datasets/opra (视频 + 目标图)"
+  participant Model as "Afformer 跨视图接地网络"
+  Entry->>Data: 读取交互示范视频帧与候选目标静帧及 OPRA/EPIC 标注
+  Entry->>Model: 执行弱监督视觉表征对齐与局部交互热图回归
+  Model-->>Entry: 输出目标图像 Affordance 激活热图与定位评测指标
+```
+
+## 局限与风险：常见误区
 
 1. 不要把分类标签当作论文结论；标签来自清单维护者的归类。
 2. 不要把本页当作方法证明；它只是清单入口。

@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-10
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -13,6 +13,7 @@ sources:
 summary: "众擎机器人 开源项目 engineai_robotics_description（本体模型资产）：官方本体模型资产（URDF/MJCF/USD），供仿真、训练与部署引用…"
 institutions:
   - engineai
+original: ../../sources/repos/engineai_robotics_description.md
 ---
 
 # engineai_robotics_description
@@ -58,6 +59,10 @@ flowchart LR
   T8P --> SUB
   SUB -->|"部分型号待同步"| DOWN["engineai_rl_lab / engineai_robotics_native_sdk 等下游训练与部署仓"]
 ```
+
+## 源码运行时序图
+
+**不适用**：经核查 `engineai-robotics/engineai_robotics_description` 仓库，仓内为 `pm01_edu`、`pm01_lidar`、`t800`、`t800_parallel`、`t800pro` 的 URDF/MJCF XML/USD 与网格静态模型资产，控制与仿真训练代码位于外部 `engineai_rl_lab` 等仓库。
 
 ## 工程实践
 

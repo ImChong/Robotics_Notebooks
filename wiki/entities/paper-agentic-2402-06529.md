@@ -8,7 +8,7 @@ tags:
 - conformal-prediction
 - safety
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-10
 project_id: agentic-2402-06529
 arxiv: '2402.06529'
 project_page: https://introplan.github.io
@@ -22,6 +22,7 @@ related:
 - ../tasks/manipulation.md
 - ../concepts/llm-robotics-control-interfaces.md
 summary: Introspective Planning（IntroPlan）通过离线构建“人类选定安全合规方案的事后自省推理”知识库，在推理阶段检索 few-shot 推理样例引导 LLM 显式评估任务歧义与安全性，并与共形预测结合收紧置信界，在保持统计成功率保证的同时显著降低过度询问与不安全执行。
+original: ../../sources/repos/awesome-agentic-robots-survey-index.md
 ---
 
 # Introspective Planning: Aligning Robots' Uncertainty with Inherent Task Ambiguity
@@ -59,7 +60,7 @@ summary: Introspective Planning（IntroPlan）通过离线构建“人类选定�
 2. **传统共形预测过于保守**：前作 [KnowNo](paper-agentic-2307-01928.md) 直接对原始选项概率做共形校准，虽满足统计覆盖率，但在模型推理不充分时必须把大量无关或危险选项拉入预测集，导致清晰任务也频繁向用户提问（Over-Ask Rate 高达 47.6%–88.5%）。
 3. **事后合规归因优于无监督自生成推理**：相比 Auto-CoT / Retrieval-Q-CoT 在无真值约束下生成可能含幻觉的思维链，IntroPlan 利用人类给出的安全合规选项先验反推推理过程，显著提升检索样例的安全性与歧义分辨力。
 
-## 核心方法
+## 核心原理与方法
 
 IntroPlan 将任务规划形式化为多选题（MCQA）：给定任务指令 $d_i$ 与场景观测 $o_i$，先生成字母标号候选动作集合 $C_i$（含 `an option not listed here` 用于拒止危险或不完整选项），再结合自省推理 $k_i$ 输出有效集合。
 
@@ -129,6 +130,14 @@ flowchart TD
 | 安全与精确集控制 | 保守、OAR 与 NCR 偏高 | 易过度自信（OSR 高）或含不安全选项 | ESR 最高、UCR/UR/OAR 显著最低 |
 | 统计覆盖率保证 | 有（单标签 CP） | 无（Direct） | Conformal 模式保留保证且分位数 $\hat{q}$ 更紧 |
 
+## 工程实践
+
+- **实现与复现边界：** 已核对论文全文文本（`/tmp/b9_pdfs/2402.06529.txt`）；当前检索范围内未匹配到带有完整可运行主程序脚本的独立官方仓库，工程参考时应按文中系统模块拆解，并结合真机安全边界与基线框架分别验证。
+
+### 源码运行时序图
+
+**不适用**：已核对论文全文文本（`/tmp/b9_pdfs/2402.06529.txt`），未发现附带公开且可直接运行的独立官方仓库入口（部分项目仅发论文/展示页），故不构建源码运行时序图。
+
 ## 常见误区或局限
 
 1. **Direct 与 Conformal 存在显著精度-保证权衡**：Direct 模式在所有指标上全面领先（如 ESR 93.0% vs 58.0%），但缺乏严格的统计覆盖率保证；Conformal 模式虽保底成功概率，但仍需以较高冗余选项（NCR 27.5%）为代价。
@@ -161,3 +170,8 @@ flowchart TD
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [论文原文入口 arXiv:2402.06529](https://arxiv.org/abs/2402.06529)
 - [官方项目主页](https://introplan.github.io)
+
+## 推荐继续阅读
+
+- [arXiv:2402.06529](https://arxiv.org/abs/2402.06529)
+- [机器人智能体执行框架](../methods/robot-agent-harness.md)

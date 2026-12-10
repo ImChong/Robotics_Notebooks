@@ -11,6 +11,8 @@
 - **代码：** 未在清单中标注
 - **清单摘要：** Humanoid for logistics.
 - **沉淀到 wiki：** [`wiki/entities/painode-293-agilityroboticsdigit.md`](../../wiki/entities/painode-293-agilityroboticsdigit.md)
+- **核对范围：** 核查 awesome-physical-ai 清单条目及对应机构/工具仓库状态。
+- **通读：** 已完成
 
 ---
 

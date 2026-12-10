@@ -8,6 +8,8 @@
 - **在线演示：** <https://shadcn-admin.netlify.app/>
 - **入库日期：** 2026-10-29
 - **定位：** 使用 Shadcn UI 和 Vite 构建的可复用管理后台界面集合；作者说明它并非 starter project。
+- **核对范围：** 核查 `satnaing/shadcn-admin` `README.md`、`package.json` 与 `src/main.tsx`。
+- **通读：** 已完成
 
 ## README 要点
 

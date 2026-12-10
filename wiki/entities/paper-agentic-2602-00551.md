@@ -7,7 +7,7 @@ tags:
 - memory
 - reinforcement-learning
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-10
 project_id: agentic-2602-00551
 arxiv: '2602.00551'
 project_page: https://github.com/4amGodvzx/apex
@@ -25,6 +25,7 @@ related:
 - ../methods/ppo.md
 - ../methods/vla.md
 summary: APEX 提出一种面向空中目标物体导航（Aerial ObjectNav）的分层异步并行架构，解耦 3D 动态时空语义地图记忆（吸引力/探索度/障碍物三通道）、基于 PPO 的动作决策模块与高频开放词汇目标定位模块，克服 VLM 推理延迟与三维空间长时程记忆瓶颈。
+original: ../../sources/repos/awesome-agentic-robots-survey-index.md
 ---
 
 # APEX: A Decoupled Memory-based Explorer for Asynchronous Aerial Object Goal Navigation
@@ -64,7 +65,7 @@ APEX（Aerial Parallel Explorer）是一种面向无人机空中目标物体导�
 2. **用多频异步并行机制消除 VLM 的“Stop-and-Think”卡顿**：现有基于 MLLM 的空中智能体通常在每步等待大模型前向完成才运动，单步耗时高达 1.7–5.3 秒；APEX 将最耗时的 MLLM + Grounded SAM 语义更新下沉为低频异步进程，而让 PPO 避障控制与 Grounding DINO 目标锁定以高频运行。
 3. **语义理解与运动控制彻底解耦，提升可解释性与安全性**：与直接用 MLLM 输出端到端动作的黑盒方法（如 MLLM-Direct）相比，中间 3D 地图提供了人类可审查的决策依据，且两阶段 RL 课程训练使平均安全避障距离优于对比基线。
 
-## 核心方法
+## 核心原理与方法
 
 APEX 由三大专业化模块通过多进程共享内存（$M_{\text{attr}}, M_{\text{expl}}, M_{\text{obst}}$）按不同频率异步协同：
 
@@ -128,6 +129,14 @@ flowchart TD
 | 执行时序架构 | 同步串行“停下思考再走”（延迟 1.71–5.29 s） | 串行地图与决策更新（1.26 s） | **多频异步并行（单步控制延迟 0.97 s）** |
 | 末端确认机制 | 依赖 MLLM 自身输出停止指令 | 依赖语义图阈值判定 | **高频并行 Grounding DINO 独立确认与 3D 定位** |
 
+## 工程实践
+
+- **实现与复现边界：** 已核对论文全文文本（`/tmp/b9_pdfs/2602.00551.txt`）；当前检索范围内未匹配到带有完整可运行主程序脚本的独立官方仓库，工程参考时应按文中系统模块拆解，并结合真机安全边界与基线框架分别验证。
+
+### 源码运行时序图
+
+**不适用**：已核对论文全文文本（`/tmp/b9_pdfs/2602.00551.txt`），未发现附带公开且可直接运行的独立官方仓库入口（部分项目仅发论文/展示页），故不构建源码运行时序图。
+
 ## 常见误区或局限
 
 1. **户外大空间绝对成功率仍较低且平均 NE 较高**：虽然在 UAV-ON 上显著超越基线，但 APEX 的整体绝对 SR 仅为 `13.33%`（Unseen `16.13%`），且由于激进主动探索策略在失败回合中可能飞向较远未知区域，其总体平均导航误差（NE `54.59 m`）高于保守停滞的基线（如 CLIP-H `47.19 m`）。
@@ -163,3 +172,8 @@ flowchart TD
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2602.00551v1 论文页面](https://arxiv.org/abs/2602.00551)（[PDF 原文](https://arxiv.org/pdf/2602.00551)）
 - [APEX 官方代码仓库](https://github.com/4amGodvzx/apex)
+
+## 推荐继续阅读
+
+- [arXiv:2602.00551](https://arxiv.org/abs/2602.00551)
+- [机器人智能体执行框架](../methods/robot-agent-harness.md)

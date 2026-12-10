@@ -7,7 +7,7 @@ tags:
 - knowledge-distillation
 - manipulation
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-10
 project_id: agentic-2311-10678
 arxiv: '2311.10678'
 project_page: https://sites.google.com/stanford.edu/droc
@@ -22,6 +22,7 @@ related:
 sources:
 - ../../sources/repos/awesome-agentic-robots-survey-index.md
 summary: 'DROC（arXiv:2311.10678，斯坦福与 Google DeepMind）：面向机器人操作的在线语言纠错知识蒸馏与检索系统，能够区分并响应高层规划与低层技能参数纠错，在任务结束后蒸馏约束与技能参数写入知识库，并结合语义与 DINOv2/CLIP 视觉相似性跨任务检索复用；真机 Franka 首轮纠错数不足 CaP 一半，两轮迭代后基本实现零纠错。'
+original: ../../sources/repos/awesome-agentic-robots-survey-index.md
 ---
 
 # Distilling and Retrieving Generalizable Knowledge for Robot Manipulation via Language Corrections
@@ -56,7 +57,7 @@ summary: 'DROC（arXiv:2311.10678，斯坦福与 Google DeepMind）：面向机�
 - **把一次性上下文纠错沉淀为长期跨任务记忆**：传统上下文缓冲会随任务结束或长度溢出而丢失纠错经验；DROC 在线蒸馏“机器人约束（如单臂限制）、用户偏好、场景状态与抓取参数”，从而在相同或相似新任务上持续降低人类干预次数 $\bar{J}$。
 - **证明视觉相似性对操作知识检索的必要性**：仅靠文本指令相似度无法区分“横杆把手抽屉 vs 旋钮抽屉”或“正放水杯 vs 倒扣水杯”，引入 DINOv2 视觉-视觉检索可准确匹配对应的底层操作策略与抓取位姿。
 
-## 核心方法
+## 核心原理与方法
 
 DROC 将操作任务分解为任务规划器 $T: L \mapsto (\ell_1, \dots, \ell_M)$ 与代码级技能合成器 $S: \ell \mapsto p$（基于 CaP 风格 Python API，感知调用 SAM + CLIP），并在其外围构建三大核心推理模块：**纠错处理器 $C$（怎么改）**、**知识抽取器 $E$（记什么）**与**知识检索器 $R$（取什么）**。
 
@@ -121,6 +122,14 @@ flowchart TB
 | Code as Policies (`CaP`) | 将纠错作为全新指令重新生成代码 | 无纠错历史抽取、无经验蒸馏与视觉检索模块，首轮纠错次数超过 DROC 两倍 |
 | Voyager / ExpeL | 在游戏或问答中总结经验并做文本相似度检索 | 面向纯文本或仿真游戏；DROC 解决物理操作中的层次化纠错与视觉外观（DINOv2）检索难题 |
 
+## 工程实践
+
+- **实现与复现边界：** 已核对论文全文文本（`/tmp/b9_pdfs/2311.10678.txt`）；当前检索范围内未匹配到带有完整可运行主程序脚本的独立官方仓库，工程参考时应按文中系统模块拆解，并结合真机安全边界与基线框架分别验证。
+
+### 源码运行时序图
+
+**不适用**：已核对论文全文文本（`/tmp/b9_pdfs/2311.10678.txt`），未发现附带公开且可直接运行的独立官方仓库入口（部分项目仅发论文/展示页），故不构建源码运行时序图。
+
 ## 常见误区或局限
 
 - **依赖人类在线观察并主动触发纠错**：系统假设人类用户能在机器人即将犯错时及时发现并提供准确的自然语言修正（论文指出当时 VLM 尚无法替代人类识别“抓偏几厘米”之类的细粒度操作失败）。
@@ -155,3 +164,8 @@ flowchart TB
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [论文原文 arXiv:2311.10678](https://arxiv.org/abs/2311.10678)（Distilling and Retrieving Generalizable Knowledge for Robot Manipulation via Language Corrections，v2）
 - [DROC 项目页](https://sites.google.com/stanford.edu/droc)
+
+## 推荐继续阅读
+
+- [arXiv:2311.10678](https://arxiv.org/abs/2311.10678)
+- [机器人智能体执行框架](../methods/robot-agent-harness.md)

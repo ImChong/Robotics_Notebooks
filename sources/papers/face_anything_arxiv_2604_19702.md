@@ -10,6 +10,8 @@
   - <https://kocasariumut.github.io/FaceAnything/>
 - **作者：** Umut Kocasarı¹, Simon Giebenhain¹, Richard Shaw², Matthias Nießner¹（¹Technical University of Munich；²Huawei Noah's Ark Lab）
 - **入库日期：** 2026-07-09
+- **通读：** 已完成
+- **核对范围：** 已核对 `arXiv:2604.19702v2` 论文 PDF 全文与项目页声明（含规范面部点预测、DPT 头两阶段训练及 NeRSemble / VFHQ 实验）。
 - **一句话说明：** 用 **canonical facial point prediction** 把动态人脸 **密集跟踪** 与 **4D 重建** 统一为单次前向的 **深度 + 规范面部坐标** 联合预测；Transformer + DPT 式头，在 NeRSemble 派生大规模监督上训练，相对 V-DPM / Pixel3DMM 等动态重建路线约 **3×** 更低对应误差、**16%** 更好深度精度且推理更快。
 
 ## 核心论文摘录（MVP）

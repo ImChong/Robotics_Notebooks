@@ -10,6 +10,8 @@
 - **官方课程入口：** [Code! Programming with p5.js](https://thecodingtrain.com/tracks/code-programming-with-p5-js)；[A Beginner's Guide to Machine Learning in JavaScript with ml5.js](https://thecodingtrain.com/tracks/ml5js-beginners-guide)
 - **入库日期 / 复核日期：** 2026-10-10
 - **一句话说明：** Daniel Shiffman 于 2015 年发起的创意编程学习社区，使用分主题视频、课程 Track、Coding Challenges 与直播带初学者学习 Processing、JavaScript、p5.js 及浏览器机器学习。
+- **核对范围：** 对照 The Coding Train 站内 Tracks/Challenges 组织与网站源码仓核对完成。
+- **通读：** 已完成
 
 ## 官方页面核查
 

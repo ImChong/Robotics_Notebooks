@@ -9,7 +9,9 @@ related:
   - ./paper-sa-2403-09631-3d-vla-a-3d-vision-language-action-generative-wo.md
   - ./paper-openvla.md
 sources:
+  - ../../sources/papers/spatialvla_arxiv_2501_15830.md
   - ../../sources/blogs/wechat_lumina_vla_survey_part1_2026-09-20.md
+original: ../../sources/papers/spatialvla_arxiv_2501_15830.md
 summary: "SpatialVLA（arXiv:2501.15830）：3D 对齐 VLA；SpatialVLA/SpatialVLA 已开源。"
 ---
 
@@ -37,6 +39,23 @@ summary: "SpatialVLA（arXiv:2501.15830）：3D 对齐 VLA；SpatialVLA/SpatialV
 | **机构** | 上海人工智能实验室（Shanghai AI Lab） |
 | **arXiv** | [2501.15830](https://arxiv.org/abs/2501.15830) |
 | **开源** | **已开源** |
+
+## 为什么重要
+
+针对通用 VLA 缺乏显式 3D 空间表征、难以跨不同相机视角和机器人本体泛化的问题，SpatialVLA 在 110 万条真实机器人轨迹上引入 Ego3D 位置编码与自适应动作网格，验证了空间对齐对零样本及微调迁移的价值。
+
+## 核心原理
+
+- **Ego3D 位置编码：** 将估算深度投影至相机 3D 坐标系并叠加至视觉特征，赋予多模态骨干空间距离与视角几何感知能力。
+- **Adaptive Action Grids：** 基于历史轨迹分布构建自适应空间动作离散网格，替代固定均匀离散化，提升连续动作回归与新本体的分辨率匹配。
+
+## 工程实践
+
+- 官方仓库 `SpatialVLA/SpatialVLA` 提供基于 Hugging Face Transformers / OXE RLDS 的训练、微调与真机/SimplerEnv 评测脚本。
+
+## 局限与风险
+
+- 动作空间依赖网格离散化粒度设置，极端高精度接触插装及跨异构执行器形态迁移时仍需针对性微调并校对坐标约定。
 
 ## 实验与评测
 

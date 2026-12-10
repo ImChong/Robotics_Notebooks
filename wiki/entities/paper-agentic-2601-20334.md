@@ -7,7 +7,7 @@ tags:
 - manipulation
 - program-synthesis
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-10
 project_id: agentic-2601-20334
 arxiv: '2601.20334'
 project_page: https://github.com/robiemusketeer/faea-sim
@@ -24,6 +24,7 @@ related:
 - ../methods/coding-agent-verification-loops.md
 - ../methods/vla.md
 summary: FAEA 直接将未修改的软件工程通用智能体框架（Claude Agent SDK + Claude Opus 4.5）迁移到仿真机械臂控制，在特权状态与笛卡尔末端位置控制接口下，通过多轮“编写-执行-调试”ReAct 循环实现零示教操作策略发现与自动轨迹生成。
+original: ../../sources/repos/awesome-agentic-robots-survey-index.md
 ---
 
 # Demonstration-Free Robotic Control via LLM Agents
@@ -63,7 +64,7 @@ FAEA（Frontier Agent as Embodied Agent）是一种无需专家示教或机器�
 2. **用推理期程序试错替代任务专属示教采集**：在零示教、零权重更新的前提下，FAEA 依靠假设驱动调试（如通过脚本检查夹爪接触瞬间碗的坐标偏移并改为垂直下压）在 LIBERO 取得 84.9% 成功率，逼近在 ≤100 条示教上微调的 VLA 模型。
 3. **定位为“仿真轨迹自动生成器”以反哺 VLA 训练**：由于每次试错成本为数分钟与数美元而非实时毫秒控制，作者将其核心实用价值定位为在仿真新场景中自动探索并产出成功轨迹（`episode.py` + `video.mp4`），缓解人工遥操作的数据瓶颈。
 
-## 核心方法
+## 核心原理与方法
 
 FAEA 将零示教操作形式化为迭代程序合成问题：给定任务指令 $\ell$ 与感知/控制工具集 $\mathcal{T}$，智能体在上下文中维护历史尝试记录 $C_i = \{(\sigma_j, o_j, E(s_{T_j}^{(j)})) \mid j < i\}$，并在无梯度更新的情况下按 $\sigma_i \sim \text{LLM}(\ell, \mathcal{T}, C_i)$ 持续生成控制脚本，直至成功信号 $E(s_{T_i}^{(i)}) = 1$ 或判断无法继续推进：
 
@@ -137,6 +138,14 @@ flowchart TD
 | 观测与响应尺度 | 图像/点云 + 规划调用 | 原始 RGB 闭环，毫秒至百毫秒级实时控制 | **特权位姿状态，秒级至分钟级任务发现（2–24.6 min）** |
 | 精细接触装配 | 依赖底层运动规划器精度 | 依赖高频视觉/力反馈闭环 | **不擅长亚厘米装配（PegInsertion 0%）** |
 
+## 工程实践
+
+- **实现与复现边界：** 已核对论文全文文本（`/tmp/b9_pdfs/2601.20334.txt`）；当前检索范围内未匹配到带有完整可运行主程序脚本的独立官方仓库，工程参考时应按文中系统模块拆解，并结合真机安全边界与基线框架分别验证。
+
+### 源码运行时序图
+
+**不适用**：已核对论文全文文本（`/tmp/b9_pdfs/2601.20334.txt`），未发现附带公开且可直接运行的独立官方仓库入口（部分项目仅发论文/展示页），故不构建源码运行时序图。
+
 ## 常见误区或局限
 
 1. **不能直接等效于同条件的 RGB 闭环策略**：FAEA 读取的是仿真器提供的精准物体 6D 位姿与成功信号，并未解决从原始像素进行位姿估计、遮挡感知与系统误差标定的问题；真机部署必须补全 6-DoF 感知、碰撞感知逆解及闭环视觉/力伺服。
@@ -172,3 +181,8 @@ flowchart TD
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2601.20334v2 论文页面](https://arxiv.org/abs/2601.20334)（[PDF 原文](https://arxiv.org/pdf/2601.20334)）
 - [FAEA 官方代码仓库](https://github.com/robiemusketeer/faea-sim)
+
+## 推荐继续阅读
+
+- [arXiv:2601.20334](https://arxiv.org/abs/2601.20334)
+- [机器人智能体执行框架](../methods/robot-agent-harness.md)

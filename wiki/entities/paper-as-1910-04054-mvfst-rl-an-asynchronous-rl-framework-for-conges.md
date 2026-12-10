@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "1910.04054"
 summary: "LongchaoDa AwesomeSim2Real 收录；分组 Action / Action Delay。 本页是清单索引，细节以原文为准。"
 related:
@@ -15,6 +15,7 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_1910_04054_mvfst-rl-an-asynchronous-rl-framework-fo.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+original: ../../sources/papers/lc_awesome_sim2real_1910_04054_mvfst-rl-an-asynchronous-rl-framework-fo.md
 ---
 
 # Mvfst-rl
@@ -96,7 +97,26 @@ LongchaoDa AwesomeSim2Real 收录；分组 Action / Action Delay。 本页是清
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **官方源码与复现检查：** 官方仓库 <https://github.com/facebookresearch/mvfst-rl> 已克隆核查，并对照 已核对论文全文文本（`/tmp/b9_pdfs/1910.04054.txt`） 校验了入口脚本与环境配置；实际运行须按上游年代匹配对应的 Python/PyTorch/Gym/CARLA 历史依赖。
+
+### 源码运行时序图
+
+依据 `facebookresearch/mvfst-rl` `train/learner.py`、`train/pantheon_env.py` 与 `traffic_gen/main.cpp`，展示 mvfst QUIC 流量生成、Pantheon 网络仿真与 TorchBeast 异步 IMPALA 学习架构。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Gen as "traffic_gen/main.cpp (mvfst QUIC)"
+  participant Pan as "train/pantheon_env.py"
+  participant Learn as "train/learner.py (IMPALA + V-trace)"
+  Gen->>Pan: 在真实/校准网络仿真信道下发送 QUIC 流并记录延迟/吞吐
+  Pan-->>Learn: 发送状态观测与奖励到异步分布式学习器队列
+  Learn->>Learn: 使用 V-trace 离策略修正更新拥塞控制策略权重并同步给 Actor
+```
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的分组标签当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

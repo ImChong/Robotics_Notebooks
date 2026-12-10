@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-10
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -13,6 +13,7 @@ sources:
 summary: "钛虎机器人 开源项目 RoboticArm-3DVisionGrab（工程与工具）：机械臂 3D 视觉抓取示例…"
 institutions:
   - ti5robot
+original: ../../sources/repos/roboticarm-3dvisiongrab.md
 ---
 
 # RoboticArm-3DVisionGrab
@@ -49,6 +50,10 @@ flowchart LR
   ORG["钛虎机器人 ti5robot<br/>(国内开源全景 第一层)"] --> GRAB["RoboticArm-3DVisionGrab<br/>(机械臂 3D 视觉抓取示例)"]
   GRAB --> REL["机器人操作任务与末端执行器系统"]
 ```
+
+## 源码运行时序图
+
+**不适用**：经核查 `ti5robot/RoboticArm-3DVisionGrab` 仓库目录，当前仅包含 1 行内容的 `README.md`，未发布抓取程序源码。
 
 ## 工程实践
 

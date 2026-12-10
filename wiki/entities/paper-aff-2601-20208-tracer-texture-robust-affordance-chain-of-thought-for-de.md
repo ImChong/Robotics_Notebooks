@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-10
 project_id: aff-tracer-texture-robust-affordance-chain-of-thought-for-de
 arxiv: "2601.20208"
 venue: "arXiv 2026"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_tracer-texture-robust-affordance-chain-of-thought-for-de.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_tracer-texture-robust-affordance-chain-of-thought-for-de.md
 ---
 
 # TRACER
@@ -92,7 +93,27 @@ flowchart TD
 - 开源状态清单未标注，入库时未打开项目页核查，复现前请自行确认。
 - 要深读：从原文入手，再回综述实体页对照 perception → reasoning → action 的位置。
 
-## 常见误区
+## 工程实践
+
+- **官方代码与运行检查：** 官方实现位于 <https://github.com/Dikay1/TRACER>，已完成仓库目录、README 与核心入口脚本静态核对；使用前须自行准备对应数据集与预训练权重并确认各下游依赖许可。
+
+### 源码运行时序图
+
+依据 `Dikay1/TRACER` `train.py`、`utils/evaluation.py` 与 Fine-AGDDO15 数据流，展示面向可变形物体的纹理鲁棒视觉定位训练与评测过程。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant CLI as "train.py / test.py (--model_file)"
+  participant Data as "dataset/ (Fine-AGDDO15 one-shot-seen & Seen)"
+  participant Net as "TRACER 纹理鲁棒推理模型"
+  participant Eval as "utils/evaluation.py"
+  CLI->>Data: 读取含纹理差异的可变形物体示范与查询帧
+  Data->>Net: 运行 Affordance Chain-of-Thought 推理与细化模块
+  Net-->>Eval: 输出定位概率图并对比评测精度指标
+```
+
+## 局限与风险：常见误区
 
 1. 不要把分类标签当作论文结论；标签来自清单维护者的归类。
 2. 不要把本页当作方法证明；它只是清单入口。

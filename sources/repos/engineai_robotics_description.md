@@ -10,6 +10,8 @@
 - **入库日期：** 2026-09-06
 - **一句话说明：** 众擎机器人 开源项目 engineai_robotics_description（本体模型资产），见 [国内具身开源全景](../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md)。
 - **沉淀到 wiki：** [`wiki/entities/cn-os-engineai-robotics-description.md`](../../wiki/entities/cn-os-engineai-robotics-description.md)
+- **核对范围：** 核查 `engineai-robotics/engineai_robotics_description` `README.md`/`README_EN.md`（URDF/MJCF/USD 静态模型资源）。
+- **通读：** 已完成
 
 ## 开源状态
 

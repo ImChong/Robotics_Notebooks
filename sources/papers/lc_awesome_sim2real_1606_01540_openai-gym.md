@@ -12,6 +12,8 @@
 - **代码：** 未在清单中标注
 - **Highlights（清单）：** LongchaoDa AwesomeSim2Real 收录；分组 Robotics Environments。 本页为策展索引级节点，细节以原文为准。
 - **沉淀到 wiki：** [`wiki/entities/paper-as-1606-01540-openai-gym.md`](../../wiki/entities/paper-as-1606-01540-openai-gym.md)
+- **核对范围：** 已核对论文全文文本（`/tmp/b9_pdfs/1606.01540.txt`），并核查 Sim2Real 目录关联开源仓。
+- **通读：** 已完成
 
 ---
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, conference]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-10
 summary: "IEEE-RAS International Conference on Humanoid Robots."
 related:
   - ../entities/awesome-physical-ai-natnew.md
@@ -14,6 +14,7 @@ sources:
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/repos/pai_awesome_conference_056_humanoids.md
 ---
 
 # Humanoids
@@ -61,7 +62,6 @@ IEEE-RAS International Conference on Humanoid Robots.
 |------|------|
 | 官方入口 | <https://www.ieee-ras.org/conferences-workshops/financially-co-sponsored/humanoids> |
 | 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
 
@@ -74,6 +74,10 @@ flowchart LR
     INDEX --> SITE["官方会议入口 (IEEE-RAS Humanoids)"]
     SITE --> TOPIC["IEEE-RAS 人形机器人国际会议"]
 ```
+
+## 源码运行时序图
+
+**不适用**：该条目在 `awesome-physical-ai` 清单中属于基准榜单、教材书籍、开源社区、企业/实验室机构、学术会议、课程、数据集或期刊目录条目，未绑定独立可运行的程序源代码仓库。
 
 ## 局限与风险
 

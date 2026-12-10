@@ -12,6 +12,7 @@ summary: "FEMIS Skill（test1card/femis-skill）是FEM + Themis 命名的跨求�
 sources:
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/test1card-femis-skill.md
+original: ../../sources/repos/test1card-femis-skill.md
 ---
 
 # FEMIS Skill（test1card/femis-skill）

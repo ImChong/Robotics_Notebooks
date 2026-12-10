@@ -60,7 +60,7 @@ flowchart LR
   CANVAS --> EXPORT["PNG / JPG / .drawnix JSON"]
 ```
 
-## Mermaid 到画布的运行时序
+## 源码运行时序图（Mermaid 到画布）
 
 源码中的 Mermaid 对话框延迟加载转换模块，随着输入变化调用 parseMermaidToDrawnix，生成元素后由用户插入画布；画板变化回调将内容写入 localForage 配置的浏览器存储。这个序列依据 mermaid-to-drawnix.tsx 与 apps/web/src/app/app.tsx 描述。
 

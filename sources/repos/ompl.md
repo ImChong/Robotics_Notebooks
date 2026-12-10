@@ -8,6 +8,8 @@
 - **入库日期：** 2026-11-03
 - **线索来源：** [wechat_qt_adventure_cpp_motion_control_libs_2026-11-02.md](../blogs/wechat_qt_adventure_cpp_motion_control_libs_2026-11-02.md)
 - **许可（核查）：** BSD（LICENSE：OMPL released as Open Source under the terms of a 3-clause BSD license）
+- **通读：** 已完成
+- **核查说明：** 已核对 `ompl/ompl @ fbce353` `README.md` 与 BSD 开源许可声明。
 - **最近提交：** 2026-10-31
 - **论文 / 文档：** Şucan、Moll、Kavraki，The Open Motion Planning Library（IEEE RA Magazine 2012，DOI 10.1109/MRA.2012.2205651，README 徽章给出）
 - **沉淀到 wiki：** [`wiki/entities/ompl.md`](../../wiki/entities/ompl.md)

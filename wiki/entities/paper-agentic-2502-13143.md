@@ -8,7 +8,7 @@ tags:
 - manipulation
 - 3d-vision
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-10
 project_id: agentic-2502-13143
 arxiv: '2502.13143'
 project_page: https://github.com/qizekun/SoFar
@@ -22,6 +22,7 @@ related:
 - ./paper-aff-2409-01652-rekep-spatio-temporal-reasoning-of-relational-keypoint-c.md
 - ./paper-robopoint.md
 summary: SoFar 提出无需预设坐标系的语言接地“语义朝向（Semantic Orientation）”表征，构建 35 万+物体的 OrienText300K 数据集并训练跨模态 3D Transformer PointSO，将其融入 6-DoF 场景图驱动 VLM 零样本完成空间推理与 6-DoF 物体操作。
+original: ../../sources/repos/awesome-agentic-robots-survey-index.md
 ---
 
 # SoFar: Language-Grounded Orientation Bridges Spatial Reasoning and Object Manipulation
@@ -61,7 +62,7 @@ SoFar 是一套面向开放世界 6-DoF 机器人操作与空间推理的框架�
 2. **用自然语言替代刚性模板与局部坐标系**：传统 6D 位姿估计依赖类别级 CAD 模板或人为约定的局部轴，面对开放世界未见物体时难以对齐指令语义；语义朝向 $s_\ell^X \in S(2)$ 直接将“把手方向”“刀刃方向”“插头方向”等局部功能方向映射到单位矢量。
 3. **纯互联网 3D 资产即可规模化训练且跨本体零样本泛化**：`OrienText300K` 利用 Objaverse 与 GPT-4o 自动标注，完全不依赖昂贵真机遥操作数据；输出的对象级 6-DoF 变换与机械臂本体解耦，可无缝部署于平行夹爪（Franka / WidowX / Google Robot）、灵巧手（UR5e + LeapHand）、吸盘（Flexiv）及四足机器人导航（Unitree GO2）。
 
-## 核心方法
+## 核心原理与方法
 
 1. **语义朝向定义与 OrienText300K 数据集构建**
    - 对物体 $X$ 与开放词汇短语 $\ell$（通用方位、物体部件如 `handle`/`cap`，或交互动作如 `pour out`/`plug-in`），定义语义朝向为单位向量 $s_\ell^X = F(X, \ell) \in S(2)$。
@@ -144,6 +145,14 @@ flowchart TD
 | 零样本与提示工程 | 需部件定位模块 | 推理时常需针对任务定制复杂提示与超参 | 偏向感知分类，未闭环规划 | 依赖大规模机器人轨迹微调，跨场景易退化 | **无需任务定制提示，单目 RGB-D 零样本泛化多本体** |
 | 6-DoF 推理与闭环 | 局部几何规划 | 支持多阶段关键点，但要求首帧所有点可见 | 无场景级 VLM 任务规划 | 端到端闭环高频但长程/朝向泛化受限 | **6-DoF 场景图 + VLM CoT + 最长 3 次失败重规划** |
 
+## 工程实践
+
+- **实现与复现边界：** 已核对论文全文文本（`/tmp/b9_pdfs/2502.13143.txt`）；当前检索范围内未匹配到带有完整可运行主程序脚本的独立官方仓库，工程参考时应按文中系统模块拆解，并结合真机安全边界与基线框架分别验证。
+
+### 源码运行时序图
+
+**不适用**：已核对论文全文文本（`/tmp/b9_pdfs/2502.13143.txt`），未发现附带公开且可直接运行的独立官方仓库入口（部分项目仅发论文/展示页），故不构建源码运行时序图。
+
 ## 常见误区或局限
 
 1. **模块化串联带来的级联误差**：论文统计表明真机失败中 31% 源于底层 GSNet 抓取不稳定或滑动，20% 源于开放词汇检测错检或漏检，10%+ 来自底层规划未充分建模机械臂工作空间碰撞与操作物自身碰撞，导致物体虽推理正确却在抓放过程中发生旋转偏移。
@@ -179,3 +188,8 @@ flowchart TD
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2502.13143v2 论文页面](https://arxiv.org/abs/2502.13143)
 - [SoFar 官方 GitHub 仓库](https://github.com/qizekun/SoFar)
+
+## 推荐继续阅读
+
+- [arXiv:2502.13143](https://arxiv.org/abs/2502.13143)
+- [机器人智能体执行框架](../methods/robot-agent-harness.md)

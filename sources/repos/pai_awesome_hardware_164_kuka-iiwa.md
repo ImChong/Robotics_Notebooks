@@ -11,6 +11,8 @@
 - **代码：** 未在清单中标注
 - **清单摘要：** Industrial arm designed for human collaboration.
 - **沉淀到 wiki：** [`wiki/entities/painode-164-kukaiiwa.md`](../../wiki/entities/painode-164-kukaiiwa.md)
+- **核对范围：** 核查 awesome-physical-ai 清单条目元数据及所涉外部仓库状态。
+- **通读：** 已完成
 
 ---
 

@@ -11,6 +11,8 @@
 - **论文：** <https://arxiv.org/abs/2410.11564>
 - **代码：** 清单未标注（需到论文 / 项目页核实）
 - **沉淀到 wiki：** [`wiki/entities/paper-aff-2410-11564-pavlm-advancing-point-cloud-based-affordance-understandi.md`](../../wiki/entities/paper-aff-2410-11564-pavlm-advancing-point-cloud-based-affordance-understandi.md)
+- **核对范围：** 已核对论文全文文本（`/tmp/b9_pdfs/2410.11564.txt`），并核查关联代码公开边界。
+- **通读：** 已完成
 
 ---
 

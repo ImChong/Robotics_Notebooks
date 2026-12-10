@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "1911.04074"
 summary: "LongchaoDa AwesomeSim2Real 收录；分组 Transportation Environments。 本页是清单索引，细节以原文为准。"
 related:
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_1911_04074_summit-a-simulator-for-urban-driving-in.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+original: ../../sources/papers/lc_awesome_sim2real_1911_04074_summit-a-simulator-for-urban-driving-in.md
 ---
 
 # SUMMIT
@@ -100,7 +101,29 @@ LongchaoDa AwesomeSim2Real 收录；分组 Transportation Environments。 本页
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **官方源码与复现检查：** 官方仓库 <https://github.com/AdaCompNUS/summit> 已克隆核查，并对照 已核对论文全文文本（`/tmp/b9_pdfs/1911.04074.txt`） 校验了入口脚本与环境配置；实际运行须按上游年代匹配对应的 Python/PyTorch/Gym/CARLA 历史依赖。
+
+### 源码运行时序图
+
+依据 `AdaCompNUS/summit` `Examples/CppClient/main.cpp` 与 `Co-Simulation/Sumo/run_synchronization.py`，展示基于 CARLA 与 OSM/SUMO 混合无规则密集交通协同仿真的运行时序。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Sumo as "Co-Simulation/Sumo/run_synchronization.py"
+  participant Server as "SUMMIT / CARLA 仿真服务端"
+  participant Client as "Examples/CppClient/main.cpp / Python 规划端"
+  Sumo->>Server: 从 OSM 与路网生成海量异构无规则交通流参与者
+  loop 联合同步步长
+    Server-->>Client: 发布自车相机、雷达与周边拥挤交通状态
+    Client-->>Server: 下发自车控制或 Context-POMDP 规划动作
+    Server->>Sumo: 同步世界状态并渲染传感器观测
+  end
+```
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的分组标签当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

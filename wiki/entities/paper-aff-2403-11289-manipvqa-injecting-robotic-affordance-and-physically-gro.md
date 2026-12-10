@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-10
 project_id: aff-manipvqa-injecting-robotic-affordance-and-physically-gro
 arxiv: "2403.11289"
 venue: "IROS 2024"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_manipvqa-injecting-robotic-affordance-and-physically-gro.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_manipvqa-injecting-robotic-affordance-and-physically-gro.md
 ---
 
 # ManipVQA
@@ -92,7 +93,26 @@ flowchart TD
 - 开源状态清单未标注，入库时未打开项目页核查，复现前请自行确认。
 - 要深读：从原文入手，再回综述实体页对照 perception → reasoning → action 的位置。
 
-## 常见误区
+## 工程实践
+
+- **官方代码与运行检查：** 官方实现位于 <https://github.com/SiyuanHuang95/ManipVQA>，已完成仓库目录、README 与核心入口脚本静态核对；使用前须自行准备对应数据集与预训练权重并确认各下游依赖许可。
+
+### 源码运行时序图
+
+依据 `SiyuanHuang95/ManipVQA` `accessory/scripts/train_manipVQA.sh`、`accessory/main_finetune.py` 与 `accessory/eval_manip.py`，展示基于 LLaMA2-Accessory 的工具与物理概念 VQA 微调与推理链。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Data as "dataset/handal_process.py & handal_grounding_tasks.py"
+  participant Train as "accessory/main_finetune.py (SPHINX-1k)"
+  participant Eval as "accessory/eval_manip.py & get_ap_tool.py"
+  Data->>Train: 生成并挂载操作centric 统一 VQA 微调配置 YAML
+  Train->>Train: 在多卡环境下微调 MLLM 兼顾通用视觉与工具/物理推理
+  Train-->>Eval: 输出操作/检测/物理概念评测基准指标 (AP 与定位准确率)
+```
+
+## 局限与风险：常见误区
 
 1. 不要把分类标签当作论文结论；标签来自清单维护者的归类。
 2. 不要把本页当作方法证明；它只是清单入口。

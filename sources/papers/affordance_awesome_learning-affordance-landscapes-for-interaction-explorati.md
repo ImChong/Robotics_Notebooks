@@ -11,6 +11,8 @@
 - **论文：** <https://proceedings.neurips.cc/paper_files/paper/2020/hash/15825aee15eb335cc13f9b559f166ee8-Abstract.html>
 - **代码：** 清单未标注（需到论文 / 项目页核实）
 - **沉淀到 wiki：** [`wiki/entities/paper-aff-learning-affordance-landscapes-for-interaction-explorati.md`](../../wiki/entities/paper-aff-learning-affordance-landscapes-for-interaction-explorati.md)
+- **核对范围：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-learning-affordance-landscapes-for-interaction-explorati.txt`），并核查关联代码公开边界。
+- **通读：** 已完成
 
 ---
 

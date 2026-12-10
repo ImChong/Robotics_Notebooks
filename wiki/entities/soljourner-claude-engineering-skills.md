@@ -12,6 +12,7 @@ summary: "Claude Engineering Skills（Soljourner/claude-engineering-skills）是
 sources:
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/soljourner-claude-engineering-skills.md
+original: ../../sources/repos/soljourner-claude-engineering-skills.md
 ---
 
 # Claude Engineering Skills（Soljourner/claude-engineering-skills）

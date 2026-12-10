@@ -11,6 +11,8 @@
 - **入库日期：** 2026-10-19
 - **项目说明：** 面向房间尺度多目标定位的低成本光学动捕系统，用于室内无人机跟踪与自主飞行。
 - **开源状态：** 已开源，仓库包含 `computer_code/`、`sender_esp32/`、`receiver_esp32/` 与 `3d_files/`。README 提供启动说明，但作者指出文档尚不完善。
+- **通读：** 已完成
+- **核对范围：** 已克隆核对 `jyjblrd/Low-Cost-Mocap @ 8ac4d41`（`README.md`、`computer_code/api/index.py`、`helpers.py`、`KalmanFilter.py` 等）。
 - **关联项目页：** <https://joshuabird.com/blog/post/mocap-drones>
 - **沉淀到 wiki：** [Low Cost Mocap 实体页](../../wiki/entities/low-cost-mocap.md)
 

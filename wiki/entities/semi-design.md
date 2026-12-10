@@ -4,17 +4,15 @@ project_id: semi-design
 project: https://semi.design/
 code: https://github.com/DouyinFE/semi-design
 tags: [frontend, dashboard, open-source, developer-tools]
-status: draft
-updated: 2026-11-01
+status: complete
+updated: 2026-12-10
 related:
   - ./shadcn-admin.md
   - ./impeccable.md
 sources:
   - ../../sources/repos/semi-design.md
   - ../../sources/sites/semi-design.md
-original:
-  - ../../sources/repos/semi-design.md
-  - ../../sources/sites/semi-design.md
+original: ../../sources/repos/semi-design.md
 summary: "Semi Design 是提供 React 组件、设计 Token 和设计转代码工具的开源设计系统。"
 ---
 
@@ -34,7 +32,11 @@ summary: "Semi Design 是提供 React 组件、设计 Token 和设计转代码�
 | SSR | Server-Side Rendering | 服务端渲染 |
 | RTL | Right-to-Left | 从右向左排版 |
 
-## 核心能力
+## 为什么重要
+
+在机器人遥操作平台、状态监控面板与工程标注工具的 Web 控制台开发中，采用成熟的 Design Token 与无障碍交互组件库（80+ React 组件）可显著降低前端一致性与状态管理成本。
+
+## 核心原理（能力与组件结构）
 
 官方 README 称提供 80 多个组件、3000 多个 Design Token、Figma 设计转代码以及按主题生成 UI Kit 的 Code to Design。支持多语言、时区、RTL 与 SSR；代码以 TypeScript 编写，Semi UI 采用 MIT 许可。语言数量在所核对的 README 中仅表述为数十种，不能据此确定超过 50 种。
 
@@ -73,6 +75,12 @@ sequenceDiagram
 范围仅为 README 示例中的 Button 分支；基础组件将 `onClick` 等传给 HTML button。源码核对版本见[仓库归档](../../sources/repos/semi-design.md)。
 
 ## 工程实践与局限
+
+### 工程实践
+
+- 通过 `npm install @douyinfe/semi-ui` 接入，支持按需引入 Button/Form 等组件、Figma Design Token 转码及 SSR / 国际化与 RTL 配置。
+
+### 局限与风险
 
 - 使用 `npm install @douyinfe/semi-ui` 安装，参照官方示例引入组件；管理后台仍须实现业务数据、权限和交互。
 - D2C 输出可作为起点，生成结果需要人工核对语义、可维护性和业务行为；主题定制与设计同步也需按实际工作流验证。

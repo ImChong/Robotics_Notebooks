@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-10
 project_id: aff-laso-language-guided-affordance-segmentation-on-3d-objec
 url: "https://openaccess.thecvf.com/content/CVPR2024/papers/Li_LASO_Language-guided_Affordance_Segmentation_on_3D_Object_CVPR_2024_paper.pdf"
 venue: "CVPR 2024"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_laso-language-guided-affordance-segmentation-on-3d-objec.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_laso-language-guided-affordance-segmentation-on-3d-objec.md
 ---
 
 # LASO
@@ -117,7 +118,26 @@ flowchart LR
 - Unseen 泛化仍有较大掉点，且极简短问句与多分离部件过分割是当前典型失误模式，引入 LLM 常识先验或显式部件实例约束是后续改进方向。
 - 原文摘要声明代码与数据集开源于 <https://github.com/yl3800/LASO>，本页未拉取和运行仓库代码，复现前请自行核对环境依赖与评测脚本。
 
-## 常见误区
+## 工程实践
+
+- **官方代码与运行检查：** 官方实现位于 <https://github.com/yl3800/LASO>，已完成仓库目录、README 与核心入口脚本静态核对；使用前须自行准备对应数据集与预训练权重并确认各下游依赖许可。
+
+### 源码运行时序图
+
+依据 `yl3800/LASO` `train.py`、`inference.py` 与 `evalization.py`，展示 3D 点云与自然语言条件引导的 3D Affordance 部件分割管线。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Entry as "train.py / inference.py / evalization.py"
+  participant Data as "anno_{split}.pkl & object_split.pkl"
+  participant Model as "语言-点云交叉注意力分割网络"
+  Entry->>Data: 加载三维点云坐标与文本 affordance 标签掩码
+  Entry->>Model: 联合编码点云几何特征与动词文本条件
+  Model-->>Entry: 预测逐点 affordance 概率并调用 utils/eval.py 评估 mIoU/AUC
+```
+
+## 局限与风险：常见误区
 
 1. 不要把分类标签当作论文结论；标签来自清单维护者的归类。
 2. 不要把本页当作方法证明；它只是清单入口。

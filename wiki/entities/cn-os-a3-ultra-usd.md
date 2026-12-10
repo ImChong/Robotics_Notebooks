@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-10
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -13,6 +13,7 @@ sources:
 summary: "智元机器人 开源项目 A3_Ultra_usd（本体模型资产）：仿真级USD按Isaac Sim Asset Structure 3.0组织A3 Ultra的层级、视觉与碰撞网格、质量惯量、关节限制和驱动参数，并通过Physics Variant切换通用USD、PhysX和MuJoCo物理配置。…"
 institutions:
   - agibot
+original: ../../sources/repos/a3_ultra_usd.md
 ---
 
 # A3_Ultra_usd
@@ -61,6 +62,10 @@ flowchart TD
   VAR -->|"physx"| PHYSX["payloads/Physics/physx.usda (Isaac Sim 6.0.1 PhysX)"]
   VAR -->|"mujoco"| MJ["payloads/Physics/mujoco.usda (MuJoCo 物理层)"]
 ```
+
+## 源码运行时序图
+
+**不适用**：经核查 `AgibotTech/A3_Ultra_usd` 仓库，仓内仅含 `raise_a3_ultra_t3d0/` 的 OpenUSD（`.usd`/`.usda`）资产层级与物理变体（`none`/`physics`/`physx`/`mujoco`），需在外部 Isaac Sim 6.0.1 或 OpenUSD 运行时加载，无独立可执行代码。
 
 ## 工程实践
 

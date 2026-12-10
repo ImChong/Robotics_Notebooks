@@ -11,6 +11,8 @@
 - **论文：** <https://arxiv.org/abs/2602.09638>
 - **代码：** 清单未标注（需到论文 / 项目页核实）
 - **沉淀到 wiki：** [`wiki/entities/paper-aff-2602-09638-videoafford-grounding-3d-affordance-from-human-object-in.md`](../../wiki/entities/paper-aff-2602-09638-videoafford-grounding-3d-affordance-from-human-object-in.md)
+- **核对范围：** 已核对论文全文文本（`/tmp/b9_pdfs/2602.09638.txt`），并核查关联代码公开边界。
+- **通读：** 已完成
 
 ---
 

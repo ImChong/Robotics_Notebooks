@@ -16,6 +16,8 @@
 - **一句话说明：** Redot 官方入口及文档，介绍 Godot 分支定位、支持平台、语言、功能和许可证。
 - **代码：** [Redot-Engine/redot-engine](../repos/redot-engine.md)
 - **沉淀到 wiki：** [Redot Engine 实体页](../../wiki/entities/redot-engine.md)
+- **核对范围：** 对照官网文档摘要与 `Redot-Engine/redot-engine` 仓库 `README.md` 完成核对。
+- **通读：** 已完成
 
 ## 官方资料核查
 

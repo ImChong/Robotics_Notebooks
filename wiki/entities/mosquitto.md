@@ -9,10 +9,13 @@ related:
   - ./wokwi.md
 sources:
   - ../../sources/repos/mosquitto.md
+original: ../../sources/repos/mosquitto.md
 summary: "Eclipse Mosquitto 是主流开源 MQTT Broker 与 C 客户端库：支持 3.1.1/5.0、TLS、WebSocket 与桥接；本地调试 MQTT 协议与 PlotJuggler/ESP32 联调的事实参考实现。"
 ---
 
 # Eclipse Mosquitto
+
+## 一句话定义
 
 **Eclipse Mosquitto** 是最广泛部署的 **开源 MQTT Broker** 之一，附带 **libmosquitto** C 库与 `mosquitto_pub` / `mosquitto_sub` CLI。读 OASIS MQTT 规范时的默认 **可运行对照实现**。
 
@@ -31,7 +34,7 @@ summary: "Eclipse Mosquitto 是主流开源 MQTT Broker 与 C 客户端库：支
 - **协议验证**：CONNECT、QoS 1/2 握手、Will、保留消息均可在本机复现。
 - **机器人周边**：[PlotJuggler](./plotjuggler.md) MQTT 插件、[Wokwi](./wokwi.md) ESP32 仿真、边端 Agent 上报常对接 Mosquitto 或兼容 Broker。
 
-## 核心信息
+## 核心原理
 
 | 项 | 内容 |
 |----|------|

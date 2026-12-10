@@ -12,6 +12,8 @@
 - **代码：** <https://github.com/SafeRL-Lab/Robust-Gymnasium>
 - **Highlights（清单）：** LongchaoDa AwesomeSim2Real 收录；分组 Robotics Benchmarks。 本页为策展索引级节点，细节以原文为准。
 - **沉淀到 wiki：** [`wiki/entities/paper-as-090-robust-gymnasium-a-unified-modular-benchmark-for.md`](../../wiki/entities/paper-as-090-robust-gymnasium-a-unified-modular-benchmark-for.md)
+- **核对范围：** 已核对原始来源与关联公开仓库档案，并核查 Sim2Real 目录关联开源仓。
+- **通读：** 已完成
 
 ---
 

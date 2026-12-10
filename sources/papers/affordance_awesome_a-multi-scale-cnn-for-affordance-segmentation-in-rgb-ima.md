@@ -11,6 +11,8 @@
 - **论文：** <https://web.engr.oregonstate.edu/~sinisa/research/publications/eccv16_affordance.pdf>
 - **代码：** 清单未标注（需到论文 / 项目页核实）
 - **沉淀到 wiki：** [`wiki/entities/paper-aff-a-multi-scale-cnn-for-affordance-segmentation-in-rgb-ima.md`](../../wiki/entities/paper-aff-a-multi-scale-cnn-for-affordance-segmentation-in-rgb-ima.md)
+- **核对范围：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-a-multi-scale-cnn-for-affordance-segmentation-in-rgb-ima.txt`），并核查关联代码公开边界。
+- **通读：** 已完成
 
 ---
 

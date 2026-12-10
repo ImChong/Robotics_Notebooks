@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-10
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -13,6 +13,7 @@ sources:
 summary: "钛虎机器人 开源项目 RightArmMotionSolver（工程与工具）：人形右手运动学解算器…"
 institutions:
   - ti5robot
+original: ../../sources/repos/rightarmmotionsolver.md
 ---
 
 # RightArmMotionSolver
@@ -49,6 +50,10 @@ flowchart LR
   ORG["钛虎机器人 ti5robot<br/>(国内开源全景 第一层)"] --> SOLVER["RightArmMotionSolver<br/>(人形右手运动学解算器)"]
   SOLVER --> REL["机器人控制系统架构与操作任务"]
 ```
+
+## 源码运行时序图
+
+**不适用**：经核查 `ti5robot/RightArmMotionSolver` 仓库目录，当前仅包含 2 行内容的 `README.md`，未发布求解器源码或构建配置。
 
 ## 工程实践
 

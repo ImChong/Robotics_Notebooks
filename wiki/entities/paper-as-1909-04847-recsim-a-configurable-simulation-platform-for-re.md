@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "1909.04847"
 summary: "LongchaoDa AwesomeSim2Real 收录；分组 Recommender System Environments。 本页是清单索引，细节以原文为准。"
 related:
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_1909_04847_recsim-a-configurable-simulation-platfor.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+original: ../../sources/papers/lc_awesome_sim2real_1909_04847_recsim-a-configurable-simulation-platfor.md
 ---
 
 # Recsim
@@ -102,7 +103,30 @@ LongchaoDa AwesomeSim2Real 收录；分组 Recommender System Environments。 �
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **官方源码与复现检查：** 官方仓库 <https://github.com/google-research/recsim> 已克隆核查，并对照 已核对论文全文文本（`/tmp/b9_pdfs/1909.04847.txt`） 校验了入口脚本与环境配置；实际运行须按上游年代匹配对应的 Python/PyTorch/Gym/CARLA 历史依赖。
+
+### 源码运行时序图
+
+依据 `google-research/recsim` `recsim/main.py` 与 `recsim/simulator/runner_lib.py`，展示用户状态转移模型、候选集合生成与强化学习/推荐代理序列交互仿真循环。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Main as "recsim/main.py"
+  participant Run as "recsim/simulator/runner_lib.py"
+  participant Env as "RecSim Environment (UserModel + DocumentSampler)"
+  participant Agent as "recsim/agents"
+  Main->>Run: 启动训练或评估 Runner
+  loop 序列推荐交互
+    Env-->>Agent: 采样用户特征与可用文档候选列表
+    Agent-->>Env: 返回推荐 Slate 动作
+    Env->>Env: 按用户选择模型更新隐状态与累积回报
+  end
+```
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的分组标签当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

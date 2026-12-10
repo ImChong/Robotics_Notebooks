@@ -11,6 +11,8 @@
 - **论文：** <https://openaccess.thecvf.com/content/ICCV2025/papers/Su_OVA-Fields_Weakly_Supervised_Open-Vocabulary_Affordance_Fields_for_Robot_Operational_Part_ICCV_2025_paper.pdf>
 - **代码：** 清单未标注（需到论文 / 项目页核实）
 - **沉淀到 wiki：** [`wiki/entities/paper-aff-ova-fields-weakly-supervised-open-vocabulary-affordance.md`](../../wiki/entities/paper-aff-ova-fields-weakly-supervised-open-vocabulary-affordance.md)
+- **核对范围：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-ova-fields-weakly-supervised-open-vocabulary-affordance.txt`），并核查关联代码公开边界。
+- **通读：** 已完成
 
 ---
 

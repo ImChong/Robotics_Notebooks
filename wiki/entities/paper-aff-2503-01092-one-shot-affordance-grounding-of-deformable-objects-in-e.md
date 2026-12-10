@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-10
 project_id: aff-one-shot-affordance-grounding-of-deformable-objects-in-e
 arxiv: "2503.01092"
 venue: "IROS 2025"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_one-shot-affordance-grounding-of-deformable-objects-in-e.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_one-shot-affordance-grounding-of-deformable-objects-in-e.md
 ---
 
 # OS-AGDO
@@ -94,7 +95,26 @@ flowchart TD
 - 开源状态清单未标注，入库时未打开项目页核查，复现前请自行确认。
 - 要深读：从原文入手，再回综述实体页对照 perception → reasoning → action 的位置。
 
-## 常见误区
+## 工程实践
+
+- **官方代码与运行检查：** 官方实现位于 <https://github.com/Dikay1/OS-AGDO>，已完成仓库目录、README 与核心入口脚本静态核对；使用前须自行准备对应数据集与预训练权重并确认各下游依赖许可。
+
+### 源码运行时序图
+
+依据 `Dikay1/OS-AGDO` `README.md`、`train.py` 与 `models/clip/`，展示针对可变形物体第一人称场景的单样本 Affordance 定位训练与测试流程。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Entry as "train.py / test.py (--model_file)"
+  participant Data as "dataset/{one-shot-seen,Seen} (AGDDO15)"
+  participant Model as "CLIP + DefoSEM + OEKFM + 实例条件提示"
+  Entry->>Data: 加载单样本参考与可变形物体整理图像
+  Entry->>Model: 提取 CLIP 语义特征并经过 DefoSEM 局部增强与 ORB 关键点融合
+  Model-->>Entry: 预测 Affordance 热图并计算 KLD/SIM/NSS 指标
+```
+
+## 局限与风险：常见误区
 
 1. 不要把分类标签当作论文结论；标签来自清单维护者的归类。
 2. 不要把本页当作方法证明；它只是清单入口。

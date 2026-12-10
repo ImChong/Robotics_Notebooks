@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-10
 project_id: aff-grounded-human-object-interaction-hotspots-from-video
 url: "https://openaccess.thecvf.com/content_ICCV_2019/html/Nagarajan_Grounded_Human-Object_Interaction_Hotspots_From_Video_ICCV_2019_paper.html"
 venue: "ICCV 2019"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_grounded-human-object-interaction-hotspots-from-video.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_grounded-human-object-interaction-hotspots-from-video.md
 ---
 
 # Interaction Hotspots
@@ -105,7 +106,15 @@ flowchart LR
 - 相比强监督 `Demo2Vec`，本方法在推理时无需输入演示视频，仅需一张静态测试图即可为每个动作生成独立热点图。
 - 原文摘要提供了项目主页 <http://vision.cs.utexas.edu/projects/interaction-hotspots/>，本页未访问外部仓库核验代码版本与预训练权重。
 
-## 常见误区
+## 工程实践
+
+- **复现定位：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-grounded-human-object-interaction-hotspots-from-video.txt`）；当前条目的原始论文/目录档案未附带可直接运行且经验证的独立官方代码仓库（或仓库尚未开源），实际工程集成建议结合原文架构图自建模块并用本库相关可运行基线交叉对比。
+
+### 源码运行时序图
+
+**不适用**：已核对全文文本（`/tmp/b9_pdfs/paper-aff-grounded-human-object-interaction-hotspots-from-video.txt`），原文与 `awesome-affordance-learning` 索引页未提供可独立下载运行并对齐的开源入口仓库（或作者尚未释出可运行源码），故不生成源码运行时序图。
+
+## 局限与风险：常见误区
 
 1. 不要把分类标签当作论文结论；标签来自清单维护者的归类。
 2. 不要把本页当作方法证明；它只是清单入口。

@@ -7,6 +7,8 @@
 - **类型：** paper
 - **arXiv：** <https://arxiv.org/abs/2610.21985>
 - **入库日期：** 2026-10-21
+- **通读：** 已完成
+- **核对范围：** 已核对 `arXiv:2610.21985v1` 论文 PDF 全文（含两轴触发器、JEPA 式潜在世界模型验证器及真机/RoboTwin/LIBERO 实验）。
 - **线索来源：** [公众号综述（33 篇 Manipulation）](../raw/wechat_senlanke_manipulation_33_papers_2026-10-12_16.md)（具身运控lab，2026-10-20）
 - **一句话说明：** 免训练的两轴触发器识别关键状态，再用 JEPA 式潜在世界模型对候选动作块排序。
 - **沉淀到 wiki：** [`wiki/entities/paper-verivla-test-time-verification.md`](../../wiki/entities/paper-verivla-test-time-verification.md)

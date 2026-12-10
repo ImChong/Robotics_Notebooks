@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, resource]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-10
 code: https://github.com/ros2/rosbag2
 summary: "Standard ROS 2 recording and replay pipeline for debugging and incident analysis."
 related:
@@ -15,6 +15,7 @@ sources:
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/repos/pai_awesome_resource_269_rosbag2.md
 ---
 
 # rosbag2
@@ -64,9 +65,31 @@ Standard ROS 2 recording and replay pipeline for debugging and incident analysis
 | 官方入口 | <https://github.com/ros2/rosbag2> |
 | 代码/仓库 | <https://github.com/ros2/rosbag2> |
 | 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
+
+## 源码运行时序图
+
+依据 `ros2/rosbag2` `ros2bag/ros2bag/command/bag.py`、`ros2bag/verb/play.py` 与 `rosbag2_transport`，展示 ROS 2 CLI 触发包录制/回放与存储插件（MCAP / SQLite3）的交互链路。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant CLI as "ros2 bag record/play (bag.py)"
+  participant Verb as "verb/record.py or verb/play.py"
+  participant Trans as "rosbag2_transport (Recorder/Player)"
+  participant Stor as "rosbag2_storage (MCAP / SQLite3)"
+  participant DDS as "ROS 2 RMW Topics"
+  CLI->>Verb: 解析 verb 子命令、QoS 与话题参数
+  Verb->>Trans: 实例化 Recorder 或 Player 节点
+  alt record 录制模式
+    DDS-->>Trans: 订阅话题原始序列化 CDR 消息
+    Trans->>Stor: 写入时间戳数据包与元数据 metadata.yaml
+  else play 回放模式
+    Stor-->>Trans: 按速率与播放策略读取消息包
+    Trans->>DDS: 按时间顺序重新发布到 ROS 2 图
+  end
+```
 
 ## 局限与风险
 

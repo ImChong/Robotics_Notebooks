@@ -11,6 +11,8 @@
 - **代码：** <https://github.com/autogptq/autogptq>
 - **清单摘要：** GPTQ quantization.
 - **沉淀到 wiki：** [`wiki/entities/painode-098-autogptq.md`](../../wiki/entities/painode-098-autogptq.md)
+- **核对范围：** 核查 awesome-physical-ai 清单条目元数据及所涉外部仓库状态。
+- **通读：** 已完成
 
 ---
 

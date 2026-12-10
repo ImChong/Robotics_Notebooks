@@ -11,6 +11,8 @@
 - **论文：** <https://arxiv.org/abs/2203.00352>
 - **代码：** 清单未标注（需到论文 / 项目页核实）
 - **沉淀到 wiki：** [`wiki/entities/paper-aff-2203-00352-affordance-learning-from-play-for-sample-efficient-polic.md`](../../wiki/entities/paper-aff-2203-00352-affordance-learning-from-play-for-sample-efficient-polic.md)
+- **核对范围：** 已核对论文全文文本（`/tmp/b9_pdfs/2203.00352.txt`），并核查关联代码公开边界。
+- **通读：** 已完成
 
 ---
 

@@ -14,6 +14,7 @@ sources:
   - ../../sources/papers/vln_survey_01_r2r.md
   - ../../sources/blogs/wechat_shenlan_vln_10_papers_survey.md
   - ../../sources/papers/vln_10_papers_catalog.md
+original: ../../sources/papers/vln_survey_01_r2r.md
 ---
 
 # R2R
@@ -73,7 +74,7 @@ flowchart TD
 | 出处 | CVPR 2018 · arXiv:1711.07280 |
 | 机构 | 澳大利亚国立大学、阿德莱德大学等 |
 
-## 核心机制（归纳）
+## 核心原理（归纳）
 
 ### 1）策展导读要点
 
@@ -95,7 +96,11 @@ flowchart TD
 - 边界要记住：它是 **离散图** 设定，与连续环境 VLN-CE 不可直接混比，benchmark 数字提升也不等于真机可部署。
 - 本页是 VLN 10 篇策展的 **清单索引** 条目（#01/10，01 数据集与仿真平台），量化指标以原文 PDF 为准。
 
-## 常见误区
+## 工程实践
+
+- 基于 Matterport3D Simulator 离散导航图进行全景观察与 6 动作空间（左/右/上/下/前进/停止）评估，常用 teacher-forcing / student-forcing 训练逐步交叉熵。
+
+## 局限与风险：常见误区
 
 1. VLN benchmark 提升不等于真机部署；连续环境 (VLN-CE) 与离散图设定不可直接混比。
 
@@ -104,7 +109,7 @@ flowchart TD
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 与其他页面的关系
+## 关联页面
 
 - 技术地图：[vln-10-papers-technology-map.md](../overview/vln-10-papers-technology-map.md)
 - 分类 hub：[vln-category-01-datasets-platforms.md](../overview/vln-category-01-datasets-platforms.md)

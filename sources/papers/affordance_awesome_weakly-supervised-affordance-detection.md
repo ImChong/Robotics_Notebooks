@@ -11,6 +11,8 @@
 - **论文：** <https://openaccess.thecvf.com/content_cvpr_2017/papers/Sawatzky_Weakly_Supervised_Affordance_CVPR_2017_paper.pdf>
 - **代码：** 清单未标注（需到论文 / 项目页核实）
 - **沉淀到 wiki：** [`wiki/entities/paper-aff-weakly-supervised-affordance-detection.md`](../../wiki/entities/paper-aff-weakly-supervised-affordance-detection.md)
+- **核对范围：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-weakly-supervised-affordance-detection.txt`），并核查关联代码公开边界。
+- **通读：** 已完成
 
 ---
 

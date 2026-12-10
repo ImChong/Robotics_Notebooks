@@ -9,6 +9,8 @@
 - **代码：** <https://github.com/zhangdana483/real_bi_dex_grasp>（归档见 [`sources/repos/real-bi-dex-grasp.md`](../repos/real-bi-dex-grasp.md)）
 - **作者：** Ziming Li、Mingxuan Wu、Jiaqi Zhang、Hongfei Li、Yan Gan、Deqiang Ouyang、Ning Wang
 - **入库日期：** 2026-08-18
+- **通读：** 已完成
+- **核对范围：** 已核对 `arXiv:2608.10383v3` 论文 PDF 全文与 `zhangdana483/real_bi_dex_grasp` 训练/推理代码。
 - **一句话说明：** 单视角点云生成双臂协作灵巧抓取：多模态数据集 + DDPM 关节配置 + 运动规划与在线力细化，不依赖完整 3D 模型。
 
 ## 开源状态（步骤 2.5）

@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, resource]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-10
 code: https://github.com/mrnerf/awesome-3d-gaussian-splatting
 summary: "Curated paper list."
 related:
@@ -15,6 +15,7 @@ sources:
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/repos/pai_awesome_resource_002_awesome-3d-gaussian-splatting.md
 ---
 
 # Awesome 3D Gaussian Splatting
@@ -71,9 +72,12 @@ flowchart LR
 | 官方入口 | <https://github.com/MrNeRF/awesome-3D-gaussian-splatting> |
 | 代码/仓库 | <https://github.com/mrnerf/awesome-3d-gaussian-splatting> |
 | 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
+
+## 源码运行时序图
+
+**不适用**：该条目所指向的仓库（https://github.com/mrnerf/awesome-3d-gaussian-splatting）在 `awesome-physical-ai` 清单中定位为文献/工具资源策展列表（awesome list），不包含独立的软件可执行主循环，故不绘制源码运行时序图。
 
 ## 局限与风险
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-10
 project_id: aff-weakly-supervised-affordance-grounding-guided-by-part-le
 arxiv: "2505.24103"
 venue: "arXiv 2025"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_weakly-supervised-affordance-grounding-guided-by-part-le.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_weakly-supervised-affordance-grounding-guided-by-part-le.md
 ---
 
 # Weakly-Supervised Affordance Grounding Guided by Part-Level Semantic Priors
@@ -104,7 +105,27 @@ flowchart TB
 - 开源状态清单未标注，入库时未打开项目页核查，复现前请自行确认。
 - 要深读：从原文入手，再回综述实体页对照 perception → reasoning → action 的位置。
 
-## 常见误区
+## 工程实践
+
+- **官方代码与运行检查：** 官方实现位于 <https://github.com/woyut/WSAG-PLSP>，已完成仓库目录、README 与核心入口脚本静态核对；使用前须自行准备对应数据集与预训练权重并确认各下游依赖许可。
+
+### 源码运行时序图
+
+依据 `woyut/WSAG-PLSP` `codes/train.py`、`codes/PL_refinement/pl_refine_train.py`、`codes/models/encoder_clip.py` 与 `codes/eval.py`，展示部件级语义先验与伪标签细化的弱监督训练链路。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Train as "codes/train.py (--config seen|unseen.yaml)"
+  participant Refine as "codes/PL_refinement/pl_refine_train.py"
+  participant CLIP as "codes/models/encoder_clip.py (ViT-B/16)"
+  participant Eval as "codes/eval.py"
+  Train->>CLIP: 提取外视角交互对象与文本语义先验特征
+  Train->>Refine: 结合初始与细化伪标签优化部件级定位区域
+  Refine-->>Eval: 在 seen / unseen 划分上输出弱监督热图评分
+```
+
+## 局限与风险：常见误区
 
 1. 不要把分类标签当作论文结论；标签来自清单维护者的归类。
 2. 不要把本页当作方法证明；它只是清单入口。

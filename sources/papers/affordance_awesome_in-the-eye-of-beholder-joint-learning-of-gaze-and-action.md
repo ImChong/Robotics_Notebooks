@@ -11,6 +11,8 @@
 - **论文：** <https://openaccess.thecvf.com/content_ECCV_2018/html/Yin_Li_In_the_Eye_ECCV_2018_paper.html>
 - **代码：** 清单未标注（需到论文 / 项目页核实）
 - **沉淀到 wiki：** [`wiki/entities/paper-aff-in-the-eye-of-beholder-joint-learning-of-gaze-and-action.md`](../../wiki/entities/paper-aff-in-the-eye-of-beholder-joint-learning-of-gaze-and-action.md)
+- **核对范围：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-in-the-eye-of-beholder-joint-learning-of-gaze-and-action.txt`），并核查关联代码公开边界。
+- **通读：** 已完成
 
 ---
 

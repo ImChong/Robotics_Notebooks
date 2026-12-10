@@ -88,6 +88,27 @@ flowchart TD
 | 组件变体 | JS-CSS、JS-TW、TS-CSS、TS-TW |
 | 开放状态 | 源码公开；MIT + Commons Clause 附加限制 |
 
+## 源码运行时序图
+
+以下时序基于官方仓库 `DavidHDev/react-bits @ c58b18c`（`jsrepo.config.ts` 与 `src/content/TextAnimations/BlurText/BlurText.jsx` 组件交付与挂载流程）：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as 开发者 / React 项目
+    participant CLI as shadcn / jsrepo CLI
+    participant Reg as jsrepo.config.ts 组件注册表
+    participant Cmp as BlurText.jsx (motion/react)
+    participant DOM as 浏览器 IntersectionObserver
+
+    Dev->>CLI: npx shadcn@latest add @react-bits/BlurText-TS-TW
+    CLI->>Reg: 解析 JS/TS × CSS/TW 变体与组件依赖
+    Reg-->>Dev: 复制目标组件源码至本地项目
+    Dev->>Cmp: 挂载 <BlurText text="..." delay={...} />
+    Cmp->>DOM: IntersectionObserver 监听元素进入视口
+    DOM-->>Cmp: isIntersecting 触发逐词/字 motion.span 动效并停止观察
+```
+
 ## 工程实践
 
 ### 从一个标题组件开始

@@ -11,6 +11,8 @@
 - **开源状态（据主表）：** 已开源（以官方仓库 README 为准）
 - **策展入口：** [开源项目主表](https://github.com/RealXiaoze/humanoid-motion-intelligence/blob/main/%E8%AE%BA%E6%96%87%E4%B8%8E%E9%A1%B9%E7%9B%AE/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E4%B8%BB%E8%A1%A8.md)
 - **沉淀到 wiki：** 是 → [`wiki/entities/rl-games.md`](../../wiki/entities/rl-games.md)
+- **核对范围：** 核查 `Denys88/rl_games` `README.md`、`rl_games/torch_runner.py`（`Runner`）与 `rl_games/algos_torch/a2c_continuous.py`（`A2CAgent`）。
+- **通读：** 已完成
 
 ## 为什么值得保留
 

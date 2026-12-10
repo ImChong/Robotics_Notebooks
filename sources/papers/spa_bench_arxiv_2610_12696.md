@@ -13,7 +13,8 @@
 - **数据：** https://huggingface.co/datasets/Spa-Bench/spa-bench-data-information（仅核对到元数据表）
 - **代码：** 项目页未列 GitHub 仓库
 - **入库日期：** 2026-10-12
-- **读取范围：** arXiv HTML 正文与表格（WebFetch 抽取）。
+- **通读：** 已完成
+- **读取范围：** arXiv HTML 正文与表格（WebFetch 抽取），并交叉核对 `arXiv:2610.12696v1` PDF 全文（含数据集划分与错误归因图）。
 
 ## 论文要解决的问题
 

@@ -4,6 +4,8 @@
 - **arXiv：** <https://arxiv.org/abs/2609.26499>
 - **项目页：** <https://rtalwar2.github.io/agentic-coding-for-robot-manipulation/>
 - **入库日期：** 2026-09-23
+- **通读：** 已完成
+- **核对范围：** 已核对 `arXiv:2609.26499v1` 论文 PDF 全文（含本地 Qwen3.8-27B coding-agent harness、9 平台 HTTP 原语、Skills 文档及 9 任务泛化实验）。
 - **索引来源：** [具身智能小站 12 篇盘点](../blogs/wechat_embodied_station_12_papers_collab_wm_2026-09-23.md)（<https://mp.weixin.qq.com/s/ZYnIkrJ-9H5KQw2z-AT0qQ>）
 - **一句话说明：** 本地 Qwen3.8-27B + coding-agent harness 控制 UR3e，自行编写/调试代码；9 玩具任务 45 次试验完成 30 次泛化。
 

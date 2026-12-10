@@ -8,6 +8,8 @@
 - **核验日期：** 2026-10-07
 - **文章来源：** [《我把全网 CAE、CFD相关的 Skill 扒了一遍，这份清单建议先收藏！》](../blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - **知识节点：** [FreeCAD AI Skill（shanputaoye）](../../wiki/entities/shanputaoye-freecad-ai-skill.md)
+- **核对范围：** 核查 `shanputaoye/freecad-ai-skill` `README.md`、`SKILL.md` 与 `scripts/ai_copilot_template.py`。
+- **通读：** 已完成
 
 ## 仓库说明
 

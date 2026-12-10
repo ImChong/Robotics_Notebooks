@@ -10,6 +10,8 @@
 - **机构：** 中国科学院自动化研究所（CASIA）；ImprintX Robotics；北京智源人工智能研究院（BAAI）
 - **作者：** Wenxuan Ma、Chaofan Zhang、Chao Xue、Yinghao Cai、Guocai Yao、Shaowei Cui*、Shuo Wang（* 通讯：shaowei.cui@ia.ac.cn）
 - **入库日期：** 2026-09-30
+- **通读：** 已完成
+- **核对范围：** 已核对 `arXiv:2607.24267v1` 论文 PDF 全文（含分层三层触觉状态、contact-gated asymmetric attention 及 contact-aware CEM 规划实验）。
 - **页数 / 图：** 9 pages, 7 figures（arXiv 元数据）
 - **一句话说明：** 分层预测 **contact / 3D tactile latent / slip** 的视触觉世界模型 + **contact-gated asymmetric attention**；真机 chip/fruit/USB 上 **contact-aware CEM** 平均成功率 **81.7%**（较 vision-only +32.5 pp）。
 

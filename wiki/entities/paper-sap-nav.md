@@ -14,6 +14,7 @@ sources:
   - ../../sources/papers/sap_nav_arxiv_2608_12707.md
   - ../../sources/repos/sap-nav.md
   - ../../sources/blogs/wechat_embodied_station_world_model_exec_10_papers_2026-08-19.md
+original: ../../sources/papers/sap_nav_arxiv_2608_12707.md
 summary: "SAP-Nav（arXiv:2608.12707）：在线 zero-shot 层级 OVON；Queryable Spatial-Semantic Representation + Active Viewpoint Verification；LangMap/HM3D-OVON SOTA。实现待发布。"
 ---
 
@@ -66,9 +67,12 @@ flowchart LR
 
 | 项 | 建议 |
 |----|------|
-| 源码运行时序图 | **不适用**（导航代码未发布） |
 | 读表 | 分开看 region-level 与 instance-level SR |
 | 对照 | 与 [HumanoidVLN](./paper-humanoidvln.md) 的 **执行层** 问题不同：本文在 **证据采集** |
+
+## 源码运行时序图
+
+**不适用**（已核查官方仓库 `XuetongPei/SAP-Nav @ c3c26b3`，仓内仅包含项目网页 HTML/JS 静态资源 `static/`，尚未发布可运行导航或建图实现）。
 
 ## 结论
 

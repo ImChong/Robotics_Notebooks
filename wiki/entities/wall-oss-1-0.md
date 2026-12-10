@@ -11,7 +11,7 @@ tags:
   - inference
   - project
 status: complete
-updated: 2026-11-23
+updated: 2026-12-10
 project_id: wall-oss-1-0
 project: https://x2robot.com/blog/wall-oss-1
 related:
@@ -111,7 +111,7 @@ flowchart TD
 - **动作单位**：双臂末端 xyz 以米为单位，RPY 以弧度表示，夹爪范围随 G/H 类型变化；文档双臂 `action_horizon=32`、`row_dt_s=0.0337 s`，RTC 示例执行 6 帧后再发新请求，`inference_delay` 只能 1–4。**这些是 Wall-X API 文档参数，不是 1.0 模型已实测的控制频率**。
 - **本体范围**：TeleTwin Desktop、Quanta X1 Pro、YAM、AgileX 与 Franka 有各自字段约定；Quanta 的底盘/头/升降动作仍需谨慎，文档建议优先双臂测试。
 
-### 官方 API 客户端运行时序图（不是 1.0 模型源码）
+### 源码运行时序图：官方 API 客户端（非 1.0 模型）
 
 ```mermaid
 sequenceDiagram

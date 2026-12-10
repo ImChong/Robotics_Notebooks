@@ -7,7 +7,7 @@ tags:
   - large-language-models
   - model-catalog
 status: complete
-updated: 2026-10-09
+updated: 2026-12-10
 project_id: awesome-open-llms
 institutions: [independent-maintainer]
 code: https://github.com/liucongg/awesome-open-llms
@@ -15,6 +15,7 @@ project: https://awesome-open-llms.logcongcong.workers.dev/
 sources:
   - ../../sources/repos/liucongg_awesome_open_llms.md
 summary: "Awesome Open LLMs 是中文开源模型月度追踪档案：以 Markdown 归档模型发布信息，通过 React/Vite 阅读站提供年月导航、全文搜索、月度重点与截图浏览。"
+original: ../../sources/repos/liucongg_awesome_open_llms.md
 ---
 
 # Awesome Open LLMs：中文开源模型月度追踪档案
@@ -46,7 +47,7 @@ summary: "Awesome Open LLMs 是中文开源模型月度追踪档案：以 Markdo
 | 技术 | React、TypeScript、Vite；Markdown 月档通过 glob 导入 |
 | 许可证 | Apache License 2.0（仓库）；截图与商标另属各自权利人 |
 
-## 项目解决什么问题
+## 为什么重要：解决开源模型月度检索问题
 
 开源模型发布信息经常散落于厂商公告、代码仓库、技术报告和社区帖子。该项目提供一份按月维护的入口，帮助读者先回答：
 
@@ -57,7 +58,7 @@ summary: "Awesome Open LLMs 是中文开源模型月度追踪档案：以 Markdo
 
 项目把这类“发现”工作做得轻量、可搜索、可回溯。README 的声明也划定了边界：模型能力、参数、许可范围和安全策略可能变化，具体使用判断仍应回到官方仓库、报告与公告。
 
-## 内容组织与功能
+## 核心原理与内容组织
 
 | 功能 | 实现 / 用途 |
 |---|---|
@@ -84,7 +85,7 @@ flowchart LR
 
 仓库中的 `src/content.ts` 实现主要解析：匹配符合约定格式的 Markdown 条目，提取日期、标题和简介，并向后寻找对应图片；随后生成月份数据和按发布时间倒序排列的全局 `allEntries`。因此新增档案不只是写文字，也要符合解析器的格式约定。
 
-### 读者交互时序
+### 源码运行时序图（构建与检索时序）
 
 ```mermaid
 sequenceDiagram
@@ -115,7 +116,7 @@ sequenceDiagram
 - 新条目尽量附官方仓库 / 公告、发布日期、机构、关键特点与截图来源，以便核对。
 - 修正错误或失效链接可开 Issue 或提交 PR。
 
-## 本地开发
+## 工程实践与本地开发
 
 仓库提供常见 Vite 命令：
 
@@ -155,3 +156,8 @@ Awesome Open LLMs 的强项是**发布信息组织和初筛**：月度归档、�
 - [README 中文版](https://github.com/liucongg/awesome-open-llms/blob/main/README.md)
 - [README English](https://github.com/liucongg/awesome-open-llms/blob/main/README_EN.md)
 - [月度内容解析器](https://github.com/liucongg/awesome-open-llms/blob/main/src/content.ts)
+
+## 推荐继续阅读
+
+- [Awesome Open LLMs GitHub 仓库](https://github.com/liucongg/awesome-open-llms)
+- [在线阅读站](https://awesome-open-llms.logcongcong.workers.dev/)

@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, resource]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-10
 code: https://github.com/ggerganov/llama.cpp
 summary: "Quantized LLM inference."
 related:
@@ -15,6 +15,7 @@ sources:
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/repos/pai_awesome_resource_099_llama-cpp.md
 ---
 
 # llama.cpp
@@ -64,7 +65,6 @@ Quantized LLM inference.
 | 官方入口 | <https://github.com/ggerganov/llama.cpp> |
 | 代码/仓库 | <https://github.com/ggerganov/llama.cpp> |
 | 开源核查 | 以项目页 / GitHub 实际链接为准（清单可能滞后） |
-| 源码运行时序图 | **不适用**（非论文可运行训练仓，或未核 README 入口） |
 
 使用前先确认链接指向的是官方仓 / 文档，而不是镜像或过期 fork。
 
@@ -77,6 +77,26 @@ flowchart LR
     B --> D["量化 LLM 推理引擎"]
     D --> E["面向边缘推理与端侧部署"]
     E --> F["关联技术方向: VLA 与 Sim2Real"]
+```
+
+## 源码运行时序图
+
+依据 `ggerganov/llama.cpp` `tools/cli/main.cpp` 与 `tools/cli/cli.cpp`（及 `cli-context.cpp` / `cli-server.h`），展示 GGML 模型加载与词元生成主循环。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant CLI as "llama-cli (tools/cli/main.cpp)"
+  participant Ctx as "cli_context (cli-context.cpp)"
+  participant Llama as "libllama / ggml (GGUF Weights)"
+  participant User as "终端 / 客户端"
+  CLI->>Ctx: 解析 CLI 参数并加载 GGUF 模型与上下文大小
+  Ctx->>Llama: 初始化 KV cache 与 CPU/CUDA/Metal 计算后端
+  loop 对话提示与自回归采样
+    User->>CLI: 输入 Prompt 文本并编码为 Token
+    CLI->>Llama: llama_decode() 执行 Prefill 与逐词元采样解码
+    Llama-->>User: 流式输出解码文本直至 EOS
+  end
 ```
 
 ## 局限与风险

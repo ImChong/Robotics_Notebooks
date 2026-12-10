@@ -8,7 +8,7 @@ tags:
 - bimanual-manipulation
 - imitation-learning
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-10
 project_id: agentic-2403-12910
 arxiv: '2403.12910'
 project_page: https://yay-robot.github.io/
@@ -23,6 +23,7 @@ related:
 - ../methods/imitation-learning.md
 - ../tasks/bimanual-manipulation.md
 summary: YAY Robot（Yell At Your Robot）构建了基于自然语言接口的分层双臂模仿学习系统（冻结 CLIP ViT 高层语言策略 + 语言条件化 ACT 底层策略），支持人类通过实时语音纠偏即时干预机器人，并将仅占基线 4%–11% 的口头纠偏数据迭代微调高层策略，实现长程灵巧任务的自主纠错与持续提升。
+original: ../../sources/repos/awesome-agentic-robots-survey-index.md
 ---
 
 # Yell At Your Robot: Improving On-the-Fly from Language Corrections
@@ -58,7 +59,7 @@ summary: YAY Robot（Yell At Your Robot）构建了基于自然语言接口的�
 2. **把 DAgger 从底层电机动作搬到高层语言指令空间**：相比需要遥操作接管的 HG-DAgger 或只在离散方向词汇集内纠偏的 RT-H，YAY Robot 允许非专业用户直接用自然语言（如“用海绵把袋口撑大点”、“左移一点”、“顺时针转右夹爪”）实时干预，并用少量纯语音数据进行高层迭代微调。
 3. **验证预训练 VLM 直接做高频灵巧高层决策的局限性**：消融表明直接用零样本 GPT-4V 作为高层策略会在 2–3 步后频繁出现空间状态幻觉（如夹爪已触桌仍指令下移、海绵在袋外却指令松手），而结合物理交互微调的高层策略能真正感知底层能力边界。
 
-## 核心方法
+## 核心原理与方法
 
 1. **语言条件化底层策略 $\pi_L(a_t \mid o_t, l_t)$（LCBC）**：
    - 基于 **ACT**（EfficientNet-b3 图像编码 + Transformer 编解码器 + 关节位置嵌入）改造，采用 **FiLM** 层将 **DistilBERT** 编码的语言指令融入视觉特征，输出 14-DoF 双臂目标关节位置。
@@ -123,6 +124,14 @@ flowchart TD
 | 持续自主进化 | 需持续遥操作收集动作标签 | 单轮动作重标 | 侧重层级动作预测 | **冻结底层，仅用 4%–11% 语音数据迭代微调高层** |
 | 任务复杂度 | 长程双臂需高昂遥操作成本 | 依赖显式状态/单臂为主 | 固定空间移动为主 | 双臂接触密集长程任务（ALOHA） |
 
+## 工程实践
+
+- **实现与复现边界：** 已核对论文全文文本（`/tmp/b9_pdfs/2403.12910.txt`）；当前检索范围内未匹配到带有完整可运行主程序脚本的独立官方仓库，工程参考时应按文中系统模块拆解，并结合真机安全边界与基线框架分别验证。
+
+### 源码运行时序图
+
+**不适用**：已核对论文全文文本（`/tmp/b9_pdfs/2403.12910.txt`），未发现附带公开且可直接运行的独立官方仓库入口（部分项目仅发论文/展示页），故不构建源码运行时序图。
+
 ## 常见误区或局限
 
 1. **受限于底层 LCBC 的语言覆盖与执行上限**：即便由人类实时提供近似最优口头纠偏（Oracle），系统整体成功率也仅达约 50% 左右，表明性能天花板很大程度受限于底层 ACT 策略对未见组合指令的泛化与灵巧操作鲁棒性。
@@ -156,3 +165,8 @@ flowchart TD
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [论文原文入口 arXiv:2403.12910](https://arxiv.org/abs/2403.12910)
 - [官方项目主页](https://yay-robot.github.io/)
+
+## 推荐继续阅读
+
+- [arXiv:2403.12910](https://arxiv.org/abs/2403.12910)
+- [机器人智能体执行框架](../methods/robot-agent-harness.md)

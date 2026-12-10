@@ -9,7 +9,7 @@ tags:
 - vla
 - casia
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-10
 project_id: agentic-2512-10394
 arxiv: '2512.10394'
 project_page: https://github.com/guanweifan/RoboNeuron
@@ -25,6 +25,7 @@ related:
 - ../methods/vla.md
 - ./paper-openvla.md
 summary: RoboNeuron 是连接 LLM 智能体 MCP 工具调用与 ROS2 机器人中间件的双平面基础设施，支持从 ROS 消息模式自动派生 MCP 工具、统一调度直接命令路径与感知-推理-控制（PIC）闭环路径，并将 VLA 后端与加速预设隔离在稳定推理边界内实现拓扑不变的热切换。
+original: ../../sources/repos/awesome-agentic-robots-survey-index.md
 ---
 
 # RoboNeuron: A Middle-Layer Infrastructure for Agent-Driven Orchestration in Embodied AI
@@ -62,7 +63,7 @@ summary: RoboNeuron 是连接 LLM 智能体 MCP 工具调用与 ROS2 机器人�
 2. **统一“单次原语指令”与“长时程闭环策略”的生命周期管理**：现有 ROS2-MCP 桥接多只做简单消息转发，缺乏对长时程 VLA 闭环节点的显式进程隔离（`spawn`）、状态监控与受控停止语义。
 3. **实现可控且公平的 VLA 后端与加速对比**：不同 VLA（OpenVLA、$\pi_0$ 等）部署代码和推理引擎各异，以往换模型几乎等于重写整套部署管线；RoboNeuron 将所有模型及加速变化锁定在单一推理模块边界内，使算法对比不被外部拓扑改动混淆。
 
-## 核心方法
+## 核心原理与方法
 
 RoboNeuron 采用**语义与传输解耦的双平面架构**：**控制面**负责 MCP 工具暴露、生命周期编排与 VLA 推理配置；**数据面**完全基于 ROS2 话题承载连续观测与动作流。自身不内置任务规划器，而是作为运行时底座供外部 LLM 智能体调度。
 
@@ -123,6 +124,14 @@ flowchart TD
 | 基础 ROS2-MCP 桥接 | `ros2-mcp-server`、`ros2_mcp` | 主要停留在协议连通层面，缺少规模化模式派生与长时程节点生命周期治理 | 补齐结构化模式派生、双路径统一编排与独立进程 `spawn/stop` 管理 |
 | 平台级云边机器人 OS | RynnRCP、RoboOS | 面向更宏观的多机/云端操作系统范围与技能体系 | 聚焦轻量级中间层：只做工具暴露、PIC 编排与稳定推理边界 |
 
+## 工程实践
+
+- **实现与复现边界：** 已核对论文全文文本（`/tmp/b9_pdfs/2512.10394.txt`）；当前检索范围内未匹配到带有完整可运行主程序脚本的独立官方仓库，工程参考时应按文中系统模块拆解，并结合真机安全边界与基线框架分别验证。
+
+### 源码运行时序图
+
+**不适用**：已核对论文全文文本（`/tmp/b9_pdfs/2512.10394.txt`），未发现附带公开且可直接运行的独立官方仓库入口（部分项目仅发论文/展示页），故不构建源码运行时序图。
+
 ## 常见误区或局限
 
 1. **它不是任务规划器或新控制器**：论文明确指出 RoboNeuron 是中间层运行时基础设施，自身不内置高层任务规划逻辑，也不替代底层 ROS2 控制器（如 MoveIt / 关节伺服），而是依赖外部 LLM 智能体通过 MCP 工具编排执行。
@@ -156,3 +165,8 @@ flowchart TD
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2512.10394v2 论文原文](https://arxiv.org/abs/2512.10394)
 - [RoboNeuron 官方代码仓库](https://github.com/guanweifan/RoboNeuron)
+
+## 推荐继续阅读
+
+- [arXiv:2512.10394](https://arxiv.org/abs/2512.10394)
+- [机器人智能体执行框架](../methods/robot-agent-harness.md)

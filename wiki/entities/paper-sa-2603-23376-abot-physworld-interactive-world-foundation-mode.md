@@ -18,6 +18,7 @@ sources:
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
   - ../../sources/repos/abot-physworld.md
+original: ../../sources/papers/sun_awesome_wm_2603_23376_abot-physworld-interactive-world-foundat.md
 ---
 
 # ABot-PhysWorld
@@ -99,10 +100,33 @@ flowchart LR
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 工程实践
+
+- 官方仓已公开发布 `EZS-Bench/evaluate_ezsbench.py` 与 `EZS-Bench/pbench/` 物理/视频质量评估管线，评测需配置 VLM Judge（如 Qwen2.5-VL-72B-Instruct，首运行自动拉取）与 PAI-Bench 指标组件。
+
+## 源码运行时序图
+
+以下时序基于官方仓库 `amap-cvlab/ABot-PhysWorld @ 7d47080` 的评测入口 `EZS-Bench/evaluate_ezsbench.py` 与 `EZS-Bench/pbench/` 梳理：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as 开发者
+    participant Eval as EZS-Bench/evaluate_ezsbench.py
+    participant PBench as EZS-Bench/pbench/*
+    participant VLM as Qwen2.5-VL-72B-Instruct Judge
+
+    Dev->>Eval: 传入待评测生成视频目录与 --output_dir
+    Eval->>PBench: 计算 8 项视频质量指标 (motion/background/subject/imaging 等)
+    Eval->>VLM: 调用 VQA 提示评估 Robot Score 与物理一致性 (PBench/EZSbench)
+    VLM-->>Eval: 返回物理规律遵循与实体保真打分
+    Eval-->>Dev: 汇总写入 ./results 评分报告
+```
 
 ## 关联页面
 

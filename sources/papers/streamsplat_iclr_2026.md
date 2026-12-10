@@ -13,6 +13,8 @@
 - **作者：** Zike Wu、Qi Yan、Xuanyu Yi、Lele Wang、Renjie Liao
 - **机构：** University of British Columbia、Vector Institute for AI、Nanyang Technological University、Canada CIFAR AI Chair
 - **入库日期：** 2026-10-24
+- **通读：** 已完成
+- **核对范围：** 已核对 `arXiv:2506.08862` ICLR 2026 论文 PDF 全文与官方仓库 `DSL-Lab/StreamSplat @ 5d686e9`。
 - **一句话说明：** 将未标定视频流逐帧转为动态 3D Gaussian Splatting 表示，以前馈方式支持任意长度视频的在线重建、插值和新视角合成。
 
 ## 摘要级要点

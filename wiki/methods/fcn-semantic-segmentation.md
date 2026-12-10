@@ -14,7 +14,9 @@ related:
   - ../entities/dataset-ade20k.md
   - ../queries/robot-perception-stack-selection-loop.md
 sources:
+  - ../../sources/papers/fcn_arxiv_1411_4038.md
   - ../../sources/courses/transformer_cv_applications_syllabus.md
+original: ../../sources/papers/fcn_arxiv_1411_4038.md
 ---
 
 # FCN 全卷积网络

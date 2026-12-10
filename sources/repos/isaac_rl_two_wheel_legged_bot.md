@@ -12,6 +12,8 @@
 - **许可证：** GitHub SPDX 为 MIT（文件名 `LICENCE`）；`setup.py` 另写 BSD-3-Clause，使用前核对
 - **分类：** 强化学习训练 / Isaac Lab / 轮腿双足 / 约束 RL
 - **入库日期：** 2026-08-28
+- **通读：** 已完成
+- **核对范围：** 已克隆核对 `jaykorea/Isaac-RL-Two-wheel-Legged-Bot @ d922cce`（`README.md` 与任务配置结构）及 CaT 约束论文 `arXiv:2403.18765v1`。
 - **一句话说明：** Isaac Lab 扩展 `lab.flamingo`：为 Flamingo 双轮足（及 Edu / Light / 4w4l / 人形变体）注册速度跟踪、TrackZ/RP/YK/JUMP、Backflip 等任务；CoRL 跑 PPO/SAC/TQC，并实现 Constraints as Termination（CaT）约束管理器。
 - **沉淀到 wiki：** 是 → [`wiki/entities/isaac-rl-two-wheel-legged-bot.md`](../../wiki/entities/isaac-rl-two-wheel-legged-bot.md)
 - **机构：** 浦项工科大学（POSTECH）→ `postech`

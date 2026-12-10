@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/sun_awesome_ego_2606_16251_motion-focused-latent-action-enables-cro.md
   - ../../sources/papers/sun_awesome_ego_catalog.md
   - ../../sources/repos/awesome-egocentric-vision.md
+original: ../../sources/papers/sun_awesome_ego_2606_16251_motion-focused-latent-action-enables-cro.md
 ---
 
 # Motion-Focused Latent Action Enables Cross-Embodiment VLA Training from Human...
@@ -106,10 +107,37 @@ Addresses the absence of action labels in egocentric human manipulation videos f
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+## 工程实践
+
+- 官方仓将训练拆为三阶段：先通过 `latent_action_model/main.py`（`train.sh`）训练混合解耦 VQ-VAE，再用 Prismatic/OpenVLA 预训练 VLM，最后通过 `experiments/robot/libero/run_libero_eval.py` 在 LIBERO 上评估。
+
+## 源码运行时序图
+
+以下时序基于 `shuiyigong/Motion-Focused-Latent-Action @ fd614f7` 中的 `latent_action_model/main.py` 与 `experiments/robot/libero/run_libero_eval.py` 整理：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as 开发者
+    participant LAM as latent_action_model/main.py (LightningCLI)
+    participant Mod as genie/model.py (MFLAM)
+    participant VLA as prismatic/ (VLM-Action 骨干)
+    participant Eval as experiments/robot/libero/run_libero_eval.py
+
+    Dev->>LAM: bash latent_action_model/train.sh 启动潜动作训练
+    LAM->>Mod: MFLAM 在 LightningOpenX 数据上训练混合解耦 VQ-VAE
+    Dev->>VLA: 加载 Prismatic 7B 骨干与潜动作编码微调策略
+    Dev->>Eval: 运行 LIBERO 基准评测脚本
+    loop 仿真任务回合
+        Eval->>VLA: 传入图像观测与任务指令
+        VLA-->>Eval: 返回解码后的机械臂动作并执行 env.step
+    end
+```
 
 ## 关联页面
 

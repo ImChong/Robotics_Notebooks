@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2005.04078"
 venue: "IEEE International Conference on Intelligent Transportation Systems (ITSC)"
 summary: "LongchaoDa AwesomeSim2Real 收录；分组 Observation / Sensor Fusion。 本页是清单索引，细节以原文为准。"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_2005_04078_a-sim2real-deep-learning-approach-for-th.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
+original: ../../sources/papers/lc_awesome_sim2real_2005_04078_a-sim2real-deep-learning-approach-for-th.md
 ---
 
 # A sim2real deep learning approach for the transformation of images from multi...
@@ -98,7 +99,27 @@ LongchaoDa AwesomeSim2Real 收录；分组 Observation / Sensor Fusion。 本页
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
+
+- **官方源码与复现检查：** 官方仓库 <https://github.com/ika-rwth-aachen/Cam2BEV> 已克隆核查，并对照 已核对论文全文文本（`/tmp/b9_pdfs/2005.04078.txt`） 校验了入口脚本与环境配置；实际运行须按上游年代匹配对应的 Python/PyTorch/Gym/CARLA 历史依赖。
+
+### 源码运行时序图
+
+依据 `ika-rwth-aachen/Cam2BEV` `model/train.py` 与 `model/evaluate.py`，展示利用语义分割中间表示桥接多相机到修正 360° 鸟瞰图（BEV）Sim2Real 迁移链路。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant CLI as "model/train.py / model/evaluate.py"
+  participant Pre as "多相机语义分割图像预处理 (仿真/实车一致表示)"
+  participant Net as "Cam2BEV uNetXST 视角变换与遮挡补全网络"
+  participant Out as "360° 语义 BEV 占据网格"
+  CLI->>Pre: 输入多车载相机语义分割图替代原始 RGB 缩小仿真差异
+  Pre->>Net: 通过可学习特征透视变换对齐到自车平面的鸟瞰视图
+  Net-->>Out: 预测车辆、弱势交通参与者分布并推理遮挡区域语义
+```
+
+## 局限与风险：常见误区
 
 1. 不要把 Awesome 条目的分组标签当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

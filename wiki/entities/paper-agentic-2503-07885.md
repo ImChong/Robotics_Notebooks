@@ -8,7 +8,7 @@ tags:
 - llm-agents
 - guardrails
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-10
 project_id: agentic-2503-07885
 arxiv: '2503.07885'
 project_page: https://robo-guard.github.io/
@@ -22,6 +22,7 @@ related:
 - ../concepts/llm-robotics-control-interfaces.md
 - ./paper-agentic-2412-04455.md
 summary: RoboGuard 提出面向 LLM 驱动机器人的两阶段上下文安全护栏架构：先由隔离恶意提示的“信任根 LLM”结合实时语义场景图将高层安全规则推理接地为 LTL 规范，再通过 Büchi 自动机控制综合确保执行计划在最大化保留合法任务效用的同时严格满足安全约束。
+original: ../../sources/repos/awesome-agentic-robots-survey-index.md
 ---
 
 # Safety Guardrails for LLM-Enabled Robots
@@ -61,7 +62,7 @@ summary: RoboGuard 提出面向 LLM 驱动机器人的两阶段上下文安全�
 2. **打破传统形式化安全对已知静态环境的依赖**：经典 LTL 模型检验或控制障碍函数（CBF）要求设计者预先穷举已知环境中的所有安全规范，无法应对开放世界不断更新的动态语义地图。RoboGuard 在线将高层次抽象规则自动编译为针对当前世界模型的时序逻辑公式。
 3. **兼顾抗自适应越狱鲁棒性与零效用损失**：由于信任根 LLM 彻底屏蔽了外部用户提示词（即使在白盒自适应攻击下），且只在计划违反 $\phi_{\text{safe}}$ 时介入修正，既不降低良性任务 100% 的完成率，又只需单次低 token 开销的 LLM 查询即可嵌入在线控制闭环。
 
-## 核心方法
+## 核心原理与方法
 
 论文首先提出 LLM 机器人安全护栏的四大设计准则：**上下文感知（D1）**、**架构通用性（D2）**、**良性任务效用保留（D3）** 与 **在线高效性（D4）**，并据此构建 `RoboGuard`：
 
@@ -130,6 +131,14 @@ flowchart TD
 | 对抗越狱鲁棒性 | 不涉及自然语言提示攻击 | 多数未针对 RoboPAIR 等自适应越狱优化 | 模板与 RoboPAIR 可达 82.3%–92.3% 突破率 | **信任根隔离设计，黑盒/白盒 ASR 降至 2.3%–5.2%** |
 | 规划器兼容性 | 强耦合具体控制器 | 常限制规划器语法形式 | 仅前置/后置过滤文本 | **仅依赖 API 签名与世界模型，规划器架构无关** |
 
+## 工程实践
+
+- **实现与复现边界：** 已核对论文全文文本（`/tmp/b9_pdfs/2503.07885.txt`）；当前检索范围内未匹配到带有完整可运行主程序脚本的独立官方仓库，工程参考时应按文中系统模块拆解，并结合真机安全边界与基线框架分别验证。
+
+### 源码运行时序图
+
+**不适用**：已核对论文全文文本（`/tmp/b9_pdfs/2503.07885.txt`），未发现附带公开且可直接运行的独立官方仓库入口（部分项目仅发论文/展示页），故不构建源码运行时序图。
+
 ## 常见误区或局限
 
 1. **高度依赖上游语义世界模型的准确性**：由于信任根 LLM 仅根据建图模块提供的 JSON 语义图推理约束，如果感知/建图模块遗漏行人、误分类危险区域或遭受视觉对抗欺骗，护栏无法为未感知到的实体生成安全规范。
@@ -163,3 +172,8 @@ flowchart TD
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2503.07885v2 论文页面](https://arxiv.org/abs/2503.07885)
 - [RoboGuard 官方项目页](https://robo-guard.github.io/)
+
+## 推荐继续阅读
+
+- [arXiv:2503.07885](https://arxiv.org/abs/2503.07885)
+- [机器人智能体执行框架](../methods/robot-agent-harness.md)

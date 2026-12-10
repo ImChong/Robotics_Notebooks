@@ -46,7 +46,9 @@ flowchart LR
   E --> F[整车运行搬运流程]
 ```
 
-## 工程实践：源码运行时序图
+## 工程实践
+
+### 源码运行时序图
 
 依据 [固定提交的交接指南和控制 ZIP](https://github.com/jielirousui/mobile-robot-gripper/tree/410c30e11761315b38d035ef5d22da5971b05021) 核对。图示为转盘抓取的部分路径，不展开所有比赛分段。
 

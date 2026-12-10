@@ -11,6 +11,8 @@
 - **论文：** <https://openaccess.thecvf.com/content/WACV2023/html/Yu_Fine-Grained_Affordance_Annotation_for_Egocentric_Hand-Object_Interaction_Videos_WACV_2023_paper.html>
 - **代码：** 清单未标注（需到论文 / 项目页核实）
 - **沉淀到 wiki：** [`wiki/entities/paper-aff-fine-grained-affordance-annotation-for-egocentric-hand-o.md`](../../wiki/entities/paper-aff-fine-grained-affordance-annotation-for-egocentric-hand-o.md)
+- **核对范围：** 已核对全文文本（`/tmp/b9_pdfs/paper-aff-fine-grained-affordance-annotation-for-egocentric-hand-o.txt`），并核查关联代码公开边界。
+- **通读：** 已完成
 
 ---
 

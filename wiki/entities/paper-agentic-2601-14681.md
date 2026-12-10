@@ -8,7 +8,7 @@ tags:
 - llm-agents
 - graph-neural-network
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-10
 project_id: agentic-2601-14681
 arxiv: '2601.14681'
 sources:
@@ -22,6 +22,7 @@ related:
 - ../concepts/embodied-semantic-cognitive-map.md
 - ../methods/vla.md
 summary: FARE 将慢思考 LLM（基于模块度剪枝的全局信念图与环境条件化探索策略生成全球引导路径）与快思考图注意力 RL 策略（在局部信息图上结合指令跟随奖励实时选路点）分层解耦，在 Gazebo 森林与仓库环境显著缩短探索路径与耗时，并完成 200m x 130m 教学楼机载实机自主探索验证。
+original: ../../sources/repos/awesome-agentic-robots-survey-index.md
 ---
 
 # FARE: Fast-Slow Agentic Robotic Exploration
@@ -59,7 +60,7 @@ summary: FARE 将慢思考 LLM（基于模块度剪枝的全局信念图与环�
 2. **用模块度社区剪枝压缩演进中的环境拓扑供 LLM 推理**：机器人探索过程中构图规模不断膨胀，直接序列化整张路标图会超出或干扰 LLM 推理；通过社区检测与模块度贡献 Top-$k$ 剪枝构造紧凑全局图，保留主干连通结构的同时大幅降低推理复杂度。
 3. **机载大模型真机闭环验证（Onboard LLM）**：在 Jetson AGX Orin 机载部署 Qwen3-14B，在 200 m × 130 m 真实校园教学楼内无人工干预完成全楼自主探索，验证了“慢推理与快控制时间尺度解耦”的工程可行性。
 
-## 核心方法
+## 核心原理与方法
 
 FARE 构建在**分层机器人信念图（Hierarchical Robot Belief Graph）**之上，将语义推理与几何反应控制解耦到不同时间与空间尺度：
 
@@ -123,6 +124,14 @@ flowchart TD
 | 静态图 LLM 推理 | GPT4Graph、Think-on-Graph | 面向静态离线知识图谱的指令微调或剪枝遍历 | 未面向动态增量构图、部分可观测及高频实时运动控制闭环 |
 | **FARE (本文)** | **慢思考 LLM + 快思考图 RL** | **模块度剪枝全局图 + 四维自然语言策略 + 指数指令跟随奖励** | **将全局语义战略推理（低频）与局部传感器反应控制（1 Hz）分层解耦并机载部署** |
 
+## 工程实践
+
+- **实现与复现边界：** 已核对论文全文文本（`/tmp/b9_pdfs/2601.14681.txt`）；当前检索范围内未匹配到带有完整可运行主程序脚本的独立官方仓库，工程参考时应按文中系统模块拆解，并结合真机安全边界与基线框架分别验证。
+
+### 源码运行时序图
+
+**不适用**：已核对论文全文文本（`/tmp/b9_pdfs/2601.14681.txt`），未发现附带公开且可直接运行的独立官方仓库入口（部分项目仅发论文/展示页），故不构建源码运行时序图。
+
 ## 常见误区或局限
 
 1. **环境类型描述仍需人工预先简短输入**：慢思考模块的策略生成依赖部署前对场景的“简短自然语言描述”；目前系统尚无在线视觉语义感知来自动检测环境类型突变（如从室内大厅突然进入室外林地），这也是作者列出的首要未来工作。
@@ -154,3 +163,8 @@ flowchart TD
 
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2601.14681v1 论文原文](https://arxiv.org/abs/2601.14681)
+
+## 推荐继续阅读
+
+- [arXiv:2601.14681](https://arxiv.org/abs/2601.14681)
+- [机器人智能体执行框架](../methods/robot-agent-harness.md)

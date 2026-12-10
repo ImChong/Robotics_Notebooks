@@ -8,7 +8,8 @@
 - **原始链接：** https://mp.weixin.qq.com/s/Kx9myecE1Z0eGqOapoqQnA
 - **发表日期：** 2026-06-17
 - **入库日期：** 2026-06-18
-- **抓取方式：** [Agent Reach](https://github.com/Panniantong/Agent-Reach) v1.5.0 + [wechat-article-for-ai](https://github.com/bzd6661/wechat-article-for-ai)（Camoufox）；正文约 2.9 万字 / 70 图；Jina Reader 对 `mp.weixin.qq.com` 返回 CAPTCHA，未采用
+- **通读：** 已完成
+- **抓取方式：** [Agent Reach](https://github.com/Panniantong/Agent-Reach) v1.5.0 + [wechat-article-for-ai](https://github.com/bzd6661/wechat-article-for-ai)（Camoufox）；正文约 2.9 万字 / 70 图（已通读全文与 64 篇分组）；Jina Reader 对 `mp.weixin.qq.com` 返回 CAPTCHA，未采用
 - **关联姊妹篇：** [42 篇 humanoid RL 身体系统栈](wechat_embodied_ai_lab_humanoid_rl_motion_survey.md)（`hz9JXtJeUPRfUGzfD-pZuA`）、[BFM 41 篇专题](wechat_embodied_ai_lab_bfm_41_papers_survey.md)、[Loco-Manip 8 篇周报](wechat_embodied_ai_lab_loco_manip_8_papers_survey.md)、[AMP 19 篇运动先验](wechat_embodied_ai_lab_humanoid_amp_motion_prior_survey.md)
 - **一句话说明：** 以「动作小脑」重框 64 篇人形运控论文：走路是底座、全身跟踪是身体接口、Loco-Manip 是任务形态；核心判断是 VLA/世界模型与真实身体之间正在长出一层能把稀疏意图翻译成可执行、可恢复、可迁移全身运动的 **基础设施**，而非又一个单点 demo。
 

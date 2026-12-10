@@ -8,6 +8,8 @@
 - **项目页：** <https://xuetongpei.github.io/SAP-Nav/>
 - **代码：** <https://github.com/XuetongPei/SAP-Nav>（归档见 [`sources/repos/sap-nav.md`](../repos/sap-nav.md)）
 - **入库日期：** 2026-08-19
+- **通读：** 已完成
+- **核对范围：** 已核对 `arXiv:2608.12707` 论文 PDF 全文及官方仓库 `XuetongPei/SAP-Nav @ c3c26b3`（确认为 GitHub Pages 静态项目页，尚无代码实现）。
 - **一句话说明：** 完全在线 zero-shot 层级 OVON：增量构建 Queryable Spatial-Semantic Representation + Active Viewpoint Verification；LangMap / HM3D-OVON SOTA，region SR +12.2%。
 
 ## 开源状态（步骤 2.5）

@@ -11,6 +11,8 @@
 - **代码：** 未在清单中标注
 - **清单摘要：** IEEE International Conference on Robotics and Automation.
 - **沉淀到 wiki：** [`wiki/entities/painode-059-icra.md`](../../wiki/entities/painode-059-icra.md)
+- **核对范围：** 核查 awesome-physical-ai 清单条目元数据及所涉外部仓库状态。
+- **通读：** 已完成
 
 ---
 

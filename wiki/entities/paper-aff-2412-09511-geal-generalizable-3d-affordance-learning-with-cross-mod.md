@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-10
 project_id: aff-geal-generalizable-3d-affordance-learning-with-cross-mod
 arxiv: "2412.09511"
 venue: "CVPR 2025"
@@ -16,6 +16,7 @@ sources:
   - ../../sources/papers/affordance_awesome_geal-generalizable-3d-affordance-learning-with-cross-mod.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
+original: ../../sources/papers/affordance_awesome_geal-generalizable-3d-affordance-learning-with-cross-mod.md
 ---
 
 # GEAL
@@ -96,7 +97,26 @@ flowchart TD
 - 开源状态清单未标注，入库时未打开项目页核查，复现前请自行确认。
 - 要深读：从原文入手，再回综述实体页对照 perception → reasoning → action 的位置。
 
-## 常见误区
+## 工程实践
+
+- **官方代码与运行检查：** 官方实现位于 <https://github.com/DylanOrange/geal>，已完成仓库目录、README 与核心入口脚本静态核对；使用前须自行准备对应数据集与预训练权重并确认各下游依赖许可。
+
+### 源码运行时序图
+
+依据 `DylanOrange/geal` `scripts/train_stage1.py`、`scripts/train_stage2.py` 与 `scripts/evaluation.py`，展示两阶段 2D-3D 跨模态高斯泼溅一致性对齐训练与泛化评测。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant S1 as "scripts/train_stage1.py (config/train_stage1.yaml)"
+  participant S2 as "scripts/train_stage2.py (config/train_stage2.yaml)"
+  participant Eval as "scripts/evaluation.py & evaluation_corrupt.py"
+  S1->>S1: 预训练双分支 3D 点云与 2D 高斯渲染一致性映射
+  S1->>S2: 载入一阶段权重执行粒度自适应融合与跨模态知识蒸馏
+  S2-->>Eval: 在标准及腐蚀点云测试集上评估 3D Affordance 泛化性能
+```
+
+## 局限与风险：常见误区
 
 1. 不要把分类标签当作论文结论；标签来自清单维护者的归类。
 2. 不要把本页当作方法证明；它只是清单入口。

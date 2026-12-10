@@ -8,7 +8,7 @@ tags:
 - actor-critic
 - sim2real
 status: complete
-updated: '2026-11-26'
+updated: 2026-12-10
 project_id: agentic-2410-13882
 arxiv: '2410.13882'
 project_page: https://articulate-anything.github.io/
@@ -23,6 +23,7 @@ related:
 - ../tasks/manipulation.md
 - paper-agentic-real2sim.md
 summary: Articulate-Anything（arXiv:2410.13882，宾夕法尼亚大学，ICLR 2025）提出基于视觉-语言基础模型（Gemini Flash-1.5）的 Actor-Critic 代理系统，将文本、图像或视频输入直接综合为可编译成 URDF 的高层 Python 程序，通过分治网格检索与仿真渲染自评估迭代纠错，在 PartNet-Mobility 全量 46 类物体上将关节预测成功率从 8.7%–12.2% 大幅提升至 75%，并可在 Sim2Real 强化学习任务中每项平均节省 40.58 分钟人工标注时间。
+original: ../../sources/repos/awesome-agentic-robots-survey-index.md
 ---
 
 # Articulate-Anything: Automatic Modeling of Articulated Objects via a Vision-Language Foundation Model
@@ -58,7 +59,7 @@ summary: Articulate-Anything（arXiv:2410.13882，宾夕法尼亚大学，ICLR 2
 2. **用高层 Python API 替代直接生成冗长 XML/URDF：** 直接令大模型吐出 URDF 易因 XML 冗长产生幻觉，且局部相对坐标系与旋转轴计算极其繁琐；Articulate-Anything 设计 `add_link`、`place_relative_to`、`make_revolute_joint`、`make_prismatic_joint` 等高层 Python 原语并借助物理引擎碰撞检测自动对齐接触，大幅降低推理难度。
 3. **视频输入消解静态图歧义并实现真机 Sim2Real：** 单张图像无法判断窗户是推拉还是翻开、转椅是升降还是旋转；接入带 CoTracker 轨迹的视频与视觉 Critic 自检闭环后，系统可精准还原真实运动关节并直接用于 Robosuite PPO 训练，零样本迁移至 Franka Panda 真机达 100% 成功率。
 
-## 核心方法
+## 核心原理与方法
 
 系统将难以联合优化的总体损失 $L_{\text{total}} = L_{\text{mesh}} + L_{\text{link}} + L_{\text{joint}}$ 拆解为三阶段（加可选第 3.5 阶段），所有 VLM 代理均基于 **Gemini Flash-1.5** 并配合不超过 20 个上下文示例：
 
@@ -121,6 +122,14 @@ flowchart TD
 | 闭环自我纠错 | **有（Actor-Critic 仿真渲染对比迭代）** | 无（开环前向预测） | 无（开环预测，且 17.5% 输出语法/拓扑无效） |
 | 泛化范围 | 全 PartNet-Mobility 46 类 **75.0%** 成功率 | 仅限 5 个训练类（24.7%），OOD 跌至 13.5% | 5 类 20.2%，OOD 跌至 11.1% |
 
+## 工程实践
+
+- **实现与复现边界：** 已核对论文全文文本（`/tmp/b9_pdfs/2410.13882.txt`）；当前检索范围内未匹配到带有完整可运行主程序脚本的独立官方仓库，工程参考时应按文中系统模块拆解，并结合真机安全边界与基线框架分别验证。
+
+### 源码运行时序图
+
+**不适用**：已核对论文全文文本（`/tmp/b9_pdfs/2410.13882.txt`），未发现附带公开且可直接运行的独立官方仓库入口（部分项目仅发论文/展示页），故不构建源码运行时序图。
+
 ## 常见误区或局限
 
 - **主流水线依赖现有 3D 资产库检索：** 默认模式从 PartNet-Mobility 检索部件并缩放，因此生成外观的几何精细度受候选库限制；虽然附录 A.8 展示了接入 Rodin 文本/图像生图模型与 Grounded-SAM 3D 部件分割的原型，但尚未作为主基准大规模定量评测。
@@ -153,3 +162,8 @@ Articulate-Anything 证明了将三维铰接物体重建重新表述为「高层
 - [官方 Awesome 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
 - [arXiv:2410.13882v4 原文](https://arxiv.org/abs/2410.13882)
 - [Articulate-Anything 项目页](https://articulate-anything.github.io/)
+
+## 推荐继续阅读
+
+- [arXiv:2410.13882](https://arxiv.org/abs/2410.13882)
+- [机器人智能体执行框架](../methods/robot-agent-harness.md)

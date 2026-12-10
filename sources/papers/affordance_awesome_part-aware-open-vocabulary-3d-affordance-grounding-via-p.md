@@ -11,6 +11,8 @@
 - **论文：** <https://arxiv.org/abs/2603.17647>
 - **代码：** 清单未标注（需到论文 / 项目页核实）
 - **沉淀到 wiki：** [`wiki/entities/paper-aff-2603-17647-part-aware-open-vocabulary-3d-affordance-grounding-via-p.md`](../../wiki/entities/paper-aff-2603-17647-part-aware-open-vocabulary-3d-affordance-grounding-via-p.md)
+- **核对范围：** 已核对论文全文文本（`/tmp/b9_pdfs/2603.17647.txt`），并核查关联代码公开边界。
+- **通读：** 已完成
 
 ---
 
