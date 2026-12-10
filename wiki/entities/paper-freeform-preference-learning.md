@@ -109,6 +109,26 @@ flowchart LR
 4. **38 个百分点是任务进展指标差值**，不是成功率差值。
 5. **复现入口分仿真与真机两仓**，部署成本需按本体和设备计算。
 
+
+## 源码运行时序图
+
+项目页同时链接仿真与真机仓库；下图概括数据—偏好—奖励—策略的运行接口。仓库中的可执行命令、机器人驱动和环境细节以对应 README 为准。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor Annotator as 标注者
+  participant Data as 轨迹 / 偏好数据
+  participant Reward as 轴条件奖励模型
+  participant Policy as Reward-conditioned policy
+  participant Env as 仿真 / Franka 真机
+  Annotator->>Data: 创建偏好轴并逐轴比较轨迹
+  Data->>Reward: 提供轨迹与轴标签
+  Reward-->>Policy: 生成多轴奖励监督
+  Policy->>Env: 执行策略
+  Env-->>Data: 收集新的轨迹
+  Note over Policy,Env: 测试时改变目标轴条件，可调节行为而不重训
+```
 ## 局限与风险
 
 - 偏好轴仍由人类定义；轴覆盖不足时，模型无法自动补出未表达的价值约束。

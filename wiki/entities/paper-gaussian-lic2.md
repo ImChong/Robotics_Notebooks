@@ -146,6 +146,33 @@ flowchart TB
 
 - 与 [state-estimation](../concepts/state-estimation.md)、[lidar-slam-lio-vio-selection](../comparisons/lidar-slam-lio-vio-selection.md)、[navigation-slam-autonomy-stack](../overview/navigation-slam-autonomy-stack.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
 
+
+## 源码运行时序图
+
+复现路径对齐官方 README：先启动 **Gaussian-LIC** 建图节点，再启动 **Coco-LIC** 里程计向 ROS 话题喂入 LIC 数据；深度补全权重需预先 TensorRT 部署。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Bag as ROS bag / 真机
+    participant Coco as Coco-LIC 里程计
+    participant GLIC as Gaussian-LIC 建图
+    participant SPNet as SPNet 深度补全 (TensorRT)
+    participant GS as 3D Gaussian 地图
+
+    Bag->>Coco: LiDAR + IMU + Camera
+    Coco->>Coco: 连续时间因子图优化位姿
+    Coco->>GLIC: 位姿 + 同步传感器数据
+    GLIC->>SPNet: RGB + 稀疏 LiDAR 深度
+    SPNet-->>GLIC: 稠密深度 D_c
+    GLIC->>GS: 初始化 / 增密高斯
+    GLIC->>GS: LiDAR 深度监督 + RGB 光度优化
+    GS-->>GLIC: 渲染 RGB / 深度
+    GLIC-->>Coco: 可选：高斯地图光度约束
+    GLIC->>GLIC: 保存 result/ 映射与渲染
+```
+
+关键复现命令：`roslaunch gaussian_lic fastlivo2.launch`（建图）+ `roslaunch cocolic odometry.launch`（里程计）；FAST-LIVO2 等公开 bag 可直接评测。
 ## 局限与风险
 
 - **重依赖与部署成本：** GPU + TensorRT + 双 catkin 工作空间，真机集成门槛高于纯 LIO（如 [FAST-LIO](./fast-lio.md)）。

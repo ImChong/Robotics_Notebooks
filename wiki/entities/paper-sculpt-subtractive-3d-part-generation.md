@@ -139,6 +139,10 @@ flowchart TB
 | 程序化资产 | [Articraft](./articraft.md) | Agent + SDK 符号生成；非学习式 latent subtractive |
 | 薄壳单图 3D | [DiffGI](./paper-diffgi.md) | geometry image 薄壳；非部件级 subtractive 分解 |
 
+
+## 源码运行时序图
+
+**不适用**（截至 2026-08-24）。项目页与论文均未提供可运行官方代码、权重或公开训练入口；仅有 Web 交互 demo 与 PDF。若后续开源，应补 `sources/repos/` 并在本节约成 `sequenceDiagram`（对齐 README 的 infer / rollout 脚本）。
 ## 局限与风险
 
 - **无公开代码/权重：** 不能复现 Table 1 或接入 [3DGenStudio](./3dgenstudio.md) 类 Comfy 管线。

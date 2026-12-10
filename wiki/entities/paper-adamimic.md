@@ -175,6 +175,41 @@ flowchart TB
 5. **开源可跑** — stage1/stage2 train + play 齐全；注意 NC 许可与 Isaac Gym 依赖。
 6. **后续谱系** — [AdaPT](./paper-adapt.md) 将类似速度/残差思想用于网球发球跟踪。
 
+
+## 源码运行时序图
+
+官方仓库 [InternRobotics/AdaMimic](https://github.com/InternRobotics/AdaMimic)（归档见 [sources/repos/adamimic.md](../../sources/repos/adamimic.md)）：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as 开发者
+    participant Env as conda + Isaac Gym
+    participant DS as legged_gym/configs/dataset/g1_dof27
+    participant S1 as train.py +algorithm=adamimic/stage1
+    participant IG as Isaac Gym / legged_gym
+    participant CK1 as stage1 checkpoint
+    participant S2 as train.py +algorithm=adamimic/stage2
+    participant CK2 as stage2 checkpoint
+    participant Play as play.py +algorithm=adamimic/stage2
+    participant G1 as Unitree G1 真机
+    Dev->>Env: conda env create -f conda_env.yml
+    Dev->>DS: 选择任务 ${task}
+    Dev->>S1: +dataset=g1_dof27/${task}
+    S1->>IG: PPO 双 critic 关键帧跟踪
+    IG-->>S1: 回报 / 终止
+    S1->>CK1: 写出 checkpoint
+    Dev->>S2: checkpoint_path=${CK1}
+    S2->>IG: 训练 phase + tracking adapters
+    S2->>CK2: 写出 stage2 ckpt
+    Dev->>Play: resume_path=${CK2}
+    Play->>IG: 仿真回放策略
+    Note over Dev,G1: 真机：策略 50 Hz + FastLIO + PD（论文 §IV-E；部署脚本以仓库为准）
+    Dev->>G1: 加载 stage2 策略直部署
+```
+
+- **最短复现路径：** 安装 Isaac Gym → `conda activate adamimic` → stage1 `train.py` → stage2 `train.py checkpoint_path=...` → `play.py resume_path=...`。
+- **基线对照：** 同入口 `+algorithm=${baseline}`（DeepMimic、AMP 等配置在 `configs/algorithm/`）。
 ## 局限与风险
 
 - **任务定制关键帧：** \(\Phi^{\mathrm{key}}\) 与 \(f_{\mathrm{edit}}\) 需按跳远/击球等手工定义，泛化到新任务非自动。

@@ -116,6 +116,10 @@ flowchart TB
 | WAM / VLA 综述 | 策略与世界模型架构 | 互补：奖励侧 vs 策略侧 |
 | 各单篇 ProgressLM / Robometer 等 | 具体算法 | 画廊叶子节点 |
 
+
+## 源码运行时序图
+
+**不适用（索引仓）** — 官方产物是 [Awesome-Progress-Models](https://github.com/sterzhang/Awesome-Progress-Models) 的 Markdown 画廊与图片资源，没有统一 `train.py`/`eval.py` 运行时。使用方式：按范式浏览 → 跳转各论文 Code/Project。
 ## 局限与风险
 
 - 综述覆盖截至投稿时文献；Awesome 需持续维护才不漂移。

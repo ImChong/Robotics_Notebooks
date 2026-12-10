@@ -162,6 +162,36 @@ Block-causal：patch 在帧内双向、跨帧只看过去；`[cls]` 看全部 to
 | **机器人 / 规划** | 无 | V-JEPA 2-AC + latent MPC | 无 | VLA RL critic，不做视觉预训练 |
 | **开源** | MIT + 权重 NC | MIT 完整 | 官方实现 | 代码 MIT，权重部分 |
 
+
+## 源码运行时序图
+
+节点对齐 [`sources/repos/levjepa.md`](../../sources/repos/levjepa.md)。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as 用户
+    participant UV as uv sync
+    participant DL as scripts/download_walking_tours.sh
+    participant LANCE as scripts/build_lance_walking_tours.py
+    participant MAIN as main.py / slurm/train_walking_tours_vitb.slurm
+    participant HF as galilai-group/LeVJEPA-VideoMix-Large
+    participant NB as notebooks/feature_visualization.ipynb
+    U->>UV: uv sync / --extra data / --extra notebook
+    alt 冻结特征
+        U->>HF: AutoModel.from_pretrained trust_remote_code=True
+        HF-->>U: last_hidden_state / pooler_output
+        U->>NB: patch PCA / query-patch 余弦
+    else 公开数据预训练
+        U->>DL: 下载 Walking Tours ~25GB
+        DL->>LANCE: 15 fps Lance ~33GB
+        U->>MAIN: Hydra 默认 ViT-B 配方
+        MAIN-->>U: outputs/.../checkpoints + state_dict_ema
+    end
+```
+
+- **最短路径：** HF 权重 + `trust_remote_code=True`；保持 `attn_mode=block_causal`，ImageNet normalize。
+- **复现论文主表：** 需自备 K710 20% 子集与官方基线实现；仓内默认是 Walking Tours，不是 K710。
 ## 局限与风险
 
 - **评测是冻结探针，不是控制闭环。** 不能直接当成 [V-JEPA 2-AC](./paper-vjepa2.md) 的替代品。

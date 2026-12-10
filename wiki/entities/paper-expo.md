@@ -100,6 +100,36 @@ flowchart LR
 
 - 与 [universal-post-training-robotics](../concepts/universal-post-training-robotics.md)、[reinforcement-learning](../methods/reinforcement-learning.md)、[policy-optimization](../methods/policy-optimization.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
 
+
+## 源码运行时序图
+
+官方仓库 [pd-perry/EXPO](https://github.com/pd-perry/EXPO)（归档 [expo.md](../../sources/repos/expo.md)）仿真复现主路径：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as 开发者
+    participant CFG as configs/expo_config.py
+    participant TR as train_finetuning.py
+    participant ENV as D4RL / Adroit env
+    participant Base as Expressive base policy
+    participant Edit as Gaussian edit policy
+    participant Q as Q ensemble
+    Dev->>CFG: 设定 N 候选、n_edit_samples、edit_action_scale
+    Dev->>TR: 启动 offline+online 或 finetune
+    loop 每个环境步
+        TR->>Base: 采样候选动作
+        TR->>Edit: 对候选做小步修正
+        TR->>Q: 比较 base/edit Q 值
+        Q-->>TR: 选 Q 最大动作执行
+        TR->>ENV: step
+        ENV-->>TR: 转移 + 奖励
+        TR->>Q: TD 目标（同选择规则）
+    end
+```
+
+- **入口示例：** README 中 `antmaze-large-play-v2` + `--expo=True`（见仓库 `scripts/`）。
+- **真机 VLA：** 不在本仓；见 [expo-ft](../../sources/repos/expo-ft.md)。
 ## 局限
 
 - **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。

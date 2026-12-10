@@ -211,6 +211,10 @@ flowchart TB
 | [SOLO](./paper-solo.md) | 胸挂 D455 → 16×32 高程 | **逐格查询 + TA-MSE 蒸馏** | 三阶段教师–学生 | Omni **1.5 km**（未开源） |
 | [FootQuery](./paper-footquery-perceptive-humanoid-locomotion.md) | 深度 **历史 token** | **下一触地点 → 历史 cross-attention**（部署期检索） | 单阶段 PPO | G1 楼梯/平台/沟（无官方代码） |
 
+
+## 源码运行时序图
+
+**不适用。** 截至 2026-09-01，[项目页](https://ssr-humanoid.github.io/) 与 [arXiv:2605.30770](https://arxiv.org/abs/2605.30770) 均未列出可辨识的训练 / 推理脚本、部署入口或公开 checkpoint；仅有论文 PDF 与演示视频。
 ## 常见误区与局限
 
 1. **「想象落脚点 = 在线规划器」** — 想象模型仅在 **训练期** 用特权信息塑形 $r^f$；部署是 **端到端深度策略**，不运行显式落点优化。

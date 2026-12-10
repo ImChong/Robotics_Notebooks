@@ -83,6 +83,26 @@ related:
 2. 确认 PLY 格式、查看器和压缩模型之间的兼容性。
 3. 部署前在目标数据和硬件上实测，机器人规划仍需独立验证几何。
 
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  participant U as 用户
+  participant T as train.py
+  participant S as scene
+  participant C as compress.py
+  participant R as render.py
+  participant M as metrics.py
+  U->>T: 指定已准备的场景数据
+  T->>S: 加载图像与相机并优化高斯
+  T-->>U: 保存训练结果
+  U->>C: 压缩训练结果
+  U->>R: 渲染目标视角
+  U->>M: 评估渲染结果
+```
+
+具体命令、依赖与数据路径以官方 README 为准。
 ## 局限
 
 - **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。

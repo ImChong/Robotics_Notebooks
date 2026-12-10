@@ -182,6 +182,10 @@ CD 为 \(\times10^{-3}\) 量级（与论文表一致）。ABO 上 NC 略低于�
 | 减法式部件生成 | [SCULPT](./paper-sculpt-subtractive-3d-part-generation.md) | TRELLIS.2 latent recurrent split；纹理部件分解，非薄壳 GI |
 | 文本引导 mesh 编辑 | [RADmesh](./paper-radmesh.md) | 同属 ECCV 2026 显式网格；RADmesh 从已有 mesh **形变+remesh**，DiffGI 从 GI **生成**薄壳 |
 
+
+## 源码运行时序图
+
+**不适用**（截至 **2026-07-27**）：项目页 **Code (soon)**；公开仓 [`EJShim/diffgi`](https://github.com/EJShim/diffgi) 仅含项目页 `docs/` 静态资源，**无** train / eval / checkpoint 入口。代码发布后应补本节 `sequenceDiagram` 并对齐 [`sources/repos/diffgi.md`](../../sources/repos/diffgi.md)。
 ## 局限与风险
 
 - **锐棱圆角：** TSDF 线性插值对极端尖角机械件可能局部 round。

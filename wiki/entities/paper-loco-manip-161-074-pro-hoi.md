@@ -124,6 +124,10 @@ critic 可访问 privileged 信息，actor 只用真机可得观测；训练时�
 
 核心差异在于 Pro-HOI 用 **root trajectory + contact state** 取代完整参考动作作为可规划接口，并把参考动作降级为奖励项——相对 [PhysHSI](./paper-amp-survey-15-physhsi.md) 等把全身参考作为跟踪目标的方法，这带来更强的物体位置泛化，并叠加 digital twin 的掉落恢复能力。
 
+
+## 源码运行时序图
+
+**不适用**：官方项目页 <https://pro-hoi.github.io/> 在本次核查中未确认可运行 GitHub 仓库；arXiv HTML 仅提供方法与项目页说明。若后续项目页补代码，应增加 `train/play/deploy` 运行图。
 ## 局限与风险
 
 - **对象类别窄**：核心实验围绕 box carrying，root-guided 接口对抽屉、门、工具等接触拓扑是否足够仍待验证。

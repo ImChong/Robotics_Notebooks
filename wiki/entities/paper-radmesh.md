@@ -147,6 +147,42 @@ flowchart TB
 4. **复现成本在 IF + 大 GPU** — 代码已开源，但 DeepFloyd 许可与 48GB 显存是硬门槛。
 5. **机器人管线定位** — 适合 **sim 网格资产生长/改型**；不替代 RL、不产出 sim-ready 物理字段。
 
+
+## 源码运行时序图
+
+官方仓 [threedle/radmesh](https://github.com/threedle/radmesh)（归档见 [sources/repos/radmesh.md](../../sources/repos/radmesh.md)）：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as 开发者
+    participant CFG as example-config-*.json
+    participant Env as conda + env_setup.sh<br/>HF DeepFloyd IF
+    participant Run as run_optimization.py
+    participant Def as radmesh/deformations.py
+    participant Rend as nvdiffrast + CSD
+    participant BK as Botsch–Kobbelt remesh
+    participant Out as drmsh-*.npz / psrec-*.npz
+    Dev->>Env: HF login + 下载 IF-I/IF-II
+    Dev->>CFG: mesh 路径 / 选区 .npy / prompt
+    Dev->>Run: python run_optimization.py -c CFG
+    Run->>Def: 预处理 inflation + 初始 remesh
+    loop 每 epoch
+        Run->>Def: Q → dARAP 形变
+        Run->>Rend: 多视角渲染 + CSD 反传
+        Run->>Def: Adam 更新 Q
+        alt 每 100 epoch
+            Run->>BK: isotropic remesh
+            BK->>Def: 插值 Q + optimizer state
+        end
+    end
+    Run->>Out: 定期保存 drmsh；完整 psrec 录像
+    Dev->>Out: thlog replay / view_drmsh_npz.py
+```
+
+- **最短复现：** `env_setup.sh` → HF 许可 + login → `python run_optimization.py -c example-config-localized.json`（headless 设 `NO_POLYSCOPE=1`）。
+- **仅几何核：** `radmesh/deformations.py` 可单独依赖（numpy/scipy/torch/libigl/cholespy/thlog）。
+- **输入建议：** 8k–20k 面各向同性 mesh 更稳；非各向同性或超高分辨率需调 `targetlen_schedule`。
 ## 局限与风险
 
 - **SDS/CSD 噪声与初始化敏感** — 同一 prompt 多次 run 结果方差大；依赖 inflation / 选区形态。

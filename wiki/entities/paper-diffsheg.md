@@ -162,6 +162,35 @@ flowchart TB
 
 **选型第一判据：** 要 **实时语音驱动的整体 3D 表情+手势资产** 选本页；要 **真机共语手势控制** 走语义生成 + retarget + 跟踪，而不是直接部署 DiffSHEG 输出。
 
+
+## 源码运行时序图
+
+节点对齐 [`sources/repos/diffsheg.md`](../../sources/repos/diffsheg.md)（`runner.py` + 自定义音频脚本）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as 用户
+    participant GD as Google Drive<br/>checkpoints
+    participant ENV as conda diffsheg<br/>+ data.tar.gz
+    participant SH as inference_custom_audio_*.sh
+    participant R as runner.py
+    participant AE as Mel + HuBERT
+    participant D as UniEG + DDIM/FOPPAS
+    participant OUT as results/
+    U->>GD: 下载 ckpt（如 fgd_best.tar / ckpt_e2599.tar）
+    U->>ENV: environment.yml 或 pip + torch 1.13.1
+    U->>SH: 设置 --test_audio_path=*.wav
+    SH->>R: mode=test_custom_audio, ddim25, overlap_len
+    R->>AE: 编码测试音频
+    AE->>D: 条件去噪 + outpainting 拼接
+    D-->>OUT: 手势 BVH / 表情 JSON 等
+    OUT-->>U: Blender（BEAT）或 TalkSHOW 可视化
+```
+
+- **最短复现：** 装环境 → untar `assets/data.tar.gz` → 放 checkpoint → 改 `--test_audio_path` → 跑对应 `inference_custom_audio_*.sh`。
+- **训练入口：** `runner.py --dataset_name beat|talkshow`（多卡 `multiprocessing-distributed`）；详见仓库 README。
+- **实时口径：** README 注释 BEAT 路径约 30+ FPS@3090 / 55+ FPS@A100（`jump_n_sample` 等开关可再提速）。
 ## 局限与风险
 
 - **非机器人策略：** 无接触、力矩或本体感受闭环；不可当作 locomotion / loco-manip 控制器。

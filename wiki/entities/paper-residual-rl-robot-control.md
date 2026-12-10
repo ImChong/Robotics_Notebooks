@@ -117,6 +117,10 @@ $$u = \pi_H(s_m) + \pi_\theta(s_m, s_o)$$
 | RL 算法 | TD3 | DDPG + HER | TD3 | — |
 | 开源 | 未开源 | 已开源 | — | — |
 
+
+## 源码运行时序图
+
+**不适用**（截至 2026-07-28 项目页 [residualrl.github.io](https://residualrl.github.io/) 仅提供论文与视频，未发布官方代码）。思想同源的同期工作 [Residual Policy Learning](./paper-residual-policy-learning.md) 有官方开源实现（[k-r-allen/residual-policy-learning](https://github.com/k-r-allen/residual-policy-learning)，归档见 [`sources/repos/residual-policy-learning.md`](../../sources/repos/residual-policy-learning.md)），可作为残差训练管线的可运行参照。
 ## 常见误区或局限
 
 - **依赖定制视觉跟踪**：真机观测依赖外部相机跟踪积木位姿/角度，端到端视觉残差留作未来工作。

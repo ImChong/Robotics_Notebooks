@@ -170,6 +170,111 @@ flowchart TB
 - 三者预计算脚本的 parquet 表头一致（`index`、`episode_index`、`frame_index`、`progress_sparse`），`RABCWeights` 读取时默认文件名是 `sarm_progress.parquet`，换成 TOPReward / Robometer 的输出要显式传 `--sample_weighting.progress_path`（推断自 `sample_weighting.py` 与各脚本，未实跑验证）。
 - 三个预计算脚本末尾打印的 `use_rabc: true / rabc_progress_path` 是旧版配置字段；`configs/train.py` 里有向 `sample_weighting` 的迁移代码，新命令行请直接用 `--sample_weighting.*`。
 
+
+## 源码运行时序图
+
+下面三张图都来自 LeRobot 固定提交 `9e5ee9859480e425a97a6836bb3fee479539beb5` 的源码（路径相对仓库根）。论文官方代码本次**未核实**（arXiv 摘要页只给了项目页），因此不另列官方仓库时序。
+
+### A. 子任务标注（`subtask_annotation.py`）
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as 开发者
+    participant Main as subtask_annotation.main
+    participant VA as VideoAnnotator.annotate
+    participant Qwen as Qwen3-VL (本地 GPU)
+    participant Save as save_annotations_to_dataset
+    participant Prop as compute_temporal_proportions
+    participant DS as LeRobot 数据集目录
+    Dev->>Main: --repo-id --sparse-subtasks --dense-subtasks --video-key
+    Main->>VA: process_single_episode(每个 episode)
+    VA->>VA: extract_episode_segment 抽取该 episode 视频段
+    VA->>Qwen: create_sarm_prompt 构造的系统提示 + 视频(1 fps)
+    Qwen-->>VA: JSON 子任务起止时间
+    VA-->>Main: SubtaskAnnotation (pydantic 校验)
+    Main->>Save: prefix=sparse / dense
+    Save->>DS: episodes parquet 写 *_subtask_names/start_frames/end_frames
+    Main->>Prop: 论文式(1) 平均时间占比
+    Prop-->>Main: ᾱ_k 字典
+    Main->>DS: meta/temporal_proportions_sparse.json / dense.json
+    Main->>Main: visualize_annotations (默认 5 个 episode)
+```
+
+- 不加任何标注参数即进入 `single_stage`：自动生成 `{"task": 1.0}` 的稀疏阶段，进度对整条 episode 线性增长；`--dense-only` 时稀疏阶段同样自动生成。
+
+### B. 训练奖励模型（`lerobot-train --reward_model.type=sarm`）
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as 开发者
+    participant Train as scripts/lerobot_train.py train
+    participant Fac as rewards/factory.py
+    participant DS as LeRobotDataset (delta_timestamps)
+    participant Pre as SARMEncodingProcessorStep.__call__
+    participant CLIP as CLIPModel / CLIPProcessor
+    participant Utils as sarm_utils.py
+    participant Model as SARMRewardModel.forward
+    participant Stage as StageTransformer
+    participant Sub as SubtaskTransformer
+    Dev->>Train: reward_model.type=sarm annotation_mode=... image_key=...
+    Train->>Fac: make_reward_model(cfg, dataset_stats, dataset_meta)
+    Fac-->>Train: SARMRewardModel (is_trainable=True)
+    Train->>Fac: make_reward_pre_post_processors(cfg, dataset_meta)
+    Train->>DS: observation_delta_indices 取 13 帧窗口
+    DS-->>Train: batch (图像、状态、task、index、episode_index)
+    Train->>Pre: preprocessor(batch)
+    Pre->>Utils: apply_rewind_augmentation (概率 0.8)
+    Pre->>CLIP: _encode_images_batch / _encode_text_clip
+    Pre->>Utils: find_stage_and_tau 生成 sparse_targets / dense_targets
+    Pre-->>Train: video_features text_features state_features lengths targets
+    Train->>Model: policy(batch)
+    Model->>Stage: stage_model(...) 阶段 logits
+    Model->>Model: 75% 用真值阶段 one-hot / 25% 用预测阶段
+    Model->>Sub: subtask_model(..., stage_emb) 预测 τ
+    Model-->>Train: CE(stage) + MSE(τ)
+    Train->>Train: accelerator.backward / optimizer.step
+```
+
+- 默认窗口：`n_obs_steps=8`、`frame_gap=30`、`max_rewind_steps=4`，共 `1+8+4=13` 帧；20% 概率把任务文本换成随机文本，此时进度目标置 0。
+- `SARMConfig` 默认优化器 AdamW、lr 5e-5、权重衰减 1e-3，余弦衰减带 500 步 warmup（`get_optimizer_preset` / `get_scheduler_preset`）。
+
+### C. 推理 → 进度预计算 → RA-BC 训练策略
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as 开发者
+    participant CRW as sarm/compute_rabc_weights.py
+    participant Load as load_sarm_resources
+    participant Model as SARMRewardModel.calculate_rewards
+    participant Norm as sarm_utils.normalize_stage_tau
+    participant PQ as sarm_progress.parquet
+    participant Train as scripts/lerobot_train.py
+    participant SW as utils/sample_weighting.make_sample_weighter
+    participant RABC as sarm/rabc.RABCWeights
+    participant Pol as 策略 forward(reduction="none")
+    Dev->>CRW: python -m lerobot.rewards.sarm.compute_rabc_weights
+    CRW->>Load: SARMRewardModel.from_pretrained + 数据集 + 预处理器
+    loop 每个 episode 的每个查询帧(可 --stride)
+        CRW->>Model: calculate_rewards(head_mode=sparse|dense)
+        Model->>Norm: stage + tau 按 ᾱ_k 折算 [0,1]
+        Model-->>CRW: 窗口中心帧进度
+    end
+    CRW->>PQ: index / episode_index / frame_index / progress_sparse / progress_dense
+    Dev->>Train: --policy.type=pi0 --sample_weighting.type=rabc
+    Train->>SW: make_sample_weighter(cfg, policy, ...)
+    SW->>RABC: chunk_size 取自 policy.config，progress_path 默认 dataset_root/sarm_progress.parquet
+    RABC->>RABC: _compute_global_stats 整数据集 Δ 的均值/标准差
+    loop 每个训练 step
+        Train->>RABC: compute_batch_weights(batch)
+        RABC-->>Train: 权重(归一到和为 batch_size)与统计
+        Train->>Pol: policy(batch, reduction="none")
+        Pol-->>Train: per_sample_loss
+        Train->>Train: sum(loss * w) / (sum(w) + 1e-6) → backward
+    end
+```
 ## 局限与风险
 
 - 论文只在 T 恤折叠和卸碟子两个任务上评测奖励模型，策略实验集中在折叠任务，跨本体泛化证据有限（附录有规模消融，但没有跨平台奖励迁移实验，据我读到的内容）。

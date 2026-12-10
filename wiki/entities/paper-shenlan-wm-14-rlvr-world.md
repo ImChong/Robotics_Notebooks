@@ -107,6 +107,10 @@ flowchart LR
 
 - 与 [world-models-15-open-source-technology-map](../overview/world-models-15-open-source-technology-map.md)、[world-models-route-03-virtual-sandbox](../overview/world-models-route-03-virtual-sandbox.md)、[robot-world-models-training-loop-taxonomy](../overview/robot-world-models-training-loop-taxonomy.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
 
+
+## 源码运行时序图
+
+**不适用**（本次合并的来源仅归档论文策展与官方仓库地址，尚未核验训练/推理入口；不能据清单编造实现时序。复现前须补充 README 运行步骤与源码模块归档）。
 ## 常见误区与局限
 
 1. 开源 WM 项目的引用量与 **控制一致性/下游任务增益** 无简单线性关系；复现前需核对 License 与权重。

@@ -107,6 +107,28 @@ flowchart LR
 | [Instant NuRec](./paper-instant-nurec.md) | 都是前馈高斯重建；CompactSplat强调稀疏视图通用重建与可调稀疏度，Instant NuRec强调多相机驾驶日志、长序列分层和仿真接口。 |
 | [GS-Playground](./gs-playground.md) | CompactSplat生成场景表示；GS-Playground侧重把 3DGS 渲染接入物理仿真与策略训练。 |
 
+
+## 源码运行时序图
+
+官方仓库提供 `src.main` 训练 / 评估入口、配置、数据加载、模型与自定义高斯分区模块；以下按仓库入口概括离线训练和评估调用关系。输入数据和训练权重需按 README 另行准备。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant User as "用户 / CLI"
+  participant Main as "src.main"
+  participant Data as "数据集与 view sampler"
+  participant Model as "encoder + TAP/HPS"
+  participant Render as "Gaussian rasterizer"
+  participant Store as "checkpoint / metrics"
+  User->>Main: 选择 experiment 与 train/test 模式
+  Main->>Data: 载入已准备的多视图样本
+  Data-->>Main: 图像、相机内参与位姿
+  Main->>Model: 前向编码并生成自适应高斯
+  Model->>Render: 提交高斯与目标相机
+  Render-->>Main: 合成视图与评测损失 / 图像
+  Main->>Store: 训练时保存 checkpoint；评估时写出指标
+```
 ## 局限与风险
 
 - **重建不等于测绘：** 画面重建与高分辨率一致性指标不能证明尺度无漂移、表面闭合、自由空间可靠或碰撞查询准确。

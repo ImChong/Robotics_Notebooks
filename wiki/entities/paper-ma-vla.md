@@ -104,6 +104,25 @@ flowchart LR
 - 相对全局单指令 VLA：显式按臂分配子目标。
 - 相对 [UCAG-P](./paper-ucag-p.md)：一个解**异构本体动作几何**，一个解**同构多臂角色组合**。
 
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as 开发者
+    participant Conv as convert_h5_lerobot_stackcubes.py
+    participant Stats as compute_norm_stats.py
+    participant Train as scripts/train.py
+    participant Cfg as src/openpi/training/config.py
+    Dev->>Conv: H5 + phase → LeRobot 原子动作集
+    Dev->>Stats: 计算归一化统计
+    Dev->>Cfg: pi0_base_*_mavla 配置
+    Dev->>Train: unified 或 separate 训练
+    Train-->>Dev: checkpoint
+```
+
+关键复现路径：先转 phase 标注的原子动作数据，再走 `*_mavla` 配置；Arm Shuffle 在 unified 训练中默认开启。
 ## 局限与风险
 
 - README Quick Start 仍写 `yourusername/multivla-pi0` 占位 clone 路径。
