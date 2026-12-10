@@ -567,6 +567,10 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-10] ingest | 收录 TouchWAM，核对视触觉三流模型、公开数据与真机评测
+
+## [2026-12-10] ingest | 收录 VLM 可解释性教程、官方实验源码时序与证据边界
+
 ## [2026-12-10] ingest | 收录 MobileRUA 论文、两级原语源码时序和仿真评测数据
 
 ## [2026-12-10] ingest | 收录 MIT 人形机器人视觉闪避与姿态恢复，区分预计接触时间与处理延迟
