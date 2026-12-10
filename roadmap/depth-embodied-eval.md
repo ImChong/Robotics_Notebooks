@@ -212,6 +212,7 @@ flowchart LR
 - [DexBench](../wiki/entities/dexbench.md) — 工业灵巧规格（OSC 六轴 / 18 任务），主张 breakdown curve 而非单一 SR；注意其评测仓仍标 coming soon，是**规格页而非可跑仿真榜**
 - [HUMANO](../wiki/entities/paper-humano-benchmark.md) — 100 项人形移动操作大规模基准，统一 64D SONIC 接口测 ID / 七类 OOD / 长程组合与 G1 真机迁移（`Symbiosis-Robotics/HUMANO` 已开源）
 - [LocoMan](../wiki/entities/paper-locoman-humanoid-benchmark.md) — 121 项仿真 G1 全身移动操作任务与 14,510 条演示基准
+- [LocoManiLab：人形移动操作全栈基准](../wiki/entities/paper-locomanilab.md) — 234 项任务区分已见、未见任务和未见场景；固定 SONIC 比较 12 种策略，另在共享任务上对照 5 种全身控制器与相应策略组合。
 - [Query：人形 Loco-Manip Benchmark 选型指南](../wiki/queries/humanoid-loco-manipulation-benchmark-selection.md) — 五视角对比十个人形移动操作基准与 G1 Sim2Sim 复现门槛
 - [BAVO-Bench](../wiki/entities/paper-bavo-bench.md) — 操作过程中插入外部遮挡的主动视觉基准，分离相机运动可见性增益与任务成功（`HCPLab-SYSU/BAVO-Bench` 已开源）
 - [Tacinf / Taco](../wiki/entities/paper-tacinf.md) — 配对 Sim2Real 触觉力评测基准，区分任务成功、目标力与测量力（`xiangixn/Taco` 已开源）
@@ -290,6 +291,7 @@ flowchart LR
 - [RoboLab-120（NVIDIA）](../wiki/entities/robolab.md) — arXiv v4 报告跨策略仿真与 RoboArena 真机排名 Spearman ρ=0.94；它是聚合排名相关，不意味着逐任务或绝对 SR 的可迁移性。
 - [RoboDojo](../wiki/entities/robodojo.md) 的 RealEval 云真机— 标准化真机侧的一种现成答案
 - [SIMPLE：人形全身移动操作仿真基准](../wiki/entities/paper-loco-manip-161-075-simple.md) — Stage 5 的人形策略 sim↔real 对照；须区分论文 v2 的 16 项与官网的 60 项口径，并核对有限任务的真机迁移证据。
+- [LocoManiLab：人形移动操作的仿真与真机对照](../wiki/entities/paper-locomanilab.md) — 三项匹配任务上，三种策略的平均排名在两域一致；场景是近似对应，且传送带任务成功判据不同，不能用仿真成功率直接估算真机通过率。
 - [World Models as Unit Tests：代码世界模型做控制程序回归测试](../wiki/entities/world-models-as-unit-tests.md) — 34 个程序的模型内成功率与原模拟器相关 r=0.974，但绝对成功率偏乐观，**尚无物理真机 sim↔real 校准**；作为 Stage 5 的反例边界读。
 - [Sim-to-Real 迁移下的策略评测](../wiki/entities/paper-sa-2508-11117-robot-policy-evaluation-for-sim-to-real-transfer.md) · [高斯重建做 real-to-sim 策略评测](../wiki/entities/paper-sa-2511-04665-real-to-sim-robot-policy-evaluation-with-gaussia.md)
 - [Sim2Real 纵深](depth-sim2real.md) · [Real2Sim 纵深](depth-real2sim.md) — 迁移侧与资产侧的展开版
