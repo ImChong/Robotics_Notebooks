@@ -190,6 +190,7 @@ flowchart TD
 
 ## 关联页面
 
+- [Dex-DAgger](./paper-dex-dagger.md)：以任务后训练的 GR00T 2 为基策略，用同数量示范和纠偏回合对照；69% 是六项特定真机任务的均值。
 - [ODEAction：无动作块的连续演化头](paper-odeaction.md) — 对照联合视频/动作预测与递归动作生成。
 - [Steel：异构机器人/任务仿真求解器](steel-newton-solver.md) — 跨本体数据与仿真吞吐的不同层。
 - [ToolDex：工具使用演示数据集](paper-tooldex.md) — 对照人类视频示范和工具接触标注。
