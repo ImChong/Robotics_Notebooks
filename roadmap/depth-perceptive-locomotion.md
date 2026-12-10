@@ -157,6 +157,8 @@ flowchart LR
 - [SOLE Searching](../wiki/entities/paper-sole-searching.md) — 用仿真落足生成支撑概率图并由机载 LiDAR/深度预测，供统一 G1 步态策略在稀疏支撑地形选落脚点，真机零样本验证
 - [Watch Your Step](../wiki/entities/paper-watch-your-step.md)（ETH LEG，arXiv:2610.29612）— 步进前通过 `FootPredictionSupervisor` 在线重训落脚点预测模型并查询高程片区给 PPO 行走策略；G1 `leggedrobotics/foothold-prediction-model` 已开源（含演示权重）
 
+- **动态障碍旁支：** [人形机器人视觉闪避与姿态恢复](../wiki/entities/paper-humanoid-boxing-defense.md) — 比较视觉触发的全身姿态恢复与静态地形选落脚点；不是同一个越障任务。
+
 ### 推荐做什么
 - 复现一个开源 parkour 工作（Extreme Parkour / humanoid parkour）在仿真里的训练
 - 对照 **端到端深度策略** 与 **规划引导 RL**（如 FastStair 的 foothold-tracking 预训练）：消融去掉高程图输入、去掉规划监督、去掉分速专家，看哪一环在楼梯上掉点最狠
