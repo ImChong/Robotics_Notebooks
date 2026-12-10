@@ -97,6 +97,7 @@ flowchart LR
 
 - [人形移动操作](../tasks/loco-manipulation.md)
 - [仿真到真机迁移流程](../methods/sim2real-transfer-workflow.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)
 
 ## 推荐继续阅读
 

@@ -8,7 +8,7 @@ tags:
   - loco-manipulation
   - oregon-state
 status: complete
-updated: 2026-11-29
+updated: 2026-12-10
 arxiv: "2609.17824"
 project: https://decmht.github.io/
 original:

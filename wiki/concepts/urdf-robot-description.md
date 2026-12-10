@@ -2,7 +2,7 @@
 type: concept
 tags: [robotics, urdf, kinematics, dynamics, modeling, ros]
 status: complete
-updated: 2026-11-28
+updated: 2026-12-10
 related:
   - ../entities/freecad.md
   - ../entities/pinocchio.md

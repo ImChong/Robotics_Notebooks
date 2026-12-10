@@ -2,7 +2,7 @@
 type: concept
 tags: [llm-agents, control-interface, vla, locomotion, manipulation, anthropic, safety, sim2real]
 status: complete
-updated: 2026-11-10
+updated: 2026-12-10
 related:
   - ../entities/agnes-harness.md
   - ../entities/anthropic-embody.md

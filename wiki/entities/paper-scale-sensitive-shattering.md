@@ -116,6 +116,7 @@ flowchart LR
 - [深度学习基础](../concepts/deep-learning-foundations.md)：训练、拟合与泛化背景。
 - [AI 基准评测](../methods/ai-benchmark-evaluation.md)：指标口径、样本和模型比较。
 - [机器人策略学习](../methods/robot-policy-learning.md)：落到策略评估时要检查的数据条件。
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：将理论可评测性边界纳入具身评测基准选型对照。
 
 ## 参考来源
 

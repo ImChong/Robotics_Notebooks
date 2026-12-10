@@ -97,6 +97,7 @@ sequenceDiagram
 
 - [模仿学习](../methods/imitation-learning.md)
 - [机器人操作](../tasks/manipulation.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)
 
 ## 参考来源
 

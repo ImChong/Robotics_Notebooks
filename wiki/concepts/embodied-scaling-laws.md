@@ -2,7 +2,7 @@
 type: concept
 tags: [scaling-laws, data-engine, foundation-policy, machine-learning]
 status: complete
-updated: 2026-11-23
+updated: 2026-12-10
 related:
   - ./bitter-lesson.md
   - ./open-x-embodiment.md

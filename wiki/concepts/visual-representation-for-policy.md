@@ -9,7 +9,7 @@ tags:
   - vla
   - deep-learning
 status: complete
-updated: 2026-11-21
+updated: 2026-12-10
 related:
   - ../queries/robot-perception-stack-selection-loop.md
   - ./vision-backbones.md

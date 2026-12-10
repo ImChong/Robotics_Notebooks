@@ -12,7 +12,7 @@ tags:
   - pku
   - phi-institute
 status: complete
-updated: 2026-09-20
+updated: 2026-12-10
 arxiv: "2609.16644"
 related:
   - ../concepts/world-action-models.md

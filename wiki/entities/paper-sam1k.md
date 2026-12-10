@@ -119,6 +119,8 @@ SAM1K 的价值是以相同基础权重缩小每对象的计算范围，而不�
 - [SAM 2](paper-sam2.md)
 - [SAM 3](paper-sam3.md)
 - [机器人视觉感知](../methods/robot-visual-perception.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)
+- [机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md)
 
 ## 推荐继续阅读
 

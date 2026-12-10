@@ -113,6 +113,7 @@ sequenceDiagram
 
 - [仿真到真机流程](../methods/sim2real-transfer-workflow.md)
 - [机器人策略学习](../methods/robot-policy-learning.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)
 
 ## 参考来源
 
