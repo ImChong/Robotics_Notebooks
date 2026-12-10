@@ -2,7 +2,9 @@
 type: entity
 tags: [robotis, nvidia, ai-worker, isaac-ros, cumotion, moveit, manipulation, nvblox, ros2, open-source]
 status: complete
-updated: 2026-09-24
+updated: 2026-12-10
+original:
+  - ../../sources/sites/robotis_aiworker_isaac_cumotion_technical_story.md
 related:
   - ./robotis-ai-worker.md
   - ./robotis.md

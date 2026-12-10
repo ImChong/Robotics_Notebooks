@@ -2,7 +2,9 @@
 type: entity
 tags: [vla, dexmal, flow-matching, foundation-model, manipulation, navigation, cross-embodiment, open-world, open-source, china-embodied-opensource]
 status: complete
-updated: 2026-11-05
+updated: 2026-12-10
+original:
+  - ../../sources/blogs/dexmal_dm05.md
 related:
   - ../methods/vla.md
   - ../methods/action-chunking.md

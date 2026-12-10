@@ -9,6 +9,8 @@
 - **关联仓库：** [ROBOTIS-GIT/cyclo_solution](https://github.com/ROBOTIS-GIT/cyclo_solution)（`cyclo_cumotion_bringup`、`cyclo_cumotion_moveit_config` 等）
 - **NVIDIA 组件：** [isaac_ros_cumotion](https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_cumotion)、Nvblox、robot segmenter、object attachment
 - **入库日期：** 2026-09-24
+- **核对范围：** ROBOTIS AI Worker × NVIDIA Isaac ROS cuMotion 官方 Technical Story 全文及 `ROBOTIS-GIT/cyclo_solution` / `NVIDIA-ISAAC-ROS/isaac_ros_cumotion` 集成说明
+- **通读：** 已完成
 - **一句话说明：** 在 **cyclo_solution** Docker 工作站上跑 **MoveIt 2 + cuMotion**，AI Worker 侧 ZED/D405 深度与关节状态上行；演示 **四阶段**：末端目标、**静态场景**、**Nvblox ESDF 动态障碍**、**携带物体 attachment** 碰撞感知规划。
 
 ## 开源核查（2026-09-24）

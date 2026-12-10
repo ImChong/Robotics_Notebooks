@@ -12,6 +12,8 @@
 - **核心论文：** P. Corke & J. Haviland, “Not your grandmother’s toolbox – the Robotics Toolbox reinvented for Python,” ICRA 2021, pp. 11357–11363；[IEEE Xplore](https://ieeexplore.ieee.org/document/9561366)
 - **许可：** MIT（仓库许可证）
 - **入库日期：** 2026-10-26
+- **核对范围：** `petercorke/robotics-toolbox-python@879fb36` 的 `README.md`、`pyproject.toml`、`src/roboticstoolbox/models/__init__.py`、`models/URDF/Panda.py`、`models/URDF/URDFRobot.py`、`robot/Robot.py`、`robot/RobotKinematics.py`、`ets/ETS.py`
+- **通读：** 已完成
 - **一句话说明：** 面向机器人研究与教育的 Python 工具箱，提供串联机械臂的建模、运动学、动力学与轨迹工具，也包含移动机器人规划、定位、建图和 SLAM 算法。
 
 ## 一手资料核查

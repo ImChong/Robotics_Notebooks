@@ -12,8 +12,10 @@ tags:
   - open-source
   - china-embodied-opensource
 status: complete
-updated: 2026-09-16
+updated: 2026-12-10
 arxiv: "2607.10383"
+original:
+  - ../../sources/papers/abot_n1_arxiv_2607_10383.md
 related:
   - ../tasks/vision-language-navigation.md
   - ../methods/vla.md

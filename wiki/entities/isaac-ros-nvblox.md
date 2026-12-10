@@ -2,7 +2,9 @@
 type: entity
 tags: [repo, nvidia, ros2, tsdf, esdf, mapping, nav2]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
+original:
+  - ../../sources/repos/isaac_ros_nvblox.md
 related:
   - ./robotis-ai-worker-isaac-cumotion.md
   - ../entities/isaac-ros-visual-slam.md
@@ -16,7 +18,9 @@ summary: "Isaac ROS Nvblox 用 GPU 维护 TSDF/ESDF 体素地图，为 Nav2 提�
 
 # Isaac ROS Nvblox
 
-**isaac_ros_nvblox**（[NVIDIA-ISAAC-ROS/isaac_ros_nvblox](https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_nvblox)）实现 **GPU 加速的 TSDF/ESDF 重建**，将深度/RGB-D/激光深度投影融合为 **3D 距离场**，并作为 **Nav2 局部代价地图** 的数据源之一。
+## 一句话定义
+
+**isaac_ros_nvblox**（[NVIDIA-ISAAC-ROS/isaac_ros_nvblox](https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_nvblox)）在 GPU 上维护 **TSDF/ESDF 3D 体素地图**，将深度/RGB-D/激光深度投影融合为距离场并发布给 Nav2 或运动规划器避障。
 
 ## 英文缩写速查
 
@@ -34,11 +38,22 @@ summary: "Isaac ROS Nvblox 用 GPU 维护 TSDF/ESDF 体素地图，为 Nav2 提�
 - **操作 ESDF**：cuMotion 可消费 Nvblox **ESDF** 做动态避障（例：[AI Worker × cuMotion](./robotis-ai-worker-isaac-cumotion.md)）。
 - 适合 **Jetson AMR**、仓储机器人等需要 **动态障碍** 更新的场景。
 
-## 核心结构/机制
+## 核心机制
 
-- **TSDF 融合**：多帧深度积分。
-- **ESDF 导出**：供规划器查询最近障碍距离。
-- **Nav2 集成**：通过 costmap 插件或桥接节点注入障碍层（以官方教程为准）。
+NvbloxNode 在 ROS 2 回调组中将深度/彩色图像入队，并在固定 tick 定时器中按 TF 查表对齐全局位姿，随后调用底层 `MultiMapper` 执行 TSDF 积分、体素衰减与 ESDF 更新，并周期切片输出 `DistanceMapSlice` 与占据栅格。
+
+```mermaid
+flowchart LR
+  SENS["深度/RGB-D + TF 位姿"] --> Q["NvbloxNode 队列与时间对齐"]
+  Q --> MM["MultiMapper (TSDF 积分与衰减)"]
+  MM --> ESDF["ESDF 更新与切片"]
+  ESDF --> OUT["DistanceMapSlice / Costmap / 规划器"]
+```
+
+## 工程实践
+
+- 先确认里程计/TF 全局位姿树的时间戳同步与频率匹配，再调 `integrate_depth_rate_hz`、`voxel_size` 与地图裁剪半径。
+- `nvblox_examples_bringup/launch/` 提供 `realsense_example`、`zed_example`、`os1_example` 与 `isaac_sim_example` 等预设启动文件作为配置基准。
 
 ## 常见误区或局限
 

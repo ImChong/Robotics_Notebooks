@@ -9,8 +9,10 @@ tags:
   - rl
   - unitree-b2w
 status: complete
-updated: 2026-11-01
+updated: 2026-12-10
 code: https://github.com/aCodeDog/legged-robots-manipulation
+original:
+  - ../../sources/repos/legged_robots_manipulation.md
 related:
   - ../tasks/loco-manipulation.md
   - ../entities/legged-gym.md
@@ -58,6 +60,20 @@ summary: "legged-robots-manipulation 是 (轮)足机器人移动操作仓库（I
 - **README / 核查：** README 称当前仓库为论文的部分实现、仍在建设，Isaac Lab 版本与端到端视觉版本为待办；项目页为 wheel-legged-loco-manipulation。
 - **差异与保留：** 仓库未声明 LICENSE 文件；内容是论文部分实现，不是完整复现。
 
+## 核心机制
+
+仓库在 `legged_gym`（`LeggedRobot` 基类 + Isaac Gym 物理仿真 + `rsl_rl` `OnPolicyRunner`）基础上扩展轮足/足式移动操作任务（`airbot`、`go2_arx`、`b2w_z1`、`aliengo_z1`、`b2w`）。在每个控制周期内，策略输出经裁剪后按 `decimation` 子步调用 `_compute_torques`——同时计算腿部 PD 力矩与机械臂 IK 目标位置——通过张量接口送入 `gym.simulate()`，再在 `post_physics_step` 中更新末端目标、计算奖励与观测。
+
+```mermaid
+flowchart LR
+  TR["task_registry (make_env / make_alg_runner)"] --> ENV["Airbot / LeggedRobot 环境"]
+  TR --> PPO["rsl_rl OnPolicyRunner"]
+  PPO -->|"actions"| ENV
+  ENV -->|"_compute_torques (PD + 机械臂 IK)"| SIM["Isaac Gym 物理步进"]
+  SIM -->|"DOF 与接触状态"| ENV
+  ENV -->|"obs / reward / reset"| PPO
+```
+
 ## 源码运行时序图
 
 入口：`python loco_manipulation_gym/scripts/train.py --task=airbot --rl_device=cuda:0`（先在 `loco_manipulation_gym/` 下 `pip install -e .`；依赖 Isaac Gym 与 rsl_rl）。图以 `airbot` 任务为例，其它任务共用 `LeggedRobot` 基类流程。
@@ -99,6 +115,16 @@ sequenceDiagram
 
 说明：README 的训练命令写作 `python tran.py`（拼写错误）且 `python train.py` 位于仓库根目录，但实际脚本位于 `loco_manipulation_gym/scripts/train.py`，以上以实际路径为准。
 
+## 工程实践
+
+- 先在 `loco_manipulation_gym/` 目录执行 `pip install -e .` 安装包并配置 Isaac Gym 与 `rsl_rl` 依赖，再使用实际路径 `python loco_manipulation_gym/scripts/train.py --task=airbot --rl_device=cuda:0`（注意 README 中命令行存在路径与拼写笔误）。
+- 区分各任务配置的腿部 PD 参数与机械臂 IK 目标耦合方式，切勿跳过仿真直接用于实机控制。
+
+## 局限
+
+- 本页基于 `aCodeDog/legged-robots-manipulation@adf97d3` 源码静态核对，未实际运行训练脚本或仿真验证。
+- 仓库为论文部分实现，Isaac Lab 版本与端到端视觉版本尚在待办清单中；且仓库未声明 `LICENSE` 文件，复用前需向作者确认授权条款。
+
 ## 关联页面
 
 - [loco-manipulation](../tasks/loco-manipulation.md)
@@ -113,3 +139,7 @@ sequenceDiagram
 - [wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md](../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md)
 - [原文（微信公众号）](https://mp.weixin.qq.com/s/pRGoPm41qYCNyHPWR6Dl6A)
 - 源码核对（2026-11-02）：aCodeDog/legged-robots-manipulation@adf97d3，读过 README.md（Installation、Train 段）、loco_manipulation_gym/scripts/train.py、loco_manipulation_gym/envs/__init__.py（任务注册段）、loco_manipulation_gym/utils/task_registry.py（make_env、make_alg_runner 段）、loco_manipulation_gym/envs/base/legged_robot.py（__init__、step、post_physics_step 段）、loco_manipulation_gym/envs/airbot/airbot_robot.py（step、post_physics_step、_compute_torques、compute_observations 段）；时序图依据以上文件，未运行代码。
+
+## 推荐继续阅读
+
+- [aCodeDog/legged-robots-manipulation 官方仓库](https://github.com/aCodeDog/legged-robots-manipulation)

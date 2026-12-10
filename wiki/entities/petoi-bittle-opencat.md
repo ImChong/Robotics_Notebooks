@@ -2,9 +2,11 @@
 type: entity
 tags: [quadruped, education, open-source, esp32, arduino]
 status: complete
-updated: 2026-11-01
+updated: 2026-12-10
 project_id: petoi-bittle-opencat
 code: https://github.com/PetoiCamp/OpenCat-Quadruped-Robot
+original:
+  - ../../sources/repos/opencat_quadruped_robot.md
 summary: "Petoi Bittle：掌上商业机器人狗，运行开源 OpenCat 框架（BiBoard + ESP32）；框架开源，硬件本身是成品套件而非开源 DIY 设计。"
 related:
   - ./quadruped-robot.md
@@ -13,6 +15,7 @@ related:
   - ../overview/robot-open-source-wechat-githubstore-18-projects.md
   - ../overview/quadruped-open-source-projects-technology-map.md
 sources:
+  - ../../sources/repos/opencat_quadruped_robot.md
   - ../../sources/blogs/wechat_githubstore_18_open_source_robot_projects.md
   - ../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md
 ---
@@ -37,26 +40,22 @@ sources:
 - 软件生态成熟，是「开源软件 + 商业硬件」类四足的代表，和全开源硬件项目形成对照。
 - 在微信文章《想进入机器人领域吗？学习这18个开源项目就够了》中排第 **7** 位。
 
-## 核心要点（据文章）
+## 核心机制
 
-- 硬件为成品套件（BiBoard + ESP32）；软件框架在 GitHub 完全开源，支持 Arduino IDE、Python 和图形化编程。
-- Bittle X 等版本有 9 个舵机关节，可完成行走、后空翻、自平衡等 35+ 动作。
-- 文章称 OpenCat 是 GitHub 上星标最高的四足框架之一，被大量学校和研究者使用；**硬件本身不是开源 DIY 设计**。
-
-## 工程实践
-
-- 学习重点放在 OpenCat 软件框架；需要改机械结构时不能指望官方图纸。
-- 以上规格与许可证均出自文章叙述，**未逐项核对官方仓库**；动手前请以官方 README/BOM 为准。
-
-## 机制与架构图
+OpenCat 固件在主循环中读取 MPU6050 姿态、执行跌倒恢复与任务队列调度，结合红外/串口指令将技能帧从 PROGMEM 或 I2C EEPROM 经零偏校准后驱动 PCA9685 舵机；上位机可通过 `serialMaster/ardSerial.py` 下发字符或二进制技能指令。现行 Bittle X / Nybble Q 等新一代硬件已迁移至 `OpenCatEsp32-Quadruped-Robot`。
 
 ```mermaid
 flowchart LR
     A["编程入口 (Arduino IDE / Python / 图形化)"] --> B["开源 OpenCat 软件框架"]
-    B --> C["主控硬件 (BiBoard + ESP32)"]
-    C --> D["Bittle 成品套件 (9 个舵机关节)"]
+    B --> C["主控硬件 (NyBoard / BiBoard + ESP32)"]
+    C --> D["Bittle 成品套件 (舵机关节 + IMU)"]
     D --> E["动作执行 (行走 / 后空翻 / 自平衡)"]
 ```
+
+## 工程实践
+
+- 学习重点放在 OpenCat 软件框架；`OpenCat-Quadruped-Robot` 面向 legacy NyBoard 平台，现行 Bittle X 硬件需前往 [OpenCatESP32](https://github.com/PetoiCamp/OpenCatEsp32-Quadruped-Robot)；需要改机械结构时不能指望官方全套硬件开源图纸。
+- 串口调试时可结合 `serialMaster/ardSerial.py` 与板载 EEPROM 零偏校准流程验证舵机方向与限位。
 
 ## 源码运行时序图
 
@@ -117,4 +116,5 @@ sequenceDiagram
 
 ## 参考来源
 
+- [opencat_quadruped_robot.md](../../sources/repos/opencat_quadruped_robot.md)
 - [wechat_githubstore_18_open_source_robot_projects.md](../../sources/blogs/wechat_githubstore_18_open_source_robot_projects.md)

@@ -3,7 +3,9 @@
 type: entity
 tags: [repo, slam, rgbd, ros, mapping, loop-closure, hku]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
+original:
+  - ../../sources/repos/rtabmap.md
 related:
   - ../entities/navigation2.md
   - ../comparisons/lidar-slam-lio-vio-selection.md
@@ -14,7 +16,9 @@ summary: "RTAB-Map 支持 RGB-D/立体/激光的多模态 SLAM 与记忆管理�
 
 # RTAB-Map
 
-**RTAB-Map** 以 **记忆管理（WM）** 处理长期建图与闭环，一套工具链覆盖采集到导航。
+## 一句话定义
+
+**RTAB-Map** 是支持 RGB-D、立体相机与激光雷达的多模态 SLAM 与建图框架，通过长短期 **记忆管理（WM）** 控图规模并完成闭环与位姿图优化。
 
 ## 英文缩写速查
 
@@ -33,13 +37,25 @@ summary: "RTAB-Map 支持 RGB-D/立体/激光的多模态 SLAM 与记忆管理�
 - **RGB-D 机器人常用**：TurtleBot 等历史生态。
 - **GUI 友好**：适合快速原型与数据集回放。
 
-## 核心结构/机制
+## 核心机制
 
 | 能力 | 说明 |
 |------|------|
 | **Multi-session** | 多会话建图 |
 | **Loop closure** | 词袋 + 图优化 |
 | **Navigation** | 可选与 move_base/Nav2 衔接 |
+
+```mermaid
+flowchart LR
+  IN["RGB-D / Stereo / LiDAR 传感器帧"] --> MEM["Memory (STM / WM / LTM 记忆管理)"]
+  MEM --> LC["BayesFilter 似然与闭环检测"]
+  LC --> OPT["位姿图优化与地图发布"]
+```
+
+## 工程实践
+
+- 大规模或长时运行场景需配置 STM 阈值与记忆转移策略，控制闭环检索与图优化开销；结合 ROS/ROS 2 导航栈时注意里程计协方差与话题重映射。
+- 独立 `consoleApp`（`tools/ConsoleApp/main.cpp`）适合离线数据集回放与记忆参数基线对照。
 
 ## 常见误区或局限
 

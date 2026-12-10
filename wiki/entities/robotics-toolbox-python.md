@@ -5,7 +5,9 @@ project: https://petercorke.github.io/robotics-toolbox-python/
 code: https://github.com/petercorke/robotics-toolbox-python
 tags: [software, python, robotics, kinematics, inverse-kinematics, dynamics, trajectory-generation, manipulation, mobile-robot, qut]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
+original:
+  - ../../sources/repos/robotics-toolbox-python.md
 related:
   - ../formalizations/forward-kinematics.md
   - ../formalizations/inverse-kinematics.md
@@ -20,7 +22,9 @@ summary: "Peter Corke 的 Python 机器人学工具箱，覆盖串联机械臂�
 
 # Robotics Toolbox for Python
 
-**一句话：** Robotics Toolbox for Python（RTB-P）是面向研究与教育的 Python 工具箱，用同一套可运行 API 表达机械臂与移动机器人的常见建模、运动学、动力学和规划算法。
+## 一句话定义
+
+Robotics Toolbox for Python（RTB-P）是面向研究与教育的 Python 工具箱，用统一的可运行 API 表达机械臂与移动机器人的建模、运动学、动力学和规划算法。
 
 ## 英文缩写速查
 
@@ -43,7 +47,7 @@ Peter Corke 的官方 QUT 学术主页将他列为 QUT 荣休杰出教授，并�
 - **模型入口灵活：** 官方 README 支持 DH 建模、URDF 导入和内置模型；示例包括 Franka Panda。
 - **同一工具箱兼顾移动机器人：** 除机械臂外，还提供运动模型、路径规划、定位、建图和 SLAM 的实现，适合课堂实验和小规模原型。
 
-## 核心结构与用法
+## 核心机制与用法
 
 | 模块 | 官方材料列出的能力 | 适合的使用阶段 |
 |------|------------------|----------------|

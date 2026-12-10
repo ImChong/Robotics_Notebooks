@@ -10,6 +10,8 @@
 - **一句话说明：** mike4192/spotMicro 是基于 ROS 的 Spot Micro 四足机器人运动控制源码：实现坐/站/姿态角/行走控制，并带 URDF、TF2 与里程计、SLAM 等配套。
 - **最近提交：** 2021-03-20
 - **核查：** 仓库可达（`git ls-remote`，浅克隆读 README，不运行代码）
+- **核对范围：** `mike4192/spotMicro@2a34f5d` 的 `README.md`、`spot_micro_launch/` 与 `spot_micro_motion_cmd/` launch 文件、`spot_micro_motion_cmd_node.cpp`、`spot_micro_motion_cmd.cpp`、`smfsm/spot_micro_{idle,stand,walk}.cpp`、`spotMicroKeyboardMove.py`
+- **通读：** 已完成
 - **文章星标（文章表述）：** 2043；分支 484
 - **沉淀到 wiki：** [`wiki/entities/spotmicro-ros-mike4192.md`](../../wiki/entities/spotmicro-ros-mike4192.md)
 

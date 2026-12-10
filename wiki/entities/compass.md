@@ -13,7 +13,9 @@ tags:
   - open-source
 status: complete
 arxiv: "2502.16372"
-updated: 2026-09-06
+updated: 2026-12-10
+original:
+  - ../../sources/repos/compass.md
 related:
   - ./isaac-lab.md
   - ./isaac-gr00t.md

@@ -15,6 +15,8 @@
   - <https://huggingface.co/datasets/jialei02/libero_merged_no_noops_20hz>
   - <https://huggingface.co/collections/jialei02/lawam-checkpoints>
 - **入库日期：** 2026-09-18
+- **核对范围：** `arXiv:2606.15768v1` HTML 全文（§1–§6 LaWM/LaWAM 方法、LIBERO/RoboTwin/真机实验、局限与结论及附录）及 `RLinf/LaWAM` 官方 README 与评测/训练脚本入口
+- **通读：** 已完成
 - **一句话说明：** 在冻结 DINOv3 潜空间用 **LaWM** 预测单帧 latent visual subgoal 条件 VLA 动作块，LIBERO **98.6%**、RoboTwin **91.22%**、真机 **90.0%** 均值，A100 每 chunk **187 ms**（相对像素 WAM 最高 **24×** 加速）；**LeRobot 原生集成**。
 
 ## 核心摘录（MVP）

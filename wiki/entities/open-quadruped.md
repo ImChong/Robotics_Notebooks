@@ -2,9 +2,11 @@
 type: entity
 tags: [quadruped, open-source, 3d-printing, teensy, inverse-kinematics]
 status: complete
-updated: 2026-11-01
+updated: 2026-12-10
 project_id: open-quadruped
 code: https://github.com/adham-elarabawy/open-quadruped
+original:
+  - ../../sources/repos/open_quadruped.md
 summary: "OpenQuadruped：全 3D 打印 12 自由度开源四足，Teensy 实时控制，Bezier 步态 + 6 轴身体姿态控制 + 自定义腿部逆运动学，MIT。"
 related:
   - ./quadruped-robot.md
@@ -14,6 +16,7 @@ related:
   - ../overview/robot-open-source-wechat-githubstore-18-projects.md
   - ../overview/quadruped-open-source-projects-technology-map.md
 sources:
+  - ../../sources/repos/open_quadruped.md
   - ../../sources/blogs/wechat_githubstore_18_open_source_robot_projects.md
   - ../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md
 ---
@@ -38,16 +41,14 @@ sources:
 - 软硬件（含 PCB）完整公开，是理解经典四足控制栈的好样本。
 - 在微信文章《想进入机器人领域吗？学习这18个开源项目就够了》中排第 **10** 位。
 
-## 核心要点（据文章）
+## 核心机制
 
-- 使用 Teensy 实时控制，提供 Bezier 曲线步态、完整 6 轴身体姿态控制和考虑偏移的自定义腿部逆运动学。
-- 仓库包含 STL/STEP、自定义 PCB Gerber、Teensy 固件和 ROS 仿真；MIT 许可。
-- 设计经过多次迭代（缩短身体、髋部集中执行器等）。
+OpenQuadruped 将机械 CAD（STL/STEP）、定制 12 舵机控制 PCB（Gerber）、ROS 仿真/控制节点与 Teensy 固件整合在同一仓库：`interface_process.py` 以 10 Hz 读取 `/joy` 输入，经 `BodyIKModel`（机身 6 轴变换生成 hip-to-foot 向量）与 `LegIKModel`（含机械偏移的 3-DoF 腿部逆解）计算 12 关节角，再经 `rosserial_python` 发往 Teensy `AdvServo` PWM 驱动层。
 
 ## 工程实践
 
-- 适合学习经典（非 RL）四足控制：逆运动学 + 步态生成 + 姿态控制。
-- 以上规格与许可证均出自文章叙述，**未逐项核对官方仓库**；动手前请以官方 README/BOM 为准。
+- 适合学习经典（非 RL）四足控制：逆运动学 + 步态生成 + 姿态控制；注意仓库 `interface_process.py` 中 `gait_mode` 分支尚未接入 `gait_planner.py`，实测闭环以 `body_mode` 6 轴姿态调节为主。
+- 若使用 `visualization/animate.py`，需留意 README 提示该可视化脚本尚未迁移到新控制库且俯仰/横滚存在已知问题。
 
 ## 机制与架构图
 
@@ -109,4 +110,5 @@ sequenceDiagram
 
 ## 参考来源
 
+- [open_quadruped.md](../../sources/repos/open_quadruped.md)
 - [wechat_githubstore_18_open_source_robot_projects.md](../../sources/blogs/wechat_githubstore_18_open_source_robot_projects.md)
