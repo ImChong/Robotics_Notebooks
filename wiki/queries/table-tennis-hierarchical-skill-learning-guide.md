@@ -3,7 +3,7 @@ title: 物理乒乓球分层技能学习选型指南
 type: query
 status: complete
 created: 2026-06-12
-updated: 2026-06-12
+updated: 2026-12-10
 summary: 在物理仿真乒乓球/体育动画中，何时采用 PhysicsPingPong 式「技能层 ASE 专家 + mixer + 策略层 CVAE」，与 SMPLOlympics 基线及单 ASE 路线如何分工。
 sources:
   - ../../sources/papers/table_tennis_strategy_skill_arxiv_2407_16210.md
@@ -77,7 +77,7 @@ PhysicsPingPong 用 **Unity 渲染 + Isaac Gym 仿真**，球拍刚体跟 VR 手
 ## 常见误判
 
 - **误判**：PhysicsPingPong 可替代 [SMPLOlympics](../entities/smplolympics.md) 统一 benchmark——前者是 **专项深化**（多技能+策略+VR），后者提供 **跨体育统一环境与基线**。
-- **误判**：等同人形机器人真机乒乓球——本栈面向 **物理角色动画**；与硬件 loco-manipulation 正交。
+- **误判**：等同人形机器人真机乒乓球——本栈面向 **物理角色动画**；与硬件 loco-manipulation 正交（人形真机/全身乒乓球可对照 [Versatile Humanoid Table Tennis](../entities/paper-notebook-towards-versatile-humanoid-table-tennis.md)、[From Hitter to Player](../entities/paper-from-hitter-to-player-humanoid-table-tennis.md) 与 [PingPongDuo](../entities/paper-pingpongduo.md)）。
 
 ## 关联页面
 
@@ -86,6 +86,8 @@ PhysicsPingPong 用 **Unity 渲染 + Isaac Gym 仿真**，球拍刚体跟 VR 手
 - [Imitation Learning](../methods/imitation-learning.md) — 技能层背景
 - [Teleoperation](../tasks/teleoperation.md) — VR 交互范式
 - [Locomotion](../tasks/locomotion.md) — 体育动画任务挂接
+- [Versatile Humanoid Table Tennis](../entities/paper-notebook-towards-versatile-humanoid-table-tennis.md) — 人形真机/全身乒乓球控制对照
+- [From Hitter to Player](../entities/paper-from-hitter-to-player-humanoid-table-tennis.md) — 面向对弈的真机人形乒乓球策略对照
 
 ## 参考来源
 

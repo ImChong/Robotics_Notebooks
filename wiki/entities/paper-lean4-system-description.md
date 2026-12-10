@@ -7,7 +7,7 @@ code_scope: "CADE-28 历史伴随代码 doc/BoolExpr.lean。"
 project_distinction: "独立 DOI 的 2021 系统论文；现行工具文档及 CLI 源码由 Lean 4 工具实体承载。"
 tags: [paper, microsoft, kit, formal-verification, programming-language, theorem-proving]
 status: complete
-updated: 2026-12-09
+updated: 2026-12-10
 summary: "CADE-28 论文介绍 Lean 4 自举、卫生宏、表化类型类搜索、可信内核、C 代码生成与增量编辑器。"
 original:
   - ../../sources/papers/lean4_cade_2021.md
@@ -89,6 +89,14 @@ sequenceDiagram
 ## 实验与评测
 
 §2 的例子证明在任意给定变量上下文中，`simplify` 保持 `denote`，而不是在有限样例上统计通过率。§3 的列表映射展示独占对象的内存复用；论文没有能据此推断现代版本延迟的完整性能表。
+
+## 对比
+
+| 架构维度 | Lean 4（自举 + 可扩展前端） | 传统 ITP / 分离式编译路线对照 | 论文依据 |
+|---|---|---|---|
+| **元编程与内核边界** | 卫生宏与 tactic 可由用户扩展并编译为原生插件，声明核验严格收敛至小型可信内核（支持导出独立检查） | 自动化脚本与核心语言割裂，或前端直接参与可信基扩展 | §§1–2, §5 |
+| **证明与执行一体化** | 擦除证明转 IR 生成 C，结合 FBIP 引用计数实现独占对象原地复用 | 证明器与严格求值通用语言分离，或缺乏纯函数语义下的原地更新 | §3 |
+| **交互反馈** | 增量 LSP 返回中间证明状态与诊断 | 批处理式整文件重检，交互粒度较粗 | §§4–5 |
 
 ## 结论
 

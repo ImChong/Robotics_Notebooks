@@ -2,7 +2,7 @@
 type: concept
 tags: [simulation, evaluation, foundation-model, closed-loop, real-to-sim, benchmarking]
 status: complete
-updated: 2026-11-28
+updated: 2026-12-10
 related:
   - ../entities/deepinsight.md
   - ../entities/insight-bench.md
@@ -165,6 +165,7 @@ flowchart TB
 - [RoboDojo](../entities/robodojo.md) — Isaac 异构并行 + RealEval 真机的统一评测栈工程样本
 - [WWSimBench](../entities/wwsimbench.md) — 无问芯穹 HF 公开 USD 资产（线缆/铰链/三场景）；无官方 runner
 - [RoboFQE](../entities/paper-robofqe.md) — rollout 式评估的离线替代：DINOv3 编码 + 学得终端成功标注器做拟合 Q 评估
+- [RLE-Bench](../entities/rle-bench.md) — 面向编程智能体的仿真机器人学习工程基准（51 任务 / 9 族 / 4 条工作流），区分原始评分、verifier reward 与交互成功率
 
 ## 推荐继续阅读
 

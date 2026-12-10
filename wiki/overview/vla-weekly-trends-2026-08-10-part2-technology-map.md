@@ -2,7 +2,7 @@
 type: overview
 tags: [overview, survey, vla, technology-map, duomo-space]
 status: complete
-updated: 2026-10-03
+updated: 2026-12-10
 related:
   - ../entities/paper-galaxea-g05.md
   - ../entities/paper-stellavla-structured-icl-vla.md
@@ -72,7 +72,7 @@ flowchart TD
 
 ### 架构 · 平台 · 对齐
 
-- [RLinf-VLA](../entities/paper-rlinf-vla.md) — arXiv:2510.06710
+- [RLinf-VLA](../entities/paper-rlinf-vla.md) — arXiv:2510.06710（v3 全文已核对：ManiSkill/LIBERO/RoboTwin 与吞吐加速边界见详情页）
 - [G0.5](../entities/paper-galaxea-g05.md) — arXiv:2608.11739（复用）
 - [StellaVLA](../entities/paper-stellavla-structured-icl-vla.md) — arXiv:2608.11671（复用）
 - [XCoT-VLA](../entities/paper-xcot-vla-driving.md) — arXiv:2608.10976

@@ -2,7 +2,7 @@
 type: method
 tags: [humanoid, motion, control]
 status: complete
-updated: 2026-12-06
+updated: 2026-12-10
 summary: "使人形机器人在动态和接触约束下追踪时间对齐的参考全身运动，而非只重放关节角。"
 sources:
   - ../../sources/papers/beyondmimic_reading_arxiv_2508_08241.md
@@ -68,6 +68,8 @@ flowchart LR
 - [HoloMotion-1.5](../entities/paper-holomotion-1-5.md)：共享通才与残差专家的训练预算、参考库覆盖及三个跟踪评测口径。
 
 - [ALV](../entities/paper-alv.md)：用全身跟踪器检查动作词表的可执行性，再以语言与视觉训练流式重规划。
+
+- [SParseToBody](../entities/paper-sparsetobody.md)：冻结稀疏全身跟踪器（骨盆、躯干朝向、双腕与双踝）配合上层智能体闭环计划改写与起点重放验收。
 
 - [全身跟踪管线](../concepts/whole-body-tracking-pipeline.md)
 - [GMR 重定向](motion-retargeting-gmr.md)

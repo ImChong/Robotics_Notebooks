@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, recursive-self-improvement, llm-agents, reinforcement-learning, tencent, nus, umd]
 status: complete
-updated: 2026-12-09
+updated: 2026-12-10
 project_id: terminal-rsi
 arxiv: "2610.22192"
 project: https://jyyang26.github.io/terminal-rsi/
@@ -124,6 +124,14 @@ sequenceDiagram
 | SWR100 成功率 | 3.00% | 6.00% |
 
 SWR100 在 RPR-1 已达 6.00%，后两阶段持平。固定 4,352 条轨迹的失败奖励份额从 50.09% 降至 28.72%，只反映重算奖励，不能当成独立训练消融。
+
+## 对比
+
+| 对照维度 | Terminal-RSI-27B（RSR + RPR 两轮交替） | Qwen3.8-27B 底座 / 对照说明 | 论文实测口径（Mean@3） |
+|---|---|---|---|
+| **Terminal-Bench 四套件宏平均** | **50.58%**（2.1 `86.52%` / 3.0 `16.95%` / 4.0 `19.84%` / Hard `79.00%`） | **20.68%**（2.1 `51.70%` / 3.0 `0.00%` / 4.0 `0.00%` / Hard `31.00%`） | 表 2 五个保留版本三次独立评测算术平均 |
+| **LHTB 长程任务与 SWR100** | LHTB 平均过程分 `0.37`、严格完成 `5/46`；SWR100 `6.00%` | LHTB 平均过程分 `0.21`、严格完成 `0/46`；SWR100 `3.00%` | SWR100 在 RPR-1 已达 `6.00%`，后两阶段持平 |
+| **vs 直接 PPO 与阶段消融** | 交替监督重写（RSR）与继承 critic 的策略精炼（RPR） | 作者单列历史直接 PPO 对照，但未计入等量总探索与监督成本 | 不能拆解为 TB-GAE、critic 传递或 SPR 单项独立增益 |
 
 ## 结论
 
