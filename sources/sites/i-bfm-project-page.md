@@ -23,3 +23,7 @@
 
 - [project-i-bfm](../../wiki/entities/paper-i-bfm.md)
 - [paper-i-bfm](../../wiki/entities/paper-i-bfm.md)
+
+## 2026-12-10 代码分发更新
+
+[固定版本](https://github.com/Roboparty/I-BFM-Code/tree/4f19b33a88efaf82fefdab0bc3387747e1f9489b) 已含 G1 真机 Carry 部署与 RP1 训练文档，详见 [源码归档](../repos/i-bfm-code.md)。仍保留论文和网站各自的数据口径。
