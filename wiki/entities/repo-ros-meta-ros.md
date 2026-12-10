@@ -8,6 +8,7 @@ tags:
 - github
 summary: ros/meta-ros 的独立仓库级详情；本站归类为机器人接口与驱动，记录其上游入口、可见文档及验证边界。
 code: https://github.com/ros/meta-ros
+repository_owner: ros
 original:
 - ../../sources/repos/repo-ros-meta-ros.md
 sources:

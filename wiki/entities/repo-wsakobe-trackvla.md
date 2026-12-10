@@ -8,6 +8,7 @@ tags:
 - github
 summary: ShaoanWang/TrackVLA 的独立仓库级详情；本站归类为视觉语言动作，记录其上游入口、可见文档及验证边界。
 code: https://github.com/ShaoanWang/TrackVLA
+repository_owner: ShaoanWang
 original:
 - ../../sources/repos/repo-wsakobe-trackvla.md
 sources:

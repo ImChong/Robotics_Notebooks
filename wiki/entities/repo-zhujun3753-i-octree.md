@@ -8,6 +8,7 @@ tags:
 - github
 summary: zhujun3753/i-octree 的独立仓库级详情；本站归类为场景建图与重建，记录其上游入口、可见文档及验证边界。
 code: https://github.com/zhujun3753/i-octree
+repository_owner: zhujun3753
 original:
 - ../../sources/repos/repo-zhujun3753-i-octree.md
 sources:

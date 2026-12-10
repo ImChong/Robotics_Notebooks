@@ -8,6 +8,7 @@ tags:
 - github
 summary: SlamMate/CDS-SLAM-Semantic-mapping-in-dynamic-environment 的独立仓库级详情；本站归类为同步定位与建图，记录其上游入口、可见文档及验证边界。
 code: https://github.com/SlamMate/CDS-SLAM-Semantic-mapping-in-dynamic-environment
+repository_owner: SlamMate
 original:
 - ../../sources/repos/repo-slammate-cds-slam-semantic-mapping-in-dynamic-environment.md
 sources:

@@ -8,6 +8,7 @@ tags:
 - github
 summary: Tsinghua-MARS-Lab/StateTransformer 的独立仓库级详情；本站归类为强化学习，记录其上游入口、可见文档及验证边界。
 code: https://github.com/Tsinghua-MARS-Lab/StateTransformer
+repository_owner: Tsinghua-MARS-Lab
 original:
 - ../../sources/repos/repo-tsinghua-mars-lab-statetransformer.md
 sources:

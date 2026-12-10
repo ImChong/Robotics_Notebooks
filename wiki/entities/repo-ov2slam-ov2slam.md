@@ -8,6 +8,7 @@ tags:
 - github
 summary: ov2slam/ov2slam 的独立仓库级详情；本站归类为同步定位与建图，记录其上游入口、可见文档及验证边界。
 code: https://github.com/ov2slam/ov2slam
+repository_owner: ov2slam
 original:
 - ../../sources/repos/repo-ov2slam-ov2slam.md
 sources:

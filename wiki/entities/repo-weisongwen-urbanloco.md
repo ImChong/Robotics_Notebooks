@@ -8,6 +8,7 @@ tags:
 - github
 summary: weisongwen/UrbanLoco 的独立仓库级详情；本站归类为多传感器估计，记录其上游入口、可见文档及验证边界。
 code: https://github.com/weisongwen/UrbanLoco
+repository_owner: weisongwen
 original:
 - ../../sources/repos/repo-weisongwen-urbanloco.md
 sources:

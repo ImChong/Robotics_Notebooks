@@ -8,6 +8,7 @@ tags:
 - github
 summary: Factor-Robotics/Roller-Coaster-SLAM-Dataset 的独立仓库级详情；本站归类为同步定位与建图，记录其上游入口、可见文档及验证边界。
 code: https://github.com/Factor-Robotics/Roller-Coaster-SLAM-Dataset
+repository_owner: Factor-Robotics
 original:
 - ../../sources/repos/repo-factor-robotics-roller-coaster-slam-dataset.md
 sources:

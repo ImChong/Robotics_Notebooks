@@ -8,6 +8,7 @@ tags:
 - github
 summary: zhanghengsjtu/mobile_manipulator_ros_simulation 的独立仓库级详情；本站归类为示范与机械臂操作，记录其上游入口、可见文档及验证边界。
 code: https://github.com/zhanghengsjtu/mobile_manipulator_ros_simulation
+repository_owner: zhanghengsjtu
 original:
 - ../../sources/repos/repo-zhanghengsjtu-mobile-manipulator-ros-simulation.md
 sources:

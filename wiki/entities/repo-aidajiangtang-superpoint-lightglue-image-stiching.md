@@ -8,6 +8,7 @@ tags:
 - github
 summary: AIDajiangtang/Superpoint-LightGlue-Image-Stiching 的独立仓库级详情；本站归类为感知与视觉估计，记录其上游入口、可见文档及验证边界。
 code: https://github.com/AIDajiangtang/Superpoint-LightGlue-Image-Stiching
+repository_owner: AIDajiangtang
 original:
 - ../../sources/repos/repo-aidajiangtang-superpoint-lightglue-image-stiching.md
 sources:

@@ -8,6 +8,7 @@ tags:
 - github
 summary: ApolloAuto/apollo 的独立仓库级详情；本站归类为自动驾驶，记录其上游入口、可见文档及验证边界。
 code: https://github.com/ApolloAuto/apollo
+repository_owner: ApolloAuto
 original:
 - ../../sources/repos/repo-apolloauto-apollo.md
 sources:

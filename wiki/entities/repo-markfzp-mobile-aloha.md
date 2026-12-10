@@ -8,6 +8,7 @@ tags:
 - github
 summary: MarkFzp/mobile-aloha 的独立仓库级详情；本站归类为示范与机械臂操作，记录其上游入口、可见文档及验证边界。
 code: https://github.com/MarkFzp/mobile-aloha
+repository_owner: MarkFzp
 original:
 - ../../sources/repos/repo-markfzp-mobile-aloha.md
 sources:

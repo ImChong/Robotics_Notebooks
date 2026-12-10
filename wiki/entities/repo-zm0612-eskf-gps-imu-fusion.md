@@ -8,6 +8,7 @@ tags:
 - github
 summary: zm0612/eskf-gps-imu-fusion 的独立仓库级详情；本站归类为多传感器估计，记录其上游入口、可见文档及验证边界。
 code: https://github.com/zm0612/eskf-gps-imu-fusion
+repository_owner: zm0612
 original:
 - ../../sources/repos/repo-zm0612-eskf-gps-imu-fusion.md
 sources:

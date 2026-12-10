@@ -8,6 +8,7 @@ tags:
 - github
 summary: ashishpatel26/500-AI-Machine-learning-Deep-learning-Computer-vision-NLP-Projects-with-code 的独立仓库级详情；本站归类为学习资源与工程复现，记录其上游入口、可见文档及验证边界。
 code: https://github.com/ashishpatel26/500-AI-Machine-learning-Deep-learning-Computer-vision-NLP-Projects-with-code
+repository_owner: ashishpatel26
 original:
 - ../../sources/repos/repo-ashishpatel26-500-ai-machine-learning-deep-learning-computer-vision-nlp-projects-with-code.md
 sources:

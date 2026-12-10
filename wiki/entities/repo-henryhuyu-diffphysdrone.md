@@ -8,6 +8,7 @@ tags:
 - github
 summary: HenryHuYu/DiffPhysDrone 的独立仓库级详情；本站归类为航空机器人，记录其上游入口、可见文档及验证边界。
 code: https://github.com/HenryHuYu/DiffPhysDrone
+repository_owner: HenryHuYu
 original:
 - ../../sources/repos/repo-henryhuyu-diffphysdrone.md
 sources:

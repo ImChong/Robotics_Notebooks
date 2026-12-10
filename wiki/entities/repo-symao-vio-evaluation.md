@@ -8,6 +8,7 @@ tags:
 - github
 summary: symao/vio_evaluation 的独立仓库级详情；本站归类为多传感器估计，记录其上游入口、可见文档及验证边界。
 code: https://github.com/symao/vio_evaluation
+repository_owner: symao
 original:
 - ../../sources/repos/repo-symao-vio-evaluation.md
 sources:

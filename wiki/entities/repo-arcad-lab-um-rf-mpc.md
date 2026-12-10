@@ -8,6 +8,7 @@ tags:
 - github
 summary: ARCaD-Lab-UM/RF-MPC 的独立仓库级详情；本站归类为四足平台与控制，记录其上游入口、可见文档及验证边界。
 code: https://github.com/ARCaD-Lab-UM/RF-MPC
+repository_owner: ARCaD-Lab-UM
 original:
 - ../../sources/repos/repo-arcad-lab-um-rf-mpc.md
 sources:

@@ -8,6 +8,7 @@ tags:
 - github
 summary: ARK-Electronics/ROS2_PX4_Offboard_Example 的独立仓库级详情；本站归类为航空机器人，记录其上游入口、可见文档及验证边界。
 code: https://github.com/ARK-Electronics/ROS2_PX4_Offboard_Example
+repository_owner: ARK-Electronics
 original:
 - ../../sources/repos/repo-ark-electronics-ros2-px4-offboard-example.md
 sources:

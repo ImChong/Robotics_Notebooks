@@ -8,6 +8,7 @@ tags:
 - github
 summary: Zhefan-Xu/NavRL 的独立仓库级详情；本站归类为移动机器人导航，记录其上游入口、可见文档及验证边界。
 code: https://github.com/Zhefan-Xu/NavRL
+repository_owner: Zhefan-Xu
 original:
 - ../../sources/repos/repo-zhefan-xu-navrl.md
 sources:

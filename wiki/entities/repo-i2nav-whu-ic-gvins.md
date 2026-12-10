@@ -8,6 +8,7 @@ tags:
 - github
 summary: i2Nav-WHU/IC-GVINS 的独立仓库级详情；本站归类为多传感器估计，记录其上游入口、可见文档及验证边界。
 code: https://github.com/i2Nav-WHU/IC-GVINS
+repository_owner: i2Nav-WHU
 original:
 - ../../sources/repos/repo-i2nav-whu-ic-gvins.md
 sources:

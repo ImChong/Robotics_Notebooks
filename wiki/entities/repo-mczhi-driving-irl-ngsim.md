@@ -8,6 +8,7 @@ tags:
 - github
 summary: MCZhi/Driving-IRL-NGSIM 的独立仓库级详情；本站归类为自动驾驶，记录其上游入口、可见文档及验证边界。
 code: https://github.com/MCZhi/Driving-IRL-NGSIM
+repository_owner: MCZhi
 original:
 - ../../sources/repos/repo-mczhi-driving-irl-ngsim.md
 sources:

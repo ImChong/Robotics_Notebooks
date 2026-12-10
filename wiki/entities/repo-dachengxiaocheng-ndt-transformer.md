@@ -8,6 +8,7 @@ tags:
 - github
 summary: dachengxiaocheng/NDT-Transformer 的独立仓库级详情；本站归类为同步定位与建图，记录其上游入口、可见文档及验证边界。
 code: https://github.com/dachengxiaocheng/NDT-Transformer
+repository_owner: dachengxiaocheng
 original:
 - ../../sources/repos/repo-dachengxiaocheng-ndt-transformer.md
 sources:

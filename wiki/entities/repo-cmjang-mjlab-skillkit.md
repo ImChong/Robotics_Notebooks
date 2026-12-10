@@ -8,6 +8,7 @@ tags:
 - github
 summary: cmjang/mjlab-skillkit 的独立仓库级详情；本站归类为智能体与开发工作流，记录其上游入口、可见文档及验证边界。
 code: https://github.com/cmjang/mjlab-skillkit
+repository_owner: cmjang
 original:
 - ../../sources/repos/repo-cmjang-mjlab-skillkit.md
 sources:

@@ -8,6 +8,7 @@ tags:
 - github
 summary: Renforce-Dynamics/beyondAMP 的独立仓库级详情；本站归类为人形全身控制，记录其上游入口、可见文档及验证边界。
 code: https://github.com/Renforce-Dynamics/beyondAMP
+repository_owner: Renforce-Dynamics
 original:
 - ../../sources/repos/repo-renforce-dynamics-beyondamp.md
 sources:

@@ -8,6 +8,7 @@ tags:
 - github
 summary: nvidia-isaac/nvblox 的独立仓库级详情；本站归类为场景建图与重建，记录其上游入口、可见文档及验证边界。
 code: https://github.com/nvidia-isaac/nvblox
+repository_owner: nvidia-isaac
 original:
 - ../../sources/repos/repo-nvidia-isaac-nvblox.md
 sources:

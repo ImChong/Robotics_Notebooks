@@ -8,6 +8,7 @@ tags:
 - github
 summary: aau-cns/insane_dataset_tools 的独立仓库级详情；本站归类为多传感器估计，记录其上游入口、可见文档及验证边界。
 code: https://github.com/aau-cns/insane_dataset_tools
+repository_owner: aau-cns
 original:
 - ../../sources/repos/repo-aau-cns-insane-dataset-tools.md
 sources:

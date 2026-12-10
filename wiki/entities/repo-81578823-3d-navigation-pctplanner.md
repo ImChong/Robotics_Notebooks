@@ -8,6 +8,7 @@ tags:
 - github
 summary: 81578823/3D_navigation_PCTplanner 的独立仓库级详情；本站归类为移动机器人导航，记录其上游入口、可见文档及验证边界。
 code: https://github.com/81578823/3D_navigation_PCTplanner
+repository_owner: 81578823
 original:
 - ../../sources/repos/repo-81578823-3d-navigation-pctplanner.md
 sources:

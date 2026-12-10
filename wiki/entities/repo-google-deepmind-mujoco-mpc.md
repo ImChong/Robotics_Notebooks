@@ -8,6 +8,7 @@ tags:
 - github
 summary: google-deepmind/mujoco_mpc 的独立仓库级详情；本站归类为工程工具与库，记录其上游入口、可见文档及验证边界。
 code: https://github.com/google-deepmind/mujoco_mpc
+repository_owner: google-deepmind
 original:
 - ../../sources/repos/repo-google-deepmind-mujoco-mpc.md
 sources:

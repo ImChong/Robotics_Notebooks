@@ -8,6 +8,7 @@ tags:
 - github
 summary: JokerJohn/LIO_SAM_6AXIS 的独立仓库级详情；本站归类为同步定位与建图，记录其上游入口、可见文档及验证边界。
 code: https://github.com/JokerJohn/LIO_SAM_6AXIS
+repository_owner: JokerJohn
 original:
 - ../../sources/repos/repo-jokerjohn-lio-sam-6axis.md
 sources:

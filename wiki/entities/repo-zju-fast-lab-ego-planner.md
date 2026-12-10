@@ -8,6 +8,7 @@ tags:
 - github
 summary: ZJU-FAST-Lab/ego-planner 的独立仓库级详情；本站归类为航空机器人，记录其上游入口、可见文档及验证边界。
 code: https://github.com/ZJU-FAST-Lab/ego-planner
+repository_owner: ZJU-FAST-Lab
 original:
 - ../../sources/repos/repo-zju-fast-lab-ego-planner.md
 sources:

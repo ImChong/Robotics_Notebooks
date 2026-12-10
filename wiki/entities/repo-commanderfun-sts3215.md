@@ -8,6 +8,7 @@ tags:
 - github
 summary: commanderfun/STS3215 的独立仓库级详情；本站归类为桌面机械臂平台，记录其上游入口、可见文档及验证边界。
 code: https://github.com/commanderfun/STS3215
+repository_owner: commanderfun
 original:
 - ../../sources/repos/repo-commanderfun-sts3215.md
 sources:

@@ -8,6 +8,7 @@ tags:
 - github
 summary: pal-robotics/tiago_simulation 的独立仓库级详情；本站归类为机器人仿真，记录其上游入口、可见文档及验证边界。
 code: https://github.com/pal-robotics/tiago_simulation
+repository_owner: pal-robotics
 original:
 - ../../sources/repos/repo-pal-robotics-tiago-simulation.md
 sources:

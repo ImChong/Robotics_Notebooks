@@ -8,6 +8,7 @@ tags:
 - github
 summary: Robotics-STAR-Lab/REMANI-Planner 的独立仓库级详情；本站归类为示范与机械臂操作，记录其上游入口、可见文档及验证边界。
 code: https://github.com/Robotics-STAR-Lab/REMANI-Planner
+repository_owner: Robotics-STAR-Lab
 original:
 - ../../sources/repos/repo-robotics-star-lab-remani-planner.md
 sources:

@@ -8,6 +8,7 @@ tags:
 - github
 summary: shaheenbharwani/sim2real-3d-printed-quadruped 的独立仓库级详情；本站归类为四足平台与控制，记录其上游入口、可见文档及验证边界。
 code: https://github.com/shaheenbharwani/sim2real-3d-printed-quadruped
+repository_owner: shaheenbharwani
 original:
 - ../../sources/repos/repo-shaheenbharwani-sim2real-3d-printed-quadruped.md
 sources:

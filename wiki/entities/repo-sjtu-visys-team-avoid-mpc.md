@@ -8,6 +8,7 @@ tags:
 - github
 summary: SJTU-ViSYS-team/Avoid-MPC 的独立仓库级详情；本站归类为航空机器人，记录其上游入口、可见文档及验证边界。
 code: https://github.com/SJTU-ViSYS-team/Avoid-MPC
+repository_owner: SJTU-ViSYS-team
 original:
 - ../../sources/repos/repo-sjtu-visys-team-avoid-mpc.md
 sources:

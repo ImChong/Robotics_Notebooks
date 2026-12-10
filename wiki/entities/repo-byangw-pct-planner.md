@@ -8,6 +8,7 @@ tags:
 - github
 summary: byangw/PCT_planner 的独立仓库级详情；本站归类为移动机器人导航，记录其上游入口、可见文档及验证边界。
 code: https://github.com/byangw/PCT_planner
+repository_owner: byangw
 original:
 - ../../sources/repos/repo-byangw-pct-planner.md
 sources:

@@ -8,6 +8,7 @@ tags:
 - github
 summary: agilexrobotics/Agilex-College 的独立仓库级详情；本站归类为学习资源与工程复现，记录其上游入口、可见文档及验证边界。
 code: https://github.com/agilexrobotics/Agilex-College
+repository_owner: agilexrobotics
 original:
 - ../../sources/repos/repo-agilexrobotics-agilex-college.md
 sources:

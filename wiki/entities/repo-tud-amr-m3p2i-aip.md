@@ -8,6 +8,7 @@ tags:
 - github
 summary: tud-amr/m3p2i-aip 的独立仓库级详情；本站归类为示范与机械臂操作，记录其上游入口、可见文档及验证边界。
 code: https://github.com/tud-amr/m3p2i-aip
+repository_owner: tud-amr
 original:
 - ../../sources/repos/repo-tud-amr-m3p2i-aip.md
 sources:

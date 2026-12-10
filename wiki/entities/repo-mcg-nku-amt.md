@@ -8,6 +8,7 @@ tags:
 - github
 summary: MCG-NKU/AMT 的独立仓库级详情；本站归类为感知与视觉估计，记录其上游入口、可见文档及验证边界。
 code: https://github.com/MCG-NKU/AMT
+repository_owner: MCG-NKU
 original:
 - ../../sources/repos/repo-mcg-nku-amt.md
 sources:

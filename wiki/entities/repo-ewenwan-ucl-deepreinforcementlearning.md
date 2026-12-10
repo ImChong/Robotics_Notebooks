@@ -8,6 +8,7 @@ tags:
 - github
 summary: Ewenwan/UCL-DeepReinforcementLearning 的独立仓库级详情；本站归类为学习资源与工程复现，记录其上游入口、可见文档及验证边界。
 code: https://github.com/Ewenwan/UCL-DeepReinforcementLearning
+repository_owner: Ewenwan
 original:
 - ../../sources/repos/repo-ewenwan-ucl-deepreinforcementlearning.md
 sources:

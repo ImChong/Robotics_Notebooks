@@ -8,6 +8,7 @@ tags:
 - github
 summary: legalaspro/so101-ros-physical-ai 的独立仓库级详情；本站归类为桌面机械臂平台，记录其上游入口、可见文档及验证边界。
 code: https://github.com/legalaspro/so101-ros-physical-ai
+repository_owner: legalaspro
 original:
 - ../../sources/repos/repo-legalaspro-so101-ros-physical-ai.md
 sources:

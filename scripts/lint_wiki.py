@@ -2,7 +2,7 @@
 """
 lint_wiki.py — 自动化 wiki 健康检查脚本
 基于 Karpathy LLM Wiki 模式，检测以下问题：
-  1. 孤儿页（无其他 wiki 页面链接到它）
+  1. 孤儿页（无其他已收录页面链接到它）
   2. 缺少"关联页面"或"关联"区块的页面
   3. 缺少"参考来源"区块的页面
   4. 缺少"英文缩写速查"区块的页面（信息型 backlog；新建/大幅改写页须补齐）
@@ -1427,13 +1427,18 @@ def _build_link_index(
     inbound: dict[Path, list[Path]] = {p.resolve(): [] for p in pages}
     broken_links: dict[Path, list[str]] = {}
 
-    for page in pages:
+    from export_minimal import collect_paths
+
+    # Active export pages (e.g. repository and paper reference indexes)
+    # are genuine navigation sources, just like wiki pages.
+    sources = dict.fromkeys([*pages, *collect_paths(REPO_ROOT)])
+    for page in sources:
         content = _read_page_text(page)
         links = extract_internal_links(content, page)
         for target in links:
             if target in page_set:
                 inbound[target].append(page.resolve())
-            elif not target.exists():
+            elif page.resolve() in page_set and not target.exists():
                 broken_links.setdefault(page.resolve(), []).append(
                     str(target.relative_to(REPO_ROOT))
                     if target.is_relative_to(REPO_ROOT)
@@ -2929,6 +2934,14 @@ def _check_perception_stack_crosslink(pages: list[Path], results: dict[str, Any]
             results["perception_stack_crosslink"].append(str(rel))
 
 
+def _has_repository_owner(content: str) -> bool:
+    """A repo detail may cite its actual upstream owner, not invent an institution."""
+    fm, _ = parse_raw_frontmatter(content)
+    owner = re.search(r"^repository_owner: ([A-Za-z0-9][A-Za-z0-9-]{0,38})$", fm, re.M)
+    code = re.search(r"^code: https://github\.com/([A-Za-z0-9-]+)/[A-Za-z0-9_.-]+$", fm, re.M)
+    return bool(owner and code and owner[1].casefold() == code[1].casefold())
+
+
 def _check_tool_institutions(pages: list[Path], results: dict[str, Any]) -> None:
     """entities/ 软件工具页须能派生至少一个所属机构（见 schema/institutions.json）。"""
     from bump_institution_tags import (
@@ -2950,7 +2963,9 @@ def _check_tool_institutions(pages: list[Path], results: dict[str, Any]) -> None
         tags = _parse_frontmatter_list(content, "tags")
         if not is_tool_entity(rel.as_posix(), tags):
             continue
-        if not _derive_institutions(content, alias_map):
+        if not _derive_institutions(content, alias_map) and not (
+            "repo" in tags and _has_repository_owner(content)
+        ):
             results["tool_missing_institution"].append(str(rel))
 
 
@@ -3187,7 +3202,7 @@ def format_report(results: dict[str, Any]) -> str:
             "Entities 历史页面缺少 Methods/Tasks 关联出边（信息型基线）",
             "💡",
         ),
-        ("tool_missing_institution", "工具实体缺少可派生的所属机构", "❌"),
+        ("tool_missing_institution", "工具实体缺少所属机构或可核对的仓库所有者", "❌"),
         ("invalid_topic", "frontmatter topic 非法（不在 schema/topics.json 或超过 2 个）", "❌"),
         (
             "methods_without_practitioner_query",

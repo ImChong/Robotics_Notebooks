@@ -8,6 +8,7 @@ tags:
 - github
 summary: zju3dv/vig-init 的独立仓库级详情；本站归类为多传感器估计，记录其上游入口、可见文档及验证边界。
 code: https://github.com/zju3dv/vig-init
+repository_owner: zju3dv
 original:
 - ../../sources/repos/repo-zju3dv-vig-init.md
 sources:

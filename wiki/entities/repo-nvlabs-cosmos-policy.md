@@ -8,6 +8,7 @@ tags:
 - github
 summary: NVlabs/cosmos-policy 的独立仓库级详情；本站归类为视觉语言动作，记录其上游入口、可见文档及验证边界。
 code: https://github.com/NVlabs/cosmos-policy
+repository_owner: NVlabs
 original:
 - ../../sources/repos/repo-nvlabs-cosmos-policy.md
 sources:

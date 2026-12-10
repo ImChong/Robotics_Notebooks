@@ -8,6 +8,7 @@ tags:
 - github
 summary: moyuweiqing/A-stock-prediction-algorithm-based-on-machine-learning 的独立仓库级详情；本站归类为时间序列预测，记录其上游入口、可见文档及验证边界。
 code: https://github.com/moyuweiqing/A-stock-prediction-algorithm-based-on-machine-learning
+repository_owner: moyuweiqing
 original:
 - ../../sources/repos/repo-moyuweiqing-a-stock-prediction-algorithm-based-on-machine-learning.md
 sources:

@@ -8,6 +8,7 @@ tags:
 - github
 summary: browser-use/browser-use 的独立仓库级详情；本站归类为智能体与开发工作流，记录其上游入口、可见文档及验证边界。
 code: https://github.com/browser-use/browser-use
+repository_owner: browser-use
 original:
 - ../../sources/repos/repo-browser-use-browser-use.md
 sources:

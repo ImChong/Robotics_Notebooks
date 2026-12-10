@@ -8,6 +8,7 @@ tags:
 - github
 summary: ros-drivers/usb_cam 的独立仓库级详情；本站归类为机器人接口与驱动，记录其上游入口、可见文档及验证边界。
 code: https://github.com/ros-drivers/usb_cam
+repository_owner: ros-drivers
 original:
 - ../../sources/repos/repo-ros-drivers-usb-cam.md
 sources:

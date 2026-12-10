@@ -8,6 +8,7 @@ tags:
 - github
 summary: Tian-Nian/control_your_robot 的独立仓库级详情；本站归类为示范与机械臂操作，记录其上游入口、可见文档及验证边界。
 code: https://github.com/Tian-Nian/control_your_robot
+repository_owner: Tian-Nian
 original:
 - ../../sources/repos/repo-tian-nian-control-your-robot.md
 sources:

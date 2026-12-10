@@ -8,6 +8,7 @@ tags:
 - github
 summary: gen-robot/RL4VLA 的独立仓库级详情；本站归类为视觉语言动作，记录其上游入口、可见文档及验证边界。
 code: https://github.com/gen-robot/RL4VLA
+repository_owner: gen-robot
 original:
 - ../../sources/repos/repo-gen-robot-rl4vla.md
 sources:

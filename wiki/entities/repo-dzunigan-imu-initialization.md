@@ -8,6 +8,7 @@ tags:
 - github
 summary: dzunigan/imu_initialization 的独立仓库级详情；本站归类为多传感器估计，记录其上游入口、可见文档及验证边界。
 code: https://github.com/dzunigan/imu_initialization
+repository_owner: dzunigan
 original:
 - ../../sources/repos/repo-dzunigan-imu-initialization.md
 sources:

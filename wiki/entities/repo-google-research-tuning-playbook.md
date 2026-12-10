@@ -8,6 +8,7 @@ tags:
 - github
 summary: google-research/tuning_playbook 的独立仓库级详情；本站归类为学习资源与工程复现，记录其上游入口、可见文档及验证边界。
 code: https://github.com/google-research/tuning_playbook
+repository_owner: google-research
 original:
 - ../../sources/repos/repo-google-research-tuning-playbook.md
 sources:

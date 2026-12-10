@@ -8,6 +8,7 @@ tags:
 - github
 summary: felipemohr/IsaacLab-Quadruped-Tasks 的独立仓库级详情；本站归类为四足平台与控制，记录其上游入口、可见文档及验证边界。
 code: https://github.com/felipemohr/IsaacLab-Quadruped-Tasks
+repository_owner: felipemohr
 original:
 - ../../sources/repos/repo-felipemohr-isaaclab-quadruped-tasks.md
 sources:

@@ -8,6 +8,7 @@ tags:
 - github
 summary: HUST-3W/GMR_autoik 的独立仓库级详情；本站归类为人形全身控制，记录其上游入口、可见文档及验证边界。
 code: https://github.com/HUST-3W/GMR_autoik
+repository_owner: HUST-3W
 original:
 - ../../sources/repos/repo-hust-3w-gmr-autoik.md
 sources:

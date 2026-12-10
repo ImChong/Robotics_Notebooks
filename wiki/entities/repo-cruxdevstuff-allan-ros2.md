@@ -8,6 +8,7 @@ tags:
 - github
 summary: CruxDevStuff/allan_ros2 的独立仓库级详情；本站归类为多传感器估计，记录其上游入口、可见文档及验证边界。
 code: https://github.com/CruxDevStuff/allan_ros2
+repository_owner: CruxDevStuff
 original:
 - ../../sources/repos/repo-cruxdevstuff-allan-ros2.md
 sources:

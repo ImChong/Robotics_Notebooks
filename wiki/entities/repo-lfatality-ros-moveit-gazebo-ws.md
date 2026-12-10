@@ -8,6 +8,7 @@ tags:
 - github
 summary: lFatality/ros_moveit_gazebo_ws 的独立仓库级详情；本站归类为示范与机械臂操作，记录其上游入口、可见文档及验证边界。
 code: https://github.com/lFatality/ros_moveit_gazebo_ws
+repository_owner: lFatality
 original:
 - ../../sources/repos/repo-lfatality-ros-moveit-gazebo-ws.md
 sources:

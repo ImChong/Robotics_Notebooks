@@ -8,6 +8,7 @@ tags:
 - github
 summary: guanboang/PoloMan 的独立仓库级详情；本站归类为独立工具与补充项目，记录其上游入口、可见文档及验证边界。
 code: https://github.com/guanboang/PoloMan
+repository_owner: guanboang
 original:
 - ../../sources/repos/repo-guanboang-poloman.md
 sources:

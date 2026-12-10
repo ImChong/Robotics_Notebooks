@@ -8,6 +8,7 @@ tags:
 - github
 summary: 2473o/PCT_planner 的独立仓库级详情；本站归类为移动机器人导航，记录其上游入口、可见文档及验证边界。
 code: https://github.com/2473o/PCT_planner
+repository_owner: 2473o
 original:
 - ../../sources/repos/repo-2473o-pct-planner.md
 sources:

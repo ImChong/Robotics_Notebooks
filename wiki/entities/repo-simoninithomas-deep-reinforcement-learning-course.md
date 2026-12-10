@@ -8,6 +8,7 @@ tags:
 - github
 summary: simoninithomas/Deep_reinforcement_learning_Course 的独立仓库级详情；本站归类为学习资源与工程复现，记录其上游入口、可见文档及验证边界。
 code: https://github.com/simoninithomas/Deep_reinforcement_learning_Course
+repository_owner: simoninithomas
 original:
 - ../../sources/repos/repo-simoninithomas-deep-reinforcement-learning-course.md
 sources:

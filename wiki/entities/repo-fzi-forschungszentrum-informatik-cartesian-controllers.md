@@ -8,6 +8,7 @@ tags:
 - github
 summary: fzi-forschungszentrum-informatik/cartesian_controllers 的独立仓库级详情；本站归类为工程工具与库，记录其上游入口、可见文档及验证边界。
 code: https://github.com/fzi-forschungszentrum-informatik/cartesian_controllers
+repository_owner: fzi-forschungszentrum-informatik
 original:
 - ../../sources/repos/repo-fzi-forschungszentrum-informatik-cartesian-controllers.md
 sources:

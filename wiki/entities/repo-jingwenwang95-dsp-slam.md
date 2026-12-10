@@ -8,6 +8,7 @@ tags:
 - github
 summary: JingwenWang95/DSP-SLAM 的独立仓库级详情；本站归类为同步定位与建图，记录其上游入口、可见文档及验证边界。
 code: https://github.com/JingwenWang95/DSP-SLAM
+repository_owner: JingwenWang95
 original:
 - ../../sources/repos/repo-jingwenwang95-dsp-slam.md
 sources:

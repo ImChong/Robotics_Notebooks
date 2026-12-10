@@ -8,6 +8,7 @@ tags:
 - github
 summary: ethz-asl/mav_voxblox_planning 的独立仓库级详情；本站归类为航空机器人，记录其上游入口、可见文档及验证边界。
 code: https://github.com/ethz-asl/mav_voxblox_planning
+repository_owner: ethz-asl
 original:
 - ../../sources/repos/repo-ethz-asl-mav-voxblox-planning.md
 sources:

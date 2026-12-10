@@ -8,6 +8,7 @@ tags:
 - github
 summary: rongbohou/px4_fast_planner 的独立仓库级详情；本站归类为航空机器人，记录其上游入口、可见文档及验证边界。
 code: https://github.com/rongbohou/px4_fast_planner
+repository_owner: rongbohou
 original:
 - ../../sources/repos/repo-rongbohou-px4-fast-planner.md
 sources:

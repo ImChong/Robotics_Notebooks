@@ -8,6 +8,7 @@ tags:
 - github
 summary: geographiclib/geographiclib 的独立仓库级详情；本站归类为工程工具与库，记录其上游入口、可见文档及验证边界。
 code: https://github.com/geographiclib/geographiclib
+repository_owner: geographiclib
 original:
 - ../../sources/repos/repo-geographiclib-geographiclib.md
 sources:

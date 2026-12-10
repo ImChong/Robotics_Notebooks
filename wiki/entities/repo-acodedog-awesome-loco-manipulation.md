@@ -8,6 +8,7 @@ tags:
 - github
 summary: aCodeDog/awesome-loco-manipulation 的独立仓库级详情；本站归类为学习资源与工程复现，记录其上游入口、可见文档及验证边界。
 code: https://github.com/aCodeDog/awesome-loco-manipulation
+repository_owner: aCodeDog
 original:
 - ../../sources/repos/repo-acodedog-awesome-loco-manipulation.md
 sources:

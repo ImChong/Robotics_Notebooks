@@ -8,6 +8,7 @@ tags:
 - github
 summary: zst1406217/VR-Robo 的独立仓库级详情；本站归类为视觉语言动作，记录其上游入口、可见文档及验证边界。
 code: https://github.com/zst1406217/VR-Robo
+repository_owner: zst1406217
 original:
 - ../../sources/repos/repo-zst1406217-vr-robo.md
 sources:

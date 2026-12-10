@@ -8,6 +8,7 @@ tags:
 - github
 summary: LeonardoDiCaprio1/Map_ORBSLAM_ROS 的独立仓库级详情；本站归类为同步定位与建图，记录其上游入口、可见文档及验证边界。
 code: https://github.com/LeonardoDiCaprio1/Map_ORBSLAM_ROS
+repository_owner: LeonardoDiCaprio1
 original:
 - ../../sources/repos/repo-leonardodicaprio1-map-orbslam-ros.md
 sources:

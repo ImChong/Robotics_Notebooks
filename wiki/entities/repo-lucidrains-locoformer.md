@@ -8,6 +8,7 @@ tags:
 - github
 summary: lucidrains/locoformer 的独立仓库级详情；本站归类为腿足运动学习，记录其上游入口、可见文档及验证边界。
 code: https://github.com/lucidrains/locoformer
+repository_owner: lucidrains
 original:
 - ../../sources/repos/repo-lucidrains-locoformer.md
 sources:

@@ -8,6 +8,7 @@ tags:
 - github
 summary: LMD0311/PointMamba 的独立仓库级详情；本站归类为感知与视觉估计，记录其上游入口、可见文档及验证边界。
 code: https://github.com/LMD0311/PointMamba
+repository_owner: LMD0311
 original:
 - ../../sources/repos/repo-lmd0311-pointmamba.md
 sources:

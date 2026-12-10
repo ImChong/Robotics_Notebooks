@@ -8,6 +8,7 @@ tags:
 - github
 summary: upasana099/Autonomous-Navigation-of-Mobile-Manipulator 的独立仓库级详情；本站归类为移动机器人导航，记录其上游入口、可见文档及验证边界。
 code: https://github.com/upasana099/Autonomous-Navigation-of-Mobile-Manipulator
+repository_owner: upasana099
 original:
 - ../../sources/repos/repo-upasana099-autonomous-navigation-of-mobile-manipulator.md
 sources:

@@ -8,6 +8,7 @@ tags:
 - github
 summary: CVHub520/X-AnyLabeling 的独立仓库级详情；本站归类为工程工具与库，记录其上游入口、可见文档及验证边界。
 code: https://github.com/CVHub520/X-AnyLabeling
+repository_owner: CVHub520
 original:
 - ../../sources/repos/repo-cvhub520-x-anylabeling.md
 sources:

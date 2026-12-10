@@ -8,6 +8,7 @@ tags:
 - github
 summary: Cc19245/LVI-SAM-Easyused 的独立仓库级详情；本站归类为同步定位与建图，记录其上游入口、可见文档及验证边界。
 code: https://github.com/Cc19245/LVI-SAM-Easyused
+repository_owner: Cc19245
 original:
 - ../../sources/repos/repo-cc19245-lvi-sam-easyused.md
 sources:

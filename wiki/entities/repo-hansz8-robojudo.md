@@ -8,6 +8,7 @@ tags:
 - github
 summary: HansZ8/RoboJuDo 的独立仓库级详情；本站归类为工程工具与库，记录其上游入口、可见文档及验证边界。
 code: https://github.com/HansZ8/RoboJuDo
+repository_owner: HansZ8
 original:
 - ../../sources/repos/repo-hansz8-robojudo.md
 sources:

@@ -8,6 +8,7 @@ tags:
 - github
 summary: MichaelGrupp/evo 的独立仓库级详情；本站归类为工程工具与库，记录其上游入口、可见文档及验证边界。
 code: https://github.com/MichaelGrupp/evo
+repository_owner: MichaelGrupp
 original:
 - ../../sources/repos/repo-michaelgrupp-evo.md
 sources:

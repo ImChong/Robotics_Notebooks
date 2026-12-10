@@ -8,6 +8,7 @@ tags:
 - github
 summary: Light-City/CPlusPlusThings 的独立仓库级详情；本站归类为学习资源与工程复现，记录其上游入口、可见文档及验证边界。
 code: https://github.com/Light-City/CPlusPlusThings
+repository_owner: Light-City
 original:
 - ../../sources/repos/repo-light-city-cplusplusthings.md
 sources:

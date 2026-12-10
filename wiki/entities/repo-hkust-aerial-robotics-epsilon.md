@@ -8,6 +8,7 @@ tags:
 - github
 summary: HKUST-Aerial-Robotics/EPSILON 的独立仓库级详情；本站归类为航空机器人，记录其上游入口、可见文档及验证边界。
 code: https://github.com/HKUST-Aerial-Robotics/EPSILON
+repository_owner: HKUST-Aerial-Robotics
 original:
 - ../../sources/repos/repo-hkust-aerial-robotics-epsilon.md
 sources:

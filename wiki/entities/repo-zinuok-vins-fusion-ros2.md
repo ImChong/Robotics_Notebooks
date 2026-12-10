@@ -8,6 +8,7 @@ tags:
 - github
 summary: zinuok/VINS-Fusion-ROS2 的独立仓库级详情；本站归类为同步定位与建图，记录其上游入口、可见文档及验证边界。
 code: https://github.com/zinuok/VINS-Fusion-ROS2
+repository_owner: zinuok
 original:
 - ../../sources/repos/repo-zinuok-vins-fusion-ros2.md
 sources:

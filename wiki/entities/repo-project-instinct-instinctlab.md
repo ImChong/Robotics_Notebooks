@@ -8,6 +8,7 @@ tags:
 - github
 summary: project-instinct/InstinctLab 的独立仓库级详情；本站归类为强化学习，记录其上游入口、可见文档及验证边界。
 code: https://github.com/project-instinct/InstinctLab
+repository_owner: project-instinct
 original:
 - ../../sources/repos/repo-project-instinct-instinctlab.md
 sources:

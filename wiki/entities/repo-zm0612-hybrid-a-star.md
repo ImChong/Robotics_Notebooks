@@ -8,6 +8,7 @@ tags:
 - github
 summary: zm0612/Hybrid_A_Star 的独立仓库级详情；本站归类为移动机器人导航，记录其上游入口、可见文档及验证边界。
 code: https://github.com/zm0612/Hybrid_A_Star
+repository_owner: zm0612
 original:
 - ../../sources/repos/repo-zm0612-hybrid-a-star.md
 sources:

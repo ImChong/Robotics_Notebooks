@@ -8,6 +8,7 @@ tags:
 - github
 summary: drinkingcoder/FlowFormer-Official 的独立仓库级详情；本站归类为感知与视觉估计，记录其上游入口、可见文档及验证边界。
 code: https://github.com/drinkingcoder/FlowFormer-Official
+repository_owner: drinkingcoder
 original:
 - ../../sources/repos/repo-drinkingcoder-flowformer-official.md
 sources:

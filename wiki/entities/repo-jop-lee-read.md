@@ -8,6 +8,7 @@ tags:
 - github
 summary: JOP-Lee/READ 的独立仓库级详情；本站归类为自动驾驶，记录其上游入口、可见文档及验证边界。
 code: https://github.com/JOP-Lee/READ
+repository_owner: JOP-Lee
 original:
 - ../../sources/repos/repo-jop-lee-read.md
 sources:

@@ -8,6 +8,7 @@ tags:
 - github
 summary: lturing/ORB_SLAM3_FAST_IMU_INIT 的独立仓库级详情；本站归类为同步定位与建图，记录其上游入口、可见文档及验证边界。
 code: https://github.com/lturing/ORB_SLAM3_FAST_IMU_INIT
+repository_owner: lturing
 original:
 - ../../sources/repos/repo-lturing-orb-slam3-fast-imu-init.md
 sources:

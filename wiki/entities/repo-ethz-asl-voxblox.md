@@ -8,6 +8,7 @@ tags:
 - github
 summary: ethz-asl/voxblox 的独立仓库级详情；本站归类为场景建图与重建，记录其上游入口、可见文档及验证边界。
 code: https://github.com/ethz-asl/voxblox
+repository_owner: ethz-asl
 original:
 - ../../sources/repos/repo-ethz-asl-voxblox.md
 sources:

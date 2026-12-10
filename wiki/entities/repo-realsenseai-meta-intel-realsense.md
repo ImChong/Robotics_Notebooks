@@ -1,6 +1,6 @@
 ---
 type: entity
-status: draft
+status: complete
 project_id: repo-realsenseai-meta-intel-realsense
 updated: '2026-12-10'
 tags:
@@ -8,6 +8,7 @@ tags:
 - github
 summary: realsenseai/meta-intel-realsense 的独立仓库级详情；本站归类为机器人接口与驱动，记录其上游入口、可见文档及验证边界。
 code: https://github.com/realsenseai/meta-intel-realsense
+repository_owner: realsenseai
 original:
 - ../../sources/repos/repo-realsenseai-meta-intel-realsense.md
 sources:
@@ -35,7 +36,18 @@ related:
 
 ## 核心机制与资料入口
 
-本次未从 README 可见段落确认标准运行入口。 已核对范围：上游仓主页和 README 可见段落。
+这是 Yocto 构建层，不是 RealSense 驱动或 ROS 节点本体。固定提交的层配置声明兼容 scarthgap，并依赖 openembedded-layer；镜像可选工具、示例和 Python 包。README 提醒其所述分支的 Python 包存在兼容问题，不把该提醒推广到全部分支。层的根许可与 librealsense 等第三方组件的许可要分别核对。未执行镜像构建或接相机。
+
+### 构建流程
+
+```mermaid
+flowchart LR
+  A["镜像配置登记构建层"]
+  B["BitBake 解析配方"]
+  C["选择库与工具"]
+  D["打包镜像"]
+  A --> B --> C --> D
+```
 
 ## 工程实践
 
@@ -43,7 +55,7 @@ related:
 
 ## 局限
 
-这是基于公开文档的仓库级详情，不是源码通读或运行报告。未安装依赖、下载权重或做仿真、硬件验证；未核对许可条款时也不据此判断可商用。
+这是以固定提交的官方技术文档和相关配置、实现为依据的详情，不是运行报告。未安装依赖、下载权重或做仿真、硬件验证；未核对许可条款时也不据此判断可商用。
 
 ## 关联页面
 

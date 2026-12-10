@@ -8,6 +8,7 @@ tags:
 - github
 summary: yangwohenmai/TimeSeriesForecasting 的独立仓库级详情；本站归类为时间序列预测，记录其上游入口、可见文档及验证边界。
 code: https://github.com/yangwohenmai/TimeSeriesForecasting
+repository_owner: yangwohenmai
 original:
 - ../../sources/repos/repo-yangwohenmai-timeseriesforecasting.md
 sources:

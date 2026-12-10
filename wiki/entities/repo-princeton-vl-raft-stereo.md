@@ -8,6 +8,7 @@ tags:
 - github
 summary: princeton-vl/RAFT-Stereo 的独立仓库级详情；本站归类为感知与视觉估计，记录其上游入口、可见文档及验证边界。
 code: https://github.com/princeton-vl/RAFT-Stereo
+repository_owner: princeton-vl
 original:
 - ../../sources/repos/repo-princeton-vl-raft-stereo.md
 sources:

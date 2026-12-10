@@ -8,6 +8,7 @@ tags:
 - github
 summary: XiaoyuShi97/FlowFormerPlusPlus 的独立仓库级详情；本站归类为感知与视觉估计，记录其上游入口、可见文档及验证边界。
 code: https://github.com/XiaoyuShi97/FlowFormerPlusPlus
+repository_owner: XiaoyuShi97
 original:
 - ../../sources/repos/repo-xiaoyushi97-flowformerplusplus.md
 sources:

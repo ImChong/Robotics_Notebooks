@@ -8,6 +8,7 @@ tags:
 - github
 summary: THU-MIG/yolov10 的独立仓库级详情；本站归类为感知与视觉估计，记录其上游入口、可见文档及验证边界。
 code: https://github.com/THU-MIG/yolov10
+repository_owner: THU-MIG
 original:
 - ../../sources/repos/repo-thu-mig-yolov10.md
 sources:

@@ -8,6 +8,7 @@ tags:
 - github
 summary: MuammerBay/isaac_so_arm101 的独立仓库级详情；本站归类为桌面机械臂平台，记录其上游入口、可见文档及验证边界。
 code: https://github.com/MuammerBay/isaac_so_arm101
+repository_owner: MuammerBay
 original:
 - ../../sources/repos/repo-muammerbay-isaac-so-arm101.md
 sources:

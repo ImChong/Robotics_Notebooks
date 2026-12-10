@@ -8,6 +8,7 @@ tags:
 - github
 summary: vietanhdev/anylabeling 的独立仓库级详情；本站归类为工程工具与库，记录其上游入口、可见文档及验证边界。
 code: https://github.com/vietanhdev/anylabeling
+repository_owner: vietanhdev
 original:
 - ../../sources/repos/repo-vietanhdev-anylabeling.md
 sources:

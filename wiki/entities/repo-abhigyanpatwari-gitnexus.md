@@ -8,6 +8,7 @@ tags:
 - github
 summary: abhigyanpatwari/GitNexus 的独立仓库级详情；本站归类为智能体与开发工作流，记录其上游入口、可见文档及验证边界。
 code: https://github.com/abhigyanpatwari/GitNexus
+repository_owner: abhigyanpatwari
 original:
 - ../../sources/repos/repo-abhigyanpatwari-gitnexus.md
 sources:

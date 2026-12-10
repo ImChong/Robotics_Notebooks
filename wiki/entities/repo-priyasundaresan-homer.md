@@ -8,6 +8,7 @@ tags:
 - github
 summary: priyasundaresan/homer 的独立仓库级详情；本站归类为视觉语言动作，记录其上游入口、可见文档及验证边界。
 code: https://github.com/priyasundaresan/homer
+repository_owner: priyasundaresan
 original:
 - ../../sources/repos/repo-priyasundaresan-homer.md
 sources:

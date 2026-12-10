@@ -8,6 +8,7 @@ tags:
 - github
 summary: monemati/PX4-ROS2-Gazebo-YOLOv8 的独立仓库级详情；本站归类为航空机器人，记录其上游入口、可见文档及验证边界。
 code: https://github.com/monemati/PX4-ROS2-Gazebo-YOLOv8
+repository_owner: monemati
 original:
 - ../../sources/repos/repo-monemati-px4-ros2-gazebo-yolov8.md
 sources:

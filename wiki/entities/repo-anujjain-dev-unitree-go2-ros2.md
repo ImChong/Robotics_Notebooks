@@ -8,6 +8,7 @@ tags:
 - github
 summary: anujjain-dev/unitree-go2-ros2 的独立仓库级详情；本站归类为机器人接口与驱动，记录其上游入口、可见文档及验证边界。
 code: https://github.com/anujjain-dev/unitree-go2-ros2
+repository_owner: anujjain-dev
 original:
 - ../../sources/repos/repo-anujjain-dev-unitree-go2-ros2.md
 sources:

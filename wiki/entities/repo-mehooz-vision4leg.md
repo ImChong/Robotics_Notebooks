@@ -8,6 +8,7 @@ tags:
 - github
 summary: Mehooz/vision4leg 的独立仓库级详情；本站归类为四足平台与控制，记录其上游入口、可见文档及验证边界。
 code: https://github.com/Mehooz/vision4leg
+repository_owner: Mehooz
 original:
 - ../../sources/repos/repo-mehooz-vision4leg.md
 sources:

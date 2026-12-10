@@ -8,6 +8,7 @@ tags:
 - github
 summary: zang09/ORB-SLAM3-STEREO-FIXED 的独立仓库级详情；本站归类为同步定位与建图，记录其上游入口、可见文档及验证边界。
 code: https://github.com/zang09/ORB-SLAM3-STEREO-FIXED
+repository_owner: zang09
 original:
 - ../../sources/repos/repo-zang09-orb-slam3-stereo-fixed.md
 sources:

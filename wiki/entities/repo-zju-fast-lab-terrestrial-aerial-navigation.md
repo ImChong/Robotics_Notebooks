@@ -8,6 +8,7 @@ tags:
 - github
 summary: ZJU-FAST-Lab/Terrestrial-Aerial-Navigation 的独立仓库级详情；本站归类为移动机器人导航，记录其上游入口、可见文档及验证边界。
 code: https://github.com/ZJU-FAST-Lab/Terrestrial-Aerial-Navigation
+repository_owner: ZJU-FAST-Lab
 original:
 - ../../sources/repos/repo-zju-fast-lab-terrestrial-aerial-navigation.md
 sources:

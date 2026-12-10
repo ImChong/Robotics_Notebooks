@@ -8,6 +8,7 @@ tags:
 - github
 summary: HybridRobotics/whole_body_tracking 的独立仓库级详情；本站归类为强化学习，记录其上游入口、可见文档及验证边界。
 code: https://github.com/HybridRobotics/whole_body_tracking
+repository_owner: HybridRobotics
 original:
 - ../../sources/repos/repo-hybridrobotics-whole-body-tracking.md
 sources:

@@ -8,6 +8,7 @@ tags:
 - github
 summary: Arlo0o/StereoScene 的独立仓库级详情；本站归类为自动驾驶，记录其上游入口、可见文档及验证边界。
 code: https://github.com/Arlo0o/StereoScene
+repository_owner: Arlo0o
 original:
 - ../../sources/repos/repo-arlo0o-stereoscene.md
 sources:

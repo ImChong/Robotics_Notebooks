@@ -8,6 +8,7 @@ tags:
 - github
 summary: PMY9527/QUAD-MPC-SIM-HW 的独立仓库级详情；本站归类为四足平台与控制，记录其上游入口、可见文档及验证边界。
 code: https://github.com/PMY9527/QUAD-MPC-SIM-HW
+repository_owner: PMY9527
 original:
 - ../../sources/repos/repo-pmy9527-quad-mpc-sim-hw.md
 sources:

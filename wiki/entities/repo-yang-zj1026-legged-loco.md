@@ -8,6 +8,7 @@ tags:
 - github
 summary: yang-zj1026/legged-loco 的独立仓库级详情；本站归类为腿足运动学习，记录其上游入口、可见文档及验证边界。
 code: https://github.com/yang-zj1026/legged-loco
+repository_owner: yang-zj1026
 original:
 - ../../sources/repos/repo-yang-zj1026-legged-loco.md
 sources:

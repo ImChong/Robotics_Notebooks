@@ -8,6 +8,7 @@ tags:
 - github
 summary: YanjieZe/GMR 的独立仓库级详情；本站归类为人形全身控制，记录其上游入口、可见文档及验证边界。
 code: https://github.com/YanjieZe/GMR
+repository_owner: YanjieZe
 original:
 - ../../sources/repos/repo-yanjieze-gmr.md
 sources:

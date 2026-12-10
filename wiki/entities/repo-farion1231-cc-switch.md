@@ -8,6 +8,7 @@ tags:
 - github
 summary: farion1231/cc-switch 的独立仓库级详情；本站归类为智能体与开发工作流，记录其上游入口、可见文档及验证边界。
 code: https://github.com/farion1231/cc-switch
+repository_owner: farion1231
 original:
 - ../../sources/repos/repo-farion1231-cc-switch.md
 sources:
