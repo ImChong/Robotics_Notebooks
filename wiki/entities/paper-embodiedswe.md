@@ -63,6 +63,31 @@ flowchart LR
 2. **Coding-agent harness（solver）**：agent 获得通用仿真状态与工具，根据自然语言目标提交 `solve(env)` Python 程序。环境运行与最终评分隔离；grader 在独立新环境里离线检查物理任务进度，减少直接写仿真状态等取巧空间。
 3. **EmbodiedSWE-Gen（teacher pipeline）**：从一个 verified solution 出发，分层改变场景、策略、阶段、动力学及视觉条件，得到更多机器人轨迹，供 VLA 模型监督微调。项目页当前展示的基座是 SmolVLA。
 
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant H as Agent harness
+    participant A as Coding agent
+    participant E as Isaac Lab environment
+    participant G as Isolated grader
+    H->>A: 提供任务说明与 solve(env) 契约
+    loop 检查并迭代
+        A->>E: 运行候选控制程序
+        E-->>A: 返回观测与仿真反馈
+        A->>H: 提交可执行 Python 解
+        H->>G: 在独立评测环境运行提交
+        G-->>H: 返回离线任务得分
+        H-->>A: 得分与运行反馈
+    end
+    H->>E: 对 verified solution 做多样化 rollout
+    E-->>H: 输出轨迹示范
+    H->>A: 汇总用于 VLA 微调的数据
+```
+
+运行入口见仓库 README 的 `eval/scripts/run_agent.py`、`eval/scripts/run_grade.py` 和 `robobench/scripts/fetch_assets`。最后一步 VLA 训练在论文数据流程中进行；上图概括模块间数据方向，并不表示同一个 agent 进程负责全部训练。
 ## 工程实践与局限
 
 - **从可验证任务开始：** `solve(env)` 把任务求解和通用控制工具接起来，离线 hidden grader 用独立仿真副本评分。搭建相似系统时应分开 agent workspace、运行容器与 grader。

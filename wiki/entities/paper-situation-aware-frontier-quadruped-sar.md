@@ -100,6 +100,33 @@ flowchart LR
 4. **感知与决策要分开读** — 开源包用颜色代理，真机瓶颈会回到检测。
 5. **复现成本在 Go2 仿真栈** — 本包是外包，不自带整机模型。
 
+
+## 源码运行时序图
+
+官方评测包 [ricardoGrando/go2_rescue_eval](https://github.com/ricardoGrando/go2_rescue_eval)（归档见 [sources/repos/go2-rescue-eval.md](../../sources/repos/go2-rescue-eval.md)）：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as 开发者
+    participant WS as ros2_ws<br/>unitree_go2_ros2 + go2_rescue_eval
+    participant Launch as trial.launch.py
+    participant MC as mission_controller
+    participant Gz as Gazebo Go2
+    participant Batch as run_batch_eval
+    Dev->>WS: colcon build --packages-select go2_rescue_eval
+    Dev->>Launch: world / scenario / method / seed
+    Launch->>Gz: 单机仿真 + 红色圆柱受害者
+    Launch->>MC: 订阅地图与位姿
+    MC->>MC: 聚类 frontier 并算 J(f)
+    MC->>Gz: 目标点 + 障碍调速 / 脱困
+    Gz-->>MC: 占用更新与视觉线索
+    Dev->>Batch: 多场景 × 多种子
+    Batch-->>Dev: 完成率 / 回收 / 时间汇总
+```
+
+- **最短复现：** 先有可编译的 Go2 仿真栈 → `colcon build` → `ros2 launch go2_rescue_eval trial.launch.py method:=full_sa`。
+- **论文对照：** `nearest_frontier` / `info_gain` / `risk_aware` / `full_sa`；消融把对应权重置零。
 ## 局限与风险
 
 - 仅仿真；作者把真机验证列为未来工作。

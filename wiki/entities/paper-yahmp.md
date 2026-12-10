@@ -129,6 +129,40 @@ flowchart TB
 
 - [MAPO：MoE 运动跟踪优化](./paper-mapo-motion-tracking.md)
 
+
+## 源码运行时序图
+
+官方论文代码 [hucebot/yahmp](https://github.com/hucebot/yahmp)（开发上游 [fabio-amadio/yahmp](https://github.com/fabio-amadio/yahmp)）提供训练、ONNX 导出与 MuJoCo/真机部署入口（归档见 [sources/repos/yahmp.md](../../sources/repos/yahmp.md)）：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as 开发者
+    participant Mot as assets/motions<br/>g1_omomo_amass_clean
+    participant Train as uv run train<br/>Mjlab-YAHMP-Unitree-G1
+    participant MJ as mjlab / MuJoCo Warp
+    participant CKPT as model.pt / W&B
+    participant Exp as export_checkpoint_to_onnx
+    participant ONNX as g1_yahmp.onnx
+    participant Play as run_yahmp_onnx_mujoco
+    participant G1 as Unitree G1<br/>ROS 2 @ 50 Hz
+    Dev->>Mot: 下载重定向运动包并配置 motion_data_cfg.yaml
+    Dev->>Train: 启动并行环境训练
+    Train->>MJ: 采样 motion clip / phase + DR
+    MJ-->>Train: obs / reward / done
+    Train->>CKPT: 写出 rolling checkpoint
+    Dev->>Exp: 指定 task-id + ckpt 或 wandb-run-path
+    Exp->>ONNX: 导出策略图
+    Dev->>Play: --onnx-path + --motion-file
+    Play->>ONNX: 推理关节目标
+    Play->>MJ: MuJoCo 回放 / 批量 success 评测
+    Note over Dev,G1: 真机：同 ONNX/策略图经 ROS 2 读状态并下发 PD 目标（论文 §IV）
+    Dev->>G1: zero-shot 部署（无真机微调）
+```
+
+- **最短复现路径：** `uv sync` → 放入运动资产 → `train` → `export_checkpoint_to_onnx` → `run_yahmp_onnx_mujoco`（或直接用仓库预置 `assets/models/g1_yahmp.onnx`）。
+- **对照 TWIST2：** 同目录 `run_twist2_onnx_mujoco` / `evaluate_*_success_parallel` + `plot_tracking_metrics_boxplot`。
+- **双仓选型：** 写引用 / 论文链接用 `hucebot/yahmp`；跟最新数据工具脚本优先 clone 上游 `fabio-amadio/yahmp`。
 ## 局限与风险
 
 - **单机、单 nominal 邻域消融：** 交互效应与其他人形平台外推未覆盖。

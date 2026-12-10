@@ -145,6 +145,10 @@ flowchart LR
 | [UMA](./paper-uma.md) | 多视角棚拍 + 骨骼驱动的超精细可驱动 avatar；LUNA 吃稀疏未标定图 + 隐式 2D 驱动 |
 | HumanRAM / 2D 扩散动画 | 前者缺统一 3D 表示，后者缺多视角一致；LUNA 自称首个端到端隐式 2D 驱动的 3D 可动画模型 |
 
+
+## 源码运行时序图
+
+**不适用。** 截至 2026-09-05，项目页 GitHub 按钮为注释占位（`href="#"`），无官方仓、权重或可辨识的 `train` / `eval` 入口。一作另有 [pengHTYX/PSHuman](https://github.com/pengHTYX/PSHuman)（单图人体重建，MIT），**不是** LUNA 实现。
 ## 局限与风险
 
 - **开源状态：** 项目页 GitHub 为注释占位；无权重、无数据卡。后续若发布，以项目页实际链接为准，不要凭论文口头承诺。

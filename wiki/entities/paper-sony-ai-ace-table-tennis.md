@@ -166,6 +166,48 @@ flowchart TB
 5. **开源读法：部分** — CSV + 伪代码 **够分析、不够复现**；权重与硬件未发布。
 6. **部署读法：** 制造/服务机器人可借鉴 **事件视觉 + 高速 safe motion generation**；与 loco-manip 人形栈 **互补而非替代**。
 
+
+## 源码运行时序图
+
+官方 GitHub 提供 **近似伪代码**（[`pseudo_code/`](https://sonyresearch.github.io/ace_public/pseudo_code/)），**非**可运行完整栈；下图对齐 **训练期 rollout worker** 与 **赛中对打环** 的模块边界：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Perc as 感知栈<br/>APS + GCS
+    participant Hist as 球态历史缓冲
+    participant Sampler as 技能采样器
+    participant Policy as SAC 策略 πᵢ<br/>31.25 Hz
+    participant FAOC as FAOC
+    participant MPC as MPC reset
+    participant Col as 碰撞检测
+    participant Robot as 8-DOF 接口<br/>1 kHz
+    participant Replay as Replay / 训练环<br/>仅仿真
+
+    Note over Perc,Robot: 赛中对打（真机）
+    Perc->>Hist: 200–700 Hz 位/速/spin
+    Hist->>Sampler: 回合开始
+    Sampler->>Policy: 选定技能 πᵢ
+    loop 直至击球或死球
+        Hist->>Policy: 噪声 obs 历史
+        Policy->>FAOC: 抽象动作 a
+        FAOC->>MPC: 32 ms 终端约束
+        MPC->>Col: 段轨迹 + reset 轨迹
+        alt 无碰撞
+            Col->>Robot: 执行段轨迹
+        else 预测碰撞
+            Col->>Robot: 执行 safe reset
+        end
+    end
+
+    Note over Policy,Replay: 训练（伪代码 rollout_loop）
+    Policy->>FAOC: agent_policy(p_obs)
+    FAOC->>Replay: env_server.step(ref_traj)
+    Replay->>Policy: reward, next_obs
+```
+
+- **最短「读代码」路径：** clone [`SonyResearch/ace_public`](https://github.com/SonyResearch/ace_public) → 读 `pseudo_code/` 中 `train_loop`、`rollout_loop`、`step_sac` → 对照 [`match_data.csv`](https://github.com/SonyResearch/ace_public/blob/main/data/match_data.csv) 分析 post-event 球态。
+- **不可运行：** 无 `env_server`、权重、感知 TensorRT 与硬件接口实现。
 ## 局限与风险
 
 - **部分开源：** 无权重、无感知部署、无机器人接口与 **8-DOF 硬件** — 无法仅凭 GitHub 复现系统（[`ace-public.md`](../../sources/repos/ace-public.md)）。

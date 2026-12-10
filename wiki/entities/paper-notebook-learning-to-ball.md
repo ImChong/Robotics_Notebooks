@@ -172,6 +172,38 @@ Type B 是简化版（无新中间策略）；Type A 直接切换。
 
 - 与 [paper-notebook-category-13-physics-based-animation](../overview/paper-notebook-category-13-physics-based-animation.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md)、[hierarchical-reinforcement-learning](../methods/hierarchical-reinforcement-learning.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
 
+
+## 源码运行时序图
+
+官方仓 [xupei0610/basketball](https://github.com/xupei0610/basketball)（归档见 [sources/repos/learning-to-ball.md](../../sources/repos/learning-to-ball.md)）公开发布面以 **子技能训练/评测** 为主：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as 开发者
+    participant Cfg as cfg/shoot.py 等
+    participant Main as main.py
+    participant Env as env.py<br/>Isaac Gym Pr4
+    participant Model as models.py<br/>ACModel + Disc
+    participant Ckpt as pretrained/shoot 等
+    Dev->>Cfg: 选定子技能配置
+    Dev->>Main: python main.py cfg/….py --ckpt …
+    alt 训练
+        Main->>Env: 并行仿真（默认 512 envs）
+        Env-->>Main: obs / reward / done
+        Main->>Model: PPO + 对抗模仿更新
+        Model-->>Main: 写 checkpoint 目录
+    else 评测
+        Dev->>Main: --test + --ckpt pretrained/…
+        Main->>Ckpt: 加载预训练子技能
+        Main->>Model: act stochastic=False
+        Model->>Env: PD 目标姿态 → 人–球交互
+    end
+    Note over Dev,Ckpt: 高层 soft router / gather 独立 cfg 与预训练<br/>截至 2026-07-28 未出现在仓内清单；长程组合对照论文扩展
+```
+
+- **最短复现路径：** 安装 Isaac Gym Pr4 → conda 装 `requirements.txt` → `python main.py cfg/shoot.py --ckpt pretrained/shoot --test`（可换其他子技能）。
+- **完整长程组合：** 需按论文 Type C + soft router 流程自行扩展训练；公开仓已覆盖原始子技能底座。
 ## 常见误区或局限
 
 - **定位是物理动画，不是真机篮球：** 未做 Sim2Real / 真机部署；范式可借鉴，勿当部署菜谱。

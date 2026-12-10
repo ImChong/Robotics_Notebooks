@@ -114,6 +114,32 @@ flowchart TB
 | **[HumanPlus 论文](./paper-loco-manip-161-012-humanplus.md)** | **机器人** shadowing/IL 方法；本集是 **人类侧** 数据基础设施 |
 | **[HIW-500](./hiw-500-dataset.md)** | **真机 G1** 家庭遥操作；本集是 **人类** 多模态，非机器人 DOF |
 
+
+## 源码运行时序图
+
+官方 viewer 的典型 **读取 → 可视化** 路径（对齐 [humanplus-1000 仓](../../sources/repos/humanplus-1000.md) README）：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User
+    participant CLI as example_load_annotation / visualize
+    participant Loader as data_loader.py
+    participant HDF5 as annotation.hdf5
+    participant Video as fisheye_left/right.mp4
+    participant Geo as geometry.py / body_model.py
+    participant Rerun as Rerun viewer
+
+    User->>CLI: --data_root / --session-dir
+    CLI->>Loader: load session
+    Loader->>HDF5: read calibration, body_motion, hand_motion, slam, depth
+    Loader->>Video: decode stereo frames (sync indices)
+    Loader->>Geo: optional SMPL-H mesh (model.npz)
+    CLI->>Rerun: blueprint + streams (fisheye, depth, SLAM, body)
+    Rerun-->>User: interactive 3D + video panels
+```
+
+缺省无 SMPL-H `model.npz` 时 `body_model` 回退 **SMPL-24 骨架**，mesh 不可用但关节/SLAM 仍可看。
 ## 局限与风险
 
 - **预览 ≠ 全量：** HF 100 sessions 仅演示格式与管线；勿按预览分布推断最终 1000h 任务/场景覆盖。

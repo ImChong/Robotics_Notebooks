@@ -156,6 +156,43 @@ flowchart TB
 | [PhyGile](./paper-phygile.md) | **262D robot-native** 生成–GMT 闭环；MoLingo 仍是 **人体 T2M + PHC 跟踪** |
 | [PHC](./phc.md) | 下游执行底座；MoLingo 提供上游参考运动 |
 
+
+## 源码运行时序图
+
+官方仓库 [hynann/MoLingo](https://github.com/hynann/MoLingo)（归档见 [sources/repos/molingo.md](../../sources/repos/molingo.md)）提供 SAE 训练、生成训练、demo 与评测入口；**G1 跟踪脚本尚未随仓发布**。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as 开发者
+    participant Prep as prepare/<br/>download_*.sh
+    participant Data as data_root<br/>HumanML3D(_272)
+    participant SAE as mogen/train_sae.py
+    participant Train as mogen/train_molingo.py<br/>torchrun
+    participant CKPT as mogen/checkpoints/ms/
+    participant Demo as mogen/demo.py
+    participant Eval as mogen/eval_mogen.py
+    participant SMPL as SMPL FK / 渲染
+    Dev->>Prep: download_models / evaluator / glove
+    Prep-->>CKPT: 预训练 SAE + 生成权重
+    opt 重训
+      Dev->>Data: 准备 263D / 272D（+ BABEL 特征包）
+      Dev->>SAE: --data_root → 训 SAE
+      SAE->>CKPT: 写出 vae_name
+      Dev->>Train: --vae vae_name（4 GPU）
+      Train->>CKPT: 写出生成实验权重
+    end
+    Dev->>Demo: -a 1 -i assets/example.txt -b smpl_path
+    Note over Demo: README 推荐 272D 模型入口
+    Demo->>CKPT: 加载 SAE + MoLingo
+    Demo->>SMPL: FK / 写出动画
+    Dev->>Eval: -d 263|272 -c CFG -a accel -r 20
+    Eval->>CKPT: 批量生成并算 FID / R-Precision 等
+```
+
+- **最短试跑：** `conda env create -f environment.yml` → `prepare/download_models.sh` → `mogen/demo.py`（272D + 自备 SMPL）。
+- **刷表：** 准备数据与评测器 → `eval_mogen.py`（263：TMR-263/MARDM-67；272：MS-272）。
+- **G1：** 仅项目页演示；跟踪管线以 README TODO 为准，勿假设仓库可复现真机闭环。
 ## 局限与风险
 
 - **适用边界：** 主躯干动力学；**无精细手部**；MModality 相对部分高多样性基线偏低（对齐换多样性）。

@@ -137,6 +137,10 @@ flowchart LR
 | [CReF](./paper-cref.md) | 交叉注意融深度，无世界模型；平台是 X2 Ultra |
 | [Safe-Stop](./paper-safe-stop-humanoid.md) | 同为 G1，管的是急停可恢复性，不是落脚穿越 |
 
+
+## 源码运行时序图
+
+**不适用** — 截至 **2026-09-14** 项目页与 GitHub 仓均无训练/ONNX 脚本，仅有演示页。
 ## 局限与风险
 
 - **单机、单 RSSM** — 其他人形与其他世界模型骨干未测。

@@ -100,6 +100,10 @@ flowchart LR
 2. 与 [Light REACT](./light-react.md) / [LightNav-0](./paper-lightnav-0.md) / [Light-Loco-Parkour](./paper-light-loco-parkour.md) 按能力轴交叉阅读。
 3. 定量指标以原文 PDF 为准；本页为博客 ingest 级摘要。
 
+
+## 源码运行时序图
+
+**不适用**（截至入库日无官方可运行实现，或仅有博客/论文叙述）。
 ## 局限
 
 - **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。

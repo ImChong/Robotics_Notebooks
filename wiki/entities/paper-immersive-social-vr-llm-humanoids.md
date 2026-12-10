@@ -162,6 +162,10 @@ flowchart TB
 | [Teleopit](./paper-teleopit.md) | VR 全身跟踪 | 连续灵巧手 + 主动视觉 | — | **五仓开源** |
 | **本文（NYUAD）** | **语音 + LLM → 高层 API + RL** | **AVP 腕/指 + IK/PD** | **ROS 双向音频** | **未开源** |
 
+
+## 源码运行时序图
+
+**不适用（官方可运行代码未发布）。** 截至 **2026-08-09**：无项目页与官方 GitHub；论文仅引用第三方 VisionProTeleop、LiveKit、Silero 等组件。发布后应补：Vision Pro 传感 → STT/LLM/TTS → locomotion API / IK-PD → H1 IO → 多模态 recorder 的 `sequenceDiagram`。
 ## 局限与风险
 
 - **未开源：** 无法核对 prompt、IK 标定、RL 策略版本与录制格式。

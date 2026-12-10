@@ -71,6 +71,22 @@ related:
 2. 核心机制：当前观测 latent 作为生成式目标与动作专家共享；训练采样 DiT 去噪轨迹上的表征，推理在 σ=0 干净端点读控制表征，无需额外视觉 rollout。…
 3. 部署前核对任务协议与硬件条件，勿直接横比公众号摘录数字。
 
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 用户/脚本
+  participant R as 官方仓库
+  participant M as 训练/推理
+  participant E as 仿真或真机
+  U->>R: clone + 安装依赖
+  U->>M: 加载配置/权重
+  U->>E: rollout / 评测
+  M-->>E: 动作或轨迹
+  E-->>U: 指标日志
+```
 ## 局限
 
 - **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。

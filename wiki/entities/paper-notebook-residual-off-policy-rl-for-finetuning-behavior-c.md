@@ -111,6 +111,24 @@ BC 与 RL 各有短板： - **BC**：受演示质量限制、边际收益递减�
 - 里程碑意义在于据作者所知 **首次在带双五指手的人形真机上完全在真机中跑通 RL**：毛线球取放 14% → 64%（约 15 分钟数据）、双手交接 23% → 64%（约 76 分钟）。
 - 同簇对照：与 ResMimic、SteadyTray 共享「冻结基座 + 学残差」思路，差别在于本文把它推到了真机高 DoF 视觉操作这一最难的场景。
 
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant HF as Hugging Face 演示数据（DexMimicGen 任务）
+  participant BC as resfit/lerobot/scripts/train_bc_dexmg.py
+  participant RL as resfit/rl_finetuning/scripts/train_residual_td3.py
+  participant Env as robosuite 环境（图像 + 本体，稀疏奖励）
+  participant W as wandb（权重存取）
+  HF->>BC: 演示 → 动作块 BC 基座
+  BC->>W: 保存基座权重
+  W->>RL: 加载并冻结基座
+  RL->>Env: 基座动作块 + 单步残差修正
+  Env-->>RL: 0/1 奖励 → 回放缓冲（混入离线演示）
+  RL->>RL: 高 UTD 的 TD3 更新（n-step 回报、LayerNorm）
+```
 ## 局限与风险
 
 - **受限于基座策略**：学到的行为围绕基座展开，无法发现根本不同的策略或技能（论文自述主要局限）。

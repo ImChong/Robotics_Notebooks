@@ -109,6 +109,10 @@ flowchart LR
 | [动作分块](../methods/action-chunking.md) | 常规分块是单条稠密链；JAC 在同预算内引入稀疏远期链 |
 | [世界-动作模型](../concepts/world-action-models.md) | 提供宿主范式背景；JAC 不改世界建模 |
 
+
+## 源码运行时序图
+
+不适用：官方仓库 [LeapWM/leapbot-jac](https://github.com/LeapWM/leapbot-jac) 截至 2026-10-12 仅有一行标题的 README，无可运行入口，不能对齐真实目录与脚本（归档见 [leapbot-jac-github.md](../../sources/sites/leapbot-jac-github.md)）。
 ## 局限与风险
 
 - 单训练种子、无误差棒，论文自称描述性比较。

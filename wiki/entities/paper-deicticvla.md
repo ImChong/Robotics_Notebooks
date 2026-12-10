@@ -159,6 +159,10 @@ LI (baseline) 仅 LI 数据 30k 训练；DeicticVLA 三模式联合 2S。VLI/VI 
 | [ReflexVLA](./paper-reflexvla.md) | 同 π 系 VLA 生态；Reflex 攻延迟动态任务，本文攻多模式指令消歧 |
 | IA-VLA / BringMyCup | VP-Fade  lineage；本文在 **同设置** 下对比 VP vs MP |
 
+
+## 源码运行时序图
+
+**不适用（官方可运行代码尚未发布）。** 截至 2026-09-09：arXiv 页面无 GitHub / 项目页链接。预期发布后管线为：用户 click → SAM 2 mask 跟踪 → canonical `(ℓ, 𝕄)` → prompting 分支 → π₀ 推理 → 动作 chunk；真机侧 GELLO 示教数据含双相机 + mask + 30 Hz 控制。
 ## 局限与风险
 
 - **未开源：** 无法复核 mask 融合实现、LIBERO 子集筛选与真机 SAM 失败处理。

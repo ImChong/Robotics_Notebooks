@@ -150,6 +150,39 @@ flowchart TB
 | [LUNA](./paper-luna-universal-3d-human-animation.md) | 稀疏未标定图 + 隐式 2D 驱动、推理不走 LBS；UMA 是棚拍多视角 + 骨骼驱动的超精细拟合 |
 | [SOMA（肌肉解剖）](./paper-soma-surface-observations-muscle-anatomy.md) | 同 MPI-INF VCAI 组；UMA 做 **外观/纹理 avatar**，SOMA 做 **内层肌肉形变** |
 
+
+## 源码运行时序图
+
+官方仓可运行入口对齐 [`sources/repos/uma.md`](../../sources/repos/uma.md)（推理 / demo；训练工具未发）。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor User
+  participant Setup as setup_env.sh
+  participant Data as gvv-assets / Drive
+  participant Geo as testing_script_full_geometry.py
+  participant Rend as testing_script_full_res.py
+  participant Clean as clean_dof.py
+  participant View as run_viewer.sh
+
+  User->>Setup: bash setup_env.sh → conda activate nvdiffrast
+  User->>Data: 下载 MetaData + Checkpoints
+  Data-->>User: UMA_MetaData/ + UMA_Checkpoints/
+  alt 几何推理
+    User->>Geo: --conf Subject_N --split train|test
+    Geo-->>User: UMA_Results/.../geometry/*.ply
+  else 渲染推理
+    User->>Rend: --camera_type 0|1 [--save_video 1]
+    Rend-->>User: PNG / mp4
+  else 交互 demo
+    User->>Clean: 清洗 DOF 尖峰帧
+    User->>View: train|test [port]
+    View-->>User: localhost Web viewer
+  end
+```
+
+关键复现路径：注册下载被试 packs → `setup_env.sh` → 解压 metadata/checkpoint → 跑 `UMA_inference` 几何或渲染脚本；需要交互则先 `clean_dof.py` 再启 Viewer。完整从零训练仍须等官方 training utilities。
 ## 局限与风险
 
 - **开源状态：** 训练工具未发布；许可 SPDX 未声明——商用前需自行确认。

@@ -117,6 +117,26 @@ related:
 - 适用边界：结论产生于模仿学习范式下的人类演示数据，本页不涉及无演示或纯自主探索的设定。
 - 消融把「触觉值不值」讲得很具体：叠塔在少见初始化下去触觉从 10/10 掉到 4/10；盛牛排去触觉仍能拿起工具但成功 0/10，而加深度图反而从 10/10 掉到 1/10。
 
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Q as Meta Quest 2（oculus_reader）
+  participant N as launch_nodes.py（UR5e / Ability 手 / RealSense ZMQ 节点）
+  participant E as run_env.py --agent quest_hand --save_data
+  participant S as workflow/split_data.py
+  participant T as learning/dp/pipeline.py（扩散策略训练）
+  participant D as dp_agent / dp_agent_zmq（真机部署）
+  Q->>E: 手柄位姿 → 末端，按键 → 手指关节
+  E->>N: 10 Hz 控制指令
+  N-->>E: 图像 + 本体 + 触觉 → 保存轨迹
+  E->>S: 轨迹目录 → 训练 / 验证划分
+  S->>T: 训练；eval_dir.py 离线评估
+  T->>D: checkpoint 同步或异步推理
+  D->>N: 闭环控制双臂双手
+```
 ## 局限与风险
 
 - **遥操作无触觉反馈**：操作者感受不到接触力，作者认为加入触觉回传能提升数据质量。

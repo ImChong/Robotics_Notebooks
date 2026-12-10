@@ -165,6 +165,29 @@ Oracle TVBI 接近专家策略 SR 85.1，说明 **DT 主瓶颈仍在识别而非
 | [DA-Nav](./paper-da-nav.md) / [TravExplorer](./paper-travexplorer.md) | 城市/探索向语言导航；无 EVT 式动态行人索引跟踪设定 |
 | NavFoM TVI | ReferTrack 的 TVBI 在 TVI 上叠加**被选目标 bbox**，把通用时空索引变成目标条件记忆 |
 
+
+## 源码运行时序图
+
+**不适用（截至 2026-08-12）。** 官方仓 [MedlarTea/referTrack](https://github.com/MedlarTea/referTrack) 仅有 README、`assets/` 与 `method.pdf`；README TODO 未勾选 checkpoint/评测、数据集、训练代码与 data engine，**无可辨识可运行入口**。核查明细见 [`sources/repos/refertrack.md`](../../sources/repos/refertrack.md)。代码发布后应补本节并与实际脚本路径对齐。
+
+下图仅按**论文部署描述**还原云端推理环，节点为论文模块名而非仓库路径，**不可当作复现入口**：
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Robot as Go2 / G1<br/>RealSense D455
+  participant WS as 云端 WebSocket 服务
+  participant Det as YOLO11 + ByteTrack
+  participant Pol as ReferTrack 策略<br/>Qwen3-4B
+  Robot->>WS: JPEG 前视帧 + 语言指令
+  WS->>Det: 解码当前帧
+  Det-->>WS: 索引 bbox 目录
+  WS->>Pol: 目录 + 视觉历史 + TVBI 队列
+  Pol->>Pol: Refer-CoT → 航点
+  Pol-->>WS: 轨迹 + 选定目标槽
+  WS-->>Robot: 最新 pending 帧的控制结果
+  Note over WS: 推理中丢弃过期请求，避免网络抖动下发陈旧命令
+```
 ## 局限与风险
 
 - **开源占位：** 训练/评测/数据/权重均未发布；项目页有 Code 链不等于可复现。

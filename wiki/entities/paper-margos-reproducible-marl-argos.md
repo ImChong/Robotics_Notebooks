@@ -128,6 +128,37 @@ KLM 细节：T3–T7 缩减 58–88%，配置编辑 T1–T2 为 0%（两种条�
 | [人形足球群体智能](./paper-humanoid-soccer-swarm-intelligence.md) | 研究多智能体涌现行为本身，MARGoS 提供其复现的基础设施思路 |
 | [强化学习](../methods/reinforcement-learning.md) | MARGoS 内部用 PPO，但论文不比较算法 |
 
+
+## 源码运行时序图
+
+对齐 [tombackert/margos](https://github.com/tombackert/margos) 的 `margos/orchestrator/runner.py` 等模块（归档见 [repos/margos.md](../../sources/repos/margos.md)；本次未实际运行训练）：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor R as 研究者
+    participant CLI as margos/cli.py<br/>run
+    participant Run as orchestrator/runner.py<br/>run_experiment
+    participant Cfg as config/loader.py
+    participant FP as utils/fingerprint.py
+    participant TS as experiments/training/<br/>aggregation.py
+    participant Zoo as argos_zoo<br/>ZeroMQ 客户端
+    participant A as ARGoS 3<br/>argos_plugins
+    R->>CLI: margos run aggregation_v1
+    CLI->>Run: run_experiment(config_path)
+    Run->>Cfg: load_config + resolve_paths
+    Run->>Run: results/exp_name_时间戳/
+    Run->>Cfg: save_frozen_config + hash_config
+    Run->>FP: capture_fingerprint + save
+    Run->>Run: set_all_seeds(先于导入训练脚本)
+    Run->>TS: 动态导入并执行 main()
+    TS->>Zoo: reset / step
+    Zoo->>A: ZeroMQ 请求
+    A-->>Zoo: 观测 / 奖励
+    TS-->>Run: metrics.jsonl
+    Run->>Run: verify_config_integrity
+    R->>CLI: margos export / import / compare
+```
 ## 局限与风险
 
 - 单个开发者兼评估者，存在自评偏差；复现只在同一硬件（macOS，CPU）验证，跨硬件、跨实验室未验证。

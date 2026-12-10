@@ -103,6 +103,21 @@ flowchart LR
 | [NBS](./paper-nbs-no-bias-stereo.md) | **ViT-L 初始化** 纯 attention 立体匹配骨干 |
 | [视觉表征概念](../concepts/visual-representation-for-policy.md) | 策略视觉选型 |
 
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as 开发者
+    participant Repo as facebookresearch/dinov2
+    participant W as 预训练权重
+    participant Enc as ViT 编码器
+    Dev->>Repo: clone + 依赖
+    Dev->>W: 下载 ViT-S/B/L/g
+    Dev->>Enc: 前向图像
+    Enc-->>Dev: 密集特征 / 注意力图
+```
 ## 局限与风险
 
 - **无语言：** 必须另接文本塔才成 VLA。

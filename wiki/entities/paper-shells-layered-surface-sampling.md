@@ -130,6 +130,10 @@ flowchart TB
 | [GNM Head](./gnm-head.md) | 参数化生成先验；SHELLS 可作注册网格上游再 PCA 建 3DMM |
 | VGGT / DUSt3R / MASt3R | 无结构点图、跨身份无固定拓扑；SHELLS 强调 **跨人/跨时稠密对应** |
 
+
+## 源码运行时序图
+
+**不适用**（截至 2026-07-30）。项目页与论文均未提供可运行官方代码、权重或公开训练入口；仅有方法说明与 PDF。若后续开源，应补 `sources/repos/` 并在本节约成 `sequenceDiagram`（对齐 README 的 train / infer 脚本）。
 ## 局限与风险
 
 - **开源状态：** 截至入库日 **无公开代码/权重**；工程复现只能等官方发布。

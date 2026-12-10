@@ -135,6 +135,43 @@ flowchart LR
 
 **选型第一判据**：要 **开源、点级运动控制 + MoveBench 评测** 选本页；要 **可执行动作/闭环物理语义** 应转向掩码（MVA）或低维动作（Ctrl-World）路线——通用运动刷 ≠ 机器人因果控制。
 
+
+## 源码运行时序图
+
+节点对齐 [`sources/repos/wan-move.md`](../../sources/repos/wan-move.md)。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as 用户
+    participant HF as HF Ruihang/<br/>Wan-Move-14B-480P
+    participant MB as HF Ruihang/MoveBench
+    participant GEN as generate.py
+    participant GR as gradio_app.py
+    participant BEN as MoveBench/bench.py
+    participant DIT as Wan-Move DiT<br/>+ latent traj copy
+    U->>HF: huggingface-cli download → ./Wan-Move-14B-480P
+    alt MoveBench 评测
+        U->>MB: download dataset
+        U->>GEN: --task wan-move-i2v --mode single|multi --eval_bench
+        GEN->>DIT: 轨迹条件 I2V
+        DIT-->>GEN: 结果视频
+        U->>BEN: python MoveBench/bench.py
+        BEN-->>U: 指标汇总
+    else 单例轨迹
+        U->>GEN: --image --track --track_visibility --prompt
+        GEN->>DIT: latent feature replication
+        DIT-->>U: save_file.mp4
+    else 交互画轨迹
+        U->>GR: --t5_cpu --offload_model True --dtype bf16
+        GR->>DIT: 多轨迹 + 速度曲线
+        DIT-->>U: Gradio 画廊
+    end
+```
+
+- **最短复现：** 拉 14B-480P → `generate.py` + `examples/` 轨迹。
+- **降显存：** `--t5_cpu --offload_model True --dtype bf16`（README：单卡 **40GB** 可跑）。
+- **批量多卡：** FSDP；评测时 `--ulysses_size 1`。
 ## 局限与风险
 
 - **非机器人专用：** 不提供动作接口、成功判定或真机协议；直接当 WM 会缺因果控制语义。

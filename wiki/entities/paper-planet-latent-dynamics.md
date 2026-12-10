@@ -145,6 +145,34 @@ flowchart LR
 | 模型 | RSSM | VAE+MDN-RNN | RSSM + 稳健化 | Decoder-free 隐式 WM |
 | 开源 | planet（archived） | 交互站+实验仓 | dreamerv3 MIT | tdmpc2 MIT + 权重集 |
 
+
+## 源码运行时序图
+
+节点对齐 [`sources/repos/google-research-planet.md`](../../sources/repos/google-research-planet.md)。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as 用户
+    participant TR as planet.scripts.train
+    participant BUF as 经验缓冲
+    participant RSSM as RSSM + overshooting
+    participant CEM as CEM planner
+    participant ENV as dm_control 任务
+    U->>TR: train --logdir --params tasks
+    loop 收集与学习
+        TR->>CEM: 当前信念状态
+        CEM->>RSSM: 候选动作序列 latent rollout
+        RSSM-->>CEM: 预测回报
+        CEM-->>ENV: 执行首动作
+        ENV-->>BUF: 图像 / 奖励转移
+        TR->>RSSM: 多步变分更新
+    end
+    TR-->>U: logdir 指标与视频摘要
+```
+
+- **最短复现路径：** 按 README 装齐 TF1 + dm_control → `cheetah_run` 冒烟 → 再对照论文消融参数。
+- **预期摩擦：** archived 依赖；现代 Python/MuJoCo 栈需自行打补丁。
 ## 局限与风险
 
 - **归档栈：** 复现成本高。

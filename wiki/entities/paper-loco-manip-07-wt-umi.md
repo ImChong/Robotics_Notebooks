@@ -122,6 +122,10 @@ planner 输出的不只是位置块，还包括接触力轨迹。项目页报告
 
 关键区分在于 WT-UMI 把「力」从后处理指标提升为 **planner 输出 + admittance 参考**：相对同名的视觉 UMI 谱系（[BifrostUMI](./paper-bifrost-umi.md)）强调触觉而非仅腕部视觉；相对纯遥操作，它用 target-pose correction 把人类自然受力与机器人可执行动作拉到同一空间。与 [HMC](./paper-loco-manip-161-039-hmc.md) 同属接触丰富力控路线，但 WT-UMI 重在 **示范接口 + 力监督规划**，HMC 重在 **控制模式路由**。
 
+
+## 源码运行时序图
+
+**不适用**：项目页按钮标注 **Code (Coming Soon)**。截至 2026-07-22 未在官方页面确认可运行训练/推理仓库；页面列出 Dataset 与 Hardware Guide，但当前 wiki 不把它们等同为可运行代码发布。
 ## 局限与风险
 
 - **硬件复制成本高**：全身触觉接口比纯视觉/手柄遥操作更难规模化。

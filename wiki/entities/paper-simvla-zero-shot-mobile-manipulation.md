@@ -112,6 +112,26 @@ flowchart TD
 4. **54.4% 是任务进度而非成功率：** 跨论文比较时需对齐指标口径。
 5. **复现边界清晰：** 仓库可复用仿真与数据生成管线，但缺训练配方与 checkpoint，无法端到端复现论文数值。
 
+
+## 源码运行时序图
+
+下图表示官方仓库可见的仿真/数据操作路径；未把论文中未发布的学习步骤写成可执行命令。
+
+```mermaid
+sequenceDiagram
+  participant U as 用户 / 数据构建者
+  participant C as SimVLA CLI 与任务定义
+  participant S as Scene Synthesizer / Isaac Lab
+  participant P as 技能 API 与 cuRobo
+  participant D as 轨迹、状态与数据导出
+  U->>C: 配置场景与任务
+  C->>S: 生成场景、对象与机器人
+  C->>P: 组合技能并规划运动
+  P->>S: 执行仿真任务
+  S-->>D: 记录观测、动作和特权状态
+  D-->>U: 回放验证并导出数据
+  Note over U,D: 完整训练 recipe 与 checkpoint 未随仓库发布
+```
 ## 局限与解读
 
 - 研究集中于厨房及相邻环境中的刚性物体操作，不能外推为广泛家庭任务已解决。

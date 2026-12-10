@@ -135,6 +135,29 @@ HumanVerse-500 以轻量穿戴式系统同步采集第一视角视频和身体�
 - **不要把数据规模等同于公开可用：** 截至入库日期没有数据集下载链接，500 小时数据无法据当前页面独立获取。
 - **复现关键待确认：** HumanVerse-500 的具体许可、标注格式、训练代码、模型权重以及 G1 适配接口尚未从公开链接核实。
 
+
+## 源码运行时序图
+
+OpenLambda 已公开 λ₀ 模型训练与推理代码；推理服务输出动作预测，但当前 README 尚未给出完整机器人控制闭环。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Data as 人类/机器人数据
+  participant CLI as lambda0 CLI
+  participant Train as λ₀ 模型
+  participant Serve as 推理服务
+  participant Client as 外部控制客户端
+  Data->>CLI: prepare 生成训练 bundle
+  CLI->>Train: train 按阶段配置训练
+  Train-->>CLI: checkpoint
+  Client->>Serve: 相机、语言与本体观测
+  Serve->>Train: 加载 Stage II / 微调权重
+  Train-->>Serve: 动作预测
+  Serve-->>Client: SONIC motion token 与手部命令
+```
+
+仓库目前未提供完整 Stage III 数据工作流与真机控制桥接，因此最后一段执行需由用户系统补齐。
 ## 局限与风险
 
 - **部分开源而非完整复现包：** OpenLambda 提供训练/推理代码和 Stage II 100k checkpoint，但 HumanVerse-500 与预训练/mid-training 数据未包含，完整 Stage III post-training、仿真评测及真机部署流程仍在准备。

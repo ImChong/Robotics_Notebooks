@@ -145,6 +145,37 @@ flowchart TB
 6. **与敏捷/感知四足互补** — 巡检「跑一天」与「跑酷」是不同 SKU 能力。
 7. **资助来自 Samsung** — 与消费级/工业级长续航产品路线相关，但论文 **无 competing interests** 声明。
 
+
+## 源码运行时序图
+
+节点对齐 [`sources/repos/raisimGym_nature.md`](../../sources/repos/raisimGym_nature.md) 与 Nature **Code availability**；**实机马拉松栈未开源**，下图覆盖 **可复现的仿真训练与 ablation**。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as 研究者
+    participant Lib as raisimLib\n(raisimTech)
+    participant Gym as raisimGym_nature\nrsg_raibo_nature env
+    participant Train as 训练脚本\n(PPO / raisimGymTorch)
+    participant Test as tester.py\nreward ablation
+    participant Unity as raisimUnity\n(可选可视化)
+
+    Dev->>Lib: clone + build workspace/raisimLib
+    Dev->>Gym: conda env create (rsg_raibo_nature)
+    Dev->>Train: 地形课程 + 能效奖励训练
+    Train->>Gym: rollout / 更新策略
+    Train-->>Dev: checkpoint
+
+    Dev->>Test: --weight_type 消融\n--seed --vis_target
+    Test->>Gym: 加载权重评估损耗代理
+    opt 可视化
+        Test->>Unity: 策略驱动仿真渲染
+    end
+
+    Note over Dev,Unity: 实机 RAIBO2 马拉松部署不在本仓库
+```
+
+关键复现路径：`workspace/{raisimLib, raisimGym_nature}` → `conda activate rsg_raibo_nature` → 训练 → `tester.py` 复现 **remove_grf_smoothness** 等 `weight_type` 消融；论文数值对照 **Zenodo** 包。
 ## 局限与风险
 
 - **硬件未开源：** 无法仅凭 GitHub 复刻 RAIBO2 机体与驱动板；CoT 数字绑定特定质量与电池包。

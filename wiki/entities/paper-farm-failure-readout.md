@@ -121,6 +121,33 @@ flowchart TB
 4. **自上次入库（2026-09-12 再核）：** 仓库已有完整 `farm` CLI 与测试；arXiv 仍 v1；**无新权重发布**。
 5. **与规划 WM 正交：** 可与 [Generative World Models](../methods/generative-world-models.md) 规划栈并行部署。
 
+
+## 源码运行时序图
+
+官方仓库 [HaoranPei-casia/FARM](https://github.com/HaoranPei-casia/FARM)（归档见 [`sources/repos/farm.md`](../../sources/repos/farm.md)）：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as 开发者
+    participant BB as 自有冻结 backbone
+    participant NP as B1 特征 .npy
+    participant MF as manifest CSV
+    participant CLI as farm CLI
+    participant CKPT as checkpoint .pt
+    Dev->>BB:  rollout 并抽取每帧 B1 token
+    BB->>NP:  保存 [T,N,D] 数组
+    Dev->>MF:  trajectory_id / label / split
+    Dev->>CLI: farm train --config configs/train.example.json
+    CLI->>CKPT: 写出 readout 权重
+    Dev->>CLI: farm evaluate --checkpoint CKPT --split test
+    CLI-->>Dev: AUROC / AUPRC 等指标
+    Dev->>CLI: farm adapt --config configs/adapt.example.json
+    Note over Dev,CLI: adapt 仅更新 readout；toy 示例见 examples/
+```
+
+- **最短 smoke：** `python examples/make_toy_data.py` → `farm train` → `farm evaluate` → `pytest`（**非论文主结果**）。
+- **主实验复现：** 须按 [`DATA.md`](https://github.com/HaoranPei-casia/FARM/blob/main/DATA.md) 自行准备特征与划分。
 ## 局限
 
 - **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。

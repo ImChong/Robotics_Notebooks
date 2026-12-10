@@ -135,6 +135,10 @@ flowchart TB
 | [TAMP for Humanoid Loco-manip](./paper-notebook-task-and-motion-planning-for-humanoid-loco-manip.md) | 同问题域的接触显式规划前作；FARO 把可行性层级系统化并量化搜索增益 |
 | 接触隐式 TO | FARO 保持 **接触显式**（离散模式给定），用剪枝管理组合爆炸，而非互补约束隐式发现模式 |
 
+
+## 源码运行时序图
+
+**不适用** — 截至 2026-07-24 无官方可运行仓库或 README 入口；公开材料仅 arXiv 与 [补充视频](https://youtu.be/R6qCHoCormQ)。复现需自行按正文栈（Pinocchio / CasADi / coal / acados / Hippo / Ipopt）实现。
 ## 局限与风险
 
 - **未开源：** 无法按官方脚本复现；数字与视频以 arXiv / YouTube 为准。

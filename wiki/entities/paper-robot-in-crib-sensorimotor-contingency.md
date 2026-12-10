@@ -152,6 +152,31 @@ flowchart TB
 - **与内在动机 RL 的差别在目的**：好奇心在 RL 里是提升样本效率的手段，在本文里是**被检验的发展假说**——因此评价标准不是回报曲线，而是能否复现婴儿的年龄差异与策略光谱。
 - **不可横比的部分**：65±4% 的 MLP 准确率绑定本文的装置几何与轨迹表示，换平台或换观察者结构即失去参照意义（见「局限与风险」）。
 
+
+## 源码运行时序图
+
+官方公开代码仅覆盖 **仿真计算模型**（姊妹篇 arXiv:2504.17939），入口 [`ctu-vras/mobile-paradigm-model`](https://github.com/ctu-vras/mobile-paradigm-model)。**真机 iCub 七条件闭环未开源**。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor U as 复现者
+  participant Main as main.py
+  participant Exp as runExperiment
+  participant NN as 神经网络模型
+  participant Sim as 虚拟 mobile 范式
+  U->>Main: pip/conda 安装 PyTorch 等
+  U->>Exp: 配置 fatigue/curiosity/prediction 权重等
+  Exp->>NN: 初始化与训练循环
+  loop 每个 motor command
+    NN->>Sim: 输出关节/肢体运动
+    Sim-->>NN: 感官反馈与预测误差
+    NN->>NN: 更新预测损失 + 好奇心损失
+  end
+  Exp-->>U: 记录轨迹文件（按实验名）
+```
+
+真机 Science Robotics 实验的 YARP/iCub 驱动与 MLP 观察者 **不适用** 上述仓库；装置参考 [CTU 媒体包](https://drive.google.com/drive/folders/1ZbdNLyJZWgOXK1fqgMFGd1VkknGU69H5?usp=sharing)。
 ## 局限与风险
 
 - **全文获取：** Science Robotics 付费墙；**无 arXiv 预印本**——二手解读（新闻/科普）不可替代正文细节。

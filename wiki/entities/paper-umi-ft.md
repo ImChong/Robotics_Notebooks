@@ -65,6 +65,24 @@ UMI-FT 把「力感知数据采集」从实验室拉进野外，是 UMI 路线�
 
 相对纯 UMI，增加力通道；相对机器人内置 ATI，更便携廉价。
 
+
+## 源码运行时序图
+
+官方入口见 frontmatter `code` / 项目页。运行时主干：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Dev as 开发者/操作员
+    participant Core as 核心模块
+    participant Env as 仿真/真机环境
+    Dev->>Core: 配置与启动
+    Core->>Env: UMI-FT 手持采集 → 多模态日志 → 策略训练 → 顺应控制器真机部署
+    Env-->>Core: 观测/奖励
+    Core-->>Dev: 日志/策略/部署
+```
+
+- **最短路径：** 克隆官方仓库 → 按 README 安装依赖 → 运行训练/采集/部署入口脚本。
 ## 局限与风险
 
 依赖 CoinFT 硬件供应链；策略仍受示范覆盖限制。

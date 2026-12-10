@@ -110,6 +110,26 @@ flowchart TB
 | [Learning to Jump from Pixels](./paper-learning-to-jump-from-pixels.md) | 同组视觉技能线聚焦间断地形跳跃；本文聚焦连续自然地形高速盲走 |
 | [并发策略 + 估计](./paper-concurrent-policy-estimator-locomotion.md) | 并发文侧重可学习状态估计；本文侧重速度自适应课程 + 在线系统辨识式 Sim2Real |
 
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as 开发者
+    participant Repo as rapid-locomotion-rl
+    participant Sim as 并行仿真
+    participant Pol as 策略网络
+    participant Bot as Mini Cheetah
+    Dev->>Repo: 安装依赖并配置
+    Dev->>Sim: 启动课程化训练
+    Sim->>Pol: 更新策略
+    Dev->>Bot: 导出/部署策略
+    Bot->>Pol: 本体观测
+    Pol-->>Bot: 关节目标
+```
+
+- **最短路径：** 按仓库 README 完成仿真训练或加载发布配置 → 再进行真机安全部署。
 ## 局限与风险
 
 - 高速失败冲击大。

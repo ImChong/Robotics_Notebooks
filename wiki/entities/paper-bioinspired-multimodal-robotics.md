@@ -176,6 +176,10 @@ flowchart TB
 | 评测语言 | **Nmode / MCM / CRP / Tij / PI** | 任务成功与技能切换 | 地形成功率 / 步态切换质量 | 界面时间、降阻%、深海压力等 |
 | 代码 | 无 | 指向各系统页 | 视具体仓库 | 多未开源 |
 
+
+## 源码运行时序图
+
+**不适用。** 本文为 Science Robotics **Review**，截至入库日（2026-07-25）**无官方可运行代码、权重或项目页**。复现应落到被综述的具体系统论文（如北航文力组空–水 / 深海实例页）。
 ## 局限与风险
 
 - **全文付费墙：** Science.org eprint / PDF 在入库环境 **403**；细节主要编译自 **Crossref/PubMed 摘要** + [机器人大讲堂微信导读](../../sources/blogs/wechat_robot_lecture_bioinspired_multimodal_2026-07-25.md)。

@@ -100,6 +100,33 @@ related:
 
 后续演化：[RSA](./paper-residual-policy-shared-autonomy.md) 把 base 换成人；[ReSkill](./paper-reskill-residual-skill-policies.md) 把 base 换成技能空间；[Multi-Modal ARRL](./paper-multimodal-legged-arrl.md) 把 base 参数也交给优化器自动训练。
 
+
+## 源码运行时序图
+
+官方仓库 [k-r-allen/residual-policy-learning](https://github.com/k-r-allen/residual-policy-learning)：环境包 `rpl_environments`（mujoco-py 150）+ 基于 OpenAI baselines 的 TF1 实验脚本。一次完整复现：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as 用户
+    participant ENV as rpl_environments (gym)
+    participant AST as ComplexHook 资产包 (fetch_complex_objects.zip)
+    participant SH as tensorflow/experiments/run_all_experiments.sh
+    participant BL as baselines (DDPG+HER, pin c28acb2)
+    participant RES as 残差策略 f_θ (末层零初始化)
+    U->>ENV: pip install -e .（mjpro 150 + mujoco-py pin）
+    U->>AST: 下载 718MB 资产并解压（仅 ComplexHook 需要）
+    U->>SH: 运行实验脚本
+    loop 训练
+        SH->>BL: 采样初始策略 π + 残差动作
+        BL->>ENV: step(π(s)+f_θ(s))
+        ENV-->>BL: (s', r, done)
+        BL->>RES: critic burn-in 后联合更新
+    end
+    SH-->>U: matplotlib/pandas/seaborn 绘图复现论文曲线
+```
+
+- **最短复现路径**：先用 `gym.make("SlipperyPush-v0")` 验证环境安装，再跑 `run_all_experiments.sh`；TF1 + mujoco-py 150 时代栈需容器化或老环境。
 ## 常见误区或局限
 
 - **早期性能塌陷**：critic burn-in 阈值 $\beta$ 过大时训练初期成功率会先跌后升（论文 Figure 3 可见），属预期现象但需监控。

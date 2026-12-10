@@ -190,6 +190,10 @@ RLFT 改善命令跟踪方差与 fall，但 **无参考策略** 与 teacher 之�
 - **覆盖边界：** 训练 goal 集中在 **源定义运输方向**；$d>1$ 需源 tail 或 teacher perturb 范围内；更远距离或新方向需额外 transport 段或生成。
 - **复现：** **未开源**；依赖 Isaac Sim G1、[OmniRetarget](./paper-hrl-stack-03-omniretarget.md) 式 teacher 与 recomposition 超参，入库日无官方仓库可对照。
 
+
+## 源码运行时序图
+
+**不适用**（截至 2026-09-24 无官方可运行代码仓库或 README 入口；复现需自建 Isaac Sim G1 环境与 teacher/recomposition/RLFT 栈。）
 ## 局限与风险
 
 - **时空覆盖受源 clip 限制：** 不能凭空创造与源 **phase 不一致** 的长距 active transport；$d>1$ 外推依赖源 tail 与 perturb 范围。

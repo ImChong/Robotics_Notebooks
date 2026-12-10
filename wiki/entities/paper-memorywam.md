@@ -82,6 +82,24 @@ related:
 2. 核心机制：MoT 视频 DiT + 动作 DiT；gist token 蒸馏长程；推理跳过像素生成只更新 KV。…
 3. 部署前核对硬件栈与评测协议，勿直接横比公众号摘录数字。
 
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as 用户/评测脚本
+    participant R as MemoryWAM 仓库
+    participant M as 模型权重
+    participant E as 仿真/真机环境
+    U->>R: clone + 依赖安装（见 README）
+    U->>M: 下载 checkpoint（HF/Release）
+    U->>R: train / eval 入口
+    R->>E: rollout / 指标日志
+    E-->>U: success / latency 等
+```
+
+图下说明：复现以 [`sources/repos/memorywam.md`](../../sources/repos/memorywam.md) 与官方 README 为准。
 ## 局限
 
 - **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。

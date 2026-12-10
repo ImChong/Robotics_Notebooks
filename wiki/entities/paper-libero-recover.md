@@ -130,6 +130,30 @@ flowchart TB
 | [FailBench](./paper-failbench.md) | VLM **判** 成败；Recover **做** 恢复 |
 | LIBERO-Plus/Pro/X | 预定义分布偏移；Recover 用 **真实失败轨迹** |
 
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as 开发者
+    participant MS as ModelScope Assets
+    participant Launch as eval_libero_custom_scene.sh
+    participant Srv as policy server (GPU)
+    participant Client as MuJoCo eval client
+    Dev->>MS: download LIBERO_Recovery_Assets
+    Dev->>Launch: 注册模型 + 配置路径
+    Launch->>Srv: 启动 policy server
+    Launch->>Client: headless rollouts
+    loop 每场景 10 trials
+        Client->>Client: ±2cm 扰动 + 半 trials 夹爪闭合
+        Client->>Srv: 观测 → 动作
+        Srv-->>Client: action chunk
+    end
+    Client-->>Dev: 视频 / npz / RSR 聚合
+```
+
+训练数据 `LIBERO_Recovery_Expert` 与失败前历史 `LIBERO_10_LL` 为 **可选** 训练集，评测仅需 Assets。
 ## 局限与风险
 
 - 论文页仍为 **double-blind 匿名**（ICLR 2027 submission）。

@@ -118,6 +118,31 @@ flowchart TB
 4. **按任务判断 flow 价值：** 多数任务中回归可能够用；高精度任务需要实测 flow 的收益。
 5. **联合调噪声与监督：** 用分布外观测评估恢复表现，避免只看离线拟合误差。
 
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor User as 研究者
+  participant Entry as examples/train_robomimic.py
+  participant Data as Robomimic 数据与任务环境
+  participant Policy as 策略网络与训练目标
+  participant Checkpoint as 模型检查点
+  User->>Entry: 选择 task、network 与 loss_type
+  Entry->>Data: 加载任务数据和环境配置
+  Entry->>Policy: 构建策略及指定训练目标
+  loop 训练迭代
+    Data-->>Policy: 提供观测与专家动作批次
+    Policy->>Policy: 计算监督损失并更新参数
+  end
+  Policy-->>Checkpoint: 保存训练检查点
+  User->>Entry: mode=eval 并指定 model_path
+  Entry->>Checkpoint: 加载检查点
+  Entry->>Data: 在任务环境中评估策略
+```
+
+官方 README 展示 Robomimic、Kitchen 与 PushT 训练入口，以及通过检查点评估的示例。上图对应仿真训练 / 评估路径，不表示仓库提供真机部署流程。
 ## 局限与风险
 
 - **结论受评测范围约束：** 论文主要是行为克隆基准实验，不能直接推出所有在线强化学习、长时域或真机任务都适用相同结论。

@@ -157,6 +157,10 @@ flowchart TB
 | MoE / teacher-student 多技能 | 本文刻意不用软混合，用 **离散专家 + 高层 one-hot** 降低模式混淆 |
 | [Hybrid Locomotion](../tasks/hybrid-locomotion.md) / X2-N | 广义混合运动；AWARE 专精 **四足轮腿 + 动态障碍反射** 窄口 |
 
+
+## 源码运行时序图
+
+**不适用** — 截至 2026-07-24 无官方可运行仓库或 README 入口；公开材料仅 arXiv。复现需自行在 Isaac Lab 实现双专家 PPO、高层模式选择与 TABLE II 域随机化，并对接 M20 真机接口。
 ## 局限与风险
 
 - **未开源：** 无法按官方脚本复现；数字与行为以 arXiv 为准。

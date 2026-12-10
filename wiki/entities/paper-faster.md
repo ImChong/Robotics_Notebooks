@@ -111,6 +111,30 @@ flowchart LR
 4. **效率评价要同时看性能和实际算力/延迟**，不能仅报候选数。
 5. **部署前重测安全性和筛选误差**，避免把高价值但物理风险大的动作送上机器人。
 
+
+## 源码运行时序图
+
+FASTER 有 Robomimic 与 VLA 两个官方实现入口。[faster_vla](https://github.com/alexanderswerdlow/faster_vla) 将训练代码与 LIBERO 环境放在独立虚拟环境进程中，并通过 UNIX socket 交换动作与观测。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor Dev as 开发者
+  participant Learner as faster_vla 训练进程
+  participant OpenPI as OpenPI 子模块 / π0.5
+  participant Env as LIBERO 环境进程
+  participant Socket as UNIX socket bridge
+  Dev->>Learner: 配置 FASTER-EXPO / FASTER 与任务
+  loop 每个控制步
+    Learner->>OpenPI: 生成噪声动作候选
+    Learner->>Learner: 去噪 critic 逐步筛选候选
+    Learner->>Socket: 发送幸存动作
+    Socket->>Env: 执行动作
+    Env-->>Socket: 返回观测与奖励
+    Socket-->>Learner: 传递转移
+    Learner->>Learner: 更新价值与筛选策略
+  end
+```
 ## 局限与风险
 
 - 早期去噪的价值估计可能不能准确预测最终动作质量；筛选过早会丢掉最后更好的候选。

@@ -110,6 +110,28 @@ ViA 要：硬件（6-DoF 颈）+ 接口（VR 共享观测 + 3D 表征缓延迟�
 - 复现门槛偏高：需要同时具备拟人颈部硬件、VR 遥操接口与实时 3D 场景渲染管线，不是纯算法改动。
 - 与 EgoMI 的头手协调路线同属"主动视觉对操作有价值"的判断，区别在于 ViA 把重点放在 **感知动作本身的学习与采集接口**。
 
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Op as 操作者（Vision Pro）
+  participant R as async_point_cloud_render
+  participant Bot as ARX5 双臂 + 6-DoF 颈部（arx5-sdk / ROS）
+  participant DC as data_collection（采集与处理）
+  participant TR as via_diffusion_policy 训练
+  participant DP as via_diffusion_policy 部署
+  Op->>R: 头部位姿（实时）
+  R-->>Op: 由最新点云渲染的视图（降低眩晕）
+  R->>Bot: 异步驱动颈部相机、双臂跟随手柄
+  Bot->>DC: 头部相机 RGB-D + 关节 / 末端状态
+  DC->>TR: 处理后的演示（颈部 + 双臂动作）
+  TR->>DP: DINOv2 编码 + 扩散策略 checkpoint
+  DP->>Bot: 闭环输出颈部与双臂动作
+```
+
+复现主路径：先按 Quick Start 跑通异步点云渲染与 ARX 单臂测试，再按 Hardware Guide 组装颈部，最后走采集 → 训练 → 部署。
 ## 局限与风险
 
 - **遥操作画质**：单帧 RGB-D 点云渲染受深度噪声与重建不完整影响，保真度低于 RGB 视频流，操作者需练习，精细操作困难。

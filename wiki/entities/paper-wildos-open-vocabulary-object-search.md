@@ -108,6 +108,39 @@ flowchart LR
 | [Robot Lab](./robot-lab.md) | 共享 ETH Zurich RSL 生态，任务与系统不同 |
 | [视觉–语言导航](../tasks/vision-language-navigation.md) | WildOS 用语言指定物体目标；VLN 通常跟随逐步路径指令 |
 
+
+## 源码运行时序图
+
+官方仓库 [nasa-jpl/nebula2-wildos](https://github.com/nasa-jpl/nebula2-wildos) 提供 ROS 2 视觉导航与图建图/规划入口：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Op as 操作员
+    participant Cam as Spot RGB 深度与里程计
+    participant FM as explorfm / ExploRFM
+    participant Nav as visual_navigation / WildOS
+    participant Tri as triangulation3d
+    participant Map as graphnav_mapper
+    participant Plan as graphnav_planner
+    participant Local as Nav2 局部导航
+    participant Spot as Spot 底盘
+    Op->>Nav: 启动 wildos_launch.py 与目标查询
+    Op->>Map: 启动图建图节点
+    Op->>Plan: 启动图规划节点
+    Cam->>FM: 当前图像与开放词汇查询
+    FM-->>Nav: frontier / 可通行性 / 目标相似度
+    Cam->>Tri: 多视角目标证据
+    Tri-->>Nav: 粗略 3D 目标位置
+    Cam->>Map: 几何与定位输入
+    Map-->>Nav: 稀疏导航图与 frontier
+    Nav->>Plan: 语义评分后的高层目标
+    Plan->>Local: 路径与局部目标
+    Local->>Spot: 安全运动指令
+    Spot-->>Cam: 新视角与传感器数据
+```
+
+运行链路要点：visual_navigation 编排语义评分与导航；graphnav_mapper / graphnav_planner 提供空间记忆与图级路径；triangulation3d 估计视野外目标位置；运行还依赖 Elevation Mapping CuPy、DLIO 和 Nav2 等外部节点。
 ## 局限与风险
 
 - 开放词汇图像相似度本身不能证明地面可通行；遮挡、外观相似目标和光照变化可能造成偏差。

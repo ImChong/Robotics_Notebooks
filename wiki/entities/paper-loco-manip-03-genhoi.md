@@ -135,6 +135,10 @@ GenHOI 先根据 onboard RGB-D 估计对象 6D pose（FoundationPose 或 AprilTa
 
 核心差异在于 GenHOI 把生成视频当作 **可被几何校正的接触先验** 而非可执行轨迹：相对 [ExoActor](../methods/exoactor.md) 的直接重定向，接触检测与 inward bias 是成败关键；相对 HDMI 的单任务训练，GenHOI 以零样本换取跨物体的快速部署。与 [NCKU 合成视频人形任务](./paper-synthetic-video-humanoid-tasks.md)（Veo→GMR→**RL 跟踪训练**）正交：后者吃多样示范训策略且证据在仿真，GenHOI 不训 task policy、强调真机接触几何校正。
 
+
+## 源码运行时序图
+
+**不适用**：项目页 <https://genhoi-humanoid.github.io/> 和 arXiv 页面未列出官方 GitHub/可运行代码链接。截至 2026-07-22 仅确认项目展示与论文。
 ## 局限与风险
 
 - **需要准确物体 mesh**：未见物体需要在线重建或 shape completion。

@@ -141,6 +141,31 @@ Table 3 消融（生成一致性）：去掉 RCP+TCR **21.09**；只去其一约
 | [LUNA](./paper-luna-universal-3d-human-animation.md) | 前馈隐式 2D 驱动 3DGS，推理不走 LBS；本文是单目补多视角再重建 |
 | [EasyMocap](./easymocap.md) | 有外参的多视角运动；没有外观生成 |
 
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as 开发者
+    participant Repo as ant-research/4DAnyone
+    participant GV as third_party/GVHMR
+    participant HF as AntResearch/4DAnyone
+    participant Infer as inference.py
+    participant NS as nerfstudio 3DGS
+    Dev->>Repo: clone + submodule GVHMR
+    Dev->>HF: download_model / 首次自动拉权重
+    Dev->>Infer: --video_path + views_per_layer
+    Infer->>GV: 单目运动恢复
+    GV-->>Infer: gvhmr/results/<clip>
+    Infer-->>Dev: skeletons + sparse/dense 多视角 mp4
+    opt 静态新视角
+      Dev->>NS: docs/nerfstudio.md
+      NS-->>Dev: 3DGS（不是论文 FreeTimeGS）
+    end
+```
+
+默认开 **Turbo**（四步去噪，官方称相对 Base **5.58×**）。24 路满轨道是 4DGS 常用布局；6 路只适合冒烟。仓 Roadmap 写明 **开源 4DGS 方法仍待接**。
 ## 局限与风险
 
 - **大相机运动被过滤。** 训练单目子集和推荐输入都假设小动；手持狂甩不在承诺里。

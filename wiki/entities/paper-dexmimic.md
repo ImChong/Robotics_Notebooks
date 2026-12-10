@@ -115,6 +115,10 @@ flowchart TB
 | [SPIDER](../methods/spider-physics-informed-dexterous-retargeting.md) | 论文基线 SPIDER（是否即该页方法为推测，未核实）；成功率 39.68% |
 | [运动重定向](../concepts/motion-retargeting.md) | DexMimic 以重定向结果为基础动作，在其上学残差 |
 
+
+## 源码运行时序图
+
+**不适用**：项目页与论文均未提供官方代码（2026-10-17 核查），无可对齐的仓库入口。
 ## 局限与风险
 
 - 受 HOI 数据规模限制（论文自述）；对含噪重建的手-物交互鲁棒性留作后续。

@@ -120,6 +120,10 @@ flowchart LR
 | **X-World** | 外部仿真器；本页把预测 **嵌进策略环** |
 | **S²-VLA** | 另一条驾驶 VLA 轴：用 **语义∥空间双流** 缓解 spatial collapse（NAVSIM SFT），而非内嵌世界模型；见 [S²-VLA](./paper-s-squared-vla.md) |
 
+
+## 源码运行时序图
+
+**不适用** — 截至 2026-07-21，[项目页](https://x-foresight-1.github.io/en/)仅链 arXiv，无公开可运行代码。
 ## 局限与风险
 
 - **未开源 + 私有数据：** 外部无法复现榜数字。

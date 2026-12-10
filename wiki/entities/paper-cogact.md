@@ -82,6 +82,25 @@ CogACT 是 2024 末大 VLM + 扩散动作头代表。
 - 官方 GitHub 可复现
 - 与 OpenVLA 自回归对照
 
+
+## 源码运行时序图
+
+官方仓库提供训练/推理入口；节点对齐 README。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as 开发者
+    participant Repo as 官方仓库
+    participant Policy as 策略
+    participant Env as 仿真/真机
+    Dev->>Repo: clone + 依赖
+    Dev->>Policy: 加载权重
+    loop 控制环
+        Env->>Policy: 观测
+        Policy->>Env: 动作
+    end
+```
 ## 局限
 
 - **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。

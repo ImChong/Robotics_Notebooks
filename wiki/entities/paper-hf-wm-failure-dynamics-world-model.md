@@ -115,6 +115,10 @@ flowchart TB
 | [π0.5](./paper-pi05-open-world-vla.md) | 测试时扩展中被评估/选动作的策略 |
 | OSCAR / Kinema4D / Ctrl-World | 视频生成表中的强基线 |
 
+
+## 源码运行时序图
+
+不适用：论文与[项目页](../../sources/sites/hf_wm_project_page.md)都没有代码、权重或数据链接，截至 2026-10-12 无可对齐的仓库入口。
 ## 局限与风险
 
 - **开源：** 无公开代码、权重或数据（论文、项目页均未链接）。

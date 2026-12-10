@@ -109,6 +109,24 @@ flowchart LR
 
 参考通用背景见 [全身协调](../concepts/whole-body-coordination.md)。
 
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 用户
+  participant R as 官方仓库
+  participant S as 仿真/数据
+  participant P as 策略/控制器
+  U->>R: clone / 按 README 安装
+  U->>S: 准备资产或数据集
+  U->>P: 训练或加载 checkpoint
+  P->>S: rollout / 评测
+  P-->>U: 日志、指标或导出模型
+```
+
+关键复现路径以官方 README 为准；上图仅标出通用入口顺序。
 ## 局限与风险
 
 - 每个控制周期，Actor读取机身角速度、滚转与俯仰、当前偏航和目标偏航之间的差值、19个关节的位置与速度、上一时刻动作，以及两类目标命令。策略刻意不读取当前机身线速度、绝对身体高度和世界坐标偏航，这些量在真机上往往需要外部定位或状态估计才能准确获得。Actor输出19个目标关节位置，底层PD控制器根据目标与当前关节状态计算力矩，机器人运动后的IMU和编码器数据再进入下一周期。

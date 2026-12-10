@@ -134,6 +134,36 @@ flowchart TB
 | [BeyondMimic](../methods/beyondmimic.md) | ATHLETE 借用其风格的跟踪策略做动态修正；BeyondMimic 本身跟踪单一动作 |
 | [LAFAN1](./lafan1-dataset.md) / [GVHMR](./gvhmr.md) / [GMR](../methods/motion-retargeting-gmr.md) | 分别提供通用行走数据、视频重建与重定向，是 ATHLETE 的数据管线 |
 
+
+## 源码运行时序图
+
+对齐匿名镜像 [athlete-humanoid-tennis](https://anonymous.4open.science/r/athlete-humanoid-tennis) README（归档见 [repos/athlete-humanoid-tennis.md](../../sources/repos/athlete-humanoid-tennis.md)；本次未实际运行训练或部署）：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as 开发者
+    participant Lafan as scripts/<br/>prepare_lafan_locomotion.py
+    participant MM as motion_matching/<br/>build_official_mm_db.py<br/>tennis_official_mm_mj.py
+    participant Dyn as 动态修正(仓库不含)<br/>rollout_1000epis*
+    participant Tr as uv run train<br/>athlete/ (mjlab 任务)
+    participant ONNX as deploy/policies/m14_11<br/>model_36499.onnx
+    participant Mocap as estimation/mocap/<br/>natnet_policy_bridge.py
+    participant G1 as run_tppo.sh<br/>ROS 2 Jazzy → G1
+    Dev->>Lafan: LAFAN1 CSV → 50 fps NPZ
+    Dev->>MM: 建库 + --collect 1000 生成运动匹配参考
+    MM-->>Dyn: 运动跟踪策略仿真执行(数据集待发布)
+    Dev->>Tr: 教师 (30000 迭代, 8192 环境)
+    Tr-->>Tr: checkpoints/teacher_model_29999.pt
+    Dev->>Tr: 学生 TPPO 蒸馏 + PPO 微调
+    Tr-->>ONNX: 导出 obs 631 → actions 29
+    Mocap->>G1: 球位置/速度 + 骨盆位姿
+    G1->>ONNX: 50 Hz 推理
+    ONNX-->>G1: 29 维关节目标
+```
+
+- **直接可跑：** 仓库提供已训练学生 `deploy/policies/m14_11/`，可用 `athlete.scripts.play` 回放，或 `bash run_tppo.sh sim g1_tppo_student_m14_11.yaml` 在 MuJoCo 部署；真机需 OptiTrack 刚体 `G1_pelvis`、`Ball`，并设 `TPPO_ENABLE_REAL_ROBOT=YES`。
+- **README 声明：** 该策略包未验证可无人值守真机运行。
 ## 局限与风险
 
 - 球状态与机器人根位姿来自外部动捕（OptiTrack）；捕获区有限，出球速度奖励在 3.5 m/s 饱和；真机球为手抛，未用发球机。

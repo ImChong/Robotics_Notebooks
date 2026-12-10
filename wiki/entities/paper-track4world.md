@@ -107,6 +107,28 @@ flowchart TB
 - **工程注意**：依赖 Pi3、Grounded-SAM-2 等子模块；世界系可视化建议先跑 DINO+SAM2 动态分割（README Option B）。
 - **机器人用法**：作 **动态场景 4D 特征提取器**，不要与静态 SLAM pointmap 混为一谈。
 
+
+## 源码运行时序图
+
+官方代码 **已开源**（Python + PyTorch）：
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant V as 输入视频
+  participant M as Track4World
+  participant CK as checkpoints/*.pth
+  participant Out as results/
+
+  V->>M: demo.py --mode 3d_efep
+  M->>CK: 加载 da3/pi3/moge 变体
+  M->>M: 编码全局场景表示
+  M->>M: 2D-to-3D correlation 解码流
+  M->>M: 融合为世界系 3D 轨迹
+  M-->>Out: 点云/流/可视化 ply
+```
+
+复现：`conda` 环境 → 下载 `checkpoints/` → `python demo.py --mode 3d_efep --coordinate world_depthanythingv3`。
 ## 局限与风险
 
 - **算力与依赖**：完整 Demo 需 CUDA 12.1 与多个大型子模块；高保真可视化加载慢。

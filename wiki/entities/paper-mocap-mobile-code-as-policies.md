@@ -109,6 +109,30 @@ flowchart LR
 | [SimVLA](./paper-simvla-zero-shot-mobile-manipulation.md) | 侧重仿真数据训练 VLA 并零样本迁移；MoCaP 使用冻结组件，将视频记忆接入运行时搜索与规划 |
 | [Zero-shot Object Navigation](../tasks/zero-shot-object-navigation.md) | 物体导航关注抵达可识别目标；MoCaP 进一步判断目标周围是否存在可操作的底盘与抓取配置 |
 
+
+## 源码运行时序图
+
+官方仓库 [MoCAP-7/MoCAP](https://github.com/MoCAP-7/MoCAP) 公开 `nav_planner/` 与 `yor_agent/`。项目页与论文链接到该实现；仓库未注明许可证。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User as 用户
+    participant Planner as nav_planner
+    participant Memory as 视频记忆文件
+    participant Agent as yor_agent / yor-agent
+    participant Robot as YOR 导航与机械臂服务
+    User->>Planner: nav-planner 视频路径
+    Planner->>Memory: 写空间记忆与互动事件
+    User->>Planner: nav-planner-readiness 视频路径
+    Planner->>Memory: 写互动准备线索
+    User->>Agent: yor-agent 配置、任务与记忆路径
+    Agent->>Robot: 导航、抓取候选与可行性检查
+    Robot-->>Agent: 状态、碰撞 / IK / 规划结果
+    Agent->>Robot: 执行可行底盘与机械臂动作
+    Robot-->>Agent: 新观测和执行反馈
+    Agent-->>User: 任务结果
+```
 ## 局限与风险
 
 - 评测限制于一个环境、一段视频和少数目标物体，当前证据主要证明系统可行，不代表多家庭泛化。

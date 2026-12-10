@@ -167,6 +167,41 @@ flowchart TB
 - 与 [EgoExoMoCap](./paper-egoexomocap.md) 互补：后者偏 **在线分布式 HMD 动捕**；HM 偏 **已发布 Ego-Exo4D 批量离线重建**。
 - 引用规模时用 **104.59 h 运动 / 2649 takes**，多视角 **~523 h 视频** 勿与运动时长混为一谈。
 
+
+## 源码运行时序图
+
+生产入口与项目页 [Pipeline 文档](https://abhiram824.github.io/egoexo4d_human_meshes/pipeline.html) 对齐：`scripts/run_pipeline.py` 串联去畸变、相机、2D 姿态、三角化与 SLAHMR 优化；也可只消费 HF 预计算 npz 做渲染。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant User as 维护者 / 研究者
+  participant Raw as Ego-Exo4D 原始 take
+  participant Pipe as scripts/run_pipeline.py
+  participant S0 as undistort_egoexo / egocam
+  participant S1 as read_cameras.py
+  participant S2 as bbox + ViTPose + HaMeR
+  participant S3 as triangulate_points.py
+  participant S4 as slahmr/run_opt.py
+  participant HF as HF npz-datasets
+  participant Vis as run_mesh_vis_hands_egoexo.py
+
+  User->>Raw: 下载 takes + 设 EGOEXO4D_DATASET
+  alt 自跑重建
+    User->>Pipe: --video take_name --device_num N
+    Pipe->>S0: Stage 0 去畸变抽帧
+    Pipe->>S1: Stage 1 相机矩阵
+    Pipe->>S2: Stage 2 检测与 2D 姿态
+    Pipe->>S3: Stage 3 三角化
+    Pipe->>S4: Stage 4 SMPL-H smooth_fit（分 chunk）
+    S4-->>User: slahmr 输出 / merged npz
+  else 使用预计算
+    User->>HF: hf download Ego-Exo4D-HM/npz-datasets
+    HF-->>User: points_triangulated_world_results_merged.npz
+  end
+  User->>Vis: --npz_path + 仍依赖 Raw 抽帧
+  Vis-->>User: 各 exo view_*.mp4 网格叠加
+```
 ## 局限与风险
 
 - **绑定 Ego-Exo4D 生态**：不是「任意手机视频即插即用」；无原始 take 与标定则无法复现或渲染。

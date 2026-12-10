@@ -96,6 +96,28 @@ flowchart TD
 3. **开源** — 已开源。
 4. **安全/评测类**（若适用）— 勿把任务成功率等同于安全或授权跟随。
 
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant D as LeRobot 数据与权重
+    participant T as scripts/train.py
+    participant M as openpi 模型与超声融合
+    participant S as scripts/serve_policy.py
+    participant C as openpi-client
+    D->>T: compute_norm_stats.py 统计与训练配置
+    T->>M: USFM 权重与多相机训练批次
+    M-->>T: LoRA 更新与 checkpoint
+    T-->>S: 已训练 checkpoint
+    C->>S: TCP 状态、三路图像与 prompt
+    S->>M: 编码、超声融合与动作推理
+    M-->>S: 动作 chunk
+    S-->>C: 6 维绝对 TCP 目标序列
+```
+
+入口对应 [US-VLA 仓库归档](../../sources/repos/us-vla.md) 与官方 README 的 `pi05_ur_usfm_fusion` 配置。真机环境循环不在仓库内；客户端需自行接相机采集和机器人控制器，数据也仅部分公开。
 ## 局限
 
 - **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。

@@ -107,6 +107,26 @@ related:
 - 最关键的消融是奖励来源：用 IR 策略的动作分歧作内在奖励，明显强于人工阶段奖励；联合优化的 Full RL 则几乎不去主动找信息。
 - 与本页提到的 ViA、Learning to Look Around 等主动视觉工作对照：那些偏感知层的「看哪里」，本页的落点在决策层的「何时停止找、开始做」。
 
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant D as 演示数据（skill_*_n200.h5）
+  participant IL as l2l/scripts/train_il.py（IR 行为克隆）
+  participant RL as l2l/scripts/dual_optimization.py（IS 强化学习）
+  participant E as l2l/scripts/final_eval_dual.py
+  participant Env as robosuite 任务（kitchen / walled / two_arm）
+  D->>IL: 带上下文的演示
+  IL-->>RL: 冻结的 IR 策略（提供动作分歧内在奖励）
+  RL->>Env: IS 策略控制相机 / 导航 / 探查动作
+  Env-->>RL: 观测 → 推断上下文 → IR 不确定性
+  RL->>E: IS checkpoint
+  E->>Env: 按 info_step_break 在 IS 与 IR 间交还控制，50 次 rollout
+```
+
+仓库任务名与论文不同：kitchen = Cooking、walled = Walls、two_arm = Assembly。
 ## 局限与风险
 
 - **IS 智能体无观测历史 / 记忆**：难以处理长时序依赖或需要观察他人动作的信息收集。

@@ -189,6 +189,10 @@ flowchart TB
 5. **开源跟进：** 项目页出现 GitHub 后补 `sources/repos/` 与 **源码运行时序图**；当前标 **待发布**。
 6. **代价预算：** 接受 **更高能耗** 与略大 velocity RMSE 时再启用全套 tactile 目标；平坦高速巡航可能不值得全开。
 
+
+## 源码运行时序图
+
+**不适用** — 截至 2026-10-01 [项目页](https://tactilestep.github.io/) 与 [站点归档](../../sources/sites/tactilestep-github-io.md) **未列** 官方训练/部署仓库或 README 入口；后续若发布代码，应按 Isaac Lab 训练环 + 鞋垫驱动部署补 mermaid `sequenceDiagram`。
 ## 局限与风险
 
 - **代码未开源：** 触觉仿真参数（$\eta_n,\alpha,k$ 等）、深度历史长度、奖励权重需读 PDF 全文；无法一键复现。

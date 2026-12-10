@@ -102,6 +102,31 @@ Vanilla 的短路径来自提前撞停。PGIF 主动绕行，路径更长。步�
 4. **软代价无证明** — 安全宣传应写成实证，不要写成保证。
 5. **仿真仓可跑** — 先复现 300 seed，再谈 ROS 接入。
 
+
+## 源码运行时序图
+
+官方仓 [ChinmayMundane/PGIF_MPPI](https://github.com/ChinmayMundane/PGIF_MPPI)（归档见 [sources/repos/pgif-mppi.md](../../sources/repos/pgif-mppi.md)）：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as 开发者
+    participant Dep as pip jax
+    participant Sim as mppi_dynamic_humans.py
+    participant Eval as evaluate_mppi.py
+    participant Plot as plot_paper_figures.py
+    Dev->>Dep: numpy matplotlib jax jaxlib
+    alt 可视化单局
+        Dev->>Sim: python mppi_dynamic_humans.py
+        Sim-->>Dev: matplotlib 实时轨迹
+    else 批评测
+        Dev->>Eval: use_gaussian_cost True/False
+        Eval-->>Dev: JSON 成功/碰撞/超时
+        Dev->>Plot: plot_paper_figures.py results_*
+    end
+```
+
+- **最短复现：** `python mppi_dynamic_humans.py`；或改 `evaluate_mppi.py` 底部 `evaluate_seeds(...)` 后跑 100 seed。
 ## 局限与风险
 
 - 高密度预测场占满走廊，机器人选择等待（与经典 freezing 成因不同：这里是未来风险过权）。

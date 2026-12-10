@@ -64,6 +64,24 @@ HoMMI 证明「头手稀疏接口 + 显式 WBC」可规模化采集并迁移全�
 
 相对 [HALOMI](./paper-halomi-humanoid-loco-manipulation.md) 强调头手稀疏接口另一路线；相对 ModPack 需真机 teleop。
 
+
+## 源码运行时序图
+
+官方入口见 frontmatter `code` / 项目页。运行时主干：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Dev as 开发者/操作员
+    participant Core as 核心模块
+    participant Env as 仿真/真机环境
+    Dev->>Core: 配置与启动
+    Core->>Env: HoMMI 采集 → 手眼策略训练 → WBC 跟踪 → 移动操作真机
+    Env-->>Core: 观测/奖励
+    Core-->>Dev: 日志/策略/部署
+```
+
+- **最短路径：** 克隆官方仓库 → 按 README 安装依赖 → 运行训练/采集/部署入口脚本。
 ## 局限与风险
 
 WBC 与机体绑定；极端动力学仍依赖仿真或额外校准。
