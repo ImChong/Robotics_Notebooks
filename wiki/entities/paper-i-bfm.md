@@ -12,7 +12,7 @@ tags:
 - project
 - mujoco-demo
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: '2610.06129'
 venue: 2026 · arXiv preprint
 related:
@@ -22,24 +22,28 @@ related:
 - ../overview/frontier-humanoid-quadruped-2026-10-05-10-09.md
 - ./paper-p-bfm.md
 - ../overview/frontier-manipulation-2026-10-05-10-09.md
+original:
+- ../../sources/papers/i_bfm_arxiv_2610_06129.md
+- ../../sources/repos/i-bfm-code.md
 sources:
+- ../../sources/repos/i-bfm-code.md
 - ../../sources/papers/i_bfm_arxiv_2610_06129.md
 - ../../sources/sites/i-bfm-project-page.md
 - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
 - ../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md
-summary: I-BFM 将人形本体、物体动力学与手–物接触共同编码进 forward–backward 行为空间，以奖励推断 latent 指令调用同一策略；LOGO 同时条件化近端交互意图与远端目标。G1 仿真评测覆盖搬运/推/踢与扰动恢复，项目页另提供定性真机视频和 MuJoCo 交互演示；官方 Roboparty/I-BFM-Code 已发布 H200 训练源码、166.560M 步 checkpoint 与 Carry/Push/Kick 交互脚本。
+summary: I-BFM 将人形本体、物体动力学与手–物接触共同编码进 forward–backward 行为空间，以奖励推断 latent 指令调用同一策略；LOGO 同时条件化近端交互意图与远端目标。G1 仿真评测覆盖搬运/推/踢与扰动恢复，项目页另提供定性真机视频和 MuJoCo 交互演示；官方仓含训练源码、G1 模拟任务、166.560M 步 G1 真机 Carry 部署包与 RP1 训练配置；两平台及其结果不混用。
 project_id: i-bfm
 project: https://iamhardworking.github.io/I-BFM/
 code: https://github.com/Roboparty/I-BFM-Code
 ---
 
-# I-BFM: Reward-Conditioned Robust Humanoid Interaction via Unsupervised Reinforcement Learning
+# I-BFM: Reward-Conditioned Robust Humanoid Interaction via Unsupervised Reinforcement Learning · 基于无监督强化学习的奖励条件化人形交互
 
 **作者：** Ziqi Han、Yitang Li、Junhan Sun、Fanrong Dong、Yaojie Shen、Lei Ye、Zetong Jing、Yongqi Zhang、Yiming Zhang、Xue Wang、Hao Zhao。Ziqi Han、Yitang Li、Junhan Sun 共同一作；Hao Zhao 通讯作者。  
 **机构：** Tongji University（同济大学）、Tsinghua University（清华大学）、Zhejiang University（浙江大学）、RoboParty Lab、Harbin Institute of Technology（哈尔滨工业大学）、ShanghaiTech University（上海科技大学）。  
 **时间/状态：** arXiv:2610.06129v1，2026-10-05 提交；预印本。  
 **论文：** [arXiv 摘要页](https://arxiv.org/abs/2610.06129) · [PDF](https://arxiv.org/pdf/2610.06129) · [HTML](https://arxiv.org/html/2610.06129v1)  
-**官方项目页：** [I-BFM](https://iamhardworking.github.io/I-BFM/) · 官方代码仓库 [Roboparty/I-BFM-Code](https://github.com/Roboparty/I-BFM-Code)（核查于 2026-10-27；项目页 2026-10-06 时仍标 “Coming soon”）。
+**官方项目页：** [I-BFM](https://iamhardworking.github.io/I-BFM/) · 官方代码仓库 [Roboparty/I-BFM-Code](https://github.com/Roboparty/I-BFM-Code)（2026-12-10 复核；[固定提交](https://github.com/Roboparty/I-BFM-Code/tree/4f19b33a88efaf82fefdab0bc3387747e1f9489b)）。
 
 ## 一句话定义
 
@@ -57,7 +61,7 @@ I-BFM 是面向人形–物体交互的行为基础模型：在统一潜在空�
 | SR | Success Rate | 成功率 |
 | Eobj | Object-to-Goal Error | 终止时物体到目标的距离误差 |
 
-## 研究问题与贡献
+## 为什么重要
 
 以人体动作参考跟踪全身和物体轨迹能产生精细演示，但接触丢失或物体被推偏后，机器人可能仍试图回到过时轨迹。另一路线用规划器重规划，但闭环响应会受到计划更新与执行滞后的影响。I-BFM 主张直接学习状态中含有物体与接触关系的统一行为表征，让同一策略依据当前观测和任务目标在线调整动作。
 
@@ -69,7 +73,7 @@ I-BFM 是面向人形–物体交互的行为基础模型：在统一潜在空�
 
 “无需 task-specific policy optimization”指预训练后可通过奖励推断 latent、执行同一策略；**并非完全无需任务工程**：论文仍手工定义阶段奖励，并按物体距离、接触和进度选择阶段命令。
 
-## 方法
+## 核心机制与方法
 
 ### 1. 交互状态与策略接口
 
@@ -100,7 +104,7 @@ I-BFM 将在线无奖励探索与两个未标注的离线运动数据集联合�
 - `z_goal`：8 步窗口末端（`t+8`）的较远目标；
 - 两个目标分别映射到当前 latent 球面点的切空间，使用球面 log map 表示距离与方向，并交给同一个 actor。
 
-训练时保留原 actor 目标，并加入 local / goal 辅助 actor loss，权重比例 4:3、(eta=0.005)（作者通过受控超参数搜索选择）。这不是把两个 latent 直接相加，也不是动作标签监督。消融把 LOGO 移除后，改为八步特征平均。
+训练时保留原 actor 目标，并加入 local / goal 辅助 actor loss，权重比例 4:3、`β = 0.005`（作者通过受控超参数搜索选择）。这不是把两个 latent 直接相加，也不是动作标签监督。消融把 LOGO 移除后，改为八步特征平均。
 
 ### 4. 奖励推断与长程任务
 
@@ -167,8 +171,8 @@ flowchart TB
 - 任务的阶段奖励仍需设计，推断 latent 后还需高层进度/接触逻辑选择阶段；“零样本”不等于无任务定义。
 - 真机结果是动捕工作区中的定性演示，策略执行为 50 Hz；没有真机统计成功率、多硬件泛化或广泛物体种类评测。
 - 稳健性结论依赖 MuJoCo 指定箱体与中途施加的固定方向/持续时间扰动协议；不等同于自然分布中所有失败模式的鲁棒性。
-- **开源状态（核查于 2026-10-27）：** `Roboparty/I-BFM-Code`（最近提交 2026-10-14）已发布 `ibfm/` 训练源码、`checkpoints/ibfm-166m/`（经 Git LFS 分片，需 `git lfs pull` 后 `bash restore_checkpoint.sh` 校验拼合）、Carry/Push/Kick 三个交互任务脚本与 latent，并在 Hugging Face 提供约 210 GiB 的 166.560M 步 replay buffer（`HanSj77/I-BFM-166560M-replay-buffer`，8 个 rank 分片）。2026-10-06 项目页“Coming soon”状态已过期；本页此前“未发现代码仓库”的结论作废。
-- **仍未覆盖：** 仓库 README 只给出 MuJoCo 交互与训练复现，未提供真机部署代码（推测：真机演示的部署栈未随仓库公开）；许可为继承上游 BFM-Zero 的 CC BY-NC 4.0（非商用）；README 另提示 RP1 支持在主仓库标为 “coming soon”。
+- **G1 复现资料：** [固定版本](https://github.com/Roboparty/I-BFM-Code/tree/4f19b33a88efaf82fefdab0bc3387747e1f9489b) 含训练源码、166.560M 步 checkpoint、三项交互模拟脚本及各自预计算 latent；Hugging Face 上另有约 210 GiB 的 replay buffer（8 个 rank 分片）。公开模拟脚本不等于论文所有评测协议的原样实现：例如 Carry 交互脚本使用随机高度场景和 0.30 m 立方箱，不能直接复刻论文 Table I 的 SR。
+- **真机与 RP1 边界：** 公开的 G1 真机包只做 Carry Box，不包含相应真机 Push/Kick；依赖 LuMo 动捕、厂商 protobuf 模块和场地标定。RP1 提供训练配置及定性仿真，不附该演示权重、latent 或六个 motion cache；不是 G1 权重的跨本体部署。仓库训练源码采用 CC BY-NC 4.0。
 
 ## 源码运行时序图
 
@@ -185,13 +189,46 @@ sequenceDiagram
     U->>T: 8×H200 训练（可 RESUME=1 续训）
     T->>H: 固定数据混合 / seed / 超参
     H-->>T: runs/…/checkpoint + policies/{latest,best}
-    U->>I: 可选 replay buffer（--buffer-path 单个 rank 目录）
-    I-->>K: 奖励推断得到各任务 latent
+    opt 为新奖励重新推断 latent
+        U->>I: 指定一个 replay rank 和任务奖励
+        I-->>U: 输出新 latent
+    end
+    U->>K: 传入预计算或另行推断的 latent
     U->>K: run_interactive.sh（MuJoCo 闭环）
     K-->>U: 视频 / trace / summary
 ```
 
-关键复现路径（`Roboparty/I-BFM-Code` README）：`uv sync` 后用 `./scripts/train_ibfm_h200.sh` 从头训练，或直接以随仓库发布的 166.560M 步 checkpoint 运行 `tasks/*/run_interactive.sh`；README 称 replay buffer 支持奖励推断时的 latent 选择，据此（推测）新 latent 的奖励推断需要 buffer，仅有权重不够。
+交互脚本使用随包发布的 latent，不需为每次运行重新读约 210 GiB 的完整 replay。新增奖励时才走单 rank 缓冲区的独立推断；作者提示加载单个分片会将其整体读入内存。
+
+## 工程实践：G1 部署包和 RP1 训练配置
+
+### G1 真机 Carry：固定接口与验证分级
+
+官方包对应 29 自由度 G1 与 checkpoint `166559744`。sphere-log ONNX actor 输入 1,252 个值、输出 29 个动作；LuMo 提供机身根部和箱体位姿，本体编码器与 IMU 不能替代动捕。随包放置判据使用平面距离 0.40 m；这是部署配置，不是论文仿真常见的 0.20 m 成功半径。工作站启动脚本准备场地配置并检查模型、latent、FK、观测形状与 CUDA provider，随后载入 solve-close 阶段控制器；只读路径不建 LowCmd 发布器。保留标定和停机门控，不能从静态核查或离线推理推出真机成功率。
+
+```mermaid
+sequenceDiagram
+    participant P as 启动器与预检
+    participant S as LuMo 与 G1 状态
+    participant C as solve-close 阶段控制器
+    participant O as ONNX actor
+    participant D as DDS 输出
+    P->>P: 校验模型、latent、FK、输入形状及运行后端
+    loop 控制周期
+        S-->>C: 根部与箱体位姿，以及本体观测
+        C->>O: 组装观测并选取阶段 latent
+        O-->>C: 输出 29 维动作
+        alt 发布路径启用且通过运行门控
+            C->>D: 提交低层关节目标
+        else 只读验证
+            C->>C: 记录推理，不创建 LowCmd 发布器
+        end
+    end
+```
+
+### RP1：配置发布不等于完整复现
+
+[RP1 原始说明](https://github.com/Roboparty/I-BFM-Code/blob/4f19b33a88efaf82fefdab0bc3387747e1f9489b/ibfm/docs/RP1_TRAINING.md)的 launcher 默认 8 GPU、每卡 512 环境、2.5 亿总步，LAFAN / Carry / Kick 采样权重为 30 / 40 / 30。配置中的 CPU replay 仅将 buffer 放到主存，不把模型、仿真和训练批次移到 CPU。演示使用另一个约 2.498 亿步的模型，判据 0.40 m；文档给出的原训练位置容差为 0.15 m。二者不能混作评测成绩，也不等同于硬件验证。
 
 ## 结论
 
@@ -231,7 +268,7 @@ I-BFM 的核心增量不是“再加一套操作策略”，而是让 BFM 的共
 | 项目页与演示视频 | 已公开 |
 | 浏览器内 MuJoCo 交互入口 | 项目页嵌入/链接提供 |
 | 论文 | [arXiv:2610.06129](https://arxiv.org/abs/2610.06129) |
-| 代码仓库 | [Roboparty/I-BFM-Code](https://github.com/Roboparty/I-BFM-Code) 已公开（2026-10-27 核查；项目页 2026-10-06 仍标 Coming soon） |
+| 代码仓库 | [Roboparty/I-BFM-Code（固定提交）](https://github.com/Roboparty/I-BFM-Code/tree/4f19b33a88efaf82fefdab0bc3387747e1f9489b)：G1 训练与模拟、G1 真机 Carry 部署、RP1 训练配置 |
 | 权重 / 训练数据下载 | 仓库内 `checkpoints/ibfm-166m`（Git LFS）；replay buffer 在 Hugging Face（约 210 GiB） |
 
 ## 关联页面
@@ -252,7 +289,13 @@ I-BFM 的核心增量不是“再加一套操作策略”，而是让 BFM 的共
 - [arXiv 摘要页](https://arxiv.org/abs/2610.06129)
 - [arXiv PDF](https://arxiv.org/pdf/2610.06129)
 - [官方 I-BFM 项目页](https://iamhardworking.github.io/I-BFM/)
-- [Roboparty/I-BFM-Code 官方仓库](https://github.com/Roboparty/I-BFM-Code)（README，核查于 2026-10-27）
+- [Roboparty/I-BFM-Code 官方仓库](https://github.com/Roboparty/I-BFM-Code/tree/4f19b33a88efaf82fefdab0bc3387747e1f9489b)（固定提交，核查于 2026-12-10）
+- [I-BFM 官方源码与运行边界归档](../../sources/repos/i-bfm-code.md)
 - [【10.5-10.9前沿论文动态】人形/四足44篇 综述条目](../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md)
 - [【10.5-10.9前沿论文动态】Manipulation34篇 综述条目](../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md)
 
+
+## 推荐继续阅读
+
+- [行为基础模型](../concepts/behavior-foundation-model.md)：先了解 FB 奖励寻址与可复用 actor。
+- [P-BFM](./paper-p-bfm.md)：比较物体交互和地形感知控制的条件化接口。
