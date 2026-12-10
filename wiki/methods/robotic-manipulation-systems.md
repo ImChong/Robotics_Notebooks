@@ -2,16 +2,20 @@
 type: method
 tags: [manipulation, robotics, hardware]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 summary: "将机械臂、末端执行器、感知和控制接口组合为可执行的物体操作系统。"
 sources:
   - ../../sources/sites/methods-primary-robotic-manipulation-systems-2026-11-26.md
+  - ../../sources/sites/industrial-manipulator-commissioning-primary-2026-12-10.md
+  - ../../sources/blogs/wechat_zanehub_industrial_manipulator_workflow_2026-12-10.md
 original:
   - ../../sources/sites/methods-primary-robotic-manipulation-systems-2026-11-26.md
+  - ../../sources/sites/industrial-manipulator-commissioning-primary-2026-12-10.md
 related:
   - ../concepts/whole-body-control.md
   - ../tasks/manipulation.md
   - robot-visual-perception.md
+  - ../concepts/hand-eye-calibration.md
 ---
 
 # Robotic Manipulation Systems · 机器人操作系统与末端执行器
@@ -53,6 +57,33 @@ flowchart LR
   test --> scene
 ```
 
+### 工业机械臂工作站六步交付 · Industrial Manipulator Workcell Commissioning
+
+| 环节 | 交付物 | 先核查什么 |
+|---|---|---|
+| 运动学建模 | 本体与工具几何、关节顺序与极限 | 用已知关节位姿验证正解；逆解检查构型、限位与奇异区，不假设解唯一。 |
+| 标定 | 关节基准及基座、工件、法兰、工具、相机间的变换 | 先区分回零、TCP 与相机外参；用留出的测点单独验证，别拿拟合残差冒充作业误差。 |
+| 作业编程 | 稳定构型的示教点或离线程序，以及工艺事件 | 简单点位可示教；复杂轮廓可用离线工具检查可达性、扫掠空间和信号时序，现场仍需对齐参考系。 |
+| 轨迹生成 | 受位置、速度、加速度等限制的时序轨迹 | PolyScope 的 MoveJ 不保证 TCP 直线，MoveL 才约束 TCP 线性；时间参数化后复核路径容差和碰撞。 |
+| 视觉引导 | 变换到机器人参考系的工件位姿与可信度 | 平面映射只在已标定的平面及工作范围内有效；高度变化或六维定位应使用相应的相机几何和[手眼标定](../concepts/hand-eye-calibration.md)。无有效观测则按工艺约定处理，不盲用旧偏移。 |
+| 现场验收 | 空运行记录、工艺试件与带负载的周期数据 | 分别测绝对偏差、重复性、最终工艺质量及节拍；还要演练超时、视觉失效与恢复。机器人性能测试与整站工艺验收不是一回事。 |
+
+```mermaid
+flowchart LR
+  model["建模：关节与工装"]
+  cal["标定：坐标和工具"]
+  task["编程：目标及工艺事件"]
+  vision["视觉：带可信度的工件位姿"]
+  traj["规划：几何路径与时间约束"]
+  test["执行与验收：精度、质量、节拍"]
+  model --> cal --> task --> traj --> test
+  cal --> vision --> traj
+  test -->|按误差来源复查| cal
+  test -->|按节拍与工艺偏差修订| task
+```
+
+这是一条工程验收链，不是厂商软件的源码时序。视觉与规划的先后依实际系统而定：静态目标可以先离线规划，识别到工件偏移后再更新目标并复核；在线跟踪则必须考虑观测和控制时序。可用学习模型补强识别或目标选择，但输出仍需明确坐标、时间戳、失效行为和可接受偏差。
+
 ## 工程实践
 
 - 固定末端、负载、TCP、夹具和场景物体的尺寸，用空载加低速试运行核对关节顺序、轨迹起点与场景同步。
@@ -67,10 +98,14 @@ flowchart LR
 - [全身控制](../concepts/whole-body-control.md)
 - [机器人操作](../tasks/manipulation.md)
 - [机器人视觉感知](robot-visual-perception.md)
+- [手眼标定](../concepts/hand-eye-calibration.md)
 
 ## 参考来源
 
 - [方法一手资料与核对范围](../../sources/sites/methods-primary-robotic-manipulation-systems-2026-11-26.md)
+
+- [工业机械臂一手文档及核对口径](../../sources/sites/industrial-manipulator-commissioning-primary-2026-12-10.md)
+- [Zane Hub 六环节工程经验综述](../../sources/blogs/wechat_zanehub_industrial_manipulator_workflow_2026-12-10.md)
 
 ## 推荐继续阅读
 
