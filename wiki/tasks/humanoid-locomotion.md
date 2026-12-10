@@ -2,8 +2,9 @@
 type: task
 tags: [humanoid, locomotion, whole-body-control]
 status: complete
-updated: 2026-12-08
+updated: 2026-12-10
 related:
+  - ../entities/paper-forget-me-not.md
   - ../entities/paper-viola-human-data-control.md
   - ./locomotion.md
   - ./stair-obstacle-perceptive-locomotion.md
@@ -122,6 +123,8 @@ flowchart LR
 > 站内与人形移动相关的论文、方法与路线对比按主题归档；同一页面只在最贴切的一组出现一次。核心概念与方法见文末「关联页面」。
 
 ### 感知行走与复杂地形
+
+- [Forget-Me-Not](../entities/paper-forget-me-not.md)：用注意力长期池与相对位姿标签，在 G1 上验证等待后倒退踏石与遮挡搬箱。
 
 - [SSR 开放世界人形穿越](../entities/paper-ssr-humanoid-open-world-traversal.md) — 想象落脚点 + 潜空间对称 + 分地形 AMP，楼梯/沟壑/高台与户外长程
 - [ACP：注意力式接触规划人形移动](../entities/paper-acp-humanoid-mobility.md) — 用接触规划与条件跟踪器连接动作先验和强化学习地形适应（arXiv:2610.31608）
