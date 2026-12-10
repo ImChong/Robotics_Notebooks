@@ -175,6 +175,7 @@ flowchart LR
 
 ## 关联页面
 
+- [Dex-DAgger](../entities/paper-dex-dagger.md)：主动手套在策略持续推理时做局部纠偏，记录接管和交还的关节指令差。
 - [从专家干预转向纠错视觉监督的迭代策略改进](../entities/paper-revise.md)
 - [机器人操作的自改进智能体 DAgger 框架](../entities/paper-coevodagger.md)
 
