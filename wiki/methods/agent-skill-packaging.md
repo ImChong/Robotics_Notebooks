@@ -65,6 +65,8 @@ flowchart LR
 
 - [Pixelcore](../entities/pixelcore.md)：把创作说明、按需参考、引擎、脚手架和结果检查打包在同一个技能内。
 
+- [onetake](../entities/onetake-motion.md)：以可测的画面承接、节奏和出框规则验收连续镜头的程序化动效。
+
 - [智能体工具调用接口](agent-tool-use-interface.md)
 - [Agent Skill 封装 vs MCP 工具契约 vs CLI/SDK 调用接口](../comparisons/agent-skill-packaging-vs-mcp-cli-tool-interfaces.md)
 - [规划与反馈执行](agent-planning-feedback.md)
