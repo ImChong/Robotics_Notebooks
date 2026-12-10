@@ -2,7 +2,7 @@
 type: method
 tags: [robotics, data, learning]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-10
 summary: "把原始机器人记录转换为语义一致、时间对齐、可复现的 episode 和训练窗口，并隔离评测分布。"
 sources:
   - ../../sources/sites/robot-learning-data-pipelines-primary.md
@@ -10,6 +10,9 @@ sources:
 original:
   - ../../sources/sites/robot-learning-data-pipelines-primary.md
 related:
+  - ../entities/webdataset.md
+  - ../entities/nvidia-dali.md
+  - ../entities/nvidia-nvdec.md
   - ../concepts/robot-data-supervision-signal-types.md
   - ../concepts/open-x-embodiment.md
   - ../concepts/lerobot-dataset-v3.md
@@ -69,6 +72,12 @@ flowchart LR
 | 动作契约 | 用一个方向明确的位移和一次夹爪开闭做往返转换；归一化和反归一化之后应回到原单位。按本体分别记录限幅和无效维度。 |
 | 边界与覆盖 | 检查零长度/截断 episode、训练窗口不跨段，报告每来源/任务的有效轨迹数、缺失模态和失败轨迹比例。 |
 | 可复现 | 固定数据版本、校准及转换器版本、拆分清单和采样权重；明示采集者许可、数据使用范围和去标识规则。 |
+### 训练输入快路径：TAR 分片、硬解与张量预处理
+
+[WebDataset](../entities/webdataset.md) 把相机视频、索引与动作元数据按样本键打包为 TAR；[NVIDIA DALI](../entities/nvidia-dali.md) 可以从分片读出编码视频字节，调度解码和 GPU 预处理；[NVDEC](../entities/nvidia-nvdec.md) 是其中一种受硬件支持的视频解码路径，不负责读取 TAR 或计算归一化。
+
+例如，同一个轨迹窗口的 `window42.mp4` 和 `window42.json` 在同一分片。DALI 的 TAR reader 读编码组件，再交给内存视频解码算子；应用仍要用 JSON 的时间戳将帧对齐到机器人动作。TAR 字节索引与视频帧索引分开。固定分辨率、采样策略和有效样本后再比较有效样本/秒、p95 批等待、GPU 空转、CPU 和显存；不能把单独的解码 FPS 当作训练吞吐。
+
 
 ## 局限
 
