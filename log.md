@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-10] ingest | SRL-MPC：补核 NeurIPS 2026 论文 v2、真机配对评测与源码开放状态
+
 ## [2026-12-09] ingest | 收录 Lean 4 语言与 CADE-28 系统论文，核对 v4.36.0 批处理检查路径并关联机器人动作契约
 
 ## [2026-12-09] ingest | 收录 ECCV 2026 FoundationGeo，核对逐像素校准、焦距消融、官方评测源码与模型版本
