@@ -155,6 +155,8 @@ FAST-LIO 的 ROS 1 建图路径示例。先按扫描的时间边界配对 IMU，
 
 ## 关联页面
 
+- [SLAM-All-In-One 中文资料汇编](../entities/slam-all-in-one-zhouyong1234.md) — 用各子目录对照定位、建图和点云配准，部署仍核对上游。
+
 - [CIO-LIO](../entities/cio-lio.md)：区分单帧方向性协方差和较长时间的累积漂移监视。
 
 
