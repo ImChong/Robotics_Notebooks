@@ -567,6 +567,10 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-10] ingest | 收录 NVIDIA cuGeo 地理空间库与真实发布边界
+
+## [2026-12-10] ingest | 收录 Paras Chopra 非步行物体强化学习原片
+
 ## [2026-12-10] ingest | 收录 NVIDIA SRL ICLR 2027 VLA/WAM 研究现状与基准比较
 
 ## [2026-12-10] ingest | 收录传统工业机械臂六步作业与验收流程
