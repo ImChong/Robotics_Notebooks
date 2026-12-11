@@ -6,6 +6,7 @@
 - **原始链接：** https://mp.weixin.qq.com/s/KZT8sI4n7GvHWyM20wN3gg
 - **发表日期：** 2026-06-03
 - **抓取工具：** Agent Reach v1.4.0 + `~/.agent-reach/tools/wechat-article-for-ai`（Camoufox）
+- **通读：** 已完成
 
 ---
 

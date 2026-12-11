@@ -12,4 +12,7 @@
 
 ## 开源状态
 
-- **已开源**：仓库可达（git ls-remote）。项目页 HTTP 200。 仓库内容以 README 与 release 为准（本次仅用 `git ls-remote` 核实可达，未逐个阅读 README）。
+- **已开源（2026-12-11 复核 `@ 5653a9c`）：**
+  - **代码许可证：** `LICENSE` 为 **Apache-2.0**；`BCPO/` 继承 Apache-2.0（含 `rynn_rl/train.py`、`selective_rollout.py`、`selective_objective.py`、`rewards.py`、`serve_generator.py`、`serve_judge.py`）；`VisualPlan/` 源码头标注 **NVIDIA OpenMDW-1.1**（含 `run_interleave.sh`）。
+  - **HF 权重：** [`RynnUnify-Base`](https://huggingface.co/Alibaba-DAMO-Academy/RynnUnify-Base)（Apache-2.0）、[`RynnUnify-Agentic-Reasoner`](https://huggingface.co/Alibaba-DAMO-Academy/RynnUnify-Agentic-Reasoner)（Apache-2.0）、[`RynnUnify-WAM-RoboCasa`](https://huggingface.co/Alibaba-DAMO-Academy/RynnUnify-WAM-RoboCasa)（`license:other`）。
+  - **外部依赖与未含部分：** Reasoner SFT / 理解评测依赖 `alibaba-damo-academy/RynnScale`，Generator SFT 依赖 `NVIDIA/cosmos-framework`；Astribot S1 真机控制驱动及 WAM 三阶段完整微调脚本未随主仓释放。

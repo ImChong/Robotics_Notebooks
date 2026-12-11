@@ -150,6 +150,7 @@ flowchart LR
 - [VLA-Δ：物理状态转移监督](../wiki/entities/paper-vla-delta.md) — Stage 2：用未来差异文本、结构化转移槽和光流在预训练期监督 Query，再由 flow matching 直接预测动作；LIBERO 98.4%、RoboTwin 90.06%/89.74%；已公开训练/评测代码与权重。
 - [AutoVLA-D](../wiki/entities/paper-autovla-d.md) — NeurIPS 2026 驾驶 VLA：用 1D-Brohan 离散差分动作作 TrajCond 中间条件，再回归连续航点；区分离散最终输出与条件输入（官方数据引擎、SFT 配置已发布，GRPO 外置）。
 - [TEMPO](../wiki/entities/paper-tempo-dynamic-manipulation.md) — CoRL 2026 Oral；为单帧 VLA 补充视觉运动摘要与动作历史，缓解双臂动态操作歧义；`tempo-robot/TEMPO` 模型代码与 `TempoBench` 257 回合数据已开源，权重与真机部署待补
+- [RynnVLA-002](../wiki/entities/paper-rcl-2511-17502-rynnvla-002-a-unified-vision-language-action-and.md) — 达摩院在同一 Chameleon 自回归骨干（65,536 词表）中统一动作预测与未来帧生成，结合离散动作块注意力掩码与并行连续 Action Transformer 头（无机器人预训练 LIBERO 97.4%，SO100 真机联合世界模型提升 50%），对照纯扩散与纯自回归 VLA 动作头设计
 
 ### 学完输出什么
 - 能画出典型 VLA 的三段式结构（视觉编码 → 语义 backbone → 动作专家）并说清各家差异
@@ -328,7 +329,8 @@ flowchart LR
 - 把"预测未来"并入策略训练或推理时预演——完整 Stage 路径见 [WAM 纵深路线](depth-wam.md)
 - [VLAW：VLA 与世界模型迭代协同后训练](../wiki/entities/paper-rcl-2602-12063-vlaw-iterative-co-improvement-of-vision-language.md) — 少量真机成功/失败 rollout 校准 Ctrl-World；Qwen3-VL 奖励筛选合成成功轨迹后微调 π₀.₅，属于训练期世界模型辅助而非 Joint WAM。
 - [VLA-MBPO：面向现实世界模型的 VLA 基于模型强化学习](../wiki/entities/paper-rcl-2603-20607-towards-practical-world-model-based-reinforcemen.md) — 以真实世界模型回滚替代部分真机采样改进 VLA 策略（`LAMDA-RL/VLA-MBPO` 已开源）。
-- 关键词：[Generative World Models](../wiki/methods/generative-world-models.md)、[World Action Models](../wiki/concepts/world-action-models.md)、[WAM 纵深](depth-wam.md)、[τ₀-VLA](../wiki/entities/paper-tau0-vla.md)（记忆增强高层子任务策略 + 世界模型引导 TTC beam search，长程真机分层 45.0% vs 直出 27.5%；`sii-research/tau-0-vla` 已开源低层 MoT、Proposal 与世界模型 LoRA，Value/Reflective/Router/TTC 搜索未公开）
+- [RynnUnify](../wiki/entities/paper-rynnunify.md) — 达摩院等基于 Cosmos3 的 16B MoT 统一大脑，以跨块场景记忆视觉规划（Rynn-VP 54.80）、BCPO 选择性路由 RL（Rynn-GEU 44.0→50.0）与三阶段 WAM 后训练接通真机操作（RoboCasa365 Selected-20 51.5%、Astribot S1 真机均值 46.7%，Apache-2.0 已开源）。
+- 关键词：[阿里巴巴（Alibaba）具身研发总览](../wiki/entities/alibaba.md)、[Generative World Models](../wiki/methods/generative-world-models.md)、[World Action Models](../wiki/concepts/world-action-models.md)、[WAM 纵深](depth-wam.md)、[τ₀-VLA](../wiki/entities/paper-tau0-vla.md)（记忆增强高层子任务策略 + 世界模型引导 TTC beam search，长程真机分层 45.0% vs 直出 27.5%；`sii-research/tau-0-vla` 已开源低层 MoT、Proposal 与世界模型 LoRA，Value/Reflective/Router/TTC 搜索未公开）
 
 **方向 C：全身与移动操作扩展**
 - 把 VLA 从桌面机械臂扩展到全身移动操作

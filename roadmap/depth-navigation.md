@@ -233,6 +233,7 @@ flowchart LR
 - [LingBot-Navi](../wiki/entities/paper-lingbot-navi.md) — 蚂蚁 Robbyant：局部重建 3D 视觉 token 复用空间记忆，联合目标定位、重定位与流匹配场景级路径预测（`Robbyant/lingbot-navi` 已开源）
 - [NavGPT-3](../wiki/entities/paper-navgpt-3.md) — 分层线程运行时连接 LLM 规划与导航 VLA，含 VLN-CE 仿真与 Go2 真机运行时评测（`metacognitionai/NavGPT-3` 仿真与权重公开）
 - [NavBrain-VLN](../wiki/entities/paper-navbrain-vln.md) — 执行反馈重标难例并按需请求冻结 VLM 纠错的自演化导航，真机跑无外援独立策略
+- [ABot-AgentOS](../wiki/entities/paper-pai-2607-10350-abotagentos.md) — 高德 AMAP CV Lab 提出的物理机器人通用智能体操作系统：以 Agent Harness 解耦规划/执行/多阶段核验，配类型化可溯源多模态图记忆、跨分割门控自进化资产（evo-assets）与 EmbodiedWorldBench 长程基准（见[阿里巴巴总览](../wiki/entities/alibaba.md)；官方仓库尚未开源）
 
 ### 学完输出什么
 - 一次标准 VLN 基准上的复现与评测记录

@@ -130,6 +130,8 @@ flowchart LR
 - [Murea-InWorld](../wiki/entities/paper-murea-inworld.md) — Murea-InWorld 将显式世界状态 Agent（Murea-Mind）与视听生成器 Murea-Fast 组合成互动故事闭环；Mind 与 Fast 推理代码已开源，Fast 权重已发布，报告中的 Murea-Pro 开放状态未确认。
 - [EdenLive](../wiki/entities/edenlive.md) — EdenLive 将上游引擎的状态推进与生成式画面渲染分开：根据参考视频、目标首帧和文本提示生成实时视觉流；官方开放实时推理代码及 5B / 14B 权重，也将机器人视角数据增强列为用途。
 - [Code World Model 2.0 / Invoker-Render](../wiki/entities/code-world-model-2-invoker-render.md) — 结构化 Proxy 定相机/物体运动，首帧与文本管外观，因果四步流式 DiT 渲染；与 EdenLive 并读，**非机器人动作策略**。
+- [ABot-PhysWorld](../wiki/entities/paper-sa-2603-23376-abot-physworld-interactive-world-foundation-mode.md) — 高德 AMAP CV Lab 基于 14B Wan2.1-I2V 的交互物理世界模型（约 300 万条均衡视频 SFT + 物理清单 Diffusion-DPO + VACE 并行上下文块 A2V 注入与零样本基准 EZSbench；部分 A2V 推理脚本尚标占位权重且仓缺 LICENSE）。
+- [DreamX-World 1.0](../wiki/entities/paper-sa-2606-16993-dreamx-world-1-0-a-general-purpose-interactive-w.md) — 高德基于 Wan2.2-TI2V 5B 的通用交互世界模型，以 E-PRoPE 相机编码、几何检索重访记忆、组合事件微调与 Causal Forcing + DiffusionNFT 实现最高 16 FPS 长程交互（`AMAP-ML/DreamX-World` Apache-2.0 推理代码与 MIT 权重已公开）。
 
 ### 学完输出什么
 - 能解释"视频保真度高"为何不等于"动作可推断 / 可闭环"
@@ -236,6 +238,8 @@ flowchart LR
 - [MemE-WAM](../wiki/entities/paper-meme-wam.md) — 清华/Spirit AI 等：多尺度时空历史压缩 + 训练期过去/未来潜在转移监督整形历史表达，推理期仅运行 5 步流匹配动作专家；项目页仓库当前仅静态站
 - [GRAVIS](../wiki/entities/paper-gravis-world-action-model.md) — 先从真实交互视频学习物理视觉先验，再用统一动作与显式形态条件对齐人类、机器人与便携示教数据
 - [Light-WAM](../wiki/entities/paper-rcl-2606-08242-light-wam-efficient-world-action-models-with-sta.md) — 状态感知高效世界–动作模型，以轻量条件化与动态压缩缓解视频 WAM 推理开销；`L1ziang/Light-WAM` 已开源训练与评测脚本
+- [RynnWorld-Latent](../wiki/entities/paper-rynnworld-latent.md) — 达摩院以冻结 RynnLAM 提取 608D 3D 连续潜动作经双塔分离与逐潜帧 FiLM/Gate 注入 Cosmos3-Edge（3.37B），在 23 个数据源（6,190 h）无文本预训练后驱动数字遥操作与 RynnWorld-Latent-80M 数据引擎（Apache-2.0 已公开）
+- [RynnVLA-002](../wiki/entities/paper-rcl-2511-17502-rynnvla-002-a-unified-vision-language-action-and.md) · [RynnUnify](../wiki/entities/paper-rynnunify.md) — 达摩院两条统一架构：`RynnVLA-002` 以 Chameleon 统一未来图像生成与并行连续动作（LIBERO 97.4%），`RynnUnify` 以 Cosmos3 16B MoT + BCPO 选择性路由 + 三阶段 WAM 后训练接通真机执行
 
 ### 学完输出什么
 - 能比较至少两种 Joint 实现（扩散双塔 vs 潜自回归闭环）的延迟与闭环形态
@@ -300,9 +304,10 @@ flowchart LR
 **方向 A：人–机数据与世界监督目标**
 - [小鹏 WorldGPT：跨六类本体的世界动作模型](../wiki/entities/project-xpeng-worldgpt.md) — 以像素作为多本体共训接口；将教师榜单、跨本体增益、学生闭环验收分开。项目技术报告待发布。
 - [FloMo：3D Scene Flow 桥接视频先验与动作](../wiki/entities/paper-flomo.md) — **Stage 5 监督目标对照**：冻结 Wan VAE 把 3D 累计位移映射到视频 latent，联合预测 motion + action；对照 MA/VA/VMA 与去人类视频消融，区分视频预训练与视频预测目标。
+- [RynnWorld-Teleop](../wiki/entities/paper-sa-2607-06558-rynnworld-teleop-an-action-conditioned-world-mod.md) — 达摩院基于 Wan2.2-TI2V-5B 以深度调制 21 关键点手部骨架与因果 4 步 DMD 蒸馏实现单卡 H100 40.0 FPS 实时数字遥操作数据合成（300 Real + 600 Teleop 驱动 π0.5 均值 92.86%，Apache-2.0 已开源）。
 
 - 野外 egocentric 人数据如何与机器人遥操作共训；世界预测目标（Pixel / DINO / 3D flow）如何改变具身差距下的增益；纯人预训练是否足以建立跨具身缩放律
-- 关键词：[EgoWAM](../wiki/entities/paper-egowam-egocentric-human-wam-co-training.md)、[WAM-TTT（人视频测试时训练 steering）](../wiki/entities/paper-wam-ttt-human-video-test-time-steering.md)、[Dyna-2（1M h 人→机跨具身缩放 · 闭源）](../wiki/entities/dyna-2.md)、[EgoScale](../wiki/methods/egoscale.md)、[模仿学习纵深](depth-imitation-learning.md)
+- 关键词：[阿里巴巴（Alibaba）](../wiki/entities/alibaba.md)、[EgoWAM](../wiki/entities/paper-egowam-egocentric-human-wam-co-training.md)、[WAM-TTT（人视频测试时训练 steering）](../wiki/entities/paper-wam-ttt-human-video-test-time-steering.md)、[Dyna-2（1M h 人→机跨具身缩放 · 闭源）](../wiki/entities/dyna-2.md)、[EgoScale](../wiki/methods/egoscale.md)、[模仿学习纵深](depth-imitation-learning.md)
 
 **方向 B：导航与空间决策中的 WAM**
 - image-goal / 空中 VLN 上的 Joint 或自回归 WAM；与经典 VLN / 导航 VLA 的接口

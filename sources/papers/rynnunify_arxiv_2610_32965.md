@@ -1,28 +1,29 @@
 # RynnUnify: Towards Unified Embodied Brain（arXiv:2610.32965）
 
-> 来源归档（paper）；依据 arXiv 摘要与官方项目/Hugging Face 入口核对，2026-10-27。
+> 来源归档（paper）；依据 `arXiv:2610.32965` 全文 PDF、`alibaba-damo-academy/RynnUnify @ 5653a9c` 源码与 HF 模型卡核对，2026-12-11。
 
 - **作者：** Minghao Zhu、Bohan Hou、Kun Xiang 等（共 23 位作者，完整名单见 arXiv）
-- **机构：** 阿里巴巴达摩院等，详见论文作者单位
+- **机构：** 阿里巴巴达摩院（DAMO Academy, Alibaba Group）、湖畔实验室（Hupan Lab）、香港中文大学（CUHK）、中山大学等，详见论文首页与 Appendix A
 - **提交日期：** 2026-10-23
+- **通读：** 已完成
+- **核对范围：** 已提取并通读 `arXiv:2610.32965` 全文 PDF（§1–§8 与 Appendix A–E），并查验官方仓库 `alibaba-damo-academy/RynnUnify @ 5653a9c`（`BCPO/rynn_rl/train.py`、`BCPO/rynn_rl/selective_rollout.py`、`VisualPlan/run_interleave.sh`）及 HF 模型（`RynnUnify-Base`、`RynnUnify-Agentic-Reasoner`、`RynnUnify-WAM-RoboCasa`）。
 - **论文：** <https://arxiv.org/abs/2610.32965>
+- **代码：** <https://github.com/alibaba-damo-academy/RynnUnify>
 - **项目页：** <https://alibaba-damo-academy.github.io/RynnUnify.github.io>
-- **Hugging Face：** <https://huggingface.co/collections/Alibaba-DAMO-Academy/RynnUnify>
-- **一句话说明：** 16B 统一具身模型把具身理解、长程视觉规划、agentic 推理和 WAM 机器人控制纳入同一模型家族。
+- **Hugging Face：** <https://huggingface.co/collections/Alibaba-DAMO-Academy/rynnunify>
+- **一句话说明：** 基于 Cosmos3（16B MoT，8B 自回归推理器 + 8B 整流视频生成器）的统一具身大脑，提出 BCPO 选择性交错推理、Rynn-VP / Rynn-GEU 基准与 WAM 后训练扩展。
 
-## 摘要式摘录
+## 全文核心摘录
 
-RynnUnify 结合具身理解与交错视频—语言推理，覆盖空间推理、物理预测和基于视觉未来的长程规划。其 agentic 扩展通过强化学习选择性使用视频预测，以推理未观测状态和交互结果；world-action 扩展则把理解与预测能力用于机器人控制。论文同时介绍 Rynn-VP 与 Rynn-GEU 两项视觉规划和前瞻推理评测。
-
-论文报告：Rynn-VP 总分较 Cosmos 3 Nano 高 9.75 分；agentic 扩展在 Rynn-GEU 上较直接推理高 6.0 分。WAM 在选取的 20 个 RoboCasa365 组合任务上成功率为 51.5%，三项真实机器人任务平均成功率为 46.7%。
+RynnUnify 结合具身理解与交错视频—语言推理，覆盖空间推理、物理预测和基于视觉未来的长程规划。其 Agentic 扩展使用 **BCPO**（Branch-Conditional Policy Optimization，每个可路由问题并行采样 4 条直接与 4 条生成辅助轨迹、冻结 8B 生成器）通过强化学习决定何时调用视频生成（Rynn-GEU 平均分 44.0→50.0）；VisualPlan 分支加入跨块场景记忆（锚点 + 3 滚动帧）、Self-Forcing 历史扰动与子任务动态时长预测（Rynn-VP 54.80 vs Cosmos 3 Nano 45.05）；World-Action Model（**WAM**）扩展通过 3 阶段后训练输出 48×12 动作块（RoboCasa365 Selected-20 51.5%、Composite-Unseen 50.0%；Astribot S1 实机三任务均值 46.7%）。
 
 ## 官方资源与开放状态
 
-项目提供官方项目页和 Hugging Face collection。用户提供的发布信息称其采用 Apache-2.0；部署和复现前应以 collection 中各模型/数据条目的实际 license 与 model card 为准。该项目页在本次核查工具中无法读取，故不据此推断其中未能验证的代码、权重或训练脚本细节。
+- **已开源（Apache-2.0，部分子模块独立许可）：** 代码仓包含 **BCPO** 训练/评测/服务代码（Apache-2.0）与 **VisualPlan** 交错视觉规划推理代码（NVIDIA OpenMDW-1.1）；HF 公开 `RynnUnify-Base`（Apache-2.0）、`RynnUnify-Agentic-Reasoner`（Apache-2.0）与 `RynnUnify-WAM-RoboCasa`（`license:other`）；Reasoner SFT 与理解评测链接至同团队 `RynnScale` 仓库，Generator SFT 链接至 `cosmos-framework`。
+- **尚未包含在公开仓内：** Rynn-VP / Rynn-GEU 完整评测集脚本、Astribot S1 真机控制驱动与 WAM 三阶段完整微调脚本需结合外部或专有栈。
 
 ## 对 wiki 的映射
 
-- 具身基础模型（Embodied Foundation Models）
-- 世界—动作模型（WAM）
-- 视觉规划与具身推理
-- 具身基础模型与世界—动作模型实体（待后续从原始来源提炼）
+- 实体页：[`wiki/entities/paper-rynnunify.md`](../../wiki/entities/paper-rynnunify.md)
+- 公司节点：[`wiki/entities/alibaba.md`](../../wiki/entities/alibaba.md)
+- 代码归档：[`sources/repos/rynnunify.md`](../repos/rynnunify.md) · 项目页：[`sources/sites/rynnunify.md`](../sites/rynnunify.md)

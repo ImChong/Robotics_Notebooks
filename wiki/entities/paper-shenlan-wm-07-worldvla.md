@@ -2,16 +2,20 @@
 type: entity
 tags: [paper, world-models, shenlan-survey, open-source, alibaba, zju]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-11
 arxiv: "2506.21539"
 venue: "—"
-summary: "VLA 与世界模型单框架双向增强；RynnVLA-002 工程化连续动作与注意力掩码。"
+institutions:
+  - alibaba
+summary: "VLA 与世界模型单框架双向增强（WorldVLA, arXiv:2506.21539，达摩院）；后续 RynnVLA-002 在此基础上补入离散动作块注意力掩码与并行连续动作头。"
 original: ../../sources/papers/shenlan_wm_survey_07_worldvla.md
 sources:
   - ../../sources/papers/shenlan_wm_survey_07_worldvla.md
   - ../../sources/papers/shenlan_world_models_15_reference_catalog.md
   - ../../sources/blogs/wechat_shenlan_world_models_15_open_source_2026.md
 related:
+  - ./alibaba.md
+  - ./paper-rcl-2511-17502-rynnvla-002-a-unified-vision-language-action-and.md
   - ../overview/world-models-15-open-source-technology-map.md
   - ../overview/world-models-route-02-joint.md
   - ../overview/robot-world-models-training-loop-taxonomy.md
@@ -32,6 +36,8 @@ VLA 与世界模型单框架双向增强；RynnVLA-002 工程化连续动作与�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | VLA | Vision-Language-Action | 视觉-语言-动作多模态基础策略方向 |
+| WM | World Model | 基于历史图像与动作条件预测未来视觉观测的世界模型 |
+| VQ-GAN | Vector Quantized Generative Adversarial Network | Chameleon 底座将图像离散为 token 的编码与解码器 |
 
 ## 为什么重要
 
@@ -101,11 +107,10 @@ VLA 与世界模型单框架双向增强；RynnVLA-002 工程化连续动作与�
 
 ## 关联页面
 
-- [视觉–语言–动作模型](../methods/vla.md) — 延伸阅读，了解视觉与语言条件化动作。
-- [生成式世界模型](../methods/generative-world-models.md) — 延伸阅读，了解未来状态的建模。
-
-## 关联页面
-
+- [阿里巴巴（Alibaba）](./alibaba.md) — 所属公司研发全景（达摩院 Rynn 系列演进起点）
+- [RynnVLA-002（独立后续节点）](./paper-rcl-2511-17502-rynnvla-002-a-unified-vision-language-action-and.md) — 达摩院 `arXiv:2511.17502` 工程化与连续 Action Transformer 升级篇
+- [视觉–语言–动作模型](../methods/vla.md) — 延伸阅读，了解视觉与语言条件化动作
+- [生成式世界模型](../methods/generative-world-models.md) — 延伸阅读，了解未来状态的建模
 - 路线 hub：[world-models-route-02-joint.md](../overview/world-models-route-02-joint.md)
 - 总地图：[world-models-15-open-source-technology-map.md](../overview/world-models-15-open-source-technology-map.md)
 - 原始 source：[shenlan_wm_survey_07_worldvla.md](../../sources/papers/shenlan_wm_survey_07_worldvla.md)

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-11",
   "comparison_id": "wiki-comparisons-robot-foundation-model-company-paths-2026",
   "lenses": {
     "wam": "世界 / 动作模型",
@@ -379,6 +379,330 @@
           "url": "https://dex-scale-framework.github.io/",
           "date_note": "arXiv:2612.04162 v1 提交于 2026-12-02。",
           "date_source": "https://arxiv.org/abs/2612.04162"
+        }
+      ]
+    },
+    {
+      "key": "alibaba",
+      "name": "阿里巴巴（Alibaba）",
+      "founded_year": 1999,
+      "founded_source": "https://www.alibabagroup.com/en-US/about-alibaba",
+      "founded_note": "1999-06-28（集团官网）；与蚂蚁集团独立研发线 Robbyant 分立建档。",
+      "lenses": [
+        "wam"
+      ],
+      "summary": "多团队世界/动作模型全谱：达摩院 Rynn（WorldVLA、RynnVLA-002、RynnUnify、RynnWorld-Latent 等）、高德 ABot / DreamX-World、通义 Wan / Qwen-Robot、端侧引擎 MNN 与 EgoAlign / λ₀ 人形数据对齐，共 31 节点（与蚂蚁 Robbyant 独立区分）。",
+      "official": "https://damo.alibaba.com/",
+      "nodes": [
+        {
+          "date": "2019-05",
+          "title": "MNN",
+          "track": "端侧推理引擎",
+          "desc": "阿里巴巴开源轻量深度学习推理引擎，支持 ONNX 转 .mnn、量化、NPU 后端与 MNN-LLM 端侧大模型运行时。",
+          "id": "entity-mnn",
+          "url": "https://github.com/alibaba/MNN",
+          "date_note": "2019-05-14 发布 GitHub 首个公开 release v0.1.1.2（仓库创建于 2019-04-15）。",
+          "date_source": "https://github.com/alibaba/MNN/releases"
+        },
+        {
+          "date": "2025-03",
+          "title": "Wan2.1 / Wan2.2",
+          "track": "视频世界底座",
+          "desc": "通义开源大规模视频生成基座（DiT + Wan-VAE，1.3B/14B 覆盖 T2V/I2V），为达摩院、高德与学界多个 WAM 的上游视觉先验。",
+          "id": "entity-paper-wan-video",
+          "url": "https://wan.video",
+          "date_note": "arXiv:2503.20314 v1 提交于 2025-03-26。",
+          "date_source": "https://arxiv.org/abs/2503.20314"
+        },
+        {
+          "date": "2025-06",
+          "title": "WorldVLA",
+          "track": "Joint WAM",
+          "desc": "达摩院单框架自回归统一 VLA 与动作条件世界模型（基于 Chameleon），以双向增强缓解级联误差；代码与权重已公开。",
+          "id": "entity-paper-shenlan-wm-07-worldvla",
+          "url": "https://arxiv.org/abs/2506.21539",
+          "date_note": "arXiv:2506.21539 v1 提交于 2025-06-26。",
+          "date_source": "https://arxiv.org/abs/2506.21539"
+        },
+        {
+          "date": "2025-11",
+          "title": "RynnVLA-002",
+          "track": "Unified VLA + WM",
+          "desc": "达摩院在同一 Chameleon 自回归骨干（65,536 词表）中统一动作预测与未来帧生成，加入离散动作块注意力掩码与并行连续 Action Transformer 头（无机器人预训练 LIBERO 97.4%，SO100 真机联合世界模型提升 50%）；代码已公开（仓缺根目录 LICENSE）。",
+          "id": "entity-paper-rcl-2511-17502-rynnvla-002-a-unified-vision-language-action-and",
+          "url": "https://github.com/alibaba-damo-academy/RynnVLA-002",
+          "date_note": "arXiv:2511.17502 v1 提交于 2025-11-21。",
+          "date_source": "https://arxiv.org/abs/2511.17502"
+        },
+        {
+          "date": "2026-03",
+          "title": "ABot-PhysWorld",
+          "track": "交互物理 WFM",
+          "desc": "高德 AMAP CV Lab 基于 14B Wan2.1-I2V 的交互物理世界基础模型：约 300 万条四层均衡视频与四阶段物理因果字幕全参 SFT、物理清单锦标赛 Diffusion-DPO 对齐、每 5 层克隆 VACE 并行上下文块 A2V 动作注入，同步提出零样本物理基准 EZSbench（部分 A2V 推理脚本尚标占位权重且仓缺 LICENSE）。",
+          "id": "entity-paper-sa-2603-23376-abot-physworld-interactive-world-foundation-mode",
+          "url": "https://github.com/amap-cvlab/ABot-PhysWorld",
+          "date_note": "arXiv:2603.23376 v1 提交于 2026-03-24。",
+          "date_source": "https://arxiv.org/abs/2603.23376"
+        },
+        {
+          "date": "2026-05",
+          "title": "Qwen-VLA",
+          "track": "通用 VLA",
+          "desc": "通义开源统一 VLA 通才（Qwen3.5-4B 视觉–语言骨干 + 1.15B DiT flow-matching 动作头），以 embodiment-aware prompt 覆盖操作、导航与轨迹预测。",
+          "id": "entity-qwen-vla",
+          "url": "https://github.com/QwenLM/Qwen-VLA",
+          "date_note": "arXiv:2605.30280 v1 提交于 2026-05-28。",
+          "date_source": "https://arxiv.org/abs/2605.30280"
+        },
+        {
+          "date": "2026-06",
+          "title": "WorldOlympiad",
+          "track": "视频世界模型诊断基准",
+          "desc": "达摩院（alibaba-damo-academy）视频世界模型诊断基准，从物理真实性、几何一致性与长程交互保真度三条赛道评测机器人操作、游戏与真实长视频。",
+          "id": "entity-worldolympiad",
+          "url": "https://alibaba-damo-academy.github.io/WorldOlympiad/",
+          "date_note": "arXiv:2606.11129 v1 提交于 2026-06-09。",
+          "date_source": "https://arxiv.org/abs/2606.11129"
+        },
+        {
+          "date": "2026-06",
+          "title": "DreamX-World 1.0",
+          "track": "通用交互世界模型",
+          "desc": "高德 AMAP-ML 基于 Wan2.2-TI2V 5B 的通用交互世界模型，融合 E-PRoPE 相机编码、几何检索重访记忆、组合事件微调、Causal Forcing + DiffusionNFT RL 与 INT8/FP8/剪枝 VAE 流式加速（8× RTX 5090 最高 16 FPS）；AMAP-ML/DreamX-World（Apache-2.0）推理代码与 GD-ML MIT 权重已公开。",
+          "id": "entity-paper-sa-2606-16993-dreamx-world-1-0-a-general-purpose-interactive-w",
+          "url": "https://www.dreamx-world.com",
+          "date_note": "arXiv:2606.16993 v1 提交于 2026-06-15。",
+          "date_source": "https://arxiv.org/abs/2606.16993"
+        },
+        {
+          "date": "2026-06",
+          "title": "Qwen-RobotWorld",
+          "track": "世界预测底座",
+          "desc": "通义具身世界模型，以自然语言统一操作/驾驶/导航接口，60 层双流 MMDiT + Qwen2.5-VL 编码动作，在 8.6M video-text 上训练，支持 Scene2Robot 跨本体编辑与 2–4 视角一致预测。",
+          "id": "entity-qwen-robot-world",
+          "url": "https://arxiv.org/abs/2606.17030",
+          "date_note": "arXiv:2606.17030 v1 提交于 2026-06-15。",
+          "date_source": "https://arxiv.org/abs/2606.17030"
+        },
+        {
+          "date": "2026-06",
+          "title": "Qwen-RobotManip",
+          "track": "操作 VLA",
+          "desc": "通义跨本体操作 VLA，以 80D 统一状态动作空间、相机系 EEF + CaPE 与约 38,100 小时多源及 H2R 数据缩放 Qwen3.5-4B + Flow-Matching DiT；代码与权重已公开。",
+          "id": "entity-qwen-robot-manip",
+          "url": "https://github.com/QwenLM/Qwen-RobotManip",
+          "date_note": "arXiv:2606.17846 v1 提交于 2026-06-16。",
+          "date_source": "https://arxiv.org/abs/2606.17846"
+        },
+        {
+          "date": "2026-06",
+          "title": "Qwen-RobotNav",
+          "track": "导航 VLA",
+          "desc": "通义可配置上下文导航模型（Qwen3-VL + 4 层 MLP 8 步位姿航点），基于 15.6M 多源样本统一 VLN/PointNav/ObjNav/目标跟踪/自动驾驶并实测 Unitree Go2；代码与权重已公开。",
+          "id": "entity-qwen-robot-nav",
+          "url": "https://github.com/QwenLM/Qwen-RobotNav",
+          "date_note": "arXiv:2606.18112 v1 提交于 2026-06-16。",
+          "date_source": "https://arxiv.org/abs/2606.18112"
+        },
+        {
+          "date": "2026-06",
+          "title": "Qwen-Robot Suite",
+          "track": "分治套件入口",
+          "desc": "通义具身基础模型套件总览，将 Qwen-RobotNav、Qwen-RobotManip 与 Qwen-RobotWorld 以语言优先接口暴露给通用 Qwen 规划器组成 agentic 闭环。",
+          "id": "entity-qwen-robot-suite",
+          "url": "https://qwen.ai/blog?id=qwen-robotsuite",
+          "date_note": "Qwen 官方博客发布页归档于 2026-06-16（与 Nav / Manip 技术报告同日公开）。",
+          "date_source": "https://qwen.ai/blog?id=qwen-robotsuite"
+        },
+        {
+          "date": "2026-06",
+          "title": "WorldRoamBench",
+          "track": "漫游世界评测",
+          "desc": "高德 AMAP CV Lab 联合高校提出的开放域交互世界模型长程稳定性基准（1000+ 例、四维 15 指标）；Leaderboard 与数据集已开放，评测代码待发布。",
+          "id": "entity-paper-worldroambench",
+          "url": "https://arxiv.org/abs/2606.31672",
+          "date_note": "arXiv:2606.31672 v1 提交于 2026-06-30。",
+          "date_source": "https://arxiv.org/abs/2606.31672"
+        },
+        {
+          "date": "2026-07",
+          "title": "ABot-M0.5",
+          "track": "移动操作 WAM",
+          "desc": "高德移动操作专用 WAM：帧级 latent action + 双层 D-MoT 解耦移动/操作 + Dream Forcing 自生成视频逆动力学对齐（RoboCasa365 46.6%、LIBERO 99.4%、LIBERO-Plus 83.4%）。",
+          "id": "entity-paper-abot-m05-mobile-manipulation-wam",
+          "url": "https://arxiv.org/abs/2607.00678",
+          "date_note": "arXiv:2607.00678 v1 提交于 2026-07-01。",
+          "date_source": "https://arxiv.org/abs/2607.00678"
+        },
+        {
+          "date": "2026-07",
+          "title": "RynnWorld-Teleop",
+          "track": "遥操世界模型",
+          "desc": "港中文/阿里达摩院/湖畔实验室基于 Wan2.2-TI2V-5B 的数字遥操作世界模型：深度调制 21 关键点手部骨架经零初始化 Conv3d 门控注入，经 EgoDex 74M + VITRA 30.7M 预训练、54-DoF 真机后训与因果 4 步 DMD 蒸馏，在单卡 H100 实现 40.0 FPS 实时合成数据（300 Real + 600 Teleop 驱动 π0.5 均值 92.86%）；Apache-2.0 代码已公开。",
+          "id": "entity-paper-sa-2607-06558-rynnworld-teleop-an-action-conditioned-world-mod",
+          "url": "https://alibaba-damo-academy.github.io/RynnWorld-Teleop.github.io/",
+          "date_note": "arXiv:2607.06558 v1 提交于 2026-07-07。",
+          "date_source": "https://arxiv.org/abs/2607.06558"
+        },
+        {
+          "date": "2026-07",
+          "title": "RynnWorld-4D",
+          "track": "4D 联合世界模型",
+          "desc": "达摩院基于 Wan2.2-TI2V-5B 扩展三分支 DiT 同步生成 RGB、深度与光流（2.544 亿帧 Rynn4DDataset 1.0），其 Policy 单次前向读第 15 层 4D 潜特征经 Flow Former + 4 步 ODE 输出动作（~9 Hz 等效闭环）。",
+          "id": "entity-paper-rynnworld-4d-rgb-depth-flow",
+          "url": "https://alibaba-damo-academy.github.io/RynnWorld-4D.github.io",
+          "date_note": "arXiv:2607.06559 v1 提交于 2026-07-07。",
+          "date_source": "https://arxiv.org/abs/2607.06559"
+        },
+        {
+          "date": "2026-07",
+          "title": "ABot-AgentOS",
+          "track": "具身 Agent OS",
+          "desc": "高德 AMAP CV Lab 提出的物理机器人通用智能体操作系统：以 Agent Harness 解耦规划/执行/多阶段核验，配类型化可溯源多模态图记忆、跨分割门控自进化资产（evo-assets）与 EmbodiedWorldBench 长程基准；官方项目页/仓库 404，尚未开源。",
+          "id": "entity-paper-pai-2607-10350-abotagentos",
+          "url": "https://arxiv.org/abs/2607.10350",
+          "date_note": "arXiv:2607.10350 v1 提交于 2026-07-11。",
+          "date_source": "https://arxiv.org/abs/2607.10350"
+        },
+        {
+          "date": "2026-07",
+          "title": "ABot-N1",
+          "track": "具身导航基础模型",
+          "desc": "高德慢–快 VLN 基础模型（4B 慢推理器输出 CoT + 像素目标，2B 快专家生成连续航点），五任务统一（POI SR 77.3%）；已开源 ABotN-Bench 与评测栈，权重未发布。",
+          "id": "entity-paper-abot-n1",
+          "url": "https://arxiv.org/abs/2607.10383",
+          "date_note": "arXiv:2607.10383 v1 提交于 2026-07-11。",
+          "date_source": "https://arxiv.org/abs/2607.10383"
+        },
+        {
+          "date": "2026-07",
+          "title": "RynnBrain 1.1",
+          "track": "具身基础大脑",
+          "desc": "达摩院 Qwen3.5 系（2B/9B/122B-A10B）具身基础模型，新增接触点预测与 3D grounding，RynnBrain-VLA 以 81 维统一动作空间覆盖多台真机；基础权重已开源，VLA 训练栈未公开。",
+          "id": "entity-paper-rynnbrain-1-1",
+          "url": "https://arxiv.org/abs/2607.17977",
+          "date_note": "arXiv:2607.17977 v1 提交于 2026-07-20。",
+          "date_source": "https://arxiv.org/abs/2607.17977"
+        },
+        {
+          "date": "2026-07",
+          "title": "ABot-World-0",
+          "track": "交互视频世界模型",
+          "desc": "高德 AMAP CV Lab 键盘动作条件交互式视频世界模型（WorldExplorer + LongForcing 因果学生 + 低比特流式，单卡 RTX 5090 达 720P ≤16 FPS）；推理与 5B 学生已开源，教师与数据集待发布。",
+          "id": "entity-paper-abot-world-0",
+          "url": "https://github.com/amap-cvlab/ABot-World",
+          "date_note": "arXiv:2607.19191 v1 提交于 2026-07-21。",
+          "date_source": "https://arxiv.org/abs/2607.19191"
+        },
+        {
+          "date": "2026-08",
+          "title": "DreamX-Phi 1.0",
+          "track": "动作条件视频世界模型",
+          "desc": "高德 AMAP 动作条件视频世界模型（PRoPE 式 SE(3) 注入 + depth/SAM3/V-JEPA），WorldArena 2.0 Track 1 自报第一；仓库当前占位，权重待赛后发布。",
+          "id": "entity-paper-dreamx-phi",
+          "url": "https://github.com/AMAP-ML/DreamX-Phi",
+          "date_note": "arXiv:2608.13489 v1 提交于 2026-08-13。",
+          "date_source": "https://arxiv.org/abs/2608.13489"
+        },
+        {
+          "date": "2026-08",
+          "title": "ABot-Recon",
+          "track": "流式 3D 重建",
+          "desc": "高德固定 12 帧局部上下文的单目 RGB 长视频流式 3D 重建系统，逐帧预测点图与相对位姿并序贯组合（Oxford Spires ATE 4.35 m）。",
+          "id": "entity-paper-abot-recon",
+          "url": "https://github.com/amap-cvlab/ABot-Recon",
+          "date_note": "arXiv:2608.27529 v1 提交于 2026-08-27。",
+          "date_source": "https://arxiv.org/abs/2608.27529"
+        },
+        {
+          "date": "2026-09",
+          "title": "EgoAlign",
+          "track": "第一视角遥操与重定向",
+          "desc": "北航/上海创智学院/川大/阿里巴巴 ATH 提出的 PICO 4 Ultra + 双 GoPro 第一视角人类示范对齐框架，经人体→G1 上半身尺度对齐（1.55m→1.25m）、最多两轮控制器在环正割增益细化（滞后补偿右手掌误差 14.27→1.65 cm）与 50 Hz SONIC–MuJoCo 因果重建，零样本真机部署 G1 10 m 搬运（Direct 65%）；LambdaHumanoid/EgoAlign（Apache-2.0）已开源。",
+          "id": "entity-paper-egoalign",
+          "url": "https://lambdahumanoid.github.io/EgoAlign/",
+          "date_note": "arXiv:2609.38046 v1 提交于 2026-09-29。",
+          "date_source": "https://arxiv.org/abs/2609.38046"
+        },
+        {
+          "date": "2026-09",
+          "title": "λ₀ / HumanVerse-500",
+          "track": "第一视角人形预训练",
+          "desc": "联合团队基于 500 小时第一视角人类移动操作数据预训练的全身 VLA；LambdaHumanoid/openlambda 已部分开源代码与 Stage II checkpoint，数据与 Stage III 真机流程未发布。",
+          "id": "entity-paper-lambda0-egocentric-human-pretraining",
+          "url": "https://lambdahumanoid.github.io/",
+          "date_note": "arXiv:2610.00438 v1 提交于 2026-09-30。",
+          "date_source": "https://arxiv.org/abs/2610.00438"
+        },
+        {
+          "date": "2026-10",
+          "title": "RynnUnify",
+          "track": "VLM + 生成统一 / BCPO",
+          "desc": "达摩院/湖畔实验室/CUHK/中大基于 Cosmos3 的 16B MoT 统一具身大脑（8B Reasoner + 8B 整流视频 Generator），融合跨块场景记忆交错视觉规划（Rynn-VP 54.80）、BCPO 选择性路由 RL（Rynn-GEU 44.0→50.0）与三阶段 WAM 后训练（RoboCasa365 Selected-20 51.5%、Astribot S1 真机均值 46.7%）；Apache-2.0 代码与模型已公开。",
+          "id": "entity-paper-rynnunify",
+          "url": "https://alibaba-damo-academy.github.io/RynnUnify.github.io/",
+          "date_note": "arXiv:2610.32965 v1 提交于 2026-10-23。",
+          "date_source": "https://arxiv.org/abs/2610.32965"
+        },
+        {
+          "date": "2026-10",
+          "title": "RynnVLA-Latent",
+          "track": "潜在世界–动作",
+          "desc": "达摩院先由 RynnLAM 从异构视频提取 608 维三维运动描述，再用 Flow Matching 预训练 VLA 并以目标本体状态动作后训练。",
+          "id": "entity-paper-rynnvla-latent",
+          "url": "https://alibaba-damo-academy.github.io/RynnVLA-Latent.github.io/",
+          "date_note": "arXiv:2610.34356 v1 提交于 2026-10-25。",
+          "date_source": "https://arxiv.org/abs/2610.34356"
+        },
+        {
+          "date": "2026-10",
+          "title": "RynnWorld-Latent",
+          "track": "跨本体连续潜动作 WAM",
+          "desc": "CUHK/达摩院/湖畔实验室以冻结 RynnLAM 提取 608D 3D 连续潜动作作统一跨本体条件，经双塔分离与逐潜帧零初始化 FiLM/Gate 注入 Cosmos3-Edge（3.37B）并在 23 个数据源（6,190 h / 5.535 亿帧）无文本预训练，支撑数字遥操作与 RynnWorld-Latent-80M 数据引擎及 LIBERO-Plus / Marvin-WUJI / Astribot-S1 真机 π0.5 提效；Apache-2.0 代码与 4 检查点已公开。",
+          "id": "entity-paper-rynnworld-latent",
+          "url": "https://alibaba-damo-academy.github.io/RynnWorld-Latent.github.io",
+          "date_note": "arXiv:2610.36791 v1 提交于 2026-10-27。",
+          "date_source": "https://arxiv.org/abs/2610.36791"
+        },
+        {
+          "date": "2026-11",
+          "title": "PLAN4D",
+          "track": "4D 交互规划世界模型",
+          "desc": "从场景与文字动作预测 RGB 视频及随时间演化的深度、相机参数、点云与场景流的 4D 世界建模探索。",
+          "id": "entity-paper-plan4d",
+          "url": "https://fogradio.github.io/plan4d-project/",
+          "date_note": "arXiv:2611.26516 v1 提交于 2026-11-19。",
+          "date_source": "https://arxiv.org/abs/2611.26516"
+        },
+        {
+          "date": "2026-12",
+          "title": "ABot-World-0.5",
+          "track": "通用世界–动作基础模型",
+          "desc": "高德从带动作与后果时序片段学习的交互视频世界模型，公开 5B Iris 视频分支并展示 30B Halo 音视频分支。",
+          "id": "entity-paper-abot-world-05",
+          "url": "https://amap-cvlab.github.io/ABot-World/",
+          "date_note": "arXiv:2612.05986 v1 提交于 2026-12-03。",
+          "date_source": "https://arxiv.org/abs/2612.05986"
+        },
+        {
+          "date": "",
+          "title": "RoboFlywheel",
+          "track": "具身数据基础设施",
+          "desc": "阿里巴巴联合高校发起的具身数据开放基础设施门户，提供 LeRobot V2.1 统一语料、声明式数据配方（Recipe）、跨引擎仿真（RoboFlywheel-Sim）与公开评测榜单入口。",
+          "id": "entity-roboflywheel",
+          "url": "https://roboflywheel.com/",
+          "date_note": "具身数据开放基础设施门户，2026-09-24 入库核查，未单列模型首发月份。",
+          "date_source": "https://roboflywheel.com/"
+        },
+        {
+          "date": "",
+          "title": "阿里巴巴（Alibaba）研发总览",
+          "track": "公司研究总览",
+          "desc": "总览达摩院 Rynn 系列、高德 ABot / DreamX-World、通义 Wan / Qwen-Robot、端侧引擎 MNN 与 EgoAlign / λ₀ 的多团队技术谱系、开源真实状态对照，以及与蚂蚁集团 Robbyant 的机构边界。",
+          "id": "entity-alibaba",
+          "url": "https://damo.alibaba.com/",
+          "date_note": "公司研发总览入口，涵盖 1999-06-28 集团创立以来的多团队具身智能研究脉络与时间线汇总。",
+          "date_source": "https://www.alibabagroup.com/en-US/about-alibaba"
         }
       ]
     },

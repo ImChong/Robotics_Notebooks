@@ -13,7 +13,7 @@
 
 ## 开源状态
 
-- **已开源**：公开仓库（以 README 与 release 为准）。
+- **已开源（Apache-2.0，2026-12-11 复核 `@ e0f4780`）：** 公开 Stage 0/1/2 训练（`finetune.py`、`core/streaming/train_distill.py`）、非流式（`inference_user.py`）与 FP8/compile 流式（`inference_streaming.py`）推理脚本、8 组 `example/` 样例及 HF `Alibaba-DAMO-Academy/RynnWorld-Teleop` / `RynnWorld-Teleop-Causal` 权重（Apache-2.0）；需另下载 `Wan2.2-TI2V-5B-Diffusers` 底座权重，下游策略训练与真实硬件遥操作驱动不包含在本仓库。
 
 ## 对 wiki 的映射
 
