@@ -268,6 +268,8 @@ flowchart LR
 
 ### 推荐读什么
 
+- [MatNWM](../wiki/entities/paper-matnwm.md) — 导航世界模型的候选筛选案例：平均少步推演代价而非追求画面清晰度；不直接预测机器人动作。
+
 - [Φ-WAM：控制相关潜在转移与证据门控](../wiki/entities/paper-phi-wam.md) — 预测未来残差不取代当前观测；门值是预测一致性信号，强相机扰动和执行时延需独立验收。
 - [SpecWAM](../wiki/entities/paper-specwam.md)：同一动作草稿用批量教师步骤修正或重绘；定量比较时分开原始基线、算法和执行引擎。
 - [SAVE-WAM](../wiki/entities/paper-save-wam.md) — 执行层段级校验，区分成功率恢复、推理重叠与真实回合时长。
