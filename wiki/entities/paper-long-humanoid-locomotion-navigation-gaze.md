@@ -5,10 +5,12 @@ tags: [paper, robotics, robot-learning]
 status: complete
 updated: 2026-12-11
 arxiv: "2612.15247"
+project: https://long-humanoid.github.io/
 original:
   - ../../sources/papers/long-humanoid-locomotion-navigation-gaze.md
 sources:
   - ../../sources/papers/long-humanoid-locomotion-navigation-gaze.md
+  - ../../sources/sites/long-humanoid-project.md
 related:
   - ../methods/pie-perceptive-locomotion.md
   - ../tasks/humanoid-locomotion.md
@@ -26,6 +28,8 @@ summary: "用一个策略和一个训练阶段同时学习人形机器人的身�
 | 缩写 | 英文全称 | 说明 |
 |---|---|---|
 | LoNG | Locomotion, Navigation, and Gaze | 统一行走、导航与视线控制 |
+| PPO | Proximal Policy Optimization | 单阶段联合训练使用的强化学习方法 |
+| DoF | Degree of Freedom | 真机颈部与身体的关节自由度 |
 
 ## 为什么重要
 
@@ -54,11 +58,23 @@ flowchart LR
 
 ## 工程实践
 
-策略和地形重投影在 Jetson Thor 上以 50 Hz 运行。复现前确认颈部自由度、深度外参、底盘状态估计和更新节拍。论文以深度为地形输入，但真机位姿与速度由包含激光雷达的估计器提供。
+策略和地形重投影在 Jetson Thor 上以 50 Hz 运行，策略输出包含颈部的全身关节位置目标，不是导航路点，也不是 50 Hz 的电机力矩环频率。复现前确认颈部自由度、深度外参、底盘状态估计和更新节拍。论文以深度为地形输入，但真机位姿与速度由包含激光雷达的估计器提供。
 
 ### 源码运行时序图
 
-**不适用**：已核对 arXiv:2612.15247 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
+**不适用**：[官方项目页](https://long-humanoid.github.io/) 已发布。其固定版本仓库仅提供静态站点和视频素材，不是 LoNG 的训练或部署源码；未见官方可运行实现或检查点。
+
+## 结论
+
+一个循环策略同时学会行走、找路和转头；训练目标使用两套时间尺度，并非部署时接上两层控制器。
+
+- 确认真机感知依赖，不能把只有深度地形输入误读为位姿估计不用激光雷达。
+- 对比主动视线时保留固定视线对照：同为高度网格输入时，论文报告 80.9% 和 80.8%，不支持主动视线带来明显的总体到达率提升。
+- 住宅片段是官方仿真成功回放，与楼梯等真机记录分开。
+
+## 与其他工作对比
+
+分层方法常把导航输出交给先训好的行走控制器；LoNG 将两个时间尺度保留在训练目标中，部署则由同一个策略输出关节目标。
 
 ## 局限与风险
 
@@ -72,6 +88,8 @@ flowchart LR
 ## 参考来源
 
 - [论文原文归档](../../sources/papers/long-humanoid-locomotion-navigation-gaze.md)
+
+- [官方项目页与影片核对](../../sources/sites/long-humanoid-project.md)
 
 ## 推荐继续阅读
 

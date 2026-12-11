@@ -7,6 +7,8 @@
 - **通读：** 已完成
 - **原文：** [摘要](https://arxiv.org/abs/2612.15247v1) · [PDF](https://arxiv.org/pdf/2612.15247v1) · [HTML](https://arxiv.org/html/2612.15247v1)
 
+- **项目与演示：** [作者项目页](https://long-humanoid.github.io/) · [网页证据与公开范围](../sites/long-humanoid-project.md)
+
 ## 核心摘录
 
 1. 深度帧按照头部姿态重投影为机器人坐标下的高度网格。短时程稳定和长时程到达由各自 critic 优化，回看先验鼓励头部关注之后将经过的区域，不需要参考人体动作或教师策略。 对 wiki 的映射：[核心原理](../../wiki/entities/paper-long-humanoid-locomotion-navigation-gaze.md#核心原理)。
