@@ -2,8 +2,11 @@
 type: entity
 tags: ["paper", "humanoid", "atlas", "mpc", "state-estimation", "boston-dynamics", "hmi-papers"]
 status: complete
-updated: 2026-09-15
-venue: "HMI curated · 2016"
+updated: 2026-12-12
+venue: "Autonomous Robots · 2016"
+doi: 10.1007/s10514-015-9479-3
+original:
+  - ../../sources/papers/kuindersma-atlas-locomotion-optimization-2016.md
 summary: "Atlas Locomotion（HMI P005）：把足步/全身规划、状态估计与高频反馈控制放进同一条 Atlas 闭环，强调坐标系、频率与状态接口必须统一。"
 related:
   - ./boston-dynamics.md
@@ -12,123 +15,100 @@ related:
   - ../concepts/state-estimation.md
   - ../entities/humanoid-motion-intelligence.md
 sources:
+  - ../../sources/papers/kuindersma-atlas-locomotion-optimization-2016.md
   - ../../sources/papers/hmi_p005_atlas-locomotion-optimization-stack.md
   - ../../sources/repos/humanoid-motion-intelligence.md
 ---
-
-# Atlas Locomotion（HMI P005）
-
-**Atlas Locomotion**（*Optimization-based Locomotion Planning, Estimation, and Control Design for the Atlas Humanoid Robot*，2016）收录于具身智能研究室 [论文与项目总索引](https://github.com/RealXiaoze/humanoid-motion-intelligence/blob/main/%E8%AE%BA%E6%96%87%E4%B8%8E%E9%A1%B9%E7%9B%AE/README.md) **P005**，主分类为 **工程与实机部署**。本页为本库独立详情节点（编译自策展解读与公开元数据，非原文镜像）。
+# Atlas 人形机器人运动优化栈 / Optimization-based Locomotion Planning, Estimation, and Control Design
 
 ## 一句话定义
 
-把足步/全身规划、状态估计与高频反馈控制放进同一条 Atlas 闭环，强调坐标系、频率与状态接口必须统一。
+这项研究把液压 Atlas 的足步规划、浮基状态估计和受动力学与接触约束的反馈控制接成闭环，同时给出了真机行走和不同条件下的仿真证据。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| LQR | Linear Quadratic Regulator | 沿名义轨迹的反馈修正 |
-| MPC | Model Predictive Control | 相关的在线重规划思路族 |
-| WBC | Whole-Body Control | 全身跟踪与接触执行 |
-| CoM | Center of Mass | 行走规划常用平衡量 |
+| --- | --- | --- |
+| TV-LQR | Time-Varying Linear Quadratic Regulator | 从名义轨迹导出随时间变化的代价 |
+| QP | Quadratic Program | 当前控制周期将代价与物理约束一起求解 |
+| EKF | Extended Kalman Filter | 结合惯性和运动学更新浮基状态 |
+| CoP | Center of Pressure | 足底压力中心，用于行走参考与结果观察 |
+| GPF | Gaussian Particle Filter | 通过点云与先验地图对齐提供位置校正 |
 
 ## 为什么重要
 
-- 系统可以由足步规划器先决定接触位置和时序，再生成行走参考；也可以由全身运动规划器处理更复杂的身体与环境约束。规划结果不是直接发给电机，而是形成名义状态和输入轨迹。控制层围绕这条轨迹使用时变LQR等反馈，根据实时状态偏差修正动作；必要时LQR解可在线重新计算，降低真实机器人偏离名义轨迹后的敏感性。
-- 在 HMI 六条技术路线中属于 **工程与实机部署**，补齐「总索引有条目、本库无下钻页」的缺口。
-- 与相邻方法对照时，优先看问题设定与接口，而不是只记算法名。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| HMI ID | P005 |
-| 年份 | 2016 |
-| 分组 | 工程与实机部署 |
-| 开源状态 | 未开源（工业/实验室闭源系统论文） |
-| 原文 | https://doi.org/10.1007/s10514-015-9479-3 |
+同一个规划器即便能找到几何可行的足步，也无法消除估计漂移或保证力矩和摩擦可行。这篇论文把三个不同时间尺度上的问题分别处理，再展示它们如何通过参考轨迹和实时状态耦合。
 
 ## 核心原理
 
-动态人形系统常见的问题是每个模块单独看都合理：足步规划能给路线，轨迹优化能给全身动作，状态估计能给姿态，控制器能跟踪。但只要坐标系、频率、状态定义或延迟没有统一，整机仍然走不起来。本文的价值正是把规划、估计和控制放进同一条Atlas闭环，而不是只报告一个局部算法。
-
-### 流程直觉
+1. **规划（§3）：** 把非凸地形拆成凸的安全落脚区，再用混合整数约束选择每步所在区域及相邻脚可达性。常规走路由足步生成参考；预设接触序列的跑跳改用质心动力学与全身运动学的直接配点，不等价于求全套关节动力学。
+2. **反馈（§4）：** 从降阶模型的名义轨迹推导时变 LQR 的代价，把它放入全身 QP，与浮基动力学、接触、摩擦和输入限制一起求解。它不是对闭式 LQR 输出逐项截断。下层液压关节环将参考转成阀命令。
+3. **估计（§5）：** 用 IMU 和着地约束更新状态；与先验地图配准的低频 LiDAR 校正减小长期漂移。估计器留有历史以处理迟到的观测，实验中的主估计缓慢跟随接收了 LiDAR 校正的第二套估计。
 
 ```mermaid
 flowchart LR
-  A["问题 / 数据 / 观测"] --> B["Atlas Locomotion"]
-  B --> C["控制 / 策略 / 数据产物"]
-  C --> D["评测或真机闭环"]
+  M["地形与目标"] --> P["凸落脚区与混合整数足步规划"]
+  P --> R["足步与名义行走参考"]
+  B["预设接触的跑跳规划"] --> R
+  R --> Q["降阶 LQR 代价与全身 QP"]
+  S["IMU、关节反馈与足底接触"] --> E["浮基 EKF"]
+  L["LiDAR 与先验地图"] --> E
+  E --> Q
+  Q --> C["关节参考与液压执行"]
+  C --> S
 ```
-
-模块边界与符号定义以原文为准；上图只固定阅读骨架。
 
 ## 工程实践
 
-状态估计与控制在高频闭环运行，融合机器人传感信息并给控制器提供浮基状态。规划线程和控制线程时间尺度不同：前者可以较慢地解决未来接触和轨迹，后者必须持续吸收估计误差与扰动。系统设计的关键是明确每一层消费什么状态、输出什么参考，以及旧计划在新状态下是否仍然有效。
+面向实机记录每个接口的坐标系、消息时标与更新周期；传感器的传输延迟不能被高频关节环抵消。表 2 的下肢关节滤波、位姿 EKF、LiDAR 链分别是 **1 kHz/0.16 ms、333 Hz/0.54 ms、40 Hz/18.4 ms**；这些是作者报告的分模块数字，不能相加成整机控制周期。论文 §4.6 的 **1 kHz** 另指实机关节环，不是整套非线性规划每毫秒求解一次。
 
-| 检查项 | 建议 |
-|--------|------|
-| 一手来源 | 回 arXiv / DOI / 项目页核对数值与声明 |
-| 开源边界 | 未开源（工业/实验室闭源系统论文） |
-| 本库定位 | 详情编译页；深入公式与实验表读原文 |
+### 源码运行时序图
 
-## 源码运行时序图
+[Drake 历史 MATLAB 快照](https://github.com/RobotLocomotion/drake/tree/d7f3c011d37d471d7b9293ecf2066c98d88b2a05/drake/examples/Atlas) 是作者所指工具箱中的一个公开仿真入口，不是论文真机全栈。默认示例按 Atlas URDF 建模后编译；仿真反馈连接模型与分离的计划求值/QP 控制，结尾播放并检查质心跟踪误差。本次只做静态核对。
 
-**不适用**（未开源（工业/实验室闭源系统论文））。若后续官方发布可运行训练/推理入口，应补 `sources/repos/` 并更新本图。
+```mermaid
+sequenceDiagram
+    participant A as runAtlasWalking.m
+    participant B as Biped.runWalkingDemo
+    participant P as 足步与 ZMP 规划
+    participant S as simulateWalking
+    participant Q as 计划求值与即时 QP
+    A->>B: 编译模型并启动示例
+    B->>P: 初始状态与双脚目标
+    P-->>B: 先求足步，再生成行走参考
+    B->>S: 参考与初始状态
+    S->>Q: 构造反馈控制系统并仿真
+    S-->>B: 轨迹与质心 RMS 误差
+    B->>B: 回放并检查误差容限
+```
 
-## 实验与评测读法
+## 实验评测与对比
 
-- 把「仿真指标 / 真机证据 / 仅项目演示」分开记账。
-- 对照同组相邻工作（见关联页面）时，对齐任务定义与观测接口，再比成功率。
-- 综述类条目关注分类框架与缺口，不把引用列表当作选型排名。
-
-## 结论
-
-**Atlas Locomotion 应作为 HMI「工程与实机部署」线上的独立知识节点阅读：先抓住其真正改变的问题接口，再决定是否进入复现或对比实验。**
-
-- 核心贡献是问题表达或管线接口，而不只是单一网络结构名。
-- 开源状态：未开源（工业/实验室闭源系统论文）。
-- 与本库已有相邻页交叉阅读，避免重复造页。
-- 数值、消融与许可以一手来源为准；本页是编译索引。
-- 若官方后续补齐代码/数据，应回写 `sources/` 与本节开源字段。
+| 验证对象 | 作者结果 | 口径 |
+| --- | --- | --- |
+| 真机定位（§6.1、图 9） | 六种场景合计 57 分钟、155 米；典型纯运动学漂移 1.2–1.5 cm/步 | 使用 BDI 行走控制器比较估计；操作时遮挡可使 LiDAR 校正稍差 |
+| 真机动态步行（§6.2） | 0.40 m/s 对现有准静态控制器 0.03 m/s，步长约 70 cm | 同一代 Atlas 的比较，不是当代全平台速度纪录 |
+| 真机六级砌块台阶（§6.3、图 12） | 启用 LiDAR 的估计走完；纯运动学估计在第四级后未走完 | 固定足步计划的两种估计方式；不表示自主识别全部台阶 |
+| 跑步与跳跃（§6.4、图 13–15） | 例如 2 m/s 的跑步参考在带力矩限的 Atlas 模型中被稳定跟踪 | 仿真，不是真机跑跳测速 |
 
 ## 局限与风险
 
-- 计划的接口应包含接触位置/时序、名义状态和控制轨迹以及有效时间窗；估计器输出基座、速度和接触状态；反馈控制器再给关节执行命令。新估计与名义轨迹偏差超过阈值时，系统需要从当前状态重新规划，而不是继续沿旧轨迹加大反馈。不同线程应使用统一时钟并标记计划版本，防止控制器拿到一半新、一半旧的数据。
-- 勿把 HMI 解读中的工程判断直接写成论文作者承诺。
-- 经典控制论文与现代 RL/VLA 论文的「可复现」标准不同，选型时分开评估。
+地形实验的区域种子可以由人选择，LiDAR 依赖可用先验地图和可见结构；高精度示例不能外推到任意楼梯或无图部署。规划用的简化动力学不能取代关节约束验证。历史 Drake 示例显示有公开算法与仿真代码，但不能把复现示例等同于复现当年的整机软硬件。
 
-## 与其他工作对比
+## 结论
 
-Atlas Locomotion 的贡献不是某一层的新算法，而是把规划、状态估计与高频反馈整合进同一条闭环。与它常在本库交叉阅读的两类页面正好是这条闭环里被单独抽出研究的组件：
-
-| 维度 | 本工作（Atlas Locomotion） | [whole-body-control](../concepts/whole-body-control.md) | [state-estimation](../concepts/state-estimation.md) |
-|------|----------------------------|--------------------------------------------------------|-----------------------------------------------------|
-| 关注范围 | 足步/全身规划 + 估计 + 控制整条闭环的接口统一 | 全身多任务跟踪与接触执行（单一控制层） | 浮基位姿/速度/接触状态的融合估计（单一感知层） |
-| 核心对象 | 名义状态与输入轨迹 + 时变 LQR 在线反馈修正 | 任务优先级下的加速度/接触力/关节力矩 | 基座位姿、速度、接触集合 |
-| 关键假设/接口 | 各层坐标系、频率、状态定义与延迟必须统一，并标记计划版本 | 需一致的浮基动力学模型与接触集合 | 需可靠的传感融合与模型，供控制层消费 |
-| 关系/取舍 | 把 WBC 与状态估计作为组件纳入同一闭环，强调接口而非单一算法名 | 是本工作闭环中的控制层，可被替换但需对齐状态接口 | 是本工作闭环中的估计层，其误差直接决定反馈能否收敛 |
-
-对照相关任务页 [humanoid-locomotion](../tasks/humanoid-locomotion.md) 时，重点看这条栈把「谁消费什么状态、旧计划何时失效」讲清楚，而非只比单点行走指标。
+这篇论文适合作为「足步参考 → 状态估计 → 全身 QP → 关节环」完整工程接口的实例。复现前先选择要隔离的证据：仿真跟踪、真机定位对照，还是固定足步计划的真机闭环。
 
 ## 关联页面
 
-- [HMI 论文覆盖导读](../queries/hmi-papers-coverage.md)
-- [Humanoid Motion Intelligence](./humanoid-motion-intelligence.md)
-- [boston-dynamics](./boston-dynamics.md)
-- [whole-body-control](../concepts/whole-body-control.md)
-- [humanoid-locomotion](../tasks/humanoid-locomotion.md)
-- [state-estimation](../concepts/state-estimation.md)
+- [全身控制](../concepts/whole-body-control.md) · [状态估计](../concepts/state-estimation.md) · [人形行走](../tasks/humanoid-locomotion.md)
+- [Boston Dynamics](./boston-dynamics.md) · [Humanoid Motion Intelligence](./humanoid-motion-intelligence.md)：策展编号 P005。
 
 ## 参考来源
 
-- [sources/papers/hmi_p005_atlas-locomotion-optimization-stack.md](../../sources/papers/hmi_p005_atlas-locomotion-optimization-stack.md)
-- [sources/repos/humanoid-motion-intelligence.md](../../sources/repos/humanoid-motion-intelligence.md)
-- [HMI 论文总索引](https://github.com/RealXiaoze/humanoid-motion-intelligence/blob/main/%E8%AE%BA%E6%96%87%E4%B8%8E%E9%A1%B9%E7%9B%AE/README.md)
+- [原文与历史代码归档](../../sources/papers/kuindersma-atlas-locomotion-optimization-2016.md)
+- [HMI P005 策展记录](../../sources/papers/hmi_p005_atlas-locomotion-optimization-stack.md)
 
 ## 推荐继续阅读
 
-- [DOI](https://doi.org/10.1007/s10514-015-9479-3)
-- [HMI 逐篇解读 P005](https://github.com/RealXiaoze/humanoid-motion-intelligence/blob/main/%E8%AE%BA%E6%96%87%E4%B8%8E%E9%A1%B9%E7%9B%AE/%E8%AE%BA%E6%96%87%E9%80%90%E7%AF%87%E8%A7%A3%E8%AF%BB/P005.md)
+先看论文图 6 的三条信号路径，再看 §6.1 与 §6.3 为什么分别验证估计精度和闭环走台阶。
