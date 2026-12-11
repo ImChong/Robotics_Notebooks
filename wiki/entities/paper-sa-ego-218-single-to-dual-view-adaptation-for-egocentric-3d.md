@@ -2,7 +2,8 @@
 type: entity
 tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-12
+arxiv: "2403.04381"
 venue: "CVPR 2024"
 code: "https://github.com/ut-vision/S2DHand"
 summary: "S2DHand（CVPR 2024）：无监督、无源域数据的单目到任意双目第一视角 3D 手部姿态自适应框架，结合热力图注意力融合（ABM）与旋转不变性优化（RGR）使域内 Mono-M 降低 15.7%–19.2%。"
@@ -21,7 +22,7 @@ sources:
   - ../../sources/repos/awesome-egocentric-vision.md
 ---
 
-# Single-to-Dual-View Adaptation for Egocentric 3D Hand Pose Estimation
+# S2DHand：第一视角 3D 手部姿态的单目到双目适配 / Single-to-Dual-View Adaptation for Egocentric 3D Hand Pose Estimation
 
 **Single-to-Dual-View Adaptation for Egocentric 3D Hand Pose Estimation**（CVPR 2024）由东京大学团队（Ruicong Liu、Takehiko Ohkawa、Mingfang Zhang、Yoichi Sato）提出，收录于 [Awesome Egocentric Vision](https://github.com/sun254667/awesome-egocentric-vision) **第 218/249** 篇，分组 **Human Pose & Mesh Recovery**。针对多视角训练标注昂贵且测试相机布局必须与训练一致的痛点，本文提出了无监督单视角到双视角手部姿态自适应框架 **S2DHand**。
 
@@ -52,8 +53,8 @@ sources:
 | 作者与单位 | Ruicong Liu, Takehiko Ohkawa, Mingfang Zhang, Yoichi Sato（The University of Tokyo） |
 | 编号与分组 | 218/249 · Human Pose & Mesh Recovery |
 | 出处 | CVPR 2024 |
-| 论文入口 | <https://openaccess.thecvf.com/content_CVPR2024/html/Single-to-Dual-View_Adaptation_for_Egocentric_3D_Hand_Pose_Estimation_CVPR_2024_paper.html> |
-| 官方项目与源码 | <https://github.com/ut-vision/S2DHand>（论文摘要公布；当前页面未运行源码分析） |
+| 论文入口 | <https://openaccess.thecvf.com/content/CVPR2024/papers/Liu_Single-to-Dual-View_Adaptation_for_Egocentric_3D_Hand_Pose_Estimation_CVPR_2024_paper.pdf> |
+| 官方项目与源码 | <https://github.com/ut-vision/S2DHand>（官方实现；本次静态核对，未运行） |
 
 ## 核心机制（归纳）
 
@@ -63,8 +64,8 @@ sources:
    - 由于手部姿态评估以手腕为根节点对齐，无需估计相机平移向量，仅需 $3 \times 3$ 相对旋转矩阵 $R$。利用初始模型预测通过 Kabsch 旋转求解并做旋转矩阵平均初始化：$R^{(0)} = \frac{1}{N}\sum_{i=1}^N \text{rot}(J_i^{v1}, J_i^{v2})$。
    - 构建动态估计器 $H(\cdot|\theta)$ 与动量教师 $\overline{H}(\cdot|\overline{\theta})$（参数 EMA 更新 $\eta_\theta = 0.99$），同时在每批迭代中对 $R$ 做慢速 EMA 更新（$\eta_R = 0.999$），训练损失为 $\mathcal{L} = \|J^{v1} - \hat{y}^{v1}\|_2 + \|J^{v2} - \hat{y}^{v2}\|_2$。
 2. **双立体约束互补伪标签生成**：
-   - **注意力跨视角融合（ABM，利用跨视角一致性 $R\overline{J}^{v1} = \overline{J}^{v2}$）**：作者观察到 2D 热力图峰值越大则对应关节 3D 预测越准，由此构造关节级注意力权重 $w_j^v = \frac{\beta^{\max(\overline{h}_j^v)}}{\sum_{v \in \{v1,v2\}} \beta^{\max(\overline{h}_j^v)}}$（实验取 $\beta = \infty$，即逐关节硬选热力图置信度更高视角的预测），合并得 $\hat{y}_{abm}^{v2} = w^{v1} R \overline{J}^{v1} + w^{v2} \overline{J}^{v2}$（$v1$ 同理）。ABM 在基础预测较准（误差 $< 60\text{ mm}$）时效果显著。
-   - **旋转引导优化（RGR，利用刚体相机间相对旋转不变性）**：固定双目头显任意样本对估计出的 $\text{rot}(\overline{J}^{v1}, \overline{J}^{v2})$ 理论上应恒等于全局 $R$。当局部视角极端导致初始预测失真（误差 $\ge 60\text{ mm}$）时，RGR 通过 BFGS 求解 $\arg\min_{\overline{J}^{v1}, \overline{J}^{v2}} \|R - \text{rot}(\overline{J}^{v1}, \overline{J}^{v2})\|_F$ 生成修正伪标签 $\hat{y}_{rgr}$。
+   - **注意力跨视角融合（ABM，利用跨视角一致性 $R\overline{J}^{v1} = \overline{J}^{v2}$）**：作者观察到 2D 热力图峰值越大则对应关节 3D 预测越准，由此构造关节级注意力权重 $w_j^v = \frac{\beta^{\max(\overline{h}_j^v)}}{\sum_{v \in \{v1,v2\}} \beta^{\max(\overline{h}_j^v)}}$（论文默认取 $\beta = \infty$，即逐关节硬选热力图置信度更高视角的预测），合并得 $\hat{y}_{abm}^{v2} = w^{v1} R \overline{J}^{v1} + w^{v2} \overline{J}^{v2}$（$v1$ 同理）。ABM 在基础预测较准（误差 $< 60\text{ mm}$）时效果显著。
+   - **旋转引导优化（RGR，利用刚体相机间相对旋转不变性）**：固定双目头显任意样本对估计出的 $\text{rot}(\overline{J}^{v1}, \overline{J}^{v2})$ 理论上应恒等于全局 $R$。为补偿局部视角造成的预测偏差，RGR 通过 BFGS 求解 $\arg\min_{\overline{J}^{v1}, \overline{J}^{v2}} \|R - \text{rot}(\overline{J}^{v1}, \overline{J}^{v2})\|_F$ 生成修正伪标签 $\hat{y}_{rgr}$。
    - **加权互补融合**：最终伪标签为 $\hat{y} = \alpha \hat{y}_{abm} + (1-\alpha)\hat{y}_{rgr}$（最优超参 $\alpha = 0.7$）。推理时共享权重的适应后模型对双视图分别预测后取对齐平均作为最终输出。
 
 ### 方法流程图
@@ -112,34 +113,32 @@ flowchart LR
 
 **S2DHand 证明：即使完全不知道双目相机内外参且没有多视角真值，仅靠单视角热力图置信度融合（ABM）与相机间旋转不变性约束（RGR）的互补伪标签，也能将单目手部姿态模型稳健升级为双目自适应模型。**
 
-1. **逐关节硬置信度选择优于简单双目平均** — $\beta = \infty$（选择热力图峰值更高的单视角关节作为伪标签）在所有配置下优于 $\beta = 1$（简单平均）与 $\beta = e$（Softmax 加权）。
+1. **逐关节硬置信度选择优于简单双目平均** — $\beta = \infty$（选择热力图峰值更高的单视角关节作为伪标签）在表 5 所测配置下优于 $\beta = 1$（简单平均）与 $\beta = e$（Softmax 加权）。
 2. **ABM 与 RGR 覆盖不同误差区间** — 预测较准（$< 60\text{ mm}$）靠 ABM 合并好视角，极端遮挡/视角（$\ge 60\text{ mm}$）靠 RGR 旋转几何约束拉回合理姿态。
 3. **仅需约 1,000 对无标注图像即可完成新布局适配** — 在头显摄像头位置变动时，无需重新采集标注数据即可低成本重适配。
 4. **源域无关更利于落地** — 无需访问原始合成训练集 $D_{syn}$ 即超过需源域数据的 RegDA/DAGEN，减小部署耦合。
 
 ## 工程实践
 
-- **源码核查（`ut-vision/S2DHand@1eea91c`）：** 仓内含 42 个源码/配置条目，关键入口为 `run.sh`, `utils/eval/evalutils.py`。
+- 使用固定相对旋转的同步双目对，针对每个相机对分别适配。无标注图像用于适配；带 3D 标签的目标集用于离线评估，两者不可混为一谈。图 8 的 60 mm 区间用于分析伪标签，不是部署时依赖真值误差的切换阈值。
+- 官方仓库固定在 `1eea91c669ca11f8425632381824f422b6542ba6`。另需 AssemblyHands 数据与对应的单目预训练权重；仓库说明中的测试标注未发布是 **2024-07-10** 的状态，作者提供改用验证分割的办法。仓根许可证为 CC BY-NC 4.0，不代表数据和上游依赖可同条件使用。
+- 复现实验先对齐配置中的参考关节：作者脚本使用域内 `--root_idx 0 -eid 37`，跨数据集 `--root_idx 9 -eid 68`。不将这一静态代码核对写成实机、性能或复现运行结果。
 
 ### 源码运行时序图
 
-已浅克隆并核查官方仓库 `ut-vision/S2DHand@1eea91c`（42 个源码/配置条目；入口文件：`run.sh`, `utils/eval/evalutils.py`）。
-
 ```mermaid
 sequenceDiagram
-    actor User as "User / CLI"
-    participant Entry as "run.sh"
-    participant Runner as "utils/eval/evalutils.py (AverageMeter, calc_dists, dist_acc)"
-    participant Repo as "ut-vision/S2DHand Core"
-    User->>Entry: 启动执行（python run.sh）
-    Entry->>Repo: 解析配置与构建数据集 / 模型实例
-    Repo-->>Entry: 输出训练权重 / 运行状态或配置环境
-    User->>Runner: 调用下游脚本（utils/eval/evalutils.py）
-    Runner->>Repo: 执行前向预测 / 推理采样 / 评测指标计算
-    Repo-->>User: 返回评估结果或生成序列输出
+  participant S as run.sh
+  participant T as adapt_detnet_dual.py
+  participant D as AssemblyHands 与 DetNet
+  participant M as calc_metrics.py
+  S->>T: 遍历头显与六种相机对
+  T->>D: 加载同步图像与预训练权重
+  T->>T: 初始化相机旋转，EMA 教师生成伪标签并更新学生
+  T->>T: validate 逐视图写评估日志
+  S->>M: 指定评估目录、头显与相机对
+  M->>M: 读日志，旋转对齐后计算 Mono-M 与 Dual-M
 ```
-
-图依据：仓库 `ut-vision/S2DHand`（commit `1eea91c`）目录结构与入口脚本静态核对，未本地执行训练。
 
 ## 常见误区或局限
 
@@ -155,12 +154,12 @@ sequenceDiagram
 
 ## 参考来源
 
-- [`sources/papers/sun_awesome_ego_noarxiv_218_single-to-dual-view-adaptation-for-egoce.md`](../../sources/papers/sun_awesome_ego_noarxiv_218_single-to-dual-view-adaptation-for-egoce.md) — 本条目策展摘录
+- [`sources/papers/sun_awesome_ego_noarxiv_218_single-to-dual-view-adaptation-for-egoce.md`](../../sources/papers/sun_awesome_ego_noarxiv_218_single-to-dual-view-adaptation-for-egoce.md) — CVPR 正文与源码核对记录
 - [`sources/papers/sun_awesome_ego_catalog.md`](../../sources/papers/sun_awesome_ego_catalog.md) — 列表总表
 - [`sources/repos/awesome-egocentric-vision.md`](../../sources/repos/awesome-egocentric-vision.md)
-- 论文：<https://openaccess.thecvf.com/content_CVPR2024/html/Single-to-Dual-View_Adaptation_for_Egocentric_3D_Hand_Pose_Estimation_CVPR_2024_paper.html>
+- 论文：<https://openaccess.thecvf.com/content/CVPR2024/papers/Liu_Single-to-Dual-View_Adaptation_for_Egocentric_3D_Hand_Pose_Estimation_CVPR_2024_paper.pdf>
 
 ## 推荐继续阅读
 
 - [Awesome Egocentric Vision 仓库](https://github.com/sun254667/awesome-egocentric-vision)
-- [原文](https://openaccess.thecvf.com/content_CVPR2024/html/Single-to-Dual-View_Adaptation_for_Egocentric_3D_Hand_Pose_Estimation_CVPR_2024_paper.html)
+- [原文](https://openaccess.thecvf.com/content/CVPR2024/papers/Liu_Single-to-Dual-View_Adaptation_for_Egocentric_3D_Hand_Pose_Estimation_CVPR_2024_paper.pdf)

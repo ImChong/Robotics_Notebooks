@@ -1,6 +1,6 @@
 # MLflow
 
-> 来源归档（Humanoid Motion Intelligence 开源项目主表）
+> 官方仓库核对；早期 HMI 策展条目保留为检索线索。
 
 - **标题：** MLflow
 - **类型：** repo
@@ -11,6 +11,12 @@
 - **开源状态（据主表）：** 已开源（以官方仓库 README 为准）
 - **策展入口：** [开源项目主表](https://github.com/RealXiaoze/humanoid-motion-intelligence/blob/main/%E8%AE%BA%E6%96%87%E4%B8%8E%E9%A1%B9%E7%9B%AE/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E4%B8%BB%E8%A1%A8.md)
 - **沉淀到 wiki：** 是 → [`wiki/entities/mlflow.md`](../../wiki/entities/mlflow.md)
+
+- **一手来源：** [mlflow/mlflow 固定版本](https://github.com/mlflow/mlflow/tree/c283622363470a75847a81fc336a054b6a540f5f)。
+- **通读：** 已完成
+- **核对范围：** 所列 README、许可和与页面时序直接相关的代码路径，未对整个仓库或依赖做审计。Apache-2.0。限定传统 ML Tracking 的服务器、注册和工件接口，不把现版 LLM tracing 或全部后端当作核查范围；静态核对了默认 Uvicorn/FastAPI 与显式替代服务器的区别。
+- **核对路径：** [README.md](https://github.com/mlflow/mlflow/blob/c283622363470a75847a81fc336a054b6a540f5f/README.md)、[LICENSE.txt](https://github.com/mlflow/mlflow/blob/c283622363470a75847a81fc336a054b6a540f5f/LICENSE.txt)、[mlflow/cli/__init__.py](https://github.com/mlflow/mlflow/blob/c283622363470a75847a81fc336a054b6a540f5f/mlflow/cli/__init__.py)、[mlflow/server/__init__.py](https://github.com/mlflow/mlflow/blob/c283622363470a75847a81fc336a054b6a540f5f/mlflow/server/__init__.py)、[mlflow/server/handlers.py](https://github.com/mlflow/mlflow/blob/c283622363470a75847a81fc336a054b6a540f5f/mlflow/server/handlers.py)、[mlflow/tracking/fluent.py](https://github.com/mlflow/mlflow/blob/c283622363470a75847a81fc336a054b6a540f5f/mlflow/tracking/fluent.py)、[mlflow/tracking/_tracking_service/client.py](https://github.com/mlflow/mlflow/blob/c283622363470a75847a81fc336a054b6a540f5f/mlflow/tracking/_tracking_service/client.py)。
+- **验证边界：** 仅静态检查；未运行外部程序、基准或机器。
 
 ## 为什么值得保留
 

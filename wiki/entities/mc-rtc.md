@@ -1,8 +1,13 @@
 ---
 type: entity
 tags: [sim2real, tooling, deployment, hmi-opensource-table, repo, inria]
-status: draft
-updated: 2026-07-30
+status: complete
+updated: 2026-12-12
+project_id: mc-rtc
+code: https://github.com/jrl-umi3218/mc_rtc
+repository_owner: jrl-umi3218
+original:
+  - ../../sources/repos/mc-rtc.md
 summary: "mc_rtc：有限状态机负责行为切换，任务栈和接触管理在实时循环内共同求解姿态、行走与操作目标。日志、GUI和机器人模块把学习策略接入WBC时的命令、约束和失败位置完整暴露出来。"
 related:
   - ../concepts/sim2real.md
@@ -39,48 +44,24 @@ sources:
 
 ## 核心原理
 
-### 在技术路线中的位置
-
-| 字段 | 内容 |
-|------|------|
-| 主表分组 | 工程与实机部署 |
-| 官方入口 | https://github.com/jrl-umi3218/mc_rtc |
-| 开源状态（据主表） | 已开源（以官方仓库 README 为准） |
-
-主表给出的技术定位可压缩为：
-
-> 有限状态机负责行为切换，任务栈和接触管理在实时循环内共同求解姿态、行走与操作目标。日志、GUI和机器人模块把学习策略接入WBC时的命令、约束和失败位置完整暴露出来。
-
-阅读时建议抓住三点：**(1) 输入是什么数据或观测；(2) 输出是参考轨迹、策略、数据还是中间件能力；(3) 公开材料能否支撑训练/部署复现。**
-
-### 流程直觉（对照主表叙事）
+`MCGlobalController` 管理控制器和观测器并交付输出模型；控制由选中的 `MCController` 子类完成。FSM 是一种可选子类，不是每个周期一定经过 FSM。
 
 ```mermaid
 flowchart LR
-  A["上游数据 / 观测 / 配置"] --> B["mc_rtc"]
-  B --> C["下游策略 / 部署 / 评测"]
+    A[机器人接口提供状态] --> B[全局控制器与观测器]
+    B --> C[执行当前控制器]
+    C --> D[任务和接触进入控制求解]
+    D --> E[转换输出模型和命令]
+    E --> F[仿真或设备驱动]
 ```
-
-具体模块边界以官方文档为准；本页不替代 README。
 
 ## 工程实践
 
-1. **先核入口类型**：若是 GitHub/Gitee 仓库，从 README 的安装、训练与部署章节入手；若是项目页/论文，先确认是否已挂代码或权重。
-2. **对齐本体与接口**：人形项目需核对关节顺序、控制频率、观测契约与仿真后端（Isaac / MuJoCo 等）是否与本机栈一致。
-3. **按主表定位做消融**：主表强调的可分拆实验切口（例如只换重定向约束、只换部署层）应优先验证，避免一上来全链路重训。
-4. **记录开源边界**：若仅有权重、Sim2Sim 或说明文档，不要假设训练管线可复现。
-
-| 检查项 | 建议 |
-|--------|------|
-| 许可与星标时效 | 以官方仓库页面为准 |
-| 支持机器人 / 仿真 | 读 assets 与 task 配置 |
-| 真机入口 | 查找 SDK、ROS、ONNX/JIT 导出说明 |
+从无真机的 ticker 检查状态切换与任务设置，再用相应驱动做仿真/真机验证。对接实际机体时核对控制步长、编码器顺序、控制/输出模型转换、观测器初始化、求解失败和日志是否启用。
 
 ## 局限与风险
 
-- **主表是策展摘要**：细节、指标与许可以一手来源为准；本页只做知识库节点与导航。
-- **开源状态可能变化**：标为待发布的项目后续可能放码；已开源仓库也可能拆分或迁移路径。
-- **不要与同名论文页混淆**：若本库另有 `paper-*` 深读页，以论文页承载方法细节，本实体页侧重工程入口与选型。
+Ticker 模拟传感输入，不证明依赖接触传感和外部驱动的真机行为。框架提供接口、状态与诊断，不自动保证控制频率；观察、求解、通信和 GUI 的开销需分别测量。
 
 ## 源码运行时序图
 
@@ -110,16 +91,20 @@ sequenceDiagram
             FSM->>FSM: executor_.run() 执行 state_->run() 与状态转移检查
             FSM->>MC: MCController::run(fType)
         end
-        MC->>MC: updateContacts() 与 qpsolver->run(fType) 求解 QP
+        MC->>MC: 更新接触条件；调用所选求解后端
         GC->>GC: converters_ 转换输出机器人并执行 grippers->run()
-        GC->>Srv: server_->handle_requests/publish 与 logger().log()
-        GC->>GC: plugins_after_->after()
+        GC->>Srv: 启用 GUI 时处理请求并发布
+        GC->>GC: plugins_after_ 调用 after()
+        GC->>Srv: 启用 logging 时记录
     end
 ```
 
-图依据：`jrl-umi3218/mc_rtc`（`master` 分支）实际核读 `README.md`、`utils/mc_rtc_ticker.cpp`、`src/mc_control/Ticker.cpp`、`src/mc_control/mc_global_controller.cpp`、`src/mc_control/fsm/Controller.cpp`、`src/mc_control/fsm/Executor.cpp` 与 `src/mc_control/MCController.cpp`；未进行本地编译运行。
+图依据：`jrl-umi3218/mc_rtc` 固定提交 `74942d46`实际核读 `README.md`、`utils/mc_rtc_ticker.cpp`、`src/mc_control/Ticker.cpp`、`src/mc_control/mc_global_controller.cpp`、`src/mc_control/fsm/Controller.cpp`、`src/mc_control/fsm/Executor.cpp` 与 `src/mc_control/MCController.cpp`；未进行本地编译运行。
 
 ## 关联页面
+
+- [逆动力学控制](../methods/inverse-dynamics-control.md)：区分任务、接触约束与控制器求解。
+- [人形行走](../tasks/humanoid-locomotion.md)：用驱动、观测与任务接口验证从仿真到机体的步态闭环。
 
 - [sim2real](../concepts/sim2real.md)
 - [isaac-lab](../entities/isaac-lab.md)
@@ -129,6 +114,8 @@ sequenceDiagram
 - [Robot Control System Architecture · 机器人控制系统架构](../methods/robot-control-architecture.md)：理解将行为状态机、任务层控制律与真机硬件接口分层的控制系统架构。
 
 ## 参考来源
+
+- [官方 README 与源码固定版本](https://github.com/jrl-umi3218/mc_rtc/tree/74942d467e4bb7dc294d7c8ae77244e8a2511ad6)。
 
 - [mc_rtc 来源归档](../../sources/repos/mc-rtc.md)
 - [Humanoid Motion Intelligence 仓库归档](../../sources/repos/humanoid-motion-intelligence.md)

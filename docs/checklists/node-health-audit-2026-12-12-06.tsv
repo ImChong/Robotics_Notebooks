@@ -25,8 +25,8 @@ wiki/formalizations/damped-systems.md	2/3	3/3	已补至满分	0
 wiki/formalizations/foundation-policy-alignment.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	
 wiki/formalizations/generative-foundations.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限；未声明 original	
 wiki/formalizations/homogeneous-coordinates-transform.md	1/3	3/3	已补至满分	0		
-wiki/formalizations/kkt-conditions.md	2/3	2/3	已有缺口记录	4	归档明确标记未通读	sources/courses/numerical_optimization_foundations_robotics.md#L7（归档记录：逐行通读本归档的六章大纲（第 1 章 1.1–1.6、第 2 章 2.2–2.5、第 3 章 3.1–3.9、第 4 章 4.1–4.4、第 5 章 5.1–5.5、第 6 章 6.2–6.6）、「对 wiki 的映射」表与延伸阅读，并与 wiki 页 `numerical-optimization-curriculum` 的章）：归档明确标记未通读
-wiki/formalizations/ode-solving-methods.md	2/3	2/3	待核对	4	未声明 original	
+wiki/formalizations/kkt-conditions.md	2/3	3/3	已补至满分	0		
+wiki/formalizations/ode-solving-methods.md	2/3	2/3	本轮核对仍有证据缺口	4	未声明 original；仓内作者文抓取保留了解析与数值小节，但公式在抽取时脱落（例如 §1.1 的阶数示例无方程）；本轮未取得可核对公式的原始页面。官方数值接口文档不能替代这篇综合原文。	https://mp.weixin.qq.com/s/lwU-BERDRRKifsF7nr8wkg
 wiki/formalizations/symmetric-cone-programming.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践、局限、关联；未声明 original	
 wiki/formalizations/tan-norm-rotation.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/zhou_2019_cvpr_continuity_rotation_representations.md
 wiki/formalizations/variational-objective.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	
@@ -41,8 +41,8 @@ wiki/methods/contact-net.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定�
 wiki/methods/dynamic-manipulation-mocap-hand-open-loop.md	2/3	2/3	待核对	4	未声明 original	
 wiki/methods/efgcl.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
 wiki/methods/feedback-linearization-control.md	2/3	3/3	已补至满分	0		
-wiki/methods/fuzzy-logic-control.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
-wiki/methods/gaussian-process-control.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
+wiki/methods/fuzzy-logic-control.md	2/3	3/3	已补至满分	0		
+wiki/methods/gaussian-process-control.md	2/3	3/3	已补至满分	0		
 wiki/methods/genetic-algorithm.md	2/3	3/3	已补至满分	0		
 wiki/methods/informed-rrt-star.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	
 wiki/methods/iterative-learning-control.md	2/3	3/3	已补至满分	0		
@@ -51,7 +51,7 @@ wiki/methods/mbpo.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、核
 wiki/methods/mit-joint-impedance-mode-tuning.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限、关联；未声明 original	
 wiki/methods/mrac.md	2/3	3/3	已补至满分	0		
 wiki/methods/mt-opt.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/ted_xiao_embodied_three_eras_primary_refs.md
-wiki/methods/mu-synthesis-control.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
+wiki/methods/mu-synthesis-control.md	2/3	3/3	已补至满分	0		
 wiki/methods/nesterov-momentum.md	1/3	3/3	已补至满分	0		
 wiki/methods/particle-swarm-optimization.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、局限；未声明 original	
 wiki/methods/penalty-barrier-augmented-lagrangian.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限、关联；未声明 original	

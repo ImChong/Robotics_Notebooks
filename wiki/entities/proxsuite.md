@@ -1,9 +1,14 @@
 ---
 type: entity
 tags: [sim2real, tooling, deployment, hmi-opensource-table, repo, inria]
-status: draft
-updated: 2026-11-18
-summary: "ProxSuite：提供面向稠密和稀疏二次规划、锥规划的近端求解器，并针对重复求解和机器人实时控制优化接口；可作为全身控制或轨迹优化中需要低延迟热启动的数值组件。"
+status: complete
+updated: 2026-12-12
+project_id: proxsuite
+code: https://github.com/Simple-Robotics/proxsuite
+repository_owner: Simple-Robotics
+original:
+  - ../../sources/repos/proxsuite.md
+summary: "ProxSuite：提供面向稠密和稀疏二次规划的近端求解器，并针对重复求解和机器人实时控制优化接口；可作为全身控制或轨迹优化中需要低延迟热启动的数值组件。"
 related:
   - ../concepts/sim2real.md
   - ../entities/isaac-lab.md
@@ -20,7 +25,7 @@ sources:
 
 ## 一句话定义
 
-提供面向稠密和稀疏二次规划、锥规划的近端求解器，并针对重复求解和机器人实时控制优化接口；可作为全身控制或轨迹优化中需要低延迟热启动的数值组件。
+提供面向稠密和稀疏二次规划的近端求解器，并针对重复求解和机器人实时控制优化接口；可作为全身控制或轨迹优化中需要低延迟热启动的数值组件。
 
 ## 英文缩写速查
 
@@ -39,33 +44,20 @@ sources:
 
 ## 核心原理
 
-### 在技术路线中的位置
-
-| 字段 | 内容 |
-|------|------|
-| 主表分组 | 工程与实机部署 |
-| 官方入口 | https://github.com/Simple-Robotics/proxsuite |
-| 开源状态（据主表） | 已开源（以官方仓库 README 为准） |
-
-主表给出的技术定位可压缩为：
-
-> 提供面向稠密和稀疏二次规划、锥规划的近端求解器，并针对重复求解和机器人实时控制优化接口；可作为全身控制或轨迹优化中需要低延迟热启动的数值组件。
-
-阅读时建议抓住三点：**(1) 输入是什么数据或观测；(2) 输出是参考轨迹、策略、数据还是中间件能力；(3) 公开材料能否支撑训练/部署复现。**
-
-### 流程直觉（对照主表叙事）
+近端 QP 接收二次目标、线性等式和双侧线性不等式。Dense API 初始化模型和工作区，求解后返回原始、对偶变量与信息；复用模型时可有条件沿用上一步解。
 
 ```mermaid
 flowchart LR
-  A["上游数据 / 观测 / 配置"] --> B["ProxSuite"]
-  B --> C["下游策略 / 部署 / 评测"]
+    A[装配 H g 与线性约束] --> B[初始化 QP]
+    B --> C[求解并检查状态和残差]
+    C --> D[使用结果或走回退]
+    D --> E[选择初值并更新变化项]
+    E --> C
 ```
-
-具体模块边界以官方文档为准；本页不替代 README。
 
 ## 源码运行时序图
 
-以下时序对照 `Simple-Robotics/proxsuite`（`devel` 分支）中 [examples/python/overview-simple.py](https://github.com/Simple-Robotics/proxsuite/blob/devel/examples/python/overview-simple.py)、[include/proxsuite/proxqp/dense/wrapper.hpp](https://github.com/Simple-Robotics/proxsuite/blob/devel/include/proxsuite/proxqp/dense/wrapper.hpp) 与 [include/proxsuite/proxqp/dense/solver.hpp](https://github.com/Simple-Robotics/proxsuite/blob/devel/include/proxsuite/proxqp/dense/solver.hpp)，展示 Dense ProxQP 从建模初始化到重复热启动求解的运行路径：
+以下时序对照 `Simple-Robotics/proxsuite` 固定提交 `caa1d629`中 [examples/python/overview-simple.py](https://github.com/Simple-Robotics/proxsuite/blob/caa1d6292df787e311ab9dbefa44a8817d60b3b5/examples/python/overview-simple.py)、[include/proxsuite/proxqp/dense/wrapper.hpp](https://github.com/Simple-Robotics/proxsuite/blob/caa1d6292df787e311ab9dbefa44a8817d60b3b5/include/proxsuite/proxqp/dense/wrapper.hpp) 与 [include/proxsuite/proxqp/dense/solver.hpp](https://github.com/Simple-Robotics/proxsuite/blob/caa1d6292df787e311ab9dbefa44a8817d60b3b5/include/proxsuite/proxqp/dense/solver.hpp)，展示 Dense ProxQP 从建模初始化到重复热启动求解的运行路径：
 
 ```mermaid
 sequenceDiagram
@@ -93,7 +85,7 @@ sequenceDiagram
   Solver-->>Caller: "写入 qp.results (x, y, z, info)"
 
   opt "控制周期矩阵变化后重复求解"
-    Caller->>QP: "qp.update(H, g, A, b, C, l, u) 后再次 qp.solve()"
+    Caller->>QP: "显式选择沿用上次结果；update(g=g_new)，再 solve()"
   end
 ```
 
@@ -101,24 +93,16 @@ sequenceDiagram
 
 ## 工程实践
 
-1. **先核入口类型**：若是 GitHub/Gitee 仓库，从 README 的安装、训练与部署章节入手；若是项目页/论文，先确认是否已挂代码或权重。
-2. **对齐本体与接口**：人形项目需核对关节顺序、控制频率、观测契约与仿真后端（Isaac / MuJoCo 等）是否与本机栈一致。
-3. **按主表定位做消融**：主表强调的可分拆实验切口（例如只换重定向约束、只换部署层）应优先验证，避免一上来全链路重训。
-4. **记录开源边界**：若仅有权重、Sim2Sim 或说明文档，不要假设训练管线可复现。
-
-| 检查项 | 建议 |
-|--------|------|
-| 许可与星标时效 | 以官方仓库页面为准 |
-| 支持机器人 / 仿真 | 读 assets 与 task 配置 |
-| 真机入口 | 查找 SDK、ROS、ONNX/JIT 导出说明 |
+根据问题矩阵结构选择稠密或稀疏接口；固定维数重复求解时，沿用句柄并只更新变化的项。官方示例先无热启动求解，再选 `WARM_START_WITH_PREVIOUS_RESULT`、更新 `g` 后重求。控制验收应记录残差、求解状态、最坏或尾部延迟和失败回退，与平均求解时间分开。
 
 ## 局限与风险
 
-- **主表是策展摘要**：细节、指标与许可以一手来源为准；本页只做知识库节点与导航。
-- **开源状态可能变化**：标为待发布的项目后续可能放码；已开源仓库也可能拆分或迁移路径。
-- **不要与同名论文页混淆**：若本库另有 `paper-*` 深读页，以论文页承载方法细节，本实体页侧重工程入口与选型。
+热启动不保证更快：活动约束切换和矩阵尺度都会改变收敛。README 的随机 QP 与 Maros-Mészáros 数据属于作者的特定 CPU、精度和测试分布，不能改写为真机控制周期。可微 QPLayer 与控制器的循环调用亦不是一个接口。
 
 ## 关联页面
+
+- [逆动力学控制](../methods/inverse-dynamics-control.md)：求解器接收建模后形成的等式和不等式，不生成机器人动力学。
+- [轨迹优化](../methods/trajectory-optimization.md)：线性化子问题可用 QP，而非线性外层收敛与物理校验另计。
 
 - [sim2real](../concepts/sim2real.md)
 - [isaac-lab](../entities/isaac-lab.md)
@@ -128,6 +112,8 @@ sequenceDiagram
 - [Trajectory Optimization（轨迹优化）](../methods/trajectory-optimization.md) — 作为优化子问题的候选求解组件，需按问题结构与约束形式核对适用性。
 
 ## 参考来源
+
+- [官方 README 与源码固定版本](https://github.com/Simple-Robotics/proxsuite/tree/caa1d6292df787e311ab9dbefa44a8817d60b3b5)。
 
 - [ProxSuite 来源归档](../../sources/repos/proxsuite.md)
 - [Humanoid Motion Intelligence 仓库归档](../../sources/repos/humanoid-motion-intelligence.md)

@@ -1,8 +1,13 @@
 ---
 type: entity
 tags: [sim2real, tooling, deployment, hmi-opensource-table, repo, meta]
-status: draft
-updated: 2026-07-30
+status: complete
+updated: 2026-12-12
+project_id: hydra-config
+code: https://github.com/hydra-ecosystem/hydra
+repository_owner: hydra-ecosystem
+original:
+  - ../../sources/repos/hydra-config.md
 summary: "Hydra：通过分层配置组合、命令行覆盖和多运行扫描管理训练实验，可将机器人、任务、奖励与算法配置拆开复用；启动器插件还能把同一实验提交到本机、集群或调度系统。"
 related:
   - ../concepts/sim2real.md
@@ -16,7 +21,7 @@ sources:
 
 # Hydra
 
-[Hydra](https://github.com/facebookresearch/hydra) 收录于具身智能研究室 [开源项目主表](https://github.com/RealXiaoze/humanoid-motion-intelligence/blob/main/%E8%AE%BA%E6%96%87%E4%B8%8E%E9%A1%B9%E7%9B%AE/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E4%B8%BB%E8%A1%A8.md) 的「工程与实机部署」分组，是本库为该入口建立的独立详情节点。
+[Hydra](https://github.com/hydra-ecosystem/hydra) 收录于具身智能研究室 [开源项目主表](https://github.com/RealXiaoze/humanoid-motion-intelligence/blob/main/%E8%AE%BA%E6%96%87%E4%B8%8E%E9%A1%B9%E7%9B%AE/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E4%B8%BB%E8%A1%A8.md) 的「工程与实机部署」分组，是本库为该入口建立的独立详情节点。
 
 ## 一句话定义
 
@@ -39,33 +44,19 @@ sources:
 
 ## 核心原理
 
-### 在技术路线中的位置
-
-| 字段 | 内容 |
-|------|------|
-| 主表分组 | 工程与实机部署 |
-| 官方入口 | https://github.com/facebookresearch/hydra |
-| 开源状态（据主表） | 已开源（以官方仓库 README 为准） |
-
-主表给出的技术定位可压缩为：
-
-> 通过分层配置组合、命令行覆盖和多运行扫描管理训练实验，可将机器人、任务、奖励与算法配置拆开复用；启动器插件还能把同一实验提交到本机、集群或调度系统。
-
-阅读时建议抓住三点：**(1) 输入是什么数据或观测；(2) 输出是参考轨迹、策略、数据还是中间件能力；(3) 公开材料能否支撑训练/部署复现。**
-
-### 流程直觉（对照主表叙事）
+Defaults List 决定组合次序与配置组选择。CLI 覆盖在组合时生效；多运行中 sweeper 生成每次运行的覆盖集合，launcher 为作业加载组合配置后调用相同任务函数。
 
 ```mermaid
 flowchart LR
-  A["上游数据 / 观测 / 配置"] --> B["Hydra"]
-  B --> C["下游策略 / 部署 / 评测"]
+    A[配置组和 Defaults List] --> B[组合配置]
+    C[命令行覆盖或扫描] --> B
+    B --> D[进入任务或交给 launcher]
+    D --> E[应用执行并记录运行配置]
 ```
-
-具体模块边界以官方文档为准；本页不替代 README。
 
 ## 源码运行时序图
 
-以下时序图基于官方仓库 `facebookresearch/hydra`（`main` 分支，仓库 README 注明已迁移至 `hydra-ecosystem/hydra`）核心入口与运行链路核读整理：
+以下时序图基于官方仓库 `hydra-ecosystem/hydra` 固定提交 `6886cc2e`（由 `facebookresearch` 迁移，沿用原节点，MIT）核心入口与运行链路核读整理：
 - 核对源码路径：`hydra/main.py`、`hydra/_internal/utils.py`、`hydra/_internal/hydra.py`、`hydra/_internal/core_plugins/basic_sweeper.py`、`hydra/_internal/core_plugins/basic_launcher.py`、`hydra/core/utils.py`
 
 ```mermaid
@@ -89,7 +80,7 @@ sequenceDiagram
     Utils->>HydraObj: hydra.run(config_name, task_function, overrides)
     HydraObj->>HydraObj: compose_config(RunMode.RUN) & Callbacks.on_run_start
     HydraObj->>Job: run_job(...) / _run_job(...)
-    Job->>Job: 剥离 hydra 键为 task_cfg 并保存 .hydra/*.yaml
+    Job->>Job: 剥离 hydra 键为 task_cfg；开启 output_subdir 时保存配置快照
     Job->>App: callbacks.on_job_start -> task_function(task_cfg)
     App-->>Job: return_value / JobStatus
     Job-->>HydraObj: callbacks.on_job_end -> JobReturn
@@ -111,24 +102,16 @@ sequenceDiagram
 
 ## 工程实践
 
-1. **先核入口类型**：若是 GitHub/Gitee 仓库，从 README 的安装、训练与部署章节入手；若是项目页/论文，先确认是否已挂代码或权重。
-2. **对齐本体与接口**：人形项目需核对关节顺序、控制频率、观测契约与仿真后端（Isaac / MuJoCo 等）是否与本机栈一致。
-3. **按主表定位做消融**：主表强调的可分拆实验切口（例如只换重定向约束、只换部署层）应优先验证，避免一上来全链路重训。
-4. **记录开源边界**：若仅有权重、Sim2Sim 或说明文档，不要假设训练管线可复现。
-
-| 检查项 | 建议 |
-|--------|------|
-| 许可与星标时效 | 以官方仓库页面为准 |
-| 支持机器人 / 仿真 | 读 assets 与 task 配置 |
-| 真机入口 | 查找 SDK、ROS、ONNX/JIT 导出说明 |
+把机器人、任务、奖励、训练器放在独立配置组，并存每次运行的覆盖项、数据及代码版本。先用单跑验证最终组合与路径，再扫种子或奖励权重；同一输出目录不能代替独立检查点和环境追踪。
 
 ## 局限与风险
 
-- **主表是策展摘要**：细节、指标与许可以一手来源为准；本页只做知识库节点与导航。
-- **开源状态可能变化**：标为待发布的项目后续可能放码；已开源仓库也可能拆分或迁移路径。
-- **不要与同名论文页混淆**：若本库另有 `paper-*` 深读页，以论文页承载方法细节，本实体页侧重工程入口与选型。
+默认 BasicLauncher 在本地顺序运行，集群调度和并行依赖相应插件/环境。切换 Hydra 版本时要明确版本及工作目录行为；即使保存了组合配置，也不能自动复现外部数据、仿真器、依赖或 GPU 非确定性。
 
 ## 关联页面
+
+- [PPO](../methods/ppo.md)：拆开环境、奖励和算法配置之后，按固定评测协议比较多种种子。
+- [Sim2Real 迁移流程](../methods/sim2real-transfer-workflow.md)：用显式配置保存不同后端和硬件的接口差异。
 
 - [sim2real](../concepts/sim2real.md)
 - [isaac-lab](../entities/isaac-lab.md)
@@ -139,11 +122,13 @@ sequenceDiagram
 
 ## 参考来源
 
+- [官方 README 与源码固定版本](https://github.com/hydra-ecosystem/hydra/tree/6886cc2ee9d7a40bed4a1d5959a3f97fa58f71c4)。
+
 - [Hydra 来源归档](../../sources/repos/hydra-config.md)
 - [Humanoid Motion Intelligence 仓库归档](../../sources/repos/humanoid-motion-intelligence.md)
 - [开源项目主表（上游）](https://github.com/RealXiaoze/humanoid-motion-intelligence/blob/main/%E8%AE%BA%E6%96%87%E4%B8%8E%E9%A1%B9%E7%9B%AE/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E4%B8%BB%E8%A1%A8.md)
 
 ## 推荐继续阅读
 
-- [官方入口](https://github.com/facebookresearch/hydra)
+- [官方入口](https://github.com/hydra-ecosystem/hydra)
 - [Humanoid Motion Intelligence 知识库实体页](./humanoid-motion-intelligence.md)

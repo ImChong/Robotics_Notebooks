@@ -6,12 +6,15 @@ tags:
   - rule-based
   - nonlinear-control
 status: complete
-updated: 2026-07-18
+updated: 2026-12-12
 summary: "规则驱动的非线性控制，适合难建模非标设备。"
 related:
   - ../overview/robot-control-paradigm-ml-driven-control.md
   - ./pid-control.md
+original:
+  - ../../sources/sites/mathworks-fuzzy-inference-process.md
 sources:
+  - ../../sources/sites/mathworks-fuzzy-inference-process.md
   - ../../sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
 ---
 
@@ -38,34 +41,33 @@ sources:
 
 ## 核心原理
 
-模糊化 → 规则推理 → 聚合 → 去模糊（重心法等）；可与 PID 并联调参。
+Mamdani 流程先把测量值映射为 0–1 的多个隶属度；合成各条规则的前件（例如 min-AND）后，以蕴含算子裁切或缩放后件，再跨规则聚合并去模糊。重心只是可选方法。
+
+例：若两条规则的激活强度为 0.25／0.75，零阶 Sugeno 后件为 −0.2／0.6，则加权平均输出为 0.4，而非选出一条获胜规则。
 
 ```mermaid
 flowchart LR
-  E["清晰误差输入 (e, de)"] --> F["模糊化 (隶属度函数 MF)"]
-  F --> R["If-Then 规则库推理与聚合"]
-  R --> DF["去模糊 (重心法等) -> 清晰控制量 u"]
-  DF --> P["被控对象与反馈"]
-  P --> E
+  A["归一化测量与参考"] --> B["隶属度与规则强度"]
+  B --> C{"后件类型"}
+  C -->|Mamdani| D["后件集合聚合与去模糊"]
+  C -->|Sugeno| E["常数或线性后件加权"]
+  D --> F["有界输出"]
+  E --> F
 ```
 
 ## 工程实践
 
-与专家访谈提炼规则；Sim 调隶属函数；与经典控制器切换。
+先用归一化且限幅的传感器误差扫过整个输入网格，检查规则覆盖、输出边界及连续性；明确无规则激活与输入超量程时的回退。可用 Fuzzy Logic Toolbox 对照单点的隶属度和规则强度；本次未运行。
 
 ## 主要技术路线
 
-### 1. If-Then 规则推理
-
-文内代表实现路径；详见 [关联概念/形式化](../concepts/modeling-and-solving-for-control.md)。
-
-### 2. 与相邻体系融合
-
-常与 [八大机器人控制体系分类](../comparisons/robot-control-eight-paradigms-taxonomy.md) 中相邻类别 **级联或并联**（如 CTC+SMC、MPC+ILC、NN 补偿+PID）。
+- **Mamdani**：规则后件是对应语言标签的模糊集合；聚合后需去模糊。
+- **Sugeno**：后件是常数或输入的线性函数，常用激活强度加权平均，避免对聚合集合做面积积分。
+- **闭环增益调度**：模糊系统也可仅输出受限的增益修正；需另外验证稳定性和切换。
 
 ## 局限与风险
 
-规则爆炸；稳定性证明难；精细任务不如模型/学习法。
+规则数随变量和分区数增长。平滑的输入输出映射不等于闭环稳定；覆盖不足可能使加权平均的分母为零。隶属度也不是故障概率。
 
 ## 关联页面
 
@@ -74,6 +76,8 @@ flowchart LR
 - [ML-driven Control Paradigm](../overview/robot-control-paradigm-ml-driven-control.md)
 
 ## 参考来源
+
+- [原厂文档与核对记录](../../sources/sites/mathworks-fuzzy-inference-process.md)。
 
 - [wechat_shenlan_robot_control_eight_paradigms.md](../../sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md) — 深蓝具身智能《机器人控制算法八大体系详解：从 PID 到强化学习》（<https://mp.weixin.qq.com/s/Kp12BMBiC7YiIiDPi_P8-g>）
 

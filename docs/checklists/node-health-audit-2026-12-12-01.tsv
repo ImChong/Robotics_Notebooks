@@ -17,8 +17,8 @@ wiki/concepts/asd-ste100.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践�
 wiki/concepts/bptt.md	2/3	3/3	已补至满分	0		
 wiki/concepts/cache-consistency-pitfalls.md	2/3	3/3	已补至满分	0		
 wiki/concepts/camera-calibration-zhang-nine-point-hand-eye.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、继续阅读；未声明 original	
-wiki/concepts/collision-distance-optimization.md	2/3	2/3	已有缺口记录	4	归档明确标记未通读	sources/courses/numerical_optimization_foundations_robotics.md#L7（归档记录：逐行通读本归档的六章大纲（第 1 章 1.1–1.6、第 2 章 2.2–2.5、第 3 章 3.1–3.9、第 4 章 4.1–4.4、第 5 章 5.1–5.5、第 6 章 6.2–6.6）、「对 wiki 的映射」表与延伸阅读，并与 wiki 页 `numerical-optimization-curriculum` 的章）：归档明确标记未通读
-wiki/concepts/constrained-optimization.md	2/3	2/3	已有缺口记录	4	归档明确标记未通读	sources/courses/numerical_optimization_foundations_robotics.md#L7（归档记录：逐行通读本归档的六章大纲（第 1 章 1.1–1.6、第 2 章 2.2–2.5、第 3 章 3.1–3.9、第 4 章 4.1–4.4、第 5 章 5.1–5.5、第 6 章 6.2–6.6）、「对 wiki 的映射」表与延伸阅读，并与 wiki 页 `numerical-optimization-curriculum` 的章）：归档明确标记未通读
+wiki/concepts/collision-distance-optimization.md	2/3	3/3	已补至满分	0		
+wiki/concepts/constrained-optimization.md	2/3	3/3	已补至满分	0		
 wiki/concepts/control-allocation.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限、关联；未声明 original	
 wiki/concepts/database-fundamentals.md	2/3	3/3	已补至满分	0		
 wiki/concepts/dexterous-hand-payload-core-metrics.md	2/3	2/3	已有缺口记录	4	归档明确标记未通读	sources/blogs/wechat_zane_hub_dexterous_hand_payload_core_metrics_2026-10-15.md#L3（归档记录：受付费墙、登录限制、404 失效或缺乏本地可读原文限制，暂未获取可核验的一手全文；仅保留既有摘要与线索。）：归档明确标记未通读
@@ -29,13 +29,13 @@ wiki/concepts/humanoid-cognitive-reliability-gap.md	2/3	2/3	待核对	4	未声�
 wiki/concepts/humanoid-joint-drive-control-framework.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、继续阅读；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/humanoid_pnb_proprioceptive-actuator-design-in-the-mit-cheeta.md
 wiki/concepts/humanoid-rubber-man-analogy.md	2/3	3/3	已补至满分	0		
 wiki/concepts/humanoid-vs-other-robots.md	1/3	3/3	已补至满分	0		
-wiki/concepts/image-segmentation-taxonomy.md	2/3	2/3	已有缺口记录	4	归档明确标记未通读	sources/datasets/human-body-and-accessories.md#L4（归档记录：受付费墙、登录/验证码拦截、访问失效或缺乏开放全文限制，暂未获取可核验的一手全文；仅保留既有元信息与公开摘要线索。）：归档明确标记未通读
+wiki/concepts/image-segmentation-taxonomy.md	2/3	3/3	已补至满分	0		
 wiki/concepts/ipc-inter-process-communication.md	2/3	3/3	已补至满分	0		
 wiki/concepts/joint-torque-sensor-selection.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践、局限；未声明 original	
 wiki/concepts/math-2-0.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、工程实践；未声明 original	
-wiki/concepts/model-hardware-standard.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/sites/anthropic-model-context-protocol.md、sources/repos/agnes-harness.md
+wiki/concepts/model-hardware-standard.md	2/3	2/3	本轮核对仍有证据缺口	4	未声明 original；发布公告及官方项目页仍标为申请制研究预览，未公开规范正文、schema 或官方参考实现。第三方 Open-MHS 不是该规范。	已有带完成标记的附件，仅供确认是否为该节点原文：sources/sites/anthropic-model-context-protocol.md、sources/repos/agnes-harness.md；https://modelhardwarestandard.com/
 wiki/concepts/open-source-humanoid-reproduction-gate.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	
-wiki/concepts/operating-system-basics.md	2/3	2/3	待核对	4	未声明 original	
+wiki/concepts/operating-system-basics.md	2/3	3/3	已补至满分	0		
 wiki/concepts/quarter-car-active-suspension-lqr-optimization.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	
 wiki/concepts/rmw-interface.md	2/3	3/3	已补至满分	0		
 wiki/concepts/swinging-door-trending-compression.md	2/3	2/3	待核对	4	未声明 original	
@@ -306,7 +306,7 @@ wiki/entities/codersag-mechanical-mcp.md	2/3	2/3	待核对	4	未声明 original
 wiki/entities/control-toolbox-ct.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_qt_adventure_cpp_motion_control_libs_2026-11-02.md
 wiki/entities/controlit.md	1/3	1/3	待核对	6	缺阅读骨架：关联；未声明 original	
 wiki/entities/copilotkit-openmuse.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要、核心原理／核心机制／方法栈／流程总览、局限；未声明 original	
-wiki/entities/coppeliasim.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/repos/humanoid-motion-intelligence.md
+wiki/entities/coppeliasim.md	2/3	3/3	已补至满分	0		
 wiki/entities/craftnet.md	2/3	2/3	已有缺口记录	4	归档明确标记未通读	sources/sites/sharpa-craftnet-ces-2026.md#L4（归档记录：受付费墙、登录/验证码拦截、访问失效或缺乏开放全文限制，暂未获取可核验的一手全文；仅保留既有元信息与公开摘要线索。）：归档明确标记未通读
 wiki/entities/crowdbricks.md	2/3	3/3	已补至满分	0		
 wiki/entities/csml-rpi-foam-agent.md	2/3	2/3	待核对	4	未声明 original	
@@ -362,7 +362,7 @@ wiki/entities/huashu-art-motion.md	1/3	1/3	待核对	6	缺阅读骨架：一句�
 wiki/entities/human-body-and-accessories-dataset.md	2/3	2/3	已有缺口记录	4	归档明确标记未通读	sources/datasets/human-body-and-accessories.md#L4（归档记录：受付费墙、登录/验证码拦截、访问失效或缺乏开放全文限制，暂未获取可核验的一手全文；仅保留既有元信息与公开摘要线索。）：归档明确标记未通读
 wiki/entities/humanoidverse.md	1/3	1/3	待核对	6	缺阅读骨架：局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/repos/humanoidverse.md、sources/repos/asap.md
 wiki/entities/hwm-0.md	2/3	2/3	已有缺口记录	12	归档明确标记未通读；status=draft 限分	sources/sites/hwm-0-horizon-robotics.md#L7（归档记录：2026-12-09 读取项目页正文、三阶段架构与图表数据（页面的 `assets/js/content.js?v=6c8660e970`）、示例说明和公开资源入口。Technical Report 标为 Coming soon，图表数据的 `reportUrl` 为空；未获取技术报告全文或独立复现实验。）：归档明确标记未通读
-wiki/entities/hydra-config.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/repos/humanoid-motion-intelligence.md
+wiki/entities/hydra-config.md	2/3	3/3	已补至满分	0		
 wiki/entities/immersive-web-emulation-runtime.md	2/3	2/3	待核对	4	未声明 original	
 wiki/entities/infinigen.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要；未声明 original	
 wiki/entities/inspire-robots-rh56-dexterous-hand.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_zane_hub_dexterous_hand_core_players_2026-11-03.md

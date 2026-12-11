@@ -2,10 +2,11 @@
 type: concept
 tags: [optimization, constrained-optimization, mpc, wbc, numerical-methods]
 status: complete
-updated: 2026-12-10
-summary: "约束优化：机器人动力学、接触、碰撞与安全集必须以等式/不等式进入优化；本页梳理形式分类与复杂度直觉。"
-original: ../../sources/courses/numerical_optimization_foundations_robotics.md
+updated: 2026-12-12
+summary: "约束优化在可行域内最小化目标。机器人常将离散动力学写成等式、将关节和输入限幅写成不等式；目标与约束结构共同决定求解器。"
+original: ../../sources/courses/boyd-vandenberghe-convex-optimization-standard-form.md
 sources:
+  - ../../sources/courses/boyd-vandenberghe-convex-optimization-standard-form.md
   - ../../sources/courses/numerical_optimization_foundations_robotics.md
 related:
   - ../formalizations/kkt-conditions.md
@@ -34,33 +35,33 @@ related:
 
 ## 为什么重要
 
-- 为Constrained Optimization研究与工程实践提供明确的方法基线、系统边界与可复现参考。
-- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
+- 把模型可行性与性能分开：关节限位、接触约束和动力学先定义候选，跟踪误差或能耗只在候选之间排优先级。
+- 建模结构决定求解器：有非线性等式的通用问题，不能仅凭二次目标就用凸 QP 解释求解保证。
 
 ## 核心机制
 
-约束优化：机器人动力学、接触、碰撞与安全集必须以等式/不等式进入优化；本页梳理形式分类与复杂度直觉。
+先取各函数的共同定义域，再检查等式与不等式。不可行、目标向下无界、有限下确界未达到，是三个不同状态。标准可微凸最小化要求目标和不等式左侧函数凸、等式仿射，不能只凭可行域看起来是凸的就归类。局部最优点如果存在，就是全局最优点；这不保证资源有限时总能找到最优点。
 
 ## 工程实践
 
-- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
-- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+- 把等式最大残差、不等式最大超限和求解退出状态分开记录；超时返回的迭代点须重新过可行性检查。
+- 例如 WBC 可把关节力矩上下界设为硬约束，把末端跟踪误差设为软代价。若动力学与限位在当前状态不相容，增加跟踪权重无法恢复可行性。
 
-## 形式分类与复杂度（课程 3.1）
+## 形式分类与建模选型
 
 | 类型 | 结构 | 典型算法 | 机器人例子 |
 |------|------|---------|-----------|
 | LP | 线性目标 + 线性约束 | 单纯形 / 内点 | 低维几何、资源分配 |
 | QP | 凸二次 + 线性约束 | OSQP / active-set | WBC、凸 MPC |
 | SOCP | 锥约束 | 锥内点 / ALM | 摩擦锥、TOPP |
-| NLP | 非线性约束 | SQP / iLQR / IPM | 全身 TrajOpt、NMPC |
+| NLP | 非线性约束 | SQP / 非线性内点法 | 全身 TrajOpt、NMPC |
 | MINLP | 含整数 | 分支定界 | 接触模式离散（混合） |
 
-**低维特例**（课程 3.2–3.3）：2D/3D 约束多边形内 LP/QP 可有 **Seidel 类线性时间** 算法，用于几何规划子模块。
+表中列的是建模类型而不是通用复杂度保证。任务多、维度高或约束接近退化时应单独测最坏或高分位求解时延。
 
 ## 三种处理约束的思路
 
-1. **直接法**：SQP、内点法，每步解凸子问题（见 [KKT](../formalizations/kkt-conditions.md)）
+1. **直接法**：SQP 或非线性内点法；SQP 子问题是否凸取决于所用 Hessian 近似，不由名称保证（见 [KKT](../formalizations/kkt-conditions.md)）
 2. **序列无约束化**：罚函数、障碍法（见 [Penalty / Barrier / ALM](../methods/penalty-barrier-augmented-lagrangian.md)）
 3. **松弛 / 投影**：凸松弛（见 [Convex Relaxation](../methods/convex-relaxation-robotics.md)）、CBF 安全滤波
 
@@ -81,7 +82,7 @@ flowchart TD
     T1 --> Sol["约束处理思路"]
     T2 --> Sol
     T3 --> Sol
-    Sol --> M1["直接法: SQP / 内点法求解 KKT 凸子问题"]
+    Sol --> M1["直接法: SQP / 内点法"]
     Sol --> M2["序列无约束化: 罚函数 / 障碍法 / ALM"]
     Sol --> M3["松弛与投影: 凸松弛 / CBF 安全滤波"]
 ```
@@ -89,7 +90,7 @@ flowchart TD
 ## 常见误区与局限
 
 - **约束越多越好**：过紧导致 infeasible，WBC 常见。
-- **忽略可行性**：NMPC 需 fallback（软约束 /  previous solution）。
+- **忽略可行性**：NMPC 需预先验证退化路径；旧解不能默认仍满足当前硬约束。
 - **LP/QP/NLP 混用术语**：结构决定算法，先分类再选型。
 
 ## 关联页面
@@ -99,6 +100,8 @@ flowchart TD
 - [MPC Solver Selection](../queries/mpc-solver-selection.md)
 
 ## 参考来源
+
+- [作者原书 §4.1.1、§4.2.1–4.2.2 核对记录](../../sources/courses/boyd-vandenberghe-convex-optimization-standard-form.md)
 
 - [sources/courses/numerical_optimization_foundations_robotics.md](../../sources/courses/numerical_optimization_foundations_robotics.md) — 第 3 章约束优化
 

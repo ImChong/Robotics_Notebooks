@@ -1,8 +1,13 @@
 ---
 type: entity
 tags: [sim2real, tooling, deployment, hmi-opensource-table, repo, inria]
-status: draft
-updated: 2026-11-18
+status: complete
+updated: 2026-12-12
+project_id: pink-ik
+code: https://github.com/pink-kinematics/pink
+repository_owner: pink-kinematics
+original:
+  - ../../sources/repos/pink-ik.md
 summary: "Pink：在Pinocchio运动学之上提供轻量级任务空间逆运动学，用加权任务和关节限制求广义速度；适合交互式姿态生成、重定向原型和控制前处理，代码结构便于增加自定义任务。"
 related:
   - ../concepts/sim2real.md
@@ -18,7 +23,7 @@ sources:
 
 # Pink
 
-[Pink](https://github.com/stephane-caron/pink) 收录于具身智能研究室 [开源项目主表](https://github.com/RealXiaoze/humanoid-motion-intelligence/blob/main/%E8%AE%BA%E6%96%87%E4%B8%8E%E9%A1%B9%E7%9B%AE/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E4%B8%BB%E8%A1%A8.md) 的「工程与实机部署」分组，是本库为该入口建立的独立详情节点。
+[Pink](https://github.com/pink-kinematics/pink) 收录于具身智能研究室 [开源项目主表](https://github.com/RealXiaoze/humanoid-motion-intelligence/blob/main/%E8%AE%BA%E6%96%87%E4%B8%8E%E9%A1%B9%E7%9B%AE/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E4%B8%BB%E8%A1%A8.md) 的「工程与实机部署」分组，是本库为该入口建立的独立详情节点。
 
 ## 一句话定义
 
@@ -41,33 +46,21 @@ sources:
 
 ## 核心原理
 
-### 在技术路线中的位置
-
-| 字段 | 内容 |
-|------|------|
-| 主表分组 | 工程与实机部署 |
-| 官方入口 | https://github.com/stephane-caron/pink |
-| 开源状态（据主表） | 已开源（以官方仓库 README 为准） |
-
-主表给出的技术定位可压缩为：
-
-> 在Pinocchio运动学之上提供轻量级任务空间逆运动学，用加权任务和关节限制求广义速度；适合交互式姿态生成、重定向原型和控制前处理，代码结构便于增加自定义任务。
-
-阅读时建议抓住三点：**(1) 输入是什么数据或观测；(2) 输出是参考轨迹、策略、数据还是中间件能力；(3) 公开材料能否支撑训练/部署复现。**
-
-### 流程直觉（对照主表叙事）
+任务残差及雅可比构成二次目标；构型/速度限位和可选的额外约束形成可行域。QP 的变量是切空间构型增量，而公开 API 返回速度。
 
 ```mermaid
 flowchart LR
-  A["上游数据 / 观测 / 配置"] --> B["Pink"]
-  B --> C["下游策略 / 部署 / 评测"]
+    A[目标位姿与当前构型] --> B[残差和雅可比]
+    C[模型限位与可选约束] --> D[装配和求解 QP]
+    B --> D
+    D --> E[增量除以周期得到速度]
+    E --> F[流形积分更新模型]
+    F --> B
 ```
-
-具体模块边界以官方文档为准；本页不替代 README。
 
 ## 源码运行时序图
 
-以下时序对照 `stephane-caron/pink`（`main` 分支）中 [examples/arm_ur5.py](https://github.com/stephane-caron/pink/blob/main/examples/arm_ur5.py)、[pink/configuration.py](https://github.com/stephane-caron/pink/blob/main/pink/configuration.py)、[pink/solve_ik.py](https://github.com/stephane-caron/pink/blob/main/pink/solve_ik.py) 与 [pink/tasks/frame_task.py](https://github.com/stephane-caron/pink/blob/main/pink/tasks/frame_task.py)，展示单步微分逆运动学闭环：
+以下时序对照 `pink-kinematics/pink` 固定提交 `2c333161`中 [examples/arm_ur5.py](https://github.com/pink-kinematics/pink/blob/2c333161fc260de93fb7be1dd8d6519d2ecc2df2/examples/arm_ur5.py)、[pink/configuration.py](https://github.com/pink-kinematics/pink/blob/2c333161fc260de93fb7be1dd8d6519d2ecc2df2/pink/configuration.py)、[pink/solve_ik.py](https://github.com/pink-kinematics/pink/blob/2c333161fc260de93fb7be1dd8d6519d2ecc2df2/pink/solve_ik.py) 与 [pink/tasks/frame_task.py](https://github.com/pink-kinematics/pink/blob/2c333161fc260de93fb7be1dd8d6519d2ecc2df2/pink/tasks/frame_task.py)，展示单步微分逆运动学闭环：
 
 ```mermaid
 sequenceDiagram
@@ -90,7 +83,8 @@ sequenceDiagram
     SolveIK->>Tasks: "__compute_qp_inequalities: 汇总 Limit/Barrier (G*dq <= h)"
     SolveIK->>Tasks: "__compute_qp_equalities: 汇总硬约束 (A*dq = b)"
     SolveIK->>QP: "qpsolvers.solve_problem(Problem(P, q, G, h, A, b), solver)"
-    QP-->>SolveIK: "result.x (构型增量 Delta_q)"
+    QP-->>SolveIK: "result.found 与构型增量 Delta_q"
+    SolveIK->>SolveIK: "无解则抛出 NoSolutionFound"
     SolveIK-->>CtrlLoop: "返回切空间速度 v = Delta_q / dt"
     CtrlLoop->>Config: "integrate_inplace(v, dt)"
     Config->>Config: "pin.integrate(model, q, v * dt) 并 update(q) 刷新 FK/雅可比"
@@ -101,24 +95,15 @@ sequenceDiagram
 
 ## 工程实践
 
-1. **先核入口类型**：若是 GitHub/Gitee 仓库，从 README 的安装、训练与部署章节入手；若是项目页/论文，先确认是否已挂代码或权重。
-2. **对齐本体与接口**：人形项目需核对关节顺序、控制频率、观测契约与仿真后端（Isaac / MuJoCo 等）是否与本机栈一致。
-3. **按主表定位做消融**：主表强调的可分拆实验切口（例如只换重定向约束、只换部署层）应优先验证，避免一上来全链路重训。
-4. **记录开源边界**：若仅有权重、Sim2Sim 或说明文档，不要假设训练管线可复现。
-
-| 检查项 | 建议 |
-|--------|------|
-| 许可与星标时效 | 以官方仓库页面为准 |
-| 支持机器人 / 仿真 | 读 assets 与 task 配置 |
-| 真机入口 | 查找 SDK、ROS、ONNX/JIT 导出说明 |
+UR5 脚本示范末端任务和姿态正则，使用模型状态做流形积分并在 MeshCat 中显示。代码的 200 Hz 是设定的循环频率，不是实机端到端延迟实测。验证时分别检查任务误差、关节/速度边界及求解失败，不凭可视化确认足底接触或安全。
 
 ## 局限与风险
 
-- **主表是策展摘要**：细节、指标与许可以一手来源为准；本页只做知识库节点与导航。
-- **开源状态可能变化**：标为待发布的项目后续可能放码；已开源仓库也可能拆分或迁移路径。
-- **不要与同名论文页混淆**：若本库另有 `paper-*` 深读页，以论文页承载方法细节，本实体页侧重工程入口与选型。
+差分 IK 是局部逐步求解：不同初始构型会导致不同结果，多个软任务冲突时按权重折中，不等同严格层级。未传 Barrier 的 UR5 示例不证明避碰；模型积分不是物理执行或动力学约束验证。
 
 ## 关联页面
+
+
 
 - [sim2real](../concepts/sim2real.md)
 - [isaac-lab](../entities/isaac-lab.md)
@@ -131,11 +116,13 @@ sequenceDiagram
 
 ## 参考来源
 
+- [官方 README 与源码固定版本](https://github.com/pink-kinematics/pink/tree/2c333161fc260de93fb7be1dd8d6519d2ecc2df2)。
+
 - [Pink 来源归档](../../sources/repos/pink-ik.md)
 - [Humanoid Motion Intelligence 仓库归档](../../sources/repos/humanoid-motion-intelligence.md)
 - [开源项目主表（上游）](https://github.com/RealXiaoze/humanoid-motion-intelligence/blob/main/%E8%AE%BA%E6%96%87%E4%B8%8E%E9%A1%B9%E7%9B%AE/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E4%B8%BB%E8%A1%A8.md)
 
 ## 推荐继续阅读
 
-- [官方入口](https://github.com/stephane-caron/pink)
+- [官方入口](https://github.com/pink-kinematics/pink)
 - [Humanoid Motion Intelligence 知识库实体页](./humanoid-motion-intelligence.md)
