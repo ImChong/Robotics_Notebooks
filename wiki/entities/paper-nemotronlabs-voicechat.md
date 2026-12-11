@@ -3,7 +3,7 @@ type: entity
 project_id: nvidia-nemotronlabs-voicechat-11b
 tags: [paper, nvidia, speech-agent, full-duplex, tool-use, human-robot-interaction]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-11
 arxiv: "2609.21967"
 project: "https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B"
 code: "https://github.com/NVIDIA-NeMo/Speech/tree/nemotron-labs-voicechat"
@@ -59,9 +59,9 @@ flowchart LR
 
 ## 工程实践
 
-### 公开源码运行时序：离线双遍工具示例
+### 源码运行时序图
 
-与实时部署分开看。固定提交的离线脚本从文件读取示例工具结果，不执行网络工具；因此不能用它测在线延迟或打断。
+[固定提交的离线入口](https://github.com/NVIDIA-NeMo/Speech/blob/097dfe9e2f55baf653b83035868bdc89849f1b47/examples/speechlm2/offline_voicechat_fc_infer.py) 调用 `run_fc_offline_inference()`，从文件读取预置工具结果，不执行外部工具。这个离线双遍示例不能用来测在线延迟或打断。
 
 ```mermaid
 sequenceDiagram
@@ -80,23 +80,6 @@ sequenceDiagram
 ```
 
 在线端按[官方 API](https://github.com/NVIDIA-NeMo/Speech/blob/097dfe9e2f55baf653b83035868bdc89849f1b47/voicechat_realtime_instructions/api-reference.md)区分持续音频事件、完整函数参数事件和带 `call_id` 的返回事件。接机器人前，分别验收开始说话、停止播报、工具参数、执行状态与撤销；工具名白名单、参数校验和设备侧安全约束不能由语音模型代替。
-
-### 源码运行时序图
-
-官方仓库 `NVIDIA-NeMo/Speech`（`nemotron-labs-voicechat` 分支） 提供基准运行与评测脚本 `examples/speechlm2/nemo_inference_pipelines/triton/client_streaming.py`、`nemo/collections/speechlm2/inference/pipelines/tool_clients.py` 与 `scripts/deploy/nlp/deploy_in_fw_oai_server_eval.py`（检出入口符号 `WeatherAPIClient, StockAPIClient, get_parser`）。
-
-```mermaid
-sequenceDiagram
-    autonumber
-    participant RUN as examples/speechlm2/nemo_inference_pipelines/trit
-    participant HARN as nemo/collections/speechlm2/inference/pipelines/t
-    participant AGT as scripts/deploy/nlp/deploy_in_fw_oai_server_eval.
-    participant MET as librosa
-    RUN->>HARN: Load benchmark manifest and task suite via get_parser
-    HARN->>AGT: Dispatch task observation and query WeatherAPIClient
-    AGT-->>HARN: Output predicted action / trajectory trace
-    HARN->>MET: Compute task metrics and export evaluation report
-```
 
 ## 评测
 
