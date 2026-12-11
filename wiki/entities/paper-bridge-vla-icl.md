@@ -1,0 +1,77 @@
+---
+type: entity
+project_id: bridge-vla-icl
+tags: [paper, robotics, robot-learning]
+status: draft
+updated: 2026-12-11
+arxiv: "2612.14355"
+project: https://twkang43.github.io/projects/bridge/
+original:
+  - ../../sources/papers/bridge-vla-icl.md
+sources:
+  - ../../sources/papers/bridge-vla-icl.md
+  - ../../sources/sites/bridge-vla-icl.md
+related:
+  - ../methods/behavior-cloning.md
+  - ../tasks/manipulation.md
+summary: "让 VLA 在推理时利用示教，而不必每遇新任务就微调权重。"
+---
+
+# 绑定与重建式 VLA 上下文后训练 / Bind-and-Reconstruct Post-Training for VLA In-Context Learning
+
+## 一句话定义
+
+让 VLA 在推理时利用示教，而不必每遇新任务就微调权重。
+
+## 英文缩写速查
+
+| 缩写 | 英文全称 | 说明 |
+|---|---|---|
+| ICL | In-Context Learning | 推理时通过给定示教适配任务 |
+
+## 为什么重要
+
+| 项 | 内容 |
+|---|---|
+| 机构 | 首尔大学、佐治亚理工学院 |
+| 作者或维护者 | Taewook Kang、Minjae Lee（两位同名作者）、Jonghyun Choi |
+
+让 VLA 在推理时利用示教，而不必每遇新任务就微调权重。
+
+## 核心原理
+
+DemoBind 在示教内绑定动作、观测和指令 token；DARE 以共享动作头额外重建示教动作。重建损失仅属于后训练，部署仍以当前观测和示教预测查询动作。 表 4 的三项留出任务各 24 回合；阶段部分得分平均 63.2%，最强对照 RICL 为 45.5%，不是完整回合成功率。
+
+```mermaid
+flowchart LR
+  S0["组织示教和查询"] --> S1
+  S1["DemoBind 对齐示教内三种信息"] --> S2
+  S2["DARE 辅助重建示教动作"] --> S3
+  S3["用共享动作头预测查询动作"]
+```
+
+## 评测与证据
+
+论文覆盖多种 VLA 骨干与仿真基准；真机是在 UR10e 上对 GR00T N1.7 的指定设置。混入其他任务示教后仍可受益，但低于只从目标任务检索的设置。
+
+## 工程实践
+
+对接时分别记录检索池覆盖、示教数量、检索距离、任务成功与分阶段得分。项目页将官方代码标为待发布。
+
+## 局限与风险
+
+不是免训练方法；它免去的是对每个新任务单独微调。任务相近≠示教一定适用，不把论文对比当所有骨干的增益。
+
+## 关联页面
+
+- [方法入口：behavior-cloning](../methods/behavior-cloning.md)
+- [交叉阅读：manipulation](../tasks/manipulation.md)
+
+## 参考来源
+
+- [论文原文归档](../../sources/papers/bridge-vla-icl.md)
+- [官方项目入口](../../sources/sites/bridge-vla-icl.md)
+
+## 推荐继续阅读
+
+- [Bind-and-Reconstruct Post-Training for VLA In-Context Learning（arXiv HTML）](https://arxiv.org/html/2612.14355v1)

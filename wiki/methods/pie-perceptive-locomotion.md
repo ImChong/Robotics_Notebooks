@@ -134,3 +134,7 @@ PIE 的核心价值是以单阶段 PPO + 隐式/显式双层估计，把低成�
 
 - [arXiv:2408.13740](https://arxiv.org/abs/2408.13740)
 - [Privileged Training](../concepts/privileged-training.md) — 非对称 AC 与估计器谱系
+
+## 新增研究入口
+
+- [统一学习人形机器人行走、导航与视线](../entities/paper-long-humanoid-locomotion-navigation-gaze.md)：用一个策略和一个训练阶段同时学习人形机器人的身体移动和主动看路。

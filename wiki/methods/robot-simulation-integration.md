@@ -71,3 +71,7 @@ flowchart LR
 ## 推荐继续阅读
 
 - [Gazebo 控制插件说明](https://control.ros.org/humble/doc/gz_ros2_control/doc/index.html)
+
+## 新增研究入口
+
+- [解耦物理与相机渲染的具身仿真](../entities/paper-spatialrt.md)：通过跨环境共享静态场景缓存，把物理步进与相机渲染拆开。

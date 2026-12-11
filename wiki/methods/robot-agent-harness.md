@@ -134,3 +134,7 @@ SayCan 是“技能提议与可行性结合”的论文实例：对同一技能�
 - [RoMA](../entities/paper-roma-vlm-policy.md)：编码智能体先批量构建带可验证成功判据的环境，再把视觉语言模型后训练成能按反馈输出操作原语的策略。
 
 - [SayCan v2 原文](https://arxiv.org/html/2204.01691v2)
+
+## 新增研究入口
+
+- [从 VLM 潜特征定位的实时操作](../entities/paper-robolive-latent2target.md)：把 VLM 的低频推理、连续目标定位和机器人的高频控制分开运行。

@@ -205,3 +205,8 @@ BC 的监督目标只在专家诱导的状态分布 \(d_{\pi^*}\) 上取期望�
 - Lazzati et al., [*Why Does Action Chunking Improve BC?*](https://arxiv.org/abs/2608.02547) — 机制消融与 RDE 部署
 
 - [机器人策略预训练的覆盖度与可靠性](../entities/paper-policy-coverage-reliability.md)：用固定起点 pass@k 评估后训练潜力。
+
+## 新增研究入口
+
+- [绑定与重建式 VLA 上下文后训练](../entities/paper-bridge-vla-icl.md)：让 VLA 在推理时利用示教，而不必每遇新任务就微调权重。
+- [冻结 VLA 的免训练指令回写](../entities/paper-instruction-write-back.md)：闭环中任务先验可能压过语言指令；在适用架构的图像注意力键值中增强指令信号。

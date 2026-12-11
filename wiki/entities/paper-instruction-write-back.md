@@ -1,0 +1,77 @@
+---
+type: entity
+project_id: instruction-write-back
+tags: [paper, robotics, robot-learning]
+status: draft
+updated: 2026-12-11
+arxiv: "2612.14234"
+project: https://vanlinlin.github.io/instruction-writeback/
+original:
+  - ../../sources/papers/instruction-write-back.md
+sources:
+  - ../../sources/papers/instruction-write-back.md
+  - ../../sources/sites/instruction-write-back.md
+related:
+  - ../methods/behavior-cloning.md
+  - ../tasks/manipulation.md
+summary: "闭环中任务先验可能压过语言指令；在适用架构的图像注意力键值中增强指令信号。"
+---
+
+# 冻结 VLA 的免训练指令回写 / Steering Frozen Vision-Language-Action Policies via Training-Free Instruction Write-Back
+
+## 一句话定义
+
+闭环中任务先验可能压过语言指令；在适用架构的图像注意力键值中增强指令信号。
+
+## 英文缩写速查
+
+| 缩写 | 英文全称 | 说明 |
+|---|---|---|
+| KV | Key/Value | 注意力中用于检索和传递信息的键和值 |
+
+## 为什么重要
+
+| 项 | 内容 |
+|---|---|
+| 机构 | 纽约州立大学奥尔巴尼分校、国立阳明交通大学 |
+| 作者或维护者 | Yu-Fan Lin、Chih-Chung Hsu、Xin Li、Ming-Ching Chang |
+
+闭环中任务先验可能压过语言指令；在适用架构的图像注意力键值中增强指令信号。
+
+## 核心原理
+
+并行比较目标指令与中性提示得到视觉 KV 的差分，再按固定尺度回写给冻结的动作专家。论文区分图像 KV 带指令信号的架构与信号主要留在文本内的架构，后者不能套用同样结论。
+
+```mermaid
+flowchart LR
+  S0["固定观测，构造指令和中性提示"] --> S1
+  S1["对比图像 KV 得到条件差分"] --> S2
+  S2["向动作专家回写并生成动作块"] --> S3
+  S3["持续复测闭环与原任务退化"]
+```
+
+## 评测与证据
+
+指定杯子留出起点的成功率从 50.8% 到 94.2%；LIBERO-CF 三套平均 11.4% 到 22.8%，但原版 LIBERO 损失 4.05 个百分点。随机同范数方向未带来同样效果。
+
+## 工程实践
+
+没有更新模型权重，但每次调用需要目标与中性提示对应的条件；需将额外计算、正常任务回归、首动作和闭环结局分别记录。
+
+## 局限与风险
+
+结果来自 LIBERO 仿真，中性提示有人工/规则准备，效果不能外推至真机或不兼容的注意力架构。
+
+## 关联页面
+
+- [方法入口：behavior-cloning](../methods/behavior-cloning.md)
+- [交叉阅读：manipulation](../tasks/manipulation.md)
+
+## 参考来源
+
+- [论文原文归档](../../sources/papers/instruction-write-back.md)
+- [官方项目入口](../../sources/sites/instruction-write-back.md)
+
+## 推荐继续阅读
+
+- [Steering Frozen Vision-Language-Action Policies via Training-Free Instruction Write-Back（arXiv HTML）](https://arxiv.org/html/2612.14234v1)

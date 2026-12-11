@@ -115,3 +115,8 @@ RoboArena 的实证覆盖单一 DROID 类配置及其策略池；不能直接推
 ## 推荐继续阅读
 
 - [RoboArena v2 正文、实验与附录](https://arxiv.org/html/2506.18123v2)
+
+## 新增研究入口
+
+- [机器人连续工作与自我改进评测](../entities/paper-robot-daily-exam.md)：让同一机器人智能体在一个持续变化的仿真工作场所连续工作十天，检验记忆、反馈学习和技能复用。
+- [开放世界机器人仿真与智能体评分](../entities/paper-robotarena-infinity-360.md)：让实景照片成为可交互仿真任务，并用确定性物理状态评分刻画中间进展。
