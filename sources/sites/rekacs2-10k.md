@@ -1,4 +1,6 @@
 # RekaCS2-10k（新闻发布页）
+- **核对范围：** 已抓取并通读 ReKaCS2 官方发布页（`web_13a/extra_site_rekacs2_news.txt`，7,656 字符）并核对 `reka-ai/cs2-dem-renderer`。
+- **通读：** 已完成
 
 > 来源归档
 

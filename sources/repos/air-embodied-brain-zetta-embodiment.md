@@ -1,4 +1,6 @@
 # Zetta-Embodiment（air-embodied-brain/Zetta-Embodiment）
+- **核对范围：** 已克隆并核查 `air-embodied-brain/Zetta-Embodiment`（commit `d7fd15e`，585 文件 / 503 代码文件），读取 `README.md` 与主要代码入口。
+- **通读：** 已完成
 
 - **URL：** <https://github.com/air-embodied-brain/Zetta-Embodiment>
 - **组织：** air-embodied-brain

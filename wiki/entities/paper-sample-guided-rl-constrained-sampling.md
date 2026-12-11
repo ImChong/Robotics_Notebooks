@@ -84,6 +84,10 @@ flowchart TD
 - **数据与算力（V-B、V-C，图 3）：** 采样 10 000 个状态：double sphere 可行率 58.7%、总计约 2.93 分钟，panda 可行率 17.9%、约 58.4 分钟（笔记本 CPU）。轨迹优化：10 万次运行、50 进程，分别得 13 440 与 6 867 条可行轨迹（可行率 13.4% 与 6.87%，总耗时约 19.2 h 与 34.7 h，见图 3b）。
 - **复现要点：** 正文未给出本文代码仓库（只给出所用 TD7 的官方实现链接），随文视频未看；复现需自实现约束求解与 CMA-ES 轨迹生成（我的判断）。
 
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2602.08557 全文，文内仅引用 TD7 等上游基线仓库，本论文未发布独立官方源码仓。
+
 ## 评测证据与清单说法的对比核对
 
 清单一句话（据摘要由 LLM 起草）：*Constrained-manifold state sampling for resets boosts exploration in goal-conditioned RL for contact-rich non-prehensile manipulation.*

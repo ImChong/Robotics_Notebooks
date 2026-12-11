@@ -1,4 +1,6 @@
 # Awesome Egocentric Vision（sun254667）
+- **核对范围：** 已克隆并核查 `sun254667/awesome-egocentric-vision`（commit `eed2a6c`，4 文件 / 0 代码文件），读取 `README.md` 与主要代码入口。
+- **通读：** 已完成
 
 > 来源归档
 

@@ -3,7 +3,7 @@ type: entity
 project_id: scan-context-plus-plus
 tags: [paper, lidar, place-recognition, loop-closure, slam, kaist]
 status: complete
-updated: 2026-11-11
+updated: 2026-12-11
 arxiv: "2109.13494"
 code: https://github.com/gisbi-kim/scancontext
 original:
@@ -131,6 +131,26 @@ flowchart TD
 - 参数：论文基线分辨率 PC 20×60、CC 40×40，且低分辨率表现更好（§VIII-A、Table VI），因为粗分箱削弱动态物体与局部噪声影响。
 - 只取 k=1 且在对齐键给出的 n* 处取单点验证是论文的经验选择（§V-C、§VIII-B），换传感器或场景需自行验证。
 - 与 ICP 配合：对齐键的 1D 结果可作为 ICP 初值，但另外几个自由度仍要靠 ICP 精化；论文也建议用全描述子距离评估定位质量（Fig. 17）。
+
+### 源码运行时序图
+
+`code:` 字段指向维护仓 [`gisbi-kim/scancontext@9367283`](https://github.com/gisbi-kim/scancontext/tree/9367283)（公开包含基础 Scan Context C++ `cpp/module/Scancontext/Scancontext.cpp` 与 `fast_evaluator/main.m`、Python 示例 `python/make_sc_example.py`；Scan Context++ 论文中的 Cart Context / A-PC / A-CC 扩展未见同一目录单独脚本）。以下按 `gisbi-kim/scancontext` 核对的基础检索主循环（PC 同构逻辑）展示流程：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Caller as "SLAM / 评测入口 (fast_evaluator/main.m)"
+    participant Desc as "Ptcloud2ScanContext / SCManager"
+    participant Key as "RingKey / KDTree 索引"
+    participant Align as "sc_dist / distanceBtnScanContext"
+
+    Caller->>Desc: 投影单帧三维点云生成二维最大高度矩阵
+    Desc->>Key: 提取降维检索键并写入历史关键帧库
+    Caller->>Key: 最近邻检索候选历史位置
+    Key-->>Caller: 返回 Top-K 候选集合
+    Caller->>Align: 沿对齐轴做循环移位精细匹配与阈值判定
+    Align-->>Caller: 返回回环匹配结果与 1-DoF 对齐偏移
+```
 
 ## 局限
 

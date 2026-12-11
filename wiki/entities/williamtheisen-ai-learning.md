@@ -2,11 +2,13 @@
 type: entity
 tags: [course, education, machine-learning, visualization, interactive, notre-dame]
 status: complete
-updated: 2026-09-14
+updated: 2026-12-11
 related:
   - ../methods/vla.md
   - ../concepts/foundation-policy.md
   - ./paper-notebook-robot-crash-course.md
+original:
+  - ../../sources/sites/williamtheisen-ai-exploring.md
 sources:
   - ../../sources/sites/williamtheisen-ai-exploring.md
 summary: "William Theisen AI 学习枢纽：Notre Dame 交互式 AI 可视化站（30+ 主题）+ CSE 30124/10124 课程入口；适合 ML/RL/Transformer 基础补课。"
@@ -49,7 +51,7 @@ summary: "William Theisen AI 学习枢纽：Notre Dame 交互式 AI 可视化站
 | 课程仓 | [nd-cse-30124](https://github.com/wtheisen/nd-cse-30124)、[nd-cse-10124](https://github.com/wtheisen/nd-cse-10124) |
 | 开源状态 | **已开源/可访问** 静态站与课程仓库 |
 
-## 核心结构
+## 核心机制与结构
 
 ### 交互可视化（部分）
 
@@ -76,6 +78,25 @@ flowchart LR
     Portal["主站 ai.williamtheisen.com (静态交互 HTML 教具)"] --> Topics["30+ 可视化专题 (搜索博弈 / 经典 ML / 神经网络 / Transformer 与 Diffusion / 信息论 / RL 与 RLHF)"]
     Topics --> Courses["挂接课程与开源仓库 (CSE 30124 AI 导论 + CSE 10124 Building ChatGPT)"]
     Courses --> Goal["零安装浏览器直觉补课 (衔接到 VLA 与 Foundation Policy 前置基础)"]
+```
+
+## 工程实践
+
+### 源码运行时序图
+
+对应官方仓库 [`wtheisen/nd-cse-30124@6c6db06`](https://github.com/wtheisen/nd-cse-30124/tree/6c6db06)（主站点由 `.eleventy.js` 静态构建，教学预处理脚本 `scripts/train_cifar10_cnn.py` 与 `scripts/train_mnist_cnn.py` 负责训练 CNN 并生成交互嵌入可视化的 JSON 数据）。以下按核对源码展示构建与数据制备链：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as 课程维护者 / 浏览器
+    participant Py as "scripts/train_cifar10_cnn.py"
+    participant Data as "static/data/cifar10-training-embeddings.json"
+    participant Web as ".eleventy.js (Eleventy 静态站)"
+
+    Dev->>Py: 运行 PyTorch CNN 训练并周期抽样倒数第二层特征向量
+    Py->>Data: 运行 t-SNE / PCA / UMAP 降维并保存训练轨迹快照
+    Dev->>Web: 构建课程站点并将交互组件嵌入快照交付浏览器
 ```
 
 ## 局限与风险

@@ -5,7 +5,7 @@ project: https://www.ruidiculous.com/news/202602280000001
 institutions: [chric]
 tags: [chric, wheel-legged, biped, hardware, mjcf, mujoco, lqr, locomotion]
 status: complete
-updated: 2026-11-27
+updated: 2026-12-11
 summary: "RW-02OP 是成都人形机器人创新中心发布的全尺寸重载双轮足开发平台；其结构、硬件与控制软件资料统一由官方支持页按许可分发。"
 related:
   - ../concepts/wheel-legged-biped.md
@@ -82,6 +82,8 @@ flowchart LR
 ### 独立源码时序示例：Roly（不是 RW-02OP）
 
 Roly 的双轮倒立摆示例用正向差分在线性化点构造矩阵，再用离散 Riccati 迭代求增益，最后以饱和反馈跑非线性仿真。本次运行其 NumPy 单文件示例，12° 初始倾角场景末态约 0.021°；仅验证 Roly 的简化仿真入口，不是实物结果。
+
+### 源码运行时序图
 
 ```mermaid
 sequenceDiagram

@@ -21,6 +21,8 @@ related:
   - ./paper-planet-latent-dynamics.md
   - ./paper-shenlan-wm-13-dreamerv3.md
   - ./paper-td-mpc2.md
+original:
+  - ../../sources/papers/unisim_arxiv_2310_06114.md
 sources:
   - ../../sources/papers/unisim_arxiv_2310_06114.md
   - ../../sources/sites/universal-simulator-github-io.md
@@ -131,6 +133,10 @@ flowchart LR
 | 复现策略 | 若需可跑视频 WM，改选已开源生成式 WM（如 Masked Visual Actions、各开源 I2V-WM）；本页作概念与评测对照 |
 | 评测建议 | 按四类测试：动作敏感性、动力学敏感性、可执行性、策略相关性（见物理保真度博客） |
 | 选型 | 要「可检查画面的交互模拟」读本页；要可训练代码优先 [TD-MPC2](./paper-td-mpc2.md) / [DreamerV3](./paper-shenlan-wm-13-dreamerv3.md) |
+
+### 源码运行时序图
+
+**不适用**：无可运行官方训练/推理入口；勿把第三方同名仓误认为官方实现。 |。
 
 ## 实验与评测
 

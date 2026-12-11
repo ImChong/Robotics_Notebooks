@@ -1,4 +1,6 @@
 # Agentic CAE（wogokoro/Agentic-CAE）
+- **核对范围：** 已克隆并核查 `wogokoro/Agentic-CAE`（commit `1465572`，2 文件 / 0 代码文件），读取 `README.md` 与主要代码入口。
+- **通读：** 已完成
 
 - **类型：** GitHub 仓库
 - **仓库：** <https://github.com/wogokoro/Agentic-CAE>

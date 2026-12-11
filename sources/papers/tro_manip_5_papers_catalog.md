@@ -1,4 +1,6 @@
 # T-RO 操作学习 5 篇论文 source 索引
+- **核对范围：** 已通读并核对 T-RO 五篇操作论文原始文本（4 篇 arXiv PDF + G3M CVPR 2025 全文）及本地原文落盘 `sources/raw/wechat_shenlan_tro_manip_5_papers_2026-07-08.md`。
+- **通读：** 已完成
 
 > 来源归档（catalog）
 

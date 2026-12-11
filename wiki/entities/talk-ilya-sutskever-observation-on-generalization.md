@@ -9,6 +9,8 @@ related:
   - ./paper-scaling-laws-neural-language-models.md
   - ./light-o1.md
   - ./paper-as-2303-08774-gpt-4-technical-report.md
+original:
+  - ../../sources/talks/ilya_sutskever_observation_on_generalization_2023.md
 sources:
   - ../../sources/talks/ilya_sutskever_observation_on_generalization_2023.md
 summary: "Ilya Sutskever（OpenAI，2023-08-14 Simons）：LLM scaling 下泛化现象的观察——规模改变模型可学能力，Light-O1 blog ref [5] 与 scaling 叙事并列引用。"
@@ -47,7 +49,7 @@ summary: "Ilya Sutskever（OpenAI，2023-08-14 Simons）：LLM scaling 下泛化
 | **读法** | **经验性** 观察，非形式化定理；外推到机器人需独立验证 |
 | **资产** | Simons 活动页；**无**统一官方代码/论文 |
 
-## 机制与架构图
+## 核心原理与机制：机制与架构图
 
 ```mermaid
 flowchart TD
@@ -56,6 +58,14 @@ flowchart TD
     Obs --> Narrative["OpenAI Scaling 叙事 (Kaplan Scaling Laws / GPT-4 / Bitter Lesson)"]
     Obs -->|"类比启发 (需独立实测)"| Embodied["Light-O1 具身假设 (human action pretraining scaling 跨本体迁移)"]
 ```
+
+## 工程实践
+
+- **部署与复用边界：** 该节点当前无可独立执行的官方源码入口；工程对照应结合原文公开协议、评测条件与关联组件核验。
+
+### 源码运行时序图
+
+**不适用**：本页为公开发言与技术观点讲座归纳（已核对文字实录），不包含配套软件源码。
 
 ## 局限与风险
 

@@ -37,7 +37,7 @@ summary: "对微信公众号「机械Robot」第01期《10个全开源网址》�
 |------|----------|----------|
 | BOM | Bill of Materials | 物料清单，硬件零部件列表 |
 
-## 为什么保留这一索引
+## 为什么重要：为什么保留这一索引
 
 - **入口分散**：同一品牌下常有「文档站 / 组织 GitHub / 教育 eManual / 网盘物料」多条路径，初学者易漏。
 - **与硬件选型页衔接**：可与 [开源人形硬件方案对比](../entities/open-source-humanoid-hardware.md)、[人形机器人](../entities/humanoid-robot.md) 对照阅读。
@@ -57,12 +57,15 @@ summary: "对微信公众号「机械Robot」第01期《10个全开源网址》�
 | 09 | [ROBOTIS OP3](../entities/robotis-op3.md) | 小型人形 OP3：eManual 与资源树 |
 | 10 | [ROBOTIS THORMANG3](../entities/robotis-thormang3.md) | 全尺寸人形 THORMANG3：eManual 与资源树 |
 
-## 常见误区
+## 工程实践与复用建议
 
+- **使用与检索入口：** 对照本页核心机制与关联实体节点，在实际工程与实验复现中按对应具体项目与源码入口核对参数与接口边界。
+
+## 常见误区与局限
 - **误区：「微信里给的网盘 = 官方唯一源」。** 网盘路径与提取码可能变更；STEP/BOM 应以 **GitHub Release 或官网下载页** 交叉验证。
 - **误区：「10 个都是人形」。** 清单含 **四足、轮式、机械臂/手**；选型时请回到任务定义（locomotion / manipulation / research）。
 
-## 架构与路线图
+## 核心原理：架构与路线图
 
 ```mermaid
 flowchart TD

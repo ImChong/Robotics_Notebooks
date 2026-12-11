@@ -57,7 +57,7 @@ summary: "RTmotion 是 Intel 创建的开源 C++ 库，实现 PLCopen 运动控�
 - **未能定位公开 GitHub 仓库**：我尝试了常见仓库路径与搜索，没有找到可访问的 RTmotion 源码仓库；一手资料只有 Intel ECI 官方文档，因此**许可与最近提交均未核实**，本页不编造仓库地址。
 - 文档显示 ECI 另有 `plcopen-ruckig-dev` 包，即 RTmotion 体系可与 Ruckig 配合；该关系来自官方文档的包列表。
 
-## 机制与架构图
+## 核心原理与机制：机制与架构图
 
 ```mermaid
 flowchart TD
@@ -67,6 +67,18 @@ flowchart TD
     I --> A["离散自动化设备 / AMR / 机械臂"]
     X --> A
 ```
+
+## 工程实践
+
+- **部署与复用边界：** 该节点当前无可独立执行的官方源码入口；工程对照应结合原文公开协议、评测条件与关联组件核验。
+
+### 源码运行时序图
+
+**不适用**：Intel ECI 官方文档仅确认通过 `apt` 二进制包分发（`plcopen-motion` 等），未定位可公开访问的源码 Git 仓库。
+
+## 局限与风险
+
+- **局限与风险：** 本条目基于当前可公开访问的一手资料与策展归档编译，具体参数、接口开放度与长期维护状态仍以官方后续发布为准。
 
 ## 关联页面
 
@@ -83,3 +95,7 @@ flowchart TD
 - [rtmotion_intel_eci.md](../../sources/repos/rtmotion_intel_eci.md)
 - [wechat_qt_adventure_cpp_motion_control_libs_2026-11-02.md](../../sources/blogs/wechat_qt_adventure_cpp_motion_control_libs_2026-11-02.md)
 - [原文（微信公众号）](https://mp.weixin.qq.com/s/RIXXIltQ0ABoBO_OVLZTZw)
+
+## 推荐继续阅读
+
+- <https://mp.weixin.qq.com/s/RIXXIltQ0ABoBO_OVLZTZw>

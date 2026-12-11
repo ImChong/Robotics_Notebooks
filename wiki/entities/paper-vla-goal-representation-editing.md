@@ -8,7 +8,7 @@ tags:
   - interpretability
   - openvla
 status: complete
-updated: 2026-11-09
+updated: 2026-12-11
 arxiv: "2611.08895"
 code: https://github.com/sudsho/vla-goal-representation
 related:
@@ -101,6 +101,25 @@ flowchart TD
 - **监控不必依赖内部激活（§4）：** 外部的 DINOv2 图像特征加词袋指令编码的探针与层 32 探针 within-pair 差 +0.02（CI [−0.02, +0.06]），内部访问未显示可检测增益。
 - **否定场景下监控无用（§4）：** 目标读出对违规与停滞都报警（FA 1.00），作者认为不优于「not」关键词规则。
 - **复现（附录 A、仓库 README）：** 代码、计划、逐 episode 摘要与分析输出公开（GitHub + Zenodo）；CPU 脚本可重算数字、表 1 与图；GPU 实验用单张 RTX A6000，每个 rollout worker 约 16 GB 显存；原始 rollout 约 29 GB 未随仓库提供。本页未运行任何代码。
+
+### 源码运行时序图
+
+对应官方仓库 [`sudsho/vla-goal-representation@9b99448`](https://github.com/sudsho/vla-goal-representation/tree/9b99448)（核心分析模块 `code/alib.py` 与分析入口 `code/analyze_c0.py`、`code/analyze_decoupled.py`、`code/analyze_v3.py`）。以下按核对源码展示 LIBERO-Goal 隐藏状态分析与激活定位时序：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as 分析脚本入口
+    participant Lib as "code/alib.py (load_run / exec_goal)"
+    participant C0 as "code/analyze_c0.py"
+    participant Dec as "code/analyze_decoupled.py"
+
+    Dev->>C0: 运行 C0 基准轨迹目标混淆与早解码分析
+    C0->>Lib: load_run() 加载采样轨迹的 H 隐藏状态、logits 与 objpos
+    Lib->>Lib: exec_goal() 按谓词保持步数标记实际执行的目标编号 y_exec
+    C0-->>Dev: 统计指令目标与 y_exec 错配率及输出 results/c0.json
+    Dev->>Dec: 进一步在指定层运行激活补丁/导向向量重定位目标表征
+```
 
 ## 与其他工作对比
 

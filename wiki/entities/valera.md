@@ -13,6 +13,8 @@ related:
   - ../entities/humanoid-robot.md
   - ../entities/open-source-humanoid-hardware.md
   - ../overview/open-source-buildable-humanoids-19-technology-map.md
+original:
+  - ../../sources/repos/valera.md
 sources:
   - ../../sources/repos/valera.md
   - ../../sources/blogs/wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md
@@ -52,7 +54,7 @@ summary: "Valera 是 GoodLancer 团队维护的开源软硬件社交机器人，
 - **README / 核查：** README 标语「Open source hardware and software social robot」，项目由 GoodLancer 团队管理，文档在 readthedocs，LICENSE 为 MIT。
 - **差异与保留：** **文章归入人形机器人清单，README 称其为社交机器人**，未称人形；价格与 STL 细节来自文章，未核实。
 
-## 机制与架构图
+## 核心原理与机制：机制与架构图
 
 ```mermaid
 flowchart LR
@@ -62,6 +64,18 @@ flowchart LR
     SW --> Target
     Target --> Note["口径差异: 公众号归入人形清单 vs README 称为社交机器人"]
 ```
+
+## 工程实践
+
+- **部署与复用边界：** 该节点当前无可独立执行的官方源码入口；工程对照应结合原文公开协议、评测条件与关联组件核验。
+
+### 源码运行时序图
+
+**不适用**：官方仓库 `goodlancer-org/valera`（commit `439fb29`）经核对仅含多语言 Markdown 文档与 3D 硬件文件（`code_file_count=0`），无可运行软硬件控制代码入口。
+
+## 局限与风险
+
+- **局限与风险：** 本条目基于当前可公开访问的一手资料与策展归档编译，具体参数、接口开放度与长期维护状态仍以官方后续发布为准。
 
 ## 关联页面
 
@@ -76,3 +90,8 @@ flowchart LR
 - [valera.md](../../sources/repos/valera.md)
 - [wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md](../../sources/blogs/wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md)
 - [原文（微信公众号）](https://mp.weixin.qq.com/s/UUwUAcKdVrlo-N60Oar3Xg)
+
+## 推荐继续阅读
+
+- <https://github.com/goodlancer-org/valera>
+- <https://mp.weixin.qq.com/s/UUwUAcKdVrlo-N60Oar3Xg>

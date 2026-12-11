@@ -10,6 +10,8 @@ related:
   - ../overview/tro-manip-category-03-video-pretraining.md
   - ../methods/mimic-video.md
   - ../methods/behavior-cloning.md
+original:
+  - ../../sources/papers/tro_manip_survey_04_g3m.md
 sources:
   - ../../sources/papers/tro_manip_survey_04_g3m.md
   - ../../sources/blogs/wechat_shenlan_tro_manip_5_papers_survey.md
@@ -76,6 +78,14 @@ flowchart LR
     D --> E["映射输出跨本体机器人控制动作"]
 ```
 
+## 工程实践
+
+- **部署与复用边界：** 该节点当前无可独立执行的官方源码入口；工程对照应结合原文公开协议、评测条件与关联组件核验。
+
+### 源码运行时序图
+
+**不适用**：已核对当前来源归档，项目未提供经核验的可运行官方开源代码仓库与启动入口。
+
 ## 结论
 
 **G3M 用「图」当中介，把无动作标签的人类视频接进机器人策略：真正被迁移的是物体与交互的空间关系，而不是像素或本体特定的关节细节。**
@@ -85,8 +95,7 @@ flowchart LR
 - 边界要说清：图预训练只提供 **结构化条件**，下游策略的 sim-to-real 与接触鲁棒性仍需单独工程化，不会因预训练自动获得。
 - 命名上 G3M 与 CVPR 2025 的 GraphMimic 是同一研究线的期刊/会议版本，本库以 T-RO 版 **G3M** 为主条目，指标口径以期刊版为准。
 
-## 常见误区
-
+## 常见误区与局限
 1. **G3M ≠ GraphMimic 重复节点**：同一研究线的期刊/会议版本；wiki 以 T-RO **G3M** 为主，GraphMimic 在此交叉引用。
 2. 图预训练提供 **结构化条件**，不替代下游策略本身的 sim-to-real 与接触鲁棒性工程。
 

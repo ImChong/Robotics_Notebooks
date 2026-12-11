@@ -106,6 +106,10 @@ flowchart TB
 | 设计分析 | Humanoid：名义关节位与增益、足缩小，仅复制增益使回报 5.8 → 12.5；Golem：动作缩放 −12.2%、P −4.1%、D +4.4%；Go2：后腿关节轴、足几何、前髋 / 小腿速度限；无单一参数组可解释全部提升 | §4.3，附录 H，Fig 12 |
 | 部分机型 | 高个人形（如 Fourier GR1 T2）优化后变矮、变宽、更紧凑，作者推测有利稳定并更接近人形训练分布 | §4.3，Fig 2 |
 
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2606.00702 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
+
 ## 评测证据与清单说法的对比核对
 
 清单（Berseth CoRL 2026 阅读清单，P0 Spotlight，第 025 篇；其摘要作者自述由 LLM 据摘要起草）一句话摘要：*Trains one multi-embodiment value function, then uses its gradients as a differentiable surrogate to optimize robot designs without new RL loops.*

@@ -12,6 +12,9 @@ related:
   - ./crocoddyl.md
   - ../queries/mpc-solver-selection.md
   - ../comparisons/mpc-vs-rl.md
+original:
+  - ../../sources/repos/ocs2.md
+  - ../../sources/sites/ocs2-official-docs.md
 sources:
   - ../../sources/repos/ocs2.md
   - ../../sources/sites/ocs2-official-docs.md

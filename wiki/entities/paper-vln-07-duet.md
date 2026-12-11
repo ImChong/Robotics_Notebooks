@@ -3,13 +3,15 @@
 type: entity
 tags: [paper, vln, vln-survey, navigation, embodied-ai, inria]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-11
 arxiv: "2202.11742"
 summary: "在线拓扑建图 + 粗粒度全局规划与细粒度局部动作编码动态融合，双尺度图 Transformer 输出决策。"
 related:
   - ../overview/vln-10-papers-technology-map.md
   - ../overview/vln-category-02-algorithm-frameworks.md
   - ../tasks/vision-language-navigation.md
+original:
+  - ../../sources/papers/vln_survey_07_duet.md
 sources:
   - ../../sources/papers/vln_survey_07_duet.md
   - ../../sources/blogs/wechat_shenlan_vln_10_papers_survey.md
@@ -93,7 +95,32 @@ flowchart TD
 - 本页为 **02 算法框架**（#07/10）的清单索引条目；量化 benchmark、消融与实机指标以原文 PDF / 项目页为准。
 - 成绩取自离散图设定，不能直接迁移到连续环境（VLN-CE），benchmark 提升也不等于真机部署。
 
-## 常见误区
+## 工程实践
+
+### 源码运行时序图
+
+对应官方仓库 [`cshizhe/VLN-DUET@93e8b23`](https://github.com/cshizhe/VLN-DUET/tree/93e8b23)（入口脚本 `map_nav_src/r2r/main_nav.py`、双尺度图智能体 `GMapNavAgent` in `agent.py` 及拓扑图模块 `models/graph_utils.py`、`models/model.py`）。以下按核对源码展示全局-局部双尺度图导航运行链：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor CLI as "map_nav_src/r2r/main_nav.py"
+    participant Env as "R2RNavBatch / ImageFeaturesDB"
+    participant Agent as "r2r_src/agent.py (GMapNavAgent)"
+    participant Graph as "models/graph_utils.py (GraphMap)"
+    participant Net as "models/model.py (VLNBert + Critic)"
+
+    CLI->>Env: build_dataset() 加载指令、连接图与全景图像特征
+    CLI->>Agent: 初始化 GMapNavAgent (VLNBert + Critic)
+    loop 回合每一步
+        Env-->>Agent: 提供当前观测节点与相邻候选视点
+        Agent->>Graph: 更新实时拓扑地图 (已访问节点 + 未探索幽灵节点)
+        Agent->>Net: 粗粒度全局图注意力 + 细粒度当前视野局部注意力融合打分
+        Net-->>Agent: 输出动作规划 (回溯远端节点或局部前行)
+    end
+```
+
+## 常见误区与局限
 
 1. VLN benchmark 提升不等于真机部署；连续环境 (VLN-CE) 与离散图设定不可直接混比。
 
@@ -102,7 +129,7 @@ flowchart TD
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 与其他页面的关系
+## 关联页面与关系
 
 - 技术地图：[vln-10-papers-technology-map.md](../overview/vln-10-papers-technology-map.md)
 - 分类 hub：[vln-category-02-algorithm-frameworks.md](../overview/vln-category-02-algorithm-frameworks.md)

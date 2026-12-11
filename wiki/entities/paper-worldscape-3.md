@@ -62,6 +62,8 @@ flowchart LR
 
 按场景版本记录编辑，分开测量校验耗时、物理步时、画面吞吐及跨视角状态一致性。以下是固定提交中**公开白盒浏览器预览**的源码时序，不是论文物理服务或神经推理流程。
 
+### 源码运行时序图
+
 ```mermaid
 sequenceDiagram
     participant UI as index.html

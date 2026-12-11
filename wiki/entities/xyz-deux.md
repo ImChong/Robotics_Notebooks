@@ -2,7 +2,7 @@
 type: entity
 tags: [service-robot, mobile-manipulation, semi-humanoid, dexterous-hand, data-glove, teleoperation, imitation-learning, physical-ai, xyz-corp, closed-source]
 status: complete
-updated: 2026-12-08
+updated: 2026-12-11
 code: https://github.com/xyz-brainx/deux_description
 related:
   - ../tasks/teleoperation.md
@@ -127,6 +127,23 @@ flowchart TB
 | 采数对照 | 要 **跨机器人迁移** → [HandUMI](./handumi.md) / UMI 族；要 **与三指手严格对齐的手套流** → 读 DEUX/Glove X 主张并假设数据锁定在该 embodiment |
 | 部署接口 | 产品页仅保证 **ROS 2 / Python / DEUX Controller** 叙事；开源仓 [`xyz-brainx/deux_description`](https://github.com/xyz-brainx/deux_description) 含 ROS 2 Jazzy URDF/xacro 与 RViz 可视化，无策略控制源码 |
 | 源码运行时序图 | **不适用**（仅机械 URDF/RViz 描述包开源，BrainX 策略训练与真机控制仓未公开） |
+
+### 源码运行时序图
+
+对应官方描述仓库 [`xyz-brainx/deux_description@61d0956`](https://github.com/xyz-brainx/deux_description/tree/61d0956)（提供 ROS 2 启动文件 `launch/deux.launch.py` 与 `launch/gazebo.launch.py`、URDF/xacro 与网格模型）。注意：该仓库为建模与可视化描述包，不含商业 Brain X VLA 模型权重。以下按 launch 文件展示仿真拉起链路：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as ROS 2 用户
+    participant Launch as "launch/deux.launch.py / gazebo.launch.py"
+    participant Xacro as "robot_state_publisher + xacro 解析"
+    participant Sim as "RViz2 / Gazebo 仿真世界"
+
+    Dev->>Launch: ros2 launch deux_description gazebo.launch.py
+    Launch->>Xacro: 展开 DEUX 半人形移动双臂 URDF/xacro 为完整 robot_description
+    Launch->>Sim: 启动 Gazebo 环境、spawn 机器人实体并发布 TF 关节变换树
+```
 
 ## 局限与风险
 

@@ -54,7 +54,7 @@ summary: "ROBOTIS MINI 在文中被描述为基于 DYNAMIXEL XL-320 的紧凑人
 - **README / 核查：** ROBOTIS-GIT/emanual 与 japonophile/darwin 经 git ls-remote 均可达；darwin 仓库 README 为「Darwin Mini」的 CoppeliaSim（V-REP）场景搭建说明，MIT 许可，最近提交 2020-06-20。emanual 为大型文档仓库，本次未克隆、未核对 mini 页面内容。
 - **差异与保留：** 官方设计文件的开放范围与许可未核实；darwin 仓库是 Darwin Mini 仿真示例，是否等同于 ROBOTIS MINI 的社区示例以文章为准。
 
-## 机制与架构图
+## 核心原理与机制：机制与架构图
 
 ```mermaid
 flowchart LR
@@ -62,6 +62,18 @@ flowchart LR
     H --> P["编程工具与 ROS 二次开发"]
     E --> S["社区仿真示例 (japonophile/darwin CoppeliaSim)"]
 ```
+
+## 工程实践
+
+- **部署与复用边界：** 该节点当前无可独立执行的官方源码入口；工程对照应结合原文公开协议、评测条件与关联组件核验。
+
+### 源码运行时序图
+
+**不适用**：`ROBOTIS-GIT/emanual` 为官方文档与 CAD 资产托管库，社区引用示例仅作演示对照，本硬件套件无独立的单一可执行策略训练主仓。
+
+## 局限与风险
+
+- **局限与风险：** 本条目基于当前可公开访问的一手资料与策展归档编译，具体参数、接口开放度与长期维护状态仍以官方后续发布为准。
 
 ## 关联页面
 
@@ -76,3 +88,9 @@ flowchart LR
 - [robotis_mini.md](../../sources/repos/robotis_mini.md)
 - [wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md](../../sources/blogs/wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md)
 - [原文（微信公众号）](https://mp.weixin.qq.com/s/UUwUAcKdVrlo-N60Oar3Xg)
+
+## 推荐继续阅读
+
+- <https://github.com/ROBOTIS-GIT/emanual>
+- <https://github.com/japonophile/darwin>
+- <https://mp.weixin.qq.com/s/UUwUAcKdVrlo-N60Oar3Xg>

@@ -56,6 +56,10 @@ flowchart LR
 
 文章所述的项目特征：提供 FreeCAD 工程 MCP，包括参数扫描、绘图/渲染和可选 CAE 交接；交接可涉及 defeaturing、材料/边界标签以及 Elmer、CalculiX、OpenFOAM、DEM。
 
+### 源码运行时序图
+
+**不适用**：仓库 `tessalabs-space/freecad-mcp` 经 `git clone` 核对返回 HTTP 404（Repository not found），无法读取 MCP Server 源码。
+
 ## 局限与风险
 
 CAE 交接是可选能力且依赖外部软件；边界标签和缺陷简化需要领域专家确认。

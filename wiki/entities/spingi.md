@@ -3,12 +3,14 @@ type: entity
 title: Spingi（Unitree G1 分层物理 Agent 原型）
 tags: [embodied-agent, humanoid, unitree-g1, mujoco, task-planning, robot-safety]
 status: complete
-updated: 2026-10-05
+updated: 2026-12-11
 related:
   - ./unitree-g1.md
   - ./mujoco.md
   - ../concepts/robot-safety-state-machine.md
   - ../concepts/lerobot-dataset-v3.md
+original:
+  - ../../sources/repos/spingi.md
 sources:
   - ../../sources/repos/spingi.md
   - ../../sources/sites/spingi-viewer.md
@@ -104,6 +106,27 @@ make demo-sim
 | 急停 | 阅读 [ADR-0011](https://github.com/ceccode/spingi/blob/main/adr/0011-robot-time-and-terminal-estop.md)；真实机器人仍需硬件 SDK command timeout |
 | 运行记录 | 以 [Episode Format](https://github.com/ceccode/spingi/blob/main/docs/episode-format.md) 为 Runtime/Viewer 交换契约 |
 | 开源状态 | Runtime 与 Viewer 源码已公开；没有真机 adapter，也没有随仓库发布的模型权重或训练数据集 |
+
+### 源码运行时序图
+
+对应官方仓库 [`ceccode/spingi@75a4b08`](https://github.com/ceccode/spingi/tree/75a4b08)（核心入口 `spingi run`、`runtime/scripts/record_samples.py`、`runtime/spingi/adapters/sim_mujoco/{adapter,locomotion}.py`）。以下按核对源码展示 MuJoCo 物理模式（G1/Go2）策略步进循环：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor CLI as "runtime/scripts/record_samples.py / spingi run"
+    participant Sess as "spingi.session (run_session)"
+    participant Adapt as "sim_mujoco/adapter.py (SimAdapter)"
+    participant Loco as "sim_mujoco/locomotion.py (NumPy MLP + 200Hz PD)"
+
+    CLI->>Sess: 传入 SessionConfig (plan/scene/robot=g1|go2, locomotion="physics")
+    Sess->>Adapt: 初始化 MuJoCo 场景、RobotProfile 与相机渲染
+    loop 每 20ms 策略步 (50Hz) / 内部 200Hz PD
+        Adapt->>Loco: 读取角速度/重力/关节角速度及上一动作生成观测向量
+        Loco-->>Adapt: 纯 NumPy 前向 policy.npz 推理关节目标并在 MuJoCo 执行 PD 追踪
+        Adapt-->>Sess: 记录头戴相机帧、里程计漂移与事件录像
+    end
+```
 
 ## 与相邻系统的区别
 

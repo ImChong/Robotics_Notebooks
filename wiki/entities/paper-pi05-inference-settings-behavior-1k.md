@@ -15,6 +15,8 @@ related:
   - ../methods/imitation-learning.md
   - ../methods/diffusion-policy.md
   - ../overview/embodied-station-2026-10-30-28-papers-technology-map.md
+original:
+  - ../../sources/papers/pi05_inference_settings_behavior_1k_arxiv_2610_37917.md
 sources:
   - ../../sources/papers/pi05_inference_settings_behavior_1k_arxiv_2610_37917.md
   - ../../sources/sites/pi05-inference-settings-behavior-1k.md
@@ -81,6 +83,10 @@ flowchart TD
 
 - 横向索引见 [进度奖励、接触监督与规划验证：具身智能小站 10-30 期 28 篇阅读坐标](../overview/embodied-station-2026-10-30-28-papers-technology-map.md)；同 arXiv 不重复造页。
 
+## 工程实践
+
+- **部署与复现提示：** 使用本节点方法或资产前，请对照「参考来源」及关联页面核实代码/权重开放状态、评测设定与硬件约束。
+
 ## 结论
 
 **VLA 的推理技巧能否跨家务任务成立：部分常用技巧不能稳定迁移，观察结果时要把策略状态与时间预算一起考虑。**
@@ -88,6 +94,10 @@ flowchart TD
 1. 开源边界：**项目页未列 GitHub** — 项目页未列本文评测代码；页面链接的 IliaLarchenko/behavior-1k-solution 是被微调的挑战赛冠军方案（经 git ls-remote 可达），不是本文代码。
 2. 核心机制：在 BEHAVIOR-1K 全部百项任务上配对比较动作执行长度、播放速度和去噪步数。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
+
+## 局限与风险
+
+- **适用边界：** 本页归纳受限于所引用原始论文、文档或开源仓库在入库时点披露的实验范围与实现公开度，跨任务/跨平台外推需补充独立验证。
 
 ## 关联页面
 

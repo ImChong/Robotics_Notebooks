@@ -1,4 +1,6 @@
 # villa-X: Enhancing Latent Action Modeling in VLA
+- **核对范围：** 已提取并通读 arXiv:2507.23682 PDF 全文（`pdftotext`，77427 字符），核对核心方法、实验设定及开源/代码状态。
+- **通读：** 已完成
 
 > 来源归档（ingest · 深蓝世界模型 15 项目 第 05/15）
 

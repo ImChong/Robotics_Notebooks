@@ -3,11 +3,13 @@ type: entity
 title: Robot Native Engine（RNE）
 tags: [simulation, physics-engine, deterministic-simulation, sensors, ros2, sim2real, humanoid]
 status: complete
-updated: 2026-10-05
+updated: 2026-12-11
 related:
   - ./mujoco.md
   - ./isaac-sim.md
   - ../concepts/sim2real.md
+original:
+  - ../../sources/repos/robot-native-engine.md
 sources:
   - ../../sources/repos/robot-native-engine.md
 code: https://github.com/rsasaki0109/RobotNativeEngine
@@ -61,7 +63,7 @@ flowchart LR
   G --> J["Python 接口或可选 ROS 2 adapter"]
 ```
 
-## 能力与复现路径
+## 工程实践与复现路径
 
 | 能力 | 仓库入口 | 适合核查的内容 |
 |------|----------|----------------|
@@ -90,6 +92,27 @@ RNE 的公开代码、仿真场景和文档已经可用；我没有找到独立�
 仓库展示的 G1 backflip 是仿真轨迹，文档说明控制参数来自搜索而非 RL，且该结果不能作为硬件能力证据。G1 前向步态示例也有严格条件：资料指出额外的极小髋偏航力矩即可导致跌倒，因此不能把它写成可转向或可部署的 locomotion policy。
 
 Go2 开门文档中报告的 0.058 m RMS 是特定场景的定位误差；Mid-360 模型参考真实 Go2 记录拟合，但这些指标不等于通用硬件精度。ROS 2 adapter 的存在也不等于已验证某一款机器人、驱动或实时控制链路。
+
+### 源码运行时序图
+
+对应官方 Rust 工作空间 [`rsasaki0109/RobotNativeEngine@3a9c9a0`](https://github.com/rsasaki0109/RobotNativeEngine/tree/3a9c9a0)（核心 crate `crates/rne_ecs` / `rne_world` / `rne_physics*` / `rne_render_wgpu` 与可选 ROS 2 桥 `adapters/ros2/rne_ros2_bridge/nav_node.py`）。以下按核对源码展示无头物理核与 ROS 2 桥接运行链：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Core as "Rust RNE Workspace (rne_ecs + rne_world)"
+    participant Phys as "rne_physics_native / rne_physics_mujoco"
+    participant Render as "rne_render_wgpu (3DGS / 合成传感器)"
+    participant Bridge as "adapters/ros2/rne_ros2_bridge/nav_node.py"
+    participant Nav2 as "外部 ROS 2 / Nav2 节点"
+
+    Core->>Phys: 推进确定性物理与接触步 (无渲染依赖)
+    opt 开启视觉/传感器或回放渲染
+        Core->>Render: 读取世界状态在 wgpu 下生成相机/LiDAR/3DGS 观测
+    end
+    Nav2->>Bridge: 发送 /cmd_vel 或 NavigateToPose Action 目标
+    Bridge-->>Nav2: 周期发布 /clock、/odom、/tf、/scan 与 /map 话题
+```
 
 ## 局限与风险
 

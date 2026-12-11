@@ -33,6 +33,8 @@ related:
   - ../entities/unitree-g1.md
   - ../tasks/locomotion.md
   - ../tasks/humanoid-locomotion.md
+original:
+  - ../../sources/papers/hil_hybrid_imitation_learning_arxiv_2505_12619.md
 sources:
   - ../../sources/papers/hil_hybrid_imitation_learning_arxiv_2505_12619.md
   - ../../sources/sites/hil-project.md

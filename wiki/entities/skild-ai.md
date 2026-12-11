@@ -100,6 +100,10 @@ flowchart TB
 | 复现 ICL | 用开源 one-shot IL / [RoboTTT](./paper-robottt-test-time-training-vla-context.md) / SynthICL；S1 只提供评测轴（已见 vs 未见、短程 vs 10 min） |
 | LocoFormer 代码 | 官方未开源；[lucidrains/locoformer](https://github.com/lucidrains/locoformer) 是社区 WIP，非官方配方 |
 
+### 源码运行时序图
+
+**不适用**：已核对官方站点或技术博客，该项目当前属于闭源研发/商业产品路线，未公开源码、权重或训练脚本。
+
 ## 局限与风险
 
 - 官方有分层控制、视觉运动、跨形态适应等多篇技术博客；S1 完整训练配方仍未披露。

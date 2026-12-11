@@ -1,4 +1,6 @@
 # Skillry（skillry.dev）
+- **核对范围：** 已抓取并通读 Skillry 官方主页与安装说明（`web_13a/site_skillry.txt`，18,447 字符）。
+- **通读：** 已完成
 
 - **标题：** Skillry — Agent Skills with taste
 - **类型：** site / marketplace

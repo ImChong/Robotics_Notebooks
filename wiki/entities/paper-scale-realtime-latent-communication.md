@@ -79,7 +79,26 @@ flowchart TD
 ## 工程实践
 
 - **输入前提：** 需要发送端与接收端都用同一套编码器 / 隐 token 格式，接收端维护并确认参考状态，发送端维护对方状态版本（§4.3、§4.4）。
-- **代码：** 匿名评审仓库，README 称含 `method/scale/`（特征选择、调度、状态复用）、`benchmark/`（共享模拟器与三个基准的适配和 `results.csv`）、`tests/`；README 自述 demo 在合成特征上运行，不复现论文精度表，完整神经网络实验需要外部数据集、权重与特征缓存，未随仓库提供。本页只静态读了 README，未运行、未核对 CSV 与论文表是否一致。
+- **代码：** 匿名评审仓库（[SCALE-4E80](https://anonymous.4open.science/r/SCALE-4E80/)），含 `method/scale/`（特征选择、调度、状态复用）、`benchmark/`（`demo.py`、`replay.py` 与 CooperScene / OPV2V / LIBERO 适配及 `results.csv`）、`tests/`；README 自述 `benchmark/demo.py` 在合成特征上运行、不复现论文精度表，完整神经网络实验依赖外部数据集、权重与特征缓存。本页静态核对 `README.md`、`benchmark/demo.py`、`benchmark/replay.py` 与 `method/scale/check_allocator.py`，未本地执行。
+
+### 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    participant CLI as benchmark/demo.py (main)
+    participant Replay as benchmark/replay.py (run)
+    participant Scale as scale.factory (rep/scheduler/receiver)
+    participant Engine as benchmark_common.Engine
+    CLI->>CLI: fixture() 生成合成消息/任务/隐特征 [C,H,W]
+    CLI->>Replay: run(messages, jobs, features, bandwidth_bps, method='scale')
+    Replay->>Scale: 构建 representation(patch)、scheduling 与 receiver 编解码器
+    Replay->>Engine: Engine(CapacityProcess.fixed(bps), rep, scheduler, receiver).run(...)
+    Engine->>Scale: 按 EDF 截止时间与 token 边际收益/代价分配 K_i 并回放传输
+    Engine-->>Replay: 返回 data/control_wire_bytes 与每消息 on_time 状态
+    Replay-->>CLI: 汇总各任务 on_time_percent 并输出 JSON 统计
+```
+
+图依据：`SCALE-4E80` 匿名仓库 `benchmark/demo.py`、`benchmark/replay.py`（`main()` -> `fixture()` -> `run()`）及 `method/scale/check_allocator.py`（`scale.scheduler.allocate()` 校验）。
 
 ## 评测与结果
 
@@ -144,7 +163,7 @@ flowchart TD
 
 - [sources/papers/scale-realtime-latent-communication_arxiv_2611_08390.md](../../sources/papers/scale-realtime-latent-communication_arxiv_2611_08390.md)：原文通读归档（核对范围见该文件）
 - [arXiv PDF v1](https://arxiv.org/pdf/2611.08390v1)
-- [匿名代码仓库](https://anonymous.4open.science/r/SCALE-4E80/)：只读 README，未运行
+- [匿名代码仓库](https://anonymous.4open.science/r/SCALE-4E80/)：静态核对 `README.md`、`benchmark/demo.py`、`benchmark/replay.py`、`method/scale/check_allocator.py`，未执行
 
 ## 推荐继续阅读
 

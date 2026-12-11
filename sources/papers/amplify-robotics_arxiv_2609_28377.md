@@ -1,4 +1,6 @@
 # Amplify: A Lightweight Library for Reproducible Nonlinear Programming Problems in Robotics
+- **核对范围：** 已提取并通读 arXiv:2609.28377 PDF 全文（`pdftotext`，114761 字符），核对核心方法、实验设定及开源/代码状态。
+- **通读：** 已完成
 
 > 来源：[具身智能小站 · 13 篇盘点](../../sources/blogs/wechat_embodied_13_papers_forgetmimic_2026-09-24.md)（2026-09-24）
 

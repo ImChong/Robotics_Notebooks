@@ -139,6 +139,10 @@ flowchart TB
 - **开源状态：** 确认未开源，论文无代码承诺；制造与复现依赖 Science Robotics 论文 Methods 与 SI Video。
 - **源码运行时序图：** 不适用（无公开可运行代码）。
 
+### 源码运行时序图
+
+**不适用**：*Science Robotics* 论文及官方补充材料未开源可执行源码仓库，硬件制作与实验依赖论文 Methods。
+
 ## 参考来源
 
 - [深蓝AI：近五年 Science Robotics 中国顶尖高校盘点](../../sources/blogs/wechat_shenlan_scirobotics_china_top3_2026-07-02.md)

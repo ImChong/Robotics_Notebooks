@@ -7,6 +7,8 @@ arxiv: "2608.02385"
 related:
   - ../tasks/loco-manipulation.md
   - ../overview/humanoid-motion-intelligence-day3-motion-tracking-wbc.md
+original:
+  - ../../sources/papers/stablemimic_arxiv_2608_02385.md
 sources:
   - ../../sources/papers/stablemimic_arxiv_2608_02385.md
 summary: "StableMimic 以跟踪专家、恢复专家和本体感觉门控统一处理人形动作跟踪、跌倒后恢复及当前命令重获。"
@@ -25,6 +27,10 @@ StableMimic 以跟踪专家、恢复专家和本体感觉门控统一处理人�
 | WBC | Whole-Body Control | 全身协调控制 |
 | RL | Reinforcement Learning | 强化学习策略训练 |
 | G1 | Unitree G1 Humanoid | 相关论文的真机平台 |
+
+## 为什么重要
+
+- StableMimic 以跟踪专家、恢复专家和本体感觉门控统一处理人形动作跟踪、跌倒后恢复及当前命令重获。
 
 ## 流程总览
 
@@ -66,6 +72,14 @@ flowchart TB
 
 结果依赖训练覆盖、机器人配置、传感器和论文中的任务协议。文章摘要可辅助定位；定量结果与代码开放状态应以论文和官方项目页为准。
 
+## 工程实践
+
+- **部署与复用边界：** 该节点当前无可独立执行的官方源码入口；工程对照应结合原文公开协议、评测条件与关联组件核验。
+
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2608.02385 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
+
 ## 结论
 
 - 部署时 Actor 只看实时命令和本体历史；get-up 参考、相位和恢复标志只在训练中使用。
@@ -76,7 +90,6 @@ flowchart TB
 
 - [平衡恢复任务](../tasks/balance-recovery.md)
 - [Day 3：动作跟踪与全身控制](../overview/humanoid-motion-intelligence-day3-motion-tracking-wbc.md)
-
 
 ## 参考来源
 

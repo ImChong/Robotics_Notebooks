@@ -14,6 +14,8 @@ related:
   - ../overview/vla-open-source-repro-landscape-2025.md
   - ../methods/vla.md
   - ../tasks/loco-manipulation.md
+original:
+  - ../../sources/sites/waytoagi-feishu-wiki.md
 sources:
   - ../../sources/sites/waytoagi-feishu-wiki.md
   - ../../sources/raw/feishu_waytoagi_wiki_home_2026-07-26.md
@@ -44,7 +46,7 @@ summary: "WaytoAGI（通往 AGI 之路）是中文开源 AI 飞书知识库与�
 2. **与本库互补而非重复**：WaytoAGI 强在**大众可读的转载与活动组织**；本库强在**方法机制、开源核查与交叉引用**。同一篇 LeVERB / EgoVLA，应以本库实体为准。
 3. **硬件栏目可当「雷达」**：`AI硬件` 子树把综述、厂商资料、VLA/人形论文标题聚在一处，便于发现待 ingest 线索，而不是直接当 SOTA 排名。
 
-## 核心结构
+## 核心原理与机制：核心结构
 
 ```mermaid
 flowchart TB
@@ -87,6 +89,10 @@ flowchart TB
 | **核对开源与复现** | 不要停在飞书转载页；回本库实体的 `sources/repos` / 项目页核查 |
 | **宇树硬件信息** | 以 [unitree.com](https://www.unitree.com/) / [GitHub unitreerobotics](https://github.com/unitreerobotics) 为准 |
 | **对比真机数据社区** | 需要可下载轨迹时看 [OpenLET](./openlet.md)，不要与 WaytoAGI 文档库混淆 |
+
+### 源码运行时序图
+
+**不适用**：WaytoAGI 为中文开源知识库与社区导航门户（已核对飞书归档索引），本身非软件运行仓库。
 
 ## 局限与风险
 

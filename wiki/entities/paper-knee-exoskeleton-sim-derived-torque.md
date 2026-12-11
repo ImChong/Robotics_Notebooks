@@ -13,6 +13,8 @@ related:
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
   - ../overview/embodied-station-2026-11-03-49-papers-technology-map.md
+original:
+  - ../../sources/papers/knee_exoskeleton_sim_derived_torque_arxiv_2610_41981.md
 sources:
   - ../../sources/papers/knee_exoskeleton_sim_derived_torque_arxiv_2610_41981.md
   - ../../sources/repos/knee_exoskeleton_sim_derived_torque.md
@@ -79,6 +81,10 @@ sequenceDiagram
 
 - 横向索引见 [动作感知量化、失败定位与可验证自主：具身智能小站 11-03 期 49 篇阅读坐标](../overview/embodied-station-2026-11-03-49-papers-technology-map.md)；同 arXiv 不重复造页。
 
+## 工程实践
+
+- **部署与复现提示：** 使用本节点方法或资产前，请对照「参考来源」及关联页面核实代码/权重开放状态、评测设定与硬件约束。
+
 ## 结论
 
 **用仿真训练外骨骼辅助控制：减少硬件数据依赖：由肌骨仿真生成训练信号，再蒸馏为仅使用机载传感器的力矩估计器；七名健康参与者的下蹲结果不能外推至康复人群。**
@@ -86,6 +92,10 @@ sequenceDiagram
 1. 开源边界：**已开源** — 仓库可达（git ls-remote）。
 2. 核心机制：从肌骨仿真提取膝关节力矩并蒸馏成传感器估计器，减少新硬件专门采集训练数据的需求。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
+
+## 局限与风险
+
+- **适用边界：** 本页归纳受限于所引用原始论文、文档或开源仓库在入库时点披露的实验范围与实现公开度，跨任务/跨平台外推需补充独立验证。
 
 ## 关联页面
 

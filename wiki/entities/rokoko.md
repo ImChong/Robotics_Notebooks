@@ -8,6 +8,8 @@ related:
   - ../concepts/motion-retargeting.md
   - ../queries/humanoid-robot-data-collection-landscape.md
   - ../tasks/teleoperation.md
+original:
+  - ../../sources/blogs/leoinai_humanoid_robot_datacollection_2026-09-06.md
 sources:
   - ../../sources/blogs/leoinai_humanoid_robot_datacollection_2026-09-06.md
 ---
@@ -43,7 +45,7 @@ sources:
 | **新定位** | 人形/机器人训练数据采集（Substack 2026-09 产业观察） |
 | **开源** | 商业产品；非开放权重/数据集 |
 
-## 机制与架构图
+## 核心原理与机制：机制与架构图
 
 ```mermaid
 flowchart LR
@@ -51,6 +53,18 @@ flowchart LR
     E --> R["Motion Retargeting (处理骨架比例与关节限位)"]
     R --> I["模仿学习 (IL) 人形/机器人示范训练数据"]
 ```
+
+## 工程实践
+
+- **部署与复用边界：** 该节点当前无可独立执行的官方源码入口；工程对照应结合原文公开协议、评测条件与关联组件核验。
+
+### 源码运行时序图
+
+**不适用**：硬件产品或商业传感系统，公开资料中未提供开源控制固件、SDK 或可运行算法仓库。
+
+## 局限与风险
+
+- **局限与风险：** 本条目基于当前可公开访问的一手资料与策展归档编译，具体参数、接口开放度与长期维护状态仍以官方后续发布为准。
 
 ## 关联页面
 
@@ -62,3 +76,7 @@ flowchart LR
 ## 参考来源
 
 - [LeoInAI Substack 摘录](../../sources/blogs/leoinai_humanoid_robot_datacollection_2026-09-06.md)
+
+## 推荐继续阅读
+
+- [leoinai_humanoid_robot_datacollection_2026-09-06.md](../../sources/blogs/leoinai_humanoid_robot_datacollection_2026-09-06.md)

@@ -90,6 +90,10 @@ HuMeGo 包含六项仿真和六项真实 Unitree G1 任务。论文摘要报告�
 - 物体 token 同时带入外观、几何和时间信息，帮助策略区分“看到过什么”与“何时发生”。
 - 应分别评估物体跟踪、关键帧选择、记忆读取与最终任务成功率，定位记忆模块的失败来源。
 
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2610.31166 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
+
 ## 结论
 
 **WholeBodyMem 的要点是「记住与目标物体相关的事件」而非「堆更多帧」；摘要报告的成功率提升幅度较大，但只在其定义的 HuMeGo / SIMPLE 任务上成立。**
@@ -123,7 +127,6 @@ HuMeGo 包含六项仿真和六项真实 Unitree G1 任务。论文摘要报告�
 - [Loco-Manipulation](../tasks/loco-manipulation.md)
 - [KEMO](./paper-kemo-event-driven-keyframe-memory-vla.md) — 事件驱动关键帧记忆 VLA
 - [MemER](./paper-memer.md) — 高层关键帧检索 + 低层 VLA
-
 
 ## 推荐继续阅读
 

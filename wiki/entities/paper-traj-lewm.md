@@ -13,6 +13,8 @@ related:
   - ../methods/generative-world-models.md
   - ../concepts/latent-imagination.md
   - ../tasks/manipulation.md
+original:
+  - ../../sources/papers/traj_lewm_arxiv_2608_14125.md
 sources:
   - ../../sources/papers/traj_lewm_arxiv_2608_14125.md
   - ../../sources/repos/traj-lewm.md
@@ -144,6 +146,10 @@ sequenceDiagram
 | [SRD（State–Readout Decoupling）](./paper-state-readout-decoupling.md) | 同生态的正交改动：SRD 改 rollout 载体（减误差累积），Traj-LeWM 改候选评价。两篇互相点名可叠加，但**未做联合实验**，组合收益属待验证 |
 | [CausalVAE WM Plug-in](./paper-causalvae-world-models.md) | 第三个切口：改 latent 因子的因果可识别性。三者分别动 rollout / 打分 / 表征结构，可用来定位自己栈里的瓶颈在哪一环 |
 | [生成式世界模型](../methods/generative-world-models.md) | 范式边界：本文是**非生成式 JEPA 规划**，不重建像素、不做视频预测，也不是 VLA 的替代——与视频 WM 的指标体系不通用 |
+
+## 工程实践
+
+- **部署与复现提示：** 使用本节点方法或资产前，请对照「参考来源」及关联页面核实代码/权重开放状态、评测设定与硬件约束。
 
 ## 结论
 

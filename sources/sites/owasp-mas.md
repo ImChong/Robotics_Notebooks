@@ -1,4 +1,6 @@
 # OWASP Mobile Application Security（mas.owasp.org）
+- **核对范围：** 已抓取并通读 OWASP MAS 官方站点全页（`web_13a/extra_site_owasp_mas.txt`，64,184 字符）。
+- **通读：** 已完成
 
 > 来源归档
 

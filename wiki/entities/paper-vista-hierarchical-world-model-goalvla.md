@@ -87,6 +87,10 @@ flowchart TD
 - **算力与延迟：** 世界模型 34.1B 参数，论文未见推理时延、调用频率或硬件占用的数字。
 - **代码：** 摘要给出项目页 vista-wm.github.io，本次未见代码仓库地址，因此本页 frontmatter 不写 `code:`。
 
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2602.10983 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
+
 ## 评测证据与清单说法的对比核对
 
 清单（Glen Berseth《My CoRL 2026 Reading List》第 076/101 条，P2）对该论文的一句话摘要：「Hierarchical VLA: a pretrained world model generates subgoal images and a VLA executes them, improving OOD generalization.」清单明确说摘要是 LLM 据摘要起草、排序为作者个人兴趣打分，非质量评价。逐项核对：

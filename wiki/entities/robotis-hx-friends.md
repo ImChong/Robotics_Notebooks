@@ -2,7 +2,7 @@
 type: entity
 tags: [robotis, hardware, dynamixel, dexterous-hand, ros2, open-source]
 status: complete
-updated: 2026-10-25
+updated: 2026-12-11
 project_id: robotis-hx-friends
 project: https://docs.robotis.com/docs/systems/hx_friends/
 code: https://github.com/ROBOTIS-GIT/robotis_hand
@@ -12,6 +12,8 @@ related:
   - ./robotis-open-manipulator-line.md
   - ./yale-openhand.md
   - ../tasks/manipulation.md
+original:
+  - ../../sources/repos/robotis-hx-friends.md
 sources:
   - ../../sources/repos/robotis-hx-friends.md
   - ../../sources/repos/robotis-git.md
@@ -40,7 +42,7 @@ sources:
 - **共享执行器生态：** 多款设计使用 XM335；HX2-D01 则展示以 XM430 构成简化夹爪的路线。
 - **模型与软件入口并存：** 官方文档页、URDF 网格与 `robotis_hand` 驱动可分别支持结构检查、仿真和控制开发。
 
-## 核心设计
+## 核心机制与设计
 
 | 型号 | 结构 | 自由度 | 官方模型状态 |
 |------|------|--------|--------------|
@@ -66,6 +68,24 @@ flowchart LR
 2. ROS 2 控制接口与触觉读取参考 [`robotis_hand`](https://github.com/ROBOTIS-GIT/robotis_hand)；具体驱动支持和传感器配置以该仓库当前文档为准。
 3. 在 [Robot Description Gallery Online](https://github.com/ImChong/Robot_Description_Gallery_Online) 可交互比较 HX1-D03、HX3-D11、HX4-D12 的关节模型。
 4. 评估仿真时，确认 URDF 是否包含 collision、惯量和质量数据；文档仓新增三款模型的 URDF 当前缺少这些动力学字段，不能直接当作高保真动力学模型。
+
+### 源码运行时序图
+
+对应官方 ROS 2 驱动仓 [`ROBOTIS-GIT/robotis_hand@63c5a17`](https://github.com/ROBOTIS-GIT/robotis_hand/tree/63c5a17)（硬件/仿真启动脚本位于 `robotis_hand_bringup/launch/hx5_d20_left.launch.py`、`hx5_d20_left_gazebo.launch.py` 及右手机型同构文件）。以下按 ROS 2 launch 入口展示启动链路：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User as 开发者 / ROS 2 Launch
+    participant Bringup as "hx5_d20_left.launch.py / _gazebo.launch.py"
+    participant Desc as "robotis_hand (URDF/Xacro + ros2_control)"
+    participant HW as "真实 HX5-D20 灵巧手 / Gazebo 插件"
+
+    User->>Bringup: ros2 launch robotis_hand_bringup hx5_d20_left.launch.py
+    Bringup->>Desc: 解析左手 20-DoF 模型并加载控制器配置
+    Bringup->>HW: 拉起 controller_manager 与手指关节位置/力矩控制循环
+    HW-->>User: 暴露关节状态话题与标准 ROS 2 控制接口
+```
 
 ## 局限与风险
 

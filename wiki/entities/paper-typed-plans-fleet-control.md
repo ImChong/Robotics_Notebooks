@@ -7,7 +7,7 @@ tags:
   - llm
   - ros2
 status: complete
-updated: 2026-11-11
+updated: 2026-12-11
 arxiv: "2611.12654"
 code: https://github.com/Innopolis-Robotics-Society/llm_swarm
 original:
@@ -110,6 +110,29 @@ flowchart TD
 - 本地扫描用 Ollama、16 GB RTX 5060 Ti、32,768 上下文、2,048 输出上限；托管用 OpenRouter、8,192 输出上限（第 7.1 节）。
 - 论文建议的记录方式：每个校验结果与成功报告都标注其覆盖的计划、机器人集合、目标或任务条件（第 11 节）。
 - 数据：论文称 paper/results 与 135 MB 公共归档可重分析；两条被替换运行的 bag 缺失（第 7.2 节）。本文未下载核对。
+
+### 源码运行时序图
+
+对应官方仓库 [`Innopolis-Robotics-Society/llm_swarm@1871a67`](https://github.com/Innopolis-Robotics-Society/llm_swarm/tree/1871a67)（ROS 2 启动入口 `iros_llm_orchestrator/launch/orchestrator.launch.py`、`user_chat_node.py`、`chat_server.py` 及类型安全守卫 `common/{active_formation_guard,carry_guard}.py`）。以下按核对源码展示多机器人编排调度流程：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User as 人类指令 (chat_server.py)
+    participant Launch as "launch/orchestrator.launch.py"
+    participant Chat as "user_chat_node.py"
+    participant Guard as "common/*_guard.py (Typed Plans 类型校验)"
+    participant Fleet as "Gazebo/ROS2 多机器人仿真"
+
+    Launch->>Chat: 启动对话编排节点与 HTTP 服务
+    User->>Chat: 发送自然语言任务请求
+    Chat->>Guard: 将 LLM 生成的候选任务图送入类型边界检查 (formation/carry 约束)
+    alt 通过类型检查
+        Guard-->>Fleet: 分发无冲突的任务原语与编队/搬运执行
+    else 违反契约边界
+        Guard-->>Chat: 拒绝越界计划并返回结构化错误回退
+    end
+```
 
 ## 与文章说法的核对
 

@@ -8,6 +8,8 @@ related:
   - ../overview/navigation-slam-autonomy-stack.md
   - ./humanoid-robot.md
   - ../comparisons/lidar-slam-lio-vio-selection.md
+original:
+  - ../../sources/sites/rhino-auto.md
 sources:
   - ../../sources/sites/rhino-auto.md
 summary: "辉羲智能：北京亦庄车载高阶智驾芯片与全栈方案商；光至 R1（7nm、>500 TOPS、ASIL-D）与无图城区方案 RINA；公开材料将具身智能机器人列为边缘算力应用场景，但无机器人开源 SDK。"
@@ -54,7 +56,7 @@ summary: "辉羲智能：北京亦庄车载高阶智驾芯片与全栈方案商�
 - **截至 2026-07-17：** 官网与公开报道 **未见** GitHub / Hugging Face 等机器人或智驾 **开源 SDK 仓库**；定位为 **商业芯片 + 方案交付**。
 - **本页不收录** 未在官方站点列出的第三方镜像或传闻驱动。
 
-## 机制与架构图
+## 核心原理与机制：机制与架构图
 
 ```mermaid
 flowchart TD
@@ -64,6 +66,14 @@ flowchart TD
     R --> A1["车载高阶智能驾驶部署"]
     R --> A2["边缘具身机器人推理场景"]
 ```
+
+## 工程实践
+
+- **部署与复用边界：** 该节点当前无可独立执行的官方源码入口；工程对照应结合原文公开协议、评测条件与关联组件核验。
+
+### 源码运行时序图
+
+**不适用**：已核对官方展示页面，未公开发布可执行控制代码、SDK 或开源仓库入口。
 
 ## 常见误区或局限
 

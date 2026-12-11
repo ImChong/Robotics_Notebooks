@@ -1,4 +1,6 @@
 # XiaodiHuang-code/Traj_LeWM
+- **核对范围：** 已克隆并核查 `XiaodiHuang-code/Traj_LeWM`（commit `67577fa`，25 文件 / 7 代码文件），读取 `README.md` 与主要代码入口。
+- **通读：** 已完成
 
 > 来源归档
 

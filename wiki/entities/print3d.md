@@ -6,7 +6,7 @@ code: https://github.com/mfranzon/print3d/tree/v0.1.0
 institutions: [independent-maintainer]
 tags: [cad, mcp, software, hardware, manufacturing, open-source]
 status: complete
-updated: 2026-11-25
+updated: 2026-12-11
 summary: "print3d v0.1.0 把建模脚本、网格可打印性、照片对照与 Bambu Studio 切片组织成可审查的本地流程。"
 original:
   - ../../sources/repos/mfranzon-print3d.md
@@ -53,7 +53,7 @@ flowchart LR
 
 参考照的二维比例并不能确定看不到的孔径或厚度；用 `spec.json` 区分量得、用户给定或假设的尺寸。商品 URL 仅记录，工具本身不抓取页面。轮廓 IoU 检查投影相似度，不等同于材料性能或配合精度。
 
-## 源码运行时序
+### 源码运行时序图
 
 ```mermaid
 sequenceDiagram

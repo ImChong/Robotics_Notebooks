@@ -17,6 +17,8 @@ related:
   - ../queries/vla-deployment-guide.md
   - ../concepts/bitter-lesson.md
   - ../queries/embodied-fm-taxonomy-loop.md
+original:
+  - ../../sources/blogs/pd_perry_universal_post_training_robotics_2026-09.md
 sources:
   - ../../sources/blogs/pd_perry_universal_post_training_robotics_2026-09.md
   - ../../sources/blogs/wechat_embodied_heart_expo_universal_post_training_2026-09-29.md
@@ -51,7 +53,7 @@ summary: "Perry Dong 框架：机器人预训练 VLA/WAM 已能演示复杂行�
 - **部署门槛：** LLM 坏输出可人工过滤；**机器人坏动作直接发生** — post-training 的可靠性目标应 **高于** 语言模型。
 - **路线分野：** 数字域 **on-policy PPO/GRPO** 已规模化；机器人因 **贵样本 + 长视界稀疏奖励** 更依赖 **value-based** 与 **协议标准化**（见 [Perry Dong 博文](https://pd-perry.github.io/posts/post-training.html)）。
 
-## 核心结构
+## 核心原理：核心结构
 
 ### 1. LLM 已收敛的「四步配方」（对照基准）
 

@@ -12,6 +12,8 @@ related:
   - ../tasks/manipulation.md
   - ./paper-openwam.md
   - ./paper-pointwam.md
+original:
+  - ../../sources/papers/uniwam_arxiv_2610_02054.md
 sources:
   - ../../sources/papers/uniwam_arxiv_2610_02054.md
   - ../../sources/repos/uniwam.md
@@ -29,7 +31,7 @@ sources:
 - **机构：** The Hong Kong University of Science and Technology (Guangzhou)、OLA Dimensions、Carnegie Mellon University、Peking University、Shanghai Jiao Tong University、Beijing Academy of Artificial Intelligence
 - **项目角色：** 官网列 Jiayi Chen 等为核心贡献者、Wenxuan Song 为 project lead、Shunbo Zhou 为 PI；论文作者列表仍按 arXiv 顺序列出。
 
-## 一句话理解
+## 一句话定义
 
 **让一个模型同时回答“现在发生了什么”“接下来视觉世界如何变化”和“机器人该执行什么动作”，再用物理语言把三种能力接起来。**
 
@@ -54,7 +56,11 @@ $$p(y, o_{t+1:t+h}, a_{t+1:t+h} \mid o_t, s_t, I)$$
 
 其中 $o_t$ 是当前视觉观测，$s_t$ 是机器人本体状态，$I$ 是任务指令；模型输出物理语言或 VQA 答案 $y$、未来视觉观测以及动作块。
 
-## 方法：架构与训练数据
+## 为什么重要
+
+- UniWAM 将物理语义推理、未来视觉生成和动作生成放进 8B MoT 联合架构，以人类第一视角、机器人示教和 VQA 三类数据协同预训练，并用动作历史初始化流匹配。
+
+## 核心原理：方法：架构与训练数据
 
 官方代码仓库将 UniWAM 描述为约 **8B 参数**的 MoT，由三个模态专家组成：
 
@@ -171,6 +177,10 @@ sequenceDiagram
 - [官方代码归档](../../sources/repos/uniwam.md)
 - [官方项目页与开放范围核查](../../sources/sites/uniwam.md)
 
+## 工程实践
+
+- **部署与复现提示：** 使用本节点方法或资产前，请对照「参考来源」及关联页面核实代码/权重开放状态、评测设定与硬件约束。
+
 ## 结论
 
 UniWAM 的主要贡献是把 **物理语义、世界动态和动作生成**统一训练，并用数据专属监督减少不同来源之间的冲突。论文显示，语义/世界/动作协同训练在 LIBERO、LIBERO-Plus、RoboTwin 与 Piper 真机任务上有较强结果；但人类数据带来的收益依赖机器人数据规模，完整预训练成本高，官方推理 release 也尚不含真机流程。
@@ -182,3 +192,9 @@ UniWAM 的主要贡献是把 **物理语义、世界动态和动作生成**统�
 - [官方项目页](https://uniwam.github.io/)
 - [官方代码仓库](https://github.com/UniWAM/UniWAM)
 - [ModelScope 权重集合](https://www.modelscope.cn/collections/Kosmos524/UniWAM)
+
+## 推荐继续阅读
+
+- <https://arxiv.org/abs/2610.02054>
+- <https://arxiv.org/html/2610.02054v1>
+- <https://arxiv.org/pdf/2610.02054>

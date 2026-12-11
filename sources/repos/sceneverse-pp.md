@@ -1,4 +1,6 @@
 # SceneVerse++（互联网视频驱动的 3D 场景理解数据）
+- **核对范围：** 已克隆并核查 `sv-pp/SceneVersepp`（commit `8764b79`，170 文件 / 148 代码文件），读取 `README.md` 与主要代码入口。
+- **通读：** 已完成
 
 - **标题**: SceneVerse++
 - **项目页**: https://sv-pp.github.io/

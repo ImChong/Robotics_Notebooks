@@ -27,6 +27,8 @@ related:
   - ./unitree.md
   - ./isaac-gym-isaac-lab.md
   - ./dreamwaq-plus.md
+original:
+  - ../../sources/papers/legged_load_adapt_arxiv_2507_07825.md
 sources:
   - ../../sources/papers/legged_load_adapt_arxiv_2507_07825.md
   - ../../sources/sites/leggedloadadapt-github-io.md

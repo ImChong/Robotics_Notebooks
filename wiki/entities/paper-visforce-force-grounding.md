@@ -7,6 +7,8 @@ arxiv: "2609.25785"
 related:
   - ../tasks/loco-manipulation.md
   - ../overview/humanoid-motion-intelligence-day3-motion-tracking-wbc.md
+original:
+  - ../../sources/papers/visforce_arxiv_2609_25785.md
 sources:
   - ../../sources/papers/visforce_arxiv_2609_25785.md
 summary: "VisForce 把当前指尖力和子任务目标力渲染至对应视觉图像，再用目标条件策略生成力感知操作动作。"
@@ -25,6 +27,10 @@ VisForce 把当前指尖力和子任务目标力渲染至对应视觉图像，�
 | VLA | Vision-Language-Action | 视觉-语言-动作模型，本文以 π0.5 为骨干 |
 | CA | Cross-Attention | 当前腕部 token 关注目标图前景 token 的交叉注意力 |
 | SR | Success Rate | 成功率，论文附 95% Wilson 置信区间 |
+
+## 为什么重要
+
+- VisForce 把当前指尖力和子任务目标力渲染至对应视觉图像，再用目标条件策略生成力感知操作动作。
 
 ## 流程总览
 
@@ -66,6 +72,14 @@ flowchart TB
 - 力可视化依赖 MuJoCo 中手部模型与相机外参的精确对齐，换手或相机位姿漂移需重新标定。
 - 期望力（Table I/II，单位 N）与目标图按子任务人工设定，推理时由用户指定当前子任务，尚非自主的力规划。
 - 代码开放状态以论文和官方项目页为准。
+
+## 工程实践
+
+- **部署与复用边界：** 该节点当前无可独立执行的官方源码入口；工程对照应结合原文公开协议、评测条件与关联组件核验。
+
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2609.25785 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
 
 ## 结论
 

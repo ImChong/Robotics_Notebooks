@@ -2,12 +2,14 @@
 type: entity
 tags: [paper, automation, materials-science]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-11
 arxiv: "2609.14928"
 code: https://github.com/YusukeHashimotoLab/saigen
 related:
   - ../overview/embodied-resources-10-papers-technology-map.md
   - ../tasks/manipulation.md
+original:
+  - ../../sources/papers/saigen_arxiv_2609_14928.md
 sources:
   - ../../sources/papers/saigen_arxiv_2609_14928.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_resources_effvla_2026-09-15.md
@@ -107,6 +109,27 @@ flowchart TD
 |----|------|
 | 开源 | **已开源** |
 | 复现 | 若有官方仓库，从 README 环境 → 数据 → 训练/评测顺序推进 |
+
+### 源码运行时序图
+
+对应官方仓库 [`YusukeHashimotoLab/saigen@f37dd06`](https://github.com/YusukeHashimotoLab/saigen/tree/f37dd06)（主入口为 `detection/train.py`、`detection/infer_video.py` 与 `examples/dispensing_stability/control_250328.py`）。以下按已核对源码展示分液视觉检测训练到推理/控制调用链（仅源码结构核查，未执行硬件串口）：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as 研究者
+    participant Prep as "detection/prepare_dataset.py"
+    participant Train as "detection/train.py"
+    participant Infer as "detection/infer_video.py"
+    participant Ctrl as "examples/dispensing_stability/control_250328.py"
+
+    Dev->>Prep: 整理实验视频与液滴/界面标注数据集
+    Prep-->>Train: 输出训练与验证数据划分
+    Dev->>Train: 启动检测模型训练与权重保存
+    Train-->>Infer: 导出检测权重 checkpoint
+    Dev->>Infer: 输入实验视频帧序列进行连续推理
+    Infer-->>Ctrl: 输出检测状态供分液稳定性控制脚本记录与调节
+```
 
 ## 局限与风险
 

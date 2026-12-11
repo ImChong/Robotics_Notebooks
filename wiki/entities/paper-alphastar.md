@@ -12,6 +12,9 @@ related:
   - ../concepts/rl-runner.md
   - ./skild-physical-self-play.md
   - ./paper-muzero-planning-latent-dynamics.md
+original:
+  - ../../sources/sites/alphastar-deepmind.md
+  - ../../sources/repos/alphastar-google-deepmind.md
 sources:
   - ../../sources/papers/alphastar-nature-2019.md
   - ../../sources/sites/alphastar-deepmind.md
@@ -21,7 +24,9 @@ summary: "AlphaStar 将人类回放监督预训练与联赛式多智能体强化
 
 # AlphaStar：联赛式多智能体强化学习
 
-**一句话定义：** AlphaStar 是一个以人类回放作行为先验、再通过 League 中多种对手训练的 StarCraft II 智能体。
+## 一句话定义
+
+AlphaStar 是一个以人类回放作行为先验、再通过 League 中多种对手训练的 StarCraft II 智能体。
 
 ## 英文缩写速查
 
@@ -37,7 +42,7 @@ summary: "AlphaStar 将人类回放监督预训练与联赛式多智能体强化
 
 围棋里对手策略空间相对受限，而 StarCraft II 包含部分可观测、长时程战略和实时低层操作。AlphaStar 的关键思路是先从人类 replay 学会可行行为，再在 League 中训练主策略与 exploiters，让策略不只对付单一对手。它把自博弈从“当前策略和自己打”拓展为“面对持续变化的策略分布”。
 
-## 方法：从 replay 到 League
+## 核心原理：方法：从 replay 到 League
 
 早期行为由人类对局 replay 监督学习初始化。后续多智能体 RL 通过主 agent 与不同类型对手并行对局；主 agent 学习稳健的总体策略，league exploiters 则尝试针对主策略或历史策略寻找反制。模型依据游戏观察产生动作，利用分布式 actor-learner 架构扩大采样吞吐。
 

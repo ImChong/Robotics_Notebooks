@@ -9,7 +9,7 @@ tags:
   - mobile-robot
   - classical-planning
 status: complete
-updated: 2026-11-10
+updated: 2026-12-11
 arxiv: "2611.09210"
 code: https://github.com/MRPT/mrpt_path_planning
 related:
@@ -117,6 +117,24 @@ flowchart TD
 - **离线构建：** Δc=0.05 m 下 5-8 s、网格约 0.95 MB（单 PTG，第 VII-B 节）；叉车 12 顶点非凸脚印约 3 分钟（第 VII-F 节）。
 - **设计取舍：** ε=1 需约 24 倍扩展且慢一个数量级；去掉 Reeds-Shepp 射击后位姿目标中位扩展 14 变 722、耗时 68 ms（表 II、第 VII-C 节）；加距离障碍代价后约 91 ms 且扩展多 26-41 倍。
 - **集成：** 库开源，ROS 2 封装在 mrpt_navigation；实机以每秒滚动根节点、提交前 3 s 路径的方式连续重规划（第 VII-G 节）。README 称支持差速、Ackermann、全向与双向变体（仅读 README，未运行）。
+
+### 源码运行时序图
+
+对应官方仓库 [`MRPT/mrpt_path_planning@bccb0ac`](https://github.com/MRPT/mrpt_path_planning/tree/bccb0ac)（核心库 `mrpt_path_planning_core/src/algos/Planner.cpp`、命令行 `path-planner-cli.cpp` 与可视化 `mrpt_path_planning_viz/src/algos/viz.cpp`）。以下按核对的 C++ 模块调用链展示任意轮廓车辆运动学规划流程：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor CLI as "path-planner-cli.cpp"
+    participant Input as "PlannerInput (PTG 运动基元库 + 障碍地图)"
+    participant Plan as "mpp::Planner (Planner.cpp)"
+    participant Viz as "mpp::viz_nav_plan (viz.cpp)"
+
+    CLI->>Input: 加载车辆几何轮廓、PTG 配置、起终点位姿与栅格地图
+    CLI->>Plan: 调用规划器执行启发式 A* 搜索与认证多边形碰撞检查
+    Plan-->>CLI: 返回 PlannerOutput (运动学可行轨迹与树结构)
+    CLI->>Viz: 传入 PlannerOutput 渲染三维搜索树与车辆包络动画
+```
 
 ## 局限
 

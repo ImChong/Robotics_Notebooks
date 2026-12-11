@@ -89,6 +89,28 @@ flowchart TD
 
 - 从 HM3D / Gibson（1,200+ 场景）自动构建导航图并结合 Co-Mod GAN 修复渲染图像与 EnvDrop Speaker 生成 490 万预训练样本；随后在目标 benchmark 上微调。
 
+### 源码运行时序图
+
+对应官方仓库 [`wz0919/ScaleVLN@3bdff0d`](https://github.com/wz0919/ScaleVLN/tree/3bdff0d)（包含大规模预训练与微调代码 `VLN-DUET-RVR/map_nav_src/reverie/main_nav_obj_hm3d.py`、`agent_obj.py`、`env_hm3d.py`）。以下按 HM3D 规模化预训练/微调运行链展示：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor CLI as "VLN-DUET-RVR/.../main_nav_obj_hm3d.py"
+    participant Env as "env_hm3d.py (HM3DReverieObjectNavBatch)"
+    participant DB as "ImageFeaturesDB2 & ObjectFeatureDB"
+    participant Agent as "agent_obj.py (GMapObjectNavAgent)"
+    participant Eval as "eval_utils.py"
+
+    CLI->>DB: 加载大规模 HM3D 视角特征、物体特征与标注路径
+    CLI->>Env: 构建连续/离散混合导航环境批处理实例
+    loop 导航与目标定位
+        Env-->>Agent: 返回当前视点全景及候选物体边界框
+        Agent->>Agent: 更新拓扑 GraphMap 并由 VLNBert 预测下一步视点或停靠物体
+    end
+    CLI->>Eval: 汇总 SPL、SR 与 RGS 等指标
+```
+
 ## 局限与风险：常见误区
 
 1. VLN benchmark 提升不等于真机部署；连续环境 (VLN-CE) 与离散图设定不可直接混比。

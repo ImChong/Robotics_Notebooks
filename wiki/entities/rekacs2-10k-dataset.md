@@ -13,6 +13,8 @@ related:
   - ./paper-egowm-egocentric-world-model.md
   - ./rekadaily-10k-dataset.md
   - ../overview/ego-category-01-data-collection.md
+original:
+  - ../../sources/sites/rekacs2-10k.md
 sources:
   - ../../sources/sites/rekacs2-10k.md
   - ../../sources/datasets/rekacs2-10k.md

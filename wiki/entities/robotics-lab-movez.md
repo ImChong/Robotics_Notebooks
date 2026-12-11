@@ -85,6 +85,10 @@ flowchart TD
 
 **源码运行时序图：不适用（截至 2026-11-12 没有找到可确认属于该产品的公开源码或官方运行入口）**；不得凭网页动画猜测软件调用链。
 
+### 源码运行时序图
+
+**不适用**：已核对官方博客与站点，未发布可确认属于该产品的公开源码或官方运行入口。
+
 ## 与 Robotics Bench、Wokwi 的区别
 
 - [Robotics Bench](./robotics-bench.md)（robotics-engineer.vercel.app）是此前入库、与 Colorfigures 相关的交互式硬件演示，介绍过 **13** 类设备；与本条发布于 **11 月 10 日**、作者称 **Fable 5.2 + 8 款开发板**的 Robotics Lab 是**不同网址、不同公开说明**，不要混为一个项目。

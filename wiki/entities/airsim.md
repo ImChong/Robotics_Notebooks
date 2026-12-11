@@ -13,12 +13,16 @@ related:
   - ./spear-sim.md
   - ../concepts/sim2real.md
   - ../queries/simulator-selection-guide.md
+original:
+  - ../../sources/repos/airsim.md
 sources:
   - ../../sources/repos/airsim.md
 summary: "Microsoft AirSim：基于 Unreal/Unity 的无人机与自动驾驶视觉仿真，提供 RGB/深度/分割与 PX4 耦合，常用于 SLAM、避障与视觉 Sim2Real（项目已进入维护模式）。"
 ---
 
 # AirSim
+
+## 一句话定义
 
 **AirSim**（[microsoft/AirSim](https://github.com/microsoft/AirSim)）是微软开源的 **高保真视觉仿真平台**，基于 **[Unreal Engine 5](./unreal-engine-5.md)** 与 **[Unity Engine](./unity-engine.md)** 分支，面向无人机与地面自动驾驶的 **感知、控制与 Sim2Real** 研究。
 
@@ -39,7 +43,7 @@ summary: "Microsoft AirSim：基于 Unreal/Unity 的无人机与自动驾驶视�
 - **与 PX4 集成**：可用 **SimpleFlight** 快速实验，或接 **PX4 SITL/HITL** 跑真实飞控栈。
 - 文献与课程引用量极大；即使进入维护期，仍是理解「**视觉仿真 + 飞控**」组合的标杆。
 
-## 核心结构/机制
+## 核心原理：核心结构/机制
 
 - **车辆 API**（Python/C++）：重置、轨迹跟踪、图像抓取、状态查询。
 - **环境**：内置地图、天气与时间变化；可导入自定义 UE 资产。
@@ -47,6 +51,10 @@ summary: "Microsoft AirSim：基于 Unreal/Unity 的无人机与自动驾驶视�
 - **局限域**：桨叶/接触物理简化；**不宜**作为唯一的高保真飞行动力学来源。
 
 与 [Flightmare](./flightmare.md)、[gym-pybullet-drones](./gym-pybullet-drones.md) 的对照见 [多旋翼栈总览](../overview/multirotor-simulation-planning-control-stack.md)。若需要 **通用 UE 反射 API、Hypersim 级 GT 与具身多智能体示例** 而非 UAV 专用栈，可评估较新的 [SPEAR](./spear-sim.md)（ECCV 2026）。
+
+## 工程实践
+
+- **部署与复现提示：** 使用本节点方法或资产前，请对照「参考来源」及关联页面核实代码/权重开放状态、评测设定与硬件约束。
 
 ## 常见误区或局限
 

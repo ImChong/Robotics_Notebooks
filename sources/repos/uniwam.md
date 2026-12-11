@@ -1,4 +1,6 @@
 # UniWAM 官方代码仓库
+- **核对范围：** 已克隆并核查 `UniWAM/UniWAM`（commit `7f37885`，105 文件 / 80 代码文件），读取 `README.md` 与主要代码入口。
+- **通读：** 已完成
 
 > 来源归档（repo；核对官方仓库 README、RoboTwin/LIBERO 指南及项目页；更新核查：2026-10-13）
 

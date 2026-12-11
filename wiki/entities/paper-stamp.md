@@ -12,6 +12,8 @@ related:
   - ../methods/motion-retargeting-gmr.md
   - ./paper-vibe.md
   - ../overview/embodied-station-2026-10-29-58-papers-technology-map.md
+original:
+  - ../../sources/papers/robot_motion_transition_human_motion_prior_arxiv_2610_30817.md
 sources:
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md
   - ../../sources/papers/robot_motion_transition_human_motion_prior_arxiv_2610_30817.md
@@ -22,7 +24,9 @@ summary: "STAMP 先为两段独立人形机器人动作学习选择空间位置�
 
 # STAMP：Robot Motion Transition with a Human Motion Prior
 
-**一句话定义：** STAMP（Spatio-Temporal Alignment with a Motion Prior）通过先选择时空边界条件，再用人体动作先验补间，连接独立获得的人形机器人动作片段。
+## 一句话定义
+
+STAMP（Spatio-Temporal Alignment with a Motion Prior）通过先选择时空边界条件，再用人体动作先验补间，连接独立获得的人形机器人动作片段。
 
 ## 英文缩写速查
 
@@ -79,6 +83,10 @@ flowchart LR
 | 生成与回转 | 在选定边界下生成过渡，再重定向回机器人并检查运动学可行性 |
 | 策略训练 | 对完整组合序列训练跟踪策略；组合变化后需重新评估策略 |
 | 代码复现 | **当前不适用**：截至 2026-10-26，项目页没有提供可核实的公开代码仓库 URL，故无法确认运行入口 |
+
+### 源码运行时序图
+
+**不适用**：截至 2026-10-26，项目页没有提供可核实的公开代码仓库 URL，故无法确认运行入口 |。
 
 ## 结论
 

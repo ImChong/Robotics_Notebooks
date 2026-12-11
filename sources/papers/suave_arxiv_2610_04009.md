@@ -1,4 +1,6 @@
 # SUAVE 来源归档
+- **核对范围：** 已提取并通读 arXiv:2610.04009 PDF 全文（`pdftotext`，47364 字符），核对核心方法、实验设定及开源/代码状态。
+- **通读：** 已完成
 
 - **论文：** https://arxiv.org/abs/2610.04009
 - **HTML v1：** https://arxiv.org/html/2610.04009v1

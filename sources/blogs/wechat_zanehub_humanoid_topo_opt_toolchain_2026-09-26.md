@@ -1,4 +1,6 @@
 # 人形机器人用轻量化拓扑优化设计的工具链有哪些？
+- **核对范围：** 已核对本地保存的完整公众号原始正文（`sources/raw/wechat_zanehub_humanoid_topo_opt_toolchain_2026-09-26.md`，19,245 字节）。
+- **通读：** 已完成
 
 > 来源归档（blog / 微信公众号）
 

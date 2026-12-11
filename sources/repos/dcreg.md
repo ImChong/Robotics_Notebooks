@@ -1,4 +1,6 @@
 # DCReg（JokerJohn/DCReg）
+- **核对范围：** 已克隆并核查 `JokerJohn/DCReg`（commit `8ce8451`，82 文件 / 4 代码文件），读取 `README.md` 与主要代码入口。
+- **通读：** 已完成
 
 - **URL：** <https://github.com/JokerJohn/DCReg>
 - **论文：** [DCReg: Decoupled Characterization for Efficient Degenerate LiDAR Registration](../papers/dcreg_ijrr_2026_hu.md)（IJRR 2026）

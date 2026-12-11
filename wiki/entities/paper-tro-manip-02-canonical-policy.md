@@ -10,6 +10,8 @@ related:
   - ../overview/tro-manip-category-02-representation.md
   - ../methods/diffusion-policy.md
   - ../methods/behavior-cloning.md
+original:
+  - ../../sources/papers/tro_manip_survey_02_canonical_policy.md
 sources:
   - ../../sources/papers/tro_manip_survey_02_canonical_policy.md
   - ../../sources/blogs/wechat_shenlan_tro_manip_5_papers_survey.md
@@ -86,6 +88,14 @@ flowchart TD
 - 12 个仿真任务 + 4 个真机任务，16 种配置（颜色/形状/视角/平台）。
 - 相对 SOTA 模仿学习策略：仿真 **+18.0%**，真机 **+39.7%**（文内/report 归纳）。
 
+## 工程实践
+
+- **部署与复用边界：** 该节点当前无可独立执行的官方源码入口；工程对照应结合原文公开协议、评测条件与关联组件核验。
+
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2505.18474 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
+
 ## 结论
 
 **Canonical Policy 走的是「先把观测规范化、再学策略」的路线：用几何对称性替代对物体位姿的数据覆盖，而不是往网络里堆等变层。**
@@ -96,8 +106,7 @@ flowchart TD
 - 与 EquiBot / DP3 等 3D 策略的区别在实现路径（**canonicalization** vs 网络内置等变层），而非是否具备等变性。
 - 规范化层与策略头解耦，可接 [Diffusion Policy](../methods/diffusion-policy.md) 这类生成式策略头，兼顾对称性与表达力。
 
-## 常见误区
-
+## 常见误区与局限
 1. SE(3) 等变 ≠ 无需任何演示数据——仍须足够 canonical 空间内的示教覆盖任务语义。
 2. 与 EquiBot / DP3 等 3D 策略对照时，须区分 **canonicalization** 与 **网络内置等变层** 的不同实现路径。
 
@@ -105,7 +114,7 @@ flowchart TD
 
 - 仿真与真机多配置验证；完整消融与 baseline 以项目页 / PDF 为准。
 
-## 与其他页面的关系
+## 关联页面
 
 - 技术地图：[tro-manip-5-papers-technology-map.md](../overview/tro-manip-5-papers-technology-map.md)
 - 分类 hub：[tro-manip-category-02-representation.md](../overview/tro-manip-category-02-representation.md)

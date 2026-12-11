@@ -1,4 +1,6 @@
 # SkyJEPA: Learning Long-Horizon World Models for Zero-Shot Sim-to-Real Control of Quadrotors（arXiv:2606.23444）
+- **核对范围：** 已提取并通读 arXiv:2606.23444 PDF 全文（`pdftotext`，93341 字符），核对核心方法、实验设定及开源/代码状态。
+- **通读：** 已完成
 
 > 来源归档（ingest）
 

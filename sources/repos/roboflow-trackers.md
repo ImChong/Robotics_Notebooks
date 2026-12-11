@@ -1,4 +1,6 @@
 # roboflow/trackers
+- **核对范围：** 已克隆并核查 `roboflow/trackers`（commit `f56c950`，297 文件 / 180 代码文件），读取 `README.md` 与主要代码入口。
+- **通读：** 已完成
 
 - **类型：** repo / multi-object-tracking / computer-vision
 - **官方仓库：** <https://github.com/roboflow/trackers>

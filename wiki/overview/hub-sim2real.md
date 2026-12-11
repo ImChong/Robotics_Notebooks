@@ -4,6 +4,12 @@ tags: [hub, hub-sim2real, deployment, domain-randomization, transfer]
 status: complete
 updated: 2026-10-22
 summary: "Sim2Real 知识链汇总：图谱知识链锚点；详细知识见 concepts/sim2real，本页仅作知识链导航。"
+original:
+  - ../../sources/repos/awesome-sim2real.md
+  - ../../sources/papers/sim2real.md
+sources:
+  - ../../sources/repos/awesome-sim2real.md
+  - ../../sources/papers/sim2real.md
 ---
 
 # Sim2Real（知识链汇总）
@@ -51,7 +57,7 @@ summary: "Sim2Real 知识链汇总：图谱知识链锚点；详细知识见 con
 | 文献索引 | RL Sim2Real（MDP 四要素 + 综述 2502.13187） | [AwesomeSim2Real](../entities/awesome-sim2real.md)（LongchaoDa） |
 | 文献索引 | Sim2Real / Real2Sim / R2S2R 闭环策展 | [Awesome-Real2Sim2Real](../entities/awesome-real2sim2real.md)（sun254667；2024–2026） |
 
-## 架构与路线图
+## 核心原理：架构与路线图
 
 ```mermaid
 flowchart LR
@@ -80,6 +86,14 @@ flowchart LR
 - **[IL/RL](./hub-learning.md)**：训练范式与迁移策略 jointly 设计。
 - **[通信协议](./hub-communication.md)**：真机延迟与仿真假设对齐。
 
+## 工程实践与复用建议
+
+- **使用与检索入口：** 对照本页核心机制与关联实体节点，在实际工程与实验复现中按对应具体项目与源码入口核对参数与接口边界。
+
+## 局限与风险
+
+- **适用边界：** 本页归纳受限于所引用原始论文、文档或开源仓库在入库时点披露的实验范围与实现公开度，跨任务/跨平台外推需补充独立验证。
+
 ## 关联页面
 
 - [StairMaster](../entities/paper-stairmaster.md) — 四足攀爬镂空楼梯，噪声深度下的 sim-to-real 零样本部署
@@ -100,3 +114,7 @@ flowchart LR
 - **ingest 档案：** [sources/repos/awesome-sim2real.md](../../sources/repos/awesome-sim2real.md) — AwesomeSim2Real（LongchaoDa）+ 2502.13187 综述
 - **ingest 档案：** [sources/repos/awesome-real2sim2real.md](../../sources/repos/awesome-real2sim2real.md) — Awesome-Real2Sim2Real 迁移闭环策展清单
 - 知识链定义：[docs/depth-filters.js](../../docs/depth-filters.js)（`sim2real` 命中规则）
+
+## 推荐继续阅读
+
+- 参照「参考来源」与「关联页面」继续延伸阅读。

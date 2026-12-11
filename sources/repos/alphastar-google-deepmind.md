@@ -1,4 +1,6 @@
 # AlphaStar 官方源码与 StarCraft II 环境
+- **核对范围：** 已克隆并核查 `google-deepmind/alphastar` 开源仓库源码与 `README.md`。
+- **通读：** 已完成
 
 > 官方代码仓核查（复核日期：2026-10-10）
 

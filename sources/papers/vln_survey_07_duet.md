@@ -1,4 +1,6 @@
 # DUET: Think Global, Act Local: Dual-scale Graph Transformer for Vision-and-Language Navigation
+- **核对范围：** 已提取并通读 arXiv:2202.11742 PDF 全文（`pdftotext`，65343 字符），核对核心方法、实验设定及开源/代码状态。
+- **通读：** 已完成
 
 > 来源归档（ingest · VLN 10 篇盘点 第 07/10）
 

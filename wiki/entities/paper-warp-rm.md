@@ -11,7 +11,7 @@ tags:
   - behavior-cloning
   - deformable-manipulation
 status: complete
-updated: 2026-11-12
+updated: 2026-12-11
 arxiv: "2606.28320"
 related:
   - ../entities/paper-sarm.md
@@ -84,6 +84,26 @@ flowchart LR
 - **成本：** 速度轨迹逐集离线算好并缓存，不增加策略训练时的开销，且被剔除的块不占算力（附录 C.3、C.4）。
 - **超参迁移：** 瓶子入桶任务沿用同一套 WARP 超参，仅换训练数据（附录 B）。
 - **评估协议：** 折叠 240 秒超时（最长训练示教的 2 倍）；吞吐按每次失败计 4 分钟，人工复位时间不计；折叠中前 10 秒抓错物体、瓶子任务中桶被撞翻则重做不计分（§4、附录 D）。
+
+### 源码运行时序图
+
+对应官方仓库 [`uynitsuj/WARP-RM@26f9894`](https://github.com/uynitsuj/WARP-RM/tree/26f9894)（特征预计算 `scripts/data/precompute_features.py`、奖励模型训练 `scripts/train.py` -> `warp_rm/core/trainer.py` 与回合打分 `scripts/eval/score_episodes.py`）。以下按核对入口展示相对进度奖励模型训练与数据筛选链路：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as 研究者
+    participant Prep as "scripts/data/precompute_features.py"
+    participant Train as "scripts/train.py (warp_rm/core/trainer.py)"
+    participant Score as "scripts/eval/score_episodes.py"
+    participant Inject as "scripts/data/inject_rm_column.py"
+
+    Dev->>Prep: 提取视频帧冻结视觉特征并生成 WARP-RM 标注
+    Dev->>Train: 启动相对进度分布训练 (AblationConfig 支持 C51/时间差对比)
+    Train-->>Score: 导出训练好的进度奖励模型权重
+    Dev->>Score: 对候选采集轨迹预测逐帧相对进度与单调性指标 (Spearman r)
+    Score-->>Inject: 按置信筛选高质量演示并写回数据集 RM 列
+```
 
 ## 评测证据与清单说法的对比核对
 

@@ -5,11 +5,15 @@ status: complete
 updated: 2026-10-06
 arxiv: "2607.18154"
 related: [../concepts/sim2real.md, ../concepts/domain-randomization.md, ../concepts/system-identification.md]
+original:
+  - ../../sources/papers/world_translation_arxiv_2607_18154.md
 sources: [../../sources/papers/world_translation_arxiv_2607_18154.md]
 summary: "World Translation 从已经发生的状态转移反向抽取不可观测动力学，并以无配对域翻译迁移仿真/现实风格，针对突发接触等历史不可辨识的 Sim2Real 误差。"
 ---
 
 # World Translation：反向动力学提取的 Sim2Real 域翻译
+
+## 一句话定义
 
 **World Translation** 从观测到的状态转移反向抽取隐含动力学，再以无配对域翻译在仿真与现实间保留动力学内容、迁移域风格。
 
@@ -22,7 +26,7 @@ summary: "World Translation 从已经发生的状态转移反向抽取不可观�
 | BDE | Backward Dynamics Extraction | 从已发生转移反推动力学特征 |
 | UDT | Unpaired Domain Translation | 无配对仿真/现实特征翻译 |
 
-## 核心洞见
+## 为什么重要：核心洞见
 
 历史编码器默认隐变量在动作发生前已经留下可辨识痕迹；突发接触、摩擦跳变等并不满足该假设。论文改从结果回看原因，把 deterministic-but-imperfect 的模拟器与 accurate-but-underdetermined 的学习动力学互补起来。
 
@@ -35,7 +39,7 @@ flowchart LR
   S --> P[策略迁移]
 ```
 
-## 方法总览
+## 核心原理与机制：方法总览
 
 World Translation 的方法链可拆成两步互补模块：
 
@@ -49,6 +53,14 @@ World Translation 的方法链可拆成两步互补模块：
 - 在人形、四足和机械臂平台上评估，尤其在历史无法恢复隐变量时优于基线。
 - Unitree Go2 实机部署显示策略迁移改善。
 - 工程上适合作为 domain randomization / system identification 的补充，而不是替代安全约束和在线校准。
+
+## 工程实践
+
+- **部署与复用边界：** 该节点当前无可独立执行的官方源码入口；工程对照应结合原文公开协议、评测条件与关联组件核验。
+
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2607.18154 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
 
 ## 结论
 

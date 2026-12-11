@@ -20,6 +20,8 @@ related:
   - ../overview/hub-state-estimation.md
   - ./unitree.md
   - ../tasks/locomotion.md
+original:
+  - ../../sources/papers/x_ionet_arxiv_2511_08277.md
 sources:
   - ../../sources/papers/x_ionet_arxiv_2511_08277.md
 summary: "X-IONet：单 IMU 跨平台惯性里程计；规则专家路由 + 双阶段 attention 位移网络输出位移/不确定性，EKF 融合；RoNIN/GrandTour/Go2 基准相对最强基线全面领先。"
@@ -51,7 +53,7 @@ summary: "X-IONet：单 IMU 跨平台惯性里程计；规则专家路由 + 双�
 - **学习 + 滤波闭环：** 延续 **TLIO** 等「网络预测位移/不确定性 → EKF 更新」范式，但引入 **专家路由** 与 **Crossformer 式双阶段 attention**，在四足公开集与实机 Go2 上同时拉开差距。
 - **工程可部署：** 推理每窗只跑 **一个专家子网**，比端到端通才模型更省算力（论文 IV-A4）。
 
-## 方法与核心结构
+## 核心原理：方法与核心结构
 
 | 模块 | 作用 |
 |------|------|
@@ -89,6 +91,14 @@ flowchart TB
 **基线族：** RoNIN-ResNet/TCN/LSTM、CTIN、TLIO、IMUNet/EfficientNet 等；均在对应数据集训练 split 上 **公平重训**（Adam, lr 1e-4, batch 128, 最长 100 epoch, RTX 4090）。
 
 **消融结论：** 去掉双阶段 attention、层次 encoder–decoder、EKF 或不确定性损失，ATE/RTE 均明显恶化（IV-D）。
+
+## 工程实践
+
+- **部署与复用边界：** 该节点当前无可独立执行的官方源码入口；工程对照应结合原文公开协议、评测条件与关联组件核验。
+
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2511.08277 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
 
 ## 结论
 

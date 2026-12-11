@@ -141,6 +141,10 @@ flowchart TB
 | **开源状态** | **不适用源码运行时序图**——确认未开源；配方后续博文才写 |
 | **可复现替代** | 开源 one-shot IL、[WAM-TTT](./paper-wam-ttt-human-video-test-time-steering.md)（人视频 TTT，非 ICL）、RoboTTT |
 
+### 源码运行时序图
+
+**不适用**：硬件产品或商业传感系统，公开资料中未提供开源控制固件、SDK 或可运行算法仓库。
+
 ## 与其他工作对比
 
 | 维度 | S1（本页） | GEN-1.5 | RoboTTT / WAM-TTT |

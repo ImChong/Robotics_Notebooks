@@ -13,6 +13,8 @@ related:
   - ../concepts/differentiable-simulation.md
   - ../concepts/sim2real.md
   - ../methods/ppo.md
+original:
+  - ../../sources/repos/matrix.md
 sources:
   - ../../sources/courses/quadruped_control_simulation_rl_curriculum.md
   - ../../sources/repos/matrix.md
@@ -46,7 +48,7 @@ summary: "MATRiX 是智身科技（GENISOM AI）开源的高保真联合仿真�
 2. **可微 + 并行兼顾**：支持 `jax.grad` 类系统辨识与 **4096 并行** PPO 训练，课程强调 **不依赖 Isaac Gym** 也能完成 loco 训练。
 3. **与 RoamerX 导航栈同生态**：同一厂商提供 [RoamerX](./roamerx-navigation.md) 导航框架，Project 4 可直接做「目标点 → 导航 → RL 步态」闭环。
 
-## 核心能力
+## 核心原理：核心能力
 
 | 能力 | 说明 |
 |------|------|
@@ -62,8 +64,11 @@ summary: "MATRiX 是智身科技（GENISOM AI）开源的高保真联合仿真�
 - **vs [MuJoCo](./mujoco.md)**：MATRiX 在 MuJoCo 之上叠加 UE 渲染、并行训练封装与机型 SDK 链。
 - **vs [Brax](./brax.md) / 纯 JAX 可微栈**：MATRiX 走「MuJoCo 真值 + 工程工具链」路线，而非纯 JAX 重写物理。
 
-## 常见误区
+## 工程实践
 
+- **部署与复现提示：** 使用本节点方法或资产前，请对照「参考来源」及关联页面核实代码/权重开放状态、评测设定与硬件约束。
+
+## 常见误区与局限
 - **误区：「MATRiX = 又一个 Isaac Gym」。** 核心是 **MuJoCo+UE 联合** 与智身硬件/SDK 闭环，而非 Omniverse 生态。
 - **误区：「可微仿真可以跳过接触建模」。** 可微部分仍受接触平滑化/近似影响，复杂地形常需与 DR 联用。
 

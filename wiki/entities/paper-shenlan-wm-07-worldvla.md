@@ -74,6 +74,28 @@ VLA 与世界模型单框架双向增强；RynnVLA-002 工程化连续动作与�
 
 - 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
+### 源码运行时序图
+
+对应官方仓库 [`alibaba-damo-academy/WorldVLA@e548ccc`](https://github.com/alibaba-damo-academy/WorldVLA/tree/e548ccc)（升级集成至 RynnVLA-002；包含评测主控 `rynnvla-002/eval_solver_libero_continous_w_state.py`、`ChameleonXLLMXForConditionalGeneration_ck_action_head` 与 `rynnvla-002/libero_util/run_libero_eval.py`）。以下按 LIBERO 连续动作带状态评估入口展示运行链路：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor CLI as 评测脚本入口
+    participant Solver as "eval_solver_libero_continous_w_state.py (Solver)"
+    participant Model as "ChameleonXLLMXForConditionalGeneration_ck_action_head"
+    participant Env as "libero_util/libero_utils.py (LIBERO Env)"
+
+    CLI->>Solver: 初始化分布式状态与 Checkpoint
+    Solver->>Env: 根据任务集加载 LIBERO 环境与初始状态
+    loop 闭环控制步
+        Env-->>Solver: 返回观测图像与本体状态 (ItemProcessor 预处理)
+        Solver->>Model: 前向生成动作块或世界预测状态 (get_action_Chameleon_dis_awm_ck_continous_action)
+        Model-->>Solver: 输出归一化连续动作块 (反归一化/夹爪映射)
+        Solver->>Env: 步进仿真并记录 rollout 视频与成功率
+    end
+```
+
 ## 核心信息
 
 | 字段 | 内容 |

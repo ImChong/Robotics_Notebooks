@@ -133,6 +133,10 @@ Walter Zhu（@walterzhu8）2026-09 X 长文：从逆图形/逆物理与具身编
 | 讨论 **VLA 是否被 foundation 吸收** 时保留 SFT→RL 两阶段 | 与 [hub 具身大模型选型](../overview/hub-embodied-foundation-model.md) 分层一致 |
 | 逆物理/触觉/whole-body 仍单列 **open problems** | 与作者「leftovers」判断一致，勿因 kitchen demo 乐观 |
 
+### 源码运行时序图
+
+**不适用**：本页为技术评论与长文观点梳理（已通读归档），不对应开源软件仓库。
+
 ## 局限与风险
 
 - **非 peer-review / 非官方：** 作者个人 views；与 OpenAI system card 可能不一致。

@@ -15,6 +15,8 @@ related:
   - ./unreal-engine-5.md
   - ../overview/navigation-slam-autonomy-stack.md
   - ../overview/hub-state-estimation.md
+original:
+  - ../../sources/papers/ggps_panolog_arxiv_2607_08769.md
 sources:
   - ../../sources/papers/ggps_panolog_arxiv_2607_08769.md
   - ../../sources/sites/insta360-research-team-ggps-website.md

@@ -13,6 +13,8 @@ related:
   - ./phai-labs.md
   - ../concepts/recursive-self-improvement.md
   - ../methods/generative-world-models.md
+original:
+  - ../../sources/papers/rsi_anything_arxiv_2610_13912.md
 sources:
   - ../../sources/papers/rsi_anything_arxiv_2610_13912.md
   - ../../sources/repos/rsi-anything.md
@@ -35,6 +37,10 @@ RSI-Anything 是一个以预测式世界模型辅助候选筛选、策略学习�
 | WM | World Model | 预测候选动作/方案后果的模型，用于低成本筛选 |
 | GUI | Graphical User Interface | 图形界面交互任务，如 MiniWoB++ 与 OSWorld |
 | OPF | Orthogonal Predictive Factorization | JEPA-Anything 提出的正交预测因子分解 |
+
+## 为什么重要
+
+- 在 JEPA-Anything 的预测式世界模型基础上构建可验证的递归改进环：预测用于候选与数据筛选，真实评估反馈更新策略/工作流，世界模型按需适配并经过兼容性检查。
 
 ## 核心原理
 
@@ -99,6 +105,10 @@ sequenceDiagram
 - 反应优化结论受所报告的反应筛选范围与 40 次预算限制，不能视为普适化学发现能力。
 - 官方实现需要大模型与专用 GPU 资源，复现成本显著；不同任务 adapter 的公开完整度不一致。
 - 这是研究框架与报告结果，不是可直接部署的机器人控制包或经安全认证的自治系统。
+
+## 工程实践
+
+- **部署与复现提示：** 使用本节点方法或资产前，请对照「参考来源」及关联页面核实代码/权重开放状态、评测设定与硬件约束。
 
 ## 结论
 

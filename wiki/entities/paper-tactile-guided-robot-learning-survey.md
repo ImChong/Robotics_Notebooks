@@ -14,6 +14,8 @@ related:
   - ./paper-vision-based-tactile-intelligence.md
   - ./paper-sparsh.md
   - ../concepts/foundation-policy.md
+original:
+  - ../../sources/papers/tactile_guided_survey_arxiv_2610_20134.md
 sources:
   - ../../sources/papers/tactile_guided_survey_arxiv_2610_20134.md
   - ../../sources/sites/touch-in-robot-learning-review.md
@@ -21,6 +23,8 @@ summary: "触觉引导机器人学习综述（arXiv:2610.20134）：按触觉在
 ---
 
 # 触觉引导机器人学习综述：从表示学习到基础模型
+
+## 一句话定义
 
 **Tactile-Guided Robot Learning: From Representation Learning to Foundation Models**（[arXiv:2610.20134](https://arxiv.org/abs/2610.20134)，[配套文献库](https://sites.google.com/view/touch-in-robot-learning-review/home)）是一篇按触觉功能而非传感器类型组织的综述，目的是给研究者一张触觉机器人学习的研究地图。
 
@@ -98,6 +102,10 @@ flowchart TD
 | 选型约束 | 以「跨传感器、跨形态」作为检查项，避免只在单一传感器上验证 |
 | 文献跟踪 | 用配套文献库跟踪条目，但需逐条核对原文与代码状态 |
 | 源码运行时序图 | **不适用**（综述无可运行代码） |
+
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2610.20134 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
 
 ## 实验与评测
 

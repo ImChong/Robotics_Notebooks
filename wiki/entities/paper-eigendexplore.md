@@ -20,6 +20,8 @@ related:
   - ./paper-dexmachina.md
   - ./egosuite-open100k.md
   - ../overview/embodied-station-2026-10-13-34-papers-technology-map.md
+original:
+  - ../../sources/papers/eigendexplore_arxiv_2610_07681.md
 sources:
   - ../../sources/papers/eigendexplore_arxiv_2610_07681.md
   - ../../sources/sites/eigendexplore-project.md
@@ -29,6 +31,8 @@ sources:
 ---
 
 # EigenDEXplore
+
+## 一句话定义
 
 **EigenDEXplore**（*Structured Exploration for Dexterous Manipulation with Human Priors*，arXiv:2610.07681，2026-10-06，Stanford）提出：人类运动先验最适合用来 **结构化探索**，而不是改动作表示。它在独立的关节空间高斯噪声上，叠加沿“人手本征向量”的相关扰动，策略仍直接输出全部关节的目标位置，部署时先验完全丢弃。
 

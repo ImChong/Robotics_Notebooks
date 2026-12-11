@@ -1,4 +1,6 @@
 # Towards Universal Post-Training for Robotics（Perry Dong）
+- **核对范围：** 已抓取并通读原文博客全页（`web_13a/extra_site_pd_perry.txt`，25,279 字符）。
+- **通读：** 已完成
 
 > 来源归档（blog / 个人研究博客）
 

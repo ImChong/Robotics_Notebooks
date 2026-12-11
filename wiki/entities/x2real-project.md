@@ -2,7 +2,7 @@
 type: entity
 tags: [entity, robotics, robot-learning, benchmark, simulation, manipulation, sim2real, x-square-robot]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-11
 institutions: [x-square-robot]
 related:
   - ./paper-x2real.md
@@ -61,7 +61,7 @@ flowchart TB
   G --> H
 ```
 
-### 一次评测的角色与信息流
+### 源码运行时序图
 
 ```mermaid
 sequenceDiagram

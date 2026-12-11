@@ -1,4 +1,6 @@
 # Causal-JEPA: Learning World Models through Object-Level Latent Interventions（arXiv:2602.11389）
+- **核对范围：** 已提取并通读 arXiv:2602.11389 PDF 全文（`pdftotext`，103846 字符），核对核心方法、实验设定及开源/代码状态。
+- **通读：** 已完成
 
 > 来源归档（ingest）
 

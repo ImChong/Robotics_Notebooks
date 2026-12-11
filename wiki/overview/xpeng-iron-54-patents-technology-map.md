@@ -2,14 +2,14 @@
 type: overview
 tags: [overview, patent, humanoid, hardware, xpeng, iron, technology-map]
 status: complete
-updated: 2026-09-24
+updated: 2026-12-11
 related:
   - ../entities/paper-xpace.md
   - ../entities/paper-rove-humanoid-vla-intervention.md
   - ../overview/humanoid-hardware-101-integrated-actuators.md
   - ../tasks/loco-manipulation.md
 original:
-  - ../../sources/blogs/wechat_xpeng_iron_54_patents_reading_xp54.md
+  - ../../sources/patents/xpeng_iron_patents_cn.md
 sources:
   - ../../sources/blogs/wechat_xpeng_iron_54_patents_2026-09-24.md
   - ../../sources/patents/xpeng_iron_patents_cn.md
@@ -153,7 +153,7 @@ flowchart TB
 
 ## 局限
 
-- 仅依据公众号盘点与专利摘要级信息，未核对权利要求书全文；原文页面复核时被微信验证拦截，见 [通读归档](../../sources/blogs/wechat_xpeng_iron_54_patents_reading_xp54.md)。
+- 2026-12-11 已逐件核对全部 54 项 CN 专利的 Google Patents 公开权利要求书与说明书摘要/实施例（见 [CN 专利索引](../../sources/patents/xpeng_iron_patents_cn.md)）；原公众号页面 `mp.weixin.qq.com` 本次无本地抓取环境而未直接复刷。
 - 专利公开不等于量产采用，也不含性能指标；机构与算法的实际效果需另找实机或论文证据。
 
 ## 关联页面

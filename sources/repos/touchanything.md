@@ -1,4 +1,6 @@
 # Jianyi2004/TouchAnything（TouchAnything 官方实现）
+- **核对范围：** 已克隆并核查 `Jianyi2004/TouchAnything`（commit `d74f9ef`，73 文件 / 47 代码文件），读取 `README.md` 与主要代码入口。
+- **通读：** 已完成
 
 > 来源归档（repo）
 

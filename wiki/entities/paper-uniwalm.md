@@ -16,6 +16,8 @@ related:
   - ../methods/vla.md
   - ../overview/hub-embodied-foundation-model.md
   - ../overview/embodied-station-2026-10-29-58-papers-technology-map.md
+original:
+  - ../../sources/papers/uniwalm_arxiv_2610_28626.md
 sources:
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md
   - ../../sources/papers/uniwalm_arxiv_2610_28626.md
@@ -95,6 +97,10 @@ flowchart TD
 
 - 代码、权重与项目页：本次抓取未发现，未核实。
 - 复现前需要确认 mixture-of-transformers 骨干与训练数据的公开状态。
+
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2610.28626 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
 
 ## 局限与风险
 

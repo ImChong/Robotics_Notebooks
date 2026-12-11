@@ -15,6 +15,10 @@ related:
   - ../entities/impeccable.md
   - ../entities/anthropic-frontend-design-skill.md
   - ../entities/find-skills-skill.md
+original:
+  - ../../sources/sites/skillry-dev.md
+  - ../../sources/repos/leonxlnx-taste-skill.md
+  - ../../sources/repos/pbakaus-impeccable.md
 sources:
   - ../../sources/sites/skillry-dev.md
   - ../../sources/repos/leonxlnx-taste-skill.md
@@ -23,6 +27,8 @@ summary: "Agent 前端/交付物能力选型：Skillry 是闭源交付物市场�
 ---
 
 # Skillry vs Taste Skill vs Impeccable（Agent 前端与交付物选型）
+
+## 一句话定义
 
 三者都服务 **coding agent 产出更好看的界面或媒体**，但 **治理层不同**：
 
@@ -69,7 +75,11 @@ flowchart TD
     N6 --> N7
 ```
 
-## 核心特性对比
+## 为什么重要
+
+- Agent 前端/交付物能力选型：Skillry 是闭源交付物市场；Taste Skill 是 MIT 生成约束（三旋钮+禁令）；Impeccable 是 Apache-2.0 设计语言+24 命令+62 detector。与 Anthropic frontend-design 可叠加。
+
+## 核心原理：核心特性对比
 
 | 维度 | Skillry | Taste Skill | Impeccable |
 |------|---------|-------------|------------|
@@ -112,6 +122,14 @@ flowchart TD
 
 - **wiki 知识 vs docs 展示：** 三工具都不替代 [Ingest Workflow](../../schema/ingest-workflow.md)；它们优化 **读者看到的静态站与 agent 维护体验**。
 - **机器人本体栈：** 仿真、RL、Sim2Real **不依赖** 这些 skill；价值在 **项目页、图谱 UI、对外 demo**。
+
+## 工程实践与复用建议
+
+- **使用与检索入口：** 对照本页核心机制与关联实体节点，在实际工程与实验复现中按对应具体项目与源码入口核对参数与接口边界。
+
+## 局限与风险
+
+- **适用边界：** 本页归纳受限于所引用原始论文、文档或开源仓库在入库时点披露的实验范围与实现公开度，跨任务/跨平台外推需补充独立验证。
 
 ## 关联页面
 

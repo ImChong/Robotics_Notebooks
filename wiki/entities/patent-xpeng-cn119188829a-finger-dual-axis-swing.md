@@ -2,13 +2,14 @@
 type: entity
 tags: [patent, humanoid, hardware, xpeng, iron, dexterous-hand]
 status: complete
-updated: 2026-09-24
+updated: 2026-12-11
 related:
   - ../overview/xpeng-iron-54-patents-technology-map.md
   - ../tasks/manipulation.md
   - ../concepts/tactile-sensing.md
   - ../entities/paper-xpace.md
   - ../tasks/loco-manipulation.md
+original: ../../sources/patents/xpeng_iron_patents_cn.md
 sources:
   - ../../sources/patents/xpeng_iron_patents_cn.md
   - ../../sources/blogs/wechat_xpeng_iron_54_patents_2026-09-24.md
@@ -38,7 +39,7 @@ summary: "小鹏 IRON CN119188829A：相交双轴驱动的手指摆动与俯仰�
 - **选型参照：** 读 IRON 肩/膝/手/步态实现时，可将公开专利与 [执行器驱动链选型闭环](../queries/actuator-drive-chain-selection-loop.md) 对照，理解 **直线执行器、十字轴、连杆传力** 等工程取舍。
 - **非等同量产：** 专利披露 **≠** 当前 IRON 量产 BOM；仅作 **技术路线与优先级** 线索。
 
-## 核心结构 / 方法要点
+## 核心机制与方法要点
 
 固定座/活动座与手指主体围绕相交双轴，侧摆与俯仰驱动分别经蜗杆齿轮与连杆传递。
 
@@ -61,10 +62,16 @@ flowchart LR
     AXES --> DOF["手指侧摆与俯仰复合运动"]
 ```
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：公开专利文本无配套官方开源代码仓库（2026-12-11 已核对 [Google Patents CN119188829A](https://patents.google.com/patent/CN119188829A/zh) 公开文本，权利要求共 10 项）。
+
 ## 常见误区或局限
 
 - **误区：「专利标题 = 已量产功能」。** 申请/授权文本为 **布局与实施例披露**，量产可能迭代或仅部分采用。
-- **局限：** 公众号整理为 **摘要级** 解读，力矩/带宽/控制频率等 **未在 ingest 中量化**；细节以 [Google Patents](https://patents.google.com/patent/CN119188829A/zh) 原文为准。
+- **局限：** 2026-12-11 已核对 [Google Patents CN119188829A](https://patents.google.com/patent/CN119188829A/zh) 公开文本（权利要求共 10 项），但专利仍不含实机力矩/带宽实测与量产 BOM。
 
 ## 关联页面
 

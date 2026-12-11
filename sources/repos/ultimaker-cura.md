@@ -1,4 +1,6 @@
 # Ultimaker Cura（官方源码仓库）
+- **核对范围：** 已克隆并核查 `Ultimaker/Cura`（commit `a1f991b`，11349 文件 / 615 代码文件），读取 `README.md` 与主要代码入口。
+- **通读：** 已完成
 
 - **标题：** Ultimaker Cura
 - **类型：** repo

@@ -15,6 +15,8 @@ related:
   - ../concepts/robot-simulation-three-layers.md
   - ../concepts/simulation-evaluation-infrastructure.md
   - ../overview/embodied-station-2026-10-14-41-papers-technology-map.md
+original:
+  - ../../sources/papers/quadrotor_tendon_soft_continuum_arm_mujoco_arxiv_2610_15308.md
 sources:
   - ../../sources/papers/quadrotor_tendon_soft_continuum_arm_mujoco_arxiv_2610_15308.md
   - ../../sources/repos/quadrotor_tendon_soft_continuum_arm_mujoco.md
@@ -83,6 +85,10 @@ sequenceDiagram
 
 - 横向索引见 [流式动作块与世界模型记忆：具身智能小站 10-14 期 41 篇阅读坐标](../overview/embodied-station-2026-10-14-41-papers-technology-map.md)；同 arXiv 不重复造页。
 
+## 工程实践
+
+- **部署与复现提示：** 使用本节点方法或资产前，请对照「参考来源」及关联页面核实代码/权重开放状态、评测设定与硬件约束。
+
 ## 结论
 
 **分段刚体近似是软臂进入 MuJoCo 的实用路径。**
@@ -90,6 +96,10 @@ sequenceDiagram
 1. 开源边界：**已开源** — 仓库可达。
 2. 核心机制：轨迹、增益、工作空间与扰动实验均为仿真。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
+
+## 局限与风险
+
+- **适用边界：** 本页归纳受限于所引用原始论文、文档或开源仓库在入库时点披露的实验范围与实现公开度，跨任务/跨平台外推需补充独立验证。
 
 ## 关联页面
 

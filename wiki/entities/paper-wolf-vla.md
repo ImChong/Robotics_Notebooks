@@ -15,6 +15,8 @@ related:
   - ../concepts/whole-body-control.md
   - ./paper-loco-manip-161-154-openhlm.md
   - ./paper-motionwam-humanoid-loco-manipulation-wam.md
+original:
+  - ../../sources/papers/wolf_vla_arxiv_2606_25591.md
 sources:
   - ../../sources/papers/wolf_vla_arxiv_2606_25591.md
   - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
@@ -143,6 +145,10 @@ WOLF-VLA 主模型从 **GR00T-N1.5-3B** 初始化：
 | VLA 训练 | GR00T-N1.5-3B init；4×A100；200k steps；LeRobot format |
 | 开源状态 | 摘要承诺 full dataset、model checkpoints、benchmarking simulation suite 将开放；截至 2026-07-22 未发现官方仓库或下载页 |
 | 源码运行时序图 | **不适用**：当前无可运行官方代码；只可根据论文复现 OCP/VLA 流程 |
+
+### 源码运行时序图
+
+**不适用**：已核对 arXiv 全文，文内仅引用 Crocoddyl、Pinocchio 等通用动力学/优化库，未公开论文自身的训练与真机推理代码仓。
 
 ## 实验与评测
 

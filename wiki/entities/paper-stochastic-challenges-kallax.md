@@ -10,7 +10,7 @@ tags:
   - eth
   - microsoft
 status: complete
-updated: 2026-11-11
+updated: 2026-12-11
 arxiv: "2611.12804"
 original:
   - ../../sources/papers/stochastic-challenges-kallax_arxiv_2611_12804.md
@@ -114,6 +114,23 @@ flowchart LR
 - **试验量（§5.1）：** 共 568 次。门：Spot 62 次 / 6 种子，Stretch 130 次 / 7 种子；抽屉：Spot 88 次 / 6 种子，Stretch 288 次 / 8 种子。约 150 次 Spot 试验由一人三天完成。
 - **复建（§5.1）：** 共享种子场景由同一研究者在两个实验室复建，以控制不同复建团队的差异。
 - **重复尝试（§3.1）：** 以重置机器人软件与任务状态近似独立伯努利试验。
+
+### 源码运行时序图
+
+对应官方仓库 [`rpl-bonn/stretch-compose@8c6105e`](https://github.com/rpl-bonn/stretch-compose/tree/8c6105e)（ROS 2 工作空间 `ros2_ws/src/stretch_package`，含 `stretch_images` 图像/点云订阅与 `stretch_movement/{move_body,move_head,move_to_pose}.py`）。以下按核对的 ROS 2 包入口展示检索与执行链：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Cam as "stretch_images/*_subscriber.py"
+    participant Plan as "LLM / 3D 场景图与任务脚本"
+    participant Node as "stretch_package.stretch_movement (move_to_pose / move_body)"
+    participant Robot as "Hello Robot Stretch 3 底盘与机械臂"
+
+    Cam->>Plan: 订阅对齐 RGB-D 图像与点云并构建物体搜索场景图
+    Plan->>Node: 解析开放词表查询并下发目标位姿 / 头部视点指令
+    Node->>Robot: 发布 ROS 2 运动控制话题完成移动与抓取检索
+```
 
 ## 与文章说法的核对
 

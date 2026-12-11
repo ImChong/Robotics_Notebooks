@@ -12,6 +12,8 @@ arxiv: "2608.15475"
 related:
   - ../methods/vla.md
   - ../overview/vla-weekly-trends-2026-08-10-part4-technology-map.md
+original:
+  - ../../sources/papers/vla-bit-flip-attacks-int8_arxiv_2608_15475.md
 sources:
   - ../../sources/papers/vla-bit-flip-attacks-int8_arxiv_2608_15475.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part4.md
@@ -84,6 +86,10 @@ flowchart TD
 | [第四篇技术地图](../overview/vla-weekly-trends-2026-08-10-part4-technology-map.md) | 同批 14 篇横向索引；本文属 **安全防御** |
 | [VLA 方法页](../methods/vla.md) | 单篇机制细节以原文为准 |
 
+## 工程实践
+
+- **部署与复现提示：** 使用本节点方法或资产前，请对照「参考来源」及关联页面核实代码/权重开放状态、评测设定与硬件约束。
+
 ## 结论
 
 **VLA Bit-Flip Attacks 适合作为本期「安全防御」路线的快速索引页。**
@@ -91,6 +97,10 @@ flowchart TD
 1. 核心贡献：量化 VLA 的 INT8 权重易受 Rowhammer 类比特翻转；关键位集中在动作解码层，少量翻转即可让闭环任务失效。
 2. 开源结论：**待核实** — 以项目页/仓库实际链接为准。
 3. 横向对照见 [第四篇技术地图](../overview/vla-weekly-trends-2026-08-10-part4-technology-map.md)。
+
+## 局限与风险
+
+- **适用边界：** 本页归纳受限于所引用原始论文、文档或开源仓库在入库时点披露的实验范围与实现公开度，跨任务/跨平台外推需补充独立验证。
 
 ## 关联页面
 

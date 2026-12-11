@@ -1,4 +1,6 @@
 # EigenDEXplore（Stanford 灵巧手结构化探索）
+- **核对范围：** 已克隆并核查 `hgupt3/eigendexplore`（commit `a89b5f9`，127 文件 / 66 代码文件），读取 `README.md` 与主要代码入口。
+- **通读：** 已完成
 
 > 来源归档
 

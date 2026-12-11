@@ -7,12 +7,14 @@ tags:
   - deep-learning
   - backbone
 status: complete
-updated: 2026-08-12
+updated: 2026-12-11
 summary: "VideoMamba 用状态空间模型做高效视频理解，在长视频上相对 Transformer 降低注意力平方复杂度。"
 related:
   - ../concepts/state-space-model-ssm.md
   - ../comparisons/rnn-cnn-transformer-mamba.md
   - ../entities/transformer-cv-curriculum.md
+original:
+  - ../../sources/papers/videomamba_arxiv_2403_06977.md
 sources:
   - ../../sources/courses/transformer_cv_applications_syllabus.md
 ---
@@ -54,6 +56,26 @@ flowchart LR
 | 复现 | 跟随官方仓库与扫描核版本 |
 | 对照 | 同 FLOPs 对比 DeiT/Swín/SegFormer |
 | 作业 | 医学线关注 U-Mamba/SegMamba 与 BraTS 协议 |
+
+### 源码运行时序图
+
+对应官方仓库 [`OpenGVLab/VideoMamba@37355c2`](https://github.com/OpenGVLab/VideoMamba/tree/37355c2)（涵盖图像/分类入口 `videomamba/image_sm/main.py` -> `models/videomamba.py`，视频预训练配置 `videomamba/video_mm/configs/pretrain.py` 及底层 `mamba` / `causal-conv1d` CUDA 算子）。以下按核对入口展示时空 Mamba 运行流：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor CLI as "videomamba/image_sm/main.py / video_mm"
+    participant Net as "models/videomamba.py (Bi-Mamba 视觉编码器)"
+    participant Scan as "mamba/csrc/selective_scan & causal-conv1d"
+    participant Eng as "engine.py (train_one_epoch / evaluate)"
+
+    CLI->>Net: create_model 创建时空 VideoMamba 模型并构建 Mixup/数据集
+    loop 训练/评估 epoch
+        Eng->>Net: 输入时空管状特征块并沿时间与空间维展开序列
+        Net->>Scan: 调用选择性扫描 CUDA 核执行双向线性复杂度序列建模
+        Scan-->>Eng: 输出视频分类或跨模态对齐表征计算损失与精度
+    end
+```
 
 ## 局限与风险
 

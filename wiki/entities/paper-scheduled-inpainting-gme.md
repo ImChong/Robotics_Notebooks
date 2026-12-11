@@ -125,6 +125,10 @@ flowchart TB
 | 源码运行时序图 | **不适用**（无可运行官方实现） |
 | 机器人侧读法 | 产出仍是 **角色动画 clip**；上真机需 retarget + 跟踪；**不要**与 [GMR = General Motion Retargeting](../methods/motion-retargeting-gmr.md) 混淆 |
 
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2607.29133 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
+
 ## 评测摘要
 
 - **vs IBMM  alone**：无位移时 foot-sliding 相当（0.0105 vs 0.0101 m/frame），L2P/L2R **显著更低**（更保真 base）；有位移编辑时 foot-sliding 仅 +~1 mm/frame。

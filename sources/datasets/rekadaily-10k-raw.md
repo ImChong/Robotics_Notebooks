@@ -1,4 +1,6 @@
 # RekaDaily-10k（raw）— Hugging Face
+- **核对范围：** 已抓取并通读 ReKaDaily-10K 发布页正文（`web_13a/extra_site_rekadaily_news.txt`，20,241 字符）。
+- **通读：** 已完成
 
 > 来源归档
 

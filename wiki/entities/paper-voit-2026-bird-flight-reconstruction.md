@@ -5,7 +5,7 @@ doi: "10.1038/s41592-026-03281-w"
 project: https://www.nature.com/articles/s41592-026-03281-w
 code: https://zenodo.org/records/22106816
 status: complete
-updated: 2026-12-04
+updated: 2026-12-11
 tags: [paper, perception, reconstruction, localization, sensor-fusion]
 summary: "用头戴双广角视频、预建三维地标地图与 IMU 离线重建自由飞行鸟类的头部位姿。"
 original:
@@ -67,6 +67,8 @@ flowchart LR
 ### 固定源码的运行时序
 
 论文归档中的 CLI 入口为 `python -m bboVisO --from_yml CONFIG --text_out OUT`。它对应位姿求解子模块，不代表地图制作、人工标注、惯性融合及出图都由同一命令完成。
+
+### 源码运行时序图
 
 ```mermaid
 sequenceDiagram

@@ -7,7 +7,7 @@ code: https://github.com/cvg/stereovit
 title: "StereoViT: Stereo Vision Transformer for Robust Robot Manipulation｜面向鲁棒机器人操作的双目视觉 Transformer"
 tags: [paper, stereo-matching, depth-estimation, manipulation, diffusion-policy]
 status: complete
-updated: 2026-12-08
+updated: 2026-12-11
 original:
   - ../../sources/papers/stereovit.md
   - ../../sources/repos/stereovit.md
@@ -60,6 +60,8 @@ flowchart LR
 - 同步校正双目后用仓库推理入口；像素视差转度量深度需要焦距、相机基线及适用的主点差，不能把任何未经校正的图片对直接解释成度量深度。
 - 官方模型卡列三款权重：M 和 L 是合成训练的通用检查点，L-bench 是现实立体基准微调版。代码/权重许可为 CC BY-NC 4.0；未下载权重或运行 GPU。
 - 下图据 [固定源码](https://github.com/cvg/stereovit/tree/29ce87e43586cb123fb9a26b0cd35007b3919455) 的 CPU/GPU 通用推理接口，展示视差路径；机器人策略训练部分未确认有配套发布。
+
+### 源码运行时序图
 
 ```mermaid
 sequenceDiagram

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, world-action-models, latent-future-prediction, lightweight-world-model]
 status: complete
-updated: 2026-10-22
+updated: 2026-12-11
 project_id: wave-0
 arxiv: "2610.18568"
 related:
@@ -10,6 +10,8 @@ related:
   - ../concepts/world-action-models.md
   - ../methods/generative-world-models.md
   - ../tasks/manipulation.md
+original:
+  - ../../sources/papers/wave-0_arxiv_2610_18568.md
 sources:
   - ../../sources/papers/wave-0_arxiv_2610_18568.md
   - ../../sources/raw/wechat_senlanke_manipulation_33_papers_2026-10-12_16.md
@@ -19,6 +21,10 @@ summary: "WAVE-0（arXiv:2610.18568）：用 257M 参数的轻量潜在世界模
 # WAVE-0：用轻量潜在未来预测连接 VLA 与 WAM
 
 **WAVE-0 在预训练 VLA 之上加一个小型潜在世界模型，让预测出的动作后果直接参与动作生成，而不生成完整视频。**
+
+## 一句话定义
+
+**用轻量级潜在未来预测（latent future prediction）连接短视距 VLA 策略与长视距视频/世界动作模型，在不产生高像素推理延迟的前提下注入前瞻状态表征。**
 
 ## 英文缩写速查
 
@@ -75,7 +81,28 @@ flowchart TD
 
 ## 工程实践
 
-- 未发现官方代码入口；源码运行时序图：**不适用**。
+### 源码运行时序图
+
+对应官方仓库 [`AutoLab-SAI-SJTU/WAVE-0@eaeb492`](https://github.com/AutoLab-SAI-SJTU/WAVE-0/tree/eaeb492)（基于 LeRobot 框架组织 `src/lerobot/configs/train.py` 训练配置，以及 LIBERO/RoboTwin 评估脚本 `scripts/eval/libero/_internal/run_libero_worker.py`）。以下按核对的训练与 LIBERO 并行评估入口展示运行链：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor SH as "scripts/eval/libero/eval_libero.sh"
+    participant Train as "src/lerobot/configs/train.py"
+    participant Worker as "scripts/eval/libero/_internal/run_libero_worker.py"
+    participant Policy as "WAVE-0 策略 (lerobot.policies)"
+    participant Env as "LiberoEnv"
+
+    Note over Train,Policy: 训练阶段由 TrainPipelineConfig 加载数据集、视觉与潜在未来预测监督头
+    SH->>Worker: 分片调度评估任务并加载预训练 PreTrainedConfig 策略
+    Worker->>Env: 创建 LiberoEnv 仿真环境与预处理管线
+    loop 回合内控制步 (lerobot_eval.eval_one)
+        Env-->>Worker: 输出图像与关节状态观测
+        Worker->>Policy: 预测未来潜在表征条件下的动作序列
+        Policy-->>Env: 下发机器人执行动作并返回成功率统计
+    end
+```
 
 ## 评测与结果
 

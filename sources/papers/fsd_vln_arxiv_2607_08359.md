@@ -1,4 +1,6 @@
 # FSD-VLN: Fast-Slow Dual-System Modeling for Aerial Long-Horizon Vision-Language Navigation（arXiv:2607.08359）
+- **核对范围：** 已提取并通读 arXiv:2607.08359 PDF 全文（`pdftotext`，47874 字符），核对核心方法、实验设定及开源/代码状态。
+- **通读：** 已完成
 
 > 来源归档（ingest）
 

@@ -15,6 +15,8 @@ related:
   - ../entities/paper-yolo-unified-realtime-detection.md
   - ../entities/transformer-cv-curriculum.md
   - ../queries/robot-perception-stack-selection-loop.md
+original:
+  - ../../sources/papers/retinanet_arxiv_1708_02002.md
 sources:
   - ../../sources/courses/transformer_cv_applications_syllabus.md
 ---
@@ -57,6 +59,10 @@ flowchart LR
 | γ / α | 论文常用 γ=2、α=0.25，按类别不平衡重调 |
 | 实现 | MMDetection / Detectron2 RetinaNet |
 | 对照 | 同骨干对比 Faster / YOLO 的 AP 与 FPS |
+
+### 源码运行时序图
+
+**不适用**：本页为课程大纲视觉经典架构（RetinaNet）概念整理节点，未单独引入官方训练/推理代码仓进行入口级核查。
 
 ## 局限与风险
 

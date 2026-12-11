@@ -1,4 +1,6 @@
 # WaytoAGI 飞书知识库（通往 AGI 之路）
+- **核对范围：** 已核对本地保存的飞书知识库首页目录与 AI硬件栏目完整抓取档案（`sources/raw/feishu_waytoagi_wiki_home_2026-07-26.md`，13,811 字节）。
+- **通读：** 已完成
 
 > 来源归档（ingest · 社区知识库门户）
 

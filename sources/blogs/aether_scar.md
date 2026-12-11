@@ -1,4 +1,6 @@
 # SCAR: Self-Supervised Continuous Action Representation Learning（Aether AI 博客）
+- **核对范围：** 已抓取并通读 SCAR / Aether 官方博客长文（`web_13a/extra_site_scar_aether.txt`，7,739 字符）。
+- **通读：** 已完成
 
 > 来源归档（blog / Aether AI 官方 Field notes #08）
 

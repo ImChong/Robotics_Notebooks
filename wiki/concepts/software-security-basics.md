@@ -12,6 +12,9 @@ related:
   - ../entities/cloudflare-security-audit-skill.md
   - ../entities/owasp-mas.md
   - ../entities/pentagi.md
+original:
+  - ../../sources/sites/systems_engineering_deploy_obs_security_primary_refs.md
+  - ../../sources/sites/owasp-mas.md
 sources:
   - ../../sources/sites/systems_engineering_deploy_obs_security_primary_refs.md
   - ../../sources/repos/codex-security.md

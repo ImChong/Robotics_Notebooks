@@ -43,7 +43,7 @@ summary: "Pollen Robotics Reachy2：面向具身 AI 的开源模块化移动人�
 | GitHub 组织 | [pollen-robotics（筛选 reachy2）](https://github.com/pollen-robotics?q=reachy2&type=all&language=&sort=) |
 | Hugging Face | [huggingface.co/pollen-robotics](https://huggingface.co/pollen-robotics) |
 
-## 机制与架构图
+## 核心原理与机制：机制与架构图
 
 ```mermaid
 flowchart LR
@@ -52,6 +52,18 @@ flowchart LR
     T --> HF["模型与数据集 (Hugging Face pollen-robotics)"]
     HF --> R["具身 AI 研究 (VLA / 模仿学习 / Loco-Manipulation)"]
 ```
+
+## 工程实践
+
+- **部署与复用边界：** 该节点当前无可独立执行的官方源码入口；工程对照应结合原文公开协议、评测条件与关联组件核验。
+
+### 源码运行时序图
+
+**不适用**：原始策展仅记录 `pollen-robotics` 组织筛选与 Hugging Face 入口，`docs.pollen-robotics.com` 静态首页仅含文档索引，未锁定单一核验源码入口。
+
+## 局限与风险
+
+- **局限与风险：** 本条目基于当前可公开访问的一手资料与策展归档编译，具体参数、接口开放度与长期维护状态仍以官方后续发布为准。
 
 ## 关联页面
 

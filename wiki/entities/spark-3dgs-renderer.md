@@ -4,7 +4,7 @@ type: entity
 tags: [repo, 3dgs, gaussian-splatting, web, threejs, webgl2, streaming, lod, open-source, linux-foundation]
 status: complete
 original: ../../sources/blogs/worldlabs_spark_2_0_streaming_3dgs.md
-updated: 2026-11-15
+updated: 2026-12-11
 related:
   - ./world-labs.md
   - ./marble-world-model.md
@@ -74,6 +74,27 @@ flowchart LR
 ## 工程实践
 
 - **大场景流式交付**：超大规模场景应离线转换为 `.RAD` 分块格式，避免单次全量下载 `.ply`/`.splat` 导致浏览器内存溢出。
+
+### 源码运行时序图
+
+对应官方 TypeScript + Rust/WASM 渲染库 [`sparkjsdev/spark@9e7ecaf`](https://github.com/sparkjsdev/spark/tree/9e7ecaf)（核心文件 `src/SplatLoader.ts`、`src/SplatMesh.ts`、`src/SparkRenderer.ts`、`src/SparkXr.ts`）。以下按核对源码展示 Three.js + WebGL2 帧渲染管线：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor App as Three.js 应用循环
+    participant Loader as "src/SplatLoader.ts"
+    participant Mesh as "src/SplatMesh.ts (spark-rs / wasm)"
+    participant Rend as "src/SparkRenderer.ts"
+
+    App->>Loader: 解析 .ply / .spz / .ksplat 为 PackedSplats / PagedSplats
+    Loader-->>Mesh: 挂载为 THREE 对象并接入 SplatAccumulator
+    loop 每帧 WebGL2 渲染 (或 SparkXr VR/AR 帧)
+        App->>Rend: update / render 触发视角相关高斯球排序 (WebWorker + WASM)
+        Rend->>Mesh: 结合深度缓冲区与 Three.js 网格混合光栅化
+        Mesh-->>App: 输出融合场景帧
+    end
+```
 
 ## 常见误区或局限
 

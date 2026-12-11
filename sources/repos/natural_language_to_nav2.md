@@ -1,4 +1,6 @@
 # Natural-Language to Nav2 官方仓库
+- **核对范围：** 已克隆并核查 `a56239637-dot/Natural-Language-to-Nav2-Operational-Policies-for-Costmap-Based-Navigation`（commit `df3bb05`，248 文件 / 24 代码文件），读取 `README.md` 与主要代码入口。
+- **通读：** 已完成
 
 > 来源归档（repo）
 

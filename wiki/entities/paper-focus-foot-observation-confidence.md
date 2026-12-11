@@ -13,6 +13,8 @@ related:
   - ./paper-wm-loco.md
   - ./paper-safe-stop-humanoid.md
   - ../overview/g1-foothold-safe-stop-focus-technology-map.md
+original:
+  - ../../sources/papers/focus_foot_observation_confidence_arxiv_2609_02222.md
 sources:
   - ../../sources/papers/focus_foot_observation_confidence_arxiv_2609_02222.md
 summary: "FOCUS（arXiv:2609.02222，WHU/AgiBot）：连续足部 FK 可靠度替代二值接触门控；因果 Transformer 只吃 IMU+下肢关节，在 EKF 里混合 FK/IMU 速度并放大观测噪声；A3 Ultra 真机走路 ATE −70.8%；确认未开源。勿与物体中心 FOCUS 世界模型混淆。"

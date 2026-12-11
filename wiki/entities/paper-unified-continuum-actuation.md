@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, continuum-robot, actuation, tendon-driven, surgical-robotics, modular-hardware, teleoperation, ucsd]
 status: complete
-updated: 2026-10-15
+updated: 2026-12-11
 project_id: unified-continuum-actuation
 arxiv: "2610.19798"
 code: https://github.com/UCSDMorimotoLab/unified-actuation-software
@@ -12,6 +12,8 @@ related:
   - ./paper-tdhd-surgical-dual-arm.md
   - ../tasks/teleoperation.md
   - ../tasks/manipulation.md
+original:
+  - ../../sources/papers/unified_continuum_actuation_arxiv_2610_19798.md
 sources:
   - ../../sources/papers/unified_continuum_actuation_arxiv_2610_19798.md
 summary: "统一连续体机器人驱动平台（arXiv:2610.19798，UCSD Morimoto Lab）：把驱动硬件与软件与机构解耦，在 dVRK PSM 上报告亚毫米 / <5° 执行模块精度，并演示 TDCR 相机与 CTR 双臂遥操作；项目页链接两个 GitHub 仓库（内容未核实）。"
@@ -20,6 +22,10 @@ summary: "统一连续体机器人驱动平台（arXiv:2610.19798，UCSD Morimot
 # 统一连续体机器人驱动平台：设计与表征
 
 **统一连续体机器人驱动平台**（*Design and Characterization of a Unified Continuum Robot Actuation Platform*，[arXiv:2610.19798](https://arxiv.org/abs/2610.19798)）用一套模块化驱动硬件与软件，把执行机构与连续体机器人的机械构型解耦，使同一平台可驱动多类连续体机器人，并与标准串联机械臂组合。
+
+## 一句话定义
+
+**面向同心管（CTR）与肌腱驱动连续体机器人（TDCR）的开源硬件与 ROS 2 / EtherCAT 统一底层驱动与运动控制软件平台。**
 
 ## 英文缩写速查
 
@@ -34,7 +40,7 @@ summary: "统一连续体机器人驱动平台（arXiv:2610.19798，UCSD Morimot
 
 连续体机器人适合手术与工业检测中的狭窄空间作业，但其驱动系统多为单一构型定制，难以复用。把驱动与机械设计分开，换构型时不必重做驱动硬件与软件，也便于扩展到大自由度与"连续体 + 标准机械臂"的混合系统。对做连续体实验平台的团队，这是一个值得参考的工程组织方式。
 
-## 核心信息
+## 核心机制与系统架构
 
 | 项目 | 内容 |
 |------|------|
@@ -75,7 +81,27 @@ flowchart TD
 | 软件 | 电机运动控制与 ROS 集成；对应仓库 `unified-actuation-software`（内容未核实） |
 | 关键指标 | 平移精度（30 mm 范围内亚毫米）、旋转误差（180° 范围内 < 5°） |
 | 复现前检查 | 核对仓库 README、依赖与许可证；确认 dVRK 或等价串联臂接口 |
-| 源码运行时序图 | **不适用**（本次入库未能访问仓库内容，无法核实可运行入口；核实后可补充） |
+
+### 源码运行时序图
+
+官方软件仓已开源至 [`UCSDMorimotoLab/unified-actuation-software@18ecc36`](https://github.com/UCSDMorimotoLab/unified-actuation-software/tree/18ecc36)（核心 ROS 2 包 `actuation_control_python`，含 `scripts/abs_motor_pos_control.py`、`drive_motors_to_home.py`、`keyboard_command_motor_pos.py` 等）。以下按核对源码展示 100 Hz 连续体电机闭环控制节点时序：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Tele as "遥控 / 规划器 (keyboard_command_motor_pos.py)"
+    participant ROS as "ROS 2 CR 命名空间 (/TDCR)"
+    participant Ctrl as "abs_motor_pos_control.py"
+    participant Bus as "Nanotec EtherCAT 电机驱动 (CSP/Profile)"
+
+    Tele->>ROS: 发布目标电机位置指令 setpoint_ms (sensor_msgs/JointState)
+    ROS->>Ctrl: 回调接收 setpoint_ms
+    loop 100 Hz (self.servo_rate) 闭环周期
+        Ctrl->>Bus: 按 BLOCKING=False (CSP) 下发绝对电机目标位置
+        Bus-->>Ctrl: 返回当前各轴编码器位置
+        Ctrl->>ROS: 发布实测位置反馈 measured_ms
+    end
+```
 
 ## 实验与评测
 

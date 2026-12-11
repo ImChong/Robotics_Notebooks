@@ -3,7 +3,7 @@ type: entity
 project_id: sigma-lewm
 tags: [paper, world-models, jepa, latent-dynamics, inverse-dynamics, planning, mpc]
 status: complete
-updated: 2026-11-11
+updated: 2026-12-11
 arxiv: "2611.12732"
 venue: "arXiv 2026 (preprint)"
 code: https://github.com/zuxinrui/sigma-lewm
@@ -76,6 +76,25 @@ flowchart LR
 - 任务（第 5.5 节）：IsaacSim 中 Gear-Assembly（SRSA 策略采集 10k 轨迹，过滤后约 21k 帧）与 Cube-Stacking（1k 条增广遥操作轨迹，来自 MimicGen）；目标帧取留出集中首个满足成功判据的帧（而非标准基准的固定前瞻目标）。
 - 代码（仓库 README，只读未运行）：`slewm train/eval`，核心在 `slewm/objectives/`；README 明说不含数据、检查点（标准四任务的权重在 Hugging Face）；Isaac Lab 任务需自装；部分脚本按特定工作站路径写成。
 - 复用提示（推测）：只要已有 LeWM 训练管线，改动是加两个头与两项损失，迁移成本低；但 DCL 依赖批内负样本，批大小可能影响效果，论文未做该消融。
+
+### 源码运行时序图
+
+对应官方仓库 [`zuxinrui/sigma-lewm@0ff8fb4`](https://github.com/zuxinrui/sigma-lewm/tree/0ff8fb4)（核对入口 `scripts/run_paper_h5_checkpoint.py`、`scripts/run_paper_gear_horizon_checkpoint.py`、`scripts/eval_gear_worldmodel.py` 等）。以下按已核对的测试与评测脚本展示离线 H5/GEAR checkpoint 评估时序：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor CLI as 评估脚本启动
+    participant Eval as "scripts/run_paper_h5_checkpoint.py"
+    participant Gear as "scripts/eval_gear_worldmodel.py"
+    participant WM as "LeWM 世界模型潜空间主干"
+
+    CLI->>Eval: 传入 checkpoint 与验证集 H5 路径
+    Eval->>WM: 加载模型权重并冻结特征编码器
+    Eval->>WM: 给定初始帧与动作序列展开多步潜在状态预测与 CEM/规划评估
+    WM-->>Eval: 返回重建/潜态误差与目标达成指标
+    CLI->>Gear: 对齐 GEAR 长时程视野评测指标并写入结果报告
+```
 
 ## 与文章说法的核对
 

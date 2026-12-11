@@ -1,4 +1,6 @@
 # RoboSpatial（arXiv:2411.16537）
+- **核对范围：** 已提取并通读 arXiv:2411.16537 PDF 全文（`pdftotext`，91929 字符），核对核心方法、实验设定及开源/代码状态。
+- **通读：** 已完成
 
 - **标题：** RoboSpatial: Teaching Spatial Understanding to 2D and 3D Vision-Language Models for Robotics
 - **类型：** paper

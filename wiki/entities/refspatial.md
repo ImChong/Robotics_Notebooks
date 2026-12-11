@@ -49,7 +49,7 @@ summary: "RefSpatial-Bench：RoboRefer 空间指代 benchmark；LightNav-ER 八�
 | **canonical 论文** | [RoboRefer arXiv:2506.04308](./paper-roborefer.md) |
 | **开源** | **已发布** Bench + Expand-Bench on HuggingFace |
 
-## 机制与架构图
+## 核心原理与机制：机制与架构图
 
 ```mermaid
 flowchart TD
@@ -59,6 +59,14 @@ flowchart TD
     B --> M["LightNav-ER 评测套件与 VLM 横评 (Qwen3-VL / Gemini Robotics 1.5)"]
 ```
 
+## 工程实践
+
+- **部署与复用边界：** 该节点当前无可独立执行的官方源码入口；工程对照应结合原文公开协议、评测条件与关联组件核验。
+
+### 源码运行时序图
+
+**不适用**：本页基于 LightNav 对照摘要整理，未绑定官方独立可执行源码入口。
+
 ## 结论
 
 **读 LightNav-ER 的 RefSpatial 子项时，应指向 RoboRefer 官方 RefSpatial-Bench 协议与 Expand 版本。**
@@ -66,6 +74,10 @@ flowchart TD
 - 空间指代 + 推理；非纯 2D Point-Bench
 - Expand-Bench 补室外——旧分数不可与新 split 直接比
 - 与 [RoboSpatial-Home](./robospatial.md) POI/VQA 互补
+
+## 局限与风险
+
+- **局限与风险：** 本条目基于当前可公开访问的一手资料与策展归档编译，具体参数、接口开放度与长期维护状态仍以官方后续发布为准。
 
 ## 关联页面
 

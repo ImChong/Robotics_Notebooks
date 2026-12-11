@@ -11,6 +11,8 @@ related:
   - ./paper-lpwm.md
   - ./paper-value-guided-jepa-planning.md
   - ../methods/model-based-rl.md
+original:
+  - ../../sources/papers/causal_jepa_arxiv_2602_11389.md
 sources:
   - ../../sources/papers/causal_jepa_arxiv_2602_11389.md
   - ../../sources/repos/cjepa.md
@@ -19,6 +21,8 @@ summary: "Causal-JEPA（arXiv:2602.11389，Brown/NYU/Mila）：以物体 latent 
 ---
 
 # Causal-JEPA（物体级潜空间干预）
+
+## 一句话定义
 
 **Causal-JEPA（C-JEPA）** 是把 JEPA 世界模型的学习单位从图像 patch 换成物体 slot 的方法：训练时遮挡某个物体的 latent，让模型只能依靠其他物体与动作推断它，从而学到物体之间的因果影响。
 

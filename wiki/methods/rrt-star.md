@@ -13,6 +13,8 @@ related:
   - ../methods/a-star.md
   - ../comparisons/robot-path-planning-five-paradigms-taxonomy.md
   - ../comparisons/rrt-family-variants.md
+original:
+  - ../../sources/papers/rrt_star_arxiv_1105_1186.md
 sources:
   - ../../sources/blogs/wechat_shenlan_rrt_rrt_star_explainer_2026-11-04.md
 summary: "RRT* 在 RRT 基础上为新节点选累计代价最低的父节点并做 Rewiring，使路径代价随采样渐近收敛到最优；代价是更多近邻查询与碰撞检测，有限时间内仍可能非最优。"
@@ -38,7 +40,7 @@ summary: "RRT* 在 RRT 基础上为新节点选累计代价最低的父节点并
 
 - 一手摘要：采样规划算法（PRM、RRT）有概率完备性，但此前缺少对解质量的形式化分析；论文证明广泛使用的采样算法的解代价在温和条件下几乎必然收敛到**非最优值**，并提出 PRM* 与 RRT*——解代价几乎必然收敛到最优，且计算复杂度与其概率完备的对应算法相差常数因子。
 
-## 主要技术路线
+## 核心原理与流程
 
 ### RRT* 比 RRT 多做的事（文章）
 
@@ -49,6 +51,8 @@ flowchart LR
   P --> RW["Rewiring: 检查是否经由 x_new<br/>能降低邻域旧节点代价并改写父边"]
   RW -->|"持续采样渐近逼近最优"| S
 ```
+
+## 主要技术路线
 
 1. **选父节点**：检查新节点附近的多个候选父节点，选「从起点经它到达新节点累计代价最低且连接无碰撞」的那个，未必是几何最近。
 2. **Rewiring**：新节点可能给某个旧节点提供更便宜的连接；若总成本下降且新连接无碰撞，就改旧节点的父节点，受影响后代的累计代价同步更新。是局部调整，不是推倒重来。
@@ -63,6 +67,14 @@ flowchart LR
 - RRT* 要查询更多近邻、比较父节点累计代价并重复碰撞检测与 Rewiring，复杂空间里最贵的往往是验证连接是否可行，而非采样。
 - RRT* **不是**全面取代 RRT；文章配图的对比只是特定随机种子与计算预算下的示例，不能概括所有任务的速度与性能。
 - 变体围绕同一问题：有限算力优先「发现新路径」还是「改进已有路径」（见 [RRT-Connect](./rrt-connect.md)、[Informed RRT*](./informed-rrt-star.md)）。
+
+## 工程实践与复用建议
+
+- **使用与检索入口：** 对照本页核心机制与关联实体节点，在实际工程与实验复现中按对应具体项目与源码入口核对参数与接口边界。
+
+## 局限与风险
+
+- **适用边界：** 本页归纳受限于所引用原始论文、文档或开源仓库在入库时点披露的实验范围与实现公开度，跨任务/跨平台外推需补充独立验证。
 
 ## 关联页面
 
@@ -79,3 +91,9 @@ flowchart LR
 - [文章归档](../../sources/blogs/wechat_shenlan_rrt_rrt_star_explainer_2026-11-04.md)
 - Karaman & Frazzoli, [arXiv:1105.1186](https://arxiv.org/abs/1105.1186)（提交 2011-05-05）
 - OMPL RRTstar 类文档：<https://ompl.kavrakilab.org/classompl_1_1geometric_1_1RRTstar.html>
+
+## 推荐继续阅读
+
+- <https://mp.weixin.qq.com/s/EeLwGT_pBUoEnIlsQObYdg>
+- <https://arxiv.org/abs/1105.1186>
+- <https://ompl.kavrakilab.org/classompl_1_1geometric_1_1RRTstar.html>

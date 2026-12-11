@@ -4,7 +4,7 @@ arxiv: "2311.01455"
 type: entity
 tags: [entity, simulator, data-generation, llm, embodied-ai, procedural, stanford]
 status: complete
-updated: 2026-06-22
+updated: 2026-12-11
 related:
   - ./sapien.md
   - ./genesis-sim.md
@@ -63,6 +63,25 @@ flowchart LR
 
 - **后端对接要点：** 实际复现时需依据任务类型选择对应仿真后端（如刚体/关节操作常用 [SAPIEN](./sapien.md) 或 [Genesis](./genesis-sim.md)），并确认关节驱动参数、相机位姿与物理步长配置。
 - **自动筛选不可跳过：** 建议先跑小批量生成脚本验证成功率阈值与动作轨迹连续性，再放大规模采集演示数据用于下游训练。
+
+### 源码运行时序图
+
+对应官方仓库 [`Genesis-Embodied-AI/RoboGen@486612c`](https://github.com/Genesis-Embodied-AI/RoboGen/tree/486612c)（主生成调度 `run.py`、PyBullet 智能体基类 `manipulation/agent.py` 及并行训练 `RL/ray_learn.py`）。以下按核对源码展示任务自动生成到 RL 策略求解路径：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor CLI as "run.py (--train --category)"
+    participant LLM as "gpt_4/prompts (任务/场景/奖励函数生成)"
+    participant Sim as "manipulation/agent.py (PyBullet 环境)"
+    participant RL as "RL/ray_learn.py (Ray RLlib PPO/SAC)"
+
+    CLI->>LLM: 依次调用 generate_task、yaml 场景布局、尺度/关节与奖励脚本生成
+    LLM-->>CLI: 写入 generated_tasks_release 配置与奖励定义
+    CLI->>Sim: 在 PyBullet 加载生成对象与 Franka/机械臂 Agent
+    CLI->>RL: 启动 RLlib 并行训练或轨迹优化求解技能动作
+    RL-->>CLI: 导出训练策略与 rollout GIF 验证结果
+```
 
 ## 局限与风险：常见误区或局限
 

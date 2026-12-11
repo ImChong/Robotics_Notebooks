@@ -62,6 +62,27 @@ flowchart LR
 
 用 [WorldAAKit](./worldaakit.md) 保留配置、证据及原生参数。对比前核对版本、子集、随机化、输入和通过条件。长程任务分别报告首步通过、全链通过和逐阶段条件保持率。以 C8 闭环分组为例，使用 LIBERO、RoboTwin 2.0 Randomized/Hard 和 RoboDojo 仿真三项成功率，权重比为 2:8:7；CALVIN 链式指标单列，不重复计入该分组。
 
+### 源码运行时序图
+
+对应官方评估工具包 [`MassLab-SII/WorldAAKit@155be39`](https://github.com/MassLab-SII/WorldAAKit/tree/155be39)（CLI `worldaakit suite {plan|setup|doctor|run}`、套件调度 `worldaakit.suite.SuiteRunner` 及基准脚本 `examples/rbench/run_full.py`、`examples/libero/run_libero_openwam.sh`）。以下按核对入口展示标准化多后端评测流水线：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor CLI as "examples/libero/run_libero_openwam.sh / run_full.py"
+    participant Suite as "worldaakit.suite (load_suite / SuiteRunner)"
+    participant Preflight as "协议兼容性与环境 Preflight"
+    participant Backend as "隔离运行时 (LIBERO / RBench / Video Backend)"
+
+    CLI->>Suite: 加载评测配置 YAML 并解析待测模型与基准协议 (T1–T4 / C1–C8)
+    Suite->>Preflight: 校验模型-基准协议兼容矩阵与必需环境变量
+    Preflight-->>Suite: 确认就绪并划分隔离执行阶段
+    loop 逐基准任务/样本（支持断点续跑）
+        Suite->>Backend: 在独立环境触发生成、策略交互或视频物理打分
+        Backend-->>Suite: 回传带哈希校验的可追溯评测结果
+    end
+```
+
 ## 评测与结果
 
 表 8 的 CALVIN 仿真中，InternW0-Δ 从第一步 99.6% 到第五步 76.4%，VPP2 从 67.5% 到 4.6%。它说明同一仿真协议中链式表现差距会扩大，不是真机验收。§4.3 也报告 π0.5 和 VPP2 在标准 LIBERO 只差约一个百分点，而在 RoboTwin 2.0 差距超过 29 个百分点。

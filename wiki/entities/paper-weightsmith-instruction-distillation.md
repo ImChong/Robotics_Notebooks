@@ -9,7 +9,7 @@ tags:
   - robolab
   - northeastern-us
 status: complete
-updated: 2026-11-11
+updated: 2026-12-11
 arxiv: "2611.11894"
 code: https://github.com/adeeb10abbas/weightsmith
 related:
@@ -116,6 +116,27 @@ flowchart TD
 - **工具：** `weightsmith distill`（仓库 README 标 Experimental）在全新项目上由规则选决策，8/64 → 36/64（4.5 节），仅此一个任务。
 - **盲编辑器：** 7 个 Claude Opus 盲编辑器，1 个提交通过：cube-then-banana 的 1,024 值门控动作头编辑 11/64 → 27/64（4.6 节、表 2）。
 - 本页未运行任何代码，仓库 README 已静态读过，复现细节见仓库 docs/DISTILL.md（未读）。
+
+### 源码运行时序图
+
+对应官方仓库 [`adeeb10abbas/weightsmith@cf39ab1`](https://github.com/adeeb10abbas/weightsmith/tree/cf39ab1)（无头代理驱动 `drivers/claude.sh` / `drivers/astra.sh` 限制代理通过 `bin/owsp` CLI 与 OpenPI π0.5 权重交互，并在外部由操作员执行 `edits/verify.sh`）。以下按核对脚本展示闭环权重编辑与独立验证流程：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Driver as "drivers/claude.sh (代理循环)"
+    participant CLI as "bin/owsp (受限权杖探测/编辑工具)"
+    participant Sim as "NVIDIA RoboLab (π0.5 策略)"
+    participant Verify as "edits/verify.sh (独立操作员验证)"
+
+    Driver->>CLI: 在 BRIEF.md 约束下调度代码/权重代理
+    loop 无梯度探测与闭式权重编辑
+        CLI->>Sim: 重放采集决策轨迹以捕捉层间激活差异
+        CLI->>CLI: 计算并写入低秩闭式编辑 delta (weights.edit)
+        CLI->>Sim: 在开发种子上对比编辑前后表现
+    end
+    Verify->>Verify: 校验 .safetensors SHA256 与在留出测试集上的真实提升指纹
+```
 
 ## 与文章说法的核对
 

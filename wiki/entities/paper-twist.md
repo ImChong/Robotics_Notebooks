@@ -1,6 +1,5 @@
 ---
 
-
 type: entity
 tags: [paper, humanoid, rl, motion-control, body-system-stack, bfm, behavior-foundation-model, teleoperation, sfu, stanford]
 status: complete
@@ -20,6 +19,8 @@ related:
   - ../tasks/teleoperation.md
   - ../entities/paper-twist2.md
   - ./yanjie-ze.md
+original:
+  - ../../sources/papers/bfm_awesome_twist_corl_2025.md
 sources:
   - ../../sources/papers/humanoid_rl_stack_09_twist_teleoperated_whole_body_imitation_system.md
   - ../../sources/papers/humanoid_rl_stack_42_catalog.md
@@ -129,14 +130,17 @@ sequenceDiagram
 - **高低层同构**：sim 与 real 只换低层 server 后端，接口保持一致。
 - **TWIST2** 为后续全栈仓；本页时序对应该论文的 `YanjieZe/TWIST` 实现。
 
-## 常见误区
-
+## 常见误区与局限
 1. 重定向/遥操作不是「训练前脚本」——参考质量上限往往 **早于** RL 策略决定。
 
 ## 实验与评测
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
+
+## 工程实践
+
+- **部署与复现提示：** 使用本节点方法或资产前，请对照「参考来源」及关联页面核实代码/权重开放状态、评测设定与硬件约束。
 
 ## 结论
 

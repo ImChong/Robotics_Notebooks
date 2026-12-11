@@ -7,7 +7,7 @@ tags:
   - deep-learning
   - foundation-model
 status: complete
-updated: 2026-10-27
+updated: 2026-12-11
 summary: "Sa2VA（arXiv:2501.04001）将 SAM 2 与 LLaVA 类 MLLM 结合，用 SEG token 驱动掩码，统一图像/视频指称分割与 grounded 对话。"
 related:
   - ../concepts/multimodality-basics.md
@@ -16,6 +16,8 @@ related:
   - ./lisa.md
   - ./paper-sam2.md
   - ./paper-llava.md
+original:
+  - ../../sources/papers/sa2va_arxiv_2501_04001.md
 sources:
   - ../../sources/courses/transformer_cv_applications_syllabus.md
 ---
@@ -58,6 +60,24 @@ flowchart LR
 | 权重 | 优先官方或 Hugging Face 发布 |
 | 微调 | 指令数据质量优先；可用 LoRA |
 | 机器人 | 明确延迟预算；重模型可云端核验 |
+
+### 源码运行时序图
+
+对应官方仓库 [`Bytedance/Sa2VA@c2c28a6`](https://github.com/Bytedance/Sa2VA/tree/c2c28a6)（交互演示入口 `projects/sa2va/demo/demo.py`、配置 `projects/sa2va/configs/` 与全量评估 `projects/sa2va/evaluation/run_all_evals.py`）。以下按核对源码展示 MLLM + SAM2 联合掩码生成链路：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor CLI as "projects/sa2va/demo/demo.py / run_all_evals.py"
+    participant MLLM as "AutoModelForCausalLM (QwenVL / InternVL)"
+    participant Tok as "Tokenizer ([SEG] 指令 token)"
+    participant SAM as "SAM2 解码器模块"
+
+    CLI->>MLLM: 输入图像/视频帧序列与指代文本提示
+    MLLM->>Tok: 自回归生成语言回应并在指代位置输出特殊 [SEG] 隐状态
+    Tok->>SAM: 将 [SEG] 隐向量映射为空间提示并解码逐帧像素级分割掩码
+    SAM-->>CLI: 输出联合视觉问答文本与图像/视频分割结果
+```
 
 ## 局限与风险
 

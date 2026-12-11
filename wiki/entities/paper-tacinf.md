@@ -6,7 +6,7 @@ project_id: tacinf
 arxiv: "2611.29240"
 project: "https://tacinf.github.io/"
 code: "https://github.com/xiangixn/Taco"
-updated: 2026-12-07
+updated: 2026-12-11
 original:
   - ../../sources/papers/tacinf_arxiv_2611_29240.md
 sources:
@@ -67,6 +67,8 @@ flowchart LR
 ## 工程实践
 
 [源码的真机客户端](https://github.com/xiangixn/Taco/blob/e721ee7d6ae5be4f5316a22c7935393547032379/benchmarks/openpi/realworld/openpi_inference_client_realworld.py) 调用[并行运行循环](https://github.com/xiangixn/Taco/blob/e721ee7d6ae5be4f5316a22c7935393547032379/benchmarks/openpi/realworld/runtime.py)，请求 [T2-VLA 策略服务](https://github.com/NathanWu7/T2-VLA/blob/53495aded6bf2c476a02ad39847234252c2faa1e/scripts/serve_policy.py)。
+
+### 源码运行时序图
 
 ```mermaid
 sequenceDiagram

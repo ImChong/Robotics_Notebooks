@@ -3,13 +3,15 @@
 type: entity
 tags: [paper, vln, vln-survey, navigation, embodied-ai, anu, adelaide]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-11
 arxiv: "2011.13922"
 summary: "在 Transformer 中引入循环状态 token，将历史压缩后与当前可导航方向的视图 tokens、指令联合编码以输出下一步动作。"
 related:
   - ../overview/vln-10-papers-technology-map.md
   - ../overview/vln-category-02-algorithm-frameworks.md
   - ../tasks/vision-language-navigation.md
+original:
+  - ../../sources/papers/vln_survey_05_vln_bert.md
 sources:
   - ../../sources/papers/vln_survey_05_vln_bert.md
   - ../../sources/blogs/wechat_shenlan_vln_10_papers_survey.md
@@ -86,7 +88,33 @@ flowchart TD
 - 它的定位是 **02 算法框架**（#05/10）：价值在于被后续工作继承的架构骨架——当时多 benchmark 的 SOTA 基线——而不是某一组具体数字。
 - 同受 VLN 的通用边界约束：离散图设定下的 benchmark 提升不等于真机部署，与 VLN-CE 结果不可直接混比；量化指标以原文 PDF 为准。
 
-## 常见误区
+## 工程实践
+
+### 源码运行时序图
+
+对应官方仓库 [`YicongHong/Recurrent-VLN-BERT@ad147f4`](https://github.com/YicongHong/Recurrent-VLN-BERT/tree/ad147f4)（训练入口 `r2r_src/train.py`、智能体 `r2r_src/agent.py` 中的 `Seq2SeqAgent` 及评估 `r2r_src/eval.py`）。以下按核对源码展示循环状态跨步 VLN 训练/评估循环：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor CLI as "r2r_src/train.py"
+    participant Env as "r2r_src/env.py (R2RBatch)"
+    participant Agent as "r2r_src/agent.py (Seq2SeqAgent)"
+    participant Model as "model_OSCAR / model_PREVALENT"
+    participant Eval as "r2r_src/eval.py (Evaluation)"
+
+    CLI->>Env: 加载 R2RNav 连通图与全景图像特征
+    CLI->>Agent: 初始化 Seq2SeqAgent 与循环状态 Tokenizer
+    loop 导航回合步进
+        Env-->>Agent: 返回候选方向视图与当前指令编码
+        Agent->>Model: 将上一时刻历史状态 token h_t 与当前候选视觉联合编码
+        Model-->>Agent: 更新 h_{t+1} 并输出动作选择概率
+        Agent->>Env: 执行选定视点跳转
+    end
+    CLI->>Eval: 定期计算 val_seen / val_unseen 的 SR、SPL 与 nDTW
+```
+
+## 常见误区与局限
 
 1. VLN benchmark 提升不等于真机部署；连续环境 (VLN-CE) 与离散图设定不可直接混比。
 
@@ -95,7 +123,7 @@ flowchart TD
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 与其他页面的关系
+## 关联页面与关系
 
 - 技术地图：[vln-10-papers-technology-map.md](../overview/vln-10-papers-technology-map.md)
 - 分类 hub：[vln-category-02-algorithm-frameworks.md](../overview/vln-category-02-algorithm-frameworks.md)

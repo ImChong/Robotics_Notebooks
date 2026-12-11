@@ -94,6 +94,10 @@ flowchart LR
 - **部署：** Noetix E1（23 自由度、板载 IMU / 编码器 / 底座深度相机，光轴俯仰 60°），策略在 Jetson Orin NX 上运行并输出关节位置命令；真机前在 MuJoCo 与 Gazebo 做控制器验证（Sec. IV）。机器人平台背景见 [Noetix E1 实验室仓库](../entities/cn-os-noetix-e1-lab.md)。
 - **评测口径：** 完整穿越成功（越过障碍、清出口、之后稳定支撑 1 s），不要求特定手 / 膝接触；单障碍限时 20 s，混合 60 s；按验证集选 checkpoint（Sec. IV-A）。
 
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2611.08056 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
+
 ## 实验结果（论文报告，作者自述数字）
 
 | 条件（表 III，2,048 episode） | Low | Mid | High | Hybrid | OOD |

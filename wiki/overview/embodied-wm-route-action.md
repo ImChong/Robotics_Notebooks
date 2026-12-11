@@ -7,11 +7,15 @@ summary: "具身世界模型六路线 · 行动主导型 — 部署时动作生�
 related:
   - ./embodied-wm-six-routes-technology-map.md
   - ../methods/generative-world-models.md
+original:
+  - ../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
 sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
 ---
 
 # 具身世界模型六路线 · 行动主导型
+
+## 一句话定义
 
 > **分类页**：对应 [六路线综述](https://mp.weixin.qq.com/s/mmIJRp9g6NqblMCjd9D5GQ) 的 **行动主导型** 段；总地图见 [embodied-wm-six-routes-technology-map](./embodied-wm-six-routes-technology-map.md)。
 
@@ -36,7 +40,11 @@ sources:
 | MobileWAM | [paper-mobilewam-mobile-manipulation-wam](../entities/paper-rcl-2608-04657-mobilewam-bridging-world-action-models-to-mobile.md) | 从机械臂扩展到移动操作的 WAM。 |
 | MotionWAM | [paper-motionwam-humanoid-loco-manipulation-wam](../entities/paper-motionwam-humanoid-loco-manipulation-wam.md) | 实时人形 loco-manipulation：Video DiT 隐状态条件 Motion DiT。 |
 
-## 架构与路线图
+## 为什么重要
+
+- 具身世界模型六路线 · 行动主导型 — 部署时动作生成与未来建模显式耦合。
+
+## 核心原理：架构与路线图
 
 ```mermaid
 flowchart LR
@@ -58,6 +66,14 @@ flowchart LR
     Scale --> S1["MobileWAM (移动操作) · MotionWAM (Video DiT 条件 Motion DiT)"]
 ```
 
+## 工程实践与复用建议
+
+- **使用与检索入口：** 对照本页核心机制与关联实体节点，在实际工程与实验复现中按对应具体项目与源码入口核对参数与接口边界。
+
+## 局限与风险
+
+- **适用边界：** 本页归纳受限于所引用原始论文、文档或开源仓库在入库时点披露的实验范围与实现公开度，跨任务/跨平台外推需补充独立验证。
+
 ## 关联页面
 
 - [六路线技术地图](./embodied-wm-six-routes-technology-map.md)
@@ -66,3 +82,7 @@ flowchart LR
 ## 参考来源
 
 - [wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md](../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md)
+
+## 推荐继续阅读
+
+- <https://mp.weixin.qq.com/s/mmIJRp9g6NqblMCjd9D5GQ>

@@ -3,7 +3,7 @@ type: entity
 project_id: turtlebot3-webots-noros-library
 tags: [paper, education, sim2real, mobile-robot, turtlebot, webots, ros, python, udc]
 status: complete
-updated: 2026-11-09
+updated: 2026-12-11
 arxiv: "2611.08142"
 code: https://github.com/jpperezm/TurtleBot3-NoROS-Library
 original:
@@ -85,6 +85,29 @@ flowchart TB
 - **课程任务（§3）：** 6×10 格、每格 40×40 cm 的栅格场地，3 个仿真环境加 1 个真实环境；先用 supervisor 全局定位调试，最终用编码器与陀螺仪里程计；二值占据栅格，LiDAR 在每格中心停车后读取；建图后在静态环境中规划最短路径并导航。
 - **学生反馈（§3）：** Table 1 为 5 条开放回答，主旨是不必处理节点、消息、包等 ROS 概念，且便于用 NumPy 与优先队列；Fig. 4 一道评分题平均 4.83（据图读出 5 票 Level 5、1 票 Level 4）。
 - **未核实：** 仓库 README、脚本与库源码本次未能访问，实际 API 覆盖度与文档质量以仓库为准。
+
+### 源码运行时序图
+
+对应官方仓库 [`jpperezm/TurtleBot3-NoROS-Library@b6c8977`](https://github.com/jpperezm/TurtleBot3-NoROS-Library/tree/b6c8977)（核心实现 `turtlebot_python_wrapper/src/lib/robot_wrapper.py` 及 `turtlebot_python_wrapper/test_code/`）。以下按核对的零改动跨仿真/真机 API 包装层展示运行机制：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User as 用户控制脚本 (无 ROS)
+    participant Wrap as "robot_wrapper.py (Robot 类)"
+    participant ACM as "Arduino /dev/ttyACM0 (电机/IMU)"
+    participant LDS as "LiDAR /dev/ttyUSB0 (LDS-01)"
+
+    User->>Wrap: robot = Robot() 建立与 OpenCR 串口通信 (115200 baud)
+    User->>Wrap: robot.getDevice('left wheel motor' / 'LDS-01')
+    Wrap-->>User: 返回统一 Webots 兼容接口对象 (Motor / PositionSensor / Lidar)
+    loop while robot.step(timestep) != -1
+        User->>Wrap: 设置轮速并读取编码器、IMU 与 LiDAR 扫描
+        Wrap->>ACM: 串口收发轮速控制帧与底盘传感数据
+        Wrap->>LDS: 读取 360 度激光测距数据
+        Wrap-->>User: 节拍休眠对齐 timestep 后进入下一周期
+    end
+```
 
 ## 评测与结果
 

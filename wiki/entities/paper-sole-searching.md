@@ -4,7 +4,7 @@ project_id: sole-searching
 arxiv: "2612.01397"
 project: https://genrobo.github.io/SOLE/
 status: complete
-updated: 2026-12-04
+updated: 2026-12-11
 tags: [paper, humanoid, locomotion, perceptive-locomotion, sim2real, affordance]
 summary: "SOLE 用模拟落足生成支撑概率，训练机载地形和落足感知，再将其用于强化学习，在 Unitree G1 上零样本跨越稀疏支撑地形。"
 original:
@@ -56,7 +56,7 @@ flowchart TD
 - **机载感知：** LiDAR 与深度扫掠进入循环记忆与 U-Net 解码器，预测高度、支撑概率与不确定度。策略读预测量，不直接读仿真真值标签。
 - **策略训练：** 在冻结感知的情况下通过可微学习动力学优化步态，用仿真的低支撑标签终止或惩罚危险落足；部署不需要那个动力学训练模型。图龄作为输入，不能假定感知和控制同频。
 
-## 公开网页运行时序
+### 源码运行时序图
 
 ```mermaid
 sequenceDiagram

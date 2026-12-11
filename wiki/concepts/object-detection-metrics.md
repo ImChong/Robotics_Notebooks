@@ -16,6 +16,8 @@ related:
   - ../entities/transformer-cv-curriculum.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
   - ../queries/robot-perception-stack-selection-loop.md
+original:
+  - ../../sources/courses/transformer_cv_applications_syllabus.md
 sources:
   - ../../sources/courses/transformer_cv_applications_syllabus.md
 ---

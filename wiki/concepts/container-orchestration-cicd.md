@@ -11,6 +11,9 @@ related:
   - ../overview/hub-systems-engineering.md
   - ../entities/codex-security.md
   - ../entities/jenkins.md
+original:
+  - ../../sources/sites/systems_engineering_deploy_obs_security_primary_refs.md
+  - ../../sources/repos/codex-security.md
 sources:
   - ../../sources/sites/systems_engineering_deploy_obs_security_primary_refs.md
   - ../../sources/repos/codex-security.md

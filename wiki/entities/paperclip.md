@@ -6,13 +6,15 @@ tags:
   - open-source
   - agent-infrastructure
 status: complete
-updated: 2026-10-01
+updated: 2026-12-11
 related:
   - ./openclaw.md
   - ./hermes-agent.md
   - ./ecc.md
   - ./agent-skills-addyosmani.md
   - ../../schema/ingest-workflow.md
+original:
+  - ../../sources/repos/paperclip.md
 sources:
   - ../../sources/repos/paperclip.md
   - ../../sources/sites/paperclip-ing.md
@@ -43,19 +45,40 @@ summary: "Paperclip（paperclipai/paperclip）是 MIT 开源的多 Agent 工作�
 | Stars（2026-10-01） | ~95.4k（Trendshift 约 +14.6k/月） |
 | 适配 | OpenClaw、Claude Code、Codex、Cursor、Gemini CLI、OpenCode、Pi、Hermes 等 |
 
-## 为什么重要（对本知识库读者）
+## 为什么重要
 
 - **并行 ingest / 研究组：** 可将 **ingest / lint / 前端 export** 分给不同 Agent，Paperclip 跟踪 **目标与成本**，而非仅 GitHub PR 列表。
 - **与单 Agent OS 分工：** [Hermes Agent](hermes-agent.md)、[OpenClaw](openclaw.md) 解决 **单实例能力**；Paperclip 解决 **多实例编制**。
 - **与 ECC / Addy Osmani Skills：** harness 侧技能仍各自安装；Paperclip 管 **谁做什么、花多少**。
 
-## 核心流程
+## 核心机制与流程
 
 ```mermaid
 flowchart TD
   G[Define goal] --> H[Hire agent team]
   H --> A[Approve strategy + budget]
   A --> R[Run + monitor dashboard]
+```
+
+## 工程实践
+
+### 源码运行时序图
+
+对应官方仓库 [`paperclipai/paperclip@1943c69`](https://github.com/paperclipai/paperclip/tree/1943c69)（TypeScript monorepo：命令行 `cli/src/index.ts` 注册 `onboard` / `run` / `heartbeat-run` / `mcp` 命令；MCP Server 位于 `packages/mcp-server/src/index.ts`）。以下按核对源码展示本地 Agent 公司心跳调度与 MCP 控制路径：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Op as 用户 / 编排端
+    participant CLI as "cli/src/index.ts (run / heartbeat-run)"
+    participant Server as "Paperclip Control Plane API"
+    participant MCP as "packages/mcp-server/src/index.ts (PaperclipApiClient)"
+    participant Agent as 外部 Agent 运行时
+
+    Op->>CLI: 执行 onboard / run 或 heartbeat-run 触发心跳周期
+    CLI->>Server: 拉取公司架构、任务 Issue 与预算配额状态
+    Agent->>MCP: 通过 StdioServerTransport 注册工具读/写 Issue 与审批状态
+    MCP->>Server: 经 PaperclipApiClient 读写后台状态并返回控制响应
 ```
 
 ## 局限

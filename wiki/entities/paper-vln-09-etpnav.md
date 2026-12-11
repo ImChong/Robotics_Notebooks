@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, vln, vln-survey, navigation, embodied-ai, ucas]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-11
 arxiv: "2304.03047"
 summary: "连续环境 VLN-CE 下拓扑建图、跨模态规划与底层控制（含避障）三模块串联的端到端框架。"
 related:
@@ -11,6 +11,8 @@ related:
   - ../overview/vln-category-02-algorithm-frameworks.md
   - ../tasks/vision-language-navigation.md
   - ../entities/paper-realm-last-3-meter-vln-grounding.md
+original:
+  - ../../sources/papers/vln_survey_09_etpnav.md
 sources:
   - ../../sources/papers/vln_survey_09_etpnav.md
   - ../../sources/blogs/wechat_shenlan_vln_10_papers_survey.md
@@ -103,7 +105,30 @@ flowchart TD
 - 这同时划出了边界：ETPNav 强在 **把机器人带到目标区域**，最后米级以内的精确 grounding 需要 REALM 这类下游精修补齐。
 - 通用注意事项：连续环境 (VLN-CE) 与离散图设定不可直接混比，benchmark 提升不等于真机部署。
 
-## 常见误区
+## 工程实践
+
+### 源码运行时序图
+
+对应官方仓库 [`MarSaKi/ETPNav@160e65f`](https://github.com/MarSaKi/ETPNav/tree/160e65f)（统一入口 `run.py`、`vlnce_baselines/ss_trainer_ETP.py`、拓扑策略 `Policy_ViewSelection_ETP.py` 及航点预测器 `waypoint_pred/TRM_net.py`）。以下按 `--run-type train|eval|inference` 展示连续环境拓扑规划闭环：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor CLI as "run.py (--run-type train|eval|inference)"
+    participant Sim as "habitat_extensions (Habitat-Sim VLN-CE)"
+    participant WP as "waypoint_pred/TRM_net.py (航点预测器)"
+    participant Pol as "models/Policy_ViewSelection_ETP.py"
+    participant Trainer as "ss_trainer_ETP.py"
+
+    CLI->>Trainer: 读取 exp-config 并通过 baseline_registry 创建 ETPNav 训练/评估器
+    loop 连续环境一步
+        Sim-->>WP: 输入全景 RGB-D 观测预测可行局域航点分布
+        WP-->>Pol: 将新航点并入演化拓扑图 (graph_utils.py)
+        Pol->>Sim: 跨模态 Transformer 选择目标航点，经低层控制器/试错避障导航前行
+    end
+```
+
+## 常见误区与局限
 
 1. VLN benchmark 提升不等于真机部署；连续环境 (VLN-CE) 与离散图设定不可直接混比。
 
@@ -112,7 +137,7 @@ flowchart TD
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 与其他页面的关系
+## 关联页面与关系
 
 - 技术地图：[vln-10-papers-technology-map.md](../overview/vln-10-papers-technology-map.md)
 - 分类 hub：[vln-category-02-algorithm-frameworks.md](../overview/vln-category-02-algorithm-frameworks.md)

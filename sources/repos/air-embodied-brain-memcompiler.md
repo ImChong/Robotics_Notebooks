@@ -1,4 +1,6 @@
 # MemCompiler（air-embodied-brain/MemCompiler）
+- **核对范围：** 已克隆并核查 `air-embodied-brain/MemCompiler`（commit `cb030a6`，7 文件 / 0 代码文件），读取 `README.md` 与主要代码入口。
+- **通读：** 已完成
 
 - **URL：** <https://github.com/air-embodied-brain/MemCompiler>
 - **组织：** Embodied Brain @ AIR, Tsinghua University

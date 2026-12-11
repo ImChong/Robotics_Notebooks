@@ -9,6 +9,8 @@ venue: "arXiv 2026"
 related:
   - ../methods/awr.md
   - ./paper-scaling-laws-neural-language-models.md
+original:
+  - ../../sources/papers/softmax_cross_entropy_fix_arxiv_2610_31642.md
 sources:
   - ../../sources/papers/softmax_cross_entropy_fix_arxiv_2610_31642.md
 summary: "Barron、Gnanapragasam 与 Tschannen（Google DeepMind，arXiv:2610.31642）指出标准 softmax / cross-entropy 的高置信度梯度坍缩和蒸馏近似相消问题，并给出 JAX 修正版。"
@@ -16,7 +18,23 @@ summary: "Barron、Gnanapragasam 与 Tschannen（Google DeepMind，arXiv:2610.31
 
 # A Fix for Softmax and Cross-Entropy
 
-**A Fix for Softmax and Cross-Entropy**（Jonathan T. Barron、Dan Gnanapragasam、Michael Tschannen，Google DeepMind，[arXiv:2610.31642](https://arxiv.org/abs/2610.31642)，2026）分析常见 softmax、log-softmax 与交叉熵实现中的浮点精度问题，并提供直接计算 loss 和梯度的修正版。
+## 一句话定义
+
+**A Fix for Softmax and Cross-Entropy**（Jonathan T. Barron、Dan Gnanapragasam、Michael Tschannen，Google DeepMind，[arXiv:2610.31642](https://arxiv.org/abs/2610.31642)，2026）分析常见 softmax、log-softmax 与交叉熵实现中的浮点精度问题，并提供直接计算 loss 和梯度的修正版：**在高置信度分类与学生教师 logits 接近时，避免浮点舍入把正确梯度抹掉或制造伪梯度。**
+
+## 英文缩写速查
+
+| 缩写 | 英文全称 | 简要说明 |
+|------|----------|----------|
+| CE | Cross-Entropy | 分类与蒸馏常用损失；本文修正其数值实现 |
+| KL | Kullback–Leibler Divergence | 学生与教师分布差异；蒸馏实验中理论值应为零 |
+| bf16 / fp32 / fp64 | bfloat16 / 32-bit / 64-bit Floating Point | 论文对比的三种浮点精度 |
+| LSE | Log-Sum-Exp | 对非目标类 logits 求和以得到目标 margin |
+| JAX | JAX | 论文给出修正版参考实现所用的数值计算框架 |
+
+## 为什么重要
+
+- Barron、Gnanapragasam 与 Tschannen（Google DeepMind，arXiv:2610.31642）指出标准 softmax / cross-entropy 的高置信度梯度坍缩和蒸馏近似相消问题，并给出 JAX 修正版。
 
 ## 流程总览
 
@@ -34,20 +52,6 @@ flowchart TD
 ```
 
 图依据：论文 §2 Softmax Collapse（式 5–7）、§3 Softmax Cancellation（式 9）及对应 JAX 参考实现。
-
-## 一句话定义
-
-**在高置信度分类与学生教师 logits 接近时，避免浮点舍入把正确梯度抹掉或制造伪梯度。**
-
-## 英文缩写速查
-
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| CE | Cross-Entropy | 分类与蒸馏常用损失；本文修正其数值实现 |
-| KL | Kullback–Leibler Divergence | 学生与教师分布差异；蒸馏实验中理论值应为零 |
-| bf16 / fp32 / fp64 | bfloat16 / 32-bit / 64-bit Floating Point | 论文对比的三种浮点精度 |
-| LSE | Log-Sum-Exp | 对非目标类 logits 求和以得到目标 margin |
-| JAX | JAX | 论文给出修正版参考实现所用的数值计算框架 |
 
 ## 两类问题
 
@@ -77,6 +81,14 @@ flowchart TD
 
 与标准公式相比，修正版显式保留接近 0 的梯度项，并在蒸馏中直接利用 logits 差，避免相近概率相减。论文也比较零和梯度投影与 StableMax；在所测 grokking 设置中，作者报告修正版的准确率更高、margin 更接近 Adam 的理论平衡值。这些比较限于论文实验设定。
 
+## 工程实践
+
+- **部署与复用边界：** 该节点当前无可独立执行的官方源码入口；工程对照应结合原文公开协议、评测条件与关联组件核验。
+
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2610.31642 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
+
 ## 结论
 
 修正版消除论文指出的两类数值误差，并改善其 grokking 与蒸馏实验；适用于机器人训练与否仍需在具体任务中验证。
@@ -86,6 +98,10 @@ flowchart TD
 ## 对机器人学习的启发
 
 交叉熵可能用于离散动作预测、动作 token 预测、分类辅助损失和策略蒸馏。检查异常时可同时看 loss、logit margin、目标类梯度、整行梯度和及精度类型。高置信度后 loss 归零或蒸馏学生持续偏离教师，可以作为排查线索；是否由此问题引起需在目标框架和任务上复现。
+
+## 局限与风险
+
+- **局限与风险：** 当前公开来源未附带可一键复现的完整官方代码与硬件标定配置，跨平台部署与泛化表现仍需以独立复现实验验证。
 
 ## 关联页面
 
@@ -99,3 +115,9 @@ flowchart TD
 - [arXiv PDF](https://arxiv.org/pdf/2610.31642)
 - [论文来源归档](../../sources/papers/softmax_cross_entropy_fix_arxiv_2610_31642.md)
 - [arXiv PDF](https://arxiv.org/pdf/2610.31642)：已通读方法部分（实验与附录以略读为准）：§1 引言、§2 Softmax Collapse、§3 Softmax Cancellation；§4–6 的 slingshot / margin 平衡 / grokking 实验仅略读
+
+## 推荐继续阅读
+
+- <https://arxiv.org/abs/2610.31642>
+- <https://arxiv.org/html/2610.31642>
+- <https://arxiv.org/pdf/2610.31642>

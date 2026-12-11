@@ -5,7 +5,7 @@ pdf: https://www.ipb.uni-bonn.de/wp-content/papercite-data/pdf/chen2019iros.pdf
 code: https://github.com/PRBonn/semantic_suma
 tags: [paper, slam, lidar, semantic-slam, dynamic-objects, surfel, kitti, university-of-bonn]
 status: complete
-updated: 2026-11-11
+updated: 2026-12-11
 related:
   - ../entities/lego-loam.md
   - ../entities/lio-sam.md
@@ -91,6 +91,25 @@ flowchart TD
 - **仓库（README，2026-11-11 核对，未运行）：** 依赖 catkin、Qt5、OpenGL ≥ 4.0、Eigen、gtsam ≥ 4.0，需先构建 rangenet_lib（TensorRT C++ 接口），下载预训练 darknet53 模型，在 `config/` 配置模型路径；首次运行需数分钟生成 `.trt`。以 GUI `visualizer` 打开 KITTI Velodyne 的 `.bin` 播放。MIT 许可。
 - **泛化（README）：** 仓库自述目前只能用于 KITTI，因为语义分割在别的环境可能泛化不好；自己的数据需微调或重训分割网络。
 - **选型提示（判断）：** 要在含大量动态车辆的道路上做纯 LiDAR 里程计并想要语义地图，可参考；没有 GPU、传感器非机械旋转式 64 线，或场景与 SemanticKITTI 类别差异大时，需另行评估。
+
+### 源码运行时序图
+
+对应官方仓库 [`PRBonn/semantic_suma@531954d`](https://github.com/PRBonn/semantic_suma/tree/531954d)（核心 C++ 管线 `src/core/SurfelMapping.cpp`、`src/core/Frame2Model.cpp`、`src/core/Posegraph.cpp`）。以下按核对源码调用链展示单帧点云配准、动态过滤与位姿图优化：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant IO as "src/io/KITTIReader.cpp"
+    participant Map as "src/core/SurfelMapping.cpp"
+    participant F2M as "src/core/Frame2Model.cpp (OpenGL / LieGaussNewton)"
+    participant PG as "src/core/Posegraph.cpp (GTSAM)"
+
+    IO->>Map: 读取 LiDAR 点云与逐点语义标签
+    Map->>Map: 经 Preprocessing 与 ImagePyramidGenerator 投影为深度/法向/语义金字塔
+    Map->>F2M: 使用语义一致性权重配准当前帧与 SurfelMap 模型帧
+    F2M-->>Map: 返回位姿增量并过滤语义冲突的动态物体点
+    Map->>PG: 触发回环闭合时向 Posegraph 添加 GTSAM 位姿边并全局优化
+```
 
 ## 实验与评测
 

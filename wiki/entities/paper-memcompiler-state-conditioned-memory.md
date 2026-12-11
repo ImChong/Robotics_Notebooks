@@ -21,6 +21,8 @@ related:
   - ./paper-zeva.md
   - ./paper-zetta.md
   - ./paper-memt-1-0-memory-native-evolution.md
+original:
+  - ../../sources/papers/memcompiler_arxiv_2605_07594.md
 sources:
   - ../../sources/papers/memcompiler_arxiv_2605_07594.md
   - ../../sources/sites/memcompiler.md

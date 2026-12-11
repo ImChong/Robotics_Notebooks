@@ -8,6 +8,8 @@ related:
   - ../methods/reinforcement-learning.md
   - ../methods/gae.md
   - ../methods/ppo.md
+original:
+  - ../../sources/papers/policy_optimization.md
 sources:
   - ../../sources/papers/policy_optimization.md
   - ../../sources/blogs/wechat_robotshub_ppo_locomotion_fundamentals.md
@@ -42,7 +44,7 @@ $A^\pi(s,a)$ 的估计质量直接决定策略梯度的有效性。估计差 →
 
 GAE 是 PPO 中优势估计的标准实现，几乎所有主流人形机器人 RL 框架（Isaac Lab、legged\_gym）都使用 GAE。
 
-## 形式化推导
+## 核心原理：形式化推导
 
 ### TD 残差
 
@@ -144,6 +146,14 @@ flowchart LR
 - Schulman et al., *Proximal Policy Optimization Algorithms* (2017) — GAE 在 PPO 中的标准应用
 - Sutton & Barto, *Reinforcement Learning: An Introduction* Ch.12 — TD(λ) 理论背景
 
+## 工程实践与复用建议
+
+- **使用与检索入口：** 对照本页核心机制与关联实体节点，在实际工程与实验复现中按对应具体项目与源码入口核对参数与接口边界。
+
+## 局限与风险
+
+- **适用边界：** 本页归纳受限于所引用原始论文、文档或开源仓库在入库时点披露的实验范围与实现公开度，跨任务/跨平台外推需补充独立验证。
+
 ## 关联页面
 
 - [Bellman Equation](./bellman-equation.md) — GAE 基于 TD 残差，TD 残差来自 Bellman 方程的一步展开
@@ -151,3 +161,8 @@ flowchart LR
 - [PPO](../methods/ppo.md) — clip 目标使用的 $\hat{A}_t$
 - [Policy Optimization](../methods/policy-optimization.md) — PPO 使用 GAE 作为优势估计的标准实现
 - [Reinforcement Learning](../methods/reinforcement-learning.md) — GAE 是 policy gradient 方法的核心组件
+
+## 推荐继续阅读
+
+- [policy_optimization.md](../../sources/papers/policy_optimization.md)
+- [wechat_robotshub_ppo_locomotion_fundamentals.md](../../sources/blogs/wechat_robotshub_ppo_locomotion_fundamentals.md)

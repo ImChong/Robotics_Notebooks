@@ -13,6 +13,8 @@ related:
   - ../concepts/sim2real.md
   - ../methods/safe-rl.md
   - ../methods/reinforcement-learning.md
+original:
+  - ../../sources/papers/slowrl_arxiv_2603_17092.md
 sources:
   - ../../sources/papers/slowrl_arxiv_2603_17092.md
 summary: "安全 LoRA 投影更新形式化：把真机微调写成『冻结仿真权重 + 低秩残差』的约束策略优化，安全约束以参数侧 LoRA 子空间限制 + 动作侧投影算子 ΠS 双重出现；对照 SLowRL 的 rank-1 + Recovery 硬切换实现，并与全参 CMDP / 连续 QP 安全壳退化形态对照。"
@@ -40,7 +42,11 @@ summary: "安全 LoRA 投影更新形式化：把真机微调写成『冻结仿�
 | MDP | Markov Decision Process | 状态–动作–奖励–转移的标准序贯决策建模框架 |
 | CBF | Control Barrier Function | 用前向不变集保证安全约束的控制屏障函数 |
 
-## 决策变量与符号
+## 为什么重要
+
+- 安全 LoRA 投影更新形式化：把真机微调写成『冻结仿真权重 + 低秩残差』的约束策略优化，安全约束以参数侧 LoRA 子空间限制 + 动作侧投影算子 ΠS 双重出现；对照 SLowRL 的 rank-1 + Recovery 硬切换实现，并与全参 CMDP / 连续 QP 安全壳退化形态对照。
+
+## 核心原理：决策变量与符号
 
 | 符号 | 含义 |
 |------|------|
@@ -156,12 +162,20 @@ flowchart TD
     G --> B
 ```
 
+## 工程实践与复用建议
+
+- **使用与检索入口：** 对照本页核心机制与关联实体节点，在实际工程与实验复现中按对应具体项目与源码入口核对参数与接口边界。
+
 ## 评测口径
 
 - **安全：** 训练期摔倒次数 / seed（SLowRL trot→0、jump→2，对照全参+安全 17.5）；触发 $\Pi_{\mathcal{S}}$ 覆盖的步数占比。
 - **效率：** 回到预训练回报的墙钟时间（约 −46.5%）、真机交互步数。
 - **平滑：** 动作变化率 / jerk（trot 上约 −88.9%），衡量低秩约束对高频指令的抑制。
 - **秩消融：** 固定时间预算下 $r=1,2,4,\dots$ 的回报曲线，验证 rank-1 是否最优。
+
+## 局限与风险
+
+- **适用边界：** 本页归纳受限于所引用原始论文、文档或开源仓库在入库时点披露的实验范围与实现公开度，跨任务/跨平台外推需补充独立验证。
 
 ## 关联页面
 
@@ -179,3 +193,7 @@ flowchart TD
 - Hu et al., *LoRA: Low-Rank Adaptation of Large Language Models* (2021) — 低秩残差参数化范式来源。
 - Altman, *Constrained Markov Decision Processes* (1999) — CMDP 约束优化框架。
 - Ames et al., *Control Barrier Function Based Quadratic Programs for Safety Critical Systems* — 连续 QP 投影 $\Pi_{\mathcal{S}}$ 的理论背景。
+
+## 推荐继续阅读
+
+- [slowrl_arxiv_2603_17092.md](../../sources/papers/slowrl_arxiv_2603_17092.md)

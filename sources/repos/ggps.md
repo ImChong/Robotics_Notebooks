@@ -1,4 +1,6 @@
 # GGPS / PanoLOG（Insta360-Research-Team/GGPS）
+- **核对范围：** 已克隆并核查 `Insta360-Research-Team/GGPS`（commit `b30b236`，1660 文件 / 367 代码文件），读取 `README.md` 与主要代码入口。
+- **通读：** 已完成
 
 - **标题**: Geometry and Gradient-based Partitioning for Panoramic Outdoor Reconstruction（PanoLOG + G²PS）
 - **链接**: [https://github.com/Insta360-Research-Team/GGPS](https://github.com/Insta360-Research-Team/GGPS)

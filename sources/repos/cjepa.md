@@ -1,4 +1,6 @@
 # galilai-group/cjepa
+- **核对范围：** 已克隆并核查 `galilai-group/cjepa`（commit `412337d`，266 文件 / 187 代码文件），读取 `README.md` 与主要代码入口。
+- **通读：** 已完成
 
 > 来源归档（ingest）
 

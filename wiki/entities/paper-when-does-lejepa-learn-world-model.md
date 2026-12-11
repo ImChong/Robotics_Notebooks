@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, jepa, world-model, representation-learning, cshl, nyu, brown]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-11
 arxiv: "2605.26379"
 venue: "arXiv 2026"
 related:
@@ -81,6 +81,25 @@ flowchart TB
 
 - **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
 - **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+### 源码运行时序图
+
+对应官方实验仓库 [`klindtlab/lejepa-identifiability@de7503f`](https://github.com/klindtlab/lejepa-identifiability/tree/de7503f)（统一 YAML 驱动 `experiments/run.py` 与 Reacher 轨迹评测 `experiments/run_reacher.py`）。以下按核对源码展示可辨识性与世界模型潜空间拟合测试流水线：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor CLI as "experiments/run.py / run_reacher.py"
+    participant Mix as "lejepa_id.mixing (合成与 Reacher 数据流)"
+    participant Mod as "lejepa_id.models (LeJEPA 编码器)"
+    participant Eng as "engine.train_and_evaluate"
+    participant Eval as "experiments/analysis/make_table_reacher.py"
+
+    CLI->>Mix: 按 configs/*.yaml 加载耦合混合数据或预渲染 Reacher 轨迹
+    CLI->>Mod: 实例化预测编码器并设置正则系数 lambda 与相关系数 rho
+    CLI->>Eng: 执行训练、保存 .pt 输出并评估潜在变量线性可辨识度 (R^2)
+    Eng-->>Eval: 汇总消融与缩放表并生成图表
+```
 
 ## 局限与风险
 

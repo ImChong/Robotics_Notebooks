@@ -8,7 +8,7 @@ tags:
   - traversability
   - segmentation
 status: complete
-updated: 2026-11-11
+updated: 2026-12-11
 arxiv: "2611.12099"
 code: https://github.com/lucashoefs/sam_vtp
 original:
@@ -112,6 +112,29 @@ flowchart LR
 - **换平台：** 目标绑定一个间隙包络，平台差异大需重新生成标签（Sec. V）；仓库提供 `sam-vtp-labels` 标签管线，文档中假设约 0.15 m 轮半径、0.20 m 离地间隙、30° 稳定坡（docs/labels.md）。
 - **实机栈：** JetAcker + RealSense D455f + Orin Nano 8 GB（JetPack 6.2），ROS 2 部署栈在另一仓库 sam_vtp_jetacker（未核实）。
 - 仓库 MIT 许可；权重在 Hugging Face（未核实）。本页未运行任何代码。
+
+### 源码运行时序图
+
+对应官方仓库 [`lucashoefs/sam_vtp@be669c7`](https://github.com/lucashoefs/sam_vtp/tree/be669c7)（入口脚本 `scripts/infer_sequence.py` 与模块 `src/sam_vtp/build.py`、`src/sam_vtp/inference.py`）。以下按静态源码调用关系展示 RGB-D 序列可通行性分割流程（未在 GPU 上实跑权重）：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User as 调用方
+    participant CLI as "scripts/infer_sequence.py"
+    participant Build as "src/sam_vtp/build.py"
+    participant Infer as "src/sam_vtp/inference.py"
+    participant Ckpt as "src/sam_vtp/checkpoint.py"
+
+    User->>CLI: 传入 RGB-D 序列与配置参数
+    CLI->>Ckpt: 解析并加载预训练权重
+    CLI->>Build: 构建基于 SAM 2 的编码器与视频记忆状态
+    Build-->>CLI: 返回初始化的 SAM-VTP 模型实例
+    loop 逐帧推进 RGB-D 视频序列
+        CLI->>Infer: 传入当前 RGB-D 帧与历史记忆状态
+        Infer-->>CLI: 输出当前帧可通行性掩码并更新记忆库
+    end
+```
 
 ## 与文章说法的核对
 

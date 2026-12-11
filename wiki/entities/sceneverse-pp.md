@@ -10,11 +10,15 @@ related:
   - ../tasks/vision-language-navigation.md
   - ../methods/auto-labeling-pipelines.md
   - ../methods/vla.md
+original:
+  - ../../sources/repos/sceneverse-pp.md
 sources:
   - ../../sources/repos/sceneverse-pp.md
 ---
 
 # SceneVerse++
+
+## 一句话定义
 
 **SceneVerse++** 是一套面向 **3D 场景理解** 的互联网级训练数据：从海量无标注网络视频中重建相机位姿与稠密几何，再自动生成实例级分割与高层语义标注（含空间问答与导航指令），用于端到端模型在低层感知与高层空间推理上的联合扩展。
 
@@ -33,7 +37,7 @@ sources:
 - **与具身智能衔接**：输出的 **3D 空间 VQA** 与 **视觉–语言导航（VLN）** 数据直接关联「看懂室内几何关系」和「跟随语言在空间中移动」，可反哺 VLA / 导航策略的上层语义能力。
 - **可复现**：论文（CVPR 2026）、项目页、GitHub 与数据发布并列，适合作为自动标注流水线设计的参照案例。
 
-## 核心内容（抽象层级）
+## 核心原理：核心内容（抽象层级）
 
 | 层级 | 内容 |
 |------|------|
@@ -114,6 +118,14 @@ sequenceDiagram
 - 项目主页：<https://sv-pp.github.io/>
 - 代码仓库：<https://github.com/sv-pp/SceneVersepp>
 - 源码核对（2026-11-02）：sv-pp/SceneVersepp@8764b79，读过 README.md、PQ3D/README.md、PQ3D/run.py、PQ3D/trainer/build.py、PQ3D/trainer/query3d_trainer.py、PQ3D/model/build.py、PQ3D/optim/build.py、PQ3D/evaluator/build.py、PQ3D/configs/svpp_gt.yaml；时序图依据以上文件，未运行代码。
+
+## 工程实践
+
+- **部署与复现提示：** 使用本节点方法或资产前，请对照「参考来源」及关联页面核实代码/权重开放状态、评测设定与硬件约束。
+
+## 局限与风险
+
+- **适用边界：** 本页归纳受限于所引用原始论文、文档或开源仓库在入库时点披露的实验范围与实现公开度，跨任务/跨平台外推需补充独立验证。
 
 ## 关联页面
 

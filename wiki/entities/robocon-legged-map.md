@@ -3,7 +3,7 @@ type: entity
 project_id: robocon-legged-map
 code: https://github.com/Lain-Ego0/ROBOCON-Legged-Map
 status: complete
-updated: 2026-12-02
+updated: 2026-12-11
 tags: [quadruped, loco-manipulation, simulation, slam, mujoco, robocon]
 summary: "ROBOCON-Legged-Map 是 Lain-Ego0 的 ROBOCON 2027 赛场仿真器，串联 S-Dog 四足策略、双吸盘臂、CPU GLIM 定位与浏览器遥测。"
 original:
@@ -58,7 +58,7 @@ flowchart LR
     A --> H["位姿快照与网页诊断"]
 ```
 
-### 运行时序（对应源码）
+### 源码运行时序图
 
 ```mermaid
 sequenceDiagram

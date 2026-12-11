@@ -8,7 +8,7 @@ tags:
   - human-demonstration
   - tsinghua
 status: complete
-updated: 2026-11-10
+updated: 2026-12-11
 project_id: touchannotator
 arxiv: "2611.09129"
 code: https://github.com/RammusLeo/TouchAnnotator
@@ -110,6 +110,25 @@ flowchart LR
 - **代码与权重：** README（静态读取，未运行）称提供推理仓库与 Full 学生权重（约 9.40 GB）；训练代码是否公开未核实。要求 Linux + NVIDIA GPU，依赖 Qwen3.5-4B 与 WiLoR。
 - **接到机器人上要想清楚的（我的判断）：** 输出是每条轨迹相对的传感器响应，不同载体的颜色不对应同一物理量（第 4.5 节）；若拿它当策略的触觉输入或奖励，需要先做跨设备标定，论文自己的伦理声明也写明「不应解释为经安全认证的力估计」。
 - **自采数据：** Wuji 手套 + ORBBEC Gemini 335L，897 条 / 30 任务 / 约 5 小时；数据是否公开未核实。
+
+### 源码运行时序图
+
+对应官方仓库 [`RammusLeo/TouchAnnotator@7f959cc`](https://github.com/RammusLeo/TouchAnnotator/tree/7f959cc)（主演示脚本 `demo.py` 及核心流水线 `scripts/core/inference_from_video_wilor.py`、`scripts/core/inference_full_causal_video_pose.py`）。以下按核对源码展示第一视角视频到 3D 手-物接触标注执行链：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Video as 第一视角视频输入
+    participant Demo as "demo.py"
+    participant Hand as "scripts/core/inference_from_video_wilor.py"
+    participant Pose as "scripts/core/inference_full_causal_video_pose.py"
+
+    Video->>Demo: 检查模型资产 (scripts/check_assets.py) 并输入 RGB 视频
+    Demo->>Hand: 调用 WiLoR 逐帧估计 3D 手部网格与关节姿态
+    Demo->>Pose: 执行因果长视频姿态与手-物交互轨迹重建
+    Hand-->>Demo: 返回 MANO/手部拓扑网格序列
+    Pose-->>Demo: 融合手-物相对接触约束并导出接触区域与位姿标注
+```
 
 ## 局限
 

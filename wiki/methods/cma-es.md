@@ -13,6 +13,8 @@ related:
   - ../entities/paper-pace-sim2real-legged-robots.md
   - ../entities/paper-notebook-sampling-based-system-identification-with-active.md
   - ../entities/paper-spot-rl-distributional-sim2real.md
+original:
+  - ../../sources/papers/cma_es_tutorial_arxiv_1604_00772.md
 sources:
   - ../../sources/papers/bam_extended_friction_servos_arxiv_2410_08650.md
   - ../../sources/papers/pace_sim2real_arxiv_2509_06342.md
@@ -48,7 +50,7 @@ summary: "CMA-ES（Covariance Matrix Adaptation Evolution Strategy）是一种�
 - **中低维稳健：** 典型标定问题维度在几到几十维（如 12 关节四足约 49 维参数），正落在 CMA-ES 稳健的甜区；相较随机搜索/网格，它靠协方差自适应显著提高样本效率。
 - **与其它建模路线互补：** 相比 [Actuator Network](./actuator-network.md)（数据驱动黑盒拟合执行器），CMA-ES 常用于 **解析/半解析参数** 的辨识，两者可组合（先解析标定再残差网络补偿）。
 
-## 算法骨架
+## 核心原理：算法骨架
 
 ```mermaid
 flowchart LR
@@ -93,7 +95,11 @@ flowchart LR
 | **难测仿真参数标定** | 摩擦、电机等难测项 | Wasserstein / MMD 分布差异 | [Spot RL 分布式 sim2real](../entities/paper-spot-rl-distributional-sim2real.md) |
 | **物理参数手感对齐** | 球 restitution / friction | 落球与滚动试验对齐 | 人形足球技能类工作 |
 
-## 选型与边界
+## 工程实践与复用建议
+
+- **使用与检索入口：** 对照本页核心机制与关联实体节点，在实际工程与实验复现中按对应具体项目与源码入口核对参数与接口边界。
+
+## 选型与边界与局限
 
 - **适用：** 中低维（≲ 数十维）、黑箱、非凸、含噪的连续参数标定/整定；无可靠梯度时的默认之选。
 - **不适用：** 高维（成百上千维）问题样本代价陡增，应转向可导仿真的梯度方法或参数化降维；对逐样本极贵的评估也需配合代理模型。
@@ -118,3 +124,7 @@ flowchart LR
 - [SPI-Active 论文归档（arXiv:2505.14266）](../../sources/papers/spi_active_arxiv_2505_14266.md) — 采样式 SysID + 主动探索
 - [Spot RL 分布式 sim2real 论文归档（arXiv:2504.17857）](../../sources/papers/spot_rl_distributional_sim2real_arxiv_2504_17857.md) — CMA-ES 标定难测参数
 - CMA-ES 方法综述：Hansen, *The CMA Evolution Strategy: A Tutorial* <https://arxiv.org/abs/1604.00772>
+
+## 推荐继续阅读
+
+- <https://arxiv.org/abs/1604.00772>

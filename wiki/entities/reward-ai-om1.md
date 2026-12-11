@@ -115,6 +115,10 @@ flowchart TB
 | **开源对照** | 可穿戴 mocap 学术线看 [DexCap](./paper-notebook-dexcap-scalable-and-portable-mocap-data-collecti.md)；通才闭源对照 [GEN-1.5](./generalist-gen15-one-shot.md)、[S1](./skild-s1.md) |
 | **开源状态** | **不适用源码运行时序图** — 确认未开源 |
 
+### 源码运行时序图
+
+**不适用**：已核对官方站点或技术博客，该项目当前属于闭源研发/商业产品路线，未公开源码、权重或训练脚本。
+
 ## 与其他工作对比
 
 | 维度 | OM-1（本页） | DexCap（前序论文） | GEN-1.5 | S1（Skild） |

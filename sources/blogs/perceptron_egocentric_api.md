@@ -1,4 +1,6 @@
 # perceptron_egocentric_api
+- **核对范围：** 已抓取并通读 Perceptron Egocentric API 官方页面（`web_13a/extra_site_perceptron.txt`，7,907 字符）。
+- **通读：** 已完成
 
 > 来源归档（blog）
 

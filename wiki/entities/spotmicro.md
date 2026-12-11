@@ -56,6 +56,10 @@ flowchart TD
 - 选实现时先确认维护状态：版本分散，建议从 [SpotMicroAI 官方文档](https://spotmicroai.readthedocs.io/en/latest/) 与 GitLab 主仓库入口核对 BOM（12×MG996R、PCA9685、Jetson Nano/RPi4、7.4V 供电等）及各子仓分支状态。
 - PyBullet 仿真可先核对 `spot_bullet/src/env_tester.py` 与 `spot_ars_eval.py` 的高度场及参数随机化配置；若转到个人衍生仓（如 ESP32/ROS2），须单独核对其引脚与通信协议。
 
+### 源码运行时序图
+
+**不适用**：本页整理 SpotMicro 与衍生四足/双足项目硬件/文档生态，当前来源侧重社区组装文档与多仓库概览，未锁定单一标准可运行代码入口。
+
 ## 局限与风险
 
 - 社区分叉众多且部分旧仓库已停止活跃维护；GitLab 主站（`gitlab.com/custom_robots/spotmicroai`）受人机验证保护未能自动拉取源码逐行核对，本页硬件与仿真入口依据官方 ReadTheDocs 文档与 GitHub 迁移仓 README 整理。

@@ -37,7 +37,7 @@ summary: "ROBOTIS THORMANG3：全尺寸人形开源平台，文档与资源在 e
 | eManual | [THORMANG3 introduction](https://emanual.robotis.com/docs/en/platform/thormang3/introduction/) |
 | 手册源码树 | [ROBOTIS-GIT/emanual/docs/en/platform/thormang3](https://github.com/ROBOTIS-GIT/emanual/tree/master/docs/en/platform/thormang3) |
 
-## 机制与架构图
+## 核心原理与机制：机制与架构图
 
 ```mermaid
 flowchart LR
@@ -45,6 +45,18 @@ flowchart LR
     P --> R["ROS 接口与对齐发行版环境"]
     R --> S["全尺寸人形仿真与真机部署"]
 ```
+
+## 工程实践
+
+- **部署与复用边界：** 该节点当前无可独立执行的官方源码入口；工程对照应结合原文公开协议、评测条件与关联组件核验。
+
+### 源码运行时序图
+
+**不适用**：`ROBOTIS-GIT/emanual` 中 THORMANG3 资料以硬件/装配文档为主，原始策展索引未定位独立且经核验的可运行整机控制主仓。
+
+## 局限与风险
+
+- **局限与风险：** 本条目基于当前可公开访问的一手资料与策展归档编译，具体参数、接口开放度与长期维护状态仍以官方后续发布为准。
 
 ## 关联页面
 

@@ -11,6 +11,8 @@ related:
   - ../overview/navigation-slam-autonomy-stack.md
   - ./paper-puma-lidar-mesh-odometry.md
   - ./fast-lio.md
+original:
+  - ../../sources/papers/dcreg_ijrr_2026_hu.md
 sources:
   - ../../sources/papers/dcreg_ijrr_2026_hu.md
   - ../../sources/repos/dcreg.md

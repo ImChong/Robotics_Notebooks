@@ -1,4 +1,6 @@
 # Geometry and Gradient-based Partitioning for Panoramic Outdoor Reconstruction（PanoLOG / G²PS）
+- **核对范围：** 已提取并通读 arXiv:2607.08769 PDF 全文（`pdftotext`，41940 字符），核对核心方法、实验设定及开源/代码状态。
+- **通读：** 已完成
 
 > 来源归档（ingest）
 

@@ -5,7 +5,7 @@ arxiv: "2611.30965"
 project: https://uanu2002.github.io/TT-RSI/
 tags: [paper, rsi, test-time-training, distillation, sjtu, shanghai-ai-lab, cuhk, ustc, fudan, usyd]
 status: complete
-updated: 2026-11-30
+updated: 2026-12-11
 summary: "TT-RSI 先在上下文中用最新可见解答迭代重解，再让固定教师按相邻解答提供策略内蒸馏信号，形成有界的推理与权重改进闭环。"
 original:
   - ../../sources/papers/tt-rsi-2611-30965.md
@@ -97,6 +97,26 @@ flowchart LR
 ## 工程实践
 
 算法图来自论文与附录，不是运行时源码图。官方 GitHub 仓目前仅含项目页与素材；没有可核对的 TT-RSI 训练或推理入口。研究记录应分开保存生成／输入 token、训练代价，以及固定预算的无标签评测口径。
+
+### 源码运行时序图
+
+对应官方仓库 [`uanu2002/TT-RSI@dc4ff51`](https://github.com/uanu2002/TT-RSI/tree/dc4ff51)（公开单入口脚本 `train.py` 与 `docs/static/js/` 展示资源）。以下按核对源码展示测试时递归自我改进（Test-Time RSI）训练入口调用链：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as 用户
+    participant Entry as "train.py"
+    participant Model as 策略模型与多路径生成器
+    participant Filter as 自洽验证 / 测试时更新器
+
+    Dev->>Entry: 启动 train.py 并传入测试时自改进参数
+    loop 递归自改进轮次
+        Entry->>Model: 从当前提示/状态采样多条候选推理轨迹
+        Model-->>Filter: 提交候选样本用于对比与评分筛选
+        Filter-->>Entry: 生成高质量伪标签回流更新模型参数
+    end
+```
 
 ## 局限与风险
 

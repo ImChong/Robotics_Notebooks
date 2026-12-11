@@ -12,6 +12,9 @@ related:
   - ./skild-ai.md
   - ../concepts/foundation-policy.md
   - ../overview/hub-cross-embodiment.md
+original:
+  - ../../sources/blogs/rewardai_om1.md
+  - ../../sources/sites/rewardai.md
 sources:
   - ../../sources/blogs/rewardai_om1.md
   - ../../sources/sites/rewardai.md
@@ -60,7 +63,11 @@ sources:
 | 跨本体研究 | 借鉴「统一策略接口 + 独立控制层」分层，用自有开源栈验证 |
 | 产线选型 | **不要**假设可下载 OM-1；评估需直接对接厂商 |
 
-## 机制与架构图
+### 源码运行时序图
+
+**不适用**：已核对官方站点或技术博客，该项目当前属于闭源研发/商业产品路线，未公开源码、权重或训练脚本。
+
+## 核心原理与机制：机制与架构图
 
 ```mermaid
 flowchart LR

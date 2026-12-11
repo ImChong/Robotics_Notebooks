@@ -8,6 +8,8 @@ related:
   - ../tasks/locomotion.md
   - ../tasks/loco-manipulation.md
   - ../overview/frontier-humanoid-quadruped-2026-09-28-10-02.md
+original:
+  - ../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
 sources:
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
 summary: "从本体历史联合估计三轴外力、速度和latent环境信息，同一估计结果用于负载补偿和牵引导 航"

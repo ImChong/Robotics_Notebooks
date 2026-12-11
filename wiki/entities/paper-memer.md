@@ -13,6 +13,8 @@ related:
   - ../tasks/manipulation.md
   - ../methods/vla.md
   - ./paper-kemo-event-driven-keyframe-memory-vla.md
+original:
+  - ../../sources/papers/memer_arxiv_2510_20328.md
 sources:
   - ../../sources/papers/memer_arxiv_2510_20328.md
   - ../../sources/sites/memer-project.md

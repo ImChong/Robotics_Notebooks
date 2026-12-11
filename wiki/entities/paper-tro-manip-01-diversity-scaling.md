@@ -10,6 +10,8 @@ related:
   - ../overview/tro-manip-category-01-data-scaling.md
   - ../tasks/manipulation.md
   - ../methods/behavior-cloning.md
+original:
+  - ../../sources/papers/tro_manip_survey_01_diversity_scaling.md
 sources:
   - ../../sources/papers/tro_manip_survey_01_diversity_scaling.md
   - ../../sources/blogs/wechat_shenlan_tro_manip_5_papers_survey.md
@@ -78,6 +80,14 @@ flowchart TD
 - 针对演示者引入的 **速度歧义 / 速度多模态性**，提出 **distribution debiasing**。
 - **GO-1-Pro** 在策展导读中报告 **+15%** 性能提升，等效 **2.5×** 预训练数据效率。
 
+## 工程实践
+
+- **部署与复用边界：** 该节点当前无可独立执行的官方源码入口；工程对照应结合原文公开协议、评测条件与关联组件核验。
+
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2507.06219 全文，文内仅引用 `OpenDriveLab/AgiBot-World` 数据集仓库，未独立发布论文分析/评测脚本仓。
+
 ## 结论
 
 **这篇工作把「多样性越多越好」拆成三条可分别验证的轴，结论是多样性有方向而不是标量：任务多样性值得堆，本体与演示者多样性未必。**
@@ -87,8 +97,7 @@ flowchart TD
 - **演示者多样性可能有害**——人类示教的速度多模态性会 confound 策略学习；针对这一点做分布去偏得到 **GO-1-Pro**，策展导读报告 +15%、等效 2.5× 预训练数据效率。
 - 使用边界：本页为策展编译级，具体 benchmark 与消融以 T-RO / arXiv 原文为准；不要把「更多演示者」直接读成「更多多样性收益」。
 
-## 常见误区
-
+## 常见误区与局限
 1. 把「更多演示者」等同于「更多多样性收益」——文内指出演示者差异可能 **confound** 策略学习。
 2. 策展编译不能替代原文消融；量化指标以 T-RO / arXiv PDF 为准。
 
@@ -96,7 +105,7 @@ flowchart TD
 
 - 多机器人平台上的大量实验；具体 benchmark 与消融以原文为准（见 [参考来源](#参考来源)）。
 
-## 与其他页面的关系
+## 关联页面
 
 - 技术地图：[tro-manip-5-papers-technology-map.md](../overview/tro-manip-5-papers-technology-map.md)
 - 分类 hub：[tro-manip-category-01-data-scaling.md](../overview/tro-manip-category-01-data-scaling.md)

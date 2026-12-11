@@ -1,4 +1,6 @@
 # Behavioral cloning mystery（Seohong Park）
+- **核对范围：** 已抓取并通读 Seohong Park 原文博客全页（`web_13a/extra_site_bc_mystery.txt`，18,415 字符）。
+- **通读：** 已完成
 
 > 来源归档（blog / 个人研究笔记）
 

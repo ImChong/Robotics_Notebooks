@@ -8,7 +8,7 @@ tags:
   - accelerator
   - energy-efficiency
 status: complete
-updated: 2026-11-10
+updated: 2026-12-11
 project_id: wmpa-world-model-planning-accelerator
 arxiv: "2611.10316"
 code: https://github.com/Prk10/world-models-theoretical-min
@@ -135,6 +135,24 @@ flowchart TD
 - **怎么用这篇论文的结论：** 它给的是一个诊断框架——先用 roofline 判断世界模型规划是算力受限还是带宽受限，再用板级功率遥测量实际能耗。若在自己的机载平台上跑潜空间 rollout，可对照第 IV 节的 profiling 流程；不能直接引用 WMPA 的 40× 作为可得收益。
 - **可复现性：** 论文称 profiling 与 roofline 代码公开于 [Prk10/world-models-theoretical-min](https://github.com/Prk10/world-models-theoretical-min)；本次未能访问该仓库，**未核实**其内容与运行方式。WMPA 本身没有 RTL、综合或流片产物。
 - **实验平台限制：** 实测只在 Tesla T4（12nm，服务器级 GPU）上做，不是 Jetson 等机器人常用嵌入式模块；是否对嵌入式 SoC 同样成立，论文没测（我的判断）。
+
+### 源码运行时序图
+
+对应论文 companion 仓库 [`Prk10/world-models-theoretical-min@7f00f89`](https://github.com/Prk10/world-models-theoretical-min/tree/7f00f89)（包含三个独立 Python 基准与建模脚本 `energy.py`、`roofline.py`、`sparsity.py`，共用 `RSSM` PyTorch 模型）。注意：仓库复现 WMPA 第 II–IV 节功耗、Roofline 与稀疏度实测，不含芯片 RTL。以下按核对脚本展示分析时序：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as 研究者 (GPU 环境)
+    participant Sparsity as "sparsity.py (RSSM.imagine_step)"
+    participant Roof as "roofline.py (PEAK_FLOPS / PEAK_BW)"
+    participant Energy as "energy.py (pynvml + Landauer 极限)"
+
+    Dev->>Sparsity: 初始化 RSSM (GRUCell + Prior MLP + Proj) 并运行潜在规划展开
+    Sparsity-->>Dev: 测量各规划步张量激活稀疏度 (|x| < 0.01)
+    Dev->>Roof: 读取 GPU 峰值算力/带宽并评估 imagine_step 计算密度与屋脊线位置
+    Dev->>Energy: 采样 NVML 实际能耗并与 Landauer CMOS 理论能量下界 (k_B T ln 2) 对照
+```
 
 ## 局限
 

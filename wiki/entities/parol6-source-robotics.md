@@ -42,7 +42,7 @@ summary: "Source Robotics PAROL6：开源桌面六轴机械臂；官网产品页
 | 文档站 | [source-robotics.github.io/PAROL-docs](https://source-robotics.github.io/PAROL-docs/) |
 | 作者 GitHub | [github.com/PCrnjak](https://github.com/PCrnjak) |
 
-## 机制与架构图
+## 核心原理与机制：机制与架构图
 
 ```mermaid
 flowchart LR
@@ -54,6 +54,18 @@ flowchart LR
     ROS --> TASK["Manipulation 抓取与操作任务"]
     DIY --> TASK
 ```
+
+## 工程实践
+
+- **部署与复用边界：** 该节点当前无可独立执行的官方源码入口；工程对照应结合原文公开协议、评测条件与关联组件核验。
+
+### 源码运行时序图
+
+**不适用**：`PAROL-docs` 官方文档站与 `PCrnjak` 组织入口在原始策展中未锁定单一经核验的可运行控制主仓。
+
+## 局限与风险
+
+- **局限与风险：** 本条目基于当前可公开访问的一手资料与策展归档编译，具体参数、接口开放度与长期维护状态仍以官方后续发布为准。
 
 ## 关联页面
 

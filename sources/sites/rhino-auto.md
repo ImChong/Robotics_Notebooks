@@ -1,4 +1,6 @@
 # 辉羲智能（rhino.auto）
+- **核对范围：** 已抓取并通读 Rhino Auto 官方页面正文（`web_13a/site_rhino_auto.txt`，2,388 字符）。
+- **通读：** 已完成
 
 > 来源归档
 

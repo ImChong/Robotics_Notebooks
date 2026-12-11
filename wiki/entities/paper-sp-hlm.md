@@ -1,7 +1,7 @@
 ---
 type: entity
 tags: [paper, humanoid, loco-manipulation, sparse-pose, whole-body-control, VLA]
-status: draft
+status: complete
 updated: 2026-10-23
 project_id: sp-hlm-sparse-pose-humanoid-control
 arxiv: "2610.30044"
@@ -10,6 +10,8 @@ related:
   - ../tasks/loco-manipulation.md
   - ../methods/vla.md
   - ./paper-smpc2rl-loco-manipulation.md
+original:
+  - ../../sources/papers/sp_hlm_arxiv_2610_30044.md
 sources:
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md
@@ -20,7 +22,9 @@ summary: "SP-HLM combines five explicit task-critical body poses with a learned 
 
 # SP-HLM：稀疏姿态驱动的人形全身控制
 
-**一句话定义：** SP-HLM 用五个任务关键身体姿态表达空间意图，再用学习到的运动先验补全全身协调，连接高层 VLA 与低层全身控制。
+## 一句话定义
+
+SP-HLM 用五个任务关键身体姿态表达空间意图，再用学习到的运动先验补全全身协调，连接高层 VLA 与低层全身控制。
 
 ## 英文缩写速查
 
@@ -80,7 +84,11 @@ flowchart TD
 
 - 高层 VLA 预测稀疏姿态和手指目标，低层运动模型负责补全全身动作。
 - 异步 action-chunk 推理可减少高层推理阻塞对低层闭环的影响。
-- **代码运行时序图不适用：** 本次核查未能访问项目页并确认可运行代码入口；待官方发布代码后补全复现时序。
+- **代码开放状态：** 已核对 arXiv:2610.30044 全文及 `sp-hlm.github.io` 官方项目页，当前仅展示方法与视频演示，未公开发布源码仓库。
+
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2610.30044 全文及官方项目页 `sp-hlm.github.io`，截至核查日未公开发布代码仓库与可执行训练/推理入口。
 
 ## 结论
 
@@ -89,13 +97,13 @@ flowchart TD
 1. 五点接口比完整关节目标更紧凑，但明确携带骨盆、双腕和双踝目标。
 2. 稀疏目标本身并不能决定全身动作，motion latent 是该接口的重要补充。
 3. 52.75% 总体成功率来自论文定义的八个仿真任务，不应脱离任务集推广。
-4. 项目页开放状态待核实，当前按 arXiv 来源记录，不声明代码已开源。
+4. 已核对 arXiv:2610.30044 全文及项目页，当前阶段仍属未开源代码/权重状态。
 
 ## 局限与风险
 
 - 稀疏关键点选择会限制可直接表达的任务约束；关键点不足时依赖运动先验补全。
 - VLA、动作生成和跟踪控制是多模块系统，误差可能跨层传递。
-- 本次无法核验项目页中的代码和数据发布信息。
+- 截至核查日，arXiv 全文与官方项目页均未附公开源码或数据集下载链接。
 
 ## 关联页面
 

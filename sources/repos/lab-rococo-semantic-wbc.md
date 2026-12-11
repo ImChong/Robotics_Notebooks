@@ -1,4 +1,6 @@
 # semantic-WBC（Lab-RoCoCo-Sapienza 语义音频驱动人形编排）
+- **核对范围：** 已克隆并核查 `Lab-RoCoCo-Sapienza/semantic-WBC`（commit `8e8a513`，185 文件 / 143 代码文件），读取 `README.md` 与主要代码入口。
+- **通读：** 已完成
 
 - **标题：** Semantic Audio-driven Understanding for Dynamic Humanoid Whole Body Control — 官方实现
 - **论文：** <https://arxiv.org/abs/2607.14182>

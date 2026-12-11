@@ -11,12 +11,16 @@ related:
   - ./simplefoc.md
   - ./tinkercad.md
   - ../overview/motor-drive-firmware-bus-protocols.md
+original:
+  - ../../sources/repos/platformio-core.md
 sources:
   - ../../sources/repos/platformio-core.md
 summary: "PlatformIO Core 是面向嵌入式开发的开源 Python CLI：通过 platformio.ini 声明构建环境，统一管理平台、工具链与库依赖，并提供构建、上传、串口监视和测试入口；可用于机器人 MCU 固件工程化，不替代实时控制器或硬件验证。"
 ---
 
 # PlatformIO Core
+
+## 一句话定义
 
 **PlatformIO Core** 是 PlatformIO 生态的命令行核心：以 `platformio.ini` 描述嵌入式项目环境，并用 `pio` CLI 管理相关开发平台、工具链、库依赖、固件构建及测试。
 

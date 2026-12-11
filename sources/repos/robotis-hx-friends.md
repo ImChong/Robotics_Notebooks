@@ -1,4 +1,6 @@
 # HX Friends（ROBOTIS）
+- **核对范围：** 已克隆并核查 `ROBOTIS-GIT/docs`（commit `dee516e`，7910 文件 / 52 代码文件），读取 `README.md` 与主要代码入口并核对官网 HX Friends 页面 `web_13a/extra_site_robotis_hxfriends.txt`（6,349 字符）。
+- **通读：** 已完成
 
 > 来源归档
 
