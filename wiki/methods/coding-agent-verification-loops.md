@@ -8,9 +8,10 @@ tags:
   - testing
   - human-in-the-loop
 status: complete
-updated: 2026-12-09
+updated: 2026-12-12
 summary: "Coding Agent 验证闭环将 E2E、属性测试、差分测试和独立评审组成有证据的交付门禁；强调在真实系统运行、按 diff 触发可靠性检查、隔离审查规则，并用事故反例持续校准验证器。"
 related:
+  - ../entities/rust-anything.md
   - ../entities/paper-bennufork.md
   - ../concepts/coding-agent-orchestration-and-cognitive-oversight.md
   - ../concepts/agentic-coding-software-fundamentals.md
@@ -152,6 +153,8 @@ flowchart TD
 - [Paseo](../entities/paseo-agent-workspace.md) 与 [Happy](../entities/happy-agent-sync.md)：对比自托管客户端链路与加密会话同步，分别核对中继、可见元数据与服务权益。
 
 ## 关联页面
+
+- [Rust Anything](../entities/rust-anything.md)：用旧实现录制的样本验收 Rust 渐进迁移；差分匹配与旧版回退率应分别核对。
 
 - [MiniMax Code](../entities/paper-minimax-code.md)：用冻结验收器和统一模型比较多个执行框架，区分质量、原始 token 和计价。
 
