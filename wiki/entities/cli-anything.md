@@ -10,7 +10,10 @@ tags:
   - hku
   - open-source
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
+project_id: cli-anything
+project: https://clianything.cc/
+code: https://github.com/HKUDS/CLI-Anything
 related:
   - ./deeptutor.md
   - ./hermes-agent.md
@@ -35,7 +38,7 @@ sources:
 summary: "CLI-Anything（HKUDS）用 7 阶段管线把任意软件/代码库/API 生成 agent-native CLI（Click + JSON + REPL + SKILL.md + 测试），并以 CLI-Hub 注册安装；主张用结构化命令替代脆弱 GUI 像素操控，服务 CAD/3D/引擎等代理工作流。"
 ---
 
-# CLI-Anything（HKUDS）
+# CLI-Anything (HKUDS) · 智能体软件命令行接口与 Hub
 
 **CLI-Anything**（[HKUDS/CLI-Anything](https://github.com/HKUDS/CLI-Anything)，Apache-2.0）是香港大学 HKUDS 开源组织维护的 **agent-native computer use** 栈：用编码代理驱动的 **7 阶段 harness 生成器**，把 GUI 软件、代码库或 Web API 变成可安装的 **Click CLI**（结构化 JSON 输出、REPL、undo/redo、测试与 `SKILL.md`），再经 **[CLI-Hub](https://hkuds.github.io/CLI-Anything/)**（`pip install cli-anything-hub`）统一发现与安装。技术报告见 [arXiv:2606.03854](https://arxiv.org/abs/2606.03854)。
 
@@ -169,6 +172,34 @@ sequenceDiagram
 ```
 
 图依据：HKUDS/CLI-Anything@34f5195，实际读过 `godot/agent-harness/cli_anything/godot/godot_cli.py`（根组、`_out`、`_handle_error`、export 命令组）、`godot/agent-harness/cli_anything/godot/core/export.py`（`export_project`）、`godot/agent-harness/cli_anything/godot/utils/godot_backend.py`（`find_godot_binary`、`require_godot`、`run_godot`）、`godot/agent-harness/setup.py`（console_scripts）。`validate_project` 的具体判据未读。未运行代码。
+
+### Hub 安装器源码运行时序
+
+**CLI-Anything** 是应用接口的生成框架；**CLI-Anything Hub**（也称 **CLI-Hub**）是发现、安装和管理现成接口的分发层。网站 [clianything.cc](https://clianything.cc/)、PyPI 包 [cli-anything-hub 0.4.1](https://pypi.org/project/cli-anything-hub/0.4.1/) 和终端命令 `cli-hub` 是三个不同入口。生成的 Blender 与 OBS Studio 包各有独立命令 `cli-anything-blender` 与 `cli-anything-obs-studio`；安装 Hub 不会同时安装这些应用或其接口。
+
+按[安装入口](https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/cli-hub/cli_hub/cli.py)、[安装器](https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/cli-hub/cli_hub/installer.py)和[注册表客户端](https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/cli-hub/cli_hub/registry.py)核对，不代表已执行上游程序。
+
+```mermaid
+sequenceDiagram
+  participant U as 终端用户或代理
+  participant C as cli-hub Click 入口
+  participant I as installer.install_cli
+  participant R as registry.get_cli
+  participant P as 登记条目的安装器
+  U->>C: 选择一个已核验的条目安装
+  C->>I: install_cli(name)
+  I->>R: 查找条目，使用缓存或读取注册表
+  R-->>I: 返回安装策略及元数据
+  I->>P: _perform_action 按策略安装
+  P-->>I: 返回结果
+  opt 安装成功
+    I->>I: _save_installed 更新本地安装记录
+  end
+  I-->>C: 返回结果及后续入口
+  C-->>U: 显示状态
+```
+
+Hub 的 PyPI 包单独标 MIT，项目主仓标 Apache-2.0，应用包装器与应用本身的许可证要分别检查。注册表包含多种安装策略；将某个条目加入注册表不等于对其整个依赖链做过安全或功能验证。Hub 官方说明默认发送用量统计，提供 `CLI_HUB_NO_ANALYTICS=1` 关闭 Hub 自身统计；这不改变目标应用或包管理器的行为。
 
 ## 关联页面
 
