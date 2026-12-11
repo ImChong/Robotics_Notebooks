@@ -3,7 +3,7 @@ type: entity
 project_id: activescale
 tags: [paper, vla, active-perception, manipulation, cmu, hkust-gz, flow-matching]
 status: complete
-updated: 2026-12-01
+updated: 2026-12-12
 arxiv: "2609.18514"
 original:
   - ../../sources/papers/activescale_arxiv_2609_18514.md
@@ -27,6 +27,8 @@ summary: "ActiveScale 基于 π0.5，以历史、受位姿监督的相机 token 
 ---
 
 # ActiveScale: Scaling Active Perception for Robots across Model, Data, and Hardware（跨模型、数据与硬件扩展机器人主动感知）
+
+## 一句话定义
 
 **ActiveScale 让机器人一边操作、一边主动改变相机位置找目标：用历史画面与受相机位姿监督的 token，把“看哪里”纳入 VLA 动作学习。** 它不是给固定相机多装一个检测器，也不是仅凭视频生成未来画面的世界模型。
 
@@ -169,6 +171,10 @@ Hugging Face 六组 safetensors：midtraining/bag/drawer/pot/box/under（后者�
 ModelScope 公共 API 列出 backpack/drawer/pot/box/under_table 五任务目录；未核验完整 1000 小时语料、样本总数、全部下载与数据许可。外部数据仍按各自条款取得。旧 2026-09-17 待发布结论保留为历史说明，当前导航已更新。
 
 先 `validate_activescale_data.py` schema 检查，再真实 loader smoke；schema 不能代替图像解码、形状和运动学检查。Quest 遥操作有离合、stale-input freeze、ramp-home/base-stop，但仍需物理急停、断电标定及低速试机。
+
+## 局限
+
+五项评测是在 AMP 平台上进行的任务验证，没有测量同一策略换到不同视角机构后能否继续工作。移动底座的素材是遥操作，不能用于推断自主导航性能；公开下游数据目录也不等同于完整中训语料可得。
 
 ## 与其他工作对比
 

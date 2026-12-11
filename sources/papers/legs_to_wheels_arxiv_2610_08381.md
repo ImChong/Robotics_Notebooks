@@ -1,5 +1,8 @@
 # From Legs to Wheels 论文来源归档
 
+- **核对范围：** [arXiv:2610.08381v1 HTML](https://arxiv.org/html/2610.08381v1) 摘要、§I–VIII、图 1–4、表 I–IV；核查 arXiv 页面是否提供官方实现；未执行仿真或真机。
+- **通读：** 已完成
+
 ## 元数据
 
 - **题目：** From Legs to Wheels: Embodiment-Aware Human Motion Retargeting for Mobile-Base Humanoids
@@ -50,3 +53,7 @@
 
 - arXiv 摘要：<https://arxiv.org/abs/2610.08381>
 - arXiv HTML 全文：<https://arxiv.org/html/2610.08381v1>
+
+## 本轮原文复核
+
+§V-D 与表 II 的语义参照来自 GVHMR 重建后提取的人体任务目标，不取生成的机器人参考为真值。表 IV 是 50 Hz 参考轨迹无策略回放：9/9、共 2,947 步；只验证可加载与不中止。图 4 仅对场景 06 使用同一参考做定性真机复现。没有官方独立运行入口可画时序。

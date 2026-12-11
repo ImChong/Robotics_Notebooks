@@ -18,6 +18,8 @@ sources:
   - ../../sources/sites/cartesian-impedance-controller-github-io.md
   - ../../sources/repos/libfranka.md
 summary: "Mayr / Salt-Ducaju JOSS 2024：开源笛卡尔阻抗 C++ 库；τ = 任务阻抗 + 零空间关节阻抗 + 期望 wrench；已在 7 轴 Panda/FR3 与 iiwa7 部署。"
+original:
+  - ../../sources/papers/mayr_cartesian_impedance_joss_2024.md
 ---
 
 # Cartesian Impedance Controller（Mayr et al., JOSS 2024）

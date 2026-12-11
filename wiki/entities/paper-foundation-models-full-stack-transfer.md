@@ -14,6 +14,8 @@ sources:
   - ../../sources/papers/foundation_models_full_stack_transfer_arxiv_2602_22001.md
   - ../../sources/blogs/wechat_shenlan_realab_14_papers_2026.md
 summary: "全栈迁移综述（arXiv:2602.22001）：从 LLM/VLM/VLA 视角梳理语言到电机技能的多层迁移；结论：基础模型是关键路线但非唯一答案。"
+original:
+  - ../../sources/papers/foundation_models_full_stack_transfer_arxiv_2602_22001.md
 ---
 
 # Are Foundation Models the Route to Full-Stack Transfer in Robotics?（arXiv:2602.22001）
@@ -83,6 +85,12 @@ flowchart TD
 ## 源码运行时序图
 
 **不适用**（DLR + Stanford AI Lab 综述研究论文，无配套代码仓库）。
+
+## 工程实践
+
+- 在选型前建一张迁移对照表，每次只改变任务指令、视觉布置、机器人形态或接触动力学中的一项；冻结其他输入与评测口径，避免把场景改变后的语言成功误读成全栈迁移。
+- 记录目标机器人的演示条数、是否重训或微调，以及成功率以外的重试和人工接管。带零样本标签的结果与用了目标域数据的结果应分列。
+- 若基础模型只提供高层目标，应分别检查该目标是否合理、执行端是否能在规定时间内完成。综述提出的记忆与在线改进是工程方向，不是该文发布的一套完整策略。
 
 ## 局限与风险
 

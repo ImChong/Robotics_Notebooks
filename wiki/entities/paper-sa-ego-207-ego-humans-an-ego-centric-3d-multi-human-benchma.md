@@ -2,7 +2,8 @@
 type: entity
 tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-11-26
+arxiv: "2305.16487"
+updated: 2026-12-12
 venue: "ICCV 2023"
 project: "https://rawalkhirodkar.github.io/egohumans"
 summary: "EgoHumans / EgoFormer（ICCV 2023）：构建 125k 图像室内外多人 3D 第一视角基准，并提出融合三目立体流与 VIO 世界坐标双卡尔曼滤波的 3D 多人追踪器（IDF1 63.1%）。"
@@ -118,7 +119,22 @@ flowchart LR
 
 ### 源码运行时序图
 
-**不适用**：该条目清单与可公开访问的论文信息均未提供可独立运行与核验的官方开源代码仓库入口。
+根据 [固定提交中的入口](https://github.com/rawalkhirodkar/egohumans/blob/d7875dd4b3e3cc4e306af386d5c4febf1290a3e9/scripts/benchmarks/tracking/0_test_tracking.sh) 静态核对，仅展示已核实的公开代码路径，未执行。
+
+```mermaid
+sequenceDiagram
+    participant S as 0_test_tracking.sh
+    participant T as MMTracking tools/test.py
+    participant B as 跟踪数据集与模型
+    S->>T: 选配置与 checkpoint 并经启动脚本分派
+    T->>B: 构建数据加载器并 load_checkpoint
+    T->>B: single_gpu_test 或 multi_gpu_test
+    B-->>T: 跟踪结果
+    T->>B: dataset.evaluate 评估 track
+    T->>T: 输出指标与结果 pickle
+```
+
+跟踪脚本使用本地配置、数据和检查点。此图只画评测入口，不把仓库中已有的检测或深度输入当作已复现的原始训练链。
 
 ## 常见误区或局限
 
@@ -133,6 +149,8 @@ flowchart LR
 - 方法/任务：[vla.md](../methods/vla.md)、[imitation-learning.md](../methods/imitation-learning.md)、[manipulation.md](../tasks/manipulation.md)、[teleoperation.md](../tasks/teleoperation.md)
 
 ## 参考来源
+
+- [论文正文](https://arxiv.org/html/2305.16487v2) · [正式 PDF 或作者 PDF](https://openaccess.thecvf.com/content/ICCV2023/papers/Khirodkar_Ego-Humans_An_Ego-Centric_3D_Multi-Human_Benchmark_ICCV_2023_paper.pdf)
 
 - [`sources/papers/sun_awesome_ego_noarxiv_207_ego-humans-an-ego-centric-3d-multi-human.md`](../../sources/papers/sun_awesome_ego_noarxiv_207_ego-humans-an-ego-centric-3d-multi-human.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_ego_catalog.md`](../../sources/papers/sun_awesome_ego_catalog.md) — 列表总表

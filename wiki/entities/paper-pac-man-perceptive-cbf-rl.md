@@ -37,6 +37,8 @@ sources:
   - ../../sources/papers/pac_man_perceptive_cbf_rl_arxiv_2607_28623.md
   - ../../sources/sites/perceptive-cbf-rl-github-io.md
   - ../../sources/repos/perceptive_cbf_rl.md
+original:
+  - ../../sources/papers/pac_man_perceptive_cbf_rl_arxiv_2607_28623.md
 ---
 
 # PAC-MAN

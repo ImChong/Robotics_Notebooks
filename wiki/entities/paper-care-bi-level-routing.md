@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, continual-learning, mixture-of-experts, computer-vision]
 status: complete
-updated: 2026-11-02
+updated: 2026-12-12
 project_id: care-bi-level-routing
 arxiv: "2602.03473"
 code: https://github.com/LMMMEng/CaRE
@@ -32,7 +32,11 @@ CaRE 在预训练视觉 Transformer 的各层加入双层路由专家模块，�
 | ViT | Vision Transformer | 预训练视觉骨干 |
 | EMA | Exponential Moving Average | 共享专家的指数滑动更新 |
 
-## 方法流程
+## 为什么重要
+
+随类别批次增加，用一个固定适配器可能忘掉过去的类别，而为每项任务保存独立专家又会抬高长期资源开销。CaRE 的主要取舍是让输入在各层选择相关的历史知识，同时保留会随任务增长的模块。评估它要同时看分类保持效果和累计存储，而不是只比较最后一项任务的准确率。
+
+## 核心机制与方法流程
 
 ```mermaid
 flowchart TB
@@ -99,6 +103,10 @@ sequenceDiagram
 ## 局限与开放状态
 
 论文指出新增模块随任务数线性增长，未评估无限长任务序列；实验限于图像分类基准。官方公开了训练代码及 OmniBenchmark-1K 下载入口；实际权重、数据许可及依赖以官方页面为准。
+
+## 工程实践
+
+复核结果时应固定同一个类别顺序、预训练骨干和增量划分，再记录每阶段已见类的准确率、末阶段准确率及累计参数量。检验机制时，先做去掉逐层路由选择的对照；若目标是机器人技能，另设跨任务的闭环保持率与失败回退测试，不能用图像分类准确率代替。
 
 ## 与其他工作对比
 

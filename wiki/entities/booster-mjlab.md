@@ -18,11 +18,17 @@ sources:
   - ../../sources/repos/booster_mjlab.md
   - ../../sources/sites/booster_mjlab-github-io.md
 summary: "booster_mjlab 是 whIRLwind 基于 mjlab 的 Booster K1 训练集成：K1 模型、AMP 速度跟踪与 motion tracking 任务、LAFAN1 重定向参考 motion；训练代码与 HF 数据集已开源，真机部署示例待发布。"
+original:
+  - ../../sources/repos/booster_mjlab.md
 ---
 
 # booster_mjlab（Booster K1 × mjlab）
 
 **booster_mjlab** 是由 [whIRLwind Amsterdam](https://whirlwind.team/)（Intelligent Robotics Lab）维护的开源项目，在 **[mjlab](./mjlab.md)** 上为 **Booster K1** 提供机器人模型、速度跟踪与 motion tracking 任务，以及基于 **Adversarial Motion Priors（AMP）** 的自然步态训练管线。
+
+## 一句话定义
+
+在同一套 mjlab K1 模型上，速度任务跟踪指令并可把人类动作作为风格先验，跟踪任务则直接模仿指定片段；二者的训练目标与参考数据入口不同。
 
 ## 英文缩写速查
 

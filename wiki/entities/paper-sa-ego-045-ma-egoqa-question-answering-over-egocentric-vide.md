@@ -2,7 +2,8 @@
 type: entity
 tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-11-26
+arxiv: "2603.09827"
+updated: 2026-12-12
 venue: "arXiv 2026"
 summary: "arXiv:2603.09827v2 首次形式化多具身智能体超长时程第一视角视频问答任务，基于 6 人连续 7 天 266 小时 EgoLife 数据构建含 1,741 道五选一试题的 MA-EgoQA 基准（涵盖社交互动、任务协调、心理理论、时序推理与环境交互），并提出免训练双层检索基线 EgoMAS。"
 related:
@@ -122,7 +123,24 @@ flowchart LR
 
 ### 源码运行时序图
 
-**不适用**：该条目清单与可公开访问的论文信息均未提供可独立运行与核验的官方开源代码仓库入口。
+根据 [固定提交中的入口](https://github.com/KangsanKim07/MA-EgoQA/blob/67ae23ccfed90994aa532a65d4a0545c436f27be/egomas/src/inference_egomas_singleproc.py) 静态核对，仅展示已核实的公开代码路径，未执行。
+
+```mermaid
+sequenceDiagram
+    participant I as 单进程评测
+    participant R as BM25 检索器
+    participant M as Gemini API
+    I->>R: 加载个体字幕索引和题目里的共享摘要
+    I->>M: run_planner 选择人和时间段
+    M-->>I: 计划
+    I->>R: retrieve_agent_contexts
+    R-->>I: 个体证据
+    I->>M: run_answer 根据共享和个体证据作答
+    M-->>I: 预测选项
+    I->>I: 比对正确选项并写 JSON
+```
+
+这是先加载字幕检索结果的单进程实现，不包含视频流实时决策；论文中的多种骨干不等同于此入口的 Gemini 配置。
 
 ## 常见误区或局限
 
@@ -145,6 +163,8 @@ flowchart LR
 - 方法/任务：[vla.md](../methods/vla.md)、[imitation-learning.md](../methods/imitation-learning.md)、[manipulation.md](../tasks/manipulation.md)、[teleoperation.md](../tasks/teleoperation.md)
 
 ## 参考来源
+
+- [论文正文](https://arxiv.org/html/2603.09827v2) · [正式 PDF 或作者 PDF](https://arxiv.org/pdf/2603.09827v2)
 
 - [`sources/papers/sun_awesome_ego_noarxiv_045_ma-egoqa-question-answering-over-egocent.md`](../../sources/papers/sun_awesome_ego_noarxiv_045_ma-egoqa-question-answering-over-egocent.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_ego_catalog.md`](../../sources/papers/sun_awesome_ego_catalog.md) — 列表总表

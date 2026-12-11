@@ -13,6 +13,8 @@ related:
 sources:
   - ../../sources/repos/dynibo.md
 summary: "Dynibo 是 Xue Xiaojie 开源的 Rust 机器人运动学与动力学库，运行时读取树状 URDF，提供固定/浮动基座 API、FK、Jacobian、DLS-IK、质量矩阵、重力、RNEA 逆动力学和 ABA 正动力学，并有 Python/C/C++ 绑定。"
+original:
+  - ../../sources/repos/dynibo.md
 ---
 
 # Dynibo（Rust 运动学与动力学库）
@@ -41,7 +43,9 @@ summary: "Dynibo 是 Xue Xiaojie 开源的 Rust 机器人运动学与动力学�
 - **多语言共享语义：** Rust、Python、C 和 C++ 都调用同一 Rust 核心，减少原型和部署端各自实现算法产生的差异。
 - **能力边界清楚：** 现有版本支持 RNEA 与 ABA 等动力学算法；Pinocchio 仍有更广的算法和下游优化生态，选型应按接口需求，而非只看单个速度数字。
 
-## API 与模型范围
+## 核心原理：API 与模型范围
+
+固定基和浮动基共享 URDF 拓扑与惯性模型，但后者需要调用者显式给出根状态。计算实例的缓存可复用，不等于多个控制线程可同时写同一实例。
 
 | 类别 | 接口 / 约定 | 工程含义 |
 |------|-------------|----------|

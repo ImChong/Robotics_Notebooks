@@ -2,7 +2,8 @@
 type: entity
 tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-11-26
+arxiv: "2603.28732"
+updated: 2026-12-12
 venue: "BMVC 2025"
 summary: "BMVC 2025 论文 Pandora 利用人类佩戴 Project Aria 眼镜自然探索场景的第一视角观测与手部轨迹，结合 EVL 静态网格融合、手–物球体交集关键帧切分及几何–手部联合优化恢复铰接物体关节参数与部件点云，构建含 constrains/contains 关系的铰接 3D 场景图，并驱动 Boston Dynamics Spot 完成柜门/抽屉内隐蔽物体实机抓取检索。"
 related:
@@ -129,7 +130,7 @@ flowchart LR
 
 ### 源码运行时序图
 
-**不适用**：该条目清单与可公开访问的论文信息均未提供可独立运行与核验的官方开源代码仓库入口。
+**不适用**：已核对论文及 [BMVC 补充入口](https://bmvc2025.bmva.org/proceedings/548/)，未验证有官方可独立运行代码；附录实现描述和 Spot 演示不当作源码时序。
 
 ## 常见误区或局限
 
@@ -152,6 +153,8 @@ flowchart LR
 - 方法/任务：[vla.md](../methods/vla.md)、[imitation-learning.md](../methods/imitation-learning.md)、[manipulation.md](../tasks/manipulation.md)、[teleoperation.md](../tasks/teleoperation.md)
 
 ## 参考来源
+
+- [论文正文](https://arxiv.org/html/2603.28732v1) · [正式 PDF 或作者 PDF](https://bmva-archive.org.uk/bmvc/2025/assets/papers/Paper_548/paper.pdf)
 
 - [`sources/papers/sun_awesome_ego_noarxiv_215_pandora-articulated-3d-scene-graphs-from.md`](../../sources/papers/sun_awesome_ego_noarxiv_215_pandora-articulated-3d-scene-graphs-from.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_ego_catalog.md`](../../sources/papers/sun_awesome_ego_catalog.md) — 列表总表

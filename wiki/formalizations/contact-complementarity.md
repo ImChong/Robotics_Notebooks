@@ -12,6 +12,9 @@ sources:
   - ../../sources/papers/contact_planning.md
 summary: "Contact Complementarity（接触互补约束）"
 updated: 2026-11-22
+original:
+  - ../../sources/papers/contact_dynamics.md
+  - ../../sources/papers/contact_planning.md
 ---
 
 # Contact Complementarity（接触互补约束）
@@ -24,7 +27,20 @@ updated: 2026-11-22
 
 ---
 
-## 基本数学形式
+## 英文缩写速查
+
+| 缩写 | 英文全称 | 简要说明 |
+|------|----------|----------|
+| MPC | Model Predictive Control | 滚动时域内优化控制序列的预测控制 |
+| MuJoCo | Multi-Joint dynamics with Contact | 接触丰富的刚体物理仿真引擎 |
+| QP | Quadratic Programming | 将 WBC/控制问题写成二次规划的标准求解形式 |
+| WBC | Whole-Body Control | 协调全身关节满足多任务/约束的控制基础设施 |
+
+## 为什么重要
+
+同一个刚体状态在接触边界两侧使用不同运动方程。只约束物体不穿透但不检查法向力，可能得到几何可行、动力学不一致的轨迹；互补条件把两者放进同一验收口径。
+
+## 核心原理：基本数学形式
 
 ### Signorini 条件（法向接触互补）
 
@@ -135,14 +151,13 @@ flowchart TD
     C --> C3["可微分仿真: 近似互补条件以反传梯度"]
 ```
 
-## 英文缩写速查
+## 工程实践
 
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| MPC | Model Predictive Control | 滚动时域内优化控制序列的预测控制 |
-| MuJoCo | Multi-Joint dynamics with Contact | 接触丰富的刚体物理仿真引擎 |
-| QP | Quadratic Programming | 将 WBC/控制问题写成二次规划的标准求解形式 |
-| WBC | Whole-Body Control | 协调全身关节满足多任务/约束的控制基础设施 |
+先用单个刚体在水平面上的静置与离开平面的两段试验，分别核对间隙、法向反力及其乘积；静置时检查反力与外载的平衡，离地后检查反力回零。再验证多接触或有摩擦的情形。报告时注明求解的是瞬时力还是一个时间步内的冲量。
+
+## 局限与风险
+
+互补模型是理想化的刚性单边接触。接触切换处不可把光滑梯度当作已验证；数值松弛、稳定化和有限时间步会改变残余间隙或力。间隙和力同时为零也是可行边界状态，不能仅凭零间隙判断承载已经建立。
 
 ## 参考来源
 

@@ -22,6 +22,8 @@ sources:
   - ../../sources/sites/open_dynamic_robot_initiative.md
   - ../../sources/repos/open_robot_actuator_hardware.md
 summary: "Grimminger et al. arXiv:1910.00093 / RA-L 2020：ODRI Solo 开源力矩控制模块化腿足——9:1 皮带 QDD 执行器、足底接触开关、2.2 kg 四足阻抗表征，以及 kino-dynamic 轨迹 + CoM 阻抗 QP 真机跟踪。"
+original:
+  - ../../sources/papers/open_torque_controlled_modular_robot_solo_arxiv_1910_00093.md
 ---
 
 # An Open Torque-Controlled Modular Robot Architecture（Solo / ODRI）

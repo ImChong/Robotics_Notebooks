@@ -16,6 +16,8 @@ related:
   - ../queries/actuator-drive-chain-selection-loop.md
 sources:
   - ../../sources/repos/dynamixel_sdk.md
+original:
+  - ../../sources/repos/dynamixel_sdk.md
 ---
 
 # Dynamixel SDK

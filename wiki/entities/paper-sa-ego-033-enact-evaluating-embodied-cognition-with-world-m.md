@@ -2,7 +2,8 @@
 type: entity
 tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-11-26
+arxiv: "2511.20937"
+updated: 2026-12-12
 venue: "ICLR 2026"
 summary: "ICLR 2026 提出基于 POMDP 场景图状态转移的第一视角具身认知评测基准 ENACT（8,972 条仿真长程交互 QA + 960 条真机/实景 QA），将具身世界建模形式化为前向观测重排与逆向动作重排双任务；评测 30 个前沿 VLM 发现模型普遍“逆向强于前向”、随步长急剧崩塌，且存在显著右利手与类人视角偏置。"
 related:
@@ -117,7 +118,18 @@ flowchart LR
 
 ### 源码运行时序图
 
-**不适用**：该条目清单与可公开访问的论文信息均未提供可独立运行与核验的官方开源代码仓库入口。
+根据 [固定提交中的入口](https://github.com/mll-lab-nu/ENACT/blob/87e323a985418f7dcb09e9f62d065a9d010ce98b/scripts/enact/cli.py) 静态核对，仅展示已核实的公开代码路径，未执行。
+
+```mermaid
+sequenceDiagram
+    participant C as enact CLI
+    participant P as EvaluatorProcessor
+    participant E as OrderingEvaluator
+    C->>P: eval_command 初始化后调用 process_all_files
+    P->>E: evaluate_single_file 提交预测 JSONL
+    E-->>P: 排序结果和 report_overall_score
+    P->>P: 写明细和性能汇总
+```
 
 ## 常见误区或局限
 
@@ -142,6 +154,8 @@ flowchart LR
 - 方法/任务：[vla.md](../methods/vla.md)、[imitation-learning.md](../methods/imitation-learning.md)、[manipulation.md](../tasks/manipulation.md)、[teleoperation.md](../tasks/teleoperation.md)
 
 ## 参考来源
+
+- [论文正文](https://arxiv.org/html/2511.20937) · [正式 PDF 或作者 PDF](https://openreview.net/pdf?id=Patx6MRipw)
 
 - [`sources/papers/sun_awesome_ego_noarxiv_033_enact-evaluating-embodied-cognition-with.md`](../../sources/papers/sun_awesome_ego_noarxiv_033_enact-evaluating-embodied-cognition-with.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_ego_catalog.md`](../../sources/papers/sun_awesome_ego_catalog.md) — 列表总表

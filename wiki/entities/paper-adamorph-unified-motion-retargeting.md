@@ -1,8 +1,11 @@
 ---
 type: entity
+project_id: adamorph
 tags: [paper, motion-retargeting, transformer, humanoid, deep-learning, unified-model]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
+original:
+  - ../../sources/papers/adamorph_arxiv_2601_07284.md
 arxiv: "2601.07284"
 venue: "arXiv 2026"
 summary: "AdaMorph 用单一 embodiment-aware Transformer 把 SMPL 人类动作映射到 12 种人形：共享 intent encoder + AdaLN 形态调制 + 轻量 output adapter；课程式可微积分保证轨迹/朝向一致，零样本泛化未见舞蹈动作。"
@@ -19,13 +22,13 @@ sources:
 
 # AdaMorph
 
-**AdaMorph**（*AdaMorph: Unified Motion Retargeting via Embodiment-Aware Adaptive Transformers*，arXiv:[2601.07284](https://arxiv.org/abs/2601.07284)）提出 **统一神经重定向大模型**：把重定向视为 **条件生成**——人类 motion 先进入 **形态无关 intent latent**，再经 **Learnable Robot Prompt + AdaLN** 调制解码器，输出目标机器人的 base-frame 速度与关节轨迹；12 种人形联合训练，对未见复杂动作仍具零样本能力。
+**AdaMorph**（*AdaMorph: Unified Motion Retargeting via Embodiment-Aware Adaptive Transformers*，arXiv:[2601.07284v1](https://arxiv.org/abs/2601.07284v1)）提出 **统一神经重定向大模型**：把重定向视为 **条件生成**——人类 motion 先进入 **形态无关 intent latent**，再经 **Learnable Robot Prompt + AdaLN** 调制解码器，输出目标机器人的 base-frame 速度与关节轨迹；12 种人形联合训练，对未见复杂动作仍具零样本能力。
 
-> **同名消歧：** 本页是 **AdaMorph（2601.07284，Transformer 统一重定向）**。勿与 [UMR](./paper-umr-unified-motion-retargeting.md)（表面点云稠密对应）或 PALUM（2601.07272）混页。
+> **版本与消歧：** 本页锁定 arXiv **v1** 的独立重定向方法。相同编号的 [v4（SHARE）](https://arxiv.org/abs/2601.07284v4) 改题，并在 AdaMorph 之外加入 AdaTrack 闭环全身跟踪；这里的 12 机种与舞蹈实验只按 v1 判读，不能与 v4 的跟踪指标混报。勿与 [UMR](./paper-umr-unified-motion-retargeting.md)（表面点云稠密对应）或 PALUM（2601.07272）混页。
 
 ## 一句话定义
 
-**单一 Transformer 将人类 SMPL 动作解码为任意目标人形的 physically-grounded 关节轨迹，通过 intent 空间与 AdaLN 形态调制解耦「动作语义」与「embodiment 执行」。**
+**单一 Transformer 将人类 SMPL 动作解码为参与训练且有机器人提示与输出头的目标人形的 physically-grounded 关节轨迹，通过 intent 空间与 AdaLN 形态调制解耦「动作语义」与「embodiment 执行」。**
 
 ## 英文缩写速查
 
@@ -71,7 +74,7 @@ flowchart TB
 
 | 项 | 说明 |
 |----|------|
-| 数据 | 12 humanoid robots；30 Hz；窗口 W=60 |
+| 数据 | AMASS 人类片段由 GMR 生成监督轨迹；候选 16 种，因可求解性保留 12 种，约 3,000 万配对片段；30 Hz、W=60 |
 | 损失 | 重建 + orientation/trajectory consistency（课程） |
 | 下游 | 输出 reference → RL tracking（与 [BeyondMimic](../methods/beyondmimic.md) / [DeepMimic](../methods/deepmimic.md) 管线衔接） |
 | 部署前 | 仍需 sim 碰撞/足地校验；与 [OmniRetarget](./paper-hrl-stack-03-omniretarget.md) 的 interaction mesh 互补 |
@@ -82,10 +85,11 @@ flowchart TB
 |------|----------------|----------|
 | 覆盖广度 | **12 种人形** 联合训练（30 Hz，窗口 W=60） | 训练规模，非对照实验 |
 | 表征有效性 | robot prompt 的 **t-SNE 按拓扑聚类**（如 Unitree 家族自成一簇） | 可视化证据 |
-| 零样本泛化 | 未见过的 **stylized / ethnic dance** 仍保留节奏，root velocity 相关性（**Pearson**）成立 | 相关性 + 定性 |
+| 节奏一致性 | 图 4 中 G1/H1 的根速度 Pearson 相关约 0.95，各已训练机型全身关节活动强度的中位相关均超过 0.85 | 相关性不等于轨迹误差或真机稳定性 |
+| 零样本泛化 | 图 5 用已训练机型重定向留出的民族舞蹈，未对舞蹈微调；未报告新机器人零样本结果 | 定性 |
 | 物理一致性 | base-frame 速度 + 可微积分 + SO(3) Gram-Schmidt 投影，缓解 global drift | 设计论证 |
 
-> **读法警告：** 截至 **2026-09-07** 的 ingest 摘录中，AdaMorph **没有与 IK 基线或其他神经重定向方法的统一量化对照表**（无 MPJPE / 足滑率 / 成功率一类共同指标）。上表全部是 **自证性证据**——「12 机种能一起训」「latent 聚得开」「舞蹈没崩」，而不是「在某指标上胜过谁」。选型时不要把它读成已被基准验证的领先方法。
+> **读法警告：** v1 无与 IK 或其他神经重定向方法在同一指标下的量化基线表；GMR 在本文中生成训练标签，而不是独立对照。图 4 的相关性结果和图 5 的定性留出动作不能证明硬件闭环能力。
 
 ## 与其他工作对比
 
@@ -93,7 +97,7 @@ flowchart TB
 
 | 工作 | 路线 | 跨形态怎么表达 | 要配对数据吗 | 与 AdaMorph |
 |------|------|----------------|--------------|-------------|
-| **AdaMorph** | 2 · DL | **Learnable Robot Prompt + AdaLN** 全局调制共享 decoder | 需要（12 机种联合训练数据） | 本页；论文强调 AdaLN **优于** 简单 concat embodiment ID |
+| **AdaMorph** | 2 · DL | **Learnable Robot Prompt + AdaLN** 全局调制共享 decoder | 需要（12 机种联合训练数据） | 本页；文中提出 AdaLN 与 cross-attention，但 v1 未给出量化 concat 对照 |
 | [MoReFlow](./paper-moreflow-motion-retargeting-flow.md) | 2 · DL | **每角色独立 VQ-VAE codebook**，再用 flow matching 对齐 | **不需要**（无配对，训练时构造伪配对） | 同路线主要对照：一个是「一个模型多机种」，一个是「每角色一套 tokenizer + 对齐器」 |
 | [Human2Humanoid](./human2humanoid.md) | 2 · DL | 骨架 GCN + 末端/限位约束 | 需要 | 更早的一支；覆盖机种少，但已用于真机遥操作 |
 | [UMR](./paper-umr-unified-motion-retargeting.md) | 2 · DL | **表面点云稠密对应** | — | **同名不同论文**，务必消歧：dense correspondence vs latent 条件生成 |
@@ -137,4 +141,5 @@ flowchart TB
 
 ## 推荐继续阅读
 
-- <https://arxiv.org/abs/2601.07284>
+- [v1 原题与全文](https://arxiv.org/html/2601.07284v1)
+- [同一 ID 的 v4 SHARE 摘要（后续版本）](https://arxiv.org/abs/2601.07284v4)

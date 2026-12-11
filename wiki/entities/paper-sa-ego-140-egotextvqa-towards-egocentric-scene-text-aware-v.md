@@ -2,7 +2,8 @@
 type: entity
 tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-11-26
+arxiv: "2502.07411"
+updated: 2026-12-12
 venue: "CVPR 2025"
 summary: "arXiv:2502.07411v2 构建首个面向真实辅助需求的第一视角场景文本视频问答基准 EgoTextVQA（1,507 段视频、7,064 条含时间戳问答），涵盖室外驾驶与室内家务；评测 10 个主流 MLLM 最高仅约 33%–34%（实时子集仅 20.2%），并验证时间定位、高分辨率与辅助 OCR 输入对性能的决定性提升。"
 related:
@@ -52,7 +53,7 @@ sources:
 | 出处 | CVPR 2025（arXiv:2502.07411v2） |
 | 作者与机构 | Sheng Zhou¹²*, Junbin Xiao²†, Qingyun Li², Yicong Li², Xun Yang³, Dan Guo¹, Meng Wang¹, Tat-Seng Chua², Angela Yao²（¹合肥工业大学，²新加坡国立大学，³中国科学技术大学） |
 | 数据规模 | **1,507** 段视频（均值 **101.7 s**）、**7,064** 条开放式问答：**Outdoor**（源自 RoadTextVQA，694 视频 / 4,848 QA，5 类题型）+ **Indoor**（源自 EgoSchema/Ego4D，813 视频 / 2,216 QA，6 类场景） |
-| 开源状态 | 已开源（数据集与评测脚本）：<https://github.com/zhousheng97/EgoTextVQA> · 项目页 <https://egotextvqa.github.io/> |
+| 开源状态 | 已开源（数据集与评测脚本）：<https://github.com/zhousheng97/EgoTextVQA> · 项目页 <https://zhousheng97.github.io/EgoTextVQA_page/> |
 
 ## 核心机制
 
@@ -118,7 +119,22 @@ flowchart LR
 
 ### 源码运行时序图
 
-**不适用**：该条目清单与可公开访问的论文信息均未提供可独立运行与核验的官方开源代码仓库入口。
+根据 [固定提交中的入口](https://github.com/zhousheng97/EgoTextVQA/blob/d5d7ccd05312f2806fe6d8e8b21543b4de729eae/gpt_eval.py) 静态核对，仅展示已核实的公开代码路径，未执行。
+
+```mermaid
+sequenceDiagram
+    participant U as 评测者
+    participant S as gpt_eval.py
+    participant J as GPT 裁判接口
+    U->>S: 传入预测 JSON 路径和评分输出路径
+    S->>S: print_score 读预测并逐题 annotate
+    S->>J: 提交问题、参考答案与模型预测
+    J-->>S: 正误和分数
+    S->>S: 保存评分 JSON
+    S->>S: calculate_score 按题型统计
+```
+
+该路径向评分 API 发送题目、参考答案和预测；读取同一视频/问题已评分的输出可跳过重复调用。本次未调用 API。
 
 ## 常见误区或局限
 
@@ -144,13 +160,15 @@ flowchart LR
 
 ## 参考来源
 
+- [论文正文](https://arxiv.org/html/2502.07411v2) · [正式 PDF 或作者 PDF](https://openaccess.thecvf.com/content/CVPR2025/papers/Zhou_EgoTextVQA_Towards_Egocentric_Scene-Text_Aware_Video_Question_Answering_CVPR_2025_paper.pdf)
+
 - [`sources/papers/sun_awesome_ego_noarxiv_140_egotextvqa-towards-egocentric-scene-text.md`](../../sources/papers/sun_awesome_ego_noarxiv_140_egotextvqa-towards-egocentric-scene-text.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_ego_catalog.md`](../../sources/papers/sun_awesome_ego_catalog.md) — 列表总表
 - [`sources/repos/awesome-egocentric-vision.md`](../../sources/repos/awesome-egocentric-vision.md)
-- 论文：<https://egotextvqa.github.io/>
+- 论文：<https://zhousheng97.github.io/EgoTextVQA_page/>
 
 ## 推荐继续阅读
 
 - [Awesome Egocentric Vision 仓库](https://github.com/sun254667/awesome-egocentric-vision)
-- [EgoTextVQA 项目主页](https://egotextvqa.github.io/) · [官方代码与数据集仓库](https://github.com/zhousheng97/EgoTextVQA)
+- [EgoTextVQA 项目主页](https://zhousheng97.github.io/EgoTextVQA_page/) · [官方代码与数据集仓库](https://github.com/zhousheng97/EgoTextVQA)
 - [arXiv:2502.07411 原文 PDF](https://arxiv.org/pdf/2502.07411)

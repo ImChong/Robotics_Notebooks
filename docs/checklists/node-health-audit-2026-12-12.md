@@ -1,0 +1,38 @@
+# 全量节点健康度核对 · 2026-12-12
+
+基线固定为 [`afe7b414`](https://github.com/ImChong/Robotics_Notebooks/commit/afe7b414de38ea96b1e531c2eb733fd4037101ff)。使用站点的 `collect_paths` 和各目录的 `generate_link_graph` 健康度规则；目录 README 非详情节点。计分规则未调整。
+
+基线共 **9,215** 个详情节点：**7,036** 个 3/3、915 个 2/3、1,264 个 1/3。本次补齐 **53** 个，复算后仍有 **2,126** 个未满分。
+
+| 目录 | 0/3 | 1/3 | 2/3 | 3/3 | 合计 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| wiki | 0 | 1256 | 870 | 7019 | 9145 |
+| roadmap | 0 | 0 | 0 | 36 | 36 |
+| references | 0 | 0 | 0 | 17 | 17 |
+| tech-map | 0 | 0 | 0 | 17 | 17 |
+
+## 逐节点核对清单
+
+按节点路径排序的 TSV：[1–400](node-health-audit-2026-12-12-01.tsv) · [401–800](node-health-audit-2026-12-12-02.tsv) · [801–1200](node-health-audit-2026-12-12-03.tsv) · [1201–1600](node-health-audit-2026-12-12-04.tsv) · [1601–2000](node-health-audit-2026-12-12-05.tsv) · [2001–2179](node-health-audit-2026-12-12-06.tsv)。每行列出前后实测、具体缺项、已有证据或待确认入口。
+
+- **待核对**：当前证据不足以记满分，不代表原文不可获得，也不代表本轮对所有候选做过独立全文检索。
+- **已有缺口记录**：只复核仓内标记和可引用的既存原因，不把它当作本轮重新验证的访问状态。
+- **本轮核对仍有证据缺口**：核对了指定一手入口或已完成复核，原因与证据另列。
+- **已补至满分**：补齐阅读骨架、原文归档或确有证据的草稿状态后，由仓库脚本复算。原有一手通读记录只用于同一作品，未用综述/索引代替单篇全文。
+
+| 剩余原文缺项（可重叠） | 节点数 |
+| --- | ---: |
+| 未声明 original | 2,009 |
+| 归档明确标记未通读 | 115 |
+
+未声明 original 的节点中，827 个已有至少一份带完成标记的附件；需逐项核对作品身份，不能批量认定为原文。
+
+## 本轮确认仍有证据缺口的例子
+
+- [life-native-interaction](../../wiki/entities/life-native-interaction.md)：公开项目页与仓库仅有展示和站点资产，未见论文、实现、策略或权重；保留 draft。 [核对入口](https://github.com/QihanZhao/LIFe/blob/main/README.md)。
+- [motioncode](../../wiki/entities/motioncode.md)：产品资料覆盖 Move、Mind、Media 与仿真兼容性；既存一手核对未确认运动数据规格、导出契约、数据许可或可运行实现。 [核对入口](https://motioncode.ai/)。
+- [ouscar-ou-autostar](../../wiki/entities/ouscar-ou-autostar.md)：固定的官方预览只公开 Python CLI 包装和 Windows 二进制，核心工作流引擎未公开；预览许可不是源码许可。 [核对入口](https://github.com/Ouscar-ou/AutoStar/tree/3744aca876a9cc7127d259ee2237b4bb0c24d9e7)。
+- [paper-sparsetobody](../../wiki/entities/paper-sparsetobody.md)：Live Studio 与回放不是论文的完整 harness、编译和验证链；控制器及机器人资产未覆盖，保留 draft。 [核对入口](https://chongyang-99.github.io/SparseToBody/)。
+- [scenario-labs-skills](../../wiki/entities/scenario-labs-skills.md)：固定目录枚举 192 个 SKILL.md，但仅重点正文有核对记录；关联脚本、参考文件和实际 MCP 行为没有全量验证。 [核对入口](https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22)。
+
+全表反映固定基线及本次修改，不对基线后的其他合并或上游资料更新作推断。

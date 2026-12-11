@@ -15,11 +15,15 @@ related:
   - ../overview/hub-communication.md
   - ../queries/real-time-control-middleware-guide.md
 sources:
+  - ../../sources/sites/zeromq-socket-pattern-rfcs.md
   - ../../sources/sites/zeromq-org-primary-refs.md
   - ../../sources/sites/zguide-zeromq.md
   - ../../sources/sites/zmq-rfc-zmtp-3.md
   - ../../sources/repos/libzmq.md
 summary: "ZeroMQ 消息模式：以 socket 类型定义语义（REQ/REP、PUB/SUB、PUSH/PULL、DEALER/ROUTER），在 brokerless 拓扑上组合成分布式管道；ZMTP 负责 TCP 成帧与安全。"
+original:
+  - ../../sources/sites/zeromq-socket-pattern-rfcs.md
+  - ../../sources/repos/libzmq.md
 ---
 
 # ZeroMQ 消息模式
@@ -38,12 +42,11 @@ summary: "ZeroMQ 消息模式：以 socket 类型定义语义（REQ/REP、PUB/SU
 | ZMTP | ZeroMQ Message Transport Protocol | 连接上的帧协议 |
 | XPUB/XSUB | Extended PUB/SUB | 带订阅反馈的 pub/sub 变体 |
 | DEALER/ROUTER | Dealer / Router | 异步 req/rep 与多跳路由 |
-| LWM | High-Water Mark | socket 发送/接收队列高水位（背压） |
-| HWM | High-Water Mark | 同上（文档常写 HWM） |
+| HWM | High-Water Mark | socket 发送/接收队列高水位；队列满后的行为取决于模式 |
 
 ## 为什么重要
 
-- **与 MQTT 对比**：MQTT **必须** Broker + Topic + QoS；ZeroMQ **无** 标准 Broker，Topic 过滤仅在 **SUB socket** 侧以 **prefix filter** 实现，语义更轻、运维责任更在应用侧。
+- **与 MQTT 对比**：MQTT **必须** Broker + Topic + QoS；ZeroMQ **无** 标准 Broker，订阅按首帧前缀匹配，过滤可发生在发送侧或接收侧，取决于传输，语义更轻、运维责任更在应用侧。
 - **与 ROS 2 对比**：ROS 2 图 + DDS **发现与 QoS** 是栈核心；ZeroMQ **不** 提供类似 `/tf` 的全局图，适合 **点对点或少节点** 管道（如 GR00T server）。
 - **与 LCM 对比**：LCM 面向 **强类型 log/pub 与低延迟**；ZeroMQ 更 **通用**、语言绑定更广，但 **无** LCM 式统一 type hash 规范，schema 需项目自定。
 
@@ -57,7 +60,7 @@ summary: "ZeroMQ 消息模式：以 socket 类型定义语义（REQ/REP、PUB/SU
 | Async RR | DEALER ↔ ROUTER | 多帧 envelope + identity | 多 client 策略 server |
 | Pub–sub | PUB → SUB | 广播；**慢 joiner 丢历史** | 状态广播、调试流 |
 | Pipeline | PUSH → PULL | 负载均衡 fan-in | 采集 worker 池 |
-| Pair | PAIR ↔ PAIR | 1:1  exclusive | 单链路控制 |
+| Pair | PAIR ↔ PAIR | 单对端双向链路 | 同一进程中的线程通信 |
 
 ```mermaid
 flowchart TB
@@ -88,15 +91,19 @@ flowchart TB
 | **ipc** | 同机多进程（仿真 subprocess） |
 | **tcp** | GPU 工作站 ↔ 真机/仿真机 |
 
-## 常见误区
+## 工程实践
+
+遥测使用 PUB/SUB 时，记录序号与时间戳以观察丢包；需要初始状态的订阅者通过单独快照接口补齐，不依赖固定等待时间。策略请求使用 REQ/REP 时，单独测试超时、重连和重复请求；队列高水位不是端到端确认。
+
+## 局限与常见误区
 
 - **把 ZeroMQ 当持久化队列**：默认 socket **不** 保证断线重投；需自建持久层或选 Kafka 等。
 - **REQ 嵌套 REQ**：lockstep 下易死锁；改用 DEALER/ROUTER 或严格单线程 poll。
-- **SUB 刚连上就收首包**：经典 **slow subscriber**；需要 sleep、缓存或 XPUB/XSUB 握手。
+- **SUB 刚连上就收首包**：经典 **slow subscriber**；可做明确的订阅就绪确认或独立的快照补齐。
 - **与 ROS topic 同名即可互通**：载荷与发现层完全不同，需 **桥接节点**。
 - **1 kHz 力控走 ZMQ tcp**：延迟与 jitter 通常不满足；伺服仍走 CAN/EtherCAT/LCM/共享内存。
 
-## 与其他页面的关系
+## 关联页面
 
 - 项目实体与工程清单：[ZeroMQ](../entities/zeromq.md)
 - IoT Broker 协议：[MQTT](./mqtt-protocol.md)
@@ -110,6 +117,8 @@ flowchart TB
 - [RFC spec:29 PUBSUB](https://rfc.zeromq.org/spec:29/)
 
 ## 参考来源
+
+- [ZeroMQ 官方 socket 模式规范核对](../../sources/sites/zeromq-socket-pattern-rfcs.md)
 
 - [ZeroMQ 官方网站（一手）](../../sources/sites/zeromq-org-primary-refs.md)
 - [ØMQ Guide（一手教程）](../../sources/sites/zguide-zeromq.md)

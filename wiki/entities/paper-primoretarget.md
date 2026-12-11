@@ -3,7 +3,9 @@
 type: entity
 tags: [paper, humanoid, motion-retargeting, prioritized-optimization, unitree-g1, interaction, sfu, nvidia, fieldai]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
+original:
+  - ../../sources/papers/primoretarget_arxiv_2610_12642.md
 arxiv: "2610.12642"
 project_id: primoretarget
 project: https://nickioan.github.io/primoretarget-page/
@@ -23,7 +25,7 @@ summary: "PriMoRetarget（arXiv:2610.12642，FieldAI/SFU）：用词典序优先
 
 # PriMoRetarget：用优先级层级保住关键接触的人形动作重定向
 
-**PriMoRetarget**（*Humanoid Motion Transfer Through Prioritized Motion Retargeting*，[arXiv:2610.12642](https://arxiv.org/abs/2610.12642)，[项目页](https://nickioan.github.io/primoretarget-page/)）作者来自 **Simon Fraser University、FieldAI、NVIDIA 与 Alberta Machine Intelligence Institute（Amii）**；Nicholas Ioannidis 与 Dun Yang 为共同第一作者，均属 Simon Fraser University。方法将重定向目标按「脚位置 → 接触保持 → 其余姿态/交互」分级，低优先级更新必须落在高优先级目标的零空间内。
+**PriMoRetarget**（*Humanoid Motion Transfer Through Prioritized Motion Retargeting*，[arXiv:2610.12642v1](https://arxiv.org/abs/2610.12642v1)，[项目页](https://nickioan.github.io/primoretarget-page/)）作者来自 **Simon Fraser University、FieldAI、NVIDIA 与 Alberta Machine Intelligence Institute（Amii）**；Nicholas Ioannidis 与 Dun Yang 为共同第一作者，均属 Simon Fraser University。方法将重定向目标按「脚位置 → 接触保持 → 其余姿态/交互」分级，低优先级更新必须落在高优先级目标的零空间内。
 
 ## 一句话定义
 
@@ -60,7 +62,7 @@ flowchart LR
 
 ## 方法
 
-- **词典序约束：** 每一级在所有更高级的解集内优化，用一阶零空间局部实施；阻尼投影 P = I − Jᵀ(JJᵀ + λI)⁻¹J。
+- **词典序目标：** 理想形式逐级限制在高优先解集，实际用基于当前雅可比的局部一阶阻尼投影 P = I − Jᵀ(JJᵀ + λI)⁻¹J；阻尼及独立加入的自由梯度不等于全局严格保持。
 - **效率：** 每帧可分离使雅可比按时间分块对角，复杂度 O(Tm³)。
 - **求解：** 普通梯度下降 x ← x − α·g_total，未指定专用 IK 求解器；先短暂统一加权预热，再施加层级。
 - **自由目标：** 时间平滑、关节限位、地面穿透不分级直接加到梯度。
@@ -69,7 +71,7 @@ flowchart LR
 
 ## 源码运行时序图
 
-不适用：项目页写 “Code (coming soon)”，论文称发表后公开代码与重定向数据，截至 2026-10-12 无官方仓库。
+不适用：项目页写 “Code (coming soon)”，论文称发表后公开代码与重定向数据，截至 2026-12-12 未核实官方仓库。
 
 ## 工程实践
 
@@ -86,7 +88,7 @@ flowchart LR
 - **接触保持（%）：** OMOMO 96.9（OmniRetarget 86.4）；Inter-X 78.8（PHC 35.2）；自有数据 92.4（GMR 29.3）。
 - **运动学并非全面占优：** LAFAN1 穿透时长 12.2%（OmniRetarget 1.5%）；OMOMO 悬浮 2.4 cm 高于其他；Inter-X 穿透时长 55.7%（OmniRetarget 33.6%）。抖动在 LAFAN1/Inter-X/自有数据上最低（135.6 / 103.9 / 67.5 m/s³），OMOMO 上 PHC 76.3、GMR 94.7 更低于 Ours 108.0。
 - **真机：** G1 部署选定动作，含两台机器人协作搬运，原文无定量成功率。
-- **消融：** 去预热、自由目标放最后一级均有变化，但消融数字与主表口径不一致，本页不据此下结论。
+- **消融（表 IV）：** 自有协作数据无预热的 78.5% 为手部接触保持率，对照完整方法的同一指标 92.4%；表 II 中的 62.6% 是逐动作 PPO 跟踪成功率，不能互比。末级放自由目标会限制平滑梯度，表 IV 中四类数据的抖动均上升。
 
 ## 结论
 
@@ -109,7 +111,7 @@ flowchart LR
 
 ## 局限与风险
 
-- **开源状态：** 截至 2026-10-12 项目页 “Code (coming soon)”，代码与重定向数据未发布。
+- **开源状态：** 截至 2026-12-12 项目页 “Code (coming soon)”，代码与重定向数据未发布。
 - 源数据缺陷继承；物体轨迹大体沿用源数据；层级手设。
 - 逐动作 PPO，而非通用跟踪策略；真机无定量结果。
 

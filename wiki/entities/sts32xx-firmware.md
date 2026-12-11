@@ -3,16 +3,21 @@ type: entity
 project_id: sts32xx-firmware
 code: https://github.com/roboninecom/STS32XX-Firmware
 tags: [robot-control, manipulation, firmware, servo, robonine]
-status: draft
-updated: 2026-11-18
+status: complete
+updated: 2026-12-12
 summary: "STS32XX Firmware 为 GD32F130 舵机提供局部轨迹规划、位置控制和上位机重力补偿。"
 sources:
   - ../../sources/repos/sts32xx-firmware.md
 original:
   - ../../sources/repos/sts32xx-firmware.md
+related:
+  - ../methods/pid-control.md
+  - ../methods/joint-actuator-parameter-identification.md
 ---
 
 # STS32XX Firmware：Feetech 伺服自定义固件
+
+## 一句话定义
 
 STS32XX Firmware 是面向 GD32F130 的 STS3215 伺服固件，可用于 SO-ARM 机械臂的局部运动控制。
 
@@ -81,7 +86,9 @@ sequenceDiagram
 
 ## 工程实践
 
-源码公开，包含固件、Node.js 驱动和录制回放工具。快速上手先备份参数、刷写、标定，再以力矩关闭状态检查通信和预览，确认配置后进行小范围运动。上位机重力模型必须与机械臂及标定匹配。扩展反馈可检查位置、速度、输出、控制状态与接收序号。
+源码公开，包含固件、Node.js 驱动和录制回放工具。按[锁定版本快速上手文档](https://github.com/roboninecom/STS32XX-Firmware/blob/444f775c05e637c3743ec12ade6c1f9ae174177e/QUICKSTART.md)分开验收：`npm test` 是离线软件测试，不连接舵机；总线基准和遥测读取是真机检查，应在可靠支撑、关闭力矩时进行。先核对保存的标定、限位与反馈是否匹配，再考虑小范围动作。上位机重力模型必须与实际机械臂和标定一致，编码器中点不能代替物理姿态参考。
+
+如要验证控制改动，将同姿态重复误差、相对外部标尺的绝对误差、通信间隔与失败率分别记录。这样可以区分局部闭环效果、几何标定误差和总线异常。本页只核对公开文档与源码，没有刷写固件或跑硬件。
 
 ## 局限与风险
 
@@ -92,7 +99,7 @@ sequenceDiagram
 ## 关联页面
 
 - [PID Control（比例-积分-微分控制）](../methods/pid-control.md) — 本地 S 曲线、位置 PID 与速度前馈承担不同职责，上位机重力补偿还依赖模型和标定。
-
+- [Joint Actuator Parameter Identification · 关节执行器参数辨识](../methods/joint-actuator-parameter-identification.md)：把控制接口、机械参数与辨识测量分开验证。
 - [遥操作](../tasks/teleoperation.md)
 - [Sim2Real](../concepts/sim2real.md)
 
