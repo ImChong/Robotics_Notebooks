@@ -5609,6 +5609,7 @@ button.home-wiki-heatmap-cell.is-active {
   position: relative;
   overflow-x: auto;
   overflow-y: hidden;
+  scroll-padding-inline-start: var(--co-lane-w, 154px);
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--bg);
@@ -5660,6 +5661,7 @@ button.home-wiki-heatmap-cell.is-active {
 }
 .co-subway-wrap {
   position: relative;
+  isolation: isolate;
   flex: 0 0 auto;
   width: max-content;
   min-width: 100%;
@@ -5670,7 +5672,7 @@ button.home-wiki-heatmap-cell.is-active {
 }
 .co-subway-corner {
   position: sticky;
-  left: 0;
+  inset-inline-start: 0;
   z-index: 5;
   display: flex;
   align-items: center;
@@ -5700,7 +5702,7 @@ button.home-wiki-heatmap-cell.is-active {
 .co-subway-lane-head {
   appearance: none;
   position: sticky;
-  left: 0;
+  inset-inline-start: 0;
   z-index: 4;
   display: flex;
   align-items: center;
@@ -5883,7 +5885,7 @@ button.home-wiki-heatmap-cell.is-active {
 .co-subway-wrap.is-tracing .co-subway-node:not(.is-path) { opacity: .26; }
 .co-subway-wrap.is-tracing .co-subway-node.is-path {
   border-color: var(--co-rc, var(--accent));
-  z-index: 4;
+  z-index: 3;
 }
 .co-subway-wrap.is-tracing .co-subway-edge:not(.is-path) { opacity: .1; }
 .co-subway-wrap.is-tracing .co-subway-rail { opacity: .06; }

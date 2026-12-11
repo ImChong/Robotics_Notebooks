@@ -437,3 +437,8 @@
 - [x] 在 `docs/company-roadmap.js` 顶部切换栏加入 `<search class="co-search">`（配 `.visually-hidden` 的 `<label for="coOrgSearch">` 与 `#coOrgSearchEmpty[role="status"]`），在 `company.html` 与 `lab.html` 均支持按机构名、英文 `key`、节点 `title` / `track` 进行多词 AND 实时过滤，并与阅读视角按钮（`.co-lens-filter`）联动；支持 `Escape` 清空及防 IME 误触发的 `Enter`（拦截 `event.isComposing || event.keyCode === 229`）直达首个匹配机构，加载完成后移除根容器 `aria-live`。
 - [x] 复用并扩展 `docs/style.css` 的 `.home-card-search` 控件体系与 `.co-controls` / `.co-search` 布局规则（含移动端与粗指针设备 `1rem` 防缩放字号、高对比度 `:focus-visible` 轮廓）。
 - [x] 新增 `tests/company-roadmap-search.test.cjs` 覆盖 `companyRoadmapPage` 与 `labRoadmapPage` 的语义标记、实时多词筛选、视角协同、IME 安全回车与 `Escape` 重置。
+
+## 2026-12-11 公司与实验室地铁演进图固定标签列层叠修复
+
+- [x] 修复 `docs/style.css` 中横向滚动并悬停/聚焦触发血缘追踪（`.co-subway-wrap.is-tracing .co-subway-node.is-path` 原 `z-index: 4` 与左侧固定标签列 `.co-subway-lane-head` 同级且文档序靠后）导致高亮节点压住标签列的问题：将 `.co-subway-node.is-path` 调整为 `z-index: 3`，严格保持 `edges (1) < node (2) < is-path (3) < lane-head (4) < corner (5)`；为 `.co-subway-wrap` 补充 `isolation: isolate`，`.co-subway-corner` / `.co-subway-lane-head` 改用逻辑属性 `inset-inline-start: 0`，`.co-subway-scroll` 补充 `scroll-padding-inline-start: var(--co-lane-w, 154px)` 避让键盘焦点滚入。
+- [x] 在 `tests/company-subway-roadmap.test.cjs` 增加 CSS 层叠顺序与粘性布局回归测试。
