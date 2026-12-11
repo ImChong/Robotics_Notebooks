@@ -168,6 +168,10 @@ BC 的监督目标只在专家诱导的状态分布 \(d_{\pi^*}\) 上取期望�
 - **误区 4：闭环逐步执行一定优于开环 chunk。**
   纯 \(\pi(a_t\mid s_t)\) 在无限数据 BC 上可以完全失败；开环是在补偿非马尔可夫演示。加长历史也不自动等于修好——见 [BC Mysteries](../concepts/behavioral-cloning-mysteries.md) 与 [Revisiting Open-Loop](../entities/paper-revisiting-open-loop-action-chunking.md) 的对读。
 
+### 课程练习
+
+- [普林斯顿 ROB 345 / 549](../entities/course-princeton-rob345-549-introduction-to-robotics.md)：Lab 8 比较流匹配与回归式行为克隆，期末项目展示按示范回合划分及训练与部署一致的图像预处理。
+
 ## 参考来源
 
 - [sources/papers/imitation_learning.md](../../sources/papers/imitation_learning.md) — DAgger / BC / ACT / Diffusion Policy 的 来源笔记
