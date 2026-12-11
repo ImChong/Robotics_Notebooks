@@ -13,7 +13,7 @@ tags:
   - umd
   - harvard
 status: complete
-updated: 2026-09-19
+updated: 2026-12-11
 arxiv: "2607.19343"
 related:
   - ../methods/generative-world-models.md

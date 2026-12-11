@@ -14,7 +14,7 @@ tags:
 - awesome-world-action-models-rcl
 - rcl-wam-catalog
 summary: RoboTwin 2.0 是专为双臂机器人设计的自动数据生成与仿真平台，基于 SAPIEN 引擎，支持大规模高质量专家数据合成。
-updated: 2026-12-07
+updated: 2026-12-11
 project_id: robotwin
 sources:
 - ../../sources/repos/robotwin-2.md

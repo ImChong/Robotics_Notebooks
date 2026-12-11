@@ -94,6 +94,7 @@ Apache-2.0 官方源码。DOI 24980993 对应 v0.3.0，v0.1 指评测协议而�
 
 - [Generative World Models (生成式世界模型)](../methods/generative-world-models.md)
 - [Engineering Simulation and Verification Workflow · 工程仿真建模与验证流程](../methods/engineering-simulation-workflow.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)
 
 ## 参考来源
 

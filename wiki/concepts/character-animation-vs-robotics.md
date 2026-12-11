@@ -3,7 +3,7 @@ type: concept
 tags: [humanoid, character-animation, entertainment-robotics, motion-retargeting, reward-design, style-prior]
 status: complete
 created: 2026-05-19
-updated: 2026-11-15
+updated: 2026-12-11
 original: ../../sources/papers/disney_olaf_character_robot.md
 related:
   - ./motion-retargeting.md

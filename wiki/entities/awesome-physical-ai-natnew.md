@@ -3,7 +3,7 @@ type: entity
 tags: [curated-list, physical-ai, embodied-ai, vla, world-models, sim2real, robotics-foundation-models]
 topic: [ecosystem]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-11
 related:
   - ../methods/vla.md
   - ../concepts/sim2real.md

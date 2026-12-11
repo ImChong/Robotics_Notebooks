@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, loco-manipulation, sim2real, online-adaptation, world-model, film, grl, amp, physhsi, unitree-g1, isaac-gym, mujoco, box-manipulation, samsung]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-11
 original:
   - ../../sources/papers/splitadapter_arxiv_2606_03297.md
 arxiv: "2606.03297"

@@ -2,7 +2,7 @@
 type: concept
 tags: [wheel-legged, quadruped, locomotion, hybrid, unitree]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-11
 related:
   - ../tasks/hybrid-locomotion.md
   - ../tasks/locomotion.md

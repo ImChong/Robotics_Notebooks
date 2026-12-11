@@ -11,7 +11,7 @@ tags:
   - hku
   - cuhk
 status: complete
-updated: 2026-09-19
+updated: 2026-12-11
 arxiv: "2512.08765"
 related:
   - ./paper-wan-video.md

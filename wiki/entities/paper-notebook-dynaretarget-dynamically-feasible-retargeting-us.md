@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, motion-retargeting, loco-manipulation, trajectory-optimization, humanoid-paper-notebooks]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-11
 arxiv: "2602.06827"
 related:
   - ../methods/dynaretarget-sbto-motion-retargeting.md

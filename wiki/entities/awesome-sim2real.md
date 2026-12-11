@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-list, sim2real, reinforcement-learning, domain-randomization, foundation-models, survey, arizona-state]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-11
 related:
   - ../overview/lc-awesome-sim2real-technology-map.md
   - ../overview/hub-sim2real.md

@@ -12,7 +12,7 @@ tags:
   - fudan
   - agibot
 status: complete
-updated: 2026-11-15
+updated: 2026-12-11
 arxiv: "2505.17862"
 code: https://github.com/Lliar-liar/Daily-Omni
 related:

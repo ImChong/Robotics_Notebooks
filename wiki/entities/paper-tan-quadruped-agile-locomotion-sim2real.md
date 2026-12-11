@@ -6,7 +6,7 @@ tags:
   - quadruped
   - domain-randomization
 status: complete
-updated: 2026-11-18
+updated: 2026-12-11
 arxiv: "1804.10332"
 related:
   - ../comparisons/sim2real-four-routes-identifiability.md

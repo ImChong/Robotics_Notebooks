@@ -9,7 +9,7 @@ tags:
   - diffusion
   - shenlan
 status: complete
-updated: 2026-11-22
+updated: 2026-12-11
 related:
   - ./autonomous-driving-core-algorithms-series.md
   - ../methods/generative-world-models.md

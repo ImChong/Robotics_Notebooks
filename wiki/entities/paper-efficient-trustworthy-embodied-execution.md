@@ -86,6 +86,7 @@ flowchart LR
 
 - [视觉语言动作模型](../methods/vla.md)
 - [具身智能体评测](../methods/embodied-agent-benchmarking.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)
 
 ## 参考来源
 

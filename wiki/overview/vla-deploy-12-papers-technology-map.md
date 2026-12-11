@@ -2,7 +2,7 @@
 type: overview
 tags: [overview, survey, vla, deployment, world-model, humanoid, technology-map]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-11
 related:
   - ../entities/fluxvla-engine.md
   - ../entities/paper-jeplo.md

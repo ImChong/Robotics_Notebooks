@@ -2,7 +2,7 @@
 type: formalization
 tags: [kinematics, math, deep-learning, rotation]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-11
 related:
   - ../overview/modern-robotics-wechat-principles-series.md
   - ./homogeneous-coordinates-transform.md

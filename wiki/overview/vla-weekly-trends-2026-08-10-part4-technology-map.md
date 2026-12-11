@@ -2,7 +2,7 @@
 type: overview
 tags: [overview, survey, vla, technology-map, duomo-space]
 status: complete
-updated: 2026-09-27
+updated: 2026-12-11
 related:
   - ../entities/paper-gigabrain-0-7.md
   - ../entities/paper-reflexvla.md

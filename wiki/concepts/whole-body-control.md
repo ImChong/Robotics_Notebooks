@@ -2,7 +2,7 @@
 type: concept
 tags: [control, wbc, humanoid, optimization]
 status: complete
-updated: 2026-11-23
+updated: 2026-12-11
 related:
   - ../entities/cartwheel-control.md
   - ../entities/paper-throwing-tight-spiral-football.md

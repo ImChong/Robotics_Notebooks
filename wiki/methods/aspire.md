@@ -2,7 +2,7 @@
 type: method
 tags: [coding-agents, skill-library, continual-learning, code-as-policy, nvidia-gear, manipulation, sim2real, evolutionary-search, nvidia]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-11
 original:
   - ../../sources/papers/aspire_nvidia_gear_2026.md
 date: 2026-06-30

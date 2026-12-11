@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, loco-manipulation, loco-manip-161-survey, humanoid, text-driven-control, diffusion-policy, unitree-g1, teleai, sjtu]
 status: complete
-updated: 2026-11-25
+updated: 2026-12-11
 arxiv: "2602.07439"
 venue: "arXiv 2026"
 code: https://github.com/TeleHuman/TextOp

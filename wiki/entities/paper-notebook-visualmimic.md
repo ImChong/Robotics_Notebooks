@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, humanoid, loco-manipulation, visual-rl, sim2real, hierarchical-control, teacher-student, dagger, ppo, keypoint-tracking, depth, humanoid-paper-notebooks, stanford]
 status: complete
-updated: 2026-12-09
+updated: 2026-12-11
 original:
   - ../../sources/papers/humanoid_pnb_visualmimic.md
   - ../../sources/papers/visualmimic_arxiv_2509_20322.md

@@ -3,7 +3,7 @@ type: query
 tags: [mpc, solver, osqp, qpoases, acados, optimization, legged-robots]
 status: complete
 summary: "MPC 求解器选型指南"
-updated: 2026-11-07
+updated: 2026-12-11
 sources:
   - ../../sources/papers/osqp_admm_qp_arxiv_1711_08013.md
   - ../../sources/papers/hpipm_arxiv_2003_02547.md

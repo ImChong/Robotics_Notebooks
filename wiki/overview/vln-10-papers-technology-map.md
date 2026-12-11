@@ -2,7 +2,7 @@
 type: overview
 tags: [vln, navigation, survey, embodied-ai, datasets, vlm]
 status: complete
-updated: 2026-11-21
+updated: 2026-12-11
 related:
   - ./vln-category-01-datasets-platforms.md
   - ./vln-category-02-algorithm-frameworks.md

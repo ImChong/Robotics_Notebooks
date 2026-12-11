@@ -4,7 +4,7 @@ type: entity
 tags: [paper, human-scene-interaction, character-animation, reinforcement-learning, motion-synthesis, iccv2023, eth, google]
 status: complete
 original: ../../sources/papers/dimos_arxiv_2305_12411.md
-updated: 2026-12-07
+updated: 2026-12-11
 arxiv: "2305.12411"
 venue: "2023 · ICCV"
 code: https://github.com/zkf1997/DIMOS

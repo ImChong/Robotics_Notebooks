@@ -2,7 +2,7 @@
 type: entity
 tags: [hardware, humanoid, platform, unitree]
 status: complete
-updated: 2026-12-08
+updated: 2026-12-11
 related:
   - ./humanoid-robot.md
   - ./rek.md

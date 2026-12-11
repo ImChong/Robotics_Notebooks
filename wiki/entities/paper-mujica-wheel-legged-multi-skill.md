@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, wheel-legged, quadruped, multi-skill, blind-locomotion, constrained-rl, p3o, sim2real, unitree-go2w, isaac-lab, unitree]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-11
 original:
   - ../../sources/papers/mujica_arxiv_2605_13058.md
 arxiv: "2605.13058"

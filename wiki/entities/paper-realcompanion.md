@@ -3,7 +3,7 @@ type: entity
 project_id: realcompanion
 tags: [paper, benchmark, longitudinal-conversation, user-modeling, memory, arxiv]
 status: complete
-updated: 2026-10-11
+updated: 2026-12-11
 arxiv: "2610.01780"
 project: https://arxiv.org/abs/2610.01780
 related:

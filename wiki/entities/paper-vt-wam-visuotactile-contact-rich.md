@@ -8,7 +8,7 @@ tags:
   - flow-matching
   - manipulation
 status: complete
-updated: 2026-11-13
+updated: 2026-12-11
 arxiv: "2607.02503"
 related:
   - ../overview/wm-action-consequence-category-02-contact-modeling.md

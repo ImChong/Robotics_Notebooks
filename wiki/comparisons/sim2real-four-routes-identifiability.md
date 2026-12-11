@@ -2,7 +2,7 @@
 type: comparison
 tags: [sim2real, system-identification, domain-randomization, online-adaptation, residual-learning, identifiability, locomotion, deployment]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-11
 related:
   - ../concepts/sim2real.md
   - ../concepts/system-identification.md

@@ -3,7 +3,7 @@ type: method
 title: "Being-H0.7：以第一视角视频预训练的隐式世界-动作模型（Latent WAM）"
 summary: "智在无界（BeingBeyond）2026 年旗舰具身世界-动作模型：在感知上下文与 Flow Matching 动作块之间插入 K=16 个可学习 Latent Queries，训练期用后验未来观测（V-JEPA2.1 + Perceiver）做双分支序列打包与最后 9 层隐状态对齐，推理期丢弃后验分支与像素 rollout，配合 UAC 实现 3–4 ms/step 实时控制。"
 status: complete
-updated: 2026-11-21
+updated: 2026-12-11
 institutions: [beingbeyond]
 tags: [beingbeyond, latent-wam, world-model, vla, egocentric-video, mot, flow-matching, uac]
 original:

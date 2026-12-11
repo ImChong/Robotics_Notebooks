@@ -13,7 +13,7 @@ tags:
   - nvidia
   - robotera
 status: complete
-updated: 2026-11-21
+updated: 2026-12-11
 arxiv: "2404.05695"
 original:
   - ../../sources/papers/humanoid_gym_arxiv_2404_05695.md

@@ -15,7 +15,7 @@ tags:
   - nus
   - zhongguancun-academy
 status: complete
-updated: 2026-09-15
+updated: 2026-12-11
 arxiv: "2604.23761"
 related:
   - ../concepts/wheel-legged-quadruped.md

@@ -13,7 +13,7 @@ tags:
   - raisim
   - ucl
 status: complete
-updated: 2026-12-07
+updated: 2026-12-11
 doi: "10.1038/s42256-025-01065-z"
 arxiv: "2412.09440"
 venue: "Nature Machine Intelligence 2025"

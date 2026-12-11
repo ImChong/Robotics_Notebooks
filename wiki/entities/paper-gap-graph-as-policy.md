@@ -13,7 +13,7 @@ tags:
 status: complete
 original:
   - ../../sources/papers/gap_arxiv_2607_05369_full_reading_2026_11_15.md
-updated: 2026-12-08
+updated: 2026-12-11
 arxiv: "2607.05369"
 code: https://github.com/graph-robots/graph-as-policy
 project: https://graph-robots.github.io/gap/

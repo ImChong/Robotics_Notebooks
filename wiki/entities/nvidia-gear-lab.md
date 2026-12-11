@@ -2,7 +2,7 @@
 type: entity
 tags: [nvidia, research-lab, embodied-ai, foundation-models, humanoid, vla, simulation, gear]
 status: complete
-updated: 2026-12-08
+updated: 2026-12-11
 related:
   - ../methods/aspire.md
   - ../methods/egoscale.md

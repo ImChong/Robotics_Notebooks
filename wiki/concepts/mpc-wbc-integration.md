@@ -7,7 +7,7 @@ sources:
   - ../../sources/papers/whole_body_control.md
   - ../../sources/papers/wensing_opt_control_tro_arxiv_2211_11644.md
 summary: "MPC-WBC integration 说明高层预测规划与低层全身控制如何分层协同完成稳定运动。"
-updated: 2026-11-21
+updated: 2026-12-11
 ---
 
 # MPC 与 WBC 集成：人形机器人 locomotion 的典型控制架构

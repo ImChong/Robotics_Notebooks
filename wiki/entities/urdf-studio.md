@@ -4,7 +4,7 @@ status: complete
 title: URDF-Studio
 tags: [utility, design, workstation, hardware, ai]
 summary: "URDF-Studio（v2.0.0）是 OpenLegged 开源的统一模式 Web 机器人设计工作站（React 19.2 + R3F + Apache-2.0），集成 URDF/MJCF/Xacro/SDF/USD 解析、多机桥接、硬件电机/BOM 与 AI 助手，并提供可复用组件 @urdf-studio/react-robot-canvas。"
-updated: 2026-11-28
+updated: 2026-12-11
 related:
   - ./botworld.md
   - ./robot-viewer.md

@@ -2,7 +2,7 @@
 type: entity
 tags: [quadruped, legged, hardware, platform, locomotion]
 status: complete
-updated: 2026-12-08
+updated: 2026-12-11
 related:
   - ./paper-raibo2-marathon-energy-efficient-quadruped.md
   - ./nvidia-isaac-lab-spot-locomotion-sim2real.md

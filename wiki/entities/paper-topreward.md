@@ -17,7 +17,7 @@ tags:
   - lerobot
 status: complete
 original: ../../sources/papers/topreward_arxiv_2602_19313.md
-updated: 2026-11-05
+updated: 2026-12-11
 arxiv: "2602.19313"
 code: https://github.com/TOPReward/TOPReward
 related:

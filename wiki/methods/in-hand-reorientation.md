@@ -2,7 +2,7 @@
 type: method
 tags: [dexterity, manipulation, robot-hand, reinforcement-learning, control]
 status: complete
-updated: 2026-11-21
+updated: 2026-12-11
 related:
   - ../entities/allegro-hand.md
   - ../entities/shadow-hand.md

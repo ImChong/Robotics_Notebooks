@@ -4,7 +4,7 @@ status: complete
 title: Genesis (仿真器)
 tags: [simulation, physics-engine, robot-learning, differentiable, genesis-ai]
 summary: "Genesis / Genesis World（Genesis-Embodied-AI/genesis-world）是 Apache-2.0 开源物理 AI 仿真平台：以 Quadrants 跨平台编译器、Nyx 实时渲染器与 Rigid/FEM/MPM/SPH/PBD/uipc 统一多物理内核及 SAP/Explicit Coupler 服务可微仿真与大规模机器人策略/数据生成。"
-updated: 2026-11-28
+updated: 2026-12-11
 original:
   - ../../sources/repos/genesis_world_reading.md
   - ../../sources/blogs/genesis_ai_simulation_world_10_blog.md

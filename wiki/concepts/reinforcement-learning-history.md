@@ -2,7 +2,7 @@
 type: concept
 tags: [reinforcement-learning, history, theory, education]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-11
 related:
   - ../methods/reinforcement-learning.md
   - ../entities/sutton-barto-rl-book.md

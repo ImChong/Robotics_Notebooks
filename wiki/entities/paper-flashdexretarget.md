@@ -3,7 +3,7 @@ type: entity
 project_id: flashdexretarget
 tags: [paper, dexterous-manipulation, human-object-interaction, motion-retargeting, reinforcement-learning, kaist]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-11
 arxiv: "2610.01849"
 project: "https://holiday-robot.github.io/FlashDexRetarget/"
 code: "https://github.com/DAVIAN-Robotics/FlashDexRetarget"

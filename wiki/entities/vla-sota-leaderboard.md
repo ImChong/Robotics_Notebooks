@@ -2,7 +2,7 @@
 type: entity
 tags: [leaderboard, benchmark, vla, dexterous-manipulation, open-source, sjtu, evomind, meta-world, libero, calvin, robotwin]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-11
 code: https://github.com/MINT-SJTU/Evo-SOTA.io
 original:
   - ../../sources/sites/sota-evomind-tech.md

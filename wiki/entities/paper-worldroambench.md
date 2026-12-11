@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, benchmark, interactive-world-model, world-model, evaluation, video-generation, open-world, alibaba, nju, thu, pku]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-11
 arxiv: "2606.31672"
 venue: arXiv
 related:

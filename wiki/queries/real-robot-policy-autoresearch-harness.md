@@ -25,7 +25,7 @@ related:
   - ../entities/deepseek-harness.md
   - ../entities/paper-grid-general-robot-intelligence-development.md
   - ../concepts/agentic-coding-software-fundamentals.md
-updated: 2026-11-10
+updated: 2026-12-11
 original:
   - ../../sources/papers/aspire_nvidia_gear_2026.md
   - ../../sources/papers/enpire_nvidia_gear_2026.md

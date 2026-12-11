@@ -7,7 +7,7 @@ tags:
   - software-engineering
   - anthropic
 status: complete
-updated: 2026-12-08
+updated: 2026-12-11
 related:
   - ../entities/anthropic-fde-agent-playbook.md
   - ../entities/paper-so-arena.md

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, neoteai, fudan, vtla, tactile, latent-tokens, offline-rl, flow-matching, contact-rich, vla]
 status: complete
-updated: 2026-12-08
+updated: 2026-12-11
 arxiv: "2607.23782"
 venue: "Technical Report"
 code: "https://github.com/neoteai/N0-VTLA"

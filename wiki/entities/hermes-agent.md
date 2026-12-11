@@ -10,7 +10,7 @@ tags:
   - persistent-memory
   - messaging-gateway
 status: complete
-updated: 2026-12-07
+updated: 2026-12-11
 related:
   - ./linger-simplexai.md
   - ./ankole.md

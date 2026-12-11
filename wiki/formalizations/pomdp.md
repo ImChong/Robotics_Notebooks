@@ -2,7 +2,7 @@
 type: formalization
 tags: [rl, math, decision-making, perception, uncertainty]
 status: complete
-updated: 2026-11-07
+updated: 2026-12-11
 related:
   - ./mdp.md
   - ../concepts/state-estimation.md

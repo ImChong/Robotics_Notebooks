@@ -11,7 +11,7 @@ tags:
   - mit
   - harvard
 status: complete
-updated: 2026-10-06
+updated: 2026-12-11
 arxiv: "2607.15065"
 related:
   - ../methods/generative-world-models.md

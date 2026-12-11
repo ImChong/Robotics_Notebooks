@@ -15,7 +15,7 @@ tags:
   - fudan
   - ustc
 status: complete
-updated: 2026-11-14
+updated: 2026-12-11
 arxiv: "2607.18231"
 venue: "arXiv 2026"
 related:

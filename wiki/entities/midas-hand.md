@@ -2,7 +2,7 @@
 type: entity
 tags: [manipulation, dexterous-hand, hardware, open-source, direct-drive, tactile-sensing, teleoperation, ucla]
 status: complete
-updated: 2026-12-02
+updated: 2026-12-11
 related:
   - ../tasks/manipulation.md
   - ../tasks/teleoperation.md

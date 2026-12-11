@@ -3,7 +3,7 @@ type: entity
 project_id: axellwppr-motion-tracking
 tags: [repo, humanoid, motion-tracking, teleoperation, mjlab, unitree-g1, tsinghua, shanghai-pil]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-11
 code: https://github.com/Axellwppr/motion_tracking
 code_scope: "main 分支训练与导出源码（train.sh、scripts/{train,eval}.py、active_adaptation/、cfg/）"
 project_distinction: "Axellwppr/motion_tracking 开源仓库工程实现节点（聚焦 mjlab 三阶段训练脚本、WPC 配置与 ONNX 导出）；对应 HEFT 论文方法与 24 kg 真机实验见 paper-heft（arXiv:2607.02332）。"

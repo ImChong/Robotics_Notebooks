@@ -2,7 +2,7 @@
 type: comparison
 tags: [software-engineering, specification-driven-development, test-driven-development, behavior-driven-development, acceptance-testing]
 status: complete
-updated: 2026-10-13
+updated: 2026-12-11
 related:
   - ../concepts/specification-driven-development.md
   - ../concepts/test-driven-development.md

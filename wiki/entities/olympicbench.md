@@ -93,6 +93,7 @@ sequenceDiagram
 
 - [Humanoid Locomotion (人形机器人移动)](../tasks/humanoid-locomotion.md)
 - [Embodied Agent Benchmarking · 具身智能体评测方法](../methods/embodied-agent-benchmarking.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)
 
 ## 参考来源
 

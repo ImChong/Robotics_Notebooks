@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, vla, humanoid, multi-embodiment, flow-matching, behavior-cloning, reinforcement-learning, manipulation, bimanual, data-curation, sber-robotics, google]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-11
 arxiv: "2602.00919"
 code: "https://github.com/greenvla/GreenVLA"
 original:

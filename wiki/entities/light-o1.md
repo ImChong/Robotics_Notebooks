@@ -11,7 +11,7 @@ tags:
   - open-source
   - china-embodied-opensource
 status: complete
-updated: 2026-11-21
+updated: 2026-12-11
 original:
   - ../../sources/sites/light-o1.md
   - ../../sources/repos/lightorigins-light-o1.md
