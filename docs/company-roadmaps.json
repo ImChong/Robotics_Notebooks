@@ -17,7 +17,7 @@
         "humanoid",
         "wbc"
       ],
-      "summary": "平台型路线：Cosmos 世界模型、Isaac 仿真学习、GR00T VLA/WAM 与全身控制；截至 2026-11-17 已推进到 Isaac Lab 3.0、cuRoboV2-Fast 和 GR00T 2，代码、权重与交付状态逐项区分。",
+      "summary": "平台型路线：仿真/安全底座、Cosmos 世界模型、GR00T VLA/WAM、全身控制、合成数据/评测、GPU 运动规划与具身智能体自改进七条主线；截至 2026-12-11 已覆盖 Isaac Lab 3.0 / Steel / DexScale、Cosmos Interactive Sim、GR00T 2 / Dex-DAgger、METATRON / SOMA Retargeter、FLORA / VABAR / USDCraft v2 与 ENPIRE / ASPIRE，代码、权重与交付状态逐项区分。",
       "official": "https://developer.nvidia.com/blog/tag/robotics/",
       "routes": [
         {
@@ -43,6 +43,10 @@
         {
           "key": "plan",
           "title": "GPU 运动规划"
+        },
+        {
+          "key": "agent",
+          "title": "具身智能体与自改进"
         }
       ],
       "nodes": [
@@ -419,7 +423,7 @@
           "date": "2026-04",
           "title": "MotionBricks",
           "track": "运动生成",
-          "desc": "模块化潜空间生成骨干 + Smart Primitives 的实时运动合成，单模型覆盖 35 万+ 技能（自报），作为 GR00T WBC 运动意图层在 G1 上演示；预览代码在 GR00T-WholeBodyControl 内，完整训练管线待发布。",
+          "desc": "模块化潜空间生成骨干 + Smart Primitives 的实时运动合成，单模型覆盖 35 万+ 技能（自报），作为 GR00T WBC 运动意图层在 G1 上演示；独立官方仓 NVlabs/motionbricks 已发布 SOMA/G1 推理运行时与 checkpoint，完整训练资产未公开。",
           "id": "entity-paper-motionbricks",
           "url": "https://nvlabs.github.io/motionbricks/",
           "date_note": "arXiv:2604.24833 v1 提交于 2026-04-27；GR00T-WholeBodyControl 节点所记「2026-04 并入」是仓库事件，本节点指论文 / 项目页。",
@@ -428,6 +432,126 @@
           "route": "wbc",
           "parents": [
             "kimodo"
+          ]
+        },
+        {
+          "date": "2026-05",
+          "title": "HumanoidMimicGen",
+          "track": "数据生成",
+          "desc": "将 MimicGen 物体中心技能适配扩展至双足人形（Unitree G1）移动操作，结合 Homie RL 下肢与全身 IK / cuRobo 规划从单条 VR 示范合成轨迹；NVlabs/humanoidmimicgen 开源。",
+          "id": "entity-paper-humanoidmimicgen",
+          "url": "https://github.com/NVlabs/humanoidmimicgen",
+          "date_note": "arXiv:2605.27724 v1 提交于 2026-05-26。",
+          "date_source": "https://arxiv.org/abs/2605.27724",
+          "node_key": "humanoidmimicgen",
+          "route": "data",
+          "parents": [
+            "mimicgen",
+            "curobo"
+          ]
+        },
+        {
+          "date": "2026-05",
+          "title": "Gamma-World",
+          "track": "多体世界模型",
+          "desc": "NVIDIA SIL 多智能体生成式交互世界模型（γ-World）：置换对称身份编码 + 稀疏 Hub 注意力 + 24 FPS 块因果学生，展示真实多机协调；nv-tlabs/Gamma-World 与 HF 权重开源（Apache-2.0）。",
+          "id": "entity-paper-gamma-world-multi-agent",
+          "url": "https://research.nvidia.com/labs/sil/projects/gamma-world/",
+          "date_note": "arXiv:2605.28816 v1 提交于 2026-05-27。",
+          "date_source": "https://arxiv.org/abs/2605.28816",
+          "node_key": "gamma-world",
+          "route": "cosmos",
+          "parents": [
+            "cosmos-predict-2-5"
+          ]
+        },
+        {
+          "date": "2026-06",
+          "title": "GRAIL",
+          "track": "数据生成",
+          "desc": "NVIDIA DAIR × UCLA 全数字人形移动操作数据管线：3D 资产 + 视频先验合成 HOI 并经 SONIC 跟踪器生成 20,000+ 条 Unitree G1 轨迹（自报真机 pick-up 84% / 爬楼 90%）；NVlabs/GRAIL 与 HF 数据集公开。",
+          "id": "entity-paper-grail",
+          "url": "https://research.nvidia.com/labs/dair/grail/",
+          "date_note": "arXiv:2606.05160 v1 提交于 2026-06-03。",
+          "date_source": "https://arxiv.org/abs/2606.05160",
+          "node_key": "grail",
+          "route": "data",
+          "parents": [
+            "sonic"
+          ]
+        },
+        {
+          "date": "2026-06",
+          "title": "VoLo",
+          "track": "物理编排智能体",
+          "desc": "NVIDIA × 密歇根大学开放词汇长时程操作物理编排器与 126 任务基准 RoboVoLo：单一 VLM 0.2 Hz 异步监控并调度 15 Hz VLA/WAM 与 GraspGen / cuRobo 原语；NVlabs/VoLoAgent 开源。",
+          "id": "entity-paper-agentic-2606-07723",
+          "url": "https://chicychen.github.io/VoLo/",
+          "date_note": "arXiv:2606.07723 v1 提交于 2026-06-05；CoRL 2026 另计。",
+          "date_source": "https://arxiv.org/abs/2606.07723",
+          "node_key": "volo",
+          "route": "agent",
+          "parents": [
+            "robolab",
+            "curobo"
+          ]
+        },
+        {
+          "date": "2026-06",
+          "title": "ENPIRE",
+          "track": "策略自改进",
+          "desc": "NVIDIA GEAR 面向真机的编码智能体策略自改进 harness：先构建自动复位与二值验证环境，再驱动 8 台双臂 YAM 经 Git 并行演化 BC / RL / 代码策略；项目页列 NVlabs/ENPIRE 入口。",
+          "id": "entity-paper-enpire",
+          "url": "https://arxiv.org/abs/2606.19980",
+          "date_note": "arXiv:2606.19980 v1 提交于 2026-06-18。",
+          "date_source": "https://arxiv.org/abs/2606.19980",
+          "node_key": "enpire",
+          "route": "agent",
+          "parents": []
+        },
+        {
+          "date": "2026-06",
+          "title": "Halos for Robotics",
+          "track": "物理 AI 安全",
+          "desc": "NVIDIA 面向工业机器人、人形与 AMR 的全栈物理 AI 安全体系（IGX Thor + Halos OS + 安全仿真验证）；NVIDIA/halos-outside-in-safety 开源原型蓝图，Halos Core 与认证包另计。",
+          "id": "entity-nvidia-halos",
+          "url": "https://www.nvidia.com/en-us/ai-trust-center/halos/",
+          "date_note": "2026-06-22 NVIDIA 官方新闻稿发布 Halos for Robotics；公开 Outside-In 蓝图仅用于原型验证，不等同整机认证。",
+          "date_source": "https://nvidianews.nvidia.com/news/nvidia-announces-halos-for-robotics-the-industrys-first-full-stack-safety-system-for-physical-ai",
+          "node_key": "halos-robotics",
+          "route": "sim",
+          "parents": [
+            "isaac-sim-5"
+          ]
+        },
+        {
+          "date": "2026-06",
+          "title": "CHORD",
+          "track": "灵巧操作 RL",
+          "desc": "以物体中心接触力旋量（CWS）奖励把人类双手演示迁移到灵巧手 RL 策略，1,831 项基准平均成功率 82.12%（自报）并扩展至 G1 全身与 Sharpa 真机；代码位于 nvidia-isaac/video_to_data。",
+          "id": "entity-paper-chord-contact-wrench-dexterous-manipulation",
+          "url": "https://nvidia-isaac.github.io/video_to_data/chord/",
+          "date_note": "arXiv:2607.00033 v1 提交于 2026-06-22（编号为 2607）。",
+          "date_source": "https://arxiv.org/abs/2607.00033",
+          "node_key": "chord",
+          "route": "wbc",
+          "parents": [
+            "isaac-lab"
+          ]
+        },
+        {
+          "date": "2026-06",
+          "title": "ASPIRE",
+          "track": "智能体技能发现",
+          "desc": "NVIDIA GEAR 持续学习 Code-as-Policy 系统：依托逐原语多模态反馈、独立验证准入的可复用技能库与进化搜索自动发现技能（后用于 GR00T 2 异常恢复）；NVlabs/ASPIRE 开源。",
+          "id": "entity-paper-agentic-2607-00272",
+          "url": "https://research.nvidia.com/labs/gear/aspire/",
+          "date_note": "arXiv:2607.00272 v1 提交于 2026-06-30（编号为 2607）。",
+          "date_source": "https://arxiv.org/abs/2607.00272",
+          "node_key": "aspire",
+          "route": "agent",
+          "parents": [
+            "enpire"
           ]
         },
         {
@@ -476,6 +600,37 @@
         },
         {
           "date": "2026-07",
+          "title": "Mixed MPM",
+          "track": "可变形物理求解",
+          "desc": "NVIDIA Research 混合速度–应力变分鞍点 MPM 求解器，在 CFL 步长下稳定模拟刚性弹粘塑性、颗粒与近不可压流体，并作为 SolverImplicitMPM 开源集成于 Newton。",
+          "id": "entity-paper-mixed-mpm-stiff-elastoplasticity",
+          "url": "https://research.nvidia.com/labs/prl/mixed_mpm/",
+          "date_note": "ACM TOG / SIGGRAPH 2026（DOI:10.1145/3811345）于 2026-07-03 正式发表；实现合入 Newton SolverImplicitMPM。",
+          "date_source": "https://doi.org/10.1145/3811345",
+          "node_key": "mixed-mpm",
+          "route": "sim",
+          "parents": [
+            "newton"
+          ]
+        },
+        {
+          "date": "2026-07",
+          "title": "ARDY",
+          "track": "交互运动生成",
+          "desc": "混合显式 root + 潜空间 body 的自回归扩散交互人体运动生成（4-step 约 33 ms，支持流式文本与远期路点），与 SONIC 联动部署于 G1；nv-tlabs/ardy 与 HF 权重开源。",
+          "id": "entity-ardy",
+          "url": "https://github.com/nv-tlabs/ardy",
+          "date_note": "arXiv:2607.08741 v1 提交于 2026-07-09；SIGGRAPH 2026 另计。",
+          "date_source": "https://arxiv.org/abs/2607.08741",
+          "node_key": "ardy",
+          "route": "wbc",
+          "parents": [
+            "sonic",
+            "kimodo"
+          ]
+        },
+        {
+          "date": "2026-07",
           "title": "GR00T N1.7 工程工作流",
           "track": "VLA / 部署",
           "desc": "以 7 月官方工程文章为事件日期：LeRobot 数采、N1.7 后训练、评测和 TensorRT 部署；不视为模型首发日。",
@@ -503,6 +658,51 @@
           ]
         },
         {
+          "date": "2026-08",
+          "title": "WorldTrace",
+          "track": "世界模型记忆",
+          "desc": "NVIDIA SIL 无需重训生成器的交互视频世界模型可寻址 KV-cache 记忆框架：槽位虚拟 RoPE + 冻结场景地标提升长程几何回访，仅依赖推理侧记忆管理。",
+          "id": "entity-paper-worldtrace-addressable-memory-video-world-models",
+          "url": "https://research.nvidia.com/labs/sil/projects/WorldTrace/",
+          "date_note": "arXiv:2608.07408 v1 提交于 2026-08-07（v2 2026-11-11）；NeurIPS 2026 另计。",
+          "date_source": "https://arxiv.org/abs/2608.07408",
+          "node_key": "worldtrace",
+          "route": "cosmos",
+          "parents": []
+        },
+        {
+          "date": "2026-08",
+          "title": "Hydra-0",
+          "track": "世界模型 / 评测",
+          "desc": "以图像平面稀疏 action flow 替代具身原生动作的跨本体世界模型与逆向控制框架：相对 Cosmos 2.5 原生条件 robot EPE 降 90.4%、RoboLab 开环相关 r=0.96（自报）；项目页代码仍标 coming soon。",
+          "id": "entity-paper-hydra-0",
+          "url": "https://nvidia-isaac.github.io/video_to_data/hydra-0/",
+          "date_note": "arXiv:2608.18077 v1 提交于 2026-08-18。",
+          "date_source": "https://arxiv.org/abs/2608.18077",
+          "node_key": "hydra-0",
+          "route": "cosmos",
+          "parents": [
+            "cosmos-predict-2-5",
+            "robolab"
+          ]
+        },
+        {
+          "date": "2026-10",
+          "title": "Astranomy",
+          "track": "原生智能体策略",
+          "desc": "NVIDIA SRL 在 RoboLab-120 上系统评估前沿推理模型作为 Direct-API / Agentic / Orchestrated 原生机器人策略的能力与延迟成本边界；NVlabs/RoboLab 已公开参考实现。",
+          "id": "entity-astranomy",
+          "url": "https://research.nvidia.com/labs/srl/projects/astranomy/",
+          "date_note": "NVIDIA Seattle Robotics Lab 项目页发布日期 2026-10-14；2026-11-21 公开 RoboLab policies/ai_native 实现。",
+          "date_source": "https://research.nvidia.com/labs/srl/projects/astranomy/",
+          "node_key": "astranomy",
+          "route": "agent",
+          "parents": [
+            "robolab",
+            "volo"
+          ]
+        },
+        {
           "date": "2026-10",
           "title": "Isaac Lab 3.0 GA",
           "track": "仿真 / RL",
@@ -516,6 +716,81 @@
           "parents": [
             "newton",
             "isaac-sim-5"
+          ]
+        },
+        {
+          "date": "2026-10",
+          "title": "FLORA",
+          "track": "机器人数据引擎",
+          "desc": "NVIDIA GEAR 面向规模化机器人数据引擎的三模型套件（TempSeg 切分、Captioner 标注、Rewarder 过程/结果评分），直接服务 GR00T 2 数据管线；NVlabs/Flora 开源推理示例与权重（无训练代码）。",
+          "id": "entity-flora-robotics-data-engine",
+          "url": "https://research.nvidia.com/labs/gear/flora/",
+          "date_note": "arXiv:2610.31779 v1 提交于 2026-10-22。",
+          "date_source": "https://arxiv.org/abs/2610.31779",
+          "node_key": "flora",
+          "route": "data",
+          "parents": [
+            "egoscale"
+          ]
+        },
+        {
+          "date": "2026-10",
+          "title": "METATRON",
+          "track": "全身执行层",
+          "desc": "NVIDIA PAR 可提示人形全身基础执行层：冻结单一球面条件 VAE 策略（G1 50 Hz TensorRT，1000 N 抗推恢复 75% 自报），上层用有状态技能程序构造提示即可免重训构建新技能；集成于 NVlabs/ProtoMotions。",
+          "id": "entity-paper-metatron-promptable-whole-body-execution",
+          "url": "https://research.nvidia.com/labs/par/projects/metatron/",
+          "date_note": "arXiv:2610.38027 v1 提交于 2026-10-27。",
+          "date_source": "https://arxiv.org/abs/2610.38027",
+          "node_key": "metatron",
+          "route": "wbc",
+          "parents": []
+        },
+        {
+          "date": "2026-11",
+          "title": "TAMPAgent",
+          "track": "智能体任务与运动规划",
+          "desc": "NVIDIA Research 面向移动操作的信念空间智能体规划：语言假设 + 工具认证值构建混合信念，衔接 cuRobo 规划与 G1 SONIC 底层控制（RB-Y1 厨房仿真 77.2% 自报）；代码待发布。",
+          "id": "entity-paper-tampagent",
+          "url": "https://umishra.me/TAMPAgent/",
+          "date_note": "arXiv:2611.03584 v1 提交于 2026-11-02。",
+          "date_source": "https://arxiv.org/abs/2611.03584",
+          "node_key": "tampagent",
+          "route": "plan",
+          "parents": [
+            "curobo",
+            "sonic"
+          ]
+        },
+        {
+          "date": "2026-11",
+          "title": "Cosmos Interactive Sim",
+          "track": "交互式世界仿真",
+          "desc": "Cosmos 3 的流式交互仿真后训练分支：Cosmos3-Nano 四个 16B checkpoint（Sim-Bimanual / Sim-Transfer / Sim-Auto / Transfer-Auto），经 SF-DMD 蒸馏实现单 GB300 双臂 48.1 FPS 交互生成（自报）；nvidia/cosmos 与 HF 权重公开。",
+          "id": "entity-paper-cosmos-interactive-world-simulation",
+          "url": "https://research.nvidia.com/labs/cosmos-lab/cosmos-simulation/",
+          "date_note": "arXiv:2611.06627 v1 提交于 2026-11-04。",
+          "date_source": "https://arxiv.org/abs/2611.06627",
+          "node_key": "cosmos-interactive-sim",
+          "route": "cosmos",
+          "parents": [
+            "cosmos-3"
+          ]
+        },
+        {
+          "date": "2026-11",
+          "title": "VABAR",
+          "track": "智能体评测基准",
+          "desc": "UC Berkeley / NVIDIA / Siemens 面向 agentic 机器人的变体自动化基准（六类工业任务 × 两档难度，基于 Isaac Lab / Newton），不限代码/图/策略表示；BerkeleyAutomation/VABAR 开源。",
+          "id": "entity-paper-vabar-variational-automation-benchmark",
+          "url": "https://berkeleyautomation.github.io/vabar-website/",
+          "date_note": "arXiv:2611.06881 v1 提交于 2026-11-04；NVIDIA 2026-11-09 CoRL 公告同期发布。",
+          "date_source": "https://arxiv.org/abs/2611.06881",
+          "node_key": "vabar",
+          "route": "data",
+          "parents": [
+            "newton",
+            "aspire"
           ]
         },
         {
@@ -535,9 +810,22 @@
         },
         {
           "date": "2026-11",
+          "title": "VFlash",
+          "track": "视觉规划",
+          "desc": "NVIDIA LPR 闪速视觉图元并行解码规划器：以结构合法性替代逐 token 严格匹配，一步草拟 2D/3D 轨迹与点运动以条件化操作与驾驶策略；Python 实现开源于 NVlabs/Eagle Embodied。",
+          "id": "entity-paper-vflash",
+          "url": "https://research.nvidia.com/labs/lpr/vflash/",
+          "date_note": "arXiv:2611.08449 v1 提交于 2026-11-05。",
+          "date_source": "https://arxiv.org/abs/2611.08449",
+          "node_key": "vflash",
+          "route": "plan",
+          "parents": []
+        },
+        {
+          "date": "2026-11",
           "title": "GR00T 2",
           "track": "WAM / 全身控制",
-          "desc": "联合视频与动作预测，跨本体适配、少样本后训练和 Turbo+SONIC；截至 11-17 官方代码仍预计 12 月发布。",
+          "desc": "联合视频与动作预测的 2B 世界动作模型（FLORA 标注数据 + ASPIRE 恢复技能 + Turbo+SONIC 全身部署）；截至 2026-12-11 项目页代码仍标 Available in December，Human-1M-100K 数据集已在 HF 开放。",
           "id": "entity-paper-gr00t-2",
           "url": "https://research.nvidia.com/labs/gear/gr00t-2/",
           "date_note": "2026-11-09 NVIDIA CoRL 博客公开介绍；代码计划 12 月，公告日不是代码可用日。",
@@ -547,7 +835,9 @@
           "parents": [
             "groot-n1-7-workflow",
             "cosmos-3",
-            "sonic"
+            "sonic",
+            "flora",
+            "aspire"
           ]
         },
         {
@@ -568,6 +858,67 @@
         },
         {
           "date": "2026-11",
+          "title": "Steel (Newton)",
+          "track": "GPU 刚体求解器",
+          "desc": "Skild AI 与 NVIDIA 合作开发并集成进 Newton 的 GPU 刚体求解器（SolverSteel）：官方报告 20 任务吞吐几何均值为 PhysX 3.8×、异构批次峰值 13×（不直接等同端到端训练提速）；Apache-2.0 开源。",
+          "id": "entity-steel-newton-solver",
+          "url": "https://skild.ai/blogs/steel",
+          "date_note": "Skild AI × NVIDIA 官方博客发布于 2026-11-09；实现以 SolverSteel 合入 newton-physics/newton。",
+          "date_source": "https://skild.ai/blogs/steel",
+          "node_key": "steel",
+          "route": "sim",
+          "parents": [
+            "newton",
+            "isaac-lab-3"
+          ]
+        },
+        {
+          "date": "2026-11",
+          "title": "SOMA Retargeter",
+          "track": "动作重定向",
+          "desc": "NVIDIA 开源 SOMA 骨架 BVH → 多机型人形 CSV 动作重定向工具（v0.2）：基于 Newton/Warp IK 与足部接触修正，内置 G1 / H2 / T1 / X2 / A3T3 配置，衔接 Kimodo / ARDY 与 SONIC / ProtoMotions（代码 Apache-2.0，样本数据另受限）。",
+          "id": "entity-soma-retargeter",
+          "url": "https://github.com/NVIDIA/soma-retargeter",
+          "date_note": "2026-11-13 NVIDIA 官方技术博客发布 SOMA Retargeter v0.2。",
+          "date_source": "https://developer.nvidia.com/blog/adapt-human-motion-for-robots-with-nvidia-soma-retargeter/",
+          "node_key": "soma-retargeter",
+          "route": "wbc",
+          "parents": [
+            "kimodo",
+            "ardy",
+            "newton"
+          ]
+        },
+        {
+          "date": "2026-11",
+          "title": "MAWAM",
+          "track": "多机 WAM",
+          "desc": "NVIDIA LPR 基于单机 GR00T 2 初始化的多智能体联合世界–动作模型：跨智能体注意力同步预测多机私有相机未来与各自动作块（双机 R1 Pro 真机 67.8% 自报）；项目页代码仍标待发布。",
+          "id": "entity-paper-mawam-coordinated-manipulation",
+          "url": "https://research.nvidia.com/labs/lpr/mawam/",
+          "date_note": "arXiv:2611.25105 v1 提交于 2026-11-18（v2 2026-11-20）。",
+          "date_source": "https://arxiv.org/abs/2611.25105",
+          "node_key": "mawam",
+          "route": "groot",
+          "parents": [
+            "groot-2"
+          ]
+        },
+        {
+          "date": "2026-11",
+          "title": "SANA-Robot",
+          "track": "高效 WAM",
+          "desc": "NVlabs 基于 Sana-Video 2 的高效混合记忆世界动作模型：24 层 Gated DeltaNet + 8 层短窗 softmax 统一 FDM/IDM/Policy，配合相位分记忆 RTC 支持 30 Hz 异步闭环；NVlabs/Sana robot 分支开源。",
+          "id": "entity-paper-sana-robot-2611-28943",
+          "url": "https://nvlabs.github.io/Sana/Robot/",
+          "date_note": "arXiv:2611.28943 v1 提交于 2026-11-21。",
+          "date_source": "https://arxiv.org/abs/2611.28943",
+          "node_key": "sana-robot",
+          "route": "groot",
+          "parents": []
+        },
+        {
+          "date": "2026-11",
           "title": "Tacinf",
           "track": "触觉基础设施",
           "desc": "NVIDIA × HKUST-GZ × Cambridge 统一触觉–动作–力接口，连接 Tabero 仿真、VTLA 后训练、Tacumi 示教与 Taco Sim2Real 评测（Apache-2.0）。",
@@ -578,6 +929,22 @@
           "node_key": "tacinf",
           "route": "sim",
           "parents": [
+            "isaac-lab-3"
+          ]
+        },
+        {
+          "date": "2026-12",
+          "title": "USDCraft v2",
+          "track": "仿真资产生成",
+          "desc": "NVlabs 可自我改进的物理类型化程序式仿真资产生成：面向软硬混合日常物体生成 OpenUSD 资产并在 Isaac Sim / Lab 中做动作验证（DailyAct 98.1% 稳定率自报）；NVlabs/USDCraft 与数据集开源。",
+          "id": "entity-paper-usdcraft-v2",
+          "url": "https://nvlabs.github.io/USDCraft/v2/",
+          "date_note": "arXiv:2612.03411 v1 提交于 2026-12-02。",
+          "date_source": "https://arxiv.org/abs/2612.03411",
+          "node_key": "usdcraft-v2",
+          "route": "data",
+          "parents": [
+            "simfoundry",
             "isaac-lab-3"
           ]
         },
@@ -594,6 +961,21 @@
           "route": "sim",
           "parents": [
             "isaac-lab-3"
+          ]
+        },
+        {
+          "date": "2026-12",
+          "title": "Dex-DAgger",
+          "track": "灵巧手纠偏 / 后训练",
+          "desc": "NVIDIA GEAR 主动柔顺手套在线纠偏框架：在基策略持续推理时用 16-DoF 主动手套渲染策略意图与接触反馈，将小幅手指纠偏汇入 GR00T 2 后训练；截至核查日未公开可运行代码仓。",
+          "id": "entity-paper-dex-dagger",
+          "url": "https://research.nvidia.com/labs/gear/dex-dagger/",
+          "date_note": "arXiv:2612.10550 v1 提交于 2026-12-07。",
+          "date_source": "https://arxiv.org/abs/2612.10550",
+          "node_key": "dex-dagger",
+          "route": "groot",
+          "parents": [
+            "groot-2"
           ]
         }
       ]

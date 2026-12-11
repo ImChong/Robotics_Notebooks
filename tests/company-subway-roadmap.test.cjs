@@ -304,3 +304,42 @@ test('subway roadmap renders immediately before RNLinkGraph settles and hydrates
   assert.ok(subwayNode.querySelector('.co-subway-node-health .node-health--3'));
   dom.window.close();
 });
+
+test('subway sticky label column z-index stays above tracing nodes and uses inset-inline-start + scroll-padding', () => {
+  const css = readDoc('style.css');
+  const getRuleBlock = (selector) => {
+    const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const re = new RegExp(`^${escaped}\\s*\\{([^}]*)\\}`, 'm');
+    const match = css.match(re);
+    assert.ok(match, `Missing CSS rule for ${selector}`);
+    return match[1];
+  };
+  const getZIndex = (selector) => {
+    const block = getRuleBlock(selector);
+    const match = block.match(/z-index\s*:\s*(\d+)/);
+    assert.ok(match, `Missing z-index in ${selector}`);
+    return Number(match[1]);
+  };
+
+  const zEdges = getZIndex('.co-subway-edges');
+  const zNode = getZIndex('.co-subway-node');
+  const zTracingNode = getZIndex('.co-subway-wrap.is-tracing .co-subway-node.is-path');
+  const zLaneHead = getZIndex('.co-subway-lane-head');
+  const zCorner = getZIndex('.co-subway-corner');
+
+  assert.ok(zEdges < zNode, `expected edges (${zEdges}) < node (${zNode})`);
+  assert.ok(zNode < zTracingNode, `expected node (${zNode}) < tracing path node (${zTracingNode})`);
+  assert.ok(zTracingNode < zLaneHead, `expected tracing path node (${zTracingNode}) < lane head (${zLaneHead})`);
+  assert.ok(zLaneHead < zCorner, `expected lane head (${zLaneHead}) < corner (${zCorner})`);
+
+  const laneHeadBlock = getRuleBlock('.co-subway-lane-head');
+  assert.match(laneHeadBlock, /position\s*:\s*sticky/);
+  assert.match(laneHeadBlock, /inset-inline-start\s*:\s*0/);
+
+  const cornerBlock = getRuleBlock('.co-subway-corner');
+  assert.match(cornerBlock, /position\s*:\s*sticky/);
+  assert.match(cornerBlock, /inset-inline-start\s*:\s*0/);
+
+  const scrollBlock = getRuleBlock('.co-subway-scroll');
+  assert.match(scrollBlock, /scroll-padding-inline-start\s*:\s*var\(--co-lane-w,\s*154px\)/);
+});
