@@ -88,6 +88,7 @@ flowchart TD
 - [机器人传感器集成](robot-sensor-integration.md)：排查时钟、外参和测量数据。
 - [RoboOH 2.0](../entities/robooh.md)：了解开源鸿蒙里的本体运行时、模型推理、中间件与板级适配。
 - [Multica](../entities/multica.md)：用于分派和审计研发任务，与机器人通信和控制运行时分开。
+- [Keploy](../entities/keploy.md)：录制任务服务的 HTTP 请求和依赖调用，用于接口回归；不能替代 ROS 2 时序或硬件联调。
 
 ## 参考来源
 
