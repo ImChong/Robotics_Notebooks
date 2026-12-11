@@ -4,7 +4,7 @@ tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
 updated: 2026-10-06
 venue: "ICML 2026"
-summary: "提出三阶段第一人称推理训练框架 Ego3S（反事实样本筛选 CSM + 交互中心强化学习奖励 IRL + 奖励方差演化课程重选 ECR），仅用 26.5% 数据并降低 >46% 训练成本即可在 5 个第一人称基准上全面刷新 SOTA（ICML 2026）。"
+summary: "提出三阶段第一人称推理训练框架 Ego3S（反事实样本筛选 CSM + 交互中心强化学习奖励 IRL + 奖励方差演化课程重选 ECR），仅用 26.5% 数据并降低 >46% 训练成本即可在表 1 的同底座对照中提升 5 个第一人称基准的指标（ICML 2026）。"
 related:
   - ../entities/awesome-egocentric-vision.md
   - ../overview/sun-awesome-ego-technology-map.md
@@ -20,7 +20,7 @@ sources:
   - ../../sources/repos/awesome-egocentric-vision.md
 ---
 
-# Ego3S
+# Ego3S：选择、强化与同步的高效第一人称推理
 
 **Ego3S: Select, Strengthen, and Synchronize for Efficient Egocentric Reasoning** 收录于 [Awesome Egocentric Vision](https://github.com/sun254667/awesome-egocentric-vision) **第 074/249** 篇，分组 **27 Embodied AI & Vision-Language-Action Ego-VLA**。本页基于 ICML 2026（PMLR 306）原文全文完成结构化精读升级。
 
@@ -53,8 +53,8 @@ sources:
 | 分组 | 27 Embodied AI & Vision-Language-Action Ego-VLA |
 | 作者与机构 | Shenshen Li, Kaiyuan Deng, Ruohuai Xie, Fumin Shen（UESTC）；Xing Xu, Heng Tao Shen（Tongji）；Yazhou Yao（NUST） |
 | 出处 | ICML 2026（Proceedings of the 43rd ICML, PMLR 306） |
-| 论文 | <https://icml.cc/virtual/2026/poster/63931> |
-| 官方代码 | <https://github.com/Mrshenshen/Ego3S> |
+| 论文 | <https://proceedings.mlr.press/v306/li26ad.html> |
+| 论文声明的代码地址（未核实可用） | <https://github.com/Mrshenshen/Ego3S> |
 
 ## 核心机制（归纳）
 
@@ -94,7 +94,7 @@ flowchart LR
 
 - **训练配置与数据效率（Table 4, §4.1）**：基于 **Qwen2.5-VL-7B**（及 3B、InternVL3-2B），从 12,000 条 Ego4D（OpenQA + CloseQA）中选出 **3,180 条（26.5%）**，少于 LIMO（3,604 / 30.0%）、s1（3,765 / 31.4%）与 LIMR（5,015 / 41.8%）；8× A6000 训练总耗时从 **60.5 h** 降至 **32.6 h**（降幅 **46.1%**）。
 - **5 大第一人称基准零样本 Pass@1（Qwen2.5-VL-7B，Table 1）**：
-  - `Egoplan2`（CloseQA）：Full/GRPO **30.43%**、LIMR **31.46%**、DAPO **30.87%**、CSM-only **33.76%**、IRL-only **35.42%** → **Ego3S 36.83%**（+6.40%）。
+  - `Egoplan2`（CloseQA）：Full/GRPO **30.43%**、LIMR **31.46%**、DAPO **30.87%**、CSM-only **33.76%**、IRL-only **35.42%** → **Ego3S 36.83%**（+6.40 个百分点）。
   - `QAEgo4D`（OpenQA）：Full/GRPO **63.80%**、LIMR **65.20%**、DAPO **64.60%** → **Ego3S 66.80%**。
   - `EgoTextVQA`（OpenQA）：Full/GRPO **20.30%**、LIMR **20.60%**、DAPO **20.60%** → **Ego3S 22.40%**。
   - `EgoSchema`（OpenQA）：Full/GRPO **47.60%**、LIMR **48.20%** → **Ego3S 49.20%**。
@@ -104,7 +104,7 @@ flowchart LR
   - 跨模型迁移（Fig. 5）：用 Qwen2.5-VL-7B 筛选的高价值子集训练 InternVL3-2B（及反向迁移）均持续超越 LIMR，说明所选样本反映通用认知与因果交互难点而非特定模型偏置。
 - **逐模块消融与第一/三人称对比（Tables 2 & 5）**：
   - 消融（Table 2，QAEgo4D / EgoTextVQA / EgoSchema）：Baseline（63.80 / 20.30 / 47.60）→ +CCF（64.80 / 20.80 / 48.20）→ +CCF+FCF（65.80 / 21.40 / 48.60）→ +$r^{\text{int}}$（66.20 / 21.60 / 48.60）→ +$r^p$（66.20 / 22.00 / 48.80）→ +ECR（**66.80 / 22.40 / 49.20**）。
-  - 第一人称 vs 第三人称（Table 5）：Ego3S 在第一人称 `QAEgo4D` 提升 **+3.0%**（63.80% → 66.80%），在第三人称 `NExT-QA` 仅提升 **+0.8%**（71.1% → 71.9%），印证其专为破解第一人称动态场景的惯性思维设计。
+  - 第一人称 vs 第三人称（Table 5）：Ego3S 在第一人称 `QAEgo4D` 提升 **3.0 个百分点**（63.80% → 66.80%），在第三人称 `NExT-QA` 提升 **0.8 个百分点**（71.1% → 71.9%），印证其专为破解第一人称动态场景的惯性思维设计。
 
 ## 与其他工作对比
 
@@ -119,15 +119,16 @@ flowchart LR
 - **数据筛选须针对认知机制而非单纯难度**：Fig. 10 表明单纯筛选“困难样本”仍明显劣于 CSM 所选高因果样本，关键在于剔除可用文本或全局场景捷径蒙对的数据。
 - **二元正确奖励不足以约束视觉推理过程**：IRL 通过将推理提及对象与局部交互区做 CLIP 对齐奖励，迫使策略关注“眼前正在交互什么”（如区分冰箱里的牛奶与酱油标签），而非依赖常识猜测。
 - **动态课程刷新是持续突破上界的关键**：固定高质量子集会在约 400 步陷入停滞，利用探测集方差变化触发 ECR 重采样（$\lambda_s \in [0.5, 0.7], H=1.1$）可避免无效梯度消耗。
-- **开源与工程落地边界**：官方代码开源于 <https://github.com/Mrshenshen/Ego3S>；对于具身 Ego-VLA 场景可直接复用 CSM+IRL 思路筛选操作演示帧与关键交互区，但需注意规则化奖励的奖励劫持风险及第三方视角收益有限（NExT-QA 仅 +0.8%）。
+- **开源与工程落地边界**：论文列出 <https://github.com/Mrshenshen/Ego3S>，本次未核实仓库可访问；对于具身 Ego-VLA 场景可直接复用 CSM+IRL 思路筛选操作演示帧与关键交互区，但需注意规则化奖励的奖励劫持风险及第三方视角收益有限（NExT-QA 仅 +0.8%）。
 
 ## 工程实践
 
-- **复现边界：** 本页作为策展清单索引节点，未独立公开可运行官方源码入口（见下方核查说明）；若官方后续发布可运行代码仓再补充入口分析。
+- 按表 1 比较同一 Qwen2.5-VL-7B 底座、8 张 A6000 与所列训练设置；32.6 h 对 60.5 h 不是推理提速，也不等于所有训练阶段只见过固定的 3,180 条样本（课程会重选）。
+- 调试先固定完整输入、无图和局部掩码三种模式的采样口径；检查遮罩是否真的覆盖被问到的交互，而不只去除全局背景。
 
 ### 源码运行时序图
 
-**不适用**：该条目清单与可公开访问的论文信息均未提供可独立运行与核验的官方开源代码仓库入口。
+暂不绘制：论文列出代码地址，但本次未取得可审查源码；上图仅表示论文方法。
 
 ## 常见误区或局限
 
@@ -144,12 +145,12 @@ flowchart LR
 
 ## 参考来源
 
-- [`sources/papers/sun_awesome_ego_noarxiv_074_ego3s-select-strengthen-and-synchronize.md`](../../sources/papers/sun_awesome_ego_noarxiv_074_ego3s-select-strengthen-and-synchronize.md) — 本条目策展摘录
+- [`sources/papers/sun_awesome_ego_noarxiv_074_ego3s-select-strengthen-and-synchronize.md`](../../sources/papers/sun_awesome_ego_noarxiv_074_ego3s-select-strengthen-and-synchronize.md) — 策展定位与正式全文核对归档
 - [`sources/papers/sun_awesome_ego_catalog.md`](../../sources/papers/sun_awesome_ego_catalog.md) — 列表总表
 - [`sources/repos/awesome-egocentric-vision.md`](../../sources/repos/awesome-egocentric-vision.md)
-- 论文：<https://icml.cc/virtual/2026/poster/63931>
+- 论文：<https://proceedings.mlr.press/v306/li26ad.html>
 
 ## 推荐继续阅读
 
 - [Awesome Egocentric Vision 仓库](https://github.com/sun254667/awesome-egocentric-vision)
-- [原文](https://icml.cc/virtual/2026/poster/63931)
+- [原文](https://proceedings.mlr.press/v306/li26ad.html)

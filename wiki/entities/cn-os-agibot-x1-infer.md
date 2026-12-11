@@ -1,8 +1,12 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
+project_id: agibot-x1-infer
+code: https://github.com/AgibotTech/agibot_x1_infer
+original:
+  - ../../sources/repos/agibot_x1_infer.md
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -15,7 +19,7 @@ institutions:
   - agibot
 ---
 
-# agibot_x1_infer
+# agibot_x1_infer（灵犀 X1 策略部署）
 
 ## 一句话定义
 
@@ -38,22 +42,26 @@ institutions:
 
 ## 核心原理
 
-| 字段 | 内容 |
-|------|------|
-| 机构 | 智元机器人 |
-| 类别 | 部署运行时 |
-| 官方组织 | https://github.com/AgibotTech、https://github.com/AimRT、https://github.com/OpenDriveLab |
+控制模块把手柄指令、关节状态与 IMU 数据组装为策略观测。ONNX 策略按降采样节拍产生动作；控制主循环用配置中的缩放和初始关节角把动作恢复为位置目标。DCU 驱动把关节空间命令转换到电机空间，再由 EtherCAT 执行。
+
+```mermaid
+flowchart LR
+    A[手柄命令] --> C[控制状态机与观测]
+    B[关节反馈与 IMU] --> C
+    C --> D[ONNX 策略推理]
+    D --> E[缩放与关节目标]
+    E --> F[传动映射与 DCU]
+    F --> B
+```
 
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `agibot_x1_infer` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+- 对照 [X1 训练仓](cn-os-agibot-x1-train.md) 的导出约定和部署配置，核对观测顺序、位置零点、动作缩放与关节顺序；ONNX 文件可以加载并不表示这些约定一致。
+- 单独记录控制主循环与策略推理的频率，检查从传感器样本到关节命令的延迟。配置的控制频率不能替代实测时延。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+固定版本的源码阅读只覆盖图下列出的公开调用链；未编译、未运行仿真或真机，未核验 XyberController 内部实现与完整限位策略。仿真配置和真机 EtherCAT 配置不是同一条执行路径。
 
 ## 源码运行时序图
 

@@ -2,7 +2,7 @@
 type: method
 tags: [deep-learning, optimization, nesterov, momentum, sgd, training]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-12
 summary: "Nesterov 动量在更新前先沿动量方向前瞻一步再取梯度，在凸优化中达到更优收敛率，是经典动量的理论加强版。"
 related:
   - ./sgd-momentum.md
@@ -12,6 +12,9 @@ related:
 sources:
   - ../../sources/papers/deep_learning_optimizers.md
   - ../../sources/books/udl_book.md
+  - ../../sources/courses/toronto-nnml-lecture-6-optimization.md
+original:
+  - ../../sources/courses/toronto-nnml-lecture-6-optimization.md
 ---
 
 # Nesterov Momentum（Nesterov 加速梯度）
@@ -32,19 +35,23 @@ sources:
 | LR | Learning Rate | 步长 $\eta$ |
 | $\mu$ | Momentum Coefficient | 动量系数 |
 
-## 主要技术路线
+## 为什么重要
+
+如果动量已把参数推向某个位置，在该位置看梯度，可能更及时地发现越过谷底后应当反向修正。它与经典动量的主要差异是梯度的取点，不是多做一次反向传播。
+
+## 核心原理
 
 ### 1. 更新规则（常见等价写法）
 
 ```mermaid
 flowchart LR
-  T["当前权重 theta_t & 速度 v_t"] --> LA["1. 沿动量先做前瞻<br/>theta_look = theta_t - mu * v_t"]
+  T["当前权重 theta_t & 速度 v_t"] --> LA["1. 沿动量先做前瞻<br/>theta_look = theta_t - eta * mu * v_t"]
   LA --> G["2. 在前瞻点求梯度<br/>g_t = grad f(theta_look)"]
   G --> V["3. 更新速度 v_{t+1} = mu * v_t + g_t"]
   V --> P["4. 更新参数 theta_{t+1} = theta_t - eta * v_{t+1}"]
 ```
 
-先计算前瞻梯度 $g_t = \nabla f(\theta_t - \mu v_t)$，再更新：
+先计算前瞻梯度 $g_t = \nabla f(\theta_t - \eta\mu v_t)$，再更新：
 
 $$
 v_{t+1} = \mu v_t + g_t, \qquad \theta_{t+1} = \theta_t - \eta v_{t+1}
@@ -56,13 +63,18 @@ $$
 
 | | 经典 Momentum | Nesterov |
 |---|--------------|----------|
-| 梯度取点 | 当前 $\theta_t$ | 前瞻 $\theta_t - \mu v_t$ |
-| 凸理论收敛率 | $O(1/k)$ | $O(1/k^2)$ |
+| 梯度取点 | 当前 $\theta_t$ | 前瞻 $\theta_t - \eta\mu v_t$ |
+| 光滑凸理论 | 经典动量的保证依赖条件与参数 | 特定 NAG 步长与动量序列可达 $O(1/k^2)$，非任意固定动量 |
 | 非凸深度网络 | 广泛使用 | 有时略优，差异因任务而异 |
 
 ### 3. 实践要点
 
-Sutskever et al. (2013) 在 RNN 上报告 Nesterov 与经典动量互有胜负；调参时通常 **固定 $\mu=0.9$**，主要扫学习率。深度非凸情形下理论优势不一定转化为稳定增益。
+Sutskever et al. (2013) 在 RNN 上报告 Nesterov 与经典动量互有胜负；实验会调动量调度及学习率；不能据此给 RNN 固定通用的 $\mu$。深度非凸情形下理论优势不一定转化为稳定增益。
+
+## 主要技术路线
+
+- 对照普通动量和 Nesterov 前瞻两条路线。前者用当前位置梯度，后者从前瞻位置计算或用重参数化等价实现。
+- 如果旧配方使用框架内置实现，比较时固定缓冲区初始化、学习率日程与权重衰减位置。
 
 ## 优势与局限
 
@@ -72,7 +84,11 @@ Sutskever et al. (2013) 在 RNN 上报告 Nesterov 与经典动量互有胜负�
 | 实现成本与经典动量相同 | 仍需手动学习率调度 |
 | 在部分 RNN/CNN 任务上收敛更快 | 大模型时代多被 Adam/AdamW 取代 |
 
-## 在机器人中的典型应用
+## 工程实践
+
+手算验证时先固定步长并写清速度缓冲区的单位和状态索引。现代框架可在重参数化后把前瞻写成对当前梯度和旧缓冲区的组合，不必真的为一个批次前后各算一次梯度。改变学习率时更不能混用两种递推。
+
+### 在机器人中的典型应用
 
 - **早期序列模型训练**：RNN 策略或时序编码器曾用 Nesterov SGD。
 - **小规模网络原型**：调参预算有限时，Nesterov 是低成本尝试项。
@@ -86,6 +102,8 @@ Sutskever et al. (2013) 在 RNN 上报告 Nesterov 与经典动量互有胜负�
 - [Deep Learning Optimizers 对比](../comparisons/deep-learning-optimizers.md)
 
 ## 参考来源
+
+- [多伦多大学课程第 6 讲：方法与公式核对](../../sources/courses/toronto-nnml-lecture-6-optimization.md)
 
 - [Deep Learning Optimizers 论文摘录](../../sources/papers/deep_learning_optimizers.md) — Nesterov (1983)、Sutskever et al. (2013)
 - [Understanding Deep Learning (Prince, 2023)](../../sources/books/udl_book.md)

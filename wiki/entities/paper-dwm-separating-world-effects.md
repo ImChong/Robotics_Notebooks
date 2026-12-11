@@ -9,7 +9,7 @@ tags:
   - action-invariant
   - pku
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2607.18715"
 related:
   - ../overview/world-model-physics-fidelity-outputs.md
@@ -22,6 +22,9 @@ related:
   - ./paper-intact.md
   - ../methods/generative-world-models.md
   - ../concepts/video-as-simulation.md
+project_id: dwm-separating-world-effects
+original:
+  - ../../sources/papers/dwm_separating_world_effects_arxiv_2607_18715.md
 sources:
   - ../../sources/papers/dwm_separating_world_effects_arxiv_2607_18715.md
   - ../../sources/blogs/wechat_embodied_ai_lab_world_model_physics_fidelity.md
@@ -56,7 +59,7 @@ summary: "DWM（Separating World Effects，arXiv:2607.18715，PKU）：训练期
 - **对准真实物理阅读轴：** 策展归入 [物理保真输出轴](../overview/world-model-physics-fidelity-outputs.md) 的 **「动作 vs 世界效应分解」**——直接回答「模型有没有把环境自己的动力学学出来」。
 - **暴露平坦基准盲区：** PushT 等「物体几乎只对动作响应」的任务会掩盖纠缠；W-variant 一加重力/漂移，单头模型零动作滚出就崩。
 - **训练期手术、推理零改：** 辅助头可丢弃；规划 API 与基座相同——对已有 LeWM 类系统可移植性高。
-- **量化清晰：** 三环境 **+12.0 / +10.7 / +16.7 pp**，均值 **+13.1 pp**；Ball-in-Cup **+6.0%**；flat 对照不伤主性能。
+- **量化清晰：** 三环境 **+12.0 / +10.7 / +16.7 pp**，均值 **+13.1 pp**；Ball-in-Cup **+6.0 pp**；flat 对照不伤主性能。
 
 ## 核心信息
 
@@ -150,9 +153,11 @@ flowchart TB
 | **Reacher-W** | 竖直平面重力 | **+10.7 pp** |
 | **TwoRoom-W** | 恒定环境漂移 | **+16.7 pp** |
 | **三者平均** | — | 绝对提升 **13.1 pp** |
-| **Flat 原版** | 弱自主动态 | 与强基线持平（不牺牲） |
-| **Ball-in-Cup** | 状态相关摆动力学 | **+6.0%** |
+| **Flat 原版** | 弱自主动态 | LeWM 为 94/82/94%，DWM 为 92/82/94%（同序三任务） |
+| **Ball-in-Cup** | 状态相关摆动力学 | **36.8% → 42.8%**（+6.0 pp） |
 | **诊断** | — | world head 动作不变性↑；多步 rollout 更准；OOD / 消融支持分解假说 |
+
+三种 W-variant 的主对照为 LeWM，图 3 每个 CEM 种子使用固定 50 对起点与目标，汇报 3 个种子均值；Ball-in-Cup 则分别拟合成功预测头来排序候选，用 2 个种子、每个种子 100 个初始状态。两者不可合并为一个成功率。图 5 在 DINO-WM 上另报告平均 +10.2 pp；实验都在仿真中，潜空间分量不保证对应唯一可识别的真实物理因果。
 
 ## 结论
 

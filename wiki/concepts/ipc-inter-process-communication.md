@@ -13,7 +13,9 @@ related:
   - ../formalizations/control-loop-latency-modeling.md
   - ../overview/hub-systems-engineering.md
   - ../overview/hub-communication.md
+original: ../../sources/sites/linux-man-pages-posix-shm-overview.md
 sources:
+  - ../../sources/sites/linux-man-pages-posix-shm-overview.md
   - ../../sources/sites/ipc_primary_refs.md
 summary: "IPC（Inter-Process Communication）是 Linux 主控上多进程协作的底层机制谱系：管道、共享内存、消息队列、套接字与信号量；机器人运控应把高频数据面与 ROS 2/DDS、RPC 服务面分层。"
 ---
@@ -61,6 +63,8 @@ summary: "IPC（Inter-Process Communication）是 Linux 主控上多进程协作
 一手依据：[pipe(7)](https://man7.org/linux/man-pages/man7/pipe.7.html)、[shm_overview(7)](https://man7.org/linux/man-pages/man7/shm_overview.7.html)、[mq_overview(7)](https://man7.org/linux/man-pages/man7/mq_overview.7.html)、[unix(7)](https://man7.org/linux/man-pages/man7/unix.7.html) — 归档见 [ipc_primary_refs](../../sources/sites/ipc_primary_refs.md)。
 
 ### 分层：内核原语 → 机器人中间件
+
+[Linux man-pages 的 POSIX SHM 手册](../../sources/sites/linux-man-pages-posix-shm-overview.md) 把对象生命周期与数据同步分开：创建者先在启动阶段设定尺寸，双方分别映射；共享同一对象不表示映射地址相同。协议内应传偏移量或约定固定布局，不传进程内指针。对象名字清理、取消映射和控制样本发布顺序也应分别测试。
 
 ```mermaid
 flowchart TB

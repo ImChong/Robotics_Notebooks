@@ -2,7 +2,7 @@
 type: method
 tags: [evolutionary-computation, genetic-algorithm, optimization, robotics, locomotion]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-12
 related:
   - ./genetic-programming.md
   - ./reinforcement-learning.md
@@ -13,6 +13,8 @@ sources:
   - ../../sources/papers/genetic_algorithms_foundations.md
   - ../../sources/papers/evolutionary_optimization_foundations.md
 summary: "遗传算法（GA）以群体适应度、选择、交叉和变异搜索候选解；适合不可微、非凸或仿真可评估的问题，但不保证全局最优，也不是强化学习。"
+original:
+  - ../../sources/papers/genetic_algorithms_foundations.md
 ---
 
 # 遗传算法（Genetic Algorithm, GA）
@@ -103,6 +105,8 @@ GA 是进化算法的一员；它与 [强化学习](./reinforcement-learning.md)
 - [GA 坡面双足](../entities/paper-ga-biped-slope-gait.md)
 
 ## 参考来源
+
+本页的原文通读依据是归档中已核对的 Holland 1962 全文及 Goldberg 与 Holland 1988 专题导言。1975/1992、1989 两部专著仅作书目入口，未计为全文通读。
 
 - [Holland / Goldberg 遗传算法原著归档](../../sources/papers/genetic_algorithms_foundations.md)
 - [CMA-ES / DE 原始论文归档](../../sources/papers/evolutionary_optimization_foundations.md)

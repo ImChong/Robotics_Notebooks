@@ -12,6 +12,9 @@
 - **入库日期：** 2026-07-27
 - **一句话说明：** 在 latent WM 训练目标层把转移拆成 **动作无关世界效应** 与 **动作诱导残差**：辅助 world head + 对比不变约束 + 与 pred head 正交；**不改推理架构**；在 PushT-W / Reacher-W / TwoRoom-W 上 CEM 规划成功率平均 **+13.1 pp**。
 
+- **核对范围：** 核对 [arXiv v2 PDF](https://arxiv.org/pdf/2607.18715v2) 的 15 页，主文 §§1–5、图 1–6、表 1–5 与附录 A–E；未执行模型、仿真或真机。
+- **通读：** 已完成
+
 ## 命名消歧（CRITICAL）
 
 - **本文 DWM ≠** 本库已有 [Dexterous World Models（DWM，arXiv:2512.17907）](../../wiki/methods/dwm.md)。
@@ -25,7 +28,7 @@
 
 - **诊断：** 单目标 next-latent 把 agent 效应与环境自主动态缠在一起；平坦基准掩盖问题，重力/漂移 W-variant 上单头 LeWM 失败。
 - **方法：** 保留 pred head（推理唯一）；训练加 world head（动作扰动下预测稳定 + 状态可分）与正交约束，诱导 \(\Delta z=\Delta z^{\mathrm{world}}+\Delta z^{\mathrm{action}}\)。
-- **基准：** PushT-W（重力滑移）、Reacher-W、TwoRoom-W；对照 flat 原版；另 Ball-in-Cup **+6.0%**。
+- **基准：** PushT-W（重力滑移）、Reacher-W、TwoRoom-W；对照 flat 原版；另 Ball-in-Cup **+6.0 pp**。
 - **规划：** latent 空间 CEM；推理路径与基座相同。
 
 ## 核心论文摘录（MVP）

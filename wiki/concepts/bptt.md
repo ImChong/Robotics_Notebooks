@@ -14,7 +14,9 @@ related:
   - ../entities/paper-dreamer-latent-imagination.md
   - ../entities/paper-planet-latent-dynamics.md
   - ../entities/paper-supermimic.md
+original: ../../sources/courses/d2l-bptt-chapter-8-5.md
 sources:
+  - ../../sources/courses/d2l-bptt-chapter-8-5.md
   - ../../sources/blogs/wechat_senlanke_supermimic_model_based_bptt_review_2026-10-29.md
 ---
 
@@ -76,6 +78,8 @@ flowchart LR
 BPTT（通过时间反向传播）是把多个时间步的计算图展开后用链式法则回传梯度；在可微 Model-Based RL 中使未来奖励的梯度穿过动力学模型回到 Actor，但依赖模型梯度（而非仅预测值）准确。
 
 ## 工程实践
+
+[原教材 §8.5](../../sources/courses/d2l-bptt-chapter-8-5.md) 的分窗例子可用来检查两个独立口径：状态数值是否延续，以及当前损失是否还会回传到前窗。测试时用相同轨迹和权重，对照完整展开与窗口边界 detach，只改变梯度连接；后者不等于把状态重置为零。
 
 - **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
 - **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
