@@ -118,7 +118,7 @@ wiki/entities/paper-amp-locomotion-quadruped-rewards.md	2/3	3/3	已补至满分	
 wiki/entities/paper-anchorhec.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
 wiki/entities/paper-anti-gravity-flying-humanoid-wbc-mpc.md	2/3	2/3	待核对	4	未声明 original	
 wiki/entities/paper-any3r.md	2/3	2/3	已有缺口记录	4	归档明确标记未通读	sources/papers/any3r_arxiv_2610_36150.md#L12（归档记录：已核对摘要、方法、部分实验及附录；尚未通读全部实验和附录，PR 保持草稿。）：归档明确标记未通读
-wiki/entities/paper-anybody-keypoint-humanoid-control.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/repos/humanoid-motion-intelligence.md
+wiki/entities/paper-anybody-keypoint-humanoid-control.md	2/3	3/3	已补至满分	0		
 wiki/entities/paper-anycam-vla.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
 wiki/entities/paper-anyrank-anytime-policy-ranking.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
 wiki/entities/paper-anytime-gtmp.md	2/3	2/3	待核对	4	未声明 original	
@@ -311,7 +311,7 @@ wiki/entities/paper-datafarm.md	1/3	1/3	待核对	6	缺阅读骨架：工程实�
 wiki/entities/paper-davis-humanoid-soccer.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
 wiki/entities/paper-dawn-diffusion-alignment-unfastening.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
 wiki/entities/paper-deed.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-deep-whole-body-control-loco-manip.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/repos/humanoid-motion-intelligence.md
+wiki/entities/paper-deep-whole-body-control-loco-manip.md	2/3	3/3	已补至满分	0		
 wiki/entities/paper-defflow.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
 wiki/entities/paper-defm.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览；未声明 original	
 wiki/entities/paper-deltawam.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	

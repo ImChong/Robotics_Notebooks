@@ -11,6 +11,9 @@
 - **公开日：** 1987-05-26
 - **Google Patents 镜像：** <https://patents.google.com/patent/US4669097A/en>
 - **USPTO Patent Center：** <https://patentcenter.uspto.gov/applications/06789531>
+- **通读：** 已完成
+- **核对范围：** [美国授权专利 PDF](https://patentimages.storage.googleapis.com/f6/ca/83/c34a2602ede2ac/US4669097.pdf)，16 页；正文的应用背景、图 1–4、优选实施步骤 1–8、端点备选规则、再压缩及权利要求 1–24。文件 SHA-256 `81aa10cf34c06fce001d46bebda7384de06dcfb28db8fb41fd3bad986c1f0c94`。不代表读过不可核验全文的 ISA 1990 论文。
+- **端点口径：** 图 3 优选实施例以最后界内样本与界外样本之间的越界交点为基准，再向中心方向移半个误差量；权利要求 9 单列保留上一原始点的变体。数学走廊的可行性不自动约束特定端点插值的误差。
 - **一句话说明：** 专利把工业过程数据流压缩为趋势线走廊的端点：从首点建立误差上下界，随新样本收紧可行斜率范围；当新点使走廊无法继续容纳时，输出当前段端点并开始下一段。
 
 ## 原文结构摘录

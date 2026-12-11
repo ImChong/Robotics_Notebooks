@@ -2,7 +2,7 @@
 type: method
 tags: [path-planning, sampling-based, rrt, bidirectional]
 status: complete
-updated: 2026-11-04
+updated: 2026-12-12
 related:
   - ./rrt.md
   - ./rrt-star.md
@@ -14,26 +14,28 @@ related:
   - ../comparisons/robot-path-planning-five-paradigms-taxonomy.md
   - ../comparisons/rrt-family-variants.md
 original:
-  - ../../sources/papers/rrt_star_arxiv_1105_1186.md
+  - ../../sources/papers/rrt-connect-kuffner-lavalle-icra-2000.md
 sources:
+  - ../../sources/papers/rrt-connect-kuffner-lavalle-icra-2000.md
   - ../../sources/blogs/wechat_shenlan_rrt_rrt_star_explainer_2026-11-04.md
-summary: "RRT-Connect 从起点和终点两侧同时生长树并尝试把它们连接起来，强调更快找到可行解；是 OMPL 等库中常见的 RRT 变体（本页仅整理文章与 OMPL README 的表述）。"
+summary: "RRT-Connect 从起点和终点两侧同时生长树并尝试把它们连接起来，强调更快找到可行解；是 OMPL 等库中常见的 RRT 变体。已核对原论文及 OMPL 几何规划实现。"
 ---
 
 # RRT-Connect
 
-> 依据 [深蓝AI《彻底搞懂RRT与RRT*》](https://mp.weixin.qq.com/s/EeLwGT_pBUoEnIlsQObYdg)；文章仅一句话介绍。OMPL 仓库 README 把 RRT-Connect 列在其 40 多种采样规划算法中（已读 README）。**原始论文本次未核对。**
+> 对照 Kuffner 与 LaValle 的 ICRA 2000 论文和 OMPL 1.7.0 源码，二者分别记账；没有运行原论文实验。
 
 ## 一句话定义
 
-**RRT-Connect 从起点和终点两侧各生长一棵树，并努力把两棵树连接起来，常用于强调可行解搜索的运动规划。**（文章表述）
+**RRT-Connect 从起点和终点两侧各生长一棵树，并努力把两棵树连接起来，常用于强调可行解搜索的运动规划。**
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | RRT | Rapidly-exploring Random Tree | 快速探索随机树 |
-| Bidirectional | Bidirectional search | 双向搜索（本页对「两侧同时生长」的称呼） |
+| Bidirectional | Bidirectional search | 双向搜索（两棵树交替承担两种角色） |
+| C-space | Configuration Space | 定义距离、插值、采样与碰撞检查的配置空间 |
 
 ## 为什么重要
 
@@ -50,19 +52,41 @@ flowchart LR
   C -->|"是"| P["拼接两条子路径得到可行路径"]
 ```
 
+先尝试把随机样本加到活动树。若成功扩展，才让另一棵树贪心逼近同一个新增点；连接成功需通过运动有效性检查，两侧角色失败后交换。图 5 的 CONNECT 不是只判断两个端点有效。
+
 ## 主要技术路线
 
-- 两棵树分别以起点和终点为根；尝试把两棵树连接起来（文章表述）。
+- 原论文几何版本按固定最大步长扩展；把贪心 CONNECT 换成单步 EXTEND，则是不同的双树变体。
 - 与 [RRT](./rrt.md) 一样需要状态空间、碰撞检测与运动约束处理（见该页「部署要补上的东西」）。
-- 具体连接策略、复杂度与完备性性质**未在本页核对**，请以原始论文与 [OMPL](../entities/ompl.md) 文档为准。
+- §4 的概率完备性在其几何问题与可行路径等假设下成立，不是固定预算必成功。§5 的 PUMA 是机械臂模型规划，不是实机部署延迟。
 
 ## 工程实践与复用建议
 
-- **使用与检索入口：** 对照本页核心机制与关联实体节点，在实际工程与实验复现中按对应具体项目与源码入口核对参数与接口边界。
+- 分开记录精确解、近似解、超时。OMPL 的近似解路径不应直接当作已经满足任务终点。
+- 固定状态空间和运动验证器，记录步长 `range` 及碰撞检查分辨率；路径出来后另做平滑、时间参数化及执行约束复核。
+
+### 源码运行时序图
+
+以下是 [OMPL 1.7.0 固定源码](https://github.com/ompl/ompl/blob/eabb4d0f825666e4553a2ec0ecb9c7a5a33637dd/src/ompl/geometric/planners/rrt/src/RRTConnect.cpp) 的几何分支，未运行。
+
+```mermaid
+sequenceDiagram
+  participant S as solve
+  participant T as growTree
+  participant V as StateSpace / MotionValidator
+  participant P as ProblemDefinition
+  S->>T: 交替选择树，尝试向随机状态扩展
+  T->>V: 按 range 插值，检查有方向的运动有效性
+  T-->>S: Trapped / Advanced / Reached
+  S->>T: 成功扩展后，另一棵树重复向新增点推进
+  T-->>S: 抵达连接点或受阻
+  S->>P: 树连通且起终点配对有效时提交精确路径
+  S->>P: 未连通但有最佳近似状态时单独标记近似解
+```
 
 ## 局限与风险
 
-- **适用边界：** 本页归纳受限于所引用原始论文、文档或开源仓库在入库时点披露的实验范围与实现公开度，跨任务/跨平台外推需补充独立验证。
+- 双向几何插值不能直接用来满足不可逆动力学；有速度、加速度或非完整约束时，需要可验证的状态扩展器或另选规划器。越过狭窄通道的耗时不保证优于单树。
 
 ## 关联页面
 
@@ -74,6 +98,8 @@ flowchart LR
 - [RRT 家族选型对照](../comparisons/rrt-family-variants.md) — RRT / RRT-Connect / RRT* / Informed RRT* 并排对比
 
 ## 参考来源
+
+- [Kuffner 与 LaValle 论文及现代实现核对记录](../../sources/papers/rrt-connect-kuffner-lavalle-icra-2000.md)
 
 - [文章归档](../../sources/blogs/wechat_shenlan_rrt_rrt_star_explainer_2026-11-04.md)
 - [OMPL 库节点（README 列出 RRT-Connect）](../entities/ompl.md)

@@ -45,7 +45,7 @@ wiki/entities/paper-notebook-dijit-a-robotic-head-for-an-active-observer.md	2/3	
 wiki/entities/paper-notebook-dualthor-a-dual-arm-humanoid-simulation-platform.md	2/3	2/3	已有缺口记录	4	归档明确标记未通读	sources/papers/humanoid_pnb_dualthor.md#L3（归档记录：arXiv:2506.16012 官方页面已撤稿（withdrawn），无公开 PDF 或 HTML 正文可核对；仅保留既有摘要记录。）：归档明确标记未通读
 wiki/entities/paper-notebook-lightning-grasp-high-performance-procedural-gras.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践；未声明 original	
 wiki/entities/paper-notebook-okami-teaching-humanoid-robots-manipulation-skil.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、关联；未声明 original	
-wiki/entities/paper-notebook-one-policy-but-many-worlds-a-scalable-unified-po.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/repos/humanoid-motion-intelligence.md
+wiki/entities/paper-notebook-one-policy-but-many-worlds-a-scalable-unified-po.md	2/3	3/3	已补至满分	0		
 wiki/entities/paper-notebook-pyroki.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
 wiki/entities/paper-notebook-rgmp-s.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践；未声明 original	
 wiki/entities/paper-notebook-ultra-unified-multimodal-control-for-autonomous.md	1/3	1/3	待核对	6	缺阅读骨架：局限、关联；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/ultra_arxiv_2603_03279.md
@@ -369,12 +369,12 @@ wiki/entities/paper-sa-ego-005-ego4d-privacy-ethics-framework.md	2/3	2/3	已有�
 wiki/entities/paper-sa-ego-008-privacy-and-ethical-challenges-in-egocentric-dat.md	2/3	2/3	已有缺口记录	4	归档明确标记未通读	sources/papers/sun_awesome_ego_noarxiv_008_privacy-and-ethical-challenges-in-egocen.md#L3（归档记录：清单未附开放全文 PDF，原外链导向第三方新闻域名非论文全文。）：归档明确标记未通读
 wiki/entities/paper-sa-ego-009-smart-glasses-and-gdpr-europe-s-regulatory-crack.md	2/3	2/3	已有缺口记录	4	归档明确标记未通读	sources/papers/sun_awesome_ego_noarxiv_009_smart-glasses-and-gdpr-europe-s-regulato.md#L3（归档记录：外链为监管概览站点非学术全文论文，未获取正式公开全文 PDF。）：归档明确标记未通读
 wiki/entities/paper-sa-ego-025-leveraging-synthetic-data-for-enhancing-egocentr.md	2/3	3/3	已补至满分	0		
-wiki/entities/paper-sa-ego-027-touch-text-guided-controllable-generation-of-fre.md	2/3	2/3	已有缺口记录	4	归档明确标记未通读	sources/papers/sun_awesome_ego_noarxiv_027_touch-text-guided-controllable-generatio.md#L3（归档记录：该条目无可用开放全文 PDF 或受付费墙/反爬限制，仅保留清单级检索线索与摘要说明。）：归档明确标记未通读
+wiki/entities/paper-sa-ego-027-touch-text-guided-controllable-generation-of-fre.md	2/3	3/3	已补至满分	0		
 wiki/entities/paper-sa-ego-033-enact-evaluating-embodied-cognition-with-world-m.md	2/3	3/3	已补至满分	0		
 wiki/entities/paper-sa-ego-045-ma-egoqa-question-answering-over-egocentric-vide.md	2/3	3/3	已补至满分	0		
 wiki/entities/paper-sa-ego-054-ego-pmove-prompt-aware-mixture-of-view-experts-n.md	2/3	2/3	已有缺口记录	4	归档明确标记未通读	sources/papers/sun_awesome_ego_noarxiv_054_ego-pmove-prompt-aware-mixture-of-view-e.md#L3（归档记录：该条目无可用开放全文 PDF 或受付费墙/反爬限制，仅保留清单级检索线索与摘要说明。）：归档明确标记未通读
 wiki/entities/paper-sa-ego-062-in-the-eye-of-mllm-benchmarking-egocentric-video.md	2/3	3/3	已补至满分	0		
-wiki/entities/paper-sa-ego-063-learning-from-human-gaze-human-like-robot-social.md	2/3	2/3	已有缺口记录	4	归档明确标记未通读	sources/papers/sun_awesome_ego_noarxiv_063_learning-from-human-gaze-human-like-robo.md#L3（归档记录：该条目无可用开放全文 PDF 或受付费墙/反爬限制，仅保留清单级检索线索与摘要说明。）：归档明确标记未通读
+wiki/entities/paper-sa-ego-063-learning-from-human-gaze-human-like-robot-social.md	2/3	3/3	已补至满分	0		
 wiki/entities/paper-sa-ego-074-ego3s-select-strengthen-and-synchronize-for-effi.md	2/3	3/3	已补至满分	0		
 wiki/entities/paper-sa-ego-118-egooops-a-dataset-for-mistake-action-detection-f.md	2/3	3/3	已补至满分	0		
 wiki/entities/paper-sa-ego-119-error-detection-in-egocentric-procedural-task-vi.md	2/3	3/3	已补至满分	0		

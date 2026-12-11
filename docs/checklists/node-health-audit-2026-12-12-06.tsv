@@ -19,7 +19,7 @@ wiki/entities/zowi.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核�
 wiki/entities/zyzhan417-openfoam-expert-skill.md	2/3	2/3	待核对	4	未声明 original	
 wiki/formalizations/3d-coordinate-transforms-vision-robotics.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/vision_banana_arxiv_2604_20329.md
 wiki/formalizations/adjoint-sensitivity-analysis.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践、局限；未声明 original	
-wiki/formalizations/behavior-cloning-loss.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/imitation_learning.md、sources/blogs/seohong_behavioral_cloning_mystery.md
+wiki/formalizations/behavior-cloning-loss.md	1/3	3/3	已补至满分	0		
 wiki/formalizations/contact-complementarity.md	1/3	3/3	已补至满分	0		
 wiki/formalizations/damped-systems.md	2/3	3/3	已补至满分	0		
 wiki/formalizations/foundation-policy-alignment.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	
@@ -31,12 +31,12 @@ wiki/formalizations/symmetric-cone-programming.md	1/3	1/3	待核对	6	缺阅读�
 wiki/formalizations/tan-norm-rotation.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/zhou_2019_cvpr_continuity_rotation_representations.md
 wiki/formalizations/variational-objective.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	
 wiki/methods/adadelta.md	1/3	3/3	已补至满分	0		
-wiki/methods/adagrad.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/deep_learning_optimizers.md、sources/books/udl_book.md
-wiki/methods/adaptive-computed-torque-control.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
+wiki/methods/adagrad.md	1/3	3/3	已补至满分	0		
+wiki/methods/adaptive-computed-torque-control.md	2/3	3/3	已补至满分	0		
 wiki/methods/ams.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md、sources/papers/humanoid_rl_stack_42_catalog.md、sources/papers/bfm_awesome_ams_arxiv_2511_17373.md、sources/papers/bfm_awesome_41_catalog.md、sources/blogs/wechat_embodied_ai_lab_humanoid_rl_motion_survey.md、sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md、sources/papers/fddc_arxiv_2608_00500.md
 wiki/methods/bc-z.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/ted_xiao_embodied_three_eras_primary_refs.md
 wiki/methods/bfgs.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/second_order_optimizers.md
-wiki/methods/conjugate-gradient-method.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、关联；未声明 original	
+wiki/methods/conjugate-gradient-method.md	1/3	3/3	已补至满分	0		
 wiki/methods/contact-net.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/perception.md
 wiki/methods/dynamic-manipulation-mocap-hand-open-loop.md	2/3	2/3	待核对	4	未声明 original	
 wiki/methods/efgcl.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
@@ -44,7 +44,7 @@ wiki/methods/feedback-linearization-control.md	2/3	3/3	已补至满分	0
 wiki/methods/fuzzy-logic-control.md	2/3	3/3	已补至满分	0		
 wiki/methods/gaussian-process-control.md	2/3	3/3	已补至满分	0		
 wiki/methods/genetic-algorithm.md	2/3	3/3	已补至满分	0		
-wiki/methods/informed-rrt-star.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	
+wiki/methods/informed-rrt-star.md	1/3	3/3	已补至满分	0		
 wiki/methods/iterative-learning-control.md	2/3	3/3	已补至满分	0		
 wiki/methods/line-search-steepest-descent.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、关联；未声明 original	
 wiki/methods/mbpo.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/model_based_rl.md

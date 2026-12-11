@@ -2,9 +2,10 @@
 type: entity
 tags: [paper, humanoid, world-model, diffusion, locomotion, hmi-papers, humanoid-paper-notebooks]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2505.18780"
-venue: "HMI curated · Paper Notebooks"
+venue: "arXiv · 2026 v3"
+original: ../../sources/papers/fan-dreampolicy-arxiv-2505-18780v3.md
 related:
   - ../concepts/world-action-models.md
   - ../methods/dreamwaq.md
@@ -13,13 +14,14 @@ related:
   - ../queries/hmi-papers-coverage.md
   - ../overview/paper-notebook-category-05-locomotion.md
 sources:
+  - ../../sources/papers/fan-dreampolicy-arxiv-2505-18780v3.md
   - ../../sources/papers/hmi_p018_dreampolicy-humanoid-locomotion.md
   - ../../sources/papers/humanoid_pnb_one-policy-but-many-worlds-a-scalable-unified-po.md
   - ../../sources/repos/humanoid-motion-intelligence.md
 summary: "DreamPolicy / One Policy but Many Worlds（arXiv:2505.18780，HMI P018）：自回归扩散世界模型生成未来状态，goal-conditioned RL 学统一多地形人形行走策略。"
 ---
 
-# DreamPolicy（One Policy but Many Worlds，HMI P018）
+# DreamPolicy：可扩展人形行走的统一世界模型策略 / A Unified World-model Policy for Scalable Humanoid Locomotion
 
 **One Policy but Many Worlds / DreamPolicy**（[arXiv:2505.18780](https://arxiv.org/abs/2505.18780)，[项目页](https://dreampolicy.github.io/)）收录于 HMI **P018**。本页为该 arXiv 的**唯一详情节点**（同时承接 Paper Notebooks 占位名）。
 
@@ -44,7 +46,7 @@ summary: "DreamPolicy / One Policy but Many Worlds（arXiv:2505.18780，HMI P018
 
 ## 核心原理
 
-title: "DreamPolicy: A Unified World-model Policy for Scalable Humanoid Locomotion" track: "世界模型VLA与Agent"
+v3 §3–4：在多个地形上先训练专门的专家，收集轨迹以训练条件扩散去噪器。去噪器在当前局部高程和运动历史的条件下预测未来身体状态。单一策略用预测作为目标；训练奖励同时包括首帧追踪、基于预测转换训练的 AMP 风格项与常规机体正则。
 
 ```mermaid
 flowchart LR
@@ -59,10 +61,10 @@ flowchart LR
 把核心原理落成两阶段可核对的流水线：
 
 1. **多地形专家数据采集**：对每类地形先用专家（含奖励工程）采集示范数据——这一步仍需专家与奖励。
-2. **自回归扩散世界模型训练**：用专家数据训练自回归扩散 WM，学会生成未来身体状态轨迹（AMP 判别器约束长时风格）。
+2. **自回归扩散世界模型训练**：用专家数据训练自回归扩散 WM，学会生成未来身体状态轨迹；AMP 判别器属于后续策略训练，并非扩散模型重建损失。
 3. **未来状态生成**：WM 生成未来状态作为参考，输出的是状态而非最终力矩，保留低层纠偏空间。
 4. **goal-conditioned RL 统一策略**：以生成的未来状态为目标条件，学一个统一跟踪策略覆盖多地形，减少混合地形的重复奖励工程。
-5. **异步部署**：控制约 50 Hz、感知/生成约 20 Hz 异步运行，生成必须可丢弃并重规划。
+5. **异步部署**：控制 50 Hz、感知约 20 Hz，论文另报约 20 ms 推理延迟；从异步缓冲取最新观测。
 
 一句话读法：要点是「生成状态参考 + 统一跟踪」，不是消灭前期专家。
 
@@ -70,8 +72,8 @@ flowchart LR
 
 | 检查项 | 建议 |
 |--------|------|
-| 开源 | 截至策展日项目页未见训练代码入口（待再核） |
-| 频率 | 控制约 50 Hz、感知/生成约 20 Hz 的异步部署 |
+| 开源 | 论文与项目页未见可核验的官方训练入口 |
+| 频率 | 实机 50 Hz 控制和约 20 Hz 感知，不能把 20 ms 推理耗时换算成部署控制频率 |
 | 对照 | 与去噪世界模型 loco（P017）分开比较问题接口 |
 
 ## 源码运行时序图
@@ -80,20 +82,21 @@ flowchart LR
 
 ## 实验与评测读法
 
-- 关注未见地形相对蒸馏基线的提升，以及生成延迟是否进入内环。
-- 固定专家数据预算做消融，才能说明世界模型而非数据拼接在起作用。
+- 表 1 是未见地形的**仿真**：坡桥成功率 92.77% 对蒸馏 65.48%，相差 27.29 个百分点；波浪和坡度两法均为 100%。成功率数完整通过；完成率量跌倒前走过的距离比例，不是同一指标。
+- 表 2 的楼梯加崎岖地形，成功率为 88.46% 对 50.48%，相差 37.98 个百分点。图 5 的规模消融比较 5M 至 75M 条转换，不是 75M 个场景。
+- §5.2 的 G1 实验是楼梯、坡道、间隙等**定性真机展示**。机载感知用 FAST-LIO2，计算量较大的模型推理放在外部电脑；不能外推为全部机载部署或真机成功率。
 
 ## 结论
 
 **DreamPolicy 的要点是「生成状态参考 + 统一跟踪」，不是消灭前期专家。**
 
 - 专家与奖励仍在数据采集阶段存在。
-- 异步生成必须可丢弃重规划。
+- 部署用异步缓冲隔开感知、推理与控制；论文未给出通用的端到端时延保证。
 - 本页是 arXiv:2505.18780 唯一节点。
 
 ## 局限与风险
 
-- 自回归生成误差会累积。
+- 附录 E：高程编码仅为 MLP，统一策略不直接观测地形，而是依赖预测轨迹。陡变地形与未预见扰动下仍可能无法及时修正落脚。
 - 开源边界可能变化，部署前再核项目页。
 
 ## 与其他工作对比
@@ -114,6 +117,8 @@ flowchart LR
 - [HMI 论文导读](../queries/hmi-papers-coverage.md)
 
 ## 参考来源
+
+- [v3 原文核对与版本说明](../../sources/papers/fan-dreampolicy-arxiv-2505-18780v3.md)
 
 - [hmi_p018_dreampolicy-humanoid-locomotion.md](../../sources/papers/hmi_p018_dreampolicy-humanoid-locomotion.md)
 - [humanoid_pnb_one-policy-but-many-worlds-a-scalable-unified-po.md](../../sources/papers/humanoid_pnb_one-policy-but-many-worlds-a-scalable-unified-po.md)

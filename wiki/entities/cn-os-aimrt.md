@@ -2,13 +2,17 @@
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project, runtime, ros2]
 status: complete
-updated: 2026-09-23
+updated: 2026-12-12
 related:
   - ./agibot-aimdk-x2.md
   - ./cn-os-agibot-x2-urdf.md
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+project_id: aimrt
+code: https://github.com/AimRT/AimRT
+original:
+  - ../../sources/repos/aimrt.md
 sources:
   - ../../sources/repos/aimrt.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
@@ -59,7 +63,7 @@ flowchart TB
 |------|------|
 | 机构 | 智元机器人（AgiBot） |
 | 许可 | Mulan PSL v2 |
-| GitHub | <https://github.com/AimRT/AimRT>（~1400 stars，cpp20） |
+| GitHub | <https://github.com/AimRT/AimRT>（本页核对固定提交，非实时统计） |
 | 文档 | <https://docs.aimrt.org/> · <https://aimrt.org/> |
 | 设计重点 | 资源管控、异步编程、部署配置的现代 C++ 实现 |
 | 扩展性 | 全面插件开发接口；兼容 ROS 2 / HTTP / gRPC |
@@ -141,3 +145,7 @@ sequenceDiagram
 
 - [AimRT 发布说明](https://docs.aimrt.org/release_notes/index.html)
 - [AimDK X2 官方文档](https://x2-aimdk.agibot.com/zh-cn/latest/index.html)
+
+## 一手源码核对（2026-12-12）
+
+本页使用 [固定提交 `a44d0589`](https://github.com/AimRT/AimRT/tree/a44d058990f39ebaf3dc66d0b156534a8e8ef9e6)；许可证为 Mulan PSL v2。代码与依赖范围详见归档，未运行。

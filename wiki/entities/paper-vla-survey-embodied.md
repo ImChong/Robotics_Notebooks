@@ -2,9 +2,10 @@
 type: entity
 tags: ["paper", "survey", "vla", "embodied-ai", "hmi-papers"]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2405.14093"
-venue: "HMI curated · 2024"
+venue: "IEEE TNNLS Early Access · 2026"
+original: ../../sources/papers/ma-vla-survey-arxiv-2405-14093v8.md
 summary: "VLA Survey（HMI P071）：系统梳理具身 VLA 的数据、架构、训练与评测维度，便于把「通才策略」主张拆成可比较的技术选择。"
 related:
   - ../methods/vla.md
@@ -13,13 +14,14 @@ related:
   - ../methods/pi0-policy.md
   - ../entities/humanoid-motion-intelligence.md
 sources:
+  - ../../sources/papers/ma-vla-survey-arxiv-2405-14093v8.md
   - ../../sources/papers/hmi_p071_vla-survey-embodied.md
   - ../../sources/repos/humanoid-motion-intelligence.md
 ---
 
 # VLA Survey（HMI P071）
 
-**VLA Survey**（*A Survey on Vision-Language-Action Models for Embodied AI*，2024，[arXiv:2405.14093](https://arxiv.org/abs/2405.14093)）收录于具身智能研究室 [论文与项目总索引](https://github.com/RealXiaoze/humanoid-motion-intelligence/blob/main/%E8%AE%BA%E6%96%87%E4%B8%8E%E9%A1%B9%E7%9B%AE/README.md) **P071**，主分类为 **世界模型、VLA与Agent**。本页为本库独立详情节点（编译自策展解读与公开元数据，非原文镜像）。
+**VLA Survey**（*A Survey on Vision-Language-Action Models for Embodied AI*，[arXiv:2405.14093v8](https://arxiv.org/abs/2405.14093v8)，2024 首发、2026 修订）收录于具身智能研究室 [论文与项目总索引](https://github.com/RealXiaoze/humanoid-motion-intelligence/blob/main/%E8%AE%BA%E6%96%87%E4%B8%8E%E9%A1%B9%E7%9B%AE/README.md) **P071**，主分类为 **世界模型、VLA与Agent**。本页按作者 v8 归纳，HMI 为策展入口。
 
 ## 一句话定义
 
@@ -54,16 +56,19 @@ sources:
 
 只要系统同时出现视觉、语言和机器人，就容易被统称为VLA。这篇综述的最大作用是把研究分成三条线：支撑VLA的组件，直接预测低层动作的control policy，以及把长指令拆成子任务的task planner。一个系统可以同时包含后两者，但评估指标、数据和实时性要求完全不同。
 
-### 流程直觉
+### 三条研究线与执行关系
 
 ```mermaid
 flowchart LR
-  A["问题 / 数据 / 观测"] --> B["VLA Survey"]
-  B --> C["控制 / 策略 / 数据产物"]
-  C --> D["评测或真机闭环"]
+    R["VLA 研究分类"] --> C["组件：视觉、语言、动力学等"]
+    R --> L["低层策略：预测身体动作"]
+    R --> H["高层规划：生成可执行子任务"]
+    H -->|层级系统中给条件| L
+    C -->|支持| L
+    C -->|支持| H
 ```
 
-模块边界与符号定义以原文为准；上图只固定阅读骨架。
+§III 把动作策略和支持它的组件分开；§IV 将规划器分为整体式与模块式，后者再区分语言与代码接口。分类不是强制每个系统都串接两套模型。
 
 ## 工程实践
 
@@ -77,23 +82,17 @@ flowchart LR
 
 ## 源码运行时序图
 
-**不适用**（综述）。若后续官方发布可运行训练/推理入口，应补 `sources/repos/` 并更新本图。
+**不适用。** [作者索引](https://github.com/yueen-ma/Awesome-VLA) 是参考资料，不是本文的统一策略或基准执行器。
 
 ## 实验与评测读法
 
-- 把「仿真指标 / 真机证据 / 仅项目演示」分开记账。
-- 对照同组相邻工作（见关联页面）时，对齐任务定义与观测接口，再比成功率。
-- 综述类条目关注分类框架与缺口，不把引用列表当作选型排名。
+- §V 分开归类真机数据与基准、仿真数据与评测、自动采集、人类数据、规划基准与具身问答。不能把数据规模或对话正确率直接读成机器人任务成功率。
+- 例如表 VII 的 EmbodiedQA 要求主动探索，在候选答案上算准确率；OpenEQA 的表项使用开放答案及大模型评分。在这个表中是否探索、反馈来源与评分函数并不统一，数字不直接可比。
+- 仿真回合可以定位失败阶段，但还需分别在实际机体上验证动作跟踪、控制周期和异常恢复；综述并未统一重跑引用工作。
 
 ## 结论
 
-**VLA Survey 应作为 HMI「世界模型、VLA与Agent」线上的独立知识节点阅读：先抓住其真正改变的问题接口，再决定是否进入复现或对比实验。**
-
-- 核心贡献是问题表达或管线接口，而不只是单一网络结构名。
-- 开源状态：综述。
-- 与本库已有相邻页交叉阅读，避免重复造页。
-- 数值、消融与许可以一手来源为准；本页是编译索引。
-- 若官方后续补齐代码/数据，应回写 `sources/` 与本节开源字段。
+先分清楚报告的是低层动作、可验证子任务，还是支撑模型的组件，再读相应数据与评测；「同属 VLA」不足以推出输出接口和使用条件相同。
 
 ## 局限与风险
 
@@ -120,6 +119,8 @@ flowchart LR
 - [π0-policy](../methods/pi0-policy.md)
 
 ## 参考来源
+
+- [v8 原文核对与版本说明](../../sources/papers/ma-vla-survey-arxiv-2405-14093v8.md)
 
 - [sources/papers/hmi_p071_vla-survey-embodied.md](../../sources/papers/hmi_p071_vla-survey-embodied.md)
 - [sources/repos/humanoid-motion-intelligence.md](../../sources/repos/humanoid-motion-intelligence.md)

@@ -2,7 +2,7 @@
 type: concept
 tags: [humanoid, vla, cognition, reliability, safety, long-horizon, world-model, memory, deployment]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
 related:
   - ../overview/humanoid-eight-capabilities-technology-map.md
   - ../overview/humanoid-rl-motion-control-body-system-stack.md
@@ -18,6 +18,7 @@ related:
   - ../entities/isaac-gr00t.md
   - ../entities/humanoid-robot.md
   - ../tasks/balance-recovery.md
+original: ../../sources/blogs/wechat_huang_coin_humanoid_seven_year_gap_2026-09-20.md
 sources:
   - ../../sources/blogs/wechat_huang_coin_humanoid_seven_year_gap_2026-09-20.md
 summary: "人形 VLA 已会抓会走，但距「七岁过马路」式有限自主仍缺持续感知、情境常识、长时记忆、因果推理、失败恢复、风险表达与社会边界；compound reliability 与三支柱（记忆+世界模型+可验证安全）是部署真瓶颈。"
@@ -29,7 +30,7 @@ summary: "人形 VLA 已会抓会走，但距「七岁过马路」式有限自�
 
 ## 一句话定义
 
-**人形认知可靠性鸿沟**：人形 VLA 已会抓会走，但距「七岁过马路」式有限自主仍缺持续感知、情境常识、长时记忆、因果推理、失败恢复、风险表达与社会边界；compound reliability 与三支柱（记忆+世界模型+可验证安全）是部署真瓶颈。
+**人形认知可靠性鸿沟**是原文的工程类比，不是一种行业分级：人形 VLA 已会抓会走，但距「七岁过马路」式有限自主仍缺持续感知、情境常识、长时记忆、因果推理、失败恢复、风险表达与社会边界；compound reliability 与三支柱（记忆+世界模型+可验证安全）是部署真瓶颈。
 
 ## 英文缩写速查
 
@@ -47,7 +48,7 @@ summary: "人形 VLA 已会抓会走，但距「七岁过马路」式有限自�
 - **Demo 错位：** 短视频里流畅抓取 ≠ 家庭/养老场景 **连续数周** 可靠工作。
 - **风险不对称：** 把塑料杯递给成人 vs 把热咖啡递给幼儿 — 动作形式相似，**责任完全不同**；缺「情境中的意义」比缺像素更致命。
 - **规则不保证世界：** 司机分心、遮挡、他人误判 — 机器人须假设 **世界不会因我学会规则就配合运行**。
-- **compound 可靠性：** 100 步各 99% 成功率 → 整体仅 **~36.6%**；要整体 90% 需每步 **~99.9%**（见下文公式）。
+- **compound 可靠性：** 若已完成前序步骤时，各下一步的条件成功率皆为 99%，且任务要求一次串行全部完成，则 100 步整体约 36.6%。不要相乘孤立技能的边际测试成功率（见下文）。
 
 ## 核心原理
 
@@ -91,14 +92,18 @@ VLA 进展样例（科普层，以官方为准）：[Gemini Robotics](../entitie
 
 ### Compound reliability
 
-设任务含 $n$ 个独立步骤，每步成功率 $p$，则一次完整成功概率：
+设 (S_i) 为第 (i) 步成功，整项任务要求全部步骤成功。概率乘法公式给出：
 
-$$P_{\text{task}} = p^n$$
+$$P_{	ext{task}} = prod_{i=1}^{n} P(S_i mid S_1,ldots,S_{i-1}).$$
 
-| $n$ | $p$ | $P_{\text{task}}$ |
+若各步在前序成功时的条件成功率均为 (p)（独立且同分布是一个特例），才简化为下表的 (p^n)：
+
+| 步数 | 每步条件成功率 | 一次整项成功率 |
 |-----|-----|-------------------|
-| 100 | 0.99 | **~36.6%** |
-| 100 | 0.999 | **~90.5%** |
+| 100 | 0.99 | **约 36.6%** |
+| 100 | 0.999 | **约 90.5%** |
+
+这是原文中的数量级示例，不是真机数据。遮挡、夹持状态与恢复路径都会改变后续步骤的条件成功率；有重试时，以计入重试、超时和接管的整回合结果为准。
 
 家庭任务还有变房间、变物体、变成员与开放目标 — **下一阶段竞争焦点** 是从演示成功推进到 **连续数周稳定工作**。
 

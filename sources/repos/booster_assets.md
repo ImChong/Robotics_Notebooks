@@ -18,3 +18,10 @@
 ## 对 wiki 的映射
 
 - [wiki/entities/cn-os-booster-assets.md](../../wiki/entities/cn-os-booster-assets.md)
+
+## 固定官方原始资料
+
+- **提交：** [`12a97516f57469078707afb587a5f84c1cb110d1`](https://github.com/BoosterRobotics/booster_assets/tree/12a97516f57469078707afb587a5f84c1cb110d1)
+- **通读：** 已完成
+- **核对范围：** 完整 README、LICENSE、本体及动作目录、Python 包入口与关节表。只核对公开包的模型与数据契约；不评估网格质量、惯量、碰撞或真机可用性。
+- **许可：** BSD-3-Clause

@@ -1,12 +1,16 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+project_id: booster-deploy
+code: https://github.com/BoosterRobotics/booster_deploy
+original:
+  - ../../sources/repos/booster_deploy.md
 sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/booster_deploy.md
@@ -38,6 +42,8 @@ institutions:
 
 ## 核心原理
 
+启动脚本先导入并解析已注册的任务配置，再为 MuJoCo 或 ROS 2 真机建立控制器。两条路径使用相同的策略封装，但状态和关节命令经不同通道。
+
 | 字段 | 内容 |
 |------|------|
 | 机构 | 加速进化 |
@@ -46,14 +52,12 @@ institutions:
 
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `booster_deploy` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+- 对同一关节顺序和初始状态做仿真验证，检查模型的观测维度、动作缩放、策略周期与硬件配置是否一致。后缀选择 TorchScript 或 ONNX，ONNX 路径使用 CPU provider；模型能加载不能说明控制接口一致。
+- DDS 真机通道与 MuJoCo 进程内状态是不同数据路径；分别检查观测到命令的耗时。固定 README 的前置表写固件 ≥1.7.2，而后文写 ≥1.4，不能据此认定某旧固件可用。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+- 本页只做静态核对。模式切换和退出行为还依赖固件提供对应接口；不把演示命令当作真机验收。
 
 ## 源码运行时序图
 
@@ -120,3 +124,7 @@ sequenceDiagram
 ## 推荐继续阅读
 
 - [加速进化 官方组织](https://github.com/BoosterRobotics)
+
+## 一手源码核对（2026-12-12）
+
+本页使用 [固定提交 `7bb1462e`](https://github.com/BoosterRobotics/booster_deploy/tree/7bb1462e2ac742eba5c01659b815e2e99fbe617f)；许可证为 Apache-2.0（附第三方许可说明）。代码与依赖范围详见归档，未运行。

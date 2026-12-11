@@ -1,12 +1,16 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+project_id: booster-train
+code: https://github.com/BoosterRobotics/booster_train
+original:
+  - ../../sources/repos/booster_train.md
 sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/booster_train.md
@@ -38,6 +42,8 @@ institutions:
 
 ## 核心原理
 
+先把参考动作变成 Isaac Lab 能读取的轨迹，再由 T2、T1 或 K1 的注册任务选择观测、奖励及执行器配置。训练和回放是不同入口；回放脚本负责导出模型，不是训练产物一生成就自动上线。
+
 | 字段 | 内容 |
 |------|------|
 | 机构 | 加速进化 |
@@ -46,14 +52,12 @@ institutions:
 
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `booster_train` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+- 固定版本 README 标明 Isaac Lab 2.3.2 / Isaac Sim 5.1.0；先核对资产和 CSV 的关节顺序与采样率，再转换成含关节和刚体轨迹的 NPZ。
+- 在训练与仿真回放之间固定关节映射、动作缩放和策略周期；训练时延随机化的物理步与策略更新步不可混用。README 的 T2 示例按 5 ms 物理步、4 倍降采样说明 50 Hz 策略和 0–40 ms 延时。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+- 这不是固件，也不是已验收的真机策略。仿真执行器侧等效惯量与真机电机侧用量不同，不能直接搬用训练参数。
 
 ## 源码运行时序图
 
@@ -86,7 +90,7 @@ sequenceDiagram
     end
     PL->>RUN: runner.load(checkpoint)
     PL->>PL: export_policy_as_jit / export_policy_as_onnx 写入 exported/
-    PL->>ENV: 非 headless 时 env.step(policy(obs)) 回放
+    PL->>ENV: env.step(policy(obs)) 回放（headless 且不录屏时导出即退出）
 ```
 
 图依据：BoosterRobotics/booster_train@83037fd，读过 `README.md`、`scripts/rsl_rl/{train,play}.py`、`scripts/csv_to_npz.py`、`source/booster_train/booster_train/tasks/__init__.py`、`tasks/manager_based/beyond_mimic/robots/t2/motion_tracking/{__init__,env_cfg,tracking_env_cfg}.py`、`tasks/manager_based/beyond_mimic/mdp/commands.py`。训练步内部的奖励、事件与课程细节（`mdp/rewards.py`、`events.py`、`terminations.py`、执行器 `assets/robots/actuator.py`）未逐行读，仅按 `OnPolicyRunner` 通用流程概括；T1/K1 任务注册文件未读，仅以 T2 为例。
@@ -109,3 +113,7 @@ sequenceDiagram
 ## 推荐继续阅读
 
 - [加速进化 官方组织](https://github.com/BoosterRobotics)
+
+## 一手源码核对（2026-12-12）
+
+本页使用 [固定提交 `83037fde`](https://github.com/BoosterRobotics/booster_train/tree/83037fde138c49cd8d6459a4b592538e6e979ffb)；许可证为 Apache-2.0（附第三方许可说明）。代码与依赖范围详见归档，未运行。

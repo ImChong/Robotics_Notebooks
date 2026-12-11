@@ -2,16 +2,17 @@
 type: entity
 tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 venue: "AAAI 2026"
-summary: "Releases the GazeNav dataset with synchronized wearable eye-tracking, RGB footage and robot navigation trajectories"
+project_id: gaze2nav
+code: https://github.com/Polluxiaga/Gaze2Nav
+summary: "Gaze2Nav 从第一视角预测人类注视，匹配并保留显著行人的实例掩码，再结合 RGB 预测人类未来路点。论文结果来自人类轨迹离线评测，并非真机避碰验证。"
 related:
   - ../entities/awesome-egocentric-vision.md
   - ../overview/sun-awesome-ego-technology-map.md
-  - ../methods/vla.md
-  - ../methods/imitation-learning.md
-  - ../tasks/manipulation.md
-  - ../tasks/teleoperation.md
+  - ../methods/behavior-cloning.md
+  - ../methods/robot-navigation-workflow.md
+  - ../methods/smooth-navigation-path-generation.md
 original:
   - ../../sources/papers/sun_awesome_ego_noarxiv_063_learning-from-human-gaze-human-like-robo.md
 sources:
@@ -20,102 +21,91 @@ sources:
   - ../../sources/repos/awesome-egocentric-vision.md
 ---
 
-# Learning from Human Gaze
+# Gaze2Nav / 从人类注视学习密集人群导航
 
-**Learning from Human Gaze: Human-like Robot Social Navigation in Dense Crowds** 收录于 [Awesome Egocentric Vision](https://github.com/sun254667/awesome-egocentric-vision) **第 063/249** 篇，分组 **25 Gaze Attention & Intention Prediction**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+**Learning from Human Gaze: Human-like Robot Social Navigation in Dense Crowds**，Zhecheng Yu、Yan Lyu 等，AAAI 2026，18728–18736 页。对应 Awesome Egocentric Vision 编号 063/249。
 
 ## 一句话定义
 
-Releases the GazeNav dataset with synchronized wearable eye-tracking, RGB footage and robot navigation trajectories
+先预测人会看向哪里，再识别值得关注的行人，把语义掩码和画面一起交给路点预测器。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| Ego | Egocentric Vision | 第一人称可穿戴视角感知 |
-| HOI | Hand–Object Interaction | 手–物交互理解 |
-| VLA | Vision-Language-Action | 视觉–语言–动作策略 |
-| VLM | Vision-Language Model | 视觉–语言模型 |
+|---|---|---|
+| BC | Behavior Cloning | 从示范拟合未来运动 |
+| UWB | Ultra-Wideband | 采集受试者二维位置 |
+| ADE | Average Displacement Error | 预测各步与人类轨迹位置的平均距离 |
+| FDE | Final Displacement Error | 末端一步的位置误差 |
+| KL | Kullback–Leibler Divergence | 约束注视与动作网络的注意力分布 |
 
 ## 为什么重要
 
-- Releases the GazeNav dataset with synchronized wearable eye-tracking, RGB footage and robot navigation trajectories
-- 想横向对照同一分组的其他工作，可以从 [Awesome Egocentric Vision 技术地图](../overview/sun-awesome-ego-technology-map.md) 逐条展开。
-- 顺着列表实体 [Awesome Egocentric Vision](../entities/awesome-egocentric-vision.md) 与下方关联的方法 / 任务页，可以接回对应的学习主线。
+人群中的注意力会随情境而变：跟随、超越和横穿并非同一类视觉决策。把注视点和可追踪的行人实例分开，可在短暂转移注视后仍保留尚可见的重要对象，而不是只输入一个热图。
 
-## 核心信息
+## 核心机制
 
-| 字段 | 内容 |
-|------|------|
-| 编号 | 063/249 |
-| 分组 | 25 Gaze Attention & Intention Prediction |
-| 出处 | AAAI 2026 |
-| 论文 | <https://ojs.aaai.org/index.php/AAAI/article/view/38941> |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-Releases the GazeNav dataset with synchronized wearable eye-tracking, RGB footage and robot navigation trajectories
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
-
-### 清单定位与阅读导航
+- GazeNav 将 4 名参与者在校园及 4 条街道的第一视角画面、眼动与 UWB 人类轨迹同步到 5 Hz。表 1 总计 103.54 分钟、约 8.35 km；93.5% 的注视落在行人上（注视计数口径）。
+- 用近帧 RGB 与过去的注视图预测当前注视位置，将落入跟踪实例掩码的行人标为显著。若过去短窗内显著且仍可见，也保留在二值显著图中。
+- 规划器以 RGB 和语义显著图预测后续路点。论文分别训练两个模块，用注意力 KL 正则在注视预测和动作规划之间传递信号，评测按轨迹作 80/20 切分。
 
 ```mermaid
 flowchart LR
-  LIST["Awesome Egocentric Vision (063/249)<br/>分组: 25 Gaze Attention & Intention Prediction"] --> NODE["Learning from Human Gaze<br/>(AAAI 2026)<br/>要点: Releases the GazeNav dataset with synchronized wearable…"]
-  NODE --> MAP["Egocentric Vision 技术地图"]
-  NODE --> REL["VLA / 模仿学习 / 操作与遥操作"]
-  NODE --> ORIG["原文 / 项目页<br/>(方法与实验核对入口)"]
+    A["近帧 RGB 和过去注视图"] --> B["Gaze Predictor"]
+    B --> C["当前注视位置"]
+    D["行人实例跟踪掩码"] --> E["命中掩码和短窗保留"]
+    C --> E
+    E --> F["语义显著图"]
+    F --> G["结合 RGB 预测未来路点"]
 ```
 
-## 评测与指标
+## 评测与对比
 
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://ojs.aaai.org/index.php/AAAI/article/view/38941) 为准。
-- 横向对照请回到 [技术地图](../overview/sun-awesome-ego-technology-map.md) 同分组条目。
-
-## 与其他工作对比
-
-- 本页 **不做** 与具体基线的逐项数值对比；同分组的横向对照请回到 [技术地图](../overview/sun-awesome-ego-technology-map.md) 的 **25 Gaze Attention & Intention Prediction** 分组逐条展开。
-- 如果站内已经有这篇的深读页（含机构、实验表与源码运行时序图），请以那一页为准；本页只保留清单要点。
-- 与清单内相邻条目孰优孰劣，本页不下结论：Awesome Highlights 可能滞后于论文最新版本，差异应以各自原文的问题设定与评测口径为准。
-
-## 结论
-
-**这一页能给你的是「Learning from Human Gaze」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
-
-- 可确证的只有清单坐标：分组 **25 Gaze Attention & Intention Prediction**，以及 Highlights 点出的问题设定；本页不自行推导新结论。
-- 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
-- 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
+- 表 2：Gaze2Nav 相对 ViNT+CGL，ADE **0.3005 → 0.2541**（-15.4%），FDE **0.6994 → 0.6536**，Fréchet 距离 **0.7774 → 0.7124**。这是对记录中人类轨迹的离线预测误差。
+- 表 4：显著行人掩码 **F1 0.8755**，直接预测掩码的对照 **0.5739**，不能把这个 F1 写成真机避碰率。表 3 分别报告跟随、超越、横穿的 ADE。
+- 图 7 展示预测和注意图；它不能替代部署的碰撞、让行及停机统计。论文结尾把物理机器人部署列为后续工作。
 
 ## 工程实践
 
-- **复现边界：** 本页作为策展清单索引节点，未独立公开可运行官方源码入口（见下方核查说明）；若官方后续发布可运行代码仓再补充入口分析。
+作者仓库版本 [d4e4878](https://github.com/Polluxiaga/Gaze2Nav/tree/d4e4878f16f54fc52321042de3be7b4292e20234) 已核对。仓库要求准备逐帧 JPG、实例掩码 CSV、注视与轨迹等 PKL；未见随仓数据或权重及根目录许可证。定位输入必须有同步与坐标定义；别把真实人类轨迹采集误读为机器人测试。
 
 ### 源码运行时序图
 
-**不适用**：该条目清单与可公开访问的论文信息均未提供可独立运行与核验的官方开源代码仓库入口。
+```mermaid
+sequenceDiagram
+    participant T as run_deep_sort.py
+    participant S as create_data_splits.py
+    participant P as train.py
+    participant D as ObsDataset 或 ActDataset
+    participant L as train_eval_loop
+    T->>T: 检测和追踪行人以导出逐帧掩码
+    S->>S: 生成按轨迹划分的名称列表
+    P->>D: 读取划分列表、画面与对应轨迹产物
+    alt ifgenerate
+        P->>P: 载入对应模型并生成注视等中间产物
+    else 训练或评测
+        P->>L: 根据 method 传入观测模型或行动模型
+    end
+```
 
-## 常见误区与局限
-1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
-2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+## 局限与风险
+
+参与者仅 4 名，切分单位是轨迹而非人群或城市；预测误差小不保证闭环通过，掩码跟踪失误也会传递。源码只静态核查，未训练、未部署。
+
+## 结论
+
+该方法可用于研究怎样把隐含注视线索变成可检查的运动条件，但安全验收仍须独立做真实机器人闭环。
 
 ## 关联页面
 
-- 列表实体：[Awesome Egocentric Vision](../entities/awesome-egocentric-vision.md)
-- 技术地图：[Awesome Egocentric Vision 技术地图](../overview/sun-awesome-ego-technology-map.md)
-- 方法/任务：[vla.md](../methods/vla.md)、[manipulation.md](../tasks/manipulation.md)
+- [行为克隆](../methods/behavior-cloning.md) · [机器人导航工作流](../methods/robot-navigation-workflow.md) · [平滑导航轨迹](../methods/smooth-navigation-path-generation.md)
+- [Awesome Egocentric Vision 技术地图](../overview/sun-awesome-ego-technology-map.md)
 
 ## 参考来源
 
-- [`sources/papers/sun_awesome_ego_noarxiv_063_learning-from-human-gaze-human-like-robo.md`](../../sources/papers/sun_awesome_ego_noarxiv_063_learning-from-human-gaze-human-like-robo.md) — 本条目策展摘录
-- [`sources/papers/sun_awesome_ego_catalog.md`](../../sources/papers/sun_awesome_ego_catalog.md) — 列表总表
-- [`sources/repos/awesome-egocentric-vision.md`](../../sources/repos/awesome-egocentric-vision.md)
-- 论文：<https://ojs.aaai.org/index.php/AAAI/article/view/38941>
+- [原文及固定源码核对](../../sources/papers/sun_awesome_ego_noarxiv_063_learning-from-human-gaze-human-like-robo.md)
+- [AAAI 会议页](https://ojs.aaai.org/index.php/AAAI/article/view/38941)
 
 ## 推荐继续阅读
 
-- [Awesome Egocentric Vision 仓库](https://github.com/sun254667/awesome-egocentric-vision)
-- [原文](https://ojs.aaai.org/index.php/AAAI/article/view/38941)
+- 对照原文图 5–7 与表 2–4，区分向谁看、怎么预测路径，以及是否实际执行。

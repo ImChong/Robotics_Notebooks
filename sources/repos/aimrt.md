@@ -41,3 +41,10 @@
 
 - [wiki/entities/cn-os-aimrt.md](../../wiki/entities/cn-os-aimrt.md)
 - 交叉：[wiki/entities/agibot-aimdk-x2.md](../../wiki/entities/agibot-aimdk-x2.md)、[wiki/overview/china-domestic-embodied-opensource-76-companies-technology-map.md](../../wiki/overview/china-domestic-embodied-opensource-76-companies-technology-map.md)
+
+## 固定官方原始资料
+
+- **提交：** [`a44d058990f39ebaf3dc66d0b156534a8e8ef9e6`](https://github.com/AimRT/AimRT/tree/a44d058990f39ebaf3dc66d0b156534a8e8ef9e6)
+- **通读：** 已完成
+- **核对范围：** 英文 README（Brief、Document）、LICENSE 及 CLI 启动和核心生命周期入口；插件、模块管理器的逐层调用沿用同一版本既有源码核查。未运行程序，未把中间件支持解释为实时期限。
+- **许可：** Mulan PSL v2

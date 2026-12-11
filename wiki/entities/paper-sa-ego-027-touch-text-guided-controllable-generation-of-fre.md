@@ -2,9 +2,13 @@
 type: entity
 tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 venue: "ICLR 2026"
-summary: "Proposes the free-form HOI generation task, constructing the large-scale WildO2 3D HOI dataset"
+project_id: touch-freeform-hoi
+arxiv: "2510.14874"
+project: https://guangyid.github.io/hoi123touch/
+code: https://github.com/guangyid/TOUCH_release
+summary: "TOUCH 以物体几何和细粒度文字为条件生成非固定抓握的静态三维手物姿态；公开仓库提供 WildO2 可视化，不等于发布生成器训练代码。"
 related:
   - ../entities/awesome-egocentric-vision.md
   - ../overview/sun-awesome-ego-technology-map.md
@@ -20,103 +24,88 @@ sources:
   - ../../sources/repos/awesome-egocentric-vision.md
 ---
 
-# TOUCH
+# TOUCH / 文字引导的自由形式手物交互生成
 
-**TOUCH: Text-Guided Controllable Generation of Free-Form Hand-Object Interactions** 收录于 [Awesome Egocentric Vision](https://github.com/sun254667/awesome-egocentric-vision) **第 027/249** 篇，分组 **22 Hand-Object Interaction & Fine-grained Activity**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+**TOUCH: Text-Guided Controllable Generation of Free-Form Hand-Object Interactions**，Guangyi Han、Wei Zhai、Yuhang Yang、Yang Cao、Zheng-Jun Zha，中国科学技术大学；ICLR 2026。对应 Awesome Egocentric Vision 编号 027/249。
 
 ## 一句话定义
 
-Proposes the free-form HOI generation task, constructing the large-scale WildO2 3D HOI dataset
+给定细粒度接触文字和物体几何，生成一帧三维手姿态，例如用特定指腹推、戳或抬物体，并不只产生抓握。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| Ego | Egocentric Vision | 第一人称可穿戴视角感知 |
-| HOI | Hand–Object Interaction | 手–物交互理解 |
-| VLA | Vision-Language-Action | 视觉–语言–动作策略 |
-| VLM | Vision-Language Model | 视觉–语言模型 |
+|---|---|---|
+| HOI | Hand–Object Interaction | 手与物体交互 |
+| O2HOI | Object-only to Hand–Object Interaction | 仅物体帧与发生手物交互的帧配对 |
+| DSC | Descriptive Synthetic Caption | 对交互意图和接触细节的合成文字描述 |
+| TTA | Test-Time Adaptation | 测试时直接优化已生成的姿态 |
+| P-IoU | Part Intersection over Union | 部位级接触区域交并比 |
 
 ## 为什么重要
 
-- Proposes the free-form HOI generation task, constructing the large-scale WildO2 3D HOI dataset
-- 想横向对照同一分组的其他工作，可以从 [Awesome Egocentric Vision 技术地图](../overview/sun-awesome-ego-technology-map.md) 逐条展开。
-- 顺着列表实体 [Awesome Egocentric Vision](../entities/awesome-egocentric-vision.md) 与下方关联的方法 / 任务页，可以接回对应的学习主线。
+「拿起」不是足够精细的条件。操作可能要求按住某处、从边缘抬起或推而不抓；显式比较哪部分接触，比只判断生成的手与物体没有穿透更有用。
 
-## 核心信息
+## 核心机制
 
-| 字段 | 内容 |
-|------|------|
-| 编号 | 027/249 |
-| 分组 | 22 Hand-Object Interaction & Fine-grained Activity |
-| 出处 | ICLR 2026 |
-| 论文 | <https://openreview.net/forum?id=4VW9HVCRw0> |
-| 项目页 | <https://openreview.net/forum?id=4VW9HVCRw0> |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-Proposes the free-form HOI generation task, constructing the large-scale WildO2 3D HOI dataset
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
-
-### 清单定位与阅读导航
+- **WildO2：** 在网络视频找一对交互前后帧，借手未遮挡的物体帧恢复几何并对到交互帧，再做相机、接触与形状修正，配上可描述指部位与物体位置的文字。不是从实物上直接采集触觉力值。
+- **TOUCH：** 文字和物体几何先预测手与物体表面接触图；分层条件扩散将全局意图和局部接触细节融合成粗手姿，再通过学习式 refiner 与测试时优化减小接触错位和穿透。
+- **输出边界：** 论文主要是几何姿态生成。没有同时生成电机指令、稳定接触力或连续动作时序；适合当做姿态先验或检查结果，不是零样本机器人操作策略。
 
 ```mermaid
 flowchart LR
-  LIST["Awesome Egocentric Vision (027/249)<br/>分组: 22 Hand-Object Interaction & Fine-grained Activity"] --> NODE["TOUCH<br/>(ICLR 2026)<br/>要点: Proposes the free-form HOI generation task, constructin…"]
-  NODE --> MAP["Egocentric Vision 技术地图"]
-  NODE --> REL["VLA / 模仿学习 / 操作与遥操作"]
-  NODE --> ORIG["原文 / 项目页<br/>(方法与实验核对入口)"]
+    V["网络视频帧对"] --> D["手物三维重建、接触对齐与描述"]
+    D --> W["WildO2"]
+    A["物体几何与交互描述"] --> C["预测手物接触图"]
+    C --> P["粗到细条件扩散生成手姿"]
+    P --> R["精修与测试时优化"]
+    R --> O["单帧三维手物姿态"]
 ```
 
-## 评测与指标
+## 评测与对比
 
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://openreview.net/forum?id=4VW9HVCRw0) 为准。
-- 横向对照请回到 [技术地图](../overview/sun-awesome-ego-technology-map.md) 同分组条目。
-
-## 与其他工作对比
-
-- 本页 **不做** 与具体基线的逐项数值对比；同分组的横向对照请回到 [技术地图](../overview/sun-awesome-ego-technology-map.md) 的 **22 Hand-Object Interaction & Fine-grained Activity** 分组逐条展开。
-- 如果站内已经有这篇的深读页（含机构、实验表与源码运行时序图），请以那一页为准；本页只保留清单要点。
-- 与清单内相邻条目孰优孰劣，本页不下结论：Awesome Highlights 可能滞后于论文最新版本，差异应以各自原文的问题设定与评测口径为准。
-
-## 结论
-
-**这一页能给你的是「TOUCH」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
-
-- 可确证的只有清单坐标：分组 **22 Hand-Object Interaction & Fine-grained Activity**，以及 Highlights 点出的问题设定；本页不自行推导新结论。
-- 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
-- 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
+- 会议 PDF 摘要称约 **4.4k** 个交互、**92** 种意图及 **610** 个物体类别；同份 PDF 附录表 8 的 WildO2 行列出 **403** 个物体类别、约 **4.4k** 个物体实例/片段、**92** 种动作类别。两处类别数不一致，保留各自口径，未找到足以推导其等价的定义。
+- 表 1：对改为单帧并加入优化后处理的 Text2HOI，TOUCH 的接触 P-IoU **0.776 vs 0.711**、P-F1 **0.844 vs 0.795**。这是论文测试集的姿势生成结果，不能当作真机任务成功率。
+- 表 2：关闭 TTA 时，去掉 refiner 虽降低穿透深度指标（**0.723 vs 1.093**），也让接触 P-IoU **0.728 → 0.513**。手离物体更远可以降低穿透指标，不代表接触更准确。
 
 ## 工程实践
 
-- **复现边界：** 本页作为策展清单索引节点，未独立公开可运行官方源码入口（见下方核查说明）；若官方后续发布可运行代码仓再补充入口分析。
+[公开代码固定版本 c4d54f4](https://github.com/guangyid/TOUCH_release/tree/c4d54f4445c56cc652e58cbd5215eb94b749c09b) 的入口是 WildO2 渲染。需要另取 WildO2 与 MANO，并遵守各自条款；MIT 是可视化仓库的许可证，不是外部资产许可。当前快照未见 TOUCH 训练、扩散推断或模型权重，不能由其复现表 1。本次只读源码，不跑渲染。
 
 ### 源码运行时序图
 
-**不适用**：该条目清单与可公开访问的论文信息均未提供可独立运行与核验的官方开源代码仓库入口。
+```mermaid
+sequenceDiagram
+    participant U as vis_render.py main
+    participant D as WildO2 数组和模型
+    participant R as render_single_data
+    participant O as colored_mesh
+    U->>D: 加载帧名称、手部参数、相机和物体网格入口
+    U->>U: 校验帧名、初始化 MANO
+    U->>R: 逐帧传入物体、手部位置和相机参数
+    R->>O: 保存渲染 PNG
+    R-->>U: 返回手物网格
+    U->>O: 合并并输出 OBJ
+```
 
-## 常见误区与局限
-1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
-2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+## 局限与风险
+
+附录 A.1.3 给出抓握偏置、掌面朝向错误、接触错位和穿透等失败例。几何优化并不能担保力闭合、动态可行或机器人可执行；几何来自重建也不是物体真值扫描。
+
+## 结论
+
+TOUCH 的增量是把文字指定的细粒度接触带入自由形式姿态生成。选用 WildO2 时要区分数据来源、姿态级指标和公开的渲染能力。
 
 ## 关联页面
 
-- 列表实体：[Awesome Egocentric Vision](../entities/awesome-egocentric-vision.md)
-- 技术地图：[Awesome Egocentric Vision 技术地图](../overview/sun-awesome-ego-technology-map.md)
-- 方法/任务：[vla.md](../methods/vla.md)、[manipulation.md](../tasks/manipulation.md)
+- [操作任务](../tasks/manipulation.md) · [遥操作](../tasks/teleoperation.md) · [模仿学习](../methods/imitation-learning.md) · [视觉语言动作模型](../methods/vla.md)
+- [Awesome Egocentric Vision 技术地图](../overview/sun-awesome-ego-technology-map.md)
 
 ## 参考来源
 
-- [`sources/papers/sun_awesome_ego_noarxiv_027_touch-text-guided-controllable-generatio.md`](../../sources/papers/sun_awesome_ego_noarxiv_027_touch-text-guided-controllable-generatio.md) — 本条目策展摘录
-- [`sources/papers/sun_awesome_ego_catalog.md`](../../sources/papers/sun_awesome_ego_catalog.md) — 列表总表
-- [`sources/repos/awesome-egocentric-vision.md`](../../sources/repos/awesome-egocentric-vision.md)
-- 论文：<https://openreview.net/forum?id=4VW9HVCRw0>
+- [会议原文与固定源码核对](../../sources/papers/sun_awesome_ego_noarxiv_027_touch-text-guided-controllable-generatio.md)
+- [作者项目](https://guangyid.github.io/hoi123touch/)
 
 ## 推荐继续阅读
 
-- [Awesome Egocentric Vision 仓库](https://github.com/sun254667/awesome-egocentric-vision)
-- [原文](https://openreview.net/forum?id=4VW9HVCRw0)
+- 对照论文图 2 的数据制作和图 4 的姿态生成，再读表 2 消融与附录表 8 的统计口径。
