@@ -1,22 +1,17 @@
 ---
 type: entity
-tags:
-  - paper
-  - reinforcement-learning
-  - goal-conditioned-rl
-  - contrastive-learning
-  - manipulation
-  - contact-rich-manipulation
-  - sim2real
-  - ucsd
-  - ut-austin
-  - aether-ai
-status: complete
-updated: 2026-11-12
 project_id: iwr-contrastive-interaction
+tags: [paper, reinforcement-learning, goal-conditioned-rl, contrastive-learning, manipulation, contact-rich-manipulation, sim2real, ucsd, ut-austin, aether-ai]
+status: complete
+updated: 2026-12-10
 arxiv: "2606.11525"
-venue: CoRL 2026
-project: https://iwr-arxiv.github.io/
+venue: "CoRL 2026"
+project: "https://iwr-arxiv.github.io/"
+summary: "IWR（arXiv:2606.11525，UCSD/UT Austin，CoRL 2026；Aether AI 博客 2026-07-16 解读 The Geometry of Contact）：把操作建模为分段光滑马尔可夫过程，指出接触让对比 RL 的可达性表示出现仿射折痕且误差向后传播；IWR 只改正样本未来的采样权重、在接触附近加密，仿真平均自报 +19.8%（Table 1 取训练中最好检查点），真机 UR5e air hockey 零样本迁移 5/20→12/20；论文与项目页未列代码。"
+original: ../../sources/papers/iwr_contrastive_interaction_arxiv_2606_11525.md
+sources:
+  - ../../sources/blogs/aether_geometry_of_contact.md
+  - ../../sources/papers/iwr_contrastive_interaction_arxiv_2606_11525.md
 related:
   - ./aether-ai.md
   - ./paper-rcl-ref-4db46d89f6231c67051e-contrastive-learning-as-goal-conditioned-reinfor.md
@@ -33,11 +28,6 @@ related:
   - ../concepts/sim2real.md
   - ../overview/bfm-category-02-goal-conditioned-learning.md
   - ../tasks/manipulation.md
-original: ../../sources/papers/iwr_contrastive_interaction_arxiv_2606_11525.md
-sources:
-  - ../../sources/blogs/aether_geometry_of_contact.md
-  - ../../sources/papers/iwr_contrastive_interaction_arxiv_2606_11525.md
-summary: "IWR（arXiv:2606.11525，UCSD/UT Austin，CoRL 2026；Aether AI 博客 2026-07-16 解读 The Geometry of Contact）：把操作建模为分段光滑马尔可夫过程，指出接触让对比 RL 的可达性表示出现仿射折痕且误差向后传播；IWR 只改正样本未来的采样权重、在接触附近加密，仿真平均自报 +19.8%（Table 1 取训练中最好检查点），真机 UR5e air hockey 零样本迁移 5/20→12/20；论文与项目页未列代码。"
 institutions:
   - ucsd
   - ut-austin
@@ -73,20 +63,6 @@ institutions:
 - **修复非常小。** 不加网络、不加奖励整形、不加辅助损失，只改采样权重，而且只需要粗略的接近度信号（如夹爪-物体距离），不需要接触标签。
 - **有真机证据。** 真实 air hockey 上，仿真训练、零样本迁移，20 个目标中 CRL 5/20（25%）、IWR 12/20（60%）（摘要、Table 1，自报）。作者称是第一个能击中目标的真实目标条件 air hockey 智能体（摘要）。
 - **对无监督目标条件 RL 的提醒。** 论文把失灵归因于训练分布而非网络容量，并建议后续工作改进与交互相关的未来采样（附录 H.2）；这与 [BFM-Zero](./paper-bfm-zero.md) 等无监督 RL 路线相邻，但论文本身未引用 BFM-Zero（我的关联判断）。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 加州大学圣地亚哥分校（UCSD）、德州大学奥斯汀分校（UT Austin）；解读发布在以太智能（Aether AI）博客 |
-| **作者** | Tongle Shen、Caleb Chuck、Fan Feng、Biwei Huang（后两位 equal advising） |
-| **会议** | CoRL 2026（项目页标注） |
-| **底座算法** | CRL（Eysenbach et al. 2022）与 CRTR；IWR 是它们的采样层修改 |
-| **监督** | 只有目标设定 + 自身交互；无示范、无任务奖励 |
-| **评测** | Box2D 到达 / 推动（5 个变体）、Meta-World（4 个任务）、Air Hockey（仿真、sim-to-real 迁移、真机） |
-| **基线** | PPO、SAC、SAC+HER、SAC+HINT、CRL（正文称 SGCRL）、CRTR（第 6.1 节） |
-| **真机** | UR5e + Robotiq 夹爪握拍，120Hz 顶置相机 blob 检测冰球，单应性转 x,y 坐标，20Hz 控制环（附录 F） |
-| **开源** | 论文与项目页均未列代码（2026-10-10 核查） |
 
 ## 核心原理（方法）
 
@@ -139,6 +115,24 @@ flowchart LR
 | 真机迁移 | 先用约 2 分钟人类拍数据做拍参数辨识，冰球参数由人类颠球数据估计；域随机化拍密度、冰球阻尼、重力各 ±25%（附录 F）；仿真里加冰球观测噪声、随机遮挡、观测延迟，改用历史观测（Table A8）；见 [域随机化](../concepts/domain-randomization.md) |
 | 真机评测 | 仿真训练后零样本，4×5 共 20 个固定目标；真机不做任何训练（第 6.2 节） |
 | 源码运行时序图 | **不适用**：论文与项目页均未列代码仓库，无法描述运行时模块 |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 加州大学圣地亚哥分校（UCSD）、德州大学奥斯汀分校（UT Austin）；解读发布在以太智能（Aether AI）博客 |
+| **作者** | Tongle Shen、Caleb Chuck、Fan Feng、Biwei Huang（后两位 equal advising） |
+| **会议** | CoRL 2026（项目页标注） |
+| **底座算法** | CRL（Eysenbach et al. 2022）与 CRTR；IWR 是它们的采样层修改 |
+| **监督** | 只有目标设定 + 自身交互；无示范、无任务奖励 |
+| **评测** | Box2D 到达 / 推动（5 个变体）、Meta-World（4 个任务）、Air Hockey（仿真、sim-to-real 迁移、真机） |
+| **基线** | PPO、SAC、SAC+HER、SAC+HINT、CRL（正文称 SGCRL）、CRTR（第 6.1 节） |
+| **真机** | UR5e + Robotiq 夹爪握拍，120Hz 顶置相机 blob 检测冰球，单应性转 x,y 坐标，20Hz 控制环（附录 F） |
+| **开源** | 论文与项目页均未列代码（2026-10-10 核查） |
 
 ## 实验与评测
 

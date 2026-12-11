@@ -15,8 +15,12 @@ tags:
   - nus
   - zhongguancun-academy
 status: complete
-updated: 2026-12-11
+updated: 2026-12-10
 arxiv: "2604.23761"
+summary: "AWARE（arXiv:2604.23761）：TJU / NUS / 北京中关村学院 / 云深处 提出轮足分层 RL 反射式避障——高层 RAR 威胁决策 + 双专家（导航/高动态）硬切换；Isaac Lab 与 Deep Robotics M20 真机验证；截至入库日未开源。"
+original: ../../sources/papers/aware_arxiv_2604_23761.md
+sources:
+  - ../../sources/papers/aware_arxiv_2604_23761.md
 related:
   - ../concepts/wheel-legged-quadruped.md
   - ../tasks/hybrid-locomotion.md
@@ -30,9 +34,6 @@ related:
   - ./robot-lab.md
   - ./deeprobotics-rl-training.md
   - ./isaac-lab.md
-sources:
-  - ../../sources/papers/aware_arxiv_2604_23761.md
-summary: "AWARE（arXiv:2604.23761）：TJU / NUS / 北京中关村学院 / 云深处 提出轮足分层 RL 反射式避障——高层 RAR 威胁决策 + 双专家（导航/高动态）硬切换；Isaac Lab 与 Deep Robotics M20 真机验证；截至入库日未开源。"
 ---
 
 # AWARE：轮足高动态反射式避障
@@ -63,17 +64,6 @@ summary: "AWARE（arXiv:2604.23761）：TJU / NUS / 北京中关村学院 / 云�
 - **双专家硬切换可操作：** 相对 MoE 软混合，用 one-hot 路由 \(\pi_{\mathrm{low}}/\pi_{\mathrm{high}}\)，消融显示 **去双专家** 在极限威胁下最易失衡。
 - **行为可解释：** 不靠密集动作启发式，也能涌现 Stepping / Rolling / Hybrid 与 Forward Lunge / Lateral Dodge，并用 t-SNE 验证运动学可分。
 - **工程对照点：** 仿真短反应时间 ASR 可很高，真机反射 ASR **≈59%**——读数需同时看 **M20 硬件上限、动捕状态与 sim2real gap**。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 天津大学机械工程学院（TJU）；新加坡国立大学计算学院（NUS）；北京中关村学院（Zhongguancun Academy）；云深处科技（Deep Robotics） |
-| **问题设定** | 球形障碍逼近；安全不变集 \(\min_i\mathrm{dist}(\mathcal{B}(q),\mathcal{O}_i)\ge\delta_{\mathrm{safe}}\)；成功 = 无碰撞 + 高机动不失稳 |
-| **感知（真机）** | **动捕** 提供机器人与障碍位置/速度（非机载视觉闭环） |
-| **平台** | Deep Robotics **M20** 轮足；仿真 **Isaac Lab** |
-| **训练** | 两阶段 PPO；低层专家独立预训练 → 冻结后训高层；障碍速度课程 |
-| **开源** | **确认未开源**（截至 2026-07-24：无项目页 / GitHub） |
 
 ## 核心原理
 
@@ -114,10 +104,6 @@ flowchart TB
   act --> robot
 ```
 
-## 源码运行时序图
-
-**不适用** — 截至 2026-07-24 无官方可运行仓库或 README 入口；公开材料仅 arXiv。复现需自行在 Isaac Lab 实现双专家 PPO、高层模式选择与 TABLE II 域随机化，并对接 M20 真机接口。
-
 ## 工程实践
 
 | 项 | 建议 |
@@ -128,6 +114,17 @@ flowchart TB
 | **真机状态** | 本文用动捕；机载感知部署需另补障碍估计栈 |
 | **Sim2Real** | TABLE II 式 DR（质量/惯量/摩擦/执行器增益/外扰）；真机 ASR 显著低于仿真时先查硬件与跟踪误差 |
 | **源码运行时序图** | **不适用**（确认未开源） |
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 天津大学机械工程学院（TJU）；新加坡国立大学计算学院（NUS）；北京中关村学院（Zhongguancun Academy）；云深处科技（Deep Robotics） |
+| **问题设定** | 球形障碍逼近；安全不变集 \(\min_i\mathrm{dist}(\mathcal{B}(q),\mathcal{O}_i)\ge\delta_{\mathrm{safe}}\)；成功 = 无碰撞 + 高机动不失稳 |
+| **感知（真机）** | **动捕** 提供机器人与障碍位置/速度（非机载视觉闭环） |
+| **平台** | Deep Robotics **M20** 轮足；仿真 **Isaac Lab** |
+| **训练** | 两阶段 PPO；低层专家独立预训练 → 冻结后训高层；障碍速度课程 |
+| **开源** | **确认未开源**（截至 2026-07-24：无项目页 / GitHub） |
 
 ## 实验与评测
 
@@ -160,6 +157,10 @@ flowchart TB
 | MoE / teacher-student 多技能 | 本文刻意不用软混合，用 **离散专家 + 高层 one-hot** 降低模式混淆 |
 | [Hybrid Locomotion](../tasks/hybrid-locomotion.md) / X2-N | 广义混合运动；AWARE 专精 **四足轮腿 + 动态障碍反射** 窄口 |
 
+
+## 源码运行时序图
+
+**不适用** — 截至 2026-07-24 无官方可运行仓库或 README 入口；公开材料仅 arXiv。复现需自行在 Isaac Lab 实现双专家 PPO、高层模式选择与 TABLE II 域随机化，并对接 M20 真机接口。
 ## 局限与风险
 
 - **未开源：** 无法按官方脚本复现；数字与行为以 arXiv 为准。

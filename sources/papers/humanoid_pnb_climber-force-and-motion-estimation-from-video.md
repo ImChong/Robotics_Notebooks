@@ -1,4 +1,6 @@
 # Climber Force and Motion Estimation from Video
+- **核对范围：** 已抓取并通读一手项目/官方文档网页正文（https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/14_Human_Motion/Climber_Force_and_Motion_Estimation_from_Video/Climber_Force_and_Motion_Estimation_from_Video.html），核对主要主张、系统组成与公开说明。
+- **通读：** 已完成
 
 > 来源归档（ingest · Robot Learning Paper Notebooks 深读笔记）
 
@@ -22,4 +24,3 @@
 ## 参考来源（原始）
 
 - 深读笔记：<https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/14_Human_Motion/Climber_Force_and_Motion_Estimation_from_Video/Climber_Force_and_Motion_Estimation_from_Video.html>
-

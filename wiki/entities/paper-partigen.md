@@ -1,18 +1,19 @@
 ---
 type: entity
+project_id: partigen
 tags: [paper, humanoid, motion-generation, diffusion, language-conditioning, sjtu, zju, tongji, fudan, buaa, cuhk, shanghai-innovation-institute]
 status: complete
-updated: 2026-10-14
+updated: 2026-12-10
 arxiv: "2610.13373"
-project_id: partigen
+summary: "PartiGen 将解剖部位感知注意力、共享全身运动潜变量、正向运动学监督与逐帧终止帧预测结合，用语言和运动历史生成 Unitree G1 可跟踪的全身动作参考；官方代码未提供。"
+original: ../../sources/papers/partigen_arxiv_2610_13373.md
+sources:
+  - ../../sources/papers/partigen_arxiv_2610_13373.md
 related:
   - ../methods/diffusion-motion-generation.md
   - ../methods/motion-retargeting-gmr.md
   - ./nvidia-sonic.md
   - ../concepts/whole-body-tracking-pipeline.md
-sources:
-  - ../../sources/papers/partigen_arxiv_2610_13373.md
-summary: "PartiGen 将解剖部位感知注意力、共享全身运动潜变量、正向运动学监督与逐帧终止帧预测结合，用语言和运动历史生成 Unitree G1 可跟踪的全身动作参考；官方代码未提供。"
 ---
 
 # PartiGen：部位感知的语言条件人形运动生成
@@ -64,6 +65,17 @@ DA-LDM 根据文本嵌入、运动历史和噪声潜变量自回归生成运动�
 
 生成器输出 23 DoF、30 Hz 的参考，经过映射至 G1 的 29 DoF、50 Hz 后，由预训练且冻结的 GRIT 控制器使用机器人状态反馈跟踪。生成器训练没有使用控制器梯度，也不是生成与控制的联合优化；评测同时涉及参考质量与这一指定执行组件下的闭环跟踪表现。
 
+## 工程实践
+
+- **先核验关节表示映射。** 论文采用训练侧 23 DoF / 30 Hz、执行侧 G1 29 DoF / 50 Hz；迁移到其他机器人需要重新定义骨架映射、插值和过渡姿态。
+- **分别评估参考与执行。** 报告生成质量、时长误差、姿态筛查和控制器跟踪误差；不要把这些指标合并成单一“真机成功率”。
+- **保留筛选与人工选择记录。** 真机评估有仿真稳定性筛选和手动选择，复现实验需明确候选总数、筛选率、选择规则与失败情况。
+- **源码运行时序图：不适用。** 截至 2026-10-14，论文未链接可运行官方源码或项目页，无法核对训练/推理入口；上方流程图描述论文方法数据流，不代表代码运行时序。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验与评测
 
 - **HumanML3D-G1 参考质量：** segment-level FID 为 3.165，较 TextOp 低 16.8%；R@1 提高 1.4 个百分点。结果对应重定向至 G1 的人体动作基准，不代表真机任务成功率。
@@ -89,13 +101,6 @@ DA-LDM 根据文本嵌入、运动历史和噪声潜变量自回归生成运动�
 | [TextOp](https://text-op.github.io/) | 交互式文本驱动人形动作生成与控制 | PartiGen 重点验证部位感知表征及动作结束帧预测；基准结果报告相对 TextOp 的提升 |
 | [PhyGile](./paper-phygile.md) | 直接在机器人骨骼空间文本生成并配合 GMT 跟踪 | 同属语言到机器人全身动作；PhyGile 强调机器人原生动作空间和生成—跟踪闭环精炼，PartiGen 强调部位掩码共享表征与时长建模 |
 | [OMG](./paper-omg-omni-modal-humanoid-control.md) | 多模态输入生成全身参考并交给 HoloMotion | OMG 着重多模态控制接口和运行时切换；PartiGen 聚焦文本、运动历史、解剖结构与帧级终止预测 |
-
-## 工程实践
-
-- **先核验关节表示映射。** 论文采用训练侧 23 DoF / 30 Hz、执行侧 G1 29 DoF / 50 Hz；迁移到其他机器人需要重新定义骨架映射、插值和过渡姿态。
-- **分别评估参考与执行。** 报告生成质量、时长误差、姿态筛查和控制器跟踪误差；不要把这些指标合并成单一“真机成功率”。
-- **保留筛选与人工选择记录。** 真机评估有仿真稳定性筛选和手动选择，复现实验需明确候选总数、筛选率、选择规则与失败情况。
-- **源码运行时序图：不适用。** 截至 2026-10-14，论文未链接可运行官方源码或项目页，无法核对训练/推理入口；上方流程图描述论文方法数据流，不代表代码运行时序。
 
 ## 局限与风险
 

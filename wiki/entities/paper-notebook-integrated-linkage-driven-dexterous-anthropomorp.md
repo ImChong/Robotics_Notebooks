@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
-status: stub
-updated: 2026-11-26
-venue: curated
+status: complete
+updated: 2026-12-10
+venue: "curated"
+summary: "ILDA Hand（Nature Communications 2021）：将 15 个电机、驱动与控制板全数集成于手掌内的全连杆驱动五指拟人灵巧手（15 DoF / 20 关节、1.1 kg、最大指尖力 34 N、指尖集成六维力/力矩传感器）。"
+original: ../../sources/papers/humanoid_pnb_integrated-linkage-driven-dexterous-anthropomorp.md
+sources:
+  - ../../sources/papers/humanoid_pnb_integrated-linkage-driven-dexterous-anthropomorp.md
 related:
   - ../overview/paper-notebook-category-12-hardware-design.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_integrated-linkage-driven-dexterous-anthropomorp.md
-summary: "ILDA Hand（Nature Communications 2021）：将 15 个电机、驱动与控制板全数集成于手掌内的全连杆驱动五指拟人灵巧手（15 DoF / 20 关节、1.1 kg、最大指尖力 34 N、指尖集成六维力/力矩传感器）。"
 ---
 
 # Integrated linkage-driven dexterous anthropomorphic robotic hand
@@ -37,18 +38,6 @@ summary: "ILDA Hand（Nature Communications 2021）：将 15 个电机、驱动�
 - 传统高自由度拟人灵巧手存在明显的架构三难问题：**腱绳驱动**（如 Robonaut、Shadow Hand）需占用庞大前臂安装电机且易断绳/摩擦迟滞；**电机直驱手指**受限于微型电机成本、远端惯量与狭小布线空间；**纯连杆驱动**（如 Schunk SVH）虽坚固易维护，却长期难以在指节狭窄包络内实现单指独立 3-DoF 运动。
 - ILDA Hand 通过「掌内直线推杆 + 串并联混合连杆 + 掌内 PCB 堆叠」打破这一权衡，无需外接前臂即可通过单根 4-pin 接口（供电+CAN）直接挂载商用工业机械臂（如 UR-5）完成剪纸、镊子夹取 0.9 mm 芯片等精细工具操作，是[机器人学习论文笔记总索引](../overview/humanoid-paper-notebooks-index.md)硬件设计分支的经典参考平台。
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 作者与机构 | Uikyum Kim, Dawoon Jung, Heeyoen Jeong, Jongwoo Park, Hyun-Mok Jung, Joono Cheong, Hyouk Ryeol Choi, Hyunmin Do, Chanhun Park（Ajou Univ. / KIMM / Korea Univ. / SKKU） |
-| 出处 | Nature Communications (2021) 12:7177 |
-| DOI / 原文 | <https://doi.org/10.1038/s41467-021-27261-0> |
-| 整手规格 | 5 指，**15 主动 DoF / 20 关节**，质量 **1.1 kg**，最大手长 **218 mm**（含安装法兰总长 **261 mm**），负载 **18 kg** |
-| 驱动与电控 | 15× Maxon DCX 8M (8 mm, 12V) + GPX8 (16:1) + ENX 8 mag + KSS SR0401K 滚珠丝杠 + IKO LWL3 直线导轨；主控 STM32F407 + 8× STM32F411 从控 + 8× A3909 |
-| 分类 | 12_Hardware_Design（[PROGRESS.md](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/papers/PROGRESS.md) 待深读） |
-| 计划文件夹 | `papers/12_Hardware_Design/integrated-linkage-driven-dexterous-anthropomorp` |
-
 ## 核心机制
 
 1. **单指串并联混合 3-DoF 连杆机构**：每根手指由 3 组并联布置于手掌底面的直线推杆（位移 $d_1, d_2, d_3$）驱动，除拇指和小指指节长度不同外其余模块化通用：
@@ -70,6 +59,24 @@ flowchart LR
   Tip -->|"三轴力与接触点反馈"| Task
 ```
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 作者与机构 | Uikyum Kim, Dawoon Jung, Heeyoen Jeong, Jongwoo Park, Hyun-Mok Jung, Joono Cheong, Hyouk Ryeol Choi, Hyunmin Do, Chanhun Park（Ajou Univ. / KIMM / Korea Univ. / SKKU） |
+| 出处 | Nature Communications (2021) 12:7177 |
+| DOI / 原文 | <https://doi.org/10.1038/s41467-021-27261-0> |
+| 整手规格 | 5 指，**15 主动 DoF / 20 关节**，质量 **1.1 kg**，最大手长 **218 mm**（含安装法兰总长 **261 mm**），负载 **18 kg** |
+| 驱动与电控 | 15× Maxon DCX 8M (8 mm, 12V) + GPX8 (16:1) + ENX 8 mag + KSS SR0401K 滚珠丝杠 + IKO LWL3 直线导轨；主控 STM32F407 + 8× STM32F411 从控 + 8× A3909 |
+| 分类 | 12_Hardware_Design（[PROGRESS.md](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/papers/PROGRESS.md) 待深读） |
+| 计划文件夹 | `papers/12_Hardware_Design/integrated-linkage-driven-dexterous-anthropomorp` |
+
 ## 实验与评测
 
 | 测试项目 | 实测关键指标（Table 1 & 正文） |
@@ -87,12 +94,6 @@ flowchart LR
 - **相比直驱式拟人手（Johns Hopkins MPL v2.0）**：在手指内不放置电机，大幅降低远端连杆惯量并留出内部走线与指尖六维传感器空间，采用高强度 SUS303 钢与 6061 铝机加工件及商用标准轴承/丝杠，显著降低制造成本与维护难度。
 - **相比既往连杆驱动手（Schunk SVH 等）**：首次在手指包络尺寸内通过 PSS+PSU+交叉四连杆混合构型实现单指独立 3-DoF（2-DoF MCP + 独立 PIP）运动，而非仅靠欠驱动或 1–2 DoF 耦合弯曲。
 
-## 常见误区或局限
-
-1. **DIP 并非独立自由度且存在满屈侧摆干涉**：每指仅有 3 个主动 DoF（4 关节中 DIP 通过四连杆机械从动于 PIP）；当 MCP 处于 $90^\circ$ 满屈姿态时，近端指节会触及两侧滚珠丝杠顶端，导致侧摆（abduction/adduction）自由度降至 $0^\circ$（与人手生理包络特性相似）。
-2. **工具操作依赖预示教协同轨迹，非自主视觉闭环策略**：剪纸与镊子夹取实验基于先验动作示教分离的协同主成分（PC）与任务脚本完成，论文亦指出剪纸效率难以精确量化，尚未结合视觉/RL 端到端策略。
-3. **微型电机与位置控制模式约束**：8 mm 直径电机（最大堵转电流 0.13 A/颗，整手 1.95 A）依赖位置控制器驱动滚珠丝杠，精细力交互需依赖指尖六维 F/T 传感器闭环，而非仅靠电机电流估力。
-
 ## 结论
 
 **ILDA Hand 的核心工程突破在于用「掌内 15 组直线推杆 + PSS/PSU 串并联混合连杆」同时兼得了高自由度（15 DoF）、高指尖力（34 N）与无外置前臂的一体化紧凑封装（1.1 kg / 218 mm）。**
@@ -102,7 +103,13 @@ flowchart LR
 3. **指尖六维触觉补齐了连杆传动的力控短板**：62 mN 分辨率与 0.53 N 动态误差使位置控制的滚珠丝杠手指也能感知夹持微芯片（0.9 mm × 6 mm）与易碎鸡蛋的精细接触状态。
 4. **注意定位边界**：本工作聚焦灵巧手本体机构、电控与示教协同验证，若用于自主操作研究，仍需在上层补全视觉–触觉反馈控制或学习策略。
 
-## 与其他页面的关系
+## 常见误区或局限
+
+1. **DIP 并非独立自由度且存在满屈侧摆干涉**：每指仅有 3 个主动 DoF（4 关节中 DIP 通过四连杆机械从动于 PIP）；当 MCP 处于 $90^\circ$ 满屈姿态时，近端指节会触及两侧滚珠丝杠顶端，导致侧摆（abduction/adduction）自由度降至 $0^\circ$（与人手生理包络特性相似）。
+2. **工具操作依赖预示教协同轨迹，非自主视觉闭环策略**：剪纸与镊子夹取实验基于先验动作示教分离的协同主成分（PC）与任务脚本完成，论文亦指出剪纸效率难以精确量化，尚未结合视觉/RL 端到端策略。
+3. **微型电机与位置控制模式约束**：8 mm 直径电机（最大堵转电流 0.13 A/颗，整手 1.95 A）依赖位置控制器驱动滚珠丝杠，精细力交互需依赖指尖六维 F/T 传感器闭环，而非仅靠电机电流估力。
+
+## 关联页面
 
 - 分类页：[paper-notebook-category-12-hardware-design](../overview/paper-notebook-category-12-hardware-design.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

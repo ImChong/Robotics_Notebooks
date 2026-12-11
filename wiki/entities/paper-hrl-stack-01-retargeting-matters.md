@@ -1,24 +1,23 @@
 ---
-
 type: entity
 tags: [paper, humanoid, rl, motion-control, body-system-stack, stanford]
 status: complete
-updated: 2026-11-15
-venue: curated
+updated: 2026-12-10
+venue: "curated"
 summary: "GMR 的核心命题很直接：**retargeting matters**。论文指出，humanoid motion tracking policies 依赖人类动作重定向，但人和机器人之间存在 **embodiment gap**。重定向阶段留下的脚滑、不可行姿态、起始姿态不合理等问题，会直接影响后面的 **RL 控制器**。"
-related:
-  - ../overview/humanoid-motion-cerebellum-technology-map.md
-  - ../overview/motion-cerebellum-category-03-data-pipeline.md
-  - ../overview/humanoid-rl-motion-control-body-system-stack.md
-  - ../overview/humanoid-amp-motion-prior-survey.md
-  - ../methods/motion-retargeting-gmr.md
+original: ../../sources/papers/humanoid_rl_stack_01_retargeting_matters_general_motion_retargeting_f.md
 sources:
   - ../../sources/papers/humanoid_rl_stack_01_retargeting_matters_general_motion_retargeting_f.md
   - ../../sources/papers/humanoid_rl_stack_42_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_rl_motion_survey.md
   - ../../sources/papers/motion_cerebellum_64_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md
-original: ../../sources/papers/humanoid_rl_stack_01_retargeting_matters_general_motion_retargeting_f.md
+related:
+  - ../overview/humanoid-motion-cerebellum-technology-map.md
+  - ../overview/motion-cerebellum-category-03-data-pipeline.md
+  - ../overview/humanoid-rl-motion-control-body-system-stack.md
+  - ../overview/humanoid-amp-motion-prior-survey.md
+  - ../methods/motion-retargeting-gmr.md
 ---
 
 # Retargeting Matters
@@ -46,16 +45,6 @@ GMR 的核心命题很直接：**retargeting matters**。论文指出，humanoid
 - GMR 的核心命题很直接：**retargeting matters**。论文指出，humanoid motion tracking policies 依赖人类动作重定向，但人和机器人之间存在 **embodiment gap**。重定向阶段留下的脚滑、不可行姿态、起始姿态不合理等问题，会直接影响后面的 **RL 控制器**。
 - 这篇论文的价值在于，它没有把 retargeting 当成 **“训练前处理一下数据”** 的小步骤，而是系统评估了 **重定向质量对 motion tracking policy 的影响**。
 - 论文比较了 GMR、PHC、ProtoMotions、Unitree 官方重定向等方法，并通过用户研究和 sim2sim 成功率说明：一个重定向结果既要接近源动作，又要适合训练控制器。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 01/42 |
-| 系统栈层 | 01 数据 · 重定向 · 遥操作 |
-| 机构 | 斯坦福大学 |
-| 出处 | curated |
-| 链接 | <https://jaraujo98.github.io/retargeting\_matters/> |
 
 ## 核心机制（归纳）
 
@@ -85,6 +74,37 @@ flowchart LR
     D --> E["用户研究与 Sim2Sim 成功率联合评估"]
 ```
 
+## 工程实践
+
+- 在训练 RL motion tracking 策略前，应先对重定向输出做脚滑、关节限位与初始姿态可行性检查；方法实现见 [motion-retargeting-gmr](../methods/motion-retargeting-gmr.md)。
+
+### 源码运行时序图
+
+官方仓库 `YanjieZe/GMR` 包含可执行模块与脚本入口 `general_motion_retargeting/optitrack_vendor/NatNetClient.py`、`scripts/bvh_to_robot.py` 与 `scripts/smpl_to_smplx.py`（检出符号 `convert_smpl_to_smplx, process_directory`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant ENT as general_motion_retargeting/optitrack_vendor/NatN
+    participant COR as scripts/bvh_to_robot.py
+    participant MOD as scripts/smpl_to_smplx.py
+    participant OUT as general_motion_retargeting
+    ENT->>COR: Load config & launch pipeline via convert_smpl_to_smplx
+    COR->>MOD: Execute core step with process_directory
+    MOD-->>COR: Return intermediate state and predictions
+    COR->>OUT: Emit outputs, metrics, or artifacts
+```
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 01/42 |
+| 系统栈层 | 01 数据 · 重定向 · 遥操作 |
+| 机构 | 斯坦福大学 |
+| 出处 | curated |
+| 链接 | <https://jaraujo98.github.io/retargeting\_matters/> |
+
 ## 对比
 
 | 路线 | 处理方式 | 主要取舍 |
@@ -95,7 +115,6 @@ flowchart LR
 
 这是重定向层与控制层的功能比较，不是对未列明基线的量化优劣宣称；见 [原项目](https://jaraujo98.github.io/retargeting_matters/) 和 [归档](../../sources/papers/humanoid_rl_stack_01_retargeting_matters_general_motion_retargeting_f.md)。
 
-
 ## 结论
 
 **这篇的主张是把 retargeting 从「训练前处理一下数据」升格为独立研究对象：参考轨迹的物理可行性，往往在 RL 开始之前就决定了 motion tracking 策略的上限。**
@@ -105,18 +124,14 @@ flowchart LR
 - 比较面覆盖 GMR、PHC、ProtoMotions 与 Unitree 官方重定向，把 embodiment gap 的处理差异变成可对照的工程选型。
 - 边界：本页为策展编译，量化 benchmark 与消融以原文 / 项目页为准；方法层细节见 [motion-retargeting-gmr](../methods/motion-retargeting-gmr.md)。
 
-## 常见误区
-
-1. 重定向/遥操作不是「训练前脚本」——参考质量上限往往 **早于** RL 策略决定。
-
 ## 实验与评测
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 工程实践
+## 常见误区与局限
 
-- 在训练 RL motion tracking 策略前，应先对重定向输出做脚滑、关节限位与初始姿态可行性检查；方法实现见 [motion-retargeting-gmr](../methods/motion-retargeting-gmr.md)。
+1. 重定向/遥操作不是「训练前脚本」——参考质量上限往往 **早于** RL 策略决定。
 
 ## 局限
 
@@ -134,6 +149,8 @@ flowchart LR
 - [humanoid_rl_stack_42_catalog.md](../../sources/papers/humanoid_rl_stack_42_catalog.md) — 总表
 - [wechat_embodied_ai_lab_humanoid_rl_motion_survey.md](../../sources/blogs/wechat_embodied_ai_lab_humanoid_rl_motion_survey.md) — 微信公众号编译导读
 - 原始抓取：[wechat_humanoid_rl_42_survey_2026-05-26.md](../../sources/raw/wechat_humanoid_rl_42_survey_2026-05-26.md)
+- [motion_cerebellum_64_catalog](../../sources/papers/motion_cerebellum_64_catalog.md)
+- [wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey](../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md)
 
 ## 推荐继续阅读
 

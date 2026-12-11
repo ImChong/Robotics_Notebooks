@@ -2,9 +2,15 @@
 type: entity
 tags: [paper, benchmark, failure-recovery, libero, vla, dut]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2609.05178"
-code: https://github.com/liulin815/LIBERO-Recovery
+code: "https://github.com/liulin815/LIBERO-Recovery"
+summary: "LIBERO-Recover（arXiv:2609.05178，DUT）：2178 真实执行失败恢复场景（L1–L4），3184 人类恢复 demo；六 SOTA 模型 RSR 普遍跌 50%+，标准 LIBERO 排名不能预测恢复力；GitHub 评测栈 + ModelScope 数据已开源。"
+original: ../../sources/papers/libero_recover_arxiv_2609_05178.md
+sources:
+  - ../../sources/papers/libero_recover_arxiv_2609_05178.md
+  - ../../sources/sites/libero-recovery-github-io.md
+  - ../../sources/repos/liulin815-libero-recovery.md
 related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
@@ -13,11 +19,6 @@ related:
   - ./paper-minerva-libero.md
   - ./paper-failbench.md
   - ./paper-sa-2510-00406-vla-rft-vision-language-action-reinforcement-fin.md
-sources:
-  - ../../sources/papers/libero_recover_arxiv_2609_05178.md
-  - ../../sources/sites/libero-recovery-github-io.md
-  - ../../sources/repos/liulin815-libero-recovery.md
-summary: "LIBERO-Recover（arXiv:2609.05178，DUT）：2178 真实执行失败恢复场景（L1–L4），3184 人类恢复 demo；六 SOTA 模型 RSR 普遍跌 50%+，标准 LIBERO 排名不能预测恢复力；GitHub 评测栈 + ModelScope 数据已开源。"
 ---
 
 # LIBERO-Recover：机器人失败恢复基准
@@ -45,6 +46,26 @@ summary: "LIBERO-Recover（arXiv:2609.05178，DUT）：2178 真实执行失败�
 - **首个大规模执行失败恢复基准：** 失败来自 **真实 rollout**，非人工扰动初态或注入失败。
 - **分级诊断：** L1/L2（局部修正）与 L3/L4（状态/环境恢复）差距揭示 **动作级 vs 状态级** 能力鸿沟。
 - **训练数据可获取：** ModelScope 发布 Expert / Assets / 失败前历史三套数据。
+
+## 核心机制
+
+LIBERO-Recover（arXiv:2609.05178，DUT）：2178 真实执行失败恢复场景（L1–L4），3184 人类恢复 demo；六 SOTA 模型 RSR 普遍跌 50%+，标准 LIBERO 排名不能预测恢复力；GitHub 评测栈 + ModelScope 数据已开源。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践
+
+| 项 | 建议 |
+|----|------|
+| 评测必需 | `ataier/LIBERO_Recovery_Assets` → `$STARVLA/assets/scenes/` |
+| 入口 | `eval_libero_custom_scene.sh` + starVLA policy server |
+| 协议 | 每场景 10 rollouts（5 close + 5 open gripper），±2 cm xy |
+| 训练 | Expert demo + 可选 LIBERO_10_LL 初帧上下文 |
+| 误用 | 不要把标准 LIBERO 高分外推为「可部署鲁棒」 |
 
 ## 方法
 
@@ -100,6 +121,16 @@ flowchart TB
 - WAM 的 RC 更高，可能来自 **动作条件状态转移** 归纳偏置；VLA 纯模仿成功轨迹在失败态泛化弱。
 - 加 recovery 训练 **不自动** 提升标准 LIBERO，也 **不保证** 在线识别自身失败——恢复与失败检测仍是两回事。
 
+## 与其他工作对比
+
+| 对照 | 差异读法 |
+|------|----------|
+| 标准 LIBERO | 理想初态任务成功；Recover 从 **执行 born 失败态** 起跑 |
+| [MINERVA](./paper-minerva-libero.md) | 量 **容量下限**；Recover 量 **失败恢复** |
+| [FailBench](./paper-failbench.md) | VLM **判** 成败；Recover **做** 恢复 |
+| LIBERO-Plus/Pro/X | 预定义分布偏移；Recover 用 **真实失败轨迹** |
+
+
 ## 源码运行时序图
 
 ```mermaid
@@ -123,32 +154,12 @@ sequenceDiagram
 ```
 
 训练数据 `LIBERO_Recovery_Expert` 与失败前历史 `LIBERO_10_LL` 为 **可选** 训练集，评测仅需 Assets。
-
-## 工程实践
-
-| 项 | 建议 |
-|----|------|
-| 评测必需 | `ataier/LIBERO_Recovery_Assets` → `$STARVLA/assets/scenes/` |
-| 入口 | `eval_libero_custom_scene.sh` + starVLA policy server |
-| 协议 | 每场景 10 rollouts（5 close + 5 open gripper），±2 cm xy |
-| 训练 | Expert demo + 可选 LIBERO_10_LL 初帧上下文 |
-| 误用 | 不要把标准 LIBERO 高分外推为「可部署鲁棒」 |
-
 ## 局限与风险
 
 - 论文页仍为 **double-blind 匿名**（ICLR 2027 submission）。
 - 失败生成依赖 **特定 SOTA 集合**；分布随新模型迭代而变。
 - 仿真 LIBERO 域；真机失败形态可能更复杂。
 - RSR 高 **不等于** 在线 failure detection——联合训练实验已提示二者可分离。
-
-## 与其他工作对比
-
-| 对照 | 差异读法 |
-|------|----------|
-| 标准 LIBERO | 理想初态任务成功；Recover 从 **执行 born 失败态** 起跑 |
-| [MINERVA](./paper-minerva-libero.md) | 量 **容量下限**；Recover 量 **失败恢复** |
-| [FailBench](./paper-failbench.md) | VLM **判** 成败；Recover **做** 恢复 |
-| LIBERO-Plus/Pro/X | 预定义分布偏移；Recover 用 **真实失败轨迹** |
 
 ## 关联页面
 
@@ -159,15 +170,15 @@ sequenceDiagram
 - [MINERVA](./paper-minerva-libero.md)
 - [FailBench](./paper-failbench.md)
 
+## 参考来源
+
+- [libero_recover_arxiv_2609_05178](../../sources/papers/libero_recover_arxiv_2609_05178.md)
+- [LIBERO-Recover 项目页](../../sources/sites/libero-recovery-github-io.md)
+- [liulin815/LIBERO-Recovery](../../sources/repos/liulin815-libero-recovery.md)
+
 ## 推荐继续阅读
 
 - [arXiv:2609.05178](https://arxiv.org/abs/2609.05178)
 - [LIBERO-Recover 项目页](https://liulin815.github.io/LIBERO-Recovery/)
 - [liulin815/LIBERO-Recovery](https://github.com/liulin815/LIBERO-Recovery)
 - [ModelScope LIBERO_Recovery_Expert](https://www.modelscope.cn/datasets/ataier/LIBERO_Recovery_Expert)
-
-## 参考来源
-
-- [libero_recover_arxiv_2609_05178](../../sources/papers/libero_recover_arxiv_2609_05178.md)
-- [LIBERO-Recover 项目页](../../sources/sites/libero-recovery-github-io.md)
-- [liulin815/LIBERO-Recovery](../../sources/repos/liulin815-libero-recovery.md)

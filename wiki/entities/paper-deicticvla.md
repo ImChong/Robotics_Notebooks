@@ -1,17 +1,14 @@
 ---
 type: entity
-tags:
-  - paper
-  - vla
-  - deictic-gesture
-  - multimodal-instruction
-  - manipulation
-  - osaka
-  - u-tokyo
+tags: [paper, vla, deictic-gesture, multimodal-instruction, manipulation, osaka, u-tokyo]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2608.28108"
 venue: "arXiv 2026-08-28"
+summary: "DeicticVLA（arXiv:2608.28108，大阪大学/东大 IRCN）：LI/VLI/VI 三模式规范化为 text prompt + 指示 mask；π₀ 骨干上比较 VP-Fade/BBox 与 MP-Early/Late 及两阶段训练；真机未见类别 VLI/VI 100% vs LI 16.7%；截至入库日未开源。"
+original: ../../sources/papers/deicticvla_arxiv_2608_28108.md
+sources:
+  - ../../sources/papers/deicticvla_arxiv_2608_28108.md
 related:
   - ../methods/vla.md
   - ../methods/action-chunking.md
@@ -21,9 +18,6 @@ related:
   - ./paper-openvla.md
   - ./paper-reflexvla.md
   - ../concepts/llm-robotics-control-interfaces.md
-sources:
-  - ../../sources/papers/deicticvla_arxiv_2608_28108.md
-summary: "DeicticVLA（arXiv:2608.28108，大阪大学/东大 IRCN）：LI/VLI/VI 三模式规范化为 text prompt + 指示 mask；π₀ 骨干上比较 VP-Fade/BBox 与 MP-Early/Late 及两阶段训练；真机未见类别 VLI/VI 100% vs LI 16.7%；截至入库日未开源。"
 ---
 
 # DeicticVLA：语言与指示手势三模式统一 VLA
@@ -56,18 +50,6 @@ summary: "DeicticVLA（arXiv:2608.28108，大阪大学/东大 IRCN）：LI/VLI/V
 - **HCI 现实：** 家庭/办公场景常有多件同类或相似外观物体；纯 LI 把消歧负担推给用户，模型却不一定听详细描述。
 - **模式割裂：** 既往工作多固定 LI 或 VLI 或 VI 之一；Point-VLA 仍缺 VI。
 - **设计空白：** RGB 视觉提示 vs 分通道 mask 提示、融合位置、单/两阶段训练此前缺少 **同骨干同数据** 的系统对照。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 大阪大学系统创新系；东京大学国际神经智能研究中心（IRCN） |
-| **作者** | Kango Yanagida、Tatsuya Aoki、Yuichiro Yoshikawa、Takato Horii |
-| **arXiv** | [2608.28108](https://arxiv.org/abs/2608.28108)（2026-08-28，预印本未同行评审） |
-| **骨干** | [π₀](./paper-pi0.md) 全参数微调；动作 chunk 空间不变 |
-| **仿真** | LIBERO-Object / Spatial / Goal 子集；2×A100；60k steps（2S：30k LI + 30k all） |
-| **真机** | UR5e + Robotiq 2F-85（Fin-ray）；顶视 + 腕部相机；GELLO 360 ep |
-| **开源** | **截至 2026-09-09 未开源** — arXiv 无 Code/Data 链接，无项目页 |
 
 ## 核心原理
 
@@ -105,10 +87,6 @@ flowchart TB
 
 对照：**1S**（60k 联合）、**2S-NoLI**（Stage2 去掉 LI，LI SR 跌至 ~64–72%）。
 
-## 源码运行时序图
-
-**不适用（官方可运行代码尚未发布）。** 截至 2026-09-09：arXiv 页面无 GitHub / 项目页链接。预期发布后管线为：用户 click → SAM 2 mask 跟踪 → canonical `(ℓ, 𝕄)` → prompting 分支 → π₀ 推理 → 动作 chunk；真机侧 GELLO 示教数据含双相机 + mask + 30 Hz 控制。
-
 ## 工程实践
 
 | 项 | 建议 / 论文设定 |
@@ -120,6 +98,18 @@ flowchart TB
 | 训练 | 必须 **2S 且 Stage2 含 LI**；1S 会使 VP 系列 zero-shot mask 利用近零 |
 | 数据规模 | 真机三任务共 360 ep / ~97k steps；小数据即可三模式共策略 |
 | 复现现状 | **等官方代码**；可先复用 open π₀ + SAM 2 + LIBERO 子集做 prompting 对照 |
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 大阪大学系统创新系；东京大学国际神经智能研究中心（IRCN） |
+| **作者** | Kango Yanagida、Tatsuya Aoki、Yuichiro Yoshikawa、Takato Horii |
+| **arXiv** | [2608.28108](https://arxiv.org/abs/2608.28108)（2026-08-28，预印本未同行评审） |
+| **骨干** | [π₀](./paper-pi0.md) 全参数微调；动作 chunk 空间不变 |
+| **仿真** | LIBERO-Object / Spatial / Goal 子集；2×A100；60k steps（2S：30k LI + 30k all） |
+| **真机** | UR5e + Robotiq 2F-85（Fin-ray）；顶视 + 腕部相机；GELLO 360 ep |
+| **开源** | **截至 2026-09-09 未开源** — arXiv 无 Code/Data 链接，无项目页 |
 
 ## 实验与评测
 
@@ -169,6 +159,10 @@ LI (baseline) 仅 LI 数据 30k 训练；DeicticVLA 三模式联合 2S。VLI/VI 
 | [ReflexVLA](./paper-reflexvla.md) | 同 π 系 VLA 生态；Reflex 攻延迟动态任务，本文攻多模式指令消歧 |
 | IA-VLA / BringMyCup | VP-Fade  lineage；本文在 **同设置** 下对比 VP vs MP |
 
+
+## 源码运行时序图
+
+**不适用（官方可运行代码尚未发布）。** 截至 2026-09-09：arXiv 页面无 GitHub / 项目页链接。预期发布后管线为：用户 click → SAM 2 mask 跟踪 → canonical `(ℓ, 𝕄)` → prompting 分支 → π₀ 推理 → 动作 chunk；真机侧 GELLO 示教数据含双相机 + mask + 30 Hz 控制。
 ## 局限与风险
 
 - **未开源：** 无法复核 mask 融合实现、LIBERO 子集筛选与真机 SAM 失败处理。

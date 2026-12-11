@@ -2,19 +2,20 @@
 type: entity
 tags: [paper, humanoid, actuator, trajectory-optimization, utokyo, iros-2026]
 status: complete
-updated: 2026-09-25
-venue: IROS 2026
+updated: 2026-12-10
+venue: "IROS 2026"
+summary: "IROS 2026：在 VC 电机三模式 speed–torque 并集约束下轨迹优化人形甩臂，执行时按轨迹切换电气模式；JAXON 肘部真机末端峰值 9.01 m/s，优于固定最快模式。"
+original: ../../sources/papers/iros26_vc_motor_arm_swing_tada.md
+sources:
+  - ../../sources/papers/iros26_vc_motor_arm_swing_tada.md
+  - ../../sources/papers/iros25_variable_chain_motor_tada.md
+  - ../../sources/sites/hit4752_iros26_vc_motor_arm_swing.md
 related:
   - ./variable-chain-motor.md
   - ../methods/trajectory-optimization.md
   - ../concepts/optimal-control.md
   - ../queries/actuator-drive-chain-selection-loop.md
   - ./paper-pace-sim2real-legged-robots.md
-sources:
-  - ../../sources/papers/iros26_vc_motor_arm_swing_tada.md
-  - ../../sources/papers/iros25_variable_chain_motor_tada.md
-  - ../../sources/sites/hit4752_iros26_vc_motor_arm_swing.md
-summary: "IROS 2026：在 VC 电机三模式 speed–torque 并集约束下轨迹优化人形甩臂，执行时按轨迹切换电气模式；JAXON 肘部真机末端峰值 9.01 m/s，优于固定最快模式。"
 ---
 
 # IROS 2026：VC 电机模式切换动态人形甩臂
@@ -80,6 +81,18 @@ flowchart TB
 - 沿优化得到的 \(v(t),\tau(t)\)（或离散时间步），根据当前 speed–torque 点 **选择对应模式** 驱动 VC 电路。
 - 切换条件 (d) 的典型序列：**(a)→(b)→(c)→(b)→(a)** — 先高扭矩加速，再切入高速模式完成峰值甩动。
 
+## 工程实践
+
+| 项 | 建议 |
+|----|------|
+| 仿真建模 | 为每模式建立 **ST 多边形 / 分段线性** 边界，优化层取 **并集**；执行层加 **模式滞后 / 最小保持时间** 防抖动（论文未详述，工程上建议） |
+| 与 SysID 衔接 | 固定 ST 辨识见 [PACE](./paper-pace-sim2real-legged-robots.md)；VC 需 **分模式** 标定再并集 |
+| 对照基线 | 始终对比 **固定 A/B/C** 三模式，避免只与「错误减速比」电机比 |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验与评测
 
 | 条件 | 固定模式 / 切换 | 优化轨迹峰值末端 (m/s) | 真机峰值末端 (m/s) | 真机峰值肘速 (rad/s) |
@@ -100,14 +113,6 @@ flowchart TB
 3. **电压日志支持「高速不必电压爆炸」叙事** — 切换高速模式后肘速上升时所需电压仍可控（项目页图）。
 4. **任务聚焦单肘甩臂** — 全身协调、接触与重复切换耐久需后续工作。
 5. **复现门槛** — 2026-09-25 项目页 **无代码**；需 VC 硬件 + JAXON 类平台或自建 ST 并集模型。
-
-## 工程实践
-
-| 项 | 建议 |
-|----|------|
-| 仿真建模 | 为每模式建立 **ST 多边形 / 分段线性** 边界，优化层取 **并集**；执行层加 **模式滞后 / 最小保持时间** 防抖动（论文未详述，工程上建议） |
-| 与 SysID 衔接 | 固定 ST 辨识见 [PACE](./paper-pace-sim2real-legged-robots.md)；VC 需 **分模式** 标定再并集 |
-| 对照基线 | 始终对比 **固定 A/B/C** 三模式，避免只与「错误减速比」电机比 |
 
 ## 与其他工作对比
 

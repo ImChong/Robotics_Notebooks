@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 venue: "IROS 2012"
 summary: "RCL Awesome WAM 清单收录（Datasets）；细节以原文 PDF / 项目页为准。"
+original: ../../sources/papers/rcl_awesome_wam_ref_d0e3b6e2a926a91ba6c0_a-benchmark-for-the-evaluation-of-rgb-d.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_d0e3b6e2a926a91ba6c0_a-benchmark-for-the-evaluation-of-rgb-d.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_d0e3b6e2a926a91ba6c0_a-benchmark-for-the-evaluation-of-rgb-d.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # A benchmark for the evaluation of RGB-D SLAM systems
@@ -41,17 +42,6 @@ RCL Awesome WAM 清单收录（Datasets）；细节以原文 PDF / 项目页为�
 - 想横向对照同一分组的其他工作，可以从 [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 逐条展开。
 - 顺着列表实体 [Awesome World-Action Models](paper-rcl-wam-robot-learning-control-survey.md) 与站内 WAM / VLA 方法页，可以接回对应的学习主线。
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 094/564 |
-| 分组 | Datasets |
-| 出处 | IROS 2012 |
-| 论文 | <https://portal.fis.tum.de/en/publications/a-benchmark-for-the-evaluation-of-rgb-d-slam-systems/> |
-| 项目页 | <https://cvg.cit.tum.de/data/datasets/rgbd-dataset> |
-| 子类 / 象限 | 三维场景与RGB-D数据 · 定位与SLAM数据 · 基准与评测协议 · 不适用 |
-
 ## 核心机制（归纳）
 
 ### 策展导读要点
@@ -69,6 +59,23 @@ flowchart LR
   NODE --> REL["WAM / 生成式世界模型"]
   NODE --> ORIG["原文 / 项目页<br/>(方法与实验核对入口)"]
 ```
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 094/564 |
+| 分组 | Datasets |
+| 出处 | IROS 2012 |
+| 论文 | <https://portal.fis.tum.de/en/publications/a-benchmark-for-the-evaluation-of-rgb-d-slam-systems/> |
+| 项目页 | <https://cvg.cit.tum.de/data/datasets/rgbd-dataset> |
+| 子类 / 象限 | 三维场景与RGB-D数据 · 定位与SLAM数据 · 基准与评测协议 · 不适用 |
 
 ## 评测与指标
 
@@ -90,7 +97,7 @@ flowchart LR
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

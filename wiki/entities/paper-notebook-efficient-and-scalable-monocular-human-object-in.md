@@ -2,15 +2,16 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
 status: complete
-updated: 2026-11-06
+updated: 2026-12-10
 arxiv: "2512.00960"
-code: https://github.com/wenboran2002/open4dhoi_code
+code: "https://github.com/wenboran2002/open4dhoi_code"
+summary: "机器人要学操作离不开大规模、多样化的「人-物交互（HOI）」数据，但高精度动捕系统又贵又受限、采不到户外运动 / 工业作业这类真实场景。本文主张直接从普通单目互联网视频里抠出 4D HOI 数据：用稀疏接触标注把昂贵的逐帧密集标注降到「平均约 10 分钟、约 6 个接触点一条」，再用 InterPoint 多模态预测器 + 4DHOISolver 两阶段优化把人、物、接触对齐成时空连贯且物理合理的轨迹，产出 Open4DHOI 数据集，并用 RL 动作模仿证明重建质量足以驱动仿真智能体复现交互动作。"
+original: ../../sources/papers/humanoid_pnb_efficient-and-scalable-monocular-human-object-in.md
+sources:
+  - ../../sources/papers/humanoid_pnb_efficient-and-scalable-monocular-human-object-in.md
 related:
   - ../overview/paper-notebook-category-14-human-motion.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_efficient-and-scalable-monocular-human-object-in.md
-summary: "机器人要学操作离不开大规模、多样化的「人-物交互（HOI）」数据，但高精度动捕系统又贵又受限、采不到户外运动 / 工业作业这类真实场景。本文主张直接从普通单目互联网视频里抠出 4D HOI 数据：用稀疏接触标注把昂贵的逐帧密集标注降到「平均约 10 分钟、约 6 个接触点一条」，再用 InterPoint 多模态预测器 + 4DHOISolver 两阶段优化把人、物、接触对齐成时空连贯且物理合理的轨迹，产出 Open4DHOI 数据集，并用 RL 动作模仿证明重建质量足以驱动仿真智能体复现交互动作。"
 ---
 
 # Efficient and Scalable Monocular Human-Object Interaction Motion Reconstruction
@@ -64,13 +65,6 @@ flowchart TD
 
 图依据：论文 §3.1–§3.5、§4 / Fig.2、Fig.5、Algorithm 1（DS 作为平滑结果输出至数据集依 §3.5 归纳）。
 
-## 解决什么问题
-
-机器人（尤其是灵巧操作 / 人形）要稳健地学会与物体交互，需要**大规模、多样、贴近真实**的 HOI 数据。但现状两难：
-
-- **高精度动捕系统**（多相机 / 多传感器、受控环境）虽准，但**贵、受限于实验室**，物体种类少，户外运动、工业任务这类真实活动根本采不到；
-- **互联网单目视频**内容海量、场景多样，却难以准确且可扩展地恢复人与物的相对位姿、接触关系与物理合理性；纯自动的位姿 / 深度对齐常得到物理不准确的接触（论文引用 [24, 36, 58]），而 Open3DHOI 需在 Blender 中手调物体位姿、PICO 标注接触区域，二者逐帧使用时都代价高且难保时序一致。
-
 ## 核心原理
 
 论文把问题重新表述为：标注时间上**不变的人-物接触点对**（point pair），再用这些持久的点对应关系做快速优化重建。整体分三段：
@@ -98,46 +92,6 @@ flowchart TD
 - 静态物体策略：选标注点最多的帧作为静态优化帧，之后物体位姿固定，只优化人体。
 
 **输出**：每条序列的人体与物体位姿轨迹，汇总为 Open4DHOI 数据集。
-
-## 数据集 Open4DHOI
-
-- 规模：451 条序列、约 13.1 万帧、135 类刚体物体、133 类动作（§3.5、表 2）；其中 299 条（79k 帧）来自手机自采，152 条（52k 帧）来自 TikTok 抓取。
-- 标注成本：论文报告每条视频约 10 分钟、平均标注 6.24 个接触点；对比单台 Azure Kinect（约 399 美元）与 Vicon 动捕系统（约 5 万美元）的成本量级，作者认为该方案无需额外采集设备。
-- 动作标注：用 Qwen2.5-VL-72B 标注视频动作并人工复核；BEHAVE / OMOMO 的动作类别则由 Qwen2.5-72B 从文本描述抽取后人工过滤。
-
-## 实验与评测
-
-- **4DHOISolver（物体跟踪，表 3）**：在 BEHAVE 与 IMHD2 上以物体表面 CD-o 评测（逐帧 / 10 秒滑窗两种协议）。按表头列序，本方法在四列上均为最低：IMHD2 逐帧 4.67、10 秒 4.42；BEHAVE 逐帧 6.72、10 秒 5.95（列序与逐格数值由 PDF 文本抽取得到，未逐格对照原表）。对比基线为 PHOSA、CHORE、VisTracker、I'm HOI。
-- **InterPoint（接触预测，表 4）**：在 Open4DHOI 上按 360 / 45 / 46 划分训练 / 验证 / 测试。本方法人体侧 Precision 0.514、Recall 0.532、F1 0.523，物体侧 Recall 0.476，交互点对 Recall 0.303（列序与基线逐格数值因抽取错乱未核实，论文称四项指标均优于 DECO、3D-AffordanceLLM、LEMON、InteractVLM）。数据规模实验（20% / 40% / 70% / 100%）显示三项指标随数据增加而提升，人体侧任务收敛更快。
-- **HOI 仿真模仿（表 1）**：在 80 条序列（约 2.9 万帧，按动作分 12 个子集、每子集训一个策略）上比较奖励组合。按表行序 TR only → TR+LR → TR+LR+CR，MPJPE 依次为 151.82 → 156.54 → 125.76 mm，contact 依次为 43.94 → 39.53 → 26.76 mm，jitter 依次为 91.43 → 80.37 → 79.63（行列对应由文本抽取推断，未核实）。结论：接触奖励（CR）对接触误差降幅最明显，但 LR 单独加入会使 MPJPE 略升。
-- **数据多样性（表 2）**：Open4DHOI 的运动多样性指标（MoMask 协议）为 3.465，动作类别 133，场景为野外（Wild），与 BEHAVE、OMOMO、InterCap、IMHD2、PICO、Open3DHOI 对比见下节。
-
-## 与其他工作对比
-
-- **相对 Open3DHOI / PICO**：前者依赖 Blender 中逐帧手调物体位姿，后者依赖接触区域标注并从模板库检索代理网格。本文把标注单位压缩为时间不变的接触点对，并用优化代替手调，在数据规模与成本上占优（表 2 与图 7）。
-- **相对 CARI4D**：补充材料（§9.5）对同一输入视频做定性对比，两者使用相同的物体网格（SAM 3D Objects）；本文在人-物空间对齐与接触合理性上更好，减少物体悬浮与严重穿透（只有定性图，无定量表）。参见 [paper-cari4d](paper-cari4d.md)。
-- **相对接触预测器**：LEMON、InteractVLM 预测稠密接触图，计算代价高；本文改用 87 关键点 × 物体点的稀疏离散输出，并以 Transformer 联合建模人与物。
-- **相对 BEHAVE / OMOMO / InterCap 等室内数据集**：这些数据依赖多相机或动捕，场景受限；Open4DHOI 为野外单目视频，动作与物体更多样，但仅覆盖刚体。
-- **仿真基座**：仿真策略基于 [InterMimic](paper-bfm-15-intermimic.md)，并在其奖励上增加 KP Label 与 KP Contact 两项接触奖励；与 [InterMimicGen](paper-intermimicgen.md) 等交互数据生成工作互补。
-
-## 结论
-
-**这篇的关键不是又一个重建算法，而是把 4D HOI 数据的单位成本从「逐帧密集标注」压到「约 10 分钟 / 条」，让互联网单目视频真的能当交互数据源用。**
-
-1. **降成本靠稀疏点对，精度靠两段式优化补回来** — 标注的是时间不变的接触点对，其余由 4DHOISolver 的最小二乘对齐与 Adam 精修完成；稀疏标注不等于弱约束，这是该范式能成立的前提。
-2. **接触是贯穿重建与控制的第一性约束** — 接触 / 碰撞 / 掩码损失约束重建，接触奖励再驱动 RL 模仿；对人形动作跟踪与操作的奖励设计可直接借鉴。
-3. **验收用「仿真智能体能否复现」比重建误差更硬** — 论文用 RL 模仿 + MPJPE / contact / jitter 三指标证明数据可用，呼应 Kimodo / OMG 的「重建 / 生成动作即下游策略数据源」范式。
-4. **主要失败模式是手物耦合的误差放大** — 手部估计误差会传导到物体位姿；数据飞轮依赖 InterPoint 初始化质量，标注者仍需修正复杂交互。
-5. **代码与数据已可获取，但仿真验证仅到简化人形** — 仓库 README 列出了模块入口、Hugging Face 数据集与 InterPoint 检查点；论文的仿真实验仍基于球-棍型简化人形，离真机尚有 sim-to-real 距离。
-
-## 局限与风险
-
-- **适用边界（论文 §6 讨论）**：依赖「时间不变的交互点」假设，对滚动手内物体（如转核桃）等极端滑动接触，以及衣物等可形变物体，方法不适用。数据集仅含刚体物体（表 2 / §3.5）。
-- **仿真验证边界**：RL 实验在 Isaac Gym 中用球-棍（sphere-and-stick）简化人形完成，未在真实全驱动人形上验证（论文 §6）。
-- **单目深度与尺度误差**：深度与物体尺度由 DepthAnythingV2 与 SAM 3D Objects 估计；尺度不准时需人工调整，静态物体策略假设整段视频物体不动。
-- **标注依赖人工**：InterPoint 初始化质量随数据增长提高，但复杂交互仍需人工修正；论文未报告完整标注者间一致性（未核实）。
-- **开源状态（步骤 2.5 核查）**：项目页（wenboran2002.github.io/open4dhoi）链接 GitHub 仓库 `wenboran2002/open4dhoi_code`；仓库 README（2026-11-06 读取）列出 SAM2 / SAM-3D-Objects / GVHMR / Depth-Anything-V2 / SAM-3D-Body 的第三方依赖脚本、5 个模块入口、Hugging Face 数据集与 InterPoint 检查点链接，并声明需自行注册下载 SMPL-X 模型。**已开源**（代码 + 数据 + 检查点）；Hugging Face 数据集与检查点页面的实际文件未逐一核实（未核实）。
-- **复现成本**：需要 3 个 conda 环境、多个第三方大模型权重与 SMPL-X 授权，单视频全流程依赖 GPU。
 
 ## 工程实践
 
@@ -187,7 +141,71 @@ sequenceDiagram
 
 关键复现路径：先跑通预处理得到 `motion/result_hand.pt` 与 `output/obj_poses.json`，再在标注 App 中完成接触点对，最后用 `hoi_solver/run.sh` 生成 `final_optimized_parameters/`；若只需复现论文优化，直接使用已发布的 Open4DHOI 会话目录即可跳过前两步。
 
-## 与其他页面的关系
+### 源码运行时序图
+
+官方仓库 `wenboran2002/open4dhoi_code` 提供基准运行与评测脚本 `preprocessing/run_pipeline.sh`、`hoi_solver/run.sh` 与 `hoi_solver/run_render.sh`。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as preprocessing/run_pipeline.sh
+    participant HARN as hoi_solver/run.sh
+    participant AGT as hoi_solver/run_render.sh
+    participant MET as Checkpoint/Output
+    RUN->>HARN: Load benchmark manifest and task suite via run
+    HARN->>AGT: Dispatch task observation and query CoreModule
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
+
+## 解决什么问题
+
+机器人（尤其是灵巧操作 / 人形）要稳健地学会与物体交互，需要**大规模、多样、贴近真实**的 HOI 数据。但现状两难：
+
+- **高精度动捕系统**（多相机 / 多传感器、受控环境）虽准，但**贵、受限于实验室**，物体种类少，户外运动、工业任务这类真实活动根本采不到；
+- **互联网单目视频**内容海量、场景多样，却难以准确且可扩展地恢复人与物的相对位姿、接触关系与物理合理性；纯自动的位姿 / 深度对齐常得到物理不准确的接触（论文引用 [24, 36, 58]），而 Open3DHOI 需在 Blender 中手调物体位姿、PICO 标注接触区域，二者逐帧使用时都代价高且难保时序一致。
+
+## 数据集 Open4DHOI
+
+- 规模：451 条序列、约 13.1 万帧、135 类刚体物体、133 类动作（§3.5、表 2）；其中 299 条（79k 帧）来自手机自采，152 条（52k 帧）来自 TikTok 抓取。
+- 标注成本：论文报告每条视频约 10 分钟、平均标注 6.24 个接触点；对比单台 Azure Kinect（约 399 美元）与 Vicon 动捕系统（约 5 万美元）的成本量级，作者认为该方案无需额外采集设备。
+- 动作标注：用 Qwen2.5-VL-72B 标注视频动作并人工复核；BEHAVE / OMOMO 的动作类别则由 Qwen2.5-72B 从文本描述抽取后人工过滤。
+
+## 实验与评测
+
+- **4DHOISolver（物体跟踪，表 3）**：在 BEHAVE 与 IMHD2 上以物体表面 CD-o 评测（逐帧 / 10 秒滑窗两种协议）。按表头列序，本方法在四列上均为最低：IMHD2 逐帧 4.67、10 秒 4.42；BEHAVE 逐帧 6.72、10 秒 5.95（列序与逐格数值由 PDF 文本抽取得到，未逐格对照原表）。对比基线为 PHOSA、CHORE、VisTracker、I'm HOI。
+- **InterPoint（接触预测，表 4）**：在 Open4DHOI 上按 360 / 45 / 46 划分训练 / 验证 / 测试。本方法人体侧 Precision 0.514、Recall 0.532、F1 0.523，物体侧 Recall 0.476，交互点对 Recall 0.303（列序与基线逐格数值因抽取错乱未核实，论文称四项指标均优于 DECO、3D-AffordanceLLM、LEMON、InteractVLM）。数据规模实验（20% / 40% / 70% / 100%）显示三项指标随数据增加而提升，人体侧任务收敛更快。
+- **HOI 仿真模仿（表 1）**：在 80 条序列（约 2.9 万帧，按动作分 12 个子集、每子集训一个策略）上比较奖励组合。按表行序 TR only → TR+LR → TR+LR+CR，MPJPE 依次为 151.82 → 156.54 → 125.76 mm，contact 依次为 43.94 → 39.53 → 26.76 mm，jitter 依次为 91.43 → 80.37 → 79.63（行列对应由文本抽取推断，未核实）。结论：接触奖励（CR）对接触误差降幅最明显，但 LR 单独加入会使 MPJPE 略升。
+- **数据多样性（表 2）**：Open4DHOI 的运动多样性指标（MoMask 协议）为 3.465，动作类别 133，场景为野外（Wild），与 BEHAVE、OMOMO、InterCap、IMHD2、PICO、Open3DHOI 对比见下节。
+
+## 与其他工作对比
+
+- **相对 Open3DHOI / PICO**：前者依赖 Blender 中逐帧手调物体位姿，后者依赖接触区域标注并从模板库检索代理网格。本文把标注单位压缩为时间不变的接触点对，并用优化代替手调，在数据规模与成本上占优（表 2 与图 7）。
+- **相对 CARI4D**：补充材料（§9.5）对同一输入视频做定性对比，两者使用相同的物体网格（SAM 3D Objects）；本文在人-物空间对齐与接触合理性上更好，减少物体悬浮与严重穿透（只有定性图，无定量表）。参见 [paper-cari4d](paper-cari4d.md)。
+- **相对接触预测器**：LEMON、InteractVLM 预测稠密接触图，计算代价高；本文改用 87 关键点 × 物体点的稀疏离散输出，并以 Transformer 联合建模人与物。
+- **相对 BEHAVE / OMOMO / InterCap 等室内数据集**：这些数据依赖多相机或动捕，场景受限；Open4DHOI 为野外单目视频，动作与物体更多样，但仅覆盖刚体。
+- **仿真基座**：仿真策略基于 [InterMimic](paper-bfm-15-intermimic.md)，并在其奖励上增加 KP Label 与 KP Contact 两项接触奖励；与 [InterMimicGen](paper-intermimicgen.md) 等交互数据生成工作互补。
+
+## 结论
+
+**这篇的关键不是又一个重建算法，而是把 4D HOI 数据的单位成本从「逐帧密集标注」压到「约 10 分钟 / 条」，让互联网单目视频真的能当交互数据源用。**
+
+1. **降成本靠稀疏点对，精度靠两段式优化补回来** — 标注的是时间不变的接触点对，其余由 4DHOISolver 的最小二乘对齐与 Adam 精修完成；稀疏标注不等于弱约束，这是该范式能成立的前提。
+2. **接触是贯穿重建与控制的第一性约束** — 接触 / 碰撞 / 掩码损失约束重建，接触奖励再驱动 RL 模仿；对人形动作跟踪与操作的奖励设计可直接借鉴。
+3. **验收用「仿真智能体能否复现」比重建误差更硬** — 论文用 RL 模仿 + MPJPE / contact / jitter 三指标证明数据可用，呼应 Kimodo / OMG 的「重建 / 生成动作即下游策略数据源」范式。
+4. **主要失败模式是手物耦合的误差放大** — 手部估计误差会传导到物体位姿；数据飞轮依赖 InterPoint 初始化质量，标注者仍需修正复杂交互。
+5. **代码与数据已可获取，但仿真验证仅到简化人形** — 仓库 README 列出了模块入口、Hugging Face 数据集与 InterPoint 检查点；论文的仿真实验仍基于球-棍型简化人形，离真机尚有 sim-to-real 距离。
+
+## 局限与风险
+
+- **适用边界（论文 §6 讨论）**：依赖「时间不变的交互点」假设，对滚动手内物体（如转核桃）等极端滑动接触，以及衣物等可形变物体，方法不适用。数据集仅含刚体物体（表 2 / §3.5）。
+- **仿真验证边界**：RL 实验在 Isaac Gym 中用球-棍（sphere-and-stick）简化人形完成，未在真实全驱动人形上验证（论文 §6）。
+- **单目深度与尺度误差**：深度与物体尺度由 DepthAnythingV2 与 SAM 3D Objects 估计；尺度不准时需人工调整，静态物体策略假设整段视频物体不动。
+- **标注依赖人工**：InterPoint 初始化质量随数据增长提高，但复杂交互仍需人工修正；论文未报告完整标注者间一致性（未核实）。
+- **开源状态（步骤 2.5 核查）**：项目页（wenboran2002.github.io/open4dhoi）链接 GitHub 仓库 `wenboran2002/open4dhoi_code`；仓库 README（2026-11-06 读取）列出 SAM2 / SAM-3D-Objects / GVHMR / Depth-Anything-V2 / SAM-3D-Body 的第三方依赖脚本、5 个模块入口、Hugging Face 数据集与 InterPoint 检查点链接，并声明需自行注册下载 SMPL-X 模型。**已开源**（代码 + 数据 + 检查点）；Hugging Face 数据集与检查点页面的实际文件未逐一核实（未核实）。
+- **复现成本**：需要 3 个 conda 环境、多个第三方大模型权重与 SMPL-X 授权，单视频全流程依赖 GPU。
+
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-14-human-motion](../overview/paper-notebook-category-14-human-motion.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

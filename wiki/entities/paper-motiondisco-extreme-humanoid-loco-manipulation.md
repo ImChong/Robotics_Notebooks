@@ -1,19 +1,14 @@
 ---
 type: entity
-tags:
-  - paper
-  - humanoid
-  - loco-manipulation
-  - motion-discovery
-  - task-and-motion-planning
-  - llm
-  - contact-planning
-  - trajectory-optimization
-  - evolutionary-search
-  - unitree-g1
+tags: [paper, humanoid, loco-manipulation, motion-discovery, task-and-motion-planning, llm, contact-planning, trajectory-optimization, evolutionary-search, unitree-g1]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2606.06139"
+summary: "MotionDisco（arXiv:2606.06139）：LLM 引导进化式程序搜索 + 接触显式 kinodynamic TO，从零发现长时程人形 loco-manipulation 接触计划；DeepMimic 式 RL 跟踪在 G1 真机零样本部署，无需遥操作或人体重定向。"
+original: ../../sources/papers/faro_arxiv_2607_18362.md
+sources:
+  - ../../sources/papers/motiondisco_arxiv_2606_06139.md
+  - ../../sources/papers/faro_arxiv_2607_18362.md
 related:
   - ../tasks/loco-manipulation.md
   - ../tasks/teleoperation.md
@@ -26,9 +21,6 @@ related:
   - ../methods/dynaretarget-sbto-motion-retargeting.md
   - ./paper-resmimic.md
   - ./paper-faro-feasibility-aware-robot-motion-optimization.md
-sources:
-  - ../../sources/papers/motiondisco_arxiv_2606_06139.md
-summary: "MotionDisco（arXiv:2606.06139）：LLM 引导进化式程序搜索 + 接触显式 kinodynamic TO，从零发现长时程人形 loco-manipulation 接触计划；DeepMimic 式 RL 跟踪在 G1 真机零样本部署，无需遥操作或人体重定向。"
 ---
 
 # MotionDisco（极端人形 Loco-Manipulation 运动发现）
@@ -96,6 +88,12 @@ flowchart LR
   TO --> RL
 ```
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验要点
 
 | 轴 | 报告口径（以论文为准） |
@@ -116,13 +114,6 @@ flowchart LR
 4. **真机闭环里程碑** — 作者称首个完全通过自动化进化搜索发现并在 Unitree G1 真机零样本执行长时程 loco-manipulation（攀台、穿障、桌下取放等）。
 5. **局限** — 假设已知场景文本、无感知，接触模型仅单边粘附 + 箱状刚体；walk() 为直线平地步态不自动绕障。
 
-## 常见误区或局限
-
-- **误区：** 把 MotionDisco 等同于「LLM 直接输出关节轨迹」；关键是 **离散接触模式程序搜索** + **TO 反馈闭环**，连续运动由优化器恢复。
-- **误区：** 认为已解决开放环境部署；当前 **假设已知场景文本**、**无感知**，且接触模型仅 **单边粘附 + 箱状刚体**。
-- **局限：** `walk()` 为 **直线平地步态**，不自动绕障——可动物体须先移开；与 **重定向/遥操作路线** 相比，搜索仍依赖准确场景几何与手工目标规格。
-- **对照：** 若已有高质量人类演示，[Motion Retargeting Pipeline](../concepts/motion-retargeting-pipeline.md) + [DynaRetarget / SBTO](../methods/dynaretarget-sbto-motion-retargeting.md) 动态精炼可能更高效；MotionDisco 瞄准 **无示范的新接触技能发现**。
-
 ## 与其他工作对比
 
 | 工作 | 关系 |
@@ -133,6 +124,13 @@ flowchart LR
 | **[FARO](./paper-faro-feasibility-aware-robot-motion-optimization.md)** | 同团队；共享接触显式 TO 谱系，但聚焦 **嵌套可行性剪枝** 加速搜索，而非进化程序变异 |
 | **Code as Policies / PRoC3S** | 同类 LLM→程序路线；MotionDisco 面向 **全身接触模式** 而非桌面原语 |
 | **DeepMimic 跟踪栈** | 下游部署接口与 [Whole-Body Tracking Pipeline](../concepts/whole-body-tracking-pipeline.md) 一致 |
+
+## 常见误区或局限
+
+- **误区：** 把 MotionDisco 等同于「LLM 直接输出关节轨迹」；关键是 **离散接触模式程序搜索** + **TO 反馈闭环**，连续运动由优化器恢复。
+- **误区：** 认为已解决开放环境部署；当前 **假设已知场景文本**、**无感知**，且接触模型仅 **单边粘附 + 箱状刚体**。
+- **局限：** `walk()` 为 **直线平地步态**，不自动绕障——可动物体须先移开；与 **重定向/遥操作路线** 相比，搜索仍依赖准确场景几何与手工目标规格。
+- **对照：** 若已有高质量人类演示，[Motion Retargeting Pipeline](../concepts/motion-retargeting-pipeline.md) + [DynaRetarget / SBTO](../methods/dynaretarget-sbto-motion-retargeting.md) 动态精炼可能更高效；MotionDisco 瞄准 **无示范的新接触技能发现**。
 
 ## 关联页面
 

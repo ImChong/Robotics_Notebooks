@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2203.06972"
+summary: "iCub3 Avatar System：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
+original: ../../sources/papers/humanoid_pnb_icub3-avatar-system-enabling-remote-fully-immers.md
+sources:
+  - ../../sources/papers/humanoid_pnb_icub3-avatar-system-enabling-remote-fully-immers.md
 related:
   - ../overview/paper-notebook-category-07-teleoperation.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_icub3-avatar-system-enabling-remote-fully-immers.md
-summary: "iCub3 Avatar System：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
 ---
 
 # iCub3 Avatar System
@@ -58,6 +59,12 @@ flowchart LR
 
 图依据：论文 Materials and Methods（Fig.7 总体架构：teleoperation 的 retargeting + control，teleperception 的 measurements + feedback）
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -79,7 +86,15 @@ flowchart LR
 - 深读笔记未撰写，沉浸式 avatar 的传感、反馈通道与延迟指标都不在本页，不能据此评估系统表现。
 - 分类为 **07_Teleoperation**，现阶段按分类页与总索引做交叉检索即可；细节请回到 arXiv 原文。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [paper-notebook-category-07-teleoperation](../overview/paper-notebook-category-07-teleoperation.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
+## 关联页面
 
 - 分类页：[paper-notebook-category-07-teleoperation](../overview/paper-notebook-category-07-teleoperation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

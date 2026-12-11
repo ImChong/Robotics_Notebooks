@@ -1,19 +1,14 @@
 ---
 type: entity
-title: "PhySA"
 project_id: physa-humanoid-locomotion
-arxiv: "2611.07679"
-tags:
-  - paper
-  - humanoid
-  - locomotion
-  - reward-design
-  - vlm
-  - ppo
-  - sjtu
-  - usc
+tags: [paper, humanoid, locomotion, reward-design, vlm, ppo, sjtu, usc]
 status: complete
-updated: 2026-11-09
+updated: 2026-12-10
+arxiv: "2611.07679"
+summary: "PhySA（arXiv:2611.07679）：发现 VLM 审美分与关节加速度正相关（均值 r=+0.66），因此把稀疏异步 VLM 打分和阶段触发的物理惩罚修正放在两条独立奖励通道；MuJoCo Humanoid-v5 上平滑增益来自修正通道，换到 IsaacLab 或 Unitree G1 不复现。"
+original: ../../sources/papers/physa-humanoid-locomotion_arxiv_2611_07679.md
+sources:
+  - ../../sources/papers/physa-humanoid-locomotion_arxiv_2611_07679.md
 related:
   - ../concepts/reward-design.md
   - ../concepts/humanoid-policy-reward-functions.md
@@ -27,11 +22,7 @@ related:
   - ../entities/isaac-lab.md
   - ../entities/unitree-g1.md
   - ../entities/stable-baselines3.md
-sources:
-  - ../../sources/papers/physa-humanoid-locomotion_arxiv_2611_07679.md
-original:
-  - ../../sources/papers/physa-humanoid-locomotion_arxiv_2611_07679.md
-summary: "PhySA（arXiv:2611.07679）：发现 VLM 审美分与关节加速度正相关（均值 r=+0.66），因此把稀疏异步 VLM 打分和阶段触发的物理惩罚修正放在两条独立奖励通道；MuJoCo Humanoid-v5 上平滑增益来自修正通道，换到 IsaacLab 或 Unitree G1 不复现。"
+title: PhySA
 ---
 
 # PhySA：人形运动中审美奖励与物理奖励的解耦（arXiv:2611.07679）
@@ -97,6 +88,17 @@ flowchart LR
 
 **作者对审美通道作用方式的自评（§3.2）：** `r_VLM` 每 200k 步才更新一次且与状态无关，在 Humanoid-v5 终止规则下只相当于调节 alive bonus，不能直接奖励某种姿态或步态。
 
+## 工程实践
+
+- **复现要点（均来自论文）：** SB3 PPO + Gymnasium Humanoid-v5，固定超参（表 3），固定 α=0.5，VLM 调用放后台线程并设 EMA，实测对墙钟无影响（1M 步对照 −4.1%，附录 B.7）。
+- **早期训练护栏：** 回合平均长度 < 100 步时把 α 缩到 0.2α，起因是 α=0.8 的 1M 步试验里 VLM 对仍在摔倒的人形给近零分，策略追着分数学会了坐下（附录 A.1）。
+- **换本体前先校准常量：** Humanoid-v5 的 alive 阈值 z≥1.1 m 照搬到站高 0.793 m 的 G1 上会永不触发；论文的补丁是按站高乘 0.769（附录 G）。
+- **注意（我的判断）：** 论文未给出代码或项目页链接，复现需要自行实现奖励编辑器的细节；论文只描述了触发规则与受影响的奖励项，具体编辑幅度没有给出。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验结果（论文数字，均带出处）
 
 | 实验 | 结果 | 出处 |
@@ -142,13 +144,6 @@ flowchart LR
 - **「方法在 Humanoid-v5 中有效」：** 需要加限定。头条的 −59.5% 来自单次训练链，三种子复现仅 −7.2% 且不显著（p=0.45）；对 PPO / T2R / Eureka 的 26 到 32% 改善是以更短回合、更低回报为代价（附录 B.4）。论文还指出 VLM 通道在组合栈中对结果没有可测影响，增益归于修正通道（§4.3）。
 - **「未能迁移到 IsaacLab 的 Unitree G1」：** 论文把这写成两个独立实验：IsaacLab 上是同一个人形仅换物理引擎（−2.2%、重标度后 −1.0%）；Unitree G1 实验同时换了仿真器和本体，因此失败无法归因（§4.4、附录 G）。论文正文没有明确说 G1 实验用的是 IsaacLab，把两者合写成「IsaacLab 的 G1」不符合论文表述（推测：G1 实验的仿真器应是非 MuJoCo 的，但原文未点明名称）。
 - 周报未出现具体数字，因此无数字需校对。
-
-## 工程实践
-
-- **复现要点（均来自论文）：** SB3 PPO + Gymnasium Humanoid-v5，固定超参（表 3），固定 α=0.5，VLM 调用放后台线程并设 EMA，实测对墙钟无影响（1M 步对照 −4.1%，附录 B.7）。
-- **早期训练护栏：** 回合平均长度 < 100 步时把 α 缩到 0.2α，起因是 α=0.8 的 1M 步试验里 VLM 对仍在摔倒的人形给近零分，策略追着分数学会了坐下（附录 A.1）。
-- **换本体前先校准常量：** Humanoid-v5 的 alive 阈值 z≥1.1 m 照搬到站高 0.793 m 的 G1 上会永不触发；论文的补丁是按站高乘 0.769（附录 G）。
-- **注意（我的判断）：** 论文未给出代码或项目页链接，复现需要自行实现奖励编辑器的细节；论文只描述了触发规则与受影响的奖励项，具体编辑幅度没有给出。
 
 ## 局限
 

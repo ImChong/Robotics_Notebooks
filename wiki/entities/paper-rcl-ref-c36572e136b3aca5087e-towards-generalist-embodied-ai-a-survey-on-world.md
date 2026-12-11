@@ -2,10 +2,15 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 venue: "2026"
-code: https://github.com/FutureTwT/awesome-world-models-for-vla-agents
+code: "https://github.com/FutureTwT/awesome-world-models-for-vla-agents"
 summary: "RCL Awesome WAM 清单收录（Related resources）；细节以原文 PDF / 项目页为准。"
+original: ../../sources/papers/rcl_awesome_wam_ref_c36572e136b3aca5087e_towards-generalist-embodied-ai-a-survey.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_c36572e136b3aca5087e_towards-generalist-embodied-ai-a-survey.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -13,10 +18,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_c36572e136b3aca5087e_towards-generalist-embodied-ai-a-survey.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # Towards Generalist Embodied AI
@@ -42,17 +43,6 @@ RCL Awesome WAM 清单收录（Related resources）；细节以原文 PDF / 项�
 - 想横向对照同一分组的其他工作，可以从 [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 逐条展开。
 - 顺着列表实体 [Awesome World-Action Models](paper-rcl-wam-robot-learning-control-survey.md) 与站内 WAM / VLA 方法页，可以接回对应的学习主线。
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 217/564 |
-| 分组 | Related resources |
-| 出处 | 2026 |
-| 论文 | <https://www.techrxiv.org/doi/full/10.36227/techrxiv.176948355.54623875/v1> |
-| 代码/项目 | <https://github.com/FutureTwT/awesome-world-models-for-vla-agents> |
-| 子类 / 象限 | 综述与技术资源 · 不适用 |
-
 ## 核心机制（归纳）
 
 ### 策展导读要点
@@ -70,6 +60,23 @@ flowchart LR
   NODE --> REL["WAM / 生成式世界模型"]
   NODE --> ORIG["原文 / 项目页<br/>(方法与实验核对入口)"]
 ```
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 217/564 |
+| 分组 | Related resources |
+| 出处 | 2026 |
+| 论文 | <https://www.techrxiv.org/doi/full/10.36227/techrxiv.176948355.54623875/v1> |
+| 代码/项目 | <https://github.com/FutureTwT/awesome-world-models-for-vla-agents> |
+| 子类 / 象限 | 综述与技术资源 · 不适用 |
 
 ## 评测与指标
 
@@ -91,7 +98,7 @@ flowchart LR
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

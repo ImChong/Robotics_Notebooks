@@ -1,23 +1,24 @@
 ---
 type: entity
 project_id: humanoidpose-video-pose-estimation
-arxiv: "2610.25288"
-project: "https://siplab.org/projects/HumanoidPose"
-code: "https://github.com/eth-siplab/HumanoidPose"
 tags: [paper, humanoid, robot-pose-estimation, video, synthetic-data, self-training, cross-embodiment, eth]
 status: complete
-updated: 2026-10-24
+updated: 2026-12-10
+arxiv: "2610.25288"
 venue: "arXiv 2026"
+project: "https://siplab.org/projects/HumanoidPose"
+code: "https://github.com/eth-siplab/HumanoidPose"
+summary: "HumanoidPose（arXiv:2610.25288，ETH Zürich）把视频作为视觉本体感知，用人类预训练视觉特征与机器人运动学条件估计多种人形的根部姿态和关节配置；合成训练覆盖 16 种形态，并以未标注网络视频自训练检测器，作者报告 G1、PM01、N1 上关节角误差较各自最佳基线低 18–32%。截至 2026-10-24 官方代码仓仍标注待发布。"
+original: ../../sources/papers/humanoidpose_arxiv_2610_25288.md
+sources:
+  - ../../sources/papers/humanoidpose_arxiv_2610_25288.md
+  - ../../sources/sites/siplab-humanoidpose.md
+  - ../../sources/repos/eth-siplab-humanoidpose.md
 related:
   - ../methods/motion-retargeting-gmr.md
   - ./paper-beyondretarget-monocular-humanoid.md
   - ./paper-htd-refine-monocular-hmr.md
   - ../concepts/sim2real.md
-sources:
-  - ../../sources/papers/humanoidpose_arxiv_2610_25288.md
-  - ../../sources/sites/siplab-humanoidpose.md
-  - ../../sources/repos/eth-siplab-humanoidpose.md
-summary: "HumanoidPose（arXiv:2610.25288，ETH Zürich）把视频作为视觉本体感知，用人类预训练视觉特征与机器人运动学条件估计多种人形的根部姿态和关节配置；合成训练覆盖 16 种形态，并以未标注网络视频自训练检测器，作者报告 G1、PM01、N1 上关节角误差较各自最佳基线低 18–32%。截至 2026-10-24 官方代码仓仍标注待发布。"
 ---
 
 # HumanoidPose：从视频估计人形机器人姿态
@@ -63,6 +64,22 @@ flowchart TB
   model --> output["根部姿态 + 机器人关节配置"]
 ```
 
+## 工程实践与开源状态
+
+| 项 | 当前核查 |
+|----|----------|
+| 项目页 | [ETH SIPLAB HumanoidPose](https://siplab.org/projects/HumanoidPose) |
+| 论文 | [arXiv:2610.25288](https://arxiv.org/abs/2610.25288) |
+| 官方代码仓 | [eth-siplab/HumanoidPose](https://github.com/eth-siplab/HumanoidPose)，MIT 许可证 |
+| 可运行代码 | **待发布**（截至 2026-10-24）；仓库 README 标注代码与模型即将发布，当前没有训练或推理入口 |
+| 推荐数据流 | 视频帧与机器人运动学描述 → 逐帧检测/姿态估计 → 时序对齐与置信度筛选 → 人工抽查后再作为动作数据使用 |
+
+当前可核查论文与项目演示，但不能从官方仓库复现模型。落地到视频数据清洗时，应另行处理遮挡、快速动作模糊、相机运动、机器人外观域差及根部坐标系对齐；姿态估计结果不能直接视为可执行控制轨迹。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 评测与结果
 
 - **三种真机平台：** Unitree G1、EngineAI PM01 与 Fourier N1。作者报告 HumanoidPose 在每个平台上较表现最好的基线降低 **18–32% 关节角误差**。
@@ -79,18 +96,6 @@ flowchart TB
 | [GMR](../methods/motion-retargeting-gmr.md) | 已有骨架动作 → 目标机器人关节轨迹 | 运动学重定向；本身不负责从视频估计输入动作 |
 
 HumanoidPose 与 BeyondRetarget 都处理视频和人形动作，但问题设置不同：前者读出视频中**机器人自己的姿态**，后者将**人的动作转成机器人轨迹**。前者可补机器人状态观测和数据整理，后者更直接面向人类示范迁移。
-
-## 工程实践与开源状态
-
-| 项 | 当前核查 |
-|----|----------|
-| 项目页 | [ETH SIPLAB HumanoidPose](https://siplab.org/projects/HumanoidPose) |
-| 论文 | [arXiv:2610.25288](https://arxiv.org/abs/2610.25288) |
-| 官方代码仓 | [eth-siplab/HumanoidPose](https://github.com/eth-siplab/HumanoidPose)，MIT 许可证 |
-| 可运行代码 | **待发布**（截至 2026-10-24）；仓库 README 标注代码与模型即将发布，当前没有训练或推理入口 |
-| 推荐数据流 | 视频帧与机器人运动学描述 → 逐帧检测/姿态估计 → 时序对齐与置信度筛选 → 人工抽查后再作为动作数据使用 |
-
-当前可核查论文与项目演示，但不能从官方仓库复现模型。落地到视频数据清洗时，应另行处理遮挡、快速动作模糊、相机运动、机器人外观域差及根部坐标系对齐；姿态估计结果不能直接视为可执行控制轨迹。
 
 ## 结论
 

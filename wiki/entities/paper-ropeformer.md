@@ -1,21 +1,14 @@
 ---
 type: entity
-tags:
-  - paper
-  - manipulation
-  - deformable-objects
-  - rope
-  - reinforcement-learning
-  - transformer
-  - sim2real
-  - berkeley
-  - xjtu
-  - sustech
-  - pku
-  - unitree-h1
+tags: [paper, manipulation, deformable-objects, rope, reinforcement-learning, transformer, sim2real, berkeley, xjtu, sustech, pku, unitree-h1]
 status: complete
-updated: 2026-09-30
+updated: 2026-12-10
 arxiv: "2609.23432"
+summary: "RopeFormer（arXiv:2609.23432，Berkeley 等）：Transformer-XL 跨 trial 保留绳交互历史、权重固定；Swing/Twirl/Whip 三任务；H1-2 真机 T1→T3  acquisition −31~34%；代码 SOON。"
+original: ../../sources/papers/ropeformer_arxiv_2609_23432.md
+sources:
+  - ../../sources/papers/ropeformer_arxiv_2609_23432.md
+  - ../../sources/sites/ropeformer-github-io.md
 related:
   - ../tasks/manipulation.md
   - ../concepts/contact-rich-manipulation.md
@@ -23,10 +16,6 @@ related:
   - ../concepts/sim2real.md
   - ./paper-flying-knots.md
   - ./paper-pointcast-point-set-world-model.md
-sources:
-  - ../../sources/papers/ropeformer_arxiv_2609_23432.md
-  - ../../sources/sites/ropeformer-github-io.md
-summary: "RopeFormer（arXiv:2609.23432，Berkeley 等）：Transformer-XL 跨 trial 保留绳交互历史、权重固定；Swing/Twirl/Whip 三任务；H1-2 真机 T1→T3  acquisition −31~34%；代码 SOON。"
 ---
 
 # RopeFormer（arXiv:2609.23432）
@@ -54,16 +43,6 @@ summary: "RopeFormer（arXiv:2609.23432，Berkeley 等）：Transformer-XL 跨 t
 - **相对 ILC / 残差搜索：** [Flying Knots](./paper-flying-knots.md) 等每 trial **显式改命令**；本文 **不改权重、不改优化器**，仅 **保留/recall 历史 token** — 与 LocoFormer 跨 trial 记忆同族，对象换成 **外部欠驱动绳**。
 - **三任务覆盖：** **持续旋转**（Swing/Twirl）与 **瞬态甩击**（Whip）— 验证 history 不只对稳态任务有效。
 - **真机 H1-2：** 训练未见物理绳；**T1→T3** 仍系统性改善 — sim2real 叙事不依赖在线微调。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **作者** | Menglin Wu、Kaixiang Yao（共一）；Shangbo Luan；Masayoshi Tomizuka、Yuxin Chen |
-| **机构** | UC Berkeley（MSCL）；西安交通大学；南方科技大学；北京大学 |
-| **仿真** | Newton；绳+执行器随机化；**384** 固定评估绳/任务 |
-| **真机** | Unitree **H1-2**；双 **ZED 2i** 单 marker 三角化；策略 **30 Hz** |
-| **开源** | **待发布** — [项目页](https://ropeformer.github.io/) Code **SOON**（2026-09-30） |
 
 ## 流程总览
 
@@ -100,10 +79,6 @@ flowchart TB
 4. **Critic 特权：** 仿真绳/执行器参数仅给 value；GAE **在 trial 边界停止**，避免用未来 trial 奖励反传，但 **context 仍流入下一 trial**。
 5. **对照 MLP：** 8 帧观测栈、**每 trial reset** — 无 cross-trial 状态。
 
-## 源码运行时序图
-
-**不适用** — 截至 **2026-09-30** 项目页 Code 为 **SOON**，无官方仓库。
-
 ## 工程实践
 
 | 检查项 | 建议 |
@@ -113,6 +88,16 @@ flowchart TB
 | 真机暂停 | trial 间 **停策略更新** 并等绳静止 — 与训练 reset 协议对齐 |
 | Whip 指标 | 仿真 \(d_{\max}\)；真机 **三球命中数** — 勿混读 |
 | 代码跟进 | 摘要称 data available — 发布时核对 Newton 场景与 H1-2 接口 |
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **作者** | Menglin Wu、Kaixiang Yao（共一）；Shangbo Luan；Masayoshi Tomizuka、Yuxin Chen |
+| **机构** | UC Berkeley（MSCL）；西安交通大学；南方科技大学；北京大学 |
+| **仿真** | Newton；绳+执行器随机化；**384** 固定评估绳/任务 |
+| **真机** | Unitree **H1-2**；双 **ZED 2i** 单 marker 三角化；策略 **30 Hz** |
+| **开源** | **待发布** — [项目页](https://ropeformer.github.io/) Code **SOON**（2026-09-30） |
 
 ## 实验与评测读法
 
@@ -141,6 +126,10 @@ flowchart TB
 4. **与显式建模正交：** 可与 Newton 标定、ILC 等组合；本文刻意 **不做在线参估计**。
 5. **代码 SOON** — 复现需等官方 Newton 任务包与 H1-2 部署脚本。
 
+
+## 源码运行时序图
+
+**不适用** — 截至 **2026-09-30** 项目页 Code 为 **SOON**，无官方仓库。
 ## 局限与风险
 
 - **非保证单调改进：** 个别 trial 可能变差；aggregate 统计才显示增益。

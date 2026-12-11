@@ -2,8 +2,13 @@
 type: entity
 tags: [paper, computer-vision, 3d-generation, image-to-3d, part-decomposition, diffusion, structured-latent, trellis, sjtu, huawei]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2608.13541"
+summary: "SCULPT（arXiv:2608.13541，SJTU×华为）：在 TRELLIS.2 结构化潜空间上做减法式 part–remainder 联合去噪，原生稀疏支撑 interface shell 保持边界对齐；PartObjaverse part/object CD 与 F1@.05 SOTA；截至入库日未开源。"
+original: ../../sources/papers/sculpt_arxiv_2608_13541.md
+sources:
+  - ../../sources/papers/sculpt_arxiv_2608_13541.md
+  - ../../sources/sites/sculpt-part-project.md
 related:
   - ./paper-physforge-physics-grounded-3d-assets.md
   - ./physx-omni.md
@@ -12,10 +17,6 @@ related:
   - ./articraft.md
   - ../concepts/sim2real.md
   - ../tasks/manipulation.md
-sources:
-  - ../../sources/papers/sculpt_arxiv_2608_13541.md
-  - ../../sources/sites/sculpt-part-project.md
-summary: "SCULPT（arXiv:2608.13541，SJTU×华为）：在 TRELLIS.2 结构化潜空间上做减法式 part–remainder 联合去噪，原生稀疏支撑 interface shell 保持边界对齐；PartObjaverse part/object CD 与 F1@.05 SOTA；截至入库日未开源。"
 ---
 
 # SCULPT（减法式 3D 部件生成）
@@ -43,17 +44,6 @@ summary: "SCULPT（arXiv:2608.13541，SJTU×华为）：在 TRELLIS.2 结构化�
 - **生成器内分解：** 相对 PartField / SAM3D 等 **后验分割**，减法式让生成器在 split 时同时完成 **接触面两侧** 的几何与材质，而非只给已有表面贴标签。
 - **相对加法部件合成：** 相对 OmniPart / Part123 等 **直接多部件合成**，从完整对象 latent 出发可改善 **共享边界对齐** 与 **组装后整体保真**（论文 object-level CD 亦 SOTA）。
 - **仿真数据上游：** 与 [PhysForge](./paper-physforge-physics-grounded-3d-assets.md)、[PhysX-Omni](./physx-omni.md) 同属 **单图→部件化 3D 资产** 谱系，但 SCULPT 聚焦 **纹理部件几何分解**，不自带关节/物理字段。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 上海交通大学（SJTU）、华为（Huawei） |
-| **输入** | 单张条件图像 \(\mathcal{I}\)（数据集渲染 / T2I / 真实照片） |
-| **输出** | 有序、变长的带纹理部件网格序列 + 可组装完整对象（共享 \([-1,1]^3\) 物体坐标系） |
-| **骨干** | 预训练 **TRELLIS.2** 整对象生成器 \(G_\phi\) + 三阶段 **decomposition flow transformer** split predictor \(P_\theta\) |
-| **训练数据** | **PartVerse-XL**（过滤后 37,425 对象 / 330,455 supervised splits） |
-| **开源** | **未开源**（截至 2026-08-24：项目页无 GitHub/HF；见 [sites 归档](../../sources/sites/sculpt-part-project.md)） |
 
 ## 核心原理
 
@@ -92,10 +82,6 @@ flowchart TB
 
 关键直觉：**分割式**保留外壳但边界事后决定；**加法式**暴露部件数但边界易裂；SCULPT 用 **固定签名、变长 rollout** 的 part–remainder 耦合去噪，在 **interface shell** 上允许支撑重叠，使相邻部件在原生 3D 支撑上对齐。
 
-## 源码运行时序图
-
-**不适用**（截至 2026-08-24）。项目页与论文均未提供可运行官方代码、权重或公开训练入口；仅有 Web 交互 demo 与 PDF。若后续开源，应补 `sources/repos/` 并在本节约成 `sequenceDiagram`（对齐 README 的 infer / rollout 脚本）。
-
 ## 工程实践
 
 | 项 | 建议 / 论文设定 |
@@ -108,6 +94,17 @@ flowchart TB
 | 评测协议 | PartObjaverse：部件匈牙利匹配 + 语义组合并 + 组装对象三级 CD/F1 |
 | 复现现状 | **代码未发布** — 适合架构/指标选型，不能当可复现基线仓库 |
 | 下游 | 内容创作、材质分派、爆炸视图编辑；**不含** 关节/物理仿真字段（见 PhysForge 对照） |
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 上海交通大学（SJTU）、华为（Huawei） |
+| **输入** | 单张条件图像 \(\mathcal{I}\)（数据集渲染 / T2I / 真实照片） |
+| **输出** | 有序、变长的带纹理部件网格序列 + 可组装完整对象（共享 \([-1,1]^3\) 物体坐标系） |
+| **骨干** | 预训练 **TRELLIS.2** 整对象生成器 \(G_\phi\) + 三阶段 **decomposition flow transformer** split predictor \(P_\theta\) |
+| **训练数据** | **PartVerse-XL**（过滤后 37,425 对象 / 330,455 supervised splits） |
+| **开源** | **未开源**（截至 2026-08-24：项目页无 GitHub/HF；见 [sites 归档](../../sources/sites/sculpt-part-project.md)） |
 
 ## 实验与评测
 
@@ -142,6 +139,10 @@ flowchart TB
 | 程序化资产 | [Articraft](./articraft.md) | Agent + SDK 符号生成；非学习式 latent subtractive |
 | 薄壳单图 3D | [DiffGI](./paper-diffgi.md) | geometry image 薄壳；非部件级 subtractive 分解 |
 
+
+## 源码运行时序图
+
+**不适用**（截至 2026-08-24）。项目页与论文均未提供可运行官方代码、权重或公开训练入口；仅有 Web 交互 demo 与 PDF。若后续开源，应补 `sources/repos/` 并在本节约成 `sequenceDiagram`（对齐 README 的 infer / rollout 脚本）。
 ## 局限与风险
 
 - **无公开代码/权重：** 不能复现 Table 1 或接入 [3DGenStudio](./3dgenstudio.md) 类 Comfy 管线。

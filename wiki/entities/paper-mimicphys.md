@@ -1,14 +1,13 @@
 ---
 type: entity
 project_id: mimicphys
-arxiv: "2612.12622"
-venue: "arXiv 预印本"
 tags: [paper, motion-retargeting, mocap, humanoid, world-model, zju, westlake, sjtu]
 status: complete
 updated: 2026-12-10
+arxiv: "2612.12622"
+venue: "arXiv 预印本"
 summary: "用可微世界模型预测冻结跟踪器会让 G1 实际走到哪里，把执行姿态和平衡误差回传给视频动捕输出头或独立 RefHead。"
-original:
-  - ../../sources/papers/mimicphys_arxiv_2612_12622.md
+original: ../../sources/papers/mimicphys_arxiv_2612_12622.md
 sources:
   - ../../sources/papers/mimicphys_arxiv_2612_12622.md
 related:
@@ -61,6 +60,14 @@ flowchart LR
 
 此图对应论文方法，不是源码调用时序。普通参考生成和跟踪不需要执行训练用的可微前向模型。
 
+## 工程实践
+
+用同一批动作、种子及初始姿态比较优化前后，记录短窗和整段的误差、提前终止以及同步时钟。若更换跟踪器或本体，需要重新检验适配收益，不能直接沿用论文排序。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验与评测
 
 | 口径 | 作者报告 |
@@ -84,10 +91,6 @@ flowchart LR
 - 仿真参考质量与跌倒率分开验收，并保留相同有效前缀的误差比较。
 - RefHead 是逐生成器训练的上游修正，不代替目标本体的跟踪控制器和安全验收。
 - 短窗预测支持局部调整，不保证长时滚动的准确性。
-
-## 工程实践
-
-用同一批动作、种子及初始姿态比较优化前后，记录短窗和整段的误差、提前终止以及同步时钟。若更换跟踪器或本体，需要重新检验适配收益，不能直接沿用论文排序。
 
 ## 局限与风险
 

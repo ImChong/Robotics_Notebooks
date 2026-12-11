@@ -1,20 +1,19 @@
 ---
-
 type: entity
 tags: [paper, egocentric, ego-survey, embodied-ai, eth]
 status: complete
 updated: 2026-12-10
-original: ../../sources/papers/ego_survey_08_egoexomem.md
 arxiv: "2605.18734"
-code: https://github.com/RuipingL/EgoExoMem
+code: "https://github.com/RuipingL/EgoExoMem"
 summary: "同步 ego-exo 视频上的跨视角记忆推理；提醒 Ego 需 Exo 补全空间结构。"
-related:
-  - ../overview/ego-9-papers-technology-map.md
-  - ../overview/ego-category-04-ego-exo-fusion.md
+original: ../../sources/papers/ego_survey_08_egoexomem.md
 sources:
   - ../../sources/papers/ego_survey_08_egoexomem.md
   - ../../sources/blogs/wechat_embodied_ai_lab_ego_9_papers_survey.md
   - ../../sources/papers/ego_9_papers_catalog.md
+related:
+  - ../overview/ego-9-papers-technology-map.md
+  - ../overview/ego-category-04-ego-exo-fusion.md
 ---
 
 # EgoExoMem
@@ -56,16 +55,6 @@ flowchart TD
 
 图依据：论文 §4 E2-Select（公式 1–6）。
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 08/9 |
-| 分组 | 04 Ego+Exo |
-| 出处 | 2026 · arXiv |
-| 论文/项目 | <https://arxiv.org/abs/2605.18734> |
-| 代码/项目 | <https://github.com/RuipingL/EgoExoMem> |
-
 ## 核心机制（归纳）
 
 ### 1）策展导读要点
@@ -80,6 +69,25 @@ flowchart TD
 
 所以我觉得未来的数据系统，很可能不是单纯押 Ego 或 Exo，而是走向 **Ego + Exo + 3D 环境记忆**。Ego 负责临场执行，Exo 负责补全结构，环境记忆负责把短片段连接成长时程理解。
 
+## 工程实践
+
+- 多视角视频推理流程通过 E2-Select 按问题与两视角 CLIP 余弦相似度比例分配帧预算，再以 k-DPP 核在时间戳内选帧送入 MLLM。
+- 在面向机器人策略数据迁移时，需先将同期 ego-exo 视频经三维重建与重定向对齐到机械臂/手部动作空间。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 08/9 |
+| 分组 | 04 Ego+Exo |
+| 出处 | 2026 · arXiv |
+| 论文/项目 | <https://arxiv.org/abs/2605.18734> |
+| 代码/项目 | <https://github.com/RuipingL/EgoExoMem> |
+
 ## 结论
 
 **EgoExoMem 在本库的价值是给出一个数据侧判断：ego 与 exo 不是二选一的替代关系，跨视角 + 记忆才是回答长时程问题的前提。**
@@ -88,21 +96,20 @@ flowchart TD
 - 对机器人的直接映射是「只看机载相机会丢空间关系，只看外部相机会丢局部意图与接触细节」，据此推向 **Ego + Exo + 3D 环境记忆** 的数据系统形态。
 - 本页为 **清单索引**：量化 benchmark、消融与实机指标须回原文 PDF / 项目页，不宜据此页判断方法强弱。
 
-## 工程实践
-
-- 多视角视频推理流程通过 E2-Select 按问题与两视角 CLIP 余弦相似度比例分配帧预算，再以 k-DPP 核在时间戳内选帧送入 MLLM。
-- 在面向机器人策略数据迁移时，需先将同期 ego-exo 视频经三维重建与重定向对齐到机械臂/手部动作空间。
-
-## 局限与风险：常见误区
-
-1. Ego 视频不会天然等于机器人策略数据；须经过重建、对齐、重定向与物理过滤。
-
 ## 实验与评测
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 关联页面：与其他页面的关系
+## 与其他工作对比
+
+- 与 [ego-9-papers-technology-map](../overview/ego-9-papers-technology-map.md)、[ego-category-04-ego-exo-fusion](../overview/ego-category-04-ego-exo-fusion.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限与风险：常见误区
+
+1. Ego 视频不会天然等于机器人策略数据；须经过重建、对齐、重定向与物理过滤。
+
+## 关联页面
 
 - 技术地图：[ego-9-papers-technology-map.md](../overview/ego-9-papers-technology-map.md)
 - 分类 hub：[ego-category-04-ego-exo-fusion.md](../overview/ego-category-04-ego-exo-fusion.md)

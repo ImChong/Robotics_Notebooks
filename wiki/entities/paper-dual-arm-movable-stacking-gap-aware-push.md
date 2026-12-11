@@ -1,27 +1,20 @@
 ---
 type: entity
-tags:
-  - paper
-  - manipulation
-  - bimanual
-  - rearrangement
-  - mcts
-  - task-planning
-status: complete
-updated: 2026-11-09
-arxiv: "2611.07726"
 project_id: dual-arm-movable-stacking-gap-aware-push
+tags: [paper, manipulation, bimanual, rearrangement, mcts, task-planning]
+status: complete
+updated: 2026-12-10
+arxiv: "2611.07726"
+summary: "arXiv:2611.07726（德黑兰大学 TaarLab，ICEE 2026）：双臂桌面重排中用间隙感知推动转移替代固定交接位姿，配合可移动堆叠与联合 MCTS；仿真基准上 N=12 时联合步数降约 10.3%、执行代价降约 5.1%，稀疏场景与基线持平甚至略差。"
+original: ../../sources/papers/dual-arm-movable-stacking-gap-aware-push_arxiv_2611_07726.md
+sources:
+  - ../../sources/papers/dual-arm-movable-stacking-gap-aware-push_arxiv_2611_07726.md
 related:
   - ../tasks/bimanual-manipulation.md
   - ../tasks/manipulation.md
   - ./paper-distilled-tree-search-multi-object-rearrangement.md
   - ./paper-autotamp.md
   - ./paper-vap-tamp.md
-sources:
-  - ../../sources/papers/dual-arm-movable-stacking-gap-aware-push_arxiv_2611_07726.md
-original:
-  - ../../sources/papers/dual-arm-movable-stacking-gap-aware-push_arxiv_2611_07726.md
-summary: "arXiv:2611.07726（德黑兰大学 TaarLab，ICEE 2026）：双臂桌面重排中用间隙感知推动转移替代固定交接位姿，配合可移动堆叠与联合 MCTS；仿真基准上 N=12 时联合步数降约 10.3%、执行代价降约 5.1%，稀疏场景与基线持平甚至略差。"
 ---
 
 # Dual-Arm Tabletop Rearrangement with Movable Stacking and Gap-Aware Push Transfers（arXiv:2611.07726）
@@ -79,6 +72,16 @@ flowchart TD
 4. **推动三阶段：** 对准移动 → 直推越界 → 接收臂可取用；作者强调以「功能阶段」而非刚性动作序列描述，保留调度灵活性。
 5. **搜索目标与评估分离：** MCTS 按「到位物体数 / 目标支撑关系」的进度打分，并略偏好暴露更多直接动作的状态；执行代价 J 仅在规划后用来比较方法。
 
+## 工程实践
+
+- 论文没有给出代码、项目页、规划耗时、MCTS 迭代次数 / UCB 常数，**无法据此复现**；以下为读法建议（判断，非论文内容）。
+- 若要借鉴：穿越行选择公式很轻量（一维候选行上取最小和），可单独移植到其他网格化重排规划器；其价值取决于是否真能在实机上稳定完成「推过边界」。
+- 对照阅读：基线 [7] Gao & Yu（IROS 2022）与堆叠来源 [4] Barghi 等（arXiv:2509.22828）；本 wiki 中相邻的重排搜索工作见 [Distilled Tree Search](./paper-distilled-tree-search-multi-object-rearrangement.md)。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验结果（§III，Table II）
 
 设置：1×2 m 桌面，N∈{5..12} 个异质尺寸物体，每个 N 20 对随机初末场景，每方法每对跑 3 次；基线是同一 MCTS 骨架下的 Fixed Handoff。
@@ -117,12 +120,6 @@ flowchart TD
 | 本文 | 沿边界扫描间隙、推过边界，对臂稍后取用（异步） | — |
 
 本 wiki 中相邻的重排搜索工作见 [Distilled Tree Search](./paper-distilled-tree-search-multi-object-rearrangement.md)；更一般的任务与运动规划可参照 [AutoTAMP](./paper-autotamp.md)、[VAP-TAMP](./paper-vap-tamp.md)，论文未与它们比较。
-
-## 工程实践
-
-- 论文没有给出代码、项目页、规划耗时、MCTS 迭代次数 / UCB 常数，**无法据此复现**；以下为读法建议（判断，非论文内容）。
-- 若要借鉴：穿越行选择公式很轻量（一维候选行上取最小和），可单独移植到其他网格化重排规划器；其价值取决于是否真能在实机上稳定完成「推过边界」。
-- 对照阅读：基线 [7] Gao & Yu（IROS 2022）与堆叠来源 [4] Barghi 等（arXiv:2509.22828）；本 wiki 中相邻的重排搜索工作见 [Distilled Tree Search](./paper-distilled-tree-search-multi-object-rearrangement.md)。
 
 ## 局限
 

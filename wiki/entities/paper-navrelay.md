@@ -1,13 +1,12 @@
 ---
 type: entity
 project_id: navrelay
-arxiv: "2612.10984"
-status: complete
-updated: 2026-12-09
 tags: [paper, navigation, vln, agentic]
+status: complete
+updated: 2026-12-10
+arxiv: "2612.10984"
 summary: "将可中断技能调用与语言阶段推进解耦，利用共享执行记忆及按技能分类的证据校验协调跟人、沿路线行走和找物。"
-original:
-  - ../../sources/papers/navrelay_arxiv_2612_10984.md
+original: ../../sources/papers/navrelay_arxiv_2612_10984.md
 sources:
   - ../../sources/papers/navrelay_arxiv_2612_10984.md
 related:
@@ -58,6 +57,14 @@ flowchart TD
   E -->|"一致且是末阶段"| G["发出 STOP"]
 ```
 
+## 工程实践与局限
+
+验收分别收集「技能返回」「有证据的阶段完成」和「有效 STOP」，并保留带时戳的反馈，避免只凭终点指标调试。本文使用 GPT-6 Astra 规划和 NavGPT3-8B 导航；语义完成仍由规划模型判断，证据格式合格不是语义正确或现场安全证明。截至核对，未见官方 NavRelay 可执行代码，流程图依据论文而非源码时序。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验与评测
 
 - **组合导航（表 II）**：OmniNavBench 固定 100 回合，GRScenes / Isaac Sim / Aliengo。NavRelay 的 SR/CSR 为 **61%/23%**，[NavGPT-3](paper-navgpt-3.md) 为 **50%/4%**，同框架直接组合 NavRelay-Simple 为 **35%/12%**。CSR 与最终 STOP 判据独立，不能用 23% 表示两者均达标。
@@ -69,13 +76,13 @@ flowchart TD
 
 与直接拼接技能相比，收益主要体现在按序推进与停止口径，不是所有指标都更好。表 II 的 SPL 为 **7.86**，低于 NavGPT-3 的 **10.01** 和 NavRelay-Simple 的 **9.10**。表 III 累加实验中，加入记忆后 SR 由 **35%→49%**，加入 SCEP 后 CSR 由 **14%→23%**；累加顺序固定，不宜将阶段差值视为各模块完全独立的贡献。
 
-## 工程实践与局限
-
-验收分别收集「技能返回」「有证据的阶段完成」和「有效 STOP」，并保留带时戳的反馈，避免只凭终点指标调试。本文使用 GPT-6 Astra 规划和 NavGPT3-8B 导航；语义完成仍由规划模型判断，证据格式合格不是语义正确或现场安全证明。截至核对，未见官方 NavRelay 可执行代码，流程图依据论文而非源码时序。
-
 ## 结论
 
 对组合任务，更有用的验收问题不是「机器人到没到」，而是「它是否按正确顺序完成了条件，并在正确时刻停下」。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 
@@ -83,10 +90,10 @@ flowchart TD
 - [机器人 Agent Harness](../methods/robot-agent-harness.md)
 - [NavGPT-3](paper-navgpt-3.md)
 
-## 推荐继续阅读
-
-- 先读论文图 2 对照 §III 的三个证据协议，再读表 IV–V 核对不同分母为何不能混用。
-
 ## 参考来源
 
 - [NavRelay 一手原文归档](../../sources/papers/navrelay_arxiv_2612_10984.md)
+
+## 推荐继续阅读
+
+- 先读论文图 2 对照 §III 的三个证据协议，再读表 IV–V 核对不同分母为何不能混用。

@@ -2,10 +2,15 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2606.09811"
-code: https://github.com/serene-sivy/AHA-WAM
+code: "https://github.com/serene-sivy/AHA-WAM"
 summary: "Therefore, we propose AHA-WAM, an Asynchronous Horizon-Adaptive World-Action Model built on a dual Diffusion Transformer (DiT) architecture that reorganizes world-action modeling around this temporal asymmetry. To suppor"
+original: ../../sources/papers/rcl_awesome_wam_2606_09811_aha-wam-asynchronous-horizon-adaptive-wo.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_2606_09811_aha-wam-asynchronous-horizon-adaptive-wo.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -13,10 +18,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_2606_09811_aha-wam-asynchronous-horizon-adaptive-wo.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # AHA-WAM
@@ -67,6 +68,33 @@ flowchart TD
 
 图依据：论文 §3 / Fig.2、Fig.3
 
+## 核心机制（归纳）
+
+### 策展导读要点
+
+Therefore, we propose AHA-WAM, an Asynchronous Horizon-Adaptive World-Action Model built on a dual Diffusion Transformer (DiT) architecture that reorganizes world-action modeling around this temporal asymmetry. To support asynchronous execution, we introduce horizon-adaptive offset training and Observation-Guided Vi...
+
+本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
+
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `serene-sivy/AHA-WAM` 提供模型推理/评测/部署入口 `deploy/client/wam_remote_client_node.py`、`deploy/client/wam_policy_dummy_client.py` 与 `deploy/client/wam_policy_async_dummy_client.py`（代码检出 `StopController, PolicyClient, ActionRequest`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as deploy/client/wam_remote_client_node.py
+    participant SRV as deploy/client/wam_policy_dummy_client.py
+    participant MOD as deploy/client/wam_policy_async_dummy_client.py
+    participant ROB as numpy
+    CLI->>SRV: Start policy runner via recv_message
+    ROB->>SRV: Send multi-view image, state, and task instruction
+    SRV->>MOD: Forward world/action model StopController
+    MOD-->>ROB: Return denoised / decoded action chunk for closed-loop step
+```
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -77,14 +105,6 @@ flowchart TD
 | 论文 | <https://arxiv.org/abs/2606.09811> |
 | 代码/项目 | <https://github.com/serene-sivy/AHA-WAM> |
 | 子类 / 象限 | 记忆与长时序 · 高效推理与实时控制 · 联合视频动作建模 · Q3 · Dual-system × 联合预测 |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-Therefore, we propose AHA-WAM, an Asynchronous Horizon-Adaptive World-Action Model built on a dual Diffusion Transformer (DiT) architecture that reorganizes world-action modeling around this temporal asymmetry. To support asynchronous execution, we introduce horizon-adaptive offset training and Observation-Guided Vi...
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
 
 ## 评测与指标
 
@@ -106,7 +126,7 @@ Therefore, we propose AHA-WAM, an Asynchronous Horizon-Adaptive World-Action Mod
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

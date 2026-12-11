@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "ICCV 2017"
 summary: "ICCV 2017 论文引入 Something-Something 细粒度人类–物体交互视频数据库（108,499 段 2–6 秒视频、174 类动作模板、23,137 个原始物体名称），通过动作模板众包录制、相似动作分组与「假装」对抗样本迫使模型学习直观物理与物体状态变化。"
+original: ../../sources/papers/rcl_awesome_wam_ref_c71dcf53130e8fdc61fa_the-something-something-video-database-f.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_c71dcf53130e8fdc61fa_the-something-something-video-database-f.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_c71dcf53130e8fdc61fa_the-something-something-video-database-f.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # The "Something Something" Video Database for Learning and Evaluating Visual Common Sense
@@ -42,19 +43,6 @@ sources:
 - **低成本高多样性的“模板驱动反向众包”范式**：不从网络视频抓取后补标，而是由众包工人自选日常物体演绎给定动作模板，天然覆盖长尾物理交互组合（1,133 名工人贡献 23,137 个原始物体名词）。
 - **直观物理判别的经典试金石**：通过动作相似组与 *Pretending to ...*（假装做某动作）样本，暴露标准 2D/3D-CNN 在细粒度时序与因果状态变化上的显著短板（全 174 类 Top-1 错误率高达 88.5%）。
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 126/564（RCL Awesome WAM） |
-| 分组 | Datasets |
-| 出处 | ICCV 2017（pp. 5842–5850） |
-| 作者与机构 | Raghav Goyal, Samira Ebrahimi Kahou, Vincent Michalski, Joanna Materzyńska, Susanne Westphal 等 14 位作者（TwentyBN） |
-| 数据规模 | 108,499 段视频（时长 2–6 s，均值 4.03 s），174 类模板，平均 620 段/类（最少 77、最多 986） |
-| 数据集入口 | <https://www.twentybn.com/datasets/something-something> |
-| 论文 | <https://openaccess.thecvf.com/content_iccv_2017/html/Goyal_The_Something_Something_ICCV_2017_paper.html> |
-| 子类 / 象限 | 视频动作理解数据 · 语言标注与再标注 · 不适用 |
-
 ## 核心机制
 
 1. **结构化文本模板与反向众包采集（Template-driven Crowdsourcing）**
@@ -79,6 +67,25 @@ flowchart LR
     F --> G["2D-CNN / LSTM / 3D-CNN / 2D+3D-CNN 时空表征"]
     G --> H["细粒度动作模板分类 (10 / 40 / 174 类评测)"]
 ```
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 126/564（RCL Awesome WAM） |
+| 分组 | Datasets |
+| 出处 | ICCV 2017（pp. 5842–5850） |
+| 作者与机构 | Raghav Goyal, Samira Ebrahimi Kahou, Vincent Michalski, Joanna Materzyńska, Susanne Westphal 等 14 位作者（TwentyBN） |
+| 数据规模 | 108,499 段视频（时长 2–6 s，均值 4.03 s），174 类模板，平均 620 段/类（最少 77、最多 986） |
+| 数据集入口 | <https://www.twentybn.com/datasets/something-something> |
+| 论文 | <https://openaccess.thecvf.com/content_iccv_2017/html/Goyal_The_Something_Something_ICCV_2017_paper.html> |
+| 子类 / 象限 | 视频动作理解数据 · 语言标注与再标注 · 不适用 |
 
 ## 评测与指标
 
@@ -113,13 +120,6 @@ flowchart LR
 - **对比像素级未来帧预测与物理模拟器**：直接预测原始像素计算与统计代价过高，而纯游戏引擎积木塔等仅针对特定受限实验；Something-Something 通过细粒度语言模板监督，在真实日常物体与光照下学习通用动作表征，可对接 [World Action Models（WAM）](../concepts/world-action-models.md) 与具身操作策略。
 - **对比同清单其他数据集**：在 [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 的 **Datasets** 分组中，本数据集以“动作模板 + 对比假装样本”成为后来 SSv2 及众多视频表征、世界模型与 [VLA](../methods/vla.md) 预训练的核心时序动作基准之一。
 
-## 常见误区或局限
-
-1. **8:1:1 划分是“按工人隔离”而非随机切分**：复用该数据集做交叉验证或迁移实验时，应沿用官方按工人互斥的 split，否则背景/手型/光照等个体偏置会虚高准确率。
-2. **模板间存在天然语义重叠与歧义**：如某些相似投放或移动类在无上下文或视角受限时连人类也仅达约 60% Top-1 准确率，评测时常需结合 Top-2/Top-5 指标。
-3. **本论文对应 v1 版本（174 类 / 108,499 段），尚未包含完整自然句字幕实验与物体级边界框**：文中提到的物体名词（23,137 个原始词条，含大小写与词形差异）未在本版实验中作为联合开放词表生成评测，且“几何不变类的水平翻转/小角度旋转增强”在作者基线实验中未带来显著收益。
-4. **标准 2D/3D-CNN 对微弱状态差异极度敏感**：面对“轻戳未动 vs 轻戳微动”及 `Pretending to` 样本，仅靠帧均值或短片段卷积极易失效，需要显式时序推理与细粒度状态跟踪架构。
-
 ## 结论
 
 **Something-Something 通过模板化众包与“假装/细微物理差异”动作组，构建了首个大规模强迫模型理解真实世界直观物理与动作–物体共性的视频数据库（108,499 段视频 / 174 类）。**
@@ -127,6 +127,13 @@ flowchart LR
 - 训练世界模型或操作策略的视觉骨干时，使用包含对比动作组与 *Pretending* 负样本的数据子集，可有效检验表征是否真正编码了物体状态转移而非静态物体偏置。
 - 复现或对齐历史基准时，需明确区分本文 **ICCV 2017 v1（108,499 段）** 与后续扩展的 Something-Something V2，避免跨版本指标混用。
 - 在 2D 空间外观特征与 3D 时空动态特征之间做拼接融合（`2D+3D-CNN`）能稳定降低错误率，但全 174 类仍高达 88.5% Top-1 错误率，表明单纯池化时序片段不足以解决物理因果推理。
+
+## 常见误区或局限
+
+1. **8:1:1 划分是“按工人隔离”而非随机切分**：复用该数据集做交叉验证或迁移实验时，应沿用官方按工人互斥的 split，否则背景/手型/光照等个体偏置会虚高准确率。
+2. **模板间存在天然语义重叠与歧义**：如某些相似投放或移动类在无上下文或视角受限时连人类也仅达约 60% Top-1 准确率，评测时常需结合 Top-2/Top-5 指标。
+3. **本论文对应 v1 版本（174 类 / 108,499 段），尚未包含完整自然句字幕实验与物体级边界框**：文中提到的物体名词（23,137 个原始词条，含大小写与词形差异）未在本版实验中作为联合开放词表生成评测，且“几何不变类的水平翻转/小角度旋转增强”在作者基线实验中未带来显著收益。
+4. **标准 2D/3D-CNN 对微弱状态差异极度敏感**：面对“轻戳未动 vs 轻戳微动”及 `Pretending to` 样本，仅靠帧均值或短片段卷积极易失效，需要显式时序推理与细粒度状态跟踪架构。
 
 ## 关联页面
 

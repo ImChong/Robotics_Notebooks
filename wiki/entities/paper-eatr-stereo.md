@@ -2,9 +2,13 @@
 type: entity
 tags: [paper, vla, humanoid, stereo-vision, proprioception, loco-manipulation, manipulation, long-horizon, flow-matching, hit, honor]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2608.17453"
 venue: "arXiv 2026"
+summary: "EATR-Stereo（arXiv:2608.17453，哈工大/荣耀）冻结 VLM，用 primary-aligned CVAT + 分段本体路由融合头载双目；33-DoF Omega 长程任务全流程 60%、抓取 100%；严重遮挡恢复 80%；截至入库日未开源。"
+original: ../../sources/papers/eatr_stereo_arxiv_2608_17453.md
+sources:
+  - ../../sources/papers/eatr_stereo_arxiv_2608_17453.md
 related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
@@ -13,9 +17,6 @@ related:
   - ./paper-hrl-stack-34-gr00t-n1.md
   - ./paper-now-you-see-that-humanoid-vision-locomotion.md
   - ../methods/beyondmimic.md
-sources:
-  - ../../sources/papers/eatr_stereo_arxiv_2608_17453.md
-summary: "EATR-Stereo（arXiv:2608.17453，哈工大/荣耀）冻结 VLM，用 primary-aligned CVAT + 分段本体路由融合头载双目；33-DoF Omega 长程任务全流程 60%、抓取 100%；严重遮挡恢复 80%；截至入库日未开源。"
 ---
 
 # EATR-Stereo
@@ -36,16 +37,6 @@ summary: "EATR-Stereo（arXiv:2608.17453，哈工大/荣耀）冻结 VLM，用 p
 | CVAT | Cross-View Auxiliary Token | 主视图 query 辅视图序列得到的对齐辅 token |
 | WBC | Whole-Body Control | 全身控制；本文用 BeyondMimic 驱动 Omega 1.0 |
 | OOD | Out-of-Distribution | 演示未覆盖瓶位上的泛化评测 |
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 哈尔滨工业大学（HIT）；荣耀（Honor） |
-| **平台** | HONOR Omega 1.0，33-DoF；头载同步双目 240×320；37-D 本体（33 关节 + 基座四元数） |
-| **骨干** | GR00T1.7 + 冻结 Cosmos VLM；6 帧状态历史；30-step action chunk，10 Hz，RTX 4090 |
-| **数据** | 1000 分段任务演示；60k step，global batch 512，16×NVIDIA H20 |
-| **开源** | **截至 2026-08-23 arXiv 未列项目页/代码/权重** |
 
 ## 为什么重要
 
@@ -99,6 +90,20 @@ flowchart TB
 
 - **异步 chunk 缓冲** + **局部三次 B-Spline** 在 chunk 边界平滑轨迹。
 - **外部 VLM** 慢环做子任务完成检测与指令切换；不参与低层 stereo routing 学习。
+
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 哈尔滨工业大学（HIT）；荣耀（Honor） |
+| **平台** | HONOR Omega 1.0，33-DoF；头载同步双目 240×320；37-D 本体（33 关节 + 基座四元数） |
+| **骨干** | GR00T1.7 + 冻结 Cosmos VLM；6 帧状态历史；30-step action chunk，10 Hz，RTX 4090 |
+| **数据** | 1000 分段任务演示；60k step，global batch 512，16×NVIDIA H20 |
+| **开源** | **截至 2026-08-23 arXiv 未列项目页/代码/权重** |
 
 ## 评测与结果
 
@@ -159,11 +164,15 @@ flowchart TB
 - 部署需配合 chunk B-Spline 与外部 VLM 子任务切换，但 stereo routing 模块可插拔。
 - **截至入库日无公开代码**；复现需自建 GR00T1.7 + Omega 栈。
 
+
 ## 源码运行时序图
 
 **不适用** — 截至 **2026-08-23**，arXiv 与公开检索均未发现官方项目页、训练/推理仓库或权重；无法对齐 README 入口绘制运行时序。动作骨干可对照 [GR00T N1](./paper-hrl-stack-34-gr00t-n1.md) / [Isaac GR00T](./isaac-gr00t.md)，但 **EATR-Stereo 路由模块无公开实现**。
+## 局限
 
-## 与其他页面的关系
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
+## 关联页面
 
 - [vla](../methods/vla.md) — VLA 视觉接口与双目融合选型
 - [manipulation](../tasks/manipulation.md) / [loco-manipulation](../tasks/loco-manipulation.md) — 长程抓取–放置–返回任务设定

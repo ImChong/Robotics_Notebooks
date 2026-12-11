@@ -4,13 +4,13 @@ tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
 status: complete
 updated: 2026-12-10
 arxiv: "2501.05204"
+summary: "Design and Control of a Bipedal Robotic Character：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
+original: ../../sources/papers/humanoid_pnb_design-and-control-of-a-bipedal-robotic-characte.md
+sources:
+  - ../../sources/papers/humanoid_pnb_design-and-control-of-a-bipedal-robotic-characte.md
 related:
   - ../overview/paper-notebook-category-12-hardware-design.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_design-and-control-of-a-bipedal-robotic-characte.md
-summary: "Design and Control of a Bipedal Robotic Character：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
-original: ../../sources/papers/humanoid_pnb_design-and-control-of-a-bipedal-robotic-characte.md
 ---
 
 # Design and Control of a Bipedal Robotic Character
@@ -60,6 +60,15 @@ flowchart TD
 
 图依据：论文 §III 总览 / Fig.2、§V 强化学习、§VI 运行时（Fig.5 动画管线）
 
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -81,20 +90,19 @@ flowchart TD
 - 适用边界：适合经[分类页](../overview/paper-notebook-category-12-hardware-design.md)与[机器人学习论文笔记总索引](../overview/humanoid-paper-notebooks-index.md)做检索与交叉定位，不适合作为技术选型或方法对比的依据。
 - 主要风险是把待读条目误读成已消化的结论：量化 benchmark、消融与实机指标本页全部缺失，深读状态须回到 progress.json 跟踪，结论以论文原文为准。
 
-## 与其他页面的关系
+## 与其他工作对比
 
-- 分类页：[paper-notebook-category-12-hardware-design](../overview/paper-notebook-category-12-hardware-design.md)
-- 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)
-
-## 工程实践
-
-- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
-- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+- 与 [paper-notebook-category-12-hardware-design](../overview/paper-notebook-category-12-hardware-design.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
 
 ## 局限与风险
 
 - 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
 - 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
+
+## 关联页面
+
+- 分类页：[paper-notebook-category-12-hardware-design](../overview/paper-notebook-category-12-hardware-design.md)
+- 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)
 
 ## 关联页面
 

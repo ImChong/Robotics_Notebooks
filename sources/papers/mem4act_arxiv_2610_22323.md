@@ -1,4 +1,6 @@
 # Mem4Act: Learning Effective Latent Memory for Long-Horizon Robotic Manipulation
+- **核对范围：** 已通读仓库本地原始抓取正文（sources/raw/wechat_senlanke_manipulation_33_papers_2026-10-12_16.md），核对原文架构与结论。
+- **通读：** 已完成
 
 > 来源归档（paper）
 

@@ -1,23 +1,23 @@
 ---
 type: entity
 project_id: habit-human-aware-manipulation
-arxiv: "2606.31682"
-venue: NeurIPS 2026 Evaluations and Datasets Track
-project: https://habit-dataset.github.io/
-code: https://github.com/HABIT-dataset/HABIT-policy-training
-institutions: [kaist]
 tags: [paper, dataset, human-robot-interaction, bimanual-manipulation]
 status: complete
-updated: 2026-12-08
+updated: 2026-12-10
+arxiv: "2606.31682"
+venue: "NeurIPS 2026 Evaluations and Datasets Track"
+project: "https://habit-dataset.github.io/"
+code: "https://github.com/HABIT-dataset/HABIT-policy-training"
 summary: "HABIT 在有人共处的空间采集 60 项双臂操作任务，区分共同合作、并行共事和人工指引，用于评估人感知策略。"
-related:
-  - ../tasks/bimanual-manipulation.md
-  - ../tasks/manipulation.md
-original:
-  - ../../sources/papers/habit-arxiv-2606-31682.md
+original: ../../sources/papers/habit-arxiv-2606-31682.md
 sources:
   - ../../sources/papers/habit-arxiv-2606-31682.md
   - ../../sources/repos/habit-policy-training.md
+related:
+  - ../tasks/bimanual-manipulation.md
+  - ../tasks/manipulation.md
+institutions:
+  - kaist
 ---
 
 # HABIT：双臂操作中的人机交互示范数据集｜Human-Aware Behavior and Interaction Training Dataset for Robot Manipulation
@@ -86,6 +86,23 @@ sequenceDiagram
   end
 ```
 
+### 源码运行时序图
+
+官方仓库 `HABIT-dataset/HABIT-policy-training` 提供模型推理/评测/部署入口 `PI05/openpi/packages/openpi-client/src/openpi_client/runtime/agents/policy_agent.py`、`Gr00t-N1.6/gr00t/policy/server_client.py` 与 `PI05/openpi/packages/openpi-client/src/openpi_client/runtime/agent.py`（代码检出 `PolicyAgent, MsgSerializer, EndpointHandler`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as PI05/openpi/packages/openpi-client/src/openpi_cl
+    participant SRV as Gr00t-N1.6/gr00t/policy/server_client.py
+    participant MOD as PI05/openpi/packages/openpi-client/src/openpi_cl
+    participant ROB as typing_extensions
+    CLI->>SRV: Start policy runner via main
+    ROB->>SRV: Send multi-view image, state, and task instruction
+    SRV->>MOD: Forward world/action model PolicyAgent
+    MOD-->>ROB: Return denoised / decoded action chunk for closed-loop step
+```
+
 ## 实验与评测
 
 六项任务、每条件每个任务 20 次真机试验。π0.5 在 Waste Sorting 从 10% 到 40%，Box Packaging 从 50% 到 65%，Donut Serving 两种数据均为 95%。协作组必须有人才能执行，两项没有 Robot-only 对照。对同一模型，论文固定训练 5,000 步和批大小 128；不能据此把两种模型绝对成绩当作架构公平排名。
@@ -94,13 +111,13 @@ sequenceDiagram
 
 与无人示范的主要区别是同场人的等待、动作或手势成为数据的一部分。样本效率实验中，中期训练排除六个评估任务，再在目标任务各自微调；Shelf Cleaning 用 100 条示范取得 60%，直接微调用 200 条仍未超过 45%，不是零样本结果。
 
-## 局限与风险
-
-主要采集条件是单一环境、10 名参与者、一人一机；结果不能替代安全控制、急停及新场地评估。数据包含可识别人士的画面，遵守来源许可、隐私和授权范围。未运行训练、仿真或真机；未将开源训练脚本等同于已经发布的任务检查点。
-
 ## 结论
 
 要验证人感知能力，先选一个确实需要协调的任务，在相同场景下分别记录任务成败、违规接触与工作流时序。
+
+## 局限与风险
+
+主要采集条件是单一环境、10 名参与者、一人一机；结果不能替代安全控制、急停及新场地评估。数据包含可识别人士的画面，遵守来源许可、隐私和授权范围。未运行训练、仿真或真机；未将开源训练脚本等同于已经发布的任务检查点。
 
 ## 关联页面
 

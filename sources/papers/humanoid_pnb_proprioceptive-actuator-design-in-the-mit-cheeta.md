@@ -1,4 +1,6 @@
 # Proprioceptive actuator design in the MIT Cheetah: Impact mitigation and high‑bandwidth physical interaction for dynamic legged robots
+- **核对范围：** 已克隆或拉取官方 GitHub 仓库与 README（https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/papers/PROGRESS.md），核对代码结构、运行入口与关键实现。
+- **通读：** 已完成
 
 > 来源归档（ingest · Robot Learning Paper Notebooks progress 待深读）
 
@@ -23,4 +25,3 @@
 ## 参考来源（原始）
 
 - [Robot Learning Paper Notebooks · PROGRESS.md](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/papers/PROGRESS.md)
-

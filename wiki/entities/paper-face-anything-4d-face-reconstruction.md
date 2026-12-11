@@ -2,8 +2,13 @@
 type: entity
 tags: [paper, computer-vision, face-reconstruction, 4d-tracking, depth-estimation, feed-forward, transformer, tum, huawei, canonical-coordinates]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2604.19702"
+summary: "Face Anything（arXiv:2604.19702，TUM + 华为诺亚方舟）用 canonical facial point prediction 将动态人脸密集跟踪与 4D 重建统一为单次前向的 depth + 规范面部坐标联合预测，相对 V-DPM 等约 3× 更低对应误差且深度精度提升 16%。"
+original: ../../sources/papers/face_anything_arxiv_2604_19702.md
+sources:
+  - ../../sources/papers/face_anything_arxiv_2604_19702.md
+  - ../../sources/sites/face-anything-project.md
 related:
   - ../concepts/visual-representation-for-policy.md
   - ../concepts/generative-vision-pretraining.md
@@ -16,11 +21,6 @@ related:
   - ./paper-4danyone.md
   - ./paper-luna-universal-3d-human-animation.md
   - ../tasks/teleoperation.md
-sources:
-  - ../../sources/papers/face_anything_arxiv_2604_19702.md
-  - ../../sources/sites/face-anything-project.md
-original: ../../sources/papers/face_anything_arxiv_2604_19702.md
-summary: "Face Anything（arXiv:2604.19702，TUM + 华为诺亚方舟）用 canonical facial point prediction 将动态人脸密集跟踪与 4D 重建统一为单次前向的 depth + 规范面部坐标联合预测，相对 V-DPM 等约 3× 更低对应误差且深度精度提升 16%。"
 ---
 
 # Face Anything
@@ -96,6 +96,14 @@ flowchart TB
   P --> FT --> INF
 ```
 
+## 工程实践
+
+- 采用两阶段训练（DAViD 预训练 + NeRSemble canonical 监督微调），推理为单次前向密集预测 depth 与规范面部坐标图；截至入库复核日项目页代码与权重待公开。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 主要结果（项目页摘要）
 
 | 维度 | 相对基线（项目页声明） | 对照代表 |
@@ -117,9 +125,9 @@ flowchart TB
 - 边界：监督来自 **NeRSemble 棚拍多视角 + COLMAP** 管线，野外单目、强遮挡、极端光照未系统报告；任务域限人脸，不宜当机器人场景点云重建的默认模块。
 - 在机器人语境里它是 **上游补丁而非替代**：全身重定向仍走 [GVHMR](./gvhmr.md) 的 world-grounded SMPL，Face Anything 补的是表情与面部几何这条通道。
 
-## 工程实践
+## 与其他工作对比
 
-- 采用两阶段训练（DAViD 预训练 + NeRSemble canonical 监督微调），推理为单次前向密集预测 depth 与规范面部坐标图；截至入库复核日项目页代码与权重待公开。
+- 与 [visual-representation-for-policy](../concepts/visual-representation-for-policy.md)、[generative-vision-pretraining](../concepts/generative-vision-pretraining.md)、[humanoid-training-data-pipeline](../queries/humanoid-training-data-pipeline.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
 
 ## 局限与风险：常见误区
 
@@ -142,6 +150,11 @@ flowchart TB
 - [humanoid-training-data-pipeline](../queries/humanoid-training-data-pipeline.md) — 视频→3D 在训练数据管线中的分层位置
 - [遥操作](../tasks/teleoperation.md) — 面部跟踪与表情通道在 immersive teleop 中的需求
 
+## 参考来源
+
+- [Face Anything 论文摘录（arXiv:2604.19702）](../../sources/papers/face_anything_arxiv_2604_19702.md)
+- [Face Anything 项目页](../../sources/sites/face-anything-project.md)
+
 ## 推荐继续阅读
 
 - arXiv 全文：<https://arxiv.org/abs/2604.19702>
@@ -149,8 +162,3 @@ flowchart TB
 - FLAME 参数化人脸模型 — 规范空间定义来源
 - NeRSemble 数据集 — 多视角面部捕获基准
 - Depth Anything 3 — 通用前馈 metric depth 对照
-
-## 参考来源
-
-- [Face Anything 论文摘录（arXiv:2604.19702）](../../sources/papers/face_anything_arxiv_2604_19702.md)
-- [Face Anything 项目页](../../sources/sites/face-anything-project.md)

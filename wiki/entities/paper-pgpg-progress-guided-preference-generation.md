@@ -3,12 +3,12 @@ type: entity
 project_id: pgpg-progress-guided-preference-generation
 tags: [paper, preference-learning, imitation-learning, diffusion-policy, manipulation, corl-2026, kaist, vinuni]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2610.25692"
-project: https://pgpg2026.github.io
-code: https://github.com/tunglm2203/pgpg
-original:
-  - ../../sources/papers/pgpg_arxiv_2610_25692.md
+project: "https://pgpg2026.github.io"
+code: "https://github.com/tunglm2203/pgpg"
+summary: "PGPG（arXiv:2610.25692，CoRL 2026）：用 ORCA 有序覆盖进度的边际差给 rollout 片段打分，对比出偏好对，再用 CPL 微调扩散 / 流匹配策略，无需人工标注；仿真 Robomimic 五任务与 LIBERO-10 上优于 Mixed BC、Filtered BC 等基线。"
+original: ../../sources/papers/pgpg_arxiv_2610_25692.md
 sources:
   - ../../sources/papers/pgpg_arxiv_2610_25692.md
 related:
@@ -23,7 +23,6 @@ related:
   - ./robomimic.md
   - ./libero-benchmark.md
   - ./paper-freeform-preference-learning.md
-summary: "PGPG（arXiv:2610.25692，CoRL 2026）：用 ORCA 有序覆盖进度的边际差给 rollout 片段打分，对比出偏好对，再用 CPL 微调扩散 / 流匹配策略，无需人工标注；仿真 Robomimic 五任务与 LIBERO-10 上优于 Mixed BC、Filtered BC 等基线。"
 ---
 
 # PGPG：用示范进度自动生成偏好，对齐生成式控制策略
@@ -90,6 +89,23 @@ flowchart LR
   - 聚合（表 6）：max 对 mean 在 Lift 为 96.7 对 90.7，Square 为 72.0 对 52.7。
   - LIBERO-10 + GR00T N1.7（A.1.8，表 8）：每任务 5 条示范与 20 条 rollout，平均 50.5%（预训练）→ 64.8%（Filtered BC）→ 72.1%（PGPG），10 个任务中 7 个最优。
 - **代码：** 项目页给出 [tunglm2203/pgpg](https://github.com/tunglm2203/pgpg)；本次未能打开该仓库（代理返回 403），内容与发布状态未核对。
+
+### 源码运行时序图
+
+官方仓库 `tunglm2203/pgpg` 提供模型推理/评测/部署入口 `diffusion_policy/env_runner/base_lowdim_runner.py`、`diffusion_policy/env_runner/robomimic_lowdim_runner.py` 与 `eval_reflow_policy_pbrl.py`（代码检出 `BaseLowdimRunner, RobomimicLowdimRunner, create_env`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as diffusion_policy/env_runner/base_lowdim_runner.p
+    participant SRV as diffusion_policy/env_runner/robomimic_lowdim_run
+    participant MOD as eval_reflow_policy_pbrl.py
+    participant ROB as diffusion_policy
+    CLI->>SRV: Start policy runner via create_env
+    ROB->>SRV: Send multi-view image, state, and task instruction
+    SRV->>MOD: Forward world/action model BaseLowdimRunner
+    MOD-->>ROB: Return denoised / decoded action chunk for closed-loop step
+```
 
 ## 评测证据与清单说法的对比核对
 

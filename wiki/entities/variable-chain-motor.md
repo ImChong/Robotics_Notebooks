@@ -2,7 +2,13 @@
 type: entity
 tags: [hardware, actuator, humanoid, utokyo, electric-motor, speed-torque]
 status: complete
-updated: 2026-09-25
+updated: 2026-12-10
+summary: "Variable Chain Motor（VC motor）：链式多单元电机 + 专用电路在串/并联绕组间即时切换，改变 speed–torque 特性；兼具形状可变形，面向细长人形关节的高动态包络。"
+original: ../../sources/papers/iros26_vc_motor_arm_swing_tada.md
+sources:
+  - ../../sources/papers/iros25_variable_chain_motor_tada.md
+  - ../../sources/papers/iros26_vc_motor_arm_swing_tada.md
+  - ../../sources/sites/hit4752_iros26_vc_motor_arm_swing.md
 related:
   - ../methods/trajectory-optimization.md
   - ../queries/actuator-drive-chain-selection-loop.md
@@ -10,11 +16,6 @@ related:
   - ./paper-iros26-vc-motor-dynamic-arm-swing.md
   - ./internal-cycloidal-actuator.md
   - ./paper-pace-sim2real-legged-robots.md
-sources:
-  - ../../sources/papers/iros25_variable_chain_motor_tada.md
-  - ../../sources/papers/iros26_vc_motor_arm_swing_tada.md
-  - ../../sources/sites/hit4752_iros26_vc_motor_arm_swing.md
-summary: "Variable Chain Motor（VC motor）：链式多单元电机 + 专用电路在串/并联绕组间即时切换，改变 speed–torque 特性；兼具形状可变形，面向细长人形关节的高动态包络。"
 ---
 
 # Variable Chain Motor（可变链电机 / VC motor）

@@ -1,14 +1,13 @@
 ---
 type: entity
 project_id: finedex
-arxiv: "2611.34884"
-project: https://finedex.github.io/
 tags: [paper, humanoid, manipulation, dexterous-manipulation, sim2real, berkeley, harvard]
 status: complete
-updated: 2026-11-30
+updated: 2026-12-10
+arxiv: "2611.34884"
+project: "https://finedex.github.io/"
 summary: "FineDex 用可编辑的手指级人–物交互作为先验，让代理在随机化数字孪生中演练接触程序，再在 G1 灵巧手上执行。"
-original:
-  - ../../sources/papers/finedex_arxiv_2611_34884.md
+original: ../../sources/papers/finedex_arxiv_2611_34884.md
 sources:
   - ../../sources/papers/finedex_arxiv_2611_34884.md
   - ../../sources/sites/finedex-project.md
@@ -35,16 +34,6 @@ related:
 | FC-SR | Finger-Conditioned Success Rate | 任务完成且指定手指主导持续接触的成功率 |
 | FID | Fréchet Inception Distance | 论文用于衡量真实/生成序列特征的分布差异 |
 
-## 核心信息
-
-| 项目 | 内容 |
-|---|---|
-| 作者 | Yujia Zeng、Yuxin Chen、Yuzhen Song、Runhan Huang、Chensheng Peng、Yiyang Shao、Koushil Sreenath、Masayoshi Tomizuka、Yilun Du |
-| 机构 | 加州大学伯克利分校、哈佛大学 |
-| 平台 | 浮动 Wuji 手、Unitree G1 + Wuji Hand 2.2 |
-| 数据与基准 | ARCTIC 细粒度标注；FingerBench 分生成和机器人执行两轨 |
-| 原文 | [arXiv:2611.34884v1](https://arxiv.org/html/2611.34884v1) · [作者项目](https://finedex.github.io/) |
-
 ## 为什么重要
 
 物体开到了目标角度，并不代表机器人按要求使用了指定手指。生成轨迹可能符合人的动作意图，却不满足机器人的臂展、关节限位或摩擦接触。FineDex 把意图、运动先验与机器人执行可行性分开验证。
@@ -69,6 +58,26 @@ flowchart LR
   G --> H["浮动手或 G1 控制器执行"]
 ```
 
+## 工程实践
+
+先把“物体运动达标”“指定手指持续接触”“非指定部位不碰”分别记录，再评估程序通过率。论文的真机摆放由数字孪生根据无碰撞且可达的腕部姿态选站位，然后按骨盆坐标对齐；没有报告实机触点重规划。实验室接触资产、姿态标定和评测预算是结果的一部分。
+
+比较演练开销时固定代理和候选库，并报告演练轮数。论文 §4.4 中，仿真 G1 在一轮、两轮和四轮演练的任务成功率分别为 25.0%、30.5% 和 42.2%。已选程序中只有 21% 直接使用生成触点；评估先验时还应记录它是否改变了候选排序或辅助手摆位。
+
+### 源码运行时序图
+
+**不适用**：官方入口 https://github.com/zyjOrz/FineDex 经核查仅包含项目静态主页或占位说明，未提供可独立运行的训练/推理代码入口。
+
+## 核心信息
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Yujia Zeng、Yuxin Chen、Yuzhen Song、Runhan Huang、Chensheng Peng、Yiyang Shao、Koushil Sreenath、Masayoshi Tomizuka、Yilun Du |
+| 机构 | 加州大学伯克利分校、哈佛大学 |
+| 平台 | 浮动 Wuji 手、Unitree G1 + Wuji Hand 2.2 |
+| 数据与基准 | ARCTIC 细粒度标注；FingerBench 分生成和机器人执行两轨 |
+| 原文 | [arXiv:2611.34884v1](https://arxiv.org/html/2611.34884v1) · [作者项目](https://finedex.github.io/) |
+
 ## 实验与评测
 
 | 条件 | 作者报告 | 怎么读 |
@@ -85,16 +94,6 @@ flowchart LR
 - [EmbodyHOI](paper-embodyhoi.md) 用生成和推理引导合成全身交互；论文在共用切分和首帧条件下比较，FineDex 额外显式控制了指定手指、非指定接触与机器人可执行性。
 - [ARCTIC](dataset-arctic.md) 是动作数据来源而不是执行策略；原始捕捉的人类动作不会自动满足反事实指令。本文在同一 FingerBench 机器人评测中以捕捉动作作先验的 FC-SR 为 6.2%。
 
-## 工程实践
-
-先把“物体运动达标”“指定手指持续接触”“非指定部位不碰”分别记录，再评估程序通过率。论文的真机摆放由数字孪生根据无碰撞且可达的腕部姿态选站位，然后按骨盆坐标对齐；没有报告实机触点重规划。实验室接触资产、姿态标定和评测预算是结果的一部分。
-
-比较演练开销时固定代理和候选库，并报告演练轮数。论文 §4.4 中，仿真 G1 在一轮、两轮和四轮演练的任务成功率分别为 25.0%、30.5% 和 42.2%。已选程序中只有 21% 直接使用生成触点；评估先验时还应记录它是否改变了候选排序或辅助手摆位。
-
-## 局限与风险
-
-手指约束会降低总体任务成功，G1 的腕部跟踪和臂展仍限制执行。固定摆放五次成功不能外推到任意位姿和闭环扰动。**源码运行时序图不适用：** 截至 2026-11-30，[作者 GitHub](https://github.com/zyjOrz/FineDex) 仍只有 README，占位仓库无 Release；未看到实现、权重或 FingerBench 下载。
-
 ## 结论
 
 FineDex 的核心价值是把指令中的手指意图转成可验证约束，再按物理演练选取接触程序。
@@ -103,6 +102,10 @@ FineDex 的核心价值是把指令中的手指意图转成可验证约束，再
 - 比较人–物先验时要保持代理、演练预算与抓握库一致。
 - 真人运动的触点未必符合指令；与指定手指不对齐的先验可能比不用先验更差。
 - 对真机泛化另做位置、尺寸及接触扰动实验，不能用固定配置的五次演示代替。
+
+## 局限与风险
+
+手指约束会降低总体任务成功，G1 的腕部跟踪和臂展仍限制执行。固定摆放五次成功不能外推到任意位姿和闭环扰动。**源码运行时序图不适用：** 截至 2026-11-30，[作者 GitHub](https://github.com/zyjOrz/FineDex) 仍只有 README，占位仓库无 Release；未看到实现、权重或 FingerBench 下载。
 
 ## 关联页面
 

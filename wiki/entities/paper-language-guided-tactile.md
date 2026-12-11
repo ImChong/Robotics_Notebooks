@@ -2,16 +2,17 @@
 type: entity
 tags: [paper, tactile, visuotactile, material-recognition]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2609.14783"
-code: https://github.com/Mashood3624/Language_Tactile
-related:
-  - ../overview/embodied-resources-10-papers-technology-map.md
-  - ../tasks/manipulation.md
+code: "https://github.com/Mashood3624/Language_Tactile"
+summary: "Language-Tactile（arXiv:2609.14783）：语言描述作硬件无关语义监督；~39K 样本；100-shot ~95%；跨传感器 +13.3%。"
+original: ../../sources/papers/language_tactile_arxiv_2609_14783.md
 sources:
   - ../../sources/papers/language_tactile_arxiv_2609_14783.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_resources_effvla_2026-09-15.md
-summary: "Language-Tactile（arXiv:2609.14783）：语言描述作硬件无关语义监督；~39K 样本；100-shot ~95%；跨传感器 +13.3%。"
+related:
+  - ../overview/embodied-resources-10-papers-technology-map.md
+  - ../tasks/manipulation.md
 ---
 
 # Language-Tactile：语言引导跨传感器材料识别
@@ -70,6 +71,17 @@ flowchart TD
 
 **读法：** 这是 **表示学习** 工作，不是策略工作。它换来的是「换传感器不必重采大数据」，不承诺接触控制或操作成功率的提升。
 
+## 工程实践
+
+| 项 | 内容 |
+|----|------|
+| 开源 | **已开源** |
+| 复现 | 若有官方仓库，从 README 环境 → 数据 → 训练/评测顺序推进 |
+
+### 源码运行时序图
+
+**不适用**：官方入口 https://github.com/Mashood3624/Language_Tactile 经核查仅包含项目静态主页或占位说明，未提供可独立运行的训练/推理代码入口。
+
 ## 实验与评测
 
 | 设定 | 结果 | 读法 |
@@ -100,13 +112,6 @@ flowchart TD
 1. 先核对项目页与仓库是否已更新（尤其待发布项）。
 2. 读数时区分仿真主结果与真机/feasibility 子集。
 3. 交叉对比同盘点内相关工作，避免孤立引用单点数字。
-
-## 工程实践
-
-| 项 | 内容 |
-|----|------|
-| 开源 | **已开源** |
-| 复现 | 若有官方仓库，从 README 环境 → 数据 → 训练/评测顺序推进 |
 
 ## 局限与风险
 

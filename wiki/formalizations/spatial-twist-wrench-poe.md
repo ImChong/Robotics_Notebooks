@@ -2,15 +2,9 @@
 type: formalization
 tags: [kinematics, se3, twist, wrench, poe, modern-robotics, goodman-wechat]
 status: complete
-updated: 2026-10-01
-related:
-  - ../overview/modern-robotics-wechat-principles-series.md
-  - ./lie-group-rigid-body-motions.md
-  - ./homogeneous-coordinates-transform.md
-  - ./forward-kinematics.md
-  - ./contact-wrench-cone.md
-  - ../entities/modern-robotics-book.md
-  - ../entities/pinocchio.md
+updated: 2026-12-10
+summary: "运动旋量 twist 与力旋量 wrench 是 se(3) 及其对偶上的 6 维坐标；指数映射把 screw 轴与广义位移转为 SE(3) 位姿，PoE 公式由此连乘得到正运动学。"
+original: ../../sources/papers/modern_robotics_textbook.md
 sources:
   - ../../sources/blogs/wechat_goodman_spatial_twist_why.md
   - ../../sources/blogs/wechat_goodman_twist_velocity_field_6d.md
@@ -19,12 +13,23 @@ sources:
   - ../../sources/blogs/wechat_goodman_spatial_wrench_why.md
   - ../../sources/blogs/wechat_goodman_forward_kinematics_poe.md
   - ../../sources/papers/modern_robotics_textbook.md
-summary: "运动旋量 twist 与力旋量 wrench 是 se(3) 及其对偶上的 6 维坐标；指数映射把 screw 轴与广义位移转为 SE(3) 位姿，PoE 公式由此连乘得到正运动学。"
+related:
+  - ../overview/modern-robotics-wechat-principles-series.md
+  - ./lie-group-rigid-body-motions.md
+  - ./homogeneous-coordinates-transform.md
+  - ./forward-kinematics.md
+  - ./contact-wrench-cone.md
+  - ../entities/modern-robotics-book.md
+  - ../entities/pinocchio.md
 ---
 
 # 运动旋量、力旋量与 PoE 正运动学
 
 **一句话：** 刚体瞬时速度打包成 twist $\mathcal{V}=[\omega;v]$，外力打包成 wrench $\mathcal{F}=[f;\tau]$；每个关节的 screw 轴经矩阵指数 $\exp([\mathcal{S}_i]\theta_i)$ 生成位姿增量，连乘即 PoE 正运动学。
+
+## 一句话定义
+
+**运动旋量、力旋量与 PoE 正运动学**：运动旋量 twist 与力旋量 wrench 是 se(3) 及其对偶上的 6 维坐标；指数映射把 screw 轴与广义位移转为 SE(3) 位姿，PoE 公式由此连乘得到正运动学。
 
 ## 英文缩写速查
 
@@ -87,7 +92,11 @@ flowchart TB
   T --> J["雅可比 / IK / 静力学"]
 ```
 
-## 常见误区
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
+
+## 常见误区与局限
 
 - 把 **关节轴** 直接当作 **screw 轴**，忽略平移项与零位形参考。
 - twist 变换用 $R$ 而不是 **6×6 Adjoint**。
@@ -103,6 +112,11 @@ flowchart TB
 
 - [运动旋量 / 力旋量 / PoE 公众号系列](../../sources/blogs/wechat_goodman_spatial_twist_why.md) 等 6 篇（见系列父节点）
 - [Modern Robotics 教材](../../sources/papers/modern_robotics_textbook.md)
+- [wechat_goodman_twist_velocity_field_6d](../../sources/blogs/wechat_goodman_twist_velocity_field_6d.md)
+- [wechat_goodman_screw_axis_not_joint_axis](../../sources/blogs/wechat_goodman_screw_axis_not_joint_axis.md)
+- [wechat_goodman_exponential_coordinates_twist](../../sources/blogs/wechat_goodman_exponential_coordinates_twist.md)
+- [wechat_goodman_spatial_wrench_why](../../sources/blogs/wechat_goodman_spatial_wrench_why.md)
+- [wechat_goodman_forward_kinematics_poe](../../sources/blogs/wechat_goodman_forward_kinematics_poe.md)
 
 ## 推荐继续阅读
 

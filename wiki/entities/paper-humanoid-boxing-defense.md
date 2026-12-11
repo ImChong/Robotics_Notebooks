@@ -1,21 +1,21 @@
 ---
 type: entity
 project_id: humanoid-boxing-defense
-arxiv: "2612.08611"
-project: https://azizanlab.github.io/humanoid-boxing-defense/
 tags: [paper, mit, humanoid, whole-body-control, reinforcement-learning, safe-rl]
-institutions: [mit]
 status: complete
 updated: 2026-12-10
+arxiv: "2612.08611"
+project: "https://azizanlab.github.io/humanoid-boxing-defense/"
 summary: "MIT 将视觉闪避和站姿恢复定义为同一安全到达任务。Unitree G1 在 25 次实验室试验中完成 19 次；0.37 秒是最短预计接触时间，不是推理或反应延迟。"
-original:
-  - ../../sources/papers/humanoid-boxing-defense-arxiv-2612-08611.md
+original: ../../sources/papers/humanoid-boxing-defense-arxiv-2612-08611.md
 sources:
   - ../../sources/papers/humanoid-boxing-defense-arxiv-2612-08611.md
 related:
   - ../methods/safe-rl.md
   - ../methods/reinforcement-learning.md
   - ../tasks/humanoid-locomotion.md
+institutions:
+  - mit
 ---
 
 # 人形机器人视觉闪避与快速姿态恢复 | Vision-Based Punch Evasion and Rapid Stance Recovery for Humanoid Boxing Defense
@@ -32,14 +32,6 @@ related:
 | RL | Reinforcement Learning | 从仿真交互结果学习控制策略 |
 | LQR | Linear Quadratic Regulator | 站姿恢复量的二次型来源 |
 | MLP | Multilayer Perceptron | 站立与残差策略采用的网络类型 |
-
-## 核心信息
-
-| 项目 | 内容 |
-| --- | --- |
-| 机构 | 麻省理工学院（MIT），项目主页标注 LIDS |
-| 作者 | Kai S. Yun、Andrea Goertzen、Zeyang Li、Sunbochen Tang、Navid Azizan |
-| 发布 | 2026-12-05，arXiv v1 |
 
 ## 为什么重要
 
@@ -65,6 +57,22 @@ flowchart LR
     G --> B
 ```
 
+## 工程实践
+
+**源码运行时序图不适用。** 官方项目页有视频和图表，代码链接标为待发布，未核实官方可运行实现或公开权重。上图仅据论文说明数据流，不表示已复现。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 项目 | 内容 |
+| --- | --- |
+| 机构 | 麻省理工学院（MIT），项目主页标注 LIDS |
+| 作者 | Kai S. Yun、Andrea Goertzen、Zeyang Li、Sunbochen Tang、Navid Azizan |
+| 发布 | 2026-12-05，arXiv v1 |
+
 ## 实验与评测
 
 | 评测 | 安全到达结果 | 读法 |
@@ -80,9 +88,9 @@ flowchart LR
 - **不要把仿真恢复延迟写成真机延迟。** 仿真使用首次到达，真机视频要求近直立姿态维持 0.5 秒；这些测量标准不相同。
 - **留出部署裕量。** 真机是窄场景小样本，视觉依赖特定手套的深度，实验仍发生跌倒；不是安全认证。
 
-## 工程实践
+## 与其他工作对比
 
-**源码运行时序图不适用。** 官方项目页有视频和图表，代码链接标为待发布，未核实官方可运行实现或公开权重。上图仅据论文说明数据流，不表示已复现。
+- 与 [safe-rl](../methods/safe-rl.md)、[reinforcement-learning](../methods/reinforcement-learning.md)、[humanoid-locomotion](../tasks/humanoid-locomotion.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
 
 ## 局限与风险
 

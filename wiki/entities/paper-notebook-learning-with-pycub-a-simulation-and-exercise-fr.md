@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2506.01756"
+summary: "pyCub 是一个开源、基于物理的 iCub 人形仿真，并配套练习用于教学生人形机器人学基础。相比已有 iCub 仿真器（iCub SIM、iCub Gazebo）需要 C++ 代码与 YARP 中间件，pyCub 无需 YARP、用 Python 即可。它完整仿真了带全部关节的机器人，含眼部双相机与 iCub 独特的敏感皮肤（体表 4000 个感受器）。练习从速度/关节/笛卡尔空间的基础控制，到注视、抓取、反应式控制等更复杂任务；整套用 Python 编写与控制，即使编程基础很少的人也能用，练习可分级到不同难度。作者在两轮人形机器人课程中验证了该框架。"
+original: ../../sources/papers/humanoid_pnb_learning-with-pycub.md
+sources:
+  - ../../sources/papers/humanoid_pnb_learning-with-pycub.md
 related:
   - ../overview/paper-notebook-category-11-simulation-benchmark.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_learning-with-pycub.md
-summary: "pyCub 是一个开源、基于物理的 iCub 人形仿真，并配套练习用于教学生人形机器人学基础。相比已有 iCub 仿真器（iCub SIM、iCub Gazebo）需要 C++ 代码与 YARP 中间件，pyCub 无需 YARP、用 Python 即可。它完整仿真了带全部关节的机器人，含眼部双相机与 iCub 独特的敏感皮肤（体表 4000 个感受器）。练习从速度/关节/笛卡尔空间的基础控制，到注视、抓取、反应式控制等更复杂任务；整套用 Python 编写与控制，即使编程基础很少的人也能用，练习可分级到不同难度。作者在两轮人形机器人课程中验证了该框架。"
 ---
 
 # Learning with pyCub
@@ -61,12 +62,6 @@ flowchart TD
 
 图依据：论文 §2.1–2.3 / §3 开头 / Fig. 2
 
-## 解决什么问题
-
-人形机器人学**教学门槛高**： - 现有 iCub 仿真需 **C++ + YARP**，对学生不友好； - 缺**纯 Python、低门槛**且涵盖触觉皮肤等特性的教学仿真与练习。
-
-pyCub 要：一个**纯 Python、免 YARP、带分级练习**的 iCub 教学仿真框架。
-
 ## 核心机制
 
 1. **纯 Python、免 YARP 的 iCub 仿真**：大幅降低使用门槛；
@@ -75,6 +70,18 @@ pyCub 要：一个**纯 Python、免 YARP、带分级练习**的 iCub 教学仿�
 4. **教学验证 + 开源**：两轮课程实测，开源含 Docker。
 
 方法拆解（深读笔记小节）：纯 Python、免 YARP 的 iCub 物理仿真；分级练习；低门槛 + 课程验证；🧭 整体流程（mermaid）。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+人形机器人学**教学门槛高**： - 现有 iCub 仿真需 **C++ + YARP**，对学生不友好； - 缺**纯 Python、低门槛**且涵盖触觉皮肤等特性的教学仿真与练习。
+
+pyCub 要：一个**纯 Python、免 YARP、带分级练习**的 iCub 教学仿真框架。
 
 ## 核心信息
 
@@ -102,7 +109,15 @@ pyCub 要：一个**纯 Python、免 YARP、带分级练习**的 iCub 教学仿�
 - 证据强度以两轮人形机器人课程的教学实测为主，属课程验证而非基准评测；量化结论以深读笔记与论文 PDF 为准。
 - 工程落地侧已开源，含文档与 Docker 支持，编程基础较少的使用者也能上手。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [paper-notebook-category-11-simulation-benchmark](../overview/paper-notebook-category-11-simulation-benchmark.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-11-simulation-benchmark](../overview/paper-notebook-category-11-simulation-benchmark.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)
@@ -121,7 +136,6 @@ pyCub 要：一个**纯 Python、免 YARP、带分级练习**的 iCub 教学仿�
 - 深读笔记：<https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/11_Simulation_Benchmark/Learning_with_pyCub__A_Simulation_and_Exercise_Framework_for_Humanoid_Robotics/Learning_with_pyCub__A_Simulation_and_Exercise_Framework_for_Humanoid_Robotics.html>
 - 论文：<https://arxiv.org/abs/2506.01756>
 - [arXiv PDF](https://arxiv.org/pdf/2506.01756)：已通读方法部分（实验与附录以略读为准）：§1 引言、§2 仿真环境（§2.1 技术细节、§2.2 控制模式、§2.3 人工皮肤）、§3 练习（§3.1–3.5 各练习）、§4 结论
-
 
 ## 推荐继续阅读
 

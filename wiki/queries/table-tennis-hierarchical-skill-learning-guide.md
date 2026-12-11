@@ -1,21 +1,26 @@
 ---
-title: 物理乒乓球分层技能学习选型指南
 type: query
 status: complete
-created: 2026-06-12
 updated: 2026-12-10
-summary: 在物理仿真乒乓球/体育动画中，何时采用 PhysicsPingPong 式「技能层 ASE 专家 + mixer + 策略层 CVAE」，与 SMPLOlympics 基线及单 ASE 路线如何分工。
+summary: "在物理仿真乒乓球/体育动画中，何时采用 PhysicsPingPong 式「技能层 ASE 专家 + mixer + 策略层 CVAE」，与 SMPLOlympics 基线及单 ASE 路线如何分工。"
+original: ../../sources/papers/smplolympics_arxiv_2407_00187.md
 sources:
   - ../../sources/papers/table_tennis_strategy_skill_arxiv_2407_16210.md
   - ../../sources/sites/physics-ping-pong-github-io.md
   - ../../sources/repos/physics-ping-pong.md
   - ../../sources/papers/smplolympics_arxiv_2407_00187.md
+title: 物理乒乓球分层技能学习选型指南
+created: 2026-06-12
 ---
 
 > **Query 产物**：本页由以下问题触发：「物理乒乓球动画里技能 mode collapse 严重、又要支持双智能体对打与 VR 人–机，该走单 ASE 还是分层专家 + 策略？」
 > 综合来源：[Table Tennis Strategy & Skill Learning](../methods/table-tennis-strategy-skill-learning.md)、[SMPLOlympics](../entities/smplolympics.md)、[ASE](../methods/ase.md)
 
 # 物理乒乓球分层技能学习选型指南
+
+## 一句话定义
+
+**物理乒乓球分层技能学习选型指南**：在物理仿真乒乓球/体育动画中，何时采用 PhysicsPingPong 式「技能层 ASE 专家 + mixer + 策略层 CVAE」，与 SMPLOlympics 基线及单 ASE 路线如何分工。
 
 ## 英文缩写速查
 
@@ -26,6 +31,25 @@ sources:
 | BC | Behavior Cloning | 从对局日志迭代克隆专家决策 |
 | VR | Virtual Reality | 人–机实时对打的头戴显示与手柄接口 |
 | RL | Reinforcement Learning | 技能层各阶段用深度 RL 训练 |
+
+## 为什么重要
+
+- **研究与工程定位：** 在物理仿真乒乓球/体育动画中，何时采用 PhysicsPingPong 式「技能层 ASE 专家 + mixer + 策略层 CVAE」，与 SMPLOlympics 基线及单 ASE 路线如何分工。
+- **知识网络作用：** 补充同类方法、系统边界与选型证据，支撑下游控制器或系统集成设计。
+
+## 核心机制
+
+在物理仿真乒乓球/体育动画中，何时采用 PhysicsPingPong 式「技能层 ASE 专家 + mixer + 策略层 CVAE」，与 SMPLOlympics 基线及单 ASE 路线如何分工。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## TL;DR 决策路径
 
@@ -79,6 +103,10 @@ PhysicsPingPong 用 **Unity 渲染 + Isaac Gym 仿真**，球拍刚体跟 VR 手
 - **误判**：PhysicsPingPong 可替代 [SMPLOlympics](../entities/smplolympics.md) 统一 benchmark——前者是 **专项深化**（多技能+策略+VR），后者提供 **跨体育统一环境与基线**。
 - **误判**：等同人形机器人真机乒乓球——本栈面向 **物理角色动画**；与硬件 loco-manipulation 正交（人形真机/全身乒乓球可对照 [Versatile Humanoid Table Tennis](../entities/paper-notebook-towards-versatile-humanoid-table-tennis.md)、[From Hitter to Player](../entities/paper-from-hitter-to-player-humanoid-table-tennis.md) 与 [PingPongDuo](../entities/paper-pingpongduo.md)）。
 
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [ASE](../methods/ase.md) — 技能模仿骨架与单 latent 路线
@@ -94,3 +122,8 @@ PhysicsPingPong 用 **Unity 渲染 + Isaac Gym 仿真**，球拍刚体跟 VR 手
 - [Strategy and Skill Learning for Physics-based Table Tennis Animation](../../sources/papers/table_tennis_strategy_skill_arxiv_2407_16210.md)
 - [PhysicsPingPong 项目页](../../sources/sites/physics-ping-pong-github-io.md)
 - [GitHub 仓库](../../sources/repos/physics-ping-pong.md)
+- [smplolympics_arxiv_2407_00187](../../sources/papers/smplolympics_arxiv_2407_00187.md)
+
+## 继续阅读
+
+- 可结合专题索引与上游方法节点继续对比阅读。

@@ -1,22 +1,18 @@
 ---
 type: entity
-tags:
-  - paper
-  - vla
-  - safety
-  - benchmark
-  - manipulation
+tags: [paper, vla, safety, benchmark, manipulation]
 status: complete
-updated: 2026-10-03
+updated: 2026-12-10
 arxiv: "2608.17386"
+summary: "MANIGUARD（arXiv:2608.17386）：规格化安全约束 + 监控 + 安全标签数据；成功≠安全。"
+original: ../../sources/papers/maniguard_arxiv_2608_17386.md
+sources:
+  - ../../sources/papers/maniguard_arxiv_2608_17386.md
+  - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-17_part1.md
 related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../overview/vla-weekly-trends-2026-08-17-part1-technology-map.md
-sources:
-  - ../../sources/papers/maniguard_arxiv_2608_17386.md
-  - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-17_part1.md
-summary: "MANIGUARD（arXiv:2608.17386）：规格化安全约束 + 监控 + 安全标签数据；成功≠安全。"
 ---
 
 # MANIGUARD
@@ -36,6 +32,11 @@ summary: "MANIGUARD（arXiv:2608.17386）：规格化安全约束 + 监控 + 安
 | TTA | Test-Time Augmentation / Adaptation | 测试时增强或适配 |
 | SR | Success Rate | 任务成功率 |
 | LIBERO | LIBERO Benchmark | 常见操作仿真基准套件 |
+
+## 为什么重要
+
+- 纳入 [一周 VLA 趋势（2026.08.17 第一篇）](../overview/vla-weekly-trends-2026-08-17-part1-technology-map.md) 横切面索引。
+- 与 [VLA](../methods/vla.md) 方法页及同周其他 **16/16 独立 canonical 节点** 交叉对照。
 
 ## 流程总览
 
@@ -59,6 +60,12 @@ flowchart TD
     N5 --> N6
 ```
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：官方入口 https://github.com/NU-IDEAS-Lab/ManiGuard 经核查仅包含项目静态主页或占位说明，未提供可独立运行的训练/推理代码入口。
+
 ## 核心信息
 
 | 项 | 内容 |
@@ -66,11 +73,6 @@ flowchart TD
 | **机构** | 西北大学（美）、斯坦福大学、威廉玛丽学院 |
 | **评测** | ManiGuard-Bench（自建） |
 | **开源** | 待核实（截至 2026-09-29） |
-
-## 为什么重要
-
-- 纳入 [一周 VLA 趋势（2026.08.17 第一篇）](../overview/vla-weekly-trends-2026-08-17-part1-technology-map.md) 横切面索引。
-- 与 [VLA](../methods/vla.md) 方法页及同周其他 **16/16 独立 canonical 节点** 交叉对照。
 
 ## 评测与指标
 
@@ -97,6 +99,10 @@ flowchart TD
 2. **读法** — 先读公众号策展摘要，再读 arXiv 方法与实验节。
 3. **开源** — 待核实（截至 2026-09-29）。
 4. **安全/评测类**（若适用）— 勿把任务成功率等同于安全或授权跟随。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 

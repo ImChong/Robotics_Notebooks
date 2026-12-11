@@ -1,4 +1,6 @@
 # HumanoidUMI: Bridging Robot-Free Demonstrations and Humanoid Whole-Body Manipulation
+- **核对范围：** arXiv:2606.27239 官方页面已撤稿（withdrawn），无公开 PDF 或 HTML 正文可核对；仅保留既有摘要记录。
+- **通读：** 未完成
 
 > 来源归档（ingest）
 

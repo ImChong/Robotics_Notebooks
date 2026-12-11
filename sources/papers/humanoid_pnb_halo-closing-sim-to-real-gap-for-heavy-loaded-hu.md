@@ -1,4 +1,6 @@
 # HALO: Closing Sim-to-Real Gap for Heavy-loaded Humanoid Agile Motion Skills via Differentiable Simulation
+- **核对范围：** 已提取并核对 arXiv:2603.15084 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 > 来源归档（ingest · Robot Learning Paper Notebooks progress 待深读）
 

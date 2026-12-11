@@ -1,23 +1,28 @@
 ---
 type: entity
+project_id: mem4act
 tags: [paper, long-horizon-manipulation, latent-memory, memory-augmented-policy, robot-manipulation]
 status: complete
-updated: 2026-10-22
-project_id: mem4act
+updated: 2026-12-10
 arxiv: "2610.22323"
+summary: "Mem4Act（arXiv:2610.22323）：为长程机器人控制学习固定大小的潜在记忆，用多粒度时间聚合覆盖长历史，并通过约束保证策略真正依赖记忆。"
+original: ../../sources/papers/mem4act_arxiv_2610_22323.md
+sources:
+  - ../../sources/papers/mem4act_arxiv_2610_22323.md
+  - ../../sources/raw/wechat_senlanke_manipulation_33_papers_2026-10-12_16.md
 related:
   - ../methods/vla.md
   - ../methods/imitation-learning.md
   - ../tasks/manipulation.md
-sources:
-  - ../../sources/papers/mem4act_arxiv_2610_22323.md
-  - ../../sources/raw/wechat_senlanke_manipulation_33_papers_2026-10-12_16.md
-summary: "Mem4Act（arXiv:2610.22323）：为长程机器人控制学习固定大小的潜在记忆，用多粒度时间聚合覆盖长历史，并通过约束保证策略真正依赖记忆。"
 ---
 
 # Mem4Act：面向长程机器人操作的潜在记忆学习
 
 **Mem4Act 把长历史压缩为固定大小的潜在记忆，并显式优化该记忆，使其保留对后续动作有用的信息。**
+
+## 一句话定义
+
+**Mem4Act：面向长程机器人操作的潜在记忆学习**：Mem4Act（arXiv:2610.22323）：为长程机器人控制学习固定大小的潜在记忆，用多粒度时间聚合覆盖长历史，并通过约束保证策略真正依赖记忆。
 
 ## 英文缩写速查
 
@@ -51,15 +56,6 @@ flowchart TD
 
 图依据：论文方法部分（Structured Memory Formation / Memory-Specific Supervision / Memory-Conditioned Action Policy / Memory-First Two-Stage Training）/ Fig. 2。
 
-## 核心信息
-
-| 项目 | 内容 |
-|------|------|
-| arXiv | [2610.22323](https://arxiv.org/abs/2610.22323) |
-| 作者 | Yun Zhang, Zhiyu Huang, Tianhui Cai, Chen Tang, Wei Wang, Jiaqi Ma（arXiv 作者列表） |
-| 机构 | 未核实（公众号标注"待核实"） |
-| 开源状态 | **未核查代码**（摘要页未列代码链接） |
-
 ## 核心原理
 
 1. **覆盖长历史：** 多粒度时间聚合。
@@ -69,6 +65,19 @@ flowchart TD
 ## 工程实践
 
 - 未发现官方代码入口；源码运行时序图：**不适用**。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 项目 | 内容 |
+|------|------|
+| arXiv | [2610.22323](https://arxiv.org/abs/2610.22323) |
+| 作者 | Yun Zhang, Zhiyu Huang, Tianhui Cai, Chen Tang, Wei Wang, Jiaqi Ma（arXiv 作者列表） |
+| 机构 | 未核实（公众号标注"待核实"） |
+| 开源状态 | **未核查代码**（摘要页未列代码链接） |
 
 ## 评测与结果
 

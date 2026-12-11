@@ -1,22 +1,22 @@
 ---
-
 type: entity
 tags: [paper, loco-manipulation, loco-manip-survey, humanoid, hkust-gz, xiaomi-robotics, hkust, tsinghua]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2606.09286"
 summary: "解耦命令（速度目标 [vx, vy, vyaw] + 0/1 交互阶段指示；物体状态不是命令，由 student 从深度图推断）+ 视觉，敏捷搬推拉滑板交互（依据 arXiv:2606.09286v1 §3.1、§3.3）。"
-related:
-  - ../overview/humanoid-motion-cerebellum-technology-map.md
-  - ../overview/motion-cerebellum-category-07-loco-manip-interface.md
-  - ../overview/loco-manip-8-papers-technology-map.md
-  - ../overview/loco-manip-category-03-command-controller.md
+original: ../../sources/papers/loco_manip_survey_05_vaic.md
 sources:
   - ../../sources/papers/loco_manip_survey_05_vaic.md
   - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_8_papers_survey.md
   - ../../sources/papers/loco_manip_8_papers_catalog.md
   - ../../sources/papers/motion_cerebellum_64_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md
+related:
+  - ../overview/humanoid-motion-cerebellum-technology-map.md
+  - ../overview/motion-cerebellum-category-07-loco-manip-interface.md
+  - ../overview/loco-manip-8-papers-technology-map.md
+  - ../overview/loco-manip-category-03-command-controller.md
 ---
 
 # VAIC
@@ -68,6 +68,18 @@ flowchart TD
 
 图依据：论文 §3 Methodology / Fig.2
 
+## 核心机制（归纳）
+
+### 1）策展导读要点
+
+解耦命令（速度目标 [vx, vy, vyaw] + 0/1 交互阶段指示；物体状态不是命令，由 student 从深度图推断）+ 视觉，敏捷搬推拉滑板交互（依据 arXiv:2606.09286v1 §3.1、§3.3）。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -77,12 +89,6 @@ flowchart TD
 | 出处 | 2026 · arXiv:2606.09286 |
 | 论文/项目 | <https://vaic-humanoid.github.io/> |
 
-## 核心机制（归纳）
-
-### 1）策展导读要点
-
-解耦命令（速度目标 [vx, vy, vyaw] + 0/1 交互阶段指示；物体状态不是命令，由 student 从深度图推断）+ 视觉，敏捷搬推拉滑板交互（依据 arXiv:2606.09286v1 §3.1、§3.3）。
-
 ## 结论
 
 **VAIC 的取舍落在命令空间：把速度目标与 0/1 交互阶段指示解耦成显式命令维度（物体状态由 student 从深度图推断，不属于命令）并叠加视觉，用接口设计换取搬/推/拉/滑板这类敏捷交互的可控性。**
@@ -91,16 +97,20 @@ flowchart TD
 - 解耦命令的代价是这些维度需要由上层给出；论文中速度目标来自用户（如手柄）、阶段指示为 0/1 二值，训练时二者从重定向参考动作中提取（§3.1）；本页停留在清单索引，未交代上层规划。
 - 本页为策展编译级条目，消融与实机协议以原文 PDF / 项目页 <https://vaic-humanoid.github.io/> 为准。
 
-## 常见误区
-
-1. 策展编译不能替代原文消融与实机协议；量化指标以 PDF 为准。
-
 ## 实验与评测
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [humanoid-motion-cerebellum-technology-map](../overview/humanoid-motion-cerebellum-technology-map.md)、[motion-cerebellum-category-07-loco-manip-interface](../overview/motion-cerebellum-category-07-loco-manip-interface.md)、[loco-manip-8-papers-technology-map](../overview/loco-manip-8-papers-technology-map.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 常见误区与局限
+
+1. 策展编译不能替代原文消融与实机协议；量化指标以 PDF 为准。
+
+## 关联页面
 
 - 技术地图：[loco-manip-8-papers-technology-map.md](../overview/loco-manip-8-papers-technology-map.md)
 - 分类 hub：[loco-manip-category-03-command-controller.md](../overview/loco-manip-category-03-command-controller.md)
@@ -118,6 +128,8 @@ flowchart TD
 - 论文/项目：<https://vaic-humanoid.github.io/>
 - [arXiv PDF](https://arxiv.org/pdf/2606.09286)：已通读方法部分（实验与附录以略读为准）：摘要、§3 Methodology（3.1-3.3，Fig.2）；§4 实验略读
 - 核对（2026-11-02）：对照 arXiv:2606.09286v1 摘要、§1、§3.1、§3.3，命令 u_t=(v_t,c_t) 仅含速度目标与二值交互阶段指示，物体状态由 Object Adapter 从深度流推断；已改一句话定义/summary/导读/结论，流程总览图本已一致未改。
+- [motion_cerebellum_64_catalog](../../sources/papers/motion_cerebellum_64_catalog.md)
+- [wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey](../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md)
 
 ## 推荐继续阅读
 

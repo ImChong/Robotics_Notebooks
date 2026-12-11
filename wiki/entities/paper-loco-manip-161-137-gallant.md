@@ -2,17 +2,18 @@
 type: entity
 tags: [paper, loco-manipulation, loco-manip-161-survey, humanoid]
 status: complete
-updated: 2026-10-06
-venue: curated
+updated: 2026-12-10
+venue: "curated"
 summary: "Gallant 先从相机图像/多视角观测、本体状态与关节序列、深度/点云/高度图恢复场景、目标或运动表征，再用策略网络和控制模块生成地形/场景表征、导航/到达目标。关键点是把策略网络和控制模块放在同一条训练/部署链路里，减少高层目标到低层动作之间的断点。"
-related:
-  - ../overview/humanoid-loco-manip-161-papers-technology-map.md
-  - ../overview/loco-manip-161-category-08-hardware-deployment.md
-  - ../tasks/loco-manipulation.md
+original: ../../sources/papers/loco_manip_161_survey_137_gallant.md
 sources:
   - ../../sources/papers/loco_manip_161_survey_137_gallant.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_loco_manip_161_survey.md
   - ../../sources/papers/humanoid_loco_manip_161_catalog.md
+related:
+  - ../overview/humanoid-loco-manip-161-papers-technology-map.md
+  - ../overview/loco-manip-161-category-08-hardware-deployment.md
+  - ../tasks/loco-manipulation.md
 ---
 
 # Gallant
@@ -36,17 +37,6 @@ Gallant 先从相机图像/多视角观测、本体状态与关节序列、深�
 - Gallant 先从相机图像/多视角观测、本体状态与关节序列、深度/点云/高度图恢复场景、目标或运动表征，再用策略网络和控制模块生成地形/场景表征、导航/到达目标。关键点是把策略网络和控制模块放在同一条训练/部署链路里，减少高层目标到低层动作之间的断点。
 - 人形 Loco-Manip 161 篇 **#137/161** · 硬件平台、感知配置与部署扩展。
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 137/161 |
-| 分组 | 08 硬件平台、感知配置与部署扩展 |
-| 原文题目 | Gallant: Voxel Grid-based Humanoid Locomotion and Local-navigation across 3D Constrained Terrains |
-| 机构 | Shanghai Artificial Intelligence Laboratory、The Chinese University of Hong Kong、University of Science and Technology of China、University of Tokyo |
-| 发表日期 | 2025年11月18日 |
-| 论文/项目 | https://gallantloco.github.io/ |
-
 ## 核心机制（归纳）
 
 ### 策展导读要点
@@ -62,6 +52,36 @@ flowchart LR
     Chain --> Out["地形与场景表征 / 3D 受限地形导航与到达目标"]
 ```
 
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `InternRobotics/Gallant` 提供仿真训练与策略运行入口 `src/gallant/env.py`、`scripts/vis_terrain.py` 与模块 `src/gallant/reward.py`（检出类/函数 `HussarPillarCfg, torques_scaled, feet_stumble`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as src/gallant/env.py
+    participant ENV as scripts/vis_terrain.py
+    participant POL as src/gallant/reward.py
+    participant SIM as active_adaptation
+    CLI->>ENV: Parse args & initialize environment via main
+    ENV->>SIM: Step physics & sample observations/rewards
+    SIM-->>POL: Feed proprioception / visual observation tensor
+    POL->>ENV: Compute action via HussarPillarCfg and log rollout/checkpoint
+```
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 137/161 |
+| 分组 | 08 硬件平台、感知配置与部署扩展 |
+| 原文题目 | Gallant: Voxel Grid-based Humanoid Locomotion and Local-navigation across 3D Constrained Terrains |
+| 机构 | Shanghai Artificial Intelligence Laboratory、The Chinese University of Hong Kong、University of Science and Technology of China、University of Tokyo |
+| 发表日期 | 2025年11月18日 |
+| 论文/项目 | https://gallantloco.github.io/ |
+
 ## 评测与指标
 
 - 本条目为 161 篇清单索引条目，**未搬运原文量化 benchmark 与实机指标**；评测口径与具体数值以原文 PDF / 项目页为准。
@@ -76,12 +96,16 @@ flowchart LR
 - 适用边界由题目本身限定——3D 受限地形上的人形行走与局部导航，归 **08 硬件平台、感知配置与部署扩展**，不覆盖操作任务，也不自动解决底层 WBC 鲁棒性。
 - 本页没有搬运原文量化 benchmark 与实机指标，数值以 [原文 / 项目页](https://gallantloco.github.io/) 为准。
 
-## 常见误区
+## 与其他工作对比
+
+- 与 [humanoid-loco-manip-161-papers-technology-map](../overview/humanoid-loco-manip-161-papers-technology-map.md)、[loco-manip-161-category-08-hardware-deployment](../overview/loco-manip-161-category-08-hardware-deployment.md)、[loco-manipulation](../tasks/loco-manipulation.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 常见误区与局限
 
 1. 161 篇策展条目提供 **地图坐标**；量化 benchmark 与实机指标以原文 PDF / 项目页为准。
 2. Loco-manip 单篇工作不自动解决 **底层 WBC 鲁棒性**；须与运控/接触控制对照。
 
-## 与其他页面的关系
+## 关联页面
 
 - 技术地图：[humanoid-loco-manip-161-papers-technology-map.md](../overview/humanoid-loco-manip-161-papers-technology-map.md)
 - 分类 hub：[loco-manip-161-category-08-hardware-deployment.md](../overview/loco-manip-161-category-08-hardware-deployment.md)

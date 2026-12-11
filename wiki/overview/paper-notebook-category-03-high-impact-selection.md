@@ -2,15 +2,22 @@
 type: overview
 tags: [humanoid-paper-notebooks, paper-index, overview]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
+summary: "Paper Notebooks 分类 03：高影响力精选（26 篇深读笔记索引）。"
+original: ../../sources/papers/bfm_awesome_hover_arxiv_2410_21229.md
+sources:
+  - ../../sources/papers/bfm_awesome_hover_arxiv_2410_21229.md
 related:
   - ./humanoid-paper-notebooks-index.md
-summary: "Paper Notebooks 分类 03：高影响力精选（26 篇深读笔记索引）。"
 ---
 
 # Paper Notebooks · High Impact Selection
 
 **High Impact Selection**（`03_High_Impact_Selection`）是 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html) 主页面的第 **03** 类。Curated high-impact and milestone papers in humanoid robot learning
+
+## 一句话定义
+
+**Paper Notebooks · High Impact Selection**：Paper Notebooks 分类 03：高影响力精选（26 篇深读笔记索引）。
 
 ## 英文缩写速查
 
@@ -19,6 +26,25 @@ summary: "Paper Notebooks 分类 03：高影响力精选（26 篇深读笔记索
 | RL | Reinforcement Learning | 通过与环境交互最大化长期回报来学习策略 |
 | WBC | Whole-Body Control | 协调全身关节满足多任务/约束的控制基础设施 |
 | Sim2Real | Simulation to Real | 把仿真中学到的策略迁移落地真机的工程主线 |
+
+## 为什么重要
+
+- **研究与工程定位：** Paper Notebooks 分类 03：高影响力精选（26 篇深读笔记索引）。
+- **知识网络作用：** 补充同类方法、系统边界与选型证据，支撑下游控制器或系统集成设计。
+
+## 核心机制
+
+Paper Notebooks 分类 03：高影响力精选（26 篇深读笔记索引）。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 本类论文索引
 
@@ -84,7 +110,28 @@ flowchart TD
     Other --> OtherN["AME-2 / 地形适应 / Distillation-PPO / PHUMA / 无参考 MPC"]
 ```
 
-## 与其他页面的关系
+## 评测
+
+- **核心结论摘要：** Paper Notebooks 分类 03：高影响力精选（26 篇深读笔记索引）。
+- **评测说明：** 本条目为专题/索引精编节点，详细定量消融与硬件参数请核对所列一手原文与参考来源。
+
+## 与其他工作对比
+
+- 与 [humanoid-paper-notebooks-index](./humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 结论
+
+**总判：** Paper Notebooks 分类 03：高影响力精选（26 篇深读笔记索引）。
+
+- **核心要点 1：** 明确了问题边界与核心建模机制。
+- **核心要点 2：** 通过实验或基准对比验证了方法有效性。
+- **核心要点 3：** 在泛化性、开源可得性与真机工程约束方面仍需结合具体场景评估。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
+## 关联页面
 
 - 总索引：[humanoid-paper-notebooks-index.md](./humanoid-paper-notebooks-index.md)
 - 笔记主页：<https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html>

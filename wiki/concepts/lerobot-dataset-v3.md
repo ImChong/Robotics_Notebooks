@@ -1,16 +1,15 @@
 ---
 type: concept
-tags:
-  - concept
-  - lerobot
-  - huggingface
-  - dataset
-  - imitation-learning
-  - parquet
-  - open-source
+topic:
+  - teleop-data
+tags: [concept, lerobot, huggingface, dataset, imitation-learning, parquet, open-source]
 status: complete
-topic: [teleop-data]
-updated: 2026-10-30
+updated: 2026-12-10
+summary: "LeRobotDataset v3.0：Parquet 表数据 + 分相机 MP4 + 关系型 meta；多 episode .shard 存储、Hub 流式训练、delta_timestamps 时序窗；v2.1 需转换，push 前须 finalize()。"
+original: ../../sources/repos/lerobot.md
+sources:
+  - ../../sources/sites/lerobot-dataset-v3-docs.md
+  - ../../sources/repos/lerobot.md
 related:
   - ../entities/lerobot.md
   - ./lerobot-envhub.md
@@ -22,10 +21,6 @@ related:
   - ../concepts/hdf5-file-format.md
   - ../entities/mcap-log-format.md
   - ../comparisons/hdf5-mcap-lerobot-data-formats.md
-sources:
-  - ../../sources/sites/lerobot-dataset-v3-docs.md
-  - ../../sources/repos/lerobot.md
-summary: "LeRobotDataset v3.0：Parquet 表数据 + 分相机 MP4 + 关系型 meta；多 episode .shard 存储、Hub 流式训练、delta_timestamps 时序窗；v2.1 需转换，push 前须 finalize()。"
 ---
 
 # LeRobotDataset v3.0
@@ -44,10 +39,6 @@ summary: "LeRobotDataset v3.0：Parquet 表数据 + 分相机 MP4 + 关系型 me
 | IL | Imitation Learning | v3 数据集主要服务的示范学习管线 |
 | CLI | Command-Line Interface | `lerobot-record` / `lerobot-train` 读写 v3 |
 | API | Application Programming Interface | `LeRobotDataset` / `StreamingLeRobotDataset` |
-
-## 相关研究
-
-- [codec4AI](../entities/paper-codec4ai.md) 研究视频随机采样时的解码与编码取舍。
 
 ## 为什么重要
 
@@ -142,6 +133,10 @@ python -m lerobot.scripts.convert_dataset_v21_to_v30 --repo-id=<HF_USER/DATASET_
 - **读 Hub 数据集：** 先 `pip install lerobot`（或源码），再 `LeRobotDataset("org/name")`；训练 `lerobot-train --dataset.repo_id=...`。
 - **混版本生态：** 上传/合并数据前确认 **v2.1 vs v3**（见 [LeRobot 实体](../entities/lerobot.md) 误区）；旧集用官方 **convert** 脚本，勿手改 shard。
 - **Bucket 训练：** `--dataset.repo_type=bucket` + `--dataset.streaming=true` 对 `hf://buckets/` 资产。
+
+## 相关研究
+
+- [codec4AI](../entities/paper-codec4ai.md) 研究视频随机采样时的解码与编码取舍。
 
 ## 局限与风险
 

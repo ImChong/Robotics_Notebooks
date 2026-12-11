@@ -1,4 +1,6 @@
 # Science Robotics最新综述｜一文读懂仿生多模态机器人如何「七十二变」
+- **核对范围：** 已通读仓库本地原始抓取正文（sources/raw/wechat_robot_lecture_bioinspired_multimodal_2026-07-25/），核对原文架构与结论。
+- **通读：** 已完成
 
 > 来源归档（blog / 微信公众号）
 

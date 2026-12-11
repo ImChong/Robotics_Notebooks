@@ -1,17 +1,14 @@
 ---
 type: entity
 project_id: dlo-direct-lidar-odometry
-tags:
-  - paper
-  - lidar
-  - slam
-  - odometry
-  - nasa-jpl
+tags: [paper, lidar, slam, odometry, nasa-jpl]
 status: complete
-updated: 2026-11-11
+updated: 2026-12-10
 arxiv: "2110.00605"
-code: https://github.com/vectr-ucla/direct_lidar_odometry
-original:
+code: "https://github.com/vectr-ucla/direct_lidar_odometry"
+summary: "DLO（arXiv:2110.00605，RA-L 2022，UCLA / NASA JPL）：面向算力受限机器人的轻量激光里程计前端，直接用仅箱形滤波 + 0.25 m 体素的稠密点云，以关键帧字典子图和自研 NanoGICP（kd 树与协方差跨模块复用）实时定位；无后端无回环。"
+original: ../../sources/papers/dlo-direct-lidar-odometry_arxiv_2110_00605.md
+sources:
   - ../../sources/papers/dlo-direct-lidar-odometry_arxiv_2110_00605.md
 related:
   - ../methods/lidar-odometry-fusion.md
@@ -22,9 +19,6 @@ related:
   - ./paper-lvi-sam.md
   - ./fast-lio.md
   - ./cartographer.md
-sources:
-  - ../../sources/papers/dlo-direct-lidar-odometry_arxiv_2110_00605.md
-summary: "DLO（arXiv:2110.00605，RA-L 2022，UCLA / NASA JPL）：面向算力受限机器人的轻量激光里程计前端，直接用仅箱形滤波 + 0.25 m 体素的稠密点云，以关键帧字典子图和自研 NanoGICP（kd 树与协方差跨模块复用）实时定位；无后端无回环。"
 ---
 
 # DLO：Direct LiDAR Odometry（arXiv:2110.00605）
@@ -96,6 +90,32 @@ flowchart LR
 | 数据结构复用 | 8 个元素里只显式构建 2 棵 kd 树，S2S 目标树沿用上一帧源树；S2M 目标树仅在子图变化时重建；协方差每帧只算一次 | II-F2，表 I |
 | NanoGICP | FastGICP 的配准加 NanoFLANN 建树，两个实例间按算法 1 共享 | II-F3 |
 
+## 工程实践
+
+- 输入为 `sensor_msgs::PointCloud2`，IMU 可选；有 IMU 时用于初始重力对齐，启动前需静止 3 秒让其标定并对齐（官方 README，仅静态阅读，未运行）。
+- README 称在 Ubuntu 18.04 + ROS Melodic 与 Ubuntu 20.04 + ROS Noetic 上验证，依赖 PCL 1.10 以上、Eigen 3.3.7 以上、OpenMP、C++14；MIT 许可。
+- README 假设激光与 IMU 坐标系重合，论文 II-A 同样如此假设，实际安装时需物理上靠近安装。
+- 输出：服务可保存 `.pcd` 地图与 KITTI 格式轨迹（README）。
+- 论文平台：Ouster OS1（20 Hz）与 Velodyne VLP-16（10 Hz），机载为 Intel NUC7i7DNBE 1.9 GHz（II-B，III-C）。
+- 本库作者判断（推测）：它是前端，用于长期建图需自行接后端与回环；论文未给出此类组合的结果。
+
+### 源码运行时序图
+
+官方仓库 `vectr-ucla/direct_lidar_odometry` 提供可运行节点与启动入口，主入口为 `launch/dlo.launch`、核心实现 `src/dlo/map_node.cc` 与 `src/dlo/odom_node.cc`（检出函数/符号 `controlC, main, getParams`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant L as launch/dlo.launch
+    participant N1 as src/dlo/map_node.cc
+    participant N2 as src/dlo/odom_node.cc
+    participant OUT as direct_lidar_odometry/dlo_odom_node
+    L->>N1: Load params and start node direct_lidar_odometry/dlo_odom_node
+    N1->>N2: Publish sensor stream and state via controlC
+    N2->>OUT: Run online estimation / optimization and update map or control
+    OUT-->>N1: Feedback refined state / visualization topic
+```
+
 ## 实验结果（论文报告的主要数字）
 
 | 实验 | 结果 | 章节 |
@@ -107,31 +127,6 @@ flowchart LR
 | Beta（631.5 m） | DLO 0.50 / 0.16 / 0.09 / 0.19 m；LOCUS 1.20 / 0.58 / 0.39 / 0.48 | 表 III |
 | CPU 核数 max / mean | DLO 0.92 / 0.62；LOCUS 3.39 / 2.72；LIO-Mapping 1.80 / 1.53 | 表 III |
 | 野外 | 洛杉矶废弃地铁 850 m 以上端到端漂移 10 cm；矿洞自主飞行 348 m 稳定跟踪 | III-C |
-
-## 工程实践
-
-- 输入为 `sensor_msgs::PointCloud2`，IMU 可选；有 IMU 时用于初始重力对齐，启动前需静止 3 秒让其标定并对齐（官方 README，仅静态阅读，未运行）。
-- README 称在 Ubuntu 18.04 + ROS Melodic 与 Ubuntu 20.04 + ROS Noetic 上验证，依赖 PCL 1.10 以上、Eigen 3.3.7 以上、OpenMP、C++14；MIT 许可。
-- README 假设激光与 IMU 坐标系重合，论文 II-A 同样如此假设，实际安装时需物理上靠近安装。
-- 输出：服务可保存 `.pcd` 地图与 KITTI 格式轨迹（README）。
-- 论文平台：Ouster OS1（20 Hz）与 Velodyne VLP-16（10 Hz），机载为 Intel NUC7i7DNBE 1.9 GHz（II-B，III-C）。
-- 本库作者判断（推测）：它是前端，用于长期建图需自行接后端与回环；论文未给出此类组合的结果。
-
-## 局限与未验证之处
-
-论文自己承认：
-
-- 仅前端：无回环、无后端；v1 把「回环」列为未来工作，v3 结论改为「更紧的 IMU 融合与运动畸变校正」。
-- 不做运动畸变校正；IMU 只用陀螺旋转先验，没有平移先验（II-B，II-D）。
-- LIO-SAM 与 LVI-SAM 因标定敏感与输入要求严格未参与比较（III-B）。
-
-本库读后看到的未验证之处：
-
-- 表 III 的基线数字与真值取自 LOCUS 论文，不是作者在同一设置下复现（III-B）。
-- 组件消融只在 Alpha 一条序列、单一 CPU 上做；其中「速度促成精度」是作者的解释（用「likely」「can explain」措辞），论文没有控制实验单独证明。
-- 野外 10 cm 漂移与 348 m 飞行是定性单次结果，论文未给真值或重复次数。
-- 没有高速机动、快速旋转或大畸变场景的专门测试；论文也明确不校正畸变。
-- 本页对论文的核对限于正文与表格；未运行官方代码，也未核对源码是否与论文逐字一致。
 
 ## 与综述文章说法的核对
 
@@ -160,6 +155,22 @@ flowchart LR
 2. Urban Circuit Alpha / Beta 上 APE mean 0.18 / 0.16 m，CPU 平均 0.62 核，均优于所列基线（表 III）。
 3. 关键帧空间检索把子图构建从半径法的 74.2 ms 降到 19.1 ms（III-A1）。
 4. 局限：只是前端，无回环、无后端、不校正畸变；基线数字转引自 LOCUS，消融只在一条序列上，野外结果为定性单次。
+
+## 局限与未验证之处
+
+论文自己承认：
+
+- 仅前端：无回环、无后端；v1 把「回环」列为未来工作，v3 结论改为「更紧的 IMU 融合与运动畸变校正」。
+- 不做运动畸变校正；IMU 只用陀螺旋转先验，没有平移先验（II-B，II-D）。
+- LIO-SAM 与 LVI-SAM 因标定敏感与输入要求严格未参与比较（III-B）。
+
+本库读后看到的未验证之处：
+
+- 表 III 的基线数字与真值取自 LOCUS 论文，不是作者在同一设置下复现（III-B）。
+- 组件消融只在 Alpha 一条序列、单一 CPU 上做；其中「速度促成精度」是作者的解释（用「likely」「can explain」措辞），论文没有控制实验单独证明。
+- 野外 10 cm 漂移与 348 m 飞行是定性单次结果，论文未给真值或重复次数。
+- 没有高速机动、快速旋转或大畸变场景的专门测试；论文也明确不校正畸变。
+- 本页对论文的核对限于正文与表格；未运行官方代码，也未核对源码是否与论文逐字一致。
 
 ## 关联页面
 

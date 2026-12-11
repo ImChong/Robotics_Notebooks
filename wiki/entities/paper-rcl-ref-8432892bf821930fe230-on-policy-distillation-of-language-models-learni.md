@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "ICLR 2024"
 summary: "将自回归语言模型知识蒸馏建模为交互式模仿学习，提出广义知识蒸馏 GKD：在学生自生成在策略序列上利用教师 token 级概率与灵活散度（Forward/Reverse KL 与 JSD）学习，消除暴露偏差并支持与 RLHF/RLAIF 联合优化。"
+original: ../../sources/papers/rcl_awesome_wam_ref_8432892bf821930fe230_on-policy-distillation-of-language-model.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_8432892bf821930fe230_on-policy-distillation-of-language-model.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_8432892bf821930fe230_on-policy-distillation-of-language-model.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # On-Policy Distillation of Language Models
@@ -41,17 +42,6 @@ sources:
 - **直击自回归蒸馏的「暴露偏差（Exposure Bias）」**：传统 Supervised KD 与 SeqKD 只在固定真值或教师生成序列上训练，推理时学生一旦自回归生成出偏差前缀，便会因分布失配触发级联错误；在策略 GKD 让学生「从自己犯下的错误中即时获得教师 logit 纠偏」。
 - **解决小容量学生的「模式覆盖幻觉」**：前向 KL（mean-seeking）强迫小模型覆盖教师分布全支撑集，导致高温度采样下产生低质量或幻觉词；GKD 引入反向 KL 与 $\text{JSD}(\beta)$（mode-seeking），使有限容量学生专注学好教师高概率主模式。
 - **零摩擦融合 RLHF / RLAIF 以缓解「对齐税」**：当存在不可微序列奖励（如事实一致性 NLI 分数）时，在策略 GKD 可直接替代「向初始策略 KL 约束」，把策略正则化锚定到更大教师模型，在提升奖励的同时放大核心任务能力。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 170/564 |
-| 分组 | Foundational work |
-| 出处 | ICLR 2024 |
-| 作者 | Rishabh Agarwal*, Nino Vieillard*, Yongchao Zhou, Piotr Stanczyk, Sabela Ramos, Matthieu Geist, Olivier Bachem（Google DeepMind / Mila / UofT） |
-| 论文 | <https://proceedings.iclr.cc/paper_files/paper/2024/hash/5be69a584901a26c521c2b51e40a4c20-Abstract-Conference.html> |
-| 子类 / 象限 | 训练优化与蒸馏 · 模仿学习与策略对齐 |
 
 ## 核心机制（归纳）
 
@@ -91,6 +81,21 @@ flowchart LR
   - 在 **GSM8K 贪心解码（$\gamma\to 0$）**上，不同散度差距缩小且 Forward KL 表现优异；在 **WMT14** 上 **JSD(0.1)** 最优。
 - **计算开销评估（Appendix A.3）**：在 GSM8K 上，学生在线采样使训练耗时约为固定序列蒸馏的 **1.8×**（38× 小学生）、**2.0×**（12× 小学生）与 **2.2×**（3.8× 小学生）；但因为学生远小于教师，且与 RLHF/RLAIF 联用时原本就要执行学生采样，额外代价很小。
 - **对具身策略与自回归动作头启示**：对于使用自回归 token 序列输出动作的 [VLA](../methods/vla.md) 或世界模型，同样存在训练–推理暴露偏差，可用教师策略在学生自rollout前缀上提供稠密动作分布纠偏（类似 DAgger）。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 170/564 |
+| 分组 | Foundational work |
+| 出处 | ICLR 2024 |
+| 作者 | Rishabh Agarwal*, Nino Vieillard*, Yongchao Zhou, Piotr Stanczyk, Sabela Ramos, Matthieu Geist, Olivier Bachem（Google DeepMind / Mila / UofT） |
+| 论文 | <https://proceedings.iclr.cc/paper_files/paper/2024/hash/5be69a584901a26c521c2b51e40a4c20-Abstract-Conference.html> |
+| 子类 / 象限 | 训练优化与蒸馏 · 模仿学习与策略对齐 |
 
 ## 评测与指标
 

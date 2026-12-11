@@ -1,4 +1,6 @@
 # Whole-body Multi-contact Motion Control for Humanoid Robots Based on Distributed Tactile Sensors
+- **核对范围：** 已提取并核对 arXiv:2505.19580 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 > 来源归档（ingest · Robot Learning Paper Notebooks progress 待深读）
 

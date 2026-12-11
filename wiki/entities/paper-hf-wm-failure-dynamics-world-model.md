@@ -1,12 +1,30 @@
 ---
-
 type: entity
-tags: [paper, world-model, video-generation, failure-dynamics, grpo, human-video, pointflow, policy-evaluation, zju, ustc, casia, zhongguancun-academy, ningbo-eastern]
-status: complete
-updated: 2026-10-12
-arxiv: "2610.13522"
 project_id: hf-wm
-project: https://peiyantu.github.io/HF-WM/
+tags:
+  - paper
+  - world-model
+  - video-generation
+  - failure-dynamics
+  - grpo
+  - human-video
+  - pointflow
+  - policy-evaluation
+  - zju
+  - ustc
+  - casia
+  - zhongguancun-academy
+  - ningbo-eastern
+status: complete
+updated: 2026-12-10
+arxiv: "2610.13522"
+project: "https://peiyantu.github.io/HF-WM/"
+summary: "HF-WM（arXiv:2610.13522，浙大/中科院自动化所等）：微调 Cosmos 3 Nano 的动作条件世界模型，用 5 万级机器人 + 8 万级人类视频数据、相机运动补偿的稳定点流辅助分支，再以扰动动作 + GRPO 学失败动力学；FVD 14.449，RoboArena 6 策略成功率相关 r≈0.983；无公开代码。"
+original: ../../sources/papers/hf_wm_arxiv_2610_13522.md
+sources:
+  - ../../sources/blogs/wechat_embodied_station_34_papers_spatial_grounding_2026-10-12.md
+  - ../../sources/papers/hf_wm_arxiv_2610_13522.md
+  - ../../sources/sites/hf_wm_project_page.md
 related:
   - ../overview/embodied-station-34-papers-spatial-grounding-technology-map.md
   - ../tasks/manipulation.md
@@ -15,11 +33,6 @@ related:
   - ./cosmos-3.md
   - ../methods/grpo.md
   - ./paper-pi05-open-world-vla.md
-sources:
-  - ../../sources/blogs/wechat_embodied_station_34_papers_spatial_grounding_2026-10-12.md
-  - ../../sources/papers/hf_wm_arxiv_2610_13522.md
-  - ../../sources/sites/hf_wm_project_page.md
-summary: "HF-WM（arXiv:2610.13522，浙大/中科院自动化所等）：微调 Cosmos 3 Nano 的动作条件世界模型，用 5 万级机器人 + 8 万级人类视频数据、相机运动补偿的稳定点流辅助分支，再以扰动动作 + GRPO 学失败动力学；FVD 14.449，RoboArena 6 策略成功率相关 r≈0.983；无公开代码。"
 ---
 
 # HF-WM：向人类交互学习并建模失败动力学的世界模型
@@ -61,6 +74,13 @@ flowchart TB
   out --> ev["策略评估 / 测试时选动作"]
 ```
 
+## 工程实践
+
+- 复现需 Cosmos 3 Nano 权重、人机数据集（RH20T、InternData-A1、DROID、EgoDex、EPIC-Kitchens）、CoWTracker 与 Depth Anything 3 预处理。
+- 点流分支只在训练中存在，部署推理成本与基础模型相同。
+- 生成质量（FVD/PSNR）与策略评估是两种证据，需分别核对。
+- 评估链路依赖外部 VLM/GPT-5 判官，换判官要重新验证排名一致性。
+
 ## 方法
 
 - **骨干与训练：** 微调 Cosmos 3 Nano（Mixture-of-Transformers 全模态模型，见 [Cosmos 3](./cosmos-3.md)），Wan2.2 VAE，rectified-flow 目标，两阶段，8 张 A100。
@@ -75,17 +95,6 @@ flowchart TB
 - **策略评估：** 6 个 RoboArena 策略 × 90 个匹配会话（540 次），GPT-5 判成败；成功率 Pearson r≈0.983、平均偏差≈2.41 个百分点、MMRV 0.002（来自一次预测并列）、Spearman ρ≈0.956、Kendall τb≈0.929。
 - **测试时扩展（LIBERO-90）：** π0.5 每步 4 个动作块，HF-WM 预测未来、RoboMeter 打分选优；闭环成功率 27.8%→30.0%，回合长度 349.39→344.64 步。
 
-## 源码运行时序图
-
-不适用：论文与[项目页](../../sources/sites/hf_wm_project_page.md)都没有代码、权重或数据链接，截至 2026-10-12 无可对齐的仓库入口。
-
-## 工程实践
-
-- 复现需 Cosmos 3 Nano 权重、人机数据集（RH20T、InternData-A1、DROID、EgoDex、EPIC-Kitchens）、CoWTracker 与 Depth Anything 3 预处理。
-- 点流分支只在训练中存在，部署推理成本与基础模型相同。
-- 生成质量（FVD/PSNR）与策略评估是两种证据，需分别核对。
-- 评估链路依赖外部 VLM/GPT-5 判官，换判官要重新验证排名一致性。
-
 ## 结论
 
 **HF-WM 的主张是：人类视频 + 相机运动补偿点流提升生成质量，失败感知 GRPO 让世界模型能表达失败，二者合起来使其可用于策略排名。**
@@ -96,13 +105,6 @@ flowchart TB
 4. 测试时选动作的收益较小（27.8%→30.0%）。
 5. 无代码，评估依赖 GPT-5 / Gemini 作判官。
 
-## 局限与风险
-
-- **开源：** 无公开代码、权重或数据（论文、项目页均未链接）。
-- GRPO 降低了分辨率与去噪步数，rollout 保真度受影响（作者自述）；论文页无专门局限小节。
-- 评估规模：6 个策略、DROID 与 RoboArena 场景；外推到其他机器人、长时程任务未验证。
-- 失败只来自对成功轨迹的扰动，非真实失败分布；真实失败轨迹仅作评测（100 条）。
-
 ## 与其他工作对比
 
 | 对照 | 读法 |
@@ -112,6 +114,17 @@ flowchart TB
 | [生成式世界模型](../methods/generative-world-models.md) | 方法族 |
 | [π0.5](./paper-pi05-open-world-vla.md) | 测试时扩展中被评估/选动作的策略 |
 | OSCAR / Kinema4D / Ctrl-World | 视频生成表中的强基线 |
+
+
+## 源码运行时序图
+
+不适用：论文与[项目页](../../sources/sites/hf_wm_project_page.md)都没有代码、权重或数据链接，截至 2026-10-12 无可对齐的仓库入口。
+## 局限与风险
+
+- **开源：** 无公开代码、权重或数据（论文、项目页均未链接）。
+- GRPO 降低了分辨率与去噪步数，rollout 保真度受影响（作者自述）；论文页无专门局限小节。
+- 评估规模：6 个策略、DROID 与 RoboArena 场景；外推到其他机器人、长时程任务未验证。
+- 失败只来自对成功轨迹的扰动，非真实失败分布；真实失败轨迹仅作评测（100 条）。
 
 ## 关联页面
 

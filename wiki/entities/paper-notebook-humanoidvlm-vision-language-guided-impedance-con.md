@@ -3,9 +3,12 @@ type: entity
 tags: [paper, humanoid-paper-notebooks, humanoid, manipulation, impedance-control, vlm, rag, contact-rich, unitree]
 status: complete
 updated: 2026-12-10
-original: ../../sources/papers/humanoid_pnb_humanoidvlm-vision-language-guided-impedance-con.md
 arxiv: "2601.14874"
 venue: "HRI 2026 (Late-Breaking Report)"
+summary: "HumanoidVLM 把\"挑阻抗参数 + 选抓取角\"这件老靠手调的事，外包给一个轻量管线：VLM 看一眼第一视角图把任务和物体说出来 → FAISS-RAG 从两个小数据库（9 个任务 + 9 个物体）里查出实验验证过的 stiffness/damping 与手指角→ 直接喂给 G1 的任务空间阻抗控制器，让接触富集的人形操作\"软硬合适\"。14 个测试场景命中率 93%。"
+original: ../../sources/papers/humanoid_pnb_humanoidvlm-vision-language-guided-impedance-con.md
+sources:
+  - ../../sources/papers/humanoid_pnb_humanoidvlm-vision-language-guided-impedance-con.md
 related:
   - ../overview/paper-notebook-category-06-manipulation.md
   - ../overview/humanoid-paper-notebooks-index.md
@@ -14,9 +17,6 @@ related:
   - ../concepts/llm-robotics-control-interfaces.md
   - ./paper-notebook-safehumanoid-vlm-rag-driven-control-of-upper-bod.md
   - ../methods/tactile-impedance-control.md
-sources:
-  - ../../sources/papers/humanoid_pnb_humanoidvlm-vision-language-guided-impedance-con.md
-summary: "HumanoidVLM 把\"挑阻抗参数 + 选抓取角\"这件老靠手调的事，外包给一个轻量管线：VLM 看一眼第一视角图把任务和物体说出来 → FAISS-RAG 从两个小数据库（9 个任务 + 9 个物体）里查出实验验证过的 stiffness/damping 与手指角→ 直接喂给 G1 的任务空间阻抗控制器，让接触富集的人形操作\"软硬合适\"。14 个测试场景命中率 93%。"
 ---
 
 # HumanoidVLM
@@ -75,6 +75,14 @@ flowchart LR
 2. **两级检索**：标签经 MiniLM 嵌入，FAISS 先检索阻抗条目（K、D），再以「场景描述 + 标签」检索夹爪闭合角。
 3. **执行**：任务空间笛卡尔质量–弹簧–阻尼模型生成柔顺的末端参考轨迹，经 IK 转为关节目标，由 G1 自带位置控制器执行；虚拟力 F = K·e + D·ė 作为接触力代理。
 
+## 工程实践
+
+- 部署分两级异步协作：外部 RTX 4090 工作站运行 4-bit Molmo-7B 分层问答与 all-MiniLM + FAISS 两级数据库（9 任务阻抗参数 / 9 物体夹爪闭合角）检索，机载 PC 以 50 Hz 运行任务空间阻抗控制生成关节参考。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -85,7 +93,6 @@ flowchart LR
 | 源码 | **未开源**：论文与 arXiv 页未给出代码链接（正文链接的 Hugging Face 页面为所用的 Molmo-7B 与 MiniLM 公共模型），截至 2026-09-28 未见项目页 |
 
 ## 实验与评测
-
 
 **设置**：Unitree G1（双 1-DoF 夹爪、头部 RealSense）；任务空间阻抗控制器在机载 PC 上 50 Hz 运行，VLM–RAG 管线在外部 RTX 4090 工作站。VLM 为 Molmo-7B-O（4-bit），通过一串是 / 否视觉问答推断任务；标签经 all-MiniLM-L6-v2 嵌入后，用 FAISS 分两级检索：先检索阻抗条目，再把场景描述与任务标签拼接检索夹爪角。数据库为两个 JSON：9 个任务的阻抗参数（每任务试多组、取最稳定柔顺的一组）+ 9 类物体的夹爪闭合角。
 
@@ -121,10 +128,6 @@ flowchart LR
 - 适用边界由数据库覆盖决定：任务或物体落在 9+9 之外时管线没有外推机制，这是最直接的失败模式。
 - 定位是接触富集人形操作里替代手调参数的**轻量管线**，价值在工程可用而非方法新颖；执行侧 z 向误差 1–3.5 cm、虚拟力随增益一致变化，但没有实测接触力验证。
 
-## 工程实践
-
-- 部署分两级异步协作：外部 RTX 4090 工作站运行 4-bit Molmo-7B 分层问答与 all-MiniLM + FAISS 两级数据库（9 任务阻抗参数 / 9 物体夹爪闭合角）检索，机载 PC 以 50 Hz 运行任务空间阻抗控制生成关节参考。
-
 ## 局限与风险
 
 - **评估规模小**：14 张测试图、9 类任务，论文结论节也提醒结果应在有限规模下解读。
@@ -134,7 +137,7 @@ flowchart LR
 - **遮挡敏感**：唯一的检索失败来自目标被部分遮挡。
 - **开源边界**：未见代码；源码运行时序图 **不适用**。
 
-## 关联页面：与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-06-manipulation](../overview/paper-notebook-category-06-manipulation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

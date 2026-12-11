@@ -2,7 +2,14 @@
 type: method
 tags: [rl, adaptation, world-model, transformer, locomotion]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
+summary: "Any2Track 与 RGMT 代表了基于 Transformer 和世界模型的自适应运动控制范式，通过显式建模历史扰动与未来指令来实现鲁棒的轨迹跟踪。"
+original: ../../sources/papers/extreme_rgmt_arxiv_2607_20110.md
+sources:
+  - ../../sources/papers/motion_control_projects.md
+  - ../../sources/papers/motion_cerebellum_64_catalog.md
+  - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md
+  - ../../sources/papers/extreme_rgmt_arxiv_2607_20110.md
 related:
   - ../overview/humanoid-motion-cerebellum-technology-map.md
   - ../overview/motion-cerebellum-category-04-wbt-base.md
@@ -11,16 +18,43 @@ related:
   - ../concepts/domain-randomization.md
   - ../entities/paper-extreme-rgmt.md
   - ../entities/paper-hrl-stack-14-robust-and-generalized-humanoid-moti.md
-sources:
-  - ../../sources/papers/motion_control_projects.md
-  - ../../sources/papers/motion_cerebellum_64_catalog.md
-  - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md
-summary: "Any2Track 与 RGMT 代表了基于 Transformer 和世界模型的自适应运动控制范式，通过显式建模历史扰动与未来指令来实现鲁棒的轨迹跟踪。"
 ---
 
 # Any2Track & RGMT: 增强型自适应与时序建模
 
 在复杂的人形机器人控制任务（如多步动作模仿或动态越障）中，传统的单帧马尔可夫决策过程 (MDP) 往往不足以捕捉环境的非平稳性（如地面滑移、外力扰动）。**Any2Track** 与 **RGMT** 代表了通过引入 Transformer 和世界模型来增强策略自适应能力的先进技术路线。
+
+## 一句话定义
+
+**Any2Track & RGMT: 增强型自适应与时序建模**：Any2Track 与 RGMT 代表了基于 Transformer 和世界模型的自适应运动控制范式，通过显式建模历史扰动与未来指令来实现鲁棒的轨迹跟踪。
+
+## 英文缩写速查
+
+| 缩写 | 英文全称 | 简要说明 |
+|------|----------|----------|
+| MDP | Markov Decision Process | 状态–动作–奖励–转移的标准序贯决策建模框架 |
+| RL | Reinforcement Learning | 通过与环境交互最大化长期回报来学习策略的范式 |
+| RGMT | Robust and Generalized Humanoid Motion Tracking | 动力学条件聚合参考命令的通用全身跟踪器 |
+| Extreme-RGMT | Extreme Robust and Generalized Motion Tracking | RGMT 的两阶段高动态持续学习扩展 |
+
+## 为什么重要
+
+- **研究与工程定位：** Any2Track 与 RGMT 代表了基于 Transformer 和世界模型的自适应运动控制范式，通过显式建模历史扰动与未来指令来实现鲁棒的轨迹跟踪。
+- **知识网络作用：** 补充同类方法、系统边界与选型证据，支撑下游控制器或系统集成设计。
+
+## 核心机制
+
+Any2Track 与 RGMT 代表了基于 Transformer 和世界模型的自适应运动控制范式，通过显式建模历史扰动与未来指令来实现鲁棒的轨迹跟踪。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## RGMT: 基于 Transformer 的 Actor 网络
 
@@ -86,21 +120,9 @@ Any2Track 采用了一种自适应缩放的残差映射方式，提高动作的�
 
 同作者线的 [Extreme-RGMT](../entities/paper-extreme-rgmt.md)（arXiv:2607.20110）保留动力学条件参考聚合，并加强分支出编码与 FSQ；Stage II 用 **PACE**（已掌握集 consolidation + 困难集 acquisition）与 **STAR**（高优势片段重采样）扩展空翻等技能，同时尽量保住 generalist 跟踪。选型时：要抗扰参考选择看 RGMT/Any2Track；要「同一策略覆盖高动态 + 脏在线 MoCap」看 Extreme-RGMT（截至 2026-07-23 **未开源**）。
 
-## 英文缩写速查
+## 局限
 
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| MDP | Markov Decision Process | 状态–动作–奖励–转移的标准序贯决策建模框架 |
-| RL | Reinforcement Learning | 通过与环境交互最大化长期回报来学习策略的范式 |
-| RGMT | Robust and Generalized Humanoid Motion Tracking | 动力学条件聚合参考命令的通用全身跟踪器 |
-| Extreme-RGMT | Extreme Robust and Generalized Motion Tracking | RGMT 的两阶段高动态持续学习扩展 |
-
-## 参考来源
-
-- [sources/papers/motion_control_projects.md](../../sources/papers/motion_control_projects.md) — 飞书公开文档《开源运动控制项目》总结。
-- [RGMT 项目主页](https://zeonsunlightyu.github.io/RGMT.github.io/)
-- [Any2Track 项目主页](https://zzk273.github.io/Any2Track/)
-- [Extreme-RGMT 论文归档](../../sources/papers/extreme_rgmt_arxiv_2607_20110.md)
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 
@@ -110,3 +132,18 @@ Any2Track 采用了一种自适应缩放的残差映射方式，提高动作的�
 - [RGMT 论文实体](../entities/paper-hrl-stack-14-robust-and-generalized-humanoid-moti.md) — 42 篇栈策展页。
 - [Switch](./switch-framework.md) — 引入了增强技能图与缓冲节点，彻底解决了 Any2Track 在处理大跨度动作切换时的失稳问题。
 - [Domain Randomization](../concepts/domain-randomization.md) — 历史编码器本质上是在线识别被随机化的环境参数。
+
+## 参考来源
+
+- [sources/papers/motion_control_projects.md](../../sources/papers/motion_control_projects.md) — 飞书公开文档《开源运动控制项目》总结。
+- [RGMT 项目主页](https://zeonsunlightyu.github.io/RGMT.github.io/)
+- [Any2Track 项目主页](https://zzk273.github.io/Any2Track/)
+- [Extreme-RGMT 论文归档](../../sources/papers/extreme_rgmt_arxiv_2607_20110.md)
+- [motion_cerebellum_64_catalog](../../sources/papers/motion_cerebellum_64_catalog.md)
+- [wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey](../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md)
+
+## 继续阅读
+
+- [humanoid-motion-cerebellum-technology-map](../overview/humanoid-motion-cerebellum-technology-map.md)
+- [motion-cerebellum-category-04-wbt-base](../overview/motion-cerebellum-category-04-wbt-base.md)
+- [model-based-rl](./model-based-rl.md)

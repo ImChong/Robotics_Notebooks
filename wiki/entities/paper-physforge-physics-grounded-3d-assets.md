@@ -1,20 +1,13 @@
 ---
-
 type: entity
-tags:
-  - paper
-  - 3d-generation
-  - vision-language-model
-  - diffusion
-  - simulation
-  - embodied-ai
-  - dataset
-  - articulated-objects
-  - hku
+tags: [paper, 3d-generation, vision-language-model, diffusion, simulation, embodied-ai, dataset, articulated-objects, hku]
 status: complete
 updated: 2026-12-10
-original: ../../sources/papers/physforge_arxiv_2605_05163.md
 arxiv: "2605.05163"
+summary: "PhysForge（arXiv:2605.05163）：VLM 生成分层物理蓝图 + KineVoxel Injection 协同扩散合成仿真就绪关节 3D 资产；PhysDB 约 15 万四档物理标注；报告在 PhysXNet / PhysDB / PartObjaverse-Tiny 等与操作仿真、游戏引擎导入相关的评测与演示。"
+original: ../../sources/papers/physforge_arxiv_2605_05163.md
+sources:
+  - ../../sources/papers/physforge_arxiv_2605_05163.md
 related:
   - ../concepts/sim2real.md
   - ./articraft.md
@@ -24,9 +17,6 @@ related:
   - ./paper-diffgi.md
   - ./paper-gator.md
   - ../tasks/manipulation.md
-sources:
-  - ../../sources/papers/physforge_arxiv_2605_05163.md
-summary: "PhysForge（arXiv:2605.05163）：VLM 生成分层物理蓝图 + KineVoxel Injection 协同扩散合成仿真就绪关节 3D 资产；PhysDB 约 15 万四档物理标注；报告在 PhysXNet / PhysDB / PartObjaverse-Tiny 等与操作仿真、游戏引擎导入相关的评测与演示。"
 ---
 
 # PhysForge（Physics-Grounded 3D Assets for Interactive Virtual Worlds）
@@ -51,6 +41,18 @@ summary: "PhysForge（arXiv:2605.05163）：VLM 生成分层物理蓝图 + KineV
 - **数据引擎视角：** 交互式虚拟世界与机器人操作仿真都受限于 **高质量、可关节、带物理字段** 的资产供给；论文将问题从「好看」推进到 **功能 plausible + simulation-ready**。
 - **分工明确：** **VLM** 擅长 **结构/语义/离散物理属性** 与 **部件分解消歧**；**扩散头** 负责 **连续关节参数** 的精细回归；**KVI** 给出二者在同一去噪框架内的 **耦合接口**。
 - **可对照工程路线：** 与 **程序化 agent + SDK** 生成（如 [Articraft](./articraft.md)）、**VLM + RLE 体素统一三类物理对象**（如 [PhysX-Omni](./physx-omni.md)）形成 **学习式端到端** vs **符号程序 + 验证闭环** vs **PhysX 系 sim-ready 统一生成** 的对照谱系。
+
+## 方法栈
+
+见上文 **核心结构** 与 **流程总览**（`###` 小节）；完整机制与模块分工以原文为准。
+
+## 工程实践
+
+- 基于单视图图像经 VLM 物理蓝图预测与 KineVoxel 扩散生成可直接导出带运动学关节与碰撞属性的 URDF 资产，用于 SAPIEN 或 RoboTwin 操作仿真集成；实际部署前仍需人工抽检轴线精度。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 核心结构
 
@@ -85,9 +87,18 @@ flowchart LR
 - 定位对照：与 [Articraft](./articraft.md) 的 Agent + SDK 程序化路线、[PhysX-Omni](./physx-omni.md) 的 sim-ready 统一生成，构成「学习式端到端 vs 符号程序 + 验证闭环 vs PhysX 系统一生成」的谱系。
 - 本页正文侧重方法结构与知识库交叉引用；定量表格与 ablation 见原文 PDF。
 
-## 工程实践
+## 实验与评测
 
-- 基于单视图图像经 VLM 物理蓝图预测与 KineVoxel 扩散生成可直接导出带运动学关节与碰撞属性的 URDF 资产，用于 SAPIEN 或 RoboTwin 操作仿真集成；实际部署前仍需人工抽检轴线精度。
+- 量化指标、消融与 sim2real / 实机结果见 **原文 PDF** 与 [参考来源](#参考来源)；本页正文侧重方法结构与知识库交叉引用。
+
+## 与其他工作对比
+
+- 正文已给出与相邻路线 / baseline 的 **定性对照**；定量表格与 ablation 见原文（[参考来源](#参考来源)）。
+
+## 数据与就绪度速查
+
+- **许可证：** PhysDB 源自 Objaverse 等，研究用途；商用以官方页面 / 源数据许可为准。
+- **重定向就绪度：** 生成 **关节化 sim-ready** 资产（含运动学 / affordance），可导出 URDF 导入仿真适配。
 
 ## 局限与风险：常见误区或局限
 
@@ -108,23 +119,6 @@ flowchart LR
 - [GATOR](./paper-gator.md) — 从多视图场景图像重建有纹理、保留场景位姿的物体；与 PhysForge 的单视图可关节资产生成目标互补。
 
 - [机器人仿真场景生成](../methods/robot-simulation-scene-generation.md)：对照场景、资产与可运行性检查。
-
-## 方法栈
-
-见上文 **核心结构** 与 **流程总览**（`###` 小节）；完整机制与模块分工以原文为准。
-
-## 实验与评测
-
-- 量化指标、消融与 sim2real / 实机结果见 **原文 PDF** 与 [参考来源](#参考来源)；本页正文侧重方法结构与知识库交叉引用。
-
-## 与其他工作对比
-
-- 正文已给出与相邻路线 / baseline 的 **定性对照**；定量表格与 ablation 见原文（[参考来源](#参考来源)）。
-
-## 数据与就绪度速查
-
-- **许可证：** PhysDB 源自 Objaverse 等，研究用途；商用以官方页面 / 源数据许可为准。
-- **重定向就绪度：** 生成 **关节化 sim-ready** 资产（含运动学 / affordance），可导出 URDF 导入仿真适配。
 
 ## 参考来源
 

@@ -1,4 +1,6 @@
 # Decoupling Intention from Trajectory: A Representational Deduction Framework for World Action Models
+- **核对范围：** arXiv:2608.06994 官方页面已撤稿（withdrawn），无公开 PDF 或 HTML 正文可核对；仅保留既有摘要记录。
+- **通读：** 未完成
 
 > 来源归档（RCL Awesome World-Action Models · ``docs/PAPERS.md`` / ``data/papers.json``）
 

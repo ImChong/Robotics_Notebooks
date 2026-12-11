@@ -1,19 +1,19 @@
 ---
-
 type: entity
 tags: [paper, egocentric, ego-survey, embodied-ai, meta]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 venue: "2026 · 项目"
-code: https://e3c-videogen.github.io/
+code: "https://e3c-videogen.github.io/"
 summary: "3D 环境记忆 + ego/exo 人体姿态控制的第一视角视频生成，服务可推演的世界片段而非短视频观感。"
-related:
-  - ../overview/ego-9-papers-technology-map.md
-  - ../overview/ego-category-04-ego-exo-fusion.md
+original: ../../sources/papers/ego_survey_09_e3c.md
 sources:
   - ../../sources/papers/ego_survey_09_e3c.md
   - ../../sources/blogs/wechat_embodied_ai_lab_ego_9_papers_survey.md
   - ../../sources/papers/ego_9_papers_catalog.md
+related:
+  - ../overview/ego-9-papers-technology-map.md
+  - ../overview/ego-category-04-ego-exo-fusion.md
 ---
 
 # E³C
@@ -35,15 +35,6 @@ sources:
 
 - E³C 讨论的是可控第一视角视频生成。它的关键词有三个：3D environmental memory、ego human control、exo human control。
 - 这篇让我比较在意的是，第一视角视频生成不能只追求画面像。Ego 视频里相机和身体绑定，视角变化快，遮挡多，人的动作还经常只露出一部分。如果没有 3D 环境记忆，生成视频很容易在空间上漂。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 09/9 |
-| 分组 | 04 Ego+Exo |
-| 出处 | 2026 · 项目 |
-| 论文/项目 | <https://e3c-videogen.github.io/> |
 
 ## 核心机制（归纳）
 
@@ -69,6 +60,21 @@ flowchart LR
     D --> E["保持场景、动作与物体变化一致的未来推演"]
 ```
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 09/9 |
+| 分组 | 04 Ego+Exo |
+| 出处 | 2026 · 项目 |
+| 论文/项目 | <https://e3c-videogen.github.io/> |
+
 ## 结论
 
 **E³C 把第一视角视频生成的评判标准从「画面像不像」改成「空间稳不稳」：3D 环境记忆存在的理由，是让生成的未来可被推演，而不是好看。**
@@ -78,16 +84,20 @@ flowchart LR
 - 放到机器人语境里，这条标准直接对应世界模型的可用性：想象出的未来必须保持 **场景结构、身体动作与物体变化** 的一致，观感达标不等于可推演。
 - 边界：本页为策展编译，量化 benchmark 与消融以原文 / 项目页为准；Ego 视频仍须经重建、对齐、重定向与物理过滤才能变成策略数据。
 
-## 常见误区
-
-1. Ego 视频不会天然等于机器人策略数据；须经过重建、对齐、重定向与物理过滤。
-
 ## 实验与评测
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [ego-9-papers-technology-map](../overview/ego-9-papers-technology-map.md)、[ego-category-04-ego-exo-fusion](../overview/ego-category-04-ego-exo-fusion.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 常见误区与局限
+
+1. Ego 视频不会天然等于机器人策略数据；须经过重建、对齐、重定向与物理过滤。
+
+## 关联页面
 
 - 技术地图：[ego-9-papers-technology-map.md](../overview/ego-9-papers-technology-map.md)
 - 分类 hub：[ego-category-04-ego-exo-fusion.md](../overview/ego-category-04-ego-exo-fusion.md)

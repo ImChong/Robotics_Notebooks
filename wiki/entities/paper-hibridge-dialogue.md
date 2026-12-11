@@ -1,10 +1,15 @@
 ---
 type: entity
-tags: ['paper', 'hri', 'dialogue', 'bayesian']
+tags: [paper, hri, dialogue, bayesian]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2609.08678"
 venue: "arXiv 2026"
+summary: "HiBRIDGE（arXiv:2609.08678）：层级贝叶斯神经网络表达群体对话中「对谁说话/说什么」的不确定性；离线+在线+实时群体交互。"
+original: ../../sources/papers/hibridge_dialogue_arxiv_2609_08678.md
+sources:
+  - ../../sources/papers/hibridge_dialogue_arxiv_2609_08678.md
+  - ../../sources/blogs/wechat_embodied_station_visual_focus_10_papers_2026-09-09.md
 related:
   - ../overview/visual-focus-data-efficiency-10-papers-technology-map.md
   - ../methods/imitation-learning.md
@@ -12,10 +17,6 @@ related:
   - ../concepts/bayesian-belief-analysis.md
   - ../concepts/llm-robotics-control-interfaces.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
-sources:
-  - ../../sources/papers/hibridge_dialogue_arxiv_2609_08678.md
-  - ../../sources/blogs/wechat_embodied_station_visual_focus_10_papers_2026-09-09.md
-summary: "HiBRIDGE（arXiv:2609.08678）：层级贝叶斯神经网络表达群体对话中「对谁说话/说什么」的不确定性；离线+在线+实时群体交互。"
 ---
 
 # HiBRIDGE
@@ -56,6 +57,16 @@ flowchart TD
 
 图依据：论文 §4.1–4.4 / Fig.3、Fig.4、Algorithm 1
 
+## 核心原理
+
+- 覆盖离线标注、在线评价、实时群体交互三阶段
+- 决策树代理解释贝叶斯预测
+- 公众号列 GitHub 链 404（2026-09-09 复核），按待核实处理
+
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
+
 ## 核心信息
 
 | 项 | 内容 |
@@ -63,16 +74,6 @@ flowchart TD
 | **arXiv** | [2609.08678](https://arxiv.org/abs/2609.08678) |
 | **开源** | **待核实** |
 | **项目/代码** | [https://github.com/Massimilianonigro/HiBridge](https://github.com/Massimilianonigro/HiBridge) |
-
-## 核心原理
-
-- 覆盖离线标注、在线评价、实时群体交互三阶段
-- 决策树代理解释贝叶斯预测
-- 公众号列 GitHub 链 404（2026-09-09 复核），按待核实处理
-
-## 源码运行时序图
-
-**不适用（官方可运行代码尚未发布或待核实）。** 截至 2026-09-09 以项目页/公众号链为准。
 
 ## 实验与评测
 
@@ -98,6 +99,14 @@ flowchart TD
 1. **真影响：** 见核心原理 bullets。
 2. **次要代价：** 预印本/待开源项需独立复现验证。
 3. **部署读法：** 待核实 — 先读 README 或项目页再接真机/智能体栈。
+
+
+## 源码运行时序图
+
+**不适用（官方可运行代码尚未发布或待核实）。** 截至 2026-09-09 以项目页/公众号链为准。
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 

@@ -3,10 +3,12 @@ type: entity
 project_id: proactive-conversation-opener-cco
 tags: [paper, social-robot, hri, proactive-dialogue, dataset, slm, lora, tcs-research]
 status: complete
-updated: 2026-11-10
+updated: 2026-12-10
 arxiv: "2611.09906"
-code: https://github.com/mohit-nathani1/conversation-opener-dataset
-original:
+code: "https://github.com/mohit-nathani1/conversation-opener-dataset"
+summary: "How to start a conversation proactively?（arXiv:2611.09906，TCS Research）：用用户特质/状态、环境、触发事件四类变量构成结构化语境，构建 2,487 条合成数据集 CCO，QLoRA 微调 3B~4B 小模型生成单句主动开场白；三裁判平均好开场白占比最高 83.61%，对 grok-4-1-fast 成对胜 337/482；仅文本指标与 LLM 裁判，无真人或机器人实验。"
+original: ../../sources/papers/proactive-conversation-opener-cco_arxiv_2611_09906.md
+sources:
   - ../../sources/papers/proactive-conversation-opener-cco_arxiv_2611_09906.md
 related:
   - ./paper-realcompanion.md
@@ -15,9 +17,6 @@ related:
   - ./paper-hibridge-dialogue.md
   - ../concepts/llm-robotics-control-interfaces.md
   - ../concepts/embodied-fm-latency-generalization-tradeoff.md
-sources:
-  - ../../sources/papers/proactive-conversation-opener-cco_arxiv_2611_09906.md
-summary: "How to start a conversation proactively?（arXiv:2611.09906，TCS Research）：用用户特质/状态、环境、触发事件四类变量构成结构化语境，构建 2,487 条合成数据集 CCO，QLoRA 微调 3B~4B 小模型生成单句主动开场白；三裁判平均好开场白占比最高 83.61%，对 grok-4-1-fast 成对胜 337/482；仅文本指标与 LLM 裁判，无真人或机器人实验。"
 ---
 
 # How to start a conversation proactively?（CCO 主动开场白）
@@ -83,6 +82,16 @@ flowchart LR
 - 三个指令模型：llama-3.2-3b-instruct、gemma-3-4b-it、phi-3.5-mini-instruct；QLoRA（4 bit），LoRA 加在 key projection 层；按验证集 loss 早停；三者优化设置相同。
 - 输入为「指令加 key-value 对」的线性化纯文本，不改模型结构。
 
+## 工程实践
+
+- 训练成本低：单卡 RTX 4090（原文写 16 GB VRAM）即可完成 QLoRA 微调（§V-E）；论文未给学习率、LoRA rank、epoch、batch size，复现需自行补齐或查仓库（仓库 README 只描述数据集，未核实训练代码）。
+- 接口建议（我的读法）：把感知模块输出整理成 schema 的 key-value，再交给本地 SLM；论文明确这一感知到变量的环节尚未实现（§VII-B）。
+- 数据：仓库提供 `cco_dataset.json`（README 称合并了三个 split；本页未下载核对，许可证未核实）。
+
+### 源码运行时序图
+
+**不适用**：官方入口 https://github.com/mohit-nathani1/conversation-opener-dataset 经核查仅包含项目静态主页或占位说明，未提供可独立运行的训练/推理代码入口。
+
 ## 实验结果（作者报告，未复现）
 
 | 评测 | 结果 | 出处 |
@@ -110,12 +119,6 @@ flowchart LR
 2. 微调 gemma-3-4b-it 三裁判平均「好」占比 83.61，高于 grok-4-1-fast 的 70.44；成对比较胜 337/482（表 III、表 IV）。
 3. 单卡 RTX 4090 即可 QLoRA 微调，适合本地部署的低时延与隐私诉求（§I、§V-E）。
 4. 证据只来自合成数据与 LLM 裁判，GPT-5-mini 兼任数据生成与评审，真人偏好、多轮对话与「何时开口」均未验证。
-
-## 工程实践
-
-- 训练成本低：单卡 RTX 4090（原文写 16 GB VRAM）即可完成 QLoRA 微调（§V-E）；论文未给学习率、LoRA rank、epoch、batch size，复现需自行补齐或查仓库（仓库 README 只描述数据集，未核实训练代码）。
-- 接口建议（我的读法）：把感知模块输出整理成 schema 的 key-value，再交给本地 SLM；论文明确这一感知到变量的环节尚未实现（§VII-B）。
-- 数据：仓库提供 `cco_dataset.json`（README 称合并了三个 split；本页未下载核对，许可证未核实）。
 
 ## 局限
 

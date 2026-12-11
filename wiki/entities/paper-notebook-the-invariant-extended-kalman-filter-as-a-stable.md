@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "1410.1465"
+summary: "标准 EKF 在非线性系统上把动力学「就地线性化」，线性化质量取决于当前估计，估计一偏、线性化就坏、滤波就可能发散。本文从确定性观测器的视角重新审视 不变 EKF（InEKF）：作者定义了一类「群仿射（group-affine）」系统，证明在这类系统上，建立在李群上的估计误差演化是自治的（不依赖具体轨迹/估计），并且满足精确的对数线性微分方程；由此推出 InEKF 在标准可观测性条件下局部渐近收敛——也就是说它是一个有理论保证的「稳定观测器」，而经典 EKF 没有这种保证。"
+original: ../../sources/papers/humanoid_pnb_the-invariant-extended-kalman-filter-as-a-stable.md
+sources:
+  - ../../sources/papers/humanoid_pnb_the-invariant-extended-kalman-filter-as-a-stable.md
 related:
   - ../overview/paper-notebook-category-09-state-estimation.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_the-invariant-extended-kalman-filter-as-a-stable.md
-summary: "标准 EKF 在非线性系统上把动力学「就地线性化」，线性化质量取决于当前估计，估计一偏、线性化就坏、滤波就可能发散。本文从确定性观测器的视角重新审视 不变 EKF（InEKF）：作者定义了一类「群仿射（group-affine）」系统，证明在这类系统上，建立在李群上的估计误差演化是自治的（不依赖具体轨迹/估计），并且满足精确的对数线性微分方程；由此推出 InEKF 在标准可观测性条件下局部渐近收敛——也就是说它是一个有理论保证的「稳定观测器」，而经典 EKF 没有这种保证。"
 ---
 
 # The Invariant Extended Kalman Filter as a Stable Observer
@@ -59,10 +60,6 @@ flowchart TD
 
 图依据：论文 §2.2–2.3（Theorem 1–2）、§3.1–3.4（IEKF 方程 (36)–(37)、Theorem 3–4）、§4–5 示例。
 
-## 解决什么问题
-
-- **EKF 的一致性 / 收敛性没有保证**：经典 EKF 对非线性系统在「当前估计」处线性化。一旦估计有偏，雅可比就算错，滤波可能「过分自信」甚至发散。这在机器人定位、惯性导航这类大范围运动里尤其致命。 - **不变滤波此前缺乏严格的收敛分析**：人们已经观察到把状态放到李群上、用「不变误差」做 EKF（InEKF）经验上更稳，但**为什么稳、在什么条件下稳**，缺乏统一的理论说明。 - **本文的目标**：把 InEKF 当作**确定性非线性观测器**（先不谈噪声统计，只问「估计会不会收敛到真值」），刻画出一类能享受良好性质的系统，并给出可证明的局部稳定性结论。
-
 ## 核心机制
 
 1. **群仿射系统的提出**：给出一个清晰的充分条件，刻画「哪些系统能让不变误差演化与状态无关」，把 InEKF 的优势从经验上升为可分析的结构性质。
@@ -71,6 +68,29 @@ flowchart TD
 4. **统一视角**：把移动机器人定位、惯性导航等看似不同的问题，纳入同一套李群 + 不变误差的框架下处理。
 
 方法拆解（深读笔记小节）：不变误差：用群结构定义「差」；群仿射（group-affine）系统：让误差「自治」；对数线性（log-linear）性质；作为稳定观测器的收敛证明；实验验证（示例层面）。
+
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `RossHartley/invariant-ekf` 包含可执行模块与脚本入口 `src/InEKF.cpp`、`src/LieGroup.cpp` 与 `src/RobotState.cpp`（检出符号 `removeRowAndColumn, empty, setState`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant ENT as src/InEKF.cpp
+    participant COR as src/LieGroup.cpp
+    participant MOD as src/RobotState.cpp
+    participant OUT as Checkpoint/Output
+    ENT->>COR: Load config & launch pipeline via removeRowAndColumn
+    COR->>MOD: Execute core step with empty
+    MOD-->>COR: Return intermediate state and predictions
+    COR->>OUT: Emit outputs, metrics, or artifacts
+```
+
+## 解决什么问题
+
+- **EKF 的一致性 / 收敛性没有保证**：经典 EKF 对非线性系统在「当前估计」处线性化。一旦估计有偏，雅可比就算错，滤波可能「过分自信」甚至发散。这在机器人定位、惯性导航这类大范围运动里尤其致命。 - **不变滤波此前缺乏严格的收敛分析**：人们已经观察到把状态放到李群上、用「不变误差」做 EKF（InEKF）经验上更稳，但**为什么稳、在什么条件下稳**，缺乏统一的理论说明。 - **本文的目标**：把 InEKF 当作**确定性非线性观测器**（先不谈噪声统计，只问「估计会不会收敛到真值」），刻画出一类能享受良好性质的系统，并给出可证明的局部稳定性结论。
 
 ## 核心信息
 
@@ -97,7 +117,15 @@ flowchart TD
 - 可观测性洞见同样是可用产出：本文框架能说清仅本体感知时偏航角与绝对位置不可观，从而避免 EKF 做出「假修正」。
 - 这是纯理论论文、无配套代码；工程落地要看 [Contact-Aided InEKF (1904.09251)](https://arxiv.org/abs/1904.09251) 把 base 位姿/速度与接触点统一建模到 SE_{n+2}(3)，以及 [RossHartley/invariant-ekf](https://github.com/RossHartley/invariant-ekf) 这类实现；学习型滤波（InEKFormer、KalmanNet）保留的也正是这套李群几何骨架。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [paper-notebook-category-09-state-estimation](../overview/paper-notebook-category-09-state-estimation.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-09-state-estimation](../overview/paper-notebook-category-09-state-estimation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

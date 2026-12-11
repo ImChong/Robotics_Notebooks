@@ -2,17 +2,18 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, locomotion, gait-analysis]
 status: complete
-updated: 2026-11-06
+updated: 2026-12-10
 arxiv: "2602.21666"
+summary: "GDAF 提出一个与控制器无关、面向生物力学的评估框架，把\"人形机器人走路像不像人\"拆成波形相似度 + 双侧对称性 + 能量学行为三类指标，在 0.5–1.85 m/s 共 28 个速度档对一个 SOTA RL 人形控制器进行扫描，量化结论是：视觉上像人，生物力学上仍系统性偏离。"
+original: ../../sources/papers/humanoid_pnb_biomechanical-comparisons-reveal-divergence-of-h.md
+sources:
+  - ../../sources/papers/humanoid_pnb_biomechanical-comparisons-reveal-divergence-of-h.md
 related:
   - ../overview/paper-notebook-category-05-locomotion.md
   - ../overview/humanoid-paper-notebooks-index.md
   - ../concepts/gait-generation.md
   - ../concepts/reward-design.md
   - ../concepts/sim2real.md
-sources:
-  - ../../sources/papers/humanoid_pnb_biomechanical-comparisons-reveal-divergence-of-h.md
-summary: "GDAF 提出一个与控制器无关、面向生物力学的评估框架，把\"人形机器人走路像不像人\"拆成波形相似度 + 双侧对称性 + 能量学行为三类指标，在 0.5–1.85 m/s 共 28 个速度档对一个 SOTA RL 人形控制器进行扫描，量化结论是：视觉上像人，生物力学上仍系统性偏离。"
 ---
 
 # Biomechanical Comparisons Reveal Divergence of Human and Humanoid Gaits
@@ -92,16 +93,6 @@ flowchart TD
 
 图依据：论文 §II-A（数据获取与处理）、§II-B（GDAF 三阶段）。
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 分类 | 05_Locomotion |
-| 论文 | Feng, Jin, Hu, Chen（Zhejiang University / Westlake University / NIMTE CAS）；arXiv 2602.21666v1，2026-02-25 |
-| 深读笔记 | <https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/05_Locomotion/Biomechanical_Comparisons_Reveal_Divergence_of_Human_and_Humanoid_Gaits/Biomechanical_Comparisons_Reveal_Divergence_of_Human_and_Humanoid_Gaits.html> |
-| arXiv | <https://arxiv.org/abs/2602.21666> |
-| 数据与代码 | 论文与 arXiv 摘要页均写 "will be made publicly available upon acceptance"，截至入库日（2026-11-06）未查到可公开访问的数据或代码链接 |
-
 ## 工程实践
 
 | 环节 | 要点 |
@@ -114,6 +105,20 @@ flowchart TD
 | 优化信号 | 论文建议把远端关节 SI、双侧功对称性作为训练正则或策略选择指标，并可用对称损失或镜像数据增强来显式约束（属作者建议，未在本文中实验验证） |
 | 开源状态（步骤 2.5） | 未找到项目页；arXiv 摘要页与论文均写"录用后公开"，截至入库日未列 GitHub 或数据集 URL，归类为 **宣称将开源 / 未列链接** |
 | 源码运行时序图 | **不适用**（论文称代码与数据录用后公开，入库时未找到可运行的官方仓库，无法对齐运行入口） |
+
+### 源码运行时序图
+
+**不适用**：官方入口 https://github.com/fengluying/GDAF 经核查仅包含项目静态主页或占位说明，未提供可独立运行的训练/推理代码入口。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 分类 | 05_Locomotion |
+| 论文 | Feng, Jin, Hu, Chen（Zhejiang University / Westlake University / NIMTE CAS）；arXiv 2602.21666v1，2026-02-25 |
+| 深读笔记 | <https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/05_Locomotion/Biomechanical_Comparisons_Reveal_Divergence_of_Human_and_Humanoid_Gaits/Biomechanical_Comparisons_Reveal_Divergence_of_Human_and_Humanoid_Gaits.html> |
+| arXiv | <https://arxiv.org/abs/2602.21666> |
+| 数据与代码 | 论文与 arXiv 摘要页均写 "will be made publicly available upon acceptance"，截至入库日（2026-11-06）未查到可公开访问的数据或代码链接 |
 
 ## 实验与评测
 
@@ -162,7 +167,7 @@ $C_v^{GDAF}$ 随速度下降，作者据此称步态质量随速度单调改善�
 - **复现风险**：控制器为专有代码，数据与 GDAF 代码仅承诺录用后公开；截至入库日无法独立复现机器人侧数据。
 - **误读风险**：SI 与 $A^W$ 的分母取人类参考值，读者需理解其相对尺度；$C_v^{GDAF}$ 越低越好，并非"越像人越高"。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-05-locomotion](../overview/paper-notebook-category-05-locomotion.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

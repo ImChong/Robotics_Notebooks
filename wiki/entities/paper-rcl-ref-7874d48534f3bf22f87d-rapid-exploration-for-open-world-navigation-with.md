@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 venue: "CoRL 2021"
 summary: "RCL Awesome WAM 清单收录（Foundational work）；细节以原文 PDF / 项目页为准。"
+original: ../../sources/papers/rcl_awesome_wam_ref_7874d48534f3bf22f87d_rapid-exploration-for-open-world-navigat.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_7874d48534f3bf22f87d_rapid-exploration-for-open-world-navigat.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_7874d48534f3bf22f87d_rapid-exploration-for-open-world-navigat.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # Rapid Exploration for Open-World Navigation with Latent Goal Models
@@ -40,17 +41,6 @@ RCL Awesome WAM 清单收录（Foundational work）；细节以原文 PDF / 项�
 - RCL Awesome WAM 清单收录（Foundational work）；细节以原文 PDF / 项目页为准。
 - 想横向对照同一分组的其他工作，可以从 [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 逐条展开。
 - 顺着列表实体 [Awesome World-Action Models](paper-rcl-wam-robot-learning-control-survey.md) 与站内 WAM / VLA 方法页，可以接回对应的学习主线。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 175/564 |
-| 分组 | Foundational work |
-| 出处 | CoRL 2021 |
-| 论文 | <https://proceedings.mlr.press/v164/shah22a.html> |
-| 项目页 | <https://sites.google.com/view/recon-robot> |
-| 子类 / 象限 | 动作策略基础 · 理论与规划 · 不适用 |
 
 ## 核心机制（归纳）
 
@@ -92,6 +82,23 @@ flowchart TD
 
 关于目标条件控制、拓扑记忆与世界模型，可参见站内 [World Action Models（WAM）](../concepts/world-action-models.md) 与 [generative-world-models.md](../methods/generative-world-models.md)。
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 175/564 |
+| 分组 | Foundational work |
+| 出处 | CoRL 2021 |
+| 论文 | <https://proceedings.mlr.press/v164/shah22a.html> |
+| 项目页 | <https://sites.google.com/view/recon-robot> |
+| 子类 / 象限 | 动作策略基础 · 理论与规划 · 不适用 |
+
 ## 评测与指标
 
 - **实机平台与评测环境**：部署于搭载 NVIDIA Jetson TX2 和前向 170° RGB 相机的 **Clearpath Jackal UGV**（仅离线采集时用 GPS/2D 激光雷达做安全保护，推理完全纯视觉）；在 **8 个全新真实户外/半开放环境**（停车场、郊区住宅区、人行道、食堂等，累计超 **100 小时**实机测试，目标距起点最远达 **80 m**）对比 6 个强基线（均在同一 20 小时离线数据预训练并在线微调）。
@@ -116,7 +123,7 @@ flowchart TD
 - **小样本实机自适应优势**：相比需百万步仿真微调的在线 RL（如 PPO+RND）或密集建图方法（ANS），RECON 利用 20 小时离线先验与几分钟在线微调即可在未知户外环境实现 0.92 SCT。
 - **局限性**：当前探索决策按固定置信度/前沿计数启发式切换，尚未显式建模信息价值（value of information）以进一步优化复杂分支环境中的探索收益。
 
-## 常见误区
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

@@ -1,20 +1,14 @@
 ---
 type: entity
 project_id: grasping-the-future
-tags:
-  - paper
-  - manipulation
-  - flow-matching
-  - hand-object-interaction
-  - human-video
-  - retargeting
-  - uw
-  - jhu
-  - skild-ai
-  - unc-chapel-hill
+tags: [paper, manipulation, flow-matching, hand-object-interaction, human-video, retargeting, uw, jhu, skild-ai, unc-chapel-hill]
 status: complete
-updated: 2026-11-11
+updated: 2026-12-10
 arxiv: "2611.12879"
+summary: "Grasping-the-Future（arXiv:2611.12879，UW 等）：掩码时空补全 + 流匹配的统一模型，联合预测 3D 手（腕/指）与物体运动；用 6.2 万条自互联网视频重建的轨迹作监督；预测经 SPIDER 在仿真灵巧手上复现率 73.8%，不等于闭环操作成功。"
+original: ../../sources/papers/grasping-the-future_arxiv_2611_12879.md
+sources:
+  - ../../sources/papers/grasping-the-future_arxiv_2611_12879.md
 related:
   - ../concepts/flow-matching-embodied-policy.md
   - ../concepts/diffusion-model.md
@@ -24,11 +18,6 @@ related:
   - ../methods/imitation-learning.md
   - ../entities/paper-acrossdex-bimanual-dexterous-human-motion-pretraining.md
   - ../entities/molmo-motion.md
-sources:
-  - ../../sources/papers/grasping-the-future_arxiv_2611_12879.md
-original:
-  - ../../sources/papers/grasping-the-future_arxiv_2611_12879.md
-summary: "Grasping-the-Future（arXiv:2611.12879，UW 等）：掩码时空补全 + 流匹配的统一模型，联合预测 3D 手（腕/指）与物体运动；用 6.2 万条自互联网视频重建的轨迹作监督；预测经 SPIDER 在仿真灵巧手上复现率 73.8%，不等于闭环操作成功。"
 ---
 
 # Grasping the Future（arXiv:2611.12879）
@@ -80,6 +69,31 @@ flowchart LR
 - **附加损失（§3.3）：** 附着损失（指尖距表面 ≤5 mm 的接触帧）与 M=3 样本的能量分数损失。
 - **视频提取（§3.4，Appendix B）：** Molmo 2 / SAM 3 / WiLoR / SAM 3D / MoGe / MegaSaM 估计，CoTracker3 + 束调整，联合优化，多重质检；约 12% 候选保留。
 
+## 工程实践
+
+- 规模：103.3M 可训练参数 + 12.7M 冻结（Uni3D、LitePT 等编码器），16×H100 训练约两天，40,000 步（Appendix A，Table 4）。
+- 训练采样含课程：视频提取数据占比前 20,000 步约 23.5%，之后线性降到 2%，让末期聚焦更准的标注数据（Appendix A）。
+- 提取算力：约 2.8 GPU 分钟 / 候选 clip，61 万候选 clip 约 28,700 H100 小时（Appendix B.3）。
+- 重定向：运动学重定向 → 加 SPIDER 抓取预备 → SPIDER 动态优化，对应成功率 14.6% / 43.7% / 73.8%（§4.3，Fig. 5）。成功判据：物体全程被移动，位置误差 <100 mm 且旋转误差 <0.5 rad（均值）。
+- 开源状态：§4.1 承诺发布代码与数据；项目页 Code / Model / Data 均为 soon，截至 2026-11-11 无仓库地址，故本页不写 `code:`。
+
+### 源码运行时序图
+
+官方仓库 `RustinS/grasping-the-future` 提供基准运行与评测脚本 `gtf/eval/run_eval.py`、`robotics/evaluate.py` 与 `gtf/model/flow/inference.py`（检出入口符号 `merge_shards, config, generate`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as gtf/eval/run_eval.py
+    participant HARN as robotics/evaluate.py
+    participant AGT as gtf/model/flow/inference.py
+    participant MET as torch
+    RUN->>HARN: Load benchmark manifest and task suite via merge_shards
+    HARN->>AGT: Dispatch task observation and query config
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
+
 ## 评测与实验结果
 
 **基准（§4.1，Appendix C）：** 331 个五秒窗口，256 个来自标注数据集、75 个来自互联网视频（后者以论文自己提取的轨迹为参照，不是独立真值）；观察 0.5 s、生成 4.5 s，每个输入采样 20 条。指标为手 / 物体位置的 ADE、FDE（mm），以及多样本能量分数（ES）；接触质量另用接触 F1 与指尖误差（Appendix D）。
@@ -108,14 +122,6 @@ flowchart LR
 2. 多样本能量分数下比已发布预测器低 16–37%，但单样本未来预测不稳定优于静止基线（§4.2）。
 3. 关系 token 与附着损失改善接触，但抓取帧仍以 detached / slipping 为主（Table 10）。
 4. 局限：训练与部分评测参照来自含误差的自动提取；重定向只在仿真、103 条已筛选样例上验证，没有闭环策略或真机实验。
-
-## 工程实践
-
-- 规模：103.3M 可训练参数 + 12.7M 冻结（Uni3D、LitePT 等编码器），16×H100 训练约两天，40,000 步（Appendix A，Table 4）。
-- 训练采样含课程：视频提取数据占比前 20,000 步约 23.5%，之后线性降到 2%，让末期聚焦更准的标注数据（Appendix A）。
-- 提取算力：约 2.8 GPU 分钟 / 候选 clip，61 万候选 clip 约 28,700 H100 小时（Appendix B.3）。
-- 重定向：运动学重定向 → 加 SPIDER 抓取预备 → SPIDER 动态优化，对应成功率 14.6% / 43.7% / 73.8%（§4.3，Fig. 5）。成功判据：物体全程被移动，位置误差 <100 mm 且旋转误差 <0.5 rad（均值）。
-- 开源状态：§4.1 承诺发布代码与数据；项目页 Code / Model / Data 均为 soon，截至 2026-11-11 无仓库地址，故本页不写 `code:`。
 
 ## 与文章说法的核对
 

@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "Reinforcement Learning Journal"
 summary: "RLC 2024 论文：系统对比引导式稠密奖励与每步 -1 的最短时间（Minimum-Time）稀疏奖励，发现最短时间策略在仿真与真机到达速度提升 2–3× 且停驻更稳，并提出「初始策略在 20K 步内至少命中目标 10 次」的超时调参启发式，在 4 台真机上 1.1–4.4 小时纯像素从零学会控制。"
+original: ../../sources/papers/rcl_awesome_wam_ref_80d04bd5d03ee6f72663_revisiting-sparse-rewards-for-goal-reach.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_80d04bd5d03ee6f72663_revisiting-sparse-rewards-for-goal-reach.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_80d04bd5d03ee6f72663_revisiting-sparse-rewards-for-goal-reach.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # Revisiting Sparse Rewards for Goal-Reaching Reinforcement Learning
@@ -44,16 +45,6 @@ sources:
 - **将「超时截断（Timeout）」从固定问题定义转化为可调探索超参**：过去认为稀疏奖励极难在真机上从零学习，本文发现只要把超时步数当作调节初始随机探索命中率的旋钮，就能在无先验示范、无稠密塑形的情况下在 1–4.5 小时内完成真机像素策略学习。
 - **顺着索引入口延伸阅读**：对照 [Awesome World-Action Models（RCL）](paper-rcl-wam-robot-learning-control-survey.md) 与 [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 的「动作策略基础 · 训练优化与蒸馏」分支。
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 作者与机构 | Gautham Vasan, Yan Wang, Fahim Shahriar, James Bergstra, Martin Jagersand, A. Rupam Mahmood（University of Alberta / Amii / Ocado Technology） |
-| 编号 / 分组 | 178/564 · Foundational work（子类：动作策略基础 · 训练优化与蒸馏） |
-| 出处 / 原文 | Reinforcement Learning Journal (RLC 2024) · <https://rlj.cs.umass.edu/2024/papers/Paper231.html> / arXiv:2407.00324v2 |
-| 开源代码 | 仿真套件：<https://github.com/gauthamvasan/rl_suite>；真机系统（ReLoD）：<https://github.com/rlai-lab/relod> |
-| 算法与网络 | 异步 SAC（`buffer=100K`, `batch=256`, `γ=0.99`, `lr=3e-4`）；4 层 CNN（32 通道 3×3）+ Spatial Softmax + 本体状态 + `[512, 512]` MLP |
-
 ## 核心机制（归纳）
 
 1. **三类目标到达任务规范对比（Table 1）**：
@@ -76,6 +67,22 @@ flowchart LR
   Probe -->|"命中 >= 10 次 (保障 Buffer>=50+ 多样成功样本)"| Train["启动异步 SAC + ReLoD (随机裁剪 + CNN Spatial Softmax, 仅 Critic 更新编码器)"]
   Train -->|"可选渐进收紧目标阈值课程"| Eval["产出更快到达且低速稳态停驻的像素控制策略"]
 ```
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：官方入口 https://github.com/gauthamvasan/rl_suite 经核查仅包含项目静态主页或占位说明，未提供可独立运行的训练/推理代码入口。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 作者与机构 | Gautham Vasan, Yan Wang, Fahim Shahriar, James Bergstra, Martin Jagersand, A. Rupam Mahmood（University of Alberta / Amii / Ocado Technology） |
+| 编号 / 分组 | 178/564 · Foundational work（子类：动作策略基础 · 训练优化与蒸馏） |
+| 出处 / 原文 | Reinforcement Learning Journal (RLC 2024) · <https://rlj.cs.umass.edu/2024/papers/Paper231.html> / arXiv:2407.00324v2 |
+| 开源代码 | 仿真套件：<https://github.com/gauthamvasan/rl_suite>；真机系统（ReLoD）：<https://github.com/rlai-lab/relod> |
+| 算法与网络 | 异步 SAC（`buffer=100K`, `batch=256`, `γ=0.99`, `lr=3e-4`）；4 层 CNN（32 通道 3×3）+ Spatial Softmax + 本体状态 + `[512, 512]` MLP |
 
 ## 评测与指标
 
@@ -111,12 +118,6 @@ flowchart LR
 | 训练初期学习速度 | 快（每步提供梯度指引） | 较快 | 较慢且早期方差较大，依赖合适超时参数 |
 | 最终策略质量 | 易因速度约束缺失在目标周边震荡或偏慢 | 依赖重标注目标分布 | **最优**：天然对齐最短时间与稳态停驻 |
 
-## 常见误区或局限
-
-1. **盲目沿用超长默认超时（如 1000 步 / 30 秒）**：在真机如 Franka 上将超时设为 750 步（30s）反而使初始 20K 步命中数跌至 `7.8 ± 0.87`（低于 10 次阈值），因为机器人陷入无效边界姿态无法及时重置。
-2. **仅适合「成功判据易定义且初始策略能偶发触达」的任务**：若任务极其复杂（如长程多阶段灵巧操作）使得任意合理超时下随机探索 20K 步命中次数仍接近 0，纯靠 $-1$ 稀疏奖励与超时调优仍需结合课程学习、示范或探索机制。
-3. **经验时长未计入硬件复位与充电时间**：Table 2 统计的 1.11–4.44 小时为纯交互经验时间，实际真机实验还需叠加重定位、电池充电与人工看护耗时（全论文累计约 200 小时真机使用）。
-
 ## 结论
 
 **在目标到达任务中，用每步 $-1$ 的最短时间稀疏奖励取代手工稠密塑形并非「退而求其次的折中」，而是能以更低设计成本同时获得更快到达速度与更稳停驻质量的更优目标函数。**
@@ -125,6 +126,12 @@ flowchart LR
 2. **部署前先跑 20K 步初始策略做「可学性体检」**：把 `Time Limit` 当作算法求解参数来调节，确保 $\mathcal{N}(0, 1)$ 初始策略在 20K 步内至少命中目标 **10 次**，再启动正式训练。
 3. **视觉编码器只吃 Critic 梯度 + Spatial Softmax**：配合随机裁剪增强与 ReLoD 异步系统，无需外部预训练数据即可在 1–4.5 小时内完成真机像素策略从零收敛。
 4. **需要高精度收敛时叠加阈值课程**：训练中逐步收紧成功判定阈值（如缩小目标像素占比要求），即可无缝衔接高精度视觉伺服。
+
+## 常见误区或局限
+
+1. **盲目沿用超长默认超时（如 1000 步 / 30 秒）**：在真机如 Franka 上将超时设为 750 步（30s）反而使初始 20K 步命中数跌至 `7.8 ± 0.87`（低于 10 次阈值），因为机器人陷入无效边界姿态无法及时重置。
+2. **仅适合「成功判据易定义且初始策略能偶发触达」的任务**：若任务极其复杂（如长程多阶段灵巧操作）使得任意合理超时下随机探索 20K 步命中次数仍接近 0，纯靠 $-1$ 稀疏奖励与超时调优仍需结合课程学习、示范或探索机制。
+3. **经验时长未计入硬件复位与充电时间**：Table 2 统计的 1.11–4.44 小时为纯交互经验时间，实际真机实验还需叠加重定位、电池充电与人工看护耗时（全论文累计约 200 小时真机使用）。
 
 ## 关联页面
 

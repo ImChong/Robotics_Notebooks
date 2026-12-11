@@ -1,12 +1,17 @@
 ---
 type: entity
+project_id: hifun
 tags: [paper, dexterous-manipulation, hierarchical-rl, human-in-the-loop, dmp, real-world-rl, sharpa-hand, xhand, corl-2026]
 status: complete
-updated: 2026-10-15
-project_id: hifun
+updated: 2026-12-10
 arxiv: "2610.19518"
-project: https://hly-123.github.io/HiFun/
-code: https://github.com/Hly-123/HiFun-code
+project: "https://hly-123.github.io/HiFun/"
+code: "https://github.com/Hly-123/HiFun-code"
+summary: "HiFun（arXiv:2610.19518）：分层真机 RL 框架，功能手部技能负责精确接触、臂手协调策略负责手臂与技能激活，结合人工接管与 DMP 增广；6 个真机任务、两种灵巧手，约 1 小时在线训练平均 98.3%；项目页标注代码待发布（CoRL 2026）。"
+original: ../../sources/papers/hifun_arxiv_2610_19518.md
+sources:
+  - ../../sources/papers/hifun_arxiv_2610_19518.md
+  - ../../sources/raw/wechat_embodied_station_robot_31_papers_2026-10-15.md
 related:
   - ../methods/hil-hybrid-imitation-learning.md
   - ../methods/dmp.md
@@ -16,15 +21,15 @@ related:
   - ../methods/diffusion-policy.md
   - ../concepts/contact-rich-manipulation.md
   - ../tasks/manipulation.md
-sources:
-  - ../../sources/papers/hifun_arxiv_2610_19518.md
-  - ../../sources/raw/wechat_embodied_station_robot_31_papers_2026-10-15.md
-summary: "HiFun（arXiv:2610.19518）：分层真机 RL 框架，功能手部技能负责精确接触、臂手协调策略负责手臂与技能激活，结合人工接管与 DMP 增广；6 个真机任务、两种灵巧手，约 1 小时在线训练平均 98.3%；项目页标注代码待发布（CoRL 2026）。"
 ---
 
 # HiFun：功能性灵巧操作的分层学习框架
 
 **HiFun 把灵巧手操作拆成两层：先在真机上学习精确接触的手部技能，再学习手臂运动与何时触发该技能，并用人工接管与运动基元增广提高真机学习效率。**
+
+## 一句话定义
+
+**HiFun：功能性灵巧操作的分层学习框架**：HiFun（arXiv:2610.19518）：分层真机 RL 框架，功能手部技能负责精确接触、臂手协调策略负责手臂与技能激活，结合人工接管与 DMP 增广；6 个真机任务、两种灵巧手，约 1 小时在线训练平均 98.3%；项目页标注代码待发布（CoRL 2026）。
 
 ## 英文缩写速查
 
@@ -38,18 +43,6 @@ summary: "HiFun（arXiv:2610.19518）：分层真机 RL 框架，功能手部技
 ## 为什么重要
 
 功能性灵巧操作（如握持电钻、取回细长工具、移液）需要精确接触、臂手协同与错误恢复。接触动力学很难在仿真中准确复现，因此学习需要在真机上进行；但完整的臂手示范采集代价高、噪声大，微小偏差就会导致打滑或过早施力。HiFun 的设计目标是把学习负担拆开，让真机学习在约一小时内见效。
-
-## 核心信息
-
-| 项目 | 内容 |
-|------|------|
-| arXiv | [2610.19518](https://arxiv.org/abs/2610.19518)（cs.RO） |
-| 作者 | Linyi Huang, Guowei Huai, Weibin Liu, Shulong Jiang, Ping Tan, Weixuan Zhang, Hui Zhang, Jie Song |
-| 机构 | 未核实（arXiv 摘要页未列作者单位） |
-| 数据/平台 | 真机：两种灵巧手——Sharpa 手与 XHand；6 个任务（Sharpa：Power-Drill Actuation、Angle-Spreader Retrieval、Thin-Handle Retrieval、Power-Drill Bit Removal；XHand：Pipette Dispensing、Thin-Shaft Tool Retrieval） |
-| 开源状态 | **待发布**（2026-10-15 核查：项目页标注代码 "Coming soon"；仓库 Hly-123/HiFun-code 目前只含 assets 与 README，无 LICENSE，无训练或运行脚本；项目页未列数据集或权重） |
-| 会议 | 项目页标注 Accepted to CoRL 2026 |
-| 项目页 | <https://hly-123.github.io/HiFun/> |
 
 ## 核心原理
 
@@ -76,6 +69,22 @@ flowchart LR
 - **训练时间（平均）：** DMP rollout 收集约 18.8 分钟；在线人在回路微调约 46.2 分钟，上限 1 小时；BC/DP 的遥操作示范采集约 95.0 分钟。
 - **调试指标：** 按任务记录成功率、接触恢复次数与接管频率；论文以每任务 50 次试验计算成功率。
 - **源码运行时序图：** **不适用**（官方仓库只有占位内容，代码标注 "Coming soon"，无可运行入口）。
+
+### 源码运行时序图
+
+**不适用**：官方入口 https://github.com/Hly-123/HiFun-code 经核查仅包含项目静态主页或占位说明，未提供可独立运行的训练/推理代码入口。
+
+## 核心信息
+
+| 项目 | 内容 |
+|------|------|
+| arXiv | [2610.19518](https://arxiv.org/abs/2610.19518)（cs.RO） |
+| 作者 | Linyi Huang, Guowei Huai, Weibin Liu, Shulong Jiang, Ping Tan, Weixuan Zhang, Hui Zhang, Jie Song |
+| 机构 | 未核实（arXiv 摘要页未列作者单位） |
+| 数据/平台 | 真机：两种灵巧手——Sharpa 手与 XHand；6 个任务（Sharpa：Power-Drill Actuation、Angle-Spreader Retrieval、Thin-Handle Retrieval、Power-Drill Bit Removal；XHand：Pipette Dispensing、Thin-Shaft Tool Retrieval） |
+| 开源状态 | **待发布**（2026-10-15 核查：项目页标注代码 "Coming soon"；仓库 Hly-123/HiFun-code 目前只含 assets 与 README，无 LICENSE，无训练或运行脚本；项目页未列数据集或权重） |
+| 会议 | 项目页标注 Accepted to CoRL 2026 |
+| 项目页 | <https://hly-123.github.io/HiFun/> |
 
 ## 实验与评测
 

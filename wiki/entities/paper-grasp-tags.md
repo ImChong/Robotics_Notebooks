@@ -1,13 +1,13 @@
 ---
 type: entity
-title: "Grasp-TAGS"
 project_id: grasp-tags
-arxiv: "2611.09864"
 tags: [paper, loco-manipulation, grasp, rl, ppo, quadruped, university-of-minnesota]
 status: complete
-updated: 2026-11-10
+updated: 2026-12-10
+arxiv: "2611.09864"
 summary: "Grasp-TAGS（arXiv:2611.09864）：在 Isaac Lab 中用 PPO 训练多抓点条件化的层级搬运策略，再把评论家蒸馏成只看候选抓点与目标位姿的小网络，接触前挑出对该目标下游效用最高的初始抓点；八种合成物体的仿真重排平均成功率 89.84%。"
-original:
+original: ../../sources/papers/grasp-tags_arxiv_2611_09864.md
+sources:
   - ../../sources/papers/grasp-tags_arxiv_2611_09864.md
 related:
   - ../tasks/loco-manipulation.md
@@ -18,8 +18,7 @@ related:
   - ../methods/grasp-pose-estimation.md
   - ./isaac-lab.md
   - ./rsl-rl.md
-sources:
-  - ../../sources/papers/grasp-tags_arxiv_2611_09864.md
+title: Grasp-TAGS
 ---
 
 # Grasp-TAGS（arXiv:2611.09864）
@@ -82,6 +81,10 @@ flowchart TD
 - **评估口径：** 成功 = 平面位置误差小于 0.1 m 且关键点角误差小于 10 度；关键点用包围盒八个角点并用 Kabsch-Umeyama 对齐估计角度（第 V 节）。
 - **基线：** PPO_i（每个抓点单训一个策略）、PPO_g+Random（统一策略加随机抓点）、完整 Grasp-TAGS（第 V 节）。
 - **复现状态：** 论文与项目页均未列代码仓库，入库日（2026-11-10）未核实到公开代码，`code:` 字段因此留空。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 实验结果（作者报告，仿真）
 

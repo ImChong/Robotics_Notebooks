@@ -1,4 +1,6 @@
 # 近五年《Science Robotics》中国顶尖高校机器人研究盘点
+- **核对范围：** 已通读仓库本地原始抓取正文（sources/raw/wechat_shenlan_scirobotics_china_top3_2026-07-02/），核对原文架构与结论。
+- **通读：** 已完成
 
 > 来源归档（blog / 微信公众号）
 

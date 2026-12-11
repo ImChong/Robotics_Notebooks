@@ -4,13 +4,13 @@ tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
 status: complete
 updated: 2026-12-10
 arxiv: "2505.23708"
+summary: "AMOR：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
+original: ../../sources/papers/humanoid_pnb_amor-adaptive-character-control-through-multi-ob.md
+sources:
+  - ../../sources/papers/humanoid_pnb_amor-adaptive-character-control-through-multi-ob.md
 related:
   - ../overview/paper-notebook-category-13-physics-based-animation.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_amor-adaptive-character-control-through-multi-ob.md
-summary: "AMOR：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
-original: ../../sources/papers/humanoid_pnb_amor-adaptive-character-control-through-multi-ob.md
 ---
 
 # AMOR
@@ -61,6 +61,15 @@ flowchart LR
 
 图依据：论文 §3 AMOR Overview、§4.2、§5、§6（Fig.2 / Fig.3）。
 
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -82,10 +91,9 @@ flowchart LR
 - 适用边界：用于按分类检索，**不可**作为该论文结论的引用来源。
 - 深读笔记完成后，本页会补上笔记链接与实质要点。
 
-## 工程实践
+## 与其他工作对比
 
-- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
-- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+- 与 [paper-notebook-category-13-physics-based-animation](../overview/paper-notebook-category-13-physics-based-animation.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
 
 ## 局限与风险
 
@@ -97,7 +105,7 @@ flowchart LR
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
 - [PPO](../methods/ppo.md) — 延伸阅读，了解策略更新的目标与约束。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类页：[paper-notebook-category-13-physics-based-animation](../overview/paper-notebook-category-13-physics-based-animation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

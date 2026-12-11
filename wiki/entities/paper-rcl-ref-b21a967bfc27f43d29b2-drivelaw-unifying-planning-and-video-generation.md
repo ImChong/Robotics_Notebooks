@@ -2,10 +2,15 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 venue: "CVPR 2026"
-code: https://github.com/xiaomi-research/drivelaw
+code: "https://github.com/xiaomi-research/drivelaw"
 summary: "RCL Awesome WAM 清单收录（WAMs）；细节以原文 PDF / 项目页为准。"
+original: ../../sources/papers/rcl_awesome_wam_ref_b21a967bfc27f43d29b2_drivelaw-unifying-planning-and-video-gen.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_b21a967bfc27f43d29b2_drivelaw-unifying-planning-and-video-gen.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -13,10 +18,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_b21a967bfc27f43d29b2_drivelaw-unifying-planning-and-video-gen.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # DriveLaW
@@ -41,17 +42,6 @@ RCL Awesome WAM 清单收录（WAMs）；细节以原文 PDF / 项目页为准�
 - RCL Awesome WAM 清单收录（WAMs）；细节以原文 PDF / 项目页为准。
 - 想横向对照同一分组的其他工作，可以从 [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 逐条展开。
 - 顺着列表实体 [Awesome World-Action Models](paper-rcl-wam-robot-learning-control-survey.md) 与站内 WAM / VLA 方法页，可以接回对应的学习主线。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 322/564 |
-| 分组 | WAMs |
-| 出处 | CVPR 2026 |
-| 论文 | <https://openaccess.thecvf.com/content/CVPR2026/html/Xia_DriveLaW_Unifying_Planning_and_Video_Generation_in_a_Latent_Driving_CVPR_2026_paper.html> |
-| 代码/项目 | <https://github.com/xiaomi-research/drivelaw> |
-| 子类 / 象限 | 自动驾驶 · 视觉规划与IDM · Q4 · Dual-system × IDM |
 
 ## 核心机制（归纳）
 
@@ -86,6 +76,36 @@ flowchart LR
   ADiT -->|"5-Step Flow Matching + Action Decoder"| TrajOut["Future Trajectory (4s at 2 Hz)"]
 ```
 
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `xiaomi-research/drivelaw` 提供模型推理/评测/部署入口 `DriveLaW-Video/Infer/diffusers/examples/research_projects/onnxruntime/text_to_image/train_text_to_image.py`、`DriveLaW-Video/Infer/diffusers/examples/research_projects/onnxruntime/unconditional_image_generation/train_unconditional.py` 与 `DriveLaW-Video/Train/scripts/run_pipeline.py`（代码检出 `log_validation, parse_args, typer_unpacker`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as DriveLaW-Video/Infer/diffusers/examples/research
+    participant SRV as DriveLaW-Video/Infer/diffusers/examples/research
+    participant MOD as DriveLaW-Video/Train/scripts/run_pipeline.py
+    participant ROB as accelerate
+    CLI->>SRV: Start policy runner via log_validation
+    ROB->>SRV: Send multi-view image, state, and task instruction
+    SRV->>MOD: Forward world/action model parse_args
+    MOD-->>ROB: Return denoised / decoded action chunk for closed-loop step
+```
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 322/564 |
+| 分组 | WAMs |
+| 出处 | CVPR 2026 |
+| 论文 | <https://openaccess.thecvf.com/content/CVPR2026/html/Xia_DriveLaW_Unifying_Planning_and_Video_Generation_in_a_Latent_Driving_CVPR_2026_paper.html> |
+| 代码/项目 | <https://github.com/xiaomi-research/drivelaw> |
+| 子类 / 象限 | 自动驾驶 · 视觉规划与IDM · Q4 · Dual-system × IDM |
+
 ## 评测与指标
 
 - **视频生成质量（nuScenes val，Table 1）**：单视角未来视频生成取得 **FID 4.6** 与 **FVD 81.3**，对比先前最佳方法 Vista（FID 6.9 / FVD 89.4）与 Epona（FID 7.5 / FVD 82.8），FID 降低 33.3%、FVD 降低 1.8%（详见 [原文](https://openaccess.thecvf.com/content/CVPR2026/html/Xia_DriveLaW_Unifying_Planning_and_Video_Generation_in_a_Latent_Driving_CVPR_2026_paper.html)）。
@@ -108,7 +128,7 @@ flowchart LR
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

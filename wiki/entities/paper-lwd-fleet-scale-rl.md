@@ -1,17 +1,14 @@
 ---
 type: entity
 project_id: lwd-fleet-scale-rl
-tags:
-  - paper
-  - vla
-  - rl
-  - fleet
-  - agibot
-  - shanghai-innovation-institute
+tags: [paper, vla, rl, fleet, agibot, shanghai-innovation-institute]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2605.00416"
+summary: "LWD（arXiv:2605.00416）：16 台 AgiBot G1 双臂机器人组成机队，用 DIVL 分布式价值学习加 QAM 策略抽取，对 π0.5 式 flow VLA 做离线到在线 RL 后训练；8 个真机任务平均 0.95。"
 original: ../../sources/papers/lwd-fleet-scale-rl_arxiv_2605_00416.md
+sources:
+  - ../../sources/papers/lwd-fleet-scale-rl_arxiv_2605_00416.md
 related:
   - ../methods/vla.md
   - ../methods/reinforcement-learning.md
@@ -24,9 +21,6 @@ related:
   - ../entities/paper-pi05-open-world-vla.md
   - ../entities/paper-training-in-deployment.md
   - ../entities/paper-cel-fleet-experience.md
-sources:
-  - ../../sources/papers/lwd-fleet-scale-rl_arxiv_2605_00416.md
-summary: "LWD（arXiv:2605.00416）：16 台 AgiBot G1 双臂机器人组成机队，用 DIVL 分布式价值学习加 QAM 策略抽取，对 π0.5 式 flow VLA 做离线到在线 RL 后训练；8 个真机任务平均 0.95。"
 ---
 
 # Learning While Deploying（LWD，arXiv:2605.00416）
@@ -83,6 +77,10 @@ flowchart LR
 - **评测口径（Sec. V-A）：** 杂货任务为二值成功率；长程任务为人工按细则给的子步骤分（1 / 0.5 / 0）均值。
 - **代码：** 论文首页只给项目页，正文与附录未见代码仓库链接，本页不列 code。
 
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 评测证据与清单说法的对比核对
 
 清单（Glen Berseth 的 CoRL 2026 阅读清单，P1，RL Fine-Tuning of VLAs & Generative Policies 组，作者称摘要由 LLM 据论文摘要起草）一句话：「Fleet-scale offline-to-online RL for continual post-training of generalist VLAs from autonomous rollouts and human interventions.」
@@ -104,6 +102,12 @@ LWD 展示了机队价值学习驱动 VLA 后训练的系统能力，但均分�
 - 复现时同时检查 DIVL 价值学习、QAM 抽取与在线调度，分开计入机器人小时和训练算力。
 - 将二值成功与人工长程进度分开报告，并公开评测次数与评分协议。
 - 按任务验证自适应价值参数，避免把部分任务收益写成全面领先或持续自改进保证。
+
+## Awesome Agentic Robots 导航补充
+
+- **论文入口：** [arXiv:2605.00416](https://arxiv.org/abs/2605.00416)。
+- **项目或官方发布入口：** [项目页](https://learning-while-deploying.github.io/)。
+- **清单记录：** `survey_ax_2605_00416`；本次仅补充身份与链接，未重新通读或核验已有结论。
 
 ## 局限
 
@@ -142,9 +146,3 @@ LWD 展示了机队价值学习驱动 VLA 后训练的系统能力，但均分�
 - 项目页：<https://finch.agibot.com/research/lwd>
 - 论文引用的前序工作：QAM（arXiv:2601.14234）、SOP 在线后训练系统（arXiv:2601.03044）、π0.6*（arXiv:2511.14759）
 - [强化学习方法页](../methods/reinforcement-learning.md)
-
-## Awesome Agentic Robots 导航补充
-
-- **论文入口：** [arXiv:2605.00416](https://arxiv.org/abs/2605.00416)。
-- **项目或官方发布入口：** [项目页](https://learning-while-deploying.github.io/)。
-- **清单记录：** `survey_ax_2605_00416`；本次仅补充身份与链接，未重新通读或核验已有结论。

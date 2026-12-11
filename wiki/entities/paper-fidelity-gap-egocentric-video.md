@@ -1,22 +1,23 @@
 ---
 type: entity
+project_id: fidelity-gap-egocentric-world-model-interaction-fidelity
 tags: [paper, world-models, egocentric-video, human-object-interaction, interaction-fidelity, video-diffusion, humanoid]
 status: complete
-updated: 2026-11-06
+updated: 2026-12-10
 arxiv: "2610.12464"
-project_id: fidelity-gap-egocentric-world-model-interaction-fidelity
-project: https://fidelity-gap.github.io/
 venue: "arXiv preprint, 2026"
+project: "https://fidelity-gap.github.io/"
+summary: "Fidelity Gap（arXiv:2610.12464）：在 Cosmos 3 上研究 300–30,000 小时第一视角人类操作视频的规模效应；主体手部 SCS 易饱和而物体交互忠实度明显落后，骨架条件提升数据效率，交互区域自适应噪声仅部分抬高物体保真度上限。代码与基准尚未公开。"
+original: ../../sources/papers/fidelity_gap_arxiv_2610_12464.md
+sources:
+  - ../../sources/papers/fidelity_gap_arxiv_2610_12464.md
+  - ../../sources/sites/fidelity-gap-project.md
 related:
   - ./paper-egowm-egocentric-world-model.md
   - ./paper-1xwm-redwood-world-model.md
   - ../concepts/world-action-models.md
   - ../concepts/sim-vs-real-eval-gap.md
   - ../methods/generative-world-models.md
-sources:
-  - ../../sources/papers/fidelity_gap_arxiv_2610_12464.md
-  - ../../sources/sites/fidelity-gap-project.md
-summary: "Fidelity Gap（arXiv:2610.12464）：在 Cosmos 3 上研究 300–30,000 小时第一视角人类操作视频的规模效应；主体手部 SCS 易饱和而物体交互忠实度明显落后，骨架条件提升数据效率，交互区域自适应噪声仅部分抬高物体保真度上限。代码与基准尚未公开。"
 ---
 
 # What 30,000 Hours of Ego-centric Video Does Not Teach（Fidelity Gap）
@@ -67,6 +68,25 @@ flowchart LR
 3. **用 SCS 拆分主体与物体。** SAM 2 生成并跟踪手和每个操作物体的掩码，人工核验后，计算未来帧的掩码 IoU 均值；手、物体分别报告。LPIPS 作为画质控制指标。
 4. **把扩散监督偏向交互区域。** D4RT 点轨迹、3D 位移可靠性和手部邻域先验组成动态区域图；在这些 latent 区域提高噪声，让模型不能只复制局部外观，而需要根据上下文预测交互动态。区域损失重加权提供少量额外收益。
 
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `miccooper9/egowm` 提供模型推理/评测/部署入口 `SVD_3dof_recon_infer.py`、`SVD_3dof_scand_infer.py` 与 `SVD_3dof_tartan_infer.py`（代码检出 `retrieve_timesteps`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as SVD_3dof_recon_infer.py
+    participant SRV as SVD_3dof_scand_infer.py
+    participant MOD as SVD_3dof_tartan_infer.py
+    participant ROB as numpy
+    CLI->>SRV: Start policy runner via retrieve_timesteps
+    ROB->>SRV: Send multi-view image, state, and task instruction
+    SRV->>MOD: Forward world/action model CoreModule
+    MOD-->>ROB: Return denoised / decoded action chunk for closed-loop step
+```
+
 ## 实验与评测
 
 | 实验 | 设置 | 主要观察 |
@@ -96,14 +116,6 @@ flowchart LR
 - **训练视频：不可据此认定公开。** 论文感谢 Mecka 提供约 30k 小时人类 egocentric 视频，但没有提供本文训练数据的开放下载入口。
 - **许可：** arXiv 标注 CC BY 4.0 适用于论文文本；不能推导代码、权重或视频数据使用相同许可。
 
-## 局限与风险
-
-- 数据量和优化预算一起增长，因此曲线反映联合 scaling，不是完全隔离的数据因果效应。
-- 150 段 OOD 评测样本有限，训练与测试都来自单一采集协议；对更广的人类活动视频能否推广仍待验证。
-- 掩码跟踪的可达上限低于 1.0；SCS 衡量结构一致，不直接测量力、摩擦或可供机器人执行的接触动力学。
-- 实验针对像素生成式世界模型；是否适用于不渲染像素的 latent-predictive 模型，论文没有结论。
-- 物体交互提升是相对有限的上限移动（30k 小时下 0.527 → 0.546），不应概括为已弥合 fidelity gap。
-
 ## 与其他工作对比
 
 | 工作 | 与本研究的关系 |
@@ -112,6 +124,14 @@ flowchart LR
 | [1XWM](./paper-1xwm-redwood-world-model.md) | 同样关注预测是否能支持具身策略评估；本研究直接追踪手和物体像素结构，1XWM 更偏策略成功价值评测 |
 | [世界动作模型](../concepts/world-action-models.md) | 本文不是 WAM 策略，重点是诊断通用生成式世界模型能否模拟动作后果 |
 | [仿真评测可复现性与真实代表性](../concepts/sim-vs-real-eval-gap.md) | 本文的 SCS 体现结构保真度测量；人形仿真迁移结果仍须与真实交互区分 |
+
+## 局限与风险
+
+- 数据量和优化预算一起增长，因此曲线反映联合 scaling，不是完全隔离的数据因果效应。
+- 150 段 OOD 评测样本有限，训练与测试都来自单一采集协议；对更广的人类活动视频能否推广仍待验证。
+- 掩码跟踪的可达上限低于 1.0；SCS 衡量结构一致，不直接测量力、摩擦或可供机器人执行的接触动力学。
+- 实验针对像素生成式世界模型；是否适用于不渲染像素的 latent-predictive 模型，论文没有结论。
+- 物体交互提升是相对有限的上限移动（30k 小时下 0.527 → 0.546），不应概括为已弥合 fidelity gap。
 
 ## 关联页面
 

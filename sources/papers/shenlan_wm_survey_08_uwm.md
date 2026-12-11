@@ -1,4 +1,6 @@
 # Unified World Models (UWM)
+- **核对范围：** 已提取并核对 arXiv:2504.02792 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 > 来源归档（ingest · 深蓝世界模型 15 项目 第 08/15）
 

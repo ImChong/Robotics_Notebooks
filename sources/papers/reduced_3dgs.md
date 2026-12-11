@@ -1,4 +1,6 @@
 # Reducing the Memory Footprint of 3D Gaussian Splatting
+- **核对范围：** 已抓取并通读一手项目/官方文档网页正文（https://repo-sam.inria.fr/fungraph/reduced_3dgs/），核对主要主张、系统组成与公开说明。
+- **通读：** 已完成
 
 - **作者：** Panagiotis Papantonakis、Georgios Kopanas、Bernhard Kerbl、Alexandre Lanvin、George Drettakis
 - **机构：** Inria、Université Côte d'Azur、TU Wien

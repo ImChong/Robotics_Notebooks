@@ -1,11 +1,14 @@
 ---
 type: entity
-title: "A Study on the Effects of Finger Movements on a Humanoid Hugging Robot / 人形拥抱机器人手指运动效果研究"
 project_id: hugging-robot-finger-movements
-arxiv: "2611.02517"
 tags: [paper, humanoid, human-robot-interaction, hugging, hri-user-study]
 status: complete
-updated: 2026-11-09
+updated: 2026-12-10
+arxiv: "2611.02517"
+summary: "关西大学（Suhara、Yonezawa）：自制三自由度手臂 + 五指独立驱动的半人形拥抱机器人，两组被试内问卷实验（N=20）比较手指运动有无、同步性、次数与拥抱力度对用户心理印象的影响；4 页研讨会短文，非强化学习工作。"
+original: ../../sources/papers/hugging-robot-finger-movements_arxiv_2611_02517.md
+sources:
+  - ../../sources/papers/hugging-robot-finger-movements_arxiv_2611_02517.md
 related:
   - ../entities/paper-social-humanoid.md
   - ../entities/paper-emopose-emotion-gesture.md
@@ -13,11 +16,7 @@ related:
   - ../entities/humanoid-robot.md
   - ../concepts/tactile-sensing.md
   - ../concepts/humanoid-arm-configuration.md
-original:
-  - ../../sources/papers/hugging-robot-finger-movements_arxiv_2611_02517.md
-sources:
-  - ../../sources/papers/hugging-robot-finger-movements_arxiv_2611_02517.md
-summary: "关西大学（Suhara、Yonezawa）：自制三自由度手臂 + 五指独立驱动的半人形拥抱机器人，两组被试内问卷实验（N=20）比较手指运动有无、同步性、次数与拥抱力度对用户心理印象的影响；4 页研讨会短文，非强化学习工作。"
+title: A Study on the Effects of Finger Movements on a Humanoid Hugging Robot / 人形拥抱机器人手指运动效果研究
 ---
 
 # 人形拥抱机器人手指运动效果研究（arXiv:2611.02517）
@@ -68,6 +67,16 @@ flowchart TD
 - 手指两种驱动方式：五指同步开合（Fig. 3a）与单指独立运动（Fig. 3b）。
 - 动作用 Bottango 创作，经 Arduino Mega 上的 Bottango bootloader 执行。
 
+## 工程实践
+
+- **复现门槛低：** 全部为 3D 打印件 + 舵机 + Arduino Mega + 免费动作编排软件 Bottango（§2），但论文**未给**舵机型号、手指自由度细节、关节力矩、拥抱「弱 / 强」的具体力或角度数值、动作时序参数，也没有代码或项目页，无法按论文直接复现实验刺激。
+- **可借用的做法（本页判断，非论文结论）：** 先用 Bottango 一类关键帧工具快速构造多种手指动作，再用被试内问卷筛选；需要定量化时应补测力 / 接触传感器，并参考 [触觉感知](../concepts/tactile-sensing.md)。
+- 作者提到的设计含义（§4）：未来可能需要有意限制交互深度，并让机器人具备拒绝不当拥抱的自我保护行为。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验设计与结果
 
 ### 实验设计
@@ -109,11 +118,17 @@ flowchart TD
 
 本 wiki 中相近的人形社交交互页面有 [Social Humanoid](./paper-social-humanoid.md) 与 [EmoPose](./paper-emopose-emotion-gesture.md)，它们关注的是社交响应与情绪手势，而非身体接触中的手指动作；论文未引用或比较它们，此处仅作阅读定位。
 
-## 工程实践
+## 与周报说法的核对
 
-- **复现门槛低：** 全部为 3D 打印件 + 舵机 + Arduino Mega + 免费动作编排软件 Bottango（§2），但论文**未给**舵机型号、手指自由度细节、关节力矩、拥抱「弱 / 强」的具体力或角度数值、动作时序参数，也没有代码或项目页，无法按论文直接复现实验刺激。
-- **可借用的做法（本页判断，非论文结论）：** 先用 Bottango 一类关键帧工具快速构造多种手指动作，再用被试内问卷筛选；需要定量化时应补测力 / 接触传感器，并参考 [触觉感知](../concepts/tactile-sensing.md)。
-- 作者提到的设计含义（§4）：未来可能需要有意限制交互深度，并让机器人具备拒绝不当拥抱的自我保护行为。
+对照「具身运控lab」周报对本文的转述（二手资料，不列入 `original`）：
+
+| 周报说法 | 核对结果 |
+|----------|----------|
+| 机构：日本关西大学 | 与论文首页一致（Kansai University，Takatsuki, Osaka） |
+| 问题：拥抱机器人通常只控制手臂压力，尚不清楚手指运动如何影响触觉体验与情感评价 | 论文 §1 的说法是既有研究多关注手臂、躯干或整体柔软度与尺寸、对手指关注不足；没有「只控制手臂压力」一说，且论文测的是心理印象，不是触觉体验 |
+| 创新点：系统比较同步、异步和重复手指运动 | 大体对：实验 2 比较同步 / 异步、一次 / 多次、弱 / 强拥抱；另有实验 1 的有 / 无对比。「系统」二字偏强，规模为 N=20 的两个小实验 |
+| 重复或异步运动增强触觉感受 | 论文原话是增强用户感到的「机器人在寻求自己」的感受（Q4：A p=.033，B p=.047），并非「触觉感受」 |
+| 同步手指运动配合轻柔拥抱更容易产生被关怀感 | 仅为趋势：Q5 主效应 A p=.074、C p=.058 均不显著，摘要也用 tended to |
 
 ## 局限
 
@@ -130,18 +145,6 @@ flowchart TD
 - **实验细节缺失：** 8 个条件的呈现顺序 / 平衡化、每条件重复次数、「弱 / 强」拥抱的物理定义、统计前提检查与效应量均未报告；Likert 数据直接用 t 检验 / ANOVA。
 - **「人形」较弱：** 论文称 semi-humanoid，有三自由度手臂和五指，无脸；论文没有说明机器人是单臂还是双臂的拥抱结构，仅从 Fig. 1–2 的文字描述不能确定。
 - **研讨会短文：** 4 页，没有对比条件之外的基线（如真人拥抱、无拥抱），也没有重复实验。
-
-## 与周报说法的核对
-
-对照「具身运控lab」周报对本文的转述（二手资料，不列入 `original`）：
-
-| 周报说法 | 核对结果 |
-|----------|----------|
-| 机构：日本关西大学 | 与论文首页一致（Kansai University，Takatsuki, Osaka） |
-| 问题：拥抱机器人通常只控制手臂压力，尚不清楚手指运动如何影响触觉体验与情感评价 | 论文 §1 的说法是既有研究多关注手臂、躯干或整体柔软度与尺寸、对手指关注不足；没有「只控制手臂压力」一说，且论文测的是心理印象，不是触觉体验 |
-| 创新点：系统比较同步、异步和重复手指运动 | 大体对：实验 2 比较同步 / 异步、一次 / 多次、弱 / 强拥抱；另有实验 1 的有 / 无对比。「系统」二字偏强，规模为 N=20 的两个小实验 |
-| 重复或异步运动增强触觉感受 | 论文原话是增强用户感到的「机器人在寻求自己」的感受（Q4：A p=.033，B p=.047），并非「触觉感受」 |
-| 同步手指运动配合轻柔拥抱更容易产生被关怀感 | 仅为趋势：Q5 主效应 A p=.074、C p=.058 均不显著，摘要也用 tended to |
 
 ## 关联页面
 

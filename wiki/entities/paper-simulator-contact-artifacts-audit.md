@@ -1,14 +1,17 @@
 ---
 type: entity
 project_id: simulator-contact-artifacts-audit
-tags:
-  - paper
-  - benchmark
-  - evaluation
+tags: [paper, benchmark, evaluation]
 status: complete
-updated: 2026-11-03
+updated: 2026-12-10
 arxiv: "2610.41857"
-code: https://github.com/ALEXander22568/simuguard
+code: "https://github.com/ALEXander22568/simuguard"
+summary: "Simulator Contact Artifacts Audit（arXiv:2610.41857）：SimuGuard 记录物理步状态并重放异常，通过单参数干预定位接触碰撞错误。"
+original: ../../sources/papers/simulator_contact_artifacts_audit_arxiv_2610_41857.md
+sources:
+  - ../../sources/papers/simulator_contact_artifacts_audit_arxiv_2610_41857.md
+  - ../../sources/repos/simulator_contact_artifacts_audit.md
+  - ../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md
 related:
   - ../concepts/simulation-evaluation-infrastructure.md
   - ../methods/vla.md
@@ -16,11 +19,6 @@ related:
   - ../concepts/sim2real.md
   - ../overview/embodied-station-2026-11-03-49-papers-technology-map.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
-sources:
-  - ../../sources/papers/simulator_contact_artifacts_audit_arxiv_2610_41857.md
-  - ../../sources/repos/simulator_contact_artifacts_audit.md
-  - ../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md
-summary: "Simulator Contact Artifacts Audit（arXiv:2610.41857）：SimuGuard 记录物理步状态并重放异常，通过单参数干预定位接触碰撞错误。"
 ---
 
 # Simulator Contact Artifacts Audit（arXiv:2610.41857）
@@ -52,6 +50,28 @@ summary: "Simulator Contact Artifacts Audit（arXiv:2610.41857）：SimuGuard �
 | **要点** | SimuGuard 记录物理步状态并重放异常，通过单参数干预定位接触碰撞错误。 |
 | **文内指标** | 公众号转述：它提醒评测者先检查仿真器造成的物体弹飞，再把全部失败归因于策略。 |
 
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
+
+## 实验与评测
+
+- 公众号转述：它提醒评测者先检查仿真器造成的物体弹飞，再把全部失败归因于策略。
+- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+
+## 与其他工作对比
+
+- 横向索引见 [动作感知量化、失败定位与可验证自主：具身智能小站 11-03 期 49 篇阅读坐标](../overview/embodied-station-2026-11-03-49-papers-technology-map.md)；同 arXiv 不重复造页。
+
+## 结论
+
+**失败可能来自仿真接触伪影：它提醒评测者先检查仿真器造成的物体弹飞，再把全部失败归因于策略。**
+
+1. 开源边界：**已开源** — 仓库可达（git ls-remote）。
+2. 核心机制：SimuGuard 记录物理步状态并重放异常，通过单参数干预定位接触碰撞错误。
+3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
+
+
 ## 源码运行时序图
 
 以下为按仓库入口（`ALEXander22568/simuguard`）推断的通用运行链路；入库日仅核实仓库可达，未逐文件阅读，具体脚本名以 README 为准。
@@ -72,23 +92,9 @@ sequenceDiagram
   M-->>E: 动作 / 预测
   R-->>U: 指标与日志
 ```
+## 局限
 
-## 实验与评测
-
-- 公众号转述：它提醒评测者先检查仿真器造成的物体弹飞，再把全部失败归因于策略。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
-
-## 与其他工作对比
-
-- 横向索引见 [动作感知量化、失败定位与可验证自主：具身智能小站 11-03 期 49 篇阅读坐标](../overview/embodied-station-2026-11-03-49-papers-technology-map.md)；同 arXiv 不重复造页。
-
-## 结论
-
-**失败可能来自仿真接触伪影：它提醒评测者先检查仿真器造成的物体弹飞，再把全部失败归因于策略。**
-
-1. 开源边界：**已开源** — 仓库可达（git ls-remote）。
-2. 核心机制：SimuGuard 记录物理步状态并重放异常，通过单参数干预定位接触碰撞错误。
-3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 
@@ -104,6 +110,7 @@ sequenceDiagram
 - [simulator_contact_artifacts_audit_arxiv_2610_41857.md](../../sources/papers/simulator_contact_artifacts_audit_arxiv_2610_41857.md)
 - [wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md](../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md)
 - [arXiv:2610.41857](https://arxiv.org/abs/2610.41857)
+- [simulator_contact_artifacts_audit](../../sources/repos/simulator_contact_artifacts_audit.md)
 
 ## 推荐继续阅读
 

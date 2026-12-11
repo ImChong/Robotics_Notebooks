@@ -1,19 +1,20 @@
 ---
 type: entity
+project_id: duopra
 tags: [paper, speech-agent, full-duplex, tool-use, reinforcement-learning, human-robot-interaction]
 status: complete
-project_id: duopra
+updated: 2026-12-10
 arxiv: "2611.25773"
 project: "https://cychen2003.github.io/duopra/"
 code: "https://github.com/cyChen2003/duopra"
-updated: 2026-12-07
-original:
+summary: "Duopra 把听说控制、对用户播报和私有工具动作放在同一个流式策略中，区分未发起、发起后未执行、参数错误和任务不完整。"
+original: ../../sources/papers/duopra_arxiv_2611_25773.md
+sources:
   - ../../sources/papers/duopra_arxiv_2611_25773.md
 related:
   - ../methods/humanoid-voice-interaction.md
   - ../methods/agent-tool-use-interface.md
   - ./paper-realtime-venus.md
-summary: "Duopra 把听说控制、对用户播报和私有工具动作放在同一个流式策略中，区分未发起、发起后未执行、参数错误和任务不完整。"
 ---
 
 # Duopra：从全双工对话到全双工任务执行（Duopra: From Full-Duplex Conversation to Full-Duplex Agency）
@@ -80,6 +81,23 @@ sequenceDiagram
 把不完整的请求、动作真正执行、最终播报拆成独立日志。为验证中途纠正，可以用录音加模拟工具构造「先说 100，随即改 150」的测试，只接受最终参数；依赖前一步返回的数据必须等结果到齐。对于真实设备或业务副作用，还应在应用侧单独处理权限、幂等与用户确认，而不是从论文的模拟调用正确率推定这些已满足。
 
 本地使用公开仓库的模拟模型输出运行 `tests/test_voice_interrupt.py`，15 项全过，覆盖 WebSocket 会话、打断旧播报和尾部音频处理。这不是实际模型听说能力的验证。
+
+### 源码运行时序图
+
+官方仓库 `cyChen2003/duopra` 提供基准运行与评测脚本 `backend/runtime/deployment_model.py`、`backend/runtime/launch.py` 与 `train/duopra/runtime/engine.py`（检出入口符号 `ReleaseError, Engine, digest`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as backend/runtime/deployment_model.py
+    participant HARN as backend/runtime/launch.py
+    participant AGT as train/duopra/runtime/engine.py
+    participant MET as deployment_model
+    RUN->>HARN: Load benchmark manifest and task suite via digest
+    HARN->>AGT: Dispatch task observation and query ReleaseError
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
 
 ## 评测与对比
 

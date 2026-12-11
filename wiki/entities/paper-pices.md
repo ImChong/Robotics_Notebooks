@@ -1,24 +1,29 @@
 ---
 type: entity
+project_id: pices
 tags: [paper, vla, inference-acceleration, action-chunking, flow-matching, jetson, snu]
 status: complete
-updated: 2026-10-15
-project_id: pices
+updated: 2026-12-10
 arxiv: "2610.19656"
+summary: "PICES（arXiv:2610.19656）：训练免费的 VLA 推理加速，单次调用内用局部扰动样本的逐步敏感度联合选择动作块与执行长度；Jetson Orin/Thor 上策略推理最高 2.3× 加速并提升成功率；代码仅为匿名仓库，截至 2026-10-15 未能核实。"
+original: ../../sources/papers/pices_arxiv_2610_19656.md
+sources:
+  - ../../sources/papers/pices_arxiv_2610_19656.md
 related:
   - ../methods/action-chunking.md
   - ../methods/vla.md
   - ../concepts/receding-horizon-policy-execution.md
   - ../concepts/control-inference-frequency-decoupling.md
   - ../concepts/flow-matching-embodied-policy.md
-sources:
-  - ../../sources/papers/pices_arxiv_2610_19656.md
-summary: "PICES（arXiv:2610.19656）：训练免费的 VLA 推理加速，单次调用内用局部扰动样本的逐步敏感度联合选择动作块与执行长度；Jetson Orin/Thor 上策略推理最高 2.3× 加速并提升成功率；代码仅为匿名仓库，截至 2026-10-15 未能核实。"
 ---
 
 # PICES：扰动感知的 VLA 动作块与执行长度选择
 
 **PICES**（*Perturbation-Informed Chunk and Execution Horizon Selection*；论文 *Accelerating VLA Inference with Perturbation Informed Execution*，[arXiv:2610.19656](https://arxiv.org/abs/2610.19656)）面向动作分块 VLA：在一次策略调用中，同时比较名义动作块与其局部扰动版本的差异，据此决定每个候选块应执行多少步，并从中选出实际执行的块，以减少策略调用次数。
+
+## 一句话定义
+
+**PICES：扰动感知的 VLA 动作块与执行长度选择**：PICES（arXiv:2610.19656）：训练免费的 VLA 推理加速，单次调用内用局部扰动样本的逐步敏感度联合选择动作块与执行长度；Jetson Orin/Thor 上策略推理最高 2.3× 加速并提升成功率；代码仅为匿名仓库，截至 2026-10-15 未能核实。
 
 ## 英文缩写速查
 
@@ -35,15 +40,6 @@ summary: "PICES（arXiv:2610.19656）：训练免费的 VLA 推理加速，单�
 - **推理延迟限制了执行频率：** 动作专家每次调用都要多步去噪，论文在 Jetson 上测得的单次调用延迟处于百毫秒量级。
 - **固定 horizon 很粗糙：** 长 horizon 摊薄成本，却减少了中途修正的机会；短 horizon 则多次调用、成本高。
 - **训练免费：** 方法只在推理时改变采样与选择规则，可以叠加到已有 VLA 检查点上。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 首尔大学（SNU） |
-| **平台 / 评测** | Jetson Orin、Jetson Thor 推理延迟；仿真含 SimplerEnv–Fractal 与 LIBERO，另有真实机械臂三任务 |
-| **数据 / 模型** | 在公开 VLA 检查点上测试（流匹配动作专家，并与分块加速方法对比） |
-| **开源** | **未核实**：论文与摘要声明代码位于匿名仓库 `anonymous.4open.science/r/PICES_VLA-B1BF`；2026-10-15 访问返回 401，内容与许可证无法核对 |
 
 ## 核心原理
 
@@ -73,6 +69,19 @@ flowchart TB
 | 扰动尺度 | 扰动过大会误判稳定段，过小则区分度不足，需在验证集上扫描 |
 | 对照 | 与固定 horizon 基线、以及 sample-matched 变体同时比较，区分"加速"与"多采样"的贡献 |
 | 源码运行时序图 | **不适用**（匿名仓库本次无法访问，无法核实可运行入口） |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 首尔大学（SNU） |
+| **平台 / 评测** | Jetson Orin、Jetson Thor 推理延迟；仿真含 SimplerEnv–Fractal 与 LIBERO，另有真实机械臂三任务 |
+| **数据 / 模型** | 在公开 VLA 检查点上测试（流匹配动作专家，并与分块加速方法对比） |
+| **开源** | **未核实**：论文与摘要声明代码位于匿名仓库 `anonymous.4open.science/r/PICES_VLA-B1BF`；2026-10-15 访问返回 401，内容与许可证无法核对 |
 
 ## 实验与评测
 

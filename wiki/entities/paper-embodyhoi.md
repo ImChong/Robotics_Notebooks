@@ -1,25 +1,20 @@
 ---
 type: entity
-tags:
-  - paper
-  - humanoid
-  - dexterous-manipulation
-  - hand-object-interaction
-  - motion-retargeting
-  - diffusion-or-flow
-status: complete
-updated: 2026-10-22
 project_id: embodyhoi
+tags: [paper, humanoid, dexterous-manipulation, hand-object-interaction, motion-retargeting, diffusion-or-flow]
+status: complete
+updated: 2026-12-10
 arxiv: "2610.27242"
-project: https://embodyhoi.github.io/
+project: "https://embodyhoi.github.io/"
+summary: "EmbodyHOI（2026）：在冻结的 flow-matching 手-物交互生成器采样中嵌入可微 IK，使同一生成器适配 Unitree G1 与 H1-2，减少事后 retargeting 对接触的破坏。"
+original: ../../sources/papers/embodyhoi_arxiv_2610_27242.md
+sources:
+  - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md
+  - ../../sources/papers/embodyhoi_arxiv_2610_27242.md
 related:
   - ../concepts/motion-retargeting.md
   - ../overview/hub-cross-embodiment.md
   - ../concepts/world-action-models.md
-sources:
-  - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md
-  - ../../sources/papers/embodyhoi_arxiv_2610_27242.md
-summary: "EmbodyHOI（2026）：在冻结的 flow-matching 手-物交互生成器采样中嵌入可微 IK，使同一生成器适配 Unitree G1 与 H1-2，减少事后 retargeting 对接触的破坏。"
 ---
 
 # EmbodyHOI（面向人形灵巧操作的具身感知 HOI 生成）
@@ -61,6 +56,15 @@ flowchart TD
 
 图依据：论文 §III-A、§III-B、§III-C / Fig. 2、Alg. 1。
 
+## 工程实践
+
+- 代码：抓取页面未列出代码仓库；项目页包含仿真结果。
+- 复现前需要的输入：目标人形的可微 IK 模型、冻结的生成器权重（权重发布状态未核实）。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 方法与机制
 
 - 冻结 flow-matching 轨迹生成器；采样时以特定人形的可微 IK 求解器提供梯度，引导采样。
@@ -86,11 +90,6 @@ flowchart TD
 - 评价手-物交互数据时，不能只看 IK 能量或手腕误差；应同时看下游策略的训练结果。
 - 当前仅有摘要级证据（ARCTIC 数据、两款机器人），尚未核实跨数据集的泛化。
 
-## 工程实践
-
-- 代码：抓取页面未列出代码仓库；项目页包含仿真结果。
-- 复现前需要的输入：目标人形的可微 IK 模型、冻结的生成器权重（权重发布状态未核实）。
-
 ## 局限与风险
 
 - 评测范围：摘要仅提及 ARCTIC 数据与 G1、H1-2 两款机器人。
@@ -108,6 +107,7 @@ flowchart TD
 
 - [EmbodyHOI 论文来源归档](../../sources/papers/embodyhoi_arxiv_2610_27242.md)
 - [arXiv PDF](https://arxiv.org/pdf/2610.27242)：已通读方法部分（实验与附录以略读为准）：§III-A 生成器与表示、§III-B 具身感知 IK 引导（含 Alg. 1）、§III-C 重定向与策略学习；§IV 实验设定与 Q1 略读
+- [wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md)
 
 ## 推荐继续阅读
 

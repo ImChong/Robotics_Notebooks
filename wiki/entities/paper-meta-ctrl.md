@@ -1,23 +1,19 @@
 ---
 type: entity
-tags:
-  - paper
-  - llm-planning
-  - constrained-decoding
-  - ucla
-  - michigan-state
+tags: [paper, llm-planning, constrained-decoding, ucla, michigan-state]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2608.22149"
-related:
-  - ./paper-physical-agentic-ai.md
-  - ../methods/vla.md
-  - ../overview/glancewam-vla-crew-10-papers-technology-map.md
+summary: "Meta-Ctrl（arXiv:2608.22149，UCLA）：元令牌拆开语法/语义约束解码，内存 >107TB→<2GB；Llama-3-8B VH-AS 21.3→88.7；真机计划按构造合法；未开源。"
+original: ../../sources/papers/meta_ctrl_arxiv_2608_22149.md
 sources:
   - ../../sources/papers/meta_ctrl_arxiv_2608_22149.md
   - ../../sources/sites/meta-ctrlg-github-io.md
   - ../../sources/blogs/wechat_embodied_station_10_papers_glancewam_vla_crew_2026-08-30.md
-summary: "Meta-Ctrl（arXiv:2608.22149，UCLA）：元令牌拆开语法/语义约束解码，内存 >107TB→<2GB；Llama-3-8B VH-AS 21.3→88.7；真机计划按构造合法；未开源。"
+related:
+  - ./paper-physical-agentic-ai.md
+  - ../methods/vla.md
+  - ../overview/glancewam-vla-crew-10-papers-technology-map.md
 ---
 
 # Meta-Ctrl：保证计划合法，同时留下常识
@@ -44,14 +40,6 @@ summary: "Meta-Ctrl（arXiv:2608.22149，UCLA）：元令牌拆开语法/语义�
 - **工程可行性：** 单层联合自动机约 350M 状态 / 107 TB；两级相加约 57K 状态 / 1.6 GB。
 - **小模型可用：** Llama-3-8B 从排行榜底部超过闭源前沿。
 
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 加州大学洛杉矶分校（UCLA）；密歇根州立大学（Michigan State University） |
-| **真机** | xArm7 + RealSense；Code-as-Policies 执行器 |
-| **开源** | **未开源** — 仅项目页 |
-
 ## 核心原理（方法）
 
 计划须同时满足 token 级语法 \(\gamma\) 与动作级语义 \(\beta\)。解析器 \(\tau\) 把合法 token 序列映射到 grounded 动作（约 132 个 meta-token）。因式分解后，语法与语义各做一次后向 DP，只通过桥接项 \(p(a_l\mid x_{\le t})\) 通信。
@@ -76,6 +64,18 @@ flowchart TB
 | 约束覆盖 | BEHAVIOR 提示只编码约 24% 前置（VH 约 82%），DFA 写不进的约束抬不起来 |
 | 真机失败拆账 | 计划 100% 合法后，剩余失败记在感知/抓取 |
 | 不要只用硬掩码 | VH-AS 硬掩码任务成功率 1.4，完整 Meta-Ctrl 88.7 |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 加州大学洛杉矶分校（UCLA）；密歇根州立大学（Michigan State University） |
+| **真机** | xArm7 + RealSense；Code-as-Policies 执行器 |
+| **开源** | **未开源** — 仅项目页 |
 
 ## 实验与评测
 

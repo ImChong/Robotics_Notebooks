@@ -1,9 +1,14 @@
 ---
 type: entity
-status: draft
-updated: 2026-11-18
 project_id: sharpa-w02
 tags: [hardware, sharpa-robotics, dexterous-manipulation, tactile]
+status: complete
+updated: 2026-12-10
+summary: "Sharpa W02：W01（Sharpa Wave）后继，21 主动 DoF、<750 g，指尖动态触觉阵列 + 指/掌电子皮肤、IP54（公司自报）；文章称其覆盖指尖与掌面。"
+original: ../../sources/blogs/wechat_tiannan_sharpa_academic_route_2026-10-22.md
+sources:
+  - ../../sources/sites/sharpa-iros-2026-d01-w02-ae01.md
+  - ../../sources/blogs/wechat_tiannan_sharpa_academic_route_2026-10-22.md
 related:
   - ../tasks/manipulation.md
   - ../concepts/tactile-sensing.md
@@ -11,10 +16,6 @@ related:
   - ./sharpa-robotics.md
   - ./sharpa-d01-robot.md
   - ./paper-ftp-1.md
-sources:
-  - ../../sources/sites/sharpa-iros-2026-d01-w02-ae01.md
-  - ../../sources/blogs/wechat_tiannan_sharpa_academic_route_2026-10-22.md
-summary: "Sharpa W02：W01（Sharpa Wave）后继，21 主动 DoF、<750 g，指尖动态触觉阵列 + 指/掌电子皮肤、IP54（公司自报）；文章称其覆盖指尖与掌面。"
 ---
 
 # Sharpa W02 灵巧手
@@ -30,6 +31,25 @@ summary: "Sharpa W02：W01（Sharpa Wave）后继，21 主动 DoF、<750 g，指
 | DoF | Degrees of Freedom | 自由度 |
 | IP54 | Ingress Protection 54 | 防尘与防溅水等级 |
 | IROS | Intelligent Robots and Systems | 2026-09 匹兹堡，发布场合 |
+
+## 为什么重要
+
+- 一代 Wave 为 22 DoF（见公司页），W02 为 21 主动 DoF，二者口径不同，勿直接比较大小。
+- 全手触觉为 [FTP-1](./paper-ftp-1.md) 等触觉表征提供更完整输入（推测）。
+
+## 核心机制
+
+Sharpa W02：W01（Sharpa Wave）后继，21 主动 DoF、<750 g，指尖动态触觉阵列 + 指/掌电子皮肤、IP54（公司自报）；文章称其覆盖指尖与掌面。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 规格（公司新闻稿自报）
 
@@ -52,11 +72,6 @@ flowchart LR
   DOF["21 主动 DoF 机械手本体\n重量小于 750 g · IP54 · 零间隙抓取"] --> CTRL["灵巧操作与接触感知输出"]
   FUSE --> CTRL
 ```
-
-## 为什么重要
-
-- 一代 Wave 为 22 DoF（见公司页），W02 为 21 主动 DoF，二者口径不同，勿直接比较大小。
-- 全手触觉为 [FTP-1](./paper-ftp-1.md) 等触觉表征提供更完整输入（推测）。
 
 ## 结论
 

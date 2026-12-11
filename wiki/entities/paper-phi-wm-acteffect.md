@@ -2,8 +2,14 @@
 type: entity
 tags: [paper, world-models, world-action-model, vla, consequence-feedback, tsinghua]
 status: complete
-updated: 2026-12-09
+updated: 2026-12-10
 venue: "SunRisingAI Lab technical report 2026-08"
+summary: "Phi-WM 1.0 ActEffect（光象/清华技术报告）：训练时用受控 WM 在冻结 DINOv3 空间给 MIP 三档动作做反事实排序，部署卸 WM。LIBERO 98.8% / PLUS 80.3% / RoboCasa-GR1 67.5%。确认未开源。"
+original: ../../sources/papers/phi_wm_acteffect_techreport.md
+sources:
+  - ../../sources/papers/phi_wm_acteffect_techreport.md
+  - ../../sources/sites/sunrisingai.md
+  - ../../sources/blogs/wechat_tencent_world_model_questions_2026-09-05.md
 related:
   - ../concepts/world-action-models.md
   - ../methods/vla.md
@@ -11,13 +17,6 @@ related:
   - ./paper-lpwm.md
   - ./atlas-world-model.md
   - ../overview/robot-world-models-training-loop-taxonomy.md
-original:
-  - ../../sources/papers/phi_wm_acteffect_techreport.md
-sources:
-  - ../../sources/papers/phi_wm_acteffect_techreport.md
-  - ../../sources/sites/sunrisingai.md
-  - ../../sources/blogs/wechat_tencent_world_model_questions_2026-09-05.md
-summary: "Phi-WM 1.0 ActEffect（光象/清华技术报告）：训练时用受控 WM 在冻结 DINOv3 空间给 MIP 三档动作做反事实排序，部署卸 WM。LIBERO 98.8% / PLUS 80.3% / RoboCasa-GR1 67.5%。确认未开源。"
 ---
 
 # Phi-WM 1.0 ActEffect（训练时后果反馈）
@@ -44,17 +43,6 @@ summary: "Phi-WM 1.0 ActEffect（光象/清华技术报告）：训练时用受�
 - 把「理解动作后果」写成可消融损失，而不是再做一个部署时模拟器。
 - 与 LeCun 族正交：那边改隐几何与规划器容量，这边改 WM 在训练闭环里的岗位。
 
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 光象科技（SunRisingAI Lab）；清华大学（访谈） |
-| **骨干** | Qwen3-VL 4B + DiT 动作头；冻结 DINOv3；4×768 WM |
-| **提案** | \(\{a_{\mathrm{ff}}, a_0, a_1\}\) 共享当前状态 |
-| **主数字** | LIBERO **98.8%**；LIBERO-PLUS **80.3%**；RoboCasa-GR1 **67.5%**（4.6B） |
-| **开源** | **确认未开源**（公司页与 PDF 无仓） |
-| **源码运行时序图** | **不适用**（无可运行官方代码） |
-
 ## 核心原理（方法栈）
 
 报告把联合分布拆成预见 vs 反馈：
@@ -78,6 +66,27 @@ flowchart TB
   MIP --> Deploy["部署执行两阶段精修并输出 a1"]
 ```
 
+## 工程实践
+
+- 访谈补充：仿真反事实应占数据「绝对大头」；单工位真机后训练常见十余到几十小时，一般 <100 h。
+- 部署目标是工业节拍，所以必须卸 WM。
+- 没有代码：数字只能当报告声明，不能当可复现基线。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 光象科技（SunRisingAI Lab）；清华大学（访谈） |
+| **骨干** | Qwen3-VL 4B + DiT 动作头；冻结 DINOv3；4×768 WM |
+| **提案** | \(\{a_{\mathrm{ff}}, a_0, a_1\}\) 共享当前状态 |
+| **主数字** | LIBERO **98.8%**；LIBERO-PLUS **80.3%**；RoboCasa-GR1 **67.5%**（4.6B） |
+| **开源** | **确认未开源**（公司页与 PDF 无仓） |
+| **源码运行时序图** | **不适用**（无可运行官方代码） |
+
 ## 实验与评测
 
 | 基准 | ActEffect | 读法 |
@@ -87,19 +96,6 @@ flowchart TB
 | RoboCasa-GR1 | **67.5** | 表 3；29 维动作、24 项双臂桌面仿真任务，不是真机结果 |
 
 消融（LIBERO）：去掉后果损失 98.8→97.0；WM 改在 VLM 空间 98.8→97.3。表 4 的无排序设置仅让精修提案接受后果反馈（98.1），并不是在相同三提案监督上只关掉排序损失。
-
-## 工程实践
-
-- 访谈补充：仿真反事实应占数据「绝对大头」；单工位真机后训练常见十余到几十小时，一般 <100 h。
-- 部署目标是工业节拍，所以必须卸 WM。
-- 没有代码：数字只能当报告声明，不能当可复现基线。
-
-## 局限与风险
-
-- **确认未开源**，无法核对 LIBERO 评测脚本与种子。
-- PDF 署名只有 SunRisingAI Lab，与访谈「清华联合」不对齐。
-- 仿真三基准 ≠ 产线 Phi-Bot X1；X1「部署收尾」是产品叙事。
-- 反事实来自 WM 自己的预测，WM 错则排序偏。
 
 ## 与其他工作对比
 
@@ -118,6 +114,13 @@ flowchart TB
 2. 后果空间不要和指令语义绑在同一套 token 上。
 3. 没有仓就不要把 98.8% 写进选型表的可复现列。
 4. 和 LeCun 稀疏码合读：一个改几何，一个改闭环接口。
+
+## 局限与风险
+
+- **确认未开源**，无法核对 LIBERO 评测脚本与种子。
+- PDF 署名只有 SunRisingAI Lab，与访谈「清华联合」不对齐。
+- 仿真三基准 ≠ 产线 Phi-Bot X1；X1「部署收尾」是产品叙事。
+- 反事实来自 WM 自己的预测，WM 错则排序偏。
 
 ## 关联页面
 

@@ -1,11 +1,15 @@
 ---
 type: entity
 project_id: r3live-plus-plus
-arxiv: "2209.03666"
-code: https://github.com/hku-mars/r3live
 tags: [paper, slam, lidar, visual-inertial, lio, vio, sensor-fusion, photometric-calibration, mapping, hku]
 status: complete
-updated: 2026-11-11
+updated: 2026-12-10
+arxiv: "2209.03666"
+code: "https://github.com/hku-mars/r3live"
+summary: "R3LIVE++（Lin & Zhang，HKU，arXiv:2209.03666）：FAST-LIO2 式 LIO 加光度式 VIO，在同一 ESIKF 中紧耦合并共享一张辐射度地图；在 R3LIVE 上加入相机光度标定（CRF 与渐晕）和曝光时间在线估计，使地图点存真实辐射度。"
+original: ../../sources/papers/r3live-plus-plus_arxiv_2209_03666.md
+sources:
+  - ../../sources/papers/r3live-plus-plus_arxiv_2209_03666.md
 related:
   - ../entities/fast-lio.md
   - ../entities/paper-rcl-2408-14035-fast-livo2-fast-direct-lidar-inertial-visual-odo.md
@@ -20,11 +24,6 @@ related:
   - ../concepts/sensor-fusion.md
   - ../formalizations/kalman-filter.md
   - ../comparisons/lidar-slam-lio-vio-selection.md
-sources:
-  - ../../sources/papers/r3live-plus-plus_arxiv_2209_03666.md
-original:
-  - ../../sources/papers/r3live-plus-plus_arxiv_2209_03666.md
-summary: "R3LIVE++（Lin & Zhang，HKU，arXiv:2209.03666）：FAST-LIO2 式 LIO 加光度式 VIO，在同一 ESIKF 中紧耦合并共享一张辐射度地图；在 R3LIVE 上加入相机光度标定（CRF 与渐晕）和曝光时间在线估计，使地图点存真实辐射度。"
 ---
 
 # R3LIVE++：紧耦合激光-惯性-视觉状态估计与辐射度地图重建
@@ -93,6 +92,31 @@ flowchart LR
 | (3) 更充分的评测 | NCLT 25 序列、自建 R3LIVE-dataset | Table 3、Table 5 |
 | (4) 开源 | 代码、私有数据集、手持设备硬件 | — |
 
+## 工程实践
+
+- **代码与许可：** [hku-mars/r3live](https://github.com/hku-mars/r3live)（ROS，需 OpenCV≥3.3、livox_ros_driver、可选 CGAL 与 pcl_viewer）；README 为 R3LIVE 时期文字，许可 GPLv2，仅允许个人与学术免费使用，商用需联系作者（静态读 README）。
+- **传感器配置：** 作者手持设备为 Livox AVIA + FLIR 全局快门相机 + DJI Manifold-2C（§6.2.1）；仓库给了 `r3live_config.yaml` 与 `r3live_config_nclt.yaml` 两套配置（§6.3）。README 另指出对旋转式 LiDAR 需自行改前端，示例 Ouster 因缺标定文件关闭了 VIO。
+- **前置标定：** 相机内参、外参、CRF、渐晕需事先提供（内参与外参可在线细化，CRF 与渐晕不能）；论文推荐方法 [45] 标定 CRF/渐晕。没有标定时可置 V=1、f=1（NCLT 的做法）。
+- **输出：** 导出 pcd / ply / obj；离线用 CGAL + openMVS 建网格并贴点色纹理（§7.2）；可导入 Unreal Engine、AirSim（§7.3）。
+- **没有回环：** 论文明确系统是无回环检测与修正的状态估计器（§6.4），长程闭环需自行外加。
+
+### 源码运行时序图
+
+官方仓库 `hku-mars/r3live` 提供可运行节点与启动入口，主入口为 `r3live/launch/r3live_bag.launch`、核心实现 `r3live/launch/r3live_bag_ouster.launch` 与 `r3live/launch/r3live_reconstruct_mesh.launch`。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant L as r3live/launch/r3live_bag.launch
+    participant N1 as r3live/launch/r3live_bag_ouster.launch
+    participant N2 as r3live/launch/r3live_reconstruct_mesh.launch
+    participant OUT as r3live/r3live_LiDAR_front_end
+    L->>N1: Load params and start node r3live/r3live_LiDAR_front_end
+    N1->>N2: Publish sensor stream and state via run
+    N2->>OUT: Run online estimation / optimization and update map or control
+    OUT-->>N1: Feedback refined state / visualization topic
+```
+
 ## 实验结果（论文原文数字）
 
 | 实验 | 设置 | 结果 | 出处 |
@@ -109,13 +133,24 @@ flowchart LR
 - **作者自述：** NCLT 上“精度最高”；对退化场景鲁棒；曝光时间估计更准；辐射度重建误差显著更小（§1、§8.1）。
 - **本页判断（基于对 Table 3 的重新核对）：** 逐序列看，25 条中 R3LIVE++ 最优 10 条，FAST-LIO2 最优 9 条（我按表中数字自行统计）。表中平均值更接近按路程加权（推测：按长度加权得 8.52，与表 8.51 吻合；未加权为 8.28 对 FAST-LIO2 的 9.18）。所以结论“平均最优”成立，但优势主要来自若干长序列，并非处处领先。
 
-## 工程实践
+## 与其他工作对比
 
-- **代码与许可：** [hku-mars/r3live](https://github.com/hku-mars/r3live)（ROS，需 OpenCV≥3.3、livox_ros_driver、可选 CGAL 与 pcl_viewer）；README 为 R3LIVE 时期文字，许可 GPLv2，仅允许个人与学术免费使用，商用需联系作者（静态读 README）。
-- **传感器配置：** 作者手持设备为 Livox AVIA + FLIR 全局快门相机 + DJI Manifold-2C（§6.2.1）；仓库给了 `r3live_config.yaml` 与 `r3live_config_nclt.yaml` 两套配置（§6.3）。README 另指出对旋转式 LiDAR 需自行改前端，示例 Ouster 因缺标定文件关闭了 VIO。
-- **前置标定：** 相机内参、外参、CRF、渐晕需事先提供（内参与外参可在线细化，CRF 与渐晕不能）；论文推荐方法 [45] 标定 CRF/渐晕。没有标定时可置 V=1、f=1（NCLT 的做法）。
-- **输出：** 导出 pcd / ply / obj；离线用 CGAL + openMVS 建网格并贴点色纹理（§7.2）；可导入 Unreal Engine、AirSim（§7.3）。
-- **没有回环：** 论文明确系统是无回环检测与修正的状态估计器（§6.4），长程闭环需自行外加。
+| 对照 | 差异读法 |
+|------|----------|
+| [FAST-LIO](../entities/fast-lio.md) / FAST-LIO2 | 本文 LIO 部分的基础（§2.1）；R3LIVE++ 在其上加 VIO 与辐射度地图 |
+| [LVI-SAM](../entities/paper-lvi-sam.md) | 因子图 + 特征点法，LIS 与 VIS 可独立运行（§2.3）；R3LIVE++ 是滤波 + 直接法 + 共享地图 |
+| [LIO-SAM](../entities/lio-sam.md) | 因子图 LIO，本文 Table 3 的基线之一 |
+| [FAST-LIVO2](../entities/paper-rcl-2408-14035-fast-livo2-fast-direct-lidar-inertial-visual-odo.md) | 同组后续的直接法 LIVO，本页未读其正文，关系仅按同组与方法名判断（推测） |
+| [Gaussian-LIC2](../entities/paper-gaussian-lic2.md) | 另一类以 LiDAR-惯性-相机构建可渲染地图的工作，本页未比较 |
+
+## 结论
+
+**R3LIVE++ 让 LIO 与 VIO 共享一张存辐射度的点云地图，并加入光度标定与曝光在线估计，在 NCLT 上取得最低的平均 APE，同时能重建可重新渲染的辐射度地图。**
+
+1. NCLT 25 序列平均 APE 8.51 m，低于 FAST-LIO2 9.59、R2LIVE 10.58 与 LVI-SAM 15.03；但逐序列只赢 10 条，优势集中在长序列（§6.4，Table 3）。
+2. LiDAR 退化场景中纯 LiDAR 系统失败，R3LIVE++ 靠视觉回到起点，漂移约 4 cm（§6.5）。
+3. 辐射度地图光度误差 18.01，低于 R3LIVE 的 23.58，曝光时间估计误差也低于 Tum-cali（Table 4、5）。
+4. 局限：无回环，CRF 与渐晕需预标定，假设恒定光源与朗伯反射，NCLT 上未用光度标定，地图分辨率受点云间距限制（§8.2）。
 
 ## 局限
 
@@ -139,25 +174,6 @@ flowchart LR
 - 对比的基线是特征点法 LIVO（R2LIVE、LVI-SAM）与 LIO，且实验平台为 Livox 小视场 LiDAR + 全局快门相机，滚动快门相机或旋转式 LiDAR 下的表现在论文中没有验证（README 说明旋转式 LiDAR 要改前端）。
 - Table 2 汇总时长 7354 s（约 2.04 h），而摘要/正文写 2.4 h，二者不一致（作者数字，未能解释）。
 - 本页是对论文与 README 的静态阅读，没有复现实验，也没有读核心源码。
-
-## 与其他工作对比
-
-| 对照 | 差异读法 |
-|------|----------|
-| [FAST-LIO](../entities/fast-lio.md) / FAST-LIO2 | 本文 LIO 部分的基础（§2.1）；R3LIVE++ 在其上加 VIO 与辐射度地图 |
-| [LVI-SAM](../entities/paper-lvi-sam.md) | 因子图 + 特征点法，LIS 与 VIS 可独立运行（§2.3）；R3LIVE++ 是滤波 + 直接法 + 共享地图 |
-| [LIO-SAM](../entities/lio-sam.md) | 因子图 LIO，本文 Table 3 的基线之一 |
-| [FAST-LIVO2](../entities/paper-rcl-2408-14035-fast-livo2-fast-direct-lidar-inertial-visual-odo.md) | 同组后续的直接法 LIVO，本页未读其正文，关系仅按同组与方法名判断（推测） |
-| [Gaussian-LIC2](../entities/paper-gaussian-lic2.md) | 另一类以 LiDAR-惯性-相机构建可渲染地图的工作，本页未比较 |
-
-## 结论
-
-**R3LIVE++ 让 LIO 与 VIO 共享一张存辐射度的点云地图，并加入光度标定与曝光在线估计，在 NCLT 上取得最低的平均 APE，同时能重建可重新渲染的辐射度地图。**
-
-1. NCLT 25 序列平均 APE 8.51 m，低于 FAST-LIO2 9.59、R2LIVE 10.58 与 LVI-SAM 15.03；但逐序列只赢 10 条，优势集中在长序列（§6.4，Table 3）。
-2. LiDAR 退化场景中纯 LiDAR 系统失败，R3LIVE++ 靠视觉回到起点，漂移约 4 cm（§6.5）。
-3. 辐射度地图光度误差 18.01，低于 R3LIVE 的 23.58，曝光时间估计误差也低于 Tum-cali（Table 4、5）。
-4. 局限：无回环，CRF 与渐晕需预标定，假设恒定光源与朗伯反射，NCLT 上未用光度标定，地图分辨率受点云间距限制（§8.2）。
 
 ## 关联页面
 

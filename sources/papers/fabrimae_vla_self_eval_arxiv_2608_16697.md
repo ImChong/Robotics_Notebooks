@@ -1,4 +1,6 @@
 # FabriMAE I Trust Myself? Self-Evaluating VLA Action Generation with Markov Attention Entropy（arXiv:2608.16697）
+- **核对范围：** 已提取并核对 arXiv:2608.16697 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 > 来源归档（ingest · 多模空间公众号策展）
 

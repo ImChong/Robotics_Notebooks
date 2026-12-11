@@ -1,18 +1,18 @@
 ---
-
 type: entity
 tags: [paper, loco-manipulation, loco-manip-survey, humanoid, zgca, buaa, deepcybo, tju]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2606.08495"
 summary: "ego 观察 + 文本 → SMPL 全身动作 → 人形控制器。"
-related:
-  - ../overview/loco-manip-8-papers-technology-map.md
-  - ../overview/loco-manip-category-01-egocentric-data.md
+original: ../../sources/papers/loco_manip_survey_02_egoprimo.md
 sources:
   - ../../sources/papers/loco_manip_survey_02_egoprimo.md
   - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_8_papers_survey.md
   - ../../sources/papers/loco_manip_8_papers_catalog.md
+related:
+  - ../overview/loco-manip-8-papers-technology-map.md
+  - ../overview/loco-manip-category-01-egocentric-data.md
 ---
 
 # EgoPriMo
@@ -65,6 +65,18 @@ flowchart LR
 
 图依据：论文 §III Method / Fig.2
 
+## 核心机制（归纳）
+
+### 1）策展导读要点
+
+ego 观察 + 文本 → SMPL 全身动作 → 人形控制器。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -74,12 +86,6 @@ flowchart LR
 | 出处 | 2026 · arXiv:2606.08495 |
 | 论文/项目 | <https://arxiv.org/abs/2606.08495> |
 
-## 核心机制（归纳）
-
-### 1）策展导读要点
-
-ego 观察 + 文本 → SMPL 全身动作 → 人形控制器。
-
 ## 结论
 
 **EgoPriMo 在 Loco-Manip 8 篇里占的是「第一视角数据」这一格：入口是 ego 观察加文本，出口是 SMPL 全身动作，再交给人形控制器执行。**
@@ -88,16 +94,20 @@ ego 观察 + 文本 → SMPL 全身动作 → 人形控制器。
 - 本页为 **清单索引** 条目（02/8，2026 · arXiv:2606.08495），只补了机制归纳，未搬运原文消融与实机协议；量化指标须回 PDF。
 - 横向定位走 [技术地图](../overview/loco-manip-8-papers-technology-map.md) 与 [01 第一视角数据分类 hub](../overview/loco-manip-category-01-egocentric-data.md)，本页只提供地图坐标。
 
-## 常见误区
-
-1. 策展编译不能替代原文消融与实机协议；量化指标以 PDF 为准。
-
 ## 实验与评测
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [loco-manip-8-papers-technology-map](../overview/loco-manip-8-papers-technology-map.md)、[loco-manip-category-01-egocentric-data](../overview/loco-manip-category-01-egocentric-data.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 常见误区与局限
+
+1. 策展编译不能替代原文消融与实机协议；量化指标以 PDF 为准。
+
+## 关联页面
 
 - 技术地图：[loco-manip-8-papers-technology-map.md](../overview/loco-manip-8-papers-technology-map.md)
 - 分类 hub：[loco-manip-category-01-egocentric-data.md](../overview/loco-manip-category-01-egocentric-data.md)

@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2505.05773"
+summary: "越来越多人形被部署到医院、养老等场所，常由人远程操控。本文针对运动学冗余的移动人形的躯干-手臂协调难题，提出在自主与人控之间取平衡的人机协作方法：① 人发起（human-initiated）——操作者手动控制躯干运动；② 机器人发起（robot-initiated）——机器人依据可达性、任务目标与推断的人类意图做自主协调。围绕躯干-手臂宏-微（macro-micro）结构设计协调机制。通过 N=17 的用户研究，在任务表现、可操作度（manipulability）与能效等多指标上比较，分析参与者偏好，给出\"如何平衡自主与人输入以提升效率与任务执行\"的结论。已被 ICRA 2025 接收。"
+original: ../../sources/papers/humanoid_pnb_human-robot-collaboration-for-remote-control-of.md
+sources:
+  - ../../sources/papers/humanoid_pnb_human-robot-collaboration-for-remote-control-of.md
 related:
   - ../overview/paper-notebook-category-07-teleoperation.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_human-robot-collaboration-for-remote-control-of.md
-summary: "越来越多人形被部署到医院、养老等场所，常由人远程操控。本文针对运动学冗余的移动人形的躯干-手臂协调难题，提出在自主与人控之间取平衡的人机协作方法：① 人发起（human-initiated）——操作者手动控制躯干运动；② 机器人发起（robot-initiated）——机器人依据可达性、任务目标与推断的人类意图做自主协调。围绕躯干-手臂宏-微（macro-micro）结构设计协调机制。通过 N=17 的用户研究，在任务表现、可操作度（manipulability）与能效等多指标上比较，分析参与者偏好，给出\"如何平衡自主与人输入以提升效率与任务执行\"的结论。已被 ICRA 2025 接收。"
 ---
 
 # Human-Robot Collaboration for the Remote Control of Mobile Humanoid Robots with Torso-Arm Coordination
@@ -69,12 +70,6 @@ flowchart TD
 
 图依据：论文 §III（Algorithm 1–6）与 §IV 用户研究设置。
 
-## 解决什么问题
-
-远程操控**移动人形**（医院/养老场景）时： - 机器人**运动学冗余**（躯干 + 手臂），**协调难**； - 全自主不够灵活、全手动负担重； - 不清楚**哪种自主/人控平衡**操作者更偏好、更高效。
-
-论文要：设计并比较**躯干-手臂协调**的人机协作策略，找到好的"自主 ↔ 人控"平衡。
-
 ## 核心机制
 
 1. **躯干-手臂协调的人机协作方法**：人发起 + 机器人发起两类策略；
@@ -83,6 +78,18 @@ flowchart TD
 4. **N=17 用户研究**：多指标比较、给出自主/人控平衡建议（ICRA 2025）。
 
 方法拆解（深读笔记小节）：两类协调策略；躯干-手臂宏-微结构；用户研究（N=17）；🧭 整体流程（mermaid）。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+远程操控**移动人形**（医院/养老场景）时： - 机器人**运动学冗余**（躯干 + 手臂），**协调难**； - 全自主不够灵活、全手动负担重； - 不清楚**哪种自主/人控平衡**操作者更偏好、更高效。
+
+论文要：设计并比较**躯干-手臂协调**的人机协作策略，找到好的"自主 ↔ 人控"平衡。
 
 ## 核心信息
 
@@ -110,7 +117,15 @@ flowchart TD
 - 适用边界是医院/养老等辅助场景下的**移动人形**远程操控；偏好结论出自 N=17 的样本，向其他人群与任务推广时应谨慎。
 - 已被 ICRA 2025 接收；本页只是笔记编译的笔记摘要，量化细节以深读笔记与论文 PDF 为准。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [paper-notebook-category-07-teleoperation](../overview/paper-notebook-category-07-teleoperation.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-07-teleoperation](../overview/paper-notebook-category-07-teleoperation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

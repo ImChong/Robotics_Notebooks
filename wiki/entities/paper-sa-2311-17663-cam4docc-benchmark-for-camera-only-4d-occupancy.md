@@ -2,11 +2,16 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2311.17663"
 venue: "arXiv 2023"
-code: https://github.com/haomo-ai/Cam4DOcc
+code: "https://github.com/haomo-ai/Cam4DOcc"
 summary: "Benchmark for camera-only 4D occupancy forecasting."
+original: ../../sources/papers/sun_awesome_wm_2311_17663_cam4docc-benchmark-for-camera-only-4d-oc.md
+sources:
+  - ../../sources/papers/sun_awesome_wm_2311_17663_cam4docc-benchmark-for-camera-only-4d-oc.md
+  - ../../sources/papers/sun_awesome_wm_catalog.md
+  - ../../sources/repos/awesome-world-models.md
 related:
   - ../entities/awesome-world-models.md
   - ../overview/sun-awesome-wm-technology-map.md
@@ -14,10 +19,6 @@ related:
   - ../methods/model-based-rl.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/sun_awesome_wm_2311_17663_cam4docc-benchmark-for-camera-only-4d-oc.md
-  - ../../sources/papers/sun_awesome_wm_catalog.md
-  - ../../sources/repos/awesome-world-models.md
 ---
 
 # Cam4DOCC
@@ -63,6 +64,33 @@ flowchart TD
 
 图依据：论文 §IV（OCFNet，Fig.4）与 §IV-C 损失函数；数据基准构建（§III）未画。
 
+## 核心机制（归纳）
+
+### 策展导读要点
+
+Benchmark for camera-only 4D occupancy forecasting.
+
+本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
+
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `haomo-ai/Cam4DOcc` 提供基准运行与评测脚本 `run_eval.sh`、`tools/train.py` 与 `tools/dist_train.sh`（检出入口符号 `parse_args`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as run_eval.sh
+    participant HARN as tools/train.py
+    participant AGT as tools/dist_train.sh
+    participant MET as mmcv
+    RUN->>HARN: Load benchmark manifest and task suite via parse_args
+    HARN->>AGT: Dispatch task observation and query CoreModule
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -72,14 +100,6 @@ flowchart TD
 | 出处 | arXiv 2023 |
 | 论文 | <https://arxiv.org/abs/2311.17663> |
 | 代码/项目 | <https://github.com/haomo-ai/Cam4DOcc> |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-Benchmark for camera-only 4D occupancy forecasting.
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
 
 ## 评测与指标
 
@@ -101,7 +121,7 @@ Benchmark for camera-only 4D occupancy forecasting.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

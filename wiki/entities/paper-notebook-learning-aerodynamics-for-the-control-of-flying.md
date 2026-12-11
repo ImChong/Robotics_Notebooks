@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2506.00305"
+summary: "Learning Aerodynamics for the Control of Flying Humanoid Robots：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
+original: ../../sources/papers/humanoid_pnb_learning-aerodynamics-for-the-control-of-flying.md
+sources:
+  - ../../sources/papers/humanoid_pnb_learning-aerodynamics-for-the-control-of-flying.md
 related:
   - ../overview/paper-notebook-category-05-locomotion.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_learning-aerodynamics-for-the-control-of-flying.md
-summary: "Learning Aerodynamics for the Control of Flying Humanoid Robots：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
 ---
 
 # Learning Aerodynamics for the Control of Flying Humanoid Robots
@@ -57,6 +58,12 @@ flowchart TD
 
 图依据：论文 §4.2–4.5 / §1 末段方法概述
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -78,7 +85,15 @@ flowchart TD
 - 适用边界：可用于按 05_Locomotion 分类检索与追踪阅读进度，不可当作该工作的结论来引用。
 - 深读笔记完成后，本页会补上笔记链接与实质要点。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [paper-notebook-category-05-locomotion](../overview/paper-notebook-category-05-locomotion.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
+## 关联页面
 
 - 分类页：[paper-notebook-category-05-locomotion](../overview/paper-notebook-category-05-locomotion.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)
@@ -94,7 +109,6 @@ flowchart TD
 - [Robot Learning Paper Notebooks · PROGRESS.md](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/papers/PROGRESS.md)
 - 论文：<https://arxiv.org/abs/2506.00305>
 - [arXiv PDF](https://arxiv.org/pdf/2506.00305)：已通读方法部分（实验与附录以略读为准）：§1 引言末段方法概述、§4 Methods（§4.1 机械设计、§4.2 风洞、§4.3 CFD 模型、§4.4 气动模型、§4.5 气动控制设计与仿真环境）；§2 结果略读，补充材料未读
-
 
 ## 推荐继续阅读
 

@@ -2,17 +2,18 @@
 type: entity
 tags: [paper, loco-manipulation, loco-manip-161-survey, humanoid]
 status: complete
-updated: 2026-10-06
-venue: curated
+updated: 2026-12-10
+venue: "curated"
 summary: "这篇工作先把语言指令、相机图像/多视角观测编码成多模态表征，再用策略网络和控制模块预测全身轨迹/动作序列。关键点是把策略网络和控制模块放在同一条训练/部署链路里，减少高层目标到低层动作之间的断点。"
-related:
-  - ../overview/humanoid-loco-manip-161-papers-technology-map.md
-  - ../overview/loco-manip-161-category-09-vla-world-models.md
-  - ../tasks/loco-manipulation.md
+original: ../../sources/papers/loco_manip_161_survey_160_n160.md
 sources:
   - ../../sources/papers/loco_manip_161_survey_160_n160.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_loco_manip_161_survey.md
   - ../../sources/papers/humanoid_loco_manip_161_catalog.md
+related:
+  - ../overview/humanoid-loco-manip-161-papers-technology-map.md
+  - ../overview/loco-manip-161-category-09-vla-world-models.md
+  - ../tasks/loco-manipulation.md
 ---
 
 # 通过主动空间大脑和通用动作小脑进行人形全身操作
@@ -36,17 +37,6 @@ sources:
 - 这篇工作先把语言指令、相机图像/多视角观测编码成多模态表征，再用策略网络和控制模块预测全身轨迹/动作序列。关键点是把策略网络和控制模块放在同一条训练/部署链路里，减少高层目标到低层动作之间的断点。
 - 人形 Loco-Manip 161 篇 **#160/161** · 人形 VLA、世界模型与通用操作。
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 160/161 |
-| 分组 | 09 人形 VLA、世界模型与通用操作 |
-| 原文题目 | Humanoid Whole-Body Manipulation via Active Spatial Brain and Generalizable Action Cerebellum |
-| 机构 | School of Computer Science and Engineering, Sun Yat-sen University |
-| 发表日期 | 2026年5月20日 |
-| 论文/项目 | https://leungchaos.github.io/Humanoid-Whole-Body-Manipulation-via-Active-Spatial-Brain-and-Generalizable-Action-Cerebellum/ |
-
 ## 核心机制（归纳）
 
 ### 策展导读要点
@@ -62,6 +52,23 @@ flowchart LR
     Cereb --> Out["全身轨迹与动作序列"]
 ```
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 160/161 |
+| 分组 | 09 人形 VLA、世界模型与通用操作 |
+| 原文题目 | Humanoid Whole-Body Manipulation via Active Spatial Brain and Generalizable Action Cerebellum |
+| 机构 | School of Computer Science and Engineering, Sun Yat-sen University |
+| 发表日期 | 2026年5月20日 |
+| 论文/项目 | https://leungchaos.github.io/Humanoid-Whole-Body-Manipulation-via-Active-Spatial-Brain-and-Generalizable-Action-Cerebellum/ |
+
 ## 评测与指标
 
 - 本条目为 161 篇清单索引条目，**未搬运原文量化 benchmark 与实机指标**；评测口径与具体数值以原文 PDF / 项目页为准。
@@ -76,12 +83,16 @@ flowchart LR
 - 命名点出两条卖点——空间侧强调「主动」，动作侧强调「可泛化」；本页只给到这一层，实现细节需回原文。
 - 边界：输入侧本页只列了语言指令与图像/多视角观测；量化 benchmark 与实机指标以 [项目页](https://leungchaos.github.io/Humanoid-Whole-Body-Manipulation-via-Active-Spatial-Brain-and-Generalizable-Action-Cerebellum/) 为准。
 
-## 常见误区
+## 与其他工作对比
+
+- 与 [humanoid-loco-manip-161-papers-technology-map](../overview/humanoid-loco-manip-161-papers-technology-map.md)、[loco-manip-161-category-09-vla-world-models](../overview/loco-manip-161-category-09-vla-world-models.md)、[loco-manipulation](../tasks/loco-manipulation.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 常见误区与局限
 
 1. 161 篇策展条目提供 **地图坐标**；量化 benchmark 与实机指标以原文 PDF / 项目页为准。
 2. Loco-manip 单篇工作不自动解决 **底层 WBC 鲁棒性**；须与运控/接触控制对照。
 
-## 与其他页面的关系
+## 关联页面
 
 - 技术地图：[humanoid-loco-manip-161-papers-technology-map.md](../overview/humanoid-loco-manip-161-papers-technology-map.md)
 - 分类 hub：[loco-manip-161-category-09-vla-world-models.md](../overview/loco-manip-161-category-09-vla-world-models.md)

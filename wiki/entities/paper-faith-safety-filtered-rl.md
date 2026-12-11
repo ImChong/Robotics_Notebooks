@@ -3,21 +3,26 @@ type: entity
 project_id: faith-feasibility-aware-safety-filtered-rl
 tags: [paper, safety, safe-rl, humanoid, reinforcement-learning, mit, amazon]
 status: complete
-updated: 2026-11-03
+updated: 2026-12-10
 arxiv: "2610.12432"
+summary: "FAITH 用学习式安全价值与前馈动作过滤器分离安全约束和任务策略，并在不可避免违规时优先降低预测峰值伤害。"
+original: ../../sources/papers/faith_arxiv_2610_12432.md
+sources:
+  - ../../sources/papers/faith_arxiv_2610_12432.md
 related:
   - ../concepts/safety-filter.md
   - ../concepts/control-barrier-function.md
   - ../methods/safe-rl.md
   - ../entities/paper-s2c-safety-filtered-rl.md
-sources:
-  - ../../sources/papers/faith_arxiv_2610_12432.md
-summary: "FAITH 用学习式安全价值与前馈动作过滤器分离安全约束和任务策略，并在不可避免违规时优先降低预测峰值伤害。"
 ---
 
 # FAITH：面向高维系统的可行性感知安全过滤强化学习
 
 **FAITH** 以学习的安全 Q 函数指导动作过滤器，在过滤后的动力学中训练任务策略，面向人形机器人全身避开受保护区域。
+
+## 一句话定义
+
+**FAITH：面向高维系统的可行性感知安全过滤强化学习**：FAITH 用学习式安全价值与前馈动作过滤器分离安全约束和任务策略，并在不可避免违规时优先降低预测峰值伤害。
 
 ## 英文缩写速查
 
@@ -27,6 +32,31 @@ summary: "FAITH 用学习式安全价值与前馈动作过滤器分离安全约�
 | PPO | Proximal Policy Optimization | 近端策略优化 |
 | CBF | Control Barrier Function | 控制屏障函数 |
 | PD | Proportional-Derivative | 比例微分控制 |
+
+## 为什么重要
+
+- **研究与工程定位：** FAITH 用学习式安全价值与前馈动作过滤器分离安全约束和任务策略，并在不可避免违规时优先降低预测峰值伤害。
+- **知识网络作用：** 补充同类方法、系统边界与选型证据，支撑下游控制器或系统集成设计。
+
+## 核心机制
+
+FAITH 用学习式安全价值与前馈动作过滤器分离安全约束和任务策略，并在不可避免违规时优先降低预测峰值伤害。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 局限与工程实践
+
+- 理论等价依赖完美过滤器、全局策略优化等假设；折扣安全值、网络误差和有限惩罚使实用控制器缺少形式化安全或最优保证。
+- 论文场景限于平面保护区域；应单独验证感知遮挡、延迟、域偏差与碰撞后果。
+- 截至 2026-11-03，检索论文及作者公开入口未发现可运行的官方代码；源码运行时序图不适用。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 核心信息
 
@@ -91,11 +121,9 @@ G1 仿真以 31 个连杆的膨胀网格点定义对保护区的最大侵入，�
 3. 足够的安全惩罚、边界样本与 backup replay 影响实验安全表现。
 4. 真机演示未报告安全率、伤害统计或传感及通信延迟影响，不能沿用仿真百分比。
 
-## 局限与工程实践
+## 局限
 
-- 理论等价依赖完美过滤器、全局策略优化等假设；折扣安全值、网络误差和有限惩罚使实用控制器缺少形式化安全或最优保证。
-- 论文场景限于平面保护区域；应单独验证感知遮挡、延迟、域偏差与碰撞后果。
-- 截至 2026-11-03，检索论文及作者公开入口未发现可运行的官方代码；源码运行时序图不适用。
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 
@@ -109,3 +137,9 @@ G1 仿真以 31 个连杆的膨胀网格点定义对保护区的最大侵入，�
 
 - [论文归档](../../sources/papers/faith_arxiv_2610_12432.md)
 - [论文全文](https://arxiv.org/html/2610.12432v1)
+
+## 继续阅读
+
+- [safety-filter](../concepts/safety-filter.md)
+- [control-barrier-function](../concepts/control-barrier-function.md)
+- [safe-rl](../methods/safe-rl.md)

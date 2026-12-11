@@ -3,12 +3,10 @@ type: entity
 project_id: embodied-intelligence-model-evaluation-jig-250550
 tags: [paper, embodied-ai, evaluation, benchmark, real-robot]
 status: complete
-updated: 2026-11-28
-doi: "10.11834/jig.250550"
+updated: 2026-12-10
 venue: "中国图象图形学报 31(8), 2026"
 summary: "静态、仿真和真机分层评测；Octo/UR5 对照量化静态关键帧与动态表现的相关性，但不支持以静态代替真机。"
-original:
-  - ../../sources/papers/embodied_eval_perception_execution_jig_250550.md
+original: ../../sources/papers/embodied_eval_perception_execution_jig_250550.md
 sources:
   - ../../sources/papers/embodied_eval_perception_execution_jig_250550.md
 related:
@@ -17,6 +15,7 @@ related:
   - ../concepts/sim-vs-real-eval-gap.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
   - ./paper-simplerenv-real2sim-eval.md
+doi: 10.11834/jig.250550
 ---
 
 # 具身智能模型评测：从感知到执行 / Embodied Intelligence Model Evaluation: From Perception to Execution
@@ -51,6 +50,14 @@ flowchart LR
     E --> F["Pearson r 分项与均值"]
 ```
 
+## 工程实践
+
+期刊页面未提供 §6 独立可运行的评测实现；上图仅是实验设计，不是源码时序。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 三级评测各回答什么
 
 | 范式 | 最适合核验 | 局限 |
@@ -60,10 +67,6 @@ flowchart LR
 | 真实机器人 | 操作精度、物理接触、能耗和人机交互 | 条件复现、平台差异和采集成本限制覆盖率 |
 
 感知关注多模态输入保真与对齐；认知考查语义、对象关系与分布外表征；决策看规划、因果与安全约束；执行记录精度、接触或碰撞及累积误差。跨标准时应写清任务定义、硬件、成功判据、错误来源和成本，不建议把三级数值直接相加。
-
-## 实验与局限
-
-图 2 位置、旋转、夹爪 r 分别为 **0.629、0.621、0.729**，汇总约 **0.66**。表 6 的放置位置/旋转为 **0.471/0.343**，而按压旋转是 **0.825**，不能将总均值当成每种任务的一致性。§6 只给静态和真机的直接对照，没有给仿真的第三组数字。单一模型和平台、基础任务及线性相关都限制了外推。
 
 ## 与其他工作对比
 
@@ -78,9 +81,9 @@ flowchart LR
 2. 将配对任务、停止条件和计分规则写入报告。
 3. 用真机补查放置等低一致性子类，不以 0.66 充当成功率。
 
-## 工程实践
+## 实验与局限
 
-期刊页面未提供 §6 独立可运行的评测实现；上图仅是实验设计，不是源码时序。
+图 2 位置、旋转、夹爪 r 分别为 **0.629、0.621、0.729**，汇总约 **0.66**。表 6 的放置位置/旋转为 **0.471/0.343**，而按压旋转是 **0.825**，不能将总均值当成每种任务的一致性。§6 只给静态和真机的直接对照，没有给仿真的第三组数字。单一模型和平台、基础任务及线性相关都限制了外推。
 
 ## 关联页面
 

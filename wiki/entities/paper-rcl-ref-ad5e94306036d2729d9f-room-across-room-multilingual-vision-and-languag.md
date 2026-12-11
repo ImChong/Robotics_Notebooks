@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 venue: "EMNLP 2020"
 summary: "RCL Awesome WAM 清单收录（Datasets）；细节以原文 PDF / 项目页为准。"
+original: ../../sources/papers/rcl_awesome_wam_ref_ad5e94306036d2729d9f_room-across-room-multilingual-vision-and.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_ad5e94306036d2729d9f_room-across-room-multilingual-vision-and.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_ad5e94306036d2729d9f_room-across-room-multilingual-vision-and.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # Room-Across-Room
@@ -40,16 +41,6 @@ RCL Awesome WAM 清单收录（Datasets）；细节以原文 PDF / 项目页为�
 - RCL Awesome WAM 清单收录（Datasets）；细节以原文 PDF / 项目页为准。
 - 想横向对照同一分组的其他工作，可以从 [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 逐条展开。
 - 顺着列表实体 [Awesome World-Action Models](paper-rcl-wam-robot-learning-control-survey.md) 与站内 WAM / VLA 方法页，可以接回对应的学习主线。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 121/564 |
-| 分组 | Datasets |
-| 出处 | EMNLP 2020 |
-| 论文 | <https://aclanthology.org/2020.emnlp-main.356/> |
-| 子类 / 象限 | 视觉语言导航数据 · 多语言与时空标注 · 基准与评测协议 · 不适用 |
 
 ## 核心机制（归纳）
 
@@ -77,6 +68,22 @@ flowchart LR
   Guide --> Follow["Follower Verification (<=3m Goal) -> 126K G-Paths & 126K F-Paths"]
   Follow --> Agent["mBERT + 1D ResNet + EfficientNet-B4 + LSTM (50% BC + 50% PG NDTW)"]
 ```
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 121/564 |
+| 分组 | Datasets |
+| 出处 | EMNLP 2020 |
+| 论文 | <https://aclanthology.org/2020.emnlp-main.356/> |
+| 子类 / 象限 | 视觉语言导航数据 · 多语言与时空标注 · 基准与评测协议 · 不适用 |
 
 ## 评测与指标
 

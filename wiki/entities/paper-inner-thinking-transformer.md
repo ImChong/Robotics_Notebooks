@@ -3,10 +3,10 @@ type: entity
 project_id: inner-thinking-transformer-2502-13842
 tags: [paper, transformer, llm, token-routing, dynamic-depth, latent-reasoning, test-time-scaling]
 status: complete
-updated: 2026-11-23
+updated: 2026-12-10
 arxiv: "2502.13842"
-original:
-  - ../../sources/papers/inner-thinking-transformer_arxiv_2502_13842.md
+summary: "ITT（Inner Thinking Transformer，ACL 2025，arXiv:2502.13842）以 Adaptive Token Routing、Residual Thinking Connection 和 Thinking Step Encoding，对重要 token 分配共享层的额外计算深度；在 162M–466M 语言模型上提升准确率和可变计算效率，尚无机器人闭环验证及可核对的官方 ITT 代码。"
+original: ../../sources/papers/inner-thinking-transformer_arxiv_2502_13842.md
 sources:
   - ../../sources/papers/inner-thinking-transformer_arxiv_2502_13842.md
 related:
@@ -16,7 +16,6 @@ related:
   - ../methods/vla.md
   - ../methods/action-chunking.md
   - ./paper-aic-adaptive-internal-computation.md
-summary: "ITT（Inner Thinking Transformer，ACL 2025，arXiv:2502.13842）以 Adaptive Token Routing、Residual Thinking Connection 和 Thinking Step Encoding，对重要 token 分配共享层的额外计算深度；在 162M–466M 语言模型上提升准确率和可变计算效率，尚无机器人闭环验证及可核对的官方 ITT 代码。"
 ---
 
 # Inner Thinking Transformer：用动态深度在隐藏状态中多想几步
@@ -44,18 +43,6 @@ summary: "ITT（Inner Thinking Transformer，ACL 2025，arXiv:2502.13842）以 A
 - **参数数目与推理计算量分开：** 参数不变也可提升有效计算深度，代价是部分 token 多轮前向与训练反传开销。
 - **计算位置与计算次数都可调：** ATR 每一轮挑选 token，RTC 合并多轮结果，而非让所有 token 统一多跑几层。
 - **迁移价值是架构启发：** 对 [VLA](../methods/vla.md) 等含 Transformer 的高层推理模块可能有研究价值，但论文没有 VLA、机器人操作或机载实时实验，不能推断可以提高机器人成功率。
-
-## 核心信息
-
-| 项 | 论文事实 |
-|----|----------|
-| 机构 | 中国科学院信息工程研究所、中国科学院大学、百度、北京师范大学 |
-| 发表 | ACL 2025 Long Papers；DOI 10.18653/v1/2025.acl-long.1369 |
-| 原文版本 | arXiv 2502.13842v2（2025-02-23） |
-| 预训练 | RedPajama、50B tokens、8×A100 80GB；序列长度 4096（§4.1） |
-| 规模 / 基线 | 162M、230M、466M；Vanilla Transformer、Loop、ITT |
-| 更深计算 | 每隔一层可换为 ITT 层；循环/思考步配置为 2×、3×、4× |
-| 代码状态 | 论文及 ACL 条目未提供 ITT 官方代码入口；所引用 Sheared-LLaMA 是第三方实验基础设施 |
 
 ## 核心机制
 
@@ -93,6 +80,28 @@ flowchart TD
 
 图为**论文方法图**；真实实现涉及 token 索引、KV cache 与路由容量，不能据图认定已有公开源码可运行。
 
+## 工程实践与复现
+
+- **适用研究位置：** 如果要研究 [Transformer](../concepts/transformer.md) 中的 token 路由/动态深度，可围绕同参数、同训练 token、同推理 FLOPs 做三组基线（dense / loop / ITT）；保留各自 PPL、准确率和单请求 P95 延迟。
+- **机器人扩展需重新验证：** 可以用在 [VLA](../methods/vla.md) 的语义层作为研究假设，先测实际 token 形状、动作延迟/抖动及闭环成功率；与 [Action Chunking](../methods/action-chunking.md) 的时间维度解耦不是同一机制。
+- **源码运行时序图：不适用。** 未找到可核对的 ITT 官方实现仓库或运行入口；附录算法 1 是论文伪代码，不能冒充实际训练/推理源码时序图。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 项 | 论文事实 |
+|----|----------|
+| 机构 | 中国科学院信息工程研究所、中国科学院大学、百度、北京师范大学 |
+| 发表 | ACL 2025 Long Papers；DOI 10.18653/v1/2025.acl-long.1369 |
+| 原文版本 | arXiv 2502.13842v2（2025-02-23） |
+| 预训练 | RedPajama、50B tokens、8×A100 80GB；序列长度 4096（§4.1） |
+| 规模 / 基线 | 162M、230M、466M；Vanilla Transformer、Loop、ITT |
+| 更深计算 | 每隔一层可换为 ITT 层；循环/思考步配置为 2×、3×、4× |
+| 代码状态 | 论文及 ACL 条目未提供 ITT 官方代码入口；所引用 Sheared-LLaMA 是第三方实验基础设施 |
+
 ## 实验与评测
 
 | 对照（表 1） | 参数量 | FLOPs（表中口径） | 平均准确率 |
@@ -120,12 +129,6 @@ flowchart TD
 3. **162M ITT×4 ≈ 466M dense 的 96.5% 平均准确率**只在论文给定的语言评测与预算设置中成立，不能外推到具身策略。
 4. **训练数据节省不等于算力节省**，部署必须对比实际吞吐、显存和最坏响应时间。
 5. **当前只验证至 466M，缺乏开源 ITT 入口与机器人实验**；不应直接写成已部署的 VLA 方案。
-
-## 工程实践与复现
-
-- **适用研究位置：** 如果要研究 [Transformer](../concepts/transformer.md) 中的 token 路由/动态深度，可围绕同参数、同训练 token、同推理 FLOPs 做三组基线（dense / loop / ITT）；保留各自 PPL、准确率和单请求 P95 延迟。
-- **机器人扩展需重新验证：** 可以用在 [VLA](../methods/vla.md) 的语义层作为研究假设，先测实际 token 形状、动作延迟/抖动及闭环成功率；与 [Action Chunking](../methods/action-chunking.md) 的时间维度解耦不是同一机制。
-- **源码运行时序图：不适用。** 未找到可核对的 ITT 官方实现仓库或运行入口；附录算法 1 是论文伪代码，不能冒充实际训练/推理源码时序图。
 
 ## 局限与风险
 

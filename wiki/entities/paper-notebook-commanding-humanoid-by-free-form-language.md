@@ -1,18 +1,20 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
-status: draft
-updated: 2026-11-06
+status: complete
+updated: 2026-12-10
 arxiv: "2511.22963"
+summary: "让人形听懂并执行自由形式自然语言指令，是迈向无缝人机交互与通用具身智能的关键一步。本文提出 Humanoid-LLA（Large Language Action Model），针对两大核心难题——成对语言-动作数据稀缺与物理不稳定——给出解法：通过学习一个统一的人-人形动作词表（unified human-humanoid motion vocabulary），把高层语言语义与物理可控的底层控制连接起来；并采用一个新颖的两阶段微调框架：先做有监督的动作思维链（motion Chain-of-Thought）学习，再用物理反馈引导的强化学习精修。借助跨本体（cross-embodiment）设计实现泛化。结果：对新语言指令有更好泛化、生成多样动作且保持高物理保真，并在仿真与真实跨本体实验中验证。"
+original: ../../sources/papers/humanoid_pnb_commanding-humanoid-by-free-form-language-a-larg.md
+sources:
+  - ../../sources/papers/humanoid_pnb_commanding-humanoid-by-free-form-language.md
+  - ../../sources/papers/humanoid_pnb_commanding-humanoid-by-free-form-language-a-larg.md
 related:
   - ../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md
   - ../overview/humanoid-paper-notebooks-index.md
   - paper-loco-manip-161-023-uniact.md
   - paper-bfm-37-langwbc.md
   - paper-notebook-rl-from-physical-feedback-aligning-large-motion.md
-sources:
-  - ../../sources/papers/humanoid_pnb_commanding-humanoid-by-free-form-language.md
-summary: "让人形听懂并执行自由形式自然语言指令，是迈向无缝人机交互与通用具身智能的关键一步。本文提出 Humanoid-LLA（Large Language Action Model），针对两大核心难题——成对语言-动作数据稀缺与物理不稳定——给出解法：通过学习一个统一的人-人形动作词表（unified human-humanoid motion vocabulary），把高层语言语义与物理可控的底层控制连接起来；并采用一个新颖的两阶段微调框架：先做有监督的动作思维链（motion Chain-of-Thought）学习，再用物理反馈引导的强化学习精修。借助跨本体（cross-embodiment）设计实现泛化。结果：对新语言指令有更好泛化、生成多样动作且保持高物理保真，并在仿真与真实跨本体实验中验证。"
 ---
 
 # Commanding Humanoid by Free-form Language
@@ -70,15 +72,6 @@ flowchart TD
 
 图依据：论文 §3 / Fig.2。
 
-## 解决什么问题
-
-用自由语言指挥人形面临两道坎：
-
-- **数据稀缺**：可在特定人形上执行的成对「语言-动作」数据少，且难以大规模采集；
-- **物理不稳定**：全身动作对小误差敏感，接触动力学会放大误差导致摔倒。
-
-论文还指出两类既有范式的局限：运动模仿范式（文本生成人体动作再重定向）中，生成器只在人类分布上训练，常产生违反人形动力学的动作；蒸馏范式（从特权跟踪器蒸馏文本条件策略）把语义理解与运动控制压进同一个变分模型，削弱语言接地。论文要做的是：用统一动作词表把语言与物理控制对齐，并通过训练让模型对新指令泛化且保持物理保真。
-
 ## 核心原理
 
 **输入 → 机制 → 输出**：输入为自然语言指令 $w$（训练时另有人体动作、重定向人形动作及其 motion CoT）；模型先把语言译为动作 token 序列，再由词表控制器执行为关节目标；输出为人形全身动作，推理时无需解码与重定向。
@@ -102,6 +95,31 @@ flowchart TD
 2. **两阶段微调**：监督动作思维链学映射，物理反馈 RL 补物理稳定；
 3. **跨本体泛化**：同一套 token 语义可迁移到不同人形（论文实机为 Unitree G1 与 Booster T1）；
 4. **泛化与保真的目标**：对新语言指令泛化，生成多样且物理可信的动作。
+
+## 工程实践
+
+| 项目 | 内容 |
+|---|---|
+| 输入 / 输出 | 输入：自然语言指令（原子指令直接透传；抽象或组合指令先经 VLM 生成 motion CoT）；输出：动作 token 经 π_vocab 得到人形关节目标 |
+| 数据规模（论文报告） | AMASS 文本标注子集约 27K 条；G1 可执行子集约 70%；SFT 使用全部增强后的人类语料，RL 只用可执行子集 |
+| 关键超参 | **未核实**（论文说明在附录，本次未取得） |
+| 调试指标 | 生成侧 FID、R-Precision、MM-Dist、Div；物理侧 Succ.、MPJPE、Evel、Eacc。消融表显示 Succ. 对 RLFT 最敏感 |
+| 真机平台 | Unitree G1、Booster T1（定性演示，论文 Fig.3） |
+| 开源状态 | 项目页 `Code (coming soon)`，未列仓库；截至 2026-11-06 无可运行官方代码 |
+| 源码运行时序图 | **不适用**（项目页无可运行官方代码，仅有宣称将开源的占位表述） |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+用自由语言指挥人形面临两道坎：
+
+- **数据稀缺**：可在特定人形上执行的成对「语言-动作」数据少，且难以大规模采集；
+- **物理不稳定**：全身动作对小误差敏感，接触动力学会放大误差导致摔倒。
+
+论文还指出两类既有范式的局限：运动模仿范式（文本生成人体动作再重定向）中，生成器只在人类分布上训练，常产生违反人形动力学的动作；蒸馏范式（从特权跟踪器蒸馏文本条件策略）把语义理解与运动控制压进同一个变分模型，削弱语言接地。论文要做的是：用统一动作词表把语言与物理控制对齐，并通过训练让模型对新指令泛化且保持物理保真。
 
 ## 核心信息
 
@@ -190,18 +208,6 @@ flowchart TD
 - **作者自述的首创性**：「first free-form text-to-humanoid whole-body control」为论文自述，未独立核实。
 - **附录缺失**：架构细节、奖励权重、训练超参与基线实现均在附录中，本页未能核对（未核实），直接影响复现。
 - **常见误区**：Humanoid-LLA 的 LLM 输出的是词表 token，经 π_vocab 执行，并不直接输出关节角；把它当成「端到端 LLM 控制器」会误解其接口设计。
-
-## 工程实践
-
-| 项目 | 内容 |
-|---|---|
-| 输入 / 输出 | 输入：自然语言指令（原子指令直接透传；抽象或组合指令先经 VLM 生成 motion CoT）；输出：动作 token 经 π_vocab 得到人形关节目标 |
-| 数据规模（论文报告） | AMASS 文本标注子集约 27K 条；G1 可执行子集约 70%；SFT 使用全部增强后的人类语料，RL 只用可执行子集 |
-| 关键超参 | **未核实**（论文说明在附录，本次未取得） |
-| 调试指标 | 生成侧 FID、R-Precision、MM-Dist、Div；物理侧 Succ.、MPJPE、Evel、Eacc。消融表显示 Succ. 对 RLFT 最敏感 |
-| 真机平台 | Unitree G1、Booster T1（定性演示，论文 Fig.3） |
-| 开源状态 | 项目页 `Code (coming soon)`，未列仓库；截至 2026-11-06 无可运行官方代码 |
-| 源码运行时序图 | **不适用**（项目页无可运行官方代码，仅有宣称将开源的占位表述） |
 
 ## 关联页面
 

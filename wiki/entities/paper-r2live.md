@@ -1,11 +1,15 @@
 ---
 type: entity
 project_id: r2live
-arxiv: "2102.12400"
-code: https://github.com/hku-mars/r2live
 tags: [paper, slam, lidar, visual-inertial, lio, vio, kalman-filter, factor-graph, livox, hku]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
+arxiv: "2102.12400"
+code: "https://github.com/hku-mars/r2live"
+summary: "R2LIVE（HKU MARS，RA-L 2021）：在 FAST-LIO 与 VINS-Mono 之上，用误差状态迭代卡尔曼滤波紧耦合融合 LiDAR、IMU、相机，再以固定 LiDAR 位姿的滑窗因子图优化相机关键帧与视觉路标；在 Livox AVIA 小视场场景验证鲁棒性。"
+original: ../../sources/papers/r2live_arxiv_2102_12400.md
+sources:
+  - ../../sources/papers/r2live_arxiv_2102_12400.md
 related:
   - ../entities/fast-lio.md
   - ../entities/paper-vins-mono.md
@@ -18,11 +22,6 @@ related:
   - ../concepts/sensor-fusion.md
   - ../concepts/lidar-sensing.md
   - ../comparisons/lidar-slam-lio-vio-selection.md
-sources:
-  - ../../sources/papers/r2live_arxiv_2102_12400.md
-original:
-  - ../../sources/papers/r2live_arxiv_2102_12400.md
-summary: "R2LIVE（HKU MARS，RA-L 2021）：在 FAST-LIO 与 VINS-Mono 之上，用误差状态迭代卡尔曼滤波紧耦合融合 LiDAR、IMU、相机，再以固定 LiDAR 位姿的滑窗因子图优化相机关键帧与视觉路标；在 Livox AVIA 小视场场景验证鲁棒性。"
 ---
 
 # R2LIVE：鲁棒实时的激光-惯性-视觉紧耦合状态估计与建图
@@ -88,6 +87,32 @@ flowchart TD
 - **LiDAR 位姿在图中固定，LiDAR 原始点不参与**，以保持后端轻量；作用对象是相机关键帧位姿与视觉路标，同时标定相机与 LiDAR-IMU 子系统间的时间偏移。
 - 因子图在**独立线程**运行，速率低于滤波（§VI-F）。
 
+## 工程实践
+
+- **环境（README，未验证）：** Ubuntu 16.04 / 18.04，ROS Kinetic / Melodic，Ceres，livox_ros_driver；提供 Docker；`roslaunch r2live demo.launch` 后播放作者录制的 rosbag（indoor_aggressive.bag 对应 Exp-1，hku_main_building.bag 对应 Exp-3）。
+- **自采数据：** README 要求用其改过时间戳的 livox 驱动，使 LiDAR/IMU 与图像时间对齐，对应论文“时间偏移预标定”的假设。
+- **标定前提：** LiDAR-IMU 外参需已知，时间偏移需预标定；只有相机-IMU 外参在线估计（§IV-B）。
+- **传感器：** 论文只在 Livox AVIA 小视场 LiDAR 加全局快门相机的手持设备上验证。
+- **许可：** GPLv2，商用需联系作者（README）。
+- **本页未读仓库源码，也未运行代码**，以上均为文档层面信息。
+
+### 源码运行时序图
+
+官方仓库 `hku-mars/r2live` 提供可运行节点与启动入口，主入口为 `r2live/launch/demo.launch`、核心实现 `r2live/src/estimator_node.cpp` 与 `feature_tracker/src/feature_tracker_node.cpp`（检出函数/符号 `predict, update, img_callback`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant L as r2live/launch/demo.launch
+    participant N1 as r2live/src/estimator_node.cpp
+    participant N2 as feature_tracker/src/feature_tracker_node.cpp
+    participant OUT as feature_tracker/feature_tracker
+    L->>N1: Load params and start node feature_tracker/feature_tracker
+    N1->>N2: Publish sensor stream and state via predict
+    N2->>OUT: Run online estimation / optimization and update map or control
+    OUT-->>N1: Feedback refined state / visualization topic
+```
+
 ## 实验与评测
 
 设备（§VI-A）：手持 2.09 kg，DJI Manifold-2c（i7-8550U、8 GB），Livox AVIA，全局快门相机；真值只在 Exp-4 用 D-GPS RTK。数值取自 RA-L 修订稿，arXiv v1 与其有出入处见[来源归档](../../sources/papers/r2live_arxiv_2102_12400.md)。
@@ -122,31 +147,6 @@ flowchart TD
 | [LIO-SAM](../entities/lio-sam.md) | 论文 §II-B 把它列为滑窗关键帧因子图的 LIO 工作，实验中未对比 |
 | [FAST-LIVO2](../entities/paper-rcl-2408-14035-fast-livo2-fast-direct-lidar-inertial-visual-odo.md) | 同一团队后续的直接法 LIVO；对照时注意 R2LIVE 用的是稀疏角点重投影 |
 
-## 工程实践
-
-- **环境（README，未验证）：** Ubuntu 16.04 / 18.04，ROS Kinetic / Melodic，Ceres，livox_ros_driver；提供 Docker；`roslaunch r2live demo.launch` 后播放作者录制的 rosbag（indoor_aggressive.bag 对应 Exp-1，hku_main_building.bag 对应 Exp-3）。
-- **自采数据：** README 要求用其改过时间戳的 livox 驱动，使 LiDAR/IMU 与图像时间对齐，对应论文“时间偏移预标定”的假设。
-- **标定前提：** LiDAR-IMU 外参需已知，时间偏移需预标定；只有相机-IMU 外参在线估计（§IV-B）。
-- **传感器：** 论文只在 Livox AVIA 小视场 LiDAR 加全局快门相机的手持设备上验证。
-- **许可：** GPLv2，商用需联系作者（README）。
-- **本页未读仓库源码，也未运行代码**，以上均为文档层面信息。
-
-## 局限
-
-**论文自己承认或隐含的：**
-
-- 假设三传感器时间偏移预标定、LiDAR-IMU 外参已知（§IV-B）；因子图虽然标定相机与 LiDAR-IMU 的时间偏移，但滤波本身并未估计。
-- 因子图固定 LiDAR 位姿且不用原始点，是为轻量而作的取舍（§V）；它不是对全局轨迹的联合优化，也没有回环检测（Exp-3 靠低漂移自闭环，作者自述）。
-- 视觉部分是稀疏角点 + 重投影，论文未给 LiDAR 点云上色或光度模型。
-
-**我读到的未验证 / 对不上之处（读后判断）：**
-
-- Exp-1、Exp-2、Exp-3 为定性证据，没有 D-GPS 真值；定量对比只有 Exp-4 的两条序列，评测序列少，且作者未给多次运行方差。
-- Table I 里 R2LIVE-LIO（LiDAR-惯性子系统）在序列 (a) 的 50 m RTE 为 16.22%，300 m 为 2.19%，明显差于 Fast-Lio（2.82% / 0.33%），论文没有解释为何基于 FAST-LIO 的子系统会比 FAST-LIO 本体差；序列 (b) 里 R2LIVE-LIO 的 300 m RTE（0.14%）反而低于 Fast-Lio（0.37%）。两个子系统与 FAST-LIO / VINS-Mono 的实现差异未说明，因此消融结论需谨慎。
-- “R2LIVE-LC” 行在正文里没有定义（推测为 LiDAR-相机组合，属推测）。
-- v1 与修订稿在 Exp-3、Exp-4 的数据与表述有改动（见来源归档“版本差异”），引用数字时要标明版本。
-- 与 LIO-SAM、LVI-SAM 等因子图类 LIVO/LIO 系统没有直接对比（作者称这类 LIVO 系统当时无开源实现，§VI）。
-
 ## 与综述文章说法的核对
 
 被引自《激光雷达 SLAM 算法最新综述》（刘铭哲等，公众号「新机器视觉」转载，2026-11-11）的原句：“香港大学Lin等提出的R2LIVE，使用误差状态迭代卡尔曼滤波融合三个传感器的测量值进行状态估计，并通过因子图进一步优化提高整体精度，但其视觉系统采用特征点法，时间开销大且在非结构化环境下易失效。”
@@ -169,6 +169,22 @@ flowchart TD
 2. 在 190 m 地铁隧道与约 900 m 室内外闭环路线中保持可用，而 VINS-Mono 与单独子系统失效或漂移（Exp-2、Exp-3，定性）。
 3. 机载 i7 上各模块数十毫秒内完成，因子图在独立线程低频运行（Table II）。
 4. 局限：定量证据只有两条序列且无方差，需预标定时间偏移与 LiDAR-IMU 外参，无回环，子系统 R2LIVE-LIO 差于 FAST-LIO 的原因未解释。
+
+## 局限
+
+**论文自己承认或隐含的：**
+
+- 假设三传感器时间偏移预标定、LiDAR-IMU 外参已知（§IV-B）；因子图虽然标定相机与 LiDAR-IMU 的时间偏移，但滤波本身并未估计。
+- 因子图固定 LiDAR 位姿且不用原始点，是为轻量而作的取舍（§V）；它不是对全局轨迹的联合优化，也没有回环检测（Exp-3 靠低漂移自闭环，作者自述）。
+- 视觉部分是稀疏角点 + 重投影，论文未给 LiDAR 点云上色或光度模型。
+
+**我读到的未验证 / 对不上之处（读后判断）：**
+
+- Exp-1、Exp-2、Exp-3 为定性证据，没有 D-GPS 真值；定量对比只有 Exp-4 的两条序列，评测序列少，且作者未给多次运行方差。
+- Table I 里 R2LIVE-LIO（LiDAR-惯性子系统）在序列 (a) 的 50 m RTE 为 16.22%，300 m 为 2.19%，明显差于 Fast-Lio（2.82% / 0.33%），论文没有解释为何基于 FAST-LIO 的子系统会比 FAST-LIO 本体差；序列 (b) 里 R2LIVE-LIO 的 300 m RTE（0.14%）反而低于 Fast-Lio（0.37%）。两个子系统与 FAST-LIO / VINS-Mono 的实现差异未说明，因此消融结论需谨慎。
+- “R2LIVE-LC” 行在正文里没有定义（推测为 LiDAR-相机组合，属推测）。
+- v1 与修订稿在 Exp-3、Exp-4 的数据与表述有改动（见来源归档“版本差异”），引用数字时要标明版本。
+- 与 LIO-SAM、LVI-SAM 等因子图类 LIVO/LIO 系统没有直接对比（作者称这类 LIVO 系统当时无开源实现，§VI）。
 
 ## 关联页面
 

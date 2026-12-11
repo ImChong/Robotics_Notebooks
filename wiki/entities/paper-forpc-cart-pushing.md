@@ -1,19 +1,15 @@
 ---
 type: entity
 project_id: forpc-cart-pushing
-tags:
-  - paper
-  - humanoid
-  - rl
-  - whole-body-control
-  - loco-manipulation
-  - force-estimation
-  - residual-policy
-  - sim2real
-  - unitree-g1
+tags: [paper, humanoid, rl, whole-body-control, loco-manipulation, force-estimation, residual-policy, sim2real, unitree-g1]
 status: complete
-updated: 2026-11-10
+updated: 2026-12-10
 arxiv: "2611.08664"
+summary: "ForPC（arXiv:2611.08664）：两阶段 RL 的力感知人形全身推车控制。先训带手部外力扰动的移动先验，再从机载观测推断力隐变量与状态隐变量，驱动残差策略协调臂、腰、腿；仿真最多降低车速 RMSE 68.2%，零样本迁移 Unitree G1 推 30 kg 车。"
+original: ../../sources/papers/forpc-cart-pushing_arxiv_2611_08664.md
+sources:
+  - ../../sources/papers/forpc-cart-pushing_arxiv_2611_08664.md
+  - ../../sources/sites/forpc.md
 related:
   - ../concepts/whole-body-control.md
   - ../methods/residual-policy-learning.md
@@ -29,12 +25,6 @@ related:
   - ../entities/paper-loco-manip-161-109-falcon.md
   - ../entities/paper-hulk-forceful-loco-manipulation.md
   - ../entities/paper-resmimic.md
-sources:
-  - ../../sources/papers/forpc-cart-pushing_arxiv_2611_08664.md
-  - ../../sources/sites/forpc.md
-original:
-  - ../../sources/papers/forpc-cart-pushing_arxiv_2611_08664.md
-summary: "ForPC（arXiv:2611.08664）：两阶段 RL 的力感知人形全身推车控制。先训带手部外力扰动的移动先验，再从机载观测推断力隐变量与状态隐变量，驱动残差策略协调臂、腰、腿；仿真最多降低车速 RMSE 68.2%，零样本迁移 Unitree G1 推 30 kg 车。"
 ---
 
 # ForPC：力感知人形全身推车（arXiv:2611.08664）
@@ -88,6 +78,18 @@ flowchart TD
 4. **内力惩罚（式 15–16）：** 将双手旋量分解为驱动分量与内力分量，按各抓握方向承载能力归一后惩罚内力。
 5. **训练与评测环境（第 5.1 节）：** Isaac Lab 训练，Isaac Sim 与 MuJoCo 评测，50 Hz；空车 12 kg 四脚轮；训练时使用动力学随机化与观测噪声（图 3 图注）。
 
+## 工程实践
+
+- **复现要点：** 先训移动先验（带随机手部旋量与臂 / 腰姿态偏移，偏移范围与第二阶段残差范围匹配，第 4.1 节），冻结后再训残差与 teacher-student 估计器。
+- **部署链路：** 部署时去掉特权编码器，只保留归一化器、student 推断网络与任务策略；真机只用本体感知、关节力矩与 AprilTag 相对朝向（第 5.4 节）。
+- **硬件与设置：** Unitree G1 + Dex3-1 三指手固定抓握，腰 roll / pitch 固定，头部 RealSense（第 5.1 节）。关联实现可参考 [Isaac Lab](../entities/isaac-lab.md)、[Unitree G1](../entities/unitree-g1.md)。
+- **未披露项：** RL 算法名、网络结构细节、训练步数、奖励权重、随机化范围正文均未给出，复现需等代码。项目页标注 **Code Coming soon**（截至 2026-11-10）。
+- **源码运行时序图：** **不适用**（训练、推理与部署代码尚未发布，不能编造实际函数调用）。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 关键结果
 
 | 评测 | 结果 | 出处 |
@@ -101,14 +103,6 @@ flowchart TD
 
 消融（同为作者自述的解读）：加力感知比同一标准先验降 RMSE 最多 36.1%，在手部载荷下训练先验再降最多 13.5%、并把路线成功率提到 100%（第 5.2 节）。
 
-## 工程实践
-
-- **复现要点：** 先训移动先验（带随机手部旋量与臂 / 腰姿态偏移，偏移范围与第二阶段残差范围匹配，第 4.1 节），冻结后再训残差与 teacher-student 估计器。
-- **部署链路：** 部署时去掉特权编码器，只保留归一化器、student 推断网络与任务策略；真机只用本体感知、关节力矩与 AprilTag 相对朝向（第 5.4 节）。
-- **硬件与设置：** Unitree G1 + Dex3-1 三指手固定抓握，腰 roll / pitch 固定，头部 RealSense（第 5.1 节）。关联实现可参考 [Isaac Lab](../entities/isaac-lab.md)、[Unitree G1](../entities/unitree-g1.md)。
-- **未披露项：** RL 算法名、网络结构细节、训练步数、奖励权重、随机化范围正文均未给出，复现需等代码。项目页标注 **Code Coming soon**（截至 2026-11-10）。
-- **源码运行时序图：** **不适用**（训练、推理与部署代码尚未发布，不能编造实际函数调用）。
-
 ## 结论
 
 **ForPC 在仿真里把「推断手部力 + 残差修正」对推车车速跟踪的增益量化得很清楚，真机部分只是零样本可行性演示，不是对照实验。**
@@ -118,11 +112,6 @@ flowchart TD
 3. 内力比（表 4）是协调质量的次要指标，且评估用的是仿真参考旋量而非估计值，不能直接当真机双手协调度。
 4. 力估计精度（R² 侧向仅 0.78，表 3）只在 Isaac Sim 内报告，部署前需用真机力测量复核。
 5. 部署读法：真机只用本体感知、关节力矩与 AprilTag 朝向即可运行，但仅覆盖一种四脚轮车与固定抓握，换物体 / 接触模式需重训。
-
-## 局限
-
-- **作者自述：** 仅覆盖一种四脚轮平台车与固定抓握姿态，后续要扩展到其他轮式物体与接触模式，并加入更丰富的外部感知以应对杂乱环境（第 5.1、6 节）。
-- **读者观察（非作者结论）：** 定量对比只有仿真（Isaac Sim，速度跟踪另含 MuJoCo 的 sim-to-sim）；真机为定性演示，无与 Loco-only 的实机对照或误差表。仿真载荷只测 15 / 25 kg，30 kg 仅在真机演示。力与速度估计精度只在 Isaac Sim 内报告。内力比评估中各配置的手部载荷取自仿真参考旋量，而不是估计值（第 5.3.2 节）。基线只有自身消融，未与 HAIC、FALCON 等做数值对比。表 1 中 RMSF 并非每格 ForPC 最优。前向运动下各配置内力比都很高、差异小，作者给出的解释标为「可能」。论文未列作者机构；项目页提供研究展示并标注 **Code Coming soon**，源码仍未发布。
 
 ## 与其他工作对比
 
@@ -137,6 +126,11 @@ flowchart TD
 
 - [DKWBC](./paper-dkwbc.md) 用逆动力学 + PD 承担参考全身运动跟踪，RL 输出平衡力矩残差；ForPC 不跟踪任意全身动作参考，而是冻结移动先验，通过力与状态隐变量估计后输出**推车任务**残差，实机需 AprilTag 相对车朝向。
 - [STEP](./paper-step-spatiotemporal-humanoid-locomotion.md) 在深度与本体多模态下学习越障运动策略，而 ForPC 重点是双手接触力与载荷扰动；两者评测任务及指标不相同。
+
+## 局限
+
+- **作者自述：** 仅覆盖一种四脚轮平台车与固定抓握姿态，后续要扩展到其他轮式物体与接触模式，并加入更丰富的外部感知以应对杂乱环境（第 5.1、6 节）。
+- **读者观察（非作者结论）：** 定量对比只有仿真（Isaac Sim，速度跟踪另含 MuJoCo 的 sim-to-sim）；真机为定性演示，无与 Loco-only 的实机对照或误差表。仿真载荷只测 15 / 25 kg，30 kg 仅在真机演示。力与速度估计精度只在 Isaac Sim 内报告。内力比评估中各配置的手部载荷取自仿真参考旋量，而不是估计值（第 5.3.2 节）。基线只有自身消融，未与 HAIC、FALCON 等做数值对比。表 1 中 RMSF 并非每格 ForPC 最优。前向运动下各配置内力比都很高、差异小，作者给出的解释标为「可能」。论文未列作者机构；项目页提供研究展示并标注 **Code Coming soon**，源码仍未发布。
 
 ## 关联页面
 

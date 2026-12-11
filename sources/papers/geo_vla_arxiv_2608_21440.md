@@ -1,4 +1,6 @@
 # Geo-VLA: Geometry-Aware Vision-Language-Action Planning via Internalization of Map Semantics（arXiv:2608.21440）
+- **核对范围：** 已提取并核对 arXiv:2608.21440 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 > 来源归档（ingest · 多模空间公众号策展）
 

@@ -1,14 +1,13 @@
 ---
 type: entity
 project_id: m2adaptvla
-arxiv: "2611.34560"
-project: https://tlf-tlf.github.io/M2AdaptVLAPage/
 tags: [paper, vla, contact-rich-manipulation, test-time-adaptation, x-square-robot, cqu, ustc, edinburgh]
 status: complete
-updated: 2026-11-29
+updated: 2026-12-10
+arxiv: "2611.34560"
+project: "https://tlf-tlf.github.io/M2AdaptVLAPage/"
 summary: "M²AdaptVLA 同时读视觉快权重记忆与腕部力/力矩历史，用动作与未来受力联合去噪，并凭真机测量对末步做轻量在线适配。"
-original:
-  - ../../sources/papers/m2adaptvla_arxiv_2611_34560.md
+original: ../../sources/papers/m2adaptvla_arxiv_2611_34560.md
 sources:
   - ../../sources/papers/m2adaptvla_arxiv_2611_34560.md
   - ../../sources/sites/m2adaptvla-project.md
@@ -34,14 +33,6 @@ related:
 | TCN | Temporal Convolutional Network | 因果卷积编码有时间顺序的受力历史 |
 | FIFO | First-In, First-Out | 有限容量的视觉条目队列 |
 | LoRA | Low-Rank Adaptation | 基础权重冻结时，按实测受力误差更新低秩适配器 |
-
-## 核心信息
-
-| 项目 | 内容 |
-|---|---|
-| 机构 | 自变量机器人、重庆大学、中国科学技术大学、爱丁堡大学 |
-| 基座与硬件 | WALL-X / Qwen3.5，TeleTwin Desktop 和天机双臂，三视角图像及双腕六轴测量 |
-| 原文 | [arXiv:2611.34560v1](https://arxiv.org/html/2611.34560v1) · [作者项目](https://tlf-tlf.github.io/M2AdaptVLAPage/) |
 
 ## 为什么重要
 
@@ -69,6 +60,22 @@ flowchart LR
   L -->|"后续决策"| D
 ```
 
+## 工程实践
+
+附录擦板协议在执行第 4、8、12、16 步取检查时刻，左右腕独立判定每组六轴是否齐全、数值有限、已到达且时间戳在完成前 8 ms 内；没有合格样本则跳过更新。配置应核对统一坐标、训练归一化和缓存幂等性；图像和受力不同步时不要强行用错步读数监督。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 项目 | 内容 |
+|---|---|
+| 机构 | 自变量机器人、重庆大学、中国科学技术大学、爱丁堡大学 |
+| 基座与硬件 | WALL-X / Qwen3.5，TeleTwin Desktop 和天机双臂，三视角图像及双腕六轴测量 |
+| 原文 | [arXiv:2611.34560v1](https://arxiv.org/html/2611.34560v1) · [作者项目](https://tlf-tlf.github.io/M2AdaptVLAPage/) |
+
 ## 实验与评测
 
 | 条件 | 作者报告 | 解读 |
@@ -83,14 +90,6 @@ flowchart LR
 - [RoboTTT](paper-robottt-test-time-training-vla-context.md) 将快权重用于动作专家特征；本文同 WALL-X 基座的 RoboTTT-style 消融与本文的视觉编码快权重 + 独立 FIFO 在写入位置和时间上不同，不能把消融视为复现另一篇全部系统。
 - [ForceWAM](paper-forcewam.md) 提供另一种用预测建模接触的思路；本文部署信号是同步实测腕部力/力矩与已执行步预测之间的误差，且只更新低秩权重，而不把预测力当成实测反馈。
 
-## 工程实践
-
-附录擦板协议在执行第 4、8、12、16 步取检查时刻，左右腕独立判定每组六轴是否齐全、数值有限、已到达且时间戳在完成前 8 ms 内；没有合格样本则跳过更新。配置应核对统一坐标、训练归一化和缓存幂等性；图像和受力不同步时不要强行用错步读数监督。
-
-## 局限与风险
-
-视觉和受力双记忆增加整体推理成本；适配只针对论文验证的接触变化，不能外推长期运行、任意负载或稳定性保障。**源码运行时序图不适用：** 截至 2026-11-29，作者公开项目和演示，未核实专用可运行代码、权重或示范下载。上图是论文机制图。
-
 ## 结论
 
 把接触预测用于更新策略，关键是把误差归在对应的已执行动作，而非笼统地拿当前受力训练。
@@ -98,6 +97,10 @@ flowchart LR
 - 分别监控任务进度、单步接触合规、整体成功率和闭环延迟。
 - 测试小范围适配和固定策略，不能假定更新更多层更鲁棒。
 - 把观测丢失与有效零力区分开；按回合隔离视觉临时状态和在线优化状态。
+
+## 局限与风险
+
+视觉和受力双记忆增加整体推理成本；适配只针对论文验证的接触变化，不能外推长期运行、任意负载或稳定性保障。**源码运行时序图不适用：** 截至 2026-11-29，作者公开项目和演示，未核实专用可运行代码、权重或示范下载。上图是论文机制图。
 
 ## 关联页面
 

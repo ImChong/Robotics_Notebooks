@@ -1,22 +1,14 @@
 ---
 type: entity
 project_id: dreamvla
-tags:
-  - paper
-  - humanoid
-  - vla
-  - dagger
-  - residual-rl
-  - synthetic-data
-  - unitree-g1
-  - corl2026
-  - princeton
-  - berkeley
+tags: [paper, humanoid, vla, dagger, residual-rl, synthetic-data, unitree-g1, corl2026, princeton, berkeley]
 status: complete
-updated: 2026-11-11
+updated: 2026-12-10
 arxiv: "2611.10872"
 venue: "CoRL 2026"
-original:
+summary: "DreamVLA（arXiv:2611.10872，CoRL 2026）：生成人体动作经重定向后引导 SONIC 之上的残差 RL 专家，成功轨迹微调 GR00T，再用参考后缀条件的恢复式 DAgger 补采纠正轨迹；仅四个 G1 仿真任务，无代码。"
+original: ../../sources/papers/dreamvla_arxiv_2611_10872.md
+sources:
   - ../../sources/papers/dreamvla_arxiv_2611_10872.md
 related:
   - ../entities/paper-loco-manip-161-093-dreamcontrol.md
@@ -33,9 +25,6 @@ related:
   - ../concepts/lerobot-dataset-v3.md
   - ../concepts/reward-design.md
   - ../concepts/whole-body-control.md
-sources:
-  - ../../sources/papers/dreamvla_arxiv_2611_10872.md
-summary: "DreamVLA（arXiv:2611.10872，CoRL 2026）：生成人体动作经重定向后引导 SONIC 之上的残差 RL 专家，成功轨迹微调 GR00T，再用参考后缀条件的恢复式 DAgger 补采纠正轨迹；仅四个 G1 仿真任务，无代码。"
 ---
 
 # DreamVLA（arXiv:2611.10872）
@@ -87,6 +76,15 @@ flowchart LR
 3. **示教数据（§3.3）：** 仅成功判据 S(τ)=1 的 episode 入库，存图像、本体、动作、时间戳、指令；学生观测只含第一视角相机和本体感觉。
 4. **GR00T 蒸馏（§3.4）：** 先在 D0 上用 GR00T 原生动作损失微调（式 9），之后每轮：学生 rollout → 失败则取随机时刻状态 → 专家用同一参考从该相位续跑 → 成功才并入数据（式 11）→ 重训。动作块在每个接受段内部构造，不跨段。
 
+## 工程实践
+
+- **复现性：** 论文与项目页均无代码 / 数据链接；依赖 DreamControl、OmniControl、OmniRetarget、HumanoidMimicGen、SONIC、GR00T 等多个上游组件（§3，图 1）。项目页的视频截至 2026-11-11 为 "coming soon"。
+- **项目页数值抄写不一致：** 项目页结果小表与论文表 2 / 表 4 对不上（见下节），引用时以论文为准。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验结果
 
 - **评测设置（§4.1）：** 四任务判据见表 1；每个成功率 100 次 rollout；目标位置分布与生成参考时的分布相同（即评测不含分布外位置，我的补充观察）。
@@ -121,11 +119,6 @@ flowchart LR
 2. 残差 token RL 是专家可用的前提：绝对 token RL 全 0%，残差版 74.0%–88.6%（表 3）。
 3. 学生与专家仍有明显差距（Walk and Pick 18% 对 75.95%），Drawer / Button 上 DAgger 相对等量离线数据优势有限。
 4. 局限：仅四个 G1 仿真任务、评测分布与训练相同、单次 100 rollout 无置信区间，奖励与过滤仍是任务相关设计，无代码、无真机。
-
-## 工程实践
-
-- **复现性：** 论文与项目页均无代码 / 数据链接；依赖 DreamControl、OmniControl、OmniRetarget、HumanoidMimicGen、SONIC、GR00T 等多个上游组件（§3，图 1）。项目页的视频截至 2026-11-11 为 "coming soon"。
-- **项目页数值抄写不一致：** 项目页结果小表与论文表 2 / 表 4 对不上（见下节），引用时以论文为准。
 
 ## 与文章说法的核对
 

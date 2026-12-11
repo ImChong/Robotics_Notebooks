@@ -1,18 +1,14 @@
 ---
 type: entity
-tags:
-  - paper
-  - humanoid
-  - soccer
-  - robocup
-  - team-coordination
-  - perception
-  - model-based
-  - humanoid-paper-notebooks
-  - ucla
+tags: [paper, humanoid, soccer, robocup, team-coordination, perception, model-based, humanoid-paper-notebooks, ucla]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2512.09431"
+summary: "ARTEMIS（arXiv:2512.09431）：UCLA RoboCup 2024 Adult-Size 人形足球冠军系统——立体视觉+CLAP 定位、DAVG+cf-MPC 避障导航、集中式 behavior planner 协调角色与射门，与 swarm 去中心化群控形成对照。"
+original: ../../sources/papers/artemis_humanoid_soccer_team_coordination_arxiv_2512_09431.md
+sources:
+  - ../../sources/papers/artemis_humanoid_soccer_team_coordination_arxiv_2512_09431.md
+  - ../../sources/papers/humanoid_pnb_a-hierarchical-model-based-system-for-high-perfo.md
 related:
   - ../queries/robot-perception-stack-selection-loop.md
   - ../tasks/humanoid-soccer.md
@@ -23,11 +19,6 @@ related:
   - ../overview/paper-notebook-category-05-locomotion.md
   - ../overview/humanoid-paper-notebooks-index.md
   - ../../roadmap/depth-humanoid-soccer.md
-sources:
-  - ../../sources/papers/artemis_humanoid_soccer_team_coordination_arxiv_2512_09431.md
-  - ../../sources/papers/humanoid_pnb_a-hierarchical-model-based-system-for-high-perfo.md
-summary: "ARTEMIS（arXiv:2512.09431）：UCLA RoboCup 2024 Adult-Size 人形足球冠军系统——立体视觉+CLAP 定位、DAVG+cf-MPC 避障导航、集中式 behavior planner 协调角色与射门，与 swarm 去中心化群控形成对照。"
-original: ../../sources/papers/artemis_humanoid_soccer_team_coordination_arxiv_2512_09431.md
 ---
 
 # ARTEMIS：A Hierarchical, Model-Based System for High-Performance Humanoid Soccer
@@ -71,6 +62,15 @@ original: ../../sources/papers/artemis_humanoid_soccer_team_coordination_arxiv_2
 ## 核心机制
 
 ARTEMIS 将高压对抗下的全身控制与团队合作拆分为五层模型基流水线：顶层集中式 `Behavior planner` 与 `Kick/Neck Manager` 统管角色分配、跑位、视线扫描和射门授权；中层由动态增强可见图（DAVG）规划绕开队友和对手的全局无碰撞轨迹，交给 `cf-MPC` 跟踪；定位模块 CLAP 融合视觉场地线条标志与惯性里程计；底层 1 kHz 共享内存全身控制器在高速步态中并发执行无停顿踢球（in-gait kicking），并通过 ZED 2 深度点云保证近距避障。
+
+## 工程实践
+
+- **在全栈中渐进替换学习模块**：论文指出可将纯 RL 学习出的踢球或抗扰技能模块以技能插槽方式嵌入 Kick Manager，但全局角色抢点、队友避障及裁判机制交互仍保留模型基安全保障与可见图约束。
+- **低层高频率共享内存总线**：对 Adult-Size 级大惯量 QDD 双足平台，底层控制须跑在 ~1 kHz 共享内存环内以吸收高速迈步和强踢冲击。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 系统架构（群控相关）
 
@@ -116,11 +116,6 @@ flowchart TB
 
 - **Behavior planner：** 根据 evolving game state 选 **desired pose、角色、kick**；与 kick/neck manager 分工。
 - **通信：** 论文侧重 **机载视觉互见**；非 SPL 式极限 WiFi 拍卖（见 [人形多机协调](../concepts/humanoid-multi-robot-coordination.md) 三线对比）。
-
-## 工程实践
-
-- **在全栈中渐进替换学习模块**：论文指出可将纯 RL 学习出的踢球或抗扰技能模块以技能插槽方式嵌入 Kick Manager，但全局角色抢点、队友避障及裁判机制交互仍保留模型基安全保障与可见图约束。
-- **低层高频率共享内存总线**：对 Adult-Size 级大惯量 QDD 双足平台，底层控制须跑在 ~1 kHz 共享内存环内以吸收高速迈步和强踢冲击。
 
 ## 实验与评测
 

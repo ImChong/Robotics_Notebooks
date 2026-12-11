@@ -1,15 +1,13 @@
 ---
 type: entity
 project_id: physicl-scenes
-title_en: "Physicl Scenes: An Artist-created 3D Dataset for Learning Perception and Action"
-status: complete
-updated: 2026-11-30
-arxiv: "2611.33137"
-project: https://liu115.github.io/physicl-scenes/
 tags: [paper, dataset, simulation, mobile-manipulation, tum]
+status: complete
+updated: 2026-12-10
+arxiv: "2611.33137"
+project: "https://liu115.github.io/physicl-scenes/"
 summary: "艺术家构建的 6,499 个度量尺度场景，连接 PBR 视觉监督、部件级语义及可碰撞资产，支持移动取放与跨域感知研究；完整数据尚待发布。"
-original:
-  - ../../sources/papers/physicl_scenes_arxiv_2611_33137.md
+original: ../../sources/papers/physicl_scenes_arxiv_2611_33137.md
 sources:
   - ../../sources/papers/physicl_scenes_arxiv_2611_33137.md
   - ../../sources/sites/physicl_scenes.md
@@ -18,6 +16,7 @@ related:
   - ../tasks/manipulation.md
   - ../methods/vla.md
   - dataset-hssd.md
+title_en: "Physicl Scenes: An Artist-created 3D Dataset for Learning Perception and Action"
 ---
 
 # Physicl Scenes：面向感知与动作学习的人工制作 3D 场景数据集
@@ -77,6 +76,10 @@ flowchart TD
 - **开放核查（2026-11-29）：** [官方项目页](https://liu115.github.io/physicl-scenes/)可看场景、部件、灯光和模拟操作演示；数据区仍是 **Coming soon**。未见全量下载、训练代码、基准发行包或资产许可。源码运行时序图不适用；上图根据正文，不是已验证的代码调用链。
 - **拿到数据后先做小验收：** 抽一间房核对 GLB 米制坐标和摆放层级，再对一个抓取对象分别检查可见几何、碰撞几何和质量/惯性是否匹配。导入另一模拟器不应假定物理参数和坐标能无损继承。
 - **接入策略前：** 附录 E.4 的仿真示范以 20 Hz 记录腕部和底盘相机、约束下的关节目标和相对底盘目标。换机器人时重新核对观测、动作定义和场景划分，不把场景文件当成可直接微调的动作集。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 实验与评测
 

@@ -2,8 +2,13 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, state-estimation, legged-robot]
 status: complete
-updated: 2026-11-06
+updated: 2026-12-10
 arxiv: "2606.14160"
+summary: "GAIT 把足式机器人的本体感知测量做成「惯性-腿部（Inertial-Leg, IL）分词」——IMU 的陀螺与加速度计各占一个 token，每条腿各占一个 token——再用轻量的 Perceiver IO 交叉注意力学习「哪路测量此刻更可信」。因为一条腿只有触地时的前向运动学速度才可靠，注意力隐式学到了「按接触状态重新赋权」，不需要显式接触估计器。网络只用仿真 trot（对角小跑）数据训练，在未见的 bound / pace / pronk 步态上误差低于 NMN 与接触辅助 IEKF，并把估出的机身速度作为伪测量喂进 IEKF 得到完整位姿；推理约 0.12 MFLOPs、0.70 ms（桌面 CPU 测得）。"
+original: ../../sources/papers/gait_arxiv_2606_14160.md
+sources:
+  - ../../sources/papers/gait_arxiv_2606_14160.md
+  - ../../sources/papers/humanoid_pnb_gait.md
 related:
   - ../overview/paper-notebook-category-09-state-estimation.md
   - ../overview/humanoid-paper-notebooks-index.md
@@ -14,10 +19,6 @@ related:
   - ../entities/paper-notebook-contact-aided-invariant-ekf-for-legged-robots.md
   - ../entities/paper-notebook-the-invariant-extended-kalman-filter-as-a-stable.md
   - ../entities/raisim.md
-sources:
-  - ../../sources/papers/gait_arxiv_2606_14160.md
-  - ../../sources/papers/humanoid_pnb_gait.md
-summary: "GAIT 把足式机器人的本体感知测量做成「惯性-腿部（Inertial-Leg, IL）分词」——IMU 的陀螺与加速度计各占一个 token，每条腿各占一个 token——再用轻量的 Perceiver IO 交叉注意力学习「哪路测量此刻更可信」。因为一条腿只有触地时的前向运动学速度才可靠，注意力隐式学到了「按接触状态重新赋权」，不需要显式接触估计器。网络只用仿真 trot（对角小跑）数据训练，在未见的 bound / pace / pronk 步态上误差低于 NMN 与接触辅助 IEKF，并把估出的机身速度作为伪测量喂进 IEKF 得到完整位姿；推理约 0.12 MFLOPs、0.70 ms（桌面 CPU 测得）。"
 ---
 
 # GAIT
@@ -51,13 +52,6 @@ GAIT 把足式机器人的本体感知测量做成「惯性-腿部（Inertial-Le
 - **结构化输入范式**：按传感器语义分 token，相比把所有测量拍平成一个向量，网络能区分「哪条腿、哪类惯性量」。论文用 Go1 四足的消融证明了这种结构在跨地形、跨步态时的收益；对人形的迁移论文未验证（未核实）。
 - **学习 + 滤波的清晰接口**：网络只负责输出「机身速度 + 不确定度」，位姿与几何一致性交给 IEKF，兼顾学习的表达力与滤波的结构。
 - **计算开销低**：约 0.12 MFLOPs / 步，比同输入的标准自注意力低约 2.8×，比 NMN 低约 3.3×。
-
-## 解决什么问题
-
-足式机器人估计机身速度 / 位姿时，论文把现有 proprioceptive-only 方法归为两类，各有缺口：
-
-1. **接触辅助 IEKF（模型驱动）**：靠「支撑足静止」假设做测量更新。打滑、软地或腾空时假设不成立，需要接触估计（本文对比基线由地面反力 GRF 估计接触）与打滑剔除来补救，且依赖启发式调参。
-2. **学习式估计（如 NMN）**：把 IMU 与关节量拼成一个大向量输入网络，网络不知道某个分量来自哪条腿，只能隐式学习接触相关的可靠性。训练分布外的步态或地形下，误差会明显上升（见 [实验与评测](#实验与评测)）。
 
 ## 核心原理（方法栈）
 
@@ -100,6 +94,32 @@ flowchart TD
 - 数据：RaiSim 仿真中的 Unitree Go1，轨迹由 DynaFlow 运动控制器生成，**训练集只含 trot**（不含 bound / pace / pronk）。
 - 10% 的 rollout 用随机 PD 目标让机器人近似静止，以覆盖近静止运动。
 - 只对仿真 IMU 加零均值高斯噪声，运动学量无噪声。理由：IMU 同时用于滤波传播与网络输入，会造成传播与更新之间的相关性，违反卡尔曼滤波的独立性假设；这一做法沿用 TLIO 的思路。
+
+## 工程实践
+
+| 项目 | 内容 |
+|------|------|
+| 训练数据 | RaiSim 仿真 Go1；DynaFlow 控制器生成的 trot 轨迹；每迭代每环境采集 2 s；10% rollout 为随机 PD 近静止数据 |
+| 关键超参 | $N_t = 7$ 历史步；仿真 1 kHz，估计器输入与标签 500 Hz；token 屏蔽概率 20%；地面摩擦 $U(0.3, 1.0)$；2 个 latent token、2 头注意力、1 层、头维度 32；GRU 隐状态 64；MLP 宽 64 |
+| 优化 | Adam；学习率线性预热 100 迭代至 $5\times10^{-4}$ 后线性衰减；共 1000 迭代，前 400 用 $L_{MAE}$，其余用 $L_{ML}$ |
+| 噪声注入 | 仅对仿真 IMU 加高斯噪声，运动学量保持无噪声（避免 IMU 在传播与更新之间相关） |
+| 滤波设置 | 所有滤波方法使用相同的 IMU 传播与先验协方差；初始状态取真值，IMU 偏置置零 |
+| 推理开销 | 约 0.12 MFLOPs / 步；0.70 ± 0.07 ms（AMD Ryzen 7 5800X，10 000 样本） |
+| 调试指标 | 机身速度误差（RMSE / 均值 ± 标准差）；打滑事件区间的速度误差（滑移定义：接触估计判为触地且足端真值速度 > 0.5 m/s）；RE_pos / ATE_vel；注意力权重与不确定度随接触状态的变化 |
+| 源码开放状态 | **未公开（截至 2026-11-06 未检到）**：arXiv 摘要页与论文 PDF 未给出官方代码或数据链接；深读笔记所在的 [Robot_Learning_Paper_Notebooks](https://github.com/ImChong/Robot_Learning_Paper_Notebooks) 是第三方笔记仓库，不是作者代码 |
+| 源码运行时序图 | **不适用**（无可识别的官方可运行仓库；待作者发布代码后再补） |
+| 机器人应用 | 论文只在 Unitree Go1 上做了实机实验，未报告人形或其他平台结果 |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+足式机器人估计机身速度 / 位姿时，论文把现有 proprioceptive-only 方法归为两类，各有缺口：
+
+1. **接触辅助 IEKF（模型驱动）**：靠「支撑足静止」假设做测量更新。打滑、软地或腾空时假设不成立，需要接触估计（本文对比基线由地面反力 GRF 估计接触）与打滑剔除来补救，且依赖启发式调参。
+2. **学习式估计（如 NMN）**：把 IMU 与关节量拼成一个大向量输入网络，网络不知道某个分量来自哪条腿，只能隐式学习接触相关的可靠性。训练分布外的步态或地形下，误差会明显上升（见 [实验与评测](#实验与评测)）。
 
 ## 实验与评测
 
@@ -159,21 +179,6 @@ flowchart TD
 3. **分工边界**：网络只输出机身速度与不确定度，完整位姿仍由 IEKF 给出。把它当作端到端位姿估计器使用不符合论文设定。
 4. **效果不是处处占优**：ATE_rot 上 w/o IL 与 Proposed 基本持平；打滑地形上 w/o IL 的速度 RMSE 略低。读数字时应以地形和指标分开看。
 5. **部署数字**：0.12 MFLOPs、0.70 ms 是在桌面 CPU 上测得，论文没有在 Go1 机载计算单元上报告延迟。
-
-## 工程实践
-
-| 项目 | 内容 |
-|------|------|
-| 训练数据 | RaiSim 仿真 Go1；DynaFlow 控制器生成的 trot 轨迹；每迭代每环境采集 2 s；10% rollout 为随机 PD 近静止数据 |
-| 关键超参 | $N_t = 7$ 历史步；仿真 1 kHz，估计器输入与标签 500 Hz；token 屏蔽概率 20%；地面摩擦 $U(0.3, 1.0)$；2 个 latent token、2 头注意力、1 层、头维度 32；GRU 隐状态 64；MLP 宽 64 |
-| 优化 | Adam；学习率线性预热 100 迭代至 $5\times10^{-4}$ 后线性衰减；共 1000 迭代，前 400 用 $L_{MAE}$，其余用 $L_{ML}$ |
-| 噪声注入 | 仅对仿真 IMU 加高斯噪声，运动学量保持无噪声（避免 IMU 在传播与更新之间相关） |
-| 滤波设置 | 所有滤波方法使用相同的 IMU 传播与先验协方差；初始状态取真值，IMU 偏置置零 |
-| 推理开销 | 约 0.12 MFLOPs / 步；0.70 ± 0.07 ms（AMD Ryzen 7 5800X，10 000 样本） |
-| 调试指标 | 机身速度误差（RMSE / 均值 ± 标准差）；打滑事件区间的速度误差（滑移定义：接触估计判为触地且足端真值速度 > 0.5 m/s）；RE_pos / ATE_vel；注意力权重与不确定度随接触状态的变化 |
-| 源码开放状态 | **未公开（截至 2026-11-06 未检到）**：arXiv 摘要页与论文 PDF 未给出官方代码或数据链接；深读笔记所在的 [Robot_Learning_Paper_Notebooks](https://github.com/ImChong/Robot_Learning_Paper_Notebooks) 是第三方笔记仓库，不是作者代码 |
-| 源码运行时序图 | **不适用**（无可识别的官方可运行仓库；待作者发布代码后再补） |
-| 机器人应用 | 论文只在 Unitree Go1 上做了实机实验，未报告人形或其他平台结果 |
 
 ## 局限与风险
 

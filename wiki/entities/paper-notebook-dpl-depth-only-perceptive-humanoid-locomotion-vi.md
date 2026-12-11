@@ -1,10 +1,33 @@
 ---
 type: entity
-tags: [paper, humanoid-paper-notebooks, humanoid, locomotion, perceptive-locomotion, depth, terrain-reconstruction, cross-attention, teacher-student, amp, ppo, sim2real, isaac-gym, x-humanoid, hku, ustc, hkust, ra-l]
+tags:
+  - paper
+  - humanoid-paper-notebooks
+  - humanoid
+  - locomotion
+  - perceptive-locomotion
+  - depth
+  - terrain-reconstruction
+  - cross-attention
+  - teacher-student
+  - amp
+  - ppo
+  - sim2real
+  - isaac-gym
+  - x-humanoid
+  - hku
+  - ustc
+  - hkust
+  - ra-l
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2510.07152"
 venue: "IEEE RA-L 2026 (accepted 2026-06-09); arXiv v3 2026-08-03"
+summary: "DPL（X-Humanoid/HKU/USTC/HKUST，arXiv:2510.07152，IEEE RA-L 接收）：单深度相机 + 自遮挡射线深度合成 + 跨模态交叉注意力高程重建 + 盲骨干多教师蒸馏；TienKung Ultra 真机楼梯/缝隙/可动平台；重建 MAE 3.25 cm、感知 ~20 ms；截至入库未见官方代码。"
+original: ../../sources/papers/dpl_arxiv_2510_07152.md
+sources:
+  - ../../sources/papers/dpl_arxiv_2510_07152.md
+  - ../../sources/papers/humanoid_pnb_dpl-depth-only-perceptive-humanoid-locomotion-vi.md
 related:
   - ../overview/paper-notebook-category-05-locomotion.md
   - ../overview/humanoid-paper-notebooks-index.md
@@ -23,10 +46,6 @@ related:
   - ./paper-ame-attention-based-map-encoding.md
   - ./paper-hrl-stack-22-perceptive-humanoid-parkour.md
   - ./paper-solo.md
-sources:
-  - ../../sources/papers/dpl_arxiv_2510_07152.md
-  - ../../sources/papers/humanoid_pnb_dpl-depth-only-perceptive-humanoid-locomotion-vi.md
-summary: "DPL（X-Humanoid/HKU/USTC/HKUST，arXiv:2510.07152，IEEE RA-L 接收）：单深度相机 + 自遮挡射线深度合成 + 跨模态交叉注意力高程重建 + 盲骨干多教师蒸馏；TienKung Ultra 真机楼梯/缝隙/可动平台；重建 MAE 3.25 cm、感知 ~20 ms；截至入库未见官方代码。"
 ---
 
 # DPL（单深度感知人形行走，2025/2026）
@@ -58,18 +77,6 @@ summary: "DPL（X-Humanoid/HKU/USTC/HKUST，arXiv:2510.07152，IEEE RA-L 接收�
 - **深度合成进 RL 环：** 相对仅离线采深度训重建再冻结的先例（如 Duan et al. ICRA 2024），策略在训练期直接对重建误差与延迟做端到端微调——楼梯真机绊脚从 **8/10 → 4/10**。
 - **遮挡几何可推断：** 缝隙底部深度相机看不见时，elevation map 常失败；交叉注意力 + 本体历史可重建缺口几何（Fig. 5），支撑跨缝策略。
 - **机构/平台锚点：** 验证在 **TienKung Ultra + Orbbec 335L**，与仓库内大量 G1 深度论文形成硬件对照；机构见 [X-Humanoid](./x-humanoid.md)。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 机构 | 北京人形机器人创新中心（X-Humanoid）；香港大学（HKU）；中国科学技术大学（USTC）；香港科技大学（HKUST） |
-| 发表 | arXiv v1 2025-10-08 → **v3 2026-08-03**；稿件 received 2025-10-08，revised 2026-01-16，**accepted 2026-06-09（IEEE RA-L）** |
-| 平台 | **TienKung Ultra**（20 主动 DoF）；**Orbbec 335L** 单深度相机 |
-| 栈 | Isaac Gym；策略 RTX 4090 × 4096 envs；重建 A100 × 2048 envs；策略 100 Hz / PD 1 kHz |
-| 感知窗 | 前方 **1.0 m×1.0 m** 局部高程，**5 cm** 分辨率（相对浮动基座） |
-| 开源 | **确认未开源**（截至 2026-08-06）：无项目页 / 无官方仓 |
-| 深读分类 | Paper Notebooks `05_Locomotion`（本库升格后仍保留分类挂接） |
 
 ## 流程总览
 
@@ -144,6 +151,22 @@ $$
 | 延迟对照 | 本方法 ~**20 ms @ 30 Hz**；elevation map 基线受 20 Hz LiDAR + ~30 ms 建图拖累（Fig. 6） |
 | 源码运行时序图 | **不适用**（截至 2026-08-06 无官方可运行仓库） |
 
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 机构 | 北京人形机器人创新中心（X-Humanoid）；香港大学（HKU）；中国科学技术大学（USTC）；香港科技大学（HKUST） |
+| 发表 | arXiv v1 2025-10-08 → **v3 2026-08-03**；稿件 received 2025-10-08，revised 2026-01-16，**accepted 2026-06-09（IEEE RA-L）** |
+| 平台 | **TienKung Ultra**（20 主动 DoF）；**Orbbec 335L** 单深度相机 |
+| 栈 | Isaac Gym；策略 RTX 4090 × 4096 envs；重建 A100 × 2048 envs；策略 100 Hz / PD 1 kHz |
+| 感知窗 | 前方 **1.0 m×1.0 m** 局部高程，**5 cm** 分辨率（相对浮动基座） |
+| 开源 | **确认未开源**（截至 2026-08-06）：无项目页 / 无官方仓 |
+| 深读分类 | Paper Notebooks `05_Locomotion`（本库升格后仍保留分类挂接） |
+
 ## 实验与评测
 
 ### 仿真重建（Table II，MAE cm）
@@ -179,13 +202,6 @@ $$
 5. **缝隙靠推断而非地图补丁** — 学习重建可补 elevation map 看不见的缺口底部（Fig. 5）。
 6. **复现边界** — 截至入库无官方代码；数字绑定 TienKung Ultra + Orbbec，与 G1 多相机方案（如 [RPL](./paper-rpl-robust-humanoid-perceptive-locomotion.md)）不可直接横比。
 
-## 常见误区或局限
-
-- **误区：「DPL = 又一个 elevation map」。** 部署侧是**单深度相机学习重建**，不依赖全局定位与多传感器建图；对照的是 GPU elevation mapping 延迟曲线。
-- **误区：「有重建就可以不做端到端微调」。** Table IV 显示冻结感知、只克隆专家动作在真机楼梯上绊脚翻倍。
-- **误区：「单深度 ≈ RPL 多向深度」。** DPL 主战场是**前向复杂地形**；[RPL](./paper-rpl-robust-humanoid-perceptive-locomotion.md) 强调前后双深度双向/载荷。
-- **局限：** 无开源；单前向视野；遮挡推断在极端几何/传感器失效时仍可能崩；AMP + 多教师栈训练配方偏重。
-
 ## 与其他工作对比
 
 | 维度 | DPL | RPL | PHP | AME / AME-2 |
@@ -196,6 +212,13 @@ $$
 | 训练 | 重建 + 盲骨干多教师 + e2e | 分地形专家 + DAgger | MM 参考 + DAgger+PPO | Teacher–Student 地图 |
 | 平台 | **TienKung Ultra** | G1 | G1 | ANYmal / TRON1 |
 | 开源 | **未见** | 未见 | 见各页 | 见各页 |
+
+## 常见误区或局限
+
+- **误区：「DPL = 又一个 elevation map」。** 部署侧是**单深度相机学习重建**，不依赖全局定位与多传感器建图；对照的是 GPU elevation mapping 延迟曲线。
+- **误区：「有重建就可以不做端到端微调」。** Table IV 显示冻结感知、只克隆专家动作在真机楼梯上绊脚翻倍。
+- **误区：「单深度 ≈ RPL 多向深度」。** DPL 主战场是**前向复杂地形**；[RPL](./paper-rpl-robust-humanoid-perceptive-locomotion.md) 强调前后双深度双向/载荷。
+- **局限：** 无开源；单前向视野；遮挡推断在极端几何/传感器失效时仍可能崩；AMP + 多教师栈训练配方偏重。
 
 ## 关联页面
 

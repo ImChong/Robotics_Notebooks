@@ -2,17 +2,18 @@
 type: entity
 tags: [paper, loco-manipulation, loco-manip-161-survey, humanoid]
 status: complete
-updated: 2026-10-06
-venue: curated
+updated: 2026-12-10
+venue: "curated"
 summary: "这篇工作把相机图像/多视角观测、本体状态与关节序列、仿真交互数据转成可跟踪的身体目标，并通过PPO/RL 策略训练、扩散策略/流匹配训练或组合全身策略，最终输出全身轨迹/动作序列、低层控制器目标。关键点是把动作生成看成条件生成问题，用扩散或流匹配在多模态动作分布里采样可执行轨迹。"
-related:
-  - ../overview/humanoid-loco-manip-161-papers-technology-map.md
-  - ../overview/loco-manip-161-category-02-upper-body-interface.md
-  - ../tasks/loco-manipulation.md
+original: ../../sources/papers/loco_manip_161_survey_052_n052.md
 sources:
   - ../../sources/papers/loco_manip_161_survey_052_n052.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_loco_manip_161_survey.md
   - ../../sources/papers/humanoid_loco_manip_161_catalog.md
+related:
+  - ../overview/humanoid-loco-manip-161-papers-technology-map.md
+  - ../overview/loco-manip-161-category-02-upper-body-interface.md
+  - ../tasks/loco-manipulation.md
 ---
 
 # 价值网络结构很重要
@@ -36,17 +37,6 @@ sources:
 - 这篇工作把相机图像/多视角观测、本体状态与关节序列、仿真交互数据转成可跟踪的身体目标，并通过PPO/RL 策略训练、扩散策略/流匹配训练或组合全身策略，最终输出全身轨迹/动作序列、低层控制器目标。关键点是把动作生成看成条件生成问题，用扩散或流匹配在多模态动作分布里采样可执行轨迹。
 - 人形 Loco-Manip 161 篇 **#052/161** · 上半身中心控制与移动操作接口。
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 052/161 |
-| 分组 | 02 上半身中心控制与移动操作接口 |
-| 原文题目 | Critic Architecture Matters: Dual vs. Unified Critics for Humanoid Loco-Manipulation |
-| 机构 | Department of Computer Engineering、C¸ ukurova University |
-| 发表日期 | 2026年6月10日 |
-| 论文/项目 | （见原文） |
-
 ## 核心机制（归纳）
 
 ### 策展导读要点
@@ -63,6 +53,23 @@ flowchart LR
     Gen --> Out["全身轨迹/动作序列与低层控制器目标"]
 ```
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 052/161 |
+| 分组 | 02 上半身中心控制与移动操作接口 |
+| 原文题目 | Critic Architecture Matters: Dual vs. Unified Critics for Humanoid Loco-Manipulation |
+| 机构 | Department of Computer Engineering、C¸ ukurova University |
+| 发表日期 | 2026年6月10日 |
+| 论文/项目 | （见原文） |
+
 ## 评测与指标
 
 - 本条目为 161 篇清单索引条目，**未搬运原文量化 benchmark 与实机指标**；评测口径与具体数值以原文 PDF / 项目页为准。
@@ -77,7 +84,11 @@ flowchart LR
 - 位置在 **02 上半身中心控制与移动操作接口** 分组，读它是为了给已有的全身 RL 策略调训练配方，而非替换控制器或命令接口。
 - 本页为 161 篇清单索引条目，且「论文/项目」一栏标注（见原文）；双 vs 统一 critic 的具体对照数值必须回到原文 PDF。
 
-## 常见误区
+## 与其他工作对比
+
+- 与 [humanoid-loco-manip-161-papers-technology-map](../overview/humanoid-loco-manip-161-papers-technology-map.md)、[loco-manip-161-category-02-upper-body-interface](../overview/loco-manip-161-category-02-upper-body-interface.md)、[loco-manipulation](../tasks/loco-manipulation.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 常见误区与局限
 
 1. 161 篇策展条目提供 **地图坐标**；量化 benchmark 与实机指标以原文 PDF / 项目页为准。
 2. Loco-manip 单篇工作不自动解决 **底层 WBC 鲁棒性**；须与运控/接触控制对照。
@@ -86,7 +97,7 @@ flowchart LR
 
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
 
-## 与其他页面的关系
+## 关联页面
 
 - 技术地图：[humanoid-loco-manip-161-papers-technology-map.md](../overview/humanoid-loco-manip-161-papers-technology-map.md)
 - 分类 hub：[loco-manip-161-category-02-upper-body-interface.md](../overview/loco-manip-161-category-02-upper-body-interface.md)

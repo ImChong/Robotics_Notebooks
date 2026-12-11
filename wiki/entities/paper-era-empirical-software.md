@@ -1,22 +1,21 @@
 ---
 type: entity
-status: complete
-updated: 2026-12-03
-tags: [ai-for-science, code-search, scientific-discovery, google]
 project_id: era-empirical-software
-doi: "10.1038/s41586-026-10658-6"
+tags: [ai-for-science, code-search, scientific-discovery, google]
+status: complete
+updated: 2026-12-10
 arxiv: "2509.06503"
-venue: Nature 2026
-project: https://google-research.github.io/era/
-code: https://github.com/google-research/era
+venue: "Nature 2026"
+project: "https://google-research.github.io/era/"
+code: "https://github.com/google-research/era"
 summary: "把可评分的经验科研软件开发变成候选程序搜索，以外部测评筛选实现，而非改写模型权重。"
-original:
-  - ../../sources/papers/era_empirical_software_nature_2026.md
+original: ../../sources/papers/era_empirical_software_nature_2026.md
 sources:
   - ../../sources/papers/era_empirical_software_nature_2026.md
 related:
   - ../methods/coding-agent-verification-loops.md
   - ../methods/agent-planning-feedback.md
+doi: 10.1038/s41586-026-10658-6
 ---
 
 # ERA：用 AI 开发专家级经验科研软件 | An AI System to Help Scientists Write Expert-Level Empirical Software
@@ -52,6 +51,27 @@ flowchart LR
     D --> F["选择领先方案并做独立复验"]
 ```
 
+## 工程实践
+
+公开的 California Housing 演示在应用侧用负 RMSE，但 README 和当前入口的 API 环境变量命名并不一致，且 `Sandbox.run` 会报未实现，不能把它视为端到端可运行的安全系统。应分别留存评分逻辑、候选版本和成本，留出独立保留集检查是否只适配公开榜单；外部模型生成的程序不应直接在带凭据的宿主执行。本次未运行该入口或论文实验。
+
+### 源码运行时序图
+
+官方仓库 `google-research/era` 提供基准运行与评测脚本 `implementation/llm.py`、`implementation/futs.py` 与 `implementation/sandbox.py`（检出入口符号 `LLM, GeminiLLM, Problem`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as implementation/llm.py
+    participant HARN as implementation/futs.py
+    participant AGT as implementation/sandbox.py
+    participant MET as google
+    RUN->>HARN: Load benchmark manifest and task suite via compute_rank_scores
+    HARN->>AGT: Dispatch task observation and query LLM
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
+
 ## 实验与评测
 
 论文图 1b 用 16 个 Kaggle Playground 任务的平均公开榜单百分位评估，树搜索优于单次生成、独立多采样和所比较的 AIDE 配置；加入专家建议还能改变成绩，因此比较时要控制输入信息和搜索预算。文章还在数值积分、遥感分割与时序预测等任务上检验了候选质量。GIFT-Eval 的统一时序方案在当时榜单具有竞争力，并非在所有数据集同时最优。运行评分、因果解释和跨场景有效性是三种证据，不能以单一榜单分数代替。
@@ -81,27 +101,23 @@ sequenceDiagram
     T-->>P: 返回最高分方案
 ```
 
-## 工程实践
-
-公开的 California Housing 演示在应用侧用负 RMSE，但 README 和当前入口的 API 环境变量命名并不一致，且 `Sandbox.run` 会报未实现，不能把它视为端到端可运行的安全系统。应分别留存评分逻辑、候选版本和成本，留出独立保留集检查是否只适配公开榜单；外部模型生成的程序不应直接在带凭据的宿主执行。本次未运行该入口或论文实验。
-
 ## 结论
 
 ERA 的实用价值来自可复验的任务指标、可回溯的候选历史和独立执行验证。用于机器人仿真时也应先锁定评分逻辑和部署条件，再评估跨布局的实际收益。
 
-## 参考来源
+## 局限与风险
 
-- [Nature 原文与参考实现归档](../../sources/papers/era_empirical_software_nature_2026.md)
-- [Google Research 正式出版入口](https://research.google/pubs/an-ai-system-to-help-scientists-write-expert-level-empirical-software/)
+目标必须可被外部指标评估；若指标遗漏关键约束，搜索可能提高榜单成绩而不提高实际质量。论文样例依赖领域建议、数据条件与预算，不能用来证明一般科学发现能力。
 
 ## 关联页面
 
 - [编码智能体的验证循环](../methods/coding-agent-verification-loops.md)
 - [智能体规划与反馈](../methods/agent-planning-feedback.md)
 
-## 局限与风险
+## 参考来源
 
-目标必须可被外部指标评估；若指标遗漏关键约束，搜索可能提高榜单成绩而不提高实际质量。论文样例依赖领域建议、数据条件与预算，不能用来证明一般科学发现能力。
+- [Nature 原文与参考实现归档](../../sources/papers/era_empirical_software_nature_2026.md)
+- [Google Research 正式出版入口](https://research.google/pubs/an-ai-system-to-help-scientists-write-expert-level-empirical-software/)
 
 ## 推荐继续阅读
 

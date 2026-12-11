@@ -1,19 +1,14 @@
 ---
 type: entity
 project_id: maze-runner
-tags:
-  - paper
-  - navigation
-  - localization
-  - slam
-  - mpc
-  - cbf
-  - ros2
+tags: [paper, navigation, localization, slam, mpc, cbf, ros2]
 status: complete
-updated: 2026-11-11
+updated: 2026-12-10
 arxiv: "2611.12949"
-code: https://github.com/alvgaona/maze-runner
-original:
+code: "https://github.com/alvgaona/maze-runner"
+summary: "Maze Runner（arXiv:2611.12949）：仿真 ROSbot XL 上的 C++/ROS 2 迷宫导航栈，RANSAC+TLS 激光线特征同时服务 EKF 定位与 EKF SLAM，A* 加捷径规划，离散 CBF 约束的 NMPC 跟踪；仅 Gazebo 单次运行验证，遇未建图障碍压路径会安全停住但不继续前进。"
+original: ../../sources/papers/maze-runner_arxiv_2611_12949.md
+sources:
   - ../../sources/papers/maze-runner_arxiv_2611_12949.md
 related:
   - ../concepts/control-barrier-function.md
@@ -27,9 +22,6 @@ related:
   - ../entities/slam-toolbox.md
   - ../concepts/lidar-sensing.md
   - ../entities/paper-barrier-state-safe-navigation.md
-sources:
-  - ../../sources/papers/maze-runner_arxiv_2611_12949.md
-summary: "Maze Runner（arXiv:2611.12949）：仿真 ROSbot XL 上的 C++/ROS 2 迷宫导航栈，RANSAC+TLS 激光线特征同时服务 EKF 定位与 EKF SLAM，A* 加捷径规划，离散 CBF 约束的 NMPC 跟踪；仅 Gazebo 单次运行验证，遇未建图障碍压路径会安全停住但不继续前进。"
 ---
 
 # Maze Runner（arXiv:2611.12949）
@@ -96,6 +88,23 @@ flowchart LR
 - **仿真平台（IV-A、IV-B）：** Husarion ROSbot XL（四麦轮按差速驱动）、模拟 RPLIDAR S3（3200 点 / 圈，10 Hz，σ=15 mm 高斯噪声）；Gazebo 的麦轮摩擦近似使里程计在急转时丢失约 20% 到 40% 的转角，作者用乘子（0.907、0.85）粗调。
 - **复现注意：** README 称尚无真机 bringup 包，仿真是运行该栈的唯一入口；换真机需要重标定里程计乘子（README「Limits」）。
 
+### 源码运行时序图
+
+官方仓库 `alvgaona/maze-runner` 提供可运行节点与启动入口，主入口为 `maze_runner_nodes/src/control/nmpc_cbf_node.cpp`、核心实现 `maze_runner_nodes/src/planning/planner_node.cpp` 与 `maze_runner_nodes/src/common/world_map_loader.cpp`（检出函数/符号 `median_ms, distance_to_segment, report`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant L as maze_runner_nodes/src/control/nmpc_cbf_node.cpp
+    participant N1 as maze_runner_nodes/src/planning/planner_node.cpp
+    participant N2 as maze_runner_nodes/src/common/world_map_loader.cp
+    participant OUT as planner_node
+    L->>N1: Load params and start node planner_node
+    N1->>N2: Publish sensor stream and state via median_ms
+    N2->>OUT: Run online estimation / optimization and update map or control
+    OUT-->>N1: Feedback refined state / visualization topic
+```
+
 ## 实验结果（论文 V 节，均为单次仿真运行）
 
 | 项目 | 数值 | 出处 |
@@ -129,23 +138,6 @@ flowchart LR
 
 仓库 README 的描述（EKF、A* 带捷径、NMPC + CBF、ROS 2 Lyrical、Gazebo Jetty）与论文一致；README「Limits」中的未知障碍与里程计标定两条与论文局限一致。
 
-## 局限
-
-**论文自己承认的（VI、V-D、IV-A）：**
-
-- 规划器只认识世界文件里的墙，未建图障碍压路径或堵走廊时机器人安全停住但永不继续；建议把 LiDAR 障碍回灌占据栅格，尚未实现。
-- SLAM 地图没有被规划使用，规划仍需已知地图；无回环，误差在新走廊中累积；映射线的范围不准（仅 56% 在离墙 0.3 m 内，部分线跨过共线墙的缺口，一例越过迷宫边界），且 58 条线对 47 条真墙，有重复。
-- 全覆盖（巡遍自由空间）未实现。
-- 只在仿真评估；真机 bringup 与里程计重标定是下一步。里程计在急转弯丢失高达 40% 转角，常数乘子无法修正（IV-A）。
-
-**我看到的未验证之处（我的判断）：**
-
-- 所有结果出自一条路线、一个迷宫、单次运行（规划表除外），没有对 CBF 参数（γ、d_safe）、噪声水平或不同迷宫的敏感性分析；也没有与 Nav2、slam_toolbox 等现成栈的对比。
-- 评估用的地图线与仿真由同一 STL 导出，已知图定位的 1 cm 级精度含「地图完美」成分；真实墙的粗糙度、门洞、动态物体未涉及。
-- 论文称 CBF 约束使 NMPC 「保证安全」，但该保证只对模型内的预测、被选中的 16 个扇区最近点成立；3 m 外、±120° 外或被扇区选择漏掉的障碍不在约束内（由 III-E.3 的选取规则推得，推测，论文未做反例实验）。
-- README 称 Hybrid A* 约 100 到 170 ms，论文表 I 为 242.7 ms，口径差异未说明。
-- 性质说明：这是系统 / 软件栈类论文，贡献在工程整合与可复现性，不是新算法；各模块（RANSAC、EKF、A*、Hybrid A*、离散 CBF-MPC）均引用已有工作。
-
 ## 与其他工作对比
 
 | 工作 | 关注点 | 与本文的区别 |
@@ -162,6 +154,23 @@ flowchart LR
 2. CBF-NMPC 求解中位数 12.2 ms、P99 35.6 ms，足以支撑 10 Hz 控制（V-D）。
 3. 柱子实验清楚展示了「CBF 保证安全，不保证进展」：路径被压时停在 0.52 m 处不再前进（V-D）。
 4. 局限：仅仿真、单迷宫、单次运行；SLAM 地图不回灌规划；未建图障碍会让机器人永久停住；无与现成栈的对比（VI）。
+
+## 局限
+
+**论文自己承认的（VI、V-D、IV-A）：**
+
+- 规划器只认识世界文件里的墙，未建图障碍压路径或堵走廊时机器人安全停住但永不继续；建议把 LiDAR 障碍回灌占据栅格，尚未实现。
+- SLAM 地图没有被规划使用，规划仍需已知地图；无回环，误差在新走廊中累积；映射线的范围不准（仅 56% 在离墙 0.3 m 内，部分线跨过共线墙的缺口，一例越过迷宫边界），且 58 条线对 47 条真墙，有重复。
+- 全覆盖（巡遍自由空间）未实现。
+- 只在仿真评估；真机 bringup 与里程计重标定是下一步。里程计在急转弯丢失高达 40% 转角，常数乘子无法修正（IV-A）。
+
+**我看到的未验证之处（我的判断）：**
+
+- 所有结果出自一条路线、一个迷宫、单次运行（规划表除外），没有对 CBF 参数（γ、d_safe）、噪声水平或不同迷宫的敏感性分析；也没有与 Nav2、slam_toolbox 等现成栈的对比。
+- 评估用的地图线与仿真由同一 STL 导出，已知图定位的 1 cm 级精度含「地图完美」成分；真实墙的粗糙度、门洞、动态物体未涉及。
+- 论文称 CBF 约束使 NMPC 「保证安全」，但该保证只对模型内的预测、被选中的 16 个扇区最近点成立；3 m 外、±120° 外或被扇区选择漏掉的障碍不在约束内（由 III-E.3 的选取规则推得，推测，论文未做反例实验）。
+- README 称 Hybrid A* 约 100 到 170 ms，论文表 I 为 242.7 ms，口径差异未说明。
+- 性质说明：这是系统 / 软件栈类论文，贡献在工程整合与可复现性，不是新算法；各模块（RANSAC、EKF、A*、Hybrid A*、离散 CBF-MPC）均引用已有工作。
 
 ## 关联页面
 

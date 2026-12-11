@@ -1,18 +1,15 @@
 ---
 type: entity
-tags:
-  - paper
-  - video-generation
-  - motion-control
-  - world-models
-  - trajectory
-  - alibaba
-  - tsinghua
-  - hku
-  - cuhk
+tags: [paper, video-generation, motion-control, world-models, trajectory, alibaba, tsinghua, hku, cuhk]
 status: complete
-updated: 2026-12-11
+updated: 2026-12-10
 arxiv: "2512.08765"
+summary: "Wan-Move（arXiv:2512.08765，NeurIPS 2025，Alibaba×清华×HKU×CUHK）：沿 latent 轨迹复制首帧特征做运动引导，无改 I2V 架构；Wan-I2V-14B 微调生成 5s/480p 可控视频，配套 MoveBench。"
+original: ../../sources/papers/wan_move_arxiv_2512_08765.md
+sources:
+  - ../../sources/papers/wan_move_arxiv_2512_08765.md
+  - ../../sources/repos/wan-move.md
+  - ../../sources/sites/wan-move-github-io.md
 related:
   - ./paper-wan-video.md
   - ./paper-wan-dancer.md
@@ -22,11 +19,6 @@ related:
   - ../concepts/video-as-simulation.md
   - ../overview/world-models-route-03-virtual-sandbox.md
   - ../entities/molmo-motion.md
-sources:
-  - ../../sources/papers/wan_move_arxiv_2512_08765.md
-  - ../../sources/repos/wan-move.md
-  - ../../sources/sites/wan-move-github-io.md
-summary: "Wan-Move（arXiv:2512.08765，NeurIPS 2025，Alibaba×清华×HKU×CUHK）：沿 latent 轨迹复制首帧特征做运动引导，无改 I2V 架构；Wan-I2V-14B 微调生成 5s/480p 可控视频，配套 MoveBench。"
 ---
 
 # Wan-Move（潜空间轨迹引导的运动可控视频生成）
@@ -88,6 +80,15 @@ flowchart LR
   DIT --> V[可控视频]
 ```
 
+## 工程实践
+
+| 项 | 实践要点 |
+|----|----------|
+| 基座依赖 | 需理解 [Wan](./paper-wan-video.md) I2V 接口与 prompt extension；公平评测应关闭扩展 |
+| 轨迹来源 | 训练用 CoTracker；推理可用 Gradio 手绘或外部 tracker |
+| 机器人迁移 | 通用运动刷 ≠ 闭环物理；机器人掩码/低维动作条件见 MVA / Ctrl-World |
+| 选型 | 要 **开源点级运动控制 + MoveBench** 用本页；要 **操纵策略评估沙盒** 转 [Ctrl-World](./paper-ctrl-world.md) / [Masked Visual Actions](./paper-masked-visual-actions.md) |
+
 ## 实验要点
 
 | 轴 | 报告口径（以论文 / README 为准） |
@@ -108,6 +109,32 @@ flowchart LR
 | 权重 | HF [`Ruihang/Wan-Move-14B-480P`](https://huggingface.co/Ruihang/Wan-Move-14B-480P) |
 | 基准 | HF [`Ruihang/MoveBench`](https://huggingface.co/datasets/Ruihang/MoveBench) |
 | Demo | `gradio_app.py`；社区 ComfyUI / Wan2GP |
+
+## 结论
+
+**Wan-Move 的贡献是「条件接口的减法」：不加运动编码器、不加 ControlNet，只在 latent 里沿轨迹复制首帧特征，就把点级运动控制挂到 14B 级 I2V 上——换来可随骨干放大与开源可复现，但它是通用运动刷，不是机器人世界模型。**
+
+- 真正起作用的是 **latent 特征复制** 本身：消融显示其优于像素随机嵌入，而「不改骨干」正是它能在 Wan-I2V-14B 这种强基座上做可扩展微调的原因。
+- 可用性来自训练配方而非架构：约 **200 万** 720p 经质量与运动稳定性过滤、CoTracker 每步最多 200 条轨迹、**5%** 概率丢弃运动条件以保住原 I2V 能力。
+- 适用边界是 **5 秒 / 480p 的局部点级运动**：多条轨迹时空重叠时只随机选一条，复杂交互与遮挡会丢细节。
+- 工程落地成本明确：代码 Apache-2.0、权重与 MoveBench（1018 视频 / 54 类）全部开放，但 14B 推理与微调门槛高，单卡 40GB 需 `--t5_cpu --offload_model` 一类降显存手段。
+- 定位判据：需要 **可执行动作与闭环物理语义** 时本页不适用——本文不提供动作接口、成功判定或真机协议，应转向 [Masked Visual Actions](./paper-masked-visual-actions.md) 的实体掩码或 [Ctrl-World](./paper-ctrl-world.md) 的低维动作路线。
+
+## 与其他工作对比
+
+按「条件接口 × 是否改骨干 × 面向机器人闭环」三轴，把 Wan-Move 放回同期可控视频 / 像素世界模型谱系（口径以各自论文/README 为准）：
+
+| 对照对象 | 运动条件接口 | 是否改动骨干 | 与本页关系 |
+|----------|--------------|--------------|-----------|
+| [Wan-I2V-14B（基座）](./paper-wan-video.md) | 仅首帧图像 | — | Wan-Move 在其上微调，**不新增运动编码器/ControlNet** |
+| [Wan-Dancer](./paper-wan-dancer.md) | 音乐 + 文本 + 参考形象 | 改条件与分层推理 | 同族 Wan-I2V 派生；面向分钟级编舞视频，非点轨迹运动刷 |
+| Kling 1.5 Pro Motion Brush（商用） | 交互点级运动刷 | 闭源 | 用户研究里 Wan-Move 运动可控性对标它，但**开源可复现** |
+| [Masked Visual Actions](./paper-masked-visual-actions.md) | 实体占据**掩码** | Wan2.2-Fun-Control | 掩码强调「物体占据」，Wan-Move 的**点轨迹**强调局部运动，二者是选型两端 |
+| [Ctrl-World](./paper-ctrl-world.md) | **低维动作** + 多视角 | 非 Wan 骨干 | 面向操纵策略评估沙盒；Wan-Move 面向通用运动刷、非闭环物理 |
+| [MolmoMotion](./molmo-motion.md) | 显式 **3D 点轨迹** 先验 | — | 同为轨迹条件，但 MolmoMotion 是 3D 运动先验，Wan-Move 在 latent 平面复制特征 |
+
+**选型第一判据**：要 **开源、点级运动控制 + MoveBench 评测** 选本页；要 **可执行动作/闭环物理语义** 应转向掩码（MVA）或低维动作（Ctrl-World）路线——通用运动刷 ≠ 机器人因果控制。
+
 
 ## 源码运行时序图
 
@@ -145,47 +172,12 @@ sequenceDiagram
 - **最短复现：** 拉 14B-480P → `generate.py` + `examples/` 轨迹。
 - **降显存：** `--t5_cpu --offload_model True --dtype bf16`（README：单卡 **40GB** 可跑）。
 - **批量多卡：** FSDP；评测时 `--ulysses_size 1`。
-
-## 工程实践
-
-| 项 | 实践要点 |
-|----|----------|
-| 基座依赖 | 需理解 [Wan](./paper-wan-video.md) I2V 接口与 prompt extension；公平评测应关闭扩展 |
-| 轨迹来源 | 训练用 CoTracker；推理可用 Gradio 手绘或外部 tracker |
-| 机器人迁移 | 通用运动刷 ≠ 闭环物理；机器人掩码/低维动作条件见 MVA / Ctrl-World |
-| 选型 | 要 **开源点级运动控制 + MoveBench** 用本页；要 **操纵策略评估沙盒** 转 [Ctrl-World](./paper-ctrl-world.md) / [Masked Visual Actions](./paper-masked-visual-actions.md) |
-
-## 结论
-
-**Wan-Move 的贡献是「条件接口的减法」：不加运动编码器、不加 ControlNet，只在 latent 里沿轨迹复制首帧特征，就把点级运动控制挂到 14B 级 I2V 上——换来可随骨干放大与开源可复现，但它是通用运动刷，不是机器人世界模型。**
-
-- 真正起作用的是 **latent 特征复制** 本身：消融显示其优于像素随机嵌入，而「不改骨干」正是它能在 Wan-I2V-14B 这种强基座上做可扩展微调的原因。
-- 可用性来自训练配方而非架构：约 **200 万** 720p 经质量与运动稳定性过滤、CoTracker 每步最多 200 条轨迹、**5%** 概率丢弃运动条件以保住原 I2V 能力。
-- 适用边界是 **5 秒 / 480p 的局部点级运动**：多条轨迹时空重叠时只随机选一条，复杂交互与遮挡会丢细节。
-- 工程落地成本明确：代码 Apache-2.0、权重与 MoveBench（1018 视频 / 54 类）全部开放，但 14B 推理与微调门槛高，单卡 40GB 需 `--t5_cpu --offload_model` 一类降显存手段。
-- 定位判据：需要 **可执行动作与闭环物理语义** 时本页不适用——本文不提供动作接口、成功判定或真机协议，应转向 [Masked Visual Actions](./paper-masked-visual-actions.md) 的实体掩码或 [Ctrl-World](./paper-ctrl-world.md) 的低维动作路线。
-
 ## 局限与风险
 
 - **非机器人专用：** 不提供动作接口、成功判定或真机协议；直接当 WM 会缺因果控制语义。
 - **算力门槛：** 14B 推理/微调成本高；虽有 offload，仍远重于 [DriftWorld](./paper-driftworld.md) 类 1-step 模型。
 - **遮挡与冲突轨迹：** 多轨迹时空重叠时随机选一；复杂交互可能丢细节。
 - **与掩码条件差异：** 点轨迹强调局部运动，不等价于 MVA 的「实体占据掩码」接口。
-
-## 与其他工作对比
-
-按「条件接口 × 是否改骨干 × 面向机器人闭环」三轴，把 Wan-Move 放回同期可控视频 / 像素世界模型谱系（口径以各自论文/README 为准）：
-
-| 对照对象 | 运动条件接口 | 是否改动骨干 | 与本页关系 |
-|----------|--------------|--------------|-----------|
-| [Wan-I2V-14B（基座）](./paper-wan-video.md) | 仅首帧图像 | — | Wan-Move 在其上微调，**不新增运动编码器/ControlNet** |
-| [Wan-Dancer](./paper-wan-dancer.md) | 音乐 + 文本 + 参考形象 | 改条件与分层推理 | 同族 Wan-I2V 派生；面向分钟级编舞视频，非点轨迹运动刷 |
-| Kling 1.5 Pro Motion Brush（商用） | 交互点级运动刷 | 闭源 | 用户研究里 Wan-Move 运动可控性对标它，但**开源可复现** |
-| [Masked Visual Actions](./paper-masked-visual-actions.md) | 实体占据**掩码** | Wan2.2-Fun-Control | 掩码强调「物体占据」，Wan-Move 的**点轨迹**强调局部运动，二者是选型两端 |
-| [Ctrl-World](./paper-ctrl-world.md) | **低维动作** + 多视角 | 非 Wan 骨干 | 面向操纵策略评估沙盒；Wan-Move 面向通用运动刷、非闭环物理 |
-| [MolmoMotion](./molmo-motion.md) | 显式 **3D 点轨迹** 先验 | — | 同为轨迹条件，但 MolmoMotion 是 3D 运动先验，Wan-Move 在 latent 平面复制特征 |
-
-**选型第一判据**：要 **开源、点级运动控制 + MoveBench 评测** 选本页；要 **可执行动作/闭环物理语义** 应转向掩码（MVA）或低维动作（Ctrl-World）路线——通用运动刷 ≠ 机器人因果控制。
 
 ## 关联页面
 

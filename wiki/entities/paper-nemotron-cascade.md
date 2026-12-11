@@ -1,20 +1,19 @@
 ---
 type: entity
+project_id: nemotron-cascade
 tags: [paper, nvidia, reinforcement-learning, llm, reasoning, post-training]
 status: complete
-updated: 2026-12-09
-project_id: nemotron-cascade
+updated: 2026-12-10
 arxiv: "2512.13607"
-project: https://huggingface.co/collections/nvidia/nemotron-cascade
+project: "https://huggingface.co/collections/nvidia/nemotron-cascade"
 summary: "Nemotron-Cascade 从 Qwen3 Base 起，以多阶段 SFT 和按领域接续的 on-policy GRPO 做后训练；8B 支持逐轮切换思考与直接答复。"
-related:
-  - ../methods/reinforcement-learning.md
-  - ../methods/ai-benchmark-evaluation.md
+original: ../../sources/papers/nemotron-cascade-arxiv-2512-13607.md
 sources:
   - ../../sources/papers/nemotron-cascade-arxiv-2512-13607.md
   - ../../sources/models/nemotron-cascade.md
-original:
-  - ../../sources/papers/nemotron-cascade-arxiv-2512-13607.md
+related:
+  - ../methods/reinforcement-learning.md
+  - ../methods/ai-benchmark-evaluation.md
 ---
 
 # Nemotron-Cascade：将级联强化学习扩展到通用推理模型 / Nemotron-Cascade: Scaling Cascaded Reinforcement Learning for General-Purpose Reasoning Models
@@ -33,15 +32,6 @@ original:
 | RLVR | Reinforcement Learning with Verifiable Rewards | 用可验证结果提供奖励信号 |
 | LCB | LiveCodeBench | 竞赛编程评测 |
 | SWE | Software Engineering | 软件工程任务域 |
-
-## 核心信息
-
-| 项目 | 内容 |
-|---|---|
-| 机构 | 英伟达（NVIDIA） |
-| 报告 | [arXiv:2512.13607v2](https://arxiv.org/abs/2512.13607v2)，2026-03-27 修订 |
-| 对象 | Qwen3-8B-Base / Qwen3-14B-Base 的后训练，不是 Cascade 2 |
-| 发布 | [官方模型和数据合集](https://huggingface.co/collections/nvidia/nemotron-cascade) |
 
 ## 为什么重要
 
@@ -66,6 +56,23 @@ flowchart LR
   Swe --> Checkpoint["保留统一版或专用思考版"]
 ```
 
+## 工程实践
+
+对选型或复现，先固定模型版本、评测框架和输出预算。记录双模式开关与推理开销，并在每个新阶段复测已有任务域；不能只看最后一个领域提升。训练数据和权重许可分开检查。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 项目 | 内容 |
+|---|---|
+| 机构 | 英伟达（NVIDIA） |
+| 报告 | [arXiv:2512.13607v2](https://arxiv.org/abs/2512.13607v2)，2026-03-27 修订 |
+| 对象 | Qwen3-8B-Base / Qwen3-14B-Base 的后训练，不是 Cascade 2 |
+| 发布 | [官方模型和数据合集](https://huggingface.co/collections/nvidia/nemotron-cascade) |
+
 ## 模板运行时序
 
 ```mermaid
@@ -85,17 +92,9 @@ sequenceDiagram
 
 源自官方模型卡和固定版本模板，只画公开推理契约；不是专用 Cascade RL 训练调用图。未运行权重。
 
-## 工程实践
-
-对选型或复现，先固定模型版本、评测框架和输出预算。记录双模式开关与推理开销，并在每个新阶段复测已有任务域；不能只看最后一个领域提升。训练数据和权重许可分开检查。
-
 ## 实验与评测
 
 按 v2 表 1 口径，8B 双模式与 14B-Thinking 在 LCB v6 分别为 71.1% 与 74.6%；14B 的 63.1% 是该模型在表 2 的 SFT 起点（提升 11.5 个百分点）。SWE-bench Verified 的 Agentless 报告数为 37.2% 与 43.1%，测试时扩展列则为 43.6% 与 53.8%，不是同一次采样协议。按[基准评估](../methods/ai-benchmark-evaluation.md)的口径拆分模型与推理预算。
-
-## 对比与局限
-
-14B 在所列竞赛编程基准中超过 SFT 教师 DeepSeek-R1-0528，不代表所有推理项目都超过教师。表 1 中 14B 的 BFCL V3 工具调用分数为 67.5%，低于所列 Qwen3-14B 的 70.4%；不同代理框架的 SWE 数字不应直比。论文观察到早期领域多能保留，不保证在奖励冲突或改变训练顺序时没有遗忘。
 
 ## 结论
 
@@ -105,15 +104,19 @@ sequenceDiagram
 - 固定采样及测试时计算预算，再比较基础检查点和扩展开销。
 - 公开材料包含权重、数据和训练细节，但本次未核实全部训练阶段的独立端到端实现。
 
-## 参考来源
+## 对比与局限
 
-- [论文 v2 及附录](../../sources/papers/nemotron-cascade-arxiv-2512-13607.md)
-- [官方模型、模板与数据](../../sources/models/nemotron-cascade.md)
+14B 在所列竞赛编程基准中超过 SFT 教师 DeepSeek-R1-0528，不代表所有推理项目都超过教师。表 1 中 14B 的 BFCL V3 工具调用分数为 67.5%，低于所列 Qwen3-14B 的 70.4%；不同代理框架的 SWE 数字不应直比。论文观察到早期领域多能保留，不保证在奖励冲突或改变训练顺序时没有遗忘。
 
 ## 关联页面
 
 - [强化学习](../methods/reinforcement-learning.md)
 - [AI 基准评估](../methods/ai-benchmark-evaluation.md)
+
+## 参考来源
+
+- [论文 v2 及附录](../../sources/papers/nemotron-cascade-arxiv-2512-13607.md)
+- [官方模型、模板与数据](../../sources/models/nemotron-cascade.md)
 
 ## 推荐继续阅读
 

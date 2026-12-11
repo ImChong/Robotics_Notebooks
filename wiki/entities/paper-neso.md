@@ -1,15 +1,14 @@
 ---
 type: entity
 project_id: neso
-arxiv: "2612.02557"
-project: https://molinx.com/research/neso/
-code: https://github.com/molinx-ai/Neso
-status: complete
-updated: 2026-12-09
 tags: [paper, robot-use-agent, reinforcement-learning, sim2real, manipulation]
+status: complete
+updated: 2026-12-10
+arxiv: "2612.02557"
+project: "https://molinx.com/research/neso/"
+code: "https://github.com/molinx-ai/Neso"
 summary: "以仿真中可验证的任务进展强化学习 27B 闭环机器人操作模型，并将成功轨迹蒸馏给 4B。"
-original:
-  - ../../sources/papers/neso_arxiv_2612_02557.md
+original: ../../sources/papers/neso_arxiv_2612_02557.md
 sources:
   - ../../sources/papers/neso_arxiv_2612_02557.md
 related:
@@ -51,6 +50,27 @@ flowchart LR
     E --> F
 ```
 
+## 工程实践
+
+先核对仿真侧坐标系、末端动作接口与终止规则，再从小规模离线示范或回放检查观测顺序。将 LIBERO 原始及扰动套件、RoboDojo 和真机分开记录，并用逐动作推理延迟而非只报成功率评估频率上限。
+
+### 源码运行时序图
+
+官方仓库 `molinx-ai/Neso` 提供基准运行与评测脚本 `tools/run_mcp_server.py`、`neso/agent/harness/pipelines.py` 与 `neso/environments/mcp/server.py`（检出入口符号 `MCPLaunchConfig, _HTTPServer, MCPServer`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as tools/run_mcp_server.py
+    participant HARN as neso/agent/harness/pipelines.py
+    participant AGT as neso/environments/mcp/server.py
+    participant MET as neso
+    RUN->>HARN: Load benchmark manifest and task suite via main
+    HARN->>AGT: Dispatch task observation and query MCPLaunchConfig
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
+
 ## 公开代码运行时序
 
 ```mermaid
@@ -87,17 +107,13 @@ sequenceDiagram
 
 对 [智能体操作策略](../methods/agentic-manipulation-policies.md) 而言，此工作把操作指令本身交给语言模型；与行为克隆策略按固定控制频率持续发动作的机制不同。公平比较应同时报告完成率、扰动降幅和每轮交互开销。
 
-## 工程实践
+## 结论
 
-先核对仿真侧坐标系、末端动作接口与终止规则，再从小规模离线示范或回放检查观测顺序。将 LIBERO 原始及扰动套件、RoboDojo 和真机分开记录，并用逐动作推理延迟而非只报成功率评估频率上限。
+同一动作接口上，可验证进展和课程训练能让通用语言模型学会部分闭环操作；评估的关键是区分套件内成绩、换环境表现和真机成功率。
 
 ## 局限与风险
 
 训练仅覆盖一个仿真任务套件。接触密集任务需要单独核对逐动作等待时间和控制周期；当前少量真机迁移不足以证明普适性。公开仓库提供交互推理与批量评测入口，不等于完整 Neso-RL 训练流水线。两版模型卡均标 Apache-2.0，Neso-18K 数据卡标 MIT；不要将权重许可套用到代码仓库。
-
-## 结论
-
-同一动作接口上，可验证进展和课程训练能让通用语言模型学会部分闭环操作；评估的关键是区分套件内成绩、换环境表现和真机成功率。
 
 ## 关联页面
 

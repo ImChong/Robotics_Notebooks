@@ -1,19 +1,13 @@
 ---
 type: entity
 project_id: faktual-signature-entropy-diversity
-tags:
-  - paper
-  - imitation-learning
-  - data-curation
-  - usyd
-  - utoronto
-  - stanford
-  - nvidia
-  - ai2
+tags: [paper, imitation-learning, data-curation, usyd, utoronto, stanford, nvidia, ai2]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2603.11634"
-original:
+summary: "FAKTUAL（arXiv:2603.11634）：用签名核 Gram 矩阵的香农/冯诺依曼熵度量示教轨迹数据集多样性，并贪心选出熵最大的示教子集；RoboMimic 上多数设置优于随机，真机 4 任务有正有平，v1 未给耗时对比。"
+original: ../../sources/papers/faktual-signature-entropy-diversity_arxiv_2603_11634.md
+sources:
   - ../../sources/papers/faktual-signature-entropy-diversity_arxiv_2603_11634.md
 related:
   - ../methods/imitation-learning.md
@@ -24,9 +18,6 @@ related:
   - ../entities/robomimic.md
   - ../entities/paper-smolvla.md
   - ../entities/lerobot.md
-sources:
-  - ../../sources/papers/faktual-signature-entropy-diversity_arxiv_2603_11634.md
-summary: "FAKTUAL（arXiv:2603.11634）：用签名核 Gram 矩阵的香农/冯诺依曼熵度量示教轨迹数据集多样性，并贪心选出熵最大的示教子集；RoboMimic 上多数设置优于随机，真机 4 任务有正有平，v1 未给耗时对比。"
 ---
 
 # FAKTUAL：签名核熵度量机器人示教数据集多样性（arXiv:2603.11634）
@@ -79,6 +70,10 @@ flowchart LR
 - **签名层数与 p（第 VIII 节）：** 最优签名层数依数据集而定，过高反而变差（图 12，Can，m=120，p=0）；p 同样依数据集，作者称 p=0 实践中表现好。
 - **相机选择（附录 A-D）：** 作者建议不要把腕部相机用于该度量（会让所有示教看起来都多样），并建议只用一个能看全场景的相机；子采样可能漏掉短暂出现的干扰物。
 - **复杂度：** 附录 B 给出精确签名核 O(n²T²d^c) 量级与 GPU 并行、RFF 近似的复杂度公式；v1 没有给出实测耗时。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 评测关键数字（均摘自论文）
 

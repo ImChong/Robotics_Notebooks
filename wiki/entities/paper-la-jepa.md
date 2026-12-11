@@ -1,19 +1,14 @@
 ---
 type: entity
-tags:
-  - paper
-  - world-model
-  - wam
-  - jepa
-  - vla
-  - manipulation
-  - huawei
-status: complete
-updated: 2026-11-09
 project_id: la-jepa
+tags: [paper, world-model, wam, jepa, vla, manipulation, huawei]
+status: complete
+updated: 2026-12-10
 arxiv: "2611.08156"
-code: https://github.com/mt-clemente/lajepa
-original:
+code: "https://github.com/mt-clemente/lajepa"
+summary: "La-JEPA（arXiv:2611.08156，Huawei 等）：在冻结 V-JEPA 2.1 特征空间中从零训练紧凑的 World DiT + Action DiT，训练时联合预测未来特征与动作、推理只出动作；无具身预训练策略中 RoboTwin 2.0 与（修正指令后的）LIBERO-Plus 最优，S/B 延迟约为 Fast-WAM 的 1/5 至 1/3.5。"
+original: ../../sources/papers/la-jepa_arxiv_2611_08156.md
+sources:
   - ../../sources/papers/la-jepa_arxiv_2611_08156.md
 related:
   - ../concepts/world-action-models.md
@@ -27,9 +22,6 @@ related:
   - ../entities/paper-sa-2603-14482-v-jepa-2-1-unlocking-dense-features-in-video-sel.md
   - ../entities/libero-benchmark.md
   - ../entities/robotwin.md
-sources:
-  - ../../sources/papers/la-jepa_arxiv_2611_08156.md
-summary: "La-JEPA（arXiv:2611.08156，Huawei 等）：在冻结 V-JEPA 2.1 特征空间中从零训练紧凑的 World DiT + Action DiT，训练时联合预测未来特征与动作、推理只出动作；无具身预训练策略中 RoboTwin 2.0 与（修正指令后的）LIBERO-Plus 最优，S/B 延迟约为 Fast-WAM 的 1/5 至 1/3.5。"
 ---
 
 # La-JEPA（arXiv:2611.08156）
@@ -99,6 +91,26 @@ flowchart LR
 | 本体 dropout 0.1 | 无 | RoboTwin clean +3.8、randomized +4.2 |
 | 图像增强 + 编码器 LoRA | 朴素策略 | LIBERO-Plus +7.2，RoboTwin clean +5.7、randomized +16.0；该块对照训练时长或数据不完全相同，作者称为「配方级」增益（附录 A.2） |
 
+## 工程实践
+
+- **预计算特征（附录 B）：** 冻结编码器预先编码全部演示并存储；最终策略观测在线编码（因为 LoRA 与增强），未来目标仍读存储的冻结特征，原因是目标在线编码会使编码器成本占主导，且「自适应目标」不提升成功率（E.1：81.65% 对 82.26%，p = 0.096）。
+- **Token 缩减：** LIBERO 用 2×2 均值池化；RoboTwin 用 patch grouping（head 相机 2×，腕部相机 4×），因为 LIBERO 上 patch grouping 反而更差（89.35% 对 94.05%，§4.1）。
+- **优化（表 9）：** AdamW，策略学习率 5e-4，150k 更新，EMA 衰减 0.9999，全局 batch LIBERO 128 / RoboTwin 400，BF16；LoRA 秩 16，α = 32。
+- **推理（§3.2、表 15）：** 10 步去噪，单张消费级 GPU，优化构建下 S/B/L 为 17.78/25.16/59.72 ms（对比 Fast-WAM 88.09，Faster-WAM 50.96，π0.5 71.89）；3 步去噪 S/B/L 为 11.04/13.40/26.30 ms，作者称成功率保持在约一个点内（E.2）。延迟指完整策略调用，不是控制环周期（附录 C.1）。
+- **数据清洗（附录 B）：** LIBERO 回放过滤后保留 1,777 / 2,000 条；RoboTwin 剔除关节角越过 ±π 的 62 条，保留 2,438 条。LIBERO 需 MuJoCo 3.3.2，新版会导致某任务碗体在重置时错位。
+- **实机（§5.5、附录 D）：** Franka Panda，腕部 D405 加外部 D435，SpaceMouse 遥操作 10 Hz，每任务 100 条共 400 条，每任务 20 次评测；La-JEPA B 带编码器 LoRA 无图像增强。结果见下表。
+
+| 策略（具身预训练） | 水果 | 方块 | Push T | 餐具位置 | 平均（满分 20） | 延迟 ms |
+|------|------|------|------|------|------|------|
+| π0.5（是） | 20 | 20 | 11 | 18 | 17.25 | 71.89 |
+| Fast-WAM（否） | 19 | 19 | 14 | 12 | 16.00 | 88.09 |
+| Faster-WAM（否） | 18 | 20 | 13 | 14 | 16.25 | 50.96 |
+| La-JEPA（否） | 19 | 20 | 15 | 16 | 17.50 | 25.16 |
+
+### 源码运行时序图
+
+**不适用**：官方入口 https://github.com/mt-clemente/lajepa 经核查仅包含项目静态主页或占位说明，未提供可独立运行的训练/推理代码入口。
+
 ## 实验结果（作者报告）
 
 - **LIBERO / LIBERO-Plus（表 1，三 seed 平均）：** S/B/L 在 LIBERO 为 97.9/98.0/98.1；LIBERO-Plus 官方指令 80.0/82.5/84.1，修正指令 86.3/87.3/88.0。NowWAM 官方与修正均 86.2，部署 7.1 B；官方指令下 NowWAM 高于 L，修正后 L 领先 1.8 个百分点（§5.1、§5.2）。
@@ -129,25 +141,23 @@ flowchart LR
 | π0.5（具身预训练 VLA） | 实机平均 17.25 对 17.50；延迟 71.89 ms | 表 5、15 |
 | 含具身预训练策略 | randomized RoboTwin 上仍低于最强者（如 OLA-Sem、GigaBrain-0.7 等） | 图 4、§6 |
 
-## 工程实践
-
-- **预计算特征（附录 B）：** 冻结编码器预先编码全部演示并存储；最终策略观测在线编码（因为 LoRA 与增强），未来目标仍读存储的冻结特征，原因是目标在线编码会使编码器成本占主导，且「自适应目标」不提升成功率（E.1：81.65% 对 82.26%，p = 0.096）。
-- **Token 缩减：** LIBERO 用 2×2 均值池化；RoboTwin 用 patch grouping（head 相机 2×，腕部相机 4×），因为 LIBERO 上 patch grouping 反而更差（89.35% 对 94.05%，§4.1）。
-- **优化（表 9）：** AdamW，策略学习率 5e-4，150k 更新，EMA 衰减 0.9999，全局 batch LIBERO 128 / RoboTwin 400，BF16；LoRA 秩 16，α = 32。
-- **推理（§3.2、表 15）：** 10 步去噪，单张消费级 GPU，优化构建下 S/B/L 为 17.78/25.16/59.72 ms（对比 Fast-WAM 88.09，Faster-WAM 50.96，π0.5 71.89）；3 步去噪 S/B/L 为 11.04/13.40/26.30 ms，作者称成功率保持在约一个点内（E.2）。延迟指完整策略调用，不是控制环周期（附录 C.1）。
-- **数据清洗（附录 B）：** LIBERO 回放过滤后保留 1,777 / 2,000 条；RoboTwin 剔除关节角越过 ±π 的 62 条，保留 2,438 条。LIBERO 需 MuJoCo 3.3.2，新版会导致某任务碗体在重置时错位。
-- **实机（§5.5、附录 D）：** Franka Panda，腕部 D405 加外部 D435，SpaceMouse 遥操作 10 Hz，每任务 100 条共 400 条，每任务 20 次评测；La-JEPA B 带编码器 LoRA 无图像增强。结果见下表。
-
-| 策略（具身预训练） | 水果 | 方块 | Push T | 餐具位置 | 平均（满分 20） | 延迟 ms |
-|------|------|------|------|------|------|------|
-| π0.5（是） | 20 | 20 | 11 | 18 | 17.25 | 71.89 |
-| Fast-WAM（否） | 19 | 19 | 14 | 12 | 16.00 | 88.09 |
-| Faster-WAM（否） | 18 | 20 | 13 | 14 | 16.25 | 50.96 |
-| La-JEPA（否） | 19 | 20 | 15 | 16 | 17.50 | 25.16 |
-
 ## LIBERO-Plus 指令修正（§5.2，附录 B 表 13、14）
 
 官方评测器对 10,030 个变体中的 8,493 个非语言变体，把扰动参数拼在训练指令后（例如「... light 1」）。作者令每个非语言变体使用其基础任务的训练指令原文。修正后各策略变化：Fast-WAM +19.3，LeapBot-WA +8.1，Cosmos Policy +4.1，La-JEPA +3.9 至 +6.3，π0.5 +1.4，NowWAM 0.0；此修正使 NowWAM 与 La-JEPA B/L、Cosmos Policy 与 La-JEPA S 的排名互换。作者称一次 10,030 集评测的二项标准误约 0.35 个点，L 的 1.8 个点领先超过 seed 间标准差 0.3 和该误差。
+
+## 与「周报」说法的核对
+
+周报（具身运控 lab）对本文的概括与论文的出入：
+
+| 周报说法 | 核对结果 |
+|------|------|
+| 机构「待核实」 | 论文首页：Huawei Technologies Ltd.、University of Toronto、McGill University、Mila；Xue 与 Abyaneh 标注为 Huawei 实习生 |
+| 现有 VLA 与 WAM 依赖大型预训练生成模型，参数与推理开销高 | 与摘要一致 |
+| 使用冻结的 V-JEPA 2.1 视觉特征 | 基本一致，但最终配方对观测编码器加 LoRA（附录 B），未来目标来自冻结编码器；设计研究的一部分用冻结存储特征 |
+| 训练时联合预测未来潜在特征与动作，推理只输出动作 | 一致，论文说明该训练 / 推理分离沿用 Fast-WAM 与 Faster-WAM，不是本文首创 |
+| 较小模型也能取得具有竞争力的控制性能 | 偏保守：论文称在无具身预训练策略中取得最优（RoboTwin 2.0、修正指令的 LIBERO-Plus），官方指令下 L 仅次于 NowWAM |
+| 比 Fast-WAM 运行更快 | 一致，论文称最高约 5 倍（S，优化构建 17.78 对 88.09 ms，表 15） |
+| 周报未提 | LIBERO-Plus 指令泄漏的发现与重评、实机四任务对比、V-JEPA 对 VAE 的对照 |
 
 ## 局限
 
@@ -168,20 +178,6 @@ flowchart LR
 - 效率对比含「参数部署量」口径（含冻结编码器），延迟在不同输入分辨率、精度与编译设置下测得，Fast-WAM 与 Faster-WAM 的 CUDA graph 因内存不足无法对照（表 15）。
 - 实机每格仅 20 次试验，各策略之间 0.25 至 1.5 次的平均差距远小于统计不确定性（我的判断，论文未给置信区间）。
 - 代码仓库内容本页未核实。
-
-## 与「周报」说法的核对
-
-周报（具身运控 lab）对本文的概括与论文的出入：
-
-| 周报说法 | 核对结果 |
-|------|------|
-| 机构「待核实」 | 论文首页：Huawei Technologies Ltd.、University of Toronto、McGill University、Mila；Xue 与 Abyaneh 标注为 Huawei 实习生 |
-| 现有 VLA 与 WAM 依赖大型预训练生成模型，参数与推理开销高 | 与摘要一致 |
-| 使用冻结的 V-JEPA 2.1 视觉特征 | 基本一致，但最终配方对观测编码器加 LoRA（附录 B），未来目标来自冻结编码器；设计研究的一部分用冻结存储特征 |
-| 训练时联合预测未来潜在特征与动作，推理只输出动作 | 一致，论文说明该训练 / 推理分离沿用 Fast-WAM 与 Faster-WAM，不是本文首创 |
-| 较小模型也能取得具有竞争力的控制性能 | 偏保守：论文称在无具身预训练策略中取得最优（RoboTwin 2.0、修正指令的 LIBERO-Plus），官方指令下 L 仅次于 NowWAM |
-| 比 Fast-WAM 运行更快 | 一致，论文称最高约 5 倍（S，优化构建 17.78 对 88.09 ms，表 15） |
-| 周报未提 | LIBERO-Plus 指令泄漏的发现与重评、实机四任务对比、V-JEPA 对 VAE 的对照 |
 
 ## 关联页面
 

@@ -2,9 +2,13 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, manipulation, bimanual, dexterous-manipulation, tactile, teleoperation, diffusion-policy, berkeley]
 status: complete
-updated: 2026-09-28
+updated: 2026-12-10
 arxiv: "2404.16823"
-code: https://github.com/toruowo/hato
+code: "https://github.com/toruowo/hato"
+summary: "为复刻人类的灵巧、感知体验与动作模式，本文用一套带多指手与视触觉数据的双手系统，从人类演示学习。为解决采集训练数据的硬件难题，作者开发了低成本遥操作系统 HATO（用现成部件搭建，高效采集双手数据），并把义肢手（prosthetic hands）改装、加装触觉传感器。在需多指灵巧的长时程、高精度操作任务上做模仿学习，并通过消融研究考察数据规模、感知模态（视觉/触觉）重要性、视觉预处理的影响。结果证明：结合视觉与触觉反馈能让机器人从人类演示学到复杂双手操作技能，推进多指灵巧控制的可行性。"
+original: ../../sources/papers/humanoid_pnb_learning-visuotactile-skills-with-two-multifinge.md
+sources:
+  - ../../sources/papers/humanoid_pnb_learning-visuotactile-skills-with-two-multifinge.md
 related:
   - ../overview/paper-notebook-category-06-manipulation.md
   - ../overview/humanoid-paper-notebooks-index.md
@@ -13,9 +17,6 @@ related:
   - ../concepts/tactile-sensing.md
   - ./paper-diffusion-policy.md
   - ./paper-notebook-a-humanoid-visual-tactile-action-dataset-for-con.md
-sources:
-  - ../../sources/papers/humanoid_pnb_learning-visuotactile-skills-with-two-multifinge.md
-summary: "为复刻人类的灵巧、感知体验与动作模式，本文用一套带多指手与视触觉数据的双手系统，从人类演示学习。为解决采集训练数据的硬件难题，作者开发了低成本遥操作系统 HATO（用现成部件搭建，高效采集双手数据），并把义肢手（prosthetic hands）改装、加装触觉传感器。在需多指灵巧的长时程、高精度操作任务上做模仿学习，并通过消融研究考察数据规模、感知模态（视觉/触觉）重要性、视觉预处理的影响。结果证明：结合视觉与触觉反馈能让机器人从人类演示学到复杂双手操作技能，推进多指灵巧控制的可行性。"
 ---
 
 # Learning Visuotactile Skills with Two Multifingered Hands
@@ -44,12 +45,6 @@ summary: "为复刻人类的灵巧、感知体验与动作模式，本文用一�
 - 对人形双手操作直接相关；
 - 与"人形视触觉数据集"等触觉工作共同强调触觉模态。
 
-## 解决什么问题
-
-双手多指**视触觉**操作难采数据、难学： - 多指手 + 触觉传感**硬件贵、难搭**； - 缺**低成本**采集系统； - 不清楚**触觉/视觉/数据规模**各自的贡献。
-
-论文要：低成本双手视触觉系统 + 从人类演示学复杂操作，并厘清各模态贡献。
-
 ## 核心机制
 
 1. **HATO 低成本双手遥操作系统**：现成部件 + 触觉义肢手；
@@ -58,6 +53,16 @@ summary: "为复刻人类的灵巧、感知体验与动作模式，本文用一�
 4. **视觉+触觉协同**：学到复杂双手操作技能。
 
 方法拆解（深读笔记小节）：HATO 低成本双手遥操作 + 触觉义肢手；视触觉模仿学习；消融研究；结论；🧭 整体流程（mermaid）。
+
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
+
+## 解决什么问题
+
+双手多指**视触觉**操作难采数据、难学： - 多指手 + 触觉传感**硬件贵、难搭**； - 缺**低成本**采集系统； - 不清楚**触觉/视觉/数据规模**各自的贡献。
+
+论文要：低成本双手视触觉系统 + 从人类演示学复杂操作，并厘清各模态贡献。
 
 ## 核心信息
 
@@ -71,28 +76,7 @@ summary: "为复刻人类的灵巧、感知体验与动作模式，本文用一�
 | 发表 | 2024 年 4 月 |
 | 笔记阅读日期 | 2026-06-21 |
 
-## 源码运行时序图
-
-```mermaid
-sequenceDiagram
-  autonumber
-  participant Q as Meta Quest 2（oculus_reader）
-  participant N as launch_nodes.py（UR5e / Ability 手 / RealSense ZMQ 节点）
-  participant E as run_env.py --agent quest_hand --save_data
-  participant S as workflow/split_data.py
-  participant T as learning/dp/pipeline.py（扩散策略训练）
-  participant D as dp_agent / dp_agent_zmq（真机部署）
-  Q->>E: 手柄位姿 → 末端，按键 → 手指关节
-  E->>N: 10 Hz 控制指令
-  N-->>E: 图像 + 本体 + 触觉 → 保存轨迹
-  E->>S: 轨迹目录 → 训练 / 验证划分
-  S->>T: 训练；eval_dir.py 离线评估
-  T->>D: checkpoint 同步或异步推理
-  D->>N: 闭环控制双臂双手
-```
-
 ## 实验与评测
-
 
 **平台**：两台 UR5e + 两只改装的 Psyonic Ability 义肢手（加装触觉传感器）；Meta Quest 2 手柄位姿映射末端，握把 / 摇杆映射手指关节。策略为扩散策略，输入视觉（多相机）、本体与触觉。
 
@@ -133,6 +117,26 @@ sequenceDiagram
 - 适用边界：结论产生于模仿学习范式下的人类演示数据，本页不涉及无演示或纯自主探索的设定。
 - 消融把「触觉值不值」讲得很具体：叠塔在少见初始化下去触觉从 10/10 掉到 4/10；盛牛排去触觉仍能拿起工具但成功 0/10，而加深度图反而从 10/10 掉到 1/10。
 
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Q as Meta Quest 2（oculus_reader）
+  participant N as launch_nodes.py（UR5e / Ability 手 / RealSense ZMQ 节点）
+  participant E as run_env.py --agent quest_hand --save_data
+  participant S as workflow/split_data.py
+  participant T as learning/dp/pipeline.py（扩散策略训练）
+  participant D as dp_agent / dp_agent_zmq（真机部署）
+  Q->>E: 手柄位姿 → 末端，按键 → 手指关节
+  E->>N: 10 Hz 控制指令
+  N-->>E: 图像 + 本体 + 触觉 → 保存轨迹
+  E->>S: 轨迹目录 → 训练 / 验证划分
+  S->>T: 训练；eval_dir.py 离线评估
+  T->>D: checkpoint 同步或异步推理
+  D->>N: 闭环控制双臂双手
+```
 ## 局限与风险
 
 - **遥操作无触觉反馈**：操作者感受不到接触力，作者认为加入触觉回传能提升数据质量。
@@ -141,7 +145,7 @@ sequenceDiagram
 - **长时程任务仍不稳**：盛牛排成功率 5/10，且去掉任何一种模态都会失败。
 - **复现门槛**：需两台 UR5e、改装的 Ability 手与触觉传感器，硬件成本虽低于同类系统但仍不小。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-06-manipulation](../overview/paper-notebook-category-06-manipulation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

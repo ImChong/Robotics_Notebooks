@@ -2,10 +2,15 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2202.05333"
 venue: "arXiv 2022"
 summary: "Factored world models for zero-shot generalization."
+original: ../../sources/papers/sun_awesome_wm_2202_05333_fwm-factored-world-models-for-zero-shot.md
+sources:
+  - ../../sources/papers/sun_awesome_wm_2202_05333_fwm-factored-world-models-for-zero-shot.md
+  - ../../sources/papers/sun_awesome_wm_catalog.md
+  - ../../sources/repos/awesome-world-models.md
 related:
   - ../entities/awesome-world-models.md
   - ../overview/sun-awesome-wm-technology-map.md
@@ -13,10 +18,6 @@ related:
   - ../methods/model-based-rl.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/sun_awesome_wm_2202_05333_fwm-factored-world-models-for-zero-shot.md
-  - ../../sources/papers/sun_awesome_wm_catalog.md
-  - ../../sources/repos/awesome-world-models.md
 ---
 
 # FWM
@@ -59,6 +60,20 @@ flowchart TD
 
 图依据：论文 §III-A / §III-B / §III-C、Algorithm 1、§IV-D（20 模型集成、1 万个动作网格）。
 
+## 核心机制（归纳）
+
+### 策展导读要点
+
+Factored world models for zero-shot generalization.
+
+本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -67,14 +82,6 @@ flowchart TD
 | 分组 | 812 Manipulation |
 | 出处 | arXiv 2022 |
 | 论文 | <https://arxiv.org/abs/2202.05333> |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-Factored world models for zero-shot generalization.
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
 
 ## 评测与指标
 
@@ -96,7 +103,7 @@ Factored world models for zero-shot generalization.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

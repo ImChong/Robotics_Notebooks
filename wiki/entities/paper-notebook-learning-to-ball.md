@@ -1,11 +1,32 @@
 ---
 type: entity
-tags: [paper, humanoid-paper-notebooks, physics-based-animation, hierarchical-rl, imitation-learning, policy-composition, basketball, isaac-gym, soft-router, siggraph-asia-2025, stanford, uc-riverside, roblox, clemson]
+tags:
+  - paper
+  - humanoid-paper-notebooks
+  - physics-based-animation
+  - hierarchical-rl
+  - imitation-learning
+  - policy-composition
+  - basketball
+  - isaac-gym
+  - soft-router
+  - siggraph-asia-2025
+  - stanford
+  - uc-riverside
+  - roblox
+  - clemson
 status: complete
-updated: 2026-12-11
+updated: 2026-12-10
 arxiv: "2509.22442"
 venue: "ACM TOG / SIGGRAPH Asia 2025"
-code: https://github.com/xupei0610/basketball
+code: "https://github.com/xupei0610/basketball"
+summary: "Learning to Ball（arXiv:2509.22442，SIGGRAPH Asia 2025）：策略组合框架 + 高层 soft router，把差异极大的篮球子技能拼成长程连招并处理 ill-defined 过渡段；Isaac Gym 开源子技能训练/评测与预训练。"
+original: ../../sources/papers/humanoid_pnb_learning-to-ball.md
+sources:
+  - ../../sources/papers/learning_to_ball_arxiv_2509_22442.md
+  - ../../sources/papers/humanoid_pnb_learning-to-ball.md
+  - ../../sources/repos/learning-to-ball.md
+  - ../../sources/sites/pei-xu-basketball-github-io.md
 related:
   - ../overview/paper-notebook-category-13-physics-based-animation.md
   - ../overview/humanoid-paper-notebooks-index.md
@@ -15,12 +36,6 @@ related:
   - ./paper-notebook-skillmimic-learning-basketball-interaction-skill.md
   - ./paper-notebook-composite-motion-learning-with-task-control.md
   - ./paper-notebook-adaptnet-policy-adaptation-for-physics-based-cha.md
-sources:
-  - ../../sources/papers/learning_to_ball_arxiv_2509_22442.md
-  - ../../sources/papers/humanoid_pnb_learning-to-ball.md
-  - ../../sources/repos/learning-to-ball.md
-  - ../../sources/sites/pei-xu-basketball-github-io.md
-summary: "Learning to Ball（arXiv:2509.22442，SIGGRAPH Asia 2025）：策略组合框架 + 高层 soft router，把差异极大的篮球子技能拼成长程连招并处理 ill-defined 过渡段；Isaac Gym 开源子技能训练/评测与预训练。"
 ---
 
 # Learning to Ball（Composing Policies for Long-Horizon Basketball Moves）
@@ -50,18 +65,6 @@ summary: "Learning to Ball（arXiv:2509.22442，SIGGRAPH Asia 2025）：策略�
 - **非结构化数据可训交互技能：** 视频估计 + 无手部 mocap + 自采手部 + 普通跑步混合，**无需球轨迹**。
 - **定量证据硬：** shoot-off-the-dribble 接球率 98.3%、命中率 91.8%；相对直接切换 / 顺序链式基线数量级提升。
 - **与 SkillMimic 形成选型对：** 本文是 **多专家 + soft router**；[SkillMimic](./paper-notebook-skillmimic-learning-basketball-interaction-skill.md) 是 **统一 HOI 模仿 + 离散 HLC**。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 分类 | 13_Physics-Based_Animation |
-| 机构 | 斯坦福大学（Stanford）；加州大学河滨分校（UC Riverside）；罗布乐思（Roblox）；克莱姆森大学（Clemson） |
-| Venue | ACM TOG Vol. 44 No. 6 / SIGGRAPH Asia 2025 |
-| 深读笔记 | <https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/13_Physics-Based_Animation/Learning_to_Ball__Composing_Policies_for_Long-Horizon_Basketball_Moves/Learning_to_Ball__Composing_Policies_for_Long-Horizon_Basketball_Moves.html> |
-| arXiv | <https://arxiv.org/abs/2509.22442> |
-| 项目页 | <https://pei-xu.github.io/basketball> |
-| 代码 | <https://github.com/xupei0610/basketball>（MIT） |
 
 ## 流程总览
 
@@ -123,6 +126,53 @@ Type B 是简化版（无新中间策略）；Type A 直接切换。
 - 训练奖励鼓励 **单一主导专家**，过渡段允许轻微混合；相对 hard router 与纯启发式阈值阈值更稳。
 - 训后可蒸馏为单网络以降推理成本。
 
+## 工程实践
+
+| 项 | 建议 |
+|----|------|
+| 开源边界 | **已开源** MIT 训练/评测 + 子技能预训练；**soft router / gather 独立发布条目未见** |
+| 依赖 | 必须自行取得 **Isaac Gym Preview 4**；PyTorch **2.1.2** |
+| 先跑通 | 先 `--test` 各 `pretrained/*`，再 `cfg/*.py` 复训 |
+| 过渡选型 | 状态重叠用 Type A；终态偏移用 Type B；动力学/接触不相容用 Type C |
+| 路由 | 优先 soft router + 参考命令引导；避免一上来 hard router 探索 |
+| 对照实验 | 与 [SkillMimic](./paper-notebook-skillmimic-learning-basketball-interaction-skill.md) 比「多专家组合 vs 统一模仿」 |
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 分类 | 13_Physics-Based_Animation |
+| 机构 | 斯坦福大学（Stanford）；加州大学河滨分校（UC Riverside）；罗布乐思（Roblox）；克莱姆森大学（Clemson） |
+| Venue | ACM TOG Vol. 44 No. 6 / SIGGRAPH Asia 2025 |
+| 深读笔记 | <https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/13_Physics-Based_Animation/Learning_to_Ball__Composing_Policies_for_Long-Horizon_Basketball_Moves/Learning_to_Ball__Composing_Policies_for_Long-Horizon_Basketball_Moves.html> |
+| arXiv | <https://arxiv.org/abs/2509.22442> |
+| 项目页 | <https://pei-xu.github.io/basketball> |
+| 代码 | <https://github.com/xupei0610/basketball>（MIT） |
+
+## 实验与评测
+
+- **主任务：** shoot-off-the-dribble（接球率 + 命中率）；场地环带 2.5–7.5 m 网格，每格多速度/方向试验。
+- **基线：** DirectExecution（~0.7% 接球 / ~1.3% 命中）、NoAdapt、SequentialChaining（~12.7% 命中）；本文 **98.3% / 91.8%**。
+- **方向鲁棒：** 面向 / 背向 / 左右正交接近篮筐，命中约 90–95%。
+- **消融：** value 塑形对 gather 关键；同步适配抬升命中；无高层启发式切换 86.0% / 67.4%；soft ≫ hard router。
+- **定性：** catch-and-shoot、pass-off-dribble、rebound→dribble、2v2 实时对战；传球–接球可双智能体共适配。
+
+## 结论
+
+**Learning to Ball 把「长程篮球连招」收成可选型的过渡配方（A/B/C）+ soft router 组合；仿真动画证据充分，真机 humanoid 部署不在本文主线。**
+
+1. **先拆目标明确的子技能，再攻过渡** — 别把 gather 和 shoot 糊成单阶段硬训。
+2. **ill-defined 中间态用后继 \(V\) 塑形** — 配合同步 AdaptNet，比随机初态链式更稳。
+3. **soft router 优于硬切与 hard router** — 参考命令引导探索，主导专家约束保动作自然。
+4. **无球轨迹也能学交互** — 任务奖励 + 部分可观测模仿降低数据门槛。
+5. **复现从子技能预训练走** — Isaac Gym + `main.py --test`；完整 soft router 管线需对照论文扩展。
+6. **选型对照** — 要「统一模仿技能库 + 离散 HLC」看 [SkillMimic](./paper-notebook-skillmimic-learning-basketball-interaction-skill.md)；要复合运动多目标底子看 [Composite Motion Learning](./paper-notebook-composite-motion-learning-with-task-control.md)。
+
+## 与其他工作对比
+
+- 与 [paper-notebook-category-13-physics-based-animation](../overview/paper-notebook-category-13-physics-based-animation.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md)、[hierarchical-reinforcement-learning](../methods/hierarchical-reinforcement-learning.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+
 ## 源码运行时序图
 
 官方仓 [xupei0610/basketball](https://github.com/xupei0610/basketball)（归档见 [sources/repos/learning-to-ball.md](../../sources/repos/learning-to-ball.md)）公开发布面以 **子技能训练/评测** 为主：
@@ -154,37 +204,6 @@ sequenceDiagram
 
 - **最短复现路径：** 安装 Isaac Gym Pr4 → conda 装 `requirements.txt` → `python main.py cfg/shoot.py --ckpt pretrained/shoot --test`（可换其他子技能）。
 - **完整长程组合：** 需按论文 Type C + soft router 流程自行扩展训练；公开仓已覆盖原始子技能底座。
-
-## 工程实践
-
-| 项 | 建议 |
-|----|------|
-| 开源边界 | **已开源** MIT 训练/评测 + 子技能预训练；**soft router / gather 独立发布条目未见** |
-| 依赖 | 必须自行取得 **Isaac Gym Preview 4**；PyTorch **2.1.2** |
-| 先跑通 | 先 `--test` 各 `pretrained/*`，再 `cfg/*.py` 复训 |
-| 过渡选型 | 状态重叠用 Type A；终态偏移用 Type B；动力学/接触不相容用 Type C |
-| 路由 | 优先 soft router + 参考命令引导；避免一上来 hard router 探索 |
-| 对照实验 | 与 [SkillMimic](./paper-notebook-skillmimic-learning-basketball-interaction-skill.md) 比「多专家组合 vs 统一模仿」 |
-
-## 实验与评测
-
-- **主任务：** shoot-off-the-dribble（接球率 + 命中率）；场地环带 2.5–7.5 m 网格，每格多速度/方向试验。
-- **基线：** DirectExecution（~0.7% 接球 / ~1.3% 命中）、NoAdapt、SequentialChaining（~12.7% 命中）；本文 **98.3% / 91.8%**。
-- **方向鲁棒：** 面向 / 背向 / 左右正交接近篮筐，命中约 90–95%。
-- **消融：** value 塑形对 gather 关键；同步适配抬升命中；无高层启发式切换 86.0% / 67.4%；soft ≫ hard router。
-- **定性：** catch-and-shoot、pass-off-dribble、rebound→dribble、2v2 实时对战；传球–接球可双智能体共适配。
-
-## 结论
-
-**Learning to Ball 把「长程篮球连招」收成可选型的过渡配方（A/B/C）+ soft router 组合；仿真动画证据充分，真机 humanoid 部署不在本文主线。**
-
-1. **先拆目标明确的子技能，再攻过渡** — 别把 gather 和 shoot 糊成单阶段硬训。
-2. **ill-defined 中间态用后继 \(V\) 塑形** — 配合同步 AdaptNet，比随机初态链式更稳。
-3. **soft router 优于硬切与 hard router** — 参考命令引导探索，主导专家约束保动作自然。
-4. **无球轨迹也能学交互** — 任务奖励 + 部分可观测模仿降低数据门槛。
-5. **复现从子技能预训练走** — Isaac Gym + `main.py --test`；完整 soft router 管线需对照论文扩展。
-6. **选型对照** — 要「统一模仿技能库 + 离散 HLC」看 [SkillMimic](./paper-notebook-skillmimic-learning-basketball-interaction-skill.md)；要复合运动多目标底子看 [Composite Motion Learning](./paper-notebook-composite-motion-learning-with-task-control.md)。
-
 ## 常见误区或局限
 
 - **定位是物理动画，不是真机篮球：** 未做 Sim2Real / 真机部署；范式可借鉴，勿当部署菜谱。
@@ -192,7 +211,7 @@ sequenceDiagram
 - **公开仓以子技能为主：** 勿假设 `pretrained/` 已含完整 soft router 长程策略。
 - **依赖 Isaac Gym 闭源预览包：** 环境门槛高于纯 MuJoCo pip 栈。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-13-physics-based-animation](../overview/paper-notebook-category-13-physics-based-animation.md)
 - 分层控制背景：[Hierarchical Reinforcement Learning](../methods/hierarchical-reinforcement-learning.md)

@@ -1,17 +1,13 @@
 ---
 type: entity
 project_id: mirror-symmetry-discovery
-tags:
-  - paper
-  - imitation-learning
-  - manipulation
-  - symmetry
-  - cmu
-  - stanford
+tags: [paper, imitation-learning, manipulation, symmetry, cmu, stanford]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2610.17422"
-original:
+summary: "MIRROR（arXiv:2610.17422，CMU / Stanford）：在已知对称群 G 下，从离线转移元组 (o,a,o',r) 用对抗匹配加群公理正则学出观测与动作耦合的非线性群作用，接入帧平均行为克隆；Robosuite 四任务平均成功率 80.48% 到 85.12%，并有 Kinova GEN3 零样本真机演示。"
+original: ../../sources/papers/mirror-symmetry-discovery_arxiv_2610_17422.md
+sources:
   - ../../sources/papers/mirror-symmetry-discovery_arxiv_2610_17422.md
 related:
   - ../methods/behavior-cloning.md
@@ -19,9 +15,6 @@ related:
   - ../concepts/sim2real.md
   - ../concepts/domain-randomization.md
   - ../concepts/out-of-distribution-generalization.md
-sources:
-  - ../../sources/papers/mirror-symmetry-discovery_arxiv_2610_17422.md
-summary: "MIRROR（arXiv:2610.17422，CMU / Stanford）：在已知对称群 G 下，从离线转移元组 (o,a,o',r) 用对抗匹配加群公理正则学出观测与动作耦合的非线性群作用，接入帧平均行为克隆；Robosuite 四任务平均成功率 80.48% 到 85.12%，并有 Kinova GEN3 零样本真机演示。"
 ---
 
 # MIRROR：从离线机器人交互数据中学出隐藏对称性（arXiv:2610.17422）
@@ -79,6 +72,10 @@ flowchart LR
 - **评估指标（附录 B.5）：** 对称不变误差用特征空间上的 Wasserstein-2 距离（ResNet-18 特征做地面代价）；恒等、相容、可逆误差在特征距离下度量。相容误差在 16x16=256 个角度对上平均。
 - **真机（第 6 节、附录 F）：** 7 自由度 Kinova GEN3 加 Robotiq 2F85，RealSense D435 固定相机，观测改为高度图（裁剪到桌面上 0.3 m）加 SAM 2 目标掩码；在仿真中对该模态重新做对称发现与 BC 训练，零样本部署。真机结果为 13/20、19/20、9/20、16/20（Drawer Opening / Drawer Closing / Cube Dropping / Hammer Lifting，Table 12）。
 - **代码：** 未在论文中找到仓库地址，仅有项目页。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 评测证据与清单说法的对比核对
 

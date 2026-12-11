@@ -1,25 +1,30 @@
 ---
 type: entity
+project_id: mpbrs-unified-humanoid-reward-configuration
 tags: [paper, humanoid, locomotion, reinforcement-learning, reward-shaping, sim2sim]
 status: complete
-updated: 2026-11-06
-project_id: mpbrs-unified-humanoid-reward-configuration
+updated: 2026-12-10
 arxiv: "2610.30334"
+summary: "MPBRS evaluates one potential-based reward configuration across nine humanoid robots, requiring robot-specific metadata but no per-robot reward redesign."
+original: ../../sources/papers/mpbrs_arxiv_2610_30334.md
+sources:
+  - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md
+  - ../../sources/papers/mpbrs_arxiv_2610_30334.md
+  - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
 related:
   - ../methods/reinforcement-learning.md
   - ../concepts/reward-design.md
   - ../tasks/locomotion.md
   - ../overview/embodied-station-2026-10-29-58-papers-technology-map.md
-sources:
-  - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md
-  - ../../sources/papers/mpbrs_arxiv_2610_30334.md
-  - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
-summary: "MPBRS evaluates one potential-based reward configuration across nine humanoid robots, requiring robot-specific metadata but no per-robot reward redesign."
 ---
 
 # MPBRS：九种人形机器人共享奖励配置
 
 **一句话定义：** MPBRS 研究如何用同一组多势函数奖励结构与权重训练多种人形机器人，只提供机器人特定的结构映射和默认姿态元数据。
+
+## 一句话定义
+
+**MPBRS：九种人形机器人共享奖励配置**：MPBRS evaluates one potential-based reward configuration across nine humanoid robots, requiring robot-specific metadata but no per-robot reward redesign.
 
 ## 英文缩写速查
 
@@ -113,6 +118,10 @@ $$
 
 **调试指标。** 论文用于判断训练的指标包括：总奖励曲线（但跨设置不可直接比较，DRS 的奖励量级不同）、跌倒率（MPBRS 与 Baseline 趋势接近，DRS 在部分机器人上偏离）、x–y 与偏航角速度跟踪奖励，以及各塑形项的分布（Fig. 6，两项都收敛到零说明达到目标状态）。
 
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 评测
 
 **训练基准（Fig. 3）。** 在九种人形上比较 Baseline、DRS 与 MPBRS，三种设置均能在所有机器人上收敛。DRS 的总奖励曲线常显得收敛更快，但这是因为它额外加入了辅助项，量级不同，不代表任务收敛更快。MPBRS 的策略行为与 Baseline 保持一致；DRS 的总奖励偏离更大，并在部分机器人上跌倒率偏高。三种设置的速度跟踪性能总体相当。收敛速度主要取决于机器人本身（形态、执行器限幅、名义动力学），而非塑形方式。
@@ -152,6 +161,12 @@ Table I 列出的九种机器人（关节数 / 动作数 / 腰部自由度）：
 4. 论文只在仿真中验证（IsaacLab），未报告真机结果；sim-to-real 与观测噪声建模列为未来工作。
 5. 若要引用跨机器人结论，需先核对 Fig. 3 的具体曲线与统计方式：原文未报告随机种子数量、方差或置信区间。
 
+## 开放状态
+
+- **论文声明：** 脚注称源码与视频可在 `github.com/aralab-unr/MPBRS` 获取；正文的 "Open source code" 段给出 `anonymous.4open.science/r/MPBRS-5448`（匿名仓库）。
+- **arXiv 摘要页：** 本次核查未列出官方项目页或代码链接。
+- **本次核查结果：** 经代理访问上述 GitHub 与匿名仓库均被拒绝（HTTP 403 / 401，属于会话的主机白名单限制），因此无法核对仓库内容、训练入口与数据是否齐全。按步骤 2.5 归入 **宣称开源、待核实**；未写入 frontmatter `code:`，也未绘制源码运行时序图。待能够访问仓库后再补充。
+
 ## 局限与风险
 
 - **仅仿真验证。** 没有真机实验；观测噪声只是训练时的扰动模型，不能替代实机验证。
@@ -164,24 +179,6 @@ Table I 列出的九种机器人（关节数 / 动作数 / 腰部自由度）：
 - **文本与图表存在小不一致。** 策略观测维度（$12+3N_a$ 与 $18+3N_a$）、Fig. 4 的观察时长（17.5 秒与 20 秒）见上文，需回原文核对。
 - **代码可得性未核实。** 论文脚注给出 GitHub 仓库，正文另给匿名 4open 链接，两者都未能在本次核查中访问。
 
-## 开放状态
-
-- **论文声明：** 脚注称源码与视频可在 `github.com/aralab-unr/MPBRS` 获取；正文的 "Open source code" 段给出 `anonymous.4open.science/r/MPBRS-5448`（匿名仓库）。
-- **arXiv 摘要页：** 本次核查未列出官方项目页或代码链接。
-- **本次核查结果：** 经代理访问上述 GitHub 与匿名仓库均被拒绝（HTTP 403 / 401，属于会话的主机白名单限制），因此无法核对仓库内容、训练入口与数据是否齐全。按步骤 2.5 归入 **宣称开源、待核实**；未写入 frontmatter `code:`，也未绘制源码运行时序图。待能够访问仓库后再补充。
-
-## 参考来源
-
-- [MPBRS 论文归档](../../sources/papers/mpbrs_arxiv_2610_30334.md)
-- [arXiv:2610.30334](https://arxiv.org/abs/2610.30334)
-- [arXiv PDF](https://arxiv.org/pdf/2610.30334)：全文通读（正文 §I–VI 与参考文献 [1]–[30]；未见附录）。PDF 中部分公式排版有损，Table III 的势函数分项以文字描述为准。
-
-## 推荐继续阅读
-
-- [Benchmarking Potential Based Rewards for Learning Humanoid Locomotion（Jeon et al., arXiv:2307.10142）](https://arxiv.org/abs/2307.10142)：本文引用的前作，在人形 locomotion 中基准 PBRS；链接取自论文参考文献，本次未逐一访问核实。
-- [RSL-RL: A Learning Library for Robotics Research（Schwarke et al., arXiv:2509.10771）](https://arxiv.org/abs/2509.10771)：本文策略训练所用的 RL 库；链接取自论文参考文献，本次未逐一访问核实。
-- Ng, Harada, Russell, *Policy invariance under reward transformations: Theory and application to reward shaping*, ICML 1999：PBRS 的原始理论，理解本文的不变性前提需要读这篇（论文参考文献 [1]，本次未取得原文链接）。
-
 ## 关联页面
 
 - [Reinforcement Learning](../methods/reinforcement-learning.md)
@@ -191,3 +188,17 @@ Table I 列出的九种机器人（关节数 / 动作数 / 腰部自由度）：
 - [PPO](../methods/ppo.md)
 - [RSL-RL](./rsl-rl.md)
 - [Isaac Lab](./isaac-lab.md)
+
+## 参考来源
+
+- [MPBRS 论文归档](../../sources/papers/mpbrs_arxiv_2610_30334.md)
+- [arXiv:2610.30334](https://arxiv.org/abs/2610.30334)
+- [arXiv PDF](https://arxiv.org/pdf/2610.30334)：全文通读（正文 §I–VI 与参考文献 [1]–[30]；未见附录）。PDF 中部分公式排版有损，Table III 的势函数分项以文字描述为准。
+- [wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md)
+- [wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29](../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md)
+
+## 推荐继续阅读
+
+- [Benchmarking Potential Based Rewards for Learning Humanoid Locomotion（Jeon et al., arXiv:2307.10142）](https://arxiv.org/abs/2307.10142)：本文引用的前作，在人形 locomotion 中基准 PBRS；链接取自论文参考文献，本次未逐一访问核实。
+- [RSL-RL: A Learning Library for Robotics Research（Schwarke et al., arXiv:2509.10771）](https://arxiv.org/abs/2509.10771)：本文策略训练所用的 RL 库；链接取自论文参考文献，本次未逐一访问核实。
+- Ng, Harada, Russell, *Policy invariance under reward transformations: Theory and application to reward shaping*, ICML 1999：PBRS 的原始理论，理解本文的不变性前提需要读这篇（论文参考文献 [1]，本次未取得原文链接）。

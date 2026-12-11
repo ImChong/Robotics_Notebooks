@@ -1,17 +1,18 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub, human-motion, lidar, climbing]
-status: draft
-updated: 2026-11-06
+status: complete
+updated: 2026-12-10
 arxiv: "2503.21268"
+summary: "人体动作恢复（HMR）研究多聚焦地面动作（如跑步），对离地（off-ground）的攀岩动作研究稀少，部分因攀岩动作数据集（尤其大规模、有挑战性的 3D 标注）匮乏。作者采集 AscendMotion ——一个大规模、标注良好、有挑战性的攀岩动作数据集：41.2 万帧 RGB、LiDAR 帧与 IMU 测量，含 22 位熟练攀岩教练在 12 面不同岩壁上的攀岩动作。攀岩动作捕捉难在需精确恢复复杂姿态 + 全局位置；现有全局 HMR 方法难以胜任。为此提出 ClimbingCap，在全局坐标系下连续重建 3D 攀岩动作：关键是用 RGB 与 LiDAR 分别在相机坐标与全局坐标重建动作，并联合优化。CVPR 2025 收录。"
+original: ../../sources/papers/humanoid_pnb_climbingcap.md
+sources:
+  - ../../sources/papers/humanoid_pnb_climbingcap.md
 related:
   - ../overview/paper-notebook-category-14-human-motion.md
   - ../overview/humanoid-paper-notebooks-index.md
   - gvhmr.md
   - mocap-retarget.md
-sources:
-  - ../../sources/papers/humanoid_pnb_climbingcap.md
-summary: "人体动作恢复（HMR）研究多聚焦地面动作（如跑步），对离地（off-ground）的攀岩动作研究稀少，部分因攀岩动作数据集（尤其大规模、有挑战性的 3D 标注）匮乏。作者采集 AscendMotion ——一个大规模、标注良好、有挑战性的攀岩动作数据集：41.2 万帧 RGB、LiDAR 帧与 IMU 测量，含 22 位熟练攀岩教练在 12 面不同岩壁上的攀岩动作。攀岩动作捕捉难在需精确恢复复杂姿态 + 全局位置；现有全局 HMR 方法难以胜任。为此提出 ClimbingCap，在全局坐标系下连续重建 3D 攀岩动作：关键是用 RGB 与 LiDAR 分别在相机坐标与全局坐标重建动作，并联合优化。CVPR 2025 收录。"
 ---
 
 # ClimbingCap
@@ -94,6 +95,10 @@ flowchart TD
 | 开源状态 | 论文摘要称数据与源码发布于 <http://www.lidarhumanmotion.net/climbingcap/>。核查时该地址返回 403 与备案拦截页，未能读到其中的代码或数据链接；截至本次核查，**代码与数据可用性未核实**（未核实）。 |
 | 源码运行时序图 | **不适用**（未核实到可运行的官方代码，项目页不可达） |
 
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验与评测
 
 - **数据集质量（§5.1，Tab. 2）**：按水平与竖直岩壁分别评估全局优化阶段，并与人工标注对比。消融显示加入 $\mathcal{L}_{ST}$ 与 $\mathcal{L}_{GR}$ 后误差下降，两者结合时误差最小（具体数值以原表为准）。
@@ -115,25 +120,6 @@ flowchart TD
 4. **半监督收益有限**：去掉半监督模块仅小幅下降，论文称其作用为"modest effect"。
 5. **迁移到人形需额外一层**：论文不涉及机器人本体，若要用于人形，还需重定向与物理可行性检查（参见 [mocap-retarget](mocap-retarget.md)）。
 
-## 局限与风险
-
-- **数据覆盖面**：22 位攀岩者、12 面岩壁，难以代表所有岩壁与攀爬风格；使用条款为"仅用于科研目的"，商用或再分发的许可边界未核实。
-- **标注误差**：IMU 动捕的平移可能长时间漂移，论文因此引入 LiDAR 与场景约束，并依赖人工关键帧修正。
-- **传感器依赖**：ClimbingCap 需要 LiDAR 与场景扫描；论文显示纯 RGB 输入表现最差，不能直接替代为单目方案。
-- **评测协议**：世界系 WA-MPJPE 与 W-MPJPE 按 100 帧分段对齐，与整段轨迹的绝对误差不同，比较时需对齐协议。
-- **附录缺失**：损失的具体定义、训练流程与标定细节写在论文附录（supplementary）中，arXiv PDF 不含附录，本页未读到。
-- **会议与代码未核实**：笔记页与本页称 CVPR 2025 收录，arXiv 版未标注会议（未核实）；项目页不可达，代码与数据开放情况未核实。
-- **计算成本未知**：后处理使用 Adam 逐序列优化，论文未报告运行时间与实时性（未核实）。
-
-## 与其他页面的关系
-
-- 分类父节点：[paper-notebook-category-14-human-motion](../overview/paper-notebook-category-14-human-motion.md)
-- 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)
-- 论文对比基线之一：[GVHMR](gvhmr.md)
-- 动捕到人形重定向的背景：[mocap-retarget](mocap-retarget.md)
-- [Visual 3D Reconstruction · 视觉三维重建流程](../methods/visual-3d-reconstruction.md)：ClimbingCap 通过分坐标解码融合 RGB 姿态估计与 LiDAR 全局位置恢复，在世界坐标系下连续重建三维攀岩人体动作。
-- [Robot Sensor Interface and Integration · 机器人传感器接口与集成](../methods/robot-sensor-integration.md)：论文构建的 AscendMotion 数据集同步标定并融合了 RGB 相机、LiDAR 点云与 IMU 多模态传感数据。
-
 ## 核心信息
 
 | 字段 | 内容 |
@@ -145,6 +131,25 @@ flowchart TD
 | 会议 | CVPR 2025（据笔记页；arXiv 版未标注，未核实） |
 | 项目页 | <http://www.lidarhumanmotion.net/climbingcap/>（核查时不可达，未核实） |
 | 笔记阅读日期 | 2026-06-21 |
+
+## 局限与风险
+
+- **数据覆盖面**：22 位攀岩者、12 面岩壁，难以代表所有岩壁与攀爬风格；使用条款为"仅用于科研目的"，商用或再分发的许可边界未核实。
+- **标注误差**：IMU 动捕的平移可能长时间漂移，论文因此引入 LiDAR 与场景约束，并依赖人工关键帧修正。
+- **传感器依赖**：ClimbingCap 需要 LiDAR 与场景扫描；论文显示纯 RGB 输入表现最差，不能直接替代为单目方案。
+- **评测协议**：世界系 WA-MPJPE 与 W-MPJPE 按 100 帧分段对齐，与整段轨迹的绝对误差不同，比较时需对齐协议。
+- **附录缺失**：损失的具体定义、训练流程与标定细节写在论文附录（supplementary）中，arXiv PDF 不含附录，本页未读到。
+- **会议与代码未核实**：笔记页与本页称 CVPR 2025 收录，arXiv 版未标注会议（未核实）；项目页不可达，代码与数据开放情况未核实。
+- **计算成本未知**：后处理使用 Adam 逐序列优化，论文未报告运行时间与实时性（未核实）。
+
+## 关联页面
+
+- 分类父节点：[paper-notebook-category-14-human-motion](../overview/paper-notebook-category-14-human-motion.md)
+- 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)
+- 论文对比基线之一：[GVHMR](gvhmr.md)
+- 动捕到人形重定向的背景：[mocap-retarget](mocap-retarget.md)
+- [Visual 3D Reconstruction · 视觉三维重建流程](../methods/visual-3d-reconstruction.md)：ClimbingCap 通过分坐标解码融合 RGB 姿态估计与 LiDAR 全局位置恢复，在世界坐标系下连续重建三维攀岩人体动作。
+- [Robot Sensor Interface and Integration · 机器人传感器接口与集成](../methods/robot-sensor-integration.md)：论文构建的 AscendMotion 数据集同步标定并融合了 RGB 相机、LiDAR 点云与 IMU 多模态传感数据。
 
 ## 参考来源
 

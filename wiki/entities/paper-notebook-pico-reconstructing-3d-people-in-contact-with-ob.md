@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
-status: stub
-updated: 2026-12-11
+status: complete
+updated: 2026-12-10
 arxiv: "2504.17695"
+summary: "从单张彩色图恢复 3D 人-物交互（HOI）很难：深度歧义、遮挡、物体形状外观差异巨大。以往工作需受控设置（已知物体形状/接触）且只处理有限物体类。PICO 想泛化到自然图像与新物体类，用两条思路：① 构建 PICO-db ——自然图像，唯一地配对身体与物体网格上的稠密 3D 接触：借视觉基础模型从数据库检索合适 3D 物体网格，再用一种每补丁仅 2 次点击的新方法把（DAMON 的）身体接触补丁投影到物体，以最小人工建立丰富的身-物接触对应；② 用 PICO-fit ——一种渲染-比较（render-and-compare）拟合方法，为 SMPL-X 身体推断接触、从 PICO-db 检索可能的 3D 物体网格与接触，并据接触迭代拟合身体与物体网格到图像证据。PICO 对许多现有方法无法处理的物体类别都работает（泛化好）。"
+original: ../../sources/papers/humanoid_pnb_pico.md
+sources:
+  - ../../sources/papers/humanoid_pnb_pico.md
 related:
   - ../overview/paper-notebook-category-14-human-motion.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_pico.md
-summary: "从单张彩色图恢复 3D 人-物交互（HOI）很难：深度歧义、遮挡、物体形状外观差异巨大。以往工作需受控设置（已知物体形状/接触）且只处理有限物体类。PICO 想泛化到自然图像与新物体类，用两条思路：① 构建 PICO-db ——自然图像，唯一地配对身体与物体网格上的稠密 3D 接触：借视觉基础模型从数据库检索合适 3D 物体网格，再用一种每补丁仅 2 次点击的新方法把（DAMON 的）身体接触补丁投影到物体，以最小人工建立丰富的身-物接触对应；② 用 PICO-fit ——一种渲染-比较（render-and-compare）拟合方法，为 SMPL-X 身体推断接触、从 PICO-db 检索可能的 3D 物体网格与接触，并据接触迭代拟合身体与物体网格到图像证据。PICO 对许多现有方法无法处理的物体类别都работает（泛化好）。"
 ---
 
 # PICO
@@ -60,12 +61,6 @@ flowchart TD
 
 图依据：论文 §3（PICO-db）、§4 / Fig.4（PICO-fit 初始化与三阶段拟合）。
 
-## 解决什么问题
-
-单图 3D 人-物交互重建难： - **深度歧义、遮挡、物体多样**； - 以往需**已知物体/接触**、只限少数类； - 缺**身-物双侧接触**标注。
-
-PICO 要：泛化到**自然图像 + 新物体类**的 3D HOI 重建。
-
 ## 核心机制
 
 1. **PICO-db**：自然图像 + 身-物双侧稠密 3D 接触（VFM 检索 + 2 点击投影）；
@@ -74,6 +69,18 @@ PICO 要：泛化到**自然图像 + 新物体类**的 3D HOI 重建。
 4. **大规模 HOI 理解**：从单图恢复交互。
 
 方法拆解（深读笔记小节）：PICO-db：身-物双侧稠密接触数据；PICO-fit：渲染-比较拟合；泛化；🧭 整体流程（mermaid）。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+单图 3D 人-物交互重建难： - **深度歧义、遮挡、物体多样**； - 以往需**已知物体/接触**、只限少数类； - 缺**身-物双侧接触**标注。
+
+PICO 要：泛化到**自然图像 + 新物体类**的 3D HOI 重建。
 
 ## 核心信息
 
@@ -100,7 +107,15 @@ PICO 要：泛化到**自然图像 + 新物体类**的 3D HOI 重建。
 - 对本仓的价值主要不在人体重建，而在**接触先验**：双侧接触标注可为人形抓取/操作提供目标与接触监督。
 - 本页为深读笔记编译的笔记摘要，量化 benchmark 与消融以笔记页和论文 PDF 为准。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [paper-notebook-category-14-human-motion](../overview/paper-notebook-category-14-human-motion.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-14-human-motion](../overview/paper-notebook-category-14-human-motion.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

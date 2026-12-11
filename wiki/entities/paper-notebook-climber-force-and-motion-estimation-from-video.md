@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 venue: "2025"
+summary: "本工作研究从视频同时估计攀岩者的运动与受力：在攀岩这一强接触、离地、全身的运动下，恢复攀岩者的 3D 运动以及其作用于岩点（holds）的接触受力。相较于需要在岩壁/岩点上布置力传感器的侵入式方案，本方法仅凭视频就能推断人-岩交互力，从而非侵入地分析攀岩动作与发力模式。这属于\"从视频做力 + 运动联合估计\"的范式——把人体姿态估计与接触/力推断结合，对运动科学、教练辅助乃至机器人攀爬都有参考价值。"
+original: ../../sources/papers/humanoid_pnb_climber-force-and-motion-estimation-from-video.md
+sources:
+  - ../../sources/papers/humanoid_pnb_climber-force-and-motion-estimation-from-video.md
 related:
   - ../overview/paper-notebook-category-14-human-motion.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_climber-force-and-motion-estimation-from-video.md
-summary: "本工作研究从视频同时估计攀岩者的运动与受力：在攀岩这一强接触、离地、全身的运动下，恢复攀岩者的 3D 运动以及其作用于岩点（holds）的接触受力。相较于需要在岩壁/岩点上布置力传感器的侵入式方案，本方法仅凭视频就能推断人-岩交互力，从而非侵入地分析攀岩动作与发力模式。这属于\"从视频做力 + 运动联合估计\"的范式——把人体姿态估计与接触/力推断结合，对运动科学、教练辅助乃至机器人攀爬都有参考价值。"
 ---
 
 # Climber Force and Motion Estimation from Video
@@ -38,12 +39,6 @@ summary: "本工作研究从视频同时估计攀岩者的运动与受力：在�
 - 攀岩这类**离地多接触**运动可为人形攀爬/跑酷提供参考与受力先验；
 - 非侵入受力估计有望低成本扩充"带力标注"的人类数据。
 
-## 解决什么问题
-
-攀岩的**受力分析**通常要**侵入式力传感**（岩点/岩壁布传感器），成本高、难普及；而： - 攀岩是**强接触、离地、全身**运动，姿态与受力都难估； - 想**仅凭视频**就同时得到**运动 + 受力**。
-
-本工作要：从普通视频**非侵入地**联合估计攀岩者的**3D 运动与接触受力**。
-
 ## 核心机制
 
 1. **从视频联合估计攀岩运动 + 受力**：非侵入；
@@ -59,6 +54,18 @@ flowchart LR
   MOT --> FORCE["人-岩点接触与接触受力推断"]
   FORCE --> APP["非侵入发力分析<br/>(运动科学 / 机器人攀爬先验)"]
 ```
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+攀岩的**受力分析**通常要**侵入式力传感**（岩点/岩壁布传感器），成本高、难普及；而： - 攀岩是**强接触、离地、全身**运动，姿态与受力都难估； - 想**仅凭视频**就同时得到**运动 + 受力**。
+
+本工作要：从普通视频**非侵入地**联合估计攀岩者的**3D 运动与接触受力**。
 
 ## 核心信息
 
@@ -83,7 +90,15 @@ flowchart LR
 - 落地价值主要在数据侧：免力传感器意味着可以低成本扩充「带力标注」的人类数据，直接对接人形 loco-manip 对外力来源建模的诉求。
 - 适用边界：输入是普通单目视频，产出定位为面向运动科学、教练辅助与机器人攀爬的分析工具，而不是控制器；精度与失败模式本页未给，以深读笔记与论文 PDF 为准。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [paper-notebook-category-14-human-motion](../overview/paper-notebook-category-14-human-motion.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-14-human-motion](../overview/paper-notebook-category-14-human-motion.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

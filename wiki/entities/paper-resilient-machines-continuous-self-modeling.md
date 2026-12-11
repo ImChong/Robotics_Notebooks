@@ -2,16 +2,17 @@
 type: entity
 tags: [paper, world-models, survey-curated, embodied-wm-six-routes]
 status: complete
-updated: 2026-08-25
+updated: 2026-12-10
 venue: "Science 314(5802):1118-1121, 2006"
+summary: "Resilient Machines (Self-Modeling)（具身世界模型六路线专题）：从动作—感觉关系推断自身结构，损伤后搜索替代行为；身体也是世界的一部分。"
+original: ../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
+sources:
+  - ../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
 related:
   - ../overview/embodied-wm-six-routes-technology-map.md
   - ../overview/embodied-wm-route-planning.md
   - ../methods/generative-world-models.md
   - ../concepts/world-action-models.md
-sources:
-  - ../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
-summary: "Resilient Machines (Self-Modeling)（具身世界模型六路线专题）：从动作—感觉关系推断自身结构，损伤后搜索替代行为；身体也是世界的一部分。"
 ---
 
 # Resilient Machines (Self-Modeling)
@@ -35,6 +36,22 @@ summary: "Resilient Machines (Self-Modeling)（具身世界模型六路线专题
 
 - 属于六路线 taxonomy 的 **规划主导型**：预测结果被用于 **执行时在模型中试走，外部规划/验证裁决动作。**
 - 与 [六路线技术地图](../overview/embodied-wm-six-routes-technology-map.md) 中同段工作对照阅读，避免与 WAM/评估/记忆类节点混淆。
+
+## 核心机制
+
+Resilient Machines (Self-Modeling)（具身世界模型六路线专题）：从动作—感觉关系推断自身结构，损伤后搜索替代行为；身体也是世界的一部分。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 核心信息
 
@@ -73,6 +90,10 @@ flowchart LR
 - **同路线邻接工作**（综述 **规划主导型** 段）：[PETS](./paper-pets-probabilistic-dynamics-mpc.md)、[MuZero](./paper-muzero-planning-latent-dynamics.md)。
 - **对照要点**：本文的预测对象是 **机器人自身的形态与动力学**（损伤后重建自模型再规划），而同路线多数工作预测的是 **环境如何响应动作**——自模型与环境模型的失效方式不同。
 - **跨路线区分**：规划主导型的闭环职责是「执行时预测后果、由外部规划或验证裁决动作」；与其他路线的分界是 **预测结果被谁消费**，不是模型架构或参数量。定量对照回到各自原文，本页不做跨论文数字拼接。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 

@@ -1,9 +1,27 @@
 ---
 type: entity
-tags: [paper, humanoid-paper-notebooks, manipulation, bimanual, egocentric, data-generation, video-generation, viewpoint-generalization, ucas, casia, gigaai, tsinghua, x-humanoid, fiveages]
+tags:
+  - paper
+  - humanoid-paper-notebooks
+  - manipulation
+  - bimanual
+  - egocentric
+  - data-generation
+  - video-generation
+  - viewpoint-generalization
+  - ucas
+  - casia
+  - gigaai
+  - tsinghua
+  - x-humanoid
+  - fiveages
 status: complete
-updated: 2026-09-28
+updated: 2026-12-10
 arxiv: "2509.22578"
+summary: "基于模仿学习的视觉运动策略表现强，但常对第一视角视角变化（egocentric viewpoint shifts）敏感。EgoDemoGen 是一个框架，在无需多视角数据的前提下，生成新第一视角下的「观测-动作」配对演示。它由两部分组成：① EgoTrajTransfer——用运动技能分割 + 几何感知变换 + 逆运动学滤波，把机器人轨迹迁移到新第一视角帧；② EgoViewTransfer——一个条件视频生成模型，把新视角重投影的场景与渲染的机器人运动融合，合成逼真观测。实验：仿真策略成功率绝对提升 +24.6% 与 +16.9%；真机在不同视角条件下提升 +16.0% 与 +23.0%。"
+original: ../../sources/papers/humanoid_pnb_egodemogen.md
+sources:
+  - ../../sources/papers/humanoid_pnb_egodemogen.md
 related:
   - ../overview/paper-notebook-category-06-manipulation.md
   - ../overview/humanoid-paper-notebooks-index.md
@@ -12,9 +30,6 @@ related:
   - ../methods/pi0-policy.md
   - ./paper-rcl-2408-06072-cogvideox-text-to-video-diffusion-models-with-an.md
   - ./paper-notebook-masquerade-learning-from-in-the-wild-human-video.md
-sources:
-  - ../../sources/papers/humanoid_pnb_egodemogen.md
-summary: "基于模仿学习的视觉运动策略表现强，但常对第一视角视角变化（egocentric viewpoint shifts）敏感。EgoDemoGen 是一个框架，在无需多视角数据的前提下，生成新第一视角下的「观测-动作」配对演示。它由两部分组成：① EgoTrajTransfer——用运动技能分割 + 几何感知变换 + 逆运动学滤波，把机器人轨迹迁移到新第一视角帧；② EgoViewTransfer——一个条件视频生成模型，把新视角重投影的场景与渲染的机器人运动融合，合成逼真观测。实验：仿真策略成功率绝对提升 +24.6% 与 +16.9%；真机在不同视角条件下提升 +16.0% 与 +23.0%。"
 ---
 
 # EgoDemoGen
@@ -67,12 +82,6 @@ flowchart TD
 
 图依据：论文 §3.1–3.3 / Fig.2–4 / Algorithm 1，附录 A.6（策略训练）。
 
-## 解决什么问题
-
-视觉运动策略**对第一视角视角变化敏感**： - 头部/相机视角一变，策略就退化； - 采集**多视角数据**昂贵。
-
-EgoDemoGen 要：**无需多视角数据**，**生成**新视角下的配对演示来提升视角泛化。
-
 ## 核心机制
 
 1. **无需多视角数据的视角泛化**：生成新第一视角配对演示；
@@ -81,6 +90,18 @@ EgoDemoGen 要：**无需多视角数据**，**生成**新视角下的配对演�
 4. **显著提升**：仿真 +24.6/16.9%、真机 +16/23%。
 
 方法拆解（深读笔记小节）：EgoTrajTransfer：轨迹迁到新视角；EgoViewTransfer：合成逼真新视角观测；结果（无需多视角数据）；🧭 整体流程（mermaid）。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+视觉运动策略**对第一视角视角变化敏感**： - 头部/相机视角一变，策略就退化； - 采集**多视角数据**昂贵。
+
+EgoDemoGen 要：**无需多视角数据**，**生成**新视角下的配对演示来提升视角泛化。
 
 ## 核心信息
 
@@ -95,7 +116,6 @@ EgoDemoGen 要：**无需多视角数据**，**生成**新视角下的配对演�
 | 笔记阅读日期 | 2026-06-21 |
 
 ## 实验与评测
-
 
 **设置**：仿真为 RoboTwin 2.0（双 ARX-X5 + 头戴第一视角相机）7 个任务，每任务 25 条脚本演示；新视角在 Δx、Δy ∈ [−0.1, 0.1] m、Δθ ∈ [−10°, 10°] 内采样，每法 100 次。真机为 Mobile ALOHA 5 个任务，每任务 50 条遥操作演示，标准视角 + 4 个固定新视角各 20 次。视频生成器 EgoViewTransfer 基于 CogVideoX-5B-I2V（输入通道扩到 48 以同时条件于场景视频与机器人视频）；策略仿真用 ACT、真机用 π₀。生成数据与原始数据 1:1。
 
@@ -142,7 +162,7 @@ EgoDemoGen 要：**无需多视角数据**，**生成**新视角下的配对演�
 - **生成器需自训练**：EgoViewTransfer 在仿真 500 条 / 真机 600 条遥操作上微调，换平台需重新训练。
 - **开源边界**：截至核查日未见代码与模型；源码运行时序图 **不适用**。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-06-manipulation](../overview/paper-notebook-category-06-manipulation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

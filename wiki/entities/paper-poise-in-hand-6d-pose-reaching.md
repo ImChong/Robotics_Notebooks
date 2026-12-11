@@ -1,12 +1,18 @@
 ---
 type: entity
-status: complete
-updated: 2026-10-22
 project_id: poise
+tags: [paper, dexterous-manipulation, in-hand-manipulation, reinforcement-learning, sim2real, curriculum, sharpa-robotics, university-of-sydney, hku]
+status: complete
+updated: 2026-12-10
 arxiv: "2609.13761"
 venue: "arXiv 2026（cs.RO，v1 2026-09-12；未见录用信息）"
-project: https://junxiaolin.github.io/poise-website/
-tags: [paper, dexterous-manipulation, in-hand-manipulation, reinforcement-learning, sim2real, curriculum, sharpa-robotics, university-of-sydney, hku]
+project: "https://junxiaolin.github.io/poise-website/"
+summary: "POISE（arXiv:2609.13761，Sydney / Sharpa / HKU）把手内操作从“转到某朝向”扩展为“到达掌心相对的任意 6D 位姿”：多样稳定抓取初始化 + 自适应 6D 目标课程 + 抓取保持奖励；仿真全范围成功率 6.2%→59.5%，真机连续三目标 20%→80%（论文自报）；截至 2026-10-22 项目页 Code 标 Coming soon。"
+original: ../../sources/papers/poise_arxiv_2609_13761.md
+sources:
+  - ../../sources/papers/poise_arxiv_2609_13761.md
+  - ../../sources/sites/poise.md
+  - ../../sources/blogs/wechat_tiannan_sharpa_academic_route_2026-10-22.md
 related:
   - ../tasks/manipulation.md
   - ../concepts/tactile-sensing.md
@@ -17,11 +23,6 @@ related:
   - ../concepts/sim2real.md
   - ./paper-tacbpm.md
   - ./paper-dex-x.md
-sources:
-  - ../../sources/papers/poise_arxiv_2609_13761.md
-  - ../../sources/sites/poise.md
-  - ../../sources/blogs/wechat_tiannan_sharpa_academic_route_2026-10-22.md
-summary: "POISE（arXiv:2609.13761，Sydney / Sharpa / HKU）把手内操作从“转到某朝向”扩展为“到达掌心相对的任意 6D 位姿”：多样稳定抓取初始化 + 自适应 6D 目标课程 + 抓取保持奖励；仿真全范围成功率 6.2%→59.5%，真机连续三目标 20%→80%（论文自报）；截至 2026-10-22 项目页 Code 标 Coming soon。"
 ---
 
 # POISE：手内物体到达任意 6D 位姿
@@ -40,14 +41,6 @@ summary: "POISE（arXiv:2609.13761，Sydney / Sharpa / HKU）把手内操作从�
 | SE(3) | Special Euclidean group | 三维刚体位置 + 姿态 |
 | RL | Reinforcement Learning | 训练手指协同策略 |
 | Sim2Real | Simulation to Real | 仿真训练后迁移真机 |
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 机构 | 悉尼大学（The University of Sydney）、夏帕机器人（Sharpa）、香港大学（HKU） |
-| 作者 | Junxiao Lin 等（ Tianyue Wu, Jie Yin, Jia Pan, Kaifeng Zhang, Weiming Zhi） |
-| 任务 | 从现有抓取出发，手指协同把物体移到掌心相对目标 6D 位姿 |
 
 ## 为什么重要
 
@@ -80,6 +73,18 @@ flowchart LR
 | 源码运行时序图 | **不适用**（代码未发布） |
 | 手型号 | 项目页未写明；本库未核实是否为 Sharpa Wave |
 
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 机构 | 悉尼大学（The University of Sydney）、夏帕机器人（Sharpa）、香港大学（HKU） |
+| 作者 | Junxiao Lin 等（ Tianyue Wu, Jie Yin, Jia Pan, Kaifeng Zhang, Weiming Zhi） |
+| 任务 | 从现有抓取出发，手指协同把物体移到掌心相对目标 6D 位姿 |
+
 ## 实验与评测
 
 以上全部数字来自 arXiv 摘要与项目页自报，本库未独立复现；真机跨多种物体几何与腕部朝向，并报告外部扰动下恢复。
@@ -103,14 +108,14 @@ flowchart LR
 - 代码未发布前，复现与跨手型迁移无法判断。
 - 与 TacBPM 的分工（推测）：TacBPM 学触觉条件的行为先验，POISE 学目标条件的位姿到达；两者是否可叠加文中未讨论。
 
+## 复现边界
+
+代码待发布；需关注项目页 Code 状态变化。
+
 ## 常见误区与局限
 
 - 文章称其为 Sharpa 线工作，但手型、传感配置项目页未披露，勿默认带触觉。
 - 论文数字为自报，且课程前后对比限于作者设定的仿真。
-
-## 复现边界
-
-代码待发布；需关注项目页 Code 状态变化。
 
 ## 关联页面
 

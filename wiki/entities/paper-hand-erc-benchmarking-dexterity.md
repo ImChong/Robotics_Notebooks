@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, survey, dexterous-manipulation, benchmark, in-hand-manipulation, multifingered-hand, mechanical-transparency, northwestern, cmu, texas-am]
 status: complete
-updated: 2026-12-11
+updated: 2026-12-10
 arxiv: "2609.05585"
 venue: "Annual Review of Control, Robotics, and Autonomous Systems Vol. 10 (2027, forthcoming); arXiv 2026-09-04"
+summary: "HAND ERC 综述（arXiv:2609.05585）：以 application/system/hand/component 四层框架缓解灵巧系统归因问题，发布 16 项 DexNex 系统级原子任务与 hand/component 指标树；侧重 in-hand manipulation 与机械透明度，规范站已公开、无可运行官方代码仓。"
+original: ../../sources/papers/hand_erc_benchmarking_arxiv_2609_05585.md
+sources:
+  - ../../sources/papers/hand_erc_benchmarking_arxiv_2609_05585.md
+  - ../../sources/sites/hand-erc-benchmarking.md
 related:
   - ../queries/embodied-eval-benchmark-selection-loop.md
   - ../overview/hub-embodied-eval-benchmark.md
@@ -17,15 +22,15 @@ related:
   - ../entities/all-hands-up.md
   - ../entities/yale-openhand.md
   - ../entities/paper-karma-hand-metric.md
-sources:
-  - ../../sources/papers/hand_erc_benchmarking_arxiv_2609_05585.md
-  - ../../sources/sites/hand-erc-benchmarking.md
-summary: "HAND ERC 综述（arXiv:2609.05585）：以 application/system/hand/component 四层框架缓解灵巧系统归因问题，发布 16 项 DexNex 系统级原子任务与 hand/component 指标树；侧重 in-hand manipulation 与机械透明度，规范站已公开、无可运行官方代码仓。"
 ---
 
 # HAND ERC 多指灵巧手 Dexterity 评测综述
 
 **Benchmarking Dexterity of Multifingered Robot Hands: A Review and Perspective**（arXiv:[2609.05585](https://arxiv.org/abs/2609.05585)，[项目页](https://hand-erc.github.io/benchmarking/)，NSF HAND ERC，拟刊 *Annual Review of Control, Robotics, and Autonomous Systems* Vol. 10, 2027）是 HAND ERC 对**多指机器人手 dexterity 评测**的综述与路线图：把 dexterity 操作化为「通过接触高效、可靠地改变或感知物理世界」，并给出 **application → system → hand → component** 四层 benchmark 以连接**手型/组件设计**与**系统级任务表现**；为旗舰 **DexNex（Dexterity Nexus）** 双臂测试台定义 **16 项短程原子任务**，强调 **in-hand manipulation** 与精细接触力控，而非仅固定抓取搬运。
+
+## 一句话定义
+
+**HAND ERC 多指灵巧手 Dexterity 评测综述**：HAND ERC 综述（arXiv:2609.05585）：以 application/system/hand/component 四层框架缓解灵巧系统归因问题，发布 16 项 DexNex 系统级原子任务与 hand/component 指标树；侧重 in-hand manipulation 与机械透明度，规范站已公开、无可运行官方代码仓。
 
 ## 英文缩写速查
 
@@ -37,16 +42,6 @@ summary: "HAND ERC 综述（arXiv:2609.05585）：以 application/system/hand/co
 | OSC | Object State Complexity | DexBench 等工业规格用的物体状态复杂度六轴（本文不同轴，勿混读） |
 | YCB | Yale-CMU-Berkeley Object Set | Box and Blocks 等任务的标准物体集 |
 | IL | Imitation Learning | 与本文「硬件归因」轴正交的仿真策略评测范式（见 DexVerse） |
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 机构 | 西北大学（Northwestern，通讯）、德州农工大学（Texas A&M）、卡内基梅隆大学（CMU）、佛罗里达农工大学（FAMU）等 HAND ERC 联盟 |
-| 通讯作者 | Anthony Shilati、Kevin M. Lynch（Northwestern） |
-| 项目页 | <https://hand-erc.github.io/benchmarking/> |
-| ERC 主页 | <https://hand-erc.org> |
-| 规范版本 | Multi-Level Hand Benchmarks **v1 alpha**（站页标注 2026-08） |
 
 ## 为什么重要
 
@@ -83,6 +78,30 @@ flowchart TB
   levels --> attrib
   sys --> dexnex
 ```
+
+## 工程实践
+
+| 主题 | 结论 |
+|------|------|
+| 开源状态 | **规范已公开 / 无可运行官方代码**（步骤 2.5：项目页仅链 arXiv + 静态 JSONC；无 GitHub/HF 评测包） |
+| 源码运行时序图 | **不适用** — 无官方训练/推理/部署代码仓；仅有任务规范站与 DexNex 硬件线在研 |
+| 复现入口 | 按 `system.jsonc` 自备硬件搭台；Box and Blocks 可对齐 YCB 物件编号 |
+| 组件测试 | Northwestern **Finger Testbed**（dynamometer + 动捕）支撑 hand/component 层指标 |
+| 读榜注意 | Application 层尚未发布；**勿把 16 任务完成时间与 DexVerse 仿真 SR 或 DexBench OSC 分数横比** |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 机构 | 西北大学（Northwestern，通讯）、德州农工大学（Texas A&M）、卡内基梅隆大学（CMU）、佛罗里达农工大学（FAMU）等 HAND ERC 联盟 |
+| 通讯作者 | Anthony Shilati、Kevin M. Lynch（Northwestern） |
+| 项目页 | <https://hand-erc.github.io/benchmarking/> |
+| ERC 主页 | <https://hand-erc.org> |
+| 规范版本 | Multi-Level Hand Benchmarks **v1 alpha**（站页标注 2026-08） |
 
 ## 四层框架（归纳）
 
@@ -128,23 +147,6 @@ flowchart TB
 | [DexHoldem](./paper-dexholdem.md) | 真机扑克 SPSR | 桌面博弈协议 | 策略仓已开源 |
 | [CHORD](./paper-chord-contact-wrench-dexterous-manipulation.md) | 双手 RL + CWS | 仿真 RL 大规模 | Isaac Lab + 人类演示 |
 
-## 工程实践
-
-| 主题 | 结论 |
-|------|------|
-| 开源状态 | **规范已公开 / 无可运行官方代码**（步骤 2.5：项目页仅链 arXiv + 静态 JSONC；无 GitHub/HF 评测包） |
-| 源码运行时序图 | **不适用** — 无官方训练/推理/部署代码仓；仅有任务规范站与 DexNex 硬件线在研 |
-| 复现入口 | 按 `system.jsonc` 自备硬件搭台；Box and Blocks 可对齐 YCB 物件编号 |
-| 组件测试 | Northwestern **Finger Testbed**（dynamometer + 动捕）支撑 hand/component 层指标 |
-| 读榜注意 | Application 层尚未发布；**勿把 16 任务完成时间与 DexVerse 仿真 SR 或 DexBench OSC 分数横比** |
-
-## 局限与风险
-
-- **综述视角会演进：** 作者明确 HAND ERC 立场会随 DexNex 与新手型更新；不宜把 v1 alpha 任务集当作行业终局标准。
-- **系统级任务难归因：** 即便有四层框架，全系统集成任务上 $S(D)$ 仍可能多峰/耦合——hand/component 层是**必要但不充分**的分解。
-- **仿真榜未覆盖：** 未提供与 Isaac Lab/MuJoCo 对齐的并行环境；策略研究者应继续用 DexVerse 等，HAND 用于**硬件与任务口径**。
-- **Application 层空缺：** 制造 ROI、康复接受度等仍 coming soon，当前无法支撑「商业化 dexterity」端到端论证。
-
 ## 结论
 
 **HAND ERC 综述的价值是把「灵巧手 benchmark」从单一系统成功率表，扩展成可反馈手型设计的四层指标栈，并用 16 项 DexNex 原子任务把 in-hand manipulation 钉成可复测对象。**
@@ -154,6 +156,13 @@ flowchart TB
 - **16 任务偏 in-hand 与工具化：** Twist Lid、Chopsticks、In-Hand Reorienting、Zipper 等覆盖固定抓取之外的接触模式；与「只报 pick-lift SR」的仿真榜形成互补。
 - **规范站 ≠ 可跑环境：** JSONC 任务定义可指导真机搭台，但截至入库日**无官方一键评测代码**——写 wiki/选型时勿误标「已开源 benchmark 环境」。
 - **DexNex 仍在演进：** 测试台集成手–臂–视觉–AI–遥操作，指标与任务会随 ERC 技术更新；跟进项目页而非只读 arXiv 摘要。
+
+## 局限与风险
+
+- **综述视角会演进：** 作者明确 HAND ERC 立场会随 DexNex 与新手型更新；不宜把 v1 alpha 任务集当作行业终局标准。
+- **系统级任务难归因：** 即便有四层框架，全系统集成任务上 $S(D)$ 仍可能多峰/耦合——hand/component 层是**必要但不充分**的分解。
+- **仿真榜未覆盖：** 未提供与 Isaac Lab/MuJoCo 对齐的并行环境；策略研究者应继续用 DexVerse 等，HAND 用于**硬件与任务口径**。
+- **Application 层空缺：** 制造 ROI、康复接受度等仍 coming soon，当前无法支撑「商业化 dexterity」端到端论证。
 
 ## 关联页面
 

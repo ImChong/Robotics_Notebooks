@@ -3,11 +3,10 @@ type: entity
 project_id: loam-lidar-odometry-and-mapping
 tags: [paper, lidar, slam, odometry, mapping, cmu, loam]
 status: complete
-updated: 2026-11-18
-pdf: https://www.roboticsproceedings.org/rss10/p07.pdf
-code: https://github.com/laboshinl/loam_velodyne
-original:
-  - ../../sources/papers/loam-lidar-odometry-and-mapping_rss_2014.md
+updated: 2026-12-10
+code: "https://github.com/laboshinl/loam_velodyne"
+summary: "LOAM（Zhang & Singh，RSS 2014）把激光 SLAM 拆成约 10 Hz 的低保真里程计与约 1 Hz 的高保真建图，用边缘 / 平面特征做点到线、点到面配准，sweep 内匀速线性插值去畸变，论文自述不含回环。"
+original: ../../sources/papers/loam-lidar-odometry-and-mapping_rss_2014.md
 sources:
   - ../../sources/papers/loam-lidar-odometry-and-mapping_rss_2014.md
 related:
@@ -23,7 +22,7 @@ related:
   - ../concepts/lidar-sensing.md
   - ../comparisons/lidar-slam-lio-vio-selection.md
   - ../overview/navigation-slam-autonomy-stack.md
-summary: "LOAM（Zhang & Singh，RSS 2014）把激光 SLAM 拆成约 10 Hz 的低保真里程计与约 1 Hz 的高保真建图，用边缘 / 平面特征做点到线、点到面配准，sweep 内匀速线性插值去畸变，论文自述不含回环。"
+pdf: "https://www.roboticsproceedings.org/rss10/p07.pdf"
 ---
 
 # LOAM：Lidar Odometry and Mapping in Real-time
@@ -82,6 +81,31 @@ flowchart LR
 5. **建图（§VI）：** 每 sweep 一次；特征点数是里程计的 10 倍；地图按 10 m 立方体存储；用邻域点集协方差的特征值 / 特征向量判断边缘线或平面片并给出方向；地图用 5 cm 体素滤波。此阶段所有点共享同一时间戳，不再做 sweep 内插值。
 6. **实验结果（§VII）：** 室内外 0.5 m/s 下，闭环或 GPS/INS 对照的漂移约占行程的 1%（室内）与 2.5%（室外），表 I；IMU 对照表 II；KITTI 平均 0.88%（§VII-C，结果图未在论文中给出）。
 
+## 工程实践
+
+- **算力：** 论文在 2.5 GHz 四核、6 GiB 内存笔记本上跑 ROS / Linux，里程计与建图各占一核（§VII）。
+- **传感器：** 论文原型是 Hokuyo UTM-30LX 加电机的自研旋转雷达，sweep 约 1 s，线内分辨率 0.25°、线间 4.5°（§IV-A、§V-A）；KITTI 实验换用 Velodyne（§VII-C）。
+- **可选 IMU：** 用 IMU 姿态预旋转 sweep 内点云，并用加速度部分去畸变；论文在 4 个短轨迹上的误差从仅 LOAM 的 1.7%–4.4% 降到 0.9%–2.6%（表 II，真值为卷尺手量）。
+- **代码获取：** 作者最初通过 ROS wiki 发布（§VII 脚注），GitHub 上的 [laboshinl/loam_velodyne](https://github.com/laboshinl/loam_velodyne) 为第三方镜像（README 自述源码取自 ROS 文档，测试环境 ROS Indigo 与 VLP-16），本页未审查其源码；[A-LOAM](https://github.com/HKUST-Aerial-Robotics/A-LOAM) 是港科大基于 LOAM 与 LOAM_NOTED 的改写版，README 自述「modified from LOAM and LOAM_NOTED」，用 Eigen 与 Ceres Solver。本页只读了两个 README，未运行任何代码。
+- **选型：** 与后续方法的横向取舍见 [激光 SLAM / LIO / VIO 选型](../comparisons/lidar-slam-lio-vio-selection.md)。
+
+### 源码运行时序图
+
+官方仓库 `HKUST-Aerial-Robotics/A-LOAM` 提供可运行节点与启动入口，主入口为 `launch/kitti_helper.launch`、核心实现 `launch/aloam_velodyne_HDL_32.launch` 与 `launch/aloam_velodyne_HDL_64.launch`。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant L as launch/kitti_helper.launch
+    participant N1 as launch/aloam_velodyne_HDL_32.launch
+    participant N2 as launch/aloam_velodyne_HDL_64.launch
+    participant OUT as aloam_velodyne/kittiHelper
+    L->>N1: Load params and start node aloam_velodyne/kittiHelper
+    N1->>N2: Publish sensor stream and state via run
+    N2->>OUT: Run online estimation / optimization and update map or control
+    OUT-->>N1: Feedback refined state / visualization topic
+```
+
 ## 实验结果
 
 均为 RSS 2014 版论文自述，指标为「漂移 / 误差占行程的百分比」：
@@ -111,14 +135,6 @@ flowchart LR
 2. sweep 内匀速线性插值去畸变，IMU 可进一步降低非线性运动误差（§V-C、表 II）。
 3. 短轨迹漂移约 1%–2.5%，KITTI 平均 0.88%（表 I、§VII-C）。
 4. 局限：无回环与全局优化，依赖速度平滑假设，定量实验集中在短轨迹且 KITTI 结果未在论文中列出。
-
-## 工程实践
-
-- **算力：** 论文在 2.5 GHz 四核、6 GiB 内存笔记本上跑 ROS / Linux，里程计与建图各占一核（§VII）。
-- **传感器：** 论文原型是 Hokuyo UTM-30LX 加电机的自研旋转雷达，sweep 约 1 s，线内分辨率 0.25°、线间 4.5°（§IV-A、§V-A）；KITTI 实验换用 Velodyne（§VII-C）。
-- **可选 IMU：** 用 IMU 姿态预旋转 sweep 内点云，并用加速度部分去畸变；论文在 4 个短轨迹上的误差从仅 LOAM 的 1.7%–4.4% 降到 0.9%–2.6%（表 II，真值为卷尺手量）。
-- **代码获取：** 作者最初通过 ROS wiki 发布（§VII 脚注），GitHub 上的 [laboshinl/loam_velodyne](https://github.com/laboshinl/loam_velodyne) 为第三方镜像（README 自述源码取自 ROS 文档，测试环境 ROS Indigo 与 VLP-16），本页未审查其源码；[A-LOAM](https://github.com/HKUST-Aerial-Robotics/A-LOAM) 是港科大基于 LOAM 与 LOAM_NOTED 的改写版，README 自述「modified from LOAM and LOAM_NOTED」，用 Eigen 与 Ceres Solver。本页只读了两个 README，未运行任何代码。
-- **选型：** 与后续方法的横向取舍见 [激光 SLAM / LIO / VIO 选型](../comparisons/lidar-slam-lio-vio-selection.md)。
 
 ## 与综述说法的核对
 

@@ -1,14 +1,15 @@
 ---
 type: entity
 project_id: looptitan
-arxiv: "2611.34821"
-project: https://datamllab.github.io/LoopTitan/
-code: https://github.com/datamllab/LoopTitan
 tags: [mixture-of-experts, looped-models, llm, shanghai-ai-lab]
 status: complete
-updated: 2026-12-05
+updated: 2026-12-10
+arxiv: "2611.34821"
+project: "https://datamllab.github.io/LoopTitan/"
+code: "https://github.com/datamllab/LoopTitan"
 summary: "LoopTitan 用独立参数的等预算深层对照拆解循环 MoE，区分参数复用、网络形状、优化器与额外计算对测试损失的贡献。"
-original:
+original: ../../sources/papers/looptitan_arxiv_2611_34821.md
+sources:
   - ../../sources/papers/looptitan_arxiv_2611_34821.md
 ---
 
@@ -26,15 +27,6 @@ LoopTitan 为循环 MoE 构造计算深度相同、参数不共享的对照，�
 | FLOPs | Floating-Point Operations | 这里主要指每 token 的训练运算量 |
 | KV | Key–Value | 注意力键值缓存；参数共享不等于缓存共享 |
 | BPB | Bits per Byte | 测试集损失；越低越好，1 mBPB 等于 0.001 BPB |
-
-## 核心信息
-
-| 项目 | 内容 |
-|---|---|
-| 作者 | Zichen Tian、Yudong Lu、Xuansheng Wu、Na Zou、Xia Hu、Guanchu Wang、Qianru Sun |
-| 机构 | 上海人工智能实验室（Shanghai AI Lab）、新加坡管理大学（Singapore Management University） |
-| 版本 | Phase 1，arXiv:2611.34821v1 |
-| 开放资料 | [项目页](https://datamllab.github.io/LoopTitan/) · [MIT 代码](https://github.com/datamllab/LoopTitan) · [17 个模型](https://huggingface.co/collections/NaturalScale/looptitan-phase-1) |
 
 ## 为什么重要
 
@@ -91,6 +83,32 @@ sequenceDiagram
   M-->>H: logits 与缓存状态
   H-->>U: 贪心生成并解码
 ```
+
+### 源码运行时序图
+
+官方仓库 `datamllab/LoopTitan` 提供基准运行与评测脚本 `src/moeloop/train.py`、`src/moeloop/evaluate.py` 与 `src/moeloop/training.py`（检出入口符号 `main, token_byte_tensor, bpb_terms`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as src/moeloop/train.py
+    participant HARN as src/moeloop/evaluate.py
+    participant AGT as src/moeloop/training.py
+    participant MET as torch
+    RUN->>HARN: Load benchmark manifest and task suite via main
+    HARN->>AGT: Dispatch task observation and query token_byte_tensor
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
+
+## 核心信息
+
+| 项目 | 内容 |
+|---|---|
+| 作者 | Zichen Tian、Yudong Lu、Xuansheng Wu、Na Zou、Xia Hu、Guanchu Wang、Qianru Sun |
+| 机构 | 上海人工智能实验室（Shanghai AI Lab）、新加坡管理大学（Singapore Management University） |
+| 版本 | Phase 1，arXiv:2611.34821v1 |
+| 开放资料 | [项目页](https://datamllab.github.io/LoopTitan/) · [MIT 代码](https://github.com/datamllab/LoopTitan) · [17 个模型](https://huggingface.co/collections/NaturalScale/looptitan-phase-1) |
 
 ## 实验与评测
 

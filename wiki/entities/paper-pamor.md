@@ -2,10 +2,14 @@
 type: entity
 tags: [paper, humanoid, ucl, unitree-g1, affective-motion, text-driven-control, diffusion, social-hri, composable-diffusion]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2608.28213"
 venue: "arXiv 2026"
 summary: "PAMoR（arXiv:2608.28213，UCL）：从 G1 运动学闭式标定效价–唤醒（V-A），用可组合潜扩散（文本 + V/A 三先验）在 Unitree G1 上实时生成可独立编辑动作与情感风格的全身运动；感知 Top-1 0.384，接近人体表演 0.44；截至 2026-09-01 未开源。"
+original: ../../sources/papers/pamor_arxiv_2608_28213.md
+sources:
+  - ../../sources/papers/pamor_arxiv_2608_28213.md
+  - ../../sources/sites/pamor-arxiv.md
 related:
   - ../tasks/loco-manipulation.md
   - ../methods/diffusion-motion-generation.md
@@ -14,9 +18,6 @@ related:
   - ./paper-notebook-hierarchical-intention-aware-expressive-motion-g.md
   - ./unitree-g1.md
   - ./paper-e-sds-environment-aware-humanoid-locomotion-rl.md
-sources:
-  - ../../sources/papers/pamor_arxiv_2608_28213.md
-  - ../../sources/sites/pamor-arxiv.md
 ---
 
 # PAMoR
@@ -44,17 +45,6 @@ sources:
 - **动作与情感解耦：** 单网络联合 \((\tau,v,a)\) 会 entangle（Action Acc. 跌至 **0.478**）；**可组合扩散** 在保持 R@1 **~0.79** 的同时让 V-A 调制风格（Action Acc. **0.748**）。
 - **机器人原生空间：** 直接在 G1 特征空间生成并自回归 rollout，避免 avatar→retarget 改写承载情感的速度与姿态；单 primitive **78 ms**（RTX 5090，10 步去噪）。
 - **社交 HRI 证据：** 12 名被试、840 次试次：命令情感 Top-1 **0.384**、Top-3 **0.845**，接近 Emilya 人体表演 **0.44**；TextOp 加情感词 Top-1 仅达 chance **0.125**。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 伦敦大学学院（University College London）计算机科学系 |
-| **作者** | Yan Pan, Lingfan Bao, Tianhu Peng, Chengxu Zhou |
-| **venue** | arXiv 预印本（arXiv:2608.28213） |
-| **平台** | Unitree G1（29-DoF）；低层 **SONIC** 全身运动跟踪 |
-| **基线** | [TextOp](./paper-loco-manip-161-022-textop.md)、ECHO、SMooDi（风格参考） |
-| **开源** | **未开源**（2026-09-01：arXiv 为唯一官方入口，无 Code/GitHub/权重链接） |
 
 ## 核心原理
 
@@ -103,10 +93,6 @@ flowchart TB
   priors --> compose
 ```
 
-## 源码运行时序图
-
-**不适用** — 截至 2026-09-01 官方未发布可运行代码仓库或权重；复现入口以论文方法描述与 arXiv 为准。若后续开源，应按 README 训练/推理脚本补绘 `sequenceDiagram`。
-
 ## 工程实践
 
 | 项 | 建议 |
@@ -118,6 +104,17 @@ flowchart TB
 | 执行闭环 | 生成器与 **WBC/跟踪器分层**；跟踪误差会使真机 V-A 偏离命令 — 论文讨论列为首要后续（感知闭环） |
 | 社交部署 | 拳击/踢腿等「先天攻击性」动作上命令正效价更难；选型时需知 **动作 affordance** 会调制可读情感 |
 | 开源状态 | **未开源** — 工程复现暂以 [TextOp](./paper-loco-manip-161-022-textop.md) 等已开源 G1 文本运动栈 + 本文 V-A 标定/组合思路对照实现 |
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 伦敦大学学院（University College London）计算机科学系 |
+| **作者** | Yan Pan, Lingfan Bao, Tianhu Peng, Chengxu Zhou |
+| **venue** | arXiv 预印本（arXiv:2608.28213） |
+| **平台** | Unitree G1（29-DoF）；低层 **SONIC** 全身运动跟踪 |
+| **基线** | [TextOp](./paper-loco-manip-161-022-textop.md)、ECHO、SMooDi（风格参考） |
+| **开源** | **未开源**（2026-09-01：arXiv 为唯一官方入口，无 Code/GitHub/权重链接） |
 
 ## 实验与评测
 
@@ -159,6 +156,10 @@ Chance：Top-1 **0.125**，Top-3 **0.375**。
 - **HIAER 不是竞品**：一个解决「场景里此刻该表达什么」，一个解决「给定 V-A 怎么生成得出来」，串起来才是完整社交栈。
 - **工程可得性相反**：PAMoR 未开源，TextOp 栈已开源——短期落地更现实的路径是「TextOp 栈 + 本文 V-A 标定与组合思路」，见「工程实践」末行。
 
+
+## 源码运行时序图
+
+**不适用** — 截至 2026-09-01 官方未发布可运行代码仓库或权重；复现入口以论文方法描述与 arXiv 为准。若后续开源，应按 README 训练/推理脚本补绘 `sequenceDiagram`。
 ## 局限与风险
 
 - **未开源：** 截至 2026-09-01 无官方代码/权重；复现成本高，需自建 MVAE + 三先验 + G1 数据管线。

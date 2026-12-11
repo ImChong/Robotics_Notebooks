@@ -1,17 +1,17 @@
 ---
 type: entity
-title: "From Experts to a Generalist: Toward General Whole-Body Control for Humanoid Robots (BumbleBee)"
-summary: "智在无界（BeingBeyond）NeurIPS 2025 Spotlight 通用人形全身控制框架（BB）：将 8,179 条 AMASS 动作聚为 6 行为簇训练分簇专家，结合 2 轮真机 ASAP delta-action 仿真校正后用 DAgger KL 蒸馏为单一 Gated Transformer-XL 通才策略，在 MuJoCo 达 66.84% 且真机迭代至 70.37%。"
-status: complete
-updated: 2026-11-22
-arxiv: "2506.12779"
-institutions: [beingbeyond]
 tags: [beingbeyond, paper, wbc, humanoid, expert-generalist, dagger, sim2real, unitree-g1]
-original:
-  - ../../sources/papers/bumblebee_arxiv_2506_12779.md
+status: complete
+updated: 2026-12-10
+arxiv: "2506.12779"
+summary: "智在无界（BeingBeyond）NeurIPS 2025 Spotlight 通用人形全身控制框架（BB）：将 8,179 条 AMASS 动作聚为 6 行为簇训练分簇专家，结合 2 轮真机 ASAP delta-action 仿真校正后用 DAgger KL 蒸馏为单一 Gated Transformer-XL 通才策略，在 MuJoCo 达 66.84% 且真机迭代至 70.37%。"
+original: ../../sources/papers/bumblebee_arxiv_2506_12779.md
 sources:
   - ../../sources/papers/bumblebee_arxiv_2506_12779.md
   - ../../sources/papers/humanoid_pnb_from-experts-to-a-generalist.md
+title: "From Experts to a Generalist: Toward General Whole-Body Control for Humanoid Robots (BumbleBee)"
+institutions:
+  - beingbeyond
 ---
 
 # From Experts to a Generalist: Toward General Whole-Body Control for Humanoid Robots (BumbleBee)
@@ -57,6 +57,10 @@ flowchart TD
 - **硬件与控制自由度配置：** Unitree G1 共有 29 DoF，实际控制启用 **23 active DoF**（锁定未驱动腕部关节）；真机残差标定聚焦脚踝等 **4 个核心 DoF**，以 2 层 64 维 MLP 拟合 Delta-Action 修正仿真物理失配。
 - **分阶段防遗忘实践：** 先在修正后的仿真器内二次微调各簇专家，再经 DAgger KL 蒸馏汇总进单一 Gated Transformer-XL 通才，避免在单一通才上直接做真机微调导致跨簇灾难性遗忘。
 - **开源状态核查：** **源码运行时序图：不适用**（截至 2026-11-21，官方仓库 [BeingBeyond/BumbleBee](https://github.com/BeingBeyond/BumbleBee) commit `5aff81f` 仅包含占位 `README.md` 与 `docs/` 展示资源，README 声明 *"We will release our code soon."*，尚未释出训练与真机部署代码）。
+
+### 源码运行时序图
+
+**不适用**：官方入口 https://github.com/BeingBeyond/BumbleBee 经核查仅包含项目静态主页或占位说明，未提供可独立运行的训练/推理代码入口。
 
 ## 实验与评测
 

@@ -1,22 +1,14 @@
 ---
 type: entity
-tags:
-  - paper
-  - review
-  - bioinspired
-  - multimodal-locomotion
-  - soft-robotics
-  - morphable-robot
-  - physical-intelligence
-  - science-robotics
-  - buaa
-  - tsinghua
-  - dut
-  - epfl
+tags: [paper, review, bioinspired, multimodal-locomotion, soft-robotics, morphable-robot, physical-intelligence, science-robotics, buaa, tsinghua, dut, epfl]
 status: complete
 updated: 2026-12-10
-doi: "10.1126/scirobotics.aea7639"
 venue: "Science Robotics 2026"
+summary: "Science Robotics 2026 Review：仿生多模态机器人（≥2 模态或移动+操作、可切换）的三阶段历史、六大设计权衡、五项量化指标（含样机数值）与「全局规划/执行/感知」三模块架构；主张物理×计算智能融合。"
+original: ../../sources/blogs/wechat_robot_lecture_bioinspired_multimodal_2026-07-25.md
+sources:
+  - ../../sources/papers/bioinspired_multimodal_robotics_scirobotics_2026.md
+  - ../../sources/blogs/wechat_robot_lecture_bioinspired_multimodal_2026-07-25.md
 related:
   - ../tasks/locomotion.md
   - ../tasks/hybrid-locomotion.md
@@ -27,11 +19,7 @@ related:
   - ./paper-learning-to-adapt-bio-inspired-quadruped-gait.md
   - ../methods/reinforcement-learning.md
   - ../methods/vla.md
-sources:
-  - ../../sources/papers/bioinspired_multimodal_robotics_scirobotics_2026.md
-  - ../../sources/blogs/wechat_robot_lecture_bioinspired_multimodal_2026-07-25.md
-summary: "Science Robotics 2026 Review：仿生多模态机器人（≥2 模态或移动+操作、可切换）的三阶段历史、六大设计权衡、五项量化指标（含样机数值）与「全局规划/执行/感知」三模块架构；主张物理×计算智能融合。"
-original: ../../sources/papers/bioinspired_multimodal_robotics_scirobotics_2026.md
+doi: 10.1126/scirobotics.aea7639
 ---
 
 # 仿生多模态机器人综述：五项指标与软硬智能融合
@@ -58,16 +46,6 @@ original: ../../sources/papers/bioinspired_multimodal_robotics_scirobotics_2026.
 - **把「多模态」变成可横比的设计问题：** 五指标 + 样机数值（如 Hopcopter **PI=3.29**、ANYmal 加轮 **MCM≈0.38**）让立项可算账，而不是只堆 demo。
 - **对齐本库北航文力组仿生系列：** [印鱼空–水](./paper-aerial-aquatic-remora-hitchhiking-robot.md)、[深海三模态](./paper-miniature-deep-sea-morphable-robot.md)、[章鱼软臂](./paper-octopus-inspired-esoam-soft-arm.md) 可直接读作 CRP / Tij / 软材料案例。
 - **控制叙事与本库主线合流：** 明确从分立控制器 → 学习框架，并提出可对照 [hybrid-locomotion](../tasks/hybrid-locomotion.md) / [VLA](../methods/vla.md) 的三模块自主架构。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 北京航空航天大学（BUAA / Beihang）；清华大学（Tsinghua）；大连理工大学（DUT）；洛桑联邦理工学院（EPFL） |
-| **作者角色** | 任子宇 / 朵有宁 / 徐浩原 **共同一作**；文力团队牵头（据[微信导读](../../sources/blogs/wechat_robot_lecture_bioinspired_multimodal_2026-07-25.md)） |
-| **类型** | Science Robotics **Review**（非单一系统论文） |
-| **平台** | 综述覆盖多类仿生多模态系统，无单一硬件 |
-| **开源** | **不适用** — 综述无官方代码 / 数据集 / 项目页（截至 2026-07-25） |
 
 ## 核心原理
 
@@ -150,10 +128,6 @@ flowchart TB
   bio --> defn --> hist --> trade --> design --> switch --> metrics --> arch
 ```
 
-## 源码运行时序图
-
-**不适用。** 本文为 Science Robotics **Review**，截至入库日（2026-07-25）**无官方可运行代码、权重或项目页**。复现应落到被综述的具体系统论文（如北航文力组空–水 / 深海实例页）。
-
 ## 工程实践
 
 | 项 | 建议 |
@@ -164,6 +138,16 @@ flowchart TB
 | 控制选分层还是端到端 | 可靠优先 → 分层；未知动态场景 → 端到端 / RL，但预留 sim2real 预算 |
 | 对照本库实例读数 | 深海页看 CRP；空–水页看界面 Tij；轮足页看 MCM |
 | 源码运行时序图 | **不适用**（综述无代码） |
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 北京航空航天大学（BUAA / Beihang）；清华大学（Tsinghua）；大连理工大学（DUT）；洛桑联邦理工学院（EPFL） |
+| **作者角色** | 任子宇 / 朵有宁 / 徐浩原 **共同一作**；文力团队牵头（据[微信导读](../../sources/blogs/wechat_robot_lecture_bioinspired_multimodal_2026-07-25.md)） |
+| **类型** | Science Robotics **Review**（非单一系统论文） |
+| **平台** | 综述覆盖多类仿生多模态系统，无单一硬件 |
+| **开源** | **不适用** — 综述无官方代码 / 数据集 / 项目页（截至 2026-07-25） |
 
 ## 实验与评测
 
@@ -192,6 +176,10 @@ flowchart TB
 | 评测语言 | **Nmode / MCM / CRP / Tij / PI** | 任务成功与技能切换 | 地形成功率 / 步态切换质量 | 界面时间、降阻%、深海压力等 |
 | 代码 | 无 | 指向各系统页 | 视具体仓库 | 多未开源 |
 
+
+## 源码运行时序图
+
+**不适用。** 本文为 Science Robotics **Review**，截至入库日（2026-07-25）**无官方可运行代码、权重或项目页**。复现应落到被综述的具体系统论文（如北航文力组空–水 / 深海实例页）。
 ## 局限与风险
 
 - **全文付费墙：** Science.org eprint / PDF 在入库环境 **403**；细节主要编译自 **Crossref/PubMed 摘要** + [机器人大讲堂微信导读](../../sources/blogs/wechat_robot_lecture_bioinspired_multimodal_2026-07-25.md)。

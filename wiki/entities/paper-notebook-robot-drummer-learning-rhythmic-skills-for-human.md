@@ -2,8 +2,12 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, humanoid, manipulation, reinforcement-learning, rhythmic-contact, bimanual, polimi, unitree]
 status: complete
-updated: 2026-09-28
+updated: 2026-12-10
 arxiv: "2507.11498"
+summary: "人形在灵巧、平衡、行走上进步显著，但在音乐表演等表现性领域的角色仍少被探索。本文提出 Robot Drummer，通过一连串定时接触完成打鼓，把问题表述成节奏接触链（Rhythmic Contact Chain）。系统把乐曲分解成定长片段，并行用强化学习训练。在 30+ 首摇滚、金属、爵士曲目上测试，取得高 F1 分数，并涌现出交叉臂击打（cross-arm strikes）与自适应鼓棒分配（adaptive stick assignments）等行为，能完成数分钟级的多肢协调演奏。"
+original: ../../sources/papers/humanoid_pnb_robot-drummer.md
+sources:
+  - ../../sources/papers/humanoid_pnb_robot-drummer.md
 related:
   - ../overview/paper-notebook-category-06-manipulation.md
   - ../overview/humanoid-paper-notebooks-index.md
@@ -12,9 +16,6 @@ related:
   - ../tasks/bimanual-manipulation.md
   - ../methods/table-tennis-strategy-skill-learning.md
   - ./paper-coordinated-badminton-skills-anymal.md
-sources:
-  - ../../sources/papers/humanoid_pnb_robot-drummer.md
-summary: "人形在灵巧、平衡、行走上进步显著，但在音乐表演等表现性领域的角色仍少被探索。本文提出 Robot Drummer，通过一连串定时接触完成打鼓，把问题表述成节奏接触链（Rhythmic Contact Chain）。系统把乐曲分解成定长片段，并行用强化学习训练。在 30+ 首摇滚、金属、爵士曲目上测试，取得高 F1 分数，并涌现出交叉臂击打（cross-arm strikes）与自适应鼓棒分配（adaptive stick assignments）等行为，能完成数分钟级的多肢协调演奏。"
 ---
 
 # Robot Drummer
@@ -61,12 +62,6 @@ flowchart TD
 
 图依据：论文 §III-A 至 §III-E / Fig. 3
 
-## 解决什么问题
-
-人形**音乐表演（打鼓）**少被探索，难点： - 打鼓是**精确定时的多肢接触**序列； - 乐曲**长时程**，直接 RL 难； - 要**多肢协调**（双臂 + 鼓棒分配）。
-
-Robot Drummer 要：把打鼓建模成可学的**定时接触序列**，让人形演奏真实曲目。
-
 ## 核心机制
 
 1. **节奏接触链表述**：把打鼓转成定时接触序列；
@@ -75,6 +70,18 @@ Robot Drummer 要：把打鼓建模成可学的**定时接触序列**，让人�
 4. **真实曲目验证**：30+ 摇滚/金属/爵士高 F1。
 
 方法拆解（深读笔记小节）：节奏接触链（Rhythmic Contact Chain）；分段并行 RL；涌现拟人策略；结果；🧭 整体流程（mermaid）。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+人形**音乐表演（打鼓）**少被探索，难点： - 打鼓是**精确定时的多肢接触**序列； - 乐曲**长时程**，直接 RL 难； - 要**多肢协调**（双臂 + 鼓棒分配）。
+
+Robot Drummer 要：把打鼓建模成可学的**定时接触序列**，让人形演奏真实曲目。
 
 ## 核心信息
 
@@ -89,7 +96,6 @@ Robot Drummer 要：把打鼓建模成可学的**定时接触序列**，让人�
 | 笔记阅读日期 | 2026-06-21 |
 
 ## 实验与评测
-
 
 **设置**：Isaac Gym 中的 Unitree G1，只控制上身 15 DoF（双臂各 7 + 躯干 1），鼓棒刚性固定在手上。乐曲转为「节奏接触链」（RCC），评测用每个时间步「期望击打 vs 实际击打」的精确率、召回率与 F1。共训练 30 多个专才策略（每首歌一个）。
 
@@ -136,7 +142,7 @@ Robot Drummer 要：把打鼓建模成可学的**定时接触序列**，让人�
 - **不规则节奏仍难**：nPVI 高、鼓间快速切换的曲目 F1 降到 0.88 左右。
 - **开源边界**：代码标注 Coming Soon；源码运行时序图 **不适用**。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-06-manipulation](../overview/paper-notebook-category-06-manipulation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

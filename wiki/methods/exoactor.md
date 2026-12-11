@@ -2,7 +2,12 @@
 type: method
 tags: [video-generation, world-models, humanoid, motion-tracking, loco-manipulation, baai]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
+summary: "ExoActor 是 BAAI 提出的视频生成驱动的人形控制框架：把第三人称视频生成当作交互动力学的统一接口，通过 embodiment transfer + 动作链分解 + Kling 3 视频生成，再用 GENMO/WiLoR 做动作估计、SONIC 做通用动作跟踪，最终把 Unitree G1 在零真实数据下泛化到多难度交互任务。"
+original: ../../sources/papers/exoactor.md
+sources:
+  - ../../sources/papers/exoactor.md
+  - ../../sources/papers/genmo.md
 related:
   - ./generative-world-models.md
   - ../concepts/video-as-simulation.md
@@ -14,15 +19,46 @@ related:
   - ./genmo.md
   - ./wilor.md
   - ../entities/nvidia-sonic.md
-sources:
-  - ../../sources/papers/exoactor.md
-  - ../../sources/papers/genmo.md
-summary: "ExoActor 是 BAAI 提出的视频生成驱动的人形控制框架：把第三人称视频生成当作交互动力学的统一接口，通过 embodiment transfer + 动作链分解 + Kling 3 视频生成，再用 GENMO/WiLoR 做动作估计、SONIC 做通用动作跟踪，最终把 Unitree G1 在零真实数据下泛化到多难度交互任务。"
 ---
 
 # ExoActor (视频生成驱动的交互式人形控制)
 
 **ExoActor** 把"第三人称（exocentric）视频生成"作为人形机器人 **交互动力学的统一接口**：给定任务指令与场景观测，先让大型视频生成模型"想象"出一段任务执行视频，再把视频翻译为可执行的人形动作。它是 [Generative World Models](./generative-world-models.md) 与 [Video-as-Simulation](../concepts/video-as-simulation.md) 在人形控制层的一次具体落地。
+
+## 一句话定义
+
+**ExoActor (视频生成驱动的交互式人形控制)**：ExoActor 是 BAAI 提出的视频生成驱动的人形控制框架：把第三人称视频生成当作交互动力学的统一接口，通过 embodiment transfer + 动作链分解 + Kling 3 视频生成，再用 GENMO/WiLoR 做动作估计、SONIC 做通用动作跟踪，最终把 Unitree G1 在零真实数据下泛化到多难度交互任务。
+
+## 英文缩写速查
+
+| 缩写 | 英文全称 | 简要说明 |
+|------|----------|----------|
+| G1 | Unitree G1 Humanoid | 宇树入门级教育科研人形平台 |
+| LLM | Large Language Model | 大语言模型，常作高层任务/语言接口 |
+| SMPL | Skinned Multi-Person Linear Model | 常见人体参数化模型与重定向源 |
+| GMR | General Motion Retargeting | 把人体/视频动作重定向为机器人可执行参考 |
+| DoF | Degrees of Freedom | 自由度，人形通常 20–50+ 关节 |
+| Retargeting | Motion Retargeting | 将人体/动物动作映射到目标机器人骨架 |
+| Manipulation | Robot Manipulation | 抓取、移动、操作物体的任务总称 |
+
+## 为什么重要
+
+- **研究与工程定位：** ExoActor 是 BAAI 提出的视频生成驱动的人形控制框架：把第三人称视频生成当作交互动力学的统一接口，通过 embodiment transfer + 动作链分解 + Kling 3 视频生成，再用 GENMO/WiLoR 做动作估计、SONIC 做通用动作跟踪，最终把 Unitree G1 在零真实数据下泛化到多难度交互任务。
+- **知识网络作用：** 补充同类方法、系统边界与选型证据，支撑下游控制器或系统集成设计。
+
+## 核心机制
+
+ExoActor 是 BAAI 提出的视频生成驱动的人形控制框架：把第三人称视频生成当作交互动力学的统一接口，通过 embodiment transfer + 动作链分解 + Kling 3 视频生成，再用 GENMO/WiLoR 做动作估计、SONIC 做通用动作跟踪，最终把 Unitree G1 在零真实数据下泛化到多难度交互任务。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 核心思想：让视频生成模型当 demo 源
 
@@ -146,25 +182,9 @@ ExoActor 是一篇典型的"桥接型"论文，把好几条看似独立的技术
 - 把 [BeyondMimic](./beyondmimic.md) / [SONIC](../entities/nvidia-sonic.md) 风格的 motion tracking 大模型作为通用执行层，而不再为每个任务单独 reward 工程。
 - 在 [Unitree G1](../entities/unitree-g1.md) 上端到端验证，是当前 G1 平台上"video → motion → tracking"系统的代表实现。
 
-## 英文缩写速查
+## 局限
 
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| G1 | Unitree G1 Humanoid | 宇树入门级教育科研人形平台 |
-| LLM | Large Language Model | 大语言模型，常作高层任务/语言接口 |
-| SMPL | Skinned Multi-Person Linear Model | 常见人体参数化模型与重定向源 |
-| GMR | General Motion Retargeting | 把人体/视频动作重定向为机器人可执行参考 |
-| DoF | Degrees of Freedom | 自由度，人形通常 20–50+ 关节 |
-| Retargeting | Motion Retargeting | 将人体/动物动作映射到目标机器人骨架 |
-| Manipulation | Robot Manipulation | 抓取、移动、操作物体的任务总称 |
-
-## 参考来源
-
-- [sources/papers/exoactor.md](../../sources/papers/exoactor.md) — 本仓库 ingest 档案。
-- [sources/papers/genmo.md](../../sources/papers/genmo.md) — GENMO dual-mode 训练
-- Zhou Y., Ma J., Peng Y., Sun Z., Bai Y., Karlsson B. F. *ExoActor: Exocentric Video Generation as Generalizable Interactive Humanoid Control.* arXiv:2604.27711, BAAI, 2026. <https://arxiv.org/abs/2604.27711> / <https://arxiv.org/html/2604.27711v1>
-- 项目主页：<https://baai-agents.github.io/ExoActor/>
-- 相关基础工作：[GENMO](./genmo.md) (Li et al., 2025)、[WiLoR](./wilor.md) (Potamias et al., 2025)、[SONIC](../entities/nvidia-sonic.md) (Luo et al., 2025)、Kling 3 (Kling Team, 2025)、SMPL (Loper et al., 2015)。
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 
@@ -177,3 +197,17 @@ ExoActor 是一篇典型的"桥接型"论文，把好几条看似独立的技术
 - [RoboReact（论文实体）](../entities/paper-roboreact.md) — egocentric 生成视频 + 物体中心关键帧 + 标定 VLM；对照本文第三人称 GMT 跟踪（arXiv:2608.03387）。
 - [Loco-Manipulation](../tasks/loco-manipulation.md) — ExoActor 在 G1 上验证的 A/S 级任务大部分属于 loco-manipulation。
 - [Unitree G1](../entities/unitree-g1.md) — 端到端验证平台。
+
+## 参考来源
+
+- [sources/papers/exoactor.md](../../sources/papers/exoactor.md) — 本仓库 ingest 档案。
+- [sources/papers/genmo.md](../../sources/papers/genmo.md) — GENMO dual-mode 训练
+- Zhou Y., Ma J., Peng Y., Sun Z., Bai Y., Karlsson B. F. *ExoActor: Exocentric Video Generation as Generalizable Interactive Humanoid Control.* arXiv:2604.27711, BAAI, 2026. <https://arxiv.org/abs/2604.27711> / <https://arxiv.org/html/2604.27711v1>
+- 项目主页：<https://baai-agents.github.io/ExoActor/>
+- 相关基础工作：[GENMO](./genmo.md) (Li et al., 2025)、[WiLoR](./wilor.md) (Potamias et al., 2025)、[SONIC](../entities/nvidia-sonic.md) (Luo et al., 2025)、Kling 3 (Kling Team, 2025)、SMPL (Loper et al., 2015)。
+
+## 继续阅读
+
+- [generative-world-models](./generative-world-models.md)
+- [video-as-simulation](../concepts/video-as-simulation.md)
+- [motion-retargeting-gmr](./motion-retargeting-gmr.md)

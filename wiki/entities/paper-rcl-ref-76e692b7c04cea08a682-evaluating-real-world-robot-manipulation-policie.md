@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 venue: "CoRL 2024（论文集出版于2025年）"
 summary: "RCL Awesome WAM 清单收录（Benchmarks & simulators）；细节以原文 PDF / 项目页为准。"
+original: ../../sources/papers/rcl_awesome_wam_ref_76e692b7c04cea08a682_evaluating-real-world-robot-manipulation.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_76e692b7c04cea08a682_evaluating-real-world-robot-manipulation.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_76e692b7c04cea08a682_evaluating-real-world-robot-manipulation.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # Evaluating Real-World Robot Manipulation Policies in Simulation
@@ -40,16 +41,6 @@ RCL Awesome WAM 清单收录（Benchmarks & simulators）；细节以原文 PDF 
 - RCL Awesome WAM 清单收录（Benchmarks & simulators）；细节以原文 PDF / 项目页为准。
 - 想横向对照同一分组的其他工作，可以从 [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 逐条展开。
 - 顺着列表实体 [Awesome World-Action Models](paper-rcl-wam-robot-learning-control-survey.md) 与站内 WAM / VLA 方法页，可以接回对应的学习主线。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 019/564 |
-| 分组 | Benchmarks & simulators |
-| 出处 | CoRL 2024（论文集出版于2025年） |
-| 论文 | <https://proceedings.mlr.press/v270/li25c.html> |
-| 子类 / 象限 | 机器人操作基准 · 物理仿真 · 仿真到真实评测 · 不适用 |
 
 ## 核心机制（归纳）
 
@@ -87,6 +78,22 @@ flowchart LR
     SIM -->|"Sim success rates"| EVAL["Correlation Check (MMRV and Pearson r vs Real Eval)"]
 ```
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 019/564 |
+| 分组 | Benchmarks & simulators |
+| 出处 | CoRL 2024（论文集出版于2025年） |
+| 论文 | <https://proceedings.mlr.press/v270/li25c.html> |
+| 子类 / 象限 | 机器人操作基准 · 物理仿真 · 仿真到真实评测 · 不适用 |
+
 ## 评测与指标
 
 - **配对实验规模**：涵盖 **2 个机器人平台、8 个任务族、超过 1,500 次真机–仿真配对评测 episode**：
@@ -113,7 +120,7 @@ flowchart LR
 - **跨后端可复现**：核心收益来自控制与视觉差距缩减而非特定物理引擎，SAPIEN 与 Isaac Sim 结论一致。
 - **主要局限（Appendix G）**：当前主要覆盖刚体与铰接家具操作（未支持柔体）；Visual Matching 绿幕法限定固定相机视角且难以精准渲染物体投影；目前输入限定为 RGB 与本体感受，尚未涵盖触觉/力觉/激光雷达模态，且开环无接触 SysID 对高速碰撞或灵巧操作仍不充分。
 
-## 常见误区
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

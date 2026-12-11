@@ -2,6 +2,12 @@
 type: concept
 tags: [reinforcement-learning, prediction, horde, model-based-rl, temporal-abstraction, alberta]
 status: complete
+updated: 2026-12-10
+summary: "广义价值函数（GVF）用策略条件的折扣 cumulant 累积定义预测性知识，Horde 架构可并行 off-policy 学习数千路长期预测。"
+original: ../../sources/papers/generalized_value_functions_gvf_primary_refs.md
+sources:
+  - ../../sources/papers/generalized_value_functions_gvf_primary_refs.md
+  - ../../sources/blogs/sutton_one_step_trap.md
 related:
   - ../entities/richard-sutton.md
   - ../methods/model-based-rl.md
@@ -10,16 +16,15 @@ related:
   - ../formalizations/bellman-equation.md
   - ./bayesian-belief-analysis.md
   - ../methods/intentional-updates-streaming-rl.md
-sources:
-  - ../../sources/papers/generalized_value_functions_gvf_primary_refs.md
-  - ../../sources/blogs/sutton_one_step_trap.md
-summary: "广义价值函数（GVF）用策略条件的折扣 cumulant 累积定义预测性知识，Horde 架构可并行 off-policy 学习数千路长期预测。"
-updated: 2026-12-11
 ---
 
 # Generalized Value Functions (GVFs)
 
 **广义价值函数（GVF）**：在标准 value function 框架下，把「奖励折扣和」推广为「**任意 cumulant 信号** 在 **策略 π** 与 **终止/折扣 γ** 下的期望累积」——每条 GVF 即一个 grounded 的预测问题，可用 TD 族算法 **span-independent** 地在线学习。
+
+## 一句话定义
+
+**Generalized Value Functions (GVFs)**：广义价值函数（GVF）用策略条件的折扣 cumulant 累积定义预测性知识，Horde 架构可并行 off-policy 学习数千路长期预测。
 
 ## 英文缩写速查
 

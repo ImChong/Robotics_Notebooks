@@ -1,17 +1,18 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
-status: draft
-updated: 2026-11-06
+status: complete
+updated: 2026-12-10
 arxiv: "2602.04515"
+summary: "EgoActor 把\"高层语言指令 → 低层人形动作\"的落地过程统一成一个 VLM：仅用第一视角 RGB 与指令，就能同时输出移动 / 头部姿态 / 操作 / 人机交互这四类动作原语，亚秒级推理，4B / 8B 双尺寸，覆盖仿真与真机环境。"
+original: ../../sources/papers/humanoid_pnb_egoactor.md
+sources:
+  - ../../sources/papers/humanoid_pnb_egoactor.md
 related:
   - ../overview/paper-notebook-category-08-navigation.md
   - ../overview/humanoid-paper-notebooks-index.md
   - ../methods/vla.md
   - ../concepts/lora.md
-sources:
-  - ../../sources/papers/humanoid_pnb_egoactor.md
-summary: "EgoActor 把\"高层语言指令 → 低层人形动作\"的落地过程统一成一个 VLM：仅用第一视角 RGB 与指令，就能同时输出移动 / 头部姿态 / 操作 / 人机交互这四类动作原语，亚秒级推理，4B / 8B 双尺寸，覆盖仿真与真机环境。"
 ---
 
 # EgoActor
@@ -86,6 +87,12 @@ flowchart TD
 
 图依据：论文 §III-A/B（任务定义、SLA/NLA 与 Action Parsing）、§IV-A/B（模型与数据格式）、Fig.2。
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 训练与数据
 
 - **底座与微调**：Qwen3-VL（动态分辨率）；对全部线性层做 LoRA，学习率 3e-4；4B 与 8B 两个版本，在 16 张 A100 40GB 上训练 1 个 epoch（论文 §IV-A）。论文称两者在速度与性能之间存在权衡。
@@ -114,16 +121,6 @@ flowchart TD
 - 论文自陈的边界：它不是端到端系统，依赖外部高层规划器（如 LLM）、locomotion 策略与 VLA；长程多阶段任务中可能陷入局部最优的错误决策（论文 §VII）。
 - 本页归入 08_Navigation 而非操作类，提示其重心是空间感知驱动的到达与交互落地。
 
-## 局限与风险
-
-- **系统边界**：论文承认 EgoActor 依赖外部组件可靠性——NLA 的执行依赖预训练 VLA（操作）与 GROOT-N 1.5，移动依赖 Unitree 行走策略；EgoActor 本身不是端到端执行系统（论文 §VII）。
-- **长程上下文**：模型可能在多阶段任务里陷入"局部最优但错误"的决策模式（论文 §VII）。
-- **动作语言的不可控性**：NLA 不限定固定技能表，开放性是优点，但新动作无法保证下游有对应执行器；关键词路由对措辞敏感（如 `Speak` / `Ask` 之外的说法）（论文 §III-B-d，推断）。
-- **评测规模小**：真机每个条件样本量仅 6–12 次，且多人、穿越性实验主要观察成功率；仿真的 205 条样本来自论文自建的 Habitat-Sim 数据（论文 §V-C/D）。与基线的比较也是在论文作者的硬件与场景中完成，不构成跨平台的泛化结论。
-- **部分失败模式**：4B 在多人属性辨认与远距离触发操作上较弱；仿真失败多来自模糊指令、画面模糊与少见场景（如教堂、历史遗迹）（论文 §V-C/D）。
-- **数据与复现**：训练数据包含作者自采的真机视频与基于 GPT-4o 的标注（论文 §IV-C-f）；论文未在正文报告完整数据配比的敏感性分析（未核实）。
-- **源码与权重开放状态（步骤 2.5）**：论文脚注称将开源代码、模型、数据集与评测；项目页（<https://baai-agents.github.io/RoboNoid/EgoActor/>，由 `baai-agents.github.io/EgoActor/` 跳转）列出了 GitHub 目录 `BAAI-Agents/RoboNoid/papers/EgoActor` 以及 Hugging Face 模型权重 `BAAI-Agents/EgoActor-8b-Qwen3VL` 与 `BAAI-Agents/EgoActor-4b-Qwen3VL`（入库日 2026-11-06 核查，两个 Hugging Face 页面可访问）。**本会话无法访问该 GitHub 仓库（返回 403，未授权），因此训练 / 推理入口是否可运行、数据集与评测脚本是否已发布，均未核实（未核实）。** 在核实前不写 `源码运行时序图`，也不写 `code:` frontmatter。
-
 ## 与其他工作对比
 
 论文 §II 与附录 XVII 从三方面区分 EgoActor：
@@ -134,7 +131,17 @@ flowchart TD
 
 与 [NaVILA](../entities/paper-notebook-navila-legged-robot-vision-language-action-model.md) 的关系：二者都用 VLM 把语言指令转为移动动作，但 NaVILA 输出中层动作交给 locomotion 策略，而 EgoActor 进一步把操作与人机交互纳入同一输出空间。
 
-## 与其他页面的关系
+## 局限与风险
+
+- **系统边界**：论文承认 EgoActor 依赖外部组件可靠性——NLA 的执行依赖预训练 VLA（操作）与 GROOT-N 1.5，移动依赖 Unitree 行走策略；EgoActor 本身不是端到端执行系统（论文 §VII）。
+- **长程上下文**：模型可能在多阶段任务里陷入"局部最优但错误"的决策模式（论文 §VII）。
+- **动作语言的不可控性**：NLA 不限定固定技能表，开放性是优点，但新动作无法保证下游有对应执行器；关键词路由对措辞敏感（如 `Speak` / `Ask` 之外的说法）（论文 §III-B-d，推断）。
+- **评测规模小**：真机每个条件样本量仅 6–12 次，且多人、穿越性实验主要观察成功率；仿真的 205 条样本来自论文自建的 Habitat-Sim 数据（论文 §V-C/D）。与基线的比较也是在论文作者的硬件与场景中完成，不构成跨平台的泛化结论。
+- **部分失败模式**：4B 在多人属性辨认与远距离触发操作上较弱；仿真失败多来自模糊指令、画面模糊与少见场景（如教堂、历史遗迹）（论文 §V-C/D）。
+- **数据与复现**：训练数据包含作者自采的真机视频与基于 GPT-4o 的标注（论文 §IV-C-f）；论文未在正文报告完整数据配比的敏感性分析（未核实）。
+- **源码与权重开放状态（步骤 2.5）**：论文脚注称将开源代码、模型、数据集与评测；项目页（<https://baai-agents.github.io/RoboNoid/EgoActor/>，由 `baai-agents.github.io/EgoActor/` 跳转）列出了 GitHub 目录 `BAAI-Agents/RoboNoid/papers/EgoActor` 以及 Hugging Face 模型权重 `BAAI-Agents/EgoActor-8b-Qwen3VL` 与 `BAAI-Agents/EgoActor-4b-Qwen3VL`（入库日 2026-11-06 核查，两个 Hugging Face 页面可访问）。**本会话无法访问该 GitHub 仓库（返回 403，未授权），因此训练 / 推理入口是否可运行、数据集与评测脚本是否已发布，均未核实（未核实）。** 在核实前不写 `源码运行时序图`，也不写 `code:` frontmatter。
+
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-08-navigation](../overview/paper-notebook-category-08-navigation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

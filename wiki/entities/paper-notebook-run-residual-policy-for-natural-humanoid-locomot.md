@@ -2,8 +2,13 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, humanoid, locomotion, residual-learning, motion-prior, ppo, unitree-g1, zju, sim2real, motion-tracking]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2509.20696"
+summary: "RuN（arXiv:2509.20696，浙江大学）：解耦残差学习框架——冻结 Conditional Motion Generator 提供自然运动先验，轻量残差策略（PPO + 非对称 actor-critic）只学动力学修正，q_target=q_ref+a_res；G1 真机 0–2.5 m/s 平滑走跑切换，FID/E_qpos/E_qvel 全面优于 Humanoid-Gym/AMP/GMP，训练更快；未见官方代码。"
+original: ../../sources/papers/humanoid_pnb_run-residual-policy-for-natural-humanoid-locomot.md
+sources:
+  - ../../sources/papers/humanoid_pnb_run-residual-policy-for-natural-humanoid-locomot.md
+  - ../../sources/personal/residual-policy-reading-list.md
 related:
   - ../overview/paper-notebook-category-05-locomotion.md
   - ../overview/humanoid-paper-notebooks-index.md
@@ -13,10 +18,6 @@ related:
   - ./unitree-g1.md
   - ../tasks/locomotion.md
   - ../methods/reinforcement-learning.md
-sources:
-  - ../../sources/papers/humanoid_pnb_run-residual-policy-for-natural-humanoid-locomot.md
-  - ../../sources/personal/residual-policy-reading-list.md
-summary: "RuN（arXiv:2509.20696，浙江大学）：解耦残差学习框架——冻结 Conditional Motion Generator 提供自然运动先验，轻量残差策略（PPO + 非对称 actor-critic）只学动力学修正，q_target=q_ref+a_res；G1 真机 0–2.5 m/s 平滑走跑切换，FID/E_qpos/E_qvel 全面优于 Humanoid-Gym/AMP/GMP，训练更快；未见官方代码。"
 ---
 
 # RuN（Residual Policy for Natural Humanoid Locomotion，2025）
@@ -24,6 +25,10 @@ summary: "RuN（arXiv:2509.20696，浙江大学）：解耦残差学习框架—
 **RuN: Residual Policy for Natural Humanoid Locomotion**（Qingpeng Li, Chengrui Zhu, Yanming Wu, Xin Yuan, Zhen Zhang, Jian Yang, Yong Liu；浙江大学 / 中国机械装备研发院，2025，[arXiv:2509.20696](https://arxiv.org/abs/2509.20696)）提出**解耦残差学习框架**：预训练 **Conditional Motion Generator（CMG）** 自回归生成运动学自然的动作先验并**冻结**，轻量残差策略只学习叠加在 CMG 输出上的动力学修正量 $q_{\text{target}}=q_{\text{ref}}+a_{\text{res}}$，把「模仿自然性、动态稳定性、速度跟踪」三目标解耦。Unitree G1 真机实现 **0–2.5 m/s** 连续走跑与平滑步态切换。
 
 > 本页原为 Paper Notebooks **planned 索引实体**；2026-07-28 随 Residual Policy 谱系 ingest 升格为完整实体页（原地升级，未新建重复节点）。姊妹仓库深读笔记完成后应互链。
+
+## 一句话定义
+
+**RuN（Residual Policy for Natural Humanoid Locomotion，2025）**：RuN（arXiv:2509.20696，浙江大学）：解耦残差学习框架——冻结 Conditional Motion Generator 提供自然运动先验，轻量残差策略（PPO + 非对称 actor-critic）只学动力学修正，q_target=q_ref+a_res；G1 真机 0–2.5 m/s 平滑走跑切换，FID/E_qpos/E_qvel 全面优于 Humanoid-Gym/AMP/GMP，训练更快；未见官方代码。
 
 ## 英文缩写速查
 
@@ -81,16 +86,16 @@ flowchart TB
 - **残差策略**：actor 观测 $o_t=[\omega,g,c,q,\dot q,a_{t-1}]$（仅板载+命令）；critic 加特权 $[v_t, m_t]$（基座线速度 + CMG 运动特征）；奖励 imitation（qpos $1.0\cdot e^{-0.6\|\cdot\|^2}$、qvel $0.2\cdot e^{-0.5\|\cdot\|^2}$）+ task（lin $2.0\cdot e^{-2\|\cdot\|^2}$、ang $0.5\cdot e^{-\|\cdot\|^2}$）+ 13 项正则（termination −200、姿态、能耗、action rate/smoothness、关节限位、脚滑等）。
 - **训练配置**：Isaac Lab，50 Hz 控制 / 200 Hz 物理；命令 $v_x\in[0,2.5]$、$v_y\in[-0.3,0.3]$、$\omega_z\in[-0.5,0.5]$；策略/价值各 2×256 LSTM；单卡 RTX 4090 约 8 h 收敛；DR 覆盖摩擦、质量（25–35 kg）、PD 增益、电机摩擦、0–20 ms 控制延迟。
 
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
+
 ## 实验与评测
 
 - **生成器对比（Table III）**：CMG FID **0.5283** / $\mathcal L_{rec}$ **0.1556**，优于 GMP 的 0.6637 / 0.2514。
 - **策略对比（Table IV）**：RuN 在自然性（FID **0.8753**）与模仿误差（$E_{qpos}$ **3.8321**、$E_{qvel}$ **36.782**）上全面最优；Humanoid-Gym 的 $E_{vel}$ 略低（0.2732 vs 0.2873）但 FID 高达 3.8654（动作极不自然）——RuN 在任务与风格间取得最佳平衡；学习曲线显示收敛更快、终回报更高。
 - **消融（Table V）**：w/o CMG → 自然性崩（FID 2.66）但速度跟踪反而略好（过优化任务）；w/o Residual（改直接跟踪，类 GMP）与 w/o AAC 全面退化；去 $r^{qpos}$ 运动质量灾难性失败（FID 4.06）；去 $r^{task}$ 任务失败（$E_{vel}$ 1.69）。
 - **真机（Q3）**：Isaac Lab 训练策略**直接部署** G1，0–2.5 m/s 全程动态平衡，加减速间走↔跑平滑切换，无可见停顿/顿挫；姿态/步频/协调性接近人类。
-
-## 源码运行时序图
-
-**不适用**（截至 2026-07-28，arXiv 论文与 Hugging Face 论文页均未给出官方代码或项目页）。可参照的同栈实现：Isaac Lab + HOVER 式重定向 + PPO（LSTM actor-critic）管线，与 [holosoma](./holosoma.md) 等 Amazon FAR 开源栈在训练侧同构（重定向 → 仿真 PPO → G1 部署）。
 
 ## 结论
 
@@ -101,13 +106,6 @@ flowchart TB
 3. **残差形式是关节目标级** — $q_{\text{target}}=q_{\text{ref}}+a_{\text{res}}$ 直接加在 PD 目标角上，真机物理可执行（区别于 [RFC](./paper-rfc-residual-force-control.md) 的仿真特权外力）。
 4. **奖励权重锚点** — imitation:task ≈ 1:2（qpos 1.0 vs lin 2.0）；去 qpos 奖励自然性即崩，说明「自然性奖励一阶、任务奖励引导」的权重排序。
 5. **部署配置锚点** — 50 Hz 控制 / 200 Hz 物理、LSTM 2×256、4090 约 8 h、DR 含 0–20 ms 延迟；是 G1 走跑任务的实用参考预算。
-
-## 常见误区或局限
-
-- **先验覆盖即能力上限**：CMG 只学了走/跑分布（数据集偏 0.5–1.5 m/s）；先验未覆盖的动作（不平地形、感知耦合）不在框架能力内——作者将不平地形与感知-控制耦合列为未来工作。
-- **任务范围窄**：仅速度命令跟踪；无全身操作、无手臂任务（对比 [ResMimic](./paper-resmimic.md) 的物体条件残差）。
-- **未开源**：截至入库日无官方代码/项目页；复现需自建 CMG + 残差管线。
-- **评估协议注意**：FID/$E_{qpos}$/$E_{qvel}$ 都在「同命令下与参考分布比较」，直接跟踪基线天然吃亏；速度跟踪误差上裸 RL（Humanoid-Gym）仍略优，引用时需说明权衡而非单方面领先。
 
 ## 与其他工作对比
 
@@ -121,7 +119,18 @@ flowchart TB
 | 真机 | G1 0–2.5 m/s | G1 搬运 4.5–5.5 kg | — | — | G1（不自然） |
 | 开源 | 未开源 | 已开源 | — | — | 已开源 |
 
-## 与其他页面的关系
+
+## 源码运行时序图
+
+**不适用**（截至 2026-07-28，arXiv 论文与 Hugging Face 论文页均未给出官方代码或项目页）。可参照的同栈实现：Isaac Lab + HOVER 式重定向 + PPO（LSTM actor-critic）管线，与 [holosoma](./holosoma.md) 等 Amazon FAR 开源栈在训练侧同构（重定向 → 仿真 PPO → G1 部署）。
+## 常见误区或局限
+
+- **先验覆盖即能力上限**：CMG 只学了走/跑分布（数据集偏 0.5–1.5 m/s）；先验未覆盖的动作（不平地形、感知耦合）不在框架能力内——作者将不平地形与感知-控制耦合列为未来工作。
+- **任务范围窄**：仅速度命令跟踪；无全身操作、无手臂任务（对比 [ResMimic](./paper-resmimic.md) 的物体条件残差）。
+- **未开源**：截至入库日无官方代码/项目页；复现需自建 CMG + 残差管线。
+- **评估协议注意**：FID/$E_{qpos}$/$E_{qvel}$ 都在「同命令下与参考分布比较」，直接跟踪基线天然吃亏；速度跟踪误差上裸 RL（Humanoid-Gym）仍略优，引用时需说明权衡而非单方面领先。
+
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-05-locomotion](../overview/paper-notebook-category-05-locomotion.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

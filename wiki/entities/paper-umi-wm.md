@@ -1,25 +1,23 @@
 ---
 type: entity
 project_id: umi-wm
-tags:
-  - paper
-  - world-model
-  - adaptation
+tags: [paper, world-model, adaptation]
 status: complete
-updated: 2026-11-01
+updated: 2026-12-10
 arxiv: "2610.23913"
-project: https://www.lv-lab.org/umi-wm/
+project: "https://www.lv-lab.org/umi-wm/"
+summary: "UMI-WM（arXiv:2610.23913）：UMI-WM分别注入左右手动作，再用共享信息令牌协调双腕画面；以逆动力学评估动作跟随，蒸馏减少生成步骤，但视频逼真和动作可靠仍需分开看。"
+original: ../../sources/papers/umi_wm_arxiv_2610_23913.md
+sources:
+  - ../../sources/papers/umi_wm_arxiv_2610_23913.md
+  - ../../sources/sites/umi-wm.md
+  - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
 related:
   - ../concepts/world-action-models.md
   - ../methods/generative-world-models.md
   - ../methods/vla.md
   - ../tasks/bimanual-manipulation.md
   - ../overview/embodied-station-2026-11-01-56-papers-technology-map.md
-sources:
-  - ../../sources/papers/umi_wm_arxiv_2610_23913.md
-  - ../../sources/sites/umi-wm.md
-  - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
-summary: "UMI-WM（arXiv:2610.23913）：UMI-WM分别注入左右手动作，再用共享信息令牌协调双腕画面；以逆动力学评估动作跟随，蒸馏减少生成步骤，但视频逼真和动作可靠仍需分开看。"
 ---
 
 # UMI-WM（arXiv:2610.23913）
@@ -72,9 +70,9 @@ flowchart TD
 | **要点** | UMI-WM分别注入左右手动作，再用共享信息令牌协调双腕画面；以逆动力学评估动作跟随，蒸馏减少生成步骤，但视频逼真和动作可靠仍需分开看。 |
 | **文内指标** | 公众号未给具体数字，本页不引用。 |
 
-## 源码运行时序图
+## 工程实践
 
-**不适用（项目页未列 GitHub）** — 项目页 HTTP 200，未见 GitHub 链接或 coming soon 字样。 不编造运行脚本；代码公开后再补。
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 实验与评测
 
@@ -93,6 +91,14 @@ flowchart TD
 2. 核心机制：UMI-WM分别注入左右手动作，再用共享信息令牌协调双腕画面；以逆动力学评估动作跟随，蒸馏减少生成步骤，但视频逼真和动作可靠仍需分开看。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+
+## 源码运行时序图
+
+**不适用（项目页未列 GitHub）** — 项目页 HTTP 200，未见 GitHub 链接或 coming soon 字样。 不编造运行脚本；代码公开后再补。
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [world-action-models](../concepts/world-action-models.md)
@@ -107,6 +113,7 @@ flowchart TD
 - [wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md](../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md)
 - [arXiv:2610.23913](https://arxiv.org/abs/2610.23913)
 - [arXiv PDF](https://arxiv.org/pdf/2610.23913)：已通读方法部分（实验与附录以略读为准）：§3 数据与处理流水线，§4 UMI-WM 动作条件、多视图建模与因果生成、IDM 与 BAF，§5 实验设置，附录 B.3 训练与蒸馏
+- [umi-wm](../../sources/sites/umi-wm.md)
 
 ## 推荐继续阅读
 

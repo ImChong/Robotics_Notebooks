@@ -1,10 +1,35 @@
 ---
 type: entity
-tags: [paper, vgi, agi, vision-foundation-model, world-models, spatial-ai, embodiment, generative-video, survey, aist, oxford, openai, cambridge, google-deepmind, cmu, harvard, stanford, princeton, nyu, imperial-college]
+tags:
+  - paper
+  - vgi
+  - agi
+  - vision-foundation-model
+  - world-models
+  - spatial-ai
+  - embodiment
+  - generative-video
+  - survey
+  - aist
+  - oxford
+  - openai
+  - cambridge
+  - google-deepmind
+  - cmu
+  - harvard
+  - stanford
+  - princeton
+  - nyu
+  - imperial-college
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2608.25924"
 venue: "arXiv preprint (CVPR 2026 VGI Workshop white paper)"
+summary: "Visual General Intelligence 白皮书（arXiv:2608.25924）：CVPR 2026 VGI 工作坊十篇立场合集，把视觉通才智能写成「从视觉经验涌现智能」的研究议程，而不是更准的分类器或挂在 LLM 上的视觉编码器；对机器人读者，价值在于把视频生成基座、具身闭环、Spatial AI 与物理结构可编辑性从语言中介 VLA 路径里拆出来。"
+original: ../../sources/papers/vgi_white_paper_arxiv_2608_25924.md
+sources:
+  - ../../sources/papers/vgi_white_paper_arxiv_2608_25924.md
+  - ../../sources/sites/cvpr2026-vgi-workshop.md
 related:
   - ./paper-from-agi-to-asi.md
   - ../methods/generative-world-models.md
@@ -14,10 +39,6 @@ related:
   - ../comparisons/vlm-vln-vla-vlx-world-model-taxonomy.md
   - ./paper-worldscore.md
   - ../methods/vla.md
-sources:
-  - ../../sources/papers/vgi_white_paper_arxiv_2608_25924.md
-  - ../../sources/sites/cvpr2026-vgi-workshop.md
-summary: "Visual General Intelligence 白皮书（arXiv:2608.25924）：CVPR 2026 VGI 工作坊十篇立场合集，把视觉通才智能写成「从视觉经验涌现智能」的研究议程，而不是更准的分类器或挂在 LLM 上的视觉编码器；对机器人读者，价值在于把视频生成基座、具身闭环、Spatial AI 与物理结构可编辑性从语言中介 VLA 路径里拆出来。"
 ---
 
 # Visual General Intelligence（视觉通才智能白皮书）
@@ -46,16 +67,6 @@ summary: "Visual General Intelligence 白皮书（arXiv:2608.25924）：CVPR 202
 - **足式机器人仍大量「闭眼」：** Ramanan 指出多数腿式 / 人形演示仍是 **本体感觉盲策略**；视觉因维度高、延迟大而被工程上回避。白皮书把它写成研究欠账，而不是既成事实。
 - **Spatial AI 与持续学习是部署约束：** Davison 强调持久可修订表征、实时算力与硬件图结构；Asano / Du 强调预训练后冻结不够。这对应真机 fleet 必须 **在线改世界模型** 的现实，而不是再训一个更大的 VLA。
 - **评测要从榜单转向可干预性：** 创造性、无 GT 科学验证、主动看哪里、编辑/仿真/动作——比 ImageNet 式静态任务更接近开放世界机器人。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 产业技术综合研究所（AIST，FRONTia / METI / NEDO / JST ASPIRE）；牛津大学 Visual Geometry Group；OpenAI；剑桥大学；谷歌 DeepMind；卡内基梅隆大学；纽约大学；帝国理工学院；哈佛大学；斯坦福大学；普林斯顿大学 等 |
-| **类型** | 多作者立场白皮书，非新算法 / 非新基准 |
-| **工作坊** | CVPR 2026 Workshop on Visual General Intelligence（2026-06-03） |
-| **开源** | **确认未开源** — 无可运行训练/推理代码；工作坊页仅 slides 与 poster |
-| **源码运行时序图** | **不适用**（立场白皮书，无官方实现） |
 
 ## 流程总览：从视觉经验到 VGI 的互补路径
 
@@ -127,10 +138,6 @@ flowchart TB
 
 应恢复的五类结构：**实体**（物体/部件层次）、**内禀**（几何、材质、关节限位、质量/摩擦）、**外禀**（位姿、光照、相机）、**关系**（支撑、包含、传动）、**动力学**（谁对谁做什么会怎样）。离散关系宜写成程序或词，连续外观宜留在嵌入里；Scene Language 是一个具体实例。编码 agent 若能写–跑–对照图像/运动，就把「结构」变成可自动校验的目标——但目前仍重度依赖人类先验，先验撤走即退化。
 
-## 源码运行时序图
-
-**不适用。** 本页对应资料是 CVPR 工作坊立场白皮书：工作坊页与 PDF 均无训练、推理或部署入口，无可对齐的官方仓库模块。
-
 ## 工程实践
 
 对机器人读者，这份白皮书的「用法」是 **对照清单**，不是超参表：
@@ -145,6 +152,16 @@ flowchart TB
 | 评测集 | 除成功率外，是否测多种可行计划、主动换视角、部署后适应、无 GT 时的物理一致性？ |
 
 **关键调试指标（概念层，非论文数字）：** 同一请求下计划的结构多样性；重访同一房间时的几何一致性；对场景做「拉开门 / 推倒堆」时预测是否随关节轴/质量改变；冻结预训练后遇到新透明物体是否能局部更新。
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 产业技术综合研究所（AIST，FRONTia / METI / NEDO / JST ASPIRE）；牛津大学 Visual Geometry Group；OpenAI；剑桥大学；谷歌 DeepMind；卡内基梅隆大学；纽约大学；帝国理工学院；哈佛大学；斯坦福大学；普林斯顿大学 等 |
+| **类型** | 多作者立场白皮书，非新算法 / 非新基准 |
+| **工作坊** | CVPR 2026 Workshop on Visual General Intelligence（2026-06-03） |
+| **开源** | **确认未开源** — 无可运行训练/推理代码；工作坊页仅 slides 与 poster |
+| **源码运行时序图** | **不适用**（立场白皮书，无官方实现） |
 
 ## 评测与研究议程
 
@@ -181,6 +198,10 @@ flowchart TB
 5. **多数腿式演示仍是盲策略** — 这被写成视觉研究的欠账：高维视觉被工程回避，不等于视觉对机器人不重要。
 6. **使用边界：** 十篇立场故意不统一；文中引用的 Veo 3 / SILVR 等能力是各作者先前工作，不是本白皮书的新实验。
 
+
+## 源码运行时序图
+
+**不适用。** 本页对应资料是 CVPR 工作坊立场白皮书：工作坊页与 PDF 均无训练、推理或部署入口，无可对齐的官方仓库模块。
 ## 局限与风险
 
 - **不是方法论文：** 无新损失、无新 SOTA、无统一基准；不能当选型白皮书里的「已验证配方」。

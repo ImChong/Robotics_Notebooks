@@ -1,4 +1,6 @@
 # Closing Sim-to-Real Gap for Heavy-loaded Humanoid Agile Motion Skills via Differentiable Simulation
+- **核对范围：** 已通读仓库本地原始抓取正文（sources/raw/wechat_humanoid_rl_42_survey_2026-05-26.md），核对原文架构与结论。
+- **通读：** 已完成
 
 > 来源归档（ingest · 人形 RL 身体系统栈 42 篇 · 第 39/42）
 

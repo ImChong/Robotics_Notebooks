@@ -1,22 +1,22 @@
 ---
 type: entity
-tags: [paper, robotics, robot-design, mujoco, sim-to-real, benchmark, coding-agent]
-institutions: [mit]
-status: complete
-updated: 2026-12-08
-arxiv: "2611.23855"
 project_id: mit-robobuilder-agentic-co-design
-project: https://ghadinehme.com/robobuilder.github.io/
-code: https://github.com/ghadinehme/RoboBuilder
+tags: [paper, robotics, robot-design, mujoco, sim-to-real, benchmark, coding-agent]
+status: complete
+updated: 2026-12-10
+arxiv: "2611.23855"
+project: "https://ghadinehme.com/robobuilder.github.io/"
+code: "https://github.com/ghadinehme/RoboBuilder"
 summary: "MIT RoboBuilder 让编程智能体从标准零件和可选打印件共同设计机器人结构与开环电机程序，通过校准的 MuJoCo 仿真筛选，再用人工搭建后的真实失败录像指导改型。"
-original:
-  - ../../sources/papers/robobuilder_agentic_co_design_arxiv_2611_23855.md
+original: ../../sources/papers/robobuilder_agentic_co_design_arxiv_2611_23855.md
 sources:
   - ../../sources/papers/robobuilder_agentic_co_design_arxiv_2611_23855.md
 related:
   - ../methods/parametric-cad-workflow.md
   - ../methods/coding-agent-verification-loops.md
   - ./paper-draft-parametric-robot-design.md
+institutions:
+  - mit
 ---
 
 # RoboBuilder: Agentic Robot Co-Design with Real-world Video Feedback in the Loop · 用真机视频反馈迭代机器人软硬件协同设计
@@ -56,6 +56,27 @@ flowchart TD
   G --> C
 ```
 
+## 工程实践
+
+本地从仓库参考结果运行 `score` 重算四个总分（76.4、57.6、55.1、44.3）；`task ramp 1` 返回任务定义，`validate` 接受作者斜坡设计（29 件、379.89 g，无严重审查项）。这三项是 CPU 静态检查和离线重计分，没有运行 MuJoCo、生成新设计或实物复测。
+
+### 源码运行时序图
+
+官方仓库 `ghadinehme/RoboBuilder` 提供基准运行与评测脚本 `scripts/run_reference_agents.sh`、`robobuilder/agent_cli.py` 与 `real_world/controller/launch.sh`（检出入口符号 `call, main, load_params`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as scripts/run_reference_agents.sh
+    participant HARN as robobuilder/agent_cli.py
+    participant AGT as real_world/controller/launch.sh
+    participant MET as numpy
+    RUN->>HARN: Load benchmark manifest and task suite via call
+    HARN->>AGT: Dispatch task observation and query main
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
+
 ## 源码运行时序
 
 在 [官方代码固定版本](https://github.com/ghadinehme/RoboBuilder/tree/5d8ebfc07a7e99ed870d1777f53cd2ef59fec84a)，`robobuilder.cli:main` 的 `check` 调用 `simulate.verdict`；单次 `simulate` 不是正式通过判定。普通仿真子进程入口是 `robobuilder.sim.run`，带打印件规格时走 `robobuilder.printed.sim`。正式判定要求无严重设计审查问题，且普通、两次初始扰动仿真都通过。
@@ -86,10 +107,6 @@ sequenceDiagram
 | 已通过仿真的方案在真机上通过 | 校准仿真器后，三个难度合计 57/86（66%）；难度 1、2 合计为 73%，不等于单次试验成功率 |
 | 同一障碍的改型复测 | 难度 1、2 的失败方案从 18 个降至 5 个，减少 72%；对应真机通过率 73% → 93% |
 | 单机与对照 | 同一机体最多跨过 10 种一级障碍中的 6 种；给定预算的全库存搜索对照难以找到编程智能体生成的机构，不能外推到所有优化算法 |
-
-## 工程实践
-
-本地从仓库参考结果运行 `score` 重算四个总分（76.4、57.6、55.1、44.3）；`task ramp 1` 返回任务定义，`validate` 接受作者斜坡设计（29 件、379.89 g，无严重审查项）。这三项是 CPU 静态检查和离线重计分，没有运行 MuJoCo、生成新设计或实物复测。
 
 ## 局限与结论
 

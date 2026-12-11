@@ -1,18 +1,16 @@
 ---
 type: entity
 project_id: rsijudge-criteria-exposure
-tags:
-  - paper
-  - benchmark
-  - evaluation
-  - self-improvement
-  - coding-agent
-  - peking-university
+tags: [paper, benchmark, evaluation, self-improvement, coding-agent, peking-university]
 status: complete
-updated: 2026-11-09
+updated: 2026-12-10
 arxiv: "2611.08318"
-code: https://github.com/DAGroup-PKU/PyRUA-Lean/tree/RSIJudge
-project: https://dagroup-pku.github.io/PyRUA-Lean/RSIJudge/
+project: "https://dagroup-pku.github.io/PyRUA-Lean/RSIJudge/"
+code: "https://github.com/DAGroup-PKU/PyRUA-Lean/tree/RSIJudge"
+summary: "RSIJudge（arXiv:2611.08318，北京大学）：同一自我改进循环只切换学习者能否读基准判据（Criteria Exposure）。读判据在原判据下 51.6% 对 27.8%，换成只验证指令所述内容的判据后 45.0% 对 47.2%，迁移到新任务也无额外收益；结论来自 RoboDojo 受控仿真。"
+original: ../../sources/papers/rsijudge_arxiv_2611_08318.md
+sources:
+  - ../../sources/papers/rsijudge_arxiv_2611_08318.md
 related:
   - ../entities/robodojo.md
   - ../entities/paper-embodied-evo-coding-agent.md
@@ -25,11 +23,6 @@ related:
   - ../concepts/ai-agent-evaluation.md
   - ../concepts/reward-design.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
-sources:
-  - ../../sources/papers/rsijudge_arxiv_2611_08318.md
-original:
-  - ../../sources/papers/rsijudge_arxiv_2611_08318.md
-summary: "RSIJudge（arXiv:2611.08318，北京大学）：同一自我改进循环只切换学习者能否读基准判据（Criteria Exposure）。读判据在原判据下 51.6% 对 27.8%，换成只验证指令所述内容的判据后 45.0% 对 47.2%，迁移到新任务也无额外收益；结论来自 RoboDojo 受控仿真。"
 ---
 
 # RSIJudge：学到的是任务还是判据（arXiv:2611.08318）
@@ -98,6 +91,30 @@ flowchart TD
 - 判据受限：判据与指令要求的成功在某些轨迹上不一致（§3.2）。RoboDojo 42 个任务人工逐个审查，19 个不一致，加 solve_equation（判据有 bug）共 20 个、26 个变体；33 个任务要求双臂回 home，而只有 5 条指令要求复位（附录 B）。类型名为作者自拟，最常见为隐藏规则与硬阈值。
 - C^faith：只改 `run_reward` 与 `get_score`，不改指令、不动原仓库；两套判据对同一回合独立判定，所有结论翻转的回合人工检查，作者称未发现新判据误判（§3.3，附录 C 表 6）。
 
+## 工程实践
+
+- **做评测时：** 论文建议学习者只拿真实机器人会拿到的反馈（成败），并让基准判据只验证指令所述内容；基准最好在指令中写明判据验证的计数、顺序、终态、双臂复位，并发布带版本的判据以及与指令的对照（§4.1.2）。
+- **复现入口：** 代码在 PyRUA-Lean 仓库的 RSIJudge 分支，README 列出循环（`pyrualean.learn`）、`faithful_criteria/`（C^faith 覆盖层与双判据）、`eval/`、`transfer/` 与 `configs/`；依赖 RoboDojo 指定提交、Isaac Sim 5.1.0、Isaac Lab 0.54.3、约 45 GB 显存的 GPU、SAM 3，以及一个执行者模型端点和 Claude Code。本页只静态阅读了 README，未运行代码。
+- **读懂数字时：** 附录 D 表 7 给出逐任务的双判据计数，判据受限任务的汇总数字受少数任务驱动（如 press_by_number：w/ CE 20 回合在 C^orig 下成功、C^faith 下 0；w/o CE 相反 19 回合只在 C^faith 下成功；swap_blocks 与 make_kong 也呈极端分化），引用均值前建议同时看逐任务表。这是本页对表 7 的读法，不是论文结论。
+- 与本库其他 PyRUA / 编码智能体论文的对照见 [PyRUA-Real](../entities/paper-pyrua-real.md)（同一执行者框架家族）与 [EmbodiedEvo](../entities/paper-embodied-evo-coding-agent.md)（论文 §2 称其为最近的对照消融：任务描述对「描述加 wiki」，但两组都用原判据评分）。
+
+### 源码运行时序图
+
+官方仓库 `DAGroup-PKU/PyRUA-Lean`（`RSIJudge` 分支） 提供模型推理/评测/部署入口 `src/xpolicylab_adapter/setup_eval_env_client.sh`、`eval/libero/run_env.sh` 与 `eval/robocasa/run_env.sh`。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as src/xpolicylab_adapter/setup_eval_env_client.sh
+    participant SRV as eval/libero/run_env.sh
+    participant MOD as eval/robocasa/run_env.sh
+    participant ROB as Checkpoint/Output
+    CLI->>SRV: Start policy runner via run
+    ROB->>SRV: Send multi-view image, state, and task instruction
+    SRV->>MOD: Forward world/action model CoreModule
+    MOD-->>ROB: Return denoised / decoded action chunk for closed-loop step
+```
+
 ## 评测与结果（均为论文数字）
 
 | 实验 | 结果（出处） |
@@ -115,13 +132,6 @@ flowchart TD
 - 暴露只在判据比指令多要求、且失败回合不会暴露这条规则时有用：build_tower 的剩余积木会暴露规则，两种设置都 20/20；press_by_number 的按键协议不会暴露，w/o CE 学习者从未发现（§4.1.1）。
 - w/ CE 的记忆条目用判据的语言写经验，55 条中 19 条引用判据代码，w/o CE 的 53 条无一引用；w/o CE 学习者需要找物理原因，如把空夹爪失败归因于 KEEP 让半张夹爪重新合上（附录 F，图 7）。
 - 迁移：相同数字的抓取条目，w/o CE 蒸馏库让空夹爪移动传 OPEN 的比例为 91%，w/ CE 蒸馏库为 3%（空库 35%）；solve_equation 解出 19/20 对 14/20、15/20；insert_tubes 上 w/ CE 蒸馏库把 500 个动作里的 116 个花在重新测量，解出 6/20 对 12/20、11/20（附录 H，表 9，图 7）。
-
-## 工程实践
-
-- **做评测时：** 论文建议学习者只拿真实机器人会拿到的反馈（成败），并让基准判据只验证指令所述内容；基准最好在指令中写明判据验证的计数、顺序、终态、双臂复位，并发布带版本的判据以及与指令的对照（§4.1.2）。
-- **复现入口：** 代码在 PyRUA-Lean 仓库的 RSIJudge 分支，README 列出循环（`pyrualean.learn`）、`faithful_criteria/`（C^faith 覆盖层与双判据）、`eval/`、`transfer/` 与 `configs/`；依赖 RoboDojo 指定提交、Isaac Sim 5.1.0、Isaac Lab 0.54.3、约 45 GB 显存的 GPU、SAM 3，以及一个执行者模型端点和 Claude Code。本页只静态阅读了 README，未运行代码。
-- **读懂数字时：** 附录 D 表 7 给出逐任务的双判据计数，判据受限任务的汇总数字受少数任务驱动（如 press_by_number：w/ CE 20 回合在 C^orig 下成功、C^faith 下 0；w/o CE 相反 19 回合只在 C^faith 下成功；swap_blocks 与 make_kong 也呈极端分化），引用均值前建议同时看逐任务表。这是本页对表 7 的读法，不是论文结论。
-- 与本库其他 PyRUA / 编码智能体论文的对照见 [PyRUA-Real](../entities/paper-pyrua-real.md)（同一执行者框架家族）与 [EmbodiedEvo](../entities/paper-embodied-evo-coding-agent.md)（论文 §2 称其为最近的对照消融：任务描述对「描述加 wiki」，但两组都用原判据评分）。
 
 ## 与其他工作对比
 

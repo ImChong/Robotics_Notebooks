@@ -1,12 +1,15 @@
 ---
 type: entity
-title: "H-TRIP"
 project_id: htrip-distance-index
-arxiv: "2611.08139"
 tags: [paper, multi-robot, exploration, navigation, shortest-path]
 status: complete
-updated: 2026-11-09
-code: https://github.com/ozaslan/htrip
+updated: 2026-12-10
+arxiv: "2611.08139"
+code: "https://github.com/ozaslan/htrip"
+summary: "H-TRIP（arXiv:2611.08139）：面向单调增长二维占据栅格的精确多对多测地距离索引，固定边界端口分层瓦片加 min-plus 秩一更新，一次批量查询填满机器人与前沿视点的 k×k 距离矩阵；仅仿真，非学习方法。"
+original: ../../sources/papers/htrip-distance-index_arxiv_2611_08139.md
+sources:
+  - ../../sources/papers/htrip-distance-index_arxiv_2611_08139.md
 related:
   - ../methods/a-star.md
   - ../comparisons/robot-path-planning-five-paradigms-taxonomy.md
@@ -14,11 +17,7 @@ related:
   - ./paper-gpu-resident-multi-robot-inspection.md
   - ./paper-situation-aware-frontier-quadruped-sar.md
   - ./robot-explorer.md
-sources:
-  - ../../sources/papers/htrip-distance-index_arxiv_2611_08139.md
-original:
-  - ../../sources/papers/htrip-distance-index_arxiv_2611_08139.md
-summary: "H-TRIP（arXiv:2611.08139）：面向单调增长二维占据栅格的精确多对多测地距离索引，固定边界端口分层瓦片加 min-plus 秩一更新，一次批量查询填满机器人与前沿视点的 k×k 距离矩阵；仅仿真，非学习方法。"
+title: H-TRIP
 ---
 
 # H-TRIP: Exact Many-to-Many Distance Index for Multi-Robot Exploration
@@ -71,6 +70,31 @@ flowchart TD
 - **查询（§V-C，算法 2）：** 先取到叶边界的距离，逐层提升，在公共祖先的接口闭包上相会；同叶点对还需与叶内闭包取最小，因为最短路可能离开叶再回来。
 - **精确性（§V-D）：** 引理 1、定理 1、定理 2 分别保证秩一更新、单调更新后闭包、批量查询结果均精确。论文把证明写成 Justification 段落，要点是「旧最短路的前后缀 + 新边」与「真实路径可压缩成接口上的等长游走」。
 
+## 工程实践
+
+- **适用条件：** 栅格只增不减，机器人与前沿点数 k 为数十且空间分散，地图规模较大。作者（§VI-B）称收益与工作负载相关，视点分散时才能复用提升。
+- **何时不划算（表 III，§V-C）：** 孤立点对查询可能慢于单次 BFS。街道图上 k=2 时 M5、M6 约为 0.1× 量级（0.12×、0.10×），k=256 时优势缩小到 1.8×–2.6×（街道图 M2/M5/M6）。
+- **参数：** b 与 g 因图而异（表 I：b 取 8、16、32，g 均为 2）。§VI-D 称 M5 上更大的叶使加速比下降（4.20× 对 3.35×）。
+- **实现细节（§VI-A）：** 双缓冲让更新不阻塞查询，距离存 uint16（INF=60000），AVX2 内核。仓库为 C++20 库（README 自述，未运行未核对源码）。
+- **与规划器的衔接（§I、§III-B）：** 分配读 D 的机器人-前沿块，tour 读前沿-前沿块；非单位权或运动学项由规划器另加，非单位权时基线改 Dijkstra（§III-A）。
+
+### 源码运行时序图
+
+官方仓库 `ozaslan/htrip` 提供基准运行与评测脚本 `scripts/run_closed_loop.sh`、`apps/run_multi_robot_sim.cpp` 与 `scripts/run_manuscript_benchmarks.sh`（检出入口符号 `printUsage`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as scripts/run_closed_loop.sh
+    participant HARN as apps/run_multi_robot_sim.cpp
+    participant AGT as scripts/run_manuscript_benchmarks.sh
+    participant MET as Checkpoint/Output
+    RUN->>HARN: Load benchmark manifest and task suite via printUsage
+    HARN->>AGT: Dispatch task observation and query CoreModule
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
+
 ## 关键结果（作者报告，均为仿真）
 
 | 场景 | 结果 | 出处 |
@@ -82,14 +106,6 @@ flowchart TD
 | 单格开口更新 | M1 同叶 m=1：0.042 ms，对比 k×BFS 重填 34.6 ms | 表 IV |
 | 批量开口更新 | M1 同叶 m=16 为 74.8 ms，高于 k×BFS 重填 33.3 ms；M1 多叶 m=64 为 242 ms，对比 36.2 ms | 表 IV |
 
-## 工程实践
-
-- **适用条件：** 栅格只增不减，机器人与前沿点数 k 为数十且空间分散，地图规模较大。作者（§VI-B）称收益与工作负载相关，视点分散时才能复用提升。
-- **何时不划算（表 III，§V-C）：** 孤立点对查询可能慢于单次 BFS。街道图上 k=2 时 M5、M6 约为 0.1× 量级（0.12×、0.10×），k=256 时优势缩小到 1.8×–2.6×（街道图 M2/M5/M6）。
-- **参数：** b 与 g 因图而异（表 I：b 取 8、16、32，g 均为 2）。§VI-D 称 M5 上更大的叶使加速比下降（4.20× 对 3.35×）。
-- **实现细节（§VI-A）：** 双缓冲让更新不阻塞查询，距离存 uint16（INF=60000），AVX2 内核。仓库为 C++20 库（README 自述，未运行未核对源码）。
-- **与规划器的衔接（§I、§III-B）：** 分配读 D 的机器人-前沿块，tour 读前沿-前沿块；非单位权或运动学项由规划器另加，非单位权时基线改 Dijkstra（§III-A）。
-
 ## 结论
 
 **H-TRIP 是一个在「单调增长二维栅格 + 数十个分散视点」条件下有效的精确距离后端，证据全部来自仿真的距离矩阵填充耗时，不是探索效果的证明。**
@@ -99,6 +115,15 @@ flowchart TD
 3. 次要成本不可忽略：索引最高 3175 MB、构建 79.9 s、回本需 158 批（表 II）；批量开口更新可能慢于 k×BFS 重填（表 IV）。
 4. k 很小或孤立点对查询时不划算（表 III，k=2 约 0.1×）；用前先估计自己规划周期里的 k 与视点分布。
 5. 部署读法：只支持插入式变化（自由变障碍需重建）；对探索完成时间、路径长度的影响论文未量化，需在自己的规划器里端到端测。
+
+## 与其他工作对比
+
+| 对照 | 读法 |
+|------|------|
+| HPA*（[9]）与 HiTi（[10]） | 作者（§II）称 HPA* 返回近似最优路径，HiTi 最接近，但 H-TRIP 在线几何固定端口并用秩一更新 |
+| D* Lite、LPA*（[7][8]） | 单源增量重规划，每个源要一份搜索状态；H-TRIP 维护一个共享层次度量 |
+| Demetrescu 与 Italiano（[18]） | 完全动态精确 APSP；H-TRIP 只做插入，查询为批量 k×k |
+| 道路网络多对多（[16][17]） | 拓扑已知，H-TRIP 针对拓扑在线增长 |
 
 ## 局限
 
@@ -116,15 +141,6 @@ flowchart TD
 - **更新慢的情形不少：** 表 IV 中 m=16、m=64 的批量开口更新都慢于重填 k×BFS（M1），探索中此类批次占比只在图 5 以更新时间对揭示格数的散点呈现，未给出总耗时分解。
 - **证明：** 定理 1/2 的论证简短，本页未独立验证。
 - **加速幅度写法：** 摘要的「最多两个数量级」主要来自迷宫 M3 的 82.6×–235×（表 II、III），街道图上为约 7×–25×（表 II、III）。
-
-## 与其他工作对比
-
-| 对照 | 读法 |
-|------|------|
-| HPA*（[9]）与 HiTi（[10]） | 作者（§II）称 HPA* 返回近似最优路径，HiTi 最接近，但 H-TRIP 在线几何固定端口并用秩一更新 |
-| D* Lite、LPA*（[7][8]） | 单源增量重规划，每个源要一份搜索状态；H-TRIP 维护一个共享层次度量 |
-| Demetrescu 与 Italiano（[18]） | 完全动态精确 APSP；H-TRIP 只做插入，查询为批量 k×k |
-| 道路网络多对多（[16][17]） | 拓扑已知，H-TRIP 针对拓扑在线增长 |
 
 ## 关联页面
 

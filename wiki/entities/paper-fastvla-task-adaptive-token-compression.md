@@ -1,24 +1,29 @@
 ---
 type: entity
+project_id: fastvla
 tags: [paper, vla, token-compression, inference-efficiency, training-free, libero, openvla-oft]
 status: complete
-updated: 2026-10-22
-project_id: fastvla
+updated: 2026-12-10
 arxiv: "2610.22146"
-code: https://github.com/jiuyixu25/FastVLA
+code: "https://github.com/jiuyixu25/FastVLA"
+summary: "FastVLA（arXiv:2610.22146）：免训练、任务感知、随时间自适应的视觉 token 压缩，用任务到视觉的注意力打分并按步设定压缩率，降低 VLA 推理延迟；官方仓库含 LIBERO 评测与部署脚本（WACV 2027，据公众号）。"
+original: ../../sources/papers/fastvla_arxiv_2610_22146.md
+sources:
+  - ../../sources/papers/fastvla_arxiv_2610_22146.md
+  - ../../sources/raw/wechat_senlanke_manipulation_33_papers_2026-10-12_16.md
 related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../concepts/simulation-evaluation-infrastructure.md
-sources:
-  - ../../sources/papers/fastvla_arxiv_2610_22146.md
-  - ../../sources/raw/wechat_senlanke_manipulation_33_papers_2026-10-12_16.md
-summary: "FastVLA（arXiv:2610.22146）：免训练、任务感知、随时间自适应的视觉 token 压缩，用任务到视觉的注意力打分并按步设定压缩率，降低 VLA 推理延迟；官方仓库含 LIBERO 评测与部署脚本（WACV 2027，据公众号）。"
 ---
 
 # FastVLA：任务条件与时间自适应的视觉 Token 压缩
 
 **FastVLA 在 VLA 推理时按任务与当前步的视觉信息删减视觉 token，不训练、不缓存，目标是在闭环控制中降低动作生成延迟。**
+
+## 一句话定义
+
+**FastVLA：任务条件与时间自适应的视觉 Token 压缩**：FastVLA（arXiv:2610.22146）：免训练、任务感知、随时间自适应的视觉 token 压缩，用任务到视觉的注意力打分并按步设定压缩率，降低 VLA 推理延迟；官方仓库含 LIBERO 评测与部署脚本（WACV 2027，据公众号）。
 
 ## 英文缩写速查
 
@@ -31,16 +36,6 @@ summary: "FastVLA（arXiv:2610.22146）：免训练、任务感知、随时间�
 ## 为什么重要
 
 高分辨率、多视角图像会被编码成数百个视觉 token，主导 Transformer 的计算与延迟。摘要指出，这类压缩在 VLA 中有两个难点：决定动作的 token 由任务决定，而非通用显著性；且每一步需要保留的 token 数量变化很大。FastVLA 针对这两点设计在线压缩。
-
-## 核心信息
-
-| 项目 | 内容 |
-|------|------|
-| arXiv | [2610.22146](https://arxiv.org/abs/2610.22146) |
-| 作者 | Jiuyi Xu, Chengyuan Qian, Zhengzhong Tu, Yang Sui, Yangming Shi（arXiv 作者列表） |
-| 机构 | 未核实（摘要页未列） |
-| 会议 | 据公众号转述：WACV 2027 接收 |
-| 开源状态 | **已开源**（2026-10-21 核查：arXiv 摘要页链接 github.com/jiuyixu25/FastVLA 对应仓库，`git ls-remote` 可达；README 含 LIBERO 评测与部署脚本，本次未克隆运行） |
 
 ## 核心原理
 
@@ -71,6 +66,33 @@ sequenceDiagram
 ```
 
 复现路径：先用 `--fastvla_enable False` 跑未压缩基线，再对比成功率、动作预测延迟与保留 token 比例（README 说明结果写入 `experiments/logs/`）。
+
+### 源码运行时序图
+
+官方仓库 `jiuyixu25/FastVLA` 提供模型推理/评测/部署入口 `integrations/openvla/run_libero_eval_fastvla.py`、`experiments/robot/aloha/run_aloha_eval.py` 与 `experiments/robot/libero/run_libero_eval.py`（代码检出 `GenerateConfig, TaskSuite, OpenVLAServer`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as integrations/openvla/run_libero_eval_fastvla.py
+    participant SRV as experiments/robot/aloha/run_aloha_eval.py
+    participant MOD as experiments/robot/libero/run_libero_eval.py
+    participant ROB as torch
+    CLI->>SRV: Start policy runner via parse_fastvla_args
+    ROB->>SRV: Send multi-view image, state, and task instruction
+    SRV->>MOD: Forward world/action model GenerateConfig
+    MOD-->>ROB: Return denoised / decoded action chunk for closed-loop step
+```
+
+## 核心信息
+
+| 项目 | 内容 |
+|------|------|
+| arXiv | [2610.22146](https://arxiv.org/abs/2610.22146) |
+| 作者 | Jiuyi Xu, Chengyuan Qian, Zhengzhong Tu, Yang Sui, Yangming Shi（arXiv 作者列表） |
+| 机构 | 未核实（摘要页未列） |
+| 会议 | 据公众号转述：WACV 2027 接收 |
+| 开源状态 | **已开源**（2026-10-21 核查：arXiv 摘要页链接 github.com/jiuyixu25/FastVLA 对应仓库，`git ls-remote` 可达；README 含 LIBERO 评测与部署脚本，本次未克隆运行） |
 
 ## 评测与结果
 

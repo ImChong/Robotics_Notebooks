@@ -1,15 +1,14 @@
 ---
 type: entity
 project_id: embodiverse
-arxiv: "2612.04362"
-project: https://embodiverse.github.io/
-code: https://github.com/MirroS-Lab/EmbodiVerse
-status: complete
-updated: 2026-12-05
 tags: [paper, benchmark, simulation, embodied-ai]
+status: complete
+updated: 2026-12-10
+arxiv: "2612.04362"
+project: "https://embodiverse.github.io/"
+code: "https://github.com/MirroS-Lab/EmbodiVerse"
 summary: "以 143 种机器人形态、1,000 项仿真任务及部署扰动评测模型对陌生具身的适应能力。"
-original:
-  - ../../sources/papers/embodiverse_arxiv_2612_04362.md
+original: ../../sources/papers/embodiverse_arxiv_2612_04362.md
 sources:
   - ../../sources/papers/embodiverse_arxiv_2612_04362.md
 related:
@@ -52,6 +51,14 @@ flowchart LR
     F -->|结束| G["任务成功与资源统计"]
 ```
 
+## 工程实践
+
+优先从固定版本的同一项基础任务开始，锁定机器人传感和控制列表及任务超时。单独记录控制步数、仿真时长、调用资源和异常终止，再比较是否能在发现异常后恢复。不要在本地回归中以正式远程榜单结果作替代。
+
+### 源码运行时序图
+
+**不适用**：官方入口 https://github.com/MirroS-Lab/EmbodiVerse 经核查仅包含项目静态主页或占位说明，未提供可独立运行的训练/推理代码入口。
+
 ## 公开客户端运行时序
 
 ```mermaid
@@ -81,17 +88,13 @@ sequenceDiagram
 
 [具身智能体基准评测](../methods/embodied-agent-benchmarking.md) 中很多基准固定几种机器人，把任务、环境泛化作为主要变量。这里还变化了执行主体及接口，建议把名义结果、受扰结果和接口改写成本分别比较。
 
-## 工程实践
+## 结论
 
-优先从固定版本的同一项基础任务开始，锁定机器人传感和控制列表及任务超时。单独记录控制步数、仿真时长、调用资源和异常终止，再比较是否能在发现异常后恢复。不要在本地回归中以正式远程榜单结果作替代。
+最有价值的是统一测试陌生硬件与配置、感知、执行层扰动；复现时先锁定子集和终止口径，再看失效模式和资源消耗。
 
 ## 局限与风险
 
 论文仅在仿真中评测，模型推理期间物理时间暂停，个别复杂交互为启发式近似。因此高成功率不是实时控制保证、真机故障恢复凭据或安全认证。客户端的研究与评测条款也不自动覆盖第三方资产或商业使用。
-
-## 结论
-
-最有价值的是统一测试陌生硬件与配置、感知、执行层扰动；复现时先锁定子集和终止口径，再看失效模式和资源消耗。
 
 ## 关联页面
 

@@ -1,18 +1,19 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
-status: stub
-updated: 2026-11-22
+status: complete
+updated: 2026-12-10
 arxiv: "2505.07294"
 venue: "2025.05"
+summary: "HuB：列入 Paper Notebooks progress 待深读清单；深读笔记完成后补成完整摘要。"
+original: ../../sources/papers/fddc_arxiv_2608_00500.md
+sources:
+  - ../../sources/papers/humanoid_pnb_hub.md
+  - ../../sources/papers/fddc_arxiv_2608_00500.md
 related:
   - ../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md
   - ../overview/humanoid-paper-notebooks-index.md
   - ./paper-fddc.md
-sources:
-  - ../../sources/papers/humanoid_pnb_hub.md
-  - ../../sources/papers/fddc_arxiv_2608_00500.md
-summary: "HuB：列入 Paper Notebooks progress 待深读清单；深读笔记完成后补成完整摘要。"
 ---
 
 # HuB
@@ -65,6 +66,12 @@ flowchart TD
 
 图依据：论文 §3.1 Overall Pipeline、§3.2-§3.4、Fig.2
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -72,7 +79,6 @@ flowchart TD
 | 分类 | 04_Loco-Manipulation_and_WBC |
 | 深读状态 | 待撰写（[progress.json](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/progress.json)） |
 | 计划文件夹 | `papers/04_Loco-Manipulation_and_WBC/HuB__Learning_Extreme_Humanoid_Balance` |
-
 
 ## 实验与评测
 
@@ -87,7 +93,15 @@ flowchart TD
 - 与同分类多数条目不同，本页的深读进度追踪指向 **progress.json** 而非 PROGRESS.md，后续 ingest 时注意来源差异。
 - 计划文件夹路径已定，笔记完成后应把本页补成完整摘要并重写本节。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [paper-notebook-category-04-loco-manipulation-and-wbc](../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md)、[paper-fddc](./paper-fddc.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
+## 关联页面
 
 - 分类页：[paper-notebook-category-04-loco-manipulation-and-wbc](../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

@@ -1,13 +1,12 @@
 ---
 type: entity
 project_id: dynamimic-physics-informed-tracking
-arxiv: "2611.32944"
 tags: [paper, humanoid, motion-tracking, world-model, contact, anu, agibot, hkust-gz, bit]
 status: complete
-updated: 2026-11-30
+updated: 2026-12-10
+arxiv: "2611.32944"
 summary: "DynaMimic 学候选支撑连杆的接触力旋量与广义残差，用显式刚体动力学进行可微状态更新；同地形输入下改善 A3 Parkour 和 GRAIL 跟踪误差。"
-original:
-  - ../../sources/papers/dynamimic_arxiv_2611_32944.md
+original: ../../sources/papers/dynamimic_arxiv_2611_32944.md
 sources:
   - ../../sources/papers/dynamimic_arxiv_2611_32944.md
 related:
@@ -66,6 +65,10 @@ flowchart LR
 
 本图根据论文 Fig. 2 与 §3 绘制。截至 2026-11-30 未找到可核实的官方实现、权重或 A3 Parkour 下载入口，因此未附源码时序图，也未运行仿真或真机。
 
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验与评测
 
 作者每种方法、每个数据集训练一个策略，使用单张 H800。下表是论文表 1、3、4 的**世界坐标** MPJPE；地形行与同地形输入的基线比较。
@@ -83,16 +86,16 @@ flowchart LR
 
 [SuperMimic](./paper-supermimic.md) 的纯学习转移直接拟合状态变化；DynaMimic 将动力学方程嵌进可微模型。同地形条件化的对比才隔离出结构改动的收益：例如 A3 Parkour 的 SuperMimic 只增加高度图，就从 363.24 降到 66.15 mm。与 [Terrain Grounded Imagination](./terrain-grounded-imagination.md) 对照时，要区分人形参考动作跟踪与腿足地形运动训练。
 
-## 局限
-
-地形试验使用训练参考库和已配对的地形几何。世界模型预测误差在各自策略采样的轨迹上计算，不是用公共转移集做统一审计。结构化输出并不证明真实作用力准确，单卡实验也不能据此判断与 SuperMimic 的同目标墙钟速度孰优；真机演示不能外推到全库和任意地形。
-
 ## 结论
 
 - 把已知动力学保留在世界模型中，让网络学习不确定的接触和残差。
 - 同地形输入和同参考协议是读对照结果的前提。
 - 配套报告全局与根相对 MPJPE，避免把轨迹漂移当作局部动作误差。
 - 训练时的解析模型及 critic 不随部署策略上机。
+
+## 局限
+
+地形试验使用训练参考库和已配对的地形几何。世界模型预测误差在各自策略采样的轨迹上计算，不是用公共转移集做统一审计。结构化输出并不证明真实作用力准确，单卡实验也不能据此判断与 SuperMimic 的同目标墙钟速度孰优；真机演示不能外推到全库和任意地形。
 
 ## 关联页面
 

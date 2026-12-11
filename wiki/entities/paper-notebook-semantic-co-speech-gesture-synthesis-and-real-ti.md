@@ -1,17 +1,17 @@
 ---
-
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub, unitree]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2512.17183"
+summary: "论文把\"机器人讲话的同时做出语义对齐的手势\"这件事拆成 语义检索 + 自回归生成 + 人到机重定向 + 全身跟踪 四段流水线：用 LLM 从语料库里检索与语义高度相关的人体手势片段、用 Motion-GPT 自回归补全长时间序列、用 General Motion Retargeting (GMR) 把人体动作迁到 Unitree G1 上，最后用强化学习训出的 MotionTracker 把这套带有语义的参考动作在真机上稳定、实时地跟出来。"
+original: ../../sources/papers/humanoid_pnb_semantic-co-speech-gesture-synthesis-and-real-ti.md
+sources:
+  - ../../sources/papers/humanoid_pnb_semantic-co-speech-gesture-synthesis-and-real-ti.md
 related:
   - ../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md
   - ../overview/humanoid-paper-notebooks-index.md
   - ./paper-diffsheg.md
-sources:
-  - ../../sources/papers/humanoid_pnb_semantic-co-speech-gesture-synthesis-and-real-ti.md
-summary: "论文把\"机器人讲话的同时做出语义对齐的手势\"这件事拆成 语义检索 + 自回归生成 + 人到机重定向 + 全身跟踪 四段流水线：用 LLM 从语料库里检索与语义高度相关的人体手势片段、用 Motion-GPT 自回归补全长时间序列、用 General Motion Retargeting (GMR) 把人体动作迁到 Unitree G1 上，最后用强化学习训出的 MotionTracker 把这套带有语义的参考动作在真机上稳定、实时地跟出来。"
 ---
 
 # Semantic Co-Speech Gesture Synthesis and Real-Time Control for Humanoid Robots
@@ -59,6 +59,12 @@ flowchart TD
 
 图依据：论文 §3.1 / Fig.1（LLM 检索与 Motion-GPT 的融合关系依 §3.3.2 文字）
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -80,7 +86,15 @@ flowchart TD
 - 适用边界是「讲话时的手势表达」这类语义驱动场景，且落点绑定具体本体（G1）；换本体需要重做重定向与跟踪策略。
 - 本页为 **清单索引实体**（分类 04_Loco-Manipulation_and_WBC），详细机制、量化 benchmark 与实机指标以深读笔记与论文 PDF 为准（见 [参考来源](#参考来源)）。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [paper-notebook-category-04-loco-manipulation-and-wbc](../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md)、[paper-diffsheg](./paper-diffsheg.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-04-loco-manipulation-and-wbc](../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

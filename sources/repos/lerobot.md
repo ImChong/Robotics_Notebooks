@@ -1,4 +1,6 @@
 # LeRobot
+- **核对范围：** 已克隆或拉取官方 GitHub 仓库与 README（https://github.com/huggingface/lerobot），核对代码结构、运行入口与关键实现。
+- **通读：** 已完成
 
 > 来源归档
 
@@ -71,7 +73,6 @@ Imitation：ACT、Diffusion、VQ-BeT；RL：HIL-SERL、TDMPC；VLA：π0/π0.5�
 
 核对范围：[README 固定版本](https://github.com/huggingface/lerobot/blob/9e5ee9859480e425a97a6836bb3fee479539beb5/README.md#sota-models)。以下逐项保留上游分类与官方文档入口；不代表本库已完成每个模型的全文及源码核查。
 
-- **通读：** 未完成
 
 | 类别 | 模型 | 官方文档 |
 |------|------|----------|

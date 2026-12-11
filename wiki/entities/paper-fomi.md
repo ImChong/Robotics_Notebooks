@@ -1,11 +1,16 @@
 ---
 type: entity
+project_id: fomi
 tags: [paper, manipulation, teleoperation, force-feedback, data-collection, contact-rich, handheld-interface, robot-free, hkust, hku, robbyant, sustech]
 status: complete
-updated: 2026-12-08
-project_id: fomi
+updated: 2026-12-10
 arxiv: "2610.19839"
-project: https://robbyant-research.github.io/FOMI/
+project: "https://robbyant-research.github.io/FOMI/"
+summary: "FOMI（arXiv:2610.19839）：剪刀式机械结构直接传递交互力的手持力反馈接口，支持无机器人采集与遥操作；采集效率较 UMI +29%、较 GELLO +18%；示范训练 π0.5 真机策略；项目页已链接公开的 README 仓，尚未见实际实现。"
+original: ../../sources/papers/primary-audit-arxiv-2610.19839v1.md
+sources:
+  - ../../sources/papers/primary-audit-arxiv-2610.19839v1.md
+  - ../../sources/papers/fomi_arxiv_2610_19839.md
 related:
   - ./handumi.md
   - ./paper-umi-ft.md
@@ -14,12 +19,6 @@ related:
   - ../methods/direct-force-feedback-control.md
   - ../concepts/contact-rich-manipulation.md
   - ../tasks/teleoperation.md
-original:
-  - ../../sources/papers/primary-audit-arxiv-2610.19839v1.md
-sources:
-  - ../../sources/papers/primary-audit-arxiv-2610.19839v1.md
-  - ../../sources/papers/fomi_arxiv_2610_19839.md
-summary: "FOMI（arXiv:2610.19839）：剪刀式机械结构直接传递交互力的手持力反馈接口，支持无机器人采集与遥操作；采集效率较 UMI +29%、较 GELLO +18%；示范训练 π0.5 真机策略；项目页已链接公开的 README 仓，尚未见实际实现。"
 ---
 
 # FOMI：用于接触丰富操作示教的力反馈手持接口
@@ -45,15 +44,6 @@ summary: "FOMI（arXiv:2610.19839）：剪刀式机械结构直接传递交互�
 - **接触丰富任务的示范难采：** 擦拭、插入、开拉链等任务需要操作者根据接触力调整动作，纯视觉手持接口看不到这些力。
 - **主动力反馈代价高：** 力传感器与执行器增加硬件和控制复杂度；FOMI 用纯机械直传替代，降低成本。
 - **采集与遥操作共用一个接口：** 同一套硬件可以做无机器人采集（扩展性）和遥操作（上机验证），减少切换成本。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 香港科技大学（HKUST）；香港大学（HKU）；Robbyant（蚂蚁灵波科技）；南方科技大学（SUSTech） |
-| **平台** | 双臂 Franka 与 Flexiv 平台，Robotiq 2F-85 夹爪，腕部相机 |
-| **任务** | Pick Chip、Insert Tube、Wash Dish、Open Pouch 四项接触丰富任务 |
-| **开源** | 项目页已链接 [FOMI 仓](https://github.com/robbyant-research/FOMI/tree/01f21c8b48cc18736b83e3a9ffd0f912412bfd7e)，固定版本仅有 README；未核实 CAD、采集实现或数据下载 |
 
 ## 核心原理
 
@@ -93,6 +83,19 @@ flowchart LR
 | 标定 | 夹爪指令采用分段二次映射加方向相关偏移；论文 Table 3 比较了多种映射的 RMSE |
 | 源码运行时序图 | **未补源码时序**（作者仓仅见 README）；论文附录 D.2 提供 RTC 运行协议，不是开源实现 |
 | 开源状态 | 仓库入口公开，但当前未核实可运行代码或 CAD 下载 |
+
+### 源码运行时序图
+
+**不适用**：官方入口 https://github.com/robbyant-research/FOMI 经核查仅包含项目静态主页或占位说明，未提供可独立运行的训练/推理代码入口。
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 香港科技大学（HKUST）；香港大学（HKU）；Robbyant（蚂蚁灵波科技）；南方科技大学（SUSTech） |
+| **平台** | 双臂 Franka 与 Flexiv 平台，Robotiq 2F-85 夹爪，腕部相机 |
+| **任务** | Pick Chip、Insert Tube、Wash Dish、Open Pouch 四项接触丰富任务 |
+| **开源** | 项目页已链接 [FOMI 仓](https://github.com/robbyant-research/FOMI/tree/01f21c8b48cc18736b83e3a9ffd0f912412bfd7e)，固定版本仅有 README；未核实 CAD、采集实现或数据下载 |
 
 ## 实验与评测
 

@@ -1,10 +1,30 @@
 ---
 type: entity
-tags: [paper, humanoid-paper-notebooks, humanoid, motion-tracking, residual-learning, residual-action, ppo, unitree-g1, sim2real, long-horizon, tum, baai, tsinghua, nju, ra-l]
+tags:
+  - paper
+  - humanoid-paper-notebooks
+  - humanoid
+  - motion-tracking
+  - residual-learning
+  - residual-action
+  - ppo
+  - unitree-g1
+  - sim2real
+  - long-horizon
+  - tum
+  - baai
+  - tsinghua
+  - nju
+  - ra-l
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2509.20717"
 venue: "IEEE RA-L 2026 (accepted); arXiv v2 2026-08-03"
+summary: "RobotDancing（TUM/BAAI/XYZ Embodied AI/清华/南大，arXiv:2509.20717，IEEE RA-L 接收）：单阶段残差动作 RL 配方，策略预测参考条件残差关节目标 q^tar=q^ref+a（选择性仅髋/膝 pitch），配合分布均衡+失败优先采样；LAFAN1 八段舞蹈在 Unitree G1 零样本 21/24 成功，跨平台验证 H1/H1-2；截至入库未见官方代码。"
+original: ../../sources/papers/humanoid_pnb_robotdancing.md
+sources:
+  - ../../sources/papers/robotdancing_arxiv_2509_20717.md
+  - ../../sources/papers/humanoid_pnb_robotdancing.md
 related:
   - ../overview/paper-notebook-category-13-physics-based-animation.md
   - ../overview/humanoid-paper-notebooks-index.md
@@ -18,10 +38,6 @@ related:
   - ./paper-notebook-kungfubot-physics-based-humanoid-whole-body-cont.md
   - ./paper-notebook-run-residual-policy-for-natural-humanoid-locomot.md
   - ./paper-resmimic.md
-sources:
-  - ../../sources/papers/robotdancing_arxiv_2509_20717.md
-  - ../../sources/papers/humanoid_pnb_robotdancing.md
-summary: "RobotDancing（TUM/BAAI/XYZ Embodied AI/清华/南大，arXiv:2509.20717，IEEE RA-L 接收）：单阶段残差动作 RL 配方，策略预测参考条件残差关节目标 q^tar=q^ref+a（选择性仅髋/膝 pitch），配合分布均衡+失败优先采样；LAFAN1 八段舞蹈在 Unitree G1 零样本 21/24 成功，跨平台验证 H1/H1-2；截至入库未见官方代码。"
 ---
 
 # RobotDancing（残差动作长时程人形运动追踪，2025/2026）
@@ -54,20 +70,6 @@ RobotDancing 不让策略重合成绝对关节轨迹，而是在 retarget 参考
 - **动作表示比堆训练阶段更划算**：相对分阶段课程或测试期后处理，残差参数化把学习目标从「重演整段 motion」收成「补偿失配」——工程上更短、更可复现。
 - **选择性残差是稳定性启发式**：对所有 DoF 开残差未必更好；论文显示扩大残差权威常降局部 MPJPE，却损害完成率——掩码是鲁棒优先，不是精度最优。
 - **采样课程可迁移**：长尾舞蹈上「均匀探索底 + 分布均衡 + 失败优先」的有界混合，比单一优先采样更稳，可搬到其他长序列追踪。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 机构 | 慕尼黑工业大学（TUM）；北京智源人工智能研究院（BAAI）；XYZ Embodied AI；清华大学；南京大学 |
-| 发表 | arXiv v1 2025-09-25 → v2 2026-08-03；**IEEE RA-L 接收**（accepted 2026-08-01） |
-| 平台 | Unitree G1（主）；H1 / H1-2（跨平台） |
-| 数据 | 8 段完整 LAFAN1 舞蹈（retarget 到三形态） |
-| 动作维 | G1 / H1-2 / H1：**23 / 21 / 19**；残差索引分别为 `[0,3,6,9]` / `[1,3,7,9]` / `[2,3,7,8]`（双侧髋/膝 pitch） |
-| 控制 | 仿真 500 Hz / 策略 50 Hz；真机 Orin NX TorchScript @ 50 Hz |
-| 训练 | PPO MLP `[512,256,128]`；8192 envs；RTX 4090；终策略约 20K iter |
-| 开源 | **未见官方代码/项目页**（截至 2026-08-05）；附录提及配置文件但无公开 URL |
-| 深读笔记 | [Paper Notebooks · RobotDancing](https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/13_Physics-Based_Animation/RobotDancing__Residual-Action_RL_Enables_Robust_Long-Horizon_Motion_Tracking/RobotDancing__Residual-Action_RL_Enables_Robust_Long-Horizon_Motion_Tracking.html) |
 
 ## 流程总览
 
@@ -146,6 +148,24 @@ $r_t=r_t^{\mathrm{track}}-s_{\mathrm{pen}}(t)\,r_t^{\mathrm{reg}}$。Tracking �
 | 复现锚点 | Appendix 给出奖励 σ、PPO、DR、采样 λ 与残差索引；缺公开仓时需自建 Isaac/MuJoCo 栈 |
 | 源码运行时序图 | **不适用**（截至 2026-08-05 无官方可运行仓库） |
 
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 机构 | 慕尼黑工业大学（TUM）；北京智源人工智能研究院（BAAI）；XYZ Embodied AI；清华大学；南京大学 |
+| 发表 | arXiv v1 2025-09-25 → v2 2026-08-03；**IEEE RA-L 接收**（accepted 2026-08-01） |
+| 平台 | Unitree G1（主）；H1 / H1-2（跨平台） |
+| 数据 | 8 段完整 LAFAN1 舞蹈（retarget 到三形态） |
+| 动作维 | G1 / H1-2 / H1：**23 / 21 / 19**；残差索引分别为 `[0,3,6,9]` / `[1,3,7,9]` / `[2,3,7,8]`（双侧髋/膝 pitch） |
+| 控制 | 仿真 500 Hz / 策略 50 Hz；真机 Orin NX TorchScript @ 50 Hz |
+| 训练 | PPO MLP `[512,256,128]`；8192 envs；RTX 4090；终策略约 20K iter |
+| 开源 | **未见官方代码/项目页**（截至 2026-08-05）；附录提及配置文件但无公开 URL |
+| 深读笔记 | [Paper Notebooks · RobotDancing](https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/13_Physics-Based_Animation/RobotDancing__Residual-Action_RL_Enables_Robust_Long-Horizon_Motion_Tracking/RobotDancing__Residual-Action_RL_Enables_Robust_Long-Horizon_Motion_Tracking.html) |
+
 ## 实验与评测
 
 ### 跨动作残差对比（Table III）
@@ -182,6 +202,10 @@ SELECTIVE 相对绝对动作基线（NONE）：$E_{g\text{-}mpbpe}$ / $E_{mpbpe}
 4. **工程可读信号强** — 单阶段、统一超参、无测试期后处理、G1 21/24 零样本；但 **per-sequence** 配方不是通用 tracker。
 5. **复现边界** — 未见官方代码；H1/H1-2 硬件证据弱；失败诊断缺同步接触/力矩遥测。选型时把它当「长参考追踪配方」而非「多技能基础模型」。
 
+## 与其他工作对比
+
+- 与 [paper-notebook-category-13-physics-based-animation](../overview/paper-notebook-category-13-physics-based-animation.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md)、[residual-policy-learning](../methods/residual-policy-learning.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
 ## 局限与风险
 
 - **非通用跟踪器**：多模态参考、跨动作采样干扰、相位/身份推断均未解决。
@@ -193,7 +217,7 @@ SELECTIVE 相对绝对动作基线（NONE）：$E_{g\text{-}mpbpe}$ / $E_{mpbpe}
 
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-13-physics-based-animation](../overview/paper-notebook-category-13-physics-based-animation.md)
 - 总索引：[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md)

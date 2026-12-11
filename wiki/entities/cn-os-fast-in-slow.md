@@ -1,16 +1,17 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-10
+summary: "智平方 开源项目 Fast-in-Slow（具身Agent/规划）：以慢速推理系统组织任务并由快速策略执行操作，研究长时决策与实时动作之间的双系统接口。…"
+original: ../../sources/repos/fast-in-slow.md
+sources:
+  - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+  - ../../sources/repos/fast-in-slow.md
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
-sources:
-  - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
-  - ../../sources/repos/fast-in-slow.md
-summary: "智平方 开源项目 Fast-in-Slow（具身Agent/规划）：以慢速推理系统组织任务并由快速策略执行操作，研究长时决策与实时动作之间的双系统接口。…"
 institutions:
   - alphasquare
 ---
@@ -50,10 +51,6 @@ institutions:
 2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
 3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
 
-## 局限与风险
-
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
 
 ## 源码运行时序图
 
@@ -91,6 +88,10 @@ sequenceDiagram
 ```
 
 图依据：CHEN-H01/Fast-in-Slow@14f73b3，读过 README.md、train.sh、test_rlbench.sh、scripts/sim.py、scripts/train.py（训练只读到 train() 的模型/数据/策略装配，未读 training/strategies 的训练循环内部）、models/vlas/fisvla.py 中 slow_system_forward / fast_system_forward 的片段；上图为评测路径，训练路径未画；fisvla 内部与 prismatic.py 的更细调用未读。
+## 局限与风险
+
+- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
+- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
 
 ## 关联页面
 

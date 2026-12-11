@@ -2,10 +2,15 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2606.10363"
-code: https://github.com/Agentic-Intelligence-Lab/HiMem-WAM
+code: "https://github.com/Agentic-Intelligence-Lab/HiMem-WAM"
 summary: "To address this, we present HiMem-WAM, a Hierarchical Memory-Gated WAM that integrates motion-centric latent actions, high-level skill latents, and boundary-triggered memory updates. Specifically, we develop a hierarchic"
+original: ../../sources/papers/rcl_awesome_wam_2606_10363_himem-wam-hierarchical-memory-gated-worl.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_2606_10363_himem-wam-hierarchical-memory-gated-worl.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -13,10 +18,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_2606_10363_himem-wam-hierarchical-memory-gated-worl.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # HiMem-WAM
@@ -74,6 +75,33 @@ flowchart TD
 
 图依据：论文 §3 Method / Fig.1
 
+## 核心机制（归纳）
+
+### 策展导读要点
+
+To address this, we present HiMem-WAM, a Hierarchical Memory-Gated WAM that integrates motion-centric latent actions, high-level skill latents, and boundary-triggered memory updates. Specifically, we develop a hierarchical latent action framework that jointly learns low-level motion and high-level skill latents, pro...
+
+本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
+
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `Agentic-Intelligence-Lab/HiMem-WAM` 提供仿真训练与策略运行入口 `himem_wam/cli/infer_libero.py`、`himem_wam/evaluation/libero_runner.py` 与模块 `scripts/infer_libero.py`（检出类/函数 `LiberoEvalConfig, LiberoRunner, build_parser`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as himem_wam/cli/infer_libero.py
+    participant ENV as himem_wam/evaluation/libero_runner.py
+    participant POL as scripts/infer_libero.py
+    participant SIM as torch
+    CLI->>ENV: Parse args & initialize environment via build_parser
+    ENV->>SIM: Step physics & sample observations/rewards
+    SIM-->>POL: Feed proprioception / visual observation tensor
+    POL->>ENV: Compute action via LiberoEvalConfig and log rollout/checkpoint
+```
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -84,14 +112,6 @@ flowchart TD
 | 论文 | <https://arxiv.org/abs/2606.10363> |
 | 代码/项目 | <https://github.com/Agentic-Intelligence-Lab/HiMem-WAM> |
 | 子类 / 象限 | 分层与双系统VLA · 潜动作预训练 · 不适用 |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-To address this, we present HiMem-WAM, a Hierarchical Memory-Gated WAM that integrates motion-centric latent actions, high-level skill latents, and boundary-triggered memory updates. Specifically, we develop a hierarchical latent action framework that jointly learns low-level motion and high-level skill latents, pro...
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
 
 ## 评测与指标
 
@@ -113,7 +133,7 @@ To address this, we present HiMem-WAM, a Hierarchical Memory-Gated WAM that inte
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

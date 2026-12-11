@@ -1,14 +1,13 @@
 ---
 type: entity
 project_id: egoco-collaborative-carrying
-arxiv: "2612.04361"
-project: https://chloeqxq.github.io/egoco/
-status: complete
-updated: 2026-12-05
 tags: [paper, humanoid, loco-manipulation, multi-robot, lidar]
+status: complete
+updated: 2026-12-10
+arxiv: "2612.04361"
+project: "https://chloeqxq.github.io/egoco/"
 summary: "双 G1 用机载 LiDAR、物体几何与无线提议共识，在没有预建地图或外部动捕的房间搬运长物体。"
-original:
-  - ../../sources/papers/egoco_collaborative_carrying_arxiv_2612_04361.md
+original: ../../sources/papers/egoco_collaborative_carrying_arxiv_2612_04361.md
 sources:
   - ../../sources/papers/egoco_collaborative_carrying_arxiv_2612_04361.md
 related:
@@ -22,14 +21,6 @@ related:
 ## 一句话定义
 
 双 G1 用机载 LiDAR、物体几何与无线提议共识，在没有预建地图或外部动捕的房间搬运长物体。
-
-## 核心信息
-
-| 项 | 内容 |
-|---|---|
-| 机构 | Qixin Xiao、Zhengjie Xu、Ye Li、Haochen Liu、Stella X. Yu；密歇根大学安娜堡分校 |
-| 原文 | [arXiv 2612.04361v1](https://arxiv.org/abs/2612.04361v1) |
-| 项目 | [官方项目页](https://chloeqxq.github.io/egoco/) |
 
 ## 英文缩写速查
 
@@ -55,6 +46,22 @@ flowchart LR
     D["解析转换为两个机器人目标"] --> E["低层跟踪并更新反馈"]
 ```
 
+## 工程实践
+
+先按相同箱体和队形记录门框最小净空、箱体偏摆、两侧负荷和消息时延，不用到达终点这一项替代全过程评价。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 项 | 内容 |
+|---|---|
+| 机构 | Qixin Xiao、Zhengjie Xu、Ye Li、Haochen Liu、Stella X. Yu；密歇根大学安娜堡分校 |
+| 原文 | [arXiv 2612.04361v1](https://arxiv.org/abs/2612.04361v1) |
+| 项目 | [官方项目页](https://chloeqxq.github.io/egoco/) |
+
 ## 实验与评测
 
 论文报告十种多房间布局的 2,000 条训练路线及独立 500 条仿真验证路线。89.8% 是采用机载观测的学生策略在这 500 条仿真路线的严格成功率，不是真机成功率。真机项目展示双 G1 搬长箱过门和走廊，不用预建地图或外部动捕。
@@ -63,17 +70,13 @@ flowchart LR
 
 论文的 AMO 低层替代比较是在相同验证路线下进行。与 PIVOT 的外部感知设置不同，不能拿各自报告的通过率直接排名。
 
-## 工程实践
+## 结论
 
-先按相同箱体和队形记录门框最小净空、箱体偏摆、两侧负荷和消息时延，不用到达终点这一项替代全过程评价。
+把物体运动变成可协商的共同目标，有助于在窄通道中协调两台机器人；实机证据仍是有限场景。
 
 ## 局限与工程提示
 
 已知物体几何和初始双机队形，主要验证静态平地、两台机器人，并依赖无线链路。项目与论文提供演示与方法，未核实有公开的 EgoCo 实现、权重或可直接下载的完整路线包。
-
-## 结论
-
-把物体运动变成可协商的共同目标，有助于在窄通道中协调两台机器人；实机证据仍是有限场景。
 
 ## 关联页面
 

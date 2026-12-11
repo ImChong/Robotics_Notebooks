@@ -1,12 +1,18 @@
 ---
 type: entity
-tags: ["paper", "humanoid", "whole-body-tracking", "expressive", "hmi-papers"]
+tags: [paper, humanoid, whole-body-tracking, expressive, hmi-papers]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-10
 arxiv: "2402.16796"
-code: https://github.com/chengxuxin/expressive-humanoid
 venue: "HMI curated · 2024"
+code: "https://github.com/chengxuxin/expressive-humanoid"
 summary: "ExBody（HMI P028）：重点跟踪上身表达参考，同时用速度命令与鲁棒奖励约束下肢，使真实人形在保留表现力时仍可部署行走。"
+original: ../../sources/papers/hmi_p028_exbody-expressive-humanoid.md
+sources:
+  - ../../sources/papers/hmi_p028_exbody-expressive-humanoid.md
+  - ../../sources/repos/humanoid-motion-intelligence.md
+  - ../../sources/repos/awesome-physical-ai-union-catalog.md
+  - ../../sources/repos/awesome-physical-ai-natnew.md
 related:
   - ./paper-loco-manip-161-007-exbody2.md
   - ./human2humanoid.md
@@ -15,11 +21,6 @@ related:
   - ../tasks/humanoid-locomotion.md
   - ../overview/awesome-physical-ai-technology-map.md
   - ./awesome-physical-ai-natnew.md
-sources:
-  - ../../sources/papers/hmi_p028_exbody-expressive-humanoid.md
-  - ../../sources/repos/humanoid-motion-intelligence.md
-  - ../../sources/repos/awesome-physical-ai-union-catalog.md
-  - ../../sources/repos/awesome-physical-ai-natnew.md
 ---
 
 # ExBody（HMI P028）
@@ -44,16 +45,6 @@ sources:
 - ExBody先从CMU动作库中整理约780段人体动作，再把人体骨架映射到19自由度Unitree H1。人体肩、髋等球形关节不能直接复制给由多个转动关节组成的机器人，作者使用指数映射把球形旋转分解到机器人对应关节。这个重定向结果并不会作为全身逐帧参考直接交给策略，而是被拆成两类命令：上肢表达目标保留手臂和躯干的动作语义，根部移动目标只描述机器人整体应该怎样移动。
 - 在 HMI 六条技术路线中属于 **动作跟踪与全身控制**，补齐「总索引有条目、本库无下钻页」的缺口。
 - 与相邻方法对照时，优先看问题设定与接口，而不是只记算法名。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| HMI ID | P028 |
-| 年份 | 2024 |
-| 分组 | 动作跟踪与全身控制 |
-| 开源状态 | 已开源（expressive-humanoid） |
-| 原文 | https://arxiv.org/abs/2402.16796 |
 
 ## 核心原理
 
@@ -80,23 +71,15 @@ flowchart LR
 | 开源边界 | 已开源（expressive-humanoid） |
 | 本库定位 | 详情编译页；深入公式与实验表读原文 |
 
-## 源码运行时序图
+## 核心信息
 
-```mermaid
-sequenceDiagram
-  autonumber
-  participant U as 用户
-  participant R as 官方仓库
-  participant S as 仿真/数据
-  participant P as 策略/控制器
-  U->>R: clone / 按 README 安装
-  U->>S: 准备资产或数据集
-  U->>P: 训练或加载 checkpoint
-  P->>S: rollout / 评测
-  P-->>U: 日志、指标或导出模型
-```
-
-关键复现路径以官方 README 为准；上图仅标出通用入口顺序。
+| 字段 | 内容 |
+|------|------|
+| HMI ID | P028 |
+| 年份 | 2024 |
+| 分组 | 动作跟踪与全身控制 |
+| 开源状态 | 已开源（expressive-humanoid） |
+| 原文 | https://arxiv.org/abs/2402.16796 |
 
 ## 实验与评测读法
 
@@ -114,12 +97,6 @@ sequenceDiagram
 - 数值、消融与许可以一手来源为准；本页是编译索引。
 - 若官方后续补齐代码/数据，应回写 `sources/` 与本节开源字段。
 
-## 局限与风险
-
-- 每个控制周期，Actor读取机身角速度、滚转与俯仰、当前偏航和目标偏航之间的差值、19个关节的位置与速度、上一时刻动作，以及两类目标命令。策略刻意不读取当前机身线速度、绝对身体高度和世界坐标偏航，这些量在真机上往往需要外部定位或状态估计才能准确获得。Actor输出19个目标关节位置，底层PD控制器根据目标与当前关节状态计算力矩，机器人运动后的IMU和编码器数据再进入下一周期。
-- 勿把 HMI 解读中的工程判断直接写成论文作者承诺。
-- 经典控制论文与现代 RL/VLA 论文的「可复现」标准不同，选型时分开评估。
-
 ## 与其他工作对比
 
 | 维度 | 本工作（ExBody） | [ExBody2](./paper-loco-manip-161-007-exbody2.md) | [Human2Humanoid](./human2humanoid.md) |
@@ -131,6 +108,30 @@ sequenceDiagram
 | 关系/取舍 | 牺牲腿部精确追参考，换取平衡与真机稳定 | 相对本工作追更高保真，但对下肢约束更强 | 侧重人-机对齐与遥操作闭环，而非只跟踪库中片段 |
 
 参考通用背景见 [全身协调](../concepts/whole-body-coordination.md)。
+
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 用户
+  participant R as 官方仓库
+  participant S as 仿真/数据
+  participant P as 策略/控制器
+  U->>R: clone / 按 README 安装
+  U->>S: 准备资产或数据集
+  U->>P: 训练或加载 checkpoint
+  P->>S: rollout / 评测
+  P-->>U: 日志、指标或导出模型
+```
+
+关键复现路径以官方 README 为准；上图仅标出通用入口顺序。
+## 局限与风险
+
+- 每个控制周期，Actor读取机身角速度、滚转与俯仰、当前偏航和目标偏航之间的差值、19个关节的位置与速度、上一时刻动作，以及两类目标命令。策略刻意不读取当前机身线速度、绝对身体高度和世界坐标偏航，这些量在真机上往往需要外部定位或状态估计才能准确获得。Actor输出19个目标关节位置，底层PD控制器根据目标与当前关节状态计算力矩，机器人运动后的IMU和编码器数据再进入下一周期。
+- 勿把 HMI 解读中的工程判断直接写成论文作者承诺。
+- 经典控制论文与现代 RL/VLA 论文的「可复现」标准不同，选型时分开评估。
 
 ## 关联页面
 
@@ -147,6 +148,8 @@ sequenceDiagram
 - [sources/papers/hmi_p028_exbody-expressive-humanoid.md](../../sources/papers/hmi_p028_exbody-expressive-humanoid.md)
 - [sources/repos/humanoid-motion-intelligence.md](../../sources/repos/humanoid-motion-intelligence.md)
 - [HMI 论文总索引](https://github.com/RealXiaoze/humanoid-motion-intelligence/blob/main/%E8%AE%BA%E6%96%87%E4%B8%8E%E9%A1%B9%E7%9B%AE/README.md)
+- [awesome-physical-ai-union-catalog](../../sources/repos/awesome-physical-ai-union-catalog.md)
+- [awesome-physical-ai-natnew](../../sources/repos/awesome-physical-ai-natnew.md)
 
 ## 推荐继续阅读
 

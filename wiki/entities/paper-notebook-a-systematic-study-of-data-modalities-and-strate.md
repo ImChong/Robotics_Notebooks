@@ -2,8 +2,12 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, manipulation, vla, co-training, large-behavior-model, vision-language, bimanual, toyota-research]
 status: complete
-updated: 2026-09-28
+updated: 2026-12-10
 arxiv: "2602.01067"
+summary: "大行为模型（Large Behavior Models）把模仿学习扩展到多任务机器人数据的大规模训练，展现强灵巧操作能力，但泛化仍受限于机器人数据覆盖不足。为在不昂贵额外采集的前提下扩覆盖，近期工作依赖协同训练（co-training）：联合学习目标机器人数据与异构数据模态。但不同协同训练数据模态与策略如何影响策略性能仍理解不足。本文做系统研究：在 4000 小时机器人/人类操作数据 + 5000 万视觉-语言样本上，跨 89 个策略、5.8 万次仿真 + 2835 次真机 rollout，比较五类模态（视觉-语言数据、稠密语言标注、跨本体机器人数据、人类视频、离散动作 token）与单/多阶段训练策略。主要发现：视觉-语言与跨本体机器人数据显著提升对分布偏移、新任务与语言理解的泛化；离散动作 token 收益甚微；组合有效模态可累加增益；纯机器人训练会损害视觉-语言能力，而协同训练能恢复；思维链（CoT）条件在其基准上无性能增益。"
+original: ../../sources/papers/humanoid_pnb_a-systematic-study-of-data-modalities-and-strate.md
+sources:
+  - ../../sources/papers/humanoid_pnb_a-systematic-study-of-data-modalities-and-strate.md
 related:
   - ../overview/paper-notebook-category-06-manipulation.md
   - ../overview/humanoid-paper-notebooks-index.md
@@ -12,9 +16,6 @@ related:
   - ../concepts/flow-matching-embodied-policy.md
   - ./paper-latent-actions-matter.md
   - ./paper-notebook-sim-and-real-co-training-a-simple-recipe-for-vis.md
-sources:
-  - ../../sources/papers/humanoid_pnb_a-systematic-study-of-data-modalities-and-strate.md
-summary: "大行为模型（Large Behavior Models）把模仿学习扩展到多任务机器人数据的大规模训练，展现强灵巧操作能力，但泛化仍受限于机器人数据覆盖不足。为在不昂贵额外采集的前提下扩覆盖，近期工作依赖协同训练（co-training）：联合学习目标机器人数据与异构数据模态。但不同协同训练数据模态与策略如何影响策略性能仍理解不足。本文做系统研究：在 4000 小时机器人/人类操作数据 + 5000 万视觉-语言样本上，跨 89 个策略、5.8 万次仿真 + 2835 次真机 rollout，比较五类模态（视觉-语言数据、稠密语言标注、跨本体机器人数据、人类视频、离散动作 token）与单/多阶段训练策略。主要发现：视觉-语言与跨本体机器人数据显著提升对分布偏移、新任务与语言理解的泛化；离散动作 token 收益甚微；组合有效模态可累加增益；纯机器人训练会损害视觉-语言能力，而协同训练能恢复；思维链（CoT）条件在其基准上无性能增益。"
 ---
 
 # A Systematic Study of Data Modalities and Strategies for Co-training Large Behavior Models for Robot Manipulation
@@ -70,12 +71,6 @@ flowchart LR
 
 图依据：论文 §II-A（Fig. 1、Table I）、§II-B（Fig. 2）、§III-A。
 
-## 解决什么问题
-
-大行为模型泛化受**机器人数据覆盖不足**所限： - 协同训练（加异构数据）能扩覆盖； - 但**哪些模态、哪种策略**有效**理解不足**，缺系统证据。
-
-论文要：用**大规模、系统化**实验，厘清**协同训练**的数据模态与策略选择。
-
 ## 核心机制
 
 1. **协同训练的系统性研究**：五模态 × 单/多阶段策略，大规模评测；
@@ -84,6 +79,18 @@ flowchart LR
 4. **CoT 无增益**：在其基准上的反直觉发现。
 
 方法拆解（深读笔记小节）：五类协同训练数据模态；单/多阶段训练策略 + VLA 架构；大规模评测；主要发现；🧭 整体流程（mermaid）。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+大行为模型泛化受**机器人数据覆盖不足**所限： - 协同训练（加异构数据）能扩覆盖； - 但**哪些模态、哪种策略**有效**理解不足**，缺系统证据。
+
+论文要：用**大规模、系统化**实验，厘清**协同训练**的数据模态与策略选择。
 
 ## 核心信息
 
@@ -98,7 +105,6 @@ flowchart LR
 | 笔记阅读日期 | 2026-06-21 |
 
 ## 实验与评测
-
 
 **设置**：以 TRI-Ramen 目标机器人连续动作 + 流匹配为无协同基线，逐一加入 8 类协同数据（标准视觉–语言数据、脚本 / VLM 生成的机器人轨迹语言标注、跨本体机器人数据 OXE-Ramen、人类视频的潜动作与 VLM 标注、FAST / VQ-VAE 离散动作 token），并比较单阶段、两阶段仅第一阶段、两阶段全程三种协同策略。总规模：4000 小时机器人与人类操作数据 + 5000 万视觉–语言样本，评估 89 个策略、5.8 万次仿真 rollout、2835 次真机 rollout。
 
@@ -142,7 +148,7 @@ flowchart LR
 
 - [模仿学习](../methods/imitation-learning.md) — 延伸阅读，了解从示范或参考动作学习。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-06-manipulation](../overview/paper-notebook-category-06-manipulation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

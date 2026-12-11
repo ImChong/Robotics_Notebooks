@@ -2,8 +2,12 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, humanoid, manipulation, safety, impedance-control, vlm, rag, hri, unitree]
 status: complete
-updated: 2026-11-25
+updated: 2026-12-10
 arxiv: "2511.23300"
+summary: "SafeHumanoid 把「怎么调阻抗」这个低层控制问题，交给一个第一视角 VLM + RAG 检索库来回答：头部相机画面 → VLM 抽成结构化场景语义（任务、物体易碎性、是否有人、障碍等）→ 在 16 条经安全标准验证的模板库里做最近邻检索 → 取回每关节的刚度 Kp / 阻尼 Kd / 速度，下发给 50 Hz 的板载阻抗控制器。一旦画面里出现人手，机器人自动降刚度、升阻尼、减速，在不丢任务的前提下提升人机协作安全性。"
+original: ../../sources/papers/humanoid_pnb_safehumanoid.md
+sources:
+  - ../../sources/papers/humanoid_pnb_safehumanoid.md
 related:
   - ../overview/paper-notebook-category-06-manipulation.md
   - ../overview/humanoid-paper-notebooks-index.md
@@ -12,9 +16,6 @@ related:
   - ../concepts/retrieval-augmented-generation.md
   - ./paper-notebook-humanoidvlm-vision-language-guided-impedance-con.md
   - ../concepts/llm-robotics-control-interfaces.md
-sources:
-  - ../../sources/papers/humanoid_pnb_safehumanoid.md
-summary: "SafeHumanoid 把「怎么调阻抗」这个低层控制问题，交给一个第一视角 VLM + RAG 检索库来回答：头部相机画面 → VLM 抽成结构化场景语义（任务、物体易碎性、是否有人、障碍等）→ 在 16 条经安全标准验证的模板库里做最近邻检索 → 取回每关节的刚度 Kp / 阻尼 Kd / 速度，下发给 50 Hz 的板载阻抗控制器。一旦画面里出现人手，机器人自动降刚度、升阻尼、减速，在不丢任务的前提下提升人机协作安全性。"
 ---
 
 # SafeHumanoid
@@ -64,12 +65,6 @@ flowchart LR
 
 图依据：论文 §3.1–3.5 / Fig. 2（系统架构）；通信中断时回退保守档见 §3.2，检索低置信回退见 §3.4。
 
-## 解决什么问题
-
-人形机器人和人**共享同一工作空间**做桌面操作（擦桌、递物、倒液体）时，安全的核心矛盾是：
-
-1. **刚度高 = 精度好但危险**：硬碰到人手会产生大的接触力。 2. **刚度低 = 安全但任务做不好**：太软抓不稳、对不准。 3. 传统做法的阻抗参数是**固定 / 手调**的，无法随「现在面前是不是有人、物体易不易碎」自动变化。
-
 ## 核心机制
 
 1. **语义驱动阻抗的闭环系统**：第一个把「VLM 看场景 → RAG 取参数 → 关节阻抗」串成在线闭环、并跑在真 G1 上的工作。
@@ -78,6 +73,18 @@ flowchart LR
 4. **一定泛化能力**：库里没有的物体（如 pin 销钉）也能被 VLM-RAG 归到一个合适的柔顺配置。
 
 方法拆解（深读笔记小节）：第一视角感知（1–2 Hz）；VLM 抽语义（Molmo-7B）；RAG 两阶段检索；关节级阻抗执行（50 Hz，板载 Jetson Orin NX）。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+人形机器人和人**共享同一工作空间**做桌面操作（擦桌、递物、倒液体）时，安全的核心矛盾是：
+
+1. **刚度高 = 精度好但危险**：硬碰到人手会产生大的接触力。 2. **刚度低 = 安全但任务做不好**：太软抓不稳、对不准。 3. 传统做法的阻抗参数是**固定 / 手调**的，无法随「现在面前是不是有人、物体易不易碎」自动变化。
 
 ## 核心信息
 
@@ -91,7 +98,6 @@ flowchart LR
 | 笔记阅读日期 | 2026-06-22 |
 
 ## 实验与评测
-
 
 **设置**：Unitree G1，头部 RealSense；机载 Jetson Orin NX 以 50 Hz 执行 IK 与关节阻抗控制，VLM–RAG 在外部 RTX 4090 服务器经 TCP/IP 通信。Molmo-7B 以固定 JSON 模式输出任务、主物体、易碎性、是否有人、障碍类型、工作区状态与置信度；FAISS 从场景库中检索整行参数（14 个关节的 Kp / Kd 共 28 个增益 + 名义速度）。
 
@@ -132,7 +138,7 @@ flowchart LR
 - **缺少量化安全指标**：结果以「调节方向是否正确」描述，没有接触力、碰撞次数等测量。
 - **开源边界**：未见代码；源码运行时序图 **不适用**。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-06-manipulation](../overview/paper-notebook-category-06-manipulation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

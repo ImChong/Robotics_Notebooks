@@ -2,10 +2,16 @@
 type: entity
 tags: [paper, 3d-generation, mesh-deformation, remeshing, score-distillation, eccv2026, uchicago, usc, technion]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2608.17182"
 venue: "ECCV 2026 (Oral)"
-code: https://github.com/threedle/radmesh
+code: "https://github.com/threedle/radmesh"
+summary: "RADmesh（ECCV 2026 Oral，Threedle/UChicago）：per-vertex Q 形变 + 周期 Botsch–Kobbelt remesh 与 Adam 状态插值，CSD+DeepFloyd IF 文本引导局部生长/全局 detailization；官方 threedle/radmesh 已开源。"
+original: ../../sources/papers/radmesh_arxiv_2608_17182.md
+sources:
+  - ../../sources/papers/radmesh_arxiv_2608_17182.md
+  - ../../sources/sites/radmesh-threedle-github-io.md
+  - ../../sources/repos/radmesh.md
 related:
   - ./paper-diffgi.md
   - ./paper-physforge-physics-grounded-3d-assets.md
@@ -13,11 +19,6 @@ related:
   - ./paper-embodiedgen-v2-sim-ready-world-engine.md
   - ../concepts/differentiable-simulation.md
   - ../tasks/manipulation.md
-sources:
-  - ../../sources/papers/radmesh_arxiv_2608_17182.md
-  - ../../sources/sites/radmesh-threedle-github-io.md
-  - ../../sources/repos/radmesh.md
-summary: "RADmesh（ECCV 2026 Oral，Threedle/UChicago）：per-vertex Q 形变 + 周期 Botsch–Kobbelt remesh 与 Adam 状态插值，CSD+DeepFloyd IF 文本引导局部生长/全局 detailization；官方 threedle/radmesh 已开源。"
 ---
 
 # RADmesh（Remesh-Aware Mesh Deformation · ECCV 2026 Oral）
@@ -46,17 +47,6 @@ summary: "RADmesh（ECCV 2026 Oral，Threedle/UChicago）：per-vertex Q 形变 
 - **固定连通性的天花板：** 大尺度生长若不改 triangulation，单元会被拉爆；inverse rendering remesh 又多以顶点位置为变量，难接生成式 **Jacobian / rotation** 表示。
 - **工程可跑：** 官方 [threedle/radmesh](https://github.com/threedle/radmesh) 提供 `run_optimization.py`、示例配置与 `radmesh/deformations.py` 几何核（可单独复用）。
 - **与 ECCV 2026 薄壳生成互补：** [DiffGI](./paper-diffgi.md) 从 **2D TSDF GI** 生成薄壳；RADmesh 从 **已有 mesh + prompt** 做 **局部/全局形变**——一条偏「生成」，一条偏「编辑」。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 芝加哥大学（University of Chicago，Threedle Lab）；南加州大学（USC）；以色列理工学院（Technion） |
-| **Venue** | ECCV 2026 **Oral** |
-| **监督** | CSD + DeepFloyd IF；可微渲染 nvdiffrast |
-| **Remesh** | 每 **100** epoch、**2** 次 BK 迭代；粗到细 target edge length |
-| **任务** | 局部选区生长（≤2600 epoch）；全局 detailization（≤2200 epoch） |
-| **开源** | **已开源** — [threedle/radmesh](https://github.com/threedle/radmesh)；需 HF DeepFloyd IF + **48GB 级 GPU**（README：A40/L40S） |
 
 ## 流程总览
 
@@ -108,6 +98,28 @@ flowchart TB
 | 隐式 / 多视图生成 | TRELLIS、多阶段 2D inpainting→3D | 非直接 mesh 优化；RADmesh **纯 mesh 路径** |
 | 薄壳潜扩散 | [DiffGI](./paper-diffgi.md) | 从 GI 生成服装；RADmesh 从 **已有 mesh 编辑** |
 
+## 工程实践
+
+| 项 | 建议 |
+|----|------|
+| GPU | 按 README 准备 **≥48GB**；DeepFloyd IF 占显存大头 |
+| 选区 | `.npy` bool `(n_verts,)`；太小的选区可 **dilate** 调节 inflation 启发式 |
+| 人体/细长形 | 配置 `dist_minmax: [1.4, 2.6]`、`elev_minmax: [0.0, 30.0]` |
+| 随机性 | GPU 稀疏 op 导致 **非确定性**；不满意可 **多次 run**（README Caveats） |
+| UV 工作流 | 选区外 corner UV/纹理 **不变**；新区需用户自行 unwrap/贴图 |
+| 与 sim-ready 资产 | 输出是 **编辑后三角网**；物理属性/关节/碰撞仍要 [PhysForge](./paper-physforge-physics-grounded-3d-assets.md) 等下游 |
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 芝加哥大学（University of Chicago，Threedle Lab）；南加州大学（USC）；以色列理工学院（Technion） |
+| **Venue** | ECCV 2026 **Oral** |
+| **监督** | CSD + DeepFloyd IF；可微渲染 nvdiffrast |
+| **Remesh** | 每 **100** epoch、**2** 次 BK 迭代；粗到细 target edge length |
+| **任务** | 局部选区生长（≤2600 epoch）；全局 detailization（≤2200 epoch） |
+| **开源** | **已开源** — [threedle/radmesh](https://github.com/threedle/radmesh)；需 HF DeepFloyd IF + **48GB 级 GPU**（README：A40/L40S） |
+
 ## 与其他工作对比
 
 | 维度 | RADmesh | DiffGI | PhysForge / Articraft |
@@ -116,6 +128,25 @@ flowchart TB
 | 连通性 | **周期 remesh** | 固定 GI 栅格 | 生成阶段定拓扑 |
 | 监督 | CSD + DeepFloyd IF | 潜扩散 + DMS | 物理 grounded 训练 |
 | 开源 | **已开源**（threedle/radmesh） | 待发布（入库日） | 视各项目页 |
+
+## 实验与评测
+
+论文以 **定性 Gallery + 消融** 为主（局部生长、全局 detailization、triangulation 自适应、UV 工作流），强调：
+
+- **远距生长 + extremity 细节**（翅膀、长尾、鹿角、服装等）与 **选区边界干净**。
+- **三角形质量**：各向同性、近等边；非均匀 upsample 的简单对照。
+- **消融**：无 scale、无 optimizer 插值、无 coarse-to-fine remesh、无 initial inflation 均显著变差。
+
+## 结论
+
+**文本引导网格编辑若要做「长出来」而不只是「捏形」，必须把 remesh 和 vertex-based 形变量绑在同一优化环里，并用粗到细日程扛住 CSD 噪声。**
+
+1. **选型先看任务** — 局部加部件 / 全局 detailization 用 RADmesh；从零生成 closed 资产或薄壳批量生成看 DiffGI / 隐式基础模型。
+2. **真杠杆是 remesh 日程 + 状态插值** — 不是「remesh 一次到很细」；Adam 状态插值影响对称性与稳定性。
+3. **Q 的 scale 分量** — 大尺度生长依赖 rotation-only 不够；scale 可 **直接 clamp**（全局 leaky ReLU floor 0.98 抗 shrink）。
+4. **复现成本在 IF + 大 GPU** — 代码已开源，但 DeepFloyd 许可与 48GB 显存是硬门槛。
+5. **机器人管线定位** — 适合 **sim 网格资产生长/改型**；不替代 RL、不产出 sim-ready 物理字段。
+
 
 ## 源码运行时序图
 
@@ -152,36 +183,6 @@ sequenceDiagram
 - **最短复现：** `env_setup.sh` → HF 许可 + login → `python run_optimization.py -c example-config-localized.json`（headless 设 `NO_POLYSCOPE=1`）。
 - **仅几何核：** `radmesh/deformations.py` 可单独依赖（numpy/scipy/torch/libigl/cholespy/thlog）。
 - **输入建议：** 8k–20k 面各向同性 mesh 更稳；非各向同性或超高分辨率需调 `targetlen_schedule`。
-
-## 工程实践
-
-| 项 | 建议 |
-|----|------|
-| GPU | 按 README 准备 **≥48GB**；DeepFloyd IF 占显存大头 |
-| 选区 | `.npy` bool `(n_verts,)`；太小的选区可 **dilate** 调节 inflation 启发式 |
-| 人体/细长形 | 配置 `dist_minmax: [1.4, 2.6]`、`elev_minmax: [0.0, 30.0]` |
-| 随机性 | GPU 稀疏 op 导致 **非确定性**；不满意可 **多次 run**（README Caveats） |
-| UV 工作流 | 选区外 corner UV/纹理 **不变**；新区需用户自行 unwrap/贴图 |
-| 与 sim-ready 资产 | 输出是 **编辑后三角网**；物理属性/关节/碰撞仍要 [PhysForge](./paper-physforge-physics-grounded-3d-assets.md) 等下游 |
-
-## 实验与评测
-
-论文以 **定性 Gallery + 消融** 为主（局部生长、全局 detailization、triangulation 自适应、UV 工作流），强调：
-
-- **远距生长 + extremity 细节**（翅膀、长尾、鹿角、服装等）与 **选区边界干净**。
-- **三角形质量**：各向同性、近等边；非均匀 upsample 的简单对照。
-- **消融**：无 scale、无 optimizer 插值、无 coarse-to-fine remesh、无 initial inflation 均显著变差。
-
-## 结论
-
-**文本引导网格编辑若要做「长出来」而不只是「捏形」，必须把 remesh 和 vertex-based 形变量绑在同一优化环里，并用粗到细日程扛住 CSD 噪声。**
-
-1. **选型先看任务** — 局部加部件 / 全局 detailization 用 RADmesh；从零生成 closed 资产或薄壳批量生成看 DiffGI / 隐式基础模型。
-2. **真杠杆是 remesh 日程 + 状态插值** — 不是「remesh 一次到很细」；Adam 状态插值影响对称性与稳定性。
-3. **Q 的 scale 分量** — 大尺度生长依赖 rotation-only 不够；scale 可 **直接 clamp**（全局 leaky ReLU floor 0.98 抗 shrink）。
-4. **复现成本在 IF + 大 GPU** — 代码已开源，但 DeepFloyd 许可与 48GB 显存是硬门槛。
-5. **机器人管线定位** — 适合 **sim 网格资产生长/改型**；不替代 RL、不产出 sim-ready 物理字段。
-
 ## 局限与风险
 
 - **SDS/CSD 噪声与初始化敏感** — 同一 prompt 多次 run 结果方差大；依赖 inflation / 选区形态。

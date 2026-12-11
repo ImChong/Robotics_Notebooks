@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "AAAI 2026"
 summary: "MonoDream（AAAI 2026）：面向单目连续环境视觉–语言导航（VLN-CE）的轻量级 2B VLA 框架，利用训练期「潜空间全景做梦（LPD）」监督统一导航表征（UNR）预测当前与未来一步的全景 RGB 及对数深度隐特征；无需任何外部数据与推理期全景传感器，在 R2R-CE 取得 55.8% SR / 49.1% SPL，单步推理仅 0.8s。"
+original: ../../sources/papers/rcl_awesome_wam_ref_c268d974279d36619757_monodream-monocular-vision-language-navi.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_c268d974279d36619757_monodream-monocular-vision-language-navi.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_c268d974279d36619757_monodream-monocular-vision-language-navi.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # MonoDream
@@ -45,16 +46,6 @@ sources:
 - **不依赖海量外部 Web/VQA 数据、以 2B 小模型击败 8B 基线**：仅使用仿真器内部数据（R2R-CE + RxR-CE + DAgger），2B 参数量即在 R2R-CE 与 RxR-CE 上刷新单目 SOTA，且单卡 4090 推理耗时比 8B 模型快 **1.5×**（0.8s vs 1.2s）。
 - **顺着索引入口延伸阅读**：对照 [Awesome World-Action Models（RCL）](paper-rcl-wam-robot-learning-control-survey.md)、[RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 的「导航 · 潜空间预测与 JEPA · Q1（One Model × 联合预测）」象限。
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 作者与机构 | Shuo Wang, Yongcai Wang, Zhaoxin Fan, Yucheng Wang 等（中国人民大学 / Horizon Robotics / NUS） |
-| 编号 / 分组 | 431/564 · WAMs（子类/象限：导航 · 潜空间预测与JEPA · Q1 · One Model × 联合预测） |
-| 出处 / 原文 | AAAI 2026 · <https://ojs.aaai.org/index.php/AAAI/article/view/37974> / arXiv:2508.02549v4 |
-| 项目页 | <https://horizonrobotics.github.io/robot_lab/monodream/>（论文正文仅列出项目页，未附独立 GitHub 源码仓库链接） |
-| 底座与训练 | **NVILA-lite-2B**（SigLIP 视觉编码器 + 投影层 + Qwen2 LLM）；8× H20 GPU 训练 5 epochs（`lr=1e-5`, `bs=80`, 历史采样 `N=8` 帧, 预测未来 `K=3` 步动作） |
-
 ## 核心机制（归纳）
 
 1. **统一导航表征（UNR）构建**：
@@ -80,6 +71,22 @@ flowchart LR
   Backbone -->|"仅训练期: 提示词切换"| IR["指令推理辅助任务 L_Ins (轨迹反推指令)"]
   Backbone -->|"仅训练期: 特征 MSE 对齐 L_Fea"| LPD["LPD 潜特征对齐 (共享 Phi_vis 编码 Cubemap 全景 RGB & 对数伪彩深度 t, t+1)"]
 ```
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 作者与机构 | Shuo Wang, Yongcai Wang, Zhaoxin Fan, Yucheng Wang 等（中国人民大学 / Horizon Robotics / NUS） |
+| 编号 / 分组 | 431/564 · WAMs（子类/象限：导航 · 潜空间预测与JEPA · Q1 · One Model × 联合预测） |
+| 出处 / 原文 | AAAI 2026 · <https://ojs.aaai.org/index.php/AAAI/article/view/37974> / arXiv:2508.02549v4 |
+| 项目页 | <https://horizonrobotics.github.io/robot_lab/monodream/>（论文正文仅列出项目页，未附独立 GitHub 源码仓库链接） |
+| 底座与训练 | **NVILA-lite-2B**（SigLIP 视觉编码器 + 投影层 + Qwen2 LLM）；8× H20 GPU 训练 5 epochs（`lr=1e-5`, `bs=80`, 历史采样 `N=8` 帧, 预测未来 `K=3` 步动作） |
 
 ## 评测与指标
 
@@ -116,12 +123,6 @@ flowchart LR
 - **相比外部大数据单目 VLA（NaVILA / Uni-NaVid / Aux-Think）**：不依赖上百万条外部 Web/VQA 预训练数据，以四分之一参数量（2B vs 8B）取得更高的 R2R-CE SR（55.8%）与 SPL（49.1%）及更低推理时延（0.8s/step）。
 - **相比显式世界模型生成动作框架（DreamVLA / WorldVLA 等）**：不在推理期解码高维图像或未来视频帧，而是将当前全景、深度与 1 步未来动力学压缩为训练期潜特征蒸馏监督，契合「Q1 · One Model × 联合预测」的轻量潜空间路线。
 
-## 常见误区或局限
-
-1. **LPD 预测步数并非越长越好**：Table 6 明确表明，仅预测 **未来 1 步** 全景特征效果最佳（SR 39.1 / SPL 34.2）；把 LPD 视界强行拉长到 2 步或 3 步会因局部观测下的复合不确定性导致指标持续下跌至 SR 34.3 与 29.2。
-2. **缺乏显式长期全景记忆结构**：作者在 Limitations 中明确指出，MonoDream 仅从采样历史帧（$N=8$）隐式想象当前与即时未来场景，并未显式重建历史全景拓扑记忆，在超长跨房间回环探索场景下仍可结合记忆机制改进。
-3. **论文实验局限于仿真器数据集**：论文报告的所有主实验与消融均在 R2R-CE 与 RxR-CE 仿真环境中完成（项目页链接已给出，但正文未报告真机部署统计表与独立代码库公开状态）。
-
 ## 结论
 
 **MonoDream 验证了「训练期潜空间全景特征蒸馏 + 推理期纯单目轻量执行」是缩小单目 VLN 与全景 RGB-D 系统性能鸿沟的高性价比路线。**
@@ -130,6 +131,12 @@ flowchart LR
 2. **4 视角 Cubemap + 对数深度伪彩对齐预训练视觉编码器**：直接喂入等距柱状投影或线性深度图会损失 2.3%–2.6% SR；转换为标准透视视图与对数伪彩是迁移 SigLIP 先验的关键工程细节。
 3. **未来潜想象视界控制在 1 步最稳健**：在局部可观测导航中，1 步特征监督最能抑制误差累积（39.1% SR vs 3 步 29.2%）。
 4. **2B 轻量底座配合 DAgger 数据足以抗衡 8B + 外部数据模型**：在 R2R-CE 零外部数据设定下实现 **55.8% SR / 49.1% SPL / 0.8s 推理时延**，适合端侧具身导航部署参考。
+
+## 常见误区或局限
+
+1. **LPD 预测步数并非越长越好**：Table 6 明确表明，仅预测 **未来 1 步** 全景特征效果最佳（SR 39.1 / SPL 34.2）；把 LPD 视界强行拉长到 2 步或 3 步会因局部观测下的复合不确定性导致指标持续下跌至 SR 34.3 与 29.2。
+2. **缺乏显式长期全景记忆结构**：作者在 Limitations 中明确指出，MonoDream 仅从采样历史帧（$N=8$）隐式想象当前与即时未来场景，并未显式重建历史全景拓扑记忆，在超长跨房间回环探索场景下仍可结合记忆机制改进。
+3. **论文实验局限于仿真器数据集**：论文报告的所有主实验与消融均在 R2R-CE 与 RxR-CE 仿真环境中完成（项目页链接已给出，但正文未报告真机部署统计表与独立代码库公开状态）。
 
 ## 关联页面
 

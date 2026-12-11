@@ -2,10 +2,15 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2607.14943"
-code: https://github.com/trustworthyrobotics/steering_robustness_WAMs
+code: "https://github.com/trustworthyrobotics/steering_robustness_WAMs"
 summary: "World Action Models (WAMs) enable semantically- and physically-informed control but are brittle under distribution shift. In this work, we use mechanistic interpretability to study how robustness-relevant perturbations a"
+original: ../../sources/papers/rcl_awesome_wam_2607_14943_steering-robustness-into-world-action-mo.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_2607_14943_steering-robustness-into-world-action-mo.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -13,10 +18,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_2607_14943_steering-robustness-into-world-action-mo.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # Steering Robustness into World Action Models via Mechanistic Interpretability...
@@ -60,6 +61,33 @@ flowchart TD
 
 图依据：论文 §3（式 3–5）、§4（式 6–7）、§5.1（式 8–10）、§5.2（式 11–14）
 
+## 核心机制（归纳）
+
+### 策展导读要点
+
+World Action Models (WAMs) enable semantically- and physically-informed control but are brittle under distribution shift. In this work, we use mechanistic interpretability to study how robustness-relevant perturbations are represented in WAM activation space.
+
+本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
+
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `trustworthyrobotics/steering_robustness_WAMs` 提供模型推理/评测/部署入口 `LingBot-VA_steering/LingBot-VA-Modification-lingbot-clean/wan_va/utils/Simple_Remote_Infer/deploy/websocket_client_policy.py`、`LingBot-VA_steering/LingBot-VA-Modification-lingbot-clean/wan_va/utils/Simple_Remote_Infer/deploy/websocket_policy_server.py` 与 `LingBot-VA_steering/LingBot-VA-Modification-lingbot-clean/evaluation/libero/launch_client.sh`（代码检出 `WebsocketClientPolicy, WebsocketPolicyServer`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as LingBot-VA_steering/LingBot-VA-Modification-ling
+    participant SRV as LingBot-VA_steering/LingBot-VA-Modification-ling
+    participant MOD as LingBot-VA_steering/LingBot-VA-Modification-ling
+    participant ROB as websockets
+    CLI->>SRV: Start policy runner via main
+    ROB->>SRV: Send multi-view image, state, and task instruction
+    SRV->>MOD: Forward world/action model WebsocketClientPolicy
+    MOD-->>ROB: Return denoised / decoded action chunk for closed-loop step
+```
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -70,14 +98,6 @@ flowchart TD
 | 论文 | <https://arxiv.org/abs/2607.14943> |
 | 代码/项目 | <https://github.com/trustworthyrobotics/steering_robustness_WAMs> |
 | 子类 / 象限 | 泛化与动作对齐 · 高效推理与实时控制 · 四象限外 |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-World Action Models (WAMs) enable semantically- and physically-informed control but are brittle under distribution shift. In this work, we use mechanistic interpretability to study how robustness-relevant perturbations are represented in WAM activation space.
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
 
 ## 评测与指标
 
@@ -99,7 +119,7 @@ World Action Models (WAMs) enable semantically- and physically-informed control 
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

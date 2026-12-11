@@ -2,8 +2,13 @@
 type: entity
 tags: [paper, computer-vision, face-reconstruction, multi-view, feed-forward, transformer, dinov2, 3dmm, registration, google, synthetic-data]
 status: complete
-updated: 2026-09-18
+updated: 2026-12-10
 arxiv: "2605.31283"
+summary: "SHELLS（arXiv:2605.31283，Google，SIGGRAPH 2026）：粗引导分层表面采样 + XCiT 前馈重建固定拓扑 ~18k 顶点人头；0.08s、相对体积方法约 3.5× 加速与 88% 推理显存下降；仅合成训练可泛化真实多视角；截至入库日未开源。"
+original: ../../sources/papers/shells_arxiv_2605_31283.md
+sources:
+  - ../../sources/papers/shells_arxiv_2605_31283.md
+  - ../../sources/sites/shells-project.md
 related:
   - ./paper-nphm.md
   - ./paper-face-anything-4d-face-reconstruction.md
@@ -13,10 +18,6 @@ related:
   - ../concepts/sim2real.md
   - ../queries/humanoid-training-data-pipeline.md
   - ../tasks/teleoperation.md
-sources:
-  - ../../sources/papers/shells_arxiv_2605_31283.md
-  - ../../sources/sites/shells-project.md
-summary: "SHELLS（arXiv:2605.31283，Google，SIGGRAPH 2026）：粗引导分层表面采样 + XCiT 前馈重建固定拓扑 ~18k 顶点人头；0.08s、相对体积方法约 3.5× 加速与 88% 推理显存下降；仅合成训练可泛化真实多视角；截至入库日未开源。"
 ---
 
 # SHELLS（分层采样多视角人头重建）
@@ -46,17 +47,6 @@ summary: "SHELLS（arXiv:2605.31283，Google，SIGGRAPH 2026）：粗引导分�
 - **数字人 / telepresence 上游：** 固定拓扑便于 performance capture、快速建 3DMM（见 [GNM Head](./gnm-head.md)），与 [Face Anything](./paper-face-anything-4d-face-reconstruction.md) 的单目序列 4D 路线互补（多视角度量 vs 任意视频）。
 - **工程可读指标：** 项目页与论文给出清晰的速度（0.08 s）、显存（~2.4 GB）与相对 TEMPEH 的误差降幅，便于选型。
 
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 谷歌（Google）Switzerland |
-| **会议** | SIGGRAPH Conference Papers 2026 |
-| **输入** | 同步 RGB 多视角 + 相机内外参/畸变（标定） |
-| **输出** | 固定拓扑网格 \(M_f=(V_f,T)\)，\(n_v\approx 17821\) |
-| **训练数据** | 合成：~30 万对 / 2064 身份 / 13 视角（Blender Cycles） |
-| **开源** | **未开源**（截至 2026-07-30：项目页无 GitHub/HF；见 [sites 归档](../../sources/sites/shells-project.md)） |
-
 ## 核心原理
 
 ### 方法栈
@@ -85,10 +75,6 @@ flowchart TB
 
 关键直觉：粗阶段在捕获体积内**定位**头部；壳阶段把采样限制在估计表面邻域，既减无关特征又与最终分辨率解耦；transformer **一次**回归全体顶点，而不是每点独立体积细化——这对遮挡区（发丝、口腔）更稳。
 
-## 源码运行时序图
-
-**不适用**（截至 2026-07-30）。项目页与论文均未提供可运行官方代码、权重或公开训练入口；仅有方法说明与 PDF。若后续开源，应补 `sources/repos/` 并在本节约成 `sequenceDiagram`（对齐 README 的 train / infer 脚本）。
-
 ## 工程实践
 
 | 项 | 建议 / 论文设定 |
@@ -100,6 +86,17 @@ flowchart TB
 | 显存预算 | 推理约 **2.4 GB**；训练约 **20 GB**（相对 TEMPEH ~65 GB） |
 | 复现现状 | **代码未发布** — 只能读论文/项目页选型，不能本地跑通 |
 | 下游 | 刚性稳定后用输出建统计 3DMM；逐帧表情序列可作 performance 注册 |
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 谷歌（Google）Switzerland |
+| **会议** | SIGGRAPH Conference Papers 2026 |
+| **输入** | 同步 RGB 多视角 + 相机内外参/畸变（标定） |
+| **输出** | 固定拓扑网格 \(M_f=(V_f,T)\)，\(n_v\approx 17821\) |
+| **训练数据** | 合成：~30 万对 / 2064 身份 / 13 视角（Blender Cycles） |
+| **开源** | **未开源**（截至 2026-07-30：项目页无 GitHub/HF；见 [sites 归档](../../sources/sites/shells-project.md)） |
 
 ## 实验与评测
 
@@ -133,6 +130,10 @@ flowchart TB
 | [GNM Head](./gnm-head.md) | 参数化生成先验；SHELLS 可作注册网格上游再 PCA 建 3DMM |
 | VGGT / DUSt3R / MASt3R | 无结构点图、跨身份无固定拓扑；SHELLS 强调 **跨人/跨时稠密对应** |
 
+
+## 源码运行时序图
+
+**不适用**（截至 2026-07-30）。项目页与论文均未提供可运行官方代码、权重或公开训练入口；仅有方法说明与 PDF。若后续开源，应补 `sources/repos/` 并在本节约成 `sequenceDiagram`（对齐 README 的 train / infer 脚本）。
 ## 局限与风险
 
 - **开源状态：** 截至入库日 **无公开代码/权重**；工程复现只能等官方发布。

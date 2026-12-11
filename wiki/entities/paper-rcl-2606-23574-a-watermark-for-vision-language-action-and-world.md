@@ -2,10 +2,15 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2606.23574"
-code: https://github.com/Y-L-LIU/keyed-latent-watermarking-vla
+code: "https://github.com/Y-L-LIU/keyed-latent-watermarking-vla"
 summary: "To address this, we propose the \\emph{keyed latent-provenance verification} method, which fingerprints the policy through the seed of the Gaussian noise vector that the models draw before generation."
+original: ../../sources/papers/rcl_awesome_wam_2606_23574_a-watermark-for-vision-language-action-a.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_2606_23574_a-watermark-for-vision-language-action-a.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -13,10 +18,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_2606_23574_a-watermark-for-vision-language-action-a.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # A Watermark for Vision-Language-Action and World Action Models
@@ -66,6 +67,33 @@ flowchart TD
 
 图依据：论文 §3 威胁模型、§4.1 指纹注入、§4.2 指纹验证
 
+## 核心机制（归纳）
+
+### 策展导读要点
+
+To address this, we propose the \emph{keyed latent-provenance verification} method, which fingerprints the policy through the seed of the Gaussian noise vector that the models draw before generation.
+
+本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
+
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `Y-L-LIU/keyed-latent-watermarking-vla` 提供模型推理/评测/部署入口 `lingbot-va/wan_va/utils/Simple_Remote_Infer/deploy/websocket_client_policy.py`、`lingbot-va/wan_va/utils/Simple_Remote_Infer/deploy/websocket_policy_server.py` 与 `lingbot-va/evaluation/libero/launch_client.sh`（代码检出 `WebsocketClientPolicy, WebsocketPolicyServer`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as lingbot-va/wan_va/utils/Simple_Remote_Infer/depl
+    participant SRV as lingbot-va/wan_va/utils/Simple_Remote_Infer/depl
+    participant MOD as lingbot-va/evaluation/libero/launch_client.sh
+    participant ROB as websockets
+    CLI->>SRV: Start policy runner via main
+    ROB->>SRV: Send multi-view image, state, and task instruction
+    SRV->>MOD: Forward world/action model WebsocketClientPolicy
+    MOD-->>ROB: Return denoised / decoded action chunk for closed-loop step
+```
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -76,14 +104,6 @@ flowchart TD
 | 论文 | <https://arxiv.org/abs/2606.23574> |
 | 代码/项目 | <https://github.com/Y-L-LIU/keyed-latent-watermarking-vla> |
 | 子类 / 象限 | 评测协议与诊断 · 不适用 |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-To address this, we propose the \emph{keyed latent-provenance verification} method, which fingerprints the policy through the seed of the Gaussian noise vector that the models draw before generation.
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
 
 ## 评测与指标
 
@@ -105,7 +125,7 @@ To address this, we propose the \emph{keyed latent-provenance verification} meth
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

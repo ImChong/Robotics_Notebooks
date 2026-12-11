@@ -3,18 +3,19 @@ type: entity
 project_id: r2-wam-visual-representations
 tags: [paper, world-action-models, wam, visual-representation, robot-manipulation, casia, galbot, pku, ustc]
 status: complete
-updated: 2026-10-20
+updated: 2026-12-10
 arxiv: "2610.13024"
-project: https://kailiu18.github.io/R-2WAM.github.io/
+project: "https://kailiu18.github.io/R-2WAM.github.io/"
+summary: "R²-WAM 在统一训练设置下比较 13 种视觉表征与 5 种集成机制，发现强通用表征和通道维联合预测是更可靠的起点；多源组合须按任务增量筛选。"
+original: ../../sources/papers/r2_wam_visual_representations_arxiv_2610_13024.md
+sources:
+  - ../../sources/papers/r2_wam_visual_representations_arxiv_2610_13024.md
+  - ../../sources/sites/r2-wam-visual-representations-project.md
 related:
   - ../concepts/world-action-models.md
   - ../methods/vla.md
   - ./paper-wam-design-empirical-study.md
   - ../tasks/manipulation.md
-sources:
-  - ../../sources/papers/r2_wam_visual_representations_arxiv_2610_13024.md
-  - ../../sources/sites/r2-wam-visual-representations-project.md
-summary: "R²-WAM 在统一训练设置下比较 13 种视觉表征与 5 种集成机制，发现强通用表征和通道维联合预测是更可靠的起点；多源组合须按任务增量筛选。"
 ---
 
 # R²-WAM：世界动作模型需要什么视觉表征？
@@ -68,6 +69,18 @@ flowchart TD
 
 论文实例化的 R²-WAM 组合使用 DINOv3、UniTok 与 V-JEPA 2.1，并采用通道维联合预测。其经验顺序是先选择强通用视觉表征，再验证接入机制，最后按增量价值决定是否增加表征来源。
 
+## 工程实践与局限
+
+- **建议的消融顺序：** 固定骨干与数据协议；先比较视觉来源，再比较接入机制，最后测试组合。每次只改变一个维度，便于定位收益。
+- **组合评估：** 记录加入来源前后的成功率、鲁棒性和计算开销；来源之间可能冗余或互相干扰。
+- **证据边界：** 论文摘要显示 RoboCasa 和 RoboTwin 上的结果；跨本体与其它操作场景的适用性仍需单独验证。详细评估设置以论文正文为准。
+- **源码运行时序图：** 不适用。项目页提供静态展示网站及其源码，未提供可运行的研究训练、推理或部署实现，因此不能据此绘制研究代码执行路径。
+- **开放状态：** 截至 2026-10-20，项目页和论文未列官方研究代码、权重或数据集下载链接；公开的 GitHub 仓库是网站源码。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验与评测
 
 - 论文在统一设置下开展表征、集成和组合比较，并报告机器人操作任务结果。
@@ -85,14 +98,6 @@ flowchart TD
 
 相较于 [WAM 设计要素受控实证](./paper-wam-design-empirical-study.md)，本研究重点放在视觉来源与注入方式；相较于 [ACG-WAM](./paper-acg-wam-geometric-latent-prediction.md)，它提供广泛表征选择证据，而非只加入一种几何辅助预测目标。
 
-## 工程实践与局限
-
-- **建议的消融顺序：** 固定骨干与数据协议；先比较视觉来源，再比较接入机制，最后测试组合。每次只改变一个维度，便于定位收益。
-- **组合评估：** 记录加入来源前后的成功率、鲁棒性和计算开销；来源之间可能冗余或互相干扰。
-- **证据边界：** 论文摘要显示 RoboCasa 和 RoboTwin 上的结果；跨本体与其它操作场景的适用性仍需单独验证。详细评估设置以论文正文为准。
-- **源码运行时序图：** 不适用。项目页提供静态展示网站及其源码，未提供可运行的研究训练、推理或部署实现，因此不能据此绘制研究代码执行路径。
-- **开放状态：** 截至 2026-10-20，项目页和论文未列官方研究代码、权重或数据集下载链接；公开的 GitHub 仓库是网站源码。
-
 ## 结论
 
 **可靠起点是强通用视觉表征与有效的联合预测机制；多源组合只有在提供新增任务信息时才值得承担额外复杂度。**
@@ -102,6 +107,10 @@ flowchart TD
 3. 不按单个编码器的独立表现推断组合价值，要测量相对现有组合的增量。
 4. 84.7% 与 92.8% 是特定 RoboCasa / RoboTwin 设置下的结果，不能当作跨任务保证。
 5. 当前开放材料是项目展示站；研究实现尚未公开，复现时需自行实现或等待官方发布。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 

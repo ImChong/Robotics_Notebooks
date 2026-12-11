@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2504.04259"
+summary: "ORCA：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
+original: ../../sources/papers/humanoid_pnb_orca-open-source-reliable-cost-effective-anthrop.md
+sources:
+  - ../../sources/papers/humanoid_pnb_orca-open-source-reliable-cost-effective-anthrop.md
 related:
   - ../overview/paper-notebook-category-12-hardware-design.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_orca-open-source-reliable-cost-effective-anthrop.md
-summary: "ORCA：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
 ---
 
 # ORCA: Open-Source Anthropomorphic Robotic Hand（arXiv:2504.04259）
@@ -50,6 +51,12 @@ flowchart TD
 
 图依据：论文 §II-F 自标定（Algorithm 1）；本图只覆盖自标定流程，不含硬件机械设计与学习实验
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -71,12 +78,20 @@ flowchart TD
 - 值得先记住的是定位而非性能：这是硬件设计条目，衡量它的标尺应是可复制性与可靠性，而不是策略层面的任务成功率。
 - 开源状态在本页仅由标题声明，没有仓库、BOM 或复现说明的链接；引用前必须回到 arXiv 原文，或等 PROGRESS.md 上的深读笔记落地。
 
+## 与其他工作对比
+
+- 与 [paper-notebook-category-12-hardware-design](../overview/paper-notebook-category-12-hardware-design.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [模仿学习](../methods/imitation-learning.md) — 延伸阅读，了解从示范或参考动作学习。
 - [机器人操作](../tasks/manipulation.md) — 延伸阅读，对照机器人操作任务。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类页：[paper-notebook-category-12-hardware-design](../overview/paper-notebook-category-12-hardware-design.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

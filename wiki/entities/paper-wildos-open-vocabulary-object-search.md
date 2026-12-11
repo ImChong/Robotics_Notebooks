@@ -1,23 +1,24 @@
 ---
 type: entity
+project_id: wildos-open-vocabulary-object-search
 tags: [paper, wildos, outdoor-navigation, objectnav, open-vocabulary, semantic-navigation, frontier-exploration, vision-foundation-model, eth, nasa-jpl, spot]
 status: complete
-updated: 2026-10-13
+updated: 2026-12-10
 arxiv: "2602.19308"
-project_id: wildos-open-vocabulary-object-search
-project: https://leggedrobotics.github.io/wildos/
-code: https://github.com/nasa-jpl/nebula2-wildos
 venue: "IEEE Transactions on Field Robotics (T-FR), accepted"
-related:
-  - ../tasks/zero-shot-object-navigation.md
-  - ./paper-travexplorer.md
-  - ./robot-lab.md
+project: "https://leggedrobotics.github.io/wildos/"
+code: "https://github.com/nasa-jpl/nebula2-wildos"
+summary: "WildOS（arXiv:2602.19308，NASA JPL / ETH Zurich RSL）：将 ExploRFM 的视觉 frontier、可通行性和开放词汇目标评分融合到稀疏几何导航图，并以粒子滤波估计深度视野外目标位置；Spot 上展示越野与城市闭环搜索。代码与 frontier 标注集采用 Apache-2.0 开放。"
+original: ../../sources/papers/wildos_arxiv_2602_19308.md
 sources:
   - ../../sources/papers/wildos_arxiv_2602_19308.md
   - ../../sources/sites/wildos-project.md
   - ../../sources/repos/nebula2-wildos.md
   - ../../sources/datasets/wildos-frontiers.md
-summary: "WildOS（arXiv:2602.19308，NASA JPL / ETH Zurich RSL）：将 ExploRFM 的视觉 frontier、可通行性和开放词汇目标评分融合到稀疏几何导航图，并以粒子滤波估计深度视野外目标位置；Spot 上展示越野与城市闭环搜索。代码与 frontier 标注集采用 Apache-2.0 开放。"
+related:
+  - ../tasks/zero-shot-object-navigation.md
+  - ./paper-travexplorer.md
+  - ./robot-lab.md
 ---
 
 # WildOS：在野外用开放词汇目标搜索
@@ -69,6 +70,45 @@ flowchart LR
 3. **把视觉线索变成空间目标估计。** 多视角目标相似性经粒子滤波式三角定位，给出当前深度范围外的粗略 3D 位置，再参与图节点评分。
 4. **分层规划保留几何约束。** 视觉模块决定值得探索的方向；导航图和图规划组织路径，局部导航生成安全运动。
 
+## 工程实践
+
+| 项目 | 复现要点 |
+|------|----------|
+| 运行环境 | README 测试 ROS 2 Jazzy、Python 3.10+、uv、CUDA GPU；实地实验使用 Docker |
+| 感知模型 | 仓库有 frontier 与 traversability 头部 checkpoint；C-RADIOv3-B 主干与 SigLIP2 adaptor 需另行下载 |
+| 训练参考 | README 报告用 RTX 4090 训练 ExploRFM 头部 |
+| 机载部署 | README 报告 Jetson AGX Orin GPU 部署 |
+| 机器人与导航 | Spot 实地实验；依赖 Elevation Mapping CuPy、DLIO、Nav2，并需匹配 ROS topic / namespace |
+| 数据集 | HF 提供 frontier 标注；不是完整的野外多传感器序列 |
+| 开源状态 | **已开源，Apache-2.0**：训练/推理、ROS 2 系统、图构建与规划器公开；部分上游权重需单独下载 |
+
+## 实验与评测
+
+- **开放词汇目标搜索：** 项目页用 “Orange Flag” 与 “NASA Logo” 等文本查询展示目标相似度、目标定位与自主导航闭环。
+- **Fence Approach：** 视觉方法提前识别围栏通道，纯几何 GraphNav 则在局部地图出现围栏后才绕行。页面称 WildOS 平均距离、时间更低且波动更小，但未给完整数字表。
+- **Dead-End Recovery：** WildOS 利用持久图记忆从死胡同回到未探索 frontier；页面展示对照的无记忆 LRN 在演示中需要人工介入。
+- **跨地形：** 页面展示越野与城市运行，并称不需环境专用重训或调参；这是作者报告，不等同于对所有户外环境的泛化保证。
+
+## 结论
+
+**WildOS 的关键是把视觉语义用作稀疏几何图的高层导航偏好，同时保留几何规划与局部控制对安全的约束。**
+
+1. **视觉 frontier 补足深度视野，而非替代地图。** 它让机器人优先查看视觉上值得探索的远处区域。
+2. **目标相似度需要空间化。** 多视角粒子滤波把 2D 线索转为粗略 3D 目标位置，供长距离规划使用。
+3. **持久图解决记忆问题。** Dead-end 案例体现环境记忆对恢复与重规划的作用。
+4. **部署是系统工程。** 复现需要 ROS 2、里程计、地图、图规划和 Nav2 等组件协调运行。
+5. **演示视频不是统一基准。** 项目页未给出所有试验可对齐的完整数字表。
+
+## 与其他工作对比
+
+| 工作 | 关联与区别 |
+|------|------|
+| [零样本目标导航](../tasks/zero-shot-object-navigation.md) | WildOS 是户外长程场景下的稀疏图 + 视觉 frontier 系统 |
+| [TravExplorer](./paper-travexplorer.md) | 都利用语义线索指导导航；WildOS 面向户外开放词汇目标搜索，TravExplorer 侧重可通行性探索 |
+| [Robot Lab](./robot-lab.md) | 共享 ETH Zurich RSL 生态，任务与系统不同 |
+| [视觉–语言导航](../tasks/vision-language-navigation.md) | WildOS 用语言指定物体目标；VLN 通常跟随逐步路径指令 |
+
+
 ## 源码运行时序图
 
 官方仓库 [nasa-jpl/nebula2-wildos](https://github.com/nasa-jpl/nebula2-wildos) 提供 ROS 2 视觉导航与图建图/规划入口：
@@ -101,36 +141,6 @@ sequenceDiagram
 ```
 
 运行链路要点：visual_navigation 编排语义评分与导航；graphnav_mapper / graphnav_planner 提供空间记忆与图级路径；triangulation3d 估计视野外目标位置；运行还依赖 Elevation Mapping CuPy、DLIO 和 Nav2 等外部节点。
-
-## 工程实践
-
-| 项目 | 复现要点 |
-|------|----------|
-| 运行环境 | README 测试 ROS 2 Jazzy、Python 3.10+、uv、CUDA GPU；实地实验使用 Docker |
-| 感知模型 | 仓库有 frontier 与 traversability 头部 checkpoint；C-RADIOv3-B 主干与 SigLIP2 adaptor 需另行下载 |
-| 训练参考 | README 报告用 RTX 4090 训练 ExploRFM 头部 |
-| 机载部署 | README 报告 Jetson AGX Orin GPU 部署 |
-| 机器人与导航 | Spot 实地实验；依赖 Elevation Mapping CuPy、DLIO、Nav2，并需匹配 ROS topic / namespace |
-| 数据集 | HF 提供 frontier 标注；不是完整的野外多传感器序列 |
-| 开源状态 | **已开源，Apache-2.0**：训练/推理、ROS 2 系统、图构建与规划器公开；部分上游权重需单独下载 |
-
-## 实验与评测
-
-- **开放词汇目标搜索：** 项目页用 “Orange Flag” 与 “NASA Logo” 等文本查询展示目标相似度、目标定位与自主导航闭环。
-- **Fence Approach：** 视觉方法提前识别围栏通道，纯几何 GraphNav 则在局部地图出现围栏后才绕行。页面称 WildOS 平均距离、时间更低且波动更小，但未给完整数字表。
-- **Dead-End Recovery：** WildOS 利用持久图记忆从死胡同回到未探索 frontier；页面展示对照的无记忆 LRN 在演示中需要人工介入。
-- **跨地形：** 页面展示越野与城市运行，并称不需环境专用重训或调参；这是作者报告，不等同于对所有户外环境的泛化保证。
-
-## 结论
-
-**WildOS 的关键是把视觉语义用作稀疏几何图的高层导航偏好，同时保留几何规划与局部控制对安全的约束。**
-
-1. **视觉 frontier 补足深度视野，而非替代地图。** 它让机器人优先查看视觉上值得探索的远处区域。
-2. **目标相似度需要空间化。** 多视角粒子滤波把 2D 线索转为粗略 3D 目标位置，供长距离规划使用。
-3. **持久图解决记忆问题。** Dead-end 案例体现环境记忆对恢复与重规划的作用。
-4. **部署是系统工程。** 复现需要 ROS 2、里程计、地图、图规划和 Nav2 等组件协调运行。
-5. **演示视频不是统一基准。** 项目页未给出所有试验可对齐的完整数字表。
-
 ## 局限与风险
 
 - 开放词汇图像相似度本身不能证明地面可通行；遮挡、外观相似目标和光照变化可能造成偏差。
@@ -138,15 +148,6 @@ sequenceDiagram
 - ROS 外部组件、坐标系、时间戳和 topic 配置带来较高集成成本。
 - 运动安全仍依赖几何感知、定位质量和局部规划。
 - 本归档未复现完整 Docker / Spot 实验，也未独立运行 ROS launch。
-
-## 与其他工作对比
-
-| 工作 | 关联与区别 |
-|------|------|
-| [零样本目标导航](../tasks/zero-shot-object-navigation.md) | WildOS 是户外长程场景下的稀疏图 + 视觉 frontier 系统 |
-| [TravExplorer](./paper-travexplorer.md) | 都利用语义线索指导导航；WildOS 面向户外开放词汇目标搜索，TravExplorer 侧重可通行性探索 |
-| [Robot Lab](./robot-lab.md) | 共享 ETH Zurich RSL 生态，任务与系统不同 |
-| [视觉–语言导航](../tasks/vision-language-navigation.md) | WildOS 用语言指定物体目标；VLN 通常跟随逐步路径指令 |
 
 ## 关联页面
 

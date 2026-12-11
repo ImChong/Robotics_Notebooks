@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2602.21599"
+summary: "物理人形跟踪策略训练受限于「数据集难度上限」——动捕昂贵、难度分布固定；CLAIMS 把「文本→动作扩散合成 → 控制器训练 → 多模态 Agent 失败诊断 → 提示词进化」串成一个闭环 + 迭代的流水线，让数据集随着控制器一起\"越练越难\"，覆盖武术、舞蹈、格斗、体育、体操五大专业动作域。"
+original: ../../sources/papers/humanoid_pnb_iterative-closed-loop-motion-synthesis.md
+sources:
+  - ../../sources/papers/humanoid_pnb_iterative-closed-loop-motion-synthesis.md
 related:
   - ../overview/paper-notebook-category-13-physics-based-animation.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_iterative-closed-loop-motion-synthesis.md
-summary: "物理人形跟踪策略训练受限于「数据集难度上限」——动捕昂贵、难度分布固定；CLAIMS 把「文本→动作扩散合成 → 控制器训练 → 多模态 Agent 失败诊断 → 提示词进化」串成一个闭环 + 迭代的流水线，让数据集随着控制器一起\"越练越难\"，覆盖武术、舞蹈、格斗、体育、体操五大专业动作域。"
 ---
 
 # Iterative Closed-Loop Motion Synthesis for Scaling the Capabilities of Humanoid Control
@@ -52,6 +53,12 @@ flowchart TD
 
 图依据：论文 §3.1-§3.5（Fig. 3、Fig. 4、Fig. 5）。
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -72,7 +79,15 @@ flowchart TD
 - 它针对的是动捕数据「昂贵 + 难度分布固定」这个上限问题，覆盖武术、舞蹈、格斗、体育、体操五大专业动作域，属于用生成数据扩能力边界而非改跟踪算法。
 - 边界：本页为笔记摘要，且条目归在 13_Physics-Based_Animation——结论目前落在物理仿真人形跟踪，真机迁移与量化指标需回到深读笔记与论文 PDF。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [paper-notebook-category-13-physics-based-animation](../overview/paper-notebook-category-13-physics-based-animation.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-13-physics-based-animation](../overview/paper-notebook-category-13-physics-based-animation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

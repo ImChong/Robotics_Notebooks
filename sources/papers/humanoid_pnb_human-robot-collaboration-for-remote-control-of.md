@@ -1,4 +1,6 @@
 # Human-Robot Collaboration for the Remote Control of Mobile Humanoid Robots with Torso-Arm Coordination
+- **核对范围：** 已提取并核对 arXiv:2505.05773 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 > 来源归档（ingest · Robot Learning Paper Notebooks 深读笔记）
 

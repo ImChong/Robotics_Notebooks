@@ -1,22 +1,18 @@
 ---
 type: entity
-tags:
-  - paper
-  - vla
-  - efficiency
-  - token-pruning
-  - tsinghua
+tags: [paper, vla, efficiency, token-pruning, tsinghua]
 status: complete
-updated: 2026-10-03
+updated: 2026-12-10
 arxiv: "2605.29662"
+summary: "SAFE-Pruner（arXiv:2605.29662 v3，清华/GigaAI）：future-aware token 剪枝，近 2× 加速。"
+original: ../../sources/papers/safe_pruner_arxiv_2605_29662.md
+sources:
+  - ../../sources/papers/safe_pruner_arxiv_2605_29662.md
+  - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-17_part1.md
 related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../overview/vla-weekly-trends-2026-08-17-part1-technology-map.md
-sources:
-  - ../../sources/papers/safe_pruner_arxiv_2605_29662.md
-  - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-17_part1.md
-summary: "SAFE-Pruner（arXiv:2605.29662 v3，清华/GigaAI）：future-aware token 剪枝，近 2× 加速。"
 ---
 
 # SAFE-Pruner
@@ -36,6 +32,11 @@ future-aware token 剪枝，近 2× 加速。
 | TTA | Test-Time Augmentation / Adaptation | 测试时增强或适配 |
 | SR | Success Rate | 任务成功率 |
 | LIBERO | LIBERO Benchmark | 常见操作仿真基准套件 |
+
+## 为什么重要
+
+- 纳入 [一周 VLA 趋势（2026.08.17 第一篇）](../overview/vla-weekly-trends-2026-08-17-part1-technology-map.md) 横切面索引。
+- 与 [VLA](../methods/vla.md) 方法页及同周其他 **16/16 独立 canonical 节点** 交叉对照。
 
 ## 流程总览
 
@@ -59,6 +60,10 @@ flowchart TD
     N6 --> N1
 ```
 
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
+
 ## 核心信息
 
 | 项 | 内容 |
@@ -66,11 +71,6 @@ flowchart TD
 | **机构** | 清华大学、极佳视界（GigaAI） |
 | **评测** | LIBERO、SIMPLER；Astribot S1 实机 |
 | **开源** | 待核实（截至 2026-09-29） |
-
-## 为什么重要
-
-- 纳入 [一周 VLA 趋势（2026.08.17 第一篇）](../overview/vla-weekly-trends-2026-08-17-part1-technology-map.md) 横切面索引。
-- 与 [VLA](../methods/vla.md) 方法页及同周其他 **16/16 独立 canonical 节点** 交叉对照。
 
 ## 评测与指标
 
@@ -94,6 +94,10 @@ flowchart TD
 2. **读法** — 先读公众号策展摘要，再读 arXiv 方法与实验节。
 3. **开源** — 待核实（截至 2026-09-29）。
 4. **安全/评测类**（若适用）— 勿把任务成功率等同于安全或授权跟随。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 

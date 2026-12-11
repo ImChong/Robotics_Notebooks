@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 venue: "CVPR 2019"
 summary: "RCL Awesome WAM 清单收录（Datasets）；细节以原文 PDF / 项目页为准。"
+original: ../../sources/papers/rcl_awesome_wam_ref_901dd4e018709bd1ca32_argoverse-3d-tracking-and-forecasting-wi.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_901dd4e018709bd1ca32_argoverse-3d-tracking-and-forecasting-wi.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_901dd4e018709bd1ca32_argoverse-3d-tracking-and-forecasting-wi.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # Argoverse
@@ -41,18 +42,6 @@ Argo AI 联合 CMU 与佐治亚理工发布的首个集成**矢量车道拓扑�
 - 早期自动驾驶数据集（如 KITTI、H3D）缺乏地图信息，nuScenes 也仅提供二值栅格地图；Argoverse 首次公开带有**车道中心线折线图、前驱/后继拓扑连通性、转向/交控属性与 1 m 地面高度图**的开源 API，开启了“高精地图先验赋能 3D 感知与多模态轨迹预测”的研究范式。
 - 通过启发式挖掘筛选出路口、转弯、变道与拥堵中的 **333,441 段**非平庸车辆轨迹（彻底避开匀速直行占多数的样本冗余），确立了「观测 2 s → 预测 1–3 s」与 Top-K 多模态评测（ADE/FDE）的经典标准。
 - 可顺着 [Awesome World-Action Models](paper-rcl-wam-robot-learning-control-survey.md)、[RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 与站内 [World Action Models（WAM）](../concepts/world-action-models.md) 页面对照阅读。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 098/564 |
-| 分组 | Datasets |
-| 出处 | CVPR 2019 (pp. 8748–8757) |
-| 作者与机构 | Ming-Fang Chang*, John Lambert*, Patsorn Sangkloy*, Jagjeet Singh* et al. (Argo AI / CMU / Georgia Tech) |
-| 论文 | <https://openaccess.thecvf.com/content_CVPR_2019/html/Chang_Argoverse_3D_Tracking_and_Forecasting_With_Rich_Maps_CVPR_2019_paper.html> |
-| 数据与 API | <https://argoverse.org>（Creative Commons 许可） |
-| 子类 / 象限 | 自动驾驶感知数据 · 运动预测与规划数据 · 矢量与高程地图 · 3D 跟踪与多模态预测 |
 
 ## 核心机制（归纳）
 
@@ -85,6 +74,24 @@ flowchart LR
     PRED --> EV2["Top-K Oracle ADE / FDE 评估"]
 ```
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 098/564 |
+| 分组 | Datasets |
+| 出处 | CVPR 2019 (pp. 8748–8757) |
+| 作者与机构 | Ming-Fang Chang*, John Lambert*, Patsorn Sangkloy*, Jagjeet Singh* et al. (Argo AI / CMU / Georgia Tech) |
+| 论文 | <https://openaccess.thecvf.com/content_CVPR_2019/html/Chang_Argoverse_3D_Tracking_and_Forecasting_With_Rich_Maps_CVPR_2019_paper.html> |
+| 数据与 API | <https://argoverse.org>（Creative Commons 许可） |
+| 子类 / 象限 | 自动驾驶感知数据 · 运动预测与规划数据 · 矢量与高程地图 · 3D 跟踪与多模态预测 |
+
 ## 评测与指标
 
 - **3D 车辆跟踪消融（Table 2, 20 条测试日志，质心距阈值 `2.25 m`）**：
@@ -112,7 +119,7 @@ flowchart LR
 3. **语义过滤抑制点云误报**：3D 跟踪中缺少 2D Mask R-CNN 前景过滤会使 100 m 误报激增 12 倍以上（`MOTA 37.98 -> 16.42`）。
 4. **注意数据噪声边界**：Tracking-Beta 规模较小（100 段），Forecasting 的 333K 轨迹为自动追踪挖掘而非逐帧人工核验，建模时需容忍一定上游跟踪噪声。
 
-## 常见误区
+## 常见误区与局限
 
 1. **误以为 333K 预测轨迹全是人工精标**：`Argoverse-Forecasting` 轨迹是从千小时日志中通过自动跟踪器挖掘出来的，原文明确提示其中固有存在部分噪声与误差，且预测评测仅针对非静止车辆（行人仅作上下文）。
 2. **忽略 3D 跟踪的 ROI 与类别范围**：`Argoverse-Tracking-Beta` 仅标注可行驶区域外扩 5 m（ROI）内的目标，且论文第 4 节基线实验仅评估车辆类别并使用 `2.25 m` 质心距（而非 3D IoU）计算 MOTA。

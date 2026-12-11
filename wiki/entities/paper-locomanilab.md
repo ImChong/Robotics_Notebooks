@@ -1,28 +1,43 @@
 ---
 type: entity
-tags: [paper, humanoid, loco-manipulation, benchmark, teleop-data, simulation, evaluation, teleai, ustc, hku, zju, sjtu, shanghaitech, unitree]
-topic: [loco-manipulation, evaluation]
+project_id: locomanilab
+topic:
+  - loco-manipulation
+  - evaluation
+tags:
+  - paper
+  - humanoid
+  - loco-manipulation
+  - benchmark
+  - teleop-data
+  - simulation
+  - evaluation
+  - teleai
+  - ustc
+  - hku
+  - zju
+  - sjtu
+  - shanghaitech
+  - unitree
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
 arxiv: "2610.30876"
 venue: "2026 · arXiv preprint"
-related:
-  - ../tasks/loco-manipulation.md
-  - ./paper-humanoidarena.md
-  - ./paper-i-bfm.md
-  - ../overview/embodied-station-2026-10-29-58-papers-technology-map.md
-original:
-  - ../../sources/papers/locomanilab_arxiv_2610_30876.md
+project: "https://locomanilab.github.io/"
+code: "https://github.com/Gamma-Robot/LocoManiLab"
+summary: "LocoManiLab 是人形移动操作全栈测试床：统一 234 个任务、51.5 小时模拟遥操作、12 种策略、5 种全身控制器与仿真到真机评测；官方代码（MIT）、HF 基准数据与部分权重截至 2026-11-06 已公开，但模型集成未全部端到端复验。"
+original: ../../sources/papers/locomanilab_arxiv_2610_30876.md
 sources:
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md
   - ../../sources/papers/locomanilab_arxiv_2610_30876.md
   - ../../sources/sites/locomanilab-project.md
   - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
-summary: "LocoManiLab 是人形移动操作全栈测试床：统一 234 个任务、51.5 小时模拟遥操作、12 种策略、5 种全身控制器与仿真到真机评测；官方代码（MIT）、HF 基准数据与部分权重截至 2026-11-06 已公开，但模型集成未全部端到端复验。"
-project_id: locomanilab
-project: https://locomanilab.github.io/
-code: https://github.com/Gamma-Robot/LocoManiLab
+related:
+  - ../tasks/loco-manipulation.md
+  - ./paper-humanoidarena.md
+  - ./paper-i-bfm.md
+  - ../overview/embodied-station-2026-10-29-58-papers-technology-map.md
 ---
 
 # LocoManiLab：人形移动操作全栈测试床
@@ -59,6 +74,30 @@ flowchart TD
     D --> E["全身控制器执行"]
     E --> F["任务与场景分层评测"]
     F --> G["匹配任务的仿真与真机对照"]
+```
+
+## 工程实践
+
+- 用统一 task-scene 切分比较不同策略，记录 seen / unseen task、seen / unseen scene 与视觉扰动条件。
+- 对照策略性能时固定控制器；评估控制器时固定策略和任务采样，避免把上下游变化混成一个结论。
+- 建立仿真真机对照时，尽量保持物体、目标、初始条件和任务成功判据一致，并分别报告绝对成功率与策略排序。
+- **复现入口：** 官方仓库提供 `lab` CLI，流程为 collect → prepare → convert → train → evaluate → deploy。`src/locomanilab/benchmark/tasks.yaml` 记录 234 个任务的评测设置，`lab eval --task / --task-set` 在仿真中闭环评测；G1 控制器 SONIC、HEFT、AMO、ScaleBFM、ALMI 经 `g1_backend` 子模块接入。HF 数据集 `GammaRobotics/LocoManiLab` 提供 LeRobot v2.1 格式数据（33 GB）、仿真资产清单、三个策略的推理权重（无优化器状态，不能续训）和五种控制器权重。README 建议先跑 CPU 样例，但作者明言它 “is not a robot demonstration or a training benchmark”。本页只核对了 README、docs、数据集卡与文件清单（2026-11-06），未运行代码。
+
+### 源码运行时序图
+
+官方仓库 `Gamma-Robot/LocoManiLab` 提供模型推理/评测/部署入口 `src/locomanilab/runtime/infer_client.py`、`src/locomanilab/runtime/sim_client.py` 与 `src/locomanilab/cli/__main__.py`（代码检出 `build_obs, parse_args, clean_ckpts`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as src/locomanilab/runtime/infer_client.py
+    participant SRV as src/locomanilab/runtime/sim_client.py
+    participant MOD as src/locomanilab/cli/__main__.py
+    participant ROB as numpy
+    CLI->>SRV: Start policy runner via build_obs
+    ROB->>SRV: Send multi-view image, state, and task instruction
+    SRV->>MOD: Forward world/action model parse_args
+    MOD-->>ROB: Return denoised / decoded action chunk for closed-loop step
 ```
 
 ## 方法与系统结构
@@ -119,13 +158,6 @@ Kimodo 的 39.7%–90.7% 是论文表 5 这一动作生成实验的指标（30 �
 4. **开放状态要单独考虑：** 官方仓库（MIT）与 HF 数据集截至 2026-11-06 已公开（仓库首个提交 2026-11-02），但只发布了 GR00T N1.7、DM0.5、XR-1 三个策略的微调权重；仓库适配的模型与论文 12 种策略不完全一致，README 也声明集成未全部端到端复验。
 5. **核对数据口径：** 14,160 段 episode 与 51.5 小时是同一份模拟遥操作语料（五种控制器合计）的两种计量；约 9.0 小时真机遥操作另计，项目页的「50+ h」是取整写法。
 
-## 工程实践
-
-- 用统一 task-scene 切分比较不同策略，记录 seen / unseen task、seen / unseen scene 与视觉扰动条件。
-- 对照策略性能时固定控制器；评估控制器时固定策略和任务采样，避免把上下游变化混成一个结论。
-- 建立仿真真机对照时，尽量保持物体、目标、初始条件和任务成功判据一致，并分别报告绝对成功率与策略排序。
-- **复现入口：** 官方仓库提供 `lab` CLI，流程为 collect → prepare → convert → train → evaluate → deploy。`src/locomanilab/benchmark/tasks.yaml` 记录 234 个任务的评测设置，`lab eval --task / --task-set` 在仿真中闭环评测；G1 控制器 SONIC、HEFT、AMO、ScaleBFM、ALMI 经 `g1_backend` 子模块接入。HF 数据集 `GammaRobotics/LocoManiLab` 提供 LeRobot v2.1 格式数据（33 GB）、仿真资产清单、三个策略的推理权重（无优化器状态，不能续训）和五种控制器权重。README 建议先跑 CPU 样例，但作者明言它 “is not a robot demonstration or a training benchmark”。本页只核对了 README、docs、数据集卡与文件清单（2026-11-06），未运行代码。
-
 ## 局限与风险
 
 - **开放边界：** 代码与数据已公开，但 README 声明 “Model integrations are retained for research and have not all been revalidated end to end”。仓库不含论文评测的 SmolVLA、X-VLA 适配，另含论文 12 种策略之外的 ACT、DreamZero。许可也不统一：依赖、基座模型、控制器权重（SONIC 为 NVIDIA Open Model License）与仿真资产各守原条款，`docs/THIRD_PARTY.md` 指出 PRTS 与 InternVLA-A 系列的上游代码为非商用许可（CC BY-NC 4.0 / CC BY-NC-SA 4.0），任务加载的 2 个 Objaverse 物体为 CC BY-NC 4.0。
@@ -149,6 +181,9 @@ Kimodo 的 39.7%–90.7% 是论文表 5 这一动作生成实验的指标（30 �
 - [LocoManiLab 官方项目页核查](../../sources/sites/locomanilab-project.md)
 - [LocoManiLab 官方仓库](https://github.com/Gamma-Robot/LocoManiLab)（2026-11-06 核查 README 与 docs）
 - [LocoManiLab HF 数据集与权重](https://huggingface.co/datasets/GammaRobotics/LocoManiLab)（2026-11-06 核查数据集卡与文件清单）
+- [wechat_senlanke_weekly_manipulation_2026-10-19_23](../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md)
+- [wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md)
+- [wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29](../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md)
 
 ## 推荐继续阅读
 

@@ -1,14 +1,13 @@
 ---
 type: entity
 project_id: nav4manip
-arxiv: "2611.34655"
-project: https://nav4manip.github.io/
 tags: [paper, navigation, loco-manipulation, vln, wam, pku, galbot, qwen]
 status: complete
-updated: 2026-11-29
+updated: 2026-12-10
+arxiv: "2611.34655"
+project: "https://nav4manip.github.io/"
 summary: "Nav4Manip 用真实执行结果训练更适于机械臂操作的导航停靠位，再用更新后的停靠分布重新采集操作轨迹并微调世界动作模型。"
-original:
-  - ../../sources/papers/nav4manip_arxiv_2611_34655.md
+original: ../../sources/papers/nav4manip_arxiv_2611_34655.md
 sources:
   - ../../sources/papers/nav4manip_arxiv_2611_34655.md
   - ../../sources/sites/nav4manip.md
@@ -34,14 +33,6 @@ related:
 | RFT | Rejection-Sampling Fine-Tuning | 在通过末端操作验证的较优轨迹上监督微调 |
 | RLAIF | Reinforcement Learning from AI Feedback | 执行验证 AI 的反事实修正，再在保留样本上监督更新 |
 | ACR | Agentic Counterfactual Refinement | 不更新权重，在推理时另调智能体修正导航 |
-
-## 核心信息
-
-| 项目 | 内容 |
-|---|---|
-| 机构 | 北京大学（Peking University）、银河通用（Galbot）、通义千问团队（Qwen） |
-| 资料 | [arXiv:2611.34655v1](https://arxiv.org/abs/2611.34655)，2026-11-25 |
-| 配套 | NAV-N-MANIP 评测、Nav4Manip-Pairs（作者报告 233 小时）配对训练数据、[作者项目与演示](https://nav4manip.github.io/) |
 
 ## 为什么重要
 
@@ -75,16 +66,22 @@ flowchart LR
 
 上线前宜用停靠距离、朝向、目标视野、可达性及操作结果共同评估交接；必要时对失败样例保留可回放的停靠和腕部相机记录。导航路径效率与末端最终交付也应分开报告。
 
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 项目 | 内容 |
+|---|---|
+| 机构 | 北京大学（Peking University）、银河通用（Galbot）、通义千问团队（Qwen） |
+| 资料 | [arXiv:2611.34655v1](https://arxiv.org/abs/2611.34655)，2026-11-25 |
+| 配套 | NAV-N-MANIP 评测、Nav4Manip-Pairs（作者报告 233 小时）配对训练数据、[作者项目与演示](https://nav4manip.github.io/) |
+
 ## 与其他工作对比
 
 - 与 [Uni-NaVid](https://arxiv.org/abs/2412.06224) 一类导航策略相比，本论文用下游物理抓取结果影响导航训练，并测更紧的停靠半径和端到端结果，而非只报告近目标成功。
 - 与独立训练后直接串接导航和操作不同，表 16 从已训练导航实际停止的位置采样，故改善的是接口分布匹配，不意味着两模块在所有阶段同时优化。
-
-## 局限与风险
-
-- 真实场景的核心对照只有 30 次，不能外推到未知平台、目标和部署规模。视频中有人经过的暂停是场景示例，不是通用避障保证。
-- 仿真构造、可操作性标注和下游验证器影响学习信号；不同阶段的数字来自不同协议，不能直接相减。
-- **源码运行时序图：不适用。** 截至 2026-11-29，作者页有浏览器演示与案例，没有核验到训练/部署代码、模型或完整数据下载。
 
 ## 结论
 
@@ -93,6 +90,12 @@ flowchart LR
 - 先把导航停靠与后续具体操作的结果一起记录，避免优化出“到得近但抓不到”的策略。
 - 再用真实停靠分布重采操作数据，检查交接处的域差。
 - 分别报告导航、执行与全流程成功，保留真机样本数与延迟口径。
+
+## 局限与风险
+
+- 真实场景的核心对照只有 30 次，不能外推到未知平台、目标和部署规模。视频中有人经过的暂停是场景示例，不是通用避障保证。
+- 仿真构造、可操作性标注和下游验证器影响学习信号；不同阶段的数字来自不同协议，不能直接相减。
+- **源码运行时序图：不适用。** 截至 2026-11-29，作者页有浏览器演示与案例，没有核验到训练/部署代码、模型或完整数据下载。
 
 ## 关联页面
 

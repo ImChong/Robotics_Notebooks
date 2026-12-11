@@ -4,13 +4,13 @@ tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
 status: complete
 updated: 2026-12-10
 arxiv: "2410.00425"
+summary: "ManiSkill3：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
+original: ../../sources/papers/humanoid_pnb_maniskill3-gpu-parallelized-robotics-simulation.md
+sources:
+  - ../../sources/papers/humanoid_pnb_maniskill3-gpu-parallelized-robotics-simulation.md
 related:
   - ../overview/paper-notebook-category-11-simulation-benchmark.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_maniskill3-gpu-parallelized-robotics-simulation.md
-original: ../../sources/papers/humanoid_pnb_maniskill3-gpu-parallelized-robotics-simulation.md
-summary: "ManiSkill3：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
 ---
 
 # ManiSkill3
@@ -53,6 +53,14 @@ flowchart TD
 
 - **GPU 并行物理与渲染联合管线（SAPIEN）：** 在同一 GPU 内存中并行步进成千上万个多体仿真环境与相机渲染管线，并通过 Heterogeneous GPU Simulation 支持不同环境资产的并行批处理，配合统一的双坐标系对齐接口（人类手腕位姿与机械臂末端 frame 空间对齐）服务 VR 遥操作与 Sim-to-Real 视觉迁移。
 
+## 工程实践
+
+- 提供面向对象 Task Building API、12 类任务环境及 PPO / SAC / TD-MPC2 与 BC / Diffusion Policy / ACT / PerAct 等现成基线入口；支持运动规划、RL 策略、VR 遥操作与轨迹回放扩增数据（Paper Notebooks 姊妹仓深读网页尚待单独补齐）。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -61,14 +69,6 @@ flowchart TD
 | 深读状态 | 待撰写（[PROGRESS.md](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/papers/PROGRESS.md)） |
 | 计划文件夹 | `papers/11_Simulation_Benchmark/maniskill3-gpu-parallelized-robotics-simulation` |
 | arXiv | <https://arxiv.org/abs/2410.00425> |
-
-## 工程实践
-
-- 提供面向对象 Task Building API、12 类任务环境及 PPO / SAC / TD-MPC2 与 BC / Diffusion Policy / ACT / PerAct 等现成基线入口；支持运动规划、RL 策略、VR 遥操作与轨迹回放扩增数据（Paper Notebooks 姊妹仓深读网页尚待单独补齐）。
-
-## 局限与风险
-
-- 尽管 GPU 渲染吞吐高且提供真实视觉 Sim-to-Real 接口，接触丰富的精密操作（如细微形变、真实传感器噪声）仍需在真机闭环单独标定，仿真速度数字不可直接替代控制稳定性验证。
 
 ## 实验与评测
 
@@ -82,12 +82,20 @@ flowchart TD
 - 适用边界：可用于按分类检索，不能当作选型依据——仿真栈选型必须回到论文与官方文档。
 - 深读状态以上游 PROGRESS.md 为准；笔记完成后本页需补成完整摘要，并与同分类下已完成深读的条目对齐写法。
 
+## 与其他工作对比
+
+- 与 [paper-notebook-category-11-simulation-benchmark](../overview/paper-notebook-category-11-simulation-benchmark.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限与风险
+
+- 尽管 GPU 渲染吞吐高且提供真实视觉 Sim-to-Real 接口，接触丰富的精密操作（如细微形变、真实传感器噪声）仍需在真机闭环单独标定，仿真速度数字不可直接替代控制稳定性验证。
+
 ## 关联页面
 
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
 - [模仿学习](../methods/imitation-learning.md) — 延伸阅读，了解从示范或参考动作学习。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类页：[paper-notebook-category-11-simulation-benchmark](../overview/paper-notebook-category-11-simulation-benchmark.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

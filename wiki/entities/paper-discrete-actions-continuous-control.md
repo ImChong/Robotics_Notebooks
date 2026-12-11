@@ -1,11 +1,16 @@
 ---
 type: entity
+project_id: discrete-actions-continuous-control
 tags: [paper, vla, action-representation, discrete-tokens, flow-matching, classifier-free-guidance, imitation-learning, robocasa, libero, cmu, amazon]
 status: complete
-updated: 2026-10-22
-project_id: discrete-actions-continuous-control
+updated: 2026-12-10
 arxiv: "2610.20429"
-project: https://iscoyizj.github.io/discrete-action-website/
+project: "https://iscoyizj.github.io/discrete-action-website/"
+summary: "When Do Discrete Actions Make Good Continuous Controllers?（arXiv:2610.20429）：比较连续与离散动作头；均匀分箱离散回归即可匹配连续策略，瓶颈是跨时间与维度的因子化误差，离散流与 CFG 可缓解；代码待发布。"
+original: ../../sources/papers/discrete_actions_arxiv_2610_20429.md
+sources:
+  - ../../sources/papers/discrete_actions_arxiv_2610_20429.md
+  - ../../sources/raw/wechat_embodied_station_robot_31_papers_2026-10-15.md
 related:
   - ../entities/paper-much-ado-about-noising.md
   - ../methods/vla.md
@@ -15,15 +20,15 @@ related:
   - ../concepts/diffusion-model.md
   - ../methods/behavior-cloning.md
   - ../tasks/manipulation.md
-sources:
-  - ../../sources/papers/discrete_actions_arxiv_2610_20429.md
-  - ../../sources/raw/wechat_embodied_station_robot_31_papers_2026-10-15.md
-summary: "When Do Discrete Actions Make Good Continuous Controllers?（arXiv:2610.20429）：比较连续与离散动作头；均匀分箱离散回归即可匹配连续策略，瓶颈是跨时间与维度的因子化误差，离散流与 CFG 可缓解；代码待发布。"
 ---
 
 # 离散动作何时能成为好的连续控制器
 
 这篇论文问的是：机器人动作是否必须用连续值预测，还是离散 token 也能做好精细控制。作者在从零训练的单任务策略与多任务 VLA 上系统比较了连续回归（CR）、连续 flow（CF）、离散回归（DR）与离散流（DF）四种动作头，结论是离散动作即使使用最朴素的均匀分箱也能匹配甚至超过连续策略，而离散策略的主要难点在于 token 之间的因子化误差。
+
+## 一句话定义
+
+**离散动作何时能成为好的连续控制器**：When Do Discrete Actions Make Good Continuous Controllers?（arXiv:2610.20429）：比较连续与离散动作头；均匀分箱离散回归即可匹配连续策略，瓶颈是跨时间与维度的因子化误差，离散流与 CFG 可缓解；代码待发布。
 
 ## 英文缩写速查
 
@@ -41,15 +46,6 @@ summary: "When Do Discrete Actions Make Good Continuous Controllers?（arXiv:261
 - **挑战默认假设：** 机器人基础模型通常假设动作必须用连续向量表示，而语言模型使用离散 token。本文提供了一组受控对比，检验这一假设是否必要。
 - **指明瓶颈：** 论文认为离散策略的问题不在量化精度，而在 token 的乘积分布造成的因子化误差；这为后续 tokenizer 与解码器设计指明了方向。
 - **实用含义：** 若离散动作可以与连续动作竞争，那么动作与语言、感知共享同一套 token 预测机制会更容易。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | Carnegie Mellon University（CMU）；Amazon FAR（Frontier AI & Robotics） |
-| **平台 / 数据** | 单任务：RoboMimic；VLA 规模：RoboCasa（仿真）、LIBERO（仿真）、DROID（离线诊断）；真机多任务（Franka 末端位姿命令） |
-| **动作表示** | 末端位姿动作块，H 步、每步 M 维；均匀分箱 B = 512，展平为 L = H·M 个 token |
-| **开源** | **待发布**：项目页 Code 为 “soon”，页面注明将随论文发表释出代码与权重 |
 
 ## 核心原理
 
@@ -85,6 +81,19 @@ flowchart TB
 | 指标 | 除成功率外，报告动作块的 jerk ratio、状态响应性（responsiveness）与末端误差按时间步的分布 |
 | 几何先验 | 显式注入距离或几何信息、用腐蚀过程模拟连续 flow 没有稳定收益，不建议作为首选 |
 | 源码运行时序图 | **不适用**（官方代码与权重尚未发布，项目页仅说明将在发表后释出，无法对齐运行入口） |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | Carnegie Mellon University（CMU）；Amazon FAR（Frontier AI & Robotics） |
+| **平台 / 数据** | 单任务：RoboMimic；VLA 规模：RoboCasa（仿真）、LIBERO（仿真）、DROID（离线诊断）；真机多任务（Franka 末端位姿命令） |
+| **动作表示** | 末端位姿动作块，H 步、每步 M 维；均匀分箱 B = 512，展平为 L = H·M 个 token |
+| **开源** | **待发布**：项目页 Code 为 “soon”，页面注明将随论文发表释出代码与权重 |
 
 ## 实验与评测
 

@@ -1,17 +1,18 @@
 ---
 type: entity
+project_id: humanoid-rickshaw-pulling
 tags: [paper, humanoid, locomotion, loco-manipulation, heavy-payload, teacher-student]
 status: complete
-updated: 2026-10-16
-project_id: humanoid-rickshaw-pulling
+updated: 2026-12-10
 arxiv: "2610.04238"
 summary: "G1 以 50 Hz 全身策略持续双手牵引人力车；特权教师和历史条件学生组成单一策略，硬件 loaded rickshaw mass 最高 115 kg。"
+original: ../../sources/papers/humanoid_rickshaw_pulling_arxiv_2610_04238.md
+sources:
+  - ../../sources/papers/humanoid_rickshaw_pulling_arxiv_2610_04238.md
 related:
   - ../tasks/humanoid-locomotion.md
   - ../tasks/loco-manipulation.md
   - ./paper-loco-manip-161-109-falcon.md
-sources:
-  - ../../sources/papers/humanoid_rickshaw_pulling_arxiv_2610_04238.md
 ---
 
 # Humanoid Rickshaw Pulling：用 G1 牵引重载两轮车
@@ -24,10 +25,9 @@ sources:
 - **机构：** Legged AI Lab、Shanghai Innovation Institute
 - **代码状态：** 论文版本未列独立 GitHub 仓库；论文与视频不代表可复现代码已发布。
 
-## 一句话理解
+## 一句话定义
 
-**机器人不把重物抱起来，而是抓住被动两轮车的把手，让轮子承载负载；全身策略一边推进车辆，一边利用接触反力稳定身体。**
-
+**Humanoid Rickshaw Pulling：用 G1 牵引重载两轮车**：G1 以 50 Hz 全身策略持续双手牵引人力车；特权教师和历史条件学生组成单一策略，硬件 loaded rickshaw mass 最高 115 kg。
 
 ## 英文缩写速查
 
@@ -37,6 +37,31 @@ sources:
 | PD | Proportional-Derivative Control | 将策略关节位置目标转换为电机跟踪控制。 |
 | TCN | Temporal Convolutional Network | 从时序观测中编码交互历史。 |
 | CoT | Cost of Transport | 以关节功率计算的运输能耗代理指标。 |
+
+## 为什么重要
+
+- **研究与工程定位：** G1 以 50 Hz 全身策略持续双手牵引人力车；特权教师和历史条件学生组成单一策略，硬件 loaded rickshaw mass 最高 115 kg。
+- **知识网络作用：** 补充同类方法、系统边界与选型证据，支撑下游控制器或系统集成设计。
+
+## 核心机制
+
+G1 以 50 Hz 全身策略持续双手牵引人力车；特权教师和历史条件学生组成单一策略，硬件 loaded rickshaw mass 最高 115 kg。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 一句话理解
+
+**机器人不把重物抱起来，而是抓住被动两轮车的把手，让轮子承载负载；全身策略一边推进车辆，一边利用接触反力稳定身体。**
 
 ## 方法图
 
@@ -105,6 +130,14 @@ latent 预测和教师真值并不完全一致。作者解冻动作头，再用 
 - **观测边界：** 教师使用的 privileged state 只在仿真训练；部署学生以本体历史隐式推断。
 - **代码状态：** 截至 arXiv v2（2026-10-07）未附专属代码仓库；若后续有发布需重新核实授权、仿真资产与配置。
 
+## 结论
+
+贡献不只是“G1 拉动 115 kg”，而是展示如何把被动轮承载、持续双手接触与腿部推进建模成部分可观测的耦合控制问题。115 kg 是实机装载车辆总质量；当前论文证据不包含自主抓握、路径规划或电池能耗测量。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [人形运动任务](../tasks/humanoid-locomotion.md)
@@ -112,12 +145,15 @@ latent 预测和教师真值并不完全一致。作者解冻动作头，再用 
 - [FALCON](./paper-loco-manip-161-109-falcon.md)
 - [论文来源归档](../../sources/papers/humanoid_rickshaw_pulling_arxiv_2610_04238.md)
 
-## 结论
-
-贡献不只是“G1 拉动 115 kg”，而是展示如何把被动轮承载、持续双手接触与腿部推进建模成部分可观测的耦合控制问题。115 kg 是实机装载车辆总质量；当前论文证据不包含自主抓握、路径规划或电池能耗测量。
-
 ## 参考来源
 
 - [arXiv 论文](https://arxiv.org/abs/2610.04238)
 - [arXiv HTML v2](https://arxiv.org/html/2610.04238v2)
 - [实验视频](https://youtu.be/eqnAlQLjZF8)
+- [humanoid_rickshaw_pulling_arxiv_2610_04238](../../sources/papers/humanoid_rickshaw_pulling_arxiv_2610_04238.md)
+
+## 继续阅读
+
+- [humanoid-locomotion](../tasks/humanoid-locomotion.md)
+- [loco-manipulation](../tasks/loco-manipulation.md)
+- [paper-loco-manip-161-109-falcon](./paper-loco-manip-161-109-falcon.md)

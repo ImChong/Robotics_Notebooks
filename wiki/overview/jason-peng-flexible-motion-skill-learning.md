@@ -2,7 +2,13 @@
 type: overview
 tags: [humanoid, motion-imitation, reinforcement-learning, adversarial-imitation, data-augmentation, xbpeng, survey]
 status: complete
-updated: 2026-08-15
+updated: 2026-12-10
+summary: "Jason Peng 一手研讨会视频 + human five 编译：RL 运动跟踪擅长复现 clip 但像发条玩具缺乏任务灵活性；超越路径为对抗性模仿（任务/风格分解）与 PARC 式生成器-跟踪器迭代数据增强；并讨论 G1 sim2real 与数据稀缺瓶颈。"
+original: ../../sources/courses/jason_peng_synthetic_motion_humanoid_youtube.md
+sources:
+  - ../../sources/courses/jason_peng_synthetic_motion_humanoid_youtube.md
+  - ../../sources/blogs/wechat_human_five_jason_peng_flexible_motion_skills.md
+  - ../../sources/raw/wechat_jason_peng_flexible_motion_2026-07-03.md
 related:
   - ../entities/xue-bin-peng.md
   - ../methods/deepmimic.md
@@ -15,20 +21,15 @@ related:
   - ../entities/mimickit.md
   - ../entities/paper-notebook-parc-physics-based-augmentation-with-reinforceme.md
   - ../entities/paper-gentrack.md
-sources:
-  - ../../sources/courses/jason_peng_synthetic_motion_humanoid_youtube.md
-  - ../../sources/blogs/wechat_human_five_jason_peng_flexible_motion_skills.md
-  - ../../sources/raw/wechat_jason_peng_flexible_motion_2026-07-03.md
-summary: "Jason Peng 一手研讨会视频 + human five 编译：RL 运动跟踪擅长复现 clip 但像发条玩具缺乏任务灵活性；超越路径为对抗性模仿（任务/风格分解）与 PARC 式生成器-跟踪器迭代数据增强；并讨论 G1 sim2real 与数据稀缺瓶颈。"
 ---
 
 # Jason Peng：更灵活的运动技能学习
 
 > **本页定位**：为 Jason Peng 关于「合成运动数据 → 通用人形控制」的分享提供 **按问题—方法—部署组织的阅读坐标**。**一手讲者视频**见 [NUS 研讨会录像](../../sources/courses/jason_peng_synthetic_motion_humanoid_youtube.md)；[human five 微信编译](https://mp.weixin.qq.com/s/b-5UIRB1mkEDcIJlAT2jwg) 额外覆盖对抗性模仿路径。方法学细节见 [Xue Bin Peng](../entities/xue-bin-peng.md) 与 `wiki/methods/` 各页，本页不复述每篇论文公式。
 
-## 一句话观点
+## 一句话定义
 
-人形运动控制的下一关不是「把更多 clip 跟踪得更像」，而是让控制器在 **数据稀缺** 下仍能 **组合行为、适应新目标与物体**——对抗性分布匹配与生成式迭代数据增强是 Peng 组给出的两条互补主线，真机部署仍受 **sim2real 与执行器建模** 牵制。
+**Jason Peng：更灵活的运动技能学习**：Jason Peng 一手研讨会视频 + human five 编译：RL 运动跟踪擅长复现 clip 但像发条玩具缺乏任务灵活性；超越路径为对抗性模仿（任务/风格分解）与 PARC 式生成器-跟踪器迭代数据增强；并讨论 G1 sim2real 与数据稀缺瓶颈。
 
 ## 英文缩写速查
 
@@ -40,13 +41,10 @@ summary: "Jason Peng 一手研讨会视频 + human five 编译：RL 运动跟踪
 | AMP | Adversarial Motion Prior | 对抗式运动先验，匹配状态转移分布 |
 | Sim2Real | Simulation to Real | 仿真策略迁移到真机的工程鸿沟 |
 
-## 问题：运动跟踪的「发条玩具」
+## 为什么重要
 
-[DeepMimic](../methods/deepmimic.md) 式 **RL + 逐帧运动跟踪** 已能复现多种技能，但 Peng 指出三条结构性局限：
-
-1. **灵活性不足**：策略近似「播放固定参考」，难执行未在数据中出现的任务变体（目标微移即需新 clip）。
-2. **数据稀缺**：实用任务往往只有稀疏示例，却需要覆盖连续变体的通用控制器。
-3. **自然度与任务解耦**：纯跟踪 reward 把「像参考」与「完成任务」绑死，阻碍组合与重排技能。
+- **研究与工程定位：** Jason Peng 一手研讨会视频 + human five 编译：RL 运动跟踪擅长复现 clip 但像发条玩具缺乏任务灵活性；超越路径为对抗性模仿（任务/风格分解）与 PARC 式生成器-跟踪器迭代数据增强；并讨论 G1 sim2real 与数据稀缺瓶颈。
+- **知识网络作用：** 补充同类方法、系统边界与选型证据，支撑下游控制器或系统集成设计。
 
 ## 流程总览：两条超越运动跟踪的主线
 
@@ -74,6 +72,22 @@ flowchart TB
   baseline -.->|"局限：难组合/泛化"| path1
   baseline -.->|"局限：数据覆盖"| path2
 ```
+
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
+
+## 一句话观点
+
+人形运动控制的下一关不是「把更多 clip 跟踪得更像」，而是让控制器在 **数据稀缺** 下仍能 **组合行为、适应新目标与物体**——对抗性分布匹配与生成式迭代数据增强是 Peng 组给出的两条互补主线，真机部署仍受 **sim2real 与执行器建模** 牵制。
+
+## 问题：运动跟踪的「发条玩具」
+
+[DeepMimic](../methods/deepmimic.md) 式 **RL + 逐帧运动跟踪** 已能复现多种技能，但 Peng 指出三条结构性局限：
+
+1. **灵活性不足**：策略近似「播放固定参考」，难执行未在数据中出现的任务变体（目标微移即需新 clip）。
+2. **数据稀缺**：实用任务往往只有稀疏示例，却需要覆盖连续变体的通用控制器。
+3. **自然度与任务解耦**：纯跟踪 reward 把「像参考」与「完成任务」绑死，阻碍组合与重排技能。
 
 ## 路径一：对抗性模仿 — 任务与风格分解
 
@@ -116,6 +130,10 @@ flowchart TB
 - **方法演进链**：[DeepMimic](../methods/deepmimic.md)（显式跟踪）→ [AMP](../methods/amp-reward.md)（对抗先验）→ [ASE](../methods/ase.md)（技能潜空间）
 - **系统语境**：[人形 RL 身体系统栈](./humanoid-rl-motion-control-body-system-stack.md) 第 2 层「参考/跟踪控制」；[Character Animation vs Robotics](../concepts/character-animation-vs-robotics.md) 解释图形学方法如何进入机器人栈
 - **姊妹 human five 系列**：[Hardware 101](./humanoid-hardware-101-technology-map.md)、[Actuator 102](./humanoid-actuator-102-technology-map.md) 补硬件侧；本页补 **运动模仿方法学** 侧
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 

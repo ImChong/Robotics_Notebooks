@@ -1,14 +1,13 @@
 ---
 type: entity
 project_id: navbrain-vln
-project: https://xyz-eai.com/news/news-72.html
-venue: "XYZ Embodied AI technical report, 2026"
-status: complete
-updated: 2026-12-03
 tags: [paper, vln, navigation, reinforcement-learning, multimodal]
+status: complete
+updated: 2026-12-10
+venue: "XYZ Embodied AI technical report, 2026"
+project: "https://xyz-eai.com/news/news-72.html"
 summary: "NavBrain-VLN 用执行反馈重标难例、按物理路线分歧加权 RL，并让专用导航策略在仿真中向冻结的通用 VLM 请求有限纠错。"
-original:
-  - ../../sources/papers/navbrain_vln_xyz_technical_report_2026.md
+original: ../../sources/papers/navbrain_vln_xyz_technical_report_2026.md
 sources:
   - ../../sources/papers/navbrain_vln_xyz_technical_report_2026.md
 related:
@@ -64,6 +63,10 @@ flowchart TD
 
 复测时固定传感器、终止距离和控制器，分别记录无调用、随机调用、学习调用三组的成功率、SPL、每回合耗时和失败恢复。对过期观测和失效深度单独记录拒绝率。未核实官方代码、数据或权重的可执行入口，上图是论文级流程，不是源码运行图。
 
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 评测与对比
 
 | 设置 | 作者报告 | 解读 |
@@ -73,15 +76,15 @@ flowchart TD
 | 固定第二阶段起点、20 个在线周期 | 均匀 76.3%，像素分歧 75.2%，路线熵 77.2%，带质量门控 79.3% | 表 11 的均匀值不同于表 9 全流程对照的 75.8% |
 | D1 Edu 真机，固定 6 项英文指令，每项 5 次 | 独立单前视 26/30；同平台 InternVLA-N1-System2 14/30、LightNav-0 5/30 | 无通用 VLM 外援，且只覆盖一个平台和有限任务，不是跨楼宇泛化结果 |
 
+## 结论
+
+有价值的不是让大模型接管导航，而是先让专用策略学会辨认真实路线分歧，再验证外援是否值得调用。现有真机结果验证的是独立导航，不是这套协同机制。
+
 ## 局限与风险
 
 - 附录 A 的失败样例中，有的机器人进入过目标判定区域却在不正确的位置停止；路线选择改善不等于到达识别改善。
 - 学习触发约占所报告仿真决策的 22%，并非 API 请求的平均次数。协同是否能在真机上承受时延、深度失效和通信故障仍待评估。
 - 报告中的场景隔离是作者声明；数据和代码暂未核实公开，未复跑模型或硬件结果。
-
-## 结论
-
-有价值的不是让大模型接管导航，而是先让专用策略学会辨认真实路线分歧，再验证外援是否值得调用。现有真机结果验证的是独立导航，不是这套协同机制。
 
 ## 关联页面
 

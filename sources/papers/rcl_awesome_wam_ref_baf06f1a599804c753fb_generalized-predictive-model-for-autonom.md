@@ -1,4 +1,6 @@
 # Generalized Predictive Model for Autonomous Driving
+- **核对范围：** 已克隆或拉取官方 GitHub 仓库与 README（https://github.com/rcl-robotics/Awesome-World-Action-Models），核对代码结构、运行入口与关键实现。
+- **通读：** 已完成
 
 > 来源归档（RCL Awesome World-Action Models · ``docs/PAPERS.md`` / ``data/papers.json``）
 

@@ -1,19 +1,14 @@
 ---
 type: entity
 project_id: omniguide-spatial-guidance-fields
-tags:
-  - paper
-  - vla
-  - flow-matching
-  - inference-time-steering
-  - guidance
-  - collision-avoidance
-  - upenn
+tags: [paper, vla, flow-matching, inference-time-steering, guidance, collision-avoidance, upenn]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2603.10052"
-code: https://github.com/daniilidis-group/OmniGuide
-original:
+code: "https://github.com/daniilidis-group/OmniGuide"
+summary: "OmniGuide（arXiv:2603.10052，UPenn）：不重训 flow-matching VLA，把 3D 碰撞、VLM 语义目标、人类手部轨迹写成笛卡尔空间能量场，经可微运动学反传到去噪步；RoboCasa 仿真（GR00T N1.6）与 DROID 真机（π0.5）验证。"
+original: ../../sources/papers/omniguide_arxiv_2603_10052.md
+sources:
   - ../../sources/papers/omniguide_arxiv_2603_10052.md
 related:
   - ../methods/vla.md
@@ -26,9 +21,6 @@ related:
   - ../entities/droid-policy-learning.md
   - ../entities/robocasa.md
   - ../entities/paper-ragu-retrieval-augmented-guidance.md
-sources:
-  - ../../sources/papers/omniguide_arxiv_2603_10052.md
-summary: "OmniGuide（arXiv:2603.10052，UPenn）：不重训 flow-matching VLA，把 3D 碰撞、VLM 语义目标、人类手部轨迹写成笛卡尔空间能量场，经可微运动学反传到去噪步；RoboCasa 仿真（GR00T N1.6）与 DROID 真机（π0.5）验证。"
 ---
 
 # OmniGuide（arXiv:2603.10052）
@@ -93,6 +85,10 @@ flowchart TD
 - **真机设置（IV-C 节，附录 B）：** DROID 平台，Franka 机械臂，腕部 ZED Mini 与多台 ZED 2（附录 B 称另加一台顶置相机，IV-C 节称三台固定相机）；VGGT 点云，用标定相机对距离重标尺度；PyBullet 渲染机器人遮罩去除本体点；CLIP 前 95% 分位点视为任务相关并剔除；π0.5 的动作块 H=15、执行 h=8（附录 C）。
 - **延迟（IV-C 节，图 10）：** 单张 RTX 5090，约 0.25 s 增至约 0.53 s，控制频率 30 Hz 降到约 15 Hz；通过并行 KV cache、CLIP、VGGT 计算缓解。
 - **复现提示：** 项目页有 GitHub 链接，但本页作者未能访问仓库，不能保证代码已发布或可复现。
+
+### 源码运行时序图
+
+**不适用**：官方入口 https://github.com/daniilidis-group/OmniGuide 经核查仅包含项目静态主页或占位说明，未提供可独立运行的训练/推理代码入口。
 
 ## 评测证据与清单说法的对比核对
 

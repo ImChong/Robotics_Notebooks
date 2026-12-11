@@ -1,4 +1,6 @@
 # Sim-to-real: learning agile locomotion for quadruped robots
+- **核对范围：** 已提取并核对 arXiv:1804.10332 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 > 来源归档（paper / 自由度FreeDof Sim2Real 44 篇参考文献 [11/44]）
 

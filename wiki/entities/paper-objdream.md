@@ -1,11 +1,15 @@
 ---
 type: entity
+project_id: objdream
 tags: [paper, vla, manipulation, object-centric, future-prediction, world-model, libero, robotwin, seu, shanghai-innovation-institute, sjtu, casia]
 status: complete
-updated: 2026-10-15
-project_id: objdream
+updated: 2026-12-10
 arxiv: "2610.20223"
-project: https://huailiangma.github.io/objdream/
+project: "https://huailiangma.github.io/objdream/"
+summary: "ObjDream（arXiv:2610.20223）：物体中心 VLA；时空物体槽分离身份与状态，身份引导路由 VLM 注意力，训练期预测未来物体状态；LIBERO 98.6%、LIBERO-Plus 84.4%；项目页标注代码即将发布（待发布，仓库未核实）。"
+original: ../../sources/papers/objdream_arxiv_2610_20223.md
+sources:
+  - ../../sources/papers/objdream_arxiv_2610_20223.md
 related:
   - ../methods/vla.md
   - ../methods/star-vla.md
@@ -13,9 +17,6 @@ related:
   - ./paper-openvla.md
   - ../concepts/world-action-models.md
   - ../concepts/out-of-distribution-generalization.md
-sources:
-  - ../../sources/papers/objdream_arxiv_2610_20223.md
-summary: "ObjDream（arXiv:2610.20223）：物体中心 VLA；时空物体槽分离身份与状态，身份引导路由 VLM 注意力，训练期预测未来物体状态；LIBERO 98.6%、LIBERO-Plus 84.4%；项目页标注代码即将发布（待发布，仓库未核实）。"
 ---
 
 # ObjDream：用物体级理解与未来状态预测引导 VLA
@@ -42,15 +43,6 @@ summary: "ObjDream（arXiv:2610.20223）：物体中心 VLA；时空物体槽分
 - **VLA 的视觉表征偏图像级：** 多数 VLA 继承 VLM 的图像 token，物体身份与外观、背景纠缠在一起，分布变化时容易失效。
 - **身份与状态要分开：** 论文认为把身份与动态状态放在同一个 token 中会削弱身份线索，因此分两个通道表示。
 - **预测要选对目标：** 重建完整图像会学到与控制无关的纹理；预测紧凑的物体状态（几何、可见性）更贴近操作需要。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 东南大学（SEU）；上海创智学院（Shanghai Innovation Institute）；上海交通大学（SJTU）；中国科学院自动化研究所（CASIA） |
-| **平台 / 基准** | LIBERO、LIBERO-Plus（零样本）、RoboTwin 2.0（8 任务子集）；真机 4 项任务（按钮、方块抓放、双水果摆放、桌面扫除） |
-| **骨干** | 4B 规模预训练 VLM，采用 StarVLA 训练配方；流匹配动作专家 |
-| **开源** | **待发布**（截至 2026-10-15）：项目页 Code 标注 "coming soon"；指向 github.com/HuailiangMa/ObjDream，但本次未能核实仓库状态 |
 
 ## 核心原理
 
@@ -93,6 +85,19 @@ flowchart TB
 | 真机对照 | 与 π0.5 类基线在同一示范下比较 ID / OOD，OOD 才是论文主打的差异来源 |
 | 源码运行时序图 | **不适用**（代码待发布，且仓库状态未核实，无可辨识的官方运行入口） |
 | 开源状态 | 待发布（2026-10-15 核查：项目页 "coming soon"；仓库本次未能访问） |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 东南大学（SEU）；上海创智学院（Shanghai Innovation Institute）；上海交通大学（SJTU）；中国科学院自动化研究所（CASIA） |
+| **平台 / 基准** | LIBERO、LIBERO-Plus（零样本）、RoboTwin 2.0（8 任务子集）；真机 4 项任务（按钮、方块抓放、双水果摆放、桌面扫除） |
+| **骨干** | 4B 规模预训练 VLM，采用 StarVLA 训练配方；流匹配动作专家 |
+| **开源** | **待发布**（截至 2026-10-15）：项目页 Code 标注 "coming soon"；指向 github.com/HuailiangMa/ObjDream，但本次未能核实仓库状态 |
 
 ## 实验与评测
 

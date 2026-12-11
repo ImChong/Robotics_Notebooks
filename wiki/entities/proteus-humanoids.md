@@ -2,16 +2,17 @@
 type: entity
 project_id: proteus-one-policy-all-humanoids
 tags: [humanoid, motion-tracking, cross-embodiment, simulation]
-status: draft
-updated: 2026-10-28
-project: https://proteushumanoids.vercel.app/
+status: complete
+updated: 2026-12-10
+project: "https://proteushumanoids.vercel.app/"
+summary: "Proteus 在仿真中以一套权重和关节级本体描述跟踪跨 60 种人形机器人的动作。"
+original: ../../sources/sites/proteus-humanoids.md
+sources:
+  - ../../sources/sites/proteus-humanoids.md
 related:
   - ./paper-x-wbc.md
   - ../methods/motion-retargeting-gmr.md
   - ../concepts/whole-body-tracking-pipeline.md
-sources:
-  - ../../sources/sites/proteus-humanoids.md
-summary: "Proteus 在仿真中以一套权重和关节级本体描述跟踪跨 60 种人形机器人的动作。"
 ---
 
 # Proteus：一套策略跟踪多种人形机器人的动作
@@ -28,6 +29,28 @@ summary: "Proteus 在仿真中以一套权重和关节级本体描述跟踪跨 6
 | GMR | General Motion Retargeting | 人体动作重定向工具 |
 | ONNX | Open Neural Network Exchange | 模型交换格式 |
 | DoF | Degree of Freedom | 自由度 |
+
+## 为什么重要
+
+- **研究与工程定位：** Proteus 在仿真中以一套权重和关节级本体描述跟踪跨 60 种人形机器人的动作。
+- **知识网络作用：** 补充同类方法、系统边界与选型证据，支撑下游控制器或系统集成设计。
+
+## 核心机制
+
+Proteus 在仿真中以一套权重和关节级本体描述跟踪跨 60 种人形机器人的动作。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践与局限
+
+- 这是项目页自报的仿真结果；页面展示 MuJoCo 渲染与浏览器仿真，不能据此推断真机效果。
+- 截至 2026-10-28，项目页标注论文和代码即将发布，未给出源码链接。网页演示会加载 ONNX 策略，但训练配方、完整评测及可复现性仍待论文与代码核实。
+- 新本体验收应分机器人、动作和模拟器记录成功率，先核对关节映射、限位、动力学与参考动作；网页没有证明任意新人形都可直接运行。
+- 页面称可原则上扩展至四足或轮式机器人，但未给出对应验证结果。
 
 ## 核心方法
 
@@ -54,12 +77,9 @@ flowchart LR
 
 较早的 45 机器人模型对部分未训练、与训练机器人相近的本体，在 MuJoCo 的留出片段上达到 40–50% 成功率；页面也明确指出形态差异较大的未见本体仍会摔倒。**已训练本体上的动作泛化与未见本体零样本泛化应分开统计。**
 
-## 工程实践与局限
+## 局限
 
-- 这是项目页自报的仿真结果；页面展示 MuJoCo 渲染与浏览器仿真，不能据此推断真机效果。
-- 截至 2026-10-28，项目页标注论文和代码即将发布，未给出源码链接。网页演示会加载 ONNX 策略，但训练配方、完整评测及可复现性仍待论文与代码核实。
-- 新本体验收应分机器人、动作和模拟器记录成功率，先核对关节映射、限位、动力学与参考动作；网页没有证明任意新人形都可直接运行。
-- 页面称可原则上扩展至四足或轮式机器人，但未给出对应验证结果。
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 

@@ -2,8 +2,12 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, mobile-manipulation, human-robot-handover, imitation-learning, synthetic-data, sim2real, galbot, tsinghua, pku, shanghai-ai-lab]
 status: complete
-updated: 2026-09-28
+updated: 2026-12-10
 arxiv: "2501.04595"
+summary: "MobileH2R 是一个学习泛化的、基于视觉的「人到移动机器人（H2MR）递交」技能的框架。不同于传统固定底座递交，该任务要求移动机器人借移动性在大工作空间里可靠接物。MobileH2R 完全用可扩展、多样的合成数据学习，开发了三类技术：① 可扩展地生成多样的全身人体运动数据；② 自动造安全、易模仿的演示；③ 高效的 4D 模仿学习，协调机器人底盘与机械臂的运动。在仿真与真实世界评测中，相比基线，各情形成功率至少 +15%。"
+original: ../../sources/papers/humanoid_pnb_mobileh2r.md
+sources:
+  - ../../sources/papers/humanoid_pnb_mobileh2r.md
 related:
   - ../overview/paper-notebook-category-06-manipulation.md
   - ../overview/humanoid-paper-notebooks-index.md
@@ -12,9 +16,6 @@ related:
   - ./cn-os-galbotsdk.md
   - ../methods/generative-data-augmentation.md
   - ./paper-notebook-dreamgen-unlocking-generalization-in-robot-learn.md
-sources:
-  - ../../sources/papers/humanoid_pnb_mobileh2r.md
-summary: "MobileH2R 是一个学习泛化的、基于视觉的「人到移动机器人（H2MR）递交」技能的框架。不同于传统固定底座递交，该任务要求移动机器人借移动性在大工作空间里可靠接物。MobileH2R 完全用可扩展、多样的合成数据学习，开发了三类技术：① 可扩展地生成多样的全身人体运动数据；② 自动造安全、易模仿的演示；③ 高效的 4D 模仿学习，协调机器人底盘与机械臂的运动。在仿真与真实世界评测中，相比基线，各情形成功率至少 +15%。"
 ---
 
 # MobileH2R
@@ -69,12 +70,6 @@ flowchart TD
 
 图依据：论文 §3 方法（§3.1 MobileH2R-Sim、§3.2 安全且易模仿的演示、§3.3 协调底盘-机械臂模仿）/ Fig.2、Fig.3
 
-## 解决什么问题
-
-**移动机器人接人递来的物体**比固定底座难： - 需在**大工作空间**移动接物，**底盘 + 臂**要协调； - 真实递交数据**难采**； - 要对**多样人类递交动作**泛化。
-
-MobileH2R 要：**仅用合成数据**学出泛化的视觉 H2MR 递交。
-
 ## 核心机制
 
 1. **H2MR 递交框架**：移动机器人大工作空间可靠接物；
@@ -83,6 +78,31 @@ MobileH2R 要：**仅用合成数据**学出泛化的视觉 H2MR 递交。
 4. **≥ +15%**：仿真与真机均超基线。
 
 方法拆解（深读笔记小节）：可扩展合成全身人体运动数据；自动造安全易模仿的演示；高效 4D 模仿学习（底盘-臂协调）；结果；🧭 整体流程（mermaid）。
+
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `chenjy2003/genh2r` 提供模型推理/评测/部署入口 `policy_runner.py`、`evaluate.py` 与 `evaluate_config.py`（代码检出 `Distributer, DemoData, PolicyRunner`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as policy_runner.py
+    participant SRV as evaluate.py
+    participant MOD as evaluate_config.py
+    participant ROB as ray
+    CLI->>SRV: Start policy runner via scene_id_to_demo_path
+    ROB->>SRV: Send multi-view image, state, and task instruction
+    SRV->>MOD: Forward world/action model Distributer
+    MOD-->>ROB: Return denoised / decoded action chunk for closed-loop step
+```
+
+## 解决什么问题
+
+**移动机器人接人递来的物体**比固定底座难： - 需在**大工作空间**移动接物，**底盘 + 臂**要协调； - 真实递交数据**难采**； - 要对**多样人类递交动作**泛化。
+
+MobileH2R 要：**仅用合成数据**学出泛化的视觉 H2MR 递交。
 
 ## 核心信息
 
@@ -97,7 +117,6 @@ MobileH2R 要：**仅用合成数据**学出泛化的视觉 H2MR 递交。
 | 笔记阅读日期 | 2026-06-21 |
 
 ## 实验与评测
-
 
 **数据**：合成递交场景使用自定义人体动画 + 8836 个 ShapeNet 物体，分两种设置：m0（人直接走近递物）与 n0（人坐下、跑动、下楼、跳舞等复杂动作），各 10 万训练场景、1000 测试场景；另把 DexYCB（HandoverSim）的 1000 个真实递交场景补上人体模型作为 s0（720 训练 / 144 测试）。每次递交含 6 s 递交前阶段 + 1.05 s 递交阶段。指标沿用 GenH2R：无碰撞地从人手中稳定接到物体才算成功，人接触、掉落、超时（15 s）为失败；另报告时间与平均成功 AS。
 
@@ -140,7 +159,7 @@ MobileH2R 要：**仅用合成数据**学出泛化的视觉 H2MR 递交。
 - **真机评测规模小**：6 种物体、每设置 30 次，用户研究形式。
 - **开源边界**：只有前作 GenH2R 的评测代码；源码运行时序图 **不适用**。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-06-manipulation](../overview/paper-notebook-category-06-manipulation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

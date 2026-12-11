@@ -1,18 +1,13 @@
 ---
 type: entity
 project_id: pixvid-back-to-pixels-2611-17336
-tags:
-  - paper
-  - video-generation
-  - diffusion-transformer
-  - world-models
-  - pixel-space
+tags: [paper, video-generation, diffusion-transformer, world-models, pixel-space]
 status: complete
-updated: 2026-11-17
+updated: 2026-12-10
 arxiv: "2611.17336"
-project: https://chenshuo20.github.io/PixVid/
-original:
-  - ../../sources/papers/pixvid_back_to_pixels_arxiv_2611_17336.md
+project: "https://chenshuo20.github.io/PixVid/"
+summary: "PixVid（arXiv:2611.17336）复用预训练 Wan 视频 DiT，以像素 patch embedding 和因果卷积 detailer 替代时空 VAE，实现逐帧条件对齐、patch 扩展保留 token 网格、并改善交互相机控制到屏幕的延迟；官方实现尚无公开链接。"
+original: ../../sources/papers/pixvid_back_to_pixels_arxiv_2611_17336.md
 sources:
   - ../../sources/papers/pixvid_back_to_pixels_arxiv_2611_17336.md
   - ../../sources/sites/pixvid-project.md
@@ -22,7 +17,6 @@ related:
   - ../concepts/video-as-simulation.md
   - ../concepts/diffusion-transformer.md
   - ../concepts/world-action-models.md
-summary: "PixVid（arXiv:2611.17336）复用预训练 Wan 视频 DiT，以像素 patch embedding 和因果卷积 detailer 替代时空 VAE，实现逐帧条件对齐、patch 扩展保留 token 网格、并改善交互相机控制到屏幕的延迟；官方实现尚无公开链接。"
 ---
 
 # PixVid：Back to Pixels — 从潜空间视频扩散回到像素逐帧生成
@@ -50,17 +44,6 @@ summary: "PixVid（arXiv:2611.17336）复用预训练 Wan 视频 DiT，以像素
 - **条件对齐：** 时域压缩 VAE 的一个 latent 覆盖多帧，快速运动下的逐帧深度/相机条件难对齐；PixVid 让每个 token 属于单独一帧。
 - **像素分辨率缩放：** 双倍边长若沿用固定 patch，会令每帧 token 增至 4 倍；PixVid 用更大的 patch 加一个 detailer 上采样层保持 DiT token 网格不变。
 - **交互响应：** 不必等待一个多帧 latent 块的后续控制输入到齐，再开始该块生成；但延迟收益以逐帧计算、较低吞吐为代价。
-
-## 核心信息
-
-| 项目 | 论文及项目页核对结果 |
-| --- | --- |
-| 机构 | Roblox、加州大学默塞德分校（UC Merced）、宾夕法尼亚大学（UPenn）、德克萨斯大学奥斯汀分校（UT Austin） |
-| 基座 | Wan2.1-T2V-14B（常规 T2V / 高分辨率）；SolarWM-5B（交互自回归对照） |
-| 核心算子 | 离线 pixel–latent 正交对齐、timestep/SNR 校准、像素 Patch Embedding、因果 3D 卷积 Detailer |
-| 训练 | x-prediction + flow matching 损失 + 时间差分 Charbonnier + LPIPS；较大 noise shift |
-| 推理 | 像素空间 Euler 采样；交互学生使用 Self Forcing 蒸馏 |
-| 官方资源 | [论文](https://arxiv.org/html/2611.17336v1) · [项目页](https://chenshuo20.github.io/PixVid/)；2026-11-17 未见可访问官方代码/权重链接 |
 
 ## 核心原理与流程总览
 
@@ -98,6 +81,21 @@ flowchart TD
 | 控制范围 | 论文低延迟实验测试 **相机姿态控制**；并非直接输出机器人关节动作或接触力 |
 | 开源状态 | **代码待发布**：截至 2026-11-17 官方项目页未给出可访问的 GitHub/权重 URL；未执行训练或推理验证 |
 | 源码运行时序图 | **不适用**：未发现官方可运行源码入口，不虚构脚本或内部调用关系 |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 项目 | 论文及项目页核对结果 |
+| --- | --- |
+| 机构 | Roblox、加州大学默塞德分校（UC Merced）、宾夕法尼亚大学（UPenn）、德克萨斯大学奥斯汀分校（UT Austin） |
+| 基座 | Wan2.1-T2V-14B（常规 T2V / 高分辨率）；SolarWM-5B（交互自回归对照） |
+| 核心算子 | 离线 pixel–latent 正交对齐、timestep/SNR 校准、像素 Patch Embedding、因果 3D 卷积 Detailer |
+| 训练 | x-prediction + flow matching 损失 + 时间差分 Charbonnier + LPIPS；较大 noise shift |
+| 推理 | 像素空间 Euler 采样；交互学生使用 Self Forcing 蒸馏 |
+| 官方资源 | [论文](https://arxiv.org/html/2611.17336v1) · [项目页](https://chenshuo20.github.io/PixVid/)；2026-11-17 未见可访问官方代码/权重链接 |
 
 ## 实验与评测
 

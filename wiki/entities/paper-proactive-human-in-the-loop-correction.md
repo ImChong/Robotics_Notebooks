@@ -1,25 +1,23 @@
 ---
 type: entity
 project_id: proactive-human-in-the-loop-correction
-tags:
-  - paper
-  - benchmark
-  - evaluation
+tags: [paper, benchmark, evaluation]
 status: complete
-updated: 2026-11-05
+updated: 2026-12-10
 arxiv: "2611.05667"
-project: https://intuitive-robots.github.io/PHIL-page/
+project: "https://intuitive-robots.github.io/PHIL-page/"
+summary: "Proactive Human-in-the-Loop Correction（arXiv:2611.05667）：操作者能在扩展现实设备里看见机器人下一步打算怎么动。"
+original: ../../sources/papers/proactive_human_in_the_loop_correction_arxiv_2611_05667.md
+sources:
+  - ../../sources/papers/proactive_human_in_the_loop_correction_arxiv_2611_05667.md
+  - ../../sources/sites/proactive-human-in-the-loop-correction.md
+  - ../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
 related:
   - ../concepts/simulation-evaluation-infrastructure.md
   - ../methods/vla.md
   - ../methods/imitation-learning.md
   - ../overview/embodied-station-2026-11-05-43-papers-technology-map.md
   - ../overview/hub-embodied-eval-benchmark.md
-sources:
-  - ../../sources/papers/proactive_human_in_the_loop_correction_arxiv_2611_05667.md
-  - ../../sources/sites/proactive-human-in-the-loop-correction.md
-  - ../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
-summary: "Proactive Human-in-the-Loop Correction（arXiv:2611.05667）：操作者能在扩展现实设备里看见机器人下一步打算怎么动。"
 ---
 
 # Proactive Human-in-the-Loop Correction（arXiv:2611.05667）
@@ -62,9 +60,9 @@ flowchart LR
     D --> E["偏好学习更新机器人策略"]
 ```
 
-## 源码运行时序图
+## 工程实践
 
-**不适用（项目页未列 GitHub）** — 项目页 HTTP 200，未见 GitHub 链接或 coming soon 字样。 不编造运行脚本；代码公开后再补。
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 实验与评测
 
@@ -83,6 +81,14 @@ flowchart LR
 2. 核心机制：操作者能在扩展现实设备里看见机器人下一步打算怎么动。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+
+## 源码运行时序图
+
+**不适用（项目页未列 GitHub）** — 项目页 HTTP 200，未见 GitHub 链接或 coming soon 字样。 不编造运行脚本；代码公开后再补。
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [simulation-evaluation-infrastructure](../concepts/simulation-evaluation-infrastructure.md)
@@ -96,6 +102,7 @@ flowchart LR
 - [proactive_human_in_the_loop_correction_arxiv_2611_05667.md](../../sources/papers/proactive_human_in_the_loop_correction_arxiv_2611_05667.md)
 - [wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md](../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md)
 - [arXiv:2611.05667](https://arxiv.org/abs/2611.05667)
+- [proactive-human-in-the-loop-correction](../../sources/sites/proactive-human-in-the-loop-correction.md)
 
 ## 推荐继续阅读
 

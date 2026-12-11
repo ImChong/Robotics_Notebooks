@@ -1,4 +1,6 @@
 # DualTHOR: A Dual-Arm Humanoid Simulation Platform for Contingency-Aware Planning
+- **核对范围：** arXiv:2506.16012 官方页面已撤稿（withdrawn），无公开 PDF 或 HTML 正文可核对；仅保留既有摘要记录。
+- **通读：** 未完成
 
 > 来源归档（ingest · Robot Learning Paper Notebooks 深读笔记）
 

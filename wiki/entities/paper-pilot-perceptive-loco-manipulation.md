@@ -1,22 +1,13 @@
 ---
-
 type: entity
-tags:
-  - paper
-  - humanoid
-  - loco-manipulation
-  - whole-body
-  - reinforcement-learning
-  - elevation-map
-  - mixture-of-experts
-  - perception
-  - unitree-g1
-  - isaac-lab
-  - teleoperation
+tags: [paper, humanoid, loco-manipulation, whole-body, reinforcement-learning, elevation-map, mixture-of-experts, perception, unitree-g1, isaac-lab, teleoperation]
 status: complete
-updated: 2026-11-15
+updated: 2026-12-10
 arxiv: "2601.17440"
+summary: "PILOT（arXiv:2601.17440，上海交大）用单阶段 PPO 统一 LiDAR 高程图感知行走与大工作空间全身操作：跨模态编码器 + 4 专家 MoE + 上肢残差；G1 真机非结构化楼梯/高台 loco-manipulation 遥操作与分层 RL。"
 original: ../../sources/papers/pilot_arxiv_2601_17440.md
+sources:
+  - ../../sources/papers/pilot_arxiv_2601_17440.md
 related:
   - ../queries/robot-perception-stack-selection-loop.md
   - ../tasks/loco-manipulation.md
@@ -29,9 +20,6 @@ related:
   - ./paper-explicit-stair-geometry-humanoid-locomotion.md
   - ./paper-viral-humanoid-visual-sim2real.md
   - ./paper-behavior-foundation-model-humanoid.md
-sources:
-  - ../../sources/papers/pilot_arxiv_2601_17440.md
-summary: "PILOT（arXiv:2601.17440，上海交大）用单阶段 PPO 统一 LiDAR 高程图感知行走与大工作空间全身操作：跨模态编码器 + 4 专家 MoE + 上肢残差；G1 真机非结构化楼梯/高台 loco-manipulation 遥操作与分层 RL。"
 ---
 
 # PILOT：非结构化场景感知统一 loco-manipulation 低层控制器
@@ -120,6 +108,18 @@ flowchart TB
   encode --> policy
 ```
 
+## 工程实践与开源状态（项目页核查，2026-07-20）
+
+| 资源 | 状态 |
+|------|------|
+| 相关索引仓 | [OpenDriveLab/WholebodyVLA](https://github.com/OpenDriveLab/WholebodyVLA)（相关论文索引，**明确无具体开源时间表**） |
+| PILOT 官方训练/部署仓 | **未发现**独立可运行发布 |
+| 源码运行时序图 | **不适用**（无官方可复现入口） |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验要点（归纳）
 
 | 设置 | 要点 |
@@ -132,14 +132,6 @@ flowchart TB
 | 实机 | 楼梯、高台等非结构化场景；**VR 遥操作** + **自主分层 RL** |
 | 代码 | 入库时 **无官方公开仓库**（见 [参考来源](#参考来源)） |
 
-## 工程实践与开源状态（项目页核查，2026-07-20）
-
-| 资源 | 状态 |
-|------|------|
-| 相关索引仓 | [OpenDriveLab/WholebodyVLA](https://github.com/OpenDriveLab/WholebodyVLA)（相关论文索引，**明确无具体开源时间表**） |
-| PILOT 官方训练/部署仓 | **未发现**独立可运行发布 |
-| 源码运行时序图 | **不适用**（无官方可复现入口） |
-
 ## 结论
 
 **PILOT 的主贡献是「感知 + 全身 loco-manipulation 低层统一策略」；楼梯只是非结构化场景之一，不是专精爬梯论文。**
@@ -151,13 +143,6 @@ flowchart TB
 5. **定位是 LLC，高层可另接** — 真机展示 VR 遥操作与分层 RL；统一策略难训，靠 MoE+课程+残差缓解。
 6. **复现边界** — 入库时无官方训练/部署仓；源码运行时序图不适用。
 
-## 常见误区或局限
-
-- **误区：「PILOT = 又一个楼梯 locomotion 论文」。** 主任务是 **loco-manipulation LLC**（同时跟踪行走与上肢命令）；楼梯只是非结构化场景之一，与 [Explicit Stair Geometry](./paper-explicit-stair-geometry-humanoid-locomotion.md) 的 **几何 token 专精爬梯** 不同。
-- **误区：「统一策略一定优于分层」。** 训练难度高；论文用 **MoE + 课程 + 残差上肢** 缓解；高层仍可用 **分层 RL**，PILOT 定位 **低层**。
-- **误区：「11×11 图 = 任意感知」。** 与 [FastStair](./paper-faststair-humanoid-stair-ascent.md) 更大范围高程图或点云 BEV 相比，感知 **范围较局部**；优势在 **与全身操作联合端到端**。
-- **局限：** 自主 Lift-Box 演示的高层策略为仿真 RL 零样本迁移，实机状态估计依赖 **骨盆与箱子上的 mocap 标记**（论文称后续要做视觉高层以摆脱遥操作/外部动捕）；楼梯实验仅 5 次试验，高台为定性展示；暂无公开代码；与 [VIRAL](./paper-viral-humanoid-visual-sim2real.md) 等 **视觉高层** 正交，需自行对接命令接口；跨平台需重训感知与动力学。
-
 ## 与其他工作对比
 
 | 维度 | PILOT | HOMIE / FALCON / AMO | ULC / MoCap 统一 | Explicit Stair Geometry |
@@ -167,6 +152,13 @@ flowchart TB
 | 命令 | 速度+高度+躯干+**上肢关节** | 各异 | 跟踪参考 | 速度为主 |
 | 数据偏置 | **无 MoCap**，随机课程 | — | MoCap 偏置风险 | — |
 | 平台 | **G1** | 论文对比设置 | — | **G1** |
+
+## 常见误区或局限
+
+- **误区：「PILOT = 又一个楼梯 locomotion 论文」。** 主任务是 **loco-manipulation LLC**（同时跟踪行走与上肢命令）；楼梯只是非结构化场景之一，与 [Explicit Stair Geometry](./paper-explicit-stair-geometry-humanoid-locomotion.md) 的 **几何 token 专精爬梯** 不同。
+- **误区：「统一策略一定优于分层」。** 训练难度高；论文用 **MoE + 课程 + 残差上肢** 缓解；高层仍可用 **分层 RL**，PILOT 定位 **低层**。
+- **误区：「11×11 图 = 任意感知」。** 与 [FastStair](./paper-faststair-humanoid-stair-ascent.md) 更大范围高程图或点云 BEV 相比，感知 **范围较局部**；优势在 **与全身操作联合端到端**。
+- **局限：** 自主 Lift-Box 演示的高层策略为仿真 RL 零样本迁移，实机状态估计依赖 **骨盆与箱子上的 mocap 标记**（论文称后续要做视觉高层以摆脱遥操作/外部动捕）；楼梯实验仅 5 次试验，高台为定性展示；暂无公开代码；与 [VIRAL](./paper-viral-humanoid-visual-sim2real.md) 等 **视觉高层** 正交，需自行对接命令接口；跨平台需重训感知与动力学。
 
 ## 关联页面
 

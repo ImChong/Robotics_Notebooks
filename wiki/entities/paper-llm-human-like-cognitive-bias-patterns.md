@@ -1,14 +1,13 @@
 ---
 type: entity
-status: draft
 project_id: llm-human-like-cognitive-bias-patterns
-project: https://liuaishan.github.io/publication.html
-venue: "npj Artificial Intelligence（作者发表列表所列）"
 tags: [paper, llm, evaluation, benchmark]
-updated: 2026-12-08
+status: complete
+updated: 2026-12-10
+venue: "npj Artificial Intelligence（作者发表列表所列）"
+project: "https://liuaishan.github.io/publication.html"
 summary: "记录大语言模型类人认知偏差论文的作者书目与相关逻辑推理题库。尚未获得全文，题库公开范围不等于论文评测协议。"
-original:
-  - ../../sources/papers/llm-human-like-cognitive-bias-patterns.md
+original: ../../sources/papers/llm-human-like-cognitive-bias-patterns.md
 sources:
   - ../../sources/papers/llm-human-like-cognitive-bias-patterns.md
   - ../../sources/datasets/mca-cognitive-bias-datasets.md
@@ -63,6 +62,10 @@ flowchart LR
 ## 工程实践
 
 先按文件签名区分 CSV 和 XLSX，再读入题目与答案；不要把第一道题当表头。若做新实验，保留题源和原始题号，在同题内配对，另行登记各条件、模板和评测版本。这里没有实际调用模型。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 评测与对比
 

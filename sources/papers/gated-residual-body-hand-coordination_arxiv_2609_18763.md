@@ -1,4 +1,6 @@
 # Gated Residual Body–Hand Coordination for Whole-Body Humanoid Teleoperation
+- **核对范围：** 已提取并核对 arXiv:2609.18763 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 > 来源归档（paper）；主来源为作者上传至 arXiv 的 v1 论文 HTML/PDF。
 

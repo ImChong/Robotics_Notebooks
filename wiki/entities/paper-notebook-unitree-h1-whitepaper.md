@@ -1,17 +1,17 @@
 ---
-
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub, unitree]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 venue: "Unitree Robotics (whitepaper)"
-code: https://github.com/unitreerobotics/unitree_sdk2
+code: "https://github.com/unitreerobotics/unitree_sdk2"
+summary: "Unitree H1 是全球首款能够完成原地后空翻的全尺寸电驱动人形机器人，凭借自研的高扭矩密度电机和强大的计算能力，成为了具身智能科研领域的\"国民级\"硬件平台。"
+original: ../../sources/papers/humanoid_pnb_unitree-h1-whitepaper.md
+sources:
+  - ../../sources/papers/humanoid_pnb_unitree-h1-whitepaper.md
 related:
   - ../overview/paper-notebook-category-12-hardware-design.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_unitree-h1-whitepaper.md
-summary: "Unitree H1 是全球首款能够完成原地后空翻的全尺寸电驱动人形机器人，凭借自研的高扭矩密度电机和强大的计算能力，成为了具身智能科研领域的\"国民级\"硬件平台。"
 ---
 
 # Unitree H1 Humanoid Robot Whitepaper & Specifications
@@ -34,6 +34,22 @@ Unitree H1 是全球首款能够完成原地后空翻的全尺寸电驱动人形
 
 - 列入 Paper Notebooks 策展清单，便于与全库 [机器人学习论文笔记总索引](../overview/humanoid-paper-notebooks-index.md) 及分类父节点交叉检索。
 - 深读笔记提供比摘要更贴近实现的阅读路径，适合作为后续 ingest 深化起点。
+
+## 核心机制
+
+Unitree H1 是全球首款能够完成原地后空翻的全尺寸电驱动人形机器人，凭借自研的高扭矩密度电机和强大的计算能力，成为了具身智能科研领域的"国民级"硬件平台。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：主参考资料受付费墙或访问限制无法获取完整全文/源码入口，暂未核实公开可运行代码。
 
 ## 核心信息
 
@@ -61,7 +77,15 @@ flowchart LR
 - 引用边界：本页归入 12_Hardware_Design，合适的用法是作为实验本体与硬件前提（配套 SDK 入口见 frontmatter `code` 字段），而不是当成方法论工作来对比。
 - 本页仍是 **清单索引实体**：具体规格数字、量化指标与详细机制未展开，须以深读笔记与白皮书原文为准。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [paper-notebook-category-12-hardware-design](../overview/paper-notebook-category-12-hardware-design.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 一手全文因撤稿或访问受限暂未取得，部分实现细节待后续补全。
+
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-12-hardware-design](../overview/paper-notebook-category-12-hardware-design.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

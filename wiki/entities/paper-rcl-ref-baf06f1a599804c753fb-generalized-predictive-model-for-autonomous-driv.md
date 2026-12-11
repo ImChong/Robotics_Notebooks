@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 venue: "CVPR 2024"
 summary: "RCL Awesome WAM 清单收录（WAMs）；细节以原文 PDF / 项目页为准。"
+original: ../../sources/papers/rcl_awesome_wam_ref_baf06f1a599804c753fb_generalized-predictive-model-for-autonom.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_baf06f1a599804c753fb_generalized-predictive-model-for-autonom.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_baf06f1a599804c753fb_generalized-predictive-model-for-autonom.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # Generalized Predictive Model for Autonomous Driving
@@ -40,16 +41,6 @@ RCL Awesome WAM 清单收录（WAMs）；细节以原文 PDF / 项目页为准�
 - RCL Awesome WAM 清单收录（WAMs）；细节以原文 PDF / 项目页为准。
 - 想横向对照同一分组的其他工作，可以从 [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 逐条展开。
 - 顺着列表实体 [Awesome World-Action Models](paper-rcl-wam-robot-learning-control-survey.md) 与站内 WAM / VLA 方法页，可以接回对应的学习主线。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 368/564 |
-| 分组 | WAMs |
-| 出处 | CVPR 2024 |
-| 论文 | <https://openaccess.thecvf.com/content/CVPR2024/html/Yang_Generalized_Predictive_Model_for_Autonomous_Driving_CVPR_2024_paper.html> |
-| 子类 / 象限 | 神经世界模拟器 · 不适用 |
 
 ## 核心机制（归纳）
 
@@ -86,6 +77,22 @@ flowchart LR
   MLP --> Plan["Predicted Ego Trajectory"]
 ```
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 368/564 |
+| 分组 | WAMs |
+| 出处 | CVPR 2024 |
+| 论文 | <https://openaccess.thecvf.com/content/CVPR2024/html/Yang_Generalized_Predictive_Model_for_Autonomous_Driving_CVPR_2024_paper.html> |
+| 子类 / 象限 | 神经世界模拟器 · 不适用 |
+
 ## 评测与指标
 
 - **nuScenes 视频预测（Table 2）**：在无需 3D 未来布局输入的纯视觉设定下，`GenAD`（OpenDV-2K 预训练）取得 **FID 15.4 / FVD 184**，显著优于 `DriveGAN`（73.4 / 502）、`DriveDreamer`（52.6 / 452）、`DrivingDiffusion`（15.8 / 332，FVD 降低 44.5%）及仅用 nuScenes 训练的变体 `GenAD-nus`（15.4 / 244），详见 [原文](https://openaccess.thecvf.com/content/CVPR2024/html/Yang_Generalized_Predictive_Model_for_Autonomous_Driving_CVPR_2024_paper.html)。
@@ -108,7 +115,7 @@ flowchart LR
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

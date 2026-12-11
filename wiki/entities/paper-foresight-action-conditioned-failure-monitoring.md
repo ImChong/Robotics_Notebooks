@@ -2,17 +2,17 @@
 type: entity
 tags: [paper, world-models, survey-curated, embodied-wm-six-routes]
 status: complete
-updated: 2026-08-25
-venue: curated
-
+updated: 2026-12-10
+venue: "curated"
+summary: "Foresight (PI)（具身世界模型六路线专题）：动作条件表征监测失败风险，服务端侧安全闭环。"
+original: ../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
+sources:
+  - ../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
 related:
   - ../overview/embodied-wm-six-routes-technology-map.md
   - ../overview/embodied-wm-route-outlook.md
   - ../methods/generative-world-models.md
   - ../concepts/world-action-models.md
-sources:
-  - ../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
-summary: "Foresight (PI)（具身世界模型六路线专题）：动作条件表征监测失败风险，服务端侧安全闭环。"
 ---
 
 # Foresight (PI)
@@ -37,6 +37,19 @@ summary: "Foresight (PI)（具身世界模型六路线专题）：动作条件�
 - 属于六路线 taxonomy 的 **趋势与判断**：预测结果被用于 **文内五个判断与行业方向所引工作。**
 - 与 [六路线技术地图](../overview/embodied-wm-six-routes-technology-map.md) 中同段工作对照阅读，避免与 WAM/评估/记忆类节点混淆。
 
+## 核心机制
+
+Foresight (PI)（具身世界模型六路线专题）：动作条件表征监测失败风险，服务端侧安全闭环。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 项 | 内容 |
@@ -53,10 +66,6 @@ flowchart LR
     B --> C["服务端侧失败风险监测"]
     C --> D["触发安全闭环告警 (不直接改写动作)"]
 ```
-
-## 核心机制
-
-Foresight (PI)（具身世界模型六路线专题）：动作条件表征监测失败风险，服务端侧安全闭环。
 
 ## 结论
 
@@ -77,11 +86,6 @@ Foresight (PI)（具身世界模型六路线专题）：动作条件表征监测
 - **同路线邻接工作**（综述 **趋势与判断** 段）：[CheckVLA](./paper-checkvla-execution-time-verification.md)、[PIN-WM](./paper-sa-2504-16693-pin-wm-learning-physics-informed-world-models-fo.md)。
 - **对照要点**：Foresight 用动作条件表征 **监测失败风险**（服务端侧安全闭环），本身不改写动作；CheckVLA 则直接介入后续动作——差别是「只报警」还是「接管控制」。
 - **跨路线区分**：**趋势与判断** 段不是第七条闭环职责路线，而是综述对 2026-08 走向的展望；要判断本条目「预测结果被谁消费」，须先把它落回具体路线（模型构建 / 规划 / 学习 / 行动 / 评估 / 上下文）。定量对照回到各自原文，本页不做跨论文数字拼接。
-
-## 工程实践
-
-- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
-- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 局限与风险
 

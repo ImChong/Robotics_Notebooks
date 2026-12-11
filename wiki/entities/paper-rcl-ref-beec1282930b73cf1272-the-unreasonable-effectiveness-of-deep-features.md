@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 venue: "CVPR 2018"
 summary: "RCL Awesome WAM 清单收录（Evaluation metrics）；细节以原文 PDF / 项目页为准。"
+original: ../../sources/papers/rcl_awesome_wam_ref_beec1282930b73cf1272_the-unreasonable-effectiveness-of-deep-f.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_beec1282930b73cf1272_the-unreasonable-effectiveness-of-deep-f.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_beec1282930b73cf1272_the-unreasonable-effectiveness-of-deep-f.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # The Unreasonable Effectiveness of Deep Features as a Perceptual Metric
@@ -42,18 +43,6 @@ sources:
 - **揭示“感知相似度”是深度表征的涌现性质**：经典像素级 $\ell_2$/PSNR 与浅层结构指标 SSIM/FSIM 均假设像素独立或对几何形变脆弱；本文首次在大规模心理物理学实验上证实，只要经过有效的视觉表征学习（包括无监督 k-means 与自监督 BiGAN/Puzzle/SplitBrain），深度隐藏层特征间的余弦/$\ell_2$ 距离即可大幅超越传统指标。
 - **奠定生成式视觉与世界模型评测/损失基础**：LPIPS 现已成为图像重建、扩散模型、一致模型蒸馏（如 Consistency Models 消融证实 LPIPS 为最优距离度量）以及视频/机器人视觉世界模型预测误差评估的核心指标。
 - 想横向对照同一分组的其他工作，可以从 [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 逐条展开，或顺着列表实体 [Awesome World-Action Models](paper-rcl-wam-robot-learning-control-survey.md) 接回对应主线。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 145/564 |
-| 分组 | Evaluation metrics |
-| 出处 | CVPR 2018 (pp. 586–595) |
-| 作者 / 机构 | Richard Zhang, Phillip Isola, Alexei A. Efros, Eli Shechtman, Oliver Wang（UC Berkeley, OpenAI, Adobe Research） |
-| 论文 | <https://openaccess.thecvf.com/content_cvpr_2018/html/Zhang_The_Unreasonable_Effectiveness_CVPR_2018_paper.html> |
-| 代码 / 数据 | <https://github.com/richzhang/PerceptualSimilarity> |
-| 子类 / 象限 | 图像质量指标 · 评估指标与协议 · 视觉编码器与表征 · 不适用 |
 
 ## 核心机制（归纳）
 
@@ -89,6 +78,37 @@ flowchart LR
 
 关于感知损失在生成模型蒸馏与世界模型预测中的运用，可对照站内 [Consistency Models](paper-rcl-ref-041a05059886890708fc-consistency-models.md) 与 [generative-world-models.md](../methods/generative-world-models.md)。
 
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `richzhang/PerceptualSimilarity` 提供基准运行与评测脚本 `train.py`、`lpips/trainer.py` 与 `scripts/eval_valsets.sh`（检出入口符号 `Trainer, squeezenet, alexnet`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as train.py
+    participant HARN as lpips/trainer.py
+    participant AGT as scripts/eval_valsets.sh
+    participant MET as lpips
+    RUN->>HARN: Load benchmark manifest and task suite via main
+    HARN->>AGT: Dispatch task observation and query Trainer
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 145/564 |
+| 分组 | Evaluation metrics |
+| 出处 | CVPR 2018 (pp. 586–595) |
+| 作者 / 机构 | Richard Zhang, Phillip Isola, Alexei A. Efros, Eli Shechtman, Oliver Wang（UC Berkeley, OpenAI, Adobe Research） |
+| 论文 | <https://openaccess.thecvf.com/content_cvpr_2018/html/Zhang_The_Unreasonable_Effectiveness_CVPR_2018_paper.html> |
+| 代码 / 数据 | <https://github.com/richzhang/PerceptualSimilarity> |
+| 子类 / 象限 | 图像质量指标 · 评估指标与协议 · 视觉编码器与表征 · 不适用 |
+
 ## 评测与指标
 
 - **综合 2AFC 一致率（传统+CNN 失真与 4 项真实算法共 6 个测试集均值，Sec 4.1）**：
@@ -119,7 +139,7 @@ flowchart LR
 3. **随机权重无效，表征训练信号不可少**：随机初始化网络仅靠卷积结构无法获得可靠感知度量，必须依赖从自然图像统计/语义/自监督任务学到的滤波器方向。
 4. **注意指标适用前提**：LPIPS 针对空间对齐图像的低层感知相似度设计（BAPPS 为 64×64 图像块），不直接替代分布级多样性和真实感指标（如 FID）或大尺度几何/语义推理评估。
 
-## 常见误区
+## 常见误区与局限
 
 1. **误以为只有 ImageNet 监督预训练 VGG 才能做感知损失**：原文实证表明 SqueezeNet、AlexNet 以及 BiGAN/Puzzle/SplitBrain 等自监督、甚至堆叠 k-means 无监督特征同样具备优异的感知一致性。
 2. **误以为用人工感知标注端到端微调整个网络（`tune`）一定更好**：原文明确给出负结果——全网微调会过拟合合成失真分布，在真实算法输出上反而降低准确率。

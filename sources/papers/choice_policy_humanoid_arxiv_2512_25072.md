@@ -1,4 +1,6 @@
 # Coordinated Humanoid Manipulation with Choice Policies（arXiv:2512.25072）
+- **核对范围：** 已提取并核对 arXiv:2512.25072 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 > 来源归档（ingest · 原文 arXiv 论文）
 

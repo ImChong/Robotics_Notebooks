@@ -1,17 +1,17 @@
 ---
 type: entity
-title: "Scaling Large Motion Models with Million-Level Human Motions (Being-M0)"
-summary: "智在无界（BeingBeyond）ICML 2025 百万级人体运动大模型：构建 1.21M 片段/1456.4h/2.48M 分级描述数据集 MotionLib 与免 IK 的 SMPL-D135 2D-LFQ MotionBook 离散词表，并在 GPT-2 至 LLaMA-3 8B 验证数据与全参数微调的 OOD 扩展律。"
-status: complete
-updated: 2026-11-22
-arxiv: "2410.03311"
-institutions: [beingbeyond]
 tags: [beingbeyond, paper, human-motion-generation, motionlib, 2d-lfq, scaling-law, smpl]
-original:
-  - ../../sources/papers/being-m0_arxiv_2410_03311.md
+status: complete
+updated: 2026-12-10
+arxiv: "2410.03311"
+summary: "智在无界（BeingBeyond）ICML 2025 百万级人体运动大模型：构建 1.21M 片段/1456.4h/2.48M 分级描述数据集 MotionLib 与免 IK 的 SMPL-D135 2D-LFQ MotionBook 离散词表，并在 GPT-2 至 LLaMA-3 8B 验证数据与全参数微调的 OOD 扩展律。"
+original: ../../sources/papers/being-m0_arxiv_2410_03311.md
 sources:
   - ../../sources/papers/being-m0_arxiv_2410_03311.md
   - ../../sources/papers/humanoid_pnb_scaling-large-motion-models-with-million-level-h.md
+title: Scaling Large Motion Models with Million-Level Human Motions (Being-M0)
+institutions:
+  - beingbeyond
 ---
 
 # Scaling Large Motion Models with Million-Level Human Motions (Being-M0)
@@ -63,6 +63,10 @@ flowchart TD
 - **骨干与微调选择**：研究结果表明对于离散运动词表与大语言模型对齐，**全参数微调**在动作保真与语义相关性上持续优于低秩适配（LoRA）。
 - **表征接口复用**：SMPL-D135 参数可直接对接后置重定向模块映射至 Unitree G1/H1 等人形机器人（如 [RLPF](paper-notebook-rl-from-physical-feedback-aligning-large-motion.md) 所述流程）。
 - **开源状态核查**：**源码运行时序图：不适用**（截至 2026-11-21，官方仓库 [BeingBeyond/Being-M0](https://github.com/BeingBeyond/Being-M0) commit `0ef4404` 仅包含占位 `README.md` 与 `docs/` 展示资源，README 声明 *"We will release our code and part of our dataset soon."*，尚未释出训练或分词源码）。
+
+### 源码运行时序图
+
+**不适用**：官方入口 https://github.com/BeingBeyond/Being-M0 经核查仅包含项目静态主页或占位说明，未提供可独立运行的训练/推理代码入口。
 
 ## 结论
 

@@ -2,21 +2,26 @@
 type: entity
 tags: [paper, vla, policy-distillation, flow-matching, efficient-inference, manipulation]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2610.02832"
 summary: "FastOPD 用单个学生 on-policy 状态上的教师速度监督和有限区间自一致性，把大型 flow-VLA 蒸馏为约 451M 参数、少步运行的轻量学生；官方代码截至入库日待发布。"
+original: ../../sources/papers/fastopd_arxiv_2610_02832.md
+sources:
+  - ../../sources/papers/fastopd_arxiv_2610_02832.md
+  - ../../sources/sites/fastopd.md
 related:
   - ../methods/vla.md
   - ../methods/diffusion-policy.md
   - ../concepts/world-action-models.md
-sources:
-  - ../../sources/papers/fastopd_arxiv_2610_02832.md
-  - ../../sources/sites/fastopd.md
 ---
 
 # FastOPD：VLA 的快速 on-policy 蒸馏
 
 **FastOPD** 在学生策略自己的流生成轨迹上只查询一次教师，再以自一致性将局部监督传播到多步跳转，兼顾模型压缩和少步推理。
+
+## 一句话定义
+
+**FastOPD：VLA 的快速 on-policy 蒸馏**：FastOPD 用单个学生 on-policy 状态上的教师速度监督和有限区间自一致性，把大型 flow-VLA 蒸馏为约 451M 参数、少步运行的轻量学生；官方代码截至入库日待发布。
 
 ## 英文缩写速查
 
@@ -56,6 +61,10 @@ flowchart LR
 - **训练省时：** 项目页报告每 1,000 iteration 从标准 OPD 的 9.51 小时降为 1.43 小时；在 LIBERO 达到相近单步水平约快 5.7 倍。
 - **开源边界：** 截至 2026-10-06，官方项目页尚未给出代码、权重或独立数据下载链接，故源码运行时序图不适用；不要照论文数字误写为可直接复现。
 - **适用建议：** 若当前瓶颈是 teacher rollout/去噪延迟而非视觉骨干前向，少步 flow map 有针对性；仍需在自己的机器人上验证观察频率、action chunk、控制周期与失败恢复。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 实验与评测
 

@@ -1,25 +1,21 @@
 ---
 type: entity
 project_id: s2-vla-state-space-guided
-tags:
-  - paper
-  - vla
-  - long-horizon
-  - manipulation
-  - attention
+tags: [paper, vla, long-horizon, manipulation, attention]
 status: complete
-updated: 2026-11-05
+updated: 2026-12-10
 arxiv: "2606.27872"
+summary: "S²-VLA（状态空间引导的长程操作）（arXiv:2606.27872）：S²-VLA 针对长程任务中误差累积的问题，引入状态空间引导自适应注意力（SSGAA）：用跟踪任务进度的信念状态生成动态门控权重，自适应融合视觉、任务意图与时序动作三类特征。"
+original: ../../sources/papers/s2_vla_state_space_guided_arxiv_2606_27872.md
+sources:
+  - ../../sources/papers/s2_vla_state_space_guided_arxiv_2606_27872.md
+  - ../../sources/blogs/wechat_xinjiqishijue_embodied_algorithm_stack_2026-11-04.md
 related:
   - ../methods/vla.md
   - ../entities/paper-hifor-hierarchical-foresight-vla.md
   - ../entities/paper-s-squared-vla.md
   - ../methods/action-chunking.md
   - ../overview/embodied-algorithm-stack-2026-vla-diffusion-rl-world-model.md
-sources:
-  - ../../sources/papers/s2_vla_state_space_guided_arxiv_2606_27872.md
-  - ../../sources/blogs/wechat_xinjiqishijue_embodied_algorithm_stack_2026-11-04.md
-summary: "S²-VLA（状态空间引导的长程操作）（arXiv:2606.27872）：S²-VLA 针对长程任务中误差累积的问题，引入状态空间引导自适应注意力（SSGAA）：用跟踪任务进度的信念状态生成动态门控权重，自适应融合视觉、任务意图与时序动作三类特征。"
 ---
 
 # S²-VLA（状态空间引导的长程操作）
@@ -42,6 +38,22 @@ summary: "S²-VLA（状态空间引导的长程操作）（arXiv:2606.27872）�
 ## 为什么重要
 
 - 在文章的 2026 算法栈里属于：VLA层；总览见 [2026 具身智能算法栈：VLA、扩散策略、强化学习与世界模型（一手核对版）](../overview/embodied-algorithm-stack-2026-vla-diffusion-rl-world-model.md)。
+
+## 核心机制
+
+S²-VLA（状态空间引导的长程操作）（arXiv:2606.27872）：S²-VLA 针对长程任务中误差累积的问题，引入状态空间引导自适应注意力（SSGAA）：用跟踪任务进度的信念状态生成动态门控权重，自适应融合视觉、任务意图与时序动作三类特征。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 一手资料（arXiv 摘要页）
 
@@ -106,6 +118,10 @@ flowchart TD
 - **文章：** 文章称「S²-VLA 利用状态空间引导长程操作」。
 - **核对：** 摘要与文章一致。**库内已有的 `paper-s-squared-vla`（arXiv:2607.13926）是另一篇驾驶 VLA，不是同一篇**；本节点对应 arXiv:2606.27872。
 
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [vla](../methods/vla.md)
@@ -119,3 +135,9 @@ flowchart TD
 - [s2_vla_state_space_guided_arxiv_2606_27872.md](../../sources/papers/s2_vla_state_space_guided_arxiv_2606_27872.md)
 - [wechat_xinjiqishijue_embodied_algorithm_stack_2026-11-04.md](../../sources/blogs/wechat_xinjiqishijue_embodied_algorithm_stack_2026-11-04.md)
 - [arXiv:2606.27872](https://arxiv.org/abs/2606.27872)
+
+## 继续阅读
+
+- [vla](../methods/vla.md)
+- [paper-hifor-hierarchical-foresight-vla](../entities/paper-hifor-hierarchical-foresight-vla.md)
+- [paper-s-squared-vla](../entities/paper-s-squared-vla.md)

@@ -1,4 +1,6 @@
 # EmbodiedSWE: Coding Agents for Long-Horizon Dexterous Robotics
+- **核对范围：** 已提取并核对 arXiv:2609.27308 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 - **标题：** EmbodiedSWE: Coding Agents for Long-Horizon Dexterous Robotics
 - **类型：** paper

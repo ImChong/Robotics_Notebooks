@@ -1,19 +1,13 @@
 ---
 type: entity
 project_id: flavor-hierarchical-spatio-temporal-map-exploration
-tags:
-  - paper
-  - exploration
-  - uav
-  - lidar
-  - mapping
-  - planning
-  - whu
-  - ntu
+tags: [paper, exploration, uav, lidar, mapping, planning, whu, ntu]
 status: complete
-updated: 2026-11-11
+updated: 2026-12-10
 arxiv: "2611.11489"
-original:
+summary: "FLAVOR（arXiv:2611.11489）：UAV 大范围 3D 探索中把稠密度量几何限制在固定大小的机器人中心局部地图，只保留 LiDAR 关键帧可见性、未完成前沿任务、里程计锚点与稀疏拓扑路线；MARSIM 三场景对 EPIC 缩短 31.98–41.88% 时间、地图内存少 94–99%，另有两处真机部署。"
+original: ../../sources/papers/flavor-hierarchical-spatio-temporal-map-exploration_arxiv_2611_11489.md
+sources:
   - ../../sources/papers/flavor-hierarchical-spatio-temporal-map-exploration_arxiv_2611_11489.md
 related:
   - ../tasks/autonomous-exploration.md
@@ -24,9 +18,6 @@ related:
   - ../methods/lidar-odometry-fusion.md
   - ../methods/trajectory-optimization.md
   - ../comparisons/mobile-robot-navigation-planning-methods.md
-sources:
-  - ../../sources/papers/flavor-hierarchical-spatio-temporal-map-exploration_arxiv_2611_11489.md
-summary: "FLAVOR（arXiv:2611.11489）：UAV 大范围 3D 探索中把稠密度量几何限制在固定大小的机器人中心局部地图，只保留 LiDAR 关键帧可见性、未完成前沿任务、里程计锚点与稀疏拓扑路线；MARSIM 三场景对 EPIC 缩短 31.98–41.88% 时间、地图内存少 94–99%，另有两处真机部署。"
 ---
 
 # FLAVOR：层级时空地图表示（arXiv:2611.11489）
@@ -91,6 +82,18 @@ flowchart TD
   M --> A
 ```
 
+## 工程实践
+
+- **实现栈（论文自述）：** 局部地图用 ROG-Map，仿真用 MARSIM，真机状态估计用改版 FAST-LIO2，视点覆盖与骨架沿用 EPIC 的递归球覆盖思路（§3.3.1），轨迹用 FIRI 与 GCOPTER。相邻的 LiDAR 里程计背景见 [LiDAR 里程计融合](../methods/lidar-odometry-fusion.md)，轨迹优化背景见 [轨迹优化](../methods/trajectory-optimization.md)。
+- **关键参数（表 2，仿真）：** 局部窗口 Cave 40×40×36 m、Forest 36×36×10 m、Lava Tube 48×48×16 m，分辨率 0.4 m；可见性分辨率 2°，范围 0.1–16 / 18 / 19 m。
+- **真机平台（§4.3）：** 自制 UAV，Intel N305 边缘计算机、Livox MID360（水平 360°，垂直 −7° 到 52°，安装俯仰 −30°）、NxtPX4v2 飞控、STM32 通信模块；最大速度 1.2 m/s；窗口 24×24×10 m（森林）与 36×36×10 m（施工现场）；全部探索管线在机载处理器上运行，全局点云只用于离线可视化。
+- **开源状态：** 文章未给代码；项目页有指向 `github.com/yizhezhang0418/FLAVOR` 的图标，但该仓库 README 请求返回 404，内容**未核实**，故 frontmatter 不写 `code:`。
+- **复现要点（我的判断）：** 依赖外部提供的位姿与注册点云（§3.1.1），换传感器或里程计需重新调窗口、可见性范围等参数；论文未给出这些参数的敏感性分析。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验结果
 
 **仿真（MARSIM 三个大型点云场景 Cave / Forest / Lava Tube，§4.1–4.2）。** 基线为 TARE、ERRT、FALCON、EPIC；只有 EPIC 与 FLAVOR 在三个场景都完成（表 3）。指标为完成时间、地图表示内存与规划时延：
@@ -119,14 +122,6 @@ flowchart TD
 2. 仿真中对 EPIC 完成时间缩短 31.98–41.88%，地图内存少 94–99%（表 3、表 4）。
 3. 真机在 Intel N305 机载完成全部探索管线，内存较 ikd-tree 少 62–93%（表 6）。
 4. 局限：无消融、无重复运行方差、完成时间只对单一基线，真机尺度小且速度保守，全局部分仍随探索增长。
-
-## 工程实践
-
-- **实现栈（论文自述）：** 局部地图用 ROG-Map，仿真用 MARSIM，真机状态估计用改版 FAST-LIO2，视点覆盖与骨架沿用 EPIC 的递归球覆盖思路（§3.3.1），轨迹用 FIRI 与 GCOPTER。相邻的 LiDAR 里程计背景见 [LiDAR 里程计融合](../methods/lidar-odometry-fusion.md)，轨迹优化背景见 [轨迹优化](../methods/trajectory-optimization.md)。
-- **关键参数（表 2，仿真）：** 局部窗口 Cave 40×40×36 m、Forest 36×36×10 m、Lava Tube 48×48×16 m，分辨率 0.4 m；可见性分辨率 2°，范围 0.1–16 / 18 / 19 m。
-- **真机平台（§4.3）：** 自制 UAV，Intel N305 边缘计算机、Livox MID360（水平 360°，垂直 −7° 到 52°，安装俯仰 −30°）、NxtPX4v2 飞控、STM32 通信模块；最大速度 1.2 m/s；窗口 24×24×10 m（森林）与 36×36×10 m（施工现场）；全部探索管线在机载处理器上运行，全局点云只用于离线可视化。
-- **开源状态：** 文章未给代码；项目页有指向 `github.com/yizhezhang0418/FLAVOR` 的图标，但该仓库 README 请求返回 404，内容**未核实**，故 frontmatter 不写 `code:`。
-- **复现要点（我的判断）：** 依赖外部提供的位姿与注册点云（§3.1.1），换传感器或里程计需重新调窗口、可见性范围等参数；论文未给出这些参数的敏感性分析。
 
 ## 与文章说法的核对
 

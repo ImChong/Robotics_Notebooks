@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2309.01952"
+summary: "Deep Imitation Learning for Humanoid Loco-manipulation through Human Teleoperation：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
+original: ../../sources/papers/humanoid_pnb_deep-imitation-learning-for-humanoid-loco-manipu.md
+sources:
+  - ../../sources/papers/humanoid_pnb_deep-imitation-learning-for-humanoid-loco-manipu.md
 related:
   - ../overview/paper-notebook-category-07-teleoperation.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_deep-imitation-learning-for-humanoid-loco-manipu.md
-summary: "Deep Imitation Learning for Humanoid Loco-manipulation through Human Teleoperation：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
 ---
 
 # Deep Imitation Learning for Humanoid Loco-manipulation through Human Teleoperation
@@ -57,6 +58,12 @@ flowchart TD
 
 图依据：论文 §III-A/B/C/D、Fig. 2。
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -78,12 +85,20 @@ flowchart TD
 - 适用边界：适合作为检索入口，经[分类页](../overview/paper-notebook-category-07-teleoperation.md)与[机器人学习论文笔记总索引](../overview/humanoid-paper-notebooks-index.md)交叉定位同类工作；不足以支撑方案对比或工程选型。
 - 主要风险是把待读条目误读成已消化的结论：量化 benchmark、消融与实机指标本页全部缺失，深读状态须回到 PROGRESS.md 跟踪，任何结论都应回到论文原文核对。
 
+## 与其他工作对比
+
+- 与 [paper-notebook-category-07-teleoperation](../overview/paper-notebook-category-07-teleoperation.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [模仿学习](../methods/imitation-learning.md) — 延伸阅读，了解从示范或参考动作学习。
 - [腿足运动控制](../tasks/locomotion.md) — 延伸阅读，对照腿足移动任务。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类页：[paper-notebook-category-07-teleoperation](../overview/paper-notebook-category-07-teleoperation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

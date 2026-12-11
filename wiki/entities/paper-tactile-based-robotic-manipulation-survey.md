@@ -3,23 +3,28 @@ type: entity
 project_id: tactile-based-robotic-manipulation-survey
 tags: [paper, survey, manipulation, tactile, robot-learning]
 status: complete
-updated: 2026-11-06
+updated: 2026-12-10
 arxiv: "2610.30438"
 venue: "Annual Review of Control, Robotics, and Autonomous Systems, Volume 10 (2027)"
+summary: "这篇综述把触觉机器人操作组织为力学驱动与数据驱动两条互补路线：前者将接触力学显式映射到操作状态和动作，后者从数据学习触觉表征与策略。"
+original: ../../sources/papers/tactile_based_robotic_manipulation_survey_arxiv_2610_30438.md
+sources:
+  - ../../sources/papers/tactile_based_robotic_manipulation_survey_arxiv_2610_30438.md
 related:
   - ../overview/hub-tactile.md
   - ../concepts/tactile-sensing.md
   - ../concepts/contact-rich-manipulation.md
   - ../concepts/visuo-tactile-fusion.md
   - ./paper-tf-art-tactile-force-survey.md
-sources:
-  - ../../sources/papers/tactile_based_robotic_manipulation_survey_arxiv_2610_30438.md
-summary: "这篇综述把触觉机器人操作组织为力学驱动与数据驱动两条互补路线：前者将接触力学显式映射到操作状态和动作，后者从数据学习触觉表征与策略。"
 ---
 
 # Tactile-Based Robotic Manipulation（触觉机器人操作综述）
 
 **一句话定义：** 这篇综述梳理机器人如何从接触处获得触觉信息，并比较显式力学推理与数据学习怎样把触觉转化为操作动作。
+
+## 一句话定义
+
+**Tactile-Based Robotic Manipulation（触觉机器人操作综述）**：这篇综述把触觉机器人操作组织为力学驱动与数据驱动两条互补路线：前者将接触力学显式映射到操作状态和动作，后者从数据学习触觉表征与策略。
 
 ## 英文缩写速查
 
@@ -55,6 +60,17 @@ flowchart TD
 
 图依据：综述章节结构图（论文 §1–§5：§2 基础、§3 力学驱动视角及 §3.1/§3.2 子节、§4 数据驱动视角 §4.1–§4.4、§5 开放问题）。
 
+## 工程实践
+
+在实际系统中，可把两条路线视作互补工具：
+
+1. 先确认任务需要估计的接触量，例如接触状态、法向/切向力、滑移或接触几何。
+2. 若任务结构稳定、约束明确，优先评估可解释的接触状态表示和力学约束。
+3. 若接触模式复杂或难以手工建模，可评估从示范或交互数据学习的策略；记录传感器、采样频率、动作接口和失败恢复条件。
+4. 评估时分别报告任务成功率、接触稳定性和跨物体/跨传感器泛化，避免仅凭单一成功率判断触觉能力。
+
+本文为综述，没有发布可运行代码或数据集；以上是依据其归纳框架整理的工程检查项，不是论文报告的实验结论。
+
 ## 方法脉络
 
 ### 力学驱动路线
@@ -71,17 +87,6 @@ flowchart TD
 - **预测模型：** 学习触觉或交互的未来状态，为动作选择提供预测依据。
 
 这些方法降低了手工设计完整接触推理链的需求，但其表现会受到数据覆盖、传感器差异和训练任务范围影响。
-
-## 工程实践
-
-在实际系统中，可把两条路线视作互补工具：
-
-1. 先确认任务需要估计的接触量，例如接触状态、法向/切向力、滑移或接触几何。
-2. 若任务结构稳定、约束明确，优先评估可解释的接触状态表示和力学约束。
-3. 若接触模式复杂或难以手工建模，可评估从示范或交互数据学习的策略；记录传感器、采样频率、动作接口和失败恢复条件。
-4. 评估时分别报告任务成功率、接触稳定性和跨物体/跨传感器泛化，避免仅凭单一成功率判断触觉能力。
-
-本文为综述，没有发布可运行代码或数据集；以上是依据其归纳框架整理的工程检查项，不是论文报告的实验结论。
 
 ## 评测与证据
 

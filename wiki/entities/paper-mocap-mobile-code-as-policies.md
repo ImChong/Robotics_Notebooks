@@ -3,20 +3,21 @@ type: entity
 project_id: mocap-mobile-code-as-policies
 tags: [paper, mobile-manipulation, object-navigation, code-as-policy, human-video, manipulation]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-10
 arxiv: "2610.20998"
-project: https://mocap-7.github.io/MoCAP-page/
-code: https://github.com/MoCAP-7/MoCAP
+project: "https://mocap-7.github.io/MoCAP-page/"
+code: "https://github.com/MoCAP-7/MoCAP"
+summary: "MoCaP 把被动人类视频中的场景空间记忆与互动前站位先验转成移动操作线索：代码代理先找物，再按机器人自身可达性、碰撞和 IK 约束搜索可抓取的底盘位姿。论文在 YOR 真机上报告纸箱与罐子抓取均为 80%；代码已公开，但仓库未注明许可证。"
+original: ../../sources/papers/mocap_arxiv_2610_20998.md
+sources:
+  - ../../sources/papers/mocap_arxiv_2610_20998.md
+  - ../../sources/sites/mocap-project.md
+  - ../../sources/repos/mocap.md
 related:
   - ../tasks/manipulation.md
   - ../tasks/zero-shot-object-navigation.md
   - ../concepts/llm-robotics-control-interfaces.md
   - ./paper-simvla-zero-shot-mobile-manipulation.md
-sources:
-  - ../../sources/papers/mocap_arxiv_2610_20998.md
-  - ../../sources/sites/mocap-project.md
-  - ../../sources/repos/mocap.md
-summary: "MoCaP 把被动人类视频中的场景空间记忆与互动前站位先验转成移动操作线索：代码代理先找物，再按机器人自身可达性、碰撞和 IK 约束搜索可抓取的底盘位姿。论文在 YOR 真机上报告纸箱与罐子抓取均为 80%；代码已公开，但仓库未注明许可证。"
 ---
 
 # MoCaP：让机器人找到目标后站到能抓的位置
@@ -65,30 +66,6 @@ flowchart LR
 
 代码代理不是低层连续控制器；它在闭环中生成 Python 程序并调用有机器人约束的原语。失败调用会停止当前程序，让代理结合新观测和执行反馈调整下一步。
 
-## 源码运行时序图
-
-官方仓库 [MoCAP-7/MoCAP](https://github.com/MoCAP-7/MoCAP) 公开 `nav_planner/` 与 `yor_agent/`。项目页与论文链接到该实现；仓库未注明许可证。
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor User as 用户
-    participant Planner as nav_planner
-    participant Memory as 视频记忆文件
-    participant Agent as yor_agent / yor-agent
-    participant Robot as YOR 导航与机械臂服务
-    User->>Planner: nav-planner 视频路径
-    Planner->>Memory: 写空间记忆与互动事件
-    User->>Planner: nav-planner-readiness 视频路径
-    Planner->>Memory: 写互动准备线索
-    User->>Agent: yor-agent 配置、任务与记忆路径
-    Agent->>Robot: 导航、抓取候选与可行性检查
-    Robot-->>Agent: 状态、碰撞 / IK / 规划结果
-    Agent->>Robot: 执行可行底盘与机械臂动作
-    Robot-->>Agent: 新观测和执行反馈
-    Agent-->>User: 任务结果
-```
-
 ## 工程实践
 
 | 环节 | 实现与使用注意 |
@@ -132,6 +109,30 @@ sequenceDiagram
 | [SimVLA](./paper-simvla-zero-shot-mobile-manipulation.md) | 侧重仿真数据训练 VLA 并零样本迁移；MoCaP 使用冻结组件，将视频记忆接入运行时搜索与规划 |
 | [Zero-shot Object Navigation](../tasks/zero-shot-object-navigation.md) | 物体导航关注抵达可识别目标；MoCaP 进一步判断目标周围是否存在可操作的底盘与抓取配置 |
 
+
+## 源码运行时序图
+
+官方仓库 [MoCAP-7/MoCAP](https://github.com/MoCAP-7/MoCAP) 公开 `nav_planner/` 与 `yor_agent/`。项目页与论文链接到该实现；仓库未注明许可证。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User as 用户
+    participant Planner as nav_planner
+    participant Memory as 视频记忆文件
+    participant Agent as yor_agent / yor-agent
+    participant Robot as YOR 导航与机械臂服务
+    User->>Planner: nav-planner 视频路径
+    Planner->>Memory: 写空间记忆与互动事件
+    User->>Planner: nav-planner-readiness 视频路径
+    Planner->>Memory: 写互动准备线索
+    User->>Agent: yor-agent 配置、任务与记忆路径
+    Agent->>Robot: 导航、抓取候选与可行性检查
+    Robot-->>Agent: 状态、碰撞 / IK / 规划结果
+    Agent->>Robot: 执行可行底盘与机械臂动作
+    Robot-->>Agent: 新观测和执行反馈
+    Agent-->>User: 任务结果
+```
 ## 局限与风险
 
 - 评测限制于一个环境、一段视频和少数目标物体，当前证据主要证明系统可行，不代表多家庭泛化。

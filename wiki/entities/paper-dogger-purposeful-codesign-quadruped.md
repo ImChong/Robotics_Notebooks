@@ -1,18 +1,13 @@
 ---
 type: entity
-tags:
-  - paper
-  - quadruped
-  - co-design
-  - reinforcement-learning
-  - bayesian-optimization
-  - energy-efficiency
-  - hardware
-status: complete
-updated: 2026-11-09
-arxiv: "2611.02462"
 project_id: dogger-purposeful-codesign-quadruped
-original:
+tags: [paper, quadruped, co-design, reinforcement-learning, bayesian-optimization, energy-efficiency, hardware]
+status: complete
+updated: 2026-12-10
+arxiv: "2611.02462"
+summary: "Dogger（arXiv:2611.02462，TU Delft / 北京中关村学院 / DLR）：模块化仿生四足（三段式四连杆腿 + 可调膝并联弹簧），PPO 训练形态条件通用策略后固定，再用 TPE 贝叶斯优化选任务专用形态；实机零样本，系统级 CoT 相对基准降 18.6%（巡检）与 35.7%（载重）。"
+original: ../../sources/papers/dogger-purposeful-codesign-quadruped_arxiv_2611_02462.md
+sources:
   - ../../sources/papers/dogger-purposeful-codesign-quadruped_arxiv_2611_02462.md
 related:
   - ../tasks/locomotion.md
@@ -27,9 +22,6 @@ related:
   - ../entities/paper-raibo2-marathon-energy-efficient-quadruped.md
   - ../entities/paper-lunar-monoped-bilevel-codesign.md
   - ../entities/paper-learning-to-adapt-bio-inspired-quadruped-gait.md
-sources:
-  - ../../sources/papers/dogger-purposeful-codesign-quadruped_arxiv_2611_02462.md
-summary: "Dogger（arXiv:2611.02462，TU Delft / 北京中关村学院 / DLR）：模块化仿生四足（三段式四连杆腿 + 可调膝并联弹簧），PPO 训练形态条件通用策略后固定，再用 TPE 贝叶斯优化选任务专用形态；实机零样本，系统级 CoT 相对基准降 18.6%（巡检）与 35.7%（载重）。"
 ---
 
 # Dogger：学习面向任务的仿生四足协同设计（arXiv:2611.02462）
@@ -104,6 +96,16 @@ flowchart TD
 - 域随机化（体重、惯量、PD 增益、摩擦等，附录表 VI）、观测噪声、弹簧偏置噪声、速度扰动；设计选择阶段关闭域随机化以排除随机性对形态比较的影响。
 - 能耗模型：12 个电机的绕组损耗加机械功率（式 4）加定值的电子设备功率（式 3，含 Jetson），实机在系统级测量能耗。
 
+## 工程实践
+
+- **硬件（附录）：** 整机约 6.5 kg，机身 37 cm × 27 cm，Xiaomi Cybergear 24 V 电机（峰值 12 Nm / 关节），2 Ah 锂电池，Jetson Orin Nano，每条腿独立 CAN 总线，MPU-6050 IMU；材料为 PLA、PETG、TPU，普通 FDM 打印机可制造。改 λ 需重打印零件，改 φ 换线轮，改 o 移动线上夹子。
+- **实机数据（附录）：** 速度指令经 TCP 按预定时间表下发，机上 25 Hz 记录本体感知与能耗。
+- **复现注意：** 设计选择需要仿真中 CoT 与实机能耗模型对得上；论文给了能耗公式与超参表（表 I–VI），但正文与附录未列代码或项目页链接（入库日核对），完整复现依赖作者后续发布，推测。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 关键实验结果
 
 | 实验 | 设置 | 结果（论文章节） |
@@ -130,11 +132,13 @@ flowchart TD
 4. **相对基线优势很小**：仿真基线对比（III.E）中任务 1 不如 CPG+CMA-ES，任务 2 仅领先 3.2%–3.7% 且无显著性检验，部署选型时不应据此认定方法本身更优。
 5. **部署前提**是仿真 CoT 排序与实机一致；仿真 −12.6% 与实机 −18.6% 的差距只被归因于静态功耗，换平台需先校准能耗模型（式 3–4）。
 
-## 工程实践
+## 与其他工作对比
 
-- **硬件（附录）：** 整机约 6.5 kg，机身 37 cm × 27 cm，Xiaomi Cybergear 24 V 电机（峰值 12 Nm / 关节），2 Ah 锂电池，Jetson Orin Nano，每条腿独立 CAN 总线，MPU-6050 IMU；材料为 PLA、PETG、TPU，普通 FDM 打印机可制造。改 λ 需重打印零件，改 φ 换线轮，改 o 移动线上夹子。
-- **实机数据（附录）：** 速度指令经 TCP 按预定时间表下发，机上 25 Hz 记录本体感知与能耗。
-- **复现注意：** 设计选择需要仿真中 CoT 与实机能耗模型对得上；论文给了能耗公式与超参表（表 I–VI），但正文与附录未列代码或项目页链接（入库日核对），完整复现依赖作者后续发布，推测。
+| 对照 | 差异读法 |
+|------|----------|
+| Bjelonic 等 [8]（ANYmal 被动膝弹性协同设计，见 [ANYmal](../entities/anymal.md)） | 作者称其只搜索膝弹性，且教师策略搜索、学生策略部署；本文搜索几何加弹性，用单一设计感知策略（I，II.B.1） |
+| [RAIBO2 马拉松四足](../entities/paper-raibo2-marathon-energy-efficient-quadruped.md) | 同属提高四足系统级能效的硬件加学习路线；RAIBO2 面向单次电量跑完马拉松，本文面向可换腿的任务专用优化 |
+| [月球单足双层协同设计](../entities/paper-lunar-monoped-bilevel-codesign.md) | 同为协同设计；该页外层用差分进化加轨迹优化 / 任务空间控制评估，本文用 RL 策略评估，并上了实机 |
 
 ## 局限与风险
 
@@ -144,14 +148,6 @@ flowchart TD
 - **仿真到实机差距：** 仿真与实机的绝对 CoT 不同（III.B.2，作者自述），选形态的有效性依赖二者排序一致；仿真降幅（12.6%）与实机降幅（18.6%）相差较多，论文用静态功耗占比解释，未做其他归因。
 - **户外鲁棒性：** 仅定性视频，无成功率或能耗数字（III.F）。
 - **开源：** 正文未见代码链接，入库日未另查项目页。
-
-## 与其他工作对比
-
-| 对照 | 差异读法 |
-|------|----------|
-| Bjelonic 等 [8]（ANYmal 被动膝弹性协同设计，见 [ANYmal](../entities/anymal.md)） | 作者称其只搜索膝弹性，且教师策略搜索、学生策略部署；本文搜索几何加弹性，用单一设计感知策略（I，II.B.1） |
-| [RAIBO2 马拉松四足](../entities/paper-raibo2-marathon-energy-efficient-quadruped.md) | 同属提高四足系统级能效的硬件加学习路线；RAIBO2 面向单次电量跑完马拉松，本文面向可换腿的任务专用优化 |
-| [月球单足双层协同设计](../entities/paper-lunar-monoped-bilevel-codesign.md) | 同为协同设计；该页外层用差分进化加轨迹优化 / 任务空间控制评估，本文用 RL 策略评估，并上了实机 |
 
 ## 关联页面
 

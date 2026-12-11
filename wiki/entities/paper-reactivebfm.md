@@ -1,11 +1,30 @@
 ---
 type: entity
-tags: [paper, humanoid, whole-body-control, behavior-foundation-model, closed-loop, motion-planning, diffusion, text-conditioned, exposure-bias, curriculum-learning, unitree-g1, cuhk, shanghai-ai-lab, sim2real, asynchronous-control]
+tags:
+  - paper
+  - humanoid
+  - whole-body-control
+  - behavior-foundation-model
+  - closed-loop
+  - motion-planning
+  - diffusion
+  - text-conditioned
+  - exposure-bias
+  - curriculum-learning
+  - unitree-g1
+  - cuhk
+  - shanghai-ai-lab
+  - sim2real
+  - asynchronous-control
 status: complete
-updated: 2026-11-21
+updated: 2026-12-10
 arxiv: "2606.30362"
 venue: "CoRL 2026 (arXiv:2606.30362v3)"
-code: https://github.com/zjwzcx/ReactiveBFM
+code: "https://github.com/zjwzcx/ReactiveBFM"
+summary: "ReactiveBFM（CoRL 2026，arXiv:2606.30362v3）：把 BFM 类 universal tracker 与自回归运动扩散规划器闭合成实时规划–控制框架；scheduled prefix sampling 缓解 exposure bias，异步重规划 + trajectory chunking 对齐 50 Hz 跟踪；Unitree G1 真机实现文本条件全身运动、流式指令切换与零样本移动目标到达，扰动下 sim-to-sim 成功率 93.1%，代码开源于 zjwzcx/ReactiveBFM。"
+original: ../../sources/papers/reactivebfm_arxiv_2606_30362.md
+sources:
+  - ../../sources/papers/reactivebfm_arxiv_2606_30362.md
 related:
   - ../concepts/behavior-foundation-model.md
   - ../concepts/whole-body-control.md
@@ -17,11 +36,6 @@ related:
   - ./paper-scaling-bfm-humanoid.md
   - ./unitree-g1.md
   - ./amass.md
-sources:
-  - ../../sources/papers/reactivebfm_arxiv_2606_30362.md
-original:
-  - ../../sources/papers/reactivebfm_arxiv_2606_30362.md
-summary: "ReactiveBFM（CoRL 2026，arXiv:2606.30362v3）：把 BFM 类 universal tracker 与自回归运动扩散规划器闭合成实时规划–控制框架；scheduled prefix sampling 缓解 exposure bias，异步重规划 + trajectory chunking 对齐 50 Hz 跟踪；Unitree G1 真机实现文本条件全身运动、流式指令切换与零样本移动目标到达，扰动下 sim-to-sim 成功率 93.1%，代码开源于 zjwzcx/ReactiveBFM。"
 ---
 
 # ReactiveBFM
@@ -107,6 +121,28 @@ flowchart TB
 - 与 [SONIC](./nvidia-sonic.md)、[BFM](./paper-behavior-foundation-model-humanoid.md) 同族的 **预训练跟踪策略**：>1.02 亿帧、50 FPS 重定向数据、PPO + 强全局跟踪 reward + 域随机化。
 - 角色是 **高频执行引擎**，闭环鲁棒性 **不仅来自 tracker**，更来自规划层持续用真实状态 **闭合误差环**。
 
+## 工程实践
+
+- **以异步缓冲与实时优先级隔离解耦规划延迟和 50 Hz 控制：** 保持底层 tracker 占高优先级 RT CPU 核以 5.9 ms 闭环执行，当缓冲残余帧低于 $N_{\mathrm{buf}}=10$ 时后台非阻塞触发 TensorRT AR-MDM（19.3 ms），再由 trajectory chunking 平滑重叠块边界。
+- **Compact 36-dim 状态表示与前缀自回归训练缺一不可：** 剔除接触标志与冗余速度减小误差维度，训练按课程从 teacher forcing 逐步切换为带噪 self-rollout（去掉该课程 sim-to-sim 成功率从 93.1% 跌至 70.5%）。
+
+### 源码运行时序图
+
+官方仓库 `zjwzcx/ReactiveBFM` 提供仿真训练与策略运行入口 `deploy/scalebridge/utils/vive_tracker/online_client.py`、`deploy/scalebridge/utils/general_streamer/online_client.py` 与模块 `deploy/scalebridge/utils/xsens_dataloader/online_client.py`（检出类/函数 `ViveTrackerOnlineClient, OnlineClient, XsensOnlineClient`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as deploy/scalebridge/utils/vive_tracker/online_cli
+    participant ENV as deploy/scalebridge/utils/general_streamer/online
+    participant POL as deploy/scalebridge/utils/xsens_dataloader/online
+    participant SIM as numpy
+    CLI->>ENV: Parse args & initialize environment via main
+    ENV->>SIM: Step physics & sample observations/rewards
+    SIM-->>POL: Feed proprioception / visual observation tensor
+    POL->>ENV: Compute action via ViveTrackerOnlineClient and log rollout/checkpoint
+```
+
 ## 主要量化结果
 
 ### Sim-to-sim（躯干/骨盆 100N、0.1s 随机扰动）
@@ -145,11 +181,6 @@ flowchart TB
 - **相对 [ScaleBFM](./paper-scaling-bfm-humanoid.md)**：同 Shanghai AI Lab 栈与 G1 真机文化；ScaleBFM 专注 **低层 BFM scaling 与 Humanoid Transformer**，ReactiveBFM 在其 tracker 类能力之上叠 **闭环运动规划**。
 - **相对 TextOp / DART / Kimodo + SONIC 开环级联**：同类「文本/运动生成 + tracker」，但 ReactiveBFM **闭合 proprioceptive 反馈环**，扰动下成功率差距显著。
 - **相对 CLoSD、DartControl**：同为闭环递归规划，但 ReactiveBFM 强调 **真机部署、异步时延、exposure bias 课程** 三件套同时成立。
-
-## 工程实践
-
-- **以异步缓冲与实时优先级隔离解耦规划延迟和 50 Hz 控制：** 保持底层 tracker 占高优先级 RT CPU 核以 5.9 ms 闭环执行，当缓冲残余帧低于 $N_{\mathrm{buf}}=10$ 时后台非阻塞触发 TensorRT AR-MDM（19.3 ms），再由 trajectory chunking 平滑重叠块边界。
-- **Compact 36-dim 状态表示与前缀自回归训练缺一不可：** 剔除接触标志与冗余速度减小误差维度，训练按课程从 teacher forcing 逐步切换为带噪 self-rollout（去掉该课程 sim-to-sim 成功率从 93.1% 跌至 70.5%）。
 
 ## 常见误区或局限
 

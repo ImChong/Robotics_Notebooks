@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 venue: "ICML 2024"
 summary: "RCL Awesome WAM 清单收录（Components of WAMs）；细节以原文 PDF / 项目页为准。"
+original: ../../sources/papers/rcl_awesome_wam_ref_02a3d941412699a67ab3_prismatic-vlms-investigating-the-design.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_02a3d941412699a67ab3_prismatic-vlms-investigating-the-design.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_02a3d941412699a67ab3_prismatic-vlms-investigating-the-design.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # Prismatic VLMs
@@ -40,16 +41,6 @@ RCL Awesome WAM 清单收录（Components of WAMs）；细节以原文 PDF / 项
 - RCL Awesome WAM 清单收录（Components of WAMs）；细节以原文 PDF / 项目页为准。
 - 想横向对照同一分组的其他工作，可以从 [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 逐条展开。
 - 顺着列表实体 [Awesome World-Action Models](paper-rcl-wam-robot-learning-control-survey.md) 与站内 WAM / VLA 方法页，可以接回对应的学习主线。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 084/564 |
-| 分组 | Components of WAMs |
-| 出处 | ICML 2024 |
-| 论文 | <https://proceedings.mlr.press/v235/karamcheti24a.html> |
-| 子类 / 象限 | Language & vision-language backbones · 语言与VLM Backbone · 不适用 |
 
 ## 核心机制（归纳）
 
@@ -86,6 +77,22 @@ flowchart LR
 
 若需进一步对照世界模型与动作策略分支，可参见站内 [World Action Models（WAM）](../concepts/world-action-models.md) 与 [VLA 方法页](../methods/vla.md)。
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 084/564 |
+| 分组 | Components of WAMs |
+| 出处 | ICML 2024 |
+| 论文 | <https://proceedings.mlr.press/v235/karamcheti24a.html> |
+| 子类 / 象限 | Language & vision-language backbones · 语言与VLM Backbone · 不适用 |
+
 ## 评测与指标
 
 - **评测套件与口径**：作者构建并开源了包含 **12 项客观指标基准**（`vlm-evaluation`）的评测集，统一采用贪心解码并计算跨任务归一化 Z-score 与单侧 Fisher T 检验（$p < 0.01$）：
@@ -112,7 +119,7 @@ flowchart LR
 - **训练与安全配比**：至少训练 2 个 epoch 以避免欠拟合；采用 Base LM（如 Llama-2）可减少啰嗦与幻觉，但需保留纯语言对话数据（如 ShareGPT）以维持基础安全拒答护栏。
 - **适用边界**：本文实验集中于 7B/13B 规模与“逐 patch 投影”架构，未涵盖 Perceiver 重采样交叉注意力（如 Flamingo/IDEFICS）或 70B+ 超大规模模型，亦未包含多轮长对话的主观评测。
 
-## 常见误区
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

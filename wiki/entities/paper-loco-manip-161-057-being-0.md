@@ -1,19 +1,19 @@
 ---
 type: entity
-title: "Being-0：基于视觉语言模型与模块化技能的人形具身智能体"
-summary: "智在无界（BeingBeyond）2025 年人形具身智能体架构：将全尺寸 41-DoF Unitree H1-2 划分为云端大模型规划（FM）、机载轻量视觉语言连接器（Embodied Connector，~1s 延迟）与模块化低层技能库（50 Hz RL 行走 + 10 Hz ACT 灵巧操作），使长程移动操作成功率达 75%–90% 且导航提速 4.2×。"
-status: complete
-updated: 2026-11-22
-arxiv: "2503.12533"
-institutions: [beingbeyond]
 tags: [beingbeyond, paper, humanoid-agent, vlm, embodied-connector, loco-manipulation, unitree-h1-2]
-original:
-  - ../../sources/papers/being-0_arxiv_2503_12533.md
+status: complete
+updated: 2026-12-10
+arxiv: "2503.12533"
+summary: "智在无界（BeingBeyond）2025 年人形具身智能体架构：将全尺寸 41-DoF Unitree H1-2 划分为云端大模型规划（FM）、机载轻量视觉语言连接器（Embodied Connector，~1s 延迟）与模块化低层技能库（50 Hz RL 行走 + 10 Hz ACT 灵巧操作），使长程移动操作成功率达 75%–90% 且导航提速 4.2×。"
+original: ../../sources/papers/being-0_arxiv_2503_12533.md
 sources:
   - ../../sources/papers/being-0_arxiv_2503_12533.md
   - ../../sources/papers/loco_manip_161_survey_057_being-0.md
   - ../../sources/papers/humanoid_loco_manip_161_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_loco_manip_161_survey.md
+title: Being-0：基于视觉语言模型与模块化技能的人形具身智能体
+institutions:
+  - beingbeyond
 ---
 
 # Being-0：基于视觉语言模型与模块化技能的人形具身智能体
@@ -60,6 +60,10 @@ flowchart TD
 - **导航效率收益**：依靠机载 Connector 的快速视觉反馈与可中断导航循环，平均移动效率较基线提升 **4.2×**（**9.6 cm/s** vs `2.3 cm/s`）。
 - **开源状态核查**：**源码运行时序图：不适用**（截至 2026-11-21，官方仓库 [BeingBeyond/Being-0](https://github.com/BeingBeyond/Being-0) commit `987b59c` 仅包含占位 `README.md` 与项目主页图片，README 声明 *"We will release our code within this year."*，尚未释出可执行代码）。
 
+### 源码运行时序图
+
+**不适用**：官方入口 https://github.com/BeingBeyond/Being-0 经核查仅包含项目静态主页或占位说明，未提供可独立运行的训练/推理代码入口。
+
 ## 实验与评测
 
 - **评测平台与设定（Unitree H1-2 + 双 Inspire 灵巧手 + 2-DoF 主动颈部 ZED-mini）**：全部策略与 Embodied Connector 部署在机载 Jetson AGX Orin，云端 GPT-4o 负责高层认知调度，在真实办公场景下评估 5 项跨房间长程移动操作任务。
@@ -101,6 +105,8 @@ flowchart TD
 
 - 一手论文：`arXiv:2503.12533v2` 全文归档（[being-0_arxiv_2503_12533.md](../../sources/papers/being-0_arxiv_2503_12533.md)）
 - 综述补充索引：[loco_manip_161_survey_057_being-0.md](../../sources/papers/loco_manip_161_survey_057_being-0.md)
+- [humanoid_loco_manip_161_catalog](../../sources/papers/humanoid_loco_manip_161_catalog.md)
+- [wechat_embodied_ai_lab_humanoid_loco_manip_161_survey](../../sources/blogs/wechat_embodied_ai_lab_humanoid_loco_manip_161_survey.md)
 
 ## 继续阅读
 

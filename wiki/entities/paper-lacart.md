@@ -1,16 +1,15 @@
 ---
 type: entity
 project_id: lacart-lookahead-cbf-racing
-arxiv: "2611.09640"
-code: https://github.com/Kanestrene/autonomous-racing-cbf
-tags:
-  - paper
-  - safety
-  - cbf
-  - mobile-robot
-  - autonomous-racing
+tags: [paper, safety, cbf, mobile-robot, autonomous-racing]
 status: complete
-updated: 2026-11-10
+updated: 2026-12-10
+arxiv: "2611.09640"
+code: "https://github.com/Kanestrene/autonomous-racing-cbf"
+summary: "LACART（arXiv:2611.09640）：在名义跟踪器后加一层前视点 CBF + 松弛 CLF 的小型 QP 安全滤波，统一处理圆形障碍、赛道边界与参考跟踪；仿真中位总耗时 0.31 对 0.33 ms，1:43 微型车硬件靠头顶相机，状态延迟均值 62.44 ms，论文自认安全依赖几何、感知与执行条件。"
+original: ../../sources/papers/lacart_arxiv_2611_09640.md
+sources:
+  - ../../sources/papers/lacart_arxiv_2611_09640.md
 related:
   - ../concepts/control-barrier-function.md
   - ../concepts/safety-filter.md
@@ -21,11 +20,6 @@ related:
   - ../methods/model-predictive-control.md
   - ./paper-route-guided-cbf-qp-repair.md
   - ./paper-barrier-state-safe-navigation.md
-sources:
-  - ../../sources/papers/lacart_arxiv_2611_09640.md
-original:
-  - ../../sources/papers/lacart_arxiv_2611_09640.md
-summary: "LACART（arXiv:2611.09640）：在名义跟踪器后加一层前视点 CBF + 松弛 CLF 的小型 QP 安全滤波，统一处理圆形障碍、赛道边界与参考跟踪；仿真中位总耗时 0.31 对 0.33 ms，1:43 微型车硬件靠头顶相机，状态延迟均值 62.44 ms，论文自认安全依赖几何、感知与执行条件。"
 ---
 
 # LACART：前视点 CBF 避障与参考跟踪（arXiv:2611.09640）
@@ -87,6 +81,31 @@ flowchart LR
 
 圆盘模型下，由三角不等式，前视点净空 ‖p_l−o‖ ≥ r_obs+r_rob+d_min 蕴含车身净空 ‖p−o‖ ≥ r_obs+r_rob+d_min−l，所以 d_min ≥ l 是车身净空的**充分**几何条件；前视位置误差有界为 η 时需 d_min ≥ l+η。状态延迟 τ 至多使前视点多位移 τ·√(v_max²+l²ω_max²)。这是作者的条件推导，论文没有把它当作定理做形式化证明。
 
+## 工程实践
+
+- **前视距离与余量联动：** 选 d_min 时至少要覆盖 l（再加位置误差 η），否则前视点安全不保证车身安全（§V）。
+- **延迟预算：** 1 m/s 下 62.44 ms 的平均延迟仅平移分量就是 6.24 cm（§V）；该均值不是最坏界，需要时应按最坏延迟留余量。
+- **感知链路是主要耗时：** QP 约 7.49 ms，而图像处理加状态获取各约 27–28 ms（表 I），优化层本身不是瓶颈（据表 I 数字的推测性读法：压缩感知与通信延迟收益大于继续压缩 QP 时间）。
+- **监测与停车：** 论文建议监测过期或与运动极限不符的状态更新并请求停车（§V–§VI，计划项），可对照 [机器人安全状态机](../concepts/robot-safety-state-machine.md) 与 [状态估计](../concepts/state-estimation.md)。
+- **代码：** 仓库 README（静态读）自述 Python/NumPy/Shapely，目录含 Pack1–Pack7、Real1–Real3、XIAO_ESP32C3_BT 等；README 的克隆命令指向 `ControllerRC` 而非本仓库名，且列出「动态障碍、多智能体、强化学习集成」等论文未声称的特性，其与论文实验的对应关系未核实，也未运行。
+
+### 源码运行时序图
+
+官方仓库 `Kanestrene/autonomous-racing-cbf` 包含可执行模块与脚本入口 `Real1/main.py`、`Real6/main.py` 与 `Real1.1/main.py`。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant ENT as Real1/main.py
+    participant COR as Real6/main.py
+    participant MOD as Real1.1/main.py
+    participant OUT as Checkpoint/Output
+    ENT->>COR: Load config & launch pipeline via main
+    COR->>MOD: Execute core step with CoreModule
+    MOD-->>COR: Return intermediate state and predictions
+    COR->>OUT: Emit outputs, metrics, or artifacts
+```
+
 ## 实验与结果（论文自述）
 
 - **仿真对比（§III，图 1–2）：** 对象是 Huang 等 [9] 的「supplied implementation」（同样用偏置点使约束依赖 v 与 ω）。整圈路径「相近」；中位每步总耗时 0.31 ms 对 0.33 ms（−6.1%），QP 求解 0.023 ms 对 0.025 ms（−8.0%）；绝对节省约 20 µs 与 2 µs。
@@ -102,29 +121,6 @@ flowchart LR
 3. 硬件瓶颈在感知与通信：QP 均值 7.49 ms，而平均状态估计延迟 62.44 ms（表 I）。
 4. 选参时 d_min ≥ l（再加位置误差 η）是车身净空的充分条件；延迟按 τ·√(v_max²+l²ω_max²) 另留余量（§V，式 4）。
 5. 偶发边界碰撞、多边界激活时停车与未实现的运行时监测说明，安全结论仍依赖其前提成立（§IV–§VI）。
-
-## 工程实践
-
-- **前视距离与余量联动：** 选 d_min 时至少要覆盖 l（再加位置误差 η），否则前视点安全不保证车身安全（§V）。
-- **延迟预算：** 1 m/s 下 62.44 ms 的平均延迟仅平移分量就是 6.24 cm（§V）；该均值不是最坏界，需要时应按最坏延迟留余量。
-- **感知链路是主要耗时：** QP 约 7.49 ms，而图像处理加状态获取各约 27–28 ms（表 I），优化层本身不是瓶颈（据表 I 数字的推测性读法：压缩感知与通信延迟收益大于继续压缩 QP 时间）。
-- **监测与停车：** 论文建议监测过期或与运动极限不符的状态更新并请求停车（§V–§VI，计划项），可对照 [机器人安全状态机](../concepts/robot-safety-state-machine.md) 与 [状态估计](../concepts/state-estimation.md)。
-- **代码：** 仓库 README（静态读）自述 Python/NumPy/Shapely，目录含 Pack1–Pack7、Real1–Real3、XIAO_ESP32C3_BT 等；README 的克隆命令指向 `ControllerRC` 而非本仓库名，且列出「动态障碍、多智能体、强化学习集成」等论文未声称的特性，其与论文实验的对应关系未核实，也未运行。
-
-## 局限
-
-**论文自己承认的：**
-- CBF 滤波可能产生不希望的平衡点 [7][8]，避障成功不等于无死锁；正对正的几何下 ω 的瞬时影响消失，前视点不能消除所有死锁（§I、§V）。
-- 安全结论依赖可行的执行器能力、足够准确且及时的状态估计、屏障问题可行；实车不能原地转向，最大偏航率随速度下降；安全停车需要容纳实测停车距离的净空（§V）。
-- 硬件上有难放置障碍下的偶发边界碰撞，归因于转向极限与延迟（§IV）。
-- 运行时监测与受控延迟实验仅是计划（§V、§VI）。
-
-**作者之外的观察（我的判断）：**
-- 性能差异很小：20 µs 与 2 µs 的绝对节省来自图 2 取整后的中位数，论文没有给出重复次数、置信区间或显著性检验；比较对象是对方「提供的实现」，运行环境与编码语言论文未说明；因此「更快」更接近「同量级」，不宜当作方法优势。
-- 轨迹「相近」没有跟踪误差、最小间距或安全违反率等定量指标；硬件部分也没有碰撞次数、成功率或最小净空数字。
-- 只处理静态圆形障碍与折线边界；动态障碍、多车相对运动属于硕士论文中未归入本文比较的内容（§III）。
-- 硬件与 CBF 前提的错位：模型是单轮车运动学，实车有转向角与延迟约束；论文用 d_min 与 η 余量处理，但未给出实验中的 d_min 取值与 η 实测。
-- 本文本体是一篇简短的综合 / 演示说明，主要结果引用自 [1]、[2]，我没有读这两份原始材料。
 
 ## 与小站说法的核对
 
@@ -143,6 +139,21 @@ flowchart LR
 | [路线引导的 CBF-QP 修复](./paper-route-guided-cbf-qp-repair.md) | 同属 CBF-QP 滤波思路，场景与对象不同，具体差异以各自原文为准 |
 | [Barrier-State 安全导航](./paper-barrier-state-safe-navigation.md) | 同为安全导航的屏障类方法，本页未逐项比对 |
 | [MPC](../methods/model-predictive-control.md) | 论文用单步 QP 而非预测时域优化；代码 README 的「Future Work」提到 MPC-CBF 混合，论文本身未涉及 |
+
+## 局限
+
+**论文自己承认的：**
+- CBF 滤波可能产生不希望的平衡点 [7][8]，避障成功不等于无死锁；正对正的几何下 ω 的瞬时影响消失，前视点不能消除所有死锁（§I、§V）。
+- 安全结论依赖可行的执行器能力、足够准确且及时的状态估计、屏障问题可行；实车不能原地转向，最大偏航率随速度下降；安全停车需要容纳实测停车距离的净空（§V）。
+- 硬件上有难放置障碍下的偶发边界碰撞，归因于转向极限与延迟（§IV）。
+- 运行时监测与受控延迟实验仅是计划（§V、§VI）。
+
+**作者之外的观察（我的判断）：**
+- 性能差异很小：20 µs 与 2 µs 的绝对节省来自图 2 取整后的中位数，论文没有给出重复次数、置信区间或显著性检验；比较对象是对方「提供的实现」，运行环境与编码语言论文未说明；因此「更快」更接近「同量级」，不宜当作方法优势。
+- 轨迹「相近」没有跟踪误差、最小间距或安全违反率等定量指标；硬件部分也没有碰撞次数、成功率或最小净空数字。
+- 只处理静态圆形障碍与折线边界；动态障碍、多车相对运动属于硕士论文中未归入本文比较的内容（§III）。
+- 硬件与 CBF 前提的错位：模型是单轮车运动学，实车有转向角与延迟约束；论文用 d_min 与 η 余量处理，但未给出实验中的 d_min 取值与 η 实测。
+- 本文本体是一篇简短的综合 / 演示说明，主要结果引用自 [1]、[2]，我没有读这两份原始材料。
 
 ## 关联页面
 

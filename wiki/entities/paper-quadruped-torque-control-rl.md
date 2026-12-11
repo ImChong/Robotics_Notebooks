@@ -2,18 +2,18 @@
 type: entity
 tags: [quadruped, reinforcement-learning, sim2real, torque-control, berkeley]
 status: complete
-summary: "四足 RL：策略直接输出关节扭矩（高频），弱化固定 PD 内环，与位置目标+PD 路线形成对照，用于判断何时应弃用 PD 先验。"
 updated: 2026-12-10
 arxiv: "2203.05194"
 venue: "RSS 2018"
+summary: "四足 RL：策略直接输出关节扭矩（高频），弱化固定 PD 内环，与位置目标+PD 路线形成对照，用于判断何时应弃用 PD 先验。"
+original: ../../sources/papers/rl_pd_action_interface_locomotion.md
+sources:
+  - ../../sources/papers/rl_pd_action_interface_locomotion.md
 related:
   - ../queries/legged-humanoid-rl-pd-gain-setting.md
   - ../entities/paper-tan-quadruped-agile-locomotion-sim2real.md
   - ../entities/legged-gym.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rl_pd_action_interface_locomotion.md
-original: ../../sources/papers/rl_pd_action_interface_locomotion.md
 ---
 
 # Learning Torque Control for Quadrupedal Locomotion
@@ -55,6 +55,15 @@ flowchart TB
   note1 -.-> pol
 ```
 
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 与 Kp / Kd 设置的关系
 
 - 若你在此路线与 PD 路线之间选型：列出 **电流环等效带宽、关节速度限幅、急停策略** 三行清单；任一行薄弱，**直驱扭矩** 的风险都显著上升。
@@ -76,16 +85,6 @@ flowchart TB
 
 - 正文已给出与相邻路线 / baseline 的 **定性对照**；定量表格与 ablation 见原文（[参考来源](#参考来源)）。
 
-## 参考来源
-
-- [RL+PD 动作接口与增益设计论文索引](../../sources/papers/rl_pd_action_interface_locomotion.md)
-- Chen et al., *Learning Torque Control for Quadrupedal Locomotion*, [arXiv:2203.05194](https://arxiv.org/abs/2203.05194)
-
-## 工程实践
-
-- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
-- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
-
 ## 局限与风险
 
 - 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
@@ -99,6 +98,11 @@ flowchart TB
 - [Sim-to-Real 敏捷四足 RSS 2018](./paper-tan-quadruped-agile-locomotion-sim2real.md)
 - [Sim2Real](../concepts/sim2real.md)
 - [四足机器人](./quadruped-robot.md)
+
+## 参考来源
+
+- [RL+PD 动作接口与增益设计论文索引](../../sources/papers/rl_pd_action_interface_locomotion.md)
+- Chen et al., *Learning Torque Control for Quadrupedal Locomotion*, [arXiv:2203.05194](https://arxiv.org/abs/2203.05194)
 
 ## 推荐继续阅读
 

@@ -1,22 +1,22 @@
 ---
-
 type: entity
 tags: [paper, world-models, shenlan-survey, open-source, alibaba, zju]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2506.21539"
-venue: —
+venue: "—"
 summary: "VLA 与世界模型单框架双向增强；RynnVLA-002 工程化连续动作与注意力掩码。"
+original: ../../sources/papers/shenlan_wm_survey_07_worldvla.md
+sources:
+  - ../../sources/papers/shenlan_wm_survey_07_worldvla.md
+  - ../../sources/papers/shenlan_world_models_15_reference_catalog.md
+  - ../../sources/blogs/wechat_shenlan_world_models_15_open_source_2026.md
 related:
   - ../overview/world-models-15-open-source-technology-map.md
   - ../overview/world-models-route-02-joint.md
   - ../overview/robot-world-models-training-loop-taxonomy.md
   - ../methods/generative-world-models.md
   - ../concepts/world-action-models.md
-sources:
-  - ../../sources/papers/shenlan_wm_survey_07_worldvla.md
-  - ../../sources/papers/shenlan_world_models_15_reference_catalog.md
-  - ../../sources/blogs/wechat_shenlan_world_models_15_open_source_2026.md
 ---
 
 # WorldVLA / RynnVLA-002
@@ -54,16 +54,6 @@ flowchart TD
 
 图依据：论文 §3.2–3.3 / Fig. 2、Fig. 3、式 (4)。
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 07/15 |
-| 路线 | 02 联合架构 |
-| 出处 | — |
-| 文内引用 | 180（2026-06-02，策展） |
-| arXiv | [2506.21539](https://arxiv.org/abs/2506.21539) |
-
 ## 核心机制（归纳）
 
 ### 1）策展导读要点
@@ -74,6 +64,20 @@ flowchart TD
 
 VLA 与世界模型单框架双向增强；RynnVLA-002 工程化连续动作与注意力掩码。
 
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 07/15 |
+| 路线 | 02 联合架构 |
+| 出处 | — |
+| 文内引用 | 180（2026-06-02，策展） |
+| arXiv | [2506.21539](https://arxiv.org/abs/2506.21539) |
+
 ## 结论
 
 **WorldVLA 站在级联的对面：把世界模型与 VLA 收进同一骨干做双向增强，用联合建模换掉级联的误差累积。**
@@ -82,21 +86,25 @@ VLA 与世界模型单框架双向增强；RynnVLA-002 工程化连续动作与�
 - RynnVLA-002 是它的工程化落点：连续动作与注意力掩码属于「让联合建模真正跑起来」的实现层，而非架构层的新意。
 - 本页为 **清单索引策展编译**，量化 benchmark、消融与实机指标以原文 PDF / 项目页为准；复现前核对 License 与权重。
 
-## 常见误区
-
-1. 开源 WM 项目的引用量与 **控制一致性/下游任务增益** 无简单线性关系；复现前需核对 License 与权重。
-
 ## 实验与评测
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
+
+## 与其他工作对比
+
+- 与 [world-models-15-open-source-technology-map](../overview/world-models-15-open-source-technology-map.md)、[world-models-route-02-joint](../overview/world-models-route-02-joint.md)、[robot-world-models-training-loop-taxonomy](../overview/robot-world-models-training-loop-taxonomy.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 常见误区与局限
+
+1. 开源 WM 项目的引用量与 **控制一致性/下游任务增益** 无简单线性关系；复现前需核对 License 与权重。
 
 ## 关联页面
 
 - [视觉–语言–动作模型](../methods/vla.md) — 延伸阅读，了解视觉与语言条件化动作。
 - [生成式世界模型](../methods/generative-world-models.md) — 延伸阅读，了解未来状态的建模。
 
-## 与其他页面的关系
+## 关联页面
 
 - 路线 hub：[world-models-route-02-joint.md](../overview/world-models-route-02-joint.md)
 - 总地图：[world-models-15-open-source-technology-map.md](../overview/world-models-15-open-source-technology-map.md)

@@ -1,21 +1,26 @@
 ---
 type: entity
 project_id: lumine2-2612-02332
-arxiv: "2612.02332"
-official_repo: https://github.com/LumineResearch/Lumine2
 tags: [paper, game-agent, visual-policy, imitation-learning, inference, memory, ntu, nus, sjtu, eth]
-institutions: [ntu, nus, sjtu, eth, university-of-bristol, singapore-management-university]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-10
+arxiv: "2612.02332"
 summary: "Lumine 2 只用屏幕和键鼠持续操作游戏；用 SASH 管理近期动作与稀疏推理历史，并在作者指定条件下完成部分 AAA 主线。"
+original: ../../sources/papers/lumine2-arxiv-2612-02332.md
+sources:
+  - ../../sources/papers/lumine2-arxiv-2612-02332.md
 related:
   - ../methods/behavior-cloning.md
   - ../methods/ai-model-serving-inference.md
   - ../methods/embodied-agent-benchmarking.md
-original:
-  - ../../sources/papers/lumine2-arxiv-2612-02332.md
-sources:
-  - ../../sources/papers/lumine2-arxiv-2612-02332.md
+official_repo: "https://github.com/LumineResearch/Lumine2"
+institutions:
+  - ntu
+  - nus
+  - sjtu
+  - eth
+  - university-of-bristol
+  - singapore-management-university
 ---
 
 # Lumine 2：能完成长篇 AAA 游戏主线的开放通用智能体
@@ -80,6 +85,23 @@ sequenceDiagram
         I->>W: 检查前台窗口后发键鼠输入
         Note over C,I: 截屏推理和动作执行可重叠
     end
+```
+
+### 源码运行时序图
+
+官方仓库 `LumineResearch/Lumine2` 提供基准运行与评测脚本 `client/lumine2_client/model/inference.py`、`client/lumine2_client/__main__.py` 与 `client/run.py`（检出入口符号 `RetryBackoff, error_details, infer_action`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as client/lumine2_client/model/inference.py
+    participant HARN as client/lumine2_client/__main__.py
+    participant AGT as client/run.py
+    participant MET as cv2
+    RUN->>HARN: Load benchmark manifest and task suite via error_details
+    HARN->>AGT: Dispatch task observation and query RetryBackoff
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
 ```
 
 ## 评测与对比

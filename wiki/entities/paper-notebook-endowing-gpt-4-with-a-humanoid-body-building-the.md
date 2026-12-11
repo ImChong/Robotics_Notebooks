@@ -2,8 +2,12 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, humanoid, human-scene-interaction, vlm, motion-diffusion, character-animation, zju]
 status: complete
-updated: 2026-09-28
+updated: 2026-12-10
 arxiv: "2511.00041"
+summary: "本文提出 BiBo 系统，让 GPT-4 这类视觉语言模型（VLM）直接控制人形机器人。与其收集海量训练数据，BiBo 利用 VLM 强大的开放世界泛化来降低数据采集需求。系统包含两部分：① 具身指令编译器（embodied instruction compiler）——把高层用户命令翻译成低层运动参数；② 基于扩散的运动执行器（diffusion-based motion executor）——生成对环境反馈自适应的拟人动作。结果：在开放环境的交互任务成功率 90.2%；文本引导的动作执行精度较此前方法提升 16.3%。"
+original: ../../sources/papers/humanoid_pnb_endowing-gpt-4-with-a-humanoid-body.md
+sources:
+  - ../../sources/papers/humanoid_pnb_endowing-gpt-4-with-a-humanoid-body.md
 related:
   - ../overview/paper-notebook-category-06-manipulation.md
   - ../overview/humanoid-paper-notebooks-index.md
@@ -12,9 +16,6 @@ related:
   - ./paper-bfm-41-unihsi.md
   - ./dataset-bfm-humanml3d.md
   - ../methods/diffusion-motion-generation.md
-sources:
-  - ../../sources/papers/humanoid_pnb_endowing-gpt-4-with-a-humanoid-body.md
-summary: "本文提出 BiBo 系统，让 GPT-4 这类视觉语言模型（VLM）直接控制人形机器人。与其收集海量训练数据，BiBo 利用 VLM 强大的开放世界泛化来降低数据采集需求。系统包含两部分：① 具身指令编译器（embodied instruction compiler）——把高层用户命令翻译成低层运动参数；② 基于扩散的运动执行器（diffusion-based motion executor）——生成对环境反馈自适应的拟人动作。结果：在开放环境的交互任务成功率 90.2%；文本引导的动作执行精度较此前方法提升 16.3%。"
 ---
 
 # Endowing GPT-4 with a Humanoid Body
@@ -66,12 +67,6 @@ flowchart TD
 
 图依据：论文 §3.1 Overview、§3.2 Embodied Instruction Compiler、§3.3 Motion Diffusion Executor / Fig.1–3（"回到 Compiler 生成下一动作"的环路依据 §3.1 对 next motion 的描述，属推断）
 
-## 解决什么问题
-
-让 VLM 控制人形通常需**海量具身数据**，成本高。论文问： - 能否**直接用现成 VLM**（不微调大数据）控制人形？ - 如何把 VLM 的**语义/规划**接到**低层物理动作**且**对环境自适应**？
-
-BiBo 要：用现成 VLM 的开放世界泛化 + 轻量桥接，**少数据**地驱动人形。
-
 ## 核心机制
 
 1. **现成 VLM 直接控人形**：借开放世界泛化，免大规模具身数据；
@@ -80,6 +75,18 @@ BiBo 要：用现成 VLM 的开放世界泛化 + 轻量桥接，**少数据**地
 4. **强结果**：开放环境交互 90.2%、文本引导精度 +16.3%。
 
 方法拆解（深读笔记小节）：具身指令编译器（高层→低层）；基于扩散的运动执行器（自适应拟人）；借 VLM 开放世界泛化降数据；结果；🧭 整体流程（mermaid）。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+让 VLM 控制人形通常需**海量具身数据**，成本高。论文问： - 能否**直接用现成 VLM**（不微调大数据）控制人形？ - 如何把 VLM 的**语义/规划**接到**低层物理动作**且**对环境自适应**？
+
+BiBo 要：用现成 VLM 的开放世界泛化 + 轻量桥接，**少数据**地驱动人形。
 
 ## 核心信息
 
@@ -94,7 +101,6 @@ BiBo 要：用现成 VLM 的开放世界泛化 + 轻量桥接，**少数据**地
 | 笔记阅读日期 | 2026-06-21 |
 
 ## 实验与评测
-
 
 **设置**：在 Isaac Gym 中的物理仿真人体角色上评测（不是实体机器人）。用 InfiniGen 随机生成 100 个场景（73 类物体），半自动构造 1365 个单交互任务与 162 个组合任务，全部用自然语言下达，每项在 3 种初始条件下测。对比方法没有规划器，使用程序生成的真值计划；BiBo 同时报告在线规划与真值计划两种结果。
 
@@ -138,7 +144,7 @@ BiBo 要：用现成 VLM 的开放世界泛化 + 轻量桥接，**少数据**地
 - **只覆盖人–场景交互**：手–物体、人–人交互未涉及。
 - **开源边界**：未见代码；源码运行时序图 **不适用**。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-06-manipulation](../overview/paper-notebook-category-06-manipulation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

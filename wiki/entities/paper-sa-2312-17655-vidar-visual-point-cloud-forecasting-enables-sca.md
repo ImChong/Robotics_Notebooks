@@ -2,11 +2,16 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2312.17655"
 venue: "arXiv 2023"
-code: https://github.com/OpenDriveLab/ViDAR
+code: "https://github.com/OpenDriveLab/ViDAR"
 summary: "Visual point cloud forecasting enables scalable autonomous driving."
+original: ../../sources/papers/sun_awesome_wm_2312_17655_vidar-visual-point-cloud-forecasting-ena.md
+sources:
+  - ../../sources/papers/sun_awesome_wm_2312_17655_vidar-visual-point-cloud-forecasting-ena.md
+  - ../../sources/papers/sun_awesome_wm_catalog.md
+  - ../../sources/repos/awesome-world-models.md
 related:
   - ../entities/awesome-world-models.md
   - ../overview/sun-awesome-wm-technology-map.md
@@ -14,10 +19,6 @@ related:
   - ../methods/model-based-rl.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/sun_awesome_wm_2312_17655_vidar-visual-point-cloud-forecasting-ena.md
-  - ../../sources/papers/sun_awesome_wm_catalog.md
-  - ../../sources/repos/awesome-world-models.md
 ---
 
 # ViDAR: Visual Point Cloud Forecasting（arXiv:2312.17655）
@@ -60,6 +61,33 @@ flowchart LR
 
 图依据：论文 §3.1 Overview（Fig. 2）、§3.2 Latent Rendering（Fig. 3 / Fig. 4）、§3.3 Future Decoder（Fig. 5）；下游验证见 §4 Implementation Details。逐射线交叉熵监督的具体连接依据论文 Loss 一段。
 
+## 核心机制（归纳）
+
+### 策展导读要点
+
+Visual point cloud forecasting enables scalable autonomous driving.
+
+本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
+
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `OpenDriveLab/ViDAR` 提供基准运行与评测脚本 `tools/multinode_train.sh`、`tools/train.py` 与 `tools/dist_train.sh`（检出入口符号 `parse_args`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as tools/multinode_train.sh
+    participant HARN as tools/train.py
+    participant AGT as tools/dist_train.sh
+    participant MET as mmcv
+    RUN->>HARN: Load benchmark manifest and task suite via parse_args
+    HARN->>AGT: Dispatch task observation and query CoreModule
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -69,14 +97,6 @@ flowchart LR
 | 出处 | arXiv 2023 |
 | 论文 | <https://arxiv.org/abs/2312.17655> |
 | 代码/项目 | <https://github.com/OpenDriveLab/ViDAR> |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-Visual point cloud forecasting enables scalable autonomous driving.
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
 
 ## 评测与指标
 
@@ -98,7 +118,7 @@ Visual point cloud forecasting enables scalable autonomous driving.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

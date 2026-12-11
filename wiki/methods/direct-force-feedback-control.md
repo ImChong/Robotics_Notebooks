@@ -1,19 +1,16 @@
 ---
 type: method
-tags:
-  - control
-  - force-control
-  - contact-rich
-  - manipulation
+tags: [control, force-control, contact-rich, manipulation]
 status: complete
-updated: 2026-07-18
+updated: 2026-12-10
 summary: "最简力控：力误差直接驱动控制量，用于恒力按压/打磨。"
+original: ../../sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
+sources:
+  - ../../sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
 related:
   - ../overview/robot-control-paradigm-hybrid-position-force.md
   - ../concepts/hybrid-force-position-control.md
   - ./admittance-control.md
-sources:
-  - ../../sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
 ---
 
 # Direct Force Feedback Control（直接力反馈控制）
@@ -80,4 +77,3 @@ Z 轴力控打磨；滤波与饱和防冲击；与位置环分时切换。
 ## 推荐继续阅读
 
 - 深蓝具身智能原文：<https://mp.weixin.qq.com/s/Kp12BMBiC7YiIiDPi_P8-g>
-

@@ -1,20 +1,21 @@
 ---
 type: entity
+project_id: dexmimic
 tags: [paper, dexterous-manipulation, hand-object-interaction, motion-tracking, ppo, reset-allocation, generalist-policy, nus, roboscience, wuji]
 status: complete
-updated: 2026-10-17
-project_id: dexmimic
+updated: 2026-12-10
 arxiv: "2610.19089"
-project: https://zhexiluo.github.io/DexMimic/
+project: "https://zhexiluo.github.io/DexMimic/"
+summary: "DexMimic（arXiv:2610.19089）：跨 OakInk-V2 与 HOT3D 联合训练的通用灵巧手-物体跟踪策略，Value-Guided Reset Allocation 用 critic 在线分配难阶段与重置状态；50 条双手任务 88.40% 对 ManipTrans 56.64%，每轨迹训练时间低 15.5 倍；真机为开环回放，无量化结果；代码未发布。"
+original: ../../sources/papers/dexmimic_arxiv_2610_19089.md
+sources:
+  - ../../sources/papers/dexmimic_arxiv_2610_19089.md
+  - ../../sources/sites/dexmimic-project.md
 related:
   - ../methods/ppo.md
   - ../methods/spider-physics-informed-dexterous-retargeting.md
   - ../concepts/motion-retargeting.md
   - ../tasks/bimanual-manipulation.md
-sources:
-  - ../../sources/papers/dexmimic_arxiv_2610_19089.md
-  - ../../sources/sites/dexmimic-project.md
-summary: "DexMimic（arXiv:2610.19089）：跨 OakInk-V2 与 HOT3D 联合训练的通用灵巧手-物体跟踪策略，Value-Guided Reset Allocation 用 critic 在线分配难阶段与重置状态；50 条双手任务 88.40% 对 ManipTrans 56.64%，每轨迹训练时间低 15.5 倍；真机为开环回放，无量化结果；代码未发布。"
 ---
 
 # DexMimic：用价值引导的重置分配训练通用手-物体跟踪策略
@@ -22,6 +23,10 @@ summary: "DexMimic（arXiv:2610.19089）：跨 OakInk-V2 与 HOT3D 联合训练�
 **DexMimic 把灵巧手-物体交互跟踪从「每条轨迹训一个专家」改成「跨大量轨迹联合训练一个通用策略」，并用 critic 的价值估计在线决定把 rollout 起点放在哪个阶段、哪个状态，使训练预算花在难阶段上。**
 
 论文 *DexMimic: A Generalist Dexterous Hand-Object Tracking Policy via Value-Guided Reset Allocation*（[arXiv:2610.19089](https://arxiv.org/abs/2610.19089)，[项目页](https://zhexiluo.github.io/DexMimic/)）。
+
+## 一句话定义
+
+**DexMimic：用价值引导的重置分配训练通用手-物体跟踪策略**：DexMimic（arXiv:2610.19089）：跨 OakInk-V2 与 HOT3D 联合训练的通用灵巧手-物体跟踪策略，Value-Guided Reset Allocation 用 critic 在线分配难阶段与重置状态；50 条双手任务 88.40% 对 ManipTrans 56.64%，每轨迹训练时间低 15.5 倍；真机为开环回放，无量化结果；代码未发布。
 
 ## 英文缩写速查
 
@@ -37,15 +42,6 @@ summary: "DexMimic（arXiv:2610.19089）：跨 OakInk-V2 与 HOT3D 联合训练�
 - 逐轨迹专家难以复用；联合训练的瓶颈是「收集有用的交互经验」，而不是网络容量（项目页措辞）。
 - 重置分配只改初始化分布，不改奖励与网络，可叠加到其他跟踪式 RL 流程上（推测）。
 - 零样本到未见物体与轨迹的成功率随训练轨迹数上升，给出了数据规模曲线。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 新加坡国立大学（NUS）、RoboScience |
-| **数据** | OakInk-V2 与 HOT3D：1,944 任务、140 物体（1,302 单手 + 642 双手轨迹） |
-| **平台** | 仿真 MANO / Wuji / Inspire / Shadow / Allegro 手；真机 7-DoF xArm + 20-DoF Wuji 右手 + RealSense D435i |
-| **开源** | **未列开源链接**（2026-10-17 核查）：项目页与论文均无代码、数据、权重链接，也无 "coming soon" 标注 |
 
 ## 核心原理
 
@@ -75,10 +71,6 @@ flowchart TB
 - 观测含手与物体状态历史（偏移 0,-1,-2,-4,-8）、未来参考（0,1,2,4,8）与 128 维物体几何编码。
 - 阶段难度向前传播 5 个 bin、衰减 0.8，EMA 平滑；0.1 概率回到固定参考锚点；候选存活比例须大于 0.1 才入缓冲。
 
-## 源码运行时序图
-
-**不适用**：项目页与论文均未提供官方代码（2026-10-17 核查），无可对齐的仓库入口。
-
 ## 工程实践
 
 | 项 | 建议 |
@@ -88,6 +80,15 @@ flowchart TB
 | 关键超参 | bin 15 帧、传播 5、衰减 0.8、候选槽 3、锚点概率 0.1、存活阈值 0.1、分数衰减 1e-5 |
 | 真机管线 | 开环回放仿真成功 rollout；物体位姿 FoundationPose++，逆运动学 PyRoki |
 | 换手 | 同策略框架在 Wuji、Inspire、Shadow、Allegro 上 1,000 次 rollout 成功数分别为 872/861/832/759（20 任务） |
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 新加坡国立大学（NUS）、RoboScience |
+| **数据** | OakInk-V2 与 HOT3D：1,944 任务、140 物体（1,302 单手 + 642 双手轨迹） |
+| **平台** | 仿真 MANO / Wuji / Inspire / Shadow / Allegro 手；真机 7-DoF xArm + 20-DoF Wuji 右手 + RealSense D435i |
+| **开源** | **未列开源链接**（2026-10-17 核查）：项目页与论文均无代码、数据、权重链接，也无 "coming soon" 标注 |
 
 ## 实验与评测
 
@@ -114,6 +115,10 @@ flowchart TB
 | [SPIDER](../methods/spider-physics-informed-dexterous-retargeting.md) | 论文基线 SPIDER（是否即该页方法为推测，未核实）；成功率 39.68% |
 | [运动重定向](../concepts/motion-retargeting.md) | DexMimic 以重定向结果为基础动作，在其上学残差 |
 
+
+## 源码运行时序图
+
+**不适用**：项目页与论文均未提供官方代码（2026-10-17 核查），无可对齐的仓库入口。
 ## 局限与风险
 
 - 受 HOI 数据规模限制（论文自述）；对含噪重建的手-物交互鲁棒性留作后续。

@@ -1,18 +1,15 @@
 ---
 type: entity
-tags:
-  - paper
-  - human-video
-  - contact
-  - cross-embodiment
-  - unsw
-status: complete
-updated: 2026-11-09
 project_id: hoc2r-hand-object-contact-trajectories
+tags: [paper, human-video, contact, cross-embodiment, unsw]
+status: complete
+updated: 2026-12-10
 arxiv: "2611.08920"
 venue: "ACRA 2026"
-code: https://github.com/liszzzzt/HOC2R
-original:
+code: "https://github.com/liszzzzt/HOC2R"
+summary: "HOC2R（arXiv:2611.08920）：冻结 DINOv3 与 SAM 2.1 特征加四个轻量头，从人类视频提取 0/1/2 个手物接触点并经 RGB-D 提升成机器人末端轨迹；真机仅 6 条序列，30 任务检查点 3 条成功，且不是强化学习。"
+original: ../../sources/papers/hoc2r_arxiv_2611_08920.md
+sources:
   - ../../sources/papers/hoc2r_arxiv_2611_08920.md
 related:
   - ../methods/imitation-learning.md
@@ -23,9 +20,6 @@ related:
   - ../concepts/motion-retargeting.md
   - ./kinova-gen3.md
   - ./intel-realsense.md
-sources:
-  - ../../sources/papers/hoc2r_arxiv_2611_08920.md
-summary: "HOC2R（arXiv:2611.08920）：冻结 DINOv3 与 SAM 2.1 特征加四个轻量头，从人类视频提取 0/1/2 个手物接触点并经 RGB-D 提升成机器人末端轨迹；真机仅 6 条序列，30 任务检查点 3 条成功，且不是强化学习。"
 ---
 
 # HOC2R：手物接触轨迹用于人到机器人运动迁移（arXiv:2611.08920）
@@ -91,6 +85,30 @@ flowchart LR
 - **两种模式**：count-aware 自动检测并计数，处理未裁剪视频；fixed-two 假定已知活跃接触段，始终输出两点（第 3.2 节）。作者称这是有意区分的：count-aware 在域内最强，fixed-two 在域移位后更可靠（第 1 节）。
 - **机器人侧**：2D 中点 → 3x3 邻域有效深度中值 → RealSense 内参反投影 → 手眼标定到 Kinova 基座 → 统一滤波（缺深度、工作空间、几何跳变）→ 重采样到间距不超过 0.02 m（第 3.3 节，附录 C）。
 
+## 工程实践
+
+- **默认检查点**：已知接触段时，作者推荐发布的 30 任务 fixed-two 检查点（第 6 节）；新环境建议用「在手、物体、视角、动作上有多样性」的少量任务做后训练，作者明说这只是有前景的适配策略，不是通用的 5 任务配方。
+- **开源**：README 列出 5 任务与 30 任务头、单帧示例、基线推理与机器人测试代码（静态读取，未运行，**未核实可复现**）。
+- **硬件**：RealSense 彩色相机，Kinova 机械臂（附录 C，具体型号叫法以论文为准，此处仅作关联）；手眼标定 10 个 ChArUco 位姿加 5 个检验位姿。
+- **与 RL 的关系**：论文没有任何强化学习实验；作为强化学习综述的被引文献，它最多可作为「从人类视频抽取接触线索」的相邻工作，不能当作 RL 的结果引用。
+
+### 源码运行时序图
+
+官方仓库 `liszzzzt/HOC2R` 提供基准运行与评测脚本 `workflow/trajectory_inference/inference_EgoHOS_baseline/3_result_metrics/evaluate_egohos_baseline.py`、`workflow/trajectory_inference/full_model_on_all_data/1_dino_proposals_10_box/train/train.py` 与 `workflow/trajectory_inference/full_model_on_all_data/2_sam_touch_head_10_box/train/train.py`（检出入口符号 `parse_args, load_json, write_json`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as workflow/trajectory_inference/inference_EgoHOS_b
+    participant HARN as workflow/trajectory_inference/full_model_on_all_
+    participant AGT as workflow/trajectory_inference/full_model_on_all_
+    participant MET as matplotlib
+    RUN->>HARN: Load benchmark manifest and task suite via parse_args
+    HARN->>AGT: Dispatch task observation and query load_json
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
+
 ## 实验与评测
 
 | 项 | 论文设置与结果（出处） |
@@ -127,13 +145,6 @@ flowchart LR
 | [VRB](./paper-aff-2304-08488-affordances-from-human-videos-as-a-versatile-representat.md)（改造为 VRB2） | VRB2 用 100-DOH 检测加手色分割、加权高斯混合取两中心，依赖手色先验，在多手时会关联到静止的手；HOC2R 用冻结基础模型特征加少量点标注训练的轻量头，域内 F1@10 62.0% 对 25.8%（表 1） |
 | EgoHOS（改造为 EgoHOS-Point） | 由接触边界分割转两点，蓝手帧上无任何输出，反映手色域差；外部与机器人侧与 VRB2 相近（各 2 可行 1 成功） |
 | [运动重定向](../concepts/motion-retargeting.md) | 重定向迁移的是人体 / 手部关节动作；HOC2R 只输出接触点轨迹，交给逆运动学开环执行，不含抓取前阶段 |
-
-## 工程实践
-
-- **默认检查点**：已知接触段时，作者推荐发布的 30 任务 fixed-two 检查点（第 6 节）；新环境建议用「在手、物体、视角、动作上有多样性」的少量任务做后训练，作者明说这只是有前景的适配策略，不是通用的 5 任务配方。
-- **开源**：README 列出 5 任务与 30 任务头、单帧示例、基线推理与机器人测试代码（静态读取，未运行，**未核实可复现**）。
-- **硬件**：RealSense 彩色相机，Kinova 机械臂（附录 C，具体型号叫法以论文为准，此处仅作关联）；手眼标定 10 个 ChArUco 位姿加 5 个检验位姿。
-- **与 RL 的关系**：论文没有任何强化学习实验；作为强化学习综述的被引文献，它最多可作为「从人类视频抽取接触线索」的相邻工作，不能当作 RL 的结果引用。
 
 ## 局限
 

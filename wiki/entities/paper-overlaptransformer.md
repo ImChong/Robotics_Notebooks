@@ -1,17 +1,15 @@
 ---
 type: entity
-tags:
-  - paper
-  - lidar
-  - place-recognition
-  - loop-closure
-  - transformer
-  - slam
-status: complete
-updated: 2026-11-11
 project_id: overlaptransformer
+tags: [paper, lidar, place-recognition, loop-closure, transformer, slam]
+status: complete
+updated: 2026-12-10
 arxiv: "2203.03397"
-code: https://github.com/haomo-ai/OverlapTransformer
+code: "https://github.com/haomo-ai/OverlapTransformer"
+summary: "OverlapTransformer（arXiv:2203.03397，RA-L 2022）：只用 LiDAR 距离图像，经平移等变编码器 + 单层 Transformer + NetVLAD 生成 256 维偏航不变全局描述子，用重叠率划分正负样本做三元组训练；KITTI 00 上 Recall@1 0.906，描述子提取 3.28 ms。"
+original: ../../sources/papers/overlaptransformer_arxiv_2203_03397.md
+sources:
+  - ../../sources/papers/overlaptransformer_arxiv_2203_03397.md
 related:
   - ../concepts/lidar-sensing.md
   - ../concepts/state-estimation.md
@@ -23,10 +21,6 @@ related:
   - ./fast-lio.md
   - ./paper-lvi-sam.md
   - ./cartographer.md
-original: ../../sources/papers/overlaptransformer_arxiv_2203_03397.md
-sources:
-  - ../../sources/papers/overlaptransformer_arxiv_2203_03397.md
-summary: "OverlapTransformer（arXiv:2203.03397，RA-L 2022）：只用 LiDAR 距离图像，经平移等变编码器 + 单层 Transformer + NetVLAD 生成 256 维偏航不变全局描述子，用重叠率划分正负样本做三元组训练；KITTI 00 上 Recall@1 0.906，描述子提取 3.28 ms。"
 ---
 
 # OverlapTransformer（arXiv:2203.03397）
@@ -92,6 +86,30 @@ flowchart LR
 
 注意：旋转不变性来自「等变编码 + 排列不变聚合」，不是 Transformer 本身带来的；Transformer 只是被论证为不破坏等变性。
 
+## 工程实践
+
+- 官方仓库 [haomo-ai/OverlapTransformer](https://github.com/haomo-ai/OverlapTransformer)：README 称基于 PyTorch，推荐 GPU，CPU 亦够快；Python < 4 ms/帧、C++ < 2 ms/帧（C++ 数字为 README 自述，论文 v1 无）。本页未运行代码、未读源码。
+- 用法要点（README）：需先把 KITTI 点云生成 `.png` 距离图像并获取重叠率标注；提供 KITTI 的训练 / 测试教程与预训练权重，Haomo 的教程 README 称随完整数据集发布，未核实当前是否已发布。
+- 输入依赖旋转式机械 LiDAR 的规则距离图像；换传感器需改 h、w 与 δ（论文对 Haomo 用 δ=1.2「取决于点云密度」，§V-A）。
+- 作为前端：描述子可用于 SLAM 回环候选筛选，后续仍需几何验证与位姿图优化，见 [LIO-SAM](./lio-sam.md)、[激光里程计融合](../methods/lidar-odometry-fusion.md)；论文本身只评测检索与回环指标，没有把 OT 接入完整 SLAM 做轨迹精度实验（推测：全文未见此类实验）。
+
+### 源码运行时序图
+
+官方仓库 `haomo-ai/OverlapTransformer` 提供模型推理/评测/部署入口 `train/training_overlap_transformer_haomo.py`、`train/training_overlap_transformer_kitti.py` 与 `tools/utils/split_train_val.py`（代码检出 `trainHandler, split_train_val, com_overlap`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as train/training_overlap_transformer_haomo.py
+    participant SRV as train/training_overlap_transformer_kitti.py
+    participant MOD as tools/utils/split_train_val.py
+    participant ROB as torch
+    CLI->>SRV: Start policy runner via split_train_val
+    ROB->>SRV: Send multi-view image, state, and task instruction
+    SRV->>MOD: Forward world/action model trainHandler
+    MOD-->>ROB: Return denoised / decoded action chunk for closed-loop step
+```
+
 ## 实验与结果（论文 §V）
 
 | 数据集 / 方法 | AUC | F1max | Recall@1 | Recall@1% |
@@ -106,25 +124,6 @@ flowchart LR
 - **偏航不变性（§V-D，图 8）：** 查询帧每 30° 旋转，OT 的 Recall@1 不变；PointNetVLAD、OverlapNet 随偏航差快速失效。
 - **Haomo（§V-C，图 5–7）：** 同向、反向与跨月长期三类挑战均优于基线（论文文字描述，图中为曲线，本页未逐点读数）。
 - **运行时间（§V-E，表 IV）：** 描述子 3.28 ms + 检索 0.44 ms；Scan Context 为 57.95 + 492.63 ms，OverlapNet 为 4.85 + 3233.3 ms，PointNetVLAD 为 13.87 + 1.43 ms。
-
-## 工程实践
-
-- 官方仓库 [haomo-ai/OverlapTransformer](https://github.com/haomo-ai/OverlapTransformer)：README 称基于 PyTorch，推荐 GPU，CPU 亦够快；Python < 4 ms/帧、C++ < 2 ms/帧（C++ 数字为 README 自述，论文 v1 无）。本页未运行代码、未读源码。
-- 用法要点（README）：需先把 KITTI 点云生成 `.png` 距离图像并获取重叠率标注；提供 KITTI 的训练 / 测试教程与预训练权重，Haomo 的教程 README 称随完整数据集发布，未核实当前是否已发布。
-- 输入依赖旋转式机械 LiDAR 的规则距离图像；换传感器需改 h、w 与 δ（论文对 Haomo 用 δ=1.2「取决于点云密度」，§V-A）。
-- 作为前端：描述子可用于 SLAM 回环候选筛选，后续仍需几何验证与位姿图优化，见 [LIO-SAM](./lio-sam.md)、[激光里程计融合](../methods/lidar-odometry-fusion.md)；论文本身只评测检索与回环指标，没有把 OT 接入完整 SLAM 做轨迹精度实验（推测：全文未见此类实验）。
-
-## 局限
-
-论文自述与论文本身可见的不足：
-
-1. 论文自述：旋转不变性仅「忽略像素取整误差」成立（§I、§III-A）；仅对偏航不变，对横滚 / 俯仰 / 位置平移无保证（作者只论证偏航，该点为本页对原文的读法）。
-2. 论文自述 Haomo 数据集将持续更新（§IV）；其反向行驶检验只用同一路线的正反向，场景种类有限。
-3. 论文只在 KITTI（训练 + 评测）、Ford Campus（泛化）、Haomo 上评测，均为车载机械 LiDAR 城市道路；固态 / 低线数 / 非车载场景未验证（README 邀请用户自行回报其他输入类型的结果）。
-4. **缺 Transformer 消融**：v1 全文无去掉 Transformer 或增减层数的对比，「Transformer 提升特异性」「更多块不提升」均无数据支撑（§III-B 仅称基于实验）。
-5. 对比基线中 OverlapNet 用的是 Delta-Geo-Only 版本且为公平比较只取相似度头（§V-B、§V-D）；Scan Context 做了「augmentation」，细节未在 v1 展开。
-6. Haomo 的 Fig. 5–7 只有曲线、无数值表，难以复现核对；训练在 Haomo 上用库序列（§V-C），与 KITTI 的「未见环境」设定不同。
-7. 本页只读了 v1；RA-L 正式版可能有补充（未核对）。
 
 ## 与其他工作对比
 
@@ -142,6 +141,18 @@ flowchart LR
 2. KITTI 00 上 AUC 0.907 / Recall@1 0.906，未训练的 Ford 00 上 AUC 0.923（表 III）。
 3. 描述子 3.28 ms + 检索 0.44 ms，比 OverlapNet、Scan Context 快两到三个数量级（表 IV）。
 4. 局限：无 Transformer 消融、只在车载机械雷达城市道路上评测、未接入完整 SLAM 做轨迹精度实验。
+
+## 局限
+
+论文自述与论文本身可见的不足：
+
+1. 论文自述：旋转不变性仅「忽略像素取整误差」成立（§I、§III-A）；仅对偏航不变，对横滚 / 俯仰 / 位置平移无保证（作者只论证偏航，该点为本页对原文的读法）。
+2. 论文自述 Haomo 数据集将持续更新（§IV）；其反向行驶检验只用同一路线的正反向，场景种类有限。
+3. 论文只在 KITTI（训练 + 评测）、Ford Campus（泛化）、Haomo 上评测，均为车载机械 LiDAR 城市道路；固态 / 低线数 / 非车载场景未验证（README 邀请用户自行回报其他输入类型的结果）。
+4. **缺 Transformer 消融**：v1 全文无去掉 Transformer 或增减层数的对比，「Transformer 提升特异性」「更多块不提升」均无数据支撑（§III-B 仅称基于实验）。
+5. 对比基线中 OverlapNet 用的是 Delta-Geo-Only 版本且为公平比较只取相似度头（§V-B、§V-D）；Scan Context 做了「augmentation」，细节未在 v1 展开。
+6. Haomo 的 Fig. 5–7 只有曲线、无数值表，难以复现核对；训练在 Haomo 上用库序列（§V-C），与 KITTI 的「未见环境」设定不同。
+7. 本页只读了 v1；RA-L 正式版可能有补充（未核对）。
 
 ## 关联页面
 

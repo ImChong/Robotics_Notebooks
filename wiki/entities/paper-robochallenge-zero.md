@@ -1,14 +1,15 @@
 ---
 type: entity
+project_id: robochallenge-zero
+topic:
+  - evaluation
 tags: [paper, benchmark, evaluation, embodied-ai, manipulation, vla, zero-shot, real-robot]
 status: complete
-updated: 2026-11-28
-topic: [evaluation]
+updated: 2026-12-10
 venue: "RoboChallenge Technical Report 2026"
-project_id: robochallenge-zero
-project: https://robochallenge.ai/benchmark_detail/zero
-original:
-  - ../../sources/papers/robochallenge_zero_technical_report_2026.md
+project: "https://robochallenge.ai/benchmark_detail/zero"
+summary: "RoboChallenge Zero 按月加入新真机操作任务并修改旧任务条件，在不提供任务专属示范或微调的协议下评测固定系统版本。首发 11 个 VLM/LLM Agent 在 6 任务 330 次真机运行中成功 148 次（44.85%）；精细双臂书写 7.27%，线缆解结 0%。"
+original: ../../sources/papers/robochallenge_zero_technical_report_2026.md
 sources:
   - ../../sources/papers/robochallenge_zero_technical_report_2026.md
   - ../../sources/sites/robochallenge-zero-verification-20261121.md
@@ -19,7 +20,6 @@ related:
   - ./robodojo.md
   - ../concepts/sim-vs-real-eval-gap.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
-summary: "RoboChallenge Zero 按月加入新真机操作任务并修改旧任务条件，在不提供任务专属示范或微调的协议下评测固定系统版本。首发 11 个 VLM/LLM Agent 在 6 任务 330 次真机运行中成功 148 次（44.85%）；精细双臂书写 7.27%，线缆解结 0%。"
 ---
 
 # RoboChallenge Zero：持续演化的真机零样本评测基准 / A Continually Evolving Benchmark for Zero-Shot Evaluation on Real Robots
@@ -91,6 +91,16 @@ flowchart TD
 
 该图仅抽象 PDF §2 描述的**评测运行协议**，不是对未提供的源码调用链进行假定。
 
+## 工程实践
+
+建议评测记录表至少保留：系统类别和完整版本、任务与 benchmark release、机器人和相机、指令与成功判据、五次独立 rollout 的最终状态/部分进度、时长、调用次数、视频以及基础设施故障重跑标记。开展内部复测时，另记录标定与避碰状态，便于区分感知规划与执行链路错误。
+
+**源码运行时序图：不适用。** 本次已通读的官方 PDF 没有给出可复现的 Zero 专用评测代码入口；2026-11-21 的官方详情页正文未能经公开抓取工具核验。仅可画出论文中描述的执行协议，不能把通用脚本名称伪装成实有源码。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 评测设置与首发实验
 
 技术报告 §3 使用 **11 个 VLM/LLM Agent、6 项任务、每模型每任务 5 次独立 rollout**，共 **330 次真实机器人测试**。**首发没有原生 VLA 策略的实验结果**；“可提交 VLA”不等于“已有 VLA 排名”。
@@ -130,12 +140,6 @@ flowchart TD
 4. **跨月固定版本**：保留权重、prompt、工具和技能库的版本；对不同 release 的绝对分数不直接排序。
 5. **同时计入执行成本**：细粒度双臂任务的调用次数、耗时与 token 费用可能很高，不能只看最终成功。
 6. **分析真实失败链**：将视觉属性误判、空间几何/避碰、轨迹生成、抓取与物理状态反馈分开记录，不把所有失败归咎于模型推理。
-
-## 工程实践
-
-建议评测记录表至少保留：系统类别和完整版本、任务与 benchmark release、机器人和相机、指令与成功判据、五次独立 rollout 的最终状态/部分进度、时长、调用次数、视频以及基础设施故障重跑标记。开展内部复测时，另记录标定与避碰状态，便于区分感知规划与执行链路错误。
-
-**源码运行时序图：不适用。** 本次已通读的官方 PDF 没有给出可复现的 Zero 专用评测代码入口；2026-11-21 的官方详情页正文未能经公开抓取工具核验。仅可画出论文中描述的执行协议，不能把通用脚本名称伪装成实有源码。
 
 ## 局限与风险
 

@@ -1,30 +1,21 @@
 ---
 type: entity
-tags:
-  - paper
-  - soft-robotics
-  - bioinspired
-  - stretchable-electronics
-  - teleoperation
-  - underwater-robotics
-  - manipulation
-  - buaa
-  - science-robotics
+tags: [paper, soft-robotics, bioinspired, stretchable-electronics, teleoperation, underwater-robotics, manipulation, buaa, science-robotics]
 status: complete
 updated: 2026-12-10
-doi: "10.1126/scirobotics.adh7852"
 venue: "Science Robotics 2023"
+summary: "Science Robotics 2023：E-SOAM 仿章鱼弯曲-伸长协同传播软手臂，液态金属柔性传感嵌于臂尖，7× 最大伸长、1.5× 臂长抓取范围，可穿戴触觉手套闭环遥操，空气与水下双场景验证。通讯作者：文力（北航）。"
+original: ../../sources/blogs/wechat_shenlan_scirobotics_china_top3_2026-07-02.md
+sources:
+  - ../../sources/blogs/wechat_shenlan_scirobotics_china_top3_2026-07-02.md
+  - ../../sources/papers/octopus_inspired_esoam_scirobotics_2023.md
 related:
   - ../tasks/manipulation.md
   - ../tasks/teleoperation.md
   - ../tasks/bimanual-manipulation.md
   - ./paper-aerial-aquatic-remora-hitchhiking-robot.md
   - ./paper-miniature-deep-sea-morphable-robot.md
-sources:
-  - ../../sources/blogs/wechat_shenlan_scirobotics_china_top3_2026-07-02.md
-  - ../../sources/papers/octopus_inspired_esoam_scirobotics_2023.md
-summary: "Science Robotics 2023：E-SOAM 仿章鱼弯曲-伸长协同传播软手臂，液态金属柔性传感嵌于臂尖，7× 最大伸长、1.5× 臂长抓取范围，可穿戴触觉手套闭环遥操，空气与水下双场景验证。通讯作者：文力（北航）。"
-original: ../../sources/papers/octopus_inspired_esoam_scirobotics_2023.md
+doi: 10.1126/scirobotics.adh7852
 ---
 
 # E-SOAM：仿章鱼可传感软臂的环境交互
@@ -53,6 +44,28 @@ original: ../../sources/papers/octopus_inspired_esoam_scirobotics_2023.md
 - **仿生到工程的精确映射：** 章鱼臂的 OA/TA 神经肌肉控制已有神经科学文献积累；本工作将其直接物理实现为分段气腔时序控制，而非仅做形态仿生，对[机器人仿生设计](../tasks/manipulation.md)具有方法论参考价值。
 - **水陆双场景通用性：** 在空气与水下均完成抓取演示，LSE 在盐水浸泡后传感稳定性无明显衰减，拓展了软臂工作域，与北航文力组后续水中软体机器人研究（[水下可变形机器人](./paper-miniature-deep-sea-morphable-robot.md)）形成系列。
 - **触觉闭环遥操：** 通过可穿戴手套将操作员手势直接映射为软臂驱动命令，并以皮肤振动驱动器反馈接触事件，为[软臂遥操数据采集](../tasks/teleoperation.md)提供基础范式。
+
+## 核心机制（提炼）
+
+| 模块 | 原理 | 关键数据 |
+|------|------|----------|
+| **BEP 弯曲传播** | 近端→远端腔室时序充气，模拟章鱼 OA 收缩波 | 波形沿 3 段传播时间差约 80 ms |
+| **伸长机制** | 外圈 TA 腔充气，截面径向膨胀驱动轴向延伸 | 最大 **7× 名义长度**；抓取域 **1.5× 臂长** |
+| **LSE 传感** | EGaIn 微通道嵌入 Ecoflex 0030 基底 | 7× 拉伸下电阻漂移 < 5%；500 次循环无断路 |
+| **接触力阵列** | 3 点压阻分布于臂尖 | 分辨率约 0.1 N；区分轻触/紧握状态 |
+| **手套映射** | 5 指弯曲角 → 5 组腔室压力命令 | 延迟约 30 ms（蓝牙）|
+| **触觉反馈** | 皮肤振动驱动器传递接触事件 | 单通道 100–300 Hz 振动，映射接触力幅值 |
+
+## 工程实践
+
+- **液态金属传感器制造建议：** EGaIn 注入需在惰性气氛（N₂）下完成以防氧化；微通道宽度建议 ≥ 200 µm 以降低注入阻力；Ecoflex 0030 在 7× 拉伸后恢复率优于 0010/0020 系列。
+- **气压控制策略：** BEP 时序建议采用查表法（预存弯曲角vs压力曲线）而非实时逆运动学，以降低控制延迟；遥操映射比例系数需针对具体软臂尺寸标定。
+- **防水设计要点：** 近端 PCB 用环氧封装 + O 型圈组合；蓝牙天线置于防水舱外壁，避免金属外壳遮挡。
+- **与现有软臂平台对比：** 相较 Festo Bionic Cobot 等商业方案，E-SOAM 的 7× 伸长与集成传感在研究场景下具有独特价值，但商业化需大幅简化制造与提高批次一致性。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 仿生机制与系统架构
 
@@ -88,17 +101,6 @@ flowchart TB
   sense --> teleop
 ```
 
-## 核心机制（提炼）
-
-| 模块 | 原理 | 关键数据 |
-|------|------|----------|
-| **BEP 弯曲传播** | 近端→远端腔室时序充气，模拟章鱼 OA 收缩波 | 波形沿 3 段传播时间差约 80 ms |
-| **伸长机制** | 外圈 TA 腔充气，截面径向膨胀驱动轴向延伸 | 最大 **7× 名义长度**；抓取域 **1.5× 臂长** |
-| **LSE 传感** | EGaIn 微通道嵌入 Ecoflex 0030 基底 | 7× 拉伸下电阻漂移 < 5%；500 次循环无断路 |
-| **接触力阵列** | 3 点压阻分布于臂尖 | 分辨率约 0.1 N；区分轻触/紧握状态 |
-| **手套映射** | 5 指弯曲角 → 5 组腔室压力命令 | 延迟约 30 ms（蓝牙）|
-| **触觉反馈** | 皮肤振动驱动器传递接触事件 | 单通道 100–300 Hz 振动，映射接触力幅值 |
-
 ## 实验演示
 
 - **空气抓取：** 球体（直径 3–8 cm）、鸡蛋（易碎；软接触力 < 2 N 抓取成功）、L 形异形物体；验证形状适应性与轻柔夹持能力。
@@ -130,21 +132,6 @@ flowchart TB
 - **自主控制缺失：** 当前为遥操模式，缺乏闭环自主抓取（如基于视觉的目标定位+抓取规划）；传感回路仅用于反馈，未被用于闭环自主控制器。
 - **单臂演示：** 论文为单臂系统；双臂协同（如双手操作）未探索，见[双臂操作](../tasks/bimanual-manipulation.md)研究现状。
 
-## 工程实践
-
-- **液态金属传感器制造建议：** EGaIn 注入需在惰性气氛（N₂）下完成以防氧化；微通道宽度建议 ≥ 200 µm 以降低注入阻力；Ecoflex 0030 在 7× 拉伸后恢复率优于 0010/0020 系列。
-- **气压控制策略：** BEP 时序建议采用查表法（预存弯曲角vs压力曲线）而非实时逆运动学，以降低控制延迟；遥操映射比例系数需针对具体软臂尺寸标定。
-- **防水设计要点：** 近端 PCB 用环氧封装 + O 型圈组合；蓝牙天线置于防水舱外壁，避免金属外壳遮挡。
-- **与现有软臂平台对比：** 相较 Festo Bionic Cobot 等商业方案，E-SOAM 的 7× 伸长与集成传感在研究场景下具有独特价值，但商业化需大幅简化制造与提高批次一致性。
-
-## 参考来源
-
-- [深蓝AI：近五年 Science Robotics 中国顶尖高校盘点](../../sources/blogs/wechat_shenlan_scirobotics_china_top3_2026-07-02.md)
-- [E-SOAM 论文归档（Science Robotics 2023）](../../sources/papers/octopus_inspired_esoam_scirobotics_2023.md)
-- Yang et al., *Octopus-inspired sensorized soft arm for environmental interaction*, [Science Robotics 2023](https://doi.org/10.1126/scirobotics.adh7852)
-- 章鱼神经肌肉控制背景：Sumbre et al. (2005, 2006), Nature; Gutfreund et al. (1996), J. Neuroscience（OA/TA 协同模型原始文献）
-- EGaIn 柔性电子基础：Dickey et al. (2017), *Advanced Functional Materials*；Kazem et al. (2017), *Advanced Materials*
-
 ## 关联页面
 
 - [操作任务（Manipulation）](../tasks/manipulation.md) — 软臂空气与水下双场景抓取案例
@@ -153,6 +140,14 @@ flowchart TB
 - [空中-水中两栖机器人（北航文力组系列）](./paper-aerial-aquatic-remora-hitchhiking-robot.md)
 - [深海可变形机器人（北航文力组系列）](./paper-miniature-deep-sea-morphable-robot.md)
 - [仿生多模态机器人综述（Science Robotics 2026）](./paper-bioinspired-multimodal-robotics.md) — 文力组仿生系列的上位综述入口
+
+## 参考来源
+
+- [深蓝AI：近五年 Science Robotics 中国顶尖高校盘点](../../sources/blogs/wechat_shenlan_scirobotics_china_top3_2026-07-02.md)
+- [E-SOAM 论文归档（Science Robotics 2023）](../../sources/papers/octopus_inspired_esoam_scirobotics_2023.md)
+- Yang et al., *Octopus-inspired sensorized soft arm for environmental interaction*, [Science Robotics 2023](https://doi.org/10.1126/scirobotics.adh7852)
+- 章鱼神经肌肉控制背景：Sumbre et al. (2005, 2006), Nature; Gutfreund et al. (1996), J. Neuroscience（OA/TA 协同模型原始文献）
+- EGaIn 柔性电子基础：Dickey et al. (2017), *Advanced Functional Materials*；Kazem et al. (2017), *Advanced Materials*
 
 ## 推荐继续阅读
 

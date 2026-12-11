@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 venue: "CVPR 2020"
 summary: "RCL Awesome WAM 清单收录（Datasets）；细节以原文 PDF / 项目页为准。"
+original: ../../sources/papers/rcl_awesome_wam_ref_663c359ac9bfe090d027_bdd100k-a-diverse-driving-dataset-for-he.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_663c359ac9bfe090d027_bdd100k-a-diverse-driving-dataset-for-he.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_663c359ac9bfe090d027_bdd100k-a-diverse-driving-dataset-for-he.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # BDD100K
@@ -41,18 +42,6 @@ UC Berkeley 联合 Nexar 众包构建的大规模多样化自动驾驶视频与�
 - 针对既有驾驶数据集（KITTI、Cityscapes 等）地理与天气单一、且多数仅支持同构输出多任务学习的问题，BDD100K 凭借众包数据覆盖美国多城昼夜晴雨雪等复杂长尾场景，暴露出强烈的昼夜与跨区域域偏移。
 - 构建了涵盖像素级、区域级与时序级输出结构的 **10 项异构任务**基准，量化回答了工程中关键的标注预算分配问题：**大量低成本基础标注（如 70K 目标框）如何有效提升高代价复杂任务（实例分割、MOT、MOTS）**。
 - 可顺着 [Awesome World-Action Models](paper-rcl-wam-robot-learning-control-survey.md)、[RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 与站内 [World Action Models（WAM）](../concepts/world-action-models.md) 对照学习。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 099/564 |
-| 分组 | Datasets |
-| 出处 | CVPR 2020 (pp. 2636–2645) |
-| 作者与机构 | Fisher Yu, Haofeng Chen, Xin Wang, Trevor Darrell et al. (UC Berkeley / Cornell / UCSD) |
-| 论文 | <https://openaccess.thecvf.com/content_CVPR_2020/html/Yu_BDD100K_A_Diverse_Driving_Dataset_for_Heterogeneous_Multitask_Learning_CVPR_2020_paper.html> |
-| 数据主页 | <https://bdd-data.berkeley.edu> |
-| 子类 / 象限 | 自动驾驶感知数据 · 多任务视觉标注 · 基准与评测协议 · 异构多任务学习 |
 
 ## 核心机制（归纳）
 
@@ -88,6 +77,24 @@ flowchart LR
     PAR --> EVAL["域偏移测试与多任务增益评估 (AP / mIoU / ODS-F / MOTA / MOTSA)"]
 ```
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 099/564 |
+| 分组 | Datasets |
+| 出处 | CVPR 2020 (pp. 2636–2645) |
+| 作者与机构 | Fisher Yu, Haofeng Chen, Xin Wang, Trevor Darrell et al. (UC Berkeley / Cornell / UCSD) |
+| 论文 | <https://openaccess.thecvf.com/content_CVPR_2020/html/Yu_BDD100K_A_Diverse_Driving_Dataset_for_Heterogeneous_Multitask_Learning_CVPR_2020_paper.html> |
+| 数据主页 | <https://bdd-data.berkeley.edu> |
+| 子类 / 象限 | 自动驾驶感知数据 · 多任务视觉标注 · 基准与评测协议 · 异构多任务学习 |
+
 ## 评测与指标
 
 - **域差异量化（Table 4, Faster R-CNN R50 COCO AP）**：在相同 `30K` 训练量下，白天训→白天测 `30.6`、→非白天测跌至 **`23.6`**；城市训→城市测 `29.5`、→非城市测跌至 **`26.5`**。此外在德国 Cityscapes 训练的 DRN 分割模型迁移到 BDD100K 时因基础设施差异严重误判天空与交通标志（Fig. 9）。
@@ -113,7 +120,7 @@ flowchart LR
 3. **昼夜域偏移显著**：`30K` 训练下的 Faster R-CNN 跨昼夜掉点达 `7.0 AP`，是研究无监督域适应的天然测试床。
 4. **适用范围边界**：仅含单目 720p RGB 视频与 GPS/IMU，3D 感知与点云融合任务需结合 Waymo、nuScenes 或 ZOD。
 
-## 常见误区
+## 常见误区与局限
 
 1. **误以为 BDD100K 包含 3D 激光雷达数据**：该数据集仅由众包行车记录仪单目 720p 视频与 GPS/IMU 组成，不含 LiDAR 点云与 3D 边界框。
 2. **忽略类别极度长尾与天气不均**：检测类中 `Car` 超百万例而 `Train` 仅 179 例；`foggy` 等罕见天气样本极少（Fig. 4 中 DLA-34 雾天分类准确率为 `0.0%`），训练时需做重采样或损失加权。

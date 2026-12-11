@@ -2,16 +2,16 @@
 type: concept
 tags: [optimization, constrained-optimization, mpc, wbc, numerical-methods]
 status: complete
-updated: 2026-08-09
+updated: 2026-12-10
+summary: "约束优化：机器人动力学、接触、碰撞与安全集必须以等式/不等式进入优化；本页梳理形式分类与复杂度直觉。"
+original: ../../sources/courses/numerical_optimization_foundations_robotics.md
+sources:
+  - ../../sources/courses/numerical_optimization_foundations_robotics.md
 related:
   - ../formalizations/kkt-conditions.md
   - ../formalizations/quadratic-programming.md
   - ../methods/penalty-barrier-augmented-lagrangian.md
   - ../methods/nonlinear-model-predictive-control.md
-sources:
-  - ../../sources/courses/numerical_optimization_foundations_robotics.md
-summary: "约束优化：机器人动力学、接触、碰撞与安全集必须以等式/不等式进入优化；本页梳理形式分类与复杂度直觉。"
-original: ../../sources/courses/numerical_optimization_foundations_robotics.md
 ---
 
 # Constrained Optimization（约束优化）
@@ -31,6 +31,20 @@ original: ../../sources/courses/numerical_optimization_foundations_robotics.md
 | NLP | Nonlinear Programming | 一般非线性约束优化 |
 | LP | Linear Programming | 线性目标与约束 |
 | NMPC | Nonlinear Model Predictive Control | 滚动时域 NLP |
+
+## 为什么重要
+
+- 为Constrained Optimization研究与工程实践提供明确的方法基线、系统边界与可复现参考。
+- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
+
+## 核心机制
+
+约束优化：机器人动力学、接触、碰撞与安全集必须以等式/不等式进入优化；本页梳理形式分类与复杂度直觉。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 形式分类与复杂度（课程 3.1）
 
@@ -72,25 +86,11 @@ flowchart TD
     Sol --> M3["松弛与投影: 凸松弛 / CBF 安全滤波"]
 ```
 
-## 工程实践
-
-- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
-- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
-
 ## 常见误区与局限
 
 - **约束越多越好**：过紧导致 infeasible，WBC 常见。
 - **忽略可行性**：NMPC 需 fallback（软约束 /  previous solution）。
 - **LP/QP/NLP 混用术语**：结构决定算法，先分类再选型。
-
-## 为什么重要
-
-- 为Constrained Optimization研究与工程实践提供明确的方法基线、系统边界与可复现参考。
-- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
-
-## 核心机制
-
-约束优化：机器人动力学、接触、碰撞与安全集必须以等式/不等式进入优化；本页梳理形式分类与复杂度直觉。
 
 ## 关联页面
 
@@ -98,11 +98,11 @@ flowchart TD
 - [Numerical Optimization Curriculum](../entities/numerical-optimization-curriculum.md)
 - [MPC Solver Selection](../queries/mpc-solver-selection.md)
 
+## 参考来源
+
+- [sources/courses/numerical_optimization_foundations_robotics.md](../../sources/courses/numerical_optimization_foundations_robotics.md) — 第 3 章约束优化
+
 ## 推荐继续阅读
 
 - [Constrained Optimization 课程地图](../entities/numerical-optimization-curriculum.md)
 - Boyd, *Convex Optimization*
-
-## 参考来源
-
-- [sources/courses/numerical_optimization_foundations_robotics.md](../../sources/courses/numerical_optimization_foundations_robotics.md) — 第 3 章约束优化

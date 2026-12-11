@@ -2,8 +2,12 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
 status: complete
-updated: 2026-11-06
+updated: 2026-12-10
 arxiv: "2512.24657"
+summary: "用 拮抗式 Bowden 缆绳 + 滚动接触关节优化 把\"驱动电机\"全部搬到躯干，手部远端只剩 236 g 结构件却仍能输出 >18 N 指尖力、抓起 >100 倍自重 的负载 —— 给\"手臂载荷不够、手却必须像人手\"的人形机器人一条可工程化的路。"
+original: ../../sources/papers/humanoid_pnb_antagonistic-bowden-cable-actuation-of-a-lightwe.md
+sources:
+  - ../../sources/papers/humanoid_pnb_antagonistic-bowden-cable-actuation-of-a-lightwe.md
 related:
   - ../overview/paper-notebook-category-12-hardware-design.md
   - ../overview/humanoid-paper-notebooks-index.md
@@ -12,9 +16,6 @@ related:
   - ../concepts/dexterous-kinematics.md
   - ../entities/paper-phd-hand-printable-humanoid-dexterous-hand.md
   - ../concepts/robot-link-and-rotor-inertia.md
-sources:
-  - ../../sources/papers/humanoid_pnb_antagonistic-bowden-cable-actuation-of-a-lightwe.md
-summary: "用 拮抗式 Bowden 缆绳 + 滚动接触关节优化 把\"驱动电机\"全部搬到躯干，手部远端只剩 236 g 结构件却仍能输出 >18 N 指尖力、抓起 >100 倍自重 的负载 —— 给\"手臂载荷不够、手却必须像人手\"的人形机器人一条可工程化的路。"
 ---
 
 # Antagonistic Bowden-Cable Actuation of a Lightweight Robotic Hand
@@ -111,6 +112,10 @@ flowchart LR
 - 拮抗线预紧决定零位，应在装配时通过绕线盘键槽调节，而不是只靠软件偏置。
 - 线缆沿 phalange 与 knuckle 内部走平滑曲线，并保持弯曲半径大于推荐最小值（§II）。
 - 在 0.9 m 级 Bowden 布线中，执行器与手之间的相对运动会改变线长，论文用扰动实验（见下节）检验这一效应。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 实验与评测
 

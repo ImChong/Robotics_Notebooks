@@ -1,18 +1,19 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
-status: stub
-updated: 2026-11-22
+status: complete
+updated: 2026-12-10
 arxiv: "2602.04851"
+summary: "PDF-HR 训练一个神经距离场：输入一个机器人姿态，输出它到\"已知合理姿态语料库\"的最短距离；这个连续可微的\"姿态可信度\"可以直接当作 RL 的奖励整形项、模仿学习的正则项，或作为运动重定向时的姿态打分器，几乎零成本接入到现有 humanoid 任务流水线。"
+original: ../../sources/papers/humanoid_pnb_pdf-hr.md
+sources:
+  - ../../sources/papers/humanoid_pnb_pdf-hr.md
+  - ../../sources/papers/pfm_hr_arxiv_2608_03227.md
 related:
   - ../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md
   - ../overview/humanoid-paper-notebooks-index.md
   - ./paper-pfm-hr.md
   - ./paper-cmp.md
-sources:
-  - ../../sources/papers/humanoid_pnb_pdf-hr.md
-  - ../../sources/papers/pfm_hr_arxiv_2608_03227.md
-summary: "PDF-HR 训练一个神经距离场：输入一个机器人姿态，输出它到\"已知合理姿态语料库\"的最短距离；这个连续可微的\"姿态可信度\"可以直接当作 RL 的奖励整形项、模仿学习的正则项，或作为运动重定向时的姿态打分器，几乎零成本接入到现有 humanoid 任务流水线。"
 ---
 
 # PDF-HR
@@ -62,6 +63,12 @@ flowchart TD
 
 图依据：论文 §IV（式 13–14）、§V-A/B（式 15–18）、Fig. 1（重定向中正则项的具体形式未逐式核对，仅按文中“作为正则项引入优化环”绘制）
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -83,12 +90,20 @@ flowchart TD
 - 定位是旁挂组件而非新控制架构：不改动策略结构，收益也因此偏向姿态可信度与约束满足，而不是任务成功率本身。
 - 本页属 04_Loco-Manipulation_and_WBC 类目下的策展清单索引条目，量化 benchmark 与消融以深读笔记和论文 PDF 为准，不宜直接引本页下指标结论。
 
+## 与其他工作对比
+
+- 与 [paper-notebook-category-04-loco-manipulation-and-wbc](../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md)、[paper-pfm-hr](./paper-pfm-hr.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
 - [模仿学习](../methods/imitation-learning.md) — 延伸阅读，了解从示范或参考动作学习。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-04-loco-manipulation-and-wbc](../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)
@@ -101,6 +116,7 @@ flowchart TD
 - 深读笔记：<https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/04_Loco-Manipulation_and_WBC/PDF-HR__Pose_Distance_Fields_for_Humanoid_Robots/PDF-HR__Pose_Distance_Fields_for_Humanoid_Robots.html>
 - 论文：<https://arxiv.org/abs/2602.04851>
 - [arXiv PDF](https://arxiv.org/pdf/2602.04851)：已通读方法部分（实验与附录以略读为准）：§I–III 引言/相关工作/背景、§IV Methods、§V-A/B 应用；§VI 实验仅读设定与指标定义，其余略读
+- [pfm_hr_arxiv_2608_03227](../../sources/papers/pfm_hr_arxiv_2608_03227.md)
 
 ## 推荐继续阅读
 

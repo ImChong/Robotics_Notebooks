@@ -2,18 +2,23 @@
 type: overview
 tags: [loco-manipulation, humanoid, category-hub, survey]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 summary: "人形 Loco-Manip 161 篇 · 06 特殊任务、接触规划与视觉闭环（8 篇）— 开门、推物、搬运、触碰等具体接触任务。"
-related:
-  - ./humanoid-loco-manip-161-papers-technology-map.md
+original: ../../sources/blogs/wechat_embodied_ai_lab_humanoid_loco_manip_161_survey.md
 sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_loco_manip_161_survey.md
   - ../../sources/papers/humanoid_loco_manip_161_catalog.md
+related:
+  - ./humanoid-loco-manip-161-papers-technology-map.md
 ---
 
 # Loco-Manip 161 分类 06：特殊任务、接触规划与视觉闭环
 
 > **分类页**：**06 特殊任务、接触规划与视觉闭环**；总地图见 [人形 Loco-Manip 161 篇技术地图](./humanoid-loco-manip-161-papers-technology-map.md)。
+
+## 一句话定义
+
+**Loco-Manip 161 分类 06：特殊任务、接触规划与视觉闭环**：人形 Loco-Manip 161 篇 · 06 特殊任务、接触规划与视觉闭环（8 篇）— 开门、推物、搬运、触碰等具体接触任务。
 
 ## 英文缩写速查
 
@@ -24,6 +29,25 @@ sources:
 | VLA | Vision-Language-Action | 视觉-语言-动作多模态策略 |
 | WM | World Model | 学习环境动态以供想象/规划的世界模型 |
 | RL | Reinforcement Learning | 通过与环境交互最大化长期回报来学习策略 |
+
+## 为什么重要
+
+- **研究与工程定位：** 人形 Loco-Manip 161 篇 · 06 特殊任务、接触规划与视觉闭环（8 篇）— 开门、推物、搬运、触碰等具体接触任务。
+- **知识网络作用：** 补充同类方法、系统边界与选型证据，支撑下游控制器或系统集成设计。
+
+## 核心机制
+
+人形 Loco-Manip 161 篇 · 06 特殊任务、接触规划与视觉闭环（8 篇）— 开门、推物、搬运、触碰等具体接触任务。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 核心问题
 
@@ -59,6 +83,10 @@ flowchart LR
     PLAN --> OUT
     AGILE --> OUT
 ```
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 

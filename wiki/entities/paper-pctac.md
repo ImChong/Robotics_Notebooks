@@ -1,18 +1,15 @@
 ---
 type: entity
-tags:
-  - paper
-  - tactile
-  - manipulation
-  - imitation-learning
-  - shanghaitech
-  - bigai
-status: complete
-updated: 2026-11-11
-arxiv: "2611.12383"
 project_id: pctac-mechanochromic-photonic-crystal-tactile
-project: https://bey0ndt1me.github.io/PCTac-page/
+tags: [paper, tactile, manipulation, imitation-learning, shanghaitech, bigai]
+status: complete
+updated: 2026-12-10
+arxiv: "2611.12383"
+project: "https://bey0ndt1me.github.io/PCTac-page/"
+summary: "PCTac（arXiv:2611.12383）：光子晶体受力变色的指尖，把相对无载参考帧的色相变化场直接作为触觉观测输入 Diffusion Policy；三项真机任务 90 次 rollout 中 Hue 输入 68/90，纯视觉 29/90。"
 original: ../../sources/papers/pctac_arxiv_2611_12383.md
+sources:
+  - ../../sources/papers/pctac_arxiv_2611_12383.md
 related:
   - ../concepts/tactile-sensing.md
   - ../concepts/visuo-tactile-fusion.md
@@ -23,9 +20,6 @@ related:
   - ../entities/paper-opentac-open-3d-tactile-sensing-ecosystem.md
   - ../entities/paper-sa-2504-13618-on-the-importance-of-tactile-sensing-for-imitati.md
   - ../entities/lerobot.md
-sources:
-  - ../../sources/papers/pctac_arxiv_2611_12383.md
-summary: "PCTac（arXiv:2611.12383）：光子晶体受力变色的指尖，把相对无载参考帧的色相变化场直接作为触觉观测输入 Diffusion Policy；三项真机任务 90 次 rollout 中 Hue 输入 68/90，纯视觉 29/90。"
 ---
 
 # PCTac（arXiv:2611.12383）
@@ -90,6 +84,10 @@ flowchart LR
 
 - **失败模式（§IV-C，图 7）：** 主要是误抓与误插，多发生在有意义接触之前，作者认为可能与视觉感知和策略泛化有关而非触觉；另有残留擦痕、漏碗、卡住。
 
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 与文章说法的核对
 
 文章（公众号《机器人动作块太长，什么时候该重新规划？》2026-11-11 速览第 27 条）原话：「利用光子晶体受压变色，把接触压力映射到色相信息并输入操作策略。三类真机任务比较视觉与触觉输入；材料响应、凹面接触灵敏度仍会限制泛化。」
@@ -104,14 +102,6 @@ flowchart LR
 
 - 文章标题与本段（动作块 / 重新规划）无直接关系；论文只在 §III-D 说执行前 Te 步后重新规划，没有研究动作块长度。
 - 「开源」：摘要称 open-source，但引言仍有 `https://XXXX.github.io/` 占位，项目页仅给数据文件，未见代码仓库，本页项目页链接外的开源范围未核实。
-
-## 局限
-
-- **论文自述（§IV-D、§V）：** 弹性体对凹面特征不如凸起敏感；法向与剪切组合可能产生相似色图；后续需在更多接触条件和任务上评估。
-- **表征范围（§IV-A）：** 仅一种 5 mm 球压头，约 1.5 N 饱和；滞后存在；重复性在 22 次试验的范围内，未报告温度、老化、耐久性。
-- **评估规模（我的观察）：** 单一机器人平台，三项任务，每格 30 次，无置信区间或显著性检验；各配置的随机种子与训练次数论文未交代（推测只训练了一次）。
-- **归因（我的观察）：** 论文称 Hue 优于 RGB 的原因是表示更突出，但未做消融区分色相表示、参考帧相减与传感器本身各自的贡献；Hue 对 Wedge 的比较同时改变了传感器硬件与表示。扰动任务提升作者仅称 PCTac Hue「可能有助于」应对扰动。
-- **性质：** 本页为传感器硬件加小规模策略验证论文，不是新的学习算法。
 
 ## 与其他工作对比
 
@@ -129,6 +119,14 @@ flowchart LR
 2. 色相表示优于同一传感器的原始 RGB（68/90 对 60/90），扰动插入任务提升最明显（表 II）。
 3. 表征仅在 5 mm 球压头、约 1.5 N 内完成，存在滞后与饱和（图 4）。
 4. 局限：凹面灵敏度低、法向与剪切可能混淆（§IV-D）；每格 30 次无显著性检验，未做表示与硬件的分离消融。
+
+## 局限
+
+- **论文自述（§IV-D、§V）：** 弹性体对凹面特征不如凸起敏感；法向与剪切组合可能产生相似色图；后续需在更多接触条件和任务上评估。
+- **表征范围（§IV-A）：** 仅一种 5 mm 球压头，约 1.5 N 饱和；滞后存在；重复性在 22 次试验的范围内，未报告温度、老化、耐久性。
+- **评估规模（我的观察）：** 单一机器人平台，三项任务，每格 30 次，无置信区间或显著性检验；各配置的随机种子与训练次数论文未交代（推测只训练了一次）。
+- **归因（我的观察）：** 论文称 Hue 优于 RGB 的原因是表示更突出，但未做消融区分色相表示、参考帧相减与传感器本身各自的贡献；Hue 对 Wedge 的比较同时改变了传感器硬件与表示。扰动任务提升作者仅称 PCTac Hue「可能有助于」应对扰动。
+- **性质：** 本页为传感器硬件加小规模策略验证论文，不是新的学习算法。
 
 ## 关联页面
 

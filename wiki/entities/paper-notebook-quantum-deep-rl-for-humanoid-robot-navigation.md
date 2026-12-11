@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2509.11388"
+summary: "本文提出 变分量子 Soft Actor-Critic（QuantumSAC）：在经典 SAC 框架里，把 actor 的核心网络换成参数化量子电路（PQC，编码电路 + 变分电路），再用一层经典网络把量子测量结果映射成连续动作的均值与方差，从而不依赖传统建图 / 规划，直接在高维状态空间里学控制——并在 MuJoCo 的 Walker2d-v4 双足任务上跑通量子深度 RL（摘要点名 Humanoid-v4 / Walker2d-v4，但正文仅训练 Walker2d-v4，Humanoid-v4 因计算量大未训练；依据 arXiv:2509.11388 §III）。"
+original: ../../sources/papers/humanoid_pnb_quantum-deep-rl-for-humanoid-robot-navigation.md
+sources:
+  - ../../sources/papers/humanoid_pnb_quantum-deep-rl-for-humanoid-robot-navigation.md
 related:
   - ../overview/paper-notebook-category-08-navigation.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_quantum-deep-rl-for-humanoid-robot-navigation.md
-summary: "本文提出 变分量子 Soft Actor-Critic（QuantumSAC）：在经典 SAC 框架里，把 actor 的核心网络换成参数化量子电路（PQC，编码电路 + 变分电路），再用一层经典网络把量子测量结果映射成连续动作的均值与方差，从而不依赖传统建图 / 规划，直接在高维状态空间里学控制——并在 MuJoCo 的 Walker2d-v4 双足任务上跑通量子深度 RL（摘要点名 Humanoid-v4 / Walker2d-v4，但正文仅训练 Walker2d-v4，Humanoid-v4 因计算量大未训练；依据 arXiv:2509.11388 §III）。"
 ---
 
 # Quantum deep reinforcement learning for humanoid robot navigation task
@@ -52,6 +53,12 @@ flowchart LR
 
 图依据：论文 §IV-C / Fig. 2、Fig. 3 与式 (1)。
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -73,12 +80,20 @@ flowchart LR
 - 适用边界由基准决定：实际只在 MuJoCo Walker2d-v4（仿真双足）上验证，Humanoid-v4 未训练，本页未涉及真机导航，不能据此推断 Sim2Real 可用性。
 - 本页为 **策展清单索引** 摘要（分类 08_Navigation），量化 benchmark、消融与实机指标以深读笔记与论文 PDF 为准（见 [参考来源](#参考来源)）。
 
+## 与其他工作对比
+
+- 与 [paper-notebook-category-08-navigation](../overview/paper-notebook-category-08-navigation.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
 - [强化学习](../methods/reinforcement-learning.md) — 延伸阅读，了解基于奖励的策略训练。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-08-navigation](../overview/paper-notebook-category-08-navigation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

@@ -1,21 +1,19 @@
 ---
 type: entity
-tags:
-  - paper
-  - deformable-manipulation
-  - manipulation
-status: complete
-updated: 2026-11-02
-arxiv: "2610.35058"
 project_id: dlo-3d-force-estimation-factor-graphs
+tags: [paper, deformable-manipulation, manipulation]
+status: complete
+updated: 2026-12-10
+arxiv: "2610.35058"
+summary: "可变形线性物体 3D 力估计：基于因子图的双臂可变形线状物体三维受力估计（arXiv:2610.35058）：使用因子图建立物体形状、力学约束和传感器测量之间的概率关系。在重建线状物体三维形状的同时，估计外力的大小、方向和作用位置，减少对专用应变传感器的依赖。"
+original: ../../sources/papers/dlo-3d-force-estimation-factor-graphs_arxiv_2610_35058.md
+sources:
+  - ../../sources/papers/dlo-3d-force-estimation-factor-graphs_arxiv_2610_35058.md
+  - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
 related:
   - ../overview/senlanke-weekly-2026-10-26-30-manipulation-technology-map.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
-sources:
-  - ../../sources/papers/dlo-3d-force-estimation-factor-graphs_arxiv_2610_35058.md
-  - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
-summary: "可变形线性物体 3D 力估计：基于因子图的双臂可变形线状物体三维受力估计（arXiv:2610.35058）：使用因子图建立物体形状、力学约束和传感器测量之间的概率关系。在重建线状物体三维形状的同时，估计外力的大小、方向和作用位置，减少对专用应变传感器的依赖。"
 ---
 
 # 可变形线性物体 3D 力估计：基于因子图的双臂可变形线状物体三维受力估计
@@ -73,9 +71,9 @@ flowchart TD
 
 > Estimating forces acting on Deformable Linear Objects (DLOs) is challenging due to their underactuated nature. However, reliable contact estimation is crucial to precisely control them and enable safe manipulation tasks.
 
-## 源码运行时序图
+## 工程实践
 
-**不适用**：arXiv 摘要页与评论未见代码或项目页链接（仅核对 arXiv 摘要页，不代表未发布），无可对齐的官方代码流程。
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 实验与评测
 
@@ -96,6 +94,14 @@ flowchart TD
 1. 本页是入库级摘要，复现前请核对论文正文、附录与代码仓库。
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
+
+
+## 源码运行时序图
+
+**不适用**：arXiv 摘要页与评论未见代码或项目页链接（仅核对 arXiv 摘要页，不代表未发布），无可对齐的官方代码流程。
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 

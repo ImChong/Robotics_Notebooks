@@ -1,38 +1,31 @@
 ---
 type: entity
-tags:
-- vla
-- world-model
-- imitation-learning
-- hmi-opensource-table
-- project
-- paper
-- awesome-world-action-models-rcl
-- rcl-wam-catalog
-status: draft
-updated: 2026-10-06
-summary: GigaWorld-0：把视频外观、视角和动作建模与三维高斯场景、系统辨识及规划模块连接，形成服务VLA训练的数据生成流程；已开放训练、推理和模型配置，可核查世界建模如何产出机器人可用数据。
-related:
-- ../methods/vla.md
-- ../methods/imitation-learning.md
-- ../entities/humanoid-motion-intelligence.md
-- ../queries/hmi-opensource-projects-coverage.md
-- paper-rcl-wam-robot-learning-control-survey.md
-- ../overview/rcl-awesome-wam-technology-map.md
-- ../methods/generative-world-models.md
-- ../tasks/manipulation.md
-- ../tasks/locomotion.md
-sources:
-- ../../sources/sites/gigaworld-0.md
-- ../../sources/repos/humanoid-motion-intelligence.md
-- ../../sources/repos/giga-world-0.md
-- ../../sources/papers/rcl_awesome_wam_2511_19861_gigaworld-0-world-models-as-data-engine.md
-- ../../sources/papers/rcl_awesome_wam_catalog.md
-- ../../sources/repos/awesome-world-action-models-rcl.md
 project_id: gigaworld-0
-arxiv: '2511.19861'
-code: https://github.com/open-gigaai/giga-world-0
-venue: '2025'
+tags: [vla, world-model, imitation-learning, hmi-opensource-table, project, paper, awesome-world-action-models-rcl, rcl-wam-catalog]
+status: complete
+updated: 2026-12-10
+arxiv: "2511.19861"
+venue: "2025"
+code: "https://github.com/open-gigaai/giga-world-0"
+summary: "GigaWorld-0：把视频外观、视角和动作建模与三维高斯场景、系统辨识及规划模块连接，形成服务VLA训练的数据生成流程；已开放训练、推理和模型配置，可核查世界建模如何产出机器人可用数据。"
+original: ../../sources/papers/rcl_awesome_wam_2511_19861_gigaworld-0-world-models-as-data-engine.md
+sources:
+  - ../../sources/sites/gigaworld-0.md
+  - ../../sources/repos/humanoid-motion-intelligence.md
+  - ../../sources/repos/giga-world-0.md
+  - ../../sources/papers/rcl_awesome_wam_2511_19861_gigaworld-0-world-models-as-data-engine.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
+related:
+  - ../methods/vla.md
+  - ../methods/imitation-learning.md
+  - ../entities/humanoid-motion-intelligence.md
+  - ../queries/hmi-opensource-projects-coverage.md
+  - paper-rcl-wam-robot-learning-control-survey.md
+  - ../overview/rcl-awesome-wam-technology-map.md
+  - ../methods/generative-world-models.md
+  - ../tasks/manipulation.md
+  - ../tasks/locomotion.md
 ---
 
 # GigaWorld-0
@@ -87,6 +80,20 @@ flowchart LR
 
 具体模块边界以官方文档为准；本页不替代 README。
 
+## 工程实践
+
+1. **先核入口类型**：若是 GitHub/Gitee 仓库，从 README 的安装、训练与部署章节入手；若是项目页/论文，先确认是否已挂代码或权重。
+2. **对齐本体与接口**：人形项目需核对关节顺序、控制频率、观测契约与仿真后端（Isaac / MuJoCo 等）是否与本机栈一致。
+3. **按主表定位做消融**：主表强调的可分拆实验切口（例如只换重定向约束、只换部署层）应优先验证，避免一上来全链路重训。
+4. **记录开源边界**：若仅有权重、Sim2Sim 或说明文档，不要假设训练管线可复现。
+
+| 检查项 | 建议 |
+|--------|------|
+| 许可与星标时效 | 以官方仓库页面为准 |
+| 支持机器人 / 仿真 | 读 assets 与 task 配置 |
+| 真机入口 | 查找 SDK、ROS、ONNX/JIT 导出说明 |
+
+
 ## 源码运行时序图
 
 `open-gigaai/giga-world-0` 将训练入口交由 `scripts/train.py`（基于 `giga_train` 调度 `GigaWorld0Trainer`），推理入口由 `scripts/inference.py` 调用 `GigaWorld0Pipeline` 完成单卡或序列并行（SP）视频生成：
@@ -127,20 +134,6 @@ sequenceDiagram
 ```
 
 核对源码路径（`open-gigaai/giga-world-0` branch `main`）：`README.md`、`scripts/train.py`、`configs/giga_world_0_video.py`、`giga_world_0/giga_world_0_trainer.py`、`scripts/inference.py`。
-
-## 工程实践
-
-1. **先核入口类型**：若是 GitHub/Gitee 仓库，从 README 的安装、训练与部署章节入手；若是项目页/论文，先确认是否已挂代码或权重。
-2. **对齐本体与接口**：人形项目需核对关节顺序、控制频率、观测契约与仿真后端（Isaac / MuJoCo 等）是否与本机栈一致。
-3. **按主表定位做消融**：主表强调的可分拆实验切口（例如只换重定向约束、只换部署层）应优先验证，避免一上来全链路重训。
-4. **记录开源边界**：若仅有权重、Sim2Sim 或说明文档，不要假设训练管线可复现。
-
-| 检查项 | 建议 |
-|--------|------|
-| 许可与星标时效 | 以官方仓库页面为准 |
-| 支持机器人 / 仿真 | 读 assets 与 task 配置 |
-| 真机入口 | 查找 SDK、ROS、ONNX/JIT 导出说明 |
-
 ## 局限与风险
 
 - **主表是策展摘要**：细节、指标与许可以一手来源为准；本页只做知识库节点与导航。

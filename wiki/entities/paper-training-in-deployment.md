@@ -1,24 +1,22 @@
 ---
 type: entity
 project_id: training-in-deployment
-tags:
-  - paper
-  - vla
-  - policy-learning
+tags: [paper, vla, policy-learning]
 status: complete
-updated: 2026-10-29
+updated: 2026-12-10
 arxiv: "2610.29264"
-project: https://logosintelligencelab.github.io/TIDE/
+project: "https://logosintelligencelab.github.io/TIDE/"
+summary: "Training in Deployment（arXiv:2610.29264）：TIDE区分人工干预与策略生成数据的来源，以监督学习在线后训练；双臂真机实验支持短时适配，但仍依赖人工确认，长期遗忘和跨平台泛化尚未验证。"
+original: ../../sources/papers/training_in_deployment_arxiv_2610_29264.md
+sources:
+  - ../../sources/papers/training_in_deployment_arxiv_2610_29264.md
+  - ../../sources/sites/training-in-deployment.md
+  - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
 related:
   - ../methods/vla.md
   - ../methods/imitation-learning.md
   - ../methods/reinforcement-learning.md
   - ../overview/embodied-station-2026-10-29-58-papers-technology-map.md
-sources:
-  - ../../sources/papers/training_in_deployment_arxiv_2610_29264.md
-  - ../../sources/sites/training-in-deployment.md
-  - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
-summary: "Training in Deployment（arXiv:2610.29264）：TIDE区分人工干预与策略生成数据的来源，以监督学习在线后训练；双臂真机实验支持短时适配，但仍依赖人工确认，长期遗忘和跨平台泛化尚未验证。"
 ---
 
 # Training in Deployment（arXiv:2610.29264）
@@ -76,9 +74,9 @@ flowchart TD
 | **要点** | TIDE区分人工干预与策略生成数据的来源，以监督学习在线后训练；双臂真机实验支持短时适配，但仍依赖人工确认，长期遗忘和跨平台泛化尚未验证。 |
 | **文内指标** | 公众号未给具体数字，本页不引用。 |
 
-## 源码运行时序图
+## 工程实践
 
-**不适用（已开源）** — 公众号未给代码链接；项目页链接的 LogosIntelligenceLab/TIDE 经 git ls-remote 可达。 不编造运行脚本；代码公开后再补。
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 实验与评测
 
@@ -97,6 +95,14 @@ flowchart TD
 2. 核心机制：TIDE区分人工干预与策略生成数据的来源，以监督学习在线后训练；双臂真机实验支持短时适配，但仍依赖人工确认，长期遗忘和跨平台泛化尚未验证。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+
+## 源码运行时序图
+
+**不适用（已开源）** — 公众号未给代码链接；项目页链接的 LogosIntelligenceLab/TIDE 经 git ls-remote 可达。 不编造运行脚本；代码公开后再补。
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [vla](../methods/vla.md)
@@ -110,6 +116,7 @@ flowchart TD
 - [wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md](../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md)
 - [arXiv:2610.29264](https://arxiv.org/abs/2610.29264)
 - [arXiv PDF](https://arxiv.org/pdf/2610.29264)：已通读方法部分（实验与附录以略读为准）：§III Method（A、B）；§IV-A 实验设定与 §IV-B 前段
+- [training-in-deployment](../../sources/sites/training-in-deployment.md)
 
 ## 推荐继续阅读
 

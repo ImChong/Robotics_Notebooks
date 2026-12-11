@@ -1,10 +1,28 @@
 ---
 type: entity
-tags: [paper, loco-manip-contact-survey, humanoid, loco-manipulation, teleoperation, robot-free, umi, data-pipeline, diffusion-policy, spatial-keypoint-retargeting, whole-body-control, baai, unitree-g1]
+tags:
+  - paper
+  - loco-manip-contact-survey
+  - humanoid
+  - loco-manipulation
+  - teleoperation
+  - robot-free
+  - umi
+  - data-pipeline
+  - diffusion-policy
+  - spatial-keypoint-retargeting
+  - whole-body-control
+  - baai
+  - unitree-g1
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2606.27239"
 venue: "2026 · arXiv"
+summary: "HumanoidUMI（arXiv:2606.27239，BAAI）用 PICO 4 VR 追踪与 UMI 式双夹爪无机器人采集五个全身关键点、腕部 fisheye 视觉和夹爪开度；高层 Diffusion Policy 预测 H=48 的 47-D 关键点动作块，Spatial Keypoint Retargeting 只缩放腿部垂直距离并保留度量结构，再由 learned whole-body controller 在 Unitree G1 上执行五类真实全身操作任务。"
+original: ../../sources/papers/humanoidumi_arxiv_2606_27239.md
+sources:
+  - ../../sources/papers/humanoidumi_arxiv_2606_27239.md
+  - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
 related:
   - ../overview/loco-manip-contact-technology-map.md
   - ../overview/loco-manip-contact-category-01-contact-data.md
@@ -15,10 +33,6 @@ related:
   - ../concepts/whole-body-control.md
   - ./paper-loco-manip-07-wt-umi.md
   - ./paper-bifrost-umi.md
-sources:
-  - ../../sources/papers/humanoidumi_arxiv_2606_27239.md
-  - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
-summary: "HumanoidUMI（arXiv:2606.27239，BAAI）用 PICO 4 VR 追踪与 UMI 式双夹爪无机器人采集五个全身关键点、腕部 fisheye 视觉和夹爪开度；高层 Diffusion Policy 预测 H=48 的 47-D 关键点动作块，Spatial Keypoint Retargeting 只缩放腿部垂直距离并保留度量结构，再由 learned whole-body controller 在 Unitree G1 上执行五类真实全身操作任务。"
 ---
 
 # HumanoidUMI
@@ -130,6 +144,22 @@ SKR 的核心思想是“少缩放，保几何”：
 
 论文报告：替换 SKR 为 GMR 会降低前两类 manipulation 成功率；去掉 latency matching 会伤害 dynamic shooting；去掉膝关键点会削弱 under-table / walking delivery 这类腰腿协同任务。
 
+## 工程实践
+
+| 维度 | 记录 |
+|------|------|
+| 机器人 | Unitree G1，29 actuated DoF |
+| 采集设备 | PICO 4 VR、脚/腰 trackers、双手持 gripper、fisheye wrist cameras、磁编码器 |
+| 控制频率 | 低层 whole-body controller 50 Hz；高层预测 H=48 chunk |
+| 关键软件 | DINOv2 图像编码、Diffusion Policy、mink/MuJoCo IK、MJLab whole-body controller、Unitree SDK |
+| 项目页核查 | <https://baai-aether.github.io/HumanoidUMI> 页面按钮标注 **Code(Coming Soon)** |
+| 编号不一致 | 项目页 BibTeX 写作 **BifrostUMI / arXiv:2605.03452**，而本页按用户指定与 arXiv 抓取记录维护 **HumanoidUMI / arXiv:2606.27239**；复现时需核对官方后续命名 |
+| 源码运行时序图 | **不适用**：没有可运行官方代码仓库；项目页只显示 code coming soon |
+
+### 源码运行时序图
+
+**不适用**：论文对应 arXiv 条目已撤稿（withdrawn），无公开 PDF 或官方可执行源码仓库。
+
 ## 实验与评测
 
 | 评测问题 | 证据 |
@@ -148,18 +178,6 @@ SKR 的核心思想是“少缩放，保几何”：
 | [Human-as-Humanoid](./paper-human-as-humanoid.md) | 否 | Ego-Exo 视频转 60-DoF action labels | PrimeU 高 DoF 上身操作 |
 | [WT-UMI](./paper-loco-manip-07-wt-umi.md) | 更偏全身/触觉遥操作 | 触觉/力监督接触接口 | force-aware manipulation |
 | TWIST2 类遥操作 | 是 | 机器人本体动作 | embodiment-consistent 数据 |
-
-## 工程实践
-
-| 维度 | 记录 |
-|------|------|
-| 机器人 | Unitree G1，29 actuated DoF |
-| 采集设备 | PICO 4 VR、脚/腰 trackers、双手持 gripper、fisheye wrist cameras、磁编码器 |
-| 控制频率 | 低层 whole-body controller 50 Hz；高层预测 H=48 chunk |
-| 关键软件 | DINOv2 图像编码、Diffusion Policy、mink/MuJoCo IK、MJLab whole-body controller、Unitree SDK |
-| 项目页核查 | <https://baai-aether.github.io/HumanoidUMI> 页面按钮标注 **Code(Coming Soon)** |
-| 编号不一致 | 项目页 BibTeX 写作 **BifrostUMI / arXiv:2605.03452**，而本页按用户指定与 arXiv 抓取记录维护 **HumanoidUMI / arXiv:2606.27239**；复现时需核对官方后续命名 |
-| 源码运行时序图 | **不适用**：没有可运行官方代码仓库；项目页只显示 code coming soon |
 
 ## 结论
 

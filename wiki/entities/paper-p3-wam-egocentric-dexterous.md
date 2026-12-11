@@ -1,25 +1,30 @@
 ---
 type: entity
+project_id: p3-wam
 tags: [paper, world-action-models, dexterous-manipulation, egocentric-video, hand-reconstruction, video-diffusion]
 status: complete
-updated: 2026-10-27
-project_id: p3-wam
+updated: 2026-12-10
 arxiv: "2610.22363"
+summary: "P³-WAM（arXiv:2610.22363）：第一视角灵巧操作的统一世界动作模型，用同一套预训练视频 DiT 参数完成 3D 手部感知、动作条件视频预测与目标导向规划。"
+original: ../../sources/papers/p3_wam_arxiv_2610_22363.md
+sources:
+  - ../../sources/papers/p3_wam_arxiv_2610_22363.md
+  - ../../sources/sites/p3-wam-project-page.md
+  - ../../sources/raw/wechat_senlanke_manipulation_33_papers_2026-10-12_16.md
 related:
   - ../concepts/world-action-models.md
   - ../methods/generative-world-models.md
   - ../concepts/dexterous-kinematics.md
   - ../tasks/manipulation.md
-sources:
-  - ../../sources/papers/p3_wam_arxiv_2610_22363.md
-  - ../../sources/sites/p3-wam-project-page.md
-  - ../../sources/raw/wechat_senlanke_manipulation_33_papers_2026-10-12_16.md
-summary: "P³-WAM（arXiv:2610.22363）：第一视角灵巧操作的统一世界动作模型，用同一套预训练视频 DiT 参数完成 3D 手部感知、动作条件视频预测与目标导向规划。"
 ---
 
 # P³-WAM：第一视角灵巧操作的统一世界动作模型
 
 **P³-WAM 把感知、预测与规划放进同一个世界动作模型，三种模式共享基础参数，通过视觉与三维动作之间的双向注意力交换信息。**
+
+## 一句话定义
+
+**P³-WAM：第一视角灵巧操作的统一世界动作模型**：P³-WAM（arXiv:2610.22363）：第一视角灵巧操作的统一世界动作模型，用同一套预训练视频 DiT 参数完成 3D 手部感知、动作条件视频预测与目标导向规划。
 
 ## 英文缩写速查
 
@@ -61,15 +66,6 @@ flowchart TD
 
 图依据：论文 §3.1–3.5 / Fig. 2、Fig. 3、Fig. 4。
 
-## 核心信息
-
-| 项目 | 内容 |
-|------|------|
-| arXiv | [2610.22363](https://arxiv.org/abs/2610.22363) |
-| 作者 | Zirui Wu, Chen Guo, Tianjian Jiang, Zeren Jiang, Zeming Li, Lingchen Yang, Longteng Duan, Ying Xue, Handi Yin, Shenyuan Gao, Martin R. Oswald, Jun Zhang, Ping Tan, Jie Song |
-| 机构 | 未核实（公众号标注"待核实"） |
-| 开源状态 | **代码待发布**（项目页标注 “Code forthcoming”；未列公开代码仓或数据下载） |
-
 ## 核心原理
 
 - **Perceive：** 从视频重建关节化手部运动与相机轨迹。
@@ -81,6 +77,19 @@ flowchart TD
 
 - 官方项目页展示生成的人手轨迹经重定向后用于机器人执行，并说明演示是开环执行，运行时不使用新观测纠正轨迹。
 - **源码运行时序图：不适用**（官方项目页标注代码待发布，未提供可运行仓库）。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 项目 | 内容 |
+|------|------|
+| arXiv | [2610.22363](https://arxiv.org/abs/2610.22363) |
+| 作者 | Zirui Wu, Chen Guo, Tianjian Jiang, Zeren Jiang, Zeming Li, Lingchen Yang, Longteng Duan, Ying Xue, Handi Yin, Shenyuan Gao, Martin R. Oswald, Jun Zhang, Ping Tan, Jie Song |
+| 机构 | 未核实（公众号标注"待核实"） |
+| 开源状态 | **代码待发布**（项目页标注 “Code forthcoming”；未列公开代码仓或数据下载） |
 
 ## 评测与结果
 

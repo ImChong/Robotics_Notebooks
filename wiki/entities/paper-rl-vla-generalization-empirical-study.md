@@ -1,18 +1,14 @@
 ---
 type: entity
-tags:
-  - paper
-  - vla
-  - rl
-  - ppo
-  - generalization
-  - tsinghua
 project_id: rl-vla-generalization-empirical-study
+tags: [paper, vla, rl, ppo, generalization, tsinghua]
 status: complete
-updated: 2026-11-08
+updated: 2026-12-10
 arxiv: "2505.19789"
-code: https://rlvla.github.io
-original:
+code: "https://rlvla.github.io"
+summary: "What Can RL Bring to VLA Generalization?（arXiv:2505.19789，NeurIPS 2025，清华）：在 ManiSkill pick-and-place 上以 OpenVLA + LoRA 对比 PPO / GRPO / DPO 与 SFT；PPO 最有效，相对 SFT 语义与执行泛化明显更好、视觉持平；给出共享骨干、预热、epoch=1 的高效 PPO 配方。"
+original: ../../sources/papers/rl-vla-generalization-empirical-study_arxiv_2505_19789.md
+sources:
   - ../../sources/papers/rl-vla-generalization-empirical-study_arxiv_2505_19789.md
 related:
   - ../methods/ppo.md
@@ -26,9 +22,6 @@ related:
   - ./paper-rlinf-vla.md
   - ./paper-openvla.md
   - ./maniskill2.md
-sources:
-  - ../../sources/papers/rl-vla-generalization-empirical-study_arxiv_2505_19789.md
-summary: "What Can RL Bring to VLA Generalization?（arXiv:2505.19789，NeurIPS 2025，清华）：在 ManiSkill pick-and-place 上以 OpenVLA + LoRA 对比 PPO / GRPO / DPO 与 SFT；PPO 最有效，相对 SFT 语义与执行泛化明显更好、视觉持平；给出共享骨干、预热、epoch=1 的高效 PPO 配方。"
 ---
 
 # What Can RL Bring to VLA Generalization?（arXiv:2505.19789）
@@ -115,6 +108,18 @@ flowchart TD
 | 最小 PPO epoch = 1 | 更多 epoch 无回报 / 样本效率增益，墙钟时间近似线性变长（图 5b/5c） |
 | 总耗时 | 主实验单张 A100 约 42 小时收敛（§4.2） |
 
+## 工程实践
+
+- **复现要点：** OpenVLA 官方检查点在该基准上很差，需要先用少量演示预热再上 PPO（§4.2）；SFT 数据要过滤规划器的空转动作，否则模型易卡住（附录 A.2）。
+- **算力：** 单 A100 约 42 小时（§4.2）；独立 critic 需要 81.3 GB 显存，已超过常见 A100 40 GB，而共享骨干为 44.4 GB（§4.2，是否 80 GB 卡未说明）。
+- **动作分块变体：** OpenVLA-OFT（chunk=4）需把裁剪比降到 0.1、γ=0.96、λ=0.85 并按动作维度裁剪，RL 仍优于 SFT（附录 B.5）。
+- **与 [PPO](../methods/ppo.md)、[GAE](../methods/gae.md) 的关系：** 本文 PPO 用 GAE；去掉 GAE 的 PPO-ORZ 也被比较过（§4.1），具体曲线差异本页未读到数值。
+- **统一平台：** 想要多模型、多仿真的 VLA+RL 工程框架可看 [RLinf-VLA](./paper-rlinf-vla.md)。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验与评测：RL 对 SFT 的泛化结果（§5.3、附录 B.3 表 1）
 
 成功率（SFT-16k / PPO，3 种子均值）：
@@ -151,14 +156,6 @@ flowchart TD
 ## 结论
 
 在 ManiSkill pick-and-place 与 OpenVLA + LoRA 的设置下，PPO 是三种 RL 算法中最有效的，PPO 微调相对 SFT 主要提升语义与执行维度的分布外泛化，视觉鲁棒性大体持平。共享骨干、少量演示预热和 epoch=1 构成了一套高效配方，单卡约 42 小时即可训练完成。这些结论来自单一主任务、仅稀疏奖励、主要在仿真的实验，GRPO / DPO 落后的原因与 RL 泛化优势的机制都还是作者假设，真机仅有绝对成功率很低的初步结果。
-
-## 工程实践
-
-- **复现要点：** OpenVLA 官方检查点在该基准上很差，需要先用少量演示预热再上 PPO（§4.2）；SFT 数据要过滤规划器的空转动作，否则模型易卡住（附录 A.2）。
-- **算力：** 单 A100 约 42 小时（§4.2）；独立 critic 需要 81.3 GB 显存，已超过常见 A100 40 GB，而共享骨干为 44.4 GB（§4.2，是否 80 GB 卡未说明）。
-- **动作分块变体：** OpenVLA-OFT（chunk=4）需把裁剪比降到 0.1、γ=0.96、λ=0.85 并按动作维度裁剪，RL 仍优于 SFT（附录 B.5）。
-- **与 [PPO](../methods/ppo.md)、[GAE](../methods/gae.md) 的关系：** 本文 PPO 用 GAE；去掉 GAE 的 PPO-ORZ 也被比较过（§4.1），具体曲线差异本页未读到数值。
-- **统一平台：** 想要多模型、多仿真的 VLA+RL 工程框架可看 [RLinf-VLA](./paper-rlinf-vla.md)。
 
 ## 局限与未验证之处
 

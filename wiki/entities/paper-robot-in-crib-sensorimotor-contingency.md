@@ -2,20 +2,21 @@
 type: entity
 tags: [paper, uni-hamburg, iit, humanoid, icub, developmental-robotics, sensorimotor-contingency, science-robotics]
 status: complete
-updated: 2026-09-15
-doi: "10.1126/scirobotics.aed4106"
+updated: 2026-12-10
 venue: "Science Robotics 2026"
 code: "https://github.com/ctu-vras/mobile-paradigm-model"
+summary: "Spisak 等（CTU×汉堡×巴黎西岱，Science Robotics 2026）：iCub 躺婴儿床复现 mobile paradigm，预测+好奇心驱动人工脑；MLP 外部观察者证伪「连接肢动得更多」单指标，识别四种偶联利用策略，对应探索–利用内部平衡与婴儿 2–4 月龄差异。"
+original: ../../sources/papers/robot_in_crib_sensorimotor_contingency_scirobotics_2026.md
+sources:
+  - ../../sources/papers/robot_in_crib_sensorimotor_contingency_scirobotics_2026.md
+  - ../../sources/sites/ctu-fee-robot-in-crib-scirobotics-2026.md
+  - ../../sources/repos/ctu-vras-mobile-paradigm-model.md
 related:
   - ../entities/paper-ergocub-shared-embodied-intelligence.md
   - ../entities/paper-notebook-learning-with-pycub-a-simulation-and-exercise-fr.md
   - ../methods/reinforcement-learning.md
   - ../concepts/generalized-value-functions.md
-sources:
-  - ../../sources/papers/robot_in_crib_sensorimotor_contingency_scirobotics_2026.md
-  - ../../sources/sites/ctu-fee-robot-in-crib-scirobotics-2026.md
-  - ../../sources/repos/ctu-vras-mobile-paradigm-model.md
-summary: "Spisak 等（CTU×汉堡×巴黎西岱，Science Robotics 2026）：iCub 躺婴儿床复现 mobile paradigm，预测+好奇心驱动人工脑；MLP 外部观察者证伪「连接肢动得更多」单指标，识别四种偶联利用策略，对应探索–利用内部平衡与婴儿 2–4 月龄差异。"
+doi: 10.1126/scirobotics.aed4106
 ---
 
 # Robot in a crib：摇篮里的 iCub 与感觉运动偶联学习
@@ -36,16 +37,6 @@ summary: "Spisak 等（CTU×汉堡×巴黎西岱，Science Robotics 2026）：iC
 | iCub | — | IIT 儿童尺寸人形研究平台（53 电机，头载相机等） |
 | Gazebo | — | 仿真环境；重建复杂/简单/重放条件 |
 | CTU FEE | Czech Technical University, Faculty of Electrical Engineering | 布拉格团队牵头真机实验与仿真 |
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| **机构** | 捷克理工大学电气工程学院（CTU FEE）；汉堡大学（University of Hamburg）；巴黎西岱大学（Université Paris Cité）/ CNRS；等 |
-| **DOI / 刊** | [10.1126/scirobotics.aed4106](https://doi.org/10.1126/scirobotics.aed4106) / *Science Robotics*（2026-08-26，Vol. 11 Iss. 117） |
-| **平台** | iCub + 木制婴儿床 + 弹性绳连单臂 + 悬挂 mobile；头部摄像头 |
-| **全文** | **无公开 arXiv**；姊妹仿真论文 [arXiv:2504.17939](https://arxiv.org/abs/2504.17939)（IEEE TCDS 2026） |
-| **开源（截至 2026-09-01）** | **部分**：仿真模型 [`mobile-paradigm-model`](https://github.com/ctu-vras/mobile-paradigm-model) **已开源**；真机七条件管线 **未列 GitHub** |
 
 ## 为什么重要
 
@@ -104,6 +95,26 @@ flowchart TB
   cond --> path
 ```
 
+## 工程实践
+
+| 步骤 | 建议 |
+|------|------|
+| **1. 读机制** | 先读 CTU 新闻 + 本文；需要公式/ablation 细节时读 [arXiv:2504.17939](https://arxiv.org/abs/2504.17939) |
+| **2. 跑仿真** | `git clone https://github.com/ctu-vras/mobile-paradigm-model`；Python 3.9 + PyTorch；`python main.py` |
+| **3. 调损失权重** | 对照 `runExperiment` 中 fatigue/curiosity/prediction 比例，观察连接肢偏好与 extinction burst（仿真） |
+| **4. 真机预期** | 需 iCub + 婴儿床装置 + 头载视觉；**无官方开源栈**（截至 2026-09-01） |
+| **5. 评估设计** | 若复现论文指标：实现 MLP 轨迹观察者 + 重放对照条件，避免只统计路径长度 |
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| **机构** | 捷克理工大学电气工程学院（CTU FEE）；汉堡大学（University of Hamburg）；巴黎西岱大学（Université Paris Cité）/ CNRS；等 |
+| **DOI / 刊** | [10.1126/scirobotics.aed4106](https://doi.org/10.1126/scirobotics.aed4106) / *Science Robotics*（2026-08-26，Vol. 11 Iss. 117） |
+| **平台** | iCub + 木制婴儿床 + 弹性绳连单臂 + 悬挂 mobile；头部摄像头 |
+| **全文** | **无公开 arXiv**；姊妹仿真论文 [arXiv:2504.17939](https://arxiv.org/abs/2504.17939)（IEEE TCDS 2026） |
+| **开源（截至 2026-09-01）** | **部分**：仿真模型 [`mobile-paradigm-model`](https://github.com/ctu-vras/mobile-paradigm-model) **已开源**；真机七条件管线 **未列 GitHub** |
+
 ## 评测与主要结果
 
 | 指标 | 发现 |
@@ -125,6 +136,22 @@ flowchart TB
 - **读复现：** 仿真机制可先跑 [`mobile-paradigm-model`](https://github.com/ctu-vras/mobile-paradigm-model)；真机四策略与 MLP 数字需 **Science Robotics 正文**（无 arXiv）。
 - **读发展：** 2 vs 4 月龄婴儿差异可理解为运动控制成熟度驱动的 **探索→利用** 转变，不必诉诸额外模块。
 - **局限：** 单机器人平台、特定 mobile 几何；MLP 观察者本身需训练数据；因果 claim 依赖条件设计（重放对照是关键）。
+
+## 与其他工作对比
+
+| 维度 | 本文（真机 iCub 七条件） | 经典婴儿 mobile paradigm 研究 | 姊妹仿真篇（[arXiv:2504.17939](https://arxiv.org/abs/2504.17939)，TCDS） | 好奇心驱动 [RL](../methods/reinforcement-learning.md) |
+|------|------------------------|---------------------------|--------------------------------------------------|--------------------------------|
+| 被试/本体 | iCub 真机 + 弹性绳 + 视觉遮挡 | 人类婴儿 | 纯计算模型 | 任意仿真智能体 |
+| 偶联判据 | **MLP 外部观察者**（复杂条件 65±4%） | 连接肢运动量 | 同框架，可做完整消融 | 任务回报 |
+| 「动得更多」是否成立 | **不成立**（路径长度各条件无实质差异） | 长期作为默认指标 | — | — |
+| 可做的机制归因 | 内部损失 ↔ 四种策略关联 | 只能观察行为 | **消融预测/探索/噪声** | 奖励项消融 |
+| 具身因素 | 电机、绳弹性、视场进入闭环 | 天然具身 | **被抽象掉** | 通常无 |
+| 可复现性 | 真机栈未开源 | N/A | **代码已开源** | 依实现 |
+
+- **三者是同一主张的三个证据层**：仿真篇给机制消融，本文给真机具身证据，婴儿研究给被解释的现象；本文的增量恰恰是**仿真里不存在的那部分**（绳弹性、视场遮挡带来的难度甜蜜点）。
+- **与内在动机 RL 的差别在目的**：好奇心在 RL 里是提升样本效率的手段，在本文里是**被检验的发展假说**——因此评价标准不是回报曲线，而是能否复现婴儿的年龄差异与策略光谱。
+- **不可横比的部分**：65±4% 的 MLP 准确率绑定本文的装置几何与轨迹表示，换平台或换观察者结构即失去参照意义（见「局限与风险」）。
+
 
 ## 源码运行时序图
 
@@ -150,38 +177,12 @@ sequenceDiagram
 ```
 
 真机 Science Robotics 实验的 YARP/iCub 驱动与 MLP 观察者 **不适用** 上述仓库；装置参考 [CTU 媒体包](https://drive.google.com/drive/folders/1ZbdNLyJZWgOXK1fqgMFGd1VkknGU69H5?usp=sharing)。
-
-## 工程实践
-
-| 步骤 | 建议 |
-|------|------|
-| **1. 读机制** | 先读 CTU 新闻 + 本文；需要公式/ablation 细节时读 [arXiv:2504.17939](https://arxiv.org/abs/2504.17939) |
-| **2. 跑仿真** | `git clone https://github.com/ctu-vras/mobile-paradigm-model`；Python 3.9 + PyTorch；`python main.py` |
-| **3. 调损失权重** | 对照 `runExperiment` 中 fatigue/curiosity/prediction 比例，观察连接肢偏好与 extinction burst（仿真） |
-| **4. 真机预期** | 需 iCub + 婴儿床装置 + 头载视觉；**无官方开源栈**（截至 2026-09-01） |
-| **5. 评估设计** | 若复现论文指标：实现 MLP 轨迹观察者 + 重放对照条件，避免只统计路径长度 |
-
 ## 局限与风险
 
 - **全文获取：** Science Robotics 付费墙；**无 arXiv 预印本**——二手解读（新闻/科普）不可替代正文细节。
 - **开源边界：** 仿真模型开源 ≠ 真机实验可复现；Gazebo 场景与 MLP 训练未发布。
 - **外推：** 婴儿认知不能等同于显式损失函数；机器人结论为 **计算机制假说** 而非神经科学定论。
 - **平台依赖：** 结果绑定 iCub 运动学、绳弹性与相机视场；换平台策略光谱可能不同。
-
-## 与其他工作对比
-
-| 维度 | 本文（真机 iCub 七条件） | 经典婴儿 mobile paradigm 研究 | 姊妹仿真篇（[arXiv:2504.17939](https://arxiv.org/abs/2504.17939)，TCDS） | 好奇心驱动 [RL](../methods/reinforcement-learning.md) |
-|------|------------------------|---------------------------|--------------------------------------------------|--------------------------------|
-| 被试/本体 | iCub 真机 + 弹性绳 + 视觉遮挡 | 人类婴儿 | 纯计算模型 | 任意仿真智能体 |
-| 偶联判据 | **MLP 外部观察者**（复杂条件 65±4%） | 连接肢运动量 | 同框架，可做完整消融 | 任务回报 |
-| 「动得更多」是否成立 | **不成立**（路径长度各条件无实质差异） | 长期作为默认指标 | — | — |
-| 可做的机制归因 | 内部损失 ↔ 四种策略关联 | 只能观察行为 | **消融预测/探索/噪声** | 奖励项消融 |
-| 具身因素 | 电机、绳弹性、视场进入闭环 | 天然具身 | **被抽象掉** | 通常无 |
-| 可复现性 | 真机栈未开源 | N/A | **代码已开源** | 依实现 |
-
-- **三者是同一主张的三个证据层**：仿真篇给机制消融，本文给真机具身证据，婴儿研究给被解释的现象；本文的增量恰恰是**仿真里不存在的那部分**（绳弹性、视场遮挡带来的难度甜蜜点）。
-- **与内在动机 RL 的差别在目的**：好奇心在 RL 里是提升样本效率的手段，在本文里是**被检验的发展假说**——因此评价标准不是回报曲线，而是能否复现婴儿的年龄差异与策略光谱。
-- **不可横比的部分**：65±4% 的 MLP 准确率绑定本文的装置几何与轨迹表示，换平台或换观察者结构即失去参照意义（见「局限与风险」）。
 
 ## 关联页面
 

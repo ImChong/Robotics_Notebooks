@@ -2,17 +2,18 @@
 type: entity
 tags: [paper, loco-manipulation, loco-manip-161-survey, humanoid]
 status: complete
-updated: 2026-10-06
-venue: curated
+updated: 2026-12-10
+venue: "curated"
 summary: "这篇工作先从相机图像/多视角观测、本体状态与关节序列、人类视频/动捕轨迹恢复场景、目标或运动表征，再用PPO/RL 策略训练、AMP/运动先验、全身控制器/WBC/MPC生成全身轨迹/动作序列、低层控制器目标。关键点是把PPO/RL 策略训练、AMP/运动先验放在同一条训练/部署链路里，减少高层目标到低层动作之间的断点。"
-related:
-  - ../overview/humanoid-loco-manip-161-papers-technology-map.md
-  - ../overview/loco-manip-161-category-05-mocap-human-video.md
-  - ../tasks/loco-manipulation.md
+original: ../../sources/papers/loco_manip_161_survey_117_n117.md
 sources:
   - ../../sources/papers/loco_manip_161_survey_117_n117.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_loco_manip_161_survey.md
   - ../../sources/papers/humanoid_loco_manip_161_catalog.md
+related:
+  - ../overview/humanoid-loco-manip-161-papers-technology-map.md
+  - ../overview/loco-manip-161-category-05-mocap-human-video.md
+  - ../tasks/loco-manipulation.md
 ---
 
 # 多阶段强化学习的人形全身羽毛球
@@ -36,17 +37,6 @@ sources:
 - 这篇工作先从相机图像/多视角观测、本体状态与关节序列、人类视频/动捕轨迹恢复场景、目标或运动表征，再用PPO/RL 策略训练、AMP/运动先验、全身控制器/WBC/MPC生成全身轨迹/动作序列、低层控制器目标。关键点是把PPO/RL 策略训练、AMP/运动先验放在同一条训练/部署链路里，减少高层目标到低层动作之间的断点。
 - 人形 Loco-Manip 161 篇 **#117/161** · 动捕、人类视频与交互动作规划。
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 117/161 |
-| 分组 | 05 动捕、人类视频与交互动作规划 |
-| 原文题目 | Humanoid Whole-Body Badminton via Multi-Stage Reinforcement Learning |
-| 机构 | （见原文） |
-| 发表日期 | 2026年4月27日 |
-| 论文/项目 | https://humanoid-badminton.github.io/Humanoid-Whole-Body-Badminton-via-Multi-Stage-Reinforcement-Learning/ |
-
 ## 核心机制（归纳）
 
 ### 策展导读要点
@@ -62,6 +52,23 @@ flowchart LR
     RL --> WBC["全身控制器 WBC 与 MPC"]
     WBC --> Out["全身轨迹与动作序列 / 低层控制器目标"]
 ```
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 117/161 |
+| 分组 | 05 动捕、人类视频与交互动作规划 |
+| 原文题目 | Humanoid Whole-Body Badminton via Multi-Stage Reinforcement Learning |
+| 机构 | （见原文） |
+| 发表日期 | 2026年4月27日 |
+| 论文/项目 | https://humanoid-badminton.github.io/Humanoid-Whole-Body-Badminton-via-Multi-Stage-Reinforcement-Learning/ |
 
 ## 评测与指标
 
@@ -79,7 +86,11 @@ flowchart LR
 - 适用边界是 **05 动捕、人类视频与交互动作规划** 里的高动态交互任务，结论不宜直接外推到准静态操作场景。
 - 「多阶段」具体分几阶段、各阶段指标如何，本页未搬运，以 [原文 / 项目页](https://humanoid-badminton.github.io/Humanoid-Whole-Body-Badminton-via-Multi-Stage-Reinforcement-Learning/) 为准。
 
-## 常见误区
+## 与其他工作对比
+
+- 与 [humanoid-loco-manip-161-papers-technology-map](../overview/humanoid-loco-manip-161-papers-technology-map.md)、[loco-manip-161-category-05-mocap-human-video](../overview/loco-manip-161-category-05-mocap-human-video.md)、[loco-manipulation](../tasks/loco-manipulation.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 常见误区与局限
 
 1. 161 篇策展条目提供 **地图坐标**；量化 benchmark 与实机指标以原文 PDF / 项目页为准。
 2. Loco-manip 单篇工作不自动解决 **底层 WBC 鲁棒性**；须与运控/接触控制对照。
@@ -88,7 +99,7 @@ flowchart LR
 
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
 
-## 与其他页面的关系
+## 关联页面
 
 - 技术地图：[humanoid-loco-manip-161-papers-technology-map.md](../overview/humanoid-loco-manip-161-papers-technology-map.md)
 - 分类 hub：[loco-manip-161-category-05-mocap-human-video.md](../overview/loco-manip-161-category-05-mocap-human-video.md)

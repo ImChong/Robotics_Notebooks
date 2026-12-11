@@ -1,18 +1,14 @@
 ---
 type: entity
 project_id: egoengine
-tags:
-  - paper
-  - egocentric-vision
-  - dexterous-manipulation
-  - human-robot-transfer
-  - real2sim2real
-  - imitation-learning
-  - georgia-tech
+tags: [paper, egocentric-vision, dexterous-manipulation, human-robot-transfer, real2sim2real, imitation-learning, georgia-tech]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2606.12604"
+summary: "EgoEngine（arXiv:2606.12604，佐治亚理工）：用数字孪生把 Aria 第一人称人类视频同时转成机器人视角观测视频与仿真精修后的可执行灵巧手轨迹，再蒸馏成策略；真机 4 任务零样本平均成功率 0.51，消融显示动作生成贡献最大。"
 original: ../../sources/papers/egoengine_arxiv_2606_12604.md
+sources:
+  - ../../sources/papers/egoengine_arxiv_2606_12604.md
 related:
   - ../entities/paper-ego-03-egomimic.md
   - ../entities/paper-egoverse.md
@@ -23,9 +19,6 @@ related:
   - ../methods/spider-physics-informed-dexterous-retargeting.md
   - ../concepts/motion-retargeting.md
   - ../concepts/sim2real.md
-sources:
-  - ../../sources/papers/egoengine_arxiv_2606_12604.md
-summary: "EgoEngine（arXiv:2606.12604，佐治亚理工）：用数字孪生把 Aria 第一人称人类视频同时转成机器人视角观测视频与仿真精修后的可执行灵巧手轨迹，再蒸馏成策略；真机 4 任务零样本平均成功率 0.51，消融显示动作生成贡献最大。"
 ---
 
 # EgoEngine（arXiv:2606.12604）
@@ -92,6 +85,23 @@ flowchart TD
 - **真机任务（附录 D.3）：** Mustard 抓放（初始位置 10 cm x 10 cm、朝向 ±30 度随机）、Drawer 开抽屉放方块、Hammer 拿锤敲钉（钉位 5 cm 内随机）、Flower 抓水瓶对准花盆。
 - **真机迁移的特殊设置（附录 C.2）：** Aria 真机任务用更松的可行阈值（物体位置 0.08 m、旋转 2.5 rad）、8 条随机化 rollout、域随机化（物体质量比例 0.8 到 1.2 等），TACO 仿真评测不用域随机化，也关掉了类人约束和平滑奖励。
 - **复现成本：** 作者说在单张 RTX 4090、不并行时 Aria 约 2.88 条成功演示每小时（§4.3）。未见代码仓库地址，项目页仅在论文摘要给出。
+
+### 源码运行时序图
+
+官方仓库 `GaTech-RL2/EgoEngine-CoRL2026` 提供仿真训练与策略运行入口 `visual/robosuite/demos/demo_domain_randomization.py`、`egoengine/__main__.py` 与模块 `visual/rl_tracking_dev/validate_rl_training.py`（检出类/函数 `make_tracking_env`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as visual/robosuite/demos/demo_domain_randomization
+    participant ENV as egoengine/__main__.py
+    participant POL as visual/rl_tracking_dev/validate_rl_training.py
+    participant SIM as robosuite
+    CLI->>ENV: Parse args & initialize environment via make_tracking_env
+    ENV->>SIM: Step physics & sample observations/rewards
+    SIM-->>POL: Feed proprioception / visual observation tensor
+    POL->>ENV: Compute action via CoreModule and log rollout/checkpoint
+```
 
 ## 评测证据与清单说法的对比核对
 

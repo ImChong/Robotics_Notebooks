@@ -15,9 +15,16 @@ tags:
   - nyu
   - ami-labs
 status: complete
-updated: 2026-11-11
+updated: 2026-12-10
 arxiv: "2608.27395"
-code: https://github.com/MLO-lab/LeVJEPA
+code: "https://github.com/MLO-lab/LeVJEPA"
+summary: "LeVJEPA（arXiv:2608.27395，DKFZ/Mila/NYU/Brown/AMI Labs）：把 LeJEPA 的不变性+SIGReg 接到视频编码器——不要 EMA teacher、predictor 或像素重建；95% 随机 token drop 反而涨点，并免费得到 block-causal 逐帧表征。同数据重训下相对 V-JEPA 2 省 5.6–20.8× FLOPs；VideoMix ViT-L 冻结 probe IN1K 69.5%。代码 MIT，module.py 与权重 CC BY-NC。"
+original: ../../sources/papers/levjepa_arxiv_2608_27395.md
+sources:
+  - ../../sources/papers/levjepa_arxiv_2608_27395.md
+  - ../../sources/repos/levjepa.md
+  - ../../sources/sites/levjepa-github-io.md
+  - ../../sources/blogs/wechat_tencent_world_model_questions_2026-09-05.md
 related:
   - ./paper-lejepa.md
   - ./paper-lewm.md
@@ -30,12 +37,6 @@ related:
   - ../concepts/video-as-simulation.md
   - ./paper-odeworld.md
   - ./paper-intact.md
-sources:
-  - ../../sources/papers/levjepa_arxiv_2608_27395.md
-  - ../../sources/repos/levjepa.md
-  - ../../sources/sites/levjepa-github-io.md
-  - ../../sources/blogs/wechat_tencent_world_model_questions_2026-09-05.md
-summary: "LeVJEPA（arXiv:2608.27395，DKFZ/Mila/NYU/Brown/AMI Labs）：把 LeJEPA 的不变性+SIGReg 接到视频编码器——不要 EMA teacher、predictor 或像素重建；95% 随机 token drop 反而涨点，并免费得到 block-causal 逐帧表征。同数据重训下相对 V-JEPA 2 省 5.6–20.8× FLOPs；VideoMix ViT-L 冻结 probe IN1K 69.5%。代码 MIT，module.py 与权重 CC BY-NC。"
 ---
 
 # LeVJEPA（无启发式视频预训练 · arXiv:2608.27395）
@@ -64,18 +65,6 @@ summary: "LeVJEPA（arXiv:2608.27395，DKFZ/Mila/NYU/Brown/AMI Labs）：把 LeJ
 - **算力门槛降到消费卡：** 单卡 RTX 5080（16 GB）上 ViT-Tiny + 8 条无标注 Walking Tours，12 小时冻结 IN1K 从 8.9% → 25.2%；同等 encoder 的 V-JEPA 配方在同卡 batch 28 就打满，本文 batch 128 仍 <8 GB。
 - **因果表征是送的，不是后装的：** 分支不必不对称，于是可以把 attention 设成帧内双向、跨帧因果，冻结探针几乎不掉点。流式感知 / 自回归世界模型需要的「只看过去」变成编码器性质，而不必像 V-JEPA 2-AC 那样再训一个时间预测器。
 - **视频相对图像预训练不再「只为运动买单」：** 同数据、同 FLOP 下对 DINOv2 帧级预训练，IN1K 只差 3.1 点，SSv2 接近翻倍（30.4 vs 16.9）。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 德国癌症研究中心（DKFZ）、法兰克福歌德大学、蒙特利尔学习算法研究所（Mila）、蒙特利尔大学、布朗大学、纽约大学、先进机器智能实验室（AMI Labs） |
-| **骨干** | 视频 ViT（默认 ViT-B/16；缩放至 ViT-L/16）；`[cls]` 读出 + 两层 projector（\(d\to2048\to K=256\)） |
-| **目标** | \(\mathcal L_{\mathrm{inv}}+\lambda\mathcal L_{\mathrm{SIGReg}}\)，\(\lambda=0.02\) 不调 |
-| **默认配方** | 16 帧、\(\tau=1\)（逐帧 tokenize）、\(\rho=0.95\) 均匀 drop、\(V=4\) 局部视图、block-causal |
-| **对照数据** | K710 的 **20%** 类平衡子集；有效 batch 3072；240 epoch（与基线同设定重训） |
-| **缩放数据** | VideoMix：K710 + SSv2 + Walking Tours + PE Video（约 1.8M clips） |
-| **开源** | **已开源**：训练仓 MIT；`module.py` 与 HF 权重 **CC BY-NC 4.0** |
 
 ## 流程总览
 
@@ -117,6 +106,63 @@ Projector 必要：末层 LayerNorm 把 `[cls]` 钉在球面上，SIGReg 在 enc
 
 Block-causal：patch 在帧内双向、跨帧只看过去；`[cls]` 看全部 token 但不被看。冻结探针 51.2 vs 双向 50.7。只监督 `[cls]` 时，patch PCA 仍能分开物体与背景——[V-JEPA 2](./paper-vjepa2.md) 没有可比结构，[V-JEPA 2.1](./paper-sa-2603-14482-v-jepa-2-1-unlocking-dense-features-in-video-sel.md) 靠显式 patch-level 损失才得到。
 
+## 工程实践
+
+| 项 | 实践要点 |
+|----|----------|
+| **开源状态** | **已开源**（截至 **2026-09-04**）：[MLO-lab/LeVJEPA](https://github.com/MLO-lab/LeVJEPA) · 主体 MIT；项目页与 HF 权重互链 |
+| **许可证** | `module.py` 与 VideoMix-Large **CC BY-NC 4.0**（改编 Meta V-JEPA）；商用需换骨干或自训 |
+| **推理输入** | `(B,C,T,H,W)`，16×224，~7.5 fps；单图沿 T 重复 16 次 |
+| **默认训练** | `conf/config.yaml`：ViT-B/16、1 全局 + 10 局部、\(\rho=0.95\)、有效 batch 3072（16 GPU × 96 × accum 2） |
+| **选型** | 要 **便宜的因果视频表征** 选本页；要 **已接机器人 latent MPC** 选 [V-JEPA 2-AC](./paper-vjepa2.md)；要 **像素可检视 rollout** 选 [IRASim](./paper-irasim.md) / Video-as-Simulation |
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 德国癌症研究中心（DKFZ）、法兰克福歌德大学、蒙特利尔学习算法研究所（Mila）、蒙特利尔大学、布朗大学、纽约大学、先进机器智能实验室（AMI Labs） |
+| **骨干** | 视频 ViT（默认 ViT-B/16；缩放至 ViT-L/16）；`[cls]` 读出 + 两层 projector（\(d\to2048\to K=256\)） |
+| **目标** | \(\mathcal L_{\mathrm{inv}}+\lambda\mathcal L_{\mathrm{SIGReg}}\)，\(\lambda=0.02\) 不调 |
+| **默认配方** | 16 帧、\(\tau=1\)（逐帧 tokenize）、\(\rho=0.95\) 均匀 drop、\(V=4\) 局部视图、block-causal |
+| **对照数据** | K710 的 **20%** 类平衡子集；有效 batch 3072；240 epoch（与基线同设定重训） |
+| **缩放数据** | VideoMix：K710 + SSv2 + Walking Tours + PE Video（约 1.8M clips） |
+| **开源** | **已开源**：训练仓 MIT；`module.py` 与 HF 权重 **CC BY-NC 4.0** |
+
+## 实验与评测
+
+对照一律在 **同一 20% K710、同一官方实现、冻结 attentive probe**（K400 改为 mean-pool 线性探针，口径更弱）下重训。
+
+| 设定 | 报告口径（以论文为准） |
+|------|------------------------|
+| Epoch-matched · ViT-S/B/L | 对 V-JEPA 2 准确率持平或更好，总预训算力 **5.6–20.8×** 更低；ViT-B：4.8 vs 36.4 ExaFLOP，相差 <1 点 |
+| FLOP-matched · ViT-B | IN1K **61.0** / SSv2 40.4 / K400 **44.6**；相对 VideoMAEv2 IN1K **+7.6**，SSv2 落后 3.2 |
+| vs DINOv2 同数据同 FLOP | IN1K 50.7 vs 53.8；SSv2 **30.4 vs 16.9** |
+| 消费卡 | ViT-Tiny · 12 h · RTX 5080 · 8 条 Walking Tours ≈ 620k 帧 → IN1K 25.2% |
+| VideoMix · ViT-L/16 · 100 epoch | 冻结 probe IN1K **69.5%**、SSv2 **55.0%**（HF 卡；项目页摘要曾写 67.5%） |
+
+## 结论
+
+**一旦拿掉防坍塌启发式，视频预训练可以既更简单又更便宜；因果逐帧表征是附赠，不是后装模块。**
+
+1. **真影响指标是预测算力，不是「多一个 teacher」。** 同 epoch 下省 5.6–20.8× FLOP 仍能打平或超过 V-JEPA 2。
+2. **Token drop 要当增强读。** \(\rho=0.95\) 同时降本和涨 IN1K；照搬 VideoMAE 的 tube mask 会伤表征。
+3. **运动轴仍是短板。** 短日程高 drop 伤 SSv2；用省下的 FLOP 加长训练能挽回，但还没超过 VideoMAEv2 的运动探针。
+4. **因果免费。** 要做流式 / 自回归 WM，优先用本文化的 encoder，而不是双向预训练后再拟合时间模型。
+5. **密集结构可涌现。** 只监督 `[cls]` 也能出可用的 patch 语义；若任务是分割 / 跟踪，仍需另测，论文未做 dense probe。
+6. **工程许可证分层。** 复现实验用 MIT 训练脚本即可；发产品权重要面对 CC BY-NC。
+7. **本文不是规划 WM。** 没有动作条件、没有 MPC、没有真机；它提供更便宜的因果视觉状态，接规划仍要另训。
+
+## 与其他工作对比
+
+| 对比轴 | LeVJEPA | [V-JEPA 2](./paper-vjepa2.md) | VideoMAEv2 | [WCM](./paper-wcm-world-critic-model.md) |
+|--------|---------|------------------------------|------------|------------------------------------------|
+| **坍塌对策** | SIGReg（可证明） | EMA teacher + predictor | 像素重建，无坍塌问题 | SIGReg + 价值 / 预测头 |
+| **监督对象** | 仅 clip `[cls]` | 掩码 token 的表征 L1 | 掩码像素 | 未来 latent + 价值 |
+| **时间结构** | **预训练期** block-causal | 预训练双向；规划另训 AC | 双向 + tube mask | 因果 Transformer critic |
+| **机器人 / 规划** | 无 | V-JEPA 2-AC + latent MPC | 无 | VLA RL critic，不做视觉预训练 |
+| **开源** | MIT + 权重 NC | MIT 完整 | 官方实现 | 代码 MIT，权重部分 |
+
+
 ## 源码运行时序图
 
 节点对齐 [`sources/repos/levjepa.md`](../../sources/repos/levjepa.md)。
@@ -146,41 +192,6 @@ sequenceDiagram
 
 - **最短路径：** HF 权重 + `trust_remote_code=True`；保持 `attn_mode=block_causal`，ImageNet normalize。
 - **复现论文主表：** 需自备 K710 20% 子集与官方基线实现；仓内默认是 Walking Tours，不是 K710。
-
-## 工程实践
-
-| 项 | 实践要点 |
-|----|----------|
-| **开源状态** | **已开源**（截至 **2026-09-04**）：[MLO-lab/LeVJEPA](https://github.com/MLO-lab/LeVJEPA) · 主体 MIT；项目页与 HF 权重互链 |
-| **许可证** | `module.py` 与 VideoMix-Large **CC BY-NC 4.0**（改编 Meta V-JEPA）；商用需换骨干或自训 |
-| **推理输入** | `(B,C,T,H,W)`，16×224，~7.5 fps；单图沿 T 重复 16 次 |
-| **默认训练** | `conf/config.yaml`：ViT-B/16、1 全局 + 10 局部、\(\rho=0.95\)、有效 batch 3072（16 GPU × 96 × accum 2） |
-| **选型** | 要 **便宜的因果视频表征** 选本页；要 **已接机器人 latent MPC** 选 [V-JEPA 2-AC](./paper-vjepa2.md)；要 **像素可检视 rollout** 选 [IRASim](./paper-irasim.md) / Video-as-Simulation |
-
-## 实验与评测
-
-对照一律在 **同一 20% K710、同一官方实现、冻结 attentive probe**（K400 改为 mean-pool 线性探针，口径更弱）下重训。
-
-| 设定 | 报告口径（以论文为准） |
-|------|------------------------|
-| Epoch-matched · ViT-S/B/L | 对 V-JEPA 2 准确率持平或更好，总预训算力 **5.6–20.8×** 更低；ViT-B：4.8 vs 36.4 ExaFLOP，相差 <1 点 |
-| FLOP-matched · ViT-B | IN1K **61.0** / SSv2 40.4 / K400 **44.6**；相对 VideoMAEv2 IN1K **+7.6**，SSv2 落后 3.2 |
-| vs DINOv2 同数据同 FLOP | IN1K 50.7 vs 53.8；SSv2 **30.4 vs 16.9** |
-| 消费卡 | ViT-Tiny · 12 h · RTX 5080 · 8 条 Walking Tours ≈ 620k 帧 → IN1K 25.2% |
-| VideoMix · ViT-L/16 · 100 epoch | 冻结 probe IN1K **69.5%**、SSv2 **55.0%**（HF 卡；项目页摘要曾写 67.5%） |
-
-## 结论
-
-**一旦拿掉防坍塌启发式，视频预训练可以既更简单又更便宜；因果逐帧表征是附赠，不是后装模块。**
-
-1. **真影响指标是预测算力，不是「多一个 teacher」。** 同 epoch 下省 5.6–20.8× FLOP 仍能打平或超过 V-JEPA 2。
-2. **Token drop 要当增强读。** \(\rho=0.95\) 同时降本和涨 IN1K；照搬 VideoMAE 的 tube mask 会伤表征。
-3. **运动轴仍是短板。** 短日程高 drop 伤 SSv2；用省下的 FLOP 加长训练能挽回，但还没超过 VideoMAEv2 的运动探针。
-4. **因果免费。** 要做流式 / 自回归 WM，优先用本文化的 encoder，而不是双向预训练后再拟合时间模型。
-5. **密集结构可涌现。** 只监督 `[cls]` 也能出可用的 patch 语义；若任务是分割 / 跟踪，仍需另测，论文未做 dense probe。
-6. **工程许可证分层。** 复现实验用 MIT 训练脚本即可；发产品权重要面对 CC BY-NC。
-7. **本文不是规划 WM。** 没有动作条件、没有 MPC、没有真机；它提供更便宜的因果视觉状态，接规划仍要另训。
-
 ## 局限与风险
 
 - **评测是冻结探针，不是控制闭环。** 不能直接当成 [V-JEPA 2-AC](./paper-vjepa2.md) 的替代品。
@@ -189,16 +200,6 @@ sequenceDiagram
 - **Dense 任务未评。** patch 可视化 ≠ 分割 / 跟踪可用。
 - **SIGReg × 超大 batch / 超大模型** 的稳定性未刻画。
 - **许可证：** `module.py` 与公开权重非商用。
-
-## 与其他工作对比
-
-| 对比轴 | LeVJEPA | [V-JEPA 2](./paper-vjepa2.md) | VideoMAEv2 | [WCM](./paper-wcm-world-critic-model.md) |
-|--------|---------|------------------------------|------------|------------------------------------------|
-| **坍塌对策** | SIGReg（可证明） | EMA teacher + predictor | 像素重建，无坍塌问题 | SIGReg + 价值 / 预测头 |
-| **监督对象** | 仅 clip `[cls]` | 掩码 token 的表征 L1 | 掩码像素 | 未来 latent + 价值 |
-| **时间结构** | **预训练期** block-causal | 预训练双向；规划另训 AC | 双向 + tube mask | 因果 Transformer critic |
-| **机器人 / 规划** | 无 | V-JEPA 2-AC + latent MPC | 无 | VLA RL critic，不做视觉预训练 |
-| **开源** | MIT + 权重 NC | MIT 完整 | 官方实现 | 代码 MIT，权重部分 |
 
 ## 关联页面
 

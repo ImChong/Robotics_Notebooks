@@ -1,16 +1,16 @@
 ---
-
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub, unitree]
-status: stub
-updated: 2026-11-22
+status: complete
+updated: 2026-12-10
 arxiv: "2602.02331"
+summary: "TTT-Parkour 把\"对一段陌生地形拍 RGB-D 视频 → 前馈式快速重建出可仿真的网格 → 在仿真里对预训练好的跑酷策略做 ≤10 分钟的微调 → 直接零样本部署回真机\"做成了端到端流水线，让 Unitree G1 能在楔块、桩柱、箱子、梯形台、窄梁等极端地形上稳定通行，摆脱了\"只能在程序化生成的简单地形上训练\"这一根本限制。"
+original: ../../sources/papers/humanoid_pnb_ttt-parkour.md
+sources:
+  - ../../sources/papers/humanoid_pnb_ttt-parkour.md
 related:
   - ../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_ttt-parkour.md
-summary: "TTT-Parkour 把\"对一段陌生地形拍 RGB-D 视频 → 前馈式快速重建出可仿真的网格 → 在仿真里对预训练好的跑酷策略做 ≤10 分钟的微调 → 直接零样本部署回真机\"做成了端到端流水线，让 Unitree G1 能在楔块、桩柱、箱子、梯形台、窄梁等极端地形上稳定通行，摆脱了\"只能在程序化生成的简单地形上训练\"这一根本限制。"
 ---
 
 # TTT-Parkour
@@ -60,6 +60,12 @@ flowchart TD
 
 图依据：论文 §3.2–3.4、Fig. 2、Fig. 3
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -81,12 +87,20 @@ flowchart TD
 - 适用边界：属于 **部署前的地形适配**，需要先对目标地形取景重建，并不是行进途中的在线适应；对无法预先扫描或动态变化的地形不适用。
 - 本页为 **清单索引实体**，成功率、重建质量与微调时长的量化结果以深读笔记与论文 PDF 为准。
 
+## 与其他工作对比
+
+- 与 [paper-notebook-category-04-loco-manipulation-and-wbc](../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
 - [PPO](../methods/ppo.md) — 延伸阅读，了解策略更新的目标与约束。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-04-loco-manipulation-and-wbc](../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

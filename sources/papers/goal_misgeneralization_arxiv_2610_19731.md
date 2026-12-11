@@ -1,4 +1,6 @@
 # What Happens to the Goal? Distinct Failures of Policy Alignment in Goal Misgeneralization（arXiv:2610.19731）
+- **核对范围：** 已通读仓库本地原始抓取正文（sources/raw/wechat_embodied_station_robot_31_papers_2026-10-15.md），核对原文架构与结论。
+- **通读：** 已完成
 
 > 来源归档（ingest）
 

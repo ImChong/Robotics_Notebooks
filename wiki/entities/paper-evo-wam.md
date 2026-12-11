@@ -1,24 +1,20 @@
 ---
 type: entity
-tags:
-  - paper
-  - world-action-model
-  - video-world-model
-  - self-improvement
-  - robot-learning
-status: complete
-updated: 2026-10-22
 project_id: evo-wam
+tags: [paper, world-action-model, video-world-model, self-improvement, robot-learning]
+status: complete
+updated: 2026-12-10
 arxiv: "2609.38057"
-project: https://evo-wam.github.io/
-code: https://github.com/Clausy9/EVO-WAM
+project: "https://evo-wam.github.io/"
+code: "https://github.com/Clausy9/EVO-WAM"
+summary: "EVO-WAM（2026）：让世界动作模型通过视频-动作验证的已完成前缀迭代自我重训，无需新示范即可适配新任务；RoboTwin 2.0 与真机长时程任务均有提升。"
+original: ../../sources/papers/evo_wam_arxiv_2609_38057.md
+sources:
+  - ../../sources/papers/evo_wam_arxiv_2609_38057.md
 related:
   - ../concepts/world-action-models.md
   - ../methods/generative-world-models.md
   - ../overview/hub-embodied-foundation-model.md
-sources:
-  - ../../sources/papers/evo_wam_arxiv_2609_38057.md
-summary: "EVO-WAM（2026）：让世界动作模型通过视频-动作验证的已完成前缀迭代自我重训，无需新示范即可适配新任务；RoboTwin 2.0 与真机长时程任务均有提升。"
 ---
 
 # EVO-WAM（通过视频-动作验证演化世界动作模型）
@@ -56,6 +52,16 @@ flowchart TD
 
 图依据：论文 §3 Overview、§3.1–§3.3 / Fig. 2、Fig. 3。
 
+## 工程实践
+
+- 官方代码：`Clausy9/EVO-WAM` 仓库目前仅含 README、citation.bib 与 demo 素材。项目侧 news 写明官方代码「pending approval, release date TBD」，**未发布**。
+- 第三方复现：`XiaohanLei/open-evo-wam`（非官方，未核实）。
+- 权重与数据：仓库中未见（已核实）。
+
+### 源码运行时序图
+
+**不适用**：官方入口 https://github.com/Clausy9/EVO-WAM 经核查仅包含项目静态主页或占位说明，未提供可独立运行的训练/推理代码入口。
+
 ## 方法与机制
 
 - 加入状态预测与多帧上下文，使模型能完成完整的自回归 rollout。
@@ -78,12 +84,6 @@ flowchart TD
 - 自生成数据必须经过验证才能用于重训，否则会放大错误。
 - 视觉判断（VLM）与动作一致性检验（IDM）共同过滤数据。
 - 证据主要来自摘要与两组任务，尚未核实在其他基础模型上的泛化。
-
-## 工程实践
-
-- 官方代码：`Clausy9/EVO-WAM` 仓库目前仅含 README、citation.bib 与 demo 素材。项目侧 news 写明官方代码「pending approval, release date TBD」，**未发布**。
-- 第三方复现：`XiaohanLei/open-evo-wam`（非官方，未核实）。
-- 权重与数据：仓库中未见（已核实）。
 
 ## 局限与风险
 

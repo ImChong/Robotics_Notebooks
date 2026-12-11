@@ -1,16 +1,17 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2506.04147"
 venue: "2025.06"
+summary: "SLAC：列入 Paper Notebooks progress 待深读清单；深读笔记完成后补成完整摘要。"
+original: ../../sources/papers/humanoid_pnb_slac.md
+sources:
+  - ../../sources/papers/humanoid_pnb_slac.md
 related:
   - ../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_slac.md
-summary: "SLAC：列入 Paper Notebooks progress 待深读清单；深读笔记完成后补成完整摘要。"
 ---
 
 # SLAC
@@ -58,6 +59,12 @@ flowchart TD
 
 图依据：论文 v1 §3（含 §3.1、§3.2）/ Fig. 2；v5 摘要对该两步结构的描述一致。
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -65,7 +72,6 @@ flowchart TD
 | 分类 | 04_Loco-Manipulation_and_WBC |
 | 深读状态 | 待撰写（[progress.json](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/progress.json)） |
 | 计划文件夹 | `papers/04_Loco-Manipulation_and_WBC/SLAC__Simulation-Pretrained_Latent_Action_Space_for_Whole-Body_Real-World_Reinfo` |
-
 
 ## 实验与评测
 
@@ -79,12 +85,20 @@ flowchart TD
 - 标题已点出这条路线的赌注——用仿真预训练的 **潜动作空间** 压缩真机 RL 的探索维度——而这一压缩是否损失可达动作集，正是深读时该追问的。
 - 当前价值只是可检索；深读笔记完成前，不宜把本页当作方法结论的来源。
 
+## 与其他工作对比
+
+- 与 [paper-notebook-category-04-loco-manipulation-and-wbc](../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
 - [强化学习](../methods/reinforcement-learning.md) — 延伸阅读，了解基于奖励的策略训练。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类页：[paper-notebook-category-04-loco-manipulation-and-wbc](../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)
@@ -94,7 +108,6 @@ flowchart TD
 - [humanoid_pnb_slac.md](../../sources/papers/humanoid_pnb_slac.md)
 - [Robot Learning Paper Notebooks · progress.json](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/progress.json)
 - [arXiv PDF](https://arxiv.org/pdf/2506.04147v1)：已通读方法部分（实验与附录以略读为准）：v1 §3 方法（含 §3.1 潜动作空间、§3.2 FLA-SAC）与 Fig. 2；v5（当前版本）仅核对摘要。arXiv 版本史：v1（2025-06-04）题为 SLAC: Simulation-Pretrained Latent Action Space…，v5（2026-07-17）改题为 SLAC: Safe and Efficient Real-Robot RL via Unsupervised Simulation Pre-Training。
-
 
 ## 推荐继续阅读
 

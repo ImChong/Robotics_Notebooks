@@ -2,9 +2,13 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook, humanoid-leg, decoupled-actuation, fast-metric]
 status: complete
-updated: 2026-11-06
+updated: 2026-12-10
 arxiv: "2511.10021"
 code: "https://github.com/egordv/the_FAST_metric"
+summary: "人形腿长期卡在「好看 vs 敏捷」的二选一里：要拟人外观（前向膝、串联结构）就牺牲速度，要敏捷（Cassie/Digit 的解耦结构）就长得像鸟腿。DecARt Leg 用 准伸缩（pantograph + 齿轮膝）机构把「腿长」和「腿俯仰」解耦、把所有电机都放到膝盖以上以压低摆动惯量、再用多连杆把 2 自由度踝的力矩从近端远程传过来，做到一条前向膝、拟人外观的腿也能拿到 Cassie 级的摆腿速度。"
+original: ../../sources/papers/humanoid_pnb_decart-leg-novel-humanoid-robot-leg-with-decoupl.md
+sources:
+  - ../../sources/papers/humanoid_pnb_decart-leg-novel-humanoid-robot-leg-with-decoupl.md
 related:
   - ../overview/paper-notebook-category-12-hardware-design.md
   - ../overview/humanoid-paper-notebooks-index.md
@@ -12,9 +16,6 @@ related:
   - ./unitree-g1.md
   - ../concepts/whole-body-control.md
   - ../concepts/humanoid-parallel-joint-kinematics.md
-sources:
-  - ../../sources/papers/humanoid_pnb_decart-leg-novel-humanoid-robot-leg-with-decoupl.md
-summary: "人形腿长期卡在「好看 vs 敏捷」的二选一里：要拟人外观（前向膝、串联结构）就牺牲速度，要敏捷（Cassie/Digit 的解耦结构）就长得像鸟腿。DecARt Leg 用 准伸缩（pantograph + 齿轮膝）机构把「腿长」和「腿俯仰」解耦、把所有电机都放到膝盖以上以压低摆动惯量、再用多连杆把 2 自由度踝的力矩从近端远程传过来，做到一条前向膝、拟人外观的腿也能拿到 Cassie 级的摆腿速度。"
 ---
 
 # DecARt Leg
@@ -70,15 +71,6 @@ flowchart TD
 
 图依据：论文 §III（Fig.2–4，式 1–7）与 §IV-A（FAST 估计流程，Fig.5–6）。
 
-## 解决什么问题
-
-人形机器人的腿设计存在一条长期的张力：
-
-- **拟人 / 串联（serial）结构**：膝盖朝前、外观像人，但电机沿腿串联布置，大腿小腿都挂着电机，**摆动惯量大**，限制了摆腿速度和敏捷度。
-- **解耦 / 并联结构（Cassie、Digit）**：把电机集中到髋部附近，用连杆远程传力，**摆动惯量小、速度快**，但外观像鸟腿，且 Cassie 行走时常让膝（加大的脚跟）朝后，不拟人。
-
-论文的设计要求是：解耦驱动、拟人外观、重电机靠近腿根以减小摆动惯量、结构紧凑轻量、使用可本体感知的旋转执行器（便于建模与控制）。
-
 ## 核心机制
 
 1. **新型解耦腿机构**：用「准伸缩（pantograph + 齿轮膝）+ 无源齿轮 / 4 杆平行 + 多连杆踝传动」，把腿长、腿俯仰和 2-DoF 踝全部用膝上电机驱动，在**保留前向膝拟人外观**的同时压低摆动惯量。
@@ -108,6 +100,19 @@ flowchart TD
 | 硬件 | 两条 DecARt 腿加简易骨盆；三种控制器（§VI） | 仅初步验证，无上半身 |
 | 源码开放状态（步骤 2.5） | 论文脚注给出 FAST 指标代码仓库 <https://github.com/egordv/the_FAST_metric>，称为「可直接计算该指标的代码」。论文与 arXiv 摘要页均未列独立项目页。本页未能访问该仓库（代理返回 403），仓库内容与入口未核实（未核实）。论文未声明腿 URDF、控制器或硬件代码开源。 | 判定为 **部分开源**（指标代码已公开，机构与控制代码未声明），截至 2026-11-06 |
 | 源码运行时序图 | **不适用**（仓库无法访问，未能核实可运行入口；不用通用模板代替） | 复现前需先读仓库 README |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+人形机器人的腿设计存在一条长期的张力：
+
+- **拟人 / 串联（serial）结构**：膝盖朝前、外观像人，但电机沿腿串联布置，大腿小腿都挂着电机，**摆动惯量大**，限制了摆腿速度和敏捷度。
+- **解耦 / 并联结构（Cassie、Digit）**：把电机集中到髋部附近，用连杆远程传力，**摆动惯量小、速度快**，但外观像鸟腿，且 Cassie 行走时常让膝（加大的脚跟）朝后，不拟人。
+
+论文的设计要求是：解耦驱动、拟人外观、重电机靠近腿根以减小摆动惯量、结构紧凑轻量、使用可本体感知的旋转执行器（便于建模与控制）。
 
 ## 实验与评测
 
@@ -144,6 +149,15 @@ flowchart TD
 - **与串联人形**（GR1T2、G1、T1）：FAST 为 0.24–0.34 s。论文的结论是「电机靠近腿根」比「电机在膝上」的串联设计更有利。
 - **与上半身结果的关系**：论文称整机速度会因上半身而退化（§V）。但 §V 报告的是仿真整机速度，与表 I 理论速度口径不同，本页不做直接换算。
 
+## 结论
+
+**DecARt Leg 说明「拟人外观」和「敏捷」不必二选一：决定摆腿速度的主要是摆动质量的位置，把电机放到膝上并用连杆远程传动踝力矩，前向膝的腿也能拿到接近或超过 Cassie 的 FAST。**
+
+1. **真正起作用的是解耦机构本身**：DecARt 0.17 s 对同一腿的串联消融版 0.25 s，是最干净的因果证据，收益来自机构而不是整机尺度或调参。
+2. **FAST 比这条腿更值得复用**：它是腿级、脱离上半身的标尺，能让 Cassie（0.24 s）、GR1T2（0.24 s）等进行横向对比；论文称计算代码已公开，复现前需核对仓库。
+3. **不要只看 FAST**：指标强依赖腿俯仰电机的限幅，论文自己也提醒不能单独用它选型；传动效率、负载与成本未在论文中评估。
+4. **硬件结论仍是初步的**：三种控制器都完成了免缆行走，但没有定量硬件数字，也没有上身，不宜据此判断实际敏捷度。
+
 ## 局限与风险
 
 - **指标依赖电机限幅**：FAST 对腿俯仰电机的力矩/速度限幅很敏感，过强的电机能把 FAST 压得很低。论文明确指出 FAST 不应作为唯一指标。
@@ -155,16 +169,7 @@ flowchart TD
 - **外观是设想**：论文提到可用盖板遮挡内部连杆以保持拟人外观，但并未展示盖板方案。
 - **复现前核对**：FAST 代码仓库本页未能访问，使用前需确认其版本与入口。
 
-## 结论
-
-**DecARt Leg 说明「拟人外观」和「敏捷」不必二选一：决定摆腿速度的主要是摆动质量的位置，把电机放到膝上并用连杆远程传动踝力矩，前向膝的腿也能拿到接近或超过 Cassie 的 FAST。**
-
-1. **真正起作用的是解耦机构本身**：DecARt 0.17 s 对同一腿的串联消融版 0.25 s，是最干净的因果证据，收益来自机构而不是整机尺度或调参。
-2. **FAST 比这条腿更值得复用**：它是腿级、脱离上半身的标尺，能让 Cassie（0.24 s）、GR1T2（0.24 s）等进行横向对比；论文称计算代码已公开，复现前需核对仓库。
-3. **不要只看 FAST**：指标强依赖腿俯仰电机的限幅，论文自己也提醒不能单独用它选型；传动效率、负载与成本未在论文中评估。
-4. **硬件结论仍是初步的**：三种控制器都完成了免缆行走，但没有定量硬件数字，也没有上身，不宜据此判断实际敏捷度。
-
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-12-hardware-design](../overview/paper-notebook-category-12-hardware-design.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

@@ -1,4 +1,6 @@
 # Training in Deployment（arXiv:2610.29264）
+- **核对范围：** 已提取并核对 arXiv:2610.29264 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 > 来源归档（paper）
 

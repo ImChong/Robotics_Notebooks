@@ -1,24 +1,29 @@
 ---
 type: entity
+project_id: forkcast
 tags: [paper, vla, failure-recovery, world-model, counterfactual, predictive-recovery]
 status: complete
-updated: 2026-10-22
-project_id: forkcast
+updated: 2026-12-10
 arxiv: "2610.18650"
+summary: "ForkCast（arXiv:2610.18650）：在冻结的 VLA 之上，比较三种候选（继续原动作块 Commit、重新观察 Reobserve、重规划 Replan）的反事实未来，由候选条件世界模型与共享任务进度头打分后再决定是否干预。"
+original: ../../sources/papers/forkcast_arxiv_2610_18650.md
+sources:
+  - ../../sources/papers/forkcast_arxiv_2610_18650.md
+  - ../../sources/raw/wechat_senlanke_manipulation_33_papers_2026-10-12_16.md
 related:
   - ../methods/vla.md
   - ../concepts/world-action-models.md
   - ../methods/generative-world-models.md
   - ../tasks/manipulation.md
-sources:
-  - ../../sources/papers/forkcast_arxiv_2610_18650.md
-  - ../../sources/raw/wechat_senlanke_manipulation_33_papers_2026-10-12_16.md
-summary: "ForkCast（arXiv:2610.18650）：在冻结的 VLA 之上，比较三种候选（继续原动作块 Commit、重新观察 Reobserve、重规划 Replan）的反事实未来，由候选条件世界模型与共享任务进度头打分后再决定是否干预。"
 ---
 
 # ForkCast：通过反事实未来实现 VLA 的预测式恢复
 
 **ForkCast 在每个决策点比较"继续执行、换视角观察、重新规划"三种候选的预测结果，只在预测会更好时才干预冻结的 VLA。**
+
+## 一句话定义
+
+**ForkCast：通过反事实未来实现 VLA 的预测式恢复**：ForkCast（arXiv:2610.18650）：在冻结的 VLA 之上，比较三种候选（继续原动作块 Commit、重新观察 Reobserve、重规划 Replan）的反事实未来，由候选条件世界模型与共享任务进度头打分后再决定是否干预。
 
 ## 英文缩写速查
 
@@ -53,15 +58,6 @@ flowchart TD
 
 图依据：论文 §III-A 至 §III-D / Fig. 2。
 
-## 核心信息
-
-| 项目 | 内容 |
-|------|------|
-| arXiv | [2610.18650](https://arxiv.org/abs/2610.18650) |
-| 作者 | Chenru Wen, Huajian Zeng, Haokai Ding, Jian Kang, Anqing Duan, Dawei Zhou, Dezhen Song, Xingxing Zuo（arXiv 作者列表） |
-| 机构 | 未核实（摘要页未列） |
-| 开源状态 | **未核查代码**（摘要页未列代码链接） |
-
 ## 核心原理
 
 - **三个候选：** Commit（执行原动作块）、Reobserve（调整相机视角）、Replan（重规划手臂轨迹）。
@@ -72,6 +68,19 @@ flowchart TD
 
 - 方法针对冻结的 VLA，理论上可外挂于已有策略（推测：需要能访问其动作块输出）。
 - 源码运行时序图：**不适用**（未核查到官方代码）。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 项目 | 内容 |
+|------|------|
+| arXiv | [2610.18650](https://arxiv.org/abs/2610.18650) |
+| 作者 | Chenru Wen, Huajian Zeng, Haokai Ding, Jian Kang, Anqing Duan, Dawei Zhou, Dezhen Song, Xingxing Zuo（arXiv 作者列表） |
+| 机构 | 未核实（摘要页未列） |
+| 开源状态 | **未核查代码**（摘要页未列代码链接） |
 
 ## 评测与结果
 

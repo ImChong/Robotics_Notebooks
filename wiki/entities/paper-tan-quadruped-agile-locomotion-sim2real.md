@@ -1,13 +1,16 @@
 ---
 type: entity
-tags:
-  - paper
-  - sim2real
-  - quadruped
-  - domain-randomization
+tags: [paper, sim2real, quadruped, domain-randomization]
 status: complete
-updated: 2026-12-11
+updated: 2026-12-10
 arxiv: "1804.10332"
+summary: "腿足 Sim2Real 经典流水线：电机辨识、时延补偿、动力学随机化与推力扰动。"
+original: ../../sources/papers/freedof_sim2real_11_tan-quadruped-agile-locomotion-sim2real.md
+sources:
+  - ../../sources/papers/freedof_sim2real_11_tan-quadruped-agile-locomotion-sim2real.md
+  - ../../sources/papers/freedof_sim2real_44_catalog.md
+  - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
+  - ../../sources/papers/rl_pd_action_interface_locomotion.md
 related:
   - ../comparisons/sim2real-four-routes-identifiability.md
   - ../overview/freedof-sim2real-44-papers-technology-map.md
@@ -16,12 +19,6 @@ related:
   - ../queries/legged-humanoid-rl-pd-gain-setting.md
   - ../entities/paper-quadruped-torque-control-rl.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/freedof_sim2real_11_tan-quadruped-agile-locomotion-sim2real.md
-  - ../../sources/papers/freedof_sim2real_44_catalog.md
-  - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
-  - ../../sources/papers/rl_pd_action_interface_locomotion.md
-summary: "腿足 Sim2Real 经典流水线：电机辨识、时延补偿、动力学随机化与推力扰动。"
 ---
 
 # Sim-to-real: learning agile locomotion for quadruped robots
@@ -78,11 +75,9 @@ flowchart TD
 | **要点** | 多阶段校准 + 随机化 + RL 训练；强调工程模块顺序。 |
 | **开源** | **待核实** |
 
+## 工程实践
 
-## 源码运行时序图
-
-**不适用（待核实）** — 截至 2026-09-20 以项目页/论文 Code availability 为准；入库未核验可运行入口。
-
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 实验与评测
 
@@ -105,6 +100,14 @@ flowchart TD
 1. 文内角色：域随机化 路线上的参考节点，非重复 arXiv 页面。
 2. 机制要点：多阶段校准 + 随机化 + RL 训练；强调工程模块顺序。…
 3. 部署/复现前请对照原文与项目页，勿直接外推公众号数字。
+
+
+## 源码运行时序图
+
+**不适用（待核实）** — 截至 2026-09-20 以项目页/论文 Code availability 为准；入库未核验可运行入口。
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 

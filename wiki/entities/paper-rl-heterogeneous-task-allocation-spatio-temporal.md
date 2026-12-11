@@ -1,25 +1,21 @@
 ---
 type: entity
 project_id: rl-heterogeneous-task-allocation-spatio-temporal
-tags:
-  - paper
-  - multi-robot
-  - task-allocation
-  - reinforcement-learning
-  - marine
+tags: [paper, multi-robot, task-allocation, reinforcement-learning, marine]
 status: complete
-updated: 2026-10-14
+updated: 2026-12-10
 arxiv: "2610.15237"
-code: https://github.com/RobustFieldAutonomyLab/Spatio_Temporal_MRTA
-related:
-  - ../methods/marl.md
-  - ../methods/reinforcement-learning.md
-  - ../overview/embodied-station-2026-10-14-41-papers-technology-map.md
+code: "https://github.com/RobustFieldAutonomyLab/Spatio_Temporal_MRTA"
+summary: "海上异构任务分配 RL（arXiv:2610.15237）：不同能力无人艇在时空随机扰动与动态任务下的分配，用去中心化 RL 应对观测偏差。"
+original: ../../sources/papers/rl_heterogeneous_task_allocation_spatio_temporal_arxiv_2610_15237.md
 sources:
   - ../../sources/papers/rl_heterogeneous_task_allocation_spatio_temporal_arxiv_2610_15237.md
   - ../../sources/repos/rl_heterogeneous_task_allocation_spatio_temporal.md
   - ../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md
-summary: "海上异构任务分配 RL（arXiv:2610.15237）：不同能力无人艇在时空随机扰动与动态任务下的分配，用去中心化 RL 应对观测偏差。"
+related:
+  - ../methods/marl.md
+  - ../methods/reinforcement-learning.md
+  - ../overview/embodied-station-2026-10-14-41-papers-technology-map.md
 ---
 
 # 海上异构任务分配 RL（arXiv:2610.15237）
@@ -53,6 +49,28 @@ summary: "海上异构任务分配 RL（arXiv:2610.15237）：不同能力无人
 | **要点** | 结论适用于论文仿真设定。 |
 | **文内指标** | 以原文为准。 |
 
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
+
+## 实验与评测
+
+- 以原文为准。
+- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+
+## 与其他工作对比
+
+- 横向索引见 [流式动作块与世界模型记忆：具身智能小站 10-14 期 41 篇阅读坐标](../overview/embodied-station-2026-10-14-41-papers-technology-map.md)；同 arXiv 不重复造页。
+
+## 结论
+
+**异构队伍任务分配需把环境不确定性作为状态的一部分。**
+
+1. 开源边界：**已开源** — 仓库可达。
+2. 核心机制：结论适用于论文仿真设定。
+3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
+
+
 ## 源码运行时序图
 
 以下为按仓库入口（`RobustFieldAutonomyLab/Spatio_Temporal_MRTA`）推断的通用运行链路；入库日仅核实仓库可达，未逐文件阅读，具体脚本名以 README 为准。
@@ -73,23 +91,9 @@ sequenceDiagram
   M-->>E: 动作 / 预测
   R-->>U: 指标与日志
 ```
+## 局限
 
-## 实验与评测
-
-- 以原文为准。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
-
-## 与其他工作对比
-
-- 横向索引见 [流式动作块与世界模型记忆：具身智能小站 10-14 期 41 篇阅读坐标](../overview/embodied-station-2026-10-14-41-papers-technology-map.md)；同 arXiv 不重复造页。
-
-## 结论
-
-**异构队伍任务分配需把环境不确定性作为状态的一部分。**
-
-1. 开源边界：**已开源** — 仓库可达。
-2. 核心机制：结论适用于论文仿真设定。
-3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 
@@ -102,6 +106,7 @@ sequenceDiagram
 - [rl_heterogeneous_task_allocation_spatio_temporal_arxiv_2610_15237.md](../../sources/papers/rl_heterogeneous_task_allocation_spatio_temporal_arxiv_2610_15237.md)
 - [wechat_embodied_station_41_papers_streamingwam_2026-10-14.md](../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md)
 - [arXiv:2610.15237](https://arxiv.org/abs/2610.15237)
+- [rl_heterogeneous_task_allocation_spatio_temporal](../../sources/repos/rl_heterogeneous_task_allocation_spatio_temporal.md)
 
 ## 推荐继续阅读
 

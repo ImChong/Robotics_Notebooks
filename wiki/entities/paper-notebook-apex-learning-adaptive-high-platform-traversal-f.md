@@ -2,16 +2,17 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub, humanoid, locomotion, reinforcement-learning, distillation, lidar, unitree-g1]
 status: complete
-updated: 2026-11-06
+updated: 2026-12-10
 arxiv: "2602.11143"
+summary: "把\"高平台穿越\"从起跳式改成攀爬式：用 6 个 *(climb-up · climb-down · walk · crawl · stand-up · lie-down)* 子技能 + 一个把\"局部 LiDAR 几何\"映射到全身动作的单一策略，配上棘轮式进度奖励（ratchet progress reward）只允许\"已最佳进度\"被记账、抑制反复试探的伪进步——结果是在 G1 上零样本翻越 0.8 m 高 ≈ 腿长 114% 的台子，全程不靠跳跃。"
+original: ../../sources/papers/humanoid_pnb_apex-learning-adaptive-high-platform-traversal-f.md
+sources:
+  - ../../sources/papers/humanoid_pnb_apex-learning-adaptive-high-platform-traversal-f.md
 related:
   - ../overview/paper-notebook-category-05-locomotion.md
   - ../overview/humanoid-paper-notebooks-index.md
   - ../concepts/reward-design.md
   - ../methods/multi-expert-distillation.md
-sources:
-  - ../../sources/papers/humanoid_pnb_apex-learning-adaptive-high-platform-traversal-f.md
-summary: "把\"高平台穿越\"从起跳式改成攀爬式：用 6 个 *(climb-up · climb-down · walk · crawl · stand-up · lie-down)* 子技能 + 一个把\"局部 LiDAR 几何\"映射到全身动作的单一策略，配上棘轮式进度奖励（ratchet progress reward）只允许\"已最佳进度\"被记账、抑制反复试探的伪进步——结果是在 G1 上零样本翻越 0.8 m 高 ≈ 腿长 114% 的台子，全程不靠跳跃。"
 ---
 
 # APEX
@@ -136,6 +137,10 @@ flowchart TD
 
 **源码运行时序图**：**不适用**（未核实到官方可运行代码仓库；如后续项目页或仓库公开，应补充 `sequenceDiagram` 并在 `code:` 字段写入 URL）。
 
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验与评测
 
 评测分为仿真连续穿越、真机零样本迁移、鲁棒性与奖励消融四部分（§IV，并参考附录 A–E）。
@@ -172,15 +177,6 @@ flowchart TD
 4. **数字要按条件读** — 95.4% 为仿真多段连续穿越，真机结果为有限次数的单技能试验与一次 0.8 m 全程演示；不要把仿真成功率直接外推到任意地形。
 5. **适用边界** — 依赖高质量的局部 LiDAR 高程图与 IsaacLab 训练管线，策略只在训练分布附近有论文证据；接近角超过 $\pm 65^\circ$ 或非标准接触材料时的表现需回到论文图 5 与附录检视。
 
-## 局限与风险
-
-- **感知依赖**：策略仅输入局部高程图（1 m × 1 m），对 LiDAR 退化、定位漂移与视野遮挡敏感；论文靠滤波与修补缓解，但没有给出失效阈值的系统分析。
-- **安全与硬件**：攀爬与跌倒相关的接触力、头部接触（头部 LiDAR）风险较高；论文对头部接触设置了零阈值惩罚，但真机长期磨损与安全包络未在文中讨论。
-- **测试覆盖**：真机测试以 G1 为唯一平台；单技能真机样本量较小（多为 5 次一组），统计置信度有限。
-- **对比公平性**：奖励消融固定其他超参数，但替代奖励是否经过充分调参未在正文说明；附录给出了基线配置，复现时需注意。
-- **开源状态未知**：截至入库日未核实到代码或数据，复现仅能依据论文描述，难以逐项对齐训练细节（如完整超参、地形生成器）。
-- **常见误读**：把"0.8 m ≈ 114% 腿长"理解为任意高台均可跨越；论文结果是特定机器人（G1）、特定平台尺寸与接近角范围下的结果。
-
 ## 核心信息
 
 | 字段 | 内容 |
@@ -192,7 +188,16 @@ flowchart TD
 | 平台 | Unitree G1（29-DoF） |
 | 代码 / 项目页 | 未核实（见「工程实践」开源状态） |
 
-## 与其他页面的关系
+## 局限与风险
+
+- **感知依赖**：策略仅输入局部高程图（1 m × 1 m），对 LiDAR 退化、定位漂移与视野遮挡敏感；论文靠滤波与修补缓解，但没有给出失效阈值的系统分析。
+- **安全与硬件**：攀爬与跌倒相关的接触力、头部接触（头部 LiDAR）风险较高；论文对头部接触设置了零阈值惩罚，但真机长期磨损与安全包络未在文中讨论。
+- **测试覆盖**：真机测试以 G1 为唯一平台；单技能真机样本量较小（多为 5 次一组），统计置信度有限。
+- **对比公平性**：奖励消融固定其他超参数，但替代奖励是否经过充分调参未在正文说明；附录给出了基线配置，复现时需注意。
+- **开源状态未知**：截至入库日未核实到代码或数据，复现仅能依据论文描述，难以逐项对齐训练细节（如完整超参、地形生成器）。
+- **常见误读**：把"0.8 m ≈ 114% 腿长"理解为任意高台均可跨越；论文结果是特定机器人（G1）、特定平台尺寸与接近角范围下的结果。
+
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-05-locomotion](../overview/paper-notebook-category-05-locomotion.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

@@ -2,10 +2,15 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2605.06247"
-code: https://github.com/YuhuaJiang2002/CKT-WAM
+code: "https://github.com/YuhuaJiang2002/CKT-WAM"
 summary: "We propose \\textbf{CKT-WAM}, a parameter-efficient \\textbf{C}ontext \\textbf{K}nowledge \\textbf{T}ransfer framework that transfers teacher WAM's knowledge into a student WAM through a compact context in the text embedding"
+original: ../../sources/papers/rcl_awesome_wam_2605_06247_ckt-wam-parameter-efficient-context-know.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_2605_06247_ckt-wam-parameter-efficient-context-know.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -13,10 +18,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_2605_06247_ckt-wam-parameter-efficient-context-know.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # CKT-WAM
@@ -63,6 +64,33 @@ flowchart TD
 
 图依据：论文 §3.1 / Fig. 1（总览）、§3.2（教师侧单次隐状态提取）、§3.3（LQCA、generalized / specialized adapter、route-first 稀疏执行）、§3.4（学生侧文本上下文注入）、§3.5（训练目标）。
 
+## 核心机制（归纳）
+
+### 策展导读要点
+
+We propose \textbf{CKT-WAM}, a parameter-efficient \textbf{C}ontext \textbf{K}nowledge \textbf{T}ransfer framework that transfers teacher WAM's knowledge into a student WAM through a compact context in the text embedding space, rather than output imitation or dense hidden-state matching. Experiments show that CKT-WA...
+
+本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
+
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `YuhuaJiang2002/CKT-WAM` 提供模型推理/评测/部署入口 `ckt_wam/experiments/libero/run_libero_ckt_eval.py`、`ckt_wam/experiments/libero/run_libero_ckt_eval.sh` 与 `ckt_wam/scripts/train_ckt.py`（代码检出 `TrainConfig, build_ckt_pipeline`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as ckt_wam/experiments/libero/run_libero_ckt_eval.p
+    participant SRV as ckt_wam/experiments/libero/run_libero_ckt_eval.s
+    participant MOD as ckt_wam/scripts/train_ckt.py
+    participant ROB as torch
+    CLI->>SRV: Start policy runner via build_ckt_pipeline
+    ROB->>SRV: Send multi-view image, state, and task instruction
+    SRV->>MOD: Forward world/action model TrainConfig
+    MOD-->>ROB: Return denoised / decoded action chunk for closed-loop step
+```
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -73,14 +101,6 @@ flowchart TD
 | 论文 | <https://arxiv.org/abs/2605.06247> |
 | 代码/项目 | <https://github.com/YuhuaJiang2002/CKT-WAM> |
 | 子类 / 象限 | 高效推理与实时控制 · 泛化与动作对齐 · 四象限外 |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-We propose \textbf{CKT-WAM}, a parameter-efficient \textbf{C}ontext \textbf{K}nowledge \textbf{T}ransfer framework that transfers teacher WAM's knowledge into a student WAM through a compact context in the text embedding space, rather than output imitation or dense hidden-state matching. Experiments show that CKT-WA...
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
 
 ## 评测与指标
 
@@ -102,7 +122,7 @@ We propose \textbf{CKT-WAM}, a parameter-efficient \textbf{C}ontext \textbf{K}no
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

@@ -1,21 +1,20 @@
 ---
 type: entity
+project_id: icub-wrist-comparison-2019
 tags: [paper, humanoid, icub, iit, robot-wrist, parallel-mechanism, mechanism-design, workspace-analysis, cad]
 status: complete
-updated: 2026-11-23
-project_id: icub-wrist-comparison-2019
-doi: "10.3390/robotics8010011"
+updated: 2026-12-10
 venue: "Robotics 2019, 8(1), 11"
+summary: "Shah 等（Robotics 2019，DOI:10.3390/robotics8010011）基于 Creo CAD 比较 Gimbal、iCub mk.2、球面五/六杆、OmniWrist-III 与 Quaternion 六种 2-DOF 腕部机构：后两者拥有完整半球工作空间，但 OmniWrist 存在输入映射 warping；Quaternion 是 iCub 的潜在候选，尚非真机实证。"
+original: ../../sources/papers/icub_wrist_mechanisms_robotics_2019.md
+sources:
+  - ../../sources/papers/icub_wrist_mechanisms_robotics_2019.md
 related:
   - ../concepts/humanoid-parallel-joint-kinematics.md
   - ../tasks/manipulation.md
   - ../tasks/loco-manipulation.md
   - ../methods/trajectory-optimization.md
-sources:
-  - ../../sources/papers/icub_wrist_mechanisms_robotics_2019.md
-original:
-  - ../../sources/papers/icub_wrist_mechanisms_robotics_2019.md
-summary: "Shah 等（Robotics 2019，DOI:10.3390/robotics8010011）基于 Creo CAD 比较 Gimbal、iCub mk.2、球面五/六杆、OmniWrist-III 与 Quaternion 六种 2-DOF 腕部机构：后两者拥有完整半球工作空间，但 OmniWrist 存在输入映射 warping；Quaternion 是 iCub 的潜在候选，尚非真机实证。"
+doi: 10.3390/robotics8010011
 ---
 
 # iCub 人形机器人腕部机构实现比较（A Comparison of Robot Wrist Implementations for the iCub Humanoid）
@@ -43,18 +42,6 @@ summary: "Shah 等（Robotics 2019，DOI:10.3390/robotics8010011）基于 Creo C
 - **质量与功耗权衡：** 远端电机质量会提高上游关节的运动负担；电机近端布置虽有利于减轻腕部，但绳索会引入弹性和控制难度。
 - **不只看最大角度：** 两个方案都能达到 90° 倾斜，并不意味着驱动输入、输出位姿和控制增益的关系同样规整。
 - **机构选型的依据：** 五/六杆的受限 yaw、OmniWrist 的空间畸变，以及 Quaternion 的平台距离变化，都是将论文结论迁移到其他人形手腕时必须重新核对的约束。
-
-## 核心信息
-
-| 项目 | 论文事实 |
-|---|---|
-| 论文类型 | CAD 机构建模和工作空间比较（非真实机器人的控制实验） |
-| 对象 | 2-DOF 腕部姿态机构；iCub roll 由前臂机构提供 |
-| 基准 | 串联 Gimbal；原 iCub mk.2 绳传动腕 |
-| 候选 | 球面五杆、球面六杆、OmniWrist-III（4-UU）、Quaternion Joint |
-| 工具 | PTC Creo Parametric 4.0，Mechanism 模块 |
-| 设计容积 | 截锥近似：端部直径 70 / 50 mm，高度 150 mm |
-| 源码 | 论文未提供公开 CAD/求解器/脚本下载入口；不适用运行时序图 |
 
 ## 核心原理与方法
 
@@ -85,6 +72,29 @@ flowchart TD
 ```
 
 作者用 CAD 运动学仿真遍历可行驱动角组合；求解失败可能涉及奇异点。对 Quaternion Joint，由于理想球面滚动只是高精度近似，采用逆运动学误差最小化以适配 CAD 求解容差（原文 §5）。**这是作者的研究分析流程，不是公开源码运行流程。**
+
+## 工程实践
+
+- **参数化六种 CAD 机构：** 统一输出平台距离尺度，分离机构参数、输入角可行域、末端姿态坐标约定。
+- **做姿态和电机角映射图：** 对可行输入角均匀采样，画归一化工作空间与角度等值线，分别检查奇异区、耦合与配置依赖。
+- **下游移植前补做：** 结构干涉、质量/惯量、刚度、负载、效率、力矩、传动与实际加工误差评估；这篇论文的 CAD ROM 结果不能代替上述验证。
+- **源码运行时序图：** **不适用**。论文的作者贡献部分提及内部 Quaternion 运动学求解器，但正式发布页未附可运行官方代码、README 入口或公开 CAD 源文件，不能据此编造训练/仿真时序。
+
+### 源码运行时序图
+
+**不适用**：官方入口 https://github.com/wowchemy/wowchemy-hugo-themes 经核查仅包含项目静态主页或占位说明，未提供可独立运行的训练/推理代码入口。
+
+## 核心信息
+
+| 项目 | 论文事实 |
+|---|---|
+| 论文类型 | CAD 机构建模和工作空间比较（非真实机器人的控制实验） |
+| 对象 | 2-DOF 腕部姿态机构；iCub roll 由前臂机构提供 |
+| 基准 | 串联 Gimbal；原 iCub mk.2 绳传动腕 |
+| 候选 | 球面五杆、球面六杆、OmniWrist-III（4-UU）、Quaternion Joint |
+| 工具 | PTC Creo Parametric 4.0，Mechanism 模块 |
+| 设计容积 | 截锥近似：端部直径 70 / 50 mm，高度 150 mm |
+| 源码 | 论文未提供公开 CAD/求解器/脚本下载入口；不适用运行时序图 |
 
 ## 实验与评测
 
@@ -117,13 +127,6 @@ flowchart TD
 3. **不要误写完全解耦** — Quaternion 也需要考虑两路驱动耦合。
 4. **记录几何代价** — Quaternion 的平台距离并非恒定，集成与干涉分析需要纳入这一点。
 5. **严守证据级别** — 结论来自 CAD 工作空间比较；下一步仍是解析运动学与参数优化，并未给出新 iCub 手腕真机验证。
-
-## 工程实践
-
-- **参数化六种 CAD 机构：** 统一输出平台距离尺度，分离机构参数、输入角可行域、末端姿态坐标约定。
-- **做姿态和电机角映射图：** 对可行输入角均匀采样，画归一化工作空间与角度等值线，分别检查奇异区、耦合与配置依赖。
-- **下游移植前补做：** 结构干涉、质量/惯量、刚度、负载、效率、力矩、传动与实际加工误差评估；这篇论文的 CAD ROM 结果不能代替上述验证。
-- **源码运行时序图：** **不适用**。论文的作者贡献部分提及内部 Quaternion 运动学求解器，但正式发布页未附可运行官方代码、README 入口或公开 CAD 源文件，不能据此编造训练/仿真时序。
 
 ## 局限与风险
 

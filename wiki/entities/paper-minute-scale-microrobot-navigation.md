@@ -3,19 +3,20 @@ type: entity
 project_id: minute-scale-microrobot-navigation
 tags: [paper, microrobot, navigation, reinforcement-learning, simulation, sim2real, polyu, cuhk, hit]
 status: complete
-updated: 2026-10-21
+updated: 2026-12-10
 arxiv: "2608.00854"
-doi: "10.1038/s42256-026-01305-w"
-code: "https://github.com/yinghansun/mr-nav"
 venue: "Nature Machine Intelligence 2026"
+code: "https://github.com/yinghansun/mr-nav"
+summary: "通过向量化血管环境仿真与 task-shaping-regularization 奖励，将微型机器人导航 DRL 训练降到 10 分钟以内，并验证跨机器人形态与环境的零样本迁移。"
+original: ../../sources/papers/minute_scale_microrobot_navigation_arxiv_2608_00854.md
+sources:
+  - ../../sources/papers/minute_scale_microrobot_navigation_arxiv_2608_00854.md
+  - ../../sources/repos/yinghansun-mr-nav.md
 related:
   - ../methods/reinforcement-learning.md
   - ../methods/model-based-rl.md
   - ../methods/dwa.md
-sources:
-  - ../../sources/papers/minute_scale_microrobot_navigation_arxiv_2608_00854.md
-  - ../../sources/repos/yinghansun-mr-nav.md
-summary: "通过向量化血管环境仿真与 task-shaping-regularization 奖励，将微型机器人导航 DRL 训练降到 10 分钟以内，并验证跨机器人形态与环境的零样本迁移。"
+doi: 10.1038/s42256-026-01305-w
 ---
 
 # Minute-scale training for microrobot navigation
@@ -105,6 +106,23 @@ sequenceDiagram
 
 仓库 README 给出的主路径是 `scripts/train.py` 训练并保存策略，再由 `scripts/play.py` 加载模型评估或可视化。它提供了实现入口；具体复现实验还需按论文配置准备环境数据和运行依赖。
 
+### 源码运行时序图
+
+官方仓库 `yinghansun/mr-nav` 提供基准运行与评测脚本 `alg/on_policy_runner.py`、`scripts/train.py` 与 `scripts/export_policy.py`（检出入口符号 `OnPolicyRunner, NormalizedPolicy, EnvCfg`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as alg/on_policy_runner.py
+    participant HARN as scripts/train.py
+    participant AGT as scripts/export_policy.py
+    participant MET as torch
+    RUN->>HARN: Load benchmark manifest and task suite via build_parser
+    HARN->>AGT: Dispatch task observation and query OnPolicyRunner
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
+
 ## 评测与结果
 
 | 指标 / 验证 | 论文报告 |
@@ -135,6 +153,10 @@ sequenceDiagram
 - 零样本迁移证据适用于论文展示的微机器人和观测/控制配置，迁移到新机构时仍要核对形态、执行器和反馈差异。
 - 3D 实验包含分开的平面策略和高度控制环节；不能把全部 3D 自主控制归因于单个平面策略。
 - 官方代码可用于复现训练与评估流程；训练前要准备仓库要求的数据和 PyTorch / GPU 依赖。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 

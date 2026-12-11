@@ -1,4 +1,6 @@
 # E³C: Video Generation with 3D Environmental Memory and Ego-Exo Human Pose Control
+- **核对范围：** 已抓取并通读一手项目/官方文档网页正文（https://e3c-videogen.github.io/），核对主要主张、系统组成与公开说明。
+- **通读：** 已完成
 
 > 来源归档（ingest · Ego 9 篇专题 第 09/9）
 

@@ -1,13 +1,12 @@
 ---
 type: entity
 project_id: loop4d-2611-34199
-institutions: [zju, tsinghua, uw-madison, sjtu]
 tags: [paper, zju, tsinghua, uw-madison, sjtu, world-model, manipulation]
 status: complete
-updated: 2026-11-27
+updated: 2026-12-10
 arxiv: "2611.34199"
-original:
-  - ../../sources/papers/loop4d_arxiv_2611_34199.md
+summary: "将 RGB 和相机系 XYZ 点图压缩成两条 4D 潜变量序列，每个扩散去噪步复用同一组中间层，联合预测机械臂操作的外观与几何。"
+original: ../../sources/papers/loop4d_arxiv_2611_34199.md
 sources:
   - ../../sources/papers/loop4d_arxiv_2611_34199.md
 related:
@@ -15,7 +14,11 @@ related:
   - ../tasks/manipulation.md
   - ../concepts/general-looped-models.md
   - ./paper-geometry-aware-4d-video-generation.md
-summary: "将 RGB 和相机系 XYZ 点图压缩成两条 4D 潜变量序列，每个扩散去噪步复用同一组中间层，联合预测机械臂操作的外观与几何。"
+institutions:
+  - zju
+  - tsinghua
+  - uw-madison
+  - sjtu
 ---
 
 # Loop4D：用 4D VAE 与循环扩散 Transformer 建模具身世界
@@ -62,6 +65,14 @@ flowchart TD
 
 图为原文方法级训练与采样流程，不是代码调用时序；每轮训练读出用于监督而不改变循环状态。
 
+## 工程实践
+
+复核时分开记录重建、去掉条件首帧后的生成、以及轨迹恢复后执行三层指标。测循环开销时先固定分辨率、序列长度、去噪步和硬件，再分别记录 FLOPs 与实际秒数；若改为等预算对照，应单列采样步数。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验与评测
 
 | 口径 | 论文报告 | 应怎样解读 |
@@ -82,10 +93,6 @@ flowchart TD
 ## 结论
 
 用更适合操作视频的压缩和双流细化可以改善部分生成指标；在已测任务内它也提升仿真成功率，但资源开销、真实控制与跨任务迁移仍需分别验证。
-
-## 工程实践
-
-复核时分开记录重建、去掉条件首帧后的生成、以及轨迹恢复后执行三层指标。测循环开销时先固定分辨率、序列长度、去噪步和硬件，再分别记录 FLOPs 与实际秒数；若改为等预算对照，应单列采样步数。
 
 ## 局限与风险
 

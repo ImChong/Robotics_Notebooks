@@ -2,26 +2,27 @@
 type: entity
 tags: [paper, quadruped, locomotion, proprioception, implicit-terrain, reinforcement-learning, kaist]
 status: complete
-updated: 2026-10-03
+updated: 2026-12-10
 arxiv: "2301.10602"
+summary: "DreamWaQ（ICRA 2023）：由本体历史估计机身速度和隐式地形上下文，与策略联合训练，部署时不依赖外部地形感知。"
+original: ../../sources/papers/dreamwaq_arxiv_2301_10602.md
+sources:
+  - ../../sources/papers/dreamwaq_arxiv_2301_10602.md
+  - ../../sources/blogs/humanoid_motion_intelligence_day2_locomotion_motion_priors_2026_10_03.md
 related:
   - ../methods/dreamwaq.md
   - ../concepts/privileged-training.md
   - ./dreamwaq-plus.md
   - ./paper-robust-perceptive-locomotion-wild.md
-sources:
-  - ../../sources/papers/dreamwaq_arxiv_2301_10602.md
-  - ../../sources/blogs/humanoid_motion_intelligence_day2_locomotion_motion_priors_2026_10_03.md
-summary: "DreamWaQ（ICRA 2023）：由本体历史估计机身速度和隐式地形上下文，与策略联合训练，部署时不依赖外部地形感知。"
 ---
 
 # DreamWaQ：从本体历史学习鲁棒四足行走
 
 **DreamWaQ**（*Learning Robust Quadrupedal Locomotion With Implicit Terrain Imagination via Deep Reinforcement Learning*，[arXiv:2301.10602](https://arxiv.org/abs/2301.10602)，ICRA 2023）研究四足机器人如何只靠身体反馈适应地形和动力学变化。它从短时本体观测历史估计机身速度与隐式环境表示，并将估计结果用于行走策略。
 
-## 一句话理解
+## 一句话定义
 
-机器人不能直接读到地面摩擦等属性时，利用近期身体响应形成控制所需的环境线索，再据此调整步态。
+**DreamWaQ：从本体历史学习鲁棒四足行走**：DreamWaQ（ICRA 2023）：由本体历史估计机身速度和隐式地形上下文，与策略联合训练，部署时不依赖外部地形感知。
 
 ## 英文缩写速查
 
@@ -29,6 +30,11 @@ summary: "DreamWaQ（ICRA 2023）：由本体历史估计机身速度和隐式�
 |---|---|---|
 | CENet | Context Estimation Network | 由本体历史估计速度和环境表示 |
 | RL | Reinforcement Learning | 强化学习 |
+
+## 为什么重要
+
+- **研究与工程定位：** DreamWaQ（ICRA 2023）：由本体历史估计机身速度和隐式地形上下文，与策略联合训练，部署时不依赖外部地形感知。
+- **知识网络作用：** 补充同类方法、系统边界与选型证据，支撑下游控制器或系统集成设计。
 
 ## 流程总览
 
@@ -54,6 +60,16 @@ flowchart TD
     N6 --> N2
 ```
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 一句话理解
+
+机器人不能直接读到地面摩擦等属性时，利用近期身体响应形成控制所需的环境线索，再据此调整步态。
+
 ## 方法要点
 
 - **历史编码：** Context Estimation Network（CENet）处理本体历史，预测机身线速度并学习隐式环境表示。
@@ -65,12 +81,6 @@ flowchart TD
 - [DreamWaQ 方法页](../methods/dreamwaq.md)归纳算法机制；本页是论文的独立详情节点。
 - [DreamWaQ++](./dreamwaq-plus.md)在后续工作中加入点云等外部感知。
 - [Robust Perceptive Locomotion](./paper-robust-perceptive-locomotion-wild.md)提供带噪高程图与本体历史融合的另一条路线。
-
-## 参考来源
-
-- [arXiv:2301.10602](https://arxiv.org/abs/2301.10602)
-- [项目页](https://sites.google.com/view/dreamwaq)
-- [Day 2 文章来源索引](../../sources/blogs/humanoid_motion_intelligence_day2_locomotion_motion_priors_2026_10_03.md)
 
 ## 评测
 
@@ -84,8 +94,25 @@ flowchart TD
 
 DreamWaQ把身体历史用于接触后的速度与环境适应估计；跨沟和选落脚点仍需前向感知。
 
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [dreamwaq](../methods/dreamwaq.md)
 - [dreamwaq-plus](./dreamwaq-plus.md)
 - [paper-notebook-learning-quadrupedal-locomotion-over-challenging](./paper-notebook-learning-quadrupedal-locomotion-over-challenging.md)
+
+## 参考来源
+
+- [arXiv:2301.10602](https://arxiv.org/abs/2301.10602)
+- [项目页](https://sites.google.com/view/dreamwaq)
+- [Day 2 文章来源索引](../../sources/blogs/humanoid_motion_intelligence_day2_locomotion_motion_priors_2026_10_03.md)
+- [dreamwaq_arxiv_2301_10602](../../sources/papers/dreamwaq_arxiv_2301_10602.md)
+
+## 继续阅读
+
+- [dreamwaq](../methods/dreamwaq.md)
+- [privileged-training](../concepts/privileged-training.md)
+- [dreamwaq-plus](./dreamwaq-plus.md)

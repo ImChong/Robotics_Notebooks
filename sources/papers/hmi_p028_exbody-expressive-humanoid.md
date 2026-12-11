@@ -1,4 +1,6 @@
 # Expressive Whole-Body Control for Humanoid Robots（ExBody，HMI P028）
+- **核对范围：** 已提取并核对 arXiv:2402.16796 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 > 来源归档（ingest）— 策展解读编译，非原文镜像
 

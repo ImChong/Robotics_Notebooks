@@ -1,4 +1,6 @@
 # GATOR: Generative and Agentic 3D Object Reconstruction From Casual Images（arXiv:2610.11215）
+- **核对范围：** 已提取并核对 arXiv:2610.11215 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 > 来源归档（ingest）— 根据 arXiv 摘要及作者官方项目页整理，不是原文镜像。
 

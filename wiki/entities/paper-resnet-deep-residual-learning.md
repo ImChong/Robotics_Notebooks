@@ -1,18 +1,16 @@
 ---
 type: entity
-tags:
-  - paper
-  - computer-vision
-  - backbone
-  - cnn
-  - classification
-  - perception
-  - microsoft
+tags: [paper, computer-vision, backbone, cnn, classification, perception, microsoft]
 status: complete
 updated: 2026-12-10
 arxiv: "1512.03385"
 venue: "CVPR 2016"
-code: https://github.com/KaimingHe/deep-residual-networks
+code: "https://github.com/KaimingHe/deep-residual-networks"
+summary: "ResNet（arXiv:1512.03385，CVPR 2016）用残差映射与恒等捷径连接解决极深 CNN 的退化问题，使 152 层网络可训练并在 ImageNet/COCO 上成为后续视觉与机器人感知骨干的默认底座。"
+original: ../../sources/papers/resnet_arxiv_1512_03385.md
+sources:
+  - ../../sources/papers/resnet_arxiv_1512_03385.md
+  - ../../sources/papers/vision_backbone_detection_classics.md
 related:
   - ./transformer-cv-curriculum.md
   - ../queries/robot-perception-stack-selection-loop.md
@@ -20,11 +18,6 @@ related:
   - ../concepts/deep-learning-foundations.md
   - ../methods/object-detection.md
   - ./paper-yolo-unified-realtime-detection.md
-sources:
-  - ../../sources/papers/resnet_arxiv_1512_03385.md
-  - ../../sources/papers/vision_backbone_detection_classics.md
-summary: "ResNet（arXiv:1512.03385，CVPR 2016）用残差映射与恒等捷径连接解决极深 CNN 的退化问题，使 152 层网络可训练并在 ImageNet/COCO 上成为后续视觉与机器人感知骨干的默认底座。"
-original: ../../sources/papers/resnet_arxiv_1512_03385.md
 ---
 
 # ResNet（Deep Residual Learning for Image Recognition）
@@ -51,6 +44,19 @@ original: ../../sources/papers/resnet_arxiv_1512_03385.md
 - **深度真正带来收益：** ResNet-152 在 ImageNet 上 top-5 **4.49%**（单模型），集成 **3.57%**；同一表征在 COCO 检测上 **相对提升 28%**。
 - **机器人感知间接底座：** 后续 **Faster R-CNN + ResNet-FPN**、触觉 CNN、视觉 RL 学生网络（如 ResNet 视觉编码）均建立在此表征深度之上；与 [YOLO v1](./paper-yolo-unified-realtime-detection.md) 的「实时检测」形成 **深度 vs 延迟** 互补。
 
+## 方法栈
+
+见上文 **核心结构** 与残差学习数据流；完整架构表与训练细节以原文 Table 1 为准（[参考来源](#参考来源)）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+### 源码运行时序图
+
+**不适用**：官方入口 https://github.com/KaimingHe/deep-residual-networks 经核查仅包含项目静态主页或占位说明，未提供可独立运行的训练/推理代码入口。
+
 ## 核心结构
 
 | 模块 | 作用 |
@@ -71,10 +77,6 @@ flowchart LR
   add --> relu[ReLU]
   relu --> y[输出 y]
 ```
-
-## 方法栈
-
-见上文 **核心结构** 与残差学习数据流；完整架构表与训练细节以原文 Table 1 为准（[参考来源](#参考来源)）。
 
 ## 实验与评测
 
@@ -97,11 +99,6 @@ flowchart LR
 - 相对 **plain net**：同深度残差网 **训练误差更低、验证精度更高**（34 层对比见论文 Table 2）。
 - 相对 **Highway Networks**：恒等捷径 **无门控、无额外参数**，且已验证 **100+ 层** 精度增益。
 - 相对 **VGG**：同精度下 **FLOPs 更低**（34 层 baseline 仅 VGG-19 的约 18%）。
-
-## 工程实践
-
-- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
-- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 常见误区或局限
 
