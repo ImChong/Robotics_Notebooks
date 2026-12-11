@@ -3,7 +3,7 @@ type: concept
 tags: [cad, generative-ai, hardware, design, api, manufacturing, llm, robotics]
 status: complete
 date: 2026-05-14
-updated: 2026-11-22
+updated: 2026-12-12
 related:
   - ../entities/urdf-studio.md
   - ../entities/atom01-hardware.md
@@ -22,6 +22,7 @@ related:
   - ../entities/openscad.md
   - ../entities/nvidia-usd-brep-smlib.md
   - ../entities/zero-to-cad.md
+  - ../entities/sculta.md
   - ./sim2real.md
 sources:
   - ../../sources/sites/text-to-cad-tools.md
@@ -253,6 +254,8 @@ flowchart LR
 - **误区**：用对话 CAD **替代**设计评审。早期工具更应嵌入 **PR 式审图 + 测量 + 试制** 而不是替代 sign-off。
 
 ## 关联页面
+
+- [Sculta](../entities/sculta.md)：用声明式脚本生成并验证零件网格；核心不是完整的专业 CAD 工作流。
 - [print3d v0.1.0](../entities/print3d.md) — 以 Blender 脚本或现有网格为输入，做打印检查、Bambu Studio 切片与人工复核。
 
 - [NVIDIA USD BRep / SMLib](../entities/nvidia-usd-brep-smlib.md) — 可嵌入的 NURBS B-rep 内核与 OpenUSD/网格互操作实现。
