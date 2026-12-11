@@ -2,7 +2,7 @@
 type: method
 tags: [agentic, robotics, planning]
 status: complete
-updated: 2026-12-09
+updated: 2026-12-11
 summary: "以技能契约、执行状态和限额恢复连接任务规划与机器人控制；模型提议技能，调度器和控制层分别守住执行边界。"
 sources:
   - ../../sources/papers/saycan_arxiv_2204_01691.md
@@ -84,6 +84,8 @@ SayCan 是“技能提议与可行性结合”的论文实例：对同一技能�
 可行性分数不是安全证明，规划器或调度器也不能替代实时控制与独立保护。SayCan 官方公开的是桌面仿真示例，不能当成论文中的移动操作真机栈原样复现；Nav2 文档的恢复示例也不等同于任意机器人都可安全执行的策略。本页是跨例子的编排方法，不是独立发布的软件。
 
 ## 关联页面
+
+- [Unitree RobotSkills](../entities/unitree-robotskills.md) — 用技能规程与分步脚本衔接已有控制器，分拣以实拍证据验收，真机接入仍需标定。
 
 - [MobileRUA](../entities/paper-mobilerua.md) — 把跨房间移动与双臂操作拆给目标级和运动级原语；明确区分原语运行频率与模型等待。
 - [机器人使用智能体（RUA）](../concepts/robot-use-agent.md) — RUA 决定要做什么，Harness 规定请求怎么进入执行以及失败如何返回。
