@@ -3,7 +3,7 @@ type: entity
 project_id: humanoid-world
 tags: [paper, humanoid, benchmark, loco-manipulation, sim2real, ntu]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-11
 arxiv: "2612.11498"
 project: "https://humanoidworld.github.io/"
 summary: "用 50 个实景重建和 100 个任务评估 G1 和 H2 的全身移动操作、灵巧操作以及仿真到实机迁移。"
@@ -11,6 +11,7 @@ original: ../../sources/papers/humanoid_world_arxiv_2612_11498.md
 sources:
   - ../../sources/papers/humanoid_world_arxiv_2612_11498.md
 related:
+  - ./newton-physics.md
   - ../tasks/loco-manipulation.md
   - ../methods/sim2real-transfer-workflow.md
 ---
@@ -37,14 +38,16 @@ Humanoid World 从真实空间重建仿真场景，配以可操作资产及阶�
 
 ## 核心原理
 
-用实拍图像和点云组合恢复 50 个家庭、办公、酒店等空间的几何与外观。资产经编码智能体生成、按物理属性配置及检验，覆盖刚体、铰接体、可变形物、颗粒与液体。任务库的 100 项是 40 项基础、20 项灵巧、40 项长程；论文详细定量结果仅覆盖其中子集。Humanoid Composer 把任务拆成阶段，对每阶段调用技能并检查条件，失败反馈用于回退和修改；通过的执行留下仿真示范。此数据生成环节使用仿真中的特权状态，不等于部署策略可以读取该状态。
+用实拍图像和点云组合恢复 50 个家庭、办公、酒店等空间的几何与外观。约 1,000 个可交互资产运行在 [Newton 物理引擎](./newton-physics.md) 上，涵盖刚体、铰接体、可变形物、颗粒和液体。编码智能体建立碰撞几何、关节与材料参数，再做三步验证：按实测尺寸与关节行程做几何对齐，按实测质量及参考交互校准摩擦、阻尼等参数，最后通过任务执行检查资产响应。3DGS 负责呈现外观，不能替代碰撞与接触模型。任务库的 100 项是 40 项基础、20 项灵巧、40 项长程；论文详细定量结果仅覆盖其中子集。Humanoid Composer 把任务拆成阶段，对每阶段调用技能并检查条件，失败反馈用于回退和修改；通过的执行留下仿真示范。此数据生成环节使用仿真中的特权状态，不等于部署策略可以读取该状态。
 
 ## 流程总览
 
 ```mermaid
 flowchart LR
     A["现场 LiDAR 与图像"] --> B["度量几何与 3DGS 外观"]
-    C["资产生成及物理验证"] --> D["可交互仿真场景"]
+    C["生成碰撞几何、关节与材料参数"] --> V["几何对齐、动力学校准、任务执行验证"]
+    V --> P["Newton 模拟交互与物体状态"]
+    P --> D["可交互仿真场景"]
     B --> D
     D --> E["Composer 组合技能并检查阶段谓词"]
     E --> F["仿真示范与训练"]
@@ -56,11 +59,11 @@ flowchart LR
 
 - 机构：南洋理工大学 MARS Lab、特伦托大学、Sharpa、新加坡具身人工智能中心。仿真使用配 Inspire 手的 G1 与配 Sharpa Wave 手的 H2，不把 H2 仿真任务看成 G1 实机证据。
 - 固定任务阶段、相机与低层控制版本后比较策略。如果在做[仿真到真机](../methods/sim2real-transfer-workflow.md)，同时记录路线漂移、末端接触偏差和阶段通过率，不只记录整任务结果。
-- **源码运行时序图：不适用。** 截至 2026-12-09，官网可核对论文、视频与榜单入口，未见公开可运行的训练、评测或实机部署代码；上图是论文流程而非源码调用图。
+- [Newton 上游仓库](https://github.com/newton-physics/newton)采用 Apache-2.0；该许可不能推及 Humanoid World 的训练、评测代码或资产。
 
 ### 源码运行时序图
 
-**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+**不适用**：截至 2026-12-11，[项目主页](https://humanoidworld.github.io/)仍标注 `Code Soon`，未核实可运行的 Humanoid World 官方仓库或完整资产包。上图是论文流程，不是源码调用图；本文未用 Newton 复跑基准。
 
 ## 评测与结果
 
@@ -98,6 +101,7 @@ flowchart LR
 
 ## 关联页面
 
+- [Newton 物理引擎](./newton-physics.md)
 - [人形移动操作](../tasks/loco-manipulation.md)
 - [仿真到真机迁移流程](../methods/sim2real-transfer-workflow.md)
 - [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)
