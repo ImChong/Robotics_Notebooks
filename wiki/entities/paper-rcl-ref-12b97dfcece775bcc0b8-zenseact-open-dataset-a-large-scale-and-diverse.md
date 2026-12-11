@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 venue: "ICCV 2023"
 summary: "RCL Awesome WAM 清单收录（Datasets）；细节以原文 PDF / 项目页为准。"
+original: ../../sources/papers/rcl_awesome_wam_ref_12b97dfcece775bcc0b8_zenseact-open-dataset-a-large-scale-and.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_12b97dfcece775bcc0b8_zenseact-open-dataset-a-large-scale-and.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_12b97dfcece775bcc0b8_zenseact-open-dataset-a-large-scale-and.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # Zenseact Open Dataset
@@ -41,18 +42,6 @@ Zenseact 发布的大规模欧洲多模态自动驾驶数据集（ZOD, ICCV 2023
 - 针对既往多模态数据集（KITTI、nuScenes、Waymo Open、Argoverse 2）偏重局部城市连续序列、导致样本高度相关且欧洲场景缺失的问题，ZOD Frames 用非时序精选策略覆盖比 Waymo Open 大 **9×**（75 m 半径）至 **26×**（150 m 半径）的地理区域。
 - 面向最高 133 km/h 高速驾驶需求，ZOD 将 3D 目标框人工标注距离推进至 **245 m**，同时提供 **446k** 交通标志实例（156 细粒度类别，实例数为 MTSD 的 2 倍以上）及道路语义/车道实例掩码，天然支撑远距离感知、长尾识别与多任务学习。
 - 顺着 [Awesome World-Action Models](paper-rcl-wam-robot-learning-control-survey.md)、[RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 与站内 [World Action Models（WAM）](../concepts/world-action-models.md) 页面可横向对比数据集体系。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 130/564 |
-| 分组 | Datasets |
-| 出处 | ICCV 2023 (pp. 20178–20188) |
-| 作者与机构 | Mina Alibeigi*, William Ljungbergh*, Adam Tonderski* et al. (Zenseact) |
-| 论文 | <https://openaccess.thecvf.com/content/ICCV2023/papers/Alibeigi_Zenseact_Open_Dataset_A_Large-Scale_and_Diverse_Multimodal_Dataset_for_ICCV_2023_paper.pdf> |
-| 项目页与许可 | <https://zod.zenseact.com> · CC BY-SA 4.0（支持研究与商业用途） |
-| 子类 / 象限 | 自动驾驶感知数据 · 运动预测与规划数据 · 多传感器与空间标注 · 长距离与多任务 |
 
 ## 核心机制（归纳）
 
@@ -86,6 +75,24 @@ flowchart LR
     LBL --> EVAL["远距感知 / 长尾分类 / 脱敏无损性基准测试 (CenterPoint / YOLOv7 / ResNet-50)"]
 ```
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 130/564 |
+| 分组 | Datasets |
+| 出处 | ICCV 2023 (pp. 20178–20188) |
+| 作者与机构 | Mina Alibeigi*, William Ljungbergh*, Adam Tonderski* et al. (Zenseact) |
+| 论文 | <https://openaccess.thecvf.com/content/ICCV2023/papers/Alibeigi_Zenseact_Open_Dataset_A_Large-Scale_and_Diverse_Multimodal_Dataset_for_ICCV_2023_paper.pdf> |
+| 项目页与许可 | <https://zod.zenseact.com> · CC BY-SA 4.0（支持研究与商业用途） |
+| 子类 / 象限 | 自动驾驶感知数据 · 运动预测与规划数据 · 多传感器与空间标注 · 长距离与多任务 |
+
 ## 评测与指标
 
 - **地理多样性对比（Table 1 & Sec 4.1）**：按 75 m 半径膨胀计算覆盖面积，ZOD Frames 达 **705 km²**（nuScenes `5 km²`、Argoverse 2 `17 km²`、Waymo Open `76 km²`）；按 150 m 半径计算达 **2,039 km²**（为 Waymo Open 的 **26×**），且自车最高行驶速度达 **133 km/h**。
@@ -112,7 +119,7 @@ flowchart LR
 3. **长距与长尾瓶颈**：CenterPoint 在 100–250 m 区间 `mAP` 跌破 `0.06`、近半数类别 AP 不足 `10%`，纯 LiDAR 方案在高速远距场景亟需图像-雷达前融合或时序先验。
 4. **开源与开发支持**：官网（`zod.zenseact.com`）已开放完整数据、Python devkit 与教程，且 CC BY-SA 4.0 允许初创与商业团队使用。
 
-## 常见误区
+## 常见误区与局限
 
 1. **误以为 ZOD 支持全时序 3D 跟踪评测**：当前人工标注仅落在关键帧（Sequences 仅中间帧有标注），尚不支持跨帧一致的 3D MOT 评估。
 2. **忽略 245 m 远端标注的稀疏性**：虽然标注最远达 245 m，但作者明确指出超远距离处的 3D 召回率与质量有所衰减（部分依赖 2D 框补充），且部分 Frames 缺失交通标志与 ego-road 标签。

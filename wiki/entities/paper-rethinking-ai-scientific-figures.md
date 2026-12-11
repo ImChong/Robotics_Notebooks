@@ -3,19 +3,18 @@ type: entity
 project_id: rethink-teaser-framework-figures
 tags: [paper, scientific-figures, scientific-communication, generative-ai, mllm-as-judge, research-methodology, ntu]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2611.08486"
-project: https://ntu-ai4x.github.io/Rethinking_Figures/index_en.html
+project: "https://ntu-ai4x.github.io/Rethinking_Figures/index_en.html"
 summary: "NTU 论文比较 200 篇论文 371 张引导图与框架图，并对 369 张保真通过的 AI 辅助修订进行六维模型评分：清晰度平均 +0.428，美学协调 −0.111；结论强调保真与研究者主导，评分不代表真人阅读效果。"
+original: ../../sources/papers/rethinking_figures_arxiv_2611_08486.md
+sources:
+  - ../../sources/papers/rethinking_figures_arxiv_2611_08486.md
+  - ../../sources/sites/ntu-ai4x-rethinking-figures.md
 related:
   - ../concepts/ai-auto-research.md
   - ./diagram-design.md
   - ./drawio-scientific-illustrator.md
-original:
-  - ../../sources/papers/rethinking_figures_arxiv_2611_08486.md
-sources:
-  - ../../sources/papers/rethinking_figures_arxiv_2611_08486.md
-  - ../../sources/sites/ntu-ai4x-rethinking-figures.md
 ---
 
 # Do You Miss the Nights We Spent Crafting Figures?｜生成式 AI 时代的论文引导图与框架图
@@ -39,18 +38,6 @@ sources:
 - 生成式工具可以快速增加注释、对比和布局变体，但研究图最关键的是**关系正确、信息重点明确、视觉层级一致**；只看一项综合分数会掩盖取舍。
 - 对机器人领域的系统框图、训练管线图、Sim2Real 示意图，这项研究提供**图示质量评估方法**，而不是机器人实验结果。
 - 与 [AI Auto-Research](../concepts/ai-auto-research.md) 的 S4「Tables & Figures」互补，也可对照 [Diagram Design](./diagram-design.md) 与 [Draw.io Scientific Illustrator](./drawio-scientific-illustrator.md) 等生成工具。
-
-## 核心信息
-
-| 项 | 核实内容 |
-|---|---|
-| 论文 | *Do You Miss the Nights We Spent Crafting Figures? Rethinking Teaser and Framework Figures in the Age of Generative AI* |
-| 中文标题 | 还记得那些熬夜绘图的日子吗？生成式 AI 时代重新思考论文引导图与框架图 |
-| 作者 | Xiaoqi Zhao、Youwei Pang、Kailai Zhou |
-| 机构 | 南洋理工大学（Nanyang Technological University, Singapore） |
-| 发布 | arXiv:2611.08486v1，2026-11-05；**预印本**，未据此声称顶会录用 |
-| 原文/图集 | [官方完整 HTML](https://arxiv.org/html/2611.08486v1) · [PDF](https://arxiv.org/pdf/2611.08486) · [论文配套图集](https://ntu-ai4x.github.io/Rethinking_Figures/index_en.html) |
-| 开放状态 | 逐图图集和 CSV/评分入口公开；项目主页**未列研究代码 GitHub/运行入口**（核对 2026-11-12） |
 
 ## 核心原理与方法栈
 
@@ -84,6 +71,28 @@ flowchart TD
   J --> L
   L --> M["原图—修订配对差；分组、95% 聚类 bootstrap"]
 ```
+
+## 工程实践
+
+对机器人科研论文中的 teaser、框架图、训练及部署管线建议采用**人工语义底稿 → AI 版式提案 → 保留实验数据 → 逐边关系审核 → 读者试读**。这是根据研究结果提炼的**实践建议**，论文并未对机器人或人类读者开展专门验证。
+
+**源码运行时序图：不适用。** 截至 2026-11-12 官方图集提供 CSV 和视觉证据，但没有公开可核实的训练/修订/评价可执行入口及 GitHub 仓库；不能根据文字方法虚构代码模块与调用时序。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 项 | 核实内容 |
+|---|---|
+| 论文 | *Do You Miss the Nights We Spent Crafting Figures? Rethinking Teaser and Framework Figures in the Age of Generative AI* |
+| 中文标题 | 还记得那些熬夜绘图的日子吗？生成式 AI 时代重新思考论文引导图与框架图 |
+| 作者 | Xiaoqi Zhao、Youwei Pang、Kailai Zhou |
+| 机构 | 南洋理工大学（Nanyang Technological University, Singapore） |
+| 发布 | arXiv:2611.08486v1，2026-11-05；**预印本**，未据此声称顶会录用 |
+| 原文/图集 | [官方完整 HTML](https://arxiv.org/html/2611.08486v1) · [PDF](https://arxiv.org/pdf/2611.08486) · [论文配套图集](https://ntu-ai4x.github.io/Rethinking_Figures/index_en.html) |
+| 开放状态 | 逐图图集和 CSV/评分入口公开；项目主页**未列研究代码 GitHub/运行入口**（核对 2026-11-12） |
 
 ## 实验与评测
 
@@ -120,12 +129,6 @@ flowchart TD
 | [Diagram Design](./diagram-design.md) | 代理生成可展示的 HTML/SVG 说明图 | 本文研究修订**是否更会沟通**，不是新的绘图 Skill |
 | [Draw.io Scientific Illustrator](./drawio-scientific-illustrator.md) | 可编辑科研绘图工具与逐步绘制 | 本文强调视觉优化不能改变论文实际语义 |
 | [AI Auto-Research](../concepts/ai-auto-research.md) | AI 介入科研全生命周期 | 本文深入其中“图表生成和验证”的评估取舍 |
-
-## 工程实践
-
-对机器人科研论文中的 teaser、框架图、训练及部署管线建议采用**人工语义底稿 → AI 版式提案 → 保留实验数据 → 逐边关系审核 → 读者试读**。这是根据研究结果提炼的**实践建议**，论文并未对机器人或人类读者开展专门验证。
-
-**源码运行时序图：不适用。** 截至 2026-11-12 官方图集提供 CSV 和视觉证据，但没有公开可核实的训练/修订/评价可执行入口及 GitHub 仓库；不能根据文字方法虚构代码模块与调用时序。
 
 ## 局限与风险
 

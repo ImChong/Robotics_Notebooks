@@ -1,4 +1,6 @@
 # Spatial Relationship Preserving Character Motion Adaptation
+- **核对范围：** 已抓取并通读一手项目/官方文档网页正文（https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/13_Physics-Based_Animation/Spatial_Relationship_Preserving_Character_Motion_Adaptation/Spatial_Relationship_Preserving_Character_Motion_Adaptation.html），核对主要主张、系统组成与公开说明。
+- **通读：** 已完成
 
 > 来源归档（ingest · Robot Learning Paper Notebooks 深读笔记）
 
@@ -22,4 +24,3 @@
 ## 参考来源（原始）
 
 - 深读笔记：<https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/13_Physics-Based_Animation/Spatial_Relationship_Preserving_Character_Motion_Adaptation/Spatial_Relationship_Preserving_Character_Motion_Adaptation.html>
-

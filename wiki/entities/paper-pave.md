@@ -1,17 +1,15 @@
 ---
 type: entity
 project_id: pave
-tags:
-  - paper
-  - multi-robot
-  - rl
-  - ad-hoc-cooperation
-  - eth
-  - cambridge
+tags: [paper, multi-robot, rl, ad-hoc-cooperation, eth, cambridge]
 status: complete
-updated: 2026-11-09
+updated: 2026-12-10
 arxiv: "2611.08075"
-code: https://github.com/proroklab/PAVE
+code: "https://github.com/proroklab/PAVE"
+summary: "PAVE（arXiv:2611.08075，CoRL 2026）：先行动的 leader 读取后行动 follower 的环境价值函数，用 CEM 滚动规划把环境交接成对 follower 更有利的状态，并以 KNN 分布外过滤抑制价值外推；无需联合训练，五个仿真场景 follower 成功率平均 +27.9 pp，真机 20 次 +40 pp。"
+original: ../../sources/papers/pave_arxiv_2611_08075.md
+sources:
+  - ../../sources/papers/pave_arxiv_2611_08075.md
 related:
   - ../methods/marl.md
   - ../methods/ppo.md
@@ -20,11 +18,6 @@ related:
   - ../methods/value-based-reinforcement-learning.md
   - ../concepts/sim2real.md
   - ../concepts/humanoid-multi-robot-coordination.md
-sources:
-  - ../../sources/papers/pave_arxiv_2611_08075.md
-original:
-  - ../../sources/papers/pave_arxiv_2611_08075.md
-summary: "PAVE（arXiv:2611.08075，CoRL 2026）：先行动的 leader 读取后行动 follower 的环境价值函数，用 CEM 滚动规划把环境交接成对 follower 更有利的状态，并以 KNN 分布外过滤抑制价值外推；无需联合训练，五个仿真场景 follower 成功率平均 +27.9 pp，真机 20 次 +40 pp。"
 ---
 
 # PAVE：给下一台机器人留下更好的现场（arXiv:2611.08075）
@@ -77,6 +70,31 @@ flowchart LR
 - **规划（§3，式 5–6）：** CEM 滚动时域，先验策略热启动，horizon 外用 leader 自己的 VL 估计尾部；用 horizon 末端状态代替真实终端交接状态。
 - **超参（附录 F，表 9）：** α=4，γ=0.99；horizon 20 至 40，样本 100 至 500，迭代 4 至 10，各场景不同。
 
+## 工程实践
+
+- **代码（README，静态读、未运行）：** MIT 协议，Python 3.13 + uv；`bash reproduce.sh --from ood` 从随附 checkpoint 复现论文评测；目录含环境、PPO 训练、CEM 规划器、各场景配置与论文脚本。官方仓库：[proroklab/PAVE](https://github.com/proroklab/PAVE)。
+- **前提条件：** 双方须共享同一环境状态表征 w；follower 需愿意导出 critic 并提供训练状态样本用于计算 τ、d_max（§3、§6）。
+- **仿真器与策略规模：** 仿真环境为作者自写的 numpy 环境；所有策略为 SB3 MlpPolicy 两层 64 单元（附录 C、D），与真实感知管线、高维视觉输入相距甚远（我的判断）。
+- **策略筛选：** 个体成功率低于 70% 的策略被剔除，作者称对所有基线统一应用（附录 D）。
+- **与相邻方法：** 在线规划部分属于带价值函数尾部估计的采样式 MPC，参见 [模型预测控制](../methods/model-predictive-control.md) 与 [基于模型的强化学习](../methods/model-based-rl.md)。
+
+### 源码运行时序图
+
+官方仓库 `proroklab/PAVE` 提供基准运行与评测脚本 `src/critic_sharing/cli/eval/pipeline.py`、`src/critic_sharing/cli/deploy.py` 与 `evaluations/paper/alpha_sweep/run.py`（检出入口符号 `EvalScenarioAdapter, deploy_household, alpha_dir`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as src/critic_sharing/cli/eval/pipeline.py
+    participant HARN as src/critic_sharing/cli/deploy.py
+    participant AGT as evaluations/paper/alpha_sweep/run.py
+    participant MET as numpy
+    RUN->>HARN: Load benchmark manifest and task suite via deploy_household
+    HARN->>AGT: Dispatch task observation and query EvalScenarioAdapter
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
+
 ## 实验与结果
 
 | 场景（§4，表 1） | follower 成功率 Naive → PAVE（表 2） | 备注 |
@@ -113,14 +131,6 @@ flowchart LR
 | 特权微调（FT，本文基线） | — | 用 follower 回报微调 leader，需联合交互数据与部署前训练；表 2 中三场景不如或持平 PAVE、两场景优于 PAVE |
 
 在线规划部分本身属于带价值函数尾部估计的采样式 MPC（见 [模型预测控制](../methods/model-predictive-control.md)），新意在于把**另一个智能体的价值函数**作为规划目标的一项。
-
-## 工程实践
-
-- **代码（README，静态读、未运行）：** MIT 协议，Python 3.13 + uv；`bash reproduce.sh --from ood` 从随附 checkpoint 复现论文评测；目录含环境、PPO 训练、CEM 规划器、各场景配置与论文脚本。官方仓库：[proroklab/PAVE](https://github.com/proroklab/PAVE)。
-- **前提条件：** 双方须共享同一环境状态表征 w；follower 需愿意导出 critic 并提供训练状态样本用于计算 τ、d_max（§3、§6）。
-- **仿真器与策略规模：** 仿真环境为作者自写的 numpy 环境；所有策略为 SB3 MlpPolicy 两层 64 单元（附录 C、D），与真实感知管线、高维视觉输入相距甚远（我的判断）。
-- **策略筛选：** 个体成功率低于 70% 的策略被剔除，作者称对所有基线统一应用（附录 D）。
-- **与相邻方法：** 在线规划部分属于带价值函数尾部估计的采样式 MPC，参见 [模型预测控制](../methods/model-predictive-control.md) 与 [基于模型的强化学习](../methods/model-based-rl.md)。
 
 ## 局限
 

@@ -1,17 +1,14 @@
 ---
 type: entity
 project_id: quadruped-pentarotor-four-bar-leg
-tags:
-  - paper
-  - quadruped
-  - kinematics
-  - closed-chain
-  - multimodal
-  - aerial-ground
-  - iit-palakkad
+tags: [paper, quadruped, kinematics, closed-chain, multimodal, aerial-ground, iit-palakkad]
 status: complete
-updated: 2026-11-09
+updated: 2026-12-10
 arxiv: "2611.07470"
+summary: "Quadruped-Pentarotor 双闭环四杆腿（arXiv:2611.07470）：IIT Palakkad 为四足—五旋翼可变形机器人设计 3 自由度双闭环四杆腿，推导运动学、雅可比与奇异性，并在单腿台架上演示椭圆步态与四阶段变形；全文只做运动学，不含动力学与整机实验。"
+original: ../../sources/papers/quadruped-pentarotor-four-bar-leg_arxiv_2611_07470.md
+sources:
+  - ../../sources/papers/quadruped-pentarotor-four-bar-leg_arxiv_2611_07470.md
 related:
   - ../tasks/hybrid-locomotion.md
   - ../tasks/locomotion.md
@@ -20,11 +17,6 @@ related:
   - ../concepts/kinematic-vs-dynamic-feasibility.md
   - ../entities/paper-aerial-manipulator-nonlinear-control.md
   - ../entities/paper-aerial-aquatic-remora-hitchhiking-robot.md
-original:
-  - ../../sources/papers/quadruped-pentarotor-four-bar-leg_arxiv_2611_07470.md
-sources:
-  - ../../sources/papers/quadruped-pentarotor-four-bar-leg_arxiv_2611_07470.md
-summary: "Quadruped-Pentarotor 双闭环四杆腿（arXiv:2611.07470）：IIT Palakkad 为四足—五旋翼可变形机器人设计 3 自由度双闭环四杆腿，推导运动学、雅可比与奇异性，并在单腿台架上演示椭圆步态与四阶段变形；全文只做运动学，不含动力学与整机实验。"
 ---
 
 # Quadruped-Pentarotor 双闭环四杆腿（arXiv:2611.07470）
@@ -84,6 +76,16 @@ flowchart TD
 | 奇异性 | 回路：a2 − a3 或 a7 − a8 为 π 的整数倍即 EF-FG 或 AD-DC 共线；整腿：σmin（0.03 至 0.1） | 式 45、图 21、22 |
 | 步态 | 椭圆参数曲线 150 点，最近点 + PCHIP 贴到点云 | 式 46、47，第 6.2 节 |
 
+## 工程实践
+
+- 若要复现：论文给出表 1 至表 6 的 DH、表 2 与附录 B 的全部杆长、式 24 与附录 A 的闭环闭式解，原则上可自行写 MATLAB 或 Python 复现，但未提供代码（推测：附录 C、D 的长表达式手抄易错，建议用符号工具生成）。
+- 选择杆长时作者靠“非 Grashof + 曲柄驱动 + 几何限位”避免 toggle 锁死（第 5.3 节）；部署时应把轨迹中心放在 σmin 较大的区域，论文的 trot 抖动现象即是反例（第 6.2 节）。
+- 做 RL 时若把关节空间当动作空间，需要处理 θ3 由 a6 与 θ2 经闭环耦合这一点（式 33、36 至 41）；这是本页的建议，论文没有涉及学习。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验与评测（全部为单腿台架，定性）
 
 - **工作空间：** θ2 与 θ3 按 0.5° 分辨率扫描，A-B-C 段 θ2 为 170° 到 340°、θ3 为 114° 到 29°（图 18）。硬件上让足端走边界，图 26 的叠加轮廓为人工逐帧跟踪，作者承认含噪声（第 6.1 节）。
@@ -106,12 +108,6 @@ flowchart TD
 论文第 1 节把地面 / 空中多模态机器人的已有工作概括为以「轮 + 旋翼」为主（如引言中带 UGV 模式的 M4 机器人），认为「腿 + 旋翼」较少，本文定位为该方向的第一阶段。论文没有与其他腿构型或多模态平台做数值或实验对比，「膝电机靠近机身更稳定」也只是设计论证（第 3.4.1 节）。
 
 本 wiki 中可对照阅读的是 [人形并联关节运动学](../concepts/humanoid-parallel-joint-kinematics.md)：两者都要把闭链驱动量映射到等效开链关节；跨介质 / 空中平台的其他路线见 [空水两栖仿生机器人](./paper-aerial-aquatic-remora-hitchhiking-robot.md) 与 [Aerial Manipulator Nonlinear Control](./paper-aerial-manipulator-nonlinear-control.md)，论文未与它们比较。
-
-## 工程实践
-
-- 若要复现：论文给出表 1 至表 6 的 DH、表 2 与附录 B 的全部杆长、式 24 与附录 A 的闭环闭式解，原则上可自行写 MATLAB 或 Python 复现，但未提供代码（推测：附录 C、D 的长表达式手抄易错，建议用符号工具生成）。
-- 选择杆长时作者靠“非 Grashof + 曲柄驱动 + 几何限位”避免 toggle 锁死（第 5.3 节）；部署时应把轨迹中心放在 σmin 较大的区域，论文的 trot 抖动现象即是反例（第 6.2 节）。
-- 做 RL 时若把关节空间当动作空间，需要处理 θ3 由 a6 与 θ2 经闭环耦合这一点（式 33、36 至 41）；这是本页的建议，论文没有涉及学习。
 
 ## 局限
 

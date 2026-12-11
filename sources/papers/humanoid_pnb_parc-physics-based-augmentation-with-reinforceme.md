@@ -1,4 +1,6 @@
 # [PARC: Physics-based Augmentation with Reinforcement Learning for Character Controllers](https://michaelx.io/parc/index.html)
+- **核对范围：** 已抓取并通读一手项目/官方文档网页正文（https://michaelx.io/parc/index.html），核对主要主张、系统组成与公开说明。
+- **通读：** 已完成
 
 > 来源归档（ingest · Robot Learning Paper Notebooks progress 待深读）
 
@@ -23,4 +25,3 @@
 ## 参考来源（原始）
 
 - [Robot Learning Paper Notebooks · PROGRESS.md](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/papers/PROGRESS.md)
-

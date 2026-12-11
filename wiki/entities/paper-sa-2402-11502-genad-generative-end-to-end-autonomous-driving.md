@@ -2,11 +2,16 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2402.11502"
 venue: "arXiv 2024"
-code: https://github.com/wzzheng/GenAD
+code: "https://github.com/wzzheng/GenAD"
 summary: "Generative end-to-end autonomous driving."
+original: ../../sources/papers/sun_awesome_wm_2402_11502_genad-generative-end-to-end-autonomous-d.md
+sources:
+  - ../../sources/papers/sun_awesome_wm_2402_11502_genad-generative-end-to-end-autonomous-d.md
+  - ../../sources/papers/sun_awesome_wm_catalog.md
+  - ../../sources/repos/awesome-world-models.md
 related:
   - ../entities/awesome-world-models.md
   - ../overview/sun-awesome-wm-technology-map.md
@@ -14,10 +19,6 @@ related:
   - ../methods/model-based-rl.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/sun_awesome_wm_2402_11502_genad-generative-end-to-end-autonomous-d.md
-  - ../../sources/papers/sun_awesome_wm_catalog.md
-  - ../../sources/repos/awesome-world-models.md
 ---
 
 # GenAD: Generative End-to-End Autonomous Driving（arXiv:2402.11502）
@@ -65,6 +66,33 @@ flowchart TD
 
 图依据：论文 §3.1 实例中心场景表示、§3.2 轨迹先验建模、§3.3 隐空间未来轨迹生成、§3.4 训练目标（KL 分布匹配）与 Fig. 2 / Fig. 3。
 
+## 核心机制（归纳）
+
+### 策展导读要点
+
+Generative end-to-end autonomous driving.
+
+本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
+
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `wzzheng/GenAD` 提供基准运行与评测脚本 `tools/dist_train_multi_nodes.sh`、`closed-loop/mmcv/runner/hooks/evaluation.py` 与 `closed-loop/adzoo/vad/multi_node_train.sh`（检出入口符号 `EvalHook`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as tools/dist_train_multi_nodes.sh
+    participant HARN as closed-loop/mmcv/runner/hooks/evaluation.py
+    participant AGT as closed-loop/adzoo/vad/multi_node_train.sh
+    participant MET as torch
+    RUN->>HARN: Load benchmark manifest and task suite via run
+    HARN->>AGT: Dispatch task observation and query EvalHook
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -74,14 +102,6 @@ flowchart TD
 | 出处 | arXiv 2024 |
 | 论文 | <https://arxiv.org/abs/2402.11502> |
 | 代码/项目 | <https://github.com/wzzheng/GenAD> |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-Generative end-to-end autonomous driving.
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
 
 ## 评测与指标
 
@@ -103,7 +123,7 @@ Generative end-to-end autonomous driving.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

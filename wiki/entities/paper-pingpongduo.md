@@ -1,12 +1,14 @@
 ---
 type: entity
+project_id: pingpongduo
 tags: [paper, humanoid, table-tennis, multi-robot-coordination, rl, motion-tracking, sim2real, unitree-g1, archon-robotics, hku, shanghai-innovation-institute, nvidia]
 status: complete
-updated: 2026-11-21
-project_id: pingpongduo
+updated: 2026-12-10
 arxiv: "2610.20579"
-project: https://www.archon.tech/research/PingpongDuo
-original:
+project: "https://www.archon.tech/research/PingpongDuo"
+summary: "PingpongDuo（arXiv:2610.20579）：双台 Unitree G1 乒乓球双打；团队层风险过滤站位 + 步法/击球分层技能 + 球拍臂残差；仿真回球成功率较 SOTA +13.2%；真机连续 10+ 次交替击球；未开源。"
+original: ../../sources/papers/pingpongduo_arxiv_2610_20579.md
+sources:
   - ../../sources/papers/pingpongduo_arxiv_2610_20579.md
 related:
   - ./archon-robotics.md
@@ -15,9 +17,6 @@ related:
   - ../queries/table-tennis-hierarchical-skill-learning-guide.md
   - ../concepts/humanoid-multi-robot-coordination.md
   - ../concepts/sim2real.md
-sources:
-  - ../../sources/papers/pingpongduo_arxiv_2610_20579.md
-summary: "PingpongDuo（arXiv:2610.20579）：双台 Unitree G1 乒乓球双打；团队层风险过滤站位 + 步法/击球分层技能 + 球拍臂残差；仿真回球成功率较 SOTA +13.2%；真机连续 10+ 次交替击球；未开源。"
 ---
 
 # PingpongDuo：人形乒乓球双打与安全团队协同
@@ -44,15 +43,6 @@ summary: "PingpongDuo（arXiv:2610.20579）：双台 Unitree G1 乒乓球双打�
 - **双打比单打难一个量级：** 两台机器人共享窄桌旁的工作区，击球必须严格交替，任何一方抢位都会造成碰撞或漏击。
 - **快速移动与精准击球存在耦合：** 步法后身体残余运动会让击球精度下降，本文用球拍臂残差在击球阶段修正，而不是只靠加强步法。
 - **对多机协同有参考价值：** 论文用「风险估计 + 角色加权过滤」处理团队安全，而不是把全部规则写死在规划里，适合作为人形多机协作的小型基准。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 上海创智学院（Shanghai Innovation Institute）；源策未来（Archon Robotics）；香港大学（HKU）；英伟达（NVIDIA） |
-| **平台** | 双台 Unitree G1（29 DoF）；仿真 Isaac Lab，控制 50 Hz |
-| **数据 / 参考** | 人类双打的步法动作采集作为运动参考；球飞行与接触参数用真实测量标定的仿真器 |
-| **开源** | **未开源**（截至 2026-10-15）：项目页仅列论文 PDF、视频与网页交互回放，无代码链接；论文未声明代码发布 |
 
 ## 核心原理
 
@@ -92,6 +82,19 @@ flowchart TB
 | 标定 | 球-台接触与空气阻力需用动捕标定；论文先做 drop 与斜撞测量再网格搜索 |
 | 源码运行时序图 | **不适用**（论文未公开可运行代码，无法对齐仓库入口） |
 | 开源状态 | 未开源（2026-10-15 核查：项目页与论文均无代码链接） |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 上海创智学院（Shanghai Innovation Institute）；源策未来（Archon Robotics）；香港大学（HKU）；英伟达（NVIDIA） |
+| **平台** | 双台 Unitree G1（29 DoF）；仿真 Isaac Lab，控制 50 Hz |
+| **数据 / 参考** | 人类双打的步法动作采集作为运动参考；球飞行与接触参数用真实测量标定的仿真器 |
+| **开源** | **未开源**（截至 2026-10-15）：项目页仅列论文 PDF、视频与网页交互回放，无代码链接；论文未声明代码发布 |
 
 ## 实验与评测
 

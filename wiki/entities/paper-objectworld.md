@@ -1,18 +1,14 @@
 ---
 type: entity
 project_id: objectworld
-tags:
-  - paper
-  - world-model
-  - object-flow
-  - dataset
-  - manipulation
-  - nus
-  - roboscience
+tags: [paper, world-model, object-flow, dataset, manipulation, nus, roboscience]
 status: complete
-updated: 2026-11-11
+updated: 2026-12-10
 arxiv: "2611.11085"
+summary: "ObjectWorld（arXiv:2611.11085）：提出 3D 全物体流（对含遮挡面的完整物体表面给出稠密 3D 轨迹），自动标注 755.6 h 真实视频并与 454.5 h 仿真合成 1210.1 h 数据集，训练图像+语言条件的流预测模型，再用局部块拟合优化转成末端轨迹；执行实验样本小，真实各任务 5 次。"
 original: ../../sources/papers/objectworld_arxiv_2611_11085.md
+sources:
+  - ../../sources/papers/objectworld_arxiv_2611_11085.md
 related:
   - ../concepts/functional-taxonomy-world-models.md
   - ../concepts/video-as-simulation.md
@@ -24,9 +20,6 @@ related:
   - ../entities/paper-sam3.md
   - ../entities/libero-benchmark.md
   - ../entities/paper-aff-1804-02748-scaling-egocentric-vision-the-epic-kitchens-dataset.md
-sources:
-  - ../../sources/papers/objectworld_arxiv_2611_11085.md
-summary: "ObjectWorld（arXiv:2611.11085）：提出 3D 全物体流（对含遮挡面的完整物体表面给出稠密 3D 轨迹），自动标注 755.6 h 真实视频并与 454.5 h 仿真合成 1210.1 h 数据集，训练图像+语言条件的流预测模型，再用局部块拟合优化转成末端轨迹；执行实验样本小，真实各任务 5 次。"
 ---
 
 # ObjectWorld：3D 全物体流数据集与以物体为中心的世界模型（arXiv:2611.11085）
@@ -87,6 +80,18 @@ flowchart LR
 
 **执行（第 III-D 节）。** 抓取模块给初始末端位姿与接触区（平行夹爪用采样式抓取，灵巧手用 T(R,O) Grasp）；仅对接触块假设局部刚性，逐步做 Huber 鲁棒对齐得到末端位姿序列。
 
+## 工程实践
+
+- **复现路径：** 论文与项目页都未给代码入口，本页无法给出运行步骤。若自行搭管线，所用组件全部是已公开的第三方模型（Gemini 2.5 Pro、Track4World、Depth Anything 3、SeC、SAM 3D、Any6D、FoundationPose、SAM2、GeoCalib），其中 SAM 3 系列可参考 [SAM 3 页](../entities/paper-sam3.md)。
+- **算力与时延：** 训练 3 个 epoch、8×A100、全局 batch 64（附录 C-C）；标注约 35.6 s / 3 秒片段（本地 GPU 阶段，表 II）；5 步生成约 1.08 s / 条轨迹（单 A100，附录 C-D），执行用 5 步、评估用 1 步。论文没有描述执行中根据新观测重新预测流，按文中描述是一次预测后整段转成末端轨迹（推断：开环，未见闭环重规划）。
+- **使用数据时的实操要点：** 论文自己的做法是只用 Golden 子集（288.7 h，约占真实标注的 38%）训练主模型；Silver 的 precision 仅 65.0%，若直接全量使用要预期噪声更大（第 IV-B 节，图 4）。
+- **输入依赖：** 推理需要首帧深度（RGB-D）、SAM2 掩码、SAM 3D 重建与 Any6D 初始位姿（第 III-C-a 节），即预测前就串了多个重模型，任一环失败会带入后续。
+- **执行接口前提：** 抓取由独立模块提供，且各方法共用同一抓取与流到动作优化流程，预抓取阶段被标准化（第 IV-E 节）；所以执行表比的是「后抓取阶段」的流质量，不是端到端策略。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 数据集速查（规模 / 模态 / 许可证 / 重定向就绪度）
 
 | 维度 | 内容 |
@@ -97,7 +102,6 @@ flowchart LR
 | 重定向就绪度 | 流以物体为中心、与机器人形态无关，不含机器人动作标签，不能直接作行为克隆的训练输入；需经抓取模块 + 局部块拟合（Huber / Kabsch）适配为末端轨迹，论文演示了平行夹爪与灵巧手两种执行器（第 III-D 节） |
 
 ## 关键结果（第 IV 节、附录 D）
-
 
 | 研究 | 论文数字 |
 |------|----------|
@@ -112,14 +116,6 @@ flowchart LR
 | C2 真实执行（表 VII，各 5 次） | Banana / Water / Flashlight / Cabbage：Ours 4/5、4/5、5/5、5/5；Dream2Flow 2/5、3/5、5/5、4/5 |
 | 附录 D（表 X，2,048 样本） | 去 VLM：末帧 EPE 12.69→16.90 cm；物体场景分开编码：13.46 cm |
 
-## 工程实践
-
-- **复现路径：** 论文与项目页都未给代码入口，本页无法给出运行步骤。若自行搭管线，所用组件全部是已公开的第三方模型（Gemini 2.5 Pro、Track4World、Depth Anything 3、SeC、SAM 3D、Any6D、FoundationPose、SAM2、GeoCalib），其中 SAM 3 系列可参考 [SAM 3 页](../entities/paper-sam3.md)。
-- **算力与时延：** 训练 3 个 epoch、8×A100、全局 batch 64（附录 C-C）；标注约 35.6 s / 3 秒片段（本地 GPU 阶段，表 II）；5 步生成约 1.08 s / 条轨迹（单 A100，附录 C-D），执行用 5 步、评估用 1 步。论文没有描述执行中根据新观测重新预测流，按文中描述是一次预测后整段转成末端轨迹（推断：开环，未见闭环重规划）。
-- **使用数据时的实操要点：** 论文自己的做法是只用 Golden 子集（288.7 h，约占真实标注的 38%）训练主模型；Silver 的 precision 仅 65.0%，若直接全量使用要预期噪声更大（第 IV-B 节，图 4）。
-- **输入依赖：** 推理需要首帧深度（RGB-D）、SAM2 掩码、SAM 3D 重建与 Any6D 初始位姿（第 III-C-a 节），即预测前就串了多个重模型，任一环失败会带入后续。
-- **执行接口前提：** 抓取由独立模块提供，且各方法共用同一抓取与流到动作优化流程，预抓取阶段被标准化（第 IV-E 节）；所以执行表比的是「后抓取阶段」的流质量，不是端到端策略。
-
 ## 与文章说法的核对
 
 文章（公众号《机器人动作块太长，什么时候该重新规划？》2026-11-11，第 33 条）原话：「以完整物体三维流描述刚体和形变物体运动，包含不可见部分，再连接到机器人控制。真实与仿真数据共同扩量；自动标注的几何质量仍是使用这类数据的关键条件。」
@@ -133,6 +129,23 @@ flowchart LR
 | 自动标注的几何质量是关键条件 | 与论文一致且论文有直接证据：只用 Golden 训练（保留约 38%），Silver precision 65.0%；管线在仿真真值上 EPE/D 26.11%、对 Golden 与被拒样本的流误差 16.29%D vs 35.49%D（第 IV-B 节）。这是文章的合理读法，但不是论文的一条独立结论句 |
 
 文章未提的点：执行基线在仿真（TraceGen、ObjectForesight）与真实（Dream2Flow）不同；项目页写「29/30 仿真」「13/15 真实（对照 10/15）」，与论文表 VI（4 任务共 39/40）、表 VII（4 任务共 18/20，对照 14/20）口径不同，项目页数字大概是子集（推测：真实去掉灵巧手 cabbage，仿真去掉某一任务），论文未说明。
+
+## 与其他工作对比
+
+| 工作 | 关注点 | 与本文的区别 |
+|------|--------|--------------|
+| [Dream2Flow](./paper-rcl-2512-24766-dream2flow-bridging-video-generation-and-open-wo.md) | 从生成的人类交互视频提取 3D 物体轨迹，再用优化或 RL 让机器人复现 | 同样以物体运动为接口；本文直接从「首帧 RGB-D + 语言」预测含遮挡面的全物体流，真实执行表中作为基线（表 VII） |
+| [Track4World](./paper-track4world.md) | 前馈估计全像素世界系稠密 3D 轨迹 | 本文标注管线用它估相机与点云，但其流只覆盖可见区域；整物体流把隐藏面覆盖从 9.8% 提到 26.6%（表 III） |
+| [AgiBot World Colosseo](./paper-sa-2503-06669-agibot-world-colosseo-a-large-scale-manipulation.md) | 大规模真机操作数据 + 通才策略 | 本文把 AgiBot World 视频重新标成物体流（占真实部分 95% 以上），丢弃机器人动作，换取跨本体的物体中心监督 |
+
+## 结论
+
+**ObjectWorld 证明了「只用 RGB 视频自动标注 3D 全物体流」可以扩到千小时量级，并让物体流预测与执行优于既有流基线，但增益主要来自仿真数据，执行证据样本很小。**
+
+1. 质量门是数据可用的关键：Golden precision 93.3%、Silver 65.0%，主模型只用 Golden（图 4）。
+2. 流预测末帧 EPE 11.17 cm，优于 ObjectForesight 21.18、TraceGen 26.43 cm（表 IV a）。
+3. 数据缩放中仿真贡献大于真实：仿真 0%→100% 使末帧 EPE 18.81→13.01，真实 0%→100% 为 14.14→13.01（图 6）。
+4. 局限：真实视频无流真值、真实标注只支持刚体、执行实验真实每任务 5 次且为开环，代码与数据未见发布。
 
 ## 局限
 
@@ -152,23 +165,6 @@ flowchart LR
 - 语言条件的作用只在 final EPE 上相差 0.75 cm（表 V），整体收益小于视觉语言 / 场景几何带来的差距（表 X）。
 - 本文类型：数据集 + 方法综合论文；数据是否公开未核实，因此「数据集」这一贡献目前无法被外部使用或复核。
 - 未涉及：多物体交互、长时程任务、遮挡下的重建失败率、闭环重规划。
-
-## 与其他工作对比
-
-| 工作 | 关注点 | 与本文的区别 |
-|------|--------|--------------|
-| [Dream2Flow](./paper-rcl-2512-24766-dream2flow-bridging-video-generation-and-open-wo.md) | 从生成的人类交互视频提取 3D 物体轨迹，再用优化或 RL 让机器人复现 | 同样以物体运动为接口；本文直接从「首帧 RGB-D + 语言」预测含遮挡面的全物体流，真实执行表中作为基线（表 VII） |
-| [Track4World](./paper-track4world.md) | 前馈估计全像素世界系稠密 3D 轨迹 | 本文标注管线用它估相机与点云，但其流只覆盖可见区域；整物体流把隐藏面覆盖从 9.8% 提到 26.6%（表 III） |
-| [AgiBot World Colosseo](./paper-sa-2503-06669-agibot-world-colosseo-a-large-scale-manipulation.md) | 大规模真机操作数据 + 通才策略 | 本文把 AgiBot World 视频重新标成物体流（占真实部分 95% 以上），丢弃机器人动作，换取跨本体的物体中心监督 |
-
-## 结论
-
-**ObjectWorld 证明了「只用 RGB 视频自动标注 3D 全物体流」可以扩到千小时量级，并让物体流预测与执行优于既有流基线，但增益主要来自仿真数据，执行证据样本很小。**
-
-1. 质量门是数据可用的关键：Golden precision 93.3%、Silver 65.0%，主模型只用 Golden（图 4）。
-2. 流预测末帧 EPE 11.17 cm，优于 ObjectForesight 21.18、TraceGen 26.43 cm（表 IV a）。
-3. 数据缩放中仿真贡献大于真实：仿真 0%→100% 使末帧 EPE 18.81→13.01，真实 0%→100% 为 14.14→13.01（图 6）。
-4. 局限：真实视频无流真值、真实标注只支持刚体、执行实验真实每任务 5 次且为开环，代码与数据未见发布。
 
 ## 关联页面
 

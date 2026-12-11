@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 venue: "Transactions on Machine Learning Research"
 summary: "提出按模态（文本/图像/语音）解耦所有非嵌入 Transformer 参数并保留全局自注意力的稀疏架构 MoT，在等 FLOPs 下将 Chameleon/Transfusion 预训练算力开销降为 33%–55.8%、墙钟时间降为 47.2%–75.6%（TMLR 2025）。"
+original: ../../sources/papers/rcl_awesome_wam_ref_c3cbdc6867eb310bf60b_mixture-of-transformers-a-sparse-and-sca.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_c3cbdc6867eb310bf60b_mixture-of-transformers-a-sparse-and-sca.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_c3cbdc6867eb310bf60b_mixture-of-transformers-a-sparse-and-sca.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # Mixture-of-Transformers
@@ -42,18 +43,6 @@ sources:
 - **直击早期融合多模态模型的模态冲突与扩展瓶颈**：原文 PCA 潜空间分析显示，即便稠密多模态模型以统一离散 token 处理图文音，各模态在潜空间中仍自然聚类成不同区域并存在优化冲突；简单引入学习路由 `MoE-4x` 易导致负载不均、分布漂移退化与墙钟时间变慢（图像训练慢 1.7×）。
 - **兼顾统一自回归与混合目标（AR + Diffusion）**：MoT 既可直接作为 Chameleon（全离散自回归）及三模态（文本+图像+语音）底座的即插即用替代，又能在 Transfusion（文本自回归 + 图像连续潜块扩散）下以一半 FLOPs 让 760M MoT 超越 1.4B 稠密基线。
 - **为 WAM / VLA 多模态底座提供低通信开销设计参考**：对于需要同时处理视觉观察、语言指令与连续/离散动作流的世界–动作模型，MoT 证明了「模态专用权重 + 全局注意力」的范式，相关条目见 [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 与 [World Action Models（WAM）](../concepts/world-action-models.md)。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 079/564 |
-| 分组 | Components of WAMs |
-| 作者与机构 | Weixin Liang*（Stanford University）、Lili Yu†、Liang Luo†、Srinivasan Iyer、Ning Dong、Chunting Zhou、Gargi Ghosh、Mike Lewis、Wen-tau Yih、Luke Zettlemoyer、Xi Victoria Lin（AI at Meta） |
-| 出处 | Transactions on Machine Learning Research (TMLR, 04/2025) · `arXiv:2411.04996v2` |
-| 论文 | <https://openreview.net/forum?id=Nu6N69i8SB> |
-| 官方代码 | <https://github.com/facebookresearch/Mixture-of-Transformers> |
-| 子类 / 象限 | Language & vision-language backbones · 语言与VLM Backbone · 已开源（Playbook） |
 
 ## 核心机制（归纳）
 
@@ -90,6 +79,37 @@ flowchart LR
     ATTN -->|"按模态拆分输出"| POST["模态专用 W_O^m + LayerNorm^m + FFN^m"]
     POST -->|"Chameleon: AR 预测 / Transfusion: AR+Diffusion"| OUT["多模态联合生成输出"]
 ```
+
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `facebookresearch/Mixture-of-Transformers` 提供模型推理/评测/部署入口 `src/utils.py`、`src/simple_ModalityUntiedAttention.py` 与 `src/simple_ModalityUntiedFeedForward.py`（代码检出 `FeedForward, Attention, TransformerBlock`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as src/utils.py
+    participant SRV as src/simple_ModalityUntiedAttention.py
+    participant MOD as src/simple_ModalityUntiedFeedForward.py
+    participant ROB as torch
+    CLI->>SRV: Start policy runner via merge_modalities
+    ROB->>SRV: Send multi-view image, state, and task instruction
+    SRV->>MOD: Forward world/action model FeedForward
+    MOD-->>ROB: Return denoised / decoded action chunk for closed-loop step
+```
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 079/564 |
+| 分组 | Components of WAMs |
+| 作者与机构 | Weixin Liang*（Stanford University）、Lili Yu†、Liang Luo†、Srinivasan Iyer、Ning Dong、Chunting Zhou、Gargi Ghosh、Mike Lewis、Wen-tau Yih、Luke Zettlemoyer、Xi Victoria Lin（AI at Meta） |
+| 出处 | Transactions on Machine Learning Research (TMLR, 04/2025) · `arXiv:2411.04996v2` |
+| 论文 | <https://openreview.net/forum?id=Nu6N69i8SB> |
+| 官方代码 | <https://github.com/facebookresearch/Mixture-of-Transformers> |
+| 子类 / 象限 | Language & vision-language backbones · 语言与VLM Backbone · 已开源（Playbook） |
 
 ## 评测与指标
 

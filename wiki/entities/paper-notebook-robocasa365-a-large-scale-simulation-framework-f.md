@@ -3,14 +3,14 @@ type: entity
 tags: [paper, humanoid-paper-notebooks, simulation, benchmark]
 status: complete
 updated: 2026-12-10
-original: ../../sources/papers/humanoid_pnb_robocasa365.md
 arxiv: "2603.04356"
+summary: "RoboCasa365 是一个面向通才机器人训练与评测的大规模仿真框架，在已有 RoboCasa 基础上大幅扩展资产、环境、任务与数据集。它包含 365 个日常任务、2500 个多样厨房场景、600+ 小时人类演示与额外 1600 小时合成演示，并提供系统化基准用于训练与评测通才机器人模型。框架支持多种形态的移动操作机器人——单臂移动平台、人形机器人、带臂四足——并面向多任务学习、机器人基础模型训练、终身学习等不同问题设定提供系统化评测。"
+original: ../../sources/papers/humanoid_pnb_robocasa365.md
+sources:
+  - ../../sources/papers/humanoid_pnb_robocasa365.md
 related:
   - ../overview/paper-notebook-category-11-simulation-benchmark.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_robocasa365.md
-summary: "RoboCasa365 是一个面向通才机器人训练与评测的大规模仿真框架，在已有 RoboCasa 基础上大幅扩展资产、环境、任务与数据集。它包含 365 个日常任务、2500 个多样厨房场景、600+ 小时人类演示与额外 1600 小时合成演示，并提供系统化基准用于训练与评测通才机器人模型。框架支持多种形态的移动操作机器人——单臂移动平台、人形机器人、带臂四足——并面向多任务学习、机器人基础模型训练、终身学习等不同问题设定提供系统化评测。"
 ---
 
 # RoboCasa365
@@ -62,12 +62,6 @@ flowchart TD
 
 图依据：论文 §3（3.1 资产、3.2 场景、3.3 任务、3.4 数据集，Fig. 2 / Fig. 3）与 §4 实验划分
 
-## 解决什么问题
-
-训练**通才机器人**缺**足够大、足够系统**的仿真与基准： - 任务/场景/数据规模不足； - 缺**跨形态**（含人形）统一平台； - 缺面向**基础模型/终身学习**的系统化评测设定。
-
-RoboCasa365 要：一个**大规模、多形态、系统化**的训练与评测框架。
-
 ## 核心机制
 
 1. **大规模扩展 RoboCasa**：365 任务、2500 场景、600h+1600h 演示；
@@ -76,6 +70,20 @@ RoboCasa365 要：一个**大规模、多形态、系统化**的训练与评测�
 4. **通才机器人训练/评测平台**。
 
 方法拆解（深读笔记小节）：在 RoboCasa 上大规模扩展；多形态支持；系统化基准与问题设定；🧭 整体流程（mermaid）。
+
+## 工程实践
+
+- 可围绕三类标准化评测协议使用 RoboCasa365：300 个预训练任务的 100 条/任务遥操作数据 + MimicGen 10k 合成演示用于基础模型预训练，50 个目标任务 × 500 条演示用于微调与终身学习评估，并在单臂移动平台、人形及带臂四足多形态上统一评测。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+训练**通才机器人**缺**足够大、足够系统**的仿真与基准： - 任务/场景/数据规模不足； - 缺**跨形态**（含人形）统一平台； - 缺面向**基础模型/终身学习**的系统化评测设定。
+
+RoboCasa365 要：一个**大规模、多形态、系统化**的训练与评测框架。
 
 ## 核心信息
 
@@ -103,15 +111,15 @@ RoboCasa365 要：一个**大规模、多形态、系统化**的训练与评测�
 - 与本仓 11_Simulation_Benchmark 下的 RoboCasa、ManiSkill-HAB、BiGym 一脉相承，差别在规模与跨形态覆盖，而不在评测哲学。
 - 本页为深读笔记编译的笔记摘要；具体基线成绩与消融以笔记页和论文 PDF 为准。
 
-## 工程实践
+## 与其他工作对比
 
-- 可围绕三类标准化评测协议使用 RoboCasa365：300 个预训练任务的 100 条/任务遥操作数据 + MimicGen 10k 合成演示用于基础模型预训练，50 个目标任务 × 500 条演示用于微调与终身学习评估，并在单臂移动平台、人形及带臂四足多形态上统一评测。
+- 与 [paper-notebook-category-11-simulation-benchmark](../overview/paper-notebook-category-11-simulation-benchmark.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
 
 ## 局限与风险
 
 - 资产与 2,500 个场景以家居厨房日常操作为核心，结论不能直接外推至户外、工厂或重接触工业装配环境；具体各基线分项指标需核对论文正文实验表。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-11-simulation-benchmark](../overview/paper-notebook-category-11-simulation-benchmark.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 venue: "CVPR 2026"
 summary: "RCL Awesome WAM 清单收录（VLA）；细节以原文 PDF / 项目页为准。"
+original: ../../sources/papers/rcl_awesome_wam_ref_ced7109d62bb4514d467_percept-wam-perception-enhanced-world-aw.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_ced7109d62bb4514d467_percept-wam-perception-enhanced-world-aw.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_ced7109d62bb4514d467_percept-wam-perception-enhanced-world-aw.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # Percept-WAM
@@ -40,16 +41,6 @@ RCL Awesome WAM 清单收录（VLA）；细节以原文 PDF / 项目页为准。
 - RCL Awesome WAM 清单收录（VLA）；细节以原文 PDF / 项目页为准。
 - 想横向对照同一分组的其他工作，可以从 [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 逐条展开。
 - 顺着列表实体 [Awesome World-Action Models](paper-rcl-wam-robot-learning-control-survey.md) 与站内 WAM / VLA 方法页，可以接回对应的学习主线。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 249/564 |
-| 分组 | VLA |
-| 出处 | CVPR 2026 |
-| 论文 | <https://openaccess.thecvf.com/content/CVPR2026/html/Han_Percept-WAM_Perception-Enhanced_World-Awareness-Action_Model_for_Robust_End-to-End_Autonomous_Driving_CVPR_2026_paper.html> |
-| 子类 / 象限 | 自动驾驶VLA · 空间感知增强VLA · 不适用 |
 
 ## 核心机制（归纳）
 
@@ -89,6 +80,22 @@ flowchart LR
   Act -->|"MLP Parallel Decoder (Smooth-L1)"| Traj["Predicted Future Trajectory"]
 ```
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 249/564 |
+| 分组 | VLA |
+| 出处 | CVPR 2026 |
+| 论文 | <https://openaccess.thecvf.com/content/CVPR2026/html/Han_Percept-WAM_Perception-Enhanced_World-Awareness-Action_Model_for_Robust_End-to-End_Autonomous_Driving_CVPR_2026_paper.html> |
+| 子类 / 象限 | 自动驾驶VLA · 空间感知增强VLA · 不适用 |
+
 ## 评测与指标
 
 - **PV 2D/单目 3D 感知（Table 1）**：`Percept-WAM (AD+Gen)` 在 **COCO 2D 检测**达到 **51.7 mAP**（优于 `LMM-Det` 47.5 与 `UFO-InternVL2-8B` 48.9），在 **nuImages 2D 检测**达 **49.6 mAP**（`AD` 单域达 **49.9 mAP**，超过 `Mask R-CNN` 47.8），**nuImages/COCO 实例分割**达 **41.7 / 45.9 mAP**，**nuScenes Mono3D 检测**达 **33.0 mAP / 38.6 NDS**（超越 `FCOS3D` 32.1 mAP），**nuImages/ADE20K/COCOStuff 语义分割**达 **62.8 / 54.3 / 50.3 mIoU**（详见 [原文](https://openaccess.thecvf.com/content/CVPR2026/html/Han_Percept-WAM_Perception-Enhanced_World-Awareness-Action_Model_for_Robust_End-to-End_Autonomous_Driving_CVPR_2026_paper.html)）。
@@ -112,7 +119,7 @@ flowchart LR
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

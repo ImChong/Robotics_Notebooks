@@ -1,26 +1,22 @@
 ---
 type: entity
-tags:
-  - paper
-  - vla
-  - adapter
-  - lightweight
-  - bridge-attention
+tags: [paper, vla, adapter, lightweight, bridge-attention]
 status: complete
-updated: 2026-09-23
+updated: 2026-12-10
 arxiv: "2509.09372"
-code: https://github.com/OpenHelix-Team/VLA-Adapter
+code: "https://github.com/OpenHelix-Team/VLA-Adapter"
+summary: "VLA-Adapter（arXiv:2509.09372）：~0.5B 轻量 VLA：Bridge Attention 注入 VL 条件，低机器人预训练数据依赖；OpenHelix 开源训练/评测栈。"
+original: ../../sources/papers/vla-adapter_arxiv_2509_09372.md
+sources:
+  - ../../sources/papers/vla-adapter_arxiv_2509_09372.md
+  - ../../sources/repos/vla_adapter.md
+  - ../../sources/blogs/wechat_robot_engineer_embodied_frontier_algorithms_2026-09-23.md
 related:
   - ../methods/vla.md
   - ../overview/vla-open-source-repro-landscape-2025.md
   - ./paper-openvla.md
   - ./paper-reflexvla.md
   - ../overview/embodied-frontier-algorithms-technology-map.md
-sources:
-  - ../../sources/papers/vla-adapter_arxiv_2509_09372.md
-  - ../../sources/repos/vla_adapter.md
-  - ../../sources/blogs/wechat_robot_engineer_embodied_frontier_algorithms_2026-09-23.md
-summary: "VLA-Adapter（arXiv:2509.09372）：~0.5B 轻量 VLA：Bridge Attention 注入 VL 条件，低机器人预训练数据依赖；OpenHelix 开源训练/评测栈。"
 ---
 
 # VLA-Adapter（arXiv:2509.09372）
@@ -55,25 +51,9 @@ summary: "VLA-Adapter（arXiv:2509.09372）：~0.5B 轻量 VLA：Bridge Attentio
 | **要点** | 小型 VLM + Bridge Attention 融合机器人状态/动作；强调跨本体低成本微调。 |
 | **文内指标** | LIBERO 等榜（以原文与仓库 README 为准）；社区复现见 vla-open-source-repro-landscape-2025。 |
 
+## 工程实践
 
-## 源码运行时序图
-
-```mermaid
-sequenceDiagram
-    autonumber
-    participant U as 用户/评测脚本
-    participant R as VLA-Adapter 仓库
-    participant M as 模型权重
-    participant E as 仿真/真机环境
-    U->>R: clone + 依赖安装（见 README）
-    U->>M: 下载 checkpoint（HF/Release）
-    U->>R: train / eval 入口
-    R->>E: rollout / 指标日志
-    E-->>U: success / latency 等
-```
-
-图下说明：复现以 [`sources/repos/vla_adapter.md`](../../sources/repos/vla_adapter.md) 与官方 README 为准。
-
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 实验与评测
 
@@ -101,6 +81,28 @@ sequenceDiagram
 2. 核心机制：小型 VLM + Bridge Attention 融合机器人状态/动作；强调跨本体低成本微调。…
 3. 部署前核对硬件栈与评测协议，勿直接横比公众号摘录数字。
 
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as 用户/评测脚本
+    participant R as VLA-Adapter 仓库
+    participant M as 模型权重
+    participant E as 仿真/真机环境
+    U->>R: clone + 依赖安装（见 README）
+    U->>M: 下载 checkpoint（HF/Release）
+    U->>R: train / eval 入口
+    R->>E: rollout / 指标日志
+    E-->>U: success / latency 等
+```
+
+图下说明：复现以 [`sources/repos/vla_adapter.md`](../../sources/repos/vla_adapter.md) 与官方 README 为准。
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [vla](../methods/vla.md)
@@ -115,6 +117,7 @@ sequenceDiagram
 - [vla-adapter_arxiv_2509_09372.md](../../sources/papers/vla-adapter_arxiv_2509_09372.md)
 - [wechat_robot_engineer_embodied_frontier_algorithms_2026-09-23.md](../../sources/blogs/wechat_robot_engineer_embodied_frontier_algorithms_2026-09-23.md)
 - [arXiv:2509.09372](https://arxiv.org/abs/2509.09372)
+- [vla_adapter](../../sources/repos/vla_adapter.md)
 
 ## 推荐继续阅读
 

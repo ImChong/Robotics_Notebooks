@@ -1,17 +1,17 @@
 ---
 type: entity
-title: "RL from Physical Feedback: Aligning Large Motion Models with Humanoid Control (RLPF)"
-summary: "智在无界（BeingBeyond）ECCV 2026 物理反馈对齐工作：以冻结人形全身跟踪策略在物理仿真中的可跟踪性（GRPO 二值成功奖励）联合对比语义验证器（R_TA + R_MA），微调 LLaMA2-7B 离散运动生成模型，使 IsaacGym 跟踪成功率从 43%–48% 跃升至 90%–97% 并落地 Unitree G1。"
-status: complete
-updated: 2026-11-22
-arxiv: "2506.12769"
-institutions: [beingbeyond]
 tags: [beingbeyond, paper, rlpf, grpo, motion-generation, humanoid-wbc, sim2real, unitree-g1]
-original:
-  - ../../sources/papers/rlpf_arxiv_2506_12769.md
+status: complete
+updated: 2026-12-10
+arxiv: "2506.12769"
+summary: "智在无界（BeingBeyond）ECCV 2026 物理反馈对齐工作：以冻结人形全身跟踪策略在物理仿真中的可跟踪性（GRPO 二值成功奖励）联合对比语义验证器（R_TA + R_MA），微调 LLaMA2-7B 离散运动生成模型，使 IsaacGym 跟踪成功率从 43%–48% 跃升至 90%–97% 并落地 Unitree G1。"
+original: ../../sources/papers/rlpf_arxiv_2506_12769.md
 sources:
   - ../../sources/papers/rlpf_arxiv_2506_12769.md
   - ../../sources/papers/humanoid_pnb_rl-from-physical-feedback-aligning-large-motion.md
+title: "RL from Physical Feedback: Aligning Large Motion Models with Humanoid Control (RLPF)"
+institutions:
+  - beingbeyond
 ---
 
 # RL from Physical Feedback: Aligning Large Motion Models with Humanoid Control (RLPF)
@@ -58,6 +58,10 @@ flowchart TD
 
 - **训练配置与部署栈**：基于在 MotionX（81,082 条片段）上预训练的 LLaMA2-7B 离散 T2M 基座做 GRPO 后训练；Unitree G1 真机端通过机载 Jetson Orin NX 运行对齐后的运动模型与 Student WBC 跟踪策略，策略推理控制频率 **50 Hz**、通过 **LCM @ 200 Hz** 收发关节指令。
 - **开源状态核查**：**源码运行时序图：不适用**（截至 2026-11-21，官方仓库 [BeingBeyond/RLPF](https://github.com/BeingBeyond/RLPF) commit `4e49492` 仅含占位 `README.md` 与 `docs/` 展示图，README 声明 *"We will release our code soon."*，尚未开源可运行代码）。
+
+### 源码运行时序图
+
+**不适用**：官方入口 https://github.com/BeingBeyond/RLPF 经核查仅包含项目静态主页或占位说明，未提供可独立运行的训练/推理代码入口。
 
 ## 实验与评测
 

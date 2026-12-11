@@ -1,17 +1,13 @@
 ---
 type: entity
 project_id: qubit-to-motion
-tags:
-  - paper
-  - quantum-rl
-  - provenance
-  - bin-packing
-  - simulation
-  - zju
+tags: [paper, quantum-rl, provenance, bin-packing, simulation, zju]
 status: complete
-updated: 2026-11-11
+updated: 2026-12-10
 arxiv: "2611.11580"
-original:
+summary: "Qubit-to-Motion（arXiv:2611.11580）：四个 Pauli-Z 读数是 actor/critic 唯一学习输入的混合量子 RL 装箱顺序策略，用决策账本、路线封存与 SHA-256 指纹把每个动作追溯到 Panda 路点和 MuJoCo 接触记录；仅确定性仿真，不主张量子优势。"
+original: ../../sources/papers/qubit-to-motion_arxiv_2611_11580.md
+sources:
   - ../../sources/papers/qubit-to-motion_arxiv_2611_11580.md
 related:
   - ../methods/ppo.md
@@ -21,9 +17,6 @@ related:
   - ../concepts/sim-vs-real-eval-gap.md
   - ../concepts/mechanistic-interpretability.md
   - ../entities/mujoco.md
-sources:
-  - ../../sources/papers/qubit-to-motion_arxiv_2611_11580.md
-summary: "Qubit-to-Motion（arXiv:2611.11580）：四个 Pauli-Z 读数是 actor/critic 唯一学习输入的混合量子 RL 装箱顺序策略，用决策账本、路线封存与 SHA-256 指纹把每个动作追溯到 Panda 路点和 MuJoCo 接触记录；仅确定性仿真，不主张量子优势。"
 ---
 
 # Qubit-to-Motion（arXiv:2611.11580）
@@ -82,6 +75,18 @@ flowchart LR
 
 **干预（III-D）**：对读数做整体置零、单分量置零、分量顺序反转、取负，保持其余不变，报告动作改变率 D_all（150 个决策）、D_choice（145 个非强制决策）与平均 L1 偏移。
 
+## 工程实践
+
+- **仿真配置（IV-B）**：MuJoCo 3.11.0 + CPython 3.13，implicit-fast 积分，步长 2 ms，椭圆摩擦锥，80 次求解迭代，每个箱子 85 g、高摩擦；沉降判据为连续 60 个安静样本（线速度 < 5 mm/s、角速度 < 0.05 rad/s）或最多 500 步；放置门限为位置误差 < 5 mm、末线速度 < 8 mm/s，并要求包含与支撑接触。
+- **分阶段校验（V 节末、VI-A）**：规划时验场景与检查点引用，封存时验路线基数与优先关系，回放前验路点数与 IK 容差；失败阶段会停止并留下状态，便于定位。
+- **双向查询（VI-A）**：从账本一条决策可追到路点、接触、状态历史、视频元数据；从放置记录可回溯动作、掩码、actor 分布与四个读数。
+- **复现（VI-B）**：环境 / 策略 / 执行 / 验证四阶段，固定 CPython 与 MuJoCo 版本，验证阶段重算文件摘要。
+- **匿名仓库（匿名评审，非 GitHub）**：[anonymous.4open.science 仓库](https://anonymous.4open.science/r/Qubit-to-Motion-Quantum-Reinforcement-Learning-F7DC)，README 经站点 API 读到，列出源码、五场景定义、MP4、检查点、测试和 `SHA256SUMS.txt`；源码未读、未运行，因此「能否复现」本页未验证。该仓库匿名，不写入 frontmatter 的 `code:`。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 主要结果（V，表 II/III）
 
 | 项 | 数值 | 出处 |
@@ -95,14 +100,6 @@ flowchart LR
 | 放置 | 150/150 通过支撑、包含、位置、末速门限；平均位置误差 8.764±0.220 µm，最大 16.174 µm | V-C |
 | 接触 | 最大穿透 0.356 mm，峰值法向力 1.79 N，平均沉降 0.162 s | V-C |
 | 推理 | 每条 30 决策路线 8.60±1.27 ms | V-C |
-
-## 工程实践
-
-- **仿真配置（IV-B）**：MuJoCo 3.11.0 + CPython 3.13，implicit-fast 积分，步长 2 ms，椭圆摩擦锥，80 次求解迭代，每个箱子 85 g、高摩擦；沉降判据为连续 60 个安静样本（线速度 < 5 mm/s、角速度 < 0.05 rad/s）或最多 500 步；放置门限为位置误差 < 5 mm、末线速度 < 8 mm/s，并要求包含与支撑接触。
-- **分阶段校验（V 节末、VI-A）**：规划时验场景与检查点引用，封存时验路线基数与优先关系，回放前验路点数与 IK 容差；失败阶段会停止并留下状态，便于定位。
-- **双向查询（VI-A）**：从账本一条决策可追到路点、接触、状态历史、视频元数据；从放置记录可回溯动作、掩码、actor 分布与四个读数。
-- **复现（VI-B）**：环境 / 策略 / 执行 / 验证四阶段，固定 CPython 与 MuJoCo 版本，验证阶段重算文件摘要。
-- **匿名仓库（匿名评审，非 GitHub）**：[anonymous.4open.science 仓库](https://anonymous.4open.science/r/Qubit-to-Motion-Quantum-Reinforcement-Learning-F7DC)，README 经站点 API 读到，列出源码、五场景定义、MP4、检查点、测试和 `SHA256SUMS.txt`；源码未读、未运行，因此「能否复现」本页未验证。该仓库匿名，不写入 frontmatter 的 `code:`。
 
 ## 与文章说法的核对
 
@@ -119,6 +116,23 @@ flowchart LR
 | 论文 / 代码链接 | 论文 ID 与题目与 v1 一致；代码为匿名仓库，README 可读（见上）。 |
 
 文章未提到、值得补充的：90.0% 的「决策改变率」只说明 actor 对读数敏感（作者也限定为「实现的 actor 对其电路派生表示的状态特异敏感性」，V-B），不等于量子部分「更好」；150/150 放置通过是在运动学规定 + 吸附搬运下得到的，位置误差为微米级，反映的是仿真的确定性而不是抓取能力。
+
+## 与其他工作对比
+
+| 工作 | 关注点 | 与本文的区别 |
+|------|--------|--------------|
+| [QuantumSAC 人形导航](./paper-notebook-quantum-deep-rl-for-humanoid-robot-navigation.md) | 把 SAC 的 actor 核心换成参数化量子电路，在 Walker2d-v4 上跑通连续控制 | 关注量子 RL 能否学会控制；本文刻意不谈性能，只做读数干预与动作到接触的可追溯链 |
+| [PackLab](./paper-packlab.md) | 仿真平台 + 多模态模型 + 分难度评测，模型同时选物体与落点 | 本文落点、位姿、尺寸全部预设，策略只决定放置顺序，场景仅 5 个同拓扑几何微扰 |
+| [机制可解释性](../concepts/mechanistic-interpretability.md) | 通过内部单元与因果干预解释网络行为 | 本文的固定状态读数干预是同类思路，但只测「动作是否改变」，不解释读数编码了什么 |
+
+## 结论
+
+**Qubit-to-Motion 的贡献是一条可审计的链：从 4 个 Pauli-Z 读数到动作、路线、Panda 运动与 MuJoCo 接触都能逐步对上，而不是量子策略的性能或优势。**
+
+1. 读数全零干预改变 90.0% 的决策、取负改变 94.0%，说明 actor 对读数敏感（表 II/III）。
+2. 150/150 次放置通过支撑、包含、位置与速度门限，但这是运动学规定加吸附搬运下的结果（V-C、III-F）。
+3. 宏观行程 34.537 m 并不优于最近邻贪心的 34.437 m（V-A）。
+4. 局限：仅解析模拟的量子电路、单检查点、5 个场景、无经典瓶颈对照与多 seed，无真机。
 
 ## 局限
 
@@ -137,23 +151,6 @@ flowchart LR
 - 训练规模很小（BC 540 决策 + 2 次 PPO 更新，表 I），统计上只有 5 个几何微扰的同拓扑场景，泛化未知；也未报告多训练 seed。
 - 宏观行程为 O(几十米) 的代理量，比较差异仅 0.1 m 量级，且无显著性检验。
 - 复现性主张（SHA-256 与重建流程）依赖匿名仓库，本页只读了 README，未验证。图 1-5 的图像本页未逐图审阅。
-
-## 与其他工作对比
-
-| 工作 | 关注点 | 与本文的区别 |
-|------|--------|--------------|
-| [QuantumSAC 人形导航](./paper-notebook-quantum-deep-rl-for-humanoid-robot-navigation.md) | 把 SAC 的 actor 核心换成参数化量子电路，在 Walker2d-v4 上跑通连续控制 | 关注量子 RL 能否学会控制；本文刻意不谈性能，只做读数干预与动作到接触的可追溯链 |
-| [PackLab](./paper-packlab.md) | 仿真平台 + 多模态模型 + 分难度评测，模型同时选物体与落点 | 本文落点、位姿、尺寸全部预设，策略只决定放置顺序，场景仅 5 个同拓扑几何微扰 |
-| [机制可解释性](../concepts/mechanistic-interpretability.md) | 通过内部单元与因果干预解释网络行为 | 本文的固定状态读数干预是同类思路，但只测「动作是否改变」，不解释读数编码了什么 |
-
-## 结论
-
-**Qubit-to-Motion 的贡献是一条可审计的链：从 4 个 Pauli-Z 读数到动作、路线、Panda 运动与 MuJoCo 接触都能逐步对上，而不是量子策略的性能或优势。**
-
-1. 读数全零干预改变 90.0% 的决策、取负改变 94.0%，说明 actor 对读数敏感（表 II/III）。
-2. 150/150 次放置通过支撑、包含、位置与速度门限，但这是运动学规定加吸附搬运下的结果（V-C、III-F）。
-3. 宏观行程 34.537 m 并不优于最近邻贪心的 34.437 m（V-A）。
-4. 局限：仅解析模拟的量子电路、单检查点、5 个场景、无经典瓶颈对照与多 seed，无真机。
 
 ## 关联页面
 

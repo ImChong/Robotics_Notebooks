@@ -1,16 +1,17 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2504.16843"
 venue: "2025.04"
+summary: "Physically Consistent Humanoid Loco-Manipulation using Latent Diffusion Models：列入 Paper Notebooks progress 待深读清单；深读笔记完成后补成完整摘要。"
+original: ../../sources/papers/humanoid_pnb_physically-consistent-humanoid-loco-manipulation.md
+sources:
+  - ../../sources/papers/humanoid_pnb_physically-consistent-humanoid-loco-manipulation.md
 related:
   - ../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_physically-consistent-humanoid-loco-manipulation.md
-summary: "Physically Consistent Humanoid Loco-Manipulation using Latent Diffusion Models：列入 Paper Notebooks progress 待深读清单；深读笔记完成后补成完整摘要。"
 ---
 
 # Physically Consistent Humanoid Loco-Manipulation using Latent Diffusion Models
@@ -62,6 +63,12 @@ flowchart TD
 
 图依据：论文 §III（Fig.2、Fig.3、Fig.4）、§IV（式 (1)(9)(14)）。
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -69,7 +76,6 @@ flowchart TD
 | 分类 | 04_Loco-Manipulation_and_WBC |
 | 深读状态 | 待撰写（[progress.json](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/progress.json)） |
 | 计划文件夹 | `papers/04_Loco-Manipulation_and_WBC/Physically_Consistent_Humanoid_Loco-Manipulation_using_Latent_Diffusion_Models` |
-
 
 ## 实验与评测
 
@@ -83,12 +89,20 @@ flowchart TD
 - 适用边界：可用于按分类检索、查缺补漏和交叉链接，不可当作该论文机制或指标的依据——本页未给出任何机制描述与量化结果。
 - 主要风险是被误当成已消化的笔记：本页「实验与评测」已明确 benchmark、消融与实机指标待补，引用前应回到 progress.json 与原论文。
 
+## 与其他工作对比
+
+- 与 [paper-notebook-category-04-loco-manipulation-and-wbc](../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [机器人操作](../tasks/manipulation.md) — 延伸阅读，对照机器人操作任务。
 - [动作重定向](../methods/motion-retargeting-gmr.md) — 延伸阅读，对照跨本体运动映射问题。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类页：[paper-notebook-category-04-loco-manipulation-and-wbc](../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

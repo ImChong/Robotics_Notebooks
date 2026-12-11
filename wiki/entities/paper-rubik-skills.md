@@ -1,27 +1,32 @@
 ---
 type: entity
+project_id: rubik-skills
 tags: [paper, ethz, nvidia, quadruped, manipulation, loco-manipulation, reinforcement-learning, sim2real]
 status: complete
-updated: 2026-11-01
-project_id: rubik-skills
+updated: 2026-12-10
 arxiv: "2610.24610"
-project: https://leggedrobotics.github.io/rubik-skills/
+project: "https://leggedrobotics.github.io/rubik-skills/"
+summary: "四足机器人以 ANYmal-D 足端执行大型魔方的长时程自主操作：机载 RGB-D 扫描与状态重建、符号求解规划、感知型 RL 技能蒸馏；项目页报告三次完整实机求解，代码未在项目页公开链接。"
+original: ../../sources/papers/rubik_skills_arxiv_2610_24610.md
+sources:
+  - ../../sources/papers/rubik_skills_arxiv_2610_24610.md
+  - ../../sources/sites/rubik-skills.md
+  - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
 related:
   - ../tasks/loco-manipulation.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
   - ../concepts/contact-rich-manipulation.md
   - ../overview/embodied-station-2026-11-01-56-papers-technology-map.md
-sources:
-  - ../../sources/papers/rubik_skills_arxiv_2610_24610.md
-  - ../../sources/sites/rubik-skills.md
-  - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
-summary: "四足机器人以 ANYmal-D 足端执行大型魔方的长时程自主操作：机载 RGB-D 扫描与状态重建、符号求解规划、感知型 RL 技能蒸馏；项目页报告三次完整实机求解，代码未在项目页公开链接。"
 ---
 
 # Rubik Skills：四足机器人足端解大型魔方
 
 **一句话定义：** Rubik Skills 把机载 RGB-D 感知、魔方求解规划和足端操作策略组合起来，让四足机器人在实机上自主扫描并完成多步魔方旋转。
+
+## 一句话定义
+
+**Rubik Skills：四足机器人足端解大型魔方**：四足机器人以 ANYmal-D 足端执行大型魔方的长时程自主操作：机载 RGB-D 扫描与状态重建、符号求解规划、感知型 RL 技能蒸馏；项目页报告三次完整实机求解，代码未在项目页公开链接。
 
 ## 英文缩写速查
 
@@ -66,6 +71,10 @@ flowchart LR
 | 技能蒸馏 | 特权 teacher 蒸馏到循环感知 student，训练时加入相机外参和深度噪声 | 部署策略需处理图像噪声与有限历史，不能假设状态完全可观测 |
 | 状态估计 | 分割、几何拟合、颜色分类、跨视角拼接 | 几何位姿与离散魔方语义状态应分开估计再融合 |
 
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验与评测
 
 - 2 m 内几何位姿中位误差约为 2 cm，旋转误差低于 3°；色块分类室内为 100%、室外为 98.7%。
@@ -106,6 +115,7 @@ flowchart LR
 
 - [论文来源归档](../../sources/papers/rubik_skills_arxiv_2610_24610.md)
 - [官方项目页归档](../../sources/sites/rubik-skills.md)
+- [wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01](../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md)
 
 ## 推荐继续阅读
 

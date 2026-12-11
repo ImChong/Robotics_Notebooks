@@ -1,21 +1,22 @@
 ---
 type: entity
 project_id: proteus-clothed-humans
-arxiv: "2611.40830"
-project: https://vcai.mpi-inf.mpg.de/projects/proteus/
-institutions: [max-planck, google]
 tags: [paper, dataset, 3d-reconstruction, synthetic-data]
 status: complete
-updated: 2026-12-08
+updated: 2026-12-10
+arxiv: "2611.40830"
+project: "https://vcai.mpi-inf.mpg.de/projects/proteus/"
 summary: "Proteus 将约 15 万个合成穿衣人体资产统一到高分辨率 SMPL-X 模板，用于真实扫描的重建、点云分割与人体拟合。"
+original: ../../sources/papers/proteus-arxiv-2611-40830.md
+sources:
+  - ../../sources/papers/proteus-arxiv-2611-40830.md
 related:
   - ../methods/visual-3d-reconstruction.md
   - ../methods/robot-motion-retargeting-workflow.md
   - ./proteus-humanoids.md
-original:
-  - ../../sources/papers/proteus-arxiv-2611-40830.md
-sources:
-  - ../../sources/papers/proteus-arxiv-2611-40830.md
+institutions:
+  - max-planck
+  - google
 ---
 
 # Proteus：规模化生成模板对齐的穿衣人体｜A Scalable Data Engine for Template-Aligned Clothed Humans
@@ -60,6 +61,14 @@ flowchart LR
   F --> G[训练下游任务]
 ```
 
+## 工程实践
+
+用来支持 [机器人动作重定向工作流](../methods/robot-motion-retargeting-workflow.md) 时，把它当作人体几何、语义或骨架拟合数据参考；仍需独立检查关节映射、接触、速度限制与执行可行性。评估时至少区分真实扫描配准误差、生成误差和下游模型误差。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验与评测
 
 - 290 个真实扫描用于比较，不是合成数据规模。表 3 的单图穿衣重建，作者方法 F1@0.01 为 0.848，SIFU 为 0.813；作者方法使用从真实扫描拟合的身体参考，并从 16 个候选挑最低 CD，不等于单次、无外部人体拟合的 RGB 输入成绩。
@@ -69,17 +78,13 @@ flowchart LR
 
 与任意拓扑的 [视觉三维重建](../methods/visual-3d-reconstruction.md) 不同，Proteus 约束全部表面沿用可蒙皮模板，换来点对应和动画便利，但无法同时保证拓扑自由或多层衣物。不是同名的 [Proteus 跨人形运动跟踪](./proteus-humanoids.md)。
 
-## 工程实践
+## 结论
 
-用来支持 [机器人动作重定向工作流](../methods/robot-motion-retargeting-workflow.md) 时，把它当作人体几何、语义或骨架拟合数据参考；仍需独立检查关节映射、接触、速度限制与执行可行性。评估时至少区分真实扫描配准误差、生成误差和下游模型误差。
+有价值的是合成资产的统一拓扑带来的可复用监督，不能把在真实扫描上的若干胜项外推到所有指标、任意姿态或机器人控制。
 
 ## 局限与风险
 
 单层表面难表示裙摆和敞开外套。用放松 A 姿生成，再用 AMASS 姿态做线性混合蒙皮，不模拟随姿态变化的布料褶皱，也不能验证服装碰撞。未核实公开生成引擎、全量资产或权重，因此没有源码运行图和本地运行结果。
-
-## 结论
-
-有价值的是合成资产的统一拓扑带来的可复用监督，不能把在真实扫描上的若干胜项外推到所有指标、任意姿态或机器人控制。
 
 ## 关联页面
 

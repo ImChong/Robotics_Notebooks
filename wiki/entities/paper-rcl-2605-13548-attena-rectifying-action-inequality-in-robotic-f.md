@@ -2,10 +2,15 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2605.13548"
-code: https://github.com/DaojiePENG/AttenA-Plus
+code: "https://github.com/DaojiePENG/AttenA-Plus"
 summary: "To rectify this, we introduce AttenA+, an architecture-agnostic framework that prioritizes kinematically critical segments via velocity-driven action attention. Extensive experiments demonstrate that AttenA+ significantl"
+original: ../../sources/papers/rcl_awesome_wam_2605_13548_attena-rectifying-action-inequality-in-r.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_2605_13548_attena-rectifying-action-inequality-in-r.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -13,10 +18,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_2605_13548_attena-rectifying-action-inequality-in-r.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # AttenA+
@@ -58,6 +59,33 @@ flowchart TD
 
 图依据：论文 §3.2–3.3 / Fig.1、Fig.3、Eq.2–5
 
+## 核心机制（归纳）
+
+### 策展导读要点
+
+To rectify this, we introduce AttenA+, an architecture-agnostic framework that prioritizes kinematically critical segments via velocity-driven action attention. Extensive experiments demonstrate that AttenA+ significantly elevates the ceilings of current state-of-the-art models.
+
+本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
+
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `DaojiePENG/AttenA-Plus` 提供模型推理/评测/部署入口 `attena/velocity_attention.py`（代码检出 `VelocityAttention`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as attena/velocity_attention.py
+    participant SRV as VelocityAttention
+    participant MOD as VelocityAttention
+    participant ROB as torch
+    CLI->>SRV: Start policy runner via main
+    ROB->>SRV: Send multi-view image, state, and task instruction
+    SRV->>MOD: Forward world/action model VelocityAttention
+    MOD-->>ROB: Return denoised / decoded action chunk for closed-loop step
+```
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -68,14 +96,6 @@ flowchart TD
 | 论文 | <https://arxiv.org/abs/2605.13548> |
 | 代码/项目 | <https://github.com/DaojiePENG/AttenA-Plus> |
 | 子类 / 象限 | 训练优化与蒸馏 · 动作策略基础 · 不适用 |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-To rectify this, we introduce AttenA+, an architecture-agnostic framework that prioritizes kinematically critical segments via velocity-driven action attention. Extensive experiments demonstrate that AttenA+ significantly elevates the ceilings of current state-of-the-art models.
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
 
 ## 评测与指标
 
@@ -97,7 +117,7 @@ To rectify this, we introduce AttenA+, an architecture-agnostic framework that p
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

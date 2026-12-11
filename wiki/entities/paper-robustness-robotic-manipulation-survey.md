@@ -2,9 +2,13 @@
 type: entity
 tags: [paper, manipulation, robustness, survey, perception, planning, control, policy-learning, hardware, duke, stanford, mit]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2606.31494"
 venue: "arXiv 2026"
+summary: "Dong et al.（arXiv:2606.31494）系统综述机器人操作鲁棒性：任务中心定义、POMDP/鲁棒控制双形式化、不确定性与失败管理双原则，并按感知–规划–控制–策略学习–硬件梳理机制与评测协议。"
+original: ../../sources/papers/robustness_robotic_manipulation_dong_2026.md
+sources:
+  - ../../sources/papers/robustness_robotic_manipulation_dong_2026.md
 related:
   - ../queries/robot-perception-stack-selection-loop.md
   - ../tasks/manipulation.md
@@ -15,9 +19,6 @@ related:
   - ../queries/tactile-feedback-in-rl.md
   - ../queries/contact-rich-manipulation-guide.md
   - ../queries/grasp-policy-selection.md
-sources:
-  - ../../sources/papers/robustness_robotic_manipulation_dong_2026.md
-summary: "Dong et al.（arXiv:2606.31494）系统综述机器人操作鲁棒性：任务中心定义、POMDP/鲁棒控制双形式化、不确定性与失败管理双原则，并按感知–规划–控制–策略学习–硬件梳理机制与评测协议。"
 ---
 
 # Robustness of Robotic Manipulation
@@ -70,6 +71,12 @@ flowchart TB
   challenges --> principles --> modules --> eval
 ```
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心结构（归纳）
 
 ### 1）形式化：部分可观测随机控制
@@ -114,25 +121,11 @@ flowchart TB
 - 适用边界由论文自己划出：**鲁棒性 ≠ 泛化 ≠ 安全**——VLA 可能泛化强却对微小接触扰动脆弱；照搬泛化 benchmark 的结论会系统性高估可靠性。
 - 对未来的判断落在 **know-how（数据经验）与 know-why（模型/先验）融合** 与硬件–控制共设计，而非单押学习或单押模型；按模块深入可从 [Manipulation](../tasks/manipulation.md)、[Impedance Control](../concepts/impedance-control.md)、[Domain Randomization](../concepts/domain-randomization.md) 进入。
 
-## 常见误区
-
-1. **Robustness = Generalization：** 泛化覆盖广任务/场景，鲁棒性是在 **指定挑战分布** 下的可靠达成；VLA 可能泛化强但对微小接触扰动仍脆弱。
-2. **Robustness = Safety：** 安全防伤害；鲁棒性关注 **任务目标** 在不确定下仍达成，二者相交但不等价。
-3. **单靠学习或单靠模型：** 论文强调 **know-how（数据经验）与 know-why（模型/先验）融合**——Jenga 式操作同时依赖内部模型与试错。
-4. **扰动总有害：** funnel 振动盘、轻微晃动促滑移等说明 **策略性扰动** 有时增强鲁棒。
-
 ## 开放问题（论文 §8 浓缩）
 
 - **Benchmark：** 需平衡仿真规模、真机真实性、任务多样性与 **可比的鲁棒性指标**。
 - **解析–经验融合：** 闭式裕度/STL 作训练目标 vs 纯 Monte Carlo 成功率，缺乏统一框架。
 - **人类级鲁棒：** 终身经验、物理推理世界模型、野外 **硬件–控制共设计**（如乌鸦弯钩）与快速适应的 **系统集成** 仍罕见。
-
-## 与其他页面的关系
-
-- **任务层：** [Manipulation](../tasks/manipulation.md) — 本综述的操作闭环与接触挑战与任务页主线一致；可据此组织鲁棒性阅读路径。
-- **概念层：** [Impedance Control](../concepts/impedance-control.md)、[Domain Randomization](../concepts/domain-randomization.md)、[Contact Dynamics](../concepts/contact-dynamics.md) — 分别对应 §5.3.1、§5.4.1、接触不确定性根源。
-- **方法层：** [Model Predictive Control](../methods/model-predictive-control.md) — §5.3.3 预测性/contact-implicit MPC 脉络。
-- **Query：** [触觉反馈与 RL](../queries/tactile-feedback-in-rl.md)、[接触丰富操作指南](../queries/contact-rich-manipulation-guide.md)、[抓取策略选型](../queries/grasp-policy-selection.md) — 工程向机制落地入口。
 
 ## 核心信息
 
@@ -142,6 +135,24 @@ flowchart TB
 | arXiv | <https://arxiv.org/abs/2606.31494> |
 | 类型 | Survey / Review |
 | 关键词 | Manipulation and Grasping, Robustness, Manipulation under Uncertainty |
+
+## 与其他工作对比
+
+- 与 [robot-perception-stack-selection-loop](../queries/robot-perception-stack-selection-loop.md)、[manipulation](../tasks/manipulation.md)、[impedance-control](../concepts/impedance-control.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 常见误区与局限
+
+1. **Robustness = Generalization：** 泛化覆盖广任务/场景，鲁棒性是在 **指定挑战分布** 下的可靠达成；VLA 可能泛化强但对微小接触扰动仍脆弱。
+2. **Robustness = Safety：** 安全防伤害；鲁棒性关注 **任务目标** 在不确定下仍达成，二者相交但不等价。
+3. **单靠学习或单靠模型：** 论文强调 **know-how（数据经验）与 know-why（模型/先验）融合**——Jenga 式操作同时依赖内部模型与试错。
+4. **扰动总有害：** funnel 振动盘、轻微晃动促滑移等说明 **策略性扰动** 有时增强鲁棒。
+
+## 关联页面
+
+- **任务层：** [Manipulation](../tasks/manipulation.md) — 本综述的操作闭环与接触挑战与任务页主线一致；可据此组织鲁棒性阅读路径。
+- **概念层：** [Impedance Control](../concepts/impedance-control.md)、[Domain Randomization](../concepts/domain-randomization.md)、[Contact Dynamics](../concepts/contact-dynamics.md) — 分别对应 §5.3.1、§5.4.1、接触不确定性根源。
+- **方法层：** [Model Predictive Control](../methods/model-predictive-control.md) — §5.3.3 预测性/contact-implicit MPC 脉络。
+- **Query：** [触觉反馈与 RL](../queries/tactile-feedback-in-rl.md)、[接触丰富操作指南](../queries/contact-rich-manipulation-guide.md)、[抓取策略选型](../queries/grasp-policy-selection.md) — 工程向机制落地入口。
 
 ## 参考来源
 

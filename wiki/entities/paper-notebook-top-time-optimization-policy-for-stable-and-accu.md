@@ -2,8 +2,12 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, humanoid, manipulation, whole-body-control, reinforcement-learning, motion-prior, vae, zju]
 status: complete
-updated: 2026-09-28
+updated: 2026-12-10
 arxiv: "2508.00355"
+summary: "人形能做多样操作，前提是鲁棒精确的站立控制器。已有方法要么难精控高维上身关节、要么难同时保证鲁棒与精度——尤其当上身运动快时。本文提出一个新颖的时间优化策略（Time Optimization Policy, TOP），训练一个站立操作控制模型，同时保证平衡、精度与时间效率。核心思想是：调整上身动作的时间轨迹，而不只是一味强化下身的抗扰能力——让快速上身运动在时间上\"错峰\"，减轻对平衡的冲击。方法用 VAE 编码上身动作先验，并解耦全身控制（上身 PD 控制器 + 下身 RL 控制器）。仿真与真机实验表明，TOP 在站立操作上稳定且精确，优于已有方法。"
+original: ../../sources/papers/humanoid_pnb_top.md
+sources:
+  - ../../sources/papers/humanoid_pnb_top.md
 related:
   - ../overview/paper-notebook-category-06-manipulation.md
   - ../overview/humanoid-paper-notebooks-index.md
@@ -12,9 +16,6 @@ related:
   - ./paper-exbody-expressive-humanoid.md
   - ./paper-loco-manip-161-138-mobile-television.md
   - ../methods/centroidal-nmpc-wbc-stack.md
-sources:
-  - ../../sources/papers/humanoid_pnb_top.md
-summary: "人形能做多样操作，前提是鲁棒精确的站立控制器。已有方法要么难精控高维上身关节、要么难同时保证鲁棒与精度——尤其当上身运动快时。本文提出一个新颖的时间优化策略（Time Optimization Policy, TOP），训练一个站立操作控制模型，同时保证平衡、精度与时间效率。核心思想是：调整上身动作的时间轨迹，而不只是一味强化下身的抗扰能力——让快速上身运动在时间上\"错峰\"，减轻对平衡的冲击。方法用 VAE 编码上身动作先验，并解耦全身控制（上身 PD 控制器 + 下身 RL 控制器）。仿真与真机实验表明，TOP 在站立操作上稳定且精确，优于已有方法。"
 ---
 
 # TOP
@@ -67,12 +68,6 @@ flowchart TD
 
 图依据：论文 §III-A 至 §III-D / Fig.2、Eq.(1)–(8)
 
-## 解决什么问题
-
-站立操作要**平衡 + 精度 + 时间效率**三者兼顾： - 难**精控高维上身关节**； - **上身快速运动**时，扰动大，难同时稳与准； - 一味强化下身抗扰**治标不治本**。
-
-TOP 要：通过**调上身动作时间轨迹**，从源头减轻平衡负担，兼顾稳、准、快。
-
 ## 核心机制
 
 1. **时间优化策略 TOP**：调上身动作时间轨迹，同时保证稳/准/快；
@@ -81,6 +76,18 @@ TOP 要：通过**调上身动作时间轨迹**，从源头减轻平衡负担，
 4. **稳定精确站立操作**：仿真 + 真机优于已有方法。
 
 方法拆解（深读笔记小节）：思想：调上身时间轨迹（而非只强化下身）；VAE 上身动作先验；解耦全身控制；时间优化策略训练；🧭 整体流程（mermaid）。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+站立操作要**平衡 + 精度 + 时间效率**三者兼顾： - 难**精控高维上身关节**； - **上身快速运动**时，扰动大，难同时稳与准； - 一味强化下身抗扰**治标不治本**。
+
+TOP 要：通过**调上身动作时间轨迹**，从源头减轻平衡负担，兼顾稳、准、快。
 
 ## 核心信息
 
@@ -95,7 +102,6 @@ TOP 要：通过**调上身动作时间轨迹**，从源头减轻平衡负担，
 | 笔记阅读日期 | 2026-06-21 |
 
 ## 实验与评测
-
 
 **设置**：1.65 m / 60 kg / 41 DoF 全尺寸人形（双 7-DoF 臂，每臂负载 3 kg）；上身动作先验 VAE 在 GRAB 人体动作数据上训练（潜变量 64 维、窗口 30 帧 = 0.6 s），另构造 1.6 万条更大幅度、更快的测试动作集 T，均经重定向。下身为带域随机化的 RL 平衡策略；TOP 为三层 MLP actor-critic，输出每步时间间隔 Δt ∈ [0.01, 0.1] s。评测执行 1 万条以上动作片段，误差只在机器人原地站立时统计。
 
@@ -139,7 +145,7 @@ TOP 要：通过**调上身动作时间轨迹**，从源头减轻平衡负担，
 - **未见大幅动作仍会摔**：双臂过头、速度过快等大动量动作是主要失败源。
 - **开源边界**：匿名链接已失效，未见代码；源码运行时序图 **不适用**。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-06-manipulation](../overview/paper-notebook-category-06-manipulation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

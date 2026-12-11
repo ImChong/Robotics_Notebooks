@@ -1,20 +1,19 @@
 ---
 type: entity
+project_id: physics-guided-track-slab-fatigue
 tags: [paper, time-series, forecasting, transformer]
 status: complete
-project_id: physics-guided-track-slab-fatigue
-doi: "10.1038/s41598-026-37173-y"
+updated: 2026-12-10
 venue: "Scientific Reports 16:6755 (2026)"
-updated: 2026-12-07
 summary: "用混凝土孔隙结构图和车轨耦合应力时序同时估计轨道板寿命、损伤扩展和残余强度。"
-original:
-  - ../../sources/papers/physics-guided-track-slab-fatigue.md
+original: ../../sources/papers/physics-guided-track-slab-fatigue.md
 sources:
   - ../../sources/papers/physics-guided-track-slab-fatigue.md
 related:
   - ../methods/spatiotemporal-graph-forecasting.md
   - ../queries/spatiotemporal-graph-forecasting-selection.md
   - ../methods/robot-sensor-integration.md
+doi: 10.1038/s41598-026-37173-y
 ---
 
 # 物理引导 GNN–Transformer：高铁混凝土轨道板多尺度疲劳寿命（Physics-guided GNN-transformer model for multi-scale fatigue life prediction of concrete track slabs in high-speed railways）
@@ -55,17 +54,21 @@ flowchart LR
 
 对来自同一轨道板的切片或载荷谱按板或工况分组划分；不要把微结构样本随机分割后的分数直接外推到未见线路。
 
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 评测与对比
 
 作者报告第 150 轮 RMSE 为 0.332、R² 为 0.939。正文把 0.224 称作 MSE，而图轴标示 MAE，这个值也和所列 RMSE 的平方不一致，不按已核实的 MSE 引用。
 
-## 局限与风险
-
-作者报告单样本耗时 0.86 秒，仅是所述实验硬件口径。数据按合理请求提供；未核实有公开官方实现，亦无轨道现场部署证据。
-
 ## 结论
 
 用混凝土孔隙结构图和车轨耦合应力时序同时估计轨道板寿命、损伤扩展和残余强度。 实验结论只适用于上面列出的数据和评估条件。
+
+## 局限与风险
+
+作者报告单样本耗时 0.86 秒，仅是所述实验硬件口径。数据按合理请求提供；未核实有公开官方实现，亦无轨道现场部署证据。
 
 ## 关联页面
 

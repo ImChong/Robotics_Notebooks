@@ -4,17 +4,17 @@ tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
 status: complete
 updated: 2026-12-10
 arxiv: "2510.17792"
+summary: "SoftMimic：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
+original: ../../sources/papers/humanoid_pnb_softmimic-learning-compliant-whole-body-control.md
+sources:
+  - ../../sources/papers/humanoid_pnb_softmimic-learning-compliant-whole-body-control.md
+  - ../../sources/papers/motion_cerebellum_64_catalog.md
+  - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md
 related:
   - ../overview/humanoid-motion-cerebellum-technology-map.md
   - ../overview/motion-cerebellum-category-09-compliance-contact.md
   - ../overview/paper-notebook-category-14-human-motion.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_softmimic-learning-compliant-whole-body-control.md
-  - ../../sources/papers/motion_cerebellum_64_catalog.md
-  - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md
-summary: "SoftMimic：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
-original: ../../sources/papers/humanoid_pnb_softmimic-learning-compliant-whole-body-control.md
 ---
 
 # SoftMimic
@@ -65,6 +65,15 @@ flowchart TD
 
 图依据：论文 §III-A 至 §III-D / Fig.2
 
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -86,20 +95,19 @@ flowchart TD
 - 其余均为策展元数据：分类 14_Human_Motion、arXiv 2510.17792、深读笔记待撰写。
 - 页面的作用是让你能按分类找到它；机制、实验与适用边界须等深读笔记完成后回填，此前不宜作为技术结论引用。
 
-## 与其他页面的关系
+## 与其他工作对比
 
-- 分类页：[paper-notebook-category-14-human-motion](../overview/paper-notebook-category-14-human-motion.md)
-- 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)
-
-## 工程实践
-
-- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
-- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+- 与 [humanoid-motion-cerebellum-technology-map](../overview/humanoid-motion-cerebellum-technology-map.md)、[motion-cerebellum-category-09-compliance-contact](../overview/motion-cerebellum-category-09-compliance-contact.md)、[paper-notebook-category-14-human-motion](../overview/paper-notebook-category-14-human-motion.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
 
 ## 局限与风险
 
 - 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
 - 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
+
+## 关联页面
+
+- 分类页：[paper-notebook-category-14-human-motion](../overview/paper-notebook-category-14-human-motion.md)
+- 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)
 
 ## 关联页面
 
@@ -113,6 +121,8 @@ flowchart TD
 - [Robot Learning Paper Notebooks · PROGRESS.md](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/papers/PROGRESS.md)
 - 论文：<https://arxiv.org/abs/2510.17792>
 - [arXiv PDF](https://arxiv.org/pdf/2510.17792)：已通读方法部分（实验与附录以略读为准）：§I 引言、§II 相关工作、§III Method（§III-A–D）与 Fig.2（§IV 结果与附录仅略读）
+- [motion_cerebellum_64_catalog](../../sources/papers/motion_cerebellum_64_catalog.md)
+- [wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey](../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md)
 
 ## 推荐继续阅读
 

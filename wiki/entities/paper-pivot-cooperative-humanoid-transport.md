@@ -1,12 +1,13 @@
 ---
 type: entity
 project_id: pivot-cooperative-humanoid-transport
-arxiv: "2611.36906"
 tags: [humanoid, loco-manipulation, multi-robot, whole-body-control, george-mason]
 status: complete
-updated: 2026-12-05
+updated: 2026-12-10
+arxiv: "2611.36906"
 summary: "PIVOT 用共享载荷坐标系融合两台 Unitree G1 的 RGB 和 LiDAR，并由单一策略联动规划载荷与两台机器人的动作，在受限通道搬运大件物体。"
-original:
+original: ../../sources/papers/pivot_arxiv_2611_36906.md
+sources:
   - ../../sources/papers/pivot_arxiv_2611_36906.md
 ---
 
@@ -25,16 +26,6 @@ PIVOT 让两台人形机器人以手中共同搬运的物体为参考，合并�
 | VR | Virtual Reality | 两名操作者共同搬运的示范采集环境 |
 | DAgger | Dataset Aggregation | 学生访问状态，特权教师补动作标签 |
 | PPO | Proximal Policy Optimization | 训练拥有仿真特权状态的教师 |
-
-## 核心信息
-
-| 项目 | 内容 |
-|---|---|
-| 论文 | PIVOT: Learning Cooperative Humanoid Loco-Manipulation in Confined Spaces |
-| 作者 | Amir Hossain Raj、Dibyendu Das、Harsh Rangwala、Xuesu Xiao |
-| 机构 | 乔治梅森大学（George Mason University） |
-| 版本 | 2026-11-27，arXiv:2611.36906v1 |
-| 平台 | Isaac Lab；两台 Unitree G1 各装一套 RGB 相机与 LiDAR |
 
 ## 为什么重要
 
@@ -67,6 +58,20 @@ flowchart TD
 - 论文实验为中央策略 **10 Hz** 重规划、各机 WBC **50 Hz** 跟踪；环境观测来自机载传感器，局部里程计仍用于更新时序记忆及估计任务进度。
 - 复现对照应固定底层控制器，分别比较固定队形规划、单视角、无载荷系对齐和完整策略。记录完成、无接触完成及时间，不将三者压成一个分数。
 - 当前未查到作者公开的可运行代码、训练数据或权重；流程图来自论文描述，并非对源码执行路径的核验。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 项目 | 内容 |
+|---|---|
+| 论文 | PIVOT: Learning Cooperative Humanoid Loco-Manipulation in Confined Spaces |
+| 作者 | Amir Hossain Raj、Dibyendu Das、Harsh Rangwala、Xuesu Xiao |
+| 机构 | 乔治梅森大学（George Mason University） |
+| 版本 | 2026-11-27，arXiv:2611.36906v1 |
+| 平台 | Isaac Lab；两台 Unitree G1 各装一套 RGB 相机与 LiDAR |
 
 ## 实验与评测
 

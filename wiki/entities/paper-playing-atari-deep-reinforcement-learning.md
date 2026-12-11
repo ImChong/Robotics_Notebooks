@@ -1,21 +1,20 @@
 ---
 type: entity
 project_id: playing-atari-deep-reinforcement-learning-2013
-arxiv: "1312.5602"
-venue: NIPS Deep Learning Workshop 2013
 tags: [paper, reinforcement-learning, dqn, atari, deepmind]
 status: complete
-updated: 2026-12-04
+updated: 2026-12-10
+arxiv: "1312.5602"
+venue: "NIPS Deep Learning Workshop 2013"
 summary: "2013 年的早期 DQN 用游戏像素、卷积 Q 网络和随机经验回放学习七项 Atari 离散控制任务；算法 1 不含独立的周期同步目标网络。"
+original: ../../sources/papers/playing-atari-drl-2013.md
+sources:
+  - ../../sources/papers/playing-atari-drl-2013.md
 related:
   - ../methods/value-based-reinforcement-learning.md
   - ../methods/reinforcement-learning.md
   - ../concepts/deep-rl-game-milestones.md
   - ./paper-human-level-control-deep-reinforcement-learning.md
-sources:
-  - ../../sources/papers/playing-atari-drl-2013.md
-original:
-  - ../../sources/papers/playing-atari-drl-2013.md
 ---
 
 # 用深度强化学习玩 Atari｜Playing Atari with Deep Reinforcement Learning
@@ -57,6 +56,14 @@ flowchart LR
   E --> P
 ```
 
+## 工程实践
+
+先记录原始得分、回合长度和固定验证状态上的 Q 值，再检查不同随机种子；Q 值变平滑不等于真实回合成绩稳定。源码运行时序图不适用：没有核实到与本论文算法对应的作者代码，2015 年官方实现另有归档。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 评测与对比
 
 表 1 在七个游戏上比较平均得分与单局最佳得分，两种口径不能互换。按作者比较范围，六项超过此前方法；Breakout、Enduro、Pong 三项超过其专家玩家。Space Invaders 仍低于最佳 HNeat；该游戏还将动作重复间隔切为 3，其他游戏用 4，因此不是所有细节完全相同。报告的训练预算为 1,000 万帧，不等同于独立决策次数。
@@ -68,10 +75,6 @@ flowchart LR
 - 分开记录观察帧、动作决策步和梯度更新步。
 - 对比基线时用相同初始条件、测试步数和统计口径。
 - 实现时期刊版的周期目标同步不可倒写成 2013 论文算法。
-
-## 工程实践
-
-先记录原始得分、回合长度和固定验证状态上的 Q 值，再检查不同随机种子；Q 值变平滑不等于真实回合成绩稳定。源码运行时序图不适用：没有核实到与本论文算法对应的作者代码，2015 年官方实现另有归档。
 
 ## 局限与风险
 

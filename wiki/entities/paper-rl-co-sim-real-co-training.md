@@ -1,22 +1,14 @@
 ---
 type: entity
 project_id: rl-co-sim-real-co-training
-tags:
-  - paper
-  - vla
-  - rl
-  - sim2real
-  - co-training
-  - manipulation
-  - tsinghua
-  - hit
-  - cmu
-  - pku
-  - shanghai-ai-lab
-  - zhongguancun-academy
+tags: [paper, vla, rl, sim2real, co-training, manipulation, tsinghua, hit, cmu, pku, shanghai-ai-lab, zhongguancun-academy]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2602.12628"
+summary: "RL-Co（arXiv:2602.12628）：先用真机加仿真示范做 SFT 协同训练热启动，再在仿真中做 RL 并加真机 SFT 损失作锚点；Franka 四个桌面任务、OpenVLA 与 π0.5 上真机平均成功率优于纯真机 SFT 与 SFT 协同训练。"
+original: ../../sources/papers/rl-co-sim-real-co-training_arxiv_2602_12628.md
+sources:
+  - ../../sources/papers/rl-co-sim-real-co-training_arxiv_2602_12628.md
 related:
   - ../methods/vla.md
   - ../methods/ppo.md
@@ -31,10 +23,6 @@ related:
   - ./mimicgen.md
   - ./paper-notebook-sim-and-real-co-training-a-simple-recipe-for-vis.md
   - ./paper-notebook-maniskill3-gpu-parallelized-robotics-simulation.md
-sources:
-  - ../../sources/papers/rl-co-sim-real-co-training_arxiv_2602_12628.md
-summary: "RL-Co（arXiv:2602.12628）：先用真机加仿真示范做 SFT 协同训练热启动，再在仿真中做 RL 并加真机 SFT 损失作锚点；Franka 四个桌面任务、OpenVLA 与 π0.5 上真机平均成功率优于纯真机 SFT 与 SFT 协同训练。"
-original: ../../sources/papers/rl-co-sim-real-co-training_arxiv_2602_12628.md
 ---
 
 # RL-Co：基于强化学习的仿真–真机协同训练（arXiv:2602.12628）
@@ -92,6 +80,10 @@ flowchart TD
 - **检查点选择（附录 G）：** 以仿真成功率收敛作为选择依据；图 13 显示真机成功率总体随仿真成功率上升，但相关并不完美。
 - **算力与时间（附录 J、表 8）：** Open Drawer 上 MimicGen 约 1.5 小时（RTX 4090），RL 约 9.43 小时（2×H100）；建仿真约 1 人日，四任务共享。π0.5 的四个 RL 运行分别用 3、4、2、3 张 H100。
 - **代码：** 论文只给了项目页，未列代码仓库，本页不填 `code:`。RL 侧训练框架用的是 RLinf，见 [RLinf-VLA](./paper-rlinf-vla.md)。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 评测证据与清单说法的对比核对
 

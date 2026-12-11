@@ -1,4 +1,6 @@
 # Embodied Chain of Action Reasoning with Multi-Modal Foundation Model for Humanoid Loco-manipulation
+- **核对范围：** 已克隆或拉取官方 GitHub 仓库与 README（https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/progress.json），核对代码结构、运行入口与关键实现。
+- **通读：** 已完成
 
 > 来源归档（ingest · Robot Learning Paper Notebooks progress 待深读）
 

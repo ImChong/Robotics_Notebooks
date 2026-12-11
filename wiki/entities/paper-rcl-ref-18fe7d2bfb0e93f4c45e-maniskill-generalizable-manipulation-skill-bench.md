@@ -2,10 +2,15 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 venue: "NeurIPS 2021 Datasets and Benchmarks Track"
-code: https://github.com/haosulab/ManiSkill
+code: "https://github.com/haosulab/ManiSkill"
 summary: "RCL Awesome WAM 清单收录（Benchmarks & simulators）；细节以原文 PDF / 项目页为准。"
+original: ../../sources/papers/rcl_awesome_wam_ref_18fe7d2bfb0e93f4c45e_maniskill-generalizable-manipulation-ski.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_18fe7d2bfb0e93f4c45e_maniskill-generalizable-manipulation-ski.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -13,10 +18,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_18fe7d2bfb0e93f4c45e_maniskill-generalizable-manipulation-ski.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # ManiSkill
@@ -41,17 +42,6 @@ RCL Awesome WAM 清单收录（Benchmarks & simulators）；细节以原文 PDF 
 - RCL Awesome WAM 清单收录（Benchmarks & simulators）；细节以原文 PDF / 项目页为准。
 - 想横向对照同一分组的其他工作，可以从 [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 逐条展开。
 - 顺着列表实体 [Awesome World-Action Models](paper-rcl-wam-robot-learning-control-survey.md) 与站内 WAM / VLA 方法页，可以接回对应的学习主线。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 035/564 |
-| 分组 | Benchmarks & simulators |
-| 出处 | NeurIPS 2021 Datasets and Benchmarks Track |
-| 论文 | <https://datasets-benchmarks-proceedings.neurips.cc/paper_files/paper/2021/hash/eda80a3d5b344bc40f3bc04f65b7a357-Abstract-round2.html> |
-| 代码/项目 | <https://github.com/haosulab/ManiSkill> |
-| 子类 / 象限 | 机器人操作基准 · 物理仿真 · 泛化评测 · 示范数据 · 不适用 |
 
 ## 核心机制（归纳）
 
@@ -88,6 +78,36 @@ flowchart LR
   Algo --> Eval["Unseen Test Objects Eval (Mean Success Rate)"]
 ```
 
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `haosulab/ManiSkill` 提供模型推理/评测/部署入口 `examples/baselines/diffusion_policy/train.py`、`examples/baselines/diffusion_policy/train_rgbd.py` 与 `examples/baselines/diffusion_policy/diffusion_policy/evaluate.py`（代码检出 `Args, WidowX250SBridgeDatasetFlatTable, evaluate`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as examples/baselines/diffusion_policy/train.py
+    participant SRV as examples/baselines/diffusion_policy/train_rgbd.p
+    participant MOD as examples/baselines/diffusion_policy/diffusion_po
+    participant ROB as numpy
+    CLI->>SRV: Start policy runner via evaluate
+    ROB->>SRV: Send multi-view image, state, and task instruction
+    SRV->>MOD: Forward world/action model Args
+    MOD-->>ROB: Return denoised / decoded action chunk for closed-loop step
+```
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 035/564 |
+| 分组 | Benchmarks & simulators |
+| 出处 | NeurIPS 2021 Datasets and Benchmarks Track |
+| 论文 | <https://datasets-benchmarks-proceedings.neurips.cc/paper_files/paper/2021/hash/eda80a3d5b344bc40f3bc04f65b7a357-Abstract-round2.html> |
+| 代码/项目 | <https://github.com/haosulab/ManiSkill> |
+| 子类 / 象限 | 机器人操作基准 · 物理仿真 · 泛化评测 · 示范数据 · 不适用 |
+
 ## 评测与指标
 
 - **数据集与任务划分规模（Table 1）**：
@@ -121,7 +141,7 @@ flowchart LR
 - 当数据集全部由高自由度成功轨迹构成时，离线 RL 基线（BCQ、TD3+BC）未展现出对简单 BC 的优势；如何结合在线微调（No External Annotations 赛道）或失败轨迹仍是开放方向。
 - 原文指出三项当前局限：资产规模仍有限（162 个）、仅涵盖 4 个短程技能、尚未开展 Sim-to-Real 真机验证；代码与基准已在 <https://github.com/haosulab/ManiSkill> 开源。
 
-## 常见误区
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

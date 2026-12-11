@@ -1,23 +1,22 @@
 ---
 type: entity
+project_id: oclo-dataset-free-compliant-humanoid-loco-manipulation
 tags: [paper, humanoid, loco-manipulation, whole-body-control, compliant-control, reinforcement-learning, unitree-g1, ucsd, yonsei]
 status: complete
-updated: 2026-10-10
-original:
-  - ../../sources/papers/oclo_arxiv_2610_05678.md
-project_id: oclo-dataset-free-compliant-humanoid-loco-manipulation
+updated: 2026-12-10
 arxiv: "2610.05678"
-project: https://oclo-humanoid.github.io/
+project: "https://oclo-humanoid.github.io/"
 summary: "OCLO 不用人体动作数据训练人形移动操作；从双末端目标在线生成骨盆/躯干姿态，并以力反馈参考偏移实现全身顺应。"
+original: ../../sources/papers/oclo_arxiv_2610_05678.md
+sources:
+  - ../../sources/papers/oclo_arxiv_2610_05678.md
+  - ../../sources/sites/oclo-humanoid.md
+  - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
 related:
   - ../tasks/loco-manipulation.md
   - ../concepts/whole-body-control.md
   - ./paper-sonic-transfer.md
   - ../overview/frontier-humanoid-quadruped-2026-10-05-10-09.md
-sources:
-  - ../../sources/papers/oclo_arxiv_2610_05678.md
-  - ../../sources/sites/oclo-humanoid.md
-  - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
 ---
 
 # Dataset-Free Compliant Humanoid Loco-Manipulation with Dynamic Online Posture（OCLO）
@@ -65,6 +64,20 @@ flowchart TD
 
 以上是论文方法的数据流概括；它不是源码运行时序图。当前未核实到公开可运行的官方代码。
 
+## 工程实践
+
+| 项目 | 可操作读法 |
+|---|---|
+| 命令接口 | 双末端目标简化上层任务表达，但下层仍需姿态补全与平衡控制 |
+| 姿态生成 | 几何解析先验适合快速给出可行初值；策略闭环采样可筛掉策略难跟踪的候选姿态 |
+| 顺应信号 | 用测得末端力调节参考目标；真机部署需验证力传感器、滤波、坐标变换与弹簧/阻尼参数 |
+| 数据与训练 | “无人体动作数据”不能替代策略训练所需的仿真环境、奖励设计和任务定义 |
+| 源码状态 | **待核实**：项目页当前无法读取，未发现可确认的官方仓库；源码运行时序图不适用，因为尚无可运行实现入口 |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验与结果
 
 | 证据类型 | 论文摘要报告 | 解读 |
@@ -84,16 +97,6 @@ flowchart TD
 3. **末端目标需要身体级冗余管理** — 解析姿态先验解决目标欠约束，策略闭环采样进一步纳入控制可行性。
 4. **顺应训练影响扰动恢复** — 让身体在接触时适度让步，减少只顾跟踪末端导致的失衡。
 5. **硬件范围仍有限** — 已报告 Unitree G1 七项任务；不能据此推断跨本体泛化或用户可复现性。
-
-## 工程实践
-
-| 项目 | 可操作读法 |
-|---|---|
-| 命令接口 | 双末端目标简化上层任务表达，但下层仍需姿态补全与平衡控制 |
-| 姿态生成 | 几何解析先验适合快速给出可行初值；策略闭环采样可筛掉策略难跟踪的候选姿态 |
-| 顺应信号 | 用测得末端力调节参考目标；真机部署需验证力传感器、滤波、坐标变换与弹簧/阻尼参数 |
-| 数据与训练 | “无人体动作数据”不能替代策略训练所需的仿真环境、奖励设计和任务定义 |
-| 源码状态 | **待核实**：项目页当前无法读取，未发现可确认的官方仓库；源码运行时序图不适用，因为尚无可运行实现入口 |
 
 ## 与其他工作对比
 

@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 venue: "ICLR 2022"
 summary: "提出冻结预训练权重、向注意力权重注入可训练低秩分解矩阵 BA 的 LoRA 参数高效微调方法，在 GPT-3 175B 上将可训练参数量降万倍、显存降 3 倍且推理零额外延迟（ICLR 2022）。"
+original: ../../sources/papers/rcl_awesome_wam_ref_71811bf04d6371d0bd82_lora-low-rank-adaptation-of-large-langua.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_71811bf04d6371d0bd82_lora-low-rank-adaptation-of-large-langua.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_71811bf04d6371d0bd82_lora-low-rank-adaptation-of-large-langua.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # LoRA
@@ -41,18 +42,6 @@ sources:
 - **突破全量微调与既有高效微调的效率–延迟瓶颈**：全量微调 GPT-3 175B 需为每个任务存储 175B 参数与优化器状态；串行 Adapter 会增加推理深度（GPT-2 Medium 在 `BS=1, Seq=128` 下延迟增加 **20.7%–30.3%**，Table 1）；Prefix-Tuning 会占用可用序列长度并在超参变化时呈非单调性能退化。
 - **以极低秩实现无损甚至超越全微调的下游效果**：验证了大模型下游适配权重增量 $\Delta W$ 具有极低「本征秩（intrinsic rank）」，即使在 $d_{\text{model}}=12,288$ 的 GPT-3 上，$r=1$ 或 $r=4$ 即可匹配或超过全量微调，同时支持多任务热切换与低成本微调 WAM / [VLA](../methods/vla.md) 策略主干。
 - **跨分组与技术地图入口**：横向对照同一分组的训练优化工作，见 [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 与 [Awesome World-Action Models](paper-rcl-wam-robot-learning-control-survey.md)。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 163/564 |
-| 分组 | Foundational work |
-| 作者与机构 | Edward Hu*, Yelong Shen*, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang, Weizhu Chen（Microsoft Corporation） |
-| 出处 | ICLR 2022 · `arXiv:2106.09685v2` |
-| 论文 | <https://openreview.net/forum?id=nZeVKeeFYf9> |
-| 官方代码 | <https://github.com/microsoft/LoRA> |
-| 子类 / 象限 | 训练优化与蒸馏 · 已开源（PyTorch 集成与 RoBERTa/DeBERTa/GPT-2 权重） |
 
 ## 核心机制（归纳）
 
@@ -83,6 +72,37 @@ flowchart LR
     SCALE --> SUM
     SUM -->|"部署合并: W = W_0 + (alpha / r) * BA"| INF["零额外延迟推理 / 快速减加切换任务"]
 ```
+
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `microsoft/LoRA` 提供基准运行与评测脚本 `examples/NLU/examples/text-classification/run_glue_no_trainer.py`、`examples/NLU/examples/legacy/seq2seq/run_eval.py` 与 `examples/NLU/examples/legacy/seq2seq/run_eval_search.py`（检出入口符号 `parse_args, generate_summaries_or_translations, parse_search_arg`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as examples/NLU/examples/text-classification/run_gl
+    participant HARN as examples/NLU/examples/legacy/seq2seq/run_eval.py
+    participant AGT as examples/NLU/examples/legacy/seq2seq/run_eval_se
+    participant MET as datasets
+    RUN->>HARN: Load benchmark manifest and task suite via parse_args
+    HARN->>AGT: Dispatch task observation and query generate_summaries_or_translations
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 163/564 |
+| 分组 | Foundational work |
+| 作者与机构 | Edward Hu*, Yelong Shen*, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang, Weizhu Chen（Microsoft Corporation） |
+| 出处 | ICLR 2022 · `arXiv:2106.09685v2` |
+| 论文 | <https://openreview.net/forum?id=nZeVKeeFYf9> |
+| 官方代码 | <https://github.com/microsoft/LoRA> |
+| 子类 / 象限 | 训练优化与蒸馏 · 已开源（PyTorch 集成与 RoBERTa/DeBERTa/GPT-2 权重） |
 
 ## 评测与指标
 

@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2506.02206"
+summary: "安全、实时导航是人形应用的基础，但现有双足导航框架常难以平衡计算效率与稳定行走所需的精度。本文提出一个分层框架，持续生成动态子目标引导机器人穿越杂乱环境：高层 RL 规划器在机器人中心坐标系里选子目标，低层基于 MPC 的规划器产出鲁棒行走步态去到达这些子目标。为加速并稳定训练，引入一种数据自举（data bootstrapping）技术——借基于模型的导航方法生成多样、信息丰富的数据集。在 Agility Digit 人形上、多种随机障碍场景仿真验证：相比原模型法与其它学习法，成功率与适应性显著提升。"
+original: ../../sources/papers/humanoid_pnb_rl-with-data-bootstrapping-for-dynamic-subgoal-p.md
+sources:
+  - ../../sources/papers/humanoid_pnb_rl-with-data-bootstrapping-for-dynamic-subgoal-p.md
 related:
   - ../overview/paper-notebook-category-08-navigation.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_rl-with-data-bootstrapping-for-dynamic-subgoal-p.md
-summary: "安全、实时导航是人形应用的基础，但现有双足导航框架常难以平衡计算效率与稳定行走所需的精度。本文提出一个分层框架，持续生成动态子目标引导机器人穿越杂乱环境：高层 RL 规划器在机器人中心坐标系里选子目标，低层基于 MPC 的规划器产出鲁棒行走步态去到达这些子目标。为加速并稳定训练，引入一种数据自举（data bootstrapping）技术——借基于模型的导航方法生成多样、信息丰富的数据集。在 Agility Digit 人形上、多种随机障碍场景仿真验证：相比原模型法与其它学习法，成功率与适应性显著提升。"
 ---
 
 # Reinforcement Learning with Data Bootstrapping for Dynamic Subgoal Pursuit in Humanoid Robot Navigation
@@ -62,12 +63,6 @@ flowchart TD
 
 图依据：论文 §II-A / §II-B / §III Data Bootstrapping / Fig. 2
 
-## 解决什么问题
-
-双足导航要**安全 + 实时**，但： - 难**平衡计算效率与稳定行走精度**； - 杂乱环境需**动态**调整路径； - RL 直接训练**慢且不稳**。
-
-论文要：一个**高效、稳定、适应杂乱环境**的分层导航框架。
-
 ## 核心机制
 
 1. **分层 RL+MPC 导航**：高层动态子目标 + 低层鲁棒步态；
@@ -76,6 +71,18 @@ flowchart TD
 4. **Digit 验证**：杂乱随机障碍场景成功率/适应性优于模型法与其它学习法。
 
 方法拆解（深读笔记小节）：分层：RL 子目标 + MPC 步态；数据自举（加速稳定训练）；评测；🧭 整体流程（mermaid）。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+双足导航要**安全 + 实时**，但： - 难**平衡计算效率与稳定行走精度**； - 杂乱环境需**动态**调整路径； - RL 直接训练**慢且不稳**。
+
+论文要：一个**高效、稳定、适应杂乱环境**的分层导航框架。
 
 ## 核心信息
 
@@ -102,12 +109,20 @@ flowchart TD
 - 框架上限受低层 MPC 约束：高层 RL 选得再好，也只能在 MPC 能稳定执行的子目标集合内起作用。
 - 本页为 **深读笔记编译** 的笔记摘要，量化 benchmark 与消融以笔记页和论文 PDF 为准。
 
+## 与其他工作对比
+
+- 与 [paper-notebook-category-08-navigation](../overview/paper-notebook-category-08-navigation.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
 - [腿足运动控制](../tasks/locomotion.md) — 延伸阅读，对照腿足移动任务。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-08-navigation](../overview/paper-notebook-category-08-navigation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)
@@ -118,7 +133,6 @@ flowchart TD
 - 深读笔记：<https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/08_Navigation/RL_with_Data_Bootstrapping_for_Dynamic_Subgoal_Pursuit_in_Humanoid_Navigation/RL_with_Data_Bootstrapping_for_Dynamic_Subgoal_Pursuit_in_Humanoid_Navigation.html>
 - 论文：<https://arxiv.org/abs/2506.02206>
 - [arXiv PDF](https://arxiv.org/pdf/2506.02206)：已通读方法部分（实验与附录以略读为准）：§I 引言、§II 分层导航框架（§II-A RL 子目标规划器、§II-B LIP 线性 MPC）、§III 数据自举训练；§IV 仿真结果仅略读
-
 
 ## 推荐继续阅读
 

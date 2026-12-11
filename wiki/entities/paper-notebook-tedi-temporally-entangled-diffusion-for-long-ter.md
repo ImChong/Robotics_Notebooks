@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
-status: stub
-updated: 2026-11-18
+status: complete
+updated: 2026-12-10
 arxiv: "2307.15042"
+summary: "去噪扩散概率模型（DDPM）逐步、小增量地合成样本——这种渐进性是其关键。TEDi 把这种渐进性应用到运动序列，并扩展 DDPM 以实现随时间变化的去噪，从而把\"扩散时间轴\"与\"运动时间轴\"两条轴纠缠（entangle）起来。具体：维护一个运动缓冲区（motion buffer），里面是越靠后越噪的姿态序列，对其迭代去噪，自回归地生成任意长的帧序列。每个扩散步只推进运动时间轴、而扩散时间轴保持静止，于是干净帧从缓冲区滑出、末端追加新噪声向量，实现长时程动作合成，适用于角色动画等。"
+original: ../../sources/papers/humanoid_pnb_tedi.md
+sources:
+  - ../../sources/papers/humanoid_pnb_tedi.md
 related:
   - ../overview/paper-notebook-category-14-human-motion.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_tedi.md
-summary: "去噪扩散概率模型（DDPM）逐步、小增量地合成样本——这种渐进性是其关键。TEDi 把这种渐进性应用到运动序列，并扩展 DDPM 以实现随时间变化的去噪，从而把\"扩散时间轴\"与\"运动时间轴\"两条轴纠缠（entangle）起来。具体：维护一个运动缓冲区（motion buffer），里面是越靠后越噪的姿态序列，对其迭代去噪，自回归地生成任意长的帧序列。每个扩散步只推进运动时间轴、而扩散时间轴保持静止，于是干净帧从缓冲区滑出、末端追加新噪声向量，实现长时程动作合成，适用于角色动画等。"
 ---
 
 # TEDi
@@ -58,12 +59,6 @@ flowchart TD
 
 图依据：论文 §3.1–3.4、Fig. 2 / Fig. 3。
 
-## 解决什么问题
-
-扩散做**长时程**动作合成难： - 一次性生成超长序列**代价高、不稳**； - 朴素自回归易**断裂/漂移**。
-
-TEDi 要：把扩散的渐进性"搬到"运动时间轴，**滑动缓冲**式地生成任意长动作。
-
 ## 核心机制
 
 1. **时间纠缠扩散 TEDi**：把渐进去噪搬到运动时间轴；
@@ -72,6 +67,18 @@ TEDi 要：把扩散的渐进性"搬到"运动时间轴，**滑动缓冲**式地
 4. **角色动画应用**：长时程动作合成。
 
 方法拆解（深读笔记小节）：两轴纠缠：运动时间轴 × 扩散时间轴；运动缓冲区 + 滑动生成；应用；🧭 整体流程（mermaid）。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+扩散做**长时程**动作合成难： - 一次性生成超长序列**代价高、不稳**； - 朴素自回归易**断裂/漂移**。
+
+TEDi 要：把扩散的渐进性"搬到"运动时间轴，**滑动缓冲**式地生成任意长动作。
 
 ## 核心信息
 
@@ -97,7 +104,15 @@ TEDi 要：把扩散的渐进性"搬到"运动时间轴，**滑动缓冲**式地
 - 边生成边执行的自回归特性契合在线控制（本页指其与 UniAct 的流式思路相通），这是它对具身任务最有迁移价值的一面。
 - 本页为深读笔记编译的笔记摘要，未给出量化 benchmark 与消融；长时程稳定性到底能撑多久，须回到笔记页与论文 PDF 核对。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [paper-notebook-category-14-human-motion](../overview/paper-notebook-category-14-human-motion.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
+## 关联页面
 
 - [Diffusion-based Motion Generation (基于扩散模型的运动生成)](../methods/diffusion-motion-generation.md) — 按运动位置分配噪声的滑动缓冲区别于整段同步去噪，应检查窗口边界与长时序连贯性。
 - [DeepMimic: 示例引导的技能学习](../methods/deepmimic.md) — 持续生成的动画若用于物理执行，还需独立跟踪器，动作长度可扩展不等于长期控制稳定。

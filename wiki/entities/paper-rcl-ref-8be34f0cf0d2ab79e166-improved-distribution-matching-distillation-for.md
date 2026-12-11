@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 venue: "NeurIPS 2024"
 summary: "RCL Awesome WAM 清单收录（Foundational work）；细节以原文 PDF / 项目页为准。"
+original: ../../sources/papers/rcl_awesome_wam_ref_8be34f0cf0d2ab79e166_improved-distribution-matching-distillat.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_8be34f0cf0d2ab79e166_improved-distribution-matching-distillat.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_8be34f0cf0d2ab79e166_improved-distribution-matching-distillat.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # Improved Distribution Matching Distillation for Fast Image Synthesis
@@ -40,16 +41,6 @@ RCL Awesome WAM 清单收录（Foundational work）；细节以原文 PDF / 项�
 - RCL Awesome WAM 清单收录（Foundational work）；细节以原文 PDF / 项目页为准。
 - 想横向对照同一分组的其他工作，可以从 [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 逐条展开。
 - 顺着列表实体 [Awesome World-Action Models](paper-rcl-wam-robot-learning-control-survey.md) 与站内 WAM / VLA 方法页，可以接回对应的学习主线。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 160/564 |
-| 分组 | Foundational work |
-| 出处 | NeurIPS 2024 |
-| 论文 | <https://proceedings.neurips.cc/paper_files/paper/2024/hash/54dcf25318f9de5a7a01f0a4125c541e-Abstract-Conference.html> |
-| 子类 / 象限 | 训练优化与蒸馏 · 扩散与流匹配基础 · 不适用 |
 
 ## 核心机制（归纳）
 
@@ -91,6 +82,22 @@ flowchart LR
 
 关于快采样生成模型与世界模型加速的关联，可参见站内 [World Action Models（WAM）](../concepts/world-action-models.md) 与 [generative-world-models.md](../methods/generative-world-models.md)。
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 160/564 |
+| 分组 | Foundational work |
+| 出处 | NeurIPS 2024 |
+| 论文 | <https://proceedings.neurips.cc/paper_files/paper/2024/hash/54dcf25318f9de5a7a01f0a4125c541e-Abstract-Conference.html> |
+| 子类 / 象限 | 训练优化与蒸馏 · 扩散与流匹配基础 · 不适用 |
+
 ## 评测与指标
 
 - **评测基准与指标**：ImageNet 64×64（50K 样本 FID↓）、零样本 MS-COCO 2014（30K 256×256 clean-FID↓；SDXL 10K 512×512 FID↓、299px 中心裁剪 Patch FID↓、OpenCLIP-G 分数↑、LPIPS 多样性↑），以及 ImageReward / Aesthetic Score 与 Prolific 人类偏好评估（128 条 PartiPrompts）。
@@ -117,7 +124,7 @@ flowchart LR
 - **工程调优要点**：TTUR（通常 5 次假分数更新对应 1 次生成器更新）是稳定无回归分布匹配的关键；SDXL 单步版仍需借用 timestep shift（t=399）与极少量（10K）短预热缓解块状噪声，而 4 步版则无需该技巧。
 - **适用边界**：相比原教师模型，蒸馏学生输出多样性略有下降（SDXL Diversity 0.61 vs. 0.64），且训练期引导尺度（guidance scale）固定，尚未支持推理时动态调节引导强度。
 
-## 常见误区
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

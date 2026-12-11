@@ -2,10 +2,15 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2608.05903"
-code: https://github.com/Haodong-Yan/Robust-WAM-release
+code: "https://github.com/Haodong-Yan/Robust-WAM-release"
 summary: "To overcome this dilemma, we propose Robust-WAM, a general post-training method for video-generation-based WAMs that preserves the VAE-based generative path and adds a lightweight semantic foresight alignment objective o"
+original: ../../sources/papers/rcl_awesome_wam_2608_05903_robust-wam-bridging-generative-pretraini.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_2608_05903_robust-wam-bridging-generative-pretraini.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -13,10 +18,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_2608_05903_robust-wam-bridging-generative-pretraini.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # Robust-WAM
@@ -62,6 +63,33 @@ flowchart TD
 
 图依据：论文 §3.1–§3.3（语义前瞻对齐）。
 
+## 核心机制（归纳）
+
+### 策展导读要点
+
+To overcome this dilemma, we propose Robust-WAM, a general post-training method for video-generation-based WAMs that preserves the VAE-based generative path and adds a lightweight semantic foresight alignment objective on the action stream.
+
+本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
+
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `Haodong-Yan/Robust-WAM-release` 提供模型推理/评测/部署入口 `geact-RW/web_infer_utils/openpi_client/runtime/agents/policy_agent.py`、`geact-RW/web_infer_utils/openpi_client/runtime/agent.py` 与 `geact-RW/web_infer_utils/openpi_client/runtime/environment.py`（代码检出 `PolicyAgent, Agent, Environment`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as geact-RW/web_infer_utils/openpi_client/runtime/a
+    participant SRV as geact-RW/web_infer_utils/openpi_client/runtime/a
+    participant MOD as geact-RW/web_infer_utils/openpi_client/runtime/e
+    participant ROB as typing_extensions
+    CLI->>SRV: Start policy runner via main
+    ROB->>SRV: Send multi-view image, state, and task instruction
+    SRV->>MOD: Forward world/action model PolicyAgent
+    MOD-->>ROB: Return denoised / decoded action chunk for closed-loop step
+```
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -72,14 +100,6 @@ flowchart TD
 | 论文 | <https://arxiv.org/abs/2608.05903> |
 | 代码/项目 | <https://github.com/Haodong-Yan/Robust-WAM-release> |
 | 子类 / 象限 | 潜空间预测与JEPA · 泛化与动作对齐 · 四象限外 |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-To overcome this dilemma, we propose Robust-WAM, a general post-training method for video-generation-based WAMs that preserves the VAE-based generative path and adds a lightweight semantic foresight alignment objective on the action stream.
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
 
 ## 评测与指标
 
@@ -101,7 +121,7 @@ To overcome this dilemma, we propose Robust-WAM, a general post-training method 
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

@@ -4,6 +4,10 @@ tags: [paper, humanoid-paper-notebooks, manipulation, humanoid, sim2real, co-tra
 status: complete
 updated: 2026-12-10
 arxiv: "2503.24361"
+summary: "大规模真实机器人数据集潜力大，但真实人类数据采集费时费力。本文主张：与其只做 sim-to-real 迁移，不如在训练时直接把「仿真」与「真实」数据集混合协同训练（co-training）。通过在机械臂与人形系统、多样操作任务上的系统实验，作者证明：即便仿真与真实数据有明显差异，仿真数据也能把真实任务表现平均提升 38%。这给出一个简单有效的视觉操作训练配方。"
+original: ../../sources/papers/humanoid_pnb_sim-and-real-co-training.md
+sources:
+  - ../../sources/papers/humanoid_pnb_sim-and-real-co-training.md
 related:
   - ../overview/paper-notebook-category-06-manipulation.md
   - ../overview/humanoid-paper-notebooks-index.md
@@ -12,10 +16,6 @@ related:
   - ./paper-notebook-robocasa-large-scale-simulation-of-everyday-task.md
   - ./paper-notebook-dexmimicgen-automated-data-generation-for-bimanu.md
   - ./paper-notebook-a-systematic-study-of-data-modalities-and-strate.md
-sources:
-  - ../../sources/papers/humanoid_pnb_sim-and-real-co-training.md
-summary: "大规模真实机器人数据集潜力大，但真实人类数据采集费时费力。本文主张：与其只做 sim-to-real 迁移，不如在训练时直接把「仿真」与「真实」数据集混合协同训练（co-training）。通过在机械臂与人形系统、多样操作任务上的系统实验，作者证明：即便仿真与真实数据有明显差异，仿真数据也能把真实任务表现平均提升 38%。这给出一个简单有效的视觉操作训练配方。"
-original: ../../sources/papers/humanoid_pnb_sim-and-real-co-training.md
 ---
 
 # Sim-and-Real Co-Training
@@ -69,12 +69,6 @@ flowchart TD
 
 图依据：论文 §III-A、§III-C、§IV-C、§IV-D（Fig. 2、Eq. 1）
 
-## 解决什么问题
-
-真实数据采集贵，仿真数据多但有域差距： - 纯 **sim-to-real 迁移**常需精心对齐； - 想更**简单**地用上仿真数据提升真实表现。
-
-论文要：一个**简单配方**——直接 **sim + real 协同训练**，看仿真数据能否稳定帮真实任务。
-
 ## 核心机制
 
 1. **sim+real 协同训练配方**：训练时混合，而非两段迁移；
@@ -83,6 +77,21 @@ flowchart TD
 4. **简单可复用**：易嫁接到现有视觉操作流程。
 
 方法拆解（深读笔记小节）：协同训练（sim + real 混合）；系统实验（臂 + 人形）；结论；🧭 整体流程（mermaid）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+真实数据采集贵，仿真数据多但有域差距： - 纯 **sim-to-real 迁移**常需精心对齐； - 想更**简单**地用上仿真数据提升真实表现。
+
+论文要：一个**简单配方**——直接 **sim + real 协同训练**，看仿真数据能否稳定帮真实任务。
 
 ## 核心信息
 
@@ -97,7 +106,6 @@ flowchart TD
 | 笔记阅读日期 | 2026-06-21 |
 
 ## 实验与评测
-
 
 **设置**：两个真实域——Panda Kitchen（Franka + DROID 桌面硬件，3 个任务各 50 条演示）与 Humanoid Tabletop（Fourier GR-1，mink IK 控制、头部第一视角相机，3 个任务各 20 条演示）。仿真数据两类：任务无关的先验仿真数据（Prior）与为每个真实任务粗略搭建的「数字表亲」数据（DC，任务定义与相机视角近似对齐）。策略为 Diffusion Policy（RGB + 本体）。
 
@@ -135,11 +143,6 @@ flowchart TD
 - 对人形尤其划算：真实采集本就更难，这条配方直接降低对昂贵真机数据的依赖。
 - 与 DreamGen、DexMimicGen 等「用仿真/合成数据扩规模」的路线互补——那些工作解决数据从哪来，本文解决数据怎么混。
 
-## 工程实践
-
-- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
-- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
-
 ## 局限与风险
 
 - **任务类型偏窄**：多为取放，高精度插装与更长时程任务未验证（论文自述）。
@@ -153,7 +156,7 @@ flowchart TD
 - [模仿学习](../methods/imitation-learning.md) — 延伸阅读，了解从示范或参考动作学习。
 - [机器人操作](../tasks/manipulation.md) — 延伸阅读，对照机器人操作任务。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-06-manipulation](../overview/paper-notebook-category-06-manipulation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

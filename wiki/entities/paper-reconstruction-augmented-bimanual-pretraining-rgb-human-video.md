@@ -1,25 +1,24 @@
 ---
 type: entity
+project_id: reconstruction-augmented-bimanual-pretraining-rgb-human-video
 tags: [paper, bimanual, manipulation, rgbd, visuomotor-pretraining]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-10
 arxiv: "2610.29716"
-project_id: reconstruction-augmented-bimanual-pretraining-rgb-human-video
 project: "https://spatial-dex.github.io/"
 code: "https://github.com/grillab/SpatialDex"
-original:
+summary: "SpatialDex 从 RGB 人类视频重建并对齐三维场景与手部运动，通过几何条件和未来几何监督预训练，再用目标机器人 RGB-D 示范微调双臂手腕与手指策略。"
+original: ../../sources/papers/reconstruction-augmented-bimanual-pretraining-rgb-human-video_arxiv_2610_29716.md
+sources:
   - ../../sources/papers/reconstruction-augmented-bimanual-pretraining-rgb-human-video_arxiv_2610_29716.md
+  - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md
+  - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
 related:
   - ../overview/senlanke-weekly-2026-10-19-23-manipulation-technology-map.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
   - ../overview/embodied-station-2026-10-29-58-papers-technology-map.md
   - ../tasks/bimanual-manipulation.md
-sources:
-  - ../../sources/papers/reconstruction-augmented-bimanual-pretraining-rgb-human-video_arxiv_2610_29716.md
-  - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md
-  - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
-summary: "SpatialDex 从 RGB 人类视频重建并对齐三维场景与手部运动，通过几何条件和未来几何监督预训练，再用目标机器人 RGB-D 示范微调双臂手腕与手指策略。"
 ---
 
 # SpatialDex：用 RGB 人类视频重建预训练双臂灵巧操作（Reconstruction-Augmented Visuomotor Pre-Training of 3D-Grounded Bimanual Dexterity from RGB-Only Human Videos）
@@ -86,6 +85,23 @@ sequenceDiagram
 
 本地运行了 4 个合成输入 CPU 检查：Wuji 与 Allegro 的 MANO 布局打包／解包、Wuji 的相机／世界系往返、零腕部增量下保持手腕锚点并保留绝对手指目标。未运行权重、GPU、整段仿真或真机。
 
+### 源码运行时序图
+
+官方仓库 `grillab/SpatialDex` 提供基准运行与评测脚本 `spatialdex/eval/wuji/__main__.py`、`spatialdex/eval/dexjoco/__main__.py` 与 `spatialdex/eval/wuji/run.py`（检出入口符号 `load_config, nominal_scenes, open_video`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as spatialdex/eval/wuji/__main__.py
+    participant HARN as spatialdex/eval/dexjoco/__main__.py
+    participant AGT as spatialdex/eval/wuji/run.py
+    participant MET as spatialdex
+    RUN->>HARN: Load benchmark manifest and task suite via load_config
+    HARN->>AGT: Dispatch task observation and query nominal_scenes
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
+
 ## 评测与对比
 
 | 作者报告 | SpatialDex | 可比对照与条件 |
@@ -119,6 +135,8 @@ sequenceDiagram
 
 - [论文、作者项目及发布核对记录](../../sources/papers/reconstruction-augmented-bimanual-pretraining-rgb-human-video_arxiv_2610_29716.md)。
 - [论文 v1](https://arxiv.org/html/2610.29716v1) · [作者项目](https://spatial-dex.github.io/) · [数据卡](https://huggingface.co/datasets/grillab/spatialdex)。
+- [wechat_senlanke_weekly_manipulation_2026-10-19_23](../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md)
+- [wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29](../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md)
 
 ## 推荐继续阅读
 

@@ -2,9 +2,15 @@
 type: entity
 tags: [paper, 3d-generation, geometry-images, thin-shell, garment, diffusion, vae, tsdf, eccv2026, clo-virtual-fashion]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2607.13365"
 venue: "ECCV 2026"
+summary: "DiffGI（arXiv:2607.13365，ECCV 2026，CLO）：连续 2D TSDF geometry image + Differentiable Marching Squares，把薄壳/非流形表面压入 32×32×4 潜空间再做条件潜扩散；GarmageSet image-to-3D 约 23K 顶点、CD 1.35，优于 TRELLIS/GarmageNet；代码截至入库日 Code (soon)。"
+original: ../../sources/papers/diffgi_arxiv_2607_13365.md
+sources:
+  - ../../sources/papers/diffgi_arxiv_2607_13365.md
+  - ../../sources/sites/ejshim-diffgi-github-io.md
+  - ../../sources/repos/diffgi.md
 related:
   - ./paper-clothtransformer-unified-latent-cloth-simulation.md
   - ./paper-physforge-physics-grounded-3d-assets.md
@@ -14,11 +20,6 @@ related:
   - ../concepts/differentiable-simulation.md
   - ../concepts/sim2real.md
   - ../tasks/manipulation.md
-sources:
-  - ../../sources/papers/diffgi_arxiv_2607_13365.md
-  - ../../sources/sites/ejshim-diffgi-github-io.md
-  - ../../sources/repos/diffgi.md
-summary: "DiffGI（arXiv:2607.13365，ECCV 2026，CLO）：连续 2D TSDF geometry image + Differentiable Marching Squares，把薄壳/非流形表面压入 32×32×4 潜空间再做条件潜扩散；GarmageSet image-to-3D 约 23K 顶点、CD 1.35，优于 TRELLIS/GarmageNet；代码截至入库日 Code (soon)。"
 ---
 
 # DiffGI（Differentiable Geometry Images · ECCV 2026）
@@ -49,17 +50,6 @@ summary: "DiffGI（arXiv:2607.13365，ECCV 2026，CLO）：连续 2D TSDF geomet
 - **Geometry image 的可微闭环：** 先前 Omages / GarmageNet 仍用二值 mask，边界台阶化且重建后处理断梯度；DiffGI 用 TSDF + DMS 把「表示—重建—损失」连成一条图。
 - **工程轻量：** \(32\times32\) 潜扩散在 RTX 4070 约 **1.2 s / 3.2 GB**，MacBook M4 CPU 约 **8.5 s**，相对 TRELLIS-image 显存与时延更友好。
 - **选型提醒：** 截至 **2026-07-27** 项目页 **Code (soon)**，官方仓仅站点静态资源——可读方法与数字，**不能**当已开源复现基线。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 科洛虚拟时尚（CLO Virtual Fashion） |
-| **Venue** | ECCV 2026 |
-| **表示** | \(256\times256\times4\) DiffGI（RGB 位置 + 1ch TSDF）→ VAE \(32\times32\times4\) |
-| **数据** | ABO（家具开结构）、GarmageSet（~14.8k 可仿真服装）、WARDROBE（零样本 RGB 定性） |
-| **条件任务** | 类别标签 / 单视图（DINOv2）/ 2D 缝纫图案占用 |
-| **开源** | **待发布** — 项目页 Code (soon)；[`EJShim/diffgi`](https://github.com/EJShim/diffgi) 仅 `docs/` |
 
 ## 流程总览
 
@@ -105,10 +95,6 @@ flowchart TB
 
 DMTet / FlexiCubes 等在 **3D 网格** 上可微提面，内存立方增长且不天然带 UV。DiffGI 把可微等值面搬到 **2D UV 栅格**，用 \(O(N^2)\) 换薄壳友好与工业 UV 兼容——对「要进布料仿真」的资产管线比「只要封闭好看网格」更对口。
 
-## 源码运行时序图
-
-**不适用**（截至 **2026-07-27**）：项目页 **Code (soon)**；公开仓 [`EJShim/diffgi`](https://github.com/EJShim/diffgi) 仅含项目页 `docs/` 静态资源，**无** train / eval / checkpoint 入口。代码发布后应补本节 `sequenceDiagram` 并对齐 [`sources/repos/diffgi.md`](../../sources/repos/diffgi.md)。
-
 ## 工程实践
 
 | 项 | 建议 |
@@ -120,6 +106,17 @@ DMTet / FlexiCubes 等在 **3D 网格** 上可微提面，内存立方增长且�
 | 增强 | UV chart 级 90° 旋转与重打包，改布局不改 chart 内几何 |
 | 开源边界 | **勿假设可复现**；跟踪项目页 Code 与仓内是否出现训练脚本 |
 | 源码运行时序图 | **不适用**（无可运行官方实现） |
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 科洛虚拟时尚（CLO Virtual Fashion） |
+| **Venue** | ECCV 2026 |
+| **表示** | \(256\times256\times4\) DiffGI（RGB 位置 + 1ch TSDF）→ VAE \(32\times32\times4\) |
+| **数据** | ABO（家具开结构）、GarmageSet（~14.8k 可仿真服装）、WARDROBE（零样本 RGB 定性） |
+| **条件任务** | 类别标签 / 单视图（DINOv2）/ 2D 缝纫图案占用 |
+| **开源** | **待发布** — 项目页 Code (soon)；[`EJShim/diffgi`](https://github.com/EJShim/diffgi) 仅 `docs/` |
 
 ## 实验与评测
 
@@ -173,13 +170,6 @@ CD 为 \(\times10^{-3}\) 量级（与论文表一致）。ABO 上 NC 略低于�
 4. **部署读法：轻量推理已验证，复现代码未发布** — 可引用延迟/显存数字做选型预研，但训练栈需等 Code 落地。
 5. **与 sim-ready 资产线互补** — DiffGI 强在薄壳几何与 UV；关节/材质/碰撞字段仍需 PhysForge / Articraft / EmbodiedGen 等路线。
 
-## 局限与风险
-
-- **锐棱圆角：** TSDF 线性插值对极端尖角机械件可能局部 round。
-- **无纹理/PBR：** 当前只生成几何。
-- **跨 chart 接缝：** 影响物理仿真连续性；作者列为未来工作。
-- **开源风险：** 项目页宣称 soon，入库日无可运行入口——避免在复现清单中写成「已开源」。
-
 ## 与其他工作对比
 
 | 路线 | 代表 | 相对 DiffGI |
@@ -191,6 +181,17 @@ CD 为 \(\times10^{-3}\) 量级（与论文表一致）。ABO 上 NC 略低于�
 | Sim-ready 资产 | [PhysForge](./paper-physforge-physics-grounded-3d-assets.md) / [Articraft](./articraft.md) | 关节与物理字段；DiffGI 偏表面几何保真 |
 | 减法式部件生成 | [SCULPT](./paper-sculpt-subtractive-3d-part-generation.md) | TRELLIS.2 latent recurrent split；纹理部件分解，非薄壳 GI |
 | 文本引导 mesh 编辑 | [RADmesh](./paper-radmesh.md) | 同属 ECCV 2026 显式网格；RADmesh 从已有 mesh **形变+remesh**，DiffGI 从 GI **生成**薄壳 |
+
+
+## 源码运行时序图
+
+**不适用**（截至 **2026-07-27**）：项目页 **Code (soon)**；公开仓 [`EJShim/diffgi`](https://github.com/EJShim/diffgi) 仅含项目页 `docs/` 静态资源，**无** train / eval / checkpoint 入口。代码发布后应补本节 `sequenceDiagram` 并对齐 [`sources/repos/diffgi.md`](../../sources/repos/diffgi.md)。
+## 局限与风险
+
+- **锐棱圆角：** TSDF 线性插值对极端尖角机械件可能局部 round。
+- **无纹理/PBR：** 当前只生成几何。
+- **跨 chart 接缝：** 影响物理仿真连续性；作者列为未来工作。
+- **开源风险：** 项目页宣称 soon，入库日无可运行入口——避免在复现清单中写成「已开源」。
 
 ## 关联页面
 

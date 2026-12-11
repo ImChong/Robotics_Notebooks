@@ -1,15 +1,14 @@
 ---
 type: entity
 project_id: robosimready
-arxiv: "2612.00957"
-project: https://robosimready.github.io/
-code: https://github.com/RoboSimReady/code
-status: complete
-updated: 2026-12-09
 tags: [paper, benchmark, simulation, real2sim, uiuc]
+status: complete
+updated: 2026-12-10
+arxiv: "2612.00957"
+project: "https://robosimready.github.io/"
+code: "https://github.com/RoboSimReady/code"
 summary: "用可执行的物理和交互测试检验编码智能体从真实观测构建的仿真资产，并将外观几何保真度单独量化。"
-original:
-  - ../../sources/papers/robosimready-arxiv-2612-00957.md
+original: ../../sources/papers/robosimready-arxiv-2612-00957.md
 sources:
   - ../../sources/papers/robosimready-arxiv-2612-00957.md
 related:
@@ -31,15 +30,6 @@ RoboSimReady 是一套横跨 MuJoCo 和 Isaac Sim 的 Real2Sim 评测，给编�
 | USD | Universal Scene Description | Isaac Sim 使用的场景描述格式 |
 | SSIM | Structural Similarity Index Measure | 外观相似度指标之一，不决定物理可用性 |
 
-## 核心信息
-
-| 项目 | 内容 |
-|---|---|
-| 机构 | 伊利诺伊大学厄巴纳-香槟分校（UIUC） |
-| 原文版本 | arXiv:2612.00957v1 |
-| 轨道 | Scene、Object、Demonstration Real2Sim |
-| 引擎 | MuJoCo 4.0.0 与 Isaac Sim 6.2.0 |
-
 ## 为什么重要
 
 画面像真实场景不代表门能打开、抓取能发生或已录轨迹可重放。这个基准把资产交付要求具体化：可加载、稳定、有合理的碰撞和物理、清单能映射到真实仿真身体，以及机器人确实能交互。它可以补充 [仿真到真机流程](../methods/sim2real-transfer-workflow.md) 的资产验收，但本身不验证下游 [机器人策略学习](../methods/robot-policy-learning.md) 或迁移收益。
@@ -57,6 +47,36 @@ flowchart LR
     D --> F["脚本任务、抓取或留出示范重放"]
     F --> G["分项报告与失败原因"]
 ```
+
+## 工程实践
+
+先固定模拟器版本和条目，再分别建立正常对照与单项损坏对照，如错误关节或丢失碰撞体。检查轴不宜混在单个分数：先验收加载、物理和动作，再单列外观。官方仓库列有公开数据、冻结配置、评测程序及运行记录入口，完整数据下载和 CUDA 渲染不属于本次静态核验。
+
+### 源码运行时序图
+
+官方仓库 `RoboSimReady/code` 提供仿真训练与策略运行入口 `src/robosimready/evaluation/demos/media.py`、`src/robosimready/evaluation/demos/rules.py` 与模块 `src/robosimready/evaluation/demos/scenes.py`（检出类/函数 `camera_to_base, frames, violations`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as src/robosimready/evaluation/demos/media.py
+    participant ENV as src/robosimready/evaluation/demos/rules.py
+    participant POL as src/robosimready/evaluation/demos/scenes.py
+    participant SIM as imageio
+    CLI->>ENV: Parse args & initialize environment via camera_to_base
+    ENV->>SIM: Step physics & sample observations/rewards
+    SIM-->>POL: Feed proprioception / visual observation tensor
+    POL->>ENV: Compute action via frames and log rollout/checkpoint
+```
+
+## 核心信息
+
+| 项目 | 内容 |
+|---|---|
+| 机构 | 伊利诺伊大学厄巴纳-香槟分校（UIUC） |
+| 原文版本 | arXiv:2612.00957v1 |
+| 轨道 | Scene、Object、Demonstration Real2Sim |
+| 引擎 | MuJoCo 4.0.0 与 Isaac Sim 6.2.0 |
 
 ## 公开代码运行时序
 
@@ -89,14 +109,6 @@ sequenceDiagram
 - 表 2 在全项参评的六种智能体中，Claude Opus 5.5 的 45 分钟综合分最高：MuJoCo **43/100**（95% bootstrap 区间 40–47），Isaac Sim **42/100**（40–45）。这是三轨综合分，不是交互任务成功率。
 - 房间交互项最高分为 MuJoCo **13**、Isaac Sim **29**，重放项最高分 **13**。能抵达交互点和能正确操作是不同结果。表 4 的 GPT-6 Astra 仅跑私有项，不与主表全项直接排序。
 
-## 工程实践
-
-先固定模拟器版本和条目，再分别建立正常对照与单项损坏对照，如错误关节或丢失碰撞体。检查轴不宜混在单个分数：先验收加载、物理和动作，再单列外观。官方仓库列有公开数据、冻结配置、评测程序及运行记录入口，完整数据下载和 CUDA 渲染不属于本次静态核验。
-
-## 局限与风险
-
-交互依赖脚本、辅助初始位置及开环示范重放，未评估学得策略迁移到真实机器人的收益；私有子集未公开。公开仓库没有根目录许可证文件，不能把论文许可等同代码或第三方资产许可。
-
 ## 对比与选型
 
 已有几何指标仍用于测外观，但不能替代可执行的物理测试。比较不同智能体时应逐项对齐轨道、模拟器、时间预算和公开或私有划分。
@@ -105,9 +117,9 @@ sequenceDiagram
 
 把「看起来对」与「执行起来对」分别写成能失败的测试，才适合用仿真资产支撑后续机器人训练。
 
-## 推荐继续阅读
+## 局限与风险
 
-先读 [仿真到真机流程](../methods/sim2real-transfer-workflow.md) 的底层验收，再看 [机器人策略学习](../methods/robot-policy-learning.md) 的下游评测协议。
+交互依赖脚本、辅助初始位置及开环示范重放，未评估学得策略迁移到真实机器人的收益；私有子集未公开。公开仓库没有根目录许可证文件，不能把论文许可等同代码或第三方资产许可。
 
 ## 关联页面
 
@@ -119,3 +131,7 @@ sequenceDiagram
 
 - [论文与源码核对归档](../../sources/papers/robosimready-arxiv-2612-00957.md)
 - [官方项目页](https://robosimready.github.io/)
+
+## 推荐继续阅读
+
+先读 [仿真到真机流程](../methods/sim2real-transfer-workflow.md) 的底层验收，再看 [机器人策略学习](../methods/robot-policy-learning.md) 的下游评测协议。

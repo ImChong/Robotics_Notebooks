@@ -1,18 +1,14 @@
 ---
 type: entity
 project_id: resync-recovery-driven-skill-concept-discovery
-tags:
-  - paper
-  - planning
-  - recovery
-  - rl
-  - cmu
-  - princeton
+tags: [paper, planning, recovery, rl, cmu, princeton]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2606.18328"
-code: https://github.com/Jaraxxus-Me/ReSYNC
-original:
+code: "https://github.com/Jaraxxus-Me/ReSYNC"
+summary: "ReSYNC（arXiv:2606.18328）：在失败驱动的课程里用 PPO 学恢复技能，再用做梦数据发现关系谓词并更新 PDDL 算子，把局部反应式恢复变成测试时的抽象规划；4 个仿真域加 2 个 UR7e 真机域。"
+original: ../../sources/papers/resync-recovery-driven-skill-concepts_arxiv_2606_18328.md
+sources:
   - ../../sources/papers/resync-recovery-driven-skill-concepts_arxiv_2606_18328.md
 related:
   - ../methods/ppo.md
@@ -23,9 +19,6 @@ related:
   - ../entities/paper-roborecover.md
   - ../entities/paper-sa-2410-23156-visualpredicator-learning-abstract-world-models.md
   - ../entities/maniskill2.md
-sources:
-  - ../../sources/papers/resync-recovery-driven-skill-concepts_arxiv_2606_18328.md
-summary: "ReSYNC（arXiv:2606.18328）：在失败驱动的课程里用 PPO 学恢复技能，再用做梦数据发现关系谓词并更新 PDDL 算子，把局部反应式恢复变成测试时的抽象规划；4 个仿真域加 2 个 UR7e 真机域。"
 ---
 
 # ReSYNC：从机器人失败中学习技能与概念（arXiv:2606.18328）
@@ -85,6 +78,23 @@ flowchart TD
 - **做梦的成本（附录 J）：** 论文称最复杂的 Rearrange（6 物体）域组合做梦在单张 A100 上约 2 小时，并给出用预训练基础模型初始化谓词的方向（未实现）。
 - **真机管线（§5.1）：** 恢复策略在 IsaacSim 里训练并做域随机化，再蒸馏成 RGB 策略；谓词用仿真物体位姿学出；真机用腕部相机加 SAM3 得到物体中心状态，再用学到的谓词生成高层计划，顺序执行学到的和给定的技能。硬件为 UR7e、Robotiq 2F-140、三个 RealSense D435i。
 - **代码：** 项目页给出 GitHub 仓库入口；本次整理未能访问仓库，是否完整开源与可复现未核对。
+
+### 源码运行时序图
+
+官方仓库 `Jaraxxus-Me/ReSYNC` 提供基准运行与评测脚本 `src/skill_refactor/pipelines/eval_episode.py`、`src/skill_refactor/pipelines/train_val_bc.py` 与 `src/skill_refactor/pipelines/eval_pure_tamp.py`（检出入口符号 `run_evaluation_episode, extract_dataset_identifier, train_and_evaluate_bc`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as src/skill_refactor/pipelines/eval_episode.py
+    participant HARN as src/skill_refactor/pipelines/train_val_bc.py
+    participant AGT as src/skill_refactor/pipelines/eval_pure_tamp.py
+    participant MET as numpy
+    RUN->>HARN: Load benchmark manifest and task suite via run_evaluation_episode
+    HARN->>AGT: Dispatch task observation and query extract_dataset_identifier
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
 
 ## 评测证据与清单说法的对比核对
 

@@ -2,7 +2,12 @@
 type: overview
 tags: [overview, survey, embodied-ai, wam, vla, cross-embodiment, technology-map]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
+summary: "依据具身智能小站 2026-08-28 九篇开源盘点，把近期工作读成任务规格、时间记忆、跨本体几何、推理与多臂、三维世界令牌、主动学习补课、韧性定位与行业词表四组。"
+original: ../../sources/blogs/wechat_embodied_station_wam_vla_cross_embodiment_9_papers_2026-08-28.md
+sources:
+  - ../../sources/blogs/wechat_embodied_station_wam_vla_cross_embodiment_9_papers_2026-08-28.md
+  - ../../sources/raw/wechat_embodied_station_wam_vla_cross_embodiment_9_papers_2026-08-28.md
 related:
   - ../entities/paper-zero-wam.md
   - ../entities/paper-streampi.md
@@ -18,19 +23,15 @@ related:
   - ../methods/generative-world-models.md
   - ./open-source-8-papers-technology-map.md
   - ./vla-robustness-9-papers-technology-map.md
-sources:
-  - ../../sources/blogs/wechat_embodied_station_wam_vla_cross_embodiment_9_papers_2026-08-28.md
-  - ../../sources/raw/wechat_embodied_station_wam_vla_cross_embodiment_9_papers_2026-08-28.md
-summary: "依据具身智能小站 2026-08-28 九篇开源盘点，把近期工作读成任务规格、时间记忆、跨本体几何、推理与多臂、三维世界令牌、主动学习补课、韧性定位与行业词表四组。"
 ---
 
 # WAM / VLA / 跨本体：9 篇论文的阅读坐标
 
 > **本页定位**：为 [具身智能小站 · 9 篇开源盘点](https://mp.weixin.qq.com/s/FNhRO3KOm8k8CkJEqystQQ)（2026-08-28）提供 **按四类问题组织的阅读坐标**；不复述每篇方法细节。姊妹近期盘点见 [开源 8 篇](./open-source-8-papers-technology-map.md)、[VLA 可执行性 9 篇](./vla-robustness-9-papers-technology-map.md)、[视频–接触–控制 10 篇](./video-contact-control-10-papers-technology-map.md)。
 
-## 一句话观点
+## 一句话定义
 
-**具身策略正在把关键接口显式化：视频当任务规格、注意力当时间记忆、相机几何当跨本体动作、语言推理当测试时计算——单项刷榜不如看接口能否在真机上闭环。**
+**WAM / VLA / 跨本体：9 篇论文的阅读坐标**：依据具身智能小站 2026-08-28 九篇开源盘点，把近期工作读成任务规格、时间记忆、跨本体几何、推理与多臂、三维世界令牌、主动学习补课、韧性定位与行业词表四组。
 
 ## 英文缩写速查
 
@@ -41,11 +42,10 @@ summary: "依据具身智能小站 2026-08-28 九篇开源盘点，把近期工�
 | UCAG | Unified Camera-centric Action Geometry | 相机坐标统一动作几何 |
 | IMU | Inertial Measurement Unit | Super Odometry 的对等后备模态 |
 
-## 为什么单独做这张地图
+## 为什么重要
 
-- 公众号把 9 篇放在「WAM、VLA、跨本体」同一叙事里，并强调开放资源形态已经分化。
-- **9 篇各有一页**；注意 GaussianDream++ 与清单里的 GaussianDream 是 **不同 arXiv**，别读混。
-- 把 9 篇放在一页里横向对照，省去逐篇翻找。
+- **研究与工程定位：** 依据具身智能小站 2026-08-28 九篇开源盘点，把近期工作读成任务规格、时间记忆、跨本体几何、推理与多臂、三维世界令牌、主动学习补课、韧性定位与行业词表四组。
+- **知识网络作用：** 补充同类方法、系统边界与选型证据，支撑下游控制器或系统集成设计。
 
 ## 流程总览
 
@@ -70,6 +70,20 @@ flowchart TB
   C --> DEP
   W --> DEP
 ```
+
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
+
+## 一句话观点
+
+**具身策略正在把关键接口显式化：视频当任务规格、注意力当时间记忆、相机几何当跨本体动作、语言推理当测试时计算——单项刷榜不如看接口能否在真机上闭环。**
+
+## 为什么单独做这张地图
+
+- 公众号把 9 篇放在「WAM、VLA、跨本体」同一叙事里，并强调开放资源形态已经分化。
+- **9 篇各有一页**；注意 GaussianDream++ 与清单里的 GaussianDream 是 **不同 arXiv**，别读混。
+- 把 9 篇放在一页里横向对照，省去逐篇翻找。
 
 ## 分组索引
 
@@ -103,6 +117,10 @@ flowchart TB
 2. **训练期世界 ≠ 部署期世界**：GaussianDream++ 把三维监督留在训练；ConfAL-WM 用置信度决定补哪些区域。
 3. **开放资源要拆开看**：9 篇都有项目页或仓，但可下载资产只有 MA-VLA、ConfAL-WM、TARCAT 标注与 SuperOdom slim 明确可跑；其余多为发布计划。
 4. **GaussianDream++ 不复用 2605.20752 节点**：前作是 Awesome 清单索引页，++ 是独立深度实体。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 

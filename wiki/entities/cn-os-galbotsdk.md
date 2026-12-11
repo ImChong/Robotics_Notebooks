@@ -1,16 +1,17 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-10
+summary: "银河通用 开源项目 GalbotSDK（SDK/驱动）：官方 SDK：真机控制与状态读取的统一接入层…"
+original: ../../sources/repos/galbotsdk.md
+sources:
+  - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+  - ../../sources/repos/galbotsdk.md
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
-sources:
-  - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
-  - ../../sources/repos/galbotsdk.md
-summary: "银河通用 开源项目 GalbotSDK（SDK/驱动）：官方 SDK：真机控制与状态读取的统一接入层…"
 institutions:
   - galbot
 ---
@@ -50,10 +51,6 @@ institutions:
 2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
 3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
 
-## 局限与风险
-
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
 
 ## 源码运行时序图
 
@@ -88,6 +85,10 @@ sequenceDiagram
 ```
 
 图依据：GalaxyGeneralRobotics/GalbotSDK@3691794，读过 README.md、examples/g1/python/tutorials/example6_pick_and_place.py（完整 main 与 pick_and_place 的调用部分）。
+## 局限与风险
+
+- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
+- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
 
 ## 关联页面
 

@@ -1,21 +1,21 @@
 ---
 type: entity
-title: RealSimLoop
 project_id: realsimloop
 tags: [paper, real2sim, sim2real, deformable-object, differentiable-simulation, 3dgs, manipulation, scut, cuhk, hkust-gz]
 status: complete
 updated: 2026-12-10
-original: ../../sources/papers/realsimloop_arxiv_2609_09828.md
 arxiv: "2609.09828"
 venue: "SIGGRAPH Asia 2026 Conference Papers"
 summary: "RealSimLoop 用视觉反馈、可微渲染和神经降阶软体仿真，在滑动时间窗内在线校准时变材料参数。"
+original: ../../sources/papers/realsimloop_arxiv_2609_09828.md
+sources:
+  - ../../sources/papers/realsimloop_arxiv_2609_09828.md
 related:
   - ../concepts/sim2real.md
   - ../methods/crisp-real2sim.md
   - ../entities/paper-sa-2412-00259-one-shot-real-to-sim-via-end-to-end-differentiab.md
   - ../tasks/manipulation.md
-sources:
-  - ../../sources/papers/realsimloop_arxiv_2609_09828.md
+title: RealSimLoop
 ---
 
 # RealSimLoop：视觉反馈驱动的在线 Real-to-Sim
@@ -77,6 +77,10 @@ flowchart LR
 | 训练数据 | 不同材料参数与随机交互序列组合，覆盖多样软体形变 |
 | 计算设备 | NVIDIA RTX 4090 |
 | 可运行代码 | **不适用**：论文称录用后发布，截至 2026-10-26 未提供公开代码仓库链接 |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 评测与结果
 

@@ -1,4 +1,6 @@
 # Solving a Giant Rubik's Cube with a Quadruped Robot — 论文来源归档
+- **核对范围：** 已提取并核对 arXiv:2610.24610 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 > 来源归档（ingest）
 

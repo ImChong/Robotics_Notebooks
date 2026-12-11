@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 venue: "ACL Workshop: Text Summarization Branches Out, 2004"
 summary: "RCL Awesome WAM 清单收录（Evaluation metrics）；细节以原文 PDF / 项目页为准。"
+original: ../../sources/papers/rcl_awesome_wam_ref_00a732613bb51f4fb578_rouge-a-package-for-automatic-evaluation.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_00a732613bb51f4fb578_rouge-a-package-for-automatic-evaluation.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_00a732613bb51f4fb578_rouge-a-package-for-automatic-evaluation.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # ROUGE
@@ -41,17 +42,6 @@ sources:
 - **打破人工评测瓶颈**：如 DUC 这类大规模人工摘要评测往往需要超过 **3,000 小时** 人力成本且难以高频复现，ROUGE 提供了可快速迭代的自动化替代指标。
 - **与精确率指标互补**：机器翻译指标 BLEU 以 n-gram 精确率（precision）为核心，而摘要任务更关注关键信息是否被充分覆盖，ROUGE 系统确立了以**召回率（recall）**为核心的文本生成评测范式（在 VLA / 多模态规划与世界模型文本描述任务中亦常作为语言生成评估基线）。
 - 想横向对照同一分组的其他工作，可以从 [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 逐条展开，或顺着列表实体 [Awesome World-Action Models](paper-rcl-wam-robot-learning-control-survey.md) 接回学习主线。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 144/564 |
-| 分组 | Evaluation metrics |
-| 出处 | ACL Workshop: Text Summarization Branches Out, 2004 |
-| 作者 / 机构 | Chin-Yew Lin（USC Information Sciences Institute） |
-| 论文 | <https://aclanthology.org/W04-1013/> |
-| 子类 / 象限 | 语言生成指标 · 评估指标与协议 · 不适用 |
 
 ## 核心机制（归纳）
 
@@ -92,6 +82,23 @@ flowchart LR
 
 关于生成式世界模型与多模态语言评价指标的联系，可对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 与 [generative-world-models.md](../methods/generative-world-models.md)。
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 144/564 |
+| 分组 | Evaluation metrics |
+| 出处 | ACL Workshop: Text Summarization Branches Out, 2004 |
+| 作者 / 机构 | Chin-Yew Lin（USC Information Sciences Institute） |
+| 论文 | <https://aclanthology.org/W04-1013/> |
+| 子类 / 象限 | 语言生成指标 · 评估指标与协议 · 不适用 |
+
 ## 评测与指标
 
 - **评测数据与人工基准**：使用 DUC 2001、2002、2003 人工评测集（人工评审员通过 SEE 工具逐单元给出内容覆盖率得分），检验 17 种 ROUGE 变体（R-1..9、R-L、R-W-1.2、R-S*/S4/S9、R-SU*/SU4/SU9）在原始文本（CASE）、Porter 词干化（STEM）与去停用词（STOP）及单/多参考下的 **Pearson 相关系数 $r$**（95% 置信区间由 bootstrap 重采样估计）：
@@ -120,7 +127,7 @@ flowchart LR
 3. **无约束 skip-bigram 需限距**：使用 ROUGE-S/SU 时应设定 $d_{\text{skip}}$（如 4 或 9），防止跨句伪匹配（如 `"the the"`）污染评分。
 4. **指标定位边界**：ROUGE 仅衡量表层词汇与有序共现覆盖率，不能替代人工对连贯性、语法流畅性与事实一致性的审校。
 
-## 常见误区
+## 常见误区与局限
 
 1. **误把 ROUGE 当作语义或事实等价度量**：ROUGE 依赖字面或 Porter 词干匹配，同义改写、抽象概括与事实幻觉无法被其直接识别。
 2. **在极短文本上盲信 ROUGE-2 / ROUGE-4**：DUC 2003 10 词摘要实验表明，$N>1$ 的高阶 n-gram 重合极为稀疏，相关系数会从 0.96 骤降至 0.75 甚至 0.00。

@@ -2,11 +2,16 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2205.01791"
 venue: "2022"
-code: https://github.com/castacks/tartan_drive
+code: "https://github.com/castacks/tartan_drive"
 summary: "RCL Awesome WAM 清单收录（Datasets）；细节以原文 PDF / 项目页为准。"
+original: ../../sources/papers/rcl_awesome_wam_2205_01791_tartandrive-a-large-scale-dataset-for-le.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_2205_01791_tartandrive-a-large-scale-dataset-for-le.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -14,10 +19,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_2205_01791_tartandrive-a-large-scale-dataset-for-le.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # TartanDrive
@@ -60,6 +61,33 @@ flowchart TD
 
 图依据：数据采集流程图，论文 §III The Dataset（§III-A–C、Fig. 3、Fig. 5、Table I–II）、§IV Multi-modal Modeling、§V Experiments and Analysis。
 
+## 核心机制（归纳）
+
+### 策展导读要点
+
+RCL Awesome WAM 清单收录（Datasets）；细节以原文 PDF / 项目页为准。
+
+本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
+
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `castacks/tartan_drive` 提供基准运行与评测脚本 `evaluation/eval_prob_world_model.py`、`evaluation/compare_dataset_difficulty.py` 与 `evaluation/util/util.py`（检出入口符号 `DummyEnv, viz, quantile`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as evaluation/eval_prob_world_model.py
+    participant HARN as evaluation/compare_dataset_difficulty.py
+    participant AGT as evaluation/util/util.py
+    participant MET as torch
+    RUN->>HARN: Load benchmark manifest and task suite via viz
+    HARN->>AGT: Dispatch task observation and query DummyEnv
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -70,14 +98,6 @@ flowchart TD
 | 论文 | <https://arxiv.org/abs/2205.01791> |
 | 代码/项目 | <https://github.com/castacks/tartan_drive> |
 | 子类 / 象限 | 导航与驾驶示范数据 · 多传感器与空间标注 · 运动预测与规划数据 · 不适用 |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-RCL Awesome WAM 清单收录（Datasets）；细节以原文 PDF / 项目页为准。
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
 
 ## 评测与指标
 
@@ -99,7 +119,7 @@ RCL Awesome WAM 清单收录（Datasets）；细节以原文 PDF / 项目页为�
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

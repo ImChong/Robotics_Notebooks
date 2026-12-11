@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2601.06286"
+summary: "踏脚石/稀疏落脚点上的人形行走，最难的是「敏捷」和「精准落脚」要同时满足：纯 model-free RL 在这种离散、受约束地形上很难学，常常退化成原地站着不动；纯模型法（落脚规划）落脚精准但动作保守、对未建模动力学不鲁棒。PLANC 把两者缝起来——用一个 降阶 LIP 落脚规划器实时生成「动力学一致」的全状态参考轨迹，再用 控制李雅普诺夫函数（CLF）奖励把 RL 策略引导到这条物理可行的参考上，最终在 Unitree G1 上实现既快又准、可真机部署的踏脚石行走。"
+original: ../../sources/papers/humanoid_pnb_walk-the-planc.md
+sources:
+  - ../../sources/papers/humanoid_pnb_walk-the-planc.md
 related:
   - ../overview/paper-notebook-category-05-locomotion.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_walk-the-planc.md
-summary: "踏脚石/稀疏落脚点上的人形行走，最难的是「敏捷」和「精准落脚」要同时满足：纯 model-free RL 在这种离散、受约束地形上很难学，常常退化成原地站着不动；纯模型法（落脚规划）落脚精准但动作保守、对未建模动力学不鲁棒。PLANC 把两者缝起来——用一个 降阶 LIP 落脚规划器实时生成「动力学一致」的全状态参考轨迹，再用 控制李雅普诺夫函数（CLF）奖励把 RL 策略引导到这条物理可行的参考上，最终在 Unitree G1 上实现既快又准、可真机部署的踏脚石行走。"
 ---
 
 # Walk the PLANC
@@ -38,12 +39,6 @@ summary: "踏脚石/稀疏落脚点上的人形行走，最难的是「敏捷」
 - **CLF 奖励提供物理可解释的塑形**：相比堆砌手工奖励项，CLF 衰减条件给出明确的稳定性目标，训练更稳、更不易退化。
 - **师生蒸馏打通部署**：特权教师 → 无特权学生 → PPO 抗噪微调，是从仿真特权信息走向真机的成熟工程路线。
 - **限制**：LIP 是降阶近似，复杂富接触/三维地形下可能损失最优性；真机依赖动捕 + 高程图获取落脚点，野外感知尚未完全自洽；评测以踏脚石/稀疏落脚为主，更广义地形泛化待验证。
-
-## 解决什么问题
-
-1. **受约束落脚点难学**：踏脚石、稀疏/离散落脚点要求脚必须落在指定可行区域，纯 model-free RL 探索效率低，常退化为保守的「原地踏步/站立」。 2. **敏捷 vs. 精准的矛盾**：既要动态、敏捷地迈步跨越，又要每一步都精准落到目标点，奖励整形很难两全。 3. **模型法太保守、RL 太脆弱**：传统降阶模型规划落脚精准但对未建模动力学鲁棒性差、动作保守；端到端 RL 鲁棒但缺乏物理结构、训练不稳定。
-
-**目标**：让降阶模型的「物理结构与落脚精度」去引导 RL 的「鲁棒性与动态能力」，在受约束地形上又快又准地行走。
 
 ## 核心机制
 
@@ -76,6 +71,18 @@ flowchart LR
 
 图依据：论文 §III（Fig. 2、Fig. 3）、§IV-A/B、§V。
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+1. **受约束落脚点难学**：踏脚石、稀疏/离散落脚点要求脚必须落在指定可行区域，纯 model-free RL 探索效率低，常退化为保守的「原地踏步/站立」。 2. **敏捷 vs. 精准的矛盾**：既要动态、敏捷地迈步跨越，又要每一步都精准落到目标点，奖励整形很难两全。 3. **模型法太保守、RL 太脆弱**：传统降阶模型规划落脚精准但对未建模动力学鲁棒性差、动作保守；端到端 RL 鲁棒但缺乏物理结构、训练不稳定。
+
+**目标**：让降阶模型的「物理结构与落脚精度」去引导 RL 的「鲁棒性与动态能力」，在受约束地形上又快又准地行走。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -104,12 +111,20 @@ flowchart LR
 - 主要风险在感知闭环：真机依赖动捕 + 高程图获取落脚点，野外感知尚未自洽；评测也集中在踏脚石与稀疏落脚，更广义地形的泛化待验证。
 - 开源状态需谨慎：源码目前为匿名仓库，以项目主页后续正式开源为准；本页只是深读笔记编译的笔记摘要，量化 benchmark 与消融以笔记页与论文 PDF 为准。
 
+## 与其他工作对比
+
+- 与 [paper-notebook-category-05-locomotion](../overview/paper-notebook-category-05-locomotion.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
 - [腿足运动控制](../tasks/locomotion.md) — 延伸阅读，对照足式移动任务。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-05-locomotion](../overview/paper-notebook-category-05-locomotion.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

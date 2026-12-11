@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 venue: "ACL Workshop on Intrinsic and Extrinsic Evaluation Measures for Machine Translat"
 summary: "RCL Awesome WAM 清单收录（Evaluation metrics）；细节以原文 PDF / 项目页为准。"
+original: ../../sources/papers/rcl_awesome_wam_ref_73844778b2bcfa68b4e9_meteor-an-automatic-metric-for-mt-evalua.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_73844778b2bcfa68b4e9_meteor-an-automatic-metric-for-mt-evalua.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_73844778b2bcfa68b4e9_meteor-an-automatic-metric-for-mt-evalua.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # METEOR
@@ -40,17 +41,6 @@ sources:
 - **直面 BLEU 的四大结构性缺陷**：原文指出 BLEU/NIST 存在（1）缺乏直接召回率（固定简短惩罚无法充分补偿）、（2）依赖高阶 n-gram 间接衡量语法、（3）缺乏显式一对一词对齐（易误计高频虚词）、（4）几何平均在任一阶 n-gram 为 0 时归零导致句子级失效。
 - **句子级敏感度与可解释性**：METEOR 在句子级（segment-by-segment）与系统级均能输出连续稳定评分，成为图像字幕、VLM 与具身语言生成评测中重要的语义软匹配基准之一。
 - 想横向对照同一分组的其他工作，可以从 [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 逐条展开，或顺着列表实体 [Awesome World-Action Models](paper-rcl-wam-robot-learning-control-survey.md) 接回对应主线。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 141/564 |
-| 分组 | Evaluation metrics |
-| 出处 | ACL Workshop on Intrinsic and Extrinsic Evaluation Measures for Machine Translation and/or Summarization, 2005 (pp. 65–72) |
-| 作者 / 机构 | Satanjeev Banerjee, Alon Lavie（Language Technologies Institute, Carnegie Mellon University） |
-| 论文 | <https://aclanthology.org/W05-0909/> |
-| 子类 / 象限 | 语言生成指标 · 评估指标与协议 · 不适用 |
 
 ## 核心机制（归纳）
 
@@ -90,6 +80,23 @@ flowchart LR
 
 关于语言生成指标在具身模型与世界模型中的位置，可参考站内 [World Action Models（WAM）](../concepts/world-action-models.md) 与 [generative-world-models.md](../methods/generative-world-models.md)。
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 141/564 |
+| 分组 | Evaluation metrics |
+| 出处 | ACL Workshop on Intrinsic and Extrinsic Evaluation Measures for Machine Translation and/or Summarization, 2005 (pp. 65–72) |
+| 作者 / 机构 | Satanjeev Banerjee, Alon Lavie（Language Technologies Institute, Carnegie Mellon University） |
+| 论文 | <https://aclanthology.org/W05-0909/> |
+| 子类 / 象限 | 语言生成指标 · 评估指标与协议 · 不适用 |
+
 ## 评测与指标
 
 - **数据集与人工基准**：在 LDC 发布的 **DARPA/TIDES 2003** 阿拉伯语–英语（664 句、6 个系统）与汉语–英语（920 句、7 个系统）MT 评测集上验证，每句配 4 条参考译文及 2 名人工评委的充分性（Adequacy）与流畅度（Fluency）1–5 分均值（Combined Score）。
@@ -119,7 +126,7 @@ flowchart LR
 3. **适用场景定位**：适合单句级细粒度诊断、少参考（1–5 条）图像/文本描述评测（如 PASCAL-50S 5-ref 与 HM 人机判别），但不适合直接用于超大规模高频训练奖励的在线快速计算。
 4. **参数与语言边界意识**：本文公式系数（$9P$、惩罚系数 $0.5$ 与指数 $3$）为开发集经验设定且三阶段匹配在后续计算中被等权对待，跨语言使用需替换对应词干器与同义词资源。
 
-## 常见误区
+## 常见误区与局限
 
 1. **误以为三阶段匹配在得分中权重不同**：阶段顺序（Exact → Porter → WN-Synonym）只决定对齐优先级；一旦进入最终对齐集合，三种来源的匹配 unigram 在 $P$、$R$ 计算中权重完全相同（原文 Sec 4 已将其列为待改进项）。
 2. **忽视无词义消歧（WSD）带来的同义误匹配**：WordNet 同义词模块只要两个词存在任意共享 synset 即视为匹配，多义词在特定语境下可能产生语义偏差。

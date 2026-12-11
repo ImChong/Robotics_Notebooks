@@ -1,19 +1,14 @@
 ---
 type: entity
 project_id: pls-gs
-tags:
-  - paper
-  - 3dgs
-  - gaussian-splatting
-  - lidar
-  - scaffold-gs
-  - mapping
-  - qut
+tags: [paper, 3dgs, gaussian-splatting, lidar, scaffold-gs, mapping, qut]
 status: complete
-updated: 2026-11-11
+updated: 2026-12-10
 arxiv: "2611.10699"
-code: https://github.com/k-harikumar/PLS-GS
-original:
+code: "https://github.com/k-harikumar/PLS-GS"
+summary: "PLS-GS（QUT，WACV 2027 预印本；arXiv:2611.10699）：在相机加 LiDAR 的户外场景里，用位置加颜色 6D 层级高斯混合当 Scaffold-GS 的锚点支架，在各分量曲面系里解码神经高斯并加马氏距离支撑损失；GauU-Scene V2 五场景上精度更高、模型更小、渲染更快，但 PSNR 低于基线，代码尚未发布。"
+original: ../../sources/papers/pls-gs_arxiv_2611_10699.md
+sources:
   - ../../sources/papers/pls-gs_arxiv_2611_10699.md
 related:
   - ./paper-compactsplat.md
@@ -23,9 +18,6 @@ related:
   - ./paper-pai-2410-12262-3dgaussiansplattinginrobotics.md
   - ../concepts/lidar-sensing.md
   - ../concepts/lidar-slam-survey-2026.md
-sources:
-  - ../../sources/papers/pls-gs_arxiv_2611_10699.md
-summary: "PLS-GS（QUT，WACV 2027 预印本；arXiv:2611.10699）：在相机加 LiDAR 的户外场景里，用位置加颜色 6D 层级高斯混合当 Scaffold-GS 的锚点支架，在各分量曲面系里解码神经高斯并加马氏距离支撑损失；GauU-Scene V2 五场景上精度更高、模型更小、渲染更快，但 PSNR 低于基线，代码尚未发布。"
 ---
 
 # PLS-GS（arXiv:2611.10699）
@@ -84,6 +76,10 @@ flowchart LR
 - **超参敏感性：** λs 太大伤渲染（Table 3：1e-1 时 College 的 PSNR 23.85 dB）；k 增大精度与模型体积同步增加（Table S3，k=5 到 20 精度 0.368 到 0.397、体积 164.5 到 258.6 MB）。
 - **代码状态：** 论文摘要称代码可得，但仓库 README（读于 2026-11-11）写明发布「in preparation and coming soon」，当前无可运行代码，复现只能照论文与补充材料的参数自行实现。论文里的链接 `kharikumar/PLS-GS` 与实际仓库 `k-harikumar/PLS-GS` 不一致。
 
+### 源码运行时序图
+
+**不适用**：官方入口 https://github.com/k-harikumar/PLS-GS 经核查仅包含项目静态主页或占位说明，未提供可独立运行的训练/推理代码入口。
+
 ## 实验结果（作者报告，GauU-Scene V2 五场景均值）
 
 | 指标 | Scaffold-GS（SfM） | Scaffold-GS（LiDAR） | PLS-GS | 出处 |
@@ -116,19 +112,6 @@ flowchart LR
 
 文章未写但值得注意的：召回与 F1 均值上两个基线更高（Table 1），论文用容量差解释，匹配容量后才反过来（Table 2）。
 
-## 局限
-
-**论文自述（Sec. 7）：**
-- 渲染质量仍低于带无约束光度生长的 Scaffold-GS；计划利用层级结构更自适应地细化、研究压缩，并与渲染深度损失比较，后续扩展到 4D 高斯。
-
-**我读到的未验证或需谨慎之处（读者判断，非作者结论）：**
-- 只有一个数据集（GauU-Scene V2），五个场景、图像降到 800 像素；没有真机、在线或动态场景实验，也没有与 LI-GS、ARSGaussian 的直接对比，作者称两者无公开实现（Sec. 5.2）。基线只有 Scaffold-GS 两种初始化。
-- 几何评测直接取神经高斯均值，LiDAR 作真值同时又是方法的输入，几何指标与 LiDAR 一致只说明贴近该传感器测量，不等于贴近真实表面；作者也说明分数不可与网格采样的结果比（Sec. 5.4）。
-- 召回与 F1 的叙事依赖作者对「容量」的解读；主表里这两项 PLS-GS 并未占优。
-- 速度：匹配容量下 PLS-GS 更慢（272 对 190 FPS）；总时间含 HGMM 预处理反而高于基线（Table S1）。
-- 本页未取得代码（未发布），所有数字都是论文自报，未复现。项目页未访问，未核实。
-- 论文性质：方法论文，非机器人任务论文，与机器人落地的距离需要自行评估。
-
 ## 与其他工作对比
 
 | 工作 | 关注点 | 与本文的区别 |
@@ -145,6 +128,19 @@ flowchart LR
 2. PSNR 低 1.03 至 1.65 dB，召回 / F1 低于 LiDAR 基线；匹配容量后几何优势保留，画质差距收窄到 0.21 dB（Table 2）。
 3. 概率生长只增加 1.06 倍锚点，远少于光度生长的 3.23 倍（Table 3）。
 4. 局限：单数据集、静态离线场景、LiDAR 同时作输入与几何真值、含预处理总时间高于基线，代码尚未发布（Sec. 5、7，Table S1）。
+
+## 局限
+
+**论文自述（Sec. 7）：**
+- 渲染质量仍低于带无约束光度生长的 Scaffold-GS；计划利用层级结构更自适应地细化、研究压缩，并与渲染深度损失比较，后续扩展到 4D 高斯。
+
+**我读到的未验证或需谨慎之处（读者判断，非作者结论）：**
+- 只有一个数据集（GauU-Scene V2），五个场景、图像降到 800 像素；没有真机、在线或动态场景实验，也没有与 LI-GS、ARSGaussian 的直接对比，作者称两者无公开实现（Sec. 5.2）。基线只有 Scaffold-GS 两种初始化。
+- 几何评测直接取神经高斯均值，LiDAR 作真值同时又是方法的输入，几何指标与 LiDAR 一致只说明贴近该传感器测量，不等于贴近真实表面；作者也说明分数不可与网格采样的结果比（Sec. 5.4）。
+- 召回与 F1 的叙事依赖作者对「容量」的解读；主表里这两项 PLS-GS 并未占优。
+- 速度：匹配容量下 PLS-GS 更慢（272 对 190 FPS）；总时间含 HGMM 预处理反而高于基线（Table S1）。
+- 本页未取得代码（未发布），所有数字都是论文自报，未复现。项目页未访问，未核实。
+- 论文性质：方法论文，非机器人任务论文，与机器人落地的距离需要自行评估。
 
 ## 关联页面
 

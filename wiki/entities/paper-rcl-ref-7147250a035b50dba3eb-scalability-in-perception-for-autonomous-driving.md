@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 venue: "CVPR 2020"
 summary: "RCL Awesome WAM 清单收录（Datasets）；细节以原文 PDF / 项目页为准。"
+original: ../../sources/papers/rcl_awesome_wam_ref_7147250a035b50dba3eb_scalability-in-perception-for-autonomous.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_7147250a035b50dba3eb_scalability-in-perception-for-autonomous.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_7147250a035b50dba3eb_scalability-in-perception-for-autonomous.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # Scalability in Perception for Autonomous Driving
@@ -41,18 +42,6 @@ Waymo 发布的大规模多城市多传感器自动驾驶感知数据集与评�
 - 将当时公开相机+LiDAR 数据集的地理覆盖面积提升至 nuScenes（`5 km²`）的 **15.2×**（**76 km²**），并专门划出地理隔离的 150 段测试集，直接量化了跨城市（旧金山 vs. 凤凰城/山景城）显著的 3D 感知域差距与数据规模扩展收益。
 - 首次大规模以**原生 Range Image** 形式（而非仅无序点云）发布双回波 LiDAR 物理量（含 `elongation` 脉冲展宽与逐像素精确车体位姿），并配套 **[-6 ms, +7 ms]** 同步精度与卷帘快门时间补偿投影库，打通点云、距离图与多视角图像融合研究。
 - 可顺着 [Awesome World-Action Models](paper-rcl-wam-robot-learning-control-survey.md)、[RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 与站内 [World Action Models（WAM）](../concepts/world-action-models.md) 页面横向对照。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 122/564 |
-| 分组 | Datasets |
-| 出处 | CVPR 2020 (pp. 2446–2454) |
-| 作者与机构 | Pei Sun, Henrik Kretzschmar, Dragomir Anguelov et al. (Waymo LLC & Google LLC) |
-| 论文 | <https://openaccess.thecvf.com/content_CVPR_2020/html/Sun_Scalability_in_Perception_for_Autonomous_Driving_Waymo_Open_Dataset_CVPR_2020_paper.html> |
-| 数据主页 | <http://www.waymo.com/open> |
-| 子类 / 象限 | 自动驾驶感知数据 · 多传感器与空间标注 · 基准与评测协议 · 跨域与规模扩展 |
 
 ## 核心机制（归纳）
 
@@ -84,6 +73,24 @@ flowchart LR
     DET --> EXP["多维度验证 (APH 精度 / 76 km² 跨城域差距 / 10%-100% 规模曲线)"]
 ```
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 122/564 |
+| 分组 | Datasets |
+| 出处 | CVPR 2020 (pp. 2446–2454) |
+| 作者与机构 | Pei Sun, Henrik Kretzschmar, Dragomir Anguelov et al. (Waymo LLC & Google LLC) |
+| 论文 | <https://openaccess.thecvf.com/content_CVPR_2020/html/Sun_Scalability_in_Perception_for_Autonomous_Driving_Waymo_Open_Dataset_CVPR_2020_paper.html> |
+| 数据主页 | <http://www.waymo.com/open> |
+| 子类 / 象限 | 自动驾驶感知数据 · 多传感器与空间标注 · 基准与评测协议 · 跨域与规模扩展 |
+
 ## 评测与指标
 
 - **3D 目标检测基线（Table 6, PointPillars 单帧全雷达，150 场景隐藏测试集，IoU: Veh 0.7 / Ped 0.5，格式 `LEVEL 1 / LEVEL 2`）**：
@@ -112,7 +119,7 @@ flowchart LR
 3. **跨城域迁移不可忽略**：旧金山与凤凰城/山景城之间存在显著分布偏移（行人跨城掉点近 18 APH），简单合并数据集在数据分布倾斜时未必优于单域训练（`ALL→SF 46.0 vs SF→SF 47.6`）。
 4. **规模红利未见顶**：从 10% 增至 100% 数据集时性能持续上升且无需额外增强，为数据驱动型 3D 检测器提供了明确增益预期。
 
-## 常见误区
+## 常见误区与局限
 
 1. **误把 2D 框与 3D 框当成一对一关联**：Waymo 的 2D 图像框与 3D LiDAR 框是**独立人工标注**且拥有各自独立的跟踪 ID；若需 3D 到 2D 的非模态（amodal）投影框，必须调用官方卷帘快门投影库生成。
 2. **忽略初版无高精地图与 75 m 截断限制**：CVPR 2020 初版不含地图拓扑信息，且 LiDAR 仅保留 75 m 半径内数据（后续版本才逐步扩展运动预测与地图）。

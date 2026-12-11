@@ -4,17 +4,17 @@ tags: [paper, robotic-calligraphy, differentiable-rendering, handwriting, gist, 
 status: complete
 updated: 2026-12-10
 arxiv: "2608.03198"
+summary: "OnOff（arXiv:2608.03198，ECCV 2026，GIST/CMU/Yonsei/KENTECH）：六参数可微物理笔刷统一 online 轨迹与 offline 手写图像；Lite 6 真机书法。项目页已发，代码未列。"
+original: ../../sources/papers/onoff_handwriting_arxiv_2608_03198.md
+sources:
+  - ../../sources/papers/onoff_handwriting_arxiv_2608_03198.md
+  - ../../sources/sites/onoff-handwriting.md
+  - ../../sources/blogs/wechat_embodied_station_ego2robot_mango_grasp_2026-08-11.md
 related:
   - ../concepts/differentiable-simulation.md
   - ../methods/visual-servoing.md
   - ./paper-digitcode.md
   - ./paper-ego2robot.md
-sources:
-  - ../../sources/papers/onoff_handwriting_arxiv_2608_03198.md
-  - ../../sources/sites/onoff-handwriting.md
-  - ../../sources/blogs/wechat_embodied_station_ego2robot_mango_grasp_2026-08-11.md
-summary: "OnOff（arXiv:2608.03198，ECCV 2026，GIST/CMU/Yonsei/KENTECH）：六参数可微物理笔刷统一 online 轨迹与 offline 手写图像；Lite 6 真机书法。项目页已发，代码未列。"
-original: ../../sources/papers/onoff_handwriting_arxiv_2608_03198.md
 ---
 
 # OnOff：可微物理笔刷打通在线轨迹与离线手写
@@ -40,14 +40,6 @@ original: ../../sources/papers/onoff_handwriting_arxiv_2608_03198.md
 - 机器人书法要的是 **可执行轨迹**，字体/OCR 要的是 **像素纹理**；两条线长期各训各的。
 - 可微笔刷让已有 online 语料（IAM-OnDB、CASIA-OLHWDB）变成配对数据，降低「必须有 trajectory–image 对齐集」的门槛。
 - 真机映射简单：\((x,y)\) 走笔，压力代理映射 \(z\)，按 \(\theta\) 选工具——不必再为每种笔单独优化。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 光州科学技术院（GIST）；卡内基梅隆大学（CMU）；延世大学（Yonsei）；韩国能源技术大学（KENTECH） |
-| **平台** | UFACTORY Lite 6；工具相对末端 0-DoF 固定 |
-| **开源** | **项目页已发布，代码未列**（截至 2026-08-15） |
 
 ## 核心原理
 
@@ -82,6 +74,18 @@ flowchart LR
 | 真机 | 先标定纸面 \(Z_{\mathrm{canvas}}\)；\(z\) 只映射接触深度 |
 | 工具选择 | 用估计的 \(w_{\mathrm{base}},\rho_{\mathrm{ink}}\) 选铅笔 / 马克笔，而不是改轨迹 |
 | 长句 | 词级轨迹加固定间距拼接；端到端长句仍缺配对数据 |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 光州科学技术院（GIST）；卡内基梅隆大学（CMU）；延世大学（Yonsei）；韩国能源技术大学（KENTECH） |
+| **平台** | UFACTORY Lite 6；工具相对末端 0-DoF 固定 |
+| **开源** | **项目页已发布，代码未列**（截至 2026-08-15） |
 
 ## 实验与评测
 

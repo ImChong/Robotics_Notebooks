@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 venue: "ICCV 2019"
 summary: "RCL Awesome WAM 清单收录（Benchmarks & simulators）；细节以原文 PDF / 项目页为准。"
+original: ../../sources/papers/rcl_awesome_wam_ref_b06d4e2caeb9c57607b9_habitat-a-platform-for-embodied-ai-resea.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_b06d4e2caeb9c57607b9_habitat-a-platform-for-embodied-ai-resea.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_b06d4e2caeb9c57607b9_habitat-a-platform-for-embodied-ai-resea.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # Habitat
@@ -40,16 +41,6 @@ RCL Awesome WAM 清单收录（Benchmarks & simulators）；细节以原文 PDF 
 - RCL Awesome WAM 清单收录（Benchmarks & simulators）；细节以原文 PDF / 项目页为准。
 - 想横向对照同一分组的其他工作，可以从 [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 逐条展开。
 - 顺着列表实体 [Awesome World-Action Models](paper-rcl-wam-robot-learning-control-survey.md) 与站内 WAM / VLA 方法页，可以接回对应的学习主线。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 026/564 |
-| 分组 | Benchmarks & simulators |
-| 出处 | ICCV 2019 |
-| 论文 | <https://openaccess.thecvf.com/content_ICCV_2019/papers/Savva_Habitat_A_Platform_for_Embodied_AI_Research_ICCV_2019_paper.pdf> |
-| 子类 / 象限 | 物理仿真 · 导航基准 · 不适用 |
 
 ## 核心机制（归纳）
 
@@ -83,6 +74,22 @@ flowchart LR
     HAPI -->|"Episode termination (<= 0.2m geodesic)"| METRIC["Evaluation (Success Rate and SPL)"]
 ```
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 026/564 |
+| 分组 | Benchmarks & simulators |
+| 出处 | ICCV 2019 |
+| 论文 | <https://openaccess.thecvf.com/content_ICCV_2019/papers/Savva_Habitat_A_Platform_for_Embodied_AI_Research_ICCV_2019_paper.pdf> |
+| 子类 / 象限 | 物理仿真 · 导航基准 · 不适用 |
+
 ## 评测与指标
 
 - **仿真吞吐量（Table 1，Matterport3D 场景 `17DRP5sb8fy`，Xeon E5-2690 v4 + Titan Xp）**：
@@ -114,7 +121,7 @@ flowchart LR
 - **传感器决定泛化**：RGB 外观高熵易过拟合训练集房屋外观，Depth 直接反映自由空间几何而具备最佳跨数据集迁移性（Gibson→MP3D 达 0.68 SPL）。
 - **版本边界**：本 ICCV 2019 原文聚焦静态导航与运动学碰撞模拟，尚未包含刚体/铰接物理交互（规划为后续 Habitat 2.0/物理引擎集成路线）。
 
-## 常见误区
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

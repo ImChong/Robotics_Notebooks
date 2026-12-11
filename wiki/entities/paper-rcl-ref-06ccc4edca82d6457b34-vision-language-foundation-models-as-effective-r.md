@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "ICLR 2024"
 summary: "RoboFlamingo（ICLR 2024）：基于开源 OpenFlamingo 将单步视觉-语言理解与显式 LSTM 历史策略头解耦，仅微调交叉注意力、Resampler 与策略头（~1B 参数），在 CALVIN ABCD→D 达到 4.09 平均任务序列长度。"
+original: ../../sources/papers/rcl_awesome_wam_ref_06ccc4edca82d6457b34_vision-language-foundation-models-as-eff.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_06ccc4edca82d6457b34_vision-language-foundation-models-as-eff.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_06ccc4edca82d6457b34_vision-language-foundation-models-as-eff.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # Vision-Language Foundation Models as Effective Robot Imitators
@@ -44,16 +45,6 @@ sources:
 - RoboFlamingo 验证了**仅依托开源 VLM（OpenFlamingo 3B/4B/9B）与纯机器人语言标注模仿数据**，在单台 GPU 服务器（8× A100）上微调即可大幅超越既有 SOTA（CALVIN ABCD→D 平均完成长度 **4.09** vs. HULC **3.06**、RT-1 **2.45**），同时揭示了「冻结 LLM/ViT、显式时序头、指令微调底座、模型尺度与小样本正相关」等可复用规律。
 - 从全站知识地图视角，可通过 [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 与 [Awesome World-Action Models](paper-rcl-wam-robot-learning-control-survey.md) 对照同一 VLA 分组下的后续工作。
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 论文简称与作者 | **RoboFlamingo**（Xinghang Li, Minghuan Liu, Hanbo Zhang, Cunjun Yu, Jie Xu, Hongtao Wu, Chilam Cheang, Ya Jing, Weinan Zhang, Huaping Liu, Hang Li, Tao Kong） |
-| 编号 / 分组 | 261/564 · VLA（子类：分层与双系统VLA） |
-| 出处 / 论文 | ICLR 2024 · <https://openreview.net/forum?id=lFYj0oibGR> |
-| 底座与输入输出 | 开源 OpenFlamingo（MPT-3B / GPT-Neox-4B / LLaMA-9B / MPT-9B）；输入双视角图像（第三视角 $I_t$ + 腕部相机 $G_t$）+ 自由文本指令 $l$；输出 7-DoF 相对末端位姿 + 夹爪开闭 |
-| 评测基准 | CALVIN（34 种任务、1000 条 5 连串指令链、Splits A/B/C/D） |
-
 ## 核心机制（归纳）
 
 1. **视觉编码与 Perceiver Resampler 压缩**：每步将双视角图像 $(I_t, G_t)$ 送入冻结的 ViT 得到视觉 token 序列 $\hat{X}_t^v$，再经可训练的 Perceiver Resampler（可学习查询 $Q_R \in \mathbb{R}^{N_r\times d}$）通过注意力机制压缩为定长视觉 token $X_t^v$。
@@ -75,6 +66,22 @@ flowchart LR
   Pool --> PolicyHead["显式时序策略头 (LSTM h_{t-1} + MLP)"]
   PolicyHead --> Action["7-DoF 末端控制 (MSE 位姿 + BCE 夹爪)"]
 ```
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 论文简称与作者 | **RoboFlamingo**（Xinghang Li, Minghuan Liu, Hanbo Zhang, Cunjun Yu, Jie Xu, Hongtao Wu, Chilam Cheang, Ya Jing, Weinan Zhang, Huaping Liu, Hang Li, Tao Kong） |
+| 编号 / 分组 | 261/564 · VLA（子类：分层与双系统VLA） |
+| 出处 / 论文 | ICLR 2024 · <https://openreview.net/forum?id=lFYj0oibGR> |
+| 底座与输入输出 | 开源 OpenFlamingo（MPT-3B / GPT-Neox-4B / LLaMA-9B / MPT-9B）；输入双视角图像（第三视角 $I_t$ + 腕部相机 $G_t$）+ 自由文本指令 $l$；输出 7-DoF 相对末端位姿 + 夹爪开闭 |
+| 评测基准 | CALVIN（34 种任务、1000 条 5 连串指令链、Splits A/B/C/D） |
 
 ## 评测与指标
 
@@ -108,13 +115,6 @@ flowchart LR
 - **相比 HULC / MCIL / RT-1（专用小模型/从零对齐）**：借助预训练 VLM 的泛化表征，在跨视觉环境（ABC→D：**2.48** vs. RT-1 **0.90**、HULC **0.67**）与复杂 5 步链式操作（第 5 步成功率 **66%** vs. HULC **38.3%**）上体现出压倒性优势。
 - 更广泛的 VLA 演化脉络可对照站内 [vla.md](../methods/vla.md) 与 [generative-world-models.md](../methods/generative-world-models.md)。
 
-## 常见误区或局限
-
-1. **尚未进行真机物理部署**：论文明确指出由于缺乏大规模真机机器人数据，全部定量实验均在 CALVIN 仿真环境完成（未在真机验证实时延迟与物理扰动鲁棒性）。
-2. **微调易导致语言过拟合与遗忘**：相比冻结句子编码器的 HULC，RoboFlamingo 在同义改写指令（Enriched）上掉点更明显，且纯机器人数据微调会破坏原有 VQA/Caption 能力；必须配合冻结词嵌入层（`freeze-emb`）或图文联合训练缓解。
-3. **绝对不能全参数解冻微调，也不要把历史帧塞进静态 VLM**：实验直接证明 3B 全量微调会崩溃（Avg Len 4.09→0.50），且将历史帧直接送入 OpenFlamingo 交叉注意力效果远不如外挂轻量化 LSTM/GPT 时序头。
-4. **开环提速需要跳步重训**：直接以开环方式一次吐出多步动作会导致闭环精度大幅下滑，须以跳步演示（jump-step）重新训练策略头。
-
 ## 结论
 
 **RoboFlamingo 给出了一条低门槛改造静态图文 VLM 为操作策略的清晰范式：「冻结 ViT 与 LLM 主干 + 只微调跨模态适配层 + 外挂显式时序策略头（LSTM）」。**
@@ -123,6 +123,13 @@ flowchart LR
 2. **部分参数微调远胜全量微调与纯冻结头**：只微调 Resampler + 门控交叉注意力 + 策略头（~1B 参数）在 CALVIN ABCD→D 拿到 4.09；全量微调掉至 0.50，纯冻结 VLM 只训策略头亦严重欠拟合。
 3. **小样本场景优先选更大、且经过 IFT 的 VLM 底座**：全量数据下 3B 与 9B 接近，但 0.1% 数据下 9B 领先 3B 超 6 倍（0.83 vs. 0.13），且 IFT 版本全面优于基础版本。
 4. **防指令过拟合的实用开关**：若需应对多样化自然语言同义表达，优先冻结解码器词嵌入层（`freeze-emb`，2.12 vs. 1.85）；若还要保留通用 VQA/描述能力，则需引入图文 Co-Training。
+
+## 常见误区或局限
+
+1. **尚未进行真机物理部署**：论文明确指出由于缺乏大规模真机机器人数据，全部定量实验均在 CALVIN 仿真环境完成（未在真机验证实时延迟与物理扰动鲁棒性）。
+2. **微调易导致语言过拟合与遗忘**：相比冻结句子编码器的 HULC，RoboFlamingo 在同义改写指令（Enriched）上掉点更明显，且纯机器人数据微调会破坏原有 VQA/Caption 能力；必须配合冻结词嵌入层（`freeze-emb`）或图文联合训练缓解。
+3. **绝对不能全参数解冻微调，也不要把历史帧塞进静态 VLM**：实验直接证明 3B 全量微调会崩溃（Avg Len 4.09→0.50），且将历史帧直接送入 OpenFlamingo 交叉注意力效果远不如外挂轻量化 LSTM/GPT 时序头。
+4. **开环提速需要跳步重训**：直接以开环方式一次吐出多步动作会导致闭环精度大幅下滑，须以跳步演示（jump-step）重新训练策略头。
 
 ## 关联页面
 

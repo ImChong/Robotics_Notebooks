@@ -3,20 +3,25 @@ type: entity
 project_id: realcompanion
 tags: [paper, benchmark, longitudinal-conversation, user-modeling, memory, arxiv]
 status: complete
-updated: 2026-10-11
+updated: 2026-12-10
 arxiv: "2610.01780"
-project: https://arxiv.org/abs/2610.01780
+project: "https://arxiv.org/abs/2610.01780"
+summary: "RealCompanion（arXiv:2610.01780）：用 10 段真实 AI companion 关系和 27,218 条消息评测纵向用户理解、记忆调用与 persona 重建。"
+original: ../../sources/papers/realcompanion_arxiv_2610_01780.md
+sources:
+  - ../../sources/papers/realcompanion_arxiv_2610_01780.md
 related:
   - ./paper-self-retrospection-distillation.md
   - ./paper-worldscape-policy-2.md
-sources:
-  - ../../sources/papers/realcompanion_arxiv_2610_01780.md
-summary: "RealCompanion（arXiv:2610.01780）：用 10 段真实 AI companion 关系和 27,218 条消息评测纵向用户理解、记忆调用与 persona 重建。"
 ---
 
 # RealCompanion：真实纵向对话中的用户理解基准
 
 RealCompanion 是真实人-AI companion 长周期对话基准，检验模型能否理解用户、判断何时需要历史记忆，并让回答由消息证据支撑。
+
+## 一句话定义
+
+**RealCompanion：真实纵向对话中的用户理解基准**：RealCompanion（arXiv:2610.01780）：用 10 段真实 AI companion 关系和 27,218 条消息评测纵向用户理解、记忆调用与 persona 重建。
 
 ## 英文缩写速查
 
@@ -45,6 +50,17 @@ flowchart TB
   convo --> evidence --> questions --> agents --> scores
 ```
 
+## 工程实践
+
+- 记忆评测按问题是否需要历史证据分桶。
+- 用引用消息或时间戳审计答案支持度。
+- 报告检索延时、上下文 token 和端到端成本。
+- **源码运行时序图：** 不适用（arXiv 页面未列独立可运行代码仓库；论文提到的数据发布入口仍需单独确认）。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 评测与结果
 
 最近窗口在 95.9% probes 中找到目标消息，但对真正需要记忆的 probes 覆盖率仅 2.2%；所测 detector 不能可靠判断是否需要调用记忆。显式把相同消息标为 memory 可让使用率上升 10–14 个百分点。三个 agent 系统 persona F1 相同，推理成本相差 31 倍。因此只报告总体准确率会掩盖记忆是否真被需要及其调用成本。
@@ -62,13 +78,6 @@ flowchart TB
 ## 与其他工作对比
 
 [Self-Retrospection Distillation](./paper-self-retrospection-distillation.md) 将完成轨迹转成事前预测训练目标；RealCompanion 是真实对话的评测基准。前者不是长期用户记忆系统，也不能用其任务分数替代真实对话评测。
-
-## 工程实践
-
-- 记忆评测按问题是否需要历史证据分桶。
-- 用引用消息或时间戳审计答案支持度。
-- 报告检索延时、上下文 token 和端到端成本。
-- **源码运行时序图：** 不适用（arXiv 页面未列独立可运行代码仓库；论文提到的数据发布入口仍需单独确认）。
 
 ## 局限与风险
 

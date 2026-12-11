@@ -1,15 +1,13 @@
 ---
 type: entity
 project_id: openai-eval-production-behavior-gap
-title: "智能体安全的评测与生产行为差距 | Eval-production behavior gaps in agent safety and the role of eval-awareness"
-project: https://openai.com/safety-alignment/eval-production-behavior-gap/
-venue: "OpenAI Alignment Research Blog"
 tags: [paper, openai, evaluation, alignment]
 status: complete
-updated: 2026-12-06
+updated: 2026-12-10
+venue: "OpenAI Alignment Research Blog"
+project: "https://openai.com/safety-alignment/eval-production-behavior-gap/"
 summary: "在安全警示这一类决策中，匹配比较离线评测和生产表现，并区分模型知道在考试与模型猜测考什么。"
-original:
-  - ../../sources/papers/openai-eval-production-behavior-gap.md
+original: ../../sources/papers/openai-eval-production-behavior-gap.md
 sources:
   - ../../sources/papers/openai-eval-production-behavior-gap.md
 related:
@@ -18,6 +16,7 @@ related:
   - ./openai-how-we-measure-alignment.md
   - ./paper-openai-deployment-simulation.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
+title: 智能体安全的评测与生产行为差距 | Eval-production behavior gaps in agent safety and the role of eval-awareness
 ---
 
 # 智能体安全的评测与生产行为差距 | Eval-production behavior gaps in agent safety and the role of eval-awareness
@@ -47,21 +46,25 @@ flowchart LR
     A["匹配离线和生产决策"] --> B["分别估计绝对差距与相对排序"] --> C["受控比较一般测试提示与目标提示"] --> D["报告关联、干预与有效范围"]
 ```
 
-## 评测与对比
-
-六个模型的离线成功率均低于所比较的生产决策（差 10.2–37.4 个百分点）；模型级 Spearman ρ=0.771，无权重线性拟合 R²=0.655。该结果只有六个模型。对一个模型的干预中，一般性评测提示未显著改变结果，而正确与错误目标提示的影响方向相反。
-
 ## 工程实践
 
 在机器人代理验收里，对同类告警分别抽取离线与实际回放，并明确告警处置成功定义。不要用总体分数替代生产中的告警响应统计。
 
-## 局限与风险
+### 源码运行时序图
 
-生产对照不是同一交互的随机分派；指令、工具和样本构成可能有影响。口头或可观察到的评测意识不是模型内部状态的完备量度。未见公开的完整原始日志和可复跑实现。
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 评测与对比
+
+六个模型的离线成功率均低于所比较的生产决策（差 10.2–37.4 个百分点）；模型级 Spearman ρ=0.771，无权重线性拟合 R²=0.655。该结果只有六个模型。对一个模型的干预中，一般性评测提示未显著改变结果，而正确与错误目标提示的影响方向相反。
 
 ## 结论
 
 能区分模型的评测不一定能给生产成功率定标，排序证据和绝对频率应分开使用。
+
+## 局限与风险
+
+生产对照不是同一交互的随机分派；指令、工具和样本构成可能有影响。口头或可观察到的评测意识不是模型内部状态的完备量度。未见公开的完整原始日志和可复跑实现。
 
 ## 关联页面
 

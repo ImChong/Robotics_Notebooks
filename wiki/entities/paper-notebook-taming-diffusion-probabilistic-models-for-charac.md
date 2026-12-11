@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
-status: stub
-updated: 2026-11-18
+status: complete
+updated: 2026-12-10
 arxiv: "2404.15121"
+summary: "本文提出一个新颖的角色控制框架，有效利用动作扩散概率模型生成高质量、多样的角色动画，并实时响应各种动态用户控制信号。系统核心是一个基于 Transformer 的条件自回归动作扩散模型（Conditional Autoregressive Motion Diffusion Model, CAMDM），依据历史动作与粗粒度用户控制生成可能的未来动作。为实现高质量实时控制，框架用三招：条件单独 token 化、对历史动作的无分类器引导（classifier-free guidance）、以及启发式未来轨迹外延（提升计算效率）。这是首个支持基于用户交互控制实时生成高质量多样角色动画的模型，单一统一模型支持多种动画风格与多样行走技能。SIGGRAPH 2024。"
+original: ../../sources/papers/humanoid_pnb_taming-diffusion-probabilistic-models-for-charac.md
+sources:
+  - ../../sources/papers/humanoid_pnb_taming-diffusion-probabilistic-models-for-charac.md
 related:
   - ../overview/paper-notebook-category-14-human-motion.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_taming-diffusion-probabilistic-models-for-charac.md
-summary: "本文提出一个新颖的角色控制框架，有效利用动作扩散概率模型生成高质量、多样的角色动画，并实时响应各种动态用户控制信号。系统核心是一个基于 Transformer 的条件自回归动作扩散模型（Conditional Autoregressive Motion Diffusion Model, CAMDM），依据历史动作与粗粒度用户控制生成可能的未来动作。为实现高质量实时控制，框架用三招：条件单独 token 化、对历史动作的无分类器引导（classifier-free guidance）、以及启发式未来轨迹外延（提升计算效率）。这是首个支持基于用户交互控制实时生成高质量多样角色动画的模型，单一统一模型支持多种动画风格与多样行走技能。SIGGRAPH 2024。"
 ---
 
 # Taming Diffusion Probabilistic Models for Character Control
@@ -64,12 +65,6 @@ flowchart LR
 
 图依据：论文 §3.1–§3.3 / Fig.2–3（训练损失另含 Lsamp / Lpos / Lfoot / Lvel）。
 
-## 解决什么问题
-
-扩散模型质量高但**难实时交互控制**： - 采样慢、难响应**动态用户控制**； - 要**单一模型多风格**、保**多样性**。
-
-论文要：**驯服**扩散模型，实现**实时、可控、多样**的角色动画生成。
-
 ## 核心机制
 
 1. **CAMDM**：Transformer 条件自回归动作扩散；
@@ -78,6 +73,18 @@ flowchart LR
 4. **单一模型多风格 + 多样行走**（SIGGRAPH 2024）。
 
 方法拆解（深读笔记小节）：CAMDM：条件自回归动作扩散；三招保质量与实时；结果；🧭 整体流程（mermaid）。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+扩散模型质量高但**难实时交互控制**： - 采样慢、难响应**动态用户控制**； - 要**单一模型多风格**、保**多样性**。
+
+论文要：**驯服**扩散模型，实现**实时、可控、多样**的角色动画生成。
 
 ## 核心信息
 
@@ -104,7 +111,15 @@ flowchart LR
 - 适用边界是角色动画：评价对象是动画质量与交互响应，不是真机可执行的全身控制；迁移到人形 loco 控制只是本页给出的方向性判断（与 Heracles / SafeFlow 的生成式控制呼应），而非论文已验证的结论。
 - 本页只是深读笔记的清单索引编译；量化 benchmark 与消融必须回到深读笔记与 SIGGRAPH 2024 原文。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [paper-notebook-category-14-human-motion](../overview/paper-notebook-category-14-human-motion.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
+## 关联页面
 
 - [Diffusion-based Motion Generation (基于扩散模型的运动生成)](../methods/diffusion-motion-generation.md) — CAMDM 根据历史动作与用户控制自回归去噪，交互延迟和生成质量需共同评估。
 - [统一多模态 Token（Unified Multimodal Tokens）](../methods/unified-multimodal-tokens.md) — 控制条件单独 token 化帮助组织输入接口，不表示所有条件共享同一离散词表，也不直接输出机器人力矩。

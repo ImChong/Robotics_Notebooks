@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2510.04353"
+summary: "当人形机器人需要用手去推墙、撑天花板、按在斜面/不平表面上完成作业时，多了几个接触点反而让稳定性更难算、更易崩——操作员一个看似合理的指令就可能让某个关节力矩饱和或让手打滑。本文提出稳定性感知的重定向（stability-aware retargeting）：用 actuation-aware 的质心稳定区域度量「现在离失稳还有多远」，再解析地算出稳定裕度对接触点/关节位形的梯度，从而在遥操作回路里实时、低开销地微调接触位置与上身姿态，把机器人往更稳的位形拉，同时仍尊重操作员的高层意图。"
+original: ../../sources/papers/humanoid_pnb_stability-aware-retargeting-for-humanoid-multi-c.md
+sources:
+  - ../../sources/papers/humanoid_pnb_stability-aware-retargeting-for-humanoid-multi-c.md
 related:
   - ../overview/paper-notebook-category-07-teleoperation.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_stability-aware-retargeting-for-humanoid-multi-c.md
-summary: "当人形机器人需要用手去推墙、撑天花板、按在斜面/不平表面上完成作业时，多了几个接触点反而让稳定性更难算、更易崩——操作员一个看似合理的指令就可能让某个关节力矩饱和或让手打滑。本文提出稳定性感知的重定向（stability-aware retargeting）：用 actuation-aware 的质心稳定区域度量「现在离失稳还有多远」，再解析地算出稳定裕度对接触点/关节位形的梯度，从而在遥操作回路里实时、低开销地微调接触位置与上身姿态，把机器人往更稳的位形拉，同时仍尊重操作员的高层意图。"
 ---
 
 # Stability-Aware Retargeting for Humanoid Multi-Contact Teleoperation
@@ -61,12 +62,6 @@ flowchart TD
 
 图依据：论文 §IV-A~D / Fig. 4（控制流）、§III 稳定性分析、§V 实时集成
 
-## 解决什么问题
-
-遥操作人形机器人做 loco-manipulation 时，常需要**手部接触环境**来辅助平衡或施力（撑墙、按住、推门）。但一旦接触面**不共面、不规则**，问题就来了：
-
-- **失稳与打滑**：手的接触力方向受限于摩擦锥，操作员随手给的指令可能让接触点滑掉； - **电机力矩饱和**：多接触下重力/外力如何在关节间分配很敏感，某个关节很容易先到力矩极限，机器人"使不上劲"； - **操作员看不见这些约束**：VR 里的人只知道"我想把手放那儿"，对机器人当前**离失稳/饱和有多近**毫无感知。
-
 ## 核心机制
 
 1. **稳定裕度的解析梯度**：用 LP 灵敏度分析一次性算出稳定裕度对接触点/位形的方向梯度，避免反复重解 LP，做到 kHz 级实时。
@@ -75,6 +70,18 @@ flowchart TD
 4. **仿真 + 真机双验证**：在 IHMC 液压-电驱人形上完成多接触取物，量化证明裕度提升与抗扰/力矩裕度的相关性。
 
 方法拆解（深读笔记小节）：稳定性度量：actuation-aware 质心稳定区域；核心招式：稳定裕度的解析梯度（LP 灵敏度分析）；重定向：把梯度注入遥操作 IK；何时改写操作员指令（三档策略 + 迟滞）。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+遥操作人形机器人做 loco-manipulation 时，常需要**手部接触环境**来辅助平衡或施力（撑墙、按住、推门）。但一旦接触面**不共面、不规则**，问题就来了：
+
+- **失稳与打滑**：手的接触力方向受限于摩擦锥，操作员随手给的指令可能让接触点滑掉； - **电机力矩饱和**：多接触下重力/外力如何在关节间分配很敏感，某个关节很容易先到力矩极限，机器人"使不上劲"； - **操作员看不见这些约束**：VR 里的人只知道"我想把手放那儿"，对机器人当前**离失稳/饱和有多近**毫无感知。
 
 ## 核心信息
 
@@ -104,12 +111,20 @@ flowchart TD
 - 与同模块的 SEW-Mimic 互补：后者给「重定向到哪」的闭式几何解，本文提供「重定向时」的稳定护栏。
 - 落地状态：在 IHMC 液压-电驱人形上完成仿真与真机双验证，但截至记录日未见公开仓库。
 
+## 与其他工作对比
+
+- 与 [paper-notebook-category-07-teleoperation](../overview/paper-notebook-category-07-teleoperation.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [动作重定向](../methods/motion-retargeting-gmr.md) — 延伸阅读，对照跨本体运动映射问题。
 - [遥操作](../tasks/teleoperation.md) — 延伸阅读，了解操作员与机器人之间的控制接口。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-07-teleoperation](../overview/paper-notebook-category-07-teleoperation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

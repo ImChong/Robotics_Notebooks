@@ -1,12 +1,15 @@
 ---
 type: entity
 project_id: overlapnet
-arxiv: "2105.11344"
-paper: https://arxiv.org/abs/2105.11344
-code: https://github.com/PRBonn/OverlapNet
 tags: [paper, slam, lidar, loop-closure, place-recognition, deep-learning, kitti, suma]
 status: complete
-updated: 2026-11-11
+updated: 2026-12-10
+arxiv: "2105.11344"
+code: "https://github.com/PRBonn/OverlapNet"
+summary: "OverlapNet（Chen 等，RSS 2020）用孪生网络从激光距离图像的深度、法向量、强度和语义等线索预测两帧扫描的重叠率与相对偏航角，预测时无需两帧相对位姿，并替换 SuMa 的启发式回环检测。"
+original: ../../sources/papers/overlapnet_arxiv_2105_11344.md
+sources:
+  - ../../sources/papers/overlapnet_arxiv_2105_11344.md
 related:
   - ../concepts/lidar-sensing.md
   - ../concepts/state-estimation.md
@@ -15,11 +18,7 @@ related:
   - ../entities/paper-lvi-sam.md
   - ../entities/cartographer.md
   - ../entities/kitti-stereo-benchmark.md
-sources:
-  - ../../sources/papers/overlapnet_arxiv_2105_11344.md
-original:
-  - ../../sources/papers/overlapnet_arxiv_2105_11344.md
-summary: "OverlapNet（Chen 等，RSS 2020）用孪生网络从激光距离图像的深度、法向量、强度和语义等线索预测两帧扫描的重叠率与相对偏航角，预测时无需两帧相对位姿，并替换 SuMa 的启发式回环检测。"
+paper: "https://arxiv.org/abs/2105.11344"
 ---
 
 # OverlapNet：面向激光雷达 SLAM 的回环检测
@@ -76,6 +75,17 @@ flowchart TD
 
 说明：流程依据论文 Fig. 3 与 §III-E/F 整理，位姿图优化部分沿用 SuMa，论文未展开。
 
+## 工程实践
+
+- 官方代码 [PRBonn/OverlapNet](https://github.com/PRBonn/OverlapNet)：Keras + TensorFlow，4 个 demo（生成输入、推理、回环检测、生成真值）。仓库只提供几何预处理数据和 `model_geo.weight` 几何版权重；语义、强度输入需自行生成，在线预处理可参考 SuMa++（README，已核对，未运行，未读源码）。
+- 落地要点：需要自己准备带位姿的训练数据来生成重叠率与偏航真值（§III-D）；64 线车载雷达之外的传感器需要重训（推测，论文只验证 HDL-64E 两个数据集）。
+- 全流程在线运行依赖先把候选限制在位姿不确定性给出的小搜索区域内（§IV-G）。
+- 论文的集成对象是 SuMa 面元 SLAM；与本库的 LIO 系系统结合没有在论文中验证（推测可行，未验证）。
+
+### 源码运行时序图
+
+**不适用**：官方入口 https://github.com/PRBonn/OverlapNet 经核查仅包含项目静态主页或占位说明，未提供可独立运行的训练/推理代码入口。
+
 ## 实验结果（论文自述）
 
 | 项目 | 结果 | 出处 |
@@ -85,29 +95,6 @@ flowchart TD
 | 偏航角误差（KITTI 00，无 ICP） | 均值 1.13 度，标准差 3.34 度；OREOS 12.67 / 15.23；FPFH+RANSAC 13.28 / 32.19 | Table IV |
 | 输入模态消融 | 仅深度：偏航均值 11.67 度；加法向量 2.97 度；再加强度 2.53 度；再加语义 1.13 度；AUC 基本持平（0.86 到 0.87） | Table V |
 | 单帧耗时（KITTI 全输入） | 预处理 75 ms，腿 6 ms，头 27 ms，全部候选最坏 630 ms | §IV-G |
-
-## 工程实践
-
-- 官方代码 [PRBonn/OverlapNet](https://github.com/PRBonn/OverlapNet)：Keras + TensorFlow，4 个 demo（生成输入、推理、回环检测、生成真值）。仓库只提供几何预处理数据和 `model_geo.weight` 几何版权重；语义、强度输入需自行生成，在线预处理可参考 SuMa++（README，已核对，未运行，未读源码）。
-- 落地要点：需要自己准备带位姿的训练数据来生成重叠率与偏航真值（§III-D）；64 线车载雷达之外的传感器需要重训（推测，论文只验证 HDL-64E 两个数据集）。
-- 全流程在线运行依赖先把候选限制在位姿不确定性给出的小搜索区域内（§IV-G）。
-- 论文的集成对象是 SuMa 面元 SLAM；与本库的 LIO 系系统结合没有在论文中验证（推测可行，未验证）。
-
-## 局限
-
-论文自己承认或表明的：
-
-- 在未见过的 Ford 数据上，F1 为 0.84，略低于 M2DP 的 0.85；论文归因于未在美国道路训练、且只有几何信息可用（§IV-A）。
-- 候选数较多时 OREOS 与 LocNet++ 召回略高（§IV-C）。
-- 低重叠对偏航估计差（Fig. 8），ICP 在重叠率约 30% 以下不可靠，因此阈值取 30%（§IV-A、§IV-F）。
-- 作者列为后续工作：视觉 / 雷达输入，以及不同季节的数据集（§V）。
-
-我们看到的未验证之处：
-
-- 只在 KITTI 00 与 Ford 00 两条序列上做主要评测，没有季节、天气或结构突变的实验，因此「环境突变时表现如何」论文没有答案。
-- 最好的数字（0.96 / 0.96）依赖里程计先验和协方差；纯地点识别设置只比较了候选召回（Fig. 7），没有精度-召回对比。
-- 语义通道依赖 RangeNet++ 与语义标注训练，会增加预处理时间（75 ms 级，§IV-G）；官方仓库未随附语义版权重。
-- 对比基线为论文中列出的 Histogram、M2DP、SuMa、OREOS、LocNet 系列（§IV），本页未核对这些基线的实现设置是否与原作一致。
 
 ## 与「激光雷达 SLAM 综述」文章说法的核对
 
@@ -132,6 +119,22 @@ flowchart TD
 2. 偏航均值误差 1.13 度，远小于 OREOS 的 12.67 度；法向量、强度、语义通道主要改善偏航而非检测 AUC（Table IV/V）。
 3. 只用 KITTI 训练、仅几何输入时在 Ford 上 F1 0.84，泛化可用但略低于 M2DP（§IV-A）。
 4. 局限：只验证 64 线车载雷达两条测试序列，最好结果依赖位姿先验，成对推理在候选多时较慢，季节 / 环境变化未测（§IV-G、§V）。
+
+## 局限
+
+论文自己承认或表明的：
+
+- 在未见过的 Ford 数据上，F1 为 0.84，略低于 M2DP 的 0.85；论文归因于未在美国道路训练、且只有几何信息可用（§IV-A）。
+- 候选数较多时 OREOS 与 LocNet++ 召回略高（§IV-C）。
+- 低重叠对偏航估计差（Fig. 8），ICP 在重叠率约 30% 以下不可靠，因此阈值取 30%（§IV-A、§IV-F）。
+- 作者列为后续工作：视觉 / 雷达输入，以及不同季节的数据集（§V）。
+
+我们看到的未验证之处：
+
+- 只在 KITTI 00 与 Ford 00 两条序列上做主要评测，没有季节、天气或结构突变的实验，因此「环境突变时表现如何」论文没有答案。
+- 最好的数字（0.96 / 0.96）依赖里程计先验和协方差；纯地点识别设置只比较了候选召回（Fig. 7），没有精度-召回对比。
+- 语义通道依赖 RangeNet++ 与语义标注训练，会增加预处理时间（75 ms 级，§IV-G）；官方仓库未随附语义版权重。
+- 对比基线为论文中列出的 Histogram、M2DP、SuMa、OREOS、LocNet 系列（§IV），本页未核对这些基线的实现设置是否与原作一致。
 
 ## 关联页面
 

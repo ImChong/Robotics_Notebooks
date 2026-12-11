@@ -1,4 +1,6 @@
 # Unified Humanoid Fall-Safety Policy from a Few Demonstrations
+- **核对范围：** 已提取并核对 arXiv:2511.07407 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 > 来源归档（ingest · Robot Learning Paper Notebooks 深读笔记）
 

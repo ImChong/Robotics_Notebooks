@@ -2,11 +2,16 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2608.03682"
 venue: "2026"
-code: https://github.com/mingti-org/phyai
+code: "https://github.com/mingti-org/phyai"
 summary: "To unify them, we build PhyAI, a Physical AI inference engine with a single runtime that keeps architecture-specific conditioning, solver, cache, and output logic in model adapters while sharing graph execution, kernels,"
+original: ../../sources/papers/rcl_awesome_wam_2608_03682_phyai-real-time-physical-ai-at-the-edge.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_2608_03682_phyai-real-time-physical-ai-at-the-edge.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -14,10 +19,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_2608_03682_phyai-real-time-physical-ai-at-the-edge.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # PhyAI
@@ -61,6 +62,33 @@ flowchart TD
 
 图依据：论文 §4.1 Overview / Fig.3（PhyAI 运行时分层与组件归属；并行执行细节见 §4.3 / Fig.4，图中未展开）。
 
+## 核心机制（归纳）
+
+### 策展导读要点
+
+To unify them, we build PhyAI, a Physical AI inference engine with a single runtime that keeps architecture-specific conditioning, solver, cache, and output logic in model adapters while sharing graph execution, kernels, memory management, and parallel services. PhyAI achieves 1.40x-4.65x speedups over the official...
+
+本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
+
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `mingti-org/phyai` 提供基准运行与评测脚本 `phyai-enactive/enactive/runtime/client/deploy.py`、`phyai-enactive/enactive/runtime/client/deploy_media.py` 与 `phyai-enactive/tools/training_eval_diagnostics/check_train_infer_contract.py`（检出入口符号 `run_one_episode, check_runtime_resolution`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as phyai-enactive/enactive/runtime/client/deploy.py
+    participant HARN as phyai-enactive/enactive/runtime/client/deploy_me
+    participant AGT as phyai-enactive/tools/training_eval_diagnostics/c
+    participant MET as numpy
+    RUN->>HARN: Load benchmark manifest and task suite via run_one_episode
+    HARN->>AGT: Dispatch task observation and query check_runtime_resolution
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -71,14 +99,6 @@ flowchart TD
 | 论文 | <https://arxiv.org/abs/2608.03682> |
 | 代码/项目 | <https://github.com/mingti-org/phyai> |
 | 子类 / 象限 | 综述与技术资源 · 训练优化与蒸馏 · 不适用 |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-To unify them, we build PhyAI, a Physical AI inference engine with a single runtime that keeps architecture-specific conditioning, solver, cache, and output logic in model adapters while sharing graph execution, kernels, memory management, and parallel services. PhyAI achieves 1.40x-4.65x speedups over the official...
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
 
 ## 评测与指标
 
@@ -100,7 +120,7 @@ To unify them, we build PhyAI, a Physical AI inference engine with a single runt
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

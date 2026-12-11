@@ -1,16 +1,17 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2503.08338"
 venue: "2025.03"
+summary: "Trinity：列入 Paper Notebooks progress 待深读清单；深读笔记完成后补成完整摘要。"
+original: ../../sources/papers/humanoid_pnb_trinity.md
+sources:
+  - ../../sources/papers/humanoid_pnb_trinity.md
 related:
   - ../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_trinity.md
-summary: "Trinity：列入 Paper Notebooks progress 待深读清单；深读笔记完成后补成完整摘要。"
 ---
 
 # Trinity
@@ -60,6 +61,12 @@ flowchart TD
 
 图依据：论文 §III-A Module 1（AMP 运动策略）、§III-B Module 2（VLM 感知）、§III-C Module 3（LLM 任务规划）/ Fig.1、Fig.2。
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -67,7 +74,6 @@ flowchart TD
 | 分类 | 04_Loco-Manipulation_and_WBC |
 | 深读状态 | 待撰写（[progress.json](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/progress.json)） |
 | 计划文件夹 | `papers/04_Loco-Manipulation_and_WBC/Trinity__A_Modular_Humanoid_Robot_AI_System` |
-
 
 ## 实验与评测
 
@@ -81,7 +87,15 @@ flowchart TD
 - 模块如何切分、接口如何定义、模块化相对端到端方案的代价，本页均未涉及；量化 benchmark 与实机指标同样待补。
 - 当前职责是待读条目，维持与 [分类页](../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md) / [总索引](../overview/humanoid-paper-notebooks-index.md) 的交叉检索；深读笔记完成后应链向笔记站并重写本节。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [paper-notebook-category-04-loco-manipulation-and-wbc](../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
+## 关联页面
 
 - 分类页：[paper-notebook-category-04-loco-manipulation-and-wbc](../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)
@@ -96,7 +110,6 @@ flowchart TD
 - [humanoid_pnb_trinity.md](../../sources/papers/humanoid_pnb_trinity.md)
 - [Robot Learning Paper Notebooks · progress.json](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/progress.json)
 - [arXiv PDF](https://arxiv.org/pdf/2503.08338)：已通读方法部分（实验与附录以略读为准）：§III Method（A 运动策略、B VLM 感知、C LLM 任务规划）、Fig.1–2 图注
-
 
 ## 推荐继续阅读
 

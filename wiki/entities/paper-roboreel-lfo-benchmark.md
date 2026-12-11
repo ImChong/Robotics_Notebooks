@@ -1,11 +1,15 @@
 ---
 type: entity
 project_id: roboreel-lfo-benchmark
-arxiv: "2609.08209"
-project: https://roboreel.github.io
 tags: [paper, benchmark, learning-from-observation, human-video, maniskill, vla, imitation-learning, arizona-state, nvidia]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
+arxiv: "2609.08209"
+project: "https://roboreel.github.io"
+summary: "RoboReel（ASU/NVIDIA，arXiv:2609.08209）：10 个桌面任务的真实人类演示视频（4 视角）配 ManiSkill 3 数字孪生环境与脚本合成机器人轨迹，4 个测试套件；评测在仿真内完成，视频条件 π0.5 总体最强，长时程与低容差任务仍很低（Stack Cups ≤ 11.7%）。"
+original: ../../sources/papers/roboreel-lfo-benchmark_arxiv_2609_08209.md
+sources:
+  - ../../sources/papers/roboreel-lfo-benchmark_arxiv_2609_08209.md
 related:
   - ../methods/vla.md
   - ../methods/imitation-learning.md
@@ -15,11 +19,6 @@ related:
   - ../comparisons/robot-manipulation-data-benchmark-selection.md
   - ../concepts/sim-vs-real-eval-gap.md
   - ../concepts/flow-matching-embodied-policy.md
-sources:
-  - ../../sources/papers/roboreel-lfo-benchmark_arxiv_2609_08209.md
-original:
-  - ../../sources/papers/roboreel-lfo-benchmark_arxiv_2609_08209.md
-summary: "RoboReel（ASU/NVIDIA，arXiv:2609.08209）：10 个桌面任务的真实人类演示视频（4 视角）配 ManiSkill 3 数字孪生环境与脚本合成机器人轨迹，4 个测试套件；评测在仿真内完成，视频条件 π0.5 总体最强，长时程与低容差任务仍很低（Stack Cups ≤ 11.7%）。"
 ---
 
 # RoboReel：从人类视频学习技能的统一基准（arXiv:2609.08209）
@@ -80,6 +79,10 @@ flowchart TD
 - **训练设置（附录 C）：** 各基线训练 50k 步（语言条件 π0.5 为 30k 步），单卡 H200，种子 42，取最终检查点；每个模型类在每个配置只训练一个检查点，因此 ± 只反映评测随机性，不含训练种子方差（据附录 C 与 D.4 推断，推测）。
 - **PointPolicy 是单任务单模型（图 4 图注）**，且不使用人类视频做推理输入（附录 D.4）。
 - 数据与代码：论文称在录用后发布（Sec. 1），本页写作时未见具体仓库地址，故 frontmatter 不写 `code:`。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 评测证据与清单说法的对比核对
 

@@ -1,10 +1,14 @@
 ---
 type: entity
-tags: [paper, vla, residual-learning, reinforcement-learning, td3, sim2real, manipulation, microsoft-research, kaist]
 project_id: object-centric-residual-rl-vla
+tags: [paper, vla, residual-learning, reinforcement-learning, td3, sim2real, manipulation, microsoft-research, kaist]
 status: complete
-updated: 2026-11-08
+updated: 2026-12-10
 arxiv: "2606.18953"
+summary: "Object-Centric Residual RL（arXiv:2606.18953，Microsoft Research Asia 等）：仿真里以物体 6-DoF 位姿 + 本体感觉 + 基座动作为观测训练 TD3 残差，叠加到冻结 GR00T-N1.5 上零样本迁移 FR3 真机，五任务平均成功率 42%→76%（每格 20 次试验）。"
+original: ../../sources/papers/object-centric-residual-rl-vla_arxiv_2606_18953.md
+sources:
+  - ../../sources/papers/object-centric-residual-rl-vla_arxiv_2606_18953.md
 related:
   - ../methods/residual-policy-learning.md
   - ../methods/vla.md
@@ -22,11 +26,6 @@ related:
   - ./paper-pi05-open-world-vla.md
   - ./paper-residual-rl-robot-control.md
   - ./paper-rlinf-vla.md
-sources:
-  - ../../sources/papers/object-centric-residual-rl-vla_arxiv_2606_18953.md
-original:
-  - ../../sources/papers/object-centric-residual-rl-vla_arxiv_2606_18953.md
-summary: "Object-Centric Residual RL（arXiv:2606.18953，Microsoft Research Asia 等）：仿真里以物体 6-DoF 位姿 + 本体感觉 + 基座动作为观测训练 TD3 残差，叠加到冻结 GR00T-N1.5 上零样本迁移 FR3 真机，五任务平均成功率 42%→76%（每格 20 次试验）。"
 ---
 
 # Object-Centric Residual RL for Zero-Shot Sim-to-Real VLA Enhancement（arXiv:2606.18953）
@@ -80,6 +79,17 @@ flowchart LR
   roll --> sft["并入示范做SFT 重训多任务VLA"]
 ```
 
+## 工程实践
+
+- **复现需要的组件：** 每任务一套真机遥操作示范（30 条）、真机与仿真各一份微调 VLA、按实物尺寸搭的 MuJoCo 简单几何场景（A.2、表 4）、可用的 6-DoF 位姿跟踪（FoundationPose + SAM2）与手工指定的任务相关物体（3.2、第 7 节）。
+- **训练超参（A.5）：** actor 512 / critic 1024 隐层，Adam，batch 256，n-step 3，各任务的学习率、L2、折扣、离线样本比例不同。
+- **对「残差路线」的实践读法（我的判断）：** 改动集中在一个与基座解耦的小网络上，推理开销可忽略（0.06 ms 对 140 ms，第 4 节），且基座权重不动；但代价是需要位姿感知链路与按任务搭仿真，工程量并未消失，只是转移到感知与仿真对齐上。
+- **代码：** 论文正文未给出仓库链接，开源状态未核实。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验结果（论文自报）
 
 | 任务（真机，20 次试验） | 基座 | +残差 |
@@ -113,13 +123,6 @@ flowchart LR
 ## 结论
 
 在冻结 VLA 上叠加一个只看物体 6-DoF 位姿、本体感觉和基座动作的 TD3 残差，可以纯仿真训练、零样本迁移到 FR3 真机，五任务平均成功率从 42% 提到 76%，且优于蒸馏式与图像式残差。位姿噪声注入与 dropout 是迁移成立的关键；残差修正后的 rollout 还能 SFT 回基座（42%→59%）。证据仍是每格 20 次试验、单机型的初步结果，且依赖可靠位姿跟踪、对强基座几乎无增益。
-
-## 工程实践
-
-- **复现需要的组件：** 每任务一套真机遥操作示范（30 条）、真机与仿真各一份微调 VLA、按实物尺寸搭的 MuJoCo 简单几何场景（A.2、表 4）、可用的 6-DoF 位姿跟踪（FoundationPose + SAM2）与手工指定的任务相关物体（3.2、第 7 节）。
-- **训练超参（A.5）：** actor 512 / critic 1024 隐层，Adam，batch 256，n-step 3，各任务的学习率、L2、折扣、离线样本比例不同。
-- **对「残差路线」的实践读法（我的判断）：** 改动集中在一个与基座解耦的小网络上，推理开销可忽略（0.06 ms 对 140 ms，第 4 节），且基座权重不动；但代价是需要位姿感知链路与按任务搭仿真，工程量并未消失，只是转移到感知与仿真对齐上。
-- **代码：** 论文正文未给出仓库链接，开源状态未核实。
 
 ## 局限
 

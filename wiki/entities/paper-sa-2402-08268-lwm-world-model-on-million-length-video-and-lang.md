@@ -2,11 +2,16 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2402.08268"
 venue: "arXiv 2024"
-code: https://github.com/LargeWorldModel/LWM
+code: "https://github.com/LargeWorldModel/LWM"
 summary: "Million-length video and language world model based on RingAttention."
+original: ../../sources/papers/sun_awesome_wm_2402_08268_lwm-world-model-on-million-length-video.md
+sources:
+  - ../../sources/papers/sun_awesome_wm_2402_08268_lwm-world-model-on-million-length-video.md
+  - ../../sources/papers/sun_awesome_wm_catalog.md
+  - ../../sources/repos/awesome-world-models.md
 related:
   - ../entities/awesome-world-models.md
   - ../overview/sun-awesome-wm-technology-map.md
@@ -14,10 +19,6 @@ related:
   - ../methods/model-based-rl.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/sun_awesome_wm_2402_08268_lwm-world-model-on-million-length-video.md
-  - ../../sources/papers/sun_awesome_wm_catalog.md
-  - ../../sources/repos/awesome-world-models.md
 ---
 
 # LWM
@@ -65,6 +66,33 @@ flowchart TD
 
 图依据：论文 Method Overview、§3（阶段 I）、§4.1–4.2（阶段 II）、Fig. 3 / Fig. 4。
 
+## 核心机制（归纳）
+
+### 策展导读要点
+
+Million-length video and language world model based on RingAttention.
+
+本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
+
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `LargeWorldModel/LWM` 提供基准运行与评测脚本 `scripts/run_train_text.sh`、`scripts/run_eval_needle.sh` 与 `scripts/run_eval_needle_multi.sh`。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as scripts/run_train_text.sh
+    participant HARN as scripts/run_eval_needle.sh
+    participant AGT as scripts/run_eval_needle_multi.sh
+    participant MET as Checkpoint/Output
+    RUN->>HARN: Load benchmark manifest and task suite via run
+    HARN->>AGT: Dispatch task observation and query CoreModule
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -74,14 +102,6 @@ flowchart TD
 | 出处 | arXiv 2024 |
 | 论文 | <https://arxiv.org/abs/2402.08268> |
 | 代码/项目 | <https://github.com/LargeWorldModel/LWM> |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-Million-length video and language world model based on RingAttention.
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
 
 ## 评测与指标
 
@@ -103,7 +123,7 @@ Million-length video and language world model based on RingAttention.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

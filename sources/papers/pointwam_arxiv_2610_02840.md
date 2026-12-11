@@ -1,4 +1,6 @@
 # PointWAM: 3D World Action Modeling for Dexterous Robotic Manipulation
+- **核对范围：** 已提取并核对 arXiv:2610.02840 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 > 来源归档（paper；核对 arXiv HTML v1 与官方项目页；2026-10-06）
 

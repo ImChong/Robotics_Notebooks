@@ -2,16 +2,17 @@
 type: concept
 tags: [optimization, collision-avoidance, motion-planning, signed-distance, safety]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
+summary: "碰撞距离计算：将几何碰撞检测表述为优化或距离场查询，是 TrajOpt、NMPC 与 cuRobo 类 GPU 规划的核心子问题。"
+original: ../../sources/courses/numerical_optimization_foundations_robotics.md
+sources:
+  - ../../sources/courses/numerical_optimization_foundations_robotics.md
 related:
   - ../entities/curobo.md
   - ../entities/paper-points-as-tori.md
   - ../concepts/safety-filter.md
   - ../methods/smooth-navigation-path-generation.md
   - ../concepts/constrained-optimization.md
-sources:
-  - ../../sources/courses/numerical_optimization_foundations_robotics.md
-summary: "碰撞距离计算：将几何碰撞检测表述为优化或距离场查询，是 TrajOpt、NMPC 与 cuRobo 类 GPU 规划的核心子问题。"
 ---
 
 # Collision Distance Optimization（碰撞距离优化）
@@ -31,6 +32,25 @@ summary: "碰撞距离计算：将几何碰撞检测表述为优化或距离场�
 | NMPC | Nonlinear Model Predictive Control | 在线避障约束 |
 | CBF | Control Barrier Function | 用距离构造安全不变集 |
 | GPU | Graphics Processing Unit | 批量 SDF / 碰撞并行查询 |
+
+## 为什么重要
+
+- **研究与工程定位：** 碰撞距离计算：将几何碰撞检测表述为优化或距离场查询，是 TrajOpt、NMPC 与 cuRobo 类 GPU 规划的核心子问题。
+- **知识网络作用：** 补充同类方法、系统边界与选型证据，支撑下游控制器或系统集成设计。
+
+## 核心机制
+
+碰撞距离计算：将几何碰撞检测表述为优化或距离场查询，是 TrajOpt、NMPC 与 cuRobo 类 GPU 规划的核心子问题。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 核心结构
 
@@ -70,24 +90,24 @@ flowchart LR
     Dist --> Opt3["构造安全集 h(x) = d(x) - d_safe (CBF / Safety Filter)"]
 ```
 
-## 常见误区
+## 常见误区与局限
 
 - **距离可微 everywhere**：非光滑处需 smoothing 或 subgradient。
 - **只查离散点**：稀疏采样可能漏检，需 CCD 或稠密约束。
 - **SDF 分辨率**：过粗导致「假安全」。
 
-## 与其他页面的关系
+## 关联页面
 
 - [cuRobo](../entities/curobo.md)
 - [Smooth Navigation Path Generation](../methods/smooth-navigation-path-generation.md)
 - [Convex Relaxation in Robotics](../methods/convex-relaxation-robotics.md)
 - [Numerical Optimization Curriculum](../entities/numerical-optimization-curriculum.md)
 
+## 参考来源
+
+- [sources/courses/numerical_optimization_foundations_robotics.md](../../sources/courses/numerical_optimization_foundations_robotics.md) — 第 3 章 3.7、第 5 章 5.5
+
 ## 推荐继续阅读
 
 - [Safety Filter](./safety-filter.md)
 - [CLF-CBF in WBC](../queries/clf-cbf-in-wbc.md)
-
-## 参考来源
-
-- [sources/courses/numerical_optimization_foundations_robotics.md](../../sources/courses/numerical_optimization_foundations_robotics.md) — 第 3 章 3.7、第 5 章 5.5

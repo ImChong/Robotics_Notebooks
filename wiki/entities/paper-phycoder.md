@@ -1,13 +1,13 @@
 ---
 type: entity
 project_id: manifold-phycoder
-arxiv: "2612.15470"
-project: https://manifoldai-research.github.io/phycoder/
 tags: [paper, embodied-ai, manifold]
 status: complete
 updated: 2026-12-10
-original:
-  - ../../sources/papers/phycoder_arxiv_2612_15470.md
+arxiv: "2612.15470"
+project: "https://manifoldai-research.github.io/phycoder/"
+summary: "Phycoder 用有界物理回执和 SPARK 仿真强化学习，让视觉语言模型生成可执行的 6 自由度末端路点块；作者报告 LIBERO 平均 75.0%，真机公开材料为定性演示。"
+original: ../../sources/papers/phycoder_arxiv_2612_15470.md
 sources:
   - ../../sources/papers/phycoder_arxiv_2612_15470.md
   - ../../sources/sites/phycoder.md
@@ -15,7 +15,6 @@ related:
   - ../methods/robot-agent-harness.md
   - ../methods/grpo.md
   - ./paper-pear-robot-use-rl.md
-summary: "Phycoder 用有界物理回执和 SPARK 仿真强化学习，让视觉语言模型生成可执行的 6 自由度末端路点块；作者报告 LIBERO 平均 75.0%，真机公开材料为定性演示。"
 ---
 
 # Phycoder：用高效强化学习训练原生机器人使用模型 / Phycoder: Physical Coding Model via Efficient Reinforcement Learning for Generalizable and Native Robot-Use
@@ -54,6 +53,14 @@ flowchart LR
     G --> B
 ```
 
+## 工程实践
+
+移植前固定基座坐标、单位、旋转约定、夹爪命令和路点可达范围；分别记录模型生成时间、IK 接受率及执行反馈。论文方法图不替代源码运行时序，静态项目页不能重跑训练或真机策略。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 评测
 
 | 仿真评测（作者报告） | Phycoder | PEAR |
@@ -67,17 +74,17 @@ flowchart LR
 
 主实验基于 Qwen3.8-27B Base 从首步联合训练全部 40 个任务，训练和评估初态不交叉。3.1k 对 33k 是按 BF16 吞吐归一的 H100 等效小时，不是硬件同配的墙钟时间；2.89 对 19.7 是报告的交互轮数，口径不同，不是延迟。附录热启动 81.35% 与主实验分开。
 
-## 工程实践
+## 结论
 
-移植前固定基座坐标、单位、旋转约定、夹爪命令和路点可达范围；分别记录模型生成时间、IK 接受率及执行反馈。论文方法图不替代源码运行时序，静态项目页不能重跑训练或真机策略。
+最可迁移的设计是把控制输入限制在可验证观测和实际回执，并把 RL 的训练分组与长任务吞吐单独评估，而不是把结果归因于路点块或某一个采样组件。
+
+## 与其他工作对比
+
+- 与 [robot-agent-harness](../methods/robot-agent-harness.md)、[grpo](../methods/grpo.md)、[paper-pear-robot-use-rl](./paper-pear-robot-use-rl.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
 
 ## 局限与风险
 
 从 Base 起训的定量结果来自仿真；真机井字棋、数独、滑块拼图为定性演示，未公布对应成功率或端到端时延。Object 与 Long 两套未超 PEAR。公开仓库目前只有网站材料，未见训练、推理代码与权重。
-
-## 结论
-
-最可迁移的设计是把控制输入限制在可验证观测和实际回执，并把 RL 的训练分组与长任务吞吐单独评估，而不是把结果归因于路点块或某一个采样组件。
 
 ## 关联页面
 

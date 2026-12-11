@@ -1,14 +1,13 @@
 ---
 type: entity
 project_id: robopser
-arxiv: "2611.41908"
-project: https://robopser.pages.dev/
-status: complete
-updated: 2026-12-04
 tags: [paper, dexterous-hand, sim2real, reinforcement-learning]
+status: complete
+updated: 2026-12-10
+arxiv: "2611.41908"
+project: "https://robopser.pages.dev/"
 summary: "将真机失败诊断、学习式接触补偿仿真和真机残差强化学习串起来，逐步校正高动态指间换位。"
-original:
-  - ../../sources/papers/robopser_arxiv_2611_41908.md
+original: ../../sources/papers/robopser_arxiv_2611_41908.md
 sources:
   - ../../sources/papers/robopser_arxiv_2611_41908.md
 related:
@@ -47,6 +46,14 @@ flowchart LR
     A --> B --> C --> D
 ```
 
+## 工程实践
+
+先用空手回放隔离执行器延迟，再看接触建立、释放和指槽转换；训练、单轮成功与无复位持续运行应分开记录。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验与评测
 
 十项名义任务在两种手平台上直接迁移为 0%，完整流程平均 98%、各项至少 90%，每任务 50 次单回合评估（图 2、附录 S2）；连续旋转的中断前累计角度是另一组实验。
@@ -61,17 +68,13 @@ flowchart LR
 
 [对照：DexMimicAnything](paper-dexmimicanything.md)。DexMimicAnything 追求多工具共用的手内控制技能；RoboPSer 重点覆盖高动态换指时序与具体任务的真机修正。两者目标和成功标准不同。另有独立的 [ADEPT](paper-adept-dexterity.md)，用通用物体重定位策略预训练再后训练，不是 RoboPSer 的另一版本。
 
-## 工程实践
+## 结论
 
-先用空手回放隔离执行器延迟，再看接触建立、释放和指槽转换；训练、单轮成功与无复位持续运行应分开记录。
+当直接迁移没有成功样本时，先用小范围真机修正获取关键接触轨迹，再逐步移交给模型学习，比分不清失败接触时盲试更可诊断。
 
 ## 局限与风险
 
 训练显式利用真机交互和人工引导，不是纯零样本迁移。动作捕捉和装置条件限制外推；项目页 Code 按钮标记待发布，未验证训练代码、权重或完整数据包；交互可视化与所引用的手 SDK 均不等同于研究完整发布。
-
-## 结论
-
-当直接迁移没有成功样本时，先用小范围真机修正获取关键接触轨迹，再逐步移交给模型学习，比分不清失败接触时盲试更可诊断。
 
 ## 关联页面
 

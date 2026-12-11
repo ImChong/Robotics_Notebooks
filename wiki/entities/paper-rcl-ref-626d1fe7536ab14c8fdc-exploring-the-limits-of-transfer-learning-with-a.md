@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 venue: "Journal of Machine Learning Research"
 summary: "提出 T5 统一文本到文本迁移学习框架、C4 清洗语料（~745 GB）与 Span Corruption 预训练目标，系统消融架构/目标/数据/缩放策略并在 18/24 项 NLP 任务刷新 SOTA（arXiv:1910.10683 / JMLR 2020）。"
+original: ../../sources/papers/rcl_awesome_wam_ref_626d1fe7536ab14c8fdc_exploring-the-limits-of-transfer-learnin.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_626d1fe7536ab14c8fdc_exploring-the-limits-of-transfer-learnin.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_626d1fe7536ab14c8fdc_exploring-the-limits-of-transfer-learnin.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transfo...
@@ -41,18 +42,6 @@ sources:
 - **统一接口消除任务头碎片化**：通过任务文本前缀（如 `translate English to German:`、`mnli premise:`）与统一最大似然/束搜索解码，单一模型架构与目标即可覆盖分类、回归（STS-B 离散化为 0.2 步长字符串）、摘要、问答与翻译。
 - **建立迁移学习受控消融范式**：在统一 220M 基线与同等算力约束下，首次系统剥离架构、无监督目标、语料质量/重复次数、微调方式与算力缩放策略的各自贡献（见 Table 15 非缩放增益对比）。
 - **面向具身与 WAM/VLA 底座的价值**：T5 编码器（如 T5-XXL）及文本到文本序列化范式成为后续多模态生成、跨模态条件表征与离散动作 token 化策略的重要语言底座参考，相关分组见 [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 与 [Awesome World-Action Models](paper-rcl-wam-robot-learning-control-survey.md)。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 071/564 |
-| 分组 | Components of WAMs |
-| 作者与机构 | Colin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee, Sharan Narang, Michael Matena, Yanqi Zhou, Wei Li, Peter J. Liu（Google） |
-| 出处 | Journal of Machine Learning Research (JMLR 21, 2020) · `arXiv:1910.10683v4` |
-| 论文 | <https://www.jmlr.org/beta/papers/v21/20-074.html> |
-| 官方代码 | <https://github.com/google-research/text-to-text-transfer-transformer> |
-| 子类 / 象限 | Language & vision-language backbones · 语言与VLM Backbone · 已开源（代码、C4 与权重） |
 
 ## 核心机制（归纳）
 
@@ -84,6 +73,37 @@ flowchart LR
     ENC -->|"Cross-Attention"| DEC["Decoder 自回归生成哨兵片段 / 目标文本"]
     DEC -->|"逐任务微调 (GLUE / SuperGLUE / SQuAD / CNNDM / WMT)"| OUT["统一 Text-to-Text 预测输出"]
 ```
+
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `google-research/text-to-text-transfer-transformer` 提供基准运行与评测脚本 `t5/evaluation/metrics.py`、`t5/evaluation/qa_utils.py` 与 `t5/evaluation/eval_utils.py`（检出入口符号 `Metric, bleu, rouge`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as t5/evaluation/metrics.py
+    participant HARN as t5/evaluation/qa_utils.py
+    participant AGT as t5/evaluation/eval_utils.py
+    participant MET as absl
+    RUN->>HARN: Load benchmark manifest and task suite via bleu
+    HARN->>AGT: Dispatch task observation and query Metric
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 071/564 |
+| 分组 | Components of WAMs |
+| 作者与机构 | Colin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee, Sharan Narang, Michael Matena, Yanqi Zhou, Wei Li, Peter J. Liu（Google） |
+| 出处 | Journal of Machine Learning Research (JMLR 21, 2020) · `arXiv:1910.10683v4` |
+| 论文 | <https://www.jmlr.org/beta/papers/v21/20-074.html> |
+| 官方代码 | <https://github.com/google-research/text-to-text-transfer-transformer> |
+| 子类 / 象限 | Language & vision-language backbones · 语言与VLM Backbone · 已开源（代码、C4 与权重） |
 
 ## 评测与指标
 

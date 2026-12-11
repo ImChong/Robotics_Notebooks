@@ -2,21 +2,26 @@
 type: entity
 tags: [paper, world-action-models, dexterous-manipulation, 3d-point-cloud, human-demonstration]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2610.02840"
 summary: "PointWAM 在共同三维时空坐标中预测场景点与手部关键点的共演化，并把手轨迹重定向为灵巧手动作；用 1.15M 人类视频预训练提升 DexJoCo，官方代码待发布。"
+original: ../../sources/papers/pointwam_arxiv_2610_02840.md
+sources:
+  - ../../sources/papers/pointwam_arxiv_2610_02840.md
+  - ../../sources/sites/pointwam.md
 related:
   - ../concepts/world-action-models.md
   - ../methods/vla.md
   - ../tasks/manipulation.md
-sources:
-  - ../../sources/papers/pointwam_arxiv_2610_02840.md
-  - ../../sources/sites/pointwam.md
 ---
 
 # PointWAM：灵巧操作的 3D 世界动作模型
 
 **PointWAM** 把场景与手都表示为同一三维坐标系下的点轨迹，联合预测二者如何共演化，并将未来手部轨迹转成机器人动作。
+
+## 一句话定义
+
+**PointWAM：灵巧操作的 3D 世界动作模型**：PointWAM 在共同三维时空坐标中预测场景点与手部关键点的共演化，并把手轨迹重定向为灵巧手动作；用 1.15M 人类视频预训练提升 DexJoCo，官方代码待发布。
 
 ## 英文缩写速查
 
@@ -67,6 +72,10 @@ flowchart LR
 - **训练数据边界：** RoboDojo-Precision 数据没有逐帧场景轨迹标签，因此该设置微调只监督手和动作，scene head 冻结；不要认为每个 benchmark 都完整使用 joint scene supervision。
 - **代码状态：** 项目页明确 “Code soon”，arXiv 没给 PointWAM 官方 GitHub；截至 2026-10-06 不存在可核验运行入口，源码运行时序图不适用。
 - **潜在工程成本：** 点云深度、相机标定、点跟踪、跨人/机器人坐标约定与灵巧手关键点重定向会构成前处理和本体适配成本；论文结果不能直接替代这些系统模块。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 实验与评测
 

@@ -2,11 +2,16 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2206.14244"
 venue: "arXiv 2022"
-code: https://github.com/younggyoseo/MWM
+code: "https://github.com/younggyoseo/MWM"
 summary: "Masked world models for visual control."
+original: ../../sources/papers/sun_awesome_wm_2206_14244_mwm-masked-world-models-for-visual-contr.md
+sources:
+  - ../../sources/papers/sun_awesome_wm_2206_14244_mwm-masked-world-models-for-visual-contr.md
+  - ../../sources/papers/sun_awesome_wm_catalog.md
+  - ../../sources/repos/awesome-world-models.md
 related:
   - ../entities/awesome-world-models.md
   - ../overview/sun-awesome-wm-technology-map.md
@@ -14,10 +19,6 @@ related:
   - ../methods/model-based-rl.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/sun_awesome_wm_2206_14244_mwm-masked-world-models-for-visual-contr.md
-  - ../../sources/papers/sun_awesome_wm_catalog.md
-  - ../../sources/repos/awesome-world-models.md
 ---
 
 # MWM
@@ -61,6 +62,33 @@ flowchart TD
 
 图依据：论文 §4 Masked World Models（§4.1 视觉表征学习、§4.2 隐动力学学习、Optimization）/ Fig.1。
 
+## 核心机制（归纳）
+
+### 策展导读要点
+
+Masked world models for visual control.
+
+本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
+
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `younggyoseo/MWM` 提供基准运行与评测脚本 `mwm/train.py`、`mwm/agent.py` 与 `mwm/common/envs.py`（检出入口符号 `Agent, GymWrapper, DMC`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as mwm/train.py
+    participant HARN as mwm/agent.py
+    participant AGT as mwm/common/envs.py
+    participant MET as numpy
+    RUN->>HARN: Load benchmark manifest and task suite via main
+    HARN->>AGT: Dispatch task observation and query Agent
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -70,14 +98,6 @@ flowchart TD
 | 出处 | arXiv 2022 |
 | 论文 | <https://arxiv.org/abs/2206.14244> |
 | 代码/项目 | <https://github.com/younggyoseo/MWM> |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-Masked world models for visual control.
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
 
 ## 评测与指标
 
@@ -99,7 +119,7 @@ Masked world models for visual control.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

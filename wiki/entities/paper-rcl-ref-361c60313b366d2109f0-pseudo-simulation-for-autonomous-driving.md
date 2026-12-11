@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 venue: "CoRL 2025"
 summary: "RCL Awesome WAM 清单收录（Benchmarks & simulators）；细节以原文 PDF / 项目页为准。"
+original: ../../sources/papers/rcl_awesome_wam_ref_361c60313b366d2109f0_pseudo-simulation-for-autonomous-driving.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_361c60313b366d2109f0_pseudo-simulation-for-autonomous-driving.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_361c60313b366d2109f0_pseudo-simulation-for-autonomous-driving.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # Pseudo-Simulation for Autonomous Driving
@@ -41,18 +42,6 @@ sources:
 - 传统自动驾驶评测陷入两难：开环位移误差（如 ADE）无法发现分布偏移下的累积误差与因果混淆，而在线闭环仿真（如 CARLA、nuPlan 或在线神经渲染）串行推演成本极高且存在真实感或速度瓶颈。
 - 伪仿真将耗时的 3DGS 新视角渲染完全前置为**离线数据预处理**，评测阶段可像开环一样高度并行（交互次数仅为 nuPlan `8 s` 闭环的 **1/6**），同时在 83 个多样化规划器上与闭环评分达成 **$R^2 = 0.8$**（$r = 0.89$）的高相关性。
 - 基于此构建的 **`navhard`** 公开基准揭示了现有 SOTA 端到端策略（如 `LTF`）与特权规划器（如 `PDM-Closed`）在偏离恢复或驾驶舒适度上的隐蔽失效模式；可与站内 [NAVSIM](paper-rcl-ref-e25271fa6f028e5611cf-navsim-data-driven-non-reactive-autonomous-vehic.md) 及 [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 对照阅读。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 045/564 |
-| 分组 | Benchmarks & simulators |
-| 出处 | CoRL 2025 (PMLR v305) |
-| 作者与机构 | Wei Cao*, Marcel Hallgarten*, Tianyu Li* et al. (Univ. of Tübingen / NVIDIA / Bosch / OpenDriveLab / Univ. of Toronto 等) |
-| 论文 | <https://proceedings.mlr.press/v305/cao25a.html> |
-| 代码与榜单 | <https://github.com/autonomousvision/navsim>（NAVSIM v2 / `navhard`） |
-| 子类 / 象限 | 自动驾驶基准 · 评测协议与诊断 · 驾驶仿真 · 3DGS 预渲染 |
 
 ## 核心机制（归纳）
 
@@ -86,6 +75,37 @@ flowchart LR
     ST2 --> AGG
 ```
 
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `autonomousvision/navsim` 提供基准运行与评测脚本 `scripts/training/run_ego_mlp_agent_training.sh`、`scripts/evaluation/run_human_agent_pdm_score_evaluation.sh` 与 `scripts/evaluation/run_ego_mlp_agent_pdm_score_evaluation.sh`。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as scripts/training/run_ego_mlp_agent_training.sh
+    participant HARN as scripts/evaluation/run_human_agent_pdm_score_eva
+    participant AGT as scripts/evaluation/run_ego_mlp_agent_pdm_score_e
+    participant MET as Checkpoint/Output
+    RUN->>HARN: Load benchmark manifest and task suite via run
+    HARN->>AGT: Dispatch task observation and query CoreModule
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 045/564 |
+| 分组 | Benchmarks & simulators |
+| 出处 | CoRL 2025 (PMLR v305) |
+| 作者与机构 | Wei Cao*, Marcel Hallgarten*, Tianyu Li* et al. (Univ. of Tübingen / NVIDIA / Bosch / OpenDriveLab / Univ. of Toronto 等) |
+| 论文 | <https://proceedings.mlr.press/v305/cao25a.html> |
+| 代码与榜单 | <https://github.com/autonomousvision/navsim>（NAVSIM v2 / `navhard`） |
+| 子类 / 象限 | 自动驾驶基准 · 评测协议与诊断 · 驾驶仿真 · 3DGS 预渲染 |
+
 ## 评测与指标
 
 - **与 nuPlan 闭环仿真的相关性（Sec 4.1 & Fig. 3，244 个 Stage 1 + 4,164 个 Stage 2 观测，83 个规划器：37 规则 + 46 学习）**：
@@ -114,7 +134,7 @@ flowchart LR
 3. **开源与榜单完备**：代码与 `navhard` 评测流水线已在 `autonomousvision/navsim` 开源并托管公开排行榜。
 4. **渲染与感知解耦验证**：LPIPS `0.253` 与 Stage 1 真/合成视图规划分数近乎持平（`62.3 vs 61.0`），确认单趟 MTGS 足够支撑当前规划评测。
 
-## 常见误区
+## 常见误区与局限
 
 1. **误以为伪仿真可以彻底取代实车或完整多步闭环测试**：本文仅验证了与 nuPlan 闭环仿真器的相关性，尚未直接证明与真实实车路测指标的等效性；且 Stage 2 背景车仍沿中心线按 IDM 简单跟驰，缺乏强博弈交互。
 2. **忽视离线预处理的算力成本**：逐场景 MTGS 重建仍需约 **1–2 小时/场景**，适合千级场景规模的标准化榜单，若扩展至十万级场景需转向前馈式 3D 重建模型。

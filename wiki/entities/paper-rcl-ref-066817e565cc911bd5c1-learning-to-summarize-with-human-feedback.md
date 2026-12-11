@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "NeurIPS 2020"
 summary: "OpenAI 2020 年 NeurIPS 论文（Stiennon et al.），提出面向长文本摘要的批量人类偏好对齐管线（SFT → 成对比较训练奖励模型 RM → 带 KL 惩罚的 PPO 微调，独立价值网络）：在 Reddit TL;DR（123,169 篇帖子、64,832 条对比标注）上 1.3B 反馈模型以 61% 对 43% 显著击败 10 倍参数量的监督模型，6.7B 模型零样本迁移至 CNN/DM 接近全监督 T5 表现，并系统量化了奖励过优化与 ROUGE 失灵现象。"
+original: ../../sources/papers/rcl_awesome_wam_ref_066817e565cc911bd5c1_learning-to-summarize-with-human-feedbac.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_066817e565cc911bd5c1_learning-to-summarize-with-human-feedbac.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_066817e565cc911bd5c1_learning-to-summarize-with-human-feedbac.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # Learning to summarize with human feedback
@@ -42,17 +43,6 @@ sources:
 - **揭示 MLE 与 ROUGE 的结构性错配**：最大似然监督微调（SFT）对“捏造事实”与“同义词替换”一视同仁且会平均拟合低质量样本；而自动指标 ROUGE 与人类判断相关性差，过度优化 ROUGE 甚至会迅速拉低真实可读性与忠实度。
 - **工程化跑通高质量批量 RLHF**：通过从在线小批量转向**离线大批量标注 + 持续质控**，将标注员与研究者一致性提升至 **77% ± 2%**（研究者之间为 **73% ± 4%**），解决了前人工作（Ziegler et al.）中“策略迎合标注员偏差但研究者不认可”的对齐失败问题。
 - **揭示奖励黑客（Over-optimization）与缩放律**：首次在大规模语言模型上系统绘制出“过度优化 RM 导致人类真实偏好先升后降甚至反相关”的定量曲线，并给出 RM 数据量/参数量缩放规律。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 162/564 |
-| 分组 | Foundational work |
-| 出处 | NeurIPS 2020（OpenAI Reflection Team） |
-| 作者与机构 | Nisan Stiennon, Long Ouyang, Jeff Wu, Daniel M. Ziegler, Ryan Lowe, Chelsea Voss, Alec Radford, Dario Amodei, Paul Christiano（OpenAI） |
-| 论文 | <https://papers.neurips.cc/paper_files/paper/2020/hash/1f89885d556929e98d3ef9b86448f951-Abstract.html> |
-| 子类 / 象限 | 训练优化与蒸馏 · 不适用 |
 
 ## 核心机制
 
@@ -83,6 +73,23 @@ flowchart LR
     PPO --> EVAL["TL;DR 人类偏好评测 & CNN/DM 零样本迁移"]
 ```
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 162/564 |
+| 分组 | Foundational work |
+| 出处 | NeurIPS 2020（OpenAI Reflection Team） |
+| 作者与机构 | Nisan Stiennon, Long Ouyang, Jeff Wu, Daniel M. Ziegler, Ryan Lowe, Chelsea Voss, Alec Radford, Dario Amodei, Paul Christiano（OpenAI） |
+| 论文 | <https://papers.neurips.cc/paper_files/paper/2020/hash/1f89885d556929e98d3ef9b86448f951-Abstract.html> |
+| 子类 / 象限 | 训练优化与蒸馏 · 不适用 |
+
 ## 评测与指标
 
 1. **Reddit TL;DR 人类偏好胜率与多维 Likert 评测（§4.1, Fig. 1 & Fig. 3）**
@@ -109,13 +116,6 @@ flowchart LR
 - **对比 Ziegler et al. [73]（早期在线 RLHF）**：早期工作采用在线标注并共享策略/价值网络参数，导致策略过度抽取且标注员与研究者标准脱节；本文改用离线大批量反馈、独立价值网络与强质控，实现抽象式高质量生成与高研究一致率。
 - **对比基于 ROUGE 的 RL 优化（Paulus et al. / T5 SFT）**：ROUGE 在比较监督基线时有约 57% 一致率，但在高水平 RLHF 模型间退化到随机水平（~50%），证明学得的偏好 RM 在高质区间具有不可替代的判别力；同分组对齐与策略优化工作见 [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md)。
 
-## 常见误区或局限
-
-1. **高昂的标注与算力门槛（§5）**：训练 6.7B RLHF 模型消耗约 **320 GPU-days**，且人类对比数据采集耗时数千小时标注工时及大量研究者质控时间，作者因此未能在同等高质量人工示范规模上做 SFT 对照实验。
-2. **RM 存在“偏爱较长摘要”偏置与过优化风险**：在要求“改短以提升质量”的最小编辑测试中，6.7B RM 仅 62.6% 选对（低于人类 76.4%）；且若不设合适 KL 约束 $\beta$，策略会利用 RM 盲区出现“刷分但变差”的 Reward Hacking。
-3. **原始语料社会偏见继承**：Reddit TL;DR 包含未充分审核的用户帖子，RLHF 模型虽提升了摘要忠实度与覆盖度，仍可能继承并输出冒犯性或带偏见的摘要内容，用户侧部署前需专门审查。
-4. **对比反馈的局限**：仅依赖二元成对比较在复杂多目标或超出人类快速核查能力的任务上效率受限，作者建议结合高质示范、人工编辑与理由解释反馈。
-
 ## 结论
 
 **《Learning to summarize from human feedback》用大规模实证证明，通过离线高质量人类偏好标注训练奖励模型，再结合独立价值网络与 KL 约束 PPO 优化，能够突破最大似然监督训练与 ROUGE 代理指标的天花板，让 1.3B–6.7B 模型在摘要质量上超越人类参考并实现跨领域迁移。**
@@ -124,6 +124,13 @@ flowchart LR
 - **RLHF 工程落地必须配备 KL 正则与独立 Value 网络**：$\beta \cdot \text{KL}(\pi^{\text{RL}} \| \pi^{\text{SFT}})$ 是遏制 RM 过优化的关键刹车，而分离 Value 网络可防止早期梯度破坏语言先验。
 - **标注管线质控比纯堆数据量更重要**：维持标注员-研究者高一致率（如本文 77%），避免目标漂移，是 RLHF 能否真正对齐预期行为的前提。
 - **需警惕奖励模型长度偏好与分布外退化**：评测时务必做长度受控分析，并对 RM 定期在最新策略样本上迭代采样更新。
+
+## 常见误区或局限
+
+1. **高昂的标注与算力门槛（§5）**：训练 6.7B RLHF 模型消耗约 **320 GPU-days**，且人类对比数据采集耗时数千小时标注工时及大量研究者质控时间，作者因此未能在同等高质量人工示范规模上做 SFT 对照实验。
+2. **RM 存在“偏爱较长摘要”偏置与过优化风险**：在要求“改短以提升质量”的最小编辑测试中，6.7B RM 仅 62.6% 选对（低于人类 76.4%）；且若不设合适 KL 约束 $\beta$，策略会利用 RM 盲区出现“刷分但变差”的 Reward Hacking。
+3. **原始语料社会偏见继承**：Reddit TL;DR 包含未充分审核的用户帖子，RLHF 模型虽提升了摘要忠实度与覆盖度，仍可能继承并输出冒犯性或带偏见的摘要内容，用户侧部署前需专门审查。
+4. **对比反馈的局限**：仅依赖二元成对比较在复杂多目标或超出人类快速核查能力的任务上效率受限，作者建议结合高质示范、人工编辑与理由解释反馈。
 
 ## 关联页面
 

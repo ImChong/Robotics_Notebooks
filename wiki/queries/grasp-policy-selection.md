@@ -2,8 +2,14 @@
 type: query
 tags: [manipulation, grasping, perception, vla, il, rl, 6dof, anygrasp, graspnet]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 summary: "抓取策略选型 Query：从「开放场景 vs 已知物体」「稀疏 vs 稠密候选」「几何启发式 vs 学习方法 vs 端到端策略」三轴出发，给出真机抓取系统的方案选择与组合路径。"
+original: ../../sources/papers/imitation_learning.md
+sources:
+  - ../../sources/papers/perception.md
+  - ../../sources/repos/anygrasp-sdk.md
+  - ../../sources/papers/imitation_learning.md
+  - ../../sources/papers/tacrefinenet_arxiv_2509_25746.md
 related:
   - ../methods/grasp-pose-estimation.md
   - ../entities/anygrasp.md
@@ -14,17 +20,52 @@ related:
   - ../comparisons/anygrasp-vs-graspnet.md
   - ../entities/paper-tacrefinenet-tactile-grasp-refinement.md
   - ../entities/paper-adarobovlg.md
-sources:
-  - ../../sources/papers/perception.md
-  - ../../sources/repos/anygrasp-sdk.md
-  - ../../sources/papers/imitation_learning.md
-  - ../../sources/papers/tacrefinenet_arxiv_2509_25746.md
 ---
 
 > **Query 产物**：本页由以下问题触发：「真机抓取系统里，到底该用几何启发式、检测式 grasp pose，还是端到端策略？开放场景和已知物体的选型逻辑有什么不同？」
 > 综合来源：[Grasp Pose Estimation](../methods/grasp-pose-estimation.md)、[AnyGrasp](../entities/anygrasp.md)、[Manipulation](../tasks/manipulation.md)、[ContactNet](../methods/contact-net.md)、[Visual Servoing](../methods/visual-servoing.md)、[Contact-Rich Manipulation](../concepts/contact-rich-manipulation.md)
 
 # Query：抓取策略选型（开放场景 vs 已知物体 / 稀疏 vs 稠密 / 几何 vs 学习）
+
+## 一句话定义
+
+**Query：抓取策略选型（开放场景 vs 已知物体 / 稀疏 vs 稠密 / 几何 vs 学习）**：抓取策略选型 Query：从「开放场景 vs 已知物体」「稀疏 vs 稠密候选」「几何启发式 vs 学习方法 vs 端到端策略」三轴出发，给出真机抓取系统的方案选择与组合路径。
+
+## 英文缩写速查
+
+| 缩写 | 英文全称 | 简要说明 |
+|------|----------|----------|
+| Manipulation | Robot Manipulation | 抓取、移动、操作物体的任务总称 |
+| DR | Domain Randomization | 训练时随机化仿真参数以提升跨域鲁棒迁移 |
+| IK | Inverse Kinematics | 满足末端/姿态约束求解关节角的运动学逆解 |
+| VLA | Vision-Language-Action | 视觉-语言-动作多模态基础策略方向 |
+| IL | Imitation Learning | 从专家演示学习策略，奖励难定义时的主路线 |
+| CAD | Computer-Aided Design | 计算机辅助设计，硬件结构建模 |
+| DoF | Degrees of Freedom | 自由度，人形通常 20–50+ 关节 |
+| VLM | Vision-Language Model | 视觉-语言多模态理解模型，VLA 的上游 |
+| ACT | Action Chunking Transformer | 预测动作块的序列模型架构，常与 ALOHA 配套 |
+| RL | Reinforcement Learning | 通过与环境交互最大化长期回报来学习策略的范式 |
+| GPU | Graphics Processing Unit | 图形处理器，大规模并行仿真训练的算力基础 |
+| SDK | Software Development Kit | 软件开发工具包 |
+
+## 为什么重要
+
+- **研究与工程定位：** 抓取策略选型 Query：从「开放场景 vs 已知物体」「稀疏 vs 稠密候选」「几何启发式 vs 学习方法 vs 端到端策略」三轴出发，给出真机抓取系统的方案选择与组合路径。
+- **知识网络作用：** 补充同类方法、系统边界与选型证据，支撑下游控制器或系统集成设计。
+
+## 核心机制
+
+抓取策略选型 Query：从「开放场景 vs 已知物体」「稀疏 vs 稠密候选」「几何启发式 vs 学习方法 vs 端到端策略」三轴出发，给出真机抓取系统的方案选择与组合路径。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## TL;DR 决策树
 
@@ -145,14 +186,6 @@ GraspNet AP / AP_novel 高，主要意味着「数据分布内匹配好」，但
 - 已经有足够多的人类演示数据，且演示覆盖了大部分失败恢复
 - 工程上能容忍偶尔的"黑盒失败"且具备 scripted fallback
 
-## 常见误区
-
-- **「AnyGrasp 比 GraspNet 更新所以一定更好」** —— AnyGrasp 在 **动态 / 跟踪 / 工程化** 上更强，但权重不开源；做研究复现 / 白盒改造时 GraspNet baseline + Contact-GraspNet 仍是更合适的起点。
-- **「6-DoF 抓取就能搞定灵巧手」** —— 本页谱系默认平行夹爪。多指 / 灵巧手抓取是另一套表征（接触面分配、力闭合 / form closure），见 [In-hand Reorientation](../methods/in-hand-reorientation.md)。
-- **「先做端到端，效果不好再加 grasp 模块」** —— 顺序往往应反过来：先用检测式 grasp 把 baseline 跑通，再用 IL/VLA 替换其中可学的环节。
-- **「只看 AP，不做物理试验」** —— AP 是离线匹配指标，真机部署前必须跑一轮仿真物理 + 真机试抓，确认抓后保持稳定。
-- **「稠密候选 = 安全余量」** —— 没有显式碰撞检查的稠密候选只是 GPU 浪费；候选量越大，后端排序与可达性筛选的延迟越糟。
-
 ## 一句话记忆
 
 > 默认起点是 **检测式 6-DoF grasp pose**；已知物体往左走「6D + 离线 grasp set」，技能链复杂往右走 **IL/VLA**；但「显式碰撞检查 + 触觉/视觉兜底」三件套永远不能省。
@@ -171,32 +204,13 @@ flowchart TD
     Plan --> Fine["末端接近阶段接视觉伺服或触觉精修 (如 TacRefineNet); 滑移则 scripted regrasp"]
 ```
 
-## 英文缩写速查
+## 常见误区与局限
 
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| Manipulation | Robot Manipulation | 抓取、移动、操作物体的任务总称 |
-| DR | Domain Randomization | 训练时随机化仿真参数以提升跨域鲁棒迁移 |
-| IK | Inverse Kinematics | 满足末端/姿态约束求解关节角的运动学逆解 |
-| VLA | Vision-Language-Action | 视觉-语言-动作多模态基础策略方向 |
-| IL | Imitation Learning | 从专家演示学习策略，奖励难定义时的主路线 |
-| CAD | Computer-Aided Design | 计算机辅助设计，硬件结构建模 |
-| DoF | Degrees of Freedom | 自由度，人形通常 20–50+ 关节 |
-| VLM | Vision-Language Model | 视觉-语言多模态理解模型，VLA 的上游 |
-| ACT | Action Chunking Transformer | 预测动作块的序列模型架构，常与 ALOHA 配套 |
-| RL | Reinforcement Learning | 通过与环境交互最大化长期回报来学习策略的范式 |
-| GPU | Graphics Processing Unit | 图形处理器，大规模并行仿真训练的算力基础 |
-| SDK | Software Development Kit | 软件开发工具包 |
-
-## 参考来源
-
-- [sources/papers/perception.md](../../sources/papers/perception.md) — 抓取感知与 6D 位姿估计来源整理
-- [sources/repos/anygrasp-sdk.md](../../sources/repos/anygrasp-sdk.md) — AnyGrasp / GraspNet 工程化 SDK 与生态
-- [sources/papers/imitation_learning.md](../../sources/papers/imitation_learning.md) — IL / VLA 把抓取作为内隐技能的路线
-- Fang H. et al. (2020). *GraspNet-1Billion*. CVPR.
-- Sundermeyer M. et al. (2021). *Contact-GraspNet*. ICRA. — <https://arxiv.org/abs/2103.14127>
-- Fang H. et al. (2023). *AnyGrasp*. IEEE T-RO. — <https://arxiv.org/abs/2212.08333>
-- [sources/papers/transgraspnet_arxiv_2607_29567.md](../../sources/papers/transgraspnet_arxiv_2607_29567.md) — TransGraspNet：透明实验器皿几何–物理一致抓取（arXiv:2607.29567）
+- **「AnyGrasp 比 GraspNet 更新所以一定更好」** —— AnyGrasp 在 **动态 / 跟踪 / 工程化** 上更强，但权重不开源；做研究复现 / 白盒改造时 GraspNet baseline + Contact-GraspNet 仍是更合适的起点。
+- **「6-DoF 抓取就能搞定灵巧手」** —— 本页谱系默认平行夹爪。多指 / 灵巧手抓取是另一套表征（接触面分配、力闭合 / form closure），见 [In-hand Reorientation](../methods/in-hand-reorientation.md)。
+- **「先做端到端，效果不好再加 grasp 模块」** —— 顺序往往应反过来：先用检测式 grasp 把 baseline 跑通，再用 IL/VLA 替换其中可学的环节。
+- **「只看 AP，不做物理试验」** —— AP 是离线匹配指标，真机部署前必须跑一轮仿真物理 + 真机试抓，确认抓后保持稳定。
+- **「稠密候选 = 安全余量」** —— 没有显式碰撞检查的稠密候选只是 GPU 浪费；候选量越大，后端排序与可达性筛选的延迟越糟。
 
 ## 关联页面
 
@@ -214,3 +228,20 @@ flowchart TD
 - [Query：接触丰富操作实践指南](./contact-rich-manipulation-guide.md) — 抓握后的接触排错与调试顺序
 - [AnyGrasp vs GraspNet：抓取检测家族选型对比](../comparisons/anygrasp-vs-graspnet.md) — 在检测式 grasp 路线内部，进一步在 SDK 与白盒基线之间做选型
 - [AdaRoboVLG](../entities/paper-adarobovlg.md) — 物理抓取基策略与可组合语义先验解耦（arXiv:2609.04096；代码待发布）
+
+## 参考来源
+
+- [sources/papers/perception.md](../../sources/papers/perception.md) — 抓取感知与 6D 位姿估计来源整理
+- [sources/repos/anygrasp-sdk.md](../../sources/repos/anygrasp-sdk.md) — AnyGrasp / GraspNet 工程化 SDK 与生态
+- [sources/papers/imitation_learning.md](../../sources/papers/imitation_learning.md) — IL / VLA 把抓取作为内隐技能的路线
+- Fang H. et al. (2020). *GraspNet-1Billion*. CVPR.
+- Sundermeyer M. et al. (2021). *Contact-GraspNet*. ICRA. — <https://arxiv.org/abs/2103.14127>
+- Fang H. et al. (2023). *AnyGrasp*. IEEE T-RO. — <https://arxiv.org/abs/2212.08333>
+- [sources/papers/transgraspnet_arxiv_2607_29567.md](../../sources/papers/transgraspnet_arxiv_2607_29567.md) — TransGraspNet：透明实验器皿几何–物理一致抓取（arXiv:2607.29567）
+- [tacrefinenet_arxiv_2509_25746](../../sources/papers/tacrefinenet_arxiv_2509_25746.md)
+
+## 继续阅读
+
+- [grasp-pose-estimation](../methods/grasp-pose-estimation.md)
+- [anygrasp](../entities/anygrasp.md)
+- [manipulation](../tasks/manipulation.md)

@@ -2,10 +2,15 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2106.11810"
 venue: "2021"
 summary: "RCL Awesome WAM 清单收录（Benchmarks & simulators）；细节以原文 PDF / 项目页为准。"
+original: ../../sources/papers/rcl_awesome_wam_2106_11810_nuplan-a-closed-loop-ml-based-planning-b.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_2106_11810_nuplan-a-closed-loop-ml-based-planning-b.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -13,10 +18,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_2106_11810_nuplan-a-closed-loop-ml-based-planning-b.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # NuPlan
@@ -59,6 +60,20 @@ flowchart TD
 
 图依据：论文 §4.1 Overview、§4.2 Tasks（开环 / 非反应式闭环 / 反应式闭环）、§4.3 Metrics；本篇为基准论文，图仅表示论文自述的评测协议，开环任务中规划轨迹不控制车辆（图中仅画闭环路径）。
 
+## 核心机制（归纳）
+
+### 策展导读要点
+
+RCL Awesome WAM 清单收录（Benchmarks & simulators）；细节以原文 PDF / 项目页为准。
+
+本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -69,14 +84,6 @@ flowchart TD
 | 论文 | <https://arxiv.org/abs/2106.11810> |
 | 项目页 | <https://motional.com/news/nuplan-closed-loop-ml-based-planning-benchmark-autonomous-vehicles> |
 | 子类 / 象限 | 自动驾驶基准 · 驾驶仿真 · 驾驶数据 · 评测协议与诊断 · 不适用 |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-RCL Awesome WAM 清单收录（Benchmarks & simulators）；细节以原文 PDF / 项目页为准。
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
 
 ## 评测与指标
 
@@ -98,7 +105,7 @@ RCL Awesome WAM 清单收录（Benchmarks & simulators）；细节以原文 PDF 
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

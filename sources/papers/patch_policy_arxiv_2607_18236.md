@@ -1,4 +1,6 @@
 # Patch Policy: Efficient Embodied Control via Dense Visual Representations（arXiv:2607.18236）
+- **核对范围：** 已提取并核对 arXiv:2607.18236 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 > 来源归档（ingest）
 
@@ -15,4 +17,3 @@
 - **结果：** 四个仿真和三个真实环境套件上，相对全局池化表征提升 **40%**；比微调 OpenVLA-OFT 高 **18%**，参数约为其 **0.7%**。
 
 **对 wiki 的映射：** [`wiki/entities/paper-patch-policy.md`](../../wiki/entities/paper-patch-policy.md)、[VLA](../../wiki/methods/vla.md)、[Vision Transformer](../../wiki/concepts/vision-transformer.md)。
-

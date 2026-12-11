@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 venue: "ECCV 2020"
 summary: "提出连续 3D 环境下的视觉语言导航基准 VLN-CE（4,475 条转换自 R2R 的低层动作轨迹，平均 55.88 步），移除已知拓扑、节点瞬移与精确位姿假设，并验证深度信号与跨模态注意力+DAgger 的必要性（ECCV 2020）。"
+original: ../../sources/papers/rcl_awesome_wam_ref_f851fa79e6baee5a919e_beyond-the-nav-graph-vision-and-language.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_f851fa79e6baee5a919e_beyond-the-nav-graph-vision-and-language.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_f851fa79e6baee5a919e_beyond-the-nav-graph-vision-and-language.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # Beyond the Nav-Graph
@@ -42,18 +43,6 @@ sources:
 - **揭露离散导航图 VLN 的“结构先验虚高”**：在离散 R2R 导航图上随机选向直行可达 **16.3%** 成功率，而在连续 VLN-CE 环境中同款随机/手工基线仅 **3% SR**（Table 2）；连续环境中智能体会撞墙卡死、丢失视野且平均动作步长从 4–6 跳暴增至 **55.88 步**（最佳模型均值 **88 步**）。
 - **确立连续具身导航的基准信号与训练配方**：首次通过单模态消融证实 **深度（Depth）图是连续环境中避障与起步的必要信号**（缺深度时 SR 跌至 ≤4%），并厘清了 Progress Monitor 单独使用过拟合、需与合成数据增强和 DAgger 微调联合的规律。
 - **桥接高层语言导航与低层机器人控制**：为后续将语言导航策略接回真实移动机器人运动控制器或 [World Action Models（WAM）](../concepts/world-action-models.md) 提供了标准的连续仿真测试床，横向对比见 [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md)。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 005/564 |
-| 分组 | Benchmarks & simulators |
-| 作者与机构 | Jacob Krantz（OSU）、Erik Wijmans（GaTech / FAIR）、Arjun Majumdar（GaTech）、Dhruv Batra（GaTech / FAIR）、Stefan Lee（OSU） |
-| 出处 | ECCV 2020 · `arXiv:2004.02857v2` |
-| 论文 | <https://www.ecva.net/papers/eccv_2020/papers_ECCV/html/6018_ECCV_2020_paper.php> |
-| 项目与代码 | <https://jacobkrantz.github.io/vlnce> · <https://github.com/jacobkrantz/VLN-CE> |
-| 子类 / 象限 | 导航基准 · 物理仿真 · 评测协议与诊断 · 已开源（数据集与基线代码） |
 
 ## 核心机制（归纳）
 
@@ -94,6 +83,37 @@ flowchart LR
     ATTN_V --> GRU2["决策 GRU_a (融合 s_hat_t, v_hat_t, d_hat_t, a_t-1)"]
     GRU2 -->|"IL + Inflection(3.2x) + PM + Aug + DAgger"| ACT["低层离散动作 (前进 0.25m / 转 15° / 停止)"]
 ```
+
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `jacobkrantz/VLN-CE` 提供基准运行与评测脚本 `sbatch_scripts/waypoint_train_single_node.sh`、`scripts/merge_inference_predictions.py` 与 `sbatch_scripts/waypoint_train.sh`（检出入口符号 `ObservationsDict, merge_predictions, main`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as sbatch_scripts/waypoint_train_single_node.sh
+    participant HARN as scripts/merge_inference_predictions.py
+    participant AGT as sbatch_scripts/waypoint_train.sh
+    participant MET as jsonlines
+    RUN->>HARN: Load benchmark manifest and task suite via merge_predictions
+    HARN->>AGT: Dispatch task observation and query ObservationsDict
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 005/564 |
+| 分组 | Benchmarks & simulators |
+| 作者与机构 | Jacob Krantz（OSU）、Erik Wijmans（GaTech / FAIR）、Arjun Majumdar（GaTech）、Dhruv Batra（GaTech / FAIR）、Stefan Lee（OSU） |
+| 出处 | ECCV 2020 · `arXiv:2004.02857v2` |
+| 论文 | <https://www.ecva.net/papers/eccv_2020/papers_ECCV/html/6018_ECCV_2020_paper.php> |
+| 项目与代码 | <https://jacobkrantz.github.io/vlnce> · <https://github.com/jacobkrantz/VLN-CE> |
+| 子类 / 象限 | 导航基准 · 物理仿真 · 评测协议与诊断 · 已开源（数据集与基线代码） |
 
 ## 评测与指标
 

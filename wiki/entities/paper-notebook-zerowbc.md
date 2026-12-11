@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2603.09170"
+summary: "ZeroWBC 把\"教人形机器人做事\"的重心从昂贵的真机遥操作搬到几乎免费的人类第一人称视频——它不靠重定向把人体动作硬塞进机器人，而是直接训练一个视触运动（visuomotor）策略，从第一视角图像 + 少量机载本体感觉，端到端地输出全身关节命令；\"Zero\"指的是大规模真机遥操作上的\"近零\"依赖，由此让机器人学到坐下、踢、迈步、伸手等多样的\"自然交互\"行为，而不是被现有方法卡死在僵硬的步态模板里。"
+original: ../../sources/papers/humanoid_pnb_zerowbc.md
+sources:
+  - ../../sources/papers/humanoid_pnb_zerowbc.md
 related:
   - ../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_zerowbc.md
-summary: "ZeroWBC 把\"教人形机器人做事\"的重心从昂贵的真机遥操作搬到几乎免费的人类第一人称视频——它不靠重定向把人体动作硬塞进机器人，而是直接训练一个视触运动（visuomotor）策略，从第一视角图像 + 少量机载本体感觉，端到端地输出全身关节命令；\"Zero\"指的是大规模真机遥操作上的\"近零\"依赖，由此让机器人学到坐下、踢、迈步、伸手等多样的\"自然交互\"行为，而不是被现有方法卡死在僵硬的步态模板里。"
 ---
 
 # ZeroWBC
@@ -53,6 +54,12 @@ flowchart TD
 
 图依据：论文 §3（Fig. 1 / Fig. 2 ZeroWBC 架构；3.1–3.4）与附录 D 真机部署
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -74,7 +81,15 @@ flowchart TD
 - 外部输入几乎只有第一视角视觉、本体感觉仅「少量」，因此该设定的适用边界与失败模式高度依赖观测质量，这一点本页未展开。
 - 本页为 **策展清单索引** 摘要，量化 benchmark、消融与实机指标须以深读笔记与论文 PDF 为准。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [paper-notebook-category-04-loco-manipulation-and-wbc](../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-04-loco-manipulation-and-wbc](../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

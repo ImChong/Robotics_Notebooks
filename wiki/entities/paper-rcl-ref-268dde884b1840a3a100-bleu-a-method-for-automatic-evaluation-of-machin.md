@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 venue: "ACL 2002"
 summary: "RCL Awesome WAM 清单收录（Evaluation metrics）；细节以原文 PDF / 项目页为准。"
+original: ../../sources/papers/rcl_awesome_wam_ref_268dde884b1840a3a100_bleu-a-method-for-automatic-evaluation-o.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_268dde884b1840a3a100_bleu-a-method-for-automatic-evaluation-o.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_268dde884b1840a3a100_bleu-a-method-for-automatic-evaluation-o.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # Bleu
@@ -40,17 +41,6 @@ sources:
 - **打通每日研发迭代的评测瓶颈**：传统机器翻译人工评测耗时长达数周至数月且结果难以复用；BLEU 以极低边际成本提供高相关性自动打分，使研究者能高频筛选模型改进。
 - **确立 NLG 自动评测基石**：BLEU 提出的截断计数（clipping）、高阶 n-gram 几何平均及简短惩罚思想深刻影响了后续 ROUGE、METEOR、CIDEr 等一系列语言与视觉–语言评测指标。
 - 想横向对照同一分组的其他工作，可以从 [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 逐条展开，或顺着列表实体 [Awesome World-Action Models](paper-rcl-wam-robot-learning-control-survey.md) 接回对应主线。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 134/564 |
-| 分组 | Evaluation metrics |
-| 出处 | ACL 2002 (pp. 311–318) |
-| 作者 / 机构 | Kishore Papineni, Salim Roukos, Todd Ward, Wei-Jing Zhu（IBM T. J. Watson Research Center） |
-| 论文 | <https://aclanthology.org/P02-1040/> |
-| 子类 / 象限 | 语言生成指标 · 评估指标与协议 · 不适用 |
 
 ## 核心机制（归纳）
 
@@ -88,6 +78,23 @@ flowchart LR
 
 关于语言生成指标在具身模型与世界模型中的位置，可参考站内 [World Action Models（WAM）](../concepts/world-action-models.md) 与 [generative-world-models.md](../methods/generative-world-models.md)。
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 134/564 |
+| 分组 | Evaluation metrics |
+| 出处 | ACL 2002 (pp. 311–318) |
+| 作者 / 机构 | Kishore Papineni, Salim Roukos, Todd Ward, Wei-Jing Zhu（IBM T. J. Watson Research Center） |
+| 论文 | <https://aclanthology.org/P02-1040/> |
+| 子类 / 象限 | 语言生成指标 · 评估指标与协议 · 不适用 |
+
 ## 评测与指标
 
 - **测试语料与参评系统**：在来自 40 篇新闻报道的 **500 句**汉译英测试集上评估 5 个“系统”——3 个商用 MT 系统（S1、S2、S3）与 2 位人类译者（H1 非母语者、H2 英语母语者），以另 2 份专业人工译文为参考（并对比 4 份参考下的 H2）。
@@ -113,7 +120,7 @@ flowchart LR
 3. **配合置信检验确认微弱提升**：对于分值相近的系统（如 S2 0.0829 vs. S3 0.0930），应分块计算方差或使用配对 $t$ 检验 / bootstrap 检验确认显著性。
 4. **语义改写与词形变化不敏感**：基线 BLEU 仅支持表面词精确匹配，在同义替换丰富或形态变化复杂任务中应结合 METEOR、BERTScore 或人工抽检。
 
-## 常见误区
+## 常见误区与局限
 
 1. **误把单句 BLEU=0 当作完全错误**：只要候选句与参考句在 4-gram（或任意一阶）没有重合，未平滑的几何平均就会直接给出 0 分，即便句意完全正确。
 2. **误认为人类译者的 BLEU 应该接近 1.0**：即使专业人类译者也只会采用多种合法译法之一，原文测试中英语母语译者 H2 在 2 参考和 4 参考下的 BLEU 也仅为 0.2571 和 0.3468。

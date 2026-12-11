@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 venue: "SIGGRAPH 2010"
+summary: "本文提出一种编辑与重定向运动的新方法，专门针对涉及身体部位之间紧密交互的运动——可以是单个或多个关节化角色之间（如跳舞、摔跤、剑斗），也可以是角色与受限环境之间（如钻进车里）。核心是引入一个结构——交互网格（interaction mesh）——来表示空间关系。通过在动画各帧上最小化交互网格的局部形变（local deformation），这些紧密空间关系在运动编辑/重定向时被保持，同时减少不当的相互穿插（interpenetration）。交互网格表示通用，对单/多角色的交互身体部位以及环境中的物体提供统一处理，适用于跳舞（单角色不同部位紧密交互）、摔跤/格斗游戏（多角色交互）等多种场景。"
+original: ../../sources/papers/humanoid_pnb_spatial-relationship-preserving-character-motion.md
+sources:
+  - ../../sources/papers/humanoid_pnb_spatial-relationship-preserving-character-motion.md
 related:
   - ../overview/paper-notebook-category-13-physics-based-animation.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_spatial-relationship-preserving-character-motion.md
-summary: "本文提出一种编辑与重定向运动的新方法，专门针对涉及身体部位之间紧密交互的运动——可以是单个或多个关节化角色之间（如跳舞、摔跤、剑斗），也可以是角色与受限环境之间（如钻进车里）。核心是引入一个结构——交互网格（interaction mesh）——来表示空间关系。通过在动画各帧上最小化交互网格的局部形变（local deformation），这些紧密空间关系在运动编辑/重定向时被保持，同时减少不当的相互穿插（interpenetration）。交互网格表示通用，对单/多角色的交互身体部位以及环境中的物体提供统一处理，适用于跳舞（单角色不同部位紧密交互）、摔跤/格斗游戏（多角色交互）等多种场景。"
 ---
 
 # Spatial Relationship Preserving Character Motion Adaptation
@@ -38,12 +39,6 @@ summary: "本文提出一种编辑与重定向运动的新方法，专门针对�
 - **统一处理部位/角色/物体**的思想，对多接触全身任务的关系建模有价值；
 - 作为经典图形学工作，为当代"接触/关系保持"的数据生成提供思想源头。
 
-## 解决什么问题
-
-编辑/重定向**紧密交互**的运动很难： - 跳舞、摔跤、剑斗、钻车等涉及**部位/角色/环境**间**紧密空间关系**； - 朴素编辑会**破坏关系**或产生**穿插**； - 需要一种**通用**表示统一处理单/多角色与物体。
-
-本文要：在编辑/重定向时**保持空间关系**、**减少穿插**。
-
 ## 核心机制
 
 1. **交互网格（interaction mesh）**：统一表示部位/角色/物体间空间关系；
@@ -59,6 +54,18 @@ flowchart LR
   IM --> OPT["编辑或重定向时<br/>最小化交互网格局部形变"]
   OPT --> OUT["保持紧密空间关系<br/>并减少相互穿插"]
 ```
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+编辑/重定向**紧密交互**的运动很难： - 跳舞、摔跤、剑斗、钻车等涉及**部位/角色/环境**间**紧密空间关系**； - 朴素编辑会**破坏关系**或产生**穿插**； - 需要一种**通用**表示统一处理单/多角色与物体。
+
+本文要：在编辑/重定向时**保持空间关系**、**减少穿插**。
 
 ## 核心信息
 
@@ -84,7 +91,15 @@ flowchart LR
 - 对当代的价值在思想源头：呼应本仓 04 的 PAIR（接触/关系保持的交互重定向），也为「接触/关系保持」的数据生成提供了早期范式。
 - 本页为 **深读笔记编译** 的笔记摘要，算法细节与结果以笔记页和论文 PDF 为准。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [paper-notebook-category-13-physics-based-animation](../overview/paper-notebook-category-13-physics-based-animation.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-13-physics-based-animation](../overview/paper-notebook-category-13-physics-based-animation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

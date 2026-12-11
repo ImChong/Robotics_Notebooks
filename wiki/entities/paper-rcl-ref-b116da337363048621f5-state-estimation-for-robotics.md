@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-10
 venue: "Cambridge University Press (Book, 2nd edition)"
 summary: "Tim Barfoot《机器人状态估计》（第 2 版，580 页）系统专著：以贝叶斯估计、稀疏批量优化与矩阵李群 SO(3)/SE(3)/SE_2(3) 左扰动微积分为核心骨架，贯通 Kalman/SPKF/RTS 滤波平滑、高斯变分推断（ESGVI）、M-估计、IMU 预积分、SLAM/BA 稀疏求解与连续时间高斯过程轨迹估计（STEAM）。"
+original: ../../sources/papers/rcl_awesome_wam_ref_b116da337363048621f5_state-estimation-for-robotics.md
+sources:
+  - ../../sources/papers/rcl_awesome_wam_ref_b116da337363048621f5_state-estimation-for-robotics.md
+  - ../../sources/papers/rcl_awesome_wam_catalog.md
+  - ../../sources/repos/awesome-world-action-models-rcl.md
 related:
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
@@ -12,10 +17,6 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
-sources:
-  - ../../sources/papers/rcl_awesome_wam_ref_b116da337363048621f5_state-estimation-for-robotics.md
-  - ../../sources/papers/rcl_awesome_wam_catalog.md
-  - ../../sources/repos/awesome-world-action-models-rcl.md
 ---
 
 # State Estimation for Robotics
@@ -50,16 +51,6 @@ sources:
 - **第 2 版大幅补齐现代稀疏优化、变分推断与惯性导航拼图**：在第一版基础上新增约 **180 页**内容，涵盖 **Ch.6 变分推断（GVI/ESGVI）**、**Ch.5 估计器一致性（NEES/NIS）与自适应协方差**、**Ch.9 $SE_2(3)$ 扩展位姿与批量 IMU 预积分**、**Ch.11 重写版连续时间 STEAM** 以及 **Appendix A–D（矩阵微积分、李群分解、Invariant EKF 与全书习题解答）**。
 - **顺着索引入口延伸阅读**：对照 [Awesome World-Action Models（RCL）](paper-rcl-wam-robot-learning-control-survey.md) 与 [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 的「三维表示与状态估计 · 理论与规划」分支。
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 作者与机构 | Timothy D. Barfoot（University of Toronto Institute for Aerospace Studies, ASRL；第 1 版中译本由高翔、谢晓佳翻译） |
-| 编号 / 分组 | 182/564 · Foundational work（子类：三维表示与状态估计 · 理论与规划） |
-| 出版信息 / 篇幅 | Cambridge University Press（2nd edition）；共 3 大部分 11 章 + Part IV 附录 A–D，全书 580 页 |
-| 原文入口 | Cambridge：<https://www.cambridge.org/core/books/state-estimation-for-robotics/00E53274A2F1E6CC1A55CA5C3D1C9718>；作者主页开放获取第 2 版 PDF：<https://asrl.utias.utoronto.ca/~tdb/bib/barfoot_ser24.pdf> |
-| 核心软件/算法体系 | Cholesky/RTS 平滑、IEKF/SPKF/SWF、RANSAC+IRLS、ESGVI、$SO(3)/SE(3)/SE_2(3)$ Gauss-Newton、STEAM 连续时间 GP |
-
 ## 核心机制（归纳）
 
 ### 1. Part I 估计理论机器（Ch.2–6）：从线性高斯到变分统一
@@ -91,6 +82,22 @@ flowchart LR
   Solver --> Update["流形更新与验证 (T_op <- exp(eps^) T_op; GP 任意时刻插值; NEES/NIS 检核)"]
 ```
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 作者与机构 | Timothy D. Barfoot（University of Toronto Institute for Aerospace Studies, ASRL；第 1 版中译本由高翔、谢晓佳翻译） |
+| 编号 / 分组 | 182/564 · Foundational work（子类：三维表示与状态估计 · 理论与规划） |
+| 出版信息 / 篇幅 | Cambridge University Press（2nd edition）；共 3 大部分 11 章 + Part IV 附录 A–D，全书 580 页 |
+| 原文入口 | Cambridge：<https://www.cambridge.org/core/books/state-estimation-for-robotics/00E53274A2F1E6CC1A55CA5C3D1C9718>；作者主页开放获取第 2 版 PDF：<https://asrl.utias.utoronto.ca/~tdb/bib/barfoot_ser24.pdf> |
+| 核心软件/算法体系 | Cholesky/RTS 平滑、IEKF/SPKF/SWF、RANSAC+IRLS、ESGVI、$SO(3)/SE(3)/SE_2(3)$ Gauss-Newton、STEAM 连续时间 GP |
+
 ## 评测与指标
 
 作为面向研究生与工程研究者的基础方法论专著，本书不设统一排行榜数据集评测，而是以**解析复杂度边界、统计一致性判据与经典机器人数值算例**验证各估计框架：
@@ -114,13 +121,6 @@ flowchart LR
 | Chirikjian (2009); Chirikjian & Kyatkin (2016) | 矩阵李群与非交换调和分析的随机模型 | 支持**极高旋转不确定性**下的全局群上 PDF 传播；Barfoot 专注工程易实现的中小不确定性局部切空间近似 |
 | Absil et al. (2009) *Optimization on Matrix Manifolds* | 一般矩阵流形优化理论 | 侧重通用流形最优化，非面向传感器噪声、协方差传播与 SLAM/IMU 状态估计 |
 
-## 常见误区或局限
-
-1. **李群高斯 PDF 仅适用于中小旋转不确定性**：第 8 章（Sec. 8.3 & 8.5）反复强调，$T = \exp(\xi^\wedge)\bar{T}$ 将 $\mathbb{R}^6$ 高斯噪声映射至 $SE(3)$ 依赖大部分概率质量落在 $|\phi| < \pi$ 区间；若存在 $360^\circ$ 全局姿态多峰不确定性，局部切空间高斯不再成立，需改用粒子滤波或 Chirikjian 的全局群分布方法。
-2. **忽略指数映射的满射非单射性与雅可比奇异点**：$\mathfrak{so}(3)\to SO(3)$ 与 $\mathfrak{se}(3)\to SE(3)$ 是满射而非单射（$\phi + 2\pi m a$ 映射出相同旋转矩阵），且 $SO(3)$ / $SE(3)$ 左雅可比逆在 $\phi = 2\pi m\ (m\neq 0)$ 处存在奇异点，工程实现必须对小角度做泰勒展开并规范旋转角至 $(-\pi, \pi]$。
-3. **混淆「后验众数（MAP）」与「后验均值（Full Bayes / MMSE）」**：第 3–4 章指出，仅在线性高斯条件下众数与均值严格一致；非线性条件下批量 Gauss-Newton 与 IEKF 收敛到后验**众数**，而 ISPKF 与 GVI 逼近**均值**，两者在强非线性（如极坐标/视觉投影）下可能存在明显偏移。
-4. **未验证系统可观性与外点/偏差便直接调协方差**：第 5 章指出，输入或观测偏置能否被在线估计取决于增广系统的可观性；盲目在存在未建模外点或不可观偏差时只调 $Q/R$ 协方差矩阵，会导致滤波器发散或过自信（NEES 超标）。
-
 ## 结论
 
 **《State Estimation for Robotics》（第 2 版）是机器人研究与工程人员构建三维感知、SLAM、视觉–惯性导航与连续时间轨迹估计系统的必读底座教材：它用「矩阵李群局部扰动 + 因子稀疏线性代数」把看似割裂的滤波、优化与变分方法统一进了同一套可实现框架。**
@@ -129,6 +129,13 @@ flowchart LR
 2. **三维旋转与位姿一律在李群上做乘性左/右扰动更新**：保持状态 $C\in SO(3)$ / $T\in SE(3)$（及带速度 IMU 状态的 $SE_2(3)$），切忌直接对欧拉角或矩阵元素做线性加减。
 3. **重视一致性检验（NEES / NIS）与鲁棒预处理（RANSAC + IRLS）**：真实传感器必有偏置与外点，上线前先检验归一化误差是否符合自由度卡方分布，并用第 5–6 章的自适应/数据驱动协方差替代盲目手工试凑。
 4. **高频率多传感器融合优先考虑 STEAM 连续时间或 IMU 预积分**：当雷达、相机与 IMU 异步触发时，用第 9 章 $SE_2(3)$ 预积分或第 11 章局部 SDE 稀疏高斯过程先验解耦估计节点与查询时刻，可同时兼顾轨迹平滑度与计算线性复杂度。
+
+## 常见误区或局限
+
+1. **李群高斯 PDF 仅适用于中小旋转不确定性**：第 8 章（Sec. 8.3 & 8.5）反复强调，$T = \exp(\xi^\wedge)\bar{T}$ 将 $\mathbb{R}^6$ 高斯噪声映射至 $SE(3)$ 依赖大部分概率质量落在 $|\phi| < \pi$ 区间；若存在 $360^\circ$ 全局姿态多峰不确定性，局部切空间高斯不再成立，需改用粒子滤波或 Chirikjian 的全局群分布方法。
+2. **忽略指数映射的满射非单射性与雅可比奇异点**：$\mathfrak{so}(3)\to SO(3)$ 与 $\mathfrak{se}(3)\to SE(3)$ 是满射而非单射（$\phi + 2\pi m a$ 映射出相同旋转矩阵），且 $SO(3)$ / $SE(3)$ 左雅可比逆在 $\phi = 2\pi m\ (m\neq 0)$ 处存在奇异点，工程实现必须对小角度做泰勒展开并规范旋转角至 $(-\pi, \pi]$。
+3. **混淆「后验众数（MAP）」与「后验均值（Full Bayes / MMSE）」**：第 3–4 章指出，仅在线性高斯条件下众数与均值严格一致；非线性条件下批量 Gauss-Newton 与 IEKF 收敛到后验**众数**，而 ISPKF 与 GVI 逼近**均值**，两者在强非线性（如极坐标/视觉投影）下可能存在明显偏移。
+4. **未验证系统可观性与外点/偏差便直接调协方差**：第 5 章指出，输入或观测偏置能否被在线估计取决于增广系统的可观性；盲目在存在未建模外点或不可观偏差时只调 $Q/R$ 协方差矩阵，会导致滤波器发散或过自信（NEES 超标）。
 
 ## 关联页面
 

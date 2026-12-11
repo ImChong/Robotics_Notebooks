@@ -2,10 +2,15 @@
 type: entity
 tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2308.07123"
 venue: "IJCV 2024"
 summary: "Co-authored by authoritative scholars in the field, combined with future scenarios of wearable computing, sorting out research shortcomings and directions to be broken through"
+original: ../../sources/papers/sun_awesome_ego_2308_07123_an-outlook-into-the-future-of-egocentric.md
+sources:
+  - ../../sources/papers/sun_awesome_ego_2308_07123_an-outlook-into-the-future-of-egocentric.md
+  - ../../sources/papers/sun_awesome_ego_catalog.md
+  - ../../sources/repos/awesome-egocentric-vision.md
 related:
   - ../entities/awesome-egocentric-vision.md
   - ../overview/sun-awesome-ego-technology-map.md
@@ -13,10 +18,6 @@ related:
   - ../methods/imitation-learning.md
   - ../tasks/manipulation.md
   - ../tasks/teleoperation.md
-sources:
-  - ../../sources/papers/sun_awesome_ego_2308_07123_an-outlook-into-the-future-of-egocentric.md
-  - ../../sources/papers/sun_awesome_ego_catalog.md
-  - ../../sources/repos/awesome-egocentric-vision.md
 ---
 
 # An Outlook into the Future of Egocentric Vision
@@ -68,6 +69,20 @@ flowchart TD
 
 图依据：综述分类体系图，依据论文 §1 末段对全文组织的说明、目录、§3 对任务分组的叙述与 §4 开头对各任务小节内容的说明；EGO-* 用例名与 4.x 任务名取自原文。
 
+## 核心机制（归纳）
+
+### 策展导读要点
+
+Co-authored by authoritative scholars in the field, combined with future scenarios of wearable computing, sorting out research shortcomings and directions to be broken through
+
+本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -76,14 +91,6 @@ flowchart TD
 | 分组 | Surveys & Overviews |
 | 出处 | IJCV 2024 |
 | 论文 | <https://arxiv.org/abs/2308.07123> |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-Co-authored by authoritative scholars in the field, combined with future scenarios of wearable computing, sorting out research shortcomings and directions to be broken through
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
 
 ## 评测与指标
 
@@ -105,7 +112,7 @@ Co-authored by authoritative scholars in the field, combined with future scenari
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 常见误区与局限
 
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。

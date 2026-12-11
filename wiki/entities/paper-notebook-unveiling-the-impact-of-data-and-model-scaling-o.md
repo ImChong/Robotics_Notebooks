@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2511.09241"
+summary: "数据规模一直是机器人学习的瓶颈。对人形而言，人类视频与动作数据海量、免费、易得，且其语义可用于模态对齐与高层控制学习。但如何挖原始视频、抽出机器人可学的表示、并用于可扩展学习仍是开放问题。为此，作者用一条自动化流水线造出 Humanoid-Union ——一个260+ 小时、多样高质量、带语义标注（源自人类动作视频）的人形动作数据集，并可经同一流水线继续扩展。在此数据上，提出 SCHUR 可扩展学习框架，系统研究大规模数据对人形高层控制的影响。结果：相比此前方法，重建 MPJPE 提升 37%、文本-动作对齐 FID 提升 25%。"
+original: ../../sources/papers/humanoid_pnb_unveiling-the-impact-of-data-and-model-scaling-o.md
+sources:
+  - ../../sources/papers/humanoid_pnb_unveiling-the-impact-of-data-and-model-scaling-o.md
 related:
   - ../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_unveiling-the-impact-of-data-and-model-scaling-o.md
-summary: "数据规模一直是机器人学习的瓶颈。对人形而言，人类视频与动作数据海量、免费、易得，且其语义可用于模态对齐与高层控制学习。但如何挖原始视频、抽出机器人可学的表示、并用于可扩展学习仍是开放问题。为此，作者用一条自动化流水线造出 Humanoid-Union ——一个260+ 小时、多样高质量、带语义标注（源自人类动作视频）的人形动作数据集，并可经同一流水线继续扩展。在此数据上，提出 SCHUR 可扩展学习框架，系统研究大规模数据对人形高层控制的影响。结果：相比此前方法，重建 MPJPE 提升 37%、文本-动作对齐 FID 提升 25%。"
 ---
 
 # Unveiling the Impact of Data and Model Scaling on High-Level Control for Humanoid Robots
@@ -67,12 +68,6 @@ flowchart TD
 
 图依据：论文 §III-A 至 §III-D / §IV-A 至 §IV-D / Fig.2、Fig.4。
 
-## 解决什么问题
-
-人形高层控制的核心瓶颈是**数据**： - 人类视频/动作虽**海量免费**，但**如何挖掘、抽取机器人可学表示、做可扩展学习**没解决； - 还缺**带语义标注**的大规模人形动作数据来支撑高层（语义）控制。
-
-论文要：① 造出**大规模带语义**的人形动作数据；② 用它**系统揭示数据/模型规模**对高层控制的影响。
-
 ## 核心机制
 
 1. **Humanoid-Union 大规模数据集**：260+ 小时、带语义、可扩展，源自人类视频；
@@ -81,6 +76,18 @@ flowchart TD
 4. **量化提升**：重建 MPJPE +37%、对齐 FID +25%，真机验证。
 
 方法拆解（深读笔记小节）：Humanoid-Union 数据集（自动化流水线）；SCHUR 可扩展学习框架；结果；🧭 整体流程（mermaid）。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+人形高层控制的核心瓶颈是**数据**： - 人类视频/动作虽**海量免费**，但**如何挖掘、抽取机器人可学表示、做可扩展学习**没解决； - 还缺**带语义标注**的大规模人形动作数据来支撑高层（语义）控制。
+
+论文要：① 造出**大规模带语义**的人形动作数据；② 用它**系统揭示数据/模型规模**对高层控制的影响。
 
 ## 核心信息
 
@@ -107,7 +114,15 @@ flowchart TD
 - 数据观上与 SUGAR、UniAct 一致，语义控制上与 FRoM-W1、SENTINEL 等语言-动作工作呼应——本页把它读成人形数据飞轮的一环，而非孤立方法。
 - 本页是深读笔记的清单索引编译；消融与完整 benchmark 以笔记页与论文 PDF 为准。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [paper-notebook-category-04-loco-manipulation-and-wbc](../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-04-loco-manipulation-and-wbc](../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

@@ -2,7 +2,11 @@
 type: overview
 tags: [overview, survey, embodied-ai, wam, vla, technology-map, wechat]
 status: complete
-updated: 2026-10-14
+updated: 2026-12-10
+summary: "具身智能小站 2026-10-13 盘点：Mulligan 失败导向真机采集、OpenWAM 可组合 WAM、EigenDEXplore 结构化探索，以及 RL 后训练、世界模型、灵巧操作、人形 34 篇；34/34 独立节点（新建 25 / 复用 9）。"
+original: ../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md
+sources:
+  - ../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md
 related:
   - ../entities/paper-mulligan-performance-guided-data-collection.md
   - ../entities/paper-wamjet-wam-acceleration-harness.md
@@ -12,18 +16,15 @@ related:
   - ../methods/vla.md
   - ../concepts/world-action-models.md
   - ./embodied-station-2026-10-14-41-papers-technology-map.md
-sources:
-  - ../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md
-summary: "具身智能小站 2026-10-13 盘点：Mulligan 失败导向真机采集、OpenWAM 可组合 WAM、EigenDEXplore 结构化探索，以及 RL 后训练、世界模型、灵巧操作、人形 34 篇；34/34 独立节点（新建 25 / 复用 9）。"
 ---
 
 # 失败导向采集与可组合世界动作模型：具身智能小站 10-13 期 34 篇阅读坐标
 
 > **本页定位**：为 [具身智能小站 · 机器人越熟练，采集数据越要盯住失败｜附代码与项目入口](https://mp.weixin.qq.com/s/mGe8FNbW8HXnr5TUb7PHGw)（2026-10-13）提供按研究方向组织的阅读坐标；34 篇全部有独立详情节点。
 
-## 一句话观点
+## 一句话定义
 
-**真机策略越熟练，均匀采集越浪费预算：把采集起点、价值函数与人工介入作为可优化变量，是部署后持续学习的主线。本期深读 Mulligan，跟进 OpenWAM 与 EigenDEXplore。**
+**失败导向采集与可组合世界动作模型：具身智能小站 10-13 期 34 篇阅读坐标**：具身智能小站 2026-10-13 盘点：Mulligan 失败导向真机采集、OpenWAM 可组合 WAM、EigenDEXplore 结构化探索，以及 RL 后训练、世界模型、灵巧操作、人形 34 篇；34/34 独立节点（新建 25 / 复用 9）。
 
 ## 英文缩写速查
 
@@ -34,11 +35,10 @@ summary: "具身智能小站 2026-10-13 盘点：Mulligan 失败导向真机采�
 | RL | Reinforcement Learning | 强化学习 |
 | FM | Flow Matching | 流匹配生成 |
 
-## 为什么单独做这张地图
+## 为什么重要
 
-- 公众号一次列出 34 篇、方向跨度大，需要横切面索引；每篇只保留一个判断，细节在各节点。
-- 节点内的数字为公众号转述，未核验原文表格；开源结论为入库日核查结果，见各节点「为什么重要」。
-- 与 [流式动作块与世界模型记忆：具身智能小站 10-14 期 41 篇阅读坐标](./embodied-station-2026-10-14-41-papers-technology-map.md) 为相邻两期，可对照阅读（异步动作块：StreamingWAM / FreeBar / EAPN；世界模型记忆：ReCAP / IMPRINT / TTT-RM）。
+- **研究与工程定位：** 具身智能小站 2026-10-13 盘点：Mulligan 失败导向真机采集、OpenWAM 可组合 WAM、EigenDEXplore 结构化探索，以及 RL 后训练、世界模型、灵巧操作、人形 34 篇；34/34 独立节点（新建 25 / 复用 9）。
+- **知识网络作用：** 补充同类方法、系统边界与选型证据，支撑下游控制器或系统集成设计。
 
 ## 流程总览
 
@@ -54,6 +54,20 @@ flowchart TB
   G7["多机器人与评测（2）"] --> GOAL
   GOAL[可部署具身系统]
 ```
+
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
+
+## 一句话观点
+
+**真机策略越熟练，均匀采集越浪费预算：把采集起点、价值函数与人工介入作为可优化变量，是部署后持续学习的主线。本期深读 Mulligan，跟进 OpenWAM 与 EigenDEXplore。**
+
+## 为什么单独做这张地图
+
+- 公众号一次列出 34 篇、方向跨度大，需要横切面索引；每篇只保留一个判断，细节在各节点。
+- 节点内的数字为公众号转述，未核验原文表格；开源结论为入库日核查结果，见各节点「为什么重要」。
+- 与 [流式动作块与世界模型记忆：具身智能小站 10-14 期 41 篇阅读坐标](./embodied-station-2026-10-14-41-papers-technology-map.md) 为相邻两期，可对照阅读（异步动作块：StreamingWAM / FreeBar / EAPN；世界模型记忆：ReCAP / IMPRINT / TTT-RM）。
 
 ## 分组索引
 
@@ -130,6 +144,10 @@ flowchart TB
 |------|------|------|
 | QUEEN | [paper-queen-chess-language-model-explanations](../entities/paper-queen-chess-language-model-explanations.md) | 已开源 |
 | CoRE | [paper-core-collaboration-role-experts](../entities/paper-core-collaboration-role-experts.md)（复用） | 待发布 |
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 

@@ -1,4 +1,6 @@
 # ppf_contact_solver_tog_cubic_barrier
+- **核对范围：** 已克隆或拉取官方 GitHub 仓库与 README（https://github.com/st-tech/ppf-contact-solver），核对代码结构、运行入口与关键实现。
+- **通读：** 已完成
 
 > 来源归档
 
