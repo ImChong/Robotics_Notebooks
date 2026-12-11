@@ -1,13 +1,15 @@
 ---
 type: entity
-title: "Lodos"
 project_id: lodos-contact-simulator
-arxiv: "2611.08872"
-code: https://github.com/martius-lab/lodos
 tags: [paper, simulation, contact-rich, gpu, mujoco, tubingen]
 status: complete
-updated: 2026-11-09
+updated: 2026-12-10
+arxiv: "2611.08872"
+code: "https://github.com/martius-lab/lodos"
 summary: "Lodos（arXiv:2611.08872）：为精细网格接触从零设计的 GPU 并行仿真器，用球体–SDF 碰撞与逐碰撞对缩放的弹簧阻尼接触模型，在所测网格场景下整步吞吐约为 MJWarp 的 6–22 倍。"
+original: ../../sources/papers/lodos_arxiv_2611_08872.md
+sources:
+  - ../../sources/papers/lodos_arxiv_2611_08872.md
 related:
   - ./mujoco-warp.md
   - ./mujoco.md
@@ -22,10 +24,7 @@ related:
   - ../concepts/differentiable-simulation.md
   - ../methods/mppi.md
   - ../methods/lqr-ilqr.md
-sources:
-  - ../../sources/papers/lodos_arxiv_2611_08872.md
-original:
-  - ../../sources/papers/lodos_arxiv_2611_08872.md
+title: Lodos
 ---
 
 # Lodos: A Lightweight Simulator Designed for Contact-Rich Interactions with Detailed Meshes
@@ -81,6 +80,31 @@ flowchart LR
 4. **接触模型（IV-C）：** 先由闭式弹簧阻尼公式（V 节采用 [38, 37] 的方法）算各接触点的力，再对每个碰撞对乘一个非负标量，把 MuJoCo 式 SOCP 化为 BQP，用单线程投影坐标下降求解；交错迭代让力分布随累积速度重算；第二个 BQP 做摩擦修正，使静摩擦可达库仑上界、避免「所有接触终将滑移」（IV-C3）。
 5. **默认约定（IV-A）：** 正则化 R 与穿透项 γ 默认提供 MuJoCo 约定与动能最小化约定（R = 0、γ = 0）。
 
+## 工程实践
+
+- **适用场景：** 需要几千以上批量、几何必须保留精细非凸网格的采样式控制或并行 rollout。论文自述的收益区间在大批量；Table I 中 MJWarp 到 2^12 为止、Lodos 到 2^14–2^16，单世界步时间随批量下降（V-B）。
+- **使用前要做：** 把网格烘焙成 SDF 样条加稠密球（论文用 Bubblify 手工放内切球，也可用球分解算法，III-B2）；调好 Lodos 缓冲容量与 MJWarp 的接触、约束上限（V）。
+- **精度与速度取舍：** 交错迭代次数 N 越大越稳但越慢：以手内重定向为例峰值批量 N = 0 为 0.299 µs，N = 2 为 0.437 µs（Table I）；拱的稳定性需要 N ≥ 2（V-A2）。
+- **控制侧建议（作者）：** 可在控制器中惩罚内切球接触点相对自身 SDF 的穿透来避开省略边–SDF 的伪影（III-B3）。
+- **代码（静态读 README，未运行）：** README 称为「研究代码库」，基于 Warp、沿用 MJWarp 的部分约束模型，并给出 viewer、bench、网格预处理与调参说明；其对求解器的描述（原始形式精确求解 Signorini-Coulomb、非光滑 Newton）与论文 v1 的 BQP 描述不完全一致，作者称仓库含 v1 之后的扩展（见来源归档），具体差别未核实。
+
+### 源码运行时序图
+
+官方仓库 `martius-lab/lodos` 提供仿真训练与策略运行入口 `tools/mesh_processing/run_pipeline.py`、`viewer/__main__.py` 与模块 `lodos/cd/solver/constraint.py`（检出类/函数 `main, mat33_to_quat_polar, read`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as tools/mesh_processing/run_pipeline.py
+    participant ENV as viewer/__main__.py
+    participant POL as lodos/cd/solver/constraint.py
+    participant SIM as viewer
+    CLI->>ENV: Parse args & initialize environment via main
+    ENV->>SIM: Step physics & sample observations/rewards
+    SIM-->>POL: Feed proprioception / visual observation tensor
+    POL->>ENV: Compute action via mat33_to_quat_polar and log rollout/checkpoint
+```
+
 ## 实验与结果（均来自论文）
 
 | 实验 | 设置 | 结果 |
@@ -95,14 +119,6 @@ flowchart LR
 | MPPI 手内操作（V-C2，Fig.9） | 64 个并行 rollout，无域随机化，四个 60 度目标，5 个随机序列 | Lodos 无明显伪影；Lodos 控制器放到 MuJoCo-CPU 被控对象上可迁移（以图与视频为证，无汇总数值） |
 
 所有实验为单卡 RTX 4080、2 ms 步长（V）。
-
-## 工程实践
-
-- **适用场景：** 需要几千以上批量、几何必须保留精细非凸网格的采样式控制或并行 rollout。论文自述的收益区间在大批量；Table I 中 MJWarp 到 2^12 为止、Lodos 到 2^14–2^16，单世界步时间随批量下降（V-B）。
-- **使用前要做：** 把网格烘焙成 SDF 样条加稠密球（论文用 Bubblify 手工放内切球，也可用球分解算法，III-B2）；调好 Lodos 缓冲容量与 MJWarp 的接触、约束上限（V）。
-- **精度与速度取舍：** 交错迭代次数 N 越大越稳但越慢：以手内重定向为例峰值批量 N = 0 为 0.299 µs，N = 2 为 0.437 µs（Table I）；拱的稳定性需要 N ≥ 2（V-A2）。
-- **控制侧建议（作者）：** 可在控制器中惩罚内切球接触点相对自身 SDF 的穿透来避开省略边–SDF 的伪影（III-B3）。
-- **代码（静态读 README，未运行）：** README 称为「研究代码库」，基于 Warp、沿用 MJWarp 的部分约束模型，并给出 viewer、bench、网格预处理与调参说明；其对求解器的描述（原始形式精确求解 Signorini-Coulomb、非光滑 Newton）与论文 v1 的 BQP 描述不完全一致，作者称仓库含 v1 之后的扩展（见来源归档），具体差别未核实。
 
 ## 与其他工作对比
 
@@ -126,6 +142,11 @@ flowchart LR
 4. 批量小或几何可用基本体近似时，作者自己建议继续用 MuJoCo-CPU / MJWarp（VI）。
 5. 部署读法：论文没有在 Lodos 中训练 RL，也没有真机实验；控制迁移只是 Lodos 到 MuJoCo-CPU 的仿真到仿真。开源仓库已是 v1 之后的扩展版，复现论文数字前需确认版本。
 
+## 对强化学习综述类写法的提示
+
+- 不要把 Lodos 写成「用 Lodos 训练 RL 的结果」：论文中 RL 策略只在 MJWarp 训练（Microduck，来自第三方开源仓库）后零样本放入 Lodos 以展示物理忠实度。
+- 不要把「约一个数量级」泛化到所有仿真负载：论文数字为 6.29–21.7 倍，仅对应 armadillo 与 Sharpa Wave 两个网格场景，并以基本体近似的场景为反例（VI）。
+
 ## 局限
 
 **论文自述（VI）：**
@@ -140,11 +161,6 @@ flowchart LR
 - Table I 中 MJWarp 在批量大于 2^12 处为空（论文未说明原因，推测为显存或接触容量限制），因此「峰值批量」比较的批量并不相同；表中 2^9 以下 Lodos 似乎也已更快，与 VI 节「中等批量 MJWarp 仍最佳」的表述需结合具体场景理解，论文未提供 MuJoCo-CPU 吞吐数据。
 - 手内操作控制实验的结果主要以曲线与视频呈现，5 个随机目标序列，样本量小。
 - 补充视频未读，视频中的定性现象只依据正文文字。
-
-## 对强化学习综述类写法的提示
-
-- 不要把 Lodos 写成「用 Lodos 训练 RL 的结果」：论文中 RL 策略只在 MJWarp 训练（Microduck，来自第三方开源仓库）后零样本放入 Lodos 以展示物理忠实度。
-- 不要把「约一个数量级」泛化到所有仿真负载：论文数字为 6.29–21.7 倍，仅对应 armadillo 与 Sharpa Wave 两个网格场景，并以基本体近似的场景为反例（VI）。
 
 ## 关联页面
 

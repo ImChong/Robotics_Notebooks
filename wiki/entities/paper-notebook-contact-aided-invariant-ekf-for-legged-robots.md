@@ -2,18 +2,19 @@
 type: entity
 tags: [paper, state-estimation, inekf, legged, lie-group, hmi-papers, humanoid-paper-notebooks]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
 arxiv: "1805.10410"
+summary: "Contact-Aided InEKF：在李群上融合 IMU 与接触辅助运动学，为腿式浮基状态估计提供比普通 EKF 更稳定的误差传播（HMI P074；预印本 arXiv:1805.10410）。"
+original: ../../sources/papers/humanoid_pnb_contact-aided-invariant-ekf-for-legged-robots.md
+sources:
+  - ../../sources/papers/humanoid_pnb_contact-aided-invariant-ekf-for-legged-robots.md
+  - ../../sources/repos/humanoid-motion-intelligence.md
 related:
   - ../concepts/state-estimation.md
   - ../formalizations/ekf.md
   - ../concepts/sensor-fusion.md
   - ../overview/paper-notebook-category-09-state-estimation.md
   - ../queries/hmi-papers-coverage.md
-sources:
-  - ../../sources/papers/humanoid_pnb_contact-aided-invariant-ekf-for-legged-robots.md
-  - ../../sources/repos/humanoid-motion-intelligence.md
-summary: "Contact-Aided InEKF：在李群上融合 IMU 与接触辅助运动学，为腿式浮基状态估计提供比普通 EKF 更稳定的误差传播（HMI P074；预印本 arXiv:1805.10410）。"
 ---
 
 # Contact-Aided InEKF（接触辅助不变 EKF）
@@ -73,10 +74,6 @@ flowchart LR
 2. 对齐 IMU–编码器时间戳；运动学参数与足端柔顺影响长期漂移。
 3. 把协方差交给下游，而不是只甩一个点估计。
 
-## 源码运行时序图
-
-**不适用**（方法论文；社区有多种 InEKF 实现，本库不绑定单一官方训练仓）。
-
 ## 实验与评测读法
 
 - 关注大扰动后的收敛、接触切换一致性，以及相对普通 EKF 的漂移。
@@ -91,12 +88,6 @@ flowchart LR
 - 与感知 loco / WBC 联调时，先统一接触状态机。
 - HMI P074 与 Paper Notebooks 状态估计分类指向同一工作线。
 
-## 局限与风险
-
-- 软土、脚尖滚动、误接触会破坏静止假设。
-- 不能替代完整外感知定位；只是腿式本体估计骨干之一。
-- 旧 stub 仅索引；本页升格后仍以 PDF 公式为准。
-
 ## 与其他工作对比
 
 | 维度 | 本工作（Contact-Aided InEKF） | [EKF](../formalizations/ekf.md) | [State Estimation](../concepts/state-estimation.md) | [Sensor Fusion](../concepts/sensor-fusion.md) |
@@ -106,6 +97,16 @@ flowchart LR
 | 关键假设 | 接触点在接触且不滑时近似世界系静止 | 线性化点邻域内近似成立 | 依具体方法而定 | 各源观测可标定/时间对齐 |
 | 输入/输出 | IMU + 足端运动学 + 接触检测 → 浮基状态 + 协方差 | 通用预测/更新 → 状态 + 协方差 | 视方法而定 | 多模态观测 → 融合估计 |
 | 关系/取舍 | 用接触约束抑制漂移，对大姿态误差更稳；接触模型错则更糟 | InEKF 的欧氏基线 | 本工作是其腿式浮基实例 | 本工作是 IMU-运动学融合的具体实现 |
+
+
+## 源码运行时序图
+
+**不适用**（方法论文；社区有多种 InEKF 实现，本库不绑定单一官方训练仓）。
+## 局限与风险
+
+- 软土、脚尖滚动、误接触会破坏静止假设。
+- 不能替代完整外感知定位；只是腿式本体估计骨干之一。
+- 旧 stub 仅索引；本页升格后仍以 PDF 公式为准。
 
 ## 关联页面
 

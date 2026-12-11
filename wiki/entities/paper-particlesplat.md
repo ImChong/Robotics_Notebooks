@@ -1,26 +1,22 @@
 ---
 type: entity
-tags:
-  - paper
-  - gaussian-splatting
-  - representation-learning
-  - manipulation
-  - imitation-learning
+tags: [paper, gaussian-splatting, representation-learning, manipulation, imitation-learning]
 status: complete
-updated: 2026-09-18
+updated: 2026-12-10
 arxiv: "2609.19463"
-code: https://github.com/lyuxinghe/ParticleSplat
+code: "https://github.com/lyuxinghe/ParticleSplat"
+summary: "ParticleSplat（arXiv:2609.19463）：DLP 粒子扩展到 3D Gaussian Splatting；无掩码自监督对象分解；RLBench 73% / MimicGen 56.1% 策略 SR。"
+original: ../../sources/papers/particlesplat_arxiv_2609_19463.md
+sources:
+  - ../../sources/papers/particlesplat_arxiv_2609_19463.md
+  - ../../sources/sites/particlesplat.md
+  - ../../sources/blogs/wechat_embodied_station_10_papers_contact_wm_2026-09-18.md
 related:
   - ../tasks/manipulation.md
   - ../methods/imitation-learning.md
   - ./paper-strucphysvideo.md
   - ../methods/vla.md
   - ../overview/contact-wm-10-papers-technology-map.md
-sources:
-  - ../../sources/papers/particlesplat_arxiv_2609_19463.md
-  - ../../sources/sites/particlesplat.md
-  - ../../sources/blogs/wechat_embodied_station_10_papers_contact_wm_2026-09-18.md
-summary: "ParticleSplat（arXiv:2609.19463）：DLP 粒子扩展到 3D Gaussian Splatting；无掩码自监督对象分解；RLBench 73% / MimicGen 56.1% 策略 SR。"
 ---
 
 # ParticleSplat（arXiv:2609.19463）
@@ -77,10 +73,9 @@ flowchart TD
 | **开源** | **待发布** |
 | **策展摘要** | DLP 粒子扩展到 3D Gaussian Splatting；无掩码自监督对象分解；RLBench 73% / MimicGen 56.1% 策略 SR。 |
 
+## 工程实践
 
-## 源码运行时序图
-
-**不适用**（截至 2026-09-18 项目页/arXiv 未发布可运行官方代码）。
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 实验与评测
 
@@ -109,6 +104,14 @@ flowchart TD
 3. 若做工程选型，先对齐传感器栈与任务是否匹配文内设定。
 4. 关注项目页/arXiv 版本更新与代码发布。
 
+
+## 源码运行时序图
+
+**不适用**（截至 2026-09-18 项目页/arXiv 未发布可运行官方代码）。
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [manipulation](../tasks/manipulation.md)
@@ -123,6 +126,7 @@ flowchart TD
 - [wechat_embodied_station_10_papers_contact_wm_2026-09-18.md](../../sources/blogs/wechat_embodied_station_10_papers_contact_wm_2026-09-18.md)
 - [arXiv:2609.19463](https://arxiv.org/abs/2609.19463)
 - [arXiv PDF](https://arxiv.org/pdf/2609.19463)：已通读方法部分（实验与附录以略读为准）：摘要、§1 引言、§3 背景、§4 方法、§5.3 模仿学习设定、附录 A.1.1–A.1.4（A.5.2 略读）
+- [particlesplat](../../sources/sites/particlesplat.md)
 
 ## 推荐继续阅读
 

@@ -1,10 +1,28 @@
 ---
 type: entity
-tags: [paper, humanoid, hoi, loco-manipulation, imitation-learning, reinforcement-learning, ppo, variational-policy, unitree-g1, physics-simulation, uiuc, amazon, cvpr2026]
+tags:
+  - paper
+  - humanoid
+  - hoi
+  - loco-manipulation
+  - imitation-learning
+  - reinforcement-learning
+  - ppo
+  - variational-policy
+  - unitree-g1
+  - physics-simulation
+  - uiuc
+  - amazon
+  - cvpr2026
 status: complete
 updated: 2026-12-10
 arxiv: "2602.06035"
 venue: "CVPR 2026"
+summary: "InterPrior（arXiv:2602.06035，CVPR 2026 Highlight）提出物理 HOI 的规模化生成式控制：InterMimic+ 全参考 PPO 专家 → 掩码多模态目标条件变分蒸馏 → 带正则与失败态重置的 RL 微调，将模仿覆盖与 RL 鲁棒性结合，报告未见物体/目标下的全身 loco-manipulation 与用户交互控制，并展示 G1 sim-to-sim。"
+original: ../../sources/papers/interprior_arxiv_2602_06035.md
+sources:
+  - ../../sources/papers/interprior_arxiv_2602_06035.md
+  - ../../sources/sites/sirui-xu-interprior-github-io.md
 related:
   - ../methods/imitation-learning.md
   - ../methods/reinforcement-learning.md
@@ -16,11 +34,6 @@ related:
   - ../concepts/whole-body-control.md
   - ./unitree-g1.md
   - ./paper-contactmimic.md
-sources:
-  - ../../sources/papers/interprior_arxiv_2602_06035.md
-  - ../../sources/sites/sirui-xu-interprior-github-io.md
-summary: "InterPrior（arXiv:2602.06035，CVPR 2026 Highlight）提出物理 HOI 的规模化生成式控制：InterMimic+ 全参考 PPO 专家 → 掩码多模态目标条件变分蒸馏 → 带正则与失败态重置的 RL 微调，将模仿覆盖与 RL 鲁棒性结合，报告未见物体/目标下的全身 loco-manipulation 与用户交互控制，并展示 G1 sim-to-sim。"
-original: ../../sources/papers/interprior_arxiv_2602_06035.md
 ---
 
 # InterPrior（Scaling Generative Control for Physics-Based Human-Object Interactions）
@@ -102,6 +115,15 @@ flowchart TB
 
 - 优化 **任务成功** 相关项并 **正则回拉** 到预训练行为；用 **失败池重置** 显式增加恢复数据占比，从而把离散「技能片段」 **焊成连续可泛化流形**。
 
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 结论
 
 **InterPrior 的立场是「蒸馏给自然性与技能宽度、RL 给鲁棒与失败恢复」：把物理 HOI 从单条轨迹跟踪改写成稀疏目标条件的生成式运动先验，用三阶段把离散技能片段焊成连续可泛化流形。**
@@ -112,10 +134,13 @@ flowchart TB
 - 主要证据仍在 **物理仿真** 内：G1 上展示的是 sim-to-sim 与实时键盘交互，真机部署潜力应与后续系统线分开阅读；复现前提是并行仿真吞吐与高质量 HOI 参考数据管线。
 - 与 [ContactMimic](./paper-contactmimic.md) 互补：后者走稠密 keypoint+contact 跟踪与运行时接触开关，本页走稀疏条件下的生成式采样；相对 InterMimic 则是「专家 → 可条件采样先验」的下一级。
 
-## 工程实践
+## 实验与评测
 
-- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
-- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+- 量化指标、消融与 sim2real / 实机结果见 **原文 PDF** 与 [参考来源](#参考来源)；本页正文侧重方法结构与知识库交叉引用。
+
+## 与其他工作对比
+
+- 正文已给出与相邻路线 / baseline 的 **定性对照**；定量表格与 ablation 见原文（[参考来源](#参考来源)）。
 
 ## 常见误区或局限
 
@@ -135,23 +160,15 @@ flowchart TB
 - [Unitree G1](./unitree-g1.md)
 - [ContactMimic](./paper-contactmimic.md) — 同 UIUC HOI 线；稠密 keypoint+contact 跟踪与运行时 contact 开关，与 InterPrior 的稀疏生成式控制互补
 
+## 参考来源
+
+- [InterPrior 论文摘录](../../sources/papers/interprior_arxiv_2602_06035.md)
+- [InterPrior 项目页归档](../../sources/sites/sirui-xu-interprior-github-io.md)
+- Xu et al., *InterPrior: Scaling Generative Control for Physics-Based Human-Object Interactions*, arXiv:2602.06035, 2026. <https://arxiv.org/abs/2602.06035>
+
 ## 推荐继续阅读
 
 - [机器人论文阅读笔记：InterPrior](https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/13_Physics-Based_Animation/InterPrior__Scaling_Generative_Control_for_Physics-Based_Human-Object_Inter/InterPrior__Scaling_Generative_Control_for_Physics-Based_Human-Object_Inter.html)
 - InterMimic 项目页：<https://sirui-xu.github.io/InterMimic/>
 - InterAct 数据集：<https://sirui-xu.github.io/InterAct/>
 - ULTRA（多模态人形 loco-manipulation）：<https://ultra-humanoid.github.io/>
-
-## 实验与评测
-
-- 量化指标、消融与 sim2real / 实机结果见 **原文 PDF** 与 [参考来源](#参考来源)；本页正文侧重方法结构与知识库交叉引用。
-
-## 与其他工作对比
-
-- 正文已给出与相邻路线 / baseline 的 **定性对照**；定量表格与 ablation 见原文（[参考来源](#参考来源)）。
-
-## 参考来源
-
-- [InterPrior 论文摘录](../../sources/papers/interprior_arxiv_2602_06035.md)
-- [InterPrior 项目页归档](../../sources/sites/sirui-xu-interprior-github-io.md)
-- Xu et al., *InterPrior: Scaling Generative Control for Physics-Based Human-Object Interactions*, arXiv:2602.06035, 2026. <https://arxiv.org/abs/2602.06035>

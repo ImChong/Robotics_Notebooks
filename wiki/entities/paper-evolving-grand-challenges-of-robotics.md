@@ -1,14 +1,12 @@
 ---
 type: entity
 project_id: evolving-grand-challenges-of-robotics-2026
-doi: "10.1126/scirobotics.aej7050"
-venue: Science Robotics
-status: complete
-updated: 2026-12-06
 tags: [paper, survey, physical-ai, sjtu]
+status: complete
+updated: 2026-12-10
+venue: "Science Robotics"
 summary: "Science Robotics 十周年综述，将机器人领域的十项挑战重新组织为基础科学、使能技术和综合应用问题。"
-original:
-  - ../../sources/papers/evolving_grand_challenges_robotics_aej7050.md
+original: ../../sources/papers/evolving_grand_challenges_robotics_aej7050.md
 sources:
   - ../../sources/papers/evolving_grand_challenges_robotics_aej7050.md
 related:
@@ -16,6 +14,7 @@ related:
   - ../methods/robot-policy-learning.md
   - ../methods/embodied-agent-benchmarking.md
   - ../comparisons/robotics-research-venues.md
+doi: 10.1126/scirobotics.aej7050
 ---
 
 # 机器人领域不断演进的重大挑战 | Evolving grand challenges of robotics
@@ -62,6 +61,14 @@ flowchart LR
 | 极端环境机器人 | 在高不确定性与有限资源下继续运行，具备应对环境变化和故障的能力。 |
 | 伦理、安全与社会影响 | 把责任、信任、数据保护和标准写进设计与验收，不能只看离线成绩。 |
 
+## 工程实践
+
+制定物理 AI 产品路线时，分别建立任务完成率、异常恢复率、安全约束与生命周期成本验收项。测试应加入未见场景、传感退化和异常回退，并保留真实接触实验；这是对综述的工程应用建议，而非原文给出的统一评分表。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 与 2018 年版本对比
 
 2026 年并非为每个旧主题简单更名。可持续机器人和极端环境机器人单列；早期的导航与探索部分并入极端环境及 AI 自主，人机社会互动则分布在脑机接口、人机共生和其他主题。文章强调不同主题的权重与类型并不相同。
@@ -70,17 +77,13 @@ flowchart LR
 
 本文为观点型共识综述，原文未设立统一实验协议、基准测试集或量化排行榜；其对评测议题的讨论集中在要求把受控演示与未见环境下的故障检测、适应、安全恢复及长期部署验证分开考察。
 
-## 工程实践
+## 结论
 
-制定物理 AI 产品路线时，分别建立任务完成率、异常恢复率、安全约束与生命周期成本验收项。测试应加入未见场景、传感退化和异常回退，并保留真实接触实验；这是对综述的工程应用建议，而非原文给出的统一评分表。
+把模型能力与机器人长期可靠运行分开评估。文章最适合作为组织跨学科问题的地图，而非选购或技术成熟度分级依据。
 
 ## 局限
 
 文章是作者共识与文献综述，不是系统综述、实测排行榜或政策标准。没有统一实验协议，也不提供可执行模型或源码。
-
-## 结论
-
-把模型能力与机器人长期可靠运行分开评估。文章最适合作为组织跨学科问题的地图，而非选购或技术成熟度分级依据。
 
 ## 关联页面
 

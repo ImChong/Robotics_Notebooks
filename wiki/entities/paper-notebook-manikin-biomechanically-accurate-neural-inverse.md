@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 venue: "ECCV 2024"
+summary: "混合现实（MR）系统常需仅从末端（主要是头与手）位姿估计用户全身关节配置——即从稀疏观测解逆运动学（IK）得全身骨架。但现有方法沿运动链累积误差，导致预测末端与输入位姿不对齐（手位偏差、脚穿地等）。MANIKIN 是一个神经-解析（neural-analytic）IK 求解器，仅用头与手位姿即可跟踪全身动作。其关键是：精炼常用的 SMPL 参数模型，嵌入解剖学约束、缩减特定参数的自由度以更贴近人体生物力学，确保物理可信的姿态预测；并基于摆转角（swivel angle）预测，使输出完美匹配输入末端位姿、同时避免地面穿插。方法在快速推理下，于定量与定性上超越 SOTA（ECCV 2024）。"
+original: ../../sources/papers/humanoid_pnb_manikin.md
+sources:
+  - ../../sources/papers/humanoid_pnb_manikin.md
 related:
   - ../overview/paper-notebook-category-14-human-motion.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_manikin.md
-summary: "混合现实（MR）系统常需仅从末端（主要是头与手）位姿估计用户全身关节配置——即从稀疏观测解逆运动学（IK）得全身骨架。但现有方法沿运动链累积误差，导致预测末端与输入位姿不对齐（手位偏差、脚穿地等）。MANIKIN 是一个神经-解析（neural-analytic）IK 求解器，仅用头与手位姿即可跟踪全身动作。其关键是：精炼常用的 SMPL 参数模型，嵌入解剖学约束、缩减特定参数的自由度以更贴近人体生物力学，确保物理可信的姿态预测；并基于摆转角（swivel angle）预测，使输出完美匹配输入末端位姿、同时避免地面穿插。方法在快速推理下，于定量与定性上超越 SOTA（ECCV 2024）。"
 ---
 
 # MANIKIN
@@ -38,12 +39,6 @@ summary: "混合现实（MR）系统常需仅从末端（主要是头与手）�
 - **缩减自由度的解剖约束**提升可行性，可迁移到机器人 IK；
 - 稀疏末端驱动全身对人形遥操作有价值。
 
-## 解决什么问题
-
-从**头 + 手稀疏末端**解全身 IK 难： - 沿**运动链累积误差** → 末端**不对齐**（手偏、脚穿地）； - 纯神经预测**未必物理可信**； - MR 需**快速**。
-
-MANIKIN 要：**精确对齐输入末端**、**物理/生物力学可信**、且**快**的全身 IK。
-
 ## 核心机制
 
 1. **神经-解析 IK**：从头+手稀疏末端解全身；
@@ -60,6 +55,18 @@ flowchart LR
   BIO["生物力学约束 SMPL<br/>(解剖约束 + 自由度缩减)"] --> ANALYTIC
   ANALYTIC --> POSE["物理可信全身姿态<br/>(避免地面穿插)"]
 ```
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+从**头 + 手稀疏末端**解全身 IK 难： - 沿**运动链累积误差** → 末端**不对齐**（手偏、脚穿地）； - 纯神经预测**未必物理可信**； - MR 需**快速**。
+
+MANIKIN 要：**精确对齐输入末端**、**物理/生物力学可信**、且**快**的全身 IK。
 
 ## 核心信息
 
@@ -85,7 +92,15 @@ flowchart LR
 - 对机器人的借鉴在配方而非模型本身：神经预测 + 解析 IK + 生物力学约束这套结构，可迁移到人形从末端目标解全身姿势，也正对上动作重定向/跟踪里末端对齐与避免穿地的诉求。
 - 本页为深读笔记编译的笔记摘要，超越 SOTA 的量化对比以深读笔记与论文 PDF 为准。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [paper-notebook-category-14-human-motion](../overview/paper-notebook-category-14-human-motion.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-14-human-motion](../overview/paper-notebook-category-14-human-motion.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

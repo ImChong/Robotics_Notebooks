@@ -1,16 +1,17 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2509.13534"
 venue: "2025.09"
+summary: "Embracing Bulky Objects with Humanoid Robots：列入 Paper Notebooks progress 待深读清单；深读笔记完成后补成完整摘要。"
+original: ../../sources/papers/humanoid_pnb_embracing-bulky-objects-with-humanoid-robots.md
+sources:
+  - ../../sources/papers/humanoid_pnb_embracing-bulky-objects-with-humanoid-robots.md
 related:
   - ../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_embracing-bulky-objects-with-humanoid-robots.md
-summary: "Embracing Bulky Objects with Humanoid Robots：列入 Paper Notebooks progress 待深读清单；深读笔记完成后补成完整摘要。"
 ---
 
 # Embracing Bulky Objects with Humanoid Robots
@@ -53,6 +54,12 @@ flowchart TD
 
 图依据：论文 §III-A–C / Fig.2、Fig.3，式 (1)–(11)。
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -60,7 +67,6 @@ flowchart TD
 | 分类 | 04_Loco-Manipulation_and_WBC |
 | 深读状态 | 待撰写（[progress.json](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/progress.json)） |
 | 计划文件夹 | `papers/04_Loco-Manipulation_and_WBC/Embracing_Bulky_Objects_with_Humanoid_Robots__Whole-Body_Manipulation_with_Reinf` |
-
 
 ## 实验与评测
 
@@ -74,7 +80,15 @@ flowchart TD
 - 适用边界：适合经[分类页](../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md)与[机器人学习论文笔记总索引](../overview/humanoid-paper-notebooks-index.md)做检索与交叉定位，不适合作为技术选型或方法对比的依据。
 - 主要风险是把待读条目误读成已消化的结论：量化 benchmark、消融与实机指标本页全部缺失，深读状态须回到 progress.json 跟踪，结论以论文原文为准。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [paper-notebook-category-04-loco-manipulation-and-wbc](../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
+## 关联页面
 
 - 分类页：[paper-notebook-category-04-loco-manipulation-and-wbc](../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

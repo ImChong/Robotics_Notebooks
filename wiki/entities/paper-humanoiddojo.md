@@ -1,14 +1,13 @@
 ---
 type: entity
 project_id: humanoiddojo
-arxiv: "2612.11989"
-project: https://humanoiddojo.github.io/
+tags: [paper, humanoid, benchmark, loco-manipulation, tactile, hitsz]
 status: complete
 updated: 2026-12-10
-tags: [paper, humanoid, benchmark, loco-manipulation, tactile, hitsz]
+arxiv: "2612.11989"
+project: "https://humanoiddojo.github.io/"
 summary: "面向 Unitree G1 的工作流式全身移动操作测评，区分整任务成功与分阶段进度，附设五指、仿真触觉和实机协议。"
-original:
-  - ../../sources/papers/humanoid_dojo_arxiv_2612_11989.md
+original: ../../sources/papers/humanoid_dojo_arxiv_2612_11989.md
 sources:
   - ../../sources/papers/humanoid_dojo_arxiv_2612_11989.md
   - ../../sources/sites/humanoiddojo-project.md
@@ -58,6 +57,14 @@ flowchart LR
     G["Real 独立真机任务"] --> H["仅按各任务成功判据报告"]
 ```
 
+## 工程实践
+
+跑基准前先固定本体、手型、任务 ID、阶段条件和预算，输出每回合 SR、各阶段布尔结果与 PS；长程任务可额外记录第一个没有通过的必要阶段。
+
+### 源码运行时序图
+
+**不适用**：官方入口 https://github.com/HumanoidDojo/HumanoidDojo-Benchmark 经核查仅包含项目静态主页或占位说明，未提供可独立运行的训练/推理代码入口。
+
 ## 实验与评测
 
 | 协议 | 论文 v1 结果 | 读法 |
@@ -79,10 +86,6 @@ flowchart LR
 2. 比较触觉时固定手型与任务集合，把仿真接触图和真机传感区分开。
 3. 真机赛道记录复位和监督，独立报告，不以四个不同任务校准仿真排名。
 4. 复现前核对官方仓库、资产和示范的可下载状态；已有论文和文档不证明源码可获取。
-
-## 工程实践
-
-跑基准前先固定本体、手型、任务 ID、阶段条件和预算，输出每回合 SR、各阶段布尔结果与 PS；长程任务可额外记录第一个没有通过的必要阶段。
 
 ## 局限与风险
 

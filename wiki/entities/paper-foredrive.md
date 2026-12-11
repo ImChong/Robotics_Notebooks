@@ -1,25 +1,33 @@
 ---
 type: entity
+topic:
+  - world-models
 tags: [paper, autonomous-driving, end-to-end, world-models, diffusion, planning, jepa, navsim, hust, tongji]
 status: complete
-updated: 2026-10-05
+updated: 2026-12-10
 arxiv: "2609.26299"
-institutions: [hust, tongji]
-topic: [world-models]
+summary: "ForeDrive（arXiv:2609.26299）：以 JEPA 式多时域未来潜变量指导 DiT 轨迹规划，用非对称梯度路由缓解预测与规划目标冲突；报告 NAVSIM v1 89.9 PDMS、v2 90.0 one-stage EPDMS，尚未找到官方代码或权重。"
+original: ../../sources/papers/foredrive_arxiv_2609_26299.md
+sources:
+  - ../../sources/papers/foredrive_arxiv_2609_26299.md
 related:
   - ../methods/generative-world-models.md
   - ../overview/e2e-autonomous-driving-top10-algorithms.md
   - ./paper-diffusiondrive.md
   - ./paper-x-foresight.md
   - ../concepts/functional-taxonomy-world-models.md
-sources:
-  - ../../sources/papers/foredrive_arxiv_2609_26299.md
-summary: "ForeDrive（arXiv:2609.26299）：以 JEPA 式多时域未来潜变量指导 DiT 轨迹规划，用非对称梯度路由缓解预测与规划目标冲突；报告 NAVSIM v1 89.9 PDMS、v2 90.0 one-stage EPDMS，尚未找到官方代码或权重。"
+institutions:
+  - hust
+  - tongji
 ---
 
 # ForeDrive：让潜在未来直接服务自动驾驶规划
 
 **一句话定义：ForeDrive 用 JEPA 式世界模型预测多时域未来潜表征，再以当前观测为主证据将其接入 DiT 轨迹规划，而不是生成未来 RGB 视频。**
+
+## 一句话定义
+
+**ForeDrive：让潜在未来直接服务自动驾驶规划**：ForeDrive（arXiv:2609.26299）：以 JEPA 式多时域未来潜变量指导 DiT 轨迹规划，用非对称梯度路由缓解预测与规划目标冲突；报告 NAVSIM v1 89.9 PDMS、v2 90.0 one-stage EPDMS，尚未找到官方代码或权重。
 
 ## 英文缩写速查
 
@@ -36,6 +44,31 @@ summary: "ForeDrive（arXiv:2609.26299）：以 JEPA 式多时域未来潜变量
 ## 为什么重要
 
 许多世界模型优化「能否预测未来」，再把预测用于预训练或辅助损失；但预测准确不保证对规划有用。ForeDrive 把未来视觉与自车状态潜变量直接送入轨迹生成器，同时通过当前优先融合避免预测未来压过可靠的当前观测，并将规划梯度与预测器更新路径隔离。它因此连接了[潜空间世界模型](../methods/generative-world-models.md)与[生成式轨迹规划](./paper-diffusiondrive.md)，但不是像素级驾驶视频生成系统。
+
+## 核心机制
+
+ForeDrive（arXiv:2609.26299）：以 JEPA 式多时域未来潜变量指导 DiT 轨迹规划，用非对称梯度路由缓解预测与规划目标冲突；报告 NAVSIM v1 89.9 PDMS、v2 90.0 one-stage EPDMS，尚未找到官方代码或权重。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践
+
+| 事项 | 论文给出的信息 / 实践边界 |
+|------|--------------------------|
+| 训练栈 | Python 3.9、PyTorch 2.4、PyTorch Lightning 2.2、CUDA 12.1；32×H20、4 节点 DDP、BF16 |
+| 数据与评测 | 使用 NAVSIM navtrain latent cache、OpenScene v1.1；按官方 PDMS / one-stage EPDMS 协议 |
+| 推理输入 | 当前前视相机图像与自车状态；未来图像不进入推理 |
+| 部署证据 | 单卡 H20 离线前向计时与 benchmark；未见真车闭环部署报告 |
+| 开源入口 | 截至 2026-10-05 未找到官方项目页、公开代码仓库、checkpoint 或独立数据包 |
+| 源码运行时序图 | **不适用**：未找到官方可运行实现，不能编造调用链 |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 核心信息
 
@@ -125,17 +158,6 @@ flowchart LR
 | [Drive-JEPA / LAW 等](../methods/generative-world-models.md) | 既有预测 latent 多用于预训练或辅助监督 | ForeDrive 将未来 latent 明确接入轨迹生成器，并通过非对称优化耦合预测与规划 |
 | [X-Foresight](./paper-x-foresight.md) | 驾驶 VLA 内嵌预测式世界模型 | 可对照未来预测进入动作/规划的接口；模型与协议不同 |
 
-## 工程实践
-
-| 事项 | 论文给出的信息 / 实践边界 |
-|------|--------------------------|
-| 训练栈 | Python 3.9、PyTorch 2.4、PyTorch Lightning 2.2、CUDA 12.1；32×H20、4 节点 DDP、BF16 |
-| 数据与评测 | 使用 NAVSIM navtrain latent cache、OpenScene v1.1；按官方 PDMS / one-stage EPDMS 协议 |
-| 推理输入 | 当前前视相机图像与自车状态；未来图像不进入推理 |
-| 部署证据 | 单卡 H20 离线前向计时与 benchmark；未见真车闭环部署报告 |
-| 开源入口 | 截至 2026-10-05 未找到官方项目页、公开代码仓库、checkpoint 或独立数据包 |
-| 源码运行时序图 | **不适用**：未找到官方可运行实现，不能编造调用链 |
-
 ## 局限与风险
 
 - **训练成本高：** 论文报告 32 张 H20；常见单卡工作站无法直接照论文配置复现实验。
@@ -157,3 +179,9 @@ flowchart LR
 - [ForeDrive arXiv v2 HTML](https://arxiv.org/html/2609.26299v2) — 方法、消融、性能与补充材料
 - [ForeDrive arXiv 摘要页](https://arxiv.org/abs/2609.26299) — 论文元信息与摘要
 - [ForeDrive 来源摘录](../../sources/papers/foredrive_arxiv_2609_26299.md) — 入库摘录与开放状态核查
+
+## 继续阅读
+
+- [generative-world-models](../methods/generative-world-models.md)
+- [e2e-autonomous-driving-top10-algorithms](../overview/e2e-autonomous-driving-top10-algorithms.md)
+- [paper-diffusiondrive](./paper-diffusiondrive.md)

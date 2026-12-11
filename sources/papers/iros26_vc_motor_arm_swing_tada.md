@@ -1,4 +1,6 @@
 # Dynamic Humanoid Arm-Swing Motion via Trajectory Optimization Leveraging Speed–Torque Mode Switching of a Variable Chain Motor（IROS 2026）
+- **核对范围：** 已抓取并通读一手项目/官方文档网页正文（https://hit4752.github.io/projects/202609_iros26-arm-swing/），核对主要主张、系统组成与公开说明。
+- **通读：** 已完成
 
 - **标题：** Dynamic Humanoid Arm-Swing Motion via Trajectory Optimization Leveraging Speed–Torque Mode Switching of a Variable Chain Motor
 - **类型：** paper（会议）

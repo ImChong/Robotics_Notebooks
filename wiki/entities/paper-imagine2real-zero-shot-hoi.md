@@ -1,10 +1,30 @@
 ---
 type: entity
-tags: [paper, loco-manip-contact-survey, humanoid, loco-manipulation, hoi, generative-models, video-generation, zero-shot, behavior-foundation-model, sparse-keypoints, motion-tracking, mocap, zju, shanghai-ai-lab, cuhk]
+tags:
+  - paper
+  - loco-manip-contact-survey
+  - humanoid
+  - loco-manipulation
+  - hoi
+  - generative-models
+  - video-generation
+  - zero-shot
+  - behavior-foundation-model
+  - sparse-keypoints
+  - motion-tracking
+  - mocap
+  - zju
+  - shanghai-ai-lab
+  - cuhk
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2605.22272"
 venue: "2026 · arXiv"
+summary: "Imagine2Real（arXiv:2605.22272，ZJU / Shanghai AI Lab / CUHK）将 zero-shot humanoid-object interaction 写成 video-to-4D-points-to-real：给定初始图像与文本，用 Seedance 2.0 Fast 生成交互视频，SAM3 + SpaTrackerV2 提取机器人基座/双手/物体统一 4D 点轨迹，再用 BFM latent-space Keypoints Tracker 和 Interaction Adaptor 执行；训练用 68.5h 全身运动、8.86h loco-manip、0.43h HOI 数据，mocap 系统内实现真实 G1 零样本搬箱、推箱和语义交互。"
+original: ../../sources/papers/imagine2real_arxiv_2605_22272.md
+sources:
+  - ../../sources/papers/imagine2real_arxiv_2605_22272.md
+  - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
 related:
   - ../overview/loco-manip-contact-technology-map.md
   - ../overview/loco-manip-contact-category-03-generative-data.md
@@ -15,10 +35,6 @@ related:
   - ./paper-loco-manip-03-genhoi.md
   - ./paper-behavior-foundation-model-humanoid.md
   - ./paper-humanoid-dart.md
-sources:
-  - ../../sources/papers/imagine2real_arxiv_2605_22272.md
-  - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
-summary: "Imagine2Real（arXiv:2605.22272，ZJU / Shanghai AI Lab / CUHK）将 zero-shot humanoid-object interaction 写成 video-to-4D-points-to-real：给定初始图像与文本，用 Seedance 2.0 Fast 生成交互视频，SAM3 + SpaTrackerV2 提取机器人基座/双手/物体统一 4D 点轨迹，再用 BFM latent-space Keypoints Tracker 和 Interaction Adaptor 执行；训练用 68.5h 全身运动、8.86h loco-manip、0.43h HOI 数据，mocap 系统内实现真实 G1 零样本搬箱、推箱和语义交互。"
 ---
 
 # Imagine2Real
@@ -137,6 +153,10 @@ BFM backbone 主要来自非交互运动，缺少抓/推物体的细节。Stage 
 | 频率 | physics 250 Hz；PD 50 Hz；Keypoints Tracker / Adaptor 10 Hz |
 | 开源状态 | 论文称 anonymized source code and pretrained checkpoints 在 supplementary material；未发现公开 GitHub/项目页 |
 | 源码运行时序图 | **不适用**：没有公开可访问的官方可运行仓库或 README 入口 |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 实验与评测
 

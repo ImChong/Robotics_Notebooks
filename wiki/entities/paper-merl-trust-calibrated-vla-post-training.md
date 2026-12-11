@@ -1,11 +1,15 @@
 ---
 type: entity
+project_id: merl-trust-calibrated-vla
 tags: [paper, vla, reinforcement-learning, model-based-rl, world-model, post-training, imagination, sysu, shanghai-ai-lab]
 status: complete
-updated: 2026-11-12
-project_id: merl-trust-calibrated-vla
+updated: 2026-12-10
 arxiv: "2610.16517"
+summary: "MERL（arXiv:2610.16517）：信任校准的 VLA 后训练框架，在线更新的想象器（世界模型加奖励代理头）与策略交替训练，阶段级可靠度控制想象比例与视野，块级信任控制回放与权重；LIBERO-PRO 平均成功率 79.7%，真机为固定示范离线精修（2 任务 80.0%）。"
 original: ../../sources/papers/merl_arxiv_2610_16517.md
+sources:
+  - ../../sources/papers/merl_arxiv_2610_16517.md
+  - ../../sources/raw/wechat_senlanke_manipulation_33_papers_2026-10-12_16.md
 related:
   - ../methods/vla.md
   - ../methods/model-based-rl.md
@@ -19,10 +23,6 @@ related:
   - ./paper-rcl-2602-13977-wovr-world-models-as-reliable-simulators-for-pos.md
   - ./paper-sa-2511-09515-wmpo-world-model-based-policy-optimization-for-v.md
   - ./paper-sa-2509-19080-world4rl-diffusion-world-models-for-policy-refin.md
-sources:
-  - ../../sources/papers/merl_arxiv_2610_16517.md
-  - ../../sources/raw/wechat_senlanke_manipulation_33_papers_2026-10-12_16.md
-summary: "MERL（arXiv:2610.16517）：信任校准的 VLA 后训练框架，在线更新的想象器（世界模型加奖励代理头）与策略交替训练，阶段级可靠度控制想象比例与视野，块级信任控制回放与权重；LIBERO-PRO 平均成功率 79.7%，真机为固定示范离线精修（2 任务 80.0%）。"
 ---
 
 # MERL：信任校准的 VLA 后训练
@@ -91,6 +91,10 @@ flowchart TD
 - **预算与算力：** 每阶段后每个在线方法累计 6s 条真实轨迹，转移数上限 ≤3072s；想象 rollout 不计入真实交互预算（C.4）。单节点 4×H100，3 卡策略、1 卡模拟器，100 阶段在线运行约 35 小时（C.5）。
 - **关键超参（A.3）：** ρmin=0.05、ρmax=0.95、hmin=C、hmax=4C；κ 与代理损失权重 λq 做 {0.5,1,2}× 一次一变，Avg. SR/AUC 至多变动 1.4/1.6（D.5）。
 - **真机（附录 E）：** AgileX PiPER X 单臂，固定全局 RGB 相机；Block-to-Box 与 Lid-to-Pot 各 50 条示范，全部方法只用这批固定示范在服务器上离线精修，再部署做闭环推理评测，每任务 20 次试验。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 主要结果
 

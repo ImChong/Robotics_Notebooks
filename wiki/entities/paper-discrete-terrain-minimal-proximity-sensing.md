@@ -2,10 +2,13 @@
 type: entity
 tags: [quadruped, anymal, reinforcement-learning, perceptive-locomotion, minimal-sensing, sim2real, eth, isaac-gym]
 status: complete
-summary: "ETH RSL：ANYmal-D 足底 4×4 ToF 接近传感器 + LSTM-PPO，无相机/LiDAR 即可在踏石、沟与平衡木等离散地形自主搜索落脚并稳定穿越。"
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2606.31912"
 venue: "arXiv 2026"
+summary: "ETH RSL：ANYmal-D 足底 4×4 ToF 接近传感器 + LSTM-PPO，无相机/LiDAR 即可在踏石、沟与平衡木等离散地形自主搜索落脚并稳定穿越。"
+original: ../../sources/papers/discrete_terrain_minimal_proximity_sensing_arxiv_2606_31912.md
+sources:
+  - ../../sources/papers/discrete_terrain_minimal_proximity_sensing_arxiv_2606_31912.md
 related:
   - ../entities/anymal.md
   - ../entities/quadruped-robot.md
@@ -19,13 +22,15 @@ related:
   - ../concepts/domain-randomization.md
   - ../tasks/locomotion.md
   - ../tasks/stair-obstacle-perceptive-locomotion.md
-sources:
-  - ../../sources/papers/discrete_terrain_minimal_proximity_sensing_arxiv_2606_31912.md
 ---
 
 # Learning Locomotion on Discrete Terrain via Minimal Proximity Sensing
 
 **一句话定义**：在四足 **足底** 嵌入 **低成本红外 ToF 接近传感器**，把 **接触前（pre-contact）** 的局部几何读数直接作为 RL 观测，使机器人在 **踏石、碎石、沟与平衡木** 等离散地形上 **自主搜索与安全落脚**，**无需相机、LiDAR 或高程图重建栈**。
+
+## 一句话定义
+
+**Learning Locomotion on Discrete Terrain via Minimal Proximity Sensing**：ETH RSL：ANYmal-D 足底 4×4 ToF 接近传感器 + LSTM-PPO，无相机/LiDAR 即可在踏石、沟与平衡木等离散地形自主搜索落脚并稳定穿越。
 
 ## 英文缩写速查
 
@@ -47,6 +52,22 @@ sources:
 - **接触前而非触地后**：相对压力/接触开关，ToF 在 **摆动相** 即可探测沟缘、踏石顶面与侧壁，支撑 **动态落脚选择与间隙穿越**。
 - **仿真友好、迁移可标定**：射线投射比高频接触力更易稳定建模；论文对 **噪声、缺失、20–60 ms 延迟** 做实测并注入训练，实机 **0.52 m/s** 级踏石/沟穿越验证 **sim2real 闭环**。
 - **与重型感知栈正交**：可与机载 LiDAR/深度 **互补** 或作为 **低功耗备选**，适合算力/带宽受限或遮挡严重的场景。
+
+## 核心机制
+
+ETH RSL：ANYmal-D 足底 4×4 ToF 接近传感器 + LSTM-PPO，无相机/LiDAR 即可在踏石、沟与平衡木等离散地形自主搜索落脚并稳定穿越。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 核心信息
 
@@ -140,13 +161,6 @@ flowchart LR
 - **不等于替代 LiDAR 建图**：任务聚焦 **近场落脚**；长程路径规划不在此文范围。
 - **材质与维护**：强吸收/镜面地面、足端泥污堵塞会导致 ToF 失效；论文讨论 **红外透明护罩/自清洁** 为后续方向。
 
-## 参考来源
-
-- [discrete_terrain_minimal_proximity_sensing_arxiv_2606_31912.md](../../sources/papers/discrete_terrain_minimal_proximity_sensing_arxiv_2606_31912.md)
-- Fan et al., *Learning Locomotion on Discrete Terrain via Minimal Proximity Sensing*, [arXiv:2606.31912](https://arxiv.org/abs/2606.31912)
-- 项目页：<https://sites.google.com/view/foot-tof/home>
-- 演示视频：<https://www.youtube.com/watch?v=K7_acxnVrdI>
-
 ## 关联页面
 
 - [ANYmal](./anymal.md)
@@ -156,6 +170,13 @@ flowchart LR
 - [Locomotion](../tasks/locomotion.md)
 - [Sim2Real](../concepts/sim2real.md)
 - [Extreme Parkour](./extreme-parkour.md)
+
+## 参考来源
+
+- [discrete_terrain_minimal_proximity_sensing_arxiv_2606_31912.md](../../sources/papers/discrete_terrain_minimal_proximity_sensing_arxiv_2606_31912.md)
+- Fan et al., *Learning Locomotion on Discrete Terrain via Minimal Proximity Sensing*, [arXiv:2606.31912](https://arxiv.org/abs/2606.31912)
+- 项目页：<https://sites.google.com/view/foot-tof/home>
+- 演示视频：<https://www.youtube.com/watch?v=K7_acxnVrdI>
 
 ## 推荐继续阅读
 

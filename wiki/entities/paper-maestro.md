@@ -1,17 +1,14 @@
 ---
 type: entity
 project_id: maestro
-tags:
-  - paper
-  - vla
-  - llm-agent
-  - code-as-policies
-  - manipulation
-  - upenn
+tags: [paper, vla, llm-agent, code-as-policies, manipulation, upenn]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2511.00917"
+summary: "MAESTRO（arXiv:2511.00917，UPenn）：VLM 编程智能体在闭环中写代码编排感知、几何、控制、VLA 与图像编辑工具，真机桌面 7 任务中 6 项进度均值高于 π0 / π0.5（每任务 5 次试验）。"
 original: ../../sources/papers/maestro_arxiv_2511_00917.md
+sources:
+  - ../../sources/papers/maestro_arxiv_2511_00917.md
 related:
   - ../methods/vla.md
   - ../concepts/llm-robotics-control-interfaces.md
@@ -23,9 +20,6 @@ related:
   - ./paper-pi0.md
   - ./droid-policy-learning.md
   - ./curobo.md
-sources:
-  - ../../sources/papers/maestro_arxiv_2511_00917.md
-summary: "MAESTRO（arXiv:2511.00917，UPenn）：VLM 编程智能体在闭环中写代码编排感知、几何、控制、VLA 与图像编辑工具，真机桌面 7 任务中 6 项进度均值高于 π0 / π0.5（每任务 5 次试验）。"
 ---
 
 # MAESTRO（arXiv:2511.00917）
@@ -82,6 +76,23 @@ flowchart TD
 - **评测协议：** 5 次试验 / 任务，由 STAR-Gen 扰动生成并对所有方法固定；设任务时限；按附录 B 子步骤给进度分。叠毛巾任务的评分细则按试验动态调整（附录 B-2）。
 - **基线实现：** Gemini Robotics Agent 是作者按 Gemini Robotics 技术报告自行实现的 CaP 基线，工具较少（IV-B、表 I）；π0 用 π0-FAST-DROID，π0.5 用 π0.5-DROID（IV-B）。
 - **未公开信息：** 论文与本次读到的内容均未给出代码仓库地址，只有项目页 maestro-robot.github.io（未读）。
+
+### 源码运行时序图
+
+官方仓库 `penn-pal-lab/maestro` 提供基准运行与评测脚本 `maestro/runner.py`、`droid/misc/server_interface.py` 与 `servers/curobo_server/server.py`（检出入口符号 `Replan, FirstStepPlan, ServerInterface`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as maestro/runner.py
+    participant HARN as droid/misc/server_interface.py
+    participant AGT as servers/curobo_server/server.py
+    participant MET as numpy
+    RUN->>HARN: Load benchmark manifest and task suite via format_floats
+    HARN->>AGT: Dispatch task observation and query Replan
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
 
 ## 评测证据与清单说法的对比核对
 

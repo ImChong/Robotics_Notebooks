@@ -3,24 +3,29 @@ type: entity
 project_id: interaction-latents-as-actions
 tags: [paper, manipulation, tactile, contact-rich-manipulation, flow-matching]
 status: complete
-updated: 2026-10-14
+updated: 2026-12-10
 arxiv: "2610.18855"
-project: https://mrsecant.github.io/ILA/
+project: "https://mrsecant.github.io/ILA/"
 summary: "ILA 将运动、接触与施力演化联合编码为可解码的交互潜变量动作，在四项真机接触丰富操作任务中，相较触觉条件直接动作基线提高 21.0–36.5 个百分点。"
+original: ../../sources/papers/ila_arxiv_2610_18855.md
+sources:
+  - ../../sources/papers/ila_arxiv_2610_18855.md
+  - ../../sources/sites/ila-project.md
 related:
   - ../concepts/contact-rich-manipulation.md
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ./paper-sa-2603-15257-hapticvla-contact-rich-manipulation-via-vision-l.md
   - ./paper-n0-twam.md
-sources:
-  - ../../sources/papers/ila_arxiv_2610_18855.md
-  - ../../sources/sites/ila-project.md
 ---
 
 # ILA：把交互潜变量作为接触丰富操作的动作
 
 **Interaction Latents as Actions（ILA）** 将运动、触觉接触和施力演化共同编码成策略的动作单元，并用共享解码器把生成的潜变量还原为可执行机器人动作。
+
+## 一句话定义
+
+**ILA：把交互潜变量作为接触丰富操作的动作**：ILA 将运动、接触与施力演化联合编码为可解码的交互潜变量动作，在四项真机接触丰富操作任务中，相较触觉条件直接动作基线提高 21.0–36.5 个百分点。
 
 ## 英文缩写速查
 
@@ -74,6 +79,17 @@ flowchart TD
 
 图依据：论文 §3.1–3.3 / Fig.2
 
+## 工程实践
+
+- **先检验动作表示：** 对插入、拧紧等任务，记录末端轨迹、触觉/力变化和任务结果，判断接触阶段是否需要成为策略输出的显式目标。
+- **检查解码可执行性：** 验证生成潜变量经共享解码器后是否满足控制频率、力限幅和碰撞约束。
+- **区分传感输入和动作目标：** 做“触觉仅作输入”与“交互潜变量作目标”的消融，才能识别表示本身的贡献。
+- **源码状态：** 项目页没有公开仓库链接，源码运行时序图不适用；公开实现后再补充可执行入口。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 方法
 
 1. **联合编码交互。** 用视觉条件下的动作–触觉联合重建学习潜变量，目标包含运动、接触演化和力施加。
@@ -104,13 +120,6 @@ flowchart TD
 | [Contact-Rich Manipulation](../concepts/contact-rich-manipulation.md) | ILA 将接触过程作为动作目标编码，是对接触丰富任务表示与策略训练的一种实现路线 |
 | [HapticVLA](./paper-sa-2603-15257-hapticvla-contact-rich-manipulation-via-vision-l.md) | HapticVLA 侧重触觉条件的接触操作策略；ILA 进一步将运动、接触和力的演化作为可生成动作单元 |
 | [N0-TWAM](./paper-n0-twam.md) | N0-TWAM 将触觉纳入世界–动作模型；ILA 关注潜在动作表示及专家引导离线改进 |
-
-## 工程实践
-
-- **先检验动作表示：** 对插入、拧紧等任务，记录末端轨迹、触觉/力变化和任务结果，判断接触阶段是否需要成为策略输出的显式目标。
-- **检查解码可执行性：** 验证生成潜变量经共享解码器后是否满足控制频率、力限幅和碰撞约束。
-- **区分传感输入和动作目标：** 做“触觉仅作输入”与“交互潜变量作目标”的消融，才能识别表示本身的贡献。
-- **源码状态：** 项目页没有公开仓库链接，源码运行时序图不适用；公开实现后再补充可执行入口。
 
 ## 局限与风险
 

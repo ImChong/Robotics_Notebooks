@@ -1,12 +1,16 @@
 ---
 type: entity
 project_id: eva-self-improving-embodied-agents
-project: https://roboprobe.org/blog/self-improving-embodied-agents/
-venue: "RoboProbe 官网综述 (2026-11)"
 tags: [embodied-ai, sim2real, tsinghua, pku, hkust-gz, adelaide]
 status: complete
-updated: 2026-12-02
+updated: 2026-12-10
+venue: "RoboProbe 官网综述 (2026-11)"
+project: "https://roboprobe.org/blog/self-improving-embodied-agents/"
 summary: "EVA 是一套从虚拟智能体走向真机的综述框架：先离线扩展仿真并验证冷启动，再把真机经验反馈给仿真和智能体；论文不宣称已跑通全闭环。"
+original: ../../sources/papers/eva_self_improving_embodied_agents.md
+sources:
+  - ../../sources/papers/eva_self_improving_embodied_agents.md
+  - ../../sources/sites/roboprobe-eva.md
 related:
   - ../methods/robot-agent-harness.md
   - ../methods/sim2real-transfer-workflow.md
@@ -14,11 +18,6 @@ related:
   - ./paper-real2worlds2real.md
   - ./paper-levels-of-embodied-intelligence.md
   - ./paper-roboevo2-2611-34675.md
-sources:
-  - ../../sources/papers/eva_self_improving_embodied_agents.md
-  - ../../sources/sites/roboprobe-eva.md
-original:
-  - ../../sources/papers/eva_self_improving_embodied_agents.md
 ---
 
 # Self-Improving Embodied Agents: Making the Leap from Virtual to Real Worlds｜自我改进的具身智能体：从虚拟走向现实
@@ -67,6 +66,19 @@ flowchart LR
   change -.-> improve["严格 RSI 另需验证改进器更新"]
 ```
 
+## 工程实践
+
+| 项目 | 建议 |
+| --- | --- |
+| 执行接口 | 把模型推理与实时控制分开；记录观测到动作的时延、动作取消、人工接管和恢复成本 |
+| 验收指标 | 报告轨迹用时、失败类型、真实成功率、换布局泛化与安全停止，不能只看一个总分 |
+| 源码运行时序图 | **不适用**：该文为综述；官方博客没有完整 EVA 实现入口。组织名下的 RoboDojo harness 不能代替两阶段流程 |
+| 代码、数据与权重 | [官方入口核验](../../sources/sites/roboprobe-eva.md)；截至 2026-12-01 未见该综述的整套运行资源 |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 评测证据与对比
 
 | 证据 | 能说明什么 | 不能说明什么 |
@@ -82,15 +94,6 @@ EVA 的用途是定义下一步该补什么证据，而不是为某个已部署�
 - 先用同一任务和观测/动作接口跑虚实成对试验；区分视觉近似、动力学近似和任务结果一致性。
 - 留出没参与修改的新任务，同时保留旧任务回归集；用实测成功与失败判据替代模型自报。
 - 若主张严格 RSI，比较更新后的改进器和冻结改进器，匹配真机时长、模型调用与人工复位预算。
-
-## 工程实践
-
-| 项目 | 建议 |
-| --- | --- |
-| 执行接口 | 把模型推理与实时控制分开；记录观测到动作的时延、动作取消、人工接管和恢复成本 |
-| 验收指标 | 报告轨迹用时、失败类型、真实成功率、换布局泛化与安全停止，不能只看一个总分 |
-| 源码运行时序图 | **不适用**：该文为综述；官方博客没有完整 EVA 实现入口。组织名下的 RoboDojo harness 不能代替两阶段流程 |
-| 代码、数据与权重 | [官方入口核验](../../sources/sites/roboprobe-eva.md)；截至 2026-12-01 未见该综述的整套运行资源 |
 
 ## 局限与风险
 

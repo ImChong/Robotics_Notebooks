@@ -1,11 +1,15 @@
 ---
 type: entity
+project_id: kinogen
 tags: [paper, humanoid, loco-manipulation, video-generation, motion-reference, reference-generation, dexterous-hand, unitree-g1, cornell]
 status: complete
-updated: 2026-10-15
-project_id: kinogen
+updated: 2026-12-10
 arxiv: "2610.20552"
-project: https://kinogen-humanoid.github.io/
+project: "https://kinogen-humanoid.github.io/"
+summary: "KinoGen（arXiv:2610.20552）：以校准渲染约束视频生成，再把机器人与物体模型拟合到两视角视频上，直接得到构型空间内的移动操作参考；关键帧可编辑；G1 真机跟踪；项目页标注代码即将发布（待发布）。"
+original: ../../sources/papers/kinogen_arxiv_2610_20552.md
+sources:
+  - ../../sources/papers/kinogen_arxiv_2610_20552.md
 related:
   - ../methods/mimic-video.md
   - ../concepts/video-as-simulation.md
@@ -13,9 +17,6 @@ related:
   - ../methods/beyondmimic.md
   - ./nvidia-sonic.md
   - ../tasks/loco-manipulation.md
-sources:
-  - ../../sources/papers/kinogen_arxiv_2610_20552.md
-summary: "KinoGen（arXiv:2610.20552）：以校准渲染约束视频生成，再把机器人与物体模型拟合到两视角视频上，直接得到构型空间内的移动操作参考；关键帧可编辑；G1 真机跟踪；项目页标注代码即将发布（待发布）。"
 ---
 
 # KinoGen：基于运动学约束视频生成的人形移动操作参考
@@ -41,15 +42,6 @@ summary: "KinoGen（arXiv:2610.20552）：以校准渲染约束视频生成，�
 - **参考获取是移动操作的瓶颈：** 人类示教需要重建与重定向，遥操作成本高，纯生成视频又无法满足目标位姿等度量要求。
 - **约束生成比后处理更可靠：** 直接用渲染条件约束视频，再做拟合，能减少脚滑、穿透和接触丢失，比只做插值的参考更接近真实交互。
 - **可定制：** 关键帧编辑后重新生成周边动作，让同一任务可以指定新的物体目标位姿，对数据扩增有实用价值。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 康奈尔大学（Cornell University）；Multiply Labs |
-| **平台** | Unitree G1 + 双 OYMotion ROHand（6-DoF 灵巧手）；仿真 Isaac Sim |
-| **数据 / 任务** | 8 个移动操作任务（坐凳、跪地取物、拖地、搬箱上架、抬篮/椅/哑铃/篮球）；视频生成器生成的两视角交互视频 |
-| **开源** | **待发布**（截至 2026-10-15）：项目页 Code 标注 "Code coming soon"，无代码链接 |
 
 ## 核心原理
 
@@ -88,6 +80,19 @@ flowchart LR
 | 关键帧编辑 | 目标位姿约束优先通过关键帧修改而不是后处理插值 |
 | 源码运行时序图 | **不适用**（项目页标注代码待发布，截至 2026-10-15 无可运行官方代码） |
 | 开源状态 | 待发布（2026-10-15 核查：项目页 "Code coming soon"，无仓库链接） |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 康奈尔大学（Cornell University）；Multiply Labs |
+| **平台** | Unitree G1 + 双 OYMotion ROHand（6-DoF 灵巧手）；仿真 Isaac Sim |
+| **数据 / 任务** | 8 个移动操作任务（坐凳、跪地取物、拖地、搬箱上架、抬篮/椅/哑铃/篮球）；视频生成器生成的两视角交互视频 |
+| **开源** | **待发布**（截至 2026-10-15）：项目页 Code 标注 "Code coming soon"，无代码链接 |
 
 ## 实验与评测
 

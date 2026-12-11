@@ -2,16 +2,17 @@
 type: entity
 tags: [paper, vla, safety, sim2real, humanoid]
 status: complete
-updated: 2026-09-26
+updated: 2026-12-10
 arxiv: "2609.28984"
+summary: "CrossSafe（arXiv:2609.28984）：形态感知潜空间安全过滤；仿真留一机型测迁移；需同时看碰撞率与任务成功率。"
+original: ../../sources/papers/crosssafe_arxiv_2609_28984.md
+sources:
+  - ../../sources/papers/crosssafe_arxiv_2609_28984.md
+  - ../../sources/blogs/wechat_embodied_station_12_papers_research_checklist_2026-09-26.md
 related:
   - ../overview/embodied-research-12-papers-technology-map.md
   - ../methods/vla.md
   - ../tasks/manipulation.md
-sources:
-  - ../../sources/papers/crosssafe_arxiv_2609_28984.md
-  - ../../sources/blogs/wechat_embodied_station_12_papers_research_checklist_2026-09-26.md
-summary: "CrossSafe（arXiv:2609.28984）：形态感知潜空间安全过滤；仿真留一机型测迁移；需同时看碰撞率与任务成功率。"
 ---
 
 # CrossSafe
@@ -61,6 +62,10 @@ flowchart TD
 
 图依据：论文 §IV-A~D（含 Eq.(2)–(10)）、§V-C 在线过滤 Eq.(11) / Fig.1
 
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
+
 ## 核心信息
 
 | 项 | 内容 |
@@ -74,10 +79,6 @@ flowchart TD
 
 - 指标与消融以 [公众号盘点](../../sources/blogs/wechat_embodied_station_12_papers_research_checklist_2026-09-26.md) 与 **原文 PDF** 为准；本页不复制整表。
 - 读复现前先核对：样本规模、是否仿真/真机、是否允许多次 attempt。
-
-## 源码运行时序图
-
-**不适用**（截至 2026-09-26 项目页未提供可运行官方代码仓库；见 [sources/papers/crosssafe_arxiv_2609_28984.md](../../sources/papers/crosssafe_arxiv_2609_28984.md)）。
 
 ## 结论
 
@@ -95,6 +96,14 @@ flowchart TD
 | [Control Barrier Function](../concepts/control-barrier-function.md) | 通常按机器人解析设计 $h(x)$；CrossSafe 在 **形态感知 latent** 中做 HJ 可达性分析，安全概念可迁移、同时显式条件化各机身形态与运动学 |
 | 共享末端动作空间的通才 VLA | 末端动作空间不刻画「安全依赖形态」——同一动作对一台机身安全、对另一台不安全；这正是 CrossSafe 要补的缺口 |
 | 单本体安全过滤 | 每台机器人单独训练；CrossSafe 共 5 本体（Piper、Franka-Panda、ARX-X5、UR5-WSG、Aloha-AgileX）× 5 任务，做 5 折留一本体评测：每折用其余 4 本体 × 5 任务联合训练，**零样本** 迁移到留出本体（依据 arXiv:2609.28984 摘要与 §V）、降低名义策略碰撞率，且训练本体越多泛化越好（摘要口径） |
+
+
+## 源码运行时序图
+
+**不适用**（截至 2026-09-26 项目页未提供可运行官方代码仓库；见 [sources/papers/crosssafe_arxiv_2609_28984.md](../../sources/papers/crosssafe_arxiv_2609_28984.md)）。
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 

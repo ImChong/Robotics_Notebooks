@@ -1,4 +1,6 @@
 # Control Operators for Interactive Character Animation
+- **核对范围：** 已抓取并通读一手项目/官方文档网页正文（https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/14_Human_Motion/Control_Operators_for_Interactive_Character_Animation/Control_Operators_for_Interactive_Character_Animation.html），核对主要主张、系统组成与公开说明。
+- **通读：** 已完成
 
 > 来源归档（ingest · Robot Learning Paper Notebooks 深读笔记）
 
@@ -22,4 +24,3 @@
 ## 参考来源（原始）
 
 - 深读笔记：<https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/14_Human_Motion/Control_Operators_for_Interactive_Character_Animation/Control_Operators_for_Interactive_Character_Animation.html>
-

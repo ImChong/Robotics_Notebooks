@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, humanoid, rl, motion-tracking, sim2real, onnx, empirical-study, unitree-g1, inria, mjlab]
 status: complete
-updated: 2026-11-10
+updated: 2026-12-10
 arxiv: "2607.19903"
-code: https://github.com/hucebot/yahmp
+code: "https://github.com/hucebot/yahmp"
+summary: "YAHMP（arXiv:2607.19903）：Inria/Lorraine/CNRS 开源的 Unitree G1 全身 GMT 消融框架（mjlab）；量化命令/历史/残差/驱动/手部力/Teacher–Student；nominal zero-shot 真机 + ONNX；论文代码 hucebot/yahmp，上游 fabio-amadio/yahmp。"
+original: ../../sources/papers/yahmp_arxiv_2607_19903.md
+sources:
+  - ../../sources/papers/yahmp_arxiv_2607_19903.md
+  - ../../sources/repos/yahmp.md
 related:
   - ./paper-twist2.md
   - ./paper-humanoidttt.md
@@ -15,10 +20,6 @@ related:
   - ../overview/humanoid-rl-motion-control-body-system-stack.md
   - ../queries/humanoid-motion-tracking-method-selection.md
   - ./paper-twist.md
-sources:
-  - ../../sources/papers/yahmp_arxiv_2607_19903.md
-  - ../../sources/repos/yahmp.md
-summary: "YAHMP（arXiv:2607.19903）：Inria/Lorraine/CNRS 开源的 Unitree G1 全身 GMT 消融框架（mjlab）；量化命令/历史/残差/驱动/手部力/Teacher–Student；nominal zero-shot 真机 + ONNX；论文代码 hucebot/yahmp，上游 fabio-amadio/yahmp。"
 ---
 
 # YAHMP：人形通用运动跟踪里什么真的重要？
@@ -46,16 +47,6 @@ summary: "YAHMP（arXiv:2607.19903）：Inria/Lorraine/CNRS 开源的 Unitree G1
 - **工程可跑：** 训练、评测、ONNX、MuJoCo 回放与 TWIST2 ONNX 对照脚本齐备，适合作为 G1 跟踪基线试验台（相对 [Extreme-RGMT](./paper-extreme-rgmt.md) 等未开源高动态方案）。
 - **真机读点清晰：** free-space 跟踪好 ≠ 手能撑住负载——手部力随机化几乎不伤仿真跟踪，却显著抬高真机持力；更硬 PD 在真机蹲姿会放大踝振荡。
 
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 法国国家信息与自动化研究所（INRIA）；联合 Université de Lorraine / CNRS（Nancy）；团队 HUCEBOT |
-| **平台** | Unitree G1，29 DoF；策略 50 Hz |
-| **数据** | 重定向 AMASS + OMOMO：训练 11,151 / 测试 1,024 |
-| **栈** | mjlab + MuJoCo；单卡 RTX 4090 ≈25 h / 20k iter（8192 envs） |
-| **开源** | **已开源**（Apache-2.0）：论文声明 [hucebot/yahmp](https://github.com/hucebot/yahmp)；开发上游 [fabio-amadio/yahmp](https://github.com/fabio-amadio/yahmp)（截至 2026-07-28 tip 领先 1 commit） |
-
 ## 核心原理
 
 ### 消融轴（相对 Nominal）
@@ -82,6 +73,62 @@ flowchart TB
   mocap --> cfg --> train --> eval
   train --> onnx --> real
 ```
+
+## 工程实践
+
+| 项 | 建议 |
+|----|------|
+| 搭试验台 | 优先 YAHMP nominal，再按表逐项改配置，避免一次改多个轴 |
+| 命令设计 | **保留参考关节速度**；不要指望历史编码器完全补回相位信息 |
+| 历史长度 | 默认 **10**；盲目加到 20 不一定更好 |
+| PD / action scale | 跟踪接近时优先看 **力矩峰值**（力学启发剖面）；真机蹲姿更硬 PD 易放大踝振荡 |
+| 交互任务 | 需要手持/推拉时打开 **hand-force randomization**（训练力 ≤20 N） |
+| Teacher–Student | 仅在有明确特权信息收益时再上；本设定增益有限 |
+| 部署 | 论文：笔记本直连、ROS 2 读状态、50 Hz 下发；**无**额外滤波/真机微调 |
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 法国国家信息与自动化研究所（INRIA）；联合 Université de Lorraine / CNRS（Nancy）；团队 HUCEBOT |
+| **平台** | Unitree G1，29 DoF；策略 50 Hz |
+| **数据** | 重定向 AMASS + OMOMO：训练 11,151 / 测试 1,024 |
+| **栈** | mjlab + MuJoCo；单卡 RTX 4090 ≈25 h / 20k iter（8192 envs） |
+| **开源** | **已开源**（Apache-2.0）：论文声明 [hucebot/yahmp](https://github.com/hucebot/yahmp)；开发上游 [fabio-amadio/yahmp](https://github.com/fabio-amadio/yahmp)（截至 2026-07-28 tip 领先 1 commit） |
+
+## 实验与评测
+
+- **仿真：** 1024 条 held-out 重定向动作；全变体 **100%** 不摔倒，主比跟踪误差与力矩。
+- **关键消融（Table II，相对 Nominal）：** 去掉参考关节速度 / 历史 → 误差明显上升；History-20 无一致收益；更硬 PD 抬高力矩峰值（全身 max **+13%**、上肢 **+41%**）。
+- **Nominal 绝对误差量级：** 基座位置 0.197 m、key-body 位置 0.044 m、关节角 0.377 rad、关节速度 1.69 rad/s（均值）。
+- **vs TWIST2（同数据重训）：** TWIST2 key-body 位置略优（0.039 vs 0.044 m，−10%）；YAHMP nominal 在基座/朝向/关节速度上更准（TWIST2 基座 +32–36%，关节速度 +81%）。
+- **真机：** nominal **zero-shot**；手部力随机化使 4 kg 肘偏角 **15.5°→6.6°**；Stiffer fixed-scale 可完成同动作，但蹲姿过渡后踝 pitch 振荡更大。
+
+## 结论
+
+**通用运动跟踪里，真正拉动精度的是少数设计选择；另一些选择主要改力矩或交互力，而不是跟踪误差。**
+
+1. **命令里要显式加参考关节速度** — 去掉后基座/关节误差明显变差；历史编码器补不回完整相位信息。
+2. **短历史有用，拉长不一定更好** — 无历史基座误差大增；\(H=10\) 够用，\(H=20\) 无一致收益。
+3. **残差动作略帮 key-body/关节，对基座混杂** — 不是主导因素。
+4. **更硬 PD 多半不值得** — 跟踪增益有限，却抬高力矩峰值（尤其上肢）；真机蹲姿还可能放大踝振荡。
+5. **Teacher–Student 相对标准 PPO 增益很小**，训练更贵。
+6. **手部力随机化**：仿真 free-space 跟踪几乎不变，但真机持力明显更好（4 kg 肘偏角约 **15.5°→6.6°**）。
+7. **部署**：nominal 可 **zero-shot** 上 G1（无真机微调）；同数据重训的 TWIST2 在 key-body 位置上略优，YAHMP 在基座/朝向/关节速度上更准。
+
+## 与其他工作对比
+
+| 对照 | 差异读法 |
+|------|----------|
+| [TWIST2](./paper-twist2.md) | 完整遥操作+采集栈；YAHMP 是 **GMT 设计消融试验台**，并用同数据重训 TWIST2 作外部基线 |
+| [Extreme-RGMT](./paper-extreme-rgmt.md) | 高动态 continual learning（PACE/STAR）；**未开源**；YAHMP 覆盖日常 GMT 因子与 ONNX 复现 |
+| [SONIC](./nvidia-sonic.md) / [BeyondMimic](../methods/beyondmimic.md) | 规模化或接触丰富方法贡献；YAHMP 贡献在 **可控消融协议** |
+| [DiffWBC](./paper-diffwbc.md) | G1 50 Hz 单步扩散式跟踪器，冻结权重后做测试时梯度 steering（仿真）；YAHMP 关注命令、历史、PD、残差动作等设计因子的受控消融 |
+
+## 相关研究
+
+- [MAPO：MoE 运动跟踪优化](./paper-mapo-motion-tracking.md)
+
 
 ## 源码运行时序图
 
@@ -116,48 +163,6 @@ sequenceDiagram
 - **最短复现路径：** `uv sync` → 放入运动资产 → `train` → `export_checkpoint_to_onnx` → `run_yahmp_onnx_mujoco`（或直接用仓库预置 `assets/models/g1_yahmp.onnx`）。
 - **对照 TWIST2：** 同目录 `run_twist2_onnx_mujoco` / `evaluate_*_success_parallel` + `plot_tracking_metrics_boxplot`。
 - **双仓选型：** 写引用 / 论文链接用 `hucebot/yahmp`；跟最新数据工具脚本优先 clone 上游 `fabio-amadio/yahmp`。
-
-## 工程实践
-
-| 项 | 建议 |
-|----|------|
-| 搭试验台 | 优先 YAHMP nominal，再按表逐项改配置，避免一次改多个轴 |
-| 命令设计 | **保留参考关节速度**；不要指望历史编码器完全补回相位信息 |
-| 历史长度 | 默认 **10**；盲目加到 20 不一定更好 |
-| PD / action scale | 跟踪接近时优先看 **力矩峰值**（力学启发剖面）；真机蹲姿更硬 PD 易放大踝振荡 |
-| 交互任务 | 需要手持/推拉时打开 **hand-force randomization**（训练力 ≤20 N） |
-| Teacher–Student | 仅在有明确特权信息收益时再上；本设定增益有限 |
-| 部署 | 论文：笔记本直连、ROS 2 读状态、50 Hz 下发；**无**额外滤波/真机微调 |
-
-## 实验与评测
-
-- **仿真：** 1024 条 held-out 重定向动作；全变体 **100%** 不摔倒，主比跟踪误差与力矩。
-- **关键消融（Table II，相对 Nominal）：** 去掉参考关节速度 / 历史 → 误差明显上升；History-20 无一致收益；更硬 PD 抬高力矩峰值（全身 max **+13%**、上肢 **+41%**）。
-- **Nominal 绝对误差量级：** 基座位置 0.197 m、key-body 位置 0.044 m、关节角 0.377 rad、关节速度 1.69 rad/s（均值）。
-- **vs TWIST2（同数据重训）：** TWIST2 key-body 位置略优（0.039 vs 0.044 m，−10%）；YAHMP nominal 在基座/朝向/关节速度上更准（TWIST2 基座 +32–36%，关节速度 +81%）。
-- **真机：** nominal **zero-shot**；手部力随机化使 4 kg 肘偏角 **15.5°→6.6°**；Stiffer fixed-scale 可完成同动作，但蹲姿过渡后踝 pitch 振荡更大。
-
-## 结论
-
-**通用运动跟踪里，真正拉动精度的是少数设计选择；另一些选择主要改力矩或交互力，而不是跟踪误差。**
-
-1. **命令里要显式加参考关节速度** — 去掉后基座/关节误差明显变差；历史编码器补不回完整相位信息。
-2. **短历史有用，拉长不一定更好** — 无历史基座误差大增；\(H=10\) 够用，\(H=20\) 无一致收益。
-3. **残差动作略帮 key-body/关节，对基座混杂** — 不是主导因素。
-4. **更硬 PD 多半不值得** — 跟踪增益有限，却抬高力矩峰值（尤其上肢）；真机蹲姿还可能放大踝振荡。
-5. **Teacher–Student 相对标准 PPO 增益很小**，训练更贵。
-6. **手部力随机化**：仿真 free-space 跟踪几乎不变，但真机持力明显更好（4 kg 肘偏角约 **15.5°→6.6°**）。
-7. **部署**：nominal 可 **zero-shot** 上 G1（无真机微调）；同数据重训的 TWIST2 在 key-body 位置上略优，YAHMP 在基座/朝向/关节速度上更准。
-
-## 与其他工作对比
-
-| 对照 | 差异读法 |
-|------|----------|
-| [TWIST2](./paper-twist2.md) | 完整遥操作+采集栈；YAHMP 是 **GMT 设计消融试验台**，并用同数据重训 TWIST2 作外部基线 |
-| [Extreme-RGMT](./paper-extreme-rgmt.md) | 高动态 continual learning（PACE/STAR）；**未开源**；YAHMP 覆盖日常 GMT 因子与 ONNX 复现 |
-| [SONIC](./nvidia-sonic.md) / [BeyondMimic](../methods/beyondmimic.md) | 规模化或接触丰富方法贡献；YAHMP 贡献在 **可控消融协议** |
-| [DiffWBC](./paper-diffwbc.md) | G1 50 Hz 单步扩散式跟踪器，冻结权重后做测试时梯度 steering（仿真）；YAHMP 关注命令、历史、PD、残差动作等设计因子的受控消融 |
-
 ## 局限与风险
 
 - **单机、单 nominal 邻域消融：** 交互效应与其他人形平台外推未覆盖。
@@ -195,7 +200,3 @@ sequenceDiagram
 - [mjlab 文档](https://mujocolab.github.io/mjlab/main/index.html)
 
 - 相关研究：[跨本体全身动作跟踪](./paper-mimicall.md)
-
-## 相关研究
-
-- [MAPO：MoE 运动跟踪优化](./paper-mapo-motion-tracking.md)

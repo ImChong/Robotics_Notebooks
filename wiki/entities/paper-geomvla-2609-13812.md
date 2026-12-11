@@ -1,20 +1,21 @@
 ---
 type: entity
+project_id: geomvla
 tags: [paper, vla, 3d-perception, manipulation, flow-matching, cmu, nvidia]
 status: complete
-updated: 2026-10-13
-project_id: geomvla
+updated: 2026-12-10
 arxiv: "2609.13812"
-project: https://ziyin-xiong.github.io/geomvla.io/
+project: "https://ziyin-xiong.github.io/geomvla.io/"
+summary: "GeomVLA（CMU/NVIDIA，arXiv:2609.13812）在机器人中心 3D 坐标系中提升 VLM 特征，以任务条件场景运动 token 引导 flow-matching 动作头；CALVIN ABC-D 4.624、RoboTwin2 Easy/Hard 78.6%/76.2%，但依赖相机标定，项目页所链模型仓库当前 404。"
+original: ../../sources/papers/geomvla_arxiv_2609_13812.md
+sources:
+  - ../../sources/papers/geomvla_arxiv_2609_13812.md
+  - ../../sources/sites/geomvla-project-page.md
 related:
   - ../methods/vla.md
   - ../concepts/3d-spatial-vqa.md
   - ../concepts/world-action-models.md
   - ../methods/diffusion-policy.md
-sources:
-  - ../../sources/papers/geomvla_arxiv_2609_13812.md
-  - ../../sources/sites/geomvla-project-page.md
-summary: "GeomVLA（CMU/NVIDIA，arXiv:2609.13812）在机器人中心 3D 坐标系中提升 VLM 特征，以任务条件场景运动 token 引导 flow-matching 动作头；CALVIN ABC-D 4.624、RoboTwin2 Easy/Hard 78.6%/76.2%，但依赖相机标定，项目页所链模型仓库当前 404。"
 ---
 
 # GeomVLA：在统一三维场景、运动与动作
@@ -35,17 +36,10 @@ summary: "GeomVLA（CMU/NVIDIA，arXiv:2609.13812）在机器人中心 3D 坐标
 | CALVIN | Composing Actions from Language and Vision | 语言条件桌面操作长程基准 |
 | ALOHA | A Low-cost Open-source Hardware System for Bimanual TeleOperation | 论文采用的双臂真机平台系列 |
 
-## 核心信息
+## 为什么重要
 
-| 项 | 内容 |
-|----|------|
-| **机构** | 卡内基梅隆大学；英伟达 |
-| **输入** | 多视角 RGB-D、自然语言指令、机器人本体状态 |
-| **共享空间** | 由深度与相机标定将 VLM 特征提升到机器人基座坐标系的 3D 场景表示 |
-| **运动中间量** | 任务条件的 3D Scene Trajectory Denoiser 预测未来场景点运动并产生 motion tokens |
-| **动作头** | 几何感知注意力条件化 3D flow-based action denoiser；提供笛卡尔动作与关节角变体 |
-| **视觉编码器** | 冻结 Florence-2 特征，经深度/相机几何提升至 3D |
-| **关键主张** | 在感知、运动中间表征与动作间维持 3D 几何一致性，比只加未来运动预测头更重要 |
+- **研究与工程定位：** GeomVLA（CMU/NVIDIA，arXiv:2609.13812）在机器人中心 3D 坐标系中提升 VLM 特征，以任务条件场景运动 token 引导 flow-matching 动作头；CALVIN ABC-D 4.624、RoboTwin2 Easy/Hard 78.6%/76.2%，但依赖相机标定，项目页所链模型仓库当前 404。
+- **知识网络作用：** 补充同类方法、系统边界与选型证据，支撑下游控制器或系统集成设计。
 
 ## 流程总览
 
@@ -63,6 +57,29 @@ flowchart LR
 
 要点在 `lift → act` 的几何对齐及运动 token 的条件作用：模型不要求先把未来点轨迹转换为可执行路径，而是让几何一致的中间运动表征影响动作块生成。
 
+## 工程实践与开源状态
+
+- **依赖项：** 深度质量、相机内外参及多视角到机器人基座的标定是方法输入的一部分；标定误差会污染 3D 特征与后续动作条件。
+- **代码状态：** 项目页的 Code 链接指向 `ziyin-xiong/GeomVLA`，但该 GitHub 地址在 **2026-10-13 返回 404**。因此当前没有可确认公开的模型实现、权重或数据集，不应把同账号下的 `geomvla.io` 网站源码当成模型仓库。
+- **源码运行时序图：** **不适用**（当前未核实存在可运行的官方模型仓库/入口）。
+- **论文边界：** 作者将规模化机器人预训练、跨本体数据和显式语言推理列为未覆盖或后续方向；该方法更准确地说是几何一致的视觉运动表征来辅助动作，而非通用 3D 规划器。
+
+### 源码运行时序图
+
+**不适用**：官方入口 https://github.com/ziyin-xiong/GeomVLA 经核查仅包含项目静态主页或占位说明，未提供可独立运行的训练/推理代码入口。
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 卡内基梅隆大学；英伟达 |
+| **输入** | 多视角 RGB-D、自然语言指令、机器人本体状态 |
+| **共享空间** | 由深度与相机标定将 VLM 特征提升到机器人基座坐标系的 3D 场景表示 |
+| **运动中间量** | 任务条件的 3D Scene Trajectory Denoiser 预测未来场景点运动并产生 motion tokens |
+| **动作头** | 几何感知注意力条件化 3D flow-based action denoiser；提供笛卡尔动作与关节角变体 |
+| **视觉编码器** | 冻结 Florence-2 特征，经深度/相机几何提升至 3D |
+| **关键主张** | 在感知、运动中间表征与动作间维持 3D 几何一致性，比只加未来运动预测头更重要 |
+
 ## 实验结果与消融
 
 | 评测 | 论文结果 | 读法 |
@@ -73,13 +90,6 @@ flowchart LR
 | 真机 ALOHA2，关节角版本 | GeomVLA-JA **59.4%**；匹配的 2D-JA **28.8%** | 8 项任务、每项 20 次评估；配置与论文设置绑定 |
 
 **真机采集与评测配置：** ALOHA2 双臂；两台 Azure Kinect DK 负责前/后视角，一台腕部 Intel RealSense D405；右侧 ViperX300S follower，WidowX250S leader 用于遥操作。最初 3 项任务各 50 条演示，其余各 20 条。跨平台复现时须先对齐视角、标定与动作空间，不能只照搬成功率数字。
-
-## 工程实践与开源状态
-
-- **依赖项：** 深度质量、相机内外参及多视角到机器人基座的标定是方法输入的一部分；标定误差会污染 3D 特征与后续动作条件。
-- **代码状态：** 项目页的 Code 链接指向 `ziyin-xiong/GeomVLA`，但该 GitHub 地址在 **2026-10-13 返回 404**。因此当前没有可确认公开的模型实现、权重或数据集，不应把同账号下的 `geomvla.io` 网站源码当成模型仓库。
-- **源码运行时序图：** **不适用**（当前未核实存在可运行的官方模型仓库/入口）。
-- **论文边界：** 作者将规模化机器人预训练、跨本体数据和显式语言推理列为未覆盖或后续方向；该方法更准确地说是几何一致的视觉运动表征来辅助动作，而非通用 3D 规划器。
 
 ## 与其他工作对比
 
@@ -101,10 +111,9 @@ flowchart LR
 4. **跨基准不横比成功率**：CALVIN 长程任务长度、RoboTwin2 成功率与真机任务完成率是不同指标和试验设置。
 5. **复现计划应预留源码可用性风险**：项目页所链模型仓库目前 404，训练脚本、权重、数据需等待官方入口恢复或另行联系作者确认。
 
-## 参考来源
+## 局限
 
-- [论文来源归档](../../sources/papers/geomvla_arxiv_2609_13812.md)
-- [项目页与开源核查](../../sources/sites/geomvla-project-page.md)
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 
@@ -114,6 +123,11 @@ flowchart LR
 - [Diffusion Policy 与流式动作生成](../methods/diffusion-policy.md)
 - [机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md)
 - [CALVIN](./calvin-benchmark.md) / [RoboTwin](./robotwin.md)
+
+## 参考来源
+
+- [论文来源归档](../../sources/papers/geomvla_arxiv_2609_13812.md)
+- [项目页与开源核查](../../sources/sites/geomvla-project-page.md)
 
 ## 推荐继续阅读
 

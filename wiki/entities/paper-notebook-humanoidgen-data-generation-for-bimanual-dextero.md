@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2507.00833"
+summary: "现有机器人数据集与仿真基准多面向机械臂平台；对装备双臂 + 灵巧手的人形，仿真任务与高质量演示明显匮乏。双手灵巧操作更复杂——需协调臂运动与手操作，自主采集难。HumanoidGen 是一个自动化任务创建与演示采集框架，利用原子灵巧操作与 LLM 推理生成关系约束。具体：基于原子操作为资产与灵巧手提供空间标注，再用 LLM 规划器依据物体可供性（affordance）与场景生成一串可执行的臂运动空间约束；并用蒙特卡洛树搜索（MCTS）变体增强 LLM 在长时程任务与标注不足下的推理。实验里新建一个含增强场景的基准评估数据质量，结果显示 2D 与 3D 扩散策略的性能可随生成数据规模提升。"
+original: ../../sources/papers/humanoid_pnb_humanoidgen.md
+sources:
+  - ../../sources/papers/humanoid_pnb_humanoidgen.md
 related:
   - ../overview/paper-notebook-category-11-simulation-benchmark.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_humanoidgen.md
-summary: "现有机器人数据集与仿真基准多面向机械臂平台；对装备双臂 + 灵巧手的人形，仿真任务与高质量演示明显匮乏。双手灵巧操作更复杂——需协调臂运动与手操作，自主采集难。HumanoidGen 是一个自动化任务创建与演示采集框架，利用原子灵巧操作与 LLM 推理生成关系约束。具体：基于原子操作为资产与灵巧手提供空间标注，再用 LLM 规划器依据物体可供性（affordance）与场景生成一串可执行的臂运动空间约束；并用蒙特卡洛树搜索（MCTS）变体增强 LLM 在长时程任务与标注不足下的推理。实验里新建一个含增强场景的基准评估数据质量，结果显示 2D 与 3D 扩散策略的性能可随生成数据规模提升。"
 ---
 
 # HumanoidGen
@@ -56,12 +57,6 @@ flowchart TD
 
 图依据：论文 §2（Fig. 1、Fig. 3）、§2.1 至 §2.3
 
-## 解决什么问题
-
-人形**双手灵巧操作**缺数据： - 现有数据/基准多为**单臂**； - 双手灵巧需**协调臂 + 手**，**自主采集难**； - 缺高质量演示来训策略。
-
-HumanoidGen 要：**自动**生成双手灵巧任务与高质量演示。
-
 ## 核心机制
 
 1. **人形双手灵巧数据生成框架**：自动任务创建 + 演示采集；
@@ -70,6 +65,18 @@ HumanoidGen 要：**自动**生成双手灵巧任务与高质量演示。
 4. **数据有效性**：新基准上 2D/3D 扩散策略随数据规模提升。
 
 方法拆解（深读笔记小节）：原子操作 + 空间标注；LLM 规划器生成空间约束链；MCTS 增强长时程推理；基准与结果；🧭 整体流程（mermaid）。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+人形**双手灵巧操作**缺数据： - 现有数据/基准多为**单臂**； - 双手灵巧需**协调臂 + 手**，**自主采集难**； - 缺高质量演示来训策略。
+
+HumanoidGen 要：**自动**生成双手灵巧任务与高质量演示。
 
 ## 核心信息
 
@@ -96,12 +103,26 @@ HumanoidGen 要：**自动**生成双手灵巧任务与高质量演示。
 - 适用边界是 **仿真内的任务创建与演示采集**；本页只支持「生成数据可训练策略」这一结论，不涉及真机迁移。
 - 定位上与 DexMimicGen 等数据生成工作同属「壮大人形操作数据」这条线，本页只给定性定位，未做跨方法定量对照。
 
+## Awesome Agentic Robots 导航补充
+
+- **论文入口：** [arXiv:2507.00833](https://arxiv.org/abs/2507.00833)。
+- **项目或官方发布入口：** [项目页](https://openhumanoidgen.github.io)。
+- **清单记录：** `survey_ax_2507_00833`；本次仅补充身份与链接，未重新通读或核验已有结论。
+
+## 与其他工作对比
+
+- 与 [paper-notebook-category-11-simulation-benchmark](../overview/paper-notebook-category-11-simulation-benchmark.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [机器人操作](../tasks/manipulation.md) — 延伸阅读，对照机器人操作任务。
 - [双臂操作](../tasks/bimanual-manipulation.md) — 延伸阅读，对照双臂协调任务。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-11-simulation-benchmark](../overview/paper-notebook-category-11-simulation-benchmark.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)
@@ -116,9 +137,3 @@ HumanoidGen 要：**自动**生成双手灵巧任务与高质量演示。
 ## 推荐继续阅读
 
 - [机器人论文阅读笔记：HumanoidGen](https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/11_Simulation_Benchmark/HumanoidGen__Data_Generation_for_Bimanual_Dexterous_Manipulation_via_LLM_Reasoning/HumanoidGen__Data_Generation_for_Bimanual_Dexterous_Manipulation_via_LLM_Reasoning.html)
-
-## Awesome Agentic Robots 导航补充
-
-- **论文入口：** [arXiv:2507.00833](https://arxiv.org/abs/2507.00833)。
-- **项目或官方发布入口：** [项目页](https://openhumanoidgen.github.io)。
-- **清单记录：** `survey_ax_2507_00833`；本次仅补充身份与链接，未重新通读或核验已有结论。

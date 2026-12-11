@@ -2,7 +2,11 @@
 type: comparison
 tags: [path-planning, navigation, motion-planning, mpc, reinforcement-learning, graph-search, sampling, apf, taxonomy, shenlan]
 status: complete
-updated: 2026-10-30
+updated: 2026-12-10
+summary: "路径规划五大范式按技术路线划分：图搜索（全局连通）、采样（高维可行）、人工势场（近场反应）、最优控制/MPC（动力学约束执行）、强化学习与 AI（感知语义）；工程上应分层组合，而非单算法万能。"
+original: ../../sources/blogs/wechat_shenlan_robot_path_planning_five_paradigms.md
+sources:
+  - ../../sources/blogs/wechat_shenlan_robot_path_planning_five_paradigms.md
 related:
   - ./mobile-robot-navigation-planning-methods.md
   - ./robot-control-eight-paradigms-taxonomy.md
@@ -15,9 +19,6 @@ related:
   - ../tasks/vision-language-navigation.md
   - ../entities/navigation2.md
   - ../entities/python-robotics.md
-sources:
-  - ../../sources/blogs/wechat_shenlan_robot_path_planning_five_paradigms.md
-summary: "路径规划五大范式按技术路线划分：图搜索（全局连通）、采样（高维可行）、人工势场（近场反应）、最优控制/MPC（动力学约束执行）、强化学习与 AI（感知语义）；工程上应分层组合，而非单算法万能。"
 ---
 
 # 机器人路径规划五大范式：图搜索、采样、势场、最优控制与 AI
@@ -43,6 +44,20 @@ summary: "路径规划五大范式按技术路线划分：图搜索（全局连�
 - **术语混用**：「路径规划」常被用来指全局搜索、局部避障、轨迹优化或 RL 策略；本框架把职责拆回 **可定位的五条路线**。
 - **与三层导航栈互补**：姊妹页 [移动机器人导航规划方法对比](./mobile-robot-navigation-planning-methods.md) 聚焦 **A\* + DWA + 平滑** 的工程流水线；本页补齐 **采样、势场、MPC、学习型** 等常被并列讨论但层次不同的范式。
 - **与控制/学习 taxonomy 正交**：[控制八范式](./robot-control-eight-paradigms-taxonomy.md) 回答「怎么稳定执行」；[学习五范式](./robot-learning-five-paradigms-taxonomy.md) 回答「用什么信号改进」；本页回答 **「怎么在空间里决定往哪走」**。
+
+## 核心机制
+
+路径规划五大范式按技术路线划分：图搜索（全局连通）、采样（高维可行）、人工势场（近场反应）、最优控制/MPC（动力学约束执行）、强化学习与 AI（感知语义）；工程上应分层组合，而非单算法万能。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 五类范式与职责分工
 
@@ -150,6 +165,10 @@ flowchart TB
 - [Navigation2](../entities/navigation2.md) / [PythonRobotics](../entities/python-robotics.md) — 图搜索 + 局部层工程/教学入口
 - [机器人控制八范式](./robot-control-eight-paradigms-taxonomy.md) / [机器人学习五范式](./robot-learning-five-paradigms-taxonomy.md) — 姊妹 taxonomy
 
+## 参考来源
+
+- [wechat_shenlan_robot_path_planning_five_paradigms.md](../../sources/blogs/wechat_shenlan_robot_path_planning_five_paradigms.md) — 深蓝具身智能《机器人路径规划5大主流算法详解》（<https://mp.weixin.qq.com/s/buw_88K8DlR9Tw70NDTzkw>）
+
 ## 推荐继续阅读
 
 - 深蓝具身智能原文：<https://mp.weixin.qq.com/s/buw_88K8DlR9Tw70NDTzkw>
@@ -157,7 +176,3 @@ flowchart TB
 - LaValle, *Planning Algorithms* — 图搜索与采样经典教材
 - [PythonRobotics Path Planning](https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning) — A\* / RRT / APF 动画对照
 - 高飞团队《移动机器人运动规划》课程（文内推荐；搜索、采样、动力学规划与 MPC）
-
-## 参考来源
-
-- [wechat_shenlan_robot_path_planning_five_paradigms.md](../../sources/blogs/wechat_shenlan_robot_path_planning_five_paradigms.md) — 深蓝具身智能《机器人路径规划5大主流算法详解》（<https://mp.weixin.qq.com/s/buw_88K8DlR9Tw70NDTzkw>）

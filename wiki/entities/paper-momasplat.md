@@ -1,18 +1,16 @@
 ---
 type: entity
 project_id: momasplat
-tags:
-  - paper
-  - mobile-manipulation
-  - data-augmentation
-  - gaussian-splatting
-  - imitation-learning
-  - ut-austin
+tags: [paper, mobile-manipulation, data-augmentation, gaussian-splatting, imitation-learning, ut-austin]
 status: complete
-updated: 2026-11-09
+updated: 2026-12-10
 arxiv: "2611.08372"
-project: https://robin-lab.cs.utexas.edu/momasplat/
-code: https://robin-lab.cs.utexas.edu/momasplat/
+project: "https://robin-lab.cs.utexas.edu/momasplat/"
+code: "https://robin-lab.cs.utexas.edu/momasplat/"
+summary: "MOMASPLAT（arXiv:2611.08372，UT Austin）：分别用 3DGS 重建静态场景、用前馈 3D 基础模型加独立 3DGS 重建被操作物体，在采样的新底盘位姿下重渲染并做运动学动作重定向，合成含接触后物体运动的新视角示范；5 个真机移动操作任务上未见底盘位姿平均成功率 37%，最强基线 17%。"
+original: ../../sources/papers/momasplat_arxiv_2611_08372.md
+sources:
+  - ../../sources/papers/momasplat_arxiv_2611_08372.md
 related:
   - ../methods/imitation-learning.md
   - ../methods/diffusion-policy.md
@@ -23,11 +21,6 @@ related:
   - ./paper-splatsim-gaussian-splatting-sim2real.md
   - ./behavior-1k.md
   - ./mimicgen.md
-original:
-  - ../../sources/papers/momasplat_arxiv_2611_08372.md
-sources:
-  - ../../sources/papers/momasplat_arxiv_2611_08372.md
-summary: "MOMASPLAT（arXiv:2611.08372，UT Austin）：分别用 3DGS 重建静态场景、用前馈 3D 基础模型加独立 3DGS 重建被操作物体，在采样的新底盘位姿下重渲染并做运动学动作重定向，合成含接触后物体运动的新视角示范；5 个真机移动操作任务上未见底盘位姿平均成功率 37%，最强基线 17%。"
 ---
 
 # MOMASPLAT（arXiv:2611.08372）
@@ -96,6 +89,17 @@ flowchart LR
 
 Diffusion Policy（ResNet-18 + 空间 softmax，输入 224×224 头部 RGB 与末端本体感觉，观测 2 步、预测 8 步动作块，AdamW 学习率 3e-4、batch 32、100,000 步）。源示范与合成示范采样比 0.25 : 0.75。
 
+## 工程实践
+
+- **数据需求：** 每个任务 75 至 90 条真机遥操作示范加 9 条导航轨迹；除 RGB 外需机载深度（恢复尺度）与机器人构型（渲染机器人、遮挡机器人像素）。
+- **流水线较重（编者读后判断）：** 需要 COLMAP、WildGaussians、Grounded-SAM 2、FastVGGT、gsplat 和 OmniGibson + cuRobo 多个组件，论文未报告端到端生成耗时。
+- **关键超参（Table II）：** 场景 3DGS 30,000 步；物体 3DGS 60,000 步；Sim(3) RANSAC 子集 5 个相机、8000 次、内点阈 0.2 m；每条源示范 10 条合成示范。
+- **代码：** 论文称将公开发布（Sec. V），入库时未核查是否已上线。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验与结果
 
 以下均为论文数据，设置见 Sec. IV-A：TIAGo，5 个真机任务、3 个场景，每任务 12 个未见底盘位姿各 3 次试验。
@@ -131,12 +135,13 @@ Diffusion Policy（ResNet-18 + 空间 softmax，输入 224×224 头部 RGB 与�
 | MimicGen 系 / MoMaGen | 在仿真中变换并拼接轨迹，常需真机开环 rollout 验证（Sec. II）；见 [MimicGen](./mimicgen.md) |
 | Mobi-π（论文引用 [3]）类选位姿方法 | 论文称其选与训练分布匹配的底盘位姿但需预扫描和测试时优化（Sec. II）；本文改为训练对多位姿鲁棒的策略 |
 
-## 工程实践
+## 与周报说法的核对
 
-- **数据需求：** 每个任务 75 至 90 条真机遥操作示范加 9 条导航轨迹；除 RGB 外需机载深度（恢复尺度）与机器人构型（渲染机器人、遮挡机器人像素）。
-- **流水线较重（编者读后判断）：** 需要 COLMAP、WildGaussians、Grounded-SAM 2、FastVGGT、gsplat 和 OmniGibson + cuRobo 多个组件，论文未报告端到端生成耗时。
-- **关键超参（Table II）：** 场景 3DGS 30,000 步；物体 3DGS 60,000 步；Sim(3) RANSAC 子集 5 个相机、8000 次、内点阈 0.2 m；每条源示范 10 条合成示范。
-- **代码：** 论文称将公开发布（Sec. V），入库时未核查是否已上线。
+- 机构：周报写「待核实」，论文首页为 The University of Texas at Austin（RobIn Lab）。
+- 「底盘位姿与示范采集位置存在偏差」「普通新视角增强难以重建接触后物体运动」：与论文 Abstract 和 Sec. I 一致。
+- 「三维基础模型」：论文中前馈 3D 基础模型（FastVGGT）只用于估被操作物体的位姿；静态场景用 COLMAP + 3DGS，不是基础模型。
+- 「生成具有动态物体交互的新视角示范」：物体运动是重放源示范中估计的物体轨迹，不是模拟动力学（Sec. V 自承非物理）。
+- 「五项真实移动操作任务，鲁棒性明显提高」：属实，平均 37% 对最强基线 17%（Sec. IV-B）；但周报未给数字，且原位姿下各方法相当。
 
 ## 局限
 
@@ -149,14 +154,6 @@ Diffusion Policy（ResNet-18 + 空间 softmax，输入 224×224 头部 RGB 与�
 - 生成质量的定量对照仅在仿真一个任务上有真值；真机只评场景与物体，没有全图指标，原因是仿真机器人外观与真机不同（Sec. IV-B）。
 - 物体 PSNR（18.18 dB）和机器人 PSNR（17.43 dB）较低，论文将机器人误差归因于合成时的光照与阴影差异；该归因是作者说法。
 - 基线中 VISTA 和 One-Thousand Trajectories 为作者自行复现（含对后者追加动作重定向），其结果受复现细节影响。
-
-## 与周报说法的核对
-
-- 机构：周报写「待核实」，论文首页为 The University of Texas at Austin（RobIn Lab）。
-- 「底盘位姿与示范采集位置存在偏差」「普通新视角增强难以重建接触后物体运动」：与论文 Abstract 和 Sec. I 一致。
-- 「三维基础模型」：论文中前馈 3D 基础模型（FastVGGT）只用于估被操作物体的位姿；静态场景用 COLMAP + 3DGS，不是基础模型。
-- 「生成具有动态物体交互的新视角示范」：物体运动是重放源示范中估计的物体轨迹，不是模拟动力学（Sec. V 自承非物理）。
-- 「五项真实移动操作任务，鲁棒性明显提高」：属实，平均 37% 对最强基线 17%（Sec. IV-B）；但周报未给数字，且原位姿下各方法相当。
 
 ## 关联页面
 

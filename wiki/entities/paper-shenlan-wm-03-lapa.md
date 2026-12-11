@@ -1,22 +1,22 @@
 ---
-
 type: entity
 tags: [paper, world-models, shenlan-survey, open-source, ai2, kaist, microsoft, nvidia, uw]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2410.11758"
-venue: ICLR 2025
+venue: "ICLR 2025"
 summary: "无动作标签互联网视频学离散潜在动作，少量机器人微调超越完整标签 SOTA VLA。"
+original: ../../sources/papers/shenlan_wm_survey_03_lapa.md
+sources:
+  - ../../sources/papers/shenlan_wm_survey_03_lapa.md
+  - ../../sources/papers/shenlan_world_models_15_reference_catalog.md
+  - ../../sources/blogs/wechat_shenlan_world_models_15_open_source_2026.md
 related:
   - ../overview/world-models-15-open-source-technology-map.md
   - ../overview/world-models-route-01-cascade.md
   - ../overview/robot-world-models-training-loop-taxonomy.md
   - ../methods/generative-world-models.md
   - ../concepts/world-action-models.md
-sources:
-  - ../../sources/papers/shenlan_wm_survey_03_lapa.md
-  - ../../sources/papers/shenlan_world_models_15_reference_catalog.md
-  - ../../sources/blogs/wechat_shenlan_world_models_15_open_source_2026.md
 ---
 
 # LaPA
@@ -52,16 +52,6 @@ flowchart TD
 
 图依据：论文 §3.1–3.3 / Fig. 2。
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 03/15 |
-| 路线 | 01 级联架构 |
-| 出处 | ICLR 2025 |
-| 文内引用 | 252（2026-06-02，策展） |
-| arXiv | [2410.11758](https://arxiv.org/abs/2410.11758) |
-
 ## 核心机制（归纳）
 
 ### 1）策展导读要点
@@ -72,6 +62,20 @@ flowchart TD
 
 无动作标签互联网视频学离散潜在动作，少量机器人微调超越完整标签 SOTA VLA。
 
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 03/15 |
+| 路线 | 01 级联架构 |
+| 出处 | ICLR 2025 |
+| 文内引用 | 252（2026-06-02，策展） |
+| arXiv | [2410.11758](https://arxiv.org/abs/2410.11758) |
+
 ## 结论
 
 **LaPA 的关键取舍是「用离散潜在动作换掉动作标签」：把无标签互联网视频变成可用的预训练语料，机器人数据只承担少量微调，就能超过依赖完整标签的 SOTA VLA。**
@@ -80,16 +84,20 @@ flowchart TD
 - 架构上属 **01 级联**：先预测未来视觉/潜特征，再由独立或轻量动作头解码控制指令；好处是模块易拆易复用，代价是误差会沿级联各段传递。
 - 使用边界：本页为清单索引，ICLR 2025 的量化增益以原文为准；开源 WM 项目的引用量与控制一致性/下游增益无简单线性关系，复现前需核对 License 与权重。
 
-## 常见误区
-
-1. 开源 WM 项目的引用量与 **控制一致性/下游任务增益** 无简单线性关系；复现前需核对 License 与权重。
-
 ## 实验与评测
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [world-models-15-open-source-technology-map](../overview/world-models-15-open-source-technology-map.md)、[world-models-route-01-cascade](../overview/world-models-route-01-cascade.md)、[robot-world-models-training-loop-taxonomy](../overview/robot-world-models-training-loop-taxonomy.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 常见误区与局限
+
+1. 开源 WM 项目的引用量与 **控制一致性/下游任务增益** 无简单线性关系；复现前需核对 License 与权重。
+
+## 关联页面
 
 - 路线 hub：[world-models-route-01-cascade.md](../overview/world-models-route-01-cascade.md)
 - 总地图：[world-models-15-open-source-technology-map.md](../overview/world-models-15-open-source-technology-map.md)

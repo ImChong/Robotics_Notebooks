@@ -5,14 +5,14 @@ status: complete
 updated: 2026-12-10
 arxiv: "2506.01563"
 venue: "2025.06"
+summary: "Hierarchical Intention-Aware Expressive Motion Generation for Humanoid Robots：列入 Paper Notebooks progress 待深读清单；深读笔记完成后补成完整摘要。"
+original: ../../sources/papers/humanoid_pnb_hierarchical-intention-aware-expressive-motion-g.md
+sources:
+  - ../../sources/papers/humanoid_pnb_hierarchical-intention-aware-expressive-motion-g.md
 related:
   - ../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md
   - ../overview/humanoid-paper-notebooks-index.md
   - ./paper-pamor.md
-sources:
-  - ../../sources/papers/humanoid_pnb_hierarchical-intention-aware-expressive-motion-g.md
-summary: "Hierarchical Intention-Aware Expressive Motion Generation for Humanoid Robots：列入 Paper Notebooks progress 待深读清单；深读笔记完成后补成完整摘要。"
-original: ../../sources/papers/humanoid_pnb_hierarchical-intention-aware-expressive-motion-g.md
 ---
 
 # Hierarchical Intention-Aware Expressive Motion Generation for Humanoid Robots
@@ -60,6 +60,15 @@ flowchart TD
 
 图依据：论文 §III-A–D / Fig. 1
 
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -67,7 +76,6 @@ flowchart TD
 | 分类 | 04_Loco-Manipulation_and_WBC |
 | 深读状态 | 待撰写（[progress.json](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/progress.json)） |
 | 计划文件夹 | `papers/04_Loco-Manipulation_and_WBC/Hierarchical_Intention-Aware_Expressive_Motion_Generation_for_Humanoid_Robots` |
-
 
 ## 实验与评测
 
@@ -81,10 +89,9 @@ flowchart TD
 - 从标题能读出的定位仅限于「分层 + 意图感知 + 人形表达性动作生成」，归入 04_Loco-Manipulation_and_WBC；分层如何切分、意图从哪来在本页均无依据。
 - 使用方式：把本页当检索入口——分类页 [paper-notebook-category-04-loco-manipulation-and-wbc](../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md) 与 [机器人学习论文笔记总索引](../overview/humanoid-paper-notebooks-index.md)；要读实质内容请直接走原文。
 
-## 工程实践
+## 与其他工作对比
 
-- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
-- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+- 与 [paper-notebook-category-04-loco-manipulation-and-wbc](../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md)、[paper-pamor](./paper-pamor.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
 
 ## 局限与风险
 
@@ -96,7 +103,7 @@ flowchart TD
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
 - [强化学习](../methods/reinforcement-learning.md) — 延伸阅读，了解基于奖励的策略训练。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类页：[paper-notebook-category-04-loco-manipulation-and-wbc](../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)
@@ -106,7 +113,6 @@ flowchart TD
 - [humanoid_pnb_hierarchical-intention-aware-expressive-motion-g.md](../../sources/papers/humanoid_pnb_hierarchical-intention-aware-expressive-motion-g.md)
 - [Robot Learning Paper Notebooks · progress.json](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/progress.json)
 - [arXiv PDF](https://arxiv.org/pdf/2506.01563)：已通读方法部分（实验与附录以略读为准）：§I 引言、§II 相关工作、§III HIAER 框架（§III-A 概览、§III-B 意图感知模块、§III-C 表达性运动生成、§III-D 全身控制器）；§IV 实验未读
-
 
 ## 推荐继续阅读
 

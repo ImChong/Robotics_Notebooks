@@ -1,28 +1,33 @@
 ---
 type: entity
+project_id: much-ado-about-noising
 tags: [paper, behavior-cloning, generative-control, flow-matching, diffusion, iterative-policy, cmu, mit]
 status: complete
-updated: 2026-10-22
-project_id: much-ado-about-noising
+updated: 2026-12-10
 arxiv: "2512.01809"
-project: https://simchowitzlabpublic.github.io/much-ado-about-noising-project/
-code: https://github.com/simchowitzlabpublic/much-ado-about-noising
+project: "https://simchowitzlabpublic.github.io/much-ado-about-noising-project/"
+code: "https://github.com/simchowitzlabpublic/much-ado-about-noising"
+summary: "Much Ado About Noising（arXiv:2512.01809，ICLR 2026）发现生成式控制策略的主要收益来自受监督的迭代计算与适量随机性；轻量两步 MIP 可接近 flow 策略表现。"
+original: ../../sources/papers/much_ado_about_noising_arxiv_2512_01809.md
+sources:
+  - ../../sources/papers/much_ado_about_noising_arxiv_2512_01809.md
+  - ../../sources/sites/much-ado-about-noising-project.md
+  - ../../sources/repos/much-ado-about-noising.md
 related:
   - ../entities/paper-discrete-actions-continuous-control.md
   - ../methods/behavior-cloning.md
   - ../methods/diffusion-policy.md
   - ../concepts/flow-matching-embodied-policy.md
   - ../concepts/diffusion-model.md
-sources:
-  - ../../sources/papers/much_ado_about_noising_arxiv_2512_01809.md
-  - ../../sources/sites/much-ado-about-noising-project.md
-  - ../../sources/repos/much-ado-about-noising.md
-summary: "Much Ado About Noising（arXiv:2512.01809，ICLR 2026）发现生成式控制策略的主要收益来自受监督的迭代计算与适量随机性；轻量两步 MIP 可接近 flow 策略表现。"
 ---
 
 # 生成式机器人控制的关键：迭代计算，而非“加噪”本身
 
 **一句话定义：** 这项 ICLR 2026 研究通过受控行为克隆基准发现，flow / diffusion 策略的主要性能来源是受监督的迭代计算与适量随机性，而非多模态动作分布或额外表达能力。
+
+## 一句话定义
+
+**生成式机器人控制的关键：迭代计算，而非“加噪”本身**：Much Ado About Noising（arXiv:2512.01809，ICLR 2026）发现生成式控制策略的主要收益来自受监督的迭代计算与适量随机性；轻量两步 MIP 可接近 flow 策略表现。
 
 ## 英文缩写速查
 
@@ -37,6 +42,27 @@ summary: "Much Ado About Noising（arXiv:2512.01809，ICLR 2026）发现生成�
 ## 为什么重要
 
 flow / diffusion 已成为机器人模仿学习的常见动作生成方法，但“生成分布更灵活”是否就是性能提升的原因并不明确。本文通过控制网络结构、训练监督和随机性等变量，尝试分解真正带来控制收益的因素。工程上可先比较迭代次数、监督位置与随机性，而不必默认采用完整的生成式采样流程。
+
+## 核心机制
+
+Much Ado About Noising（arXiv:2512.01809，ICLR 2026）发现生成式控制策略的主要收益来自受监督的迭代计算与适量随机性；轻量两步 MIP 可接近 flow 策略表现。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践
+
+| 工程问题 | 读法 |
+|----------|------|
+| 选回归还是 flow | 多数任务先对齐架构和训练细节做回归基线；高精度任务再评估 flow 的额外收益 |
+| 迭代次数 | 同时报告推理前向次数与闭环成功率，检验多步计算是否值得延迟成本 |
+| 中间监督 | 采用多步策略时监督中间步骤，单纯增加推理步骤不能保证收益 |
+| 噪声注入 | 将随机性和训练监督联合调参，并测试分布外观测下的恢复表现 |
+| MIP | 作为低成本消融，判断收益来自多步计算还是特定生成式目标 |
+| 开源与复现 | **代码、数据及 checkpoints 有公开入口**；整理后的代码与依赖可能无法逐数复现论文原结果 |
 
 ## 核心方法
 
@@ -62,42 +88,6 @@ flowchart TB
   noise --> iter
   iter --> action
 ```
-
-## 源码运行时序图
-
-```mermaid
-sequenceDiagram
-  autonumber
-  actor User as 研究者
-  participant Entry as examples/train_robomimic.py
-  participant Data as Robomimic 数据与任务环境
-  participant Policy as 策略网络与训练目标
-  participant Checkpoint as 模型检查点
-  User->>Entry: 选择 task、network 与 loss_type
-  Entry->>Data: 加载任务数据和环境配置
-  Entry->>Policy: 构建策略及指定训练目标
-  loop 训练迭代
-    Data-->>Policy: 提供观测与专家动作批次
-    Policy->>Policy: 计算监督损失并更新参数
-  end
-  Policy-->>Checkpoint: 保存训练检查点
-  User->>Entry: mode=eval 并指定 model_path
-  Entry->>Checkpoint: 加载检查点
-  Entry->>Data: 在任务环境中评估策略
-```
-
-官方 README 展示 Robomimic、Kitchen 与 PushT 训练入口，以及通过检查点评估的示例。上图对应仿真训练 / 评估路径，不表示仓库提供真机部署流程。
-
-## 工程实践
-
-| 工程问题 | 读法 |
-|----------|------|
-| 选回归还是 flow | 多数任务先对齐架构和训练细节做回归基线；高精度任务再评估 flow 的额外收益 |
-| 迭代次数 | 同时报告推理前向次数与闭环成功率，检验多步计算是否值得延迟成本 |
-| 中间监督 | 采用多步策略时监督中间步骤，单纯增加推理步骤不能保证收益 |
-| 噪声注入 | 将随机性和训练监督联合调参，并测试分布外观测下的恢复表现 |
-| MIP | 作为低成本消融，判断收益来自多步计算还是特定生成式目标 |
-| 开源与复现 | **代码、数据及 checkpoints 有公开入口**；整理后的代码与依赖可能无法逐数复现论文原结果 |
 
 ## 实验与评测
 
@@ -128,6 +118,31 @@ sequenceDiagram
 4. **按任务判断 flow 价值：** 多数任务中回归可能够用；高精度任务需要实测 flow 的收益。
 5. **联合调噪声与监督：** 用分布外观测评估恢复表现，避免只看离线拟合误差。
 
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor User as 研究者
+  participant Entry as examples/train_robomimic.py
+  participant Data as Robomimic 数据与任务环境
+  participant Policy as 策略网络与训练目标
+  participant Checkpoint as 模型检查点
+  User->>Entry: 选择 task、network 与 loss_type
+  Entry->>Data: 加载任务数据和环境配置
+  Entry->>Policy: 构建策略及指定训练目标
+  loop 训练迭代
+    Data-->>Policy: 提供观测与专家动作批次
+    Policy->>Policy: 计算监督损失并更新参数
+  end
+  Policy-->>Checkpoint: 保存训练检查点
+  User->>Entry: mode=eval 并指定 model_path
+  Entry->>Checkpoint: 加载检查点
+  Entry->>Data: 在任务环境中评估策略
+```
+
+官方 README 展示 Robomimic、Kitchen 与 PushT 训练入口，以及通过检查点评估的示例。上图对应仿真训练 / 评估路径，不表示仓库提供真机部署流程。
 ## 局限与风险
 
 - **结论受评测范围约束：** 论文主要是行为克隆基准实验，不能直接推出所有在线强化学习、长时域或真机任务都适用相同结论。

@@ -1,22 +1,18 @@
 ---
 type: entity
-tags:
-  - paper
-  - humanoid
-  - teleoperation
-  - dexterous-manipulation
-  - residual-control
+tags: [paper, humanoid, teleoperation, dexterous-manipulation, residual-control]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2609.18763"
+summary: "冻结 SONIC 全身跟踪器与 DexPilot 式手部重定向器，只训练有界双头残差，并用动作门控分配修正权限、用人类参考几何门控训练奖励；仿真 held-out GRAB 中腕/指尖几何误差下降 39.2%–56.3%。"
+original: ../../sources/papers/gated-residual-body-hand-coordination_arxiv_2609_18763.md
+sources:
+  - ../../sources/papers/gated-residual-body-hand-coordination_arxiv_2609_18763.md
+  - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md
 related:
   - ../tasks/teleoperation.md
   - ../tasks/loco-manipulation.md
   - ../concepts/whole-body-control.md
-sources:
-  - ../../sources/papers/gated-residual-body-hand-coordination_arxiv_2609_18763.md
-  - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md
-summary: "冻结 SONIC 全身跟踪器与 DexPilot 式手部重定向器，只训练有界双头残差，并用动作门控分配修正权限、用人类参考几何门控训练奖励；仿真 held-out GRAB 中腕/指尖几何误差下降 39.2%–56.3%。"
 ---
 
 # Gated Residual Body–Hand Coordination for Whole-Body Humanoid Teleoperation
@@ -42,6 +38,27 @@ summary: "冻结 SONIC 全身跟踪器与 DexPilot 式手部重定向器，只�
 | AMASS | Archive of Motion Capture as Surface Shapes | 大规模人体动作库；本文用于名义跟踪器与跟踪保持评测 |
 | GRAB | GRasping Actions with Bodies | 全身抓取交互动作数据集；本文残差训练与 held-out 评测 |
 | DoF | Degrees of Freedom | 自由度；Agile One 身体为 29 DoF |
+
+## 为什么重要
+
+- **研究与工程定位：** 冻结 SONIC 全身跟踪器与 DexPilot 式手部重定向器，只训练有界双头残差，并用动作门控分配修正权限、用人类参考几何门控训练奖励；仿真 held-out GRAB 中腕/指尖几何误差下降 39.2%–56.3%。
+- **知识网络作用：** 补充同类方法、系统边界与选型证据，支撑下游控制器或系统集成设计。
+
+## 核心机制
+
+冻结 SONIC 全身跟踪器与 DexPilot 式手部重定向器，只训练有界双头残差，并用动作门控分配修正权限、用人类参考几何门控训练奖励；仿真 held-out GRAB 中腕/指尖几何误差下降 39.2%–56.3%。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 研究问题与贡献
 
@@ -129,6 +146,10 @@ flowchart LR
 | WristMimic | 身体/腕参考结合物体跟踪与接触动力学 | 物体与接触信息 | 关注对象交互耦合；本文关注冻结命令流之间的几何协调 |
 | 本文 | 双头有界残差；分别对修正权限与训练奖励门控 | 人体运动参考、名义命令、机器人本体状态 | 目标是低侵入地改善双手与身体几何关系 |
 
+## 结论
+
+这项工作把模块化全身遥操作中的身手不一致，转化为对冻结命令生成器的有界协调问题。它在 held-out 仿真交互动作上显著降低腕部与指尖几何误差，同时保留相近的 AMASS 存活率；但不同门控在聚合误差和特定双手交互窗口之间有取舍，身体跟踪的若干误差略有变差。真机泛化、更多具身/随机种子和触觉/接触感知仍待验证。
+
 ## 局限与复现状态
 
 - 评测仅在仿真中完成，使用单一 Agile One 具身与一个训练随机种子；没有真机遥操作验证。
@@ -137,10 +158,6 @@ flowchart LR
 - AMASS 的残差收益不是全面的跟踪指标提升；解释时应同时报告几何误差和身体跟踪误差。
 - 论文专属代码或独立项目页：截至 2026-10-06 未在论文首页/原文中找到公开入口，故标为**未发现公开发布**；不要把相关依赖（如 SOMA Retargeter）误当作本文实现。
 - 论文报告训练硬件与迭代数，但当前无作者实现可供端到端复现。
-
-## 结论
-
-这项工作把模块化全身遥操作中的身手不一致，转化为对冻结命令生成器的有界协调问题。它在 held-out 仿真交互动作上显著降低腕部与指尖几何误差，同时保留相近的 AMASS 存活率；但不同门控在聚合误差和特定双手交互窗口之间有取舍，身体跟踪的若干误差略有变差。真机泛化、更多具身/随机种子和触觉/接触感知仍待验证。
 
 ## 关联页面
 
@@ -154,3 +171,9 @@ flowchart LR
 - [arXiv 摘要页](https://arxiv.org/abs/2609.18763)
 - [arXiv HTML 全文（方法、表格与限制）](https://arxiv.org/html/2609.18763)
 - [senlanke 周更盘点（原始策展线索）](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md)
+
+## 继续阅读
+
+- [teleoperation](../tasks/teleoperation.md)
+- [loco-manipulation](../tasks/loco-manipulation.md)
+- [whole-body-control](../concepts/whole-body-control.md)

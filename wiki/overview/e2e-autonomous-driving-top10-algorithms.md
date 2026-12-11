@@ -1,15 +1,14 @@
 ---
 type: overview
-tags:
-  - autonomous-driving
-  - end-to-end
-  - planning
-  - vlm
-  - world-models
-  - diffusion
-  - shenlan
+tags: [autonomous-driving, end-to-end, planning, vlm, world-models, diffusion, shenlan]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
+summary: "深蓝AI《端到端自动驾驶：十大前沿算法盘点》技术地图：UniAD→VAD→DriveVLM→EMMA→GAIA-1→SparseDrive→Senna→MomAD→DriveTransformer→DiffusionDrive；每篇独立完整实体页。"
+original: ../../sources/papers/mm_future_arxiv_2609_20377.md
+sources:
+  - ../../sources/blogs/wechat_shenlan_ai_ad_e2e_top10.md
+  - ../../sources/papers/mm_future_arxiv_2609_20377.md
+  - ../../sources/papers/qwen_drive_1_0_arxiv_2609_00111.md
 related:
   - ./autonomous-driving-core-algorithms-series.md
   - ../methods/generative-world-models.md
@@ -23,20 +22,15 @@ related:
   - ../entities/paper-mm-future.md
   - ../entities/paper-qwen-drive-1-0.md
   - ../entities/paper-rise-adaptive-imagination-wam.md
-sources:
-  - ../../sources/blogs/wechat_shenlan_ai_ad_e2e_top10.md
-  - ../../sources/papers/mm_future_arxiv_2609_20377.md
-  - ../../sources/papers/qwen_drive_1_0_arxiv_2609_00111.md
-summary: "深蓝AI《端到端自动驾驶：十大前沿算法盘点》技术地图：UniAD→VAD→DriveVLM→EMMA→GAIA-1→SparseDrive→Senna→MomAD→DriveTransformer→DiffusionDrive；每篇独立完整实体页。"
 ---
 
 # 端到端自动驾驶：十大前沿算法技术地图
 
 > **本页定位**：深蓝AI 微信公众号 [**《端到端自动驾驶：十大前沿算法盘点》**](https://mp.weixin.qq.com/s/kb4aNFyCLWMKEVgjiX6F_g)（2026-07-23）的 **父节点阅读坐标**；按演进线索挂接十篇 **完整论文实体**（非 stub）。姊妹篇见模块化栈专辑 [《自动驾驶核心算法盘点》技术地图](./autonomous-driving-core-algorithms-series.md)。
 
-## 一句话观点
+## 一句话定义
 
-端到端自动驾驶正从「规划导向的可解释联合优化」分化为 **向量化/稀疏化算力路线、VLM 常识路线、生成式世界模型路线、帧间一致性量产路线、并行 Transformer 与截断扩散规划路线**；选型时应同时看开环指标、闭环仿真、延迟与可审计中间量。
+**端到端自动驾驶：十大前沿算法技术地图**：深蓝AI《端到端自动驾驶：十大前沿算法盘点》技术地图：UniAD→VAD→DriveVLM→EMMA→GAIA-1→SparseDrive→Senna→MomAD→DriveTransformer→DiffusionDrive；每篇独立完整实体页。
 
 ## 英文缩写速查
 
@@ -48,6 +42,11 @@ summary: "深蓝AI《端到端自动驾驶：十大前沿算法盘点》技术�
 | WM | World Model | 预测未来观测的生成式模型 |
 | PDMS | Predictive Driver Model Score | NAVSIM 综合规划分 |
 | TPC | Trajectory Prediction Consistency | 帧间轨迹一致性指标 |
+
+## 为什么重要
+
+- **研究与工程定位：** 深蓝AI《端到端自动驾驶：十大前沿算法盘点》技术地图：UniAD→VAD→DriveVLM→EMMA→GAIA-1→SparseDrive→Senna→MomAD→DriveTransformer→DiffusionDrive；每篇独立完整实体页。
+- **知识网络作用：** 补充同类方法、系统边界与选型证据，支撑下游控制器或系统集成设计。
 
 ## 流程总览：十条线索
 
@@ -64,6 +63,14 @@ flowchart TB
   A --> G[05 GAIA-1<br/>世界模型]
   V --> M[08 MomAD<br/>动量一致性]
 ```
+
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
+
+## 一句话观点
+
+端到端自动驾驶正从「规划导向的可解释联合优化」分化为 **向量化/稀疏化算力路线、VLM 常识路线、生成式世界模型路线、帧间一致性量产路线、并行 Transformer 与截断扩散规划路线**；选型时应同时看开环指标、闭环仿真、延迟与可审计中间量。
 
 ## 子节点索引（十篇均已独立成页）
 
@@ -113,6 +120,10 @@ flowchart TB
 8. **要 joint WAM + 多假设 scene–action 对（NAVSIM）** → [MM-Future](../entities/paper-mm-future.md)（对照 [RISE](../entities/paper-rise-adaptive-imagination-wam.md) 的想象调度）
 9. **要共享 VLM + 显式 BEV 感知 + 轨迹生成** → [Qwen-Drive-1.0](../entities/paper-qwen-drive-1-0.md)（权重、推理 / 评测代码已公开；训练代码未随仓库发布）
 
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [UniAD](../entities/paper-uniad.md) — 规划导向
@@ -137,6 +148,8 @@ flowchart TB
 
 - [wechat_shenlan_ai_ad_e2e_top10.md](../../sources/blogs/wechat_shenlan_ai_ad_e2e_top10.md)
 - 原始抓取：[sources/raw/wechat_shenlan_ai_ad_e2e_top10_2026-07-23/](../../sources/raw/wechat_shenlan_ai_ad_e2e_top10_2026-07-23/)
+- [mm_future_arxiv_2609_20377](../../sources/papers/mm_future_arxiv_2609_20377.md)
+- [qwen_drive_1_0_arxiv_2609_00111](../../sources/papers/qwen_drive_1_0_arxiv_2609_00111.md)
 
 ## 推荐继续阅读
 

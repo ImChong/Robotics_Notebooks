@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2508.04931"
+summary: "INTENTION 想让机器人不再依赖精确物理模型 + 预编排动作序列，而是像人一样凭直觉与环境交互：用 Grounded VLM 做场景推理，用 Memory Graph（记忆图） 把过去任务交互沉淀成\"经验\"，再用 Intuitive Perceptor（直觉感知器） 从图像里抽取物理关系与可供性（affordance），三者合起来在新场景也能推断出合适的交互行为，而不需要反复给指令。"
+original: ../../sources/papers/humanoid_pnb_intention.md
+sources:
+  - ../../sources/papers/humanoid_pnb_intention.md
 related:
   - ../overview/paper-notebook-category-08-navigation.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_intention.md
-summary: "INTENTION 想让机器人不再依赖精确物理模型 + 预编排动作序列，而是像人一样凭直觉与环境交互：用 Grounded VLM 做场景推理，用 Memory Graph（记忆图） 把过去任务交互沉淀成\"经验\"，再用 Intuitive Perceptor（直觉感知器） 从图像里抽取物理关系与可供性（affordance），三者合起来在新场景也能推断出合适的交互行为，而不需要反复给指令。"
 ---
 
 # INTENTION
@@ -60,12 +61,6 @@ flowchart TD
 
 图依据：论文 §III-A / Algorithm 1、§III-B / Fig.2、§III-D / Eq.(4)
 
-## 解决什么问题
-
-传统操作控制 / 规划路线高度依赖两样东西：
-
-1. **精确的物理模型**——一旦实际物体的质量、摩擦、形状与模型有出入，控制就容易失败； 2. **预定义的动作序列**——在结构化环境里有效，但**换个新任务 / 新物体就难以泛化**。
-
 ## 核心机制
 
 1. **提出 INTENTION 框架**：用「交互直觉」替代「精确模型 + 预定义序列」，让人形机器人在新场景里自主推断交互行为。
@@ -75,6 +70,18 @@ flowchart TD
 5. **去指令依赖**：核心卖点是**无需重复指令**即可泛化到未见场景，降低对人工编排的依赖。
 
 方法拆解（深读笔记小节）：Grounded VLM —— 场景语义推理底座；Intuitive Perceptor（直觉感知器）—— 从图像抽物理关系与可供性；Memory Graph（记忆图）—— 把历史交互沉淀成经验；三者协同。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+传统操作控制 / 规划路线高度依赖两样东西：
+
+1. **精确的物理模型**——一旦实际物体的质量、摩擦、形状与模型有出入，控制就容易失败； 2. **预定义的动作序列**——在结构化环境里有效，但**换个新任务 / 新物体就难以泛化**。
 
 ## 核心信息
 
@@ -101,7 +108,15 @@ flowchart TD
 - 工程落地：截至笔记撰写时 **未见公开源码或项目页**，复现门槛应按此预期，不要假设可直接跑通。
 - 本页为深读笔记的笔记摘要，量化 benchmark 与消融以笔记和论文 PDF 为准。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [paper-notebook-category-08-navigation](../overview/paper-notebook-category-08-navigation.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-08-navigation](../overview/paper-notebook-category-08-navigation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

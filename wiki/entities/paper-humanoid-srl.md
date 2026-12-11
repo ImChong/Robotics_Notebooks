@@ -3,19 +3,20 @@ type: entity
 project_id: humanoid-srl
 tags: [paper, humanoid, supernumerary-robotic-limbs, loco-manipulation, reinforcement-learning, trajectory-optimization, diffusion-policy, georgia-tech]
 status: complete
-updated: 2026-11-01
+updated: 2026-12-10
 arxiv: "2610.25628"
 venue: "2026 · arXiv"
+summary: "Humanoid SRL 研究在人形机器人上集成超冗余机械臂，以模型式轨迹优化生成动态可行运动、训练目标条件强化学习控制器，并将仿真策略零样本迁移至硬件；同时展示基于硬件示范训练的扩散策略用于视觉引导自主执行。"
+original: ../../sources/papers/humanoid_srl_arxiv_2610_25628.md
+sources:
+  - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md
+  - ../../sources/papers/humanoid_srl_arxiv_2610_25628.md
+  - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
 related:
   - ../tasks/loco-manipulation.md
   - ../methods/reinforcement-learning.md
   - ../methods/diffusion-motion-generation.md
   - ../overview/embodied-station-2026-11-01-56-papers-technology-map.md
-sources:
-  - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md
-  - ../../sources/papers/humanoid_srl_arxiv_2610_25628.md
-  - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
-summary: "Humanoid SRL 研究在人形机器人上集成超冗余机械臂，以模型式轨迹优化生成动态可行运动、训练目标条件强化学习控制器，并将仿真策略零样本迁移至硬件；同时展示基于硬件示范训练的扩散策略用于视觉引导自主执行。"
 ---
 
 # Humanoid SRL
@@ -34,15 +35,10 @@ summary: "Humanoid SRL 研究在人形机器人上集成超冗余机械臂，以
 | TO | Trajectory Optimization | 生成动态可行运动轨迹 |
 | RL | Reinforcement Learning | 学习目标条件的协调控制策略 |
 
-## 方法概览
+## 为什么重要
 
-| 组件 | 作用 |
-|---|---|
-| 超冗余机械臂（SRL） | 扩展人形机器人可实现的全身交互、操控和支撑能力 |
-| 模型式轨迹优化（TO） | 生成可供控制器学习的动态可行运动 |
-| 目标条件强化学习（RL） | 学习新增肢体与原有身体协调的控制策略 |
-| 仿真到硬件迁移 | 论文报告控制器从仿真零样本迁移至硬件 |
-| 示范学习扩散策略 | 从硬件示范训练，在选定任务上执行视觉引导自主操作 |
+- **研究与工程定位：** Humanoid SRL 研究在人形机器人上集成超冗余机械臂，以模型式轨迹优化生成动态可行运动、训练目标条件强化学习控制器，并将仿真策略零样本迁移至硬件；同时展示基于硬件示范训练的扩散策略用于视觉引导自主执行。
+- **知识网络作用：** 补充同类方法、系统边界与选型证据，支撑下游控制器或系统集成设计。
 
 ## 流程总览
 
@@ -62,6 +58,22 @@ flowchart TD
 ```
 
 图依据：论文 Materials and Methods（TO、Learn-to-Teach、视觉引导自主）/ Fig.7。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 方法概览
+
+| 组件 | 作用 |
+|---|---|
+| 超冗余机械臂（SRL） | 扩展人形机器人可实现的全身交互、操控和支撑能力 |
+| 模型式轨迹优化（TO） | 生成可供控制器学习的动态可行运动 |
+| 目标条件强化学习（RL） | 学习新增肢体与原有身体协调的控制策略 |
+| 仿真到硬件迁移 | 论文报告控制器从仿真零样本迁移至硬件 |
+| 示范学习扩散策略 | 从硬件示范训练，在选定任务上执行视觉引导自主操作 |
 
 ## 评测与验证
 
@@ -83,6 +95,10 @@ flowchart TD
 
 Humanoid SRL 将机器人形态扩展与全身控制一起研究：新增机械臂提供额外交互能力，模型式轨迹优化和目标条件 RL 负责生成及执行协调运动，并报告仿真零样本迁移到硬件。论文摘要也报告了基于硬件示范训练的视觉引导扩散策略。具体任务指标和硬件细节待全文核对。
 
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [Loco-Manipulation（移动操作）](../tasks/loco-manipulation.md)
@@ -94,3 +110,11 @@ Humanoid SRL 将机器人形态扩展与全身控制一起研究：新增机械�
 - [Humanoid SRL 来源摘录](../../sources/papers/humanoid_srl_arxiv_2610_25628.md)
 - arXiv：<https://arxiv.org/abs/2610.25628>
 - [arXiv PDF](https://arxiv.org/pdf/2610.25628)：已通读全文主文与方法：Digit + SRL 硬件、TO、L2T 强化学习、扩散策略视觉引导（Materials and Methods）
+- [wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md)
+- [wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01](../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md)
+
+## 继续阅读
+
+- [loco-manipulation](../tasks/loco-manipulation.md)
+- [reinforcement-learning](../methods/reinforcement-learning.md)
+- [diffusion-motion-generation](../methods/diffusion-motion-generation.md)

@@ -1,18 +1,18 @@
 ---
-
 type: entity
 tags: [paper, egocentric, ego-survey, embodied-ai, alibaba, baai, pku, ucas, zju]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2602.23893"
 summary: "颈挂手机 + 端云协同：把「人人可采」的第一视角交互数据做成系统，而非实验室专用设备。"
-related:
-  - ../overview/ego-9-papers-technology-map.md
-  - ../overview/ego-category-01-data-collection.md
+original: ../../sources/papers/ego_survey_01_aoe.md
 sources:
   - ../../sources/papers/ego_survey_01_aoe.md
   - ../../sources/blogs/wechat_embodied_ai_lab_ego_9_papers_survey.md
   - ../../sources/papers/ego_9_papers_catalog.md
+related:
+  - ../overview/ego-9-papers-technology-map.md
+  - ../overview/ego-category-01-data-collection.md
 ---
 
 # AoE
@@ -52,15 +52,6 @@ flowchart TD
 
 图依据：论文 §3.1–3.3 / Fig.1、Fig.3、Fig.4（六阶段编号取自 §3.2 正文）
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 01/9 |
-| 分组 | 01 数据采集 |
-| 出处 | 2026 · arXiv |
-| 论文/项目 | <https://arxiv.org/abs/2602.23893> |
-
 ## 核心机制（归纳）
 
 ### 1）策展导读要点
@@ -75,6 +66,21 @@ flowchart TD
 
 这里也有风险。手机采集的数据肯定不如专业设备干净，视角会抖，手会挡住物体，动作也不一定严格标准。但这类工作真正打开的，是一个规模问题：**如果人人都能低成本采集第一视角任务数据，具身数据的增长方式会发生变化。**
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 01/9 |
+| 分组 | 01 数据采集 |
+| 出处 | 2026 · arXiv |
+| 论文/项目 | <https://arxiv.org/abs/2602.23893> |
+
 ## 结论
 
 **AoE 押的是采集端而非模型端：用颈挂手机 + 端云协同把第一视角数据做成「人人可采」的系统，明知质量会下降，也要先把规模的门槛打开。**
@@ -84,16 +90,20 @@ flowchart TD
 - 代价被明确承认：手机数据不如专业设备干净，**视角抖、手挡物体、动作不标准**；真正打开的是规模问题，不是质量问题。
 - 边界：Ego 视频不天然等于机器人策略数据，仍须 **重建、对齐、重定向与物理过滤**；本页为策展编译，量化指标以原文 / 项目页为准。
 
-## 常见误区
-
-1. Ego 视频不会天然等于机器人策略数据；须经过重建、对齐、重定向与物理过滤。
-
 ## 实验与评测
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [ego-9-papers-technology-map](../overview/ego-9-papers-technology-map.md)、[ego-category-01-data-collection](../overview/ego-category-01-data-collection.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 常见误区与局限
+
+1. Ego 视频不会天然等于机器人策略数据；须经过重建、对齐、重定向与物理过滤。
+
+## 关联页面
 
 - 技术地图：[ego-9-papers-technology-map.md](../overview/ego-9-papers-technology-map.md)
 - 分类 hub：[ego-category-01-data-collection.md](../overview/ego-category-01-data-collection.md)

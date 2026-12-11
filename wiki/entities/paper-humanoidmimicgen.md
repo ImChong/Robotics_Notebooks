@@ -1,12 +1,28 @@
 ---
 type: entity
-tags: [paper, humanoid, loco-manipulation, imitation-learning, data-generation, mimicgen, whole-body-planning, vla, sim2real, synthetic-data, nvidia, ut-austin, unitree-g1]
+tags:
+  - paper
+  - humanoid
+  - loco-manipulation
+  - imitation-learning
+  - data-generation
+  - mimicgen
+  - whole-body-planning
+  - vla
+  - sim2real
+  - synthetic-data
+  - nvidia
+  - ut-austin
+  - unitree-g1
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2605.27724"
-openreview: "ekzk7TSLKr"
 venue: "arXiv preprint v1 (2026-05-26, cs.RO)；ICRA 2026 workshop / Best Paper Finalist 一说未在论文或项目页核实"
-code: https://github.com/NVlabs/humanoidmimicgen
+code: "https://github.com/NVlabs/humanoidmimicgen"
+summary: "HumanoidMimicGen（arXiv:2605.27724）将 MimicGen 式技能适配扩展到双足人形 loco-manipulation：Homie RL 下肢 + 上身关节控制的混合空间，交织全身 IK/cuRobo 规划与技能 DAG 执行，从单条 VR 示范合成 G1 九任务千级仿真数据；GR00T N1.6 VLA 平均成功率 0.89，sim-and-real co-training 真机平均 0.51→0.71。"
+original: ../../sources/papers/humanoidmimicgen_arxiv_2605_27724.md
+sources:
+  - ../../sources/papers/humanoidmimicgen_arxiv_2605_27724.md
 related:
   - ../tasks/loco-manipulation.md
   - ../methods/imitation-learning.md
@@ -20,10 +36,7 @@ related:
   - ./paper-hrl-stack-34-gr00t-n1.md
   - ./gr00t-visual-sim2real.md
   - ./paper-softmimicgen.md
-original: ../../sources/papers/humanoidmimicgen_arxiv_2605_27724.md
-sources:
-  - ../../sources/papers/humanoidmimicgen_arxiv_2605_27724.md
-summary: "HumanoidMimicGen（arXiv:2605.27724）将 MimicGen 式技能适配扩展到双足人形 loco-manipulation：Homie RL 下肢 + 上身关节控制的混合空间，交织全身 IK/cuRobo 规划与技能 DAG 执行，从单条 VR 示范合成 G1 九任务千级仿真数据；GR00T N1.6 VLA 平均成功率 0.89，sim-and-real co-training 真机平均 0.51→0.71。"
+openreview: ekzk7TSLKr
 ---
 
 # HumanoidMimicGen
@@ -149,6 +162,23 @@ flowchart TB
 | 平均 | 0.51 | 0.71 | |
 
 具身消融（附录 F、Table 3）：去腿的浮动基座变体平均 0.90，与 G1 的 0.89 相近，但逐任务差异大（Push Shelf Forward 1.00→0.53，Box Table to Shelf 0.53→1.00）。
+
+### 源码运行时序图
+
+官方仓库 `NVlabs/humanoidmimicgen` 提供仿真训练与策略运行入口 `scripts/train_policy_example.py`、`scripts/evaluate_policy_example.py` 与模块 `scripts/demo_random_action.py`（检出类/函数 `require_lerobot_runtime, parse_args, get_robot_type_and_model`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as scripts/train_policy_example.py
+    participant ENV as scripts/evaluate_policy_example.py
+    participant POL as scripts/demo_random_action.py
+    participant SIM as the
+    CLI->>ENV: Parse args & initialize environment via require_lerobot_runtime
+    ENV->>SIM: Step physics & sample observations/rewards
+    SIM-->>POL: Feed proprioception / visual observation tensor
+    POL->>ENV: Compute action via parse_args and log rollout/checkpoint
+```
 
 ## 评测证据与清单说法的对比核对
 

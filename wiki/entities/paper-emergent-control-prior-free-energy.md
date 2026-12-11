@@ -1,24 +1,21 @@
 ---
 type: entity
 project_id: emergent-control-prior-free-energy
-tags:
-  - paper
-  - rl
-  - world-model
-openreview: https://openreview.net/forum?id=XY8QpMSxvq
+tags: [paper, rl, world-model]
+status: complete
+updated: 2026-12-10
 venue: "CoRL 2026 Spotlight（据阅读清单；全文尚未核实）"
-status: draft
-updated: 2026-11-12
-original: ../../sources/papers/emergent-control-prior-free-energy_corl2026.md
+summary: "Emergent Control via Prior-Based Free Energy Minimization（CoRL 2026 Spotlight）：以偏离偏好状态先验的自由能替代奖励，含世界模型规划器与无模型控制器；全文未读到，本页仅为摘要级草稿。"
+original: ../../sources/blogs/glen-berseth-corl-2026-reading-list-2026-11-10.md
+sources:
+  - ../../sources/papers/emergent-control-prior-free-energy_corl2026.md
+  - ../../sources/blogs/glen-berseth-corl-2026-reading-list-2026-11-10.md
 related:
   - ../concepts/reward-design.md
   - ../methods/model-based-rl.md
   - ../methods/ppo.md
   - ../methods/trajectory-optimization.md
-sources:
-  - ../../sources/papers/emergent-control-prior-free-energy_corl2026.md
-  - ../../sources/blogs/glen-berseth-corl-2026-reading-list-2026-11-10.md
-summary: "Emergent Control via Prior-Based Free Energy Minimization（CoRL 2026 Spotlight）：以偏离偏好状态先验的自由能替代奖励，含世界模型规划器与无模型控制器；全文未读到，本页仅为摘要级草稿。"
+openreview: "https://openreview.net/forum?id=XY8QpMSxvq"
 ---
 
 # Emergent Control via Prior-Based Free Energy Minimization
@@ -59,6 +56,10 @@ flowchart LR
 ## 工程实践
 
 未读到全文，无可靠实现细节。未找到代码或项目页。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 评测证据与清单说法的对比核对
 

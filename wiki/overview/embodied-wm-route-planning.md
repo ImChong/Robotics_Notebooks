@@ -4,11 +4,12 @@ tags: [world-models, category-hub, survey, embodied-wm-six-routes]
 status: complete
 updated: 2026-12-10
 summary: "具身世界模型六路线 · 规划主导型 — 执行时在模型中试走，外部规划/验证裁决动作。"
+original: ../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
+sources:
+  - ../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
 related:
   - ./embodied-wm-six-routes-technology-map.md
   - ../methods/generative-world-models.md
-sources:
-  - ../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
 ---
 
 # 具身世界模型六路线 · 规划主导型
@@ -26,6 +27,20 @@ sources:
 | WM | World Model | 预测未来状态/观测的内部模型 |
 | WAM | World Action Model | 联合未来与动作的具身策略 |
 | MPC | Model Predictive Control | 模型内滚动搜索动作 |
+
+## 为什么重要
+
+- 为具身世界模型六路线 · 规划主导型研究与工程实践提供明确的方法基线、系统边界与可复现参考。
+- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
+
+## 核心机制
+
+具身世界模型六路线 · 规划主导型 — 执行时在模型中试走，外部规划/验证裁决动作。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 本组工作
 
@@ -65,20 +80,6 @@ flowchart LR
     Particle --> P1["RoboCraft · ParticleFormer · PointWorld"]
     VLAPlan --> V1["tau0-VLA (分支 beam search) · CheckVLA (风险越界改写)"]
 ```
-
-## 为什么重要
-
-- 为具身世界模型六路线 · 规划主导型研究与工程实践提供明确的方法基线、系统边界与可复现参考。
-- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
-
-## 核心机制
-
-具身世界模型六路线 · 规划主导型 — 执行时在模型中试走，外部规划/验证裁决动作。
-
-## 工程实践
-
-- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
-- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 局限与风险
 

@@ -1,34 +1,23 @@
 ---
-
 type: entity
-tags:
-  - paper
-  - humanoid
-  - soccer
-  - swarm-intelligence
-  - multi-robot
-  - decentralized-control
-  - robocup
-  - aco
-  - flocking
-  - sfu
+tags: [paper, humanoid, soccer, swarm-intelligence, multi-robot, decentralized-control, robocup, aco, flocking, sfu]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 venue: "Sensors 2025, 25(11):3496"
-doi: "10.3390/s25113496"
+summary: "Sensors 2025：面向人形足球队的去中心化群智能框架——轻量 UDP + ACO 蚁群角色分配 + Reynolds flocking 编队 + 自适应故障恢复；Webots 4v4 相对集中式基线进球 +25–40%、控球 +8–10%，角色重分配约 2.3 s。"
+original:
+  - ../../sources/papers/humanoid_soccer_swarm_intelligence_sensors_2025.md
+  - ../../sources/papers/robocup_spl_limited_communication_coordination_arxiv_2401_15026.md
+sources:
+  - ../../sources/papers/humanoid_soccer_swarm_intelligence_sensors_2025.md
+  - ../../sources/papers/robocup_spl_limited_communication_coordination_arxiv_2401_15026.md
 related:
   - ../tasks/humanoid-soccer.md
   - ../concepts/humanoid-multi-robot-coordination.md
   - ../methods/marl.md
   - ./paper-notebook-a-hierarchical-model-based-system-for-high-perfo.md
   - ../methods/htwk-gym.md
-sources:
-  - ../../sources/papers/humanoid_soccer_swarm_intelligence_sensors_2025.md
-  - ../../sources/papers/robocup_spl_limited_communication_coordination_arxiv_2401_15026.md
-summary: "Sensors 2025：面向人形足球队的去中心化群智能框架——轻量 UDP + ACO 蚁群角色分配 + Reynolds flocking 编队 + 自适应故障恢复；Webots 4v4 相对集中式基线进球 +25–40%、控球 +8–10%，角色重分配约 2.3 s。"
-original:
-  - ../../sources/papers/humanoid_soccer_swarm_intelligence_sensors_2025.md
-  - ../../sources/papers/robocup_spl_limited_communication_coordination_arxiv_2401_15026.md
+doi: 10.3390/s25113496
 ---
 
 # Swarm Intelligence for Collaborative Play in Humanoid Soccer Teams
@@ -56,6 +45,33 @@ original:
 - **与 RoboCup 通信趋势同向：** SPL 队均 WiFi 包量近年 **断崖式下降**（见 [人形多机协调](../concepts/humanoid-multi-robot-coordination.md) 与对照源 [robocup_spl_limited_communication_coordination_arxiv_2401_15026.md](../../sources/papers/robocup_spl_limited_communication_coordination_arxiv_2401_15026.md)）；本文 UDP + 本地决策是 **带宽友好** 的另一条路。
 - **可量化 swarm vs 集中式：** 4v4 Webots 报告 **进球 +25–40%**、控球 **+8–10%**、角色重分配 **2.3±0.4 s**（集中式 **5.1±0.6 s**）；20% 丢包或单机失效时性能降幅 **约 8–10%**。
 - **与 ARTEMIS 冠军栈形成对照轴：** [ARTEMIS](paper-notebook-a-hierarchical-model-based-system-for-high-perfo.md) 走 **集成感知–导航–集中 behavior planner** 真机夺冠；本文走 **全去中心化涌现**——代表人形足球群控两条主流范式（见 [人形多机协调](../concepts/humanoid-multi-robot-coordination.md)）。
+
+## 核心机制
+
+### ACO 角色分配
+
+- 角色集：门将、后卫、中场、前锋；周期 **100 ms** 更新信息素 $\tau_i[r]$。
+- 适应度：距球距离、踢球能力、电量/健康、场上情境（球在己方半场则偏防守）。
+- **平衡惩罚** $\text{penalty}(r)=\gamma\cdot\max(0,n(r)-1)$ 防止多人抢同一高信息素角色（$\gamma=0.2$）。
+- 网格搜索超参：**α=1.0, β=2.0, ρ=0.5**。
+
+### Flocking 编队
+
+- Reynolds 三规则：**cohesion**（支援聚团）、**alignment**（同向运动）、**separation**（防碰撞/扎堆）。
+- 按当前角色对三权重做 **进攻/防守调制**，支持中场转前锋等 **动态阵型**（Figure 7 轨迹快照）。
+
+### 通信协议
+
+- **UDP** 小包：序号、机器人 ID、时间戳、位姿、速度、角色、优先级、电量、可选意图；**>10 Hz** 目标。
+- **RLE** 压缩静止字段；拥塞时降频/裁剪非关键 payload。
+
+## 工程实践
+
+- **极低开销分布部署**：完整群智能决策层在普通 CPU（i5-8265U）单周期均值仅 **4.7±0.3 ms**，通过 RLE 压缩的 UDP 位置/意图/健康状态广播运行在 100 ms ACO 决策循环上；工程移植时需针对具体机型校准 `balance penalty`（$\gamma=0.2$）和场地网格尺度（论文采用 $90\times60$、0.1 m/格），并留好单机失效及 >20% 丢包时的本地退化阈值。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 架构总览
 
@@ -90,29 +106,6 @@ flowchart TB
   comm --> swarm
   swarm --> walk
 ```
-
-## 核心机制
-
-### ACO 角色分配
-
-- 角色集：门将、后卫、中场、前锋；周期 **100 ms** 更新信息素 $\tau_i[r]$。
-- 适应度：距球距离、踢球能力、电量/健康、场上情境（球在己方半场则偏防守）。
-- **平衡惩罚** $\text{penalty}(r)=\gamma\cdot\max(0,n(r)-1)$ 防止多人抢同一高信息素角色（$\gamma=0.2$）。
-- 网格搜索超参：**α=1.0, β=2.0, ρ=0.5**。
-
-### Flocking 编队
-
-- Reynolds 三规则：**cohesion**（支援聚团）、**alignment**（同向运动）、**separation**（防碰撞/扎堆）。
-- 按当前角色对三权重做 **进攻/防守调制**，支持中场转前锋等 **动态阵型**（Figure 7 轨迹快照）。
-
-### 通信协议
-
-- **UDP** 小包：序号、机器人 ID、时间戳、位姿、速度、角色、优先级、电量、可选意图；**>10 Hz** 目标。
-- **RLE** 压缩静止字段；拥塞时降频/裁剪非关键 payload。
-
-## 工程实践
-
-- **极低开销分布部署**：完整群智能决策层在普通 CPU（i5-8265U）单周期均值仅 **4.7±0.3 ms**，通过 RLE 压缩的 UDP 位置/意图/健康状态广播运行在 100 ms ACO 决策循环上；工程移植时需针对具体机型校准 `balance penalty`（$\gamma=0.2$）和场地网格尺度（论文采用 $90\times60$、0.1 m/格），并留好单机失效及 >20% 丢包时的本地退化阈值。
 
 ## 实验摘要（Webots 4v4）
 

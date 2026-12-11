@@ -1,27 +1,20 @@
 ---
 type: entity
-tags:
-  - paper
-  - humanoid
-  - industrial
-  - modular-system
-  - ros2
-  - colorado-boulder
-  - notre-dame
-  - unitree
+tags: [paper, humanoid, industrial, modular-system, ros2, colorado-boulder, notre-dame, unitree]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2608.21550"
+summary: "GOLEM（arXiv:2608.21550，CU Boulder）：H1-2 模块化电池拆解；6 m 导航 13.0 cm；抓取 97→87→37%；项目页列 org，GitHub API 404，按待核实。"
+original: ../../sources/papers/golem_humanoid_arxiv_2608_21550.md
+sources:
+  - ../../sources/papers/golem_humanoid_arxiv_2608_21550.md
+  - ../../sources/sites/golem-humanoid.md
+  - ../../sources/blogs/wechat_embodied_station_10_papers_glancewam_vla_crew_2026-08-30.md
 related:
   - ../tasks/loco-manipulation.md
   - ../concepts/whole-body-control.md
   - ./mjlab.md
   - ../overview/glancewam-vla-crew-10-papers-technology-map.md
-sources:
-  - ../../sources/papers/golem_humanoid_arxiv_2608_21550.md
-  - ../../sources/sites/golem-humanoid.md
-  - ../../sources/blogs/wechat_embodied_station_10_papers_glancewam_vla_crew_2026-08-30.md
-summary: "GOLEM（arXiv:2608.21550，CU Boulder）：H1-2 模块化电池拆解；6 m 导航 13.0 cm；抓取 97→87→37%；项目页列 org，GitHub API 404，按待核实。"
 ---
 
 # GOLEM：把人形工业拆解拆成可替换模块
@@ -47,14 +40,6 @@ summary: "GOLEM（arXiv:2608.21550，CU Boulder）：H1-2 模块化电池拆解�
 - **拆解危险且重复：** 目前几乎全靠人工。
 - **整系统数字不可比：** 能力阶梯一次只加一个模块，便于换方法。
 - **位姿误差会吃掉操作：** 导航 13 cm 误差把抓取从 87% 打到 37%。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 科罗拉多大学博尔德分校（University of Colorado Boulder）；圣母大学（University of Notre Dame） |
-| **平台** | Unitree H1-2；Hyundai Ioniq 5 电池包 |
-| **开源** | **待核实** — 项目页列 [golem-humanoid](https://github.com/golem-humanoid)，入库日 GitHub API 404 |
 
 ## 核心原理（方法）
 
@@ -83,6 +68,18 @@ flowchart TB
 | 读数字 | 按阶梯单独引用，不要合成一个「拆解成功率」 |
 | 操作预算 | 先量底座终点误差，再决定抓取容差 |
 | 稳定对照 | 采样 MPC 抗扰失败不能外推成「MPC 不能走」 |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 科罗拉多大学博尔德分校（University of Colorado Boulder）；圣母大学（University of Notre Dame） |
+| **平台** | Unitree H1-2；Hyundai Ioniq 5 电池包 |
+| **开源** | **待核实** — 项目页列 [golem-humanoid](https://github.com/golem-humanoid)，入库日 GitHub API 404 |
 
 ## 实验与评测
 

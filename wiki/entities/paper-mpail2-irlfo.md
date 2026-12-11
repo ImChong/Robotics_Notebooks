@@ -1,17 +1,14 @@
 ---
 type: entity
 project_id: mpail2-irlfo
-tags:
-  - paper
-  - uw
-  - inverse-rl
-  - world-model
-  - manipulation
+tags: [paper, uw, inverse-rl, world-model, manipulation]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2602.24121"
-code: https://github.com/UWRobotLearning/mpail2
-original:
+code: "https://github.com/UWRobotLearning/mpail2"
+summary: "MPAIL2（arXiv:2602.24121，CoRL 2026）：在线学习潜空间世界模型 + 对抗式逆强化学习奖励 + MPPI 规划，只用任务观测（无奖励、无示范动作、无预训练、无仿真）在真机从零学推块 / 抓放 / 放杯，并展示真机在线迁移。"
+original: ../../sources/papers/mpail2-irlfo_arxiv_2602_24121.md
+sources:
   - ../../sources/papers/mpail2-irlfo_arxiv_2602_24121.md
 related:
   - ../methods/inverse-reinforcement-learning.md
@@ -24,9 +21,6 @@ related:
   - ../comparisons/model-based-vs-model-free.md
   - ./paper-td-mpc2.md
   - ./paper-rcl-2401-16013-serl-a-software-suite-for-sample-efficient-robot.md
-sources:
-  - ../../sources/papers/mpail2-irlfo_arxiv_2602_24121.md
-summary: "MPAIL2（arXiv:2602.24121，CoRL 2026）：在线学习潜空间世界模型 + 对抗式逆强化学习奖励 + MPPI 规划，只用任务观测（无奖励、无示范动作、无预训练、无仿真）在真机从零学推块 / 抓放 / 放杯，并展示真机在线迁移。"
 ---
 
 # MPAIL2：在线世界模型使真机观测式逆强化学习成为可能（arXiv:2602.24121）
@@ -106,6 +100,23 @@ flowchart TD
 | 迁移：Block Push 反向（从零） | 88.2±5.7 / 80.3±11.5 | 52.9±11.8 | 26±9.8 | 均 0 |
 | 迁移：Pick-and-Place 反向（迁移后） | 94±10.2 / 47±29.4 | 16±17.9 | 18±5.8 | 均 0 |
 | 迁移：Pick-and-Place 反向（从零） | 53±36.7 / 43±29 | 12±11.7 | 12±5.8 | 均 0 |
+
+### 源码运行时序图
+
+官方仓库 `UWRobotLearning/mpail2` 提供仿真训练与策略运行入口 `mpail2/train/utils/demos.py`、`mpail2/train/utils/runtime.py` 与模块 `mpail2/envs/real/franka/network/client.py`（检出类/函数 `FrankaClient, resolve_demo_path, load_demonstrations`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as mpail2/train/utils/demos.py
+    participant ENV as mpail2/train/utils/runtime.py
+    participant POL as mpail2/envs/real/franka/network/client.py
+    participant SIM as torch
+    CLI->>ENV: Parse args & initialize environment via resolve_demo_path
+    ENV->>SIM: Step physics & sample observations/rewards
+    SIM-->>POL: Feed proprioception / visual observation tensor
+    POL->>ENV: Compute action via FrankaClient and log rollout/checkpoint
+```
 
 ## 评测证据与清单说法的对比核对
 

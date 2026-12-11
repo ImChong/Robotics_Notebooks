@@ -17,29 +17,34 @@ tags:
   - hkust
   - arxiv
 status: complete
-updated: 2026-10-16
+updated: 2026-12-10
 arxiv: "2610.00438"
-papers:
-  - "2610.18950"
 project: "https://lambdahumanoid.github.io/"
 code: "https://github.com/LambdaHumanoid/openlambda"
+summary: "λ₀ / HumanVerse-500（arXiv:2610.00438、2610.18950）以 500 小时第一视角人类移动操作数据训练全身 VLA；OpenLambda 已部分开源代码与 Stage II checkpoint，数据和完整 Stage III / 真机流程仍未发布。"
+original: ../../sources/papers/lambda0_arxiv_2610_00438.md
+sources:
+  - ../../sources/papers/lambda0_arxiv_2610_00438.md
+  - ../../sources/papers/lambda0_arxiv_2610_18950.md
+  - ../../sources/sites/lambdahumanoid-github-io.md
+  - ../../sources/repos/lambdahumanoid-openlambda.md
 related:
   - ../tasks/loco-manipulation.md
   - ../concepts/world-action-models.md
   - ./paper-wb-wam.md
   - ./paper-notebook-egomi-learning-active-vision-and-whole-body-mani.md
   - ../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md
-sources:
-  - ../../sources/papers/lambda0_arxiv_2610_00438.md
-  - ../../sources/papers/lambda0_arxiv_2610_18950.md
-  - ../../sources/sites/lambdahumanoid-github-io.md
-  - ../../sources/repos/lambdahumanoid-openlambda.md
-summary: "λ₀ / HumanVerse-500（arXiv:2610.00438、2610.18950）以 500 小时第一视角人类移动操作数据训练全身 VLA；OpenLambda 已部分开源代码与 Stage II checkpoint，数据和完整 Stage III / 真机流程仍未发布。"
+papers:
+  - 2610.18950
 ---
 
 # λ₀ / HumanVerse-500 / OpenLambda
 
 **λ₀**（早期报告 [arXiv:2610.00438](https://arxiv.org/abs/2610.00438)，后续技术报告 [arXiv:2610.18950](https://arxiv.org/abs/2610.18950)）是一种使用人类全身演示训练的人形移动操作 VLA；**OpenLambda** 提供其采集、动作对齐、训练与推理代码。
+
+## 一句话定义
+
+**λ₀ / HumanVerse-500 / OpenLambda**：λ₀ / HumanVerse-500（arXiv:2610.00438、2610.18950）以 500 小时第一视角人类移动操作数据训练全身 VLA；OpenLambda 已部分开源代码与 Stage II checkpoint，数据和完整 Stage III / 真机流程仍未发布。
 
 ## 英文缩写速查
 
@@ -54,6 +59,20 @@ summary: "λ₀ / HumanVerse-500（arXiv:2610.00438、2610.18950）以 500 小�
 - **把全身协调作为人类数据监督目标：** 从第一视角互动视频中恢复身体与手部运动，补足只监督手腕或手部动作时缺失的身体移动和姿态变化。
 - **把「人类经验可扩展」变成可检验的训练配方：** 三阶段训练分别学习互动、全身协调和机器人适配，能通过数据规模与阶段消融分析每部分的作用。
 - **评测连接仿真和真机：** 论文同时报告 SIMPLE 仿真结果与 4 项真机 loco-manipulation 任务，检验人类全身数据向机器人控制的迁移。
+
+## 核心机制
+
+λ₀ / HumanVerse-500（arXiv:2610.00438、2610.18950）以 500 小时第一视角人类移动操作数据训练全身 VLA；OpenLambda 已部分开源代码与 Stage II checkpoint，数据和完整 Stage III / 真机流程仍未发布。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 核心信息
 
@@ -96,6 +115,27 @@ HumanVerse-500 以轻量穿戴式系统同步采集第一视角视频和身体�
 - **数据扩展：** 作者报告 whole-body human data 增加时验证损失下降；验证的是论文所覆盖的数据规模范围，不应外推为任意数据量下都保持线性收益。
 - **阶段消融：** whole-body mid-training 对真机成功率的贡献高于另一人类数据阶段；人类示范也提高了机器人未见物体上的任务进度。
 
+## 与其他工作对比
+
+| 维度 | λ₀ | [WB-WAM](./paper-wb-wam.md) | [EgoMI](./paper-notebook-egomi-learning-active-vision-and-whole-body-mani.md) |
+|---|---|---|---|
+| 人类数据角色 | 第一视角全身人类数据作为预训练 / mid-training 主体（HumanVerse-500） | 异构身–手数据预训练世界动作模型 | 第一视角人类演示直接用于模仿学习 |
+| 模型形态 | 全身人形 VLA（三阶段训练） | 世界动作模型（WAM），联合预测未来与动作 | 主动视觉 + 双臂操作策略 |
+| 机器人平台 | Unitree G1（腿足人形） | 人形 loco-manipulation | Rainbow RBY1（轮式半人形） |
+| 开放状态 | 代码 / 权重 / 数据待发布 | 见实体页 | 代码 coming soon |
+
+相对 EgoMI 只监督头部与双臂，λ₀ 把**身体移动与姿态**也纳入人类数据监督；相对 WB-WAM，λ₀ 不显式预测未来观测，而是把人类经验压进共享 VLA 表示再适配机器人。
+
+## 结论
+
+**这项工作支持一个明确判断：高覆盖的人类第一视角全身数据可以补足机器人遥操作数据稀缺，并改善人形移动操作迁移；当前证据仍以论文报告为准，尚待开放实现复现。**
+
+- **主要增量是数据和训练阶段设计：** HumanVerse-500 提供同步的人类第一视角、身体与手部监督；Stage II 将全身协调作为专门训练阶段。
+- **看结果时保留评测边界：** 3.9 个百分点来自 SIMPLE 仿真，22.5 个百分点来自 4 项真机任务；两者分别对照论文自己的最强基线。
+- **不要把数据规模等同于公开可用：** 截至入库日期没有数据集下载链接，500 小时数据无法据当前页面独立获取。
+- **复现关键待确认：** HumanVerse-500 的具体许可、标注格式、训练代码、模型权重以及 G1 适配接口尚未从公开链接核实。
+
+
 ## 源码运行时序图
 
 OpenLambda 已公开 λ₀ 模型训练与推理代码；推理服务输出动作预测，但当前 README 尚未给出完整机器人控制闭环。
@@ -118,27 +158,6 @@ sequenceDiagram
 ```
 
 仓库目前未提供完整 Stage III 数据工作流与真机控制桥接，因此最后一段执行需由用户系统补齐。
-
-## 与其他工作对比
-
-| 维度 | λ₀ | [WB-WAM](./paper-wb-wam.md) | [EgoMI](./paper-notebook-egomi-learning-active-vision-and-whole-body-mani.md) |
-|---|---|---|---|
-| 人类数据角色 | 第一视角全身人类数据作为预训练 / mid-training 主体（HumanVerse-500） | 异构身–手数据预训练世界动作模型 | 第一视角人类演示直接用于模仿学习 |
-| 模型形态 | 全身人形 VLA（三阶段训练） | 世界动作模型（WAM），联合预测未来与动作 | 主动视觉 + 双臂操作策略 |
-| 机器人平台 | Unitree G1（腿足人形） | 人形 loco-manipulation | Rainbow RBY1（轮式半人形） |
-| 开放状态 | 代码 / 权重 / 数据待发布 | 见实体页 | 代码 coming soon |
-
-相对 EgoMI 只监督头部与双臂，λ₀ 把**身体移动与姿态**也纳入人类数据监督；相对 WB-WAM，λ₀ 不显式预测未来观测，而是把人类经验压进共享 VLA 表示再适配机器人。
-
-## 结论
-
-**这项工作支持一个明确判断：高覆盖的人类第一视角全身数据可以补足机器人遥操作数据稀缺，并改善人形移动操作迁移；当前证据仍以论文报告为准，尚待开放实现复现。**
-
-- **主要增量是数据和训练阶段设计：** HumanVerse-500 提供同步的人类第一视角、身体与手部监督；Stage II 将全身协调作为专门训练阶段。
-- **看结果时保留评测边界：** 3.9 个百分点来自 SIMPLE 仿真，22.5 个百分点来自 4 项真机任务；两者分别对照论文自己的最强基线。
-- **不要把数据规模等同于公开可用：** 截至入库日期没有数据集下载链接，500 小时数据无法据当前页面独立获取。
-- **复现关键待确认：** HumanVerse-500 的具体许可、标注格式、训练代码、模型权重以及 G1 适配接口尚未从公开链接核实。
-
 ## 局限与风险
 
 - **部分开源而非完整复现包：** OpenLambda 提供训练/推理代码和 Stage II 100k checkpoint，但 HumanVerse-500 与预训练/mid-training 数据未包含，完整 Stage III post-training、仿真评测及真机部署流程仍在准备。

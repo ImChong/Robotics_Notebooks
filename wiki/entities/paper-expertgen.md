@@ -1,16 +1,14 @@
 ---
 type: entity
 project_id: expertgen
-tags:
-  - paper
-  - sim2real
-  - diffusion-policy
-  - reinforcement-learning
-  - rai-institute
-  - ut-austin
+tags: [paper, sim2real, diffusion-policy, reinforcement-learning, rai-institute, ut-austin]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2603.15956"
+summary: "ExpertGen（arXiv:2603.15956）：用少量不完美示范训练状态扩散先验，在并行仿真中以 FastTD3 只优化初始噪声（DSRL），仅凭稀疏成功奖励得到专家策略，再 DAgger 蒸馏为视觉策略零样本上 Franka 真机。"
+original: ../../sources/papers/expertgen_arxiv_2603_15956.md
+sources:
+  - ../../sources/papers/expertgen_arxiv_2603_15956.md
 related:
   - ../methods/diffusion-policy.md
   - ../methods/dagger.md
@@ -26,10 +24,6 @@ related:
   - ../entities/paper-ross-dagger.md
   - ../entities/paper-sa-2512-17853-anytask-an-automated-task-and-data-generation-fr.md
   - ../entities/paper-notebook-fasttd3-simple-fast-and-capable-reinforcement-le.md
-sources:
-  - ../../sources/papers/expertgen_arxiv_2603_15956.md
-original: ../../sources/papers/expertgen_arxiv_2603_15956.md
-summary: "ExpertGen（arXiv:2603.15956）：用少量不完美示范训练状态扩散先验，在并行仿真中以 FastTD3 只优化初始噪声（DSRL），仅凭稀疏成功奖励得到专家策略，再 DAgger 蒸馏为视觉策略零样本上 Franka 真机。"
 ---
 
 # ExpertGen（arXiv:2603.15956）
@@ -83,6 +77,10 @@ flowchart LR
 - **DAgger 细节：** 教师混合比例 α 从 1.0 线性衰减，真机 Lift Banana 上最终 α 取低而非零最优（75.0%，表 V）；仿真中差别可忽略。
 - **示范量：** 约 200 条不完美示范即够，降到 50 条时四任务平均降至 58.2%（Sec. VII-B，图 7）。
 - **RL 算法选择：** 同设置下 FastTD3 一致优于 PPO 变体（表 I，Sec. VII-C）；PPO 变体需大的初始 log-std（附录 A）。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 评测证据与清单说法的对比核对
 

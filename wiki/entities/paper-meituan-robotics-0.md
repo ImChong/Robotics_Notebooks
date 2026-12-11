@@ -1,20 +1,15 @@
 ---
 type: entity
 project_id: meituan-robotics-0
-tags:
-  - paper
-  - vla
-  - desktop-manipulation
-  - human-in-the-loop
-  - dagger
-  - embodied-agent
-  - meituan
+tags: [paper, vla, desktop-manipulation, human-in-the-loop, dagger, embodied-agent, meituan]
 status: complete
-updated: 2026-11-09
+updated: 2026-12-10
 arxiv: "2611.08577"
-code: https://github.com/Meituan-Robotics/Meituan-Robotics-0
-project: https://meituan-robotics.github.io/Meituan-Robotics-0/
-original:
+project: "https://meituan-robotics.github.io/Meituan-Robotics-0/"
+code: "https://github.com/Meituan-Robotics/Meituan-Robotics-0"
+summary: "Meituan-Robotics-0（arXiv:2611.08577）：面向固定底座桌面操作的 VLA 基础模型加事件驱动智能体；147M 视觉语言样本与 15,060 小时 12 本体机器人数据，三阶段训练，提出 Rollback 采集与 CFG-DAgger（网线插接 30 次评估 SR 70%，对照 RECAP 60%）。"
+original: ../../sources/papers/meituan-robotics-0_arxiv_2611_08577.md
+sources:
   - ../../sources/papers/meituan-robotics-0_arxiv_2611_08577.md
 related:
   - ../methods/vla.md
@@ -32,9 +27,6 @@ related:
   - ./paper-harness-vla.md
   - ./paper-simplememvla.md
   - ./paper-pi05-open-world-vla.md
-sources:
-  - ../../sources/papers/meituan-robotics-0_arxiv_2611_08577.md
-summary: "Meituan-Robotics-0（arXiv:2611.08577）：面向固定底座桌面操作的 VLA 基础模型加事件驱动智能体；147M 视觉语言样本与 15,060 小时 12 本体机器人数据，三阶段训练，提出 Rollback 采集与 CFG-DAgger（网线插接 30 次评估 SR 70%，对照 RECAP 60%）。"
 ---
 
 # Meituan-Robotics-0（MR0，arXiv:2611.08577）
@@ -113,6 +105,31 @@ flowchart TD
 - **异步动作块合并：** 后台线程以约 3 Hz 预测，控制环 30 Hz 消费；新块到达时丢弃已过期的前 d=min(k, K_lat) 步，并与旧缓冲线性混合（式 7–8，沿用 χ0 的时间块平滑）。
 - **事件驱动智能体：** Monitor 以 2 Hz 把 8 帧、2 秒窗口转成结构化描述；Memory Manager 合并成事件并附 4–8 张关键帧，同时输出是否需要重新评估（z_t）；Planner 仅在 z_t=1 时决定保持、前进、等待或重规划。三者用 Qwen3.5-35B-A3B。
 
+## 工程实践
+
+- **硬件与观测（附录 A）：** 双臂 AgileX PiPER，头部 + 左右腕共 3 路 640×480 相机，经 Smart Resize 到约 352×256；动作块 H=50，20 维末端表示；状态与动作按 1% / 99% 分位归一化。
+- **数据量（表 6）：** 字母块 500 示范 + 200 HIL；叠衣服 400 + 400；网线 200 + 450 Rollback（对 π0.5 的对比使用 1,400 多条网线回合）。
+- **异步执行参数（表 7）：** f_c=30 Hz，f_π=3 Hz，H=50，K_lat=4，最小旧参考长度 8，2 次暖启动查询。
+- **RECAP 超参（表 8）：** 价值学习 6,000 步 / batch 256，策略 30,000 步 / batch 128，N=H=50。
+- **开源状态：** 首页与项目页均列出代码、模型、数据入口；本次仅读到项目页，GitHub 仓库内容未核实，复现前需自行确认权重与数据是否放出。
+
+### 源码运行时序图
+
+官方仓库 `Meituan-Robotics/Meituan-Robotics-0` 提供模型推理/评测/部署入口 `deployment/model_server/tools/websocket_policy_client.py`、`examples/Robotwin/eval_files/run_policy_server.sh` 与 `deployment/model_server/server_policy.py`（代码检出 `WebsocketClientPolicy, main, build_argparser`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as deployment/model_server/tools/websocket_policy_c
+    participant SRV as examples/Robotwin/eval_files/run_policy_server.s
+    participant MOD as deployment/model_server/server_policy.py
+    participant ROB as websockets
+    CLI->>SRV: Start policy runner via main
+    ROB->>SRV: Send multi-view image, state, and task instruction
+    SRV->>MOD: Forward world/action model WebsocketClientPolicy
+    MOD-->>ROB: Return denoised / decoded action chunk for closed-loop step
+```
+
 ## 关键结果（作者报告，带出处）
 
 | 评测 | 设置 | 结果 | 出处 |
@@ -134,14 +151,6 @@ flowchart TD
 5. **智能体部分无聚合指标**：Monitor / Memory / Planner 只有两个定性案例，部署前需自行评估长程任务成功率。
 6. **部署代价**：全部真机实验在同一 AgileX PiPER 平台；异步合并参数（30 Hz 控制、3 Hz 推理、K_lat=4）可直接参照表 7。
 
-## 工程实践
-
-- **硬件与观测（附录 A）：** 双臂 AgileX PiPER，头部 + 左右腕共 3 路 640×480 相机，经 Smart Resize 到约 352×256；动作块 H=50，20 维末端表示；状态与动作按 1% / 99% 分位归一化。
-- **数据量（表 6）：** 字母块 500 示范 + 200 HIL；叠衣服 400 + 400；网线 200 + 450 Rollback（对 π0.5 的对比使用 1,400 多条网线回合）。
-- **异步执行参数（表 7）：** f_c=30 Hz，f_π=3 Hz，H=50，K_lat=4，最小旧参考长度 8，2 次暖启动查询。
-- **RECAP 超参（表 8）：** 价值学习 6,000 步 / batch 256，策略 30,000 步 / batch 128，N=H=50。
-- **开源状态：** 首页与项目页均列出代码、模型、数据入口；本次仅读到项目页，GitHub 仓库内容未核实，复现前需自行确认权重与数据是否放出。
-
 ## 与其他工作对比
 
 | 对照 | 差异读法 |
@@ -151,6 +160,10 @@ flowchart TD
 | [SimPT 等干预式后训练](./paper-simpt-intervention-based-vla-post-training.md) | 同属利用人工干预数据的 VLA 后训练，机制细节需分别读原文 |
 | [Harness VLA](./paper-harness-vla.md)、[SimpleMemVLA](./paper-simplememvla.md) | 同为长程记忆 / 智能体路线；MR0 的记忆在 VLA 之外的事件层，策略本身无历史（RoboDojo 带历史变体例外） |
 | [RLinf-VLA](./paper-rlinf-vla.md) | MR0 的 RECAP 价值模型实现自述沿用 RLinf 的 RECAP 实现（附录 C.2） |
+
+## 小站说法核对
+
+对「具身智能小站」2026-11-09 条目逐条核对：「每策略每任务测试 30 次」属实（5.2.1 节）；「使用 Rollback 数据时 CFG-DAgger 网线插接 70%、RECAP 60%」属实（5.2.2 节、图 11）；「纠错收益来自特定后训练设置」与论文只在网线任务做该对比一致；「跨任务记忆和中断后恢复主要作定性展示」属实（5.2.3 节）。机构：论文首页仅署 Meituan Robotics Team。
 
 ## 局限与未验证之处
 
@@ -169,11 +182,8 @@ flowchart TD
 - RoboDojo 的第五名排位依赖作者选取并展示的条目与 2026-10-26 榜单快照，基线数字按官方榜单抄录，本页未回榜单核对。
 - 真机三任务全部在同一 AgileX PiPER 平台，论文未做跨本体真机评估；「跨本体迁移」的证据主要来自仿真与数据规模叙述。
 
-## 小站说法核对
-
-对「具身智能小站」2026-11-09 条目逐条核对：「每策略每任务测试 30 次」属实（5.2.1 节）；「使用 Rollback 数据时 CFG-DAgger 网线插接 70%、RECAP 60%」属实（5.2.2 节、图 11）；「纠错收益来自特定后训练设置」与论文只在网线任务做该对比一致；「跨任务记忆和中断后恢复主要作定性展示」属实（5.2.3 节）。机构：论文首页仅署 Meituan Robotics Team。
-
 ## 关联页面
+
 - [具身智能小站 11-09：29 篇论文阅读坐标](../overview/embodied-station-2026-11-09-29-papers-technology-map.md)
 
 - [VLA（Vision-Language-Action）](../methods/vla.md)

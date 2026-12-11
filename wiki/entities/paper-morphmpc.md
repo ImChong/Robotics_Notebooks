@@ -1,20 +1,19 @@
 ---
 type: entity
 project_id: morphmpc
-arxiv: "2612.07741"
-title: "MorphMPC｜用可微接触 MPC 跨本体迁移灵巧操作"
-summary: "MorphMPC 依目标机器人形态枚举可用接触映射，通过闭环求解评估候选，并以可微接触模型预测控制追踪人类演示的物体运动。"
 tags: [paper, mpc, contact, dexterity, retargeting, manipulation]
 status: complete
-updated: 2026-12-08
-original:
-  - ../../sources/papers/morphmpc.md
+updated: 2026-12-10
+arxiv: "2612.07741"
+summary: "MorphMPC 依目标机器人形态枚举可用接触映射，通过闭环求解评估候选，并以可微接触模型预测控制追踪人类演示的物体运动。"
+original: ../../sources/papers/morphmpc.md
 sources:
   - ../../sources/papers/morphmpc.md
 related:
   - ../methods/model-predictive-control.md
   - ../methods/spider-physics-informed-dexterous-retargeting.md
   - ../tasks/manipulation.md
+title: MorphMPC｜用可微接触 MPC 跨本体迁移灵巧操作
 ---
 
 # MorphMPC: Morphology-Aware Dexterity Transfer Across Embodiments via Differentiable Contact Model Predictive Control｜用可微接触 MPC 跨本体迁移灵巧操作
@@ -53,6 +52,14 @@ flowchart LR
   U --> S
 ```
 
+## 工程实践
+
+实验从 AprilTag 和 ZED 2i 得到物体位姿，以机械臂和手的反馈初始化每个预测窗口；无有效位姿时不推进。手掌目标要经安装变换和 IK 转为机械臂目标，手指动作在机械臂动作确认后执行。双指配置是在同一 LEAP Hand 上禁用部分手指，不是换两种独立的实体产品。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验与评测
 
 - **仿真**：12 类任务，含四指、少指和 Robotiq 平行夹爪。表 III 的双指 LEAP 条件由固定配对的 75.00% 到双侧自适应的 83.33%；部分位置跟踪误差并未全面优于 OmniRetarget。摘要的约 85 倍比较是含任务策略训练的重定向管线耗时，不是控制频率。
@@ -61,10 +68,6 @@ flowchart LR
 ## 与其他工作对比
 
 SPIDER 处理基于物理的轨迹重定向；本评测在真机设定下也用新状态重规划，但其接触对应固定且使用采样求解。OmniRetarget 的报告时间含任务策略训练，比的是另一条重定向管线。
-
-## 工程实践
-
-实验从 AprilTag 和 ZED 2i 得到物体位姿，以机械臂和手的反馈初始化每个预测窗口；无有效位姿时不推进。手掌目标要经安装变换和 IK 转为机械臂目标，手指动作在机械臂动作确认后执行。双指配置是在同一 LEAP Hand 上禁用部分手指，不是换两种独立的实体产品。
 
 ## 结论
 

@@ -1,4 +1,6 @@
 # Humanoid Rickshaw Pulling 来源归档
+- **核对范围：** 已提取并核对 arXiv:2610.04238 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 - **论文：** https://arxiv.org/abs/2610.04238
 - **HTML v2：** https://arxiv.org/html/2610.04238v2

@@ -2,14 +2,15 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
 status: complete
-updated: 2026-11-06
+updated: 2026-12-10
 arxiv: "2602.03511"
+summary: "非结构地形上，人形机器人的传感器会出错、模型也不准，观测噪声容易在闭环里被放大成失稳。CMR 的思路是：与其在原始观测空间里硬抗噪声，不如把观测映射到一个「收缩」潜空间——在那里相邻状态的扰动会随时间逐步收缩衰减。它用对比学习（InfoNCE）保住任务相关的语义结构（防止收缩过度把有用信息也压没了），同时用 Lipschitz 正则显式逼策略满足收缩条件，二者写成一个辅助损失直接加进 PPO；理论上还证明了：当潜动态满足收缩性（κ<1），策略性能因噪声的退化被一个与时间步长无关的上界 O(η/(1−κ)) 框住，而非标准分析里随时域指数爆炸。"
+original: ../../sources/papers/humanoid_pnb_cmr.md
+sources:
+  - ../../sources/papers/humanoid_pnb_cmr.md
 related:
   - ../overview/paper-notebook-category-05-locomotion.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_cmr.md
-summary: "非结构地形上，人形机器人的传感器会出错、模型也不准，观测噪声容易在闭环里被放大成失稳。CMR 的思路是：与其在原始观测空间里硬抗噪声，不如把观测映射到一个「收缩」潜空间——在那里相邻状态的扰动会随时间逐步收缩衰减。它用对比学习（InfoNCE）保住任务相关的语义结构（防止收缩过度把有用信息也压没了），同时用 Lipschitz 正则显式逼策略满足收缩条件，二者写成一个辅助损失直接加进 PPO；理论上还证明了：当潜动态满足收缩性（κ<1），策略性能因噪声的退化被一个与时间步长无关的上界 O(η/(1−κ)) 框住，而非标准分析里随时域指数爆炸。"
 ---
 
 # CMR
@@ -101,6 +102,28 @@ $$
 
 方法拆解（深读笔记小节）：核心：把观测映到「收缩」潜空间；两个目标缝在一起；总损失（即插即用）；网络与训练管线。
 
+## 工程实践
+
+| 项目 | 论文设定 |
+|---|---|
+| 机器人 | Unitree G1，12-DOF（上身锁定）与 29-DOF（全身）两种配置 |
+| 仿真训练 | Isaac Gym，1200 个并行环境，单张 A100 GPU |
+| 策略优化 | PPO，双 critic 结构（沿用 BeamDojo [6]）；actor 隐层 [512, 256, 128]，ELU |
+| 编码器 | 隐层 [256, 256, 128]，ELU（Contractive Encoder） |
+| 关键超参 | 对比温度 τ=0.04；κ=0.1；λ=0.05（Table IV） |
+| 训练噪声 | 仅注入感知观测，α=1（沿用 BeamDojo）；评测时 α 可至 3 |
+| 地形 | 六类非结构地形 I–VI（不平地、踏脚石、平衡木等） |
+| 评测指标 | Joint Power、Action Rate、Action Smoothness、DoF Vel / Acc、Distance、Command Tracking Error |
+| sim-to-sim | 训练策略迁移到 MuJoCo，并在噪声条件下测试 |
+| 源码开放核查（步骤 2.5） | 论文正文未给出项目页；arXiv 摘要页未见官方仓库。判定为未开源（未核实） |
+| 源码运行时序图 | **不适用**（未开源：论文与 arXiv 摘要页均未给出官方仓库；无可对齐的运行入口） |
+
+复现注意：论文未详细说明 InfoNCE 的正、负样本构造方式，也未给出嵌入 $\phi$ 的输入/输出维度与 Lipschitz 项中 $(s_t, s'_t)$ 配对的具体采样方式（未核实），需要以附录与作者代码（若后续发布）为准。调试时可优先监控 Distance、Joint Power 与 Action Smoothness 三项，它们在论文表格中的差异最明显。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -156,24 +179,6 @@ Case II 下 CMR 的 Distance 为 7.2，Joint Power 为 1012.3；LCP 的 Joint Po
 
 与 wiki 内同主题页的对照：域随机化等工程手段见 [domain-randomization](../concepts/domain-randomization.md)；噪声训练的仿真—真机关系见 [sim2real](../concepts/sim2real.md)。
 
-## 工程实践
-
-| 项目 | 论文设定 |
-|---|---|
-| 机器人 | Unitree G1，12-DOF（上身锁定）与 29-DOF（全身）两种配置 |
-| 仿真训练 | Isaac Gym，1200 个并行环境，单张 A100 GPU |
-| 策略优化 | PPO，双 critic 结构（沿用 BeamDojo [6]）；actor 隐层 [512, 256, 128]，ELU |
-| 编码器 | 隐层 [256, 256, 128]，ELU（Contractive Encoder） |
-| 关键超参 | 对比温度 τ=0.04；κ=0.1；λ=0.05（Table IV） |
-| 训练噪声 | 仅注入感知观测，α=1（沿用 BeamDojo）；评测时 α 可至 3 |
-| 地形 | 六类非结构地形 I–VI（不平地、踏脚石、平衡木等） |
-| 评测指标 | Joint Power、Action Rate、Action Smoothness、DoF Vel / Acc、Distance、Command Tracking Error |
-| sim-to-sim | 训练策略迁移到 MuJoCo，并在噪声条件下测试 |
-| 源码开放核查（步骤 2.5） | 论文正文未给出项目页；arXiv 摘要页未见官方仓库。判定为未开源（未核实） |
-| 源码运行时序图 | **不适用**（未开源：论文与 arXiv 摘要页均未给出官方仓库；无可对齐的运行入口） |
-
-复现注意：论文未详细说明 InfoNCE 的正、负样本构造方式，也未给出嵌入 $\phi$ 的输入/输出维度与 Lipschitz 项中 $(s_t, s'_t)$ 配对的具体采样方式（未核实），需要以附录与作者代码（若后续发布）为准。调试时可优先监控 Distance、Joint Power 与 Action Smoothness 三项，它们在论文表格中的差异最明显。
-
 ## 局限与风险
 
 - **理论前提较强**：定理 2 假设嵌入满足收缩条件（$\kappa<1$ 且含 $\epsilon_t$ 项），而网络是否在训练中稳定地满足该条件，论文只通过 Lipschitz 损失间接施加，没有在线验证。界 $O(\cdot)$ 中的常数（$L_\phi$、$L_f$、$M$ 等）没有数值估计。
@@ -185,7 +190,7 @@ Case II 下 CMR 的 Distance 为 7.2，Joint Power 为 1012.3；LCP 的 Joint Po
 - **复现风险**：无官方代码，Lipschitz 项与 InfoNCE 的实现细节需自行补全（见 [工程实践](#工程实践)）。
 - **文献表述**：「首次将收缩映射定理引入人形运动」为作者声称，未经独立核对。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-05-locomotion](../overview/paper-notebook-category-05-locomotion.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

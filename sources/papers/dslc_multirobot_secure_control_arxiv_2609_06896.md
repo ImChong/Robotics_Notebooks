@@ -1,4 +1,6 @@
 # Distributed Secure Learning Control for Large-scale Multirobots under Stealthy Actuator Attacks（arXiv:2609.06896）
+- **核对范围：** 已提取并核对 arXiv:2609.06896 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 > 来源归档（paper）
 

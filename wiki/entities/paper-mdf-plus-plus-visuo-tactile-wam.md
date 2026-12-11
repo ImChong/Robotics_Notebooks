@@ -1,16 +1,14 @@
 ---
 type: entity
 project_id: mdf-plus-plus-visuo-tactile-wam
-tags:
-  - paper
-  - world-model
-  - tactile
-  - diffusion
-  - umich
+tags: [paper, world-model, tactile, diffusion, umich]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2611.09293"
+summary: "MDF++（arXiv:2611.09293，UMich）：在 MDF 扩散骨干上端到端微调视觉与触觉编码器，每个编码器只接收其他流的去噪梯度，以避免特征坍缩；5 个仿真任务平均 86.9%，两个真机螺纹任务成功率 80% 与 40%。"
 original: ../../sources/papers/mdfpp-visuo-tactile-wam_arxiv_2611_09293.md
+sources:
+  - ../../sources/papers/mdfpp-visuo-tactile-wam_arxiv_2611_09293.md
 related:
   - ../concepts/world-action-models.md
   - ../concepts/visuo-tactile-fusion.md
@@ -23,9 +21,6 @@ related:
   - ../entities/isaac-lab.md
   - ../entities/paper-vt-wam-visuotactile-contact-rich.md
   - ../entities/paper-sa-2606-26663-tactile-wam-touch-aware-world-action-model-with.md
-sources:
-  - ../../sources/papers/mdfpp-visuo-tactile-wam_arxiv_2611_09293.md
-summary: "MDF++（arXiv:2611.09293，UMich）：在 MDF 扩散骨干上端到端微调视觉与触觉编码器，每个编码器只接收其他流的去噪梯度，以避免特征坍缩；5 个仿真任务平均 86.9%，两个真机螺纹任务成功率 80% 与 40%。"
 ---
 
 # MDF++：端到端表示学习的视触觉世界动作模型（arXiv:2611.09293）
@@ -84,6 +79,10 @@ flowchart LR
 - **输入模态（Table 5）：** Factory 仿真任务含力，ManiFeel 与真机任务不用力输入。
 - **真机硬件（5.4）：** Franka Research 3、WSG-50、GelSight Mini（只给策略右指图像）、腕部 RealSense。
 - **评测（5.4、附录 B）：** 每策略每任务 20 次，阶段式评分（对齐 60，旋转半圈 75，啮合 95，释放并固定 100，另有卡住 65 与提前释放加 5 分的规则）。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 评测证据与清单说法的对比核对
 

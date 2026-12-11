@@ -2,10 +2,14 @@
 type: entity
 tags: [paper, world-models, video-generation, camera-control, positional-encoding, diffusion, hkust]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2609.01252"
-project: https://qiaozhijian.github.io/merope/
+project: "https://qiaozhijian.github.io/merope/"
 summary: "MeRoPE（arXiv:2609.01252，HKUST 等）为相机可控视频生成提出范数保持的 Metric RoPE：正交射线旋转 + 多频 metric 平移 RoPE + 极线视差锚，在 nuScenes 大基线与 PanShot 多样光学上优于 UCPE/PRoPE；骨干 Wan2.2 TI2V-5B，代码待公开。"
+original: ../../sources/papers/merope_arxiv_2609_01252.md
+sources:
+  - ../../sources/papers/merope_arxiv_2609_01252.md
+  - ../../sources/sites/merope.md
 related:
   - ../methods/generative-world-models.md
   - ../concepts/video-as-simulation.md
@@ -13,9 +17,6 @@ related:
   - ./paper-panoworld-real-world-panoramic-generation.md
   - ./paper-wan-move.md
   - ./paper-dreamx-phi.md
-sources:
-  - ../../sources/papers/merope_arxiv_2609_01252.md
-  - ../../sources/sites/merope.md
 ---
 
 # MeRoPE：相机可控视频生成的 Metric 旋转位置编码
@@ -117,6 +118,20 @@ attention 得分含 **未归一化** 项 $h_k(\mathbf{u}^q)^\top\Delta\mathbf{o}
 
 深度依赖方法（URoPE、RayRoPE）在像素/深度空间放松 (B)，且难以同时满足 (A)。
 
+## 工程实践
+
+| 项 | 口径 |
+|----|------|
+| 输入 | 每 token：**时间** + **校准射线**（原点、方向）；来自已知外参内参或 SLAM/标定 |
+| 注入点 | Geometry-aware attention：替换 $q^\top k$ 为 $q^\top \mathcal{U}_{ab} k$（value 路径同理） |
+| 骨干 | 论文默认 **Wan2.2 TI2V-5B**（nuScenes）、**Wan2.1 T2V-1.3B**（PanShot） |
+| 不需 | 推理期 VGGT / Depth Anything / 点云渲染（与 Gen3C、ViewCrafter 等显式 3D 引导路线对比） |
+| 源码运行时序图 | **不适用**（截至 **2026-09-06** 项目页与论文均未提供可运行官方仓库；摘要写 code will be released） |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验与评测
 
 | 设置 | 骨干 | 数据 / 任务 | 报告要点 |
@@ -139,16 +154,6 @@ attention 得分含 **未归一化** 项 $h_k(\mathbf{u}^q)^\top\Delta\mathbf{o}
 6. **开源前复现边界：** 截至入库日 **无官方仓库**；复现需自实现 $\mathcal{U}_{ab}$ 注入 Wan attention 与训练配方。
 7. **与操纵 WM 的关系：** 本文条件为 **相机外参/射线**，不替代 [DreamX-Phi](./paper-dreamx-phi.md) 式 **末端 SE(3) 动作**；可作为 **环视/驾驶 rollout** 的几何层，再叠动作或语义条件。
 
-## 工程实践
-
-| 项 | 口径 |
-|----|------|
-| 输入 | 每 token：**时间** + **校准射线**（原点、方向）；来自已知外参内参或 SLAM/标定 |
-| 注入点 | Geometry-aware attention：替换 $q^\top k$ 为 $q^\top \mathcal{U}_{ab} k$（value 路径同理） |
-| 骨干 | 论文默认 **Wan2.2 TI2V-5B**（nuScenes）、**Wan2.1 T2V-1.3B**（PanShot） |
-| 不需 | 推理期 VGGT / Depth Anything / 点云渲染（与 Gen3C、ViewCrafter 等显式 3D 引导路线对比） |
-| 源码运行时序图 | **不适用**（截至 **2026-09-06** 项目页与论文均未提供可运行官方仓库；摘要写 code will be released） |
-
 ## 局限与风险
 
 - **开源状态：** **宣称将开源 / 待发布** — 摘要 "Code will be made publicly available"，[项目页](https://qiaozhijian.github.io/merope/) **无 GitHub/HF 链接**（见 [`sources/sites/merope.md`](../../sources/sites/merope.md)）。
@@ -165,13 +170,6 @@ attention 得分含 **未归一化** 项 $h_k(\mathbf{u}^q)^\top\Delta\mathbf{o}
 - [Wan-Move](./paper-wan-move.md) — **潜空间轨迹** 运动控制（像素级点轨迹 vs 本文外参级）
 - [Video-as-Simulation](../concepts/video-as-simulation.md) — 视频 rollout 作仿真代理的适用边界
 
-## 推荐继续阅读
-
-- [MeRoPE 项目页](https://qiaozhijian.github.io/merope/)
-- [Wan 技术报告（arXiv:2503.20314）](https://arxiv.org/abs/2503.20314)
-- [UCPE 对照工作（项目页检索 Unified Camera Positional Encoding）](https://arxiv.org/search/?query=Unified+Camera+Positional+Encoding&searchtype=all)
-- [nuScenes 多模态驾驶数据集](https://www.nuscenes.org/)
-
 ## 关联页面
 
 - [视频生成与编辑](../methods/video-generation-workflow.md)：对照生成条件与时间一致性。
@@ -181,3 +179,10 @@ attention 得分含 **未归一化** 项 $h_k(\mathbf{u}^q)^\top\Delta\mathbf{o}
 - [MeRoPE 论文归档（arXiv:2609.01252）](../../sources/papers/merope_arxiv_2609_01252.md)
 - [MeRoPE 项目页归档](../../sources/sites/merope.md)
 - [MeRoPE 项目页](https://qiaozhijian.github.io/merope/)
+
+## 推荐继续阅读
+
+- [MeRoPE 项目页](https://qiaozhijian.github.io/merope/)
+- [Wan 技术报告（arXiv:2503.20314）](https://arxiv.org/abs/2503.20314)
+- [UCPE 对照工作（项目页检索 Unified Camera Positional Encoding）](https://arxiv.org/search/?query=Unified+Camera+Positional+Encoding&searchtype=all)
+- [nuScenes 多模态驾驶数据集](https://www.nuscenes.org/)

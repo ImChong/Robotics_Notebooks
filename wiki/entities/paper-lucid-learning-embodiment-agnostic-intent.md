@@ -1,18 +1,14 @@
 ---
 type: entity
 project_id: lucid-embodiment-agnostic-intent
-tags:
-  - paper
-  - dexterous-manipulation
-  - human-video
-  - sim2real
-  - reinforcement-learning
-  - uiuc
-  - cmu
+tags: [paper, dexterous-manipulation, human-video, sim2real, reinforcement-learning, uiuc, cmu]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2606.11628"
+summary: "LUCID（arXiv:2606.11628，UIUC 与 CMU）：用互联网人类视频训练短时意图模型（1 秒物体 3D 点流加手掌位姿），再由仿真中训练一次的 Isaac Lab 感知运动策略在 LEAP 灵巧手或平行夹爪上闭环跟踪；5 个真机任务，网络视频三任务平均 73% 对开环视频规划基线 28%。"
 original: ../../sources/papers/lucid_arxiv_2606_11628.md
+sources:
+  - ../../sources/papers/lucid_arxiv_2606_11628.md
 related:
   - ../methods/ppo.md
   - ../methods/teacher-student-dagger-training.md
@@ -24,9 +20,6 @@ related:
   - ../entities/paper-notebook-masquerade-learning-from-in-the-wild-human-video.md
   - ../entities/paper-host-one-shot-human-video.md
   - ../entities/paper-notebook-dexcap-scalable-and-portable-mocap-data-collecti.md
-sources:
-  - ../../sources/papers/lucid_arxiv_2606_11628.md
-summary: "LUCID（arXiv:2606.11628，UIUC 与 CMU）：用互联网人类视频训练短时意图模型（1 秒物体 3D 点流加手掌位姿），再由仿真中训练一次的 Isaac Lab 感知运动策略在 LEAP 灵巧手或平行夹爪上闭环跟踪；5 个真机任务，网络视频三任务平均 73% 对开环视频规划基线 28%。"
 ---
 
 # LUCID（arXiv:2606.11628）：从非结构化人类视频学与本体无关的意图模型
@@ -85,6 +78,10 @@ flowchart TD
 - **每任务单独的意图模型：** 每个任务要单独训练一个意图模型，并需要人工筛选语料（附录 A.2.2，§5）；训练设置为 AdamW、100 epoch、batch 16、学习率 1e-4（表 2）。
 - **腕部深度：** 部署时用 Fast-FoundationStereo 处理红外对，而非传感器自带深度（附录 B.8，图 10）。
 - **推测（非论文所述）：** 想复现需要同时跑通 ViPE、SAM 3.1、DenseTrack3Dv2、WiLoR 等多个上游模型和 Isaac Lab 训练，工程量不小；论文与摘要均未给出代码仓库地址，本页因此不写 `code:`。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 评测证据与清单说法的对比核对
 

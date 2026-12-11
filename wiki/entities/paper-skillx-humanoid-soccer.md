@@ -2,20 +2,21 @@
 type: entity
 tags: [paper, humanoid, soccer, amp, multi-skill, reinforcement-learning, sim2real, noetix, tsinghua, corl-2026]
 status: complete
-updated: 2026-09-25
+updated: 2026-12-10
 arxiv: "2609.06718"
 venue: "CoRL 2026"
+summary: "SkillX（arXiv:2609.06718，CoRL 2026）：单命令条件 actor + 技能专属 AMP/critic + 物体感知时序编码；E1 真机 MoCap/机载视觉双后端；Hard 组合仿真 81.7%；代码待发布。"
+original: ../../sources/papers/skillx_humanoid_soccer_arxiv_2609_06718.md
+sources:
+  - ../../sources/papers/skillx_humanoid_soccer_arxiv_2609_06718.md
+  - ../../sources/sites/skillx.md
+  - ../../sources/blogs/wechat_shenlan_weekly_humanoid_quadruped_2026-09-14.md
 related:
   - ../tasks/humanoid-soccer.md
   - ../tasks/humanoid-locomotion.md
   - ./paper-robonaldo-humanoid-soccer-shooting.md
   - ./cn-os-noetix-e1-lab.md
   - ../methods/reinforcement-learning.md
-sources:
-  - ../../sources/papers/skillx_humanoid_soccer_arxiv_2609_06718.md
-  - ../../sources/sites/skillx.md
-  - ../../sources/blogs/wechat_shenlan_weekly_humanoid_quadruped_2026-09-14.md
-summary: "SkillX（arXiv:2609.06718，CoRL 2026）：单命令条件 actor + 技能专属 AMP/critic + 物体感知时序编码；E1 真机 MoCap/机载视觉双后端；Hard 组合仿真 81.7%；代码待发布。"
 ---
 
 # SkillX：人形足球统一多技能策略学习
@@ -45,17 +46,6 @@ summary: "SkillX（arXiv:2609.06718，CoRL 2026）：单命令条件 actor + 技
 - **仿真–真机闭环：** Hard 组合任务（Trap→Dribble×3→Shoot）仿真 Overall **81.7%**，相对最佳基线 MoE-Encoder AMP **45.6%** 提升 **36.1 pt**；MoCap 真机四任务平均 **72.5%** 成功率量级。
 - **双部署后端：** MoCap 受控评测 + **ZED2i + YOLOv8** 机载视觉盘带射门；另展示去掉外部球观测仍保留训练框架的泛化交互。
 
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 松延动力（Noetix Robotics）；清华大学 |
-| **会议** | CoRL 2026 |
-| **平台** | Noetix E1（25-DoF）；Isaac Sim / Isaac Lab |
-| **控制** | 策略 50 Hz 输出关节目标；仿真 200 Hz；低层 PD 跟踪 |
-| **参考动作** | 人类足球 MoCap → PHC 重定向至 E1 |
-| **开源** | **待发布**（项目页 2026-09-25 无 GitHub；[noetix_e1_lab](./cn-os-noetix-e1-lab.md) 仅为 E1 通用 RL 模板） |
-
 ## 流程总览
 
 ```mermaid
@@ -83,9 +73,20 @@ flowchart TB
 3. **课程与随机化：** 自适应命令采样（失败率高的技能多采样）；命令持续时间从长到短促切换；球质量/摩擦/恢复系数域随机化。
 4. **组合任务调度：** 事件驱动命令切换——当前子任务完成即切下一技能（仿真与真机复合任务一致）。
 
-## 源码运行时序图
+## 工程实践
 
-**不适用** — 截至 **2026-09-25** [项目页](https://yzc0731.github.io/SkillX/) 与 arXiv **未提供** SkillX 训练/部署官方仓库。E1 平台通用入口见 [noetix_e1_lab](./cn-os-noetix-e1-lab.md)，**不能**替代本文复现。
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 松延动力（Noetix Robotics）；清华大学 |
+| **会议** | CoRL 2026 |
+| **平台** | Noetix E1（25-DoF）；Isaac Sim / Isaac Lab |
+| **控制** | 策略 50 Hz 输出关节目标；仿真 200 Hz；低层 PD 跟踪 |
+| **参考动作** | 人类足球 MoCap → PHC 重定向至 E1 |
+| **开源** | **待发布**（项目页 2026-09-25 无 GitHub；[noetix_e1_lab](./cn-os-noetix-e1-lab.md) 仅为 E1 通用 RL 模板） |
 
 ## 实验与评测
 
@@ -124,6 +125,14 @@ flowchart TB
 2. **次要代价：** MoCap 后端依赖外部位姿；机载视觉管线增加延迟与检测误差，需单独调参。
 3. **部署读法：** 动作 clip 后送 50 Hz 低层电机控制器；复合任务真机由人工在子任务完成时触发命令切换。
 4. **复现边界：** **待发布** — 关注项目页是否挂官方 GitHub；勿将 `noetix_e1_lab` 误作论文代码。
+
+
+## 源码运行时序图
+
+**不适用** — 截至 **2026-09-25** [项目页](https://yzc0731.github.io/SkillX/) 与 arXiv **未提供** SkillX 训练/部署官方仓库。E1 平台通用入口见 [noetix_e1_lab](./cn-os-noetix-e1-lab.md)，**不能**替代本文复现。
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 

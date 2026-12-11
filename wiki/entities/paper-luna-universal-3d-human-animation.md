@@ -2,10 +2,15 @@
 type: entity
 tags: [paper, 3dgs, gaussian-splatting, human-avatar, lbs-free, implicit-control, feed-forward, transformer, eccv, hkust, meta]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2606.31981"
 venue: "ECCV 2026"
-project: https://penghtyx.github.io/LUNA/
+project: "https://penghtyx.github.io/LUNA/"
+summary: "LUNA（ECCV 2026，arXiv:2606.31981，港科大 + Meta Codec Avatars）：LBS-free 前馈 3D 人动画，把 RGB/关键点/草图直接映到规范 3D 高斯形变；Cloth10K PSNR 22.07，MSJ 相对 MV-LHM 约 4.5×；项目页截至 2026-09-05 无仓库。"
+original: ../../sources/papers/luna_arxiv_2606_31981.md
+sources:
+  - ../../sources/papers/luna_arxiv_2606_31981.md
+  - ../../sources/sites/luna-penghtyx-github-io.md
 related:
   - ../concepts/smpl-x.md
   - ./gvhmr.md
@@ -14,10 +19,6 @@ related:
   - ./paper-uma.md
   - ../queries/humanoid-training-data-pipeline.md
   - ../concepts/2d-to-3d-semantic-lifting-gap.md
-sources:
-  - ../../sources/papers/luna_arxiv_2606_31981.md
-  - ../../sources/sites/luna-penghtyx-github-io.md
-summary: "LUNA（ECCV 2026，arXiv:2606.31981，港科大 + Meta Codec Avatars）：LBS-free 前馈 3D 人动画，把 RGB/关键点/草图直接映到规范 3D 高斯形变；Cloth10K PSNR 22.07，MSJ 相对 MV-LHM 约 4.5×；项目页截至 2026-09-05 无仓库。"
 ---
 
 # LUNA：绕过蒙皮的通用 3D 人动画
@@ -46,6 +47,27 @@ summary: "LUNA（ECCV 2026，arXiv:2606.31981，港科大 + Meta Codec Avatars�
 - **隐式 2D 驱动 vs 单目 HMR：** [GVHMR](./gvhmr.md) 出重力对齐骨架再进重定向；LUNA 跳过 3D 姿态估计，用 DINOv3 运动 token 直接抬形变。时序指标（MSJ）比最强 LBS 前馈基线约 **4.5×**。
 - **混合监督可复用：** LBS-free 并不等于「扔掉人体结构」。没有蒸馏，2D→3D 会扁平塌缩。标注少、野外视频多时，按 batch 比例上调 \(\lambda_{distill}\) 是可抄的配方。
 - **机器人语境只在外观层：** 输出是 splat 渲染，不是关节指令。要控人形仍走 HMR → [GMR](../methods/motion-retargeting-gmr.md)。LUNA 适合对照「数字人外观」和「参考运动」两条链，不要当成新的重定向前端。
+
+## 核心机制
+
+LUNA（ECCV 2026，arXiv:2606.31981，港科大 + Meta Codec Avatars）：LBS-free 前馈 3D 人动画，把 RGB/关键点/草图直接映到规范 3D 高斯形变；Cloth10K PSNR 22.07，MSJ 相对 MV-LHM 约 4.5×；项目页截至 2026-09-05 无仓库。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践
+
+| 项 | 建议 |
+|----|------|
+| 复现入口 | **没有。** 先盯项目页 GitHub 按钮是否上线，再补 `sources/repos/` |
+| 训练代价 | Stage 1：64×A100、30k iter、\(4\times10^{-4}\)；Stage 2：Dome、16×A100、\(1\times10^{-4}\) |
+| 超参 | \(K=8192\)，\(C=1024\)，\(N=4\)，\(\lambda_q=\lambda_c=0.5\)；前 1k iter 只开 \(\mathcal{L}_R+\mathcal{L}_{proj}\) |
+| 编码器分工 | 身份用 Sapiens（纹理/人体语义）；运动用 DINOv3（骨架图、草图更稳） |
+| 数据 | Video35K / iPhone1K / Dome 专有或同源受限；Cloth10K 为 Video35K 条件生成派生集 |
+| 误用 | 不要把 PSNR / MSJ 当成策略成功率；不要当 [GMR](../methods/motion-retargeting-gmr.md) 前端 |
 
 ## 方法
 
@@ -85,21 +107,6 @@ flowchart LR
 4. **平移不直接用 3D 监督。** 深度轴误差会吞掉梯度；改监督投影后的高斯中心。旋转仍可直接监督。
 5. **按标注比例重加权。** 无标注野外视频占多数时，光度梯度会淹没结构项。固定 \(1:5\) 并设 \(\lambda_{distill}=5\)，才能同时吃松衣细节和几何稳定。
 
-## 源码运行时序图
-
-**不适用。** 截至 2026-09-05，项目页 GitHub 按钮为注释占位（`href="#"`），无官方仓、权重或可辨识的 `train` / `eval` 入口。一作另有 [pengHTYX/PSHuman](https://github.com/pengHTYX/PSHuman)（单图人体重建，MIT），**不是** LUNA 实现。
-
-## 工程实践
-
-| 项 | 建议 |
-|----|------|
-| 复现入口 | **没有。** 先盯项目页 GitHub 按钮是否上线，再补 `sources/repos/` |
-| 训练代价 | Stage 1：64×A100、30k iter、\(4\times10^{-4}\)；Stage 2：Dome、16×A100、\(1\times10^{-4}\) |
-| 超参 | \(K=8192\)，\(C=1024\)，\(N=4\)，\(\lambda_q=\lambda_c=0.5\)；前 1k iter 只开 \(\mathcal{L}_R+\mathcal{L}_{proj}\) |
-| 编码器分工 | 身份用 Sapiens（纹理/人体语义）；运动用 DINOv3（骨架图、草图更稳） |
-| 数据 | Video35K / iPhone1K / Dome 专有或同源受限；Cloth10K 为 Video35K 条件生成派生集 |
-| 误用 | 不要把 PSNR / MSJ 当成策略成功率；不要当 [GMR](../methods/motion-retargeting-gmr.md) 前端 |
-
 ## 实验与评测
 
 对照含优化式 Vid2Avatar / ExAvatar，以及前馈 IDOL、LHM、UP2YOU、作者实现的 MV-LHM。光度用 PSNR / L1 / LPIPS；运动用高斯轨迹的 MAE 与 MSJ。
@@ -127,16 +134,6 @@ flowchart LR
 5. **不是机器人关节指令。** 要跟踪/重定向仍走 [GVHMR](./gvhmr.md)；LUNA 只产可渲染 splat。
 6. **现阶段不可复现。** 代码未上线，核心数据专有，64 卡预训练不是个人可抄的工程路径。
 
-## 局限与风险
-
-- **开源状态：** 项目页 GitHub 为注释占位；无权重、无数据卡。后续若发布，以项目页实际链接为准，不要凭论文口头承诺。
-- **强遮挡。** 驱动视频被挡住时，2D 语义线索变差，偶发时序不稳。
-- **极端姿态 / 体型差。** 运动与形状未显式解耦，跨身份在这些情况下仍会坏。
-- **无显式时序模块。** 平滑主要来自去掉逐帧 3D 姿态噪声，不是序列模型。
-- **数据伦理与可复现。** iPhone1K / Dome 为棚拍专有；Video35K 与 Sapiens 预训练同源。论文数字无法在公开集上完整复现。
-- **误区：「LBS-free = 完全不需要人体模型。」** 身份 query 仍锚定 MHR 模板拓扑；LBS 教师仍在训练图里。
-- **误区：「可替代 SMPL → 机器人。」** 本页输出不能当 [人形训练数据管线](../queries/humanoid-training-data-pipeline.md) 第 2 层输入。
-
 ## 与其他工作对比
 
 | 对照 | 差异读法 |
@@ -147,6 +144,20 @@ flowchart LR
 | [Face Anything](./paper-face-anything-4d-face-reconstruction.md) | 面部 4D 对应；LUNA 是全身着装动画 |
 | [UMA](./paper-uma.md) | 多视角棚拍 + 骨骼驱动的超精细可驱动 avatar；LUNA 吃稀疏未标定图 + 隐式 2D 驱动 |
 | HumanRAM / 2D 扩散动画 | 前者缺统一 3D 表示，后者缺多视角一致；LUNA 自称首个端到端隐式 2D 驱动的 3D 可动画模型 |
+
+
+## 源码运行时序图
+
+**不适用。** 截至 2026-09-05，项目页 GitHub 按钮为注释占位（`href="#"`），无官方仓、权重或可辨识的 `train` / `eval` 入口。一作另有 [pengHTYX/PSHuman](https://github.com/pengHTYX/PSHuman)（单图人体重建，MIT），**不是** LUNA 实现。
+## 局限与风险
+
+- **开源状态：** 项目页 GitHub 为注释占位；无权重、无数据卡。后续若发布，以项目页实际链接为准，不要凭论文口头承诺。
+- **强遮挡。** 驱动视频被挡住时，2D 语义线索变差，偶发时序不稳。
+- **极端姿态 / 体型差。** 运动与形状未显式解耦，跨身份在这些情况下仍会坏。
+- **无显式时序模块。** 平滑主要来自去掉逐帧 3D 姿态噪声，不是序列模型。
+- **数据伦理与可复现。** iPhone1K / Dome 为棚拍专有；Video35K 与 Sapiens 预训练同源。论文数字无法在公开集上完整复现。
+- **误区：「LBS-free = 完全不需要人体模型。」** 身份 query 仍锚定 MHR 模板拓扑；LBS 教师仍在训练图里。
+- **误区：「可替代 SMPL → 机器人。」** 本页输出不能当 [人形训练数据管线](../queries/humanoid-training-data-pipeline.md) 第 2 层输入。
 
 ## 关联页面
 

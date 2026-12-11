@@ -1,4 +1,6 @@
 # FAITH: Feasibility-Aware Safety-Filtered RL for High-Dimensional Systems
+- **核对范围：** 已提取并核对 arXiv:2610.12432 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 > 论文来源归档；基于 arXiv v1 正文。
 

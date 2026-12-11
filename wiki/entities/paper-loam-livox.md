@@ -1,11 +1,15 @@
 ---
 type: entity
 project_id: loam-livox
-arxiv: "1909.06700"
-code: https://github.com/hku-mars/loam_livox
 tags: [paper, slam, lidar, loam, solid-state-lidar, livox, hku]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
+arxiv: "1909.06700"
+code: "https://github.com/hku-mars/loam_livox"
+summary: "Loam_livox（Lin & Zhang，港大，arXiv:1909.06700）：面向小视场、非重复扫描的 Livox 类固态激光雷达的纯 LiDAR LOAM，靠点级筛选、反射率边缘特征、分段运动补偿、迭代优化与并行实现达到 20 Hz；回环另见 arXiv:1909.11811。"
+original: ../../sources/papers/loam-livox_arxiv_1909_06700.md
+sources:
+  - ../../sources/papers/loam-livox_arxiv_1909_06700.md
 related:
   - ../entities/lego-loam.md
   - ../entities/fast-lio.md
@@ -16,11 +20,6 @@ related:
   - ../concepts/lidar-sensing.md
   - ../concepts/state-estimation.md
   - ../comparisons/lidar-slam-lio-vio-selection.md
-sources:
-  - ../../sources/papers/loam-livox_arxiv_1909_06700.md
-original:
-  - ../../sources/papers/loam-livox_arxiv_1909_06700.md
-summary: "Loam_livox（Lin & Zhang，港大，arXiv:1909.06700）：面向小视场、非重复扫描的 Livox 类固态激光雷达的纯 LiDAR LOAM，靠点级筛选、反射率边缘特征、分段运动补偿、迭代优化与并行实现达到 20 Hz；回环另见 arXiv:1909.11811。"
 ---
 
 # Loam_livox：面向小视场激光雷达的快速鲁棒高精度里程计与建图（arXiv:1909.06700）
@@ -69,6 +68,33 @@ flowchart LR
 5. **离群点剔除与动态物体过滤（§IV-D、Algorithm 1）：** 每轮先做 2 次迭代优化，计算两类残差并去掉最大的 20%，再做完整优化。
 6. **并行（§IV-A、Fig. 7）：** 子帧配准各占一个线程；KD 树由专用线程在上一（子）帧注册后立即重建，下一帧到来时即可用。
 
+## 工程实践
+
+- **仓库：** [hku-mars/loam_livox](https://github.com/hku-mars/loam_livox)，ROS（Kinetic / Melodic，Ubuntu 16.04 / 18.04），依赖 Ceres 与 PCL（README 建议 PCL 1.9，PCL 1.7 在部分例子中失败），GPLv2；README 称其参考了 LOAM、LOAM_NOTED 与 A-LOAM（以上为 README 静态核对，未运行）。
+- **存储（Fig. 5 图注）：** 内存只存边缘与平面特征点，全部原始点存硬盘供离线处理（如离线全局优化）。
+- **与同仓库回环的关系：** 回环在另一篇 [arXiv:1909.11811](https://arxiv.org/abs/1909.11811)（见下），本篇 §VI 明说回环与滑窗优化是未来工作。
+
+### 关联论文：Lin & Zhang 的点云回环（arXiv:1909.11811，仅作说明，不单独建节点）
+
+按 [来源归档](../../sources/papers/loam-livox_arxiv_1909_06700.md) 的核对：约 100 帧成一个关键帧；把空间划分为固定大小 cell（哈希表加八叉树），按 cell 的协方差判平面 / 线并取特征方向，经旋转归一化后生成两张 60×60（3 度分辨率）的 2D 直方图，用归一化互相关度量相似度（例值阈值：平面 0.90，线 0.65，§VI-B）；检出回环后做边-边 / 面-面地图对齐（平均距离小于 0.1 m 判对齐），再用 Ceres 做位姿图优化。Table I：直方图计算约 1.2 到 1.5 ms，地图对齐 621 到 931 ms，相似度计算约 13 到 16 µs。实验为 4 个 MID40 数据集，结果以回环前后轨迹和点云、与谷歌地图对齐的目视展示，**未给量化误差**。
+
+### 源码运行时序图
+
+官方仓库 `hku-mars/loam_livox` 提供可运行节点与启动入口，主入口为 `launch/livox.launch`、核心实现 `launch/rosbag.launch` 与 `launch/rosbag_loop.launch`。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant L as launch/livox.launch
+    participant N1 as launch/rosbag.launch
+    participant N2 as launch/rosbag_loop.launch
+    participant OUT as loam_livox/livox_scanRegistration
+    L->>N1: Load params and start node loam_livox/livox_scanRegistration
+    N1->>N2: Publish sensor stream and state via run
+    N2->>OUT: Run online estimation / optimization and update map or control
+    OUT-->>N1: Feedback refined state / visualization topic
+```
+
 ## 实验结果（§V，均为作者自述）
 
 - 里程计与 GPS：对户外、室内两个数据集，用里程计两位置间距离与谷歌地图 / GPS 量得距离比较，相对差别分别为 0.41% 与 0.65%（§V-B、Fig. 9）。这不是 ATE，且只比较了两个位置之间的距离。
@@ -92,16 +118,6 @@ flowchart LR
 2. 分段（3 个子帧）配准既消除运动模糊，又能多线程并行，比 A-LOAM 快 2 到 3 倍（§IV-C、Table I）。
 3. 迭代优化中剔除 20% 最大残差，用于抑制离群点与动态物体（§IV-D）。
 4. 局限：无回环（另见 arXiv:1909.11811），精度证据只有两点距离与平均欧拉角，无公开数据集 ATE、无消融，阈值按 MID40 设定。
-
-## 工程实践
-
-- **仓库：** [hku-mars/loam_livox](https://github.com/hku-mars/loam_livox)，ROS（Kinetic / Melodic，Ubuntu 16.04 / 18.04），依赖 Ceres 与 PCL（README 建议 PCL 1.9，PCL 1.7 在部分例子中失败），GPLv2；README 称其参考了 LOAM、LOAM_NOTED 与 A-LOAM（以上为 README 静态核对，未运行）。
-- **存储（Fig. 5 图注）：** 内存只存边缘与平面特征点，全部原始点存硬盘供离线处理（如离线全局优化）。
-- **与同仓库回环的关系：** 回环在另一篇 [arXiv:1909.11811](https://arxiv.org/abs/1909.11811)（见下），本篇 §VI 明说回环与滑窗优化是未来工作。
-
-### 关联论文：Lin & Zhang 的点云回环（arXiv:1909.11811，仅作说明，不单独建节点）
-
-按 [来源归档](../../sources/papers/loam-livox_arxiv_1909_06700.md) 的核对：约 100 帧成一个关键帧；把空间划分为固定大小 cell（哈希表加八叉树），按 cell 的协方差判平面 / 线并取特征方向，经旋转归一化后生成两张 60×60（3 度分辨率）的 2D 直方图，用归一化互相关度量相似度（例值阈值：平面 0.90，线 0.65，§VI-B）；检出回环后做边-边 / 面-面地图对齐（平均距离小于 0.1 m 判对齐），再用 Ceres 做位姿图优化。Table I：直方图计算约 1.2 到 1.5 ms，地图对齐 621 到 931 ms，相似度计算约 13 到 16 µs。实验为 4 个 MID40 数据集，结果以回环前后轨迹和点云、与谷歌地图对齐的目视展示，**未给量化误差**。
 
 ## 局限与未验证之处
 

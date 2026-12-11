@@ -1,15 +1,13 @@
 ---
 type: entity
 project_id: library-of-hands
-title: "Library of Hands: Fix the Hands, Not the World Model | 动作映射库：校准动作接口，不改世界模型"
-arxiv: "2611.12678"
-venue: "arXiv preprint"
 tags: [paper, world-model, model-predictive-control, test-time-adaptation, system-identification]
 status: complete
-updated: 2026-12-05
+updated: 2026-12-10
+arxiv: "2611.12678"
+venue: "arXiv preprint"
 summary: "冻结世界模型，在部署时由观测反演作用动作、辨识命令映射，并保存曾见映射用于闭环规划。"
-original:
-  - ../../sources/papers/library_of_hands_arxiv_2611_12678v1.md
+original: ../../sources/papers/library_of_hands_arxiv_2611_12678v1.md
 sources:
   - ../../sources/papers/library_of_hands_arxiv_2611_12678v1.md
 related:
@@ -18,6 +16,7 @@ related:
   - ./paper-lewm.md
   - ./paper-vjepa2.md
   - ./robocasa.md
+title: "Library of Hands: Fix the Hands, Not the World Model | 动作映射库：校准动作接口，不改世界模型"
 ---
 
 # Library of Hands: Fix the Hands, Not the World Model | 动作映射库：校准动作接口，不改世界模型
@@ -55,6 +54,14 @@ flowchart LR
     E --> A
 ```
 
+## 工程实践
+
+先用可控仿真辨别是命令接口变化、相机超出预测器有效视角，还是物体物理条件变了。分别记录命令与应用动作、块间残差、激励方向、估计延迟、切换首块失败和标称条件误触发率。不要让还没验证的映射接管真机安全限位，也不要把带图的算法描述当成可运行源码。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 评测与对比
 
 | 实验范围 | 冻结规划器 → LoH | 读数边界 |
@@ -66,17 +73,13 @@ flowchart LR
 
 锁定测试的 true-hand 对照只有 12 个种子；应以这 12 个种子的 28.4%／62.4%／77.5%（冻结／LoH／真值映射）比较，不能混用总体分数。与大模型推理提速不同，论文的 LoH 单次规划反而更贵，每环境步较便宜主要来自重规划次数更少。
 
-## 工程实践
+## 结论
 
-先用可控仿真辨别是命令接口变化、相机超出预测器有效视角，还是物体物理条件变了。分别记录命令与应用动作、块间残差、激励方向、估计延迟、切换首块失败和标称条件误触发率。不要让还没验证的映射接管真机安全限位，也不要把带图的算法描述当成可运行源码。
+冻结动力学预测器并学习小型动作映射，适用于可以观察到且会重复出现的接口变化；它不是任意动力学变化的通用适配，更不是跨机器人或真机安全的验证。
 
 ## 局限与风险
 
 回合首块会沿用上次的映射，回合内切换才发现时也可能太晚；状态相关的非线性动作接口不在固定映射族内。PushT 只变摩擦或质心的对照中，LoH 比冻结规划器低 5.0 个百分点。相机变化测试仍要求预测器对新视图有效；DINO-WM、JEPA-WM 的一些设置使用本体状态，不能把所有读数概括成纯视觉。未见 LoH 官方实现及完整实验工件，本文也无真机闭环结果。
-
-## 结论
-
-冻结动力学预测器并学习小型动作映射，适用于可以观察到且会重复出现的接口变化；它不是任意动力学变化的通用适配，更不是跨机器人或真机安全的验证。
 
 ## 关联页面
 

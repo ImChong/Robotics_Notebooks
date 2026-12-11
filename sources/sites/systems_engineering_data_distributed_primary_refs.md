@@ -1,4 +1,6 @@
 # 数据库、缓存、消息与分布式系统一手资料索引
+- **核对范围：** 已抓取并通读一手项目/官方文档网页正文（https://www.postgresql.org/docs/current/indexes.html），核对主要主张、系统组成与公开说明。
+- **通读：** 已完成
 
 > 来源归档（ingest）
 

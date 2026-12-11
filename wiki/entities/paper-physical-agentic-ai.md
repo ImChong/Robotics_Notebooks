@@ -1,27 +1,21 @@
 ---
 type: entity
-tags:
-  - paper
-  - agentic-ai
-  - multi-robot
-  - llm-planning
-  - safety
-  - arizona-state
-  - unitree
+tags: [paper, agentic-ai, multi-robot, llm-planning, safety, arizona-state, unitree]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2608.22657"
-code: https://github.com/Liuuuxy/physical-agentic-ai
+code: "https://github.com/Liuuuxy/physical-agentic-ai"
+summary: "Physical Agentic AI（arXiv:2608.22657，ASU）：LLM Mission Planner 无执行权，确定性 Orchestrator 按契约逐项验证技能；错误派发 0%；MIT 开源 mock/Gazebo/G1+Go2。"
+original: ../../sources/papers/physical_agentic_ai_arxiv_2608_22657.md
+sources:
+  - ../../sources/papers/physical_agentic_ai_arxiv_2608_22657.md
+  - ../../sources/repos/physical-agentic-ai.md
+  - ../../sources/blogs/wechat_embodied_station_10_papers_glancewam_vla_crew_2026-08-30.md
 related:
   - ./paper-meta-ctrl.md
   - ./paper-ace-brain-0-5.md
   - ../methods/vla.md
   - ../overview/glancewam-vla-crew-10-papers-technology-map.md
-sources:
-  - ../../sources/papers/physical_agentic_ai_arxiv_2608_22657.md
-  - ../../sources/repos/physical-agentic-ai.md
-  - ../../sources/blogs/wechat_embodied_station_10_papers_glancewam_vla_crew_2026-08-30.md
-summary: "Physical Agentic AI（arXiv:2608.22657，ASU）：LLM Mission Planner 无执行权，确定性 Orchestrator 按契约逐项验证技能；错误派发 0%；MIT 开源 mock/Gazebo/G1+Go2。"
 ---
 
 # Physical Agentic AI：可验证的多机器人编排
@@ -48,14 +42,6 @@ summary: "Physical Agentic AI（arXiv:2608.22657，ASU）：LLM Mission Planner 
 - **契约不漂移：** 同一份 `contract_spec` 既渲染 prompt 又驱动门控。
 - **分层可读：** mock / live-Gazebo / hardware 三层；读任何数字先看它属于哪一层。
 
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 亚利桑那州立大学（Arizona State University） |
-| **平台** | PX4 Iris + TurtleBot3（Gazebo）；Unitree G1 + Go2（真机） |
-| **开源** | **已开源** MIT：[Liuuuxy/physical-agentic-ai](https://github.com/Liuuuxy/physical-agentic-ai) |
-
 ## 核心原理（方法）
 
 四条设计原则：推理与执行分离；技能接地规划；契约中介协调；执行时验证。Planner 只出结构化 JSON，从不发底层指令。Orchestrator 一次授权一个技能，失败可触发一次反馈重规划。
@@ -76,35 +62,6 @@ flowchart LR
   RO -->|拒绝| Replan[反馈重规划]
 ```
 
-## 源码运行时序图
-
-节点对齐 [`sources/repos/physical-agentic-ai.md`](../../sources/repos/physical-agentic-ai.md)。
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Dev as 开发者
-    participant Mock as CREW_SIM=1 / SAR_SIM=1
-    participant Test as pytest tests/
-    participant Gaz as sar_ws live Gazebo
-    participant HW as crew_g1_go2/run.sh
-    Dev->>Mock: pip install -r requirements.txt
-    Dev->>Test: 203 个 hermetic 单测
-    alt 复现规划层表
-        Dev->>Mock: eval.run_eval / compare_mock_vs_live.py
-        Mock-->>Dev: results/*.summary.txt
-    else 空地物理
-        Dev->>Gaz: run_live_suite.py
-        Gaz-->>Dev: 与 mock 对照的 live 轨迹
-    else 真机
-        Dev->>HW: ROS 2 + Unitree 工作区
-        HW-->>Dev: G1 抓取 / G1→Go2 交接
-    end
-```
-
-- **最短复现：** `CREW_SIM=1 python3 -m pytest tests/ -q`，不需要 API key、ROS 或机器人。
-- **读表：** `crew_g1_go2/results/` 四条件对比是 **mock 规划层**，不是物理成功率。
-
 ## 工程实践
 
 | 项 | 建议 |
@@ -113,6 +70,14 @@ sequenceDiagram
 | 安全模式 | 无 G1 时用 `go2_only.sh`，避免误发 `/user_lowcmd` |
 | 指标分层 | 先看目录 README 的 tier 标签再引用数字 |
 | 对照 | `rao-prompt` vs `rao` 才能把「写进提示」和「执行门控」拆开 |
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 亚利桑那州立大学（Arizona State University） |
+| **平台** | PX4 Iris + TurtleBot3（Gazebo）；Unitree G1 + Go2（真机） |
+| **开源** | **已开源** MIT：[Liuuuxy/physical-agentic-ai](https://github.com/Liuuuxy/physical-agentic-ai) |
 
 ## 实验与评测
 
@@ -142,6 +107,35 @@ sequenceDiagram
 | [ACE-Brain-0.5](./paper-ace-brain-0-5.md) | 统一具身脑；本页是编排壳，不训基础模型 |
 | SayCan / 技能列表提示 | 只改善接地，不关门控 |
 
+
+## 源码运行时序图
+
+节点对齐 [`sources/repos/physical-agentic-ai.md`](../../sources/repos/physical-agentic-ai.md)。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as 开发者
+    participant Mock as CREW_SIM=1 / SAR_SIM=1
+    participant Test as pytest tests/
+    participant Gaz as sar_ws live Gazebo
+    participant HW as crew_g1_go2/run.sh
+    Dev->>Mock: pip install -r requirements.txt
+    Dev->>Test: 203 个 hermetic 单测
+    alt 复现规划层表
+        Dev->>Mock: eval.run_eval / compare_mock_vs_live.py
+        Mock-->>Dev: results/*.summary.txt
+    else 空地物理
+        Dev->>Gaz: run_live_suite.py
+        Gaz-->>Dev: 与 mock 对照的 live 轨迹
+    else 真机
+        Dev->>HW: ROS 2 + Unitree 工作区
+        HW-->>Dev: G1 抓取 / G1→Go2 交接
+    end
+```
+
+- **最短复现：** `CREW_SIM=1 python3 -m pytest tests/ -q`，不需要 API key、ROS 或机器人。
+- **读表：** `crew_g1_go2/results/` 四条件对比是 **mock 规划层**，不是物理成功率。
 ## 局限与风险
 
 - G1+Go2 无物理仿真器，规划表不能外推成搬运成功率。

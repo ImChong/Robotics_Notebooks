@@ -2,20 +2,21 @@
 type: entity
 tags: [paper, humanoid, rl, motion-control, body-system-stack, loco-manip-contact-survey, strong-contact, force-adaptive, whole-body-reaction, unitree-g1, baai, bit]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2510.26280"
 venue: "arXiv 2025"
-related:
-  - ../overview/humanoid-rl-motion-control-body-system-stack.md
-  - ../overview/motion-cerebellum-category-09-compliance-contact.md
-  - ../overview/loco-manip-contact-category-04-post-contact-stability.md
-  - ../concepts/whole-body-control.md
+summary: "Thor（arXiv:2510.26280）面向强接触环境中的 human-level whole-body reactions，提出 FAT2 force-adaptive torso-tilt reward 与上身/腰/下身解耦共享观测 RL 架构；Unitree G1 后拉峰值 167.7±2.4 N、前拉 145.5±2.0 N，可拉 130 N 货架、单手开约 60 N 防火门。"
+original: ../../sources/papers/humanoid_rl_stack_42_thor_towards_human_level_whole_body_reactions_fo.md
 sources:
   - ../../sources/papers/humanoid_rl_stack_42_thor_towards_human_level_whole_body_reactions_fo.md
   - ../../sources/papers/humanoid_rl_stack_42_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_rl_motion_survey.md
   - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
-summary: "Thor（arXiv:2510.26280）面向强接触环境中的 human-level whole-body reactions，提出 FAT2 force-adaptive torso-tilt reward 与上身/腰/下身解耦共享观测 RL 架构；Unitree G1 后拉峰值 167.7±2.4 N、前拉 145.5±2.0 N，可拉 130 N 货架、单手开约 60 N 防火门。"
+related:
+  - ../overview/humanoid-rl-motion-control-body-system-stack.md
+  - ../overview/motion-cerebellum-category-09-compliance-contact.md
+  - ../overview/loco-manip-contact-category-04-post-contact-stability.md
+  - ../concepts/whole-body-control.md
 ---
 
 # Thor
@@ -68,6 +69,16 @@ Thor 的主要技术路线有两点。第一，基于受力分析设计 FAT2 rew
 
 项目页强调即使缺少外部力传感和精细力控制，Thor 也能完成白板清洁、拖动重物、开防火门等强接触动作；这说明其主要贡献在身体姿态和全身反作用力协调，而不是高带宽力传感器闭环。
 
+## 工程实践（含开源状态）
+
+| 项 | 结论 |
+|----|------|
+| 项目页 | <https://baai-aether.github.io/baai-thor/> |
+| 代码 | Coming Soon，未确认可运行实现 |
+| 平台 | Unitree G1 |
+| 任务 | 拉车、开防火门、拖货架、操作轮椅、擦白板 |
+| 适用场景 | 工业/救援/服务中需要大力持续交互的场景 |
+
 ## 关键实验数字
 
 | 任务/指标 | 数值 |
@@ -81,20 +92,6 @@ Thor 的主要技术路线有两点。第一，基于受力分析设计 FAT2 rew
 | car-pulling demo | 车辆+负载约 **1,400 kg** |
 | wheelchair | 约 **75 kg** |
 | rack | 约 **85 kg** |
-
-## 源码运行时序图
-
-**不适用**：项目页代码按钮标注 **Code (Coming Soon)**，未确认可运行仓库。
-
-## 工程实践（含开源状态）
-
-| 项 | 结论 |
-|----|------|
-| 项目页 | <https://baai-aether.github.io/baai-thor/> |
-| 代码 | Coming Soon，未确认可运行实现 |
-| 平台 | Unitree G1 |
-| 任务 | 拉车、开防火门、拖货架、操作轮椅、擦白板 |
-| 适用场景 | 工业/救援/服务中需要大力持续交互的场景 |
 
 ## 结论
 
@@ -119,6 +116,10 @@ Thor 在「为什么重要」里把自己与柔顺方向的 GentleHumanoid、CHI
 | 平台/证据 | Unitree G1，后拉 167.7 N、前拉 145.5 N | 拉车、开门、重物搬运 | GR00T N1.5 擦白板/搬箱演示 | Unitree G1 拥抱/搀扶/软物体 |
 | 谱系定位 | 强发力侧代表 | 强发力侧，双 agent 分工 | 柔顺侧，安全可调 | 柔顺侧，安全优先 |
 
+
+## 源码运行时序图
+
+**不适用**：项目页代码按钮标注 **Code (Coming Soon)**，未确认可运行仓库。
 ## 局限与风险
 
 - **强力任务需安全边界**：167 N 级拉力用于服务场景时需严格人机隔离和急停。

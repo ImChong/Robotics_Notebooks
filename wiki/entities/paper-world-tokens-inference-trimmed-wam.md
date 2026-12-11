@@ -2,20 +2,20 @@
 type: entity
 tags: [paper, world-models, survey-curated, embodied-wm-six-routes]
 status: complete
-updated: 2026-10-06
-venue: curated
+updated: 2026-12-10
 arxiv: "2608.09730"
-
+venue: "curated"
+summary: "World Tokens（具身世界模型六路线专题）：训练期世界监督、推理期裁剪生成分支的 WAM 趋势代表。"
+original: ../../sources/papers/world_tokens_arxiv_2608_09730.md
+sources:
+  - ../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
+  - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md
+  - ../../sources/papers/world_tokens_arxiv_2608_09730.md
 related:
   - ../overview/embodied-wm-six-routes-technology-map.md
   - ../overview/embodied-wm-route-action.md
   - ../methods/generative-world-models.md
   - ../concepts/world-action-models.md
-sources:
-  - ../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
-  - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md
-  - ../../sources/papers/world_tokens_arxiv_2608_09730.md
-summary: "World Tokens（具身世界模型六路线专题）：训练期世界监督、推理期裁剪生成分支的 WAM 趋势代表。"
 ---
 
 # World Tokens
@@ -60,6 +60,10 @@ flowchart TD
 
 图依据：论文 §3.2 至 §3.5 / Fig.2（虚线为仅训练分支，部署时移除）
 
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
+
 ## 核心信息
 
 | 项 | 内容 |
@@ -87,6 +91,10 @@ flowchart TD
 - **同路线邻接工作**（综述 **行动主导型** 段）：[Riemann-1.0](./paper-riemann-1.md)、[MotionWAM](./paper-motionwam-humanoid-loco-manipulation-wam.md)、[FLEX-π](./paper-flex-pi.md)。
 - **对照要点**：World Tokens 把世界建模当 **训练期监督**，推理期裁剪生成分支换时延；保留生成的 WAM 则用推理成本换「可检视的未来」——这是同一路线内的部署取舍，不是优劣。
 - **跨路线区分**：行动主导型的闭环职责在综述里被表述为「执行时未来建模与动作生成显式耦合」（World Tokens 本身并非如此：部署时无未来建模分支）；与其他路线的分界是 **预测结果被谁消费**，不是模型架构或参数量。定量对照回到各自原文，本页不做跨论文数字拼接。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 

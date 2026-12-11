@@ -1,17 +1,14 @@
 ---
 type: entity
 project_id: ilqr-mpc-wbc-humanoid
-arxiv: "2611.04204"
-tags:
-  - paper
-  - humanoid
-  - mpc
-  - ilqr
-  - wbc
-  - push-recovery
-  - zjut
+tags: [paper, humanoid, mpc, ilqr, wbc, push-recovery, zjut]
 status: complete
-updated: 2026-11-09
+updated: 2026-12-10
+arxiv: "2611.04204"
+summary: "浙江工业大学（arXiv:2611.04204）：单刚体模型上的 iLQR-MPC 在同一滚动时域问题里联合优化接触力与落脚点（AL + 松弛屏障处理约束，100 Hz 重规划，平均 8.9 ms），500 Hz 全身控制器输出力矩；仅 MuJoCo 中 Unitree G1：0.1 m/s 行走下最大可恢复推力 +x 245 N、−y 175 N、+y 仅 80 N。"
+original: ../../sources/papers/ilqr-mpc-wbc-humanoid_arxiv_2611_04204.md
+sources:
+  - ../../sources/papers/ilqr-mpc-wbc-humanoid_arxiv_2611_04204.md
 related:
   - ../methods/lqr-ilqr.md
   - ../methods/model-predictive-control.md
@@ -27,11 +24,6 @@ related:
   - ../comparisons/mpc-vs-rl.md
   - ../entities/unitree-g1.md
   - ../entities/mujoco.md
-sources:
-  - ../../sources/papers/ilqr-mpc-wbc-humanoid_arxiv_2611_04204.md
-original:
-  - ../../sources/papers/ilqr-mpc-wbc-humanoid_arxiv_2611_04204.md
-summary: "浙江工业大学（arXiv:2611.04204）：单刚体模型上的 iLQR-MPC 在同一滚动时域问题里联合优化接触力与落脚点（AL + 松弛屏障处理约束，100 Hz 重规划，平均 8.9 ms），500 Hz 全身控制器输出力矩；仅 MuJoCo 中 Unitree G1：0.1 m/s 行走下最大可恢复推力 +x 245 N、−y 175 N、+y 仅 80 N。"
 ---
 
 # Online iLQR-MPC + 全身控制的鲁棒人形运动（arXiv:2611.04204）
@@ -98,6 +90,17 @@ flowchart LR
 - 作者自述：模型显式、扰动响应可追溯到具体模型项，无需平台特定的策略训练（贡献 3）。
 - 本页判断：可解释性在论文中是论述而非实验结论，文中没有消融（如去掉落脚点优化、去掉 AL 或 ReB 对比）；各组件的必要性未被实验检验。
 
+## 工程实践要点
+
+- 软件栈：MPC 用 CasADi，热路径用原生 C++ 加速；WBC 的 QP 用 qpOASES；Intel i5-12400F、16 GB（§V-A）。
+- 计算预算：代价二次化占一次内迭代的 54%（表 III），是优化实现时的首要热点。
+- 仿真设定：MuJoCo 惩罚式软接触；仿真与 WBC 同步 500 Hz（§V-A）。
+- 复现性：论文没有提供代码，只在脚注给了匿名视频页（本页未核查其内容），所以复现需要自行实现式 2、11–17、19–23。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验结果（均为 MuJoCo 仿真，G1）
 
 | 项 | 论文数值 | 出处 |
@@ -135,12 +138,9 @@ flowchart LR
 
 在本库的方法谱系中，它属于 [质心 NMPC + WBC 栈](../methods/centroidal-nmpc-wbc-stack.md) 的简化特例（SRB 是质心动力学的特例，论文 Remark）；DDP 类求解器的通用工具链见 [Crocoddyl](crocoddyl.md)，但论文自用 CasADi + C++ 实现，并未与之比较。与学习式控制的取舍见 [MPC vs RL](../comparisons/mpc-vs-rl.md)，论文本身未做 RL 对照。
 
-## 工程实践要点
+## 与周报说法的对照
 
-- 软件栈：MPC 用 CasADi，热路径用原生 C++ 加速；WBC 的 QP 用 qpOASES；Intel i5-12400F、16 GB（§V-A）。
-- 计算预算：代价二次化占一次内迭代的 54%（表 III），是优化实现时的首要热点。
-- 仿真设定：MuJoCo 惩罚式软接触；仿真与 WBC 同步 500 Hz（§V-A）。
-- 复现性：论文没有提供代码，只在脚注给了匿名视频页（本页未核查其内容），所以复现需要自行实现式 2、11–17、19–23。
+周报（具身运控lab，eiBI 来源）写机构「浙江工业大学」「100 Hz 重规划、500 Hz 全身控制」「单刚体模型联合优化接触力与脚步位置」，均与论文一致。需补充：AL 只管摆动脚零旋量等式，屏障管所有不等式；结果仅仿真。详见来源归档的核对表。
 
 ## 局限
 
@@ -154,10 +154,6 @@ flowchart LR
 - 无基线对比：没有与 RL 策略、其他 MPC+WBC（如凸 MPC）或去掉联合落脚优化的版本比较推力阈值；「鲁棒」的相对水平因此无法判断。
 - 推力阈值为单次扫描所得，未见多次重复或随机化；图 2 角标 RMSE（如 x 0.063 m）与表 I（x 0.231 m）不同，论文未说明统计口径差异（本页判断：前者为预测对参考，后者为闭环对参考）。
 - 「推测」：MPC 最高 13.56 ms 超过 10 ms 周期时，零阶保持下一周期沿用旧解的影响，论文未量化。
-
-## 与周报说法的对照
-
-周报（具身运控lab，eiBI 来源）写机构「浙江工业大学」「100 Hz 重规划、500 Hz 全身控制」「单刚体模型联合优化接触力与脚步位置」，均与论文一致。需补充：AL 只管摆动脚零旋量等式，屏障管所有不等式；结果仅仿真。详见来源归档的核对表。
 
 ## 关联页面
 

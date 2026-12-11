@@ -1,21 +1,13 @@
 ---
 type: entity
-tags:
-  - paper
-  - humanoid
-  - locomotion
-  - reinforcement-learning
-  - skill-growth
-  - gait-emergence
-  - slip
-  - booster-t1
-  - unitree-g1
-  - isaac-gym
-  - umich
-  - berkeley
+tags: [paper, humanoid, locomotion, reinforcement-learning, skill-growth, gait-emergence, slip, booster-t1, unitree-g1, isaac-gym, umich, berkeley]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2607.12114"
+summary: "GaitSpan（arXiv:2607.12114，UMich/UC Berkeley）：冻结行走策略为种子，GaitWave 组合相位尺度 action waves、H-SLIP 塑形动态步幅、残差补细节；单策略连续走–慢跑–跑，五套人形 embodiment 与 Booster T1/K1、G1 真机零样本户外部署。"
+original: ../../sources/papers/gaitspan_arxiv_2607_12114.md
+sources:
+  - ../../sources/papers/gaitspan_arxiv_2607_12114.md
 related:
   - ../tasks/humanoid-locomotion.md
   - ../tasks/locomotion.md
@@ -26,10 +18,6 @@ related:
   - ./unitree-g1.md
   - ./paper-unified-walk-run-recovery-sdamp.md
   - ./paper-sprint-humanoid-athletic-sprints.md
-sources:
-  - ../../sources/papers/gaitspan_arxiv_2607_12114.md
-summary: "GaitSpan（arXiv:2607.12114，UMich/UC Berkeley）：冻结行走策略为种子，GaitWave 组合相位尺度 action waves、H-SLIP 塑形动态步幅、残差补细节；单策略连续走–慢跑–跑，五套人形 embodiment 与 Booster T1/K1、G1 真机零样本户外部署。"
-original: ../../sources/papers/gaitspan_arxiv_2607_12114.md
 ---
 
 # GaitSpan：从行走到跑步的人形技能生长
@@ -52,18 +40,6 @@ original: ../../sources/papers/gaitspan_arxiv_2607_12114.md
 | AMP | Adversarial Motion Prior | 人体演示基线所用对抗运动先验 |
 | OOD | Out-of-Distribution | 分布外速度命令，论文重点评测高速外推 |
 | Sim2Sim | Simulation to Simulation | Isaac Gym 训练、MuJoCo 零样本评估的跨仿真迁移 |
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 机构 | 密歇根大学（University of Michigan）、加州大学伯克利分校（UC Berkeley）、美国 Skyline High School |
-| 作者 | Kwan-Yee Lin†、Zilin Wang†、Janelle J. Liu、Stella X. Yu（†共同一作） |
-| 平台 | Booster T1、Booster K1、Unitree G1（真机）；T1/K1/G1 的 23/29 DoF 等五套 embodiment |
-| 仿真 / 训练 | Isaac Gym，200 Hz / 50 Hz，4096 env，**FastSAC** |
-| 种子策略 | 冻结行走 $\pi_{\mathrm{seed}}$（相位编码观测；命令映射至种子 $[-1,1]$ 域） |
-| 速度命令 | 训练偏置集中于 ~2.2 m/s；评测含 **2.5 m/s OOD**；项目页展示至 **~2.8 m/s** 户外跑 |
-| 项目页 | <https://gaitspan2026.github.io/> |
 
 ## 为什么重要
 
@@ -127,6 +103,22 @@ flowchart TB
 - **冻结行走种子复用**：工程上无需丢弃已有稳定的低速行走策略；将 $\pi_{\mathrm{seed}}$ 冻结后，只需把目标速度重映射回种子训练域并叠加相位尺度 GaitWave 组合与小残差即可连续过渡到 2.2–2.8 m/s 慢跑与奔跑。
 - **形态与硬件迁移提示**：论文在 5 套 23/29-DoF 人形形态和 Booster T1/K1、Unitree G1 真机验证零样本迁移；部署需保证与种子一致的相位观测输入与低层 PD 接口。
 
+### 源码运行时序图
+
+**不适用**：官方入口 https://github.com/LeCAR-Lab/GaitSpan 经核查仅包含项目静态主页或占位说明，未提供可独立运行的训练/推理代码入口。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 机构 | 密歇根大学（University of Michigan）、加州大学伯克利分校（UC Berkeley）、美国 Skyline High School |
+| 作者 | Kwan-Yee Lin†、Zilin Wang†、Janelle J. Liu、Stella X. Yu（†共同一作） |
+| 平台 | Booster T1、Booster K1、Unitree G1（真机）；T1/K1/G1 的 23/29 DoF 等五套 embodiment |
+| 仿真 / 训练 | Isaac Gym，200 Hz / 50 Hz，4096 env，**FastSAC** |
+| 种子策略 | 冻结行走 $\pi_{\mathrm{seed}}$（相位编码观测；命令映射至种子 $[-1,1]$ 域） |
+| 速度命令 | 训练偏置集中于 ~2.2 m/s；评测含 **2.5 m/s OOD**；项目页展示至 **~2.8 m/s** 户外跑 |
+| 项目页 | <https://gaitspan2026.github.io/> |
+
 ## 实验要点（归纳）
 
 | 轴 | 报告口径（以论文为准） |
@@ -148,13 +140,6 @@ flowchart TB
 - 能力上限清晰：训练偏置集中于约 2.2 m/s、评测含 2.5 m/s OOD、项目页展示至约 2.8 m/s，低于 [SPRINT](./paper-sprint-humanoid-athletic-sprints.md) 的冲刺向工作；两者分别对应「已会走的人形如何加速」与「极速外推」。
 - 泛化面比峰值速度更有工程价值：同一管线覆盖五套 embodiment、Booster T1/K1 与 G1 真机，训练仅平地/缓坡却能上波场、砂石、草地、林间坡道并耐受负重与低摩擦鞋扰动；代价是代码尚未公开。
 
-## 局限与风险
-
-- **误区：「相位加倍就等于跑起来」。** 补充实验表明 **直接相位缩放** 在种子训练域外 **跟踪误差大**，需 **GaitWave 自适应组合** 而非固定频率。
-- **误区：「残差 alone 够用」。** Vanilla seed–residual 无法承担全速域动态生长；残差应补 **waves 未覆盖的细节**。
-- **误区：「更像人的 AMP 一定更好」。** 论文强调低速过早 flight 与能耗浪费；机器人应发展 **速度适配** 的接触模式，而非静态模仿跑姿。
-- **局限：** 种子策略需预先可得（论文引用 [Holosoma](./holosoma.md) 类相位行走管线）；峰值速度低于 [SPRINT](./paper-sprint-humanoid-athletic-sprints.md) 冲刺向工作；代码尚未公开。
-
 ## 与其他工作对比
 
 | 维度 | GaitSpan | SD-AMP | SPRINT | Energy Multi-Experts |
@@ -164,6 +149,13 @@ flowchart TB
 | 步态切换 | **连续命令** | 重力门控训练期 | 连续 0–6 m/s | 专家边界脆弱 |
 | 真机 | **T1/K1/G1 户外** | G1 走跑起身 | G1 冲刺 | 论文仿真为主 |
 | 物理先验 | **H-SLIP 虚拟腿** | AMP 风格 | 频域周期性 | 能耗最小化 |
+
+## 局限与风险
+
+- **误区：「相位加倍就等于跑起来」。** 补充实验表明 **直接相位缩放** 在种子训练域外 **跟踪误差大**，需 **GaitWave 自适应组合** 而非固定频率。
+- **误区：「残差 alone 够用」。** Vanilla seed–residual 无法承担全速域动态生长；残差应补 **waves 未覆盖的细节**。
+- **误区：「更像人的 AMP 一定更好」。** 论文强调低速过早 flight 与能耗浪费；机器人应发展 **速度适配** 的接触模式，而非静态模仿跑姿。
+- **局限：** 种子策略需预先可得（论文引用 [Holosoma](./holosoma.md) 类相位行走管线）；峰值速度低于 [SPRINT](./paper-sprint-humanoid-athletic-sprints.md) 冲刺向工作；代码尚未公开。
 
 ## 关联页面
 

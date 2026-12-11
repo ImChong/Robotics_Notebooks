@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2510.13594"
+summary: "大多数人形机器人遥操作系统都把精力放在控制算法上，操作界面又难用又\"只有写代码的人才会用\"。这篇论文反其道而行：它不碰底层控制，而是专门做一个面向非专家的图形界面（GUI）——以摄像头画面为核心、清晰呈现机器人状态、布局简单可扩展，目标是让任何普通人都能凭这个界面，把人形机器人开过 FIRA HuroCup 的障碍赛道。"
+original: ../../sources/papers/humanoid_pnb_intuitive-gui-for-non-expert-teleoperation-of-hu.md
+sources:
+  - ../../sources/papers/humanoid_pnb_intuitive-gui-for-non-expert-teleoperation-of-hu.md
 related:
   - ../overview/paper-notebook-category-07-teleoperation.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_intuitive-gui-for-non-expert-teleoperation-of-hu.md
-summary: "大多数人形机器人遥操作系统都把精力放在控制算法上，操作界面又难用又\"只有写代码的人才会用\"。这篇论文反其道而行：它不碰底层控制，而是专门做一个面向非专家的图形界面（GUI）——以摄像头画面为核心、清晰呈现机器人状态、布局简单可扩展，目标是让任何普通人都能凭这个界面，把人形机器人开过 FIRA HuroCup 的障碍赛道。"
 ---
 
 # Development of an Intuitive GUI for Non-Expert Teleoperation of Humanoid Robots
@@ -57,12 +58,6 @@ flowchart TD
 
 图依据：论文 §4.1 System Architecture and Communication、§4.2 GUI development process；这是系统通信架构图，非学习算法流程（"状态回流到 GUI"依据 §3.2 / §4.2 对相机与内部反馈的描述）
 
-## 解决什么问题
-
-人形机器人遥操作的研究，绝大多数集中在**"怎么把人的动作映射到机器人"**这类控制/重定向算法上（VR、外骨骼、运动捕捉……）。但有一个被长期忽视的环节：**操作界面本身**。
-
-现实中的遥操作界面往往是： - **为开发者而生**：满屏调试参数、命令行、各种专业术语，非专家根本看不懂； - **状态不透明**：机器人现在是站着还是要摔了？电量、姿态、和障碍物的距离——这些关键信息散落各处或干脆没有； - **不可扩展**：每换一个任务/机器人就得重写界面。
-
 ## 核心机制
 
 1. **把"界面"当成一等公民**：在人人研究控制算法的遥操作领域，专门补上"非专家可用的 GUI"这块短板。
@@ -71,6 +66,18 @@ flowchart TD
 4. **真实竞赛任务驱动**：以 FIRA HuroCup 障碍赛作为可量化、可复现的评测场景。
 
 方法拆解（深读笔记小节）：设计原则（来自 UI / HRI 实践）；任务载体：FIRA HuroCup 遥操作障碍赛；评估方式。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+人形机器人遥操作的研究，绝大多数集中在**"怎么把人的动作映射到机器人"**这类控制/重定向算法上（VR、外骨骼、运动捕捉……）。但有一个被长期忽视的环节：**操作界面本身**。
+
+现实中的遥操作界面往往是： - **为开发者而生**：满屏调试参数、命令行、各种专业术语，非专家根本看不懂； - **状态不透明**：机器人现在是站着还是要摔了？电量、姿态、和障碍物的距离——这些关键信息散落各处或干脆没有； - **不可扩展**：每换一个任务/机器人就得重写界面。
 
 ## 核心信息
 
@@ -98,7 +105,15 @@ flowchart TD
 - 定位是补位而非替代：与本模块的 SEW-Mimic（重定向算法）、ExtremControl（低延迟控制）构成「算法 ↔ 界面」两端互补；把它当作控制方案来比较是误读。
 - 落地状态：截至当前未见公开仓库，界面细节与用户评估结果需回到深读笔记与论文 PDF。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [paper-notebook-category-07-teleoperation](../overview/paper-notebook-category-07-teleoperation.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-07-teleoperation](../overview/paper-notebook-category-07-teleoperation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

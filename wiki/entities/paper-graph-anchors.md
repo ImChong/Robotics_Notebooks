@@ -1,17 +1,16 @@
 ---
 type: entity
 project_id: graph-anchors
-arxiv: "2611.34509"
-venue: "arXiv 预印本"
-code: https://github.com/syed-nazmus-sakib/graph-anchors
-project: https://syed-nazmus-sakib.github.io/graph-anchors/
 tags: [paper, world-model, planning]
 status: complete
-updated: 2026-11-30
+updated: 2026-12-10
+arxiv: "2611.34509"
+venue: "arXiv 预印本"
+project: "https://syed-nazmus-sakib.github.io/graph-anchors/"
+code: "https://github.com/syed-nazmus-sakib/graph-anchors"
 summary: "在冻结世界模型的训练轨迹上建经验图，按图检索近处子目标，避免直接追远处目标的潜空间距离。"
+original: ../../sources/papers/graph-anchors-arxiv-2611-34509.md
 sources:
-  - ../../sources/papers/graph-anchors-arxiv-2611-34509.md
-original:
   - ../../sources/papers/graph-anchors-arxiv-2611-34509.md
 related:
   - ../methods/generative-world-models.md
@@ -51,14 +50,6 @@ flowchart LR
   F --> C
 ```
 
-## 实验与评测
-
-表 1 同组起终点中，导航配置让 PointMaze-Medium（d=200）从 13% 到 85%，Large（d=400）从 8% 到 87%；Push-T（d=150）需接触配置才从 5% 到 71%，导航配置只有 30%。接触配置在 Large（另训检查点）反而只有 13%。作者附录报告 Large 的导航结果在重训检查点为 76%。
-
-## 对比
-
-经验图依赖记录轨迹覆盖，不能弥补局部模型错过首次接触。这篇论文是仿真世界模型规划，不是指定对象的跟人或行人避让方案，未做这类真机验证。从 [LeWM](./paper-lewm.md) 的冻结基线读起，区分策略接口变化与模型训练变化。
-
 ## 工程实践
 
 代码 MIT，发布了建图、策略封装、评测脚本及上游依赖入口；部分实验还依赖 LeWM 检查点和第三方数据。运行时序静态核对 graph_anchors/graph_policy.py 的 get_action 与内层规划器接口，未跑完整实验。
@@ -76,13 +67,25 @@ sequenceDiagram
   M-->>W: 返回动作
 ```
 
-## 局限与风险
+### 源码运行时序图
 
-任务级配置不可混报；图连通或图中有近邻，不等于机体能执行示范中的动作。
+**不适用**：官方入口 https://github.com/syed-nazmus-sakib/graph-anchors 经核查仅包含项目静态主页或占位说明，未提供可独立运行的训练/推理代码入口。
+
+## 实验与评测
+
+表 1 同组起终点中，导航配置让 PointMaze-Medium（d=200）从 13% 到 85%，Large（d=400）从 8% 到 87%；Push-T（d=150）需接触配置才从 5% 到 71%，导航配置只有 30%。接触配置在 Large（另训检查点）反而只有 13%。作者附录报告 Large 的导航结果在重训检查点为 76%。
+
+## 对比
+
+经验图依赖记录轨迹覆盖，不能弥补局部模型错过首次接触。这篇论文是仿真世界模型规划，不是指定对象的跟人或行人避让方案，未做这类真机验证。从 [LeWM](./paper-lewm.md) 的冻结基线读起，区分策略接口变化与模型训练变化。
 
 ## 结论
 
 先验证目标距离是否与真实进度一致；如果远目标成本失真，再评估用可达的短段参考替代它。
+
+## 局限与风险
+
+任务级配置不可混报；图连通或图中有近邻，不等于机体能执行示范中的动作。
 
 ## 关联页面
 

@@ -2,17 +2,18 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
 status: complete
-updated: 2026-11-06
+updated: 2026-12-10
 arxiv: "2603.08619"
+summary: "这篇论文的核心不是“再堆一个更大的网络”，而是把经典平衡控制里可解释的物理量（Capture Point、CoM 状态、质心动量）嵌入到 RL 训练中：训练时作为特权 critic 输入和奖励塑形信号；部署时 actor 仍只依赖本体感觉。在 Unitree H1-2 上用单一策略覆盖从小扰动到大跌倒后的起身恢复，仿真恢复率 93.4%。"
+original: ../../sources/papers/humanoid_pnb_embedding-classical-balance-control-principles-i.md
+sources:
+  - ../../sources/papers/humanoid_pnb_embedding-classical-balance-control-principles-i.md
 related:
   - ../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md
   - ../overview/humanoid-paper-notebooks-index.md
   - ../concepts/capture-point-dcm.md
   - ../concepts/privileged-training.md
   - ../methods/ppo.md
-sources:
-  - ../../sources/papers/humanoid_pnb_embedding-classical-balance-control-principles-i.md
-summary: "这篇论文的核心不是“再堆一个更大的网络”，而是把经典平衡控制里可解释的物理量（Capture Point、CoM 状态、质心动量）嵌入到 RL 训练中：训练时作为特权 critic 输入和奖励塑形信号；部署时 actor 仍只依赖本体感觉。在 Unitree H1-2 上用单一策略覆盖从小扰动到大跌倒后的起身恢复，仿真恢复率 93.4%。"
 ---
 
 # Embedding Classical Balance Control Principles in Reinforcement Learning for Humanoid Recovery
@@ -20,6 +21,10 @@ summary: "这篇论文的核心不是“再堆一个更大的网络”，而是�
 **Embedding Classical Balance Control Principles in Reinforcement Learning for Humanoid Recovery**（arXiv:2603.08619，Poddar 等，IHMC / University of West Florida，2026 年 3 月）用 PPO 训练一个统一的人形跌倒恢复策略：把 Capture Point、CoM 状态和质心动量作为训练期 **特权 critic 输入** 与 **奖励塑形信号**，而部署时 actor 只用本体感觉，从而在 Unitree H1-2 上零样本上机。
 
 本页原为 Paper Notebooks 策展清单的索引实体，本次 ingest 已通读 arXiv 原文全文（8 页，正文 + 参考文献，无附录）并据此补全。深读笔记见 [参考来源](#参考来源)。
+
+## 一句话定义
+
+**Embedding Classical Balance Control Principles in Reinforcement Learning for Humanoid Recovery**：这篇论文的核心不是“再堆一个更大的网络”，而是把经典平衡控制里可解释的物理量（Capture Point、CoM 状态、质心动量）嵌入到 RL 训练中：训练时作为特权 critic 输入和奖励塑形信号；部署时 actor 仍只依赖本体感觉。在 Unitree H1-2 上用单一策略覆盖从小扰动到大跌倒后的起身恢复，仿真恢复率 93.4%。
 
 ## 英文缩写速查
 
@@ -107,6 +112,23 @@ flowchart TD
 - **网络**：actor 与 critic 同为 MLP [512, 256, 128]、ELU，策略初始动作噪声 σ = 1.0。
 - **参考依赖**：无参考轨迹、无 keyframe、无脚本化接触调度（论文 §I、§II-C）。
 
+## 工程实践
+
+| 项目 | 内容 |
+|------|------|
+| 训练栈 | Isaac Lab + PPO；H1-2 模型；非对称 actor-critic，特权观测仅给 critic（论文 §III-B） |
+| 关键超参数 | 50,000 迭代；24 步 rollout/env；clip 0.2；γ 0.99；GAE λ 0.95；lr 1e-3；target KL 0.01；熵 0.005（Table II） |
+| 动作与延迟 | 相对关节位置目标 ×0.3；PD 跟踪；每 episode 固定随机 10–40 ms 指令延迟（§III-D） |
+| 课程调度 | 力矩限 10× → 1×，位置限 0.9×；扰动冲量 50–300 N（§III-F、§III-G） |
+| 调试指标 | 恢复成功率、stuck-low 与 timeout 终止率、CoM 高度与 CP 轨迹（Fig. 3）、扰动分级恢复率（Fig. 4） |
+| 部署 | 训练后导出 ONNX，OpenCV DNN（Java）以 50 Hz 推理，控制律 $\tau = k_p(q_{\text{ref}} - q) - k_d\dot q$ |
+| 开源状态 | 截至本次核查（2026-11-06）：arXiv 摘要页与 PDF 均未列代码或数据链接；未找到论文官方项目页。唯一外部链接为第三方策展的 Paper Notebooks 深读笔记。**未开源（截至核查，未核实作者后续是否发布）** |
+| 源码运行时序图 | **不适用**（无官方可运行代码，见上条） |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验与评测
 
 - **仿真恢复率**：在 Isaac Lab 中跨多种初始姿态（含蹲、跪、坐、仰卧）共 10,000 次试验，恢复成功率 93.4%，平均恢复时间 5 s。失败主要源于陷入局部接触构型，无法在 episode 内完成站起（论文 §IV-A.1）。
@@ -141,19 +163,6 @@ flowchart TD
 - **指标表述**：CP 公式按原文以平方进入指数，有符号信息丢失，见「核心原理」注记（未核实原文是否有其他补偿）。
 - **引用与细节**：正文同时出现 Isaac Lab 的两个引用（intro 为 [16]，§III-B 为 [37]，后者在参考文献中是 Orbit），属于引用不一致（未核实是否为笔误）。
 - **工程复现**：未找到官方代码或项目页（见「工程实践」）。
-
-## 工程实践
-
-| 项目 | 内容 |
-|------|------|
-| 训练栈 | Isaac Lab + PPO；H1-2 模型；非对称 actor-critic，特权观测仅给 critic（论文 §III-B） |
-| 关键超参数 | 50,000 迭代；24 步 rollout/env；clip 0.2；γ 0.99；GAE λ 0.95；lr 1e-3；target KL 0.01；熵 0.005（Table II） |
-| 动作与延迟 | 相对关节位置目标 ×0.3；PD 跟踪；每 episode 固定随机 10–40 ms 指令延迟（§III-D） |
-| 课程调度 | 力矩限 10× → 1×，位置限 0.9×；扰动冲量 50–300 N（§III-F、§III-G） |
-| 调试指标 | 恢复成功率、stuck-low 与 timeout 终止率、CoM 高度与 CP 轨迹（Fig. 3）、扰动分级恢复率（Fig. 4） |
-| 部署 | 训练后导出 ONNX，OpenCV DNN（Java）以 50 Hz 推理，控制律 $\tau = k_p(q_{\text{ref}} - q) - k_d\dot q$ |
-| 开源状态 | 截至本次核查（2026-11-06）：arXiv 摘要页与 PDF 均未列代码或数据链接；未找到论文官方项目页。唯一外部链接为第三方策展的 Paper Notebooks 深读笔记。**未开源（截至核查，未核实作者后续是否发布）** |
-| 源码运行时序图 | **不适用**（无官方可运行代码，见上条） |
 
 ## 关联页面
 

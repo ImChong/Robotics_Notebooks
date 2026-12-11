@@ -3,19 +3,19 @@ type: entity
 tags: [paper, loco-manipulation, loco-manip-161-survey, humanoid]
 status: complete
 updated: 2026-12-10
-venue: curated
+venue: "curated"
 summary: "AMO 把本体状态与关节序列、仿真交互数据、接触力/触觉信号转成可跟踪的身体目标，并通过PPO/RL 策略训练、ACT/行为克隆模仿学习、全身控制器/WBC/MPC训练或组合全身策略，最终输出全身轨迹/动作序列。关键点是把示范轨迹压成可监督的动作预测问题，再通过动作 chunk 或闭环执行降低时序抖动。"
+original: ../../sources/papers/loco_manip_161_survey_135_amo.md
+sources:
+  - ../../sources/papers/loco_manip_161_survey_135_amo.md
+  - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_loco_manip_161_survey.md
+  - ../../sources/papers/humanoid_loco_manip_161_catalog.md
 related:
   - ../overview/humanoid-loco-manip-161-papers-technology-map.md
   - ../overview/loco-manip-161-category-08-hardware-deployment.md
   - ../tasks/loco-manipulation.md
   - ./paper-humanoid-touch-dream.md
   - ./paper-homebody.md
-sources:
-  - ../../sources/papers/loco_manip_161_survey_135_amo.md
-  - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_loco_manip_161_survey.md
-  - ../../sources/papers/humanoid_loco_manip_161_catalog.md
-original: ../../sources/papers/loco_manip_161_survey_135_amo.md
 ---
 
 # AMO
@@ -39,17 +39,6 @@ AMO 把本体状态与关节序列、仿真交互数据、接触力/触觉信号
 - AMO 把本体状态与关节序列、仿真交互数据、接触力/触觉信号转成可跟踪的身体目标，并通过PPO/RL 策略训练、ACT/行为克隆模仿学习、全身控制器/WBC/MPC训练或组合全身策略，最终输出全身轨迹/动作序列。关键点是把示范轨迹压成可监督的动作预测问题，再通过动作 chunk 或闭环执行降低时序抖动。
 - 人形 Loco-Manip 161 篇 **#135/161** · 硬件平台、感知配置与部署扩展。
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 135/161 |
-| 分组 | 08 硬件平台、感知配置与部署扩展 |
-| 原文题目 | AMO: Adaptive Motion Optimization for Hyper-Dexterous Humanoid Whole-Body Control |
-| 机构 | UC San Diego |
-| 发表日期 | 2025年5月6日 |
-| 论文/项目 | https://amo-humanoid.github.io/ |
-
 ## 核心机制（归纳）
 
 ### 策展导读要点
@@ -65,6 +54,26 @@ flowchart LR
     Policy --> Out["全身轨迹与动作序列"]
 ```
 
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 135/161 |
+| 分组 | 08 硬件平台、感知配置与部署扩展 |
+| 原文题目 | AMO: Adaptive Motion Optimization for Hyper-Dexterous Humanoid Whole-Body Control |
+| 机构 | UC San Diego |
+| 发表日期 | 2025年5月6日 |
+| 论文/项目 | https://amo-humanoid.github.io/ |
+
 ## 评测与指标
 
 - 本条目为 161 篇清单索引条目，**未搬运原文量化 benchmark 与实机指标**；评测口径与具体数值以原文 PDF / 项目页为准。
@@ -79,10 +88,9 @@ flowchart LR
 - 训练栈是混合的（PPO/RL + ACT/行为克隆 + 全身控制器/WBC/MPC），调试面比单一端到端策略大，但也更容易在某一层单独替换。
 - 边界：归入 08 类（[硬件平台、感知配置与部署扩展](../overview/loco-manip-161-category-08-hardware-deployment.md)），本页为清单索引条目，hyper-dexterous 全身控制的量化口径以 <https://amo-humanoid.github.io/> 为准。
 
-## 工程实践
+## 与其他工作对比
 
-- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
-- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+- 与 [humanoid-loco-manip-161-papers-technology-map](../overview/humanoid-loco-manip-161-papers-technology-map.md)、[loco-manip-161-category-08-hardware-deployment](../overview/loco-manip-161-category-08-hardware-deployment.md)、[loco-manipulation](../tasks/loco-manipulation.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
 
 ## 常见误区与局限
 
@@ -93,7 +101,7 @@ flowchart LR
 
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
 
-## 与其他页面的关系
+## 关联页面
 
 - 技术地图：[humanoid-loco-manip-161-papers-technology-map.md](../overview/humanoid-loco-manip-161-papers-technology-map.md)
 - 分类 hub：[loco-manip-161-category-08-hardware-deployment.md](../overview/loco-manip-161-category-08-hardware-deployment.md)

@@ -1,21 +1,20 @@
 ---
 type: entity
+project_id: human-demos-object-retargeting
 tags: [paper, human-demonstration, data-pipeline, retargeting, object-centric, cross-embodiment, urdf, post-training, simulation]
 status: complete
-updated: 2026-10-15
-original:
-  - ../../sources/papers/human_demos_object_retargeting_arxiv_2610_20351.md
-project_id: human-demos-object-retargeting
+updated: 2026-12-10
 arxiv: "2610.20351"
-project: https://playground.dxtr.co/
+project: "https://playground.dxtr.co/"
+summary: "人类示范「重定向物体而非人手」（arXiv:2610.20351）：手机采集物体位姿与接触区间，对每个 URDF 机器人做仿真可执行性判定；42 个 capture × 8 机器人（157 组）中约 31% 通过、52% 失败、14% 拒绝；未训练策略；未开源。"
+original: ../../sources/papers/human_demos_object_retargeting_arxiv_2610_20351.md
+sources:
+  - ../../sources/papers/human_demos_object_retargeting_arxiv_2610_20351.md
 related:
   - ../concepts/motion-retargeting.md
   - ../concepts/embodied-data-collection-four-layers-taxonomy.md
   - ../methods/spider-physics-informed-dexterous-retargeting.md
   - ../concepts/embodied-data-cleaning.md
-sources:
-  - ../../sources/papers/human_demos_object_retargeting_arxiv_2610_20351.md
-summary: "人类示范「重定向物体而非人手」（arXiv:2610.20351）：手机采集物体位姿与接触区间，对每个 URDF 机器人做仿真可执行性判定；42 个 capture × 8 机器人（157 组）中约 31% 通过、52% 失败、14% 拒绝；未训练策略；未开源。"
 ---
 
 # 人类示范：重定向物体而非人手
@@ -38,15 +37,6 @@ summary: "人类示范「重定向物体而非人手」（arXiv:2610.20351）：
 - **数据可以跨本体复用：** 人手中心的重定向依赖具体手型，换机器人就要重做；物体运动不依赖人体结构，理论上能服务不同本体。
 - **拒绝比硬执行更有价值：** 论文表明，被拒绝的组合若强行执行，全部失败，支持「先判定再执行」的流程。
 - **证据边界要读清：** 当前只做仿真运动学筛选，尚未用这些数据训练策略，真机迁移未测试。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 未核实（页面未列机构） |
-| **作者** | Nagasrikanth Kallakuri（单作者） |
-| **数据 / 平台** | 手机采集的人类示范（42 个 capture）；8 台 URDF 机器人；157 个 robot-episode 组合 |
-| **开源** | **未开源**（截至 2026-10-15，arXiv 与项目页均未给代码或数据仓库；项目页提供 URDF 提交的服务入口） |
 
 ## 核心原理
 
@@ -85,6 +75,19 @@ flowchart TB
 | 结果读法 | 通过率约 31%，失败与拒绝合计约 66%，应按失败模式做数据筛选而非整体丢弃 |
 | 下游训练 | 论文未训练策略；若用于 post-training，需额外验证接触与控制质量 |
 | 源码运行时序图 | **不适用**（论文未发布代码，项目页无可运行仓库） |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 未核实（页面未列机构） |
+| **作者** | Nagasrikanth Kallakuri（单作者） |
+| **数据 / 平台** | 手机采集的人类示范（42 个 capture）；8 台 URDF 机器人；157 个 robot-episode 组合 |
+| **开源** | **未开源**（截至 2026-10-15，arXiv 与项目页均未给代码或数据仓库；项目页提供 URDF 提交的服务入口） |
 
 ## 实验与评测
 

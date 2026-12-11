@@ -1,14 +1,16 @@
 ---
-
 type: entity
 tags: [paper, wheel-legged, quadruped, multi-skill, blind-locomotion, constrained-rl, p3o, sim2real, unitree-go2w, isaac-lab, unitree]
 status: complete
-updated: 2026-09-15
-original:
-  - ../../sources/papers/mujica_arxiv_2605_13058.md
+updated: 2026-12-10
 arxiv: "2605.13058"
-venue: ICRA 2026
-project: https://hyzenthlayer.github.io/mujica/
+venue: "ICRA 2026"
+project: "https://hyzenthlayer.github.io/mujica/"
+summary: "MUJICA（arXiv:2605.13058，ICRA 2026）在 Unitree Go2-W 上用单一本体策略联合全向移动、高台攀爬与摔倒恢复，以 DC 电机硬约束 P3O 与高层技能选择器实现安全零样本 sim2real 与自主模态切换。"
+original: ../../sources/papers/mujica_arxiv_2605_13058.md
+sources:
+  - ../../sources/papers/mujica_arxiv_2605_13058.md
+  - ../../sources/papers/aware_arxiv_2604_23761.md
 related:
   - ../concepts/wheel-legged-quadruped.md
   - ../concepts/sim2real.md
@@ -19,10 +21,6 @@ related:
   - ./robot-lab.md
   - ./dreamwaq-plus.md
   - ./paper-aware-wheeled-legged-reflexive-evasion.md
-sources:
-  - ../../sources/papers/mujica_arxiv_2605_13058.md
-  - ../../sources/papers/aware_arxiv_2604_23761.md
-summary: "MUJICA（arXiv:2605.13058，ICRA 2026）在 Unitree Go2-W 上用单一本体策略联合全向移动、高台攀爬与摔倒恢复，以 DC 电机硬约束 P3O 与高层技能选择器实现安全零样本 sim2real 与自主模态切换。"
 ---
 
 # MUJICA：轮足多技能统一本体控制架构
@@ -106,6 +104,15 @@ flowchart TB
 - **S2：** 冻结低层，选择器在统一速度指令下自主学习 $\zeta$；10k 迭代。
 - **域随机化：** 摩擦、质量、外力、推搡、电机增益等（TABLE II）；**4096** 并行 Isaac Lab 环境。
 
+## 工程实践
+
+- **速度–力矩安全界限（DC 电机特性包络）：** 通过 P3O 约束将高频轮腿速度下的电机最大输出扭矩嵌入约束代价，直接避免高平台跃上时刻电流瞬态饱和或过压停机。
+- **全本体自动技能切换：** 高层切换器仅依据本体接触与倾角信号判定何时由平地轮行切入爬坡或摔倒恢复，不引入易受粉尘光照干扰的外部相机。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验与评测
 
 - **单技能：** 5 类 OOD 任务 × 10 难度，全面优于 DreamWaQ+P3O 与 Vanilla PPO。
@@ -122,12 +129,6 @@ flowchart TB
 4. **真机读点对齐极限场景** — Go2-W 零样本：30° 楼梯恢复、不规则 20 cm 楼梯、80 cm 户外 / 100 cm 室内高台；电机保护全程未触发。
 5. **别和 AWARE / MoE 混读** — AWARE 是外源障碍反射避障；本文是攀爬/恢复统一盲走。多技能用离散 ζ，避免 MoE 加权平均冲突动作。
 
-## 常见误区或局限
-1. **「轮足高台靠更大扭矩就行」：** 忽略 **速度–扭矩包络** 会在顶限关节产生危险脉冲；MUJICA 用约束换 **可部署的极限性能**。
-2. **「多技能 = MoE 加权混合」：** 本文强调 **单 Actor + 离散 $\zeta$**，避免左右转等冲突动作的加权平均。
-3. **「盲走做不了高台」：** 通过 **轮–地距离 + 碰撞估计** 推断台沿与接触，无需外感知传感器。
-4. **「技能切换靠人工规则」：** S2 选择器仅本体历史即可在倒地/平地/台面前切换，适合非结构化连续任务。
-
 ## 与其他工作对比
 
 | 路线 | 感知 | 多技能方式 | 轮足极限机动 |
@@ -140,16 +141,12 @@ flowchart TB
 | Science Robotics 轮足导航 | 感知导航栈 | 学习与导航耦合 | 强调自主导航而非极限攀爬 |
 | [SWAP](./paper-swap-parkour.md) | 深度 + RSSM WM | 单任务跑酷 WM | **纯四足** 1.63 m 攀台（非轮足）；对照「高台」不同机体与感知栈 |
 
-## 参考来源
+## 常见误区或局限
 
-- [MUJICA（arXiv:2605.13058）](../../sources/papers/mujica_arxiv_2605_13058.md)
-- Li et al., *MUJICA: Multi-skill Unified Joint Integration of Control Architecture for Wheeled-Legged Robots* (ICRA 2026)
-- [项目页](https://hyzenthlayer.github.io/mujica/)
-
-## 工程实践
-
-- **速度–力矩安全界限（DC 电机特性包络）：** 通过 P3O 约束将高频轮腿速度下的电机最大输出扭矩嵌入约束代价，直接避免高平台跃上时刻电流瞬态饱和或过压停机。
-- **全本体自动技能切换：** 高层切换器仅依据本体接触与倾角信号判定何时由平地轮行切入爬坡或摔倒恢复，不引入易受粉尘光照干扰的外部相机。
+1. **「轮足高台靠更大扭矩就行」：** 忽略 **速度–扭矩包络** 会在顶限关节产生危险脉冲；MUJICA 用约束换 **可部署的极限性能**。
+2. **「多技能 = MoE 加权混合」：** 本文强调 **单 Actor + 离散 $\zeta$**，避免左右转等冲突动作的加权平均。
+3. **「盲走做不了高台」：** 通过 **轮–地距离 + 碰撞估计** 推断台沿与接触，无需外感知传感器。
+4. **「技能切换靠人工规则」：** S2 选择器仅本体历史即可在倒地/平地/台面前切换，适合非结构化连续任务。
 
 ## 关联页面
 
@@ -158,6 +155,13 @@ flowchart TB
 - [四足机器人](./quadruped-robot.md)、[Unitree](./unitree.md)、[robot_lab](./robot-lab.md)（Go2W 仿真入口）
 - [DreamWaQ++](./dreamwaq-plus.md) — 四足感知 loco 对照；本文走 **盲走 + 轮足异构技能**
 - [AWARE](./paper-aware-wheeled-legged-reflexive-evasion.md) — 同轮足形态，任务轴为 **外源快速障碍反射规避**（非攀爬/恢复）
+
+## 参考来源
+
+- [MUJICA（arXiv:2605.13058）](../../sources/papers/mujica_arxiv_2605_13058.md)
+- Li et al., *MUJICA: Multi-skill Unified Joint Integration of Control Architecture for Wheeled-Legged Robots* (ICRA 2026)
+- [项目页](https://hyzenthlayer.github.io/mujica/)
+- [aware_arxiv_2604_23761](../../sources/papers/aware_arxiv_2604_23761.md)
 
 ## 推荐继续阅读
 

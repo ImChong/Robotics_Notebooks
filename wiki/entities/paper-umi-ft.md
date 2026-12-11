@@ -2,20 +2,21 @@
 type: entity
 tags: [paper, stanford, realab, manipulation]
 status: complete
-updated: 2026-10-16
+updated: 2026-12-10
 arxiv: "2601.09988"
 venue: "ICRA 2026"
-code: https://github.com/real-stanford/UMI-FT
+code: "https://github.com/real-stanford/UMI-FT"
+summary: "UMI-FT（ICRA 2026）：指端 CoinFT 六维力+RGB/深度手持采集；自适应顺应策略预测位姿/抓取力/刚度；白板擦拭等三任务优于纯视觉；硬件软件已开源。"
+original: ../../sources/papers/umi_ft_arxiv_2601_09988.md
+sources:
+  - ../../sources/papers/umi_ft_arxiv_2601_09988.md
+  - ../../sources/blogs/wechat_shenlan_realab_14_papers_2026.md
 related:
   - ./paper-ume-exo.md
   - ./paper-minimalist-compliance-control.md
   - ../tasks/teleoperation.md
   - ../overview/realab-14-papers-technology-map-2026.md
   - ./paper-fomi.md
-sources:
-  - ../../sources/papers/umi_ft_arxiv_2601_09988.md
-  - ../../sources/blogs/wechat_shenlan_realab_14_papers_2026.md
-summary: "UMI-FT（ICRA 2026）：指端 CoinFT 六维力+RGB/深度手持采集；自适应顺应策略预测位姿/抓取力/刚度；白板擦拭等三任务优于纯视觉；硬件软件已开源。"
 ---
 
 # In-the-Wild Compliant Manipulation with UMI-FT（arXiv:2601.09988）
@@ -43,6 +44,10 @@ summary: "UMI-FT（ICRA 2026）：指端 CoinFT 六维力+RGB/深度手持采集
 
 CoinFT 指端传感器 + iPhone RGB/深度；策略融合视觉、深度、F/T、本体感觉，输出位姿目标与抓取力/刚度给顺应控制器。
 
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
+
 ## 实验与评测
 
 白板擦拭、插灯泡、穿西葫芦三任务；相对无顺应/无力传感基线显著更稳。
@@ -55,6 +60,11 @@ UMI-FT 把「力感知数据采集」从实验室拉进野外，是 UMI 路线�
 - 与标准顺应控制器对接，工程路径清晰
 - 开源硬件+软件降低复现门槛
 - 泛化到未见场景与 clutter
+
+## 与其他工作对比
+
+相对纯 UMI，增加力通道；相对机器人内置 ATI，更便携廉价。
+
 
 ## 源码运行时序图
 
@@ -73,14 +83,9 @@ sequenceDiagram
 ```
 
 - **最短路径：** 克隆官方仓库 → 按 README 安装依赖 → 运行训练/采集/部署入口脚本。
-
 ## 局限与风险
 
 依赖 CoinFT 硬件供应链；策略仍受示范覆盖限制。
-
-## 与其他工作对比
-
-相对纯 UMI，增加力通道；相对机器人内置 ATI，更便携廉价。
 
 ## 关联页面
 

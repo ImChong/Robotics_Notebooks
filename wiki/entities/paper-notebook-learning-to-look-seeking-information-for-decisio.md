@@ -2,9 +2,13 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, manipulation, active-perception, partial-observability, reinforcement-learning, imitation-learning, ut-austin, sony]
 status: complete
-updated: 2026-09-28
+updated: 2026-12-10
 arxiv: "2410.18964"
-code: https://github.com/UT-Austin-RobIn/l2l
+code: "https://github.com/UT-Austin-RobIn/l2l"
+summary: "许多操作任务需要主动或交互式探索才能成功——智能体要主动寻找每一阶段所需的信息（如移动机器人的头去找操作相关信息；或多机器人里一个侦察机器人为另一个找信息）。本文把这类任务刻画为一种新问题：因子化上下文马尔可夫决策过程（factorized Contextual MDP），并提出 DISaM ——一个双策略解法：① 信息寻求策略（information-seeking）探索环境找到相关上下文信息；② 信息接收策略（information-receiving）利用上下文达成操作目标。这种因子化让两策略可分开训练（用接收策略给寻求策略提供奖励）。测试时，双智能体按操作策略对\"下一步最佳动作\"的不确定性来平衡探索与利用。在五个需信息寻求的操作任务（仿真 + 真机）上，DISaM 大幅优于已有方法。"
+original: ../../sources/papers/humanoid_pnb_learning-to-look.md
+sources:
+  - ../../sources/papers/humanoid_pnb_learning-to-look.md
 related:
   - ../overview/paper-notebook-category-06-manipulation.md
   - ../overview/humanoid-paper-notebooks-index.md
@@ -14,9 +18,6 @@ related:
   - ./paper-notebook-vision-in-action-learning-active-perception-from.md
   - ./paper-notebook-egomi-learning-active-vision-and-whole-body-mani.md
   - ../queries/robot-perception-stack-selection-loop.md
-sources:
-  - ../../sources/papers/humanoid_pnb_learning-to-look.md
-summary: "许多操作任务需要主动或交互式探索才能成功——智能体要主动寻找每一阶段所需的信息（如移动机器人的头去找操作相关信息；或多机器人里一个侦察机器人为另一个找信息）。本文把这类任务刻画为一种新问题：因子化上下文马尔可夫决策过程（factorized Contextual MDP），并提出 DISaM ——一个双策略解法：① 信息寻求策略（information-seeking）探索环境找到相关上下文信息；② 信息接收策略（information-receiving）利用上下文达成操作目标。这种因子化让两策略可分开训练（用接收策略给寻求策略提供奖励）。测试时，双智能体按操作策略对\"下一步最佳动作\"的不确定性来平衡探索与利用。在五个需信息寻求的操作任务（仿真 + 真机）上，DISaM 大幅优于已有方法。"
 ---
 
 # Learning to Look
@@ -45,12 +46,6 @@ summary: "许多操作任务需要主动或交互式探索才能成功——智�
 - 与 ViA、Learning to Look Around 的"主动视觉"互补（这里更偏决策层）；
 - 对人形（转头/移动找信息）直接相关。
 
-## 解决什么问题
-
-许多操作要**先找信息再决策**： - 需**主动探索**（如转头找物体）； - 把"寻求信息"与"利用信息"混在一个策略里难学； - 测试时如何**平衡探索与利用**？
-
-论文要：把任务**因子化**，分别学**寻求**与**接收**策略，并在测试时合理切换。
-
 ## 核心机制
 
 1. **因子化上下文 MDP**：刻画"需主动找信息"的操作任务；
@@ -59,6 +54,16 @@ summary: "许多操作任务需要主动或交互式探索才能成功——智�
 4. **不确定性驱动探索/利用平衡**：五任务大幅优于基线。
 
 方法拆解（深读笔记小节）：因子化上下文 MDP；DISaM 双策略；测试时按不确定性平衡探索/利用；结果；🧭 整体流程（mermaid）。
+
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
+
+## 解决什么问题
+
+许多操作要**先找信息再决策**： - 需**主动探索**（如转头找物体）； - 把"寻求信息"与"利用信息"混在一个策略里难学； - 测试时如何**平衡探索与利用**？
+
+论文要：把任务**因子化**，分别学**寻求**与**接收**策略，并在测试时合理切换。
 
 ## 核心信息
 
@@ -72,28 +77,7 @@ summary: "许多操作任务需要主动或交互式探索才能成功——智�
 | 发表 | 2024 年 10 月 |
 | 笔记阅读日期 | 2026-06-21 |
 
-## 源码运行时序图
-
-```mermaid
-sequenceDiagram
-  autonumber
-  participant D as 演示数据（skill_*_n200.h5）
-  participant IL as l2l/scripts/train_il.py（IR 行为克隆）
-  participant RL as l2l/scripts/dual_optimization.py（IS 强化学习）
-  participant E as l2l/scripts/final_eval_dual.py
-  participant Env as robosuite 任务（kitchen / walled / two_arm）
-  D->>IL: 带上下文的演示
-  IL-->>RL: 冻结的 IR 策略（提供动作分歧内在奖励）
-  RL->>Env: IS 策略控制相机 / 导航 / 探查动作
-  Env-->>RL: 观测 → 推断上下文 → IR 不确定性
-  RL->>E: IS checkpoint
-  E->>Env: 按 info_step_break 在 IS 与 IR 间交还控制，50 次 rollout
-```
-
-仓库任务名与论文不同：kitchen = Cooking、walled = Walls、two_arm = Assembly。
-
 ## 实验与评测
-
 
 **设置**：5 个任务，仿真 3 个（Cooking：按食客偏好 / 时钟 / 上菜区备菜；Walls：须绕墙看到隐藏方块再取放；Assembly：从抽屉里读说明再装螺母），真机 2 个（Tiago 机器人：Button 按按钮看电视决定下一食材、Teatime 看时间选饮品）。仿真中 IR 动作空间是技能、IS 动作是相机平移 / 俯仰（Walls 另有导航、Assembly 另有操作技能）；真机 IR 为 transformer 视觉运动策略（TeleMoMa 采集演示），IS 用仿真 + 真机混合训练。评测：仿真 3 seed × 50 次，真机 1 seed × 10 次。
 
@@ -123,6 +107,26 @@ sequenceDiagram
 - 最关键的消融是奖励来源：用 IR 策略的动作分歧作内在奖励，明显强于人工阶段奖励；联合优化的 Full RL 则几乎不去主动找信息。
 - 与本页提到的 ViA、Learning to Look Around 等主动视觉工作对照：那些偏感知层的「看哪里」，本页的落点在决策层的「何时停止找、开始做」。
 
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant D as 演示数据（skill_*_n200.h5）
+  participant IL as l2l/scripts/train_il.py（IR 行为克隆）
+  participant RL as l2l/scripts/dual_optimization.py（IS 强化学习）
+  participant E as l2l/scripts/final_eval_dual.py
+  participant Env as robosuite 任务（kitchen / walled / two_arm）
+  D->>IL: 带上下文的演示
+  IL-->>RL: 冻结的 IR 策略（提供动作分歧内在奖励）
+  RL->>Env: IS 策略控制相机 / 导航 / 探查动作
+  Env-->>RL: 观测 → 推断上下文 → IR 不确定性
+  RL->>E: IS checkpoint
+  E->>Env: 按 info_step_break 在 IS 与 IR 间交还控制，50 次 rollout
+```
+
+仓库任务名与论文不同：kitchen = Cooking、walled = Walls、two_arm = Assembly。
 ## 局限与风险
 
 - **IS 智能体无观测历史 / 记忆**：难以处理长时序依赖或需要观察他人动作的信息收集。
@@ -131,7 +135,7 @@ sequenceDiagram
 - **数值只给图**：正文以柱状图报告，读者需看图或附录获取具体成功率。
 - **开源边界**：只覆盖三个仿真任务；真机 Tiago 流程未开源。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-06-manipulation](../overview/paper-notebook-category-06-manipulation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

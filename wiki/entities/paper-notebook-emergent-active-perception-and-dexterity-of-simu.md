@@ -4,13 +4,13 @@ tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
 status: complete
 updated: 2026-12-10
 arxiv: "2505.12278"
+summary: "Emergent Active Perception and Dexterity of Simulated Humanoids from Visual Reinforcement Learning：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
+original: ../../sources/papers/humanoid_pnb_emergent-active-perception-and-dexterity-of-simu.md
+sources:
+  - ../../sources/papers/humanoid_pnb_emergent-active-perception-and-dexterity-of-simu.md
 related:
   - ../overview/paper-notebook-category-13-physics-based-animation.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_emergent-active-perception-and-dexterity-of-simu.md
-summary: "Emergent Active Perception and Dexterity of Simulated Humanoids from Visual Reinforcement Learning：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
-original: ../../sources/papers/humanoid_pnb_emergent-active-perception-and-dexterity-of-simu.md
 ---
 
 # Emergent Active Perception and Dexterity of Simulated Humanoids from Visual Reinforcement Learning
@@ -58,6 +58,15 @@ flowchart TD
 
 图依据：论文 §3.1-§3.3、§4 开头训练设定、Fig.3 / Fig.4
 
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -79,10 +88,9 @@ flowchart TD
 - 适用边界：适合经[分类页](../overview/paper-notebook-category-13-physics-based-animation.md)与[机器人学习论文笔记总索引](../overview/humanoid-paper-notebooks-index.md)做检索与交叉定位；且本页归属物理动画分支，结论默认限于仿真，不应外推到真机。
 - 主要风险是把待读条目误读成已消化的结论：量化 benchmark、消融与实机指标本页全部缺失，深读状态须回到 PROGRESS.md 跟踪，结论以论文原文为准。
 
-## 工程实践
+## 与其他工作对比
 
-- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
-- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+- 与 [paper-notebook-category-13-physics-based-animation](../overview/paper-notebook-category-13-physics-based-animation.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
 
 ## 局限与风险
 
@@ -94,7 +102,7 @@ flowchart TD
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
 - [机器人操作](../tasks/manipulation.md) — 延伸阅读，对照机器人操作任务。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类页：[paper-notebook-category-13-physics-based-animation](../overview/paper-notebook-category-13-physics-based-animation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

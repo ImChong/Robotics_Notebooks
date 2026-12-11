@@ -1,19 +1,19 @@
 ---
-
 type: entity
 tags: [paper, humanoid, rl, motion-control, body-system-stack, ningbo-eastern, polyu, limx, ustc]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 venue: "project"
-code: https://github.com/myismyname/SRL4Humanoid
+code: "https://github.com/myismyname/SRL4Humanoid"
 summary: "PvP 的全称是 Proprioceptive-Privileged Contrastive Representations。它关注的是 whole-body control 中的样本效率和部分可观测问题。"
-related:
-  - ../overview/humanoid-rl-motion-control-body-system-stack.md
-  - ../overview/humanoid-amp-motion-prior-survey.md
+original: ../../sources/papers/humanoid_rl_stack_20_pvp_data_efficient_humanoid_robot_learning_with.md
 sources:
   - ../../sources/papers/humanoid_rl_stack_20_pvp_data_efficient_humanoid_robot_learning_with.md
   - ../../sources/papers/humanoid_rl_stack_42_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_rl_motion_survey.md
+related:
+  - ../overview/humanoid-rl-motion-control-body-system-stack.md
+  - ../overview/humanoid-amp-motion-prior-survey.md
 ---
 
 # PvP
@@ -37,16 +37,6 @@ PvP 的全称是 Proprioceptive-Privileged Contrastive Representations。它关�
 - PvP 的全称是 Proprioceptive-Privileged Contrastive Representations。它关注的是 whole-body control 中的样本效率和部分可观测问题。
 - 真实机器人部署时能用的通常是 proprioception，例如关节角、关节速度、IMU、历史动作等；但仿真训练时可以获得更完整的 privileged states，例如身体速度、接触状态、地形信息等。PvP 试图利用二者之间的互补关系，通过对比学习得到紧凑、任务相关的 latent representation。
 - 这篇论文不一定像跑酷、开门那样有很强的视频冲击力，但它解决的是很多控制器的基础问题：**怎么把训练时看得到、部署时看不到的信息，变成部署时仍然有用的表征。**
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 20/42 |
-| 系统栈层 | 02 参考跟踪 · 通用控制 |
-| 机构 | 香港理工大学；逐际动力；宁波东方理工大学；中科大；ZJU-UIUC；ZGCA |
-| 出处 | project |
-| 链接 | <https://github.com/myismyname/SRL4Humanoid> |
 
 ## 核心机制（归纳）
 
@@ -76,6 +66,35 @@ flowchart LR
     L --> WBC["全身控制策略 (部署侧仅用本体感受)"]
 ```
 
+## 工程实践
+
+### 源码运行时序图
+
+官方仓库 `myismyname/SRL4Humanoid` 提供仿真训练与策略运行入口 `rsl_rl_lib/rsl_rl/runners/on_policy_runner.py`、`run.sh` 与模块 `scripts/rsl_rl/train.py`（检出类/函数 `OnPolicyRunner, format_value, export_deploy_cfg`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as rsl_rl_lib/rsl_rl/runners/on_policy_runner.py
+    participant ENV as run.sh
+    participant POL as scripts/rsl_rl/train.py
+    participant SIM as torch
+    CLI->>ENV: Parse args & initialize environment via format_value
+    ENV->>SIM: Step physics & sample observations/rewards
+    SIM-->>POL: Feed proprioception / visual observation tensor
+    POL->>ENV: Compute action via OnPolicyRunner and log rollout/checkpoint
+```
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 20/42 |
+| 系统栈层 | 02 参考跟踪 · 通用控制 |
+| 机构 | 香港理工大学；逐际动力；宁波东方理工大学；中科大；ZJU-UIUC；ZGCA |
+| 出处 | project |
+| 链接 | <https://github.com/myismyname/SRL4Humanoid> |
+
 ## 结论
 
 **PvP 处理的不是「控制器不够强」，而是仿真与真机之间的信息落差：把训练时看得到、部署时看不到的 privileged 状态，压成部署时仍然有用的表征。**
@@ -85,16 +104,20 @@ flowchart LR
 - 边界：motion tracking 类工作所说的泛化常指 **参考分布内**，换数据源或接触条件仍可能崩塌。
 - 本页为策展编译，量化 benchmark、消融与实机指标以原文 / 项目页为准（代码见 SRL4Humanoid 仓库）。
 
-## 常见误区
-
-1. Motion tracking 论文的泛化常指 **参考分布内**；换数据源或接触条件仍可能崩塌。
-
 ## 实验与评测
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [humanoid-rl-motion-control-body-system-stack](../overview/humanoid-rl-motion-control-body-system-stack.md)、[humanoid-amp-motion-prior-survey](../overview/humanoid-amp-motion-prior-survey.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 常见误区与局限
+
+1. Motion tracking 论文的泛化常指 **参考分布内**；换数据源或接触条件仍可能崩塌。
+
+## 关联页面
 
 - 总框架：[humanoid-rl-motion-control-body-system-stack.md](../overview/humanoid-rl-motion-control-body-system-stack.md)
 - AMP 姊妹篇：[humanoid-amp-motion-prior-survey.md](../overview/humanoid-amp-motion-prior-survey.md)

@@ -1,20 +1,21 @@
 ---
 type: entity
+project_id: hug-whole-body-grasping
 tags: [paper, humanoid, manipulation, grasping, active-perception, sim2real, ucsd]
 status: complete
-updated: 2026-11-06
-project_id: hug-whole-body-grasping
+updated: 2026-12-10
 arxiv: "2611.01659"
-project: https://xuanbinpeng.com/hug
+project: "https://xuanbinpeng.com/hug"
+summary: "HuG 将主动视角搜索、全身对齐与动力学筛选训练的抓取策略结合，面向人形机器人零样本抓取。"
+original: ../../sources/papers/hug_arxiv_2611_01659.md
+sources:
+  - ../../sources/papers/hug_arxiv_2611_01659.md
+  - ../../sources/sites/hug-project.md
 related:
   - ../tasks/manipulation.md
   - ../concepts/whole-body-control.md
   - ./nvidia-sonic.md
   - ../queries/robot-perception-stack-selection-loop.md
-sources:
-  - ../../sources/papers/hug_arxiv_2611_01659.md
-  - ../../sources/sites/hug-project.md
-summary: "HuG 将主动视角搜索、全身对齐与动力学筛选训练的抓取策略结合，面向人形机器人零样本抓取。"
 ---
 
 # HuG: Learning Humanoid Whole-Body Affordance-Aware Grasping with Active Perception（主动感知的人形全身可供性抓取）
@@ -85,6 +86,10 @@ $$
 - **骨盆补偿器：** 利用双足接触下的正运动学估计骨盆实际位姿，对 IK 目标做 $SE(3)$ 低通补偿，以修正 IK 假定与实际骨盆姿态的偏差（附录 A）。
 - **源码运行时序图：** **不适用**（项目页的 "code" 按钮目前仍为占位链接 `#`，未找到官方训练、推理或部署仓库，无法绘制可核对的运行时序；核实后需补充）。
 - **开源状态（截至 2026-11-06 核查）：** 项目页 https://xuanbinpeng.com/hug 现已可访问，但 "code" 链接为占位符，未列 GitHub 仓库；页面中未见模型权重或数据集链接（未核实）。论文 arXiv 摘要页仅链接项目页。判定为 **宣称 / 待发布（尚无可用代码）**，不能据此复现。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 实验与评测
 

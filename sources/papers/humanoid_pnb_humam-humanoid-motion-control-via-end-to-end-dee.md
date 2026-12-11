@@ -1,4 +1,6 @@
 # HuMam: Humanoid Motion Control via End-to-End Deep RL with Mamba
+- **核对范围：** 已提取并核对 arXiv:2509.18046 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 > 来源归档（ingest · Robot Learning Paper Notebooks progress 待深读）
 

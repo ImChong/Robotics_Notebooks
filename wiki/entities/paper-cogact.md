@@ -2,17 +2,18 @@
 type: entity
 tags: [paper, vla, diffusion, manipulation, microsoft, thu]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
 arxiv: "2411.19650"
-code: https://github.com/microsoft/CogACT
+code: "https://github.com/microsoft/CogACT"
+summary: "CogACT（arXiv:2411.19650）：认知式 VLA，扩散动作头；microsoft/CogACT 已开源。"
+original: ../../sources/blogs/wechat_lumina_vla_survey_part1_2026-09-20.md
+sources:
+  - ../../sources/blogs/wechat_lumina_vla_survey_part1_2026-09-20.md
 related:
   - ./paper-pi0.md
   - ./paper-openvla.md
   - ./paper-diffusion-vla.md
   - ../methods/vla.md
-sources:
-  - ../../sources/blogs/wechat_lumina_vla_survey_part1_2026-09-20.md
-summary: "CogACT（arXiv:2411.19650）：认知式 VLA，扩散动作头；microsoft/CogACT 已开源。"
 ---
 
 # CogACT
@@ -31,6 +32,25 @@ summary: "CogACT（arXiv:2411.19650）：认知式 VLA，扩散动作头；micro
 | LLM | Large Language Model | 大语言模型 |
 | IL | Imitation Learning | 模仿学习 |
 | BC | Behavior Cloning | 行为克隆 |
+
+## 为什么重要
+
+- **研究与工程定位：** CogACT（arXiv:2411.19650）：认知式 VLA，扩散动作头；microsoft/CogACT 已开源。
+- **知识网络作用：** 补充同类方法、系统边界与选型证据，支撑下游控制器或系统集成设计。
+
+## 核心机制
+
+CogACT（arXiv:2411.19650）：认知式 VLA，扩散动作头；microsoft/CogACT 已开源。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 核心信息
 
@@ -62,6 +82,7 @@ CogACT 是 2024 末大 VLM + 扩散动作头代表。
 - 官方 GitHub 可复现
 - 与 OpenVLA 自回归对照
 
+
 ## 源码运行时序图
 
 官方仓库提供训练/推理入口；节点对齐 README。
@@ -80,6 +101,9 @@ sequenceDiagram
         Policy->>Env: 动作
     end
 ```
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 

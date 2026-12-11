@@ -1,20 +1,14 @@
 ---
 type: entity
 project_id: lapt-scale
-tags:
-  - paper
-  - vla
-  - latent-action
-  - human-video
-  - pretraining
-  - corl-2026
-  - jd
-  - tsinghua
-  - hitsz
-  - hkust-gz
+tags: [paper, vla, latent-action, human-video, pretraining, corl-2026, jd, tsinghua, hitsz, hkust-gz]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2610.13732"
+summary: "LAPT-Scale（arXiv:2610.13732，CoRL 2026）：23.3K 小时第一人称视频上训练连续潜在动作模型（LAM，DINOv2 与光流对齐），标注 5.1K 小时子集做 VLA 的 Stage-1 预训练，再经 250 小时机器人数据对齐与任务后训练；仅增加 Stage-1 人视频（1K 到 5K 小时），真机三任务均值 63.3% 升至 85.0%（每任务 20 次，一个平台）。"
+original: ../../sources/papers/lapt-scale_arxiv_2610_13732.md
+sources:
+  - ../../sources/papers/lapt-scale_arxiv_2610_13732.md
 related:
   - ../methods/vla.md
   - ../methods/imitation-learning.md
@@ -27,11 +21,6 @@ related:
   - ../entities/paper-sa-2602-16710-egoscale-scaling-dexterous-manipulation-with-div.md
   - ../entities/robotwin.md
   - ../entities/robocasa.md
-sources:
-  - ../../sources/papers/lapt-scale_arxiv_2610_13732.md
-original:
-  - ../../sources/papers/lapt-scale_arxiv_2610_13732.md
-summary: "LAPT-Scale（arXiv:2610.13732，CoRL 2026）：23.3K 小时第一人称视频上训练连续潜在动作模型（LAM，DINOv2 与光流对齐），标注 5.1K 小时子集做 VLA 的 Stage-1 预训练，再经 250 小时机器人数据对齐与任务后训练；仅增加 Stage-1 人视频（1K 到 5K 小时），真机三任务均值 63.3% 升至 85.0%（每任务 20 次，一个平台）。"
 ---
 
 # LAPT-Scale：用人类视频潜在动作预训练扩展具身策略（arXiv:2610.13732）
@@ -88,6 +77,10 @@ flowchart LR
 - **数据处理（附录 A.2）：** 去损坏与重复片段；策略子集再去掉强模糊、极端相机运动、无手、长静止、严重遮挡的片段；缩放子集尽量嵌套并对大来源限量。
 - **评测设置：** 仿真 RoboTwin 2.0 Easy/Hard、RoboCasa-GR1 Tabletop（24 任务×50 次）；真机 AgiBot G1，三个原任务各 20 次，四个更难任务每任务每域 20 次（附录 D）。
 - **代码与权重：** 论文正文未给出仓库或项目页，本页因此不填 `code:`。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 评测证据与清单说法的对比核对
 

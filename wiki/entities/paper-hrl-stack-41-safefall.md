@@ -1,19 +1,12 @@
 ---
-
 type: entity
 tags: [paper, humanoid, rl, motion-control, body-system-stack, bigai, sdu, tsinghua]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2511.18509"
-original: ../../sources/papers/humanoid_rl_stack_41_safefall_learning_protective_control_for_humanoi.md
 venue: "arXiv:2511.18509 / curated"
 summary: "SafeFall 做的是 protective control for humanoid robots。它的出发点非常现实：双足机器人不可避免会摔倒，而摔倒会损伤传感器、执行器和结构件。"
-related:
-  - ../overview/humanoid-motion-cerebellum-technology-map.md
-  - ../overview/motion-cerebellum-category-04-wbt-base.md
-  - ../overview/humanoid-rl-motion-control-body-system-stack.md
-  - ../overview/humanoid-amp-motion-prior-survey.md
-  - ./paper-humanoid-multiple-contact-fall-planning.md
+original: ../../sources/papers/humanoid_rl_stack_41_safefall_learning_protective_control_for_humanoi.md
 sources:
   - ../../sources/papers/humanoid_rl_stack_41_safefall_learning_protective_control_for_humanoi.md
   - ../../sources/papers/humanoid_rl_stack_42_catalog.md
@@ -21,6 +14,12 @@ sources:
   - ../../sources/papers/motion_cerebellum_64_catalog.md
   - ../../sources/papers/multiple_contact_planning_humanoid_falls_ha_liu_2015.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md
+related:
+  - ../overview/humanoid-motion-cerebellum-technology-map.md
+  - ../overview/motion-cerebellum-category-04-wbt-base.md
+  - ../overview/humanoid-rl-motion-control-body-system-stack.md
+  - ../overview/humanoid-amp-motion-prior-survey.md
+  - ./paper-humanoid-multiple-contact-fall-planning.md
 ---
 
 # SafeFall
@@ -44,16 +43,6 @@ SafeFall 做的是 protective control for humanoid robots。它的出发点非�
 - SafeFall 做的是 protective control for humanoid robots。它的出发点非常现实：双足机器人不可避免会摔倒，而摔倒会损伤传感器、执行器和结构件。
 - SafeFall 不是让机器人永远不摔，而是在检测到跌倒不可避免时，激活保护策略，减少硬件冲击。系统包含一个轻量 GRU-based fall predictor 和一个 damage mitigation policy。正常控制时它保持 dormant，不干扰 nominal controller。
 - 论文在 Unitree G1 上做真实实验，包括不同方向外力推扰、走路时误踩台阶、高速跑步绊倒等场景，并报告最大关节力、接触力等指标改善。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 41/42 |
-| 系统栈层 | 05 接触 · 柔顺 · 安全恢复 |
-| 机构 | 山东大学；BIGAI；清华大学 |
-| 出处 | curated |
-| 链接 | <https://safefall.github.io> |
 
 ## 核心机制（归纳）
 
@@ -85,6 +74,25 @@ flowchart TD
     Mit --> Out["输出 PD 目标关节角 (分散冲击与延长触地缓冲)"]
 ```
 
+## 工程实践
+
+- **观测与动作接口（来自 arXiv:2511.18509v1 § III.A）**：仅使用板载 IMU 与关节编码器，不依赖外部动捕或全局 root 位置/速度；策略输出 `R^29` PD 目标关节角，运行于正常控制器旁路，预测器未触发时保持休眠（零正常步态性能退化）。
+- **两阶段训练与诱导跌倒域随机化**：覆盖观察噪声 `2-10×` 放大、随机 `[0, 200] ms` 延迟、关节刚度/阻尼 `[0.2, 3]×` 及 `0.1 m` 质心偏移，在跌倒不可挽回窗口内延长触地缓冲时间并把冲击载荷分散到非易损部件。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 41/42 |
+| 系统栈层 | 05 接触 · 柔顺 · 安全恢复 |
+| 机构 | 山东大学；BIGAI；清华大学 |
+| 出处 | curated |
+| 链接 | <https://safefall.github.io> |
+
 ## 结论
 
 **SafeFall 把「摔倒」当成双足机器人必然发生的事件来处理：目标不是永不跌倒，而是在跌倒不可避免时把硬件损伤压到可接受范围。**
@@ -94,16 +102,6 @@ flowchart TD
 - 评价口径是 **最大关节力、接触力** 一类硬件损伤代理量，而非姿态跟踪精度；Unitree G1 上的多方向推扰、走路误踩台阶、高速跑步绊倒都按这个口径报告改善。
 - 主要取舍在于柔顺/恢复策略要在 **接触丰富** 与 **长期稳定** 之间折中，不能只看单帧姿态。
 - 本页是策展编译级归纳；量化 benchmark、消融与实机指标以原文 PDF / 项目页为准。
-
-## 工程实践
-
-- **观测与动作接口（来自 arXiv:2511.18509v1 § III.A）**：仅使用板载 IMU 与关节编码器，不依赖外部动捕或全局 root 位置/速度；策略输出 `R^29` PD 目标关节角，运行于正常控制器旁路，预测器未触发时保持休眠（零正常步态性能退化）。
-- **两阶段训练与诱导跌倒域随机化**：覆盖观察噪声 `2-10×` 放大、随机 `[0, 200] ms` 延迟、关节刚度/阻尼 `[0.2, 3]×` 及 `0.1 m` 质心偏移，在跌倒不可挽回窗口内延长触地缓冲时间并把冲击载荷分散到非易损部件。
-
-## 常见误区或局限
-
-1. 柔顺/恢复策略要在 **接触丰富** 与 **长期稳定** 间折中，不能只看单帧姿态。
-2. 保护策略激活后以 **保硬件** 为第一目标，主动放弃继续维持原行走轨迹，依赖外层状态机完成倒后停机或复位。
 
 ## 实验与评测
 
@@ -120,6 +118,11 @@ flowchart TD
 
 > **核对边界**：实机指标与基线对比口径均来自 [humanoid_rl_stack_41_safefall_learning_protective_control_for_humanoi.md](../../sources/papers/humanoid_rl_stack_41_safefall_learning_protective_control_for_humanoi.md) 核对的 `arXiv:2511.18509v1` 全文，其中「无保护跌倒/阻尼模式」为同平台 G1 实机对照，与早期 BioloidGP 解析规划在硬件年代与评价指标上不可直接跨平台混比。
 
+## 常见误区或局限
+
+1. 柔顺/恢复策略要在 **接触丰富** 与 **长期稳定** 间折中，不能只看单帧姿态。
+2. 保护策略激活后以 **保硬件** 为第一目标，主动放弃继续维持原行走轨迹，依赖外层状态机完成倒后停机或复位。
+
 ## 关联页面
 
 - 总框架：[humanoid-rl-motion-control-body-system-stack.md](../overview/humanoid-rl-motion-control-body-system-stack.md)
@@ -135,6 +138,9 @@ flowchart TD
 - [humanoid_rl_stack_42_catalog.md](../../sources/papers/humanoid_rl_stack_42_catalog.md) — 总表
 - [wechat_embodied_ai_lab_humanoid_rl_motion_survey.md](../../sources/blogs/wechat_embodied_ai_lab_humanoid_rl_motion_survey.md) — 微信公众号编译导读
 - 原始抓取：[wechat_humanoid_rl_42_survey_2026-05-26.md](../../sources/raw/wechat_humanoid_rl_42_survey_2026-05-26.md)
+- [motion_cerebellum_64_catalog](../../sources/papers/motion_cerebellum_64_catalog.md)
+- [multiple_contact_planning_humanoid_falls_ha_liu_2015](../../sources/papers/multiple_contact_planning_humanoid_falls_ha_liu_2015.md)
+- [wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey](../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md)
 
 ## 推荐继续阅读
 

@@ -2,7 +2,14 @@
 type: formalization
 tags: [differential-geometry, manifold, optimization, rl, motion-control, so3, se3, embodied-ai, shenlan]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
+summary: "机器人合法状态生活在黎曼流形上（周期关节、SO(3)/SE(3) 姿态）；算法在切空间做线性增量，经 Exp/Log 映回流形。对比欧式补丁思维与流形原生计算，并列出局部线性、离散 Exp/Log、固定度量、欧式梯度等工程近似及误差边界。"
+original: ../../sources/papers/modern_robotics_textbook.md
+sources:
+  - ../../sources/blogs/wechat_shenlan_riemannian_manifold_tangent_space.md
+  - ../../sources/raw/wechat_shenlan_riemannian_manifold_2026-06-04.md
+  - ../../sources/blogs/wechat_shenlan_lie_group_lie_algebra_quaternion.md
+  - ../../sources/papers/modern_robotics_textbook.md
 related:
   - ../overview/shenlan-embodied-ai-fundamentals-series.md
   - ./lie-group-rigid-body-motions.md
@@ -11,16 +18,15 @@ related:
   - ../methods/model-predictive-control.md
   - ../methods/reinforcement-learning.md
   - ../overview/robot-world-models-training-loop-taxonomy.md
-sources:
-  - ../../sources/blogs/wechat_shenlan_riemannian_manifold_tangent_space.md
-  - ../../sources/raw/wechat_shenlan_riemannian_manifold_2026-06-04.md
-  - ../../sources/blogs/wechat_shenlan_lie_group_lie_algebra_quaternion.md
-summary: "机器人合法状态生活在黎曼流形上（周期关节、SO(3)/SE(3) 姿态）；算法在切空间做线性增量，经 Exp/Log 映回流形。对比欧式补丁思维与流形原生计算，并列出局部线性、离散 Exp/Log、固定度量、欧式梯度等工程近似及误差边界。"
 ---
 
 # 黎曼流形与切空间（具身运动的几何语言）
 
 **一句话：** 具身体的状态空间 **整体弯曲、局部平直**；在流形上存合法姿态，在 **切空间** 做梯度与增量，用 **指数/对数映射** 往返——[李群页](./lie-group-rigid-body-motions.md) 中的 SO(3)/SE(3) 是这一框架最重要的机器人特例。
+
+## 一句话定义
+
+**黎曼流形与切空间（具身运动的几何语言）**：机器人合法状态生活在黎曼流形上（周期关节、SO(3)/SE(3) 姿态）；算法在切空间做线性增量，经 Exp/Log 映回流形。对比欧式补丁思维与流形原生计算，并列出局部线性、离散 Exp/Log、固定度量、欧式梯度等工程近似及误差边界。
 
 ## 英文缩写速查
 
@@ -31,6 +37,25 @@ summary: "机器人合法状态生活在黎曼流形上（周期关节、SO(3)/S
 | PPO | Proximal Policy Optimization | 人形/足式 locomotion 中最常用的 on-policy 策略梯度算法 |
 | SLAM | Simultaneous Localization and Mapping | 同步定位与建图 |
 | MPC | Model Predictive Control | 滚动时域内优化控制序列的预测控制 |
+
+## 为什么重要
+
+- **研究与工程定位：** 机器人合法状态生活在黎曼流形上（周期关节、SO(3)/SE(3) 姿态）；算法在切空间做线性增量，经 Exp/Log 映回流形。对比欧式补丁思维与流形原生计算，并列出局部线性、离散 Exp/Log、固定度量、欧式梯度等工程近似及误差边界。
+- **知识网络作用：** 补充同类方法、系统边界与选型证据，支撑下游控制器或系统集成设计。
+
+## 核心机制
+
+机器人合法状态生活在黎曼流形上（周期关节、SO(3)/SE(3) 姿态）；算法在切空间做线性增量，经 Exp/Log 映回流形。对比欧式补丁思维与流形原生计算，并列出局部线性、离散 Exp/Log、固定度量、欧式梯度等工程近似及误差边界。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 为什么欧式空间会「算错物理」
 
@@ -126,7 +151,7 @@ $$
 
 与 [MPC](../methods/model-predictive-control.md) 在 se(3) 切空间线性化、[世界模型 taxonomy](../overview/robot-world-models-training-loop-taxonomy.md) 互补。
 
-## 常见误区
+## 常见误区与局限
 
 1. **「流形 = 高深无用」** — 大角度关节/姿态 RL 中，欧式插值会直接产生 **非法与冗余运动**。
 2. **「有李群就不需要黎曼」** — 李群页是 **SO(3)/SE(3) 手册**；本页是 **一般框架 + 近似清单**。
@@ -146,6 +171,7 @@ $$
 - [深蓝具身智能：黎曼流形与切空间](../../sources/blogs/wechat_shenlan_riemannian_manifold_tangent_space.md)
 - [深蓝具身智能：李群、李代数、四元数](../../sources/blogs/wechat_shenlan_lie_group_lie_algebra_quaternion.md)
 - [抓取落盘摘要](../../sources/raw/wechat_shenlan_riemannian_manifold_2026-06-04.md)
+- [modern_robotics_textbook](../../sources/papers/modern_robotics_textbook.md)
 
 ## 推荐继续阅读
 

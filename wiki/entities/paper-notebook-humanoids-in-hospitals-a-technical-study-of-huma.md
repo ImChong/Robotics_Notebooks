@@ -2,8 +2,12 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, humanoid, manipulation, teleoperation, medical-robotics, impedance-control, ucsd, unitree]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2503.12725"
+summary: "本文探索用人形机器人经遥操作执行医疗任务，以缓解医护人力短缺。研究为 Unitree G1 搭建一套双臂系统，集成高保真位姿跟踪、定制抓取配置、阻抗控制器（用于工具操作）。跨七类医疗流程评测——体检、急救干预、通气（ventilation）、超声引导（ultrasound-guided）、精密穿针等。结果显示：人形能复现关键医疗评估，在通气与超声引导任务上有可观的定量表现，但仍面临力限与传感灵敏度带来的挑战，影响临床精度。"
+original: ../../sources/papers/humanoid_pnb_humanoids-in-hospitals.md
+sources:
+  - ../../sources/papers/humanoid_pnb_humanoids-in-hospitals.md
 related:
   - ./paper-humanoid-surgeon-in-vivo-laparoscopy.md
   - ../overview/paper-notebook-category-06-manipulation.md
@@ -12,9 +16,6 @@ related:
   - ../concepts/impedance-control.md
   - ../methods/admittance-control.md
   - ./paper-notebook-humanoidvlm-vision-language-guided-impedance-con.md
-sources:
-  - ../../sources/papers/humanoid_pnb_humanoids-in-hospitals.md
-summary: "本文探索用人形机器人经遥操作执行医疗任务，以缓解医护人力短缺。研究为 Unitree G1 搭建一套双臂系统，集成高保真位姿跟踪、定制抓取配置、阻抗控制器（用于工具操作）。跨七类医疗流程评测——体检、急救干预、通气（ventilation）、超声引导（ultrasound-guided）、精密穿针等。结果显示：人形能复现关键医疗评估，在通气与超声引导任务上有可观的定量表现，但仍面临力限与传感灵敏度带来的挑战，影响临床精度。"
 ---
 
 # Humanoids in Hospitals
@@ -66,12 +67,6 @@ flowchart TD
 
 图依据：论文 §II-A Operator Control Interface、§II-B Humanoid Teleoperation、§II-C Grasping Medical Tools / Fig.2。
 
-## 解决什么问题
-
-医护**人力短缺**，能否用**人形替身**远程做医疗操作？ - 医疗任务**灵巧、精密、需柔顺**； - 不清楚现有人形（G1）能做到什么程度、卡在哪。
-
-论文要：搭建医疗双臂遥操作系统并**系统评测**人形做医疗干预的能力与局限。
-
 ## 核心机制
 
 1. **医疗人形遥操作系统**：G1 双臂 + 位姿跟踪 + 定制抓取 + 阻抗控制；
@@ -80,6 +75,18 @@ flowchart TD
 4. **医疗替身可行性研究**：面向人力短缺场景。
 
 方法拆解（深读笔记小节）：Unitree G1 双臂医疗遥操作系统；七类医疗流程评测；发现；🧭 整体流程（mermaid）。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+医护**人力短缺**，能否用**人形替身**远程做医疗操作？ - 医疗任务**灵巧、精密、需柔顺**； - 不清楚现有人形（G1）能做到什么程度、卡在哪。
+
+论文要：搭建医疗双臂遥操作系统并**系统评测**人形做医疗干预的能力与局限。
 
 ## 核心信息
 
@@ -94,7 +101,6 @@ flowchart TD
 | 笔记阅读日期 | 2026-06-21 |
 
 ## 实验与评测
-
 
 **设置**：Unitree G1 双臂遥操作；操作端为 HTC Vive 追踪器 + 多相机手部姿态追踪 + 双踏板（离合与模式切换），末端按离合后的相对手部运动映射；踏板可切入阻抗模式，由估计的末端力调整位置以保证柔顺接触。**所有实验由非临床人员操作**，7 项任务覆盖体检、急救与精密穿针。
 
@@ -135,7 +141,7 @@ flowchart TD
 - **全程遥操作、探索性研究**：没有自主能力，操作者非临床人员，样本量小（10–20 次），未做临床试验。
 - **开源边界**：未见代码；源码运行时序图 **不适用**。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-06-manipulation](../overview/paper-notebook-category-06-manipulation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

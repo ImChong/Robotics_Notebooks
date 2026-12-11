@@ -1,19 +1,13 @@
 ---
 type: entity
 project_id: fractal-impedance-control-framework
-tags:
-  - paper
-  - impedance-control
-  - admittance-control
-  - contact-rich
-  - manipulation
-  - kinova
+tags: [paper, impedance-control, admittance-control, contact-rich, manipulation, kinova]
 status: complete
-updated: 2026-11-09
+updated: 2026-12-10
 arxiv: "2611.08009"
-code: https://github.com/TRL-Sussex/FIC_Interface
-original:
-  - ../../sources/papers/fractal-impedance-control-framework_arxiv_2611_08009.md
+code: "https://github.com/TRL-Sussex/FIC_Interface"
+summary: "把分形阻抗控制（FIC）整理为统一软件套件，并首次在机器人上实现 H-PMP（嵌套任务空间与关节空间导纳）；Kinova Gen3 真机上与三种 FIC 架构比较轨迹跟踪、墙面突然脱离与拖动示教，结论仅限所测场景。"
+original: ../../sources/papers/fractal-impedance-control-framework_arxiv_2611_08009.md
 sources:
   - ../../sources/papers/fractal-impedance-control-framework_arxiv_2611_08009.md
 related:
@@ -26,7 +20,6 @@ related:
   - ../entities/mujoco.md
   - ../entities/pinocchio.md
   - ../entities/ros2-control.md
-summary: "把分形阻抗控制（FIC）整理为统一软件套件，并首次在机器人上实现 H-PMP（嵌套任务空间与关节空间导纳）；Kinova Gen3 真机上与三种 FIC 架构比较轨迹跟踪、墙面突然脱离与拖动示教，结论仅限所测场景。"
 ---
 
 # A Unified Fractal Impedance Control Framework（arXiv:2611.08009）
@@ -83,6 +76,31 @@ flowchart TD
 4. **导纳与 HapFIC（式 (7)）**：ẍ = M⁻¹(dz_b(Γ_d − Γ_c) − μẋ)，用用户设定的虚拟惯量而非物理惯量，因而对奇异点鲁棒（作者论述）。普通导纳偏移累积到关节限位，HapFIC 以 FIC 饱和点封顶偏移。
 5. **H-PMP（图 4，式 (8)）**：任务空间层给出 τ_des = Jᵀw，关节空间 HapFIC 把 τ_des 与「实测力矩减重力」比较，产生加到 IK 解上的偏移 δ，再交关节 FIC 出力。
 
+## 工程实践
+
+- **套件结构（§III，图 2，README 已核）**：三部分经 ROS2 通信：FIC Studio（桌面 / 网页 GUI，含拖放调参、Python 实时脚本、动作序列与拖动示教录制、每页急停）、机器人节点（任务层 1 kHz，关节内环通过 UDP / 共享内存，仿真时与 MuJoCo 同步）、C++ FIC 核心库（模板类 ficControl）。
+- **机器人接入**：每个供应商一个驱动，只交换关节状态与力矩；新机器人只需驱动加 YAML 配置；硬件链路仅在 Kinova Gen3 与 Franka FR3 上测试（§III-A），README 另列 KUKA iiwa 14 与 Pendulum 仅配置。
+- **依赖**：Pinocchio 做运动学（可替换），MuJoCo 做仿真；调好的配置 XML 档在仿真与真机间无需改动即可加载（§III-A，作者论述，未见定量验证）。
+- **复现要点**：Docker 版本只支持仿真；真机需供应商驱动。实验被实现为 FIC Studio 的无界面 Python 扩展（§V）。本文未运行代码，复现情况未核实。
+- **MCU 部署（§V-C）**：关节层在 STM32H5 上 1 kHz 运行，当前控制环加机器人通信约 100 µs；任务层因依赖 Pinocchio 仍在板载 Linux 上，约 95 Hz 与 MCU 通信。结论中提到 MCU 最大功耗约 400 mW 对比整板 15–17 W（§VI，数据来自引用的厂商资料）。
+
+### 源码运行时序图
+
+官方仓库 `TRL-Sussex/FIC_Interface` 提供仿真训练与策略运行入口 `fic_ws/src/fic_contact/fic_contact/evaluate.py`、`fic_ws/src/fic_contact/launch/contact_launch.py` 与模块 `fic_ws/src/fic_control/launch/sim_control_launch.py`（检出类/函数 `FICDevConsole, build, generate_launch_description`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as fic_ws/src/fic_contact/fic_contact/evaluate.py
+    participant ENV as fic_ws/src/fic_contact/launch/contact_launch.py
+    participant POL as fic_ws/src/fic_control/launch/sim_control_launch
+    participant SIM as numpy
+    CLI->>ENV: Parse args & initialize environment via build
+    ENV->>SIM: Step physics & sample observations/rewards
+    SIM-->>POL: Feed proprioception / visual observation tensor
+    POL->>ENV: Compute action via FICDevConsole and log rollout/checkpoint
+```
+
 ## 实验设置与结果
 
 平台：7 自由度 Kinova Gen3 + Robotiq 2F-85，1 kHz 力矩接口，无力传感器，外力由关节力矩估计（§V，图 1）。对比三种 FIC 架构：带规划器的笛卡尔阻抗、任务空间 HapFIC、笛卡尔阻抗加关节空间 HapFIC。
@@ -108,14 +126,6 @@ flowchart TD
 ## 与其他工作对比
 
 实验中的对比对象全部是同一团队的 FIC 变体：带规划器的笛卡尔阻抗、任务空间 HapFIC、笛卡尔阻抗加关节空间 HapFIC（§V）。论文在 §I–§II 以论述方式与其他路线区分：经典[阻抗控制](../concepts/impedance-control.md)擅长调位置、[导纳控制](../methods/admittance-control.md)擅长调交互力，冗余机器人传统上二选一；作者称 FIC 的被动性避免了能量罐方法的积分漂移。但论文**没有**与非 FIC 的阻抗 / 导纳 / 统一力-阻抗控制（如文中 [6]、[7]）或能量罐方法做同平台实验，这些优势属于作者论述而非实验结论。
-
-## 工程实践
-
-- **套件结构（§III，图 2，README 已核）**：三部分经 ROS2 通信：FIC Studio（桌面 / 网页 GUI，含拖放调参、Python 实时脚本、动作序列与拖动示教录制、每页急停）、机器人节点（任务层 1 kHz，关节内环通过 UDP / 共享内存，仿真时与 MuJoCo 同步）、C++ FIC 核心库（模板类 ficControl）。
-- **机器人接入**：每个供应商一个驱动，只交换关节状态与力矩；新机器人只需驱动加 YAML 配置；硬件链路仅在 Kinova Gen3 与 Franka FR3 上测试（§III-A），README 另列 KUKA iiwa 14 与 Pendulum 仅配置。
-- **依赖**：Pinocchio 做运动学（可替换），MuJoCo 做仿真；调好的配置 XML 档在仿真与真机间无需改动即可加载（§III-A，作者论述，未见定量验证）。
-- **复现要点**：Docker 版本只支持仿真；真机需供应商驱动。实验被实现为 FIC Studio 的无界面 Python 扩展（§V）。本文未运行代码，复现情况未核实。
-- **MCU 部署（§V-C）**：关节层在 STM32H5 上 1 kHz 运行，当前控制环加机器人通信约 100 µs；任务层因依赖 Pinocchio 仍在板载 Linux 上，约 95 Hz 与 MCU 通信。结论中提到 MCU 最大功耗约 400 mW 对比整板 15–17 W（§VI，数据来自引用的厂商资料）。
 
 ## 局限
 

@@ -1,4 +1,6 @@
 # HumanPlus-1000（Hugging Face）
+- **核对范围：** 已克隆或拉取官方 GitHub 仓库与 README（https://github.com/humanplus-ai/humanplus-1000），核对代码结构、运行入口与关键实现。
+- **通读：** 已完成
 
 > 来源归档（ingest 配套数据集）
 

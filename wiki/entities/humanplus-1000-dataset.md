@@ -1,10 +1,14 @@
 ---
 type: entity
-title: HumanPlus-1000（同步第一人称 + 全身运动数据集）
 tags: [dataset, egocentric, human-motion, smpl, slam, mano, huggingface, humanplus, stanford, teleoperation, imitation-learning]
-summary: "HumanPlus 发布的 1000+ 小时真实世界多模态人类行为语料：立体鱼眼 + SMPL-H 全身 + MANO 手 + SLAM/IMU/深度，统一写入 annotation.hdf5；HF 预览 100 session（CC BY-NC），全量需申请；官方 MIT viewer 仓可读可 Rerun 可视化。"
-updated: 2026-09-15
 status: complete
+updated: 2026-12-10
+summary: "HumanPlus 发布的 1000+ 小时真实世界多模态人类行为语料：立体鱼眼 + SMPL-H 全身 + MANO 手 + SLAM/IMU/深度，统一写入 annotation.hdf5；HF 预览 100 session（CC BY-NC），全量需申请；官方 MIT viewer 仓可读可 Rerun 可视化。"
+original: ../../sources/datasets/humanplus-1000.md
+sources:
+  - ../../sources/sites/humanplus-1000.md
+  - ../../sources/datasets/humanplus-1000.md
+  - ../../sources/repos/humanplus-1000.md
 related:
   - ./paper-loco-manip-161-012-humanplus.md
   - ../overview/ego-category-01-data-collection.md
@@ -14,10 +18,7 @@ related:
   - ./paper-ego4d.md
   - ../methods/macrodata-egocentric-hand-action.md
   - ../tasks/teleoperation.md
-sources:
-  - ../../sources/sites/humanplus-1000.md
-  - ../../sources/datasets/humanplus-1000.md
-  - ../../sources/repos/humanplus-1000.md
+title: HumanPlus-1000（同步第一人称 + 全身运动数据集）
 ---
 
 # HumanPlus-1000（同步第一人称 + 全身运动数据集）
@@ -47,6 +48,37 @@ sources:
 - **与 HumanPlus 机器人线同品牌：** [HumanPlus 论文](./paper-loco-manip-161-012-humanplus.md) 走 **人形 shadowing → imitation**；本集是 **人类侧数据飞轮**，可为人→机管线提供参考运动与 ego 对齐监督。
 - **开箱 loader + Rerun 可视化：** 官方 [humanplus-1000](https://github.com/humanplus-ai/humanplus-1000) 仓（MIT）可直接 inspect HDF5 并回放世界坐标下的身体/手/SLAM，降低格式试错成本。
 
+## 流程总览
+
+```mermaid
+flowchart TB
+  wear["可穿戴采集 rig<br/>立体鱼眼 + IMU"]
+  sync["时间同步<br/>video ↔ IMU ↔ mocap"]
+  recon["重建管线<br/>SLAM · 深度 · SMPL-H · MANO"]
+  hdf5["annotation.hdf5<br/>+ fisheye mp4 + metadata.json"]
+  preview["HF 预览 100 sessions<br/>CC BY-NC · ungated"]
+  full["全量 1000h+<br/>邮件申请"]
+  use["World-Human Models<br/>模仿学习 · 人→机重定向 · ego 策略"]
+
+  wear --> sync --> recon --> hdf5
+  hdf5 --> preview
+  hdf5 --> full
+  preview --> use
+  full --> use
+```
+
+## 工程实践
+
+| 项 | 要点 |
+|----|------|
+| **下载预览** | `huggingface-cli download humanplus-ai/humanplus-1000 --repo-type dataset`；按 `data/session_*` 增量拉取 |
+| **Inspect** | `python examples/example_load_annotation.py --data_root /path/to/session` 列出 HDF5 组与数组 shape |
+| **可视化** | `pip install -e .` 后 `python -m visualize --session-dir …`；可选 `--output-rrd` |
+| **坐标** | 展示系 **mocapworld Y-up**；SLAM/深度经 `T_mocapworld_slamworld` 对齐 |
+| **SMPL-H** | 设置 `HUMANPLUS_SMPLH_MODEL` 或 `--smplh-model` 才渲染 mesh |
+| **开源状态** | **预览数据 + viewer 已开源**；**全量 1000h 申请制** |
+| **下游读法** | 适合 [数据金字塔](./paper-data-pyramid-embodied-manipulation.md) **第 ③ 层**（人 Ego + 度量运动）；接人形 IL 需与 [HumanPlus](./paper-loco-manip-161-012-humanplus.md) shadowing 栈或通用 retarget 联读 |
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -72,24 +104,16 @@ sources:
 | **许可证** | 数据 CC BY-NC 4.0；**商用需另议** |
 | **重定向就绪度** | **中高（人类侧）**：有度量全身/手与 world 对齐；**无** 机器人关节 / 真机执行轨迹，上 G1 等仍需 [重定向](../concepts/motion-retargeting.md) |
 
-## 流程总览
+## 与相邻语料对比
 
-```mermaid
-flowchart TB
-  wear["可穿戴采集 rig<br/>立体鱼眼 + IMU"]
-  sync["时间同步<br/>video ↔ IMU ↔ mocap"]
-  recon["重建管线<br/>SLAM · 深度 · SMPL-H · MANO"]
-  hdf5["annotation.hdf5<br/>+ fisheye mp4 + metadata.json"]
-  preview["HF 预览 100 sessions<br/>CC BY-NC · ungated"]
-  full["全量 1000h+<br/>邮件申请"]
-  use["World-Human Models<br/>模仿学习 · 人→机重定向 · ego 策略"]
+| 对照 | HumanPlus-1000 的定位 |
+|------|----------------------|
+| **[Ego4D](./paper-ego4d.md)** | 大规模日常 ego + benchmark；本集强调 **同步 SMPL-H/MANO/SLAM/深度** 与 **1000h 级** 叙事 |
+| **[RekaDaily-10k](./rekadaily-10k-dataset.md)** | **无** 原生手/全身 3D；本集 **HDF5 度量对齐** |
+| **[Macrodata 手轨迹](../methods/macrodata-egocentric-hand-action.md)** | 从已有 ego **后处理** 21 关节；本集 **采集期即带 MANO + SLAM** |
+| **[HumanPlus 论文](./paper-loco-manip-161-012-humanplus.md)** | **机器人** shadowing/IL 方法；本集是 **人类侧** 数据基础设施 |
+| **[HIW-500](./hiw-500-dataset.md)** | **真机 G1** 家庭遥操作；本集是 **人类** 多模态，非机器人 DOF |
 
-  wear --> sync --> recon --> hdf5
-  hdf5 --> preview
-  hdf5 --> full
-  preview --> use
-  full --> use
-```
 
 ## 源码运行时序图
 
@@ -116,29 +140,6 @@ sequenceDiagram
 ```
 
 缺省无 SMPL-H `model.npz` 时 `body_model` 回退 **SMPL-24 骨架**，mesh 不可用但关节/SLAM 仍可看。
-
-## 工程实践
-
-| 项 | 要点 |
-|----|------|
-| **下载预览** | `huggingface-cli download humanplus-ai/humanplus-1000 --repo-type dataset`；按 `data/session_*` 增量拉取 |
-| **Inspect** | `python examples/example_load_annotation.py --data_root /path/to/session` 列出 HDF5 组与数组 shape |
-| **可视化** | `pip install -e .` 后 `python -m visualize --session-dir …`；可选 `--output-rrd` |
-| **坐标** | 展示系 **mocapworld Y-up**；SLAM/深度经 `T_mocapworld_slamworld` 对齐 |
-| **SMPL-H** | 设置 `HUMANPLUS_SMPLH_MODEL` 或 `--smplh-model` 才渲染 mesh |
-| **开源状态** | **预览数据 + viewer 已开源**；**全量 1000h 申请制** |
-| **下游读法** | 适合 [数据金字塔](./paper-data-pyramid-embodied-manipulation.md) **第 ③ 层**（人 Ego + 度量运动）；接人形 IL 需与 [HumanPlus](./paper-loco-manip-161-012-humanplus.md) shadowing 栈或通用 retarget 联读 |
-
-## 与相邻语料对比
-
-| 对照 | HumanPlus-1000 的定位 |
-|------|----------------------|
-| **[Ego4D](./paper-ego4d.md)** | 大规模日常 ego + benchmark；本集强调 **同步 SMPL-H/MANO/SLAM/深度** 与 **1000h 级** 叙事 |
-| **[RekaDaily-10k](./rekadaily-10k-dataset.md)** | **无** 原生手/全身 3D；本集 **HDF5 度量对齐** |
-| **[Macrodata 手轨迹](../methods/macrodata-egocentric-hand-action.md)** | 从已有 ego **后处理** 21 关节；本集 **采集期即带 MANO + SLAM** |
-| **[HumanPlus 论文](./paper-loco-manip-161-012-humanplus.md)** | **机器人** shadowing/IL 方法；本集是 **人类侧** 数据基础设施 |
-| **[HIW-500](./hiw-500-dataset.md)** | **真机 G1** 家庭遥操作；本集是 **人类** 多模态，非机器人 DOF |
-
 ## 局限与风险
 
 - **预览 ≠ 全量：** HF 100 sessions 仅演示格式与管线；勿按预览分布推断最终 1000h 任务/场景覆盖。

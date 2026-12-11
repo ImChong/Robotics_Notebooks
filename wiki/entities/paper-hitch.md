@@ -1,12 +1,15 @@
 ---
 type: entity
-title: "HITCH"
 project_id: hitch-vlm-humanoid-harness
-arxiv: "2611.08039"
 tags: [paper, humanoid, vlm, whole-body, loco-manipulation, agent, tsinghua]
 status: complete
-updated: 2026-11-09
-project: https://hitch.axell.top
+updated: 2026-12-10
+arxiv: "2611.08039"
+project: "https://hitch.axell.top"
+summary: "HITCH（arXiv:2611.08039）：给 VLM 一套感知（选图像点取 3D 位置）加执行（按身体部位下命令，规划器加学习跟踪器变全身动作）的 harness，用仿真教师在 5 个基础任务上的轨迹微调，无目标任务轨迹时 SIMPLE 51.1%、HumanoidArena 子集 42.5%，真机 G1 搬箱 13/20。"
+original: ../../sources/papers/hitch_arxiv_2611_08039.md
+sources:
+  - ../../sources/papers/hitch_arxiv_2611_08039.md
 related:
   - ../methods/vla.md
   - ../concepts/whole-body-control.md
@@ -19,11 +22,7 @@ related:
   - ./paper-voxposer.md
   - ./qwen3-vl.md
   - ./unitree-g1.md
-sources:
-  - ../../sources/papers/hitch_arxiv_2611_08039.md
-original:
-  - ../../sources/papers/hitch_arxiv_2611_08039.md
-summary: "HITCH（arXiv:2611.08039）：给 VLM 一套感知（选图像点取 3D 位置）加执行（按身体部位下命令，规划器加学习跟踪器变全身动作）的 harness，用仿真教师在 5 个基础任务上的轨迹微调，无目标任务轨迹时 SIMPLE 51.1%、HumanoidArena 子集 42.5%，真机 G1 搬箱 13/20。"
+title: HITCH
 ---
 
 # HITCH（arXiv:2611.08039）
@@ -86,6 +85,18 @@ flowchart LR
 | 基础任务 | 抓放、双手搬箱、绕障导航、开关抽屉柜门、推拉房门；各 500 条轨迹 | III-D1、III-E |
 | 微调 | 全部语言模型权重，视觉编码器冻结；loss 仅在教师回复；每个模型训练带 / 不带教师推理两个版本 | III-E、附录 C |
 
+## 工程实践
+
+- **接口设计原则（作者）：** 智能体决策频率低，所以要「先测量再行动」，并要求命令被准确执行；教师的每个动作必须能由学生可见的观察推出，避免教师读仿真真值造成模仿失败（III-A）。
+- **指令写法（附录 E Table VI）：** 论文重写了官方指令，写入「每个 episode 都成立的事实」（如篮子在身后桌上、货架在左侧），但不给具体位置。复现或对比时需注意这一点。
+- **耗时（IV-G Table IV）：** 成功真机 episode 搬箱平均 60.7 s，执行占 61%（其中运动 44%），感知 20%，决策 19%；作者结论是加快图像采集和规划比换更快的模型收益更大。
+- **部署：** 模型在远程服务器上，通过 Wi-Fi 与机器人收发观察和命令（IV-G）。
+- **开源：** 论文正文没有代码链接；项目页 [hitch.axell.top](https://hitch.axell.top) 静态抓取为空壳，开源状态未确认。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验与结果
 
 | 实验 | 设置 | 数字 | 出处 |
@@ -121,14 +132,6 @@ flowchart LR
 | 端到端 VLA | [VLA 方法页](../methods/vla.md)、[Psi0](./paper-loco-manip-161-156-psi0.md) | 直接输出动作、需逐任务全身示教；HITCH 让 VLM 低频下命令、由跟踪器负责平衡与动作（I 节） |
 | 语言模型 + 3D 接口 / 代码 | [VoxPoser](./paper-voxposer.md) | 同样用语言模型驱动 3D 空间目标；HITCH 额外微调 VLM 学「如何使用这副人形身体」 |
 | 全身跟踪器 | [HEFT](./paper-heft.md)、[SONIC](./nvidia-sonic.md)、[AMO](./paper-loco-manip-161-135-amo.md) | 是 HITCH 的执行底座而非竞争方案；本文在 HEFT 上继续训练得到 97.9% 教师成功率 |
-
-## 工程实践
-
-- **接口设计原则（作者）：** 智能体决策频率低，所以要「先测量再行动」，并要求命令被准确执行；教师的每个动作必须能由学生可见的观察推出，避免教师读仿真真值造成模仿失败（III-A）。
-- **指令写法（附录 E Table VI）：** 论文重写了官方指令，写入「每个 episode 都成立的事实」（如篮子在身后桌上、货架在左侧），但不给具体位置。复现或对比时需注意这一点。
-- **耗时（IV-G Table IV）：** 成功真机 episode 搬箱平均 60.7 s，执行占 61%（其中运动 44%），感知 20%，决策 19%；作者结论是加快图像采集和规划比换更快的模型收益更大。
-- **部署：** 模型在远程服务器上，通过 Wi-Fi 与机器人收发观察和命令（IV-G）。
-- **开源：** 论文正文没有代码链接；项目页 [hitch.axell.top](https://hitch.axell.top) 静态抓取为空壳，开源状态未确认。
 
 ## 局限
 

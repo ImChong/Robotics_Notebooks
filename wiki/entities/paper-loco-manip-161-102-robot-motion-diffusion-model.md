@@ -3,17 +3,17 @@ type: entity
 tags: [paper, loco-manipulation, loco-manip-161-survey, humanoid]
 status: complete
 updated: 2026-12-10
-venue: curated
+venue: "curated"
 summary: "Robot Motion Diffusion Model 先从本体状态与关节序列、仿真交互数据、接触力/触觉信号恢复场景、目标或运动表征，再用PPO/RL 策略训练、ACT/行为克隆模仿学习、扩散策略/流匹配生成全身轨迹/动作序列。关键点是把动作生成看成条件生成问题，用扩散或流匹配在多模态动作分布里采样可执行轨迹。"
-related:
-  - ../overview/humanoid-loco-manip-161-papers-technology-map.md
-  - ../overview/loco-manip-161-category-04-generative-language-trajectory.md
-  - ../tasks/loco-manipulation.md
+original: ../../sources/papers/loco_manip_161_survey_102_robot-motion-diffusion-model.md
 sources:
   - ../../sources/papers/loco_manip_161_survey_102_robot-motion-diffusion-model.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_loco_manip_161_survey.md
   - ../../sources/papers/humanoid_loco_manip_161_catalog.md
-original: ../../sources/papers/loco_manip_161_survey_102_robot-motion-diffusion-model.md
+related:
+  - ../overview/humanoid-loco-manip-161-papers-technology-map.md
+  - ../overview/loco-manip-161-category-04-generative-language-trajectory.md
+  - ../tasks/loco-manipulation.md
 ---
 
 # Robot Motion Diffusion Model
@@ -37,17 +37,6 @@ Robot Motion Diffusion Model 先从本体状态与关节序列、仿真交互数
 - Robot Motion Diffusion Model 先从本体状态与关节序列、仿真交互数据、接触力/触觉信号恢复场景、目标或运动表征，再用PPO/RL 策略训练、ACT/行为克隆模仿学习、扩散策略/流匹配生成全身轨迹/动作序列。关键点是把动作生成看成条件生成问题，用扩散或流匹配在多模态动作分布里采样可执行轨迹。
 - 人形 Loco-Manip 161 篇 **#102/161** · 生成式运动、语言控制与轨迹规划。
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 102/161 |
-| 分组 | 04 生成式运动、语言控制与轨迹规划 |
-| 原文题目 | Robot Motion Diffusion Model: Motion Generation for Robotic Characters |
-| 机构 | （见原文） |
-| 发表日期 | （见原文） |
-| 论文/项目 | https://la.disneyresearch.com/publication/robot-motion-diffusion-model-motion-generation-for-robotic-characters/ |
-
 ## 核心机制（归纳）
 
 ### 策展导读要点
@@ -64,6 +53,26 @@ flowchart LR
     Exec --> Out["角色机器人全身轨迹与动作序列"]
 ```
 
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 102/161 |
+| 分组 | 04 生成式运动、语言控制与轨迹规划 |
+| 原文题目 | Robot Motion Diffusion Model: Motion Generation for Robotic Characters |
+| 机构 | （见原文） |
+| 发表日期 | （见原文） |
+| 论文/项目 | https://la.disneyresearch.com/publication/robot-motion-diffusion-model-motion-generation-for-robotic-characters/ |
+
 ## 评测与指标
 
 - 本条目为 161 篇清单索引条目，**未搬运原文量化 benchmark 与实机指标**；评测口径与具体数值以原文 PDF / 项目页为准。
@@ -79,10 +88,9 @@ flowchart LR
 - 服务对象是 robotic characters 而非通用操作平台，这决定了它在 161 篇里落在 **04 生成式运动、语言控制与轨迹规划**，而非视觉操作或遥操作分支。
 - 本页机构与发表日期均标注「见原文」，量化 benchmark 与实机指标同样以 [原文 / 项目页](https://la.disneyresearch.com/publication/robot-motion-diffusion-model-motion-generation-for-robotic-characters/) 为准。
 
-## 工程实践
+## 与其他工作对比
 
-- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
-- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+- 与 [humanoid-loco-manip-161-papers-technology-map](../overview/humanoid-loco-manip-161-papers-technology-map.md)、[loco-manip-161-category-04-generative-language-trajectory](../overview/loco-manip-161-category-04-generative-language-trajectory.md)、[loco-manipulation](../tasks/loco-manipulation.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
 
 ## 常见误区与局限
 
@@ -93,7 +101,7 @@ flowchart LR
 
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
 
-## 与其他页面的关系
+## 关联页面
 
 - 技术地图：[humanoid-loco-manip-161-papers-technology-map.md](../overview/humanoid-loco-manip-161-papers-technology-map.md)
 - 分类 hub：[loco-manip-161-category-04-generative-language-trajectory.md](../overview/loco-manip-161-category-04-generative-language-trajectory.md)

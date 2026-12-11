@@ -1,11 +1,15 @@
 ---
 type: entity
+project_id: hire-moma
 tags: [paper, mobile-manipulation, residual-rl, human-in-the-loop, real-world-rl, tiago, diffusion-policy, northeastern-us, uc-riverside, georgia-tech]
 status: complete
-updated: 2026-10-15
-project_id: hire-moma
+updated: 2026-12-10
 arxiv: "2610.20607"
-project: https://hire-moma.github.io/
+project: "https://hire-moma.github.io/"
+summary: "HiRe-MoMa（arXiv:2610.20607）：冻结基础策略 + 与策略无关的分层残差（底盘/机械臂双头、单向条件）+ 专家引导价值对齐；TIAGo++ 真机约 30 分钟在线微调，项目页报告平均成功率 39% 到 75%；截至 2026-10-15 未列代码。"
+original: ../../sources/papers/hire_moma_arxiv_2610_20607.md
+sources:
+  - ../../sources/papers/hire_moma_arxiv_2610_20607.md
 related:
   - ../methods/residual-policy-learning.md
   - ../methods/diffusion-policy.md
@@ -13,14 +17,15 @@ related:
   - ../tasks/loco-manipulation.md
   - ./paper-residual-policy-learning.md
   - ./paper-simvla-zero-shot-mobile-manipulation.md
-sources:
-  - ../../sources/papers/hire_moma_arxiv_2610_20607.md
-summary: "HiRe-MoMa（arXiv:2610.20607）：冻结基础策略 + 与策略无关的分层残差（底盘/机械臂双头、单向条件）+ 专家引导价值对齐；TIAGo++ 真机约 30 分钟在线微调，项目页报告平均成功率 39% 到 75%；截至 2026-10-15 未列代码。"
 ---
 
 # HiRe-MoMa：稀疏人工引导下的移动操作分层残差微调
 
 **HiRe-MoMa**（*Hierarchical Residual Mobile Manipulation*；论文 *Hierarchical Residual Policy Learning for Real-World Mobile Manipulation with Sparse Human Guidance*，[arXiv:2610.20607](https://arxiv.org/abs/2610.20607)，[项目页](https://hire-moma.github.io/)）针对移动操作机器人在真机上难以微调的问题：冻结已有的基础策略，用分层残差学习加性修正，并用少量人工干预引导价值函数，在 TIAGo++ 上约 30 分钟在线交互即可提升任务成功率。
+
+## 一句话定义
+
+**HiRe-MoMa：稀疏人工引导下的移动操作分层残差微调**：HiRe-MoMa（arXiv:2610.20607）：冻结基础策略 + 与策略无关的分层残差（底盘/机械臂双头、单向条件）+ 专家引导价值对齐；TIAGo++ 真机约 30 分钟在线微调，项目页报告平均成功率 39% 到 75%；截至 2026-10-15 未列代码。
 
 ## 英文缩写速查
 
@@ -37,15 +42,6 @@ summary: "HiRe-MoMa（arXiv:2610.20607）：冻结基础策略 + 与策略无关
 - **真机微调是移动操作的瓶颈：** 动作空间高维，底盘与机械臂耦合，直接端到端 RL 样本效率低、梯度相互干扰。
 - **残差适配可复用：** 与基础策略架构无关，可以套在不同的 DP 类策略上做在线校正，而不必重训整个策略。
 - **人工成本可控：** 只用低于 20% 训练覆盖的稀疏干预，即可改善 critic 对价值的估计，适合真实场景中数据昂贵的情况。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 东北大学（美国 Northeastern University）；加州大学河滨分校（UC Riverside）；佐治亚理工学院（Georgia Tech）；论文标注 CoRL 2026 |
-| **平台** | TIAGo++ 移动机械臂（真机）；任务为 Place Only、Sweep Litter、Pick Place |
-| **数据 / 训练** | 基础策略为预训练 DP；在线微调约 30 分钟，人工干预覆盖不足 20% |
-| **开源** | **未开源**（截至 2026-10-15，项目页与 arXiv 页均未列代码或权重链接；论文未见开源承诺） |
 
 ## 核心原理
 
@@ -85,6 +81,32 @@ flowchart TB
 | 人工干预 | 只在基础策略明显偏离时介入，保持覆盖比例低，避免 HG-DAgger 式过拟合稀疏修正 |
 | 评测 | 每任务 20 次试验，报告成功率、episode 长度与训练时长，按任务分开看 |
 | 源码运行时序图 | **不适用**（截至 2026-10-15 无官方代码发布，无法给出运行入口） |
+
+### 源码运行时序图
+
+官方仓库 `tasl-lab/HiRe-MoMa` 提供模型推理/评测/部署入口 `diffusion_policy/diffusion_policy/policy/agent_client.py`、`hire_moma_server/hire_moma_launcher/hire_moma_launcher/utils/train_utils.py` 与 `hire_moma_server/scripts/residual_policy/eval_actor.sh`（代码检出 `DiffusionPolicyClient, concat_batches, unpack_batch`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as diffusion_policy/diffusion_policy/policy/agent_c
+    participant SRV as hire_moma_server/hire_moma_launcher/hire_moma_la
+    participant MOD as hire_moma_server/scripts/residual_policy/eval_ac
+    participant ROB as numpy
+    CLI->>SRV: Start policy runner via concat_batches
+    ROB->>SRV: Send multi-view image, state, and task instruction
+    SRV->>MOD: Forward world/action model DiffusionPolicyClient
+    MOD-->>ROB: Return denoised / decoded action chunk for closed-loop step
+```
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 东北大学（美国 Northeastern University）；加州大学河滨分校（UC Riverside）；佐治亚理工学院（Georgia Tech）；论文标注 CoRL 2026 |
+| **平台** | TIAGo++ 移动机械臂（真机）；任务为 Place Only、Sweep Litter、Pick Place |
+| **数据 / 训练** | 基础策略为预训练 DP；在线微调约 30 分钟，人工干预覆盖不足 20% |
+| **开源** | **未开源**（截至 2026-10-15，项目页与 arXiv 页均未列代码或权重链接；论文未见开源承诺） |
 
 ## 实验与评测
 

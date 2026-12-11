@@ -2,8 +2,12 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, humanoid, manipulation, safety, safe-control, collision-avoidance, quadratic-programming, cmu, unitree]
 status: complete
-updated: 2026-11-15
+updated: 2026-12-10
 arxiv: "2502.02858"
+summary: "在真实应用中确保人形安全且不牺牲性能至关重要。本文考虑灵巧安全（dexterous safety）问题，特点是肢体级（limb-level）几何约束，用于在杂乱环境中同时避免外部碰撞与自碰撞。为处理\"确保碰撞避免\"时产生的大量约束，提出投影安全集算法（Projected Safe Set Algorithm, p-SSA）；针对约束不可行（infeasibility）问题，以有原则的方式松弛冲突约束，最小化安全违例以保证可行的机器人控制。在仿真与 Unitree G1 真机上验证：p-SSA 能让人形在挑战性场景中稳健运行、最小违例，并能跨任务免调参泛化。"
+original: ../../sources/papers/humanoid_pnb_dexterous-safe-control-for-humanoids-in-cluttere.md
+sources:
+  - ../../sources/papers/humanoid_pnb_dexterous-safe-control-for-humanoids-in-cluttere.md
 related:
   - ../overview/paper-notebook-category-06-manipulation.md
   - ../overview/humanoid-paper-notebooks-index.md
@@ -12,9 +16,6 @@ related:
   - ../concepts/constrained-optimization.md
   - ../tasks/teleoperation.md
   - ./paper-crosssafe.md
-sources:
-  - ../../sources/papers/humanoid_pnb_dexterous-safe-control-for-humanoids-in-cluttere.md
-summary: "在真实应用中确保人形安全且不牺牲性能至关重要。本文考虑灵巧安全（dexterous safety）问题，特点是肢体级（limb-level）几何约束，用于在杂乱环境中同时避免外部碰撞与自碰撞。为处理\"确保碰撞避免\"时产生的大量约束，提出投影安全集算法（Projected Safe Set Algorithm, p-SSA）；针对约束不可行（infeasibility）问题，以有原则的方式松弛冲突约束，最小化安全违例以保证可行的机器人控制。在仿真与 Unitree G1 真机上验证：p-SSA 能让人形在挑战性场景中稳健运行、最小违例，并能跨任务免调参泛化。"
 ---
 
 # Dexterous Safe Control for Humanoids in Cluttered Environments via Projected Safe Set Algorithm
@@ -59,12 +60,6 @@ flowchart TD
 
 图依据：论文 §III（问题形式化）、§IV-B（p-SSA 两阶段）、§V-G（遥操作中作为安全滤波器）/ Fig.2、Eq.(9)(12)(13)
 
-## 解决什么问题
-
-人形在**杂乱环境**操作要**安全**： - 需**肢体级**避**外部碰撞 + 自碰撞**； - 约束**数量巨大**且可能**互相冲突（不可行）**； - 安全不能太保守而**牺牲性能**。
-
-论文要：一个能处理**大量、可能冲突**约束、**最小违例**且**保性能**的安全控制算法。
-
 ## 核心机制
 
 1. **灵巧安全问题**：肢体级几何约束，避外部 + 自碰撞；
@@ -73,6 +68,18 @@ flowchart TD
 4. **真机验证 + 免调参泛化**：G1 杂乱场景稳健。
 
 方法拆解（深读笔记小节）：灵巧安全：肢体级几何约束；p-SSA：投影安全集算法；有原则地松弛冲突约束；验证；🧭 整体流程（mermaid）。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+人形在**杂乱环境**操作要**安全**： - 需**肢体级**避**外部碰撞 + 自碰撞**； - 约束**数量巨大**且可能**互相冲突（不可行）**； - 安全不能太保守而**牺牲性能**。
+
+论文要：一个能处理**大量、可能冲突**约束、**最小违例**且**保性能**的安全控制算法。
 
 ## 核心信息
 
@@ -87,7 +94,6 @@ flowchart TD
 | 笔记阅读日期 | 2026-06-21 |
 
 ## 实验与评测
-
 
 **设置**：MuJoCo 中的 Unitree G1，两种动力学配置（固定基座 G1FixedBase / 全身 G1WholeBody）× 两类障碍（静态球 SO、布朗运动动态球 DO）× 两档障碍密度（V0 更多、V1 更少）= 8 个任务。机器人用手腕（全身配置下还有基座）跟踪不断刷新的 3D 目标点，同时与外部障碍保持 ≥ 0.05 m、自碰撞保持 ≥ 0.01 m。参考控制由不考虑安全的 PID 给出。
 
@@ -125,7 +131,7 @@ flowchart TD
 - **一阶动力学模型**：安全指数按一阶（速度级）动力学设计。
 - **开源边界**：未见代码；源码运行时序图 **不适用**。
 
-## 关联页面（与其他页面的关系）
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-06-manipulation](../overview/paper-notebook-category-06-manipulation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

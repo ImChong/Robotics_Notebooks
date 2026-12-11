@@ -2,19 +2,38 @@
 type: entity
 tags: [paper, llm, planning, manipulation]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-10
 arxiv: "2306.06531"
+summary: "AutoTAMP（arXiv:2306.06531）：LLM 自动生成 TAMP 问题与约束。"
+original: ../../sources/blogs/wechat_lumina_embodied_practice_part1_llm_planner_2026-09-20.md
+sources:
+  - ../../sources/blogs/wechat_lumina_embodied_practice_part1_llm_planner_2026-09-20.md
 related:
   - ./paper-llm-p.md
   - ./paper-text2motion.md
-sources:
-  - ../../sources/blogs/wechat_lumina_embodied_practice_part1_llm_planner_2026-09-20.md
-summary: "AutoTAMP（arXiv:2306.06531）：LLM 自动生成 TAMP 问题与约束。"
 ---
 
 # AutoTAMP
 
 **AutoTAMP**（[arXiv:2306.06531](https://arxiv.org/abs/2306.06531)）收录于 Lumina [Embodied-AI-Guide 微信专辑](../../wiki/overview/embodied-ai-guide-wechat-album-curator.md)。本页为独立详情节点；实验数字以原文为准。
+
+## 一句话定义
+
+**用 LLM 填 TAMP 的问题 formulation 缺口。**
+
+## 英文缩写速查
+
+| 缩写 | 英文全称 | 简要说明 |
+|------|----------|----------|
+| VLA | Vision-Language-Action | 视觉–语言–动作策略 |
+| LLM | Large Language Model | 大语言模型 |
+| IL | Imitation Learning | 模仿学习 |
+| BC | Behavior Cloning | 行为克隆 |
+
+## 为什么重要
+
+- **研究与工程定位：** AutoTAMP（arXiv:2306.06531）：LLM 自动生成 TAMP 问题与约束。
+- **知识网络作用：** 补充同类方法、系统边界与选型证据，支撑下游控制器或系统集成设计。
 
 ## 流程总览
 
@@ -31,18 +50,9 @@ flowchart TD
 
 图依据：论文 §III-C / Fig.1、Fig.3
 
-## 一句话定义
+## 工程实践
 
-**用 LLM 填 TAMP 的问题 formulation 缺口。**
-
-## 英文缩写速查
-
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| VLA | Vision-Language-Action | 视觉–语言–动作策略 |
-| LLM | Large Language Model | 大语言模型 |
-| IL | Imitation Learning | 模仿学习 |
-| BC | Behavior Cloning | 行为克隆 |
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 核心信息
 
@@ -73,9 +83,13 @@ AutoTAMP 面向 contact-rich 长程任务。
 - 与 LLM+P 同属符号增强路线
 - 评估看规划成功率
 
+
 ## 源码运行时序图
 
 **不适用**
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 

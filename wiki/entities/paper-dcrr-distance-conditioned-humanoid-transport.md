@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, humanoid, loco-manipulation, imitation-learning, reinforcement-learning, motion-tracking, behavior-cloning, unitree-g1, keti, snu, korea-university]
 status: complete
-updated: 2026-09-24
+updated: 2026-12-10
 arxiv: "2609.21467"
 venue: "2026 · arXiv preprint"
+summary: "DCRR（arXiv:2609.21467，KETI/SNU/高丽大学）：单条重定向搬运 clip 经 reference recomposition + 冻结 teacher 闭环 replay + achieved-goal relabel 构造距离条件终止监督，BC 蒸馏为无参考策略并 PPO RLFT；G1 上 Carry/Kick-Push/Crouch-Push/Drag 四模式，DCRR-BC 总体归一化距离 MAE 0.15 vs Src-BC 0.28，硬件可调运输距离。"
+original: ../../sources/papers/dcrr_arxiv_2609_21467.md
+sources:
+  - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md
+  - ../../sources/papers/dcrr_arxiv_2609_21467.md
 related:
   - ../tasks/loco-manipulation.md
   - ../methods/imitation-learning.md
@@ -14,10 +19,6 @@ related:
   - ./paper-loco-manip-161-136-demohlm.md
   - ./paper-humanoid-dart.md
   - ./unitree-g1.md
-sources:
-  - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md
-  - ../../sources/papers/dcrr_arxiv_2609_21467.md
-summary: "DCRR（arXiv:2609.21467，KETI/SNU/高丽大学）：单条重定向搬运 clip 经 reference recomposition + 冻结 teacher 闭环 replay + achieved-goal relabel 构造距离条件终止监督，BC 蒸馏为无参考策略并 PPO RLFT；G1 上 Carry/Kick-Push/Crouch-Push/Drag 四模式，DCRR-BC 总体归一化距离 MAE 0.15 vs Src-BC 0.28，硬件可调运输距离。"
 ---
 
 # DCRR：单条 motion clip 的距离条件人形物体搬运
@@ -46,17 +47,6 @@ summary: "DCRR（arXiv:2609.21467，KETI/SNU/高丽大学）：单条重定向�
 - **与 OmniRetarget 分工清晰：** [OmniRetarget](./paper-hrl-stack-03-omniretarget.md) 产出 **embodiment/scene 一致** 的参考；DCRR 在已有参考上 **改变终端运输结果**（同一交互模式内调距离）。
 - **四模式统一管线：** Carry（抓抬放）、Kick-Push（脚击）、Crouch-Push（低姿推）、Drag（后撤拉）共用三阶段栈，说明 gap 与解法不限于单一接触类型。
 - **蒸馏后仍可调距：** DCRR-BC/RLFT **无 reference 输入**，真机用第三人称 marker 估物体位姿 + 自相机对齐运输方向即可下发 goal。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 韩国电子技术研究院（KETI）；首尔大学（SNU）；高丽大学（Korea University） |
-| **作者** | Yuhyeon Hwang、Daniel Sungho Jung、YongHyeok Seo、Mingi Jung、Chang Nho Cho、Jung-Hoon Hwang、Dongin Shin |
-| **发表** | arXiv:2609.21467（2026-09-18，cs.RO） |
-| **平台** | Unitree G1（29 关节位置目标）；训练 **Isaac Sim**；sim2sim **MuJoCo**（1 kg 物体，无策略适配） |
-| **源 motion** | 每交互模式 **1** 条 retargeted clip（运输距离约 1.44 / 1.30 / 0.80 / 1.10 m） |
-| **开源** | **未开源** — 截至 2026-09-24 arXiv 无代码/项目页；步骤 2.5 已核 |
 
 ## 流程总览
 
@@ -116,10 +106,6 @@ flowchart TB
 - BC 损失为 action 维度平均 L2；RL actor 加 **on-policy 对 frozen BC 均值的 anchor**（$\lambda_{\mathrm{anc}}=10$）与 **DAPG 式** 对 replay 动作 demo 项（$w_k$ 随 advantage 尺度）。
 - RL 奖励：**goal progress + task completion + fall/正则**；**无** reference tracking，避免学生重新绑死在单条参考。
 
-## 源码运行时序图
-
-**不适用**（截至 2026-09-24 无官方可运行代码仓库或 README 入口；复现需自建 Isaac Sim G1 环境与 teacher/recomposition/RLFT 栈。）
-
 ## 工程实践
 
 | 维度 | 记录 |
@@ -131,6 +117,17 @@ flowchart TB
 | 仿真评测 | 每 setting 300 episodes；报告 $\hat d$、MAE、fall rate |
 | 真机 | 1 kg 物体；第三人称相机 + 物体 visual marker；episode 初用 **egocentric** 对齐运输方向与 goal |
 | 开源状态 | arXiv **无** GitHub；**未开源** |
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 韩国电子技术研究院（KETI）；首尔大学（SNU）；高丽大学（Korea University） |
+| **作者** | Yuhyeon Hwang、Daniel Sungho Jung、YongHyeok Seo、Mingi Jung、Chang Nho Cho、Jung-Hoon Hwang、Dongin Shin |
+| **发表** | arXiv:2609.21467（2026-09-18，cs.RO） |
+| **平台** | Unitree G1（29 关节位置目标）；训练 **Isaac Sim**；sim2sim **MuJoCo**（1 kg 物体，无策略适配） |
+| **源 motion** | 每交互模式 **1** 条 retargeted clip（运输距离约 1.44 / 1.30 / 0.80 / 1.10 m） |
+| **开源** | **未开源** — 截至 2026-09-24 arXiv 无代码/项目页；步骤 2.5 已核 |
 
 ## 实验与评测
 
@@ -193,6 +190,10 @@ RLFT 改善命令跟踪方差与 fall，但 **无参考策略** 与 teacher 之�
 - **覆盖边界：** 训练 goal 集中在 **源定义运输方向**；$d>1$ 需源 tail 或 teacher perturb 范围内；更远距离或新方向需额外 transport 段或生成。
 - **复现：** **未开源**；依赖 Isaac Sim G1、[OmniRetarget](./paper-hrl-stack-03-omniretarget.md) 式 teacher 与 recomposition 超参，入库日无官方仓库可对照。
 
+
+## 源码运行时序图
+
+**不适用**（截至 2026-09-24 无官方可运行代码仓库或 README 入口；复现需自建 Isaac Sim G1 环境与 teacher/recomposition/RLFT 栈。）
 ## 局限与风险
 
 - **时空覆盖受源 clip 限制：** 不能凭空创造与源 **phase 不一致** 的长距 active transport；$d>1$ 外推依赖源 tail 与 perturb 范围。
@@ -216,6 +217,7 @@ RLFT 改善命令跟踪方差与 fall，但 **无参考策略** 与 teacher 之�
 
 - [DCRR arXiv 来源摘录](../../sources/papers/dcrr_arxiv_2609_21467.md)
 - arXiv: <https://arxiv.org/abs/2609.21467>
+- [wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md)
 
 ## 推荐继续阅读
 

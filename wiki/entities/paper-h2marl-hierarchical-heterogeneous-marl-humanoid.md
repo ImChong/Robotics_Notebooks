@@ -1,18 +1,13 @@
 ---
 type: entity
-title: "H²MARL"
 project_id: h2marl
-arxiv: "2611.06523"
-tags:
-  - paper
-  - humanoid
-  - marl
-  - hierarchical-rl
-  - whole-body-control
+tags: [paper, humanoid, marl, hierarchical-rl, whole-body-control]
 status: complete
-updated: 2026-11-09
+updated: 2026-12-10
+arxiv: "2611.06523"
 summary: "H²MARL（arXiv:2611.06523）：把人形每个力矩驱动关节自由度当作带物理描述符的异构智能体（HAPPO），高层出位姿增量、低层 Transformer 执行器跟踪，并用同一条轨迹闭环联合优化；仅在 MuJoCo / Isaac Gym 仿真验证。"
-original:
+original: ../../sources/papers/h2marl-humanoid-control_arxiv_2611_06523.md
+sources:
   - ../../sources/papers/h2marl-humanoid-control_arxiv_2611_06523.md
 related:
   - ../methods/marl.md
@@ -25,8 +20,7 @@ related:
   - ../tasks/humanoid-locomotion.md
   - ./paper-margos-reproducible-marl-argos.md
   - ./paper-loco-manip-161-012-humanplus.md
-sources:
-  - ../../sources/papers/h2marl-humanoid-control_arxiv_2611_06523.md
+title: H²MARL
 ---
 
 # H²MARL：面向人形机器人控制的分层异构多智能体强化学习
@@ -91,6 +85,17 @@ flowchart TD
 
 **与周报说法的差异（核对结论）：** 周报称「使不同关节共享经验又保留动力学差异」。论文里各 JDoF 的 actor 明确**不共享参数**（III，沿用 HAPPO），差异来自描述符和独立 actor；被「共享」的是高层与执行器共用的同一条交互轨迹（IV-C）。周报称「高层姿态规划器 + 低层执行器联合训练」与论文一致，但低层执行器按式 10 以监督式损失更新，并非另一个 RL 智能体（算法 1 第 12 行）。
 
+## 工程实践
+
+- **复现要点（来自论文）：** 描述符取自仿真器读数；α=0.001；PD 增益 Kp=100、Kd=5；执行器损失权重 1.0 / 0.1 / 0.001；奖励中 λ_slip=0.01、λ_alt=0.05，其余系数「统一设置、无需调参」（V-A）；10M 步，单卡 4090。
+- **奖励设计：** 在 HAPPO 任务 / 跟踪 / 稳定奖励之外加了防滑与左右交替两项，并有力矩和平滑正则（式 12），详见 [奖励设计](../concepts/reward-design.md)。表 IV 显示这两项对指标影响很大，也意味着不能把全部增益都归于智能体分解（作者用 w/o HA 与 w/o CPECO 另行拆分）。
+- **开源状态：** 论文未给出代码或项目页链接（核查日 2026-11-09，仅通读论文，未检索其他渠道）；复现需自行实现。
+- **部署：** 论文没有真机或 sim2real 实验；相关议题见 [Sim2Real](../concepts/sim2real.md)。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验与结果
 
 设置（V-A）：MuJoCo 与 Isaac Gym 的 Humanoid-v2 行走；10 个关节、17 个驱动力矩均作智能体；s_t ∈ R^376；训练 10M 步；RTX 4090；基线 HAPPO、MAPPO、HATD3，沿用 HAPPO 配置。
@@ -144,13 +149,6 @@ flowchart TD
 | **H²MARL** | JDoF + 物理描述符 | 共享轨迹闭环联合优化（CPECO） | 表 I–IV |
 
 低层执行器骨干借自 [HumanPlus](./paper-loco-manip-161-012-humanplus.md) 的 Transformer；与 [MARGOS](./paper-margos-reproducible-marl-argos.md) 这类 MARL 工具的关系仅为同属 [MARL](../methods/marl.md) 方法族，论文未与之对比。上表均为论文自身基线与消融，不含跨论文横比。
-
-## 工程实践
-
-- **复现要点（来自论文）：** 描述符取自仿真器读数；α=0.001；PD 增益 Kp=100、Kd=5；执行器损失权重 1.0 / 0.1 / 0.001；奖励中 λ_slip=0.01、λ_alt=0.05，其余系数「统一设置、无需调参」（V-A）；10M 步，单卡 4090。
-- **奖励设计：** 在 HAPPO 任务 / 跟踪 / 稳定奖励之外加了防滑与左右交替两项，并有力矩和平滑正则（式 12），详见 [奖励设计](../concepts/reward-design.md)。表 IV 显示这两项对指标影响很大，也意味着不能把全部增益都归于智能体分解（作者用 w/o HA 与 w/o CPECO 另行拆分）。
-- **开源状态：** 论文未给出代码或项目页链接（核查日 2026-11-09，仅通读论文，未检索其他渠道）；复现需自行实现。
-- **部署：** 论文没有真机或 sim2real 实验；相关议题见 [Sim2Real](../concepts/sim2real.md)。
 
 ## 局限与未验证之处
 

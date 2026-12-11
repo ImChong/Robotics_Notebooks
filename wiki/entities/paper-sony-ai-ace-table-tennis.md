@@ -2,10 +2,15 @@
 type: entity
 tags: [paper, table-tennis, reinforcement-learning, event-based-vision, sim2real, sony]
 status: complete
-updated: 2026-09-16
+updated: 2026-12-10
 venue: "2026 · Nature"
-doi: "10.1038/s41586-026-10338-5"
-code: https://github.com/SonyResearch/ace_public
+code: "https://github.com/SonyResearch/ace_public"
+summary: "Sony AI Ace（Nature 2026）：事件相机 spin 感知 + 非对称 SAC 技能库 + FAOC/MPC 安全轨迹层 + 定制 8-DOF 硬件，在 ITTF 规则下对 elite 赢 3/5 场；GitHub 部分开源（match CSV + 伪代码）。"
+original: ../../sources/papers/sony_ace_nature_2026.md
+sources:
+  - ../../sources/papers/sony_ace_nature_2026.md
+  - ../../sources/sites/ace-sony-research-github-io.md
+  - ../../sources/repos/ace-public.md
 related:
   - ../methods/table-tennis-strategy-skill-learning.md
   - ../methods/reinforcement-learning.md
@@ -15,11 +20,7 @@ related:
   - ./paper-loco-manip-161-119-n119.md
   - ./paper-notebook-towards-versatile-humanoid-table-tennis.md
   - ./smplolympics.md
-sources:
-  - ../../sources/papers/sony_ace_nature_2026.md
-  - ../../sources/sites/ace-sony-research-github-io.md
-  - ../../sources/repos/ace-public.md
-summary: "Sony AI Ace（Nature 2026）：事件相机 spin 感知 + 非对称 SAC 技能库 + FAOC/MPC 安全轨迹层 + 定制 8-DOF 硬件，在 ITTF 规则下对 elite 赢 3/5 场；GitHub 部分开源（match CSV + 伪代码）。"
+doi: 10.1038/s41586-026-10338-5
 ---
 
 # Sony AI Ace：自主竞技乒乓球机器人
@@ -51,16 +52,6 @@ summary: "Sony AI Ace（Nature 2026）：事件相机 spin 感知 + 非对称 SA
 - **非对称 actor–critic 真机迁移：** critic 吃仿真 **真值球态**，actor 仅见 **噪声传感历史** — 与 privileged training / sim2real 主线直接相关。
 - **抽象动作 + 安全层：** 策略不在关节空间裸输出，而经 **FAOC → 32 ms waypoint → MPC reset**；预测碰撞则执行 ** guaranteed-safe** 上一 reset — 可借鉴到其他高速 manipulator。
 - **对本库读者：** 与 [PhysicsPingPong 分层仿真](./../methods/table-tennis-strategy-skill-learning.md)、[人形乒乓球占位页](./paper-notebook-towards-versatile-humanoid-table-tennis.md) 形成 **仿真动画 / 人形 RL / 真机竞技** 三角对照。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 索尼（Sony）— Sony AI（Zürich / Tokyo / New York）等 |
-| **发表** | Nature **652**(8111), 886–891（2026-04-23）；DOI [10.1038/s41586-026-10338-5](https://doi.org/10.1038/s41586-026-10338-5) |
-| **评测** | 2025-04；5 elite BO3 + 2 pro（T.League）BO5；JTTA 持证裁判；7 m×7 m×5 m 人类侧 |
-| **硬件** | 定制 **8-DOF**（2 prismatic + 6 revolute）；Scalmalloy 连杆；Butterfly 胶皮 + 发球杯 |
-| **开源** | **部分** — match CSV + 近似伪代码 + 视频；权重/感知部署/硬件 **未发布**（见 [ace-public.md](../../sources/repos/ace-public.md)） |
 
 ## 流程总览
 
@@ -120,6 +111,62 @@ flowchart TB
 - 飞行：drag + **Magnus**（$c_M$ 随 $\|v\|, r\|\omega\|$ 变）+ 重力。
 - 球–桌 / 球–拍：**滑动/滚动** 接触模型；参数由实验标定。
 
+## 工程实践
+
+| 项 | 建议 |
+|----|------|
+| **开源读法** | **部分开源** — 用 CSV 做 spin/速度统计与战术分析；用伪代码理解 **非对称 SAC + FAOC** 数据流，勿误以为可复现 Nature 对打 |
+| **sim2real 借鉴** | 非对称 critic、单拍仿真、噪声历史 obs、抽象动作 + 凸安全层 — 可对照 [privileged training](../concepts/privileged-training.md) |
+| **感知借鉴** | GCS 多视角 + CNN/CMax 双路径 — 高速 spin 测量与 EVS 跟踪的参考轴 |
+| **乒乓球选型** | 仿真分层技能 → [Table Tennis Strategy & Skill Learning](../methods/table-tennis-strategy-skill-learning.md)；人形 RL → [Towards Versatile Humanoid Table Tennis](./paper-notebook-towards-versatile-humanoid-table-tennis.md)；**真机竞技** → 本页 |
+| **硬件边界** | 8-DOF 非人形；与 loco-manip / 全身 WBC 论文 **正交** |
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 索尼（Sony）— Sony AI（Zürich / Tokyo / New York）等 |
+| **发表** | Nature **652**(8111), 886–891（2026-04-23）；DOI [10.1038/s41586-026-10338-5](https://doi.org/10.1038/s41586-026-10338-5) |
+| **评测** | 2025-04；5 elite BO3 + 2 pro（T.League）BO5；JTTA 持证裁判；7 m×7 m×5 m 人类侧 |
+| **硬件** | 定制 **8-DOF**（2 prismatic + 6 revolute）；Scalmalloy 连杆；Butterfly 胶皮 + 发球杯 |
+| **开源** | **部分** — match CSV + 近似伪代码 + 视频；权重/感知部署/硬件 **未发布**（见 [ace-public.md](../../sources/repos/ace-public.md)） |
+
+## 实验与评测
+
+| 指标 | Ace | 备注 |
+|------|-----|------|
+| vs **精英**（5 人） | **3/5 场胜**，7/13 局 | BO3；首次对 robot |
+| vs **职业**（T.League×2） | 0/2 场，1/7 局 | BO5 |
+| 回球（速度） | ≤14 m/s 与人类相当或更好；>16 m/s 下降 | Fig. 3c |
+| 回球（spin） | >75% @ ≤450 rad/s | 远超既往 robot 文献 |
+| 产出上限 | 16.4 m/s · 600 rad/s | 可回对手至 19.6 m/s · 867 rad/s |
+| 发球 ace | 16 vs 人类 8（elite 合计） | 15 种 serve 类型 |
+| 平均回合 | 5.0±3.0 拍 | 人类典型 3.9±2.0 |
+| 触网反应 | ~49 ms 后轨迹分叉并成功回球 | Fig. 4 |
+
+- **得分结构：** 人类 Won 球线/角速度 **高于** Returned；Ace 两分布 **相近** → **稳定回球 + spin 多样性** 而非 brute-force 提速（Welch *P*：robot 0.88 vs human <0.001）。
+
+## 与其他工作对比
+
+| 对照 | 差异读法 |
+|------|----------|
+| [PhysicsPingPong](../methods/table-tennis-strategy-skill-learning.md) | **仿真角色动画** + 分层 ASE/CVAE；无 spin 真机、无 ITTF 正式对局 |
+| [Towards Versatile Humanoid Table Tennis](./paper-notebook-towards-versatile-humanoid-table-tennis.md) | 人形 **统一 RL** 占位；Ace 为 **固定 8-DOF + 竞技评测** |
+| [PACE（161-119）](./paper-loco-manip-161-119-n119.md) | 人形端到端 RL + 物理增强；不同平台与任务设定 |
+| 既往 competitive ping-pong robot 文献 | 常改规则/缩小场地/忽略 spin；Ace **全规则 + spin + elite 胜场** |
+
+## 结论
+
+**Ace 证明：在乒乓球这类毫秒级对抗物理任务里，「测 spin + 仿真非对称 SAC 技能库 + 凸优化安全轨迹」可以零样本打到 elite 人类胜率 — 但职业层级与完整开源复现仍是硬边界。**
+
+1. **真影响：竞技结果** — ITTF 规则下 **3/5 胜 elite**，不是 demo 回球率。
+2. **真影响：spin 闭环** — 感知（GCS）+ 仿真物理 + 回球统计 **一致强调 spin**。
+3. **真影响：控制栈结构** — 抽象 RL 动作 → **FAOC/MPC/碰撞回退**，分离「学什么」与「怎么安全执行」。
+4. **次要代价：平台专用** — 定制 8-DOF + 场外多相机，非即插即用 manipulator API。
+5. **开源读法：部分** — CSV + 伪代码 **够分析、不够复现**；权重与硬件未发布。
+6. **部署读法：** 制造/服务机器人可借鉴 **事件视觉 + 高速 safe motion generation**；与 loco-manip 人形栈 **互补而非替代**。
+
+
 ## 源码运行时序图
 
 官方 GitHub 提供 **近似伪代码**（[`pseudo_code/`](https://sonyresearch.github.io/ace_public/pseudo_code/)），**非**可运行完整栈；下图对齐 **训练期 rollout worker** 与 **赛中对打环** 的模块边界：
@@ -161,58 +208,12 @@ sequenceDiagram
 
 - **最短「读代码」路径：** clone [`SonyResearch/ace_public`](https://github.com/SonyResearch/ace_public) → 读 `pseudo_code/` 中 `train_loop`、`rollout_loop`、`step_sac` → 对照 [`match_data.csv`](https://github.com/SonyResearch/ace_public/blob/main/data/match_data.csv) 分析 post-event 球态。
 - **不可运行：** 无 `env_server`、权重、感知 TensorRT 与硬件接口实现。
-
-## 实验与评测
-
-| 指标 | Ace | 备注 |
-|------|-----|------|
-| vs **精英**（5 人） | **3/5 场胜**，7/13 局 | BO3；首次对 robot |
-| vs **职业**（T.League×2） | 0/2 场，1/7 局 | BO5 |
-| 回球（速度） | ≤14 m/s 与人类相当或更好；>16 m/s 下降 | Fig. 3c |
-| 回球（spin） | >75% @ ≤450 rad/s | 远超既往 robot 文献 |
-| 产出上限 | 16.4 m/s · 600 rad/s | 可回对手至 19.6 m/s · 867 rad/s |
-| 发球 ace | 16 vs 人类 8（elite 合计） | 15 种 serve 类型 |
-| 平均回合 | 5.0±3.0 拍 | 人类典型 3.9±2.0 |
-| 触网反应 | ~49 ms 后轨迹分叉并成功回球 | Fig. 4 |
-
-- **得分结构：** 人类 Won 球线/角速度 **高于** Returned；Ace 两分布 **相近** → **稳定回球 + spin 多样性** 而非 brute-force 提速（Welch *P*：robot 0.88 vs human <0.001）。
-
-## 工程实践
-
-| 项 | 建议 |
-|----|------|
-| **开源读法** | **部分开源** — 用 CSV 做 spin/速度统计与战术分析；用伪代码理解 **非对称 SAC + FAOC** 数据流，勿误以为可复现 Nature 对打 |
-| **sim2real 借鉴** | 非对称 critic、单拍仿真、噪声历史 obs、抽象动作 + 凸安全层 — 可对照 [privileged training](../concepts/privileged-training.md) |
-| **感知借鉴** | GCS 多视角 + CNN/CMax 双路径 — 高速 spin 测量与 EVS 跟踪的参考轴 |
-| **乒乓球选型** | 仿真分层技能 → [Table Tennis Strategy & Skill Learning](../methods/table-tennis-strategy-skill-learning.md)；人形 RL → [Towards Versatile Humanoid Table Tennis](./paper-notebook-towards-versatile-humanoid-table-tennis.md)；**真机竞技** → 本页 |
-| **硬件边界** | 8-DOF 非人形；与 loco-manip / 全身 WBC 论文 **正交** |
-
 ## 局限与风险
 
 - **部分开源：** 无权重、无感知部署、无机器人接口与 **8-DOF 硬件** — 无法仅凭 GitHub 复现系统（[`ace-public.md`](../../sources/repos/ace-public.md)）。
 - **对手建模：** 训练目标为 **单拍 skill**，非直接优化「赢局」；职业球员仍明显更强 — 战术/对手建模仍是缺口（论文 Discussion）。
 - **场地与安全：** 人类仅允许半台活动；非通用「任意房间乒乓球」。
 - **许可：** Nature **CC BY-NC-ND**；数据集/伪代码以 GitHub 仓库声明为准。
-
-## 与其他工作对比
-
-| 对照 | 差异读法 |
-|------|----------|
-| [PhysicsPingPong](../methods/table-tennis-strategy-skill-learning.md) | **仿真角色动画** + 分层 ASE/CVAE；无 spin 真机、无 ITTF 正式对局 |
-| [Towards Versatile Humanoid Table Tennis](./paper-notebook-towards-versatile-humanoid-table-tennis.md) | 人形 **统一 RL** 占位；Ace 为 **固定 8-DOF + 竞技评测** |
-| [PACE（161-119）](./paper-loco-manip-161-119-n119.md) | 人形端到端 RL + 物理增强；不同平台与任务设定 |
-| 既往 competitive ping-pong robot 文献 | 常改规则/缩小场地/忽略 spin；Ace **全规则 + spin + elite 胜场** |
-
-## 结论
-
-**Ace 证明：在乒乓球这类毫秒级对抗物理任务里，「测 spin + 仿真非对称 SAC 技能库 + 凸优化安全轨迹」可以零样本打到 elite 人类胜率 — 但职业层级与完整开源复现仍是硬边界。**
-
-1. **真影响：竞技结果** — ITTF 规则下 **3/5 胜 elite**，不是 demo 回球率。
-2. **真影响：spin 闭环** — 感知（GCS）+ 仿真物理 + 回球统计 **一致强调 spin**。
-3. **真影响：控制栈结构** — 抽象 RL 动作 → **FAOC/MPC/碰撞回退**，分离「学什么」与「怎么安全执行」。
-4. **次要代价：平台专用** — 定制 8-DOF + 场外多相机，非即插即用 manipulator API。
-5. **开源读法：部分** — CSV + 伪代码 **够分析、不够复现**；权重与硬件未发布。
-6. **部署读法：** 制造/服务机器人可借鉴 **事件视觉 + 高速 safe motion generation**；与 loco-manip 人形栈 **互补而非替代**。
 
 ## 关联页面
 

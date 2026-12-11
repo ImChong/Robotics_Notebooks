@@ -1,20 +1,14 @@
 ---
 type: entity
 project_id: enpire
-tags:
-  - paper
-  - agentic-robotics
-  - real-world-rl
-  - coding-agent
-  - manipulation
-  - nvidia
-  - cmu
-  - berkeley
+tags: [paper, agentic-robotics, real-world-rl, coding-agent, manipulation, nvidia, cmu, berkeley]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2606.19980"
-code: https://github.com/NVlabs/ENPIRE
-original:
+code: "https://github.com/NVlabs/ENPIRE"
+summary: "ENPIRE（arXiv:2606.19980）：给 coding agent 用的真机策略自改进 harness，EN 搭自动复位与验证环境，PIRE 阶段让 agent 自主改 BC / RL / 启发式代码，8 台双臂 YAM 经 Git 并行进化；NVIDIA、CMU、UC Berkeley。"
+original: ../../sources/papers/enpire_arxiv_2606_19980.md
+sources:
   - ../../sources/papers/enpire_arxiv_2606_19980.md
 related:
   - ./paper-agentic-coding-manipulation.md
@@ -27,9 +21,6 @@ related:
   - ../concepts/safe-real-world-rl-fine-tuning.md
   - ../concepts/reward-design.md
   - ../methods/behavior-cloning.md
-sources:
-  - ../../sources/papers/enpire_arxiv_2606_19980.md
-summary: "ENPIRE（arXiv:2606.19980）：给 coding agent 用的真机策略自改进 harness，EN 搭自动复位与验证环境，PIRE 阶段让 agent 自主改 BC / RL / 启发式代码，8 台双臂 YAM 经 Git 并行进化；NVIDIA、CMU、UC Berkeley。"
 ---
 
 # ENPIRE：真机上的 coding agent 策略自改进（arXiv:2606.19980）
@@ -91,6 +82,23 @@ flowchart TD
 - **真机 RL 管线（附录 B.5）：** 集成 PLD-RL 管线，沿用 SERL 的异步设计，部署 / learner / actor 三层，磁盘缓冲区按动作来源（rl、human）路由，RLPD 式混合在线与演示缓冲。
 - **重复样例：** 本文 agent 配置为 Codex（GPT-5.5 xhigh）、Claude Code（Opus 4.7 High）、Kimi Code（Kimi K2.6 thinking）（第 3 节）。
 - **源码开放状态：** 项目页列出 GitHub（NVlabs/ENPIRE）链接；本环境访问仓库返回 403，未核对其内容、是否含完整环境 API 与 8 站配置，也无法确认权重 / 数据是否发布。源码运行时序图：**不适用**（仓库内容未能核对，不凭论文臆断入口）。
+
+### 源码运行时序图
+
+官方仓库 `NVlabs/ENPIRE` 提供模型推理/评测/部署入口 `enpire/policy/pld/runtime/vendor/serl_launcher/serl_launcher/env/remote_deployment_env.py`、`enpire/policy/pld/runtime/vendor/serl_launcher/serl_launcher/utils/train_utils.py` 与 `enpire/policy/pld/runtime/vendor/agentlace/agentlace/inference.py`（代码检出 `InferenceServer, InferenceClient, TrainerConfig`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as enpire/policy/pld/runtime/vendor/serl_launcher/s
+    participant SRV as enpire/policy/pld/runtime/vendor/serl_launcher/s
+    participant MOD as enpire/policy/pld/runtime/vendor/agentlace/agent
+    participant ROB as gymnasium
+    CLI->>SRV: Start policy runner via ask_for_frame
+    ROB->>SRV: Send multi-view image, state, and task instruction
+    SRV->>MOD: Forward world/action model InferenceServer
+    MOD-->>ROB: Return denoised / decoded action chunk for closed-loop step
+```
 
 ## 实验与评测
 

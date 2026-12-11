@@ -1,16 +1,14 @@
 ---
 type: entity
-tags:
-  - paper
-  - world-action-models
-  - tactile
-  - contact-rich
-  - manipulation
-  - cas-ia
+tags: [paper, world-action-models, tactile, contact-rich, manipulation, cas-ia]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2608.19574"
 venue: "arXiv 2026"
+summary: "HiTac-WAM（arXiv:2608.19574，中科院自动化所 / ImprintX）：分层触觉 WAM——对每个候选 chunk 预报 contact→deformation→slip 层次未来，排序选优 + 执行期预报验证重规划；三任务真机 31.1%→72.2%。"
+original: ../../sources/papers/hitac_wam_arxiv_2608_19574.md
+sources:
+  - ../../sources/papers/hitac_wam_arxiv_2608_19574.md
 related:
   - ../concepts/world-action-models.md
   - ../methods/action-chunking.md
@@ -19,9 +17,6 @@ related:
   - ./paper-taco-tactile-wm-vla-posttrain.md
   - ../methods/humanoid-transformer-touch-dreaming.md
   - ../tasks/bimanual-manipulation.md
-sources:
-  - ../../sources/papers/hitac_wam_arxiv_2608_19574.md
-summary: "HiTac-WAM（arXiv:2608.19574，中科院自动化所 / ImprintX）：分层触觉 WAM——对每个候选 chunk 预报 contact→deformation→slip 层次未来，排序选优 + 执行期预报验证重规划；三任务真机 31.1%→72.2%。"
 ---
 
 # HiTac-WAM（分层触觉世界–动作模型）
@@ -50,6 +45,27 @@ summary: "HiTac-WAM（arXiv:2608.19574，中科院自动化所 / ImprintX）：�
 - **显式物理依赖：** contact → deformation → slip 用 **stop-gradient** 编码有向因果，优于单流或独立多任务头（形变 L2 **−17.6%**，滑移 AUPRC **+60.4%**）。
 - **选择与监控统一：** 选中预报 \(\widehat{\mathcal{T}}^{(k^*)}\) 贯穿执行前缀，偏差持续超阈则 **安全撤退并重规划**——把 MPC 式选择与触觉 reflex 合成单一机制。
 - **真机增益大：** 芯片抓取、擦黑板、USB 插入三任务平均 **31.1% → 72.2%**（完整系统）。
+
+## 核心机制
+
+HiTac-WAM（arXiv:2608.19574，中科院自动化所 / ImprintX）：分层触觉 WAM——对每个候选 chunk 预报 contact→deformation→slip 层次未来，排序选优 + 执行期预报验证重规划；三任务真机 31.1%→72.2%。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践与开源状态
+
+| 项 | 状态 |
+|----|------|
+| **代码** | **确认未开源** |
+| **源码运行时序图** | **不适用** |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 核心方法与结构
 
@@ -95,19 +111,16 @@ flowchart TB
 - **与 VT-WAM / 𝒩₀-TWAM 分界** — VT-WAM 联合 CFM 出动作；𝒩₀-TWAM 规模化触觉原生 WAM；HiTac-WAM 强调 **候选级预报 + 执行参考**。
 - **未开源** — 截至入库日无项目页/代码；硬件绑定 DM-Tac W2。
 
-## 工程实践与开源状态
+## 与其他工作对比
 
-| 项 | 状态 |
-|----|------|
-| **代码** | **确认未开源** |
-| **源码运行时序图** | **不适用** |
+- 与 [world-action-models](../concepts/world-action-models.md)、[action-chunking](../methods/action-chunking.md)、[paper-vt-wam-visuotactile-contact-rich](./paper-vt-wam-visuotactile-contact-rich.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
 
 ## 常见误区或局限
 
 - **误区：** 认为层次预报仅用于训练正则；本文 **排序与在线监控** 均依赖同一预报对象。
 - **局限：** 正样本滑移仅 **1.39%** 帧，需加权损失；候选数 \(K\) 与重规划延迟成本未充分公开。
 
-## 与其他页面的关系
+## 关联页面
 
 - [VT-WAM](./paper-vt-wam-visuotactile-contact-rich.md) — 联合视触觉 CFM 出动作
 - [𝒩₀-TWAM](./paper-n0-twam.md) — 触觉原生 Joint WAM
@@ -115,11 +128,11 @@ flowchart TB
 - [Action Chunking](../methods/action-chunking.md) — 多候选 chunk 范式
 - [Bimanual Manipulation](../tasks/bimanual-manipulation.md)
 
+## 参考来源
+
+- [HiTac-WAM 论文归档](../../sources/papers/hitac_wam_arxiv_2608_19574.md)
+
 ## 推荐继续阅读
 
 - [HiTac-WAM 论文（arXiv:2608.19574）](https://arxiv.org/abs/2608.19574)
 - [VT-WAM 实体页](./paper-vt-wam-visuotactile-contact-rich.md)
-
-## 参考来源
-
-- [HiTac-WAM 论文归档](../../sources/papers/hitac_wam_arxiv_2608_19574.md)

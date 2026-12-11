@@ -1,21 +1,19 @@
 ---
 type: entity
-tags:
-  - paper
-  - bimanual
-  - manipulation
-status: complete
-updated: 2026-11-02
-arxiv: "2610.40210"
 project_id: acrossdex-bimanual-dexterous-human-motion-pretraining
+tags: [paper, bimanual, manipulation]
+status: complete
+updated: 2026-12-10
+arxiv: "2610.40210"
+summary: "AcrossDEX 1.0：从人类运动预训练到跨灵巧手本体的双臂操作（arXiv:2610.40210）：将人类双手运动预训练、仿真专家学习和机器人闭环执行连接起来，使用共享手腕表示、独立手指特征和有效性掩码，同时适配 Inspire Hand 和 Allegro Hand。研究还比较直接回归、Diffu"
+original: ../../sources/papers/acrossdex-bimanual-dexterous-human-motion-pretraining_arxiv_2610_40210.md
+sources:
+  - ../../sources/papers/acrossdex-bimanual-dexterous-human-motion-pretraining_arxiv_2610_40210.md
+  - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
 related:
   - ../overview/senlanke-weekly-2026-10-26-30-manipulation-technology-map.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
-sources:
-  - ../../sources/papers/acrossdex-bimanual-dexterous-human-motion-pretraining_arxiv_2610_40210.md
-  - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
-summary: "AcrossDEX 1.0：从人类运动预训练到跨灵巧手本体的双臂操作（arXiv:2610.40210）：将人类双手运动预训练、仿真专家学习和机器人闭环执行连接起来，使用共享手腕表示、独立手指特征和有效性掩码，同时适配 Inspire Hand 和 Allegro Hand。研究还比较直接回归、Diffu"
 ---
 
 # AcrossDEX 1.0：从人类运动预训练到跨灵巧手本体的双臂操作
@@ -77,9 +75,9 @@ flowchart TD
 
 > Bimanual dexterous manipulation requires continuous coordination of wrist motion, finger contact, and object motion. Human videos provide rich manipulation experience.
 
-## 源码运行时序图
+## 工程实践
 
-**不适用**：arXiv 摘要页与评论未见代码或项目页链接（仅核对 arXiv 摘要页，不代表未发布），无可对齐的官方代码流程。
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 实验与评测
 
@@ -100,6 +98,14 @@ flowchart TD
 1. 本页是入库级摘要，复现前请核对论文正文、附录与代码仓库。
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
+
+
+## 源码运行时序图
+
+**不适用**：arXiv 摘要页与评论未见代码或项目页链接（仅核对 arXiv 摘要页，不代表未发布），无可对齐的官方代码流程。
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 

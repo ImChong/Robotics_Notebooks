@@ -1,4 +1,6 @@
 # X-OP: Cross-Morphology Whole-Body Teleoperation via MPC Retargeting
+- **核对范围：** 已提取并核对 arXiv:2606.07934 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 > 来源归档（ingest · Loco-Manip 8 篇周报 第 08/8）
 

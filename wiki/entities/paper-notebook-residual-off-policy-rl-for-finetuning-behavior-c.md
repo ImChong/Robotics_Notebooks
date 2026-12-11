@@ -2,9 +2,13 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, manipulation, bimanual, dexterous-manipulation, residual-rl, off-policy-rl, real-world-rl, amazon]
 status: complete
-updated: 2026-09-28
+updated: 2026-12-10
 arxiv: "2509.19301"
-code: https://github.com/amazon-far/residual-offpolicy-rl
+code: "https://github.com/amazon-far/residual-offpolicy-rl"
+summary: "行为克隆（BC）能学到不错的视觉运动策略，但受限于人类演示质量、采集人力、离线数据的边际收益递减。强化学习（RL）靠自主交互、潜力大，但直接在真机训 RL 难——样本低效、安全、稀疏奖励长时程，对高自由度（DoF）系统尤甚。本文给出一个把 BC 与 RL 优点结合的残差学习配方：把 BC 策略当黑盒基座，用样本高效的离策略 RL 学每步的轻量残差修正。方法只需稀疏二值奖励，即可在高自由度系统（仿真与真机）上改进操作策略。尤其，作者据其所知首次在带灵巧手的人形真机上成功进行 RL 训练，在多项视觉任务上取得 SOTA，指向把 RL 真正部署到现实的可行路径。"
+original: ../../sources/papers/humanoid_pnb_residual-off-policy-rl-for-finetuning-behavior-c.md
+sources:
+  - ../../sources/papers/humanoid_pnb_residual-off-policy-rl-for-finetuning-behavior-c.md
 related:
   - ../overview/paper-notebook-category-06-manipulation.md
   - ../overview/humanoid-paper-notebooks-index.md
@@ -13,9 +17,6 @@ related:
   - ../methods/action-chunking.md
   - ./paper-notebook-steadytray.md
   - ./paper-notebook-dexmimicgen-automated-data-generation-for-bimanu.md
-sources:
-  - ../../sources/papers/humanoid_pnb_residual-off-policy-rl-for-finetuning-behavior-c.md
-summary: "行为克隆（BC）能学到不错的视觉运动策略，但受限于人类演示质量、采集人力、离线数据的边际收益递减。强化学习（RL）靠自主交互、潜力大，但直接在真机训 RL 难——样本低效、安全、稀疏奖励长时程，对高自由度（DoF）系统尤甚。本文给出一个把 BC 与 RL 优点结合的残差学习配方：把 BC 策略当黑盒基座，用样本高效的离策略 RL 学每步的轻量残差修正。方法只需稀疏二值奖励，即可在高自由度系统（仿真与真机）上改进操作策略。尤其，作者据其所知首次在带灵巧手的人形真机上成功进行 RL 训练，在多项视觉任务上取得 SOTA，指向把 RL 真正部署到现实的可行路径。"
 ---
 
 # Residual Off-Policy RL for Finetuning Behavior Cloning Policies
@@ -44,12 +45,6 @@ summary: "行为克隆（BC）能学到不错的视觉运动策略，但受限�
 - **首次灵巧手人形真机 RL**是里程碑，证明真机 RL 可行；
 - 对高 DoF 系统（人形）尤其有价值。
 
-## 解决什么问题
-
-BC 与 RL 各有短板： - **BC**：受演示质量限制、边际收益递减； - **真机 RL**：样本低效、安全难、稀疏奖励长时程难，高 DoF 更甚。
-
-论文要：把二者结合，**安全样本高效**地在**真机高 DoF**（含灵巧手人形）上改进策略。
-
 ## 核心机制
 
 1. **残差 BC+RL 配方**：BC 基座 + 离策略 RL 轻量残差，安全样本高效；
@@ -58,6 +53,16 @@ BC 与 RL 各有短板： - **BC**：受演示质量限制、边际收益递减�
 4. **视觉任务 SOTA**：指向真机 RL 的可行路径。
 
 方法拆解（深读笔记小节）：残差学习：BC 基座 + RL 修正；样本高效离策略 RL + 稀疏二值奖励；真机灵巧手人形 RL（首次）；🧭 整体流程（mermaid）。
+
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
+
+## 解决什么问题
+
+BC 与 RL 各有短板： - **BC**：受演示质量限制、边际收益递减； - **真机 RL**：样本低效、安全难、稀疏奖励长时程难，高 DoF 更甚。
+
+论文要：把二者结合，**安全样本高效**地在**真机高 DoF**（含灵巧手人形）上改进策略。
 
 ## 核心信息
 
@@ -71,26 +76,7 @@ BC 与 RL 各有短板： - **BC**：受演示质量限制、边际收益递减�
 | 发表 | 2025 年 9 月 |
 | 笔记阅读日期 | 2026-06-21 |
 
-## 源码运行时序图
-
-```mermaid
-sequenceDiagram
-  autonumber
-  participant HF as Hugging Face 演示数据（DexMimicGen 任务）
-  participant BC as resfit/lerobot/scripts/train_bc_dexmg.py
-  participant RL as resfit/rl_finetuning/scripts/train_residual_td3.py
-  participant Env as robosuite 环境（图像 + 本体，稀疏奖励）
-  participant W as wandb（权重存取）
-  HF->>BC: 演示 → 动作块 BC 基座
-  BC->>W: 保存基座权重
-  W->>RL: 加载并冻结基座
-  RL->>Env: 基座动作块 + 单步残差修正
-  Env-->>RL: 0/1 奖励 → 回放缓冲（混入离线演示）
-  RL->>RL: 高 UTD 的 TD3 更新（n-step 回报、LayerNorm）
-```
-
 ## 实验与评测
-
 
 **仿真**：robosuite / MuJoCo，20 Hz，只用图像 + 关节状态（无特权物体状态）、稀疏二值奖励、单环境。任务：Robomimic 的 Can、Square（Franka 单臂，7 维动作）；DexMimicGen 的 BoxCleanup（双 Franka）、CanSort 与 Coffee（固定底座 GR1，双臂 + 6-DoF 手，24 维动作）。演示：单臂 300 条、双臂 1000 条。基线：Tuned RLPD（同样的离策略设计但不用基座）、IBRL、Filtered BC（成功轨迹回灌再 BC），以及用 PPO 学残差的在策略版本。
 
@@ -125,6 +111,24 @@ sequenceDiagram
 - 里程碑意义在于据作者所知 **首次在带双五指手的人形真机上完全在真机中跑通 RL**：毛线球取放 14% → 64%（约 15 分钟数据）、双手交接 23% → 64%（约 76 分钟）。
 - 同簇对照：与 ResMimic、SteadyTray 共享「冻结基座 + 学残差」思路，差别在于本文把它推到了真机高 DoF 视觉操作这一最难的场景。
 
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant HF as Hugging Face 演示数据（DexMimicGen 任务）
+  participant BC as resfit/lerobot/scripts/train_bc_dexmg.py
+  participant RL as resfit/rl_finetuning/scripts/train_residual_td3.py
+  participant Env as robosuite 环境（图像 + 本体，稀疏奖励）
+  participant W as wandb（权重存取）
+  HF->>BC: 演示 → 动作块 BC 基座
+  BC->>W: 保存基座权重
+  W->>RL: 加载并冻结基座
+  RL->>Env: 基座动作块 + 单步残差修正
+  Env-->>RL: 0/1 奖励 → 回放缓冲（混入离线演示）
+  RL->>RL: 高 UTD 的 TD3 更新（n-step 回报、LayerNorm）
+```
 ## 局限与风险
 
 - **受限于基座策略**：学到的行为围绕基座展开，无法发现根本不同的策略或技能（论文自述主要局限）。
@@ -133,7 +137,7 @@ sequenceDiagram
 - **真机任务数少**：只有 2 个任务，最终成功率 64%，离可靠部署仍有距离。
 - **开源边界**：仓库覆盖仿真 BC + 残差 TD3；真机系统（安全限位、Actor–Learner 分进程）未给出。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-06-manipulation](../overview/paper-notebook-category-06-manipulation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

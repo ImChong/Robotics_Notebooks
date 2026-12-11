@@ -1,18 +1,18 @@
 ---
-
 type: entity
 tags: [paper, loco-manipulation, loco-manip-survey, humanoid, stanford, meta]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2606.08107"
 summary: "人类 ego 与机器人数据共微调 Pi0.5：语义与动作分工，避免硬拷贝人类轨迹。"
-related:
-  - ../overview/loco-manip-8-papers-technology-map.md
-  - ../overview/loco-manip-category-01-egocentric-data.md
+original: ../../sources/papers/loco_manip_survey_01_ego_pi.md
 sources:
   - ../../sources/papers/loco_manip_survey_01_ego_pi.md
   - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_8_papers_survey.md
   - ../../sources/papers/loco_manip_8_papers_catalog.md
+related:
+  - ../overview/loco-manip-8-papers-technology-map.md
+  - ../overview/loco-manip-category-01-egocentric-data.md
 ---
 
 # Ego-Pi
@@ -58,6 +58,18 @@ flowchart TD
 
 图依据：论文 §3 Ego-Pi / Fig.2、Fig.3
 
+## 核心机制（归纳）
+
+### 1）策展导读要点
+
+用 π0.5 共微调第一视角人类演示与人形机器人数据（token 交错、机器人关节空间对齐、子任务辅助损失），让机器人学到只出现在人类数据里的任务语义（依据 arXiv:2606.08107v1 摘要、§1）。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -67,12 +79,6 @@ flowchart TD
 | 出处 | 2026 · arXiv:2606.08107 |
 | 论文/项目 | <https://egopipaper.github.io/> |
 
-## 核心机制（归纳）
-
-### 1）策展导读要点
-
-用 π0.5 共微调第一视角人类演示与人形机器人数据（token 交错、机器人关节空间对齐、子任务辅助损失），让机器人学到只出现在人类数据里的任务语义（依据 arXiv:2606.08107v1 摘要、§1）。
-
 ## 结论
 
 **Ego-Pi 的取舍是「人类第一视角只供语义、机器人数据才供动作」：共微调 Pi0.5 而不硬拷贝人类轨迹，把 ego 数据用在它真正可靠的那一层上。**
@@ -81,16 +87,20 @@ flowchart TD
 - 作为 Loco-Manip 8 篇的 **01 第一视角数据** 首篇，它解决的是数据来源与接口问题；按本页常见误区，这类工作不自动带来底层 WBC 鲁棒性，须与跟踪/接触控制类工作对照阅读。
 - 本页属策展编译层，量化 benchmark、消融与实机指标以原文 PDF / [项目页](https://egopipaper.github.io/) 为准。
 
-## 常见误区
-
-1. Loco-manip 数据/接口论文不自动解决 **底层 WBC 鲁棒性**；须与跟踪/接触控制对照。
-
 ## 实验与评测
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [loco-manip-8-papers-technology-map](../overview/loco-manip-8-papers-technology-map.md)、[loco-manip-category-01-egocentric-data](../overview/loco-manip-category-01-egocentric-data.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 常见误区与局限
+
+1. Loco-manip 数据/接口论文不自动解决 **底层 WBC 鲁棒性**；须与跟踪/接触控制对照。
+
+## 关联页面
 
 - 技术地图：[loco-manip-8-papers-technology-map.md](../overview/loco-manip-8-papers-technology-map.md)
 - 分类 hub：[loco-manip-category-01-egocentric-data.md](../overview/loco-manip-category-01-egocentric-data.md)

@@ -3,18 +3,19 @@ type: entity
 project_id: litenwm-efficient-latent-world-model-navigation
 tags: [paper, navigation, visual-navigation, world-models, latent-world-models, trajectory-selection, nju, imperial-college, sony, bupt, unitree]
 status: complete
-updated: 2026-10-14
+updated: 2026-12-10
 arxiv: "2610.12368"
 venue: "arXiv 2026"
+summary: "LiteNWM（arXiv:2610.12368，南京大学 / Imperial College London / Sony AI / 北京邮电大学）：冻结导航 proposer + 共享 DINOv3 编码 + H1–H4 联合动作条件 latent 预测 + incumbent 相对评分；RTX 5090 相对 NoMaD+NWM-XL 快 128×，Go2 EDU 未见场景成功率 43.3%→83.3%；论文未给官方代码链接。"
+original: ../../sources/papers/litenwm_arxiv_2610_12368.md
+sources:
+  - ../../sources/papers/litenwm_arxiv_2610_12368.md
 related:
   - ../methods/generative-world-models.md
   - ../methods/model-predictive-control.md
   - ../tasks/vision-language-navigation.md
   - ./paper-sa-2412-03572-nwm-navigation-world-models.md
   - ./paper-navwam-goal-conditioned-visual-navigation-wam.md
-sources:
-  - ../../sources/papers/litenwm_arxiv_2610_12368.md
-summary: "LiteNWM（arXiv:2610.12368，南京大学 / Imperial College London / Sony AI / 北京邮电大学）：冻结导航 proposer + 共享 DINOv3 编码 + H1–H4 联合动作条件 latent 预测 + incumbent 相对评分；RTX 5090 相对 NoMaD+NWM-XL 快 128×，Go2 EDU 未见场景成功率 43.3%→83.3%；论文未给官方代码链接。"
 ---
 
 # LiteNWM：用潜空间未来筛选视觉导航轨迹
@@ -41,6 +42,28 @@ summary: "LiteNWM（arXiv:2610.12368，南京大学 / Imperial College London / 
 - **让未来评估进入实时预算：** 论文的 profiling 显示，逐候选生成 RGB 未来图像占 NoMaD+NWM-XL 已测组件延迟的 97.6%。LiteNWM 把历史和目标编码共享给候选，并一次性评估多个潜在未来，直接移除 RGB 解码环节。
 - **把策略与评估器拆开：** NoMaD 负责“提出怎么走”，LiteNWM 负责“比较这些走法的后果”。同一评估器也可借助确定性动作适配器接收 MBRA 候选，不必针对 proposer 单独训练。
 - **提供车载闭环证据：** 除离线轨迹评测外，论文还在 Unitree Go2 EDU 的 Jetson Orin 上部署，并在未见室内和室外场景运行滚动重规划。
+
+## 核心机制
+
+LiteNWM（arXiv:2610.12368，南京大学 / Imperial College London / Sony AI / 北京邮电大学）：冻结导航 proposer + 共享 DINOv3 编码 + H1–H4 联合动作条件 latent 预测 + incumbent 相对评分；RTX 5090 相对 NoMaD+NWM-XL 快 128×，Go2 EDU 未见场景成功率 43.3%→83.3%；论文未给官方代码链接。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践
+
+- **集成位置：** 接在现有导航策略候选输出后；需将 waypoint 转换为一致的短程局部动作表示，并提供一个可回退的 incumbent。
+- **输入 / 输出：** 输入四帧 RGB 历史、目标图像、16 个候选局部动作序列与 incumbent；输出候选相对结果评分及被接受的短段动作。
+- **部署信息：** 真机实验在 Unitree Go2 EDU 的 Jetson Orin 上运行；论文同时使用 RTX 5090 测量统一端到端延迟。不同设备和计时边界不能直接横比。
+- **代码状态（核查日 2026-10-14）：** **不适用（无官方可运行仓库链接）**。arXiv 页面未提供项目页或代码 URL；因此当前不能按官方 README 画出源码运行时序图，也不把论文系统标记为已开源。
+- **上线验证建议：** 分开记录候选生成、共享编码、latent prediction、打分筛选和实际机器人执行的耗时；此外统计 incumbent 回退率、误选率和成功率，避免只报告 predictor 前向时间。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 核心信息
 
@@ -118,14 +141,6 @@ RECON、SCAND、SACSoN 三域各取 100 个 query states，预测长度 H=4；�
 4. **真机结果具参考价值但样本仍小：** 83.3% 对 43.3% 来自 Go2 EDU 三场景各 10 次，适合作为部署可行性证据，不能代表大规模场景泛化。
 5. **复现状态尚不能确认：** 论文没有提供官方代码链接；复现前需等待作者公开实现及数据 / 权重细节。
 
-## 局限与风险
-
-- **短视界与局部动作：** 主要评测用 H=4，目标是本地轨迹选择，并不证明可替代全局规划、地图构建或长程任务推理。
-- **训练和实现复现受限：** 截至入库日，arXiv v1 未链接官方代码仓库；论文指标可读，但不能直接核验代码、权重、训练脚本和 Go2 控制接口。
-- **指标不可混用：** 离线 ATE / RPE / FDE / SR@1 衡量轨迹预测 / 选择表现；真机 SR / SPL 统计完整闭环试验，两组结果各有不同口径。
-- **基线适配影响公平性：** NWM 原始 H=8 与本论文 H=4 的比较有时域适配差异；速度比应限于论文给定配置和 RTX 5090 / Jetson Orin 测试条件。
-- **预印本数据存在表述差异：** 摘要与 IV-E 给出 NoMaD+NWM-XL 加速 128.00×，结论段有不同速度比；引用时需保留出处位置和比较条件。
-
 ## 与其他工作对比
 
 | 工作 | 预测 / 选择方式 | LiteNWM 的区别 |
@@ -134,13 +149,13 @@ RECON、SCAND、SACSoN 三域各取 100 个 query states，预测长度 H=4；�
 | [NavWAM](./paper-navwam-goal-conditioned-visual-navigation-wam.md) | 联合生成未来观测、goal value 与 action chunk，直接形成策略 | NavWAM 联合动作输出；LiteNWM 聚焦冻结导航策略后的候选评估模块 |
 | [生成式世界模型方法页](../methods/generative-world-models.md) | 汇总可控生成、潜空间预测与规划接口 | LiteNWM 是无需像素重建的导航候选打分实例 |
 
-## 工程实践
+## 局限与风险
 
-- **集成位置：** 接在现有导航策略候选输出后；需将 waypoint 转换为一致的短程局部动作表示，并提供一个可回退的 incumbent。
-- **输入 / 输出：** 输入四帧 RGB 历史、目标图像、16 个候选局部动作序列与 incumbent；输出候选相对结果评分及被接受的短段动作。
-- **部署信息：** 真机实验在 Unitree Go2 EDU 的 Jetson Orin 上运行；论文同时使用 RTX 5090 测量统一端到端延迟。不同设备和计时边界不能直接横比。
-- **代码状态（核查日 2026-10-14）：** **不适用（无官方可运行仓库链接）**。arXiv 页面未提供项目页或代码 URL；因此当前不能按官方 README 画出源码运行时序图，也不把论文系统标记为已开源。
-- **上线验证建议：** 分开记录候选生成、共享编码、latent prediction、打分筛选和实际机器人执行的耗时；此外统计 incumbent 回退率、误选率和成功率，避免只报告 predictor 前向时间。
+- **短视界与局部动作：** 主要评测用 H=4，目标是本地轨迹选择，并不证明可替代全局规划、地图构建或长程任务推理。
+- **训练和实现复现受限：** 截至入库日，arXiv v1 未链接官方代码仓库；论文指标可读，但不能直接核验代码、权重、训练脚本和 Go2 控制接口。
+- **指标不可混用：** 离线 ATE / RPE / FDE / SR@1 衡量轨迹预测 / 选择表现；真机 SR / SPL 统计完整闭环试验，两组结果各有不同口径。
+- **基线适配影响公平性：** NWM 原始 H=8 与本论文 H=4 的比较有时域适配差异；速度比应限于论文给定配置和 RTX 5090 / Jetson Orin 测试条件。
+- **预印本数据存在表述差异：** 摘要与 IV-E 给出 NoMaD+NWM-XL 加速 128.00×，结论段有不同速度比；引用时需保留出处位置和比较条件。
 
 ## 关联页面
 

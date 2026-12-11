@@ -1,18 +1,18 @@
 ---
-
 type: entity
 tags: [paper, motion-cerebellum-survey, humanoid, motion-control, sysu]
 status: complete
-updated: 2026-10-06
-venue: curated
+updated: 2026-12-10
+venue: "curated"
 summary: "接口：上层规划与泛化动作小脑分工。输入是上层任务命令、物体/负载状态和机器人本体状态；实现上把移动、操作、平衡和负载扰动拆成可控接口，再通过蒸馏、MPC 引导或强化学习训练全身策略；重点是让 VLA/planner 可以稳定调用身体。"
-related:
-  - ../overview/humanoid-motion-cerebellum-technology-map.md
-  - ../overview/motion-cerebellum-category-07-loco-manip-interface.md
+original: ../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md
 sources:
   - ../../sources/papers/motion_cerebellum_survey_51_active_spatial_brain_generalized_cerebellum.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md
   - ../../sources/papers/motion_cerebellum_64_catalog.md
+related:
+  - ../overview/humanoid-motion-cerebellum-technology-map.md
+  - ../overview/motion-cerebellum-category-07-loco-manip-interface.md
 ---
 
 # 主动空间大脑与泛化动作小脑
@@ -36,15 +36,6 @@ sources:
 - 接口：上层规划与泛化动作小脑分工。输入是上层任务命令、物体/负载状态和机器人本体状态；实现上把移动、操作、平衡和负载扰动拆成可控接口，再通过蒸馏、MPC 引导或强化学习训练全身策略；重点是让 VLA/planner 可以稳定调用身体。
 - 运动小脑 64 篇 **#51/64** · 接口：上层规划与泛化动作小脑分工。
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 51/64 |
-| 分组 | G Loco-Manip 接口 |
-| 机构 | 中山大学计算机科学与工程学院 |
-| 论文/项目 | https://leungchaos.github.io/Humanoid-Whole-Body-Manipulation-via-Active- |
-
 ## 核心机制（归纳）
 
 ### 1）策展导读要点
@@ -64,6 +55,21 @@ flowchart LR
     Train --> Out["可稳定调用的全身控制输出"]
 ```
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 51/64 |
+| 分组 | G Loco-Manip 接口 |
+| 机构 | 中山大学计算机科学与工程学院 |
+| 论文/项目 | https://leungchaos.github.io/Humanoid-Whole-Body-Manipulation-via-Active- |
+
 ## 结论
 
 **这条目的价值不在于某个动作学得更好，而在于把「上层规划怎么稳定调用身体」定义成一个接口问题：移动、操作、平衡、负载扰动各自拆成可控入口。**
@@ -73,21 +79,25 @@ flowchart LR
 - 边界清晰：这是身体层的解，不替代 VLA/世界模型的任务规划；上层给不出合理命令时，接口再干净也无能为力。
 - 本页为清单索引，未记录发表日期与量化指标；量化 benchmark、消融与实机数据以原文 PDF / 项目页为准。
 
-## 常见误区
-
-1. 运动小脑条目解决 **身体层** 问题，不替代 VLA/世界模型的任务规划。
-
 ## 实验与评测
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
+
+## 与其他工作对比
+
+- 与 [humanoid-motion-cerebellum-technology-map](../overview/humanoid-motion-cerebellum-technology-map.md)、[motion-cerebellum-category-07-loco-manip-interface](../overview/motion-cerebellum-category-07-loco-manip-interface.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 常见误区与局限
+
+1. 运动小脑条目解决 **身体层** 问题，不替代 VLA/世界模型的任务规划。
 
 ## 关联页面
 
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
 - [强化学习](../methods/reinforcement-learning.md) — 延伸阅读，了解基于奖励的策略训练。
 
-## 与其他页面的关系
+## 关联页面
 
 - 技术地图：[humanoid-motion-cerebellum-technology-map.md](../overview/humanoid-motion-cerebellum-technology-map.md)
 - 分类 hub：[motion-cerebellum-category-07-loco-manip-interface.md](../overview/motion-cerebellum-category-07-loco-manip-interface.md)

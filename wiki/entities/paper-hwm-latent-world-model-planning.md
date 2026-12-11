@@ -3,11 +3,14 @@ type: entity
 project_id: hwm-latent-world-model-planning
 tags: [paper, world-model, jepa, hierarchical-planning, mpc, robot-manipulation, meta, nyu, mila, brown]
 status: complete
-updated: 2026-11-15
+updated: 2026-12-10
 arxiv: "2604.03208"
 venue: "arXiv 2026"
-code: https://github.com/kevinghst/HWM_PLDM
-original:
+code: "https://github.com/kevinghst/HWM_PLDM"
+summary: "HWM 在共享潜空间训练不同时间尺度的 world model，高层 macro-action 产生子目标、低层 MPC 追踪子目标；Franka 真机 pick-and-place 从单张目标图 70%（杯）/60%（盒），对比单层 V-JEPA 2-AC 的 0%；Push-T d=75 为 17%→61%。"
+original: ../../sources/papers/hierarchical_planning_latent_world_models_arxiv_2604_03208.md
+sources:
+  - ../../sources/papers/hjepa_arxiv_2610_06805.md
   - ../../sources/papers/hierarchical_planning_latent_world_models_arxiv_2604_03208.md
 related:
   - ./article-videodb-jepa-world-models.md
@@ -21,10 +24,6 @@ related:
   - ../methods/model-predictive-control.md
   - ../methods/hierarchical-reinforcement-learning.md
   - ../tasks/manipulation.md
-sources:
-  - ../../sources/papers/hjepa_arxiv_2610_06805.md
-  - ../../sources/papers/hierarchical_planning_latent_world_models_arxiv_2604_03208.md
-summary: "HWM 在共享潜空间训练不同时间尺度的 world model，高层 macro-action 产生子目标、低层 MPC 追踪子目标；Franka 真机 pick-and-place 从单张目标图 70%（杯）/60%（盒），对比单层 V-JEPA 2-AC 的 0%；Push-T d=75 为 17%→61%。"
 ---
 
 # Hierarchical Planning with Latent World Models（HWM）
@@ -78,6 +77,23 @@ flowchart TB
 - **子目标可达性与 macro-action 维度（v2 §4.4、Fig. 7）**：维度太低高层出不了有效计划，太高则子目标更难被低层执行；Franka 取 4 维。这是论文自己的消融，仅在 Franka 离线评测上做（附录 I）。
 - **算力（§3.2、§3.3、Fig. 5、附录 D）**：通过扫描 CEM/MPPI 的样本与迭代数得到成功率—规划时间帕累托曲线，Push-T 约 3×、迷宫 4× 更少规划时间达到相当成功率；此类曲线对比的是各自调出的最好配置，不等于固定预算下的逐点优势。
 - **接口依赖**：要求有同一 latent 空间下的两级世界模型、可重复的相机视角与可由 IK 跟踪的末端 delta 动作；论文真机仅在 Franka 上验证（推测：换平台须重做世界模型训练，非论文结论）。
+
+### 源码运行时序图
+
+官方仓库 `kevinghst/HWM_PLDM` 提供基准运行与评测脚本 `pldm_envs/diverse_maze/evaluation/envs_generator.py`、`pldm_envs/diverse_maze/evaluation/maze2d_envs_generator.py` 与 `pldm_envs/diverse_maze/evaluation/generate_starts_targets.py`（检出入口符号 `EnvsGenerator, Maze2DEnvsGenerator, TrainConfig`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as pldm_envs/diverse_maze/evaluation/envs_generator
+    participant HARN as pldm_envs/diverse_maze/evaluation/maze2d_envs_ge
+    participant AGT as pldm_envs/diverse_maze/evaluation/generate_start
+    participant MET as torch
+    RUN->>HARN: Load benchmark manifest and task suite via sample_location
+    HARN->>AGT: Dispatch task observation and query EnvsGenerator
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
 
 ## 实验与结果
 

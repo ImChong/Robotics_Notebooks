@@ -1,22 +1,21 @@
 ---
 type: entity
 project_id: fire3d
-arxiv: "2609.08848"
-project: https://xiahongchi.github.io/Fire3D/
-code: https://github.com/xiahongchi/Fire3D
-code_scope: "公开推理、训练入口与配置、权重和筛选后的推理样例；第三方模型与数据保留各自条款。"
 tags: [paper, 3d-reconstruction, simulation, real2sim]
 status: complete
-updated: 2026-11-30
+updated: 2026-12-10
+arxiv: "2609.08848"
+project: "https://xiahongchi.github.io/Fire3D/"
+code: "https://github.com/xiahongchi/Fire3D"
 summary: "从单图或普通视频生成可独立编辑的完整带纹理 3D 对象和背景；资产几何与外观不等于已验证的物理模型。"
-original:
-  - ../../sources/papers/fire3d_arxiv_2609_08848.md
+original: ../../sources/papers/fire3d_arxiv_2609_08848.md
 sources:
   - ../../sources/papers/fire3d_arxiv_2609_08848.md
 related:
   - ../methods/robot-simulation-scene-generation.md
   - ./paper-decomvoxel.md
   - ./paper-neoworld-3.md
+code_scope: 公开推理、训练入口与配置、权重和筛选后的推理样例；第三方模型与数据保留各自条款。
 ---
 
 # FIRE3D: Feed-forward Interactive 3D Scene Reconstruction Within a Minute｜一分钟内前馈重建可交互三维场景
@@ -79,6 +78,23 @@ sequenceDiagram
   S-->>U: 保存场景结果
 ```
 
+### 源码运行时序图
+
+官方仓库 `xiahongchi/Fire3D` 提供基准运行与评测脚本 `training/hcvae/evaluate.py`、`eval/rendering/blender_glb_material_policy.py` 与 `baselines/efm3d_shaper/run_scene_pipeline.py`（检出入口符号 `parse_args, material_name_matches, set_material_two_sided`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as training/hcvae/evaluate.py
+    participant HARN as eval/rendering/blender_glb_material_policy.py
+    participant AGT as baselines/efm3d_shaper/run_scene_pipeline.py
+    participant MET as numpy
+    RUN->>HARN: Load benchmark manifest and task suite via parse_args
+    HARN->>AGT: Dispatch task observation and query material_name_matches
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
+
 ## 实验与评测
 
 - 附录 A 用 60 帧 Pi3X 网络前处理 1.05 秒，加上每实例 4.783 秒的纹理资产路径，得到 12 个实例（含背景）约 58.4 秒；作者另报告 batch 12 直接端到端计时也低于一分钟。项目页的 A100 80 GB 批量规模为 16，不能把规模、计时和公开协议的验证硬件混作一个结果。
@@ -89,13 +105,13 @@ sequenceDiagram
 
 相比把场景直接拟合成全局表面，实例化资产利于编辑和语义接入；相比 [NeoWorld-3](./paper-neoworld-3.md) 的程序化参数与物理检查，FIRE3D 更侧重快速重建几何和外观，不提供关节与物理正确性的同等保证。
 
-## 局限与风险
-
-静态室内是目标范围；相机位姿、尺度、深度估计和实例检测错误会传递到网格。小目标容易漏检，细枝、锐角等高曲率结构会变平滑。补出的遮挡几何只是模型预测；独立可编辑不等于水密、可重光照、可关节化或接触稳定。
-
 ## 结论
 
 用它快速取得对象级几何和贴图。若用来训练抓取或验证接触，再单独核对尺度、碰撞代理、质量和摩擦、关节以及任务重置稳定性。
+
+## 局限与风险
+
+静态室内是目标范围；相机位姿、尺度、深度估计和实例检测错误会传递到网格。小目标容易漏检，细枝、锐角等高曲率结构会变平滑。补出的遮挡几何只是模型预测；独立可编辑不等于水密、可重光照、可关节化或接触稳定。
 
 ## 关联页面
 
@@ -107,6 +123,7 @@ sequenceDiagram
 
 - [v3 全文](https://arxiv.org/html/2609.08848v3) · [论文 PDF](https://arxiv.org/pdf/2609.08848v3) · [官方项目](https://xiahongchi.github.io/Fire3D/)
 - [代码和协议](https://github.com/xiahongchi/Fire3D) · [第三方许可](https://github.com/xiahongchi/Fire3D/blob/2368dd2f3909120cf90bbf8a17807abe9c41e600/THIRD_PARTY_NOTICES.md) · [权重卡](https://huggingface.co/hongchi/Fire3D) · [推理数据卡](https://huggingface.co/datasets/hongchi/Fire3D)
+- [fire3d_arxiv_2609_08848](../../sources/papers/fire3d_arxiv_2609_08848.md)
 
 ## 推荐继续阅读
 

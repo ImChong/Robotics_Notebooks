@@ -2,16 +2,17 @@
 type: entity
 tags: [paper, aerial, multi-robot, control, system-identification, iros-2026, upenn]
 status: complete
-updated: 2026-10-03
+updated: 2026-12-10
 arxiv: "2607.12275"
+summary: "Flatness-Preserving Residual Learning（arXiv:2607.12275，IROS 2026 最佳学生论文）：保平坦性的编队残差动力学 + 反馈线性化，~28s 数据、5ms 环、跟踪误差 −31%，算力远低于 NMPC。"
+original: ../../sources/papers/flatness_preserving_quadrotor_formation_arxiv_2607_12275.md
+sources:
+  - ../../sources/papers/flatness_preserving_quadrotor_formation_arxiv_2607_12275.md
+  - ../../sources/blogs/wechat_iros_2026_awards_9_papers_2026-10-02.md
 related:
   - ../methods/reinforcement-learning.md
   - ../methods/trajectory-optimization.md
   - ../overview/iros-2026-awards-9-papers-technology-map.md
-sources:
-  - ../../sources/papers/flatness_preserving_quadrotor_formation_arxiv_2607_12275.md
-  - ../../sources/blogs/wechat_iros_2026_awards_9_papers_2026-10-02.md
-summary: "Flatness-Preserving Residual Learning（arXiv:2607.12275，IROS 2026 最佳学生论文）：保平坦性的编队残差动力学 + 反馈线性化，~28s 数据、5ms 环、跟踪误差 −31%，算力远低于 NMPC。"
 ---
 
 # Flatness-Preserving Residual Learning（紧密四旋翼编队）
@@ -67,9 +68,9 @@ flowchart TD
 | **平坦性约束** | 残差输入限制为编队 **位置/速度**，保联合系统平坦 |
 | **控制器** | 预测扰动前馈 + 线性控制律；避免在线 NMPC 优化 |
 
-## 源码运行时序图
+## 工程实践
 
-**不适用**（截至入库日 arXiv/YouTube 可访问，**无官方可运行代码仓库**。）
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 实验与评测
 
@@ -93,6 +94,14 @@ flowchart TD
 2. **31% 误差下降** 是相对 **标称基线**；与 NMPC 对比时注意 **同等安全约束** 与 **编队间距** 口径。
 3. 与 **端到端 RL 编队** 对照：本路线强调 **可解释平坦坐标 + 毫秒级环**。
 4. 部署前确认 **残差外推** 在更大编队规模/风场下是否仍安全。
+
+
+## 源码运行时序图
+
+**不适用**（截至入库日 arXiv/YouTube 可访问，**无官方可运行代码仓库**。）
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 

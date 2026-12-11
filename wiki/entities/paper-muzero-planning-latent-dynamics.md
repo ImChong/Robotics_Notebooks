@@ -1,21 +1,21 @@
 ---
 type: entity
 project_id: muzero-planning-latent-dynamics
-doi: 10.1038/s41586-020-03051-4
 tags: [deepmind, paper, world-models, survey-curated, embodied-wm-six-routes]
 status: complete
-updated: 2026-12-04
+updated: 2026-12-10
 arxiv: "1911.08265"
+summary: "MuZero（具身世界模型六路线专题）：只学树搜索需要的奖励/策略/价值，不必还原真实画面。"
+original: ../../sources/papers/muzero_arxiv_1911_08265.md
+sources:
+  - ../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
+  - ../../sources/papers/muzero_arxiv_1911_08265.md
 related:
   - ../overview/embodied-wm-six-routes-technology-map.md
   - ../overview/embodied-wm-route-planning.md
   - ../methods/generative-world-models.md
   - ../concepts/world-action-models.md
-sources:
-  - ../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
-original:
-  - ../../sources/papers/muzero_arxiv_1911_08265.md
-summary: "MuZero（具身世界模型六路线专题）：只学树搜索需要的奖励/策略/价值，不必还原真实画面。"
+doi: 10.1038/s41586-020-03051-4
 ---
 
 # MuZero：用学习到的模型规划 Atari、围棋、国际象棋与将棋 / Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model
@@ -85,6 +85,14 @@ sequenceDiagram
 
 时序按 arXiv 源包的 `anc/pseudocode.py` 核对；网络与环境中有占位实现，不是可直接复现论文的训练仓库。
 
+## 工程实践
+
+复现时先固定动作空间和训练数据量，再分别改变执行期搜索预算与训练期搜索预算；单记总分会混淆这两类收益。若迁移到机器人，先用回放对照直接策略与有限预算搜索，检查候选排序是否在未见初始状态上仍可靠，另测最坏周期和超时回退。用同一底层闭环控制器做比较，不把搜索本身当作接触控制器。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心信息
 
 | 项 | 内容 |
@@ -115,10 +123,6 @@ sequenceDiagram
 - **同路线邻接工作**（综述 **规划主导型** 段）：[PlaNet](./paper-planet-latent-dynamics.md)、[TD-MPC2](./paper-td-mpc2.md)、[Visual Foresight](./paper-visual-foresight-latent-mpc.md)。
 - **对照要点**：MuZero 不以观测重建为训练目标；重建可能占用模型容量，也可能保留遮挡、接触或迁移到新目标所需的信息。应针对下游任务对比，不以有无重建判断优劣。
 - **跨路线区分**：规划主导型的闭环职责是「执行时预测后果、由外部规划或验证裁决动作」；与其他路线的分界是 **预测结果被谁消费**，不是模型架构或参数量。定量对照回到各自原文，本页不做跨论文数字拼接。
-
-## 工程实践
-
-复现时先固定动作空间和训练数据量，再分别改变执行期搜索预算与训练期搜索预算；单记总分会混淆这两类收益。若迁移到机器人，先用回放对照直接策略与有限预算搜索，检查候选排序是否在未见初始状态上仍可靠，另测最坏周期和超时回退。用同一底层闭环控制器做比较，不把搜索本身当作接触控制器。
 
 ## 局限与风险
 

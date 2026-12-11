@@ -1,30 +1,27 @@
 ---
 type: entity
 project_id: dslc-multirobot-secure-control
-tags:
-  - paper
-  - multi-robot
-  - secure-control
-  - distributed-control
-  - dmpc
-  - nudt
-  - hunan
-  - university-of-manchester
+tags: [paper, multi-robot, secure-control, distributed-control, dmpc, nudt, hunan, university-of-manchester]
 status: complete
-updated: 2026-10-14
+updated: 2026-12-10
 arxiv: "2609.06896"
+summary: "DSLC 将多机器人分布式 MPC 建模为隐蔽执行器攻击下的零和微分博弈，并用 attacker–actor–critic 学习可扩展的闭环防御策略；在 1000 机器人仿真和轮式机器人实验中验证。"
+original: ../../sources/papers/dslc_multirobot_secure_control_arxiv_2609_06896.md
+sources:
+  - ../../sources/papers/dslc_multirobot_secure_control_arxiv_2609_06896.md
 related:
   - ../methods/model-predictive-control.md
   - ../methods/reinforcement-learning.md
   - ../concepts/distributed-systems-basics.md
-sources:
-  - ../../sources/papers/dslc_multirobot_secure_control_arxiv_2609_06896.md
-summary: "DSLC 将多机器人分布式 MPC 建模为隐蔽执行器攻击下的零和微分博弈，并用 attacker–actor–critic 学习可扩展的闭环防御策略；在 1000 机器人仿真和轮式机器人实验中验证。"
 ---
 
 # DSLC：隐蔽执行器攻击下的多机器人安全学习控制
 
 **Distributed Secure Learning Control（DSLC）** 将分布式模型预测控制与对抗式策略学习结合，在多机器人系统中同时优化攻击者和防御者策略，以应对隐蔽执行器攻击。
+
+## 一句话定义
+
+**DSLC：隐蔽执行器攻击下的多机器人安全学习控制**：DSLC 将多机器人分布式 MPC 建模为隐蔽执行器攻击下的零和微分博弈，并用 attacker–actor–critic 学习可扩展的闭环防御策略；在 1000 机器人仿真和轮式机器人实验中验证。
 
 ## 英文缩写速查
 
@@ -66,6 +63,10 @@ flowchart LR
 - **实验路径：** 仿真研究覆盖 2、4、6 机器人对比及最多 1000 机器人规模验证；实机实验在多台轮式机器人上完成。
 - **规模迁移：** 论文报告由较小规模训练得到的防御策略可推广到规模不同的机器人群体及不同攻击概率条件，减少重新求解控制器的负担。
 - **代码复现：** 截至 2026-10-14，未发现作者公开的项目页或可运行代码仓库。源码运行时序图不适用；复现需依据论文方法与补充材料自行实现。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 实验与评测
 

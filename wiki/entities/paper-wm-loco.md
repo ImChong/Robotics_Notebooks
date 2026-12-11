@@ -1,9 +1,27 @@
 ---
 type: entity
-tags: [paper, humanoid, world-model, perceptive-locomotion, foothold, ppo, depth, sim2real, unitree-g1, d-robotics, bupt, soochow, hit]
+tags:
+  - paper
+  - humanoid
+  - world-model
+  - perceptive-locomotion
+  - foothold
+  - ppo
+  - depth
+  - sim2real
+  - unitree-g1
+  - d-robotics
+  - bupt
+  - soochow
+  - hit
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2609.02542"
+summary: "WM-LOCO（arXiv:2609.02542，D-Robotics 等）：RSSM 与 PPO 联合训练，单头戴深度+本体产出预测性循环特征，无显式落脚标签；仿真沟/踏石上匹配 PPO 为 0%，G1 机载三类地形平均成功 93.3%；代码待发布。"
+original: ../../sources/papers/wm_loco_arxiv_2609_02542.md
+sources:
+  - ../../sources/papers/wm_loco_arxiv_2609_02542.md
+  - ../../sources/sites/wm-loco.md
 related:
   - ../tasks/humanoid-locomotion.md
   - ../tasks/stair-obstacle-perceptive-locomotion.md
@@ -16,10 +34,6 @@ related:
   - ./paper-safe-stop-humanoid.md
   - ./paper-focus-foot-observation-confidence.md
   - ../overview/g1-foothold-safe-stop-focus-technology-map.md
-sources:
-  - ../../sources/papers/wm_loco_arxiv_2609_02542.md
-  - ../../sources/sites/wm-loco.md
-summary: "WM-LOCO（arXiv:2609.02542，D-Robotics 等）：RSSM 与 PPO 联合训练，单头戴深度+本体产出预测性循环特征，无显式落脚标签；仿真沟/踏石上匹配 PPO 为 0%，G1 机载三类地形平均成功 93.3%；代码待发布。"
 ---
 
 # WM-LOCO：落脚约束地形上的世界模型视觉行走
@@ -48,15 +62,6 @@ summary: "WM-LOCO（arXiv:2609.02542，D-Robotics 等）：RSSM 与 PPO 联合�
 - 匹配 PPO 基线在沟与踏石上 **0%**，说明收益来自世界模型通路，而不是另一套奖励或感知。
 - 真机 **无离板感知、无预计算地图、无额外状态估计器**，平均成功 **93.3%**。
 
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 地瓜机器人（D-Robotics）；北京邮电大学（BUPT）；苏州大学（Soochow University）；哈尔滨工业大学（HIT） |
-| **平台** | Unitree G1；IsaacLab 8192 并行环境；单卡 RTX 5880 Ada 48 GB |
-| **感知** | 头戴 RealSense D435；仿真 64×36 渲染、裁到 32×18、0.1–2.5 m、50 Hz |
-| **开源** | **待发布**（项目页无代码链接；`M0PUPPET/wm-loco` 仅静态页，截至 2026-09-14） |
-
 ## 核心原理
 
 观测 \(o_t=(p_t,d_t,c_t)\)：5 帧本体（关节位置/速度、惯性、上一动作）、单帧深度、基座速度命令。RSSM 维护记忆 \(h_t\) 与 128 维潜变量 \(z_t\)，用转移 / 后验 / 先验 + 本体·深度·奖励解码；损失为三项 MSE 加 \(\beta\,\mathrm{KL}(q\|p)\)。只把 \(f_t^{\mathrm{WM}}=g_\psi(h_t)\) 送给策略；**推理不做想象 rollout**。PPO clip 与 \(\mathcal{L}_{\mathrm{WM}}\) **同一次联合更新**，梯度回灌共享编码器。
@@ -78,10 +83,6 @@ flowchart LR
   moe --> act[关节目标]
 ```
 
-## 源码运行时序图
-
-**不适用** — 截至 **2026-09-14** 项目页与 GitHub 仓均无训练/ONNX 脚本，仅有演示页。
-
 ## 工程实践
 
 | 项 | 建议 |
@@ -91,6 +92,15 @@ flowchart LR
 | 部署 | 论文：ONNX + 机载 Orin + 单 D435；不另加地图或外定位 |
 | 安全 | 真机沟只测到 **0.8 m**；更大间隙未测 |
 | 失败读法 | 踏石失败以非法落脚（23.0%）为主，摔倒仅 1.9%；基线则多为开局摔倒/不前进 |
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 地瓜机器人（D-Robotics）；北京邮电大学（BUPT）；苏州大学（Soochow University）；哈尔滨工业大学（HIT） |
+| **平台** | Unitree G1；IsaacLab 8192 并行环境；单卡 RTX 5880 Ada 48 GB |
+| **感知** | 头戴 RealSense D435；仿真 64×36 渲染、裁到 32×18、0.1–2.5 m、50 Hz |
+| **开源** | **待发布**（项目页无代码链接；`M0PUPPET/wm-loco` 仅静态页，截至 2026-09-14） |
 
 ## 实验与评测
 
@@ -127,6 +137,10 @@ flowchart LR
 | [CReF](./paper-cref.md) | 交叉注意融深度，无世界模型；平台是 X2 Ultra |
 | [Safe-Stop](./paper-safe-stop-humanoid.md) | 同为 G1，管的是急停可恢复性，不是落脚穿越 |
 
+
+## 源码运行时序图
+
+**不适用** — 截至 **2026-09-14** 项目页与 GitHub 仓均无训练/ONNX 脚本，仅有演示页。
 ## 局限与风险
 
 - **单机、单 RSSM** — 其他人形与其他世界模型骨干未测。

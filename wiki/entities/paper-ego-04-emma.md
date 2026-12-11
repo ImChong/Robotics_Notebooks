@@ -1,19 +1,19 @@
 ---
-
 type: entity
 tags: [paper, egocentric, ego-survey, embodied-ai, georgia-tech]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2509.04443"
-code: https://ego-moma.github.io/
+code: "https://ego-moma.github.io/"
 summary: "人类移动操作 Ego 数据 + 静态机器人数据共训，绕开大规模移动机器人遥操作成本。"
-related:
-  - ../overview/ego-9-papers-technology-map.md
-  - ../overview/ego-category-02-human-to-robot.md
+original: ../../sources/papers/ego_survey_04_emma.md
 sources:
   - ../../sources/papers/ego_survey_04_emma.md
   - ../../sources/blogs/wechat_embodied_ai_lab_ego_9_papers_survey.md
   - ../../sources/papers/ego_9_papers_catalog.md
+related:
+  - ../overview/ego-9-papers-technology-map.md
+  - ../overview/ego-category-02-human-to-robot.md
 ---
 
 # EMMA（跨本体人机迁移 · arXiv:2509.04443）
@@ -61,16 +61,6 @@ flowchart TD
 
 图依据：论文 §III、§IV-A 至 §IV-C / Fig. 2、Fig. 3、Algorithm 1、式 (1)–(5)。
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 04/9 |
-| 分组 | 02 人→机器人 |
-| 出处 | 2025 · arXiv |
-| 论文/项目 | <https://arxiv.org/abs/2509.04443> |
-| 代码/项目 | <https://ego-moma.github.io/> |
-
 ## 核心机制（归纳）
 
 ### 1）策展导读要点
@@ -85,6 +75,22 @@ flowchart TD
 
 **未来移动操作最缺的，可能不是某一个抓取动作，而是人如何在空间里组织身体和任务。** 这恰好是 Ego 数据最容易记录下来的部分。
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 04/9 |
+| 分组 | 02 人→机器人 |
+| 出处 | 2025 · arXiv |
+| 论文/项目 | <https://arxiv.org/abs/2509.04443> |
+| 代码/项目 | <https://ego-moma.github.io/> |
+
 ## 结论
 
 **用人类移动操作 Ego 数据与静态机器人数据共训，绕开大规模移动机器人遥操作成本，把「人如何在空间里组织身体和任务」这一最缺的部分补上。**
@@ -95,21 +101,25 @@ flowchart TD
 4. **常见误区** — Ego 视频不天然等于机器人策略数据，须经重建、对齐、重定向与物理过滤。
 5. **命名注意** — 勿与 Waymo 驾驶端到端模型 EMMA（arXiv:2410.23262）混淆；量化 benchmark 与实机指标以原文 PDF / 项目页为准。
 
-## 常见误区
-
-1. Ego 视频不会天然等于机器人策略数据；须经过重建、对齐、重定向与物理过滤。
-
 ## 实验与评测
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
+
+## 与其他工作对比
+
+- 与 [ego-9-papers-technology-map](../overview/ego-9-papers-technology-map.md)、[ego-category-02-human-to-robot](../overview/ego-category-02-human-to-robot.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 常见误区与局限
+
+1. Ego 视频不会天然等于机器人策略数据；须经过重建、对齐、重定向与物理过滤。
 
 ## 关联页面
 
 - [移动操作](../tasks/loco-manipulation.md) — 延伸阅读，对照移动与操作协同任务。
 - [遥操作](../tasks/teleoperation.md) — 延伸阅读，了解操作员与机器人之间的控制接口。
 
-## 与其他页面的关系
+## 关联页面
 
 - 技术地图：[ego-9-papers-technology-map.md](../overview/ego-9-papers-technology-map.md)
 - 分类 hub：[ego-category-02-human-to-robot.md](../overview/ego-category-02-human-to-robot.md)

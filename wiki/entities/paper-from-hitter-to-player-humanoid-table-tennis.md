@@ -3,16 +3,17 @@ type: entity
 project_id: from-hitter-to-player-humanoid-table-tennis
 tags: [paper, humanoid, table-tennis, motor-control, self-play, strategy]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-10
 arxiv: "2610.14067"
 venue: "2026 · arXiv preprint"
+summary: "From Hitter to Player（arXiv:2610.14067）：先通过闭环自博弈提升人形击球执行，再冻结动作栈、单独训练按对手状态选落点的竞争策略。"
+original: ../../sources/papers/from_hitter_to_player_arxiv_2610_14067.md
+sources:
+  - ../../sources/papers/from_hitter_to_player_arxiv_2610_14067.md
 related:
   - ../methods/table-tennis-strategy-skill-learning.md
   - ./paper-notebook-towards-versatile-humanoid-table-tennis.md
   - ./paper-sony-ai-ace-table-tennis.md
-sources:
-  - ../../sources/papers/from_hitter_to_player_arxiv_2610_14067.md
-summary: "From Hitter to Player（arXiv:2610.14067）：先通过闭环自博弈提升人形击球执行，再冻结动作栈、单独训练按对手状态选落点的竞争策略。"
 ---
 
 # From Hitter to Player：人形乒乓球中的动作执行与策略分离
@@ -59,6 +60,17 @@ flowchart TD
 
 图依据：论文 §III-B/C、§IV、§V、§VI 与 Fig. 2。
 
+## 工程实践
+
+- **先定接口，再分层优化：** 用落点目标作为可观测、可评估的执行接口，减少战术策略与低层击球控制相互干扰。
+- **评估运动层和策略层：** 对动作层报告落点准确度与合法回球率；冻结动作栈后再比较不同选点策略的对局结果。
+- **把自博弈阶段说清楚：** 运动自博弈使用不考虑对手的目标采样；只有后续冻结运动栈后的竞争策略阶段明确学习对手相关选点。
+- **开源边界待核实：** arXiv 关联项目页当前无法访问，本页不据此声称代码或权重已开源。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 核心流程
 
 1. **目标条件击球策略：** 模型式击球规划器给出可执行击球参考，学习控制器执行全身动作；目标变量是预期回球落点。
@@ -86,16 +98,13 @@ flowchart TD
 | [Towards Versatile Humanoid Table Tennis](./paper-notebook-towards-versatile-humanoid-table-tennis.md) | 人形乒乓球统一强化学习论文条目 | 独立论文；不要把两者的方法或结果合并 |
 | [Sony AI Ace](./paper-sony-ai-ace-table-tennis.md) | 定制 8-DOF 机器人在规则对局中的竞技乒乓球 | 平台、感知与系统架构不同；本文使用人形机器人并显式冻结动作栈训练策略 |
 
-## 工程实践
-
-- **先定接口，再分层优化：** 用落点目标作为可观测、可评估的执行接口，减少战术策略与低层击球控制相互干扰。
-- **评估运动层和策略层：** 对动作层报告落点准确度与合法回球率；冻结动作栈后再比较不同选点策略的对局结果。
-- **把自博弈阶段说清楚：** 运动自博弈使用不考虑对手的目标采样；只有后续冻结运动栈后的竞争策略阶段明确学习对手相关选点。
-- **开源边界待核实：** arXiv 关联项目页当前无法访问，本页不据此声称代码或权重已开源。
-
 ## 结论
 
 **这项工作把人形乒乓球中的“击球控制”与“比赛决策”拆成可独立训练的两层：先用闭环自博弈强化动作，再在冻结动作栈上优化逐拍落点选择。** 论文报告的策略胜率是得分级而非比赛级指标；项目页及代码可用性仍需后续核实。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 

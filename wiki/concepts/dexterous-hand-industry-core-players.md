@@ -2,7 +2,11 @@
 type: concept
 tags: [dexterous-hand, industry, humanoid-hardware, tactile, supply-chain, wechat]
 status: complete
-updated: 2026-11-03
+updated: 2026-12-10
+summary: "依据 Zane Hub 综述梳理灵巧手五模块（传动 / 驱动 / 减速丝杠 / 感知 / 控制）、四类企业阵营与四个工程矛盾；12 家企业各有独立节点（企业数据为作者表述，未核实）。"
+original: ../../sources/blogs/wechat_zane_hub_dexterous_hand_core_players_2026-11-03.md
+sources:
+  - ../../sources/blogs/wechat_zane_hub_dexterous_hand_core_players_2026-11-03.md
 related:
   - ../entities/zhaowei-zwhand-dexterous-hand.md
   - ../entities/inspire-robots-rh56-dexterous-hand.md
@@ -15,9 +19,6 @@ related:
   - ../overview/humanoid-hardware-101-supply-chain-economics.md
   - ../concepts/humanoid-mass-production-engineering.md
   - ../queries/contact-wrench-closed-loop.md
-sources:
-  - ../../sources/blogs/wechat_zane_hub_dexterous_hand_core_players_2026-11-03.md
-summary: "依据 Zane Hub 综述梳理灵巧手五模块（传动 / 驱动 / 减速丝杠 / 感知 / 控制）、四类企业阵营与四个工程矛盾；12 家企业各有独立节点（企业数据为作者表述，未核实）。"
 ---
 
 # 灵巧手行业核心企业与工程约束（Zane Hub 综述）
@@ -40,6 +41,15 @@ summary: "依据 Zane Hub 综述梳理灵巧手五模块（传动 / 驱动 / 减
 
 - 文章称灵巧手约占人形整机成本的 14%–18%，其成本曲线决定人形机器人能否从展示品变成生产工具（作者表述）。
 - 竞争重心从「谁有五指、谁自由度多」转向「一致性、寿命、成本能否同时控制」。
+
+## 核心机制
+
+依据 Zane Hub 综述梳理灵巧手五模块（传动 / 驱动 / 减速丝杠 / 感知 / 控制）、四类企业阵营与四个工程矛盾；12 家企业各有独立节点（企业数据为作者表述，未核实）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 五个模块（作者归纳）
 
@@ -105,15 +115,6 @@ flowchart TD
     M5 --> Trade
     Trade --> Camp["产业分工趋向: 零部件厂供传动结构 + 感知厂供触觉接口 + 整机厂定义集成"]
 ```
-
-## 核心机制
-
-依据 Zane Hub 综述梳理灵巧手五模块（传动 / 驱动 / 减速丝杠 / 感知 / 控制）、四类企业阵营与四个工程矛盾；12 家企业各有独立节点（企业数据为作者表述，未核实）。
-
-## 工程实践
-
-- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
-- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 局限与风险
 

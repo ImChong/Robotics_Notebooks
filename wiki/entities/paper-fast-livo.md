@@ -1,19 +1,15 @@
 ---
 type: entity
 project_id: fast-livo
-tags:
-  - paper
-  - slam
-  - lidar
-  - visual
-  - lio
-  - livo
-  - sensor-fusion
-  - hku
+tags: [paper, slam, lidar, visual, lio, livo, sensor-fusion, hku]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
 arxiv: "2203.00893"
-code: https://github.com/hku-mars/FAST-LIVO
+code: "https://github.com/hku-mars/FAST-LIVO"
+summary: "FAST-LIVO（Zheng 等，HKU，arXiv:2203.00893，README 称 IROS 2022）：在 FAST-LIO2 直接法 LIO 上加稀疏直接法 VIO，视觉复用 LiDAR 点作深度、无视觉特征，二者在同一 ESIKF 内紧耦合；NTU-VIRAL 9 序列中 8 条最优，快速运动模糊序列 sbs_01 略逊于 FAST-LIO2。"
+original: ../../sources/papers/fast-livo_arxiv_2203_00893.md
+sources:
+  - ../../sources/papers/fast-livo_arxiv_2203_00893.md
 related:
   - ./fast-lio.md
   - ./paper-lvi-sam.md
@@ -26,11 +22,6 @@ related:
   - ../concepts/state-estimation.md
   - ../concepts/lidar-sensing.md
   - ../comparisons/lidar-slam-lio-vio-selection.md
-sources:
-  - ../../sources/papers/fast-livo_arxiv_2203_00893.md
-original:
-  - ../../sources/papers/fast-livo_arxiv_2203_00893.md
-summary: "FAST-LIVO（Zheng 等，HKU，arXiv:2203.00893，README 称 IROS 2022）：在 FAST-LIO2 直接法 LIO 上加稀疏直接法 VIO，视觉复用 LiDAR 点作深度、无视觉特征，二者在同一 ESIKF 内紧耦合；NTU-VIRAL 9 序列中 8 条最优，快速运动模糊序列 sbs_01 略逊于 FAST-LIO2。"
 ---
 
 # FAST-LIVO（arXiv:2203.00893）
@@ -86,6 +77,30 @@ flowchart TD
 4. **视觉项**（IV-D.2）：从视觉地图取视场内点，选观测角最接近当前帧的历史 patch 作参考，三层由粗到细最小化光度误差。深度来自 LiDAR 点本身，因此省去视觉特征提取、三角化、深度滤波与滑窗后端（II-A、II-B）。
 5. **视觉地图**（V-B）：体素哈希组织；每点挂多帧 8×8 patch 金字塔与对应位姿；用 40×40 网格取最低深度点、用最近 LiDAR 点做 9×9 邻域遮挡检查，剔除遮挡与深度不连续点；新增点选网格内梯度最大且非高曲率边缘的点。
 
+## 工程实践
+
+- 代码：[hku-mars/FAST-LIVO](https://github.com/hku-mars/FAST-LIVO)（README 称依赖 ROS、PCL、Eigen、OpenCV、Sophus，Ubuntu 16.04~20.04；本次仅读 README 前部，未核后续章节与源码）。
+- 数据采集硬件（VI-B.1）：LiDAR 与相机用 STM32 定时器产生 10 Hz 触发信号硬同步。论文假设时间偏移已知，所以实际复现要先解决硬同步 / 标定，这是使用前提而非可选项（据 IV-B 假设，工程含义为本页判断）。
+- 支持多线旋转与固态 LiDAR（摘要）；论文实验中私有数据用 Livox Avia，公开数据用 OS1 16 线。
+- 延伸：本库 [LiDAR SLAM 选型对比](../comparisons/lidar-slam-lio-vio-selection.md) 可对照其他 LIO / VIO 路线。
+
+### 源码运行时序图
+
+官方仓库 `hku-mars/FAST-LIVO` 提供可运行节点与启动入口，主入口为 `launch/mapping_avia.launch`、核心实现 `launch/mapping_mid360.launch` 与 `launch/mapping_avia_ntu.launch`。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant L as launch/mapping_avia.launch
+    participant N1 as launch/mapping_mid360.launch
+    participant N2 as launch/mapping_avia_ntu.launch
+    participant OUT as rosbag/play
+    L->>N1: Load params and start node rosbag/play
+    N1->>N2: Publish sensor stream and state via run
+    N2->>OUT: Run online estimation / optimization and update map or control
+    OUT-->>N1: Feedback refined state / visualization topic
+```
+
 ## 实验与结果（作者报告）
 
 | 项 | 内容 | 出处 |
@@ -115,13 +130,6 @@ flowchart TD
 2. NTU-VIRAL 9 条序列中 8 条 RMSE 最低（0.17~0.29 m），长墙退化场景漂移 0.05 m（Table II、VI-B.2）。
 3. 在 ARM（RB5）上也能实时，LIO 51.51 + VIO 13.82 ms（Table III）。
 4. 局限：只做里程计、无回环；依赖硬同步与预标定外参；运动模糊时视觉无益，且缺少消融与光照剧变的量化实验。
-
-## 工程实践
-
-- 代码：[hku-mars/FAST-LIVO](https://github.com/hku-mars/FAST-LIVO)（README 称依赖 ROS、PCL、Eigen、OpenCV、Sophus，Ubuntu 16.04~20.04；本次仅读 README 前部，未核后续章节与源码）。
-- 数据采集硬件（VI-B.1）：LiDAR 与相机用 STM32 定时器产生 10 Hz 触发信号硬同步。论文假设时间偏移已知，所以实际复现要先解决硬同步 / 标定，这是使用前提而非可选项（据 IV-B 假设，工程含义为本页判断）。
-- 支持多线旋转与固态 LiDAR（摘要）；论文实验中私有数据用 Livox Avia，公开数据用 OS1 16 线。
-- 延伸：本库 [LiDAR SLAM 选型对比](../comparisons/lidar-slam-lio-vio-selection.md) 可对照其他 LIO / VIO 路线。
 
 ## 局限与未验证之处
 

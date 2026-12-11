@@ -1,19 +1,18 @@
 ---
 type: entity
 project_id: genlpo
-arxiv: "2611.38965"
-project: https://xunhengkuang.github.io/genlpo/
 tags: [paper, driving, world-model, preference-optimization]
 status: complete
-updated: 2026-12-08
+updated: 2026-12-10
+arxiv: "2611.38965"
+project: "https://xunhengkuang.github.io/genlpo/"
 summary: "GenLPO 从模型生成的驾驶视频挖掘物体缺漏、错位和背景几何错误，构建局部偏好对，迭代微调多视角世界模型。"
+original: ../../sources/papers/genlpo-arxiv-2611-38965.md
+sources:
+  - ../../sources/papers/genlpo-arxiv-2611-38965.md
 related:
   - ../methods/generative-world-models.md
   - ../methods/diffusion-motion-generation.md
-original:
-  - ../../sources/papers/genlpo-arxiv-2611-38965.md
-sources:
-  - ../../sources/papers/genlpo-arxiv-2611-38965.md
 ---
 
 # GenLPO：从生成结果构造驾驶世界模型的局部偏好｜Generation-Informed Local Preference Optimization for Driving World Models
@@ -57,6 +56,14 @@ flowchart LR
   G --> B
 ```
 
+## 工程实践
+
+按[生成式世界模型](../methods/generative-world-models.md)的思路把生成器和验证器分开，记录各轮动态／静态候选保留比例以及按类别和遮挡程度分桶的误差，再比较画质指标。避免把检测器看不见、没有有效光流或深度的位置误当作模型正确。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验与评测
 
 nuScenes 使用官方 700 场景训练、150 场景验证，包含六路环视。表 2 同骨干对比：
@@ -72,17 +79,13 @@ nuScenes 使用官方 700 场景训练、150 场景验证，包含六路环视�
 
 相比整段视频的 DPO 或随机局部选择，GenLPO 用真实重建与模型生成的差异形成训练对，再检查目标错误是否仍可复现。与[扩散动作生成](../methods/diffusion-motion-generation.md)的联系是复用生成模型的去噪建模思路；本文输出多视角视频，不生成机器人动作。
 
-## 工程实践
+## 结论
 
-按[生成式世界模型](../methods/generative-world-models.md)的思路把生成器和验证器分开，记录各轮动态／静态候选保留比例以及按类别和遮挡程度分桶的误差，再比较画质指标。避免把检测器看不见、没有有效光流或深度的位置误当作模型正确。
+最值得借鉴的是由模型实际错误决定偏好对，并在优化前验证替换后的局部错误，而不是默认裁剪就能提供有效监督。
 
 ## 局限与风险
 
 仅在两种骨干和 nuScenes 上报告；定位依赖标注、相机校准、冻结感知模型与几何有效性。画质和检测指标并不证明闭环控制可靠或真实驾驶安全。官方代码待发布，未核实训练权重和偏好集，不绘制源码时序或声明复现。
-
-## 结论
-
-最值得借鉴的是由模型实际错误决定偏好对，并在优化前验证替换后的局部错误，而不是默认裁剪就能提供有效监督。
 
 ## 关联页面
 

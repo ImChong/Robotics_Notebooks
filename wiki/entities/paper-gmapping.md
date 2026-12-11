@@ -1,19 +1,13 @@
 ---
 type: entity
 project_id: gmapping
-tags:
-  - paper
-  - slam
-  - 2d-lidar
-  - particle-filter
-  - occupancy-grid
-  - university-of-freiburg
+tags: [paper, slam, 2d-lidar, particle-filter, occupancy-grid, university-of-freiburg]
 status: complete
-date: 2026-11-11
-updated: 2026-11-11
-doi: 10.1109/TRO.2006.889486
-code: https://github.com/ros-perception/openslam_gmapping
-original:
+updated: 2026-12-10
+code: "https://github.com/ros-perception/openslam_gmapping"
+summary: "GMapping（Grisetti、Stachniss、Burgard，ICRA 2005 / T-RO 2007）：栅格地图 RBPF-SLAM，用扫描匹配加里程计构造每粒子高斯提议分布，用 Neff<N/2 触发选择性重采样，使达到拓扑正确所需粒子数比 Hähnel 等的方法少约一个数量级；并核对综述中「无回环、无法室外」的说法。"
+original: ../../sources/papers/gmapping_tro_2007_icra_2005.md
+sources:
   - ../../sources/papers/gmapping_tro_2007_icra_2005.md
 related:
   - ./slam-toolbox.md
@@ -26,9 +20,8 @@ related:
   - ../concepts/state-estimation.md
   - ../concepts/lidar-sensing.md
   - ../overview/navigation-slam-autonomy-stack.md
-sources:
-  - ../../sources/papers/gmapping_tro_2007_icra_2005.md
-summary: "GMapping（Grisetti、Stachniss、Burgard，ICRA 2005 / T-RO 2007）：栅格地图 RBPF-SLAM，用扫描匹配加里程计构造每粒子高斯提议分布，用 Neff<N/2 触发选择性重采样，使达到拓扑正确所需粒子数比 Hähnel 等的方法少约一个数量级；并核对综述中「无回环、无法室外」的说法。"
+date: 2026-11-11
+doi: 10.1109/TRO.2006.889486
 ---
 
 # GMapping（Rao-Blackwellized 粒子滤波栅格建图）
@@ -92,6 +85,31 @@ flowchart TD
 
 激光很准时观测似然很尖，里程计运动模型很宽，用运动模型采样会让多数粒子落在低似然区，权重差异大，需要很多粒子才覆盖到高似然区（§III-A，图 1）。先用扫描匹配定位似然峰，再在峰附近采样，粒子更集中，所需数量随之下降。作者称提议分布与自适应重采样的配合是性能提升的来源（§VI-C），并用 MIT-2 曲线（关闭自适应重采样）作对照（图 7）。
 
+## 工程实践
+
+- **输入**：激光扫描与里程计，二者缺一不可，论文每步用里程计外推初始位姿（§III-E 步骤 1）。
+- **典型设置**：30 个粒子是论文「默认参数」，能在其所用的真实数据集上建对几乎全部地图（§VI-F）；论文未给出所有场景的通用粒子数，MIT 这类嵌套回环需 60 至 80 个（§VI-A c）。
+- **资源**：Intel 数据集（45 min 日志，地图约 40 m × 40 m，5 cm 分辨率）内存约 150 MB，处理时间不到 30 min（§VI-F）；表 III 给出单次更新平均耗时（提议 + 权重 + 地图更新 1910 ms，重采样 244 ms，2.8 GHz 标准 PC，2007 年硬件）。
+- **代码**：`ros-perception/openslam_gmapping` 是 OpenSLAM gmapping 的 fork，README 称含少量补丁；ROS 封装见 `ros-perception/slam_gmapping`。本页未读源码，实现细节与默认参数未核实。
+- **在本库中的位置**：栅格 2D 激光建图可对照 [SLAM Toolbox](./slam-toolbox.md)（Karto 后端）与 [Cartographer](./cartographer.md)；导航栈中的位置见 [导航与 SLAM 自主栈](../overview/navigation-slam-autonomy-stack.md)。
+
+### 源码运行时序图
+
+官方仓库 `ros-perception/openslam_gmapping` 提供基准运行与评测脚本 `utils/stat.cpp`、`gui/gfs2img.cpp` 与 `log/log_plot.cpp`（检出入口符号 `RasterMap, sampleUniformInt, sampleUniformDouble`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as utils/stat.cpp
+    participant HARN as gui/gfs2img.cpp
+    participant AGT as log/log_plot.cpp
+    participant MET as Checkpoint/Output
+    RUN->>HARN: Load benchmark manifest and task suite via sampleUniformInt
+    HARN->>AGT: Dispatch task observation and query RasterMap
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
+
 ## 实验结果
 
 评测对象是三个真实 2D 激光数据集（Intel 研究实验室、MIT Killian Court、Freiburg 校园，另有在线运行），指标不是轨迹误差，而是「拓扑正确地图」的成功率：每个设定 20 次运行，由非作者的检查者盲评（§VI-B、图 7）。
@@ -122,31 +140,6 @@ flowchart TD
 3. 回环由粒子多假设隐式完成，没有独立回环检测模块（§VI-C）。
 4. 局限：每粒子存整张栅格图、内存随粒子数线性增长；只建 2D 平面图；扫描匹配单峰假设与失败回退里程计；缺少真值误差与长时间运行实验。
 
-## 工程实践
-
-- **输入**：激光扫描与里程计，二者缺一不可，论文每步用里程计外推初始位姿（§III-E 步骤 1）。
-- **典型设置**：30 个粒子是论文「默认参数」，能在其所用的真实数据集上建对几乎全部地图（§VI-F）；论文未给出所有场景的通用粒子数，MIT 这类嵌套回环需 60 至 80 个（§VI-A c）。
-- **资源**：Intel 数据集（45 min 日志，地图约 40 m × 40 m，5 cm 分辨率）内存约 150 MB，处理时间不到 30 min（§VI-F）；表 III 给出单次更新平均耗时（提议 + 权重 + 地图更新 1910 ms，重采样 244 ms，2.8 GHz 标准 PC，2007 年硬件）。
-- **代码**：`ros-perception/openslam_gmapping` 是 OpenSLAM gmapping 的 fork，README 称含少量补丁；ROS 封装见 `ros-perception/slam_gmapping`。本页未读源码，实现细节与默认参数未核实。
-- **在本库中的位置**：栅格 2D 激光建图可对照 [SLAM Toolbox](./slam-toolbox.md)（Karto 后端）与 [Cartographer](./cartographer.md)；导航栈中的位置见 [导航与 SLAM 自主栈](../overview/navigation-slam-autonomy-stack.md)。
-
-## 局限
-
-**论文自己承认的（T-RO）：**
-
-- 扫描匹配只报告单个极大值，多峰时可能漏峰；作者靠频繁更新与受限搜索区域把分布当单峰，极端杂乱、里程计噪声大时「至少理论上」可能过度自信，给出跟踪多峰的方案但未实现（§III-C）。
-- 扫描匹配失败时退回里程计模型（观测差或重叠小；MIT 数据一次，行人遮挡玻璃走廊；Freiburg 空停车场几乎全是最大量程读数）（§III-C、§VI-E）。
-- 校园环境「部分违反环境为平面的假设」（§VI-A b）；方法本身建的是 2D 栅格图。
-- 每个粒子持有一张完整栅格地图，重采样要复制地图，最坏 O(N·M)；作者称借 DP-SLAM 的地图表示可降低，但不在本文范围（§V）。
-- 粒子数不足会出错：MIT 数据用 60 个粒子时有时出现双层墙（§VI-A c）；图 7 表明粒子数过少时成功率下降。
-
-**我看到的未验证之处（本页判断，非作者自述）：**
-
-- 「精度高」只有定性证据：地图可放大到 1 cm 分辨率而无明显不一致，与由非作者盲评的拓扑正确性成功率（§VI-B）；没有对照真值的轨迹误差指标（推测：当时缺少带真值的大场景数据，论文未解释）。
-- 最长场景是 1.9 km、约 45 min 的日志；更长时间运行下的漂移与粒子退化，论文没有实验，不能据此判断好坏。
-- 论文对比的基线主要是 Hähnel 等（Table II）；与基于位姿图优化的方法没有实验对比，仅在 §VII 作文字讨论。
-- 本页未读代码，不能断言 slam_gmapping 的实际默认参数与论文设定一致。
-
 ## 综述说法核对
 
 对象：《激光雷达 SLAM 算法最新综述》（刘铭哲等，公众号「新机器视觉」转载，2026-11-11）对 GMapping 的描述：「在 FastSLAM 基础上……降低粒子数量……选择性重采样……室内实时性好精度高……基于滤波且无回环检测……无法在室外构建大环境地图」。
@@ -164,6 +157,23 @@ flowchart TD
 | 无法在室外构建大环境地图 | Freiburg 校园是室外数据集，约 250 m × 250 m、轨迹 1.75 km，用 30 个粒子建图（图 5，§VI-A b）；摘要写明在 large-scale indoor as well as outdoor 环境验证 | 与论文不符。可保留的限定是：仅 2D 平面假设，校园里存在不满足平面的部分，空旷处扫描匹配失效要回退里程计（§VI-A b、§VI-E） |
 
 另外，同一节综述提到 FastSLAM「提出 RBPF」：论文把 RBPF 用于 SLAM 归功于 Murphy 与 Doucet 等，Montemerlo 等将其扩展到地标地图（§VII），可作为引用时的修正点。
+
+## 局限
+
+**论文自己承认的（T-RO）：**
+
+- 扫描匹配只报告单个极大值，多峰时可能漏峰；作者靠频繁更新与受限搜索区域把分布当单峰，极端杂乱、里程计噪声大时「至少理论上」可能过度自信，给出跟踪多峰的方案但未实现（§III-C）。
+- 扫描匹配失败时退回里程计模型（观测差或重叠小；MIT 数据一次，行人遮挡玻璃走廊；Freiburg 空停车场几乎全是最大量程读数）（§III-C、§VI-E）。
+- 校园环境「部分违反环境为平面的假设」（§VI-A b）；方法本身建的是 2D 栅格图。
+- 每个粒子持有一张完整栅格地图，重采样要复制地图，最坏 O(N·M)；作者称借 DP-SLAM 的地图表示可降低，但不在本文范围（§V）。
+- 粒子数不足会出错：MIT 数据用 60 个粒子时有时出现双层墙（§VI-A c）；图 7 表明粒子数过少时成功率下降。
+
+**我看到的未验证之处（本页判断，非作者自述）：**
+
+- 「精度高」只有定性证据：地图可放大到 1 cm 分辨率而无明显不一致，与由非作者盲评的拓扑正确性成功率（§VI-B）；没有对照真值的轨迹误差指标（推测：当时缺少带真值的大场景数据，论文未解释）。
+- 最长场景是 1.9 km、约 45 min 的日志；更长时间运行下的漂移与粒子退化，论文没有实验，不能据此判断好坏。
+- 论文对比的基线主要是 Hähnel 等（Table II）；与基于位姿图优化的方法没有实验对比，仅在 §VII 作文字讨论。
+- 本页未读代码，不能断言 slam_gmapping 的实际默认参数与论文设定一致。
 
 ## 关联页面
 

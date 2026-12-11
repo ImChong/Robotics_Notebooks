@@ -1,16 +1,14 @@
 ---
 type: entity
 project_id: glam-grounded-latent-action-world-models
-tags:
-  - paper
-  - world-model
-  - latent-action
-  - imitation-learning
-  - manipulation
-  - oxford
+tags: [paper, world-model, latent-action, imitation-learning, manipulation, oxford]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2606.21672"
+summary: "GLAM（arXiv:2606.21672，牛津大学）：用一对共享连续潜动作的生成模型（IDM 后验与动作编码器后验，非对称 KL 对齐）统一带标签目标数据与无动作标签辅助数据，再以潜动作监督 MIP 行为克隆；实验为仿真 UMI 夹爪辅助数据加 5 个任务，非人类视频。"
+original: ../../sources/papers/glam-grounded-latent-action-world-models_arxiv_2606_21672.md
+sources:
+  - ../../sources/papers/glam-grounded-latent-action-world-models_arxiv_2606_21672.md
 related:
   - ../methods/imitation-learning.md
   - ../methods/behavior-cloning.md
@@ -21,10 +19,6 @@ related:
   - ../entities/paper-rcl-2505-04999-clam-continuous-latent-action-models-for-robot-l.md
   - ../entities/paper-shenlan-wm-03-lapa.md
   - ../entities/paper-umi-wm.md
-sources:
-  - ../../sources/papers/glam-grounded-latent-action-world-models_arxiv_2606_21672.md
-original: ../../sources/papers/glam-grounded-latent-action-world-models_arxiv_2606_21672.md
-summary: "GLAM（arXiv:2606.21672，牛津大学）：用一对共享连续潜动作的生成模型（IDM 后验与动作编码器后验，非对称 KL 对齐）统一带标签目标数据与无动作标签辅助数据，再以潜动作监督 MIP 行为克隆；实验为仿真 UMI 夹爪辅助数据加 5 个任务，非人类视频。"
 ---
 
 # GLAM：基于落地潜动作世界模型的异质示范模仿学习（arXiv:2606.21672）
@@ -85,6 +79,23 @@ flowchart TD
 - **模块规模：** 视觉编码器 4 层卷积，IDM 与动作编码器 5 层 ResMLP/256，MIP 策略 10 层 MLP/256（表 2），整体很小，不依赖大规模预训练。
 - **评测：** 真机每任务 20 次，Wilson 95% 区间；仿真 3 个训练种子各 50 次试验，误差条为跨种子标准差（图 3）。
 - 代码：论文称在项目页 <https://viccccciv.github.io/glam/> 提供，本次未访问，故 frontmatter 不写 `code:`。
+
+### 源码运行时序图
+
+官方仓库 `ViccccciV/GLAM_Code` 提供仿真训练与策略运行入口 `sim_eval/run_inference.sh`、`sim_eval/inference_mujoco.py` 与模块 `sim_eval/run_eval.sh`（检出类/函数 `set_seed, get_run_name, save_ckpt`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as sim_eval/run_inference.sh
+    participant ENV as sim_eval/inference_mujoco.py
+    participant POL as sim_eval/run_eval.sh
+    participant SIM as torch
+    CLI->>ENV: Parse args & initialize environment via set_seed
+    ENV->>SIM: Step physics & sample observations/rewards
+    SIM-->>POL: Feed proprioception / visual observation tensor
+    POL->>ENV: Compute action via get_run_name and log rollout/checkpoint
+```
 
 ## 评测证据与清单说法的对比核对
 

@@ -1,18 +1,18 @@
 ---
-
 type: entity
 tags: [paper, motion-cerebellum-survey, humanoid, motion-control, tufts]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2606.10288"
 summary: "底座：模型辅助稀疏落脚控制。student 输入是 32×24 深度图、5 步本体感觉历史和速度指令（teacher 另有特权参考轨迹与高度图；依据 arXiv:2606.10288 v1/v2 §4.3、§5，两版一致）；实现上用模型辅助强化学习指导足端放置和身体运动，让策略在复杂地形上减少盲目探索；它把模型知识放进感知落脚控制。"
-related:
-  - ../overview/humanoid-motion-cerebellum-technology-map.md
-  - ../overview/motion-cerebellum-category-01-locomotion-base.md
+original: ../../sources/papers/motion_cerebellum_survey_04_march.md
 sources:
   - ../../sources/papers/motion_cerebellum_survey_04_march.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md
   - ../../sources/papers/motion_cerebellum_64_catalog.md
+related:
+  - ../overview/humanoid-motion-cerebellum-technology-map.md
+  - ../overview/motion-cerebellum-category-01-locomotion-base.md
 ---
 
 # MARCH
@@ -61,15 +61,6 @@ flowchart LR
 
 图依据：论文 §4 Methodology / Fig.2
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 04/64 |
-| 分组 | A 走路底座 |
-| 机构 | 塔夫茨大学 |
-| 论文/项目 | https://arxiv.org/abs/2606.10288（v1 2026-06-09；v2 2026-10-13，student 输入定义两版一致） |
-
 ## 核心机制（归纳）
 
 ### 1）策展导读要点
@@ -80,6 +71,21 @@ flowchart LR
 
 机构：塔夫茨大学
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 04/64 |
+| 分组 | A 走路底座 |
+| 机构 | 塔夫茨大学 |
+| 论文/项目 | https://arxiv.org/abs/2606.10288（v1 2026-06-09；v2 2026-10-13，student 输入定义两版一致） |
+
 ## 结论
 
 **MARCH 的赌注是「模型知识可以替 RL 省掉盲目探索」：在稀疏落脚目标下用模型预测信息指导足端放置，而不是让策略在复杂地形上硬试。**
@@ -88,21 +94,25 @@ flowchart LR
 - 适用边界是 **A 走路底座** 这一层的落脚控制，属身体层问题，不替代上层任务规划。
 - 本页在策展编译基础上做机制归纳，量化 benchmark、消融与实机指标以 [原文（arXiv:2606.10288）](https://arxiv.org/abs/2606.10288) 为准。
 
-## 常见误区
-
-1. 运动小脑条目解决 **身体层** 问题，不替代 VLA/世界模型的任务规划。
-
 ## 实验与评测
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
+
+## 与其他工作对比
+
+- 与 [humanoid-motion-cerebellum-technology-map](../overview/humanoid-motion-cerebellum-technology-map.md)、[motion-cerebellum-category-01-locomotion-base](../overview/motion-cerebellum-category-01-locomotion-base.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 常见误区与局限
+
+1. 运动小脑条目解决 **身体层** 问题，不替代 VLA/世界模型的任务规划。
 
 ## 关联页面
 
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
 - [强化学习](../methods/reinforcement-learning.md) — 延伸阅读，了解基于奖励的策略训练。
 
-## 与其他页面的关系
+## 关联页面
 
 - 技术地图：[humanoid-motion-cerebellum-technology-map.md](../overview/humanoid-motion-cerebellum-technology-map.md)
 - 分类 hub：[motion-cerebellum-category-01-locomotion-base.md](../overview/motion-cerebellum-category-01-locomotion-base.md)

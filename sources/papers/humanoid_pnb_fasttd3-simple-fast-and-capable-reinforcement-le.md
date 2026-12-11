@@ -1,4 +1,6 @@
 # FastTD3: Simple, Fast, and Capable Reinforcement Learning for Humanoid Control
+- **核对范围：** 已提取并核对 arXiv:2505.22642 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 > 来源归档（ingest · Robot Learning Paper Notebooks progress 待深读）
 

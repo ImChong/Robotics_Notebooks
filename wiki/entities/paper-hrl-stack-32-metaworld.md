@@ -1,19 +1,19 @@
 ---
-
 type: entity
 tags: [paper, humanoid, rl, motion-control, body-system-stack, bjut, fudan, tsinghua]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-10
 arxiv: "2601.17507"
 venue: "arXiv"
 summary: "MetaWorld 是一个 hierarchical world model。它把系统分成三层：semantic layer、skill transfer layer、physical layer。"
-related:
-  - ../overview/humanoid-rl-motion-control-body-system-stack.md
-  - ../overview/humanoid-amp-motion-prior-survey.md
+original: ../../sources/papers/humanoid_rl_stack_32_metaworld_skill_transfer_and_composition_in_a_hi.md
 sources:
   - ../../sources/papers/humanoid_rl_stack_32_metaworld_skill_transfer_and_composition_in_a_hi.md
   - ../../sources/papers/humanoid_rl_stack_42_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_rl_motion_survey.md
+related:
+  - ../overview/humanoid-rl-motion-control-body-system-stack.md
+  - ../overview/humanoid-amp-motion-prior-survey.md
 ---
 
 # MetaWorld
@@ -55,16 +55,6 @@ flowchart TD
 
 图依据：论文 §3.1–3.4 / Fig. 2
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 32/42 |
-| 系统栈层 | 04 视觉闭环 · 任务接口 · 世界模型 |
-| 机构 | 北京工业大学；复旦大学；清华大学 |
-| 出处 | arXiv |
-| 链接 | <https://arxiv.org/abs/2601.17507> |
-
 ## 核心机制（归纳）
 
 ### 1）策展导读要点
@@ -83,6 +73,22 @@ MetaWorld 是一个 hierarchical world model。它把系统分成三层：semant
 
 我的判断**未来不会是纯端到端或纯模块化的二选一，更可能是“可学习的模块化”：每一层都学习，但接口保持清楚。**
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 32/42 |
+| 系统栈层 | 04 视觉闭环 · 任务接口 · 世界模型 |
+| 机构 | 北京工业大学；复旦大学；清华大学 |
+| 出处 | arXiv |
+| 链接 | <https://arxiv.org/abs/2601.17507> |
+
 ## 结论
 
 **MetaWorld 的价值不在某个模块，而在于给出一种「可学习的模块化」样本：三层各自学习，但层间接口保持清楚。**
@@ -92,16 +98,20 @@ MetaWorld 是一个 hierarchical world model。它把系统分成三层：semant
 - 它在系统栈里的位置是 **04 视觉闭环 · 任务接口 · 世界模型**，代表与 SENTINEL 不同的一条路线，可作为「端到端 vs 模块化」之外的第三种参照。
 - 需要警惕的是层级错位：世界模型 / 任务接口解决的是 **接口与预测**，不自动替代已封装的底层 WBC 能力。
 
-## 常见误区
-
-1. VLA/世界模型条目解决 **接口与预测**，不自动替代已封装的底层 WBC 能力。
-
 ## 实验与评测
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [humanoid-rl-motion-control-body-system-stack](../overview/humanoid-rl-motion-control-body-system-stack.md)、[humanoid-amp-motion-prior-survey](../overview/humanoid-amp-motion-prior-survey.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 常见误区与局限
+
+1. VLA/世界模型条目解决 **接口与预测**，不自动替代已封装的底层 WBC 能力。
+
+## 关联页面
 
 - 总框架：[humanoid-rl-motion-control-body-system-stack.md](../overview/humanoid-rl-motion-control-body-system-stack.md)
 - AMP 姊妹篇：[humanoid-amp-motion-prior-survey.md](../overview/humanoid-amp-motion-prior-survey.md)

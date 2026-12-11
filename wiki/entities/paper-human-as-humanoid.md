@@ -1,9 +1,27 @@
 ---
 type: entity
-tags: [paper, loco-manip-contact-survey, humanoid, loco-manipulation, ego-exo, vla, imitation-learning, data-pipeline, motion-retargeting, ik, fk, primeu, zgc-embodyai]
+tags:
+  - paper
+  - loco-manip-contact-survey
+  - humanoid
+  - loco-manipulation
+  - ego-exo
+  - vla
+  - imitation-learning
+  - data-pipeline
+  - motion-retargeting
+  - ik
+  - fk
+  - primeu
+  - zgc-embodyai
 status: complete
 updated: 2026-12-10
 venue: "2026 · project preprint"
+summary: "Human-as-Humanoid（ZGC EmbodyAI，2026）以 PrimeU 60-DoF 人形对齐本体把同步 Ego-Exo 人类视频转成控制器对齐动作标签：外视角恢复人体运动，分阶段 IK 生成机器人关节块，PhysDex 用 DS-HKC 可微 FK 保持腕/指尖几何；采集链路约 20 FPS，示范吞吐较遥操作高 4.8–7.2×，支持目标任务无机器人示范的真实高 DoF 操作部署。"
+original: ../../sources/papers/human_as_humanoid_zgc_2026.md
+sources:
+  - ../../sources/papers/human_as_humanoid_zgc_2026.md
+  - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
 related:
   - ../overview/loco-manip-contact-technology-map.md
   - ../overview/loco-manip-contact-category-01-contact-data.md
@@ -13,12 +31,6 @@ related:
   - ../concepts/whole-body-control.md
   - ./paper-humanoidumi.md
   - ./paper-vlk-synthetic-loco-manipulation.md
-sources:
-  - ../../sources/papers/human_as_humanoid_zgc_2026.md
-  - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
-original:
-  - ../../sources/papers/human_as_humanoid_zgc_2026.md
-summary: "Human-as-Humanoid（ZGC EmbodyAI，2026）以 PrimeU 60-DoF 人形对齐本体把同步 Ego-Exo 人类视频转成控制器对齐动作标签：外视角恢复人体运动，分阶段 IK 生成机器人关节块，PhysDex 用 DS-HKC 可微 FK 保持腕/指尖几何；采集链路约 20 FPS，示范吞吐较遥操作高 4.8–7.2×，支持目标任务无机器人示范的真实高 DoF 操作部署。"
 ---
 
 # Human-as-Humanoid
@@ -112,6 +124,21 @@ Human-as-Humanoid 将恢复的人体运动通过 staged IK 映射到 PrimeU：
 
 PhysDex 是 flow-matching DiT 结构的 VLA，条件来自 PhysBrain VLM tokens；其关键监督不是简单逐维动作 L2，而是加入 **DS-HKC**：通过可微 FK 把 60 维关节动作重新投影到腕和指尖任务空间，检查动作是否保持接触几何。项目页的 action-interface diagnostics 显示，human-only tokenizer 在 100 个真实机器人 evaluation windows 上跨域重构误差低，mean normalized MAE 为 **0.0080**，mean EE error 为 **5.34 mm**。
 
+## 工程实践
+
+| 维度 | 记录 |
+|------|------|
+| 平台 | PrimeU 60-DoF 上身人形；头部与腕部 Intel RealSense D435 |
+| 数据 | 同步 ego-exo 人类视频；转换为控制器对齐 60-DoF action chunks |
+| 训练 | PhysDex flow-matching DiT；DS-HKC 可微 FK 监督腕部/指尖几何 |
+| 部署任务 | magic-cube packing、cup stacking、ring toss、water pouring；few-shot 还含 light-bulb installation、temperature sensing |
+| 开源状态 | 截至 2026-07-22，项目页未列官方 GitHub/代码仓库；只提供项目页、视频、摘要与 BibTeX |
+| 源码运行时序图 | **不适用**：没有可运行官方仓库或 README 入口，不能构造代码级运行时序 |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验与评测
 
 | 维度 | 结果 |
@@ -132,17 +159,6 @@ PhysDex 是 flow-matching DiT 结构的 VLA，条件来自 PhysBrain VLM tokens�
 | [HumanoidUMI](./paper-humanoidumi.md) | PICO + UMI gripper robot-free keypoints | 硬件轻量，覆盖腰腿关键点 | 需要定制 gripper 与 SKR/WBC |
 | [VLK](./paper-vlk-synthetic-loco-manipulation.md) | 3DGS 场景合成 VLK tuples | 可自动生成 ego 图像 + 语言 + G1 轨迹 | 标注/合成偏箱体与重建场景 |
 | 真机遥操作 | 机器人内环示范 | 动作最贴近目标机器人 | 采集贵、占用硬件、操作门槛高 |
-
-## 工程实践
-
-| 维度 | 记录 |
-|------|------|
-| 平台 | PrimeU 60-DoF 上身人形；头部与腕部 Intel RealSense D435 |
-| 数据 | 同步 ego-exo 人类视频；转换为控制器对齐 60-DoF action chunks |
-| 训练 | PhysDex flow-matching DiT；DS-HKC 可微 FK 监督腕部/指尖几何 |
-| 部署任务 | magic-cube packing、cup stacking、ring toss、water pouring；few-shot 还含 light-bulb installation、temperature sensing |
-| 开源状态 | 截至 2026-07-22，项目页未列官方 GitHub/代码仓库；只提供项目页、视频、摘要与 BibTeX |
-| 源码运行时序图 | **不适用**：没有可运行官方仓库或 README 入口，不能构造代码级运行时序 |
 
 ## 结论
 

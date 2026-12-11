@@ -2,25 +2,26 @@
 type: entity
 tags: [paper, humanoid, soccer, locomotion, multi-skill, reinforcement-learning]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
 arxiv: "2609.38852"
+summary: "Locomotion-Grounded Humanoid Soccer（arXiv:2609.38852）：以通用行走策略为基础，逐步加入多方向踢球技能并训练技能切换。"
+original: ../../sources/blogs/humanoid_motion_intelligence_day2_locomotion_motion_priors_2026_10_03.md
+sources:
+  - ../../sources/blogs/humanoid_motion_intelligence_day2_locomotion_motion_priors_2026_10_03.md
 related:
   - ../tasks/humanoid-soccer.md
   - ../tasks/humanoid-locomotion.md
   - ./paper-skillx-humanoid-soccer.md
   - ./paper-banana-kick-humanoid-soccer.md
-sources:
-  - ../../sources/blogs/humanoid_motion_intelligence_day2_locomotion_motion_priors_2026_10_03.md
-summary: "Locomotion-Grounded Humanoid Soccer（arXiv:2609.38852）：以通用行走策略为基础，逐步加入多方向踢球技能并训练技能切换。"
 ---
 
 # Locomotion-Grounded Humanoid Soccer：以行走为基础的多方向踢球
 
 **Locomotion-Grounded Humanoid Soccer**（*Task-Gated Reinforcement Learning of a Multi-Directional Kicking Library*，[arXiv:2609.38852](https://arxiv.org/abs/2609.38852)）研究如何让人形在行走与踢球间切换，并保留不同方向的踢球能力。
 
-## 一句话理解
+## 一句话定义
 
-先训练可响应速度命令的行走策略，再把多个踢球技能接入同一可控运动状态。
+**Locomotion-Grounded Humanoid Soccer：以行走为基础的多方向踢球**：Locomotion-Grounded Humanoid Soccer（arXiv:2609.38852）：以通用行走策略为基础，逐步加入多方向踢球技能并训练技能切换。
 
 ## 英文缩写速查
 
@@ -28,6 +29,11 @@ summary: "Locomotion-Grounded Humanoid Soccer（arXiv:2609.38852）：以通用�
 |---|---|---|
 | RL | Reinforcement Learning | 强化学习 |
 | G1 | Unitree G1 | 人形机器人平台 |
+
+## 为什么重要
+
+- **研究与工程定位：** Locomotion-Grounded Humanoid Soccer（arXiv:2609.38852）：以通用行走策略为基础，逐步加入多方向踢球技能并训练技能切换。
+- **知识网络作用：** 补充同类方法、系统边界与选型证据，支撑下游控制器或系统集成设计。
 
 ## 流程总览
 
@@ -49,6 +55,16 @@ flowchart TD
     N5 --> N3
 ```
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 一句话理解
+
+先训练可响应速度命令的行走策略，再把多个踢球技能接入同一可控运动状态。
+
 ## 方法要点
 
 - 以通用命令条件行走策略作为运动底座。
@@ -59,11 +75,6 @@ flowchart TD
 
 - [SkillX](./paper-skillx-humanoid-soccer.md)研究停球、盘带和射门的统一策略及技能交接。
 - [Banana Kick](./paper-banana-kick-humanoid-soccer.md)针对脚球接触与弧线球奖励优化。
-
-## 参考来源
-
-- [arXiv:2609.38852](https://arxiv.org/abs/2609.38852)
-- [Day 2 文章来源索引](../../sources/blogs/humanoid_motion_intelligence_day2_locomotion_motion_priors_2026_10_03.md)
 
 ## 评测
 
@@ -77,6 +88,10 @@ Day 2 来源给出的静止球测试中，Noetix E1 前向、侧向、后向成�
 
 该工作用可命令行走作为技能组合底座，研究多方向踢球与动作交接。
 
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [Hierarchical Reinforcement Learning（分层强化学习，HRL）](../methods/hierarchical-reinforcement-learning.md) — 行走底座、踢球技能和任务门控可按分层接口理解，需区分单技能表现与切换后的足球任务效果。
@@ -84,3 +99,14 @@ Day 2 来源给出的静止球测试中，Noetix E1 前向、侧向、后向成�
 - [humanoid-soccer](../tasks/humanoid-soccer.md)
 - [paper-skillx-humanoid-soccer](./paper-skillx-humanoid-soccer.md)
 - [paper-banana-kick-humanoid-soccer](./paper-banana-kick-humanoid-soccer.md)
+
+## 参考来源
+
+- [arXiv:2609.38852](https://arxiv.org/abs/2609.38852)
+- [Day 2 文章来源索引](../../sources/blogs/humanoid_motion_intelligence_day2_locomotion_motion_priors_2026_10_03.md)
+
+## 继续阅读
+
+- [humanoid-soccer](../tasks/humanoid-soccer.md)
+- [humanoid-locomotion](../tasks/humanoid-locomotion.md)
+- [paper-skillx-humanoid-soccer](./paper-skillx-humanoid-soccer.md)

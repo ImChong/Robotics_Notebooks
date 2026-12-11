@@ -2,16 +2,16 @@
 type: entity
 tags: [paper, multi-robot, navigation, sim2real]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2609.14567"
-
-related:
-  - ../overview/embodied-resources-10-papers-technology-map.md
-  - ../tasks/manipulation.md
+summary: "FMAPPO（arXiv:2609.14567）：2D LiDAR + 任务状态去中心化 MAPPO；仿真 +106% 交付；真机暴露频率/通信 sim-to-real 差。"
+original: ../../sources/papers/fmappo_arxiv_2609_14567.md
 sources:
   - ../../sources/papers/fmappo_arxiv_2609_14567.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_resources_effvla_2026-09-15.md
-summary: "FMAPPO（arXiv:2609.14567）：2D LiDAR + 任务状态去中心化 MAPPO；仿真 +106% 交付；真机暴露频率/通信 sim-to-real 差。"
+related:
+  - ../overview/embodied-resources-10-papers-technology-map.md
+  - ../tasks/manipulation.md
 ---
 
 # FMAPPO：工厂多机任务分配与导航
@@ -71,6 +71,17 @@ flowchart TD
 
 **读法：** 论文做的是 **工程可用性** 论证而非算法新颖性论证——所以「机械臂关闭」「频率敏感性」这两条限定条件，和成功率数字同样重要。
 
+## 工程实践
+
+| 项 | 内容 |
+|----|------|
+| 开源 | **待发布** |
+| 复现 | 若有官方仓库，从 README 环境 → 数据 → 训练/评测顺序推进 |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验与评测
 
 ### 仿真对照（vs MAPPO / SMAPPO，论文报告 effect size 大）
@@ -111,13 +122,6 @@ flowchart TD
 1. 先核对项目页与仓库是否已更新（尤其待发布项）。
 2. 读数时区分仿真主结果与真机/feasibility 子集。
 3. 交叉对比同盘点内相关工作，避免孤立引用单点数字。
-
-## 工程实践
-
-| 项 | 内容 |
-|----|------|
-| 开源 | **待发布** |
-| 复现 | 若有官方仓库，从 README 环境 → 数据 → 训练/评测顺序推进 |
 
 ## 局限与风险
 

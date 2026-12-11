@@ -1,27 +1,18 @@
 ---
 type: entity
-tags:
-  - paper
-  - neuromorphic-computing
-  - hybrid-ann-snn
-  - spiking-neural-network
-  - robot-chip
-  - multi-task-robot
-  - low-power
-  - tsinghua
-  - science-robotics
-  - edge-computing
+tags: [paper, neuromorphic-computing, hybrid-ann-snn, spiking-neural-network, robot-chip, multi-task-robot, low-power, tsinghua, science-robotics, edge-computing]
 status: complete
-updated: 2026-09-15
-doi: "10.1126/scirobotics.abk2948"
+updated: 2026-12-10
 venue: "Science Robotics 2022"
-related:
-  - ../tasks/locomotion.md
-  - ./paper-neurogpr-brain-inspired-place-recognition.md
+summary: "Science Robotics 2022：清华施路平团队发布 TianjicX 神经形态芯片，以时空弹性架构在单芯片上融合 ANN 与 SNN，使轮式机器人在低功耗条件下同时完成目标跟踪、障碍物避让、语音识别三项任务。"
+original: ../../sources/blogs/wechat_shenlan_scirobotics_china_top3_2026-07-02.md
 sources:
   - ../../sources/blogs/wechat_shenlan_scirobotics_china_top3_2026-07-02.md
   - ../../sources/papers/tianjicx_neuromorphic_scirobotics_2022.md
-summary: "Science Robotics 2022：清华施路平团队发布 TianjicX 神经形态芯片，以时空弹性架构在单芯片上融合 ANN 与 SNN，使轮式机器人在低功耗条件下同时完成目标跟踪、障碍物避让、语音识别三项任务。"
+related:
+  - ../tasks/locomotion.md
+  - ./paper-neurogpr-brain-inspired-place-recognition.md
+doi: 10.1126/scirobotics.abk2948
 ---
 
 # TianjicX：面向多任务机器人的时空弹性神经形态芯片
@@ -50,6 +41,23 @@ summary: "Science Robotics 2022：清华施路平团队发布 TianjicX 神经形
 - **机器人实体验证：** 不只是芯片 benchmark，而是**集成到真实轮式机器人上跑通三任务**——目标跟踪（视觉）、避障（距离传感时序）、语音识别（声学）——这是芯片研究与机器人系统研究的重要交叉点。
 - **Tianjic 谱系承接：** 2019 年 Nature 发表的 Tianjic 首次证明 ANN+SNN 可共存于单芯片，TianjicX 进一步引入**时空弹性**使多任务分时/空间动态调度成为可能，为后续 [NeuroGPR](./paper-neurogpr-brain-inspired-place-recognition.md) 等工作奠定基础。
 - **边缘机器人计算范式：** 为受功耗约束的移动机器人提供了比纯 GPU/TPU 更轻量的板载智能计算路径。
+
+## 核心机制（提炼）
+
+| 机制 | 设计 | 作用 |
+|------|------|------|
+| **空间弹性** | 芯片核在 ANN/SNN 模式间动态重配 | 不同任务按需分配计算核数量 |
+| **时间弹性** | 各任务计算时隙比例运行时可调 | 高优先任务获更多时隙，低优先省功耗 |
+| **ANN 核** | 支持卷积、池化、全连接 | 处理视觉跟踪与语音识别精度敏感任务 |
+| **SNN 核** | LIF 脉冲神经元、STDP 学习 | 处理距离传感器时序脉冲，极低脉冲稀疏功耗 |
+| **片上互联** | ANN↔SNN 核间低延迟路由 | 允许 ANN 输出激活 SNN，或 SNN 触发 ANN |
+
+## 工程实践
+
+- **类脑计算研究入口：** 国内研究者可通过清华 CBICR 的合作渠道了解 TianjicX 开发板；商业化产品（寒武纪、燧原等）可作为替代平台对比评估。
+- **SNN 框架替代：** 开源 SNN 框架推荐 SpikingJelly（北京大学）、Norse（PyTorch 生态）；训练后可映射至 FPGA 原型验证混合推理效果。
+- **低功耗机器人计算路线：** 若主要目标是降低边缘功耗而非复现 TianjicX，可先评估 Jetson Orin NX（ANN 专用）与 Intel Loihi 2（SNN 专用）的混合部署方案。
+- **ANN+SNN 混合设计原则：** 将**高精度、低频决策**任务（如目标识别）分配给 ANN 核；将**高频、时序响应**任务（如传感器脉冲处理）分配给 SNN 核——TianjicX 的核心分工思路。
 
 ## 芯片架构总览
 
@@ -81,16 +89,6 @@ flowchart TB
     scheduler --> t1 & t2 & t3
   end
 ```
-
-## 核心机制（提炼）
-
-| 机制 | 设计 | 作用 |
-|------|------|------|
-| **空间弹性** | 芯片核在 ANN/SNN 模式间动态重配 | 不同任务按需分配计算核数量 |
-| **时间弹性** | 各任务计算时隙比例运行时可调 | 高优先任务获更多时隙，低优先省功耗 |
-| **ANN 核** | 支持卷积、池化、全连接 | 处理视觉跟踪与语音识别精度敏感任务 |
-| **SNN 核** | LIF 脉冲神经元、STDP 学习 | 处理距离传感器时序脉冲，极低脉冲稀疏功耗 |
-| **片上互联** | ANN↔SNN 核间低延迟路由 | 允许 ANN 输出激活 SNN，或 SNN 触发 ANN |
 
 ## Tianjic 系谱对比
 
@@ -126,12 +124,12 @@ flowchart TB
 - **SNN 训练难度：** SNN 梯度不连续，STBP（时空反向传播）等代理梯度方法精度仍有差距；多任务端到端训练复杂度高。
 - **源码运行时序图：** 不适用（无公开可运行代码）。
 
-## 工程实践
+## 关联页面
 
-- **类脑计算研究入口：** 国内研究者可通过清华 CBICR 的合作渠道了解 TianjicX 开发板；商业化产品（寒武纪、燧原等）可作为替代平台对比评估。
-- **SNN 框架替代：** 开源 SNN 框架推荐 SpikingJelly（北京大学）、Norse（PyTorch 生态）；训练后可映射至 FPGA 原型验证混合推理效果。
-- **低功耗机器人计算路线：** 若主要目标是降低边缘功耗而非复现 TianjicX，可先评估 Jetson Orin NX（ANN 专用）与 Intel Loihi 2（SNN 专用）的混合部署方案。
-- **ANN+SNN 混合设计原则：** 将**高精度、低频决策**任务（如目标识别）分配给 ANN 核；将**高频、时序响应**任务（如传感器脉冲处理）分配给 SNN 核——TianjicX 的核心分工思路。
+- [NeuroGPR：脑启发多模态混合神经网络位置识别](./paper-neurogpr-brain-inspired-place-recognition.md)
+- [Locomotion 任务页](../tasks/locomotion.md)
+
+- [机器人控制系统架构](../methods/robot-control-architecture.md)：对照相关方法与适用场景。
 
 ## 参考来源
 
@@ -139,13 +137,6 @@ flowchart TB
 - [TianjicX 神经形态芯片论文归档（Science Robotics 2022）](../../sources/papers/tianjicx_neuromorphic_scirobotics_2022.md)
 - Shi Luping et al., *Neuromorphic computing chip with spatiotemporal elasticity for multi-intelligent-tasking robots*, [Science Robotics 2022](https://doi.org/10.1126/scirobotics.abk2948)
 - Pei et al., *Towards artificial general intelligence with hybrid Tianjic chip architecture*, Nature 2019（前代 Tianjic）
-
-## 关联页面
-
-- [NeuroGPR：脑启发多模态混合神经网络位置识别](./paper-neurogpr-brain-inspired-place-recognition.md)
-- [Locomotion 任务页](../tasks/locomotion.md)
-
-- [机器人控制系统架构](../methods/robot-control-architecture.md)：对照相关方法与适用场景。
 
 ## 推荐继续阅读
 

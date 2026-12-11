@@ -1,14 +1,13 @@
 ---
 type: entity
 project_id: locoman-humanoid-benchmark
-arxiv: "2612.01678"
-project: https://zhutengjie.github.io/LocoMan_page/
-status: complete
-updated: 2026-12-04
 tags: [paper, humanoid, loco-manipulation, benchmark, dataset, sim2real]
+status: complete
+updated: 2026-12-10
+arxiv: "2612.01678"
+project: "https://zhutengjie.github.io/LocoMan_page/"
 summary: "LocoMan 用仿真全身遥操作构建 121 项 G1 移动操作任务和 14,510 条演示，分别研究能力、控制器兼容、虚实迁移与未见任务。"
-original:
-  - ../../sources/papers/locoman_arxiv_2612_01678.md
+original: ../../sources/papers/locoman_arxiv_2612_01678.md
 sources:
   - ../../sources/papers/locoman_arxiv_2612_01678.md
 related:
@@ -57,6 +56,29 @@ flowchart LR
   K --> U["八项未见任务泛化"]
 ```
 
+## 工程实践
+
+- 先对齐[全身动作跟踪](../methods/whole-body-motion-tracking.md)的坐标系、参考表达与频率，再比较任务终分。保留脚离地时段的参考与执行轨迹，以区分高层没规划抬脚和低层没跟上。
+- 按[人形移动操作任务](../tasks/loco-manipulation.md)分开报完整成功和部分进度。主仿真每任务 20 个随机配置；108 项二元成功，13 项长程任务用完成子目标比例。总体为 121 个任务等权平均，并非 121 项完整成功率。
+- 做[Sim2Real](../methods/sim2real-transfer-workflow.md)时先锁定相机参数、物体物理属性及控制器版本；项目尚无可运行实现，流程图是论文级机制，不是代码运行时序。
+
+### 源码运行时序图
+
+官方仓库 `LocoManBench/LocoMan` 提供仿真训练与策略运行入口 `train/repo/Isaac-GR00T/gr00t/policy/server_client.py`、`eval/sync_eval_mujoco_gr00t/vendor/gr00t/policy/server_client.py` 与模块 `train/repo/Isaac-GR00T/gr00t/eval/run_gr00t_server.py`（检出类/函数 `MsgSerializer, ServerConfig, VideoConfig`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as train/repo/Isaac-GR00T/gr00t/policy/server_clien
+    participant ENV as eval/sync_eval_mujoco_gr00t/vendor/gr00t/policy/
+    participant POL as train/repo/Isaac-GR00T/gr00t/eval/run_gr00t_serv
+    participant SIM as msgpack
+    CLI->>ENV: Parse args & initialize environment via main
+    ENV->>SIM: Step physics & sample observations/rewards
+    SIM-->>POL: Feed proprioception / visual observation tensor
+    POL->>ENV: Compute action via MsgSerializer and log rollout/checkpoint
+```
+
 ## 数据集速查
 
 | 维度 | 内容 |
@@ -66,12 +88,6 @@ flowchart LR
 | 许可证 | 论文的开放许可不覆盖尚未公开的数据包；数据集许可证未核实 |
 | 重定向就绪度 | 论文描述的轨迹已映射到修改版 G1；跨机器人仍需适配，当前无可下载文件验证 |
 
-## 工程实践
-
-- 先对齐[全身动作跟踪](../methods/whole-body-motion-tracking.md)的坐标系、参考表达与频率，再比较任务终分。保留脚离地时段的参考与执行轨迹，以区分高层没规划抬脚和低层没跟上。
-- 按[人形移动操作任务](../tasks/loco-manipulation.md)分开报完整成功和部分进度。主仿真每任务 20 个随机配置；108 项二元成功，13 项长程任务用完成子目标比例。总体为 121 个任务等权平均，并非 121 项完整成功率。
-- 做[Sim2Real](../methods/sim2real-transfer-workflow.md)时先锁定相机参数、物体物理属性及控制器版本；项目尚无可运行实现，流程图是论文级机制，不是代码运行时序。
-
 ## 评测结果与对比
 
 | 对照 | 作者报告 | 如何解读 |
@@ -80,6 +96,10 @@ flowchart LR
 | 表 3–5：改用 ScaleBFM 的分层配置 | WB-WAM 62.95 → 21.32；GR00T N1.7 48.88 → 17.35（%） | 不同的目标表征、监督与低层跟踪组合；不宜外推为控制器通用排名 |
 | 图 7：四项匹配任务的三种策略 | 仿真 53.75%、G1 真机 47.50% | 每策略每任务 10 次真机试验；不是全 121 项真机结论 |
 | 表 6：八项未见任务 | GR00T N1.7 与 WB-WAM 的物体泛化均 40%；最佳组合泛化仅 5% | 物体组含新物体或熟悉物体的新搭配，不能当开放世界泛化 |
+
+## 结论
+
+适合作为 G1 全身移动操作的任务设计和分层接口评估参考。比单看总分更值得复用的是：按能力拆结果，并单独检查计划与执行跟踪误差。
 
 ## 局限与风险
 
@@ -93,10 +113,6 @@ flowchart LR
 - [LocoManiLab](./paper-locomanilab.md)：不同团队、不同基准，不能混用任务和实现。
 - [LocoMan 四足平台（2024）](https://arxiv.org/abs/2403.18197)：同名但不是本论文的数据集。
 - [具身大模型评测基准选型闭环](../overview/hub-embodied-eval-benchmark.md)
-
-## 结论
-
-适合作为 G1 全身移动操作的任务设计和分层接口评估参考。比单看总分更值得复用的是：按能力拆结果，并单独检查计划与执行跟踪误差。
 
 ## 参考来源
 

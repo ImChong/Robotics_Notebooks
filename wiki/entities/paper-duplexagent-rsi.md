@@ -3,16 +3,17 @@ type: entity
 project_id: duplexagent-rsi
 tags: [paper, llm-agents, agent-harness, recursive-self-improvement, full-duplex, voice-agents, cuhk-sz]
 status: complete
-updated: 2026-10-22
+updated: 2026-12-10
 arxiv: "2610.11299"
-project: https://amphionteam.github.io/DuplexAgent-RSI-Demo/
-related:
-  - ../concepts/recursive-self-improvement.md
-  - ./paper-harness2.md
+project: "https://amphionteam.github.io/DuplexAgent-RSI-Demo/"
+summary: "DuplexAgent 将全双工交互模型留在实时通道，用六模块 harness 将复杂任务异步委派给推理与 coding agent；Duplex-Harness-RSI 从有归因的时序对话失败中规划测试、定向改 harness，并通过配对评估和保护集保留修改。模型权重固定，项目页截至 2026-10-22 尚未发布代码。"
+original: ../../sources/papers/duplexagent_rsi_arxiv_2610_11299.md
 sources:
   - ../../sources/papers/duplexagent_rsi_arxiv_2610_11299.md
   - ../../sources/sites/duplexagent-rsi.md
-summary: "DuplexAgent 将全双工交互模型留在实时通道，用六模块 harness 将复杂任务异步委派给推理与 coding agent；Duplex-Harness-RSI 从有归因的时序对话失败中规划测试、定向改 harness，并通过配对评估和保护集保留修改。模型权重固定，项目页截至 2026-10-22 尚未发布代码。"
+related:
+  - ../concepts/recursive-self-improvement.md
+  - ./paper-harness2.md
 ---
 
 # DuplexAgent-RSI：面向全双工语音协作的递归 Harness 改进
@@ -30,16 +31,6 @@ summary: "DuplexAgent 将全双工交互模型留在实时通道，用六模块 
 | TOR | Turn-Taking Overlap Ratio | 用于评估全双工交互时序的重叠率指标 |
 | BFCL | Berkeley Function-Calling Leaderboard | 测量函数调用选择与参数传递的基准 |
 | MMSU | Massive Multitask Spoken Understanding | 测量语音多学科知识理解的基准 |
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| 机构 | 香港中文大学（深圳）（CUHK-Shenzhen）；Amphion Technology（据官方项目页） |
-| 论文 | [DuplexAgent-RSI（arXiv:2610.11299）](https://arxiv.org/abs/2610.11299)，2026-10-08 提交 |
-| 项目页 | [DuplexAgent-RSI Demo](https://amphionteam.github.io/DuplexAgent-RSI-Demo/) |
-| 代码状态 | 官方页面标注 Code coming soon；截至 2026-10-22 未给出代码仓库链接 |
-| 方法边界 | 改进对象是 harness；附件交互模型权重在 RSI 活动中固定 |
 
 ## 为什么重要
 
@@ -78,6 +69,26 @@ flowchart LR
 
 Exam Planner 读取模块归因失败与 repair archive，选择后续测试；Harness Editor 据此提出修改。候选与现有版本进行配对运行，并经过开发集和独立 protection set 检查后才保留。改进环复用服务用户的委派池，但论文实验固定附件交互模型的权重。
 
+## 工程实践
+
+- 若将思路迁移到机器人语音操作，可以把“当前任务 ID、取消/替换语义、后台执行状态、允许播报窗口”作为显式 harness 状态，并在仿真中重放用户中断、迟到结果和上下文缺失等时序用例。
+- 自动保留变更前，需使用与候选搜索隔离的保护测试；否则 harness 可能只适应改进环刚见过的对话模式。
+- **源码运行时序图：不适用。** 官方项目页展示演示视频与方法说明，但截至 2026-10-22 代码标注为 coming soon，尚无可核验的运行入口。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| 机构 | 香港中文大学（深圳）（CUHK-Shenzhen）；Amphion Technology（据官方项目页） |
+| 论文 | [DuplexAgent-RSI（arXiv:2610.11299）](https://arxiv.org/abs/2610.11299)，2026-10-08 提交 |
+| 项目页 | [DuplexAgent-RSI Demo](https://amphionteam.github.io/DuplexAgent-RSI-Demo/) |
+| 代码状态 | 官方页面标注 Code coming soon；截至 2026-10-22 未给出代码仓库链接 |
+| 方法边界 | 改进对象是 harness；附件交互模型权重在 RSI 活动中固定 |
+
 ## 实验与评测
 
 论文分别在 VoiceChat 和 Qwen-Realtime 附件上开展 harness 改进；两者有独立的初始 harness 和考试序列。VoiceChat 十轮 RSI 的固定核心评分为 85.3，初始版本 g0 为 54.6；相同考试材料的一次性编辑得 57.4，按顺序重放十轮但没有逐轮诊断与修复档案得 61.9。对应地，漏委派率由 30.3% 降至 1.3%，额外委派由 3.9% 升至 6.6%。
@@ -106,12 +117,6 @@ DuplexAgent 主系统评测还报告语音知识、函数调用和交互时序�
 3. 收益存在代价：漏委派显著下降的同时，VoiceChat 额外委派率从 3.9% 升至 6.6%，需要同时监测不必要调用和任务控制错误。
 4. 主系统指标提升包含委派模型与 harness 的共同作用，不能解释为单一 harness 更新的因果效应。
 5. 项目页目前未公开代码，外部研究者尚不能复现其完整 simulator、诊断和版本筛选流程。
-
-## 工程实践
-
-- 若将思路迁移到机器人语音操作，可以把“当前任务 ID、取消/替换语义、后台执行状态、允许播报窗口”作为显式 harness 状态，并在仿真中重放用户中断、迟到结果和上下文缺失等时序用例。
-- 自动保留变更前，需使用与候选搜索隔离的保护测试；否则 harness 可能只适应改进环刚见过的对话模式。
-- **源码运行时序图：不适用。** 官方项目页展示演示视频与方法说明，但截至 2026-10-22 代码标注为 coming soon，尚无可核验的运行入口。
 
 ## 局限与风险
 

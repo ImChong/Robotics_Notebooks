@@ -2,8 +2,12 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, humanoid, manipulation, tactile, dataset, deformable-object, contact-rich, gist, unitree]
 status: complete
-updated: 2026-09-28
+updated: 2026-12-10
 arxiv: "2510.25725"
+summary: "接触丰富操作在机器人学习中越来越重要，但以往机器人学习数据集多聚焦刚体，低估了真实操作中压力条件的多样性。为填补此空白，本文提出一个面向可变形软物体操作的人形视觉-触觉-动作数据集。数据用带灵巧手的人形通过遥操作采集，包含视觉与触觉多模态信号，并覆盖不同压力条件。该工作旨在激励未来研究——开发具备先进优化策略、能有效利用复杂多样触觉信号的模型，而非在摘要中报告具体数值。"
+original: ../../sources/papers/humanoid_pnb_a-humanoid-visual-tactile-action-dataset-for-con.md
+sources:
+  - ../../sources/papers/humanoid_pnb_a-humanoid-visual-tactile-action-dataset-for-con.md
 related:
   - ../overview/paper-notebook-category-06-manipulation.md
   - ../overview/humanoid-paper-notebooks-index.md
@@ -12,9 +16,6 @@ related:
   - ../concepts/visuo-tactile-fusion.md
   - ../methods/action-chunking.md
   - ./paper-notebook-learning-visuotactile-skills-with-two-multifinge.md
-sources:
-  - ../../sources/papers/humanoid_pnb_a-humanoid-visual-tactile-action-dataset-for-con.md
-summary: "接触丰富操作在机器人学习中越来越重要，但以往机器人学习数据集多聚焦刚体，低估了真实操作中压力条件的多样性。为填补此空白，本文提出一个面向可变形软物体操作的人形视觉-触觉-动作数据集。数据用带灵巧手的人形通过遥操作采集，包含视觉与触觉多模态信号，并覆盖不同压力条件。该工作旨在激励未来研究——开发具备先进优化策略、能有效利用复杂多样触觉信号的模型，而非在摘要中报告具体数值。"
 ---
 
 # A Humanoid Visual-Tactile-Action Dataset for Contact-Rich Manipulation
@@ -59,12 +60,6 @@ flowchart TD
 
 图依据：数据采集与基线实验流程图（论文 §III-A Data Collection via Humanoid Teleoperation、§III-B Dataset Statistics and Analysis、§IV-A/B Baseline and Metrics/Results、§IV-C Real-world Deployment、Fig. 1–4）
 
-## 解决什么问题
-
-接触丰富操作的数据缺口： - 现有数据集多为**刚体**，少**可变形软物体**； - **压力条件多样性**被低估； - 缺**人形 + 灵巧手 + 视触觉**的多模态数据。
-
-论文要：构建一个**人形视触觉-动作数据集**，专门覆盖**软物体 + 多压力**的接触丰富操作。
-
 ## 核心机制
 
 1. **人形视觉-触觉-动作数据集**：面向接触丰富操作；
@@ -73,6 +68,18 @@ flowchart TD
 4. **激励触觉模型研究**：推动有效利用复杂触觉信号。
 
 方法拆解（深读笔记小节）：人形 + 灵巧手 + 遥操作采集；视觉 + 触觉多模态；覆盖可变形软物体与多压力条件；目标；🧭 整体流程（mermaid）。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+接触丰富操作的数据缺口： - 现有数据集多为**刚体**，少**可变形软物体**； - **压力条件多样性**被低估； - 缺**人形 + 灵巧手 + 视触觉**的多模态数据。
+
+论文要：构建一个**人形视触觉-动作数据集**，专门覆盖**软物体 + 多压力**的接触丰富操作。
 
 ## 核心信息
 
@@ -88,7 +95,6 @@ flowchart TD
 | 重定向就绪度 | 动作是 Unitree 人形遥操作直接录下的手臂/手指关节量，同构平台（同款人形 + Inspire RH56-DFX 灵巧手）可直接作策略输入；换灵巧手需做手部关节重定向，且每手 1062 点的触觉布局与该手绑定，需重新映射或降维（论文的 42 点稀疏对照即一种降维） |
 
 ## 实验与评测
-
 
 **采集设置**：在 Unitree 人形遥操作流程上扩展多模态记录——头部第一视角相机（848×480）、左侧 1 m 处 RealSense D435 第三视角、手臂与手指关节本体、Inspire RH56-DFX 灵巧手触觉（每手 1062 个传感点，覆盖手指与手掌）；压阻式触觉地毯实时给出压力热图，帮助操作者保持设定的压力档位。
 
@@ -125,7 +131,7 @@ flowchart TD
 - **压力档位依赖人工控制**：操作者看触觉地毯热图维持「强 / 弱」，档位是定性的。
 - **数据未公开**：截至核查日未见下载链接，无法直接复用。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-06-manipulation](../overview/paper-notebook-category-06-manipulation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

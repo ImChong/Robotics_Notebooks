@@ -1,17 +1,18 @@
 ---
 type: entity
 tags: [sim2real, tooling, deployment, hmi-opensource-table, repo, linux-foundation]
-status: draft
-updated: 2026-11-18
+status: complete
+updated: 2026-12-10
 summary: "LocoMuJoCo：面向运动模仿统一十二种人形与四足模型、每种人形两万余动作样本以及MuJoCo、MJX和MuJoCo Warp后端，并集成PPO、GAIL、AMP与DeepMimic，便于做跨本体算法比较。"
+original: ../../sources/repos/humanoid-motion-intelligence.md
+sources:
+  - ../../sources/repos/loco-mujoco.md
+  - ../../sources/repos/humanoid-motion-intelligence.md
 related:
   - ../concepts/sim2real.md
   - ../entities/isaac-lab.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/hmi-opensource-projects-coverage.md
-sources:
-  - ../../sources/repos/loco-mujoco.md
-  - ../../sources/repos/humanoid-motion-intelligence.md
 ---
 
 # LocoMuJoCo
@@ -62,6 +63,20 @@ flowchart LR
 ```
 
 具体模块边界以官方文档为准；本页不替代 README。
+
+## 工程实践
+
+1. **先核入口类型**：若是 GitHub/Gitee 仓库，从 README 的安装、训练与部署章节入手；若是项目页/论文，先确认是否已挂代码或权重。
+2. **对齐本体与接口**：人形项目需核对关节顺序、控制频率、观测契约与仿真后端（Isaac / MuJoCo 等）是否与本机栈一致。
+3. **按主表定位做消融**：主表强调的可分拆实验切口（例如只换重定向约束、只换部署层）应优先验证，避免一上来全链路重训。
+4. **记录开源边界**：若仅有权重、Sim2Sim 或说明文档，不要假设训练管线可复现。
+
+| 检查项 | 建议 |
+|--------|------|
+| 许可与星标时效 | 以官方仓库页面为准 |
+| 支持机器人 / 仿真 | 读 assets 与 task 配置 |
+| 真机入口 | 查找 SDK、ROS、ONNX/JIT 导出说明 |
+
 
 ## 源码运行时序图
 
@@ -116,20 +131,6 @@ sequenceDiagram
         PPO->>PPO: _calculate_gae() -> _update_epoch() / _update_minbatch()
     end
 ```
-
-## 工程实践
-
-1. **先核入口类型**：若是 GitHub/Gitee 仓库，从 README 的安装、训练与部署章节入手；若是项目页/论文，先确认是否已挂代码或权重。
-2. **对齐本体与接口**：人形项目需核对关节顺序、控制频率、观测契约与仿真后端（Isaac / MuJoCo 等）是否与本机栈一致。
-3. **按主表定位做消融**：主表强调的可分拆实验切口（例如只换重定向约束、只换部署层）应优先验证，避免一上来全链路重训。
-4. **记录开源边界**：若仅有权重、Sim2Sim 或说明文档，不要假设训练管线可复现。
-
-| 检查项 | 建议 |
-|--------|------|
-| 许可与星标时效 | 以官方仓库页面为准 |
-| 支持机器人 / 仿真 | 读 assets 与 task 配置 |
-| 真机入口 | 查找 SDK、ROS、ONNX/JIT 导出说明 |
-
 ## 局限与风险
 
 - **主表是策展摘要**：细节、指标与许可以一手来源为准；本页只做知识库节点与导航。

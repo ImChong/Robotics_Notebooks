@@ -1,4 +1,6 @@
 # EATR-Stereo: Embodiment-Aware Token Routing of Paired Stereo Evidence for Humanoid Vision-Language-Action Control（arXiv:2608.17453）
+- **核对范围：** 已提取并核对 arXiv:2608.17453 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 > 来源归档（ingest）
 

@@ -4,18 +4,18 @@ tags: [paper, dexterous-grasping, cross-embodiment, 3dgs, astar, ntu, nus]
 status: complete
 updated: 2026-12-10
 arxiv: "2608.02014"
+summary: "MANGO-Grasp（arXiv:2608.02014，A*STAR/NTU/NUS）：几何板状 3DGS + 形态–运动学手描述子，用马氏场做跨手型接触。见手仿真最高 +8.24 pp，未见 SharpaWave 零样本最高 +16.57 pp，真机 86%。代码宣称出版后开源。"
+original: ../../sources/papers/mango_grasp_arxiv_2608_02014.md
+sources:
+  - ../../sources/papers/mango_grasp_arxiv_2608_02014.md
+  - ../../sources/sites/mango-grasp.md
+  - ../../sources/blogs/wechat_embodied_station_ego2robot_mango_grasp_2026-08-11.md
 related:
   - ../methods/grasp-pose-estimation.md
   - ../methods/uhas-unified-hand-action-space.md
   - ../concepts/dexterous-kinematics.md
   - ./paper-digitcode.md
   - ./all-hands-up.md
-sources:
-  - ../../sources/papers/mango_grasp_arxiv_2608_02014.md
-  - ../../sources/sites/mango-grasp.md
-  - ../../sources/blogs/wechat_embodied_station_ego2robot_mango_grasp_2026-08-11.md
-summary: "MANGO-Grasp（arXiv:2608.02014，A*STAR/NTU/NUS）：几何板状 3DGS + 形态–运动学手描述子，用马氏场做跨手型接触。见手仿真最高 +8.24 pp，未见 SharpaWave 零样本最高 +16.57 pp，真机 86%。代码宣称出版后开源。"
-original: ../../sources/papers/mango_grasp_arxiv_2608_02014.md
 ---
 
 # MANGO-Grasp：几何 3DGS 上的马氏场跨手型抓取
@@ -41,15 +41,6 @@ original: ../../sources/papers/mango_grasp_arxiv_2608_02014.md
 - 一只手一个优化器或一个网络，硬件一换就要重做。
 - 点云交互把接触当成各向同性距离，分不清切向滑动和法向分离。
 - 手描述子若只对齐「长得像」，不管「怎么动」，跨构型会漂。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 新加坡科技研究局资讯通信研究院（A*STAR-I2R）；南洋理工大学（NTU）；新加坡国立大学（NUS） |
-| **见手** | ShadowHand、Allegro、Barrett |
-| **未见手** | SharpaWave（仿真零样本 + 真机） |
-| **开源** | **宣称出版后开源**（截至 2026-08-15） |
 
 ## 核心原理
 
@@ -78,6 +69,19 @@ flowchart LR
 | 何时用 | 多指手型号多、不想为新手重训接触模型 |
 | 物体表示 | 用几何/法向监督，不要用纹理 3DGS 直接当接触基元 |
 | 真机 | 文内零微调上 SharpaWave；光滑小球（苹果 6/10）仍是弱点 |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 新加坡科技研究局资讯通信研究院（A*STAR-I2R）；南洋理工大学（NTU）；新加坡国立大学（NUS） |
+| **见手** | ShadowHand、Allegro、Barrett |
+| **未见手** | SharpaWave（仿真零样本 + 真机） |
+| **开源** | **宣称出版后开源**（截至 2026-08-15） |
 
 ## 实验与评测
 

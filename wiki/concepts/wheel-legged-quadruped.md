@@ -2,7 +2,16 @@
 type: concept
 tags: [wheel-legged, quadruped, locomotion, hybrid, unitree]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
+summary: "轮足四足机器人在四条腿末端集成驱动轮，平地偏滚动效率，崎岖地形仍依赖足式步态；典型如 Unitree Go2W / B2W，仿真可走 robot_lab 或厂商官方 Lab（Deep Robotics rl_training、DDT_Lab）。"
+original: ../../sources/papers/aware_arxiv_2604_23761.md
+sources:
+  - ../../sources/repos/robot_lab.md
+  - ../../sources/repos/rl_training.md
+  - ../../sources/repos/ddt_lab.md
+  - ../../sources/repos/tita_rl.md
+  - ../../sources/papers/mujica_arxiv_2605_13058.md
+  - ../../sources/papers/aware_arxiv_2604_23761.md
 related:
   - ../tasks/hybrid-locomotion.md
   - ../tasks/locomotion.md
@@ -16,14 +25,6 @@ related:
   - ../entities/paper-mujica-wheel-legged-multi-skill.md
   - ../entities/paper-aware-wheeled-legged-reflexive-evasion.md
   - ../entities/paper-locowm.md
-sources:
-  - ../../sources/repos/robot_lab.md
-  - ../../sources/repos/rl_training.md
-  - ../../sources/repos/ddt_lab.md
-  - ../../sources/repos/tita_rl.md
-  - ../../sources/papers/mujica_arxiv_2605_13058.md
-  - ../../sources/papers/aware_arxiv_2604_23761.md
-summary: "轮足四足机器人在四条腿末端集成驱动轮，平地偏滚动效率，崎岖地形仍依赖足式步态；典型如 Unitree Go2W / B2W，仿真可走 robot_lab 或厂商官方 Lab（Deep Robotics rl_training、DDT_Lab）。"
 ---
 
 # 轮足四足机器人（四轮足 / Wheel-Legged Quadruped）
@@ -48,6 +49,20 @@ summary: "轮足四足机器人在四条腿末端集成驱动轮，平地偏滚�
 - **能效与续航**：相比同等尺度下持续高频踏步的纯足式，轮式成分可降低平坦工况能耗。
 - **室内外过渡**：仓储、园区道路等结构化路面追求吞吐量；切入非结构化地带仍希望保留腿式越障能力。
 - **研究与仿真资产**：与纯四足共用大量 URDF / RL locomotion 管线（速度指令跟踪、域随机化），在开源框架里常与「四足」「人形」并列作为独立机型注册。
+
+## 核心机制
+
+轮足四足机器人在四条腿末端集成驱动轮，平地偏滚动效率，崎岖地形仍依赖足式步态；典型如 Unitree Go2W / B2W，仿真可走 robot_lab 或厂商官方 Lab（Deep Robotics rl_training、DDT_Lab）。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 形态要点
 
@@ -89,6 +104,10 @@ flowchart TD
 - **人形轮足（如 X2-N）**：同为轮足混合，但是 **双足 + 上肢** 的可变形构型，任务侧重 loco-manipulation，参见 Hybrid Locomotion 中的代表系统描述。
 - **[轮腿双足 / 双轮足](./wheel-legged-biped.md)**：只有 **两条腿 + 两只驱动轮**（TITA / Flamingo / CJ-003），是倒立摆式平衡，不是本页的四轮足。TITA 的 Isaac Gym 官方训练仓是 [tita_rl](../entities/tita-rl.md)，Isaac Lab 官方仓仍走 [DDT_Lab](../entities/ddt-lab.md)。
 
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [Hybrid Locomotion](../tasks/hybrid-locomotion.md)
@@ -110,3 +129,10 @@ flowchart TD
 - [DDT_Lab](../../sources/repos/ddt_lab.md)
 - [MUJICA（arXiv:2605.13058）](../../sources/papers/mujica_arxiv_2605_13058.md)
 - [AWARE（arXiv:2604.23761）](../../sources/papers/aware_arxiv_2604_23761.md)
+- [tita_rl](../../sources/repos/tita_rl.md)
+
+## 继续阅读
+
+- [hybrid-locomotion](../tasks/hybrid-locomotion.md)
+- [locomotion](../tasks/locomotion.md)
+- [unitree](../entities/unitree.md)

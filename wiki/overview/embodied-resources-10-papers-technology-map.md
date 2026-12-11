@@ -2,7 +2,11 @@
 type: overview
 tags: [overview, survey, embodied-ai, technology-map, vla, world-model, humanoid]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
+summary: "依据具身智能小站 2026-09-15 九篇盘点 + EffVLA 项目页，把近期工作读成潜动作世界模型、物理/VLA 基础模型、跨具身控制、触觉与自动化、多机导航五块拼图。"
+original: ../../sources/blogs/wechat_embodied_station_9_papers_resources_effvla_2026-09-15.md
+sources:
+  - ../../sources/blogs/wechat_embodied_station_9_papers_resources_effvla_2026-09-15.md
 related:
   - ../entities/paper-act-lam.md
   - ../entities/paper-sa-2512-16793-physbrain-human-egocentric-data-as-a-bridge-from.md
@@ -12,18 +16,11 @@ related:
   - ../methods/vla.md
   - ../concepts/world-action-models.md
   - ../tasks/manipulation.md
-sources:
-  - ../../sources/blogs/wechat_embodied_station_9_papers_resources_effvla_2026-09-15.md
-summary: "依据具身智能小站 2026-09-15 九篇盘点 + EffVLA 项目页，把近期工作读成潜动作世界模型、物理/VLA 基础模型、跨具身控制、触觉与自动化、多机导航五块拼图。"
 ---
 
 # 具身资源合集：10 篇论文的阅读坐标
 
 > **本页定位**：为 [具身智能小站 · 资源合集](https://mp.weixin.qq.com/s/lnsitff1SA3xPNj5tDwxPQ)（2026-09-15）及 [EffVLA 项目页](https://mindvla-team.github.io/EFFVLA/) 提供 **按五类问题组织的阅读坐标**；不复述每篇方法细节。
-
-## 一句话观点
-
-**这一批工作的共同点是：把「能否复现」与「指标是否对准控制目标」同时摆上台面——从潜动作、VLA head 设计到跨具身 WBC 与实验室自动化。**
 
 ## 一句话定义
 
@@ -38,12 +35,6 @@ summary: "依据具身智能小站 2026-09-15 九篇盘点 + EffVLA 项目页，
 | LAM | Latent Action Model | 从无标注视频学潜动作 |
 | aSSM | Adiabatic Spectral Submanifold | 软体机器人降阶流形 |
 | MAPPO | Multi-Agent PPO | 多智能体近端策略优化 |
-
-## 为什么单独做这张地图
-
-- 公众号一次列出 9 篇方向迥异的论文；用户另补 **EffVLA** VLA 设计空间研究。
-- **10 篇各有一页**，可逐篇点开核对资源口径与开源状态。
-- 把 10 篇放在一页里横向对照，省去逐篇翻找。
 
 ## 为什么重要
 
@@ -77,6 +68,21 @@ flowchart TB
   SENSE --> GOAL
   SYS --> GOAL
 ```
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+## 一句话观点
+
+**这一批工作的共同点是：把「能否复现」与「指标是否对准控制目标」同时摆上台面——从潜动作、VLA head 设计到跨具身 WBC 与实验室自动化。**
+
+## 为什么单独做这张地图
+
+- 公众号一次列出 9 篇方向迥异的论文；用户另补 **EffVLA** VLA 设计空间研究。
+- **10 篇各有一页**，可逐篇点开核对资源口径与开源状态。
+- 把 10 篇放在一页里横向对照，省去逐篇翻找。
 
 ## 分组索引
 
@@ -114,11 +120,6 @@ flowchart TB
 | 论文 | 节点 | 开源（入库日） |
 |------|------|----------------|
 | aSSMPy | [paper-assmpy-soft-robot-orientation](../entities/paper-assmpy-soft-robot-orientation.md) | 待核实 |
-
-## 工程实践
-
-- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
-- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
 ## 局限与风险
 

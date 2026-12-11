@@ -1,4 +1,6 @@
 # InterMimicGen: Scaling Humanoid Loco-Manipulation through Self-Evolving Motion Imitation
+- **核对范围：** 已提取并核对 arXiv:2610.06850 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 > 来源归档（ingest · arXiv 预印本）
 

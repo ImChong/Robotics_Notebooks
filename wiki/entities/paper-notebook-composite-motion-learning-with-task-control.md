@@ -1,16 +1,17 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
-status: stub
-updated: 2026-11-26
-venue: curated
+status: complete
+updated: 2026-12-10
+venue: "curated"
+summary: "Composite Motion Learning with Task Control（ACM TOG 2023）：通过局部身体解耦多判别器 GAN 模仿、多 Critic + PopArt 多目标 PPO 优化及冻结元策略增量学习，在物理仿真中自动合成复合动作并完成目标导向任务。"
+original: ../../sources/papers/humanoid_pnb_composite-motion-learning-with-task-control.md
+sources:
+  - ../../sources/papers/humanoid_pnb_composite-motion-learning-with-task-control.md
 related:
   - ../overview/paper-notebook-category-13-physics-based-animation.md
   - ../overview/humanoid-paper-notebooks-index.md
   - ./paper-notebook-learning-to-ball.md
-sources:
-  - ../../sources/papers/humanoid_pnb_composite-motion-learning-with-task-control.md
-summary: "Composite Motion Learning with Task Control（ACM TOG 2023）：通过局部身体解耦多判别器 GAN 模仿、多 Critic + PopArt 多目标 PPO 优化及冻结元策略增量学习，在物理仿真中自动合成复合动作并完成目标导向任务。"
 ---
 
 # Composite Motion Learning with Task Control
@@ -39,17 +40,6 @@ summary: "Composite Motion Learning with Task Control（ACM TOG 2023）：通过
 - 本文直接在训练期将全身模仿拆分为**多组局部身体判别器**，并用**多 Critic 独立标准化优势**取代手工调节标量奖励权重，解决了难易目标失衡问题；同时增量学习机制把复杂复合任务（如 `Aiming+Run`）的采样需求降低一个数量级。
 - 该方法在本库中也是[Learning to Ball](./paper-notebook-learning-to-ball.md) 官方实现的方法底座，属于[机器人学习论文笔记总索引](../overview/humanoid-paper-notebooks-index.md)与物理动画分类页的关键方法节点。
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 作者 | Pei Xu, Xiumin Shang, Victor Zordan, Ioannis Karamouzas |
-| 出处 | ACM Transactions on Graphics (TOG), Vol. 42, No. 4 (2023) / arXiv:2305.03286v1 |
-| DOI / 原文 | `10.1145/3592447` / <https://arxiv.org/abs/2305.03286> |
-| 仿真与角色 | IsaacGym（120 Hz 物理仿真 / 30 Hz 控制策略），15 个刚体连杆、28 DoF（网球任务右手腕额外 +3 DoF），线性 PD 伺服 |
-| 分类 | 13_Physics-Based_Animation（[PROGRESS.md](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/papers/PROGRESS.md) 待深读） |
-| 计划文件夹 | `papers/13_Physics-Based_Animation/composite-motion-learning-with-task-control` |
-
 ## 核心机制
 
 1. **全身运动解耦与局部参考采样**：将全身位姿 $P_t$ 拆分为多个局部身体组 $P_t^i$（如上身 vs. 下身，或在杂耍行走任务中拆为双臂 vs. 躯干+头+骨盆+双腿）；必要时组间可共享关键连杆状态（如一条腿的状态同时纳入两组以避免同手同脚顺拐）。下身观察以末帧根连杆（骨盆）局部坐标表示，上身以父连杆（骨盆或躯干）逐帧局部坐标表示。从参考片段 $\mathcal{M}_i$ 采样时采用动态时间间隔 $\Delta t = \beta T$（$T = 1/30\text{ s}$，$\beta \sim \text{Uniform}(0.8, 1.2)$），自动适应不同来源动作的节奏差异。
@@ -74,6 +64,23 @@ flowchart LR
   PPO --> P
 ```
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 作者 | Pei Xu, Xiumin Shang, Victor Zordan, Ioannis Karamouzas |
+| 出处 | ACM Transactions on Graphics (TOG), Vol. 42, No. 4 (2023) / arXiv:2305.03286v1 |
+| DOI / 原文 | `10.1145/3592447` / <https://arxiv.org/abs/2305.03286> |
+| 仿真与角色 | IsaacGym（120 Hz 物理仿真 / 30 Hz 控制策略），15 个刚体连杆、28 DoF（网球任务右手腕额外 +3 DoF），线性 PD 伺服 |
+| 分类 | 13_Physics-Based_Animation（[PROGRESS.md](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/papers/PROGRESS.md) 待深读） |
+| 计划文件夹 | `papers/13_Physics-Based_Animation/composite-motion-learning-with-task-control` |
+
 ## 实验与评测
 
 - **网络与训练配置**：策略网络采用 256 维 GRU + FC(1024, 512)；Critic 与判别器集成均为 GRU(256) + FC(256, 128)。512 并行 PPO worker，单卡 Nvidia V100 训练。PPO 超参：$\gamma = 0.95$，$\lambda = 0.95$，$\epsilon = 0.2$，策略/Critic/判别器学习率分别为 $5\times 10^{-6}$、$1\times 10^{-4}$、$1\times 10^{-5}$。
@@ -94,13 +101,6 @@ flowchart LR
 - **相比标量加权多目标 RL / 分层 RL**：不需要预先设计任务层级或反复试错奖励缩放权重，利用多 Critic 优势标准化自动把异构模仿奖励与任务奖励对齐到同一梯度更新尺度。
 - **相比 MoE 动作线性混合**：MoE 难以线性切分「只保留 A 专家下身、替换成 B 专家上身」的局部动作；本文通过逐 DoF 门控权重 $\mathbf{w}_t$ 与残差叠加直接实现局部技能复用与跨维度（$\mathbf{a}_t^{\text{meta}}$ 维度可不同于 $\mathbf{a}_t$）增量适配。
 
-## 常见误区或局限
-
-1. **非相位锁定、不区分多阶段时序**：判别器仅评估短窗口连续转移（3–5 帧），未引入相位锁或状态机，不擅长严格多阶段长程流程控制。
-2. **需要人工选择可兼容的身体拆分与动作组合**：系统无法自动判断动作组合在物理上是否兼容。论文给出明确失败案例：将身体左右二分分别模仿行走与跳跃时，角色只能做出既不像走也不像跳的折中动作；在平均速度约 **3.5 m/s** 的奔跑中执行 3 球杂耍也无法成功接球。
-3. **无法免训练运行时直接拼装**：新增未见组合动作仍需重新训练（尽管增量学习已大幅缩短训练时长），尚不能把两个独立已训练策略在推理期直接零样本组合。
-4. **物理动画边界与风格偏差**：忽略不同 MoCap 采集者的体型/风格差异，且评估全部在 IsaacGym 物理动画仿真中完成（含简化接触规则如杂耍近手自动吸附），直接用于真机前仍需补充 Sim2Real 约束与硬件适配。
-
 ## 结论
 
 **Composite Motion Learning with Task Control 用「多局部判别器 + 多 Critic 优势标准化 + 逐自由度增量门控」解决了一个核心工程痛点：无需采集全排列组合 MoCap 数据即可训练出风格自然且能完成多目标任务的物理仿真控制器。**
@@ -110,12 +110,19 @@ flowchart LR
 3. **身体拆分的物理耦合决定成败**：上/下身或双臂/躯干腿拆分可行，但违背动力学平衡的拆分（如左右腿各自模仿走与跳）或超物理极限的叠加（3.5 m/s 狂奔杂耍）必然退化。
 4. **注意仿真假设边界**：实验基于 IsaacGym 虚拟人形（120 Hz + 简化手部捕获判定），在真机部署上不能直接套用，更适合作为动作先验或上游行为合成基座（如 [Learning to Ball](./paper-notebook-learning-to-ball.md)）。
 
+## 常见误区或局限
+
+1. **非相位锁定、不区分多阶段时序**：判别器仅评估短窗口连续转移（3–5 帧），未引入相位锁或状态机，不擅长严格多阶段长程流程控制。
+2. **需要人工选择可兼容的身体拆分与动作组合**：系统无法自动判断动作组合在物理上是否兼容。论文给出明确失败案例：将身体左右二分分别模仿行走与跳跃时，角色只能做出既不像走也不像跳的折中动作；在平均速度约 **3.5 m/s** 的奔跑中执行 3 球杂耍也无法成功接球。
+3. **无法免训练运行时直接拼装**：新增未见组合动作仍需重新训练（尽管增量学习已大幅缩短训练时长），尚不能把两个独立已训练策略在推理期直接零样本组合。
+4. **物理动画边界与风格偏差**：忽略不同 MoCap 采集者的体型/风格差异，且评估全部在 IsaacGym 物理动画仿真中完成（含简化接触规则如杂耍近手自动吸附），直接用于真机前仍需补充 Sim2Real 约束与硬件适配。
+
 ## 关联页面
 
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
 - [模仿学习](../methods/imitation-learning.md) — 延伸阅读，了解从示范或参考动作学习。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类页：[paper-notebook-category-13-physics-based-animation](../overview/paper-notebook-category-13-physics-based-animation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

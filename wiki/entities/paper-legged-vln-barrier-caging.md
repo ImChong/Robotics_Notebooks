@@ -1,20 +1,13 @@
 ---
 type: entity
 project_id: legged-vln-barrier-caging
-tags:
-  - paper
-  - vln
-  - navigation
-  - safety
-  - cbf
-  - mppi
-  - legged
-  - humanoid
-  - quadruped
+tags: [paper, vln, navigation, safety, cbf, mppi, legged, humanoid, quadruped]
 status: complete
-updated: 2026-11-09
+updated: 2026-12-10
 arxiv: "2611.04972"
-original:
+summary: "Legged-VLN caging（arXiv:2611.04972，Humanoids 2026 录用）：把 VLM/VLA 的离散导航动作当作提议，经增量 SDF 与贝塞尔参数化 MPPI + 离散指数屏障函数（dEBF）硬滤波和一步备用策略，在平面模型等假设下证明前向不变；Unitree G1 上 120 次执行有笼 0 碰撞、无笼 60/60 碰撞，Vision 60 另有类别级结果。"
+original: ../../sources/papers/legged-vln-barrier-caging_arxiv_2611_04972.md
+sources:
   - ../../sources/papers/legged-vln-barrier-caging_arxiv_2611_04972.md
 related:
   - ../concepts/control-barrier-function.md
@@ -25,9 +18,6 @@ related:
   - ./unitree-g1.md
   - ./paper-barrier-state-safe-navigation.md
   - ./paper-notebook-lovon-legged-open-vocabulary-object-navigator.md
-sources:
-  - ../../sources/papers/legged-vln-barrier-caging_arxiv_2611_04972.md
-summary: "Legged-VLN caging（arXiv:2611.04972，Humanoids 2026 录用）：把 VLM/VLA 的离散导航动作当作提议，经增量 SDF 与贝塞尔参数化 MPPI + 离散指数屏障函数（dEBF）硬滤波和一步备用策略，在平面模型等假设下证明前向不变；Unitree G1 上 120 次执行有笼 0 碰撞、无笼 60/60 碰撞，Vision 60 另有类别级结果。"
 ---
 
 # Caging Vision-Language Navigation for Legged Robots via Barrier-Certified Safety Architecture（arXiv:2611.04972）
@@ -83,6 +73,18 @@ flowchart TD
 4. **定理 1（V、附录 I）：** 在 (A1) 至 (A5) 下，h_i(x_k) ≥ γ^k h_i(x_0) ≥ 0，安全集前向不变；证明是对 k 的归纳。
 5. **目标接近（IV、VI-F）：** 任务动作序列完成后用 Grounding-DINO 与 SAM2 检测分割，经 LiDAR、里程计、内参投影成 3D 位置，距离 0.5 至 3.0 m 内才接受，d_stop = 0.50 m。
 
+## 工程实践
+
+- 平台与计算（VI-A）：Unitree G1（高质量 LiDAR，FastLIVO2 里程计）与 Ghost Robotics Vision 60（不变 EKF，较旧的 VLP16 激光雷达）；建图与规划跑在 NVIDIA A4500 上；语义前端本地或通过接口调用。
+- 参数（VI-A）：γ = 0.95，200 样本，10 次迭代，步长 0.05 s，50 步（2.5 s 时域）。γ 越大越保守（V-C、VI-B 图 3a）。
+- 模块化接口：语义层输出平面目标位姿，物理层只依赖 SDF 与平台专属的多球足迹（图 2），论文称同一规划层在两个平台上不改动地部署（II）。
+- 不做 SDF 数值微分，避免增量地图上的梯度（V）。
+- 与本 wiki 关系：安全滤波思路见 [Safety Filter](../concepts/safety-filter.md)，屏障函数基础见 [控制障碍函数](../concepts/control-barrier-function.md)，采样优化见 [MPPI](../methods/mppi.md)。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验结果速览
 
 | 实验 | 设置 | 论文报告 | 出处 |
@@ -114,14 +116,6 @@ flowchart TD
 | [LOVON](./paper-notebook-lovon-legged-open-vocabulary-object-navigator.md) | 同为腿式开放词表目标导航，偏重分层规划与执行鲁棒性；本文重点是对前端输出做几何硬认证 |
 | Shield-MPPI / BR-MPPI 等（见 [MPPI](../methods/mppi.md)） | 作者在相关工作中列为同类屏障函数 MPPI；本文用贝塞尔低维参数化加 dEBF 显式逐点检查与一步备用策略，但未做实验对比 |
 | [Barrier-state 安全导航](./paper-barrier-state-safe-navigation.md) | 同为屏障类安全导航，该页沿路径拼接安全区域成单一约束；本文以 SDF 取值和多球足迹做离散指数屏障检查 |
-
-## 工程实践
-
-- 平台与计算（VI-A）：Unitree G1（高质量 LiDAR，FastLIVO2 里程计）与 Ghost Robotics Vision 60（不变 EKF，较旧的 VLP16 激光雷达）；建图与规划跑在 NVIDIA A4500 上；语义前端本地或通过接口调用。
-- 参数（VI-A）：γ = 0.95，200 样本，10 次迭代，步长 0.05 s，50 步（2.5 s 时域）。γ 越大越保守（V-C、VI-B 图 3a）。
-- 模块化接口：语义层输出平面目标位姿，物理层只依赖 SDF 与平台专属的多球足迹（图 2），论文称同一规划层在两个平台上不改动地部署（II）。
-- 不做 SDF 数值微分，避免增量地图上的梯度（V）。
-- 与本 wiki 关系：安全滤波思路见 [Safety Filter](../concepts/safety-filter.md)，屏障函数基础见 [控制障碍函数](../concepts/control-barrier-function.md)，采样优化见 [MPPI](../methods/mppi.md)。
 
 ## 局限与未验证之处
 

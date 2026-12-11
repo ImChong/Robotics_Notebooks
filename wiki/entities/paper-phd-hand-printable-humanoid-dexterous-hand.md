@@ -1,20 +1,19 @@
 ---
 type: entity
-tags:
-  - paper
-  - humanoid
-status: complete
-updated: 2026-10-26
-arxiv: "2610.29030"
 project_id: phd-hand-printable-humanoid-dexterous-hand
+tags: [paper, humanoid]
+status: complete
+updated: 2026-12-10
+arxiv: "2610.29030"
+summary: "PHD-Hand：采用三驱动自由度连杆手指的可打印人形灵巧手（arXiv:2610.29030）：结合柔性铰链和弹簧钢弹性推杆，减少微型运动部件；可使用普通 3D 打印机制造，并在接近人手尺寸的结构中实现每指三驱动自由度。"
+original: ../../sources/papers/phd-hand-printable-humanoid-dexterous-hand_arxiv_2610_29030.md
+sources:
+  - ../../sources/papers/phd-hand-printable-humanoid-dexterous-hand_arxiv_2610_29030.md
+  - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md
 related:
   - ../overview/senlanke-weekly-2026-10-19-23-humanoid-quadruped-technology-map.md
   - ../tasks/humanoid-locomotion.md
   - ../methods/reinforcement-learning.md
-sources:
-  - ../../sources/papers/phd-hand-printable-humanoid-dexterous-hand_arxiv_2610_29030.md
-  - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md
-summary: "PHD-Hand：采用三驱动自由度连杆手指的可打印人形灵巧手（arXiv:2610.29030）：结合柔性铰链和弹簧钢弹性推杆，减少微型运动部件；可使用普通 3D 打印机制造，并在接近人手尺寸的结构中实现每指三驱动自由度。"
 ---
 
 # PHD-Hand：采用三驱动自由度连杆手指的可打印人形灵巧手
@@ -70,9 +69,9 @@ flowchart TD
 
 > Currently, dexterous humanoid robot hands are widely considered the final hardware bottleneck that hampers generalist robots from physically assisting people at home and work. As conventional tendon-driven designs suffer from high cost, demanding maintenance, poor reliability, and short durability, alternative linkage-driven designs have increasingly gained attention.
 
-## 源码运行时序图
+## 工程实践
 
-**不适用**：arXiv 摘要页/评论给出项目页或外链（https://lnkd.in/p/er-NRfMn）；未发现代码仓库链接，无可对齐的官方代码流程。
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
 
 ## 实验与评测
 
@@ -93,6 +92,14 @@ flowchart TD
 1. 本页是入库级摘要，复现前请核对论文正文、附录与代码仓库。
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
+
+
+## 源码运行时序图
+
+**不适用**：arXiv 摘要页/评论给出项目页或外链（https://lnkd.in/p/er-NRfMn）；未发现代码仓库链接，无可对齐的官方代码流程。
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
 

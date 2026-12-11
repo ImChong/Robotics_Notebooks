@@ -1,17 +1,15 @@
 ---
 type: entity
 project_id: flow-reversal-steering
-tags:
-  - paper
-  - vla
-  - policy-learning
-  - stanford
-  - berkeley
+tags: [paper, vla, policy-learning, stanford, berkeley]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2606.13675"
-project: https://flow-reversal-steering.github.io
+project: "https://flow-reversal-steering.github.io"
+summary: "Flow Reversal Steering（FRS，arXiv:2606.13675）：把人或 VLM 给出的粗略参考动作沿 flow matching VLA 的 ODE 反向积分得到噪声，再去噪成分布内的精细动作；并用这些噪声做噪声空间行为克隆（DSBC）与预热 DSRL。"
 original: ../../sources/papers/flow-reversal-steering_arxiv_2606_13675.md
+sources:
+  - ../../sources/papers/flow-reversal-steering_arxiv_2606_13675.md
 related:
   - ../methods/vla.md
   - ../methods/diffusion-policy.md
@@ -23,9 +21,6 @@ related:
   - ../entities/paper-awls-advantage-weighted-latent-steering.md
   - ../entities/libero-benchmark.md
   - ../entities/droid-policy-learning.md
-sources:
-  - ../../sources/papers/flow-reversal-steering_arxiv_2606_13675.md
-summary: "Flow Reversal Steering（FRS，arXiv:2606.13675）：把人或 VLM 给出的粗略参考动作沿 flow matching VLA 的 ODE 反向积分得到噪声，再去噪成分布内的精细动作；并用这些噪声做噪声空间行为克隆（DSBC）与预热 DSRL。"
 ---
 
 # Improving Robotic Generalist Policies via Flow Reversal Steering（arXiv:2606.13675）
@@ -79,6 +74,10 @@ flowchart LR
 - **关键超参：** 反演与去噪各 10 步（h=0.1，附录 B.1、C.2，作者称是 OpenPi 默认）；步数越多重构越准但噪声越偏离先验（附录 C.2）；仿真噪声策略预测沿块维度平均的 7D 噪声并 tanh 裁剪到 [−5,5]（附录 E.2.1）；真机 DSBC 用 MSE、预测完整噪声块、每任务 10 条成功轨迹、12,500 训练步（表 2）。
 - **对照基线：** 基础策略、直接执行 VLM 动作、部分加噪、sample-and-rank（16 个并行样本，按与 VLM 参考的余弦相似度排序）、标准 BC、标准 DSRL、残差 RL（简化版 PLD）、Robometer 奖励（第 5.2-5.4 节、附录 E）。
 - **复现：** 论文页有项目页，未见公开代码仓库（核查日期 2026-11-12），故本页不填 `code:`。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 评测证据与清单说法的对比核对
 

@@ -2,18 +2,19 @@
 type: entity
 tags: [paper, humanoid, badminton, reinforcement-learning, hierarchical-control, motion-prior, sim2real, tsinghua, cuhk, zju, deepcybo, embodied-ai-lab]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-10
 arxiv: "2609.31840"
+summary: "Humanoid Badminton（arXiv:2609.31840）：以任务随机化扩增稀疏击球动作，再用潜技能规划学习人形机器人正手、反手与跳跃回球。"
+original: ../../sources/papers/humanoid-badminton-dynamic-racket-skills-arxiv-2609-31840.md
+sources:
+  - ../../sources/papers/humanoid-badminton-dynamic-racket-skills-arxiv-2609-31840.md
+  - ../../sources/sites/humanoid-badminton-dynamic-racket-skills.md
+  - ../../sources/blogs/humanoid_motion_intelligence_day2_locomotion_motion_priors_2026_10_03.md
 related:
   - ./paper-notebook-humanoid-whole-body-badminton-via-multi-stage-re.md
   - ./paper-notebook-learning-human-like-badminton-skills-for-humanoi.md
   - ../tasks/humanoid-locomotion.md
   - ./sckd-xa1-badminton-robot.md
-sources:
-  - ../../sources/papers/humanoid-badminton-dynamic-racket-skills-arxiv-2609-31840.md
-  - ../../sources/sites/humanoid-badminton-dynamic-racket-skills.md
-  - ../../sources/blogs/humanoid_motion_intelligence_day2_locomotion_motion_priors_2026_10_03.md
-summary: "Humanoid Badminton（arXiv:2609.31840）：以任务随机化扩增稀疏击球动作，再用潜技能规划学习人形机器人正手、反手与跳跃回球。"
 ---
 
 # Humanoid Badminton：从有限人类动作学习动态球拍技能
@@ -41,6 +42,27 @@ summary: "Humanoid Badminton（arXiv:2609.31840）：以任务随机化扩增稀
 - 羽毛球把高速来球预测、精确接触和全身平衡压在同一个短时间窗口内，是检验人形机器人动态交互的严苛任务。
 - 人类动作数据有限且经重建、重定向后仍有误差；直接跟踪难覆盖多变来球，纯任务优化又可能产生生硬动作。本文通过任务随机化把少量击球事件扩为可执行技能邻域。
 - 与无动作先验的 [Annealed RL 羽毛球](./paper-notebook-humanoid-whole-body-badminton-via-multi-stage-re.md) 和从模仿逐步过渡到交互的 [LHBS](./paper-notebook-learning-human-like-badminton-skills-for-humanoi.md) 形成互补：本工作将人类动作当作可扩增的技能先验，并学习高层潜技能规划。
+
+## 核心机制
+
+Humanoid Badminton（arXiv:2609.31840）：以任务随机化扩增稀疏击球动作，再用潜技能规划学习人形机器人正手、反手与跳跃回球。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践
+
+- **复现基线范围：** 论文在 MJLab 中使用 29 自由度 Unitree G1；羽毛球有显式球网、球拍网面、拍杆与手柄碰撞几何，使用 MuJoCo 接触求解器和随机化表面摩擦。
+- **仿真评测协议：** 每个策略评测 1,000 个随机发球。成功要求球拍触球、羽毛球过网并落入对方有效场地；机器人跌倒计为失败。仿真连续击球 AC 上限为 10。
+- **真机状态链路：** 仿真训练策略直接部署到实机；动捕提供球和机器人基座实时位置，本体传感器提供本体状态。论文为安全与动捕可视性移除了实体球网。
+- **源码运行时序图：** **不适用（截至 2026-10-05）。** 官方项目页没有链接可运行训练、推理或部署代码，无法对齐源码模块绘制运行时序；公开复现路径暂时止于论文方法与项目页视频演示。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
 
 ## 核心信息
 
@@ -75,13 +97,6 @@ flowchart TB
 1. **任务随机化动作扩增：** 从视频重建并重定向人类击球动作，标注稀疏击球事件；围绕每个事件随机采样球拍接触位置、速度和拍面方向，再用强化学习适配参考动作。由此得到覆盖不同来球条件的可执行目标条件化技能，而不是只拟合一条示范轨迹。
 2. **潜技能规划：** 冻结低层技能控制器，训练高层规划器根据羽毛球状态历史和机器人状态输出连续潜技能码，在线组合击球技能完成回球。
 3. **规划器正则化：** 在规划器已学会回球后，再加入上下文条件对抗正则，使潜技能的使用更贴近可执行技能分布。先建立任务能力、后加正则，避免过早限制潜空间探索。
-
-## 工程实践
-
-- **复现基线范围：** 论文在 MJLab 中使用 29 自由度 Unitree G1；羽毛球有显式球网、球拍网面、拍杆与手柄碰撞几何，使用 MuJoCo 接触求解器和随机化表面摩擦。
-- **仿真评测协议：** 每个策略评测 1,000 个随机发球。成功要求球拍触球、羽毛球过网并落入对方有效场地；机器人跌倒计为失败。仿真连续击球 AC 上限为 10。
-- **真机状态链路：** 仿真训练策略直接部署到实机；动捕提供球和机器人基座实时位置，本体传感器提供本体状态。论文为安全与动捕可视性移除了实体球网。
-- **源码运行时序图：** **不适用（截至 2026-10-05）。** 官方项目页没有链接可运行训练、推理或部署代码，无法对齐源码模块绘制运行时序；公开复现路径暂时止于论文方法与项目页视频演示。
 
 ## 实验与评测
 

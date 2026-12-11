@@ -1,18 +1,14 @@
 ---
 type: entity
 project_id: lawkan
-tags:
-  - paper
-  - calibration
-  - lie-group
-  - kinematics
-  - rotation
-  - kan
+tags: [paper, calibration, lie-group, kinematics, rotation, kan]
 status: complete
-updated: 2026-11-11
+updated: 2026-12-10
 arxiv: "2611.12567"
-code: https://github.com/occamolab/lawkan
-original:
+code: "https://github.com/occamolab/lawkan"
+summary: "LawKAN（arXiv:2611.12567）：把已知群运算（SU(2) 的 Hamilton 积、SE(3) 刚体积）精确放进 KAN 式层的节点，边只学局部增量系数，零初始化修正 ψ 学习律本身的偏差；在 FR3 等真实机械臂标定上小样本下优于同类 Gauss–Newton，律不成立的任务上会输。"
+original: ../../sources/papers/lawkan_arxiv_2611_12567.md
+sources:
   - ../../sources/papers/lawkan_arxiv_2611_12567.md
 related:
   - ../comparisons/so3-rotation-representations.md
@@ -22,9 +18,6 @@ related:
   - ../concepts/state-estimation.md
   - ../concepts/imu-principles-algorithms-camera-sync.md
   - ../concepts/hand-eye-calibration.md
-sources:
-  - ../../sources/papers/lawkan_arxiv_2611_12567.md
-summary: "LawKAN（arXiv:2611.12567）：把已知群运算（SU(2) 的 Hamilton 积、SE(3) 刚体积）精确放进 KAN 式层的节点，边只学局部增量系数，零初始化修正 ψ 学习律本身的偏差；在 FR3 等真实机械臂标定上小样本下优于同类 Gauss–Newton，律不成立的任务上会输。"
 ---
 
 # LawKAN：群运算层（arXiv:2611.12567）
@@ -84,6 +77,30 @@ flowchart LR
 - 三个群实例（第 3.5、4.1 节，表 1）：SU(2)；GL+(2,R)（边直接输出群元素）；SE(3)（边特征 {a, p, a×p, a(a·p)}）。
 - 作者主张精确节点优于 BCH 截断：截断留下正的误差下限（附录 C.3）。
 
+## 工程实践
+
+- 论文提供「span 检查」五步法与脚本 `tools/span_check.py`（线性探针，第 5.7 节），用于训练前判断特征集是否张成目标对数，属于便宜的第一步检查。
+- 使用建议（作者）：默认两槽 ψ；小而 seed 不稳的数据用局部核头；平滑形变用全局头（第 5.6 节、表 21）。训练尖峰可通过权重平均（Polyak / EMA）去除，需要跨越 π 的任务建议用「branch-safe」四元数特征变体（第 5.2 节）。
+- 复现：代码与规范化 JSON 清单在 [lawkan 仓库](https://github.com/occamolab/lawkan)（AGPL-3.0-or-later，仓库 README 已静态核对，代码未运行）。数据集许可见论文末尾，ABB RobotCali 无明确许可、作者称经授权使用。
+- 适用提示（我的判断，不是论文结论）：这是针对「组合子计算」的小模块，输入需先转成群 chart 坐标；是否能用在带视觉输入的端到端策略里，论文未测（第 7 节未来工作第 i 条）。
+
+### 源码运行时序图
+
+官方仓库 `occamolab/lawkan` 提供基准运行与评测脚本 `experiments/synthetic/run_main_experiments.py`、`experiments/real/X7_bench_main.py` 与 `experiments/real/X18b_coning_constrained.py`（检出入口符号 `ConstrainedConing, ours_model, mlp_model`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as experiments/synthetic/run_main_experiments.py
+    participant HARN as experiments/real/X7_bench_main.py
+    participant AGT as experiments/real/X18b_coning_constrained.py
+    participant MET as numpy
+    RUN->>HARN: Load benchmark manifest and task suite via ours_model
+    HARN->>AGT: Dispatch task observation and query ConstrainedConing
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
+
 ## 实验结果（均为作者自述数字）
 
 数据：1 个合成基准、6 个真实机械臂标定数据集（FR3、MUKCa、ABB RobotCali 等）与 BROAD 消费级 IMU；指标为角度误差（°）或末端位置误差（mm），每平台 3–10 个 seed（第 4–6 节）。
@@ -112,13 +129,6 @@ flowchart LR
 2. 真实机械臂标定上小样本时优于 GN（FR3、ABB 大 N），但在 FR3 unit 与 Kinova 上不优于稠密螺旋（表 3–5）。
 3. 真实 IMU 积分只与捷联积分持平，稠密边存在 seed 发散（表 18）。
 4. 局限：证据面窄、单作者团队预印本、链长超过 4 后不稳定，缺少与最接近学习式方法的正面对比（第 6、7 节）。
-
-## 工程实践
-
-- 论文提供「span 检查」五步法与脚本 `tools/span_check.py`（线性探针，第 5.7 节），用于训练前判断特征集是否张成目标对数，属于便宜的第一步检查。
-- 使用建议（作者）：默认两槽 ψ；小而 seed 不稳的数据用局部核头；平滑形变用全局头（第 5.6 节、表 21）。训练尖峰可通过权重平均（Polyak / EMA）去除，需要跨越 π 的任务建议用「branch-safe」四元数特征变体（第 5.2 节）。
-- 复现：代码与规范化 JSON 清单在 [lawkan 仓库](https://github.com/occamolab/lawkan)（AGPL-3.0-or-later，仓库 README 已静态核对，代码未运行）。数据集许可见论文末尾，ABB RobotCali 无明确许可、作者称经授权使用。
-- 适用提示（我的判断，不是论文结论）：这是针对「组合子计算」的小模块，输入需先转成群 chart 坐标；是否能用在带视觉输入的端到端策略里，论文未测（第 7 节未来工作第 i 条）。
 
 ## 与文章说法的核对
 

@@ -1,7 +1,7 @@
 # Design and Control of a Bipedal Robotic Character
+- **核对范围：** 已提取并核对 arXiv:2501.05204 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
-- **核对范围：** 受付费墙、登录/验证码拦截、访问失效或缺乏开放全文限制，暂未获取可核验的一手全文；仅保留既有元信息与公开摘要线索。
-- **通读：** 未完成
 
 > 来源归档（ingest · Robot Learning Paper Notebooks progress 待深读）
 

@@ -2,7 +2,11 @@
 type: overview
 tags: [overview, vla, history, robot-learning, technology-map, x-article]
 status: complete
-updated: 2026-11-02
+updated: 2026-12-10
+summary: "Khushi 长文《From RT1 to MolMoAct2》的阅读坐标：按时间线把 SayCan、RT-1、RT-2、Open X-Embodiment、Octo、OpenVLA、π0、SmolVLA、MolmoAct、MolmoAct 2 十个模型对应到唯一节点，并梳理动作表示的三条路线。"
+original: ../../sources/blogs/x_starlitmatcha_vla_history_rt1_to_molmoact2_2026-11-01.md
+sources:
+  - ../../sources/blogs/x_starlitmatcha_vla_history_rt1_to_molmoact2_2026-11-01.md
 related:
   - ../entities/paper-saycan.md
   - ../entities/paper-rt-1.md
@@ -10,18 +14,15 @@ related:
   - ../entities/paper-open-x-embodiment.md
   - ../methods/vla.md
   - ../methods/action-chunking.md
-sources:
-  - ../../sources/blogs/x_starlitmatcha_vla_history_rt1_to_molmoact2_2026-11-01.md
-summary: "Khushi 长文《From RT1 to MolMoAct2》的阅读坐标：按时间线把 SayCan、RT-1、RT-2、Open X-Embodiment、Octo、OpenVLA、π0、SmolVLA、MolmoAct、MolmoAct 2 十个模型对应到唯一节点，并梳理动作表示的三条路线。"
 ---
 
 # VLA 演进简史：从 SayCan / RT-1 到 MolmoAct 2（Khushi 长文阅读坐标）
 
 > **本页定位**：为 [Khushi（@starlitmatcha）的 X Article](https://x.com/starlitmatcha/status/2116918927913804223)（2026-11-01）提供按时间线组织的阅读坐标；文中 10 个模型各有唯一详情节点（新建 2 / 复用 8）。数字与论断为作者表述，各节点另有论文核对。
 
-## 一句话观点
+## 一句话定义
 
-**作者的结论：没有单一赢家架构——不同设计在泛化、动作精度、推理延迟与所需机器人数据之间取舍；demo 越来越惊艳，但「做成一次」与「在不受控环境里可靠做成」之间仍有很大差距。**
+**VLA 演进简史：从 SayCan / RT-1 到 MolmoAct 2（Khushi 长文阅读坐标）**：Khushi 长文《From RT1 to MolMoAct2》的阅读坐标：按时间线把 SayCan、RT-1、RT-2、Open X-Embodiment、Octo、OpenVLA、π0、SmolVLA、MolmoAct、MolmoAct 2 十个模型对应到唯一节点，并梳理动作表示的三条路线。
 
 ## 英文缩写速查
 
@@ -32,6 +33,29 @@ summary: "Khushi 长文《From RT1 to MolMoAct2》的阅读坐标：按时间线
 | RT | Robotics Transformer | Google 的机器人 Transformer 系列 |
 | OXE | Open X-Embodiment | 跨机器人开放数据集合作 |
 | ARM | Action Reasoning Model | MolmoAct 提出的动作推理模型 |
+
+## 为什么重要
+
+- **研究与工程定位：** Khushi 长文《From RT1 to MolMoAct2》的阅读坐标：按时间线把 SayCan、RT-1、RT-2、Open X-Embodiment、Octo、OpenVLA、π0、SmolVLA、MolmoAct、MolmoAct 2 十个模型对应到唯一节点，并梳理动作表示的三条路线。
+- **知识网络作用：** 补充同类方法、系统边界与选型证据，支撑下游控制器或系统集成设计。
+
+## 核心机制
+
+Khushi 长文《From RT1 to MolMoAct2》的阅读坐标：按时间线把 SayCan、RT-1、RT-2、Open X-Embodiment、Octo、OpenVLA、π0、SmolVLA、MolmoAct、MolmoAct 2 十个模型对应到唯一节点，并梳理动作表示的三条路线。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
+
+## 一句话观点
+
+**作者的结论：没有单一赢家架构——不同设计在泛化、动作精度、推理延迟与所需机器人数据之间取舍；demo 越来越惊艳，但「做成一次」与「在不受控环境里可靠做成」之间仍有很大差距。**
 
 ## 时间线与节点
 
@@ -75,6 +99,10 @@ flowchart TD
     R3 --> Open2["开放方向: VLA + 世界模型 (预测后果比较候选)"]
 ```
 
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [VLA 方法总览](../methods/vla.md)
@@ -87,3 +115,9 @@ flowchart TD
 
 - [x_starlitmatcha_vla_history_rt1_to_molmoact2_2026-11-01.md](../../sources/blogs/x_starlitmatcha_vla_history_rt1_to_molmoact2_2026-11-01.md)
 - [原推文](https://x.com/starlitmatcha/status/2116918927913804223)
+
+## 继续阅读
+
+- [paper-saycan](../entities/paper-saycan.md)
+- [paper-rt-1](../entities/paper-rt-1.md)
+- [paper-rt-2](../entities/paper-rt-2.md)

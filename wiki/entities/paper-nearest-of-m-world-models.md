@@ -1,16 +1,14 @@
 ---
 type: entity
 project_id: nearest-of-m-world-models
-tags:
-  - paper
-  - world-model
-  - dino
-  - planning
+tags: [paper, world-model, dino, planning]
 status: complete
-updated: 2026-11-11
+updated: 2026-12-10
 arxiv: "2611.11887"
-code: https://github.com/thddydgnl/nearest-of-m-world-models
-original:
+code: "https://github.com/thddydgnl/nearest-of-m-world-models"
+summary: "Nearest-of-m 世界模型（arXiv:2611.11887）：在冻结 DINO token 上用「m 选最近」的一步随机世界模型，把目标解释为 m 个随机码本的失真，回答候选数需要多大；小规模仿真里 m=16 的覆盖优于 FM-50，但连续高维（BAIR）欠分散，规划成功率不提升。"
+original: ../../sources/papers/nearest-of-m-world-models_arxiv_2611_11887.md
+sources:
   - ../../sources/papers/nearest-of-m-world-models_arxiv_2611_11887.md
 related:
   - ../methods/generative-world-models.md
@@ -21,9 +19,6 @@ related:
   - ./paper-sa-2411-04983-dino-wm-world-models-on-pre-trained-visual-featu.md
   - ./paper-sa-2507-19468-dino-world-back-to-the-features-dino-as-a-founda.md
   - ./paper-dinov2.md
-sources:
-  - ../../sources/papers/nearest-of-m-world-models_arxiv_2611_11887.md
-summary: "Nearest-of-m 世界模型（arXiv:2611.11887）：在冻结 DINO token 上用「m 选最近」的一步随机世界模型，把目标解释为 m 个随机码本的失真，回答候选数需要多大；小规模仿真里 m=16 的覆盖优于 FM-50，但连续高维（BAIR）欠分散，规划成功率不提升。"
 ---
 
 # Nearest-of-m 世界模型（arXiv:2611.11887）
@@ -79,6 +74,31 @@ flowchart TD
 
 **逐步匹配（第 3、9 节）。** 沿模型自己的 H=4 步 rollout，每步抽 m 个新噪声、选最近真帧者训练并回灌；整段轨迹匹配因轨迹模式数按 K^H 增长而失败（附录 G）。
 
+## 工程实践
+
+- **配方要点：** AdamW，lr 2e-4，batch 128，EMA，主对比 12k 步、三种子；候选生成在独立的 bfloat16 autocast 区、无梯度，否则会静默切断权重梯度（附录 D）。
+- **选 m：** 论文给的经验规则是估计近乎相同上下文下的结果多样性算 I(m)，取使其降到模式间距几个百分点的最小 m；A2 上 m=16–32 可使 excess memorization 低于 0.05（第 7、10 节）。代价：m 从 4 到 32，确定性转移误差 1.2 到 2.8–3.5 px，训练时间约 3 倍，推理成本不变（图 2）。
+- **防记忆化：** 增大 m 最干净；RS-IMLE 拒绝采样无效；给上下文加噪 σ=1.0 能压住记忆化但覆盖 / 精度 / 确定性误差受损（表 11）。
+- **规划：** CEM-MPC，T=5，64 条候选序列，每候选想象 mp=4（Push-T）或 8（branch-risk）个未来，代价为到目标距离的均值；方差惩罚在真模拟器上也使成功率 78% 降到 50%（附录 C、G）。
+- **代码：** 仓库 README 列出训练 / 评测 / 规划代码与队列脚本；本页**未运行也未审阅代码**（仅读 README）。
+
+### 源码运行时序图
+
+官方仓库 `thddydgnl/nearest-of-m-world-models` 提供模型推理/评测/部署入口 `main/code/evalwatch.sh`、`main/code/launch_mf.sh` 与 `main/code/imlewm/train.py`（代码检出 `Robust, Probe2, stage_err`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as main/code/evalwatch.sh
+    participant SRV as main/code/launch_mf.sh
+    participant MOD as main/code/imlewm/train.py
+    participant ROB as torch
+    CLI->>SRV: Start policy runner via stage_err
+    ROB->>SRV: Send multi-view image, state, and task instruction
+    SRV->>MOD: Forward world/action model Robust
+    MOD-->>ROB: Return denoised / decoded action chunk for closed-loop step
+```
+
 ## 关键结果（均为论文自述，带出处）
 
 | 项 | 结果 | 出处 |
@@ -93,14 +113,6 @@ flowchart TD
 | 规划（随机 Push-T） | IMLE-WM 31.7%、回归 31.7%、FM-2 34.7%、FM-50 30%（10 局）；每步规划 4.0 s 对 FM-50 的 200 s | 表 18 |
 | 规划（分支风险） | IMLE-WM 一步坑概率估计 0.36（真值 0.33），成功率 55.3%，坑率 31.0%；回归 56.3% / 24.3%；FM-2 67.0% / 18.7%；oracle 76% | 表 18，第 9 节 |
 
-## 工程实践
-
-- **配方要点：** AdamW，lr 2e-4，batch 128，EMA，主对比 12k 步、三种子；候选生成在独立的 bfloat16 autocast 区、无梯度，否则会静默切断权重梯度（附录 D）。
-- **选 m：** 论文给的经验规则是估计近乎相同上下文下的结果多样性算 I(m)，取使其降到模式间距几个百分点的最小 m；A2 上 m=16–32 可使 excess memorization 低于 0.05（第 7、10 节）。代价：m 从 4 到 32，确定性转移误差 1.2 到 2.8–3.5 px，训练时间约 3 倍，推理成本不变（图 2）。
-- **防记忆化：** 增大 m 最干净；RS-IMLE 拒绝采样无效；给上下文加噪 σ=1.0 能压住记忆化但覆盖 / 精度 / 确定性误差受损（表 11）。
-- **规划：** CEM-MPC，T=5，64 条候选序列，每候选想象 mp=4（Push-T）或 8（branch-risk）个未来，代价为到目标距离的均值；方差惩罚在真模拟器上也使成功率 78% 降到 50%（附录 C、G）。
-- **代码：** 仓库 README 列出训练 / 评测 / 规划代码与队列脚本；本页**未运行也未审阅代码**（仅读 README）。
-
 ## 与文章说法的核对
 
 文章（《机器人动作块太长，什么时候该重新规划？》2026-11-11 条目）原文：标题「世界模型候选更多，规划就一定更好吗」；「分析多候选预测中的最近样本训练，解释随机码本如何覆盖多种未来。实验同时给出反例：预测指标改善未必转化为规划收益，候选数量也不存在跨任务通用最优值。」
@@ -113,12 +125,6 @@ flowchart TD
 | 标题「候选更多，规划就一定更好吗」 | 易误读：论文中 m 是**训练时**的候选预算，规划实验（表 18）只列 m=16 一档，并没有改变 m 去测规划成功率；规划部分比较的是不同生成目标 / 模型。因此「候选更多规划不更好」不是论文直接测到的因果结论。 |
 | 「候选更多」暗含 m 越大越好 | 论文还指出 m 越大代价上升（确定性误差、训练时间、模式概率变平，第 7、8 节），并提醒大 m 样本不能当校准概率用（Broader Impact）。 |
 | 仿真还是真机 | 文章摘要未写；论文基准除 BAIR 外均为合成或仿真（第 1 节），规划只在仿真，无真机实验。 |
-
-## 局限
-
-论文自述（第 10 节，7 条）：(1) 真实视频上欠分散且没有一步变体修复，BAIR 的各向同性拟合含一个自由参数；(2) 随机 Push-T 上相对流匹配的优势在精度，召回优势在三种子下不超过种子方差；(3) 基准多为合成 / 仿真，模型小（8M、21M），流匹配基线远小于 FlowWM 的规模；(4) 两个任务上规划成功率都没提升；(5) 大 m 压平模式概率，能量分数也未带来校准优势；(6) 消融、BAIR 变体与确定性 Push-T 对照只用单种子，K=2/16 网格与能量分数追加实验两种子；(7) 命题 3 是在观察到能量分数记忆化之后推出的，仅追加实验有事先记录的预测，且只试了一个 β 与两种距离。另：所有模型对首次接触的位移都错约 12/16 px，掩盖了目标间差异（第 6 节）。
-
-本页作者判断（推测，未经论文验证）：结论是在 8M–21M 小模型、几小时训练的设置下得到的，是否随规模保持未知；记忆化实验依赖上下文带「身份键」的人为设计（A2-div 随机外观），真实机器人数据里的对应程度未测；代码我只读了 README，未验证可复现。
 
 ## 与其他工作对比
 
@@ -136,6 +142,12 @@ flowchart TD
 2. 在合成任务上 m=16 的覆盖 / 精度优于 FM-50，且推理快约 30 倍（表 2）。
 3. 连续高维的真实视频（BAIR）上样本欠分散，任何可承受的 m 都不够（第 8 节，命题 2）。
 4. 局限：模型小、基准多为合成 / 仿真、规划只测两个仿真任务且成功率未提升，部分消融为单种子（第 10 节）。
+
+## 局限
+
+论文自述（第 10 节，7 条）：(1) 真实视频上欠分散且没有一步变体修复，BAIR 的各向同性拟合含一个自由参数；(2) 随机 Push-T 上相对流匹配的优势在精度，召回优势在三种子下不超过种子方差；(3) 基准多为合成 / 仿真，模型小（8M、21M），流匹配基线远小于 FlowWM 的规模；(4) 两个任务上规划成功率都没提升；(5) 大 m 压平模式概率，能量分数也未带来校准优势；(6) 消融、BAIR 变体与确定性 Push-T 对照只用单种子，K=2/16 网格与能量分数追加实验两种子；(7) 命题 3 是在观察到能量分数记忆化之后推出的，仅追加实验有事先记录的预测，且只试了一个 β 与两种距离。另：所有模型对首次接触的位移都错约 12/16 px，掩盖了目标间差异（第 6 节）。
+
+本页作者判断（推测，未经论文验证）：结论是在 8M–21M 小模型、几小时训练的设置下得到的，是否随规模保持未知；记忆化实验依赖上下文带「身份键」的人为设计（A2-div 随机外观），真实机器人数据里的对应程度未测；代码我只读了 README，未验证可复现。
 
 ## 关联页面
 

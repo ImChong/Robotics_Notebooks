@@ -2,9 +2,14 @@
 type: entity
 tags: [paper, humanoid, humanoid-paper-notebooks, amp, motion-prior, badminton, sim2real, dagger, goal-conditioned-rl, hku]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-10
 arxiv: "2602.08370"
+summary: "LHBS（arXiv:2602.08370）：Imitation-to-Interaction 四阶段渐进 RL——MoCap 教师 → DAgger 目标蒸馏 → AMP 稳定 → 羽毛球物理交互与流形扩展；EngineAI PM01 零样本真机正/反手挑球。"
 original: ../../sources/papers/lhbs_learning_human_like_badminton_skills_arxiv_2602_08370.md
+sources:
+  - ../../sources/papers/lhbs_learning_human_like_badminton_skills_arxiv_2602_08370.md
+  - ../../sources/papers/humanoid_pnb_learning-human-like-badminton-skills-for-humanoi.md
+  - ../../sources/sites/lhbs-astrorix.md
 related:
   - ../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md
   - ../overview/humanoid-paper-notebooks-index.md
@@ -15,11 +20,6 @@ related:
   - ./paper-notebook-humanoid-whole-body-badminton-via-multi-stage-re.md
   - ./paper-humanoid-badminton-dynamic-racket-skills.md
   - ./paper-coordinated-badminton-skills-anymal.md
-sources:
-  - ../../sources/papers/lhbs_learning_human_like_badminton_skills_arxiv_2602_08370.md
-  - ../../sources/papers/humanoid_pnb_learning-human-like-badminton-skills-for-humanoi.md
-  - ../../sources/sites/lhbs-astrorix.md
-summary: "LHBS（arXiv:2602.08370）：Imitation-to-Interaction 四阶段渐进 RL——MoCap 教师 → DAgger 目标蒸馏 → AMP 稳定 → 羽毛球物理交互与流形扩展；EngineAI PM01 零样本真机正/反手挑球。"
 ---
 
 # LHBS：人形拟人羽毛球技能学习
@@ -51,16 +51,6 @@ summary: "LHBS（arXiv:2602.08370）：Imitation-to-Interaction 四阶段渐进 
 - **与 LATENT 互补：** 同为人形 **球类竞技** 路线，LATENT 解决不完美网球 MoCap + latent 修正；LHBS 解决 **物理击球交互** 与 AMP 稳定，可对照阅读 [LATENT](./paper-notebook-latent.md)。
 - **与 Phybot 退火 RL 对照：** [Whole-Body Badminton（Annealed RL）](./paper-notebook-humanoid-whole-body-badminton-via-multi-stage-re.md) 走 **无 MoCap 先验** 统一 WBC + 仿真 21 连拍 / 真机人机对打；LHBS 走 **拟人模仿 → 物理交互**。
 - **与潜技能规划路线对照：** [Humanoid Badminton（Dynamic Racket Skills）](./paper-humanoid-badminton-dynamic-racket-skills.md) 通过任务随机化扩增稀疏动作，再按来球状态规划连续潜技能；其真机状态输入依赖动捕。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 香港大学（HKU）、EngineAI（深圳） |
-| **平台** | EngineAI PM01；真机评测用 FZMotion 提供基座与球位 |
-| **栈** | Isaac Sim + Isaac Lab；物理 200 Hz、策略 50 Hz |
-| **arXiv** | [2602.08370](https://arxiv.org/abs/2602.08370)（v2 online 2026-09-14） |
-| **开源** | **未开源**（截至 **2026-09-27**）：[项目页](https://astrorix.github.io/LHBS/) 无官方训练/部署 GitHub 或权重链接 |
 
 ## 流程总览
 
@@ -116,6 +106,25 @@ flowchart TB
 - **羽毛球物理仿真** + **节奏随机化**，学习 lift / drop shot 等多样技能。
 - 消融 **w/o Interact.**：SR 跌至 ~0.38，证明仅靠模仿无法完成动态拦截。
 
+## 工程实践
+
+- **自由度补偿与全身协同（EngineAI PM01，arXiv:2602.08370v2 § IV.C）**：PM01 每臂仅 5 DoF、缺乏人类手腕灵巧自由度，策略通过耦合腰部 yaw 旋转、箭步压低重心与收尾缓冲脚步补偿臂端姿态覆盖。
+- **阶段边界检查**：切入 Stage 4（羽毛球交互）前须确认 Stage 2 DAgger 蒸馏与 Stage 3 AMP 风格稳定均已收敛，否则空间落点精度易明显恶化。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 香港大学（HKU）、EngineAI（深圳） |
+| **平台** | EngineAI PM01；真机评测用 FZMotion 提供基座与球位 |
+| **栈** | Isaac Sim + Isaac Lab；物理 200 Hz、策略 50 Hz |
+| **arXiv** | [2602.08370](https://arxiv.org/abs/2602.08370)（v2 online 2026-09-14） |
+| **开源** | **未开源**（截至 **2026-09-27**）：[项目页](https://astrorix.github.io/LHBS/) 无官方训练/部署 GitHub 或权重链接 |
+
 ## 结论
 
 **Imitation-to-Interaction 四阶段把人形从运动模仿者渐进培养成能击球的 striker，实现首个零样本 sim2real 的拟人羽毛球技能。**
@@ -125,18 +134,6 @@ flowchart TB
 3. **AMP 稳空间精度** — 消融 w/o Stab. 时 SR 相近但 MSE 由 0.0062 变差到 0.0094（easy）。
 4. **仿真主结果** — Isaac Lab 物理 200 Hz/策略 50 Hz，SR 0.9516/0.9153、MSE 0.0062/0.0108（easy/hard），优于 E2E-AMP（SR 0.86/0.74）等基线。
 5. **真机** — EngineAI PM01 零样本正手挑球 90%、反手挑球 70% SR（各 10 trials），作者称首个拟人羽毛球零样本 sim2real。
-
-## 工程实践
-
-- **自由度补偿与全身协同（EngineAI PM01，arXiv:2602.08370v2 § IV.C）**：PM01 每臂仅 5 DoF、缺乏人类手腕灵巧自由度，策略通过耦合腰部 yaw 旋转、箭步压低重心与收尾缓冲脚步补偿臂端姿态覆盖。
-- **阶段边界检查**：切入 Stage 4（羽毛球交互）前须确认 Stage 2 DAgger 蒸馏与 Stage 3 AMP 风格稳定均已收敛，否则空间落点精度易明显恶化。
-
-## 常见误区或局限
-
-1. **≠ 纯 MoCap 跟踪：** 四阶段终点是 **物理击球交互**；停在 Stage 1–2 只是「像人挥拍」，未必触球成功。
-2. **AMP 不是全程唯一监督：** Stage 1 是模仿跟踪，Stage 3 才引入 AMP；与 **E2E-AMP** 基线（SR 0.86/0.74 easy/hard）相比，分阶段管线更稳。
-3. **E2E-AMP 的 IBR 偶高不代表更好：** 作者指出其 **幸存者偏差**——低 SR 下只打到易回界球，IBR 数字可能误导。
-4. **零样本 ≠ 无动捕：** 真机评测用 FZMotion 提供基座与球位 **ground truth**；工程上仍需感知/状态估计闭环，读部署时要区分 **训练迁移** 与 **实验状态来源**。
 
 ## 实验与评测
 
@@ -166,6 +163,13 @@ flowchart TB
 | **核心难点** | 模仿 → **物理击球交互** | 不完美 MoCap → **latent 修正** | **无先验** 退火课程 + 统一 WBC | 稀疏动作扩增 + 来球状态潜技能规划 |
 | **先验机制** | AMP + DAgger 蒸馏 | Latent action + **LAB** 屏障 | **无** MoCap/专家示范 | 任务随机化扩增连续潜技能 |
 | **泛化与实证** | **流形扩展**稠密击球点；PM01 零样本正/反手挑球 90%/70% | 连续多拍真人对打（正手 90.90% / 反手 77.78%） | 仿真双机 21 连拍；人机对打 + 出球 19.1 m/s | 按来球状态规划连续潜技能 |
+
+## 常见误区或局限
+
+1. **≠ 纯 MoCap 跟踪：** 四阶段终点是 **物理击球交互**；停在 Stage 1–2 只是「像人挥拍」，未必触球成功。
+2. **AMP 不是全程唯一监督：** Stage 1 是模仿跟踪，Stage 3 才引入 AMP；与 **E2E-AMP** 基线（SR 0.86/0.74 easy/hard）相比，分阶段管线更稳。
+3. **E2E-AMP 的 IBR 偶高不代表更好：** 作者指出其 **幸存者偏差**——低 SR 下只打到易回界球，IBR 数字可能误导。
+4. **零样本 ≠ 无动捕：** 真机评测用 FZMotion 提供基座与球位 **ground truth**；工程上仍需感知/状态估计闭环，读部署时要区分 **训练迁移** 与 **实验状态来源**。
 
 ## 关联页面
 

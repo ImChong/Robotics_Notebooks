@@ -1,18 +1,15 @@
 ---
 type: entity
 project_id: harp-vla
-tags:
-  - paper
-  - vla
-  - latent-action
-  - human-video
-  - cross-embodiment
-  - tsinghua
+tags: [paper, vla, latent-action, human-video, cross-embodiment, tsinghua]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-10
 arxiv: "2605.31234"
-code: https://github.com/anonymity35/HARP-VLA
+code: "https://github.com/anonymity35/HARP-VLA"
+summary: "HARP-VLA（arXiv:2605.31234）：用配对人-机器人示范加非配对视频，联合学习机器人侧适配视觉编码器与潜在动作模型（源相对加配对判别对齐损失），再以潜在动作标签预训练 VLA；CALVIN ABC→D 平均长度 4.481，单一真机平台。"
 original: ../../sources/papers/harp-vla_arxiv_2605_31234.md
+sources:
+  - ../../sources/papers/harp-vla_arxiv_2605_31234.md
 related:
   - ../methods/vla.md
   - ../methods/imitation-learning.md
@@ -23,9 +20,6 @@ related:
   - ../entities/paper-openvla.md
   - ../entities/paper-pi05-open-world-vla.md
   - ../entities/calvin-benchmark.md
-sources:
-  - ../../sources/papers/harp-vla_arxiv_2605_31234.md
-summary: "HARP-VLA（arXiv:2605.31234）：用配对人-机器人示范加非配对视频，联合学习机器人侧适配视觉编码器与潜在动作模型（源相对加配对判别对齐损失），再以潜在动作标签预训练 VLA；CALVIN ABC→D 平均长度 4.481，单一真机平台。"
 ---
 
 # HARP-VLA（arXiv:2605.31234）
@@ -89,6 +83,10 @@ flowchart TD
 - **真机（A.6）：** Xarm7 + Robotera XHand 共 18 自由度，第三视角与腕部相机，4 个任务各 60 次试验。
 - **代码：** 摘要给出匿名仓库 `anonymity35/HARP-VLA`；入库日本环境访问返回 403，未核实其内容与完整度，复现前须自行确认。
 
+### 源码运行时序图
+
+**不适用**：官方入口 https://github.com/anonymity35/HARP-VLA 经核查仅包含项目静态主页或占位说明，未提供可独立运行的训练/推理代码入口。
+
 ## 与清单说法的对比核对
 
 清单一句话摘要（作者称由 LLM 据摘要起草）：「Aligns human and robot visual representations using a few paired demonstrations so latent actions from human video transfer to VLAs.」逐项核对：
@@ -108,6 +106,13 @@ HARP-VLA 将配对桥接数据与非配对视频结合，是人机表征对齐�
 - 对照预训练策略时对齐视频来源、动作接口与微调预算，避免把全部增益归于对齐损失。
 - 在目标平台补做潜动作一致性和长程任务评测，CALVIN 平均长度不能代替跨本体证明。
 
+## 关键结果（便于对照）
+
+- 表示对齐（表 1，93 对留出示范）：平均 R@1 未适配 43.55，HR-Align 原方法（HR）45.16，HARP-HR 53.23，HARP-L2 61.83，HARP-SR 74.74，HARP-SRPD 78.50（附表 A3 另给 MRR）。
+- RLBench（表 2）：冻结编码器 18 任务，未适配 37.56，HARP-L2 40.78，HARP-SR 43.41，HARP-SRPD 46.59。
+- CALVIN ABC→D（表 4）：HARP-VLA 平均长度 4.481，不冻结编码器 4.250，L2 对齐 4.044，OpenVLA-OFT 3.917。
+- 真机（表 3）：HARP-VLA 76.3%，π0.5 69.2%，π0 56.3%，OpenVLA-OFT 60.9%，UniVLA 38.4%，OpenVLA 10.4%；摘要中的「7.1%」是对 π0.5 的差值（76.3 减 69.2）。
+
 ## 局限
 
 作者自述（局限节）：
@@ -123,13 +128,6 @@ HARP-VLA 将配对桥接数据与非配对视频结合，是人机表征对齐�
 - 表 3 里 OpenVLA 为 10.4%，且 OpenVLA 在真机只用一帧动作输出，与其他基线设置不同（A.6），不宜当作强基线。
 - 阶段 2 预测的是 LAM 标签；论文没有给出 LAM 标签本身对人类视频是否真的跨域一致的直接评估，只在 UMAP 做定性展示（图 4，第 4.1 节）。
 - 代码仓库为匿名账号且本次访问不可达；开源状态待核实。
-
-## 关键结果（便于对照）
-
-- 表示对齐（表 1，93 对留出示范）：平均 R@1 未适配 43.55，HR-Align 原方法（HR）45.16，HARP-HR 53.23，HARP-L2 61.83，HARP-SR 74.74，HARP-SRPD 78.50（附表 A3 另给 MRR）。
-- RLBench（表 2）：冻结编码器 18 任务，未适配 37.56，HARP-L2 40.78，HARP-SR 43.41，HARP-SRPD 46.59。
-- CALVIN ABC→D（表 4）：HARP-VLA 平均长度 4.481，不冻结编码器 4.250，L2 对齐 4.044，OpenVLA-OFT 3.917。
-- 真机（表 3）：HARP-VLA 76.3%，π0.5 69.2%，π0 56.3%，OpenVLA-OFT 60.9%，UniVLA 38.4%，OpenVLA 10.4%；摘要中的「7.1%」是对 π0.5 的差值（76.3 减 69.2）。
 
 ## 关联页面
 

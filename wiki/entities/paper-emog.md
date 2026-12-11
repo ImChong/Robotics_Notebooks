@@ -2,17 +2,17 @@
 type: entity
 tags: [paper, humanoid, locomotion, nju]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-10
 arxiv: "2609.14432"
-
-related:
-  - ../overview/embodied-resources-10-papers-technology-map.md
-  - ../tasks/manipulation.md
+summary: "EMoG（arXiv:2609.14432）：连续情绪风格码与物理步态指令解耦；统一 RL tracker；G1 真机情绪步态演示。"
+original: ../../sources/papers/emog_arxiv_2609_14432.md
 sources:
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md
   - ../../sources/papers/emog_arxiv_2609_14432.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_resources_effvla_2026-09-15.md
-summary: "EMoG（arXiv:2609.14432）：连续情绪风格码与物理步态指令解耦；统一 RL tracker；G1 真机情绪步态演示。"
+related:
+  - ../overview/embodied-resources-10-papers-technology-map.md
+  - ../tasks/manipulation.md
 ---
 
 # EMoG：情绪调制人形步态生成
@@ -78,6 +78,17 @@ flowchart TD
 
 **读法：** 真正的技术赌注在「**解耦**」——风格码与物理指令必须互不污染。若风格一加大就跟不住速度指令，整套设计就退化成风格化运动生成。
 
+## 工程实践
+
+| 项 | 内容 |
+|----|------|
+| 开源 | **待发布** |
+| 复现 | 若有官方仓库，从 README 环境 → 数据 → 训练/评测顺序推进 |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 实验与评测
 
 | 维度 | 报告内容 | 读法 |
@@ -110,13 +121,6 @@ flowchart TD
 2. 读数时区分仿真主结果与真机/feasibility 子集。
 3. 交叉对比同盘点内相关工作，避免孤立引用单点数字。
 
-## 工程实践
-
-| 项 | 内容 |
-|----|------|
-| 开源 | **待发布** |
-| 复现 | 若有官方仓库，从 README 环境 → 数据 → 训练/评测顺序推进 |
-
 ## 局限与风险
 
 - 结论范围以 arXiv 与项目页为准；待发布代码无法独立验数。
@@ -131,6 +135,7 @@ flowchart TD
 - [EMoG 论文摘录](../../sources/papers/emog_arxiv_2609_14432.md)
 - [具身智能小站 2026-09-15 盘点](../../sources/blogs/wechat_embodied_station_9_papers_resources_effvla_2026-09-15.md)
 - [arXiv PDF](https://arxiv.org/pdf/2609.14432)：已通读方法部分（实验与附录以略读为准）：§III 方法（A 情绪风格表示、B 步态采集与精炼、C 情绪步态生成与跟踪、D 语言接口）
+- [wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md)
 
 ## 推荐继续阅读
 

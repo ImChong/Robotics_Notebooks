@@ -2,15 +2,16 @@
 type: entity
 tags: [paper, safe-rl, reinforcement-learning, game]
 status: complete
-updated: 2026-09-27
+updated: 2026-12-10
 arxiv: "2609.27312"
-related:
-  - ../overview/embodied-research-12-papers-recover-wam-technology-map.md
-  - ../tasks/manipulation.md
+summary: "S2C（2609.27312）：先学鲁棒安全过滤器，再在过滤环境中训练竞争策略；达阵游戏测胜率与可利用性。"
+original: ../../sources/papers/s2c_safety_filtered_rl_arxiv_2609_27312.md
 sources:
   - ../../sources/papers/s2c_safety_filtered_rl_arxiv_2609_27312.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_recover_wam_2026-09-27.md
-summary: "S2C（2609.27312）：先学鲁棒安全过滤器，再在过滤环境中训练竞争策略；达阵游戏测胜率与可利用性。"
+related:
+  - ../overview/embodied-research-12-papers-recover-wam-technology-map.md
+  - ../tasks/manipulation.md
 ---
 
 # S2C
@@ -53,6 +54,10 @@ flowchart TD
 
 图依据：论文 §V（Fig. 3、Algorithm 1）、§V-A/B/C
 
+## 工程实践
+
+- 在工程复现与系统集成中需明确实时预算、硬件接口/仿真环境版本与安全保护阈值，并按目标平台标定关键超参。
+
 ## 核心信息
 
 | 项 | 内容 |
@@ -65,11 +70,6 @@ flowchart TD
 ## 实验与评测（公众号口径）
 
 - 指标与数字以 [公众号盘点](../../sources/blogs/wechat_embodied_station_12_papers_recover_wam_2026-09-27.md) 与 **原文 PDF** 为准；读复现前核对仿真/真机与 attempt 定义。
-
-
-## 源码运行时序图
-
-**不适用**（无统一官方入口或未开源）。
 
 ## 与其他工作对比
 
@@ -89,6 +89,14 @@ flowchart TD
 2. 开源为 **待发布** 时从项目页/GitHub 再核实一次再写复现计划。
 3. 涉及异步 WAM 或恢复评测时，同时记录 **正常起点 SR** 与 **偏差后恢复率**（若适用）。
 
+
+## 源码运行时序图
+
+**不适用**（无统一官方入口或未开源）。
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [具身研究 12 篇（恢复/WAM）技术地图](../overview/embodied-research-12-papers-recover-wam-technology-map.md)
@@ -104,4 +112,3 @@ flowchart TD
 
 - [arXiv:2609.27312](https://arxiv.org/abs/2609.27312)
 - [项目页](https://alliance-ai.cs.jhu.edu/s2c/)
-

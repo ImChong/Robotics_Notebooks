@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
-status: stub
-updated: 2026-11-26
+status: complete
+updated: 2026-12-10
 venue: "2025.10"
+summary: "ActiveUMI 提出基于便携 Meta Quest 3s VR 套件的野外双臂示教与主动视角控制框架，在同步采集腕部双目与头显主动第一人称视角后微调 π0 VLA，在 5 项双臂真实任务上取得 70% 域内平均成功率与 56% 跨场景泛化成功率。"
+original: ../../sources/papers/humanoid_pnb_activeumi-robotic-manipulation-with-active-perce.md
+sources:
+  - ../../sources/papers/humanoid_pnb_activeumi-robotic-manipulation-with-active-perce.md
 related:
   - ../overview/paper-notebook-category-06-manipulation.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_activeumi-robotic-manipulation-with-active-perce.md
-summary: "ActiveUMI 提出基于便携 Meta Quest 3s VR 套件的野外双臂示教与主动视角控制框架，在同步采集腕部双目与头显主动第一人称视角后微调 π0 VLA，在 5 项双臂真实任务上取得 70% 域内平均成功率与 56% 跨场景泛化成功率。"
 ---
 
 # ActiveUMI
@@ -36,19 +37,6 @@ ActiveUMI 是一个无需真机在场的便携式双臂灵巧操作数据采集�
 - **打破传统 UMI 依赖固定/腕部视角的感知瓶颈**：常规手持式采集器仅靠随手臂移动的腕部相机观测，视角受操作约束而非感知需要驱动；ActiveUMI 证明将操作员主动转头/移动视角的动作纳入 20-DoF 策略空间（双臂各 6-DoF + 夹爪各 1-DoF + 头部 6-DoF），能显著克服遮挡与长程状态识别难题。
 - **兼具自然动作采集吞吐率与 VR 级定位精度**：相比真机遥操作，ActiveUMI 在 `Rope boxing` 与 `Shirt folding` 上的耗时倍率分别仅为徒手演示的 **2.06×** 与 **1.49×**（遥操作为 **3.27×** 与 **2.63×**），同时相对位姿误差（RPE）仅 **4.0 mm**（比传统 UMI 的 **10.1 mm** 降低约 **2.5×**）。
 - **与 [机器人学习论文笔记总索引](../overview/humanoid-paper-notebooks-index.md) 及 [操作分类页](../overview/paper-notebook-category-06-manipulation.md) 衔接**：补足了野外人类示教（in-the-wild human demonstrations）中「主动感知（active perception）」这一关键缺失环节。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 分类 | 06_Manipulation |
-| 作者 / 机构 | Qiyuan Zeng*、Chengmeng Li、Jude St. John†、Zhongyi Zhou、Junjie Wen、Guorui Feng†、Yichen Zhu*†、Yi Xu（上海大学、Stanford University、美的集团） |
-| 论文 | arXiv:2510.01607v1（<https://arxiv.org/abs/2510.01607>） |
-| 项目页 | <https://activeumi.github.io> |
-| 硬件平台 | Meta Quest 3s HMD + 改造控制器（配微型电机复制夹爪与腕部鱼眼相机）+ 背包式便携 PC 与电池；真机测试床为 3 台 6-DoF **ARX R5** 机械臂 |
-| 策略与控制 | 基于 **$\pi_0$** VLA 微调（50k 步，余弦学习率调度）；**30 Hz** 采样与闭环控制（20-DoF 动作：6-DoF × 3 + 夹爪 1-DoF × 2） |
-| 深读状态 | 待撰写（[PROGRESS.md](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/papers/PROGRESS.md)） |
-| 计划文件夹 | `papers/06_Manipulation/activeumi-robotic-manipulation-with-active-perce` |
 
 ## 核心机制（归纳）
 
@@ -93,6 +81,23 @@ flowchart LR
 - **穿戴式便携配置与端到端标定落地（§3.1, §3.3）**：整套供电与便携 PC 置于双肩背包内，脱离固定桌面电源与工作站；在真实部署前必须先通过 `B` 键重置零点、物理夹爪底座对齐或 **3 cm** 触觉振动归零建立统一世界坐标系，保证控制器尖端与真机夹爪 1:1 映射。
 - **双臂 + 主动头视机械臂同步控制（§4.1）**：使用 3 台 6-DoF **ARX R5** 机械臂在 **30 Hz** 下接收 **$\pi_0$** 输出的 `6-DoF × 3 + 夹爪 1-DoF × 2`（共 20-DoF）动作；若目标平台仅有固定相机或纯腕部相机，则只能退化至 14-DoF 并面临显著遮挡损失。
 - **低成本混训策略（§4.3, Table 3）**：在拥有野外 ActiveUMI 示教后，仅补充 **1%** 的真机遥操作微调数据即可显著弥补外观/运动学域差（叠衬衫成功率 80% → **95%**）。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 分类 | 06_Manipulation |
+| 作者 / 机构 | Qiyuan Zeng*、Chengmeng Li、Jude St. John†、Zhongyi Zhou、Junjie Wen、Guorui Feng†、Yichen Zhu*†、Yi Xu（上海大学、Stanford University、美的集团） |
+| 论文 | arXiv:2510.01607v1（<https://arxiv.org/abs/2510.01607>） |
+| 项目页 | <https://activeumi.github.io> |
+| 硬件平台 | Meta Quest 3s HMD + 改造控制器（配微型电机复制夹爪与腕部鱼眼相机）+ 背包式便携 PC 与电池；真机测试床为 3 台 6-DoF **ARX R5** 机械臂 |
+| 策略与控制 | 基于 **$\pi_0$** VLA 微调（50k 步，余弦学习率调度）；**30 Hz** 采样与闭环控制（20-DoF 动作：6-DoF × 3 + 夹爪 1-DoF × 2） |
+| 深读状态 | 待撰写（[PROGRESS.md](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/papers/PROGRESS.md)） |
+| 计划文件夹 | `papers/06_Manipulation/activeumi-robotic-manipulation-with-active-perce` |
 
 ## 实验与评测
 

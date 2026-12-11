@@ -1,24 +1,29 @@
 ---
 type: entity
+project_id: multi-teacher-opd-flow-vla
 tags: [paper, vla, flow-matching, on-policy-distillation, multi-teacher, policy-consolidation]
 status: complete
-updated: 2026-10-22
-project_id: multi-teacher-opd-flow-vla
+updated: 2026-12-10
 arxiv: "2610.21522"
+summary: "Multi-Teacher On-Policy Distillation（arXiv:2610.21522）：把多个领域专家 Flow-VLA 的能力蒸馏到一个学生策略，在学生自己的环境观测与动作流轨迹上监督速度场。"
+original: ../../sources/papers/multi_teacher_opd_flow_vla_arxiv_2610_21522.md
+sources:
+  - ../../sources/papers/multi_teacher_opd_flow_vla_arxiv_2610_21522.md
+  - ../../sources/raw/wechat_senlanke_manipulation_33_papers_2026-10-12_16.md
 related:
   - ../methods/vla.md
   - ../methods/reinforcement-learning.md
   - ../concepts/flow-matching-embodied-policy.md
   - ../tasks/manipulation.md
-sources:
-  - ../../sources/papers/multi_teacher_opd_flow_vla_arxiv_2610_21522.md
-  - ../../sources/raw/wechat_senlanke_manipulation_33_papers_2026-10-12_16.md
-summary: "Multi-Teacher On-Policy Distillation（arXiv:2610.21522）：把多个领域专家 Flow-VLA 的能力蒸馏到一个学生策略，在学生自己的环境观测与动作流轨迹上监督速度场。"
 ---
 
 # 面向 Flow-VLA 的多教师 On-Policy 蒸馏
 
 **这篇工作把多个专门化的 Flow-based VLA 合并为一个共享学生策略：学生先与环境交互，再在它自己生成的动作流轨迹上接受各教师的速度监督。**
+
+## 一句话定义
+
+**面向 Flow-VLA 的多教师 On-Policy 蒸馏**：Multi-Teacher On-Policy Distillation（arXiv:2610.21522）：把多个领域专家 Flow-VLA 的能力蒸馏到一个学生策略，在学生自己的环境观测与动作流轨迹上监督速度场。
 
 ## 英文缩写速查
 
@@ -50,15 +55,6 @@ flowchart TD
 
 图依据：论文 §3 问题设定、§4.1 Student-Driven Environment Collection、§4.2 Velocity Loss on Student Flow States、§4.3 Alternating Collection and Student Updates / Fig.1
 
-## 核心信息
-
-| 项目 | 内容 |
-|------|------|
-| arXiv | [2610.21522](https://arxiv.org/abs/2610.21522) |
-| 作者 | Lichao Ni, Yuhan Liu, Pengfei Li, Guanghuan Fang（arXiv 作者列表） |
-| 机构 | 未核实（摘要页未列） |
-| 开源状态 | **未核查代码**（arXiv 摘要页未列代码链接；项目页未知） |
-
 ## 核心原理
 
 - **两层在线蒸馏：** 学生与环境交互产生新经验，并在自己生成的动作流轨迹上接受教师监督。
@@ -70,6 +66,19 @@ flowchart TD
 
 - 论文摘要未给出代码链接，复现需依赖论文描述。
 - 源码运行时序图：**不适用**（无官方代码入口可核对）。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 项目 | 内容 |
+|------|------|
+| arXiv | [2610.21522](https://arxiv.org/abs/2610.21522) |
+| 作者 | Lichao Ni, Yuhan Liu, Pengfei Li, Guanghuan Fang（arXiv 作者列表） |
+| 机构 | 未核实（摘要页未列） |
+| 开源状态 | **未核查代码**（arXiv 摘要页未列代码链接；项目页未知） |
 
 ## 评测与结果
 

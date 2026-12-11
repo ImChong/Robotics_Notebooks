@@ -1,19 +1,13 @@
 ---
 type: entity
 project_id: kinora
-tags:
-  - paper
-  - text-to-motion
-  - motion-retargeting
-  - humanoid
-  - workflow
-  - ucas
+tags: [paper, text-to-motion, motion-retargeting, humanoid, workflow, ucas]
 status: complete
-updated: 2026-11-11
+updated: 2026-12-10
 arxiv: "2611.11601"
-code: https://github.com/PoirotJin/kinora
-original:
-  - ../../sources/papers/kinora_arxiv_2611_11601.md
+code: "https://github.com/PoirotJin/kinora"
+summary: "Kinora（arXiv:2611.11601）：以 Kimodo 为生成后端，把文本生成、局部编辑、G1 重定向与动力学验收组织成不可变候选加显式验收的版本化工作流；评测仅为少量工程回归与诊断，不证明语义更准或真机更安全。"
+original: ../../sources/papers/kinora_arxiv_2611_11601.md
 sources:
   - ../../sources/papers/kinora_arxiv_2611_11601.md
 related:
@@ -26,7 +20,6 @@ related:
   - ../concepts/sim2real.md
   - ../methods/diffusion-motion-generation.md
   - ../methods/inverse-dynamics-control.md
-summary: "Kinora（arXiv:2611.11601）：以 Kimodo 为生成后端，把文本生成、局部编辑、G1 重定向与动力学验收组织成不可变候选加显式验收的版本化工作流；评测仅为少量工程回归与诊断，不证明语义更准或真机更安全。"
 ---
 
 # Kinora：动作生成—重定向—验证的版本化工作流（arXiv:2611.11601）
@@ -78,6 +71,31 @@ flowchart LR
 - **修复与拼接（§4）：** 修复用含上下文的推理窗口；拼接分四阶段（收尾站定、走向目标、减速站定、进入目标动作），接缝限值 0.20 m / 120 m/s² / π/6 rad，序列级 0.25 m / 150 m/s² / π/4 rad，被称为工程拒收界限而非感知质量目标。
 - **机器人层（§5）：** 编辑只产生新候选，撤销/重做走版本；平滑界为关节 4 rad/s、40 rad/s²、800 rad/s³ 与根平移 0.5 m/s、5 m/s²、100 m/s³；逆动力学根力/力矩残差比 ≤0.01（式 5）；之后 MuJoCo 连续回放，跟踪界根位置 0.02 m、根旋转 0.05 rad、关节 0.05 rad。缺必要物理参数则不能给出动力学成功结论。
 
+## 工程实践
+
+- **环境（§6.1）：** Linux x86_64、Python 3.10、48 GiB NVIDIA GPU、PyTorch 2.5.1 / CUDA 12.4、MuJoCo 3.4.0，上游 Kimodo 固定提交 e1c219c；服务端 0.5.1、Gadget 0.15.2。
+- **获取方式（附录 A）：** 仓库是文档与下载入口，完整服务端为 Release 资产 kinora-server-0.5.1.zip（428 文件，含 SOURCE_MANIFEST.json，论文给出 SHA-256）；复现顺序是解压、校验清单、按安装指南、跑公开快速测试、装授权的运行时/模型资产、跑完整环境自检。GPU 与 G1 诊断脚本为 scripts/validate_kimodo_edit.py 与 scripts/validate_g1_editor.py，合成夹具在 scripts/fixtures/。本节为论文自述，我未下载或运行。
+- **依赖：** Kimodo 权重、机器人资产、TMR 检索资产需另装；许可需另行遵守（§2、附录 A）。仓库 README 称 Kinora 自有代码为 Apache-2.0。
+- **使用判据（附录 A）：** 报告代码与模型版本、种子与提示、各阶段通过/失败、警告，以及回放是否真的运行；保留被拒案例，不要用成功种子悄悄替换失败种子。
+- **版本差异：** 仓库 README（读于 2026-11-11）已升至服务端 0.5.2，并称转弯拼接漂移由约 14.3 cm 降到 4.6 cm、超 8 cm 候选会被隔离，对应文档 docs/FOOT_CONTACT_0.5.2.md 我未读，未核实。
+
+### 源码运行时序图
+
+官方仓库 `PoirotJin/kinora` 包含可执行模块与脚本入口 `scripts/collection_infer.py`、`scripts/inference_worker.py` 与 `scripts/inference_capacity.py`（检出符号 `WorkerDisconnected, run_batch, private_folder`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant ENT as scripts/collection_infer.py
+    participant COR as scripts/inference_worker.py
+    participant MOD as scripts/inference_capacity.py
+    participant OUT as inference_metadata
+    ENT->>COR: Load config & launch pipeline via run_batch
+    COR->>MOD: Execute core step with WorkerDisconnected
+    MOD-->>COR: Return intermediate state and predictions
+    COR->>OUT: Emit outputs, metrics, or artifacts
+```
+
 ## 主要结果（论文 §6）
 
 | 检查 | 结果 | 范围（论文口径） |
@@ -108,14 +126,6 @@ flowchart LR
 2. 验收分层：几何与平滑界、逆动力学残差比 ≤0.01、MuJoCo 有界回放，负例悬空轨迹能被正确隔离（§5、表 3）。
 3. 评测是工程回归（156 + 49 次通过）与 4 个 CUDA 案例，转弯拼接仍有 14.3 cm 漂移警告（表 1、表 2）。
 4. 局限：样本极窄、无统计与竞品比较、无硬件实验、只验证 G1，阈值无灵敏度分析（§7）。
-
-## 工程实践
-
-- **环境（§6.1）：** Linux x86_64、Python 3.10、48 GiB NVIDIA GPU、PyTorch 2.5.1 / CUDA 12.4、MuJoCo 3.4.0，上游 Kimodo 固定提交 e1c219c；服务端 0.5.1、Gadget 0.15.2。
-- **获取方式（附录 A）：** 仓库是文档与下载入口，完整服务端为 Release 资产 kinora-server-0.5.1.zip（428 文件，含 SOURCE_MANIFEST.json，论文给出 SHA-256）；复现顺序是解压、校验清单、按安装指南、跑公开快速测试、装授权的运行时/模型资产、跑完整环境自检。GPU 与 G1 诊断脚本为 scripts/validate_kimodo_edit.py 与 scripts/validate_g1_editor.py，合成夹具在 scripts/fixtures/。本节为论文自述，我未下载或运行。
-- **依赖：** Kimodo 权重、机器人资产、TMR 检索资产需另装；许可需另行遵守（§2、附录 A）。仓库 README 称 Kinora 自有代码为 Apache-2.0。
-- **使用判据（附录 A）：** 报告代码与模型版本、种子与提示、各阶段通过/失败、警告，以及回放是否真的运行；保留被拒案例，不要用成功种子悄悄替换失败种子。
-- **版本差异：** 仓库 README（读于 2026-11-11）已升至服务端 0.5.2，并称转弯拼接漂移由约 14.3 cm 降到 4.6 cm、超 8 cm 候选会被隔离，对应文档 docs/FOOT_CONTACT_0.5.2.md 我未读，未核实。
 
 ## 与文章说法的核对
 

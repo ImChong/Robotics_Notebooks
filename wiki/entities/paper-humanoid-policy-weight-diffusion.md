@@ -1,11 +1,15 @@
 ---
 type: entity
+project_id: humanoid-policy-weight-diffusion
 tags: [paper, humanoid, diffusion, weight-space, generative-model, unitree-g1, ppo, berkeley, zero-shot-deployment]
 status: complete
-updated: 2026-10-15
-project_id: humanoid-policy-weight-diffusion
+updated: 2026-12-10
 arxiv: "2610.20606"
-project: https://humanoid-weight-diffusion.github.io/
+project: "https://humanoid-weight-diffusion.github.io/"
+summary: "人形策略权重扩散（arXiv:2610.20606）：PPO 训出的 G1 actor 权重经线性自编码器压缩，再由 DiT 生成可部署网络；行走、跳舞、旋踢仿真成功率约 0.997–0.999；每个动作单独建模；代码待发布（UC Berkeley）。"
+original: ../../sources/papers/humanoid_weight_diffusion_arxiv_2610_20606.md
+sources:
+  - ../../sources/papers/humanoid_weight_diffusion_arxiv_2610_20606.md
 related:
   - ../concepts/diffusion-transformer.md
   - ../concepts/diffusion-model.md
@@ -13,14 +17,15 @@ related:
   - ../methods/diffusion-policy.md
   - ../concepts/sim2real.md
   - ./mjlab.md
-sources:
-  - ../../sources/papers/humanoid_weight_diffusion_arxiv_2610_20606.md
-summary: "人形策略权重扩散（arXiv:2610.20606）：PPO 训出的 G1 actor 权重经线性自编码器压缩，再由 DiT 生成可部署网络；行走、跳舞、旋踢仿真成功率约 0.997–0.999；每个动作单独建模；代码待发布（UC Berkeley）。"
 ---
 
 # 人形策略权重扩散：直接生成可执行的策略网络
 
 **Modeling and Understanding Neural Weights of Humanoid Policies with Diffusion**（[arXiv:2610.20606](https://arxiv.org/abs/2610.20606)，[项目页](https://humanoid-weight-diffusion.github.io/)）把人形控制策略的 actor 网络视作可学习的数据对象：在权重空间中训练生成模型，直接采样出新的可部署网络，并分析权重空间的结构。
+
+## 一句话定义
+
+**人形策略权重扩散：直接生成可执行的策略网络**：人形策略权重扩散（arXiv:2610.20606）：PPO 训出的 G1 actor 权重经线性自编码器压缩，再由 DiT 生成可部署网络；行走、跳舞、旋踢仿真成功率约 0.997–0.999；每个动作单独建模；代码待发布（UC Berkeley）。
 
 ## 英文缩写速查
 
@@ -37,16 +42,6 @@ summary: "人形策略权重扩散（arXiv:2610.20606）：PPO 训出的 G1 acto
 - **换一个视角看策略：** 通常把策略当作输出动作的函数；本文把它当作可被生成的参数对象，为「策略库」或「按需生成网络」提供了一条思路。
 - **权重空间的可解释线索：** 第一层权重呈现与机器人运动学相关的结构，且在 RL 与 IL 下都出现，提示它可能反映本体而非训练方法。
 - **边界很清楚：** 每个动作单独建模，作者也明确尚不能推断任意新技能的生成能力。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 加州大学伯克利分校（UC Berkeley），据项目页作者列表 |
-| **作者** | Huixuan Cheng, Bike Zhang, Shankar Sastry, Koushil Sreenath（通讯） |
-| **平台 / 数据** | Unitree G1；mjlab 中 PPO 训练的 actor 网络；每动作约 6,000 个 actor |
-| **任务** | 行走（速度指令）、跳舞、旋踢（动作跟踪） |
-| **开源** | **待发布**（截至 2026-10-15，项目页标注 "Code · coming soon"，未列仓库） |
 
 ## 核心原理
 
@@ -80,6 +75,20 @@ flowchart TB
 | 评测指标 | 同时看成功率与跟踪误差，并与「同距离噪声扰动」基线对比，排除记忆化 |
 | 训练方式 | RL 教师可直接用于生成；IL 蒸馏网络的成功率略低（0.992–0.998） |
 | 源码运行时序图 | **不适用**（截至 2026-10-15 代码标注为待发布，无可运行仓库） |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 加州大学伯克利分校（UC Berkeley），据项目页作者列表 |
+| **作者** | Huixuan Cheng, Bike Zhang, Shankar Sastry, Koushil Sreenath（通讯） |
+| **平台 / 数据** | Unitree G1；mjlab 中 PPO 训练的 actor 网络；每动作约 6,000 个 actor |
+| **任务** | 行走（速度指令）、跳舞、旋踢（动作跟踪） |
+| **开源** | **待发布**（截至 2026-10-15，项目页标注 "Code · coming soon"，未列仓库） |
 
 ## 实验与评测
 

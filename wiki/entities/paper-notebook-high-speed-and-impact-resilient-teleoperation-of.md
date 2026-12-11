@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
-status: stub
-updated: 2026-09-15
+status: complete
+updated: 2026-12-10
 arxiv: "2409.04639"
+summary: "人形遥操作长期是难题，需要软硬件协同进步才能实现无缝直观的控制。本文提出一个集成方案，由几大要素构成：① 免标定（calibration-free）的动作捕捉与重定向——仅用 7 个 IMU 即可生成全身机器人参考；② 低延迟的快速全身运动学流式工具箱，降低端到端延迟；③ 高带宽摆线执行器（cycloidal actuators），使机器人能高速且抗冲击。在人形机器人 Nadia 上验证，通过感知、控制与驱动的协同进步，展示了遥操作的前所未有的性能。"
+original: ../../sources/papers/humanoid_pnb_high-speed-and-impact-resilient-teleoperation-of.md
+sources:
+  - ../../sources/papers/humanoid_pnb_high-speed-and-impact-resilient-teleoperation-of.md
 related:
   - ../overview/paper-notebook-category-07-teleoperation.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_high-speed-and-impact-resilient-teleoperation-of.md
-summary: "人形遥操作长期是难题，需要软硬件协同进步才能实现无缝直观的控制。本文提出一个集成方案，由几大要素构成：① 免标定（calibration-free）的动作捕捉与重定向——仅用 7 个 IMU 即可生成全身机器人参考；② 低延迟的快速全身运动学流式工具箱，降低端到端延迟；③ 高带宽摆线执行器（cycloidal actuators），使机器人能高速且抗冲击。在人形机器人 Nadia 上验证，通过感知、控制与驱动的协同进步，展示了遥操作的前所未有的性能。"
 ---
 
 # High-Speed and Impact Resilient Teleoperation of Humanoid Robots
@@ -60,12 +61,6 @@ flowchart LR
 
 图依据：论文 §II / Fig.2、§III–§V。
 
-## 解决什么问题
-
-人形遥操作要做到**高速、抗冲击、低延迟**，需软硬件同步突破： - **动捕标定**繁琐、传感器多； - **延迟**高导致控制不跟手； - **执行器**带宽不足，难高速/抗冲击。
-
-论文要：一套**感知 + 控制 + 驱动**协同的集成方案。
-
 ## 核心机制
 
 1. **软硬件一体的高速抗冲击遥操作**：感知 + 控制 + 驱动协同；
@@ -74,6 +69,18 @@ flowchart LR
 4. **高带宽摆线执行器**：使高速与抗冲击成为可能（Nadia 验证）。
 
 方法拆解（深读笔记小节）：免标定动捕 + 重定向（仅 7 IMU）；低延迟全身运动学流式工具箱；高带宽摆线执行器（高速 + 抗冲击）；验证；🧭 整体流程（mermaid）。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+人形遥操作要做到**高速、抗冲击、低延迟**，需软硬件同步突破： - **动捕标定**繁琐、传感器多； - **延迟**高导致控制不跟手； - **执行器**带宽不足，难高速/抗冲击。
+
+论文要：一套**感知 + 控制 + 驱动**协同的集成方案。
 
 ## 核心信息
 
@@ -100,12 +107,20 @@ flowchart LR
 - 下游价值可能大于遥操作本身：高速抗冲击让「动态、接触丰富」的演示采集成为可能，直接服务后续学习类方法的数据侧。
 - 本页为 **笔记摘要**，量化 benchmark 与实机指标以笔记页与论文 PDF 为准（见 [参考来源](#参考来源)）。
 
+## 与其他工作对比
+
+- 与 [paper-notebook-category-07-teleoperation](../overview/paper-notebook-category-07-teleoperation.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [动作重定向](../methods/motion-retargeting-gmr.md) — 延伸阅读，对照跨本体运动映射问题。
 - [遥操作](../tasks/teleoperation.md) — 延伸阅读，了解操作员与机器人之间的控制接口。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-07-teleoperation](../overview/paper-notebook-category-07-teleoperation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

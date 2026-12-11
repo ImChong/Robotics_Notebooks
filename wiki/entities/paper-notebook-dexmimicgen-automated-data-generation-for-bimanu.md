@@ -4,13 +4,13 @@ tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
 status: complete
 updated: 2026-12-10
 arxiv: "2410.24185"
+summary: "从人类演示模仿学习能有效教机器人操作，但数据采集是主要瓶颈。在仿真里自动生成数据是有吸引力、可扩展的替代。为此提出 DexMimicGen：一个大规模自动数据生成系统，从少量人类演示为带灵巧手的人形机器人合成出大量轨迹。系统包含一组覆盖多种双手操作行为的仿真环境，能从 60 条源人类演示生成 21,000 条演示；并在真实人形的易拉罐分拣（can sorting）任务上部署验证，评估了数据生成与策略学习的多种设计选择。"
+original: ../../sources/papers/humanoid_pnb_dexmimicgen.md
+sources:
+  - ../../sources/papers/humanoid_pnb_dexmimicgen.md
 related:
   - ../overview/paper-notebook-category-11-simulation-benchmark.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_dexmimicgen.md
-summary: "从人类演示模仿学习能有效教机器人操作，但数据采集是主要瓶颈。在仿真里自动生成数据是有吸引力、可扩展的替代。为此提出 DexMimicGen：一个大规模自动数据生成系统，从少量人类演示为带灵巧手的人形机器人合成出大量轨迹。系统包含一组覆盖多种双手操作行为的仿真环境，能从 60 条源人类演示生成 21,000 条演示；并在真实人形的易拉罐分拣（can sorting）任务上部署验证，评估了数据生成与策略学习的多种设计选择。"
-original: ../../sources/papers/humanoid_pnb_dexmimicgen.md
 ---
 
 # DexMimicGen
@@ -66,12 +66,6 @@ flowchart TB
 
 图依据：论文 §III Prerequisites（MimicGen）/ §IV-A–D DexMimicGen Method（Fig.2–3）/ §VI-D Real-World Evaluation（数字孪生流程，Fig.1）。
 
-## 解决什么问题
-
-模仿学习**数据采集贵**，对**双手灵巧人形**尤甚： - 人类演示**难采、量小**； - 双手灵巧协调复杂； - 需可扩展的数据来源。
-
-DexMimicGen 要：从**极少量人类演示**在仿真里**自动合成大规模**双手灵巧演示。
-
 ## 核心机制
 
 1. **大规模自动数据生成系统**：少演示合成海量双手灵巧轨迹；
@@ -80,6 +74,21 @@ DexMimicGen 要：从**极少量人类演示**在仿真里**自动合成大规�
 4. **真机部署**：人形易拉罐分拣验证。
 
 方法拆解（深读笔记小节）：少演示 → 大规模轨迹合成；覆盖多种双手行为的仿真环境；真实→仿真→真实；结果；🧭 整体流程（mermaid）。
+
+## 工程实践
+
+- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
+- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+模仿学习**数据采集贵**，对**双手灵巧人形**尤甚： - 人类演示**难采、量小**； - 双手灵巧协调复杂； - 需可扩展的数据来源。
+
+DexMimicGen 要：从**极少量人类演示**在仿真里**自动合成大规模**双手灵巧演示。
 
 ## 核心信息
 
@@ -106,10 +115,17 @@ DexMimicGen 要：从**极少量人类演示**在仿真里**自动合成大规�
 - 定位：与 HumanoidGen、Mimicking-Bench 同属人形操作数据生态（同出 NVIDIA/UT 系），差异在于本文主攻 **双手灵巧** 这一数据最稀缺、最该自动化的方向。
 - 本页为笔记摘要，量化 benchmark、消融与实机指标以深读笔记与论文 PDF 为准。
 
-## 工程实践
+## 结论
 
-- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
-- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+**本页为 HMI 开源主表对应的独立详情节点：先抓住问题接口与开源边界，再决定是否深挖训练细节。**
+
+- 数值与消融以论文 PDF / 官方仓库为准。
+- 与相邻 VLA / 仿真 / 数据生成页交叉阅读，避免重复造页。
+- 若仅有笔记摘要，部署前必须回一手 README。
+
+## 与其他工作对比
+
+- 与 [paper-notebook-category-11-simulation-benchmark](../overview/paper-notebook-category-11-simulation-benchmark.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
 
 ## 局限与风险
 
@@ -121,19 +137,10 @@ DexMimicGen 要：从**极少量人类演示**在仿真里**自动合成大规�
 - [模仿学习](../methods/imitation-learning.md) — 延伸阅读，了解从示范或参考动作学习。
 - [机器人操作](../tasks/manipulation.md) — 延伸阅读，对照机器人操作任务。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-11-simulation-benchmark](../overview/paper-notebook-category-11-simulation-benchmark.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)
-
-
-## 结论
-
-**本页为 HMI 开源主表对应的独立详情节点：先抓住问题接口与开源边界，再决定是否深挖训练细节。**
-
-- 数值与消融以论文 PDF / 官方仓库为准。
-- 与相邻 VLA / 仿真 / 数据生成页交叉阅读，避免重复造页。
-- 若仅有笔记摘要，部署前必须回一手 README。
 
 ## 参考来源
 

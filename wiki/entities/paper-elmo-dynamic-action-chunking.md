@@ -1,14 +1,13 @@
 ---
 type: entity
 project_id: elmo-dynamic-action-chunking
-arxiv: "2611.34741"
-project: https://uoft-isl.github.io/elmo.github.io/
 tags: [paper, manipulation, imitation-learning, action-chunking, vla, utoronto, vector-institute]
 status: complete
-updated: 2026-11-29
+updated: 2026-12-10
+arxiv: "2611.34741"
+project: "https://uoft-isl.github.io/elmo.github.io/"
 summary: "ELMO 用动态边界触发高层 VLA 更新潜在意图，低层每个控制步仍根据腕相机与本体状态重算动作窗口。"
-original:
-  - ../../sources/papers/elmo_arxiv_2611_34741.md
+original: ../../sources/papers/elmo_arxiv_2611_34741.md
 sources:
   - ../../sources/papers/elmo_arxiv_2611_34741.md
   - ../../sources/sites/elmo-project.md
@@ -33,15 +32,6 @@ ELMO 让高层规划器在习得的动作段边界更新意图，让低层在同
 | VLA | Vision-Language-Action | 在片段边界用图像、指令和历史更新意图 |
 | GRU | Gated Recurrent Unit | 累积腕视图及本体状态 |
 | ID / OOD | In-Distribution / Out-of-Distribution | Blocks 按训练位置或留出颜色–位置组合评估 |
-
-## 核心信息
-
-| 项目 | 内容 |
-|---|---|
-| 机构 | 多伦多大学（University of Toronto）、矢量研究所（Vector Institute） |
-| 论文 | [arXiv:2611.34741v1](https://arxiv.org/abs/2611.34741)，2026-11-25 |
-| 评测 | LIBERO、LIBERO-Plus、CALVIN、Blocks，以及双臂 ALOHA 真机 |
-| 公开状态 | [作者代码入口](https://github.com/uoft-isl/ELMO)只有占位 README；Blocks 数据集标为待发布 |
 
 ## 为什么重要
 
@@ -69,6 +59,23 @@ flowchart LR
   B --> O
 ```
 
+## 工程实践
+
+设计复现时分别记录高层规划调用频率、当前动作预测窗口和真实下发频率。真机使用 ACT 式时序集成平滑重叠预测，ELMO 每步查策略，SmolVLA 因算力开销每 10 步查询；不能将真机差距仅归因于 latent。评测增加错动非目标物、超时、故障分型，而不是只看平均成功率。
+
+### 源码运行时序图
+
+**不适用**：官方入口 https://github.com/uoft-isl/ELMO 经核查仅包含项目静态主页或占位说明，未提供可独立运行的训练/推理代码入口。
+
+## 核心信息
+
+| 项目 | 内容 |
+|---|---|
+| 机构 | 多伦多大学（University of Toronto）、矢量研究所（Vector Institute） |
+| 论文 | [arXiv:2611.34741v1](https://arxiv.org/abs/2611.34741)，2026-11-25 |
+| 评测 | LIBERO、LIBERO-Plus、CALVIN、Blocks，以及双臂 ALOHA 真机 |
+| 公开状态 | [作者代码入口](https://github.com/uoft-isl/ELMO)只有占位 README；Blocks 数据集标为待发布 |
+
 ## 实验与评测
 
 | 设置 | 作者结果 | 注意口径 |
@@ -84,16 +91,6 @@ flowchart LR
 - [SmolVLA](./paper-smolvla.md) 是轻量动作块 VLA；本文对照在冻结 SmolVLM2 基座后训练动作专家，不是简单把所有方法的公开机器人权重直接拿来比较。
 - 同文消融表明低层及时反馈比边界变长本身更关键：CALVIN 将动态路由换成同压缩率固定块，平均 4.04→3.89；移除腕视注意力降低 1.05 项。这些是单项消融，不等于相加可解释全部收益。
 
-## 工程实践
-
-设计复现时分别记录高层规划调用频率、当前动作预测窗口和真实下发频率。真机使用 ACT 式时序集成平滑重叠预测，ELMO 每步查策略，SmolVLA 因算力开销每 10 步查询；不能将真机差距仅归因于 latent。评测增加错动非目标物、超时、故障分型，而不是只看平均成功率。
-
-## 局限与风险
-
-- 早期运动学预热和预设压缩率仍帮助对齐接触事件，而不是完全无先验发现所有语义边界；线性探测与 t-SNE 是分析，不等同于因果证明。
-- Blocks 的精细抓取、堆叠仍困难；结果不能泛化到未测本体。
-- 截至 2026-11-29，作者 GitHub 只有占位 README，Blocks 数据未提供下载；源码运行时序图不适用。
-
 ## 结论
 
 ELMO 的实际价值是将“什么时候更新意图”与“每步怎么响应现场变化”拆成两条时间路径，而不是把机器人的动作直接分成已知标签。
@@ -101,6 +98,12 @@ ELMO 的实际价值是将“什么时候更新意图”与“每步怎么响应
 - 用固定块对照验证动态边界收益，并保留控制级实时反馈。
 - 用颜色、位置交叉留出与错物指标检测语言捷径。
 - 报告真机与仿真的数据、查询间隔和动作平滑差异，避免误称零样本迁移。
+
+## 局限与风险
+
+- 早期运动学预热和预设压缩率仍帮助对齐接触事件，而不是完全无先验发现所有语义边界；线性探测与 t-SNE 是分析，不等同于因果证明。
+- Blocks 的精细抓取、堆叠仍困难；结果不能泛化到未测本体。
+- 截至 2026-11-29，作者 GitHub 只有占位 README，Blocks 数据未提供下载；源码运行时序图不适用。
 
 ## 关联页面
 

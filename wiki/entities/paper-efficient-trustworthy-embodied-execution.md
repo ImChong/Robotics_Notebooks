@@ -1,14 +1,13 @@
 ---
 type: entity
 project_id: efficient-trustworthy-embodied-execution
-project: https://zhengzihaopku.github.io/Awesome-Embodied-Trustworthy-Execution/
-code: https://github.com/zhengzihaoPKU/Awesome-Embodied-Trustworthy-Execution
 tags: [paper, survey, embodied-ai, runtime, robot-safety, benchmarking]
 status: complete
 updated: 2026-12-10
+project: "https://zhengzihaopku.github.io/Awesome-Embodied-Trustworthy-Execution/"
+code: "https://github.com/zhengzihaoPKU/Awesome-Embodied-Trustworthy-Execution"
 summary: "以动作段连接模型、运行时、硬件和物理反馈；独立验证来源、计算保真、时效和适用性，在相同保障要求下比较整任务效率。"
-original:
-  - ../../sources/papers/efficient_trustworthy_embodied_execution_preprints_202612_0221.md
+original: ../../sources/papers/efficient_trustworthy_embodied_execution_preprints_202612_0221.md
 sources:
   - ../../sources/papers/efficient_trustworthy_embodied_execution_preprints_202612_0221.md
   - ../../sources/repos/zhengzihaopku-awesome-embodied-trustworthy-execution.md
@@ -60,17 +59,17 @@ flowchart LR
 
 图为 §2–8 的分析框架。配套仓库是分类文献索引，未发布可执行的统一框架，因此没有源码运行时序图。
 
-## 评测与对比
-
-[具身智能体评测](../methods/embodied-agent-benchmarking.md)可借鉴 §9 以同等必需保障为基准：固定与按需配置共用目标风险覆盖、安全裕度及动作接续截止时间。固定输入隔离计算差异，闭环仿真构造可控扰动，真机揭示通信抖动、接触和磨损；不能用硬件台架的 forward 延迟替代真机结果。分别报告总体回合成功与检测到失败后的条件恢复率。
-
 ## 工程实践
 
 用同一时钟和动作段 ID 记录采样、证据到齐、切换配置、命令释放、生效、恢复与结束，外加同时运行的负载。比较整任务墙钟时间时为监控、验证、重试与失败恢复计账，重叠区间只算一次。判断检测器是否有用时，除准确率还要看结论到达时动作是否仍能修改或中止。
 
-## 局限与风险
+### 源码运行时序图
 
-本文提出分析框架与协议而没有训练新模型或报告一组自身的端到端总分。查阅案例的系统、预算和实验场景不完全一致，不能把局部结果相乘或汇总成统一排名；框架也不是安全认证。
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 评测与对比
+
+[具身智能体评测](../methods/embodied-agent-benchmarking.md)可借鉴 §9 以同等必需保障为基准：固定与按需配置共用目标风险覆盖、安全裕度及动作接续截止时间。固定输入隔离计算差异，闭环仿真构造可控扰动，真机揭示通信抖动、接触和磨损；不能用硬件台架的 forward 延迟替代真机结果。分别报告总体回合成功与检测到失败后的条件恢复率。
 
 ## 结论
 
@@ -79,6 +78,10 @@ flowchart LR
 - 比较配置时先锁定任务、风险覆盖、安全裕度和交接截止。
 - 用计算对照和任务约束分别判断保真与适用，不用一个分数遮蔽证据缺口。
 - 记录动作是否尚可干预、错过多少截止时间，以及最终恢复成本。
+
+## 局限与风险
+
+本文提出分析框架与协议而没有训练新模型或报告一组自身的端到端总分。查阅案例的系统、预算和实验场景不完全一致，不能把局部结果相乘或汇总成统一排名；框架也不是安全认证。
 
 ## 关联页面
 

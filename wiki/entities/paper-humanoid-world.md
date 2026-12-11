@@ -1,14 +1,13 @@
 ---
 type: entity
 project_id: humanoid-world
-arxiv: "2612.11498"
-project: https://humanoidworld.github.io/
-status: complete
-updated: 2026-12-09
 tags: [paper, humanoid, benchmark, loco-manipulation, sim2real, ntu]
+status: complete
+updated: 2026-12-10
+arxiv: "2612.11498"
+project: "https://humanoidworld.github.io/"
 summary: "用 50 个实景重建和 100 个任务评估 G1 和 H2 的全身移动操作、灵巧操作以及仿真到实机迁移。"
-original:
-  - ../../sources/papers/humanoid_world_arxiv_2612_11498.md
+original: ../../sources/papers/humanoid_world_arxiv_2612_11498.md
 sources:
   - ../../sources/papers/humanoid_world_arxiv_2612_11498.md
 related:
@@ -59,6 +58,10 @@ flowchart LR
 - 固定任务阶段、相机与低层控制版本后比较策略。如果在做[仿真到真机](../methods/sim2real-transfer-workflow.md)，同时记录路线漂移、末端接触偏差和阶段通过率，不只记录整任务结果。
 - **源码运行时序图：不适用。** 截至 2026-12-09，官网可核对论文、视频与榜单入口，未见公开可运行的训练、评测或实机部署代码；上图是论文流程而非源码调用图。
 
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 评测与结果
 
 标准仿真表 3 每个策略与任务组合 50 次；例如脚踏垃圾桶的 GR00T N1.7 为 66%、Ψ0 为 64%、ACT 为 16%。对应 G1 真机表 13 如下：
@@ -99,10 +102,10 @@ flowchart LR
 - [仿真到真机迁移流程](../methods/sim2real-transfer-workflow.md)
 - [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)
 
-## 推荐继续阅读
-
-- [Humanoid World 作者榜单](https://humanoidworld.github.io/leaderboard.html)
-
 ## 参考来源
 
 - [Humanoid World 原文与发布核查](../../sources/papers/humanoid_world_arxiv_2612_11498.md)
+
+## 推荐继续阅读
+
+- [Humanoid World 作者榜单](https://humanoidworld.github.io/leaderboard.html)

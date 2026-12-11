@@ -1,13 +1,14 @@
 ---
 type: entity
 project_id: drivestreambench
-arxiv: "2611.40972"
-code: https://github.com/AMAP-ML/DriveStreamBench
 tags: [amap, autonomous-driving, benchmark, video, vlm]
 status: complete
-updated: 2026-12-05
+updated: 2026-12-10
+arxiv: "2611.40972"
+code: "https://github.com/AMAP-ML/DriveStreamBench"
 summary: "DriveStreamBench 评测视觉语言模型能否在只看到当前及过去驾驶视频的条件下，按用户要求及时告警，并在事件未发生时保持静默。"
-original:
+original: ../../sources/papers/drivestreambench_arxiv_2611_40972.md
+sources:
   - ../../sources/papers/drivestreambench_arxiv_2611_40972.md
 ---
 
@@ -26,16 +27,6 @@ DriveStreamBench 不只问模型是否看懂路况，还测它是否能在持续
 | VRU | Vulnerable Road User | 如行人或骑行者 |
 | OOD | Out of Distribution | 本文同时更换告警语义与视频来源的独立压力测试 |
 | SFT | Supervised Fine-Tuning | DriveStream-SFT 使用基准训练集监督微调 |
-
-## 核心信息
-
-| 项目 | 内容 |
-|---|---|
-| 论文 | DriveStreamBench: Evaluating User-Conditioned Watch-and-Notify in Streaming Driving Video |
-| 作者 | Yi Wang、Xin Zhao、Tian Meng、Rui Dai、Chi Zhang、Cui Tang、Bingzheng Liu、Fucheng Wang、Haopeng Zhang、Ruidong Ding、Yang Li、Kaikui Liu、Xiangxiang Chu |
-| 机构 | 阿里巴巴集团高德地图（AMAP, Alibaba Group） |
-| 版本 | 2026-11-30，arXiv:2611.40972v1；官方仓库标注 NeurIPS 2026 |
-| 开放资源 | v1.0.0 评测和训练配方、标注、Croissant 元数据；不含原始视频与 SFT 权重 |
 
 ## 为什么重要
 
@@ -83,6 +74,33 @@ sequenceDiagram
   CLI-->>Eval: 预测 JSONL 供离线评分
   Eval->>Eval: 解析首次非静默决策并按事件族聚合
 ```
+
+### 源码运行时序图
+
+官方仓库 `AMAP-ML/DriveStreamBench` 提供基准运行与评测脚本 `drivestreambench/inference/run_l4.py`、`drivestreambench/inference/run_l123.py` 与 `drivestreambench/inference/latency.py`（检出入口符号 `run_l4, run_l123, per_session_latencies`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant RUN as drivestreambench/inference/run_l4.py
+    participant HARN as drivestreambench/inference/run_l123.py
+    participant AGT as drivestreambench/inference/latency.py
+    participant MET as drivestreambench
+    RUN->>HARN: Load benchmark manifest and task suite via run_l4
+    HARN->>AGT: Dispatch task observation and query run_l123
+    AGT-->>HARN: Output predicted action / trajectory trace
+    HARN->>MET: Compute task metrics and export evaluation report
+```
+
+## 核心信息
+
+| 项目 | 内容 |
+|---|---|
+| 论文 | DriveStreamBench: Evaluating User-Conditioned Watch-and-Notify in Streaming Driving Video |
+| 作者 | Yi Wang、Xin Zhao、Tian Meng、Rui Dai、Chi Zhang、Cui Tang、Bingzheng Liu、Fucheng Wang、Haopeng Zhang、Ruidong Ding、Yang Li、Kaikui Liu、Xiangxiang Chu |
+| 机构 | 阿里巴巴集团高德地图（AMAP, Alibaba Group） |
+| 版本 | 2026-11-30，arXiv:2611.40972v1；官方仓库标注 NeurIPS 2026 |
+| 开放资源 | v1.0.0 评测和训练配方、标注、Croissant 元数据；不含原始视频与 SFT 权重 |
 
 ## 实验与评测
 

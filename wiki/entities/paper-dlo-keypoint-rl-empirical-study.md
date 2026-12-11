@@ -1,19 +1,14 @@
 ---
 type: entity
 project_id: dlo-keypoint-rl-empirical-study
-tags:
-  - paper
-  - manipulation
-  - deformable-objects
-  - rope
-  - reinforcement-learning
-  - ppo
-  - sim2real
-  - mujoco-playground
-  - iit
+tags: [paper, manipulation, deformable-objects, rope, reinforcement-learning, ppo, sim2real, mujoco-playground, iit]
 status: complete
-updated: 2026-11-09
+updated: 2026-12-10
 arxiv: "2611.07261"
+summary: "arXiv:2611.07261（IIT HRII）：平面内一端被抓的线状物体（DLO）关键点定位的 PPO 实证研究：对比 SB3+MuJoCo、SBX+MuJoCo 与 GPU 并行 MuJoCo Playground 三套训练栈，消融相对关键点观测与非对称 actor–critic，仿真双点 88.8%，零样本真机单点 9/10、扰动恢复 10/10、双点 8/10。"
+original: ../../sources/papers/dlo-keypoint-rl-empirical-study_arxiv_2611_07261.md
+sources:
+  - ../../sources/papers/dlo-keypoint-rl-empirical-study_arxiv_2611_07261.md
 related:
   - ../tasks/manipulation.md
   - ../methods/ppo.md
@@ -29,11 +24,6 @@ related:
   - ./intel-realsense.md
   - ./paper-ropeformer.md
   - ./paper-dlo-3d-force-estimation-factor-graphs.md
-sources:
-  - ../../sources/papers/dlo-keypoint-rl-empirical-study_arxiv_2611_07261.md
-original:
-  - ../../sources/papers/dlo-keypoint-rl-empirical-study_arxiv_2611_07261.md
-summary: "arXiv:2611.07261（IIT HRII）：平面内一端被抓的线状物体（DLO）关键点定位的 PPO 实证研究：对比 SB3+MuJoCo、SBX+MuJoCo 与 GPU 并行 MuJoCo Playground 三套训练栈，消融相对关键点观测与非对称 actor–critic，仿真双点 88.8%，零样本真机单点 9/10、扰动恢复 10/10、双点 8/10。"
 ---
 
 # DLO 关键点定位的强化学习实证研究（arXiv:2611.07261）
@@ -93,6 +83,17 @@ flowchart LR
 
 图中 critic 分支只在仿真训练时存在，部署时只保留 actor（§II-A）。
 
+## 工程实践
+
+- **复现要点（作者设定）：** 每个训练栈用 Optuna + TPE 分别调参（每 trial 3 个种子，搜索空间与选定值见 Table I）；调参用 A100 80GB，其余实验用 V100 32GB 与 8 核 CPU（§IV-A）。论文未给出代码链接（来源归档注明未发现）。
+- **真机栈（§IV-D）：** Franka Emika Panda、固定桌面、头顶 [RealSense D435i](./intel-realsense.md) 30 Hz、ArUco 外参标定、ROS 集成；策略 10 Hz，与仿真一致，不改网络。关联硬件页 [Franka Research 3](./franka-research-3.md) 是同厂商的较新型号，不是论文所用型号。
+- **感知指标（§IV-D-2）：** mask 精度 98.81%，召回 99.13%，mAP@0.5 99.48%，mAP@0.5:0.95 79.30%，29.8 FPS。
+- **作者总结的失败模式（§IV-D-4）：** 机器人造成的遮挡、导管高柔顺释放弹性能造成突然偏转、感知延迟造成过冲。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 评测与结果（作者报告，均带出处）
 
 | 实验 | 结果 | 出处 |
@@ -127,13 +128,6 @@ flowchart LR
 | 本文 | 平面准静态、一端被抓的关键点到位 | PPO + 非对称 critic + RGB-D 关键点，零样本真机 | — |
 | [RopeFormer](./paper-ropeformer.md) | 动态绳操作（Swing / Twirl / Whip） | Transformer-XL 跨 trial 保留交互历史、权重固定 | 动态 vs 准静态；本文不做跨 trial 适应 |
 | [DLO 三维力估计（因子图）](./paper-dlo-3d-force-estimation-factor-graphs.md) | 双臂线状物体三维受力估计 | 因子图联合估计形状与外力 | 估计问题而非控制策略；本文不估力、只用关键点 |
-
-## 工程实践
-
-- **复现要点（作者设定）：** 每个训练栈用 Optuna + TPE 分别调参（每 trial 3 个种子，搜索空间与选定值见 Table I）；调参用 A100 80GB，其余实验用 V100 32GB 与 8 核 CPU（§IV-A）。论文未给出代码链接（来源归档注明未发现）。
-- **真机栈（§IV-D）：** Franka Emika Panda、固定桌面、头顶 [RealSense D435i](./intel-realsense.md) 30 Hz、ArUco 外参标定、ROS 集成；策略 10 Hz，与仿真一致，不改网络。关联硬件页 [Franka Research 3](./franka-research-3.md) 是同厂商的较新型号，不是论文所用型号。
-- **感知指标（§IV-D-2）：** mask 精度 98.81%，召回 99.13%，mAP@0.5 99.48%，mAP@0.5:0.95 79.30%，29.8 FPS。
-- **作者总结的失败模式（§IV-D-4）：** 机器人造成的遮挡、导管高柔顺释放弹性能造成突然偏转、感知延迟造成过冲。
 
 ## 局限
 

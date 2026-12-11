@@ -1,10 +1,13 @@
 ---
-
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub, booster, state-estimation, odometry]
 status: complete
-updated: 2026-11-06
+updated: 2026-12-10
 arxiv: "2511.18857"
+summary: "AutoOdom 把\"足式机器人本体感知里程计（只用 IMU + 关节传感器）\"这件事纯学习化：第一阶段在大规模仿真里学到非线性动力学和频繁变化的接触状态，第二阶段在少量真机数据上做自回归微调——让模型学着\"喂自己的预测当输入\"，由此自然抑制传感器噪声和累计漂移，在 Booster T1 上把 ATE / RPE 相比 Legolas 砍掉了 36%–59%。"
+original: ../../sources/papers/humanoid_pnb_autoodom.md
+sources:
+  - ../../sources/papers/humanoid_pnb_autoodom.md
 related:
   - ../overview/paper-notebook-category-09-state-estimation.md
   - ../overview/humanoid-paper-notebooks-index.md
@@ -13,9 +16,6 @@ related:
   - ../concepts/contact-estimation.md
   - ./paper-notebook-learning-contact-representation-for-leg-odometry.md
   - ./paper-notebook-booster-gym-an-end-to-end-rl-framework-for-human.md
-sources:
-  - ../../sources/papers/humanoid_pnb_autoodom.md
-summary: "AutoOdom 把\"足式机器人本体感知里程计（只用 IMU + 关节传感器）\"这件事纯学习化：第一阶段在大规模仿真里学到非线性动力学和频繁变化的接触状态，第二阶段在少量真机数据上做自回归微调——让模型学着\"喂自己的预测当输入\"，由此自然抑制传感器噪声和累计漂移，在 Booster T1 上把 ATE / RPE 相比 Legolas 砍掉了 36%–59%。"
 ---
 
 # AutoOdom
@@ -46,16 +46,6 @@ AutoOdom 把"足式机器人本体感知里程计（只用 IMU + 关节传感器
 - 解析滤波路线（EKF 等）依赖接触与运动学模型，论文引用其累计漂移"typically exceeds 10%"（[10][20]，§II-A，未逐条核实原始数值）。
 - 纯学习路线需要大量数据，真机采集成本高；纯仿真训练又有 Sim2Real 鸿沟。AutoOdom 试图用"仿真预训练 + 少量真机自回归微调"同时回避两者的主要缺点。
 - 列入 Paper Notebooks 策展清单，便于与全库 [机器人学习论文笔记总索引](../overview/humanoid-paper-notebooks-index.md) 及分类父节点交叉检索。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 分类 | 09_State_Estimation |
-| 平台 | Booster T1 人形机器人（论文主实验）；仿真基于 Booster Gym |
-| 深读笔记 | <https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/09_State_Estimation/AutoOdom__Learning_Auto-regressive_Proprioceptive_Odometry_for_Legged_Locomotio/AutoOdom__Learning_Auto-regressive_Proprioceptive_Odometry_for_Legged_Locomotio.html> |
-| arXiv | <https://arxiv.org/abs/2511.18857>（v1，2025-11-24） |
-| 官方代码 / 项目页 | 未在论文或 arXiv 页面中找到（见 [工程实践](#工程实践)，未核实） |
 
 ## 流程总览
 
@@ -112,6 +102,35 @@ $$
 
 论文比较了 MLP（式 4，对展平观测做全连接）与 LSTM（式 5，取最后时刻隐状态再线性映射）两种结构。两者精度差异很小，作者因推理延迟低、显存占用小，最终采用 MLP。参数量约为 $0.5\times10^6$ 到 $2.0\times10^6$。
 
+## 工程实践
+
+| 项目 | 论文设定 / 要点 |
+|------|------|
+| 控制与采样 | 50 Hz，$\Delta t = 0.02\,\mathrm{s}$，历史窗口 $H=50$（1 秒） |
+| 仿真环境 | Isaac Gym，基于 Booster Gym（Booster T1 的 RL 框架，论文 [23]）；并行多实例，多地形；观测无噪声 |
+| 真机数据 | Booster T1，室内足球场，单段约 20 s，动捕真值 50 Hz |
+| 输入维度 | $d_{in}\in\{32,\dots,46\}$，依赖传感器配置；阶段二新增 $a_t$ |
+| 网络 | 最终采用 MLP（$0.5\times10^6$–$2.0\times10^6$ 参数）；LSTM 作对比 |
+| 迁移方法 | 阶段一到阶段二通过零填充扩维迁移参数 |
+| 调试指标 | $\mathrm{ATE}_o$、$\mathrm{ATE}_u$（全局轨迹）、RPE（局部增量漂移） |
+| 复现入口 | 论文未公布训练代码与数据集链接（未核实） |
+| 源码开放状态（步骤 2.5） | 未找到独立项目页；arXiv 摘要页仅有第三方代码检索入口，未给出仓库链接。**未核实**是否存在官方仓库 |
+| 源码运行时序图 | **不适用**（未找到 AutoOdom 官方可运行代码，无法对齐运行入口） |
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 分类 | 09_State_Estimation |
+| 平台 | Booster T1 人形机器人（论文主实验）；仿真基于 Booster Gym |
+| 深读笔记 | <https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/09_State_Estimation/AutoOdom__Learning_Auto-regressive_Proprioceptive_Odometry_for_Legged_Locomotio/AutoOdom__Learning_Auto-regressive_Proprioceptive_Odometry_for_Legged_Locomotio.html> |
+| arXiv | <https://arxiv.org/abs/2511.18857>（v1，2025-11-24） |
+| 官方代码 / 项目页 | 未在论文或 arXiv 页面中找到（见 [工程实践](#工程实践)，未核实） |
+
 ## 实验与评测
 
 **设置**（§IV-A）：真实机器人在室内足球场采集轨迹，平均时长约 20 秒，覆盖多种行走方向与速度；机器人 50 Hz 运行，动捕（MoCap）系统 50 Hz 提供真值。基线为 Legolas（原为四足机器人设计，论文 [16]），由作者在本数据上复现。
@@ -163,21 +182,6 @@ $$
 3. **输入取舍有反直觉之处**：阶段一去掉 $a_t$ 表现更好（仿真加速度与真实 IMU 不一致），阶段二再把 $a_t$ 加回来；动作历史 $A_t$ 对精度影响大。
 4. **适用边界**：只用 IMU 与关节传感器，不依赖视觉，因此不受视觉在剧烈运动中的运动模糊和光照变化影响（论文 §I 的动机）；论文只讨论相对运动的里程计，未涉及绝对定位或回环修正；它把"集成不确定性估计用于 SLAM"列为未来工作。
 5. **主要成本在真机数据**：第二阶段依赖动捕真值与真机轨迹；跨本体、跨地形、跨步态的迁移性论文未验证。
-
-## 工程实践
-
-| 项目 | 论文设定 / 要点 |
-|------|------|
-| 控制与采样 | 50 Hz，$\Delta t = 0.02\,\mathrm{s}$，历史窗口 $H=50$（1 秒） |
-| 仿真环境 | Isaac Gym，基于 Booster Gym（Booster T1 的 RL 框架，论文 [23]）；并行多实例，多地形；观测无噪声 |
-| 真机数据 | Booster T1，室内足球场，单段约 20 s，动捕真值 50 Hz |
-| 输入维度 | $d_{in}\in\{32,\dots,46\}$，依赖传感器配置；阶段二新增 $a_t$ |
-| 网络 | 最终采用 MLP（$0.5\times10^6$–$2.0\times10^6$ 参数）；LSTM 作对比 |
-| 迁移方法 | 阶段一到阶段二通过零填充扩维迁移参数 |
-| 调试指标 | $\mathrm{ATE}_o$、$\mathrm{ATE}_u$（全局轨迹）、RPE（局部增量漂移） |
-| 复现入口 | 论文未公布训练代码与数据集链接（未核实） |
-| 源码开放状态（步骤 2.5） | 未找到独立项目页；arXiv 摘要页仅有第三方代码检索入口，未给出仓库链接。**未核实**是否存在官方仓库 |
-| 源码运行时序图 | **不适用**（未找到 AutoOdom 官方可运行代码，无法对齐运行入口） |
 
 ## 局限与风险
 

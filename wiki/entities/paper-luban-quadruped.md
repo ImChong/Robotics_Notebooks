@@ -1,13 +1,12 @@
 ---
 type: entity
 project_id: luban-quadruped
-arxiv: "2612.08572"
+tags: [paper, quadruped, locomotion, world-model, differentiable-control, amp]
 status: complete
 updated: 2026-12-10
-tags: [paper, quadruped, locomotion, world-model, differentiable-control, amp]
+arxiv: "2612.08572"
 summary: "LuBan 在 PPO 初始化后，用已学残差动力学、可微接触回报与步态风格先验细化四足 Qua 的多步态控制。"
-original:
-  - ../../sources/papers/luban_quadruped_arxiv_2612_08572.md
+original: ../../sources/papers/luban_quadruped_arxiv_2612_08572.md
 sources:
   - ../../sources/papers/luban_quadruped_arxiv_2612_08572.md
 related:
@@ -59,6 +58,16 @@ flowchart LR
     P --> Q["Qua 板载本体策略"]
 ```
 
+## 工程实践
+
+Qua 真机由板载 CPU 用 C++ LibTorch 执行五个 TorchScript MLP；控制输入为 IMU、关节及命令，50 Hz 策略配 200 Hz PD。作者展示同一检查点、固定增益下的五种步态与低于 0.20 m 的低姿态、侧推恢复、户外下楼与草坡行走；未给可与仿真上楼成功率并列的真机统计。
+
+**源码运行时序图：不适用。** 未核实这篇论文作者发布可执行实现、Qua 策略权重或本体资产。上图按论文算法 1 整理，不是社区 G1 代码执行图。本次未运行训练或实机。
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
 ## 评测与对照
 
 | 论文表 IV 仿真指标 | LuBan | 对齐条件的 PPO | 逐帧跟踪 BPTT |
@@ -79,16 +88,6 @@ flowchart LR
 - **vs 去掉接触梯度消融：** 去掉接触梯度后速度误差降至 `0.161 m/s`，但落地速度从 `1.06 m/s` 升至 `1.62 m/s`，表明单纯看速度误差会掩盖冲击恶化。
 - **vs [SuperMimic](paper-supermimic.md)：** 共同点是将梯度穿过已学世界模型展开优化，但 LuBan 面向四足 Qua 多步态与连续梯度条件，并非该人形工作复现。
 
-## 工程实践
-
-Qua 真机由板载 CPU 用 C++ LibTorch 执行五个 TorchScript MLP；控制输入为 IMU、关节及命令，50 Hz 策略配 200 Hz PD。作者展示同一检查点、固定增益下的五种步态与低于 0.20 m 的低姿态、侧推恢复、户外下楼与草坡行走；未给可与仿真上楼成功率并列的真机统计。
-
-**源码运行时序图：不适用。** 未核实这篇论文作者发布可执行实现、Qua 策略权重或本体资产。上图按论文算法 1 整理，不是社区 G1 代码执行图。本次未运行训练或实机。
-
-## 局限与风险
-
-只有本体感知使高障碍的提前判断受限；没有航向闭环时偏航误差会累计，复杂地形主要表现为自适应小跑。与 [SuperMimic](paper-supermimic.md) 的共同点是将梯度穿过已学模型；不是该人形论文的复现。也不同于同名的具身任务编排项目。
-
 ## 结论
 
 LuBan 在这套四足实验中用更灵活的风格约束换来速度和身高适应，但好处须与落地、失败及真机范围一起看。
@@ -97,9 +96,9 @@ LuBan 在这套四足实验中用更灵活的风格约束换来速度和身高�
 - 确认失败惩罚如何进入 MAE，避免只统计幸存回合。
 - 记录跟踪误差、冲击和实机航向，而非把仿真首次上楼成功率推广到真机。
 
-## 参考来源
+## 局限与风险
 
-- [论文全文归档](../../sources/papers/luban_quadruped_arxiv_2612_08572.md)
+只有本体感知使高障碍的提前判断受限；没有航向闭环时偏航误差会累计，复杂地形主要表现为自适应小跑。与 [SuperMimic](paper-supermimic.md) 的共同点是将梯度穿过已学模型；不是该人形论文的复现。也不同于同名的具身任务编排项目。
 
 ## 关联页面
 
@@ -108,6 +107,10 @@ LuBan 在这套四足实验中用更灵活的风格约束换来速度和身高�
 - [腿足运动任务](../tasks/locomotion.md)
 - [SuperMimic 原论文](paper-supermimic.md)
 - [强化学习行走纵深路线](../../roadmap/depth-rl-locomotion.md)
+
+## 参考来源
+
+- [论文全文归档](../../sources/papers/luban_quadruped_arxiv_2612_08572.md)
 
 ## 推荐继续阅读
 

@@ -2,10 +2,16 @@
 type: entity
 tags: [paper, text-to-motion, human-motion, latent-diffusion, autoregressive, rectified-flow, unitree-g1, university-of-tubingen, max-planck, imperial-college]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2512.13840"
 venue: "CVPR 2026"
-code: https://github.com/hynann/MoLingo
+code: "https://github.com/hynann/MoLingo"
+summary: "MoLingo（CVPR 2026，arXiv:2512.13840）：语义对齐连续运动潜空间（SAE）上的掩码自回归 rectified flow + T5 多 token cross-attention，HumanML3D SOTA；开源训推，G1+PHC 跟踪演示（跟踪管线代码待发布）。"
+original: ../../sources/papers/molingo_arxiv_2512_13840.md
+sources:
+  - ../../sources/papers/molingo_arxiv_2512_13840.md
+  - ../../sources/sites/molingo-github-io.md
+  - ../../sources/repos/molingo.md
 related:
   - ../methods/diffusion-motion-generation.md
   - ../methods/hy-motion-1.md
@@ -16,11 +22,6 @@ related:
   - ./phc.md
   - ./paper-phygile.md
   - ./amass.md
-sources:
-  - ../../sources/papers/molingo_arxiv_2512_13840.md
-  - ../../sources/sites/molingo-github-io.md
-  - ../../sources/repos/molingo.md
-summary: "MoLingo（CVPR 2026，arXiv:2512.13840）：语义对齐连续运动潜空间（SAE）上的掩码自回归 rectified flow + T5 多 token cross-attention，HumanML3D SOTA；开源训推，G1+PHC 跟踪演示（跟踪管线代码待发布）。"
 ---
 
 # MoLingo（Motion–Language Alignment for Text-to-Human Motion Generation）
@@ -50,16 +51,6 @@ summary: "MoLingo（CVPR 2026，arXiv:2512.13840）：语义对齐连续运动�
 - **评测协议诚实：** 主表用 **MARDM-67**，并补充 **MS-272 / TMR-263**，避免只刷单一 263D Guo 协议。
 - **机器人接口可读：** 生成仍在人体表示（263/272D），落地走 **retarget → PHC tracker → G1**；与 [PhyGile](./paper-phygile.md) 的 **robot-native 262D** 路线形成清晰对照。
 - **可复现入口齐：** 官方仓已放 demo / 训练 / 评测与权重脚本（Apache-2.0）；**G1 tracking 管线仍待发布**，选型时勿默认「一键真机」。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 图宾根大学（University of Tübingen）；Tübingen AI Center；马克斯·普朗克信息学研究所（MPI for Informatics）；帝国理工学院（Imperial College London）；Zuse School ELIZA |
-| **数据** | HumanML3D（AMASS + HumanAct12；20 FPS，≤10 s）；SAE 用 BABEL∩HumanML3D 帧级标签；另训 272D@30 FPS 对照 MotionStreamer |
-| **栈** | 因果 1D-CNN SAE/VAE → T5-Large + text adapter → Transformer AR + rectified-flow MLP 头 |
-| **算力（论文）** | 最佳配置约 **10 h / 4×H100**（Tab.1）；仓库另测 4×A100 |
-| **开源** | **已开源（部分）**：训推/评测/权重已放；**G1 tracking pipeline 截至 2026-07-27 未发布** |
 
 ## 核心原理
 
@@ -104,43 +95,6 @@ flowchart TB
   end
 ```
 
-## 源码运行时序图
-
-官方仓库 [hynann/MoLingo](https://github.com/hynann/MoLingo)（归档见 [sources/repos/molingo.md](../../sources/repos/molingo.md)）提供 SAE 训练、生成训练、demo 与评测入口；**G1 跟踪脚本尚未随仓发布**。
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Dev as 开发者
-    participant Prep as prepare/<br/>download_*.sh
-    participant Data as data_root<br/>HumanML3D(_272)
-    participant SAE as mogen/train_sae.py
-    participant Train as mogen/train_molingo.py<br/>torchrun
-    participant CKPT as mogen/checkpoints/ms/
-    participant Demo as mogen/demo.py
-    participant Eval as mogen/eval_mogen.py
-    participant SMPL as SMPL FK / 渲染
-    Dev->>Prep: download_models / evaluator / glove
-    Prep-->>CKPT: 预训练 SAE + 生成权重
-    opt 重训
-      Dev->>Data: 准备 263D / 272D（+ BABEL 特征包）
-      Dev->>SAE: --data_root → 训 SAE
-      SAE->>CKPT: 写出 vae_name
-      Dev->>Train: --vae vae_name（4 GPU）
-      Train->>CKPT: 写出生成实验权重
-    end
-    Dev->>Demo: -a 1 -i assets/example.txt -b smpl_path
-    Note over Demo: README 推荐 272D 模型入口
-    Demo->>CKPT: 加载 SAE + MoLingo
-    Demo->>SMPL: FK / 写出动画
-    Dev->>Eval: -d 263|272 -c CFG -a accel -r 20
-    Eval->>CKPT: 批量生成并算 FID / R-Precision 等
-```
-
-- **最短试跑：** `conda env create -f environment.yml` → `prepare/download_models.sh` → `mogen/demo.py`（272D + 自备 SMPL）。
-- **刷表：** 准备数据与评测器 → `eval_mogen.py`（263：TMR-263/MARDM-67；272：MS-272）。
-- **G1：** 仅项目页演示；跟踪管线以 README TODO 为准，勿假设仓库可复现真机闭环。
-
 ## 工程实践
 
 | 项 | 建议 |
@@ -151,6 +105,16 @@ sequenceDiagram
 | **SAE 权重** | \(\lambda_{\text{sem}}\) 宜小（论文最佳 **0.001**）；InfoNCE 过硬，cosine 更稳 |
 | **下游机器人** | 人体 T2M → retarget → [PHC](./phc.md) 类 tracker；若目标是 **robot-native 高动态**，优先对照 [PhyGile](./paper-phygile.md) |
 | **开源边界** | 训推已开；**G1 pipeline 未开** — 写入选型清单，避免部署预期落空 |
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 图宾根大学（University of Tübingen）；Tübingen AI Center；马克斯·普朗克信息学研究所（MPI for Informatics）；帝国理工学院（Imperial College London）；Zuse School ELIZA |
+| **数据** | HumanML3D（AMASS + HumanAct12；20 FPS，≤10 s）；SAE 用 BABEL∩HumanML3D 帧级标签；另训 272D@30 FPS 对照 MotionStreamer |
+| **栈** | 因果 1D-CNN SAE/VAE → T5-Large + text adapter → Transformer AR + rectified-flow MLP 头 |
+| **算力（论文）** | 最佳配置约 **10 h / 4×H100**（Tab.1）；仓库另测 4×A100 |
+| **开源** | **已开源（部分）**：训推/评测/权重已放；**G1 tracking pipeline 截至 2026-07-27 未发布** |
 
 ## 实验与评测
 
@@ -192,6 +156,43 @@ sequenceDiagram
 | [PhyGile](./paper-phygile.md) | **262D robot-native** 生成–GMT 闭环；MoLingo 仍是 **人体 T2M + PHC 跟踪** |
 | [PHC](./phc.md) | 下游执行底座；MoLingo 提供上游参考运动 |
 
+
+## 源码运行时序图
+
+官方仓库 [hynann/MoLingo](https://github.com/hynann/MoLingo)（归档见 [sources/repos/molingo.md](../../sources/repos/molingo.md)）提供 SAE 训练、生成训练、demo 与评测入口；**G1 跟踪脚本尚未随仓发布**。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as 开发者
+    participant Prep as prepare/<br/>download_*.sh
+    participant Data as data_root<br/>HumanML3D(_272)
+    participant SAE as mogen/train_sae.py
+    participant Train as mogen/train_molingo.py<br/>torchrun
+    participant CKPT as mogen/checkpoints/ms/
+    participant Demo as mogen/demo.py
+    participant Eval as mogen/eval_mogen.py
+    participant SMPL as SMPL FK / 渲染
+    Dev->>Prep: download_models / evaluator / glove
+    Prep-->>CKPT: 预训练 SAE + 生成权重
+    opt 重训
+      Dev->>Data: 准备 263D / 272D（+ BABEL 特征包）
+      Dev->>SAE: --data_root → 训 SAE
+      SAE->>CKPT: 写出 vae_name
+      Dev->>Train: --vae vae_name（4 GPU）
+      Train->>CKPT: 写出生成实验权重
+    end
+    Dev->>Demo: -a 1 -i assets/example.txt -b smpl_path
+    Note over Demo: README 推荐 272D 模型入口
+    Demo->>CKPT: 加载 SAE + MoLingo
+    Demo->>SMPL: FK / 写出动画
+    Dev->>Eval: -d 263|272 -c CFG -a accel -r 20
+    Eval->>CKPT: 批量生成并算 FID / R-Precision 等
+```
+
+- **最短试跑：** `conda env create -f environment.yml` → `prepare/download_models.sh` → `mogen/demo.py`（272D + 自备 SMPL）。
+- **刷表：** 准备数据与评测器 → `eval_mogen.py`（263：TMR-263/MARDM-67；272：MS-272）。
+- **G1：** 仅项目页演示；跟踪管线以 README TODO 为准，勿假设仓库可复现真机闭环。
 ## 局限与风险
 
 - **适用边界：** 主躯干动力学；**无精细手部**；MModality 相对部分高多样性基线偏低（对齐换多样性）。

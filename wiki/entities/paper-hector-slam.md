@@ -1,18 +1,13 @@
 ---
 type: entity
-tags:
-  - paper
-  - slam
-  - lidar
-  - 2d
-  - occupancy-grid
-  - ros
-status: complete
-updated: 2026-11-11
 project_id: hector-slam
-doi: 10.1109/SSRR.2011.6106777
-code: https://github.com/tu-darmstadt-ros-pkg/hector_slam
-original:
+tags: [paper, slam, lidar, 2d, occupancy-grid, ros]
+status: complete
+updated: 2026-12-10
+code: "https://github.com/tu-darmstadt-ros-pkg/hector_slam"
+summary: "Hector-SLAM（Kohlbrecher 等，IEEE SSRR 2011）：2D 激光栅格 SLAM 前端，高斯-牛顿 scan-to-map 对齐加多分辨率栅格，并与 IMU 的 6DOF EKF 双向耦合；无位姿图与回环，面向小尺度、低算力、激光高更新率场景。"
+original: ../../sources/papers/hector-slam_doi_10_1109_ssrr_2011_6106777.md
+sources:
   - ../../sources/papers/hector-slam_doi_10_1109_ssrr_2011_6106777.md
 related:
   - ../comparisons/lidar-slam-lio-vio-selection.md
@@ -27,9 +22,7 @@ related:
   - ../concepts/sensor-fusion.md
   - ../concepts/lidar-sensing.md
   - ../methods/gauss-newton.md
-sources:
-  - ../../sources/papers/hector-slam_doi_10_1109_ssrr_2011_6106777.md
-summary: "Hector-SLAM（Kohlbrecher 等，IEEE SSRR 2011）：2D 激光栅格 SLAM 前端，高斯-牛顿 scan-to-map 对齐加多分辨率栅格，并与 IMU 的 6DOF EKF 双向耦合；无位姿图与回环，面向小尺度、低算力、激光高更新率场景。"
+doi: 10.1109/SSRR.2011.6106777
 ---
 
 # Hector-SLAM（A Flexible and Scalable SLAM System with Full 3D Motion Estimation）
@@ -91,6 +84,30 @@ flowchart LR
 | 双向耦合 | EKF 位姿投影到 xy 平面作匹配初值；SLAM 位姿用协方差交叉融回 EKF | Sec. V-B，式 16-20 |
 | 激光姿态补偿 | 用估计姿态与关节值把扫描变换到局部稳定坐标系，仅保留 z 在扫描平面阈值内的端点 | Sec. IV |
 
+## 工程实践
+
+- **输入条件：** 里程计非必需（Sec. IV-B；轮式里程计只是 EKF 的可选速度量测，Sec. III、V）；要做完整 3D 位姿需 IMU 加高度传感器（Sec. V-A）。
+- **接口：** 遵循 ROS 导航栈 API，可与其他 ROS SLAM 互换（Sec. I）；官方代码为 ROS 包 hector_slam（ROS Wiki 列出 hector_mapping、hector_geotiff、hector_trajectory_server 等子包）。仓库 README 与源码本次**未核实**。
+- **适用场景（作者自述）：** 小尺度、无需闭合大回环、可利用高更新率激光的场景（Sec. I）。
+- **实现细节的提示：** 多分辨率各级地图要同时维护，粗地图可直接给路径规划（Sec. IV-C）。
+
+### 源码运行时序图
+
+官方仓库 `tu-darmstadt-ros-pkg/hector_slam` 提供可运行节点与启动入口，主入口为 `hector_mapping/src/main.cpp`、核心实现 `hector_mapping/src/main_mapper.cpp` 与 `hector_slam_launch/launch/pr2os.launch`（检出函数/符号 `main`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant L as hector_mapping/src/main.cpp
+    participant N1 as hector_mapping/src/main_mapper.cpp
+    participant N2 as hector_slam_launch/launch/pr2os.launch
+    participant OUT as hector_mapping/hector_mapping
+    L->>N1: Load params and start node hector_mapping/hector_mapping
+    N1->>N2: Publish sensor stream and state via main
+    N2->>OUT: Run online estimation / optimization and update map or control
+    OUT-->>N1: Feedback refined state / visualization topic
+```
+
 ## 实验与结果（均为定性）
 
 - **USAR：** Hector UGV（激光绕 roll/pitch 稳定）在 RoboCup 2010 / 2011 场景中学得「高精度且一致」的地图（Sec. VI-A，图 5a、6a）。
@@ -115,12 +132,18 @@ flowchart LR
 3. 在 Atom Z530 上 3 倍实时回放且 SLAM 占不到一半算力（Sec. VI-C），与「计算量大需低速」的说法相反。
 4. 局限：无位姿图与回环、不保证收敛、只有定性实验，大场景与长时间运行的漂移没有证据。
 
-## 工程实践
+## 与综述说法的核对
 
-- **输入条件：** 里程计非必需（Sec. IV-B；轮式里程计只是 EKF 的可选速度量测，Sec. III、V）；要做完整 3D 位姿需 IMU 加高度传感器（Sec. V-A）。
-- **接口：** 遵循 ROS 导航栈 API，可与其他 ROS SLAM 互换（Sec. I）；官方代码为 ROS 包 hector_slam（ROS Wiki 列出 hector_mapping、hector_geotiff、hector_trajectory_server 等子包）。仓库 README 与源码本次**未核实**。
-- **适用场景（作者自述）：** 小尺度、无需闭合大回环、可利用高更新率激光的场景（Sec. I）。
-- **实现细节的提示：** 多分辨率各级地图要同时维护，粗地图可直接给路径规划（Sec. IV-C）。
+对照综述《激光雷达 SLAM 算法最新综述》（刘铭哲等，2026-11-11 转载）对 Hector-SLAM 的描述：
+
+| 综述说法 | 核对结果 |
+|----------|----------|
+| 不需要里程计信息 | 基本一致：扫描匹配本身不依赖里程计（Sec. IV-B）；但系统用 IMU 做姿态补偿与匹配初值（Sec. IV、V-B），综述未提 |
+| 高斯牛顿法直接做 scan-to-map 优化，构建栅格地图 | 一致（Sec. IV-B，式 7-14）；综述未提双线性插值梯度与多分辨率栅格（Sec. IV-C） |
+| 缺回环检测，对地图无修正能力 | 事实一致：论文自称纯前端、无位姿图（Sec. II）；但论文把它当作小场景下的设计取舍并称无需显式回环，「一旦地图出错将影响后续」不是论文的结论，属综述的推断 |
+| scan-to-map 计算量大，需要机器人低速移动 | **与论文相反**：论文强调低计算资源、可跑在低功耗处理器上（Abstract、Sec. I），Atom Z530 上 3 倍实时回放且占不到一半算力（Sec. VI-C），并称系统适用于相对地面机器人移动更快的敏捷飞行器（Sec. I）；论文中「只能低速移动」是批评**其他**两阶段方案的（Sec. II）。论文未给出速度上限，也没有关于它需要低速移动的实验 |
+| （综述未提）3D 运动估计、IMU 融合 | 论文题目与 Sec. III、V 的核心之一：EKF 6DOF 估计加协方差交叉双向耦合 |
+| 时间、机构 | 综述未给；论文为 2011 年，TU Darmstadt |
 
 ## 局限
 
@@ -135,19 +158,6 @@ flowchart LR
 - 无定量精度评估，也无与 Gmapping、ICP 类方法的对比；「无需回环」的结论只基于几段定性地图，对更大场景、重复结构或长时间运行没有证据。
 - 无回环意味着累积漂移不会被修正，一旦匹配出错难以自愈（推测；论文只说小场景下足够准确，没有讨论失败案例）。
 - 论文设定为 2D 平面激光加姿态补偿，并非 3D 激光 SLAM：「full 3D motion estimation」指 6DOF 位姿，地图仍是 2D 栅格图。
-
-## 与综述说法的核对
-
-对照综述《激光雷达 SLAM 算法最新综述》（刘铭哲等，2026-11-11 转载）对 Hector-SLAM 的描述：
-
-| 综述说法 | 核对结果 |
-|----------|----------|
-| 不需要里程计信息 | 基本一致：扫描匹配本身不依赖里程计（Sec. IV-B）；但系统用 IMU 做姿态补偿与匹配初值（Sec. IV、V-B），综述未提 |
-| 高斯牛顿法直接做 scan-to-map 优化，构建栅格地图 | 一致（Sec. IV-B，式 7-14）；综述未提双线性插值梯度与多分辨率栅格（Sec. IV-C） |
-| 缺回环检测，对地图无修正能力 | 事实一致：论文自称纯前端、无位姿图（Sec. II）；但论文把它当作小场景下的设计取舍并称无需显式回环，「一旦地图出错将影响后续」不是论文的结论，属综述的推断 |
-| scan-to-map 计算量大，需要机器人低速移动 | **与论文相反**：论文强调低计算资源、可跑在低功耗处理器上（Abstract、Sec. I），Atom Z530 上 3 倍实时回放且占不到一半算力（Sec. VI-C），并称系统适用于相对地面机器人移动更快的敏捷飞行器（Sec. I）；论文中「只能低速移动」是批评**其他**两阶段方案的（Sec. II）。论文未给出速度上限，也没有关于它需要低速移动的实验 |
-| （综述未提）3D 运动估计、IMU 融合 | 论文题目与 Sec. III、V 的核心之一：EKF 6DOF 估计加协方差交叉双向耦合 |
-| 时间、机构 | 综述未给；论文为 2011 年，TU Darmstadt |
 
 ## 关联页面
 

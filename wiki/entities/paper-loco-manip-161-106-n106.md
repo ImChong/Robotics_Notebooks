@@ -2,17 +2,18 @@
 type: entity
 tags: [paper, loco-manipulation, loco-manip-161-survey, humanoid]
 status: complete
-updated: 2026-10-06
-venue: curated
+updated: 2026-12-10
+venue: "curated"
 summary: "这篇工作先从语言指令、相机图像/多视角观测、人类视频/动捕轨迹恢复场景、目标或运动表征，再用扩散策略/流匹配、MM-DiT/Transformer 动作头、IK/动作重定向生成全身轨迹/动作序列。关键点是把动作生成看成条件生成问题，用扩散或流匹配在多模态动作分布里采样可执行轨迹。"
-related:
-  - ../overview/humanoid-loco-manip-161-papers-technology-map.md
-  - ../overview/loco-manip-161-category-04-generative-language-trajectory.md
-  - ../tasks/loco-manipulation.md
+original: ../../sources/papers/loco_manip_161_survey_106_n106.md
 sources:
   - ../../sources/papers/loco_manip_161_survey_106_n106.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_loco_manip_161_survey.md
   - ../../sources/papers/humanoid_loco_manip_161_catalog.md
+related:
+  - ../overview/humanoid-loco-manip-161-papers-technology-map.md
+  - ../overview/loco-manip-161-category-04-generative-language-trajectory.md
+  - ../tasks/loco-manipulation.md
 ---
 
 # 从语言到运动
@@ -36,17 +37,6 @@ sources:
 - 这篇工作先从语言指令、相机图像/多视角观测、人类视频/动捕轨迹恢复场景、目标或运动表征，再用扩散策略/流匹配、MM-DiT/Transformer 动作头、IK/动作重定向生成全身轨迹/动作序列。关键点是把动作生成看成条件生成问题，用扩散或流匹配在多模态动作分布里采样可执行轨迹。
 - 人形 Loco-Manip 161 篇 **#106/161** · 生成式运动、语言控制与轨迹规划。
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 106/161 |
-| 分组 | 04 生成式运动、语言控制与轨迹规划 |
-| 原文题目 | From Language to Locomotion: Retargeting-free Humanoid Control via Motion Latent Guidance |
-| 机构 | University of Sydney, BAAI, Harbin Institute of Technology、Hong Kong University of Science and Technology, Shanghai Jiao Tong University、Peking University |
-| 发表日期 | 2025年10月17日 |
-| 论文/项目 | https://gentlefress.github.io/roboghost-proj/ |
-
 ## 核心机制（归纳）
 
 ### 策展导读要点
@@ -61,6 +51,23 @@ flowchart LR
     Repr --> Policy["扩散策略与流匹配 / MM-DiT 与 Transformer 动作头"]
     Policy --> Out["人形可执行全身轨迹与动作序列"]
 ```
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 106/161 |
+| 分组 | 04 生成式运动、语言控制与轨迹规划 |
+| 原文题目 | From Language to Locomotion: Retargeting-free Humanoid Control via Motion Latent Guidance |
+| 机构 | University of Sydney, BAAI, Harbin Institute of Technology、Hong Kong University of Science and Technology, Shanghai Jiao Tong University、Peking University |
+| 发表日期 | 2025年10月17日 |
+| 论文/项目 | https://gentlefress.github.io/roboghost-proj/ |
 
 ## 评测与指标
 
@@ -77,7 +84,11 @@ flowchart LR
 - 口径需要核对：原文题目标称 retargeting-free，本页策展摘要的方法栈里却仍列出 IK/动作重定向，以原文 PDF / 项目页为准。
 - 有公开项目页；本页未搬运量化 benchmark，横向对照回 [分类 hub](../overview/loco-manip-161-category-04-generative-language-trajectory.md)。
 
-## 常见误区
+## 与其他工作对比
+
+- 与 [humanoid-loco-manip-161-papers-technology-map](../overview/humanoid-loco-manip-161-papers-technology-map.md)、[loco-manip-161-category-04-generative-language-trajectory](../overview/loco-manip-161-category-04-generative-language-trajectory.md)、[loco-manipulation](../tasks/loco-manipulation.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 常见误区与局限
 
 1. 161 篇策展条目提供 **地图坐标**；量化 benchmark 与实机指标以原文 PDF / 项目页为准。
 2. Loco-manip 单篇工作不自动解决 **底层 WBC 鲁棒性**；须与运控/接触控制对照。
@@ -86,7 +97,7 @@ flowchart LR
 
 - [动作重定向](../methods/motion-retargeting-gmr.md) — 延伸阅读，对照跨本体运动映射问题。
 
-## 与其他页面的关系
+## 关联页面
 
 - 技术地图：[humanoid-loco-manip-161-papers-technology-map.md](../overview/humanoid-loco-manip-161-papers-technology-map.md)
 - 分类 hub：[loco-manip-161-category-04-generative-language-trajectory.md](../overview/loco-manip-161-category-04-generative-language-trajectory.md)

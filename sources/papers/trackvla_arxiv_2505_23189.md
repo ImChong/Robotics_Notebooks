@@ -1,4 +1,6 @@
 # TrackVLA（2025）
+- **核对范围：** 已提取并核对 arXiv:2505.23189 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 > 来源归档 — Light Origins Tech Blog ingest（LightNav-0：以规模化 Real2Sim2Real 实现零样本通用导航）
 

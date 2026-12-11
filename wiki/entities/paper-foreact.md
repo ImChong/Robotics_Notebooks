@@ -1,20 +1,14 @@
 ---
 type: entity
-tags:
-  - paper
-  - world-action-model
-  - vla
-  - geometry
-  - flow-matching
-  - libero
-  - manipulation
-  - hkust-gz
-status: complete
-updated: 2026-11-11
-arxiv: "2611.11500"
 project_id: foreact
-code: https://github.com/Bulrush666/ForeAct
-original:
+tags: [paper, world-action-model, vla, geometry, flow-matching, libero, manipulation, hkust-gz]
+status: complete
+updated: 2026-12-10
+arxiv: "2611.11500"
+code: "https://github.com/Bulrush666/ForeAct"
+summary: "ForeAct（arXiv:2611.11500）：把预训练视频世界模型 Cosmos-Predict2-2B 当单次前向表征骨干，训练时用 8 个几何 token 预测下一帧相对深度作辅助，推理移除该头；动作头仍为流匹配 DiT。LIBERO 96.6%，SimplerEnv-Bridge 63.5%，真机 67/90。"
+original: ../../sources/papers/foreact_arxiv_2611_11500.md
+sources:
   - ../../sources/papers/foreact_arxiv_2611_11500.md
 related:
   - ../concepts/world-action-models.md
@@ -26,9 +20,6 @@ related:
   - ./libero-benchmark.md
   - ./paper-simplerenv-real2sim-eval.md
   - ./paper-leapbot-jac-joint-action-chains.md
-sources:
-  - ../../sources/papers/foreact_arxiv_2611_11500.md
-summary: "ForeAct（arXiv:2611.11500）：把预训练视频世界模型 Cosmos-Predict2-2B 当单次前向表征骨干，训练时用 8 个几何 token 预测下一帧相对深度作辅助，推理移除该头；动作头仍为流匹配 DiT。LIBERO 96.6%，SimplerEnv-Bridge 63.5%，真机 67/90。"
 ---
 
 # ForeAct：用未来相对深度塑形世界模型表征（arXiv:2611.11500）
@@ -85,6 +76,23 @@ flowchart LR
 - **数据依赖（README）：** 需要离线 MoGe-3 下一帧深度缓存、LeRobot 格式数据、Cosmos-Predict2 权重；README 给出 bridge 与 LIBERO 两个检查点的 Hugging Face 链接与训练、评测脚本入口。本次只读 README，代码文件与真机相关内容未核实。
 - **评测（README）：** 复现数字需匹配 `configs/evaluation/` 里记录的检查点、denoising steps、seed 与执行 horizon。
 - **延迟（IV-D）：** H20 单卡、batch 1，LIBERO 168 ms、约 2.1B 参数；文字称成功率相近时延迟约为 Cosmos Policy 的三分之一，且快于 Fast-WAM。
+
+### 源码运行时序图
+
+官方仓库 `Bulrush666/ForeAct` 提供模型推理/评测/部署入口 `deployment/model_server/tools/websocket_policy_client.py`、`examples/simBenchmarks/SimplerEnv/eval_files/run_policy_server.sh` 与 `local_deploy/run_policy_server.sh`。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CLI as deployment/model_server/tools/websocket_policy_c
+    participant SRV as examples/simBenchmarks/SimplerEnv/eval_files/run
+    participant MOD as local_deploy/run_policy_server.sh
+    participant ROB as websockets
+    CLI->>SRV: Start policy runner via main
+    ROB->>SRV: Send multi-view image, state, and task instruction
+    SRV->>MOD: Forward world/action model CoreModule
+    MOD-->>ROB: Return denoised / decoded action chunk for closed-loop step
+```
 
 ## 实验结果：关键数字（LIBERO、SimplerEnv-Bridge、真机）
 

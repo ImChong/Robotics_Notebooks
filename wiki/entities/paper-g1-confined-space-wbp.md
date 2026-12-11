@@ -1,17 +1,14 @@
 ---
 type: entity
-tags:
-  - paper
-  - whole-body-planning
-  - humanoid
-  - confined-space
-  - trajectory-optimization
-  - residual-rl
-  - unitree
-  - ut-austin
+tags: [paper, whole-body-planning, humanoid, confined-space, trajectory-optimization, residual-rl, unitree, ut-austin]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-10
 arxiv: "2608.10220"
+summary: "G1 Confined-Space WBP（arXiv:2608.10220，UT Austin）：三阶段全身规划（环境 TO→可微 SCA→全阶动力学）+ 残差 RL 跟踪；Unitree G1 穿越超 NIST 狭窄环境；截至入库日代码未开源。"
+original: ../../sources/papers/g1_confined_space_wbp_arxiv_2608_10220.md
+sources:
+  - ../../sources/papers/g1_confined_space_wbp_arxiv_2608_10220.md
+  - ../../sources/sites/confined-space-wbp-humanoid-github-io.md
 related:
   - ../concepts/whole-body-control.md
   - ../tasks/humanoid-locomotion.md
@@ -19,11 +16,6 @@ related:
   - ../methods/reinforcement-learning.md
   - ../concepts/whole-body-tracking-pipeline.md
   - ../tasks/loco-manipulation.md
-original: ../../sources/papers/g1_confined_space_wbp_arxiv_2608_10220.md
-sources:
-  - ../../sources/papers/g1_confined_space_wbp_arxiv_2608_10220.md
-  - ../../sources/sites/confined-space-wbp-humanoid-github-io.md
-summary: "G1 Confined-Space WBP（arXiv:2608.10220，UT Austin）：三阶段全身规划（环境 TO→可微 SCA→全阶动力学）+ 残差 RL 跟踪；Unitree G1 穿越超 NIST 狭窄环境；截至入库日代码未开源。"
 ---
 
 # G1 Confined-Space WBP（狭窄空间全身规划 · arXiv:2608.10220）
@@ -49,15 +41,6 @@ summary: "G1 Confined-Space WBP（arXiv:2608.10220，UT Austin）：三阶段全
 - **狭窄空间是人形落地痛点：** 构型流形窄、非凸，ROM/样条引导常在 Hole 类场景 **0/10**。
 - **规划与学习分工清楚：** 优化出长视界（12–18 s）多接触参考，RL 只学残差跟踪 + DR。
 - **可量化难度：** 用 \(C_r\) 与 NIST 对照，便于和其他 confined locomotion 工作对齐。
-
-## 核心信息
-
-| 项 | 内容 |
-|----|------|
-| **机构** | 德州大学奥斯汀分校（UT Austin） |
-| **平台** | Unitree G1（27-DoF） |
-| **开源** | **截至 2026-08-13 未开源**（项目页无 Code；Paper 按钮占位） |
-| **源码运行时序图** | **不适用**（无可运行官方实现） |
 
 ## 核心原理
 
@@ -95,6 +78,19 @@ flowchart LR
 | 控制器 | Unitree RL mjlab + PPO；同一结构跨三环境 |
 | 开源跟进 | 盯项目页 Code / 论文相机就绪声明 |
 
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 项 | 内容 |
+|----|------|
+| **机构** | 德州大学奥斯汀分校（UT Austin） |
+| **平台** | Unitree G1（27-DoF） |
+| **开源** | **截至 2026-08-13 未开源**（项目页无 Code；Paper 按钮占位） |
+| **源码运行时序图** | **不适用**（无可运行官方实现） |
+
 ## 实验与评测
 
 三测试床：Tilted Stairs、Unobstructed Hole、Obstructed Hole（超 NIST 应急标准；Hole \(C_r\approx 1.4\)–\(1.5\)）。
@@ -116,12 +112,6 @@ flowchart LR
 3. **真机未验证** — 选型时按「强仿真规划基准」读，不要当已部署栈。
 4. **与 WBC 瞬时控制互补** — 长视界多接触计划 → 跟踪策略 → 底层 PD/WBC。
 
-## 局限与风险
-
-- 代码与硬件实验截至入库日未公开。
-- 允许厘米级规划穿透，依赖控制器补偿。
-- 求解时间与 Right-Step 方差大，难直接进高频重规划。
-
 ## 与其他工作对比
 
 | 工作 | 关系 |
@@ -130,6 +120,12 @@ flowchart LR
 | ROM / 无膝样条 WBP | 在 Hole 上失败；本文对照基线 |
 | 纯端到端 RL 狭窄导航 | 样本效率与死区问题；本文用计划作参考 |
 | 模仿学习全身技能 | 狭窄姿态演示稀缺；本文走优化合成 |
+
+## 局限与风险
+
+- 代码与硬件实验截至入库日未公开。
+- 允许厘米级规划穿透，依赖控制器补偿。
+- 求解时间与 Right-Step 方差大，难直接进高频重规划。
 
 ## 关联页面
 

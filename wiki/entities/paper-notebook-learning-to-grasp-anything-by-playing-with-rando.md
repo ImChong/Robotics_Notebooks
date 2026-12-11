@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
-status: stub
-updated: 2026-11-26
-venue: curated
+status: complete
+updated: 2026-12-10
+venue: "curated"
+summary: "LEGO（UC Berkeley, ICLR 2026）：仅在 4 种几何基元随机拼装的 250 个 Cézanne 玩具上训练，借助 DetPool 目标中心化视觉表征，在真机 Franka 64 个 YCB 物体上实现 66.67% 零样本抓取成功率，并在 Unitree H1-2 灵巧手上超越微调后的 π0-FAST 与 OpenVLA-OFT。"
+original: ../../sources/papers/humanoid_pnb_learning-to-grasp-anything-by-playing-with-rando.md
+sources:
+  - ../../sources/papers/humanoid_pnb_learning-to-grasp-anything-by-playing-with-rando.md
 related:
   - ../overview/paper-notebook-category-06-manipulation.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_learning-to-grasp-anything-by-playing-with-rando.md
-summary: "LEGO（UC Berkeley, ICLR 2026）：仅在 4 种几何基元随机拼装的 250 个 Cézanne 玩具上训练，借助 DetPool 目标中心化视觉表征，在真机 Franka 64 个 YCB 物体上实现 66.67% 零样本抓取成功率，并在 Unitree H1-2 灵巧手上超越微调后的 π0-FAST 与 OpenVLA-OFT。"
 ---
 
 # Learning to Grasp Anything by Playing with Random Toys
@@ -36,17 +37,6 @@ LEGO 通过仅在球体、长方体、圆柱体、圆环四种基元随机拼装
 - 当前机器人操作泛化主要依赖大规模遥操作数据集或十亿级参数 VLA 预训练，但仍面临高数据成本与跨构型（如人形灵巧手）迁移困难的问题。
 - 受发展心理学（婴儿玩简单玩具即可泛化抓取复杂物体）与塞尚几何分解思想启发，LEGO 证明了**几何基元组合 + 目标中心化视觉表征**是一条低样本、轻量化的通用抓取路径（86M 策略参数在 1,500 条真机演示上击败 7B OpenVLA-OFT 与零样本 3B $\pi_0$-FAST）。
 - 本页对应 [机器人学习论文笔记总索引](../overview/humanoid-paper-notebooks-index.md) 与 [操作分类页](../overview/paper-notebook-category-06-manipulation.md) 的抓握泛化主线。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 分类 | 06_Manipulation |
-| 发表会议 | ICLR 2026 |
-| 作者与机构 | Dantong Niu, Yuvan Sharma, Baifeng Shi, Trevor Darrell, Jitendra Malik, Roei Herzig 等（UC Berkeley, Sapienza Univ. of Rome 等） |
-| 项目主页与代码 | <https://lego-grasp.github.io/>（摘要声明提供视频、代码、权重与数据集） |
-| 深读状态 | 原文已核对（[PROGRESS.md](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/papers/PROGRESS.md)） |
-| 计划文件夹 | `papers/06_Manipulation/learning-to-grasp-anything-by-playing-with-rando` |
 
 ## 核心机制
 
@@ -77,6 +67,23 @@ flowchart LR
     DATA --> POL
     POL --> ACT["预测未来 K=16 步绝对关节位置动作块"]
 ```
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 分类 | 06_Manipulation |
+| 发表会议 | ICLR 2026 |
+| 作者与机构 | Dantong Niu, Yuvan Sharma, Baifeng Shi, Trevor Darrell, Jitendra Malik, Roei Herzig 等（UC Berkeley, Sapienza Univ. of Rome 等） |
+| 项目主页与代码 | <https://lego-grasp.github.io/>（摘要声明提供视频、代码、权重与数据集） |
+| 深读状态 | 原文已核对（[PROGRESS.md](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/papers/PROGRESS.md)） |
+| 计划文件夹 | `papers/06_Manipulation/learning-to-grasp-anything-by-playing-with-rando` |
 
 ## 实验与评测
 
@@ -122,7 +129,7 @@ flowchart LR
 3. **推理依赖外部检测与分割管线**：真机端需要 Faster R-CNN + SAM 2 提供目标掩码，同时 ViT-L + ViT-B 双骨干的计算开销对算力受限的端侧硬件仍具挑战。
 4. **H1-2 实验存在硬件约束**：附录 I.3 说明试验期间 Inspire 灵巧手双侧拇指关节曾出现无响应故障，因此 H1-2 仅在左臂及 13 个日常物品上完成评测。
 
-## 与其他页面的关系
+## 关联页面
 
 - 分类页：[paper-notebook-category-06-manipulation](../overview/paper-notebook-category-06-manipulation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

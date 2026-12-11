@@ -1,16 +1,17 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-10
+summary: "云深处科技 开源项目 Lite3_SLAM（感知/导航）：感知/定位/建图模块：为导航与控制提供环境状态…"
+original: ../../sources/repos/lite3_slam.md
+sources:
+  - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+  - ../../sources/repos/lite3_slam.md
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
-sources:
-  - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
-  - ../../sources/repos/lite3_slam.md
-summary: "云深处科技 开源项目 Lite3_SLAM（感知/导航）：感知/定位/建图模块：为导航与控制提供环境状态…"
 institutions:
   - deeprobotics
 ---
@@ -50,10 +51,6 @@ institutions:
 2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
 3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
 
-## 局限与风险
-
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
 
 ## 源码运行时序图
 
@@ -92,6 +89,10 @@ sequenceDiagram
 ```
 
 图依据：DeepRoboticsLab/Lite3_SLAM@dcc3190，读过 `README.md`、`faster-lio/launch/mapping_velodyne.launch`、`faster-lio/app/run_mapping_online.cc`、`faster-lio/src/laser_mapping.cc`（`SubAndPubToROS`、`Run`、`SyncPackages` 开头）、`faster-lio/config/velodyne.yaml`（片段）、`pcd2grid/README.md`、`pcd2grid/launch/pcd2grid.launch`、`octomap_mapping/octomap_server/src/my_octomap_node.cpp`、`octomap_mapping/octomap_server/src/MyOctomap.cpp`（构造函数片段与发布函数名）；`ImuProcess`、`ObsModel`、`MapIncremental`、`MyOctomap` 定时器回调内部细节未读；末两步中 `map_saver` 订阅话题名 `/map` 取自 README 的描述，`my_octomap_node` 的 `projected_map` 到 `/map` 的话题重映射关系未核对，属推断。
+## 局限与风险
+
+- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
+- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
 
 ## 关联页面
 

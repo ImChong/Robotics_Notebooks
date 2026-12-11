@@ -1,11 +1,18 @@
 ---
 type: entity
+project_id: hulk-forceful-loco-manipulation
 tags: [paper, humanoid, loco-manipulation, whole-body-control, heavy-payload, force-control, reinforcement-learning, unitree-g1]
 status: complete
-updated: 2026-10-09
-project_id: hulk-forceful-loco-manipulation
+updated: 2026-12-10
 arxiv: "2610.08970"
 project: "https://www.hulk-forceful-wbc.com/"
+summary: "HULK 用载荷感知 centroidal MPC 为腕力 / 抱持两类教师策略提供奖励指导，以 CP-CBF 改善训练期平衡，再蒸馏为 G1 单策略；真机覆盖推拉车、负重行走与躯干抱持。"
+original: ../../sources/papers/hulk_arxiv_2610_08970.md
+sources:
+  - ../../sources/papers/hulk_arxiv_2610_08970.md
+  - ../../sources/sites/hulk-forceful-wbc.md
+  - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
+  - ../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md
 related:
   - ../tasks/loco-manipulation.md
   - ../tasks/humanoid-locomotion.md
@@ -14,21 +21,15 @@ related:
   - ./paper-loco-manip-161-109-falcon.md
   - ../overview/frontier-humanoid-quadruped-2026-10-05-10-09.md
   - ../overview/frontier-manipulation-2026-10-05-10-09.md
-sources:
-  - ../../sources/papers/hulk_arxiv_2610_08970.md
-  - ../../sources/sites/hulk-forceful-wbc.md
-  - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
-  - ../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md
-summary: "HULK 用载荷感知 centroidal MPC 为腕力 / 抱持两类教师策略提供奖励指导，以 CP-CBF 改善训练期平衡，再蒸馏为 G1 单策略；真机覆盖推拉车、负重行走与躯干抱持。"
 ---
 
 # HULK：重载人形机器人的全身移动操作
 
 **HULK**（*Learning Whole-Body Forceful Loco-Manipulation for Humanoids*，[arXiv:2610.08970](https://arxiv.org/abs/2610.08970)，[项目页](https://www.hulk-forceful-wbc.com/)）面向载荷改变质心并持续占用上身驱动力的情形。方法以载荷动力学预测指导强化学习，并将两个专长策略蒸馏成单一全身控制策略，在 Unitree G1 仿真与真机上评估。
 
-## 一句话理解
+## 一句话定义
 
-**MPC 预测“带着负载时身体和接触力该如何变化”，训练两类互补专家，再把能力压进一个 G1 全身策略。**
+**HULK：重载人形机器人的全身移动操作**：HULK 用载荷感知 centroidal MPC 为腕力 / 抱持两类教师策略提供奖励指导，以 CP-CBF 改善训练期平衡，再蒸馏为 G1 单策略；真机覆盖推拉车、负重行走与躯干抱持。
 
 ## 英文缩写速查
 
@@ -40,6 +41,31 @@ summary: "HULK 用载荷感知 centroidal MPC 为腕力 / 抱持两类教师策�
 | CoM | Center of Mass | 质心；负载会改变系统质心与动力学 |
 | DCM | Divergent Component of Motion | 发散分量运动；论文采用其 excursion / margin 衡量平衡状态 |
 | WBC | Whole-Body Control | 同步调节躯干、双臂和下肢的控制方式 |
+
+## 为什么重要
+
+- **研究与工程定位：** HULK 用载荷感知 centroidal MPC 为腕力 / 抱持两类教师策略提供奖励指导，以 CP-CBF 改善训练期平衡，再蒸馏为 G1 单策略；真机覆盖推拉车、负重行走与躯干抱持。
+- **知识网络作用：** 补充同类方法、系统边界与选型证据，支撑下游控制器或系统集成设计。
+
+## 核心机制
+
+HULK 用载荷感知 centroidal MPC 为腕力 / 抱持两类教师策略提供奖励指导，以 CP-CBF 改善训练期平衡，再蒸馏为 G1 单策略；真机覆盖推拉车、负重行走与躯干抱持。
+
+```mermaid
+flowchart LR
+    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
+    B --> C["输出控制动作/状态估计"]
+```
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 一句话理解
+
+**MPC 预测“带着负载时身体和接触力该如何变化”，训练两类互补专家，再把能力压进一个 G1 全身策略。**
 
 ## 方法总览
 
@@ -111,6 +137,10 @@ flowchart TB
 
 HULK 把载荷动力学预测作为 RL 的训练期指导，而不是部署期规划器：MPC 奖励参照加 CP-CBF 平衡引导训练两类专家，再蒸馏成一个 G1 全身策略，真机完成 150 kg 推车（5/6）与多种抱持负载行走。结果说明「模型预测指导 + 学习策略」能让人形在持续受力下保持平衡；但抓握获取、重新抓握与快速接触切换不在验证范围内，CP-CBF 部署时移除也不提供运行时安全保证，且官方代码尚未核实公开。
 
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
 ## 关联页面
 
 - [Loco-Manipulation](../tasks/loco-manipulation.md) — 腿式平台边移动边操作的任务入口。
@@ -127,3 +157,8 @@ HULK 把载荷动力学预测作为 RL 的训练期指导，而不是部署期�
 - [【10.5-10.9前沿论文动态】人形/四足44篇 综述条目](../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md)
 - [【10.5-10.9前沿论文动态】Manipulation34篇 综述条目](../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md)
 
+## 继续阅读
+
+- [loco-manipulation](../tasks/loco-manipulation.md)
+- [humanoid-locomotion](../tasks/humanoid-locomotion.md)
+- [unitree-g1](./unitree-g1.md)

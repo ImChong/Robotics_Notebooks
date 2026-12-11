@@ -1,15 +1,16 @@
 ---
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
-status: stub
-updated: 2026-10-06
+status: complete
+updated: 2026-12-10
 arxiv: "2506.01182"
+summary: "人形以类人形态特别适合在为人设计的环境里交互，但让它在复杂开放世界里推理、规划、行动仍难。本文提出轻量、开源的人形世界模型：以人形控制输入为条件，预测未来的第一视角视频。作者训练两类生成模型——掩码 Transformer（Masked Transformers）与流匹配（Flow-Matching）——于 100 小时演示数据；并通过参数共享技术，在性能与视觉保真几乎无损的前提下把模型缩小 33–53%，使其能部署在1–2 张 GPU 的有限算力上，面向学术与小实验室。"
+original: ../../sources/papers/humanoid_pnb_humanoid-world-models.md
+sources:
+  - ../../sources/papers/humanoid_pnb_humanoid-world-models.md
 related:
   - ../overview/paper-notebook-category-11-simulation-benchmark.md
   - ../overview/humanoid-paper-notebooks-index.md
-sources:
-  - ../../sources/papers/humanoid_pnb_humanoid-world-models.md
-summary: "人形以类人形态特别适合在为人设计的环境里交互，但让它在复杂开放世界里推理、规划、行动仍难。本文提出轻量、开源的人形世界模型：以人形控制输入为条件，预测未来的第一视角视频。作者训练两类生成模型——掩码 Transformer（Masked Transformers）与流匹配（Flow-Matching）——于 100 小时演示数据；并通过参数共享技术，在性能与视觉保真几乎无损的前提下把模型缩小 33–53%，使其能部署在1–2 张 GPU 的有限算力上，面向学术与小实验室。"
 ---
 
 # Humanoid World Models
@@ -55,12 +56,6 @@ flowchart TD
 
 图依据：论文 §2.1 Formulation、§2.2 Masked Video Modelling、§2.3 Flow Matching、§2.4 Transformer Block Design / Fig.2–3。
 
-## 解决什么问题
-
-人形要在**开放世界**推理/规划/行动，世界模型有用但： - 大模型**算力门槛高**，小实验室难用； - 缺**轻量、开源**、以**控制输入为条件**的人形世界模型。
-
-论文要：一个**轻量、可在 1–2 GPU 上跑**的开源人形世界模型。
-
 ## 核心机制
 
 1. **轻量开源人形世界模型**：控制条件的第一视角视频预测；
@@ -69,6 +64,18 @@ flowchart TD
 4. **低算力可部署**：1–2 GPU，面向学术/小实验室。
 
 方法拆解（深读笔记小节）：控制条件的第一视角视频预测；两类生成架构；参数共享做轻量化；🧭 整体流程（mermaid）。
+
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 解决什么问题
+
+人形要在**开放世界**推理/规划/行动，世界模型有用但： - 大模型**算力门槛高**，小实验室难用； - 缺**轻量、开源**、以**控制输入为条件**的人形世界模型。
+
+论文要：一个**轻量、可在 1–2 GPU 上跑**的开源人形世界模型。
 
 ## 核心信息
 
@@ -95,7 +102,15 @@ flowchart TD
 - 适用边界由轻量化本身划定：面向算力受限的研究场景，不应期待它在开放世界覆盖上与更大规模模型等价。
 - 与本页提到的 ZeroWBC / EgoHumanoid 的 egocentric 路线呼应，共享"第一视角"这一条件输入形式。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+- 与 [paper-notebook-category-11-simulation-benchmark](../overview/paper-notebook-category-11-simulation-benchmark.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 局限
+
+- **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
+
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-11-simulation-benchmark](../overview/paper-notebook-category-11-simulation-benchmark.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

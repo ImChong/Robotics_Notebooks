@@ -2,17 +2,18 @@
 type: entity
 tags: [paper, loco-manipulation, loco-manip-161-survey, humanoid]
 status: complete
-updated: 2026-10-06
-venue: curated
+updated: 2026-12-10
+venue: "curated"
 summary: "这篇工作先把语言指令、相机图像/多视角观测、本体状态与关节序列编码成多模态表征，再用ACT/行为克隆模仿学习、扩散策略/流匹配、VLA 多模态动作模型预测动作 chunk/token。关键点是让视频/世界模型提供可预测的物理先验，再由动作头把语义目标变成连续控制。"
-related:
-  - ../overview/humanoid-loco-manip-161-papers-technology-map.md
-  - ../overview/loco-manip-161-category-09-vla-world-models.md
-  - ../tasks/loco-manipulation.md
+original: ../../sources/papers/loco_manip_161_survey_159_n159.md
 sources:
   - ../../sources/papers/loco_manip_161_survey_159_n159.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_loco_manip_161_survey.md
   - ../../sources/papers/humanoid_loco_manip_161_catalog.md
+related:
+  - ../overview/humanoid-loco-manip-161-papers-technology-map.md
+  - ../overview/loco-manip-161-category-09-vla-world-models.md
+  - ../tasks/loco-manipulation.md
 ---
 
 # 世界行动模型是零样本策略
@@ -36,17 +37,6 @@ sources:
 - 这篇工作先把语言指令、相机图像/多视角观测、本体状态与关节序列编码成多模态表征，再用ACT/行为克隆模仿学习、扩散策略/流匹配、VLA 多模态动作模型预测动作 chunk/token。关键点是让视频/世界模型提供可预测的物理先验，再由动作头把语义目标变成连续控制。
 - 人形 Loco-Manip 161 篇 **#159/161** · 人形 VLA、世界模型与通用操作。
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 159/161 |
-| 分组 | 09 人形 VLA、世界模型与通用操作 |
-| 原文题目 | World Action Models are Zero-shot Policies |
-| 机构 | NVIDIA |
-| 发表日期 | 2026年2月4日 |
-| 论文/项目 | https://dreamzero0.github.io |
-
 ## 核心机制（归纳）
 
 ### 策展导读要点
@@ -63,6 +53,23 @@ flowchart LR
     Head --> Out["连续控制动作 chunk 与 token (零样本策略)"]
 ```
 
+## 工程实践
+
+### 源码运行时序图
+
+**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+
+## 核心信息
+
+| 字段 | 内容 |
+|------|------|
+| 编号 | 159/161 |
+| 分组 | 09 人形 VLA、世界模型与通用操作 |
+| 原文题目 | World Action Models are Zero-shot Policies |
+| 机构 | NVIDIA |
+| 发表日期 | 2026年2月4日 |
+| 论文/项目 | https://dreamzero0.github.io |
+
 ## 评测与指标
 
 - 本条目为 161 篇清单索引条目，**未搬运原文量化 benchmark 与实机指标**；评测口径与具体数值以原文 PDF / 项目页为准。
@@ -78,7 +85,11 @@ flowchart LR
 - 「零样本」是本页转述的原文主张，本条目未搬运任何量化 benchmark，成立范围（哪些任务、哪种本体）必须回到 [原文 / 项目页](https://dreamzero0.github.io)。
 - 归在 **09 人形 VLA、世界模型与通用操作**，解决的是任务层泛化；底层 WBC 鲁棒性不在其射程内，须与运控/接触控制条目对照。
 
-## 常见误区
+## 与其他工作对比
+
+- 与 [humanoid-loco-manip-161-papers-technology-map](../overview/humanoid-loco-manip-161-papers-technology-map.md)、[loco-manip-161-category-09-vla-world-models](../overview/loco-manip-161-category-09-vla-world-models.md)、[loco-manipulation](../tasks/loco-manipulation.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+
+## 常见误区与局限
 
 1. 161 篇策展条目提供 **地图坐标**；量化 benchmark 与实机指标以原文 PDF / 项目页为准。
 2. Loco-manip 单篇工作不自动解决 **底层 WBC 鲁棒性**；须与运控/接触控制对照。
@@ -87,7 +98,7 @@ flowchart LR
 
 - [模仿学习](../methods/imitation-learning.md) — 延伸阅读，了解从示范或参考动作学习。
 
-## 与其他页面的关系
+## 关联页面
 
 - 技术地图：[humanoid-loco-manip-161-papers-technology-map.md](../overview/humanoid-loco-manip-161-papers-technology-map.md)
 - 分类 hub：[loco-manip-161-category-09-vla-world-models.md](../overview/loco-manip-161-category-09-vla-world-models.md)

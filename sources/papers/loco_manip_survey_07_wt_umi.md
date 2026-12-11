@@ -1,4 +1,6 @@
 # WT-UMI: Tactile-based Whole-Body Manipulation via Force-Supervised Contact-Aware Planning
+- **核对范围：** 已提取并核对 arXiv:2606.13232 官方全文（PDF `pdftotext` / arXiv HTML 全文文本）的核心方法、实验设置与局限。
+- **通读：** 已完成
 
 > 来源归档（ingest · Loco-Manip 8 篇周报 第 07/8）
 

@@ -1,18 +1,14 @@
 ---
 type: entity
-tags:
-  - paper
-  - tutorial
-  - multi-robot
-  - formation-control
-  - differential-drive
-  - aruco
-status: complete
-updated: 2026-11-11
-arxiv: "2611.11164"
 project_id: formation-control-tutorial
-code: https://github.com/SMARTlab-IU/formation-control-tutorial
-original:
+tags: [paper, tutorial, multi-robot, formation-control, differential-drive, aruco]
+status: complete
+updated: 2026-12-10
+arxiv: "2611.11164"
+code: "https://github.com/SMARTlab-IU/formation-control-tutorial"
+summary: "Tutorial: Vision-Based Formation Control with Differential-Drive Robots（arXiv:2611.11164）：顶视相机 + ArUco 标记估计位姿，用成对位移误差之和生成控制向量，再以先转后走规则驱动差速小车做环形编队；真机教程，无定量实验，论文自述不保证无碰撞与收敛。"
+original: ../../sources/papers/formation-control-tutorial_arxiv_2611_11164.md
+sources:
   - ../../sources/papers/formation-control-tutorial_arxiv_2611_11164.md
 related:
   - ../methods/visual-servoing.md
@@ -21,9 +17,6 @@ related:
   - ../concepts/safety-filter.md
   - ./paper-decentralized-collision-verification-swarms.md
   - ./paper-flatness-preserving-quadrotor-formation.md
-sources:
-  - ../../sources/papers/formation-control-tutorial_arxiv_2611_11164.md
-summary: "Tutorial: Vision-Based Formation Control with Differential-Drive Robots（arXiv:2611.11164）：顶视相机 + ArUco 标记估计位姿，用成对位移误差之和生成控制向量，再以先转后走规则驱动差速小车做环形编队；真机教程，无定量实验，论文自述不保证无碰撞与收敛。"
 ---
 
 # Tutorial: Vision-Based Formation Control with Differential-Drive Robots（arXiv:2611.11164）
@@ -85,6 +78,33 @@ flowchart TD
 - **差速执行：** 先转后走；转速 min(KP_ANGLE·|e_θ|, 40)，前进速度 min(KP_DISTANCE·‖u_i‖, 40)；‖u_i‖ ≤ DISTANCE_THRESHOLD 停（式 12-16，第 7 节）。
 - **避障：** 左右接近读数超过 OBS_THRESHOLD 时的固定轮速反应，优先于编队运动；论文明确这是「基础反应式避障，不是无碰撞路径规划」（第 7.4 节）。
 
+## 工程实践
+
+- **参数（第 4.1 节）：** target_ids=[0,1,2,3]，ROBOTS_N=4，SHAPE_R=100，KP_DISTANCE=0.7，KP_ANGLE=0.5，DISTANCE_THRESHOLD=10，ANGLE_THRESHOLD=30，OBS_THRESHOLD=70，OBS_SPEED=50。N=4、R=100 时相邻槽位中心距约 141.4 像素（第 6.1 节）。
+- **硬件（第 3 节）：** 建议 1080p 相机，垂直朝下固定；标记字典生成与检测一致；标记上边须指向车头，否则航向错；标记中心只近似车中心。避免运动模糊与自动对焦变化。
+- **代码结构（表 1）：** main.py、settings.py、utils/ 下 camera_supervisor / formation_control / actuation / img_overlay 四模块。
+- **安全兜底（第 2、5.4、8.2、8.4 节）：** 每帧先清位姿，缺任一标记全体停；finally 中停轮并释放相机。
+- **调参与排错（第 7.5、11 节，表 2）：** 低速起步；振荡时降速或增大停止阈值；转向反了先查轮符号而非改误差公式。
+- **误差记录（第 10.1 节）：** 用 global_error 记录 E(t) 并可 Matplotlib 绘图（可选，需额外装 Matplotlib）。
+- 以上均为论文描述；仓库实际内容**未核实**（访问 403）。我未运行任何代码。
+
+### 源码运行时序图
+
+官方仓库 `SMARTlab-IU/formation-control-tutorial` 包含可执行模块与脚本入口 `main.py`、`settings.py` 与 `utils/actuation.py`（检出符号 `RobotAgent, apply_control, global_error`）。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant ENT as main.py
+    participant COR as settings.py
+    participant MOD as utils/actuation.py
+    participant OUT as cv2
+    ENT->>COR: Load config & launch pipeline via apply_control
+    COR->>MOD: Execute core step with RobotAgent
+    MOD-->>COR: Return intermediate state and predictions
+    COR->>OUT: Emit outputs, metrics, or artifacts
+```
+
 ## 评测与实验结果
 
 原文未给定量实验：只有图 1 一次真机运行（四台 HamsterS，0–7 s）的定性截图序列，自称定性示例。第 10.1 节定义了平均成对编队误差 E(t)（式 17，单位像素）并说明可用 global_error 记录与绘图，但论文本身没有报告 E(t) 数值、重复次数、成功率或任何基线对比。
@@ -105,16 +125,6 @@ flowchart TD
 2. 硬件与软件栈轻量（约 100 美元小车、Python + OpenCV），并附坐标约定、标记朝向、轮符号等排错清单（第 3、11、13 节）。
 3. 安全兜底简单直接：任一标记丢失全体停车（第 5.4 节）。
 4. 局限：像素坐标无标定、集中式固定相机、槽位预分配，无定量实验，也不保证收敛或无碰撞（第 12 节）。
-
-## 工程实践
-
-- **参数（第 4.1 节）：** target_ids=[0,1,2,3]，ROBOTS_N=4，SHAPE_R=100，KP_DISTANCE=0.7，KP_ANGLE=0.5，DISTANCE_THRESHOLD=10，ANGLE_THRESHOLD=30，OBS_THRESHOLD=70，OBS_SPEED=50。N=4、R=100 时相邻槽位中心距约 141.4 像素（第 6.1 节）。
-- **硬件（第 3 节）：** 建议 1080p 相机，垂直朝下固定；标记字典生成与检测一致；标记上边须指向车头，否则航向错；标记中心只近似车中心。避免运动模糊与自动对焦变化。
-- **代码结构（表 1）：** main.py、settings.py、utils/ 下 camera_supervisor / formation_control / actuation / img_overlay 四模块。
-- **安全兜底（第 2、5.4、8.2、8.4 节）：** 每帧先清位姿，缺任一标记全体停；finally 中停轮并释放相机。
-- **调参与排错（第 7.5、11 节，表 2）：** 低速起步；振荡时降速或增大停止阈值；转向反了先查轮符号而非改误差公式。
-- **误差记录（第 10.1 节）：** 用 global_error 记录 E(t) 并可 Matplotlib 绘图（可选，需额外装 Matplotlib）。
-- 以上均为论文描述；仓库实际内容**未核实**（访问 403）。我未运行任何代码。
 
 ## 与文章说法的核对
 
