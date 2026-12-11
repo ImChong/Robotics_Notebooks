@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-11] ingest | 公司路线新增阿里巴巴（Alibaba）并补齐 RynnVLA-002、ABot-PhysWorld、DreamX-World 1.0、RynnWorld-Teleop、ABot-AgentOS、EgoAlign、RynnUnify、RynnWorld-Latent 等全部相关节点至 3/3 健康度
+
 ## [2026-12-11] lint | 清零全库全部信息型预警并通读原文升级 PR #4722 节点健康度至全量 0 阻塞 / 0 预警
 
 ## [2026-12-11] lint | 每日全量 lint 自动修复 243 个陈旧时间戳、6 个知识链枢纽回链与 1 篇综述结论区块（信息型预警 313 → 71）
