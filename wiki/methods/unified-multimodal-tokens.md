@@ -85,6 +85,8 @@ flowchart LR
 - [LAMR](../entities/paper-lamr.md)：同一序列可跨模态交互，但模型仍可能过度依赖单一模态；LAMR 通过层角色画像，在推理时区分稳态调节与跨模态传播。
 - [模型架构纵深路线](../../roadmap/depth-model-architecture.md) — Stage 4 的多模态表征接口。
 
+- [Universal Brain Model](../entities/paper-universal-brain-model.md)：跨领域例子。五种脑信号各用独立的输入层和时间块，编码器共享；统一 token 接口不要求原始数据有同一采样率，也不代表五种传感器须同时采集。
+
 ## 参考来源
 
 - [StarVLA-α 原文与 QwenOFT 实现核对](../../sources/papers/star_vla_alpha_arxiv_2604_11757_full_reading_2026_11_15.md)
