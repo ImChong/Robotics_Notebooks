@@ -648,6 +648,50 @@ MISSING_CONCEPT_STOPWORDS: set[str] = {
     # 已由 entities/robot-viewer.md、aholo-viewer.md、cn-os-xense-mcap-viewer.md 等承载，
     # 裸 viewer 非单一机器人概念/机制。
     "viewer",
+    # build / catkin / makefile：通用构建目录、构建系统与脚本文件名 token（`docker build`、
+    # `catkin_make`、`Makefile`）；与 uv / conda / make 同类工程基础设施停用词，非机器人概念。
+    "build",
+    "catkin",
+    "makefile",
+    # controller：多义代码类名与表格角色标签（如 ODrive/固件模块角色表、ROS `quadruped_controller_node`）；
+    # 控制架构与算法本体已由 methods/robot-control-architecture.md、concepts/whole-body-control.md
+    # 与 concepts/neural-feedback-controller.md 等承载，与 agent / planner 同类不单建概念页。
+    "controller",
+    # gplv3 / noassertion：SPDX 开源许可证标识与 GitHub API 许可证字段占位值（与 license /
+    # bsd-3-clause 同类法务元数据 token，非机器人概念/方法/形式化）。
+    "gplv3",
+    "noassertion",
+    # opencv-python / roscpp：Python PyPI 依赖包名与 ROS 1 C++ 客户端库依赖名（与 numpy /
+    # flash-attn 同类复现环境依赖包 token，非独立可成页机制）。
+    "opencv-python",
+    "roscpp",
+    # 通用 Python/C++ 生态库、环境工具与算力硬件标签（与 numpy / gpu / uv / conda 同类）：
+    "scipy",
+    "matplotlib",
+    "pandas",
+    "pygame",
+    "pybind11",
+    "pytest",
+    "roslaunch",
+    "dockerfile",
+    "cpu",
+    # 许可证与文档/代码结构元数据 token（与 license / bsd-3-clause / md 同类）：
+    "bsd",
+    "readme",
+    "source",
+    # 通用测试/命令/表格/数学字段 token（与 eval / train / data / qpos / alpha 同类）：
+    "test",
+    "finish",
+    "sample",
+    "query",
+    "launch",
+    "tools",
+    "service",
+    "xyzw",
+    "dt",
+    "floor",
+    "fps",
+    "delta",
 }
 
 # 高频术语但「已在 entities/ 或非同名 stem 的 methods 页有恰当归属」，
@@ -1260,6 +1304,42 @@ MISSING_CONCEPT_COVERED_ELSEWHERE: set[str] = {
     # concepts/mjcf.md 与 entities/mujoco-mjx.md / mujoco-warp.md 覆盖（与 qpos /
     # onpolicyrunner 同类代码数据结构 token，不单建概念页）。
     "mjmodel",
+    # awesome-physical-ai / awesome-affordance-learning：外部策展文献清单索引名，
+    # 已由 overview/awesome-physical-ai-technology-map.md、comparisons/awesome-physical-ai-curated-lists.md、
+    # entities/awesome-physical-ai-natnew.md / aichr.md 与 overview/affordance-awesome-technology-map.md 覆盖。
+    "awesome-physical-ai",
+    "awesome-affordance-learning",
+    # twist：多义且各有归属——刚体运动旋量（se(3) 6D twist）已由 formalizations/spatial-twist-wrench-poe.md
+    # 定义；ROS `geometry_msgs/Twist` 速度指令接口由导航/底盘实体页覆盖；TWIST 遥操作论文由
+    # entities/paper-twist.md 与 paper-twist2.md 承载。
+    "twist",
+    # managerbasedrlenv / applauncher：Isaac Lab / Isaac Sim 具体环境基类与 CLI 启动器类名
+    # （`ManagerBasedRLEnv`、`AppLauncher`），已由 entities/isaac-lab.md、entities/isaac-sim.md
+    # 与 entities/nvidia-getting-started-isaac-lab.md 覆盖（与 onpolicyrunner / bpy 同类代码类名 token）。
+    "managerbasedrlenv",
+    "applauncher",
+    # mink：基于 MuJoCo 模型的微分逆运动学 QP 求解库，canonical 节点已是 entities/mink-ik.md，
+    # 逆运动学形式化归 formalizations/inverse-kinematics.md（与 curobo / osqp 同类工具库归 entities）。
+    "mink",
+    # odom：ROS 里程计坐标系/话题名（REP-105 `map`→`odom`→`base_link` 与 `nav_msgs/Odometry`），
+    # 状态估计与里程计融合本体已由 queries/robot-state-estimation-workflow.md、
+    # methods/lidar-odometry-fusion.md 与 comparisons/lidar-slam-lio-vio-selection.md 覆盖。
+    "odom",
+    # 已有概念/方法/实体页承载的工具、库、平台、传感标签与数据集总称：
+    "runner",  # concepts/rl-runner.md
+    "amponpolicyrunner",  # concepts/rl-runner.md + entities/amp-rsl-rl.md
+    "torch",  # entities/pytorch.md
+    "onnxruntime",  # entities/onnxruntime.md + comparisons/onnxruntime-vs-mnn-vs-tensorrt.md
+    "gymnasium",  # entities/gymnasium.md
+    "robocasa",  # entities/robocasa.md
+    "datasets",  # comparisons/humanoid-reference-motion-datasets.md + entities/*-datasets.md
+    "encoder",  # concepts/joint-encoder-selection.md + concepts/autoencoder.md
+    "localization",  # concepts/state-estimation.md + overview/hub-state-estimation.md
+    "go1",  # entities/unitree.md + unitree-legged-sdk.md（Unitree Go1 四足平台）
+    "go2",  # entities/ocs2-perceptive-mpc-go2.md + go2-motion-imitation.md（Unitree Go2 平台）
+    "tf",  # concepts/ros2-basics.md + formalizations/3d-coordinate-transforms-vision-robotics.md
+    "rgbd",  # concepts/embodied-perception-six-spatial-representations.md（与 rgb-d 同义）
+    "simulator",  # concepts/robot-simulation-three-layers.md + queries/simulator-selection-guide.md
 }
 
 # 仅用于信息提示、不计入 lint 失败总数的检查 key
