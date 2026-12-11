@@ -1,0 +1,11 @@
+# Robot Daily Exam: Benchmarking Self-Improving Robot-Use Agents in Daily Work · 官方项目入口
+
+- **类型：** site
+- **维护者：** 阿里巴巴 Token Foundry、腾讯、中国科学院大学
+- **项目页：** https://robot-daily-exam.com/
+- **论文：** https://arxiv.org/abs/2612.15352v1
+- **代码：** https://github.com/tapeo-ai/robot-daily-exam
+- **关联资料：** [Harbor 任务包](https://hub.harborframework.com/datasets/robot-daily-exam/robot-daily-exam)
+- **映射：** [论文详情](../../wiki/entities/paper-robot-daily-exam.md) · [论文归档](../papers/robot-daily-exam.md)
+
+仓库只包含示例及工具；正式任务包与镜像由 setup 下载，用户模拟器和受测模型各需要 API。仓库 MIT 不覆盖第三方场景资产，作者明确限制仿真图像等衍生内容的商业用途。

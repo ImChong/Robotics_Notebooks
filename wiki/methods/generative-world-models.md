@@ -788,3 +788,8 @@ sequenceDiagram
 - 原文通读归档：[GAIA-1](../../sources/papers/gaia1_reading_arxiv_2309_17080.md)、[UniSim](../../sources/papers/unisim_reading_arxiv_2310_06114.md)
 - 功能格与架构坐标：[Fei-Fei 功能分类](../concepts/functional-taxonomy-world-models.md)、[World Action Models](../concepts/world-action-models.md)
 - 模型内规划与想象：[Latent Imagination](../concepts/latent-imagination.md)、[Model-Based RL](./model-based-rl.md)
+
+## 新增研究入口
+
+- [世界动作模型的视觉表征研究](../entities/paper-vr4wam.md)：固定 WAM 架构、逐项改变状态空间，用受控实验分离视觉表征与网络规模的影响。
+- [仅用第一视角人类数据预训练 WAM](../entities/paper-lend-me-your-hands.md)：用受控对照衡量第一视角人类数据能替代多少机器人预训练收益。
