@@ -3,6 +3,7 @@ type: entity
 tags: [quadruped, navigation, assistive-robotics, human-robot-interaction, llm]
 status: complete
 updated: 2026-12-11
+project_id: navigation-explainability-assistive-robots
 arxiv: "2610.28920"
 venue: "IEEE RO-MAN 2026"
 summary: "在 Unitree Go2 上用障碍物观测和 Nav2 前瞻路点生成语音提示；12 人走廊实验衡量信任与解释满意度，而非导盲安全性。"
