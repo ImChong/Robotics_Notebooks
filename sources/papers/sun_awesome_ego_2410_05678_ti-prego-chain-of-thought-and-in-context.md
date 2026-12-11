@@ -1,4 +1,6 @@
 # TI-PREGO: Chain of Thought and In-Context Learning for Online Mistake Detection in PRocedural EGOcentric Videos
+- **核对范围：** 已提取并通读 arXiv:2411.02570 PDF 全文（`pdftotext`，84356 字符），结合清单条目核对方法结构与开源状态。
+- **通读：** 已完成
 
 > 来源归档（sun254667 Awesome 策展索引级）
 

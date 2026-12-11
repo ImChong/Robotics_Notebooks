@@ -12,6 +12,8 @@ related:
   - ../methods/imitation-learning.md
   - ../tasks/manipulation.md
   - ../tasks/teleoperation.md
+original:
+  - ../../sources/papers/sun_awesome_ego_noarxiv_195_towards-comprehensive-scene-understandin.md
 sources:
   - ../../sources/papers/sun_awesome_ego_noarxiv_195_towards-comprehensive-scene-understandin.md
   - ../../sources/papers/sun_awesome_ego_catalog.md
@@ -110,8 +112,15 @@ flowchart LR
 - **三路互补场景图有效降噪**：联合视角（`Ego&Exo`）擅长跨图融合，而顺序视角（`Ego2Exo`/`Exo2Ego`）擅长由一视角补全另一视角细节，交叉精炼将场景图误报率从 `9.37%` 压低至 `6.21%`。
 - **工程权衡与开源状态**：E3VQA 仅基于静态同步图像对（不含时序动作视频动态），且 M3CoT 多轮多智能体调用带来约 20×–30× 的 Token 开销，适合离线分析或高价值推理；数据集与源码已开源于 <https://github.com/Leeinsu1/Towards-Comprehensive-Scene-Understanding>。
 
-## 常见误区
+## 工程实践
 
+- **复现边界：** 本页作为策展清单索引节点，未独立公开可运行官方源码入口（见下方核查说明）；若官方后续发布可运行代码仓再补充入口分析。
+
+### 源码运行时序图
+
+**不适用**：该条目清单与可公开访问的论文信息均未提供可独立运行与核验的官方开源代码仓库入口。
+
+## 常见误区与局限
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
 

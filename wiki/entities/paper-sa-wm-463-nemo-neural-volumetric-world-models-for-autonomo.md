@@ -12,6 +12,8 @@ related:
   - ../methods/model-based-rl.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+original:
+  - ../../sources/papers/sun_awesome_wm_noarxiv_463_nemo-neural-volumetric-world-models-for.md
 sources:
   - ../../sources/papers/sun_awesome_wm_noarxiv_463_nemo-neural-volumetric-world-models-for.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
@@ -119,6 +121,14 @@ flowchart LR
 2. **动态场景不能只靠刚体 $SE(3)$ 变换** — 引入逐体素 3D 运动流场解耦他车/行人运动与自车位姿变化，将平均碰撞率再压低 6.9%。
 3. **未来特征必须用注意力融合且微调期不能丢弃重构损失** — 简单拼接未来体素会劣化长程规划，而微调期保留 $\mathcal{L}_{\text{recon}}+\mathcal{L}_{\text{occ}}$ 能稳住运动流预测精度，使最终碰撞率再降 14.3%。
 4. **占据监督奠基几何、图像重建压低碰撞** — 单独 RGB 重建难以收敛出准确几何，但与占据预测及运动流联合后可令碰撞率额外下降 16.9%。
+
+## 工程实践
+
+- **复现边界：** 本页作为策展清单索引节点，未独立公开可运行官方源码入口（见下方核查说明）；若官方后续发布可运行代码仓再补充入口分析。
+
+### 源码运行时序图
+
+**不适用**：该条目清单与可公开访问的论文信息均未提供可独立运行与核验的官方开源代码仓库入口。
 
 ## 常见误区或局限
 

@@ -1,4 +1,6 @@
 # TAP-JEPA: Frozen Future-Latent Probing and Two-Stage Score Fusion for EPIC-KITCHENS-100 Action Anticipation
+- **核对范围：** 已提取并通读 arXiv:2606.00662 PDF 全文（`pdftotext`，24829 字符），结合清单条目核对方法结构与开源状态。
+- **通读：** 已完成
 
 > 来源归档（sun254667 Awesome 策展索引级）
 

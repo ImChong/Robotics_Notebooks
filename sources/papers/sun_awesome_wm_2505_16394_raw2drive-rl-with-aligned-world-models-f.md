@@ -1,4 +1,6 @@
 # Raw2Drive: RL with Aligned World Models for End-to-End Autonomous Driving (in CARLA v2)
+- **核对范围：** 已提取并通读 arXiv:2505.16394 PDF 全文（`pdftotext`，65045 字符），结合清单条目核对方法结构与开源状态。
+- **通读：** 已完成
 
 > 来源归档（sun254667 Awesome 策展索引级）
 

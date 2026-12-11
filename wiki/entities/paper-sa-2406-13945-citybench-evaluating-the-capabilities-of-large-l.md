@@ -14,6 +14,8 @@ related:
   - ../methods/model-based-rl.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+original:
+  - ../../sources/papers/sun_awesome_wm_2406_13945_citybench-evaluating-the-capabilities-of.md
 sources:
   - ../../sources/papers/sun_awesome_wm_2406_13945_citybench-evaluating-the-capabilities-of.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
@@ -102,8 +104,31 @@ Evaluates LLMs as city-level world models.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
 
+- **源码核查（`tsinghua-fib-lab/CityBench@37f3b0b`）：** 仓内含 52 个源码/配置条目，关键入口为 `citybench/geoqa/run_eval.py`, `citybench/mobility_prediction/run_eval.py`, `citybench/mobility_prediction/run_parallel.py`。
+
+### 源码运行时序图
+
+已浅克隆并核查官方仓库 `tsinghua-fib-lab/CityBench@37f3b0b`（52 个源码/配置条目；入口文件：`citybench/geoqa/run_eval.py`, `citybench/mobility_prediction/run_eval.py`, `citybench/mobility_prediction/run_parallel.py`, `citybench/outdoor_navigation/eval.py`）。
+
+```mermaid
+sequenceDiagram
+    actor User as "User / CLI"
+    participant Entry as "citybench/geoqa/run_eval.py (task_files_adaption, format_example"
+    participant Runner as "citybench/mobility_prediction/run_eval.py (get_dataset, convert_"
+    participant Repo as "tsinghua-fib-lab/CityBench Core"
+    User->>Entry: 启动执行（bash py）
+    Entry->>Repo: 解析配置与构建数据集 / 模型实例
+    Repo-->>Entry: 输出训练权重 / 运行状态或配置环境
+    User->>Runner: 调用下游脚本（citybench/mobility_prediction/run_eval.py）
+    Runner->>Repo: 执行前向预测 / 推理采样 / 评测指标计算
+    Repo-->>User: 返回评估结果或生成序列输出
+```
+
+图依据：仓库 `tsinghua-fib-lab/CityBench`（commit `37f3b0b`）目录结构与入口脚本静态核对，未本地执行训练。
+
+## 常见误区与局限
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
 
@@ -120,7 +145,6 @@ Evaluates LLMs as city-level world models.
 - [`sources/repos/awesome-world-models.md`](../../sources/repos/awesome-world-models.md)
 - 论文：<https://arxiv.org/abs/2406.13945>
 - [arXiv PDF](https://arxiv.org/pdf/2406.13945)：已通读方法部分（实验与附录以略读为准）：§1 引言概述、§2.1 CityData、§2.2 CitySimu、§2.3.1 基准构建流程、附录 A.2 质量控制；§3 实验以略读为准
-
 
 ## 推荐继续阅读
 

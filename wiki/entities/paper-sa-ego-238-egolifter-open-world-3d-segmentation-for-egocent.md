@@ -12,6 +12,8 @@ related:
   - ../methods/imitation-learning.md
   - ../tasks/manipulation.md
   - ../tasks/teleoperation.md
+original:
+  - ../../sources/papers/sun_awesome_ego_noarxiv_238_egolifter-open-world-3d-segmentation-for.md
 sources:
   - ../../sources/papers/sun_awesome_ego_noarxiv_238_egolifter-open-world-3d-segmentation-for.md
   - ../../sources/papers/sun_awesome_ego_catalog.md
@@ -114,6 +116,14 @@ flowchart LR
 - **对比 Gaussian Grouping [61]**：两者均在 3DGS 上嵌入特征实现开放世界分割，但 Gaussian Grouping 依赖 2D 视频目标追踪器关联跨帧掩码并采用分类损失，既无法应对第一视角剧烈晃动与频繁进出视野（Cross-view 静态 mIoU 暴跌至 `23.79`，3D 检测仅 `7.48`），又未处理动态人体/交互物体；EgoLifter 改用对比损失 + 瞬态过滤，3D 检测提升至 `23.11`。
 - **对比动态形变 3DGS（EgoLifter-Deform [60]）**：传统动态 3DGS 依赖多台静态相机大基线观测，在仅单/少数窄基线可穿戴视角下难以稳定追踪快速运动的物体，反而在 `EgoLifter-Deform` 中产生更多浮标（PSNR `19.93` vs `20.28`，Cross-view mIoU `45.22` vs `48.84`）。
 - **对比 2D 基础模型（SAM）与隐式 NeRF（OmniSeg3D / Nerfacto）**：SAM 无法直接跨视角传播提示或提取 3D 物体；3DGS 架构使 EgoLifter 兼具实时特征渲染（103 fps）与显式 3D 资产编辑能力。同分组方法见 [Awesome Egocentric Vision 技术地图](../overview/sun-awesome-ego-technology-map.md)。
+
+## 工程实践
+
+- **复现边界：** 本页作为策展清单索引节点，未独立公开可运行官方源码入口（见下方核查说明）；若官方后续发布可运行代码仓再补充入口分析。
+
+### 源码运行时序图
+
+**不适用**：该条目清单与可公开访问的论文信息均未提供可独立运行与核验的官方开源代码仓库入口。
 
 ## 常见误区或局限
 

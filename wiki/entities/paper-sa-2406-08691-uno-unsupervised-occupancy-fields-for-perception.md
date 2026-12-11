@@ -14,6 +14,8 @@ related:
   - ../methods/model-based-rl.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+original:
+  - ../../sources/papers/sun_awesome_wm_2406_08691_uno-unsupervised-occupancy-fields-for-pe.md
 sources:
   - ../../sources/papers/sun_awesome_wm_2406_08691_uno-unsupervised-occupancy-fields-for-pe.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
@@ -101,8 +103,15 @@ Unsupervised occupancy fields for perception and forecasting.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
 
+- **复现边界：** 本页作为策展清单索引节点，未独立公开可运行官方源码入口（见下方核查说明）；若官方后续发布可运行代码仓再补充入口分析。
+
+### 源码运行时序图
+
+**不适用**：公开代码入口为非 GitHub 可直接克隆源码仓（`https://waabi.ai/research/uno`），未含可静态解析的独立训练/推理项目工程树。
+
+## 常见误区与局限
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
 

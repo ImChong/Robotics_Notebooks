@@ -1,4 +1,6 @@
 # End-to-End Dexterous Arm-Hand VLA Policies via Shared Autonomy
+- **核对范围：** 已提取并通读 arXiv:2511.00139 PDF 全文（`pdftotext`，107900 字符），结合清单条目核对方法结构与开源状态。
+- **通读：** 已完成
 
 > 来源归档（sun254667 Awesome 策展索引级）
 

@@ -1,4 +1,6 @@
 # Towards Comprehensive Scene Understanding: Integrating First and Third-Person Views for LVLMs
+- **核对范围：** 已下载并提取开放获取论文 PDF 全文（https://proceedings.neurips.cc/paper_files/paper/2025/file/1af83ab66b4f07a3f55788e67dab5782-Paper-Conference.pdf，142106 字符），核对方法与开源状态。
+- **通读：** 已完成
 
 > 来源归档（sun254667 Awesome 策展索引级）
 

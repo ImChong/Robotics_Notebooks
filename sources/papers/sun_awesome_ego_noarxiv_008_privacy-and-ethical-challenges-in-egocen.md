@@ -1,4 +1,6 @@
 # Privacy and Ethical Challenges in Egocentric Data Collection
+- **核对范围：** 清单未附开放全文 PDF，原外链导向第三方新闻域名非论文全文。
+- **通读：** 未完成
 
 > 来源归档（sun254667 Awesome 策展索引级）
 

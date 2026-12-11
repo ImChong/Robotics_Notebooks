@@ -12,6 +12,8 @@ related:
   - ../methods/imitation-learning.md
   - ../tasks/manipulation.md
   - ../tasks/bimanual-manipulation.md
+original:
+  - ../../sources/papers/sun_awesome_touch_noarxiv_038_multimodal-perception-driven-decision-ma.md
 sources:
   - ../../sources/papers/sun_awesome_touch_noarxiv_038_multimodal-perception-driven-decision-ma.md
   - ../../sources/papers/sun_awesome_touch_catalog.md
@@ -102,6 +104,14 @@ flowchart LR
 
 - **对比窄域/单模态 HRI 综述**：Wang & Feng (2024)、Duan et al. (2024)、Bonci et al. (2021) 主要聚焦智能制造，Robinson et al. (2023) 侧重视觉，Reimann et al. (2024) 侧重对话管理；本文横跨四大应用场景且强耦合“融合”与“决策”两环。
 - **对比具身 VLA / 触觉专题工作**：本文为上层综述框架，具体的纯视觉–触觉–语言–动作（VTLA）端到端模型与高分辨率视触觉传感器硬件实现可回看 [Awesome Touch 技术地图](../overview/sun-awesome-touch-technology-map.md) 与 [vla.md](../methods/vla.md)。
+
+## 工程实践
+
+- **复现边界：** 本页作为策展清单索引节点，未独立公开可运行官方源码入口（见下方核查说明）；若官方后续发布可运行代码仓再补充入口分析。
+
+### 源码运行时序图
+
+**不适用**：该条目清单与可公开访问的论文信息均未提供可独立运行与核验的官方开源代码仓库入口。
 
 ## 常见误区或局限
 

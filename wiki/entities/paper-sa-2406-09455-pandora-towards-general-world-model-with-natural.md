@@ -14,6 +14,8 @@ related:
   - ../methods/model-based-rl.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+original:
+  - ../../sources/papers/sun_awesome_wm_2406_09455_pandora-towards-general-world-model-with.md
 sources:
   - ../../sources/papers/sun_awesome_wm_2406_09455_pandora-towards-general-world-model-with.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
@@ -105,8 +107,31 @@ General world model with natural language actions and video states.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
 
+- **源码核查（`maitrix-org/Pandora@b1775f1`）：** 仓内含 72 个源码/配置条目，关键入口为 `ChatUniVi/demo.py`, `ChatUniVi/eval/evaluate/evaluate_benchmark_1_correctness.py`, `ChatUniVi/eval/evaluate/evaluate_benchmark_2_detailed_orientation.py`。
+
+### 源码运行时序图
+
+已浅克隆并核查官方仓库 `maitrix-org/Pandora@b1775f1`（72 个源码/配置条目；入口文件：`ChatUniVi/demo.py`, `ChatUniVi/eval/evaluate/evaluate_benchmark_1_correctness.py`, `ChatUniVi/eval/evaluate/evaluate_benchmark_2_detailed_orientation.py`, `ChatUniVi/eval/evaluate/evaluate_benchmark_3_context.py`）。
+
+```mermaid
+sequenceDiagram
+    actor User as "User / CLI"
+    participant Entry as "ChatUniVi/train/train.py"
+    participant Runner as "ChatUniVi/demo.py (Chat)"
+    participant Repo as "maitrix-org/Pandora Core"
+    User->>Entry: 启动执行（bash build_envs.sh）
+    Entry->>Repo: 解析配置与构建数据集 / 模型实例
+    Repo-->>Entry: 输出训练权重 / 运行状态或配置环境
+    User->>Runner: 调用下游脚本（ChatUniVi/demo.py）
+    Runner->>Repo: 执行前向预测 / 推理采样 / 评测指标计算
+    Repo-->>User: 返回评估结果或生成序列输出
+```
+
+图依据：仓库 `maitrix-org/Pandora`（commit `b1775f1`）目录结构与入口脚本静态核对，未本地执行训练。
+
+## 常见误区与局限
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
 
@@ -123,7 +148,6 @@ General world model with natural language actions and video states.
 - [`sources/repos/awesome-world-models.md`](../../sources/repos/awesome-world-models.md)
 - 论文：<https://arxiv.org/abs/2406.09455>
 - [arXiv PDF](https://arxiv.org/pdf/2406.09455)：已通读方法部分（实验与附录以略读为准）：§1 贡献概述、§2.1 模型架构、§2.2 分阶段训练（预训练与指令微调及数据构成）；§3 实验与附录以略读/未读为准
-
 
 ## 推荐继续阅读
 

@@ -13,6 +13,8 @@ related:
   - ../methods/crisp-real2sim.md
   - ../tasks/locomotion.md
   - ../tasks/manipulation.md
+original:
+  - ../../sources/papers/sun_awesome_r2s2r_2606_30268_concent-contact-centric-real-to-sim-to-r.md
 sources:
   - ../../sources/papers/sun_awesome_r2s2r_2606_30268_concent-contact-centric-real-to-sim-to-r.md
   - ../../sources/papers/sun_awesome_r2s2r_catalog.md
@@ -98,8 +100,15 @@ Proposes a contact-centric real-to-sim-to-real RL framework that uses task-relev
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
 
+- **复现边界：** 本页作为策展清单索引节点，未独立公开可运行官方源码入口（见下方核查说明）；若官方后续发布可运行代码仓再补充入口分析。
+
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2606.30268 全文与清单记录，原文未提供可运行官方开源代码仓库与执行入口。
+
+## 常见误区与局限
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
 

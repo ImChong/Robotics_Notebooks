@@ -1,4 +1,6 @@
 # Gaze Beyond the Frame: Forecasting Egocentric 3D Visual Span
+- **核对范围：** 已下载并提取开放获取论文 PDF 全文（https://proceedings.neurips.cc/paper_files/paper/2025/file/bf649dbcf4eaaba4fc68ccaee25a7f9e-Paper-Conference.pdf，97874 字符），核对方法与开源状态。
+- **通读：** 已完成
 
 > 来源归档（sun254667 Awesome 策展索引级）
 

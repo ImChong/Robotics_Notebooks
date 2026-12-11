@@ -12,6 +12,8 @@ related:
   - ../methods/imitation-learning.md
   - ../tasks/manipulation.md
   - ../tasks/teleoperation.md
+original:
+  - ../../sources/papers/sun_awesome_ego_noarxiv_142_grounded-question-answering-in-long-egoc.md
 sources:
   - ../../sources/papers/sun_awesome_ego_noarxiv_142_grounded-question-answering-in-long-egoc.md
   - ../../sources/papers/sun_awesome_ego_catalog.md
@@ -116,6 +118,14 @@ flowchart LR
 - **对比隐式交叉注意力定位（SimpleVQA+）**：SimpleVQA+ 试图直接用 VLG 监督约束 LM 解码器的交叉注意力权重，结果反而拖累 QA 指标（Table 2：G→I 与 H→J 均下降），且无法显式输出时间戳；GroundVQA 将融合放在编码器并设置显式卷积定位头，定位与问答互促提升。
 - **对比专有两阶段定位器（GroundNLQ、NaQ++）**：GroundVQA 无需多尺度特征金字塔或复杂双阶段流水线即可在 NLQv2 上取得超越 GroundNLQ 的 Mean R@1（**22.15** vs 20.91），同时原生具备问答能力。
 - **对比其后续多跳扩展工作**：GroundVQA 与 QAEgo4D 均假设“每个问题仅对应**单个**连续时间窗口”，其后续工作 [Grounded Multi-Hop VideoQA (GeLM)](paper-sa-ego-141-grounded-multi-hop-videoqa-in-long-form-egocentr.md) 进一步把该范式推广至跨多个离散时间片段的多跳推理。更多对比见 [Awesome Egocentric Vision 技术地图](../overview/sun-awesome-ego-technology-map.md)。
+
+## 工程实践
+
+- **复现边界：** 本页作为策展清单索引节点，未独立公开可运行官方源码入口（见下方核查说明）；若官方后续发布可运行代码仓再补充入口分析。
+
+### 源码运行时序图
+
+**不适用**：该条目清单与可公开访问的论文信息均未提供可独立运行与核验的官方开源代码仓库入口。
 
 ## 常见误区或局限
 

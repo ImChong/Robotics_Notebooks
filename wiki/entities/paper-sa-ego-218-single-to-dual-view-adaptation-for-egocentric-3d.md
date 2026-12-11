@@ -13,6 +13,8 @@ related:
   - ../methods/imitation-learning.md
   - ../tasks/manipulation.md
   - ../tasks/teleoperation.md
+original:
+  - ../../sources/papers/sun_awesome_ego_noarxiv_218_single-to-dual-view-adaptation-for-egoce.md
 sources:
   - ../../sources/papers/sun_awesome_ego_noarxiv_218_single-to-dual-view-adaptation-for-egoce.md
   - ../../sources/papers/sun_awesome_ego_catalog.md
@@ -114,6 +116,30 @@ flowchart LR
 2. **ABM 与 RGR 覆盖不同误差区间** — 预测较准（$< 60\text{ mm}$）靠 ABM 合并好视角，极端遮挡/视角（$\ge 60\text{ mm}$）靠 RGR 旋转几何约束拉回合理姿态。
 3. **仅需约 1,000 对无标注图像即可完成新布局适配** — 在头显摄像头位置变动时，无需重新采集标注数据即可低成本重适配。
 4. **源域无关更利于落地** — 无需访问原始合成训练集 $D_{syn}$ 即超过需源域数据的 RegDA/DAGEN，减小部署耦合。
+
+## 工程实践
+
+- **源码核查（`ut-vision/S2DHand@1eea91c`）：** 仓内含 42 个源码/配置条目，关键入口为 `run.sh`, `utils/eval/evalutils.py`。
+
+### 源码运行时序图
+
+已浅克隆并核查官方仓库 `ut-vision/S2DHand@1eea91c`（42 个源码/配置条目；入口文件：`run.sh`, `utils/eval/evalutils.py`）。
+
+```mermaid
+sequenceDiagram
+    actor User as "User / CLI"
+    participant Entry as "run.sh"
+    participant Runner as "utils/eval/evalutils.py (AverageMeter, calc_dists, dist_acc)"
+    participant Repo as "ut-vision/S2DHand Core"
+    User->>Entry: 启动执行（python run.sh）
+    Entry->>Repo: 解析配置与构建数据集 / 模型实例
+    Repo-->>Entry: 输出训练权重 / 运行状态或配置环境
+    User->>Runner: 调用下游脚本（utils/eval/evalutils.py）
+    Runner->>Repo: 执行前向预测 / 推理采样 / 评测指标计算
+    Repo-->>User: 返回评估结果或生成序列输出
+```
+
+图依据：仓库 `ut-vision/S2DHand`（commit `1eea91c`）目录结构与入口脚本静态核对，未本地执行训练。
 
 ## 常见误区或局限
 

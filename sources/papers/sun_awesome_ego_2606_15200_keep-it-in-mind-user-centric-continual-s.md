@@ -1,4 +1,6 @@
 # Keep It in Mind: User Centric Continual Spatial Intelligence Reasoning in Egocentric Video Streams
+- **核对范围：** 已提取并通读 arXiv:2606.15200 PDF 全文（`pdftotext`，159859 字符），结合清单条目核对方法结构与开源状态。
+- **通读：** 已完成
 
 > 来源归档（sun254667 Awesome 策展索引级）
 

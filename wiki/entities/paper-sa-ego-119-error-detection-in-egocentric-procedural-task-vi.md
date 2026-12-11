@@ -13,6 +13,8 @@ related:
   - ../methods/imitation-learning.md
   - ../tasks/manipulation.md
   - ../tasks/teleoperation.md
+original:
+  - ../../sources/papers/sun_awesome_ego_noarxiv_119_error-detection-in-egocentric-procedural.md
 sources:
   - ../../sources/papers/sun_awesome_ego_noarxiv_119_error-detection-in-egocentric-procedural.md
   - ../../sources/papers/sun_awesome_ego_catalog.md
@@ -112,6 +114,30 @@ flowchart LR
 2. **边界感知骨干优于纯帧分类骨干** — 带有显式边界检测的 ActionFormer（EDA 57.0%）在错误检测上显著优于分割帧率更高的 MSTCN++（48.4%）。
 3. **每步需适量多原型而非越多越好** — 默认 $k=2$ 原型足以覆盖正常执行变体，$k \ge 3$ 会因过表征导致正常与错误边界模糊。
 4. **帧级阈值 + 片段多数投票抑制抖动** — 相比逐帧光流异常检测，基于步骤原型的片段级聚合更适合输出稳定的程序反馈。
+
+## 工程实践
+
+- **源码核查（`robert80203/EgoPER_official@7740723`）：** 仓内含 78 个源码/配置条目，关键入口为 `I3D_extractor/src/feature_extractor/models/threed_models/test_i3d_resnet.py`, `I3D_extractor/src/utils/train.py`, `eval_utils.py`。
+
+### 源码运行时序图
+
+已浅克隆并核查官方仓库 `robert80203/EgoPER_official@7740723`（78 个源码/配置条目；入口文件：`I3D_extractor/src/feature_extractor/models/threed_models/test_i3d_resnet.py`, `I3D_extractor/src/utils/train.py`, `eval_utils.py`, `libs/utils/train_utils.py`）。
+
+```mermaid
+sequenceDiagram
+    actor User as "User / CLI"
+    participant Entry as "I3D_extractor/src/utils/train.py (already_finished, resume_ckpt,"
+    participant Runner as "I3D_extractor/src/feature_extractor/models/threed_models/test_i3"
+    participant Repo as "robert80203/EgoPER_official Core"
+    User->>Entry: 启动执行（python extract_frames.py）
+    Entry->>Repo: 解析配置与构建数据集 / 模型实例
+    Repo-->>Entry: 输出训练权重 / 运行状态或配置环境
+    User->>Runner: 调用下游脚本（I3D_extractor/src/feature_extractor/models/threed_models/test_i3）
+    Runner->>Repo: 执行前向预测 / 推理采样 / 评测指标计算
+    Repo-->>User: 返回评估结果或生成序列输出
+```
+
+图依据：仓库 `robert80203/EgoPER_official`（commit `7740723`）目录结构与入口脚本静态核对，未本地执行训练。
 
 ## 常见误区或局限
 

@@ -1,4 +1,6 @@
 # Smart Glasses and GDPR: Europe's Regulatory Crackdown
+- **核对范围：** 外链为监管概览站点非学术全文论文，未获取正式公开全文 PDF。
+- **通读：** 未完成
 
 > 来源归档（sun254667 Awesome 策展索引级）
 

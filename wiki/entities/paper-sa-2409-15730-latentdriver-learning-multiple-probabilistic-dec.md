@@ -14,6 +14,8 @@ related:
   - ../methods/model-based-rl.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+original:
+  - ../../sources/papers/sun_awesome_wm_2409_15730_latentdriver-learning-multiple-probabili.md
 sources:
   - ../../sources/papers/sun_awesome_wm_2409_15730_latentdriver-learning-multiple-probabili.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
@@ -100,8 +102,31 @@ Learns multiple probabilistic decisions from latent world models.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
 
+- **源码核查（`Sephirex-X/LatentDriver@721bd6e`）：** 仓内含 153 个源码/配置条目，关键入口为 `setup.py`, `src/ops/crdp/setup.py`, `src/ops/sort_vertices/setup.py`。
+
+### 源码运行时序图
+
+已浅克隆并核查官方仓库 `Sephirex-X/LatentDriver@721bd6e`（153 个源码/配置条目；入口文件：`setup.py`, `src/ops/crdp/setup.py`, `src/ops/sort_vertices/setup.py`, `train.py`）。
+
+```mermaid
+sequenceDiagram
+    actor User as "User / CLI"
+    participant Entry as "train.py (train)"
+    participant Runner as "waymax/env/rollout.py"
+    participant Repo as "Sephirex-X/LatentDriver Core"
+    User->>Entry: 启动执行（python train.py）
+    Entry->>Repo: 解析配置与构建数据集 / 模型实例
+    Repo-->>Entry: 输出训练权重 / 运行状态或配置环境
+    User->>Runner: 调用下游脚本（waymax/env/rollout.py）
+    Runner->>Repo: 执行前向预测 / 推理采样 / 评测指标计算
+    Repo-->>User: 返回评估结果或生成序列输出
+```
+
+图依据：仓库 `Sephirex-X/LatentDriver`（commit `721bd6e`）目录结构与入口脚本静态核对，未本地执行训练。
+
+## 常见误区与局限
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
 

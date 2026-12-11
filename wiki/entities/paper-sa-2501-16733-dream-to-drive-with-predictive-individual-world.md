@@ -14,6 +14,8 @@ related:
   - ../methods/model-based-rl.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+original:
+  - ../../sources/papers/sun_awesome_wm_2501_16733_dream-to-drive-with-predictive-individua.md
 sources:
   - ../../sources/papers/sun_awesome_wm_2501_16733_dream-to-drive-with-predictive-individua.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
@@ -101,8 +103,29 @@ Predictive individual world model for driving.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
 
+- **源码核查（`gaoyinfeng/PIWM@e7cca94`）：** 仓内含 74 个源码/配置条目，关键入口为 `client_interface.py`, `dreamerv3/embodied/run/eval_only.py`, `dreamerv3/embodied/run/train.py`。
+
+### 源码运行时序图
+
+已浅克隆并核查官方仓库 `gaoyinfeng/PIWM@e7cca94`（74 个源码/配置条目；入口文件：`client_interface.py`, `dreamerv3/embodied/run/eval_only.py`, `dreamerv3/embodied/run/train.py`, `dreamerv3/embodied/run/train_eval.py`）。
+
+```mermaid
+sequenceDiagram
+    actor User as "User / CLI"
+    participant Entry as "dreamerv3/embodied/run/eval_only.py (eval_only)"
+    participant Runner as "Model & Rollout Runtime"
+    participant Repo as "gaoyinfeng/PIWM Core"
+    User->>Entry: 启动执行（python train.py --logdir {logdir} --configs interaction_predicti）
+    Entry->>Repo: 解析配置与构建数据集 / 模型实例
+    Entry->>Repo: 执行核心循环（模型前向 / 状态预测 / 优化）
+    Repo-->>User: 输出运行日志、权重检查点或评测结果
+```
+
+图依据：仓库 `gaoyinfeng/PIWM`（commit `e7cca94`）目录结构与入口脚本静态核对，未本地执行训练。
+
+## 常见误区与局限
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
 

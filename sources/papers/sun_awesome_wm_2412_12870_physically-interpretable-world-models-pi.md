@@ -1,4 +1,6 @@
 # Physically Interpretable World Models (PIWM) via Weakly Supervised Representation Learning
+- **核对范围：** 已提取并通读 arXiv:2412.12870 PDF 全文（`pdftotext`，81606 字符），结合清单条目核对方法结构与开源状态。
+- **通读：** 已完成
 
 > 来源归档（sun254667 Awesome 策展索引级）
 

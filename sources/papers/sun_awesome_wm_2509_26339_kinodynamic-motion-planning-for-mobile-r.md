@@ -1,4 +1,6 @@
 # Kinodynamic Motion Planning for Mobile Robot Navigation across Inconsistent World Models
+- **核对范围：** 已提取并通读 arXiv:2509.26339 PDF 全文（`pdftotext`，43058 字符），结合清单条目核对方法结构与开源状态。
+- **通读：** 已完成
 
 > 来源归档（sun254667 Awesome 策展索引级）
 

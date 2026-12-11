@@ -12,6 +12,8 @@ related:
   - ../methods/model-based-rl.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+original:
+  - ../../sources/papers/sun_awesome_wm_noarxiv_480_sem2-enhance-sample-efficiency-and-robus.md
 sources:
   - ../../sources/papers/sun_awesome_wm_noarxiv_480_sem2-enhance-sample-efficiency-and-robus.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
@@ -112,6 +114,14 @@ flowchart LR
 
 - **对比无模型强化学习（SAC [22]）**：SAC 在 30 万步交互内几乎只会直行，随机路段成功率仅 `18.0%`、平均行驶仅 `55.5 m`（且无法通过复杂交叉口），而 SEM2 通过潜空间想象达到 `79.7%` 与 `243.5 m`。
 - **对比同超参潜世界模型（DreamerV2 [17]）**：即使给 DreamerV2 配上同款 BEV 掩码重建头，因决策直接输入未过滤的 $(h_t, z_t)$，其在随机路段、交叉口与暴雨噪声下的表现均显著落后于 SEM2（随机成功率 `51.0%` vs `79.7%`，暴雨回报 `1435.1` vs `2757.6`）。同分组世界模型方法见 [Awesome World Models 技术地图](../overview/sun-awesome-wm-technology-map.md)。
+
+## 工程实践
+
+- **复现边界：** 本页作为策展清单索引节点，未独立公开可运行官方源码入口（见下方核查说明）；若官方后续发布可运行代码仓再补充入口分析。
+
+### 源码运行时序图
+
+**不适用**：该条目清单与可公开访问的论文信息均未提供可独立运行与核验的官方开源代码仓库入口。
 
 ## 常见误区或局限
 

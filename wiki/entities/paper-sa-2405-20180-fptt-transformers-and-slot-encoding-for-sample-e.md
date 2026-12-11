@@ -14,6 +14,8 @@ related:
   - ../methods/model-based-rl.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+original:
+  - ../../sources/papers/sun_awesome_wm_2405_20180_fptt-transformers-and-slot-encoding-for.md
 sources:
   - ../../sources/papers/sun_awesome_wm_2405_20180_fptt-transformers-and-slot-encoding-for.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
@@ -96,8 +98,31 @@ Transformers and slot encoding for sample-efficient physical world modeling.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
 
+- **源码核查（`torchipeppo/transformers-and-slot-encoding-for-wm@7ea6e92`）：** 仓内含 55 个源码/配置条目，关键入口为 `devs-hideout/train_three_transformers_SLOTS_PRE.py`, `eval_3transf_worldmodeling.py`, `eval_decodonly_worldmodeling.py`。
+
+### 源码运行时序图
+
+已浅克隆并核查官方仓库 `torchipeppo/transformers-and-slot-encoding-for-wm@7ea6e92`（55 个源码/配置条目；入口文件：`devs-hideout/train_three_transformers_SLOTS_PRE.py`, `eval_3transf_worldmodeling.py`, `eval_decodonly_worldmodeling.py`, `eval_steve_worldmodeling.py`）。
+
+```mermaid
+sequenceDiagram
+    actor User as "User / CLI"
+    participant Entry as "devs-hideout/train_three_transformers_SLOTS_PRE.py (hydraconf_au"
+    participant Runner as "eval_3transf_worldmodeling.py (hydraconf_autohandle_torch_device"
+    participant Repo as "torchipeppo/transformers-and-slot-encoding-for-wm Core"
+    User->>Entry: 启动执行（python train_tokenizer.py）
+    Entry->>Repo: 解析配置与构建数据集 / 模型实例
+    Repo-->>Entry: 输出训练权重 / 运行状态或配置环境
+    User->>Runner: 调用下游脚本（eval_3transf_worldmodeling.py）
+    Runner->>Repo: 执行前向预测 / 推理采样 / 评测指标计算
+    Repo-->>User: 返回评估结果或生成序列输出
+```
+
+图依据：仓库 `torchipeppo/transformers-and-slot-encoding-for-wm`（commit `7ea6e92`）目录结构与入口脚本静态核对，未本地执行训练。
+
+## 常见误区与局限
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
 

@@ -12,6 +12,8 @@ related:
   - ../methods/imitation-learning.md
   - ../tasks/manipulation.md
   - ../tasks/teleoperation.md
+original:
+  - ../../sources/papers/sun_awesome_ego_noarxiv_074_ego3s-select-strengthen-and-synchronize.md
 sources:
   - ../../sources/papers/sun_awesome_ego_noarxiv_074_ego3s-select-strengthen-and-synchronize.md
   - ../../sources/papers/sun_awesome_ego_catalog.md
@@ -118,6 +120,14 @@ flowchart LR
 - **二元正确奖励不足以约束视觉推理过程**：IRL 通过将推理提及对象与局部交互区做 CLIP 对齐奖励，迫使策略关注“眼前正在交互什么”（如区分冰箱里的牛奶与酱油标签），而非依赖常识猜测。
 - **动态课程刷新是持续突破上界的关键**：固定高质量子集会在约 400 步陷入停滞，利用探测集方差变化触发 ECR 重采样（$\lambda_s \in [0.5, 0.7], H=1.1$）可避免无效梯度消耗。
 - **开源与工程落地边界**：官方代码开源于 <https://github.com/Mrshenshen/Ego3S>；对于具身 Ego-VLA 场景可直接复用 CSM+IRL 思路筛选操作演示帧与关键交互区，但需注意规则化奖励的奖励劫持风险及第三方视角收益有限（NExT-QA 仅 +0.8%）。
+
+## 工程实践
+
+- **复现边界：** 本页作为策展清单索引节点，未独立公开可运行官方源码入口（见下方核查说明）；若官方后续发布可运行代码仓再补充入口分析。
+
+### 源码运行时序图
+
+**不适用**：该条目清单与可公开访问的论文信息均未提供可独立运行与核验的官方开源代码仓库入口。
 
 ## 常见误区或局限
 

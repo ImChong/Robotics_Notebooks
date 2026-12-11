@@ -1,4 +1,6 @@
 # NeMo: Neural Volumetric World Models for Autonomous Driving
+- **核对范围：** 已下载并提取开放获取论文 PDF 全文（https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/02571.pdf，52819 字符），核对方法与开源状态。
+- **通读：** 已完成
 
 > 来源归档（sun254667 Awesome 策展索引级）
 

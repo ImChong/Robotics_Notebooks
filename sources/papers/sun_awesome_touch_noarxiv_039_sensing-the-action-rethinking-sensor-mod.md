@@ -1,4 +1,6 @@
 # Sensing the Action: Rethinking Sensor Modalities and Multi-Modal Fusion in Vision–Language–Action Models for Robotic Manipulation
+- **核对范围：** 已下载并提取开放获取论文 PDF 全文（https://www.mdpi.com/1424-8220/26/11/3541/pdf，191653 字符），核对方法与开源状态。
+- **通读：** 已完成
 
 > 来源归档（sun254667 Awesome 策展索引级）
 

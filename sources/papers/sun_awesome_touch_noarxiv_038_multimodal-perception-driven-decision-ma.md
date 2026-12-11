@@ -1,4 +1,6 @@
 # Multimodal Perception-Driven Decision-Making for Human-Robot Interaction: A Survey
+- **核对范围：** 已下载并提取开放获取论文 PDF 全文（https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2025.1604472/pdf，117351 字符），核对方法与开源状态。
+- **通读：** 已完成
 
 > 来源归档（sun254667 Awesome 策展索引级）
 

@@ -12,6 +12,8 @@ related:
   - ../methods/imitation-learning.md
   - ../tasks/manipulation.md
   - ../tasks/teleoperation.md
+original:
+  - ../../sources/papers/sun_awesome_ego_noarxiv_033_enact-evaluating-embodied-cognition-with.md
 sources:
   - ../../sources/papers/sun_awesome_ego_noarxiv_033_enact-evaluating-embodied-cognition-with.md
   - ../../sources/papers/sun_awesome_ego_catalog.md
@@ -108,6 +110,14 @@ flowchart LR
 
 - **对比静态空间基准与非交互视频预测（ECBench、WorldPrediction、GVL）**：ENACT 显式定义了由 11 类底层物理谓词构成的符号动作空间，既评测长程多步干预因果（区别于纯感知问答 ECBench），又作为条件转移模型而非进度价值估计器（区别于 GVL）或纯片段规划（区别于 WorldPrediction）。
 - **对比具身训练模型 `Cosmos-Reason1-7B`（§3.1 & Fig. 18）**：在同量级（~7B–12B）模型中，经过具身数据训练的 `Cosmos-Reason1-7B` 在交互步长 $L > 5$ 时衰减明显更慢、整体领先同类通用开源模型。更多对比见 [Awesome Egocentric Vision 技术地图](../overview/sun-awesome-ego-technology-map.md)。
+
+## 工程实践
+
+- **复现边界：** 本页作为策展清单索引节点，未独立公开可运行官方源码入口（见下方核查说明）；若官方后续发布可运行代码仓再补充入口分析。
+
+### 源码运行时序图
+
+**不适用**：该条目清单与可公开访问的论文信息均未提供可独立运行与核验的官方开源代码仓库入口。
 
 ## 常见误区或局限
 

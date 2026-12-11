@@ -14,6 +14,8 @@ related:
   - ../methods/model-based-rl.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+original:
+  - ../../sources/papers/sun_awesome_wm_2504_10157_socioverse-a-world-model-for-social-simu.md
 sources:
   - ../../sources/papers/sun_awesome_wm_2504_10157_socioverse-a-world-model-for-social-simu.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
@@ -98,8 +100,31 @@ World model for social simulation powered by LLM agents and 10 million real-worl
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
 
+- **源码核查（`FudanDISC/SocioVerse@cd1538e`）：** 仓内含 3 个源码/配置条目，关键入口为 `evaluation/ecoSim_evaluation.py`, `evaluation/electionSim_evaluation.py`, `evaluation/pressSim_evaluation.py`。
+
+### 源码运行时序图
+
+已浅克隆并核查官方仓库 `FudanDISC/SocioVerse@cd1538e`（3 个源码/配置条目；入口文件：`evaluation/ecoSim_evaluation.py`, `evaluation/electionSim_evaluation.py`, `evaluation/pressSim_evaluation.py`）。
+
+```mermaid
+sequenceDiagram
+    actor User as "User / CLI"
+    participant Entry as "evaluation/ecoSim_evaluation.py (value_evaluation, distribution_"
+    participant Runner as "evaluation/electionSim_evaluation.py (norm_and_rmse)"
+    participant Repo as "FudanDISC/SocioVerse Core"
+    User->>Entry: 启动执行（python evaluation/ecoSim_evaluation.py）
+    Entry->>Repo: 解析配置与构建数据集 / 模型实例
+    Repo-->>Entry: 输出训练权重 / 运行状态或配置环境
+    User->>Runner: 调用下游脚本（evaluation/electionSim_evaluation.py）
+    Runner->>Repo: 执行前向预测 / 推理采样 / 评测指标计算
+    Repo-->>User: 返回评估结果或生成序列输出
+```
+
+图依据：仓库 `FudanDISC/SocioVerse`（commit `cd1538e`）目录结构与入口脚本静态核对，未本地执行训练。
+
+## 常见误区与局限
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
 

@@ -1,4 +1,6 @@
 # EvoWorld: Evolving Panoramic World Generation with Explicit 3D Memory
+- **核对范围：** 已提取并通读 arXiv:2510.01183 PDF 全文（`pdftotext`，69452 字符），结合清单条目核对方法结构与开源状态。
+- **通读：** 已完成
 
 > 来源归档（sun254667 Awesome 策展索引级）
 

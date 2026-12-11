@@ -14,6 +14,8 @@ related:
   - ../methods/model-based-rl.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+original:
+  - ../../sources/papers/sun_awesome_wm_2512_25075_spacetimepilot-generative-rendering-of-d.md
 sources:
   - ../../sources/papers/sun_awesome_wm_2512_25075_spacetimepilot-generative-rendering-of-d.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
@@ -101,8 +103,29 @@ Generative rendering of dynamic scenes across space and time.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
 
+- **源码核查（`ZheningHuang/spacetimepilot@e9cd3f5`）：** 仓内含 36 个源码/配置条目，关键入口为 `inference_batch.py`。
+
+### 源码运行时序图
+
+已浅克隆并核查官方仓库 `ZheningHuang/spacetimepilot@e9cd3f5`（36 个源码/配置条目；入口文件：`inference_batch.py`）。
+
+```mermaid
+sequenceDiagram
+    actor User as "User / CLI"
+    participant Entry as "inference_batch.py (Camera, parse_args, InferenceLightningModule"
+    participant Runner as "Model & Rollout Runtime"
+    participant Repo as "ZheningHuang/spacetimepilot Core"
+    User->>Entry: 启动执行（bash git clone https://github.com/ZheningHuang/SpaceTimePilot.gi）
+    Entry->>Repo: 解析配置与构建数据集 / 模型实例
+    Entry->>Repo: 执行核心循环（模型前向 / 状态预测 / 优化）
+    Repo-->>User: 输出运行日志、权重检查点或评测结果
+```
+
+图依据：仓库 `ZheningHuang/spacetimepilot`（commit `e9cd3f5`）目录结构与入口脚本静态核对，未本地执行训练。
+
+## 常见误区与局限
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
 

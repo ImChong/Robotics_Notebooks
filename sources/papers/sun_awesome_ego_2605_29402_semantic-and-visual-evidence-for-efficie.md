@@ -1,4 +1,6 @@
 # Semantic and Visual Evidence for Efficient Long-Video Reasoning: A Solution for the HD-EPIC VQA Challenge
+- **核对范围：** 已提取并通读 arXiv:2605.29402 PDF 全文（`pdftotext`，19176 字符），结合清单条目核对方法结构与开源状态。
+- **通读：** 已完成
 
 > 来源归档（sun254667 Awesome 策展索引级）
 

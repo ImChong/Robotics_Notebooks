@@ -12,6 +12,8 @@ related:
   - ../methods/imitation-learning.md
   - ../tasks/manipulation.md
   - ../tasks/teleoperation.md
+original:
+  - ../../sources/papers/sun_awesome_ego_noarxiv_118_egooops-a-dataset-for-mistake-action-det.md
 sources:
   - ../../sources/papers/sun_awesome_ego_noarxiv_118_egooops-a-dataset-for-mistake-action-det.md
   - ../../sources/papers/sun_awesome_ego_catalog.md
@@ -111,6 +113,14 @@ flowchart LR
 
 - **对比 Assembly101 / CaptainCook4D / HoloAssist（Table 1 & Table 7）**：现有错误检测模型多面向自由操作或仅依赖视频输入，无法在无视觉异常的“遵从文本偏离”场景中奏效；同时跨数据集零样本迁移能力较弱（Assembly101 模型在 EgoOops 上甚至低于均匀随机基线）。
 - **对比视频–文本时序对齐与多模态大模型**：`StepFormer++` 的全监督帧级 InfoNCE 显著提升了相似外观物体（如铜/锌/镁电极板）的步骤区分度；零样本 MLLM（如 Qwen2-VL-7B）虽然能凭借高精确率发现“错误”（Mistake F1 43.5），但在识别“自我纠正”（Correction F1 仅 4.4）上明显落后于领域有监督微调模型（57.1）。更多条目参见 [Awesome Egocentric Vision 技术地图](../overview/sun-awesome-ego-technology-map.md)。
+
+## 工程实践
+
+- **复现边界：** 本页作为策展清单索引节点，未独立公开可运行官方源码入口（见下方核查说明）；若官方后续发布可运行代码仓再补充入口分析。
+
+### 源码运行时序图
+
+**不适用**：该条目清单与可公开访问的论文信息均未提供可独立运行与核验的官方开源代码仓库入口。
 
 ## 常见误区或局限
 
