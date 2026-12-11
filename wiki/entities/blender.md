@@ -18,6 +18,7 @@ related:
   - ./motioncode.md
   - ./3dgenstudio.md
   - ./scenario-blender-plugin.md
+  - ./quick-finger-collision.md
   - ./blender-skills.md
   - ./opencal.md
   - ./comfyui.md
@@ -154,6 +155,7 @@ sequenceDiagram
 - [Character Animation vs Robotics](../concepts/character-animation-vs-robotics.md)
 - [FreeCAD（开源参数化机械 CAD）](./freecad.md)
 - [Scenario for Blender](./scenario-blender-plugin.md) — 将 Scenario 云生成与本地 MCP 接入 Blender；生成资产需验证后才能进入仿真。
+- [Quick Finger Collision](./quick-finger-collision.md) — 用道具网格碰撞辅助角色手部摆姿；机器人抓取验证仍在下游完成。
 - [Blender Skills](./blender-skills.md) — 面向 coding agent 的 Blender 建模、资产检查与导出工作流技能。
 - [3D Gen Studio（ComfyUI 网格生产编排）](./3dgenstudio.md)
 - [Tripo Studio](./tripo-studio.md) — 浏览器生成的网格可用 FBX 导入 Blender，分别检查材质、骨骼蒙皮与尺度；仿真碰撞体要另外验收。
