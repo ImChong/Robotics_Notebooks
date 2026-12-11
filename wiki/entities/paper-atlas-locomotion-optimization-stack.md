@@ -12,6 +12,8 @@ related:
   - ./boston-dynamics.md
   - ../concepts/whole-body-control.md
   - ../tasks/humanoid-locomotion.md
+  - ../methods/lqr-ilqr.md
+  - ../methods/inverse-dynamics-control.md
   - ../concepts/state-estimation.md
   - ../entities/humanoid-motion-intelligence.md
 sources:
@@ -102,6 +104,7 @@ sequenceDiagram
 ## 关联页面
 
 - [全身控制](../concepts/whole-body-control.md) · [状态估计](../concepts/state-estimation.md) · [人形行走](../tasks/humanoid-locomotion.md)
+- [LQR 与 iLQR](../methods/lqr-ilqr.md) 提供名义轨迹代价的背景；[逆动力学控制](../methods/inverse-dynamics-control.md) 对照本文如何把模型、接触与输入约束放进即时 QP。
 - [Boston Dynamics](./boston-dynamics.md) · [Humanoid Motion Intelligence](./humanoid-motion-intelligence.md)：策展编号 P005。
 
 ## 参考来源
