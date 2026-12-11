@@ -429,3 +429,9 @@
 - [x] 共享 Markdown 表格解析区分货币与闭合公式，保留公式/代码/转义竖线，不吞掉后续列。
 - [x] 校对全库带首尾竖线的表格行，修复手写列数、转义和换行；保留已记录的数据与链接。
 - [x] 增加两张实际技术地图及价格、公式和不完整分隔符回归测试。
+
+## 2026-12-11 公司与实验室技术路线页顶部搜索框
+
+- [x] 在 `docs/company-roadmap.js` 顶部切换栏加入 `<search class="co-search">`（配 `.visually-hidden` 的 `<label for="coOrgSearch">` 与 `#coOrgSearchEmpty[role="status"]`），在 `company.html` 与 `lab.html` 均支持按机构名、英文 `key`、节点 `title` / `track` 进行多词 AND 实时过滤，并与阅读视角按钮（`.co-lens-filter`）联动；支持 `Escape` 清空及防 IME 误触发的 `Enter`（拦截 `event.isComposing || event.keyCode === 229`）直达首个匹配机构，加载完成后移除根容器 `aria-live`。
+- [x] 复用并扩展 `docs/style.css` 的 `.home-card-search` 控件体系与 `.co-controls` / `.co-search` 布局规则（含移动端与粗指针设备 `1rem` 防缩放字号、高对比度 `:focus-visible` 轮廓）。
+- [x] 新增 `tests/company-roadmap-search.test.cjs` 覆盖 `companyRoadmapPage` 与 `labRoadmapPage` 的语义标记、实时多词筛选、视角协同、IME 安全回车与 `Escape` 重置。

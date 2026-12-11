@@ -311,6 +311,17 @@ p { text-wrap: pretty; }
   outline-offset: 3px;
   outline-color: var(--text);
 }
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
 .container { max-width: var(--content-max-width); margin: 0 auto; padding: 0 24px; }
 
 .site-header {
@@ -5283,10 +5294,24 @@ button.home-wiki-heatmap-cell.is-active {
   border-color: rgba(45, 116, 218, 0.35);
   box-shadow: 0 8px 32px color-mix(in srgb, var(--shadow-tint) 12%, transparent), 0 0 0 1px rgba(45, 116, 218, 0.15);
 }
-/* 公司技术路线子页 company.html：视角筛选 + 公司切换 + 纵向时间轴（日期列 / 圆点轨道 / 卡片） */
+/* 公司技术路线子页 company.html：视角筛选 + 顶部搜索 + 公司切换 + 纵向时间轴（日期列 / 圆点轨道 / 卡片） */
 .co-breadcrumb { margin: 0 0 6px; font-size: .85rem; }
+.co-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin: 18px 0 12px;
+}
 .co-lens-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 12px; }
+.co-controls .co-lens-filter { margin: 0; }
+.co-search { display: flex; align-items: center; flex: 0 1 auto; }
+.co-search-input { width: 260px; max-width: 100%; }
+.co-search-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .co-tabs { position: relative; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.co-tabs[hidden] { display: none; }
+.co-search-empty { margin: 0 0 18px; }
 .co-tab {
   display: inline-flex;
   align-items: center;
@@ -5415,6 +5440,8 @@ button.home-wiki-heatmap-cell.is-active {
 }
 @media (max-width: 560px) {
   .co-panel { padding: 16px 14px 6px; }
+  .co-search { width: 100%; flex: 1 1 100%; }
+  .co-search-input { width: 100%; font-size: max(1rem, 1em); min-height: 44px; }
   .co-tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
   .co-tab { flex: none; white-space: nowrap; }
   /* 窄屏两列：日期挪到卡片上方；dense 让跨两行的圆点回填到左列 */
@@ -7621,6 +7648,24 @@ a.kb-chat-citation-passage:hover {
 :root:not([data-ui="classic"]) .home-card-search:focus {
   border-color: var(--accent);
   box-shadow: none;
+}
+:root:not([data-ui="classic"]) .co-search-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (max-width: 560px) {
+  :root:not([data-ui="classic"]) .co-search-input {
+    width: 100%;
+    min-height: 44px;
+    font-size: max(1rem, 1em);
+  }
+}
+@media (pointer: coarse) {
+  .co-search-input,
+  :root:not([data-ui="classic"]) .co-search-input {
+    min-height: 48px;
+    font-size: max(1rem, 1em);
+  }
 }
 
 :root:not([data-ui="classic"]) .home-org-tabs {
