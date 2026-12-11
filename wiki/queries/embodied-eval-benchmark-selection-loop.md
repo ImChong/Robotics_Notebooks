@@ -231,6 +231,9 @@ flowchart TD
 
 ## 关联页面
 
+- [WorldAA](../entities/paper-worldaa.md)：把已评任务的表现与覆盖范围分开报告。
+- [WorldAAKit](../entities/worldaakit.md)：按协议配对模型和基准，记录逐样本证据。
+
 - [人形移动操作 Benchmark 全景与选型指南](./humanoid-loco-manipulation-benchmark-selection.md) — 面向全身控制、接触接口和端到端移动操作，按被测能力与 Sim2Sim 复现条件选择基准。
 - [运控模型评测指标](../concepts/motion-control-policy-evaluation-metrics.md) — 本链 ③ 层在 **运控模型**（locomotion / whole-body tracking / MPC-WBC）这一被测对象上的展开
 

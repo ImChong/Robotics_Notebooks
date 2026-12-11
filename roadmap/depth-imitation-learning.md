@@ -90,6 +90,8 @@ flowchart LR
 
 ### 推荐读什么
 
+- [CodeScaff](../wiki/entities/paper-codescaff.md) — 用成功程序初始化教师探索，再用 DAgger 补学生访问状态中的纠错。
+
 - [Robot Policies：从模仿学习到 Token VLA](../wiki/overview/robot-policies-il-to-token-vla.md) — 用 BC、GMM、ACT、DAgger 连接示范数据、动作多模态与执行反馈（课件全文待核读）。
 - "A Reduction of Imitation Learning and Stochastic Gradient Descent to Online Learning" (Ross & Bagnell, 2010)
 - [Imitation Learning](../wiki/methods/imitation-learning.md)

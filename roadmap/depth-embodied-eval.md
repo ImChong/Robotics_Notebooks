@@ -136,6 +136,9 @@ flowchart LR
 
 ### 推荐读什么
 
+- [WorldAA](../wiki/entities/paper-worldaa.md) — 比较生成、交互与策略结果时，分开看任务覆盖、同协议成绩和长程成功衰减。
+- [WorldAAKit](../wiki/entities/worldaakit.md) — 兼容协议匹配和评分证据归档；用 mock 检查接线，不把自检作真实性验证。
+
 - [WBench-Long](../wiki/entities/paper-wbench-long.md) — 用动作反演与回访验证长时空间一致性，不把画面延续当记忆保真。
 - [EWMBench](../wiki/entities/ewmbench.md) — Agibot-World 子集统一初始化后三轴打分，数据与评测代码开源
 - [GigaWorld-1 策略评估](../wiki/entities/paper-gigaworld-1-policy-evaluation.md) — WMBench + 7 类视频 WM、4 种动作编码、32.4 万+ rollout；核心结论是**长时序动作忠实 rollout 比短时视觉逼真更决定评估质量**

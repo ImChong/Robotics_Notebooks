@@ -80,6 +80,8 @@ flowchart TD
 
 ## 关联页面
 
+- [MiDiVLA](../entities/paper-midivla.md)：用视频训练多尺度量化器，选最粗层的九个 token 监督 VLA 预训练。
+
 - [逆动力学模型（IDM）](./inverse-dynamics-model.md)：由观测变化反推潜动作或可执行动作。
 - [世界动作模型（WAM）](./world-action-models.md)：潜动作可作为前向预测条件，但并非所有 WAM 都用它。
 - [行为克隆](../methods/behavior-cloning.md)：区分代理标签模仿与真动作模仿。
