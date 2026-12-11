@@ -2,7 +2,7 @@
 type: entity
 project_id: bridge-vla-icl
 tags: [paper, robotics, robot-learning]
-status: draft
+status: complete
 updated: 2026-12-11
 arxiv: "2612.14355"
 project: https://twkang43.github.io/projects/bridge/
@@ -40,7 +40,7 @@ summary: "让 VLA 在推理时利用示教，而不必每遇新任务就微调�
 
 ## 核心原理
 
-DemoBind 在示教内绑定动作、观测和指令 token；DARE 以共享动作头额外重建示教动作。重建损失仅属于后训练，部署仍以当前观测和示教预测查询动作。 表 4 的三项留出任务各 24 回合；阶段部分得分平均 63.2%，最强对照 RICL 为 45.5%，不是完整回合成功率。
+DemoBind 在示教内绑定动作、观测和指令 token；DARE 以共享动作头额外重建示教动作。DARE 的动作头读取示教动作位置之前的特征，但全上下文注意力仍可看见示教动作 token，因此不是只凭观测重建。损失只用于后训练；部署按观测重新检索示教并预测查询动作。 表 4 的三项留出任务各 24 回合；阶段部分得分平均 63.2%，最强对照 RICL 为 45.5%，不是完整回合成功率。
 
 ```mermaid
 flowchart LR

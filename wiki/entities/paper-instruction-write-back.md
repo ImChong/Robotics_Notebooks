@@ -2,7 +2,7 @@
 type: entity
 project_id: instruction-write-back
 tags: [paper, robotics, robot-learning]
-status: draft
+status: complete
 updated: 2026-12-11
 arxiv: "2612.14234"
 project: https://vanlinlin.github.io/instruction-writeback/
@@ -40,7 +40,7 @@ summary: "闭环中任务先验可能压过语言指令；在适用架构的图�
 
 ## 核心原理
 
-并行比较目标指令与中性提示得到视觉 KV 的差分，再按固定尺度回写给冻结的动作专家。论文区分图像 KV 带指令信号的架构与信号主要留在文本内的架构，后者不能套用同样结论。
+比较目标指令与中性提示得到视觉 KV 的差分，再按固定尺度回写给冻结的动作专家。论文区分图像 KV 带指令信号的架构与信号主要留在文本内的架构，后者不能套用同样结论。
 
 ```mermaid
 flowchart LR
@@ -52,7 +52,7 @@ flowchart LR
 
 ## 评测与证据
 
-指定杯子留出起点的成功率从 50.8% 到 94.2%；LIBERO-CF 三套平均 11.4% 到 22.8%，但原版 LIBERO 损失 4.05 个百分点。随机同范数方向未带来同样效果。
+指定杯子留出起点的成功率从 61/120（50.8%）到 113/120（94.2%）；LIBERO-CF 三套平均 11.4% 到 22.8%，但原版 LIBERO 损失 4.05 个百分点。随机同范数方向未带来同样效果。
 
 ## 工程实践
 

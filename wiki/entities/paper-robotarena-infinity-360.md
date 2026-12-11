@@ -2,7 +2,7 @@
 type: entity
 project_id: robotarena-infinity-360
 tags: [paper, robotics, robot-learning]
-status: draft
+status: complete
 updated: 2026-12-11
 arxiv: "2612.15479"
 project: https://robotarena360.github.io/
@@ -42,11 +42,11 @@ summary: "让实景照片成为可交互仿真任务，并用确定性物理状�
 
 ## 核心原理
 
-由单图重建场景与可交互前景，做米制对齐及碰撞布局；编码智能体事先生成由里程碑与终止谓词构成的评分程序。评测执行时不再调用模型裁判。
+由参考 RGB 图重建场景与可交互前景，结合标定相机与已知复位姿态做米制对齐及碰撞布局；编码智能体事先生成由里程碑与终止谓词构成的评分程序。生成后由人确认或修正成功条件，评测执行时不再调用模型裁判。
 
 ```mermaid
 flowchart LR
-  S0["从 DROID 单图建交互数字孪生"] --> S1
+  S0["用标定的参考图重建交互场景"] --> S1
   S1["预生成任务里程碑和评分代码"] --> S2
   S2["仿真执行并记录特权状态"] --> S3
   S3["检查终局成功和连续进度"]

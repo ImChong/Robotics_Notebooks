@@ -2,7 +2,7 @@
 type: entity
 project_id: spatialrt
 tags: [paper, robotics, robot-learning]
-status: draft
+status: complete
 updated: 2026-12-11
 arxiv: "2612.14607"
 project: https://spatialrt.com/
@@ -42,7 +42,7 @@ summary: "通过跨环境共享静态场景缓存，把物理步进与相机渲�
 
 ## 核心原理
 
-离线烘焙静态几何和照明到 Scene Capsule；仿真器推进动态状态，SplitSpace 从 GPU 缓存按深度合成静态场景与动态机器人、物体，生成相机观测。 补充表 9 中 RTX 4090 静态场景加 ESDF 为 1,007,072 FPS；同卡加 11 链接机器人为 405,913 FPS。
+离线烘焙静态几何和照明到 Scene Capsule；仿真器推进动态状态，SplitSpace 从 GPU 缓存按深度合成静态场景与动态机器人、物体，生成相机观测。 补充表 9 中 RTX 4090 静态场景加 ESDF 为 1,007,072 FPS；同卡加 11 链接机器人为 405,913 FPS（128×128、8,192 环境）；两行数值的分辨率和环境数不同。
 
 ```mermaid
 flowchart LR
@@ -78,7 +78,7 @@ sequenceDiagram
 
 ## 局限与风险
 
-共享缓存利好许多环境复用同一静态场景的条件，不等于任意场景、任意 GPU 或实际训练都能提速 200 倍。
+共享缓存利好许多环境复用同一静态场景的条件，不等于任意场景、任意 GPU 或实际训练都能提速 200 倍。每步改变背景照明、连续软体和精细镜面光学也超出该缓存方案的主要适用范围。
 
 ## 关联页面
 

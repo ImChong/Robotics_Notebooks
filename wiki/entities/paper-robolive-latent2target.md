@@ -2,7 +2,7 @@
 type: entity
 project_id: robolive-latent2target
 tags: [paper, robotics, robot-learning]
-status: draft
+status: complete
 updated: 2026-12-11
 arxiv: "2612.15093"
 project: https://robolive-latent2target.github.io/
@@ -56,7 +56,7 @@ flowchart LR
 
 ## 工程实践
 
-要记录观测到目标更新、目标年龄以及控制命令的频率与超时；探针仍经过训练，冻结 VLM 不代表系统完全零训练。项目页由论文给出，本次未核实公开训练或实机源码。
+要记录观测到目标更新、目标年龄以及控制命令的频率与超时；0.22M 参数的探针仍用仿真标注训练，冻结 VLM 不代表系统完全零训练。已核对项目站点仓，本次未发现公开训练或实机源码。
 
 ## 局限与风险
 

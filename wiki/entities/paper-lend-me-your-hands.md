@@ -2,7 +2,7 @@
 type: entity
 project_id: lend-me-your-hands
 tags: [paper, robotics, robot-learning]
-status: draft
+status: complete
 updated: 2026-12-11
 arxiv: "2612.15069"
 project: https://kevin2000a.github.io/lend_me_your_hands/
@@ -42,7 +42,7 @@ summary: "用受控对照衡量第一视角人类数据能替代多少机器人�
 
 ## 核心原理
 
-将人手和机器人的动作映射到统一 80 维布局；在保持后训练流程固定时逐项改变动作参考系、关节监督和视频输入。人类数据只用于预训练，策略仍用机器人示范适配。
+将人手和机器人的动作映射到统一 80 维布局；空输入槽补零，空输出槽不计入损失。在保持后训练流程固定时逐项改变动作参考系、关节监督和视频输入。人类数据只用于预训练，策略仍用机器人示范适配。
 
 ```mermaid
 flowchart LR

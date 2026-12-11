@@ -3,8 +3,8 @@
 - **类型：** paper
 - **作者或维护者：** Bingxuan Li、Yizhuo Wu、Siqi Song、Rui Yang、Tong Zhang、Huan Zhang
 - **机构：** 伊利诺伊大学厄巴纳－香槟分校
-- **核对范围：** arXiv v1；论文 §§3–5 的三循环、定位评测与真机验证。重点核对已完成，完整正文与所需补充材料尚未全部逐节审阅。
-- **通读：** 未完成
+- **核对范围：** arXiv v1 正文 §§1–5、图 1–7、表 1–6（动作块、探针、实时预算、真机实验）；另核对项目站点仓。
+- **通读：** 已完成
 - **原文：** [摘要](https://arxiv.org/abs/2612.15093v1) · [PDF](https://arxiv.org/pdf/2612.15093v1) · [HTML](https://arxiv.org/html/2612.15093v1)
 - **项目页：** https://robolive-latent2target.github.io/
 - **附属资源：** [站点与演示制作源码（不含运行控制器）](https://github.com/robolive-latent2target/robolive-latent2target.github.io)

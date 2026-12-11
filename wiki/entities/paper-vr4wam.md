@@ -2,7 +2,7 @@
 type: entity
 project_id: vr4wam
 tags: [paper, robotics, robot-learning]
-status: draft
+status: complete
 updated: 2026-12-11
 arxiv: "2612.12528"
 project: https://robbyant-research.github.io/VR4WAM/
@@ -78,7 +78,7 @@ sequenceDiagram
 
 ## 局限与风险
 
-特定骨干、预训练编码器与评测分布的结论，不代表所有 WAM 或真机条件；已有权重不等于能从原始数据复训。
+特定骨干、预训练编码器与评测分布的结论，不代表所有 WAM 或真机条件；已有权重不等于能从原始数据复训。FR3 管插入经过 46 条指定任务示范后训练；耦合版在分布内为 15/20、未见初始位置为 9/20。
 
 ## 关联页面
 
