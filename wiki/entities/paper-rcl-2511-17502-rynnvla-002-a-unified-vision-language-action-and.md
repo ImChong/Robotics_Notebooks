@@ -8,20 +8,27 @@ tags:
 - china-embodied-opensource
 - open-source
 - project
+- vla
+- world-model
+- alibaba
 status: complete
-updated: 2026-10-06
+updated: 2026-12-11
 arxiv: '2511.17502'
 venue: arXiv preprint
-summary: 'RynnVLA-002 finetunes a shared Chameleon backbone for action prediction and action-conditioned image prediction, then adds a parallel continuous-action head. Its strongest evidence is mutual training benefit: better exec'
+code: https://github.com/alibaba-damo-academy/RynnVLA-002
+summary: 'RynnVLA-002（arXiv:2511.17502v3，达摩院/湖畔实验室/浙大）在同一 Chameleon 自回归骨干中统一动作预测与动作条件未来图像预测，通过离散动作注意力掩码避免自回归误差累积，并外接并行连续 Action Transformer 动作头以兼顾真机平滑度与推理速度；无需机器人预训练在 LIBERO 达 97.4%，SO100 真机中世界模型联合训练使总体成功率提升 50%。'
 related:
-- paper-rcl-wam-robot-learning-control-survey.md
+- ./alibaba.md
+- ./paper-shenlan-wm-07-worldvla.md
+- ./paper-rcl-wam-robot-learning-control-survey.md
 - ../overview/rcl-awesome-wam-technology-map.md
+- ../concepts/world-action-models.md
 - ../methods/generative-world-models.md
 - ../methods/vla.md
 - ../tasks/manipulation.md
 - ../tasks/locomotion.md
 - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
-- ../entities/humanoid-motion-intelligence.md
+- ./humanoid-motion-intelligence.md
 - ../queries/china-domestic-opensource-424-coverage.md
 sources:
 - ../../sources/papers/rcl_awesome_wam_2511_17502_rynnvla-002-a-unified-vision-language-ac.md
@@ -35,159 +42,145 @@ institutions:
 project_id: rcl-2511-17502-rynnvla-002-a-unified-vision-language-action-and
 ---
 
-# RynnVLA-002
+# RynnVLA-002: A Unified Vision-Language-Action and World Model
 
-**RynnVLA-002: A Unified Vision-Language-Action and World Model** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 470/564** 篇，分组 **WAMs**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+**RynnVLA-002** 是阿里巴巴达摩院（DAMO Academy）、湖畔实验室（Hupan Lab）与浙江大学联合发布的统一自回归视觉—语言—动作（VLA）与动作世界模型（arXiv:2511.17502v3，代码仓与 Hugging Face 检查点以 Apache-2.0 口径声明开源，作为前代 [WorldVLA](./paper-shenlan-wm-07-worldvla.md) 的架构与工程升级版）。
 
 ## 一句话定义
 
-RynnVLA-002 finetunes a shared Chameleon backbone for action prediction and action-conditioned image prediction, then adds a parallel continuous-action head. Its strongest evidence is mutual training benefit: better executed policies and better held-out visual predictions. Policy inference uses no imagined-image rol...
+在同一 Chameleon 多模态自回归骨干（65,536 共享词表）中混合训练动作预测与动作条件未来帧生成，并针对连续控制平滑度与时延瓶颈外接并行 **Action Transformer** 连续动作头与离散动作块注意力掩码，实现策略与世界模型的单模型双向互增强。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| WAM | World Action Model | 世界预测与动作生成耦合 |
-| VLA | Vision-Language-Action | 视觉–语言–动作策略 |
-| IDM | Inverse Dynamics Model | 先预测未来再反推动作 |
-| WM | World Model | 环境前向预测模型 |
-
-| SDK | Software Development Kit | 真机控制与状态读取接口 |
-| RL | Reinforcement Learning | 强化学习训练与策略优化 |
-| Sim2Real | Simulation to Real | 仿真策略迁移真机 |
-| URDF | Unified Robot Description Format | 机器人描述与仿真资产 |
+|---|---|---|
+| VLA | Vision-Language-Action | 结合语言指令与视觉观测生成动作的策略模型 |
+| WM | World Model | 基于历史观测与候选动作预测未来观测的模型 |
+| AWM | Action World Model | 论文用于指代同一骨干统一动作预测与动作条件图像生成的命名 |
+| VQ-GAN | Vector Quantized Generative Adversarial Network | Chameleon 用于将图像离散化为 8,192 词表 token 的编码/解码器 |
+| BPE | Byte-Pair Encoding | 文本子词分词器（与图像、状态、动作共享 65,536 词表） |
 
 ## 为什么重要
 
-- RynnVLA-002 finetunes a shared Chameleon backbone for action prediction and action-conditioned image prediction, then adds a parallel continuous-action head. Its strongest evidence is mutual training benefit: better executed policies and better held-out visual predictions. Policy inference uses no imagined-image rol...
-- 想横向对照同一分组的其他工作，可以从 [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 逐条展开。
-- 顺着列表实体 [Awesome World-Action Models](paper-rcl-wam-robot-learning-control-survey.md) 与站内 WAM / VLA 方法页，可以接回对应的学习主线。
+1. **实证 VLA 与世界模型的双向互惠：** 传统方案常把世界模型当作独立模拟器、奖励模型或先验预训练阶段；RynnVLA-002 在同一 `M_ψ` 参数空间混训两类对话数据，实验证明去掉世界模型会导致策略失去目标聚焦（表 5/6/8），而加入 VLA 数据也降低了世界模型的 FVD 与 LPIPS。
+2. **揭示离散动作块在真机上的结构性局限：** 从 WorldVLA 到 RynnVLA-002 的演化给出明确消融证据——离散 token 在仿真中虽可收敛（LIBERO 93.3%），但真机样本有限时易过拟合且逐步生成抖动明显，并行连续 Action Transformer 是真机泛化与高频控制的关键修正。
+3. **零机器人预训练对照锚点：** 不依赖外部海量 OXE 跨本体机器人预训练数据，在 LIBERO 连续动作下取得 97.4% 平均成功率，为中小算力团队提供高数据效率的参考基线。
 
-## 核心信息
+## 核心原理与机制
 
-| 字段 | 内容 |
-|------|------|
-| 编号 | 470/564 |
-| 分组 | WAMs |
-| 出处 | arXiv preprint |
-| 论文 | <https://arxiv.org/abs/2511.17502> |
-| 子类 / 象限 | 联合视频动作建模 |
+### 1. 统一多模态词表与混合训练目标
 
-## 核心机制（归纳）
+- **共享词表编解码：** 基于 **Chameleon**（7B），将总计 65,536 个 token 划分为文本 BPE token、图像 VQ-GAN token（8,192 个离散码）以及 256 个均匀离散区间对应的状态/动作 bin token。
+- **双任务混训（式 1–2）：**
+  - VLA 任务：`a_t ~ π(a_t | l, s_{t-1}, o_{t-h:t})`，输入历史多视角图像（第三人称+腕部相机）与本体状态，预测未来动作块。
+  - WM 任务：`ô_t ~ f(o_t | o_{t-h:t-1}, a_{t-h:t-1})`，输入历史图像与实际执行动作，预测下一帧图像。
+  - 联合损失：`L = L_dis_action + L_img + α · L_conti_action`（论文实验设定 `α = 10`）。
 
-### 策展导读要点
+### 2. 离散动作块注意力掩码与连续 Action Transformer
 
-RynnVLA-002 finetunes a shared Chameleon backbone for action prediction and action-conditioned image prediction, then adds a parallel continuous-action head. Its strongest evidence is mutual training benefit: better executed policies and better held-out visual predictions. Policy inference uses no imagined-image rol...
+- **动作注意力掩码（Action Attention Mask）：** 针对纯自回归生成多步离散动作时的误差级联传播问题，RynnVLA-002 在计算当前动作时选择性屏蔽块内先前生成动作的注意力关联，阻断前步离散误差放大。
+- **连续 Action Transformer 动作头：** 为解决 7B 自回归大模型在真实机械臂小样本下的过拟合以及串行解码带来的高延迟和轨迹抖动问题，系统外接轻量级 **Action Transformer**（参考 ACT 架构）：读取语言、图像与状态完整上下文隐状态，使用可学习动作查询并通过双向注意力并行回归整块连续动作，采用 `L1` 回归损失训练（推理阶段直接出动作块，不需要先自回归滚出未来图像）。
 
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
-
-### 方法流程图
+## 项目流程图
 
 ```mermaid
-flowchart TD
-  OBS["视觉观测与语言指令输入"] --> BB["共享 Chameleon 主干微调"]
-  BB -->|"联合训练目标 1"| IMG["动作条件图像预测 (世界模型分支)"]
-  BB -->|"联合训练目标 2"| ACT_DIS["动作预测分支"]
-  BB --> CONT["并行连续动作头 (Continuous-Action Head)"]
-  CONT -->|"推理时无需想象图像 rollout"| EXEC["策略动作执行"]
+flowchart LR
+  Input["输入: 语言指令 l / 历史双视角图像 / 状态 s_{t-1}"] --> Tok["多模态分词 (65536 词表: BPE + VQ-GAN + 256-bin)"]
+  Tok --> Backbone["共享 Chameleon 7B 自回归骨干 (M_ψ)"]
+  HistAct["历史状态与动作输入"] --> Backbone
+  Backbone -->|"VLA 分支 (Action Attention Mask)"| DisAct["离散动作块 L_dis_action"]
+  Backbone -->|"并行隐状态 + 可学习 Query"| ContHead["连续 Action Transformer (双向注意力 L_conti_action)"]
+  Backbone -->|"WM 分支 (未来图像 token)"| FutureImg["动作条件下一帧预测 L_img"]
 ```
-
-## 评测与指标
-
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://arxiv.org/abs/2511.17502) 为准。
-- 横向对照请回到 [技术地图](../overview/rcl-awesome-wam-technology-map.md) 同分组条目。
-
-## 与其他工作对比
-
-- 本页 **不做** 与具体基线的逐项数值对比；同分组的横向对照请回到 [技术地图](../overview/rcl-awesome-wam-technology-map.md) 的 **WAMs** 分组逐条展开。
-- 如果站内已经有这篇的深读页（含机构、实验表与源码运行时序图），请以那一页为准；本页只保留清单要点。
-- 与清单内相邻条目孰优孰劣，本页不下结论：清单中的贡献描述可能未涵盖论文后续版本的修订细节，判断差异时应核对各自原文的问题设定与评测口径。
-
-## 结论
-
-**这一页能给你的是「RynnVLA-002」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
-
-- 可确证的只有清单坐标：分组 **WAMs**，以及 Contribution 点出的问题设定；本页不自行推导新结论。
-- 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
-- 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
-
-## 局限与风险：常见误区
-
-1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
-2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
-
-## 项目资源与工程补充
-
-### 核心原理
-
-| 字段 | 内容 |
-|------|------|
-| 机构 | 阿里巴巴 |
-| 类别 | VLA/操作模型 |
-| 官方组织 | https://github.com/amap-cvlab、https://github.com/alibaba-damo-academy |
-
-## 工程实践
-
-1. 从官方 GitHub 组织检索 `alibaba-damo-academy/RynnVLA-002 @ e548ccc` 并核对 Chameleon 权重与 `Pretokenize` / `NoPretokenize` 两条训练管线。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
 
 ## 源码运行时序图
 
-以下对齐 `alibaba-damo-academy/RynnVLA-002 @ e548ccc`（`README.md` 与 `rynnvla-002/`）的 Pretokenize 联合训练与 LIBERO 仿真评估流程：
+以下时序依据官方仓库 [`alibaba-damo-academy/RynnVLA-002 @ e548ccc`](https://github.com/alibaba-damo-academy/RynnVLA-002) 的训练与评估入口脚本梳理，主要核对路径：`rynnvla-002/exps_pretokenize/libero_goal_his_2_third_view_wrist_w_state_5_256_abiw.sh` → `pretrain_solver_awm_w_ck_action_head.py`（训练）；`rynnvla-002/eval_solver_libero_continous_w_state.py` 与 `rynnvla-002/eval_solver_lerobot_action_head_state.py`（推理评测）：
 
 ```mermaid
 sequenceDiagram
-    autonumber
-    participant CLI as 开发者 shell
-    participant Prep as action_state_model_conv_generation.py / world_model_bi_views_conv_generation.py
-    participant Tok as pretoken_state_action_model.py / pretoken_world_model.py
-    participant Tr as libero_goal_his_2_*.sh (联合训练)
-    participant Ev as evals_libero/eval_libero_goal_*_{continous,discrete}.sh
+  participant Caller as "eval_solver_libero_continous_w_state.py"
+  participant Solver as "Solver (PretrainSolverBase)"
+  participant Proc as "ItemProcessor (pre_tokenize_action_state)"
+  participant Model as "ChameleonXLLMXForConditionalGeneration_ck_action_head"
+  participant Helper as "Chameleon_utils / env"
 
-    CLI->>Prep: 预处理 LIBERO 与生成 VLA + World Model 对话样本
-    Prep->>Tok: 用 Chameleon 分词器将图像/动作离散化并 concate_record_libero.sh 拼接
-    Tok-->>Tr: 输入统一多模态 token 数据
-    Tr->>Tr: 共享 Chameleon 骨干联合训练动作与视觉预测
-    CLI->>Ev: 配置 checkpoint_path 启动连续或离散动作头 LIBERO 评估
-    Ev-->>CLI: 返回各任务套件操作成功率与视觉生成评估
+  Caller->>Solver: _model_func(resume_path, action_dim=7, time_horizon=5/10)
+  Solver->>Model: from_pretrained(..., bfloat16)
+  Caller->>Solver: val_libero() 初始化 benchmark task_suite & 初始状态
+  loop 每个测试回合与时间步
+    Solver->>Solver: norm_state_min_max(state) 归一化关节与夹爪状态
+    Solver->>Proc: 编码文本指令 + 双视角图像 + 状态 token
+    Solver->>Helper: get_action_Chameleon_dis_awm_ck_continous_action(...)
+    Helper->>Model: 前向抽取上下文隐状态并经连续 Action Transformer 解码 chunk
+    Model-->>Solver: [-1, 1] 归一化连续动作块
+    Solver->>Solver: unnorm_action_min_max(action)
+    Solver->>Helper: env.step() 执行前 5/10/25 步动作并获取新观测
+  end
 ```
 
-### 局限与风险
+## 评测与实验证据
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+### 1. LIBERO 仿真基准（arXiv:2511.17502v3 Table 1，无机器人预训练）
+
+每任务 50 次不同初始状态 rollout，chunk size 分别为 LIBERO-Long / Spatial `K=10`、Object / Goal `K=5`：
+
+| 模型变体 | 动作类型 | 机器人预训练 | Spatial | Object | Goal | Long | 平均成功率 |
+|---|---|---|---|---|---|---|---|
+| RynnVLA-002-Discrete | 离散 | 无 | 94.2% | 96.8% | 94.6% | 87.6% | 93.3% |
+| **RynnVLA-002-Continuous** | 连续 | 无 | **99.0%** | **99.8%** | **96.4%** | **94.4%** | **97.4%** |
+
+对照同表外部基线（均含大规模机器人预训练）：`π0.5` 平均 96.9%、OpenVLA-OFT 平均 97.1%、X-VLA 平均 98.1%、EO-1 平均 98.2%。
+
+### 2. LeRobot SO100 真机评测（Table 2 & Table 5，每设置 10 次试验）
+
+两项任务分别采集 248 与 249 条人类遥操作演示（`action_steps` 按真实频率 30 Hz 运行）：
+
+- **Place the block inside the circle（248 demos）：** Single-Target 90.0% / Multi-Target 90.0% / w/ Distractors 80.0%（同数据微调的 `π0.5` 为 90.0% / 60.0% / 80.0%）。
+- **Place strawberries into the cup（249 demos）：** Single-Target 80.0% / Multi-Target 80.0% / w/ Distractors 50.0%（`π0.5` 为 70.0% / 70.0% / 50.0%）。
+- **互增强与世界模型预训练消融（Table 5 / 6 / 8）：** 引入联合 WM 目标在真机上使总体成功率相对无 WM 基线提升 50%；用 WM 预训练冷启动 VLA 在 LIBERO Goal/Object/Spatial/Long 上分别从 67.3/82.9/77.8/23.0 提升至 73.1/84.0/79.8/30.2；连续头 + 单步推理在 LIBERO Goal / Long 上的控制频率较离散无并行头显著加快。
+
+## 工程实践与开源状态
+
+- **仓库与权重完整度：** GitHub 仓 `alibaba-damo-academy/RynnVLA-002`（`@ e548ccc`）完整公开 `Pretokenize` 与 `NoPretokenize` 训练脚本、`rynnvla-002/libero_util`、`data_lerobot` HDF5/分词管线及 LIBERO/LeRobot 评测脚本；Hugging Face `Alibaba-DAMO-Academy/RynnVLA-002` 已托管 LIBERO 256×256 VLA 权重与 512×512 WM / AWM 权重，另需下载 `WorldVLA` 下的 Chameleon 基础权重与 `Lumina-mGPT` 分词器。
+- **许可证核查风险：** README 文本声明 Apache-2.0 并提供了 `./LICENSE` 相对链接，但截至 2026-12-11 实查 GitHub 仓库根目录（含 `.gitignore`、`README.md`、`requirements.txt`、`rynnvla-002`、`setup.py`、`xllmx`）实际缺少 `LICENSE` 文件，HF 模型卡亦未标注标准许可证标签，工程复用前需向作者确认正式合规条款。
+
+## 局限与风险
+
+1. **图像 token 带来的训练算力开销：** §4.3 明确说明由于自回归图像生成引入大量离散视觉 token，即使单条真机任务微调也需要约 **4 天**训练时间。
+2. **真机任务复杂性与本体覆盖有限：** 实机验证目前集中于桌面 SO100 机械臂的单目标/多目标/干扰抓放，尚未扩展至移动底盘长程操作、多本体迁移或柔性可变形物体交互。
+3. **推理阶段未走闭环想象校验：** 策略部署时直接由并行连续头输出动作块，不在线滚出未来世界视频做候选动作重排或碰撞前瞻过滤。
+
+## 结论
+
+RynnVLA-002 用扎实的对比消融证明“同一多模态主干内联合学习动作与动作条件世界预测”可产生稳定的双向增益，同时清晰界定了“离散动作 token（需注意力掩码抑错）→ 并行连续 Action Transformer（真机提速与抗过拟合）”的工程过渡必要性。
+
+- **何时选用离散掩码分支 vs 连续动作头：** 仿真多任务或全离散词表统一研究可检验离散分支（93.3%），真机小样本部署应直接启用连续 Action Transformer 头（`--head ct` 口径）。
+- **数据管线取舍：** 对海量离线数据多次实验应走 `Pretokenize`（提前生成 tokens JSON），快速改 prompt/分辨率则走 `NoPretokenize`。
+- **合规自检：** 仓库根目录当前缺实体 `LICENSE` 文件且 HF 无 license tag，商用前须确认授权。
+- **训练成本预期：** 基于 Chameleon 的联合图像 token 训练周期较长，需预留多卡算力或先用连续动作头做下游精调。
 
 ## 关联页面
 
-- 列表实体：[Awesome World-Action Models（RCL）](paper-rcl-wam-robot-learning-control-survey.md)
-- 技术地图：[RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md)
-- 方法/任务：[generative-world-models.md](../methods/generative-world-models.md)、[manipulation.md](../tasks/manipulation.md)
-
-- [国内具身开源全景技术地图](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md)
-- [HMI 开源项目主表导读](../queries/hmi-opensource-projects-coverage.md)
-- [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md)
-
-- [awesome-world-action-models-rcl](paper-rcl-wam-robot-learning-control-survey.md)
-- [vla](../methods/vla.md)
-- [locomotion](../tasks/locomotion.md)
+- [阿里巴巴（Alibaba）](./alibaba.md) — 所属公司研发总览与模型路线图
+- [WorldVLA（前代方法）](./paper-shenlan-wm-07-worldvla.md) — 前代纯离散自回归动作世界模型基座
+- [Awesome World-Action Models（RCL）](./paper-rcl-wam-robot-learning-control-survey.md) — WAM 综述列表条目
+- [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) — WAM 象限横向定位
+- [World Action Models（WAM）](../concepts/world-action-models.md) — 概念边界与联合/级联分类
+- [Generative World Models](../methods/generative-world-models.md) — 生成式世界模型方法脉络
+- [VLA](../methods/vla.md) — 视觉–语言–动作模型主线
+- [Manipulation](../tasks/manipulation.md) 与 [Locomotion](../tasks/locomotion.md)
+- [国内具身开源全景技术地图](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md) · [HMI 开源项目主表导读](../queries/hmi-opensource-projects-coverage.md) · [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) · [Humanoid Motion Intelligence](./humanoid-motion-intelligence.md)
 
 ## 参考来源
 
-- [`sources/papers/rcl_awesome_wam_2511_17502_rynnvla-002-a-unified-vision-language-ac.md`](../../sources/papers/rcl_awesome_wam_2511_17502_rynnvla-002-a-unified-vision-language-ac.md) — 本条目策展摘录
-- [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — 列表总表
-- [`sources/repos/awesome-world-action-models-rcl.md`](../../sources/repos/awesome-world-action-models-rcl.md)
-- [`docs/PAPERS.md`](https://github.com/RCL-Robotics/Awesome-World-Action-Models/blob/main/docs/PAPERS.md) — 上游论文目录
-- 论文：<https://arxiv.org/abs/2511.17502>
-
-- [RynnVLA-002 源码归档](../../sources/repos/rynnvla-002.md)（<https://github.com/alibaba-damo-academy/RynnVLA-002>）
-
-- [国内具身智能开源全景（微信公众号）](../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md)
+- [RynnVLA-002 论文归档](../../sources/papers/rcl_awesome_wam_2511_17502_rynnvla-002-a-unified-vision-language-ac.md) — `arXiv:2511.17502v3` 全文与版本核对
+- [RynnVLA-002 源码归档](../../sources/repos/rynnvla-002.md) — `alibaba-damo-academy/RynnVLA-002 @ e548ccc` 与 HF 权重核查
+- [RCL Awesome WAM 总表](../../sources/papers/rcl_awesome_wam_catalog.md) · [Awesome World-Action Models 归档](../../sources/repos/awesome-world-action-models-rcl.md)
+- [国内具身开源全景（2026-09-06）](../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md)
+- 官方入口：[arXiv:2511.17502](https://arxiv.org/abs/2511.17502) · [GitHub 仓库](https://github.com/alibaba-damo-academy/RynnVLA-002) · [Hugging Face 模型库](https://huggingface.co/Alibaba-DAMO-Academy/RynnVLA-002)
 
 ## 推荐继续阅读
 
-- [Awesome World-Action Models (RCL) 仓库](https://github.com/rcl-robotics/Awesome-World-Action-Models)
-- [原文](https://arxiv.org/abs/2511.17502)
-
-- [阿里巴巴 官方组织](https://github.com/amap-cvlab)
+- [arXiv:2511.17502v3 原文 PDF](https://arxiv.org/pdf/2511.17502) — 查看 Table 3–8 完整注意力掩码与世界模型预训练消融
+- [RynnVLA-Latent](./paper-rynnvla-latent.md) 与 [RynnUnify](./paper-rynnunify.md) — 达摩院后续从离散图文表征走向 3D 潜动作与 MoT 统一大脑的演进线

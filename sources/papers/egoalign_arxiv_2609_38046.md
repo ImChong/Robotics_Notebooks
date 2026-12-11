@@ -5,8 +5,10 @@
 - **标题：** EgoAlign: Bridging the Human-Humanoid Gap for Long-Range Loco-Manipulation
 - **缩写 / 框架：** **EgoAlign**
 - **类型：** paper / humanoid / loco-manipulation / robot-free-demonstration / VLA
-- **arXiv：** <https://arxiv.org/abs/2609.38046>（v2，2026-09-30）
-- **论文 HTML：** <https://arxiv.org/html/2609.38046v2>
+- **arXiv：** <https://arxiv.org/abs/2609.38046>（v3，2026-10-01）
+- **论文 HTML：** <https://arxiv.org/html/2609.38046v3>
+- **通读：** 已完成
+- **核对范围：** 已核对 `arXiv:2609.38046v3` 全文与官方仓库 `LambdaHumanoid/EgoAlign @ ea459eb`（`egoalign/__main__.py`、`egoalign/alignment.py`、`egoalign/palm_alignment.py`、`scripts/human_data/run_endpoint_retarget_dataset.py`）。
 - **项目页：** <https://lambdahumanoid.github.io/EgoAlign/>（归档见 [sources/sites/egoalign-project.md](../sites/egoalign-project.md)）
 - **代码仓：** <https://github.com/LambdaHumanoid/EgoAlign>（2026-10-16 已公开可运行的数据处理与 SONIC–MuJoCo 回放代码；VLA 训练配方仍未发布，归档见 [sources/repos/egoalign.md](../repos/egoalign.md)）
 - **作者：** Yiming Jiang、Jin Chen、Chongyang Xu、Yilun Chen、Aimin Hao、Yisheng He

@@ -13,7 +13,7 @@
 
 ## 开源状态
 
-- **已开源**：公开仓库（以 README 与 release 为准）。
+- **已开源（2026-12-11 复核 `@ e548ccc`）：** 公开 Pretokenize / NoPretokenize 训练、LIBERO 与 LeRobot 评测脚本（`rynnvla-002/eval_solver_libero_continous_w_state.py`、`eval_solver_lerobot_action_head_state.py`、`pretrain_solver_awm_w_ck_action_head.py`），及 HF `Alibaba-DAMO-Academy/RynnVLA-002` LIBERO / World Model 权重。注意：README 声明 Apache-2.0 并链接 `./LICENSE`，但仓库根目录实际无 `LICENSE` 文件。
 
 ## 对 wiki 的映射
 

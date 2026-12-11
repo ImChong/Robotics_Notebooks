@@ -6,9 +6,12 @@
 - **分组：** Production Patterns / Reference Architectures
 - **编号：** 255/384
 - **入库日期：** 2026-09-20
+- **通读：** 已完成
+- **核对范围：** 已核对 `arXiv:2607.10350` HTML/PDF 全文（§1–§7 与 Appendix 8）；并核验论文所列入口 <https://amap-cvlab.github.io/ABot-AgentOS>（HTTP 404）与 GitHub 仓库 `amap-cvlab/ABot-AgentOS`（HTTP 404）。
 - **arXiv：** 2607.10350
+- **提交日：** 2026-07-11
 - **主链接：** <https://arxiv.org/abs/2607.10350>
-- **代码：** 未在清单中标注
+- **代码：** 未开源（论文所列项目页 HTTP 404，`amap-cvlab` 组织下未检索到公开仓库；§1 亦指出部分系统面向商业部署保持私有，EmbodiedWorldBench 计划后续开源）
 - **清单摘要：** Robotic agent operating layer for scene-conditioned planning, skill execution, verification, multimodal memory, and edge-cloud collaboration.
 - **沉淀到 wiki：** [`wiki/entities/paper-pai-2607-10350-abotagentos.md`](../../wiki/entities/paper-pai-2607-10350-abotagentos.md)
 

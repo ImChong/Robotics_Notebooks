@@ -246,6 +246,7 @@ flowchart LR
 - [LocoMan](../wiki/entities/paper-locoman-humanoid-benchmark.md) — 121 项仿真 G1 全身移动操作任务与 14,510 条演示，分开检验能力、控制器兼容与虚实迁移
 - [RoboHome](../wiki/entities/paper-robohome.md) — RoboParty 真实户型约束全屋仿真与回滚验证多本体移动操作数据（`Roboparty/RoboHome` 已开源场景管线）
 - [Query：人形 Loco-Manip Benchmark 选型指南](../wiki/queries/humanoid-loco-manipulation-benchmark-selection.md) — 从全身控制、分层接口、视觉移动操作、综合泛化与长程接触五视角对比十个基准，给出 G1 Sim2Sim 复现门槛与统一评测协议
+- [EgoAlign](../wiki/entities/paper-egoalign.md) — 北航/上海创智学院/川大/阿里巴巴 ATH 提出的 PICO 4 Ultra + 双 GoPro 第一视角人类示范对齐框架，经人体→G1 上半身尺度对齐、两轮控制器在环正割增益细化（滞后补偿右手掌误差 14.27→1.65 cm）与 50 Hz SONIC–MuJoCo 因果重建，零样本真机部署 G1 10 m 搬运（Direct 65%；`LambdaHumanoid/EgoAlign` Apache-2.0 已开源）
 
 ### 学完输出什么
 - 能画出"分层 / 生成式 / VLA / WAM"四条路线的架构对比图
@@ -272,7 +273,7 @@ flowchart LR
 
 **方向 D：产业级长程自主栈**
 - 跟踪工业界把移动操作串成长时程任务的整机方案
-- 关键词：[Flexion Reflect v1.0](../wiki/entities/flexion-reflect-v1.md)、[Curr-0](../wiki/entities/current-robotics-curr0.md)、[周日机器人（Sunday Robotics）](../wiki/entities/sunday-robotics.md)、[ACT-1](../wiki/entities/sunday-robotics-act1.md)、[ACT-2（Sunday Robotics）](../wiki/entities/sunday-robotics-act2.md)、[Sunday Memo 家庭 Beta](../wiki/entities/sunday-memo-home-beta.md)（20 户真实家庭叠衣试点与自主占比/接管口径）
+- 关键词：[阿里巴巴（Alibaba）](../wiki/entities/alibaba.md)、[Flexion Reflect v1.0](../wiki/entities/flexion-reflect-v1.md)、[Curr-0](../wiki/entities/current-robotics-curr0.md)、[周日机器人（Sunday Robotics）](../wiki/entities/sunday-robotics.md)、[ACT-1](../wiki/entities/sunday-robotics-act1.md)、[ACT-2（Sunday Robotics）](../wiki/entities/sunday-robotics-act2.md)、[Sunday Memo 家庭 Beta](../wiki/entities/sunday-memo-home-beta.md)（20 户真实家庭叠衣试点与自主占比/接管口径）
 
 ---
 

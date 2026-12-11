@@ -2,7 +2,8 @@
 type: overview
 tags: [world-models, open-source, survey, embodied-ai, video-generation, model-based-rl, shenlan]
 status: complete
-updated: 2026-12-08
+updated: 2026-12-11
+original: ../../sources/raw/wechat_world_models_15_2026-06-03.md
 related:
   - ./world-models-route-01-cascade.md
   - ./world-models-route-02-joint.md
@@ -25,7 +26,7 @@ summary: "深蓝具身智能《15 开源世界模型》专题：按级联（6）
 
 > **本页定位**：为 [深蓝具身智能 · 15 开源世界模型](https://mp.weixin.qq.com/s/KZT8sI4n7GvHWyM20wN3gg) 提供 **按三条技术路线组织的阅读坐标**；不复述每篇论文细节，只保留 **路线分工、15 项目索引、与学术综述 taxonomy 的挂接**。学术综述三线见 [机器人世界模型训练闭环 taxonomy](./robot-world-models-training-loop-taxonomy.md)（arXiv:2605.00080）。
 
-## 一句话观点
+## 一句话定义
 
 世界模型的价值不在「会生成未来视频」，而在 **预测能否进入策略学习、评估与闭环决策**——15 个高引开源项目按 **先预测后动作（级联）→ 想象与动作同骨干（联合）→ 想象作 RL/评估环境（沙盒）** 三条路线展开，且路径正在相互渗透。
 
@@ -38,6 +39,12 @@ summary: "深蓝具身智能《15 开源世界模型》专题：按级联（6）
 | RL | Reinforcement Learning | 虚拟沙盒路线中的想象环境 |
 | VLA | Vision-Language-Action | 级联路线常见上层语义接口 |
 | IDM | Inverse Dynamics Model | 由未来表征解码动作块的模块 |
+
+## 为什么重要
+
+1. **用可操作基线收敛分散项目：** 原文策展的 15 个高引开源项目累计被引超 3,000 次，覆盖级联架构（6 项）、联合架构（6 项）与虚拟沙盒（3 项），为研究与工程复现提供了直接的代码入口。
+2. **明确「视觉保真 ≠ 动作可靠」的评估主线：** 将「什么样的预测才值得机器人托付一次真实物理交互」拆解到误差传递（级联 vs 联合）与想象试错/评测（沙盒）三个可对比维度。
+3. **追踪路线相互渗透的演进趋势：** 级联方法引入联合训练以缓解级联误差，联合模型吸收虚拟沙盒开展闭环自演进，有助于避开非此即彼的架构误判。
 
 ## 与 arXiv 综述 taxonomy 的对照
 
@@ -91,7 +98,7 @@ flowchart TB
 | 14 | RLVR-World | 沙盒 | [paper-shenlan-wm-14-rlvr-world](../entities/paper-shenlan-wm-14-rlvr-world.md) |
 | 15 | WorldGym | 沙盒 | [paper-shenlan-wm-15-worldgym](../entities/paper-shenlan-wm-15-worldgym.md) |
 
-## 按目标选入口
+## 工程实践与按目标选入口
 
 | 你的目标 | 从哪开始 |
 |----------|----------|
@@ -101,7 +108,7 @@ flowchart TB
 | 补学术综述与评价口径 | [robot-world-models-training-loop-taxonomy](./robot-world-models-training-loop-taxonomy.md) |
 | 补 WAM 概念坐标 | [World Action Models](../concepts/world-action-models.md) |
 
-## 常见误区
+## 局限与常见误区
 
 1. **把 15 篇当性能排名** — 原文按 **技术路线 + 开源可复现** 策展，引用量仅作参考。
 2. **级联 vs 联合非互斥** — 文内强调路线 **正在渗透**（级联加联合训练、联合吸收沙盒闭环）。

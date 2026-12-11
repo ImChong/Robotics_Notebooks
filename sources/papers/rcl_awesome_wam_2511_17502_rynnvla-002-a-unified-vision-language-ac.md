@@ -9,11 +9,13 @@
 - **入库日期：** 2026-09-25
 - **arXiv：** 2511.17502
 - **通读：** 已完成
-- **核查说明：** 已提取并核对 `arXiv:2511.17502` 论文 PDF 全文及官方仓库 `alibaba-damo-academy/RynnVLA-002 @ e548ccc`。
+- **核查说明：** 已提取并核对 `arXiv:2511.17502v3` 论文全文及官方仓库 `alibaba-damo-academy/RynnVLA-002 @ e548ccc` 与 HF 权重 `Alibaba-DAMO-Academy/RynnVLA-002`。
 - **出处：** arXiv preprint
 - **提交日：** 2025-11-21
 - **论文：** <https://arxiv.org/abs/2511.17502>
-- **代码：** 未在清单中标注
+- **代码：** <https://github.com/alibaba-damo-academy/RynnVLA-002>
+- **权重：** <https://huggingface.co/Alibaba-DAMO-Academy/RynnVLA-002>
+- **开源核查（2026-12-11）：** 仓库已公开训练（Pretokenize / NoPretokenize）、LIBERO 与 LeRobot 评测入口（`eval_solver_libero_continous_w_state.py`、`eval_solver_lerobot_action_head_state.py`、`pretrain_solver_awm_w_ck_action_head.py`），HF 已发布 LIBERO 与世界模型权重。需注意：README 声明 Apache-2.0，但仓库根目录无 `LICENSE` 文件（GitHub API 与 HF 模型卡未标注标准许可证标签）。
 
 - **子类 / 象限：** 联合视频动作建模
 - **Contribution（清单）：** RynnVLA-002 finetunes a shared Chameleon backbone for action prediction and action-conditioned image prediction, then adds a parallel continuous-action head. Its strongest evidence is mutual training benefit: better executed policies and better held-out visual predictions. Policy inference uses no imagined-image rol...
