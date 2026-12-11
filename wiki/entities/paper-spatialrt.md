@@ -19,7 +19,7 @@ related:
 summary: "通过跨环境共享静态场景缓存，把物理步进与相机渲染拆开。"
 ---
 
-# 解耦物理与相机渲染的具身仿真 / SpatialRT: Over 200x Acceleration for Photorealistic Embodied Simulation
+# 解耦物理与相机渲染的具身仿真 / SpatialRT: Over 200× Acceleration for Photorealistic Embodied Simulation
 
 ## 一句话定义
 
@@ -35,14 +35,14 @@ summary: "通过跨环境共享静态场景缓存，把物理步进与相机渲�
 
 | 项 | 内容 |
 |---|---|
-| 机构 | 上海人工智能实验室 IPEC |
+| 机构 | 上海人工智能实验室、西北工业大学 |
 | 作者或维护者 | Xukun Qin、Pingrui Zhang、Haotian Wang 等 |
 
 通过跨环境共享静态场景缓存，把物理步进与相机渲染拆开。
 
 ## 核心原理
 
-离线烘焙静态几何和照明到 Scene Capsule；仿真器推进动态状态，SplitSpace 从 GPU 缓存按深度合成静态场景与动态机器人、物体，生成相机观测。 补充表 9 中 RTX 4090 静态场景加 ESDF 为 1,007,072 FPS；同卡加 11 链接机器人为 405,913 FPS（128×128、8,192 环境）；两行数值的分辨率和环境数不同。
+离线烘焙静态几何和照明到 Scene Capsule；仿真器推进动态状态，SplitSpace 从 GPU 缓存按深度合成静态场景与动态机器人、物体，生成相机观测。
 
 ```mermaid
 flowchart LR
@@ -58,23 +58,36 @@ flowchart LR
 
 ```mermaid
 sequenceDiagram
-  participant U as 入口
-  participant P as 任务管线
-  participant E as 执行模块
-  participant O as 产物
-  U->>P: p
-  P->>E: y
-  E->>E: p
-  E-->>O: r
+  participant C as spatialrt smoke-test
+  participant B as Scene Capsule 烘焙
+  participant S as SplitSpaceSensor
+  participant G as CUDA 渲染
+  C->>B: 构建演示场景的 RGB-D 探针和 ESDF
+  C->>S: 注册动态网格并绑定相机位姿和连杆状态
+  S->>G: 渲染调用在设备端构建相机
+  opt 有动态几何
+    G->>G: 投影和着色动态顶点并按瓦片分箱
+  end
+  G-->>S: 光栅化瓦片并返回 RGB-D
+  S-->>C: 预热后同步计时并报告吞吐
 ```
 
 ## 评测与证据
 
-作者在特定单卡测试报告最多 65,535 个并行环境、约 101 万渲染帧/秒。渲染吞吐、物理仿真吞吐与闭环训练耗时是不同指标，不能互换。
+论文附表 9 的两项 RTX 4090 测试条件不同：
+
+| 场景 | 分辨率 | 并行环境 | 渲染 FPS |
+|---|---|---:|---:|
+| 静态加 ESDF | 80 × 80 | 65,535 | 1,007,072 |
+| 带 11 个连杆的机器人 | 128 × 128 | 8,192 | 405,913 |
+
+这是作者报告的渲染吞吐，不是物理步进频率或端到端训练速度。两行也不是只改变连杆数量的消融。
 
 ## 工程实践
 
-官方发布提供 CUDA 核心、烘焙组件及适配器。先用 smoke-test 确认缓存和图像接口，再用相同物理步长、分辨率和相机数比较端到端训练。
+[README](https://github.com/xkqin/SpatialRT/blob/db4454b0f568308ca4ecc3bc36ad6dcdfb256e5a/README.md) 将公开源码称为首版 v0.1.0，[版本文件](https://github.com/xkqin/SpatialRT/blob/db4454b0f568308ca4ecc3bc36ad6dcdfb256e5a/spatialrt/version.py) 也标记为 0.1.0；截至 2026-12-11，[GitHub Releases](https://github.com/xkqin/SpatialRT/releases) 未列正式发布，未核实同名 Git 标签。仓库代码为 [Apache-2.0](https://github.com/xkqin/SpatialRT/blob/db4454b0f568308ca4ecc3bc36ad6dcdfb256e5a/LICENSE)，不从代码许可推定外部资产许可。
+
+官方源码提供 CUDA 核心、烘焙组件及适配器。先用 `smoke-test` 确认缓存和图像接口，再用相同物理步长、分辨率和相机数比较端到端训练。
 
 ## 局限与风险
 
@@ -93,4 +106,4 @@ sequenceDiagram
 
 ## 推荐继续阅读
 
-- [SpatialRT: Over 200x Acceleration for Photorealistic Embodied Simulation（arXiv HTML）](https://arxiv.org/html/2612.14607v1)
+- [SpatialRT: Over 200× Acceleration for Photorealistic Embodied Simulation（arXiv HTML）](https://arxiv.org/html/2612.14607v1)
