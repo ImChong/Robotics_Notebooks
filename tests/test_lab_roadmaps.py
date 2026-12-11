@@ -97,3 +97,55 @@ def test_hero_lab_count_uses_home_links_at_runtime() -> None:
     assert match and int(match.group(1)) > 0
     script = (REPO_ROOT / "docs" / "main.js").read_text(encoding="utf-8")
     assert "lab: homeLabLinks.length || readHeroStatFallback(labEl," in script
+
+
+def test_lab_routes_node_keys_and_lineage_dag_are_valid() -> None:
+    slug_re = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+    for lab in DATA["labs"]:
+        lkey = lab["key"]
+        routes = lab.get("routes")
+        assert isinstance(routes, list) and routes, lkey
+        route_keys = [r["key"] for r in routes]
+        assert len(route_keys) == len(set(route_keys)), lkey
+        for r in routes:
+            assert slug_re.fullmatch(r["key"]), f"{lkey}: {r['key']}"
+            assert isinstance(r.get("title"), str) and r["title"].strip(), f"{lkey}: {r['key']}"
+
+        nodes = lab["nodes"]
+        node_keys = [n.get("node_key", "") for n in nodes]
+        assert len(node_keys) == len(set(node_keys)), lkey
+        by_nk = {}
+        used_routes = set()
+        for node in nodes:
+            nk = node.get("node_key", "")
+            assert slug_re.fullmatch(nk), f"{lkey}/{node['title']}"
+            rk = node.get("route", "")
+            assert rk in route_keys, f"{lkey}/{nk}: {rk}"
+            used_routes.add(rk)
+            assert isinstance(node.get("parents"), list), f"{lkey}/{nk}"
+            by_nk[nk] = node
+
+        assert used_routes == set(route_keys), (
+            f"{lkey}: unused routes {set(route_keys) - used_routes}"
+        )
+
+        indeg = {nk: len(n["parents"]) for nk, n in by_nk.items()}
+        children: dict[str, list[str]] = {nk: [] for nk in by_nk}
+        for nk, node in by_nk.items():
+            for p in node["parents"]:
+                assert p != nk, f"{lkey}/{nk}: self parent"
+                assert p in by_nk, f"{lkey}/{nk}: unknown parent {p}"
+                children[p].append(nk)
+                if by_nk[p]["date"] and node["date"]:
+                    assert by_nk[p]["date"] <= node["date"], f"{lkey}: {p} -> {nk}"
+
+        queue = [nk for nk, deg in indeg.items() if deg == 0]
+        visited = 0
+        while queue:
+            cur = queue.pop()
+            visited += 1
+            for ch in children[cur]:
+                indeg[ch] -= 1
+                if indeg[ch] == 0:
+                    queue.append(ch)
+        assert visited == len(nodes), f"{lkey}: cycle in parents DAG"

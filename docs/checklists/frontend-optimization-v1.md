@@ -7,6 +7,8 @@
 
 ## 一、 视觉降噪 (Visual De-cluttering)
 
+- [x] 公司与实验室技术路线新增「时间 × 路线 Git 地铁演进图」（2026-12-11）：在 `docs/company-roadmaps.json`（41 家公司 397 节点）与 `docs/lab-roadmaps.json`（7 家实验室 54 节点）全量补齐技术分支 `routes` 与节点级 `node_key` / `route` / `parents` DAG 演进边，并升级 `docs/company-roadmap.js`、`docs/main.js`、`docs/style.css` 在 `company.html` / `lab.html` 面板顶部嵌入可横向拖拽、支持月/季度自动分桶、悬停演进链追踪与站内悬停预览、点击泳道联动筛选、点击节点平滑滚动定位高亮及 `<dialog closedby="any">` 全屏缩放总览的技术路线图；同步补充 `tests/company-subway-roadmap.test.cjs` 及 Python 校验。
+
 - [x] 3D 地形入场取消膨胀动效，改为由正俯视直接转至倾斜视角（2026-12-08）：调整 `docs/graph-perspective.js` 的 `setEnabled(true)` 入场过渡参数（关闭 `forceMotion` 径向收缩/膨胀过冲与球体 `popScale`、固定 `fromHeightScale: 1` 与 `fromDist: targetCam.distance`、对齐 `targetX/Y/Z` 与 `offsetPx` 并缩短为纯俯仰/偏航旋转），并将 `entryAnim.startTime` 锚定在首次 `requestAnimationFrame` 落钟以避免首次建网与 GPU 首帧编译吞掉俯视起始帧；全站 3 处 3D 地形入口（`graph.html`、`index.html`、`detail.html`）均生效，保留 `replayForceBloom()` 兼容接口与 `prefers-reduced-motion` 直达落稳，并补充 `tests/graph-perspective.test.cjs` 逐帧回归测试。
 
 - [x] 首页 Hero 英文大标题精简（2026-12-02）：统一为 Title Case「Humanoid Robotics / From Motion Control to Physical AI」，保留原有中文、换行和强调样式；同步补充 `tests/ui-tech-redesign.test.cjs` 中英标题断言。README 不变。

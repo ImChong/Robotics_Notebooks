@@ -7393,6 +7393,8 @@
   function extractNodeLinkId(anchor) {
     if (!anchor || !anchor.getAttribute) return '';
     if (anchor.closest && anchor.closest('.graph-hover-tooltip, #graph-tooltip')) return '';
+    var previewId = anchor.getAttribute('data-preview-node-id') || '';
+    if (previewId) return previewId;
     var href = anchor.getAttribute('href') || '';
     var matched = /^(?:\.\/)?(?:detail|roadmap)\.html\?id=([^&#]+)/.exec(href);
     if (!matched) return '';

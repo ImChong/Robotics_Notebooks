@@ -111,3 +111,55 @@ def test_companies_are_ordered_by_founding_year() -> None:
     for company in DATA["companies"]:
         assert company["founded_source"].startswith("https://"), company["key"]
         assert company["founded_note"].strip(), company["key"]
+
+
+def test_routes_node_keys_and_lineage_dag_are_valid() -> None:
+    slug_re = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+    for company in DATA["companies"]:
+        ckey = company["key"]
+        routes = company.get("routes")
+        assert isinstance(routes, list) and routes, ckey
+        route_keys = [r["key"] for r in routes]
+        assert len(route_keys) == len(set(route_keys)), ckey
+        for r in routes:
+            assert slug_re.fullmatch(r["key"]), f"{ckey}: {r['key']}"
+            assert isinstance(r.get("title"), str) and r["title"].strip(), f"{ckey}: {r['key']}"
+
+        nodes = company["nodes"]
+        node_keys = [n.get("node_key", "") for n in nodes]
+        assert len(node_keys) == len(set(node_keys)), ckey
+        by_nk = {}
+        used_routes = set()
+        for node in nodes:
+            nk = node.get("node_key", "")
+            assert slug_re.fullmatch(nk), f"{ckey}/{node['title']}"
+            rk = node.get("route", "")
+            assert rk in route_keys, f"{ckey}/{nk}: {rk}"
+            used_routes.add(rk)
+            assert isinstance(node.get("parents"), list), f"{ckey}/{nk}"
+            by_nk[nk] = node
+
+        assert used_routes == set(route_keys), (
+            f"{ckey}: unused routes {set(route_keys) - used_routes}"
+        )
+
+        indeg = {nk: len(n["parents"]) for nk, n in by_nk.items()}
+        children: dict[str, list[str]] = {nk: [] for nk in by_nk}
+        for nk, node in by_nk.items():
+            for p in node["parents"]:
+                assert p != nk, f"{ckey}/{nk}: self parent"
+                assert p in by_nk, f"{ckey}/{nk}: unknown parent {p}"
+                children[p].append(nk)
+                if by_nk[p]["date"] and node["date"]:
+                    assert by_nk[p]["date"] <= node["date"], f"{ckey}: {p} -> {nk}"
+
+        queue = [nk for nk, deg in indeg.items() if deg == 0]
+        visited = 0
+        while queue:
+            cur = queue.pop()
+            visited += 1
+            for ch in children[cur]:
+                indeg[ch] -= 1
+                if indeg[ch] == 0:
+                    queue.append(ch)
+        assert visited == len(nodes), f"{ckey}: cycle in parents DAG"
