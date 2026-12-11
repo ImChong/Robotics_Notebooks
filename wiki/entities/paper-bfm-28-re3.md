@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, berkeley]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-11
 arxiv: "2102.09430"
 venue: "2021 · ICML"
 code: https://github.com/younggyoseo/RE3
@@ -112,6 +112,14 @@ sequenceDiagram
     K-->>U: 将内在熵奖励直接或加权外在奖励用于下游策略更新
 ```
 上述时序依据 `younggyoseo/RE3` 官方仓库 `rad_re3/`、`dreamer_re3/`、`a2c_re3/` 与 `envs/dm_control` 实现。
+
+## 与其他工作的对比
+
+| 对比维度 | RE3（本文，ICML 2021） | [Proto-RL #27](./paper-bfm-27-proto-rl.md) | [RND #29](./paper-bfm-29-rnd.md) | [APS #26](./paper-bfm-26-aps.md) |
+|---|---|---|---|---|
+| **编码器设计** | **固定随机初始化编码器**映射观测，无需训练表征网络 | 在线自监督学习像素编码器与原型中心 | 固定随机目标网络 + 可训练预测网络 | 可训练后继特征网络 CriticSF |
+| **内在探索信号** | 随机编码空间上的 kNN 状态熵最大化 | 原型簇内 kNN 粒子熵估计 | 预测误差（novelty bonus） | 状态互信息 + 粒子熵 |
+| **适用特点与边界** | 实现简洁、计算开销低；实验覆盖 DMControl / MiniGrid / Atari，未验证物理人形控制 | 下游可冻结预训练表征与原型 | 偏离散/图像稀疏奖励探索 | 与后继特征联合，适合线性奖励下游快速适配 |
 
 ## 关联页面
 

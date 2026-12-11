@@ -2,7 +2,7 @@
 type: entity
 status: complete
 project_id: repo-cc19245-lvi-sam-easyused
-updated: '2026-12-10'
+updated: 2026-12-11
 tags:
 - repo
 - github
@@ -85,7 +85,7 @@ sequenceDiagram
 ## 工程实践
 
 - **编译与依赖**：基于 C++11 与 Catkin 构建，要求安装 PCL、OpenCV、Ceres、GTSAM、OpenMP 与 Boost（`filesystem`、`program_options`、`system`、`timer`）；README 注明仅在 Ubuntu 18.04 + ROS Melodic 下实测通过，也提供 `docker/Dockerfile` 参考环境。
-- **分支与数据集注意事项**：`README.md` 推荐优先切换至 `new` 分支（同步了最新版 LIO-SAM bug 修复并支持 KAIST 数据集）；测试 KITTI 时需使用包含高频 IMU 的 **KITTI raw dataset** 转换的 rosbag，而非低频 IMU 的 KITTI Odometry 数据集；若以 `IF_OFFICIAL=1` 编译官方逻辑，则应启动 `launch/run_official.launch`。
+- **分支与数据集注意事项**：`README.md` 推荐优先切换至 `new` 分支（同步了上游 LIO-SAM 的 bug 修复并支持 KAIST 数据集）；测试 KITTI 时需使用包含高频 IMU 的 **KITTI raw dataset** 转换的 rosbag，而非低频 IMU 的 KITTI Odometry 数据集；若以 `IF_OFFICIAL=1` 编译官方逻辑，则应启动 `launch/run_official.launch`。
 
 ## 局限
 

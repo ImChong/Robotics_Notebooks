@@ -2,7 +2,7 @@
 type: method
 tags: [control, optimization, reinforcement-learning, model-based-rl, mpc]
 status: complete
-updated: 2026-11-30
+updated: 2026-12-11
 related:
   - ../tasks/autonomous-car-racing.md
   - ../concepts/autonomous-drifting-control.md

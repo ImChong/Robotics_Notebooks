@@ -7,7 +7,7 @@ code: https://github.com/microsoft/FreeHand
 tags: [paper, microsoft, xjtu, zju, fudan, agentic, harness]
 institutions: [microsoft, xjtu, zju, fudan]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "Freehand 对比少预设与一方 Agent Harness：前沿模型在所测数字基准中更省成本且平均得分更高，低档模型在 Terminal-Bench 4 中仍受益于预设。"
 original:
   - ../../sources/papers/freehand-arxiv-2612-02442.md
@@ -107,6 +107,14 @@ sequenceDiagram
 ## 局限与风险
 
 公开代码含可选压缩等产品功能，实际启用情况应检查配置。分数优势来自选定模型、任务和计量规则；小基准的单项分差不一定显著。
+
+## 与其他工作的对比
+
+| 对比维度 | FreeHand（本文，arXiv:2612.02442） | 对照多步骤/工作流预设智能体框架（论文 4 个对照框架） | [机器人智能体执行框架](../methods/robot-agent-harness.md) |
+|---|---|---|---|
+| **核心取舍** | 极简通用执行循环（`Agent.run_turn`），减少手工工作流预设与提示规则 | 预设较重的规划/压缩/路由脚手架 | 面向物理机器人需附加动作边界、安全停机与物理校验 |
+| **数字基准表现** | 前沿模型五类基准 11 设置相对一方框架平均 **+5.1 分**、每任务成本 **−49.2%**；并行重跑用时少（其他四个框架高 **17–62%**） | 在低档模型 Terminal-Bench 4（63 项任务）一方框架领先 5.1–6.7 个百分点 | 未在 FreeHand 论文中直接做真机实验 |
+| **安全边界** | 代码不自带沙箱或批准提示，须由宿主提供隔离 | 依赖各自宿主/沙箱策略 | 物理执行安全不能靠精简提示词替代 |
 
 ## 关联页面
 

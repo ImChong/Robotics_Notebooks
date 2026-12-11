@@ -2,7 +2,7 @@
 type: query
 tags: [rl, manipulation, tactile-sensing, sim2real, multimodal]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-11
 original:
   - ../../sources/papers/contact_dynamics.md
   - ../../sources/papers/omnitactune_arxiv_2607_03723.md

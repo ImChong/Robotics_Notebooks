@@ -2,7 +2,7 @@
 type: method
 tags: [humanoid, tactile-sensing, visuo-tactile, imitation-learning, behavior-cloning, loco-manipulation, transformer]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-11
 related:
   - ../entities/paper-humanoid-touch-dream.md
   - ./imitation-learning.md

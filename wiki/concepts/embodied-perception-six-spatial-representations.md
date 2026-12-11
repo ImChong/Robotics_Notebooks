@@ -2,7 +2,7 @@
 type: concept
 tags: [perception, spatial-representation, slam, semantic-mapping, point-cloud, occupancy, depth, embodied-ai]
 status: complete
-updated: 2026-12-08
+updated: 2026-12-11
 related:
   - ./bird-eye-view-bev.md
   - ./2d-to-3d-semantic-lifting-gap.md

@@ -2,9 +2,10 @@
 type: method
 tags: [locomotion, perception, footstep-planning, attention, reinforcement-learning]
 status: complete
-updated: 2026-11-21
+updated: 2026-12-11
 summary: "Attention 落足点优化：用注意力机制在机器人中心高程图或候选落脚点集合上选择可行走区域，是飞书 Know-How 中感知 loco 与落足规划交叉模块；站内代表实现含 AME 等。"
 related:
+  - ../queries/attention-foot-placement-selection.md
   - ../queries/robot-perception-stack-selection-loop.md
   - ../entities/paper-ame-attention-based-map-encoding.md
   - ../concepts/footstep-planning.md
@@ -84,6 +85,7 @@ flowchart LR
 
 ## 关联页面
 
+- [Attention 落足点与稀疏地形感知行走选型](../queries/attention-foot-placement-selection.md) — AME / AME-2 / WM-LOCO / PIE / DTC 选型决策对照
 - [AME 论文实体](../entities/paper-ame-attention-based-map-encoding.md)
 - [WM-LOCO](../entities/paper-wm-loco.md) — 不显式选 foothold，用 RSSM 预测特征过沟/踏石
 - [感知越障纵深路线](../../roadmap/depth-perceptive-locomotion.md)

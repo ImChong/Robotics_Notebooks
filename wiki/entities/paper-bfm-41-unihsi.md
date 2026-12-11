@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, shanghai-ai-lab]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-11
 arxiv: "2309.07918"
 venue: "2023 · ICLR"
 code: https://github.com/OpenRobotLab/UniHSI
@@ -101,6 +101,14 @@ flowchart TD
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
+
+## 与其他工作的对比
+
+| 对比维度 | UniHSI（本文，arXiv:2309.07918） | [TokenHSI #38](./paper-bfm-38-tokenhsi.md) | [InterMimic #15](./paper-bfm-15-intermimic.md) | [PhysHSI](./paper-amp-survey-15-physhsi.md) |
+|---|---|---|---|---|
+| **交互组织接口** | **Prompted Chain-of-Contacts**：显式把人–场景交互分解为有序接触链 | 任务 token 化 + attention mask，统一单 Transformer 策略 + FSM | 基于 HOI 示范数据做物理全身与物体接触跟踪 | 物体位姿进 AMP 判别器 + 混合 RSI 训练 |
+| **核心优势** | 把复杂的长程交互拆解为可由 LLM/规划器生成的标准化接触阶段描述 | 通过零初始化 adapter 轻量适配新任务形状 | 直接从 HOI 参考数据学习接触成立 | 在 Unitree G1 上完成带机载感知的真机闭环 |
+| **边界与瓶颈** | 接触链提示表达再清晰，物理执行成败仍取决于底层全身控制器鲁棒性 | 受限任务 token 词表与状态机切换边界 | 依赖 HOI 参考数据质量与接触物理保真度 | 依赖粗–细物体定位栈 |
 
 ## 关联页面
 

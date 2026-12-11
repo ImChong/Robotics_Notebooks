@@ -9,7 +9,7 @@ tags:
   - physics-based-control
   - eth
 status: complete
-updated: 2026-11-18
+updated: 2026-12-11
 arxiv: "2605.20209"
 code: https://github.com/chiawenchen/NaP
 related:
@@ -182,6 +182,14 @@ sequenceDiagram
 - **地形扩展靠观测而非重训先验：** 高度图 + 课程学习让平地先验在未见崎岖场景仍可用，但成功率会下降（远目标崎岖 86%）。
 - **与 UniPhys 形成互补谱系：** 同一 ETH 团队线上，UniPhys 强调统一 planner–controller 扩散框架；NaP 专注 **如何高效调用** 已训练先验——读论文宜对照 [UniPhys](./paper-bfm-40-uniphys.md)。
 - **机器人读者应看方法而非平台：** latent noise steering、action chunking 与 compact state 设计可对照 [AMP 变体对比](../comparisons/amp-add-smp-motion-prior-variants.md)，但勿直接假设 G1 可复现。
+
+## 与其他工作的对比
+
+| 对比维度 | NaP-Control（本文，arXiv:2605.20209） | [UniPhys](./paper-bfm-40-uniphys.md) | [PULSE](./pulse-physics.md) / [CLoSD](./paper-bfm-39-closd.md) / [MaskedMimic](./paper-bfm-17-maskedmimic.md) | [AMP](./paper-amp-survey-01-amp.md) / CML |
+|---|---|---|---|---|
+| **先验调用机制** | **冻结扩散先验 + RL 导航初始噪声 $\omega$**（5 步 DDIM 开环 $k$ 步 chunk） | 测试时引导扩散模型联合规划控制 | 潜空间控制 / 仿真闭环校正 / 掩码跟踪 | 对抗判别器风格奖励 + 从零/全参数 RL |
+| **远目标成功率与速度** | 成功率 **98.4%**，推理 **22.5 FPS**；崎岖地形 **86.0%** | 成功率 **81.9%**，推理 **2.9 FPS**（NaP 提速约 7.7×） | 相近或更低成功率，NaP 在 jerk（运动平滑度）上显著更低 | 远目标平坦 327M 样本达 98.4%（AMP 需 1200M 样本） |
+| **适用与局限** | 免除测试时迭代优化；冻结先验无法微调修正偏差，目前绑定 Isaac Gym Preview 4 角色 | 可加测试时任务可微引导（实测 2.9 FPS，需迭代优化） | 各自专注不同技能库或仿真闭环设定 | 依赖长样本探索与判别器调参 |
 
 ## 关联页面
 

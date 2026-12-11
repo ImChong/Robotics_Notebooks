@@ -11,7 +11,7 @@ tags:
 - awesome-world-action-models-rcl
 - rcl-wam-catalog
 status: complete
-updated: 2026-12-07
+updated: 2026-12-11
 arxiv: '2506.00613'
 venue: —
 summary: WM 作策略评估虚拟靶场；VLM 奖励 + MC 模拟，与真机排名高度相关。

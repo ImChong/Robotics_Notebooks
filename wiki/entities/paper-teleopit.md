@@ -15,7 +15,7 @@ tags:
   - westlake
   - shanghai-innovation-institute
 status: complete
-updated: 2026-11-15
+updated: 2026-12-11
 original: ../../sources/papers/teleopit_arxiv_2608_01834.md
 arxiv: "2608.01834"
 venue: "arXiv"

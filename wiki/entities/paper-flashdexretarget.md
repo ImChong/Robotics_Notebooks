@@ -15,6 +15,7 @@ sources:
   - ../../sources/papers/flashdexretarget_arxiv_2610_01849.md
   - ../../sources/sites/flashdexretarget-project.md
   - ../../sources/repos/flashdexretarget.md
+original: ../../sources/papers/flashdexretarget_arxiv_2610_01849.md
 summary: "FlashDexRetarget 用一个共享的多参考 RL 策略，将多段人手—物体演示重定向为灵巧手可执行轨迹；论文报告 XHand 50 动作基准成功率 90%，约 29 GPU-hours。"
 ---
 
@@ -118,3 +119,8 @@ SR_SPIDER 主要看物体位置和旋转误差；SR_MT 还要求机器人手部�
 - [官方 GitHub 仓库核查](../../sources/repos/flashdexretarget.md)
 - [arXiv 摘要与版本历史](https://arxiv.org/abs/2610.01849) · [PDF](https://arxiv.org/pdf/2610.01849) · [HTML v2](https://arxiv.org/html/2610.01849v2)
 - [官方项目页](https://holiday-robot.github.io/FlashDexRetarget/)
+
+## 推荐继续阅读
+
+- [arXiv:2610.01849 原文](https://arxiv.org/abs/2610.01849) — 50 动作主基准、规模扩展与 FlashSAC 消融细节
+- [FlashDexRetarget 官方项目页](https://holiday-robot.github.io/FlashDexRetarget/) — XHand 与 Sharpa Wave Hand 真机回放视频

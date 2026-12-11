@@ -29,6 +29,7 @@ sources:
   - ../../sources/papers/driftworld_arxiv_2607_15065.md
   - ../../sources/repos/driftworld.md
   - ../../sources/sites/susie-lu-driftworld-github-io.md
+original: ../../sources/papers/driftworld_arxiv_2607_15065.md
 summary: "DriftWorld（arXiv:2607.15065，MIT×Harvard）：动作条件 drifting 世界模型，训练期学 drift、推理单次前向生成未来帧，H100 上 30+ fps（约 17× 快于扩散 WM）；支撑 GPC-RANK 动作搜索与离线策略评估（相关性最高约 0.99）。"
 ---
 

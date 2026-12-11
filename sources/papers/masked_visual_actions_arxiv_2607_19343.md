@@ -11,7 +11,9 @@
 - **作者：** Hadi Alzayer（Stanford / UMD）、Wenlong Huang、Haonan Chen（Stanford / Harvard）、Christopher Luey、Lvmin Zhang、Maneesh Agrawala、Gordon Wetzstein、Li Fei-Fei、Yilun Du（Harvard）、Jiajun Wu（Stanford）、Jia-Bin Huang（UMD）
 - **机构：** 斯坦福大学（Stanford）、马里兰大学学院公园分校（University of Maryland, College Park）、哈佛大学（Harvard University）
 - **入库日期：** 2026-07-22
-- **最后核查：** 2026-09-19
+- **最后核查：** 2026-09-19；2026-12-11（原文 PDF 全文复核）
+- **核对范围：** 2026-12-11 下载并通读 arXiv:2607.19343 PDF 全文（摘要、§1–§5 前向/逆向方法、策略评估 r=0.982 与真机对比、§6 结论与相关性≠因果/基座受限局限、附录可复现与评估协议）
+- **通读：** 已完成
 - **一句话说明：** 提出 **Masked Visual Actions**：把动作写成视频中任意实体的 **像素空间部分揭示轨迹**；同一检查点既可作 **前向动力学**（揭示机器人 → 预测场景），也可作 **逆向**（揭示物体目标运动 → 合成机器人运动）。仅用约 **15 小时** 掩码数据微调 Wan-Fun-Control 2.2 14B（LoRA），支撑策略评估（RoboCasa 成功率相关 **r=0.982**）、Best-of-N 规划与 IDM 动作抽取。
 
 ## 开源状态（项目页 + 仓库核查，2026-09-19）

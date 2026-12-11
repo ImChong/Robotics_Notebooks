@@ -32,6 +32,7 @@ sources:
   - ../../sources/papers/fm_vla_arxiv_2607_18231.md
   - ../../sources/sites/fm-vla-page.md
   - ../../sources/repos/fm-vla.md
+original: ../../sources/papers/fm_vla_arxiv_2607_18231.md
 summary: "FM-VLA（arXiv:2607.18231，清华/微软研究院/复旦/中科大）：π₀.₅ + Force-VAE 压缩整集腕部 wrench 为 K=8 力记忆 token，并附短窗状态 token；智元 G1 三项记忆依赖接触任务平均 83.3%，推理仅 +3.3 ms；官方仓占位（coming soon）。"
 ---
 

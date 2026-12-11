@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, meta]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-11
 arxiv: "2412.04368"
 venue: "2024 · arXiv"
 summary: "潜空间要「细」才可被上层精确调用；FB-AW / FB-AWARE 在连续控制 benchmark 上优于粗表征。"
@@ -105,6 +105,14 @@ flowchart TD
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
+
+## 与其他工作的对比
+
+| 对比维度 | FB-AW / FB-AWARE（本文，#03/41） | [Learning One Representation #05](./paper-bfm-05-learning-one-representation.md)（基础 FB） | [BFM-Zero](./paper-bfm-zero.md) / [MetaMotivo #02](./paper-bfm-02-metamotivo.md) | 单技能 Motion Tracking |
+|---|---|---|---|---|
+| **核心解决的问题** | 细化 FB 潜空间粒度并引入优势加权，提升上层对行为的精确可控性 | 提出用 FB 有限秩近似后继测度、为任意奖励零样本推策略的底座 | 面向高维人形全身控制，结合 FB-CPR 判别器正则与域随机化上真机 | 针对单一参考轨迹做高精度跟踪 |
+| **接口形态** | 细粒度连续潜空间 + 目标姿态/奖励向量/latent prompt 检索 | 通用后继特征潜空间 $z$，与上层奖励投影 $Q=F^\top z$ 结合 | 潜空间 prompt 零样本调用（含人形行走、起身与跟踪） | 固定参考相位或局部命令跟踪 |
+| **主要对照口径** | 在连续控制 benchmark 上对比粗表征 FB 基线 | 对比逐任务重训策略（one policy per reward） | 对比无判别器正则或仿真专用 FB 基线 | 评价覆盖面与可组合性，而非单一参考轨迹误差 |
 
 ## 关联页面
 

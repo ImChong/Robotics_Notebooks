@@ -2,7 +2,7 @@
 type: overview
 tags: [overview, survey, wam, tactile, navigation, technology-map]
 status: complete
-updated: 2026-10-03
+updated: 2026-12-11
 related:
   - ../entities/paper-agile-wam.md
   - ../entities/paper-inspect-view-selection.md
@@ -26,7 +26,7 @@ summary: "具身智能小站 2026-09-18 十篇盘点：触觉 WAM、主动视角
 
 > **本页定位**：为 [具身智能小站 · 10 篇盘点](https://mp.weixin.qq.com/s/ZyBwPHSqq2nBghtdJ8y80A)（2026-09-18）提供按阅读优先级组织的索引。
 
-## 一句话观点
+## 一句话定义（观点）
 
 **接触丰富操控不只靠看得更清——触觉动力学、主动视角、跨智能体场景理解与 Sim2Real/部署评测需在同一闭环里读。**
 
@@ -39,7 +39,9 @@ summary: "具身智能小站 2026-09-18 十篇盘点：触觉 WAM、主动视角
 | RoM | Reduced Order Model | 降阶动力学模型 |
 | Sim2Real | Simulation to Real | 仿真到真机迁移 |
 
-## 阅读档位
+## 为什么重要与阅读档位
+
+- 将 2026-09-18 公众号盘点的 10 篇工作按「触觉 WAM（深读 Agile-WAM）→ 主动视角与多智能体 GS（跟进 INSPECT / CoRef-GS）→ 仿真、量化与全身/水下部署（扫读）」分级组织，突出视觉之外的接触、视角和系统约束。
 
 1. **深读：** [Agile-WAM](../entities/paper-agile-wam.md)
 2. **跟进：** [INSPECT](../entities/paper-inspect-view-selection.md)、[CoRef-GS](../entities/paper-coref-gs.md)
@@ -60,7 +62,7 @@ summary: "具身智能小站 2026-09-18 十篇盘点：触觉 WAM、主动视角
 | 09 | Learning Safe Humanoid Navigation from Reduced Order Models | **待发布** | [paper-rom-nav](../entities/paper-rom-nav.md) |
 | 10 | ULOHA | **待发布** | [paper-uloha](../entities/paper-uloha.md) |
 
-## 架构与路线图
+## 核心原理与路线架构图
 
 ```mermaid
 flowchart TD
@@ -70,6 +72,15 @@ flowchart TD
     Skim --> WAM["仿真与 WAM 量化: ParticleSplat / Predict Before You Deploy / Visual Sim-to-Real Insertion"]
     Skim --> Sys["运动与系统部署: OmniMimic / ViLoMan / RoM 安全人形导航 / ULOHA 水下双臂"]
 ```
+
+## 工程实践
+
+- **区分已开源代码入口：** 本期 10 篇中 INSPECT、CoRef-GS 与 Predict Before You Deploy 已开源，Agile-WAM 与其余 6 篇截至入库时尚待发布；算法复用与局部实测建议优先跟进已开源项目。
+- **跨传感器/尺度对齐：** 涉及触觉 WAM、降阶模型安全导航（RoM）和 Sim2Real 插入时，需同步关注各硬件平台与标定前提。
+
+## 局限与边界
+
+- **索引定位：** 本页梳理自 2026-09-18 公众号盘点索引，各篇实验细节与完整论文核对见对应 `paper-*` 实体页；来源侧未保存公众号全文原文归档。
 
 ## 关联页面
 
@@ -81,3 +92,9 @@ flowchart TD
 ## 参考来源
 
 - [wechat_embodied_station_10_papers_contact_wm_2026-09-18.md](../../sources/blogs/wechat_embodied_station_10_papers_contact_wm_2026-09-18.md)
+
+## 推荐继续阅读
+
+- [INSPECT](../entities/paper-inspect-view-selection.md)
+- [CoRef-GS](../entities/paper-coref-gs.md)
+- [Predict Before You Deploy](../entities/paper-prede.md)

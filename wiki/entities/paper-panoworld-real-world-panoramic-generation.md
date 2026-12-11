@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-models, panoramic, video-generation, diffusion, uav, dataset, tsinghua, whu, insta360]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-11
 project_id: panoworld-real-world-panoramic-generation
 arxiv: "2607.09661"
 project: https://lihaoy-ux.github.io/panoworld-page/

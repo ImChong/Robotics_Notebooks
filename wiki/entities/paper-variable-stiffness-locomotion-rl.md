@@ -13,11 +13,14 @@ related:
   - ../concepts/sim2real.md
 sources:
   - ../../sources/papers/rl_pd_action_interface_locomotion.md
+original: ../../sources/papers/rl_pd_action_interface_locomotion.md
 ---
 
 # Variable Stiffness for Robust Locomotion through Reinforcement Learning
 
-**一句话定义**：策略同时输出 **关节位置（或等价目标）与可变刚度参数**，在仿真中学会鲁棒行走，并展示 **刚度参数化粒度**（逐关节、分腿、混合）对性能与能耗的影响。
+## 一句话定义
+
+策略同时输出 **关节位置（或等价目标）与可变刚度参数**，在仿真中学会鲁棒行走，并展示 **刚度参数化粒度**（逐关节、分腿、混合）对性能与能耗的影响。
 
 ## 英文缩写速查
 
@@ -58,6 +61,15 @@ flowchart LR
 
 - 若你把 **刚度从 URDF 常量** 改成 **策略输出**，需要同步改 **观测归一化、动作缩放、reward 中对冲击/滑移的惩罚**，否则同一 `Kp` 数值语义已变。
 - 与 [Learning Variable Impedance…](./paper-variable-impedance-contact-rl.md) 对照阅读：后者更偏 **操作接触** 与 **阻抗 shaping**，本文偏 **腿足户外 loco**。
+
+## 工程实践
+
+- 优先测试按腿或按关节组共享的刚度参数化（PLS/HJLS 思路），并将阻尼侧保留物理一致或结构约束，避免 `Kp` 与 `Kd` 同时无约束开放。
+- 改为可变刚度后须同步调整动作缩放、观测归一化与足端冲击/滑移惩罚项。
+
+## 局限
+
+- 本页仅保留动作接口结构归纳，定量性能与能耗曲线以 `arXiv:2502.09436` 原文实验为准；每关节完全自由参数化更易引发训练不稳定或 Sim2Real 失配。
 
 ## 实验与评测
 

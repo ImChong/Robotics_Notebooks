@@ -3,7 +3,7 @@
 type: entity
 tags: [repo, framework, mujoco, mujoco-warp, isaac-lab-api, reinforcement-learning, gpu-simulation, nvidia, unitree]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-11
 related:
   - ./mujoco.md
   - ./mujoco-warp.md

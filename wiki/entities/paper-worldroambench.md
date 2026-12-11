@@ -17,6 +17,7 @@ related:
 sources:
   - ../../sources/papers/worldroambench_arxiv_2606_31672.md
   - ../../sources/sites/worldroambench.md
+original: ../../sources/papers/worldroambench_arxiv_2606_31672.md
 summary: "WorldRoamBench（arXiv:2606.31672，Amap CV Lab/NJU/THU/PKU）：开放域交互世界模型长程稳定性基准——1000+ 例、四维 15 指标（逐帧动作/视觉漂移/交互物理/轨迹感知记忆）；在线 Leaderboard 与数据集已开放，评测代码待发布。"
 ---
 
@@ -73,7 +74,7 @@ flowchart TB
   suite --> infer --> act & vis & phy & mem --> board
 ```
 
-## 方法（评测设计）
+## 核心原理（评测设计）
 
 ### 1）Action Following（5 指标）
 

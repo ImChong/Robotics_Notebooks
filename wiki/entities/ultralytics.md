@@ -3,7 +3,7 @@ type: entity
 project_id: ultralytics
 tags: [repo, tooling, computer-vision, object-detection, yolo, real-time, perception, robotics, ultralytics]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-11
 project: https://docs.ultralytics.com/
 code: https://github.com/ultralytics/ultralytics
 code_scope: "ultralytics/ultralytics 全仓 Python 包与 yolo CLI 工程工具链（覆盖 YOLOv8/11/26/RT-DETR/SAM 多代多任务训练、跟踪与导出）"
@@ -186,6 +186,7 @@ sequenceDiagram
 ## 关联页面
 
 - [YOLO26 边缘部署与压缩：ONNX、量化、剪枝、蒸馏](../methods/yolo26-edge-model-optimization.md) — 核对官方 PTQ/QAT、NMS 分支、蒸馏与推理后端，避免直接引用未验证的转载 FPS。
+- [YOLO26 边缘部署运行时与模型压缩选型](../queries/yolo26-edge-deployment-selection.md) — 按硬件选 TensorRT/ORT/OpenVINO/NCNN 与量化蒸馏验收闭环。
 - [Query：机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md) — 本页属**第②层 2D 检测/分割选型**（单阶段实时检测代表）
 - [目标检测（方法）](../methods/object-detection.md)
 - [目标检测模型选型](../queries/object-detection-model-selection.md)

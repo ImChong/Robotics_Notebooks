@@ -11,7 +11,7 @@ tags:
   - shanghai-ai-lab
   - sjtu
 status: complete
-updated: 2026-11-21
+updated: 2026-12-11
 arxiv: "2608.20087"
 venue: "arXiv 2026"
 related:

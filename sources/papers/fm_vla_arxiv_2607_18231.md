@@ -13,6 +13,8 @@
 - **作者：** Ruicheng Li, Qixiu Li, Ruichun Ma, Yu Deng, Lin Luo, Zhiying Du, Jianfeng Xiang, Huizhi Liang, Ruicheng Wang, Jiaolong Yang, Baining Guo
 - **机构：** 清华大学（Tsinghua）、微软研究院（Microsoft Research）、复旦大学（Fudan）、中国科学技术大学（USTC）；† 微软研究院实习期间完成；* 通讯 Jiaolong Yang
 - **入库日期：** 2026-07-27
+- **核对范围：** 2026-12-11 下载并通读 `arXiv:2607.18231` PDF（pdftotext 1173 行，含 §1–§6 全部正文、Table 1–2 推理时延对比、§5 Limitations 与 §6 Conclusion）。
+- **通读：** 已完成
 - **一句话说明：** 在 **π₀.₅** 上为接触丰富、非马尔可夫操作引入 **力觉（wrench）长程记忆**：用 **Perceiver-IO VAE** 把整集腕部六轴力/力矩压缩成 **K=8** 力记忆 token，并附 **~0.9 s** 短窗关节状态 token，注入 flow-matching action expert；智元 **G1 双臂** 三项记忆依赖任务平均成功率 **83.3%**，相对视觉记忆 **π-MEM** 推理仅 **+3.3 ms**。
 
 ## 开源核查（2026-07-27）

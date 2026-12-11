@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, stanford]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-11
 venue: "2025 · CoRL"
 code: https://github.com/humanoid-clone/CLONE/
 summary: "长时程闭环遥操作；片段演示不足以支撑复杂任务级 BFM 数据。"
@@ -107,6 +107,14 @@ sequenceDiagram
     U->>G: 将闭合位置目标与关节状态指令下发实机执行（注：训练及 RoboVerse 仿真代码标注 TODO 暂未公开）
 ```
 上述时序依据 `humanoid-clone/CLONE` 已公开的实机部署栈（`deploy/README.md`、`VisionWrapper` 与 `deploy/onboard`）；仓库中标注训练与仿真推理部分仍为待发布状态（部分开源）。
+
+## 与其他工作的对比
+
+| 对比维度 | CLONE（本文，CoRL 2025） | [TWIST](./paper-twist.md) / [TWIST2](./paper-twist2.md) | 片段式全身跟踪（如 [PHC](./phc.md)） | [HOVER](./paper-bfm-14-hover.md) |
+|---|---|---|---|---|
+| **核心侧重** | **长时程闭环遥操作**，解决片段演示不足以支撑任务级 BFM 数据的问题 | 面向全身遥操与高精度运动跟踪接口 | 覆盖大规模短片段 MoCap 动作库复现 | 多模式全身控制统一接口 |
+| **数据与闭环形态** | 融合 MoCap / 视频 / HOI 与长时程闭环遥操作链路（含机载视觉封装） | 强调低延迟全身重定向与遥操作执行 | 静态动作库跟踪，不直接面向长时程交互闭环采数 | 兼顾多命令源切换与蒸馏 |
+| **开源可见边界** | 已公开实机部署栈（`deploy/onboard`、`VisionWrapper`），训练/仿真推理待发布 | 各自仓库覆盖全身控制/遥操入口 | 偏仿真角色/人形动作跟踪基线 | 面向多接口统一蒸馏 |
 
 ## 关联页面
 

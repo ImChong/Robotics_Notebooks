@@ -5,7 +5,7 @@ status: complete
 original:
   - ../../sources/papers/star_vla_alpha_arxiv_2604_11757_full_reading_2026_11_15.md
   - ../../sources/papers/starvla_framework_arxiv_2604_05014_full_reading.md
-updated: 2026-11-22
+updated: 2026-12-11
 related:
   - ../overview/vla-open-source-repro-landscape-2025.md
   - ./vla.md

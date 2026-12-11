@@ -148,5 +148,7 @@ flowchart LR
 | [table-tennis-hierarchical-skill-learning-guide](./table-tennis-hierarchical-skill-learning-guide.md) | 物理乒乓球动画里技能 mode collapse 严重、又要支持双智能体对打与 VR 人–机，该走单 ASE 还是分层专家 + 策略？ | Table Tennis Strategy & Skill Learning、SMPLOlympics、ASE |
 | [tactile-feedback-in-rl](./tactile-feedback-in-rl.md) | 在强化学习抓取和操作任务中，如何有效地加入触觉反馈？怎么解决视触觉多模态融合以及 Sim2Real 差距的问题？ | Tactile Sensing、Contact-Rich Manipulation |
 | [vla-with-low-level-controller](./vla-with-low-level-controller.md) | VLA 如何与低级关节控制器（MPC/WBC）融合？有哪些架构？ | VLA、Whole-Body Control、MPC、VLA 真机部署指南 |
+| [attention-foot-placement-selection](./attention-foot-placement-selection.md) | 腿式/人形机器人在稀疏落脚地形上做感知行走，何时选 Attention 落足点编码（AME/AME-2），何时选 WM-LOCO / PIE 或 DTC？ | Attention 落足点优化、AME、AME-2、WM-LOCO、PIE |
+| [yolo26-edge-deployment-selection](./yolo26-edge-deployment-selection.md) | 机器人机载部署 YOLO26 时，ONNX/ORT、TensorRT、OpenVINO、NCNN 运行时与量化/剪枝/蒸馏路线怎么选？ | YOLO26 边缘部署与模型压缩、Ultralytics、YOLO26 论文实体、ncnn、ONNX Runtime vs MNN vs TensorRT |
 | [wbc-tuning-guide](./wbc-tuning-guide.md) | WBC QP 求解器怎么调参？权重矩阵、约束松弛、热启动有哪些技巧？ | Whole-Body Control、TSID、WBC Implementation Guide |
 | [wheeled-dual-arm-humanoid-urdf-workflow](./wheeled-dual-arm-humanoid-urdf-workflow.md) | 输出轮式双臂人形机器人的 URDF 的基本流程与工具链是什么？ | Zane Hub 原文 PDF 归档、URDF 概念、URDF 惯量真机核查 与下列 ROS 规范。 |

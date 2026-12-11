@@ -13,7 +13,7 @@ tags:
   - uestc
   - sjtu
 status: complete
-updated: 2026-11-19
+updated: 2026-12-11
 arxiv: "2606.23589"
 venue: "arXiv 2026"
 project: https://Hatty-z.github.io/KEMO

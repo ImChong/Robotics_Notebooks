@@ -10,7 +10,7 @@ tags:
   - loco-manipulation
   - humanoid-paper-notebooks
 status: complete
-updated: 2026-11-21
+updated: 2026-12-11
 arxiv: "2511.11218"
 original: ../../sources/papers/humanoid_whole_body_badminton_annealed_rl_arxiv_2511_11218.md
 related:

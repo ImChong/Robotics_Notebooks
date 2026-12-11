@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, rl, motion-control, whole-body-tracking, perceptive-locomotion, parkour, sim2real, unitree-g1, tsinghua, shanghai-pil]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-11
 arxiv: "2601.07701"
 venue: arXiv
 summary: "Deep Whole-body Parkour（arXiv:2601.07701）：深度感知 + 全身运动跟踪统一框架，单策略在多障碍几何上完成 vault、dive-roll 等多接触跑酷；Isaac Lab + 自定义分组 Warp 射线投射。"
@@ -143,6 +143,14 @@ sequenceDiagram
     C->>C: ParkourAgent 结合本体状态与深度特征推理全身关节目标通过 UnitreeNode 下发执行
 ```
 上述时序依据 `project-instinct/InstinctLab`（`scripts/instinct_rl/train.py`、`play.py`）与 `project-instinct/instinct_onboard`（`scripts/g1_parkour.py`、`depth_latent_publisher.py`）。
+
+## 与其他工作的对比
+
+| 对比维度 | Deep Whole-Body Parkour（本文，arXiv:2601.07701） | [BeyondMimic](../methods/beyondmimic.md)（盲全身跟踪） | [Hiking in the Wild](./paper-hiking-in-the-wild.md) | [Light-Loco-Parkour](./paper-light-loco-parkour.md) |
+|---|---|---|---|---|
+| **感知与参考系** | **机载深度图 + 本体** + 相对跟踪系 $T_{\text{rel}}$（机器人 xy/yaw + 参考 z/roll/pitch） | 无外感知，纯盲跟踪参考运动 | 偏踏板落脚足式感知跑酷 | 无技能标签的 Lightbot 0 对照路线 |
+| **接触范围** | 强调 **手、躯干与足部多接触**（vault 撑跳、dive-roll、攀爬） | 聚焦地面全身动作跟踪 | 聚焦足端离散落脚点 | 聚焦连续跑酷步态 |
+| **工程加速** | 分组 Warp 射线投射（万级并行约 10× 加速）+ 失败率自适应采样 | 大规模 Isaac Lab 盲追踪 | 定制局部几何感知 | 轻量训练配置 |
 
 ## 关联页面
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, meta]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-11
 arxiv: "2102.11271"
 venue: "2021 · ICML"
 code: https://github.com/denisyarats/proto
@@ -118,6 +118,14 @@ sequenceDiagram
     P-->>U: 基于 k-NN 原型分布计算熵内在奖励驱动 RL 预训练与下游微调
 ```
 上述时序依据 `denisyarats/proto` 官方仓库 `train.py` 与 `proto.py`（`Encoder.encode`、原型聚类内在奖励模块）。
+
+## 与其他工作的对比
+
+| 对比维度 | Proto-RL（本文，ICML 2021） | [APS #26](./paper-bfm-26-aps.md) | [RE3 #28](./paper-bfm-28-re3.md) | [RND #29](./paper-bfm-29-rnd.md) |
+|---|---|---|---|---|
+| **表征学习方式** | 在线学习像素编码器与原型中心（self-supervised prototypes），下游冻结复用 | 学习后继特征（CriticSF）与可预测技能互信息嵌入 | 使用**固定随机编码器**映射观测，不更新表征网络 | 随机目标网络 + 可训练预测网络 |
+| **内在探索信号** | 原型簇内 kNN 粒子熵估计 | 状态互信息 + 粒子熵 | 随机特征空间上的 kNN 状态熵 | 预测网络与固定目标网络的输出误差 |
+| **验证环境与定位** | DeepMind Control 像素观测单任务与多任务泛化（§5） | `url_benchmark` 无监督 RL 预训练基准 | DMControl / MiniGrid / Atari 高维状态探索 | Atari 等稀疏奖励探索基准 |
 
 ## 关联页面
 

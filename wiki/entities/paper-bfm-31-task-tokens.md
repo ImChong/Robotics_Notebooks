@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, meta]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-11
 arxiv: "2503.22886"
 venue: "2025 · arXiv"
 summary: "轻量 task token 适配，把重训身体转为换任务条件。"
@@ -106,6 +106,14 @@ flowchart TD
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
+
+## 与其他工作的对比
+
+| 对比维度 | Task Tokens（本文，#31/41） | [Unseen Dynamics #32](./paper-bfm-32-unseen-dynamics.md) | [Fast Adaptation #33](./paper-bfm-33-fast-adaptation-bfm.md) | 从零单任务重训 |
+|---|---|---|---|---|
+| **适配机制** | **冻结强预训练基座**，仅学习少量 task token 条件化接入新任务 | 针对负载/地面/硬件参数变化做零样本动力学适配 | 面向新任务的少样本/低成本快速适配方法 | 为新任务或新约束重新训练全部策略权重 |
+| **解决的核心问题** | 以极小条件参数量把新任务接入既有行为基座（BFM 综述报告长跳等任务最高达 **99.75%**） | 解决物理动力学参数偏移下的稳健迁移 | 压低新增任务交互样本与工程开发开销 | 基座能力不复用，样本与算力成本高 |
+| **关键前提** | 强依赖已有高覆盖预训练基座（弱基座上 token/adapter 收益有限） | 依赖基座在多动力学/随机化下已有足够表征余量 | 依赖预训练行为先验结构 | 无预训练基座前提，但冷启动开销大 |
 
 ## 关联页面
 

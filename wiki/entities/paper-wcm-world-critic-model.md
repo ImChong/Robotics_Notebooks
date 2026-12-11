@@ -13,7 +13,7 @@ tags:
   - shanghai-innovation-institute
   - fudan
 status: complete
-updated: 2026-11-14
+updated: 2026-12-11
 arxiv: "2607.29613"
 venue: arXiv 2026
 project: https://sylvestf.github.io/wcm-homepage/

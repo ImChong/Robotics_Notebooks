@@ -12,7 +12,9 @@
   - 代码：<https://github.com/krish-suresh/flying_knots_public>
 - **机构：** Carnegie Mellon University（卡内基梅隆大学）
 - **作者：** Krishna Suresh、Chris Atkeson
-- **入库日期：** 2026-07-02
+- **入库日期：** 2026-07-02；2026-12-11（原文 PDF 全文复核）
+- **核对范围：** 2026-12-11 下载并通读 arXiv:2602.21302 PDF 正文、讨论与结论（摘要、§I–§IV Flying Knot 任务与 Task-Level ILC 逆模型 QP 推导、§V 7 种绳索/4 示教变体实验、§VI 讨论与四类主要失败模式/局限、§VII Conclusion）
+- **通读：** 已完成
 - **一句话说明：** 提出 **Task-Level Iterative Learning Control（任务级迭代学习控制）**：用 **单次人类示教 + 简化绳模型**，在 **xArm7 真机** 上通过 **critical-point 任务误差 + 逆模型 QP** 迭代修正 Bézier 命令，在 **7 种绳索**（链、乳胶管、编织/绞合绳，直径 7–25 mm、线密度 0.013–0.5 kg/m）上 **≤10 次试验 100% 成功**，且多数绳型间 **2–5 次试验可迁移**。
 
 ## 核心论文摘录（MVP）

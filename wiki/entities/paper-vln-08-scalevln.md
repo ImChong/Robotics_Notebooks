@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, vln, vln-survey, navigation, embodied-ai, anu]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-11
 arxiv: "2307.15644"
 summary: "从 HM3D/Gibson 1200+ 场景自动构建导航图、用 Co-Mod GAN 修复渲染图像、采样轨迹并用 EnvDrop Speaker 生成指令（依据 arXiv:2307.15644 §3.2，无风格迁移步骤），构建 490 万指令-轨迹对预训练数据。"
 related:
@@ -97,6 +97,14 @@ flowchart TD
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
+
+## 与其他工作的对比
+
+| 对比维度 | ScaleVLN（本文，ICCV 2023） | [DUET #07](./paper-vln-07-duet.md)（架构基线） | [HAMT #06](./paper-vln-06-hamt.md) | [SceneVerse++](./sceneverse-pp.md) |
+|---|---|---|---|---|
+| **核心杠杆** | **全自动数据规模扩展**：从 HM3D/Gibson 1,200+ 场景生成 **490 万**指令–轨迹对（Co-Mod GAN 修复 + EnvDrop Speaker） | 提出双尺度拓扑图模型架构（未做百万级自动数据扩增） | 层次化历史全景 ViT 架构 | 互联网视频自动扩展 R2R 风格数据 |
+| **R2R 定量对比** | 单次执行 R2R test SR **80%**（含 EnvEdit 与 CLIP ViT-H/14，表 9） | R2R test SR **69%** | 早期历史全景 Transformer 基线 | 面向互联网视频规模化数据来源 |
+| **设定边界** | 增益验证在离散导航图 benchmark 上，不直接等同连续环境或真机部署 | 离散导航图拓扑规划 | 离散导航图 | 跨源数据迁移 |
 
 ## 关联页面
 

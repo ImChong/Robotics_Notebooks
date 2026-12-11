@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, meta]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-11
 arxiv: "2505.13150"
 venue: "2025 · arXiv"
 summary: "负载/地面/硬件参数变化下的零样本动力学适配。"
@@ -109,6 +109,14 @@ flowchart TD
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
+
+## 与其他工作的对比
+
+| 对比维度 | Unseen Dynamics（本文，#32/41） | [Any2Any](./paper-any2any-cross-embodiment-wbt.md) | [Task Tokens #31](./paper-bfm-31-task-tokens.md) | [Joint Actuator Parameter Identification](../methods/joint-actuator-parameter-identification.md) |
+|---|---|---|---|---|
+| **适配对象** | **未见物理动力学**（负载、地面、硬件参数变化）下的零样本 BFM 适配 | 跨具身/跨机器人形态的全身跟踪高效后训练 | 固定基座上新增任务条件 token 适配 | 显式辨识关节电机/摩擦/反射惯量参数回写仿真 |
+| **部署要求** | 无需在线重训或显式辨识出物理参数表 | 面向新本体形态迁移与对齐 | 面向同动力学下的新任务扩展 | 输出可解释物理参数供仿真器/控制器复用 |
+| **定位边界** | BFM 专题 **04 Adaptation** 坐标；依赖已有强预训练基座 | 站内跨具身全身迁移独立深读实体 | 关注任务条件迁移而非动力学漂移 | 属系统辨识方法而非行为基础模型 |
 
 ## 关联页面
 

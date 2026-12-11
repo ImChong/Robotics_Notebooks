@@ -2,7 +2,7 @@
 type: entity
 tags: [reinforcement-learning, theory, education, scaling-laws, model-based-rl, alberta]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-11
 related:
   - ./sutton-barto-rl-book.md
   - ../concepts/bitter-lesson.md
@@ -17,6 +17,11 @@ related:
   - ../overview/robot-learning-overview.md
 sources:
   - ../../sources/sites/incompleteideas-net-rich-sutton.md
+  - ../../sources/blogs/sutton_bitter_lesson.md
+  - ../../sources/blogs/sutton_one_step_trap.md
+  - ../../sources/papers/generalized_value_functions_gvf_primary_refs.md
+  - ../../sources/papers/bayesian_analysis_rl_primary_refs.md
+original:
   - ../../sources/blogs/sutton_bitter_lesson.md
   - ../../sources/blogs/sutton_one_step_trap.md
   - ../../sources/papers/generalized_value_functions_gvf_primary_refs.md
@@ -46,7 +51,7 @@ summary: "Richard Sutton：RL 奠基人、2019 图灵奖得主；incompleteideas
 - **Scaling 方法论作者**：[The Bitter Lesson](../concepts/bitter-lesson.md)（2019）系统论证 **search + learning** 随算力扩展胜过内置人类领域知识——早于具身 scaling 讨论，却与 [Embodied Scaling Laws](../concepts/embodied-scaling-laws.md) 的「数据/算力共缩放」叙事形成层级对照。
 - **MBRL 辩论的一手声音**：[One-Step Trap](../../sources/blogs/sutton_one_step_trap.md)（2024）批评 **单步转移模型 + rollout** 范式，主张 **options/GVF 时序抽象**——与当代「学世界模型再想象 rollout」路线直接交锋。
 
-## 核心脉络（与机器人学习相关的子集）
+## 核心原理（理论脉络）
 
 ### 1. 理论基础：TD 与 MDP 框架
 
@@ -83,6 +88,10 @@ flowchart TD
     T --> M["MBRL 批判与方向 (One-Step Trap -> 时序抽象规划)"]
     F --> S["方法论哲学 (The Bitter Lesson: Search + Learning 随算力扩展)"]
 ```
+
+## 工程实践
+
+- **理论对齐与工程取舍**：引用 TD、eligibility traces 或 Sutton & Barto 公式符号时以 [Sutton & Barto RL 教材](./sutton-barto-rl-book.md) 及 `incompleteideas.net` 一手原稿为准；做机器人系统设计时可将 *The Bitter Lesson* 的算力可扩展视角与实际物理安全/模型约束结合评估。
 
 ## 常见误区或局限
 

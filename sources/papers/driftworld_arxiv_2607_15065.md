@@ -11,6 +11,8 @@
 - **作者：** Susie Lu、Weirui Ye（MIT）；Haonan Chen、Yilun Du（Harvard）
 - **机构：** 麻省理工学院（MIT）、哈佛大学（Harvard University）
 - **入库日期：** 2026-07-22
+- **核对范围：** 2026-12-11 下载并通读 `arXiv:2607.15065` PDF（pdftotext 1610 行，含 §I–§V Discussion、Table I–VI、Bridge-V2/RT-1 消融与多样性定量评测）。
+- **通读：** 已完成
 - **一句话说明：** 将 **drifting generative models** 首次适配为 **动作条件视频世界模型**：训练期学 action-conditioned drift，推理期 **单次前向** 从当前观测 + 候选动作序列生成未来帧，H100 上 **30+ fps**（平均约 **17×** 快于扩散 WM）；支撑 **GPC-RANK 推理时动作搜索** 与 **离线策略评估**（与 GT 相关性最高约 **0.99**）。
 
 ## 开源状态（项目页 + 仓库核查，2026-07-22）

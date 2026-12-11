@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, nus]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-11
 arxiv: "2503.19901"
 venue: "2025 · CVPR"
 code: https://github.com/liangpan99/TokenHSI
@@ -124,6 +124,14 @@ sequenceDiagram
     S-->>A: 回传判别器风格奖励与任务奖励更新统一策略权重
 ```
 上述时序依据 `liangpan99/TokenHSI` 仓库 `tokenhsi/run.py`、`tokenhsi/utils/parse_task.py`、`tokenhsi/learning/amp_agent.py` 与 `tokenhsi/scripts/gen_data.sh`。
+
+## 与其他工作的对比
+
+| 对比维度 | TokenHSI（本文，arXiv:2503.19901） | [UniHSI #41](./paper-bfm-41-unihsi.md) | [CloSD #39](./paper-bfm-39-closd.md) / [UniPhys #40](./paper-bfm-40-uniphys.md) | [PhysHSI](./paper-amp-survey-15-physhsi.md) |
+|---|---|---|---|---|
+| **架构组织** | **单一 Transformer 多任务策略**：共享本体 token + 可变长度任务 token（one-hot attention mask），长程靠 FSM 切换 | Prompted chain-of-contacts 组织接触顺序，上层规划调用底层物理技能 | 扩散运动生成与物理仿真闭环校正 / 规划–控制扩散协同 | 单物理人形 AMP 策略 + 物体位姿判别器 + 实机粗–细定位 |
+| **新任务/新形态适配** | 冻结主体网络，仅用**零初始化 adapter** 与新任务 tokenizer 适配新物体/地形形状 | 通过改写接触链提示组合交互步骤 | 通过扩散条件重生成轨迹再由底层跟踪 | 面向真机 Unitree G1 搬箱/坐/躺/站起 |
+| **训练监督** | PPO + 条件化 motion discriminator（AMP 风格奖励） | 接触链引导全身策略训练 | 扩散生成先验 + 物理仿真校验 | 混合 RSI + 非对称 actor-critic |
 
 ## 关联页面
 

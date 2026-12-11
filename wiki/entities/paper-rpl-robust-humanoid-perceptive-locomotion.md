@@ -21,7 +21,7 @@ tags:
   - stanford
   - berkeley
 status: complete
-updated: 2026-12-09
+updated: 2026-12-11
 arxiv: "2602.03002"
 original:
   - ../../sources/papers/rpl_arxiv_2602_03002.md

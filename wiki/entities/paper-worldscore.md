@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, benchmark, world-generation, video-generation, evaluation, 3d, 4d, open-source, stanford]
 status: complete
-updated: 2026-11-21
+updated: 2026-12-11
 arxiv: "2504.00983"
 original:
   - ../../sources/papers/worldscore_arxiv_2504_00983.md

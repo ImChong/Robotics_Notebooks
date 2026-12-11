@@ -15,7 +15,7 @@ tags:
   - soochow
   - hit
 status: complete
-updated: 2026-12-10
+updated: 2026-12-11
 arxiv: "2609.02542"
 summary: "WM-LOCO（arXiv:2609.02542，D-Robotics 等）：RSSM 与 PPO 联合训练，单头戴深度+本体产出预测性循环特征，无显式落脚标签；仿真沟/踏石上匹配 PPO 为 0%，G1 机载三类地形平均成功 93.3%；代码待发布。"
 original: ../../sources/papers/wm_loco_arxiv_2609_02542.md
@@ -153,6 +153,7 @@ flowchart LR
 - [Humanoid Locomotion](../tasks/humanoid-locomotion.md)
 - [楼梯与障碍感知移动](../tasks/stair-obstacle-perceptive-locomotion.md)
 - [Attention 落足点优化](../methods/attention-foot-placement.md)
+- [Attention 落足点与稀疏地形感知行走选型](../queries/attention-foot-placement-selection.md)
 - [P³](./paper-p3.md) / [Hiking in the Wild](./paper-hiking-in-the-wild.md) / [RPL](./paper-rpl-robust-humanoid-perceptive-locomotion.md)
 - [Safe-Stop](./paper-safe-stop-humanoid.md) / [FOCUS](./paper-focus-foot-observation-confidence.md)
 - [三篇阅读坐标](../overview/g1-foothold-safe-stop-focus-technology-map.md)

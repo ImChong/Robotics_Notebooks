@@ -2,7 +2,7 @@
 type: formalization
 tags: [kinematics, math, lie-group, so3, se3, quaternion, embodied-ai, optimization]
 status: complete
-updated: 2026-11-21
+updated: 2026-12-11
 related:
   - ../overview/shenlan-embodied-ai-fundamentals-series.md
   - ../overview/modern-robotics-wechat-principles-series.md

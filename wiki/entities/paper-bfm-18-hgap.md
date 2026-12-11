@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, meta]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-11
 arxiv: "2312.02682"
 venue: "2024 · ICLR"
 code: https://github.com/facebookresearch/hgap
@@ -122,6 +122,14 @@ sequenceDiagram
     P-->>E: 解码未来动作并在人形环境下完成轨迹评估
 ```
 上述时序依据 `facebookresearch/hgap` 仓库 `scripts/train.py`、`scripts/trainprior.py` 与 `scripts/humanoid_plan.py`。
+
+## 与其他工作的对比
+
+| 对比维度 | H-GAP（本文，#18/41） | [CALM #19](./paper-bfm-19-calm.md)（潜技能空间） | [MoConVQ #20](./paper-bfm-20-moconvq.md)（离散 token） | [UniPhys #40](./paper-bfm-40-uniphys.md)（扩散联合规划控制） |
+|---|---|---|---|---|
+| **架构定位** | 先训练底层 prior / goal-conditioned 策略，再由上层 generalist planner（`humanoid_plan.py`）编排控制 | 把参考动作编码为可由高层指令驱动的连续潜技能向量 $z$ | 通过 VQ 离散化连续全身动作供上层按词表组织 | 将规划器与控制器统一在同一扩散生成框架内协同 |
+| **关注焦点** | BFM 进入系统后的分层调度与底层抗扰/泛化瓶颈 | 连续潜技能空间的可指挥性 | 离散动作词表与连续物理执行间的接口 | 分层边界与物理生成一致性 |
+| **实现入口** | `facebookresearch/hgap`（分 `train.py`、`trainprior.py`、`humanoid_plan.py`） | `NVlabs/CALM`（`calm_agent.py` + `hrl_conditioned_agent.py`） | TOG 2023 离散动作词表管线 | 扩散规划–控制一体化管线 |
 
 ## 关联页面
 

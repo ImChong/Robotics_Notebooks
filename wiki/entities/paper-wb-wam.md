@@ -12,7 +12,7 @@ tags:
   - unitree-g1
   - tsinghua
 status: complete
-updated: 2026-10-03
+updated: 2026-12-11
 arxiv: "2609.34199"
 related:
   - ../concepts/world-action-models.md
@@ -26,7 +26,9 @@ related:
   - ../methods/generative-world-models.md
 sources:
   - ../../sources/papers/wb_wam_arxiv_2609_34199.md
+  - ../../sources/papers/wb_wam_reading_arxiv_2609_34199_fq0928.md
   - ../../sources/sites/wb-wam-github-io.md
+original: ../../sources/papers/wb_wam_arxiv_2609_34199.md
 summary: "WB-WAM（arXiv:2609.34199，清华 IIIS 等）：72-D 身–手物理动作注入 video WAM 预训练；1880.2 h 异构 → PICO mid-training → SONIC 真机适配；HumanoidArena 81.9%、真机五任务 84.0%；代码待发布。"
 ---
 

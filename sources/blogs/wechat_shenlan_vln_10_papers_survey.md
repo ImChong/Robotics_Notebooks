@@ -9,6 +9,8 @@
 - **发表日期：** 2026-06-20
 - **入库日期：** 2026-06-20
 - **抓取方式：** [Agent Reach](https://github.com/Panniantong/Agent-Reach) v1.5.0（`pip install -e` + `agent-reach install --channels=wechat`）；微信正文经 `~/.agent-reach/tools/wechat-article-for-ai`（Camoufox）；正文约 0.89 万字 / 19 图；Jina Reader 对 `mp.weixin.qq.com` 返回 CAPTCHA，未采用
+- **核对范围：** 2026-12-11 通读 `sources/raw/盘点 _ VLN 领域最具影响力的 10 项代表性研究/` 下 Camoufox 抓取全文（274 行，覆盖 01 数据集与仿真平台 3 篇 + 02 算法框架 7 篇及三阶段演进）；各论文一手公式与详细消融另见 `wiki/entities/paper-vln-*.md`。
+- **通读：** 已完成
 - **关联姊妹篇：** [VLN 四范式新手复现](wechat_shenlan_vln_repro_four_paradigms_2026.md)、[10 年 VLN 三大技术拐点](https://mp.weixin.qq.com/s?__biz=MzkwMDcyNDUzMQ==&mid=2247486817&idx=1&sn=39e5ea88bb60739f01c6ae02bbedafed)（文内推荐区外链，未单独 ingest）
 - **一句话说明：** 按 **两组入口**（01 数据集与仿真平台、02 算法框架）串读 VLN 领域 2018–2024 最具代表性的 10 项工作；核心判断：从 R2R 离散导航图到 NaVid 单目 RGB 视频流端到端决策，贯穿 **逐步剥离显式辅助信号（导航图、深度、里程计）** 的「减负」演进线。
 

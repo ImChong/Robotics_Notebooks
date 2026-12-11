@@ -27,7 +27,7 @@ summary: "具身智能小站 2026-09-21 十篇盘点：并行 VLM 奖励、跨�
 
 > **本页定位**：为 [具身智能小站 · 10 篇盘点](https://mp.weixin.qq.com/s/OCz5OShnrRSeSNb8dcmXDg)（2026-09-21）提供按阅读优先级组织的索引。
 
-## 一句话观点
+## 一句话定义（观点）
 
 **接触丰富操控在仿真里失真，往往不只是「看得不够」——奖励标注吞吐、跨形态几何表征、碰撞几何与接触求解器、以及 sim-to-real 闭环评测需一起读。**
 
@@ -40,7 +40,9 @@ summary: "具身智能小站 2026-09-21 十篇盘点：并行 VLM 奖励、跨�
 | RL | Reinforcement Learning | 强化学习 |
 | Sim2Real | Simulation to Real | 仿真到真机迁移 |
 
-## 阅读档位
+## 为什么重要与阅读档位
+
+- 将离散的 10 篇仿真与接触操作论文按「奖励吞吐（深读 RAPID）→ 跨形态/求解（跟进 GALA / CRISP）→ 世界模型与闭环迁移（扫读）」分级索引，避免只看渲染观感而忽略求解与对齐问题。
 
 1. **深读：** [RAPID](../entities/paper-rapid-vlm-rl.md)
 2. **跟进：** [GALA](../entities/paper-gala.md)、[CRISP](../entities/paper-crisp.md)
@@ -61,7 +63,7 @@ summary: "具身智能小站 2026-09-21 十篇盘点：并行 VLM 奖励、跨�
 | 09 | Compositional CL WM Benchmark | **待发布** | [paper-wm-compositional-cl-benchmark](../entities/paper-wm-compositional-cl-benchmark.md) |
 | 10 | Sim2Real Chunk VLA Pipeline | **已开源** | [paper-sim2real-chunk-vla-pipeline](../entities/paper-sim2real-chunk-vla-pipeline.md) |
 
-## 架构与路线图
+## 核心原理与路线架构图
 
 ```mermaid
 flowchart TD
@@ -71,6 +73,15 @@ flowchart TD
     Skim --> Sub1["世界模型与表征: SeeQ / SkelWAM / PARTS / CARF / Compositional CL WM Benchmark"]
     Skim --> Sub2["VLA 与真机迁移: PSR-VLA / Sim2Real Chunk VLA Pipeline"]
 ```
+
+## 工程实践
+
+- **按开源进度先跑已开源栈：** 10 篇中仅 RAPID、CRISP 与 Sim2Real Chunk VLA Pipeline 已开源，其余 7 篇处于待发布状态；仿真调试与奖励标注验证建议先从 RAPID 与 CRISP 入手。
+- **区分表示偏差与物理求解偏差：** 排查仿真真机落差时应同时审计世界模型表征（SeeQ/SkelWAM/CARF）和动作块时序衔接。
+
+## 局限与边界
+
+- **索引定位：** 本地图梳理自 2026-09-21 公众号 10 篇盘点索引，各篇实验数值与完整推导见独立 `paper-*` 实体页；来源侧未留存公众号全文原文归档。
 
 ## 关联页面
 
@@ -82,3 +93,9 @@ flowchart TD
 ## 参考来源
 
 - [wechat_embodied_station_contact_rich_sim_10_papers_2026-09-21.md](../../sources/blogs/wechat_embodied_station_contact_rich_sim_10_papers_2026-09-21.md)
+
+## 推荐继续阅读
+
+- [RAPID](../entities/paper-rapid-vlm-rl.md)
+- [CRISP](../entities/paper-crisp.md)
+- [Sim2Real Chunk VLA Pipeline](../entities/paper-sim2real-chunk-vla-pipeline.md)

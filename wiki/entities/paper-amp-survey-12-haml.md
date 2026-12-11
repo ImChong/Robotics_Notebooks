@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, amp, multi-skill, policy-distillation, conditional-gan, sdu, unitree-g1]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-11
 venue: MDPI Actuators 2026
 doi: "10.3390/act15040212"
 summary: "HAML（MDPI 2026）两阶段：条件对抗多技能 teacher（错配 transition–label 防条件坍缩）→ 历史本体蒸馏 student，G1 单策略覆盖走舞挥手等技能切换。"
@@ -128,6 +128,15 @@ flowchart TB
 - **仿真：** 技能覆盖率、转移覆盖率、运动真实感 vs 非条件 AMP 基线。
 - **真机 G1：** 100 Hz；延迟 15–25 ms；多技能切换视频（项目页）。
 - **消融：** 去掉错配或 condition-aware loss，条件坍缩加剧（论文讨论）。
+
+## 与其他工作的对比
+
+| 对比维度 | HAML（本文，MDPI *Actuators* 2026） | 非条件 AMP 基线（论文对照） | [MoRE #08](./paper-amp-survey-08-more.md) / [SD-AMP #10](./paper-unified-walk-run-recovery-sdamp.md) | [AHC #11](./paper-adaptive-humanoid-control.md) |
+|---|---|---|---|---|
+| **多技能实现架构** | **单个条件判别器** + 错配样本 + condition-aware loss | 单一非条件判别器，易出现 conditional collapse | **多个判别器**单阶段分工 / 门控 | 起身 + 行走专精策略蒸馏 + 地形微调 |
+| **部署训练流水线** | 两阶段（特权 Teacher → 堆叠历史本体 Student） | 单阶段（真机常依赖全局速度估计） | 单阶段多判别器联合训练 | 专精技能蒸馏后迁移适应 |
+| **技能切换控制** | clip 级粗粒度 one-hot 标签显式条件切换 | 缺乏显式技能 ID 绑定，易「像人但不听令」 | 按步态命令或任务模式路由判别器 | 聚焦起身与行走衔接而非大规模多技能库 |
+| **实机表现** | Unitree G1 100 Hz 闭环，延迟 15–25 ms | 条件响应与转移覆盖率低于 HAML | 面向复杂步态/恢复切换 | 面向起身与地形适应 |
 
 ## 关联页面
 

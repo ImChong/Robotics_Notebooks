@@ -17,7 +17,7 @@ tags:
   - sim2real
   - asynchronous-control
 status: complete
-updated: 2026-12-10
+updated: 2026-12-11
 arxiv: "2606.30362"
 venue: "CoRL 2026 (arXiv:2606.30362v3)"
 code: "https://github.com/zjwzcx/ReactiveBFM"
@@ -111,7 +111,7 @@ flowchart TB
 
 ### 2）闭环系统：异步重规划与真机部署
 
-- **异步触发**：未执行参考帧 $< N_{buf}=10$ 时，后台线程用最新 proprioception 非阻塞重规划；控制器进程 **实时 CPU 优先级**，保证 50 Hz 环不被规划抢占。
+- **异步触发**：未执行参考帧 $< N_{buf}=10$ 时，后台线程用当前一帧 proprioception 非阻塞重规划；控制器进程 **实时 CPU 优先级**，保证 50 Hz 环不被规划抢占。
 - **Trajectory chunking**：对重叠异步预测做 **时间集成**（位置/旋转混合），消除重规划边界抖动。
 - **零样本移动目标**：训练仅静态到达；推理每步将当前根姿态设为原点、目标变换到 **egocentric 坐标**，把动态跟踪分解为静态到达子序列，同时靠 AR prefix 保留动量。**10 次真机试验 90% 成功**，连续 **>40 s**。
 - **硬件**：Unitree G1 + 板载外 **RTX 4090**；移动目标由 **HTC Vive Ultimate Tracker** Wi-Fi 广播全局位姿。

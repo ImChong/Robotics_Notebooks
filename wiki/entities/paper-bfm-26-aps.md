@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, berkeley]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-11
 arxiv: "2108.13956"
 venue: "2021 · ICML"
 code: https://github.com/rll-research/url_benchmark
@@ -117,6 +117,14 @@ sequenceDiagram
     R-->>F: 在指定环境步预算内输出评测得分
 ```
 上述时序依据 `rll-research/url_benchmark` 官方仓库 `pretrain.py`、`finetune.py` 与 `agent/aps.py`。
+
+## 与其他工作的对比
+
+| 对比维度 | APS（本文，ICML 2021） | [Proto-RL #27](./paper-bfm-27-proto-rl.md) | [RE3 #28](./paper-bfm-28-re3.md) / [RND #29](./paper-bfm-29-rnd.md) | [Learning One Representation #05](./paper-bfm-05-learning-one-representation.md)（FB） |
+|---|---|---|---|---|
+| **内在奖励与表示机制** | **后继特征（SF）+ 互信息与粒子熵最大化**，无监督预训练任务无关技能嵌入 $z$ | 自监督原型聚类 + kNN 粒子熵最大化视觉表征 | 随机固定编码器 kNN 状态熵（RE3）或预测误差（RND） | Forward–Backward 有限秩分解后继测度 |
+| **下游任务适配方式** | 在下游用稀疏外部奖励回归最优任务向量 $w$（见 `finetune.py`） | 冻结预训练编码器与原型，加任务奖励做标准 RL | 用内在探索覆盖初始化策略后在下游微调 | 给定奖励零样本线性推断 $z=\mathbb{E}[B(s)r(s)]$ |
+| **在 BFM 谱系中的定位** | **03 Intrinsic reward 预训练**：连接无监督探索与后继特征（对比 VISR、APT 等） | 侧重像素级原型视觉表征预训练 | 侧重纯状态空间覆盖探索 | **01 FB 表征**：直接面向多任务零样本策略组合 |
 
 ## 关联页面
 

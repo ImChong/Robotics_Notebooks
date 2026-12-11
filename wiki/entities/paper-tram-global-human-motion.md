@@ -11,7 +11,7 @@ tags:
 - motion-control
 - upenn
 status: complete
-updated: 2026-10-06
+updated: 2026-12-11
 arxiv: '2403.17346'
 code: https://github.com/yufu-wang/tram
 related:
@@ -26,6 +26,7 @@ sources:
 - ../../sources/papers/motion_cerebellum_survey_17_tram.md
 - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md
 - ../../sources/papers/motion_cerebellum_64_catalog.md
+original: ../../sources/blogs/humanoid_motion_intelligence_day1_data_retargeting_2026_10_02.md
 summary: TRAM 先在动态人体视频中恢复公制尺度相机轨迹，再用 VIMO 重建人体局部运动，组合得到世界坐标人体轨迹。
 project_id: tram-global-human-motion
 venue: curated
@@ -53,7 +54,7 @@ venue: curated
 
 移动相机视频中，画面里的人体位移可能来自人或相机。没有世界尺度和相机轨迹，下游机器人重定向会误用根部速度和方向。
 
-## 方法
+## 核心原理与方法
 
 第一阶段使用双重掩码增强 DROID-SLAM，抑制动态人体对背景几何估计的污染，并将相对场景深度与公制深度预测对齐；第二阶段由 VIMO 估计相机系人体姿态，组合公制相机位姿得到世界系运动。
 

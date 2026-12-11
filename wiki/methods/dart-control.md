@@ -2,7 +2,7 @@
 type: method
 tags: [human-motion, text-to-motion, diffusion, autoregressive, spatial-control, smpl-x, real-time, eth-zurich]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-11
 related:
   - ./diffusion-motion-generation.md
   - ./hy-motion-1.md

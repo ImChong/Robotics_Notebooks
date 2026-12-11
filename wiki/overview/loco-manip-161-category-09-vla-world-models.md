@@ -2,7 +2,7 @@
 type: overview
 tags: [loco-manipulation, humanoid, category-hub, survey]
 status: complete
-updated: 2026-11-14
+updated: 2026-12-11
 original:
   - ../../sources/blogs/wechat_humanoid_loco_manip_161_survey_reading_hub161.md
   - ../../sources/papers/gr00t_n1_arxiv_2503_14734.md

@@ -19,7 +19,7 @@ summary: "具身智能小站 2026-09-23 十二篇盘点：VLA 评测、协作数
 
 > **本页定位**：为 [具身智能小站 · 12 篇盘点](https://mp.weixin.qq.com/s/ZYnIkrJ-9H5KQw2z-AT0qQ)（2026-09-23）提供按问题组织的阅读坐标，并链接同期 [PixVerse R2](../entities/paper-pixverse-r2.md) ingest。
 
-## 一句话观点
+## 一句话定义（观点）
 
 **「协作数据贵」与「世界模型是否可信」是同一部署问题的两面：前者问数据从哪来，后者问预测能否支撑决策——本期 12 篇分别给出评测协议、虚拟协作采集、三视角一致性基准与重建到仿真路径。**
 
@@ -32,9 +32,9 @@ summary: "具身智能小站 2026-09-23 十二篇盘点：VLA 评测、协作数
 | EAIS | Execution-Aligned Interaction Sampling | MATE 交互关键片段采样 |
 | 3DGS | 3D Gaussian Splatting | 高斯溅射场景重建 |
 
-## 为什么单独做这张地图
+## 为什么重要（单独做这张地图）
 
-- 一次列出 12 篇跨度大的工作；需要横切面索引。
+- 一次列出 12 篇跨度大的工作；需要按「评测与数据—策略与操作—世界模型与仿真—安全与多机」组织的横切面索引。
 - **12/12 独立节点**：本批全部新建；**0 重复 arXiv**。
 
 ## 流程总览
@@ -107,6 +107,15 @@ flowchart TB
 | 模型 | 节点 | 开源 |
 |------|------|------|
 | PixVerse R2 | [paper-pixverse-r2](../entities/paper-pixverse-r2.md) | 模型未开源 |
+
+## 工程实践
+
+- **优先核对开源状态与数据可用性：** 12 篇中 IndustrialVLA-Bench、MachEmbodied-U0、TriWorldBench、Silent Sabotage、ϕ-RIE、Situation-Aware Dual Cobots 已开源，其余部分处于待发布或未开源状态；涉及 PixVerse R2 仅可用于评估接口与实时交互特性，闭源模型权重尚未开放。
+- **协作与安全并重：** 多人/双机协作任务（MATE、Situation-Aware Dual Cobots）与隐蔽攻击审计（Silent Sabotage）应联合评测，不宜仅看单臂成功率。
+
+## 局限与边界
+
+- **索引定位与来源范围：** 本页是 2026-09-23 公众号 12 篇盘点 + PixVerse R2 的导航视图，具体算法机制与实验数值以各独立实体页和对应 arXiv 原文为准；原始抓取归档为 `WebFetch` 索引摘要，未保存公众号长文全文。
 
 ## 关联页面
 

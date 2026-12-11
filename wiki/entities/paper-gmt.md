@@ -41,6 +41,7 @@ sources:
   - ../../sources/papers/humanoid_loco_manip_161_catalog.md
   - ../../sources/papers/humanoid_pnb_general-motion-tracking-for-humanoid-whole-body.md
   - ../../sources/papers/humanoid_pnb_gmt-general-motion-tracking-for-humanoid-whole-b.md
+original: ../../sources/papers/gmt_arxiv_2506_14770.md
 summary: "GMT（UCSD×SFU，arXiv:2506.14770）：Adaptive Sampling + Motion MoE 训练单一统一全身跟踪策略，AMASS+LAFAN1 策展 8925 clips；IsaacGym 教师–学生后部署 Unitree G1；官方仓部分开源（MuJoCo sim2sim + pretrained）。"
 ---
 

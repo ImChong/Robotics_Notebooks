@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, cmu, eth]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-11
 arxiv: "2504.12540"
 venue: "2024 · arXiv"
 summary: "planner 与 controller 在扩散框架内协同；BFM 成熟后的分层边界问题。"
@@ -112,6 +112,14 @@ flowchart TD
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
+
+## 与其他工作的对比
+
+| 对比维度 | UniPhys（本文，arXiv:2504.12540） | [CloSD #39](./paper-bfm-39-closd.md) | [H-GAP #18](./paper-bfm-18-hgap.md) / [LeVerb #36](./paper-bfm-36-leverb.md) | [UniHSI #41](./paper-bfm-41-unihsi.md) |
+|---|---|---|---|---|
+| **分层边界设计** | 让 **planner 与 controller 在同一扩散框架内协同**，淡化两段硬切分 | 扩散模型作上层运动生成，物理仿真控制器作底层闭环校正 | 显式两层：上层规划器/语言模型下发子目标或潜指令，底层 BFM 执行 | 以上层 contact chain 提示驱动底层全身交互控制 |
+| **控制生成机制** | 统一生成式扩散采样同时受任务与物理动力学约束 | 扩散轨迹与 RL 物理跟踪器交替闭环 | 上层与底层各自独立训练或冻结协同 | 按接触链序列推进物理交互阶段 |
+| **共有瓶颈** | 在复杂接触下仍受底层物理跟踪与动力学一致性约束 | 同左 | 瓶颈常落在底层策略抗扰鲁棒性与接口频率匹配 | 受制于底层接触执行鲁棒性 |
 
 ## 关联页面
 

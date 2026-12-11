@@ -10,7 +10,7 @@ tags:
   - navsim
   - hust
 status: complete
-updated: 2026-11-28
+updated: 2026-12-11
 venue: "CVPR 2025"
 arxiv: "2411.15139"
 code: https://github.com/hustvl/DiffusionDrive

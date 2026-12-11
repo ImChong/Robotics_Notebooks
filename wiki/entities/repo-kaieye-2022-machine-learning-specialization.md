@@ -2,7 +2,7 @@
 type: entity
 status: complete
 project_id: repo-kaieye-2022-machine-learning-specialization
-updated: '2026-12-10'
+updated: 2026-12-11
 tags:
 - repo
 - github
@@ -61,7 +61,7 @@ flowchart LR
 
 ## 工程实践
 
-- **分清第三方归档与官方发布**：本仓库由学习者社区维护，并非 Coursera 或 DeepLearning.AI 官方仓库；核对课程勘误或最新实验环境时应以课程官方平台说明为准。
+- **分清第三方归档与官方发布**：本仓库由学习者社区维护，并非 Coursera 或 DeepLearning.AI 官方仓库；核对课程勘误或当前在线实验环境时应以课程官方平台说明为准。
 - **Python 历史版本兼容**：README 注明官方原环境使用 Python 3.7.6，且 `requirements.txt` 固定了较早的包版本范围（如 `jupyterlab>=2.1.1`、`scikit-learn>=0.22.2.post1`），在现代 Python 环境中直接全量安装可能产生冲突，建议仅按需安装单节 Notebook 所需依赖。
 - **版权与许可核查**：仓库未设根目录 `LICENSE` 文件，其中包含课程官方课件与测验内容，仅供个人学习参考，不得未经授权用于商业分发。
 

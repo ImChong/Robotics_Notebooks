@@ -9,7 +9,9 @@
 - **机构：** IIIS, Tsinghua University；Xiong'an Institute of Artificial Intelligence；The University of Melbourne
 - **作者：** Chuan Qin*、Shaoting Zhu*、Siyuan Luo、Siqiao Huang、Hongyu Zhao、Hang Zhao†（* 共一；† 通讯）
 - **代码：** 截至 **2026-09-30** 项目页 **GitHub / Hugging Face 按钮为 disabled**，无公开 URL
-- **入库日期：** 2026-09-30
+- **入库日期：** 2026-09-30；2026-12-11（原文 PDF 复核）
+- **核对范围：** 结合 [`wb_wam_reading_arxiv_2609_34199_fq0928.md`](./wb_wam_reading_arxiv_2609_34199_fq0928.md) 与 2026-12-11 arXiv:2609.34199 PDF 核对（摘要、§I–§III 72-D 共享动作空间与 MoT 双专家、§IV WB-Datasets、§V HumanoidArena/真机/PICO 数据效率与 §V-B SONIC 50 Hz 部署参数、§VI 结论局限）
+- **通读：** 已完成
 - **一句话说明：** 在生成式视频预训练中注入 **72-D 全身物理动作监督**（body / root / 双手），三阶段 **异构 1880.2 h → PICO 22 h 对齐 mid-training → 3.37 h 真机 post-training**；HumanoidArena **81.9%**，五任务真机均值 **84.0%**；PICO 对齐 mid-training 可用 **30 ep/任务** 机器人数据逼近 **100 ep** 直接适配（**73.8% vs 65.0%**）。
 
 ## 核心摘录（MVP）

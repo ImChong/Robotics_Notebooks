@@ -8,7 +8,7 @@ tags:
   - evaluation
   - taxonomy
 status: complete
-updated: 2026-11-14
+updated: 2026-12-11
 related:
   - ../concepts/video-as-simulation.md
   - ../concepts/kinematic-vs-dynamic-feasibility.md
@@ -39,6 +39,7 @@ related:
   - ../methods/dwm.md
 sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_world_model_physics_fidelity.md
+original: ../../sources/blogs/wechat_embodied_ai_lab_world_model_physics_fidelity.md
 summary: "按「动作执行后模型用什么记录世界变化」读机器人世界模型：潜变量 / 未来视频 / 持续状态 / 动作–世界分解 / 几何·触觉·物理混合 / 评测诊断；并给出动作敏感性、动力学敏感性、可执行性、策略相关性四类测试优先序。"
 ---
 

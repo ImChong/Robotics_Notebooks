@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, amp, motion-prior, generative-prior, cvae, locomotion, zju, sim2real]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-11
 arxiv: "2503.09015"
 venue: arXiv
 summary: "GMP（arXiv:2503.09015）用冻结 CVAE 在线合成全身参考轨迹，以关节/关键点稠密 guidance reward 指导 PPO，相对 AMP 标量风格分提供更细粒度自然走跑监督。"
@@ -124,6 +124,15 @@ flowchart TB
 - **分布指标：** JFID/KFID、JDTW/KDTW、MELV 相对 SaW、PBRS、HumanMimic、+AMP 全面更优。
 - **消融：** 去掉 guidance 或先验退化明显；与 AMP 标量项组合未必优于纯 GMP guidance（论文讨论）。
 - **真机：** 项目页展示自然走跑 sim2real。
+
+## 与其他工作的对比
+
+| 对比维度 | GMP（本文，arXiv:2503.09015） | [AMP #01](./paper-amp-survey-01-amp.md)（对抗先验） | DeepMimic（固定 clip 跟踪） | SaW / PBRS / HumanMimic（论文对照基线） |
+|---|---|---|---|---|
+| **自然性信号来源** | 离线冻结 CVAE 生成参考 + 逐帧 $r_{\mathrm{dof}}+r_{\mathrm{keypos}}$ 稠密 guidance | 在线共训判别器给出标量风格分 | 索引固定 MoCap clip 逐帧追踪 | 启发式奖励或风格/对称正则 |
+| **训练稳定性** | 先验离线训练、RL 期冻结，避免对抗共训振荡 | 策略–判别器交替更新，调参敏感 | 需显式相位对齐与参考选择 | 易在高速/过渡处出现步态退化 |
+| **量化表现（NAVIAI）** | JFID **0.931**；JFID/KFID、JDTW/KDTW、MELV 全面更优 | PBRS+AMP JFID **2.088** | 随速度命令变化需切换参考文件 | 分布距离与运动自然度指标均劣于 GMP |
+| **核心风险** | 自然性上限受限于离线 CVAE 质量，分布外命令可能漂移 | 单一全局判别器对多速度段折中 | 泛化到未见速度组合受限 | 依赖大量手工奖励调参 |
 
 ## 关联页面
 
