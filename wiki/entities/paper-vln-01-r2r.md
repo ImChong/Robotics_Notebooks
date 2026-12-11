@@ -100,6 +100,10 @@ flowchart TD
 
 - 基于 Matterport3D Simulator 离散导航图进行全景观察与 6 动作空间（左/右/上/下/前进/停止）评估，常用 teacher-forcing / student-forcing 训练逐步交叉熵。
 
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:1711.07280 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
+
 ## 局限与风险：常见误区
 
 1. VLN benchmark 提升不等于真机部署；连续环境 (VLN-CE) 与离散图设定不可直接混比。

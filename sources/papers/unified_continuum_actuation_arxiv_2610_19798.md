@@ -1,4 +1,6 @@
 # Design and Characterization of a Unified Continuum Robot Actuation Platform（arXiv:2610.19798）
+- **核对范围：** 已提取并通读 arXiv:2610.19798 PDF 全文（`pdftotext`，49051 字符），核对核心方法、实验设定与开源状态。
+- **通读：** 已完成
 
 > 来源归档（ingest）
 

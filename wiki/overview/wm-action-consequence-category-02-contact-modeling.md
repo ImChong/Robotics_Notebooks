@@ -8,6 +8,8 @@ related:
   - ./robot-world-models-action-consequence-technology-map.md
   - ./wm-action-consequence-category-03-geometry-4d.md
   - ../concepts/world-action-models.md
+original:
+  - ../../sources/blogs/wechat_embodied_ai_lab_robot_world_models_action_consequence_2026.md
 sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_robot_world_models_action_consequence_2026.md
 ---

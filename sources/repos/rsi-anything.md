@@ -1,4 +1,6 @@
 # Gen-Verse/RSI-Anything
+- **核对范围：** 已克隆并核查 `Gen-Verse/RSI-Anything`（commit `8ba44cd`，573 文件 / 171 代码文件），读取 `README.md` 与主要代码入口。
+- **通读：** 已完成
 
 > 来源归档（官方代码仓）
 

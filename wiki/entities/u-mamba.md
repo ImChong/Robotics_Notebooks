@@ -13,6 +13,8 @@ related:
   - ../concepts/state-space-model-ssm.md
   - ../comparisons/rnn-cnn-transformer-mamba.md
   - ../entities/transformer-cv-curriculum.md
+original:
+  - ../../sources/papers/u_mamba_arxiv_2401_04722.md
 sources:
   - ../../sources/courses/transformer_cv_applications_syllabus.md
 ---
@@ -54,6 +56,10 @@ flowchart LR
 | 复现 | 跟随官方仓库与扫描核版本 |
 | 对照 | 同 FLOPs 对比 DeiT/Swín/SegFormer |
 | 作业 | 医学线关注 U-Mamba / [SegMamba](./paper-segmamba.md) 与 BraTS 协议 |
+
+### 源码运行时序图
+
+**不适用**：本页为课程大纲医学分割模型整理；arXiv:2401.04722 所列第三方汇总页不包含可运行官方源码。
 
 ## 局限与风险
 

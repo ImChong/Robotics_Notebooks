@@ -1,4 +1,6 @@
 # MemER: Scaling Up Memory for Robotic Control via Experience Retrieval（arXiv:2510.20328）
+- **核对范围：** 已提取并通读 arXiv:2510.20328 PDF 全文（`pdftotext`，70801 字符），核对核心方法、实验设定及开源/代码状态。
+- **通读：** 已完成
 
 > 来源归档（paper）
 

@@ -9,7 +9,7 @@ tags:
   - lora
   - hku
 status: complete
-updated: 2026-10-22
+updated: 2026-12-11
 project_id: yoco
 arxiv: "2610.11657"
 project: https://franklin-zhang0.github.io/YOCO
@@ -18,6 +18,8 @@ related:
   - ../tasks/teleoperation.md
   - ../concepts/motion-retargeting.md
   - ./paper-adadex.md
+original:
+  - ../../sources/papers/yoco_arxiv_2610_11657.md
 sources:
   - ../../sources/papers/yoco_arxiv_2610_11657.md
 summary: "YOCO（CoRL 2026，香港大学）：用 K=4 对样本经 HyperNet 预测冻结 MANO 的 LoRA 式更新，免微调地校准动捕手套与无标记手部追踪的个体偏差，并提升灵巧遥操作成功率。"
@@ -72,7 +74,7 @@ flowchart TD
 
 图依据：论文 §3.1-3.4、§4.1-4.2 / Fig.2
 
-## 方法与机制
+## 核心机制与方法
 
 - **输入：** K = 4 组成对的原始手部姿态与目标姿态。
 - **HyperNet：** 以样本为条件，预测对冻结 MANO 估计器的 LoRA 式更新。
@@ -101,6 +103,25 @@ flowchart TD
 
 - 代码与模型：项目页列出 GitHub 与 Hugging Face 合集；本次未访问。
 - 复现需要：MANO 估计器、InterHand2.6M 训练数据与真实手套采集数据。
+
+### 源码运行时序图
+
+对应官方仓库 [`Franklin-Zhang0/YOCO@bb0e893`](https://github.com/Franklin-Zhang0/YOCO/tree/bb0e893)（包含 VR 采数节点 `calibration_net/data_collection/vr_collect/{input_node,robot_node,playback_node}.py`、校准网络训练 `calibration_net/policy/train.py` 与在线遥操作节点 `calibration_net/teleop/retarget_node.py`）。以下按核对脚本展示三阶段流程：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor VR as VR / 动捕手部输入
+    participant Collect as "vr_collect/{input_node,robot_node}.py"
+    participant Train as "calibration_net/policy/train.py (Trainer)"
+    participant Retarget as "teleop/retarget_node.py & policy/inferencer.py"
+
+    VR->>Collect: 采集一次标定/示教序列与正运动学真实指尖位置 (generate_fk_ds.py)
+    Collect-->>Train: 合并为 HDF5 标定数据集
+    Train->>Train: 训练用户专属人手运动学矫正网络并导出权重
+    VR->>Retarget: 在线遥操作输入原始动捕关节点
+    Retarget->>Retarget: 调用 Inferencer 一次校准映射至灵巧手关节指令并下发
+```
 
 ## 局限与风险
 

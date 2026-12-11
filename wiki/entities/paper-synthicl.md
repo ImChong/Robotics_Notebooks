@@ -8,7 +8,7 @@ tags:
   - sim2real
   - imperial-college
 status: complete
-updated: 2026-11-12
+updated: 2026-12-11
 arxiv: "2606.08154"
 code: https://github.com/sNiper-Qian/synthicl
 original: ../../sources/papers/synthicl_arxiv_2606_08154.md
@@ -94,6 +94,26 @@ flowchart LR
 - 不要冻结改成 LoRA 微调 DINOv3：仿真平均掉到 20.7%（附录 H，Table 5b）；作者推测与三个视角共享同一编码器有关（作者推测）。
 - 时间集成对精度类真机任务有帮助：Cube in Shape Sorter 15/20 对直接执行的 11 至 13/20（附录 H，Table 5c，单任务）。
 - 摄像头布局：外部两路需大致前视与侧视；仿真侧加了右侧相机（附录 C）。
+
+### 源码运行时序图
+
+对应官方仓库 [`sNiper-Qian/synthicl@6136306`](https://github.com/sNiper-Qian/synthicl/tree/6136306)（主训练脚本 `scripts/train.py` 与配置模块 `icil/config/trainer_config.py`）。以下按核对入口展示上下文模仿学习策略训练流程：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as 用户
+    participant CLI as "scripts/train.py"
+    participant Cfg as "icil/config/trainer_config.py"
+    participant Enc as "icil/common/dino.py & resnet_film.py"
+
+    Dev->>CLI: 传入训练参数与合成示教数据路径
+    CLI->>Cfg: 解析 TrainerConfig 与策略超参数
+    loop 训练迭代步
+        CLI->>Enc: 编码上下文示教视觉观测 (DINO / ResNet-FiLM) 并融合任务条件
+        Enc-->>CLI: 前向预测目标动作轨迹并反传监督损失
+    end
+```
 
 ## 实验结果摘要
 

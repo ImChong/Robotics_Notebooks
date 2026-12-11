@@ -3,7 +3,7 @@ type: entity
 tags: [software, 3d-printing, slicer, gcode, manufacturing, open-source, ultimaker-cura, ultimaker]
 institutions: [ultimaker]
 status: complete
-updated: 2026-10-15
+updated: 2026-12-11
 project_id: ultimaker-cura
 project: https://github.com/Ultimaker/Cura
 code: https://github.com/Ultimaker/Cura
@@ -12,6 +12,8 @@ related:
   - ./openscad.md
   - ./freecad.md
   - ../concepts/humanoid-topology-optimization-toolchain.md
+original:
+  - ../../sources/repos/ultimaker-cura.md
 sources:
   - ../../sources/repos/ultimaker-cura.md
 ---
@@ -19,6 +21,10 @@ sources:
 # Ultimaker Cura（3D 打印切片软件）
 
 **一句话定义**：Ultimaker Cura 是开源桌面切片软件，将三维模型按指定打印机、材料和参数规划为逐层打印路径，并输出 G-code。
+
+## 一句话定义
+
+**开源桌面 3D 打印切片桌面应用，将三维网格模型解析并经切片后端引擎生成可打印 G-code。**
 
 ## 英文缩写速查
 
@@ -61,6 +67,26 @@ flowchart TB
 | 导出与打印 | 保存 G-code，确认目标打印机与固件兼容 | 错机型或错误后处理可能造成打印失败或设备异常 |
 
 社区配置文件是可复用的参数起点，实际结果仍受打印机状态、喷嘴、材料批次、环境与参数影响；开始正式打印前应检查切片预览，并用小样验证关键尺寸与材料设置。使用第三方模型或配置文件时，先核实其许可、来源和适用设备。
+
+### 源码运行时序图
+
+对应官方桌面应用仓 [`Ultimaker/Cura@a1f991b`](https://github.com/Ultimaker/Cura/tree/a1f991b)（启动入口 `cura_app.py`、`cura/CuraApplication.py`、插件 API `cura/API/__init__.py` 及后端切片进程通信）。以下按核对 Python/Qt6 主应用展示启动到切片调用链：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User as 用户界面 (PyQt6 / QML)
+    participant Entry as "cura_app.py"
+    participant App as "cura/CuraApplication.py"
+    participant API as "cura/API/__init__.py (CuraAPI)"
+    participant Engine as "CuraEngine (C++ 切片后端)"
+
+    User->>Entry: 启动桌面进程并配置环境变量与 Qt6 SSL 上下文
+    Entry->>App: 实例化 CuraApplication，加载插件目录与 CuraAPI 单例
+    User->>App: 导入 STL/3MF 网格并调节工艺参数
+    App->>Engine: 通过本地 Socket/Protobuf 发送模型网格与切片配置文件
+    Engine-->>App: 流式返回分层路径与 G-code 预览数据
+```
 
 ## 局限与风险
 

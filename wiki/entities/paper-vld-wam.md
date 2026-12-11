@@ -7,7 +7,7 @@ project: https://robbyant-research.github.io/VLD-WAM/
 code: https://github.com/robbyant-research/VLD-WAM
 tags: [paper, robotics, manipulation, world-action-model, flow-matching]
 status: complete
-updated: 2026-12-08
+updated: 2026-12-11
 original:
   - ../../sources/papers/vld-wam.md
   - ../../sources/repos/robbyant-vld-wam.md
@@ -58,6 +58,8 @@ flowchart LR
 ## 工程实践：源码运行时序
 
 LIBERO 实现用 `evaluation/libero/model2libero_interface.py` 以动作块频率向 `evaluation/server/server.py` 请求；`model/vld_wam_ff.py` 计算当前教师特征及语义条件，`model/gr00t_dit/action_head.py` 在支持的评估配置下创建请求内 KV 缓存，迭代动作 token，返回归一化动作。客户端反归一化后的前 6 维是移动/旋转，夹爪通道不按相同 min-max 变换，环境逐步消费动作。
+
+### 源码运行时序图
 
 ```mermaid
 sequenceDiagram

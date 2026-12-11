@@ -5,7 +5,7 @@ project: https://www.langchain.com/blog/langsmith-fine-tuning
 code: https://github.com/langchain-ai/smithtune
 tags: [agent-engineering, langsmith, observability]
 status: complete
-updated: 2026-11-30
+updated: 2026-12-11
 summary: "把经过筛选的轨迹整理成监督示范，委托训练服务微调，再把回放评测上传 LangSmith。"
 sources:
   - ../../sources/blogs/langsmith-smithtune-official.md
@@ -49,6 +49,8 @@ flowchart LR
 源码 MIT。发布文的 IssueBench 子集为 Kimi K3 90 对微调后 96，仅是内部样本。先做隐私清理及数据切分，用独立留出任务评估端到端质量，再决定是否发布。
 
 以下时序按固定源码的 CLI 命令分支静态核对，厂商服务未执行。
+
+### 源码运行时序图
 
 ```mermaid
 sequenceDiagram

@@ -13,6 +13,8 @@ related:
   - ../overview/robot-world-models-training-loop-taxonomy.md
   - ../methods/generative-world-models.md
   - ../concepts/world-action-models.md
+original:
+  - ../../sources/papers/shenlan_wm_survey_01_tesseract.md
 sources:
   - ../../sources/papers/shenlan_wm_survey_01_tesseract.md
   - ../../sources/papers/shenlan_world_models_15_reference_catalog.md
@@ -82,6 +84,14 @@ flowchart TD
 
 首个开源通用 4D 机器人 WM：RGB+深度+法线视频与动作预测，跨域泛化优于 2D 视频 WM。
 
+## 工程实践
+
+- **部署与复用边界：** 该节点当前无可独立执行的官方源码入口；工程对照应结合原文公开协议、评测条件与关联组件核验。
+
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2504.20995 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
+
 ## 结论
 
 **TesserAct 的定位是「级联世界模型的 4D 开源起点」：把预测目标从 2D 视频扩到 RGB + 深度 + 法线，再交由动作预测解出控制，用几何维度换跨域泛化。**
@@ -90,8 +100,7 @@ flowchart TD
 - 级联架构的取舍是对称的：模块易拆易复用（工程友好），代价是 **误差沿各段传递**；这是路线 01 的共性，不是本工作独有的缺陷。
 - 本页为清单索引：出处（ICCV 2025）与文内引用可查，但 **量化 benchmark、消融与实机指标须回原文 PDF / 项目页**；复现前核对 License 与权重，引用量与下游控制增益之间没有简单线性关系。
 
-## 常见误区
-
+## 常见误区与局限
 1. 开源 WM 项目的引用量与 **控制一致性/下游任务增益** 无简单线性关系；复现前需核对 License 与权重。
 
 ## 实验与评测
@@ -99,7 +108,7 @@ flowchart TD
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 与其他页面的关系
+## 关联页面
 
 - 路线 hub：[world-models-route-01-cascade.md](../overview/world-models-route-01-cascade.md)
 - 总地图：[world-models-15-open-source-technology-map.md](../overview/world-models-15-open-source-technology-map.md)

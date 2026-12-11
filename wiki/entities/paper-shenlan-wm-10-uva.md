@@ -13,6 +13,8 @@ related:
   - ../overview/robot-world-models-training-loop-taxonomy.md
   - ../methods/generative-world-models.md
   - ../concepts/world-action-models.md
+original:
+  - ../../sources/papers/shenlan_wm_survey_10_uva.md
 sources:
   - ../../sources/papers/shenlan_wm_survey_10_uva.md
   - ../../sources/papers/shenlan_world_models_15_reference_catalog.md
@@ -76,6 +78,14 @@ flowchart TD
 
 视频生成与实时策略推理同一模型；联合潜表示与解耦解码。
 
+## 工程实践
+
+- **部署与复用边界：** 该节点当前无可独立执行的官方源码入口；工程对照应结合原文公开协议、评测条件与关联组件核验。
+
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2503.00200 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
+
 ## 结论
 
 **UVA 是路线 02 联合架构的代表：不再让视频预测与动作解码各管一段，而是在同一模型里学联合潜表示、再解耦解码，从而同时要生成质量与实时策略推理。**
@@ -84,8 +94,7 @@ flowchart TD
 - 适用边界是端到端 VLA / 操控闭环；把它单当视频生成模型或单当策略网络评估，都会低估或误判其设计意图。
 - 本页为清单索引（RSS 2025，arXiv:2503.00200）：**量化 benchmark 与实机指标以原文 / 项目页为准**，引用量高不等于下游增益大，复现前需核对 License 与权重。
 
-## 常见误区
-
+## 常见误区与局限
 1. 开源 WM 项目的引用量与 **控制一致性/下游任务增益** 无简单线性关系；复现前需核对 License 与权重。
 
 ## 实验与评测

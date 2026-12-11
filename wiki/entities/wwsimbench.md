@@ -10,6 +10,8 @@ related:
   - ../entities/robodojo.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
   - ../tasks/manipulation.md
+original:
+  - ../../sources/datasets/wwsimbench.md
 sources:
   - ../../sources/datasets/wwsimbench.md
   - ../../sources/sites/wuwen-ai-platform.md
@@ -71,6 +73,10 @@ flowchart LR
 | **复现路径** | `huggingface-cli download Wuwen-AI/WWSimBench` → 挂载 `objects/`、`scenes/` → 定义 episode 初始位姿与成功条件 |
 | **与 EmbodiedGenData** | 同属 **sim-ready 环境资产**；EmbodiedGen 偏 **生成管线 + URDF/MJCF 索引**，WWSimBench 偏 **WWBench 命名场景与线缆/铰链专项** |
 | **源码运行时序图** | **不适用** — 无官方可运行训练/评测代码仓 |
+
+### 源码运行时序图
+
+**不适用**：WWSimBench 仅发布数据集页面，无官方可运行训练或评测代码仓库。
 
 ## 常见误区或局限
 

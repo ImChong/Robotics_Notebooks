@@ -1,4 +1,6 @@
 # DexRepNet++: Learning Dexterous Robotic Manipulation With Geometric and Spatial Hand-Object Representations
+- **核对范围：** 已提取并通读 arXiv:2602.21811 PDF 全文（`pdftotext`，112522 字符），核对核心方法、实验设定及开源/代码状态。
+- **通读：** 已完成
 
 > 来源归档（ingest · T-RO 操作学习 5 篇精选 第 03/5）
 

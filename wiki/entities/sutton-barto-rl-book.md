@@ -23,6 +23,8 @@ related:
   - ../methods/generative-world-models.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+original:
+  - ../../sources/courses/sutton_barto_rl_book_ch01_sec06_history.md
 sources:
   - ../../sources/sites/incompleteideas-net-rich-sutton.md
   - ../../sources/courses/sutton_barto_rl_book_ch01_sec06_history.md

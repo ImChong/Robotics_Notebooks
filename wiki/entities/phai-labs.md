@@ -7,6 +7,8 @@ updated: 2026-10-12
 related:
   - ./paper-jepa-anything.md
   - ./paper-rsi-anything.md
+original:
+  - ../../sources/sites/phai-labs.md
 sources:
   - ../../sources/sites/phai-labs.md
 summary: "PhAI Labs 以模型与数据基础设施支持真实科学发现，公开多个彼此独立的科学 AI 研究项目；其 DFM 是范式/能力定义，不是单一模型或已集成平台。"
@@ -36,7 +38,11 @@ PhAI Labs 是以模型和数据基础设施推动科学发现为公开定位的�
 - [JEPA-Anything](./paper-jepa-anything.md) 提出跨世界潜在预测的 OPF 结构。
 - [RSI-Anything](./paper-rsi-anything.md) 将预测模型用于候选筛选、学习和受控迭代改进，并把 JEPA-Anything 作为模型基础。
 
-## 机制与架构图
+## 为什么重要
+
+- PhAI Labs 以模型与数据基础设施支持真实科学发现，公开多个彼此独立的科学 AI 研究项目；其 DFM 是范式/能力定义，不是单一模型或已集成平台。
+
+## 核心原理与机制：机制与架构图
 
 ```mermaid
 flowchart TD
@@ -46,6 +52,14 @@ flowchart TD
     P --> I["ScienceIDE (独立研究项目)"]
     J -.->|"作为模型基础"| R
 ```
+
+## 工程实践
+
+- **部署与复用边界：** 该节点当前无可独立执行的官方源码入口；工程对照应结合原文公开协议、评测条件与关联组件核验。
+
+### 源码运行时序图
+
+**不适用**：已核对官方展示页面，未公开发布可执行控制代码、SDK 或开源仓库入口。
 
 ## 局限与风险
 

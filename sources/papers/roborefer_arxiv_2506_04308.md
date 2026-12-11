@@ -1,4 +1,6 @@
 # RoboRefer（arXiv:2506.04308）
+- **核对范围：** 已提取并通读 arXiv:2506.04308 PDF 全文（`pdftotext`，210407 字符），核对核心方法、实验设定及开源/代码状态。
+- **通读：** 已完成
 
 - **标题：** RoboRefer: Towards Spatial Referring with Reasoning in Vision-Language Models for Robotics
 - **类型：** paper

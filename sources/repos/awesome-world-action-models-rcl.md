@@ -1,4 +1,6 @@
 # Awesome World-Action Models（RCL Robotics / MBZUAI）
+- **核对范围：** 已克隆并核查 `rcl-robotics/Awesome-World-Action-Models`（commit `7985fa2`，4545 文件 / 18 代码文件），读取 `README.md` 与主要代码入口。
+- **通读：** 已完成
 
 > 来源归档
 

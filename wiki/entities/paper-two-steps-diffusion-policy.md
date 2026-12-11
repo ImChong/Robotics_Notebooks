@@ -15,6 +15,8 @@ related:
   - ../methods/imitation-learning.md
   - ../methods/action-chunking.md
   - ../overview/embodied-algorithm-stack-2026-vla-diffusion-rl-world-model.md
+original:
+  - ../../sources/papers/two_steps_diffusion_policy_arxiv_2510_21991.md
 sources:
   - ../../sources/papers/two_steps_diffusion_policy_arxiv_2510_21991.md
   - ../../sources/blogs/wechat_xinjiqishijue_embodied_algorithm_stack_2026-11-04.md
@@ -51,7 +53,7 @@ summary: "Two-Steps Diffusion Policy（arXiv:2510.21991）：Two-Steps Diffusion
 - **作者：** Clemente, Brunswic, Yang, Zhao, Khalil 等（arXiv 摘要页前 5 位）
 - **摘要要点：** 摘要称：扩散策略在模仿专家示范的机器人操作上表现出色，但许多推理策略直接从视觉任务迁移而来；针对动作分布低维、结构化的特点定制去噪，可让扩散策略在少至 5 次 NFE 下有效运行；在此基础上提出 genetic denoising，选择分布外风险低的去噪轨迹；方法仅用 2 次 NFE 就解决困难任务且性能提升或持平；在 D4RL（Adroit Hand）与 Robomimic 的 14 项操作任务上、超过 200 万次评测中持续优于标准扩散策略，最高约 20% 性能提升。
 
-## 方法（§2–3）
+## 核心原理与机制：方法（§2–3）
 
 - **问题诊断**：标准 DDPM 推理每步把 x̂_0 截断（clip）到 [−1, 1]^d。去噪早期 x̂_0 大多被压到超立方体角上，中间态偏离训练分布，噪声预测误差变大；图 3 显示截断频率越高、最终回报越低（§2.2）。
 - **少步 + 弱噪声**：论文认为动作分布低维、结构简单（Adroit 动作维度 24–30，估计内在维度约 11，附录 B），推理时可偏向「利用」：减少去噪步数、从 t < T 开始去噪、把注入噪声缩放系数 γ 调小（§2.3–2.4）。这些都不需要重训模型。
@@ -88,6 +90,14 @@ flowchart TD
 - **Shortcut 模型 / 一致性蒸馏**：Shortcut 是唯一能 1 步采样的方法，但需单独训练，表 1 中 1 步为 0.83 / 0.93 / 0.74 / 0.89；论文把它视为自蒸馏的一致性模型（§5）。本文路线是对现成模型免训练加速。
 - **并行采样与群体方法**：论文把并行采样的平均操作类比为「交叉」，并把 GDP 放在群体元启发式与 SDE 求解器改进的脉络里（§5），但没有与这些方法做实测对比。
 
+## 工程实践
+
+- **部署与复用边界：** 该节点当前无可独立执行的官方源码入口；工程对照应结合原文公开协议、评测条件与关联组件核验。
+
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2510.21991 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
+
 ## 结论
 
 论文主张：机器人动作分布低维、结构简单，图像生成里的推理习惯（多步、强噪声注入、DDIM 加速）不能照搬；少步、弱噪声与遗传去噪能让现成扩散策略在 2 次批量前向下保持或提升性能（§7）。
@@ -100,6 +110,10 @@ flowchart TD
 
 - **文章：** 文章把 Two-Steps Diffusion Policy 与「各类实时加速器」并列为 2026 年效率优化重点：仅需 5 次函数评估，目标是保留鲁棒性的同时压低部署延迟。
 - **核对：** 文章写「仅需 5 次函数评估」是摘要的第一个表述；摘要同时称 2 次 NFE 即可解决困难任务，论文方法是 genetic denoising 而非 RL 微调。
+
+## 局限与风险
+
+- **局限与风险：** 当前公开来源未附带可一键复现的完整官方代码与硬件标定配置，跨平台部署与泛化表现仍需以独立复现实验验证。
 
 ## 关联页面
 
@@ -114,3 +128,8 @@ flowchart TD
 - [two_steps_diffusion_policy_arxiv_2510_21991.md](../../sources/papers/two_steps_diffusion_policy_arxiv_2510_21991.md)
 - [wechat_xinjiqishijue_embodied_algorithm_stack_2026-11-04.md](../../sources/blogs/wechat_xinjiqishijue_embodied_algorithm_stack_2026-11-04.md)
 - [arXiv:2510.21991](https://arxiv.org/abs/2510.21991)
+
+## 推荐继续阅读
+
+- <https://arxiv.org/abs/2510.21991>
+- <https://mp.weixin.qq.com/s/aIYDRlrluZIsmj3fmMsXIg>

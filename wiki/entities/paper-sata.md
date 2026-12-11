@@ -193,6 +193,10 @@ flowchart LR
 | 硬件前提 | 带视觉式指尖触觉的灵巧手（论文为 Sharpa Wave）、能由 URDF 做正运动学、双臂与多相机、遥操作示范采集链 |
 | 最小可复现要点 | 触觉 token 数量等于传感器数；位姿用手 URDF 系；Fourier 编码完整 6D；FiLM 调制而非拼接；ACT 动作块 100 步 |
 
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2510.14647 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
+
 ## 关联页面
 
 - [夏帕机器人（Sharpa Robotics）](./sharpa-robotics.md) — SaTA 在其学术线中的位置，以及 Sharpa Wave 平台

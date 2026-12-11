@@ -11,6 +11,8 @@ related:
   - ./paper-lewm.md
   - ../methods/value-based-reinforcement-learning.md
   - ../methods/model-based-rl.md
+original:
+  - ../../sources/papers/value_guided_jepa_planning_arxiv_2601_00844.md
 sources:
   - ../../sources/papers/value_guided_jepa_planning_arxiv_2601_00844.md
   - ../../sources/blogs/wechat_deepblue_lecun_jepa_11_papers_2026-10-20.md
@@ -18,6 +20,8 @@ summary: "Value-Guided JEPA 规划（arXiv:2601.00844，Destrade、LeCun 等）�
 ---
 
 # Value-Guided Action Planning with JEPA World Models
+
+## 一句话定义
 
 **Value-Guided Action Planning** 用 goal-conditioned value 训练 JEPA 潜空间，让「两个状态在潜空间里的距离」近似「从一个状态到达另一个状态有多难」，从而改善基于潜空间的动作规划。
 
@@ -78,6 +82,10 @@ flowchart TD
 
 - 无官方代码，复现需从论文细节自行实现；入库前无法确认训练超参。
 - 若复现，建议先在含墙体的迷宫类任务上检验「欧氏距离失效」的场景是否被修复。
+
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2601.00844 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
 
 ## 局限与风险
 

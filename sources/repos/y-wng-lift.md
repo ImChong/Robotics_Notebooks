@@ -1,4 +1,6 @@
 # y-wng/lift（LIFT · Reactive Force VLA Post-Training）
+- **核对范围：** 已克隆并核查 `y-wng/lift`（commit `0242434`，112 文件 / 96 代码文件），读取 `README.md` 与主要代码入口。
+- **通读：** 已完成
 
 - **标题：** LIFT — Never Too Late for Force: Accelerating VLA Post-Training with Reactive Force Injection
 - **代码：** <https://github.com/y-wng/lift>

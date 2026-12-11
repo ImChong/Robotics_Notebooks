@@ -10,6 +10,8 @@ related:
   - ../overview/embodied-wm-route-evaluation.md
   - ../methods/generative-world-models.md
   - ../concepts/world-action-models.md
+original:
+  - ../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
 sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
 summary: "Veo World Simulator（具身世界模型六路线专题）：视频基础模型改造为机器人测试场：OOD 与安全红队。"
@@ -56,6 +58,14 @@ flowchart LR
     E --> F["发现策略失效模式与安全边界"]
 ```
 
+## 工程实践
+
+- **部署与复用边界：** 该节点当前无可独立执行的官方源码入口；工程对照应结合原文公开协议、评测条件与关联组件核验。
+
+### 源码运行时序图
+
+**不适用**：已核对当前来源归档，项目未提供经核验的可运行官方开源代码仓库与启动入口。
+
 ## 结论
 
 **Veo World Simulator 在六路线框架下的读法：先看预测输出被谁消费，再看是否改善真实行动——而非只看网络新旧或画面观感。**
@@ -63,6 +73,10 @@ flowchart LR
 - 归入 **评估主导型** 的判断标准是 **闭环职责**，不是模型架构标签。
 - 与同路线邻接工作对照时，优先比较 **动作条件性、物理一致性与部署接口**。
 - 细节数字与开源状态以原文为准；本页服务图谱导航与交叉引用。
+
+## 核心原理与机制
+
+- **核心要点：** Veo World Simulator（具身世界模型六路线专题）：视频基础模型改造为机器人测试场：OOD 与安全红队。
 
 ## 实验与评测
 
@@ -75,6 +89,10 @@ flowchart LR
 - **同路线邻接工作**（综述 **评估主导型** 段）：[WorldGym](./paper-shenlan-wm-15-worldgym.md)、[WorldEval](./paper-sa-2505-19017-worldeval-world-model-as-real-world-robot-polici.md)、[GE-Sim 2.0](./ge-sim-2.md)。
 - **对照要点**：Veo 走的是 **把通用视频基础模型改造成测试场**；WorldGym / GE-Sim 是 **面向机器人自建** 的评测世界。前者赢在场景与 OOD 覆盖，后者赢在动作接口与可控性。
 - **跨路线区分**：评估主导型的闭环职责是「部署前让外部策略在学习出的世界里考试」；与其他路线的分界是 **预测结果被谁消费**，不是模型架构或参数量。定量对照回到各自原文，本页不做跨论文数字拼接。
+
+## 局限与风险
+
+- **局限与风险：** 本条目基于当前可公开访问的一手资料与策展归档编译，具体参数、接口开放度与长期维护状态仍以官方后续发布为准。
 
 ## 关联页面
 

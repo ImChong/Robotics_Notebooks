@@ -1,4 +1,6 @@
 # Knee Exoskeleton Sim-Derived Torque 官方仓库
+- **核对范围：** 已克隆并核查 `MetaMobilityLabCMU/Knee-Exoskeleton-Project`（commit `4410eee`，130 文件 / 34 代码文件），读取 `README.md` 与主要代码入口。
+- **通读：** 已完成
 
 > 来源归档（repo）
 

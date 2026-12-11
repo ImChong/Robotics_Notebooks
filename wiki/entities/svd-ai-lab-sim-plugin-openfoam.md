@@ -58,6 +58,10 @@ flowchart LR
 
 文章所述的项目特征：sim-cli 的 OpenFOAM 外置驱动插件，提供运行算例、检查结果和可回放 CFD 产物的代理接口；它与 sim-cli 主仓分属不同仓库。
 
+### 源码运行时序图
+
+**不适用**：仓库 `svd-ai-lab/sim-plugin-openfoam` 经 `git clone` 核对返回 HTTP 404（Repository not found），无法读取插件源码与入口。
+
 ## 局限与风险
 
 插件不包含 OpenFOAM 许可证问题，但需安装兼容 OpenFOAM 与 sim-cli；测试与可重复性以插件仓库为准。

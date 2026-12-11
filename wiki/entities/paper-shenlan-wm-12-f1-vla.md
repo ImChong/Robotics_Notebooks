@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, world-models, shenlan-survey, open-source, hit, shanghai-ai-lab]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-11
 arxiv: "2509.06951"
 venue: —
 summary: "MoE 三模块：感知、视觉预见、控制；下一尺度预测 + 预见引导 IDM。"
@@ -13,6 +13,8 @@ related:
   - ../overview/robot-world-models-training-loop-taxonomy.md
   - ../methods/generative-world-models.md
   - ../concepts/world-action-models.md
+original:
+  - ../../sources/papers/shenlan_wm_survey_12_f1-vla.md
 sources:
   - ../../sources/papers/shenlan_wm_survey_12_f1-vla.md
   - ../../sources/papers/shenlan_world_models_15_reference_catalog.md
@@ -86,7 +88,32 @@ MoE 三模块：感知、视觉预见、控制；下一尺度预测 + 预见引�
 - 与同属 **路线 02 联合架构** 的项目共享「未来观测与动作同骨干、减少级联误差累积」的动机，但 F1-VLA 把模块边界显式拆开，代价是多一层 MoE 调度与训练复杂度。
 - 本页为 **清单索引策展编译**；文内引用 24（2026-06-02 策展）低于同栈多数项目，但引用量与下游任务增益无简单线性关系，量化指标与 License / 权重均以原文和项目页为准。
 
-## 常见误区
+## 工程实践
+
+### 源码运行时序图
+
+对应官方仓库 [`InternRobotics/F1-VLA@633ef63`](https://github.com/InternRobotics/F1-VLA/tree/633ef63)（主训练入口 `train_hf.py` 与核心模块 `f1_vla/src/models/modeling_f1.py`、`paligemma_with_expert.py`、`base_config.py`）。以下按已核对的 HuggingFace 训练入口展示运行流程（未实跑 GPU 训练）：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor CLI as 训练启动器
+    participant Train as "train_hf.py"
+    participant Cfg as "f1_vla/src/configs/data_config.py"
+    participant Model as "f1_vla/src/models/modeling_f1.py"
+    participant Expert as "paligemma_with_expert.py"
+
+    CLI->>Train: 解析配置路径与训练超参
+    Train->>Cfg: 构建多模态/机器人轨迹 Dataset
+    Train->>Model: 初始化 F1-VLA 配置与双专家/记忆骨干网络
+    loop 梯度更新步
+        Train->>Model: 前向传入当前/历史图像与状态
+        Model->>Expert: PaliGemma VLM 联合专家网络计算世界预测与动作头损失
+        Expert-->>Train: 反传总损失并更新权重与检查点
+    end
+```
+
+## 常见误区与局限
 
 1. 开源 WM 项目的引用量与 **控制一致性/下游任务增益** 无简单线性关系；复现前需核对 License 与权重。
 
@@ -95,7 +122,7 @@ MoE 三模块：感知、视觉预见、控制；下一尺度预测 + 预见引�
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 与其他页面的关系
+## 关联页面与关系
 
 - 路线 hub：[world-models-route-02-joint.md](../overview/world-models-route-02-joint.md)
 - 总地图：[world-models-15-open-source-technology-map.md](../overview/world-models-15-open-source-technology-map.md)

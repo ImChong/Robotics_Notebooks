@@ -9,7 +9,7 @@ tags:
   - loop-closure
   - kaist
 status: complete
-updated: 2026-11-11
+updated: 2026-12-11
 pdf: https://gisbi-kim.github.io/publications/gkim-2018-iros.pdf
 code: https://github.com/irapkaist/scancontext
 related:
@@ -119,6 +119,30 @@ flowchart LR
 - 参数：论文取 Ns = 60、Nr = 20、Lmax = 80 m，下采样体素 0.6 m³，候选数 10 或 50，真阳性半径 4 m，排除相邻 50 个节点；阈值 τ 是唯一随 PR 曲线变化的参数（IV-A）。这些是 KITTI 一类室外车载数据上的设置，换传感器与场景需重新调，推测。
 - 接入 SLAM：把本方法放在位姿图前端的回环候选环节，通过后用 n* 作偏航初值做 ICP 配准再加回环约束（IV-C 的做法，系统集成细节论文未写）。本库中的激光 SLAM 系统可对照阅读 [LeGO-LOAM](lego-loam.md)、[LIO-SAM](lio-sam.md)、[LVI-SAM](paper-lvi-sam.md)；选型见 [激光 SLAM 与 LIO/VIO 选型](../comparisons/lidar-slam-lio-vio-selection.md)。
 - 代码：官方仓库 irapkaist/scancontext 本次未能访问，上面的实现细节只来自论文，不代表仓库当前实现（未核实）。
+
+### 源码运行时序图
+
+原 `irapkaist/scancontext` 链接已迁移至 [`gisbi-kim/scancontext@9367283`](https://github.com/gisbi-kim/scancontext/tree/9367283)（核心 C++ 模块 `cpp/module/Scancontext/Scancontext.cpp` 与快速评测 `fast_evaluator/main.m`）。以下按已核对的 `SCManager` / `fast_evaluator` 实现展示描述子编码与两阶段回环检索（静态核对，未实编译跑点云）：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor SLAM as "LiDAR SLAM 前端"
+    participant SC as "cpp/module/Scancontext/Scancontext.cpp (SCManager)"
+    participant KD as "nanoflann / KDTreeVectorOfVectorsAdaptor"
+    participant Match as "distanceBtnScanContext (列循环对齐)"
+
+    SLAM->>SC: makeAndSaveScancontextAndKeys(ptcloud)
+    SC->>SC: 按扇区/圆环投影最大高度矩阵 SCD 并求环键 RingKey
+    SLAM->>SC: detectLoopClosureID()
+    SC->>KD: 用 RingKey 搜索 Top-K 历史候选帧
+    KD-->>SC: 返回候选关键帧索引
+    loop 对每个候选帧检查列循环平移
+        SC->>Match: 计算循环对齐后的最小余弦列距
+        Match-->>SC: 返回最优偏航角偏移与相似度分数
+    end
+    SC-->>SLAM: 低于阈值则输出回环 ID 与初始偏航估计
+```
 
 ## 局限
 

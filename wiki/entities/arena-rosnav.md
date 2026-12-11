@@ -11,6 +11,8 @@ related:
   - ../tasks/autonomous-exploration.md
   - ../concepts/ros2-basics.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
+original:
+  - ../../sources/papers/arena_rosnav_lineage.md
 sources:
   - ../../sources/sites/5-arena-rosnav.md
   - ../../sources/repos/arena-rosnav.md
@@ -100,7 +102,7 @@ flowchart LR
 - **社交指标 ≠ 真机社交合规：** 仿真行人模型与真实人群行为有 gap；上线仍需真机试验与感知延迟评估。
 - **TUB 机构 tag：** 柏林工业大学尚未写入 `institutions.json`；正文机构表已列全称，后续可补注册表 alias。
 
-## 与其他页面的关系
+## 关联页面与与其他页面的关系
 
 - [Navigation2](./navigation2.md) — ROS 2 通用导航框架；Arena 在其上叠加 **行人场景与社交评测**。
 - [navigation-slam-autonomy-stack](../overview/navigation-slam-autonomy-stack.md) — 移动机器人 SLAM + Nav2 总览；学习型社交导航实验可接 Arena benchmark。

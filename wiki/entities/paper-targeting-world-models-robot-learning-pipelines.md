@@ -87,6 +87,10 @@ flowchart LR
 - **算力（附录 A.3）：** 2x RTX 4090 桌面机可做 2B Cosmos 推理与 Dino-WM 全部实验；Cosmos 微调与攻击优化用 4x H100 服务器。
 - **复现提示：** 论文未给攻击代码仓库，故本页不写 `code:`；作者称去匿名后会放出 Libero 微调的 Cosmos 模型（附录 A.1）。
 
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2606.09499 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
+
 ## 评测证据与清单说法的对比核对
 
 清单摘要（作者说是 LLM 据摘要起草）：「Shows learned world models in robot learning pipelines open a stealthy attack surface that can compromise downstream policies.」

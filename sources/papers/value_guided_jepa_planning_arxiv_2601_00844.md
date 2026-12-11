@@ -1,4 +1,6 @@
 # Value-guided action planning with JEPA world models（arXiv:2601.00844）
+- **核对范围：** 已提取并通读 arXiv:2601.00844 PDF 全文（`pdftotext`，25162 字符），核对核心方法、实验设定及开源/代码状态。
+- **通读：** 已完成
 
 > 来源归档（ingest）
 

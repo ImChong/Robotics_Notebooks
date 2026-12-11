@@ -9,6 +9,8 @@ related:
   - ../methods/model-predictive-control.md
   - ./paper-pgif-mppi.md
   - ./paper-shrimp.md
+original:
+  - ../../sources/papers/surglat_arxiv_2608_07876.md
 sources:
   - ../../sources/papers/surglat_arxiv_2608_07876.md
   - ../../sources/sites/surglat-home-page.md

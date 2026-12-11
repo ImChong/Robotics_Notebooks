@@ -53,6 +53,24 @@ flowchart LR
 
 核对设备时钟、坐标系、外参和输入噪声；轨迹评估注明对齐方法。
 
+### 源码运行时序图
+
+对应官方 C++/ROS 包 [`HKUST-Aerial-Robotics/gnss_comm@a2035fe`](https://github.com/HKUST-Aerial-Robotics/gnss_comm/tree/a2035fe)（核心文件 `src/gnss_ros.cpp`、`src/gnss_spp.cpp`、`src/gnss_utility.cpp` 与 `src/rinex_helper.cpp`）。以下按核对的 C++ 模块调用关系展示消息转换与单点定位流：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Driver as "GNSS 接收机驱动 / RINEX 文件"
+    participant Helper as "src/rinex_helper.cpp & gnss_ros.cpp"
+    participant Util as "src/gnss_utility.cpp"
+    participant SPP as "src/gnss_spp.cpp"
+
+    Driver->>Helper: 输入原始卫星观测量、星历或 RINEX 数据流
+    Helper->>Util: 转换为标准化 gnss_comm ROS 消息类型并计算卫星位置/伪距残差
+    Util->>SPP: 执行单点定位 (SPP / 最小二乘迭代) 求解接收机位置、钟差与多普勒速度
+    SPP-->>Driver: 输出供 GVINS/松紧耦合 SLAM 消费的全局初值消息
+```
+
 ## 局限
 
 这是以固定提交的官方技术文档和相关配置、实现为依据的详情，不是运行报告。未安装依赖、下载权重或做仿真、硬件验证；未核对许可条款时也不据此判断可商用。

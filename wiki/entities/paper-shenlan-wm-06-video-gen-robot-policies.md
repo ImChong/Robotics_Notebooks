@@ -13,6 +13,8 @@ related:
   - ../overview/robot-world-models-training-loop-taxonomy.md
   - ../methods/generative-world-models.md
   - ../concepts/world-action-models.md
+original:
+  - ../../sources/papers/shenlan_wm_survey_06_video-gen-robot-policies.md
 sources:
   - ../../sources/papers/shenlan_wm_survey_06_video-gen-robot-policies.md
   - ../../sources/papers/shenlan_world_models_15_reference_catalog.md
@@ -77,6 +79,14 @@ flowchart TD
 
 视频生成 + 动作扩散模块化端到端；无动作视频对泛化至关重要。
 
+## 工程实践
+
+- **部署与复用边界：** 该节点当前无可独立执行的官方源码入口；工程对照应结合原文公开协议、评测条件与关联组件核验。
+
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2508.00795 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
+
 ## 结论
 
 **这项工作把视频生成器直接当机器人策略用：视频生成 + 动作扩散的模块化端到端结构，真正的筹码是「无动作视频也能贡献泛化」。**
@@ -85,8 +95,7 @@ flowchart TD
 - 模块化让视频生成段与动作解码段可分别复用与替换，但仍付级联的代价：**误差在各段之间传递**，端到端指标不等于单段指标之和。
 - 本页为清单索引（arXiv:2508.00795，路线 01 级联架构）：**具体 benchmark 与消融以原文为准**；开源项目的引用量不能代表控制一致性或下游任务增益。
 
-## 常见误区
-
+## 常见误区与局限
 1. 开源 WM 项目的引用量与 **控制一致性/下游任务增益** 无简单线性关系；复现前需核对 License 与权重。
 
 ## 实验与评测

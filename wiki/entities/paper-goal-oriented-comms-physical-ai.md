@@ -10,6 +10,8 @@ related:
   - ../tasks/manipulation.md
   - ./paper-robresilience.md
   - ../overview/vla-deploy-12-papers-technology-map.md
+original:
+  - ../../sources/papers/goal-oriented-comms-physical-ai_arxiv_2609_15895.md
 sources:
   - ../../sources/papers/goal-oriented-comms-physical-ai_arxiv_2609_15895.md
   - ../../sources/sites/goal-oriented-comms-physical-ai.md
@@ -79,11 +81,9 @@ flowchart LR
 | **要点** | 语义提取 → 5G/边缘传输 → 控制执行全链路 testbed；入库日项目页未列训练代码仓。 |
 | **文内指标** | 系统级时延/带宽/任务成功率；以 testbed 论文为准。 |
 
-
 ## 源码运行时序图
 
 **不适用（待发布）** — 截至 2026-09-16 项目页未列可运行官方仓库。
-
 
 ## 实验与评测
 
@@ -94,6 +94,10 @@ flowchart LR
 
 - 横向索引见 [12 篇技术地图](../overview/vla-deploy-12-papers-technology-map.md)。
 
+## 工程实践
+
+- **部署与复现提示：** 使用本节点方法或资产前，请对照「参考来源」及关联页面核实代码/权重开放状态、评测设定与硬件约束。
+
 ## 结论
 
 **本文是系统/通信视角的 Physical AI 基建，与 VLA 算法页互补而非替代。**
@@ -101,6 +105,10 @@ flowchart LR
 1. 开源边界：**待发布** — 以项目页实际链接为准（入库日 2026-09-16）。
 2. 核心机制：语义提取 → 5G/边缘传输 → 控制执行全链路 testbed；入库日项目页未列训练代码仓。…
 3. 部署前核对任务协议与硬件条件，勿直接横比公众号摘录数字。
+
+## 局限与风险
+
+- **适用边界：** 本页归纳受限于所引用原始论文、文档或开源仓库在入库时点披露的实验范围与实现公开度，跨任务/跨平台外推需补充独立验证。
 
 ## 关联页面
 
@@ -121,4 +129,3 @@ flowchart LR
 
 - [arXiv PDF](https://arxiv.org/pdf/2609.15895)
 - [项目页](https://sites.google.com/view/goc-physical-ai-testbed)
-

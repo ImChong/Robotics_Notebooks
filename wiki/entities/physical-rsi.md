@@ -166,6 +166,25 @@ flowchart TB
 4. **Motor tool 视角看 π₀.₅：** 页内 π₀.₅ 为 **工具层** 而非唯一策略；长程/记忆/开放词汇任务依赖 **H** 中的符号规划与 memory，而非单次 VLA forward。
 5. **RSI 层级定位：** 见 [RSI 四 tier 五 pushes](../queries/rsi-four-tier-five-pushes.md) — Physical RSI 属于 **Physical / harness 层 RSI**，验证器来自 **RoboDojo 任务成功**，而非 SWE-bench 式单元测试。
 
+### 源码运行时序图
+
+对应官方仓库 [`PhysicalRSI/PhysicalRSI@2574f72`](https://github.com/PhysicalRSI/PhysicalRSI/tree/2574f72)（应用编排根 `PhysicalRSI/application.py` 与核心自演化接口 `PhysicalRSI_core/self_harness/{training,evaluation}.py`、`Embodied_Harness/{memory,skills,tools}`）。以下按核对源码展示 Self-Harness 演化闭环：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor CLI as "examples/gym_quickstart/run.py / Application"
+    participant App as "PhysicalRSI/application.py (MemoryStore + Registry)"
+    participant Train as "self_harness/training.py (CheckpointEvolutionSpec)"
+    participant Eval as "self_harness/evaluation.py (ExperimentRuntime)"
+
+    CLI->>App: 初始化工作区、MemoryStore 与技能组合器
+    App->>Train: 提交受预算配额约束的 harness/权重演化候选请求
+    Train-->>App: 返回完成候选项（冻结状态）
+    App->>Eval: 创建独立开发与校验任务用例进行配对评估
+    Eval-->>App: 按 comparison 队列与置信打分决定是否接纳新版 Harness
+```
+
 ## 局限与风险
 
 - **复现门槛：** 无 arXiv 论文；核心框架已开源，但页内 #1 所用的冻结 skill 配置、agent 模型密钥与权重未见公开（本次未运行任何代码，推测复现需自备 System 2 模型 API）；分数随榜单刷新变化（9 月底 36 / 31% → 10 月初 36.27 / 31.38%）。

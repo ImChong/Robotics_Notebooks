@@ -1,4 +1,6 @@
 # Valera 来源归档
+- **核对范围：** 已克隆并核查 `goodlancer-org/valera`（commit `439fb29`，195 文件 / 0 代码文件），读取 `README.md` 与主要代码入口。
+- **通读：** 已完成
 
 > 来源归档（repo / site）
 

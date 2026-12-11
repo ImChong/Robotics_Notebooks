@@ -12,6 +12,8 @@ related:
   - ./paper-rsi-anything.md
   - ./phai-labs.md
   - ../methods/generative-world-models.md
+original:
+  - ../../sources/papers/jepa_anything_arxiv_2609_20800.md
 sources:
   - ../../sources/papers/jepa_anything_arxiv_2609_20800.md
   - ../../sources/repos/jepa-anything.md
@@ -34,6 +36,10 @@ JEPA-Anything 以 **Orthogonal Predictive Factorization（OPF）** 组织跨领�
 | EMA | Exponential Moving Average | 常见 JEPA target encoder 更新方式，仓库含对应基线实现 |
 | OOD | Out-of-Distribution | 分布外泛化；跨世界任务要关注的评估问题 |
 | DFM | Digital Foundation Model | PhAI Labs 使用的科学基础模型研究范式称呼，不是本项目运行时依赖 |
+
+## 为什么重要
+
+- JEPA-Anything 提出 orthogonal predictive factorization（OPF），将潜在目标分解为互补因子并分路预测、重组，探索视觉、生物、临床、控制、分子、物理场与天气等不同世界的预测模型。
 
 ## 核心原理
 
@@ -96,6 +102,10 @@ sequenceDiagram
 - 论文汇总的一步/长程误差、临床预测及生物验证属于不同指标和证据类型，横向比较需回到各任务协议。
 - 代码仓当前的 structural example 仅做接口/结构验证，不是训练脚本；按仓库 quickstart 运行并不会重现论文结果。
 - 预测式 JEPA 表征与像素级视频生成器目标不同，不能仅凭“世界模型”称呼推定其可直接生成机器人视觉 rollout。
+
+## 工程实践
+
+- **部署与复现提示：** 使用本节点方法或资产前，请对照「参考来源」及关联页面核实代码/权重开放状态、评测设定与硬件约束。
 
 ## 结论
 

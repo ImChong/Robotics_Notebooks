@@ -93,6 +93,10 @@ flowchart TD
 
 - **理论对齐与工程取舍**：引用 TD、eligibility traces 或 Sutton & Barto 公式符号时以 [Sutton & Barto RL 教材](./sutton-barto-rl-book.md) 及 `incompleteideas.net` 一手原稿为准；做机器人系统设计时可将 *The Bitter Lesson* 的算力可扩展视角与实际物理安全/模型约束结合评估。
 
+### 源码运行时序图
+
+**不适用**：本页为学者档案与研究思想综述，无独立对应软件代码仓库。
+
 ## 常见误区或局限
 
 - **Bitter Lesson ≠ 否定一切领域知识**：短文强调的是 **长期可扩展的通用方法** 与 **短期人类先验** 的资源权衡，不是「仿真物理引擎无用」。

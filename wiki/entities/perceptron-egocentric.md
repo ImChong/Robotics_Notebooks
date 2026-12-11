@@ -12,6 +12,8 @@ related:
   - ./gemini-robotics.md
   - ../methods/macrodata-egocentric-hand-action.md
   - ./perceptron-isaac-05.md
+original:
+  - ../../sources/blogs/perceptron_egocentric_api.md
 sources:
   - ../../sources/blogs/perceptron_egocentric_api.md
   - ../../sources/blogs/macrodata_egocentric_video_3d_hand_actions.md
@@ -43,7 +45,7 @@ sources:
 - **具身原生 vs 通用 VLM：** 作者强调 **Mk1** 在预训练阶段即建模 **手、接触、物体状态与空间关系**，**未**在 WGO harness / taxonomy / episode 上微调；能力来自 **感知–推理** 而非任务专用后训练。
 - **Instruction-optional：** 已知任务指令时可显著提 recall；**无指令** 仍可在 WGO 上超过先前 SOTA，适合 **in-the-wild** 或指令缺失的演示库。
 
-## 核心结构/机制
+## 核心原理与机制：核心结构/机制
 
 ```mermaid
 flowchart LR
@@ -100,6 +102,10 @@ flowchart LR
 2. **输出用法：** 原子段边界 + subtask caption → [模仿学习](../methods/imitation-learning.md) / [VLA](../methods/vla.md) 的 **(video segment, language, action)** 或 **keyframe–skill** 数据集；双手 bbox/关键点可接重定向或 contact 校验。
 3. **成本建模：** 博客按 2026-07 list price 估算 API 用量；**手部 pose sidecar** 约 **+$1/视频小时**（自有 GPU，非第三方 metered API）；**不含** benchmark LLM judge 评测费。
 4. **与通用 VLM 管线对照：** 若已有 Gemini / GPT-4V 抽帧 caption 流程，应用 **同一 WGO 协议**（IoU + judge）做 A/B，而非仅比「文本像不像」。
+
+### 源码运行时序图
+
+**不适用**：已核对官方站点或技术博客，该项目当前属于闭源研发/商业产品路线，未公开源码、权重或训练脚本。
 
 ## 局限与风险
 

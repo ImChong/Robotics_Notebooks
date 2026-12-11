@@ -1,4 +1,6 @@
 # Darwin-Agent/HarnessPAI
+- **核对范围：** 已克隆并核查 `Darwin-Agent/HarnessPAI`（commit `3af7d56`，1709 文件 / 123 代码文件），读取 `README.md` 与主要代码入口。
+- **通读：** 已完成
 
 - **URL：** <https://github.com/Darwin-Agent/HarnessPAI>
 - **项目页：** <https://darwin-agent.github.io/HarnessPAI/>

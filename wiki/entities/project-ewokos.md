@@ -6,7 +6,7 @@ project: https://github.com/MisaZhu/ewokos
 code: https://github.com/MisaZhu/ewokos
 tags: [open-source, operating-system, microkernel, embedded-systems, qemu, edge-ai]
 status: complete
-updated: 2026-12-05
+updated: 2026-12-11
 summary: "独立微内核操作系统：内核提供进程调度、虚拟内存和 IPC，用户态服务管理文件、设备、图形与网络，按目标机器打包。"
 original:
   - ../../sources/repos/ewokos.md
@@ -52,7 +52,7 @@ flowchart LR
     BSP --> Target["QEMU 或特定实体板卡"]
 ```
 
-## 源码运行时序
+### 源码运行时序图
 
 以下仅是固定快照的 **QEMU virt 默认路径** 与一次正常的 VFS 打开请求，不套用于采用 bootfs 的 BSP。内核从镜像读首个 ELF；QEMU BSP 的 `bsp_init_has_bootfs()` 返回 0，随后走 `sdfsd` 分支，而不是实体板的 bootfs 切换流程。
 

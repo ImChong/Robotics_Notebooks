@@ -10,6 +10,8 @@ related:
   - ../overview/tro-manip-category-02-representation.md
   - ../concepts/contact-rich-manipulation.md
   - ../queries/dexterous-manipulation-data-pipeline.md
+original:
+  - ../../sources/papers/tro_manip_survey_03_dexrepnet_plus_plus.md
 sources:
   - ../../sources/papers/tro_manip_survey_03_dexrepnet_plus_plus.md
   - ../../sources/blogs/wechat_shenlan_tro_manip_5_papers_survey.md
@@ -86,6 +88,14 @@ flowchart LR
 | 手内重定向 | 相对既有表征 **+20%–40%** |
 | 双手交接 | 同上；真机多/单摄像头 **sim-to-real gap 较小** |
 
+## 工程实践
+
+- **部署与复用边界：** 该节点当前无可独立执行的官方源码入口；工程对照应结合原文公开协议、评测条件与关联组件核验。
+
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2602.21811 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
+
 ## 结论
 
 **DexRepNet++ 押的是表征而不是算法：把「指节与物体表面的相对空间关系」显式编码进 DexRep 之后，灵巧操作的泛化瓶颈就从 sample efficiency 转移到了输入表征设计。**
@@ -95,8 +105,7 @@ flowchart LR
 - 适用边界必须划清：它解决的是 **输入表征泛化，不自动解决低层力控与触觉闭环**；需要接触力调节时应与 [Contact-Rich Manipulation](../concepts/contact-rich-manipulation.md) 对照阅读。
 - 指标口径：87.9% 等数字来自 **仿真 benchmark**，真机协议与完整指标以原文 PDF / 项目页为准。
 
-## 常见误区
-
+## 常见误区与局限
 1. DexRep 解决 **输入表征泛化**，不自动解决 **低层力控 / 触觉闭环**——须与接触控制页面对照。
 2. 87.9% 等指标来自 **仿真 benchmark**；真机协议以原文为准。
 

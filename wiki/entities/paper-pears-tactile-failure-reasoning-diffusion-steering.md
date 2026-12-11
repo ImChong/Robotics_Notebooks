@@ -16,6 +16,8 @@ related:
   - ../methods/diffusion-policy.md
   - ../concepts/visuo-tactile-fusion.md
   - ../overview/embodied-station-2026-10-13-34-papers-technology-map.md
+original:
+  - ../../sources/papers/pears_tactile_failure_reasoning_diffusion_steering_arxiv_2610_08784.md
 sources:
   - ../../sources/papers/pears_tactile_failure_reasoning_diffusion_steering_arxiv_2610_08784.md
   - ../../sources/sites/pears-tactile-failure-reasoning-diffusion-steering.md
@@ -88,6 +90,10 @@ flowchart TD
 
 - 横向索引见 [失败导向采集与可组合世界动作模型：具身智能小站 10-13 期 34 篇阅读坐标](../overview/embodied-station-2026-10-13-34-papers-technology-map.md)；同 arXiv 不重复造页。
 
+## 工程实践
+
+- **部署与复现提示：** 使用本节点方法或资产前，请对照「参考来源」及关联页面核实代码/权重开放状态、评测设定与硬件约束。
+
 ## 结论
 
 **失败推理→物理约束→采样引导，是不重训的适配路径。**
@@ -95,6 +101,10 @@ flowchart TD
 1. 开源边界：**项目页未列 GitHub** — 项目页入库日未列 GitHub。
 2. 核心机制：仿真和两项真机实验。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
+
+## 局限与风险
+
+- **适用边界：** 本页归纳受限于所引用原始论文、文档或开源仓库在入库时点披露的实验范围与实现公开度，跨任务/跨平台外推需补充独立验证。
 
 ## 关联页面
 

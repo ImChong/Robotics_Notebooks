@@ -10,6 +10,8 @@
 - **许可证：** Apache-2.0（GitHub 仓库元数据）
 - **项目页：** [Simulately 官方网站归档](../sites/simulately.md)
 - **入库日期：** 2026-10-09
+- **核对范围：** 2026-12-11 已核对 `RoboVerseOrg/Simulately@54313af` 仓库 README、`package.json` 及文档结构（Docusaurus 站点 + `npm install && npm run start`）
+- **通读：** 已完成
 - **沉淀到 wiki：** 是 → [`wiki/entities/simulately.md`](../../wiki/entities/simulately.md)
 
 ## 仓库内容与用途

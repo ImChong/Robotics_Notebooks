@@ -32,7 +32,6 @@ Muhammad Ali Iqbal、Junho Ahn、Soo Kyun Kim；Journal of Modern Power Systems 
 | GNN | Graph Neural Network | 用图表示变量或实体间的联系 |
 | Transformer | Transformer | 用注意力对时序或上下文编码 |
 
-
 ## 为什么重要
 
 这个条目用于比较时间历史与变量关系分别怎样进入模型。机器人系统借鉴这类方法时，应先核对观测时点、变量邻接以及预测目标，不能直接外推原领域的分数。
@@ -54,6 +53,10 @@ flowchart LR
 ## 工程实践
 
 评估时按季节和时间切分，并固定哪些气象变量在发出预测时已经可得；离线精度与电网运行效果分开验收。
+
+### 源码运行时序图
+
+**不适用**：硬件产品或商业传感系统，公开资料中未提供开源控制固件、SDK 或可运行算法仓库。
 
 ## 评测与对比
 

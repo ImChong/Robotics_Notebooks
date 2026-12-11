@@ -1,4 +1,6 @@
 # AirSim
+- **核对范围：** 已克隆并核查 `microsoft/AirSim`（commit `1ca93f6`，1431 文件 / 268 代码文件），读取 `README.md` 与主要代码入口。
+- **通读：** 已完成
 
 > 来源归档
 

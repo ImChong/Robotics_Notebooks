@@ -1,4 +1,6 @@
 # SSIO 官方仓库
+- **核对范围：** 已克隆并核查 `amazon-far/SSIO`（commit `e8525e4`，152 文件 / 63 代码文件），读取 `README.md` 与主要代码入口。
+- **通读：** 已完成
 
 - **代码：** <https://github.com/amazon-far/SSIO>
 - **项目页：** <https://ssio-imu.github.io/>；[项目归档](../sites/ssio.md)

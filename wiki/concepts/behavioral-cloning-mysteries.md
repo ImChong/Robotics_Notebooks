@@ -13,6 +13,8 @@ related:
   - ../concepts/bitter-lesson.md
   - ../methods/imitation-learning.md
   - ../methods/vla.md
+original:
+  - ../../sources/blogs/seohong_behavioral_cloning_mystery.md
 sources:
   - ../../sources/blogs/seohong_behavioral_cloning_mystery.md
   - ../../sources/sites/seohong-me.md

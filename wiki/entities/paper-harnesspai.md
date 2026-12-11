@@ -10,6 +10,8 @@ related:
   - ../overview/embodied-research-12-papers-technology-map.md
   - ../methods/vla.md
   - ../tasks/manipulation.md
+original:
+  - ../../sources/papers/harnesspai_arxiv_2609_29166.md
 sources:
   - ../../sources/papers/harnesspai_arxiv_2609_29166.md
   - ../../sources/repos/harnesspai.md
@@ -36,6 +38,10 @@ HarnessPAI 把代码作为物理智能体的可执行、可演化接口：一次
 | WAM | World Action Model | 世界动作模型 |
 | PPO | Proximal Policy Optimization | 近端策略优化；论文中的 Walker 后端 |
 | SR | Success Rate | 成功率；不同基准的任务口径不可直接合并 |
+
+## 为什么重要
+
+- HarnessPAI（arXiv:2609.29166）以代码组织 Physical AI：rollout 内执行固定任务程序，rollout 间依据反馈演化程序与技能；论文和项目站点公开，研究代码尚未发布。
 
 ## 核心机制
 
@@ -95,6 +101,10 @@ flowchart TD
 | [RoboHarness](./paper-robo-harness.md) | RoboHarness 以技能封装与能力边界管理为重点；HarnessPAI 强调从执行诊断中修订程序并复用失败修复经验。 |
 | [Physical RSI 1.0](./physical-rsi.md) | 相近的物理智能自改进方向；比较时应区分其系统/基准证据与 HarnessPAI 的论文实验口径，不把项目页宣称直接等同于独立复现。 |
 
+## 工程实践
+
+- **部署与复现提示：** 使用本节点方法或资产前，请对照「参考来源」及关联页面核实代码/权重开放状态、评测设定与硬件约束。
+
 ## 结论
 
 **总判：HarnessPAI 提供了一个值得跟踪的“先演化可验证程序，再在 rollout 内稳定复用”的 Physical AI 系统思路；论文报告的增益有吸引力，但当前公开材料尚不足以支持第三方代码级复现。**
@@ -104,6 +114,10 @@ flowchart TD
 3. 系统设计者可将“rollout 内程序固定、rollout 间程序改进”作为控制高层推理成本的架构选项，并检查反馈信号是否足以定位故障。
 4. 比较方法时把冻结动作后端的主实验、跨模型迁移、以及轨迹微调结果分开报告。
 5. 部署评估需同时计算感知/动作推理、硬件/仿真、程序维护和开发成本；“无在线高层 LLM”不等于整体零推理成本。
+
+## 局限与风险
+
+- **适用边界：** 本页归纳受限于所引用原始论文、文档或开源仓库在入库时点披露的实验范围与实现公开度，跨任务/跨平台外推需补充独立验证。
 
 ## 关联页面
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [quadruped, open-source, bldc, actuator, 3d-printing]
 status: complete
-updated: 2026-10-27
+updated: 2026-12-11
 project_id: puguette-quadruped
 code: https://github.com/haruto89610/puguette
 summary: "Puguette：日本开源 12 自由度四足，BLDC + 行星齿轮箱，单关节输出约 55 Nm，执行器可全 3D 打印，MIT。"
@@ -12,6 +12,8 @@ related:
   - ../comparisons/open-source-qdd-actuator-projects.md
   - ../queries/actuator-drive-chain-selection-loop.md
   - ../overview/robot-open-source-wechat-githubstore-18-projects.md
+original:
+  - ../../sources/repos/puguette_quadruped.md
 sources:
   - ../../sources/blogs/wechat_githubstore_18_open_source_robot_projects.md
 ---
@@ -36,7 +38,7 @@ sources:
 - 把「3D 打印行星减速器 + BLDC」做成整机，是 QDD/高扭矩执行器学习的整机案例。
 - 在微信文章《想进入机器人领域吗？学习这18个开源项目就够了》中排第 **11** 位。
 
-## 核心要点（据文章）
+## 核心机制与要点（据文章）
 
 - 使用 BLDC 电机配合行星齿轮箱，单关节输出扭矩约 55 Nm。
 - 执行器可全 3D 打印，方便调整齿数改变减速比；MIT 许可，提供模型文件和说明。
@@ -45,6 +47,26 @@ sources:
 
 - 适合想研究高扭矩执行器设计的人：可通过改齿数试验不同减速比。
 - 以上规格与许可证均出自文章叙述，**未逐项核对官方仓库**；动手前请以官方 README/BOM 为准。
+
+### 源码运行时序图
+
+对应官方仓库 [`haruto89610/puguette@2694b12`](https://github.com/haruto89610/puguette/tree/2694b12)（含初代 USB ODrive 控制入口 `src/new/main.py`、新版 SocketCAN 服务端 `src/newer/Puguette_Server/main.py` 及仿真 `src/PyBullet Simulation/simulation.py`）。以下按新版 CAN 服务端实现展示控制环：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Pad as 手柄 / Socket UDP 输入
+    participant Srv as "src/newer/Puguette_Server/main.py"
+    participant IK as "Gaits.Walk & Kinematics.Model"
+    participant CAN as "socketcan (can0 前腿 / can1 后腿)"
+
+    Pad->>Srv: 发送摇杆与姿态指令 (struct_format >6f14?)
+    Srv->>IK: 步态曲线生成与四足逆运动学解算各腿关节角
+    loop 实时发送控制帧
+        IK->>CAN: 打包 INPUT_POS / CLOSED_LOOP_CONTROL 命令帧至 ODrive 节点 (0..11)
+        CAN-->>IK: 反馈编码器计数与母线电压状态
+    end
+```
 
 ## 机制与架构图
 

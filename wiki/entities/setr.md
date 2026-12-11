@@ -15,6 +15,8 @@ related:
   - ./segformer.md
   - ../entities/transformer-cv-curriculum.md
   - ../queries/robot-perception-stack-selection-loop.md
+original:
+  - ../../sources/papers/setr_arxiv_2012_15840.md
 sources:
   - ../../sources/courses/transformer_cv_applications_syllabus.md
 ---
@@ -56,6 +58,10 @@ flowchart LR
 | 预训练 | 使用 ImageNet 预训练 ViT 权重 |
 | 数据 | ADE20K；注意 crop 尺寸与滑动推理 |
 | 显存 | 高分辨率需梯度检查点或更小 ViT |
+
+### 源码运行时序图
+
+**不适用**：本页为课程大纲视觉变换器分割（SETR）知识点整理，未单独绑定官方开源代码仓。
 
 ## 局限与风险
 

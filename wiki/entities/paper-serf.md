@@ -80,6 +80,10 @@ flowchart LR
 - **特权信息（§5 实现细节）：** 为简化数据关联，使用仿真给出的特权实例标签，而非从 RGB 推出。
 - **记录的计算量：** 论文未报告地图构建、跟踪或推理延迟，复现成本无法从文中判断。论文未给出代码仓库。
 
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2606.12956 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
+
 ## 评测证据与清单说法的对比核对
 
 清单一句话摘要：「Conditions a VLA on an online spatiotemporal neural-point map of the scene and the robot body for long-horizon mobile manipulation.」（作者说明是 LLM 据摘要起草，排序为兴趣打分而非质量评价。）

@@ -19,6 +19,8 @@ related:
   - ./lightnav-er.md
   - ../overview/lightorigins-3blogs-technology-map.md
   - ../overview/spatial-reasoning-benchmarks-technology-map.md
+original:
+  - ../../sources/papers/robospatial_arxiv_2411_16537.md
 sources:
   - ../../sources/papers/robospatial_arxiv_2411_16537.md
   - ../../sources/sites/robospatial-home.md
@@ -59,6 +61,14 @@ summary: "RoboSpatial（CVPR 2025 Oral，arXiv:2411.16537）：3D scan 自动生
 | **数据集** | HF `chanhee-luke/RoboSpatial-Home` |
 | **生成代码** | [NVlabs/RoboSpatial](https://github.com/NVlabs/RoboSpatial) |
 | **开源** | **部分开源** pipeline + benchmark + eval；下游模型权重随 GR00T 等 |
+
+## 核心原理与机制
+
+- RoboSpatial（CVPR 2025 Oral，arXiv:2411.16537）：3D scan 自动生成空间 QA；RoboSpatial-Home 被 Qwen3-VL、Gemini Robotics、GR00T N1.5 采用。
+
+## 工程实践
+
+- **部署与复现提示：** 使用本节点方法或资产前，请对照「参考来源」及关联页面核实代码/权重开放状态、评测设定与硬件约束。
 
 ## 结论
 
@@ -104,6 +114,10 @@ sequenceDiagram
 ```
 
 图依据：NVlabs/RoboSpatial@7a1b901，读过 README.md、robospatial/run_generation.py、robospatial/annotation_generator.py、robospatial/spatial_analysis/relationships.py（仅 import 与函数签名/调用）、scripts/qa_generator.py（文件头与 argparse，未读 QA 生成细节）；spatial_analysis 各子模块与 data_loader 实现未细读，关系判定的具体几何逻辑不在图中展开。
+
+## 局限与风险
+
+- **适用边界：** 本页归纳受限于所引用原始论文、文档或开源仓库在入库时点披露的实验范围与实现公开度，跨任务/跨平台外推需补充独立验证。
 
 ## 关联页面
 

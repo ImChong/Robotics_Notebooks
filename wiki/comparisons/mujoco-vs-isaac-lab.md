@@ -4,6 +4,8 @@ tags: [mujoco, isaac-lab, simulator, locomotion, sim2real, rl]
 status: complete
 updated: 2026-10-09
 summary: "MuJoCo 与 Isaac Lab 在仿真精度、并行效率、sim2real gap 方面的系统性对比，帮助选择适合 locomotion RL 项目的仿真平台。"
+original:
+  - ../../sources/papers/sim2real.md
 sources:
   - ../../sources/papers/sim2real.md
   - ../../sources/blogs/wechat_embodied_ai_lab_robot_training_stack_layers_2026.md
@@ -22,15 +24,41 @@ related:
 
 **背景**：MuJoCo 和 Isaac Lab 是当前 locomotion RL 领域最常用的两款仿真平台。MuJoCo 代表学术研究生态的经典底座，以物理精度和 API 友好性著称；Isaac Lab 是 NVIDIA 的当前官方主线框架，以 GPU 大规模并行训练为核心优势。两者定位不同，选型时需要结合项目规模、硬件资源与研究目标综合判断。
 
-## 一句话定位
+## 一句话定义
 
 > MuJoCo 是"精确、轻量、研究友好"的经典底座；Isaac Lab 是"并行、工业级、GPU 全栈"的训练加速平台——选哪个取决于你的规模需求和生态取向，而非谁更"先进"。
 
 二者在 [训练栈分层地图](../overview/robot-training-stack-layers-technology-map.md) 中分属 **物理/sim2sim** 与 **大平台** 层，可与 [MuJoCo Playground](../entities/mujoco-playground.md)、[mjlab](../entities/mjlab.md) 等入口层 **并存** 而非互斥替代。
 
+## 英文缩写速查
+
+| 缩写 | 英文全称 | 简要说明 |
+|------|----------|----------|
+| Sim2Real | Simulation to Real | 把仿真中学到的策略迁移落地真机的工程主线 |
+| MuJoCo | Multi-Joint dynamics with Contact | 接触丰富的刚体物理仿真引擎 |
+| Isaac Lab | NVIDIA Isaac Lab | 基于 Omniverse 的机器人学习训练框架 |
+| RL | Reinforcement Learning | 通过与环境交互最大化长期回报来学习策略的范式 |
+| API | Application Programming Interface | 应用程序编程接口 |
+| GPU | Graphics Processing Unit | 图形处理器，大规模并行仿真训练的算力基础 |
+| CPU | Central Processing Unit | 中央处理器 |
+| MJX | MuJoCo JAX | MuJoCo 的 JAX/XLA 后端，支持可微与批量仿真 |
+| DR | Domain Randomization | 训练时随机化仿真参数以提升跨域鲁棒迁移 |
+| MJCF | MuJoCo XML Format | MuJoCo 的模型与场景描述格式 |
+| legged_gym | Legged Gym | 足式机器人 RL 训练的常用开源框架 |
+| JAX | JAX | 支持自动微分与 XLA 编译的数值计算库 |
+| PPO | Proximal Policy Optimization | 人形/足式 locomotion 中最常用的 on-policy 策略梯度算法 |
+| Isaac Gym | NVIDIA Isaac Gym | GPU 并行刚体仿真训练环境 |
+| RMA | Rapid Motor Adaptation | 从历史轨迹隐式估计环境参数的快速运动自适应 |
+| AI | Artificial Intelligence | 人工智能 |
+| Locomotion | Robot Locomotion | 足式/人形等无轮移动能力的总称 |
+
 ---
 
-## 核心维度对比
+## 为什么重要
+
+- MuJoCo 与 Isaac Lab 在仿真精度、并行效率、sim2real gap 方面的系统性对比，帮助选择适合 locomotion RL 项目的仿真平台。
+
+## 核心原理：核心维度对比
 
 ```mermaid
 flowchart LR
@@ -68,6 +96,10 @@ flowchart LR
 结论：Genesis 潜力大，但不适合作为当前生产级 locomotion 项目的主选；可作为研究性并行验证平台使用。
 
 ---
+
+## 工程实践与复用建议
+
+- **使用与检索入口：** 对照本页核心机制与关联实体节点，在实际工程与实验复现中按对应具体项目与源码入口核对参数与接口边界。
 
 ## MuJoCo 优势与局限
 
@@ -146,28 +178,6 @@ flowchart LR
 
 ---
 
-## 英文缩写速查
-
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| Sim2Real | Simulation to Real | 把仿真中学到的策略迁移落地真机的工程主线 |
-| MuJoCo | Multi-Joint dynamics with Contact | 接触丰富的刚体物理仿真引擎 |
-| Isaac Lab | NVIDIA Isaac Lab | 基于 Omniverse 的机器人学习训练框架 |
-| RL | Reinforcement Learning | 通过与环境交互最大化长期回报来学习策略的范式 |
-| API | Application Programming Interface | 应用程序编程接口 |
-| GPU | Graphics Processing Unit | 图形处理器，大规模并行仿真训练的算力基础 |
-| CPU | Central Processing Unit | 中央处理器 |
-| MJX | MuJoCo JAX | MuJoCo 的 JAX/XLA 后端，支持可微与批量仿真 |
-| DR | Domain Randomization | 训练时随机化仿真参数以提升跨域鲁棒迁移 |
-| MJCF | MuJoCo XML Format | MuJoCo 的模型与场景描述格式 |
-| legged_gym | Legged Gym | 足式机器人 RL 训练的常用开源框架 |
-| JAX | JAX | 支持自动微分与 XLA 编译的数值计算库 |
-| PPO | Proximal Policy Optimization | 人形/足式 locomotion 中最常用的 on-policy 策略梯度算法 |
-| Isaac Gym | NVIDIA Isaac Gym | GPU 并行刚体仿真训练环境 |
-| RMA | Rapid Motor Adaptation | 从历史轨迹隐式估计环境参数的快速运动自适应 |
-| AI | Artificial Intelligence | 人工智能 |
-| Locomotion | Robot Locomotion | 足式/人形等无轮移动能力的总称 |
-
 ## 参考来源
 
 - [sources/papers/sim2real.md](../../sources/papers/sim2real.md) — Sim2Real 核心论文（Kumar RMA 2021，Rudin 2022，Margolis 2022）
@@ -192,3 +202,7 @@ flowchart LR
 ## 一句话记忆
 
 > MuJoCo 精确轻量，研究首选；Isaac Lab 并行爆炸，大规模 locomotion 训练首选——两者是生态互补关系，而非替代关系。
+
+## 推荐继续阅读
+
+- <https://github.com/Genesis-Embodied-AI/Genesis>

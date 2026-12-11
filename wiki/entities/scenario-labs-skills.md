@@ -3,7 +3,7 @@ type: entity
 project_id: scenario-labs-skills
 tags: [agent-skills, generative-ai, 3d-assets, game-engines, blender, mcp, asset-pipeline]
 status: draft
-updated: 2026-12-09
+updated: 2026-12-11
 project: https://github.com/scenario-labs/skills
 code: https://github.com/scenario-labs/skills
 original:
@@ -67,6 +67,24 @@ flowchart LR
 - 本库静态检查脚本的观察：核心技能脚本共 78 个文件，不少经 `subprocess` 调 ffmpeg；`pillow_render.py` 会从 `fonts.gstatic.com` 取字体，`audio_analysis.py` 会下载一个模型权重并调用 demucs。**未运行任何脚本。**
 - 更新靠 GitHub release（release-please 出版本，读到 `version.txt` 为 0.60.1）与 `npx skills update`；`docs/decisions.md` 说明了不给「装全部」命令、技能里不写安装命令的原因。
 - 专家工具家族 README 的验证口径（均为作者自述）：Unity 在 Unity 6000.3.21f1 上 447 项实测，12 个书面场景盲评 63% 到 97%；Blender 7 战全胜、12 个套件在 Blender 5.2.1 无头通过；Godot 79% 到 92%；Roblox 60% 到 97%；Maya 61% 到 91%；ZBrush 43% 到 91%（完整真机测试被卡死挡住）；**Unreal 10 个技能没在引擎里跑过**，只有 1,534 项用假 `unreal` 模块的离线检查。盲评每场景一位评分者，评的是书面方案，不是成品。
+
+### 源码运行时序图
+
+对应官方仓库 [`scenario-labs/skills@65cdc36`](https://github.com/scenario-labs/skills/tree/65cdc36)（除面向编码代理的 `skills/*` SKILL.md 资产包外，仓库还提供 `.agents/skills/skill-creator/scripts/run_eval.py` 与 `run_loop.py` 自动化评估管线）。以下按核对脚本展示技能加载与评估回路：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor CLI as "npx skills add / run_loop.py"
+    participant Skills as "skills/*/SKILL.md (DCC/引擎资产技能)"
+    participant Eval as "skill-creator/scripts/run_eval.py"
+    participant Tuner as "skill-creator/scripts/run_loop.py"
+
+    CLI->>Skills: 安装或读取目标领域技能上下文规范
+    CLI->>Tuner: 启动技能触发率与描述词自动调优循环
+    Tuner->>Eval: 在基准测试集上并发评测代理触发准确性
+    Eval-->>Tuner: 返回指标报告用于迭代改写 SKILL.md 描述并保存最佳版本
+```
 
 ## 局限
 

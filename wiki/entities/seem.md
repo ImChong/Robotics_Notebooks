@@ -16,6 +16,8 @@ related:
   - ../concepts/image-segmentation-taxonomy.md
   - ../entities/transformer-cv-curriculum.md
   - ../queries/robot-perception-stack-selection-loop.md
+original:
+  - ../../sources/papers/seem_arxiv_2304_06718.md
 sources:
   - ../../sources/courses/transformer_cv_applications_syllabus.md
 ---
@@ -60,6 +62,10 @@ flowchart LR
 | 选型 | 只要交互点选→SAM；要文本/全景接口→SEEM 或后续统一模型 |
 | 部署 | 测多提示组合延迟；文本塔增加显存 |
 | 具身 | 与 VLM 规划器串联：语言→提示→掩码→抓取 |
+
+### 源码运行时序图
+
+**不适用**：本页为课程大纲视觉分割模型（SEEM）知识点整理，未单独绑定官方开源代码仓库运行分析。
 
 ## 局限与风险
 

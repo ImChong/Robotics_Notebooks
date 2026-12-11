@@ -40,7 +40,7 @@ related:
 
 这是 PAL Robotics 的 TIAGo ROS 2 Humble 仿真启动仓，模型、控制和示例依赖其他包，不是单仓可直接运行的仿真器。启动文件启用模拟时钟、构造资源路径并包含 Gazebo world，随后声明生成机器人与 bringup；导航和 MoveIt 分别由开关启用，公开导航路径才传入相应公开仿真配置。README 推荐 Cyclone DDS 是其环境观察而非所有部署硬性要求。启动图描述 include 和条件，不保证节点就绪顺序；未启动 Gazebo。
 
-### 源码调用时序
+### 源码运行时序图
 
 ```mermaid
 sequenceDiagram

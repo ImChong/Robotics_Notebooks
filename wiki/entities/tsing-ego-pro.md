@@ -9,6 +9,8 @@ related:
   - ../overview/ego-category-01-data-collection.md
   - ./paper-ego-oscar.md
   - ./handumi.md
+original:
+  - ../../sources/sites/tsing-ego-pro.md
 sources:
   - ../../sources/sites/tsing-ego-pro.md
   - ../../sources/blogs/tsing-ego-pro-release.md
@@ -59,6 +61,10 @@ flowchart LR
 | 传输与计算 | GMSL2 链路；背包端 80 TOPS，支持现场质检提示 |
 
 选型时应向厂商确认相机帧率和标定、同步测量起止点、数据格式、存储容量、算力精度、续航工况及接口支持；实际测试遮挡、光照变化和连续采集质量。
+
+### 源码运行时序图
+
+**不适用**：已核对清华/Tsing-Ego-Pro 公开产品页与发布介绍，商业穿戴硬件产品未公开底层固件或 SDK 源码。
 
 ## 局限与风险
 

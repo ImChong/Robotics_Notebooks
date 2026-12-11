@@ -1,4 +1,6 @@
 # Exploring Artificial Intelligence（William Theisen）
+- **核对范围：** 已抓取并核对 https://ai.williamtheisen.com/ 官方页面（`web_13a/extra_site_williamtheisen.txt`，41,309 字符）与 `wtheisen/nd-cse-30124@6c6db06`。
+- **通读：** 已完成
 
 > 来源归档
 

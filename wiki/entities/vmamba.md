@@ -7,12 +7,14 @@ tags:
   - deep-learning
   - backbone
 status: complete
-updated: 2026-08-12
+updated: 2026-12-11
 summary: "VMamba 提出 2D 选择性扫描（SS2D）等视觉化状态空间模块，构建分层 Visual State Space 骨干，在分类/检测/分割上挑战 ViT。"
 related:
   - ../concepts/state-space-model-ssm.md
   - ../comparisons/rnn-cnn-transformer-mamba.md
   - ../entities/transformer-cv-curriculum.md
+original:
+  - ../../sources/papers/vmamba_arxiv_2401_10166.md
 sources:
   - ../../sources/courses/transformer_cv_applications_syllabus.md
 ---
@@ -54,6 +56,26 @@ flowchart LR
 | 复现 | 跟随官方仓库与扫描核版本 |
 | 对照 | 同 FLOPs 对比 DeiT/Swín/SegFormer |
 | 作业 | 医学线关注 U-Mamba/SegMamba 与 BraTS 协议 |
+
+### 源码运行时序图
+
+对应官方仓库 [`MzeroMiko/VMamba@2ed52ea`](https://github.com/MzeroMiko/VMamba/tree/2ed52ea)（主入口 `classification/main.py`、核心骨干 `classification/models/vmamba.py` 及 SS2D 选择性扫描实现）。以下按分类/主干运行链路展示四向交叉扫描流水线：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor CLI as "classification/main.py"
+    participant Model as "classification/models/vmamba.py (VSSM)"
+    participant SS2D as "Cross-Scan / Selective Scan (四向 2D 扫描)"
+    participant Loss as "LabelSmoothingCrossEntropy / Optimizer"
+
+    CLI->>Model: 根据 YAML 配置加载层级金字塔 VMamba 模型与分布式设置
+    loop 训练与验证步
+        Model->>SS2D: 将 2D 特征图沿四个对角/行列方向展开为 1D 序列并执行 SSM 递推
+        SS2D-->>Model: Cross-Merge 还原 2D 空间表征进入下一阶段下采样
+        Model-->>Loss: 经全局池化与分类头输出预测并反传梯度
+    end
+```
 
 ## 局限与风险
 

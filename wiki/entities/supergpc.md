@@ -5,7 +5,7 @@ project: https://www.dollhouserobots.com/posts/super-gpc
 code: https://github.com/DollhouseRobotics/super-gpc
 tags: [humanoid, motion-tracking, model-based-rl, behavioral-foundation-model, sim2real]
 status: complete
-updated: 2026-12-09
+updated: 2026-12-11
 summary: Dollhouse Robotics 将 SuperMimic 式跟踪训练接入 GPC，在单张 RTX 5090 上约 29.7 小时完成 G1 跟踪器、动作先验和摇杆适配器，并展示同一先验上的真机任务混合。
 related:
   - ./paper-gpc-generative-pretrained-controllers.md
@@ -74,6 +74,8 @@ flowchart LR
 ## 工程实践：源码运行时序图
 
 下图基于公开的训练入口与 checkpoint 依赖，不把博客中的真机混合控制器当成已核对源码。
+
+### 源码运行时序图
 
 ```mermaid
 sequenceDiagram

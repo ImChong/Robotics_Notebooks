@@ -1,4 +1,6 @@
 # An Observation on Generalization
+- **核对范围：** 已抓取并通读 Simons Institute 对谈实录正文（`web_13a/site_talk_ilya.txt`，48,131 字符）。
+- **通读：** 已完成
 
 - **标题：** An Observation on Generalization
 - **类型：** talk（受邀报告）

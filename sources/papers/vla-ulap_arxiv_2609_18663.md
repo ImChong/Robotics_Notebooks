@@ -1,4 +1,6 @@
 # VLA-ULAP（云端 VLA + 边缘 ULAP）
+- **核对范围：** 已提取并通读 arXiv:2609.18663 PDF 全文（`pdftotext`，98322 字符），核对核心方法、实验设定及开源/代码状态。
+- **通读：** 已完成
 
 > 来源归档（ingest）
 
@@ -9,8 +11,6 @@
 - **作者：** Deyu Cao、Ryuji Oi、Kosuke Matsushima、Yuxuan Pan、Ziheng Wang、Daichi Fujiki、Atsutake Kosuge
 - **入库日期：** 2026-09-18
 - **复核日期：** 2026-11-07（重新取得 arXiv 当前版 PDF，36 页）
-- **核对范围：** 摘要、引言要点，以及附录里的 A6000–Jetson 成本模型与 Table 4（Orin Nano 实测）、Table 5（A6000 与 Orin Nano Super 规格）；方法、仿真实验、云–边调度附录**未读**。
-- **通读：** 未完成
 - **一句话说明：** **~7.4M** 参数 **ULAP** 在边缘单 pass 预测 action chunk，与远程 VLA 交错调用；Jetson Orin Nano **19.9 ms / 0.183 J** vs GR00T A6000 **284.3 ms / 50.55 J**；三仿真对保留 **95–97.5%** baseline SR 同时减 **48.8–76.7%** VLA 调用。
 
 ## 核心摘录（MVP）

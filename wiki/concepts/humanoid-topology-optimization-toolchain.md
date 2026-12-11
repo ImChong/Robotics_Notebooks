@@ -14,6 +14,8 @@ related:
   - ../entities/paper-humanoid-leg-generative-design-dynamics.md
   - ../queries/humanoid-hardware-selection.md
   - ../../roadmap/depth-humanoid-hardware-design.md
+original:
+  - ../../sources/blogs/wechat_zanehub_humanoid_topo_opt_toolchain_2026-09-26.md
 sources:
   - ../../sources/blogs/wechat_zanehub_humanoid_topo_opt_toolchain_2026-09-26.md
   - ../../sources/blogs/wechat_zanehub_robot_structural_modal_analysis.md
@@ -45,7 +47,7 @@ summary: "人形结构轻量化不是单点「拓扑优化软件」，而是工�
 - **载荷环境比工业臂苛刻。** 落地冲击可达体重数倍、步态累计循环可达 **10⁷** 高周疲劳、一阶模态须与伺服带宽错开（见 [结构模态分析](./robot-structural-modal-analysis.md)）。非设计区（轴承、螺栓、走线、维护空间）多，优化结果极易「密度云漂亮、装不上或过不了疲劳」。
 - **工具链差距在输入输出，不在求解器 logo。** 文内强调：一半以上工时花在 **工况谱** 与 **验证闭环**；拓扑优化只回答「材料该去哪」，敢不敢装机取决于重建后 FEA 与试验。
 
-## 数学骨架（SIMP 为主）
+## 核心原理：数学骨架（SIMP 为主）
 
 常见刚度最大化表述：
 
@@ -130,8 +132,11 @@ $$
 
 **杆系点阵** 比刚度高、建模简单，适合非承载壳体填腔与吸能；**TPMS（如 Gyroid）** 曲率连续、应力集中小，适合承载/散热一体。常用 **「宏观拓扑定骨架 + 点阵填腔」**；代价是疲劳分散性大、CT 检测贵、去粉与表面光整工作量大——关键承载路径上点阵前应先做 **试样级疲劳统计**（Autodesk 下肢公开案例含小型疲劳试验机）。
 
-## 常见误区
+## 工程实践与复用建议
 
+- **使用与检索入口：** 对照本页核心机制与关联实体节点，在实际工程与实验复现中按对应具体项目与源码入口核对参数与接口边界。
+
+## 常见误区与局限
 1. 把 TO 当成一个软件按钮，跳过 **工况谱** 与 **非设计区** → 结果不可制造或不敢装机。
 2. 拿优化软件内云图刚度当最终性能，跳过 **重建后 FEA**。
 3. 忽视 **模态约束** → 与 [结构模态](./robot-structural-modal-analysis.md) / 控制带宽冲突。

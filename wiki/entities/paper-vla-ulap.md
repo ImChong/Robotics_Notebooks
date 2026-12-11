@@ -17,6 +17,8 @@ related:
   - ./paper-pi05-open-world-vla.md
   - ./paper-harness-vla.md
   - ../tasks/manipulation.md
+original:
+  - ../../sources/papers/vla-ulap_arxiv_2609_18663.md
 sources:
   - ../../sources/papers/vla-ulap_arxiv_2609_18663.md
 summary: "VLA-ULAP（arXiv:2609.18663，东京大学）：7.4M ULAP 边缘 chunk 预测与云端 VLA 交错；Orin Nano 20.7 ms（当前版）；减 45.3–77.3% VLA 调用仍留 95.0–98.5% SR；SO-101 真机与 latency-aware LIBERO-Safety +11–15.5 pp vs π₀.₅。"
@@ -84,6 +86,10 @@ flowchart TB
 | 能耗 accounting | 论文用 **successful-episode** 级 time/energy — 失败 trial 不计会偏乐观 |
 | 对照 | ACT / SP-VLA on VLA-JEPA；[APXInf](./apxinf.md) 单栈 onboard |
 | 部署 | 需 cloud 链路 — 纯 offline 机器人不适用 |
+
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2609.18663 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
 
 ## 实验与评测
 

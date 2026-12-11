@@ -7,12 +7,14 @@ tags:
   - deep-learning
   - backbone
 status: complete
-updated: 2026-08-12
+updated: 2026-12-11
 summary: "Vim 将双向 Mamba 扫描引入视觉骨干，以近线性复杂度做图像分类与密集预测，探索无注意力的通用视觉主干。"
 related:
   - ../concepts/state-space-model-ssm.md
   - ../comparisons/rnn-cnn-transformer-mamba.md
   - ../entities/transformer-cv-curriculum.md
+original:
+  - ../../sources/papers/vision_mamba_vim_arxiv_2401_09417.md
 sources:
   - ../../sources/courses/transformer_cv_applications_syllabus.md
 ---
@@ -54,6 +56,26 @@ flowchart LR
 | 复现 | 跟随官方仓库与扫描核版本 |
 | 对照 | 同 FLOPs 对比 DeiT/Swín/SegFormer |
 | 作业 | 医学线关注 U-Mamba/SegMamba 与 BraTS 协议 |
+
+### 源码运行时序图
+
+对应官方仓库 [`hustvl/Vim@dd0358a`](https://github.com/hustvl/Vim/tree/dd0358a)（分类入口 `vim/main.py`、模型实现 `vim/models_mamba.py` 及检测配置 `det/configs/common/models/mask_rcnn_vimdet.py`）。以下按 `vim/main.py` 展示双向视觉状态空间模型训练链：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor CLI as "vim/main.py"
+    participant Data as "datasets.py (build_dataset)"
+    participant Model as "vim/models_mamba.py (VisionMamba)"
+    participant Eng as "engine.py (train_one_epoch / evaluate)"
+
+    CLI->>Data: 加载 ImageNet 数据增强管线与类别数配置
+    CLI->>Model: 通过 timm register_model 实例化双向 SSM 骨干 (含位置编码)
+    loop 训练 epoch
+        Eng->>Model: 对 Patch Token 序列做前向与反向双通道扫描融合
+        Model-->>Eng: 取中间/末尾类别 Token 输出 logits 并按 NativeScaler 更新权重
+    end
+```
 
 ## 局限与风险
 

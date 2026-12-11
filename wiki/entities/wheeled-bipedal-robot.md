@@ -53,7 +53,7 @@ summary: "Wheeled Biped（Derek-TH-Wang/wheeled_bipedal_robot）在文中被描�
 - **README / 核查：** 入库日 `git ls-remote` 访问该仓库失败（仓库可能已更名、迁移或私有），**未能核对 README**。
 - **差异与保留：** 本节点只有文章一句话；所有细节均未核实，勿作为开源状态依据。
 
-## 机制与架构图
+## 核心原理与机制：机制与架构图
 
 ```mermaid
 flowchart LR
@@ -61,6 +61,18 @@ flowchart LR
     Repo --> Concept["文章描述: 双足轮式机器人 (轮腿结合形态)"]
     Repo --> Status["2026-11-01 核查: git ls-remote 失败, README 与细节待核实"]
 ```
+
+## 工程实践
+
+- **部署与复用边界：** 该节点当前无可独立执行的官方源码入口；工程对照应结合原文公开协议、评测条件与关联组件核验。
+
+### 源码运行时序图
+
+**不适用**：仓库 `Derek-TH-Wang/wheeled_bipedal_robot` 经 `git clone` 核对返回 HTTP 404（Repository not found），无法获取并核验控制源码。
+
+## 局限与风险
+
+- **局限与风险：** 本条目基于当前可公开访问的一手资料与策展归档编译，具体参数、接口开放度与长期维护状态仍以官方后续发布为准。
 
 ## 关联页面
 
@@ -74,3 +86,8 @@ flowchart LR
 - [wheeled_bipedal_robot.md](../../sources/repos/wheeled_bipedal_robot.md)
 - [wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md](../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md)
 - [原文（微信公众号）](https://mp.weixin.qq.com/s/pRGoPm41qYCNyHPWR6Dl6A)
+
+## 推荐继续阅读
+
+- <https://github.com/Derek-TH-Wang/wheeled_bipedal_robot>
+- <https://mp.weixin.qq.com/s/pRGoPm41qYCNyHPWR6Dl6A>

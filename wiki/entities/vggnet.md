@@ -58,6 +58,10 @@ flowchart LR
 | 机器人 | 优先 ResNet/高效 CNN；VGG 算力与显存偏高 |
 | 特征 | 取卷积末端作编码器时注意去掉 FC |
 
+### 源码运行时序图
+
+**不适用**：本页为课程大纲经典卷积骨干（VGGNet）结构笔记，无官方配套现代训练仓源码核查。
+
 ## 局限与风险
 
 全连接巨大、收敛慢于残差网；深而无残差时梯度更难。现代骨干请优先 [ResNet](./paper-resnet-deep-residual-learning.md) 或 ViT。

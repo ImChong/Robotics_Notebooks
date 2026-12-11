@@ -9,7 +9,7 @@ tags:
   - ustc
   - ace-robotics
 status: complete
-updated: 2026-11-11
+updated: 2026-12-11
 project_id: vla-mopd
 arxiv: "2611.12286"
 code: https://github.com/yxuan1234/VLA-MOPD
@@ -102,6 +102,29 @@ flowchart TD
 - **教师来源（§5.1、§5.4）：** LIBERO Spatial / Object / Goal 的教师是 RLinf 已有的 PPO 多任务检查点，LIBERO-10 教师是在该检查点上再 PPO 训练 120 步；RoboTwin 为任务路由的 PPO 教师；真机教师是各任务单任务 SFT。
 - **rollout 预算（§5.3、图 3b）：** 64 / 32 / 16 环境对应每优化步 256 / 128 / 64 条轨迹，步 500 时平均成功率分别 98.9% / 95.2% / 94.5%。
 - **真机（§5.4、附录 C）：** Piper 单臂（6 关节加夹爪），主视角与腕部相机，图像 640×480 缩放填充到 224×224，动作 30 Hz；训练时预测并执行 50 步，评测时预测 50 步但只执行前 25 步再重新预测。两轮 rollout，每轮每任务 50 条轨迹，每轮训练 1 个 epoch。任务：Pick Banana、Stack Cup、Sort Number。
+
+### 源码运行时序图
+
+对应官方仓库 [`yxuan1234/VLA-MOPD@803ab1b`](https://github.com/yxuan1234/VLA-MOPD/tree/803ab1b)（由 `docs/opd-training-launch.md` 调起 `examples/embodiment/run_embodiment.sh` 与评估脚本 `evaluations/eval_embodied_agent.py`，配置文件位于 `examples/embodiment/config/opd/libero/`）。以下按核对源码展示 On-Policy 蒸馏训练与评测主链：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor SH as "examples/embodiment/run_embodiment.sh"
+    participant RL as "RLinf / Ray 运行框架 (Pi0.5 Student)"
+    participant Env as "LIBERO 并行仿真环境"
+    participant Teach as "Task-Routed 冻结专家 Teacher"
+    participant Eval as "evaluations/eval_embodied_agent.py"
+
+    SH->>RL: 启动 Ray 集群并加载 examples/embodiment/config/opd/libero/
+    loop On-Policy 蒸馏迭代
+        RL->>Env: Student 策略 (LM LoRA + Full Action Expert) 自主采样 LIBERO rollout
+        Env-->>RL: 返回多任务观测流与步态状态
+        RL->>Teach: 按任务路由查询冻结专家的中间 flow 状态转移目标
+        Teach-->>RL: 提供参考引导与 KL/蒸馏目标更新 Student 参数
+    end
+    SH->>Eval: 使用 global-step 检查点运行独立评估
+```
 
 ## 实验结果（论文自述）
 

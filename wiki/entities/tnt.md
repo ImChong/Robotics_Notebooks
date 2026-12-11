@@ -7,7 +7,7 @@ tags:
   - image-classification
   - backbone
 status: complete
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "TNT（Transformer-in-Transformer）在 patch 内再对 pixel token 做内层 Transformer，增强局部建模，是 ViT 之后的视觉 Transformer 变体。"
 related:
   - ../concepts/vision-transformer.md
@@ -61,6 +61,27 @@ flowchart TB
 | 作业 | 固定 ImageNet/CIFAR 配置，先复现官方精度再改增强 |
 | 超参 | 内外层深度与头数分开调；显存高于同规模 ViT |
 | 机器人 | 作骨干需测延迟；局部增强不一定转化为闭环收益 |
+
+### 源码运行时序图
+
+对应官方仓库 [`huawei-noah/CV-Backbones@f90e129`](https://github.com/huawei-noah/CV-Backbones/tree/f90e129) 下的 `tnt_pytorch/` 子目录（模型定义 `tnt_pytorch/tnt.py`、`pyramid_tnt.py` 与训练入口 `tnt_pytorch/train.py`）。以下按核对源码展示双层嵌套 Transformer 块前向链：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor CLI as "tnt_pytorch/train.py"
+    participant Model as "tnt_pytorch/tnt.py (TNT)"
+    participant Inner as "Inner Transformer (像素小块级注意力)"
+    participant Outer as "Outer Transformer (视觉 Patch 级注意力)"
+
+    CLI->>Model: 送入图像张量并切分为外层 Patch 与内层子像素块
+    loop 每个 TNT Block 堆叠层
+        Model->>Inner: 在单个 Patch 内部子块间做局部自注意力更新细节特征
+        Inner-->>Outer: 投影融合进外层 Patch 嵌入向量
+        Outer-->>Model: 在全局 Patch 序列间做自注意力交互
+    end
+    Model-->>CLI: 经分类头输出预测 logits 并反传优化
+```
 
 ## 局限与风险
 

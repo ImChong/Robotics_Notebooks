@@ -13,6 +13,8 @@ related:
   - ../methods/ppo.md
   - ../concepts/motion-retargeting.md
   - ./paper-notebook-dexterity-from-smart-lenses-multi-fingered-robot.md
+original:
+  - ../../sources/papers/humanoid_pnb_object-centric-dexterous-manipulation-from-human.md
 sources:
   - ../../sources/papers/humanoid_pnb_object-centric-dexterous-manipulation-from-human.md
 summary: "把物体操控到目标状态是灵巧操作的基本而重要的技能。人手动作展现了高超操控力，是训练多指手机器人的宝贵数据。本文通过分层策略弥合人手与机器人手的具身差距：① 高层——在大规模人手动捕数据上训练的轨迹生成模型，依目标物体状态合成手腕运动；② 低层——用深度强化学习做手指操控控制器，扎根于机器人本体。在 10 个家用物体上评测，对新物体几何与新目标状态泛化，并在双臂灵巧机器人系统上完成 sim-to-real。"
@@ -91,7 +93,6 @@ sequenceDiagram
 
 ## 实验与评测
 
-
 **设置**：两只 Shadow Hand 分别装在两台 UR10e 上（仿真与真机同构）。训练数据为 ARCTIC 人手动捕：选 9 个物体、每物体 16 条序列训练，其余物体与序列作测试。仿真 10 个 seed，真机每项 20 次。基线：手指关节映射 / 指尖 IK 映射后端到端模仿、Vanilla RL（PPO 同时学手臂与手指），以及去掉数据增强循环（w/o DAL）、加指尖匹配奖励（w. FR）的消融。
 
 **高层规划器**（误差，越低越好；MLP / RNN / 本文）：已见物体 TE 5.4 / 5.0 / **4.2**、OE 14.6 / 12.4 / **9.6**；未见轨迹 OE 9.4 / 9.2 / **7.2**；未见物体 TE 18.2 / 17.7 / **12.4**、OE 109.4 / 82.2 / **75.5**。
@@ -120,6 +121,10 @@ sequenceDiagram
 | [Dexterity from Smart Lenses](./paper-notebook-dexterity-from-smart-lenses-multi-fingered-robot.md) | 智能眼镜采集的第一视角人手数据 | 数据源为日常佩戴设备；ObjDex 用实验室动捕数据集 ARCTIC |
 | [Being-H0](./paper-notebook-being-h0-vision-language-action-pretraining-from.md) | 人手动作 token 化后 VLA 预训练 | 端到端；ObjDex 只把人手先验用于高层手腕轨迹 |
 
+## 工程实践
+
+- **部署与复现提示：** 使用本节点方法或资产前，请对照「参考来源」及关联页面核实代码/权重开放状态、评测设定与硬件约束。
+
 ## 结论
 
 **这篇工作用分层切开人手与机器人手的具身差距：高层沿用人类动捕合成手腕轨迹，低层的手指操控则完全交给扎根机器人本体的强化学习。**
@@ -139,7 +144,7 @@ sequenceDiagram
 - **只能类别内泛化**：高层规划器按类别条件化，跨类别只能「借用」已训类别 id；ARCTIC 仅 11 个物体，难以系统测试。
 - **复现依赖**：Isaac Gym（Preview 3/4）+ ARCTIC 数据集，每条人手片段单独训练一个策略。
 
-## 与其他页面的关系
+## 关联页面与与其他页面的关系
 
 - 分类父节点：[paper-notebook-category-06-manipulation](../overview/paper-notebook-category-06-manipulation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

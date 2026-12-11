@@ -13,6 +13,8 @@ related:
   - ./paper-notebook-egodex-learning-dexterous-manipulation-from-larg.md
   - ./robotwin.md
   - ../methods/pi0-policy.md
+original:
+  - ../../sources/papers/humanoid_pnb_h-rdt.md
 sources:
   - ../../sources/papers/humanoid_pnb_h-rdt.md
 summary: "机器人操作模仿学习面临大规模高质量机器人演示稀缺的根本难题。近期机器人基础模型常在跨本体机器人数据上预训练以扩规模，但不同本体的形态与动作空间差异大，统一训练难。H-RDT（Human to Robotics Diffusion Transformer）用人类操作数据增强机器人操作：核心洞察是带配对 3D 手姿标注的大规模第一视角人类操作视频蕴含丰富行为先验，能惠及机器人策略学习。采用两阶段：① 在大规模第一视角人类操作数据上预训练；② 用模块化动作编/解码器在机器人专属数据上做跨本体微调。模型是 2B 参数的扩散 Transformer，用流匹配建模复杂动作分布。仿真/真机较从零训练分别 +13.9% / +40.5%，超过 Pi0 与 RDT 基线。"
@@ -94,7 +96,6 @@ sequenceDiagram
 
 ## 实验与评测
 
-
 **设置**：预训练用 EgoDex 第一视角人手视频（48 维手部姿态动作）；微调与评测覆盖仿真 RoboTwin 2.0（Aloha-Agilex-1.0、双臂 Franka）和 3 个真机平台（双臂 ARX5、Aloha-Agilex-2.0 双 Piper、双 UR5 + UMI）。基线：RDT、π₀、同架构不做人类预训练（w/o human）。
 
 | 场景 | RDT | π₀ | w/o human | **H-RDT** |
@@ -118,6 +119,10 @@ sequenceDiagram
 | [Humanoid Policy ~ Human Policy](./paper-notebook-humanoid-policy-human-policy.md) | 与任务对齐的 PH2D 人类数据 | 单阶段协同训练；H-RDT 是「人类预训练 → 机器人微调」两阶段 |
 | [Being-H0](./paper-notebook-being-h0-vision-language-action-pretraining-from.md) | 人手视频 + 手部动作 token | 走 VLA 路线并量化手部动作；H-RDT 用流匹配直接回归连续动作 |
 
+## 工程实践
+
+- **部署与复现提示：** 使用本节点方法或资产前，请对照「参考来源」及关联页面核实代码/权重开放状态、评测设定与硬件约束。
+
 ## 结论
 
 **H-RDT 的关键取舍，是把预训练数据源从「跨本体机器人数据」换成「带 3D 手姿标注的第一视角人类视频」，再用模块化动作编/解码器把本体差异整个推迟到微调阶段处理。**
@@ -137,7 +142,7 @@ sequenceDiagram
 - **论文未单列局限节**；以上边界来自实验设置本身。
 - **复现门槛**：预训练需 EgoDex 全量数据与 T5-XXL 语言编码器；README 的微调路径以 RoboTwin 2.0 为例，其他机器人需自行在 `datasets/dataset.py` 注册。
 
-## 与其他页面的关系
+## 关联页面与与其他页面的关系
 
 - 分类父节点：[paper-notebook-category-06-manipulation](../overview/paper-notebook-category-06-manipulation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)

@@ -6,6 +6,8 @@ related:
   - ./mdp.md
   - ../methods/reinforcement-learning.md
   - ../methods/policy-optimization.md
+original:
+  - ../../sources/papers/policy_optimization.md
 sources:
   - ../../sources/papers/policy_optimization.md
 summary: "Bellman 方程"
@@ -166,6 +168,18 @@ DP 需要遍历整个状态空间——对人形机器人不可能（状态空�
 - Bellman, *Dynamic Programming* (1957) — Bellman 方程原始提出
 - Sutton & Barto, *Reinforcement Learning: An Introduction* (2nd ed.) — RL 中 Bellman 方程的标准教材
 - Bertsekas, *Dynamic Programming and Optimal Control* — 动态规划理论权威参考
+
+## 核心原理与机制
+
+- Bellman 方程
+
+## 工程实践与复用建议
+
+- **使用与检索入口：** 对照本页核心机制与关联实体节点，在实际工程与实验复现中按对应具体项目与源码入口核对参数与接口边界。
+
+## 局限与风险
+
+- **适用边界：** 本页归纳受限于所引用原始论文、文档或开源仓库在入库时点披露的实验范围与实现公开度，跨任务/跨平台外推需补充独立验证。
 
 ## 关联页面
 

@@ -10,6 +10,8 @@ related:
   - ./paper-lpwm.md
   - ./paper-lewm.md
   - ../methods/model-based-rl.md
+original:
+  - ../../sources/papers/skyjepa_arxiv_2606_23444.md
 sources:
   - ../../sources/papers/skyjepa_arxiv_2606_23444.md
   - ../../sources/blogs/wechat_deepblue_lecun_jepa_11_papers_2026-10-20.md
@@ -17,6 +19,8 @@ summary: "SkyJEPA（arXiv:2606.23444）：JEPA 潜动力学加物理启发探针
 ---
 
 # SkyJEPA（四旋翼长时域世界模型）
+
+## 一句话定义
 
 **SkyJEPA** 用 JEPA 式潜动力学预测四旋翼的长时域状态，并用物理启发探针把潜变量映射为可解释状态，再用采样型最优控制在嵌入式硬件上做高频闭环控制。
 
@@ -81,6 +85,10 @@ flowchart TD
 
 - 训练数据完全在仿真生成，降低实机数据采集风险。
 - 探针的存在使模型可解释，便于调试哪一部分误差来自物理模型、哪一部分来自残差网络。
+
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2606.23444 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
 
 ## 局限与风险
 

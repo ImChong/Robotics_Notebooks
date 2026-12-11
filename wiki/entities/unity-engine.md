@@ -103,6 +103,10 @@ flowchart TB
   unity_host --> OUT[合成图像 / VR 演示 / Sim2Real 视觉]
 ```
 
+### 源码运行时序图
+
+**不适用**：Unity 为商业闭源专有 3D 引擎，运行时核心引擎源码未对公众开放。
+
 ## 与 Unreal Engine 5 的简要对照
 
 | 维度 | Unity | UE5 |

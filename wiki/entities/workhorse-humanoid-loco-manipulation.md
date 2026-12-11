@@ -13,6 +13,8 @@ related:
   - ./paper-motionwam-humanoid-loco-manipulation-wam.md
   - ../overview/frontier-humanoid-quadruped-2026-10-05-10-09.md
   - ../overview/frontier-manipulation-2026-10-05-10-09.md
+original:
+  - ../../sources/papers/workhorse_arxiv_2610_09117.md
 sources:
   - ../../sources/papers/workhorse_arxiv_2610_09117.md
   - ../../sources/sites/workhorse.md
@@ -25,7 +27,7 @@ summary: "Workhorse 用免机器人示范的五链路人体姿态同时训练视
 
 **Workhorse**（*Learning Robust Whole-Body Humanoid Loco-Manipulation from Human Data*，[arXiv:2610.09117](https://arxiv.org/abs/2610.09117)，[项目页](https://hybridrobotics.github.io/workhorse/)）的关键选择是让人体动作成为机器人学习的接口，而不是先把人体动作 retarget 成机器人关节轨迹。相同的人类五链路示范分别训练视觉 planner 和 RL whole-body tracker，再用相互模拟部署误差的数据增强缩小二者之间的能力差距。
 
-## 一句话理解
+## 一句话定义
 
 **人体示范直接定义躯干、双腕、双脚目标；视觉策略规划这些目标，强化学习全身跟踪器把目标转成 G1 关节控制。**
 
@@ -75,6 +77,14 @@ flowchart TB
 - **不做关节 retargeting：** 两个策略在同一人体姿态记录上分别训练，不先合成机器人关节轨迹标签。人体 link 的参考位置由固定 per-link offset 适配机器人。
 - **跨策略误差增强：** tracker 训练期间随机加入最多约 10 cm 水平和 10° yaw 的漂移，模拟规划目标误差；planner 训练则扰动历史并将人从图像分割 / inpaint 后渲染机器人，以适应估计与 tracker 可实现范围不一致。
 
+## 为什么重要
+
+- Workhorse 用免机器人示范的五链路人体姿态同时训练视觉 flow-matching planner 与 RL 全身 tracker；G1 真机完成箱子分拣、接物和行李箱交互；仿真 box sorting 成功率 77%，40 N·s 推扰时 64%；代码未发布。
+
+## 核心原理与机制
+
+- **核心要点：** Workhorse 用免机器人示范的五链路人体姿态同时训练视觉 flow-matching planner 与 RL 全身 tracker；G1 真机完成箱子分拣、接物和行李箱交互；仿真 box sorting 成功率 77%，40 N·s 推扰时 64%；代码未发布。
+
 ## 实验与结果
 
 | 评测 | 论文报告 | 口径 |
@@ -94,6 +104,18 @@ flowchart TB
 
 - 与 [MotionWAM](./paper-motionwam-humanoid-loco-manipulation-wam.md) 相比，Workhorse 的 planner 显式从 egocentric 图像规划未来 link targets，底层再由 RL tracker 执行；不能只因使用 flow matching 就把它等同于世界–动作模型。
 - 相较机器人遥操作示范，Workhorse 将采集入口前移到人体 tracker 数据，但依然需要时间同步与机器人几何偏移设定。
+
+## 工程实践
+
+- **部署与复用边界：** 该节点当前无可独立执行的官方源码入口；工程对照应结合原文公开协议、评测条件与关联组件核验。
+
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2610.09117 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
+
+## 局限与风险
+
+- **局限与风险：** 当前公开来源未附带可一键复现的完整官方代码与硬件标定配置，跨平台部署与泛化表现仍需以独立复现实验验证。
 
 ## 关联页面
 

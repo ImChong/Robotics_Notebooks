@@ -29,6 +29,8 @@ related:
   - ./paper-correctvla.md
   - ./paper-emerge-policy.md
   - ../overview/open-source-system-loop-7-papers-technology-map.md
+original:
+  - ../../sources/papers/zetta_arxiv_2608_16590.md
 sources:
   - ../../sources/papers/zetta_arxiv_2608_16590.md
   - ../../sources/sites/zetta-air-embodied-brain.md

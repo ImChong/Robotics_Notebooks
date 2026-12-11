@@ -1,4 +1,6 @@
 # Scanford（项目页）
+- **核对范围：** 已抓取并通读 Scanford 官方项目主页全文（`web_13a/extra_site_scanford.txt`，10,074 字符）。
+- **通读：** 已完成
 
 > 来源归档（ingest 关联资料）
 

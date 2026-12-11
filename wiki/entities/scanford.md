@@ -16,6 +16,8 @@ related:
   - ../concepts/data-flywheel.md
   - ../tasks/manipulation.md
   - ../queries/humanoid-robot-data-collection-landscape.md
+original:
+  - ../../sources/sites/scanford.md
 sources:
   - ../../sources/sites/scanford.md
   - ../../sources/papers/scanford_robot_powered_data_flywheel_arxiv_2511_19647.md
@@ -51,7 +53,11 @@ sources:
 | **部署** | 2 周、10 天 × 4 h；**2103** 书架；**26** 次人工干预（<5 min/次） |
 | **开源** | **未开源**（[项目页](https://scanford-robot.github.io/) 无代码仓） |
 
-## 机制与架构图
+## 为什么重要
+
+- Scanford：Stanford+TRI 的 RPDF 图书馆盘点机器人（Franka FR3+TidyBot++），东亚图书馆两周扫 2103 书架；VLM+RAG 自动标注；未开源。
+
+## 核心原理与机制：机制与架构图
 
 ```mermaid
 flowchart LR
@@ -64,7 +70,19 @@ flowchart LR
     Dataset -->|"持续微调感知模型"| VLM
 ```
 
-## 与其他页面的关系
+## 工程实践
+
+- **部署与复用边界：** 该节点当前无可独立执行的官方源码入口；工程对照应结合原文公开协议、评测条件与关联组件核验。
+
+### 源码运行时序图
+
+**不适用**：硬件产品或商业传感系统，公开资料中未提供开源控制固件、SDK 或可运行算法仓库。
+
+## 局限与风险
+
+- **局限与风险：** 本条目基于当前可公开访问的一手资料与策展归档编译，具体参数、接口开放度与长期维护状态仍以官方后续发布为准。
+
+## 关联页面
 
 - [RPDF 论文页](./paper-scanford-robot-powered-data-flywheel.md) — 框架、实验与 OCR 外溢
 - [Data Flywheel](../concepts/data-flywheel.md) — 概念层飞轮

@@ -33,6 +33,8 @@ related:
   - ./paper-omnitactune-tactile-residual-adaptation.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
   - ../overview/hub-embodied-eval-benchmark.md
+original:
+  - ../../sources/papers/taco_tactile_sensor_benchmark_arxiv_2605_21976.md
 sources:
   - ../../sources/papers/taco_tactile_sensor_benchmark_arxiv_2605_21976.md
   - ../../sources/sites/tacobench-github-io.md
@@ -156,6 +158,10 @@ sequenceDiagram
 | **Reorientation** | 桌面连续调力 + 受控滑动 | 三传感器触觉策略均约 **0.8**；低成本 FSR 可与高分辨率 Daimon 相当 |
 | **Cross-sensor（vision-only）** | 隔离材料摩擦 | 高摩擦多数任务更优；重定向例外（需受控滑动） |
 | **Repeatability** | Dynamixel 压头套件 | FSR 最稳；重复性高 ≠ 策略成功率高 |
+
+## 工程实践
+
+- **部署与复现提示：** 使用本节点方法或资产前，请对照「参考来源」及关联页面核实代码/权重开放状态、评测设定与硬件约束。
 
 ## 结论
 

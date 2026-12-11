@@ -8,7 +8,7 @@ tags:
   - planning
   - diffusion
 status: complete
-updated: 2026-11-10
+updated: 2026-12-11
 project_id: tiresias-lcwm
 arxiv: "2611.10392"
 code: https://github.com/UWMILab/Tiresias
@@ -126,6 +126,25 @@ flowchart LR
 - 默认配置：N=128、k=8、λ_tr:λ_v=2:1；世界模型在 LCWM-Bench 上训练 10 个 epoch，8×A100 80GB；DINOv3 ViT-L/16 distilled（300M）、umT5、VAE 冻结（§5.1、C.2）。
 - 预算分配读法：把便宜的筛选（不渲染）放前面，把贵的想象放后面。按表 A4 / 表 6，128→1 的 SR 为 0.530，128→8 为 0.602，N 增到 256 收益很小；表 6 中 k 从 8 增到 16 只涨 0.01。预算该花在哪一级，可参考这些曲线（来源 §5.3 b2–b4、表 A4）。
 - 仓库 README（2026-11-10 核对）列出 `ldp/train.py`、`lcwm/main.py`、`rankers/tr_ranker/train.py`、`rankers/v_ranker/train.py` 四个训练入口，需自行申请 DINOv3 权重；是否可复现数字：**未核实**。
+
+### 源码运行时序图
+
+对应官方仓库 [`UWMILab/Tiresias@fb72a75`](https://github.com/UWMILab/Tiresias/tree/fb72a75)（包含训练入口 `lcwm/train.py`、推理 `lcwm/inference.py`、`lcwm/main.py` 与排序器 `rankers/{fusion,tr_ranker}/inference.py`）。以下按核对源码展示 LCWM 训练与检索排序推理流：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as 研究者
+    participant Train as "lcwm/train.py (lcwm/config.py)"
+    participant Infer as "lcwm/inference.py"
+    participant Rank as "rankers/fusion/inference.py"
+
+    Dev->>Train: 传入 download_data.sh 准备的基准数据与 action_conditioning 配置
+    Train-->>Infer: 保存训练好的 LCWM 模型检查点
+    Dev->>Infer: 输入上下文历史与候选动作执行长时程预测推理
+    Infer-->>Rank: 输出候选轨迹特征与评分输入
+    Rank-->>Dev: 融合排序后返回最高分决策/预测结果
+```
 
 ## 局限
 

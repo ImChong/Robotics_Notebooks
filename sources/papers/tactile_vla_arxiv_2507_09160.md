@@ -1,4 +1,6 @@
 # Tactile-VLA: Unlocking Vision-Language-Action Model's Physical Knowledge for Tactile Generalization
+- **核对范围：** 已提取并通读 arXiv:2507.09160 PDF 全文（`pdftotext`，46754 字符），核对核心方法、实验设定及开源/代码状态。
+- **通读：** 已完成
 
 > 来源归档（ingest）
 

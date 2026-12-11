@@ -1,4 +1,6 @@
 # LLaVA（haotian-liu/LLaVA）
+- **核对范围：** 已克隆并核查 `haotian-liu/LLaVA`（commit `c121f04`，175 文件 / 92 代码文件），读取 `README.md` 与主要代码入口。
+- **通读：** 已完成
 
 - **URL：** <https://github.com/haotian-liu/LLaVA>
 - **组织：** haotian-liu

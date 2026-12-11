@@ -1,4 +1,6 @@
 # WWSimBench / WWBench 仿真资产（Hugging Face）
+- **核对范围：** 已抓取并核对 WWSimBench Hugging Face 数据集卡片正文（`web_13a/site_wwsimbench.txt`，1,707 字符）。
+- **通读：** 已完成
 
 > 来源归档
 

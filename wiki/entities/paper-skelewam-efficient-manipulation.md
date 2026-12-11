@@ -16,6 +16,8 @@ related:
   - ../methods/generative-world-models.md
   - ../tasks/manipulation.md
   - ./paper-skelwam.md
+original:
+  - ../../sources/papers/skelewam_arxiv_2610_02120.md
 sources:
   - ../../sources/papers/skelewam_arxiv_2610_02120.md
   - ../../sources/sites/skelewam-project.md
@@ -32,7 +34,7 @@ summary: "SkeleWAM（arXiv:2610.02120，北京大学）：以 RGB-D 物体中心
 - **作者 / 单位：** Juyi Sheng、Hua Wang、Mengyuan Liu · Peking University
 - **任务 / 平台：** LIBERO-Plus 仿真评测；ARX R5 桌面操作真机评测
 
-## 一句话理解
+## 一句话定义
 
 **把控制所需的机器人–物体几何关系显式写成一组稀疏 3D 点：动作头负责“现在怎么动”，未来骨架头在训练中补充“动作之后几何如何变化”的监督，部署时移除未来预测头。**
 
@@ -46,7 +48,7 @@ summary: "SkeleWAM（arXiv:2610.02120，北京大学）：以 RGB-D 物体中心
 | MAC | Medoid Action Consensus | 从随机采样的动作候选中选择平均距离最小的代表轨迹 |
 | LIBERO-Plus | LIBERO Plus benchmark | 带多种扰动设置的仿真操作评测基准 |
 
-## 问题动机
+## 为什么重要：问题动机
 
 许多 WAM 通过生成未来视频或视觉 latent 学习环境变化。视频会包含大量与控制无关的外观细节，latent 则受视觉编码器目标影响，机器人与物体之间真正决定接触和操作的几何关系仍是隐式的。SkeleWAM 的取舍是仅表示稀疏控制几何：
 
@@ -57,7 +59,7 @@ summary: "SkeleWAM（arXiv:2610.02120，北京大学）：以 RGB-D 物体中心
 
 因此表示更紧凑，但仍依赖物体关键点感知质量，也会丢失没有被骨架覆盖的场景信息。
 
-## 方法结构
+## 核心原理与机制：方法结构
 
 ```mermaid
 flowchart TB
@@ -149,6 +151,14 @@ flowchart TB
 - [SkelWAM（跨具身迁移）](./paper-skelwam.md)：名称近似但研究问题不同。
 - [论文来源归档](../../sources/papers/skelewam_arxiv_2610_02120.md) · [官方项目页归档](../../sources/sites/skelewam-project.md)
 
+## 工程实践
+
+- **部署与复用边界：** 该节点当前无可独立执行的官方源码入口；工程对照应结合原文公开协议、评测条件与关联组件核验。
+
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2610.02120 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
+
 ## 结论
 
 SkeleWAM 的核心设计是把 WAM 的未来监督从图像/视觉 latent 转到稀疏 3D 交互几何：训练期让未来骨架预测辅助动作学习，部署期只保留动作生成。论文在 LIBERO-Plus 和 ARX R5 报告了较强的整体结果，但布局变化仍是清晰短板；同时目前没有公开训练代码和权重，复现判断应以论文与项目页披露为限。
@@ -157,3 +167,9 @@ SkeleWAM 的核心设计是把 WAM 的未来监督从图像/视觉 latent 转到
 
 - [论文来源归档](../../sources/papers/skelewam_arxiv_2610_02120.md) · [arXiv HTML](https://arxiv.org/html/2610.02120v1)
 - [官方项目页归档](../../sources/sites/skelewam-project.md) · [SkeleWAM 项目页](https://skelewam-project.github.io/)
+
+## 推荐继续阅读
+
+- <https://arxiv.org/abs/2610.02120>
+- <https://arxiv.org/html/2610.02120v1>
+- <https://arxiv.org/pdf/2610.02120>

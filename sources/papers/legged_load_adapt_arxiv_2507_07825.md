@@ -1,4 +1,6 @@
 # Beyond Robustness: Learning Unknown Dynamic Load Adaptation for Quadruped Locomotion on Rough Terrain（arXiv:2507.07825）
+- **核对范围：** 已提取并通读 arXiv:2507.07825 PDF 全文（`pdftotext`，31901 字符），核对核心方法、实验设定及开源/代码状态。
+- **通读：** 已完成
 
 > 来源归档（ingest）
 

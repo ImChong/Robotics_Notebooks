@@ -7,12 +7,14 @@ tags:
   - deep-learning
   - backbone
 status: complete
-updated: 2026-08-12
+updated: 2026-12-11
 summary: "RS-Mamba 面向遥感图像的 Mamba 骨干/任务模型，处理大幅面遥感场景下的长程空间依赖与高效推理。"
 related:
   - ../concepts/state-space-model-ssm.md
   - ../comparisons/rnn-cnn-transformer-mamba.md
   - ../entities/transformer-cv-curriculum.md
+original:
+  - ../../sources/repos/rsmamba.md
 sources:
   - ../../sources/courses/transformer_cv_applications_syllabus.md
 ---
@@ -54,6 +56,25 @@ flowchart LR
 | 复现 | 跟随官方仓库与扫描核版本 |
 | 对照 | 同 FLOPs 对比 DeiT/Swín/SegFormer |
 | 作业 | 医学线关注 U-Mamba/SegMamba 与 BraTS 协议 |
+
+### 源码运行时序图
+
+对应官方仓库 [`KyanChen/RSMamba@3fa3056`](https://github.com/KyanChen/RSMamba/tree/3fa3056)（基于 OpenMMLab MMPretrain 注册架构：`configs/rsmamba/rsmamba_aid_b.py` 等配置与选择性扫描骨干）。以下按 MMPretrain 训练/推理入口展示流程：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor CLI as "MMEngine Runner (configs/rsmamba/rsmamba_aid_b.py)"
+    participant Data as "AID / NWPU 遥感数据管道"
+    participant Back as "RSMamba Backbone (多方向视觉 SSM 扫描块)"
+    participant Head as "分类/密集预测头与评估器"
+
+    CLI->>Data: 加载高分辨率遥感图像并做缩放增广
+    loop 训练迭代与验证间隔
+        Data->>Back: 将 Patch 特征按多路径序列展平并送入选择性状态空间更新
+        Back-->>Head: 重排回空间特征图计算交叉熵或分割损失
+    end
+```
 
 ## 局限与风险
 

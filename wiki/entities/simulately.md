@@ -3,7 +3,8 @@ type: entity
 tags: [software, simulation, simulator, robotics, robot-learning, documentation, roboversorg]
 institutions: [roboversorg]
 status: complete
-updated: 2026-10-09
+updated: 2026-12-11
+original: ../../sources/repos/simulately.md
 project_id: simulately
 project: "https://simulately.wiki/"
 code: "https://github.com/RoboVerseOrg/Simulately"
@@ -18,7 +19,9 @@ sources:
   - ../../sources/sites/simulately.md
 ---
 
-**一句话定义：** Simulately 是面向机器人学习研究的开源仿真器资源站，集中整理物理仿真器概览与比较、开发片段、相关工作及工具资料。
+## 一句话定义
+
+Simulately 是面向机器人学习研究的开源仿真器资源站，集中整理物理仿真器概览与比较、开发片段、相关工作及工具资料。
 
 ## 英文缩写速查
 
@@ -41,7 +44,7 @@ sources:
 
 机器人仿真资料分散在各个引擎的文档、研究论文和示例代码中。Simulately 将常见机器人/物理仿真器的入门材料、比较说明和针对性代码片段汇集到一个可协作维护的网站，适合作为选型与上手的导航入口。它帮助读者缩短资料搜集时间，但不会替代具体引擎的官方手册或论文原文。
 
-## 项目组成与信息流
+## 核心机制与信息流
 
 官方 About 页将内容概括为仿真器综述与比较、开发 snippets、相关研究、工具包和贡献指南。公开文档还组织了演示数据集、物体与场景资料。项目覆盖 MuJoCo、Isaac Gym/Sim、SAPIEN、PyBullet、Gazebo、CoppeliaSim、Genesis、Taichi 等生态；具体条目以站点当前目录为准。
 
@@ -66,9 +69,9 @@ flowchart TD
 3. 将代码片段视作快速起步材料。版本差异、API 行为和性能数字应回到对应引擎的官方文档、代码及论文核对。
 4. 项目页说明，用于文中实验（如渲染、getting-started）的代码和数据放在仓库 `code` 分支；此分支材料与主分支的 Docusaurus 文档站用途不同。
 
-### 本地运行文档站
+### 源码运行时序图
 
-仓库 README 要求 Node.js 18 或以上，并给出 `npm install` 与 `npm run start` 的本地开发流程。仓库以 Docusaurus 构建，npm 脚本也提供静态构建入口 `npm run build`。
+仓库 README 要求 Node.js 18 或以上，并给出 `npm install` 与 `npm run start` 的本地开发流程（`RoboVerseOrg/Simulately@54313af`）。仓库以 Docusaurus 构建，npm 脚本也提供静态构建入口 `npm run build`。
 
 ```mermaid
 sequenceDiagram

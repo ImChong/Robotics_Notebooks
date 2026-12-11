@@ -2,7 +2,7 @@
 type: entity
 tags: [security, ai-agents, multi-agent-system, docker, software-security, self-hosted]
 status: complete
-updated: 2026-10-13
+updated: 2026-12-11
 project_id: pentagi
 project: https://pentagi.com/
 code: https://github.com/vxcontrol/pentagi
@@ -12,6 +12,8 @@ related:
   - ../concepts/observability-logs-metrics-tracing.md
   - ./codex-security.md
   - ./owasp-mas.md
+original:
+  - ../../sources/repos/pentagi.md
 sources:
   - ../../sources/repos/pentagi.md
   - ../../sources/sites/pentagi.md
@@ -34,7 +36,11 @@ summary: "PentAGI 是 vxcontrol 开源的自托管多智能体渗透测试平台
 | EULA | End User License Agreement | 官方最终用户许可协议，规定授权安全测试与用户责任 |
 | Docker | Docker | 将工具执行放在容器中隔离的主要部署技术 |
 
-## 核心架构
+## 为什么重要
+
+- 在具身系统、边缘主机与自动化 CI 管线日益依赖大模型多工具链的背景下，PentAGI 展示了「多角色协调器 + Docker 沙箱工具执行 + 图记忆与可观测性（Langfuse / OpenTelemetry）」的生产级 Go 工程参考。
+
+## 核心机制与架构
 
 PentAGI 围绕持久化的 **Flow → Task → Subtask → Action** 组织一次安全评估。主协调器管理流程生命周期，Generator 生成子任务计划，Refiner 根据执行结果调整计划，Searcher / Pentester 等专职 agent 提供分析与工具执行，Reporter 汇总输出。任务、动作、产物和可检索记忆被保存，后续流程可利用既有经验；可选知识图谱进一步表示主机、服务与发现之间的关系。
 
@@ -54,14 +60,37 @@ flowchart LR
 
 PentAGI 并不负责机器人感知、运动规划或实时控制；它与机器人栈的交点在研发和运维侧的网络/软件安全评估，例如 Web 管理台、遥操作 API、训练集群外围服务或 OTA 门户。与[软件安全基础](../concepts/software-security-basics.md)中的身份、授权、密钥和供应链控制配合，它可作为经审批的评估工具位；不得接入或扫描生产机器人网络而没有明确授权、停机/回滚方案和风险审查。
 
-## 开源与可复现状态
+## 工程实践与开源状态
 
 - **代码：** 官方 GitHub 仓库公开，代码标注 MIT；仓库含后端、前端、部署配置与文档。
 - **项目页：** [pentagi.com](https://pentagi.com/) 可访问，但本次未能提取页面正文；项目功能与源码关系以官方仓库为依据。
 - **数据/权重：** 未发现作为资源发布的专用评测数据集或模型权重；项目通过用户配置的模型提供方工作。
 - **商业/外部服务边界：** README 提及企业扩展及外部 LLM、搜索与云服务；不要把 MIT 源码等同于所有服务免费、离线可用或条款一致。EULA 与代码许可证并列，使用和分发时需自行审阅适用文本。
 
-## 安全、法律与部署边界
+### 源码运行时序图
+
+对应官方 Go 仓库 [`vxcontrol/pentagi@bfe9bf1`](https://github.com/vxcontrol/pentagi/tree/bfe9bf1)（服务端主入口 `backend/cmd/pentagi/main.go` 装配配置 `pkg/config`、PostgreSQL 迁移、Docker 客户端 `pkg/docker`、编排器 `pkg/controller` 与 HTTP/GraphQL 订阅服务 `pkg/server`）。以下按 `main.go` 实码展示启动与任务编排时序：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor UI as "frontend / API 客户端"
+    participant Main as "backend/cmd/pentagi/main.go"
+    participant Ctrl as "pkg/controller"
+    participant Prov as "pkg/providers (LLM 路由)"
+    participant Dock as "pkg/docker (沙箱容器)"
+
+    Main->>Main: 加载 NewConfig()、初始化 PostgreSQL/goose 迁移与可观测性
+    Main->>Ctrl: 启动控制器与 pkg/server GraphQL/HTTP 路由
+    UI->>Ctrl: 创建渗透测试 Flow 与目标描述
+    loop ReAct / 子任务执行
+        Ctrl->>Prov: 请求规划或工具选择补全
+        Prov-->>Ctrl: 返回动作调用
+        Ctrl->>Dock: 在隔离容器中执行扫描/工具命令并流式回传订阅日志
+    end
+```
+
+## 局限与风险：安全、法律与部署边界
 
 - **仅限授权范围。** EULA 要求对目标资产拥有明确许可；扫描范围、时间窗、允许动作、联系人和停止条件应在运行前由资产所有者书面确认。
 - **沙箱是防线之一，不是安全证明。** 官方 Docker 文档描述容器、网络与资源隔离，但实际暴露面还取决于 daemon/socket 访问、网络模式、容器能力、卷挂载、镜像来源和部署主机配置。将工作容器标为“隔离”不代表运行环境可承受任意不可信 agent 决策。

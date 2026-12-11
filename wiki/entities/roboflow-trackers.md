@@ -3,7 +3,7 @@ type: entity
 project_id: roboflow-trackers
 tags: [computer-vision, multi-object-tracking, tracking, object-detection, opensource]
 status: complete
-updated: 2026-10-19
+updated: 2026-12-11
 project: https://trackers.roboflow.com/latest/
 code: https://github.com/roboflow/trackers
 related:
@@ -12,6 +12,8 @@ related:
   - ./trackerlab.md
   - ./mcbyte-plus-plus.md
   - ./roboflow-sports.md
+original:
+  - ../../sources/repos/roboflow-trackers.md
 sources:
   - ../../sources/repos/roboflow-trackers.md
 summary: "Roboflow Trackers 是 Apache-2.0 的 Python 多目标跟踪库，以统一接口提供 SORT、ByteTrack、OC-SORT、BoT-SORT、C-BIoU 和 McByte 实现，可接入任意输出检测框的检测器。"
@@ -76,6 +78,26 @@ flowchart LR
 - **相机移动：** 优先检查 BoT-SORT 或 McByte 的相机运动补偿能力，并用实际镜头验证 ID 连续性。
 - **评测：** 官方提供 MOT17、SportsMOT、SoccerNet、DanceTrack 的 HOTA 对比；部署前还应按自己的检测器、视频帧率与场景做验证。
 - **许可：** 仓库声明 Apache-2.0；使用时仍应单独核对可选模型、权重及其依赖的许可。
+
+### 源码运行时序图
+
+对应官方仓库 [`roboflow/trackers@f56c950`](https://github.com/roboflow/trackers/tree/f56c950)（含交互演示 `demo/app.py`、评估 CLI `src/trackers/cli/eval.py`、`src/trackers/eval/evaluate.py` 与外观表征模块 `src/trackers/reid/appearance.py`）。以下按核对源码展示多目标跟踪评估链路：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor CLI as "src/trackers/cli/eval.py / demo/app.py"
+    participant Det as 外部目标检测结果 (Detection Boxes)
+    participant Track as "Trackers 核心关联器 (SORT/OC-SORT/Bytetrack/Appearance)"
+    participant Eval as "src/trackers/eval/evaluate.py"
+
+    CLI->>Det: 读取逐帧检测框或运行检测器推理
+    loop 逐帧跟踪迭代
+        Det->>Track: 传入当前帧检测框与可选 ReID 外观特征 (reid/appearance.py)
+        Track-->>CLI: 输出匹配后的目标轨迹 ID 与状态更新
+    end
+    CLI->>Eval: 与真值序列比对输出 HOTA / MOTA / IDF1 指标
+```
 
 ## 局限与风险
 

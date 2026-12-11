@@ -11,6 +11,8 @@ arxiv: "2608.10393"
 related:
   - ../methods/vla.md
   - ../overview/vla-weekly-trends-2026-08-10-part2-technology-map.md
+original:
+  - ../../sources/papers/dura-diffusion-vla-visual-attack_arxiv_2608_10393.md
 sources:
   - ../../sources/papers/dura-diffusion-vla-visual-attack_arxiv_2608_10393.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part2.md
@@ -86,6 +88,10 @@ flowchart TD
 | [第二篇技术地图](../overview/vla-weekly-trends-2026-08-10-part2-technology-map.md) | 同批 15 篇横向索引；本文属 **异常处理/安全** |
 | [VLA 方法页](../methods/vla.md) | 单篇机制细节以原文为准 |
 
+## 工程实践
+
+- **部署与复现提示：** 使用本节点方法或资产前，请对照「参考来源」及关联页面核实代码/权重开放状态、评测设定与硬件约束。
+
 ## 结论
 
 **DURA 适合作为本期「异常处理/安全」路线的快速索引页。**
@@ -93,6 +99,10 @@ flowchart TD
 1. 核心贡献：画面中加入自然图案即可误导 VLA 输出攻击者期望动作，黑盒观察动作也可完成；仿真与真机均有效。
 2. 开源结论：**待核实** — 以项目页/仓库实际链接为准。
 3. 横向对照见 [第二篇技术地图](../overview/vla-weekly-trends-2026-08-10-part2-technology-map.md)。
+
+## 局限与风险
+
+- **适用边界：** 本页归纳受限于所引用原始论文、文档或开源仓库在入库时点披露的实验范围与实现公开度，跨任务/跨平台外推需补充独立验证。
 
 ## 关联页面
 

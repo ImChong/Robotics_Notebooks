@@ -9,6 +9,8 @@ tags:
 status: complete
 updated: 2026-10-07
 summary: "Agentic CAE（wogokoro/Agentic-CAE）是Agentic Mechanical Engineering 集合中的 CAE 项目，涵盖网格、FEA/CFD 设置、求解器运行和结果解释，定位更接近代理驱动的仿真工作流"
+original:
+  - ../../sources/repos/wogokoro-agentic-cae.md
 sources:
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/wogokoro-agentic-cae.md
@@ -54,6 +56,10 @@ flowchart LR
 3. 小规模运行并逐项核对几何、网格、边界、求解状态和物理量，再决定是否扩大任务。
 
 文章所述的项目特征：Agentic Mechanical Engineering 集合中的 CAE 项目，涵盖网格、FEA/CFD 设置、求解器运行和结果解释，定位更接近代理驱动的仿真工作流。
+
+### 源码运行时序图
+
+**不适用**：官方仓库 `wogokoro/Agentic-CAE`（commit `1465572`）经核对仅含 `LICENSE` 与 `README.md`（`code_file_count=0`），属于说明文档索引仓，无直接可执行代码。
 
 ## 局限与风险
 

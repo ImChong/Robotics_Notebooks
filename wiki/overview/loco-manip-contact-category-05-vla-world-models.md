@@ -10,11 +10,15 @@ related:
   - ../methods/vla.md
   - ../concepts/world-action-models.md
   - ./loco-manip-161-category-09-vla-world-models.md
+original:
+  - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
 sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
 ---
 
 # Loco-Manip 接触分类 05：VLA 与世界模型调用
+
+## 一句话定义
 
 > **分类页**：对应 [具身智能研究室 · Loco-Manip 接触专题](https://mp.weixin.qq.com/s/UjShbwl8p1h9ukymfiRNaw) 的 **05 VLA/WM 调用** 段；总地图见 [接触五段链路技术地图](./loco-manip-contact-technology-map.md)。
 
@@ -27,7 +31,7 @@ sources:
 | WAM | World Action Model | 世界动作模型 + 全身 motion token |
 | WBC | Whole-Body Control | WOLF-VLA 用全身最优控制生成训练数据 |
 
-## 核心问题
+## 为什么重要：核心问题
 
 VLA/WM 若只输出目标点或粗动作，**接触问题仍被丢回底层**。关键在于上层能否调用 **带接触结构的全身动作接口**；若底层无力/接触接口，预测再合理也难上真机。
 
@@ -50,7 +54,7 @@ VLA/WM 若只输出目标点或粗动作，**接触问题仍被丢回底层**。
 - **MotionWAM / ABot-M0.5 / HAIC / WOLF-VLA：** 把问题推向 **世界模型、动力学感知与最优控制数据工厂**；HAIC 已优先沉淀到 [paper-haic](../entities/paper-haic.md)。
 - **共同结论：** VLA/WM 负责理解、预测与调度，但最终须落到 **带接触结构的身体接口**。
 
-## 架构与路线图
+## 核心原理：架构与路线图
 
 ```mermaid
 flowchart LR
@@ -66,6 +70,14 @@ flowchart LR
     WAM --> IFACE
     IFACE --> EXEC
 ```
+
+## 工程实践与复用建议
+
+- **使用与检索入口：** 对照本页核心机制与关联实体节点，在实际工程与实验复现中按对应具体项目与源码入口核对参数与接口边界。
+
+## 局限与风险
+
+- **适用边界：** 本页归纳受限于所引用原始论文、文档或开源仓库在入库时点披露的实验范围与实现公开度，跨任务/跨平台外推需补充独立验证。
 
 ## 关联页面
 

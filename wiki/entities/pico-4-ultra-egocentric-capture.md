@@ -117,6 +117,10 @@ flowchart LR
 | Egocentric Video Dataset | **4,050 h** / **13** 场景 | 头显-only **2,321 h** + ZED 多相机 **1,729 h** |
 | Robotic Household Activities | **1,000 h** | 清洁、叠衣、洗碗 |
 
+### 源码运行时序图
+
+**不适用**：硬件采集方案（UniData/PICO 4 Ultra）未开源底层传感器采集驱动与自动质检流水线源码。
+
 ## 局限与风险
 
 - **头显手追踪非精密计量：** 掌心遮挡即失效；精细操作 **必须** 腕相机或外部位姿（mocap/手套）。

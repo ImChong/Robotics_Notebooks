@@ -12,6 +12,8 @@ related:
   - ../queries/pinocchio-quick-start.md
   - ../entities/quadruped-control-curriculum.md
   - ../concepts/gravity-compensation.md
+original:
+  - ../../sources/repos/dynibo.md
 sources:
   - ../../sources/courses/quadruped_control_simulation_rl_curriculum.md
   - ../../sources/repos/dynibo.md
@@ -81,8 +83,19 @@ flowchart TD
     G --> H["SO(3) 指数映射流形积分推进下一时刻状态"]
 ```
 
-## 常见误区
+## 为什么重要
 
+- ABA 与 RNEA 是求解树状刚体系统正向/逆向动力学的经典 $O(n)$ 算法；四足浮动基扩展下用于计算 $M(q)$、$g(q)$ 与仿真积分。
+
+## 核心原理与机制
+
+- ABA 与 RNEA 是求解树状刚体系统正向/逆向动力学的经典 $O(n)$ 算法；四足浮动基扩展下用于计算 $M(q)$、$g(q)$ 与仿真积分。
+
+## 工程实践与复用建议
+
+- **使用与检索入口：** 对照本页核心机制与关联实体节点，在实际工程与实验复现中按对应具体项目与源码入口核对参数与接口边界。
+
+## 常见误区与局限
 - **混淆 $n_q$ 与 $n_v$**：四元数姿态导致 $n_q = n_v + 1$，算法实现须用 **流形速度** 维数。
 - **只用 FK 不做 ID**：无法做重力补偿与力矩前馈，PD 增益难调。
 

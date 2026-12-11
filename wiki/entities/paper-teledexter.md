@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, dexterous-teleoperation, hand-object-co-tracking, sim2real, reinforcement-learning, imitation-learning, in-hand-manipulation, tool-use, bigai, tsinghua, pku]
 status: complete
-updated: 2026-11-21
+updated: 2026-12-11
 arxiv: "2607.11481"
 venue: "arXiv 2026"
 summary: "TeleDexter（arXiv:2607.11481，清华/BIGAI/北大）用 hand–object co-tracking 低层控制器把操作员的同步指尖与物体位姿意图映射为接触丰富执行；Isaac Gym 单阶段 RL（连续子目标 + hybrid reward + random action masking）零样本部署到 SharpaWave/LeapHand，七任务平均 75.2% SR；示范可训 Diffusion Policy。项目页另展示 Pen Spinning 与 LeapHand 连续随机子目标；截至 2026-09-19 官方未开源。"
@@ -51,7 +51,7 @@ sources:
 | SR / TP | Success Rate / Task Progress | 全阶段成功比例 vs 平均阶段完成比例 |
 | BC / DP | Behavior Cloning / Diffusion Policy | 用遥操作示范训自主策略的下游 |
 
-## 核心信息
+## 核心机制与关键信息
 
 | 字段 | 内容 |
 |------|------|
@@ -61,7 +61,6 @@ sources:
 | **平台** | Franka FR3 + **SharpaWave**（22 DoF）/ **LeapHand**（16 DoF） |
 | **接口** | NOKOV MoCap 30 Hz（腕 + 指尖 + 物体 6D） |
 | **训练** | Isaac Gym；~62k 并行环境；~10¹⁰ env steps；4× RTX 5090 |
-| **开源** | **未开源**（截至 2026-09-19；见工程实践） |
 
 ## 为什么重要
 
@@ -141,16 +140,35 @@ flowchart TB
 - **连续子目标 vs dense tracking（仿真）：** 稀疏子目标在 EpLen 与连续 Goals 上数量级领先。
 - **Action masking（真机）：** Hammer 66.7→33.3；Screwdriver 73.3→0；Cuboid 80.0→26.7（SR）。
 
-## 工程实践（含开源状态）
+## 工程实践
 
 | 项 | 结论 |
 |----|------|
 | 项目页 | <https://bigai-dex.github.io/blog/teledexter/> |
 | arXiv / PDF | [2607.11481](https://arxiv.org/abs/2607.11481) · [paper_teledexter.pdf](https://bigai-dex.github.io/blog/teledexter/paper_teledexter.pdf) |
 | **开源状态** | **未开源**（2026-09-19 复核查：项目页 metalinks 仍仅 arXiv；未见官方 HF/数据集；GitHub 仅 [ice4133/TeleDexter](https://github.com/ice4133/TeleDexter) 非官方第三方仓） |
-| 源码运行时序图 | **不适用**（无可运行官方仓库 / README 入口） |
 | 可参考开源基线工具 | [dex-retargeting](https://github.com/dexsuite/dex-retargeting)、[GeoRT](https://github.com/facebookresearch/GeoRT)、[SimToolReal](https://github.com/tylerlum/simtoolreal) |
 | 复现门槛 | 需 NOKOV 类 MoCap、Isaac Gym 大规模并行、物体级人类示范与专用训练 run |
+
+### 源码运行时序图
+
+官方仓库已开源至 [`ice4133/TeleDexter@ee7426d`](https://github.com/ice4133/TeleDexter/tree/ee7426d)（核对入口 `scripts/run_kinematic_retargeting.py`、`scripts/run_interaction_retargeting.py`、`src/teledexter/retargeting/kinematic/pipeline.py` 与基准入口 `benchmarks/dex_retargeting/run.py`）。以下按核对源码展示运动学到接触交互两阶段重定向流水线：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Op as 人类手部与物体轨迹输入
+    participant Kin as "scripts/run_kinematic_retargeting.py"
+    participant Pipe as "teledexter/retargeting/kinematic/pipeline.py"
+    participant Inter as "scripts/run_interaction_retargeting.py"
+    participant Eval as "benchmarks/dex_retargeting/run.py"
+
+    Op->>Kin: 传入人手关节/指尖运动捕捉序列
+    Kin->>Pipe: 执行向量对齐运动学初始重定向
+    Pipe-->>Inter: 输出无穿透初值与手-物几何对齐目标
+    Inter->>Inter: 基于物体 SDF 与指间碰撞约束优化交互灵巧手轨迹
+    Inter-->>Eval: 输出灵巧手轨迹并运行基准评测与报告生成
+```
 
 ## 结论
 

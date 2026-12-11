@@ -5,7 +5,7 @@ status: complete
 project_id: thgnn-equity-correlations
 arxiv: "2601.04602"
 code: "https://github.com/flywiththetide/Forecasting-Equity-Correlations-with-Hybrid-Transformer-Graph-Neural-Network"
-updated: 2026-12-07
+updated: 2026-12-11
 summary: "估计未来十日股票对的相关性，并把历史相关性作为基线，在 Fisher z 空间预测修正量。"
 original:
   - ../../sources/papers/thgnn-equity-correlations.md
@@ -58,6 +58,8 @@ flowchart LR
 ### 公开仓库演示调用链
 
 以下时序是静态源码核对，未运行模型或复现实验。
+
+### 源码运行时序图
 
 ```mermaid
 sequenceDiagram

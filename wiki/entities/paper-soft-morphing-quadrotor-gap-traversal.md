@@ -3,7 +3,7 @@ type: entity
 project_id: soft-quadrotor-optimization
 tags: [paper, uav, morphing, design-optimization, nmpc, sim2real, ntnu, eth]
 status: complete
-updated: 2026-11-10
+updated: 2026-12-11
 arxiv: "2611.09272"
 code: https://github.com/ntnu-arl/soft-quadrotor-optimization
 original:
@@ -110,6 +110,27 @@ flowchart LR
 - 实机调参：电机转速下限由 83 提到 200 rps，并加大输入变化惩罚，使电机动作更平滑、接触后恢复更好（§II-E）。
 - 穿管时在管内加 0.25 s 的 200 rps 滑行阶段，避免控制器与管壁对抗（§III-B-2）。
 - 要复现需要 Isaac Sim 许可确认、约 25 GB 磁盘与 CUDA 12.8 GPU（README）。
+
+### 源码运行时序图
+
+对应官方仓库 [`ntnu-arl/soft-quadrotor-optimization@3b5956f`](https://github.com/ntnu-arl/soft-quadrotor-optimization/tree/3b5956f)（优化脚本 `scripts/run_optimization_different_seeds.py`、NMPC 目标函数 `src/run_nmpc_objective.py` 与飞行复现入口 `voxl_src/real_flight_replica/run_replica.py`）。以下按核对源码展示闭环协同设计优化流程：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as 研究者
+    participant Tuner as "scripts/run_optimization_different_seeds.py"
+    participant NMPC as "src/run_nmpc_objective.py"
+    participant Flight as "voxl_src/real_flight_replica/run_replica.py"
+
+    Dev->>Tuner: 设置随机种子与窄缝穿过任务约束
+    loop 外层形态-控制器协同优化迭代
+        Tuner->>NMPC: 传入候选机臂几何宽度/被动变形刚度参数
+        NMPC->>NMPC: 求解穿缝闭环 NMPC 轨迹与碰撞余量损失
+        NMPC-->>Tuner: 返回轨迹可行性与目标代价
+    end
+    Dev->>Flight: 将优化构型与控制参数加载至 VOXL 实飞/复现脚本验证
+```
 
 ## 局限与风险
 

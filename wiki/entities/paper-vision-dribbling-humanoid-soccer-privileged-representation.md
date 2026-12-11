@@ -19,6 +19,8 @@ related:
   - ../tasks/loco-manipulation.md
   - ../methods/reinforcement-learning.md
   - ./paper-rma-rapid-motor-adaptation.md
+original:
+  - ../../sources/papers/vision_dribbling_humanoid_soccer_arxiv_2607_12702.md
 sources:
   - ../../sources/papers/vision_dribbling_humanoid_soccer_arxiv_2607_12702.md
   - ../../sources/sites/lab-rococo-learning-to-dribble.md
@@ -62,7 +64,7 @@ summary: "Sapienza/EPFL：RMA 式两阶段特权蒸馏，CNN+GRU 深度编码器
 - **与 DeepMind OP3 等对照：** 人形足球从 **射门/战术** 扩展到 **视觉闭环运球**；难点在动态平衡下的 **球-脚-障碍** 三体耦合。
 - **部署路径清晰：** Actor 接口在 Phase 1/2 **不变**，仅 latent 生成机制从特权 MLP 换为 CNN+GRU。
 
-## 方法
+## 核心原理：方法
 
 | 阶段 | 内容 |
 |------|------|
@@ -139,6 +141,10 @@ flowchart TB
 
 - **开源状态（2026-07-20）：** 论文写 code 发布于 [learning-to-dribble 项目页](https://lab-rococo-sapienza.github.io/learning-to-dribble/)；页面含表格与阶段视频，**未发现与 semantic-WBC 同级的独立 GitHub 仓库** → 记为 **项目页发布 / 部分开源待跟进**。
 - **未来工作：** 更强对手、sim2real on Booster T1（论文结论）。
+
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2607.12702 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
 
 ## 关联页面
 

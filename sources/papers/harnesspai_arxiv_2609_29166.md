@@ -1,4 +1,6 @@
 # HarnessPAI: An Evolving Harness for Physical AI（arXiv:2609.29166）
+- **核对范围：** 已提取并通读 arXiv:2609.29166 PDF 全文（`pdftotext`，147501 字符），核对核心方法、实验设定及开源/代码状态。
+- **通读：** 已完成
 
 > 论文来源归档；以论文及作者维护的项目页为准。
 

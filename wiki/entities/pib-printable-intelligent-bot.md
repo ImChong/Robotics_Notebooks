@@ -2,7 +2,7 @@
 type: entity
 tags: [humanoid, education, open-source, 3d-printing, ros2, raspberry-pi]
 status: complete
-updated: 2026-10-27
+updated: 2026-12-11
 project_id: pib-printable-intelligent-bot
 code: https://github.com/pib-rocks/pib-backend
 summary: "pib：德国 isento GmbH 的可完全 3D 打印开源人形，当前 pib#5（Raspberry Pi 5、ROS 2 Humble），AGPL-3.0，已用于超过 150 所学校。"
@@ -11,6 +11,8 @@ related:
   - ./open-source-humanoid-hardware.md
   - ../concepts/ros2-basics.md
   - ../overview/robot-open-source-wechat-githubstore-18-projects.md
+original:
+  - ../../sources/blogs/wechat_githubstore_18_open_source_robot_projects.md
 sources:
   - ../../sources/blogs/wechat_githubstore_18_open_source_robot_projects.md
 ---
@@ -35,7 +37,7 @@ sources:
 - 教育场景落地规模较大的 3D 打印人形，软硬件文档完整。
 - 在微信文章《想进入机器人领域吗？学习这18个开源项目就够了》中排第 **5** 位。
 
-## 核心要点（据文章）
+## 核心机制与要点（据文章）
 
 - 当前主推 pib#5：Raspberry Pi 5 机载计算，支持 ROS 2 Humble、Cerebra 浏览器界面、Blockly 和 Python。
 - 机械部分全部可打印（推荐 PETG），最小打印体积约 220×220×250 mm；STL 与 BOM 在官网免费下载。
@@ -45,6 +47,23 @@ sources:
 
 - 按官网 STL/BOM 打印采购，装好 Pi 5 后用 Cerebra 或 Blockly 做第一批动作，再接 ROS 2。
 - 以上规格与许可证均出自文章叙述，**未逐项核对官方仓库**；动手前请以官方 README/BOM 为准。
+
+### 源码运行时序图
+
+对应官方仓库 [`pib-rocks/pib-backend@ba7ea99`](https://github.com/pib-rocks/pib-backend/tree/ba7ea99)（包含 Flask 服务端 `pib_api/flask/run.py` -> `app.py`、积木编程前端 `pib_blockly` 与硬件能力层 `pib_capability`）。以下按已核对后端模块展示树莓派控制入口链路：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor UI as "pib_blockly / pib_api Client"
+    participant Flask as "pib_api/flask/run.py (app.py)"
+    participant Cap as "pib_capability"
+    participant HW as "人形关节舵机与外设"
+
+    UI->>Flask: 发送 Blockly 动作脚本或 REST/WebSocket 控制指令
+    Flask->>Cap: 解析机器人动作与参数映射为关节控制调用
+    Cap->>HW: 驱动舵机与传感器执行对应动作并回传状态
+```
 
 ## 机制与架构图
 

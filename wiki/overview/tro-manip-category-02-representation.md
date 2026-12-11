@@ -10,12 +10,16 @@ related:
   - ./tro-manip-category-03-video-pretraining.md
   - ../entities/paper-tro-manip-02-canonical-policy.md
   - ../entities/paper-tro-manip-03-dexrepnet-plus-plus.md
+original:
+  - ../../sources/papers/tro_manip_5_papers_catalog.md
 sources:
   - ../../sources/blogs/wechat_shenlan_tro_manip_5_papers_survey.md
   - ../../sources/papers/tro_manip_5_papers_catalog.md
 ---
 
 # T-RO 分类 02：三维与手物表征
+
+## 一句话定义
 
 > **分类页**：对应 T-RO 2026 操作学习精选的 **02 三维与手物表征** 分组（2 篇）。
 
@@ -27,7 +31,7 @@ sources:
 | DRL | Deep Reinforcement Learning | 深度强化学习 |
 | HOI | Hand-Object Interaction | 手-物交互与接触几何 |
 
-## 核心问题
+## 为什么重要：核心问题
 
 **如何用几何对称与手物空间关系，而非记忆特定姿态/视角？** 平行夹爪场景侧重 **SE(3) 等变点云策略**；灵巧手场景侧重 **指节-物体表面相对几何**。
 
@@ -38,7 +42,7 @@ sources:
 | 02 | Canonical Policy | [paper-tro-manip-02-canonical-policy.md](../entities/paper-tro-manip-02-canonical-policy.md) | [source](../../sources/papers/tro_manip_survey_02_canonical_policy.md) |
 | 03 | DexRepNet++ | [paper-tro-manip-03-dexrepnet-plus-plus.md](../entities/paper-tro-manip-03-dexrepnet-plus-plus.md) | [source](../../sources/papers/tro_manip_survey_03_dexrepnet_plus_plus.md) |
 
-## 架构与路线图
+## 核心原理：架构与路线图
 
 ```mermaid
 flowchart LR
@@ -49,6 +53,14 @@ flowchart LR
     C --> Out["提升操作 OOD 泛化能力"]
     D --> Out
 ```
+
+## 工程实践与复用建议
+
+- **使用与检索入口：** 对照本页核心机制与关联实体节点，在实际工程与实验复现中按对应具体项目与源码入口核对参数与接口边界。
+
+## 局限与风险
+
+- **适用边界：** 本页归纳受限于所引用原始论文、文档或开源仓库在入库时点披露的实验范围与实现公开度，跨任务/跨平台外推需补充独立验证。
 
 ## 关联页面
 

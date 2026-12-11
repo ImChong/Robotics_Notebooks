@@ -25,6 +25,8 @@ related:
 - ../concepts/multimodality-basics.md
 - ../entities/transformer-cv-curriculum.md
 - ./fluxvla-engine.md
+original:
+  - ../../sources/papers/llava_arxiv_2304_08485.md
 sources:
 - ../../sources/papers/llava_arxiv_2304_08485.md
 - ../../sources/sites/llava-vl.md
@@ -70,7 +72,7 @@ project_id: llava
 | **数据** | GPT-4 生成 **158K** 指令样本（对话 / 描述 / 推理） |
 | **开源** | **已开源** [haotian-liu/LLaVA](https://github.com/haotian-liu/LLaVA) + [HF 数据集](https://huggingface.co/datasets/liuhaotian/LLaVA-Instruct-150K) |
 
-### 流程总览
+## 核心原理与流程总览
 
 ```mermaid
 flowchart LR
@@ -90,6 +92,10 @@ flowchart LR
 - **LLaVA-Bench**：相对 GPT-4 评分 **85.1%**（合成多模态指令集）。
 - **Science QA**：LLaVA + GPT-4 judge **92.53%**，发表时（2023-04）该基准最高分（原文）。
 - 机器人侧：本页 **不直接输出动作**；价值在 **指令跟随与语义 grounding**，供 VLA 动作头消费。
+
+## 工程实践
+
+- **部署与复现提示：** 使用本节点方法或资产前，请对照「参考来源」及关联页面核实代码/权重开放状态、评测设定与硬件约束。
 
 ## 结论
 

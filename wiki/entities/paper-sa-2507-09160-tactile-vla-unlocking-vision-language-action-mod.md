@@ -24,6 +24,8 @@ related:
   - ./paper-sa-2601-20321-taf-vla-tactile-force-alignment-in-vision-langua.md
   - ../overview/tactile-intelligence-nine-papers-map.md
   - ../overview/sun-awesome-touch-technology-map.md
+original:
+  - ../../sources/papers/tactile_vla_arxiv_2507_09160.md
 sources:
   - ../../sources/papers/tactile_vla_arxiv_2507_09160.md
   - ../../sources/sites/tactile-vla-jialeihuang.md
@@ -124,6 +126,10 @@ flowchart TB
 | 控制 | **混合位置–力** | Flow matching π₀ | 标准 VTLA | VLA + TaF-Adapter |
 | 推理 | **CoT** | 无 | 无 | 力感知语言微调 |
 | 开源 | Coming soon | 待发布 | 数据已放 | 部分 |
+
+## 工程实践
+
+- **部署与复现提示：** 使用本节点方法或资产前，请对照「参考来源」及关联页面核实代码/权重开放状态、评测设定与硬件约束。
 
 ## 结论
 

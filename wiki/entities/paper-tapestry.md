@@ -97,6 +97,10 @@ flowchart TD
 - **推理（§4.3）：** 单张 RTX 5090，16 步动作块 84 ms，约 9 GB 显存。代码未在论文中提供，项目页未列 GitHub（见来源归档）。
 - **复现注意：** 单步推理依赖骨干的零终端 SNR v-prediction 调度。作者在 Wan（整流流）上换目标「初始实验不稳定」（§6，G.7）。
 
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2610.36823 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
+
 ## 评测证据与清单说法的对比核对
 
 清单（Glen Berseth，CoRL 2026 阅读清单，P2，World Models 与 World Action Models 组；该摘要按作者说法由 LLM 据摘要起草）一句话：「Repurposes a pretrained video diffusion transformer as a policy by treating actions as single video-patch tokens.」

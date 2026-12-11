@@ -10,6 +10,8 @@ related:
   - ./paper-seeker.md
   - ./paper-memcompiler-state-conditioned-memory.md
   - ../tasks/manipulation.md
+original:
+  - ../../sources/papers/spatial_memory_agent_arxiv_2608_12743.md
 sources:
   - ../../sources/papers/spatial_memory_agent_arxiv_2608_12743.md
   - ../../sources/sites/spatial-memory-agent.md
@@ -71,6 +73,10 @@ flowchart TB
 | 源码运行时序图 | **不适用**（代码未发布） |
 | 与 Seeker 对照 | [Seeker](./paper-seeker.md) 改 **看哪**；SMA 改 **记住怎么做** |
 | TRS | 部署时必须用可靠性分过滤，否则旧错经验会回流 |
+
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2608.12743 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
 
 ## 结论
 

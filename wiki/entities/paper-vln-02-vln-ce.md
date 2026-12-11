@@ -11,6 +11,8 @@ related:
   - ../overview/vln-category-01-datasets-platforms.md
   - ../tasks/vision-language-navigation.md
   - ../entities/paper-humanoidvln.md
+original:
+  - ../../sources/papers/vln_survey_02_vln_ce.md
 sources:
   - ../../sources/papers/vln_survey_02_vln_ce.md
   - ../../sources/blogs/wechat_shenlan_vln_10_papers_survey.md
@@ -85,6 +87,14 @@ flowchart TD
 
 **在 VLN 地图中的位置：** 01 数据集与仿真平台（#02/10）。
 
+## 工程实践
+
+- **部署与复用边界：** 该节点当前无可独立执行的官方源码入口；工程对照应结合原文公开协议、评测条件与关联组件核验。
+
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2004.02857 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
+
 ## 结论
 
 **VLN-CE 改的是任务定义而不是模型：把 R2R 从离散导航图搬到 Habitat 的连续 3D 环境后，智能体必须用底层前进/转向移动，导航难度的来源随之改变。**
@@ -93,8 +103,7 @@ flowchart TD
 - 正因为设定变了，连续环境与离散图的分数 **不可直接混比**；benchmark 提升也不等于真机部署可行。
 - 使用边界：本页为清单索引（ECCV 2020，VLN 地图 [01 数据集与仿真平台](../overview/vln-category-01-datasets-platforms.md) #02/10），量化指标与消融以原文为准。
 
-## 常见误区
-
+## 常见误区与局限
 1. VLN benchmark 提升不等于真机部署；连续环境 (VLN-CE) 与离散图设定不可直接混比。
 
 ## 实验与评测
@@ -102,7 +111,7 @@ flowchart TD
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 与其他页面的关系
+## 关联页面
 
 - 技术地图：[vln-10-papers-technology-map.md](../overview/vln-10-papers-technology-map.md)
 - 分类 hub：[vln-category-01-datasets-platforms.md](../overview/vln-category-01-datasets-platforms.md)

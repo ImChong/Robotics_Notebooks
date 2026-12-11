@@ -1,4 +1,6 @@
 # Minimum Sufficient Communication 官方仓库
+- **核对范围：** 已克隆并核查 `sherryjiang-hub/Multi-robot-collaboration-`（commit `a8aece8`，917 文件 / 170 代码文件），读取 `README.md` 与主要代码入口。
+- **通读：** 已完成
 
 > 来源归档（repo）
 

@@ -26,6 +26,8 @@ related:
   - ../concepts/embodied-fm-latency-generalization-tradeoff.md
   - ../overview/vln-open-source-repro-paradigms.md
   - ../overview/multirotor-simulation-planning-control-stack.md
+original:
+  - ../../sources/papers/fsd_vln_arxiv_2607_08359.md
 sources:
   - ../../sources/papers/fsd_vln_arxiv_2607_08359.md
 ---

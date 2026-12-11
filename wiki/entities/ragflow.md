@@ -4,7 +4,7 @@ project_id: ragflow
 project: https://ragflow.io/
 code: https://github.com/infiniflow/ragflow
 status: complete
-updated: 2026-12-04
+updated: 2026-12-11
 tags: [open-source, rag, information-retrieval, agents, document-parsing]
 summary: "RAGFlow 将文档解析、分块、全文与向量检索、重排和带出处的问答组合为可独立部署的上下文服务。"
 original:
@@ -51,7 +51,7 @@ flowchart LR
 
 固定 v1.0.0 中，对复杂版面可使用 DeepDoc 解析；检索可配全文与向量权重、相关度阈值、返回数量，并可选择重排模型。索引、召回和回答应分开检查；能返回来源链接不等于解释正确或引用覆盖了全部结论。
 
-## 源码运行时序
+### 源码运行时序图
 
 以 v1.0.0 普通知识问答分支为例，不外推到所有 Agent 工作流。
 

@@ -1,4 +1,6 @@
 # SE(2) Navigation Mesh
+- **核对范围：** 已抓取并通读 SE2 Navigation Mesh 官方项目页（`web_13a/site_se2_navmesh.txt`，11,014 字符）。
+- **通读：** 已完成
 
 - **标题：** SE(2) Navigation Mesh
 - **类型：** site

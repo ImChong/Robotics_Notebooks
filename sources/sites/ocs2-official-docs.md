@@ -1,4 +1,6 @@
 # OCS2 官方文档（leggedrobotics.github.io）
+- **核对范围：** 已抓取并核对 OCS2 官方文档页（`web_13a/extra_site_ocs2_docs.txt`，2,891 字符）及 `leggedrobotics/ocs2` 源码仓。
+- **通读：** 已完成
 
 > 来源归档
 

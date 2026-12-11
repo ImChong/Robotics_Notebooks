@@ -10,13 +10,15 @@ tags:
   - unitree-g1
   - sim2real
 status: complete
-updated: 2026-09-15
+updated: 2026-12-11
 arxiv: "2607.14182"
 related:
   - ../tasks/loco-manipulation.md
   - ../methods/beyondmimic.md
   - ../methods/imitation-learning.md
   - ./unitree-g1.md
+original:
+  - ../../sources/papers/semantic_audio_wbc_arxiv_2607_14182.md
 sources:
   - ../../sources/papers/semantic_audio_wbc_arxiv_2607_14182.md
   - ../../sources/sites/lab-rococo-semantic-wbc.md
@@ -44,7 +46,7 @@ summary: "Sapienza 多模态音频编排：指纹/CLAP 音乐对齐 + 语音语�
 | ONNX | Open Neural Network Exchange | BeyondMimic 技能策略的实时推理格式 |
 | Sim2Real | Simulation to Real | MuJoCo G1 编排逻辑零修改上真机 |
 
-## 核心信息
+## 核心机制与关键信息
 
 | 字段 | 内容 |
 |------|------|
@@ -126,16 +128,38 @@ flowchart TB
 - **vs 端到端 RL 学跳舞：** 本文显式 **解耦技能学习（BeyondMimic）与语义调度（编排器）**，音乐节拍段与语音指令共用 skill ID 队列，可泛化到未见曲目 / 语句而无需为每首歌重训。
 - **瓶颈定位：** M20 vs M30 mashup 对照表明瓶颈在 **技能切换动力学**（过渡时间）而非检索准确率本身（块级检索已达 84.8%）。
 
-## 常见误区或局限
+## 常见误区与局限
 
 - **误区：「检索准就等于编舞好」。** M20 表明 **切换动力学** 才是编排瓶颈。
 - **误区：「必须端到端 RL 学跳舞」。** 本文显式 **解耦技能学习（BeyondMimic）与语义调度（编排器）**。
 - **局限：** 固定 5 s 分块引入对齐延迟；外网 API 依赖影响实时性；风格变化检测仍待做（论文 future work）。
 
-## 工程实践与开源状态
+## 工程实践
 
 - **开源状态（2026-07-20）：** **已开源** — [Lab-RoCoCo-Sapienza/semantic-WBC](https://github.com/Lab-RoCoCo-Sapienza/semantic-WBC)；项目页 BibTeX 互指。
 - **部署栈：** RoboJudo + BeyondMimic ONNX；仿真 MuJoCo G1，真机替换为 Unitree 硬件接口。
+
+### 源码运行时序图
+
+对应官方仓库 [`Lab-RoCoCo-Sapienza/semantic-WBC@8e8a513`](https://github.com/Lab-RoCoCo-Sapienza/semantic-WBC/tree/8e8a513)（语音网关 `listen_openai_and_send_gesti/listen_openai_and_send_gesti.py` 与控制主循环 `scripts/run_pipeline.py`）。以下按核对的源码链路展示音频指令到 Unitree G1 全身策略步进流程（静态源码核查，未上真机）：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Mic as 麦克风音频流
+    participant Listener as "listen_openai_and_send_gesti.py"
+    participant Main as "scripts/run_pipeline.py (ConfigManager)"
+    participant Pipe as "robojudo/pipeline/rl_pipeline.py (RlPipeline)"
+    participant Robot as "Unitree G1 仿真/真机环境 (env_cfgs.py)"
+
+    Mic->>Listener: 录制分段音频并调用语义音频解析
+    Listener->>Pipe: 通过 TCP 发送 GESTI 语义动作/手势指令
+    Main->>Main: ConfigManager 加载 RlPipelineCfg 与策略权重
+    Main->>Pipe: 启动固定频率主控制循环 (非 sim 先调 prepare())
+    loop 每个控制周期
+        Pipe->>Robot: pipeline.step() 采集关节/IMU观测并下发全身动作目标
+    end
+```
 
 ## 关联页面
 

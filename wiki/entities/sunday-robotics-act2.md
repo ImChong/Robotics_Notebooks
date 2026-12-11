@@ -140,6 +140,10 @@ flowchart TB
 - **机队飞轮：** 同一 base 多任务共训；博客主张每完成一个 Solve，共享行为（抓取、整理、全身协调）反哺下一任务。
 - **选型对照：** 需要 **可复现开源栈** 时优先 [TidyBot2](./tidybot2.md)、[LeRobot](./lerobot.md)（含 `folding_latest` 示范）；评估 **闭源家用可靠性主张** 时必读 **Solve 边界** 而非 headline SR；另一三指移动服务样本见韩国 [DEUX](./xyz-deux.md)（真店采数 + Glove X，**无** 公开 Solve 定量）。
 
+### 源码运行时序图
+
+**不适用**：硬件产品或商业传感系统，公开资料中未提供开源控制固件、SDK 或可运行算法仓库。
+
 ## 局限与风险
 
 - **非 peer-reviewed：** 2026-07 为预览博文；post-training 与架构细节 **另文待发**。

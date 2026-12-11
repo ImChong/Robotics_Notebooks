@@ -94,6 +94,10 @@ flowchart TB
 - **[Qwen-VLA](./qwen-vla.md)：** **单 checkpoint** 覆盖操作 + VLN + 轨迹的 **通才 actor**（embodiment prompt 切换平台）。
 - **Suite：** **三个专精 foundation**，强调 **分域 scaling 叙事**（Nav 的 context MCP、Manip 的 OOD 对齐与 H2R 合成、World 的跨场景视频物理）；Manip 与 VLA **架构相近** 但 **数据与评测哲学** 更偏 manipulation foundation。
 
+### 源码运行时序图
+
+**不适用**：已核对 Qwen-RobotNav / Qwen-RobotManip 官方技术报告 PDF 及 GitHub 仓库 `QwenLM/Qwen-RobotNav`（`f74cf1f`）、`QwenLM/Qwen-RobotManip`（`37f4063`），两仓当前仅含 README 与演示媒体资产（`code_file_count=0`），模型代码与权重未开源。
+
 ## 常见误区或局限
 
 - **误区：Suite = 一个可下载的统一权重。** 实际是 **三个模型 + agent harness**；Chat2Robot 当前仅 **Manip 子集策略**（RoboTwin-Clean 50 任务），非全能力展示。

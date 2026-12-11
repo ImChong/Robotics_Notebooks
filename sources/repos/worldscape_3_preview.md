@@ -1,4 +1,6 @@
 # WorldScape 3.0：面向开放交互的实景约束智能体世界模型：网页预览源码
+- **核对范围：** 已克隆并核查 `manifoldai-research/worldscape-V3-preview`（commit `fb65467`，99 文件 / 3 代码文件），读取 `README.md` 与主要代码入口。
+- **通读：** 已完成
 
 - **类型：** repo
 - **链接：** <https://github.com/manifoldai-research/worldscape-V3-preview>

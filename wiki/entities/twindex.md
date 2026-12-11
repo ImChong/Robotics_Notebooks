@@ -13,7 +13,7 @@ tags:
   - x-square-robot
   - closed-source
 status: complete
-updated: 2026-11-21
+updated: 2026-12-11
 related:
   - ../tasks/teleoperation.md
   - ../queries/dexterous-data-collection-guide.md
@@ -108,6 +108,24 @@ flowchart LR
 | 吞吐 | 相对真机遥操作 **5.3×**（任务含拧盖、注射器、抽翻本、开工具箱、扫地）；当厂商主张读，勿当自己工位的保证倍数 |
 | 长程演示 | 标准化化学实验单段未剪辑；Overview 写 **25** 子动作，Conclusion 与新闻稿写 **24** |
 | 源码运行时序图 | **不适用**（截至 2026-09-02 无可运行官方训练/推理仓库） |
+
+### 源码运行时序图
+
+对应同一论文/团队开源仓库 [`X-Square-Robot/XRZero-G0@55c4edb`](https://github.com/X-Square-Robot/XRZero-G0/tree/55c4edb)（工具链 `tools/replay/convert.py`、`tools/replay/serve.py` 与浏览器界面 `tools/replay/app.js`）。以下按核对源码展示无本体采数转换与 UMI 轨迹回放链路：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Capture as VR + 双手指套原始采集序列
+    participant Conv as "tools/replay/convert.py"
+    participant Srv as "tools/replay/serve.py"
+    participant Viewer as "tools/replay/app.js (Three.js)"
+
+    Capture->>Conv: 传入双手六自由度位姿、IK 误差与多视角相机视频
+    Conv-->>Srv: 生成 LeRobot v3 Parquet 分片与 meta/info.json
+    Viewer->>Srv: 请求指定 episode_index 回合帧数据
+    Srv-->>Viewer: 返回同步双腕轨迹与视频并在 3D 视口回放
+```
 
 ## 局限与风险
 

@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, world-models, shenlan-survey, open-source, microsoft, tsinghua]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-11
 arxiv: "2507.23682"
 venue: —
 summary: "ViLLA 框架改进潜在动作与 VLA 整合；零样本潜在动作计划。"
@@ -13,6 +13,8 @@ related:
   - ../overview/robot-world-models-training-loop-taxonomy.md
   - ../methods/generative-world-models.md
   - ../concepts/world-action-models.md
+original:
+  - ../../sources/papers/shenlan_wm_survey_05_villa-x.md
 sources:
   - ../../sources/papers/shenlan_wm_survey_05_villa-x.md
   - ../../sources/papers/shenlan_world_models_15_reference_catalog.md
@@ -89,7 +91,29 @@ ViLLA 框架改进潜在动作与 VLA 整合；零样本潜在动作计划。
 - 本页为 [世界模型 15 项目地图](../overview/world-models-15-open-source-technology-map.md) **路线 01** 的清单索引条目，机制来自策展导读；量化 benchmark、消融与实机指标须回到原文 PDF / 项目页。
 - 引用量（58，2026-06-02 策展）与 **控制一致性 / 下游任务增益** 无简单线性关系，复现前需核对 License 与权重。
 
-## 常见误区
+## 工程实践
+
+### 源码运行时序图
+
+对应官方仓库 [`microsoft/villa-x@9b44899`](https://github.com/microsoft/villa-x/tree/9b44899)（当前公开源码树聚焦潜在动作模块 `lam/`，包含 `lam/model.py`、`lam/st.py`、`lam/vq.py`、`lam/transformer.py` 与 `lam/modeling_mixin.py`；完整策略训练与 LIBERO/真机评估脚本未在同一提交树中单独发布）。以下按已核对的 `lam/` 模块结构展示潜在动作编解码前向路径：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Caller as 上游策略/训练脚本
+    participant Mixin as "lam/modeling_mixin.py (LatentActionMixin)"
+    participant ST as "lam/st.py (STBlock)"
+    participant VQ as "lam/vq.py (VectorQuantizer2)"
+    participant Dec as "lam/transformer.py (MAPBlock / AttnBlock)"
+
+    Caller->>Mixin: 输入连续视频帧片段并标准化为图像张量
+    Mixin->>ST: 提取时空补丁特征 (patching + STBlock)
+    ST->>VQ: 将帧间动力学变化离散量化为潜在动作 token
+    VQ-->>Dec: 输出离散码本向量并与视觉上下文拼接
+    Dec-->>Caller: 预测下一时刻潜表征 / 供联合扩散动作头条件使用
+```
+
+## 常见误区与局限
 
 1. 开源 WM 项目的引用量与 **控制一致性/下游任务增益** 无简单线性关系；复现前需核对 License 与权重。
 
@@ -98,7 +122,7 @@ ViLLA 框架改进潜在动作与 VLA 整合；零样本潜在动作计划。
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 与其他页面的关系
+## 关联页面与关系
 
 - 路线 hub：[world-models-route-01-cascade.md](../overview/world-models-route-01-cascade.md)
 - 总地图：[world-models-15-open-source-technology-map.md](../overview/world-models-15-open-source-technology-map.md)

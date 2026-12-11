@@ -100,6 +100,10 @@ flowchart LR
 - **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
 - **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
+### 源码运行时序图
+
+**不适用**：W&B 为商业 MLOps 实验追踪服务平台（页面重点梳理平台概念与产品定位，未附单一自包含模型运行时仓）。
+
 ## 常见误区或局限
 
 - **不是真机调试 GUI**：W&B 记录的是 **训练/离线评估** 指标；真机 obs/action 时序对比仍用 [PlotJuggler](./plotjuggler.md) 或 rerun（见 [调试 Playbook](../queries/robot-policy-debug-playbook.md)）。

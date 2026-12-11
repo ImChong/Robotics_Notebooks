@@ -1,4 +1,6 @@
 # CS2-10k / RekaCS2-10k — Hugging Face
+- **核对范围：** 已抓取并通读 ReKaCS2 发布页（`web_13a/extra_site_rekacs2_news.txt`，7,656 字符）及开源渲染工具链。
+- **通读：** 已完成
 
 > 来源归档
 

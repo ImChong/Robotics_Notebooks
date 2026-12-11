@@ -95,6 +95,10 @@ flowchart TB
 - 做策略上线：读 Exploy 的 adapter、ONNX evaluator 与 C++ controller；设备驱动、周期调度和安全壳仍需自行集成。
 - 看时间轴：ZEST 按 arXiv v1 的 2026-01-30；AthenaZero 按 04-07 博客；抛接按 05-27 演示。期刊日期、后续论文日期与入库日单独说明。
 
+### 源码运行时序图
+
+**不适用**：本页为 RAI Institute 机构与研究路线总览；各开源/代表项目（如 Sumo、ZEST、Exploy 等）的源码与流程分别记录于各自实体或方法页。
+
 ## 局限与风险
 
 **开放程度逐项目判断**：Exploy 与 Sumo 有代码入口；AthenaZero 部分分析/实验资产公开；ZEST、Robot Juggling 和 SMPC-to-RL 的完整控制学习栈不能由其他仓库的开源状态推定。本次没有运行 Sumo 仿真或真机实验，历史结论的核查日期保留在各详情页。

@@ -10,6 +10,8 @@ tags:
 status: complete
 updated: 2026-10-07
 summary: "CAE Physics Simulations Agent（DipanBartaula/CAE_Physics_Simulations_Agent）是使用 Julia/CUDA 脚本运行 CAE 物理仿真，并以 Redis/Celery 与 SLURM 管理集群任务"
+original:
+  - ../../sources/repos/dipanbartaula-cae-physics-simulations-agent.md
 sources:
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/dipanbartaula-cae-physics-simulations-agent.md

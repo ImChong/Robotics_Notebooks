@@ -1,4 +1,6 @@
 # 清研精准 EGO PRO 官方产品资料
+- **核对范围：** 已抓取并通读 Tsing-Ego-Pro 官方产品页面（`web_13a/site_tsing_ego_pro.txt`，15,576 字符）。
+- **通读：** 已完成
 
 - **类型：** 官方产品页
 - **产品页：** <https://www.tsingstandard.com/products.html>

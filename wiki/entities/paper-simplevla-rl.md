@@ -10,7 +10,7 @@ tags:
   - sim2real
 project_id: simplevla-rl
 status: complete
-updated: 2026-11-08
+updated: 2026-12-11
 arxiv: "2509.09674"
 code: https://github.com/PRIME-RL/SimpleVLA-RL
 original:
@@ -119,6 +119,27 @@ flowchart LR
 - **起点要求（§6.2）：** 起始成功率为零则无正样本，纯结果奖励无信号；用 1 条 / 100 条 / 1000 条示范 SFT 提供非零起点。
 - **仿真依赖：** 训练需要可并行、可自动判成败的仿真环境（LIBERO、RoboTwin）；真机结果来自纯仿真训练 + sim2real（§5.3），参见 [sim2real](../concepts/sim2real.md)。
 - **奖励设计：** 全程二值结果奖励，细节见 [奖励设计](../concepts/reward-design.md)。
+
+### 源码运行时序图
+
+对应官方仓库 [`PRIME-RL/SimpleVLA-RL@7c51662`](https://github.com/PRIME-RL/SimpleVLA-RL/tree/7c51662)（Shell 入口 `examples/run_openvla_oft_rl_libero.sh` / `run_openvla_oft_rl_twin2.sh` 调度 `verl/trainer/main_ppo.py` 与 `verl/trainer/main_eval.py`）。以下按已核对的 veRL RL 训练循环展示执行流：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor SH as "examples/run_openvla_oft_rl_libero.sh"
+    participant Main as "verl/trainer/main_ppo.py"
+    participant Env as "LIBERO / RoboTwin2 仿真环境"
+    participant Eval as "verl/trainer/main_eval.py"
+
+    SH->>Main: 注入 VLA 模型路径与 GRPO 组采样配置
+    loop 在线 RL 迭代
+        Main->>Env: 并行采集多条轨迹 rollout
+        Env-->>Main: 返回二元成功结局奖励 (0/1)
+        Main->>Main: 按组计算优势并执行 GRPO 策略更新
+    end
+    SH->>Eval: 使用训练后检查点运行独立基准评测
+```
 
 ## 与其他工作对比
 

@@ -120,6 +120,10 @@ flowchart LR
 - 研究者视角的硬件要求（文章转述）：可靠性（“坏了之后一修又要两周”不可接受）与标定一致性，使仿真强化学习到真机的迁移更顺畅。
 - **源码运行时序图：不适用。** 公司级实体不设全栈统一开源仓库（CraftNet 为专有 VTLA 模型）；各学术子项目的代码开放状态与运行时序图见对应论文实体页（如 [Tacmap](./paper-tacmap.md)、[T-Rex](./paper-trex-tactile-reactive-dexterous-manipulation.md)、[UVTA](./paper-uvta-human-tactile-dexterous-manipulation.md)、[GALATEA](./paper-galatea.md)）。
 
+### 源码运行时序图
+
+**不适用**：硬件产品或商业传感系统，公开资料中未提供开源控制固件、SDK 或可运行算法仓库。
+
 ## 局限与风险
 
 - **成本与可得性**：第三方报道给出 SharpaWave 约 5 万美元量级，未经公司核实；第一代产品据报道主要用于科研。

@@ -3,13 +3,15 @@ type: entity
 project_id: versacamvla
 tags: [paper, vla, manipulation, multi-view, cuhk]
 status: complete
-updated: 2026-10-27
+updated: 2026-12-11
 arxiv: "2610.12451"
 project: https://boyaohan.github.io/VersaCamVLA.github.io/
 related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../overview/hub-vla.md
+original:
+  - ../../sources/papers/versacamvla_arxiv_2610_12451.md
 sources:
   - ../../sources/papers/versacamvla_arxiv_2610_12451.md
   - ../../sources/sites/versacamvla.md
@@ -69,7 +71,27 @@ flowchart TD
 - 评估相机鲁棒性时，分别改变相机数量、位置和朝向；不要只比较训练配置下的单一成功率。
 - 记录每个 RGB 视图对应的相机位姿，并检查位姿坐标系、标定与时间同步是否一致；这些是将论文接口落到系统中的必要数据条件。
 - 将相机编码器作为适配模块接入既有策略时，单独测量其推理延迟与显存开销。论文摘要未给出这些部署开销数值。
-- **源码运行时序图：不适用。** 官方仓库 README 截至 2026-10-27 标注 “Code coming soon”，尚无可核验的训练、推理或部署入口。
+
+### 源码运行时序图
+
+官方仓库已开源至 [`BoyaoHan/VersaCamVLA@eb59de1`](https://github.com/BoyaoHan/VersaCamVLA/tree/eb59de1)（含 `Benchmark/RoboTwin/policy/versacam/deploy_policy.py` 与评估脚本 `Benchmark/RoboTwin/script/eval_policy.py`、`eval_policy_client.py`）。以下按 RoboTwin 评估部署入口展示运行链：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor CLI as "Benchmark/RoboTwin/script/eval_policy.py"
+    participant Env as RoboTwin 仿真任务 (含可配置多机位)
+    participant Deploy as "policy/versacam/deploy_policy.py"
+    participant Pol as "VersaCamVLA 模型"
+
+    CLI->>Env: 按实验配置初始化多相机内外参与任务环境
+    loop 回合控制步
+        Env-->>CLI: 提供多视角 RGB 图像与相机标定参数
+        CLI->>Deploy: 转发观测与相机几何参数至部署适配器
+        Deploy->>Pol: 编码可变视角视觉表征并预测动作块
+        Pol-->>Env: 返回执行动作直到任务成功或超时
+    end
+```
 
 ## 实验与评测
 

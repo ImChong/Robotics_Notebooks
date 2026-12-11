@@ -11,6 +11,8 @@ related:
   - ../queries/humanoid-hardware-selection.md
   - ../entities/open-source-humanoid-hardware.md
   - ../concepts/humanoid-mass-production-engineering.md
+original:
+  - ../../sources/raw/wechat_humanoid_hardware_101_2026-06-01.md
 sources:
   - ../../sources/blogs/wechat_human_five_humanoid_hardware_101.md
   - ../../sources/raw/wechat_humanoid_hardware_101_2026-06-01.md

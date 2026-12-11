@@ -10,6 +10,8 @@ related:
   - ../concepts/world-action-models.md
   - ../methods/vla.md
   - ../tasks/manipulation.md
+original:
+  - ../../sources/papers/suave_arxiv_2610_04009.md
 sources:
   - ../../sources/papers/suave_arxiv_2610_04009.md
 ---
@@ -23,10 +25,9 @@ sources:
 - **机构：** Columbia University、Toyota Research Institute
 - **代码状态：** arXiv v1 正文未列独立项目页或 SUAVE 官方 GitHub 仓库；此处以论文为来源。
 
-## 一句话理解
+## 一句话定义
 
 **把“说什么、未来画面怎样、机器人如何动”变成同一序列中的 token，再通过遮挡哪些 token 来选择模型要回答的问题。**
-
 
 ## 英文缩写速查
 
@@ -56,7 +57,11 @@ flowchart TB
   model --> joint["联合生成 subgoal 与动作"]
 ```
 
-## 架构与训练目标
+## 为什么重要
+
+- SUAVE 在 8B masked-diffusion Transformer 中共享文本、视频和动作离散 token；同一模型可按推理 mask 方式作为世界模型、策略或 video-action 模型。
+
+## 核心原理与机制：架构与训练目标
 
 ### 单一词表与统一骨干
 
@@ -122,6 +127,14 @@ SUAVE 从 **MMaDA-8B** 初始化，为 32 层 Transformer，增加 256 个动作
 - [机器人操作任务](../tasks/manipulation.md)
 - [论文来源归档](../../sources/papers/suave_arxiv_2610_04009.md)
 
+## 工程实践
+
+- **部署与复用边界：** 该节点当前无可独立执行的官方源码入口；工程对照应结合原文公开协议、评测条件与关联组件核验。
+
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2610.04009 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
+
 ## 结论
 
 SUAVE 用共享离散 token 和 masked diffusion 把文本、未来视频和动作放入同一生成目标，并通过 mask pattern 选择世界预测或动作策略。论文在动态 DOMINO 上显示竞争力，但 LIBERO 上未超过 π0.5，实机也只覆盖单臂 xArm7，需按这些边界理解“统一视频、语言与动作”。
@@ -130,3 +143,9 @@ SUAVE 用共享离散 token 和 masked diffusion 把文本、未来视频和动�
 
 - [SUAVE arXiv 论文](https://arxiv.org/abs/2610.04009)
 - [SUAVE arXiv HTML v1](https://arxiv.org/html/2610.04009v1)
+
+## 推荐继续阅读
+
+- <https://arxiv.org/abs/2610.04009>
+- <https://arxiv.org/html/2610.04009v1>
+- <https://arxiv.org/pdf/2610.04009>

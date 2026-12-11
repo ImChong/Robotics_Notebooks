@@ -10,11 +10,15 @@ related:
   - ./loco-manip-contact-category-04-post-contact-stability.md
   - ../entities/paper-scenebot.md
   - ../entities/paper-omnicontact-humanoid-loco-manipulation.md
+original:
+  - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
 sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
 ---
 
 # Loco-Manip 接触分类 02：接触怎么进入策略
+
+## 一句话定义
 
 > **分类页**：对应 [具身智能研究室 · Loco-Manip 接触专题](https://mp.weixin.qq.com/s/UjShbwl8p1h9ukymfiRNaw) 的 **02 接触表示** 段；总地图见 [接触五段链路技术地图](./loco-manip-contact-technology-map.md)。
 
@@ -27,7 +31,7 @@ sources:
 | HOI | Human-Object Interaction | 人-物交互与接触规划 |
 | EE | End-Effector | 末端执行器；CEER 等用 EE-根接口 |
 
-## 核心问题
+## 为什么重要：核心问题
 
 **接触被写成什么信号？** 接触标签、接触流、身体-手协同、头手主动感知、触觉力与全身控制接口代表不同路线，尚无统一答案。
 
@@ -53,7 +57,7 @@ sources:
 5. **WT-UMI**：接触质量、受力与分布 **直接改变** 后续动作。
 6. **CEER / Pro-HOI / CWI**：接触属于 **全身控制接口**，不能只压在手部局部。
 
-## 架构与路线图
+## 核心原理：架构与路线图
 
 ```mermaid
 flowchart LR
@@ -79,6 +83,14 @@ flowchart LR
     R5 --> OUT
     R6 --> OUT
 ```
+
+## 工程实践与复用建议
+
+- **使用与检索入口：** 对照本页核心机制与关联实体节点，在实际工程与实验复现中按对应具体项目与源码入口核对参数与接口边界。
+
+## 局限与风险
+
+- **适用边界：** 本页归纳受限于所引用原始论文、文档或开源仓库在入库时点披露的实验范围与实现公开度，跨任务/跨平台外推需补充独立验证。
 
 ## 关联页面
 

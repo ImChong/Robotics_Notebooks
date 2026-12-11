@@ -18,6 +18,8 @@ related:
   - ../concepts/sim2real.md
   - ../concepts/physics-fidelity-sim2real-gap.md
   - ../queries/robot-perception-stack-selection-loop.md
+original:
+  - ../../sources/papers/stairmaster_arxiv_2606_25765.md
 sources:
   - ../../sources/papers/stairmaster_arxiv_2606_25765.md
 summary: "StairMaster（2026，上海交通大学）：三阶段 RL 框架，用 cross-attention 与空间感知循环单元处理噪声深度，使 Unitree Go2 零样本攀爬坡度达 55° 的镂空楼梯。"
@@ -112,6 +114,10 @@ flowchart TD
 - 项目页：[sivan666666.github.io/StairMaster](https://sivan666666.github.io/StairMaster/)。
 - 项目页 GitHub 仓库 `Sivan666666/StairMaster` 是学术项目页模板，**未包含训练或部署代码、权重或数据**（已核实：仓库仅含网页文件）。
 - 因此复现需依赖论文描述，代码公开状态为「未开源」。
+
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2606.25765 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
 
 ## 局限与风险
 

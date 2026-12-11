@@ -14,6 +14,8 @@ related:
   - ../tasks/loco-manipulation.md
   - ./xue-bin-peng.md
   - ./tairan-he.md
+original:
+  - ../../sources/sites/yanjieze.md
 sources:
   - ../../sources/sites/yanjieze.md
 summary: "迮炎杰（Yanjie Ze）为 Stanford CS 博士生，研究人形通向具身通用智能的完整路径；代表作含 GMR 重定向、TWIST/TWIST2 全身遥操作与数据采集、VisualMimic/ResMimic 视觉 loco-manipulation，主页为论文与开源项目总索引。"
@@ -60,6 +62,14 @@ flowchart LR
   Data --> Policy["高层策略\n扩散 / 残差 / 视觉模仿"]
   Policy --> Deploy["真机 loco-manipulation"]
 ```
+
+## 工程实践
+
+- **部署与复用边界：** 该节点当前无可独立执行的官方源码入口；工程对照应结合原文公开协议、评测条件与关联组件核验。
+
+### 源码运行时序图
+
+**不适用**：本页为研究者学术档案与研究脉络总览；代表性开源项目（GMR、TWIST 等）的源码入口见各项目独立节点。
 
 ## 常见误区或局限
 

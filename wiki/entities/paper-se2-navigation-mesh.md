@@ -8,6 +8,8 @@ related:
   - ../tasks/locomotion.md
   - ../concepts/footstep-planning.md
   - ../methods/model-predictive-control.md
+original:
+  - ../../sources/sites/se2-navmesh.md
 sources:
   - ../../sources/sites/se2-navmesh.md
   - ../../sources/blogs/wechat_pinkrobot_se2_navmesh_2026_2026-09-15.md
@@ -117,6 +119,10 @@ flowchart TB
 | **开源状态** | 截至 2026-09-15 项目页 **未列 GitHub**（Anonymous Submission）；记为 **待发布** |
 | **交互 demo** | 项目页 HM3D 场景 + 浏览器 ASA |
 | **在线频率** | 局部 slab **4 Hz**（83 ms avg）；全局重建随地图增长落后 |
+
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2607.01454 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
 
 ## 与其他工作对比
 

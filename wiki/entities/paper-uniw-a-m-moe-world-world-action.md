@@ -10,6 +10,8 @@ related:
   - ../methods/generative-world-models.md
   - ../methods/vla.md
   - ../tasks/manipulation.md
+original:
+  - ../../sources/papers/uniw-a-m_arxiv_2610_18697.md
 sources:
   - ../../sources/papers/uniw-a-m_arxiv_2610_18697.md
   - ../../sources/raw/wechat_senlanke_manipulation_33_papers_2026-10-12_16.md
@@ -17,6 +19,8 @@ summary: "UniW(A)M（arXiv:2610.18697）：基于扩散 Transformer 的混合专
 ---
 
 # UniW(A)M：统一世界模型与世界动作模型的混合专家框架
+
+## 一句话定义
 
 **UniW(A)M 试图让预测环境变化的世界模型与输出机器人动作的 WAM 共享动力学知识，做法是用一组可跨接口复用的专家来承担不同能力。**
 
@@ -70,6 +74,10 @@ flowchart TD
 ## 工程实践
 
 - 未发现官方代码入口；源码运行时序图：**不适用**。
+
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2610.18697 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
 
 ## 评测与结果
 

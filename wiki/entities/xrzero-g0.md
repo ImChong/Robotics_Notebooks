@@ -14,7 +14,7 @@ tags:
   - vla
   - x-square-robot
 status: complete
-updated: 2026-11-21
+updated: 2026-12-11
 project_id: xrzero-g0
 arxiv: "2604.13001"
 project: https://x2robot.com/x2go
@@ -140,7 +140,6 @@ flowchart LR
 | **配比起点** | 若已有少量真机数据，可先试 robot-free : 真机 ≈ 10:1 作为基线配置，再按任务调；论文只验证了 5 个桌面任务与 500 条量级，**不是普适定律** |
 | **用 HF 数据** | LeRobot v3.0 格式、20 个任务子目录；`meta` 写 30 fps 而视频流标 20 fps，加载前先核对时间戳；无 dataset card、未声明许可证，商用前需向官方确认 |
 | **跟踪方案** | 头显 inside-out 跟踪避开视觉 SLAM 漂移，但要求操作者全程佩戴头显；两夹爪间距需按目标机器人标定 |
-| **源码运行时序图** | **不适用**（截至 2026-10-09 GitHub 仅 README 与配图，无采集、质检或训练代码） |
 
 ### 开源状态（2026-10-09 核查）
 
@@ -150,6 +149,25 @@ flowchart LR
 | 权重 | **未发布**：项目页、README、论文均未列 |
 | 数据 | **部分公开**：`x-square-robot/XRZero-G0-3K` 公开、未设 gate；20 任务 / 3,697 episode / 约 136 万帧，远小于论文的 2,000 h |
 | 硬件 | **闭源**：无 CAD / BOM / 固件；官网「无本体数采」页的 QUANXTA Zero-G0（「UMI-VR 版」：夹爪 + VR 头显 + 背包）**推测** 为其商品化版本 |
+
+### 源码运行时序图
+
+对应官方仓库 [`X-Square-Robot/XRZero-G0@55c4edb`](https://github.com/X-Square-Robot/XRZero-G0/tree/55c4edb)（已核对工具链脚本 `tools/replay/convert.py`、`tools/replay/serve.py` 与前端 `tools/replay/app.js`）。以下按核对源码展示 VR 采集到 LeRobot v3 导出与浏览器 UMI Viewer 回放链路：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor VR as VR 采集 + EX001 离线重定向数据
+    participant Conv as "tools/replay/convert.py"
+    participant Srv as "tools/replay/serve.py"
+    participant UI as "tools/replay/app.js (Three.js + URDFLoader)"
+
+    VR->>Conv: 输入原始位姿、夹爪及三目相机流
+    Conv-->>Srv: 写入 LeRobot v3.0 Parquet 数据分片与统计 meta/info.json
+    UI->>Srv: HTTP 请求指定 episode_index 轨迹数据
+    Srv-->>UI: 解析 Parquet 帧并返回位姿轨迹与视频
+    UI->>UI: 在浏览器 Three.js 场景中逐帧驱动双臂网格与轨迹回放
+```
 
 ## 与其他工作对比
 

@@ -26,6 +26,8 @@ related:
   - ./paper-taco-tactile-wm-vla-posttrain.md
   - ./paper-robodrop-vla-post-training.md
   - ./lift-humanoid.md
+original:
+  - ../../sources/papers/lift_reactive_force_vla_arxiv_2607_14236.md
 sources:
   - ../../sources/papers/lift_reactive_force_vla_arxiv_2607_14236.md
   - ../../sources/sites/lift-policy-github-io.md
@@ -72,7 +74,7 @@ summary: "LIFT（arXiv:2607.14236，CoRL 2026）：π₀.₅ 上 late graft reac
 | 基座 | **π₀.₅**（预训练 VLA，vision-driven） |
 | 开源（2026-09-27） | **部分开源** — [`y-wng/lift`](https://github.com/y-wng/lift) 含 OpenPI 训练/online launcher/`serve_policy`；**无** 真机驱动、TDK、NEDF2 SDK |
 
-## 核心结构与方法
+## 核心原理：核心结构与方法
 
 | 模块 | 要点 |
 |------|------|
@@ -134,6 +136,10 @@ sequenceDiagram
 | **Q6 offline 比例** | 毛巾 **online-only 0:1** 远差于 **1:1**；主实验 **1:1** |
 | **评测** | 每 checkpoint **n=30**（3×10）自主 rollout，95% CI |
 
+## 工程实践
+
+- **部署与复现提示：** 使用本节点方法或资产前，请对照「参考来源」及关联页面核实代码/权重开放状态、评测设定与硬件约束。
+
 ## 结论
 
 **LIFT 证明「力可以晚到」：在不动预训练 VLA 主体的前提下，用初始化等价的 reactive 专家把 6D 接触反馈接进 chunk 内控制，再用 online DAgger 对准策略自己诱导的力分布。**
@@ -161,7 +167,7 @@ sequenceDiagram
 - **误区：** offline 力纠错库够大即可；**策略偏移** 下 **online DAgger** 必要。
 - **局限：** **人工纠错** 限制规模；当前 **单 Flexiv 臂**；TDK/驱动 **未随仓发布**；长程多任务泛化未充分展开。
 
-## 与其他页面的关系
+## 关联页面与与其他页面的关系
 
 - [VLA](../methods/vla.md) — π₀.₅ 族与 **部署经验后训练** 索引
 - [contact-rich-manipulation](../concepts/contact-rich-manipulation.md) — 接触丰富操作概念层

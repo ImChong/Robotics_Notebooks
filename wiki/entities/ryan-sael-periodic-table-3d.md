@@ -4,7 +4,7 @@ project_id: ryan-sael-periodic-table-3d
 project: https://sael.net/periodic-table/
 tags: [ryan-sael, education, visualization, webgl, xr]
 status: complete
-updated: 2026-11-30
+updated: 2026-12-11
 summary: "Ryan Sael 的 3D 周期表把 118 种元素编码成可比较的柱体，点击后展开电子排布与轨道示意；适合作为工程科普页面交互参考。"
 original:
   - ../../sources/sites/ryan-sael-periodic-table-3d.md
@@ -52,6 +52,8 @@ flowchart LR
 ## 工程实践
 
 页面实际交付的模块使用 Three.js 的 WebGL 渲染器、指针射线选取及 XR 支持判断；静态检查确认数据表含 118 个、不重复的元素符号。下面是所见前端的交互顺序，不把它描述成可复用的开源 SDK。
+
+### 源码运行时序图
 
 ```mermaid
 sequenceDiagram

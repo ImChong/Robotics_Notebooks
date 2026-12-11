@@ -7,7 +7,7 @@ project: https://robbyant-research.github.io/Agentic-SnowBall/
 code: https://github.com/robbyant-research/Agentic-SnowBall
 tags: [paper, robotics, manipulation, memory, robot-use-agent]
 status: complete
-updated: 2026-12-08
+updated: 2026-12-11
 original:
   - ../../sources/papers/robots-should-not-start-over.md
   - ../../sources/repos/agentic-snowball.md
@@ -59,6 +59,8 @@ flowchart LR
 ## 工程实践：源码运行时序
 
 `research/continual_experiment.py` 选择冻结实验输入；`research/run_episode.py` 从初始 SQLite 快照分出回合库，随后将收到的动作、观测及来源记录交给 session。公开终局经验整理结束之后才进行私有评估；协调器验证封存快照摘要后进入下一回合。
+
+### 源码运行时序图
 
 ```mermaid
 sequenceDiagram

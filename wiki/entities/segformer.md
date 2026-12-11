@@ -15,6 +15,8 @@ related:
   - ../concepts/vision-transformer.md
   - ../entities/transformer-cv-curriculum.md
   - ../queries/robot-perception-stack-selection-loop.md
+original:
+  - ../../sources/papers/segformer_arxiv_2105_15203.md
 sources:
   - ../../sources/courses/transformer_cv_applications_syllabus.md
 ---
@@ -56,6 +58,10 @@ flowchart LR
 | 型号 | B0 边缘；B5 冲精度 |
 | 框架 | MMSegmentation 官方配置 |
 | 迁移 | Cityscapes/自有域 fine-tune |
+
+### 源码运行时序图
+
+**不适用**：本页为课程大纲语义分割架构（SegFormer）知识点整理，未单独核查官方训练/推理代码仓。
 
 ## 局限与风险
 

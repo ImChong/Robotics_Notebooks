@@ -1,4 +1,6 @@
 # Workhorse 论文来源归档
+- **核对范围：** 已提取并通读 arXiv:2610.09117 PDF 全文（`pdftotext`，44352 字符），核对核心方法、实验设定及开源/代码状态。
+- **通读：** 已完成
 
 - **标题：** *Workhorse: Learning Robust Whole-Body Humanoid Loco-Manipulation from Human Data*
 - **arXiv：** https://arxiv.org/abs/2610.09117

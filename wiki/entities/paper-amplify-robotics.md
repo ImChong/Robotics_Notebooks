@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'trajectory-optimization', 'benchmark', 'locomotion', 'manipulation']
 status: complete
-updated: 2026-09-24
+updated: 2026-12-11
 arxiv: "2609.28377"
 code: https://github.com/nr-codes/Amplify
 related:
@@ -10,6 +10,7 @@ related:
   - ../methods/model-predictive-control.md
   - ../tasks/locomotion.md
   - ../overview/embodied-13-papers-technology-map.md
+original: ../../sources/papers/amplify-robotics_arxiv_2609_28377.md
 sources:
   - ../../sources/papers/amplify-robotics_arxiv_2609_28377.md
   - ../../sources/blogs/wechat_embodied_13_papers_forgetmimic_2026-09-24.md
@@ -50,21 +51,29 @@ summary: "Amplify（arXiv:2609.28377）：用声明式 AMPL 模型表达机器�
 | **文内指标** | 核心 **537 LOC**；纳入跨库基准比较（文内表格以 PDF 为准）。 |
 
 
-## 源码运行时序图
+## 工程实践
+
+### 源码运行时序图
+
+对应官方仓库 [`nr-codes/Amplify@0896527`](https://github.com/nr-codes/Amplify/tree/0896527)（AMPL 模型定义 `Benchmarks/Amplify LOC/amplify.mod`、求解脚本 `Benchmarks/Amplify Benchmark/ampl-cli/*.run` 与基准测试调度 `Benchmarks/Amplify Benchmark/benchmark.sh`）。以下按核对文件展示跨求解器轨迹优化评测链：
 
 ```mermaid
 sequenceDiagram
-  autonumber
-  participant U as 用户/脚本
-  participant R as 官方仓库
-  participant M as 训练/推理
-  participant E as 仿真或真机
-  U->>R: clone + 安装依赖
-  U->>M: 加载配置/权重
-  U->>E: rollout / 评测
-  M-->>E: 动作或轨迹
-  E-->>U: 指标日志
+    autonumber
+    actor SH as "Benchmarks/Amplify Benchmark/benchmark.sh"
+    participant Mod as "ampl-cli/*.mod & *.dat (AMPL 声明模型)"
+    participant Run as "ampl-cli/*.run (Ipopt / Snopt / Knitro / Gurobi)"
+    participant Out as "benchmark.csv & benchmark.txt"
+
+    SH->>Run: 遍历问题规模与求解器配置调用 ampl CLI
+    Run->>Mod: 装载机器人动力学与非线性规划 (NLP) 约束参数
+    Run->>Run: 调用对应底层求解器计算最优控制轨迹与目标值
+    Run-->>Out: 解析求解耗时与收敛状态并汇总跨库基准表
 ```
+
+## 局限与风险
+
+- 运行完整 AMPL 商业求解器对比（如 Knitro、SNOPT、Gurobi）需自备相应求解器授权或通过 NEOS Server（`neos-server/*.run`）提交；免费开源配置聚焦 IPOPT/HiGHS/SCIP。
 
 
 ## 实验与评测

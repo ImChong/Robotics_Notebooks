@@ -69,6 +69,10 @@ flowchart LR
 
 [SAE 官方全文入口](https://saemobilus.sae.org/papers/lane-change-decision-algorithm-based-deep-q-network-autonomous-vehicles-2022-01-0084#view)需有效订阅；也可从[授权交付页面](https://tech.jsae.or.jp/paperinfo/en/content/sae2022-01.023/)查阅。当前未找到官方可运行代码，源码时序图暂不适用。
 
+### 源码运行时序图
+
+**不适用**：论文受 SAE 付费墙限制（DOI `10.4271/2022-01-0084`），当前未能通读正文且未发现官方公开源码仓库；待获取完整论文并确认源码后补全。
+
 ## 局限与风险
 
 摘要不是全文。缺失受控对照和实际道路条件时，不把作者的定性表述扩写成驾驶安全保证。

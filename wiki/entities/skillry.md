@@ -16,6 +16,8 @@ related:
   - ./anthropic-frontend-design-skill.md
   - ../comparisons/skillry-taste-skill-impeccable.md
   - ../../schema/ingest-workflow.md
+original:
+  - ../../sources/sites/skillry-dev.md
 sources:
   - ../../sources/sites/skillry-dev.md
 summary: "Skillry 是约 150 个精选 Agent Skill 的商业交付物市场：按 Web/Slides/Image/Video 组织，强调先看成品效果再安装；skillry-cli 浏览器 OAuth，月订约 $9.99，技能包闭源流式下发。"
@@ -45,7 +47,7 @@ summary: "Skillry 是约 150 个精选 Agent Skill 的商业交付物市场：�
 - **与 skills.sh / find-skills 的分工：** [find-skills](find-skills-skill.md) 教代理在 **公开 Git** 生态检索；Skillry 是 **独立商业目录**，安装路径 **因 Skill 而异**（见官方 `install/agent.md`）。
 - **安全模型：** 官方文档要求把 Skill 包与网页视为 **不可信内容** — 与本仓库「Skill 是提示级规约、仍须审计」一致。
 
-## 核心结构
+## 核心原理：核心结构
 
 | 层次 | 内容 |
 |------|------|
@@ -67,6 +69,14 @@ flowchart LR
   E --> F[流式 ZIP 到 harness]
   F --> G[Web / Slides / Image / Video 产出]
 ```
+
+## 工程实践
+
+- **部署与复用边界：** 该节点当前无可独立执行的官方源码入口；工程对照应结合原文公开协议、评测条件与关联组件核验。
+
+### 源码运行时序图
+
+**不适用**：Skillry 为在线 Agent Skill 分发平台与 CLI 门户，核心服务端未开源。
 
 ## 常见误区或局限
 

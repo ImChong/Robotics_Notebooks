@@ -2,12 +2,14 @@
 type: entity
 tags: [paper, manipulation, bimanual, vla, hunan]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-11
 arxiv: "2609.14310"
 code: https://github.com/hnuzhy/BiRoMan
 related:
   - ../overview/embodied-resources-10-papers-technology-map.md
   - ../tasks/manipulation.md
+original:
+  - ../../sources/papers/vlbiman_plus_arxiv_2609_14310.md
 sources:
   - ../../sources/papers/vlbiman_plus_arxiv_2609_14310.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_resources_effvla_2026-09-15.md
@@ -114,6 +116,29 @@ VLBiMan++ 要回避的成本很具体：**大规模遥操作示范 + 策略重�
 |----|------|
 | 开源 | **已开源** |
 | 复现 | 若有官方仓库，从 README 环境 → 数据 → 训练/评测顺序推进 |
+
+### 源码运行时序图
+
+对应官方仓库 [`hnuzhy/BiRoMan@12052f3`](https://github.com/hnuzhy/BiRoMan/tree/12052f3)（入口含 `DualArmAubo/scripts_kfr/run_Data_Collect.py`、`DualArmAubo/kingFisherR/infer_kfr_v2.py` 与 `DualArmAubo/scripts_kfr/run_Real_Rollout_v2.py`）。以下按双臂实机/推理流水线展示运行时序（静态核查，未连接机械臂）：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Op as 采数与测试操作员
+    participant Collect as "scripts_kfr/run_Data_Collect.py"
+    participant Infer as "kingFisherR/infer_kfr_v2.py"
+    participant Rollout as "scripts_kfr/run_Real_Rollout_v2.py"
+    participant Arm as "auboRobotArmLinux/robotcontrol.py (双臂控制)"
+
+    Op->>Collect: 通过 kingfisher_capture 同步采集双臂示教与相机帧
+    Op->>Rollout: 启动双臂真机推理闭环脚本
+    loop 控制步
+        Rollout->>Arm: 读取当前双臂位姿与相机图像观测
+        Rollout->>Infer: 请求 VLM 锚定与双臂协同策略推理
+        Infer-->>Rollout: 返回双臂局部目标轨迹动作
+        Rollout->>Arm: 下发左右臂协调运动指令
+    end
+```
 
 ## 局限与风险
 

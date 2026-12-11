@@ -12,6 +12,8 @@ summary: "SSIO 使用短窗口 IMU 积分构造自监督信号，学习速度估
 related:
   - ./paper-x-ionet-cross-platform-inertial-odometry.md
   - ../concepts/state-estimation.md
+original:
+  - ../../sources/papers/ssio_arxiv_2610_25988.md
 sources:
   - ../../sources/papers/ssio_arxiv_2610_25988.md
   - ../../sources/sites/ssio.md
@@ -19,6 +21,8 @@ sources:
 ---
 
 # SSIO（自监督惯性里程计）
+
+## 一句话定义
 
 **SSIO** 使用已标定 IMU 数据构造训练信号，无需速度或位置标签即可从头训练惯性速度估计模型。
 
@@ -30,6 +34,10 @@ sources:
 | IMU | Inertial Measurement Unit | 惯性测量单元 |
 | PGD | Pose Graph Distillation | 位姿图蒸馏 |
 | AVE | Average Velocity Error | 平均速度误差 |
+
+## 为什么重要
+
+- SSIO 使用短窗口 IMU 积分构造自监督信号，学习速度估计，并可通过位姿图蒸馏改善序列一致性。
 
 ## 核心机制
 

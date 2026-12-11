@@ -138,6 +138,10 @@ flowchart LR
 - 开源状态：论文称将开源；项目页 Code 入口在 2026-11-09 核对时显示 Coming soon，因此当前无可运行代码。
 - 相关概念：[师生训练](../methods/teacher-student-dagger-training.md)、[特权训练](../concepts/privileged-training.md)、[域随机化](../concepts/domain-randomization.md)。
 
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2611.07881 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
+
 ## 与其他工作对比
 
 | 对照 | 剪切 / 切向信号 | 与 TactileLab 的差别（出处） |

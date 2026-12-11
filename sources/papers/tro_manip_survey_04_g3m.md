@@ -1,4 +1,6 @@
 # Learning From Videos Through Graph-to-Graphs Generative Modeling for Robotic Manipulation（G3M）
+- **核对范围：** 已抓取并核对 CVPR 2025 G3M 论文全文页面（`web_13a/site_g3m_cvpr.txt`，62,207 字符）与方法实验细节。
+- **通读：** 已完成
 
 > 来源归档（ingest · T-RO 操作学习 5 篇精选 第 04/5）
 

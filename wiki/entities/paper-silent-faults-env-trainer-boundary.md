@@ -119,6 +119,10 @@ flowchart LR
 - **实际案例（Sec. IV、Table I）：** Gymnasium 1.3 的 SAME_STEP 向量回合统计丢首个奖励并少计 1 步长度（1.4 修复）；CleanRL 日志循环在 Gymnasium 1.3 上不记录或报 TypeError（Appendix G）。多智能体库的案例是作者引用他人 issue 或 PR，并非自己复现。
 - **作者自述与本页判断分开：** 以上为论文内容。本页判断：如果你已用 [Gymnasium](gymnasium.md) 向量环境加 [Stable-Baselines3](stable-baselines3.md)，最低成本动作是升级到修复版本并核对回合计数，这一点由 Table VI 的计数直接支持；其余落地方式未被论文验证。
 
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2611.08144 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
+
 ## 局限
 
 **论文自己承认（Sec. IX）：**

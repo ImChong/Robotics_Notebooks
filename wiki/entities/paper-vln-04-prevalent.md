@@ -3,13 +3,15 @@
 type: entity
 tags: [paper, vln, vln-survey, navigation, embodied-ai, duke]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-11
 arxiv: "2002.10638"
 summary: "首次在 VLN 引入预训练-微调：图像-文本-动作三元组上 Masked LM + 动作预测自监督，再下游微调。"
 related:
   - ../overview/vln-10-papers-technology-map.md
   - ../overview/vln-category-02-algorithm-frameworks.md
   - ../tasks/vision-language-navigation.md
+original:
+  - ../../sources/papers/vln_survey_04_prevalent.md
 sources:
   - ../../sources/papers/vln_survey_04_prevalent.md
   - ../../sources/blogs/wechat_shenlan_vln_10_papers_survey.md
@@ -84,7 +86,28 @@ flowchart LR
 - 它的影响主要在方法论层面：VLN↻BERT、HAMT 等后续工作都建立在这条预训练路线上，因此本页在 VLN 地图中被归入 **02 算法框架** 而非某个具体 benchmark 的 SOTA。
 - 本页为清单索引（CVPR 2020，杜克大学与微软研究院）：**量化 benchmark 与消融以原文为准**；且 VLN benchmark 提升不等于真机部署，连续环境（VLN-CE）与离散图设定不可直接混比。
 
-## 常见误区
+## 工程实践
+
+### 源码运行时序图
+
+对应官方仓库 [`weituo12321/PREVALENT@4ccf59b`](https://github.com/weituo12321/PREVALENT/tree/4ccf59b)（提供 MatterSim 驱动 `src/driver/driver.py`、`preprocess/augmentation.sh` 与特征预提取 `scripts/precompute_img_features.py`；下游微调入口链接在 README 所指 `weituo12321/PREVALENT_R2R`）。以下按本仓核对的预训练前处理与 MatterSim 交互入口展示流向：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as 研究者
+    participant Aug as "preprocess/augmentation.sh"
+    participant Sim as "src/driver/driver.py (MatterSim.Simulator)"
+    participant Feat as "scripts/precompute_img_features.py"
+    participant R2R as "预训练权重 -> PREVALENT_R2R 微调"
+
+    Dev->>Aug: 从 speaker-follower 增广 R2R 指令三元组语料
+    Dev->>Sim: 驱动 MatterSim 在离散导航图上采集视角 RGB 状态
+    Sim->>Feat: 抽取网格全景视觉特征并与语言三元组对齐预训练
+    Feat-->>R2R: 导出预训练视觉-语言导航检查点供下游 R2R/CVDN 微调
+```
+
+## 常见误区与局限
 
 1. VLN benchmark 提升不等于真机部署；连续环境 (VLN-CE) 与离散图设定不可直接混比。
 
@@ -93,7 +116,7 @@ flowchart LR
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
 
-## 与其他页面的关系
+## 关联页面与关系
 
 - 技术地图：[vln-10-papers-technology-map.md](../overview/vln-10-papers-technology-map.md)
 - 分类 hub：[vln-category-02-algorithm-frameworks.md](../overview/vln-category-02-algorithm-frameworks.md)

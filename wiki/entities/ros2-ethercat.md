@@ -57,6 +57,10 @@ flowchart LR
 - 官方地址：文章未给出，本页不臆造 URL
 - 协议背景见 [EtherCAT 协议基础](../concepts/ethercat-protocol.md)；主站实时调优见 [主站优化指南](../queries/ethercat-master-optimization.md)。
 
+### 源码运行时序图
+
+**不适用**：原始来源仅记录条目线索，未提供公开 GitHub 仓库地址，无法核对真实源码入口。
+
 ## 局限与风险
 
 - **开源状态：** **入库日（2026-10-14）未能确认官方仓库与开源程度**，需补查；本页仅编译文章线索。

@@ -13,6 +13,8 @@ related:
   - ../concepts/humanoid-mass-production-engineering.md
   - ../overview/humanoid-hardware-101-supply-chain-economics.md
   - ../concepts/dexterous-hand-industry-core-players.md
+original:
+  - ../../sources/blogs/wechat_zane_hub_dexterous_hand_core_players_2026-11-03.md
 sources:
   - ../../sources/blogs/wechat_zane_hub_dexterous_hand_core_players_2026-11-03.md
 summary: "兆威机电从微型传动系统（小模数齿轮、微型减速器、精密注塑件）向下延伸做灵巧手，ZWHAND 系列走「驱动单元放进指关节」的短传动链路线。"
@@ -51,7 +53,7 @@ summary: "兆威机电从微型传动系统（小模数齿轮、微型减速器�
 
 - 未访问企业官网或其他来源，文中数字均为作者表述，未核实。
 
-## 机制与架构图
+## 核心原理与机制：机制与架构图
 
 ```mermaid
 flowchart LR
@@ -60,6 +62,18 @@ flowchart LR
     Route --> Hand
     Hand --> Tradeoff["工程取舍: 响应快/损失小/紧凑 vs 手指体积/散热/维修挑战"]
 ```
+
+## 工程实践
+
+- **部署与复用边界：** 该节点当前无可独立执行的官方源码入口；工程对照应结合原文公开协议、评测条件与关联组件核验。
+
+### 源码运行时序图
+
+**不适用**：硬件产品或商业传感系统，公开资料中未提供开源控制固件、SDK 或可运行算法仓库。
+
+## 局限与风险
+
+- **局限与风险：** 本条目基于当前可公开访问的一手资料与策展归档编译，具体参数、接口开放度与长期维护状态仍以官方后续发布为准。
 
 ## 关联页面
 
@@ -75,3 +89,7 @@ flowchart LR
 
 - [wechat_zane_hub_dexterous_hand_core_players_2026-11-03.md](../../sources/blogs/wechat_zane_hub_dexterous_hand_core_players_2026-11-03.md)
 - [原文（微信公众号）](https://mp.weixin.qq.com/s/GgZdcerpXldZ0C_KvwFBoA)
+
+## 推荐继续阅读
+
+- <https://mp.weixin.qq.com/s/GgZdcerpXldZ0C_KvwFBoA>

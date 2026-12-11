@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, jepa, language-model, representation-learning, nyu, brown]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-11
 arxiv: "2602.22617"
 venue: "arXiv 2026"
 code: https://github.com/galilai-group/llm-jepa
@@ -67,6 +67,26 @@ Semantic Tube Prediction 将 JEPA 式轨迹正则引入语言模型训练，约�
 
 - **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
 - **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+
+### 源码运行时序图
+
+对应官方仓库 [`galilai-group/llm-jepa@ea0017c`](https://github.com/galilai-group/llm-jepa/tree/ea0017c)（README `#stp` 节指明驱动脚本 `run_stp.sh`、主训练脚本 `stp.py` 与评测入口 `evaluate.py`）。以下按已核对脚本展示多卡 `torchrun` 微调与评估流：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor CLI as "run_stp.sh (run_stp_jepa)"
+    participant Train as "stp.py (torchrun --nproc_per_node=8)"
+    participant Model as "AutoModelForCausalLM + PEFT/LoRA"
+    participant Eval as "evaluate.py"
+
+    CLI->>Train: 传入 --train_file、--linear=random_span 等 STP 参数
+    Train->>Model: 加载基座 LLM、Tokenizer 与 LoRA 适配器
+    Train->>Model: 按 Semantic Tube / 线性预测头目标执行微调并保存检查点
+    Model-->>CLI: 写入 model_folder 权重
+    CLI->>Eval: 加载 model_folder 在测试集执行推理与准确度统计
+    Eval-->>CLI: 追加输出评估结果至 output.txt
+```
 
 ## 局限与验证问题
 

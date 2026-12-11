@@ -19,6 +19,8 @@ related:
   - ./paper-shenlan-wm-13-dreamerv3.md
   - ./paper-td-mpc2.md
   - ./paper-unisim.md
+original:
+  - ../../sources/papers/ha_schmidhuber_world_models_arxiv_1803_10122.md
 sources:
   - ../../sources/papers/ha_schmidhuber_world_models_arxiv_1803_10122.md
   - ../../sources/sites/worldmodels-github-io.md

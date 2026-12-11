@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vlm, planner, embodied-reasoning, vln, spatial-intelligence, memory, long-horizon, qwen3-vl, nvidia, bimanual, hierarchical-control]
 status: complete
-updated: 2026-11-24
+updated: 2026-12-11
 arxiv: "2606.20905"
 related:
   - ../methods/vla.md
@@ -191,6 +191,8 @@ flowchart TB
 ## 工程实践：论文里的同步与异步规划
 
 [论文 Appendix B](https://arxiv.org/html/2606.20905)明确 Vesta 负责高层文本子任务，GR00T-N1.6 负责低层动作。同步模式在目标缺失/过期或新目标到来时阻塞请求 planner，actor 再以当前子任务连续推理；异步模式由 planner 线程更新共享文本子任务，actor 使用最新有效目标。论文真机数字使用**同步模式**。Memory 只由 planner 维护，actor 不接收历史采样帧或推理轨迹。工程接入须管理过时命令、子任务切换与执行失败。
+
+### 源码运行时序图
 
 ```mermaid
 sequenceDiagram

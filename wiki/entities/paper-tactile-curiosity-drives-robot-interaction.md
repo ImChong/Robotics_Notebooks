@@ -85,6 +85,10 @@ flowchart LR
 | 权重选择 | 固定超参；主实验比较 (0,1,0)、(1,1,0)、(0,1,1)（§4.2、图 4） |
 | 代码 | 论文未给出代码或项目页链接，开源状态未知 |
 
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2609.40134 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
+
 ## 评测证据与清单说法的对比核对
 
 清单（Glen Berseth 的 CoRL 2026 阅读清单，条目由 LLM 据摘要起草，排序为作者自己的兴趣模型打分）对此文的一句话摘要：「Uses touch as the signal for uncertainty-driven exploration so RL agents explore contacts rather than free space.」

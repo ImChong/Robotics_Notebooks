@@ -19,6 +19,8 @@ related:
   - ./pointarena.md
   - ./gemini-robotics.md
   - ../overview/spatial-reasoning-benchmarks-technology-map.md
+original:
+  - ../../sources/papers/roborefer_arxiv_2506_04308.md
 sources:
   - ../../sources/papers/roborefer_arxiv_2506_04308.md
   - ../../sources/sites/roborefer.md
@@ -58,6 +60,10 @@ summary: "RoboRefer（NeurIPS 2025，arXiv:2506.04308）：空间指代+推理 V
 | **基准** | HF `BAAI/RefSpatial-Bench`；Expand-Bench 含室外 |
 | **开源** | **已开源** 代码 + SFT 8B 权重 |
 
+## 核心原理与机制
+
+- RoboRefer（NeurIPS 2025，arXiv:2506.04308）：空间指代+推理 VLM；RefSpatial 训练集与 RefSpatial-Bench；被 Qwen3-VL、Gemini Robotics 1.5 采用评测。
+
 ## 实验与评测
 
 - **自带训练集与标尺：** 发布 **RefSpatial** 训练数据与 **RefSpatial-Bench** 评测，并扩展 **RefSpatial-Expand-Bench**（含室外场景），使「训练配方」与「评测口径」在同一工作内闭合。
@@ -76,6 +82,10 @@ summary: "RoboRefer（NeurIPS 2025，arXiv:2506.04308）：空间指代+推理 V
 
 - **同属「空间理解」但不是同一个量：** keypoint 命中率、指代准确率、关系 QA 正确率三者的失败模式各不相同，**跨基准比分数没有意义**；[空间推理 benchmark 地图](../overview/spatial-reasoning-benchmarks-technology-map.md) 给出站内统一索引。
 - **RefSpatial 的真正门槛在数据：** 带推理的指代需要标注多步空间关系，本文把这部分一并开源，是它比同类工作更易被复用的原因。
+
+## 工程实践
+
+- **部署与复现提示：** 使用本节点方法或资产前，请对照「参考来源」及关联页面核实代码/权重开放状态、评测设定与硬件约束。
 
 ## 结论
 
@@ -99,6 +109,10 @@ sequenceDiagram
     Dev->>Repo: SFT / 评测脚本
     Repo-->>Dev: RefSpatial-Bench 分数
 ```
+
+## 局限与风险
+
+- **适用边界：** 本页归纳受限于所引用原始论文、文档或开源仓库在入库时点披露的实验范围与实现公开度，跨任务/跨平台外推需补充独立验证。
 
 ## 关联页面
 

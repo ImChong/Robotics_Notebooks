@@ -14,6 +14,8 @@ related:
   - ../concepts/sim2real.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
+original:
+  - ../../sources/papers/skelwam_arxiv_2609_21983.md
 sources:
   - ../../sources/papers/skelwam_arxiv_2609_21983.md
   - ../../sources/sites/skelwam.md
@@ -97,6 +99,10 @@ flowchart TD
 | [CRISP](./paper-crisp.md) | 同专辑 **跟进** 档：接触仿真几何与求解器，关注 peg-in-hole/装配物理准确性 |
 | [10 篇技术地图](../overview/contact-rich-sim-10-papers-technology-map.md) | 同批次横向对照入口：本文列 **扫读** 档位 |
 
+## 工程实践
+
+- **部署与复现提示：** 使用本节点方法或资产前，请对照「参考来源」及关联页面核实代码/权重开放状态、评测设定与硬件约束。
+
 ## 结论
 
 **SkelWAM 代表「扫读」档位的 wam 方向样本——部署前以开源状态与评测协议为准绳。**
@@ -105,6 +111,10 @@ flowchart TD
 2. 与同专辑 [RAPID](./paper-rapid-vlm-rl.md) / [GALA](./paper-gala.md) / [CRISP](./paper-crisp.md) 形成「并行奖励 → 跨形态表征 → 接触仿真」阅读链。
 3. 若做工程选型，先对齐传感器栈、仿真器与任务是否匹配文内设定。
 4. 关注项目页/arXiv 版本更新与代码发布。
+
+## 局限与风险
+
+- **适用边界：** 本页归纳受限于所引用原始论文、文档或开源仓库在入库时点披露的实验范围与实现公开度，跨任务/跨平台外推需补充独立验证。
 
 ## 关联页面
 

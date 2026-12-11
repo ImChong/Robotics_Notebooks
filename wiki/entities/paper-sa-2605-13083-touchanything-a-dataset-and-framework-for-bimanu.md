@@ -20,6 +20,8 @@ related:
   - ../concepts/visuo-tactile-fusion.md
   - ../concepts/tactile-sensing.md
   - ./dataset-opentouch.md
+original:
+  - ../../sources/papers/touchanything_arxiv_2605_13083.md
 sources:
   - ../../sources/papers/touchanything_arxiv_2605_13083.md
   - ../../sources/sites/touchanything-github-io.md

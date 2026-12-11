@@ -11,6 +11,8 @@ related:
   - ../methods/diffusion-policy.md
   - ../methods/behavior-cloning.md
   - ../concepts/diffusion-model.md
+original:
+  - ../../sources/papers/tro_manip_survey_05_dgm_survey.md
 sources:
   - ../../sources/papers/tro_manip_survey_05_dgm_survey.md
   - ../../sources/blogs/wechat_shenlan_tro_manip_5_papers_survey.md
@@ -91,6 +93,14 @@ flowchart TD
 - 回顾提升 **OOD 泛化** 的社区设计决策。
 - 指出 **实时推理速度**、多模态输入对齐、安全保障等仍待解决。
 
+## 工程实践
+
+- **部署与复用边界：** 该节点当前无可独立执行的官方源码入口；工程对照应结合原文公开协议、评测条件与关联组件核验。
+
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:2408.04380 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
+
 ## 结论
 
 **这是一张选型地图而不是一篇方法论文：它沿「模型类型 × 应用场景 × OOD 泛化」三条轴，把 EBM / 扩散 / 动作值图 / GAN 与 VAE→扩散→流匹配的演进摆进同一个坐标系。**
@@ -99,8 +109,7 @@ flowchart TD
 - 它把落地约束写进了结论而非附注：**实时推理速度**、多模态输入对齐与安全保障仍未解决，所以「生成模型更好」必须连同任务延迟预算与部署安全一起判断。
 - 使用边界：综述无单一 benchmark 分数，不能替代 [Diffusion Policy](../methods/diffusion-policy.md) 这类单篇方法的实验协议深读；具体表格与引用链以原文为准。
 
-## 常见误区
-
+## 常见误区与局限
 1. 综述是 **选型地图**，不能替代单篇方法（如 Diffusion Policy）的实验协议深读。
 2. 「生成模型更好」须结合 **任务延迟预算** 与 **部署安全** 一并判断。
 
@@ -108,7 +117,7 @@ flowchart TD
 
 - 综述文；以原文表格与引用链为准，无单一 benchmark 分数。
 
-## 与其他页面的关系
+## 关联页面
 
 - 技术地图：[tro-manip-5-papers-technology-map.md](../overview/tro-manip-5-papers-technology-map.md)
 - [Diffusion Policy](../methods/diffusion-policy.md)

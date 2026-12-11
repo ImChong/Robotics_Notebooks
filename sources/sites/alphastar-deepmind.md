@@ -1,4 +1,6 @@
 # AlphaStar 官方研究资料（Google DeepMind）
+- **核对范围：** 已抓取并通读 DeepMind AlphaStar 官方博客全文（`web_13a/extra_site_alphastar_blog.txt`，17,814 字符）。
+- **通读：** 已完成
 
 > 一手项目来源归档（复核日期：2026-10-10）
 

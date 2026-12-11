@@ -1,4 +1,6 @@
 # Goal-Oriented Comms for Physical AI（arXiv:2609.15895）
+- **核对范围：** 已提取并通读 arXiv:2609.15895 PDF 全文（`pdftotext`，32066 字符），核对核心方法、实验设定及开源/代码状态。
+- **通读：** 已完成
 
 > 来源归档（paper）
 

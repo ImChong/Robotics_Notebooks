@@ -92,6 +92,10 @@ flowchart TD
 
 - Interactive Navigator-Pointer 模型联合训练导航交叉熵（+ progress monitor）与物体指代排序损失，每个 episode 在终止时输出目标边界框。
 
+### 源码运行时序图
+
+**不适用**：已核对 arXiv:1904.10151 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
+
 ## 局限与风险：常见误区
 
 1. VLN benchmark 提升不等于真机部署；连续环境 (VLN-CE) 与离散图设定不可直接混比。
