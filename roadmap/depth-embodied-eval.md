@@ -324,6 +324,8 @@ flowchart LR
 - [RoboScope Kit：统一 Policy 接口与评测进程池](../wiki/entities/paper-roboscope-kit.md) — 对比 XPolicyLab 的侧重：保持原生 benchmark 规则，针对 K/g 独立调度、动作块边界渲染、并发搜索和总耗时审计；选型时分清同硬件提速与多卡增益
 
 **方向 B：榜单治理与可复现性**
+
+- [Embodied Olympics](../wiki/entities/paper-embodied-olympics.md) — 从轮式足球开放排名看赛制版本、配对程序池与正式计分的分工，并用固定对手复赛核验程序改动。
 - verified 上榜要不要强制开源训推与权重、公布评测视频；合成训练 + 仅真实评测的挑战赛协议怎么设计
 - 关键词：[RoboDojo](../wiki/entities/robodojo.md) 公益榜规则、[RoboSynChallenge](../wiki/entities/paper-robosynchallenge.md)（合成 state-action 训练 / 仅真机评测）、[VLA SOTA Leaderboard](../wiki/entities/vla-sota-leaderboard.md)
 - [RoboElo：具身操作跨基准元分析](../wiki/entities/paper-roboelo-embodied-ai-progress.md) — 用共同策略校准四个仿真榜单，区分榜单饱和、逐任务难度与跨本体外推边界。
