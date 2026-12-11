@@ -1,8 +1,8 @@
-# SpatialRT: Over 200x Acceleration for Photorealistic Embodied Simulation
+# SpatialRT: Over 200× Acceleration for Photorealistic Embodied Simulation
 
 - **类型：** paper
 - **作者或维护者：** Xukun Qin、Pingrui Zhang、Haotian Wang 等
-- **机构：** 上海人工智能实验室 IPEC
+- **机构：** 上海人工智能实验室、西北工业大学
 - **核对范围：** arXiv v1 正文 §§1–6、附录 A–F（CUDA 算法、资源切分、几何与动力学一致性、桌面/数据中心吞吐、UE 迁移验证），核对表 9 数值与源代码内核顺序。
 - **通读：** 已完成
 - **原文：** [摘要](https://arxiv.org/abs/2612.14607v1) · [PDF](https://arxiv.org/pdf/2612.14607v1) · [HTML](https://arxiv.org/html/2612.14607v1)
