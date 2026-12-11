@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, motion-tracking, whole-body, reinforcement-learning, moe, adaptive-sampling, ppo, dagger, sim2real, unitree-g1, ucsd, sfu, gmt, loco-manip-161-survey, humanoid-paper-notebooks]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-11
 arxiv: "2506.14770"
 code: https://github.com/zixuan417/humanoid-general-motion-tracking
 related:
@@ -41,6 +41,7 @@ sources:
   - ../../sources/papers/humanoid_loco_manip_161_catalog.md
   - ../../sources/papers/humanoid_pnb_general-motion-tracking-for-humanoid-whole-body.md
   - ../../sources/papers/humanoid_pnb_gmt-general-motion-tracking-for-humanoid-whole-b.md
+original: ../../sources/papers/gmt_arxiv_2506_14770.md
 summary: "GMT（UCSD×SFU，arXiv:2506.14770）：Adaptive Sampling + Motion MoE 训练单一统一全身跟踪策略，AMASS+LAFAN1 策展 8925 clips；IsaacGym 教师–学生后部署 Unitree G1；官方仓部分开源（MuJoCo sim2sim + pretrained）。"
 ---
 

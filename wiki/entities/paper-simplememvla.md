@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, manipulation, long-horizon, memory, flow-matching, tsinghua, modelbest, open-source]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-11
 arxiv: "2609.05533"
 venue: "arXiv 2026"
 related:
@@ -193,6 +193,14 @@ sequenceDiagram
 - **不是单 env 跑全基准：** SAPIEN beta/stable 冲突，RoboMemArena/LIBERO 又是 MuJoCo 栈。
 - **sub-task 依赖数据标注：** LeRobot v3 需 `subtask` 列；新基准须自带 sub-task 监督或改 prompt 设计。
 - **真机仍难：** 同色盖/空垫等 **纯视觉不可分** 任务仿真近满分、真机仅中等成功率。
+
+## 与其他工作的对比
+
+| 对比维度 | SimpleMemVLA（本文，arXiv:2609.05533） | 检索/压缩/循环历史接口（同骨干 RoboMME 对照） | [KEMO](./paper-kemo-event-driven-keyframe-memory-vla.md) / [EventVLA](./paper-eventvla-visual-evidence-memory.md) | [Chronos](./paper-chronos.md) / [BridgeVLA++](./paper-bridgevla-plusplus.md) |
+|---|---|---|---|---|
+| **历史记忆形态** | **VLM 原生全历史视频 self-attention** + sub-task span 窄通道 + 流式 prefill（60 s 延迟 0.68 s） | Matched retrieval / Token compression / Recurrent state（存在 write-time commitment 丢证据） | 事件驱动稀疏关键帧选帧/拼接 | SSM 紧凑潜状态（Chronos）或 3D 时空 token（BridgeVLA++） |
+| **记忆基准对比** | RMBench **94.0**（prior 最佳 83.0）、RoboMME **88.3**、MIKASA-Robo **74.0**（prior 44.4）、RoboMemArena **63.6/72.1** | 同骨干 RoboMME 上：Retrieval **31.5%**、Compression **22.6%**、Recurrent **20.6%** | 减少 KV 开销但依赖关键帧判定 | 各自在紧凑状态与 3D 几何记忆上做权衡 |
+| **通用控制保留** | LIBERO **97.5**、LIBERO-Plus **78.4** | — | 各自操作协议 | 面向不同记忆与空间表征协议 |
 
 ## 关联页面
 

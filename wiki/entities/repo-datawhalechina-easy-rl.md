@@ -2,7 +2,7 @@
 type: entity
 status: complete
 project_id: repo-datawhalechina-easy-rl
-updated: '2026-12-10'
+updated: 2026-12-11
 tags:
 - repo
 - github
@@ -64,7 +64,7 @@ flowchart LR
 
 - **分清文档站与算法代码边界**：本仓库主要承载教程文本与习题解答，实际算法实战代码需按 `docs/README.md` 内容导航跳转对应配套项目链接并独立核对 Gym/PyTorch 版本兼容性。
 - **注意非商业授权协议**：根目录 `LICENSE` 明确采用 **CC BY-NC-SA 4.0**（知识共享署名-非商业性使用-相同方式共享 4.0 国际许可协议），复用讲义或插图需遵守署名与非商业限制。
-- **结合勘误表阅读**：出版与在线版同步维护 `docs/errata.md`，核对数学推导与公式符号时建议优先对照最新在线版或勘误页。
+- **结合勘误表阅读**：出版与在线版同步维护 `docs/errata.md`，核对数学推导与公式符号时建议优先对照仓库主干在线版或勘误页。
 
 ## 局限
 

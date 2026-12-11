@@ -2,7 +2,7 @@
 type: comparison
 tags: [software-engineering, specification-driven-development, test-driven-development, behavior-driven-development, acceptance-testing]
 status: complete
-updated: 2026-10-13
+updated: 2026-12-11
 related:
   - ../concepts/specification-driven-development.md
   - ../concepts/test-driven-development.md
@@ -16,10 +16,15 @@ sources:
   - ../../sources/blogs/dan-north-introducing-bdd.md
   - ../../sources/sites/cucumber-bdd-docs.md
   - ../../sources/sites/agile-alliance-atdd.md
+original:
+  - ../../sources/papers/spec-driven-development-arxiv-2602-00180.md
+  - ../../sources/blogs/dan-north-introducing-bdd.md
 summary: "SDD / TDD / BDD / ATDD 并非互斥流派：SDD 管需求到实现的追溯，BDD/ATDD 用共享场景澄清验收，TDD 在编码内环驱动小步实现；按风险分层组合。"
 ---
 
 # SDD、TDD、BDD 与 ATDD：外层规格和内层反馈如何组合
+
+## 一句话定义
 
 **SDD（规格驱动）、TDD（测试驱动）、BDD（行为驱动）和 ATDD（验收测试驱动）解决的是不同层次的问题：SDD 让规格跨计划与实现保持可追溯，BDD / ATDD 让跨角色对行为和完成条件达成共识，TDD 用快速测试循环驱动组件实现与局部设计。**
 
@@ -34,7 +39,11 @@ summary: "SDD / TDD / BDD / ATDD 并非互斥流派：SDD 管需求到实现的�
 | CI | Continuous Integration | 自动化检查合入代码或构建变化 |
 | HIL | Hardware-in-the-Loop | 将控制器接入真实硬件接口或硬件仿真的验证方式 |
 
-## 快速对照
+## 为什么重要
+
+在机器人与编码代理（coding agent）研发中，单靠单元测试无法发现需求歧义、安全边界缺失或跨模块接口错配，而只写需求文档又容易与代码实现脱节；按风险分层组合 SDD、BDD/ATDD 与 TDD 才能同时守住规格追溯与内环反馈速度。
+
+## 核心原理：快速对照
 
 | 方法 | 主要范围 | 核心问题 | 首要工件 | 常见反馈节拍 | 常见参与者 |
 |---|---|---|---|---|---|
@@ -69,13 +78,18 @@ flowchart TB
 3. **TDD 驱动可快速反馈的代码：** 对目标区判定、坐标转换、速度限幅、安全状态机和异常输入写小型失败测试，再实现并重构。
 4. **系统验证补单元测试覆盖不到的风险：** 在仿真中改变摩擦、质量、初始位姿和遮挡，之后用 HIL/真机验证时序、传感延迟和安全停机。测试通过只证明已检查的场景，不能外推到所有物理状态。
 
-## 选择与组合规则
+## 工程实践与选择规则
 
 - **需求歧义大或多人协作：** 先用 BDD/ATDD 的具体示例澄清，再写入 SDD 规格。
 - **复杂、多任务、高风险或由 agent 执行：** SDD 维护需求—计划—任务—证据关系；不要只留在聊天记录。
 - **确定的小范围逻辑改动：** TDD 通常足够，不必为了流程完整新建整套长文档。
 - **自动化验收成本高：** 保留人工/仿真步骤和记录格式；不要为了“可执行”把所有检查都塞进脆弱 E2E。
 - **持续变化的需求：** 让规格、验收例子和测试一起演进；否则“规格驱动”会退化为旧文档先行、新代码自顾自变更。
+
+## 局限
+
+- **测试通过不等于物理系统完备**：单元测试和纯软件验收无法替代仿真扰动、HIL 与真机时序及安全停机验证，不得把软件层通过外推为物理部署安全。
+- **过度流程化风险**：低风险小改动若强套完整 SDD/ATDD 文档与脆弱 E2E 测试，反而会拖慢开发节奏并产生过时规格。
 
 ## 结论
 

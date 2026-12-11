@@ -2,7 +2,7 @@
 type: method
 tags: [hand-pose, 3d-vision, manipulation, perception, video-to-control]
 status: complete
-updated: 2026-12-08
+updated: 2026-12-11
 original:
   - ../../sources/papers/wilor_cvpr_2025.md
 related:

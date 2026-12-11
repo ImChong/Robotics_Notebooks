@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, neoteai, fudan, tactile, visuo-tactile, dataset, foundation-model, contact-rich, neoforce, benchmark]
 status: complete
-updated: 2026-11-19
+updated: 2026-12-11
 project_id: n0-foundation
 arxiv: "2608.29601"
 project: "https://research.neoteai.com/n0-foundation/"

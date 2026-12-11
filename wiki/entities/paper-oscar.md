@@ -11,7 +11,7 @@ tags:
   - skeleton-conditioning
   - nvidia
 status: complete
-updated: 2026-12-08
+updated: 2026-12-11
 arxiv: "2606.04463"
 related:
   - ../queries/embodied-eval-benchmark-selection-loop.md

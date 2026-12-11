@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, amp, motion-prior, adversarial-imitation, dynamic-interaction, goalkeeper, sim2real, unitree-g1, hku, shanghai-ai-lab]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-11
 arxiv: "2510.18002"
 venue: arXiv
 code: https://github.com/InternRobotics/Humanoid-Goalkeeper
@@ -136,6 +136,15 @@ flowchart TB
 - **消融：** 去任务约束最平滑但无效；去任务分区或 AMP 分区均显著掉点。
 - **真机：** 5 人制门 3 m×2 m；MoCap **21/30**；右侧非分区基线易 **过拟合一侧**（Fig. 6 轨迹对比）。
 - **扩展任务：** 躲球（跳/蹲）、抓球——同一框架泛化。
+
+## 与其他工作的对比
+
+| 维度 | Humanoid Goalkeeper（本文，arXiv:2510.18002） | 无分区 / 无运动约束消融基线 | [MoRE #08](./paper-amp-survey-08-more.md) | [PhysHSI #15](./paper-amp-survey-15-physhsi.md) |
+|---|---|---|---|---|
+| **先验路由信号** | **球落点区域 $\mathcal{R}$**（6 区条件化） | 无分区单判别器或仅任务奖励 | **用户步态命令（gait command）** | 单判别器观测显式加入物体位姿 |
+| **任务约束** | 0.4–1.0 s 极短反应窗飞球拦截与扑救后稳定 | 去运动约束 $E_{\text{succ}}\approx 31.7\%$；去 AMP 分区 $E_{\text{match}(\mathcal{R})}$ 降至 25.7% | 复杂地形多步态 locomotion | 搬箱、坐椅、躺床、站起等长时程 HSI |
+| **风格约束形态** | **软 AMP**（高斯扰动样本取最高判别分，减轻与高精度拦截冲突） | 硬跟踪或单一全局分布容易牺牲一侧拦截覆盖 | 多判别器门控 | 混合 RSI + 风格权重课程 |
+| **真机感知模态** | MoCap（21/30）或机载 D435i 相机（上区成功率低于 MoCap） | — | 深度地形感知 | LiDAR+FAST-LIO 粗定位 + AprilTag 精定位 |
 
 ## 关联页面
 

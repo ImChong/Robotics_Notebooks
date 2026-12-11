@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vln, vln-survey, navigation, embodied-ai, pku]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-11
 arxiv: "2402.15852"
 summary: "将导航历史建模为视频流输入 Vicuna-7B VLM，仅依赖 RGB 视频流输出前进/转向等底层动作。"
 related:
@@ -107,6 +107,14 @@ flowchart TD
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
+
+## 与其他工作的对比
+
+| 对比维度 | NaVid（本文，RSS 2024） | [ETPNav #09](./paper-vln-09-etpnav.md) / [DUET #07](./paper-vln-07-duet.md) | [HAMT #06](./paper-vln-06-hamt.md) | [Uni-NaVid](../overview/vln-open-source-repro-paradigms.md) / [HumanoidVLN](./paper-humanoidvln.md) |
+|---|---|---|---|---|
+| **感知与地图假设** | **仅单目 RGB 视频流**，省去显式导航图、深度图与里程计 | 依赖显式拓扑建图、全景视角或深度/里程计模块 | 依赖离散导航图与全景视点序列 | Uni-NaVid 为后续开源 VLA 导航复现框架（勿合并节点）；HumanoidVLN 面向人形物理步态执行 |
+| **模型与动作接口** | EVA-CLIP + Q-Former（历史 4 token/帧、当前 64 token）→ Vicuna-7B 输出文本动作并正则解析为 `FORWARD`/`TURN`/`STOP` | 拓扑路点规划或离散视点选择 | 跨模态 Transformer + 可导航视图选择 | 各自延续 VLM/VLA 端到端导航或物理真机拓展 |
+| **验证范围** | 连续环境仿真与 Turtlebot4 真机验证 | ETPNav 面向连续环境仿真拓扑规划；DUET 面向离散图 | 离散图设定 | 面向多任务泛化或物理人形部署 |
 
 ## 关联页面
 

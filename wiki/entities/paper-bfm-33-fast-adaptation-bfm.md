@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, meta]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-11
 arxiv: "2504.07896"
 venue: "2025 · CoRL"
 summary: "适配速度决定 BFM 工程价值：新任务样本与开发成本。"
@@ -112,6 +112,14 @@ flowchart TD
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
+
+## 与其他工作的对比
+
+| 对比维度 | Fast Adaptation（本文，arXiv:2504.07896） | [Task Tokens #31](./paper-bfm-31-task-tokens.md) | [Unseen Dynamics #32](./paper-bfm-32-unseen-dynamics.md) | [Fast Imitation #04](./paper-bfm-04-fast-imitation-bfm.md) |
+|---|---|---|---|---|
+| **核心评价维度** | 新任务的**适配速度**（新增交互样本与开发成本）与基座能力保留度 | 以可学习任务 token 冻结主干适配新任务 | 物理动力学变化下的零样本行为适配 | 借助 FB/successor 基座降低新动作模仿数据成本 |
+| **技术路径** | 在强预训练 BFM 上结合适配机制低成本吸收新约束 | 轻量条件 token | 动力学条件/零样本迁移 | 潜空间行为检索与模仿结合 |
+| **共同前提** | 均默认已有高覆盖的强预训练行为基座 | 同左 | 同左 | 依赖预训练 FB 表征覆盖面 |
 
 ## 关联页面
 

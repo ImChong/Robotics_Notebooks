@@ -2,7 +2,7 @@
 type: overview
 tags: [world-models, category-hub, joint-architecture, diffusion, autoregressive, wam, shenlan-survey]
 status: complete
-updated: 2026-12-09
+updated: 2026-12-11
 summary: "深蓝世界模型 15 项目 · 02 联合架构（6 篇）— 未来状态与动作在同一扩散/自回归骨干中联合建模，减少级联误差传递；代表 GR-1、UWM、WorldVLA、UVA。"
 related:
   - ./world-models-15-open-source-technology-map.md
@@ -19,11 +19,18 @@ related:
 sources:
   - ../../sources/blogs/wechat_shenlan_world_models_15_open_source_2026.md
   - ../../sources/papers/shenlan_world_models_15_reference_catalog.md
+original:
+  - ../../sources/papers/shenlan_wm_survey_07_worldvla.md
+  - ../../sources/papers/shenlan_wm_survey_08_uwm.md
 ---
 
 # 世界模型路线 02：联合架构
 
 > **分类页**：**02 联合架构**；总地图见 [世界模型 15 项目技术地图](./world-models-15-open-source-technology-map.md)。
+
+## 一句话定义
+
+联合架构在共享 Transformer 或扩散骨干的同一次前向传播中联合建模未来视觉观测与动作输出，以减少级联误差传递。
 
 ## 英文缩写速查
 
@@ -35,7 +42,11 @@ sources:
 | WM | World Model | 学习环境动态以供想象/规划的世界模型 |
 | MoE | Mixture-of-Experts | 门控网络加权组合多个专家子网络 |
 
-## 核心问题
+## 为什么重要与核心问题
+
+将未来观测预测与动作决策统一到单一骨干后，动作与未来场景之间能够形成双向交互，但同时显著抬高了训练复杂度、显存开销与高频控制下的实时性门槛。
+
+## 核心原理
 
 **能否让「想象未来」与「决定动作」在同一次前向传播中完成？** 联合架构用 **共享 Transformer/扩散骨干** 同时建模未来观测与动作——通过联合去噪、联合 token 预测或模态特定扩散时间步，减少级联架构的 **误差传递**。代价通常是 **训练与推理复杂度更高**，且需在 **实时性** 与 **生成质量** 间权衡（UVA 等工程化工作重点解决后者）。
 
@@ -73,6 +84,11 @@ flowchart LR
     Spine --> M3["VLA+WM 双向增强: WorldVLA (RynnVLA-002)"]
     Spine --> M4["视频基座微调与 MoE: Cosmos Policy, F1-VLA"]
 ```
+
+## 工程实践与局限
+
+- **工程实践**：在联合架构落地时需按模态分配扩散去噪时间步或使用异步推理/动作分块（参考 UVA 实时化工程与 [World Action Models](../concepts/world-action-models.md)）。
+- **局限**：联合训练依赖同步的多模态动作–视频数据且推理延迟往往高于轻量纯动作头，部署前须对比纯动作基线确认未来预测分支的净收益。
 
 ## 关联页面
 

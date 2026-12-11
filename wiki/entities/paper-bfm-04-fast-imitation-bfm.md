@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, meta]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-11
 venue: "2024 · NeurIPS"
 summary: "有行为基座后新动作应少走弯路；降低技能扩展的真机数据与训练成本。"
 related:
@@ -97,6 +97,14 @@ flowchart LR
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
+
+## 与其他工作的对比
+
+| 对比维度 | Fast Imitation via BFM（本文，#04/41） | 从零单任务模仿学习（BC / RL） | [Learning One Representation #05](./paper-bfm-05-learning-one-representation.md) | [Fast Adaptation #33](./paper-bfm-33-fast-adaptation-bfm.md) |
+|---|---|---|---|---|
+| **核心路径** | 复用已预训练的 FB/successor 行为基座，在潜空间快速吸收新模仿目标 | 针对每个新动作从头采集示范并重训独立策略 | 无监督/多任务预训练统一 FB 表示（地基） | 在预训练 BFM 上结合微调/适配机制吸收新任务约束 |
+| **成本焦点** | 降低技能扩展阶段的样本与训练时间成本 | 每次新增技能都重新承担全量采样与调参成本 | 关注预训练期状态–行为表示的覆盖面 | 关注跨任务/跨动力学适配样本效率 |
+| **评价侧重** | 行为覆盖面、可组合性与新动作适配开销 | 单任务复现成功率 | 任意奖励零样本策略推断能力 | 保留基座能力下的新约束吸收速度 |
 
 ## 关联页面
 

@@ -10,6 +10,8 @@
 - **入库日期：** 2026-11-03
 - **抓取方式：** `scripts/fetch_wechat_article.py`（Chromium + 微信 UA）
 - **原始抓取落盘：** [`sources/raw/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md`](../raw/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md)
+- **核对范围：** 2026-12-11 通读 `sources/raw/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md` 公众号盘点全文（574 行，1 篇深读 SACQ + 2 篇跟进 + 46 篇扫读）；其中 49 篇论文的具体实验数字与源码细节以各自 `wiki/entities/paper-*.md` 为准。
+- **通读：** 已完成
 - **一句话说明：** 本期主线是让机器人不只完成任务、还要知道哪里出了错：SACQ 把量化目标对齐最终动作误差，另有失败模式定位、操作质量与仿真接触伪影审计、可验证自主等工作；其余覆盖策略部署、评测数据、人形与灵巧控制、导航与优化。深读 SACQ，跟进可达性采样极限与仿真驱动膝关节外骨骼。 共 49 篇；**49/49 独立详情节点**（本 ingest **新建 44**、**复用 5**）。
 
 ## 49 篇 → 本库节点

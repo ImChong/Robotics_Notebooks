@@ -2,7 +2,7 @@
 type: method
 tags: [control, optimization, motion-planning, trajectory-optimization, mpc, humanoid]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-11
 related:
   - ./model-predictive-control.md
   - ../concepts/optimal-control.md

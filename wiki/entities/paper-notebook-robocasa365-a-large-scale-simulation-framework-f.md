@@ -128,6 +128,7 @@ RoboCasa365 要：一个**大规模、多形态、系统化**的训练与评测�
 
 - [移动操作](../tasks/loco-manipulation.md)：了解移动与操作协同。
 - [遥操作](../tasks/teleoperation.md)：了解操作员与机器人之间的接口。
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：对照仿真评测基准选型与闭环验证路径。
 
 ## 参考来源
 

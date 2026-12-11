@@ -13,7 +13,7 @@ tags:
   - nvidia
   - humanoid-paper-notebooks
 status: complete
-updated: 2026-11-21
+updated: 2026-12-11
 project_id: navila-legged-vla
 arxiv: "2412.04453"
 code: https://github.com/AnjieCheng/NaVILA

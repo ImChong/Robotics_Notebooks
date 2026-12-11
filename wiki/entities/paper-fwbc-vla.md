@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, wbc, loco-manipulation, sensorless-force, contact-rich, wheeled-legged, zju, shanghai-ai-lab, tsinghua, zhongguancun-academy, deeprobotics, zust]
 status: complete
-updated: 2026-09-23
+updated: 2026-12-11
 arxiv: "2609.03889"
 related:
   - ../methods/vla.md
@@ -14,6 +14,7 @@ related:
   - ./paper-minerva-libero.md
 sources:
   - ../../sources/papers/fwbc_vla_arxiv_2609_03889.md
+original: ../../sources/papers/fwbc_vla_arxiv_2609_03889.md
 summary: "FWBC-VLA（arXiv:2609.03889，浙大/上海 AI Lab/清华/中关村学院/云深处/浙科院）：无 F/T 的 HSR-Force 残差力矩估计同时条件化 π₀.₅ 与有界底盘补偿；M20S 擦白板终段 64%、开门 52%；代码未见，WL&Arm 数据宣称待发布。"
 ---
 
@@ -42,7 +43,7 @@ summary: "FWBC-VLA（arXiv:2609.03889，浙大/上海 AI Lab/清华/中关村学
 - 把「无 F/T」写成可部署接口，而不是再买一只六维力传感器。
 - 消融把贡献拆开：**力接口改操作相位，底盘补偿改持续高载**（带闭门器推门、擦白板）。
 
-## 方法
+## 核心原理与方法
 
 | 项 | 内容 |
 |----|------|

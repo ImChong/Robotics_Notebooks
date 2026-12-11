@@ -2,7 +2,7 @@
 type: overview
 tags: [overview, curated-index, physical-ai, awesome-physical-ai, technology-map]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-11
 summary: "Physical AI 双清单技术地图：natnew 与 aichr 两份清单合并去重后 384 条，逐条可点开，按清单分组浏览。"
 related:
   - ../entities/awesome-physical-ai-natnew.md

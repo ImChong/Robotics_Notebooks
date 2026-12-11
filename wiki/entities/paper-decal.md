@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, tactile, dexterous-manipulation, world-model, mot, pku, baai, corl-2026]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-11
 arxiv: "2609.09119"
 venue: "CoRL 2026"
 code: https://github.com/AureleoPKU/DeCAL
@@ -18,6 +18,7 @@ sources:
   - ../../sources/papers/decal_arxiv_2609_09119.md
   - ../../sources/sites/decal.md
   - ../../sources/repos/decal.md
+original: ../../sources/papers/decal_arxiv_2609_09119.md
 summary: "DeCAL（arXiv:2609.09119，CoRL 2026，北大/BAAI）：MoT 统一理解/视触想象/动作；接触感知门控 + latent co-imagination；六项真机 mean SR 71%、PSR 83.4%；GitHub + ModelScope 已开源。"
 ---
 
@@ -135,6 +136,12 @@ sequenceDiagram
 | 硬件 | 需可靠触觉流与臂手同步；具体平台见论文 |
 | 训练 | `launch/decal_finetune.sh`；多卡需改 `PROC_PER_NODE` |
 | 与 ForceVLA / FWBC | 那些偏 **力/力矩**；DeCAL 偏 **高维触觉想象** |
+
+## 局限
+
+- **触觉传感噪声与漂移**：论文 §7 指出方法依赖准确触觉感知，传感器噪声、标定误差与模型漂移会在长时程或高负载操作下引起性能下降。
+- **遥操作缺少指尖力反馈**：数据采集遥操作不向操作员提供指尖力反馈，可能延迟接触调整并限制触觉示范质量。
+- **尚未进行大规模视触预训练**：当前仅在任务级示范上微调，尚未充分利用跨任务大规模视触灵巧数据集做预训练。
 
 ## 关联页面
 

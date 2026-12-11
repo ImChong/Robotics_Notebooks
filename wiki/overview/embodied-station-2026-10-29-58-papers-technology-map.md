@@ -2,7 +2,7 @@
 type: overview
 tags: [overview, survey, embodied-ai, vla, world-model, benchmark, technology-map, wechat]
 status: complete
-updated: 2026-11-15
+updated: 2026-12-11
 related:
   - ../entities/paper-discodemo.md
   - ../entities/paper-opentac-open-3d-tactile-sensing-ecosystem.md

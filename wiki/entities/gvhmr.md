@@ -4,7 +4,7 @@
 type: entity
 tags: [repo, paper, human-pose, hmr, monocular-video, smpl, world-grounded, motion-retargeting, upstream, siggraph-asia-2024, tsinghua, zju]
 status: complete
-updated: 2026-11-15
+updated: 2026-12-11
 arxiv: "2409.06662"
 code: https://github.com/zju3dv/GVHMR
 venue: SIGGRAPH Asia 2024

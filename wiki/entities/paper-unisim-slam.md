@@ -14,7 +14,7 @@ tags:
   - unist
   - state-estimation
 status: complete
-updated: 2026-11-18
+updated: 2026-12-11
 arxiv: "2608.01706"
 venue: "ECCV 2026"
 related:
@@ -30,6 +30,7 @@ sources:
   - ../../sources/papers/unisim_slam_arxiv_2608_01706.md
   - ../../sources/sites/vision3d-lab-unisim-slam.md
   - ../../sources/repos/unisim_slam.md
+original: ../../sources/papers/unisim_slam_arxiv_2608_01706.md
 summary: "UniSim-SLAM（UNIST Vision3D Lab，ECCV 2026，arXiv:2608.01706）：两视图低延迟前端 + 周期多视图子图后端，在统一 Sim(3) 多层因子图上联合优化全局关键帧与子图位姿；TUM RGB-D / 7-Scenes 无标定设定下 ATE 相对论文所列先前最佳降 38.5% / 45.9%；官方仓占位，代码待发布。"
 ---
 
@@ -72,7 +73,7 @@ summary: "UniSim-SLAM（UNIST Vision3D Lab，ECCV 2026，arXiv:2608.01706）：�
 | 默认骨干 | 前端/后端 **VGGT**；可前端换 **STA** 降延迟 |
 | 开源（截至 2026-09-11） | **部分开源（占位仓）**：[`UniSim-SLAM`](https://github.com/vision3d-lab/UniSim-SLAM) 仅 README（`coming soon`）；**无可运行训练/推理** |
 
-## 方法与核心结构
+## 核心原理与核心结构
 
 | 模块 | 作用 |
 |------|------|

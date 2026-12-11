@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, physics-based-animation, human-object-interaction, imitation-learning, hierarchical-rl, basketball, isaac-gym, contact-graph, cvpr2025, hkust, unitree, pku, tsinghua, idea, tencent, cmu]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-11
 arxiv: "2408.15270"
 venue: "CVPR 2025 Highlight"
 code: https://github.com/wyhuai/SkillMimic
@@ -179,6 +179,14 @@ sequenceDiagram
 - **完整数据集未齐：** 子集可训可演示；大规模复现与数据处理管线仍待官方 TODO。
 - **依赖 Isaac Gym 闭源预览包：** 环境门槛高于纯 MuJoCo pip 栈。
 - **HLC 技能空间受 LLC 覆盖限制：** 未在演示中出现、且 LLC 学不好的交互，高层无法「发明」出来。
+
+## 与其他工作的对比
+
+| 对比维度 | SkillMimic（本文，arXiv:2408.15270） | [Learning to Ball](./paper-notebook-learning-to-ball.md) | [InterMimic](./paper-bfm-15-intermimic.md) / [InterPrior](./paper-interprior.md) | 纯身体/无 CGR 消融基线 |
+|---|---|---|---|---|
+| **交互技能组织** | **统一 HOI 模仿策略（LLC）+ Contact Graph 奖励（CGR）+ HLC 选 label $c_t$** | 多专家/分技能组合路线 | 侧重通用 HOI 目标条件跟踪或交互生成 | 忽略人–球接触图或采用加法组合奖励 |
+| **数据与消融表现** | GRAB 与带估计噪声的 BallPlay-V 上保留 CGR 与奖励乘法明显提升 Acc.、降低 MPJPE 与 $E_{cg}$ | 各自面向多专家连招设定 | 面向跨物体/未见交互扩展 | 去掉 CGR 或乘法组合会显著恶化手–球接触质量 |
+| **验证范围** | 物理仿真 SMPL-X 级人形篮球技能与长程 HLC 任务；无 Unitree 真机演示 | 各自仿真实验设定 | 物理动画人–物交互 | 同平台消融对照 |
 
 ## 关联页面
 

@@ -10,6 +10,8 @@
 - **入库日期：** 2026-11-01
 - **抓取方式：** `scripts/fetch_wechat_article.py`（Chromium + 微信 UA）
 - **原始抓取落盘：** [`sources/raw/wechat_shenlan_cv_best_papers_2023_2026_labs.md`](../raw/wechat_shenlan_cv_best_papers_2023_2026_labs.md)
+- **核对范围：** 2026-12-11 通读 `sources/raw/wechat_shenlan_cv_best_papers_2023_2026_labs.md` 公众号盘点全文（292 行，2023–2026 年 CVPR/ICCV/ECCV Best Paper 脉络与实验室背景）；各论文技术细节与表格以对应实体页为准。
+- **通读：** 已完成
 - **一句话说明：** 四年 Best Paper 的主线是计算机视觉从静态 2D 像素处理走向动态、符合物理规律的 3D / 4D 世界重构：视觉编程与可控生成之后，VGGT 把前馈几何做到统一，D4RT 再把它扩展到动态 4D；UniAD、Minimalist Vision、BrickGPT 分别代表端到端驾驶、极简传感与物理可行生成。 共 9 篇；**9/9 独立详情节点**（本 ingest **新建 7**、**复用 2**）。
 
 ## 9 篇 → 本库节点

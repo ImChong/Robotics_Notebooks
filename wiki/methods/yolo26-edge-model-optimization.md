@@ -2,7 +2,7 @@
 type: method
 tags: [yolo26, ultralytics, computer-vision, object-detection, model-compression, quantization, knowledge-distillation, pruning, onnx, tensorrt, edge-ai, jetson]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-11
 summary: "YOLO26 边缘部署以目标硬件选 ONNX/ORT、TensorRT、OpenVINO、NCNN/LiteRT，区分 PTQ/QAT、结构化剪枝和特征蒸馏，并按官方导出矩阵及实测 mAP/延迟验收。"
 original:
   - ../../sources/blogs/wechat_ahu_yolo26_edge_compression_2026_11_22.md
@@ -12,6 +12,7 @@ sources:
   - ../../sources/sites/ultralytics_yolo26_edge_deployment_guide_2026_11_22.md
   - ../../sources/repos/ultralytics.md
 related:
+  - ../queries/yolo26-edge-deployment-selection.md
   - ../entities/ultralytics.md
   - ../entities/paper-yolo26-unified-realtime-e2e-vision.md
   - ../queries/robot-perception-stack-selection-loop.md
@@ -209,6 +210,7 @@ sequenceDiagram
 
 ## 关联页面
 
+- [YOLO26 边缘部署运行时与模型压缩选型](../queries/yolo26-edge-deployment-selection.md) — 硬件后端、量化/蒸馏路线与 NMS-free 输出头验收闭环
 - [Ultralytics YOLO 主仓](../entities/ultralytics.md) — 模型家族、统一 API 与许可
 - [YOLO26 论文详情](../entities/paper-yolo26-unified-realtime-e2e-vision.md) — DFL、端到端头及官方基准的研究背景
 - [机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md) — 检测器部署前后仍需与数据采集、推理后处理、视觉表征及下游任务统一验收

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, dexterous-grasping, contact-topology, generative-model, cea-list]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-11
 arxiv: "2608.19776"
 related:
   - ../concepts/dexterous-kinematics.md
@@ -91,6 +91,14 @@ flowchart LR
 ## 局限与风险
 
 - 依赖高精度点云或完整表面接触候选质量；项目页尚无公开代码仓库，复现需自行实现 canonical workspace 映射与能量优化目标。
+
+## 与其他工作的对比
+
+| 对比维度 | CoToGrasp（本文，arXiv:2608.19776） | [GOAG](./paper-goag.md) | 传统物体为中心抓取合成 |
+|---|---|---|---|
+| **表征域与对齐方式** | **Gripper-centric canonical workspace** 学习功能意图与接触拓扑，推理时 zero-shot 接入未见物体几何 | 物体无关训练对照线，MultiDex 基准报告 86.93% | 依赖目标物体类别或大量 taxonomy 标注 |
+| **评测基准与平台** | DexGraspNet 大规模灵巧抓取合成 + Allegro Hand / YCB 真机验证 | MultiDex 等基准（与 DexGraspNet 协议不同，不可直接比数值大小） | 多在特定已知物体集上评测 |
+| **开源边界** | 截至核查项目页未提供公开代码与权重 | 各自开源范围见对应实体页 | — |
 
 ## 关联页面
 

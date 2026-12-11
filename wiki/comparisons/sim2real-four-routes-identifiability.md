@@ -2,7 +2,7 @@
 type: comparison
 tags: [sim2real, system-identification, domain-randomization, online-adaptation, residual-learning, identifiability, locomotion, deployment]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-11
 related:
   - ../concepts/sim2real.md
   - ../concepts/system-identification.md
@@ -24,6 +24,9 @@ sources:
   - ../../sources/raw/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
   - ../../sources/blogs/wechat_freedof_sim2real_dynamics_identification.md
   - ../../sources/papers/freedof_sim2real_44_catalog.md
+original:
+  - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
+  - ../../sources/blogs/wechat_freedof_sim2real_dynamics_identification.md
 summary: "以可辨识性为轴对比 Sim2Real 四条路线：系统辨识、域随机化、在线适应、残差学习；给出分层组合顺序、症状查表与论文阅读判据。"
 ---
 

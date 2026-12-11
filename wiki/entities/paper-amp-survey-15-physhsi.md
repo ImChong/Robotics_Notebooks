@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, amp, motion-prior, adversarial-imitation, hsi, sim2real, unitree-g1, shanghai-ai-lab, hkust]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-11
 arxiv: "2510.11072"
 venue: arXiv
 summary: "PhysHSI（arXiv:2510.11072）：AMP+混合 RSI 学搬箱/坐/躺/站起，判别器含物体位姿；真机 LiDAR+相机粗细分层定位，G1 室内外自然 HSI。"
@@ -116,6 +116,15 @@ flowchart TB
 - **仿真 Table I：** 相对无 AMP、无 RSI、无物体判别等基线，PhysHSI 在四类任务 **成功率 $R_{\text{succ}}$** 与 **自然度 $S_{\text{human}}$** 双高。
 - **真机：** 室内外搬箱、坐椅、躺床、站起；多样物体尺寸与目标位置。
 - **风格化行走：** 证明同一 AMP 管线可承载非任务必需的表现力动作。
+
+## 与其他工作的对比
+
+| 维度 | PhysHSI（本文，arXiv:2510.11072） | 无物体判别 / 无 AMP / 无 RSI 消融 | [TeamHOI #17](./paper-amp-survey-17-teamhoi.md) | [DIMOS](./paper-dimos-human-scene-motion-synthesis.md) |
+|---|---|---|---|---|
+| **交互载体** | **单台 Unitree G1 物理真机（29 DoF）** | 同平台仿真消融基线 | 双智能体协同搬运（2 个智能体） | SMPL 运动学人–场景动作合成 |
+| **判别器观测** | 状态转移中显式加入物体相对位姿 $\mathbf{p}^{o_t}_{b_t}$，隐式区分接触阶段 | 缺物体位姿或风格项导致成功率 $R_{\text{succ}}$ 与自然度 $S_{\text{human}}$ 下降 | 面向双机协同约束 | 无物理真机闭环与实机感知栈 |
+| **训练初始化** | **混合 RSI**（随机相位 + 默认站姿全随机场景防过拟合） | 无 RSI 难以泛化至新物体/目标布局 | 多智能体交互训练 | 运动学轨迹生成 |
+| **实机定位栈** | LiDAR/FAST-LIO 粗定位 + AprilTag 精定位 + 遮挡后 mask 物体观测 | — | 偏仿真协同验证 | 不涉及机载传感器闭环 |
 
 ## 结论
 

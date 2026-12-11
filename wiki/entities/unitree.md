@@ -2,7 +2,7 @@
 type: entity
 tags: [unitree, hardware, sdk, sim2real, humanoid, quadruped]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-11
 sources:
   - ../../sources/repos/unitree.md
   - ../../sources/sites/unitree-g1-official.md

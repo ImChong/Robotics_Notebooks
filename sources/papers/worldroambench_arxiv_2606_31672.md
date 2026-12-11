@@ -8,7 +8,9 @@
 - **PDF：** <https://arxiv.org/pdf/2606.31672>
 - **项目页 / 榜单：** <https://worldroam.amap.com/> · [Leaderboard](https://worldroam.amap.com/#leaderboard)
 - **机构：** 高德地图视觉技术实验室（Amap CV Lab）、南京大学（NJU）、清华大学（THU）、北京大学（PKU）
-- **入库日期：** 2026-09-15
+- **入库日期：** 2026-09-15；2026-12-11（原文 PDF 复核）
+- **核对范围：** 2026-12-11 下载并通读 arXiv:2606.31672 PDF 正文、结论与局限（摘要、§1–§4 四维指标与 `R_ctrl` 门控及 Short/Mid/Long<=60s 测试套件、§5–§6.4 12 模型长程分桶评测与局限、§7 Conclusion）
+- **通读：** 已完成
 - **步骤 2.5（开源核查）：** **部分开源** — 在线 Leaderboard + 模型提交入口 **已开放**；评测数据集 OSS 直链可下载（`worldroam.zip`，约 2.5GB）；**GitHub 评测代码** 项目页标为 coming soon（截至入库日未挂公开仓库）。
 
 ## 摘要级要点

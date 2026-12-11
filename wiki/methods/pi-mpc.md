@@ -3,7 +3,7 @@
 type: method
 tags: [mpc, solver, admm, nmpc, gpu, parallel-computing, tsinghua, horizon-robotics]
 status: complete
-updated: 2026-11-07
+updated: 2026-12-11
 related:
   - ./model-predictive-control.md
   - ../entities/paper-mpc-rl-humanoid-locomotion-manipulation.md
@@ -14,6 +14,7 @@ related:
 sources:
   - ../../sources/papers/pi_mpc_arxiv_2601_14414.md
   - ../../sources/papers/mpc_rl_arxiv_2606_05687.md
+original: ../../sources/papers/pi_mpc_arxiv_2601_14414.md
 summary: "π MPC（arXiv:2601.14414）：parallel-in-horizon、construction-free 的 ADMM NMPC；velocity-form + 变量分裂实现时域逐步闭式并行更新；πⁿ MPC 扩展支撑 MPC-RL 大规模 GPU 批训练。"
 ---
 
@@ -42,6 +43,10 @@ summary: "π MPC（arXiv:2601.14414）：parallel-in-horizon、construction-free
 - **避免 MPC→QP 在线构造：** 一般 ADMM 解稀疏 QP 时，$(H+\rho E^\top E)^{-1}$ 对时变 NMPC **立方于时域**；π MPC 直接操作 $\{A_{t,k},B_{t,k},e_{t,k}\}$，适合 **RTI / 线性时变** 子问题。
 - **参数选择简单：** ADMM 对任意 $\rho>0$ 收敛，无需像梯度法估计 Lipschitz 常数——利于嵌入式与 **时变 Hessian** 场景。
 - **支撑 RL 内嵌 MPC：** [MPC-RL](../entities/paper-mpc-rl-humanoid-locomotion-manipulation.md) 的 **πⁿ MPC**（PyTorch/JAX）在 **4096 环境 × 长 horizon** 下仍可批解，相对 qpth / CusADi 显著降低 **VRAM 与预编译** 成本。
+
+## 核心原理
+
+通过在线 LTV 线性化与 $x_{k+1}/z_{k+1}$、$B_{t,k}u_k/v_k$ 变量分裂，将整个预测时域上的动力学约束与凸集合投影拆解为沿时域步 $k$ 完全可并行的闭式 ADMM 子步，同时直接消费 $\{A_{t,k}, B_{t,k}, e_{t,k}\}$ 省去显式 QP 矩阵构造。
 
 ## 主要技术路线
 
@@ -95,12 +100,21 @@ flowchart LR
 
 详见 [MPC 求解器选型](../queries/mpc-solver-selection.md)。
 
+## 工程实践
+
+| 维度 | 论文与批部署要点 |
+|------|------------------|
+| **RTI-NMPC 在线线性化** | §V CSTR 示例按前向欧拉（$T_s = 0.5\,\text{min}$，$N=5000$）在当前状态处在线线性化，直接喂入 $\{A_{t,k}, B_{t,k}, e_{t,k}\}$ 矩阵 |
+| **省去 QP 组装开销** | CSTR 400 步 × 1000 迭代实测：OSQP 中位耗时 **1.891 s**（其中 **1.073 s** 花在组装 QP 矩阵），$\pi$MPC 中位 **0.526 s**（最大值 0.610 s vs OSQP 1.970 s） |
+| **加速收敛与重启策略** | 高维长时域下普通 ADMM 条件数变差，论文在 §IV-C（式 16）采用带重启策略的 Nesterov 加速 ADMM，凸问题下保证 $c_i \to 0$ |
+| **与端到端学习衔接** | 论文 §VI 指出当前 $\pi$MPC 为非可微求解器层，后续需可微扩展；大规模仿真批训练结合参考 [MPC-RL](../entities/paper-mpc-rl-humanoid-locomotion-manipulation.md) |
+
 ## 常见误区或局限
 
 - **误区：** π MPC 等于「任意非线性全身 MPC 的万能解」；实际用于 **凸 LTV / RTI 线性化** 子问题（如质心 MPC）。
 - **误区：** 并行等于「比 Riccati 总时间一定更短」；短 horizon 或少量环境时，ADMM 迭代开销可能仍需 profile。
-- **局限：** 论文为 technical note 级算法贡献；真机大规模验证主要通过 [MPC-RL](../entities/paper-mpc-rl-humanoid-locomotion-manipulation.md) 训练栈体现。
-- **本页核对范围：** 2026-11-07 对照原文核过摘要、§I–§II、§V 数值实验（AFTI-16、随机线性 MPC 规模对比、CSTR NMPC）与结论；§IV 的变量分裂推导、Theorem 1/2 与收敛证明只浏览、**未逐式核对**，上文「主要技术路线」中相应公式以来源档案摘录为准（见 [π MPC 论文摘录](../../sources/papers/pi_mpc_arxiv_2601_14414.md)）。
+- **局限：** 论文为 technical note 级算法贡献（当前非可微层）；真机大规模验证主要通过 [MPC-RL](../entities/paper-mpc-rl-humanoid-locomotion-manipulation.md) 训练栈体现。
+- **本页核对范围：** 已完成 arXiv:2601.14414 全文核对（含 §III–§IV Theorem 1/2 velocity-based 闭式变量分裂、Lemma 1/3 收敛性与带重启加速 ADMM 式 16，以及 §V AFTI-16 / 随机线性 MPC / CSTR 表 II 对比）。
 
 ## 关联页面
 

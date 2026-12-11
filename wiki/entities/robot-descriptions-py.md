@@ -2,7 +2,7 @@
 type: entity
 tags: [sim2real, tooling, urdf, mjcf, pinocchio, mujoco, pybullet, repo, inria]
 status: complete
-updated: 2026-11-28
+updated: 2026-12-11
 original:
   - ../../sources/repos/robot_descriptions_py_reading.md
 summary: "robot_descriptions.py 把 190+ 开源 URDF/MJCF 变成可 pip 安装的 Python 模块：首次 import 下载缓存，再经 Pinocchio/MuJoCo/PyBullet 等 loader 得到可运行模型；包是 Apache-2.0，机型许可证逐条看 README。"

@@ -13,7 +13,9 @@
 - **机构：** 英伟达（NVIDIA DVL）；多伦多大学（University of Toronto）；矢量研究所（Vector Institute）
 - **作者：** Sven Elflein、Ruilong Li、Sérgio Agostinho、Zan Gojcic、Laura Leal-Taixé、Qunjie Zhou、Aljosa Osep
 - **状态：** arXiv 预印本（2026-02-26，v1）；**已开源**（推理 + 评测 + 训练 harness；数据集实现待发布）
-- **入库日期：** 2026-09-09
+- **入库日期：** 2026-09-09；2026-12-11（原文 PDF 复核）
+- **核对范围：** 2026-12-11 下载并通读 arXiv:2602.23361v1 PDF 正文、实验与消融（摘要、§1–§3 去 LayerNorm 改 L2 归一与 TTT 线性化、§4.1–§4.4 点图/1k 图 58s 11.6× 加速/视觉定位 Table 5/ShortConv2D Table 6 消融、§5 Conclusion）
+- **通读：** 已完成
 - **一句话说明：** 在 VGGT 骨干上将全局 softmax attention 替换为 **测试时训练（TTT）** 压缩的固定尺寸 MLP，使离线前馈 3D 重建对输入视图数 **线性扩展**；1k 图约 **54 s**（论文）/ **58 s**（项目页演示），相对 VGGT **~11.6×** 加速，点图误差仍优于其他线性时间基线，并支持冻结场景表示后的 **视觉定位查询**。
 
 ## 摘录 1：问题与核心洞察

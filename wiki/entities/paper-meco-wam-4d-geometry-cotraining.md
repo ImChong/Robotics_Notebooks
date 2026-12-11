@@ -9,7 +9,7 @@ tags:
   - inference-efficient
   - midea
 status: complete
-updated: 2026-11-13
+updated: 2026-12-11
 arxiv: "2607.05468"
 related:
   - ../overview/wm-action-consequence-category-03-geometry-4d.md

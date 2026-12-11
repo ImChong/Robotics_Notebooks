@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, vln, vln-survey, navigation, embodied-ai, adelaide, georgia-tech]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-11
 arxiv: "1904.10151"
 summary: "高层指令（目标物体 + 大致位置）下的远程导航与目标定位；结合路径标注与物体边界框。"
 related:
@@ -101,6 +101,14 @@ flowchart TD
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
+
+## 与其他工作的对比
+
+| 对比维度 | REVERIE（本文，#03/10） | [R2R #01](./paper-vln-01-r2r.md) | [VLN-CE #02](./paper-vln-02-vln-ce.md) | [REALM](./paper-realm-last-3-meter-vln-grounding.md) / REVERIE-AIM |
+|---|---|---|---|---|
+| **指令与任务目标** | **高层目标物体描述 + 远程导航 + 终止边界框指代** | 逐步路径指令 + 离散导航图到达 | 连续动作空间跟随导航指令 | 面向末端 3 m 物体可见接地与实例中心终点校验 |
+| **模型与损失特点** | Interactive Navigator-Pointer 联合导航交叉熵与物体指代排序损失 | 经典 Seq2Seq + teacher/student-forcing | 连续底盘步进控制 | 补齐末段可见性与实例接地训练样本 |
+| **评测边界提醒** | 原生离散设定与连续变体 REVERIE-CE 均需区分「区域到达」与「看清实例」 | 仅评测路径到达指标 | 连续环境指标不可与离散图混比 | 在 ONS@0.1m / OracleGS 下暴露高 3 m SR 轨迹的末段失败 |
 
 ## 关联页面
 

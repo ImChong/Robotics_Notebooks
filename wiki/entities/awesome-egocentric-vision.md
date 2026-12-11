@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-list, egocentric, ego-vision, vla, world-models, hand-object-interaction, wearable]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-11
 related:
   - ../overview/sun-awesome-ego-technology-map.md
   - ../overview/ego-9-papers-technology-map.md

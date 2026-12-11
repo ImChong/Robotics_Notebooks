@@ -10,6 +10,8 @@
 - **入库日期：** 2026-07-27
 - **抓取方式：** [Agent Reach](https://github.com/Panniantong/Agent-Reach) v1.5.0 + `wechat-article-for-ai`（Camoufox）；`--no-images`；Jina Reader 对 `mp.weixin.qq.com` 返回 CAPTCHA，未采用
 - **原始抓取：** [`sources/raw/wechat_world_model_physics_fidelity_2026-07-27/`](../raw/wechat_world_model_physics_fidelity_2026-07-27/)
+- **核对范围：** 2026-12-11 通读 `sources/raw/wechat_world_model_physics_fidelity_2026-07-27/` 下公众号原文全文（190 行），核对输出族划分与四类物理测试优先序；文内提及各论文细节以对应 `wiki/entities/paper-*.md` 原文摘录为准。
+- **通读：** 已完成
 - **一句话说明：** 前篇把运动控制接进 WAM 的五种位置后，本篇改按 **「动作执行后模型用什么记录世界变化」** 读读：潜变量 → 视频 → 持续状态 → 物理相关信号 → 回控结果；并给出动作/动力学敏感性、可执行性、策略相关性四类测试优先序。
 
 ## 核心摘录（归纳，非全文）

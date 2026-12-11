@@ -119,6 +119,7 @@ MARS 的关键不是增加提示种类，而是让正点自带外观，再用稠
 - [机器人视觉感知](../methods/robot-visual-perception.md)
 - [视觉表征学习](../methods/visual-representation-learning.md)
 - [SAM 2](./paper-sam2.md)
+- [机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md)
 
 ## 参考来源
 

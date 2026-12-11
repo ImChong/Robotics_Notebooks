@@ -15,7 +15,7 @@ tags:
 - simulation
 - open-source
 status: complete
-updated: 2026-10-06
+updated: 2026-12-11
 arxiv: '2602.21302'
 venue: arXiv preprint
 related:
@@ -30,6 +30,7 @@ sources:
 - ../../sources/papers/flying_knots_arxiv_2602_21302.md
 - ../../sources/repos/flying_knots_public.md
 - ../../sources/sites/flying-knots-github-io.md
+original: ../../sources/papers/flying_knots_arxiv_2602_21302.md
 summary: Flying Knots（arXiv:2602.21302，CMU）提出 Task-Level ILC：以单次 Vicon 人类示教与粒子绳模型，在 xArm7 真机上用 critical-point 任务误差驱动逆模型 QP 迭代修正 Bézier 命令，7 种绳索 ≤10 次试验 100% 成功且多数绳型 2–5 次可迁移。
 project_id: flying-knots
 code: https://github.com/krish-suresh/flying_knots_public
@@ -39,6 +40,10 @@ project: https://flying-knots.github.io/
 # Flying Knots（Task-Level ILC for Deformable Rope Manipulation）
 
 **Flying Knots** 是 CMU **Krishna Suresh & Chris Atkeson** 的 **可变形体动态操作** 论文（arXiv:2602.21302）：在 **flying knot**（非平面绳索动态打结）任务上，用 **Task-Level Iterative Learning Control（任务级迭代学习控制）** 实现 **单次人类示教 + 简化绳模型 + 真机闭环修正**，避免依赖大规模示教数据或海量仿真。
+
+## 一句话定义
+
+**以单次人类示教与粒子链绳模型为先验，在 xArm7 上用关键自碰撞时刻（critical point）的任务空间误差驱动逆模型 QP 迭代修正 Bézier 命令，≤10 次试验内学会动态绳索打结。**
 
 ## 英文缩写速查
 
@@ -93,7 +98,7 @@ flowchart TB
   ik --> ilc
 ```
 
-## 核心机制（归纳）
+## 核心原理与机制（归纳）
 
 ### Flying knot 与 critical point
 
@@ -186,7 +191,7 @@ sequenceDiagram
 
 模块名对齐 [flying_knots_public 源码归档](../../sources/repos/flying_knots_public.md)；仿真路径可以替换真机执行，真机路径仍需要 xArm7 与 Vicon。
 
-## 项目资源与工程补充
+## 工程实践与项目资源补充
 
 ### 核心信息
 

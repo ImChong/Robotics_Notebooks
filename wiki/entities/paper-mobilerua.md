@@ -7,7 +7,7 @@ code: https://github.com/kaname-madoka18/MobileRUA
 tags: [paper, pku, tsinghua, hku, hkust-gz, sysu, agentic, mobile-manipulation]
 institutions: [pku, tsinghua, hku, hkust-gz, sysu]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "MobileRUA 将在线空间提示、离线语言先验和两级原语组成跨房间移动操作闭环；两套仿真基准的轨迹目录均公开。"
 original:
   - ../../sources/papers/mobilerua-arxiv-2612-14377.md
@@ -115,6 +115,14 @@ sequenceDiagram
 ## 局限与风险
 
 两项主结果均来自仿真；没有视觉丢失、未知家庭环境或真机接触力的可靠性证明。接触与复杂几何物体仍可能失败。发布物没有随附上游受限场景。
+
+## 与其他工作的对比
+
+| 对比维度 | MobileRUA（本文，arXiv:2612.14377） | RoboHarness V2（BEHAVIOR-1K 对照） | HiPhys-RSI（BEHAVIOR-1K 对照） | 仅保留单一原语层消融（B1K 前 20 任务） |
+|---|---|---|---|---|
+| **架构设计** | **目标层 + 运动层两级原语**驱动 BEHAVIOR 仿真与 RobotAgentBench | 通用机器人 agent harness 基线 | 物理分层自改进基线 | 仅保留目标层（0.4139）或仅保留运动层（0.5782） |
+| **BEHAVIOR-1K 表现** | 全表 Q-score **0.5485**（42/100 成功）；前 20 任务 **0.6448** | 全表 Q-score **0.4572**（26% 成功） | 全表 Q-score **0.6828**（48.2% 成功） | 两级并用较纯运动层减少 **34.5%** 决策调用 |
+| **边界与可复核性** | 附 200 行回合索引 CSV 可复算；等待模型占每回合 170.7 分钟中的 128.2 分钟 | 各自公开评测协议 | 面向不同训练/物理交互假设 | 仅在仿真验证，缺真机接触力闭环证明 |
 
 ## 关联页面
 

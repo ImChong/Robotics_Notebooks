@@ -2,7 +2,7 @@
 type: overview
 tags: [overview, survey, embodied-ai, vla, world-model, benchmark, technology-map, wechat]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-11
 related:
   - ../entities/paper-libero-dynamic.md
   - ../entities/rax-scaling-online-exploration.md

@@ -2,7 +2,7 @@
 type: entity
 tags: [humanoid, hardware, open-source, tienkung, x-humanoid]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-11
 related:
   - ./x-humanoid.md
   - ./humanoid-robot.md

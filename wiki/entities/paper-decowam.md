@@ -12,7 +12,7 @@ tags:
   - hit
   - deep-robotics
 status: complete
-updated: 2026-12-10
+updated: 2026-12-11
 arxiv: "2608.20114"
 venue: "arXiv 2026"
 related:
@@ -125,6 +125,14 @@ DECOWAM（arXiv:2608.20114，清华 / 上海 AI Lab / 哈工大 / 云深处）�
 
 - **误区：** 把 FastWAM 微调结果当作 DECOWAM 复现。
 - **局限：** ARMDOG 规模有限；仅四足+臂一种 embodiment；延迟仍受 6.7B 级骨干制约。
+
+## 与其他工作的对比
+
+| 对比维度 | DECOWAM（本文，arXiv:2608.20114） | FastWAM 全量微调骨干 | 固定基座 VLA（π₀.₅ / X-VLA 等） |
+|---|---|---|---|
+| **本体解耦设计** | 冻结 FastWAM 仅训 **25.95M** 适配参数，显式拆分 ego-motion、base/arm GRL 与 future bottleneck | 无 base/arm 隐变量分离与显式 ego-motion 视频条件 | 不显式建模移动视角与多速率腿足–机械臂全身接口 |
+| **量化与真机表现** | 开环 Action MSE **−21.7%** vs FastWAM；79 次真机 trials 中 **WBCM-SR** 与基座位移鲁棒性最高 | Evaluator 延迟 1197 ms（DECOWAM 1333 ms，+11.4%） | 在「静止基座伸臂」等全身协调场景易受惯性移动影响 |
+| **开源现状** | 截至核查确认未开源代码与 ARMDOG 数据 | FastWAM 骨干仓独立公开 | 各自独立发布 |
 
 ## 关联页面
 

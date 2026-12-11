@@ -3,7 +3,7 @@
 type: entity
 tags: [repo, curated-list, text-to-motion, human-motion, smpl, dataset, survey, linux-foundation]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-11
 related:
   - ../methods/diffusion-motion-generation.md
   - ../methods/hy-motion-1.md

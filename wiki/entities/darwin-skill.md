@@ -9,7 +9,7 @@ tags:
   - autonomous-experimentation
   - agent-infrastructure
 status: complete
-updated: 2026-12-07
+updated: 2026-12-11
 related:
   - ./paper-wikiskill.md
   - ./karpathy-autoresearch.md

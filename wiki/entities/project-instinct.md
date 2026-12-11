@@ -4,7 +4,7 @@ type: entity
 tags: [humanoid, rl, sim2real, perception, whole-body-control, research-program, shanghai-pil, tsinghua]
 status: complete
 date: 2026-05-12
-updated: 2026-12-07
+updated: 2026-12-11
 related:
   - ../queries/robot-perception-stack-selection-loop.md
   - ./paper-amp-survey-19-embrace-collisions.md

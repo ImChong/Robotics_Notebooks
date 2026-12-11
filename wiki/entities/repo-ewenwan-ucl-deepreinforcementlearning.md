@@ -2,7 +2,7 @@
 type: entity
 status: complete
 project_id: repo-ewenwan-ucl-deepreinforcementlearning
-updated: '2026-12-10'
+updated: 2026-12-11
 tags:
 - repo
 - github
@@ -60,7 +60,7 @@ flowchart LR
 
 ## 工程实践
 
-- **外部讲义与链接核对**：该仓库建于 2018 年底，部分早期博客、百度网盘或原始课程网站链接可能已变更或失效，建议直接对照 UCL 官方课程主页与 Sutton & Barto 教材最新版本进行学习。
+- **外部讲义与链接核对**：该仓库建于 2018 年底，部分早期博客、百度网盘或原始课程网站链接可能已变更或失效，建议直接对照 UCL 官方课程主页与 Sutton & Barto 教材第 2 版（2018）进行学习。
 - **代码实现需另行组织**：仓库中仅给出 Easy21 规则说明与伪代码片段，实际代码复现需学习者在本地搭建 Python / RL 环境（如 Gymnasium、PyTorch 或参考现代 RL 代码库）完成。
 
 ## 局限

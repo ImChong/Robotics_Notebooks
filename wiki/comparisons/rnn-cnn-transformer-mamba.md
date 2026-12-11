@@ -9,7 +9,7 @@ tags:
   - architecture
   - comparison
 status: complete
-updated: 2026-11-26
+updated: 2026-12-11
 original:
   - ../../sources/blogs/deepblue-ai-robot-policy-backbone-selection-2026-11-26.md
   - ../../sources/papers/ai_architecture_foundations.md

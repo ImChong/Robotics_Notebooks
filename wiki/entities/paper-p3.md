@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, locomotion, parkour, vae, ppo, sim2real, unitree-g1, isaac-lab, rsl-rl, sjtu, tongji, zju, shanghai-innovation-institute]
 status: complete
-updated: 2026-11-20
+updated: 2026-12-11
 arxiv: "2607.25541"
 original: ../../sources/papers/p3_arxiv_2607_25541.md
 code: https://github.com/ylyem9x/P3_Open

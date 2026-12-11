@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, human-motion, motion-capture, eth]
 status: complete
-updated: 2026-11-14
+updated: 2026-12-11
 arxiv: "2308.06493"
 code: https://github.com/eth-siplab/EgoPoser
 related:

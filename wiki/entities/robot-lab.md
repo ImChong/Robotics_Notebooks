@@ -2,7 +2,7 @@
 type: entity
 tags: [repo, framework, reinforcement-learning, isaac-lab, unitree, sim2real]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-11
 code: https://github.com/fan-ziqi/robot_lab
 related:
   - ../concepts/wheel-legged-quadruped.md

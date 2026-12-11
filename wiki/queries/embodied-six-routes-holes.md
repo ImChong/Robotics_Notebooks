@@ -2,7 +2,7 @@
 type: query
 tags: [query, vla, world-model, reinforcement-learning, imitation-learning, taxonomy, shenlan, embodied-ai]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-11
 related:
   - ./embodied-six-routes-survey-lineage.md
   - ../comparisons/robot-learning-five-paradigms-taxonomy.md
@@ -21,6 +21,7 @@ sources:
   - ../../sources/blogs/wechat_shenlan_embodied_six_routes_holes_2026-09-04.md
   - ../../sources/raw/wechat_shenlan_embodied_six_routes_holes_2026-09-04.md
   - ../../sources/papers/smoothrl_arxiv_2608_29768.md
+original: ../../sources/blogs/wechat_shenlan_embodied_six_routes_holes_2026-09-04.md
 summary: "Query：六条产业路线各自卡在哪？综合深蓝 2026-09-04 长文与站内范式/模型族页——它们不在同一分类轴；2026 前沿按时间尺度重新分层，而不是端到端消灭模块。SmoothRL 是「RL 作 VLA 后训练」的真机实例。"
 ---
 

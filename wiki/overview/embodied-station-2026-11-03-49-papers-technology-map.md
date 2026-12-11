@@ -2,7 +2,7 @@
 type: overview
 tags: [overview, survey, embodied-ai, vla, world-model, benchmark, technology-map, wechat]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-11
 related:
   - ../entities/paper-sacq.md
   - ../entities/paper-sampling-based-reachability-limits.md
@@ -11,6 +11,7 @@ related:
   - ../concepts/world-action-models.md
 sources:
   - ../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md
+original: ../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md
 summary: "具身智能小站 2026-11-03 盘点：SACQ 动作感知超低比特 VLA 量化（深读）、可达性采样极限、膝关节外骨骼，以及策略部署、评测数据、人形灵巧控制、导航与优化等 49 篇；49/49 独立节点（新建 44 / 复用 5）。"
 ---
 
@@ -18,7 +19,7 @@ summary: "具身智能小站 2026-11-03 盘点：SACQ 动作感知超低比特 V
 
 > **本页定位**：为 [具身智能小站 · 机器人不仅要完成任务，还要知道哪里出了错](https://mp.weixin.qq.com/s/KBuNOCHIWGw905j4IpOhZw)（2026-11-03）提供按研究方向组织的阅读坐标；49 篇全部有独立详情节点。
 
-## 一句话观点
+## 一句话定义（要点）
 
 **本期主线是让机器人不只完成任务、还要知道哪里出了错：SACQ 把量化目标对齐最终动作误差，另有失败模式定位、操作质量与仿真接触伪影审计、可验证自主等工作；其余覆盖策略部署、评测数据、人形与灵巧控制、导航与优化。深读 SACQ，跟进可达性采样极限与仿真驱动膝关节外骨骼。**
 
@@ -30,10 +31,10 @@ summary: "具身智能小站 2026-11-03 盘点：SACQ 动作感知超低比特 V
 | WAM | World Action Model | 世界–动作联合模型 |
 | VLM | Vision-Language Model | 视觉语言模型 |
 
-## 为什么单独做这张地图
+## 为什么重要（单独做这张地图）
 
-- 公众号一次列出 49 篇（1 深读 + 2 跟进 + 46 扫读）、方向跨度大，需要横切面索引；每篇只保留一个判断，细节在各节点。
-- 节点内的数字为公众号转述，未核验原文表格；开源结论为入库日核查结果，见各节点「为什么重要」。
+- 公众号一次列出 49 篇（1 深读 + 2 跟进 + 46 扫读）、方向跨度大，需要按研究方向组织的横切面索引；每篇只保留一个判断，细节在各节点。
+- 节点内的数字为公众号转述，未逐篇核验原文表格；开源结论为入库日核查结果，见各节点「为什么重要」。
 
 ## 流程总览
 
@@ -134,6 +135,15 @@ flowchart TB
 | MOST | [paper-most](../entities/paper-most.md) | 已开源 |
 | Knowing Where to Look | [paper-knowing-where-to-look](../entities/paper-knowing-where-to-look.md) | 项目页未列 GitHub |
 | Teach, Abstract, Apply | [paper-teach-abstract-apply](../entities/paper-teach-abstract-apply.md) | 已开源 |
+
+## 工程实践
+
+- **按深读→跟进→扫读分层消费：** 面向模型部署压缩优先查看 [SACQ](../entities/paper-sacq.md)（检查模型内存、位宽口径与闭环成功率）；做安全边界分析或外骨骼估计可跟进 [Sampling-Based Reachability Limits](../entities/paper-sampling-based-reachability-limits.md) 与 [Knee Exoskeleton Sim-Derived Torque](../entities/paper-knee-exoskeleton-sim-derived-torque.md)。
+- **区分开源与历史文献口径：** 本期索引除当期工作外还包含 2 篇 2022 年历史工程补充（如 VI RGB-D SLAM with Encoders、GPU Incremental EDT），且各条目的实验对比与复现前提均须点入具体实体页核对。
+
+## 局限与边界
+
+- **盘点摘要口径：** 49 篇目录由公众号周报整编而成，本地图仅作研究坐标与开源状态导航，除 SACQ 等深读外未逐篇复核全部 49 篇原文的实验表格细节。
 
 ## 关联页面
 

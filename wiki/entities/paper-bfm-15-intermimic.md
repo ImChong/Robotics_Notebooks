@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, sjtu]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-11
 arxiv: "2502.20390"
 venue: "2025 · CVPR"
 code: https://github.com/Sirui-Xu/InterMimic
@@ -131,6 +131,14 @@ sequenceDiagram
     T->>I: 导出策略权重并在 Isaac Lab 环境下完成迁移推理验证
 ```
 上述时序依据 `Sirui-Xu/InterMimic` 官方仓库 `InterAct/OMOMO_retarget`、`isaacgym/` 与 `isaaclab/` 目录结构及说明。
+
+## 与其他工作的对比
+
+| 对比维度 | InterMimic（本文，#15/41） | 纯全身动作模仿（如 [PHC](./phc.md) / [MaskedMimic](./paper-bfm-17-maskedmimic.md)） | [TokenHSI #38](./paper-bfm-38-tokenhsi.md) / [UniHSI #41](./paper-bfm-41-unihsi.md) | [PhysHSI](./paper-amp-survey-15-physhsi.md) |
+|---|---|---|---|---|
+| **核心对象** | **人–物交互（HOI）与接触结果**，检验物体交互是否物理成立 | 聚焦无外部物体交互的身体运动跟踪/补全 | 用统一任务 token 或接触链组织人–场景交互 | 面向物理人形真机的搬箱/坐/躺/站起闭环 |
+| **参考数据与接口** | `InterAct/OMOMO_retarget` 接入带物体接触的人–物交互数据，支持 Isaac Gym / Isaac Lab | AMASS 等纯身体 MoCap 序列 | 结构化任务 token 或 chain-of-contacts 提示 | 物体位姿进 AMP 判别器 + 混合 RSI |
+| **评价侧重** | 物体位姿/接触结果与全身协调是否同时成立 | 身体关键点与姿态跟踪精度 | 多任务组合与长程交互链条完成度 | 物理真机端到端交互成功率与自然度 |
 
 ## 关联页面
 

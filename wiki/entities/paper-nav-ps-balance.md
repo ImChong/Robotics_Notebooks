@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, social-navigation, human-following, constrained-rl, ppo, upenn, uc-riverside, stanford, nvidia, georgia-tech]
 status: complete
-updated: 2026-11-21
+updated: 2026-12-11
 arxiv: "2608.10056"
 code: https://github.com/tasl-lab/nav-ps-balance
 related:

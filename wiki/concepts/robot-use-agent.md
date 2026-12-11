@@ -87,6 +87,7 @@ flowchart LR
 - [Robot Agent Harness](../methods/robot-agent-harness.md) · [LLM 机器人控制接口](./llm-robotics-control-interfaces.md)
 - [VLA](../methods/vla.md) · [具身智能体评测](../methods/embodied-agent-benchmarking.md)
 - [Agentic Robotics 纵深](../../roadmap/depth-agentic-robotics.md)
+- [具身大模型分类学选型闭环](../queries/embodied-fm-taxonomy-loop.md)
 
 ## 参考来源
 

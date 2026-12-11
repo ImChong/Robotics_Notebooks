@@ -4,7 +4,7 @@ project_id: physical-rsi-research-map
 papers: ["2610.18842"]
 tags: [physical-ai, recursive-self-improvement, embodied-ai, research-map, literature-review, evaluation, safety, harness]
 status: complete
-updated: 2026-11-07
+updated: 2026-12-11
 related:
   - ./physical-rsi.md
   - ./robodojo.md

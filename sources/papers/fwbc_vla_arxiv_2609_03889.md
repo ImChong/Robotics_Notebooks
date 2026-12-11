@@ -14,6 +14,8 @@
 - **机构：** 浙江大学、上海人工智能实验室、清华大学、北京中关村学院、云深处科技、浙江科技学院
 - **作者：** Yutian Zhang\*、Siyuan Ma\*、Liwen Yang、Yang Li、Ce Hao、Haozhen Chi、Dong Wei\*、Qiaojun Yu\*、Dibo Hou\*（\* 同等贡献 / 通讯）
 - **入库日期：** 2026-09-05
+- **核对范围：** 2026-12-11 下载并通读 `arXiv:2609.03889` PDF（pdftotext 933 行，含 §1–§6 正文、Table 1–3 与 Limitations and future work）。
+- **通读：** 已完成
 - **一句话说明：** 无 F/T 传感器的接触感知接口：HSR-Force 从本体力矩估残差，同时条件化 π₀.₅ 动作专家并生成有界底盘补偿，再交给轮足 WBC。
 
 ## 开源状态（步骤 2.5，2026-09-05）

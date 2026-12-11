@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, vln, vln-survey, navigation, embodied-ai, inria]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-11
 arxiv: "2110.13309"
 summary: "层次化 ViT 编码完整历史全景序列，与历史动作、当前观测一同输入跨模态 Transformer。"
 related:
@@ -105,6 +105,14 @@ flowchart TD
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
+
+## 与其他工作的对比
+
+| 对比维度 | HAMT（本文，NeurIPS 2021） | [VLN↻BERT #05](./paper-vln-05-vln-bert.md) | [DUET #07](./paper-vln-07-duet.md) | [NaVid #10](./paper-vln-10-navid.md) |
+|---|---|---|---|---|
+| **历史建模方式** | **层次化 ViT 编码完整历史全景序列** + 历史动作 + 当前观测 | 单状态循环 token 压缩历史上下文 | 双尺度拓扑图记忆（全局拓扑 + 局部细粒度视图） | 将历史帧与当前帧编码为连续 RGB 视频流 token 输入 Vicuna-7B |
+| **空间表征假设** | 依赖 Matterport3D 离散全景导航图节点 | 离散导航图节点 | 显式构建局部/全局拓扑记忆图 | 无需显式拓扑图、深度或里程计 |
+| **取舍焦点** | 以更重的全历史跨模态 Transformer 换取长期视觉信息保留 | 计算较轻但循环状态压缩易丢失早期视觉细节 | 通过显式拓扑图实现长程全局回溯规划 | 借助预训练 VLM 视频流推理减负显式模块 |
 
 ## 关联页面
 

@@ -2,7 +2,7 @@
 type: entity
 status: complete
 project_id: repo-russtedrake-underactuated
-updated: '2026-12-10'
+updated: 2026-12-11
 tags:
 - repo
 - github
@@ -82,7 +82,7 @@ sequenceDiagram
 
 ## 工程实践
 
-- **环境版本约束**：`pyproject.toml` 在该提交下明确要求 `python >=3.12,<4.0` 与 `drake >=1.58.0`，并在 CI（`.github/workflows/main.yml`）中运行于 `ubuntu-24.04`；若旧版系统或老版本 Drake 运行本仓最新提交可能出现 API 不兼容。
+- **环境版本约束**：`pyproject.toml` 在该提交下明确要求 `python >=3.12,<4.0` 与 `drake >=1.58.0`，并在 CI（`.github/workflows/main.yml`）中运行于 `ubuntu-24.04`；若旧版系统或老版本 Drake 运行本仓后续更新提交可能出现 API 不兼容。
 - **许可条款**：仓库根目录 `LICENSE.TXT` 为 BSD 3-Clause 许可（允许在保留版权声明与免责条款条件下使用与再分发），`underactuated/package.xml` 亦声明为 `BSD`。
 - **交互图依赖分组**：Dash 与 Streamlit 演示脚本（`book/figures/autapse_dash.py`）依赖开发/可选组件，使用本地交互图形需按 `pyproject.toml` 安装相应依赖组或扩展依赖。
 

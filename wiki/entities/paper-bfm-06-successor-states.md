@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, meta]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-11
 arxiv: "2101.07123"
 venue: "2021 · arXiv"
 summary: "未来状态分布作为可复用控制表示的数学底座。"
@@ -104,6 +104,14 @@ flowchart TD
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
+
+## 与其他工作的对比
+
+| 对比维度 | Successor States（本文，#06/41） | [Learning One Representation #05](./paper-bfm-05-learning-one-representation.md)（FB） | [BFM-Zero](./paper-bfm-zero.md) / [MetaMotivo #02](./paper-bfm-02-metamotivo.md) | Goal-conditioned 轨迹跟踪 |
+|---|---|---|---|---|
+| **理论/系统定位** | 把未来状态分布形式化为可复用控制表示的理论底座 | 给出可对任意奖励零样本推策略的 FB 有限秩分解算法 | 将 FB 扩展至高维人形全身控制与实机部署（FB-CPR + DR） | 学习显式追踪指定关节/姿态目标或 MoCap 参考 |
+| **表示对象** | 策略诱发的未来状态分布与 goal-dependent 价值 | $F(s,a)$ 与 $B(s')$ 双嵌入分解后继测度 | 人类动作数据对齐的人形全身潜空间 | 局部跟踪误差与运动先验 |
+| **局限与分工** | 理论底座条目（2021 · arXiv），非直接部署人形系统的工程论文 | 在基础连续控制与 Atari 基准上验证 | 处理人形实机 Sim2Real 与抗扰（如 Unitree G1 / Booster T1） | 缺乏统一奖励线性推断的潜空间结构 |
 
 ## 关联页面
 

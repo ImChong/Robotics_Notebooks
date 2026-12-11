@@ -4,7 +4,7 @@ tags: [paper, jepa, world-models, sparse-representation, planning, nyu, duke, mi
 status: complete
 original:
   - ../../sources/papers/lpwm_arxiv_2608_22764_full_reading_2026_11_15.md
-updated: 2026-11-15
+updated: 2026-12-11
 arxiv: "2608.22764"
 venue: "arXiv 2026"
 code: https://github.com/YilunKuang/lpworldmodel

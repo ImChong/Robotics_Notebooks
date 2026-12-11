@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, pku]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-11
 arxiv: "2310.10198"
 venue: "2023 · TOG"
 summary: "离散动作 token 便于规划器/语言模块组织连续轨迹。"
@@ -116,6 +116,14 @@ flowchart TD
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
+
+## 与其他工作的对比
+
+| 对比维度 | MoConVQ（本文，TOG 2023） | [CALM #19](./paper-bfm-19-calm.md)（连续潜技能） | [H-GAP #18](./paper-bfm-18-hgap.md)（分层规划） | [TokenHSI #38](./paper-bfm-38-tokenhsi.md) |
+|---|---|---|---|---|
+| **动作接口形式** | **VQ 离散动作 token**，上层规划器或语言模块可按符号词表组合轨迹 | 连续低维 latent skill 向量 | 先验模型 + 上层 generalist planner 规划 | 本体感知 token + 任务条件 token 自注意力 |
+| **压缩与物理耦合** | 离线/联合将连续全身参考量化为离散码本并由物理控制器还原执行 | 连续潜空间编码与条件模仿 | 通过规划窗口与底层先验衔接 | 统一 Transformer 策略输出关节目标，FSM 切换长程任务 |
+| **适用优势与边界** | 便于与离散规划器/语言序列对齐；受码本容量与物理 Sim2Real 约束 | 平滑连续插值，便于 HRL 连续输出 | 适合长程规划协同 | 面向多物体/地形人–场景交互技能组合 |
 
 ## 关联页面
 

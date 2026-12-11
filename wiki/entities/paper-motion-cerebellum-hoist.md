@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, motion-cerebellum-survey, loco-manip-contact-survey, humanoid, loco-manipulation, suspended-load, underactuated-object, vla, reinforcement-learning, construction-robotics, uf]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-11
 arxiv: "2606.00252"
 venue: "arXiv 2026"
 related:
@@ -14,6 +14,7 @@ sources:
   - ../../sources/papers/motion_cerebellum_survey_53_hoist.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md
   - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
+original: ../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md
 summary: "HOIST（arXiv:2606.00252）定义 humanoid hoisting：人形机器人通过全身接触间接定位悬挂摆动物体；方法以 50 条 VR 示范微调 GR00T N1.6 高层 VLA，再用最多 30 条自主 rollout 做 batched RL refinement，真实平台位置误差从 9.28 cm 降到 6.38 cm。"
 ---
 

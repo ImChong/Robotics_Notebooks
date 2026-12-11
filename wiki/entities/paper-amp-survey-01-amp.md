@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, amp, motion-prior, adversarial-imitation, berkeley, sjtu, siggraph]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-11
 venue: SIGGRAPH 2021
 summary: "AMP（SIGGRAPH 2021）用对抗判别器约束状态转移接近 MoCap 分布，而非逐帧跟踪参考 clip，奠定人形/角色 physics-based 风格先验范式。"
 related:
@@ -123,6 +123,14 @@ flowchart TB
 - **仿真角色：** 多任务（locomotion、技能组合）上相对纯任务奖励与 DeepMimic 类基线，运动质量与任务成功率更均衡；风格可随参考库切换（走/跑/武术等）而无需重设计 $r^g$。
 - **消融：** 去掉 AMP 风格项通常导致高频抖动、滑步或不自然姿态；判别器结构（状态维度、窗口长度）影响稳定性。
 - **后人形复现：** [AMP_mjlab](../entities/amp-mjlab.md)、[SD-AMP](./paper-unified-walk-run-recovery-sdamp.md) 等在 G1 上验证 AMP 模块仍为人形 loco+recovery 的常用正则。
+
+## 与其他工作的对比
+
+| 对比维度 | AMP（本文，SIGGRAPH 2021） | DeepMimic（相位跟踪基线） | [SMP #03](../methods/smp.md)（冻结先验路线） | [SD-AMP](./paper-unified-walk-run-recovery-sdamp.md) / Selective AMP |
+|---|---|---|---|---|
+| **监督形式** | 短窗口状态转移分布匹配（判别器共训） | 逐帧参考轨迹显式跟踪（$s_t \approx s_t^{\mathrm{ref}}$） | 预训练冻结风格先验 + 下游任务 RL | 多判别器 / 门控按稳态走跑与高动态恢复切换 |
+| **策略–参考耦合** | 可脱离单条参考完成未见任务与速度 | 强绑定参考时间相位，偏离即受罚 | 先验与任务解耦，复用已学风格空间 | 缓解单一全局判别器对多阶段动作的折中冲突 |
+| **适用阶段** | 物理角色控制与作为后续人形 RL 风格正则模块 | 单技能高精度轨迹复现 | 大规模参考库上的技能组合迁移 | 含跌倒恢复、多态切换的人形全身控制 |
 
 ## 关联页面
 

@@ -2,7 +2,7 @@
 type: query
 tags: [data-collection, humanoid, teleoperation, investment, physical-ai]
 status: complete
-updated: 2026-11-15
+updated: 2026-12-11
 summary: "Query：综合 LeoInAI Substack（2026-09-06）与 Scanford 论文，梳理人形/机器人训练数据采集六条范式；提到的项目/论文各有一页。"
 related:
   - ../entities/paper-scanford-robot-powered-data-flywheel.md

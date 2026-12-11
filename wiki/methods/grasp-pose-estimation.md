@@ -2,7 +2,7 @@
 type: method
 tags: [perception, grasping, manipulation, point-cloud, rgbd, 6dof, deep-learning]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-11
 related:
   - ../entities/paper-f2g-pose.md
   - ../queries/robot-perception-stack-selection-loop.md

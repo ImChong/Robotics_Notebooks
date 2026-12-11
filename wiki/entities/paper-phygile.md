@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, text-to-motion, diffusion, motion-tracking, gmt, moe, whole-body-control, shanghai-ai-lab, agile-motion]
 status: complete
-updated: 2026-11-20
+updated: 2026-12-11
 arxiv: "2603.19305"
 code: https://github.com/Baojch/phygile_tracking
 venue: "2026 · arXiv"

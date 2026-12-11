@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, vln, vln-survey, navigation, embodied-ai, anu, adelaide]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-11
 arxiv: "1711.07280"
 summary: "提出 R2R 数据集、Matterport3D 导航图仿真与 VLN 评测基准，将任务形式化为「全景序列 + 语言指令 → 逐步动作」。"
 related:
@@ -108,6 +108,14 @@ flowchart TD
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
+
+## 与其他工作的对比
+
+| 对比维度 | R2R（本文，#01/10） | [VLN-CE #02](./paper-vln-02-vln-ce.md) | [REVERIE #03](./paper-vln-03-reverie.md) | [ScaleVLN #08](./paper-vln-08-scalevln.md) |
+|---|---|---|---|---|
+| **环境与动作空间** | Matterport3D **离散导航图**（全景观察 + 6 离散方向/停止动作） | Habitat **连续动作空间**（前进/转向等物理步进） | 离散导航图 + 物体边界框指代 | 基于 HM3D/Gibson 自动扩展的离散预训练基准 |
+| **指令形式与判据** | 逐步细粒度路径指令，沿离散节点到达终点 | 连续导航轨迹控制，不可与离散图 SR 直接混比 | 高层目标物体指令 + 终点目标框指代 | 490 万自动生成指令–轨迹对用于微调提升 R2R |
+| **历史地位** | 奠定 VLN 数据集、仿真器与评测三件套基座 | 推进至连续运动学执行 | 将导航延伸至远程物体定位（referring） | 展示数据规模化扩展对 R2R 的上限提升 |
 
 ## 关联页面
 

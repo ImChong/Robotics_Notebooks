@@ -13,7 +13,7 @@ tags:
   - umd
   - harvard
 status: complete
-updated: 2026-09-19
+updated: 2026-12-11
 arxiv: "2607.19343"
 related:
   - ../methods/generative-world-models.md
@@ -37,6 +37,7 @@ sources:
   - ../../sources/repos/masked-visual-actions.md
   - ../../sources/sites/masked-visual-actions-github-io.md
   - ../../sources/blogs/wechat_embodied_ai_lab_world_model_physics_fidelity.md
+original: ../../sources/papers/masked_visual_actions_arxiv_2607_19343.md
 summary: "Masked Visual Actions（arXiv:2607.19343，Stanford×UMD×Harvard）：像素空间掩码轨迹作统一动作接口；同一 Wan-Fun-Control LoRA 检查点兼作前向场景仿真与逆向机器人合成；约 15h 数据微调，RoboCasa 策略评估相关 r=0.982。"
 ---
 

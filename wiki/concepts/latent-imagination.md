@@ -2,7 +2,7 @@
 type: concept
 tags: [world-models, reinforcement-learning, machine-learning, model-based-rl]
 status: complete
-updated: 2026-11-14
+updated: 2026-12-11
 original:
   - ../../sources/papers/being_h07.md
   - ../../sources/papers/lucid_arxiv_2608_07746.md

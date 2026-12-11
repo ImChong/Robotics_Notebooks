@@ -10,7 +10,7 @@ tags:
 - awesome-world-action-models-rcl
 - rcl-wam-catalog
 status: complete
-updated: 2026-12-09
+updated: 2026-12-11
 arxiv: '2410.24164'
 code: https://github.com/Physical-Intelligence/openpi
 code_scope: "openpi 中的 π₀ 模型族与推理/微调配置（如 pi0_base、pi0_aloha_sim、Pi0.sample_actions）"

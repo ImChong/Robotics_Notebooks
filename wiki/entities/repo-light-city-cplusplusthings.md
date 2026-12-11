@@ -2,7 +2,7 @@
 type: entity
 status: complete
 project_id: repo-light-city-cplusplusthings
-updated: '2026-12-10'
+updated: 2026-12-11
 tags:
 - repo
 - github
@@ -64,7 +64,7 @@ flowchart LR
 ## 工程实践
 
 - **三种本地编译运行方式**：`README.md` 提供 `VSCode + Bazel`（根目录包含 `WORKSPACE`，子目录含 `BUILD`）、Docker 免配置环境（`docker pull xingfranics/cplusplusthings:latest`）以及直接用 `g++` 编译单文件三种方式；同时也提供在线阅读站点 `light-city.github.io/stories_things/`。
-- **版本与内容范围**：仓库内的 STL 源码剖析明确基于较早期的 **GCC 4.9.1**，`C++14/17/20` 小节在 `README.md` 中仍标注“待更新...”，阅读现代 C++ 规范细节时建议与官方标准或最新编译器文档对照核实。
+- **版本与内容范围**：仓库内的 STL 源码剖析明确基于较早期的 **GCC 4.9.1**，`C++14/17/20` 小节在 `README.md` 中仍标注“待更新...”，阅读现代 C++ 规范细节时建议与官方 ISO C++ 标准或对应版本编译器文档对照核实。
 
 ## 局限
 

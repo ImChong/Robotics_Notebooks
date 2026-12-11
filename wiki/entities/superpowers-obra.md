@@ -8,7 +8,7 @@ tags:
   - software-engineering
   - methodology
 status: complete
-updated: 2026-12-07
+updated: 2026-12-11
 related:
   - ./paper-wikiskill.md
   - ./ponytail.md

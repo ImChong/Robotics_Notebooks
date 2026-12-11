@@ -2,7 +2,7 @@
 type: concept
 tags: [control, manipulation, hardware, force-control]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-11
 original:
   - ../../sources/papers/contact_dynamics.md
 related:

@@ -2,7 +2,7 @@
 type: overview
 tags: [vln, navigation, datasets, simulation, category-hub, survey]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-11
 summary: "VLN 10 篇盘点 · 01 数据集与仿真平台（3 篇）— 任务如何定义、评测，并从离散导航图走向连续环境与高层目标定位？"
 related:
   - ./vln-10-papers-technology-map.md
@@ -16,11 +16,16 @@ sources:
   - ../../sources/blogs/wechat_shenlan_vln_10_papers_survey.md
   - ../../sources/papers/vln_10_papers_catalog.md
   - ../../sources/papers/humanoidvln_arxiv_2608_12860.md
+original: ../../sources/blogs/wechat_shenlan_vln_10_papers_survey.md
 ---
 
 # VLN 分类 01：数据集与仿真平台
 
 > **分类页**：对应 [深蓝具身智能 · VLN 10 项代表性研究](https://mp.weixin.qq.com/s/2_dYaN6IeWn_vvS_jmGqRQ) 的 **01 数据集与仿真平台** 分组；总地图见 [VLN 10 篇技术地图](./vln-10-papers-technology-map.md)。
+
+## 一句话定义
+
+**梳理 VLN 任务从离散导航图与逐步指令（R2R）、迁移到连续底层动作环境（VLN-CE）与高层目标指代定位（REVERIE）的评测与仿真平台演进。**
 
 ## 英文缩写速查
 
@@ -30,9 +35,13 @@ sources:
 | R2R | Room-to-Room | Matterport3D 经典逐步导航指令数据集 |
 | VLN-CE | VLN in Continuous Environments | 连续动作空间下的 VLN 设定与 benchmark 族 |
 
-## 核心问题
+## 为什么重要
 
-**VLN 任务的基础设施如何演进？** 从离散导航图 + 逐步指令（R2R），到连续底层动作（VLN-CE），再到高层目标描述 + 物体定位（REVERIE）——每一步都在拉近仿真设定与真实机器人部署的距离。
+- **评测基准决定算法假设：** R2R 的离散全景图跳转降低了底层控制与避障门槛，使得早期的序列模型能聚焦跨模态 grounding；VLN-CE 和 REVERIE 则逐步剥离预设拓扑与密集逐步指令，把 VLN 推向连续动作与目标级语义推理。
+
+## 核心原理与演进逻辑
+
+**VLN 任务的基础设施如何演进？** 从离散导航图 + 逐步指令（R2R，21,567 条指令），到连续底层动作（VLN-CE 基于 Habitat），再到高层目标描述 + 物体定位（REVERIE，10,567 个全景位置与 4,140 个目标边界框）——每一步都在拉近仿真设定与真实机器人部署的距离。
 
 ## 本组论文（3 篇）
 
@@ -61,6 +70,15 @@ flowchart LR
     S2 --> S3["REVERIE: 高层目标描述 + 物体定位"]
     S3 --> S4["后续物理平台 (Isaac 刚体动力学): HumanoidVLN 双足专属评测"]
 ```
+
+## 工程实践
+
+- **基准选型建议：** 做语言-动作对齐消融可先跑 R2R；验证真实运动控制与避障必须切到 VLN-CE（Habitat）；做「找物体」交互需纳入 REVERIE。
+- **物理真实性补齐：** 若面向双足人形导航且关心步态与跌倒风险，需结合后续 [HumanoidVLN](../entities/paper-humanoidvln.md) 等动力学仿真设定。
+
+## 局限与风险
+
+- **离散图与静态扫描局限：** Matterport3D 为静态室内全景扫描，不含动态障碍与真实动力学接触；R2R 预定义导航图在真实部署中往往不可得。
 
 ## 关联页面
 

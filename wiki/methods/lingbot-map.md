@@ -2,7 +2,7 @@
 type: method
 tags: [3d-reconstruction, foundation-model, transformer, slam, streaming-perception]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-11
 related:
   - ../entities/paper-lingbot-map.md
   - ../entities/paper-lingbot-map-v2.md

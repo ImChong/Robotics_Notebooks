@@ -15,7 +15,9 @@
 - **作者：** Inha Lee, Dongjae Jeong, Junhee Lee, Kyungdon Joo†（† 通讯）
 - **机构：** Ulsan National Institute of Science and Technology（蔚山国立科学技术院，UNIST），Ulsan, Korea
 - **版本：** arXiv:2608.01706v1（Submitted 2026-08-03）；**ECCV 2026**
-- **入库日期：** 2026-09-11
+- **入库日期：** 2026-09-11；2026-12-11（原文 PDF 复核）
+- **核对范围：** 2026-12-11 下载并通读 arXiv:2608.01706v1 PDF 正文与结论（摘要、§1–§3 统一 Sim(3) 多层因子图推导、§4 TUM RGB-D / 7-Scenes 实验及子图尺寸 w=16/32 与 ϕ=0 消融、§5 Conclusion）
+- **通读：** 已完成
 - **一句话说明：** 前馈视觉 SLAM：**两视图低延迟前端** + **周期多视图子图后端**，在统一 **Sim(3) 多层因子图** 上联合优化全局关键帧位姿与子图位姿；TUM RGB-D / 7-Scenes **无标定** 设定 SOTA，轨迹误差相对先前最佳分别降 **38.5% / 45.9%**。
 
 ## 核心摘录

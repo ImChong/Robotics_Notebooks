@@ -24,7 +24,7 @@ tags:
 status: complete
 venue: CVPR 2022
 arxiv: '2110.07058'
-updated: 2026-12-09
+updated: 2026-12-11
 code: https://github.com/facebookresearch/Ego4D
 related:
 - ./dataset-ego-exo4d.md

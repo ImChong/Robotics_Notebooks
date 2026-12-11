@@ -7,7 +7,7 @@ tags:
   - ood-detection
   - sim2real
 status: complete
-updated: 2026-10-06
+updated: 2026-12-11
 arxiv: "2602.01515"
 related:
   - ../comparisons/sim2real-four-routes-identifiability.md
@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/freedof_sim2real_37_rapt-sim2real-ood-detection.md
   - ../../sources/papers/freedof_sim2real_44_catalog.md
   - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
+original: ../../sources/papers/freedof_sim2real_37_rapt-sim2real-ood-detection.md
 summary: "仿真学习标称执行流形，部署时用预测偏差做 OOD 检测与 sim2real 失配诊断。"
 ---
 
@@ -86,6 +87,15 @@ flowchart TD
 ## 源码运行时序图
 
 **不适用（待核实）** — 截至 2026-09-20 以项目页/论文 Code availability 为准；入库未核验可运行入口。
+
+## 工程实践
+
+- **在线阈值标定：** RAPT 监控器独立于底层策略运行于 50 Hz，需在仿真批量标称轨迹或简短已验证真机标称运行上分别标定 Gate 1（单维 NLL 偏差）与 Gate 2（全局均值偏差）阈值，连同 FPR 一并验收。
+- **事后诊断边界：** 时序显著性与多模态 LLM 失效分类属于离线/事后诊断，不参与实时安全触发回路。
+
+## 局限与风险
+
+- 报警触发依赖标称本体感知轨迹分布假设，TPR 与误报率随阈值设置敏感变化（如 Table 2 中 RAPT+Range FPR 6.7%）；且截至 2026-09-20 开源代码可得性仍待核实。
 
 
 ## 实验与评测

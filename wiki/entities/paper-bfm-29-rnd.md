@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, openai]
 status: complete
-updated: 2026-06-25
+updated: 2026-12-11
 arxiv: "1810.12894"
 venue: "2019 · ICLR"
 code: https://github.com/openai/random-network-distillation
@@ -118,6 +118,14 @@ sequenceDiagram
     P-->>U: 执行 PPO 更新提升稀疏奖励房间探索覆盖率
 ```
 上述时序依据 `openai/random-network-distillation` 官方仓库 `run_atari.py`、`ppo_agent.py`、`policies/cnn_policy_param_matched.py` 与 `vec_env.py`。
+
+## 与其他工作的对比
+
+| 对比维度 | RND（本文，ICLR 2019） | [RE3 #28](./paper-bfm-28-re3.md) | [DIAYN #30](./paper-bfm-30-diayn.md) | [APS #26](./paper-bfm-26-aps.md) |
+|---|---|---|---|---|
+| **内在奖励构造** | 随机固定目标网与可训练预测网的输出误差 | 随机编码空间的 kNN 状态熵 | 技能条件判别器互信息最大化（技能发现） | 后继特征互信息 + 粒子熵 |
+| **探索覆盖侧重** | 识别未见过的高维状态（新颖性奖励） | 最大化访问状态的分布熵覆盖 | 发现一组可区分的离散/连续技能 | 预训练可复用后继表征基底 |
+| **定位边界** | 经典稀疏奖励探索基线（Atari）；本身不产出可直接检索的 BFM 技能接口 | 聚焦无任务状态熵探索样本效率 | 直接发现技能但未必绑定线性奖励推断 | 连接无监督探索与下游奖励适配 |
 
 ## 关联页面
 

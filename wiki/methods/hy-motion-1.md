@@ -2,7 +2,7 @@
 type: method
 tags: [human-motion, text-to-motion, flow-matching, diffusion-transformer, smpl-h, preference-optimization, digital-human]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-11
 related:
   - ./diffusion-motion-generation.md
   - ./dart-control.md

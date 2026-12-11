@@ -10,6 +10,8 @@
 - **入库日期：** 2026-09-16
 - **抓取方式：** wechat-article-for-ai（Camoufox）
 - **原始抓取落盘：** [`sources/raw/wechat_embodied_station_12_papers_vla_deploy_2026-09-16.md`](../raw/wechat_embodied_station_12_papers_vla_deploy_2026-09-16.md)
+- **核对范围：** 2026-12-11 通读 `sources/raw/wechat_embodied_station_12_papers_vla_deploy_2026-09-16.md` 公众号盘点全文（242 行，12 篇论文导读与选型建议）；各篇单篇论文数据与开源复现详情以对应 `wiki/entities/` 节点为准。
+- **通读：** 已完成
 - **一句话说明：** 12 篇具身论文盘点，覆盖 VLA 工程部署、LiDAR 足式、一步 WAM 蒸馏、对象级 DiT、系统韧性、人形安全过滤与语义通信等；**12/12 独立详情节点**（本 ingest **新建 10**、**复用 2**）。
 
 ## 12 篇 → 本库节点

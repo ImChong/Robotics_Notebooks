@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, nvidia, utoronto, vector-institute, 3d-reconstruction, foundation-model, sfm, pose-estimation, test-time-training, vggt, pointmap, visual-localization]
 status: complete
-updated: 2026-09-21
+updated: 2026-12-11
 arxiv: "2602.23361"
 venue: "CVPR 2026"
 code: https://github.com/nv-dvl/vgg-ttt
@@ -19,6 +19,7 @@ sources:
   - ../../sources/papers/vgg_ttt_arxiv_2602_23361.md
   - ../../sources/sites/nvidia-dvl-vgg-ttt.md
   - ../../sources/repos/vgg_ttt.md
+original: ../../sources/papers/vgg_ttt_arxiv_2602_23361.md
 summary: "VGG-T³（NVIDIA DVL×多伦多大学×Vector，CVPR 2026，arXiv:2602.23361）：在 VGGT 上将全局 softmax attention 换为 TTT 压缩的固定 MLP，离线前馈 3D 重建对视图数线性扩展；1k 图约 54–58 s（~11.6× 快于 VGGT），点图误差优于线性基线，冻结场景表示后可 ~10 FPS 视觉定位；推理/评测已开源，训练数据集实现待发布。"
 ---
 

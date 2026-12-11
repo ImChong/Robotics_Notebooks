@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, motion-retargeting, loco-manipulation, trajectory-optimization, humanoid-paper-notebooks]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-11
 arxiv: "2602.06827"
 related:
   - ../methods/dynaretarget-sbto-motion-retargeting.md
@@ -20,6 +20,7 @@ sources:
   - ../../sources/sites/dynaretarget-github-io.md
   - ../../sources/repos/sbto.md
   - ../../sources/papers/diplo-self-distilled-diffusion-planning_arxiv_2610_24847.md
+original: ../../sources/papers/dynaretarget_arxiv_2602_06827.md
 summary: "DynaRetarget：IK + 增量 SBTO 把运动学参考精炼为动力学可行的人形–物体轨迹，PPO 跟踪 + DR 零样本实机 loco-manipulation；OmniRetarget 285 motions 上 refinement 成功率约 77%，下游 RL 约 97%。"
 ---
 
@@ -51,7 +52,7 @@ summary: "DynaRetarget：IK + 增量 SBTO 把运动学参考精炼为动力学�
 - **下游 RL 与真机：** 精炼参考使 PPO tracking 成功率 **97.09%**（vs kinematic **79.41%**），样本效率更高；真机展示踢、搬、推、手递等 **contact-rich** 行为（Fig. 1）。
 - **演示增广：** 单条参考可 refine 到不同 **质量/尺寸/几何**（box、cylinder、chair、shelf），利于 synthetic loco-manipulation 数据集扩展；后续 [DiPLO](./paper-diplo-self-distilled-diffusion-planning.md)（arXiv:2610.24847v1）直接基于 SBTO 对 29 段 OmniRetarget 示范做动力学精炼与对称增广（扩至 7,184 条可行轨迹），用于预训练与自蒸馏扩散搬运规划。
 
-## 方法概要
+## 核心原理与方法概要
 
 | 模块 | 作用 |
 |------|------|
@@ -115,6 +116,11 @@ sequenceDiagram
 
 复现路径：下载 OmniRetarget `robot-object` 数据 → `sbto/main.py` 精炼 → 用 `scripts/visualize_traj.py` 回放；换物体质量/尺寸/几何靠 Hydra 的 `mj_scene` 覆盖。论文下游的 PPO + domain randomization 与真机部署代码未随该仓发布。
 
+## 工程实践与局限
+
+- **工程复现边界**：`Atarilab/sbto` 仅包含 SBTO 动力学精炼阶段（输入 OmniRetarget `robot-object.zip`），不含 IK 前端与下游 PPO+DR 训练及真机部署栈。
+- **计算与物理局限**：`SBTO_skip` 约需 20 s / 1 s 运动（112 核 CPU），且精炼效果受 MuJoCo 接触模型与初始运动学参考质量约束。
+
 ## 实验与评测
 
 - **Refinement（OmniRetarget 285 motions）：** SBTO_skip **76.8%** success；SPIDER **37.9%**；物体 pos/rot 误差显著更低（Table III）。成功判据为物体平均位置误差 <10 cm 且旋转误差 <25°。
@@ -158,6 +164,12 @@ sequenceDiagram
 - 流水线定位：[Motion Retargeting Pipeline](../concepts/motion-retargeting-pipeline.md)
 - 同团队相关：[MotionDisco](./paper-motiondisco-extreme-humanoid-loco-manipulation.md)、[DiPLO（SBTO 下游自蒸馏扩散规划）](./paper-diplo-self-distilled-diffusion-planning.md)
 - 分类父节点：[paper-notebook-category-14-human-motion](../overview/paper-notebook-category-14-human-motion.md)
+
+## 关联页面
+
+- [DynaRetarget / SBTO 方法页](../methods/dynaretarget-sbto-motion-retargeting.md)
+- [OmniRetarget](./paper-hrl-stack-03-omniretarget.md) · [DiPLO](./paper-diplo-self-distilled-diffusion-planning.md)
+- [Loco-Manipulation](../tasks/loco-manipulation.md) · [Motion Retargeting Pipeline](../concepts/motion-retargeting-pipeline.md)
 
 ## 参考来源
 

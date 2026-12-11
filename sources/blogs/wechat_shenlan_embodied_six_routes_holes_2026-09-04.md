@@ -10,6 +10,8 @@
 - **入库日期：** 2026-09-04
 - **抓取方式：** 移动端 UA 直拉 `mp.weixin.qq.com` HTML 后去标签（Jina Reader 返回验证页）
 - **原始抓取落盘：** [`sources/raw/wechat_shenlan_embodied_six_routes_holes_2026-09-04.md`](../raw/wechat_shenlan_embodied_six_routes_holes_2026-09-04.md)
+- **核对范围：** 2026-12-11 通读 `sources/raw/wechat_shenlan_embodied_six_routes_holes_2026-09-04.md` 公众号全文（342 行，六条路线的现状—卡点—趋势与按时间尺度分层讨论）；公众号转述的产业数字以各官方实体页核对口径为准。
+- **通读：** 已完成
 - **一句话说明：** 把产业叙事里并置的六条路线（模块化 / LLM+技能 / IL / RL / VLA / 世界模型）拆成「现状—卡点—趋势」；主张 2026 前沿重新分层，而不是端到端消灭模块。文内案例**映射到已有 wiki 节点**，不重复造页。
 
 ## 核心摘录（归纳，非全文）

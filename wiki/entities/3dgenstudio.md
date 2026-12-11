@@ -13,7 +13,7 @@ tags:
   - dcc
   - 3d-gen-studio
 status: complete
-updated: 2026-12-09
+updated: 2026-12-11
 related:
   - ../concepts/text-to-cad.md
   - ./blender.md

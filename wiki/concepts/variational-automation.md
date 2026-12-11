@@ -2,7 +2,7 @@
 type: concept
 tags: [automation, industrial-robotics, manipulation, agentic-robotics, task-taxonomy, vla, nvidia, berkeley]
 status: complete
-updated: 2026-12-05
+updated: 2026-12-11
 original:
   - ../../sources/papers/gap_arxiv_2607_05369_full_reading_2026_11_15.md
   - ../../sources/papers/vabar_arxiv_2611_06881.md

@@ -6,7 +6,9 @@
 - **类型：** paper
 - **来源：** arXiv
 - **入库日期：** 2026-05-03
-- **最后更新：** 2026-05-03
+- **最后更新：** 2026-12-11（原文 PDF 全文复核）
+- **核对范围：** 2026-12-11 下载并通读 arXiv:2603.25902v1 PDF 全文（摘要、§I–§III 硬约束动态重定向参考库、§IV CLF-RL 奖励与表 I / IsaacLab + RSL-RL 50 Hz 部署参数、§V Unitree G1 室外 3.3 m/s 与约 2 m/s 实时避障实验、§VI 结论）
+- **通读：** 已完成
 - **一句话说明：** A pipeline to dynamically retarget human motions and use control-guided RL for performant humanoid running.
 
 ## 核心论文摘录（MVP）

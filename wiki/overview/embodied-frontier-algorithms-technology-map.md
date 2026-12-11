@@ -2,7 +2,7 @@
 type: overview
 tags: [overview, survey, vla, wam, locomotion, manipulation, planning, technology-map]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-11
 related:
   - ../entities/paper-vla-adapter.md
   - ../entities/paper-fast-wam.md
@@ -18,7 +18,7 @@ summary: "机器人研发工程师 2026 前沿算法盘点：VLA/WAM/足式/扩�
 
 > **本页定位**：为 [机器人研发工程师 · 前沿算法盘点](https://mp.weixin.qq.com/s/JtoOU_ncZz5SEikmsZB3Xg)（2026-09-23）提供按 **VLA → WAM → 足式 → 操作 → 规划 → 触觉** 组织的阅读坐标。
 
-## 一句话观点
+## 一句话定义（观点）
 
 **2026 具身算法的主线是「VLA 基座 + WAM 长程 + 足式/触觉/规划模块化」——选型应先定路线再定仓库，勿被公众号错误 arXiv 编号带偏。**
 
@@ -31,10 +31,10 @@ summary: "机器人研发工程师 2026 前沿算法盘点：VLA/WAM/足式/扩�
 | RL | Reinforcement Learning | 强化学习（足式控制常用） |
 | DoF | Degrees of Freedom | 自由度 |
 
-## 为什么单独做这张地图
+## 为什么重要（单独做这张地图）
 
 - 一文横跨 **30+ 命名项目**，跨度大于典型「12 篇论文」盘点。
-- **36/36 独立节点**：新建 8、复用 28；**0 重复 arXiv 造页**。
+- **36/36 独立节点**：新建 8、复用 28；**0 重复 arXiv 造页**，并校对了原公众号中错配的 arXiv 编号。
 
 ## 流程总览
 
@@ -157,7 +157,7 @@ flowchart TB
 | Embodied-AI-Daily | [cn-os-embodied-ai-daily](../entities/cn-os-embodied-ai-daily.md) | 已开源 |
 
 
-## 工程选型速查（公众号摘录）
+## 工程实践与选型速查（公众号摘录）
 
 | 场景 | 公众号建议组合 | 本库入口 |
 |------|----------------|----------|
@@ -165,6 +165,10 @@ flowchart TB
 | 人形双腿 | AMP + RMA + Humanoid-VLA | [AMP](../entities/amp-for-hardware.md) + [RMA](../entities/paper-rma-rapid-motor-adaptation.md) |
 | 长时序任务 | VLA + WAM + LLM 规划 | [Fast-WAM](../entities/paper-fast-wam.md) + [EmbodiedBrain](../entities/paper-embodiedbrain.md) |
 | 轮式家务人形 | ACE-Ego / LingBot + VLA-Adapter + Motus | 见 2026-VLA / 2026-WAM 表 |
+
+## 局限与边界
+
+- **第三方综述校对边界：** 原公众号清单存在错配 arXiv 编号现象（已在各独立实体页逐一校正）；本图仅作多路线索引与选型提示，不替代各项目/论文的一手全文或仓库验收；`sources/raw/` 未落盘公众号原文全文。
 
 ## 关联页面
 

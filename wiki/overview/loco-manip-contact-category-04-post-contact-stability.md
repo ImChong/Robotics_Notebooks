@@ -2,7 +2,7 @@
 type: overview
 tags: [loco-manipulation, contact-rich, category-hub, survey, force-control, impedance-control]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-11
 summary: "Loco-Manip 接触专题 · 04 接触后稳定（7 篇）— 力自适应、阻抗、柔顺、负载摆动与强接触下身体如何持续？"
 related:
   - ./loco-manip-contact-technology-map.md
@@ -12,11 +12,16 @@ related:
   - ../concepts/hybrid-force-position-control.md
 sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
+original: ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
 ---
 
 # Loco-Manip 接触分类 04：接触后如何稳住
 
 > **分类页**：对应 [具身智能研究室 · Loco-Manip 接触专题](https://mp.weixin.qq.com/s/UjShbwl8p1h9ukymfiRNaw) 的 **04 接触后稳定** 段；总地图见 [接触五段链路技术地图](./loco-manip-contact-technology-map.md)。
+
+## 一句话定义
+
+本分类汇集接触建立之后解决力自适应、模式切换、上肢柔顺及欠驱动摆动负载控制（FALCON、HMC、WoCoCo、GentleHumanoid、CHIP、HOIST、Thor）的七篇代表工作。
 
 ## 英文缩写速查
 
@@ -27,11 +32,11 @@ sources:
 | MPC | Model Predictive Control | 部分力控/异构元控制路线 |
 | HOI | Human-Object Interaction | 推门、擦拭、协作搬运等持续接触任务 |
 
-## 核心问题
+## 为什么重要与核心问题
 
 真机失败常发生在 **接触已建立之后**：手上力变、脚下支撑变、物体位置变，身体仍跟踪旧轨迹。**位置跟踪只是开始，持续接触才是真机难点。**
 
-## 本组工作（7 篇）
+## 核心原理：本组工作与机制分工（7 篇）
 
 | 工作 | Wiki 实体（复用） | 文内角色 |
 |------|-------------------|----------|
@@ -43,7 +48,7 @@ sources:
 | HOIST | [paper-motion-cerebellum-hoist](../entities/paper-motion-cerebellum-hoist.md) | 悬挂负载摆动；欠驱动间接全身控制 |
 | Thor | [paper-hrl-stack-42-thor](../entities/paper-hrl-stack-42-thor.md) | 强接触环境受力后全身反应 |
 
-## 策展判断
+## 工程实践与策展判断
 
 - **FALCON / HMC：** 力自适应与 **控制模式切换** 偏工程、贴近真机接触。
 - **WoCoCo：** 与 OmniContact 接触流共享 **接触有阶段、有切换** 的问题意识。
@@ -70,6 +75,10 @@ flowchart LR
     M3 --> OUT
     M4 --> OUT
 ```
+
+## 局限
+
+- 本页按专题五段链路梳理接触后稳定路线，具体每篇工作的定量指标、传感器约束与代码开放度须回到各自实体页与对应原论文核对。
 
 ## 关联页面
 

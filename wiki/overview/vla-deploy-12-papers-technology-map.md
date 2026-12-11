@@ -2,7 +2,7 @@
 type: overview
 tags: [overview, survey, vla, deployment, world-model, humanoid, technology-map]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-11
 related:
   - ../entities/fluxvla-engine.md
   - ../entities/paper-jeplo.md
@@ -12,6 +12,7 @@ related:
   - ../concepts/world-action-models.md
 sources:
   - ../../sources/blogs/wechat_embodied_station_12_papers_vla_deploy_2026-09-16.md
+original: ../../sources/blogs/wechat_embodied_station_12_papers_vla_deploy_2026-09-16.md
 summary: "具身智能小站 2026-09-16 十二篇盘点：VLA 工程闭环、退化感知足式、一步 WAM、系统韧性与语义通信五条阅读线。"
 ---
 
@@ -19,7 +20,7 @@ summary: "具身智能小站 2026-09-16 十二篇盘点：VLA 工程闭环、退
 
 > **本页定位**：为 [具身智能小站 · 12 篇盘点](https://mp.weixin.qq.com/s/nsAslK7HCyhUaViGkSVgWA)（2026-09-16）提供按问题组织的阅读坐标。
 
-## 一句话观点
+## 一句话定义（要点）
 
 **「代码能否帮部署」取决于工程契约是否统一、感知退化是否被评测、以及安全/通信是否进入闭环——而非再多一个策略结构。**
 
@@ -32,10 +33,10 @@ summary: "具身智能小站 2026-09-16 十二篇盘点：VLA 工程闭环、退
 | WBC | Whole-Body Control | 人形全身控制 |
 | GoC | Goal-Oriented Communications | 目标导向通信 |
 
-## 为什么单独做这张地图
+## 为什么重要（单独做这张地图）
 
-- 一次列出 12 篇方向跨度大的工作；需要横切面索引。
-- **12 篇各有一页**，可逐篇点开核对部署链路。
+- 一次列出 12 篇方向跨度大的工作；需要按「工程契约—世界模型—感知足式—安全通信」组织的横切面索引。
+- **12 篇各有一页**，可逐篇点开核对部署链路与开源可用性。
 
 ## 流程总览
 
@@ -99,6 +100,15 @@ flowchart TB
 |------|------|------|
 | ResSafe | [paper-ressafe](../entities/paper-ressafe.md) | 待发布 |
 | Machine Zygote | [paper-machine-zygote](../entities/paper-machine-zygote.md) | 已开源 |
+
+## 工程实践
+
+- **优先复用统一工程契约与退化基线：** 关注从数据、仿真到真机闭环时，优先从 [FluxVLA Engine](../entities/fluxvla-engine.md) 与 [JEPLO](../entities/paper-jeplo.md) 切入，检查接口契约和感知退化鲁棒性，而非孤立对比单点准确率。
+- **开源状态分层落地：** 12 篇中 5 篇核心代码已开源、1 篇部分开源、6 篇尚待发布；落地选型优先采用已开源仓库，待发布项目先参考其架构设计并跟踪后续代码发布。
+
+## 局限与边界
+
+- **索引定位与汇总性质：** 本地图基于 2026-09-16 公众号盘点按专题重新编排，各论文具体性能指标（如 DIDO 在 LIBERO/RoboTwin 成功率等）的复现与严谨实验条件需以各自实体页与原始论文为准。
 
 ## 关联页面
 

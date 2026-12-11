@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, rl, state-estimation, locomotion, quadruped, sim2real, kaist]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-11
 arxiv: "2202.05481"
 related:
   - ./paper-raibo2-marathon-energy-efficient-quadruped.md
@@ -15,6 +15,7 @@ related:
 sources:
   - ../../sources/papers/concurrent_policy_estimator_locomotion_arxiv_2202_05481.md
   - ../../sources/papers/privileged_training.md
+original: ../../sources/papers/concurrent_policy_estimator_locomotion_arxiv_2202_05481.md
 summary: "Ji et al. arXiv:2202.05481：策略与状态估计网络并发训练；估计基座速度/足高/接触等并迁移真机多样地形。"
 ---
 

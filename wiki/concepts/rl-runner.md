@@ -2,7 +2,7 @@
 type: concept
 tags: [rl, training-loop, runner, on-policy, off-policy, imitation, distillation, marl, model-based]
 status: complete
-updated: 2026-12-06
+updated: 2026-12-11
 original:
   - ../../sources/personal/rl_runner_types.md
 related:

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, hkust, alibaba, nju, fudan, sfm, 3d-reconstruction, foundation-model, slam, pose-estimation, neural-rendering, bundle-adjustment]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-11
 arxiv: "2607.09225"
 venue: "arXiv 2026"
 related:
@@ -18,6 +18,7 @@ sources:
   - ../../sources/papers/glob3r_arxiv_2607_09225.md
   - ../../sources/sites/junyuandeng-glob3r-github-io.md
   - ../../sources/repos/glob3r.md
+original: ../../sources/papers/glob3r_arxiv_2607_09225.md
 summary: "Glob3R（HKUST×通义×NJU×Fudan，arXiv:2607.09225）：冻结 Pi3X + 稠密 warp 匹配头，滑窗 tracks → 运动平均 + BA 的全局 SfM；T&T/TUM/KITTI/ETH3D 优于前馈与近期流式基线；官方仓占位，推理代码待发布。"
 ---
 

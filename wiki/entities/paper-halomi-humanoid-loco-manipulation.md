@@ -16,7 +16,7 @@ tags:
   - teleoperation
   - shanghai-jiao-tong
 status: complete
-updated: 2026-12-10
+updated: 2026-12-11
 arxiv: "2606.18772"
 venue: "arXiv 2026"
 summary: "HALOMI（arXiv:2606.18772，上交/萨塞克斯/华理）从 UMI 式无机器人 egocentric 示范学习人形 loco-manipulation：Pika 双夹爪+头盔追踪头手轨迹，BFM-Zero 潜空间流形约束全身控制器跟踪稀疏世界系目标，ego-view 对齐与控制器感知参考适配缩小人–机鸿沟，π₀.₅ VLA 在 G1 主动颈平台上五项真机任务约 85% 成功率。"
@@ -130,7 +130,7 @@ flowchart TB
 ### 4）高层 VLA 与部署
 
 - 在处理后人数据上微调 **π₀.₅**；动作块为 FastUMI 式 **相对** 左/右手/头位姿 + 夹爪。
-- 异步 **30 Hz** 图像缓冲取最新同步帧；相对块锚定当前绝对位姿后转 **世界系笛卡尔目标** 送低层控制器。
+- 异步 **30 Hz** 图像缓冲取最近一次同步帧；相对块锚定当前绝对位姿后转 **世界系笛卡尔目标** 送低层控制器。
 
 ## 工程实践
 

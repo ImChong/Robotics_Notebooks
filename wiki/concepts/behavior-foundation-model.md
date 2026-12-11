@@ -2,7 +2,7 @@
 type: concept
 tags: [bfm, behavior-foundation-model, humanoid, whole-body-control, foundation-policy, pretraining, survey]
 status: complete
-updated: 2026-11-24
+updated: 2026-12-11
 related:
   - ./foundation-policy.md
   - ./whole-body-control.md

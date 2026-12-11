@@ -12,7 +12,7 @@ tags:
 - repo
 - vision-language-action
 status: complete
-updated: 2026-11-18
+updated: 2026-12-11
 arxiv: '2406.09246'
 code: https://github.com/openvla/openvla
 related:

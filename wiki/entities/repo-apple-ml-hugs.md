@@ -2,7 +2,7 @@
 type: entity
 status: complete
 project_id: repo-apple-ml-hugs
-updated: '2026-12-10'
+updated: 2026-12-11
 tags:
 - repo
 - github
@@ -88,7 +88,7 @@ sequenceDiagram
 
 - **系统与环境依赖**：README 标注在 Ubuntu 22.04.3 + CUDA 11.7 GPU 上测试，通过 `source scripts/conda_setup.sh` 配置环境，并需安装 `pytorch3d`、`smplx==0.1.28`、`open3d==0.18.0`、`libigl==2.5.0` 等包（需配合 `--recursive` 克隆子模块）。
 - **外部资产准备**：须手工注册下载 SMPL v1.1.0（放置于 `./data/smpl/SMPL_NEUTRAL.pkl` 与 `smpl_uv.obj`），可通过 `scripts/prepare_data_models.sh` 获取 NeuMan 数据与预训练权重，若需新动作驱动则还需下载 AMASS 子集（SFU 与 MPI_mosh）。
-- **常用运行命令**：联合训练可执行 `python main.py --cfg_file cfg_files/release/neuman/hugs_human_scene.yaml dataset.seq=lab`，离线评估可运行 `python scripts/evaluate.py -o <output_dir>` 读取 `config_train.yaml` 与最新人类/场景 checkpoint。
+- **常用运行命令**：联合训练可执行 `python main.py --cfg_file cfg_files/release/neuman/hugs_human_scene.yaml dataset.seq=lab`，离线评估可运行 `python scripts/evaluate.py -o <output_dir>` 读取 `config_train.yaml` 与末轮保存的人类/场景 checkpoint。
 
 ## 局限
 

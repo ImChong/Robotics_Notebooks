@@ -10,7 +10,7 @@ tags:
   - ros2
   - tactile-sensing
 status: complete
-updated: 2026-11-19
+updated: 2026-12-11
 code: https://github.com/Wonikrobotics-git/allegro_hand_ros2_v5
 original:
   - ../../sources/sites/wonik-allegro-hand-v5-manual.md

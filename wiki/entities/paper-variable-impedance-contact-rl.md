@@ -4,7 +4,7 @@ type: entity
 tags: [manipulation, reinforcement-learning, impedance, contact, sim2real, max-planck, nyu]
 status: complete
 summary: "RA-L：关节空间同时学习期望轨迹与可变阻抗参数，并加正则以改善接触敏感任务中的样本效率与真机迁移；为可变刚度腿足提供思想前史。"
-updated: 2026-11-07
+updated: 2026-12-11
 arxiv: "1907.07500"
 related:
   - ../entities/paper-variable-stiffness-locomotion-rl.md
@@ -15,11 +15,14 @@ related:
 sources:
   - ../../sources/papers/rl_pd_action_interface_locomotion.md
   - ../../sources/papers/learning_quiet_walking_aibo_arxiv_2502_10983.md
+original: ../../sources/papers/rl_pd_action_interface_locomotion.md
 ---
 
 # Learning Variable Impedance Control for Contact Sensitive Tasks
 
-**一句话定义**：在 **接触丰富** 的任务里，让 RL 策略输出 **关节空间期望轨迹 + 可变阻抗参数**，并用 **额外正则** 约束阻抗变化，使学习 **更快、更稳、更可迁移** 到真机（相对纯扭矩或纯位置策略）。
+## 一句话定义
+
+在 **接触丰富** 的任务里，让 RL 策略输出 **关节空间期望轨迹 + 可变阻抗参数**，并用 **额外正则** 约束阻抗变化，使学习 **更快、更稳、更可迁移** 到真机（相对纯扭矩或纯位置策略）。
 
 ## 英文缩写速查
 
@@ -61,6 +64,15 @@ flowchart TB
 ## 与 Kp / Kd 设置的关系
 
 - 当你把 **Kp/Kd 从常量改为可学习输出** 时，应同步设计 **阻抗正则与接触奖励**；否则易出现 **训练期刚度爆炸** 或 **真机无法执行的不连续刚度**。
+
+## 工程实践
+
+- 把 `Kp/Kd` 从常量改为策略输出时，须同步设计阻抗平滑正则与接触惩罚，并对动作缩放与观测归一化重新标定。
+- 面向真机部署前应在仿真中先检查刚度输出上下界与突变率，避免硬件低层力矩冲击。
+
+## 局限
+
+- 本页侧重方法接口归纳，定量曲线、接触任务指标与实机对比须回原文 `arXiv:1907.07500` 核对；若阻抗正则权重失衡，策略仍可能出现高频刚度抖动。
 
 ## 实验与评测
 

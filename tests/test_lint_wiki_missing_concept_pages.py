@@ -334,6 +334,22 @@ def test_atlas_entity_homonyms_do_not_mask_missing_mechanism(tmp_path, monkeypat
         "在 Unitree **A1** 上验证假设 **A1**，并用 `read` 命令读取 `a1`，同时配置 `solimp`。",
         "采用 `BSD-3-Clause` 许可，在 **ANYmal** 上测试 **Simple** 地形、`mixed` 模式并用 `bpy` 导出网格。",
         "编译 MJCF 为 `mjModel` 并通过 `viewer` 检查可视化模型。",
+        (
+            "从 **awesome-physical-ai** 与 **awesome-affordance-learning** 索引出发，"
+            "在 Isaac Lab 中用 `AppLauncher` 与 `ManagerBasedRLEnv` 启动仿真。"
+        ),
+        (
+            "ROS 1 `catkin` 工程通过 `roscpp` 订阅 `odom` 并发布 `Twist` 指令，"
+            "依赖 `opencv-python` 与 **mink** 求解，遵循 `GPLv3`（API 返回 `NOASSERTION`），"
+            "由 `Makefile` 触发 `build` 且模块归入 **Controller**。"
+        ),
+        (
+            "环境使用 `Gymnasium` / **RoboCasa** 与 `torch`、`onnxruntime`、`scipy`、`matplotlib`、`pandas`、`pygame`、`pybind11`、"
+            "`pytest`、`roslaunch`、`Dockerfile`、`CPU`（`BSD` 许可，详见 `README` 与 `source`），"
+            "运行 **Runner** / `AMPOnPolicyRunner` 在 **Go1** / **Go2** 上做 `localization` 与 `RGBD` 接入，经 `tf`、"
+            "`Encoder`、`datasets`、`simulator`、`launch`、`test`、`finish`、`sample`、`query`、`Tools`、`service`、"
+            "`xyzw`、`dt`、`floor`、`fps`、`delta` 与 `torch` 完成。"
+        ),
     ],
 )
 def test_existing_names_and_runtime_tokens_preserve_new_concept_signal(

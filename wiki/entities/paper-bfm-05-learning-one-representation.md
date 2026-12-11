@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, meta]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-11
 venue: "2021 · NeurIPS"
 code: https://github.com/ahmed-touati/controllable_agent
 summary: "FB 嵌入统一表示，面对不同 reward 推导策略；为 BFM「先学可迁移结构」打底。"
@@ -106,6 +106,14 @@ sequenceDiagram
     F-->>U: 对任意下游奖励函数直接求解线性投影 z_R 并零样本实例化策略
 ```
 上述时序依据 `ahmed-touati/controllable_agent` 官方仓库 `continuous_main.py` 与 `atari_main.py`。
+
+## 与其他工作的对比
+
+| 对比维度 | FB Representation（本文，NeurIPS 2021） | [Successor States #06](./paper-bfm-06-successor-states.md) | [FB-AW #03](./paper-bfm-03-fb-aw.md) | 单任务 RL / [DIAYN #30](./paper-bfm-30-diayn.md) |
+|---|---|---|---|---|
+| **数学与表示核心** | 用后继测度有限秩近似 $M \approx F^\top B$ 统一表达任意奖励策略 | 把未来状态分布本身立为可复用控制表示的理论底座 | 在 FB 框架内引入自回归特征与优势加权以细化潜空间可控性 | 单任务最大化特定奖励，或纯内在多样性探索（不带后继线性奖励推断） |
+| **推理与调用方式** | 给定任意奖励 $r$ 计算 $z=\mathbb{E}[B(s)r(s)]$、$Q=F^\top z$ 零样本出策略 | 目标状态 / 后继特征空间条件化 | 更细粒度的潜空间 prompt 与优势筛选 | 需为新奖励重新优化策略或下游另训技能选择器 |
+| **定位边界** | BFM「先学可迁移结构」路线奠基工作（含连续控制与 Atari 验证） | 侧重目标条件价值与未来状态分布理论奠基 | 面向连续控制细粒度精确控制 | 不直接提供可跨奖励组合的统一 BFM 潜空间 |
 
 ## 关联页面
 

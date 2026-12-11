@@ -2,7 +2,7 @@
 type: method
 tags: [character-animation, table-tennis, hierarchical-rl, ase, vr, multi-agent, mode-collapse]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-11
 arxiv: "2407.16210"
 original: ../../sources/papers/table_tennis_strategy_skill_arxiv_2407_16210.md
 related:

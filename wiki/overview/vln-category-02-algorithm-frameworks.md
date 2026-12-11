@@ -2,7 +2,7 @@
 type: overview
 tags: [vln, navigation, algorithms, transformer, vlm, category-hub, survey]
 status: complete
-updated: 2026-11-04
+updated: 2026-12-11
 summary: "VLN 10 篇盘点 · 02 算法框架（7 篇）— 预训练对齐、历史记忆、拓扑规划、数据扩展与 VLM 端到端如何演进？"
 related:
   - ./vln-10-papers-technology-map.md
@@ -19,11 +19,16 @@ related:
 sources:
   - ../../sources/blogs/wechat_shenlan_vln_10_papers_survey.md
   - ../../sources/papers/vln_10_papers_catalog.md
+original: ../../sources/blogs/wechat_shenlan_vln_10_papers_survey.md
 ---
 
 # VLN 分类 02：算法框架
 
 > **分类页**：对应 [深蓝具身智能 · VLN 10 项代表性研究](https://mp.weixin.qq.com/s/2_dYaN6IeWn_vvS_jmGqRQ) 的 **02 算法框架** 分组；总地图见 [VLN 10 篇技术地图](./vln-10-papers-technology-map.md)。
+
+## 一句话定义
+
+**归纳 VLN 算法模型从零训练到「跨模态预训练、历史记忆编码、拓扑图规划、大规模数据扩增以及视频流 VLM 端到端决策」的 7 篇代表框架脉络。**
 
 ## 英文缩写速查
 
@@ -33,7 +38,11 @@ sources:
 | VLM | Vision-Language Model | 视觉-语言多模态大模型，NaVid 等路线的骨干 |
 | VLN-CE | VLN in Continuous Environments | 连续动作空间下的 VLN 设定与 benchmark 族 |
 
-## 核心问题
+## 为什么重要
+
+- **逐步剥离显式辅助信号（「减负」主线）：** 早期方法依赖全景节点拓扑、深度图与里程计，而从 DUET/ETPNav 到 NaVid 的演进逐步去掉显式地图与深度里程计依赖，走向仅靠单目 RGB 视频流的端到端决策。
+
+## 核心原理与算法演进
 
 **VLN 模型如何从「从头训练」走向「预训练 + 记忆 + 规划 + 扩数据 + VLM」？** 本组 7 篇覆盖预训练范式（PREVALENT）、循环/完整历史建模（VLN↻BERT、HAMT）、双尺度拓扑规划（DUET、ETPNav）、大规模数据生成（ScaleVLN）与视频流 VLM 端到端（NaVid）。
 
@@ -80,6 +89,14 @@ flowchart LR
     P3 --> P4["4. 数据扩展: ScaleVLN (HM3D/Gibson 490 万对)"]
     P4 --> P5["5. VLM 融合: NaVid (视频流 + Vicuna-7B 端到端)"]
 ```
+
+## 工程实践
+
+- **按设定选取基线：** 离散全景拓扑设定下通常以 HAMT / DUET 为基线；连续环境 VLN-CE 下 ETPNav 与 ScaleVLN 是常见起点；若强调零地图纯 RGB 泛化，优先评估 [NaVid](../entities/paper-vln-10-navid.md)（并注意区分 RSS 2025 的 Uni-NaVid 复现栈）。
+
+## 局限与风险
+
+- **仿真依赖与泛化挑战：** 多数传统框架在 Matterport3D/Habitat 域内刷高，对真机动态场景、长程时序记忆与 VLM 推理延迟仍面临显著瓶颈。
 
 ## 关联页面
 

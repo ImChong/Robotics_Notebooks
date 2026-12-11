@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, meta]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-11
 arxiv: "2410.03441"
 venue: "2024 · ICLR"
 code: https://github.com/GuyTevet/CLoSD
@@ -115,6 +115,14 @@ sequenceDiagram
     E-->>D: 以新物理状态作为历史上下文触发下一轮重规划
 ```
 上述时序依据 `GuyTevet/CLoSD` 仓库 `closd/run.py`、`closd/learning/im_amp.py` 与 `amp_agent.py`。
+
+## 与其他工作的对比
+
+| 对比维度 | CloSD（本文，arXiv:2410.03441） | [UniPhys #40](./paper-bfm-40-uniphys.md) | [TokenHSI #38](./paper-bfm-38-tokenhsi.md) | 开环运动学扩散生成 |
+|---|---|---|---|---|
+| **生成与物理耦合** | **扩散规划器 + 物理仿真闭环跟踪**（生成动作须经仿真物理校验并闭环校正） | 将 planner 与 controller 收进同一个扩散框架协同 | 单一 Transformer 策略 + AMP 判别器直接输出 PD 目标 | 仅在运动学空间生成参考，易穿模或动力学不可行 |
+| **分层接口** | 上层扩散持续按当前物理状态重规划目标，底层 tracker 执行物理控制 | 模糊上层规划与底层控制的硬切分边界 | 任务 token 条件化，长程靠 FSM 调度 | 无物理状态反馈回路 |
+| **瓶颈来源** | 闭环完成度仍强依赖底层物理跟踪器的抗扰鲁棒性 | 对扩散引导采样稳定性要求高 | 依赖多任务 token 覆盖与适配器质量 | 无法在仿真/真机中直接保证物理可行性 |
 
 ## 关联页面
 

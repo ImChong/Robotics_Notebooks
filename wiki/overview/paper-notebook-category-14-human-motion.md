@@ -2,7 +2,7 @@
 type: overview
 tags: [humanoid-paper-notebooks, paper-index, overview]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-11
 related:
   - ./humanoid-paper-notebooks-index.md
   - ../../roadmap/depth-motion-generation.md

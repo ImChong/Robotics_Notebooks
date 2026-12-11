@@ -11,7 +11,7 @@ tags:
   - sysu
   - beihang
 status: complete
-updated: 2026-09-27
+updated: 2026-12-11
 arxiv: "2609.20377"
 related:
   - ../concepts/world-action-models.md
@@ -23,6 +23,7 @@ sources:
   - ../../sources/papers/mm_future_arxiv_2609_20377.md
   - ../../sources/repos/navsim.md
   - ../../sources/sites/argoverse-user-guide.md
+original: ../../sources/papers/mm_future_arxiv_2609_20377.md
 summary: "MM-Future（arXiv:2609.20377，NIO/USTC/中大/北航等）：多模态联合驾驶 WAM——多组场景–轨迹假设双向共演化 + MM-Tokens + 配对未来打分；NAVSIM 94.0 PDMS / 91.5 EPDMS；代码待发布。"
 ---
 
@@ -98,6 +99,11 @@ flowchart TB
 ## 源码运行时序图
 
 **不适用（待发布）** — 截至 2026-09-27 arXiv 未提供可运行官方代码；公开后应对齐：**MM-Encoder → M 路 flow 积分 → scorer argmax** 与 NAVSIM metric 脚本。
+
+## 工程实践
+
+- **输入与推理边界：** 严格因果推理仅消费当前/历史相机与状态 `(I^h, ego, command)`，不得在部署时读取未来图像；多视角输入（四相机 336×560，2 s 历史 @ 2 Hz）与多模态 rollout 需在端到端时延预算下评估 M 路并行 batch 开销。
+- **训练对齐：** 复用 NAVSIM 伪仿真评分器训练 proposal scorer 时须保留 stop-gradient 隔离，避免反向梯度扭曲联合生成的未来场景 token。
 
 ## 实验与评测
 

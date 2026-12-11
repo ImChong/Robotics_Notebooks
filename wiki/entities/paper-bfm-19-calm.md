@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, nvidia]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-11
 venue: "2024 · SIGGRAPH"
 code: https://github.com/NVlabs/CALM
 summary: "可指挥 latent skill；BFM 前史：技能空间先于大基座。"
@@ -110,6 +110,14 @@ sequenceDiagram
     H-->>U: 输出测试滚动轨迹与成功率日志
 ```
 上述时序依据 `NVlabs/CALM` 仓库 `calm/run.py`、`calm/learning/calm_agent.py` 与 `hrl_conditioned_agent.py`。
+
+## 与其他工作的对比
+
+| 对比维度 | CALM（本文，SIGGRAPH 2024） | [ASE](../methods/ase.md)（对抗技能嵌入） | [AMP](./paper-amp-survey-01-amp.md)（单一判别器） | [BFM-Zero](./paper-bfm-zero.md) / [MetaMotivo #02](./paper-bfm-02-metamotivo.md) |
+|---|---|---|---|---|
+| **技能空间构造** | 条件化动作编码器把 MoCap 压为连续 latent skill 空间，并可由高层 HRL 策略直接指挥 | 无监督发现多样性技能嵌入，但缺乏显式动作序列语义对齐 | 学习状态转移分布匹配，无显式可检索潜技能接口 | 用 FB-CPR 结合大规模人类数据学统一零样本可调用行为基座 |
+| **历史定位** | BFM 前史的关键桥梁：验证连续 latent skill 空间可作为上层接口 | 技能发现先驱，侧重多技能复用 | 经典风格正则底座，不支持条件检索特定技能 | 把技能空间扩展到大规模零样本与人形真机部署 |
+| **代码入口** | `NVlabs/CALM`（含 `calm_agent.py` 与 `hrl_conditioned_agent.py`） | 经典 ASE/IsaacGym 栈 | 多框架标准化模块 | 面向人形与全身控制的新一代基座 |
 
 ## 关联页面
 
