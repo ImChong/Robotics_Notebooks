@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+## [2026-12-11] structural | docs/style.css & docs/company-roadmaps.json — 修复公司技术路线图高亮节点压住左侧标签列并更新英伟达 2026 年 4 月后七条主线 25 个节点
+
 ## [2026-12-11] ingest | 批 13B：补齐剩余 564 个 paper-sa 实体源码运行时序图并核验原文通读与阅读骨架健康度
 
 ## [2026-12-11] ingest | 批 13A：补齐非 paper-sa 剩余 377 个实体源码运行时序图小节并修复 468 节点及一跳阅读骨架与已核验原文通读状态
