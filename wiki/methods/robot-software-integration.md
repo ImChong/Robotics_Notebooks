@@ -2,8 +2,8 @@
 type: method
 tags: [robotics, software, integration]
 status: complete
-updated: 2026-12-07
-summary: "将传感、通信、控制和应用模块连接为可运行、可诊断的机器人软件系统。"
+updated: 2026-12-11
+summary: "把传感器、控制器和应用接起来，让问题能沿数据链路定位，让故障有明确的处理方式。"
 sources:
   - ../../sources/repos/awesome-agentic-robots-survey-index.md
   - ../../sources/sites/platform-method-robot-software-integration.md
@@ -19,58 +19,75 @@ related:
 
 ## 一句话定义
 
-将传感、通信、控制和应用模块连接为可运行、可诊断的机器人软件系统。
+把传感器、控制器和应用接起来，并提前说清楚两件事：**数据怎样才算可用，数据不可用时机器人该怎么办。**
 
-## 英文缩写速查
-
-| 缩写 | 英文全称 | 说明 |
-|---|---|---|
-| ROS | Robot Operating System | 机器人组件与通信生态 |
-| DDS | Data Distribution Service | 常见 ROS 2 数据分发中间件规范 |
-| QoS | Quality of Service | 通信可靠性、历史及持久性等策略 |
-| HIL | Hardware-in-the-Loop | 真实设备参与闭环联调 |
+比如，雷达话题已经出现，导航却没有更新。先确认导航节点收到消息，再查消息的采集时间、坐标系和对应的变换。**话题可见，只说明发现了接口，不代表下游能用这些数据。**
 
 ## 为什么重要
 
-能看到 ROS 图不代表订阅兼容，也不能保证程序在正确坐标或时间域消费数据。先写清接口和故障契约，再拼接节点。
+联调最容易卡在两个模块的交界处。驱动正常发布，订阅端却可能因为通信配置不兼容而收不到；也可能收到了，但数据过期，或找不到采集时刻的坐标变换。先按「**收没收到 → 内容对不对 → 还来不来得及**」排查，比先重启整套系统更容易定位。
+
+## 英文缩写速查
+
+| 缩写 | 英文全称 | 在这里指什么 |
+|---|---|---|
+| ROS | Robot Operating System | 组织机器人软件组件及其通信的生态 |
+| DDS | Data Distribution Service | ROS 2 常用的数据分发中间件规范 |
+| QoS | Quality of Service | 交付可靠性、缓存历史等通信策略 |
+| TF | Transform（ROS 2 的实现为 tf2） | 按时间查询坐标系之间的变换 |
+| HIL | Hardware-in-the-Loop | 把真实硬件接入测试回路 |
 
 ## 主要技术路线（核心机制）
 
-ROS 2 QoS 设计使用请求/提供模型匹配通信端点。历史深度、可靠性和持久性分别影响缓存、重传及晚加入订阅；偏好新鲜样本的感知流通常不能照搬另一条控制流的配置。
+### 先写清接口，再连节点
+
+为每条话题、服务或动作接口记录：**谁发谁收、消息类型、单位、坐标系、时钟来源和允许延迟**。时间戳要写清是采集时刻还是接收时刻；还要约定超期、断连、重启后怎样处理。控制端不能只凭消息收到就继续执行。
+
+### 按数据的用途选 QoS
+
+ROS 2 按「发布端提供、订阅端请求」匹配 QoS。例如，只提供 `best_effort` 的发布端，不能满足要求 `reliable` 的订阅端，即使话题名称和类型都相同。反过来，提供 `reliable` 的发布端可以满足 `best_effort` 的请求，前提是其他策略也兼容。
+
+- **可靠性**决定是否尝试补传。像点云这种更看重最新帧的数据，可以评估 `best_effort`；不要直接套到控制流。
+- **历史和队列深度**决定保留多少条。使用 `keep_last` 时才用深度指定保留条数；增大队列前先确认消费端不会处理一串陈旧样本。
+- **持久性**关系到晚启动的订阅端能否收到保留样本。双方采用兼容的 `transient_local` 策略时可获取保留样本；这不适合作为重放旧控制命令的理由。
 
 ```mermaid
-flowchart LR
-    N0["定义消息时间与坐标契约"]
-    N1["接入驱动和中间件"]
-    N2["核对 QoS 与启动依赖"]
-    N3["离线和仿真回归"]
-    N4["硬件联调与故障验收"]
-    N0 --> N1 --> N2 --> N3 --> N4
+flowchart TD
+    A["定义时间、坐标和超期规则"] --> B["接入驱动并检查通信匹配"]
+    B --> C["回放：核对数据和坐标变换"]
+    C --> D["仿真：测试启动与重启"]
+    D --> E["硬件联调：验证故障处理"]
 ```
-
-## 源码运行时序图
-
-**不适用**。本页讨论机器人软件集成的接口和诊断边界，README 只汇编相关案例链接，未提供可启动的统一集成运行时。
-
-> 核对依据（2026-12-07，静态阅读）：[`chonghanqin/Awesome-Agentic-Robots@6a4038a3`](https://github.com/chonghanqin/Awesome-Agentic-Robots/tree/6a4038a38d19e9b5331b9d5e62a4360866db8c8c) 的 [`README.md`](https://github.com/chonghanqin/Awesome-Agentic-Robots/blob/6a4038a38d19e9b5331b9d5e62a4360866db8c8c/README.md)。
 
 ## 工程实践
 
-建立话题/服务/动作接口表，记录消息、时间基准、单位、坐标和超期策略。离线回放检查对应时刻的 TF 与 QoS 匹配，随后在仿真测试启动次序、节点重启。接真机后独立测试断连、反馈过期、慢消费者和安全降级。
+### 用现象决定先查哪里
 
-当真机仍偶发超期时，用 [Perfetto 系统追踪](../entities/perfetto.md) 在非硬实时边界记录接收、推理、入队的时间，并与线程调度对照，区分业务耗时与唤醒后的排队等待。
+- **看得到话题，节点却收不到：** 用 `ros2 topic info -v <topic>` 看端点，再核对消息类型及发布、订阅两端的 QoS。
+- **收到数据，定位或导航却不更新：** 检查单位、`frame_id` 和时钟是否一致，再查采集时刻能否查到所需 TF。
+- **偶尔超期，日志看不出哪里慢：** 分开记录接收、推理和入队时刻；用 [Perfetto 系统追踪](../entities/perfetto.md) 对照非硬实时边界的线程调度，区分处理慢和排队久。
+
+### 分三步验收
+
+1. **离线回放：** 用已知数据验证单位、时间戳和 TF；通信不通时独立检查端点是否匹配。
+2. **仿真联调：** 改变节点启动顺序，重启发布端或订阅端，确认依赖未就绪时系统能等待，恢复后能重新建立连接。
+3. **硬件联调：** 处理断连、反馈超期和消费变慢等情况。在安全测试条件下验证系统按约定降级；确认恢复连接不会让旧命令重新生效。
+
+## 源码运行时序图
+
+本页是集成方法，不对应一套统一的可运行源码。流程图是联调顺序，不是源码调用顺序。相关索引的 [README（固定版本 `6a4038a3`）](https://github.com/chonghanqin/Awesome-Agentic-Robots/blob/6a4038a38d19e9b5331b9d5e62a4360866db8c8c/README.md) 只汇编案例链接。
 
 ## 局限与风险
 
-可靠消息不承诺硬实时，也不应让过期命令重新有效。ROS 2 是示例；换用其他中间件仍需要同样的时间和失效契约。
+**可靠送达不等于按时送达。** 即使启用了可靠传输，控制端仍要检查消息是否过期。换用非 ROS 2 的中间件，端点配置会变，但时间、坐标与故障处理规则仍要明确。
 
 ## 关联页面
-- [Multica](../entities/multica.md)：为研发仓库分派并审计编码任务的工作台，独立于机器人通信和真机控制层。
-- [RoboOH 2.0](../entities/robooh.md)：开源鸿蒙的参考发行版，区分本体运行时、模型推理、中间件与板级适配。
 
-- [ROS 2 基础](../concepts/ros2-basics.md)
-- [机器人控制架构](robot-control-architecture.md)
-- [机器人传感器集成](robot-sensor-integration.md)
+- [ROS 2 基础](../concepts/ros2-basics.md)：了解节点、话题和服务。
+- [机器人控制架构](robot-control-architecture.md)：明确控制链路各层的职责与时间要求。
+- [机器人传感器集成](robot-sensor-integration.md)：排查时钟、外参和测量数据。
+- [RoboOH 2.0](../entities/robooh.md)：了解开源鸿蒙里的本体运行时、模型推理、中间件与板级适配。
+- [Multica](../entities/multica.md)：用于分派和审计研发任务，与机器人通信和控制运行时分开。
 
 ## 参考来源
 
@@ -78,4 +95,5 @@ flowchart LR
 
 ## 推荐继续阅读
 
+- [ROS 2 官方文档：QoS 策略及兼容性](https://docs.ros.org/en/rolling/Concepts/Intermediate/About-Quality-of-Service-Settings.html)
 - [ROS 2 QoS 官方设计说明](https://design.ros2.org/articles/qos)
