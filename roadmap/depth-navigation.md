@@ -160,6 +160,9 @@ flowchart LR
 - 把学习型局部策略接到 Stage 2 的全局规划下，跑长距离混合任务
 
 ### 推荐读什么
+
+- [MatNWM](../wiki/entities/paper-matnwm.md) — 对比密采样生成与少步候选打分，先在离线轨迹上看排序稳定性；不当成闭环导航成绩。
+
 - [On Evaluation of Embodied Navigation Agents](../wiki/entities/paper-rcl-1807-06757-on-evaluation-of-embodied-navigation-agents.md) — 明确 PointGoal 等目标规格、测地距离和 SPL 的报告口径。
 - [分层四足导航栈](../wiki/concepts/hierarchical-quadruped-navigation-stack.md) 与 [HiPAN](../wiki/methods/hipan.md)
 - [NoMaD](../wiki/entities/paper-notebook-nomad-goal-masked-diffusion-policies-for-navigat.md)、[NavDP](../wiki/entities/paper-notebook-navdp-learning-sim-to-real-navigation-diffusion.md) 与 [OccPlanner](../wiki/entities/paper-occplanner-2608-14160.md) — 从目标条件扩散策略到占据条件 PixelGoal 规划
