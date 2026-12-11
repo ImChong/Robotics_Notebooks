@@ -2,7 +2,7 @@
 type: method
 tags: [robotics, sensors, integration]
 status: complete
-updated: 2026-12-01
+updated: 2026-12-12
 summary: "将相机、激光雷达、触觉等传感器数据接入机器人系统并核对时间与坐标。"
 sources:
   - ../../sources/blogs/wechat_realxiaoze_robot_simulation_stack_2026-09-20.md
@@ -13,6 +13,7 @@ related:
   - ../concepts/sensor-fusion.md
   - ../concepts/state-estimation.md
   - robot-software-integration.md
+  - ../entities/world-monitor.md
 ---
 
 # Robot Sensor Interface and Integration · 机器人传感器接口与集成
@@ -56,6 +57,8 @@ flowchart LR
 不能将相机 optical frame 套到全部传感器。同步与标定无法消除硬件噪声、非固定安装或不可观测偏置，应按实际环境检验。
 
 ## 关联页面
+
+- [World Monitor](../entities/world-monitor.md)：以公开地震图层为例，比较观测时间、快照新鲜度和界面刷新时间。
 
 - [Agent Home Robot Hub](../entities/agent-home-robot-hub.md)：用记录契约、传感元数据与入库前审计验证接入完整性。
 - [USB-LiDAR-VL53L9](../entities/usb-lidar-vl53l9.md)：以面阵 ToF 模块检查 USB 数据链和点云投影。
