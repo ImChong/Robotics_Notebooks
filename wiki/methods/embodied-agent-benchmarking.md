@@ -2,7 +2,7 @@
 type: method
 tags: [robotics, evaluation, benchmark]
 status: complete
-updated: 2026-12-01
+updated: 2026-12-11
 summary: "固定任务与预算做可复现回归，或用配对盲测比较开放式真机表现；两类评测分别报告成功、进度与失效。"
 sources:
   - ../../sources/papers/roboarena_arxiv_2506_18123.md
@@ -83,6 +83,8 @@ RoboArena 的实证覆盖单一 DROID 类配置及其策略池；不能直接推
 - [RoboChallenge Zero](../entities/paper-robochallenge-zero.md)：报告版本、真机成功、部分进度与执行代价。
 
 ## 关联页面
+
+- [Embodied Olympics](../entities/paper-embodied-olympics.md)：正式赛果与固定对手复赛分开，防止把对手退步算成自己的更新收益。
 
 - [具身 AI 高效可信执行综述](../entities/paper-efficient-trustworthy-embodied-execution.md)：比较相同保障约束下的时延、资源和完整任务结果，不把单算子加速当作吞吐提升。
 
