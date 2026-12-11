@@ -1,11 +1,12 @@
 ---
 type: entity
-tags: [tooling, software-engineering, api-testing, regression-testing]
+tags: [repo, tooling, software-engineering, api-testing, regression-testing]
 status: complete
 updated: 2026-12-11
 project_id: keploy
 project: https://keploy.io/
 code: https://github.com/keploy/keploy
+repository_owner: keploy
 summary: "Keploy 把应用收到的请求及响应保存成回归用例，把数据库和外部服务调用保存成替身，再在新版本上重放并比对响应。"
 sources:
   - ../../sources/repos/keploy.md
