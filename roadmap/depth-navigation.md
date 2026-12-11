@@ -273,6 +273,9 @@ flowchart LR
 **方向 E：户外社会与交通情境导航**
 - [MOSU2：可检索局部地图 + 按需两阶段 VLM 导航](../wiki/entities/paper-mosu2.md) — GPS 子目标、LiDAR+SAM3 物理可通行候选先筛选，再查询车辆/行人位置速度处理路口、礼让和临时施工；与 Stage 4 按语言指令导航的 VLN 区分，注意 3.83 s 平均云端决策延迟。
 
+**方向 F：辅助导航与语音解释**
+- [Go2 导盲语音解释](../wiki/entities/paper-navigation-explainability-assistive-robots.md) — 区分规划、实际执行与播报；12 人走廊实验测主观信任和满意度，不能作为导盲安全证据。
+
 ---
 
 ## 快速入口汇总

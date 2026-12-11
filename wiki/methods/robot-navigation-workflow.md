@@ -82,6 +82,8 @@ flowchart LR
 - [机器人状态估计](robot-state-estimation-workflow.md)
 - [导航与 SLAM 技术栈](../overview/navigation-slam-autonomy-stack.md)
 
+- [Go2 导盲语音解释](../entities/paper-navigation-explainability-assistive-robots.md)：从障碍物和 Nav2 前瞻路点生成语音；把播报与实际执行的一致性同路径跟随分开验证。
+
 ## 参考来源
 
 - [方法一手资料与核对范围](../../sources/sites/methods-primary-robot-navigation-workflow-2026-11-26.md)
