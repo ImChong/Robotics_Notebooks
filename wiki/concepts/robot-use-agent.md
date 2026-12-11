@@ -84,6 +84,8 @@ flowchart LR
 
 ## 关联页面
 
+- [PyRUA-Coder 1.0](../entities/paper-pyrua-coder.md)：用带行间语义注释的 Python 闭环执行；区分模型轮次与真机整任务耗时。
+
 - [Robot Agent Harness](../methods/robot-agent-harness.md) · [LLM 机器人控制接口](./llm-robotics-control-interfaces.md)
 - [VLA](../methods/vla.md) · [具身智能体评测](../methods/embodied-agent-benchmarking.md)
 - [Agentic Robotics 纵深](../../roadmap/depth-agentic-robotics.md)

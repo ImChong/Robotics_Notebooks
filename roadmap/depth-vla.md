@@ -177,6 +177,8 @@ flowchart LR
 
 ### 推荐读什么
 
+- [MiDiVLA](../wiki/entities/paper-midivla.md) — 多尺度潜动作学习，最粗层监督策略预训练；与机器人动作微调分开。
+
 - [SuGA](../wiki/entities/paper-suga.md) — 多任务后训练先定位哪类去噪阶段、哪些模块冲突，再决定采样和梯度路由。
 
 - [WAX](../wiki/entities/paper-wax.md) — 共享末端动作空间并分本体适配，核对跨本体评测划分。
@@ -225,6 +227,9 @@ flowchart LR
 - 用行为树把 2–3 个 VLA 技能串成一个长时程任务，观察失败恢复逻辑
 
 ### 推荐读什么
+
+- [PyRUA-Coder 1.0](../wiki/entities/paper-pyrua-coder.md) — 可执行代码承载动作，注释保留任务上下文；区分单轮生成与闭环耗时。
+- [MobileRUA](../wiki/entities/paper-mobilerua.md) — 用两级动作原语与地图运行移动操作；对照两套仿真协议和模型等待预算。
 
 - [具身 AI 高效可信执行综述](../wiki/entities/paper-efficient-trustworthy-embodied-execution.md) — 以动作片段交接为单位，统一测量推理、核验、共享资源与恢复后的任务节拍；同样的保障要求下再比较调度策略。
 

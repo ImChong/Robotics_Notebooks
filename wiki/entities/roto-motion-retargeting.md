@@ -5,7 +5,7 @@ code: https://github.com/qiayuanl/roto
 institutions: [independent-maintainer]
 tags: [motion-retargeting, trajectory-optimization, humanoid]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-11
 summary: "将同一段动作的全部帧放进一个稀疏序列二次规划，同时约束姿态、地面和相邻帧速度。"
 original: ../../sources/repos/roto-motion-retargeting.md
 sources:
@@ -40,9 +40,9 @@ related:
 
 ## 核心原理与验证
 
-- 当前内置 Unitree G1 29 DoF 和智元 A3 Ultra T3.0；SOMA BVH 或 PARC 需要与本体配套的目标绑定资产，不是任意动作文件直接可用。
-- 求解器按整段联合考察跟踪目标和关节、速度、固定肌腱、地面约束，与 FRDV 逐帧热启动是不同工程取舍。
-- solve_clip 构建问题并求解，再计算 clip_qa，原子导出 qpos、fps、关节名及诊断。输出存在不代表无约束违例。
+- 内置 Unitree G1 29 自由度（球形手）与智元 A3 Ultra T3.0（闭拳）。SOMA BVH 依赖目标绑定与用户自备 BONES-SEED 生成的 SOMA 骨架；PARC 使用独立绑定和地形，不需要 SOMA 骨架。
+- 整段轨迹联合优化。关节范围、限位固定肌腱、铰链速度和地面是硬约束；自碰撞和接触稳定采用代价，不保证零穿透或零滑移。可行性仍要看求解器容差与残差。
+- 输出为 30 Hz 的 NPZ，含根位置、wxyz 根四元数、铰链角、关节顺序、退出原因和质量记录；这是跟踪策略的参考轨迹，不是真机控制命令。
 
 ```mermaid
 flowchart LR
@@ -57,14 +57,24 @@ flowchart LR
 
 ```mermaid
 sequenceDiagram
-    participant C as roto CLI
-    participant P as solve_clip
-    participant S as SQP solver
-    participant Q as QA 与 NPZ
-    C->>P: 读取 clip 和 robot
-    P->>S: build_problem 后求解
-    S->>P: 返回全序列 qpos 与诊断
-    P->>Q: 计算 clip_qa 并写入文件
+    autonumber
+    participant C as roto.cli.main
+    participant R as SOMA or PARC reader
+    participant P as retarget.clip.solve_clip
+    participant S as retarget.solver
+    participant Q as ocp HPIPM
+    C->>R: 载入动作和机器人绑定
+    R-->>C: 返回 Clip
+    C->>P: 调用 solve_clip
+    P->>S: build_problem 后调用 solve
+    loop 全片段 SQP
+        S->>Q: solve_step 求解二次子问题
+        Q-->>S: 返回候选增量
+        S->>S: 可行性线搜索
+    end
+    S-->>P: 返回 qpos 和诊断
+    P->>P: clip_qa 后原子写入 NPZ
+    P-->>C: 返回摘要记录
 ```
 
 ## 结论
@@ -75,9 +85,11 @@ sequenceDiagram
 
 对同一目标先测一小批简单和困难动作，记录源 fps、关节名、碰撞距离、残差、耗时后再扩库；全片段离线成本单独计。
 
+无外部动作数据时可用官方合成算例 `uv run python examples/synthetic_source.py`。README 预期 G1 的 `qpos` 形状为 `(30, 36)`；这是合成目标算例，不是实机回放，本次未运行。
+
 ## 局限
 
-该求解器的运动学可行不保证闭环可行，使用其他本体前要配齐绑定和约束。
+该求解器的运动学可行不保证闭环可行，使用其他本体前要配齐绑定和约束。官方对照画廊挑选了能暴露具体缺陷的片段；各工具用自身模型求解，统一在 roto 模型上测量。示例不能推广为全库或真机排名。
 
 ## 关联页面
 
