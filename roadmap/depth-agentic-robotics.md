@@ -160,6 +160,7 @@ flowchart LR
 - [Harness VLA：记忆引导的冻结 VLA 原语编排](../wiki/entities/paper-harness-vla.md) — 冻结 VLA 作 `vla_act` 接触原语，蒸馏 Task/Global Memory 并在扰动场景下语义/空间重绑定，已开源 `RLinf/RPent`。
 - [RoboHarness：异构策略边界感知路由与交接](../wiki/entities/paper-robo-harness.md) — 将 VLA/RL/TAMP 封装为技能，通过辅助技能与 Memory Bridge 稳定交接，在 LIBERO-LoHo 大幅领先单策略基线。
 - [MobileRUA](../wiki/entities/paper-mobilerua.md) — 同一多模态模型用在线空间提示和两级原语做家庭移动操作；对照公开仿真轨迹，分开量模型等待与控制频率。
+- [Unitree RobotSkills](../wiki/entities/unitree-robotskills.md) — 用已有的确定性程序技能做编排，不要求 VLA；核对如何将图像验收、控制接入与模型决策分开。
 - [Contact Harness：多模态 VLM 调度本地力控接触原语](../wiki/entities/paper-contact-harness.md) — 冻结 VLM 判断接触阶段，本地阻抗控制与力反馈执行短动作，兼顾语义判断与快环稳定性。
 - [X-Harness：机器人执行框架大规模受控设计研究](../wiki/entities/paper-x-harness.md) — 跨 8 个基准对比感知、动作与恢复框架设计，展示固定模型权重下仅演化闭环代码的增益与代价。
 - [Hi Robot：分层 VLA 的开放式指令与实时纠正](../wiki/entities/paper-hi-robot.md) — 高层 VLM 将开放指令与现场口头纠正拆解为低层 π₀ 可执行的短语言步骤。
