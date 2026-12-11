@@ -11,6 +11,8 @@ sources:
   - ../../sources/repos/worldaakit.md
 related:
   - ./paper-worldaa.md
+  - ../methods/embodied-agent-benchmarking.md
+  - ../methods/generative-world-models.md
   - ../concepts/world-action-models.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
 ---
@@ -87,6 +89,7 @@ sequenceDiagram
 
 ## 关联页面
 
+- [具身智能体评测](../methods/embodied-agent-benchmarking.md) · [生成式世界模型](../methods/generative-world-models.md)
 - [WorldAA](./paper-worldaa.md) · [世界动作模型](../concepts/world-action-models.md) · [具身基准选型](../queries/embodied-eval-benchmark-selection-loop.md)
 
 - [纵深路线](../../roadmap/depth-embodied-eval.md)

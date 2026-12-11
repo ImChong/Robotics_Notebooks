@@ -12,6 +12,8 @@ sources:
   - ../../sources/papers/worldaa_arxiv_2612_13258.md
 related:
   - ./worldaakit.md
+  - ../methods/embodied-agent-benchmarking.md
+  - ../methods/generative-world-models.md
   - ../concepts/world-action-models.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
 ---
@@ -68,6 +70,10 @@ flowchart LR
 
 附录 E 中四类各占 25%，类内权重参考引文与时间，不等于部署需求。原表涉及子集、引用的外部结果及不同评审配置。复用原生仿真器不代表已与原榜成绩对齐（附录 F.4）。附录 G.4 的基准微调策略与零样本视觉语言模型使用不同接口与预算；LIBERO 部分模型可查询仿真深度，不能认为各模型共用训练和观测条件。未运行基准或复算榜单。
 
+## 对比与选型
+
+与仅评视频质量的单一榜单不同，WorldAA 还单列交互、动作与任务效用；如果要做模型头对头比较，应在共享基准和预算上重跑，不把覆盖差异读成能力差异。
+
 ## 结论
 
 适合定位某类任务的短板；报告时保留成功判据、指标分母、任务覆盖和真实运行条件，不以总分替代验收。
@@ -78,6 +84,7 @@ flowchart LR
 
 ## 关联页面
 
+- [具身智能体评测](../methods/embodied-agent-benchmarking.md) · [生成式世界模型](../methods/generative-world-models.md)
 - [WorldAAKit](./worldaakit.md) · [世界动作模型](../concepts/world-action-models.md) · [具身基准选型](../queries/embodied-eval-benchmark-selection-loop.md)
 
 - [纵深路线](../../roadmap/depth-embodied-eval.md)
