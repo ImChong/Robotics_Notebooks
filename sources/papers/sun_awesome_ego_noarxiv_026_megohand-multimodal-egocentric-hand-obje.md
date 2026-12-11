@@ -1,4 +1,6 @@
 # MEgoHand: Multimodal Egocentric Hand-Object Interaction Motion Generation
+- **核对范围：** 已下载并提取开放获取论文 PDF 全文（https://proceedings.neurips.cc/paper_files/paper/2025/file/469c396a192043e3d70c04bdb3e5a532-Paper-Conference.pdf，82023 字符），核对方法与开源状态。
+- **通读：** 已完成
 
 > 来源归档（sun254667 Awesome 策展索引级）
 

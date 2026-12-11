@@ -14,6 +14,8 @@ related:
   - ../methods/model-based-rl.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+original:
+  - ../../sources/papers/sun_awesome_wm_2504_13820_chexworld-exploring-image-world-modeling.md
 sources:
   - ../../sources/papers/sun_awesome_wm_2504_13820_chexworld-exploring-image-world-modeling.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
@@ -100,8 +102,29 @@ Explores image world modeling for radiograph representation learning.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
 
+- **源码核查（`LeapLabTHU/CheXWorld@0901027`）：** 仓内含 57 个源码/配置条目，关键入口为 `data_utils/world_model_transform.py`, `train_finetune.py`, `train_finetune_seg.py`。
+
+### 源码运行时序图
+
+已浅克隆并核查官方仓库 `LeapLabTHU/CheXWorld@0901027`（57 个源码/配置条目；入口文件：`data_utils/world_model_transform.py`, `train_finetune.py`, `train_finetune_seg.py`, `train_jepa.py`）。
+
+```mermaid
+sequenceDiagram
+    actor User as "User / CLI"
+    participant Entry as "train_finetune.py (validate, train_iter, main)"
+    participant Runner as "Model & Rollout Runtime"
+    participant Repo as "LeapLabTHU/CheXWorld Core"
+    User->>Entry: 启动执行（python train_finetune.py）
+    Entry->>Repo: 解析配置与构建数据集 / 模型实例
+    Entry->>Repo: 执行核心循环（模型前向 / 状态预测 / 优化）
+    Repo-->>User: 输出运行日志、权重检查点或评测结果
+```
+
+图依据：仓库 `LeapLabTHU/CheXWorld`（commit `0901027`）目录结构与入口脚本静态核对，未本地执行训练。
+
+## 常见误区与局限
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
 

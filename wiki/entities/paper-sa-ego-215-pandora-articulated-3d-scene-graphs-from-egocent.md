@@ -12,6 +12,8 @@ related:
   - ../methods/imitation-learning.md
   - ../tasks/manipulation.md
   - ../tasks/teleoperation.md
+original:
+  - ../../sources/papers/sun_awesome_ego_noarxiv_215_pandora-articulated-3d-scene-graphs-from.md
 sources:
   - ../../sources/papers/sun_awesome_ego_noarxiv_215_pandora-articulated-3d-scene-graphs-from.md
   - ../../sources/papers/sun_awesome_ego_catalog.md
@@ -120,6 +122,14 @@ flowchart LR
 
 - **对比实时 3D 场景图 SLAM（Hydra、Khronos）**：Hydra 面向静态环境；Khronos 仅追踪刚体物体质心短期/长期位移，面对柜门、抽屉等局部部件运动及随动内含物（Kitchen 动态物体 F1 仅 9.8%，Bedroom 仅 0.8%）几乎失效；Pandora 通过 `constrains` 边显式耦合父部件运动学，动态物体 F1 提升至 **95.7%**（Kitchen）与 **88.5%**（Bedroom）。
 - **对比基于双点云或视觉–语言先验的关节估计（Ditto、Articulate Anything）**：Ditto 依赖人工交互前后分割好的双点云（平移轴误差 10.82°）；Pandora 直接从自然第一视角视频与手部交互轨迹联合优化几何与运动学，旋转支点误差降至 0.004。相关研究见 [Awesome Egocentric Vision 技术地图](../overview/sun-awesome-ego-technology-map.md)。
+
+## 工程实践
+
+- **复现边界：** 本页作为策展清单索引节点，未独立公开可运行官方源码入口（见下方核查说明）；若官方后续发布可运行代码仓再补充入口分析。
+
+### 源码运行时序图
+
+**不适用**：该条目清单与可公开访问的论文信息均未提供可独立运行与核验的官方开源代码仓库入口。
 
 ## 常见误区或局限
 

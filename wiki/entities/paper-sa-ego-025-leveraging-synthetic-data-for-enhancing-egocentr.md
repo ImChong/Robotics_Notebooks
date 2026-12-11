@@ -12,6 +12,8 @@ related:
   - ../methods/imitation-learning.md
   - ../tasks/manipulation.md
   - ../tasks/teleoperation.md
+original:
+  - ../../sources/papers/sun_awesome_ego_noarxiv_025_leveraging-synthetic-data-for-enhancing.md
 sources:
   - ../../sources/papers/sun_awesome_ego_noarxiv_025_leveraging-synthetic-data-for-enhancing.md
   - ../../sources/papers/sun_awesome_ego_catalog.md
@@ -118,6 +120,14 @@ flowchart LR
 
 - **对比通用具身/第一视角仿真器（AI2-THOR、EgoGen、Aria Synthetic Environments）**：AI2-THOR 不渲染真实手部网格；EgoGen 与 ASE 侧重定位、建图或人体网格恢复，缺少手–物物理抓取状态与像素级 HOS 自动标注；HOI-Synth 是首个专为第一视角手–物交互域适应构建的大规模自动标注管线与基准。
 - **对比单领域工业合成数据（Leonardi et al. 2024）**：既有工业仿真仅针对单一固定实验室环境与工具；HOI-Synth 借助 HM3D、DexGraspNet 与无监督对齐策略覆盖日常厨房（VISOR）、跨源日常活动（EgoHOS）与工业维修（ENIGMA-51）。更多同组对比见 [Awesome Egocentric Vision 技术地图](../overview/sun-awesome-ego-technology-map.md)。
+
+## 工程实践
+
+- **复现边界：** 本页作为策展清单索引节点，未独立公开可运行官方源码入口（见下方核查说明）；若官方后续发布可运行代码仓再补充入口分析。
+
+### 源码运行时序图
+
+**不适用**：该条目清单与可公开访问的论文信息均未提供可独立运行与核验的官方开源代码仓库入口。
 
 ## 常见误区或局限
 

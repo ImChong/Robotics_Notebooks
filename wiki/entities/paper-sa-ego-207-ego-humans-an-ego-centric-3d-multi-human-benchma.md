@@ -13,6 +13,8 @@ related:
   - ../methods/imitation-learning.md
   - ../tasks/manipulation.md
   - ../tasks/teleoperation.md
+original:
+  - ../../sources/papers/sun_awesome_ego_noarxiv_207_ego-humans-an-ego-centric-3d-multi-human.md
 sources:
   - ../../sources/papers/sun_awesome_ego_noarxiv_207_ego-humans-an-ego-centric-3d-multi-human.md
   - ../../sources/papers/sun_awesome_ego_catalog.md
@@ -109,6 +111,14 @@ flowchart LR
 2. **立体灰度的广角视场（150°）直接减少身份跳变** — 引入 Aria 左右灰度相机后，IDs 从纯 RGB（110°）的 2,139 次大幅降至 741 次。
 3. **2D 姿态辅助监督决定跨场景泛化** — 去掉 COCO 2D 姿态解码器会使 IDF1 跌至 56.8%、IDs 反弹至 2,877，仅靠 3D 标注不足以稳健泛化。
 4. **半自动多视图建库需要多相机与时序约束** — 12 路辅助相机配合时序平滑可将网格 Chamfer 误差压到 5.8 cm，但仍存在野外便携性与精度之间的工程权衡。
+
+## 工程实践
+
+- **复现边界：** 本页作为策展清单索引节点，未独立公开可运行官方源码入口（见下方核查说明）；若官方后续发布可运行代码仓再补充入口分析。
+
+### 源码运行时序图
+
+**不适用**：该条目清单与可公开访问的论文信息均未提供可独立运行与核验的官方开源代码仓库入口。
 
 ## 常见误区或局限
 

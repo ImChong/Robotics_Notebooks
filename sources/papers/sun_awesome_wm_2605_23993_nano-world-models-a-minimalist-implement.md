@@ -1,4 +1,6 @@
 # Nano World Models: A Minimalist Implementation of Future Video Prediction
+- **核对范围：** 已提取并通读 arXiv:2605.23993 PDF 全文（`pdftotext`，57531 字符），结合清单条目核对方法结构与开源状态。
+- **通读：** 已完成
 
 > 来源归档（sun254667 Awesome 策展索引级）
 

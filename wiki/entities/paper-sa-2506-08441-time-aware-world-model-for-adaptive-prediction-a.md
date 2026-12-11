@@ -14,6 +14,8 @@ related:
   - ../methods/model-based-rl.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+original:
+  - ../../sources/papers/sun_awesome_wm_2506_08441_time-aware-world-model-for-adaptive-pred.md
 sources:
   - ../../sources/papers/sun_awesome_wm_2506_08441_time-aware-world-model-for-adaptive-pred.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
@@ -103,8 +105,31 @@ Time-aware world model for adaptive prediction and control.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
 
+- **源码核查（`anh-nn01/Time-Aware-World-Model@ffb61f8`）：** 仓内含 177 个源码/配置条目，关键入口为 `MTS3/bash/eval_mts3.sh`, `MTS3/bash/train_mw_basketball.sh`, `MTS3/bash/train_mw_faucet_open.sh`。
+
+### 源码运行时序图
+
+已浅克隆并核查官方仓库 `anh-nn01/Time-Aware-World-Model@ffb61f8`（177 个源码/配置条目；入口文件：`MTS3/bash/eval_mts3.sh`, `MTS3/bash/train_mw_basketball.sh`, `MTS3/bash/train_mw_faucet_open.sh`, `MTS3/eval_mts3_multidt.py`）。
+
+```mermaid
+sequenceDiagram
+    actor User as "User / CLI"
+    participant Entry as "MTS3/bash/train_mw_basketball.sh"
+    participant Runner as "MTS3/bash/eval_mts3.sh"
+    participant Repo as "anh-nn01/Time-Aware-World-Model Core"
+    User->>Entry: 启动执行（sh    conda env create -f environment.yaml）
+    Entry->>Repo: 解析配置与构建数据集 / 模型实例
+    Repo-->>Entry: 输出训练权重 / 运行状态或配置环境
+    User->>Runner: 调用下游脚本（MTS3/bash/eval_mts3.sh）
+    Runner->>Repo: 执行前向预测 / 推理采样 / 评测指标计算
+    Repo-->>User: 返回评估结果或生成序列输出
+```
+
+图依据：仓库 `anh-nn01/Time-Aware-World-Model`（commit `ffb61f8`）目录结构与入口脚本静态核对，未本地执行训练。
+
+## 常见误区与局限
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
 

@@ -14,6 +14,8 @@ related:
   - ../methods/model-based-rl.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+original:
+  - ../../sources/papers/sun_awesome_wm_2505_19386_force-prompting-video-generation-models.md
 sources:
   - ../../sources/papers/sun_awesome_wm_2505_19386_force-prompting-video-generation-models.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
@@ -94,8 +96,31 @@ Video generation models can learn and generalize physics-based control signals.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
 
+- **源码核查（`brown-palm/force-prompting@ef3d0f8`）：** 仓内含 42 个源码/配置条目，关键入口为 `scripts/build_synthetic_datasets/poke_model_rolling_balls/generate_csv_for_plants_and_balls_from_dir.py`, `scripts/build_synthetic_datasets/wind_model_waving_flags/generate_csv_from_dir.py`, `scripts/inference_1_gpu.sh`。
+
+### 源码运行时序图
+
+已浅克隆并核查官方仓库 `brown-palm/force-prompting@ef3d0f8`（42 个源码/配置条目；入口文件：`scripts/build_synthetic_datasets/poke_model_rolling_balls/generate_csv_for_plants_and_balls_from_dir.py`, `scripts/build_synthetic_datasets/wind_model_waving_flags/generate_csv_from_dir.py`, `scripts/inference_1_gpu.sh`, `scripts/test_dataset_preprocessing/point_force/app_dataset_preprocessing.py`）。
+
+```mermaid
+sequenceDiagram
+    actor User as "User / CLI"
+    participant Entry as "scripts/train_4_gpu.sh"
+    participant Runner as "scripts/build_synthetic_datasets/poke_model_rolling_balls/genera"
+    participant Repo as "brown-palm/force-prompting Core"
+    User->>Entry: 启动执行（bash CONDA_ENV_DIR=${PWD}/conda-env）
+    Entry->>Repo: 解析配置与构建数据集 / 模型实例
+    Repo-->>Entry: 输出训练权重 / 运行状态或配置环境
+    User->>Runner: 调用下游脚本（scripts/build_synthetic_datasets/poke_model_rolling_balls/genera）
+    Runner->>Repo: 执行前向预测 / 推理采样 / 评测指标计算
+    Repo-->>User: 返回评估结果或生成序列输出
+```
+
+图依据：仓库 `brown-palm/force-prompting`（commit `ef3d0f8`）目录结构与入口脚本静态核对，未本地执行训练。
+
+## 常见误区与局限
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
 

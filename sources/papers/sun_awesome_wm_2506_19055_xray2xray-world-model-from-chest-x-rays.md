@@ -1,4 +1,6 @@
 # Xray2Xray: World Model from Chest X-rays with Volumetric Context
+- **核对范围：** 已提取并通读 arXiv:2506.19055 PDF 全文（`pdftotext`，24912 字符），结合清单条目核对方法结构与开源状态。
+- **通读：** 已完成
 
 > 来源归档（sun254667 Awesome 策展索引级）
 

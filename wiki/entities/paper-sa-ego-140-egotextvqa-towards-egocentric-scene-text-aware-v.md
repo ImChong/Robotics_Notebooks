@@ -12,6 +12,8 @@ related:
   - ../methods/imitation-learning.md
   - ../tasks/manipulation.md
   - ../tasks/teleoperation.md
+original:
+  - ../../sources/papers/sun_awesome_ego_noarxiv_140_egotextvqa-towards-egocentric-scene-text.md
 sources:
   - ../../sources/papers/sun_awesome_ego_noarxiv_140_egotextvqa-towards-egocentric-scene-text.md
   - ../../sources/papers/sun_awesome_ego_catalog.md
@@ -109,6 +111,14 @@ flowchart LR
 
 - **对比图像与行车场景文本基准（TextVQA、ST-VQA、RoadTextVQA，Table 2）**：首次同时支持第一视角动态视频、室内+室外双场景、隐含场景文本提问（问题本身不泄露文字坐标）与时间戳截断实时推理。
 - **对比通用第一视角 VideoQA（EgoThink、QAEgo4D、EgoSchema、EgoMemoria）**：将日常标牌、说明书、价签、书脊、仪表读数纳入决策闭环；例如 `ShareGPT4Video` 虽在 Ego4D 视频上训练过，但在 EgoTextVQA-Indoor 上仅得 **7.0%**，说明常规动作字幕训练极度缺乏场景文本感知。更多条目参见 [Awesome Egocentric Vision 技术地图](../overview/sun-awesome-ego-technology-map.md)。
+
+## 工程实践
+
+- **复现边界：** 本页作为策展清单索引节点，未独立公开可运行官方源码入口（见下方核查说明）；若官方后续发布可运行代码仓再补充入口分析。
+
+### 源码运行时序图
+
+**不适用**：该条目清单与可公开访问的论文信息均未提供可独立运行与核验的官方开源代码仓库入口。
 
 ## 常见误区或局限
 

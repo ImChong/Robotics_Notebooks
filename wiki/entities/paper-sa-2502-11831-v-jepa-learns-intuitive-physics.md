@@ -14,6 +14,8 @@ related:
   - ../methods/model-based-rl.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+original:
+  - ../../sources/papers/sun_awesome_wm_2502_11831_v-jepa-learns-intuitive-physics.md
 sources:
   - ../../sources/papers/sun_awesome_wm_2502_11831_v-jepa-learns-intuitive-physics.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
@@ -106,8 +108,31 @@ V-JEPA learns intuitive physics.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
 
+- **源码核查（`facebookresearch/jepa-intuitive-physics@302a2e8`）：** 仓内含 37 个源码/配置条目，关键入口为 `evaluation_code/evals/intphys_test/eval.py`, `evaluation_code/evals/intuitive_physics/eval.py`, `evaluation_code/evals/main.py`。
+
+### 源码运行时序图
+
+已浅克隆并核查官方仓库 `facebookresearch/jepa-intuitive-physics@302a2e8`（37 个源码/配置条目；入口文件：`evaluation_code/evals/intphys_test/eval.py`, `evaluation_code/evals/intuitive_physics/eval.py`, `evaluation_code/evals/main.py`, `evaluation_code/evals/main_distributed.py`）。
+
+```mermaid
+sequenceDiagram
+    actor User as "User / CLI"
+    participant Entry as "evaluation_code/evals/intphys_test/eval.py (main, extract_losses"
+    participant Runner as "evaluation_code/evals/intuitive_physics/eval.py (main, compute_m"
+    participant Repo as "facebookresearch/jepa-intuitive-physics Core"
+    User->>Entry: 启动执行（python @lru_cache()）
+    Entry->>Repo: 解析配置与构建数据集 / 模型实例
+    Repo-->>Entry: 输出训练权重 / 运行状态或配置环境
+    User->>Runner: 调用下游脚本（evaluation_code/evals/intuitive_physics/eval.py）
+    Runner->>Repo: 执行前向预测 / 推理采样 / 评测指标计算
+    Repo-->>User: 返回评估结果或生成序列输出
+```
+
+图依据：仓库 `facebookresearch/jepa-intuitive-physics`（commit `302a2e8`）目录结构与入口脚本静态核对，未本地执行训练。
+
+## 常见误区与局限
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
 

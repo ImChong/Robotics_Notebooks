@@ -1,4 +1,6 @@
 # Learning Primitive Embodied World Models: Towards Scalable Robotic Learning
+- **核对范围：** 已提取并通读 arXiv:2508.20840 PDF 全文（`pdftotext`，115642 字符），结合清单条目核对方法结构与开源状态。
+- **通读：** 已完成
 
 > 来源归档（sun254667 Awesome 策展索引级）
 

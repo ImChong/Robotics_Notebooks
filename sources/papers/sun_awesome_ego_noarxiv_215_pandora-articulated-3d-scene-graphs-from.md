@@ -1,4 +1,6 @@
 # Pandora: Articulated 3D Scene Graphs from Egocentric Vision
+- **核对范围：** 仅抓取到 BMVC 2025 摘要页（2.7 KB），未提取完整论文 PDF。
+- **通读：** 未完成
 
 > 来源归档（sun254667 Awesome 策展索引级）
 

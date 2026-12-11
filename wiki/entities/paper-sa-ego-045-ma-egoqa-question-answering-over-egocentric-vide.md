@@ -12,6 +12,8 @@ related:
   - ../methods/imitation-learning.md
   - ../tasks/manipulation.md
   - ../tasks/teleoperation.md
+original:
+  - ../../sources/papers/sun_awesome_ego_noarxiv_045_ma-egoqa-question-answering-over-egocent.md
 sources:
   - ../../sources/papers/sun_awesome_ego_noarxiv_045_ma-egoqa-question-answering-over-egocent.md
   - ../../sources/papers/sun_awesome_ego_catalog.md
@@ -113,6 +115,14 @@ flowchart LR
 
 - **对比单智能体长视频记忆检索（EgoRAG、Ego-R1-Agent-3B、WorldMM-8B）**：单智能体记忆系统缺少跨个体事件时间对齐（如 EgoMAS 的 4W1H 共享记忆），在多智能体协同问答中性能明显退化（WorldMM-8B 为 27.63%，EgoRAG 仅 19.57%）。
 - **对比百万上下文端到端拼接**：EgoMAS（Gemini-2.5-Flash）以 4.6k tokens 达到 41.41%，超越百万上下文全量字幕拼接的 Gemini-2.5-Flash（36.93%）+4.48%，避免无关事件稀释注意力。相关工作见 [Awesome Egocentric Vision 技术地图](../overview/sun-awesome-ego-technology-map.md)。
+
+## 工程实践
+
+- **复现边界：** 本页作为策展清单索引节点，未独立公开可运行官方源码入口（见下方核查说明）；若官方后续发布可运行代码仓再补充入口分析。
+
+### 源码运行时序图
+
+**不适用**：该条目清单与可公开访问的论文信息均未提供可独立运行与核验的官方开源代码仓库入口。
 
 ## 常见误区或局限
 

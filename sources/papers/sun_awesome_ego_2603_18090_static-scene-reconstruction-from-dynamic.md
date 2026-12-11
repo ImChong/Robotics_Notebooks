@@ -1,4 +1,6 @@
 # Static Scene Reconstruction from Dynamic Egocentric Videos
+- **核对范围：** 已提取并通读 arXiv:2603.22450 PDF 全文（`pdftotext`，44515 字符），结合清单条目核对方法结构与开源状态。
+- **通读：** 已完成
 
 > 来源归档（sun254667 Awesome 策展索引级）
 

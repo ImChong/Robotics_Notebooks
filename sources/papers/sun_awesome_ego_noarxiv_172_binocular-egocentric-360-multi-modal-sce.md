@@ -1,4 +1,6 @@
 # Binocular Egocentric-360 Multi-modal Scene Understanding in the Wild
+- **核对范围：** 仅抓取到 BinEgo-360 挑战赛展示主页（7.5 KB），未附完整论文 PDF。
+- **通读：** 未完成
 
 > 来源归档（sun254667 Awesome 策展索引级）
 

@@ -1,4 +1,6 @@
 # Force Prompting: Video Generation Models Can Learn and Generalize Physics-based Control Signals
+- **核对范围：** 已提取并通读 arXiv:2505.19386 PDF 全文（`pdftotext`，64958 字符），结合清单条目核对方法结构与开源状态。
+- **通读：** 已完成
 
 > 来源归档（sun254667 Awesome 策展索引级）
 

@@ -1,4 +1,6 @@
 # VR-Robo: A Real-to-Sim-to-Real Framework for Visual Robot Navigation and Locomotion
+- **核对范围：** 已提取并通读 arXiv:2502.01536 PDF 全文（`pdftotext`，44696 字符），结合清单条目核对方法结构与开源状态。
+- **通读：** 已完成
 
 > 来源归档（sun254667 Awesome 策展索引级）
 

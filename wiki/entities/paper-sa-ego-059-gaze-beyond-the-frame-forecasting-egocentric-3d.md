@@ -12,6 +12,8 @@ related:
   - ../methods/imitation-learning.md
   - ../tasks/manipulation.md
   - ../tasks/teleoperation.md
+original:
+  - ../../sources/papers/sun_awesome_ego_noarxiv_059_gaze-beyond-the-frame-forecasting-egocen.md
 sources:
   - ../../sources/papers/sun_awesome_ego_noarxiv_059_gaze-beyond-the-frame-forecasting-egocen.md
   - ../../sources/papers/sun_awesome_ego_catalog.md
@@ -114,8 +116,15 @@ flowchart LR
 - **实时与向后兼容能力**：全流程推理延时 `71.2 ms`（瓶颈主要在体素化），且 3D 预测反投影即可达到与 2D 专训模型相当的 `0.515` F1。
 - **局限与开源状态**：当前仅建模视觉注意力而未融合音频/本体感觉等意图线索，且对历史帧未覆盖的新出现交互物体表面较难精确定位；项目主页 <https://hs-yn.github.io/GazeBeyondFrame/> 提供对应资料与代码补充说明。
 
-## 常见误区
+## 工程实践
 
+- **复现边界：** 本页作为策展清单索引节点，未独立公开可运行官方源码入口（见下方核查说明）；若官方后续发布可运行代码仓再补充入口分析。
+
+### 源码运行时序图
+
+**不适用**：该条目清单与可公开访问的论文信息均未提供可独立运行与核验的官方开源代码仓库入口。
+
+## 常见误区与局限
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
 

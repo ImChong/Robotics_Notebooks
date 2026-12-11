@@ -1,4 +1,6 @@
 # Co-training with Ego-centric Video and Demonstration for Robot Navigation Task
+- **核对范围：** 已提取并通读 arXiv:2606.01951 PDF 全文（`pdftotext`，43572 字符），结合清单条目核对方法结构与开源状态。
+- **通读：** 已完成
 
 > 来源归档（sun254667 Awesome 策展索引级）
 

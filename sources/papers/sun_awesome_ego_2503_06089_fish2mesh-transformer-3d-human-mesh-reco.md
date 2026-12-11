@@ -1,4 +1,6 @@
 # Fish2Mesh Transformer: 3D Human Mesh Recovery from Egocentric Vision
+- **核对范围：** 已提取并通读 arXiv:2503.06089 PDF 全文（`pdftotext`，41622 字符），结合清单条目核对方法结构与开源状态。
+- **通读：** 已完成
 
 > 来源归档（sun254667 Awesome 策展索引级）
 

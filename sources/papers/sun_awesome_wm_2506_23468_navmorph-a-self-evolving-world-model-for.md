@@ -1,4 +1,6 @@
 # NavMorph: A Self-Evolving World Model for Vision-and-Language Navigation in Continuous Environments
+- **核对范围：** 已提取并通读 arXiv:2506.23468 PDF 全文（`pdftotext`，93972 字符），结合清单条目核对方法结构与开源状态。
+- **通读：** 已完成
 
 > 来源归档（sun254667 Awesome 策展索引级）
 

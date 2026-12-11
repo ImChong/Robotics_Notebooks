@@ -1,4 +1,6 @@
 # Ego3S: Select, Strengthen, and Synchronize for Efficient Egocentric Reasoning
+- **核对范围：** 仅抓取到 ICML 2026 海报摘要页（3.7 KB），未开放完整论文 PDF 下载。
+- **通读：** 未完成
 
 > 来源归档（sun254667 Awesome 策展索引级）
 

@@ -1,4 +1,6 @@
 # Exo2Ego: Exocentric Knowledge Guided Multimodal LLMs for Egocentric Video Understanding
+- **核对范围：** 该条目无可用开放全文 PDF 或受付费墙/反爬限制，仅保留清单级检索线索与摘要说明。
+- **通读：** 未完成
 
 > 来源归档（sun254667 Awesome 策展索引级）
 

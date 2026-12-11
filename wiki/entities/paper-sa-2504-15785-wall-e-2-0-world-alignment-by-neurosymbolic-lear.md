@@ -14,6 +14,8 @@ related:
   - ../methods/model-based-rl.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+original:
+  - ../../sources/papers/sun_awesome_wm_2504_15785_wall-e-2-0-world-alignment-by-neurosymbo.md
 sources:
   - ../../sources/papers/sun_awesome_wm_2504_15785_wall-e-2-0-world-alignment-by-neurosymbo.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
@@ -103,8 +105,31 @@ World alignment by neuro-symbolic learning improves world model-based LLM agents
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
 
+- **源码核查（`elated-sawyer/WALL-E@3dad1ed`）：** 仓内含 97 个源码/配置条目，关键入口为 `Demo/run_rulelearning.sh`, `Mars/mars/api/test.py`, `Mars/mars/run_gui.py`。
+
+### 源码运行时序图
+
+已浅克隆并核查官方仓库 `elated-sawyer/WALL-E@3dad1ed`（97 个源码/配置条目；入口文件：`Demo/run_rulelearning.sh`, `Mars/mars/api/test.py`, `Mars/mars/run_gui.py`, `Mars/mars/run_random.py`）。
+
+```mermaid
+sequenceDiagram
+    actor User as "User / CLI"
+    participant Entry as "Demo/run_rulelearning.sh"
+    participant Runner as "Mars/mars/api/test.py"
+    participant Repo as "elated-sawyer/WALL-E Core"
+    User->>Entry: 启动执行（python Demo/run_rulelearning.sh）
+    Entry->>Repo: 解析配置与构建数据集 / 模型实例
+    Repo-->>Entry: 输出训练权重 / 运行状态或配置环境
+    User->>Runner: 调用下游脚本（Mars/mars/api/test.py）
+    Runner->>Repo: 执行前向预测 / 推理采样 / 评测指标计算
+    Repo-->>User: 返回评估结果或生成序列输出
+```
+
+图依据：仓库 `elated-sawyer/WALL-E`（commit `3dad1ed`）目录结构与入口脚本静态核对，未本地执行训练。
+
+## 常见误区与局限
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
 

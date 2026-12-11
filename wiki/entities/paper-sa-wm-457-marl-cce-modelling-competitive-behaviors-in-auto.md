@@ -13,6 +13,8 @@ related:
   - ../methods/model-based-rl.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+original:
+  - ../../sources/papers/sun_awesome_wm_noarxiv_457_marl-cce-modelling-competitive-behaviors.md
 sources:
   - ../../sources/papers/sun_awesome_wm_noarxiv_457_marl-cce-modelling-competitive-behaviors.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
@@ -97,6 +99,14 @@ flowchart LR
 
 - **对比层次博弈预测器（GameFormer）与多车联合预测（QCNet / QCNext）**：监督式轨迹预测聚焦开环贴合人类历史均值，在遇到对手超分布对抗策略时可利用度大；CCE-MASAC 在学到的世界模型中显式进行多智能体强化学习闭环博弈。
 - **对比无正则 MARL（MAPPO / MASAC）**：引入模仿先验 $\pi^o$ 的磁正则（$\eta_1 D_{\text{KL}}$）既抑制了高维连续驾驶策略偏离真实道路行为（保证保真度），又借助乐观贝尔曼与前代锚定提升了多车一般和博弈收敛稳定性。同分组工作可参见 [Awesome World Models 技术地图](../overview/sun-awesome-wm-technology-map.md) 与 [基于模型的强化学习](../methods/model-based-rl.md)。
+
+## 工程实践
+
+- **复现边界：** 本页作为策展清单索引节点，未独立公开可运行官方源码入口（见下方核查说明）；若官方后续发布可运行代码仓再补充入口分析。
+
+### 源码运行时序图
+
+**不适用**：官方仓库 `qiaoguanren/MARL-CCE`（commit `ad8e4c1`）经核查仅为 README/占位或空仓库（`code_file_count=0`），暂无可执行训练或推理脚本。
 
 ## 常见误区或局限
 

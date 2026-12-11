@@ -1,4 +1,6 @@
 # Decoding Pedestrian Crossing Intention from Egocentric Vision via Vision Language Models
+- **核对范围：** 已提取并通读 arXiv:2606.09142 PDF 全文（`pdftotext`，47225 字符），结合清单条目核对方法结构与开源状态。
+- **通读：** 已完成
 
 > 来源归档（sun254667 Awesome 策展索引级）
 

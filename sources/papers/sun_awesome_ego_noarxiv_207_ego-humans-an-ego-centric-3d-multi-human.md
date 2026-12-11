@@ -1,4 +1,6 @@
 # Ego-Humans: An Ego-Centric 3D Multi-Human Benchmark
+- **核对范围：** 仅抓取到 EgoHumans 项目主页 HTML 摘要（3.0 KB），未下载完整论文 PDF。
+- **通读：** 未完成
 
 > 来源归档（sun254667 Awesome 策展索引级）
 

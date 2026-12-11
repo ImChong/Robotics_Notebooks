@@ -14,6 +14,8 @@ related:
   - ../methods/model-based-rl.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+original:
+  - ../../sources/papers/sun_awesome_wm_2606_00267_stressdream-steering-video-world-models.md
 sources:
   - ../../sources/papers/sun_awesome_wm_2606_00267_stressdream-steering-video-world-models.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
@@ -99,8 +101,31 @@ Steers video world models for robust policy evaluation and improvement.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
 
+- **源码核查（`CMU-IntentLab/StressDream@b16fa06`）：** 仓内含 67 个源码/配置条目，关键入口为 `ctrl_world/generate_nominal.py`, `ctrl_world/models/action_adapter/train2.py`, `ctrl_world/run_steering.py`。
+
+### 源码运行时序图
+
+已浅克隆并核查官方仓库 `CMU-IntentLab/StressDream@b16fa06`（67 个源码/配置条目；入口文件：`ctrl_world/generate_nominal.py`, `ctrl_world/models/action_adapter/train2.py`, `ctrl_world/run_steering.py`, `dubins/generate_dataset.py`）。
+
+```mermaid
+sequenceDiagram
+    actor User as "User / CLI"
+    participant Entry as "ctrl_world/models/action_adapter/train2.py (get_1d_sincos_pos_em"
+    participant Runner as "ctrl_world/generate_nominal.py (encode_single_image_3views, pars"
+    participant Repo as "CMU-IntentLab/StressDream Core"
+    User->>Entry: 启动执行（bash conda create -n stressdream-dubins python=3.10 && conda act）
+    Entry->>Repo: 解析配置与构建数据集 / 模型实例
+    Repo-->>Entry: 输出训练权重 / 运行状态或配置环境
+    User->>Runner: 调用下游脚本（ctrl_world/generate_nominal.py）
+    Runner->>Repo: 执行前向预测 / 推理采样 / 评测指标计算
+    Repo-->>User: 返回评估结果或生成序列输出
+```
+
+图依据：仓库 `CMU-IntentLab/StressDream`（commit `b16fa06`）目录结构与入口脚本静态核对，未本地执行训练。
+
+## 常见误区与局限
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
 

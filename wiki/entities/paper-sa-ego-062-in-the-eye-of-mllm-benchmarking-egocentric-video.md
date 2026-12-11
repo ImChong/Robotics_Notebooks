@@ -12,6 +12,8 @@ related:
   - ../methods/imitation-learning.md
   - ../tasks/manipulation.md
   - ../tasks/teleoperation.md
+original:
+  - ../../sources/papers/sun_awesome_ego_noarxiv_062_in-the-eye-of-mllm-benchmarking-egocentr.md
 sources:
   - ../../sources/papers/sun_awesome_ego_noarxiv_062_in-the-eye-of-mllm-benchmarking-egocentr.md
   - ../../sources/papers/sun_awesome_ego_catalog.md
@@ -115,6 +117,14 @@ flowchart LR
 
 - **对比现有第一视角 VQA 基准（Table 2）**：QaEgo4D（166 视频 / 1,854 QA）、EgoThink（700 / 700）、EgoTextVQA（1,507 / 7,064）、EgoSchema（5,063 / 5,063）、AMEGO（100 / 20,500）与 VideoMindPalace（200 / 1,800）均未纳入眼动追踪信号；EgoGazeVQA 是唯一将真实时序注视坐标与三类意图推理绑定的评测基准。
 - **对比三类注视提示策略**：整体而言 **GazeS（显著性热图）对空间意图增益最大**（Qwen2.5-VL-72B 达 64.3%，+7.2%），而 **GazeT（文本坐标）在时序意图上更稳健**（GPT-4o mini、InternVL2.5-8B 与 Qwen2.5-VL-72B 均在 GazeT 取得各自最高 Temporal 分数），说明现阶段 MLLM 更擅长通过文本坐标追踪跨帧时序变化。更多横向条目见 [Awesome Egocentric Vision 技术地图](../overview/sun-awesome-ego-technology-map.md)。
+
+## 工程实践
+
+- **复现边界：** 本页作为策展清单索引节点，未独立公开可运行官方源码入口（见下方核查说明）；若官方后续发布可运行代码仓再补充入口分析。
+
+### 源码运行时序图
+
+**不适用**：该条目清单与可公开访问的论文信息均未提供可独立运行与核验的官方开源代码仓库入口。
 
 ## 常见误区或局限
 

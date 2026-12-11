@@ -1,4 +1,6 @@
 # Edge‑based Privacy Filtering
+- **核对范围：** 已下载并提取开放获取论文 PDF 全文（https://openaccess.thecvf.com/content/CVPR2025W/MTF/papers/Li_Extra-Lightweight_AI-Based_Privacy_Preserving_Framework_for_Egocentric_Wearable_Cameras_CVPRW_2025_paper.pdf，44129 字符），核对方法与开源状态。
+- **通读：** 已完成
 
 > 来源归档（sun254667 Awesome 策展索引级）
 

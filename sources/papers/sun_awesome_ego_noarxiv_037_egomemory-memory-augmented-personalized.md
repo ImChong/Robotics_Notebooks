@@ -1,4 +1,6 @@
 # EgoMemory: Memory-Augmented Personalized Retrieval for Long-Context Egocentric Video
+- **核对范围：** 已下载并提取开放获取论文 PDF 全文（https://www.microsoft.com/en-us/research/wp-content/uploads/2026/04/EgoMemory_ACL.pdf，136128 字符），核对方法与开源状态。
+- **通读：** 已完成
 
 > 来源归档（sun254667 Awesome 策展索引级）
 

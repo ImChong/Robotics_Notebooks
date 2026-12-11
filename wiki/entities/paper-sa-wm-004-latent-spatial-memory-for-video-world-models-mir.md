@@ -12,6 +12,8 @@ related:
   - ../methods/model-based-rl.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+original:
+  - ../../sources/papers/sun_awesome_wm_noarxiv_004_latent-spatial-memory-for-video-world-mo.md
 sources:
   - ../../sources/papers/sun_awesome_wm_noarxiv_004_latent-spatial-memory-for-video-world-mo.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
@@ -111,6 +113,14 @@ flowchart LR
 
 - **对比 RGB 空间记忆系统（Spatia / Voyager / WonderWorld / Gen3C）**：RGB 方案必须在每一步采样中光栅化稠密点云并再走一遍 VAE 编码，导致 98% 以上时间浪费在空间往返且丢失高频潜特征；LSM-World 把高频读出完全留在潜空间，仅在每 33 帧 Chunk 末尾解码并更新一次记忆。
 - **对比视角记忆模型（VMem / SEVA）**：不依赖像素视角插值或 surfel 像素渲染，在 RealEstate10K 上显著超越 SEVA（PSNR 13.07）与 VMem（PSNR 14.62），且支持长程任意重访闭环。同分组记忆机制对比详见 [Awesome World Models 技术地图](../overview/sun-awesome-wm-technology-map.md)。
+
+## 工程实践
+
+- **复现边界：** 本页作为策展清单索引节点，未独立公开可运行官方源码入口（见下方核查说明）；若官方后续发布可运行代码仓再补充入口分析。
+
+### 源码运行时序图
+
+**不适用**：该条目清单与可公开访问的论文信息均未提供可独立运行与核验的官方开源代码仓库入口。
 
 ## 常见误区或局限
 

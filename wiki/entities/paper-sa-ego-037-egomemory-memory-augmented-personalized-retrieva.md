@@ -12,6 +12,8 @@ related:
   - ../methods/imitation-learning.md
   - ../tasks/manipulation.md
   - ../tasks/teleoperation.md
+original:
+  - ../../sources/papers/sun_awesome_ego_noarxiv_037_egomemory-memory-augmented-personalized.md
 sources:
   - ../../sources/papers/sun_awesome_ego_noarxiv_037_egomemory-memory-augmented-personalized.md
   - ../../sources/papers/sun_awesome_ego_catalog.md
@@ -111,6 +113,14 @@ flowchart LR
 3. **短时记忆远不够用** — 仅保留 1–8 条历史样本时 mR@3 低于 30%，随记忆累积（20%→100% 视频前缀）平均检索性能单调提升 9.04%。
 4. **GPT-4o-mini 是更具性价比的在线骨干** — 仅损失约 1.27 个百分点均值性能（Avg 46.92 vs 48.19），却将延迟与 API 成本分别降至 0.50 s 与 \$0.002/次。
 5. **主要瓶颈在细粒度同类物体消歧** — 100 例错题归因显示 74% 源于杂乱场景中视觉相似物体混淆，仅靠全局文本描述仍不够。
+
+## 工程实践
+
+- **复现边界：** 本页作为策展清单索引节点，未独立公开可运行官方源码入口（见下方核查说明）；若官方后续发布可运行代码仓再补充入口分析。
+
+### 源码运行时序图
+
+**不适用**：该条目清单与可公开访问的论文信息均未提供可独立运行与核验的官方开源代码仓库入口。
 
 ## 常见误区或局限
 

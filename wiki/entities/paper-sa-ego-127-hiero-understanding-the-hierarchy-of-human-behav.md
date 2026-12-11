@@ -12,6 +12,8 @@ related:
   - ../methods/imitation-learning.md
   - ../tasks/manipulation.md
   - ../tasks/teleoperation.md
+original:
+  - ../../sources/papers/sun_awesome_ego_noarxiv_127_hiero-understanding-the-hierarchy-of-hum.md
 sources:
   - ../../sources/papers/sun_awesome_ego_noarxiv_127_hiero-understanding-the-hierarchy-of-hum.md
   - ../../sources/papers/sun_awesome_ego_catalog.md
@@ -114,6 +116,14 @@ flowchart LR
 - **谱聚类连接非连续功能线程优于普通 K-Means**：Cut & Match 基于归一化图拉普拉斯的谱分区能把时间间隔远但功能同源的操作（如间歇翻炒/备菜）聚入同一线程子图推理，且无重叠聚类天然省去 Soft-NMS。
 - **轻量插拔、算力友好**：基于预提取冻结特征训练仅需 **<20 GPU 小时**，可直接增强 Omnivore、EgoVLP 或 LaViLa 等既有视觉–语言主干；若原骨干无文本编码器（如 Omnivore），全微调 DistilBERT 文本塔（90.3/53.3）显著优于冻结（84.2/46.0）或 LoRA（88.2/49.7）。
 - **开源与适用边界**：官方实现发布于 <https://github.com/sapeirone/HiERO>（及清单入口 <https://github.com/facebookresearch/hiero>）；但在步骤粒度歧义较强或超短视频片段（需关闭线程聚类并扩充上下文窗）场景下仍存局限。
+
+## 工程实践
+
+- **复现边界：** 本页作为策展清单索引节点，未独立公开可运行官方源码入口（见下方核查说明）；若官方后续发布可运行代码仓再补充入口分析。
+
+### 源码运行时序图
+
+**不适用**：该条目清单与可公开访问的论文信息均未提供可独立运行与核验的官方开源代码仓库入口。
 
 ## 常见误区或局限
 

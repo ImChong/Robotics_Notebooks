@@ -14,6 +14,8 @@ related:
   - ../methods/model-based-rl.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+original:
+  - ../../sources/papers/sun_awesome_wm_2605_30263_minwm-a-full-stack-open-source-framework.md
 sources:
   - ../../sources/papers/sun_awesome_wm_2605_30263_minwm-a-full-stack-open-source-framework.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
@@ -98,8 +100,31 @@ Full-stack open-source framework for real-time interactive video world models.
 - 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
 - 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
-## 常见误区
+## 工程实践
 
+- **源码核查（`shengshu-ai/minWM@2a54f4d`）：** 仓内含 241 个源码/配置条目，关键入口为 `minwm/engine/inference/samplers.py`, `minwm/engine/inferencer.py`, `minwm/engine/runtime.py`。
+
+### 源码运行时序图
+
+已浅克隆并核查官方仓库 `shengshu-ai/minWM@2a54f4d`（241 个源码/配置条目；入口文件：`minwm/engine/inference/samplers.py`, `minwm/engine/inferencer.py`, `minwm/engine/runtime.py`, `minwm/engine/trainer.py`）。
+
+```mermaid
+sequenceDiagram
+    actor User as "User / CLI"
+    participant Entry as "minwm/engine/trainer.py (_TrainerAppState, BaseTrainer)"
+    participant Runner as "minwm/engine/inference/samplers.py (_pin_prefix, resolve_denoisi"
+    participant Repo as "shengshu-ai/minWM Core"
+    User->>Entry: 启动执行（python minwm/engine/trainer.py）
+    Entry->>Repo: 解析配置与构建数据集 / 模型实例
+    Repo-->>Entry: 输出训练权重 / 运行状态或配置环境
+    User->>Runner: 调用下游脚本（minwm/engine/inference/samplers.py）
+    Runner->>Repo: 执行前向预测 / 推理采样 / 评测指标计算
+    Repo-->>User: 返回评估结果或生成序列输出
+```
+
+图依据：仓库 `shengshu-ai/minWM`（commit `2a54f4d`）目录结构与入口脚本静态核对，未本地执行训练。
+
+## 常见误区与局限
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
 

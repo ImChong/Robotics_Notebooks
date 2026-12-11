@@ -1,4 +1,6 @@
 # Ego2World: Compiling Egocentric Cooking Videos into Executable Worlds for Belief-State Planning
+- **核对范围：** arXiv 2605.13335 已被作者撤稿（withdrawn），无法获取公开论文正文 PDF。
+- **通读：** 未完成
 
 > 来源归档（sun254667 Awesome 策展索引级）
 

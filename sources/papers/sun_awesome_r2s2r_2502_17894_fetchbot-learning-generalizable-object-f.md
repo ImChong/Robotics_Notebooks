@@ -1,4 +1,6 @@
 # FetchBot: Learning Generalizable Object Fetching in Cluttered Scenes via Zero-Shot Sim2Real
+- **核对范围：** 已提取并通读 arXiv:2502.17894 PDF 全文（`pdftotext`，77886 字符），结合清单条目核对方法结构与开源状态。
+- **通读：** 已完成
 
 > 来源归档（sun254667 Awesome 策展索引级）
 
