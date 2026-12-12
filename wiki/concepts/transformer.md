@@ -119,6 +119,17 @@ $n<d$ 时自注意力层比循环层更省；$n$ 很大时需受限自注意力�
 
 **复现入口：** [公开实验仓库归档](../../sources/repos/keawang_associative_memory_blog.md)；README 提供 `uv run crosstalk.py`。本次核对源码入口，未运行数值实验。
 
+## 2026 年架构改动：十篇一手论文
+
+以下是按改动位置组织的阅读入口，各篇的算法、指标和公开实现范围见独立详情。
+
+- **注意力与缓存：** [Affine-Scaled Attention](../entities/paper-affine-scaled-attention.md)、[Gated DeltaNet-2](../entities/paper-gated-deltanet-2.md)、[DeepSeek-V4](../entities/paper-deepseek-v4.md)、[MiniMax 稀疏注意力 2](../entities/paper-minimax-sparse-attention-2.md)。
+- **残差和前馈：** [Attention Residuals](../entities/paper-attention-residuals.md)、[Hourglass Transformer](../entities/paper-hourglass-transformer.md)。
+- **参数化记忆：** [Engram](../entities/paper-engram-conditional-memory.md)、[TIDE](../entities/paper-tide-token-embedding-memory.md)。
+- **计算深度：** [Recurrent Transformer](../entities/paper-recurrent-transformer.md)、[Fixed-Point Reasoners](../entities/paper-fixed-point-reasoners.md)。
+
+选型先分清优化对象：按 token 缩减 KV、按层重排残差、按索引读取静态表，或让推理步数随输入变化。语言评测、算子吞吐和机器人控制时延不可互换。选题入口：[深蓝AI文章归档](../../sources/blogs/deeplanauto_transformer_2026.md)。
+
 ## 工程实践
 
 - **原文基线配置：** base 为 6 层、$d_{model}=512$、8 头、65M 参数，8×P100 训练约 12 小时（10 万步）；big 为 $d_{model}=1024$、16 头、213M 参数，约 3.5 天（30 万步）。优化器 Adam（$\beta_2=0.98$），学习率线性 warmup 4000 步后按步数平方根倒数衰减，label smoothing 0.1。
