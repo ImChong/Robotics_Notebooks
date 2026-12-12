@@ -4,6 +4,7 @@ tags: [software, simulation, physics-engine, gpu, warp, mujoco-warp, openusd, di
 status: complete
 updated: 2026-11-14
 related:
+  - ./tactilesim-newton.md
   - ./paper-dat-divide-and-truncate.md
   - ./paper-mixed-mpm-stiff-elastoplasticity.md
   - ./particles4all.md
@@ -220,6 +221,8 @@ sequenceDiagram
 - 多求解器并存意味着 **feature parity 不自动成立**：选 ImplicitMPM / Style3D / Kamino 前先对任务所需接触与可微路径做核对；Kamino 当前为 **BETA**，不宜作为无闭环系统的默认后端。
 
 ## 关联页面
+
+- [水弹性触觉仿真](./tactilesim-newton.md)：Newton 1.9 的同一压力模型同时支持接触求解与 `SensorTactile` 变形读数；Sharpa 回放示例不执行闭环求解。
 
 - [DrakeWarp](drake-warp.md)：基于 NVIDIA Warp 的可选刚体前向接触求解器；当前固定提交不支持通过 step 求梯度。
 
