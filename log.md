@@ -567,6 +567,8 @@ op: ingest
 
 - 收录 [Latent Forcing](../wiki/entities/paper-latent-forcing.md)，对照 ICML 定稿与作者代码，标明 ImageNet 评测和 SOTA 主张边界。
 
+[2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
+
 ## [2026-12-11] structural | docs/style.css & docs/company-roadmaps.json — 修复公司技术路线图高亮节点压住左侧标签列并更新英伟达 2026 年 4 月后七条主线 25 个节点
 
 ## [2026-12-11] ingest | 批 13B：补齐剩余 564 个 paper-sa 实体源码运行时序图并核验原文通读与阅读骨架健康度
