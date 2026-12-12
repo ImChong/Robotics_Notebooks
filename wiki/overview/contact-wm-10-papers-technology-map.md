@@ -2,7 +2,7 @@
 type: overview
 tags: [overview, survey, wam, tactile, navigation, technology-map]
 status: complete
-updated: 2026-12-11
+updated: 2026-12-12
 related:
   - ../entities/paper-agile-wam.md
   - ../entities/paper-inspect-view-selection.md

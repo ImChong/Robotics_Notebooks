@@ -2,7 +2,7 @@
 type: task
 tags: [task, objectnav, zero-shot, navigation, embodied-ai, open-vocabulary, habitat, vln]
 status: complete
-updated: 2026-12-11
+updated: 2026-12-12
 related:
   - ./vision-language-navigation.md
   - ../entities/paper-travexplorer.md

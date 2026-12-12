@@ -21,7 +21,7 @@ tags:
 status: complete
 original:
   - ../../sources/papers/harness_vla_arxiv_2607_08448_full_reading_2026_11_15.md
-updated: 2026-12-11
+updated: 2026-12-12
 arxiv: "2607.08448"
 code: https://github.com/RLinf/RPent
 related:

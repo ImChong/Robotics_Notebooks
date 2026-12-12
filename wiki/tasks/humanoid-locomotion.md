@@ -2,7 +2,7 @@
 type: task
 tags: [humanoid, locomotion, whole-body-control]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-12
 related:
   - ../entities/paper-forget-me-not.md
   - ../entities/paper-viola-human-data-control.md

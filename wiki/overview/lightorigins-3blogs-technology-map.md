@@ -2,7 +2,7 @@
 type: overview
 tags: [overview, light-origins, navigation, humanoid, technology-map]
 status: complete
-updated: 2026-12-11
+updated: 2026-12-12
 related:
   - ../queries/lightnav-0-blog-references-deep-read.md
   - ../entities/paper-tolebi.md

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, dataset, umi, teleoperation, bimanual, manipulation, vla, wam, robot-free, simple-ai, imitation-learning]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-12
 arxiv: "2607.25895"
 original: ../../sources/papers/hifi_umi_arxiv_2607_25895.md
 related:
@@ -177,7 +177,7 @@ flowchart LR
 - [World Action Models](../concepts/world-action-models.md) — WAM 侧
 - [具身数据金字塔](./paper-data-pyramid-embodied-manipulation.md) — UMI 层定位
 - [人形训练数据管线](../queries/humanoid-training-data-pipeline.md) — 数据工厂 checklist
-- [KIWI](./paper-kiwi-kinematic-interface-wild.md) — 另一条 UMI 路线：纯 360° 相机、共享后视地图、零额外电子
+- [KIWI](./paper-kiwi-kinematic-interface-wild.md) — 另一条 UMI 路线：多 360° 相机（含内置 IMU 离线融合与相机间标定）、共享后视地图、工具端无额外算力
 
 ## 参考来源
 

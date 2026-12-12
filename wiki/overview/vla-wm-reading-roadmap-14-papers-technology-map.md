@@ -2,7 +2,7 @@
 type: overview
 tags: [overview, survey, vla, world-models, reading-roadmap, technology-map, embodied-ai]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-12
 original:
   - ../../sources/papers/rt_1_arxiv_2212_06817.md
   - ../../sources/papers/rt2_vla_reading_arxiv_2307_15818.md

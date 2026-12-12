@@ -5,7 +5,7 @@ status: complete
 original:
   - ../../sources/papers/lego_leveled_language_gs_arxiv_2608_10057.md
   - ../../sources/papers/ovo_online_semantic_mapping_arxiv_2411_15043.md
-updated: 2026-12-11
+updated: 2026-12-12
 related:
   - ../entities/paper-abot-recon.md
   - ./embodied-perception-six-spatial-representations.md

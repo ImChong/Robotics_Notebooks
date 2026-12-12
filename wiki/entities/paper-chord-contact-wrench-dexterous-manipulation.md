@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, dexterous-manipulation, contact-rich, imitation-learning, reinforcement-learning, benchmark, bimanual, nvidia, isaac-lab, sim2real]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-12
 project_id: chord-contact-wrench
 arxiv: "2607.00033"
 project: https://nvidia-isaac.github.io/video_to_data/chord/

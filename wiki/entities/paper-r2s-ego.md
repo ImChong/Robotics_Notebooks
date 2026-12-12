@@ -15,7 +15,7 @@ institutions:
   - xpeng
   - polyu
 status: complete
-updated: 2026-11-21
+updated: 2026-12-12
 arxiv: "2608.06827"
 original:
   - ../../sources/papers/r2s_ego_arxiv_2608_06827.md

@@ -12,7 +12,7 @@ tags:
   - huggingface
 status: complete
 original: ../../sources/papers/physx_omni_arxiv_2605_21572.md
-updated: 2026-12-11
+updated: 2026-12-12
 arxiv: "2605.21572"
 related:
   - ./paper-physforge-physics-grounded-3d-assets.md

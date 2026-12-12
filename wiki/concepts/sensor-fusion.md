@@ -2,7 +2,7 @@
 type: concept
 status: complete
 tags: [sensor-fusion, perception, localization, vio, ekf, state-estimation]
-updated: 2026-11-24
+updated: 2026-12-12
 related:
   - ../comparisons/lidar-depth-camera-selection.md
   - ./imu-principles-algorithms-camera-sync.md

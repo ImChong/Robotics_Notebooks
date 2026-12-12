@@ -2,7 +2,7 @@
 type: overview
 tags: [autonomous-driving, perception, planning, control, slam, hd-map, tracking, trajectory-prediction, shenlan]
 status: complete
-updated: 2026-11-23
+updated: 2026-12-12
 related:
   - ../entities/paper-diffusion-planner-autonomous-driving.md
   - ../overview/navigation-slam-autonomy-stack.md

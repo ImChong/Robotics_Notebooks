@@ -2,7 +2,7 @@
 type: method
 tags: [robotics, kinematics, retargeting, humanoid]
 status: complete
-updated: 2026-12-11
+updated: 2026-12-12
 arxiv: "2510.02252"
 related:
   - ../concepts/motion-retargeting.md

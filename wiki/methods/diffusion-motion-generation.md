@@ -2,7 +2,7 @@
 type: method
 tags: [locomotion, diffusion, generative-model, humanoid]
 status: complete
-updated: 2026-12-11
+updated: 2026-12-12
 related:
   - ../entities/paper-remomask.md
   - ../entities/kimodo.md

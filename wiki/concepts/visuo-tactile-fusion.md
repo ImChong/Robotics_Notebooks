@@ -2,7 +2,7 @@
 type: concept
 tags: [perception, manipulation, contact-rich, multimodal, tactile-sensing, fusion]
 status: complete
-updated: 2026-12-06
+updated: 2026-12-12
 related:
   - ../entities/paper-tacinf.md
   - ../queries/robot-perception-stack-selection-loop.md

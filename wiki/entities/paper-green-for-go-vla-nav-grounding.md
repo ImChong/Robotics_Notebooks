@@ -12,7 +12,7 @@ tags:
   - quadruped
   - ucl
 status: complete
-updated: 2026-12-10
+updated: 2026-12-12
 arxiv: "2607.05122"
 original:
   - ../../sources/papers/green_for_go_vla_nav_grounding_arxiv_2607_05122.md

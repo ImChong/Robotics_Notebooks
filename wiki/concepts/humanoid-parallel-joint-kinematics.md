@@ -2,7 +2,7 @@
 type: concept
 tags: [humanoid, kinematics, closed-chain, parallel-mechanism, ankle, simulation]
 status: complete
-updated: 2026-11-23
+updated: 2026-12-12
 related:
   - ../entities/asimov-v1.md
   - ../entities/humanoid-robot.md

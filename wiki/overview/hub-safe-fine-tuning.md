@@ -2,7 +2,7 @@
 type: overview
 tags: [hub, hub-safe-fine-tuning, safe-rl, cbf, lora, deployment]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-12
 original: ../../sources/papers/slowrl_arxiv_2603_17092.md
 sources:
   - ../../sources/papers/slowrl_arxiv_2603_17092.md

@@ -9,7 +9,7 @@ tags:
   - model-based-rl
   - vla
 status: complete
-updated: 2026-12-10
+updated: 2026-12-12
 related:
   - ../concepts/world-action-models.md
   - ./robot-world-models-training-loop-taxonomy.md

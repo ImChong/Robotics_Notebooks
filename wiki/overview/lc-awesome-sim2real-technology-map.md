@@ -2,7 +2,7 @@
 type: overview
 tags: [overview, curated-index, awesome-sim2real, longchao-sim2real, technology-map]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 summary: "AwesomeSim2Real 技术地图：把清单里的 139 篇论文逐条拆成站内可点开的一页，按 MDP 四要素与领域分组浏览。"
 related:
   - ../entities/awesome-sim2real.md

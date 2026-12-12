@@ -6,7 +6,7 @@ tags:
 - world-action-model
 - vla
 status: complete
-updated: '2026-11-22'
+updated: 2026-12-12
 original:
 - ../../sources/papers/lingbot_va_arxiv_2601_21998.md
 - ../../sources/repos/lingbot-va.md

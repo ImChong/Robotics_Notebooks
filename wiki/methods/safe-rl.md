@@ -2,7 +2,7 @@
 type: method
 tags: [rl, safety, control, cmdp, optimization]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 related:
   - ./reinforcement-learning.md
   - ../concepts/control-barrier-function.md

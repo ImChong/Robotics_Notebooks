@@ -13,7 +13,7 @@ tags:
   - whu
   - hkust
 status: complete
-updated: 2026-11-14
+updated: 2026-12-12
 arxiv: "2608.10057"
 venue: "ECCV 2026 · arXiv"
 code: https://github.com/WHU-USI3DV/LEGO

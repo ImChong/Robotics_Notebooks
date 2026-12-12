@@ -2,7 +2,7 @@
 type: concept
 tags: [quadruped, navigation, hierarchical-control, vln, reinforcement-learning, system-integration]
 status: complete
-updated: 2026-11-20
+updated: 2026-12-12
 related:
   - ../entities/roamerx-navigation.md
   - ../entities/matrix-simulation-platform.md

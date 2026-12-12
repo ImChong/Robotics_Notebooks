@@ -8,7 +8,7 @@ tags:
   - evaluation
   - taxonomy
 status: complete
-updated: 2026-12-11
+updated: 2026-12-12
 related:
   - ../concepts/video-as-simulation.md
   - ../concepts/kinematic-vs-dynamic-feasibility.md

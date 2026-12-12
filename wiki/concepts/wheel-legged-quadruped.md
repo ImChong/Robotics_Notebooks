@@ -2,7 +2,7 @@
 type: concept
 tags: [wheel-legged, quadruped, locomotion, hybrid, unitree]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-12
 summary: "轮足四足机器人在四条腿末端集成驱动轮，平地偏滚动效率，崎岖地形仍依赖足式步态；典型如 Unitree Go2W / B2W，仿真可走 robot_lab 或厂商官方 Lab（Deep Robotics rl_training、DDT_Lab）。"
 original: ../../sources/papers/aware_arxiv_2604_23761.md
 sources:

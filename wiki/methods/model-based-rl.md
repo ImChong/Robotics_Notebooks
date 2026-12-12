@@ -2,7 +2,7 @@
 type: method
 tags: [rl, model-based, planning, locomotion, sample-efficiency, horizon-robotics]
 status: complete
-updated: 2026-12-11
+updated: 2026-12-12
 related:
   - ./mbpo.md
   - ../concepts/bptt.md

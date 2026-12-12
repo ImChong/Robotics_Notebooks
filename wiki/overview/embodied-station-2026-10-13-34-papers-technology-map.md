@@ -2,7 +2,7 @@
 type: overview
 tags: [overview, survey, embodied-ai, wam, vla, technology-map, wechat]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-12
 summary: "具身智能小站 2026-10-13 盘点：Mulligan 失败导向真机采集、OpenWAM 可组合 WAM、EigenDEXplore 结构化探索，以及 RL 后训练、世界模型、灵巧操作、人形 34 篇；34/34 独立节点（新建 25 / 复用 9）。"
 original: ../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md
 sources:
