@@ -8,6 +8,7 @@ topic: reinforcement-learning
 arxiv: "2610.22056"
 code: https://github.com/deng-ai-lab/PRM4RL
 related:
+  - ./paper-yuheng.md
   - ../concepts/reward-design.md
   - ../methods/reinforcement-learning.md
   - ./paper-mpbrs-humanoid-reward-shaping.md
@@ -113,6 +114,8 @@ sequenceDiagram
 不同基准和硬件的结果不能直接排序。
 
 ## 关联页面
+
+- [Yuheng 玉衡](./paper-yuheng.md)：用一条视觉参考和自定义锚点评估同任务进度；与 PRM4RL 的闭环强化学习验证区分。
 
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，理解策略训练的优化目标。
 - [Reward Design（奖励设计）](../concepts/reward-design.md)：进度势函数属于势函数奖励塑形，可对照一般奖励设计原则。
