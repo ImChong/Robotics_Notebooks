@@ -2,7 +2,7 @@
 type: concept
 tags: [agentic, robotics, planning, vla]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-12
 summary: "RUA（Robot-Use Agent）用任务和机器人反馈决定下一步，再经执行接口发出动作或调用技能。RUA 是系统里的决策角色，Harness 是执行框架，VLA 是可调用的策略类型。"
 original:
   - ../../sources/papers/justrua-arxiv-2611-16009.md
@@ -97,6 +97,8 @@ flowchart LR
 - [PEAR 原文归档](../../sources/papers/pear_robot_use_rl_mit_2026.md) · [Fast-RUA 原文归档](../../sources/papers/fast-rua.md)
 
 ## 推荐继续阅读
+
+- [Agentic Robot 年度工程复盘](../entities/article-yusen-agentic-robot-evolution.md)：技能契约、上下文经验、快慢接管与部署评测；架构提案不是整机实测。
 
 - [JustRUA 官方项目与对照回放](https://zefanw.github.io/JustRUA/)
 - [X-Harness 官方项目与可交互研究结果](https://google-research.github.io/x-as-policies/)
