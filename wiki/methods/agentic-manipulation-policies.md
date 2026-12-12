@@ -84,6 +84,8 @@ flowchart TD
 
 4. **结构化程序递归改进（[HiPhys-RSI](../entities/paper-hiphys-rsi.md)）**：冻结编程 Agent，在固定训练实例上反复运行、诊断和修订可执行 Pipeline；跨任务复用后按 policy cards 路由 Pipeline 或 VLA。该方案在 BEHAVIOR 2026 隐藏测试取得 Q-score 0.683、完整任务成功率 48.2%，报告已公开但冠军源码尚未开源。
 
+**共享运动骨干 + 技能适配器（[BodyHarness](../entities/paper-bodyharness.md)）**：VLM 用场景参数调用全身技能；与调度异构策略不同，各技能共享同一个 iGPC 骨干。精细操作可用训练时的可微世界模型预演并修订运动 token；模型内校验不等于真机安全保证。
+
 ## 与其他工作对比
 
 | 范式 | 计划生成 | 低层动作 | 能力/时延取舍 |
