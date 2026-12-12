@@ -15,6 +15,7 @@ sources:
   - ../../sources/papers/wnm-3d-vln_arxiv_2608_07267.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md
 summary: "3D 场景条件闭环 VLN 世界导航模型：冻结几何编码器整合单目历史为 token，联合生成未来视角与动作，闭环 RL 优化，优于 2D 条件与强 VLM 策略。"
+original: ../../sources/papers/wnm-3d-vln_arxiv_2608_07267.md
 ---
 
 # WNM-3D（arXiv:2608.07267）
@@ -77,11 +78,11 @@ flowchart TD
 ## 实验与评测
 
 - **文内口径：** GN-Bench
-- **读法：** 本页为 [公众号策展](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md) 摘要；逐项指标以 **原文 PDF** 为准。
+- **读法：** 本页为 [公众号策展](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md) 摘要；下文按原文表 1/2 分开报告。
 
 ## 与其他工作对比
 
-> 下表只做**定位对照**：本页与下列同批各页均为 [公众号策展](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md) 的索引级摘要，未逐条核对原文实验表，彼此**不共享同一评测协议**，不可据此横比数字。
+> 下表只做**定位对照**：本页与下列同批各页均为 [公众号策展](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md) 的索引级摘要，仅作机制定位，彼此**不共享同一评测协议**，不可据此横比数字。
 
 | 对照 | 差异读法 |
 |------|----------|
@@ -97,6 +98,18 @@ flowchart TD
 1. 核心贡献：3D 场景条件闭环 VLN 世界导航模型：冻结几何编码器整合单目历史为 token，联合生成未来视角与动作，闭环 RL 优化，优于 2D 条件与强 VLM 策略。
 2. 开源结论：**待核实** — 以项目页/仓库实际链接为准。
 3. 横向对照见 [技术地图](../overview/vla-weekly-trends-2026-08-10-part1-technology-map.md)，避免与同 arXiv 重复造页。
+
+## 原文核对：结果的适用边界
+
+表 1 单目 RGB 推理下，WNM-3D 在 GN-Bench 已见/未见成功率为 88.7%/53.5%，WNM-2D 为 75.6%/45.9%；同表还有路径长度和 SPL，不能用成功率单独代表效率。表 2 的 VLN-CE R2R Val-Unseen 是另一协议。
+
+## 工程实践
+
+训练数据可以含几何监督，部署接口仍应记录实际传入的 RGB 与控制动作；评测同时报告 SR、SPL、误差和轨迹长度。
+
+## 局限
+
+未见环境与已见环境差距仍明显，不以仿真表现替代真机鲁棒性。
 
 ## 关联页面
 

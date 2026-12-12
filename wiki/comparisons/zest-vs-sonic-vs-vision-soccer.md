@@ -15,7 +15,7 @@ tags:
   - tsinghua
   - bytedance
 status: complete
-updated: 2026-08-27
+updated: 2026-12-12
 related:
   - ../entities/paper-zest.md
   - ../methods/zest.md
@@ -40,6 +40,10 @@ sources:
   - ../../sources/papers/humanoid_rl_stack_26_learning_vision_driven_reactive_soccer_skills_fo.md
   - ../../sources/sites/humanoid-kick-vision-driven-soccer.md
 summary: "Science Robotics 11(117) 同期三篇不是互相竞争的通用 tracker：ZEST 是参考→真机技能的编译器，SONIC 是可被上层调用的运动底座，视觉足球是带噪感知下的任务闭环。选型看你缺的是配方、接口还是视觉不确定性。"
+original:
+  - ../../sources/papers/zest.md
+  - ../../sources/papers/bfm_awesome_sonic_arxiv_2511_07820.md
+  - ../../sources/papers/humanoid_rl_stack_26_learning_vision_driven_reactive_soccer_skills_fo.md
 ---
 
 # ZEST vs SONIC vs 视觉足球：人形学习控制三层对比
@@ -155,8 +159,11 @@ flowchart TB
 - [具身大模型分类学选型闭环](../queries/embodied-fm-taxonomy-loop.md) — SONIC token 作为 VLA 身体接口时，先看上层选哪一类模型
 - [BeyondMimic](../methods/beyondmimic.md) / [GMT](../entities/paper-gmt.md) / [BFM-Zero](../entities/paper-bfm-zero.md)
 
-## 参考来源
+### 评测口径复核
 
+按原文把三类指标分别记录：ZEST 的轨迹技能执行检验参考动作经过适配后是否在真机达到目标，不代表在线视觉闭环；SONIC 重点是运动参考的跟踪与可组合性，不以足球得分为优化目标；足球策略含视觉定位与反应，球轨迹不等同于给定动作轨迹。若做工程对照，固定机体、控制频率、动作参考可用条件和安全中断规则后才比较成功率。
+
+## 参考来源
 - [wechat_embodied_ai_lab_scirobotics_three_humanoid_papers_2026.md](../../sources/blogs/wechat_embodied_ai_lab_scirobotics_three_humanoid_papers_2026.md) — 三篇的公众号中文编译
 - [zest.md](../../sources/papers/zest.md)
 - [sonic-humanoid-motion-tracking.md](../../sources/repos/sonic-humanoid-motion-tracking.md)

@@ -58,3 +58,8 @@
 - 新建 `sources/datasets/offroad-global-nav.md`。
 - 交叉 [`a-star`](../../wiki/methods/a-star.md)、[`mppi`](../../wiki/methods/mppi.md)、[`mobile-robot-navigation-planning-methods`](../../wiki/comparisons/mobile-robot-navigation-planning-methods.md)、[`paper-travexplorer`](../../wiki/entities/paper-travexplorer.md)。
 - 注册机构 alias `arl`（DEVCOM ARL）；`texas-am` 已在注册表。
+
+## 2026-12-12 原文核对
+
+- **通读：** 已完成
+- 通读与现有题名及已引指标对应的 [v1](https://arxiv.org/pdf/2607.23743v1)：全局可通行性、路径评价与受限实机对照。已另核对 v3 更改题名，正文数值以 v1 为准；干预约下降是相对所测局部规划器，不是真实风险保证。

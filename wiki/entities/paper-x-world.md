@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-models, generative-world-models, autonomous-driving, multi-camera, video-diffusion, vla, xpeng]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 arxiv: "2603.19979"
 related:
   - ../methods/generative-world-models.md
@@ -15,9 +15,12 @@ related:
   - ./paper-turingvit.md
   - ./paper-m4world.md
 sources:
+  - ../../sources/papers/x_world_arxiv_2603_19979_fulltext_audit_20261212.md
   - ../../sources/papers/x_world_arxiv_2603_19979.md
   - ../../sources/sites/x-world-1-github-io.md
 summary: "X-World（arXiv:2603.19979，小鹏）：动作条件的 7 摄自车中心生成式世界模型，支持长视界可控视频仿真与外观/交通控制；项目页截至入库日未开源；配套 X-Cache 推理加速。"
+original:
+  - ../../sources/papers/x_world_arxiv_2603_19979_fulltext_audit_20261212.md
 ---
 
 # X-World（Controllable Ego-Centric Multi-Camera World Models）
@@ -135,8 +138,11 @@ flowchart TB
 - [M⁴World](./paper-m4world.md) — 美团等环视+LiDAR 物体可控驾驶 WM（对照）
 - [TuringViT](./paper-turingvit.md) — 同机构视觉编码器底座
 
-## 参考来源
+### 原文评测口径
 
+§4 先做双向 I2V，强化对既有动作、布局与场景编辑条件的跟随，再做因果少步训练，使未来帧能作为下一段闭环观测。§5 把自车动作、场景对象、长时序、多视角和文本外观分开测；§6 的策略用法消费的是**生成**观测。做对照时应分别抽查相机重叠区的一致性、自车动作响应与长程漂移，而不是用看起来逼真替代闭环控制误差。
+
+## 参考来源
 - [X-World 论文摘录（arXiv:2603.19979）](../../sources/papers/x_world_arxiv_2603_19979.md)
 - [X-World 项目页归档](../../sources/sites/x-world-1-github-io.md)
 

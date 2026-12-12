@@ -31,6 +31,8 @@ sources:
   - ../../sources/repos/kinebench.md
   - ../../sources/blogs/wechat_embodied_ai_lab_world_model_physics_fidelity.md
 summary: "KineBench（arXiv:2607.19876，ECCV 2026，TeleAI 等）：IDM-free 闭环评测——YOLO+MoGe+FoundationPose 抽 6D EEF，ManiSkill3 执行；SPARC/Manipulability 辅助；20 任务四套件；官方 MIT 仓含 kinebench/ 包与 run_eval。"
+original:
+  - ../../sources/papers/kinebench_arxiv_2607_19876.md
 ---
 
 # KineBench（IDM-free 运动学接地的具身世界模型基准）

@@ -56,3 +56,8 @@
 
 - 升格 [`wiki/overview/robot-rl-motion-control-pipeline.md`](../../wiki/overview/robot-rl-motion-control-pipeline.md) 作为专栏 06 管线父节点。
 - 交叉：[`wiki/concepts/embodied-rl-minimal-closed-loop.md`](../../wiki/concepts/embodied-rl-minimal-closed-loop.md)、[`wiki/methods/ppo.md`](../../wiki/methods/ppo.md)、[`wiki/concepts/privileged-training.md`](../../wiki/concepts/privileged-training.md)、[`wiki/concepts/domain-randomization.md`](../../wiki/concepts/domain-randomization.md)、[`wiki/overview/humanoid-rl-policy-training-five-modules.md`](../../wiki/overview/humanoid-rl-policy-training-five-modules.md)、[`wiki/overview/shenlan-embodied-ai-fundamentals-series.md`](../../wiki/overview/shenlan-embodied-ai-fundamentals-series.md)。
+
+## 2026-12-12 原文核对
+
+- **通读：** 已完成
+- 核对原始落盘全文（374 行）：单步交互、完整管线、PPO、特权信息、奖励、域随机化、并行仿真与总结；分层频率是文中示例，不是所有机型的要求。

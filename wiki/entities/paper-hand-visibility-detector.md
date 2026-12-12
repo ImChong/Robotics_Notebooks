@@ -15,7 +15,7 @@ tags:
   - omron-sinic-x
   - u-tokyo
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.11574"
 code: https://github.com/ryhara/hand_visibility_detector
 related:
@@ -32,6 +32,8 @@ sources:
   - ../../sources/papers/hand_visibility_detector_arxiv_2608_11574.md
   - ../../sources/repos/hand_visibility_detector.md
   - ../../sources/blogs/wechat_embodied_station_world_model_exec_10_papers_2026-08-19.md
+original:
+  - ../../sources/notes/node-health-inbound-2026-12-12-r23.md
 summary: "Hand Visibility Detector（庆应/AIST/欧姆龙 SINIC X/东大，arXiv:2608.11574）：冻结 HaMeR/WiLoR，只训 0.83M visibility head，估计 MANO 21 关节可见概率。HInt mAP 0.931；多视三角化重投影最多降 10.1%。GitHub+HF 已开源（研究/非商用）。"
 ---
 
@@ -75,7 +77,7 @@ summary: "Hand Visibility Detector（庆应/AIST/欧姆龙 SINIC X/东大，arXi
 | 训练数据 | HInt：25,273 / 5,374 |
 | 开源（截至 2026-09-09） | **已开源、可运行**：[`ryhara/hand_visibility_detector`](https://github.com/ryhara/hand_visibility_detector) + [HF 权重](https://huggingface.co/ryhara/hand-visibility-detector) / [Space](https://huggingface.co/spaces/ryhara/hand-visibility-detector) / [HF Papers](https://huggingface.co/papers/2608.11574)。许可为 **研究/非商用**，叠加上游 |
 
-## 方法与核心结构
+## 核心机制：逐关节可见性预测
 
 | 模块 | 作用 |
 |------|------|
@@ -204,6 +206,8 @@ sequenceDiagram
 - [感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md) — 感知输出要被下游忠实消费
 
 ## 参考来源
+
+- [本轮原文核对](../../sources/notes/node-health-inbound-2026-12-12-r23.md)
 
 - [hand_visibility_detector_arxiv_2608_11574.md](../../sources/papers/hand_visibility_detector_arxiv_2608_11574.md)
 - [hand_visibility_detector 仓库归档](../../sources/repos/hand_visibility_detector.md)

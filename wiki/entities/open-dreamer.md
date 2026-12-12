@@ -19,6 +19,8 @@ sources:
   - ../../sources/repos/reactor-team-open-dreamer.md
   - ../../sources/sites/open-dreamer.md
 summary: "Open Dreamer 是 Dreamer 4 的开源 JAX/Flax 复现：因果视频 tokenizer + 动作条件潜动力学训练管线，配套推理仓、HF Orbax 权重与浏览器实时 Minecraft demo；完整 BC/RL agent 环仍在 roadmap。"
+original:
+  - ../../sources/repos/open-dreamer.md
 ---
 
 # Open Dreamer

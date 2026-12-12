@@ -62,3 +62,8 @@
 - [EmbodiedSkills GitHub](https://github.com/DCDmllm/EmbodiedSkills) — 安装、`embodiedskills-run`、训练文档
 - [arXiv:2609.01281](https://arxiv.org/abs/2609.01281) — skill contract 与 guarded transition 形式化
 - [Harness VLA（arXiv:2607.08448）](../../wiki/entities/paper-harness-vla.md) — 冻结 VLA 原语 + 记忆编排对照
+
+## 2026-12-12 原文核对
+
+- **通读：** 已完成
+- 通读与此归档标题/数据表匹配的 [v1](https://arxiv.org/pdf/2609.01281v1)；页面保留历史 v1 实验体系；[v2](https://arxiv.org/abs/2609.01281v2) 已改题，扩展为 WAM-augmented Cascaded Skills，勿将新版设置直接等同旧版。

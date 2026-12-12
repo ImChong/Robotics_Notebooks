@@ -25,6 +25,8 @@ sources:
   - ../../sources/papers/uni_vlat_arxiv_2609_35450.md
   - ../../sources/sites/uni-vlat-github-io.md
 summary: "Uni-VLaT（arXiv:2609.35450v2；清华、北航、中国传媒大学、香港大学）：通过全身触觉与触觉锚定的多模态未来预测适配预训练 VLA；G1 五任务均值 75%，官网仍标注代码即将发布。"
+original:
+  - ../../sources/papers/uni_vlat_arxiv_2609_35450.md
 ---
 
 # Uni-VLaT（arXiv:2609.35450）

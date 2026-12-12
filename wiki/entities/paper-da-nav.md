@@ -21,6 +21,8 @@ tags:
 status: complete
 updated: 2026-12-12
 arxiv: "2607.11638"
+original:
+  - ../../sources/notes/node-health-inbound-2026-12-12-r08.md
 summary: "DA-Nav（arXiv:2607.11638）：用商业导航方向指令做城市尺度户外 VLN；图像平面离散 spatial grounding + CoT 偏离恢复；ReDA 数据集；CARLA SoTA（CSR≈98%），零样本 Go2 / 乐聚 Kuavo-V 公里级导航；截至入库日未开源。"
 related:
   - ../tasks/vision-language-navigation.md
@@ -181,7 +183,13 @@ flowchart LR
 - [Green for Go](./paper-green-for-go-vla-nav-grounding.md) — 冻结导航 VLA 的可通行 overlay（另一类 grounding；未开源）
 - [行为克隆](../methods/behavior-cloning.md) — 纯专家示范在闭环 OOD 下的局限对照
 
+## 版本与评测口径
+
+本页的 CARLA 表对应 [arXiv v2](https://arxiv.org/abs/2607.11638v2)。[v3](https://arxiv.org/abs/2607.11638v3) 另报告 56.16% 的未见城区结果；不要把两个版本合并成同一试验，也不要把纠偏事件的成功率当成整条路线成绩。
+
 ## 参考来源
+
+- [本轮原文核对](../../sources/notes/node-health-inbound-2026-12-12-r08.md)
 
 - [DA-Nav 论文摘录（arXiv:2607.11638）](../../sources/papers/da_nav_arxiv_2607_11638.md)
 

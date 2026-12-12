@@ -18,7 +18,10 @@ related:
   - ./paper-amp-survey-08-more.md
   - ./paper-tramp-vision-assisted-bipedal-locomotion.md
   - ./leju-robotics.md
+original:
+  - ../../sources/papers/health_20261212_rank_129_2606_06944.md
 sources:
+  - ../../sources/papers/health_20261212_rank_129_2606_06944.md
   - ../../sources/papers/t_gmp_terrain_conditioned_generative_motion_priors_arxiv_2606_06944.md
   - ../../sources/papers/motion_cerebellum_survey_02_t_gmp.md
   - ../../sources/sites/t-gmp.md
@@ -215,7 +218,14 @@ flowchart TB
 - 对照实体：[GMP #06](./paper-amp-survey-06-natural-humanoid-robot-locomotion-wi.md)、[MoRE #08](./paper-amp-survey-08-more.md)、[TRAMP](./paper-tramp-vision-assisted-bipedal-locomotion.md)
 - 机构/平台：[乐聚机器人](./leju-robotics.md)
 
+
+## 工程实践
+
+记录测得的局部高程与脚接触状态，把过障任务分成仿真条件插值、实机未见地形两组；用同一过障阈值核算成功，不用平滑度代替走完。
+
 ## 参考来源
+
+- [版本固定的原文核对](../../sources/papers/health_20261212_rank_129_2606_06944.md)：§5 Table 1 的七种地形穿越率与 §5.5 真机展示是不同证据；动作自然度指标也不能代替成功率。附录 Tables 2–5 涵盖采样、观测、PPO 和奖励；可据此审查 actor/critic 是否使用了不同的观测，不把训练特权信号当部署输入。
 
 - [T-GMP 论文归档（arXiv:2606.06944）](../../sources/papers/t_gmp_terrain_conditioned_generative_motion_priors_arxiv_2606_06944.md)
 - [运动小脑策展索引 #02/64](../../sources/papers/motion_cerebellum_survey_02_t_gmp.md)

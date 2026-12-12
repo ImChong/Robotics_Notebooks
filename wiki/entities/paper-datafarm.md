@@ -14,7 +14,10 @@ related:
   - ../methods/imitation-learning.md
   - ./paper-lit-latent-interface-training.md
   - ../overview/vla-tamp-planning-11-papers-technology-map.md
+original:
+  - ../../sources/papers/health_20261212_rank_124_2609_12316.md
 sources:
+  - ../../sources/papers/health_20261212_rank_124_2609_12316.md
   - ../../sources/papers/datafarm_arxiv_2609_12316.md
   - ../../sources/blogs/wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md
 summary: "对齐配置密度与轨迹潜变量分布的 TAMP 数据生成，使规划轨迹更像 VLA 预训练分布；平均成功率 56.7% vs raw TAMP 8.3%。"
@@ -84,7 +87,7 @@ flowchart TD
 |----|----------|
 | 要点 | 三桌面 + 布料折叠：DATAFARM 56.7%，raw TAMP 8.3%，人工遥操 61.7%；OOD 可变形物体微调后 85%。 |
 
-- **读法：** 本页为清单摘要，上表取自 [公众号盘点](../../sources/blogs/wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md) 与项目页；具体对照方法、任务集与逐项指标以 **原文 PDF** 为准。
+- **读法：** §V Table I 同报任务成功和子目标完成比例，56.7% 是所列任务组平均；Table II 的几何约束是另外一项测试。
 
 ## 与其他工作对比
 
@@ -112,12 +115,23 @@ flowchart TD
 - [Generative World Models](../methods/generative-world-models.md)
 - [Manipulation](../tasks/manipulation.md)
 
+
+## 工程实践
+
+在同一组任务和轨迹数下，固定 VLA 底座，对比原始规划轨迹、分布对齐轨迹及人工示范；分别记录完成率与任务进度。
+
+## 局限与风险
+
+规划器依赖任务约束与场景配置，参考分布覆盖不足时无法据此推断失败恢复或任意新任务也能提高。
+
 ## 参考来源
+
+- [版本固定的原文核对](../../sources/papers/health_20261212_rank_124_2609_12316.md)：§V Table I 同报任务成功和子目标完成比例，56.7% 是所列任务组平均；Table II 的几何约束是另外一项测试。附录 Table III 的 98 项描述量是七个关节各 14 项；不能假定其配置密度适用于任意本体。
 
 - [datafarm_arxiv_2609_12316.md](../../sources/papers/datafarm_arxiv_2609_12316.md)
 - [wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md](../../sources/blogs/wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md)
 - [arXiv:2609.12316](https://arxiv.org/abs/2609.12316)
-- [arXiv PDF](https://arxiv.org/pdf/2609.12316)：已通读方法部分（实验与附录以略读为准）：§III 问题设定、§IV 分布对齐 TAMP（预备知识、方法概览、参考模型学习、分布对齐规划）
+- [arXiv PDF](https://arxiv.org/pdf/2609.12316v1)：本次核对覆盖主文与随附材料。
 
 ## 推荐继续阅读
 

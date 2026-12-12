@@ -25,7 +25,10 @@ related:
   - ./paper-masked-visual-actions.md
   - ./lerobot.md
   - ../entities/paper-harness-vla.md
+original:
+  - ../../sources/papers/health_20261212_rank_131_2607_18709.md
 sources:
+  - ../../sources/papers/health_20261212_rank_131_2607_18709.md
   - ../../sources/papers/robointer_1_5_arxiv_2607_18709.md
   - ../../sources/repos/robointer.md
   - ../../sources/sites/lihaohn-robointer-github-io.md
@@ -191,7 +194,10 @@ sequenceDiagram
 - [Masked Visual Actions](./paper-masked-visual-actions.md) — 另一类结构化视觉条件 WM
 - [VLA 开源复现景观](../overview/vla-open-source-repro-landscape-2025.md) — 复现选型
 
+
 ## 参考来源
+
+- [版本固定的原文核对](../../sources/papers/health_20261212_rank_131_2607_18709.md)：真机少样本桌面实验中，IC-E2E ID 77.3%、OOD 58.3%；EC-E2E ID 68.3%、OOD 60.0%，比较不能只取其一。把中间表示质量、世界视频和真实操作的指标分开；更小的分布外下降不表示每种场景都更高。
 
 - [RoboInter1.5 论文摘录](../../sources/papers/robointer_1_5_arxiv_2607_18709.md)
 - [InternRobotics/RoboInter 仓库归档](../../sources/repos/robointer.md)

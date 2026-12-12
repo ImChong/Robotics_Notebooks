@@ -90,3 +90,12 @@
 - [x] 方法要点与开源核查（2026-08-28 复核项目页仍为 Coming soon）
 - [x] wiki 实体与技术地图回链
 - [x] 对照 Articraft / PhysX-Omni / DoorMan / ACT / Agentic Real2Sim
+
+本轮原文链接：[arXiv 2608.20251v1 PDF](https://arxiv.org/pdf/2608.20251v1)。
+
+DoorTwin 的几何外观评价与闭环动作成功是不同指标；数据生成阶段的参数化技能程序是在仿真中执行和修订，真机运行的是双深度 ArticuACT，不是让生成技能程序现场重试。复现实验至少应分开记录抓柄、解锁、推开和底盘通过。
+
+## 本轮核对记录
+
+- **通读：** 已完成
+- **核对范围：** 通读 [arXiv 2608.20251v1 PDF](https://arxiv.org/pdf/2608.20251v1)（8 页）；核对 原文门体重建、专家轨迹生成、ArticuACT、仿真及真机实验。未运行训练、仿真或真机。

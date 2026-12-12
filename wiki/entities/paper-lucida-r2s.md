@@ -13,7 +13,7 @@ tags:
   - pku
   - zju
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.30821"
 related:
   - ../concepts/sim2real.md
@@ -26,9 +26,12 @@ related:
   - ../concepts/simulation-evaluation-infrastructure.md
   - ../comparisons/sim2real-vs-real2sim-fine-tuning.md
 sources:
+  - ../../sources/papers/lucida_r2s_arxiv_2608_30821_fulltext_audit_20261212.md
   - ../../sources/papers/lucida_r2s_arxiv_2608_30821.md
   - ../../sources/sites/lucida-r2s-github-io.md
 summary: "Lucida（arXiv:2608.30821，ByteDance Seed × PKU × ZJU）：把室内多视角捕获写成可编辑物体资产 + 场景图。Parse 只收证据、Generate 做 amodal 补全、GizmoAct 在 3D 编辑器 GUI 上闭环对齐 9-DoF；R2S-Scene 场景 F-Score 0.924。截至入库日未开源。"
+original:
+  - ../../sources/papers/lucida_r2s_arxiv_2608_30821_fulltext_audit_20261212.md
 ---
 
 # Lucida：组合式 Real-to-Sim 场景建模
@@ -166,8 +169,11 @@ flowchart TB
 - [仿真评测基础设施](../concepts/simulation-evaluation-infrastructure.md) — real-to-sim 评测口径（本文未走 Pearson）
 - [Sim2Real 残差适配 vs Real2Sim vs 真机 RL](../comparisons/sim2real-vs-real2sim-fine-tuning.md) — 迁移路径选型
 
-## 参考来源
+### 复核：识别、可移动资产与放置分别验收
 
+在同一批带相机位姿的 RGB-D 上，先锁定物体匹配和景深尺度，再记录单体 ADD-SB/3D IoU 和场景级 Chamfer/F-Score。GizmoAct 可以从不同粗位姿源初始化，但 Table 6 将训练分布匹配 Boxer 作为独立干预，其结果不是「任意初始化都等价」。对可动部件或接触任务仍需另外验证关节、质量和碰撞。
+
+## 参考来源
 - [lucida_r2s_arxiv_2608_30821.md](../../sources/papers/lucida_r2s_arxiv_2608_30821.md) — 论文摘录与开源核查
 - [lucida-r2s-github-io.md](../../sources/sites/lucida-r2s-github-io.md) — 项目页结构与资源行
 - [arXiv:2608.30821](https://arxiv.org/abs/2608.30821) — 原文（Submitted 2026-08-31）

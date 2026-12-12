@@ -2,8 +2,9 @@
 type: comparison
 tags: [task-space, latent-representation, forward-backward, bfm, bfm-zero, intact, mimic, sonic, vla, world-models, humanoid, locomotion, manipulation, comparison, engineering-selection, roboparty]
 status: complete
-updated: 2026-08-04
+updated: 2026-12-12
 sources:
+  - ../../sources/papers/intact_arxiv_2607_26056_fulltext_audit_20261212.md
   - ../../sources/blogs/zhihu_jagger_task_space_fb_bfm_intact_mimic_vla.md
   - ../../sources/papers/bfm_awesome_bfm_zero_arxiv_2511_04131.md
   - ../../sources/papers/intact_arxiv_2607_26056.md
@@ -25,6 +26,11 @@ related:
   - ../queries/embodied-fm-taxonomy-loop.md
   - ./vlm-vln-vla-vlx-world-model-taxonomy.md
 summary: "把 FB / BFM-Zero / INTACT / Mimic / VLA 放到同一「任务空间 latent 几何」坐标系：数据之外，目标函数定义域（正交任务球、Goal-Reach 子空间、欧氏跟踪曲线、稀疏语义投影）决定覆盖形状、可拼接性、精度与 OOD 转移；并挂接 RL 相对 MPC 的接触平滑读法。"
+original:
+  - ../../sources/papers/intact_arxiv_2607_26056_fulltext_audit_20261212.md
+  - ../../sources/papers/bfm_awesome_bfm_zero_arxiv_2511_04131.md
+  - ../../sources/repos/mimiclite.md
+  - ../../sources/repos/roboparty_ufo.md
 ---
 
 # FB / BFM-Zero / INTACT / Mimic / VLA：任务空间表征对比
@@ -156,8 +162,11 @@ flowchart TB
 - [具身大模型分类学选型闭环](../queries/embodied-fm-taxonomy-loop.md)
 - [VLM/VLN/VLA/VLX/WM 分类](./vlm-vln-vla-vlx-world-model-taxonomy.md)
 
-## 参考来源
+## 核心原理与工程实践
 
+先定任务条件是什么：奖励可用时检查 FB/BFM-Zero 的奖励嵌入；视觉目标明确时检查 INTACT 的直接控制及局部验证分别是否启用；有参考序列时检查 Mimic 的时间对齐；语言指令作为入口时再确定 VLA 的动作接口。为每条路线记录实际部署仍需的观测、先验和额外训练，不比较没有共同协议的单项百分比。知乎长文用于策展，不把它作为这些方法的原始论文。
+
+## 参考来源
 - [zhihu_jagger_task_space_fb_bfm_intact_mimic_vla.md](../../sources/blogs/zhihu_jagger_task_space_fb_bfm_intact_mimic_vla.md) — 知乎专栏原文编译（<https://zhuanlan.zhihu.com/p/2066468645300180732>）
 - [bfm_awesome_bfm_zero_arxiv_2511_04131.md](../../sources/papers/bfm_awesome_bfm_zero_arxiv_2511_04131.md)
 - [intact_arxiv_2607_26056.md](../../sources/papers/intact_arxiv_2607_26056.md)

@@ -31,6 +31,8 @@ sources:
   - ../../sources/papers/echo-in-the-steps_arxiv_2609_28960.md
   - ../../sources/sites/echo-in-the-steps-github-io.md
 summary: "Echo in the Steps（arXiv:2609.28960，清华，CoRL 2026）：显著性先验+门控深度记忆+交替对称损失；G1 仅机载深度跑稀疏踏点跑酷；仿真均值 SR 92.7%、相对 Hiking +16.7 pt；Jetson Orin NX 真机；代码待发布。"
+original:
+  - ../../sources/papers/echo-in-the-steps_arxiv_2609_28960.md
 ---
 
 # Echo in the Steps（arXiv:2609.28960）

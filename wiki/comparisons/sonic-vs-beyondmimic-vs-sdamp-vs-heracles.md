@@ -2,8 +2,9 @@
 type: comparison
 tags: [humanoid, whole-body-tracking, wbt, motion-tracking, sonic, beyondmimic, sd-amp, heracles, amp, diffusion, foundation-model, comparison, engineering-selection]
 status: complete
-updated: 2026-09-10
+updated: 2026-12-12
 sources:
+  - ../../sources/papers/humanoid_rl_stack_15_beyondmimic_from_motion_tracking_to_versatile_hu_fulltext_audit_20261212.md
   - ../../sources/papers/bfm_awesome_sonic_arxiv_2511_07820.md
   - ../../sources/papers/humanoid_rl_stack_17_sonic_supersizing_motion_tracking_for_natural_hu.md
   - ../../sources/papers/bfm_awesome_beyondmimic_arxiv_2508_08241.md
@@ -32,6 +33,11 @@ related:
   - ../tasks/balance-recovery.md
   - ../methods/whole-body-motion-tracking.md
 summary: "SONIC / BeyondMimic / SD-AMP / Heracles 四条全身运动跟踪（WBT）方法谱系对比：规模化监督预训练 vs 失败率驱动的精确 tracking vs 状态门控双判别器 AMP vs 状态条件扩散中间件；从参考池规模、训练目标、跨任务一般化、OOD 行为与真机交付五个维度给出选型坐标。"
+original:
+  - ../../sources/papers/humanoid_rl_stack_15_beyondmimic_from_motion_tracking_to_versatile_hu_fulltext_audit_20261212.md
+  - ../../sources/papers/bfm_awesome_sonic_arxiv_2511_07820.md
+  - ../../sources/papers/unified_walk_run_recovery_sdamp_arxiv_2605_18611.md
+  - ../../sources/papers/heracles_humanoid_diffusion_arxiv_2603_27756.md
 ---
 
 # SONIC vs BeyondMimic vs SD-AMP vs Heracles：四条 WBT 方法谱系对比
@@ -239,8 +245,19 @@ flowchart TD
 | HRL | Hierarchical Reinforcement Learning | 高层技能 + 低层控制分层结构的强化学习 |
 | Retargeting | Motion Retargeting | 将人体/动物动作映射到目标机器人骨架 |
 
-## 参考来源
+## 为什么重要
 
+四个工作解决的不是同一种失败：多参考预训练规模、把参考组合成下游目标、跌倒后的恢复模式，以及偏离参考后的在线修正。把它们混成跟踪成功率，反而丢失各方法最关键的控制接口。
+
+## 核心原理与工程实践
+
+按输入协议做四条验收：条件 token→SONIC、目标引导→BeyondMimic、重力门控训练→SD-AMP、跟踪偏差→Heracles。固定本体与参考动作，用分层指标报告正常误差、注入偏差后的恢复时间和任务完成率。只有具备相同任务、地形与干预条件时才计算横向差异。
+
+## 局限与风险
+
+同为 G1 不等于同型号、同关节配置或同安全策略。论文中的运动示范、现有开源 tracker 与完整下游任务代码是三个不同证据，不从一个推断另两个。
+
+## 参考来源
 - [SONIC（规模化人体运动跟踪驱动的人形全身控制）](../../sources/repos/sonic-humanoid-motion-tracking.md) — SONIC 项目页与代码入口
 - [bfm_awesome_sonic_arxiv_2511_07820.md](../../sources/papers/bfm_awesome_sonic_arxiv_2511_07820.md) — SONIC arXiv 摘要与方法栈
 - [humanoid_rl_stack_17_sonic_supersizing_motion_tracking_for_natural_hu.md](../../sources/papers/humanoid_rl_stack_17_sonic_supersizing_motion_tracking_for_natural_hu.md) — SONIC 在 42 篇 HRL 栈中的策展条目

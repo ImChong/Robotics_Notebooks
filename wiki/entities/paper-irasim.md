@@ -31,6 +31,7 @@ sources:
   - ../../sources/sites/gen-irasim-github-io.md
   - ../../sources/blogs/wechat_embodied_ai_lab_world_model_physics_fidelity.md
 summary: "IRASim（arXiv:2406.14540，ByteDance×HKUST）：DiT + 帧级动作条件做 trajectory-to-video；细粒度机–物交互视频支撑策略评估与模型规划（Push-T IoU 0.637→0.961）；Apache-2.0 已开源含数据/checkpoints。"
+original: ../../sources/papers/irasim_arxiv_2406_14540.md
 ---
 
 # IRASim（细粒度操作世界模型 · arXiv:2406.14540）
@@ -133,6 +134,8 @@ flowchart LR
 
 ## 源码运行时序图
 
+复核 [c72b6da 的 main.py](https://github.com/bytedance/IRASim/blob/c72b6dade6fcd65971e0aa8ab49ea39b15108c90/main.py) 的模型／数据入口和验证函数，以及同提交 README 区分的短轨迹与长轨迹脚本。演示生成视频，不等同于向机器人驱动发命令。
+
 节点对齐 [`sources/repos/irasim.md`](../../sources/repos/irasim.md)。
 
 ```mermaid
@@ -199,6 +202,10 @@ sequenceDiagram
 | **规划介质** | 像素/latent 视频 | 像素视频 | **表征空间** | 多视角视频 + 早停 |
 | **开源** | **完整** 数据+权重 | 部分（LoRA；渲染 soon） | **完整** 权重+AC | **确认未开源** |
 | **代表叙事** | 细粒度交互 + Push-T 规划 | 前向/逆向统一 + r=0.982 | 互联网预训练 + 少机器人数据 | 自一致评估 \(r=0.929\) |
+
+## 原文核对：结果的适用边界
+
+表 1/2 的视频预测、表 4 的策略排序相关性和表 5 的规划成功率不能互换。真实规划复核见附录 G；只报告已测试场景，不将模型评价当作证明所有失败物理都预测正确。
 
 ## 关联页面
 

@@ -13,7 +13,10 @@ related:
   - ./karpathy-autoresearch.md
   - ../methods/generative-world-models.md
   - ../queries/real-robot-policy-autoresearch-harness.md
+original:
+  - ../../sources/papers/health_20261212_rank_125_2609_14858.md
 sources:
+  - ../../sources/papers/health_20261212_rank_125_2609_14858.md
   - ../../sources/papers/dream_rsi_arxiv_2609_14858.md
   - ../../sources/sites/dream-rsi-com.md
   - ../../sources/repos/dream-rsi.md
@@ -171,7 +174,10 @@ sequenceDiagram
 - [生成式世界模型](../methods/generative-world-models.md)
 - [真机策略 autoresearch 闭环](../queries/real-robot-policy-autoresearch-harness.md)
 
+
 ## 参考来源
+
+- [版本固定的原文核对](../../sources/papers/health_20261212_rank_125_2609_14858.md)：§4 的 KernelBench 以数值正确性门槛与内核运行时间计成绩；1.79–2.43 倍是达到近似速度所需生成次数的差别，不是机器人样本效率。附录 C 的 PACEvolve 轨迹给出特定对照；回放世界中的提升不等价于开放物理环境中的终身学习与安全。
 
 - [Dream-RSI 论文归档](../../sources/papers/dream_rsi_arxiv_2609_14858.md)
 - [dream-rsi.com 项目页归档](../../sources/sites/dream-rsi-com.md)

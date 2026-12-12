@@ -26,6 +26,8 @@ sources:
   - ../../sources/datasets/cenwerem-parcelstow.md
   - ../../sources/blogs/wechat_embodied_station_7_papers_contact_manipulation_2026-09-02.md
 summary: "ParcelStow（arXiv:2609.01453，UMD）：Isaac Lab 上 G1 L6 灵巧手包裹插入，比较脚本专家与 ACT 的时间鲁棒性；r=1 均 100%，r=2 专家 84% / ACT 53%；代码+HF 已开源，无真机。"
+original:
+  - ../../sources/papers/parcelstow_arxiv_2609_01453.md
 ---
 
 # ParcelStow：模仿学习是否保留时间鲁棒性？

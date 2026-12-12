@@ -7,7 +7,7 @@ tags:
   - cross-embodiment
   - manipulation
 status: complete
-updated: 2026-09-21
+updated: 2026-12-12
 arxiv: "2609.21948"
 related:
   - ../overview/contact-rich-sim-10-papers-technology-map.md
@@ -15,10 +15,13 @@ related:
   - ../tasks/manipulation.md
   - ../methods/vla.md
 sources:
+  - ../../sources/papers/gala_arxiv_2609_21948_fulltext_audit_20261212.md
   - ../../sources/papers/gala_arxiv_2609_21948.md
   - ../../sources/sites/gala.md
   - ../../sources/blogs/wechat_embodied_station_contact_rich_sim_10_papers_2026-09-21.md
 summary: "GALA（arXiv:2609.21948）：UEMR 把 3D 末端几何运动纳入 latent action 预训练；RoboCasa-GR1 68.3%、真机四任务平均 75.5%，移除 UEMR 后真机降至 68.5%。"
+original:
+  - ../../sources/papers/gala_arxiv_2609_21948_fulltext_audit_20261212.md
 ---
 
 # GALA（arXiv:2609.21948）
@@ -110,8 +113,15 @@ flowchart TD
 - [manipulation](../tasks/manipulation.md)
 - [vla](../methods/vla.md)
 
-## 参考来源
+## 工程实践
 
+验证跨本体表征时至少分三步：先测异本体几何动作配对，再锁定 VLA 骨干与训练数据做 GR-1 模拟对照，最后做真实机器人重复试验。用共享运动几何表示跨人手、灵巧手、夹爪，是表示层假设，不是直接映射关节或共享可执行力矩。
+
+## 局限与风险
+
+不把动作空间泛化读成硬件安全或任意新手型泛化。论文 Table III（仅 GR-1）为 55.7%，Table IV（多本体联合）为 68.3%，Table V（四项真机、每项 50 次）平均 75.5%；相应对照 HARP-VLA 为 71.5%。三组结果不是同分布增量；真机数据按作者协议收集，未做本地复现。
+
+## 参考来源
 - [gala_arxiv_2609_21948.md](../../sources/papers/gala_arxiv_2609_21948.md)
 - [wechat_embodied_station_contact_rich_sim_10_papers_2026-09-21.md](../../sources/blogs/wechat_embodied_station_contact_rich_sim_10_papers_2026-09-21.md)
 - [arXiv:2609.21948](https://arxiv.org/abs/2609.21948)

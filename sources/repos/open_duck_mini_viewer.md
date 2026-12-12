@@ -30,6 +30,8 @@
 
 ---
 
+> 下文为入库时动画版本的历史记录；当前双后端与 MuJoCo/ONNX 运行口径见末尾原文复核及 wiki 页。
+
 ## 为什么值得保留
 
 - 把 Open Duck Mini **从「要打印/要 Pi」降到「打开浏览器」**，适合教学、选型预览、CAD 爆炸图检查。
@@ -87,3 +89,8 @@
 | 整机生态 | `wiki/entities/open-duck-mini.md` |
 | 对照：多格式 + 物理 | `wiki/entities/robot-viewer.md` |
 | 任务 | `wiki/tasks/locomotion.md` |
+
+## 2026-12-12 原文核对
+
+- **通读：** 已完成
+- 通读 [fdabb50 上游 README 与 architecture](https://github.com/mertcookimg/Open_Duck_Mini_Viewer/blob/fdabb505302c97a56efdb947b383dbfce5c7bec9/docs/architecture.md)，并静态检查后端、Worker、引擎和姿态转换；该提交的动画与物理模拟是两条路径；未运行浏览器或上机。

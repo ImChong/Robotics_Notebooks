@@ -20,6 +20,8 @@ sources:
   - ../../sources/raw/wechat_shenlan_rl_motion_control_pipeline_2026-06-25.md
   - ../../sources/blogs/wechat_shenlan_rl_embodied_minimal_closed_loop.md
 summary: "四足/腿式 RL 运动控制的工程管线：最小闭环之上叠 DRL（~50 Hz 目标关节）+ PD（200–1000 Hz 力矩）、PPO clip、Teacher-Student、稀疏奖励涌现步态、域随机化与 GPU 并行。本页做模块地图，细节链到已有概念页。"
+original:
+  - ../../sources/blogs/wechat_shenlan_rl_motion_control_pipeline.md
 ---
 
 # 机器人 RL 运动控制完整管线
@@ -97,3 +99,8 @@ flowchart TB
 
 - [运动控制路线 L5](../../roadmap/motion-control.md)
 - Rudin et al. 大规模并行 PPO 四足（Isaac Gym）— 见 [locomotion](../tasks/locomotion.md)
+
+## 一句话定义
+腿式机器人 RL 运控管线把策略训练、低层执行和实机验收接成闭环：先固定观测与动作接口，再优化并验证策略。
+
+部署前单独记录策略目标更新频率、低层反馈频率及端到端延迟；仿真并行环境的样本吞吐不等于真机控制时延。

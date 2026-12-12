@@ -19,6 +19,8 @@ related:
   - ../methods/imitation-learning.md
 sources:
   - ../../sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
+original:
+  - ../../sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
 ---
 
 
@@ -91,3 +93,6 @@ Sim 大规模训练 + DR + [Sim2Real](../concepts/sim2real.md)；实机保留 PD
 
 - 深蓝具身智能原文：<https://mp.weixin.qq.com/s/Kp12BMBiC7YiIiDPi_P8-g>
 
+
+## 原文阅读提示
+原文将 RL 放在控制算法层，而不是用 RL 替换整套执行器反馈和联锁。比较 RL 与前七类时，固定低层执行接口、频率、限幅和安全包络，再区分差异来自学习策略还是控制基础设施。

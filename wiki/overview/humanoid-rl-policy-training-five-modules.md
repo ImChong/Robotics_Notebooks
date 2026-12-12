@@ -2,7 +2,7 @@
 type: overview
 tags: [humanoid, rl, motion-control, ppo, actor-critic, teacher-student, reward, shenlan, pedagogy]
 status: complete
-updated: 2026-08-17
+updated: 2026-12-12
 related:
   - ../concepts/rl-runner.md
   - ../concepts/embodied-rl-minimal-closed-loop.md
@@ -19,10 +19,17 @@ related:
   - ./robot-rl-motion-control-pipeline.md
   - ../queries/locomotion-reward-design-guide.md
 sources:
+  - ../../sources/blogs/wechat_shenlan_humanoid_rl_policy_training_system_fulltext_audit_20261212.md
+  - ../../sources/papers/ppo_reading_arxiv_1707_06347.md
+  - ../../sources/papers/rma_arxiv_2107_04034.md
   - ../../sources/personal/rl_runner_types.md
   - ../../sources/blogs/wechat_shenlan_humanoid_rl_policy_training_system.md
   - ../../sources/blogs/wechat_robotshub_ppo_locomotion_fundamentals.md
 summary: "人形运动控制的 RL 策略训练可拆成五模块闭环：MDP 交互框架、Actor-Critic、PPO 裁剪更新、多维奖励、Teacher-Student 蒸馏；与 WBC/MPC 混合落地，而非替代传统控制。"
+original:
+  - ../../sources/blogs/wechat_shenlan_humanoid_rl_policy_training_system_fulltext_audit_20261212.md
+  - ../../sources/papers/ppo_reading_arxiv_1707_06347.md
+  - ../../sources/papers/rma_arxiv_2107_04034.md
 ---
 
 # 人形 RL 策略训练五模块：从 MDP 到蒸馏部署
@@ -74,7 +81,7 @@ flowchart LR
 ## 核心原理（模块耦合）
 
 1. **框架先于算法**：没有状态–动作–奖励循环，PPO 与 Critic 无处可跑；这是 [具身 RL 最小闭环](../concepts/embodied-rl-minimal-closed-loop.md) 的同一前提。
-2. **前端三件套共训**：Actor-Critic 提供参数化策略与价值；奖励决定 Critic 拟合目标；PPO 只更新 Actor（依赖 Critic 的优势）。
+2. **前端三件套共训**：Actor-Critic 提供参数化策略与价值；奖励决定 Critic 拟合目标；PPO 的裁剪项更新策略；完整训练损失仍包含用于训练 Critic 的价值项（优势由价值估计构造）。
 3. **蒸馏不参与前期探索**：对象是已收敛的成熟策略；损失最小化师生动作分布差，并可叠加任务奖励，避免「只抄均值、丢任务指标」。
 4. **AMP 等模仿学习**：文内旁注其底层常沿用 Actor-Critic / PPO；本页不展开运动先验线，见 [身体系统栈](./humanoid-rl-motion-control-body-system-stack.md) 与 AMP 相关实体。
 
@@ -105,8 +112,11 @@ flowchart LR
 - [人形 RL 身体系统栈](./humanoid-rl-motion-control-body-system-stack.md) — 正交的能力层视角
 - [机器人学习五大范式](../comparisons/robot-learning-five-paradigms-taxonomy.md) — 学习信号选型超集
 
-## 参考来源
+### 原文交叉核对
 
+PPO Algorithm 1 从并行 actor 采样后，对同一批 rollout 做多个 epoch。完整目标含策略、价值和熵项；策略裁剪只作用于策略项，不等于只训练 Actor。RMA 的第二阶段学习从历史本体观测估计特权潜向量，不是压缩模型的同义词。部署前分别验证观测字段可得性、推理延迟和扰动后恢复，不用训练奖励替代。
+
+## 参考来源
 - [人形机器人运动控制：强化学习与策略训练体系详解](../../sources/blogs/wechat_shenlan_humanoid_rl_policy_training_system.md) — 深蓝具身智能（<https://mp.weixin.qq.com/s/mxesB0pGI_NLSkSf-cZYug>）
 - [RobotsHub：万字解析运控 PPO](../../sources/blogs/wechat_robotshub_ppo_locomotion_fundamentals.md) — 五模块里 PPO / GAE / 高斯动作的公式级读法
 

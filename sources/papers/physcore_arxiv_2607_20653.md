@@ -64,3 +64,8 @@
 - 主实体页：[`wiki/entities/paper-physcore.md`](../../wiki/entities/paper-physcore.md)
 - 互链：[物理保真度输出轴](../../wiki/overview/world-model-physics-fidelity-outputs.md)、[Generative World Models](../../wiki/methods/generative-world-models.md)、[运动学 vs 动力学可行](../../wiki/concepts/kinematic-vs-dynamic-feasibility.md)、[VT-WAM](../../wiki/entities/paper-vt-wam-visuotactile-contact-rich.md)
 - 策展入口：[微信 · 世界模型物理保真度](../blogs/wechat_embodied_ai_lab_world_model_physics_fidelity.md)
+
+## 2026-12-12 原文核对
+
+- **通读：** 已完成
+- 核对 arXiv:2607.20653 全文 18 页及附录 A–E：模拟器、两网络结构、材料扩增与训练。§5/表 2 衡量留出时序未来预测而非闭环任务成功。

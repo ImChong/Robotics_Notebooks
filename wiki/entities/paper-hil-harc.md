@@ -25,6 +25,7 @@ sources:
   - ../../sources/papers/hil_harc_arxiv_2608_09762.md
   - ../../sources/sites/hil-harc-github-io.md
 summary: "HIL-HARC（arXiv:2608.09762，IIT×UniGe×TU Delft）：真机在线 RL；连续臂+离散夹爪 CTDE 共享多头 critic，HRA 分解 task/grasp；大随机下相对 HIL-SERL 真机均值 40%→75%，干预率→0%；确认未开源。"
+original: ../../sources/papers/hil_harc_arxiv_2608_09762.md
 ---
 
 # HIL-HARC（真机在线 RL · CTDE + 分解 Critic · arXiv:2608.09762）
@@ -170,6 +171,10 @@ flowchart TB
 | 参数化混合动作 | 统一参数化空间 | 视算法 | 视工作 |
 | ROVE 等 VLA 干预后训练 | 干预作数据清洗/条件 | 非本架构 | 见 [ROVE](./paper-rove-humanoid-vla-intervention.md) |
 | **HIL-HARC（本文）** | **CTDE：连续+离散双 SAC** | **HRA 多头联合 critic** | **未开源**；有项目页视频 |
+
+## 原文核对：结果的适用边界
+
+训练阶段的集中信息用于分解 Critic；不同控制臂的输入、连续位姿动作与离散夹爪动作要分别记录。人类干预是在线数据来源，不能把减少初始化示范理解成完全没有人工介入。
 
 ## 关联页面
 

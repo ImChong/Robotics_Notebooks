@@ -2,7 +2,7 @@
 type: overview
 tags: [overview, survey, embodied-ai, open-source, system-reliability, technology-map]
 status: complete
-updated: 2026-09-04
+updated: 2026-12-12
 related:
   - ../entities/paper-hint-robot-manipulation.md
   - ../entities/paper-sa-wam.md
@@ -16,16 +16,19 @@ related:
   - ../concepts/world-action-models.md
   - ../tasks/manipulation.md
 sources:
+  - ../../sources/blogs/wechat_embodied_station_8_papers_open_source_2026-09-03_fulltext_audit_20261212.md
   - ../../sources/blogs/wechat_embodied_station_8_papers_open_source_2026-09-03.md
   - ../../sources/raw/wechat_embodied_station_8_papers_open_source_2026-09-03.md
 summary: "依据具身智能小站 2026-09-03 八篇盘点，把近期工作读成长视野意图、3D WAM、接触安全基准、人形急停、灵巧泛化、多视角跟踪、测试时智能与证据融合八组。"
+original:
+  - ../../sources/blogs/wechat_embodied_station_8_papers_open_source_2026-09-03_fulltext_audit_20261212.md
 ---
 
 # 开源系统可靠性：8 篇论文的阅读坐标
 
 > **本页定位**：为 [具身智能小站 · 具身智能机器人最新开源论文速览](https://mp.weixin.qq.com/s/-UqboKHaoG5eu79u9XQU0w)（2026-09-03）提供 **按八类问题组织的阅读坐标**；不复述每篇方法细节。姊妹盘点见 [开源可复现性 9 篇](./open-source-reproducibility-9-papers-technology-map.md)、[接触丰富操作 7 篇](./contact-rich-manipulation-7-papers-technology-map.md)、[开源系统闭环 7 篇](./open-source-system-loop-7-papers-technology-map.md)。
 
-## 一句话观点
+## 一句话定义
 
 **具身智能的竞争点正从单一模型能力扩展到系统级可靠性：意图保持、3D 世界模型、接触安全评测、急停可恢复性、灵巧迁移、多视角几何、部署期自改进与证据可计数融合。**
 
@@ -38,7 +41,7 @@ summary: "依据具身智能小站 2026-09-03 八篇盘点，把近期工作读�
 | TTI | Test-Time Intelligence | 测试时智能统一视角 |
 | TAP | Tracking Any Point | 任意点跟踪 |
 
-## 为什么单独做这张地图
+## 为什么重要
 
 - 公众号把 8 篇串在「开源入口 + 系统闭环可靠性」叙事里。
 - **8 篇各有一页**，可逐篇点开核对方法与开源状态。
@@ -117,8 +120,15 @@ flowchart TB
 - [Manipulation](../tasks/manipulation.md)
 - [Humanoid Locomotion](../tasks/humanoid-locomotion.md)
 
-## 参考来源
+## 工程实践
 
+按失效点选对照：指令中断后仍要维持目标，看 HINT；需要从示范迁移，另查 DemoMimic；关心多视角时序对应，单独读 TAPVid-MV。涉及人员在场时先拆开场景物理一致性、停止动作和动作准入三个验证问题，不把它们当成同一成功率。
+
+## 局限与风险
+
+SA-WAM 的场景预测、HRC Benchmark 的测试场景与 PACT 的动作准入分别覆盖不同接口。TTI 有公开阅读清单不是评测资产发布；Safe-Stop 的论文/演示也不等于对任意机器人认证。
+
+## 参考来源
 - [具身智能小站 2026-09-03 八篇盘点](../../sources/blogs/wechat_embodied_station_8_papers_open_source_2026-09-03.md)
 - [原始抓取](../../sources/raw/wechat_embodied_station_8_papers_open_source_2026-09-03.md)
 

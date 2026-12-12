@@ -16,6 +16,7 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_8_papers_open_source_2026-09-03.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_resources_2026-09-06.md
 summary: "HINT（arXiv:2609.02653，ZJU/SJTU 等）：在 manipulation-pattern transitions 处稀疏语义推理 + 多视角 grounding/跟踪，以 highlighting 或 attention-prior 向 foundation policy 注入意图；Wall-OSS-0.5 与 π₀.₅ 插件提升长视野成功率；代码待发布。"
+original: ../../sources/papers/hint_robot_manipulation_arxiv_2609_02653.md
 ---
 
 # HINT：长视野操作的人类意图注入
@@ -107,6 +108,14 @@ OOD 设置下仍有显著提升（如插孔 IS 26.7%→90.0%）。
 | 纯语言条件 VLA | 长指令下视觉相关性压过语义；HINT 稀疏重锚定 |
 | [hint²](./paper-hint2.md) | 不同论文：hint² 是 LTL 世界模型推理引导；HINT 是操作模式切换处意图注入 |
 | [DemoMimic](./paper-demomimic.md) | DemoMimic 解决接触几何泛化；HINT 解决长视野意图保持 |
+
+## 原文核对：结果的适用边界
+
+附录把 What/Where 的语义承诺、How 的视图路由与局部视觉条件拆开；评测应分别记录目标指错、接触失败和动作执行失败。真机样本量与布局应照附录报告，不能把 OOD 提升直接等同于完全开放指令的泛化。
+
+## 核心机制
+
+高层先确定当前子任务的目标与区域，再把与阶段适配的语义线索路由给相应视图的动作执行端。
 
 ## 关联页面
 

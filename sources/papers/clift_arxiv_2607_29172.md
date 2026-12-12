@@ -86,3 +86,12 @@
 - ✅ 已建 [`sources/sites/thomaschen98-clift.md`](../sites/thomaschen98-clift.md)。
 - 2026-08-04 复检：补「每轮从基础模型从头微调」、1.6 s chunk / 1.8 s 优势前瞻、100-trial 评测=训练数据、GPT-5.5→Qwen3-VL 蒸馏细节。
 - 交叉：[`wiki/entities/gemini-robotics.md`](../../wiki/entities/gemini-robotics.md)、[`wiki/entities/unitree-g1.md`](../../wiki/entities/unitree-g1.md)、[`wiki/concepts/safe-real-world-rl-fine-tuning.md`](../../wiki/concepts/safe-real-world-rl-fine-tuning.md)、[`wiki/tasks/bimanual-manipulation.md`](../../wiki/tasks/bimanual-manipulation.md)、[`wiki/concepts/reward-design.md`](../../wiki/concepts/reward-design.md)。
+
+本轮原文链接：[arXiv 2607.29172v1 PDF](https://arxiv.org/pdf/2607.29172v1)。
+
+附录 E.2 的固定布局分别为装箱 6 种、插杯 10 种和双手传盘 5 种，同一任务的布局贯穿模型、变体和各循环。这个设计降低了场景初始条件差异，却不能把每轮成功率外推成对未见布局的保证。闭权重 GROD 只通过托管微调接口接收数据，不能用开放 π₀.₅ 的侵入式条件注入来解释 GROD 内部的实现。
+
+## 本轮核对记录
+
+- **通读：** 已完成
+- **核对范围：** 通读 [arXiv 2607.29172v1 PDF](https://arxiv.org/pdf/2607.29172v1)（21 页）；核对 正文 §§2–5 与附录 A–F（尤其 Fig. 8、附录 E 的固定布局协议）。未运行训练、仿真或真机。

@@ -18,6 +18,7 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_7_papers_open_source_system_loop_2026-09-01.md
   - ../../sources/raw/wechat_embodied_station_7_papers_open_source_system_loop_2026-09-01.md
 summary: "依据具身智能小站 2026-09-01 七篇盘点，把近期工作读成语言技能档案、VLM 导航、在线适应、世界模型闭环、推理纠错、多智能体编排与光学几何感知七组。"
+original: ../../sources/raw/wechat_embodied_station_7_papers_open_source_system_loop_2026-09-01.md
 ---
 
 # 开源系统闭环：7 篇论文的阅读坐标
@@ -88,6 +89,26 @@ flowchart TB
 | 05 | CorrectVLA | **已开源** `owenk3/correct_vla` | [paper-correctvla](../entities/paper-correctvla.md) |
 | 06 | EMERGE-Policy | **已开源** `EMERGE-Policy/EMERGE-Policy` | [paper-emerge-policy](../entities/paper-emerge-policy.md) |
 | 07 | OptiGeo | **已开源** `mx-liu6/OptiGeo` + HF | [paper-optigeo](../entities/paper-optigeo.md) |
+
+## 原始盘点核对：不要把入口等同于复现
+
+原始盘点把 EMERGE-Policy 的编排和 OptiGeo 的感知误差放在同一张图里，但两者交付物不同。前者要查执行状态、验证与恢复接口，后者要查光学长尾的训练与评估数据。七个条目用于选读，不是统一流水线或统一成绩。
+
+## 一句话定义
+
+以七条工作为索引，定位系统部署中技能生成、感知、导航、持续适应、推理期修正与任务编排的不同接口。
+
+## 为什么重要
+
+单一策略成功率不能替代对观测、反馈、失败恢复和依赖可交付性的核查。
+
+## 工程实践
+
+按独立实体核查每项工作的仓库、数据、资产和执行入口；有仓库不等于有可复现检查点。
+
+## 局限
+
+策展来源不提供共享协议，不横排各实体的成功率。
 
 ## 关联页面
 

@@ -17,6 +17,8 @@ sources:
   - ../../sources/repos/jepa-policy.md
   - ../../sources/blogs/wechat_embodied_station_11_papers_vlm_manipulation_2026-09-10.md
 summary: "JEPA Policy（arXiv:2609.09630）：成对监督动作块与未来视觉表征的扩散-free MIP；共享 Transformer 两次前向 refine；仿真九任务均值 83.0%、真机 630 episode；决策 13.2 ms vs Diffusion Policy 439.5 ms；仿真栈已开源。"
+original:
+  - ../../sources/papers/jepa-policy_arxiv_2609_09630.md
 ---
 
 # JEPA Policy：扩散-free 的动作与未来表征联合模仿学习
@@ -179,3 +181,9 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2609.09630)
 - [项目页](https://jiejie567.github.io/JEPA-Policy/)
 - [GitHub](https://github.com/jiejie567/JEPA-Policy)
+
+## 工程实践
+记录两次模型前向的计时范围，并与相机、传输和下发的端到端时延分栏；比较预训练表示时固定观测窗口及动作块统计。
+
+## 局限
+九项仿真评测的平均值不是同等规模的真机验证。官方仓代码与论文 checkpoint 的可用性是独立事项。

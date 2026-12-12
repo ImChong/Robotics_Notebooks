@@ -16,6 +16,8 @@ related:
 sources:
   - ../../sources/papers/skillcorpus_arxiv_2607_15557.md
 summary: "SkillCorpus（arXiv:2607.15557，EverMind / 盛大 / 北大）：~821k 社区 SKILL.md → 96,401 OSI 宽松技能语料 + 微调检索选择栈；SkillsBench 池化 +7.5 pp；代码与数据 acceptance 后开源。"
+original:
+  - ../../sources/papers/skillcorpus_arxiv_2607_15557.md
 ---
 
 # SkillCorpus：开放 Skill 生态的策展与评测

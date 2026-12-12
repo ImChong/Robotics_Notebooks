@@ -2,7 +2,7 @@
 type: entity
 tags: [repo, cpp, ggml, gguf, deployment, text-to-motion, motion-generation, kimodo, localai, vulkan, unitree-g1, soma, smpl-x]
 status: complete
-updated: 2026-09-16
+updated: 2026-12-12
 code: https://github.com/localai-org/kimodo.cpp
 related:
   - ./kimodo.md
@@ -14,7 +14,10 @@ related:
   - ./unitree-g1.md
   - ./paper-core.md
   - ./ardy.md
+original:
+  - ../../sources/repos/ranked-health-20261212-120-kimodo-cpp.md
 sources:
+  - ../../sources/repos/ranked-health-20261212-120-kimodo-cpp.md
   - ../../sources/repos/kimodo-cpp.md
   - ../../sources/repos/kimodo.md
   - ../../sources/sites/kimodo-project.md
@@ -79,6 +82,8 @@ NVIDIA Python API 会把 SOMA 的 **30 个预测关节展开成 77 关节松弛�
 
 ## 源码运行时序图
 
+依据固定提交的 README 和 C ABI；图示普通低内存路径。Go 演示可在运动模型与文本量化选择不变时复用 worker。
+
 ```mermaid
 sequenceDiagram
   autonumber
@@ -92,14 +97,16 @@ sequenceDiagram
   App->>C: kimodo_generate(UTF-8 prompt, steps/CFG/seed)
   C->>Text: tokenize + 双向 Llama + mean-pool
   Text-->>C: 4096 F32（可缓存）
-  C->>Text: 销毁文本后端缓冲
+  opt 低内存执行路径
+    C->>Text: 释放不保留的文本缓冲
+  end
   C->>Mot: 上传嵌入，跑完整 DDIM 环
   Mot-->>C: 归一化运动表示
   C->>Out: 逆变换 → XYZW 局部旋转 + root
   Out-->>App: kimodo_motion_joints/frames；可选写 animation.glb
 ```
 
-最短复现：`scripts/download_gguf_weights.sh --model soma-rp-v1.1` → `cmake --preset debug` 构建 → `ctest --preset debug`（套件不自行下载权重）→ `go run ./demo -addr 0.0.0.0:8094`。只要运动去噪、自备 4096-d 嵌入时用 `kimodo_generate_embedding` 或 `--motion-only`。
+最短复现：`scripts/download_gguf_weights.sh --model soma-rp-v1.1` → `cmake --preset debug` 构建 → `ctest --preset debug`（套件不自行下载权重）→ `go run ./demo -addr 127.0.0.1:8094`。只要运动去噪、自备 4096-d 嵌入时用 `kimodo_generate_embedding` 或 `--motion-only`。
 
 ## 工程实践
 
@@ -115,7 +122,7 @@ sequenceDiagram
 ## 局限与风险
 
 - **不是官方 NVIDIA 仓**：社区移植；数值靠 fixture / CPU–Vulkan parity，上游 `config.yaml` 或权重 revision 漂移要自己回归。
-- **能力子集**：README 明示 **通用约束输入、77 关节 SOMA 展开、蒙皮 GLB、量化模型尚未实现**。要导演式关键帧 / 2D 路径仍走官方 Python [Kimodo](./kimodo.md)。
+- **能力子集**：README 明示 **通用约束输入、77 关节 SOMA 展开、蒙皮 GLB、运动去噪器量化尚未实现；文本编码器可量化，默认 Q8_0**。要导演式关键帧 / 2D 路径仍走官方 Python [Kimodo](./kimodo.md)。
 - **SOMA 关节数易踩坑**：对照官方 somaskel77 或 [CoRe](paper-core.md) 时，先确认走的是 30 还是 77。
 - **SMPL-X 再分发违法风险**：Internal R&D 许可禁止衍生权重分发；把自行转换的 SMPL-X GGUF 传到公开盘等于踩上游条款，与「骨架名字是 SMPL-X 形状」无关。
 - **文本塔条款独立**：`Llama-3-Kimodo-GGML` 含 Meta Llama 3 材料，下载前读模型卡。
@@ -133,6 +140,8 @@ sequenceDiagram
 - [AI 模型推理与服务部署](../methods/ai-model-serving-inference.md)：对照运行时接口、延迟与资源。
 
 ## 参考来源
+
+- [固定版本一手资料核对](../../sources/repos/ranked-health-20261212-120-kimodo-cpp.md)
 
 - [kimodo.cpp 仓库归档](../../sources/repos/kimodo-cpp.md)
 - [Kimodo 官方仓](../../sources/repos/kimodo.md)

@@ -44,6 +44,8 @@ sources:
   - ../../sources/blogs/wechat_robot_lecture_legged_robots_survey_2026-07-31.md
   - ../../sources/blogs/techxplore_legged_robots_ethics_monash_2026-07-30.md
 summary: "Science Robotics 2026 Review（arXiv:2607.28952）：五柱盘点腿式硬件/运动/自主/数据/应用；可反驱转折、DSL、价格与四项政策优先；伦理–民主授权同页。"
+original:
+  - ../../sources/papers/legged_robots_advances_challenges_scirobotics_2026.md
 ---
 
 # 腿式机器人进展、挑战与机遇综述

@@ -29,7 +29,10 @@ related:
   - ./paper-hrl-stack-27-learning-whole-body-humanoid-locomot.md
   - ./paper-notebook-walk-the-planc-physics-guided-rl-for-agile-human.md
   - ./paper-rom-nav.md
+original:
+  - ../../sources/papers/health_20261212_rank_128_2609_31577.md
 sources:
+  - ../../sources/papers/health_20261212_rank_128_2609_31577.md
   - ../../sources/papers/generate_track_improve_arxiv_2609_31577.md
   - ../../sources/sites/generate-track-improve-github-io.md
 summary: "GTI（arXiv:2609.31577，Caltech AMBER）双层感知 locomotion：优化人类数据 + Motion Bricks 得 clip 库，CLF-RL 50 Hz 跟踪 + 双深度 flow matching 生成器每 0.24 s 重规划；AWR 离线 RL 微调生成器（结构化搜索非全维动作噪声），G1 真机走跑跳箱与户外楼梯，成功率最高 +25 pp、技能选择 +80 pp；代码待发布。"
@@ -177,7 +180,14 @@ flowchart TB
 - 对照：[Shooting for Contact / DSMS](./paper-shooting-for-contact.md)（同 lab 动态优化参考）、[Walk the PLANC](./paper-notebook-walk-the-planc-physics-guided-rl-for-agile-human.md)
 - 平台：[Unitree G1](./unitree-g1.md)
 
+
+## 核心原理
+
+生成器提出给定地形下的参考运动，低层策略闭环跟踪；离线 AWR 改变的是参考轨迹生成分布，并不在线重新训练跟踪器。
+
 ## 参考来源
+
+- [版本固定的原文核对](../../sources/papers/health_20261212_rank_128_2609_31577.md)：§III 区分动作可执行性、技能选择和真机展示；Fig. 1 的 G1 户外楼梯或跳箱不等于跨任意场景的全样本定量统计。局限节指出训练数据合成受启发式或人工限制；部署上应分开测 50 Hz 跟踪与重规划实际延迟。
 
 - [generate_track_improve_arxiv_2609_31577.md](../../sources/papers/generate_track_improve_arxiv_2609_31577.md) — arXiv 策展摘录
 - [generate-track-improve-github-io.md](../../sources/sites/generate-track-improve-github-io.md) — 项目页与开源核查

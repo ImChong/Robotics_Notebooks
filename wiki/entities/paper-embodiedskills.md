@@ -20,6 +20,8 @@ sources:
   - ../../sources/papers/embodiedskills_arxiv_2609_01281.md
   - ../../sources/repos/embodiedskills.md
 summary: "EmbodiedSkills（arXiv:2609.01281，ZJU 等）：guarded AgentLoop + 可执行 skill contract 把 Qwen3-VL 与 OpenPI/π₀.₅ 组成闭环 VLA agent；RoboTwin 2.0 86.20%、LIBERO 97.40%；代码已开源。"
+original:
+  - ../../sources/papers/embodiedskills_arxiv_2609_01281.md
 ---
 
 # EmbodiedSkills（Orchestrating, Training, and Deploying VLA Agents）
@@ -206,3 +208,6 @@ sequenceDiagram
 - [EmbodiedSkills GitHub README](https://github.com/DCDmllm/EmbodiedSkills) — 安装、CLI 与训练管线
 - [arXiv:2609.01281 PDF](https://arxiv.org/pdf/2609.01281) — skill contract 与 guarded transition 公式
 - [Harness VLA 项目页](https://harnessvla.github.io/) — 另一类 agentic VLA 部署对照
+
+## 论文版本
+本页正文的基准与实现说明以 [arXiv v1](https://arxiv.org/abs/2609.01281v1) 与对应仓库归档为范围。[v2](https://arxiv.org/abs/2609.01281v2) 的模型、表格与结论应另按版本复核。

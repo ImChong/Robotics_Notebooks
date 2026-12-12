@@ -23,6 +23,8 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_8_papers_open_source_2026-09-03.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_resources_2026-09-06.md
 summary: "DemoMimic（Stanford，2026）：单次人类示范 + 接触局部几何与 AR/SCR 接触中心奖励训 RL 教师，再蒸馏腕部深度模仿策略；16 物体/4 任务/2 灵巧手真机平均 71% SR，sim-to-real gap 小于 DexMachina*/HERMES*；代码待发布。"
+original:
+  - ../../sources/papers/demomimic_stanford_2026.md
 ---
 
 # DemoMimic（One Demonstration, Many Objects）

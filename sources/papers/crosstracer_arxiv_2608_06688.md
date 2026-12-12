@@ -73,3 +73,12 @@ VAMOS 用 VLM 出一组图像空间候选，再用本体 affordance 打分重排
 
 - 论文：<https://arxiv.org/abs/2608.06688>
 - 项目页核查：[crosstracer-nav-github-io.md](../sites/crosstracer-nav-github-io.md)
+
+本轮原文链接：[arXiv 2608.06688v1 PDF](https://arxiv.org/pdf/2608.06688v1)。
+
+测试要区分语义航点、CE-Adapter 修正后的像素航点和实际运动执行；CE-RRT* 的路径用于训练监督，不是把采样规划器搬到推理路径里。NaviTrace 的综合得分与实体部署的成功率不是同一个量，不能混在一个横向排名里。
+
+## 本轮核对记录
+
+- **通读：** 已完成
+- **核对范围：** 通读 [arXiv 2608.06688v1 PDF](https://arxiv.org/pdf/2608.06688v1)（14 页）；核对 正文 §§III–VIII、仿真与实机评测两套协议。未运行训练、仿真或真机。

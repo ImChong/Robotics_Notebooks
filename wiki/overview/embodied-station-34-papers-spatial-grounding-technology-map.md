@@ -2,19 +2,25 @@
 type: overview
 tags: [overview, survey, vla, world-model, manipulation, benchmark, technology-map]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 related:
   - ../tasks/manipulation.md
   - ../methods/vla.md
   - ../methods/generative-world-models.md
 sources:
   - ../../sources/blogs/wechat_embodied_station_34_papers_spatial_grounding_2026-10-12.md
+original:
+  - ../../sources/notes/node-health-inbound-2026-12-12-r01.md
 summary: "具身智能小站 2026-10-12 的 34 篇盘点：策略部署与时间建模、空间指令诊断、世界–动作模型、经验筛选与微调、灵巧与全身控制、导航记忆与评测；每篇各有一页可点开。"
 ---
 
 # 空间指令、时间建模与世界模型：34 篇论文阅读坐标
 
 > **本页定位**：为 [具身智能小站 · 34 篇盘点](https://mp.weixin.qq.com/s/HSsx-QeViQjmnsOTL_FU2Q)（2026-10-12）提供阅读坐标，并把文章中的 34 条论文逐条指向站内页。文章本身按“1 篇深读 / 2 篇跟进 / 31 篇扫读”排序，本页保留该顺序。
+
+## 一句话定义
+
+按原刊推荐级别组织的 34 篇阅读坐标；重点区分空间语义、时间证据与机器人执行。
 
 ## 英文缩写速查
 
@@ -30,7 +36,7 @@ summary: "具身智能小站 2026-10-12 的 34 篇盘点：策略部署与时间
 - 34 篇里既有已开源的代码库，也有大量“待发布”或只有匿名镜像的条目；各详情节点逐一核对了项目页 / 仓库，开源状态以节点为准，不要以文章里“代码：”字样为准。
 - 多个节点记录了论文摘要与表格数字不一致、HTML 附录未读到等核实边界，复现前请回到原文。
 
-## 阅读路线
+## 流程总览：阅读路线
 
 ```mermaid
 flowchart LR
@@ -83,7 +89,17 @@ flowchart LR
 - [生成式世界模型](../methods/generative-world-models.md)
 - [具身智能小站 · 上一期盘点（协作数据与世界模型 12 篇）](collab-wm-12-papers-technology-map.md)
 
+## 工程实践
+
+核对空间导航或操作任务时，分别记录参照物、参考坐标系和动作输出，再按同一对象替换关系词做最小对照。读世界模型条目时另记输入是历史观测还是显式动作。
+
+## 局限
+
+深读/跟进/扫读是原刊阅读顺序，不是模型质量排名。视频预测或图像识别结果不能替代真机闭环验证。
+
 ## 参考来源
+
+- [本轮原文核对](../../sources/notes/node-health-inbound-2026-12-12-r01.md)
 
 - [具身智能小站 · 34 篇盘点 来源归档](../../sources/blogs/wechat_embodied_station_34_papers_spatial_grounding_2026-10-12.md)
 - [原文（微信公众号）](https://mp.weixin.qq.com/s/HSsx-QeViQjmnsOTL_FU2Q)

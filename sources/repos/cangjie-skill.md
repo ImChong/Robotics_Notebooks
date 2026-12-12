@@ -44,3 +44,8 @@
 - 人物蒸馏姊妹：[nuwa-skill.md](nuwa-skill.md)
 - skill 优化姊妹：[darwin-skill.md](darwin-skill.md)
 - 编码工程技能对照：[obra-superpowers.md](obra-superpowers.md)、[mattpocock-skills.md](mattpocock-skills.md)
+
+## 2026-12-12 原文核对
+
+- **通读：** 已完成
+- 通读同一上游的 README 与根 SKILL.md（[a28de55](https://github.com/kangarooking/cangjie-skill/tree/a28de55ba881b9928956a55048f743f7a9e3b23e)）；v2.5 把已核验能力卡保存为单一 Bundle，single/pack 是从同一数据编译的不同交付形式，并非再次蒸馏。

@@ -3,7 +3,9 @@
 type: query
 tags: [vla, wbc, mpc, impedance-control, architecture, fusion, latency, manipulation, humanoid, horizon-robotics]
 status: complete
-updated: 2026-10-20
+updated: 2026-12-12
+original:
+  - ../../sources/notes/node-health-inbound-2026-12-12-r29.md
 summary: "VLA 如何与低级关节控制器（MPC/WBC）融合：梳理 3 种主流架构、direct-joint（DPC）反例，并补入场景感知、动力学闭环与可 steer 交互意图接口。"
 sources:
   - ../../sources/papers/rl_foundation_models.md
@@ -57,7 +59,7 @@ VLA 的核心挑战在于时域错配：
 | 安全保证 | 无显式约束，黑盒端到端 | 需要关节限位、力矩饱和、碰撞保护 | VLA 可能输出超限命令 |
 | 接触感知 | 依赖视觉，盲区内失效 | 接触瞬间需要力控响应（< 5 ms） | VLA 响应太慢 |
 
-因此，无论选择哪种架构，**VLA 都应该作为中高层策略，而不是 1 kHz 力矩控制器**。
+常见做法是让 VLA 输出较慢的参考或动作块，并保留快伺服层。表内频率与延迟是示例设计点，不是通用约束或安全验收阈值。
 
 ---
 
@@ -318,7 +320,13 @@ flowchart TD
 | TSID | Task-Space Inverse Dynamics | 任务空间逆动力学求解关节力矩的 WBC 实现 |
 | HQP | Hierarchical Quadratic Programming | 按优先级分层堆叠任务与约束的二次规划 |
 
+## 可验收的接口边界
+
+替代固定频率门槛的方法是记录观测、模型产出、目标下发和驱动应用的时间戳，按中位数及尾延迟核对，再做陈旧目标和丢帧回退测试。DPC 的 direct-joint 仍输出 PD 目标；它不是让模型直接生成电机电流，也不能与 Anthropic 的裸力矩试验等同。
+
 ## 参考来源
+
+- [本轮原文核对](../../sources/notes/node-health-inbound-2026-12-12-r29.md)
 
 - Brohan et al., *RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control* (2023) — VLA 架构与输出格式
 - Black et al., *π₀: A Vision-Language-Action Flow Model for General Robot Control* (2024) — Action chunk + 低层控制器结合

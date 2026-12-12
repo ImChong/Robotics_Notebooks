@@ -26,6 +26,7 @@ sources:
   - ../../sources/papers/microsaccade_inspired_event_camera_scirobotics_2024.md
   - ../../sources/sites/ami-ev-bottle101-github-io.md
 summary: "Science Robotics 2024：ZJU+UMD 受人眼微扫视启发，在事件相机前加装旋转楔形棱镜，使静态场景持续产生事件，几何光学补偿后即插即用；AMI-EV 在极端光照与静止场景下同时超越普通相机和标准事件相机；工具链经 Zenodo（Hardware/Software/Simulator/Dataset）开源。"
+original: ../../sources/papers/microsaccade_inspired_event_camera_scirobotics_2024.md
 ---
 
 # AMI-EV：微扫视启发的事件相机系统
@@ -142,6 +143,10 @@ sequenceDiagram
 - **直接复用途径：** 先跑 **Simulator + Translator**，再按 Materials and Methods 复现棱镜模块。
 - **下游算法适配：** 补偿后事件流可接现有事件特征跟踪 / SLAM，接口改动小。
 - **与神经形态计算结合：** 感知层增强，与 SNN 等算力路线正交可叠加。
+
+## 原文核对：结果的适用边界
+
+微扫视用受控的光路位移在原本静止的边缘处产生亮度变化；事件流仍依赖场景纹理与相对运动。比较应固定运动、照度和评价对象，并区分原始事件和算法重建的视频。
 
 ## 关联页面
 

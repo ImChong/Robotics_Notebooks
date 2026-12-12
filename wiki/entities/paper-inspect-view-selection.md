@@ -6,7 +6,7 @@ tags:
   - manipulation
   - vla
 status: complete
-updated: 2026-10-10
+updated: 2026-12-12
 arxiv: "2609.20615"
 code: https://github.com/Kratos-Wen/INSPECT
 related:
@@ -16,10 +16,13 @@ related:
   - ../queries/robot-perception-stack-selection-loop.md
   - ../overview/contact-wm-10-papers-technology-map.md
 sources:
+  - ../../sources/papers/inspect_arxiv_2609_20615_fulltext_audit_20261212.md
   - ../../sources/papers/inspect_arxiv_2609_20615.md
   - ../../sources/repos/inspect.md
   - ../../sources/blogs/wechat_embodied_station_10_papers_contact_wm_2026-09-18.md
 summary: "INSPECT（arXiv:2609.20615）：从智能眼镜助手问答/证据确认蒸馏机器人选视角监督；PI-TwinSwap + claim-indexed supervision；测试时不看候选图像。"
+original:
+  - ../../sources/papers/inspect_arxiv_2609_20615_fulltext_audit_20261212.md
 ---
 
 # INSPECT（arXiv:2609.20615）
@@ -60,13 +63,16 @@ summary: "INSPECT（arXiv:2609.20615）：从智能眼镜助手问答/证据确�
 ```mermaid
 sequenceDiagram
   autonumber
-  participant Dev as 开发者
-  participant Repo as 官方仓库
-  participant Data as 数据/仿真
-  Dev->>Repo: clone + README 环境
-  Dev->>Data: 准备评测数据或仿真
-  Dev->>Repo: 训练/推理入口脚本
-  Repo-->>Dev: 指标与可视化输出
+  participant CLI as cli.py replay
+  participant A as RecordingRobotAdapter
+  participant Loop as RobotProceduralDecisionLoop
+  participant P as 视角策略
+  CLI->>A: 加载录制观测
+  CLI->>Loop: 提供证据图和候选视角，再调用 step
+  Loop->>A: 读取观测
+  Loop->>P: 按证据与成本选择视角
+  Loop-->>CLI: 判定与推荐动作
+  CLI->>CLI: 写 JSON 与动作日志
 ```
 
 节点对齐 [`sources/repos/inspect.md`](../../sources/repos/inspect.md) 与 README 入口。
@@ -105,8 +111,15 @@ sequenceDiagram
 - [robot-perception-stack-selection-loop](../queries/robot-perception-stack-selection-loop.md)
 - [10 篇技术地图](../overview/contact-wm-10-papers-technology-map.md)
 
-## 参考来源
+## 工程实践
 
+将视角可判定性和机械臂实际移动分开评估。原文 Table I 预先隐藏候选视角图像；INSPECT 的 utility 1.205 与 Verifiable@1 0.417 是同一 132 个匹配试验下的结果。可从 [cli.py 离线回放](https://github.com/Kratos-Wen/INSPECT/blob/e5d1a071c46821b8d58ffdb329e315635b42954d/cli.py) 复核该实现：先加载证据图与记录的观测，再由策略对候选视角排序，并导出动作日志及判定。此入口不会驱动真实硬件。
+
+## 局限与风险
+
+候选视角在有界离散格上，132 个试验共享 22 个场景；不能把它们当成 132 次互相独立的实体装配。输出是可观测证据和动作建议，不能保证装配完成或认证安全。
+
+## 参考来源
 - [inspect_arxiv_2609_20615.md](../../sources/papers/inspect_arxiv_2609_20615.md)
 - [wechat_embodied_station_10_papers_contact_wm_2026-09-18.md](../../sources/blogs/wechat_embodied_station_10_papers_contact_wm_2026-09-18.md)
 - [arXiv:2609.20615](https://arxiv.org/abs/2609.20615)

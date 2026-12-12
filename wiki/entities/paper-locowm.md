@@ -19,6 +19,7 @@ sources:
   - ../../sources/sites/locowm.md
   - ../../sources/repos/locowm.md
 summary: "LocoWM（arXiv:2609.39179，CASIA 等）：action-conditioned 世界模型一次前向预测 task substate 序列，残差适配器做 preactive 修正；两阶段 PPO 解耦行走与精度；Go2-W 真机三类任务零样本；G1 托盘仿真 94.1%；代码已开源。"
+original: ../../sources/papers/locowm_arxiv_2609_39179.md
 ---
 
 # LocoWM：世界模型引导的预动残差高精度行走
@@ -159,6 +160,10 @@ Stage 1 的 policy 与 WM checkpoint 要使用**同一次运行、同一迭代**
 - **G1 托盘** 仅在仿真附录；与 SteadyTray 真机零样本不可直接类比。
 - **WM 误差** 会传导到 adapter；论文未展开 failure mode 的系统性安全边界。
 - **依赖栈重** — Isaac Sim 5.1 + 固定 Lab commit；升级需自行对齐 `robot_lab` 链路。
+
+## 原文核对：结果的适用边界
+
+表 1 的地形调平与附录 D 的人形托盘运输不是同一项验证；表 2 明确区分 policy、critic 和 world-model target 的观测组。复现时应按组冻结观测来源，避免把训练时可见的监督变量接入部署策略。
 
 ## 关联页面
 

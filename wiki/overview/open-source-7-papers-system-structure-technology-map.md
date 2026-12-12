@@ -18,13 +18,15 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_7_papers_vla_intent_space_2026-08-26.md
   - ../../sources/raw/wechat_embodied_station_7_papers_vla_intent_space_2026-08-26.md
 summary: "依据具身智能小站 2026-08-26 七篇开源盘点，把近期工作读成意图与接口、故障适应、感知标定与物理反馈四组；7/7 独立详情节点，ROS2SmolVLA 复用既有页。"
+original:
+  - ../../sources/blogs/wechat_embodied_station_7_papers_vla_intent_space_2026-08-26.md
 ---
 
 # 开源具身 7 篇：系统结构阅读坐标
 
 > **本页定位**：为 [具身智能小站 · 7 篇开源盘点](https://mp.weixin.qq.com/s/zHxwlUsj22t1oPd9Q2C-dw)（2026-08-26）提供 **按四类问题组织的阅读坐标**；不复述每篇方法细节。姊妹近期盘点见 [开源 8 篇](./open-source-8-papers-technology-map.md)、[VLA 可执行性 9 篇](./vla-robustness-9-papers-technology-map.md)。
 
-## 一句话观点
+## 一句话定义
 
 **这一批工作的重心从「继续放大模型」转向补强系统结构：给解码器意图、给工业栈接口、给故障后的世界模型或特权 critic，再用标定工具和物理反馈降低真机门槛。**
 
@@ -38,7 +40,7 @@ summary: "依据具身智能小站 2026-08-26 七篇开源盘点，把近期工�
 | MoeCo | Mixture-of-Experts-guided Co-Optimization | 手术三元组协同优化 |
 | PhyFilter | Physics Filter | 物理滤波残差修正 |
 
-## 为什么单独做这张地图
+## 为什么重要（单独做这张地图）
 
 - 公众号把 7 篇放在同一叙事：真实环境不完美时，靠结构而不是只靠更大 VLA。
 - **ROS2SmolVLA** 站内已有完整详情页，可直接点开深读。
@@ -118,3 +120,9 @@ flowchart TB
 
 - [具身智能小站原文](https://mp.weixin.qq.com/s/zHxwlUsj22t1oPd9Q2C-dw)
 - [开源 8 篇地图](./open-source-8-papers-technology-map.md)
+
+## 工程实践
+按待查接口选择论文，而不是照发布顺序阅读：从动作意图入手看 INDI，从部署接口入手看 ROS2SmolVLA，从训练期故障可见性入手对比两项航天工作。两项故障工作分别处理持续适应与特权 critic；部署期是否需要任务奖励、是否观测故障状态，是不同问题。
+
+## 局限
+此处复核对象是盘点文章全文，不等于七篇论文都已复现；仿真故障、工业部署及感知精度不可混排为单一成功率。

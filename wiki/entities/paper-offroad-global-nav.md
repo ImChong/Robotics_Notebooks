@@ -26,6 +26,8 @@ sources:
   - ../../sources/papers/offroad_global_nav_arxiv_2607_23743.md
   - ../../sources/datasets/offroad-global-nav.md
 summary: "TAMU+ARL（arXiv:2607.23743）：卫星+航拍LiDAR+OSM 学连续可通行图与目标条件路径偏好，nnPU 监督人类 GPS；HF 发布 ~1,244 km² / 1,130 km 越野全局导航数据；Warthog 上 LRP 相对人类路径 +3.66%、相对纯局部规划干预约 −85%。训练代码待发布。"
+original:
+  - ../../sources/papers/offroad_global_nav_arxiv_2607_23743.md
 ---
 
 # Off-Road Global Nav：可通行感知的长程越野全局规划
@@ -206,3 +208,6 @@ SRP-only 在采石坑/长程上因安全未跑。LRP 平均路程开销 **3.66%*
 - 论文 HTML：<https://arxiv.org/html/2607.23743v1>
 - 数据集：<https://huggingface.co/datasets/anony-008/offroad-global-nav>
 - 前作 Trailblazer（可微 A\*，有代码）：<https://arxiv.org/abs/2505.09739> · <https://github.com/unmannedlab/Trailblazer>
+
+## 论文版本
+本页实验口径对应 [arXiv v1](https://arxiv.org/abs/2607.23743v1)；[v3](https://arxiv.org/abs/2607.23743v3) 的题名已改，比较前需重新核对协议。

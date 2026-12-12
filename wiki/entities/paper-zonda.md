@@ -33,6 +33,7 @@ related:
 sources:
   - ../../sources/papers/zonda_arxiv_2607_21025.md
 summary: "ZONDA（SUSTech×Direct Drive Tech/SCUT×GBU，arXiv:2607.21025）：零样本 ObjectNav，启发式跨楼层规划 + 多视角 VLM 核验 + 行人预测避障；HM3D SR 66.5%、MP3D SR 48.2%、HM3D-DYNA SR 48.8%；TITA 真机；截至入库日未开源。"
+original: ../../sources/papers/zonda_arxiv_2607_21025.md
 ---
 
 # ZONDA：多楼层动态避障的零样本 ObjectNav
@@ -172,6 +173,10 @@ flowchart TB
 | **Uni-LaViRA** | 任务族含 ObjectNav | 几何控制器（换本体） | MLLM 分层 | 非本文重点 | 已开源 |
 | **LOVON** | 足式开放词寻物 | 语言→运动 | 开放词检测 | 行走视觉鲁棒 | 已开源（笔记实体） |
 | **ZONDA（本文）** | **高度差可通行 + 拓扑** | **启发式，无平台 RL** | **多视角 VLM** | **Kalman 预测避障** | **暂未开源** |
+
+## 原文核对：结果的适用边界
+
+静态 HM3D/MP3D 的多楼层实验与 HM3D-Dyna 行人场景不能混作同协议；后者还应记录成功路径是否发生碰撞。零样本指任务设定下不为目标环境重新训练，不代表在任意楼层结构或动态密度下保证安全。
 
 ## 关联页面
 

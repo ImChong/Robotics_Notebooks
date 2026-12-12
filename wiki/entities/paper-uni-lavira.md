@@ -20,6 +20,8 @@ sources:
   - ../../sources/papers/uni_lavira_arxiv_2605_27582.md
   - ../../sources/sites/xetroubadour-uni-lavira-github-io.md
   - ../../sources/repos/uni-lavira-code.md
+original:
+  - ../../sources/notes/node-health-inbound-2026-12-12-r16.md
 summary: "Uni-LaViRA（NJU×CASIA×BUAA×BMW Nanjing×Rochester，arXiv:2605.27582）：training-free 三层 Language→Vision→Robot 翻译 + TDM/SCB；统一 VLN-CE/ObjectNav/EQA/Aerial-VLN 与四异质真机；R2R SR 60.7%，代码已开源（CC BY-NC-SA）。"
 ---
 
@@ -237,7 +239,13 @@ sequenceDiagram
 - [Unitree G1](./unitree-g1.md) — 本文真机人形平台之一  
 - [VLM/VLN/VLA/VLX/WM 分类](../comparisons/vlm-vln-vla-vlx-world-model-taxonomy.md) — 导航在具身模型谱系中的位置  
 
+## 复现口径
+
+先核对同一任务的分层子集、分母以及基座模型与渲染器，再比较成功率；若只换评测子集，不能把绝对差直接归因于记忆模块。
+
 ## 参考来源
+
+- [本轮原文核对](../../sources/notes/node-health-inbound-2026-12-12-r16.md)
 
 - [Uni-LaViRA 论文摘录（arXiv:2605.27582）](../../sources/papers/uni_lavira_arxiv_2605_27582.md)
 - [Uni-LaViRA 项目页归档](../../sources/sites/xetroubadour-uni-lavira-github-io.md)

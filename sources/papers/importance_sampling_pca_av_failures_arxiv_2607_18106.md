@@ -55,3 +55,8 @@
 - 新建 **`wiki/entities/paper-importance-sampling-pca-av-failures.md`**（含流程总览；源码运行时序图标不适用）。
 - 注册机构 **`torc`**（Torc Robotics）；`stanford` 已有。
 - 交叉：Safe RL、SAC、Safety Filter、扩散模型、自动驾驶核心算法地图；必要时轻触 sim2real（文中声明 gap 未探）。
+
+## 2026-12-12 原文核对
+
+- **通读：** 已完成
+- 通读 arXiv:2607.18106v1 全文 6 页。评价的对象是商业规划栈的仿真失效诊断；实验的云计算成本口径不含现实事故成本，PCA 诊断不直接等于事故率。

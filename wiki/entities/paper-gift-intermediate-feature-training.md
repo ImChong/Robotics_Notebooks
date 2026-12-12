@@ -16,6 +16,7 @@ sources:
   - ../../sources/sites/gift-pages.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_open_source_2026-09-04.md
 summary: "GIFT（arXiv:2609.04193，CASIA/UCAS/NUS 等）：用几何、可供性与目标区域监督中间特征，补上视觉丰富性与控制可用性之间的 action-sufficiency gap；LIBERO-Plus 上 GIFT-VLA/Fast/IDM 达 79.6%/72.6%/87.8%；代码待发布。"
+original: ../../sources/papers/gift_arxiv_2609_04193.md
 ---
 
 # GIFT：面向动作足够用的中间特征训练
@@ -112,6 +113,14 @@ flowchart TB
 | [SA-WAM](./paper-sa-wam.md) | SA-WAM 把 depth 几何塞进扩散骨干；GIFT 监督中间特征并可接 VLA/WAM |
 | [MINERVA](./paper-minerva-libero.md) | MINERVA 量闭集容量下限；GIFT 量分布转移下的结构监督收益 |
 | [THAW-VLA](./paper-thaw-vla.md) | 同为中间特征监督；THAW-VLA teacher 来自 WAM 且离线 cache，部署零额外开销 |
+
+## 原文核对：结果的适用边界
+
+LIBERO-Plus 七类分布变化下，三个骨干各自对照的增益是 +4.6、+12.6、+5.2 个百分点；不能把其中最高终值 87.8% 写成基础模型普遍能达到的结果。应保留三组配对结果，且区分辅助目标训练与推理是否直接注入结构。
+
+## 核心机制
+
+让几何、可供性和目标区域约束中间特征；动作头和动作定义仍随具体骨干而变。
 
 ## 关联页面
 

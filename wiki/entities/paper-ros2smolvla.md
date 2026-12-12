@@ -12,7 +12,7 @@ tags:
   - ur10e
   - augsburg
 status: complete
-updated: 2026-09-26
+updated: 2026-12-12
 arxiv: "2608.23320"
 code: https://github.com/una-auxme/ros2smolvla_docker
 related:
@@ -26,11 +26,14 @@ related:
   - ./paper-indi.md
   - ../overview/open-source-7-papers-system-structure-technology-map.md
 sources:
+  - ../../sources/papers/ros2smolvla_arxiv_2608_23320_fulltext_audit_20261212.md
   - ../../sources/papers/ros2smolvla_arxiv_2608_23320.md
   - ../../sources/sites/ros2smolvla-una-auxme.md
   - ../../sources/repos/ros2smolvla_docker.md
   - ../../sources/blogs/wechat_embodied_station_7_papers_vla_intent_space_2026-08-26.md
 summary: "ROS2SmolVLA（arXiv:2608.23320，奥格斯堡大学）：把 450M SmolVLA 接到 ROS 2 + UR10e，Docker 本地推理；349 episode 笛卡尔速度微调，九场景 pick-and-place 总体 77.72%；代码/数据/权重已开源。"
+original:
+  - ../../sources/papers/ros2smolvla_arxiv_2608_23320_fulltext_audit_20261212.md
 ---
 
 # ROS2SmolVLA：工业轻量臂上的本地小型 VLA
@@ -194,8 +197,11 @@ sequenceDiagram
 - [Indi](./paper-indi.md) — 同专辑：给 VLA 解码器意图而非换工业接口
 - [开源 7 篇系统结构地图](../overview/open-source-7-papers-system-structure-technology-map.md) — 本篇在该专辑里的横向坐标
 
-## 参考来源
+### 复核：区分任务成功和单环节成功
 
+原文 §实验及表 1–3 按箱体位置、放置位置与不同颜色/形状变化拆组。遮挡导致抓取失败时，放置子项不能再单独当成完整流程成功；灰色物体等小组也不能当作一般 OOD 泛化证据。源码从 [Docker 启动配置](https://github.com/una-auxme/ros2smolvla_docker/blob/92d3d1c43bf5be1e88cfd485610cc40854b9c156/docker-compose.yaml) 对照 README 的 real/sim profile；部署前应固定相机布局、UR10e 的运行状态及数据快照，未运行配置。
+
+## 参考来源
 - [ROS2SmolVLA 论文摘录](../../sources/papers/ros2smolvla_arxiv_2608_23320.md)
 - [项目页归档](../../sources/sites/ros2smolvla-una-auxme.md)
 - [ros2smolvla_docker 仓库归档](../../sources/repos/ros2smolvla_docker.md)

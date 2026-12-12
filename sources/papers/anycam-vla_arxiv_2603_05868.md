@@ -15,3 +15,8 @@
 ## 对 wiki 的映射
 
 - [../../wiki/entities/paper-anycam-vla.md](../../wiki/entities/paper-anycam-vla.md)
+
+## 2026-12-12 原文核对
+
+- **通读：** 已完成
+- 核对 arXiv:2603.05868 作者全文 8 页（方法、LIBERO 视角扰动、实机及局限）。论文把固定/腕部相机各自变化单独测，实机手持相机测试不是任意视野都可迁移。

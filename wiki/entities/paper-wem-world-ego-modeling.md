@@ -14,7 +14,7 @@ tags:
   - mixture-of-experts
   - nvidia
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 arxiv: "2605.19957"
 code: https://github.com/ZGCA-HMI-Lab/WEM
 related:
@@ -33,6 +33,8 @@ sources:
   - ../../sources/repos/wem.md
   - ../../sources/blogs/wechat_embodied_ai_lab_ego_9_papers_survey.md
   - ../../sources/papers/ego_survey_07_wem.md
+original:
+  - ../../sources/notes/node-health-inbound-2026-12-12-r17.md
 summary: "WEM（arXiv:2605.19957）：World-Ego Modeling 将具身未来解耦为持久场景 world 与指令条件 ego；RCA 规划器 + CP-MoE 扩散生成长程混合导航–操作视频；HTEWorld（BEHAVIOR-1K）125K 训练片段与 300 条多轮评测轨迹，EWMScore 61.48（论文报告领先）。"
 ---
 
@@ -59,7 +61,7 @@ summary: "WEM（arXiv:2605.19957）：World-Ego Modeling 将具身未来解耦�
 - **范式可迁移：** 与 JEPA 式「环境 vs 动作」、GEM 式「ego motion / object / scene」分解同属 **结构化预测**，但 WEM 在 **像素视频 rollout** 上系统定义边界、解耦档位与 **HTEWorld** 协议。
 - **评测补齐混合长程缺口：** [EWMBench](./ewmbench.md) 侧重 **操纵** 场景守恒与末端轨迹；**HTEWorld** 显式覆盖 **导航–操作交错、多轮指令**（300 轨迹、2000+ 指令）。
 
-## 核心结构
+## 核心机制：World 与 Ego 的条件分解
 
 | 模块 | 作用 |
 |------|------|
@@ -183,7 +185,13 @@ sequenceDiagram
 
 - 正文已给出与相邻路线 / baseline 的 **定性对照**；定量表格与 ablation 见原文（[参考来源](#参考来源)）。
 
+## 工程实践
+
+比较世界模型时，除数据和底座外也固定条件信号：语言条件不与已给行动轨迹的设定直接等价。把交互对象、静态环境与自体运动误差分别记录，避免综合 EWMScore 掩盖偏差。
+
 ## 参考来源
+
+- [本轮原文核对](../../sources/notes/node-health-inbound-2026-12-12-r17.md)
 
 - [WEM 论文摘录（arXiv:2605.19957）](../../sources/papers/wem_arxiv_2605_19957.md)
 - [WEM 官方项目页归档](../../sources/sites/wem-project.md)

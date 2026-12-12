@@ -14,7 +14,10 @@ related:
   - ./paper-s-squared-vla.md
   - ./paper-birdriver.md
   - ./paper-xiaomi-onevl.md
+original:
+  - ../../sources/papers/health_20261212_rank_130_2609_00111.md
 sources:
+  - ../../sources/papers/health_20261212_rank_130_2609_00111.md
   - ../../sources/papers/qwen_drive_1_0_arxiv_2609_00111.md
   - ../../sources/sites/qwen-drive-1-0.md
   - ../../sources/repos/qwenlm_qwen_drive_1_0.md
@@ -152,7 +155,10 @@ scripts/demo.py 依次运行 VQA、直接规划、带理由规划；scripts/run_
 
 - [视觉表征学习](../methods/visual-representation-learning.md)：对照图像特征与下游视觉任务。
 
+
 ## 参考来源
+
+- [版本固定的原文核对](../../sources/papers/health_20261212_rank_130_2609_00111.md)：§3 分别核对三维感知、驾驶问答、预测规划的评测域；离线轨迹误差不是公开道路闭环安全证据。§5 与附录可视化仅表明指定场景下的结果；把 5 秒预测时域与真实系统一次执行的闭环时长分开。
 
 - [Qwen-Drive-1.0 arXiv 论文摘录](../../sources/papers/qwen_drive_1_0_arxiv_2609_00111.md)
 - [Qwen 官方项目文章](../../sources/sites/qwen-drive-1-0.md)
