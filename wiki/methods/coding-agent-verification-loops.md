@@ -154,6 +154,8 @@ flowchart TD
 
 ## 关联页面
 
+- [HKUDS Game-Anything](../entities/hkuds-game-anything.md)：将编程智能体制作的游戏交给真人试玩和自动规则核验，再独立评测在游戏里行动的策略。
+
 - [Rust Anything](../entities/rust-anything.md)：用旧实现录制的样本验收 Rust 渐进迁移；差分匹配与旧版回退率应分别核对。
 
 - [MiniMax Code](../entities/paper-minimax-code.md)：用冻结验收器和统一模型比较多个执行框架，区分质量、原始 token 和计价。
