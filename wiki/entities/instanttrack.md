@@ -5,11 +5,12 @@ project: https://huy-quang-dao.github.io/instantTrack/
 code: https://github.com/Huy-Quang-Dao/instantTrack
 tags: [humanoid, motion-tracking, world-model, reinforcement-learning, mujoco, unitree-g1]
 status: complete
-updated: 2026-11-30
+updated: 2026-12-12
 summary: "InstantTrack 用可微世界模型、难例重采样与 CUDA 流并行加速 G1 全身动作跟踪；v1.4 的 2.74 分钟是 15 个种子的同集仿真达标均值，不是独立泛化或真机结果。"
 original:
   - ../../sources/repos/instanttrack.md
 related:
+  - ./paper-instanttrack-real-robot.md
   - ./blinkmimic.md
   - ./paper-supermimic.md
   - ./instantamp.md
@@ -104,7 +105,7 @@ sequenceDiagram
 
 ## 局限
 
-- 训练和评估用同一组 40 段动作；评估从首帧无噪声执行，无额外推搡或域随机化。未报告独立动作集泛化或真机验证。
+- 训练和评估用同一组 40 段动作；评估从首帧无噪声执行，无额外推搡或域随机化。本页 v1.4 速度对照未报告独立动作集泛化或真机验证。后续独立[真机论文](./paper-instanttrack-real-robot.md)使用另一套 48 段数据及物理配置，不与此处速度对照合并。
 - 对照是同机的 SuperMimic 社区 mjlab 移植，不是 [SuperMimic 官方实现](./paper-supermimic.md) 或 H100 论文结果。达到三点阈值也不代表之后每个检查点都零失败。
 - 训练的参考接触标注与评估的固定阈值可不同。作者观察到脚滑、根漂移与接触一致度不总是一起改善，建议分开记账。
 - 发布仓库有训练和 ONNX 导出/播放脚本，但当前 GitHub Release 没有预训练权重附件。动作及其衍生物不适用代码 MIT。此次仅核对文档、源码入口和公开日志，没有复跑 GPU 或上机。
