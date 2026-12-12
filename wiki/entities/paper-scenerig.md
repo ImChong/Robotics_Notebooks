@@ -6,16 +6,19 @@ tags:
   - world-model
   - simulation
 status: complete
-updated: 2026-10-31
+updated: 2026-12-12
 arxiv: "2610.28585"
 project: https://red-fairy.github.io/SceneRig/
 code: https://github.com/Red-Fairy/SceneRig
 related:
+  - ../methods/robot-simulation-scene-generation.md
   - ../concepts/world-action-models.md
   - ../methods/generative-world-models.md
   - ../concepts/simulation-evaluation-infrastructure.md
   - ../concepts/sim2real.md
   - ../overview/embodied-station-2026-10-31-50-papers-technology-map.md
+original:
+  - ../../sources/papers/scenerig_arxiv_2610_28585.md
 sources:
   - ../../sources/papers/scenerig_arxiv_2610_28585.md
   - ../../sources/repos/scenerig.md
@@ -100,6 +103,14 @@ sequenceDiagram
 - [simulation-evaluation-infrastructure](../concepts/simulation-evaluation-infrastructure.md)
 - [sim2real](../concepts/sim2real.md)
 - [embodied-station-2026-10-31-50-papers-technology-map](../overview/embodied-station-2026-10-31-50-papers-technology-map.md)
+
+## 工程实践
+
+把视觉对齐、放置误差和物理稳定分别验收：一张重渲染图匹配，不足以证明物体稳定或重放抓取一致。测试应保留独立初始状态和同控制器的真实基线。
+
+## 局限与风险
+
+当前每个对象建模为单一刚体，不能从重建结果恢复可动关节或变形。论文桌面证据不代表高遮挡的房间级场景，材质也受对象生成器限制。
 
 ## 参考来源
 

@@ -6,10 +6,14 @@ project: https://dominik-schnaus.github.io/unpaired-rosetta/
 code: https://github.com/dominik-schnaus/unpaired-rosetta
 tags: [cross-modal-alignment, representation-learning, multimodal, vision-language, mit, tum]
 status: complete
-updated: 2026-10-22
+updated: 2026-12-12
 related:
+  - ../methods/robot-visual-perception.md
+  - ../methods/ai-model-serving-inference.md
   - ../concepts/multimodality-basics.md
   - ../concepts/vision-language-feature-fusion.md
+original:
+  - ../../sources/papers/shared_geometry_rosetta_arxiv_2610_09411.md
 sources:
   - ../../sources/papers/shared_geometry_rosetta_arxiv_2610_09411.md
   - ../../sources/sites/shared-geometry-rosetta.md
@@ -113,6 +117,10 @@ sequenceDiagram
 - [视觉骨干](../concepts/vision-backbones.md)
 - [Visual Representation Learning · 视觉表征学习](../methods/visual-representation-learning.md)：该研究对比独立训练的视觉编码器（如 DINOv2）与语言模型嵌入空间的共享几何结构，探索无需配对样本的跨模态表征对齐。
 - [VLA（Vision-Language-Action）](../methods/vla.md)：这类无配对几何对齐方法可作为构建视觉–语言–动作（VLA）模型上游跨模态表征对齐机制的理论与方法参考。
+
+### 固定原文的工程口径
+
+粗对齐结果不应替代逐样本检索：图 6 中无配对对齐可恢复场景/大类，从少量配对继续校正才改善细节；现有可靠诊断往往仍用匹配样本，不能事前保证两个任意无配对空间能对齐。
 
 ## 参考来源
 

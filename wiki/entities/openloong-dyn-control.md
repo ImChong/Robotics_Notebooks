@@ -2,11 +2,15 @@
 type: entity
 tags: [repo, humanoid, mpc, wbc, mujoco, openloong]
 status: complete
-updated: 2026-11-25
+updated: 2026-12-12
 related:
   - ./openloong.md
   - ../concepts/mpc-wbc-integration.md
   - ../overview/navigation-slam-autonomy-stack.md
+  - ../methods/centroidal-nmpc-wbc-stack.md
+  - ../tasks/locomotion.md
+original:
+  - ../../sources/repos/openloong-dyn-control.md
 sources:
   - ../../sources/repos/openloong_dyn_control.md
   - ../../sources/repos/openloong-dyn-control.md
@@ -16,6 +20,10 @@ summary: "OpenLoong-Dyn-Control 是青龙人形 MuJoCo 动力学控制包：MPC+
 # OpenLoong-Dyn-Control
 
 **OpenLoong-Dyn-Control** 提供青龙人形在 **MuJoCo** 上的 **MPC + 全身控制** 研究与仿真 demo。
+
+## 一句话定义
+
+OpenLoong-Dyn-Control 是针对青龙人形模型的 MuJoCo MPC/WBC 控制示例集，提供动力学控制回路供仿真分析。
 
 ## 英文缩写速查
 
@@ -32,7 +40,7 @@ summary: "OpenLoong-Dyn-Control 是青龙人形 MuJoCo 动力学控制包：MPC+
 - **与导航栈区分**：本仓属 **腿式人形运控**，非 Nav2/SLAM。
 - **与 Framework 分工**：Framework 偏实机 C++ 全链；Dyn-Control 偏算法复现与论文级 demo。
 
-## 核心结构/机制
+## 核心机制
 
 | 能力 | 说明 |
 |------|------|
@@ -100,6 +108,10 @@ sequenceDiagram
 ```
 
 图依据：loongOpen/OpenLoong-Dyn-Control@4dd7a7e，读过 `README.md`（构建与运行命令）、`demo/walk_mpc_wbc.cpp`（main 全文）。算法类（MPC、WBC、GaitScheduler 等）的内部实现未读，图只标出 main 中可见的调用。
+
+## 工程实践
+
+**固定版本核对。** [4dd7a7e4](https://github.com/loongOpen/OpenLoong-Dyn-Control/tree/4dd7a7e42a9cfd588afc78f3e429998ed8a30f4e)：walk_mpc_wbc 构建目标连到 demo/walk_mpc_wbc.cpp。仿真循环以 MuJoCo 推进物理，再将传感状态写入数据总线供动力学与步态计算；这个可执行程序不是青龙真机驱动。
 
 ## 参考来源
 

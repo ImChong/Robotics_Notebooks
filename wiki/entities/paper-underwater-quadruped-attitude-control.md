@@ -10,6 +10,8 @@ related:
   - ../methods/generative-world-models.md
   - ../tasks/manipulation.md
   - ../overview/vlm-manipulation-11-papers-technology-map.md
+original:
+  - ../../sources/papers/underwater-quadruped-attitude-control_arxiv_2609_09217.md
 sources:
   - ../../sources/papers/underwater-quadruped-attitude-control_arxiv_2609_09217.md
   - ../../sources/blogs/wechat_embodied_station_11_papers_vlm_manipulation_2026-09-10.md
@@ -78,6 +80,11 @@ flowchart TD
 
 ## 实验与评测
 
+### 原文证据边界
+
+表 1 的单轴/多轴姿态跟踪来自泡沫浮块悬挂以限制深度的实物；非自由游动轨迹。计算性能指标时使用居中 3 s 移动平均，保留滤波对响应时间的影响。
+
+
 | 项 | 文内口径 |
 |----|----------|
 | 硬件 | **POM 防水电机壳** + 密封件；可复现机械设计 |
@@ -99,6 +106,10 @@ flowchart TD
 | 欧拉角 / 四元数误差表述 | 存在奇异或双覆盖；本文取 **SO(3) 上的误差** 定义，与本库 [SO(3) 旋转表示对比](../comparisons/so3-rotation-representations.md) 的取舍一致。 |
 | 纯仿真水下运动论文 | 无实体验证；本文提供 **可复现硬件 + 水箱实测**，但控制代码尚未确认开源，复现停在机械层。 |
 
+## 工程实践
+
+换平台须重新识别浮力/质量中心和执行器带宽，并用统一滤波口径分别记录上升、超调及调节时间；未用仿真增益直接复用到实机。
+
 ## 结论
 
 **水下四足姿态控制 值得按「部分开源」边界阅读：先核对仓库是否可跑，再引用文内成功率数字。**
@@ -106,6 +117,10 @@ flowchart TD
 1. 索引来源为公众号导读，实验细节以 arXiv PDF 为准。
 2. 开源结论：**部分开源** — CAD/硬件描述已开源；控制栈以项目页与论文为主。。
 3. 选型时对照 [11 篇地图](../overview/vlm-manipulation-11-papers-technology-map.md) 中相邻节点，避免重复造页。
+
+## 局限与风险
+
+固定水深且横向运动不受评测；省略附加质量和腿动力学，故模型不能直接解释流体扰动下的定位或水下轨迹精度。
 
 ## 关联页面
 

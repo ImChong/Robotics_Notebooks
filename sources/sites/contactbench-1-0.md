@@ -12,4 +12,4 @@
 
 ## 开源状态
 
-- **待发布**（步骤 2.5 核查，2026-11-01）：项目页 HTTP 200，仿真代码入口标 Simulation code (coming soon)。
+- 公开仿真与资产入口：[contactbench-sim 固定提交](https://github.com/Michaelwyx/contactbench-sim/tree/f51f6aab24ac72c8b4435643efe058c07d73c735)（MIT）。固定 README 报告 22 个有脚本的基础任务、73 条可运行配置，另有仅场景任务；不包含论文真机策略训练与评估流水线。

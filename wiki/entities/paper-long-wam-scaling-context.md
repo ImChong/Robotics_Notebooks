@@ -17,6 +17,7 @@ related:
   - ../tasks/manipulation.md
   - ./paper-uniwam-unified-world-action-model.md
   - ../overview/frontier-manipulation-2026-10-05-10-09.md
+original: ../../sources/papers/long-wam-arxiv-2610-10528.md
 sources:
   - ../../sources/papers/long-wam-arxiv-2610-10528.md
   - ../../sources/repos/nvlabs-longlive-long-wam.md
@@ -37,7 +38,7 @@ sources:
 - **机构：** NVIDIA、MIT、The University of Hong Kong、UC San Diego；Wei Huang 与 Bohan Zhang 为共同第一作者。
 - **范围：** Long-WAM 与同仓库的 LongLive 视频生成代码是不同项目；本节点把论文、Long-WAM 代码子目录和模型资源合并为一个独立实体。
 
-## 一句话理解
+## 一句话定义
 
 **在稳定阶段继续较长动作，在抓取、接触等关键阶段利用更长视觉历史预测未来，再据此生成动作。**
 
@@ -52,6 +53,10 @@ sources:
 | SR | Success Rate | 成功率，需结合具体 benchmark 协议解释 |
 | KV cache | Key-Value cache | Transformer 历史注意力键值缓存 |
 | GPT | Generative Pre-trained Transformer | 此处指承担高层规划、恢复和纠正的 GPT-6 Astra agent |
+
+## 为什么重要
+
+保持未来窗口和动作块不变，可以把长观测上下文的贡献与更远预测或更大动作批次区分开。历史变长不是免费，附录表 12 给出 74.6–341.0 ms 的设备实测范围。
 
 ## 流程总览
 
@@ -97,6 +102,8 @@ flowchart TB
 - **训练数据：** 项目页称 LongLive-2.0-Robot 从 LongLive-2.0 checkpoint 继续训练，汇集约 10,000 个窗口等价小时的机器人/第一视角视频，包括 RoVid-X、AgiBot World、EgoDex、EgoVerse、VITRA；未来视频预测适配不需要动作标签。
 
 ## 论文报告结果
+
+RTX 5090 表 6：V4/A4 从 BF16 eager 356.0 ms／94.4% 变为优化后 107.4 ms／93.5%，V2/A2 81.8 ms／92.5%。表 12 保持模型配置、只改历史：P=48（2.4 s）为 107.4 ms，P=384（19.2 s）为 341.0 ms。
 
 以下是作者/项目页报告值，本次 ingest 未在模拟器或真机上复测。
 
@@ -192,6 +199,14 @@ sequenceDiagram
     P-->>EV: "取前 n_action_steps 步入队，popleft"
 ```
 
+## 工程实践
+
+按论文的 20 Hz 控制时间轴记历史为 P/20 秒，分别存 IDM 或 CoD、历史窗口、异步触发步长和动作重叠长度。对比平滑性与成功率：附录里的重叠长度消融不是越平滑越容易成功。
+
+### 结果适用边界
+
+表 11 的 Hz 是动作块推理耗时倒数（包含 VAE），不是机器人电机控制频率；外部传输和异步调度仍影响闭环。更长历史带来的控制收益不能由机载时延对照单独推出。
+
 ## 关联页面
 
 - [World Action Models（WAM）](../concepts/world-action-models.md) — 定义、谱系与代表项目索引。
@@ -239,3 +254,6 @@ sequenceDiagram
 - [GR-1 检查点示例卡](https://huggingface.co/Efficient-Large-Model/Long-WAM-RoboCasa-GR1-4.8s)
 - [【10.5-10.9前沿论文动态】Manipulation34篇 综述条目](../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md)
 
+## 推荐继续阅读
+
+- [作者原文](https://arxiv.org/pdf/2610.10528v1)

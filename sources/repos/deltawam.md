@@ -17,3 +17,8 @@
 ## 对 wiki 的映射
 
 - [paper-deltawam.md](../../wiki/entities/paper-deltawam.md)
+
+## 固定源码复核
+
+- [`0eaf4b8f` 入口](https://github.com/AIGeeksGroup/DeltaWAM/blob/0eaf4b8fee412f9de5f91f8b0b9b5fb5f56509ee/experiments/robotwin/fastwam_policy/deploy_policy.py)：代码包含可分支的完整推理和 DeltaKV 缓存推理，不意味着脚本的不同选项都在论文统一测时。图为 RoboTwin 适配器，不是实机驱动。
+- 按稳定提交静态读代码；未安装依赖、加载检查点或运行仿真/真机。

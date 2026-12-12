@@ -25,3 +25,12 @@
 
 - [paper-wm-compositional-cl-benchmark](../../wiki/entities/paper-wm-compositional-cl-benchmark.md)
 - [10 篇技术地图](../../wiki/overview/contact-rich-sim-10-papers-technology-map.md)
+
+## 固定原文复核 · 2026-12-12
+
+- **原文：** <https://arxiv.org/html/2609.22055v1>
+- **核对范围：** HTML v1 全文，六组课程、图 4–5 路由与消融及结论。
+- **通读：** 已完成
+
+- **结果边界：** 模块化动力学接近零遗忘而保留前向迁移，只在使用依赖示范的诊断编码器时得到支持；撤掉该条件后与单体基线相近。
+- **复核注意：** 只在模拟在线 MBRL、单一配置预算下测试；固定路由难覆盖需要按执行阶段换原语的任务。

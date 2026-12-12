@@ -4,13 +4,14 @@ tags:
   - paper
   - humanoid
 status: complete
-updated: 2026-11-02
+updated: 2026-12-12
 arxiv: "2610.36789"
 project_id: linkage-driven-humanoid-dexterous-hand
 related:
   - ../overview/senlanke-weekly-2026-10-26-30-humanoid-quadruped-technology-map.md
   - ../tasks/humanoid-locomotion.md
   - ../methods/reinforcement-learning.md
+original: ../../sources/papers/linkage-driven-humanoid-dexterous-hand_arxiv_2610_36789.md
 sources:
   - ../../sources/papers/linkage-driven-humanoid-dexterous-hand_arxiv_2610_36789.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md
@@ -78,6 +79,8 @@ flowchart TD
 
 ## 与其他工作对比
 
+手能复现 33 类抓型；抓力球测的是带防滑止挡的五指压缩峰值，另有特定哑铃手柄 40 kg 的负载展示，两者不是可互换的指标。
+
 | 维度 | 读法 |
 |------|------|
 | **同周对照** | 见 [人形/四足周报技术地图](../overview/senlanke-weekly-2026-10-26-30-humanoid-quadruped-technology-map.md)，按方向浏览同期论文 |
@@ -90,6 +93,14 @@ flowchart TD
 1. 本页是入库级摘要，复现前请核对论文正文、附录与代码仓库。
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
+
+## 工程实践
+
+把单指轨迹、整手抓力、负载和任务演示拆开评测。作者在机器人臂上回放预先遥操作的运送轨迹，并从手套记录重定向手指运动。
+
+## 局限与风险
+
+40 kg 是特定物体和抓型的演示，不是所有动作的额定动态负载。任务回放也不等于自主识别、规划和操控均已验证。
 
 ## 关联页面
 

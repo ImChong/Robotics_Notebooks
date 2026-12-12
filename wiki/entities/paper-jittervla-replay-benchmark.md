@@ -14,6 +14,8 @@ related:
   - ./paper-openvla.md
   - ./paper-pi0.md
   - ./paper-pi05-open-world-vla.md
+original:
+  - ../../sources/papers/jittervla_arxiv_2610_13628.md
 sources:
   - ../../sources/blogs/wechat_embodied_station_34_papers_spatial_grounding_2026-10-12.md
   - ../../sources/papers/jittervla_arxiv_2610_13628.md
@@ -80,6 +82,8 @@ flowchart LR
 
 ## 实验与评测
 
+**原文证据核对：** 表 3 interpolation 的 p99 jerk 下降在新独立 episode draw 重现；本文的 69,988 配对回放不能当作真机次数，真机研究仅为两次 30 的 UR3 摘要研究。
+
 - **插值 B2 对 B0（零额外延迟，Δjerk m/s³ / ΔRMSE cm）：** 合成 −504 / +2.39；人手 −521 / +2.32；OpenVLA −202 / +0.78；pi0-FAST −371 / +0.28；pi0.5 −374 / +0.56；新抽样结果方向一致（如 OpenVLA −193 / +0.77）。
 - **人手 + 200 ms 平均延迟：** B0 为 615 m/s³ / 9.91 cm；B2 为 106 m/s³ / 11.87 cm；B3 为 23.5 m/s³ / 14.79 cm；A2 为 150 m/s³ / 16.72 cm，两轴均不如 B2。
 - **延迟扫描：** 阶梯控制 p99 jerk 在固定 0 / 200 / 400 ms 下均约 534；200 ms 延迟抖动抬到 623。
@@ -92,6 +96,8 @@ flowchart LR
 不适用：截至 2026-10-12 论文与项目页均未列出公开代码仓库（计划审稿期后 Apache-2.0 发布，目录为 `core/`、`benchmark/`、`jittervla/` CLI、`tests/`、`scripts/`）。
 
 ## 工程实践
+
+对比阶梯保持和插值时共享命令轨迹、延迟分布及阻抗模型，报告 jerk 与跟踪误差而非仅报告平滑度。
 
 - **开源核查（2026-10-12）：** 项目页无 GitHub 链接，标注代码与基准数据“审稿期后发布”；仅 [HuggingFace UR3 遥操作数据集](https://huggingface.co/datasets/armteam/JitterVLA-teleop-episodes)可见，无数据集卡片、未声明许可，预览为 12 行（项目页称 29 个 episode，不一致，未核实）。
 - **使用方式（推测）：** 等代码发布后，可把自己的 VLA 命令流与控制器接入回放，先在质点上筛掉明显突兀的方案，再做真机或人因实验。
@@ -109,6 +115,8 @@ flowchart LR
 6. UR3 检查仅 30 + 30 次、加速度计未标定，只算方向性佐证。
 
 ## 局限与风险
+
+真机加速度计未校准，两次小样本且第二次设计晚于第一次空结果；舒适度、信任及感知安全均未测。
 
 - 作者自述：单一质点模型；三条 VLA 管线不是受控比较；时序来自单 GPU 与单个实验室网络；UR3 样本小，v1.2a 是零结果后设计的；指标是运动质量代理。
 - 代码未发布，无法自行重跑；数据集卡片缺失。

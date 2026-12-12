@@ -14,6 +14,8 @@ related:
   - ../methods/reinforcement-learning.md
   - ../concepts/sim2real.md
   - ../queries/robot-perception-stack-selection-loop.md
+original:
+  - ../../sources/papers/leap-quadruped-active-perception_arxiv_2609_17628.md
 sources:
   - ../../sources/papers/leap-quadruped-active-perception_arxiv_2609_17628.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md
@@ -75,6 +77,11 @@ flowchart TD
 
 ## 实验与评测
 
+### 原文证据边界
+
+表 II 100 个未见布局、每成功率行有五种子，学习视线 92.7±0.5%、扫视 74.2±3.3%、固定 34.5±1.6%。表 III 是全身转移到 MuJoCo，不能写成实体机器人通过率。
+
+
 - 92.7% success vs privileged Oracle（作者报告）。
 - 读法：先对齐任务设定、传感器与成功定义，再解读 headline 数字。
 
@@ -85,6 +92,10 @@ flowchart TD
 | **同周对照** | 见对应 [周更盘点](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md) 映射表，勿跨任务直接比 SR |
 | **开源状态** | **待发布** — 部署前以项目页/arXiv 为准 |
 
+## 工程实践
+
+按地形和初始位置分层测：近目标反而可能增加超时，测试需保留目标高度和视线范围，不只报告平均距离。
+
 ## 结论
 
 **LEAP 表明四足主动感知可从导航课程中涌现，无需手工 gaze 奖励塑形。**
@@ -92,6 +103,10 @@ flowchart TD
 1. 开源：**待发布**；勿凭公众号摘要臆断可复现性。
 2. 指标须连同实验条件解读（仿真/真机、平台、成功阈值）。
 3. 关注 arXiv 版本更新与代码发布。
+
+## 局限与风险
+
+这是仿真证据；可见性、状态估计、深度噪声和全身低层约束的跨硬件迁移仍需实测。
 
 ## 关联页面
 

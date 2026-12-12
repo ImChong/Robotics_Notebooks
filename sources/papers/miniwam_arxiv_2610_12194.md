@@ -52,3 +52,13 @@
 - arXiv 摘要：<https://arxiv.org/abs/2610.12194>
 - arXiv HTML：<https://arxiv.org/html/2610.12194v1>
 - 项目页：<https://j1dan.github.io/MiniWAM>
+
+## 版本化原文复核
+
+- **固定原文：** <https://arxiv.org/pdf/2610.12194v1>
+- **核对范围：** PRISM 两阶段目标、表 1–5、附录 D 吞吐估算及局限。
+- **通读：** 已完成
+
+表 1 固定 0.25B 世界动作架构与训练协议，DINOv3 + native co-train 在 LIBERO-Plus-2K 为 60.9%，PRISM 为 74.1%。表 2 RoboTwin 的 Wan2.1 VAE/Horizon 32 Stage 2 提速 10.48×，而包括第一阶段的 8.46× 是按等 per-update 成本估算。
+
+**边界：** PRISM 分别为下游设定学习，Stage 2 冻结编码器；跨任务、环境、本体共享编码器的泛化和联合适配尚未验证。

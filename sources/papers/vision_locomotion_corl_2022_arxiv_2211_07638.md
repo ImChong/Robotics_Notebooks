@@ -34,3 +34,13 @@
 
 - 沉淀实体页：[`wiki/entities/paper-vision-locomotion-egocentric.md`](../../wiki/entities/paper-vision-locomotion-egocentric.md)
 - 交叉更新：[`wiki/tasks/stair-obstacle-perceptive-locomotion.md`](../../wiki/tasks/stair-obstacle-perceptive-locomotion.md)、[`wiki/entities/extreme-parkour.md`](../../wiki/entities/extreme-parkour.md)、[`wiki/entities/paper-rma-rapid-motor-adaptation.md`](../../wiki/entities/paper-rma-rapid-motor-adaptation.md)、[`wiki/entities/legged-gym.md`](../../wiki/entities/legged-gym.md)
+
+## 固定原文核对
+
+- **原文版本：** <https://arxiv.org/pdf/2211.07638v1>（17 页）
+- **核对范围：** CoRL 2022 原文 §1–6 及补充中的教师/学生、仿真随机化、物理结果与失效。
+- **通读：** 已完成
+
+真机碎步石 94%；跨缝宽度达 26 cm 的报告为 100%，但该组试验使用顶部相机和专门的缝隙/石块训练，而不是同一头部相机方案对所有地形统一迁移。
+
+边界：高台阶、极端深度失效、野外卡住等风险与数据固定的室内障碍通过率不同。不能将同组硬件特定布置推广为自然环境保证。

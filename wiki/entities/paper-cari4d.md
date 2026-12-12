@@ -10,17 +10,21 @@ tags:
 - project
 - computer-vision
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 arxiv: '2512.11988'
 venue: CVPR 2026
 summary: 从单目 RGB 重建类别无关、米制尺度的人–物 4D 交互；融合基础模型假设、render-and-compare 与接触物理细化。
 related:
-- ./dataset-form-hoi.md
-- ./paper-hoi-retarget.md
+  - ../methods/robot-visual-perception.md
+  - ../methods/robot-motion-retargeting-workflow.md
+  - ./dataset-form-hoi.md
+  - ./paper-hoi-retarget.md
+original:
+  - ../../sources/papers/cari4d_arxiv_2512_11988.md
 sources:
-- ../../sources/papers/cari4d_arxiv_2512_11988.md
-- ../../sources/repos/nvlabs-cari4d.md
-- ../../sources/sites/cari4d-project-page.md
+  - ../../sources/papers/cari4d_arxiv_2512_11988.md
+  - ../../sources/repos/nvlabs-cari4d.md
+  - ../../sources/sites/cari4d-project-page.md
 project_id: cari4d
 code: https://github.com/NVlabs/CARI4D
 project: https://nvlabs.github.io/CARI4D/
@@ -30,6 +34,10 @@ project: https://nvlabs.github.io/CARI4D/
 
 **论文：** [CARI4D: Category Agnostic 4D Reconstruction of Human-Object Interaction](https://arxiv.org/abs/2512.11988)  
 **会议：** CVPR 2026 camera-ready。作者来自 NVIDIA、University of Tübingen、Tübingen AI Center 与 Max Planck Institute for Informatics。
+
+## 一句话定义
+
+将单目视频中未知对象与人体一起恢复到同一个度量尺度，并用接触模型细化随时间变化的姿态。
 
 ## 英文缩写速查
 
@@ -42,7 +50,11 @@ project: https://nvlabs.github.io/CARI4D/
 | MHR | Momentum Human Rig | 后续 CoCoNet 模型采用的人体参数格式 |
 | OMA | NVIDIA Open Model Agreement | 后续模型文件的访问与许可协议 |
 
-## 研究问题与方法
+## 为什么重要
+
+从人工已知类别或单帧分割转到随时间连续重建，才能对照对象与人体姿态及其接触是否自洽。几何接触本身仍不是力传感。
+
+## 核心原理
 
 单目 RGB 视频缺少真实深度和已知物体模板，遮挡与接触又使逐帧人体/物体估计容易漂移。CARI4D 从普通单目视频恢复时间、空间一致且具有米制尺度的人体与刚体物体交互轨迹，并面向未见对象类别和野外视频泛化。
 
@@ -153,8 +165,16 @@ CARI4D 将人体、物体与接触放在同一时空重建闭环中，面向未�
 - [Visual 3D Reconstruction · 视觉三维重建流程](../methods/visual-3d-reconstruction.md)：CARI4D 融合姿态假设筛选、render-and-compare 对齐与接触细化，从单目 RGB 视频恢复米制尺度的人–物 4D 时空重建结果。
 - [Robot Visual Perception · 机器人视觉感知流程](../methods/robot-visual-perception.md)：CARI4D 面向未见物体类别的野外视频输出时间一致的人体与刚体交互轨迹，为具身操作和动作学习提供视觉感知与数据支撑。
 
+## 工程实践
+
+BEHAVE 表 1 的联合 Chamfer 为 9.23 cm（VisTracker 14.22 cm），但人体加速度误差为 1.14 对 0.54。复现应同时报告空间误差、平滑性和接触偏差，不从单项距离推断全链更优。
+
 ## 参考来源
 
 - [arXiv 论文及 v3 版本](../../sources/papers/cari4d_arxiv_2512_11988.md)
 - [官方代码仓库](../../sources/repos/nvlabs-cari4d.md)
 - [项目页与模型发布](../../sources/sites/cari4d-project-page.md)
+
+## 推荐继续阅读
+
+- [CARI4D 固定论文 v4](https://arxiv.org/pdf/2512.11988v4)：先核对 BEHAVE 与未训练过的 InterCap 协议。

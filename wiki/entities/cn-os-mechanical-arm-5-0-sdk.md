@@ -1,8 +1,8 @@
 ---
 type: entity
-tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+tags: [repo, china-embodied-opensource, project]
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -10,33 +10,36 @@ related:
 sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/mechanical_arm_5_0_sdk.md
-summary: "钛虎机器人 开源项目 mechanical_arm_5_0_SDK（SDK/驱动）：钛虎机械臂 5.0 控制 SDK…"
+summary: "公开机械臂 5.0 的运行文档、C++ 和 Python 示例，主机侧示例通过本体接口读写。"
 institutions:
   - ti5robot
+original:
+  - ../../sources/repos/mechanical_arm_5_0_sdk.md
 ---
 
-# mechanical_arm_5_0_SDK
+# Ti5 Mechanical Arm 5.0 SDK｜天链机械臂 5.0 接口
 
 ## 一句话定义
 
-**mechanical_arm_5_0_SDK** 是 [钛虎机器人](https://github.com/ti5robot) 公开的 **SDK/驱动** 开源项目：钛虎机械臂 5.0 控制 SDK
+公开机械臂 5.0 的运行文档、C++ 和 Python 示例，主机侧示例通过本体接口读写。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| SDK | Software Development Kit | 真机控制与状态读取接口 |
-| RL | Reinforcement Learning | 强化学习训练与策略优化 |
-| VLA | Vision-Language-Action | 视觉–语言–动作统一策略 |
-| Sim2Real | Simulation to Real | 仿真策略迁移真机 |
-| URDF | Unified Robot Description Format | 机器人描述与仿真资产 |
+|---|---|---|
+| SDK | Software Development Kit | 软件接口和开发示例 |
+| API | Application Programming Interface | 主机程序调用接口 |
+| ABI | Application Binary Interface | 主机与库调用约定 |
 
 ## 为什么重要
 
+目录名中的 SDK 对接口范围有约束，不能据此推断厂商固件可修改。
+
 - 收录于 [国内具身智能开源全景（76 家 · 424 项）](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md) 的 **第一层** 分组。
-- 与 [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md) 同源策展；本页为 **独立详情节点**，便于从公司清单跳到机制与入口说明。
 
 ## 核心原理
+
+原文列出按模块运行的构建与示例；C++ main 使用机械臂接口和交互分支；Python 测试脚本调用绑定接口。
 
 | 字段 | 内容 |
 |------|------|
@@ -46,14 +49,15 @@ institutions:
 
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `mechanical_arm_5_0_SDK` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+先对照产品版本、执行目录和通信配置；记录示例运行返回与实际状态，避免将二者混淆。
+
+固定 [源码快照](https://github.com/ti5robot/mechanical_arm_5_0_SDK/tree/750bdd661f67200e1bf343d22c8c37fab84b0fbf) 核对配置和公开接口，再进入仿真或实机验证。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+只核对公开文档、示例及可见调用，未审计预编译实现、许可赋权和真机轨迹。
+
+许可：固定快照根目录未找到许可，不推断厂商二进制的再分发许可。 本次仅静态核对。
 
 ## 源码运行时序图
 
@@ -104,7 +108,7 @@ sequenceDiagram
 
 - [国内具身智能开源全景（微信公众号）](../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md)
 
-- 源码核对（2026-11-02）：ti5robot/mechanical_arm_5_0_SDK@750bdd6，读过 README.md、机械臂使用/SDK运行.md、code/src/main.cpp、code/src/gcc.sh、code/src_pyt/test.py、code/include/Ti5BASIC.h、code/include/Ti5MOVE.h、code/include/tool.h；时序图依据以上文件，未运行代码。
+- 本轮固定源码、核对范围与边界见上方原始归档。
 
 ## 推荐继续阅读
 

@@ -15,6 +15,8 @@ related:
   - ../concepts/sim2real.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
+original:
+  - ../../sources/papers/wm_compositional_cl_benchmark_arxiv_2609_22055.md
 sources:
   - ../../sources/papers/wm_compositional_cl_benchmark_arxiv_2609_22055.md
   - ../../sources/sites/wm-compositional-cl-benchmark.md
@@ -76,6 +78,8 @@ flowchart TD
 
 ## 实验与评测
 
+**原文证据核对：** 模块化动力学接近零遗忘而保留前向迁移，只在使用依赖示范的诊断编码器时得到支持；撤掉该条件后与单体基线相近。
+
 - 定量指标与 baseline 协议以 arXiv PDF 与项目页为准；本页为清单级摘要。
 - 读法：先确认任务设定（仿真/真机、传感器、成功定义）再对比 headline 数字。
 
@@ -97,6 +101,14 @@ flowchart TD
 2. 与同专辑 [RAPID](./paper-rapid-vlm-rl.md) / [GALA](./paper-gala.md) / [CRISP](./paper-crisp.md) 形成「并行奖励 → 跨形态表征 → 接触仿真」阅读链。
 3. 若做工程选型，先对齐传感器栈、仿真器与任务是否匹配文内设定。
 4. 关注项目页/arXiv 版本更新与代码发布。
+
+## 工程实践
+
+对比前向迁移与遗忘，并在最终组合任务分别屏蔽旧专家与新专家；闭环回报和潜空间开环预测误差分列。
+
+## 局限与风险
+
+只在模拟在线 MBRL、单一配置预算下测试；固定路由难覆盖需要按执行阶段换原语的任务。
 
 ## 关联页面
 

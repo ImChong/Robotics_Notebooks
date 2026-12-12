@@ -7,10 +7,13 @@ project_id: r2-wam
 arxiv: "2610.18038"
 project: https://kaipengfang.github.io/r2-wam/
 related:
+  - ../methods/generative-world-models.md
+  - ../methods/action-chunking.md
   - ../concepts/world-action-models.md
   - ../concepts/inverse-dynamics-model.md
   - ../entities/libero-benchmark.md
   - ../entities/paper-sa-2601-21998-lingbot-va-causal-video-action-world-model-for-g.md
+original: ../../sources/papers/r2_wam_arxiv_2610_18038.md
 sources:
   - ../../sources/papers/r2_wam_arxiv_2610_18038.md
   - ../../sources/sites/r2-wam-project.md
@@ -22,6 +25,10 @@ summary: "R²-WAM（arXiv:2610.18038）：让 WAM 重生成旧任务 rollout 做
 **R²-WAM 让世界动作模型（WAM）凭任务指令重新生成旧任务的 rollout 作为回放数据，并先做两步整流：用 VLM 评估器在任务完成处截断，再用光流一致性过滤动作与观测不一致的样本，从而在没有任何旧任务数据的条件下近似经验回放。**
 
 论文 *Data-Free Continual Learning for World Action Model with Rectified Generative Replay*（[arXiv:2610.18038](https://arxiv.org/abs/2610.18038)，[项目页](https://kaipengfang.github.io/r2-wam/)）。
+
+## 一句话定义
+
+用世界动作模型生成旧任务回放，校正观测与动作不一致后再用于顺序微调。
 
 ## 英文缩写速查
 
@@ -90,6 +97,8 @@ flowchart TB
 
 ## 实验与评测
 
+表 1 各旧任务统一回放 20 个 episode：真实示范 ER 上界 94.6%，未校正生成回放 70.4%，R²-WAM 为 92.7%，均为四套 LIBERO 模拟率。真机任务另按四步骤完成比例计分（20 次试验），不是同一成功指标。
+
 - **LIBERO（四个 suite 平均）：** 顺序微调成功率 12.5%、NBT 80.19；**R²-WAM 92.7%、NBT 2.33**；经验回放（真实数据）94.6%；原始生成回放 70.4%。论文称遗忘比顺序微调降 90% 以上。
 - **真机（五个做三明治任务）：** 顺序微调 28.5%；R²-WAM 89.5%；经验回放 91.8%。
 - **消融（LIBERO-Spatial）：** 完整 94.0%；去过滤 80.8%；去截断 70.8%；未整流回放 76.1%。
@@ -121,6 +130,14 @@ flowchart TB
 - **可塑性：** 回放类方法在真机实验中可塑性下降。
 - **规模：** 真机仅五个相关的做三明治任务；跨领域任务序列未验证（推测）。
 - **开源边界：** 无代码（2026-10-17 核查），整流步骤的实现细节只能依据论文文字。
+
+### 工程复核要点
+
+按任务顺序保存回放数据的生成模型快照、动作截断标记与纠正结果；以任务性能矩阵区分最终旧任务能力、负向迁移和新任务可塑性，而非用最终 SR 吞掉过程信息。
+
+### 结果适用边界
+
+长任务仍有与真实示范回放的差距，观测与动作可能漂移；真机上采用回放虽保留旧技能，也可能牺牲新任务可塑性。
 
 ## 关联页面
 

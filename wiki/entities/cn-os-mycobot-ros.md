@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -10,33 +10,36 @@ related:
 sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/mycobot_ros.md
-summary: "大象机器人 开源项目 mycobot_ros（仿真环境）：为myCobot系列提供ROS模型、驱动、MoveIt配置和Gazebo仿真，可用于真机控制与上层规划验证。…"
+summary: "为大象机器人多机型提供 ROS 1 描述与控制示例；280 滑块路线订阅目标关节话题并向设备发送命令。"
 institutions:
   - elephant-robotics
+original:
+  - ../../sources/repos/mycobot_ros.md
 ---
 
-# mycobot_ros
+# myCobot ROS 1 integration｜大象机器人 ROS 1 接入
 
 ## 一句话定义
 
-**mycobot_ros** 是 [大象机器人](https://github.com/elephantrobotics) 公开的 **仿真环境** 开源项目：为myCobot系列提供ROS模型、驱动、MoveIt配置和Gazebo仿真，可用于真机控制与上层规划验证。
+为大象机器人多机型提供 ROS 1 描述与控制示例；280 滑块路线订阅目标关节话题并向设备发送命令。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| SDK | Software Development Kit | 真机控制与状态读取接口 |
-| RL | Reinforcement Learning | 强化学习训练与策略优化 |
-| VLA | Vision-Language-Action | 视觉–语言–动作统一策略 |
-| Sim2Real | Simulation to Real | 仿真策略迁移真机 |
-| URDF | Unified Robot Description Format | 机器人描述与仿真资产 |
+|---|---|---|
+| ROS | Robot Operating System | 组织机器人节点与消息 |
+| URDF | Unified Robot Description Format | 机器人描述 |
+| GUI | Graphical User Interface | 滑块界面 |
 
 ## 为什么重要
 
+滑块话题代表用户目标，不是编码器回读。
+
 - 收录于 [国内具身智能开源全景（76 家 · 424 项）](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md) 的 **第五层** 分组。
-- 与 [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md) 同源策展；本页为 **独立详情节点**，便于从公司清单跳到机制与入口说明。
 
 ## 核心原理
+
+ROS launch 拉起描述和可视化节点，脚本订阅 JointState，将弧度转角度并通过 MyCobot280 发送。与 ROS 2 版不同，该脚本构造 SDK 对象使用读取的 baud 参数。
 
 | 字段 | 内容 |
 |------|------|
@@ -46,14 +49,15 @@ institutions:
 
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `mycobot_ros` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+先固定机型、ROS 发行版、串口配置及机器人固件；把 RViz 显示与关节真实反馈分别验收。
+
+固定 [源码快照](https://github.com/elephantrobotics/mycobot_ros/tree/c0d6fbe8f7d9b18b46a9fcb0b041e5bc2d66196b) 核对配置和公开接口，再进入仿真或实机验证。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+仅核对 280 的一条 ROS 1 示例，不能类推所有包、MoveIt 执行或实机精度。
+
+许可：根许可证正文为 BSD 3-Clause，署名栏仍为占位文本，组件条款另查。 本次仅静态核对。
 
 ## 源码运行时序图
 
@@ -107,7 +111,7 @@ sequenceDiagram
 
 - [国内具身智能开源全景（微信公众号）](../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md)
 
-- 源码核对（2026-11-02）：elephantrobotics/mycobot_ros@c0d6fbe，读过 README.md、docker-compose.yml、mycobot_280/mycobot_280/launch/slider_control.launch、mycobot_280/mycobot_280/scripts/slider_control.py、mycobot_280/mycobot_280/CMakeLists.txt、mycobot_280/mycobot_280/package.xml；时序图依据以上文件，未运行代码。
+- 本轮固定源码、核对范围与边界见上方原始归档。
 
 ## 推荐继续阅读
 

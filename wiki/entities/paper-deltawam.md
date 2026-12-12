@@ -6,8 +6,10 @@ updated: 2026-09-27
 arxiv: "2609.28811"
 code: https://github.com/AIGeeksGroup/DeltaWAM
 related:
+  - ../methods/generative-world-models.md
   - ../overview/embodied-research-12-papers-recover-wam-technology-map.md
   - ../tasks/manipulation.md
+original: ../../sources/papers/deltawam_arxiv_2609_28811.md
 sources:
   - ../../sources/papers/deltawam_arxiv_2609_28811.md
   - ../../sources/repos/deltawam.md
@@ -70,14 +72,36 @@ flowchart LR
 | **代码** | https://github.com/AIGeeksGroup/DeltaWAM |
 | **开源** | **已开源** |
 
-## 实验与评测（公众号口径）
+## 实验与评测
 
-- 指标与数字以 [公众号盘点](../../sources/blogs/wechat_embodied_station_12_papers_recover_wam_2026-09-27.md) 与 **原文 PDF** 为准；读复现前核对仿真/真机与 attempt 定义。
+表 I 分前五个任务和补充五个任务。前五组默认 10 步时，DeltaWAM+SDM clean/random 为 82.8%／86.6%，Fast-WAM 86.2%／79.0%。表 II 单步重测另为 71.6%／69.6% 与 72.8%／69.0%；同口径单块推理 76.76 ms 与 121.02 ms。
+
+
 
 
 ## 源码运行时序图
 
-**不适用**（请按 GitHub README 入口自行补 sequenceDiagram；入库日未逐仓核对）。
+固定公开提交 [`0eaf4b8f`](https://github.com/AIGeeksGroup/DeltaWAM/blob/0eaf4b8fee412f9de5f91f8b0b9b5fb5f56509ee/experiments/robotwin/fastwam_policy/deploy_policy.py)。代码包含可分支的完整推理和 DeltaKV 缓存推理，不意味着脚本的不同选项都在论文统一测时。图为 RoboTwin 适配器，不是实机驱动。
+
+```mermaid
+sequenceDiagram
+  participant E as RoboTwin policy eval
+  participant A as DeltaWAM 部署适配器
+  participant M as 动作模型
+  participant S as RoboTwin 模拟器
+  E->>A: eval 交给 step
+  opt 动作队列空
+    A->>A: 构造观测与本体状态
+    alt 可用 DeltaKV 配置
+      A->>M: 更新或复用缓存，infer_action_from_cache
+    else 完整请求
+      A->>M: infer_action
+    end
+    M-->>A: 动作块
+    A->>A: 反归一化并保留重规划窗口
+  end
+  A->>S: take_action，以 qpos 为类型
+```
 
 ## 与其他工作对比
 
@@ -96,6 +120,14 @@ flowchart LR
 1. 与 [12 篇技术地图](../overview/embodied-research-12-papers-recover-wam-technology-map.md) 对照，避免与其它 arXiv 混淆。
 2. 开源为 **已开源** 时从项目页/GitHub 再核实一次再写复现计划。
 3. 涉及异步 WAM 或恢复评测时，同时记录 **正常起点 SR** 与 **偏差后恢复率**（若适用）。
+
+## 工程实践
+
+密集首帧锚点保留全局语境，稀疏增量 token 只建模相邻视觉变化；将增量流与动作流共训，配合 Streaming Delta Memory 跨块重用近期历史。比较部署栈时分别报告动作去噪步数、每块计算与执行召回频率。
+
+## 局限与风险
+
+真机为三项任务，每策略每任务 20 轮；进度累计分母是各阶段合计 140，不能当 140 个完整任务。仿真两组共十项也不是 RoboTwin 50 项完整套件。
 
 ## 关联页面
 

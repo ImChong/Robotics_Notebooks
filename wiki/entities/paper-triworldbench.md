@@ -17,6 +17,8 @@ related:
   - ../tasks/manipulation.md
   - ./paper-pixverse-r2.md
   - ../overview/collab-wm-12-papers-technology-map.md
+original:
+  - ../../sources/papers/triworldbench_arxiv_2609_26314.md
 sources:
   - ../../sources/papers/triworldbench_arxiv_2609_26314.md
   - ../../sources/repos/triworldbench.md
@@ -76,6 +78,8 @@ sequenceDiagram
 
 ## 实验与评测
 
+**原文证据核对：** 头相机、左右腕相机组成同步三视图；单视角合理性、跨视角一致性与任务一致性不是同一量。参考动作阶段用于挑选同步关键帧。
+
 - 19 项指标覆盖语义、几何与动作对齐；具体分数以 benchmark 文档为准。
 - **读法：** 索引级摘要；逐项对照与 baseline 以原文 PDF 为准。
 
@@ -90,6 +94,14 @@ sequenceDiagram
 1. 开源边界：**已开源** — 以项目页实际链接为准（入库日 2026-09-23）。
 2. 核心机制：三相机同步轨迹 + 一致性指标套件；官方 GitHub 与 Hugging Face 数据集入口。…
 3. 部署前核对任务协议与硬件条件，勿直接横比公众号摘录数字。
+
+## 工程实践
+
+先用参考片段确定静止段与动作段，比较三视角对同一拿取、释放或转移状态的判断；单路缺失时不与完整三路得分直接比。
+
+## 局限与风险
+
+基准不要求三机位的像素外观相同；遮挡、视差和腕部运动应由符合几何和事件状态的证据判分。
 
 ## 关联页面
 

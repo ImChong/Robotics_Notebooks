@@ -13,3 +13,8 @@
 ## 开源状态
 
 - **已开源**：公开仓库（以 README 与 release 为准）。
+
+## 固定源码复核
+
+- [`b0096c97` 入口](https://github.com/LoveJu1y/DIDO-WAM/blob/b0096c97d2e0d287cc249f223c074ef58d942ad3/policy/experiments/libero/eval_libero_action_worker.py)：核对 policy 下的 server–worker LIBERO 评测路线，和根 scripts/eval_libero.sh 默认一个本地试次的路线不同；worker 明确不支持同时可视化未来视频。
+- 按稳定提交静态读代码；未安装依赖、加载检查点或运行仿真/真机。

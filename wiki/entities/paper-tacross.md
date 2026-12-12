@@ -4,7 +4,7 @@ type: entity
 project_id: tacross
 tags: [paper, manipulation, tactile, dexterous-hand, data-collection, human-demonstration, hku, cuhk-sz, ouc, whu, wuhan-textile]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2610.11945"
 project: https://tacross-touch-project.github.io/
 related:
@@ -16,6 +16,7 @@ related:
   - ./paper-notebook-osmo-open-source-tactile-glove-for-human-to-robo.md
   - ./paper-sa-2506-01941-freetacman-robot-free-visuo-tactile-data-collect.md
   - ./paper-notebook-egodex-learning-dexterous-manipulation-from-larg.md
+original: ../../sources/papers/tacross_arxiv_2610_11945.md
 sources:
   - ../../sources/papers/tacross_arxiv_2610_11945.md
   - ../../sources/sites/tacross-project.md
@@ -26,6 +27,10 @@ summary: "TACROSS 用 10.86 美元、285 点压阻触觉手套采集人类触摸
 # TACROSS
 
 **TACROSS**（arXiv:2610.11945，HKU / CUHK-Shenzhen / 中国海洋大学 / 武汉大学等）解决“灵巧操作缺触觉数据”：用便宜的人手触觉手套大规模采集，并在**接触事件**层面把人手触觉与机器人手（Revo2 电容触觉）触觉映射到同一个 256 维表示，让廉价的人类触摸数据能训练机器人策略。
+
+## 一句话定义
+
+TACROSS 将人手手套与机器人指端信号投影到接触语义相近的区域，并混入机器人锚示范。
 
 ## 英文缩写速查
 
@@ -77,6 +82,8 @@ T1 定点点胶、T2 烧杯间液体转移、T3 精确移液、T4 连续水果�
 
 ## 工程实践
 
+保留采集数据的无效帧标记、区分每个模态的时间戳，然后在固定机器人示范预算、固定总采集用时两种口径下报告。
+
 - 复现门槛：自制手套（约 11 美元物料，需要矩阵电路与 BLE/串口控制器）、Revo2 手 + 七关节臂、HaMeR 与重定向标定；论文自述迁移依赖本体专属的重定向和标定。
 - 采集建议：先固定少量机器人示范（如 15 条），再叠加人类示范；T4 预算实验中 50 条机器人 + 50 条 Ego 示范达 92.5%，与 92 条纯机器人 95.0% 接近但用时从 158.8 分钟降到 110.3 分钟。
 - **开源状态：** 项目页 tacross-touch-project.github.io 标注代码/硬件/数据 Planned release，无 GitHub 与 HF 链接；设计文件据称在项目页，本次未发现可下载仓库，按“待发布”处理。
@@ -108,6 +115,8 @@ T1 定点点胶、T2 烧杯间液体转移、T3 精确移液、T4 连续水果�
 
 ## 与其他工作对比
 
+表 II 视觉逆运动学加手套的采集速度是纯遥操作的 3.50 倍，平均任务成功率 91.5% 对 92.2%。同表统计的总录制/有效条数并非实际用于一个策略的训练子集。
+
 | 对照 | 差异读法 |
 |------|----------|
 | [OSMO 触觉手套](./paper-notebook-osmo-open-source-tactile-glove-for-human-to-robo.md) | 同为人到机器人触觉手套；TACROSS 强调异构传感器对齐与成本 |
@@ -116,6 +125,8 @@ T1 定点点胶、T2 烧杯间液体转移、T3 精确移液、T4 连续水果�
 | [视觉触觉融合](../concepts/visuo-tactile-fusion.md) | TACROSS 的策略层仅把触觉潜表示作为 ACT 的一路输入 |
 
 ## 局限与风险
+
+10.86 美元是手套元器件清单，并非完整采集系统价格。强依赖少量机器人锚点，不能把人类示范直接等同于可执行机器人动作。
 
 - 迁移仍依赖机器人示范与本体专属重定向/标定；仅 Revo2 与四个任务；数据集与硬件尚未发布。
 - 数据口径不一：摘要“150 小时以上”、正文 183.95 小时、项目页 21,412 条有效人类示范与正文 22,486 条有效记录不同，引用需注明。

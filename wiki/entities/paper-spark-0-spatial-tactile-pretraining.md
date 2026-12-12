@@ -3,14 +3,17 @@ type: entity
 project_id: spark-0-spatial-tactile-pretraining
 tags: [paper, vla, tactile-sensing, dexterous-manipulation, pretraining]
 status: complete
-updated: 2026-10-19
+updated: 2026-12-12
 arxiv: "2610.22342"
 project: https://xsparkai.com/Spark-0/
 code: https://github.com/XsparkAI/Spark-0
 related:
+  - ../methods/robotic-manipulation-systems.md
+  - ../tasks/manipulation.md
   - ../concepts/tactile-sensing.md
   - ../concepts/contact-rich-manipulation.md
   - ./paper-reki-vla-register-memory.md
+original: ../../sources/papers/spark0_arxiv_2610_22342.md
 sources:
   - ../../sources/papers/spark0_arxiv_2610_22342.md
   - ../../sources/sites/spark-0.md
@@ -85,12 +88,18 @@ sequenceDiagram
 
 ## 工程实践与局限
 
+不能由表 1 推导触觉传感器的实时收益。表 1 的仿真汇总与附录 G 真实机器人分任务数据具有不同条件。
+
+对照 Scratch、Visual PT、100H 与 1000H 时区分预训练触觉、实机触觉和下游训练。Visual PT 保留 1000H 的 RGB/算力，移除触觉及接触对齐目标，是较干净的视觉对照。
+
 - 仓库基于补丁版 StarVLA，训练依赖预训练权重、DA3 teacher、数据转换与统计缓存。
 - 独立代码、检查点和 XPolicyLab 集成已公开；SparkArena-Sim 代码仍标记 Coming soon。
 - HumanTouch 的独立下载地址本次未确认，复现该数据规模的预训练目前存在资料缺口。
 - 对触觉部署的评估需区分传感器是否存在、触觉是否进模型，以及仅视觉收益是否来自触觉监督。
 
 ## 与其他工作对比
+
+表 1 的 Spark-0 (1000H) 在 SparkArena-Sim 执行时不使用触觉，七项任务平均成功 36.86%、完成度 39.74%；真机结果另在表 11。
 
 | 工作 | 触觉 / 力信号的用法 | 与 Spark-0 的差异 |
 |------|---------------------|-------------------|

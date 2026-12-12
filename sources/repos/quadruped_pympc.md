@@ -16,3 +16,11 @@
 ## README 摘录（入库日人工阅读）
 
 README：梯度式 MPC 在 i7-13700H 上计算不到 5 ms，可选积分器、足端力平滑、落脚点优化、实时迭代等；采样式 MPC 在 NVIDIA 4050 mobile GPU 上 10000 并行 rollout 不到 2 ms。
+
+## 固定版本一手资料复核
+
+- **源码快照：** [abe5c589](https://github.com/iit-DLSLab/Quadruped-PyMPC/tree/abe5c589b406de01618d0a0f2f3bd422b1e5564d)。
+- **通读：** 已完成
+- **核对范围：** [README.md](https://github.com/iit-DLSLab/Quadruped-PyMPC/blob/abe5c589b406de01618d0a0f2f3bd422b1e5564d/README.md)、[LICENSE](https://github.com/iit-DLSLab/Quadruped-PyMPC/blob/abe5c589b406de01618d0a0f2f3bd422b1e5564d/LICENSE)、[ros2/run_controller.py](https://github.com/iit-DLSLab/Quadruped-PyMPC/blob/abe5c589b406de01618d0a0f2f3bd422b1e5564d/ros2/run_controller.py)，以覆盖本节点描述的功能边界为限；未构建、执行或连接设备。
+- **许可核对：** 固定根 LICENSE 为 BSD-3-Clause；外部 acados、JAX 和 MuJoCo 环境独立授权。
+- **实现与复现边界：** ROS 2 节点可按配置选择调度方式，MPC 计算有独立线程或进程路径；发布前还会跳过预热解。MuJoCo 仿真入口与 ROS 2 运行节点不可互换，不把作者真机测试范围推广到所有模型。

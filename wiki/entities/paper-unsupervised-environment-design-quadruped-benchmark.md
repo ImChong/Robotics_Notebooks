@@ -13,6 +13,8 @@ related:
   - ../tasks/locomotion.md
   - ../methods/reinforcement-learning.md
   - ../overview/embodied-station-2026-11-03-49-papers-technology-map.md
+original:
+  - ../../sources/papers/unsupervised-environment-design-quadruped-benchmark_arxiv_2610_40364.md
 sources:
   - ../../sources/papers/unsupervised-environment-design-quadruped-benchmark_arxiv_2610_40364.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md
@@ -76,6 +78,11 @@ flowchart TD
 
 ## 实验与评测
 
+### 原文证据边界
+
+训练预算对每个机器人内部固定；作者发现三种机器人的分布内随机地形领先课程不是留出地形领先课程。表 3 以 5 个种子的最终确定性策略评测，不能只用训练时回报选课程。
+
+
 - 周报与摘要给出的数字/场景已写入上表「创新点」与摘要节选；其余实验细节、基线与成功率定义请回到论文正文。
 - 读法：先对齐任务设定、传感器与成功定义（仿真/真机），再解读 headline 数字，勿跨论文直接比较。
 
@@ -86,6 +93,10 @@ flowchart TD
 | **同周对照** | 见 [人形/四足周报技术地图](../overview/senlanke-weekly-2026-10-26-30-humanoid-quadruped-technology-map.md)，按方向浏览同期论文 |
 | **开源状态** | arXiv 摘要页与评论未见代码或项目页链接（仅核对 arXiv 摘要页，不代表未发布） |
 
+## 工程实践
+
+同时验收不同难度随机地形与留出障碍；成功条件含未摔倒和规定行进距离，跨本体聚合先做机器人内归一。
+
 ## 结论
 
 **究竟是课程有效，还是起点简单？四足无监督环境设计基准。**
@@ -93,6 +104,10 @@ flowchart TD
 1. 本页是入库级摘要，复现前请核对论文正文、附录与代码仓库。
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
+
+## 局限与风险
+
+对比不是各算法不限训练时间后的上限，也不代表实机迁移；挑战中遭遇未见地形时不能从平均成绩推定某个控制器安全。
 
 ## 关联页面
 

@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -10,33 +10,36 @@ related:
 sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/aubo_robot.md
-summary: "遨博智能 开源项目 aubo_robot（工程与工具）：为AUBO协作机器人提供ROS工业包、机器人描述、驱动、MoveIt和Gazebo集成。…"
+summary: "为多款遨博机器人提供 ROS 1 驱动、MoveIt 规划配置与轨迹动作接口。"
 institutions:
   - aubo
+original:
+  - ../../sources/repos/aubo_robot.md
 ---
 
-# aubo_robot
+# AUBO Robot ROS packages｜遨博机器人 ROS 1 接入
 
 ## 一句话定义
 
-**aubo_robot** 是 [遨博智能](https://github.com/AuboRobot) 公开的 **工程与工具** 开源项目：为AUBO协作机器人提供ROS工业包、机器人描述、驱动、MoveIt和Gazebo集成。
+为多款遨博机器人提供 ROS 1 驱动、MoveIt 规划配置与轨迹动作接口。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| SDK | Software Development Kit | 真机控制与状态读取接口 |
-| RL | Reinforcement Learning | 强化学习训练与策略优化 |
-| VLA | Vision-Language-Action | 视觉–语言–动作统一策略 |
-| Sim2Real | Simulation to Real | 仿真策略迁移真机 |
-| URDF | Unified Robot Description Format | 机器人描述与仿真资产 |
+|---|---|---|
+| ROS | Robot Operating System | 组织机器人节点与消息 |
+| SDK | Software Development Kit | 软件接口和开发示例 |
+| RViz | ROS Visualization | 轨迹与机器人交互显示工具 |
 
 ## 为什么重要
 
+MoveIt 中规划成功和机器人执行完成是两个证据。
+
 - 收录于 [国内具身智能开源全景（76 家 · 424 项）](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md) 的 **第五层** 分组。
-- 与 [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md) 同源策展；本页为 **独立详情节点**，便于从公司清单跳到机制与入口说明。
 
 ## 核心原理
+
+i5 launch 虽声明 sim 却无条件启动模拟器与驱动；真实接口的条件分组被注释。JointTrajectoryAction 单独提供动作接口。
 
 | 字段 | 内容 |
 |------|------|
@@ -46,14 +49,15 @@ institutions:
 
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `aubo_robot` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+运行前确认实际拉起的节点、命令话题及目标设备，不能用 sim 参数判断存在隔离；分别测试规划结果与设备反馈。
+
+固定 [源码快照](https://github.com/AuboRobot/aubo_robot/tree/32210c0b465bc4eef4de01a0917a878c3b24e799) 核对配置和公开接口，再进入仿真或实机验证。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+本次仅静态核对 ROS 1 i5 路线，不推断 ROS 2 兼容性、厂商库内部或实机安全。
+
+许可：根目录为三条款 BSD 文本，厂商库与第三方包另核对。 本次仅静态核对。
 
 ## 源码运行时序图
 
@@ -108,7 +112,7 @@ sequenceDiagram
 - [aubo_robot 源码归档](../../sources/repos/aubo_robot.md)（<https://github.com/AuboRobot/aubo_robot>）
 
 - [国内具身智能开源全景（微信公众号）](../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md)
-- 源码核对（2026-11-02）：AuboRobot/aubo_robot@32210c0，读过 README.md、aubo_i5_moveit_config/launch/moveit_planning_execution.launch 与 move_group.launch、config/controllers.yaml、aubo_driver/src/aubo_driver.cpp 与 driver_node.cpp、aubo_driver/CMakeLists.txt、aubo_controller/CMakeLists.txt、aubo_controller/script/aubo_controller/aubo_robot_simulator、aubo_controller/src/joint_trajectory_action.cpp（局部）；时序图依据以上文件，未运行代码。
+- 本轮固定源码、核对范围与边界见上方原始归档。
 
 ## 推荐继续阅读
 

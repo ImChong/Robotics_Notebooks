@@ -34,3 +34,11 @@
 - **wiki/entities/laya-mlx.md** — MLX 运行时实体（与 [laya](../../wiki/entities/laya.md) 对照）
 - **wiki/entities/laya.md** — 补交叉引用：Apple Silicon 本地部署选型
 - **wiki/concepts/llm-robotics-control-interfaces.md** — 毫秒级本地 System 1 门控
+
+## 固定源码复核
+
+- **固定提交：** <https://github.com/mizorewww/laya-mlx/tree/aa87a835206373f311bccd94f983ddf956881b6a>
+- **核对范围：** README、cli.py 和 agent.py 的加载、预测及编译开关。 本轮只做静态核对。
+- **通读：** 已完成
+
+CLI 的 predict 分支把文本或 JSON 状态与问题送入 Agent.predict 并输出 JSON，convert 则另走本地权重转换。编译、预热、初次模型下载与稳态单问延迟分开，脚本未在此运行。

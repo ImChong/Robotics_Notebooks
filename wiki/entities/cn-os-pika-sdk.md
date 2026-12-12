@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -10,33 +10,36 @@ related:
 sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/pika_sdk.md
-summary: "松灵机器人 开源项目 pika_sdk（SDK/驱动）：官方 SDK：真机控制与状态读取的统一接入层…"
+summary: "用于分别连接 Pika Sense 和 Gripper，并取得采集信号或下发夹爪命令。"
 institutions:
   - agilex
+original:
+  - ../../sources/repos/pika_sdk.md
 ---
 
-# pika_sdk
+# Pika SDK｜松灵采集设备 Python 接口
 
 ## 一句话定义
 
-**pika_sdk** 是 [松灵机器人](https://github.com/agilexrobotics) 公开的 **SDK/驱动** 开源项目：官方 SDK：真机控制与状态读取的统一接入层
+用于分别连接 Pika Sense 和 Gripper，并取得采集信号或下发夹爪命令。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| SDK | Software Development Kit | 真机控制与状态读取接口 |
-| RL | Reinforcement Learning | 强化学习训练与策略优化 |
-| VLA | Vision-Language-Action | 视觉–语言–动作统一策略 |
-| Sim2Real | Simulation to Real | 仿真策略迁移真机 |
-| URDF | Unified Robot Description Format | 机器人描述与仿真资产 |
+|---|---|---|
+| SDK | Software Development Kit | 软件接口和开发示例 |
+| API | Application Programming Interface | 主机程序调用接口 |
+| USB | Universal Serial Bus | 相机和串口适配器的接入方式 |
 
 ## 为什么重要
 
+示范采集端测得的运动或开合不等同于目标机器人执行状态。
+
 - 收录于 [国内具身智能开源全景（76 家 · 424 项）](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md) 的 **第五层** 分组。
-- 与 [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md) 同源策展；本页为 **独立详情节点**，便于从公司清单跳到机制与入口说明。
 
 ## 核心原理
+
+示例分别建立两条串口；采集端解码测量，应用逻辑根据开合数据算出输入后再交给 Gripper。Sense 另有鱼眼、深度相机和追踪器入口。
 
 | 字段 | 内容 |
 |------|------|
@@ -46,14 +49,15 @@ institutions:
 
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `pika_sdk` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+串口、标定、相机同步和追踪器配置分开检查，采集回调及夹爪输出须分别检查。
+
+固定 [源码快照](https://github.com/agilexrobotics/pika_sdk/tree/902b476df86c7f140b98dde6254c5d491e002c6a) 核对配置和公开接口，再进入仿真或实机验证。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+仅核对样例端的数据链路；不是共享时钟证明，不报告重定向生成数据的质量。
+
+许可：根目录为 LGPL v3 文本，依赖条款独立核对。 本次仅静态核对。
 
 ## 源码运行时序图
 
@@ -101,7 +105,7 @@ sequenceDiagram
 - [pika_sdk 源码归档](../../sources/repos/pika_sdk.md)（<https://github.com/agilexrobotics/pika_sdk>）
 
 - [国内具身智能开源全景（微信公众号）](../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md)
-- 源码核对（2026-11-02）：agilexrobotics/pika_sdk@902b476，读过 README.md、examples/sense_control_gripper.py、pika/__init__.py、pika/sense.py、pika/serial_comm.py、pika/gripper.py（部分）；时序图依据以上文件，未运行代码。
+- 本轮固定源码、核对范围与边界见上方原始归档。
 
 ## 推荐继续阅读
 

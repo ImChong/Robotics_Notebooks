@@ -10,6 +10,7 @@ related:
   - ../tasks/manipulation.md
   - ../entities/paper-map-wam.md
   - ../entities/paper-wholebodywam.md
+original: ../../sources/papers/dualwam_arxiv_2609_24868.md
 sources:
   - ../../sources/papers/dualwam_arxiv_2609_24868.md
   - ../../sources/sites/dualwam-steveouo-github-io.md
@@ -52,7 +53,7 @@ summary: "DualWAM（arXiv:2609.24868）：双系统 WAM 异步全局规划+腕�
 
 ```mermaid
 flowchart TB
-  subgraph s2["System 2 · 低频 ~1 Hz"]
+  subgraph s2["System 2 · 低频全局刷新"]
     og["多视角 o^g"] --> bidir["高噪声双向去噪\n[Z^g,Z^w,A] horizon H2"]
     bidir --> handoff["噪声阈值 τ 中间态 X_τ"]
   end
@@ -72,7 +73,7 @@ flowchart TB
 
 ## 源码运行时序图
 
-**不适用（待发布）** — 截至入库日无官方可运行仓库；公开后应对齐 S2 1 Hz 计划刷新与 S1 per-step refinement 入口。
+**不适用（待发布）** — 截至入库日无官方可运行仓库；公开后应对齐 S2 低频计划刷新与 S1 per-step refinement 入口。
 
 ## 工程实践
 
@@ -84,6 +85,8 @@ flowchart TB
 | 边云 | S2 可放 cloud、S1 贴边 — 流量模型与 baseline 差两个数量级 |
 
 ## 实验与评测
+
+表 4 相同模型与去噪日程下，Galbot 同步／异步的关键路径延迟是 850／63 ms，成功率 39%／45%。表 5 固定同步频率 0.469 Hz，DualWAM 下行每次 0.423 MB，但其上行 2.07 MB 高于所列 AHA-WAM 的 0.737 MB。
 
 - 相对最强 evaluated baseline：**+4.5 pp** 平均 SR；**16.6×** critical-path speedup。
 - 真机 zero-shot：Franka 单臂多样操作 + Galbot 双臂/contact-rich（扫、倒、解 ribbon 等）。
@@ -110,6 +113,14 @@ flowchart TB
 3. **边云是副产品** — 全局计划可低频下发，局部 refinement 贴端。
 4. **开源：** 项目页仅 demo — **待发布**。
 5. 与 [AHA-WAM](../concepts/world-action-models.md) / X-WAM 等异步 WAM 对照：DualWAM **两端仍是 WAM**，共享 τ handoff。
+
+### 工程复核要点
+
+S2 先建立高噪全局状态，S1 从同一去噪轨迹的低噪区间接手，用最新腕视角做局部修正。异步评测应同时保留计划陈旧度和两端通信量，不仅取 S1 时延；成功样本的物理完成时间不含推理。
+
+## 局限与风险
+
+反应式任务或单视角已覆盖全局与接触信息时，拆成两系统未必有利。如果高噪状态失准，腕视角 S1 不保证重选目标；论文优化目标包含较少的 S2 刷新成本。
 
 ## 关联页面
 

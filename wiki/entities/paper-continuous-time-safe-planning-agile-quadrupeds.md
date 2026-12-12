@@ -12,6 +12,8 @@ related:
   - ../overview/senlanke-weekly-2026-10-26-30-humanoid-quadruped-technology-map.md
   - ../tasks/locomotion.md
   - ../methods/reinforcement-learning.md
+original:
+  - ../../sources/papers/continuous-time-safe-planning-agile-quadrupeds_arxiv_2610_35670.md
 sources:
   - ../../sources/papers/continuous-time-safe-planning-agile-quadrupeds_arxiv_2610_35670.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md
@@ -78,6 +80,11 @@ flowchart TD
 
 ## 实验与评测
 
+### 原文证据边界
+
+表 I 用相同 50 个种子，完整模型静态 50/50、动态 41/50；动态有 9 次碰撞。5.2/8.8 ms 是静态场景求解时间中位数/P95，不是硬件闭环端到端延迟。
+
+
 - 周报与摘要给出的数字/场景已写入上表「创新点」与摘要节选；其余实验细节、基线与成功率定义请回到论文正文。
 - 读法：先对齐任务设定、传感器与成功定义（仿真/真机），再解读 headline 数字，勿跨论文直接比较。
 
@@ -88,6 +95,10 @@ flowchart TD
 | **同周对照** | 见 [人形/四足周报技术地图](../overview/senlanke-weekly-2026-10-26-30-humanoid-quadruped-technology-map.md)，按方向浏览同期论文 |
 | **开源状态** | arXiv 摘要页与评论未见代码或项目页链接（仅核对 arXiv 摘要页，不代表未发布） |
 
+## 工程实践
+
+用同一障碍集合分开测已知静止状态、感知更新间隙和当前快照到预测轨迹的偏差；轨迹段几何安全证书不可用求解频率替代。
+
 ## 结论
 
 **连续时间安全规划控制：面向敏捷四足机器人的连续时间安全规划与控制。**
@@ -95,6 +106,10 @@ flowchart TD
 1. 本页是入库级摘要，复现前请核对论文正文、附录与代码仓库。
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
+
+## 局限与风险
+
+证书是对障碍快照及给定运动模型的条件结论。原文无未知障碍速度下的无碰撞保证；Spot 段落与 50 种子对照不是同一分母。
 
 ## 关联页面
 

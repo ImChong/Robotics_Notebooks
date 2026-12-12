@@ -11,6 +11,7 @@ related:
   - ../tasks/manipulation.md
   - ./paper-wm-loco.md
   - ../overview/vla-deploy-12-papers-technology-map.md
+original: ../../sources/papers/dido-wam_arxiv_2609_15570.md
 sources:
   - ../../sources/papers/dido-wam_arxiv_2609_15570.md
   - ../../sources/repos/dido_wam.md
@@ -49,30 +50,38 @@ summary: "DIDO（arXiv:2609.15570）：把多步 WAM 去噪蒸馏为一步，用
 | **arXiv** | [2609.15570](https://arxiv.org/abs/2609.15570) |
 | **开源** | **已开源** |
 | **要点** | 分布匹配外，对夹爪/目标物/交互区域做 bbox 推理 token；DINOv3 特征对齐目标物表征。 |
-| **文内指标** | LIBERO 99.0%、LIBERO-Plus 76.6%、RoboTwin 92.0%（作者报告）；含真机长程与泛化实验。 |
+| **文内指标** | LIBERO 99.0%、LIBERO-Plus 76.3%、RoboTwin Clean／Rand. 宏均值 91.9%（作者报告）；含真机长程与泛化实验。 |
 
 
 ## 源码运行时序图
 
+固定公开提交 [`b0096c97`](https://github.com/LoveJu1y/DIDO-WAM/blob/b0096c97d2e0d287cc249f223c074ef58d942ad3/policy/experiments/libero/eval_libero_action_worker.py)。核对 policy 下的 server–worker LIBERO 评测路线，和根 scripts/eval_libero.sh 默认一个本地试次的路线不同；worker 明确不支持同时可视化未来视频。
+
 ```mermaid
 sequenceDiagram
-  autonumber
-  participant U as 用户/脚本
-  participant R as 官方仓库
-  participant M as 训练/推理
-  participant E as 仿真或真机
-  U->>R: clone + 安装依赖
-  U->>M: 加载配置/权重
-  U->>E: rollout / 评测
-  M-->>E: 动作或轨迹
-  E-->>U: 指标日志
+  participant H as LIBERO action worker
+  participant P as DIDOProcessor
+  participant R as RemoteActionModel
+  participant M as 动作服务器
+  H->>M: ping
+  H->>P: 从数据集统计初始化归一化
+  loop 评测请求动作块
+    H->>P: 打包图像与状态
+    H->>R: infer_action
+    R->>M: 发送动作推理请求
+    M-->>R: 返回动作张量
+    R-->>H: 返回动作预测
+    H->>P: 动作反归一化
+    H->>H: 修正夹爪约定，交给模拟执行
+  end
 ```
-
 
 ## 实验与评测
 
-- LIBERO 99.0%、LIBERO-Plus 76.6%、RoboTwin 92.0%（作者报告）；含真机长程与泛化实验。
-- **读法：** 清单摘要；逐项对照与 baseline 以原文 PDF 为准。
+v4 表 3 的 full DIDO 在 LIBERO／LIBERO-Plus 为 99.0%／76.3%，而直接截断为一步是 96.5%／66.8%；108 ms 对 Fast-WAM-IDM 871 ms 为同表端到端推理对照。表 1 的 RoboTwin clean/randomization 分别 91.7%／92.0%，平均 91.9%。
+
+- LIBERO 99.0%、LIBERO-Plus 76.3%、RoboTwin Clean／Rand. 宏均值 91.9%（作者报告）；含真机长程与泛化实验。
+- **读法：** 92.0% 只对应随机化划分，不是两个划分的宏均值。
 
 ## 与其他工作对比
 
@@ -85,6 +94,14 @@ sequenceDiagram
 1. 开源边界：**已开源** — 以项目页实际链接为准（入库日 2026-09-16）。
 2. 核心机制：分布匹配外，对夹爪/目标物/交互区域做 bbox 推理 token；DINOv3 特征对齐目标物表征。…
 3. 部署前核对任务协议与硬件条件，勿直接横比公众号摘录数字。
+
+## 工程实践
+
+保留机器人域四步教师、一步蒸馏及联合优化三阶段的顺序；若对比动作读出质量，固定数据与模型，分别比较同 teacher 的逐步特征读出、直接截断和蒸馏版。
+
+## 局限与风险
+
+夹爪和物体边界框只能提供粗粒度交互监督，在严重遮挡或形变接触时会失真。附录 C.4 的真机结果按最远完成阶段给分，不是二元成功率。
 
 ## 关联页面
 

@@ -6,6 +6,7 @@ status: complete
 updated: 2026-11-18
 arxiv: "2610.12272"
 related:
+  - ../methods/reinforcement-learning.md
   - ../overview/frontier-humanoid-quadruped-2026-10-05-10-09.md
   - ../tasks/locomotion.md
   - ../concepts/terrain-adaptation.md
@@ -13,6 +14,8 @@ related:
   - ../entities/unitree.md
   - ./paper-g1-slope-adaptive-roofing-locomotion.md
   - ./paper-toward-humanoid-robots-in-construction.md
+original:
+  - ../../sources/papers/walking_on_roofs_arxiv_2610_12272.md
 sources:
   - ../../sources/papers/walking_on_roofs_arxiv_2610_12272.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
@@ -89,6 +92,11 @@ flowchart LR
 
 ## 实验与评测
 
+### 原文证据边界
+
+Go2 圆足在受测瓦面站立边界 27.58°±0.72°、行走达到 20°；起身/趴下头朝上或下仅 11°、横向 7°。不能用静摩擦或站立角度作动态可达界。
+
+
 | 项目 | 结果 |
 |------|------|
 | 动态摩擦（球足） | 平瓦 1.144 ± 0.1299；曲面瓦 1.430 ± 0.1298 |
@@ -114,6 +122,10 @@ flowchart LR
 - **开源状态：** 无代码、无项目页，数据未公开；复现依赖自己搭建试验台。
 - **作者建议的改进：** 大接触面或可适应瓦片的足端、高摩擦材料、主动踝；坡度自适应步态与力调制；感知落足避开瓦片台阶；只在水平脚手架平台上执行起身/趴下。
 
+## 复核时的工程检查
+
+测试足端材料时分开平面与曲面，保留接触面积、下滑距离、支撑相和瞬态载荷变化；检查原控制器是否针对坡度调整走法。
+
 ## 结论
 
 **商用四足在屋顶上的瓶颈是动态接触与质心管理，而不是静摩擦系数；标准 Go2 球足在约 25° 已不可靠。**
@@ -133,6 +145,8 @@ flowchart LR
 | [地形适应](../concepts/terrain-adaptation.md) | 通用地形适应多在仿真或平整斜面；本文强调瓦屋面的不连续性（瓦片台阶、曲面） |
 
 ## 局限与风险
+
+小范围瓦面和指定圆足不涵盖风雨、湿滑瓦、边缘或跌落保护，无施工或无人值守安全结论。
 
 - **适用边界：** 仅 Go2 一个平台、一种步态、一个速度（1.0 m/s）；理想条件，无碎屑、植被、天气与负载。
 - **统计：** 每项实验仅 10 次；严重失败试验被排除出滑移统计，会让滑移均值偏乐观。

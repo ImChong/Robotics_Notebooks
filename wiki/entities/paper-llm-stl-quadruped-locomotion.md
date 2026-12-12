@@ -8,6 +8,8 @@ related:
   - ../tasks/locomotion.md
   - ../methods/ppo.md
   - ./paper-adapt-text-driven-humanoid.md
+original:
+  - ../../sources/papers/llm_stl_quadruped_locomotion_arxiv_2609_07111.md
 sources:
   - ../../sources/papers/llm_stl_quadruped_locomotion_arxiv_2609_07111.md
 summary: "LLM-STL Quadruped（arXiv:2609.07111）：LLM generates parametric STL specs; expert trajectories set params; STL robustness as smooth reward for PPO；截至入库日未见官方代码。"
@@ -70,7 +72,16 @@ flowchart LR
 
 ## 实验与评测
 
+### 原文证据边界
+
+表 I 的速度级别每档 20 个 rollout；无步态指定的人工启发式在 2.0 m/s 存活 100% 但跟踪成功仅 5%，故「机器人没倒」不等于成功达到命令速度。
+
+
 多四足 locomotion 任务；与手工 reward 对比。
+
+## 复核时的工程检查
+
+用相同命令网格记录 CoT、存活和速度误差，再把步态类型约束单列；自动生成的时序逻辑仍需由人检查速度档切换和可行性。
 
 ## 结论
 
@@ -90,6 +101,8 @@ LLM→STL→鲁棒度奖励链路把语言任务描述接到四足 PPO 学习。
 | 纯 LLM 高层规划 | 无低层可执行保证 |
 
 ## 局限与风险
+
+哪个 LLM 生成的规格更强取决于 GA 或 MG 任务设定；不得把受控速度扫点的仿真证据当任意真实地形表现。
 
 复杂接触 STL 表达力有限；LLM 错误规约需检测。
 

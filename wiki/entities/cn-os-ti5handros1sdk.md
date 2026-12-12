@@ -1,113 +1,81 @@
 ---
 type: entity
-tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+tags: [repo, china-embodied-opensource, project]
+status: complete
+updated: 2026-12-12
 related:
+  - ../methods/robotic-manipulation-systems.md
+  - ../tasks/manipulation.md
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
 sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/ti5handros1sdk.md
-summary: "钛虎机器人 开源项目 Ti5HandROS1SDK（SDK/驱动）：钛虎五指灵巧手 ROS1 SDK…"
+summary: "Ti5HandROS1SDK 提供 ROS 1 Noetic 工作区，演示将上层命令数组转换为灵巧手串口输出。"
 institutions:
   - ti5robot
+original:
+  - ../../sources/repos/ti5handros1sdk.md
 ---
 
-# Ti5HandROS1SDK
+# 钛虎灵巧手历史接口：Ti5HandROS1SDK
 
 ## 一句话定义
 
-**Ti5HandROS1SDK** 是 [钛虎机器人](https://github.com/ti5robot) 公开的 **SDK/驱动** 开源项目：钛虎五指灵巧手 ROS1 SDK
+Ti5HandROS1SDK 提供 ROS 1 Noetic 工作区，演示将上层命令数组转换为灵巧手串口输出。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| SDK | Software Development Kit | 真机控制与状态读取接口 |
-| RL | Reinforcement Learning | 强化学习训练与策略优化 |
-| VLA | Vision-Language-Action | 视觉–语言–动作统一策略 |
-| Sim2Real | Simulation to Real | 仿真策略迁移真机 |
-| URDF | Unified Robot Description Format | 机器人描述与仿真资产 |
+|---|---|---|
+| API | Application Programming Interface | 给外部程序提供的调用接口 |
+| ROS | Robot Operating System | 常见机器人中间件；不假设本项目必然依赖 |
+| SDK | Software Development Kit | 设备接口与示例 |
 
 ## 为什么重要
 
-- 收录于 [国内具身智能开源全景（76 家 · 424 项）](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md) 的 **第一层** 分组。
-- 与 [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md) 同源策展；本页为 **独立详情节点**，便于从公司清单跳到机制与入口说明。
+命令发出与手真正收到或执行是两个证据层；此发布更适合了解接口骨架，不可直接当作闭环驱动。
 
 ## 核心原理
 
-| 字段 | 内容 |
-|------|------|
-| 机构 | 钛虎机器人 |
-| 类别 | SDK/驱动 |
-| 官方组织 | https://github.com/ti5robot |
-
-## 工程实践
-
-1. 从官方 GitHub/Gitee 组织检索 `Ti5HandROS1SDK` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
-
-## 局限与风险
-
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+键盘节点发布整数数组，`hand_control_node` 订阅 `hand_command` 并经串口发出；在当前 `send_command` 中，串口读取被注释且 `read_bytes` 固定为 0，日志不能作为设备应答证据。
 
 ## 源码运行时序图
 
-入口：终端1 `rosrun hand_control hand_control_node`（串口控制节点）；终端2 `rosrun hand_control keyboard_publisher`（键盘发布节点）
+以下为[固定提交](https://github.com/ti5robot/Ti5HandROS1SDK/tree/d56aaeb5f6cebb6eec125a7c5064a7a1351d12b8)中相关示例或公开接口的静态调用关系。
 
 ```mermaid
 sequenceDiagram
-    autonumber
-    participant U as 操作者（终端2 键盘输入）
-    participant KP as keyboard_publisher 节点
-    participant T as 话题 hand_command（Int32MultiArray）
-    participant HN as hand_control_node 节点
-    participant RS as RS485Controller（/dev/ttyUSB0，115200）
-    participant D as 灵巧手硬件（仓库外）
-
-    U->>KP: 输入 7 个整数后回车
-    KP->>KP: istringstream 解析，凑满 7 个才 publish
-    KP->>T: publish(msg.data = 7 个整数)
-    T->>HN: commandCallback(msg)，取 data[0] 作为 command
-    alt command 为 1 或 2（预设握手 / 松手）
-        HN->>RS: set_servo_position(command, msg, 950)
-        RS->>D: send_command 写入 18 字节帧（地址 0x03，模式 0xa3）
-        Note over RS: usleep 2.5 秒后发送第二帧，松手分支第二帧全 0
-    else command 为 3（按 data[1..6] 逐指位置控制）
-        HN->>RS: set_servo_position(3, msg, 950)，速度覆盖为 1000
-        loop i = 1 到 6
-            RS->>RS: build_command(0x03, 0xA1, {i, 0x01, 位置, 速度低字节, 速度高字节, 0})
-            RS->>D: write 18 字节帧，失败则返回 false
-            Note over RS: usleep 5 毫秒
-        end
-    else command 为 4 到 6 或其它
-        Note over HN: 无对应分支，直接返回
-    end
-    Note over RS,D: 读回路径被注释（read_bytes 恒为 0），仅校验写入是否完整，不验证硬件响应
+    participant A as 键盘发布节点
+    participant B as hand_control_node
+    participant C as 串口传输
+    A->>B: 发布 hand_command 意图数组
+    B->>C: 解析并发送串口命令
+    C-->>A: 当前示例不读物理应答
 ```
 
-图依据：ti5robot/Ti5HandROS1SDK@d56aaeb，hand_ws/src/hand_control/src/hand_control_node.cpp、hand_ws/src/hand_control/src/keyboard_publisher.cpp、hand_ws/src/hand_control/CMakeLists.txt、README.md
+## 工程实践
+
+从源包和节点接口而不是仓内旧 build 文件核对 ROS 环境；测试回执与断线行为时不要把示例输出当作验收。
+
+## 局限与风险
+
+- 未验证设备应答、输入失配或经过现场保护的关节状态读取；此处仅为已公开控制节点的静态阅读。
+- 未见固定快照根目录独立许可证，源包 `package.xml` 的 license 值为 TODO。
+- 本次只静态核对公开文档、许可和源码，未运行 SDK、连接硬件或验证调用时延。
 
 ## 关联页面
 
-- [国内具身开源全景技术地图](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md)
-- [HMI 开源项目主表导读](../queries/hmi-opensource-projects-coverage.md)
-- [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md)
-
-- [机器人操作](../tasks/manipulation.md)：了解物体抓取与操作任务。
-- [机器人操作系统与末端执行器](../methods/robotic-manipulation-systems.md)：了解机械臂、末端与控制接口。
+- [机器人操作系统](../methods/robotic-manipulation-systems.md)
+- [机器人操作](../tasks/manipulation.md)
+- [国内具身智能开源全景](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md)
 
 ## 参考来源
 
-- [Ti5HandROS1SDK 源码归档](../../sources/repos/ti5handros1sdk.md)（<https://github.com/ti5robot/Ti5HandROS1SDK>）
-
-- [国内具身智能开源全景（微信公众号）](../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md)
-- 源码核对（2026-11-02）：ti5robot/Ti5HandROS1SDK@d56aaeb，读过 README.md、hand_ws/src/hand_control/CMakeLists.txt、hand_ws/src/hand_control/src/hand_control_node.cpp、hand_ws/src/hand_control/src/keyboard_publisher.cpp；时序图依据以上文件，未运行代码。
+- [固定源码与一手核对范围](../../sources/repos/ti5handros1sdk.md)
+- [官方项目仓库](https://github.com/ti5robot/Ti5HandROS1SDK)
 
 ## 推荐继续阅读
 
-- [钛虎机器人 官方组织](https://github.com/ti5robot)
+- [固定版本的主要入口](https://github.com/ti5robot/Ti5HandROS1SDK/blob/d56aaeb5f6cebb6eec125a7c5064a7a1351d12b8/hand_ws/src/hand_control/src/keyboard_publisher.cpp)

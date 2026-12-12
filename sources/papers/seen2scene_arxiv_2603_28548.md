@@ -54,3 +54,11 @@
 - 项目页：[`sources/sites/seen2scene-project.md`](../sites/seen2scene-project.md)
 - 仓库：[`sources/repos/seen2scene.md`](../repos/seen2scene.md)
 - 方法交叉：[generative-world-models.md](../../wiki/methods/generative-world-models.md)、[embodied-perception-six-spatial-representations.md](../../wiki/concepts/embodied-perception-six-spatial-representations.md)
+
+## 版本化原文复核
+
+- **原文：** <https://arxiv.org/pdf/2603.28548v1>
+- **核对范围：** §3–5、表 1–4及补充的遮挡与训练采样设置。
+- **通读：** 已完成
+
+表 1 的 CD 只算有完整网格真值的 3D-FRONT：带框配置 2.05、无框 1.92（同为 ×10⁻²）；不同指标上的优劣不是同一方向。部分扫描只对可见区域核对，未知位置的合理补全不是真实未观测结构。

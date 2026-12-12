@@ -6,10 +6,13 @@ updated: 2026-10-06
 arxiv: "2512.11047"
 venue: "ICLR 2026"
 related:
+  - ../tasks/locomotion.md
   - ../overview/humanoid-rl-motion-control-body-system-stack.md
   - ../overview/loco-manip-contact-category-05-vla-world-models.md
   - ../overview/loco-manip-161-category-03-visuomotor.md
   - ../methods/vla.md
+original:
+  - ../../sources/papers/humanoid_rl_stack_30_wholebodyvla_towards_unified_latent_vla_for_whol.md
 sources:
   - ../../sources/papers/humanoid_rl_stack_30_wholebodyvla_towards_unified_latent_vla_for_whol.md
   - ../../sources/papers/humanoid_rl_stack_42_catalog.md
@@ -67,6 +70,11 @@ LAM 提供统一 latent supervision，解决无动作标注视频如何成为 VL
 
 ## 评测与结果
 
+### 原文证据边界
+
+表 2 中 78.0% 是六个子目标的 150 个计次的平均评分，模块化对照为 64.0%；Bag Packing 的 Move & Squat 是 13/25。不能把 78.0% 当作三个任务的整流程完成率。
+
+
 WholeBodyVLA 的公开证据以项目页演示为主，量化指标较少，因此下列成功率/负载类条目按项目页口径归纳，视为 demonstration / index-level 证据而非跨 baseline 的统一 benchmark。
 
 - **重载移动操作**：项目页展示 Agibot X2 推 cart，负载超过 **50 kg**，用于说明面向操作的 locomotion 能在大外力下维持稳定全身姿态。
@@ -88,6 +96,10 @@ WholeBodyVLA 的公开证据以项目页演示为主，量化指标较少，因�
 | 机器人 | Agibot X2 |
 | 运行频率 | latent 解码约 10 Hz；LMO 低层 50 Hz |
 | 典型能力 | Bag packing、box loading、cart pushing >50 kg、terrain generalization |
+
+## 复核时的工程检查
+
+统一潜动作与低层运动接口分别核验。按子目标保留操作日志，尤其不能用前段抓取成功替代移动下蹲的通过统计。
 
 ## 结论
 
@@ -112,6 +124,8 @@ WholeBodyVLA 在「为什么重要」里主要针对传统解耦 VLA（固定臂
 | 相对定位 | 统一 latent VLA + 面向操作 locomotion | 作为被超越的解耦基线 | 更偏「配方与消融」方法论 | 更偏对象动力学建模 |
 
 ## 局限与风险
+
+表 2 的不同下游控制设定及两阶段配方不能映射到任意机器人；已见实机任务不是未见对象或全部接触工况的泛化保证。
 
 - **代码未开放**：虽然有 GitHub，但不能复现模型训练。
 - **数据依赖未完全透明**：LAM 训练视频、LMO 训练细节和 low-level controller 未完全给出。

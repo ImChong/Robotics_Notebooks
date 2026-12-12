@@ -3,8 +3,13 @@ type: query
 tags: [rl, locomotion, policy-optimization, humanoid]
 status: complete
 summary: "> **Query 产物**：本页由以下问题触发：「在足式/人形机器人里，PPO / SAC / TD3 怎么选？」"
-updated: 2026-11-15
+updated: 2026-12-12
+original:
+  - ../../sources/papers/ppo-sac-rl-hyperparameters-originals.md
+  - ../../sources/papers/td3-v3-primary-audit.md
 sources:
+  - ../../sources/papers/ppo-sac-rl-hyperparameters-originals.md
+  - ../../sources/papers/td3-v3-primary-audit.md
   - ../../sources/papers/policy_optimization.md
   - ../../sources/personal/rl_runner_types.md
   - ../../sources/papers/inverse_reinforcement_learning_primary_refs.md
@@ -37,18 +42,15 @@ sources:
 | TRPO | Trust Region Policy Optimization | 带信赖域约束的策略优化算法，PPO 的前身 |
 
 ## 核心结论（先看这里）
-| 场景 | 首选 | 备选 |
-|------|------|------|
-| 仿真 locomotion（legged_gym / Isaac Lab） | **PPO** | **BRRL/BPO** |
-| 需要极高训练稳定性与理论保证 | **BPO** | PPO |
-| 真实机器人少样本学习 | **SAC** | TD3 |
-| 确定性连续控制、操作任务 | **TD3** | SAC |
-| 模仿人类运动风格 | **AMP（PPO 变体）** | SAC+GAIL；对抗奖励谱系见 [IRL](../methods/inverse-reinforcement-learning.md) |
-| 需要最高渐近性能 | **SAC** | TD3 |
-| 调参时间有限，要稳定收敛 | **PPO** | [AWR](../methods/awr.md) |
-| 含人类演示 / 离线缓冲区数据 | **[AWR](../methods/awr.md)** | SAC |
 
----
+| 场景 | 起点 | 用什么指标改选 |
+|---|---|---|
+| 并行仿真吞吐高、目标是先跑通 | PPO | 同代码栈下到目标回报的墙钟、稳定性和三个以上独立种子的离散程度 |
+| 交互预算昂贵、能建立可靠回放 | SAC 或 TD3 | 相同交互步数的学习曲线，再看计入优化时间后的成本；不拿更新次数代替真机交互 |
+| 需要随机策略和可调熵约束 | SAC | 温度、回放分布与恢复行为，不默认熵更大就更稳 |
+| 希望用确定性策略和可单独控制的探索噪声 | TD3 | 区分收集噪声与目标策略平滑；比较低速接触、接近约束边缘的实际行为 |
+
+BPO、AMP 和 AWR 作为延伸阅读，不把不同奖励、任务或硬件配置下的结果当作这三种优化器的对照。
 
 ## 算法对比
 
@@ -56,18 +58,17 @@ sources:
 
 **类型**：On-policy，Policy Gradient，随机策略
 
-**原理**：用 clip 约束限制每次策略更新幅度，防止策略崩溃。
+**原理**：用 clip 约束削弱继续放大优势方向概率比的收益；并非对所有动作概率比或 KL 的硬限制。
 
 $$L^{CLIP} = \mathbb{E}_t \left[\min\left(r_t(\theta)\hat{A}_t,\ \text{clip}(r_t(\theta), 1-\epsilon, 1+\epsilon)\hat{A}_t\right)\right]$$
 
 **适合足式机器人的原因**：
 - 大规模并行仿真（8192+ envs）下 on-policy 收集非常高效
-- 训练稳定，超参数不敏感
-- legged_gym / Isaac Lab 的标准选择
-- ETH ANYmal / Unitree 系列几乎全用 PPO
+- 在相同采样协议下便于建立基线；稳定性依赖奖励尺度、优势估计和更新步数
+- 多个 legged_gym / Isaac Lab 示例以 PPO 做基线；不是硬件系列的统一算法
 
 **缺点**：
-- 样本效率低（on-policy，数据不复用）
+- 样本效率低（on-policy，当前批次可重复若干轮，但不把长期历史混作当前 rollout）
 - 不适合真实机器人少样本场景
 
 ---
@@ -76,23 +77,16 @@ $$L^{CLIP} = \mathbb{E}_t \left[\min\left(r_t(\theta)\hat{A}_t,\ \text{clip}(r_t
 
 **类型**：On-policy / Off-policy 兼容，有界 Ratio 框架
 
-**原理**：将 PPO 的启发式 clip 解释为对“有界重要性比最优策略”的逼近。通过 BPO 损失函数，在保证单调改进的前提下实现更平滑的策略更新。
+**原理**：将 PPO 的启发式 clip 解释为对“有界重要性比最优策略”的逼近。通过 BPO 损失函数，理论保证依赖论文假设和目标，不能推出有限样本神经策略每轮都变好。
 
 **适合足式机器人的原因**：
 - **稳定性**：在 Isaac Lab 人形行走等复杂任务中，比 PPO 更不易出现性能骤降
-- **理论完备**：提供单调改进保证，减少了对 PPO 启发式 clip 的盲目依赖
+- **理论范围**：要核对定理使用的边界、估计误差和优化条件，不能当作硬件安全保证
 - **性能**：在多个 benchmark 中报告了优于 PPO 的最终性能和收敛速度
 
 **缺点**：
 - 作为新算法（2026），生态支持（如 Stable Baselines3）可能尚不如 PPO 成熟
 - 引入了有界比率参数，虽有理论指导，仍需微调
-
----
-
-### SAC（Soft Actor-Critic）
-- `n_steps`: 24（Isaac Lab 默认）
-- `num_envs`: 4096~8192（足式任务常用）
-- `entropy_coef`: 0.01（适度探索）
 
 ---
 
@@ -107,13 +101,13 @@ $$J(\pi) = \sum_t \mathbb{E}\left[r(s_t, a_t) + \alpha \mathcal{H}(\pi(\cdot|s_t
 **适合足式机器人的原因**：
 - 样本效率高（off-policy，经验回放）
 - 熵正则化天然鼓励探索，不易陷入局部最优
-- 适合真实机器人少量数据学习（RMA 第二阶段等）
+- 可在昂贵交互条件下作为候选；须有可用回放、足够安全的探索协议
 - 自动温度调节：不需要手调 entropy coefficient
 
 **缺点**：
 - 超参数（replay buffer、batch size、温度 α）比 PPO 多
 - 大规模并行仿真优势不如 PPO（off-policy 的并行化收益递减）
-- 随机策略在某些精细操作任务上不如 TD3
+- 策略的训练分布和部署时执行模式须分别记录
 
 **对「足式里 SAC 能否吃满 GPU 并行」的公开反例/进展：** [LIFT](../entities/lift-humanoid.md)（arXiv:2601.21363）在 **MuJoCo Playground** 上报告 **大 batch + 较高 UTD** 的 JAX SAC 人形预训练，并作为后续 **物理知情世界模型微调** 的统一 backbone；工程前提与任务分布强相关，不宜直接外推到所有 Isaac 栈配置。
 
@@ -134,13 +128,13 @@ $$J(\pi) = \sum_t \mathbb{E}\left[r(s_t, a_t) + \alpha \mathcal{H}(\pi(\cdot|s_t
 $$\tilde{a} = \pi_{\theta'}(s') + \text{clip}(\epsilon, -c, c), \quad y = r + \gamma \min_{i=1,2} Q_{\theta_i'}(s', \tilde{a})$$
 
 **适合足式机器人的原因**：
-- 确定性策略在精细操作、低噪声环境下表现好
+- 确定性策略便于独立管理数据采集时加的探索噪声
 - 双 Critic 减少 Q 值过估计，训练更稳定
-- 样本效率接近 SAC
+- 与 SAC 的交互效率差异取决于任务、回放与更新配置
 
 **缺点**：
 - 确定性策略探索能力弱（需要额外噪声）
-- 在接触丰富、地形复杂的任务上不如 SAC
+- 地形与接触鲁棒性需要单独对照，不能从算法名推断
 - 超参数调节仍复杂
 
 ---
@@ -157,7 +151,7 @@ $$\tilde{a} = \pi_{\theta'}(s') + \text{clip}(\epsilon, -c, c), \quad y = r + \g
 - 作为"调参时间有限"或"有离线/演示数据"场景的备选路径
 
 **缺点**：
-- 渐近性能通常不及 SAC / PPO，对大规模并行仿真没有专门优化
+- 不能由回归式更新推出相对 PPO/SAC 的渐近排序
 - 价值基准网络质量直接决定优势估计的可靠性
 
 详见 [AWR 方法页](../methods/awr.md)。
@@ -166,49 +160,28 @@ $$\tilde{a} = \pi_{\theta'}(s') + \text{clip}(\epsilon, -c, c), \quad y = r + \g
 
 ## 足式机器人 RL 实践要点
 
-### 1. 大规模并行仿真 → 用 PPO
+### 如何做公平对照
 
-Isaac Lab / legged_gym 上 8000+ 并行环境，on-policy 的 PPO 每秒可收集数十万步数据，off-policy 的 SAC 样本效率优势消失。
+固定机器人、动作边界、奖励、终止、域随机配置和评测种子。记录每轮环境步数和更新步数：PPO 记录每批 rollout 的重复轮数，SAC/TD3 记录回放规模与更新采样比；再同时报告样本预算、墙钟、失稳和干预率。在样本受限时，原论文支持比较回放与熵机制，但**不支持通用的 10–100 倍真机优势**。
 
-### 2. 真实机器人 / 样本受限 → 用 SAC
-
-真实机器人每步数据成本极高，SAC 的经验回放可以反复利用每个样本，样本效率比 PPO 高 10-100x。
-
-### 3. 运动风格（自然步态）→ 用 AMP
-
-AMP（Adversarial Motion Priors）= PPO + 判别器 reward。用 MoCap 数据训练判别器，判别器 reward 驱动 RL 策略产生自然步态。仍用 PPO 作为底层优化器。
-
-### 4. 调试阶段 → 先用 PPO
-
-PPO 更容易调试：reward 曲线平滑，超参数不敏感，失败原因更容易定位。SAC 调参更复杂，适合验证好 reward 设计后再切换。
-
----
+AMP 增加判别器提供的动作风格信号，不能从此推出用任何动作数据都自然，也不是 PPO 与 SAC 算法本体的同协议对照。参照 [运动先验方法脉络](../methods/reinforcement-learning.md) 的训练与动作库范围。
 
 ## 常见错误
 
-| 错误 | 正确做法 |
-|------|---------|
-| 仿真里用 SAC，速度极慢 | 仿真大规模并行用 PPO |
-| PPO + 真实机器人，样本耗尽 | 切换到 SAC，用经验回放 |
-| 直接跑 TD3，策略不收敛 | 先跑 PPO/SAC 验证 reward 设计 |
-| 不调 entropy，SAC 探索不足 | 用自动温度调节（auto entropy tuning） |
-
----
+把 PPO clip 当硬上界、把 SAC 温度自动调整当成无需验收、把 TD3 目标平滑的噪声与真机探索噪声合并汇报，都会导致错误归因。评价真实部署必须另记失稳、饱和和人工接管。
 
 ## 流程与架构图
 
 ```mermaid
 flowchart TD
-    Start["足式/人形机器人 RL 算法选型"] --> Env{"训练环境与数据条件"}
-    Env -->|"仿真大规模并行 (8192+ envs)"| SimNeed{"核心诉求"}
-    SimNeed -->|"默认稳定收敛 / 快速调试"| PPO["PPO (legged_gym / Isaac Lab 标准选择)"]
-    SimNeed -->|"单调改进保证 / 高稳定性"| BPO["BRRL / BPO"]
-    SimNeed -->|"自然步态 / MoCap 风格"| AMP["PPO + AMP 判别器 reward"]
-    SimNeed -->|"JAX 栈大 batch + 高 UTD 特例"| SACJ["SAC (如 MuJoCo Playground)"]
-
-    Env -->|"真机少样本学习 / 在线微调"| SAC["SAC (经验回放 + 自动温度调节)"]
-    Env -->|"确定性连续控制 / 低噪声精细操作"| TD3["TD3 (双 Critic + 延迟更新)"]
-    Env -->|"含人类演示 / 离线回放 + 极简调参"| AWR["AWR (优势加权监督回归)"]
+    A["固定机器人、奖励、终止和评测协议"] --> B{"交互数据容易获得吗"}
+    B -->|"并行仿真吞吐高"| P["PPO：当前 rollout 轮内重用"]
+    B -->|"交互昂贵且适合回放"| R{"适合哪种策略接口"}
+    R -->|"随机分布和可调熵"| S["SAC：回放与温度"]
+    R -->|"确定性动作和独立探索噪声"| T["TD3：回放、双 Q 与目标平滑"]
+    P --> E["同样本预算和墙钟比较，并单列失稳与干预"]
+    S --> E
+    T --> E
 ```
 
 ---
@@ -226,6 +199,9 @@ flowchart TD
 - [Locomotion](../tasks/locomotion.md) — 足式 locomotion 任务定义与挑战
 
 ## 参考来源
+
+- [PPO 与 SAC 原文：目标、实验、实现附录](../../sources/papers/ppo-sac-rl-hyperparameters-originals.md)
+- [TD3 v3 原文：Algorithm 1 与消融](../../sources/papers/td3-v3-primary-audit.md)
 
 - Schulman et al., *Proximal Policy Optimization Algorithms* (2017) — PPO 原论文
 - Haarnoja et al., *Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning* (2018) — SAC 原论文

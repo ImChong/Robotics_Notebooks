@@ -23,6 +23,7 @@ related:
   - ../methods/generative-world-models.md
   - ../tasks/manipulation.md
   - ./paper-ctrl-world.md
+original: ../../sources/papers/lima_arxiv_2609_28431.md
 sources:
   - ../../sources/papers/lima_arxiv_2609_28431.md
   - ../../sources/sites/lima-ccdcs-github-io.md
@@ -119,7 +120,9 @@ sequenceDiagram
   end
 ```
 
-## 实验与评测（项目页表）
+## 实验与评测
+
+表 1 每任务 20 试次；LiMA 在叠杯、卷 T 恤、做饭、做三明治的完整成功率为 90%、75%、80%、70%。表 2 的潜桥消融跨 3 种子且每种子 20 次，如做饭 78.3±2.9%、去未来视觉意图 61.7±7.6%，不是表 1 的同一口径。
 
 | Method | Latency (H100) | 相对 LiMA |
 |--------|----------------|-----------|
@@ -147,6 +150,14 @@ sequenceDiagram
 | 目标 | **真机双臂 dexterous + 低延迟** | 多视角 **policy-in-the-loop** 视频 WM |
 | 时间结构 | **显式 async 双系统** | 同步想象 rollout |
 | 耦合 | LSB + 时空调制 | 帧级动作 + 记忆检索 |
+
+## 工程实践
+
+慢 Dreamer 构建未来视觉意图，快 Refiner 在其潜空间与实际状态之间做条件桥接。独立记录 H100 推理时延和真机物理动作时长，并把部分任务阶段（PSR）与严格成功（SR）分开。
+
+## 局限与风险
+
+严重遮挡和低视觉变化会使意图偏离接触变化，论文尚未在该系统加入触觉反馈。作者时延未使用专门算子融合、量化或多卡流水，不能当作部署吞吐上界。
 
 ## 关联页面
 

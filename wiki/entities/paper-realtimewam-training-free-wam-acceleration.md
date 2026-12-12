@@ -24,6 +24,7 @@ related:
   - ./paper-openwam.md
   - ./libero-benchmark.md
   - ./robotwin.md
+original: ../../sources/papers/realtimewam_arxiv_2610_10079.md
 sources:
   - ../../sources/papers/realtimewam_arxiv_2610_10079.md
   - ../../sources/sites/realtimewam.md
@@ -98,6 +99,8 @@ flowchart LR
 
 ## 实验与评测
 
+表 1 的策略平均时延 FastWAM 214.33→24.09 ms、OpenWAM 672.83→63.09 ms；表 2 第一轮预测开销与完整 10F 是两次独立运行。表 4 五项真机均值 FastWAM 35.6%→52.8%，OpenWAM 33.6%→70.8%，不与仿真均值混算。
+
 - **主表（RTX 4090）：** FastWAM 82.77% / 214.33 ms → **82.75% / 24.09 ms（8.90×）**；OpenWAM 87.94% / 672.83 ms → **87.41% / 63.09 ms（10.67×）**。平均 SR 为 RoboTwin Clean / Random、LIBERO、LIBERO-Plus 四项等权；相对已编译 + CUDA Graph 的原生，加速 4.14× 与 7.15×。
 - **对比其他缓存加速（OpenWAM 平均 SR / 延迟）：** VLA-Cache 86.10 / 400.26 ms；TeaCache 86.74 / 245.99；ToCa 87.30 / 440.42；BAC 87.77 / 305.08；RealtimeWAM 87.41 / 63.09。FastWAM 上 TeaCache 79.63 / 49.28，BAC 82.56 / 67.14，RealtimeWAM 82.75 / 24.09。
 - **组件消融（OpenWAM, RoboTwin）：** 完整 93.4% / 63.76 ms；去 token 复用 93.8% / 72.10 ms；随机 token 91.3%；随机门控 91.1%；固定 2F 89.6% / 54.70 ms；固定 4F 93.7% / 95.26 ms。
@@ -161,6 +164,14 @@ sequenceDiagram
 - **证据边界：** 论文无独立局限节；组件消融仅在 OpenWAM + RoboTwin；细化分析仅 3 条轨迹 93 对观测；真机五任务单平台；去 token 复用成功率略高（93.8 对 93.4）未解释。
 - **复现风险：** 主方法 δ、α 未给出；所用检查点和 4090 环境（改装 48GiB）特殊。
 - **开源状态：** 截至 2026-10-12 未发布代码，项目页为匿名页。
+
+### 工程复核要点
+
+将 CUDA Graph、编译、并行、token 复用及动作自适应细化分开记账；实测回放按相同 CPU 输入准备、相同执行协议检查关键路径和模型请求时延，另测传感、传输和执行延迟。
+
+### 结果适用边界
+
+速度是硬件和序列形状相关的测试，未训练不代表不改运行栈。真机受运动动态和策略反馈延迟影响，固定 RTX 4090 结果不能直接推出不同设备的上限。
 
 ## 关联页面
 

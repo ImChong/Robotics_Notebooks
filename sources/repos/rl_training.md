@@ -46,3 +46,11 @@
 - 对照社区多机型扩展：[`wiki/entities/robot-lab.md`](../../wiki/entities/robot-lab.md)
 - 轮足概念：[`wiki/concepts/wheel-legged-quadruped.md`](../../wiki/concepts/wheel-legged-quadruped.md)
 - M20 案例：[`wiki/entities/paper-aware-wheeled-legged-reflexive-evasion.md`](../../wiki/entities/paper-aware-wheeled-legged-reflexive-evasion.md)
+
+## 固定源码复核
+
+- **固定提交：** <https://github.com/DeepRoboticsLab/rl_training/tree/704ebfaa9312873f726906ec8b1cd960879a5a6d>
+- **核对范围：** README、根 LICENSE、注册目录和训练入口的环境包装及 runner 选择。 本轮只做静态核对。
+- **通读：** 已完成
+
+训练入口用 Hydra 解析 task，先 gym.make，再根据是否 AmpLocomotionEnv 选择 AMP 包装；runner 类另由 agent 配置解析。部署仓及设备接口不在这个训练入口的实际调用链内，导出不等于真机已经验证。

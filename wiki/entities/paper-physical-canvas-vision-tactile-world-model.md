@@ -5,7 +5,7 @@ tags:
   - world-action-model
   - manipulation
 status: complete
-updated: 2026-10-29
+updated: 2026-12-12
 arxiv: "2610.28613"
 project_id: physical-canvas-vision-tactile-world-model
 project: https://zebinx.github.io/PhysCanvas_HomePage/
@@ -14,6 +14,7 @@ related:
   - ../tasks/manipulation.md
   - ../methods/vla.md
   - ../overview/embodied-station-2026-10-29-58-papers-technology-map.md
+original: ../../sources/papers/physical-canvas-vision-tactile-world-model_arxiv_2610_28613.md
 sources:
   - ../../sources/papers/physical-canvas-vision-tactile-world-model_arxiv_2610_28613.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md
@@ -96,6 +97,8 @@ flowchart TD
 
 ## 与其他工作对比
 
+表 4 是三次运行的真机策略成功率，π₀.₅ 四项任务均值由 SFT 59.1% 到 M1 67.5% 与 M4 70.8%，但 Bottle 由 M1 的 90.0% 降为 M4 的 86.6%；两种后训练都用冻结状态奖励。
+
 | 维度 | 读法 |
 |------|------|
 | **同周对照** | 见 [Manipulation周报技术地图](../overview/senlanke-weekly-2026-10-19-23-manipulation-technology-map.md)，按方向浏览同期论文 |
@@ -108,6 +111,14 @@ flowchart TD
 1. 本页是入库级摘要，复现前请核对论文正文、附录与代码仓库。
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
+
+## 工程实践
+
+分离重建视频质量、状态奖励识别任务进度的质量及后训练的真机收益；对照使用相同动作模型和实机任务，不把不同视频指标混作成功率。
+
+## 局限与风险
+
+该 GRPO 比较只含适用流匹配或扩散形式的策略，ACT 未列入后训练。FM 的试管和魔方任务仍为零，不能用均值掩盖。
 
 ## 关联页面
 

@@ -5,7 +5,7 @@ tags:
   - dexterous-manipulation
   - manipulation
 status: complete
-updated: 2026-11-03
+updated: 2026-12-12
 arxiv: "2610.40349"
 project_id: touchbridge-contact-aware-dexterous-human-interaction
 related:
@@ -13,6 +13,7 @@ related:
   - ../tasks/manipulation.md
   - ../methods/vla.md
   - ../overview/embodied-station-2026-11-03-49-papers-technology-map.md
+original: ../../sources/papers/touchbridge-contact-aware-dexterous-human-interaction_arxiv_2610_40349.md
 sources:
   - ../../sources/papers/touchbridge-contact-aware-dexterous-human-interaction_arxiv_2610_40349.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
@@ -85,6 +86,8 @@ flowchart TD
 
 ## 与其他工作对比
 
+v2 表 II 的重定向接触误差 Tac-Retarget 4.667 mm、DexPilot 6.354 mm、去接触图 6.659 mm；图 10 则在每任务 60 条转换示范下比较真机执行与预训练效果，非同一指标。
+
 | 维度 | 读法 |
 |------|------|
 | **同周对照** | 见 [Manipulation周报技术地图](../overview/senlanke-weekly-2026-10-26-30-manipulation-technology-map.md)，按方向浏览同期论文 |
@@ -97,6 +100,14 @@ flowchart TD
 1. 本页是入库级摘要，复现前请核对论文正文、附录与代码仓库。
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
+
+## 工程实践
+
+先标定手套、腕部标记和触觉原点之间的刚体变换；分开统计重定向距离、转换动作回放，以及策略闭环性能。
+
+## 局限与风险
+
+仅在配有两只 Wuji Hand 的 Moz1 双臂及四个任务验证；不需要任务级机器人示范不代表不依赖机器人控制、传感标定或已有预训练。
 
 ## 关联页面
 

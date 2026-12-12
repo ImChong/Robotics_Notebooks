@@ -21,3 +21,11 @@
 - [paper-erez-simulation-tools-comparison-icra-2015](../../wiki/entities/paper-erez-simulation-tools-comparison-icra-2015.md)
 - [freedof-sim2real-44-papers-technology-map](../../wiki/overview/freedof-sim2real-44-papers-technology-map.md)
 - [sim2real-four-routes-identifiability](../../wiki/comparisons/sim2real-four-routes-identifiability.md)
+
+## 官方全文核对
+
+- **原文：** [Erez、Tassa 与 Todorov 的华盛顿大学作者存档](https://homes.cs.washington.edu/~todorov/papers/ErezICRA15.pdf#page=1)
+- **核对范围：** ICRA 2015 全文的软件框架、一致性度量、四类基准、守恒系统、接触性能、讨论及引擎附录。
+- **通读：** 已完成
+
+作者扫描步长，并以细、粗时间步预测的偏差读自洽性，独立记录 CPU 时间。抓取丢失时不能比较完整轨迹；堆叠和多关节链也不共享同一个速度排序。结果只适用于被测引擎版本、模型与参数。

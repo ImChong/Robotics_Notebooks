@@ -16,6 +16,7 @@ related:
   - ./paper-lewm.md
   - ./paper-jepa-wam.md
   - ./paper-diffusion-policy.md
+original: ../../sources/papers/lewam_arxiv_2610_12818.md
 sources:
   - ../../sources/blogs/wechat_embodied_station_34_papers_spatial_grounding_2026-10-12.md
   - ../../sources/papers/lewam_arxiv_2610_12818.md
@@ -112,6 +113,8 @@ sequenceDiagram
 
 ## 实验与评测
 
+表 2 真机三任务×30 次，LeWAM 从头训练编码器 30/90（33.3%），冻结 V-JEPA 2.1 版本 32/90（35.6%），Diffusion Policy 35/90（38.9%）。LeWAM 每动作块 270.2 GFLOPs 相比 π₀.₅ 的 3603.6 是算量比，不是实测时延比。
+
 - **十个仿真环境视觉规划：** LeWAM 均值 93.5%，LeWM(CEM) 50.9%；ToolHang 94.7% vs 35.4%，Transport 83.3% vs 2.8%。摘要另报接触丰富任务 28.6%→89.7%、长时域（100 步目标偏移）10.9%→46.2%，为不同任务子集口径。
 - **规划速度：** 52.50 vs 1.62 plans/s，32.3×。
 - **表征探针：** 含 SIGReg 的有效秩 42.90，去掉后 10.94；物体 R² 0.90 对 0.88。
@@ -144,6 +147,14 @@ sequenceDiagram
 | [JEPA-WAM](./paper-jepa-wam.md) | 同属 JEPA 系世界-动作模型思路 |
 | [Diffusion Policy](./paper-diffusion-policy.md) | 真机强基线，平均 38.9% 略高于 LeWAM |
 | [世界-动作模型概念](../concepts/world-action-models.md) | 本页是其轻量潜空间实例 |
+
+### 工程复核要点
+
+分别测动作条件 latent dynamics 规划与从示范训练的模仿策略，不能把前者的规划增益直接记为真机控制成功。对 CPU/GPU 跨端对比，报告完整块、去噪步、视觉编码器是否冻结和是否含观测预处理。
+
+### 结果适用边界
+
+模型按任务和本体分别训练或适配；有限接触数据并未评估陌生物体、视角和接触状态的全面泛化。扩展为语言条件多任务模型是开放问题。
 
 ## 关联页面
 

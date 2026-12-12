@@ -3,7 +3,7 @@
 type: entity
 tags: [repo, ros, education, ackermann, navigation, racing, mit]
 status: complete
-updated: 2026-07-27
+updated: 2026-12-12
 related:
   - ../entities/navigation2.md
   - ../overview/navigation-slam-autonomy-stack.md
@@ -11,6 +11,10 @@ related:
   - ./ukmarsbot.md
   - ../concepts/micromouse.md
   - ./mpc-python.md
+  - ../methods/robot-state-estimation-workflow.md
+  - ../methods/model-predictive-control.md
+original:
+  - ../../sources/repos/mushr.md
 sources:
   - ../../sources/repos/mushr.md
   - ../../sources/repos/ukmarsbot.md
@@ -20,6 +24,10 @@ summary: "MuSHR 是华盛顿大学 PRL 的多智能体非完整约束小车平�
 # MuSHR
 
 **MuSHR**（Multi-agent System for non-Holonomic Racing）是面向 **教学与研究** 的 ROS 小车开源平台。
+
+## 一句话定义
+
+MuSHR 是面向教学和研究的低成本小型 Ackermann 平台生态，提供车体、基础 ROS 组件以及独立的仿真和控制仓。
 
 ## 英文缩写速查
 
@@ -33,7 +41,7 @@ summary: "MuSHR 是华盛顿大学 PRL 的多智能体非完整约束小车平�
 - **Nav2/slam 教学**：与 [Navigation2](./navigation2.md) 教程场景接近。
 - **多车系统**：竞速与协同实验框架。
 
-## 核心结构/机制
+## 核心机制
 
 | 组成 | 说明 |
 |------|------|
@@ -74,6 +82,10 @@ sequenceDiagram
 ```
 
 图依据：prl-mushr/mushr@2030b90，`mushr_utils/startup/teleop-on-startup.sh`、`mushr_utils/startup/rc.local`、`mushr_hardware/mushr_hardware/launch/racecar-uw-nano/sensors.launch`、`mushr_hardware/mushr_hardware/config/racecar-uw-nano/sensors.yaml`、`README.md`；未运行代码。
+
+## 工程实践
+
+**固定版本核对。** [2030b907](https://github.com/prl-mushr/mushr/tree/2030b907822ac333d00cc9674625198dde1886ed)：根 README 列出不同用途的 mushr_sim、mushr_mujoco_ros 和 mushr_rhc；本仓另有硬件传感器 launch。固定 sensors.launch 组合按延迟启动的 RealSense 与独立 YDLidar launch，不能视为同一时钟已对齐。
 
 ## 参考来源
 

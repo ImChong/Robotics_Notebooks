@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-action-model, tactile, contact-rich-manipulation, online-correction, fudan, shanghai-innovation-institute]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 arxiv: "2609.05266"
 code: https://github.com/LogosRoboticsGroup/TacPAC
 related:
@@ -14,6 +14,7 @@ related:
   - ./paper-sa-2606-13877-contactworld-what-matters-in-vision-tactile-worl.md
   - ./paper-trex-tactile-reactive-dexterous-manipulation.md
   - ./paper-sa-2606-11743-taccorl-integrating-tactile-feedback-into-vla-vi.md
+original: ../../sources/papers/tacpac_arxiv_2609_05266.md
 sources:
   - ../../sources/papers/tacpac_arxiv_2609_05266.md
   - ../../sources/repos/logos-robotics-tacpac.md
@@ -45,7 +46,7 @@ summary: "TacPAC（arXiv:2609.05266，复旦/SII）：WAM 规划后缓存预期�
 - **工程可部署：** 异步 closed-loop——base 每 chunk 规划一次，机器人持续运动，触觉只改后缀；修正延迟 **30.4 ms** 量级。
 - **真机五任务全胜：** 精密插入、易碎物、芯片、瓶、卡片等；最强基线仍低 **16 pp**。
 
-## 核心结构与方法
+## 核心原理
 
 | 模块 | 方法要点 |
 |------|----------|
@@ -83,6 +84,10 @@ flowchart LR
 | **消融** | 触觉预测 + 在线修正 **互补**；直接读 predicted tactile cache 增益最大 |
 | **平台** | Flexiv Rizon 4；每任务 **20** 次真机 trial |
 
+## 与其他工作对比
+
+表 1 保持专家参数及当前触觉图像不变，仅开放预测缓存访问使平均成功率 47%→64%；表 2 的单次纠偏 30.4 ms，不是模型重生成整个动作块的延迟。
+
 ## 结论
 
 **TacPAC 把 WAM 的「预期接触」从静态预测变成可对照的执行时缓存——真正起作用的是预测–反馈对齐，而不是再多预测一个触觉视角。**
@@ -119,11 +124,17 @@ sequenceDiagram
 
 ## 常见误区或局限
 
+反应式触觉未必有益：只按当前触觉纠偏的变体在芯片和水果转移上低于纯视觉。测得时延依赖当前实现和平台。
+
 - **误区：** 以为 TacPAC 替换 base WAM；实际是 **冻结 base + 后缀修正**。
 - **误区：** 把「预测未来触觉」当主贡献；消融显示 **对照 cache 的修正** 才是大增益来源。
 - **局限：** checkpoint/数据集 **尚未公开**；真机为单臂 Flexiv + 五任务，未覆盖双臂或 loco-manip。
 
-## 与其他页面的关系
+## 工程实践
+
+在日志中区分计划、触觉专家调用时间、执行步号与回写未执行后缀；用预测缓存关闭的配置隔离预测是否真的参与执行。
+
+## 关联页面
 
 - [World Action Models](../concepts/world-action-models.md) — WAM 预测–执行闭环
 - [Generative World Models](../methods/generative-world-models.md) — 未来观测预测骨干

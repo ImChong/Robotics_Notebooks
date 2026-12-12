@@ -13,6 +13,7 @@ related:
   - ../methods/grpo.md
   - ../concepts/sim-vs-real-eval-gap.md
   - ./paper-wam-design-empirical-study.md
+original: ../../sources/papers/atomic_wam_arxiv_2610_20157.md
 sources:
   - ../../sources/papers/atomic_wam_arxiv_2610_20157.md
 summary: "Atomic-WAM（arXiv:2610.20157）：视觉语言推理器先描述下一步原子动作，固定 WAM 据此联合预测视频与动作块；EG-GRPO 用执行奖励后训练推理器；RoboLab-120 默认 / 模糊指令成功率 39.6% / 31.6%；推理与权重已开源，训练代码与标注未发布。"
@@ -23,6 +24,10 @@ summary: "Atomic-WAM（arXiv:2610.20157）：视觉语言推理器先描述下�
 **Atomic-WAM 在世界动作模型（WAM）之前加一个视觉语言推理器：推理器先描述下一步局部原子动作，再由固定的 WAM 执行；推理器通过 EG-GRPO 以执行成功与动作合理性奖励进行后训练。**
 
 论文 *Atomic-WAM: Execution-Grounded Atomic-Motion Reasoning for World Action Models*（[arXiv:2610.20157](https://arxiv.org/abs/2610.20157)，[代码](https://github.com/ssj9596/Atomic-WAM)，[项目页](https://ssj9596.github.io/Atomic-WAM-project/)）。
+
+## 一句话定义
+
+让语言推理器选择下一条原子动作指令，世界动作分支条件化生成轨迹；后训练用执行反馈修正推理器的选择。
 
 ## 英文缩写速查
 
@@ -117,6 +122,8 @@ sequenceDiagram
 
 ## 实验与评测
 
+表 I 的每类指令有 120 任务×10 次评测：默认／模糊总体成功率 39.6%／31.6%。表 III 的三次默认指令消融另为 36.7%（监督推理器）、34.2%（不含执行奖励的 GRPO）、39.2%（EG-GRPO），不与表 I 混读。
+
 - **RoboLab-120，默认指令：** 39.6% SR，score 55.5；官方排行榜第二（Lakeside 51.0% SR / 65.3 score）。
 - **RoboLab-120，模糊指令：** 31.6% SR，score 48.6；排名第一。
 - **论文消融（默认指令，三次运行）：** 监督推理器 36.7%；GRPO 无执行奖励 34.2%；EG-GRPO 39.2%。
@@ -148,6 +155,14 @@ sequenceDiagram
 - **环境门槛高：** IsaacSim / IsaacLab 与官方资产依赖重，服务端需要 CUDA GPU。
 - **分数口径：** 官方排行榜分数计算与论文略有差异，比较时需统一口径。
 - **数值差异：** 摘要 39.6% 与消融均值 39.2% 来自不同统计口径，引用时需注明。
+
+### 工程复核要点
+
+推理器生成下一段动作的语言命令，再由同一模型的世界动作分支执行。复现比较时要明确推理器是否用了历史三帧、候选动作是否经执行反馈；把严格成功和乘 100 后的进度分开。
+
+### 结果适用边界
+
+EG-GRPO 的执行奖只在文中四个 RoboLab 任务采集，30 次更新对应 960 条局部 rollout；推理器判断动作合适不保证执行器做得到。
 
 ## 关联页面
 

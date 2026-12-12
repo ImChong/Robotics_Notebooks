@@ -6,14 +6,16 @@ tags:
   - tactile
   - manipulation
 status: complete
-updated: 2026-10-31
+updated: 2026-12-12
 arxiv: "2610.28457"
 project: https://gpt-as-tactile-policy.github.io/
 related:
+  - ../methods/robotic-manipulation-systems.md
   - ../concepts/tactile-sensing.md
   - ../concepts/contact-rich-manipulation.md
   - ../tasks/manipulation.md
   - ../overview/embodied-station-2026-10-31-50-papers-technology-map.md
+original: ../../sources/papers/gpt_6_astra_tactile_correction_arxiv_2610_28457.md
 sources:
   - ../../sources/papers/gpt_6_astra_tactile_correction_arxiv_2610_28457.md
   - ../../sources/sites/gpt-6-astra-tactile-correction.md
@@ -67,7 +69,7 @@ flowchart TD
 | **arXiv** | [2610.28457](https://arxiv.org/abs/2610.28457) |
 | **开源** | **待发布** |
 | **要点** | 将专家示范整理成任务指导与触觉参照，再由冻结多模态模型闭环出动作；在五项UniVTAC仿真任务比较策略，效果依赖示范和观测接口。 |
-| **文内指标** | 公众号未给具体数字，本页不引用。 |
+| **文内指标** | 以下判断以固定版本原文为准，协议与数字列于对比小节。 |
 
 ## 源码运行时序图
 
@@ -75,10 +77,12 @@ flowchart TD
 
 ## 实验与评测
 
-- 公众号未给具体数字，本页不引用。
+- 以下判断以固定版本原文为准，协议与数字列于对比小节。
 - **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
 
 ## 与其他工作对比
+
+表 2 是 UniVTAC 五项仿真任务共 500 固定回合：任务均值 93.8%，N0-VTLA 为 96.2%，N0-TWAM 为 84.6%；表 3 的 99% 对 31% 只是 Insert Hole 单项触觉消融。
 
 - 横向索引见 [单图重建仿真、VLA 适配评测与跨形态世界模型：具身智能小站 10-31 期 50 篇阅读坐标](../overview/embodied-station-2026-10-31-50-papers-technology-map.md)；同 arXiv 不重复造页。
 
@@ -89,6 +93,14 @@ flowchart TD
 1. 开源边界：**待发布** — 项目页 HTTP 200，Code 标 Coming soon（curl 扫描）。
 2. 核心机制：将专家示范整理成任务指导与触觉参照，再由冻结多模态模型闭环出动作；在五项UniVTAC仿真任务比较策略，效果依赖示范和观测接口。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
+
+## 工程实践
+
+在相同仿真动作接口固定专家说明，分别记录探测、接触失配与恢复决策，不把少训练当作没有专家经验输入。
+
+## 局限与风险
+
+评测是仿真且依赖人工整理原则；未由该样本证明真机接触安全，也不能把唯一任务的去触觉差距推及其余任务。
 
 ## 关联页面
 

@@ -26,3 +26,13 @@
 **对 wiki 的映射**
 
 - [paper-llm-guided-planar-loco-manipulation-quadruped](../../wiki/entities/paper-llm-guided-planar-loco-manipulation-quadruped.md)
+
+## 固定原文核对
+
+- **原文版本：** <https://arxiv.org/pdf/2610.40248v1>（20 页）
+- **核对范围：** §I–V 与附录 A–G、表 III/IV、分解策略和对象外推。
+- **通读：** 已完成
+
+表 III 的 93.30% 是仿真低层对照，整体端到端同类对照为 84.50%；硬件表 IV 则比较低层推移三种不同几何和质量对象，二者不能合用。
+
+边界：固定测试对象与低层感知配置，实物长程统计不等于任意对象的端到端泛化；不要将下层实物推移误作对整套规划器的安全认证。

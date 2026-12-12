@@ -8,6 +8,8 @@ related:
   - ../tasks/autonomous-exploration.md
   - ../tasks/locomotion.md
   - ./paper-show-harness.md
+original:
+  - ../../sources/papers/harness_robotic_os_quadruped_arxiv_2609_11225.md
 sources:
   - ../../sources/papers/harness_robotic_os_quadruped_arxiv_2609_11225.md
 summary: "Harness Robotic OS（arXiv:2609.11225）：unified runtime/skills/cognitive agent/business layers; shared context + hierarchical memory; residential nav-detect-ale；截至入库日未见官方代码。"
@@ -69,7 +71,16 @@ flowchart TB
 
 ## 实验与评测
 
+### 原文证据边界
+
+表 1 的路径点可达 100%、户外定位误差 <10 cm 和避障响应 <200 ms 是住宅部署口径；报警 99% 衡量投递成功，不表示报警识别同等准确。
+
+
 住宅小区巡检闭环；检测率、响应时延、误报率。
+
+## 复核时的工程检查
+
+把导航出发、发现事件、事件去重、消息投递和报告生成分别计数；回归优先验证传感器/网络断开与本地安全停车，不以消息通过替代运动安全。
 
 ## 结论
 
@@ -89,6 +100,8 @@ Harness Robotic OS 用分层运行时把四足巡检从演示推进到物业闭�
 | 单次演示 pipeline | 无运行时治理 |
 
 ## 局限与风险
+
+数据来自特定住宅巡检环境与有限类别，分项证据不能扩展成任意建筑、长期运行或动态人群的安全保证。
 
 平台绑定与私有化部署；学术可复现性有限。
 

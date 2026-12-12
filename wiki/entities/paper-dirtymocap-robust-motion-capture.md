@@ -2,16 +2,20 @@
 type: entity
 tags: [paper, motion-capture, human-motion-reconstruction, smpl-h, differentiable-optimization, zju, westlake, fudan, nudt]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 arxiv: '2609.19927'
 venue: SIGGRAPH Asia 2026
 project: https://wanglongzju.github.io/DirtyMoCap-Project-Page/
 code: https://github.com/WangLongZJU/DirtyMoCap
 related:
+  - ../methods/robot-motion-retargeting-workflow.md
+  - ../methods/imitation-learning.md
   - ../concepts/motion-retargeting-pipeline.md
   - ../comparisons/humanoid-reference-motion-datasets.md
   - ./paper-mamma-markerless-motion-capture.md
   - ./paper-humantracker.md
+original:
+  - ../../sources/papers/dirtymocap_arxiv_2609_19927.md
 sources:
   - ../../sources/papers/dirtymocap_arxiv_2609_19927.md
   - ../../sources/sites/dirtymocap.md
@@ -135,6 +139,10 @@ CMU MoCap 与 GRAB 手部动作生成 2,068 段合成测试序列，按 80/20 �
 - [人形参考运动与数据集对照](../comparisons/humanoid-reference-motion-datasets.md) — 区分光学动捕、人体参数化序列与已重定向机器人轨迹
 - [MAMMA 多视角 markerless MoCap](./paper-mamma-markerless-motion-capture.md) — 多视角图像重建，与光学 marker 清洗路径互补
 - [HumanTracker](./paper-humantracker.md) — 评价身体重建 tracker 的数据/指标工作流
+
+### 固定原文的工程口径
+
+SSM 表 2 中，两法使用同一 67-marker 坐标，但 MoSh++ 另有对应关系和表面偏移先验：对称 Chamfer 11.3 对 15.3 mm，valid marker-to-mesh 10.0 对 7.5 mm。两类指标排序不同，不能宣传无先验方案全胜。
 
 ## 参考来源
 

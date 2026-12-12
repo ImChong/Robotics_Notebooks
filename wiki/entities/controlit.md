@@ -2,7 +2,7 @@
 type: entity
 tags: [tool, wbc, operational-space, middleware, ros, classic, ut-austin, stanford, open-source]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-12
 arxiv: "1506.01075"
 code: https://github.com/liangfok/controlit
 summary: "ControlIt!（arXiv:1506.01075）：UT Austin Sentis 组 WBOSC 开源 ROS 中间件；Task/Constraint 插件、多线程 ~0.5ms 伺服；Dreamer 力控上半身验证。"
@@ -13,6 +13,10 @@ related:
   - ../concepts/whole-body-control.md
   - ./paper-hmi-stack-of-tasks.md
   - ../overview/hub-wbc.md
+  - ../methods/centroidal-nmpc-wbc-stack.md
+  - ../tasks/locomotion.md
+original:
+  - ../../sources/repos/controlit.md
 sources:
   - ../../sources/papers/controlit_arxiv_1506_01075.md
   - ../../sources/repos/controlit.md
@@ -85,6 +89,8 @@ sequenceDiagram
 
 ## 工程实践
 
+**固定版本核对。** [c9c7e8f6](https://github.com/liangfok/controlit/tree/c9c7e8f6fc1fc176348a0bda64468e28d0a8cec2)：旧版 README 的演示是 ROS Catkin 和 Gazebo 组合，需要旧版 RBDL、YAML 依赖和相应模型/插件；Controller.cpp 本身仅是基础接口构造实现，不包含所列平台的部署栈。论文运行周期不等于这份仓库的软件调度保证。
+
 | 项 | 内容 |
 |----|------|
 | 环境 | ROS Indigo + Gazebo + RBDL + yaml-cpp 0.3.0 |
@@ -109,7 +115,7 @@ sequenceDiagram
 5. **与 TSID/HQP 对照选型** — ControlIt! 偏 WBOSC+ROS；TSID 偏 Pinocchio 动力学 QP 链。
 6. **容器化复现** — legacy ROS 栈建议隔离环境，勿与 ROS2 工作区混装。
 
-## 与其他页面的关系
+## 关联页面
 
 - 理论线：[paper-khatib-sentis-ijhr-2004-whole-body-dynamic-behavior.md](./paper-khatib-sentis-ijhr-2004-whole-body-dynamic-behavior.md)、[paper-sentis-khatib-icra-2006-whole-body-control-framework.md](./paper-sentis-khatib-icra-2006-whole-body-control-framework.md)
 - 概念：[whole-body-control.md](../concepts/whole-body-control.md)、[hub-wbc.md](../overview/hub-wbc.md)

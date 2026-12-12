@@ -10,8 +10,9 @@ tags:
   - navigation
   - ackermann
   - independent-maintainer
+repository_owner: mcarfagno
 status: complete
-updated: 2026-09-18
+updated: 2026-12-12
 code: https://github.com/mcarfagno/mpc_python
 related:
   - ../methods/model-predictive-control.md
@@ -21,14 +22,15 @@ related:
   - ../overview/navigation-slam-autonomy-stack.md
   - ../overview/autonomous-driving-core-algorithms-series.md
   - ../formalizations/quadratic-programming.md
+original: ../../sources/repos/mpc_python.md
 sources:
   - ../../sources/repos/mpc_python.md
-summary: "mpc_python（mcarfagno/mpc_python，MIT）：CVXPY 迭代线性化 MPC 路径跟踪教学仓，MuJoCo+MuSHR 与 headless demo，含障碍避障与 Jupyter 推导笔记，适合从 PID/LQR 过渡到 QP/NMPC。"
+summary: "mpc_python（mcarfagno/mpc_python，MIT）：CVXPY 迭代线性化 MPC 路径跟踪教学仓，MuJoCo+MuSHR 与 无物理积分演示，含障碍避障与 Jupyter 推导笔记，适合从 PID/LQR 过渡到 QP/NMPC。"
 ---
 
 # mpc_python
 
-**mpc_python**（[mcarfagno/mpc_python](https://github.com/mcarfagno/mpc_python)）是一个 **MIT** 开源教学仓库：用 **[CVXPY](https://www.cvxpy.org/)** 实现 **迭代线性化 MPC（iMPC）** 做路径跟踪，可选 **MuJoCo + [MuSHR](./mushr.md)** 阿克曼小车仿真，或 headless dummy car；并附带从模型推导到障碍 halfplane 约束的 Jupyter 笔记链。
+**mpc_python**（[mcarfagno/mpc_python](https://github.com/mcarfagno/mpc_python)）是一个 **MIT** 开源教学仓库：用 **[CVXPY](https://www.cvxpy.org/)** 实现 **迭代线性化 MPC（iMPC）** 做路径跟踪，可选 **MuJoCo + [MuSHR](./mushr.md)** 阿克曼小车仿真，或 自带运动学积分的小车演示；并附带从模型推导到障碍 halfplane 约束的 Jupyter 笔记链。
 
 ## 一句话定义
 
@@ -85,13 +87,15 @@ flowchart LR
   mpc --> u["u_t 第一步"]
   u --> sim{"仿真后端"}
   sim -->|MuJoCo| mj["mpc_demo_mujoco.py<br/>MuSHR 模型"]
-  sim -->|headless| ns["mpc_demo_nosim.py<br/>dummy car"]
+  sim -->|不依赖物理仿真器| ns["mpc_demo_nosim.py<br/>dummy car"]
   mj --> state
   ns --> state
   obs["静态 / 动态障碍<br/>halfplane 约束"] -.-> mpc
 ```
 
 ## 源码运行时序图
+
+固定核对快照：[540012df](https://github.com/mcarfagno/mpc_python/tree/540012dfb715142caf992abaae5271dd89d22378)。无物理小车 demo 把障碍和车辆状态变换到自车坐标，再求解控制序列，只执行首步；随后用自身运动学积分更新状态。轨迹预览在步进前转回世界坐标。该脚本仍调用 Matplotlib 显示，不等价于无显示器的 CI 入口。不能把这一路线的收敛时间当作 MuJoCo 或真实车辆的闭环延迟。
 
 节点对齐 [`sources/repos/mpc_python.md`](../../sources/repos/mpc_python.md) 与 README。
 
@@ -142,7 +146,7 @@ sequenceDiagram
 **mpc_python 的价值在于「把 iMPC + CVXPY QP 闭环写短、写透、并能用 MuSHR 看见」——它是理解 MPC 如何接路径跟踪与半平面避障的轻量动手入口，而不是量产控制器。**
 
 - **优先读 `config/mpc.yaml` + `cvxpy_mpc.py`：** 改 horizon/权重即可观察跟踪与迭代线性化行为，比先啃 NLP 求解器更省时间。
-- **MuJoCo 与 headless 二选一即可验证：** 前者看 MuSHR 物理与避障 GIF 同款场景，后者快速扫 QP 逻辑。
+- **MuJoCo 与运动学积分演示可分开验证：** 前者看 MuSHR 物理与避障 GIF 同款场景，后者快速扫 QP 逻辑。
 - **与 PythonRobotics / MuSHR 联读：** 算法直觉（PythonRobotics）→ iMPC 实现（本仓）→ ROS 教育平台（MuSHR）→ 工程 Nav2。
 - **勿当 CasADi/Acados 替代品：** 需要毫秒级 NMPC 或复杂接触约束时，应迁移到专用求解器栈。
 

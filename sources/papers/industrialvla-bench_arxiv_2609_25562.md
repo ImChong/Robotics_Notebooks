@@ -17,3 +17,12 @@
 
 - 实体页：[`wiki/entities/paper-industrialvla-bench.md`](../../wiki/entities/paper-industrialvla-bench.md)
 - 技术地图：[`wiki/overview/collab-wm-12-papers-technology-map.md`](../../wiki/overview/collab-wm-12-papers-technology-map.md)
+
+## 固定原文复核 · 2026-12-12
+
+- **原文：** <https://arxiv.org/pdf/2609.25562v2>
+- **核对范围：** v2 正文指标、表 1–5、讨论及附录协议。
+- **通读：** 已完成
+
+- **结果边界：** 表 3 Robust Avg. 只汇总六项非语言扰动；语言专测看表 4 LIBERO-Para，表 3 Language 不池化。NR/PV 行是暂定证据。
+- **复核注意：** 只覆盖特选六个 checkpoint 和模拟任务，清洁条件总分差仅 1.58 个百分点，不能直接定义真实产线排序。

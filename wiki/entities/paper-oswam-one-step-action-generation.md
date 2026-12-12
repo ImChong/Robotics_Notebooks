@@ -12,6 +12,7 @@ related:
   - ../overview/senlanke-weekly-2026-10-26-30-manipulation-technology-map.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
+original: ../../sources/papers/oswam-one-step-action-generation_arxiv_2610_35850.md
 sources:
   - ../../sources/papers/oswam-one-step-action-generation_arxiv_2610_35850.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
@@ -77,6 +78,8 @@ flowchart TD
 
 ## 实验与评测
 
+表 2 RoboTwin 2.0 50 项模拟任务的 OSWAM clean/random 平均 90.00%（Fast-WAM 91.83%）。表 3 同 RTX 5090、语言缓存的本地基准为 95.35 ms 对 323.67 ms；启用编译后二者分别 40.81 ms 和 73.64 ms，不能跨两列计算加速。
+
 - 周报与摘要给出的数字/场景已写入上表「创新点」与摘要节选；其余实验细节、基线与成功率定义请回到论文正文。
 - 读法：先对齐任务设定、传感器与成功定义（仿真/真机），再解读 headline 数字，勿跨论文直接比较。
 
@@ -94,6 +97,14 @@ flowchart TD
 1. 本页是入库级摘要，复现前请核对论文正文、附录与代码仓库。
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
+
+## 工程实践
+
+用可学习的 imagination tokens 形成图像条件的结构化初始化，再由动作 DiT 做一步预测；先固定视觉缓存和编译设置，分别记录动作头 GPU 时间与端到端模型调用。离线蒸馏教师的未来特权信息不等于部署仍看得到真实未来。
+
+## 局限与风险
+
+论文的操控成功率来自 RoboTwin 模拟。另行报告的 NAVSIM 是其他任务协议，不能外推到实体相机链和关节环。
 
 ## 关联页面
 

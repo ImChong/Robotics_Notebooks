@@ -6,15 +6,18 @@ tags:
   - tactile
   - dexterous
 status: complete
-updated: 2026-11-04
+updated: 2026-12-12
 arxiv: "2611.02968"
 project: https://recontact-robot.github.io/
 related:
+  - ../methods/robotic-manipulation-systems.md
+  - ../tasks/manipulation.md
   - ../concepts/tactile-sensing.md
   - ../concepts/contact-rich-manipulation.md
   - ../concepts/dexterous-kinematics.md
   - ../concepts/motion-retargeting.md
   - ../overview/embodied-station-2026-11-04-57-papers-technology-map.md
+original: ../../sources/papers/recontact_arxiv_2611_02968.md
 sources:
   - ../../sources/papers/recontact_arxiv_2611_02968.md
   - ../../sources/sites/recontact.md
@@ -49,7 +52,7 @@ summary: "ReContact（arXiv:2611.02968）：从视频恢复物体中心的接触
 | **arXiv** | [2611.02968](https://arxiv.org/abs/2611.02968) |
 | **开源** | **项目页未列 GitHub** |
 | **要点** | 从视频恢复物体中心的接触计划，再学习锚点、力向和滑移模式；用于遮挡下的换抓与支撑转移，仿真统计和G1真机展示需要分开理解。 |
-| **文内指标** | 公众号未给具体数字，本页不引用。 |
+| **文内指标** | 以下判断以固定版本原文为准，协议与数字列于对比小节。 |
 
 ### 方法流程图
 
@@ -67,10 +70,12 @@ flowchart LR
 
 ## 实验与评测
 
-- 公众号未给具体数字，本页不引用。
+- 以下判断以固定版本原文为准，协议与数字列于对比小节。
 - **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
 
 ## 与其他工作对比
+
+表 II(a) 大腿支撑换抓的仿真完成度 89.0±8.6%、成功率 83.52±5.20%，两指标分开。Fig. 8–9 是实机技能与复合展示，不是相同分母的复验。
 
 - 横向索引见 [VLM 奖励评估、动作动力学与开放权重机器人智能体：具身智能小站 11-04 期 57 篇阅读坐标](../overview/embodied-station-2026-11-04-57-papers-technology-map.md)；同 arXiv 不重复造页。
 
@@ -81,6 +86,14 @@ flowchart LR
 1. 开源边界：**项目页未列 GitHub** — 项目页 HTTP 200，未见 GitHub 链接或 coming soon 字样。
 2. 核心机制：从视频恢复物体中心的接触计划，再学习锚点、力向和滑移模式；用于遮挡下的换抓与支撑转移，仿真统计和G1真机展示需要分开理解。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
+
+## 工程实践
+
+训练与验收应分开记录是否完成、锚点实现、物体轨迹和施力方向。实机 50 Hz，部分任务用标记定位，换抓序列使用初始化时锁存的名义物体位姿。
+
+## 局限与风险
+
+实机并未在所有过程中在线追踪物体；走路依赖既有控制器和预计算路线，不代表整套视觉语言导航或完全同协议零样本。
 
 ## 关联页面
 

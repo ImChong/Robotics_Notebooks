@@ -1,6 +1,4 @@
 # Latent Spatial Memory for Video World Models (Mirage)
-- **核对范围：** 该条目无可用开放全文 PDF 或受付费墙/反爬限制，仅保留清单级检索线索与摘要说明。
-- **通读：** 未完成
 
 > 来源归档（sun254667 Awesome 策展索引级）
 
@@ -29,3 +27,12 @@
 
 - 实体页：[`wiki/entities/paper-sa-wm-004-latent-spatial-memory-for-video-world-models-mir.md`](../../wiki/entities/paper-sa-wm-004-latent-spatial-memory-for-video-world-models-mir.md)
 - 列表实体：[`wiki/entities/awesome-world-models.md`](../../wiki/entities/awesome-world-models.md)
+
+## 固定原文复核 · 2026-12-12
+
+- **原文：** <https://arxiv.org/pdf/2606.09828v2>
+- **核对范围：** 全文及 WorldScore、RealEstate10K、消融和深度来源敏感性表。
+- **通读：** 已完成
+
+- **结果边界：** WorldScore 表 1 的 70.36 是静态 73.60 与动态 67.11 的平均，不是单帧准确率；表 2 的闭环重访与单次新视角合成也分别算分。
+- **复核注意：** 滤除动态区域意味着不会跨生成块持久维护移动对象的状态，不应外推到持续动态场景或机器人控制。

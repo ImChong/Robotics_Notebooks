@@ -27,6 +27,8 @@ related:
   - ./paper-rma-rapid-motor-adaptation.md
   - ./extreme-parkour.md
   - ./paper-as-2309-14594-learning-vision-based-bipedal-locomotion-for-cha.md
+original:
+  - ../../sources/papers/vision_locomotion_corl_2022_arxiv_2211_07638.md
 sources:
   - ../../sources/papers/vision_locomotion_corl_2022_arxiv_2211_07638.md
   - ../../sources/sites/vision-locomotion-github-io.md
@@ -121,12 +123,19 @@ flowchart TB
 
 ## 实验与 ablation（摘要）
 
+### 原文证据边界
+
+真机碎步石 94%；跨缝宽度达 26 cm 的报告为 100%，但该组试验使用顶部相机和专门的缝隙/石块训练，而不是同一头部相机方案对所有地形统一迁移。
+
+
 - **仿真（Table 1）：** 四地形总 mean time to fall **Monolithic 275 s / RMA 278 s** vs blind **175 s**、noisy map **148 s**。
 - **实机（Fig.4）：** Ours vs blind on upstairs / downstairs / stones / gaps（见上表）。
 - **Extreme Parkour 对照（后续工作）：** 同团队跑酷页展示 Vision locomotion 在 **楼梯跌落** — 说明极限动态技能需 [Extreme Parkour](./extreme-parkour.md) 式 **clearance + 航向蒸馏** 等增强。
 - **失败模式（项目页）：** 过高路缘 **dip 不可见** → 跌落；后足 **记忆误差** → 踩空（16 次中 1 次）。
 
 ## 局限与风险
+
+高台阶、极端深度失效、野外卡住等风险与数据固定的室内障碍通过率不同。不能将同组硬件特定布置推广为自然环境保证。
 
 - **前视-only 几何盲区：** 后足落脚依赖 GRU 记忆，**无顶视/侧视** 时 bar stool / 宽 gap 仍可能失败；不适合要求后向精确落脚的无结构场景。
 - **sim–real 覆盖：** 论文 §6 承认视觉/地形 OOD 需 **回仿真增广重训**，非在线自适应（对照 [RMA](./paper-rma-rapid-motor-adaptation.md) 的 extrinsics 适应）。
@@ -145,6 +154,10 @@ flowchart TB
 - **从 RMA 到本文，补的是「看得见几何」：** RMA 用本体感知 **事后适应** 地形属性，对楼梯/台阶这类 **需要提前知道落脚点** 的几何无能为力；ego-depth 把信息提前了，但也引入了感知时延与标定误差这条新失效链。
 - **本文在同团队谱系里的位置是「对照」而非「终点」：** [Extreme Parkour](./extreme-parkour.md) 明确把本文的楼梯失败当作出发点；引用本文成功率时应说明这一点，否则会高估 ego-depth 单独带来的收益。
 - **在感知栈里的归位：** 属 [感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md) 的 ④ 下游策略消费层——真正的约束不是深度图质量，而是 **感知帧率能否被控制闭环带宽吃下**；这也是 [特权信息训练](../concepts/privileged-training.md) + 蒸馏范式在此类工作中反复出现的原因。
+
+## 复核时的工程检查
+
+从特权地形观测训练教师，然后检查学生的深度、历史状态和延迟；分别验收身体遮挡下的场景记忆和重复抖动。
 
 ## 结论
 

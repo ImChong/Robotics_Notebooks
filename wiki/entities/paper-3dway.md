@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'vla', 'waypoint', 'manipulation']
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.08224"
 venue: "ECCV 2026"
 code: https://github.com/ziqin-h/3DWay
@@ -14,6 +14,8 @@ related:
   - ../concepts/2d-to-3d-semantic-lifting-gap.md
   - ../concepts/perception-coordinate-postprocessing.md
   - ./paper-foci-policy.md
+original:
+  - ../../sources/papers/3dway_arxiv_2609_08224.md
 sources:
   - ../../sources/papers/3dway_arxiv_2609_08224.md
   - ../../sources/blogs/wechat_embodied_station_visual_focus_10_papers_2026-09-09.md
@@ -105,6 +107,14 @@ sequenceDiagram
 - [Action Chunking](../methods/action-chunking.md) — 正交的时间维压缩
 - [策略的视觉表征](../concepts/visual-representation-for-policy.md) — 显式几何中间量在表征谱系中的位置
 - [2D→3D 语义提升 Gap](../concepts/2d-to-3d-semantic-lifting-gap.md) / [坐标后处理](../concepts/perception-coordinate-postprocessing.md) — 精度上限所在
+
+## 工程实践
+
+现有双视图配置依赖预标定。先查两路 RGB 时间对齐和投影的外参与尺度，再比较直接三维路标控制与用于 π₀ 的路标条件微调，不能把两者结果混用。
+
+## 局限与风险
+
+路标主要约束平移，不含明确的完整 SE(3) 姿态、动态接触控制；旋转主导及双视图同时遮挡要单独报告。
 
 ## 参考来源
 

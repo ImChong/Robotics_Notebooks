@@ -10,7 +10,7 @@ tags:
   - ppo
   - 3d-printed
 status: complete
-updated: 2026-11-01
+updated: 2026-12-12
 code: https://github.com/nicrusso7/rex-gym
 related:
   - ../methods/reinforcement-learning.md
@@ -18,6 +18,8 @@ related:
   - ../tasks/locomotion.md
   - ../concepts/reward-design.md
   - ../overview/quadruped-open-source-projects-technology-map.md
+original:
+  - ../../sources/repos/rex_gym.md
 sources:
   - ../../sources/repos/rex_gym.md
   - ../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md
@@ -58,6 +60,10 @@ summary: "Rex-Gym 是 3D 打印开源四足机器人 Rex 的 OpenAI Gym 训练�
 - **文章：** 文章称其提供多个训练任务与精心设计的奖励函数（前进速度、能量、冲击力、姿态偏差、关节速度等惩罚），并使用课程学习。
 - **README / 核查：** README 称仓库包含用于训练 Rex 的 Gym 环境、Rex URDF 模型、PPO 学习智能体与批量训练 / 策略回放 CLI；相关仓库 rexctl（控制 CLI）、rex-models（URDF 可视化）。
 - **差异与保留：** 奖励函数项与课程学习在 README 前段未见，来自文章，未核实。
+
+## 核心原理
+
+在 PyBullet 中用 SpotMicro 类 URDF 组织重置、动作与奖励；既有逆运动学姿态与周期动作示例，也有学习策略，二者的实验口径不能混用。
 
 ## 源码运行时序图
 
@@ -117,9 +123,21 @@ sequenceDiagram
 - [reward-design](../concepts/reward-design.md)
 - [quadruped-open-source-projects-technology-map](../overview/quadruped-open-source-projects-technology-map.md)
 
+## 局限与风险
+
+项目为旧 Gym、TensorFlow v1 兼容栈，真机迁移是工程目标，不是 “任意策略仿真训后即部署” 保证。
+
+## 工程实践
+
+**固定版本核对。** [26663048](https://github.com/nicrusso7/rex-gym/tree/26663048bd3c3da307714da4458b1a2a9dc81824)：训练器导入 tensorflow.compat.v1，构造 Gym 环境和训练/评估图；这不是当前 Gymnasium 与 PyTorch 工作流的即插即用示例。回放内置策略不等于在新版环境重新训练或完成实机部署。
+
 ## 参考来源
 
 - [rex_gym.md](../../sources/repos/rex_gym.md)
 - [wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md](../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md)
 - [原文（微信公众号）](https://mp.weixin.qq.com/s/pRGoPm41qYCNyHPWR6Dl6A)
 - 源码核对（2026-11-02）：nicrusso7/rex-gym@2666304，读过 README.md、setup.py、rex_gym/cli/entry_point.py、rex_gym/playground/policy_player.py、rex_gym/playground/trainer.py、rex_gym/playground/__init__.py、rex_gym/agents/scripts/configs.py（前段）、rex_gym/agents/ppo/simple_ppo_agent.py、rex_gym/agents/ppo/algorithm.py、rex_gym/agents/tools/batch_env.py、rex_gym/envs/rex_gym_env.py、rex_gym/envs/gym/walk_env.py、rex_gym/model/rex.py、rex_gym/util/flag_mapper.py；时序图依据以上文件，未运行代码。
+
+## 继续阅读
+
+- [Rex-Gym 作者 README](https://github.com/nicrusso7/rex-gym)（环境参数、动作方式与回放）

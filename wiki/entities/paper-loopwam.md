@@ -14,6 +14,7 @@ related:
   - ../tasks/manipulation.md
   - ./paper-wam-ttt-human-video-test-time-steering.md
   - ./paper-motus2.md
+original: ../../sources/papers/loopwam_arxiv_2610_18873.md
 sources:
   - ../../sources/papers/loopwam_arxiv_2610_18873.md
   - ../../sources/sites/loop-wam-project.md
@@ -23,6 +24,10 @@ sources:
 # LoopWAM：从部署 rollout 闭环改进通用策略
 
 **LoopWAM**（*Closed-Loop Generalist Policy Improvement from Deployment Rollouts*，arXiv:2610.18873）是一种从部署经验持续改进通用机器人策略的世界–动作模型：成功、次优和失败 rollout 都用于世界建模，动作模仿强度则按轨迹质量调节。
+
+## 一句话定义
+
+用部署中采集的轨迹和质量标签迭代改进世界动作策略，同时保留未来世界变化的监督。
 
 ## 英文缩写速查
 
@@ -80,6 +85,8 @@ sequenceDiagram
 
 ## 实验与评测
 
+表 2 RoboTwin 模拟 clean/random 为 94.6%／94.4%，混合 expert–rollout 训练；同表强对照 AHA-WAM 为 93.4%／92.2%。RoboCasa365 表 3 分别评估原子 seen、组合 seen 和组合 unseen，不拿总体均值代替未见组合。
+
 | 基准 | 报告结果 | 读法 |
 |------|----------|------|
 | RoboChallenge Table30-V2 | 三轮部署训练后成功率 23.67%→43.33%，提升 19.7 个百分点；综合分 56.80 | 展示部署驱动改进，成功率与综合分是不同指标 |
@@ -119,6 +126,14 @@ sequenceDiagram
 - 混合质量监督依赖有用的质量信号；质量标注偏差会影响动作权重和 steering 目标。
 - 部署闭环涉及真实机器人安全、数据治理和训练资源，论文分数本身不能替代硬件风险管理。
 - 真机 Table30-V2 结果对应有限任务集与特定实验设置；尚不足以推断任意机器人、任务都能获得同等提升。
+
+### 工程复核要点
+
+回收部署 rollout 入下一轮训练时保留质量等级和标注粒度。本作的分层质量调控是训练目标的一部分，部署 rollout 的收集与策略参数更新并不是同一次实时控制。
+
+### 结果适用边界
+
+数据闭环不意味着无人监督：RoboChallenge 的实验使用官方人工 episode 标签，叠衣单任务后训练亦人工标注。跨数据基准比较先固定 rollout 注释与专家示范预算。
 
 ## 关联页面
 

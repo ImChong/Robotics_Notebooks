@@ -4,7 +4,7 @@ type: entity
 project_id: openvitac
 tags: [paper, manipulation, tactile, visuo-tactile, vla, benchmark, sim2real, fudan, nus, neoteai, hfut, china-unicom]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2610.10384"
 project: https://fvl-repo.github.io/OpenViTac/
 related:
@@ -17,6 +17,7 @@ related:
   - ./paper-anytouch2.md
   - ./paper-pi05-open-world-vla.md
   - ./paper-sa-2505-09577-vtla-vision-tactile-language-action-model-with-p.md
+original: ../../sources/papers/openvitac_arxiv_2610_10384.md
 sources:
   - ../../sources/papers/openvitac_arxiv_2610_10384.md
   - ../../sources/sites/openvitac-project.md
@@ -27,6 +28,10 @@ summary: "OpenViTac 建立 11 仿真 + 8 配对真机任务的视觉触觉统一
 # OpenViTac
 
 **OpenViTac**（arXiv:2610.10384，复旦大学等）是一个让视觉触觉（VT）策略在**同一套仿真与真机任务**上可比的基准与框架：按四类依赖触觉的能力组织任务，横向评测 VLA / WAM / VTLA，并据此提出 **OpenVTLA**——在 π0.5 前面简单拼接 AnyTouch2 触觉 token。
+
+## 一句话定义
+
+OpenViTac 是视觉触觉评测环境；OpenVTLA 是在其中验证的一种触觉 VLA 策略。
 
 ## 英文缩写速查
 
@@ -73,6 +78,8 @@ VLA：π0.5、StarVLA-Qwen3、InternVLA-A1.5、XVLA、Lingbot-VLA-2、Xiaomi-Rob
 
 ## 工程实践
 
+接入时先对齐相机和触觉标定，再分开测光照变化、模拟数据额外收益与传感器输入贡献。
+
 - 复现需自搭 Isaac Sim 5.1.0 + Isaac Lab 2.3.0 + TacEx 触觉仿真，并自备三类触觉传感器；真机数据集（2,400 条示范/配置）未公开。
 - 触觉历史要保留：用当前帧重复替代历史，平均成功率 68.7% -> 58.4%。
 - AnyTouch2 需用预训练权重：随机初始化降到 56.5%。
@@ -109,6 +116,8 @@ VLA：π0.5、StarVLA-Qwen3、InternVLA-A1.5、XVLA、Lingbot-VLA-2、Xiaomi-Rob
 
 ## 与其他工作对比
 
+表 5 固定每任务 100 条真机示范，在标准照明下，额外 500 条仿真示范让 OpenVTLA 的插 USB 从 4/20 变为 8/20，GA 从 10/20 变为 12/20。
+
 | 对照 | 差异读法 |
 |------|----------|
 | [AnyTouch2](./paper-anytouch2.md) | 本文把其作为最佳触觉表征嵌入 π0.5 |
@@ -117,6 +126,8 @@ VLA：π0.5、StarVLA-Qwen3、InternVLA-A1.5、XVLA、Lingbot-VLA-2、Xiaomi-Rob
 | [视觉触觉融合](../concepts/visuo-tactile-fusion.md) | 本文给出的融合方式排序可作该概念页的实证补充 |
 
 ## 局限与风险
+
+表 5 同时用了真机示范，不能称为纯仿真零样本。作者明确指出触觉渲染、传感建模和跨模态标定仍有 sim-to-real 差距。
 
 - 论文自述：触觉渲染、传感器建模与标定导致仍有 Sim-Real 差距；未覆盖可变形物体、长程家务、灵巧手。
 - 每任务单策略、每设置 20 次试验，统计功效有限；摘要/项目页/正文数字有差异。

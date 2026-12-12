@@ -25,3 +25,13 @@
 
 - [paper-bridgewam-latent-bridge-queries](../../wiki/entities/paper-bridgewam-latent-bridge-queries.md)
 - [流式动作块与世界模型记忆：具身智能小站 10-14 期 41 篇阅读坐标](../../wiki/overview/embodied-station-2026-10-14-41-papers-technology-map.md)
+
+## 版本化原文复核
+
+- **固定原文：** <https://arxiv.org/pdf/2610.14746v1>
+- **核对范围：** BoE 与 LBQ 机制、表 1–5、真实数据局限和附录聚合脚注。
+- **通读：** 已完成
+
+表 4 中 BridgeWAM 的 LIBERO／零样本 LIBERO-Plus 为 98.25%／72.24%，冻结视频 DiT 变体为 85.50%／25.48%；表 5 中 24 个 LBQ 对照为 97.50%／72.63%，64 个为 97.80%／62.98%，说明桥接 token 并非越多越好。
+
+**边界：** 作者报告复杂长时真机任务拟合困难，且保留 Fast-WAM 底层的一些不稳定性；零样本 LIBERO-Plus 指在扰动模拟基准上评测，不是跨真机任务证明。

@@ -25,3 +25,11 @@
 - [arXiv 摘要与版本记录](https://arxiv.org/abs/2610.09411)
 - [作者项目页与交互演示](https://dominik-schnaus.github.io/unpaired-rosetta/)
 - [作者官方代码仓库](https://github.com/dominik-schnaus/unpaired-rosetta)
+
+## 版本化原文复核
+
+- **原文：** <https://arxiv.org/pdf/2610.09411v3>
+- **核对范围：** §2–6、图 6 与附录 E 粗细几何和补充消融。
+- **通读：** 已完成
+
+粗对齐结果不应替代逐样本检索：图 6 中无配对对齐可恢复场景/大类，从少量配对继续校正才改善细节；现有可靠诊断往往仍用匹配样本，不能事前保证两个任意无配对空间能对齐。

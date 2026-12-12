@@ -2,11 +2,11 @@
 
 基线固定为 [`afe7b414`](https://github.com/ImChong/Robotics_Notebooks/commit/afe7b414de38ea96b1e531c2eb733fd4037101ff)。使用站点的 `collect_paths` 和各目录的 `generate_link_graph` 健康度规则；目录 README 非详情节点。计分规则未调整。
 
-基线共 **9,215** 个详情节点：**7,036** 个 3/3、915 个 2/3、1,264 个 1/3。本次补齐 **408** 个，复算后仍有 **1,771** 个未满分。
+基线共 **9,215** 个详情节点：**7,036** 个 3/3、915 个 2/3、1,264 个 1/3。本次补齐 **547** 个，复算后仍有 **1,632** 个未满分。
 
 | 目录 | 0/3 | 1/3 | 2/3 | 3/3 | 合计 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| wiki | 0 | 1070 | 701 | 7374 | 9145 |
+| wiki | 0 | 988 | 644 | 7513 | 9145 |
 | roadmap | 0 | 0 | 0 | 36 | 36 |
 | references | 0 | 0 | 0 | 17 | 17 |
 | tech-map | 0 | 0 | 0 | 17 | 17 |
@@ -22,15 +22,21 @@
 
 | 剩余原文缺项（可重叠） | 节点数 |
 | --- | ---: |
-| 未声明 original | 1,684 |
-| 归档明确标记未通读 | 85 |
+| 未声明 original | 1,547 |
+| 归档明确标记未通读 | 83 |
 
-未声明 original 的节点中，645 个已有至少一份带完成标记的附件；需逐项核对作品身份，不能批量认定为原文。
+未声明 original 的节点中，580 个已有至少一份带完成标记的附件；需逐项核对作品身份，不能批量认定为原文。
 
 ## 本轮确认仍有证据缺口的例子
 
+- [electric-motor-fundamentals](../../wiki/concepts/electric-motor-fundamentals.md)：原作者入口本轮未能读取；仓内 raw 仅说明有 Q1–Q32，没有问答或方程正文。结构摘录不能替代该作者的全文。 [核对入口](https://mp.weixin.qq.com/s/wHQkEv6UdfJd2gE2dTJuLw)。
+- [joint-torque-sensor-selection](../../wiki/concepts/joint-torque-sensor-selection.md)：原作者入口本轮未能读取；raw 只保留题名、署名和引言，未保留四类传感路线及指标全文。厂商手册不能代替作者对比。 [核对入口](https://mp.weixin.qq.com/s/_Rs6EmAOlqxzP_rLTppWqQ)。
 - [model-hardware-standard](../../wiki/concepts/model-hardware-standard.md)：发布公告及官方项目页仍标为申请制研究预览，未公开规范正文、schema 或官方参考实现。第三方 Open-MHS 不是该规范。 [核对入口](https://modelhardwarestandard.com/)。
+- [open-source-humanoid-reproduction-gate](../../wiki/concepts/open-source-humanoid-reproduction-gate.md)：仓库只保存原作者对照框架的章节摘要，缺工时口径和门禁全文；本轮官方入口未取得正文，也未找到可核实的同作者重刊。 [核对入口](https://mp.weixin.qq.com/s/94TLMeN9fgAIt68jQ6dgMA)。
+- [quarter-car-active-suspension-lqr-optimization](../../wiki/concepts/quarter-car-active-suspension-lqr-optimization.md)：作者工程模型原文的历史抓取丢失方程，现有 md 为提炼内容；本轮未取得原方程、约束与 fmincon 输入。通用 LQR 或悬架教程不能替代该算例。 [核对入口](https://mp.weixin.qq.com/s/QXGYYRNvsxs7hfG2zwCK3A)。
 - [cn-os-alicia-d-vlm-grasp](../../wiki/entities/cn-os-alicia-d-vlm-grasp.md)：固定快照的抓取脚本还依赖使用者工作区内未随仓分发的 MoveIt 控制接口，根目录无许可证；仅能确认公开演示，不能核对完整可运行链和许可边界。 [核对入口](https://github.com/Synria-Robotics/Alicia-D-VLM-Grasp/tree/5350d37268bd43b5800fab29fbfd9b5c93da249d)。
+- [cn-os-mechanical-arm-5-0-python](../../wiki/entities/cn-os-mechanical-arm-5-0-python.md)：固定公开树仅有标题性 README，未见当前节点所称的 Python 入口或接口定义；同厂 C++ SDK 是别的仓库，不能代替。 [核对入口](https://github.com/ti5robot/mechanical_arm_5_0_python/tree/43992b827f85dd59566e192ddfa80af5e94a9d8c)。
+- [cn-os-ros2ti5dualarmmanipulation](../../wiki/entities/cn-os-ros2ti5dualarmmanipulation.md)：固定公开树的顶层 README 仅两行，实查到 arm1 的描述与 MoveIt 启动/控制器配置但未取到整套双臂集成、通信与验证入口。 [核对入口](https://github.com/ti5robot/ROS2Ti5DualArmManipulation/tree/76a5c0dedb71d3f15fa4cd07ac1ba41e19cf4591)。
 - [life-native-interaction](../../wiki/entities/life-native-interaction.md)：公开项目页与仓库仅有展示和站点资产，未见论文、实现、策略或权重；保留 draft。 [核对入口](https://github.com/QihanZhao/LIFe/blob/main/README.md)。
 - [motioncode](../../wiki/entities/motioncode.md)：产品资料覆盖 Move、Mind、Media 与仿真兼容性；既存一手核对未确认运动数据规格、导出契约、数据许可或可运行实现。 [核对入口](https://motioncode.ai/)。
 - [ouscar-ou-autostar](../../wiki/entities/ouscar-ou-autostar.md)：固定的官方预览只公开 Python CLI 包装和 Windows 二进制，核心工作流引擎未公开；预览许可不是源码许可。 [核对入口](https://github.com/Ouscar-ou/AutoStar/tree/3744aca876a9cc7127d259ee2237b4bb0c24d9e7)。

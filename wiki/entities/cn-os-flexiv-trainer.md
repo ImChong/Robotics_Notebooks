@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -10,33 +10,36 @@ related:
 sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/flexiv_trainer.md
-summary: "非夕科技 开源项目 flexiv_trainer（VLA/操作模型）：面向非夕机器人组织数据、训练和Physical AI技能开发流程，把机器人接口接到策略训练与验证。…"
+summary: "提供示范采集、训练任务和状态管理的应用层平台；固定版本使用 FastAPI 和独立训练任务入口。"
 institutions:
   - flexiv
+original:
+  - ../../sources/repos/flexiv_trainer.md
 ---
 
-# flexiv_trainer
+# Flexiv Trainer｜非夕示范采集与训练平台
 
 ## 一句话定义
 
-**flexiv_trainer** 是 [非夕科技](https://github.com/flexivrobotics) 公开的 **VLA/操作模型** 开源项目：面向非夕机器人组织数据、训练和Physical AI技能开发流程，把机器人接口接到策略训练与验证。
+提供示范采集、训练任务和状态管理的应用层平台；固定版本使用 FastAPI 和独立训练任务入口。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| SDK | Software Development Kit | 真机控制与状态读取接口 |
-| RL | Reinforcement Learning | 强化学习训练与策略优化 |
-| VLA | Vision-Language-Action | 视觉–语言–动作统一策略 |
-| Sim2Real | Simulation to Real | 仿真策略迁移真机 |
-| URDF | Unified Robot Description Format | 机器人描述与仿真资产 |
+|---|---|---|
+| API | Application Programming Interface | 主机程序调用接口 |
+| HTTP | Hypertext Transfer Protocol | 客户端到服务端的请求接口 |
+| GPU | Graphics Processing Unit | 训练设备之一 |
 
 ## 为什么重要
 
+HTTP 请求接受并不等于训练已结束，更不代表策略通过部署检验。
+
 - 收录于 [国内具身智能开源全景（76 家 · 424 项）](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md) 的 **第五层** 分组。
-- 与 [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md) 同源策展；本页为 **独立详情节点**，便于从公司清单跳到机制与入口说明。
 
 ## 核心原理
+
+训练路由把请求交给 RuntimeManager.training，提供开始、暂停、恢复、停止与状态接口；训练任务文件另处理训练过程。 注意训练路由仅封装运行管理器，任务可失败、暂停或尚未落地检查点；页面状态不可替代设备端策略验收。
 
 | 字段 | 内容 |
 |------|------|
@@ -46,14 +49,15 @@ institutions:
 
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `flexiv_trainer` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+固定仓库与数据版本，先验证数据和动作约定，再监控训练状态与检查点；部署可独立验收。
+
+固定 [源码快照](https://github.com/flexivrobotics/flexiv_trainer/tree/0588d77804c190f101c6f0ab5dac9268ddcff558) 核对配置和公开接口，再进入仿真或实机验证。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+只检查应用和任务接口，不报告模型训练成功率、外部数据集许可或真机表现。
+
+许可：根目录 Apache-2.0；外部训练数据、模型和二进制不由此一并授权。 本次仅静态核对。
 
 ## 源码运行时序图
 
@@ -112,7 +116,7 @@ sequenceDiagram
 
 - [flexiv_trainer 源码归档](../../sources/repos/flexiv_trainer.md)（<https://github.com/flexivrobotics/flexiv_trainer>）
 
-- 源码核对（2026-11-02）：flexivrobotics/flexiv_trainer@0588d77，读过 README.md、pyproject.toml、src/flexivtrainer/api/app.py、api/routes/teleop.py（节选）、api/routes/training.py（节选）、teleop/service.py（节选）、jobs/train_policy.py（节选）；时序图依据以上文件，未运行代码。
+- 本轮固定源码、核对范围与边界见上方原始归档。
 
 - [国内具身智能开源全景（微信公众号）](../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md)
 

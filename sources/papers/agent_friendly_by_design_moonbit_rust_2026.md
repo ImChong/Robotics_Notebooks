@@ -52,3 +52,11 @@
 - 项目 README：<https://github.com/bobzhang/minisql-moonbit-vs-rust>
 - 结果报告：<https://github.com/bobzhang/minisql-moonbit-vs-rust/blob/main/results/report.md>
 - 原始摘要：<https://gist.github.com/bobzhang/cbbfc96423a23212d24847a485f1a86d>
+
+## 固定原文核对
+
+- **固定原文：** <https://github.com/bobzhang/minisql-moonbit-vs-rust/blob/f5ddc1aad8f77f8ba6959c4fbaeebf5a1c45fd7f/paper/moonbit-agent-friendly.pdf>
+- **核对范围：** 作者仓库的署名占位预印稿，含研究设计、结果、错误类别、讨论与威胁；未实跑代理。
+- **通读：** 已完成
+
+固定稿首页以 489 个 SQLite 一致性测试为总口径、近半隐藏。Rust 和 MoonBit 隐藏通过率分别 96.3% 与 95.6%；每种仅 3 次，不足以推断普遍性能优劣。成本比均值与中位数方向不同（0.94× 与 1.12×）。

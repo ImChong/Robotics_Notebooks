@@ -10,6 +10,7 @@ related:
   - ../methods/generative-world-models.md
   - ../tasks/manipulation.md
   - ../overview/dexterous-wm-humanoid-14-papers-technology-map.md
+original: ../../sources/papers/map-wam_arxiv_2609_11561.md
 sources:
   - ../../sources/papers/map-wam_arxiv_2609_11561.md
   - ../../sources/blogs/wechat_embodied_station_14_papers_dexterous_wm_humanoid_2026-09-11.md
@@ -70,6 +71,8 @@ sequenceDiagram
 
 ## 实验与评测
 
+RMBench 表 1 的九任务平均 83.3%，LingBot-VA 77.1%；Rearrange Blocks 单项却是 66% 对 100%。表 2 选三项任务单独消融，完整模型平均 96.7%，去进度条件 54.0%，不可用作全 RMBench 平均。
+
 | 项 | 文内口径 |
 |----|----------|
 | 要点 | RMBench 83.3%；真机任务 78.0%。 |
@@ -93,6 +96,14 @@ sequenceDiagram
 1. 核心贡献：长任务记忆不必每步塞进执行器——把情景记忆编译成分段计划再按需切换。
 2. 开源结论：**已开源** — 以项目页实际链接为准（入库日 2026-09-11）。
 3. 横向对照见 [14 篇技术地图](../overview/dexterous-wm-humanoid-14-papers-technology-map.md)，避免与同 arXiv 重复造页。
+
+## 工程实践
+
+把历史段记忆交给高层视觉计划，短视野执行器消费当前进度与计划窗口。部署检查按失败段追踪校准漂移，并分别测规划刷新和 executing chunk 的耗时；不要用单一端到端数字混合两端。
+
+## 局限与风险
+
+依赖现有基准提供任务分段结构；非分段示范的自动识别尚未验证。计划—观测对齐用训练外的轻量校准，视觉复杂变化或遮挡可能使进度估计偏移。
 
 ## 关联页面
 

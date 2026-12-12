@@ -6,15 +6,17 @@ tags:
   - tactile
   - manipulation
 status: complete
-updated: 2026-10-31
+updated: 2026-12-12
 arxiv: "2610.26846"
 project: https://tactalent.github.io/
 code: https://github.com/ccyydd/TacTalent
 related:
+  - ../methods/robotic-manipulation-systems.md
   - ../concepts/tactile-sensing.md
   - ../concepts/contact-rich-manipulation.md
   - ../tasks/manipulation.md
   - ../overview/embodied-station-2026-10-31-50-papers-technology-map.md
+original: ../../sources/papers/tactalent_gpt_6_astra_visuo_tactile_arxiv_2610_26846.md
 sources:
   - ../../sources/papers/tactalent_gpt_6_astra_visuo_tactile_arxiv_2610_26846.md
   - ../../sources/repos/tactalent_gpt_6_astra_visuo_tactile.md
@@ -54,23 +56,23 @@ summary: "GPT-6 Astra Visuo-Tactile Policy（arXiv:2610.26846）：TacTalent以�
 
 ## 源码运行时序图
 
-以下为按仓库入口（`ccyydd/TacTalent`）推断的通用运行链路；入库日仅核实仓库可达，未逐文件阅读，具体脚本名以 README 为准。
+固定 [`75441c18`](https://github.com/ccyydd/TacTalent/tree/75441c18c3054b6032c4923f4047b9deaef26694)，静态核对 README、`scripts/evaluate.sh` 与 CLI 分发（评估仓库，不含本地模型权重）；未运行仿真、模型或真机。
 
 ```mermaid
 sequenceDiagram
-  participant U as 用户
-  participant R as ccyydd/TacTalent
-  participant E as 环境 / 数据
-  participant M as 模型 / 策略
-  U->>R: clone + 安装依赖（README）
-  U->>E: 准备基准 / 数据集或真机接口
-  U->>R: 训练或加载预训练权重
-  R->>M: 构建 GPT-6 Astra Visuo-Tactile Policy 模型
-  U->>R: 运行评测脚本
-  R->>E: 重置环境、取观测
-  E-->>M: 观测
-  M-->>E: 动作 / 预测
-  R-->>U: 指标与日志
+participant U as 操作者
+  participant S as scripts/evaluate.sh
+  participant C as tactalent eval
+  participant B as 参考目录与评估配置
+  participant O as 评估输出路径
+  U->>S: 指定基准与评估计划
+  S->>C: 设置 Python 路径并启动评估命令
+  C->>B: 读取采样、输入模态与示范引用
+  alt 只生成执行计划
+    C-->>U: 返回选取的回合，不运行仿真或模型
+  else 执行评估
+    C->>O: 保存成功结果、动作、执行记录与视频
+  end
 ```
 
 ## 实验与评测
@@ -79,6 +81,8 @@ sequenceDiagram
 - **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
 
 ## 与其他工作对比
+
+表 4 完整 API 响应中位数为视觉 15.4 s 与视觉加触觉 14.0 s（P90 46.3 s 与 44.0 s）。只含去重且正输出 token 的有效响应，排除模拟执行，每次响应可发多个动作。
 
 - 横向索引见 [单图重建仿真、VLA 适配评测与跨形态世界模型：具身智能小站 10-31 期 50 篇阅读坐标](../overview/embodied-station-2026-10-31-50-papers-technology-map.md)；同 arXiv 不重复造页。
 
@@ -89,6 +93,14 @@ sequenceDiagram
 1. 开源边界：**已开源** — 仓库可达（git ls-remote）。项目页 HTTP 200。
 2. 核心机制：TacTalent以视觉接口输入触觉RGB图像，用少量示范驱动闭环操作；两套仿真基准显示接触信息价值，采样规模、推理成本与真机验证需一起看。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
+
+## 工程实践
+
+报告费用时按表 3 把缓存输入、重试与工具链时延分列；把动作决策次数从端到端模拟步数中拆开。
+
+## 局限与风险
+
+不同输入阶段的请求构成与服务条件不同，观察到的中位差不证明触觉会降低推理时延；也不是硬件实时伺服的证据。
 
 ## 关联页面
 

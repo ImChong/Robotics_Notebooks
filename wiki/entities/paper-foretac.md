@@ -2,17 +2,19 @@
 type: entity
 tags: [paper, tactile, contact-rich, diffusion-policy, flow-matching, guidance, pi05, visuotactile]
 status: complete
-updated: 2026-10-17
+updated: 2026-12-12
 project_id: foretac
 arxiv: "2610.18118"
 project: https://foretac.github.io/
 related:
+  - ../methods/robotic-manipulation-systems.md
   - ../concepts/tactile-sensing.md
   - ../concepts/contact-rich-manipulation.md
   - ../concepts/visuo-tactile-fusion.md
   - ../methods/diffusion-policy.md
   - ../concepts/flow-matching-embodied-policy.md
   - ./paper-pace-insertion.md
+original: ../../sources/papers/foretac_arxiv_2610_18118.md
 sources:
   - ../../sources/papers/foretac_arxiv_2610_18118.md
   - ../../sources/sites/foretac-project.md
@@ -24,6 +26,10 @@ summary: "ForeTac（arXiv:2610.18118）：冻结的扩散 / flow matching 策略
 **ForeTac 在冻结的扩散或 flow matching 策略上增加一个「表示-预测-评估-引导」环：先编码当前触觉，再预测候选动作序列的未来触觉，用接触质量打分器评估，并把梯度沿预测器回传到采样状态，在动作执行前把它拉向更好的接触结果。**
 
 论文 *ForeTac: Predictive Contact Guidance for Generative Robot Policies*（[arXiv:2610.18118](https://arxiv.org/abs/2610.18118)，[项目页](https://foretac.github.io/)）。
+
+## 一句话定义
+
+先依动作候选预测未来触觉，再以接触质量分数的梯度引导扩散或流匹配采样。
 
 ## 英文缩写速查
 
@@ -82,6 +88,8 @@ flowchart TB
 
 ## 工程实践
 
+离线记录预测窗长度、真实触觉采样频率与接触判据，再分别看最终完成和是否形成预期接触。不要用预测分数代替真机成败。
+
 | 项 | 内容 |
 |----|------|
 | 传感前提 | 需要视触觉传感器的 marker 位移场；预训练语料 5,969 条 episode、约 210 万 marker 帧 |
@@ -111,6 +119,8 @@ flowchart TB
 
 ## 与其他工作对比
 
+表 I 的平均值是四项任务的宏平均；DP 加 ForeTac 的完整任务成功率为 71.3%，接触成功率为 66.3%，DP 对照分别为 36.3% 和 20.0%。同表的流匹配 π₀.₅ 是另一个配方。
+
 | 对照 | 差异读法 |
 |------|----------|
 | [Diffusion Policy](../methods/diffusion-policy.md) | 基座策略；ForeTac 不改其参数，只在采样时引导 |
@@ -120,6 +130,8 @@ flowchart TB
 | RDP（反应式触觉） | 根据当前触觉实时修正；ForeTac 在动作成形阶段预判，CSR 高 17.5 个百分点 |
 
 ## 局限与风险
+
+预测和打分依赖所见的接触行为，论文只在四项任务上测试；预测窗的分数与闭环执行成败不是同一指标。
 
 - **任务专属打分器：** 依赖目标接触与预定义失败模式数据，作者列为当前限制。
 - **延迟：** 重复预测、打分与梯度计算使重规划约翻倍。

@@ -76,3 +76,13 @@
 - 合成数据：[`sources/repos/point2pose-synthetic-data-generator.md`](../repos/point2pose-synthetic-data-generator.md)
 - 项目页：[`sources/sites/point2pose.md`](../sites/point2pose.md)
 - 互链：[Grasp Pose Estimation](../../wiki/methods/grasp-pose-estimation.md)、[Embodied Perception Six Spatial Representations](../../wiki/concepts/embodied-perception-six-spatial-representations.md)、[Manipulation](../../wiki/tasks/manipulation.md)
+
+## 版本化原文复核
+
+- **原文：** <https://arxiv.org/pdf/2604.10415v2>
+- **核对范围：** §3–5、表 1–4、局限与附录。
+- **通读：** 已完成
+
+对照表 4 保持 HO3D 协议不变：移除多假设以后 ADD 从 82.76% 下降到 65.52%，ADD-S 从 95.07% 降到 89.81%；不能把 AUC 当作跟踪成功率。
+
+依赖底层二维点跟踪质量、RGB-D 校准与首帧提示；异常中需要以深度/SDF 和初始点群重新检验遮挡恢复，不承诺未知物体任意运动都可跟。

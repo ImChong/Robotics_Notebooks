@@ -43,3 +43,11 @@
 
 - 论文及其方法/实验：[/wiki/entities/paper-dirtymocap-robust-motion-capture.md](../../wiki/entities/paper-dirtymocap-robust-motion-capture.md)
 - 官方项目页和仓库开放状态：[/sources/sites/dirtymocap.md](../sites/dirtymocap.md)、[/sources/repos/dirtymocap.md](../repos/dirtymocap.md)
+
+## 版本化原文复核
+
+- **原文：** <https://arxiv.org/pdf/2609.19927v1>
+- **核对范围：** §3–6、表 1–4 和真实 SSM 对照。
+- **通读：** 已完成
+
+SSM 表 2 中，两法使用同一 67-marker 坐标，但 MoSh++ 另有对应关系和表面偏移先验：对称 Chamfer 11.3 对 15.3 mm，valid marker-to-mesh 10.0 对 7.5 mm。两类指标排序不同，不能宣传无先验方案全胜。

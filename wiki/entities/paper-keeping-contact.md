@@ -6,7 +6,7 @@ tags:
   - manipulation
   - contact-rich
 status: complete
-updated: 2026-10-28
+updated: 2026-12-12
 arxiv: "2610.36961"
 project: https://keeping-contact.github.io/
 related:
@@ -15,6 +15,7 @@ related:
   - ../concepts/dexterous-kinematics.md
   - ../tasks/bimanual-manipulation.md
   - ../overview/embodied-station-2026-10-28-59-papers-technology-map.md
+original: ../../sources/papers/keeping_contact_arxiv_2610_36961.md
 sources:
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
   - ../../sources/papers/keeping_contact_arxiv_2610_36961.md
@@ -80,6 +81,8 @@ flowchart TD
 
 ## 与其他工作对比
 
+表 II 标称设置、轻重物体及两种质心偏移均 5/5，无余量 0/5；固定余量在标称 5/5，但质心减 10% 时 0/5。违规率以采样点为分母。
+
 - 横向索引见 [潜在动作、免渲染事件仿真与机器人评测：具身智能小站 10-28 期 59 篇阅读坐标](../overview/embodied-station-2026-10-28-59-papers-technology-map.md)；同 arXiv 不重复造页。
 
 ## 结论
@@ -89,6 +92,14 @@ flowchart TD
 1. 开源边界：**项目页未列 GitHub** — 项目页 HTTP 200，未见 GitHub 链接或 coming soon 字样。
 2. 核心机制：用有符号摩擦距离衡量接触力距滑移边界的余量，再依据任务力矩需求自适应调整。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
+
+## 工程实践
+
+测试前分开确认质量、质心、接触法向和摩擦模型；同时记录倾转中双触点保持和力是否越界，不能只看末端位姿到达。
+
+## 局限与风险
+
+每设置五次，固定余量失败试次因提前终止不列某些力统计；已有证据针对双接触倾转，不是一般动态搬运的稳定性保证。
 
 ## 关联页面
 

@@ -26,3 +26,13 @@
 - [paper-g1-slope-adaptive-roofing-locomotion](../../wiki/entities/paper-g1-slope-adaptive-roofing-locomotion.md)
 - [humanoid-locomotion](../../wiki/tasks/humanoid-locomotion.md)
 - [unitree-g1](../../wiki/entities/unitree-g1.md)
+
+## 固定原文核对
+
+- **原文版本：** <https://arxiv.org/pdf/2609.20558v1>（49 页）
+- **核对范围：** 全文 §1–9 与补充材料，尤其坡面重定向、表 1–3、实机案例和限制。
+- **通读：** 已完成
+
+表 2 中 9°/17°/25°混合训练策略各在这三个已覆盖坡度上完成 10/10；只用 17° 训练则在 9° 与 25° 均为 0/10。MPJPE 只按成功轨迹统计。
+
+边界：仅支持对这几个离散坡度及测试配置的判断，不证明连续盲测坡度、屋顶边缘或无人值守施工安全。

@@ -25,6 +25,7 @@ related:
   - ./paper-fast-wam.md
   - ./libero-benchmark.md
   - ../overview/embodied-station-2026-10-13-34-papers-technology-map.md
+original: ../../sources/papers/openwam_composable_arxiv_2610_07922.md
 sources:
   - ../../sources/papers/openwam_composable_arxiv_2610_07922.md
   - ../../sources/sites/openwam-stanford.md
@@ -113,6 +114,8 @@ flowchart LR
 
 ## 实验与评测
 
+真机表 4 的 VTA／Joint 为 92.1%／91.9%（三任务均值）。表 5 是另一问题：替换为目标任务微调后的视频预测器，冻结本地逆动力学时合适的反事实训练比 demo-only 的四任务均值 84.5% 对 21.5%；不能宣传预测器也未做目标适配。
+
 - **LIBERO 四套件（Table 3，3 seeds）：** OpenWAM-VTA 均值 **98.6**（Object 99.4 / Goal 98.4 / Spatial 98.6 / Long 97.8）；Decoupled 98.0；Joint 97.6；ATV 96.8。对照（引用已发表数字）：LingBot-VA 98.5、Motus 97.7、Fast-WAM 97.6、OpenVLA-OFT 97.1、π0.5 96.9、π0 94.1、GR00T-N1 93.9。VTA 与 LingBot-VA 仅差 0.1，属同一量级。
 - **因果适配消融：** LIBERO-Long VTA 68.4% → 97.8%。
 - **真机双臂（Table 4）：** Toast Bread / 2×2 魔方还原末层 / Sort Cups，VTA 92.0/90.0/94.4（均值 92.1），Joint 90.0/94.0/91.7（均值 91.9）；ATV 与 Decoupled 未报告真机。
@@ -183,6 +186,14 @@ sequenceDiagram
 - **开源状态：** 代码与视频权重已公开；策略/IDM 检查点、LIBERO-Long-CF 数据与真机示教数据截至 2026-10-12 未见下载入口。
 - **证据边界：** 因果预训练与因果适配的贡献未分离；真机仅三个任务。
 - **Alpha 阶段软件 + AGPL：** 接口可能变动，许可有传染性。
+
+### 工程复核要点
+
+将反事实分支的数据标记为动作、状态、未来图像的配对转移；对替换部件分组测视频质量和动作结果身份（表 7 的 K=2 与 K=16），并以闭环控制验证而非只看视觉。
+
+### 结果适用边界
+
+可组合性基于特定共享表示、视觉预测器适配和源任务覆盖，任务替换并不是任意模型/机械臂即插即用。混合预训练效应不能由一次骨干比较归给单独因素。
 
 ## 关联页面
 

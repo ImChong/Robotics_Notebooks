@@ -26,3 +26,12 @@
 
 - [paper-worldfailbench](../../wiki/entities/paper-worldfailbench.md)
 - [潜在动作、免渲染事件仿真与机器人评测：具身智能小站 10-28 期 59 篇阅读坐标](../../wiki/overview/embodied-station-2026-10-28-59-papers-technology-map.md)
+
+## 固定原文复核 · 2026-12-12
+
+- **原文：** <https://arxiv.org/html/2610.33565v1>
+- **核对范围：** HTML v1 全文，故障原因/阶段/边界协议、表 2–多任务表格、判定附录。
+- **通读：** 已完成
+
+- **结果边界：** 表 3 中五策略等权的 Ref–Ref 类型频率误差为 0.061，A2World 为 0.211；Ref–Ref 由参考重复评估产生，不是另一生成模型。
+- **复核注意：** 总体失败率接近并不代表具体失败原因或临界位姿正确；评价不是实机风险保证。

@@ -26,3 +26,13 @@
 **对 wiki 的映射**
 
 - [paper-linkage-driven-humanoid-dexterous-hand](../../wiki/entities/paper-linkage-driven-humanoid-dexterous-hand.md)
+
+## 作者全文核对
+
+- **固定全文：** <https://arxiv.org/pdf/2610.36789v1>
+- **核对范围：** 40 页作者全文；方法、实验协议、结果与适用边界，表格或补充细节见下。
+- **通读：** 已完成
+
+手能复现 33 类抓型；抓力球测的是带防滑止挡的五指压缩峰值，另有特定哑铃手柄 40 kg 的负载展示，两者不是可互换的指标。
+
+40 kg 是特定物体和抓型的演示，不是所有动作的额定动态负载。任务回放也不等于自主识别、规划和操控均已验证。

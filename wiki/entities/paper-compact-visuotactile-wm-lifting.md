@@ -2,12 +2,13 @@
 type: entity
 tags: [paper, world-model, visuotactile, manipulation, rice]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 arxiv: "2609.09597"
 related:
   - ../tasks/manipulation.md
   - ../methods/generative-world-models.md
   - ./paper-wm-craftnet.md
+original: ../../sources/papers/compact_visuotactile_wm_lifting_arxiv_2609_09597.md
 sources:
   - ../../sources/papers/compact_visuotactile_wm_lifting_arxiv_2609_09597.md
 summary: "Compact Visuotactile WM（arXiv:2609.09597）：~650k param action-conditioned visuotactile WM; compares WM/BC/IQL/force feedback; better WM prediction != better policy；截至入库日未见官方代码。"
@@ -61,6 +62,8 @@ flowchart LR
 
 ## 工程实践
 
+复现实验应锁定环境与种子、只配对同一轨迹；预测评估检验端点力及区间峰值，不能用输出控制器的均值覆盖未执行或落下的试次。
+
 | 项 | 说明 |
 |----|------|
 | 开源状态 | 未见官方仓库；以 arXiv 为准 |
@@ -83,12 +86,16 @@ flowchart LR
 
 ## 与其他工作对比
 
+v2 表 I 每域是相同 30 个环境，Model 与 Model+guard 的联合成功率相同；ID 93.3% 高于 Reactive 73.3%，而 Combined OOD 53.3% 低于 Reactive 70.0%。联合成功、严格举升与力超限分列。
+
 | 对照 | 差异读法 |
 |------|----------|
 | 大模型 WM | 部署重 |
 | 纯 BC | 缺力约束易失败 |
 
 ## 局限与风险
+
+力预报校准是在固定回合上做，策略和分布迁移下覆盖率只是经验观测；较好比较只在该模拟协议成立。
 
 任务限于 lifting；泛化到新物体形状待验。
 

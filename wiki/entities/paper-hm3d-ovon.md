@@ -7,15 +7,19 @@ tags:
   - open-vocabulary
   - benchmark
 status: complete
-updated: 2026-09-23
+updated: 2026-12-12
 arxiv: "2409.14296"
 related:
+  - ../tasks/zero-shot-object-navigation.md
+  - ../tasks/vision-language-navigation.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
   - ./light-origins.md
   - ../overview/lightorigins-3blogs-technology-map.md
   - ./paper-lightnav-0.md
   - ./light-react.md
   - ./paper-light-loco-parkour.md
+original:
+  - ../../sources/papers/hm3d_ovon_2024.md
 sources:
   - ../../sources/papers/hm3d_ovon_2024.md
   - ../../sources/blogs/lightorigins_lightnav_0_2026-09-01.md
@@ -24,7 +28,7 @@ summary: "HM3D-OVON：HM3D 上开放词汇目标导航设定；LightNav-0 十项
 
 # HM3D-OVON
 
-**HM3D-OVON**（Open-Vocabulary Object Goal Navigation with Embodied Foundation Models）在 [Light Origins · LightNav-0：以规模化 Real2Sim2Real 实现零样本通用导航](https://www.lightorigins.com/blog/lightnav-0) 中被引用。
+**HM3D-OVON**（A Dataset and Benchmark for Open-Vocabulary Object Goal Navigation）在 [Light Origins · LightNav-0：以规模化 Real2Sim2Real 实现零样本通用导航](https://www.lightorigins.com/blog/lightnav-0) 中被引用。
 
 ## 一句话定义
 
@@ -123,6 +127,14 @@ flowchart TB
 
 - [策略优化](../methods/policy-optimization.md)：了解策略训练目标。
 - [PPO](../methods/ppo.md)：用于理解策略更新的背景。
+
+## 工程实践
+
+拆分 VAL SEEN、VAL SEEN SYNONYMS、VAL UNSEEN 且保持房间划分和停止规则；在同一划分内同时记录 SR 与 SPL，不把类别、语言和环境换成同一项变量。
+
+## 局限与风险
+
+表 III 的 DAgRL+OD 在全新类别集为 37.1% SR / 19.9% SPL，已见类别 SR 最高反而是 DAgRL 的 41.3%。这些是 Habitat 上的模拟导航结果，不是多机器人或真机数据。
 
 ## 参考来源
 

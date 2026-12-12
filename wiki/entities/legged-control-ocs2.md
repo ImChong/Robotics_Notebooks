@@ -10,7 +10,7 @@ tags:
   - ocs2
   - ros
 status: complete
-updated: 2026-11-01
+updated: 2026-12-12
 code: https://github.com/qiayuanl/legged_control
 related:
   - ../entities/ocs2.md
@@ -18,6 +18,9 @@ related:
   - ../concepts/whole-body-control.md
   - ../tasks/locomotion.md
   - ../overview/quadruped-open-source-projects-technology-map.md
+  - ../methods/centroidal-nmpc-wbc-stack.md
+original:
+  - ../../sources/repos/legged_control_ocs2.md
 sources:
   - ../../sources/repos/legged_control_ocs2.md
   - ../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md
@@ -59,6 +62,10 @@ summary: "legged_control 是基于 OCS2 与 ros-control 的足式机器人 NMPC 
 - **文章：** 文章称其在 Gazebo 中运行，包含 EKF/互补滤波状态估计、基于 SRBD 的 MPC、WBC 执行器与步态调度器；要求 ROS1 Noetic / Ubuntu 20.04。
 - **README / 核查：** README 标题引用为「NMPC, WBC, state estimation, and sim2real framework for legged robots based on OCS2 and ros-controls」；顶部声明**软件已不再维护**，作者转向全新框架，并推荐带感知的 legged_perceptive。
 - **差异与保留：** 文章未提「不再维护」；SRBD / SQP 等细节来自文章，未在 README 中逐项核对。
+
+## 核心原理
+
+状态估计给出浮基与关节状态，OCS2 后台滚动求解质心轨迹与接触输入。控制循环读取可用 policy，WBC 将其分解为关节参考，因此 MPC 和 WBC 不是同频的两个串行求解器。
 
 ## 源码运行时序图
 
@@ -112,9 +119,21 @@ sequenceDiagram
 - [locomotion](../tasks/locomotion.md)
 - [quadruped-open-source-projects-technology-map](../overview/quadruped-open-source-projects-technology-map.md)
 
+## 局限与风险
+
+README 的示例模型和 ROS 1 软件环境不是任意四足即插即用；模型、关节映射、接触估计与时序需独立比对。
+
+## 工程实践
+
+**固定版本核对。** [a7f381c0](https://github.com/qiayuanl/legged_control/tree/a7f381c0367e98e31c01336e678eef47e304d40d)：LeggedController::update 先更新状态估计，再更新／评价收到的 MPC policy，随后由 WeightedWbc 计算关节任务结果并写混合关节接口。源码的停止检查是项目内部保护，不是安全认证。
+
 ## 参考来源
 
 - [legged_control_ocs2.md](../../sources/repos/legged_control_ocs2.md)
 - [wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md](../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md)
 - [原文（微信公众号）](https://mp.weixin.qq.com/s/pRGoPm41qYCNyHPWR6Dl6A)
 - 源码核对（2026-11-02）：qiayuanl/legged_control@a7f381c，读过 README.md（Quick Start 段）、legged_controllers/launch/load_controller.launch、legged_controllers/config/controllers.yaml、legged_controllers/src/LeggedController.cpp（init/starting/update/updateStateEstimation/setupMrt/setupStateEstimate 段）、legged_examples/legged_unitree/legged_unitree_description/launch/empty_world.launch、legged_examples/legged_unitree/legged_unitree_description/urdf/common/gazebo.xacro（plugin 段）、legged_gazebo/src/LeggedHWSim.cpp（initSim 段及函数清单）、legged_gazebo/legged_hw_sim_plugins.xml、legged_gazebo/config/default.yaml；时序图依据以上文件，未运行代码。
+
+## 继续阅读
+
+- [官方 README](https://github.com/qiayuanl/legged_control)（Framework、NMPC 与 WBC）
