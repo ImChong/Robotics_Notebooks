@@ -8,6 +8,7 @@ arxiv: "2610.02715"
 venue: "arXiv 2026"
 summary: "Ego2World 将 HD-EPIC 烹饪标注编译成局部可观测的符号执行环境，以冻结任务条件分开量化目标达成、动作有效性与探索成本。"
 related:
+  - ../queries/embodied-eval-benchmark-selection-loop.md
   - ./awesome-egocentric-vision.md
   - ../overview/sun-awesome-ego-technology-map.md
   - ../methods/vla.md
@@ -85,6 +86,8 @@ HD-EPIC 提供真实静态记录；Ego2World 让新动作改变内部状态，�
 - [当前全文](https://arxiv.org/html/2610.02715v1) · [作者项目](https://sj-li.com/projects/ego2world/index.html)
 
 ## 关联页面与参考来源
+
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：可对照认知与规划层的评测，分别记录符号环境中的目标完成、动作有效性与探索成本，不替代机器人策略的物理执行评测。
 
 - [论文正文与项目页核对](../../sources/papers/ego2world-arxiv-2610-02715-v1-audit.md)
 - [Awesome Egocentric Vision](./awesome-egocentric-vision.md) 历史清单第 073 项
