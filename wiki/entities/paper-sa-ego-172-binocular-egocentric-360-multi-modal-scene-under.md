@@ -8,6 +8,7 @@ venue: "ICCV 2025 Workshop & Challenge"
 code: https://github.com/x360dataset/x360dataset-kit
 summary: "BinEgo-360 是 ICCV 2025 工作坊暨竞赛，基于 360+x 多模态视频数据，分别评测整段场景分类与时序动作定位。"
 related:
+  - ../queries/embodied-eval-benchmark-selection-loop.md
   - ./awesome-egocentric-vision.md
   - ../overview/sun-awesome-ego-technology-map.md
   - ../methods/robot-visual-perception.md
@@ -102,6 +103,8 @@ sequenceDiagram
 - [CVPR 2024 数据底座论文](https://openaccess.thecvf.com/content/CVPR2024/html/Chen_360x_A_Panoptic_Multi-modal_Scene_Understanding_Dataset_CVPR_2024_paper.html)
 
 ## 关联页面与参考来源
+
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：可对照认知层的感知评测。隐藏集上的场景分类与动作时序定位是离线理解任务，不是闭环控制成功率。
 
 - [官方挑战赛规则、结果及技术核对](../../sources/sites/binego-360-challenge-official-audit.md)
 - [Awesome Egocentric Vision](./awesome-egocentric-vision.md) 清单第 172 项

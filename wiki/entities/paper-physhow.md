@@ -8,6 +8,7 @@ project: https://physhow.github.io/
 arxiv: "2612.17324"
 original: ../../sources/papers/physhow-arxiv-2612-17324.md
 related:
+  - ../queries/embodied-eval-benchmark-selection-loop.md
   - ../methods/robot-simulation-scene-generation.md
   - ../methods/imitation-learning.md
   - ../methods/sim2real-transfer-workflow.md
@@ -74,6 +75,8 @@ GenSim2 的检索／资产方案由已有资源限制，PhysHow 从未覆盖的�
 这项工作展示了操作教程可以转成策略实际经历的失败、恢复和示范；更值得关注的是如何验证环境，而非只统计生成数量。
 
 ## 关联页面
+
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：用于对照策略任务成功率和仿真到真机两层。环境有效性、抽样仿真成功率与少量真机试验各有不同分母。
 
 - [仿真场景生成](../methods/robot-simulation-scene-generation.md)
 - [模仿学习](../methods/imitation-learning.md)
