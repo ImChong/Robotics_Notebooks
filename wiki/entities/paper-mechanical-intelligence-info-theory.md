@@ -6,7 +6,7 @@ tags:
   - actuator
   - information-theory
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
 arxiv: "2609.19588"
 related:
   - ../methods/reinforcement-learning.md
@@ -14,9 +14,11 @@ related:
   - ../concepts/humanoid-knee-harmonic-drive-limits.md
   - ../queries/actuator-drive-chain-selection-loop.md
 sources:
+  - ../../sources/papers/health-next500-398-mechanical-intelligence-info-theory.md
   - ../../sources/papers/mechanical-intelligence-info-theory_arxiv_2609_19588.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md
 summary: "机械智能信息论（arXiv:2609.19588）：把身体动力学视为计算与通信信道；信息论指标量化机械模态与坐标间信息处理；比较 SEA vs 低减速比本体感知执行器及 RL 四足复杂地形。"
+original: ../../sources/papers/health-next500-398-mechanical-intelligence-info-theory.md
 ---
 
 # 机械智能信息论（arXiv:2609.19588）
@@ -95,6 +97,20 @@ flowchart TD
 2. 指标须连同实验条件解读（仿真/真机、平台、成功阈值）。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 工程实践
+
+看机械传动的信息量时，应一起看任务或扰动定义、辨识误差及不可分辨标志。
+
+## 局限与风险
+
+不同状态维度和度量不会给出同一排序，作者将结果定位为初步研究，不给出通用硬件结论。
+
+## 一手资料复核
+
+表 I 比较六种 Go2 腿部传动变型；刚性与两种高转子惯量 SEA 的力信息分别呈可分辨与未分辨差异。
+
+不同状态维度和度量不会给出同一排序，作者将结果定位为初步研究，不给出通用硬件结论。
+
 ## 关联页面
 
 - [reinforcement-learning](../methods/reinforcement-learning.md)
@@ -103,6 +119,8 @@ flowchart TD
 - [actuator-drive-chain-selection-loop](../queries/actuator-drive-chain-selection-loop.md) — 本文的 SEA vs 低减速比本体感知执行器对照，属该闭环第 ③ 层「执行器建模与摩擦辨识」的选型输入
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-398-mechanical-intelligence-info-theory.md)
 
 - [mechanical-intelligence-info-theory_arxiv_2609_19588.md](../../sources/papers/mechanical-intelligence-info-theory_arxiv_2609_19588.md)
 - [wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md)

@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, quadruped, uav, localization, apriltag, active-perception, boston-dynamics-spot, crazyflie, heterogeneous-robots, itu-copenhagen, novo-nordisk]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2610.06215"
 project_id: quadruped-uav-localization-active-tracking
 related:
@@ -13,7 +13,9 @@ related:
   - ./crazyflie-firmware.md
   - ../concepts/state-estimation.md
   - ./paper-spot-rl-distributional-sim2real.md
+original: ../../sources/papers/last500-20261212-504.md
 sources:
+  - ../../sources/papers/last500-20261212-504.md
   - ../../sources/papers/quadruped_uav_localization_arxiv_2610_06215.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
 summary: "arXiv:2610.06215：哥本哈根信息技术大学等让带 7 自由度臂的 Spot 用臂端相机检测 Crazyflie 上的 AprilTag，把外部位姿喂给只带 IMU 的微型无人机；静止对齐后位置中位误差 12–16 mm，主动跟踪把飞行轨迹误差从 11.0 cm 降到 6.9 cm，代码未发布。"
@@ -124,6 +126,8 @@ flowchart LR
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-504.md)
+
 - [论文归档](../../sources/papers/quadruped_uav_localization_arxiv_2610_06215.md)
 - [人形/四足周报来源](../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md)
 - [arXiv:2610.06215](https://arxiv.org/abs/2610.06215)
@@ -133,3 +137,19 @@ flowchart LR
 - [arXiv HTML 全文](https://arxiv.org/html/2610.06215v1)
 - [Crazyswarm2 文档](https://imrclab.github.io/crazyswarm2/)
 - [spot_ros2](https://github.com/bdaiinstitute/spot_ros2)
+
+
+## 核心原理
+
+论文在限制段明确定位结果以四足机器人地图为参考系，主要验证范围是近距离与较慢飞行。
+
+
+## 原文边界核对
+
+论文在限制段明确定位结果以四足机器人地图为参考系，主要验证范围是近距离与较慢飞行。
+
+遮挡是作者报告的主要限制；结果不是全球定位或开放环境常态巡检证明。
+
+## 工程实践
+
+遮挡是作者报告的主要限制；结果不是全球定位或开放环境常态巡检证明。

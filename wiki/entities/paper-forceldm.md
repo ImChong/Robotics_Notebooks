@@ -21,6 +21,8 @@ sources:
   - ../../sources/sites/forceldm.md
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
 summary: "ForceLDM（arXiv:2611.03294）：训练时利用未来力矩和光流构建教师，再将接触动力学表征蒸馏给当前观测策略；在五类真机接触任务中检查新物体、扰动及噪声课程的作用。"
+original:
+  - ../../sources/papers/last500-20261212-rank-298.md
 ---
 
 # ForceLDM（arXiv:2611.03294）
@@ -36,6 +38,14 @@ summary: "ForceLDM（arXiv:2611.03294）：训练时利用未来力矩和光流�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | ForceLDM | ForceLDM: A Force-aware Latent Dynamics Model for Contact-Rich Manipulation | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+实测只覆盖指定接触任务，需另查传感精度、误检和扭矩边界。
+
+## 局限与风险
+
+实测只覆盖指定接触任务，需另查传感精度、误检和扭矩边界。
 
 ## 为什么重要
 
@@ -110,3 +120,12 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2611.03294)
 - [项目页](https://tpy001.github.io/ForceLDM/)
 - [https://github.com/tpy001/ForceLDM-code](https://github.com/tpy001/ForceLDM-code)
+
+
+## 一手证据核对：表 1–2 与遮挡/新物体
+
+ForceLDM 在分布内任务均值 87.1%，与遮挡条件和分布外设置分别评价；用力条件的结果不能与视觉单条件混作同口径。
+
+实测只覆盖指定接触任务，需另查传感精度、误检和扭矩边界。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-298.md)。

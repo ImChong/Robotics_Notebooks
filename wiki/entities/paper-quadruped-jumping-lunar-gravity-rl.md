@@ -5,14 +5,16 @@ tags:
   - quadruped
   - locomotion
 status: complete
-updated: 2026-10-26
+updated: 2026-12-12
 arxiv: "2610.29586"
 project_id: quadruped-jumping-lunar-gravity-rl
 related:
   - ../overview/senlanke-weekly-2026-10-19-23-humanoid-quadruped-technology-map.md
   - ../tasks/locomotion.md
   - ../methods/reinforcement-learning.md
+original: ../../sources/papers/last500-20261212-502.md
 sources:
+  - ../../sources/papers/last500-20261212-502.md
   - ../../sources/papers/quadruped-jumping-lunar-gravity-rl_arxiv_2610_29586.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md
 summary: "月球重力跳跃：面向月球重力四足跳跃的端到端强化学习（arXiv:2610.29586）：通过多阶段训练得到单一端到端定点跳跃策略；分析控制冻结等极端故障，并在重力卸载硬件实验中验证垂直跳跃及力矩、功率可行性。"
@@ -106,6 +108,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-502.md)
+
 - [quadruped-jumping-lunar-gravity-rl_arxiv_2610_29586.md](../../sources/papers/quadruped-jumping-lunar-gravity-rl_arxiv_2610_29586.md)
 - [wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md)
 - [arXiv:2610.29586](https://arxiv.org/abs/2610.29586)
@@ -114,3 +118,19 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.29586)
+
+
+## 原文边界核对
+
+图 3 在仿真中用 1 万条指令覆盖规定的跳跃工作空间，并按平面与坡面分开；表 IV 是不同冻结时长的失效试验。
+
+仿真落点与容错并非月面机器人实测，工作空间是作者在该训练设置下的选择。
+
+## 工程实践
+
+仿真落点与容错并非月面机器人实测，工作空间是作者在该训练设置下的选择。
+
+
+## 局限与风险
+
+仿真落点与容错并非月面机器人实测，工作空间是作者在该训练设置下的选择。

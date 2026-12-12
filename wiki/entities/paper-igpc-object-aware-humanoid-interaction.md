@@ -17,6 +17,8 @@ sources:
   - ../../sources/papers/igpc_arxiv_2610_08120.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
 summary: "iGPC（arXiv:2610.08120）：MBZUAI/MIT/Minerva Humanoids 在冻结的 GPC 运动先验上加物体感知交互专家与深度+LiDAR Student；栏杆够取专家触顶 99.32%（GPC 无交互 31.30%），受 2.5–3.0 m/s 推力摔倒率 22.66% 对 40.43%；真机仅定性，未发现公开代码。"
+original:
+  - ../../sources/papers/last500-20261212-rank-350.md
 ---
 
 # iGPC：面向物体感知人形交互的生成式动作先验
@@ -146,3 +148,12 @@ flowchart LR
 
 - [arXiv HTML 全文](https://arxiv.org/html/2610.08120v1)
 - [BONES-SEED 数据集](https://bones.studio/datasets/seed)
+
+
+## 一手证据核对：表 II–IV 与物体条件
+
+生成运动先验加入物体状态，使同一人形控制可用于不同交互；表 IV(b) 给特定实验均值和离散度。
+
+单一目标物体的位置正确不说明手部接触与整体任务都完成；实机泛化需单独覆盖物体差异。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-350.md)。

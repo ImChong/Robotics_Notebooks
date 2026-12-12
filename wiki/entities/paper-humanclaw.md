@@ -31,6 +31,8 @@ sources:
   - ../../sources/sites/human-claw-github-io.md
   - ../../sources/repos/humanclaw.md
 summary: "HumanCLAW（arXiv:2607.27180，Meta 等）：解耦 VLM 原子全身技能决策与 DiT 运动 + Half-Physics 执行，在 1,218 条 HSSD egocentric find–navigate–interact 回合评测 action intelligence；九 VLM 最高 InteractSR 16.8%，瓶颈在 embodied self-awareness。"
+original:
+  - ../../sources/papers/last500-20261212-rank-344.md
 ---
 
 # HumanCLAW：VLM 能否通过身体行动？
@@ -230,3 +232,12 @@ Progressive **find → navigate → interact**：
 - [HumanCLAW 项目页](https://human-claw.github.io/)
 - [HumanCLAW GitHub](https://github.com/Human-CLAW/HumanCLAW)
 - [Hugging Face Dataset: HumanCLAW-HSSD](https://huggingface.co/datasets/HumanCLAW/HumanCLAW-HSSD)
+
+
+## 一手证据核对：表 1–4 与可见/确认协议
+
+HumanClawBench 表 1 的技能实现比和表 2 的客观目标可见阈值不是同一指标，表 4 专门区分客观与模型确认。
+
+看到目标、认出目标和最终导航成功需分开记；不把模型自评当客观物理完成。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-344.md)。

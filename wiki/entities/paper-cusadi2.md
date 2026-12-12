@@ -7,7 +7,7 @@ tags:
   - gpu
   - planning
 status: complete
-updated: 2026-11-01
+updated: 2026-12-12
 arxiv: "2610.25476"
 code: https://github.com/johnviljoen/cusadi2
 related:
@@ -15,7 +15,10 @@ related:
   - ../tasks/locomotion.md
   - ../concepts/sim2real.md
   - ../overview/embodied-station-2026-11-01-56-papers-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-211.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-211.md
   - ../../sources/papers/cusadi2_arxiv_2610_25476.md
   - ../../sources/repos/cusadi2.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
@@ -89,6 +92,20 @@ sequenceDiagram
 2. 核心机制：CusADi2在批次内部继续并行计算运动学及其导数，面向在线规划的低延迟需求；覆盖多种机器人和控制示例，优势随批量大小与计算图结构变化。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+测试应记录每批构型数、精度、拷贝与内核时间，而不是只保留最佳加速比。
+
+## 局限与风险
+
+函数级 GPU 时间不能代表整个控制循环，也不能套到任意显卡或导数规模。
+
+### 原文核对：证据与适用边界
+
+§V 将运动学、雅可比与 Hessian 子任务分开基准，展示的机器人跨度含 FR3、Go2、Shadow Hand、G1。
+
+函数级 GPU 时间不能代表整个控制循环，也不能套到任意显卡或导数规模。
+
 ## 关联页面
 
 - [manipulation](../tasks/manipulation.md)
@@ -97,6 +114,8 @@ sequenceDiagram
 - [embodied-station-2026-11-01-56-papers-technology-map](../overview/embodied-station-2026-11-01-56-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-211.md)
 
 - [cusadi2_arxiv_2610_25476.md](../../sources/papers/cusadi2_arxiv_2610_25476.md)
 - [wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md](../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md)

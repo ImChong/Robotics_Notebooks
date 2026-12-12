@@ -17,6 +17,8 @@ sources:
   - ../../sources/papers/forca_arxiv_2610_31841.md
   - ../../sources/sites/forca.md
 summary: "FORCA 生成能利用腕部力反馈的机器人程序，并通过真机执行记录迭代修正接触控制。"
+original:
+  - ../../sources/papers/last500-20261212-rank-296.md
 ---
 
 # FORCA：面向接触操作的力感知编程智能体
@@ -33,6 +35,26 @@ FORCA 根据语言、视觉和腕部力/力矩信息生成机器人程序，利�
 | RGB-D | Red Green Blue and Depth | 彩色与深度视觉 |
 | RTDE | Real-Time Data Exchange | 实验中读取机器人状态并发送控制的接口 |
 | VLM | Vision-Language Model | 视觉语言模型 |
+
+## 为什么重要
+
+论文在触觉闭环任务验证代码代理，表 IV 单列 15 个视觉依赖对照任务的迭代次数与复杂性，不把代码生成成功等同于动作执行。
+
+## 核心原理
+
+论文在触觉闭环任务验证代码代理，表 IV 单列 15 个视觉依赖对照任务的迭代次数与复杂性，不把代码生成成功等同于动作执行。
+
+## 工程实践
+
+比较需固定真实接触感知、动作原语、失败重试预算以及判定工况。
+
+## 局限与风险
+
+比较需固定真实接触感知、动作原语、失败重试预算以及判定工况。
+
+## 推荐继续阅读
+
+[固定版本原文](https://arxiv.org/pdf/2610.31841v1)
 
 ## 核心信息
 
@@ -103,3 +125,12 @@ flowchart TD
 - [项目页归档](../../sources/sites/forca.md)
 - [论文全文 PDF](https://tanoom.github.io/forca/static/pdfs/FORCA.pdf)
 - [官方项目页](https://tanoom.github.io/forca/)
+
+
+## 一手证据核对：表 III–IV 与触觉纠错协议
+
+论文在触觉闭环任务验证代码代理，表 IV 单列 15 个视觉依赖对照任务的迭代次数与复杂性，不把代码生成成功等同于动作执行。
+
+比较需固定真实接触感知、动作原语、失败重试预算以及判定工况。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-296.md)。

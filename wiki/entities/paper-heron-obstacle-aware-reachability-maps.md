@@ -20,6 +20,8 @@ sources:
   - ../../sources/repos/heron_obstacle_aware_reachability_maps.md
   - ../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md
 summary: "HERON（arXiv:2610.38233）：HERON 用三维网络预测含障碍的可达性地图，并在嵌入式硬件上量化部署。"
+original:
+  - ../../sources/papers/last500-20261212-rank-338.md
 ---
 
 # HERON（arXiv:2610.38233）
@@ -35,6 +37,14 @@ summary: "HERON（arXiv:2610.38233）：HERON 用三维网络预测含障碍的�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | HERON | HERON: Real-Time Obstacle-Aware Reachability Maps for Mobile Manipulators | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+不要把模型前向时延当安全反应时；复测需计入地图融合、轨迹生成和执行队列。
+
+## 局限与风险
+
+不要把模型前向时延当安全反应时；复测需计入地图融合、轨迹生成和执行队列。
 
 ## 为什么重要
 
@@ -107,3 +117,12 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.38233)
 - [https://github.com/Lab-CORO/Heron](https://github.com/Lab-CORO/Heron)
+
+
+## 一手证据核对：表 1–2 与在线速度
+
+作者区分神经网络推理时间和整个系统处理速率；表 2 中从约 872.2 ms 至 115.0 ms 指指定网络推理配置。
+
+不要把模型前向时延当安全反应时；复测需计入地图融合、轨迹生成和执行队列。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-338.md)。

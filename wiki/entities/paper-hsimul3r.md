@@ -18,6 +18,8 @@ sources:
   - ../../sources/papers/hsimul3r_arxiv_2603_15612.md
   - ../../sources/sites/hsimul3r-github-io.md
   - ../../sources/repos/hsimul3r.md
+original:
+  - ../../sources/papers/last500-20261212-rank-341.md
 ---
 
 # HSImul3R：物理在环的 simulation-ready 人–场景交互重建
@@ -149,3 +151,12 @@ flowchart TB
 - [HSImul3R 项目页](https://yukangcao.github.io/HSImul3R/) — Pipeline 动画与人形迁移演示
 - [arXiv:2603.15612](https://arxiv.org/abs/2603.15612) — 完整方法与 HSIBench 细节
 - [PhysHSI（真机 HSI 控制）](./paper-amp-survey-15-physhsi.md) — 重建资产之后的控制侧对照
+
+
+## 一手证据核对：表 1–3 与多视角重建
+
+人体–场景交互重建、单图生成三维、以及输入视角数量变化分三表，物理过程约束是为了降低几何与接触不一致。
+
+模拟就绪的资产不代表真实人–机物理状态准确；对新场景需单独检查接触与遮挡。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-341.md)。

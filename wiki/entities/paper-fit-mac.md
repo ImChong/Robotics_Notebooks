@@ -20,6 +20,8 @@ sources:
   - ../../sources/sites/fit-mac.md
   - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
 summary: "FIT-MAC（arXiv:2610.28109）：FIT-MAC在冻结VLA外增加规划、定位、核验与纠错层，按失败类型介入；LIBERO-PRO仿真验证扰动恢复，额外干预开销仍待压低。"
+original:
+  - ../../sources/papers/last500-20261212-rank-282.md
 ---
 
 # FIT-MAC（arXiv:2610.28109）
@@ -36,6 +38,14 @@ summary: "FIT-MAC（arXiv:2610.28109）：FIT-MAC在冻结VLA外增加规划、�
 |------|----------|----------|
 | FIT-MAC | FIT-MAC: A Closed-Loop Multi-Agent Framework for Robust Vision-Language-Action Models | 本文方法 / 基准的简称 |
 | VLA | Vision-Language-Action | 视觉–语言–动作策略 |
+
+## 工程实践
+
+较少干预与任务成功可能不一致；应固定动作骨干和扰动范围，同时记录漏报与恢复开销。
+
+## 局限与风险
+
+较少干预与任务成功可能不一致；应固定动作骨干和扰动范围，同时记录漏报与恢复开销。
 
 ## 为什么重要
 
@@ -110,3 +120,12 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.28109)
 - [项目页](https://fitmac-research.pages.dev/)
+
+
+## 一手证据核对：表 1–4 与干预实验
+
+FIT-MAC 的 LIBERO-PRO 对比、面对扰动的运行干预恢复，以及更换组成模块分别报告。
+
+较少干预与任务成功可能不一致；应固定动作骨干和扰动范围，同时记录漏报与恢复开销。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-282.md)。

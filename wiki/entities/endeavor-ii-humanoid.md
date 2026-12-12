@@ -8,13 +8,16 @@ tags:
   - robo-one
   - esp32
 status: complete
-updated: 2026-11-02
+updated: 2026-12-12
 code: https://github.com/ProtoDane/EndeavorHumanoid
 related:
   - ../entities/humanoid-robot.md
   - ../entities/open-source-humanoid-hardware.md
   - ../overview/open-source-buildable-humanoids-19-technology-map.md
+original:
+  - ../../sources/repos/rank500-20261212-597.md
 sources:
+  - ../../sources/repos/rank500-20261212-597.md
   - ../../sources/repos/endeavor_ii_humanoid.md
   - ../../sources/blogs/wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md
 summary: "Endeavor II 是 ProtoDane 的 50 cm、4 kg 小型 3D 打印人形，受日本 ROBO-ONE 赛事启发，可做敏捷动作、格斗序列与舞蹈，仓库含 STEP、STL 与代码。"
@@ -98,7 +101,25 @@ sequenceDiagram
 - [Humanoid Locomotion (人形机器人移动)](../tasks/humanoid-locomotion.md)：对应作为 50 cm 级开源双足硬件平台开展步行、敏捷动作与格斗平衡序列实验的任务载体。
 - [Parametric CAD Workflow · 参数化 CAD 建模流程](../methods/parametric-cad-workflow.md)：对应仓库公开提供用于 3D 打印制造、整机组装与结构定制的 STEP/STL 机械模型与结构迭代流程。
 
+## 核心原理
+
+Endeavor II 区分机械装配与控制固件配置，README 中电脑端遥控的 ESPNOW 支持仍列待办。
+
+## 工程实践
+
+先固定公开版本与作者评测输入，再分别记录输出、运行环境和不满足的条件；本页只核对静态资料。
+
+## 局限与风险
+
+CAD、BOM 与固件可查不代表文章价格或闭环步行、载荷、可靠性已验证。
+
+## 推荐继续阅读
+
+- [固定版本作者原文](<https://github.com/ProtoDane/EndeavorHumanoid/blob/505f148/README.md>)
+
 ## 参考来源
+
+- [固定版本原文核对](../../sources/repos/rank500-20261212-597.md)
 
 - [endeavor_ii_humanoid.md](../../sources/repos/endeavor_ii_humanoid.md)
 - [wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md](../../sources/blogs/wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md)

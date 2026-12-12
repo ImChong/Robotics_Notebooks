@@ -8,14 +8,17 @@ tags:
   - path-planning
   - turtlebot
 status: complete
-updated: 2026-10-14
+updated: 2026-12-12
 arxiv: "2610.14341"
 code: https://github.com/AICPS/CoPlanVLM
 related:
   - ../methods/marl.md
   - ../tasks/zero-shot-object-navigation.md
   - ../overview/embodied-station-2026-10-14-41-papers-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-202.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-202.md
   - ../../sources/papers/coplanvlm_coordinated_path_planning_arxiv_2610_14341.md
   - ../../sources/repos/coplanvlm_coordinated_path_planning.md
   - ../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md
@@ -91,6 +94,20 @@ sequenceDiagram
 2. 核心机制：路径长度比较仅针对双方均成功的试验。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+明确团队目标、地图、障碍与覆盖协议，再比较任务层规划和底层执行。
+
+## 局限与风险
+
+受测团队场景并不是开放环境的定位、通信与避障保证。
+
+### 原文核对：证据与适用边界
+
+实验表对覆盖任务单列仿真地图及提示目标，不能把地图覆盖分数当成所有机器人位移或路径冲突的直接测量。
+
+受测团队场景并不是开放环境的定位、通信与避障保证。
+
 ## 关联页面
 
 - [marl](../methods/marl.md)
@@ -98,6 +115,8 @@ sequenceDiagram
 - [embodied-station-2026-10-14-41-papers-technology-map](../overview/embodied-station-2026-10-14-41-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-202.md)
 
 - [coplanvlm_coordinated_path_planning_arxiv_2610_14341.md](../../sources/papers/coplanvlm_coordinated_path_planning_arxiv_2610_14341.md)
 - [wechat_embodied_station_41_papers_streamingwam_2026-10-14.md](../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md)

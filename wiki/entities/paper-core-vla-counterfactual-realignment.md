@@ -7,12 +7,15 @@ tags:
   - inference-time
   - manipulation
 status: complete
-updated: 2026-09-27
+updated: 2026-12-12
 arxiv: "2608.14822"
 related:
   - ../methods/vla.md
   - ../overview/vla-weekly-trends-2026-08-10-part4-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-203.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-203.md
   - ../../sources/papers/core-vla-counterfactual-realignment_arxiv_2608_14822.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part4.md
 summary: "CoRe（arXiv:2608.14822）：推理期反事实重对齐：跑偏后用合成画面在内部设想恢复路径，小步把状态接回再让原 VLA 继续，无需失败数据或重训。"
@@ -90,12 +93,28 @@ flowchart TD
 2. 开源结论：**待核实** — 以项目页/仓库实际链接为准。
 3. 横向对照见 [第四篇技术地图](../overview/vla-weekly-trends-2026-08-10-part4-technology-map.md)。
 
+## 工程实践
+
+恢复评测应保留扰动类型、切换时刻和新旧任务目标，不把三者聚合成一个无分母百分比。
+
+## 局限与风险
+
+反事实生成只是推断时的候选校正，不能证明目标在任意真实状态都可恢复。
+
+### 原文核对：证据与适用边界
+
+Table 1 的 xArm6 指令切换每组有三个切换时机；Table 2 借 LIBERO-Long 模拟扰动另计恢复成功率。
+
+反事实生成只是推断时的候选校正，不能证明目标在任意真实状态都可恢复。
+
 ## 关联页面
 
 - [VLA（Vision-Language-Action）](../methods/vla.md)
 - [一周 VLA 趋势技术地图（第四篇）](../overview/vla-weekly-trends-2026-08-10-part4-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-203.md)
 
 - [wechat_duomo_vla_weekly_trends_2026-08-10_part4.md](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part4.md)
 - [arXiv:2608.14822](https://arxiv.org/abs/2608.14822)

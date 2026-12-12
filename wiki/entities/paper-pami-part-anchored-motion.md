@@ -3,7 +3,7 @@ type: entity
 project_id: pami-part-anchored-motion
 tags: [paper, text-to-motion, human-object-interaction, contact-modeling, generative-model, university-of-tubingen, max-planck]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 arxiv: "2609.38466"
 venue: "2026 · arXiv"
 project: https://coral79.github.io/pami/
@@ -13,15 +13,21 @@ related:
   - ./paper-coins-compositional-human-scene-interaction.md
   - ./paper-notebook-efficient-and-scalable-monocular-human-object-in.md
 sources:
+  - ../../sources/papers/health-next500-470-pami-part-anchored-motion.md
   - ../../sources/papers/pami_arxiv_2609_38466.md
   - ../../sources/sites/pami-project.md
   - ../../sources/repos/pami-code.md
 summary: "PAMI 将物体运动写成相对人体 root、手腕和脚踝等部位锚点的候选，再通过学习路由融合；文本条件的粗粒度 HOI 动作经表面感知精修以改善接触。作者报告 InterAct 接触召回较此前最佳方法高 14.5%，但截至 2026-10-15 官方代码仍待发布。"
+original: ../../sources/papers/health-next500-470-pami-part-anchored-motion.md
 ---
 
 # PAMI：部位锚定的人-物交互动作生成
 
 **PAMI**（*Part Anchored Motion for Text to Human-Object Interaction Generation*，Li 等，2026，arXiv:[2609.38466](https://arxiv.org/abs/2609.38466)，[项目页](https://coral79.github.io/pami/)）根据文本生成全身人体与物体的协同动作：多个身体部位锚点各自提出物体相对运动候选，模型逐帧融合候选，再由精修器改善局部动作和接触。
+
+## 一句话定义
+
+表 1 在 InterAct 用 batch size 64 算 R-precision，并给 95% 区间；表 3 各配置细化同一批粗生成结果。
 
 ## 英文缩写速查
 
@@ -95,6 +101,12 @@ PAMI 与后两者的问题设定不同：它从文字合成时序动作；COINS 
 - 复现前等待官方仓库补齐数据脚本、权重与评估入口，再核对 InterAct 访问条件及 SMPL 资产许可。
 - 对机器人应用，把 PAMI 视为人-物动作先验；另行设计机器人形态映射、碰撞/接触约束及闭环运动跟踪。
 
+## 一手资料复核
+
+表 1 在 InterAct 用 batch size 64 算 R-precision，并给 95% 区间；表 3 各配置细化同一批粗生成结果。
+
+合成动作与接触指标不是机器人可执行性或动力学保证。
+
 ## 关联页面
 
 - [GMR: 通用动作重定向](../methods/motion-retargeting-gmr.md) — 人体–物体序列迁移到机器人前需身体映射和接触约束，部位锚点生成不直接提供机器人关节参考。
@@ -112,6 +124,8 @@ PAMI 与后两者的问题设定不同：它从文字合成时序动作；COINS 
 - [InterAct 数据集仓库](https://github.com/wzyabcas/InterAct) — 数据集说明与获取入口
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-470-pami-part-anchored-motion.md)
 
 - [论文来源归档](../../sources/papers/pami_arxiv_2609_38466.md) — 论文要点与 wiki 映射
 - [项目页归档](../../sources/sites/pami-project.md) — 项目页方法与开源状态

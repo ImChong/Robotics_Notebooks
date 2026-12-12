@@ -21,6 +21,8 @@ sources:
   - ../../sources/sites/goal-images-are-control-targets.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
 summary: "Goal Images Are Control Targets（arXiv:2610.24885）：SGE-Goal先定位初始与最终编辑区域，再生成目标图像；固定下游策略比较发现，选对物体和终态比画面美感更关键，闭环证据目前来自仿真。"
+original:
+  - ../../sources/papers/last500-20261212-rank-323.md
 ---
 
 # Goal Images Are Control Targets（arXiv:2610.24885）
@@ -36,6 +38,14 @@ summary: "Goal Images Are Control Targets（arXiv:2610.24885）：SGE-Goal先定
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | Goal Images Are Control Targets | Goal Images Are Control Targets: Spatially-Grounded Goal-Image Synthesis for Robotic Manipulation | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+外观相似不等于正确动作目标；复测应固定控制器并评估整个任务链。
+
+## 局限与风险
+
+外观相似不等于正确动作目标；复测应固定控制器并评估整个任务链。
 
 ## 为什么重要
 
@@ -108,3 +118,12 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2610.24885)
 - [项目页](https://riddhi-chatterjee.github.io/SGE-Goal/)
 - [https://github.com/Riddhi-Chatterjee/SGE-Goal](https://github.com/Riddhi-Chatterjee/SGE-Goal)
+
+
+## 一手证据核对：表 1–2、5–6 与控制协议
+
+表 1 衡量评审者与人工的一致性，表 2 比较目标图输入和纯文本输入对控制成功的影响，表 5 单列端到端时长。
+
+外观相似不等于正确动作目标；复测应固定控制器并评估整个任务链。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-323.md)。

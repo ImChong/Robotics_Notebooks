@@ -11,7 +11,7 @@ tags:
   - curriculum-learning
   - on-policy-distillation
 status: complete
-updated: 2026-10-02
+updated: 2026-12-12
 arxiv: "2609.08183"
 code: https://github.com/TokenRhythm/NeoHorse
 related:
@@ -21,10 +21,12 @@ related:
   - ./paper-rapid-agentic-programming.md
   - ../concepts/llm-robotics-control-interfaces.md
 sources:
+  - ../../sources/papers/health-next500-429-neohorse-1.md
   - ../../sources/papers/neohorse_arxiv_2609_08183.md
   - ../../sources/repos/neohorse.md
   - ../../sources/sites/tokenrhythm.md
 summary: "NeoHorse-1（arXiv:2609.08183，TokenRhythm）：routing harness 轨迹经质检与 routing 引导 SFT 课程 + OPD，闭合 evaluation–selection–update 原型；4B/9B macro-average 58.94→64.87、65.60→69.04；权重与推理示例 Apache-2.0 开源。"
+original: ../../sources/papers/health-next500-429-neohorse-1.md
 ---
 
 # NeoHorse-1：Routing Harness 上的 Agentic Post-Training 与 RSI 原型
@@ -64,7 +66,7 @@ summary: "NeoHorse-1（arXiv:2609.08183，TokenRhythm）：routing harness 轨�
 - **SFT + OPD 同进度：** 课程解决 **coverage**；OPD 把监督对齐到 **学生自己的 rollout 前缀**，缓解 teacher 轨迹 off-policy 偏差。
 - **对本库读者：** 机器人侧的 [Physical Agentic AI](./paper-physical-agentic-ai.md)、[LLM 控制接口](../concepts/llm-robotics-control-interfaces.md) 同样依赖 **harness 与门控**；NeoHorse 展示 **纯文本 agent 栈** 上如何把 harness 日志变成 **可迭代的训练分布**（与具身 RSI 的 [有界权重/harness 闭环](../concepts/recursive-self-improvement.md) 对照阅读）。
 
-## 方法
+## 核心原理：方法
 
 | 模块 | 机制 |
 |------|------|
@@ -178,6 +180,12 @@ sequenceDiagram
 - **去污染与 judge 依赖：** 语义维与 VitaBench 等需 **外部 judge 模型**；换 judge 可能漂移绝对分。
 - **具身 gap：** 基准为 **文本 agent**；迁移到 [物理 agent 编排](./paper-physical-agentic-ai.md) 需额外 **安全门控与状态估计**。
 
+## 一手资料复核
+
+图 5 的内部路由分数用作能力需求代理，图 6 调度记录的起点；表 1/2 分别是 4B/9B 权重的报告。
+
+§6 将多代检查点反复回到同一闭环列为未来工作，未证明无监督无限自我改进。
+
 ## 关联页面
 
 - [递归自改进（概念）](../concepts/recursive-self-improvement.md) — 四层标准与 NeoHorse 原型环对照
@@ -188,6 +196,8 @@ sequenceDiagram
 - [Agent Planning and Feedback Loops · 智能体规划与反馈执行](../methods/agent-planning-feedback.md)：NeoHorse-1 将已部署路由 Harness 中的多步规划结果与评测短板反馈至下一轮数据配比，构建闭环自改进原型。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-429-neohorse-1.md)
 
 - [NeoHorse-1 论文归档（arXiv:2609.08183）](../../sources/papers/neohorse_arxiv_2609_08183.md)
 - [NeoHorse 仓库归档](../../sources/repos/neohorse.md)

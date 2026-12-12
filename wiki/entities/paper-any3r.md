@@ -3,7 +3,7 @@ type: entity
 project_id: any3r
 tags: [paper, computer-vision, 3d-reconstruction, camera-pose-estimation, fisheye]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 arxiv: "2610.36150"
 project: https://jingong-chen.github.io/Any3R/
 code: https://github.com/Jingong-Chen/Any3R
@@ -11,12 +11,12 @@ related:
   - ./paper-vggt-visual-geometry-grounded-transformer.md
   - ../concepts/state-estimation.md
 sources:
+  - ../../sources/papers/last500-20261212-0114-paper-any3r.md
   - ../../sources/papers/any3r_arxiv_2610_36150.md
   - ../../sources/sites/any3r.md
   - ../../sources/repos/any3r.md
-original:
-  - ../../sources/papers/any3r_arxiv_2610_36150.md
 summary: "Any3R：基于像素射线场的多相机前馈三维重建，支持混合中心相机。"
+original: ../../sources/papers/last500-20261212-0114-paper-any3r.md
 ---
 
 # Any3R: Feedforward 3D Reconstruction from Any Camera Type｜任意相机类型的前馈三维重建
@@ -164,6 +164,8 @@ sequenceDiagram
 - [Fisheye3R, arXiv:2603.28896](https://arxiv.org/abs/2603.28896)：同样面向鱼眼镜头适配几何基础模型的工作。
 
 ## 参考来源
+
+- [一手原文核对](../../sources/papers/last500-20261212-0114-paper-any3r.md)：表 2 的真实鱼眼验证分别使用约 146° 的 ScanNet++ 与 200° 的 FIORD；区别于表 1 的八相机合成协议，不能合并为同一相机性能排名。
 
 - [论文归档](../../sources/papers/any3r_arxiv_2610_36150.md)
 - [项目页归档](../../sources/sites/any3r.md)

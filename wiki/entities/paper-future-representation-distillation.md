@@ -19,6 +19,8 @@ sources:
   - ../../sources/sites/future-representation-distillation.md
   - ../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
 summary: "Future Representation Distillation（arXiv:2611.04527）：DreamFree 训练视觉编码器从当前画面预测未来特征，部署时直接据此生成动作。"
+original:
+  - ../../sources/papers/last500-20261212-rank-308.md
 ---
 
 # Future Representation Distillation（arXiv:2611.04527）
@@ -34,6 +36,14 @@ summary: "Future Representation Distillation（arXiv:2611.04527）：DreamFree �
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | Future Representation Distillation | Future Representation Distillation for Imagination-Free World Action Models | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+不把不同视频骨干大小与任务结果混用，端到端实时性仍需实机测量。
+
+## 局限与风险
+
+不把不同视频骨干大小与任务结果混用，端到端实时性仍需实机测量。
 
 ## 为什么重要
 
@@ -97,3 +107,12 @@ flowchart LR
 
 - [arXiv PDF](https://arxiv.org/pdf/2611.04527)
 - [项目页](https://harryjo97.github.io/dreamfree/)
+
+
+## 一手证据核对：表 1–4 与未来表示蒸馏
+
+作者将未来视觉表示的学习信号蒸馏到动作规划，而非要求执行前生成可见的未来图像；DROID 实物任务在表 4 单列。
+
+不把不同视频骨干大小与任务结果混用，端到端实时性仍需实机测量。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-308.md)。

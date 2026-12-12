@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, memory, manipulation, vla, long-horizon, recovery, galaxea, cmu, bosch]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2610.12710"
 project_id: remm
 project: https://revanthsenthil.github.io/remm/
@@ -13,7 +13,9 @@ related:
   - ./paper-gated-memory-policy.md
   - ./paper-hymes-hybrid-memory-manipulation.md
   - ../methods/vla.md
+original: ../../sources/papers/last500-20261212-528.md
 sources:
+  - ../../sources/papers/last500-20261212-528.md
   - ../../sources/blogs/wechat_embodied_station_34_papers_spatial_grounding_2026-10-12.md
   - ../../sources/papers/remm_arxiv_2610_12710.md
   - ../../sources/sites/remm_project_page.md
@@ -80,6 +82,12 @@ flowchart LR
 
 不适用：论文称 “will release” 代码，项目页除第三方工具外没有 REMM 自身仓库；截至 2026-10-12 无可对齐的目录与脚本（见 [项目页核查](../../sources/sites/remm_project_page.md)）。
 
+## 原文边界核对
+
+论文明确任务的组合与基线覆盖不同，不报告一个统一可比较的成功率，表 II 逐任务列结果。
+
+不把分任务结果聚合成单一基线胜率，也不把记忆检索时延视为机器人闭环延迟。
+
 ## 工程实践
 
 - 思路可直接借用：事件账本 + 失效传播 + 边界下发，与具体 VLA 解耦。
@@ -123,6 +131,8 @@ flowchart LR
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-528.md)
+
 - [公众号盘点：具身智能小站 34 篇](../../sources/blogs/wechat_embodied_station_34_papers_spatial_grounding_2026-10-12.md)
 - [remm_arxiv_2610_12710.md](../../sources/papers/remm_arxiv_2610_12710.md)
 - [remm_project_page.md](../../sources/sites/remm_project_page.md)
@@ -132,3 +142,8 @@ flowchart LR
 
 - [REMM 项目页](https://revanthsenthil.github.io/remm/)
 - [arXiv HTML 全文](https://arxiv.org/html/2610.12710v1)
+
+
+## 核心原理
+
+论文明确任务的组合与基线覆盖不同，不报告一个统一可比较的成功率，表 II 逐任务列结果。

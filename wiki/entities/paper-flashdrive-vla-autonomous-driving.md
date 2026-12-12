@@ -13,6 +13,8 @@ sources:
   - ../../sources/papers/flashdrive-vla-autonomous-driving_arxiv_2608_12932.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part3.md
 summary: "FlashDrive（arXiv:2608.12932）：智驾 VLA 受视觉重复编码、LLM 上下文重复、token 串行与 flow 多步去噪拖累；相邻帧共享计算、批量推理 token、按动作变化复用去噪步，加速决策且保持安全指标。…"
+original:
+  - ../../sources/papers/last500-20261212-rank-284.md
 ---
 
 # FlashDrive（arXiv:2608.12932）
@@ -32,6 +34,14 @@ summary: "FlashDrive（arXiv:2608.12932）：智驾 VLA 受视觉重复编码、
 | VLN | Vision-Language Navigation | 视觉–语言导航 |
 | GRPO | Group Relative Policy Optimization | 组内相对策略优化（FIRE-VLA / Temporal GRPO 语境） |
 | RL | Reinforcement Learning | 强化学习后训练 |
+
+## 工程实践
+
+模型/轨迹生成加速不保证整车时延同步降低，也非真实道路可靠性验证。
+
+## 局限与风险
+
+模型/轨迹生成加速不保证整车时延同步降低，也非真实道路可靠性验证。
 
 ## 为什么重要
 
@@ -106,3 +116,12 @@ flowchart LR
 
 - [VLA 方法页](../methods/vla.md)
 - [arXiv PDF](https://arxiv.org/pdf/2608.12932)
+
+
+## 一手证据核对：表 1–3 与闭环驾驶比较
+
+表 1 的最高 4.7× 指一条轨迹的 RTX 指定配置，表 2 跨五张 GPU 对照，表 3 才测 AlpaSim 闭环条件。
+
+模型/轨迹生成加速不保证整车时延同步降低，也非真实道路可靠性验证。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-284.md)。

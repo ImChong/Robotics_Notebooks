@@ -6,7 +6,7 @@ tags:
   - tactile
   - dexterous
 status: complete
-updated: 2026-11-04
+updated: 2026-12-12
 arxiv: "2611.03410"
 project: https://openzilo.com/
 code: https://github.com/ziloai/openzilo
@@ -16,11 +16,13 @@ related:
   - ../concepts/dexterous-kinematics.md
   - ../overview/embodied-station-2026-11-04-57-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-455-openzilo.md
   - ../../sources/papers/openzilo_arxiv_2611_03410.md
   - ../../sources/repos/openzilo.md
   - ../../sources/sites/openzilo.md
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
 summary: "OpenZilo（arXiv:2611.03410）：把语音、惯性手势与生理传感接到分层机器人接口，区分识别准确与任务完成；实验覆盖指令和完整任务，生理事件环节使用模拟通知。"
+original: ../../sources/papers/health-next500-455-openzilo.md
 ---
 
 # OpenZilo（arXiv:2611.03410）
@@ -90,6 +92,20 @@ sequenceDiagram
 2. 核心机制：把语音、惯性手势与生理传感接到分层机器人接口，区分识别准确与任务完成；实验覆盖指令和完整任务，生理事件环节使用模拟通知。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+实测场景先钉住 BLE、传感与任务工作占空比，另做续航放电而不是直接沿用表 2。
+
+## 局限与风险
+
+理想续航不是续航实测；参与者数量及语音集合有限，不据此判断不同人群的持续使用表现。
+
+## 一手资料复核
+
+表 2 将测得电流换算为标称 19.5 mAh 电池下的理想时长；表 3 每个语音命令跨 10 人汇总 50 次，识别和执行分开。
+
+理想续航不是续航实测；参与者数量及语音集合有限，不据此判断不同人群的持续使用表现。
+
 ## 关联页面
 
 - [tactile-sensing](../concepts/tactile-sensing.md)
@@ -100,6 +116,8 @@ sequenceDiagram
 - [Teleoperation（遥操作）](../tasks/teleoperation.md)：OpenZilo 通过可穿戴手势与语音意图识别连接人类指令与机器人任务执行，属于以人为中心的交互式控制接口。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-455-openzilo.md)
 
 - [openzilo_arxiv_2611_03410.md](../../sources/papers/openzilo_arxiv_2611_03410.md)
 - [wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md](../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md)

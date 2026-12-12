@@ -5,13 +5,16 @@ tags:
   - flow-matching
   - manipulation
 status: complete
-updated: 2026-10-03
+updated: 2026-12-12
 arxiv: "2609.28107"
 related:
   - ../tasks/manipulation.md
   - ../methods/vla.md
   - ../concepts/world-action-models.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-183.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-183.md
   - ../../sources/papers/cfm-multitask-distillation_arxiv_2609_28107.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-09-21_25.md
 summary: "CFM 多任务蒸馏（arXiv:2609.28107）：多 single-task CFM Expert→蒸馏 velocity field 到共享 Multi-Task CFM，保留 FM demo objective。"
@@ -89,6 +92,20 @@ flowchart TD
 2. 指标须连同实验条件解读（仿真/真机、平台、成功阈值）。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 工程实践
+
+在同一组任务和同一评分条件下比较聚合与逐任务成功率，定位多任务负迁移。
+
+## 局限与风险
+
+结果针对指定仿真任务和教师集合，不证明对任意教师、传感器或真机部署都稳健。
+
+### 原文核对：证据与适用边界
+
+Table I 是 8 项 RLBench 的任务成功率，含单任务、朴素多任务、Amalgamation 和两种蒸馏设定。
+
+结果针对指定仿真任务和教师集合，不证明对任意教师、传感器或真机部署都稳健。
+
 ## 关联页面
 
 - [manipulation](../tasks/manipulation.md)
@@ -96,6 +113,8 @@ flowchart TD
 - [world-action-models](../concepts/world-action-models.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-183.md)
 
 - [cfm-multitask-distillation_arxiv_2609_28107.md](../../sources/papers/cfm-multitask-distillation_arxiv_2609_28107.md)
 - [wechat_senlanke_weekly_manipulation_2026-09-21_25.md](../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-09-21_25.md)

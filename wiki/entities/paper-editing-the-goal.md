@@ -19,6 +19,8 @@ sources:
   - ../../sources/sites/editing-the-goal.md
   - ../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md
 summary: "Editing the Goal（arXiv:2611.00602）：通过替换目标词对应的稀疏特征或激活向量，研究机器人策略内部的目标表示。"
+original:
+  - ../../sources/papers/last500-20261212-rank-251.md
 ---
 
 # Editing the Goal（arXiv:2611.00602）
@@ -34,6 +36,14 @@ summary: "Editing the Goal（arXiv:2611.00602）：通过替换目标词对应�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | Editing the Goal | Editing the Goal: Per-Token SAE Steering and Its Depth Limits in π_0.5 | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+所选目标词上的结果不等于掌握中间表征的全部语义，也不能保证策略动作按任意意图修改。
+
+## 局限与风险
+
+所选目标词上的结果不等于掌握中间表征的全部语义，也不能保证策略动作按任意意图修改。
 
 ## 为什么重要
 
@@ -98,3 +108,12 @@ flowchart LR
 
 - [arXiv PDF](https://arxiv.org/pdf/2611.00602)
 - [项目页](https://doubleblind-sae-pi05.github.io/)
+
+
+## 一手证据核对：表 1 与编辑深度实验
+
+每组以 20 个回合统计执行提示 B 的任务；对目标词表示的单位置干预与沿深度扫描必须分别解释。
+
+所选目标词上的结果不等于掌握中间表征的全部语义，也不能保证策略动作按任意意图修改。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-251.md)。

@@ -2,13 +2,16 @@
 type: entity
 tags: [paper, humanoid, locomotion]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 arxiv: "2610.03031"
 related:
   - ../tasks/locomotion.md
   - ../tasks/loco-manipulation.md
   - ../overview/frontier-humanoid-quadruped-2026-09-28-10-02.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-208.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-208.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
 summary: "发布2.51万帧四足机器人室内数据集，融合表面法向几何与稀疏人—人、人—场景交互完成三 维语义占据预测"
 ---
@@ -92,6 +95,12 @@ flowchart LR
 | 方法主线 | 发布2.51万帧四足机器人室内数据集，融合表面法向几何与稀疏人—人、人—场景交互完成三 维语义占据预测 | 直接策略、模型/规划或学习式控制基线 |
 | 证据边界 | 综述提要；以原文评测表和消融为准 | 相同机器人、相同场景、相同成功标准 |
 
+### 原文核对：证据与适用边界
+
+Table II 的语义类频数只在有效占用体素上统计，排除空体素；数据构建同步多传感器不意味着模型推理输入相同。
+
+单目语义补全仅在作者的室内数据评估，不能替代拥挤场所安全导航测试。
+
 ## 关联页面
 
 - [【9.28–10.2 前沿论文动态】人形/四足49篇](../overview/frontier-humanoid-quadruped-2026-09-28-10-02.md)
@@ -99,6 +108,8 @@ flowchart LR
 - [Loco-manipulation](../tasks/loco-manipulation.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-208.md)
 
 - [【9.28–10.2 前沿论文动态】人形/四足49篇 综述条目](../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md)
 - [arXiv:2610.03031](https://arxiv.org/abs/2610.03031)

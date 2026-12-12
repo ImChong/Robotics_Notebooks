@@ -3,14 +3,16 @@ type: entity
 project_id: jenkins
 official_url: https://www.jenkins.io/
 tags: [cicd, devops, automation, systems-engineering]
-status: draft
-updated: 2026-11-04
+status: complete
+updated: 2026-12-12
 related:
   - ../concepts/container-orchestration-cicd.md
 sources:
+  - ../../sources/sites/last500-20261212-0057-jenkins.md
   - ../../sources/sites/jenkins-official-docs.md
   - ../../sources/repos/jenkins.md
 summary: "Jenkins 是可扩展的开源自动化服务器；Pipeline 以代码定义构建、测试和交付流程。"
+original: ../../sources/sites/last500-20261212-0057-jenkins.md
 ---
 
 # Jenkins：持续集成与交付自动化
@@ -27,6 +29,10 @@ Jenkins 是开源自动化服务器，Pipeline 插件将构建、测试和交付
 | CD | Continuous Delivery / Deployment | 持续交付 / 持续部署 |
 | SCM | Source Code Management | 源代码管理 |
 | DSL | Domain-Specific Language | Pipeline 领域专用语言 |
+
+## 为什么重要
+
+官方说明推荐将 Jenkinsfile 与项目源码同存；Jenkins 在 multibranch 作业中从分支读取流水线定义，阶段成功条件仍需在代码里声明。
 
 ## 核心机制
 
@@ -61,7 +67,11 @@ sequenceDiagram
   M->>W: 反射调用 main
 ```
 
-## 工程应用与局限
+## 工程实践
+
+将构建、测试与发布放在可分别审计的阶段；固定插件版本和执行 agent，再比较分支运行产物。
+
+## 局限与风险
 
 - 可以将代码、容器和模型制品的构建与测试接入同一流水线；具体依赖所安装插件和执行环境。
 - 机器人真机发布仍需单独的仿真、硬件和安全门禁；构建通过不代表真机安全。
@@ -76,5 +86,11 @@ sequenceDiagram
 
 ## 参考来源
 
+- [一手原文核对](../../sources/sites/last500-20261212-0057-jenkins.md)：官方说明推荐将 Jenkinsfile 与项目源码同存；Jenkins 在 multibranch 作业中从分支读取流水线定义，阶段成功条件仍需在代码里声明。
+
 - [Jenkins 官方文档归档](../../sources/sites/jenkins-official-docs.md)
 - [Jenkins 源码归档](../../sources/repos/jenkins.md)
+
+## 推荐继续阅读
+
+- [来源原文](https://www.jenkins.io/doc/book/pipeline/jenkinsfile/)

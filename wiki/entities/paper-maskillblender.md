@@ -2,15 +2,17 @@
 type: entity
 tags: [paper, humanoid, locomotion]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 arxiv: "2610.01102"
 related:
   - ../tasks/locomotion.md
   - ../tasks/loco-manipulation.md
   - ../overview/frontier-humanoid-quadruped-2026-09-28-10-02.md
 sources:
+  - ../../sources/papers/health-next500-397-maskillblender.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
 summary: "高层多智能体策略只学习如何混合预训练的单机器人技能，通过局部观测进行分散控制"
+original: ../../sources/papers/health-next500-397-maskillblender.md
 ---
 
 # MASkillBlender：通过技能混合实现多个人形机器人分散式全身协同
@@ -92,6 +94,12 @@ flowchart LR
 | 方法主线 | 高层多智能体策略只学习如何混合预训练的单机器人技能，通过局部观测进行分散控制 | 直接策略、模型/规划或学习式控制基线 |
 | 证据边界 | 综述提要；以原文评测表和消融为准 | 相同机器人、相同场景、相同成功标准 |
 
+## 一手资料复核
+
+表 1 的 Unitree H1 双机仿真中，搬运成功率 100%，两对照 98% 和 96%；推动为 86%，区别于搬运结果。
+
+§6 假设所需技能和给定多机协调设置；仿真双机成绩不代表不同机器人数量或实机通信。
+
 ## 关联页面
 
 - [【9.28–10.2 前沿论文动态】人形/四足49篇](../overview/frontier-humanoid-quadruped-2026-09-28-10-02.md)
@@ -99,6 +107,8 @@ flowchart LR
 - [Loco-manipulation](../tasks/loco-manipulation.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-397-maskillblender.md)
 
 - [【9.28–10.2 前沿论文动态】人形/四足49篇 综述条目](../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md)
 - [arXiv:2610.01102](https://arxiv.org/abs/2610.01102)

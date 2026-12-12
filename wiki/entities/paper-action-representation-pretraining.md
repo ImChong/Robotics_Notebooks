@@ -6,7 +6,7 @@ tags:
   - manipulation
   - contact-rich
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 arxiv: "2610.34453"
 project: https://arpg-project.github.io/
 related:
@@ -15,10 +15,12 @@ related:
   - ../concepts/dexterous-kinematics.md
   - ../overview/embodied-station-2026-10-28-59-papers-technology-map.md
 sources:
+  - ../../sources/papers/last500-20261212-0089-paper-action-representation-pretraining.md
   - ../../sources/papers/action_representation_pretraining_arxiv_2610_34453.md
   - ../../sources/sites/action-representation-pretraining.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 summary: "Action Representation Pretraining（arXiv:2610.34453）：利用大规模人类操作预训练动作编码器，冻结后在表示空间训练紧凑生成模型。"
+original: ../../sources/papers/last500-20261212-0089-paper-action-representation-pretraining.md
 ---
 
 # Action Representation Pretraining（arXiv:2610.34453）
@@ -103,6 +105,14 @@ flowchart TD
 2. 核心机制：利用大规模人类操作预训练动作编码器，冻结后在表示空间训练紧凑生成模型。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践：复核边界
+
+DexJoCo 属仿真协议，单臂与真实系统必须另报，紧凑生成骨干不等于等预算速度。
+
+## 局限与风险
+
+DexJoCo 属仿真协议，单臂与真实系统必须另报，紧凑生成骨干不等于等预算速度。
+
 ## 关联页面
 
 - [Imitation Learning (IL, 模仿学习)](../methods/imitation-learning.md) — 人类操作预训练动作编码器后冻结表示，仍需任务条件的动作学习，表示质量不能直接当作策略成功率。
@@ -113,6 +123,8 @@ flowchart TD
 - [embodied-station-2026-10-28-59-papers-technology-map](../overview/embodied-station-2026-10-28-59-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手原文核对](../../sources/papers/last500-20261212-0089-paper-action-representation-pretraining.md)：在 DexJoCo 表 1 的双臂灵巧组中，ARPG 44.7%、π₀.₅ 10.1% 是相应训练设定下的对照；不同设定下 π₀.₅ 可为 35.3%，不得混作单一提升。
 
 - [action_representation_pretraining_arxiv_2610_34453.md](../../sources/papers/action_representation_pretraining_arxiv_2610_34453.md)
 - [wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md](../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md)

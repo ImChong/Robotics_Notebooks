@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, language-grounding, semantic-map, incremental-update, llm, navigation, unitree-g1, ai2-thor, procthor]
 status: complete
-updated: 2026-10-17
+updated: 2026-12-12
 project_id: mind-incremental-grounding
 arxiv: "2610.19262"
 code: https://anonymous.4open.science/r/mind-icra27
@@ -13,10 +13,12 @@ related:
   - ../entities/ai2-thor.md
   - ../entities/unitree-g1.md
 sources:
+  - ../../sources/papers/health-next500-406-mind-incremental-grounding.md
   - ../../sources/papers/mind-incremental-grounding_arxiv_2610_19262.md
   - ../../sources/sites/mind-icra27-project.md
   - ../../sources/repos/mind-icra27.md
 summary: "MIND（arXiv:2610.19262）：把持久语言指令一次性编译成依赖变量，事件发生时与事件足迹求交，只刷新受影响房间；ProcTHOR 240 序列 1,200 决策全保持、评估 30.6 降到 11.2；AI2-THOR 32 episode 目标一致；Unitree G1 26 次计分运行；代码为匿名评审仓库，内容未核实。"
+original: ../../sources/papers/health-next500-406-mind-incremental-grounding.md
 ---
 
 # MIND：只重算受影响房间的指令条件增量语义落地
@@ -24,6 +26,10 @@ summary: "MIND（arXiv:2610.19262）：把持久语言指令一次性编译成�
 **MIND 让机器人在执行持久语言指令（如「去一个有某物品的房间」）时，不必每次环境变化后都重新评估所有缓存的房间判断：语言模型一次性把指令编译为依赖变量，事件足迹与之求交，只刷新重叠的房间，可达性与目标选择则单独维护。**
 
 论文 *MIND: Instruction-Conditioned Incremental Grounding for Robots*（[arXiv:2610.19262](https://arxiv.org/abs/2610.19262)，[项目页](https://mind-icra27.github.io/)，[匿名代码仓库](https://anonymous.4open.science/r/mind-icra27)），ICRA 2027 投稿。
+
+## 一句话定义
+
+表 I 用 240 个五事件仿真回合消融增量维护；表 II 独立冻结 69 条留出指令测依赖编译器。
 
 ## 英文缩写速查
 
@@ -136,6 +142,12 @@ flowchart TB
 - 硬件上一个案例中两种策略都继承了评估器对位置字段的误读。
 - 代码仅匿名仓库，评审后可能变动；其内容未核实。
 
+## 一手资料复核
+
+表 I 用 240 个五事件仿真回合消融增量维护；表 II 独立冻结 69 条留出指令测依赖编译器。
+
+文中部分改动减少求值次数的同时准确度也小幅下降，因此不能以少求值推断性能单向提升。
+
 ## 关联页面
 
 - [具身语义认知地图](../concepts/embodied-semantic-cognitive-map.md) — MIND 维护的房间级语义状态的上位概念
@@ -146,6 +158,8 @@ flowchart TB
 - [视觉语言导航](../tasks/vision-language-navigation.md) — 语言指令驱动导航的相关任务
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-406-mind-incremental-grounding.md)
 
 - [mind-incremental-grounding_arxiv_2610_19262.md](../../sources/papers/mind-incremental-grounding_arxiv_2610_19262.md) — 论文摘录与开源核查
 - [mind-icra27-project.md](../../sources/sites/mind-icra27-project.md) — 项目页归档

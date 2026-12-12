@@ -11,6 +11,8 @@ related:
 sources:
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
 summary: "为扩散策略加入SIM(3)等变点云编码器，高层以6 Hz生成全身指令，底层以冻结的运动策略和 微分逆运动学执行"
+original:
+  - ../../sources/papers/last500-20261212-rank-260.md
 ---
 
 # EquivDP3：面向数据高效人形移动操作的SIM(3)不变点云编码器
@@ -108,3 +110,12 @@ flowchart LR
 
 - [arXiv 原文](https://arxiv.org/abs/2609.36575)
 - [Locomotion任务页](../tasks/locomotion.md)
+
+
+## 一手证据核对：表 II–IV 与演示数量消融
+
+点云编码比较按训练示例数量与 ID/OOD 分列，表 IV 又用低示例设置查单个子目标；聚合成功不能揭示哪一阶段有差距。
+
+坐标系不变性、测试扰动和操作成功为不同问题；复测需固定相机条件和演示预算。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-260.md)。

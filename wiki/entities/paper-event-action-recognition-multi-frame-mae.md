@@ -18,6 +18,8 @@ sources:
   - ../../sources/papers/event_action_mae_arxiv_2610_13856.md
   - ../../sources/sites/event-action-mae-github.md
 summary: "arXiv:2610.13856（FOI 瑞典国防研究局）：把事件流切成多帧表示，用稀疏感知掩码、token 选择与多掩码词元的 MAE 预训练 ViT-Tiny，THU-EACT-50 CHL 微调 78.7%（需 DailyDVS-200 预训练）、DailyDVS-200 达 66.9%；识别而非控制，仓库仅空 README。"
+original:
+  - ../../sources/papers/last500-20261212-rank-263.md
 ---
 
 # 事件相机动作识别：多帧表示上的 MAE 预训练
@@ -140,3 +142,12 @@ Top-1（%），LP / FT，数据集 THU-EACT-50 CHL 与 DailyDVS-200：
 - [arXiv HTML 全文](https://arxiv.org/html/2610.13856v1)
 - [MAE 原论文](https://arxiv.org/abs/2111.06377)
 - [nrthby/event-action-mae（待发布）](https://github.com/nrthby/event-action-mae)
+
+
+## 一手证据核对：表 1–4 与线性探针
+
+表 2 区分多帧表示选择，表 3 的线性探针比较视觉特征，表 4 再单独考察两项时长不同的动作。
+
+不同事件切片和数据集定义导致分数不可直接合并；动作类别识别不是实机行为规划。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-263.md)。

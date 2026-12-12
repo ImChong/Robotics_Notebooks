@@ -3,7 +3,7 @@ type: entity
 project_id: quadruped-skills-adversarial-task-selection
 tags: [paper, quadruped, reinforcement-learning, imitation-learning, multi-task, distillation, unitree-b1, isaac-lab, ucsc]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2610.10601"
 related:
   - ../overview/frontier-humanoid-quadruped-2026-10-05-10-09.md
@@ -13,7 +13,9 @@ related:
   - ../methods/dagger.md
   - ../methods/ppo.md
   - ./paper-walk-these-ways-quadruped-mob.md
+original: ../../sources/papers/last500-20261212-503.md
 sources:
+  - ../../sources/papers/last500-20261212-503.md
   - ../../sources/papers/quadruped_skills_ats_arxiv_2610_10601.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
 summary: "arXiv:2610.10601：8 个 PPO 单任务教师 + 学生策略以 PPO 损失减 λ·DAgger 行为克隆损失联合蒸馏，并用按误差通道计算任务亏损的对抗任务选择器（κ=0.85, β=1.5）优先训练最弱任务；单一 MLP 覆盖 22 项四足技能，Unitree B1 真机展示挖掘、疾驰、开门等，暂无公开代码。"
@@ -120,6 +122,12 @@ flowchart TB
 
 **不适用**：截至 2026-10-12 arXiv 页面无仓库或项目页，没有可对齐的官方目录/脚本；论文自述流程见上文“流程总览”。
 
+## 原文边界核对
+
+论文对新动作技能把参考数据、强化训练条件和实机验证拆成不同表格，并区分最终动作与机身朝向/速度约束。
+
+展示某一技能不是给任意动作都保持稳定的保证，不同动作不能混为一个成功率。
+
 ## 工程实践
 
 | 项 | 建议 |
@@ -169,6 +177,8 @@ flowchart TB
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-503.md)
+
 - [quadruped_skills_ats_arxiv_2610_10601.md](../../sources/papers/quadruped_skills_ats_arxiv_2610_10601.md) — 论文摘录与开源核查
 - [周报来源归档](../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md)
 - [arXiv:2610.10601](https://arxiv.org/abs/2610.10601) — 原文
@@ -178,3 +188,8 @@ flowchart TB
 - [arXiv HTML 全文](https://arxiv.org/html/2610.10601v1)
 - [补充视频](https://youtu.be/V9yX04EBcFA)
 - [Walk These Ways 项目页](https://gmargo11.github.io/walk-these-ways/)
+
+
+## 核心原理
+
+论文对新动作技能把参考数据、强化训练条件和实机验证拆成不同表格，并区分最终动作与机身朝向/速度约束。

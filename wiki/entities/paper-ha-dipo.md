@@ -22,6 +22,8 @@ sources:
   - ../../sources/sites/ha-dipo.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 summary: "HA-DiPO（arXiv:2610.33584）：将团队协调与各身体的运动控制分层，以扩散策略表达协同动作分布。"
+original:
+  - ../../sources/papers/last500-20261212-rank-330.md
 ---
 
 # HA-DiPO（arXiv:2610.33584）
@@ -37,6 +39,14 @@ summary: "HA-DiPO（arXiv:2610.33584）：将团队协调与各身体的运动�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | HA-DiPO | HA-DiPO: Diffusion Policy Optimization for Heterogeneous Cooperative Transport | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+一对本体的配合不证明任意力限、形态或负载下的安全；执行时需分别记录各机器人的参与和失败。
+
+## 局限与风险
+
+一对本体的配合不证明任意力限、形态或负载下的安全；执行时需分别记录各机器人的参与和失败。
 
 ## 为什么重要
 
@@ -110,3 +120,12 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2610.33584)
 - [项目页](https://ha-dipo.github.io/)
 - [https://github.com/ha-dipo/ha-dipo-sim2sim](https://github.com/ha-dipo/ha-dipo-sim2sim)
+
+
+## 一手证据核对：异构协作搬运、实验对照与限制
+
+论文以扩散策略支持不同本体在搬运时协作，并在共享任务条件比较与简单控制策略的差别。
+
+一对本体的配合不证明任意力限、形态或负载下的安全；执行时需分别记录各机器人的参与和失败。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-330.md)。

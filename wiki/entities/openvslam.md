@@ -3,18 +3,24 @@
 type: entity
 tags: [repo, vslam, modular, research, eth]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 related:
   - ../entities/orb-slam3.md
   - ../comparisons/lidar-slam-lio-vio-selection.md
 sources:
+  - ../../sources/repos/last500-20261212-0079-openvslam.md
   - ../../sources/repos/openvslam.md
 summary: "OpenVSLAM 是模块化视觉 SLAM 框架；社区维护多迁移至 stella_vslam，支持单目/立体/RGB-D。"
+original: ../../sources/repos/last500-20261212-0079-openvslam.md
 ---
 
 # OpenVSLAM
 
 **OpenVSLAM** 强调 **模块可替换** 的视觉 SLAM 框架（特征、回环、优化器可插拔）。
+
+## 一句话定义
+
+OpenVSLAM 是支持多相机模型和稀疏特征的历史视觉 SLAM 框架。
 
 ## 英文缩写速查
 
@@ -58,8 +64,18 @@ flowchart LR
 
 ## 参考来源
 
+- [一手原文核对](../../sources/repos/last500-20261212-0079-openvslam.md)：原 OpenVSLAM 项目仓的状态页明确项目停止维护；后续替代实现与历史仓不能混作当前同一版本。
+
 - [sources/repos/openvslam.md](../../sources/repos/openvslam.md)
 - [xdspacelab/openvslam](https://github.com/xdspacelab/openvslam)
+
+## 核心机制
+
+原 OpenVSLAM 项目仓的状态页明确项目停止维护；后续替代实现与历史仓不能混作当前同一版本。
+
+## 工程实践：复核边界
+
+本文只核对原公开说明；不推测历史第三方争议的授权结论，也未运行 SLAM。
 
 ## 关联页面
 

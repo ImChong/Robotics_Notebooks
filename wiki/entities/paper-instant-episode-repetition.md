@@ -16,6 +16,8 @@ sources:
   - ../../sources/papers/instant_episode_repetition_arxiv_2608_17347.md
   - ../../sources/repos/instant-episode-repetition.md
 summary: "IER（arXiv:2608.17347，RLC 2026，UoA CARES）：离策略 RL 交互层 plug-in——新高回报 episode 后立即在环境中重放其动作序列 RN 次；SAC/TD3+MuJoCo/DMC+真机操纵验证；已开源 UoA-CARES/instant-episode-repetition。"
+original:
+  - ../../sources/papers/last500-20261212-rank-357.md
 ---
 
 # Instant Episode Repetition（IER）
@@ -167,3 +169,12 @@ MuJoCo + DMC 八任务：IER-SAC / IER-TD3 相对基线与 SIL 变体 **更快�
 
 - 官方仓库 README — <https://github.com/UoA-CARES/instant-episode-repetition>
 - arXiv 全文 — <https://arxiv.org/abs/2608.17347>
+
+
+## 一手证据核对：表 1–5 与回合重复对照
+
+表 1 的 95% near-best 判据用于分析重复次数，表 4 是实机夹具任务特征；匹配 SAC/TD3 训练条件后才比较样本效率。
+
+必需明确环境步、回合重复量和经验分布，不能将一种重复策略推广至所有任务稳定性。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-357.md)。

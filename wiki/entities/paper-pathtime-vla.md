@@ -3,7 +3,7 @@ type: entity
 project_id: pathtime-vla
 tags: [paper, vla, rl, post-training, manipulation, dagger, franka, zju]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2610.11771"
 summary: "PathTime-VLA：把 VLA 动作拆成“按进度索引的路径”与“正的时间剖面”，再分阶段后训练（示范+DAgger 先验 → Speed-DQN 选速度乘数 → Path-AWR 精修扩散路径头）；Franka 三任务 BC+DAgger 下 57/60→58/60 成功，成功试验用时缩短约 39–52%；无公开代码。"
 related:
@@ -16,13 +16,19 @@ related:
   - ./paper-drive-diversity-rl-vla.md
   - ./paper-rlinf-vla.md
 sources:
+  - ../../sources/papers/health-next500-476-pathtime-vla.md
   - ../../sources/papers/pathtime_vla_arxiv_2610_11771.md
   - ../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md
+original: ../../sources/papers/health-next500-476-pathtime-vla.md
 ---
 
 # PathTime-VLA
 
 **PathTime-VLA**（*Path-Time Decoupling for Factorized Post-Training of Vision-Language-Action Policies*，arXiv:2610.11771，2026-10-08，浙江大学）把经典运动规划里的 **路径-时间参数化** 引进 VLA：动作块不再是固定间隔的时间序列，而是“进度索引的几何路径 + 为正的区间时间剖面”，使同一条路径可只改时间剖面以不同速度执行，并据此把后训练拆成路径学习与速度学习两条通道。
+
+## 一句话定义
+
+图 4 的真机实验为双 RGB、同初始随机条件和 60 秒时限；图 6 每任务 20 回合给 Wilson 区间，同时另列吞吐代理。
 
 ## 英文缩写速查
 
@@ -111,6 +117,12 @@ flowchart TB
 - **作者列出：** 固定进度离散化折中几何细节与视野；合成缩放无法复现速度相关动力学、摩擦与冲击；Speed-DQN 看不到随机路径样本；Path-AWR 结果混合了路径与时间影响；仅单平台、单接口、三任务。
 - 单位取自 HTML 正文：浙江大学。
 
+## 一手资料复核
+
+图 4 的真机实验为双 RGB、同初始随机条件和 60 秒时限；图 6 每任务 20 回合给 Wilson 区间，同时另列吞吐代理。
+
+吞吐代理不等实际产线节拍；所测 Franka 三任务不代表换机械臂也能安全提速。
+
 ## 关联页面
 
 - [周报汇总：Manipulation 2026-10-05 至 10-09](../overview/frontier-manipulation-2026-10-05-10-09.md)
@@ -120,6 +132,8 @@ flowchart TB
 - [Manipulation 任务](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-476-pathtime-vla.md)
 
 - [pathtime_vla_arxiv_2610_11771.md](../../sources/papers/pathtime_vla_arxiv_2610_11771.md) — 论文归档
 - [frontier_manipulation_2026_10_05_10_09.md](../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md) — 周报线索

@@ -6,7 +6,7 @@ tags:
   - world-model
   - adaptation
 status: complete
-updated: 2026-11-01
+updated: 2026-12-12
 arxiv: "2610.22827"
 project: https://def-flow.github.io
 related:
@@ -14,7 +14,10 @@ related:
   - ../methods/generative-world-models.md
   - ../methods/vla.md
   - ../overview/embodied-station-2026-11-01-56-papers-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-216.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-216.md
   - ../../sources/papers/defflow_arxiv_2610_22827.md
   - ../../sources/sites/defflow.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
@@ -90,6 +93,20 @@ flowchart TD
 2. 核心机制：DefFlow联合预测目标条件下的机器人与物体三维点流，用来学习抓取、释放和再抓取；绳索、颗粒、布料仿真及真机展示，目标输入仍需可用点云。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+对不同物体报告点云采样、目标几何和动作完成标准，分开比较重建误差和控制结果。
+
+## 局限与风险
+
+一种材料或模拟类型上的点流表现不能外推到所有布料、颗粒或真实传感条件。
+
+### 原文核对：证据与适用边界
+
+Table I 将 GranularEnv 和其他评测条件分开，论文以预测三维点流指导变形物体的目标条件动作。
+
+一种材料或模拟类型上的点流表现不能外推到所有布料、颗粒或真实传感条件。
+
 ## 关联页面
 
 - [world-action-models](../concepts/world-action-models.md)
@@ -98,6 +115,8 @@ flowchart TD
 - [embodied-station-2026-11-01-56-papers-technology-map](../overview/embodied-station-2026-11-01-56-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-216.md)
 
 - [defflow_arxiv_2610_22827.md](../../sources/papers/defflow_arxiv_2610_22827.md)
 - [wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md](../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md)

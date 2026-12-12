@@ -15,11 +15,17 @@ sources:
   - ../../sources/sites/human-like-redundancy.md
   - ../../sources/repos/bimanual-teleoperation.md
 summary: "Human-Like Redundancy Resolution 用肩—腕几何重定向与自适应肘部偏好，在速度 IK 的腕部任务零空间中解析双臂遥操作冗余；配套仓库实现面向 PICO + JAKA K1 的可视化管线。"
+original:
+  - ../../sources/papers/last500-20261212-rank-342.md
 ---
 
 # Human-Like Redundancy Resolution：双臂遥操作的类人冗余解析
 
 论文提出面向实时双臂人形遥操作的冗余解析方法：从人的肩—腕几何构造机器人尺度的末端目标，再用肘部偏好引导冗余自由度；层级速度 IK 优先满足腕部跟踪，只在其零空间调整肘姿态，避免姿态偏好破坏主任务。
+
+## 一句话定义
+
+作者定量比较姿态重定向和速度等表现；人机映射与末端约束可分别诊断自然度和目标误差。
 
 ## 英文缩写速查
 
@@ -30,6 +36,18 @@ summary: "Human-Like Redundancy Resolution 用肩—腕几何重定向与自适�
 | XR | Extended Reality | 项目使用 PICO 头显采集控制输入 |
 | Viser | Viser visualization | 机器人状态与目标的交互式可视化工具 |
 | AEAC | Adaptive Elbow-Angle Constraint | 论文提出的自适应肘部姿态偏好 |
+
+## 为什么重要
+
+作者定量比较姿态重定向和速度等表现；人机映射与末端约束可分别诊断自然度和目标误差。
+
+## 核心原理
+
+作者定量比较姿态重定向和速度等表现；人机映射与末端约束可分别诊断自然度和目标误差。
+
+## 局限与风险
+
+仅是作者测试本体与接口；公开 README 中的 XR/Viser 软件观测不等同于实机闭环验证。
 
 ## 方法流程
 
@@ -124,3 +142,12 @@ README 给出的环境为 Python 3.10/3.11；安装 `bash setup_conda.sh --insta
 - [论文归档](../../sources/papers/human-like-redundancy-resolution.md)
 - [项目页归档](../../sources/sites/human-like-redundancy.md)
 - [代码归档](../../sources/repos/bimanual-teleoperation.md)
+
+
+## 一手证据核对：作者 PDF、表 II 与双臂遥操作
+
+作者定量比较姿态重定向和速度等表现；人机映射与末端约束可分别诊断自然度和目标误差。
+
+仅是作者测试本体与接口；公开 README 中的 XR/Viser 软件观测不等同于实机闭环验证。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-342.md)。

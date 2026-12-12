@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, behavior-tree, task-planning, pddl, construction, dsl, replanning, model-driven]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 project_id: aptree
 arxiv: "2610.18523"
 code: https://github.com/shshermin/APTree-automated-planning-tree
@@ -11,9 +11,11 @@ related:
   - ../concepts/llm-robotics-control-interfaces.md
   - ../entities/paper-hardware-aware-llm-vlm-zero-shot-task-planning.md
 sources:
+  - ../../sources/papers/last500-20261212-0116-paper-aptree.md
   - ../../sources/papers/aptree_arxiv_2610_18523.md
   - ../../sources/repos/aptree.md
 summary: "APTree（arXiv:2610.18523）：面向建筑预制的模型驱动任务规划框架，DSL 加行为树扩展，运行时协调 ENHSP、Metric-FF、LAMA-First 三个符号规划器，局部重规划平均仅改 0.80% 节点；livMatS 壳体案例 1,149 个动作节点；代码公开 DSL、C# 执行引擎与 Docker 说明。"
+original: ../../sources/papers/last500-20261212-0116-paper-aptree.md
 ---
 
 # APTree：用扩展行为树把符号规划器接入建筑预制
@@ -21,6 +23,10 @@ summary: "APTree（arXiv:2610.18523）：面向建筑预制的模型驱动任务
 **APTree 是一个模型驱动框架：用领域 DSL 描述建筑预制任务，运行时调用多个符号规划器（PDDL 系）生成模块化计划，拼成扩展行为树执行，并在出错时只替换受影响的计划模块。**
 
 论文 *APTree: Extended Behavior Trees for Adaptive and Scalable Automated Robotic Task Planning in Construction*（[arXiv:2610.18523](https://arxiv.org/abs/2610.18523)，[代码](https://github.com/shshermin/APTree-automated-planning-tree)），已被 The Journal of Systems and Software 接收。
+
+## 一句话定义
+
+APTree 将符号规划器产生的动作树接入分层行为树并支持运行中局部重规划。
 
 ## 英文缩写速查
 
@@ -160,6 +166,8 @@ sequenceDiagram
 - [操作任务](../tasks/manipulation.md) — 预制装配的任务语境
 
 ## 参考来源
+
+- [一手原文核对](../../sources/papers/last500-20261212-0116-paper-aptree.md)：表 4 的 1,098 次重规划是成本策略刻意触发，动作节点调用后总报告成功；13 分 29 秒是执行结构在快速重规划下的案例，不是物理动作完成时长。
 
 - [aptree_arxiv_2610_18523.md](../../sources/papers/aptree_arxiv_2610_18523.md) — 论文摘录与开源核查
 - [aptree.md](../../sources/repos/aptree.md) — 官方仓库归档

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, manipulation, video-generation, digital-twin, zero-shot, constrained-optimization, franka, virginia-tech, jhu]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2610.12567"
 project_id: caster
 project: https://collab.me.vt.edu/CASTER
@@ -14,7 +14,10 @@ related:
   - ../methods/generative-world-models.md
   - ../concepts/sim2real.md
   - ../entities/isaac-lab.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-178.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-178.md
   - ../../sources/blogs/wechat_embodied_station_34_papers_spatial_grounding_2026-10-12.md
   - ../../sources/papers/caster_arxiv_2610_12567.md
   - ../../sources/sites/caster-vt-collab-project.md
@@ -143,6 +146,12 @@ sequenceDiagram
 - 假设跟踪器与相机–机器人标定准确；视频生成器冻结，吸引域只是分析假设。
 - 机构信息见 arXiv HTML；方法依赖 Gemini Robotics ER 等外部服务。
 
+### 原文核对：证据与适用边界
+
+§VI Table I 比较任务成功，Table II 单独记录生成视频的数量；两者观察的不是同一环节。
+
+生成轨迹是优化初值，视频外观不构成物理约束满足或对不可见几何的保证。
+
 ## 关联页面
 
 - [34 篇论文空间落地技术地图（汇总页）](../overview/embodied-station-34-papers-spatial-grounding-technology-map.md)
@@ -153,6 +162,8 @@ sequenceDiagram
 - [Isaac Lab](./isaac-lab.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-178.md)
 
 - [34 篇论文盘点（具身智能小站，2026-10-12）](../../sources/blogs/wechat_embodied_station_34_papers_spatial_grounding_2026-10-12.md)
 - [caster_arxiv_2610_12567.md](../../sources/papers/caster_arxiv_2610_12567.md) — 论文摘录

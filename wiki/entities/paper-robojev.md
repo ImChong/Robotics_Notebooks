@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-10-28
+updated: 2026-12-12
 arxiv: "2610.33718"
 project: https://huggingface.co/josefchen/RoboJev-27B
 related:
@@ -15,7 +15,9 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../overview/embodied-station-2026-10-28-59-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-539.md
 sources:
+  - ../../sources/papers/last500-20261212-539.md
   - ../../sources/papers/robojev_arxiv_2610_33718.md
   - ../../sources/sites/robojev.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
@@ -80,7 +82,7 @@ flowchart TD
 ## 实验与评测
 
 - 公众号转述：提供成功检测研究入口，使用时仍需确认新场景的标签定义、失败类型与泛化。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -104,6 +106,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-539.md)
+
 - [robojev_arxiv_2610_33718.md](../../sources/papers/robojev_arxiv_2610_33718.md)
 - [wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md](../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md)
 - [arXiv:2610.33718](https://arxiv.org/abs/2610.33718)
@@ -113,3 +117,19 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.33718)
 - [项目页](https://huggingface.co/josefchen/RoboJev-27B)
+
+
+## 原文边界核对
+
+表 1 按不同数据源列裁判测试，原文特别注明各源 held-out 语义不同；评价采用有明确成功/失败标注的回合。
+
+裁判能识别已标注终态不代表自动奖励适合在线优化，模糊回合与域差异需要另测。
+
+## 工程实践
+
+裁判能识别已标注终态不代表自动奖励适合在线优化，模糊回合与域差异需要另测。
+
+
+## 局限与风险
+
+裁判能识别已标注终态不代表自动奖励适合在线优化，模糊回合与域差异需要另测。

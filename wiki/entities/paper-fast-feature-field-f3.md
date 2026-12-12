@@ -18,6 +18,8 @@ sources:
   - ../../sources/sites/fast-feature-field-f3.md
   - ../../sources/repos/fast-feature-fields.md
 summary: "Fast Feature Field (F³)（Science Robotics 2026；arXiv:2509.25146）由宾夕法尼亚大学 GRASP Lab 提出：以多分辨率哈希编码和排列不变网络把过去事件映射为预测性表示，支持光流、语义分割、立体匹配与单目度量深度；官方代码开放。"
+original:
+  - ../../sources/papers/last500-20261212-rank-274.md
 ---
 
 # Fast Feature Field (F³)：面向机器人感知的事件预测表示
@@ -162,3 +164,12 @@ sequenceDiagram
 - [F³ 项目页（架构与跨平台演示）](https://www.seas.upenn.edu/~richeek/f3/)
 - [官方仓库 Quickstart](https://github.com/grasp-lyrl/fast-feature-fields#quickstart)
 - [arXiv 论文全文](https://arxiv.org/abs/2509.25146)
+
+
+## 一手证据核对：arXiv v2 预测特征与附录 S.4
+
+作者把事件表示压缩后用于密集追踪与光流，S.4 的带宽结论用相同 TartanAir 划分和模拟事件比较。
+
+事件模拟器与真实器件的输出分布不同；比较应控制阈值、时间片和训练集，不把合成带宽收益当真实设备指标。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-274.md)。

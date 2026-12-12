@@ -29,6 +29,8 @@ sources:
   - ../../sources/sites/grounded-action-model.md
   - ../../sources/repos/grounded-action-model.md
 summary: "GAM（arXiv:2609.23863，Northwestern/UW/NUS）：冻结 WildDet3D 将语言/点/框解析为对象中心视觉+度量几何 token，MM-DiT+flow matching 预测动作块；RoboTwin 2.0 55.3%、LIBERO-PRO 61%、真机视觉偏移 17/20；官方 GitHub 待发布代码与权重。"
+original:
+  - ../../sources/papers/last500-20261212-rank-327.md
 ---
 
 # Grounded Action Model（GAM）：3D Grounding 作为机器人基础
@@ -184,3 +186,12 @@ flowchart TB
 - [Grounded Action Model 项目页](https://grounded-action-model.github.io/)
 - [WildDet3D（GAM grounding 骨干引用）](https://arxiv.org/abs/2609.23863) — 详见原文参考文献
 - [Physical Intelligence π0.5](https://arxiv.org/abs/2504.16054) — 主要 VLA 对照基线之一
+
+
+## 一手证据核对：表 I–IV 与实机末端任务
+
+表 I 的 50 项 RoboTwin 任务与表 II 的四类 LIBERO-PRO 扰动分开；YAM 实机只报告 20 次试验。
+
+3D 接地的观测改善不提供整机安全性证明；比较须匹配重排条件、传感和动作骨干。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-327.md)。

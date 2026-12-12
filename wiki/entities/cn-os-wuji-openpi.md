@@ -1,13 +1,16 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original:
+  - ../../sources/repos/rank500-20261212-583.md
 sources:
+  - ../../sources/repos/rank500-20261212-583.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/wuji-openpi.md
 summary: "舞肌科技 开源项目 wuji-openpi（VLA/操作模型）：扩展OpenPI以支持双臂与双Wuji Hand配置，连接ROS2 MCAP示范、LeRobot数据转换、pi0或pi0.5监督微调、策略服务和真机推理。…"
@@ -38,6 +41,8 @@ institutions:
 
 ## 核心原理
 
+固定说明给出双 7 自由度机械臂加双 20 自由度手的 54 维示例；训练和部署分别声明但须共同匹配动作维度。
+
 | 字段 | 内容 |
 |------|------|
 | 机构 | 舞肌科技 |
@@ -51,6 +56,8 @@ institutions:
 3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
 
 ## 局限与风险
+
+配置化不是自动重定向或跨形态零微调证明；已有 ROS 2 推理部署口径以所列硬件参考配置为准。
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
 - **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
@@ -118,6 +125,8 @@ sequenceDiagram
 - [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md)
 
 ## 参考来源
+
+- [固定版本原文核对](../../sources/repos/rank500-20261212-583.md)
 
 - [wuji-openpi 源码归档](../../sources/repos/wuji-openpi.md)（<https://github.com/wuji-technology/wuji-openpi>）
 

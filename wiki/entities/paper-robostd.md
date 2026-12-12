@@ -6,7 +6,7 @@ tags:
   - data-collection
   - demonstration
 status: complete
-updated: 2026-10-28
+updated: 2026-12-12
 arxiv: "2610.36685"
 project: https://huahungy.github.io/RoboSTD/
 code: https://github.com/HuaHungy/RoboSTD
@@ -16,7 +16,9 @@ related:
   - ../methods/imitation-learning.md
   - ../tasks/bimanual-manipulation.md
   - ../overview/embodied-station-2026-10-28-59-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-546.md
 sources:
+  - ../../sources/papers/last500-20261212-546.md
   - ../../sources/papers/robostd_arxiv_2610_36685.md
   - ../../sources/repos/robostd.md
   - ../../sources/sites/robostd.md
@@ -77,7 +79,7 @@ sequenceDiagram
 ## 实验与评测
 
 - 公众号转述：在仿真与真机 ALOHA 上验证，迁移价值依赖镜像可执行性与任务结构。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -101,6 +103,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-546.md)
+
 - [robostd_arxiv_2610_36685.md](../../sources/papers/robostd_arxiv_2610_36685.md)
 - [wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md](../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md)
 - [arXiv:2610.36685](https://arxiv.org/abs/2610.36685)
@@ -110,3 +114,19 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2610.36685)
 - [项目页](https://huahungy.github.io/RoboSTD/)
 - [https://github.com/HuaHungy/RoboSTD](https://github.com/HuaHungy/RoboSTD)
+
+
+## 原文边界核对
+
+RoboTwin 2.0 十项中，100 条每任务的原生双臂示范为 67.6%，从 50 条单臂生成的 RoboSTD 监督为 66.5%。
+
+此为协议内训练结果；镜像对称前提和实机误差需另测，不能说推荐直接零样本上机。
+
+## 工程实践
+
+此为协议内训练结果；镜像对称前提和实机误差需另测，不能说推荐直接零样本上机。
+
+
+## 局限与风险
+
+此为协议内训练结果；镜像对称前提和实机误差需另测，不能说推荐直接零样本上机。

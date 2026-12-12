@@ -6,7 +6,7 @@ tags:
   - embodied-agent
   - navigation
 status: complete
-updated: 2026-11-01
+updated: 2026-12-12
 arxiv: "2610.24464"
 project: https://cocacola-lab.github.io/Recursia-website/
 code: https://github.com/cocacola-lab/Recursia
@@ -16,11 +16,13 @@ related:
   - ../tasks/manipulation.md
   - ../overview/embodied-station-2026-11-01-56-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-385-learning-to-compose.md
   - ../../sources/papers/learning_to_compose_arxiv_2610_24464.md
   - ../../sources/repos/learning_to_compose.md
   - ../../sources/sites/learning-to-compose.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
 summary: "Learning to Compose（arXiv:2610.24464）：Recursia根据失败轨迹修复共享工具、技能契约和验证器，再冻结程序栈测试新组合；仿真与真机支持组合迁移，源端诊断仍依赖可获得的状态证据。"
+original: ../../sources/papers/health-next500-385-learning-to-compose.md
 ---
 
 # Learning to Compose（arXiv:2610.24464）
@@ -90,6 +92,20 @@ sequenceDiagram
 2. 核心机制：Recursia根据失败轨迹修复共享工具、技能契约和验证器，再冻结程序栈测试新组合；仿真与真机支持组合迁移，源端诊断仍依赖可获得的状态证据。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+保存供源任务诊断的证据、修复目标和留出组合任务的评估结果，区分改进流程与最终部署。
+
+## 局限与风险
+
+§5 提醒仿真诊断用真值且可易于重置，实际机器人未必具备；源和目标为同机体，不是跨机体验证。
+
+## 一手资料复核
+
+表 1 是 Franka FR3 和 Franka Hand 上的物理组合目标；表 2 只展示特定修复案例，不能读作完整 Long-Pro 基准。
+
+§5 提醒仿真诊断用真值且可易于重置，实际机器人未必具备；源和目标为同机体，不是跨机体验证。
+
 ## 关联页面
 
 - [llm-robotics-control-interfaces](../concepts/llm-robotics-control-interfaces.md)
@@ -98,6 +114,8 @@ sequenceDiagram
 - [embodied-station-2026-11-01-56-papers-technology-map](../overview/embodied-station-2026-11-01-56-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-385-learning-to-compose.md)
 
 - [learning_to_compose_arxiv_2610_24464.md](../../sources/papers/learning_to_compose_arxiv_2610_24464.md)
 - [wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md](../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md)

@@ -9,7 +9,7 @@ tags:
   - lerobot
   - open-source
 status: complete
-updated: 2026-11-05
+updated: 2026-12-12
 related:
   - ./paper-rcl-2507-05331-a-careful-examination-of-large-behavior-models-f.md
   - ./paper-diffusion-policy.md
@@ -19,10 +19,12 @@ related:
   - ../concepts/flow-matching-embodied-policy.md
   - ./lerobot.md
 sources:
+  - ../../sources/sites/last500-20261212-0074-multitask-dit-policy.md
   - ../../sources/blogs/bryson_jones_multitask_dit_policy_2026-03-30.md
   - ../../sources/papers/rcl_awesome_wam_2507_05331_a-careful-examination-of-large-behavior.md
   - ../../sources/repos/lerobot.md
 summary: "Multitask DiT Policy：Bryson Jones 依据 TRI LBM 论文公开信息复现并集成进 LeRobot 的语言条件扩散 Transformer 策略（CLIP 视觉/文本编码 + AdaLN DiT，可选扩散或 flow matching 目标）。它没有独立论文，不是 arXiv:2507.05331 本身。"
+original: ../../sources/sites/last500-20261212-0074-multitask-dit-policy.md
 ---
 
 # Multitask DiT Policy：LeRobot 中的语言条件扩散 Transformer 策略
@@ -161,6 +163,10 @@ sequenceDiagram
 | [LBM 论文条目](./paper-rcl-2507-05331-a-careful-examination-of-large-behavior-models-f.md) | DiT（论文 §IV） | CLIP 文本 | 论文本体，库内为清单索引页 |
 | [ScaleDP](./paper-scaledp-scaling-diffusion-transformer-policy.md) | 可扩展 DiT | 见原文 | 另一条 DiT 策略线 |
 
+## 工程实践：复核边界
+
+这是第三方复现而非 TRI/BD 官方模型；个别训练耗时是作者经验，缺标准消融。
+
 ## 关联页面
 
 - [LBM 论文条目（arXiv:2507.05331）](./paper-rcl-2507-05331-a-careful-examination-of-large-behavior-models-f.md)
@@ -176,9 +182,15 @@ sequenceDiagram
 
 ## 参考来源
 
+- [一手原文核对](../../sources/sites/last500-20261212-0074-multitask-dit-policy.md)：作者的复现把 2D 图形 DiT 主干转为 1D 动作序列，并同时实现传统扩散与 flow matching；LeRobot 集成版与独立仓并非所有功能一致。
+
 - [bryson_jones_multitask_dit_policy_2026-03-30](../../sources/blogs/bryson_jones_multitask_dit_policy_2026-03-30.md)
 - [rcl_awesome_wam_2507_05331 归档](../../sources/papers/rcl_awesome_wam_2507_05331_a-careful-examination-of-large-behavior.md)
 - [lerobot](../../sources/repos/lerobot.md) — 固定提交 9e5ee98 的 `policies/multi_task_dit/` 与文档
 - [arXiv:2507.05331](https://arxiv.org/abs/2507.05331)（TRI LBM 论文，已读 §IV 架构部分）
 - [LeRobot Multitask DiT 文档](https://github.com/huggingface/lerobot/blob/9e5ee9859480e425a97a6836bb3fee479539beb5/docs/source/multi_task_dit.mdx)
 - [Boston Dynamics 博文](https://bostondynamics.com/blog/large-behavior-models-atlas-find-new-footing/)（文档引用，本次未读）
+
+## 推荐继续阅读
+
+- [来源原文](https://brysonkjones.substack.com/p/dissecting-and-open-sourcing-multitask-diffusion-transformer-policy)

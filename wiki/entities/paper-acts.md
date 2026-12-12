@@ -6,7 +6,7 @@ tags:
   - world-model
   - adaptation
 status: complete
-updated: 2026-11-01
+updated: 2026-12-12
 arxiv: "2610.24285"
 project: https://acts-anon.github.io/
 related:
@@ -16,10 +16,12 @@ related:
   - ../concepts/tactile-sensing.md
   - ../overview/embodied-station-2026-11-01-56-papers-technology-map.md
 sources:
+  - ../../sources/papers/last500-20261212-0093-paper-acts.md
   - ../../sources/papers/acts_arxiv_2610_24285.md
   - ../../sources/sites/acts.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
 summary: "ACTS（arXiv:2610.24285）：ACTS把传感器运动与法向力变化作为共享动作，联合预测视觉和触觉；人类数据训练后出现机器人触觉迁移，但视觉迁移并不稳定，尚非闭环控制结论。"
+original: ../../sources/papers/last500-20261212-0093-paper-acts.md
 ---
 
 # ACTS（arXiv:2610.24285）
@@ -93,6 +95,14 @@ flowchart TD
 2. 核心机制：ACTS把传感器运动与法向力变化作为共享动作，联合预测视觉和触觉；人类数据训练后出现机器人触觉迁移，但视觉迁移并不稳定，尚非闭环控制结论。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践：复核边界
+
+短窗视频/触觉生成评价不是闭环接触成功；表 3 是遥操作轨迹上的预测实验。
+
+## 局限与风险
+
+短窗视频/触觉生成评价不是闭环接触成功；表 3 是遥操作轨迹上的预测实验。
+
 ## 关联页面
 
 - [world-action-models](../concepts/world-action-models.md)
@@ -102,6 +112,8 @@ flowchart TD
 - [embodied-station-2026-11-01-56-papers-technology-map](../overview/embodied-station-2026-11-01-56-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手原文核对](../../sources/papers/last500-20261212-0093-paper-acts.md)：表 1 的短时预测窗口是 8 帧约 0.53 秒；触觉帧持续性强，重复最近帧的 Copy 是实质基线，不能只看触觉的整图相似度。
 
 - [acts_arxiv_2610_24285.md](../../sources/papers/acts_arxiv_2610_24285.md)
 - [wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md](../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md)

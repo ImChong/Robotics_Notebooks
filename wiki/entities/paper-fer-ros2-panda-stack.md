@@ -14,6 +14,8 @@ sources:
   - ../../sources/sites/fer-ros2-google-sites.md
   - ../../sources/blogs/wechat_embodied_station_video_contact_control_10_papers_2026-08-22.md
 summary: "FER ROS 2 栈（arXiv:2608.19740）：异步硬件接口 + rate-matching + 位置域参考，恢复 Panda 可靠外部位置控制；站点演示齐全，公开代码链待发布。"
+original:
+  - ../../sources/papers/last500-20261212-rank-277.md
 ---
 
 # FER ROS 2 Panda 栈
@@ -31,6 +33,22 @@ summary: "FER ROS 2 栈（arXiv:2608.19740）：异步硬件接口 + rate-matchi
 | FER | Franka Emika Robot | 社区所称 Panda 研究臂 |
 | FCI | Franka Control Interface | 底层实时控制接口 |
 | ROS 2 | Robot Operating System 2 | 机器人中间件第二代 |
+
+## 关联页面
+
+[机器人操作](../tasks/manipulation.md)：对照具身策略输入、动作执行和任务指标。
+
+## 核心原理
+
+Franka ROS 2 实现将不同调度与控制设定下的循环时间分列，控制参数表与实测时序区分。
+
+## 工程实践
+
+单侧环频不代表端到端驱动可靠性；复测需记录内核、调度、接口和丢帧情况。
+
+## 局限与风险
+
+单侧环频不代表端到端驱动可靠性；复测需记录内核、调度、接口和丢帧情况。
 
 ## 为什么重要
 
@@ -97,3 +115,12 @@ flowchart LR
 ## 推荐继续阅读
 
 - [arXiv:2608.19740](https://arxiv.org/abs/2608.19740)
+
+
+## 一手证据核对：表 1–2、时序链与实验边界
+
+Franka ROS 2 实现将不同调度与控制设定下的循环时间分列，控制参数表与实测时序区分。
+
+单侧环频不代表端到端驱动可靠性；复测需记录内核、调度、接口和丢帧情况。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-277.md)。

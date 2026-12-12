@@ -6,7 +6,7 @@ tags:
   - planning
   - optimization
 status: complete
-updated: 2026-11-03
+updated: 2026-12-12
 arxiv: "2610.41324"
 code: https://github.com/opt-man/RapidDOC
 related:
@@ -14,7 +14,9 @@ related:
   - ../tasks/locomotion.md
   - ../concepts/sim2real.md
   - ../overview/embodied-station-2026-11-03-49-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-513.md
 sources:
+  - ../../sources/papers/last500-20261212-513.md
   - ../../sources/papers/rapiddoc_arxiv_2610_41324.md
   - ../../sources/repos/rapiddoc.md
   - ../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md
@@ -74,7 +76,7 @@ sequenceDiagram
 ## 实验与评测
 
 - 公众号未给具体数字，本页不引用。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -97,6 +99,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-513.md)
+
 - [rapiddoc_arxiv_2610_41324.md](../../sources/papers/rapiddoc_arxiv_2610_41324.md)
 - [wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md](../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md)
 - [arXiv:2610.41324](https://arxiv.org/abs/2610.41324)
@@ -105,3 +109,19 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.41324)
 - [https://github.com/opt-man/RapidDOC](https://github.com/opt-man/RapidDOC)
+
+
+## 原文边界核对
+
+论文将前向求解保留的 Riccati 因子作为预条件器，而非直接定义所求的反向导数，区分缓存算子和目标伴随系统。
+
+活动集变化是明确待解决方向；不能从该结果推断任意约束切换都能可靠求导。
+
+## 工程实践
+
+活动集变化是明确待解决方向；不能从该结果推断任意约束切换都能可靠求导。
+
+
+## 局限与风险
+
+活动集变化是明确待解决方向；不能从该结果推断任意约束切换都能可靠求导。

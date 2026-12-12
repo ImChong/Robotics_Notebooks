@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, dexterous-hand, hardware-design, retargeting, co-design, imitation-learning, teleoperation, act, dexycb]
 status: complete
-updated: 2026-10-17
+updated: 2026-12-12
 project_id: pact-hand-codesign
 arxiv: "2610.18443"
 project: https://pact-hand-2027.github.io
@@ -13,9 +13,11 @@ related:
   - ../tasks/teleoperation.md
   - ../methods/wilor.md
 sources:
+  - ../../sources/papers/health-next500-463-pact-hand-codesign.md
   - ../../sources/papers/pact-hand-codesign_arxiv_2610_18443.md
   - ../../sources/sites/pact-hand-codesign-project.md
 summary: "PACT（arXiv:2610.18443）：在可装配约束下联合优化 17 舵机机械手几何与非线性姿态重定向器；全关键点 RMSE 3.9 mm 对 LEAP Hand 12.8 mm，载重 2 kg 对 1 kg，YCB 抓取 86% 对 64%，ACT 在 54 条示范上 75% 到 94%；代码与 CAD 待论文发表发布。"
+original: ../../sources/papers/health-next500-463-pact-hand-codesign.md
 ---
 
 # PACT：把手的机械参数和姿态重定向一起优化
@@ -23,6 +25,10 @@ summary: "PACT（arXiv:2610.18443）：在可装配约束下联合优化 17 舵�
 **PACT 不是先设计手再调重定向，而是在装配可行约束下，同时优化机械手的几何参数与非线性姿态重定向器，使人手抓取姿态能被机器手逐关键点复现，并让遥操作与模仿学习直接受益。**
 
 论文 *PACT: Posture-Aligned Co-Design Technique for Hand Configuration and Retargeting in Multi-Finger Imitation Learning*（[arXiv:2610.18443](https://arxiv.org/abs/2610.18443)，[项目页](https://pact-hand-2027.github.io)），已投 ICRA 2027。
+
+## 一句话定义
+
+图 2 比较优化后手部关节结构与实际可制造布置；图 3 的负载结果在指定逐关节力矩限制下取得，表 I/II 用不同物体集合。
 
 ## 英文缩写速查
 
@@ -127,6 +133,12 @@ flowchart TB
 - 模仿学习试验次数少（18 + 12）。
 - 硬件、软件尚未公开；作者单位来自论文 HTML，项目页匿名。
 
+## 一手资料复核
+
+图 2 比较优化后手部关节结构与实际可制造布置；图 3 的负载结果在指定逐关节力矩限制下取得，表 I/II 用不同物体集合。
+
+台架抓取与演示不代表使用寿命、任意物体泛化或医疗假肢适配。
+
 ## 关联页面
 
 - [灵巧手运动学](../concepts/dexterous-kinematics.md) — 手部几何与关节配置的基础
@@ -136,6 +148,8 @@ flowchart TB
 - [WiLoR](../methods/wilor.md) — 论文使用的手姿估计
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-463-pact-hand-codesign.md)
 
 - [pact-hand-codesign_arxiv_2610_18443.md](../../sources/papers/pact-hand-codesign_arxiv_2610_18443.md) — 论文摘录与开源核查
 - [pact-hand-codesign-project.md](../../sources/sites/pact-hand-codesign-project.md) — 项目页归档

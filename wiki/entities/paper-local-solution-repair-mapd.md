@@ -6,7 +6,7 @@ tags:
   - mobile-manipulation
   - navigation
 status: complete
-updated: 2026-11-04
+updated: 2026-12-12
 arxiv: "2611.02090"
 code: https://github.com/Ethan-Schneider/LSR.git
 related:
@@ -15,10 +15,12 @@ related:
   - ../tasks/manipulation.md
   - ../overview/embodied-station-2026-11-04-57-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-392-local-solution-repair-mapd.md
   - ../../sources/papers/local_solution_repair_mapd_arxiv_2611_02090.md
   - ../../sources/repos/local_solution_repair_mapd.md
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
 summary: "Local Solution Repair MAPD（arXiv:2611.02090）：检测回退、拥堵停等行为，对多机器人取送计划局部修复；在长期仓储仿真中提高吞吐量，适合已有调度器增量优化，不能直接外推真仓效率。"
+original: ../../sources/papers/health-next500-392-local-solution-repair-mapd.md
 ---
 
 # Local Solution Repair MAPD（arXiv:2611.02090）
@@ -88,6 +90,20 @@ sequenceDiagram
 2. 核心机制：检测回退、拥堵停等行为，对多机器人取送计划局部修复；在长期仓储仿真中提高吞吐量，适合已有调度器增量优化，不能直接外推真仓效率。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+多机器人拣配以完成量和重规划代价双指标记录，避免把少走冤枉路等同任务吞吐。
+
+## 局限与风险
+
+数据来自所选地图和到达负载的模拟，真实执行冲突及通信延迟未由表 I 证明。
+
+## 一手资料复核
+
+表 I 的局部修复 LSRMCR 平均比基线少 14.6% 次非最优动作、吞吐高 5.9%；每地图和方法组合为 10 次模拟。
+
+数据来自所选地图和到达负载的模拟，真实执行冲突及通信延迟未由表 I 证明。
+
 ## 关联页面
 
 - [vision-language-navigation](../tasks/vision-language-navigation.md)
@@ -96,6 +112,8 @@ sequenceDiagram
 - [embodied-station-2026-11-04-57-papers-technology-map](../overview/embodied-station-2026-11-04-57-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-392-local-solution-repair-mapd.md)
 
 - [local_solution_repair_mapd_arxiv_2611_02090.md](../../sources/papers/local_solution_repair_mapd_arxiv_2611_02090.md)
 - [wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md](../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md)

@@ -21,6 +21,8 @@ sources:
   - ../../sources/repos/foragersim.md
   - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
 summary: "ForagerSim（arXiv:2610.26395）：ForagerSim独立调节感知、尺度、拓扑、动态和任务难度，对比学习策略、建图方案与人类；复杂大地图暴露推理瓶颈，人类参照样本也需谨慎解释。"
+original:
+  - ../../sources/papers/last500-20261212-rank-295.md
 ---
 
 # ForagerSim（arXiv:2610.26395）
@@ -36,6 +38,14 @@ summary: "ForagerSim（arXiv:2610.26395）：ForagerSim独立调节感知、尺�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | ForagerSim | ForagerSim: Evaluating Embodied Map-Based Reasoning in Large-Scale Dynamic Worlds | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+人类与模型比较要保持可用信息相同；合成环境中的回报不能作为实地导航能力保证。
+
+## 局限与风险
+
+人类与模型比较要保持可用信息相同；合成环境中的回报不能作为实地导航能力保证。
 
 ## 为什么重要
 
@@ -109,3 +119,12 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.26395)
 - [https://github.com/MrTomzor/foragersim](https://github.com/MrTomzor/foragersim)
+
+
+## 一手证据核对：表 1–3 与造景/观察设定
+
+模拟比较八种地图配置，表 2 给每回合平均回报，表 3 再列覆盖等其他指标；人类对照并不获得位置观测。
+
+人类与模型比较要保持可用信息相同；合成环境中的回报不能作为实地导航能力保证。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-295.md)。

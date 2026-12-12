@@ -20,6 +20,8 @@ sources:
   - ../../sources/repos/k_aoi.md
   - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
 summary: "K-AoI（arXiv:2610.26201）：K-AoI用瞬时笛卡尔速度加权信息年龄，让数字孪生同步评测反映运动后果；机械臂与Unity测试床覆盖不同网络条件，是对时间指标的补充。"
+original:
+  - ../../sources/papers/last500-20261212-rank-365.md
 ---
 
 # K-AoI（arXiv:2610.26201）
@@ -35,6 +37,14 @@ summary: "K-AoI（arXiv:2610.26201）：K-AoI用瞬时笛卡尔速度加权信�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | K-AoI | K-AoI: A Spatio-Temporal Synchronization Metric for Digital Twin-based Teleoperation in Dynamic Network Environments | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+没有网络扰动的设定也受转发周期影响；仿真链路指标不能直接替代端对端遥操作安全检查。
+
+## 局限与风险
+
+没有网络扰动的设定也受转发周期影响；仿真链路指标不能直接替代端对端遥操作安全检查。
 
 ## 为什么重要
 
@@ -107,3 +117,12 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.26201)
 - [https://github.com/luziyaotian/kaoi-testbed](https://github.com/luziyaotian/kaoi-testbed)
+
+
+## 一手证据核对：表 I–III 与网络扰动协议
+
+作者将时效与空间同步组合，分别比较原有指标和 tc netem 设置下的统计表现。
+
+没有网络扰动的设定也受转发周期影响；仿真链路指标不能直接替代端对端遥操作安全检查。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-365.md)。

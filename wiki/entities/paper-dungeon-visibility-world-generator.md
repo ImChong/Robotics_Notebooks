@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-generation, visibility, line-of-sight, exploration, coverage, procedural-environment, rust, python, simulation]
 status: complete
-updated: 2026-10-15
+updated: 2026-12-12
 project_id: dungeon-visibility-world-generator
 arxiv: "2610.19523"
 code: "https://github.com/EdwinMeriaux/Dungeon_and_Visibility_World_Generator"
@@ -11,12 +11,17 @@ related:
   - "../tasks/autonomous-exploration.md"
   - "../concepts/robot-simulation-three-layers.md"
   - "../concepts/configuration-space.md"
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-240.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-240.md
   - "../../sources/papers/dungeon_visibility_arxiv_2610_19523.md"
 summary: 可控的 2D/3D 地牢环境生成器，输出连续几何与离散占据网格，并用 Rust 视线引擎计算可见性，服务探索、覆盖与多智能体的可复现实验。
 ---
 
 # 地牢与可见性世界生成器：可复现的探索实验环境
+
+## 一句话定义
 
 **一句话定义：** 一个可配置的 2D / 3D 地牢环境生成器，同时给出连续自由空间、离散占据网格与视线可见性数据，用于可复现的探索、覆盖与观测部署实验。
 
@@ -132,6 +137,12 @@ sequenceDiagram
 - **许可证未核实：** 仓库根目录未见 LICENSE 文件。
 - **依赖：** 需要 Rust 工具链与 Python 3.11；论文环境与最新仓库的差异未核实。
 
+### 原文核对：证据与适用边界
+
+Table 1 对每类固定世界报告生成耗时，Table 2 将重复调用与该世界首个计时运行比对。
+
+重放确定性不代表覆盖全部世界分布或真实机器人感知性能。
+
 ## 关联页面
 
 - [程序化地形生成](../concepts/procedural-terrain-generation.md) — 相邻的程序化环境生成方法
@@ -140,6 +151,8 @@ sequenceDiagram
 - [位形空间](../concepts/configuration-space.md) — 几何与自由空间表示的基础概念
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-240.md)
 
 - [Dungeon and Visibility World Generator 来源归档](../../sources/papers/dungeon_visibility_arxiv_2610_19523.md)
 - 微信「具身站 31 篇论文」摘要：[sources/raw/wechat_embodied_station_robot_31_papers_2026-10-15.md](../../sources/raw/wechat_embodied_station_robot_31_papers_2026-10-15.md)

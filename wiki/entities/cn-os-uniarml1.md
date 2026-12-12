@@ -1,13 +1,16 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original:
+  - ../../sources/repos/rank500-20261212-572.md
 sources:
+  - ../../sources/repos/rank500-20261212-572.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/uniarml1.md
 summary: "宇树科技 开源项目 UniArmL1（遥操作与数据采集）：遥操作与数据采集：人体/设备输入映射为机器人动作并记录示范数据…"
@@ -38,6 +41,8 @@ institutions:
 
 ## 核心原理
 
+官方材料把 UniArmL1 描述为六自由度机械臂及遥操作框架，含三种控制模式和面向 Unitree LeRobot 的采集接口。
+
 | 字段 | 内容 |
 |------|------|
 | 机构 | 宇树科技 |
@@ -51,6 +56,8 @@ institutions:
 3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
 
 ## 局限与风险
+
+遥操作流程静态可读不代表所有模式可同时启用，也不证明真机标定或负载下控制稳定。
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
 - **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
@@ -106,6 +113,8 @@ sequenceDiagram
 - [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md)
 
 ## 参考来源
+
+- [固定版本原文核对](../../sources/repos/rank500-20261212-572.md)
 
 - [UniArmL1 源码归档](../../sources/repos/uniarml1.md)（<https://github.com/unitreerobotics/UniArmL1>）
 

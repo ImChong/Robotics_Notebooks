@@ -7,15 +7,17 @@ tags:
   - industry
   - humanoid-hardware
 status: complete
-updated: 2026-11-03
+updated: 2026-12-12
 related:
   - ../concepts/dexterous-kinematics.md
   - ../entities/cn-os-linkerhand-python-sdk.md
   - ../entities/cn-os-linkerhand-urdf.md
   - ../concepts/dexterous-hand-industry-core-players.md
 sources:
+  - ../../sources/sites/last500-20261212-0065-linkerbot-linker-hand.md
   - ../../sources/blogs/wechat_zane_hub_dexterous_hand_core_players_2026-11-03.md
 summary: "灵心巧手的 Linker Hand 系列覆盖 11 到 42 个自由度，用「自由度矩阵」覆盖长尾需求，并推开源灵巧手换取开发者与场景数据。"
+original: ../../sources/sites/last500-20261212-0065-linkerbot-linker-hand.md
 ---
 
 # 灵心巧手 Linker Hand
@@ -93,6 +95,8 @@ flowchart TD
 - [机器人操作系统与末端执行器](../methods/robotic-manipulation-systems.md)：了解机械臂、末端与控制接口。
 
 ## 参考来源
+
+- [一手原文核对](../../sources/sites/last500-20261212-0065-linkerbot-linker-hand.md)：L20 规格将 16 主动自由度与 5 被动自由度区分；21 处关节与 21 个驱动轴不是同一说法，比较不同手型要按主动维度。
 
 - [wechat_zane_hub_dexterous_hand_core_players_2026-11-03.md](../../sources/blogs/wechat_zane_hub_dexterous_hand_core_players_2026-11-03.md)
 - [原文（微信公众号）](https://mp.weixin.qq.com/s/GgZdcerpXldZ0C_KvwFBoA)

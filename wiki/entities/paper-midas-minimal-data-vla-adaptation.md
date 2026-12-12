@@ -7,15 +7,17 @@ tags:
   - rl
   - cmu
 status: complete
-updated: 2026-10-03
+updated: 2026-12-12
 arxiv: "2608.11363"
 related:
   - ../methods/vla.md
   - ../overview/vla-weekly-trends-2026-08-10-part2-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-405-midas-minimal-data-vla-adaptation.md
   - ../../sources/papers/midas-minimal-data-vla-adaptation_arxiv_2608_11363.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part2.md
 summary: "MiDAS（arXiv:2608.11363）：少量专家示范先模仿启动，再自主试错并按结果筛选更有效动作，从易失败状态逐步稳定并泛化到示范外情况。"
+original: ../../sources/papers/health-next500-405-midas-minimal-data-vla-adaptation.md
 ---
 
 # MiDAS（arXiv:2608.11363）
@@ -93,12 +95,28 @@ flowchart TD
 2. 开源结论：**待核实** — 以项目页/仓库实际链接为准。
 3. 横向对照见 [第二篇技术地图](../overview/vla-weekly-trends-2026-08-10-part2-technology-map.md)。
 
+## 工程实践
+
+区分单示范与后续交互，复用一条示范不表示没有在线适配所需环境。
+
+## 局限与风险
+
+真机表混合 ID/OOD 配置，不给广泛泛化担保；附录还有所有被测方式均失败的任务。
+
+## 一手资料复核
+
+表 1 的单示范适配报三个种子均值/标准差，所测任务的原零样本 π 为 0%；表 3 为改变物体位置姿态的 15 个真实回合。
+
+真机表混合 ID/OOD 配置，不给广泛泛化担保；附录还有所有被测方式均失败的任务。
+
 ## 关联页面
 
 - [VLA（Vision-Language-Action）](../methods/vla.md)
 - [一周 VLA 趋势技术地图（第二篇）](../overview/vla-weekly-trends-2026-08-10-part2-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-405-midas-minimal-data-vla-adaptation.md)
 
 - [wechat_duomo_vla_weekly_trends_2026-08-10_part2.md](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part2.md)
 - [arXiv:2608.11363](https://arxiv.org/abs/2608.11363)

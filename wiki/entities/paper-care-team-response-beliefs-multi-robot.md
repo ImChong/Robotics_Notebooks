@@ -8,7 +8,7 @@ tags:
   - manipulation
   - belief
 status: complete
-updated: 2026-10-14
+updated: 2026-12-12
 arxiv: "2610.14551"
 project: https://jeong-zju.github.io/care/
 related:
@@ -17,7 +17,10 @@ related:
   - ../tasks/manipulation.md
   - ./paper-akule-sparse-interaction-diffusion.md
   - ../overview/embodied-station-2026-10-14-41-papers-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-175.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-175.md
   - ../../sources/papers/care_team_response_beliefs_multi_robot_arxiv_2610_14551.md
   - ../../sources/sites/care-team-response-beliefs-multi-robot.md
   - ../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md
@@ -94,6 +97,20 @@ flowchart TD
 2. 核心机制：动作条件信念 + 选择性修正。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+保留同一候选集，再逐层比较反应估计和双机任务结果。
+
+## 局限与风险
+
+留出决策层表现不能替代多机失联、动态调度或真实生产的可靠性评估。
+
+### 原文核对：证据与适用边界
+
+Table II 对 180 个留出决策按轨迹分组交叉验证；Table III 固定候选来区分队友反应预测对决策的影响。
+
+留出决策层表现不能替代多机失联、动态调度或真实生产的可靠性评估。
+
 ## 关联页面
 
 - [marl](../methods/marl.md)
@@ -103,6 +120,8 @@ flowchart TD
 - [embodied-station-2026-10-14-41-papers-technology-map](../overview/embodied-station-2026-10-14-41-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-175.md)
 
 - [care_team_response_beliefs_multi_robot_arxiv_2610_14551.md](../../sources/papers/care_team_response_beliefs_multi_robot_arxiv_2610_14551.md)
 - [wechat_embodied_station_41_papers_streamingwam_2026-10-14.md](../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md)

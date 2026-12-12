@@ -3,7 +3,7 @@ type: entity
 project_id: kandinsky-6-video
 tags: [paper, video-generation, audio-generation, diffusion, multimodal, arxiv]
 status: complete
-updated: 2026-10-11
+updated: 2026-12-12
 arxiv: "2610.05608"
 project: https://kandinskylab.ai/models/video/
 code: https://github.com/kandinskylab/kandinsky-6
@@ -11,15 +11,21 @@ related:
   - ./paper-ultratext-bench.md
   - ../concepts/diffusion-model.md
 sources:
+  - ../../sources/papers/health-next500-367-kandinsky-6-video.md
   - ../../sources/papers/kandinsky_6_video_arxiv_2610_05608.md
   - ../../sources/sites/kandinsky-6-video.md
   - ../../sources/repos/kandinsky-6.md
 summary: "Kandinsky 6.0 Video（arXiv:2610.05608）：双流 CrossDiT 对齐音视频扩散流，Lite/Pro 为 3B/29B，支持同步短片生成并开放官方代码。"
+original: ../../sources/papers/health-next500-367-kandinsky-6-video.md
 ---
 
 # Kandinsky 6.0 Video：同步生成视频与音频
 
 Kandinsky 6.0 Video 是一组双流扩散基础模型，以跨模态注意力连接视频与音频生成，支持文本或图像条件的同步音视频片段。
+
+## 一句话定义
+
+表 1 将视觉微调和同步微调分开；语音场景数分别为 493 和 1069。表 2 区分 Lite、Pro 架构，§6 另谈部署优化。
 
 ## 英文缩写速查
 
@@ -105,6 +111,12 @@ README 标注需要 NVIDIA GPU、Python 3.13/3.14；另有 ComfyUI、Diffusers�
 
 片长约 5 秒，不证明长视频一致性；Pro 计算开销较高，可能需要 CPU offload。人评存在样本与主观性边界，VSR 输出应与基础输出分别评测。
 
+## 一手资料复核
+
+表 1 将视觉微调和同步微调分开；语音场景数分别为 493 和 1069。表 2 区分 Lite、Pro 架构，§6 另谈部署优化。
+
+作者限制为最长 5 秒；Full HD 来自超分，不是原生生成。
+
 ## 关联页面
 
 - [UltraText Bench](./paper-ultratext-bench.md) — 图像视觉文本评价
@@ -113,6 +125,8 @@ README 标注需要 NVIDIA GPU、Python 3.13/3.14；另有 ComfyUI、Diffusers�
 - [Generative World Models (生成式世界模型)](../methods/generative-world-models.md)：该模型体现的同步多模态扩散视频生成技术可用于具身研究中的多模态仿真素材合成与时序视觉生成参考。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-367-kandinsky-6-video.md)
 
 - [论文摘录](../../sources/papers/kandinsky_6_video_arxiv_2610_05608.md)
 - [项目页归档](../../sources/sites/kandinsky-6-video.md)

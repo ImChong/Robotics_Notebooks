@@ -8,7 +8,7 @@ tags:
   - tsinghua
   - open-source
 status: complete
-updated: 2026-10-03
+updated: 2026-12-12
 arxiv: "2609.29718"
 code: https://github.com/Einsia/PPTBench
 related:
@@ -18,7 +18,9 @@ related:
   - ../methods/aspire.md
   - ../methods/enpire.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
+original: ../../sources/papers/last500-20261212-492.md
 sources:
+  - ../../sources/papers/last500-20261212-492.md
   - ../../sources/papers/pptbench_arxiv_2609_29718.md
   - ../../sources/sites/pptbench-lab-einsia.md
   - ../../sources/repos/pptbench.md
@@ -146,6 +148,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-492.md)
+
 - [pptbench_arxiv_2609_29718](../../sources/papers/pptbench_arxiv_2609_29718.md)
 - [pptbench-lab-einsia](../../sources/sites/pptbench-lab-einsia.md)
 - [pptbench 仓库](../../sources/repos/pptbench.md)
@@ -154,3 +158,19 @@ sequenceDiagram
 
 - [arXiv:2609.29718](https://arxiv.org/abs/2609.29718)
 - [PPTBench 项目页](https://lab.einsia.ai/pptbench)
+
+
+## 核心原理
+
+全部 31 配置产生 15,500 项模型—任务配对，其中 3,908 项同时通过两个硬门；表 2 只在这些通过件统计细粒度扣分。
+
+
+## 原文边界核对
+
+全部 31 配置产生 15,500 项模型—任务配对，其中 3,908 项同时通过两个硬门；表 2 只在这些通过件统计细粒度扣分。
+
+有可打开格式不等于编辑结构或视觉正确，门后错误比例不能推广到所有输入。
+
+## 工程实践
+
+有可打开格式不等于编辑结构或视觉正确，门后错误比例不能推广到所有输入。

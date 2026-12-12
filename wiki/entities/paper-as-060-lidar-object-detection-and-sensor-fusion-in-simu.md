@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-12
 venue: "Chalmers University of Technology (master's thesis)"
 summary: "LongchaoDa AwesomeSim2Real 收录；分组 Observation / Sensor Fusion。 本页是清单索引，细节以原文为准。"
 related:
@@ -11,11 +11,13 @@ related:
   - ../concepts/sim2real.md
   - ../methods/reinforcement-learning.md
   - ../tasks/manipulation.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-130.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-130.md
   - ../../sources/papers/lc_awesome_sim2real_noarxiv_060_lidar-object-detection-and-sensor-fusion.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
-original: ../../sources/papers/lc_awesome_sim2real_noarxiv_060_lidar-object-detection-and-sensor-fusion.md
 ---
 
 # LiDAR Object Detection and-Sensor Fusion in Simulation Environments Sensor mo...
@@ -102,6 +104,12 @@ flowchart LR
 1. 不要把 Awesome 条目的分组标签当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
 
+### 原文核对：证据与适用边界
+
+§4.2 把 KITTI 原始 Velodyne 点按扫描环与角度列过滤再经 ROS 发布；§5 分开展示包围盒和反射率网络结果。
+
+这是学位论文里的数据处理/仿真探索，不是实际道路融合和闭环安全验证。
+
 ## 关联页面
 
 - 列表实体：[AwesomeSim2Real](../entities/awesome-sim2real.md)
@@ -112,6 +120,8 @@ flowchart LR
 - [Sim2Real 迁移工作流](../methods/sim2real-transfer-workflow.md)：对照仿真与真实环境的迁移验证。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-130.md)
 
 - [`sources/papers/lc_awesome_sim2real_noarxiv_060_lidar-object-detection-and-sensor-fusion.md`](../../sources/papers/lc_awesome_sim2real_noarxiv_060_lidar-object-detection-and-sensor-fusion.md) — 本条目策展摘录
 - [`sources/papers/lc_awesome_sim2real_catalog.md`](../../sources/papers/lc_awesome_sim2real_catalog.md) — 列表总表

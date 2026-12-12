@@ -20,6 +20,8 @@ sources:
   - ../../sources/sites/embodied-at-sea.md
   - ../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md
 summary: "Embodied at Sea（arXiv:2610.38199）：研究比较水下操作中的观测设计和策略架构，并报告海域作业案例。"
+original:
+  - ../../sources/papers/last500-20261212-rank-252.md
 ---
 
 # Embodied at Sea（arXiv:2610.38199）
@@ -35,6 +37,14 @@ summary: "Embodied at Sea（arXiv:2610.38199）：研究比较水下操作中的
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | Embodied at Sea | Embodied at Sea: Imitation Learning for Multi-Task Underwater Manipulation | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+照明、水流和定位会影响执行；不能从有限操作样本推断通用海上作业能力。
+
+## 局限与风险
+
+照明、水流和定位会影响执行；不能从有限操作样本推断通用海上作业能力。
 
 ## 为什么重要
 
@@ -118,3 +128,12 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.38199)
 - [项目页](https://lair-research-nyu.github.io/Embodied-at-Sea/)
+
+
+## 一手证据核对：表 II 与野外任务、昼夜条件
+
+原文在船骸与其他水下场景执行模仿学习任务，另按昼夜记录结果；昼间 63.9% 来自 97 次试验。
+
+照明、水流和定位会影响执行；不能从有限操作样本推断通用海上作业能力。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-252.md)。

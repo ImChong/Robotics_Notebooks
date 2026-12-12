@@ -7,17 +7,19 @@ tags:
   - manipulation
   - fine-tuning
 status: complete
-updated: 2026-09-27
+updated: 2026-12-12
 arxiv: "2608.15285"
 code: https://github.com/Grinffin/PhaseLoRA
 related:
   - ../methods/vla.md
   - ../overview/vla-weekly-trends-2026-08-10-part4-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-482-phaselora.md
   - ../../sources/papers/phaselora_arxiv_2608_15285.md
   - ../../sources/repos/phaselora.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part4.md
 summary: "PhaseLoRA（arXiv:2608.15285）：按操作阶段（精细控制倾向 + 事件强度弱监督）动态调整 action expert 内 LoRA 方向，骨干大多冻结。"
+original: ../../sources/papers/health-next500-482-phaselora.md
 ---
 
 # PhaseLoRA（arXiv:2608.15285）
@@ -88,12 +90,28 @@ sequenceDiagram
 2. 开源结论：**已开源** — 以项目页/仓库实际链接为准。
 3. 横向对照见 [第四篇技术地图](../overview/vla-weekly-trends-2026-08-10-part4-technology-map.md)。
 
+## 工程实践
+
+比较低秩适配时同时固定可训练参数规模、动作策略基座和随机种子，区分速度与成功率。
+
+## 局限与风险
+
+条件描述子为弱监督；指定实机任务不能说明任意新动作阶段都能识别或适配。
+
+## 一手资料复核
+
+表 1 标准 LIBERO 四套用三个种子，表 2 真实任务每种子十回合，表 3 用随机条件描述子和标量门控消融区分两类机制。
+
+条件描述子为弱监督；指定实机任务不能说明任意新动作阶段都能识别或适配。
+
 ## 关联页面
 
 - [VLA（Vision-Language-Action）](../methods/vla.md)
 - [一周 VLA 趋势技术地图（第四篇）](../overview/vla-weekly-trends-2026-08-10-part4-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-482-phaselora.md)
 
 - [wechat_duomo_vla_weekly_trends_2026-08-10_part4.md](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part4.md)
 - [arXiv:2608.15285](https://arxiv.org/abs/2608.15285)

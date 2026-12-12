@@ -8,7 +8,7 @@ tags:
   - navigation
   - hku
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.29881"
 code: https://github.com/mx-liu6/OptiGeo
 related:
@@ -18,11 +18,13 @@ related:
   - ./paper-monocular-depth-estimation-survey.md
   - ../overview/open-source-system-loop-7-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-457-optigeo.md
   - ../../sources/papers/optigeo_arxiv_2608_29881.md
   - ../../sources/blogs/wechat_embodied_station_7_papers_open_source_system_loop_2026-09-01.md
   - ../../sources/sites/optigeo.md
   - ../../sources/repos/mx-liu6-optigeo.md
 summary: "OptiGeo（arXiv:2608.29881，HKU 等）：bias-aware 训练修复透明/反光/镜面场景的 sensor-induced supervision bias；30M 参数超 300M 单目与十亿级多视角基线；mx-liu6/OptiGeo 与 HF 权重已开源。"
+original: ../../sources/papers/health-next500-457-optigeo.md
 ---
 
 # OptiGeo：光学挑战场景的高效单目几何感知
@@ -68,6 +70,10 @@ flowchart LR
   model --> deploy[具身导航/感知]
 ```
 
+## 核心原理
+
+表 3 ClearGrasp 真集对整张图统计；表 4 特别注明 TransCG 前三个测试场景；训练表还区分实景与合成源。
+
 ## 评测
 
 | 对比 | 读法 |
@@ -102,6 +108,10 @@ sequenceDiagram
     Repo-->>Dev: 深度/几何输出
 ```
 
+## 工程实践
+
+记录透明区域和整图的误差口径，区分测试集及尺度校准方法。
+
 ## 局限与风险
 
 - **场景覆盖：** 主要针对光学挑战子集，通用开放域未必全面领先。
@@ -122,6 +132,12 @@ sequenceDiagram
 - **评测口径限定**：领先结论限于透明/反光/镜面 benchmark 子集（本页「局限与风险」已注明），搬到通用开放域需重新评测。
 - 在感知栈中的位置见 [Query：机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md)。
 
+## 一手资料复核
+
+表 3 ClearGrasp 真集对整张图统计；表 4 特别注明 TransCG 前三个测试场景；训练表还区分实景与合成源。
+
+§8 指出单目法无显式跨帧一致性，度量尺度依赖补充条件；单帧质量不能代替移动机器人几何稳定性。
+
 ## 关联页面
 
 - [视觉–语言导航（VLN）](../tasks/vision-language-navigation.md)
@@ -136,6 +152,8 @@ sequenceDiagram
 - [arXiv:2608.29881](https://arxiv.org/abs/2608.29881)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-457-optigeo.md)
 
 - [optigeo_arxiv_2608_29881.md](../../sources/papers/optigeo_arxiv_2608_29881.md)
 - [具身智能小站 2026-09-01 七篇盘点](../../sources/blogs/wechat_embodied_station_7_papers_open_source_system_loop_2026-09-01.md)

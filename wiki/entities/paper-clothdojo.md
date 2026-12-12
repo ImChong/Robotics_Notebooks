@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-11-03
+updated: 2026-12-12
 arxiv: "2611.01190"
 project: https://clothdojo.github.io/
 code: https://github.com/clothdojo/clothdojo.github.io
@@ -17,7 +17,10 @@ related:
   - ../tasks/bimanual-manipulation.md
   - ../overview/embodied-station-2026-11-03-49-papers-technology-map.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-186.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-186.md
   - ../../sources/papers/clothdojo_arxiv_2611_01190.md
   - ../../sources/repos/clothdojo.md
   - ../../sources/sites/clothdojo.md
@@ -92,6 +95,20 @@ sequenceDiagram
 2. 核心机制：官方仓库提供衣物展平与折叠的仿真基准、固定初态和统一成功判据，并支持生成轨迹与随机化图像数据；本次未能读取论文全文，暂不转述性能数字。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+织物场景对照先约定状态发布/取样时间，原样保留物体与评测条件。
+
+## 局限与风险
+
+有限衣物、初始状态与设备上的验证不能推出适用所有材质、衣型或真实折叠工作站。
+
+### 原文核对：证据与适用边界
+
+论文注明平整可视化采用较晚发布状态，而 Table II 测首个评测状态，视觉示例并非同一时刻的定量结果。
+
+有限衣物、初始状态与设备上的验证不能推出适用所有材质、衣型或真实折叠工作站。
+
 ## 关联页面
 
 - [simulation-evaluation-infrastructure](../concepts/simulation-evaluation-infrastructure.md)
@@ -102,6 +119,8 @@ sequenceDiagram
 - [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 本页可归入其 ③ 策略任务成功率评测层（双臂衣物展平/折叠）：固定初态与统一成功判据，防止在初态与成功口径不一致的衣物实验之间跨论文直接比榜。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-186.md)
 
 - [clothdojo_arxiv_2611_01190.md](../../sources/papers/clothdojo_arxiv_2611_01190.md)
 - [wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md](../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md)

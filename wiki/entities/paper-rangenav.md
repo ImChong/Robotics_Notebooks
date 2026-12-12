@@ -6,7 +6,7 @@ tags:
   - navigation
   - planning
 status: complete
-updated: 2026-10-29
+updated: 2026-12-12
 arxiv: "2610.29845"
 project: https://rangenav.github.io/
 related:
@@ -14,7 +14,9 @@ related:
   - ../tasks/vision-language-navigation.md
   - ../concepts/sim2real.md
   - ../overview/embodied-station-2026-10-29-58-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-512.md
 sources:
+  - ../../sources/papers/last500-20261212-512.md
   - ../../sources/papers/rangenav_arxiv_2610_29845.md
   - ../../sources/sites/rangenav.md
   - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
@@ -78,7 +80,7 @@ flowchart TD
 ## 实验与评测
 
 - 公众号未给具体数字，本页不引用。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -101,6 +103,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-512.md)
+
 - [rangenav_arxiv_2610_29845.md](../../sources/papers/rangenav_arxiv_2610_29845.md)
 - [wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md](../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md)
 - [arXiv:2610.29845](https://arxiv.org/abs/2610.29845)
@@ -110,3 +114,19 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.29845)
 - [项目页](https://rangenav.github.io/)
+
+
+## 原文边界核对
+
+表 II 的 LiDAR 和深度全场景 SPL 分别为 85.11% 和 84.53%；表 IV 是同网络结构不同预训练的成功率，不是 SPL。
+
+表 III 并行环境数是显存和实现配置下的容量，不是硬件控制频率。
+
+## 工程实践
+
+表 III 并行环境数是显存和实现配置下的容量，不是硬件控制频率。
+
+
+## 局限与风险
+
+表 III 并行环境数是显存和实现配置下的容量，不是硬件控制频率。

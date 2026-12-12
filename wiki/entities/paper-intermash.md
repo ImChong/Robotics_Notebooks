@@ -14,6 +14,8 @@ sources:
   - ../../sources/sites/intermash.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_perception_action_transfer_2026-09-17.md
 summary: "InterMASH（arXiv:2609.18504）：球谐 anchor 统一人手/机械手局部几何；条件 DiT 联合生成手形与接触；Barrett 混合训练 90.30%；代码待发布。"
+original:
+  - ../../sources/papers/last500-20261212-rank-360.md
 ---
 
 # InterMASH（arXiv:2609.18504）
@@ -31,6 +33,14 @@ summary: "InterMASH（arXiv:2609.18504）：球谐 anchor 统一人手/机械手
 | DiT | Diffusion Transformer | 扩散 Transformer 生成骨干 |
 | IK | Inverse Kinematics | 由 patch 几何恢复关节姿态 |
 | MANO | hand Model with Articulated and Non-rigid defOrmations | 人手参数化模型 |
+
+## 工程实践
+
+穿透、关节多样性与成功率单列；模拟扰动通过并不表明实机持物保障。
+
+## 局限与风险
+
+穿透、关节多样性与成功率单列；模拟扰动通过并不表明实机持物保障。
 
 ## 为什么重要
 
@@ -116,3 +126,12 @@ flowchart LR
 
 - [InterMASH 项目页](https://inter-mash.github.io/)
 - [arXiv PDF](https://arxiv.org/pdf/2609.18504)
+
+
+## 一手证据核对：arXiv v1 表 1–2、§5 跨本体抓取
+
+DexGraspNet 表 1 的单方向扰动稳定为 91.9%，六方向为 53.5%，两者判据不同，六方向略低于 DGA 的 53.6%。
+
+穿透、关节多样性与成功率单列；模拟扰动通过并不表明实机持物保障。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-360.md)。

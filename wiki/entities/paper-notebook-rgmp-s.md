@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, humanoid, manipulation, vlm, spiking-neural-network, skill-selection, data-efficiency, whu]
 status: complete
-updated: 2026-09-28
+updated: 2026-12-12
 arxiv: "2601.09031"
 code: https://github.com/xtli12/RGMP-S
 related:
@@ -14,8 +14,10 @@ related:
   - ./paper-octo.md
   - ./paper-diffusion-policy.md
 sources:
+  - ../../sources/papers/health-next500-439-notebook-rgmp-s.md
   - ../../sources/papers/humanoid_pnb_rgmp-s.md
 summary: "RGMP-S 把\"人形机器人做长程操作\"拆成两段：上层让 VLM 在轻量级 2D 几何先验的帮助下\"看懂场景 → 选对技能 → 拆分任务\"；下层让一种递归自适应脉冲网络（RASNet）在稀疏示范下学到时间一致的动作，避免过拟合。ManiSkill2 + 3 个真机平台上验证有效。"
+original: ../../sources/papers/health-next500-439-notebook-rgmp-s.md
 ---
 
 # Generalizable Geometric Prior and Recurrent Spiking Feature Learning for Humanoid Robot Manipulation
@@ -120,6 +122,10 @@ sequenceDiagram
 - 验证覆盖 ManiSkill2 仿真与 3 个真机平台：零样本抓取平均 0.89（最强基线 Dex-VLA 0.77），同时保持 75.2 Hz 推理。
 - 与前作 RGMP 相比增益不大（平均 0.87 → 0.89，芬达罐略降），主要改进在新物体上；真正的边界是毫米级接触精度场景，所有方法都会失败。
 
+## 工程实践
+
+把选对技能、几何可达与执行完成分开记录，不把酒吧取放演示与锚定仿真榜单直接合并。
+
 ## 局限与风险
 
 - **高精度接触场景仍失败**：毛巾完全贴平桌面时夹爪插入余量只有毫米级；插充电器对准公差严于 5 mm 时，夹爪自遮挡使视觉反馈不足。作者建议引入触觉或主动视觉。
@@ -137,12 +143,20 @@ sequenceDiagram
 - 对比基线 Octo：[paper-octo](./paper-octo.md)
 - 对比基线 Diffusion Policy：[paper-diffusion-policy](./paper-diffusion-policy.md)
 
+## 一手资料复核
+
+图 7 的叠毛巾等长程实验与图 8 ManiSkill2 指标不同；图 12 特别列失败案例，表 4 是组织擦拭子任务的组件消融。
+
+几何先验和循环特征针对报告的视角和任务，不保证任意未见物体、精度或长时域可靠性。
+
 ## 关联页面
 
 - [机器人操作](../tasks/manipulation.md)：了解物体操作和抓取任务。
 - [智能体机器人操作策略](../methods/agentic-manipulation-policies.md)：对照智能体、机器人接口与执行反馈。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-439-notebook-rgmp-s.md)
 
 - [humanoid_pnb_rgmp-s.md](../../sources/papers/humanoid_pnb_rgmp-s.md)
 - 深读笔记：<https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/06_Manipulation/RGMP-S__Generalizable_Geometric_Prior_and_Recurrent_Spiking_Feature_Learning_for_Humanoid_Manipulation/RGMP-S__Generalizable_Geometric_Prior_and_Recurrent_Spiking_Feature_Learning_for_Humanoid_Manipulation.html>

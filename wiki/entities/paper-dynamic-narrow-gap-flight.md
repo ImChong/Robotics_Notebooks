@@ -6,7 +6,7 @@ tags:
   - navigation
   - mobile-robot
 status: complete
-updated: 2026-10-28
+updated: 2026-12-12
 arxiv: "2610.37557"
 code: https://github.com/uzh-rpg/agile_narrow_gap_diffsim
 related:
@@ -14,7 +14,10 @@ related:
   - ../concepts/sim2real.md
   - ../methods/reinforcement-learning.md
   - ../overview/embodied-station-2026-10-28-59-papers-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-242.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-242.md
   - ../../sources/papers/dynamic_narrow_gap_flight_arxiv_2610_37557.md
   - ../../sources/repos/dynamic_narrow_gap_flight.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
@@ -88,6 +91,20 @@ sequenceDiagram
 2. 核心机制：将穿缝时机、对齐与碰撞写成可微目标，从随机初始化直接学习视觉惯性控制。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+仅保留基准评价口径，将实体演示和同算力模拟对照分开。
+
+## 局限与风险
+
+室内受控试验不能证明开放环境、未知风场或动态障碍下的安全。
+
+### 原文核对：证据与适用边界
+
+Table 2 报受控室内的仿真到真机实验；Table 3 是 RTX 4080 SUPER 上五个随机种子、各 1,000 环境状态任务的对照。
+
+室内受控试验不能证明开放环境、未知风场或动态障碍下的安全。
+
 ## 关联页面
 
 - [locomotion](../tasks/locomotion.md)
@@ -96,6 +113,8 @@ sequenceDiagram
 - [embodied-station-2026-10-28-59-papers-technology-map](../overview/embodied-station-2026-10-28-59-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-242.md)
 
 - [dynamic_narrow_gap_flight_arxiv_2610_37557.md](../../sources/papers/dynamic_narrow_gap_flight_arxiv_2610_37557.md)
 - [wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md](../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md)

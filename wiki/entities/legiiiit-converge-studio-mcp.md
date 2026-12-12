@@ -7,11 +7,13 @@ tags:
   - caa-cfd
   - mcp
 status: complete
-updated: 2026-10-07
+updated: 2026-12-12
 summary: "CONVERGE Studio MCP（Legiiiit/converge-studio-mcp）是将 CONVERGE Studio 工作流接入 MCP"
 sources:
+  - ../../sources/repos/last500-20261212-0060-legiiiit-converge-studio-mcp.md
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/legiiiit-converge-studio-mcp.md
+original: ../../sources/repos/last500-20261212-0060-legiiiit-converge-studio-mcp.md
 ---
 
 # CONVERGE Studio MCP（Legiiiit/converge-studio-mcp）
@@ -100,6 +102,8 @@ sequenceDiagram
 - [Agent Tool-use Interface · 智能体工具调用接口](../methods/agent-tool-use-interface.md)：对应将 CONVERGE Studio 自动化功能封装为 MCP 工具供智能体调用的接口层。
 
 ## 参考来源
+
+- [一手原文核对](../../sources/repos/last500-20261212-0060-legiiiit-converge-studio-mcp.md)：能力矩阵列出 13 章、248 条目，代表整理的 API 覆盖，不是已在商业求解器通过的 248 个案例；默认修改和求解控制受明确授权限制。
 
 - [公众号文章原始资料归档](../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - [GitHub 仓库资料归档](../../sources/repos/legiiiit-converge-studio-mcp.md)

@@ -6,7 +6,7 @@ tags:
   - dexterous
   - imitation-learning
 status: complete
-updated: 2026-11-05
+updated: 2026-12-12
 arxiv: "2611.05320"
 project: https://dagroup-pku.github.io/PyRUA-Lean/DataFarm/
 code: https://github.com/DAGroup-PKU/PyRUA-Lean/tree/DataFarm
@@ -17,7 +17,9 @@ related:
   - ../concepts/embodied-data-collection-four-layers-taxonomy.md
   - ../tasks/teleoperation.md
   - ../overview/embodied-station-2026-11-05-43-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-501.md
 sources:
+  - ../../sources/papers/last500-20261212-501.md
   - ../../sources/papers/pyrua_datafarm_arxiv_2611_05320.md
   - ../../sources/repos/pyrua_datafarm.md
   - ../../sources/sites/pyrua-datafarm.md
@@ -78,7 +80,7 @@ sequenceDiagram
 ## 实验与评测
 
 - 公众号转述：五项真机任务换桌布和灯光后，合成数据组成功 87/100 次，等量遥操作示范组为 46/100。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -103,6 +105,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-501.md)
+
 - [pyrua_datafarm_arxiv_2611_05320.md](../../sources/papers/pyrua_datafarm_arxiv_2611_05320.md)
 - [wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md](../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md)
 - [arXiv:2611.05320](https://arxiv.org/abs/2611.05320)
@@ -112,3 +116,19 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2611.05320)
 - [项目页](https://dagroup-pku.github.io/PyRUA-Lean/DataFarm/)
 - [https://github.com/DAGroup-PKU/PyRUA-Lean/tree/DataFarm](https://github.com/DAGroup-PKU/PyRUA-Lean/tree/DataFarm)
+
+
+## 原文边界核对
+
+表 3 费用口径区分一次性任务搭建、渲染契约与每条轨迹审核，范围是单校准回合到每任务 100 条模拟轨迹。
+
+标准 API 价格下的代理费用不等于全部 GPU、基础设施和真实机器人运营成本。
+
+## 工程实践
+
+标准 API 价格下的代理费用不等于全部 GPU、基础设施和真实机器人运营成本。
+
+
+## 局限与风险
+
+标准 API 价格下的代理费用不等于全部 GPU、基础设施和真实机器人运营成本。

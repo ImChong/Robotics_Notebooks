@@ -4,12 +4,15 @@ tags:
   - paper
   - vla
 status: complete
-updated: 2026-09-26
+updated: 2026-12-12
 arxiv: "2608.13924"
 related:
   - ../methods/vla.md
   - ../overview/vla-weekly-trends-2026-08-10-part3-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-159.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-159.md
   - ../../sources/papers/bicpo-vla_arxiv_2608_13924.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part3.md
 summary: "BICPO-VLA（arXiv:2608.13924）：新指令下 VLA 常因行为意图不清与状态漂移导致切换延迟；先据指令与进度确定应继续的行为，再拆主要走势与细节修正分阶段合成，并按真实切换位姿调整新动作。…"
@@ -91,12 +94,28 @@ flowchart TD
 2. 开源结论：**待核实** — 以项目页/仓库实际链接为准。
 3. 横向对照见 [第三篇技术地图](../overview/vla-weekly-trends-2026-08-10-part3-technology-map.md)。
 
+## 工程实践
+
+同时记录动作接缝的跳变和任务结果，固定缓存与异步接口后再横比。
+
+## 局限与风险
+
+仿真交接连续性不等于执行器实时可靠性，不能把策略平滑当成一般性真机安全结论。
+
+### 原文核对：证据与适用边界
+
+Table 3 联报 LIBERO 任务成功率与交接连续性，Table 4 另以固定和随机推理延迟做鲁棒性比较。
+
+仿真交接连续性不等于执行器实时可靠性，不能把策略平滑当成一般性真机安全结论。
+
 ## 关联页面
 
 - [VLA（Vision-Language-Action）](../methods/vla.md)
 - [一周 VLA 趋势技术地图（第三篇）](../overview/vla-weekly-trends-2026-08-10-part3-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-159.md)
 
 - [wechat_duomo_vla_weekly_trends_2026-08-10_part3.md](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part3.md)
 - [arXiv:2608.13924](https://arxiv.org/abs/2608.13924)

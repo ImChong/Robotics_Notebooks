@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-11-03
+updated: 2026-12-12
 arxiv: "2610.40532"
 project: https://siyingzhao.github.io/BURGER/
 code: https://github.com/Qxjyqzw/BURGER
@@ -16,7 +16,10 @@ related:
   - ../tasks/manipulation.md
   - ../overview/embodied-station-2026-11-03-49-papers-technology-map.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-170.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-170.md
   - ../../sources/papers/burger_arxiv_2610_40532.md
   - ../../sources/repos/burger.md
   - ../../sources/sites/burger.md
@@ -91,6 +94,20 @@ sequenceDiagram
 2. 核心机制：BURGER 用可扩展轨迹生成构建语言条件绘画任务，检验物体组合、空间关系与多解动作。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+把指令服从、轨迹形状、相对摆放和实体机械臂分别验收。
+
+## 局限与风险
+
+绘画结果能暴露语义和细粒度控制错误，但不能代表接触丰富的通用机器人操作成功率。
+
+### 原文核对：证据与适用边界
+
+§4 Table 1 用受控圆轨迹拆分顺时针比例等行为度量；Table 4 另外核查自动度量同人工评分的相关性。
+
+绘画结果能暴露语义和细粒度控制错误，但不能代表接触丰富的通用机器人操作成功率。
+
 ## 关联页面
 
 - [simulation-evaluation-infrastructure](../concepts/simulation-evaluation-infrastructure.md)
@@ -100,6 +117,8 @@ sequenceDiagram
 - [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 本页可归入其 ③ 策略任务成功率评测层：用语言条件绘画拆分物体组合、空间关系与多解动作，防止把单一成功率当成「泛化能力」而不细分泛化失败来源。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-170.md)
 
 - [burger_arxiv_2610_40532.md](../../sources/papers/burger_arxiv_2610_40532.md)
 - [wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md](../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md)

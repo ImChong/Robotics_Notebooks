@@ -8,7 +8,7 @@ tags:
   - articulated-objects
   - reinforcement-learning
 status: complete
-updated: 2026-10-14
+updated: 2026-12-12
 arxiv: "2610.04765"
 project: https://patterndex.github.io/PatternDex/
 related:
@@ -18,10 +18,12 @@ related:
   - ./paper-eigendexplore.md
   - ../overview/embodied-station-2026-10-13-34-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-477-patterndex-interaction-patterns-bimanual-dexterous.md
   - ../../sources/papers/patterndex_interaction_patterns_bimanual_dexterous_arxiv_2610_04765.md
   - ../../sources/sites/patterndex-interaction-patterns-bimanual-dexterous.md
   - ../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md
 summary: "PatternDex（arXiv:2610.04765）：从人类示范学习交互模式，再预测目标手型的腕部运动和接触点以指导 RL；多手型仿真与开微波炉真机。"
+original: ../../sources/papers/health-next500-477-patterndex-interaction-patterns-bimanual-dexterous.md
 ---
 
 # PatternDex（arXiv:2610.04765）
@@ -111,6 +113,20 @@ flowchart TD
 2. 核心机制：模式复用。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+重定向时分别检查手腕、接触点与物体轨迹，不要以手腕跟得准代替手—物交互成功。
+
+## 局限与风险
+
+训练数据和指定手型限制泛化；表中指标不能当所有双手操作的实体性能。
+
+## 一手资料复核
+
+表 II 的 ARCTIC 双手策略同时给成功、物体位置/旋转或关节偏差和接触误差；§VI 区分腕姿指导与额外接触点作用。
+
+训练数据和指定手型限制泛化；表中指标不能当所有双手操作的实体性能。
+
 ## 关联页面
 
 - [dexterous-kinematics](../concepts/dexterous-kinematics.md)
@@ -120,6 +136,8 @@ flowchart TD
 - [embodied-station-2026-10-13-34-papers-technology-map](../overview/embodied-station-2026-10-13-34-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-477-patterndex-interaction-patterns-bimanual-dexterous.md)
 
 - [patterndex_interaction_patterns_bimanual_dexterous_arxiv_2610_04765.md](../../sources/papers/patterndex_interaction_patterns_bimanual_dexterous_arxiv_2610_04765.md)
 - [wechat_embodied_station_34_papers_mulligan_2026-10-13.md](../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md)

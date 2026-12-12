@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-10-29
+updated: 2026-12-12
 arxiv: "2610.30197"
 code: https://github.com/jonajoy142/alpha-embodied-robustness
 related:
@@ -16,10 +16,12 @@ related:
   - ../overview/embodied-station-2026-10-29-58-papers-technology-map.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
 sources:
+  - ../../sources/papers/last500-20261212-0110-paper-alpha-embodied-fault-injection.md
   - ../../sources/papers/alpha_embodied_fault_injection_arxiv_2610_30197.md
   - ../../sources/repos/alpha_embodied_fault_injection.md
   - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
 summary: "Alpha（arXiv:2610.30197）：Alpha对感知、执行、运动学与规划接口注入故障，以配对种子比较语言规划器和脚本；该单任务研究的总差异由输出损坏驱动，不支持笼统归因于推理能力。"
+original: ../../sources/papers/last500-20261212-0110-paper-alpha-embodied-fault-injection.md
 ---
 
 # Alpha（arXiv:2610.30197）
@@ -89,6 +91,14 @@ sequenceDiagram
 2. 核心机制：Alpha对感知、执行、运动学与规划接口注入故障，以配对种子比较语言规划器和脚本；该单任务研究的总差异由输出损坏驱动，不支持笼统归因于推理能力。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践：复核边界
+
+仅总结封闭仿真鲁棒性指标，不提供故障制造或真实系统干预步骤。
+
+## 局限与风险
+
+仅总结封闭仿真鲁棒性指标，不提供故障制造或真实系统干预步骤。
+
 ## 关联页面
 
 - [simulation-evaluation-infrastructure](../concepts/simulation-evaluation-infrastructure.md)
@@ -98,6 +108,8 @@ sequenceDiagram
 - [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 评测基准在选型闭环中的定位与取舍
 
 ## 参考来源
+
+- [一手原文核对](../../sources/papers/last500-20261212-0110-paper-alpha-embodied-fault-injection.md)：表 IV 以相同种子对照脚本与语言规划器，每种强度单元 5 次、对照 10 次；某些机械性失败在两类规划器中重合，不能归因语言推理。
 
 - [alpha_embodied_fault_injection_arxiv_2610_30197.md](../../sources/papers/alpha_embodied_fault_injection_arxiv_2610_30197.md)
 - [wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md](../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md)

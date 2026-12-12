@@ -4,7 +4,7 @@ tags:
   - paper
   - humanoid
 status: complete
-updated: 2026-10-26
+updated: 2026-12-12
 arxiv: "2610.25701"
 project_id: motor-development-scales-humanoid-curriculum
 related:
@@ -12,9 +12,11 @@ related:
   - ../tasks/humanoid-locomotion.md
   - ../methods/reinforcement-learning.md
 sources:
+  - ../../sources/papers/health-next500-418-motor-development-scales-humanoid-curriculum.md
   - ../../sources/papers/motor-development-scales-humanoid-curriculum_arxiv_2610_25701.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md
 summary: "MotorDev-RL：利用人形机器人验证人类运动发育量表（arXiv:2610.25701）：把四种婴幼儿运动发育量表转化为技能依赖图并用于 RL 课程学习；通过失败分析发现缺失的「跪姿到站立」里程碑，并验证补齐节点后可恢复完整技能学习。"
+original: ../../sources/papers/health-next500-418-motor-development-scales-humanoid-curriculum.md
 ---
 
 # MotorDev-RL：利用人形机器人验证人类运动发育量表
@@ -94,6 +96,20 @@ flowchart TD
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 工程实践
+
+把人类发展量表建成不同课程图，比较教学路径与最终动作成败而不是单看累积奖励。
+
+## 局限与风险
+
+模拟人形机器人训练不能验证医学量表对人的临床适用性；结果随门槛和机械条件变化。
+
+## 一手资料复核
+
+图 5 的 50% 阈值实验中，基于 PDMS 的课程未完成起立；图 6 则专门显示 GMFM 课程的里程碑训练日志。
+
+模拟人形机器人训练不能验证医学量表对人的临床适用性；结果随门槛和机械条件变化。
+
 ## 关联页面
 
 - [senlanke-weekly-2026-10-19-23-humanoid-quadruped-technology-map](../overview/senlanke-weekly-2026-10-19-23-humanoid-quadruped-technology-map.md)
@@ -101,6 +117,8 @@ flowchart TD
 - [reinforcement-learning](../methods/reinforcement-learning.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-418-motor-development-scales-humanoid-curriculum.md)
 
 - [motor-development-scales-humanoid-curriculum_arxiv_2610_25701.md](../../sources/papers/motor-development-scales-humanoid-curriculum_arxiv_2610_25701.md)
 - [wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md)

@@ -12,6 +12,8 @@ related:
 sources:
   - ../../sources/papers/embodiment_aware_reaction_selection_arxiv_2610_15274.md
 summary: "冻结 ReMoGen 于推理时采样 16 个反应候选，经人体到人形重定向后按语义保持与机器人可行性筛选；G1 测试集可行性提升 1.61%，完整流程约 9.2 Hz，未实机驱动。"
+original:
+  - ../../sources/papers/last500-20261212-rank-255.md
 ---
 
 # Embodiment-Aware Inference-Time Search for Human Reaction Selection in Humanoid Retargeting
@@ -131,3 +133,12 @@ flowchart LR
 
 - [Human2Humanoid（arXiv:2606.03476）](https://arxiv.org/abs/2606.03476)
 - [TWIST（arXiv:2505.02833）](https://arxiv.org/abs/2505.02833)
+
+
+## 一手证据核对：表 II–VII 与跨本体重定向
+
+作者将反应选择与动作重定向区分，推理时先在候选人体动作中寻找适合目标本体的响应，再评估追踪和行为表现。
+
+本体约束与候选库决定选项；满足已建模动作未提供未知环境碰撞或安全保证。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-255.md)。

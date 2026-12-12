@@ -6,16 +6,18 @@ tags:
   - wbc
   - safe-rl
 status: complete
-updated: 2026-10-03
+updated: 2026-12-12
 arxiv: "2609.22075"
 related:
   - ../tasks/humanoid-locomotion.md
   - ../methods/reinforcement-learning.md
   - ../concepts/sim2real.md
 sources:
+  - ../../sources/papers/health-next500-387-limbo-barrier-objectives-wbc.md
   - ../../sources/papers/limbo-barrier-objectives-wbc_arxiv_2609_22075.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md
 summary: "LIMBO（arXiv:2609.22075）：围绕冻结控制器残差学习状态–动作屏障函数；任务策略训练时内化安全反馈。"
+original: ../../sources/papers/health-next500-387-limbo-barrier-objectives-wbc.md
 ---
 
 # LIMBO（arXiv:2609.22075）
@@ -90,6 +92,20 @@ flowchart TD
 2. 指标须连同实验条件解读（仿真/真机、平台、成功阈值）。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 工程实践
+
+审查覆盖集、初始状态和时域；保证条件应与策略评测的经验成功率分开记录。
+
+## 局限与风险
+
+有限时域概率保证不覆盖任意初始状态、分布外扰动或实机认证。
+
+## 一手资料复核
+
+§6 分别给出第一阶段 Q-CBF 诱导策略、第二阶段下游策略的有限时域安全论证；定理 2 需要误差界及每步的概率条件。
+
+有限时域概率保证不覆盖任意初始状态、分布外扰动或实机认证。
+
 ## 关联页面
 
 - [humanoid-locomotion](../tasks/humanoid-locomotion.md)
@@ -97,6 +113,8 @@ flowchart TD
 - [sim2real](../concepts/sim2real.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-387-limbo-barrier-objectives-wbc.md)
 
 - [limbo-barrier-objectives-wbc_arxiv_2609_22075.md](../../sources/papers/limbo-barrier-objectives-wbc_arxiv_2609_22075.md)
 - [wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md)

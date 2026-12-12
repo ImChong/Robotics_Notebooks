@@ -6,7 +6,7 @@ tags:
   - data-collection
   - demonstration
 status: complete
-updated: 2026-10-29
+updated: 2026-12-12
 arxiv: "2610.31801"
 project: https://berkeleyautomation.github.io/kirose/
 related:
@@ -15,10 +15,12 @@ related:
   - ../tasks/teleoperation.md
   - ../overview/embodied-station-2026-10-29-58-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-372-kirose.md
   - ../../sources/papers/kirose_arxiv_2610_31801.md
   - ../../sources/sites/kirose.md
   - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
 summary: "KiRoSe（arXiv:2610.31801）：KiRoSe将重复运动模式编码为稀疏词元，再交给语言模型识别子任务；跨机器人与人类动作实验展示迁移潜力，也让进度分析不必总读多路视频。"
+original: ../../sources/papers/health-next500-372-kirose.md
 ---
 
 # KiRoSe（arXiv:2610.31801）
@@ -93,6 +95,20 @@ flowchart TD
 2. 核心机制：KiRoSe将重复运动模式编码为稀疏词元，再交给语言模型识别子任务；跨机器人与人类动作实验展示迁移潜力，也让进度分析不必总读多路视频。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+按任务而非按单帧划分验证集；分别评估边界时序和标签正确性。
+
+## 局限与风险
+
+分段证据针对设定的标注粒度和任务；附录说明时间插值仍限制相邻动作的边界判断。
+
+## 一手资料复核
+
+表 2 的动作语义分段覆盖 200 条 YAM 示范、来自 10 项留出任务；表 3 另列 Ego-Exo4D 中未见任务的词汇。
+
+分段证据针对设定的标注粒度和任务；附录说明时间插值仍限制相邻动作的边界判断。
+
 ## 关联页面
 
 - [embodied-data-collection-four-layers-taxonomy](../concepts/embodied-data-collection-four-layers-taxonomy.md)
@@ -101,6 +117,8 @@ flowchart TD
 - [embodied-station-2026-10-29-58-papers-technology-map](../overview/embodied-station-2026-10-29-58-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-372-kirose.md)
 
 - [kirose_arxiv_2610_31801.md](../../sources/papers/kirose_arxiv_2610_31801.md)
 - [wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md](../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md)

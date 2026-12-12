@@ -6,7 +6,7 @@ tags:
   - manipulation
   - contact-rich
 status: complete
-updated: 2026-11-01
+updated: 2026-12-12
 arxiv: "2610.23438"
 project: https://noeyesnoproblem.github.io/
 code: https://github.com/elle-miller/roto/tree/s2r
@@ -16,11 +16,13 @@ related:
   - ../concepts/tactile-sensing.md
   - ../overview/embodied-station-2026-11-01-56-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-433-no-eyes-no-problem.md
   - ../../sources/papers/no_eyes_no_problem_arxiv_2610_23438.md
   - ../../sources/repos/no_eyes_no_problem.md
   - ../../sources/sites/no-eyes-no-problem.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
 summary: "No Eyes, No Problem（arXiv:2610.23438）：用本体感知和二值触觉控制灵巧手转球，通过耦合建模、触觉校准与随机化迁移真机；重复试验支持触觉价值，最长单次纪录不能替代平均表现。"
+original: ../../sources/papers/health-next500-433-no-eyes-no-problem.md
 ---
 
 # No Eyes, No Problem（arXiv:2610.23438）
@@ -90,6 +92,20 @@ sequenceDiagram
 2. 核心机制：用本体感知和二值触觉控制灵巧手转球，通过耦合建模、触觉校准与随机化迁移真机；重复试验支持触觉价值，最长单次纪录不能替代平均表现。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+读保定球实验时保持同一耦合机构，同时报告转动与掉落；不把模拟动作幅值直接当真机实测。
+
+## 局限与风险
+
+任务为指定 Shadow Hand Lite 的盲转球，触觉收益不能外推成无视觉通用灵巧操作。
+
+## 一手资料复核
+
+表 I/II 区分有/无触觉训练和硬件触觉屏蔽；图 7 明示指令与真实关节达到值不同。
+
+任务为指定 Shadow Hand Lite 的盲转球，触觉收益不能外推成无视觉通用灵巧操作。
+
 ## 关联页面
 
 - [manipulation](../tasks/manipulation.md)
@@ -101,6 +117,8 @@ sequenceDiagram
 - [机器人操作系统与末端执行器](../methods/robotic-manipulation-systems.md)：了解机械臂、末端与控制接口。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-433-no-eyes-no-problem.md)
 
 - [no_eyes_no_problem_arxiv_2610_23438.md](../../sources/papers/no_eyes_no_problem_arxiv_2610_23438.md)
 - [wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md](../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md)

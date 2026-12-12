@@ -6,7 +6,7 @@ tags:
   - world-model
   - video-generation
 status: complete
-updated: 2026-11-06
+updated: 2026-12-12
 arxiv: "2611.06120"
 project: https://metaengine-world.github.io/ReactWorld/
 related:
@@ -14,7 +14,9 @@ related:
   - ../methods/generative-world-models.md
   - ../methods/vla.md
   - ../overview/embodied-station-2026-11-06-20-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-517.md
 sources:
+  - ../../sources/papers/last500-20261212-517.md
   - ../../sources/papers/reactworld_arxiv_2611_06120.md
   - ../../sources/sites/reactworld.md
   - ../../sources/blogs/wechat_embodied_station_20_papers_curobov2_fast_halo_humanwam_2026-11-06.md
@@ -66,7 +68,7 @@ flowchart LR
 ## 实验与评测
 
 - 公众号转述：在视频生成评测 RBench 上，平均分比 PhysisForcing 高 3.29 分。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -89,6 +91,8 @@ flowchart LR
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-517.md)
+
 - [reactworld_arxiv_2611_06120.md](../../sources/papers/reactworld_arxiv_2611_06120.md)
 - [wechat_embodied_station_20_papers_curobov2_fast_halo_humanwam_2026-11-06.md](../../sources/blogs/wechat_embodied_station_20_papers_curobov2_fast_halo_humanwam_2026-11-06.md)
 - [arXiv:2611.06120](https://arxiv.org/abs/2611.06120)
@@ -97,3 +101,19 @@ flowchart LR
 
 - [arXiv PDF](https://arxiv.org/pdf/2611.06120)
 - [项目页](https://metaengine-world.github.io/ReactWorld/)
+
+
+## 原文边界核对
+
+论文把交互建模按响应结构化，表 2 报告 EZS-Bench196，表 3 对同类视频做五点评价。
+
+视频交互表现和机器人闭环任务成功分开，不把合成动作作为安全保证。
+
+## 工程实践
+
+视频交互表现和机器人闭环任务成功分开，不把合成动作作为安全保证。
+
+
+## 局限与风险
+
+视频交互表现和机器人闭环任务成功分开，不把合成动作作为安全保证。

@@ -3,19 +3,26 @@ type: entity
 project_id: dsh-superagent-prototype
 code: https://github.com/deepseek-ai/dsh-superagent-prototype
 tags: [entity, llm-agents, coding-agents, agent-infrastructure]
-status: draft
-updated: 2026-10-31
+status: complete
+updated: 2026-12-12
 summary: "DeepSeek 的 dsh-superagent 是面向单一 GitHub 仓库的主动编码代理研究原型，以事件、授权和独立工作会话组织任务。"
 related:
   - ./deep-agents.md
   - ./hermes-agent.md
+original:
+  - ../../sources/repos/rank500-20261212-593.md
 sources:
+  - ../../sources/repos/rank500-20261212-593.md
   - ../../sources/repos/deepseek_dsh_superagent.md
 ---
 
 # dsh-superagent-prototype
 
 DeepSeek 将该项目作为 DeepSeek Harness 的插件包公开：接收 GitHub 和可选飞书事件，为符合授权的任务建立独立工作项和会话，结果可返回原会话。它是研究原型，不是正式产品。
+
+## 一句话定义
+
+作者将自动化限定在单一授权仓库：仅符合授权请求或维护者规则的事件可创建工作项，执行会话与回传结果分开。
 
 ## 英文缩写速查
 
@@ -79,7 +86,21 @@ sequenceDiagram
 - [Agent Planning and Feedback Loops · 智能体规划与反馈执行](../methods/agent-planning-feedback.md)：对应以事件触发、策略评估、授权建单与独立会话执行并将结果经 Outbox 回传的智能体闭环循环。
 - [Coding Agent 验证闭环 / Evidence-Based Verification Loops for Coding Agents](../methods/coding-agent-verification-loops.md)：对应在面向代码仓库的编码代理原型中结合策略门禁、人工处理介入与可审查变更的验证闭环思路。
 
+## 为什么重要
+
+理解 dsh-superagent-prototype 的输入、输出和适用范围有助于分清算法验证与部署验收。
+
+## 核心原理
+
+作者将自动化限定在单一授权仓库：仅符合授权请求或维护者规则的事件可创建工作项，执行会话与回传结果分开。
+
+## 局限与风险
+
+公开版本不同于内部系统及原设计描述，不应把研究原型视为产品、自动合并授权或生产级可靠性。
+
 ## 参考来源
+
+- [固定版本原文核对](../../sources/repos/rank500-20261212-593.md)
 
 - [官方源码与文档归档](../../sources/repos/deepseek_dsh_superagent.md)
 - [官方架构文档](https://github.com/deepseek-ai/dsh-superagent-prototype/blob/main/docs/007-architecture.md)

@@ -2,13 +2,16 @@
 type: entity
 tags: [paper, manipulation, vla]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 arxiv: "2609.39198"
 related:
   - ../tasks/manipulation.md
   - ../methods/vla.md
   - ../overview/frontier-manipulation-2026-09-28-10-02.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-236.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-236.md
   - ../../sources/blogs/frontier_manipulation_2026_09_28_10_02.md
 summary: "DSDyn-VLA 把策略拆成 Slow-Fast 双流。慢速 Flow-Planner 负责宏观动作规划，在 VLA 中 显式加入 Optical Flow 运动信息，并通过 Future State Awareness 提前预测推理延迟后的状态，再生成 Action Chunk；快速 Res-Refiner 则是一个轻量 RL Policy，根据实时观测"
 ---
@@ -92,6 +95,12 @@ flowchart LR
 | 方法主线 | DSDyn-VLA 把策略拆成 Slow-Fast 双流。慢速 Flow-Planner 负责宏观动作规划，在 VLA 中 显式加入 Optical Flow 运动信息，并通过 Future Stat | 直接策略、模型/规划或学习式控制基线 |
 | 证据边界 | 综述提要；以原文评测表和消融为准 | 相同机器人、相同场景、相同成功标准 |
 
+### 原文核对：证据与适用边界
+
+Table 1 分列真机动态任务，Table 2 在 Kinetix 单独改变时延参数，Table 3 的 DynBench 每方法为 100 次。
+
+更快修正不能等价实际短时延或对所有快速物体的稳定控制。
+
 ## 关联页面
 
 - [【9.28–10.2 前沿论文动态】Manipulation](../overview/frontier-manipulation-2026-09-28-10-02.md)
@@ -99,6 +108,8 @@ flowchart LR
 - [Vision-Language-Action](../methods/vla.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-236.md)
 
 - [【9.28–10.2 前沿论文动态】Manipulation 综述条目](../../sources/blogs/frontier_manipulation_2026_09_28_10_02.md)
 - [arXiv:2609.39198](https://arxiv.org/abs/2609.39198)

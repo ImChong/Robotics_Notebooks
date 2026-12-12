@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-12
 venue: "OpenAI technical report"
 summary: "OpenAI 2018 年技术报告（Alex Nichol 等，arXiv:1804.03720），基于支持 libretro 模拟器的 Gym Retro 平台发布旨在评测强化学习跨关卡泛化与少样本迁移能力的 Sonic 基准（3 款世嘉游戏共 58 个存档关卡：47 个训练关 + 11 个保留测试关，每关限 100 万时间步、含 0.25 概率粘性跳帧）。基准测试表明 Joint PPO（3127.9）大幅超越单关 PPO（1488.8）与非深度学习脚本 JERK（1904.0），而 Joint Rainbow（2969.2）并未超越 Joint PPO，且距人类水平（7438.2）仍有巨大差距。"
 related:
@@ -12,11 +12,13 @@ related:
   - ../methods/reinforcement-learning.md
   - ../tasks/locomotion.md
   - ../tasks/manipulation.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-132.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-132.md
   - ../../sources/papers/lc_awesome_sim2real_noarxiv_069_openai-gym-retro.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
-original: ../../sources/papers/lc_awesome_sim2real_noarxiv_069_openai-gym-retro.md
 ---
 
 # OpenAI Gym Retro
@@ -125,6 +127,12 @@ flowchart LR
 - **离策略值函数（Rainbow）在多任务迁移上未必优于策略梯度（PPO）**：单关样本效率高不代表多关联合预训练特征迁移好，迁移基准中应同时对比 On-policy 与 Off-policy 预训练路线。
 - **强欺骗性障碍与记忆型探索仍是开放难题**：在非深度学习脚本 `JERK` 都能击败单关 PPO 的关卡结构下，引入好奇心/内在探索目标与层次化子目标规划是缩小与人类（7438.2 vs 3127.9）差距的关键方向。
 
+### 原文核对：证据与适用边界
+
+§3.9 明确各测试关卡分别运行与适配，禁止测试关卡间传递信息；Table 1 的 Joint PPO 3127.9±116.9 对应此协议。
+
+该表不是纯零样本，也不是通用游戏代理或真实机器人结果；环境 ROM 另受权利与分发限制。
+
 ## 关联页面
 
 - 列表实体：[AwesomeSim2Real](../entities/awesome-sim2real.md)
@@ -133,6 +141,8 @@ flowchart LR
 - [PPO（Proximal Policy Optimization）](../methods/ppo.md)：对照本文用于 47 关联合预训练与跨关卡迁移评测的核心策略优化基线 PPO。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-132.md)
 
 - [`sources/papers/lc_awesome_sim2real_noarxiv_069_openai-gym-retro.md`](../../sources/papers/lc_awesome_sim2real_noarxiv_069_openai-gym-retro.md) — 本条目策展摘录
 - [`sources/papers/lc_awesome_sim2real_catalog.md`](../../sources/papers/lc_awesome_sim2real_catalog.md) — 列表总表

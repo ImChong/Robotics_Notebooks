@@ -20,6 +20,8 @@ sources:
   - ../../sources/sites/fourier-transmission-error-compensation.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
 summary: "Fourier Transmission Error Compensation（arXiv:2610.23882）：通过激光跟踪测量辨识速度相关傅里叶模型，再修正关节指令补偿传动误差；工业臂实验验证轴级改善，但负载、温度和整体运动学校准仍需另行处理。"
+original:
+  - ../../sources/papers/last500-20261212-rank-299.md
 ---
 
 # Fourier Transmission Error Compensation（arXiv:2610.23882）
@@ -35,6 +37,14 @@ summary: "Fourier Transmission Error Compensation（arXiv:2610.23882）：通过
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | Fourier Transmission Error Compensation | Transmission Error Compensation for Industrial Robots Using Fourier Series | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+复测应固定负载、关节路径及温度工况，并区分回差与周期性误差。
+
+## 局限与风险
+
+复测应固定负载、关节路径及温度工况，并区分回差与周期性误差。
 
 ## 为什么重要
 
@@ -110,3 +120,12 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.23882)
 - [项目页](https://doi.org/10.18419/DARUS-5760)
+
+
+## 一手证据核对：表 1 与实机补偿试验
+
+表 1 分开比较谐波误差模型拟合、未补偿传动误差及补偿后传动误差；拟合误差不是控制器整体精度。
+
+复测应固定负载、关节路径及温度工况，并区分回差与周期性误差。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-299.md)。

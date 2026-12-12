@@ -1,13 +1,16 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original:
+  - ../../sources/repos/rank500-20261212-582.md
 sources:
+  - ../../sources/repos/rank500-20261212-582.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/wuji-mjlab.md
 summary: "舞肌科技 开源项目 wuji-mjlab（移动操作）：基于mjlab训练Wuji Hand的手内物体旋转策略，公开PPO训练和Sim2Real部署入口，用于检查灵巧手接触控制从仿真到真机的完整链路。…"
@@ -38,6 +41,8 @@ institutions:
 
 ## 核心原理
 
+WuJi 的 mjlab 仓库将立方体重定向与转笔分开注册；前者覆盖两代右手，转笔列为 Wuji Hand 2 右手。
+
 | 字段 | 内容 |
 |------|------|
 | 机构 | 舞肌科技 |
@@ -51,6 +56,8 @@ institutions:
 3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
 
 ## 局限与风险
+
+模型、道具和参考片段随任务不同；不能从一个版本的演示推断所有手型或其他物体已验证。
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
 - **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
@@ -103,6 +110,8 @@ sequenceDiagram
 - [Sim2Real 迁移工作流](../methods/sim2real-transfer-workflow.md)：对照仿真与真实环境的迁移验证。
 
 ## 参考来源
+
+- [固定版本原文核对](../../sources/repos/rank500-20261212-582.md)
 
 - [wuji-mjlab 源码归档](../../sources/repos/wuji-mjlab.md)（<https://github.com/wuji-technology/wuji-mjlab>）
 

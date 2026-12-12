@@ -11,6 +11,8 @@ related:
 sources:
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
 summary: "通过物体感知行为基础模型把新奖励转化为动作；大模型修改分阶段奖励程序，数值优化器 调整奖励常数，并根据执行结果持续迭代"
+original:
+  - ../../sources/papers/last500-20261212-rank-359.md
 ---
 
 # InterEvolve：人形移动操作奖励程序的测试时演化
@@ -107,3 +109,12 @@ flowchart LR
 
 - [arXiv 原文](https://arxiv.org/abs/2610.02196)
 - [Locomotion任务页](../tasks/locomotion.md)
+
+
+## 一手证据核对：表 1–5、10–13 与测试时搜索
+
+参考跟踪与目标任务分别报告，表 10 列可编辑奖励成分，每项编辑由实测结果验证而非自然语言判断。
+
+测试时搜索优于固定方案仍需算入试验预算；未见组合的评价不代表任意人机任务可安全运行。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-359.md)。

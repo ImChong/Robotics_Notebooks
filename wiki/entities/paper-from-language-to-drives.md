@@ -20,6 +20,8 @@ sources:
   - ../../sources/repos/from_language_to_drives.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 summary: "From Language to Drives（arXiv:2610.35629）：通过语义对齐、任务生成和驱动力建模，把自然语言目标嵌入自主学习架构。"
+original:
+  - ../../sources/papers/last500-20261212-rank-303.md
 ---
 
 # From Language to Drives（arXiv:2610.35629）
@@ -35,6 +37,14 @@ summary: "From Language to Drives（arXiv:2610.35629）：通过语义对齐、�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | From Language to Drives | From Language to Drives: A Multimodal Framework for Aligning Autonomous Robots with Human Purposes | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+目的合适与运动可行分开检查；设计者提供的参考意图不是对用户真实需求的自动证明。
+
+## 局限与风险
+
+目的合适与运动可行分开检查；设计者提供的参考意图不是对用户真实需求的自动证明。
 
 ## 为什么重要
 
@@ -107,3 +117,12 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.35629)
 - [https://github.com/DianaCerdasV/From-Language-to-Drives](https://github.com/DianaCerdasV/From-Language-to-Drives)
+
+
+## 一手证据核对：表 I–III 与模糊指令示例
+
+文中把模糊用户输入、理想目的文本和用于执行的目标函数分成三表；接口通过多模态信息确定哪个目的要执行。
+
+目的合适与运动可行分开检查；设计者提供的参考意图不是对用户真实需求的自动证明。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-303.md)。

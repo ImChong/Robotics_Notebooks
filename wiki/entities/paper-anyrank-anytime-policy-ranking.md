@@ -8,7 +8,7 @@ tags:
   - policy-ranking
   - princeton
 status: complete
-updated: 2026-10-14
+updated: 2026-12-12
 arxiv: "2610.14603"
 project: https://abadithela.github.io/anyrank-page/
 code: https://github.com/irom-princeton/multi_hypothesis_test
@@ -18,11 +18,13 @@ related:
   - ../methods/roboarena.md
   - ../overview/embodied-station-2026-10-14-41-papers-technology-map.md
 sources:
+  - ../../sources/papers/last500-20261212-0115-paper-anyrank-anytime-policy-ranking.md
   - ../../sources/papers/anyrank_anytime_policy_ranking_arxiv_2610_14603.md
   - ../../sources/repos/anyrank_anytime_policy_ranking.md
   - ../../sources/sites/anyrank-anytime-policy-ranking.md
   - ../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md
 summary: "AnyRank（arXiv:2610.14603）：用序贯检验把真机试验优先分配给难区分的策略，任意停止时刻都控制错误排名概率；可利用仿真/世界模型先验。"
+original: ../../sources/papers/last500-20261212-0115-paper-anyrank-anytime-policy-ranking.md
 ---
 
 # AnyRank（arXiv:2610.14603）
@@ -94,6 +96,14 @@ sequenceDiagram
 2. 核心机制：多假设序贯检验 + 自适应分配；先验可不完美。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践：复核边界
+
+保留并列或未判定状态，并按提前停止和显著性边界解释结果。
+
+## 局限与风险
+
+保留并列或未判定状态，并按提前停止和显著性边界解释结果。
+
 ## 关联页面
 
 - [生成式世界模型](../methods/generative-world-models.md) — 延伸阅读，预测环境演化。
@@ -104,6 +114,8 @@ sequenceDiagram
 - [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 本页属 ③ 策略任务成功率 / ④ sim↔real 校准层：用序贯检验分配真机试验，以有限预算给出可控错误率的策略排名
 
 ## 参考来源
+
+- [一手原文核对](../../sources/papers/last500-20261212-0115-paper-anyrank-anytime-policy-ranking.md)：RoboArena 表 1 以世界模型的离线评估作先验，并按真实回合增量检验部分排行；不能把世界模型排序直接当作实机真值。
 
 - [anyrank_anytime_policy_ranking_arxiv_2610_14603.md](../../sources/papers/anyrank_anytime_policy_ranking_arxiv_2610_14603.md)
 - [wechat_embodied_station_41_papers_streamingwam_2026-10-14.md](../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md)

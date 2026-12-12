@@ -17,6 +17,8 @@ sources:
   - ../../sources/sites/fiber.md
   - ../../sources/repos/fiber.md
 summary: "FIBER 将异构全身技能专家投影到冻结 BFM 的动作对齐潜空间，再离线训练统一感知 flow planner；G1 仿真平均成功率 42.0%，官方仓库已公开但可运行代码仍待发布。"
+original:
+  - ../../sources/papers/last500-20261212-rank-278.md
 ---
 
 # FIBER：动作对齐潜空间规划
@@ -36,6 +38,14 @@ FIBER 将多个独立训练的移动操作专家映射到一个冻结 BFM 的动
 | AH-BFM | Adaptive-Horizon Behavior Foundation Model | 支持不同时间跨度的行为基础模型 |
 | FB | Forward-Backward | 训练 AH-BFM 的多折扣目标学习方法 |
 | G1 | Unitree G1 | 论文的真机人形平台 |
+
+## 核心原理
+
+表 I 特别报告是否将接近段算入仿真任务，后续附表才列 BFM、投影器与统一潜规划模型的实现参数。
+
+## 局限与风险
+
+比较时先定义从何处开始计任务；接近完成与接触操作不等价，泛化受测试体例限制。
 
 ## 为什么重要
 
@@ -125,3 +135,12 @@ FIBER 的主要贡献是把冻结全身控制器的可执行潜变量变成可�
 - [arXiv:2610.24675](https://arxiv.org/abs/2610.24675)
 - [FIBER 官方项目页](https://fiberaa.github.io/)
 - [FIBER 官方代码仓库](https://github.com/Yutang-Lin/FIBER)
+
+
+## 一手证据核对：表 I、IV–IX 与运动规划实测
+
+表 I 特别报告是否将接近段算入仿真任务，后续附表才列 BFM、投影器与统一潜规划模型的实现参数。
+
+比较时先定义从何处开始计任务；接近完成与接触操作不等价，泛化受测试体例限制。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-278.md)。

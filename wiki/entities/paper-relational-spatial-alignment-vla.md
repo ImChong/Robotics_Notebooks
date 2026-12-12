@@ -6,7 +6,7 @@ tags:
   - vla
   - policy-learning
 status: complete
-updated: 2026-11-01
+updated: 2026-12-12
 arxiv: "2610.24705"
 project: https://qm-ipalab.github.io/RIGID
 related:
@@ -14,7 +14,9 @@ related:
   - ../methods/imitation-learning.md
   - ../methods/reinforcement-learning.md
   - ../overview/embodied-station-2026-11-01-56-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-526.md
 sources:
+  - ../../sources/papers/last500-20261212-526.md
   - ../../sources/papers/relational_spatial_alignment_vla_arxiv_2610_24705.md
   - ../../sources/sites/relational-spatial-alignment-vla.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
@@ -76,7 +78,7 @@ flowchart TD
 ## 实验与评测
 
 - 公众号未给具体数字，本页不引用。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -99,6 +101,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-526.md)
+
 - [relational_spatial_alignment_vla_arxiv_2610_24705.md](../../sources/papers/relational_spatial_alignment_vla_arxiv_2610_24705.md)
 - [wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md](../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md)
 - [arXiv:2610.24705](https://arxiv.org/abs/2610.24705)
@@ -108,3 +112,19 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.24705)
 - [项目页](https://qm-ipalab.github.io/RIGID)
+
+
+## 原文边界核对
+
+表 1、表 2 分别报告 LIBERO 与 LIBERO-Plus；图 6 对同一具体子集比较不同的 VGGT 层和模块。
+
+换视角扰动下的仿真成绩不是实机几何标定或安全测试。
+
+## 工程实践
+
+换视角扰动下的仿真成绩不是实机几何标定或安全测试。
+
+
+## 局限与风险
+
+换视角扰动下的仿真成绩不是实机几何标定或安全测试。

@@ -21,6 +21,8 @@ sources:
   - ../../sources/sites/iterative-gumbel-planning.md
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
 summary: "Iterative Gumbel Planning（arXiv:2611.02236）：用分维离散策略对齐搜索动作，减少把胜出候选压回高斯分布的误差；结合Gumbel采样与多轮搜索，在连续控制基准中比较性能和样本效率。"
+original:
+  - ../../sources/papers/last500-20261212-rank-363.md
 ---
 
 # Iterative Gumbel Planning（arXiv:2611.02236）
@@ -36,6 +38,14 @@ summary: "Iterative Gumbel Planning（arXiv:2611.02236）：用分维离散策�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | Iterative Gumbel Planning | Iterative Gumbel Planning for Continuous Control | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+比较要锁定环境交互、每步搜索量、模型误差和种子；并未证明真实机器人在线规划安全。
+
+## 局限与风险
+
+比较要锁定环境交互、每步搜索量、模型误差和种子；并未证明真实机器人在线规划安全。
 
 ## 为什么重要
 
@@ -108,3 +118,12 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2611.02236)
 - [项目页](https://liushaohuai5.github.io/ez_igp/)
 - [https://github.com/liushaohuai5/EZ-IGP](https://github.com/liushaohuai5/EZ-IGP)
+
+
+## 一手证据核对：表 1–5 与连续规划预算
+
+两套基准的 1M 设定和受限搜索预算分表，表 3 特别对齐细化预算再比较算法。
+
+比较要锁定环境交互、每步搜索量、模型误差和种子；并未证明真实机器人在线规划安全。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-363.md)。

@@ -2,22 +2,28 @@
 type: entity
 tags: [open-source, mobile-robot, mobile-manipulation, manipulation, simulation, dimos]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 related:
   - ./dimensionalos-dimos.md
   - ./typesafe-jev.md
   - ../tasks/manipulation.md
   - ../tasks/loco-manipulation.md
 sources:
+  - ../../sources/repos/last500-20261212-0072-moss.md
   - ../../sources/sites/showrobotics-moss.md
   - ../../sources/repos/metrox-eth-moss.md
   - ../../sources/repos/metrox-eth-moss-jev.md
 summary: "MOSS 是一台以 3D 打印件为主的履带式垃圾拾取移动操作机器人原型，集成收纳箱、SO-101 衍生机械臂与 dimOS；截至 2026-10-06，实体机能行驶但尚未自主完成拾取，硬件 CAD 待正式发布。"
+original: ../../sources/repos/last500-20261212-0072-moss.md
 ---
 
 # MOSS（开源履带式垃圾拾取机器人）
 
 MOSS 是 Show Robotics 开发的开源移动操作机器人原型：履带底盘载着收纳箱与 SO-101 衍生机械臂，目标是在户外拾取垃圾；软件和固件已公开，硬件 CAD 仍在定版。
+
+## 一句话定义
+
+MOSS 是带可打印履带底盘、夹爪和垃圾箱的小型拾取机器人。
 
 ## 英文缩写速查
 
@@ -113,6 +119,8 @@ sequenceDiagram
 - [移动操作与全身操作](../tasks/loco-manipulation.md) — 机器人移动与接触操作的耦合问题
 
 ## 参考来源
+
+- [一手原文核对](../../sources/repos/last500-20261212-0072-moss.md)：当前公开 V0.6 / R92 MuJoCo 模型含关节臂、耦合夹爪和理想化底盘；不同于实体上已公开的遥操作拾取，不能推成无人自治部署。
 
 - [MOSS 官方项目页归档](../../sources/sites/showrobotics-moss.md)
 - [MOSS 官方仓库归档](../../sources/repos/metrox-eth-moss.md)

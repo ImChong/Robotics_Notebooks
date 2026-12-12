@@ -3,7 +3,7 @@ type: entity
 project_id: r2ri-robot-interaction-dataset
 tags: [paper, dataset, benchmark, event-camera, humanoid, multi-robot, robot-robot-interaction, pose-estimation, synthetic-data, siena, unitree-g1]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2610.07117"
 code: https://github.com/MagriniGabriele/R2RI
 project: https://huggingface.co/datasets/r2ri/R2RI
@@ -14,7 +14,9 @@ related:
   - ../concepts/sim2real.md
   - ./paper-microsaccade-inspired-event-camera.md
   - ./paper-as-2103-12768-da4event-towards-bridging-the-sim-to-real-gap-fo.md
+original: ../../sources/papers/last500-20261212-508.md
 sources:
+  - ../../sources/papers/last500-20261212-508.md
   - ../../sources/papers/r2ri_arxiv_2610_07117.md
   - ../../sources/sites/r2ri-dataset.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
@@ -23,6 +25,10 @@ sources:
 # R2RI：机器人间交互的多视角事件与 RGB 数据集
 
 **R2RI**（[arXiv:2610.07117](https://arxiv.org/abs/2610.07117)，Magrini 等，意大利多所大学）是论文称之为 **首个面向机器人间交互（RRI）的数据集**：把 INTER-X 的 20 类人类双人交互重定向到 Atlas v5、Unitree G1、iCub、NAO 四种人形，在仿真里渲染 **外部（exocentric）双目 RGB + 每个机器人头部的自我视角（egocentric）RGB**，并从 120 fps RGB 合成事件流，共约 5,000 个序列、650 万帧，附 8 个基准任务。
+
+## 一句话定义
+
+表 1 将 R2RI 统计为四类人形本体、约 650 万帧、多视角 RGB-D 与事件数据。
 
 ## 英文缩写速查
 
@@ -81,6 +87,12 @@ sequenceDiagram
     U->>M: 自行训练，按论文 8 个任务评测
     M-->>U: mAP50 / MPJPE / F1 / Top-1
 ```
+
+## 原文边界核对
+
+表 1 将 R2RI 统计为四类人形本体、约 650 万帧、多视角 RGB-D 与事件数据。
+
+统计的是数据帧而非独立轨迹或实机交互成功；事件样本和 RGB 不能按同一格式解释。
 
 ## 工程实践
 
@@ -144,6 +156,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-508.md)
+
 - [r2ri_arxiv_2610_07117.md](../../sources/papers/r2ri_arxiv_2610_07117.md) — 论文来源归档
 - [r2ri-dataset.md](../../sources/sites/r2ri-dataset.md) — 数据集与仓库核查
 - [frontier_humanoid_quadruped_2026_10_05_10_09.md](../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md) — 周报线索
@@ -154,3 +168,8 @@ sequenceDiagram
 - [Hugging Face 数据集](https://huggingface.co/datasets/r2ri/R2RI)
 - [GitHub 仓库](https://github.com/MagriniGabriele/R2RI)
 - [ESIM：事件相机仿真器（Rebecq 等，CoRL 2018）](https://rpg.ifi.uzh.ch/esim.html)
+
+
+## 核心原理
+
+表 1 将 R2RI 统计为四类人形本体、约 650 万帧、多视角 RGB-D 与事件数据。

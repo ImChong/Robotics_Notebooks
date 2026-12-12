@@ -2,20 +2,26 @@
 type: entity
 tags: [paper, robotics, robot-learning]
 status: complete
-updated: 2026-10-07
+updated: 2026-12-12
 project_id: linear-representation-vla
 arxiv: "2609.30996"
 related:
   - ../overview/humanoid-motion-intelligence-day5-world-models-decision.md
   - ../methods/generative-world-models.md
 sources:
+  - ../../sources/papers/health-next500-388-linear-representation-vla.md
   - ../../sources/blogs/humanoid_motion_intelligence_day5_world_models_decision_2026_10_06.md
 summary: "该工作检验VLA潜在表示是否存在可线性操控的任务变量。"
+original: ../../sources/papers/health-next500-388-linear-representation-vla.md
 ---
 
 # The Linear Representation Hypothesis for Vision-Language-Action Models
 
 该工作检验VLA潜在表示是否存在可线性操控的任务变量。
+
+## 一句话定义
+
+定理 5.3 从精确的动作条件线性探针导出指定策略族的线性引导方向；图 3 演示二维控制示例的效果和代价。
 
 ## 英文缩写速查
 
@@ -77,6 +83,12 @@ flowchart TD
 
 这是表示假设检验，不是已验证通用控制接口；证据边界比单一分数更重要。 当前导读以用户提供的文章和预印本题录为索引；详细配置与结果应核对论文全文。
 
+## 一手资料复核
+
+定理 5.3 从精确的动作条件线性探针导出指定策略族的线性引导方向；图 3 演示二维控制示例的效果和代价。
+
+结论依赖精确探针和签名指数族等结构；未证明任意实际 VLA 的内部状态可精确线性操控。
+
 ## 关联页面
 
 - [Day 5 导读](../overview/humanoid-motion-intelligence-day5-world-models-decision.md)
@@ -85,6 +97,8 @@ flowchart TD
 - [视觉–语言–动作模型](../methods/vla.md)：了解视觉、语言与动作接口。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-388-linear-representation-vla.md)
 
 - [Day 5 原文归档](../../sources/blogs/humanoid_motion_intelligence_day5_world_models_decision_2026_10_06.md)
 - [arXiv:2609.30996](https://arxiv.org/abs/2609.30996)

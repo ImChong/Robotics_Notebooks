@@ -19,6 +19,8 @@ sources:
   - ../../sources/sites/eventsync.md
   - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
 summary: "EventSync（arXiv:2610.27917）：EventSync结合图像和末端轨迹判断子目标是否完成，再写入历史并触发下一步；在RoboMME和四项真机任务验证，避免过早记忆误导后续动作。"
+original:
+  - ../../sources/papers/last500-20261212-rank-264.md
 ---
 
 # EventSync（arXiv:2610.27917）
@@ -34,6 +36,14 @@ summary: "EventSync（arXiv:2610.27917）：EventSync结合图像和末端轨迹
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | EventSync | EventSync: Event-Driven Memory Updates for History-Dependent Manipulation | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+记忆触发只机制进程，不等于识别任意失误；比较应固定任务历史和输入刷新时点。
+
+## 局限与风险
+
+记忆触发只机制进程，不等于识别任意失误；比较应固定任务历史和输入刷新时点。
 
 ## 为什么重要
 
@@ -112,3 +122,12 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.27917)
 - [项目页](https://zjjjacinthe.github.io/eventsync-project/)
+
+
+## 一手证据核对：表 I–III 与执行器对照
+
+RoboMME 表 I 把各类别中的四任务先分列，再整体统计 64.5% 的设置；更换执行器的实验在表 III 独列。
+
+记忆触发只机制进程，不等于识别任意失误；比较应固定任务历史和输入刷新时点。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-264.md)。

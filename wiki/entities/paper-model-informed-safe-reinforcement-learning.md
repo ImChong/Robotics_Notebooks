@@ -2,15 +2,17 @@
 type: entity
 tags: [paper, humanoid, locomotion]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 arxiv: "2609.34486"
 related:
   - ../tasks/locomotion.md
   - ../tasks/loco-manipulation.md
   - ../overview/frontier-humanoid-quadruped-2026-09-28-10-02.md
 sources:
+  - ../../sources/papers/health-next500-410-model-informed-safe-reinforcement-learning.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
 summary: "从ALIP模型推导离散指数控制障碍函数，同时用于训练奖励塑形和运行时落脚动作过滤"
+original: ../../sources/papers/health-next500-410-model-informed-safe-reinforcement-learning.md
 ---
 
 # 基于步间预测的模型引导安全双足运动强化学习
@@ -92,6 +94,12 @@ flowchart LR
 | 方法主线 | 从ALIP模型推导离散指数控制障碍函数，同时用于训练奖励塑形和运行时落脚动作过滤 | 直接策略、模型/规划或学习式控制基线 |
 | 证据边界 | 综述提要；以原文评测表和消融为准 | 相同机器人、相同场景、相同成功标准 |
 
+## 一手资料复核
+
+表 I 定义 Digit 约化模型的步态约束；Fig. 5 区分仅训练引导、安全投影及两者兼用，未引导策略的速度跟踪与越界不同。
+
+数值约束和约化动力学不替代实际防跌保护；走路约束验证不能推出全部全身活动安全。
+
 ## 关联页面
 
 - [【9.28–10.2 前沿论文动态】人形/四足49篇](../overview/frontier-humanoid-quadruped-2026-09-28-10-02.md)
@@ -99,6 +107,8 @@ flowchart LR
 - [Loco-manipulation](../tasks/loco-manipulation.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-410-model-informed-safe-reinforcement-learning.md)
 
 - [【9.28–10.2 前沿论文动态】人形/四足49篇 综述条目](../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md)
 - [arXiv:2609.34486](https://arxiv.org/abs/2609.34486)

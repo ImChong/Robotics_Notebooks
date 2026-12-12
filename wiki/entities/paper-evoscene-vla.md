@@ -16,6 +16,8 @@ sources:
   - ../../sources/papers/evoscene-vla_arxiv_2605_21862.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part4.md
 summary: "EvoScene-VLA（arXiv:2605.21862）：动作块间保留可更新场景状态，VLM 融合新观测与动作形成的先验，解码器同时输出动作与紧凑场景更新（v2 2026-08-15）。"
+original:
+  - ../../sources/papers/last500-20261212-rank-267.md
 ---
 
 # EvoScene-VLA（arXiv:2605.21862）
@@ -35,6 +37,14 @@ summary: "EvoScene-VLA（arXiv:2605.21862）：动作块间保留可更新场景
 | RL | Reinforcement Learning | 强化学习 |
 | PRM | Process Reward Model | 过程/进度奖励模型 |
 | OOD | Out-of-Distribution | 分布外场景或轨迹 |
+
+## 工程实践
+
+清洁与扰动设置不能混算，仿真平均提升并不保证实机效果。
+
+## 局限与风险
+
+清洁与扰动设置不能混算，仿真平均提升并不保证实机效果。
 
 ## 为什么重要
 
@@ -113,3 +123,12 @@ flowchart TD
 
 - [VLA 方法页](../methods/vla.md)
 - [arXiv PDF](https://arxiv.org/pdf/2605.21862)
+
+
+## 一手证据核对：表 1–5 与信念更新消融
+
+动作解码器中演化的场景信念用于跨 chunk 的动作组织；31 个 RoboTwin 任务中整体从 87.2% 到 89.1%，而表 3 实机另列。
+
+清洁与扰动设置不能混算，仿真平均提升并不保证实机效果。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-267.md)。

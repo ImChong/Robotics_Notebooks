@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, manipulation, action-chunking, flow-matching, adaptive-computation, imitation-learning, maniskill, act, hkust-gz, bit, sjtu, oxford, ntu]
 status: complete
-updated: 2026-10-15
+updated: 2026-12-12
 project_id: rain-adaptive-action-refinement
 arxiv: "2610.19765"
 code: https://github.com/rain-policy/RAIN
@@ -14,7 +14,9 @@ related:
   - ../methods/residual-policy-learning.md
   - ../tasks/manipulation.md
   - ./paper-rain-region-aware-interaction-networks.md
+original: ../../sources/papers/last500-20261212-511.md
 sources:
+  - ../../sources/papers/last500-20261212-511.md
   - ../../sources/papers/rain_arxiv_2610_19765.md
   - ../../sources/raw/wechat_embodied_station_robot_31_papers_2026-10-15.md
 summary: "RAIN（arXiv:2610.19765）：ACT 类轻量提案 + flow-matching 精修器，离线训练误差集成在精修前决定精修 0–3 步；仿真 8 任务 66.6%、真机 4 任务 72.5%（ACT 55.0%）；MIT 开源仓库含训练、评测与 v0.1.0 权重。"
@@ -23,6 +25,10 @@ summary: "RAIN（arXiv:2610.19765）：ACT 类轻量提案 + flow-matching 精�
 # RAIN：只在需要时精修动作块
 
 **RAIN（Refine Actions If Needed）** 是一种自适应动作块精修框架：轻量策略先给出可直接执行的动作块，一个在演示数据上训练的误差集成先预测“不精修、精修 1 到 3 步”各自的动作误差，再决定是否调用 flow-matching 精修器以及精修几步，只执行被选中的那一种候选。
+
+## 一句话定义
+
+表 II 四个真机任务平均为 RAIN 72.5%、ACT 55%、DP 61.25%；完成时间仅对成功样本平均。
 
 ## 英文缩写速查
 
@@ -108,6 +114,12 @@ sequenceDiagram
 - **最短复现路径（仓库 README）：** 安装依赖（Linux、Python 3.10、NVIDIA GPU，见 `docs/installation.md`）→ `tools/download_models.py --task pickcube` → `run.py --task pickcube --verify-only` → `run.py --task pickcube --episodes 1`。
 - **仓库结构：** 入口见 `run.py`、`train.py`；方法实现见 `src/policies/`（`maniskill_uact_*` 命名为兼容既有检查点而保留）。
 
+## 原文边界核对
+
+表 II 四个真机任务平均为 RAIN 72.5%、ACT 55%、DP 61.25%；完成时间仅对成功样本平均。
+
+表 III 才控制同提议器、同细化器以隔离路由贡献；两表不能混用。
+
 ## 工程实践
 
 | 项 | 建议 |
@@ -163,6 +175,8 @@ sequenceDiagram
 - [RAIN（region-aware interaction networks）](./paper-rain-region-aware-interaction-networks.md) — 同名缩写的另一篇工作
 
 ## 参考来源
+
+- [固定一手资料核对](../../sources/papers/last500-20261212-511.md)
 
 - [rain_arxiv_2610_19765.md](../../sources/papers/rain_arxiv_2610_19765.md) — 论文摘录与开源核查（2026-10-15）
 - [wechat_embodied_station_robot_31_papers_2026-10-15.md](../../sources/raw/wechat_embodied_station_robot_31_papers_2026-10-15.md) — 文章摘要与链接

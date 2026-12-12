@@ -6,19 +6,23 @@ arxiv: "2610.33446"
 project: https://iiiiqiiii.github.io/motio/
 tags: [paper, robotics, humanoid, robot-learning]
 status: complete
-updated: 2026-10-28
+updated: 2026-12-12
 summary: "智能体将人类动作视频、度量三维资产、运动参考及可复用技能组合成分阶段机器人程序，利用物理执行反馈与人类验证迭代，无需任务专用遥操作示范。"
 related:
   - ./paper-mimicall.md
   - ../tasks/manipulation.md
 sources:
+  - ../../sources/papers/health-next500-414-motio.md
   - ../../sources/papers/motio.md
   - ../../sources/sites/motio.md
+original: ../../sources/papers/health-next500-414-motio.md
 ---
 
 # MOTIO: Agentic Skill Engineering for Reality-Grounded Humanoid Loco-Manipulation
 
-**一句话定义：** 智能体将人类动作视频、度量三维资产、运动参考及可复用技能组合成分阶段机器人程序，利用物理执行反馈与人类验证迭代，无需任务专用遥操作示范。
+## 一句话定义
+
+智能体将人类动作视频、度量三维资产、运动参考及可复用技能组合成分阶段机器人程序，利用物理执行反馈与人类验证迭代，无需任务专用遥操作示范。
 
 ## 英文缩写速查
 
@@ -88,6 +92,12 @@ flowchart TD
 
 与 [MimicAll](./paper-mimicall.md) 的跨机体运动跟踪相比，本工作关注不同层面的数据、动作表示或任务生成。
 
+## 一手资料复核
+
+图 6 记录实体 G1 完成瓶子拾运处置 101.75 s、开门后推车 98.41 s；表 1 把这两个实机序列与模拟的 31 个全任务布置分开。
+
+实机连续展示不能当成 31 种真机测试，人工批准也不等于无人自主的安全认证。
+
 ## 关联页面
 
 - [MimicAll](./paper-mimicall.md)
@@ -96,6 +106,8 @@ flowchart TD
 - [移动操作](../tasks/loco-manipulation.md)：了解移动与操作的协同。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-414-motio.md)
 
 - [来源归档](../../sources/papers/motio.md)
 - [来源归档](../../sources/sites/motio.md)

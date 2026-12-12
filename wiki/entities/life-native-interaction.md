@@ -3,19 +3,19 @@ type: entity
 project_id: life-native-interaction
 project: https://qihanzhao.github.io/LIFe/
 tags: [humanoid, physical-interaction, human-robot-interaction, teleoperation, unitree-g1, qualitative-demo, paper-pending, hkust]
-status: draft
-updated: 2026-11-09
+status: complete
+updated: 2026-12-12
 related:
   - ./paper-hrl-stack-05-humanx.md
   - ./paper-hrl-stack-03-omniretarget.md
   - ../methods/imitation-learning.md
 sources:
+  - ../../sources/repos/last500-20261212-0064-life-native-interaction.md
   - ../../sources/sites/life-native-interaction-official.md
   - ../../sources/repos/life-humanoid-project-page.md
   - ../../sources/videos/life-learning-native-interaction-local-interaction-fields.md
-original:
-  - ../../sources/sites/life-native-interaction-official.md
 summary: "LIFe 是 Qihan Zhao 等人公开的 Unitree G1 原生物理交互定性演示：人类通过遥操作引导运动，研究愿景是让机器人自主处理接触细节。官方仅提供 93 秒视频与项目网页，论文、模型、训练与推理源码尚未公开；算法细节与性能无法验证。"
+original: ../../sources/repos/last500-20261212-0064-life-native-interaction.md
 ---
 
 # LIFe — 原生物理交互（Native Interaction for Humanoid Robots）
@@ -108,6 +108,8 @@ flowchart TD
 - [模仿学习](../methods/imitation-learning.md)
 
 ## 参考来源
+
+- [一手原文核对](../../sources/repos/last500-20261212-0064-life-native-interaction.md)：官方 README 明确仓库只公开项目页资产，没有训练代码、权重、策略观测或控制实现；视频展示不能证明向任意任务迁移。
 
 - [LIFe 官方主页与 README 一手归档](../../sources/sites/life-native-interaction-official.md)
 - [LIFe 网页资源仓库归档](../../sources/repos/life-humanoid-project-page.md)

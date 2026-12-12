@@ -6,16 +6,18 @@ tags:
   - vla
   - force-control
 status: complete
-updated: 2026-10-03
+updated: 2026-12-12
 arxiv: "2609.23968"
 related:
   - ../tasks/manipulation.md
   - ../methods/vla.md
   - ../concepts/world-action-models.md
 sources:
+  - ../../sources/papers/health-next500-456-opt2vla-force-aware-humanoid.md
   - ../../sources/papers/opt2vla-force-aware-humanoid_arxiv_2609_23968.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md
 summary: "Opt2VLA（arXiv:2609.23968）：多任务 VLA 同时输出几何目标与连续接触力参考；RL WBC 跟踪；WTO 自动生成带力标签数据。"
+original: ../../sources/papers/health-next500-456-opt2vla-force-aware-humanoid.md
 ---
 
 # Opt2VLA（arXiv:2609.23968）
@@ -92,6 +94,20 @@ flowchart TD
 2. 指标须连同实验条件解读（仿真/真机、平台、成功阈值）。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 工程实践
+
+把实际接触力、发布指令和操作阶段独立记录，力跟踪不能只看物体是否移动。
+
+## 局限与风险
+
+家务场景所选提示和报告的接触指标不构成与人接触的安全资格。
+
+## 一手资料复核
+
+图 10 定义成功需要任务门槛和力条件均满足，90 段按擦桌、推箱、提箱等论文配额分列；图 12 的均值误差与图 13 的逐点 MAE 不同。
+
+家务场景所选提示和报告的接触指标不构成与人接触的安全资格。
+
 ## 关联页面
 
 - [manipulation](../tasks/manipulation.md)
@@ -99,6 +115,8 @@ flowchart TD
 - [world-action-models](../concepts/world-action-models.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-456-opt2vla-force-aware-humanoid.md)
 
 - [opt2vla-force-aware-humanoid_arxiv_2609_23968.md](../../sources/papers/opt2vla-force-aware-humanoid_arxiv_2609_23968.md)
 - [wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md)

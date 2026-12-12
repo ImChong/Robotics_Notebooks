@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, paper]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
 summary: "Sim-to-real dexterous arm-hand grasping pipeline using GPU-parallel RL."
 related:
   - ../entities/awesome-physical-ai-natnew.md
@@ -10,10 +10,12 @@ related:
   - ../concepts/sim2real.md
   - ../tasks/locomotion.md
 sources:
+  - ../../sources/papers/last500-20261212-0085-painode-329-dextrahg.md
   - ../../sources/repos/pai_awesome_paper_329_dextrah-g.md
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/papers/last500-20261212-0085-painode-329-dextrahg.md
 ---
 
 # DextrAH-G
@@ -99,6 +101,10 @@ flowchart LR
 - 同名 GitHub 仓（natnew vs aichr）条目链接可能不同；以本页主链接与技术地图为准。
 - 清单中的实验室 / 硬件 / 人物条目偶发链到错误 org，复现或引用前先打开官方页核对。
 
+## 工程实践：复核边界
+
+Allegro + KUKA 的相机与频率是特定架构；窄协议不证明部署所有碰撞场景安全。
+
 ## 关联页面
 
 - [awesome-physical-ai（natnew）](../entities/awesome-physical-ai-natnew.md)
@@ -110,6 +116,8 @@ flowchart LR
 - [策略优化](../methods/policy-optimization.md)：了解策略更新的目标与方法。
 
 ## 参考来源
+
+- [一手原文核对](../../sources/papers/last500-20261212-0085-painode-329-dextrahg.md)：表 1 的真实单物抓取每物体只有 5 回；咖啡罐例为 5/5、飞机为 3/5。对照数字为文献报告非作者统一重跑，不能据此比较任意目标。
 
 - [`sources/repos/pai_awesome_paper_329_dextrah-g.md`](../../sources/repos/pai_awesome_paper_329_dextrah-g.md) — 本条目策展摘录
 - [`sources/repos/awesome-physical-ai-union-catalog.md`](../../sources/repos/awesome-physical-ai-union-catalog.md) — 双清单并集目录

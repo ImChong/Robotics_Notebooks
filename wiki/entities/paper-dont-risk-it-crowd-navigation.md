@@ -6,7 +6,7 @@ tags:
   - quadruped
   - navigation
 status: complete
-updated: 2026-11-03
+updated: 2026-12-12
 arxiv: "2610.40050"
 project: https://dont-risk-it-planner.github.io/
 code: https://github.com/dont-risk-it-planner/drip
@@ -15,7 +15,10 @@ related:
   - ../tasks/vision-language-navigation.md
   - ../methods/reinforcement-learning.md
   - ../overview/embodied-station-2026-11-03-49-papers-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-232.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-232.md
   - ../../sources/papers/dont_risk_it_crowd_navigation_arxiv_2610_40050.md
   - ../../sources/repos/dont_risk_it_crowd_navigation.md
   - ../../sources/sites/dont-risk-it-crowd-navigation.md
@@ -90,6 +93,20 @@ sequenceDiagram
 2. 核心机制：DRIP 直接使用激光雷达占据历史，预测候选动作序列对应的最小间距分布，并以碰撞结果约束风险学习，减少对易失效目标跟踪的依赖。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+报告行人密度、噪声口径、成功与碰撞事件，避免光看短轨迹风险分。
+
+## 局限与风险
+
+模拟人流不是现实拥挤环境的安全认证，感知或调度超出试验范围可能影响结果。
+
+### 原文核对：证据与适用边界
+
+§V Table I 将 Lobby 仿真 35/45 人及噪声条件分列，比较闭环通行与鲁棒性。
+
+模拟人流不是现实拥挤环境的安全认证，感知或调度超出试验范围可能影响结果。
+
 ## 关联页面
 
 - [locomotion](../tasks/locomotion.md)
@@ -98,6 +115,8 @@ sequenceDiagram
 - [embodied-station-2026-11-03-49-papers-technology-map](../overview/embodied-station-2026-11-03-49-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-232.md)
 
 - [dont_risk_it_crowd_navigation_arxiv_2610_40050.md](../../sources/papers/dont_risk_it_crowd_navigation_arxiv_2610_40050.md)
 - [wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md](../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md)

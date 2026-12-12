@@ -27,11 +27,17 @@ sources:
   - ../../sources/datasets/evo_dexbench_dataset.md
   - ../../sources/sites/evo-dexbench-project-page.md
 summary: "Evo-DexBench（arXiv:2610.21180）：用 Core–Gen 设定评估灵巧操作策略能否把相关任务中的功能性交互迁移到同家族新任务；30 项任务、6 个功能家族，代码与数据已发布。"
+original:
+  - ../../sources/papers/last500-20261212-rank-265.md
 ---
 
 # Evo-DexBench（arXiv:2610.21180）
 
 **Evo-DexBench**（*Evo-DexBench: Benchmarking Generalization across Related Tasks for Dexterous Manipulation*，[arXiv:2610.21180](https://arxiv.org/abs/2610.21180)，[官方代码](https://github.com/MINT-SJTU/Evo-DexBench)，[数据与资产](https://huggingface.co/collections/MINT-SJTU/evo-dexbench)）是一个灵巧操作基准，重点衡量策略能否把相关任务中学到的功能性交互迁移到同一功能家族的新任务。
+
+## 一句话定义
+
+作者按同一技能族构造相关任务；表 2 同时报告整体成功与阶段得分，π₀.₅ 平均成功率为 24.4%，不应与较高的阶段分相加。
 
 ## 英文缩写速查
 
@@ -41,6 +47,14 @@ summary: "Evo-DexBench（arXiv:2610.21180）：用 Core–Gen 设定评估灵巧
 | SR | Success Rate | 完成最终任务谓词的 episode 比例 |
 | VR | Virtual Reality | 支持 Quest 3 遥操作与示范采集 |
 | HDF5 | Hierarchical Data Format 5 | 仓库采集与存储 episode 数据的格式 |
+
+## 核心原理
+
+作者按同一技能族构造相关任务；表 2 同时报告整体成功与阶段得分，π₀.₅ 平均成功率为 24.4%，不应与较高的阶段分相加。
+
+## 工程实践
+
+多任务的阶段评分不等于完全完成；同族相关任务也不能代表任意跨技能推广。
 
 ## 为什么重要
 
@@ -134,3 +148,12 @@ sequenceDiagram
 
 - [Evo-DexBench 官方仓库与运行指南](https://github.com/MINT-SJTU/Evo-DexBench)
 - [Evo-DexBench 数据与资产 collection](https://huggingface.co/collections/MINT-SJTU/evo-dexbench)
+
+
+## 一手证据核对：表 1–2 与派生任务设计
+
+作者按同一技能族构造相关任务；表 2 同时报告整体成功与阶段得分，π₀.₅ 平均成功率为 24.4%，不应与较高的阶段分相加。
+
+多任务的阶段评分不等于完全完成；同族相关任务也不能代表任意跨技能推广。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-265.md)。

@@ -6,7 +6,7 @@ tags:
   - manipulation
   - contact-rich
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 arxiv: "2610.23888"
 code: https://github.com/Aurora-Xiong/MoDex
 related:
@@ -16,10 +16,12 @@ related:
   - ../concepts/dexterous-kinematics.md
   - ../overview/embodied-station-2026-11-01-56-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-411-modex.md
   - ../../sources/papers/modex_arxiv_2610_23888.md
   - ../../sources/repos/modex.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
 summary: "MoDex（arXiv:2610.23888）：MoDex学习参考轨迹的残差，按物体距离选择一次抓取或顺序交互；未见物体及真机迁移展示潜力，目前主要验证双物体，现实表现仍落后于仿真。"
+original: ../../sources/papers/health-next500-411-modex.md
 ---
 
 # MoDex（arXiv:2610.23888）
@@ -89,6 +91,20 @@ sequenceDiagram
 2. 核心机制：MoDex学习参考轨迹的残差，按物体距离选择一次抓取或顺序交互；未见物体及真机迁移展示潜力，目前主要验证双物体，现实表现仍落后于仿真。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+评估一次抓多个物体时同时检查是否全抓到以及距物体设定；不能把每个物体单独抓到的概率相乘充当实测。
+
+## 局限与风险
+
+§5 明示实验限于双物体，展示扩展设想不等于验证三件以上。
+
+## 一手资料复核
+
+表 1 按近邻和分离双物体布置分开计成功率，分离结果在三个距离门限下取平均；表 3 报模型组件消融。
+
+§5 明示实验限于双物体，展示扩展设想不等于验证三件以上。
+
 ## 关联页面
 
 - [Residual Policy Learning（残差策略学习）](../methods/residual-policy-learning.md) — 对参考轨迹学习残差时，应把单次抓取、顺序交互和仿真真机差距分开评估。
@@ -100,6 +116,8 @@ sequenceDiagram
 - [embodied-station-2026-11-01-56-papers-technology-map](../overview/embodied-station-2026-11-01-56-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-411-modex.md)
 
 - [modex_arxiv_2610_23888.md](../../sources/papers/modex_arxiv_2610_23888.md)
 - [wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md](../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md)

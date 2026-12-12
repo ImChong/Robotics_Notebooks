@@ -5,7 +5,7 @@ tags:
   - world-action-model
   - manipulation
 status: complete
-updated: 2026-10-26
+updated: 2026-12-12
 arxiv: "2610.30117"
 project_id: cw-wam-contact-wrench-world-action-model
 project: https://cw-wam-project.github.io/
@@ -13,7 +13,10 @@ related:
   - ../overview/senlanke-weekly-2026-10-19-23-manipulation-technology-map.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-213.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-213.md
   - ../../sources/papers/cw-wam-contact-wrench-world-action-model_arxiv_2610_30117.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md
 summary: "CW-WAM：面向力敏感操作的结构化接触力旋量世界动作模型（arXiv:2610.30117）：CW-WAM 将结构化接触力旋量（Contact Wrench）引入世界动作模型，使世界预测和动作生成能够利用接触力与力矩信息。"
@@ -108,6 +111,20 @@ flowchart TD
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 工程实践
+
+比较时约定力与力矩坐标、传感来源、标定及成功阈值。
+
+## 局限与风险
+
+视觉或内隐力预测不是独立力计，论文实验不能替代不同机构与材料的实际安全评估。
+
+### 原文核对：证据与适用边界
+
+§III 在世界动作模型中显式设定接触力旋量，论文按具体接触任务评估，而不是用单一视频重建分数代表接触表现。
+
+视觉或内隐力预测不是独立力计，论文实验不能替代不同机构与材料的实际安全评估。
+
 ## 关联页面
 
 - [senlanke-weekly-2026-10-19-23-manipulation-technology-map](../overview/senlanke-weekly-2026-10-19-23-manipulation-technology-map.md)
@@ -115,6 +132,8 @@ flowchart TD
 - [vla](../methods/vla.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-213.md)
 
 - [cw-wam-contact-wrench-world-action-model_arxiv_2610_30117.md](../../sources/papers/cw-wam-contact-wrench-world-action-model_arxiv_2610_30117.md)
 - [wechat_senlanke_weekly_manipulation_2026-10-19_23.md](../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md)

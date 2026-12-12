@@ -7,12 +7,15 @@ tags:
   - mcp
   - open-source
 status: complete
-updated: 2026-10-27
+updated: 2026-12-12
 code: https://github.com/deepfounder-ai/desigma
 related:
   - ./tidy-design.md
   - ../concepts/model-context-protocol.md
+original:
+  - ../../sources/repos/rank500-20261212-591.md
 sources:
+  - ../../sources/repos/rank500-20261212-591.md
   - ../../sources/repos/deepfounder-desigma.md
 summary: "Desigma 是 Rust 实现的本地优先开源界面设计工具，支持 Figma 文件导入、组件与交互原型，并提供本地 MCP 接口。"
 ---
@@ -101,7 +104,21 @@ sequenceDiagram
 - [Agent Tool-use Interface · 智能体工具调用接口](../methods/agent-tool-use-interface.md)：对应通过本地 MCP 服务与编辑器桥接暴露设计文件检查及编辑接口，使智能体可调用并修改画布状态。
 - [Teleoperation（遥操作）](../tasks/teleoperation.md)：对应可用于快速构建与验证机器人控制面板或遥操作交互界面原型的工程应用场景。
 
+## 为什么重要
+
+理解 Desigma：本地优先的界面设计工具 的输入、输出和适用范围有助于分清算法验证与部署验收。
+
+## 核心原理
+
+Desigma 将本地编辑、演示稿和动效功能分别说明；跨用户实时协作仍标为 beta。
+
+## 局限与风险
+
+产品功能范围不是设计产出质量基准；不以应用宣传保证 Figma/Pencil 全量格式与字体兼容。
+
 ## 参考来源
+
+- [固定版本原文核对](../../sources/repos/rank500-20261212-591.md)
 
 - [Desigma 仓库归档](../../sources/repos/deepfounder-desigma.md)
 - [官方 README](https://github.com/deepfounder-ai/desigma#readme)

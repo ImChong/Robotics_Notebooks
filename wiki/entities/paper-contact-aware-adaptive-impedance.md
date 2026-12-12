@@ -6,7 +6,7 @@ tags:
   - manipulation
   - contact-rich
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 arxiv: "2610.24235"
 project: https://contact-aware-adaptive-impedance.github.io
 related:
@@ -14,7 +14,10 @@ related:
   - ../concepts/contact-rich-manipulation.md
   - ../concepts/tactile-sensing.md
   - ../overview/embodied-station-2026-11-01-56-papers-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-195.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-195.md
   - ../../sources/papers/contact_aware_adaptive_impedance_arxiv_2610_24235.md
   - ../../sources/sites/contact-aware-adaptive-impedance.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
@@ -91,6 +94,20 @@ flowchart TD
 2. 核心机制：融合力历史与三维点云识别交互类型，再选择负载补偿或柔顺响应；单臂、模仿策略和双臂实验验证适配，负载与推力同时出现时会延后补偿。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+分开验证分类、反馈切换与恢复行为，不用单一模态精度代替接触实验。
+
+## 局限与风险
+
+实验对象、负载与接触范围有限；阻抗控制在这些条件下的效果不是普遍安全保证。
+
+### 原文核对：证据与适用边界
+
+Table I 单独做传感模态丢失消融，Table IV 统计接触期间处在柔顺模式的比例，Table V 按受扰恢复后的跟踪误差计。
+
+实验对象、负载与接触范围有限；阻抗控制在这些条件下的效果不是普遍安全保证。
+
 ## 关联页面
 
 - [Direct Force Feedback Control（直接力反馈控制）](../methods/direct-force-feedback-control.md) — 力历史用于识别负载或外部推力，需和直接力误差闭环区分，尤其检查负载与推力并存时的响应。
@@ -101,6 +118,8 @@ flowchart TD
 - [embodied-station-2026-11-01-56-papers-technology-map](../overview/embodied-station-2026-11-01-56-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-195.md)
 
 - [contact_aware_adaptive_impedance_arxiv_2610_24235.md](../../sources/papers/contact_aware_adaptive_impedance_arxiv_2610_24235.md)
 - [wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md](../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md)

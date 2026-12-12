@@ -7,7 +7,7 @@ tags:
   - dexterous
   - icra-2026
 status: complete
-updated: 2026-09-23
+updated: 2026-12-12
 arxiv: "2605.18722"
 code: https://github.com/dexoravla/Dexora
 related:
@@ -16,7 +16,10 @@ related:
   - ./paper-rdt-1b.md
   - ./cn-os-graspvla.md
   - ../overview/embodied-frontier-algorithms-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-223.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-223.md
   - ../../sources/papers/dexora_arxiv_2605_18722.md
   - ../../sources/repos/dexora.md
   - ../../sources/blogs/wechat_robot_engineer_embodied_frontier_algorithms_2026-09-23.md
@@ -101,6 +104,20 @@ sequenceDiagram
 2. 核心机制：混合遥操作 + MuJoCo 数字孪生；100K sim + 10K+ 真机轨迹；clip 级质量判别降权噪声示范。…
 3. 部署前核对硬件栈与评测协议，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+按示教装置、控制维度、目标机器人和任务逐项对齐，不把所有策略都称同条件。
+
+## 局限与风险
+
+开放代码及指定真机结果不等于任意机械手插拔可用，实验不代表安全认证。
+
+### 原文核对：证据与适用边界
+
+§IV 区分数据与硬件匹配的高自由度双手设置和配置不同的对照；报告认为匹配数据对结果重要。
+
+开放代码及指定真机结果不等于任意机械手插拔可用，实验不代表安全认证。
+
 ## 关联页面
 
 - [vla](../methods/vla.md)
@@ -109,6 +126,8 @@ sequenceDiagram
 - [cn-os-graspvla](./cn-os-graspvla.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-223.md)
 
 - [dexora_arxiv_2605_18722.md](../../sources/papers/dexora_arxiv_2605_18722.md)
 - [wechat_robot_engineer_embodied_frontier_algorithms_2026-09-23.md](../../sources/blogs/wechat_robot_engineer_embodied_frontier_algorithms_2026-09-23.md)
@@ -119,4 +138,3 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2605.18722)
 - [项目页](https://dexoravla.github.io/)
 - [代码](https://github.com/dexoravla/Dexora)
-

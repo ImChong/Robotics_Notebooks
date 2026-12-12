@@ -6,7 +6,7 @@ tags:
   - world-model
   - adaptation
 status: complete
-updated: 2026-11-01
+updated: 2026-12-12
 arxiv: "2610.23274"
 code: https://github.com/SEIN-LYGWM/LY-GWM-RoboCasa-Human300-eval
 related:
@@ -15,10 +15,12 @@ related:
   - ../methods/vla.md
   - ../overview/embodied-station-2026-11-01-56-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-394-ly-gwm-robocasa-human300.md
   - ../../sources/papers/ly_gwm_robocasa_human300_arxiv_2610_23274.md
   - ../../sources/repos/ly_gwm_robocasa_human300.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
 summary: "LY-GWM-RoboCasa-Human300（arXiv:2610.23274）：LY-GWM给策略生成的候选动作预测未来图状态，再用奖励打分筛选；报告局部评测的有限改善，历史基线与官方复评来自不同口径，不能直接混比。"
+original: ../../sources/papers/health-next500-394-ly-gwm-robocasa-human300.md
 ---
 
 # LY-GWM-RoboCasa-Human300（arXiv:2610.23274）
@@ -88,6 +90,20 @@ sequenceDiagram
 2. 核心机制：LY-GWM给策略生成的候选动作预测未来图状态，再用奖励打分筛选；报告局部评测的有限改善，历史基线与官方复评来自不同口径，不能直接混比。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+同时记录逐任务变化与匹配种子的初始条件；闭环动作不同后不能假定其后状态仍逐步等同。
+
+## 局限与风险
+
+表 2 是带专家动作的离线预测误差，不能代替 RoboCasa 策略闭环成功，更不是实机数据。
+
+## 一手资料复核
+
+表 1 各臂为 2,500 个回合，50 任务按 18/16/16 聚合；表 3 的净增 26 为 102 次改善抵消 76 次退步。
+
+表 2 是带专家动作的离线预测误差，不能代替 RoboCasa 策略闭环成功，更不是实机数据。
+
 ## 关联页面
 
 - [world-action-models](../concepts/world-action-models.md)
@@ -96,6 +112,8 @@ sequenceDiagram
 - [embodied-station-2026-11-01-56-papers-technology-map](../overview/embodied-station-2026-11-01-56-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-394-ly-gwm-robocasa-human300.md)
 
 - [ly_gwm_robocasa_human300_arxiv_2610_23274.md](../../sources/papers/ly_gwm_robocasa_human300_arxiv_2610_23274.md)
 - [wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md](../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md)

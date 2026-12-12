@@ -2,12 +2,15 @@
 type: entity
 tags: [paper, bimanual-manipulation, mobile-manipulation, data-annotation]
 status: complete
-updated: 2026-10-03
+updated: 2026-12-12
 arxiv: "2609.24059"
 related:
   - ../tasks/bimanual-manipulation.md
   - ../tasks/teleoperation.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-149.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-149.md
   - ../../sources/blogs/humanoid_motion_intelligence_day1_data_retargeting_2026_10_02.md
 summary: "Automatic Labelling for Bimanual Mobile Manipulation 用运动信号分段，再由视觉模型补动作与目标语义，保留底盘及双臂的并行时间线。"
 ---
@@ -82,12 +85,20 @@ flowchart TD
 
 **不适用**：未核实官方可运行实现。
 
+### 原文核对：证据与适用边界
+
+§V 区分固定输入重复三次的 VLM 输出稳定性与评审者对标注语义、时间的独立检查；Table II 中回合 2 的 robot-body 行公平评定率 87.7%。
+
+重复生成一致不表示标注客观正确；人审结论亦不能直接推出训练成功率提升。
+
 ## 关联页面
 
 - [双臂操作](../tasks/bimanual-manipulation.md)
 - [遥操作](../tasks/teleoperation.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-149.md)
 
 - [Day 1 文章逐篇索引](../../sources/blogs/humanoid_motion_intelligence_day1_data_retargeting_2026_10_02.md)
 - [论文](https://arxiv.org/abs/2609.24059)

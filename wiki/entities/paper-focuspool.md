@@ -19,6 +19,8 @@ sources:
   - ../../sources/papers/focuspool_arxiv_2609_08408.md
   - ../../sources/blogs/wechat_embodied_station_visual_focus_10_papers_2026-09-09.md
 summary: "FocusPool（arXiv:2609.08408）：状态条件查询 + 迭代交叉注意力从 ResNet-18 中间层读出局部视觉；MimicGen 100 demo 仿真 +52.7% SR、真机 +41.2%；GitHub 已公开。"
+original:
+  - ../../sources/papers/last500-20261212-rank-292.md
 ---
 
 # FocusPool
@@ -37,6 +39,14 @@ summary: "FocusPool（arXiv:2609.08408）：状态条件查询 + 迭代交叉注
 | BC | Behavior Cloning | 视觉运动策略训练 |
 | SR | Success Rate | 任务成功率 |
 | MimicGen | MimicGen | 仿真长程操作基准 |
+
+## 工程实践
+
+聚焦局部区域可能丢失环境线索；固定画面、任务、数据量与策略骨干再比较。
+
+## 局限与风险
+
+聚焦局部区域可能丢失环境线索；固定画面、任务、数据量与策略骨干再比较。
 
 ## 为什么重要
 
@@ -118,3 +128,12 @@ sequenceDiagram
 
 - [原文 PDF](https://arxiv.org/pdf/2609.08408)
 - [项目/代码](https://github.com/RuiyuWANG/FocusPool)
+
+
+## 一手证据核对：表 2–4 与感知消融
+
+表 2 在 MimicGen 改变数据量，表 3 单独分析早期注意力正则，表 4 才报告真机条件。
+
+聚焦局部区域可能丢失环境线索；固定画面、任务、数据量与策略骨干再比较。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-292.md)。

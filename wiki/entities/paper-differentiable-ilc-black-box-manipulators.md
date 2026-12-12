@@ -6,7 +6,7 @@ tags:
   - planning
   - optimization
 status: complete
-updated: 2026-11-03
+updated: 2026-12-12
 arxiv: "2611.01220"
 project: https://cortx-lab.github.io/projects/differentiable-ilc/
 related:
@@ -14,7 +14,10 @@ related:
   - ../tasks/locomotion.md
   - ../concepts/sim2real.md
   - ../overview/embodied-station-2026-11-03-49-papers-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-227.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-227.md
   - ../../sources/papers/differentiable_ilc_black_box_manipulators_arxiv_2611_01220.md
   - ../../sources/sites/differentiable-ilc-black-box-manipulators.md
   - ../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md
@@ -81,6 +84,20 @@ flowchart LR
 2. 核心机制：通过可微约束优化更新迭代学习控制参数，在不访问底层控制器的条件下改善重复轨迹跟踪。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+检验时明确重复可重置、路径与负载，单列初始跟踪和多次校正后误差。
+
+## 局限与风险
+
+迭代收益依赖试验可重复性；对突发动态或完全不同的内部控制并无保证。
+
+### 原文核对：证据与适用边界
+
+§III 以位置指令前后的闭环差分行为建模，§V 在重复试验中评价学习校正，而非直接访问内置控制器。
+
+迭代收益依赖试验可重复性；对突发动态或完全不同的内部控制并无保证。
+
 ## 关联页面
 
 - [manipulation](../tasks/manipulation.md)
@@ -89,6 +106,8 @@ flowchart LR
 - [embodied-station-2026-11-03-49-papers-technology-map](../overview/embodied-station-2026-11-03-49-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-227.md)
 
 - [differentiable_ilc_black_box_manipulators_arxiv_2611_01220.md](../../sources/papers/differentiable_ilc_black_box_manipulators_arxiv_2611_01220.md)
 - [wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md](../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md)

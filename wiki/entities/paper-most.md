@@ -6,7 +6,7 @@ tags:
   - world-model
   - memory
 status: complete
-updated: 2026-11-03
+updated: 2026-12-12
 arxiv: "2611.00734"
 project: https://most-vla.github.io/
 code: https://github.com/diqihe666/MOST-vla
@@ -16,11 +16,13 @@ related:
   - ../methods/vla.md
   - ../overview/embodied-station-2026-11-03-49-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-413-most.md
   - ../../sources/papers/most_arxiv_2611_00734.md
   - ../../sources/repos/most.md
   - ../../sources/sites/most.md
   - ../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md
 summary: "MOST（arXiv:2611.00734）：MOST 用物体状态和子任务进度监督时序记忆，使动作生成能够利用已经离开视野的信息。"
+original: ../../sources/papers/health-next500-413-most.md
 ---
 
 # MOST（arXiv:2611.00734）
@@ -90,6 +92,20 @@ sequenceDiagram
 2. 核心机制：MOST 用物体状态和子任务进度监督时序记忆，使动作生成能够利用已经离开视野的信息。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+把原子、见过组合、未见组合、长多阶段基准分别读，勿混合外部公开结果与本地对照。
+
+## 局限与风险
+
+表 3 只覆盖三种数分钟任务；不存在从这几种模拟任务到真实长程可靠性的直接证据。
+
+## 一手资料复核
+
+§3.4 对阶段和逐物体状态分别监督；表 1 的 50 项按 18/16/16 加权，GR00T N1.5 来自公开数值，XR-1/MOST 才是匹配协议。
+
+表 3 只覆盖三种数分钟任务；不存在从这几种模拟任务到真实长程可靠性的直接证据。
+
 ## 关联页面
 
 - [world-action-models](../concepts/world-action-models.md)
@@ -98,6 +114,8 @@ sequenceDiagram
 - [embodied-station-2026-11-03-49-papers-technology-map](../overview/embodied-station-2026-11-03-49-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-413-most.md)
 
 - [most_arxiv_2611_00734.md](../../sources/papers/most_arxiv_2611_00734.md)
 - [wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md](../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md)

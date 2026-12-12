@@ -19,6 +19,8 @@ sources:
   - ../../sources/repos/for_you_not_for_everyone.md
   - ../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
 summary: "For You, Not for Everyone（arXiv:2611.05001）：一项 40 人实验让机器人在旁人出现后转身，用屏幕私下给出预设纠错提示。"
+original:
+  - ../../sources/papers/last500-20261212-rank-294.md
 ---
 
 # For You, Not for Everyone（arXiv:2611.05001）
@@ -34,6 +36,14 @@ summary: "For You, Not for Everyone（arXiv:2611.05001）：一项 40 人实验�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | For You, Not for Everyone | For You, Not for Everyone: Bystander-Aware Delivery of Critical Feedback in Robot Tutoring | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+主观反馈与隐私保护不同；现场部署须另查受众同意和无意泄露风险。
+
+## 局限与风险
+
+主观反馈与隐私保护不同；现场部署须另查受众同意和无意泄露风险。
 
 ## 为什么重要
 
@@ -105,3 +115,12 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2611.05001)
 - [https://github.com/atikkhannilgar/Bystander_adaptive_robot_tutor_in_shared_setting](https://github.com/atikkhannilgar/Bystander_adaptive_robot_tutor_in_shared_setting)
+
+
+## 一手证据核对：评价设计、对象与旁观者分析
+
+论文区分机器人对受教者传达的批评性反馈，与旁观者接收和体验，研究行为与看法而非信息加密。
+
+主观反馈与隐私保护不同；现场部署须另查受众同意和无意泄露风险。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-294.md)。

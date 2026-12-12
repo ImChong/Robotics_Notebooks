@@ -12,6 +12,8 @@ related:
   - ../concepts/behavior-tree-vla-orchestration.md
 sources:
   - ../../sources/papers/ihmc_fast_resilient_locom_manipulation_arxiv_2609_01518.md
+original:
+  - ../../sources/papers/last500-20261212-rank-351.md
 ---
 
 # IHMC 快速抗扰可编辑人形 loco-manipulation 系统
@@ -120,3 +122,12 @@ flowchart LR
 ## 推荐继续阅读
 
 - [https://arxiv.org/abs/2609.01518](https://arxiv.org/abs/2609.01518)
+
+
+## 一手证据核对：平台、行为图与实机扰动场景
+
+设计把技能转换、条件检查和动作执行分开；文中有人为扰动行为链，观察系统是否恢复而非只给单步执行。
+
+节奏、外部扰动和工程约束依赖作者平台；不把示例推广成自动安全恢复保证。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-351.md)。

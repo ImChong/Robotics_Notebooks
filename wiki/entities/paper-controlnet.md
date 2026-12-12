@@ -6,13 +6,16 @@ tags:
   - computer-vision
   - generative
 status: complete
-updated: 2026-11-01
+updated: 2026-12-12
 arxiv: "2302.05543"
 code: https://github.com/lllyasviel/ControlNet
 related:
   - ../methods/generative-world-models.md
   - ../overview/cv-best-papers-2023-2026-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-200.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-200.md
   - ../../sources/papers/controlnet_arxiv_2302_05543.md
   - ../../sources/repos/controlnet.md
   - ../../sources/blogs/wechat_shenlan_cv_best_papers_2023_2026_labs.md
@@ -87,6 +90,20 @@ sequenceDiagram
 2. 核心机制：冻结生产级扩散模型，复制编码层作可训练分支，用零卷积逐步增加参数以避免有害噪声破坏微调（arXiv 摘要）。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+使用边缘、姿态或深度条件时记录输入生成方式、生成模型与各自强度，避免将生成样例当作定量校验。
+
+## 局限与风险
+
+图像生成受控不代表三维几何、接触属性和时间一致性得到验证。
+
+### 原文核对：证据与适用边界
+
+§3.1 在冻结网络和可训练副本之间引入初始零权重卷积；§4.3 独立做组件消融，不把控制信号当成替换文字输入。
+
+图像生成受控不代表三维几何、接触属性和时间一致性得到验证。
+
 ## 关联页面
 
 - [generative-world-models](../methods/generative-world-models.md)
@@ -94,6 +111,8 @@ sequenceDiagram
 - [U-Net](../methods/unet.md)：了解 Stable Diffusion 去噪网络所采用的 U-Net 编码器–解码器结构与跳跃连接基础。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-200.md)
 
 - [controlnet_arxiv_2302_05543.md](../../sources/papers/controlnet_arxiv_2302_05543.md)
 - [wechat_shenlan_cv_best_papers_2023_2026_labs.md](../../sources/blogs/wechat_shenlan_cv_best_papers_2023_2026_labs.md)

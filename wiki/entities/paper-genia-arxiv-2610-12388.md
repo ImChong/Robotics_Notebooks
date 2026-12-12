@@ -17,11 +17,17 @@ sources:
   - ../../sources/sites/genia-facebookresearch.md
   - ../../sources/repos/facebookresearch-genia.md
 summary: "GenIA（arXiv:2610.12388，图宾根大学与 Meta）：冻结 SAM 3D 先验，在测试时用深度/可见性/可微渲染对齐单图、多视图和动态物体重建；动态依赖 ActionMesh，官方代码已开源（CC BY-NC 4.0）。"
+original:
+  - ../../sources/papers/last500-20261212-rank-314.md
 ---
 
 # GenIA：冻结生成先验上的测试时 3D 对齐
 
 **GenIA（Generative Reconstruction with Test-Time Input Alignment）**（[arXiv:2610.12388](https://arxiv.org/abs/2610.12388)，[项目页](https://facebookresearch.github.io/GenIA/)，[官方代码](https://github.com/facebookresearch/GenIA)）由 **图宾根大学图宾根人工智能中心（Tübingen AI Center）与元宇宙人工智能（Meta Reality Labs）** 提出：在不重新训练 SAM 3D Objects 的前提下，于每个场景的推理过程中加入几何和光度约束，使生成出的完整物体更贴合观测图像、视角和位姿。
+
+## 一句话定义
+
+静态 GSO-30/CO3D 与动态 ActionBench/DAVIS 分块评价；仅优化潜变量主要改善已见视角，适配解码器才额外改善留出视角。
 
 ## 英文缩写速查
 
@@ -33,6 +39,10 @@ summary: "GenIA（arXiv:2610.12388，图宾根大学与 Meta）：冻结 SAM 3D 
 | ICP | Iterative Closest Point | 将粗形状注册到观测点图的迭代最近点算法 |
 | TTR | Test-Time Refinement | 可选的逐场景测试时优化，不更新预训练主体权重 |
 | 3DGS | 3D Gaussian Splatting | 解码后用于可微渲染的三维高斯表示 |
+
+## 核心原理
+
+静态 GSO-30/CO3D 与动态 ActionBench/DAVIS 分块评价；仅优化潜变量主要改善已见视角，适配解码器才额外改善留出视角。
 
 ## 为什么重要
 
@@ -176,3 +186,12 @@ sequenceDiagram
 - [GenIA 官方项目页](https://facebookresearch.github.io/GenIA/)
 - [GenIA 官方代码仓库](https://github.com/facebookresearch/GenIA)
 - [arXiv:2610.12388](https://arxiv.org/abs/2610.12388)
+
+
+## 一手证据核对：arXiv v1 §5、表 1 与附录 A.7
+
+静态 GSO-30/CO3D 与动态 ActionBench/DAVIS 分块评价；仅优化潜变量主要改善已见视角，适配解码器才额外改善留出视角。
+
+输入视角与基线预测能力都影响质量；图像同样逼真不保证未观察几何或接触状态正确。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-314.md)。

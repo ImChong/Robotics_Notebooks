@@ -1,13 +1,15 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original: ../../sources/repos/rank500-20261212-565.md
 sources:
+  - ../../sources/repos/rank500-20261212-565.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/tron1-ss.md
 summary: "逐际动力 开源项目 tron1-ss（工程与工具）：感知/定位/建图模块：为导航与控制提供环境状态…"
@@ -44,6 +46,12 @@ institutions:
 | 类别 | 工程与工具 |
 | 官方组织 | https://github.com/limxdynamics、https://github.com/FluxVLA |
 
+## 原文边界核对
+
+官方 README 区分建立 FAST-LIO 地图、在保存地图定位以及接入规划控制的导航阶段。
+
+建图、定位与闭环导航是各自验收项；无实机部署验证。
+
 ## 工程实践
 
 1. 从官方 GitHub/Gitee 组织检索 `tron1-ss` 仓库并核对 README 许可与依赖。
@@ -53,7 +61,7 @@ institutions:
 ## 局限与风险
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+- 本轮按固定提交核对公开资料；不将文档示例视为独立复现。
 
 ## 源码运行时序图
 
@@ -98,6 +106,8 @@ sequenceDiagram
 - [机器人状态估计与定位](../methods/robot-state-estimation-workflow.md)：了解传感融合、定位与漂移。
 
 ## 参考来源
+
+- [固定一手资料核对](../../sources/repos/rank500-20261212-565.md)
 
 - [tron1-ss 源码归档](../../sources/repos/tron1-ss.md)（<https://github.com/limxdynamics/tron1-ss>）
 

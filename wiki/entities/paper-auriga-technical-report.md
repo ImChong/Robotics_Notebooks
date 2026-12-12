@@ -6,7 +6,7 @@ tags:
   - vla
   - policy-deployment
 status: complete
-updated: 2026-11-03
+updated: 2026-12-12
 arxiv: "2611.01112"
 project: https://auriga.stelledge.com/
 code: https://github.com/lose4578/Auriga
@@ -15,7 +15,10 @@ related:
   - ../methods/imitation-learning.md
   - ../methods/reinforcement-learning.md
   - ../overview/embodied-station-2026-11-03-49-papers-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-145.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-145.md
   - ../../sources/papers/auriga_technical_report_arxiv_2611_01112.md
   - ../../sources/repos/auriga_technical_report.md
   - ../../sources/sites/auriga-technical-report.md
@@ -90,6 +93,20 @@ sequenceDiagram
 2. 核心机制：Auriga 将三维测量、动作预览与执行检查组织成统一控制接口，使模型在偏差发生后原地恢复。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+先锁定评测分母与目标验证规则，再记录失败时的执行反馈与子目标检查。
+
+## 局限与风险
+
+基准成功率与部分得分不是同一指标；冻结框架的仿真评分不能外推为任意真机部署能力。
+
+### 原文核对：证据与适用边界
+
+Table 5 的 RoboCasa365 Target50 采用每项任务 5 个种子，共 250 回合；报告另给 RoboDojo 42 任务 57.7% 成功率和 64.0 Score。
+
+基准成功率与部分得分不是同一指标；冻结框架的仿真评分不能外推为任意真机部署能力。
+
 ## 关联页面
 
 - [vla](../methods/vla.md)
@@ -98,6 +115,8 @@ sequenceDiagram
 - [embodied-station-2026-11-03-49-papers-technology-map](../overview/embodied-station-2026-11-03-49-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-145.md)
 
 - [auriga_technical_report_arxiv_2611_01112.md](../../sources/papers/auriga_technical_report_arxiv_2611_01112.md)
 - [wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md](../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md)

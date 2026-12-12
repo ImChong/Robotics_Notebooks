@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-11-03
+updated: 2026-12-12
 arxiv: "2611.00405"
 project: https://try.behavior-graphs.com/
 related:
@@ -15,7 +15,10 @@ related:
   - ../tasks/manipulation.md
   - ../overview/embodied-station-2026-11-03-49-papers-technology-map.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-155.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-155.md
   - ../../sources/papers/behavior_graphs_arxiv_2611_00405.md
   - ../../sources/sites/behavior-graphs.md
   - ../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md
@@ -82,6 +85,20 @@ flowchart LR
 2. 核心机制：Behavior Graphs 将无结构执行数据压缩成可解释行为图，帮助识别易失败阶段并指导补采示范。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+可把节点用于检索待人工核对的原始片段，再验证它是否对应同一执行阶段。
+
+## 局限与风险
+
+无监督相关结构不能替代动作意图因果标注，也不能证明部署成功率提升。
+
+### 原文核对：证据与适用边界
+
+Table II 是覆盖 43 个数据集的进度估计；Table III 单列子任务切分消融。
+
+无监督相关结构不能替代动作意图因果标注，也不能证明部署成功率提升。
+
 ## 关联页面
 
 - [simulation-evaluation-infrastructure](../concepts/simulation-evaluation-infrastructure.md)
@@ -91,6 +108,8 @@ flowchart LR
 - [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 本页可归入其 ③ 策略任务成功率评测层的部署后归因环节：把部署轨迹压成行为图定位易失败阶段，防止只看聚合成功率均值而掩盖长尾失败阶段。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-155.md)
 
 - [behavior_graphs_arxiv_2611_00405.md](../../sources/papers/behavior_graphs_arxiv_2611_00405.md)
 - [wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md](../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md)

@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, mobile-robot, non-prehensile, pushing, diffusion, trajectory-planning, guidance, turtlebot, waterloo]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2610.12684"
 project_id: causal-diffusion-planner
 code: https://anonymous.4open.science/r/Causal_Diffusion_Planner-0181
@@ -13,7 +13,10 @@ related:
   - ../methods/diffusion-policy.md
   - ./paper-diffusion-policy.md
   - ./turtlebot3.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-179.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-179.md
   - ../../sources/blogs/wechat_embodied_station_34_papers_spatial_grounding_2026-10-12.md
   - ../../sources/papers/causal_diffusion_planner_arxiv_2610_12684.md
   - ../../sources/repos/causal_diffusion_planner.md
@@ -136,6 +139,12 @@ sequenceDiagram
 | Diffusion Forcing | Push-T 基线，成功率 44.0% |
 | [TurtleBot3](./turtlebot3.md) | 真机平台同类（本文用 TurtleBot 3 Burger） |
 
+### 原文核对：证据与适用边界
+
+Table I 列出五个引导代价项；Table II 的 Push-T 仿真对照与文中实体移动平台的推放试验是不同协议。
+
+训练中较少出现的差接近条件会影响结果，不能推广为任意物体、地面与摩擦条件。
+
 ## 关联页面
 
 - [34 篇空间落地技术图谱（汇总页）](../overview/embodied-station-34-papers-spatial-grounding-technology-map.md)
@@ -145,6 +154,8 @@ sequenceDiagram
 - [TurtleBot3](./turtlebot3.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-179.md)
 
 - [公众号盘点：具身智能小站 34 篇](../../sources/blogs/wechat_embodied_station_34_papers_spatial_grounding_2026-10-12.md)
 - [causal_diffusion_planner_arxiv_2610_12684.md](../../sources/papers/causal_diffusion_planner_arxiv_2610_12684.md)

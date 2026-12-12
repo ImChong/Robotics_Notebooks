@@ -21,6 +21,8 @@ sources:
   - ../../sources/papers/evo_world_arxiv_2610_12936.md
   - ../../sources/repos/evo-world.md
 summary: "Evo-World（arXiv:2610.12936，SJTU 等）：在 0.87B 的 InternVL3-1B 轻量 VLA 上加一路以 RAFT 光流为目标的潜空间未来运动预测，配 SIGReg 正则与 stop-gradient 解耦；Meta-World MT50 分档平均 91.1，AgileX 真机 3 任务平均 63.3，代码与检查点已开源。"
+original:
+  - ../../sources/papers/last500-20261212-rank-266.md
 ---
 
 # Evo-World：用光流监督的轻量 VLA 未来运动预测
@@ -172,3 +174,12 @@ sequenceDiagram
 - [Evo-World GitHub](https://github.com/MINT-SJTU/Evo-World)
 - [arXiv HTML 全文](https://arxiv.org/html/2610.12936v1)
 - [RAFT 原论文](https://arxiv.org/abs/2003.12039)
+
+
+## 一手证据核对：表 1–2 与光流监督
+
+Evo-World 用未来运动光流监督而非要求运行时生成完整视频；MT50 的 91.1% 按任务层级聚合，真机三任务 63.3% 是另一协议。
+
+真机范围较窄；不同计算平台的吞吐和动作稳定应独立评估。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-266.md)。

@@ -17,6 +17,8 @@ sources:
   - ../../sources/papers/freedof_sim2real_44_catalog.md
   - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
 summary: "从信息矩阵与实验设计理论回答：激励要多丰富才足以区分待辨参数。"
+original:
+  - ../../sources/papers/last500-20261212-rank-316.md
 ---
 
 # Identification and the information matrix: how to get just sufficiently rich?
@@ -34,6 +36,14 @@ summary: "从信息矩阵与实验设计理论回答：激励要多丰富才足�
 | FIM | Fisher Information Matrix | Fisher 信息矩阵 |
 | SysID | System Identification | 系统辨识 |
 | TAC | Transactions on Automatic Control | IEEE 控制汇刊 |
+
+## 工程实践
+
+这是指定随机过程和模型结构的一致条件，不是有限样本下要用多少激励频率的通用硬阈值。
+
+## 局限与风险
+
+这是指定随机过程和模型结构的一致条件，不是有限样本下要用多少激励频率的通用硬阈值。
 
 ## 为什么重要
 
@@ -105,3 +115,12 @@ flowchart LR
 ## 推荐继续阅读
 
 - [44 篇 Sim2Real 技术地图](../overview/freedof-sim2real-44-papers-technology-map.md)
+
+
+## 一手证据核对：作者公开 IEEE TAC 2009 全文 pp. 2828–2840，定理 4.1–4.3、§V
+
+定理 4.1 将输入驱动和噪声驱动回归向量的核相交作为信息矩阵正定条件，后续分别推开环和闭环；第 V 节再讨论离散谱激励的传递。
+
+这是指定随机过程和模型结构的一致条件，不是有限样本下要用多少激励频率的通用硬阈值。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-316.md)。

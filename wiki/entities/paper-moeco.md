@@ -8,7 +8,7 @@ tags:
   - cuhk
   - polyu
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.22972"
 code: https://github.com/YIYIZH/MoeCo
 related:
@@ -17,10 +17,12 @@ related:
   - ./paper-indi.md
   - ../tasks/manipulation.md
 sources:
+  - ../../sources/papers/health-next500-412-moeco.md
   - ../../sources/papers/moeco_arxiv_2608_22972.md
   - ../../sources/repos/moeco.md
   - ../../sources/blogs/wechat_embodied_station_7_papers_vla_intent_space_2026-08-26.md
 summary: "MoeCo（arXiv:2608.22972，CUHK/PolyU）：CTA 拆开器械/动作/目标特征冲突，CGL 重平衡长尾梯度，KD-MoE 注入 MLLM 器械结构先验；CholecT45 集成 AP_IVT 42.6%；仓内部分代码，完整训练入口待录用后发布。"
+original: ../../sources/papers/health-next500-412-moeco.md
 ---
 
 # MoeCo：知识驱动 MoE 协同识别手术三元组
@@ -126,6 +128,12 @@ CholecT45 5-fold \(AP_{IVT}\)：MoeCo-T **40.5%**（TERL-T +4.8，CurConMix-T +2
 - 胆囊切除专科数据，迁移到其他术式未证。
 - 属性质量依赖提示与人工审核。
 
+## 一手资料复核
+
+表 I 对 CholecT45 五折交叉验证报平均 AP 与标准差；表 II 的 CholecT50 单独报告，另有头尾类表现对照。
+
+该结果只针对标注手术动作三元组的识别，不能用来指导临床操作或判断手术安全。
+
 ## 关联页面
 
 - [开源 7 篇系统结构地图](../overview/open-source-7-papers-system-structure-technology-map.md)
@@ -134,6 +142,8 @@ CholecT45 5-fold \(AP_{IVT}\)：MoeCo-T **40.5%**（TERL-T +4.8，CurConMix-T +2
 - [Manipulation](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-412-moeco.md)
 
 - [论文摘录](../../sources/papers/moeco_arxiv_2608_22972.md)
 - [MoeCo 仓库](../../sources/repos/moeco.md)

@@ -2,13 +2,16 @@
 type: entity
 tags: [paper, manipulation, motion-planning, dexterous]
 status: complete
-updated: 2026-09-26
+updated: 2026-12-12
 arxiv: "2609.29021"
 related:
   - ../overview/embodied-research-12-papers-technology-map.md
   - ../methods/vla.md
   - ../tasks/manipulation.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-173.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-173.md
   - ../../sources/papers/camp-arm-hand-motion-planning_arxiv_2609_29021.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_research_checklist_2026-09-26.md
 summary: "CAMP（arXiv:2609.29021）：约束空间内臂-手协同规划；分层手搜索+手臂松弛+粗到细联合优化。"
@@ -91,6 +94,20 @@ flowchart TD
 | [Dual Process Motion Planning](./paper-dual-process-motion-planning.md) | 神经 System-1 + MPC/CBF 符号 System-2 动态调度；CAMP 是纯规划/优化路线，不含学习策略 |
 | [人形 loco-manip TAMP](./paper-notebook-task-and-motion-planning-for-humanoid-loco-manip.md) | 任务层 + 运动层联合；CAMP 只攻运动层的 **臂–手耦合**，六个受限仿真任务规划成功率 **84.2–98.5%**（摘要口径） |
 
+## 工程实践
+
+复核时保持环境、碰撞几何、初始状态和相同规划预算，比较共同可行和独立可行。
+
+## 局限与风险
+
+几何与配置可行不是接触力或实时安全保证，实验也未覆盖任意执行器。
+
+### 原文核对：证据与适用边界
+
+§II 将给定手臂配置时可行手部状态描述为纤维，§IV 专门把联合规划与解耦规划进行对照。
+
+几何与配置可行不是接触力或实时安全保证，实验也未覆盖任意执行器。
+
 ## 关联页面
 
 - [具身研究 12 篇技术地图](../overview/embodied-research-12-papers-technology-map.md)
@@ -98,6 +115,8 @@ flowchart TD
 - [VLA](../methods/vla.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-173.md)
 
 - [camp-arm-hand-motion-planning 论文归档](../../sources/papers/camp-arm-hand-motion-planning_arxiv_2609_29021.md)
 - [公众号 12 篇清单](../../sources/blogs/wechat_embodied_station_12_papers_research_checklist_2026-09-26.md)

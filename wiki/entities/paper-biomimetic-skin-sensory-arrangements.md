@@ -6,7 +6,7 @@ tags:
   - tactile
   - manipulation
 status: complete
-updated: 2026-10-31
+updated: 2026-12-12
 arxiv: "2610.26680"
 project: https://poyotamu000.github.io/biomimetic-skin-sensory-arrangements/
 related:
@@ -14,7 +14,10 @@ related:
   - ../concepts/contact-rich-manipulation.md
   - ../tasks/manipulation.md
   - ../overview/embodied-station-2026-10-31-50-papers-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-164.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-164.md
   - ../../sources/papers/biomimetic_skin_sensory_arrangements_arxiv_2610_26680.md
   - ../../sources/sites/biomimetic-skin-sensory-arrangements.md
   - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
@@ -94,6 +97,20 @@ flowchart TD
 2. 核心机制：在柔性材料内布置不同传感器，比较仿生与反事实排列的弱接触、两点辨别和纹理感知；结果为布局设计提供依据，范围限于所测试的被动触觉任务。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+做传感布局对比时分开设置接触检测和材质分类的同协议对照。
+
+## 局限与风险
+
+报告属于受测皮肤样件与给定速度，不能由某一分类准确率推出所有材料与接触状态的检测优势。
+
+### 原文核对：证据与适用边界
+
+Table 3 单列极轻接触的检测率，Table 4 在不同划动速度下比较材质分类准确率；两表衡量不同感知能力。
+
+报告属于受测皮肤样件与给定速度，不能由某一分类准确率推出所有材料与接触状态的检测优势。
+
 ## 关联页面
 
 - [tactile-sensing](../concepts/tactile-sensing.md)
@@ -103,6 +120,8 @@ flowchart TD
 - [Robot Sensor Interface and Integration · 机器人传感器接口与集成](../methods/robot-sensor-integration.md)：对照触觉传感阵列硬件采样、ROS 数据接入与机械臂接触感知任务集成的工程实践。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-164.md)
 
 - [biomimetic_skin_sensory_arrangements_arxiv_2610_26680.md](../../sources/papers/biomimetic_skin_sensory_arrangements_arxiv_2610_26680.md)
 - [wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md](../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md)

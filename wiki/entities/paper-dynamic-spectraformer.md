@@ -2,13 +2,16 @@
 type: entity
 tags: [paper, underwater-robotics, image-enhancement, frequency-transformer, auv]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.18662"
 related:
   - ../tasks/autonomous-exploration.md
   - ../entities/isaac-sim.md
   - ./paper-hui360.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-243.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-243.md
   - ../../sources/papers/dynamic_spectraformer_arxiv_2608_18662.md
   - ../../sources/repos/dynamic_spectraformer.md
   - ../../sources/blogs/wechat_embodied_station_8_papers_world_model_memory_2026-08-21.md
@@ -112,6 +115,12 @@ flowchart LR
 - **域偏移** — 不同水域光学特性差异大。
 - **无独立项目页** — 跟踪入口仅 GitHub。
 
+### 原文核对：证据与适用边界
+
+§IV 的实验面向超高清水下图像增强，频域组件仍以图像变化而不是导航误差作比较。
+
+图像质量改进不意味着真实颜色、深度、定位或安全得到验证。
+
 ## 关联页面
 
 - [Autonomous Exploration](../tasks/autonomous-exploration.md)
@@ -120,6 +129,8 @@ flowchart LR
 - [视觉表征学习](../methods/visual-representation-learning.md)：对照相关方法与适用场景。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-243.md)
 
 - [Dynamic SpectraFormer 论文归档](../../sources/papers/dynamic_spectraformer_arxiv_2608_18662.md)
 - [DynamicSpectraFormer 仓库归档](../../sources/repos/dynamic_spectraformer.md)

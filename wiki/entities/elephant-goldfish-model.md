@@ -2,14 +2,17 @@
 type: entity
 project_id: elephant-goldfish-model
 tags: [repo, llm-agents, agent-infrastructure, google]
-status: draft
-updated: 2026-11-05
+status: complete
+updated: 2026-12-12
 code: https://github.com/google/elephant-goldfish-model
 project: https://egm.dev/
 related:
   - ./agent-autoloop.md
   - ./langgraph.md
+original:
+  - ../../sources/repos/rank500-20261212-596.md
 sources:
+  - ../../sources/repos/rank500-20261212-596.md
   - ../../sources/repos/elephant-goldfish-model.md
   - ../../sources/sites/elephant-goldfish-model.md
 summary: "Elephant-Goldfish Model：用有上下文的设计 Agent 和新上下文审阅 Agent 协作制定软件规格。"
@@ -82,7 +85,17 @@ sequenceDiagram
 - [Coding Agent 验证闭环](../methods/coding-agent-verification-loops.md)：了解测试、复核和证据。
 - [智能体规划与反馈执行](../methods/agent-planning-feedback.md)：了解任务分解、行动与反馈。
 
+## 为什么重要
+
+理解 Elephant-Goldfish Model（大象与金鱼设计评审模型） 的输入、输出和适用范围有助于分清算法验证与部署验收。
+
+## 局限与风险
+
+上下文隔离不是事实验证，不能代替可执行测试、证据或人审，也不能视为部署授权。
+
 ## 参考来源
+
+- [固定版本原文核对](../../sources/repos/rank500-20261212-596.md)
 
 - [源码归档与核查范围](../../sources/repos/elephant-goldfish-model.md)
 - [官网归档](../../sources/sites/elephant-goldfish-model.md)

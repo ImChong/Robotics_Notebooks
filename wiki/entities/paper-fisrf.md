@@ -20,6 +20,8 @@ sources:
   - ../../sources/sites/fisrf.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 summary: "FISRF（arXiv:2610.35686）：由智能体与导师协作估计当前规划能力，动态选择反思策略与指导强度，减少早期错误经验积累。"
+original:
+  - ../../sources/papers/last500-20261212-rank-281.md
 ---
 
 # FISRF（arXiv:2610.35686）
@@ -35,6 +37,14 @@ summary: "FISRF（arXiv:2610.35686）：由智能体与导师协作估计当前�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | FISRF | FISRF: Flexible Instructional Scaffolding Reflection Framework for Robotics Task Planning with Large Language Model | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+任务规划提升在论文环境下成立；无下层状态验证时不能转述为任意实机任务更可靠。
+
+## 局限与风险
+
+任务规划提升在论文环境下成立；无下层状态验证时不能转述为任意实机任务更可靠。
 
 ## 为什么重要
 
@@ -113,3 +123,12 @@ flowchart TB
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.35686)
 - [项目页](https://fisrfplanning.github.io/)
+
+
+## 一手证据核对：自反思消融与 §实验
+
+作者在各回合记录任务完成，经验保留消融用于隔离跨回合记忆；对比不是单纯更换模型。
+
+任务规划提升在论文环境下成立；无下层状态验证时不能转述为任意实机任务更可靠。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-281.md)。

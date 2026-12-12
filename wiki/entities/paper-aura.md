@@ -6,7 +6,7 @@ tags:
   - data-collection
   - demonstration
 status: complete
-updated: 2026-11-03
+updated: 2026-12-12
 arxiv: "2610.34452"
 project: https://aura-robot.github.io/
 code: https://github.com/Yoonkyo/AuRA
@@ -15,7 +15,10 @@ related:
   - ../tasks/teleoperation.md
   - ../methods/imitation-learning.md
   - ../overview/embodied-station-2026-10-28-59-papers-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-144.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-144.md
   - ../../sources/papers/aura_arxiv_2610_34452.md
   - ../../sources/repos/aura.md
   - ../../sources/sites/aura.md
@@ -37,6 +40,10 @@ AuRA 在人工放置物体和初始化后，自动执行抓取与抬升，采集
 | RGB-D | Red, Green, Blue and Depth | 彩色与深度观测 |
 | ICP | Iterative Closest Point | 点云配准算法 |
 | 3DGS | 3D Gaussian Splatting | 三维高斯外观表示 |
+
+## 为什么重要
+
+比较数字孪生时，分别记录采集人工时间、重建得率、重模拟/未见交互质量和各自分母。
 
 ## 核心机制
 
@@ -127,6 +134,12 @@ AuRA 展示了以机器人自主交互降低可变形物体数字孪生数据采
 3. 对比效率时区分采集、处理和重建成本，并区分专家与人工总体。
 4. 复现端到端资产重建需等待尚未公开的 v2 代码。
 
+### 原文核对：证据与适用边界
+
+§IV 将数据采集得率与数字孪生轨迹质量分开；Table II 的轨迹指标先在同一物体内平均，再对 13 个物体等权平均。
+
+2.8 倍是作者相对指定人工流程的采集到重建得率，不表示任意物体或任意接触可泛化。
+
 ## 关联页面
 
 - [具身数据采集四层分类](../concepts/embodied-data-collection-four-layers-taxonomy.md)
@@ -136,8 +149,14 @@ AuRA 展示了以机器人自主交互降低可变形物体数字孪生数据采
 
 ## 参考来源
 
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-144.md)
+
 - [论文来源归档](../../sources/papers/aura_arxiv_2610_34452.md)
 - [官方仓库归档](../../sources/repos/aura.md)
 - [项目页归档](../../sources/sites/aura.md)
 - [论文全文 v1](https://arxiv.org/html/2610.34452v1)
 - [官方代码](https://github.com/Yoonkyo/AuRA)
+
+## 推荐继续阅读
+
+- [固定版论文原文](https://arxiv.org/pdf/2610.34452v1)

@@ -6,7 +6,7 @@ tags:
   - vla
   - policy-learning
 status: complete
-updated: 2026-10-31
+updated: 2026-12-12
 arxiv: "2610.25691"
 project: https://isri-aist.github.io/redoa-project-page/
 related:
@@ -15,7 +15,9 @@ related:
   - ../methods/reinforcement-learning.md
   - ../concepts/sim2real.md
   - ../overview/embodied-station-2026-10-31-50-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-522.md
 sources:
+  - ../../sources/papers/last500-20261212-522.md
   - ../../sources/papers/redoa_arxiv_2610_25691.md
   - ../../sources/sites/redoa.md
   - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
@@ -75,7 +77,7 @@ flowchart TD
 ## 实验与评测
 
 - 公众号未给具体数字，本页不引用。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -99,6 +101,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-522.md)
+
 - [redoa_arxiv_2610_25691.md](../../sources/papers/redoa_arxiv_2610_25691.md)
 - [wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md](../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md)
 - [arXiv:2610.25691](https://arxiv.org/abs/2610.25691)
@@ -108,3 +112,19 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.25691)
 - [项目页](https://isri-aist.github.io/redoa-project-page/)
+
+
+## 原文边界核对
+
+文中把观测对齐的策略与真实数据策略对照，并用表 II 单独消融视觉标记移除。
+
+遮掉标记后的性能变化不能直接推断任意相机下的视觉稳健性，各任务评测分母要维持一致。
+
+## 工程实践
+
+遮掉标记后的性能变化不能直接推断任意相机下的视觉稳健性，各任务评测分母要维持一致。
+
+
+## 局限与风险
+
+遮掉标记后的性能变化不能直接推断任意相机下的视觉稳健性，各任务评测分母要维持一致。

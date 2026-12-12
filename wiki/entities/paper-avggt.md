@@ -2,16 +2,17 @@
 type: entity
 tags: [paper, sjtu, vggt, 3d-reconstruction, attention, pose-estimation]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 project_id: avggt
 arxiv: "2512.02541"
 venue: "CVPR 2026"
 related:
   - ../overview/vggt-geometric-state-survey.md
   - ./paper-vgg-ttt.md
-sources:
-  - ../../sources/papers/avggt_2512_02541.md
 original:
+  - ../../sources/papers/last500-inbound-health-20261212-151.md
+sources:
+  - ../../sources/papers/last500-inbound-health-20261212-151.md
   - ../../sources/papers/avggt_2512_02541.md
 summary: "AVGGT 分析 VGGT 全局注意力的层级作用，用早期层逐帧化与后续 K/V 子采样实现无需训练的多视图重建加速。"
 ---
@@ -148,6 +149,12 @@ flowchart TB
 | FastVGGT / FasterVGGT | 同样针对 VGGT 全局注意力成本的加速方法 | FastVGGT 用 token 合并；FasterVGGT 用块稀疏注意力（SpargeAttention）。论文认为这些方法缺少对全局注意力作用的系统分析，且在短序列上可能反而变慢 |
 | [VGG-T³](./paper-vgg-ttt.md) | 同样针对 VGGT 全局注意力的计算瓶颈 | VGG-T³ 用 TTT 压缩的固定 MLP 替换全局 softmax 注意力，需要训练；AVGGT 免训练，保留 softmax 结构 |
 
+### 原文核对：证据与适用边界
+
+Tables 1–2 在两个稀疏输入基准报告相机位姿，Table 3 改测 DTU 点图，而 Table 4 采用 7-Scenes 密集输入。
+
+吞吐加速不能等价成任意视图覆盖、动态遮挡或导航闭环中的质量提高。
+
 ## 关联页面
 
 - [LingBot-Map (Streaming 3D Reconstruction Foundation Model)](../methods/lingbot-map.md) — 对照 VGGT 推理侧注意力裁剪与流式地图的状态管理，两者解决的计算增长问题不同。
@@ -158,6 +165,8 @@ flowchart TB
 - [几何感知 4D 视频生成](./paper-geometry-aware-4d-video-generation.md)：视频生成中的几何一致性问题。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-151.md)
 
 - [AVGGT 论文来源归档](../../sources/papers/avggt_2512_02541.md)
 - arXiv 原文：<https://arxiv.org/abs/2512.02541>（v2，2026-03-10；本页依据 PDF 核对）

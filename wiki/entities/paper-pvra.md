@@ -2,14 +2,16 @@
 type: entity
 tags: [paper, robotic-assembly, rgb-d, keypoint-voting, 6dof-pose]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.19968"
 code: https://github.com/KulunuOS/PVRA
 related:
   - ../tasks/manipulation.md
   - ../concepts/contact-rich-manipulation.md
   - ../overview/video-contact-control-10-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-500.md
 sources:
+  - ../../sources/papers/last500-20261212-500.md
   - ../../sources/papers/pvra_arxiv_2608_19968.md
   - ../../sources/repos/pvra.md
   - ../../sources/blogs/wechat_embodied_station_video_contact_control_10_papers_2026-08-22.md
@@ -65,8 +67,12 @@ flowchart LR
 | **发表** | ECoR 2026 |
 
 - 数据出处：[ingest 摘录「装配感知 / 评测」](../../sources/papers/pvra_arxiv_2608_19968.md)。
-- **本页未列定量数值**：摘录只给出指标口径；[开源仓 `KulunuOS/PVRA`](https://github.com/KulunuOS/PVRA) 含训练/推理/评测全流程，数值可按原仓复跑核对。
+- **定量参照：** 下节按作者表 2 核对；未运行开源仓 `KulunuOS/PVRA` 的代码。
 - 口径提示：Step SLA-AUC 按装配步累计，跨数据集数值不可直接横比。
+
+## 对比
+
+以表 2 的同一 Nema17 Assembly AUC 为例，PVRA 为 0.790，FP-PVRA 为 0.881。它是在不同分割与姿态估计组合下报告的结果；纳入样本数不完全相同，不可当作同一批真机零件装配成功率。
 
 ## 结论
 
@@ -94,7 +100,7 @@ sequenceDiagram
     Inf->>Met: 对称感知 MSSD / Step SLA-AUC
 ```
 
-## 与其他页面的关系
+## 关联页面
 
 - [manipulation](../tasks/manipulation.md)
 - [assembly](../tasks/manipulation.md)
@@ -102,6 +108,8 @@ sequenceDiagram
 - [视频–接触–控制 10 篇技术地图](../overview/video-contact-control-10-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定一手资料核对](../../sources/papers/last500-20261212-500.md)
 
 - [pvra_arxiv_2608_19968](../../sources/papers/pvra_arxiv_2608_19968.md)
 - [pvra](../../sources/repos/pvra.md)
@@ -111,3 +119,24 @@ sequenceDiagram
 
 - [arXiv:2608.19968](https://arxiv.org/abs/2608.19968)
 - [PVRA 官方代码](https://github.com/KulunuOS/PVRA)
+
+
+## 核心原理
+
+表 2 把真实标注掩码与 PVRA 掩码的 ICP、FoundationPose 版本分开；Nema17 集的 PVRA Assembly AUC 为 0.790，FP-PVRA 为 0.881。
+
+
+## 原文边界核对
+
+表 2 把真实标注掩码与 PVRA 掩码的 ICP、FoundationPose 版本分开；Nema17 集的 PVRA Assembly AUC 为 0.790，FP-PVRA 为 0.881。
+
+各方法样本纳入数并不相同；对称归一化 MSSD 指标不能等作机械装配成功率。
+
+## 工程实践
+
+各方法样本纳入数并不相同；对称归一化 MSSD 指标不能等作机械装配成功率。
+
+
+## 局限与风险
+
+各方法样本纳入数并不相同；对称归一化 MSSD 指标不能等作机械装配成功率。

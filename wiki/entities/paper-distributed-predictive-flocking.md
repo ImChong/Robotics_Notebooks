@@ -6,7 +6,7 @@ tags:
   - navigation
   - mobile-robot
 status: complete
-updated: 2026-10-28
+updated: 2026-12-12
 arxiv: "2610.35582"
 project: https://doi.org/10.5281/zenodo.22642863
 code: https://github.com/prajolshrestha/bristlebot-swarm-mpc
@@ -15,7 +15,10 @@ related:
   - ../concepts/sim2real.md
   - ../methods/reinforcement-learning.md
   - ../overview/embodied-station-2026-10-28-59-papers-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-230.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-230.md
   - ../../sources/papers/distributed_predictive_flocking_arxiv_2610_35582.md
   - ../../sources/repos/distributed_predictive_flocking.md
   - ../../sources/sites/distributed-predictive-flocking.md
@@ -90,6 +93,20 @@ sequenceDiagram
 2. 核心机制：让每个振动驱动微型机器人独立求解预测控制，仅与邻居交换预测轨迹。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+将平台、场地尺度、观察方式和聚集统计作为基准记录。
+
+## 局限与风险
+
+受限桌面围栏的结果不能推广到更大空间、异构集群或安全关键任务。
+
+### 原文核对：证据与适用边界
+
+附录 B Table 3 将环境常量和代价权重单独登记；论文只在受限平面围栏评价微型振动驱动机器人。
+
+受限桌面围栏的结果不能推广到更大空间、异构集群或安全关键任务。
+
 ## 关联页面
 
 - [locomotion](../tasks/locomotion.md)
@@ -98,6 +115,8 @@ sequenceDiagram
 - [embodied-station-2026-10-28-59-papers-technology-map](../overview/embodied-station-2026-10-28-59-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-230.md)
 
 - [distributed_predictive_flocking_arxiv_2610_35582.md](../../sources/papers/distributed_predictive_flocking_arxiv_2610_35582.md)
 - [wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md](../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md)

@@ -9,7 +9,7 @@ tags:
   - nvidia
   - google-deepmind
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.21031"
 related:
   - ../methods/vla.md
@@ -18,10 +18,12 @@ related:
   - ./paper-vitacphys.md
   - ../overview/open-source-8-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-484-physcap.md
   - ../../sources/papers/physcap_arxiv_2608_21031.md
   - ../../sources/sites/physcap-github-io.md
   - ../../sources/blogs/wechat_embodied_station_8_papers_open_source_2026-08-25.md
 summary: "PhysCaP（arXiv:2608.21031，NTU×NVIDIA×DeepMind）：Code-as-Policy + 本体感觉 PhysX 模块主动估计质量/刚度；双代理 Planner/Prioritizer；真机 SR 8–9/10；未开源。"
+original: ../../sources/papers/health-next500-484-physcap.md
 ---
 
 # PhysCaP：物理信息探索的 Code-as-Policy
@@ -67,6 +69,10 @@ flowchart TB
   PX --> ACT[执行探测或任务动作]
   ACT --> VIS
 ```
+
+## 核心原理
+
+表 1 将成功、交互次数和执行时长分列；表 3 只有识别空杯的模型对照，不能认作跨任务排序。
 
 ## 工程实践
 
@@ -117,7 +123,19 @@ flowchart TB
 - [open-source-8-papers-technology-map](../overview/open-source-8-papers-technology-map.md)
 - [机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md) — 该链把「看得见」的检测/分割/语义建图串成选型链；PhysCaP 补的是链尾之外的一段：视觉看不见的质量/刚度需靠本体感觉主动探测
 
+## 一手资料复核
+
+表 1 将成功、交互次数和执行时长分列；表 3 只有识别空杯的模型对照，不能认作跨任务排序。
+
+外部视觉语言模型服务的延迟和判断波动、对象定位条件影响结果；不能解释为任意实体试探都可靠。
+
+## 关联页面
+
+- [机器人操作](../tasks/manipulation.md)
+
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-484-physcap.md)
 
 - [physcap_arxiv_2608_21031](../../sources/papers/physcap_arxiv_2608_21031.md)
 - [physcap-github-io](../../sources/sites/physcap-github-io.md)

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-12
 venue: "Zenodo (software release)"
 summary: "LongchaoDa AwesomeSim2Real 收录；分组 Transportation Environments。 本页是清单索引，细节以原文为准。"
 related:
@@ -12,11 +12,13 @@ related:
   - ../methods/reinforcement-learning.md
   - ../tasks/locomotion.md
   - ../tasks/manipulation.md
+original:
+  - ../../sources/repos/last500-inbound-health-20261212-139.md
 sources:
+  - ../../sources/repos/last500-inbound-health-20261212-139.md
   - ../../sources/papers/lc_awesome_sim2real_noarxiv_129_deepdrive-zero.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
-original: ../../sources/papers/lc_awesome_sim2real_noarxiv_129_deepdrive-zero.md
 ---
 
 # Deepdrive Zero
@@ -103,6 +105,12 @@ flowchart LR
 1. 不要把 Awesome 条目的分组标签当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
 
+### 原文核对：证据与适用边界
+
+README 明确在二维环境中碰撞结束回合，用于快速检查 RL 行为；作者将更重的 Unreal 环境列为另一步验证。
+
+Zenodo 是 alpha 软件发布不是论文；现行 README 静态核对不等于已执行存档版本，不证明真实驾驶安全。
+
 ## 关联页面
 
 - 列表实体：[AwesomeSim2Real](../entities/awesome-sim2real.md)
@@ -111,6 +119,8 @@ flowchart LR
 - [Robot Simulation Integration · 机器人仿真环境集成](../methods/robot-simulation-integration.md)：了解将车辆动力学模型、场景规则与仿真器组合为可运行验证平台的仿真集成方法。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/repos/last500-inbound-health-20261212-139.md)
 
 - [`sources/papers/lc_awesome_sim2real_noarxiv_129_deepdrive-zero.md`](../../sources/papers/lc_awesome_sim2real_noarxiv_129_deepdrive-zero.md) — 本条目策展摘录
 - [`sources/papers/lc_awesome_sim2real_catalog.md`](../../sources/papers/lc_awesome_sim2real_catalog.md) — 列表总表

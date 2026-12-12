@@ -2,7 +2,7 @@
 type: entity
 tags: [humanoid, open-source, openloong, imitation-learning, vla, onnx]
 status: complete
-updated: 2026-10-27
+updated: 2026-12-12
 project_id: miniloong-humanoid
 code: https://github.com/loongOpen/MiniLoong
 summary: "MiniLoong：OpenLoong 生态的约 55 cm、22 自由度小型开源人形，机械/BOM/软件/ONNX 部署框架全链路开源，Apache-2.0。"
@@ -14,7 +14,9 @@ related:
   - ../methods/vla.md
   - ../overview/robot-open-source-wechat-githubstore-18-projects.md
 sources:
+  - ../../sources/repos/last500-20261212-0069-miniloong-humanoid.md
   - ../../sources/blogs/wechat_githubstore_18_open_source_robot_projects.md
+original: ../../sources/repos/last500-20261212-0069-miniloong-humanoid.md
 ---
 
 # MiniLoong（强化小子 / RL-Boy）
@@ -97,6 +99,10 @@ sequenceDiagram
 - 本页仅基于一篇第三方公众号文章，规格数字可能随版本变化。
 - 仓库迁移、分叉和许可证以官方当前状态为准。
 
+## 核心机制
+
+文档将 x86_64 仿真、ARM64 实机和 Isaac Gym 策略训练列为三条路径；22 DoF 机体描述不保证不同关节配置可用同一权重。
+
 ## 关联页面
 
 - [openloong](./openloong.md)
@@ -111,5 +117,7 @@ sequenceDiagram
 - [loongOpen/MiniLoong](https://github.com/loongOpen/MiniLoong)
 
 ## 参考来源
+
+- [一手原文核对](../../sources/repos/last500-20261212-0069-miniloong-humanoid.md)：文档将 x86_64 仿真、ARM64 实机和 Isaac Gym 策略训练列为三条路径；22 DoF 机体描述不保证不同关节配置可用同一权重。
 
 - [wechat_githubstore_18_open_source_robot_projects.md](../../sources/blogs/wechat_githubstore_18_open_source_robot_projects.md)

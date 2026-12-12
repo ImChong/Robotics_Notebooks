@@ -2,15 +2,17 @@
 type: entity
 tags: [paper, humanoid, locomotion]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 arxiv: "2609.36151"
 related:
   - ../tasks/locomotion.md
   - ../tasks/loco-manipulation.md
   - ../overview/frontier-humanoid-quadruped-2026-09-28-10-02.md
 sources:
+  - ../../sources/papers/health-next500-376-kpi.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
 summary: "把高层任务转化为动作参考和“交互契约”，统一指定增益、前馈力及接触约束，并在线适配"
+original: ../../sources/papers/health-next500-376-kpi.md
 ---
 
 # KPI：可提示的人形机器人物理交互控制内核
@@ -92,6 +94,12 @@ flowchart LR
 | 方法主线 | 把高层任务转化为动作参考和“交互契约”，统一指定增益、前馈力及接触约束，并在线适配 | 直接策略、模型/规划或学习式控制基线 |
 | 证据边界 | 综述提要；以原文评测表和消融为准 | 相同机器人、相同场景、相同成功标准 |
 
+## 一手资料复核
+
+图 4/5 的手轮实验，每方法 5 次，KPI 平均进度 100%，两对照 20%；进度按抓住和四个整周定义，不是逐帧跟踪精度。
+
+五次实验的固定场景结果不能当作任意门、负载或碰撞下的机器人安全保证。
+
 ## 关联页面
 
 - [【9.28–10.2 前沿论文动态】人形/四足49篇](../overview/frontier-humanoid-quadruped-2026-09-28-10-02.md)
@@ -99,6 +107,8 @@ flowchart LR
 - [Loco-manipulation](../tasks/loco-manipulation.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-376-kpi.md)
 
 - [【9.28–10.2 前沿论文动态】人形/四足49篇 综述条目](../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md)
 - [arXiv:2609.36151](https://arxiv.org/abs/2609.36151)

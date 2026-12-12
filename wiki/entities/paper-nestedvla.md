@@ -6,7 +6,7 @@ tags:
   - vla
   - policy-learning
 status: complete
-updated: 2026-11-01
+updated: 2026-12-12
 arxiv: "2610.23271"
 code: https://github.com/WanyuGroup/NeurIPS2026-NestedVLA
 related:
@@ -15,10 +15,12 @@ related:
   - ../methods/reinforcement-learning.md
   - ../overview/embodied-station-2026-11-01-56-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-430-nestedvla.md
   - ../../sources/papers/nestedvla_arxiv_2610_23271.md
   - ../../sources/repos/nestedvla.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
 summary: "NestedVLA（arXiv:2610.23271）：NestedVLA用超网络生成动作专家参数，并单独保存压缩的视觉语言残差；三个仿真基准支持减少技能冲突与存储，尚不能视为任意新技能的零样本组合。"
+original: ../../sources/papers/health-next500-430-nestedvla.md
 ---
 
 # NestedVLA（arXiv:2610.23271）
@@ -89,6 +91,20 @@ sequenceDiagram
 2. 核心机制：NestedVLA用超网络生成动作专家参数，并单独保存压缩的视觉语言残差；三个仿真基准支持减少技能冲突与存储，尚不能视为任意新技能的零样本组合。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+评估技能合并时独立报告基座、可训练超网络参数与理想权重上界。
+
+## 局限与风险
+
+不同任务成功口径不可直接平均；稀疏理想值不是学到的模型，更不代表多真机合并效果。
+
+## 一手资料复核
+
+表 1 的 MetaWorld、ManiSkill 用 success_once，CALVIN 用 success_at_end；表 3 的 Ideal 是直接加掩码任务向量求出的上界参考。
+
+不同任务成功口径不可直接平均；稀疏理想值不是学到的模型，更不代表多真机合并效果。
+
 ## 关联页面
 
 - [vla](../methods/vla.md)
@@ -97,6 +113,8 @@ sequenceDiagram
 - [embodied-station-2026-11-01-56-papers-technology-map](../overview/embodied-station-2026-11-01-56-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-430-nestedvla.md)
 
 - [nestedvla_arxiv_2610_23271.md](../../sources/papers/nestedvla_arxiv_2610_23271.md)
 - [wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md](../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md)

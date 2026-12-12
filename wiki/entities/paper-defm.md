@@ -7,19 +7,24 @@ project: https://de-fm.github.io/
 code: https://github.com/leggedrobotics/defm
 tags: [paper, depth, representation-learning, robotics, eth-zurich, nvidia]
 status: complete
-updated: 2026-10-28
+updated: 2026-12-12
 summary: "DeFM 对深度图进行自监督预训练并蒸馏轻量模型，为导航、抓取和运动提供可复用的深度特征。"
 related:
   - ./paper-core-collaboration-role-experts.md
   - ./cn-os-lingbot-depth.md
   - ../tasks/manipulation.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-217.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-217.md
   - ../../sources/papers/defm_arxiv_2601_18923.md
   - ../../sources/sites/defm.md
   - ../../sources/repos/leggedrobotics-defm.md
 ---
 
 # DeFM（机器人深度基础表征）
+
+## 一句话定义
 
 **DeFM** 是针对深度图预训练的视觉编码器，为机器人任务提供几何与语义特征。
 
@@ -32,6 +37,14 @@ sources:
 | CNN | Convolutional Neural Network | 卷积神经网络 |
 | MDE | Monocular Depth Estimation | 单目深度估计 |
 | PCA | Principal Component Analysis | 主成分分析 |
+
+## 为什么重要
+
+锁定传感深度、估计深度或合成深度的来源，分别验收表征和机器人的下游指标。
+
+## 核心原理
+
+Table I 列深度预训练数据来源；Table II 单独报告 ImageNet-1k-Depth 分类，不与下游机器人感知结果混算。
 
 ## 核心方法
 
@@ -87,6 +100,12 @@ sequenceDiagram
 - 仿真导航输入为 64×40，论文观察到细线、杆或网格等障碍可能被漏检；真机结果不等价于跨场景成功率统计。
 - 官方 224×224 基准中，Jetson AGX Orin 单图 ViT-L 72.82 ms、ResNet-18 8.67 ms、EfficientNet-B0 21.04 ms；这些不包含完整机器人系统端到端时延。
 
+### 原文核对：证据与适用边界
+
+Table I 列深度预训练数据来源；Table II 单独报告 ImageNet-1k-Depth 分类，不与下游机器人感知结果混算。
+
+深度基础表征不能推论任意深度传感器/遮挡条件或闭环安全。
+
 ## 关联页面
 
 - [CoRE](./paper-core-collaboration-role-experts.md)：将 DeFM 深度特征与 RGB 表征融合。
@@ -96,6 +115,8 @@ sequenceDiagram
 - [机器人视觉感知流程](../methods/robot-visual-perception.md)：对照相关方法与适用场景。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-217.md)
 
 - [论文归档](../../sources/papers/defm_arxiv_2601_18923.md)
 - [项目页归档](../../sources/sites/defm.md)

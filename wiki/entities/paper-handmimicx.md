@@ -19,6 +19,8 @@ sources:
   - ../../sources/sites/handmimicx.md
   - ../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md
 summary: "HandMimicX（arXiv:2610.41336）：HandMimicX 重建手物交互，再训练以物体目标为中心的仿真策略并转移到实机。"
+original:
+  - ../../sources/papers/last500-20261212-rank-332.md
 ---
 
 # HandMimicX（arXiv:2610.41336）
@@ -34,6 +36,14 @@ summary: "HandMimicX（arXiv:2610.41336）：HandMimicX 重建手物交互，再
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | HandMimicX | HandMimicX: Learning Human-Like Dexterous Manipulation via an Object-Centric Policy from Egocentric Videos | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+对不同的人机形态或相机标定不能沿用同一成功率；需要独立记录重定位与抓持。
+
+## 局限与风险
+
+对不同的人机形态或相机标定不能沿用同一成功率；需要独立记录重定位与抓持。
 
 ## 为什么重要
 
@@ -98,3 +108,12 @@ flowchart LR
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.41336)
 - [项目页](https://anonymous.4open.science/w/handmimicx/index.html)
+
+
+## 一手证据核对：表 I–III 与真机迁移
+
+表 I 的八项任务是仿真评测，表 II 将交互姿态先验、点对应和预训练分别消融，表 III 才分析真实外参条件。
+
+对不同的人机形态或相机标定不能沿用同一成功率；需要独立记录重定位与抓持。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-332.md)。

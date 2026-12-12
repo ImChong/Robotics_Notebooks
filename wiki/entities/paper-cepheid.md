@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, motion-completion, mesh, harmonic-extension, flow-matching, deformable-object, cross-family, soft-body-grasp]
 status: complete
-updated: 2026-10-17
+updated: 2026-12-12
 project_id: cepheid
 arxiv: "2610.18871"
 code: https://github.com/Su-Terry/cepheid
@@ -12,7 +12,10 @@ related:
   - ../concepts/contact-rich-manipulation.md
   - ../tasks/manipulation.md
   - ../concepts/motion-retargeting.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-182.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-182.md
   - ../../sources/papers/cepheid_arxiv_2610_18871.md
   - ../../sources/sites/cepheid-project.md
   - ../../sources/repos/cepheid.md
@@ -20,6 +23,8 @@ summary: "Cepheid（arXiv:2610.18871）：稀疏顶点位移到稠密网格运�
 ---
 
 # Cepheid：把尺度与结构解耦的跨几何族运动补全
+
+## 一句话定义
 
 **Cepheid 在谐波延拓基线上只学「无量纲的残差结构」，残差幅值由可观测量经一个轻量校正单独估计，二者相乘后补回稠密网格运动，从而让同一先验跨几何族可用。**
 
@@ -150,6 +155,12 @@ sequenceDiagram
 - **权重许可：** Hub 权重仅限非商用。
 - **视频例子无真值：** 离拟合帧越远叠加越差。
 
+### 原文核对：证据与适用边界
+
+§3.2 分开残差结构与物理尺度，Table 2 采用三个单族先验和一个全族检查点比较跨族迁移。
+
+跨族补全是文中几何家族上的运动重建，不等同任意实体接触与物理受力验证。
+
 ## 关联页面
 
 - [扩散模型](../concepts/diffusion-model.md) — 流匹配 / 扩散类生成先验背景
@@ -159,6 +170,8 @@ sequenceDiagram
 - [Robot Motion Retargeting Workflow · 机器人动作重定向流程](../methods/robot-motion-retargeting-workflow.md)：对照无需跨网格对应关系的跨几何族运动补全先验与机器人动作重定向流程的异同。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-182.md)
 
 - [cepheid_arxiv_2610_18871.md](../../sources/papers/cepheid_arxiv_2610_18871.md) — 论文摘录与开源核查
 - [cepheid-project.md](../../sources/sites/cepheid-project.md) — 项目页归档

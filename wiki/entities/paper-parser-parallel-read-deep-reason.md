@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, llm-agents, long-context, multi-agent, rl, cuhk]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2609.06702"
 project_id: parser-long-context-agents
 project: https://cuhk-parser.github.io/
@@ -13,11 +13,13 @@ related:
   - ../concepts/retrieval-augmented-generation.md
   - ../concepts/ai-agent-evaluation.md
 sources:
+  - ../../sources/papers/health-next500-472-parser-parallel-read-deep-reason.md
   - ../../sources/blogs/waytoagi_feishu_top_ai_papers_2026-09-07-09-13.md
   - ../../sources/papers/parser_arxiv_2609_06702.md
   - ../../sources/sites/parser-long-context-agents.md
   - ../../sources/repos/parser-long-context-agents.md
 summary: "PARSER（arXiv:2609.06702，CUHK）：并行冻结子智能体读 chunk + GRPO 训练的主导智能体多轮 scatter-gather；7K–896K token 多跳 QA 上 4B 平均 84.57，比最强顺序记忆基线高 5.7 点，896K 处延迟约为 MemAgent 的 1/11；4B 检查点、数据与训练/评测代码已开源。"
+original: ../../sources/papers/health-next500-472-parser-parallel-read-deep-reason.md
 ---
 
 # PARSER：并行阅读、深度推理的长上下文智能体
@@ -155,6 +157,12 @@ sequenceDiagram
 | [检索增强生成](../concepts/retrieval-augmented-generation.md) | RAG 靠检索先筛段，PARSER 让每块都有子智能体读，不依赖检索召回 |
 | [GRPO](../methods/grpo.md) | 提供 PARSER 使用的组相对策略优化 |
 
+## 一手资料复核
+
+§6 将文档分散阅读和全局汇总推理分开；系统不是按顺序重复把上下文全读一遍，而是判断如何聚合局部证据。
+
+不能由分块检索成功推出跨块证据总能召回，单任务加速对模型端服务和并行预算敏感。
+
 ## 关联页面
 
 - [WaytoAGI 本周顶级 AI 论文技术地图](../overview/waytoagi-top-ai-papers-2026-09-07-09-13-technology-map.md)
@@ -163,6 +171,8 @@ sequenceDiagram
 - [AI 智能体评测](../concepts/ai-agent-evaluation.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-472-parser-parallel-read-deep-reason.md)
 
 - [waytoagi_feishu_top_ai_papers_2026-09-07-09-13.md](../../sources/blogs/waytoagi_feishu_top_ai_papers_2026-09-07-09-13.md) — 周报线索
 - [parser_arxiv_2609_06702.md](../../sources/papers/parser_arxiv_2609_06702.md) — 论文归档

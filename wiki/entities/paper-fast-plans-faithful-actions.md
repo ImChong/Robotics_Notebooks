@@ -11,11 +11,17 @@ related:
 sources:
   - ../../sources/blogs/humanoid_motion_intelligence_day5_world_models_decision_2026_10_06.md
 summary: "该工作研究高层路点如何被低层动作专家忠实执行。"
+original:
+  - ../../sources/papers/last500-20261212-rank-275.md
 ---
 
 # Fast Plans, Faithful Actions: Closing the Planning-Execution Gap in Hierarchical Vision-Language-Action Models
 
 该工作研究高层路点如何被低层动作专家忠实执行。
+
+## 一句话定义
+
+层级 VLA 把规划耗时与航点统计分列，表 4 又测视觉响应和航点依赖；LIBERO-Long 的指定对比从 91.0% 至 96.2%。
 
 ## 英文缩写速查
 
@@ -95,3 +101,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - [Day 5 导读](../overview/humanoid-motion-intelligence-day5-world-models-decision.md)
+
+
+## 一手证据核对：表 1–4 与真机双臂任务
+
+层级 VLA 把规划耗时与航点统计分列，表 4 又测视觉响应和航点依赖；LIBERO-Long 的指定对比从 91.0% 至 96.2%。
+
+策略成功需同时满足计划与执行；比较速度时不可只统计规划质量或模型解码时延。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-275.md)。

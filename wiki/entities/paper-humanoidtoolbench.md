@@ -11,6 +11,8 @@ related:
 sources:
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
 summary: "提供55种工具、分层任务结构和约3100段人体示范，并在Unitree G1上验证"
+original:
+  - ../../sources/papers/last500-20261212-rank-348.md
 ---
 
 # HumanoidToolBench：从工具选择到移动执行的人形工具使用基准
@@ -107,3 +109,12 @@ flowchart LR
 
 - [arXiv 原文](https://arxiv.org/abs/2610.02089)
 - [Locomotion任务页](../tasks/locomotion.md)
+
+
+## 一手证据核对：表 III–IV 与选择/执行分级
+
+作者将模拟的任务成功按工具设置、场景和执行层级拆分；完成工具选取、移动、以及实际使用不应合成一项。
+
+场景和任务覆盖有限，工具成绩既不等同一般具身能力也不表明真实使用已认证。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-348.md)。

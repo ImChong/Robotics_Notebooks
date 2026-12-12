@@ -6,7 +6,7 @@ tags:
   - world-model
   - simulation
 status: complete
-updated: 2026-10-31
+updated: 2026-12-12
 arxiv: "2610.28431"
 project: https://isee-laboratory.github.io/TaskWAM/
 related:
@@ -14,7 +14,9 @@ related:
   - ../methods/generative-world-models.md
   - ../concepts/simulation-evaluation-infrastructure.md
   - ../overview/embodied-station-2026-10-31-50-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-489.md
 sources:
+  - ../../sources/papers/last500-20261212-489.md
   - ../../sources/papers/plausible_future_wrong_choice_arxiv_2610_28431.md
   - ../../sources/sites/plausible-future-wrong-choice.md
   - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
@@ -81,7 +83,7 @@ flowchart TD
 ## 实验与评测
 
 - 公众号未给具体数字，本页不引用。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -106,6 +108,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-489.md)
+
 - [plausible_future_wrong_choice_arxiv_2610_28431.md](../../sources/papers/plausible_future_wrong_choice_arxiv_2610_28431.md)
 - [wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md](../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md)
 - [arXiv:2610.28431](https://arxiv.org/abs/2610.28431)
@@ -115,3 +119,19 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.28431)
 - [项目页](https://isee-laboratory.github.io/TaskWAM/)
+
+
+## 原文边界核对
+
+表 1 的 StageBench 八项平均，FastWAM 为 40.9%，加 TaskWAM 为 69.4%；Cosmos Policy 为 32.6% 至 45.5%。
+
+不同基础策略增益不一；不要将定向未来生成的收益外推到全部后端。
+
+## 工程实践
+
+不同基础策略增益不一；不要将定向未来生成的收益外推到全部后端。
+
+
+## 局限与风险
+
+不同基础策略增益不一；不要将定向未来生成的收益外推到全部后端。

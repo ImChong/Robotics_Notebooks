@@ -16,6 +16,8 @@ sources:
   - ../../sources/papers/gaussian-distillation-flow-policies_arxiv_2610_40271.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
 summary: "流策略高斯蒸馏：Flow 策略的高斯蒸馏（arXiv:2610.40271）：提出 Gaussian Action Readout（GAR），用预测高斯均值和协方差的输出层替换 Flow Policy 最后一层，冻结其余网络。只使用约 0.02% 的可用训练状态拟合输出层，即可"
+original:
+  - ../../sources/papers/last500-20261212-rank-310.md
 ---
 
 # 流策略高斯蒸馏：Flow 策略的高斯蒸馏
@@ -32,6 +34,14 @@ summary: "流策略高斯蒸馏：Flow 策略的高斯蒸馏（arXiv:2610.40271�
 |------|----------|----------|
 | VLA | Vision-Language-Action | 视觉–语言–动作模型 |
 | IL | Imitation Learning | 模仿学习 |
+
+## 工程实践
+
+动作矩相近不是每回合轨迹相同；将采样质量与下游执行强度和时间分开。
+
+## 局限与风险
+
+动作矩相近不是每回合轨迹相同；将采样质量与下游执行强度和时间分开。
 
 ## 为什么重要
 
@@ -114,3 +124,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.40271)
+
+
+## 一手证据核对：表 1–4 与策略蒸馏对照
+
+表 1 的 600 个留出上下文用来比较预测动作分布矩，表 2 用 50 项 RoboCasa365 共 2,500 回合看最终成功。
+
+动作矩相近不是每回合轨迹相同；将采样质量与下游执行强度和时间分开。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-310.md)。

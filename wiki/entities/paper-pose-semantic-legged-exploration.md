@@ -7,14 +7,16 @@ tags:
   - semantic-mapping
   - vlm
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
 arxiv: "2609.19460"
 related:
   - ../tasks/locomotion.md
   - ../methods/vla.md
   - ../concepts/embodied-semantic-cognitive-map.md
   - ../queries/robot-perception-stack-selection-loop.md
+original: ../../sources/papers/last500-20261212-490.md
 sources:
+  - ../../sources/papers/last500-20261212-490.md
   - ../../sources/papers/pose-semantic-legged-exploration_arxiv_2609_19460.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md
 summary: "POSE（arXiv:2609.19460）：POSE 规划器把机身 pitch/roll 纳入语义视点选择；VLM 据历史与 BEV 剪枝冗余视点。"
@@ -103,6 +105,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-490.md)
+
 - [pose-semantic-legged-exploration_arxiv_2609_19460.md](../../sources/papers/pose-semantic-legged-exploration_arxiv_2609_19460.md)
 - [wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md)
 - [arXiv:2609.19460](https://arxiv.org/abs/2609.19460)
@@ -111,3 +115,19 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2609.19460)
+
+
+## 原文边界核对
+
+表 II 同一 Warehouse 场景，POSE 的物体覆盖 AUC 为 0.70±0.05，高于 SEDEM 的 0.55±0.03，路径指标同时单列。
+
+覆盖 AUC、终点覆盖率与碰撞安全是不同指标；统计来自受测三种环境。
+
+## 工程实践
+
+覆盖 AUC、终点覆盖率与碰撞安全是不同指标；统计来自受测三种环境。
+
+
+## 局限与风险
+
+覆盖 AUC、终点覆盖率与碰撞安全是不同指标；统计来自受测三种环境。

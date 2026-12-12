@@ -2,7 +2,7 @@
 type: entity
 tags: [mobile-manipulation, open-source, lerobot, imitation-learning, raspberry-pi]
 status: complete
-updated: 2026-10-27
+updated: 2026-12-12
 project_id: lekiwi-mobile-manipulator
 code: https://github.com/SIGRobotics-UIUC/LeKiwi
 summary: "LeKiwi：低成本开源移动操作机器人，全向三轮（Kiwi）底盘 + SO-ARM 机械臂，Raspberry Pi，原生支持 LeRobot，Apache-2.0。"
@@ -13,7 +13,9 @@ related:
   - ../methods/imitation-learning.md
   - ../overview/robot-open-source-wechat-githubstore-18-projects.md
 sources:
+  - ../../sources/repos/last500-20261212-0062-lekiwi-mobile-manipulator.md
   - ../../sources/blogs/wechat_githubstore_18_open_source_robot_projects.md
+original: ../../sources/repos/last500-20261212-0062-lekiwi-mobile-manipulator.md
 ---
 
 # LeKiwi
@@ -69,6 +71,10 @@ flowchart LR
 - 本页仅基于一篇第三方公众号文章，规格数字可能随版本变化。
 - 仓库迁移、分叉和许可证以官方当前状态为准。
 
+## 核心机制
+
+主底板孔径 3.5 mm、孔距 20 mm 是可扩展的机械接口；LeRobot 所描述的数据控制链与 Dynamixel 版零件仍需分别核对。
+
 ## 关联页面
 
 - [lerobot](./lerobot.md)
@@ -82,5 +88,7 @@ flowchart LR
 - [LeKiwi 仓库](https://github.com/SIGRobotics-UIUC/LeKiwi)
 
 ## 参考来源
+
+- [一手原文核对](../../sources/repos/last500-20261212-0062-lekiwi-mobile-manipulator.md)：主底板孔径 3.5 mm、孔距 20 mm 是可扩展的机械接口；LeRobot 所描述的数据控制链与 Dynamixel 版零件仍需分别核对。
 
 - [wechat_githubstore_18_open_source_robot_projects.md](../../sources/blogs/wechat_githubstore_18_open_source_robot_projects.md)

@@ -3,7 +3,7 @@ type: entity
 tags: [paper, robot-learning, dataset, video, open-source, pku, tsinghua]
 status: complete
 topic: [teleop-data]
-updated: 2026-10-30
+updated: 2026-12-12
 project_id: codec4ai
 arxiv: "2610.33079"
 project: https://skywalker-yqz.github.io/codec4AI/
@@ -11,7 +11,10 @@ code: https://github.com/kaname-madoka18/codec4AI
 related:
   - ../concepts/lerobot-dataset-v3.md
   - ./lerobot.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-189.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-189.md
   - ../../sources/papers/codec4ai_arxiv_2610_33079.md
   - ../../sources/sites/codec4ai.md
   - ../../sources/repos/codec4ai.md
@@ -33,6 +36,10 @@ codec4AI 联合设计依赖感知稀疏解码与可选的离线 DDRA 编码，�
 | DPB | Decoded Picture Buffer | 维护已解码参考画面的缓冲区 |
 | PSNR | Peak Signal-to-Noise Ratio | 实验中对齐重建质量的指标 |
 | VLA | Vision-Language-Action | 视觉语言动作模型 |
+
+## 为什么重要
+
+复测需固定采样索引、码流、压缩参数和测量窗口，分别记录字节、解码算量及训练吞吐。
 
 ## 核心信息
 
@@ -118,6 +125,12 @@ sequenceDiagram
 
 公开 Python 包支持 Linux CPU 下的 H.264、HEVC、AV1 MP4；FFmpeg 补丁提供 H.264/HEVC 参考图和 state-only 路径。未打补丁时回退连续解码，AV1 当前使用完整包集合。`Video` 在 0.3 版不缓存索引。项目页链接了代码，未列专门数据下载入口；发布和重分发还需核对许可证及平台支持。
 
+### 原文核对：证据与适用边界
+
+§3 分开稀疏解码和去依赖编码；Table 1 的 CPU 活跃核心统计按四类访问模式平均、只覆盖测量窗口。
+
+随机访问节省解码不等于任意编码质量与磁盘预算下都降低训练总成本。
+
 ## 关联页面
 
 - [LeRobotDataset v3.0](../concepts/lerobot-dataset-v3.md)：机器人数据集组织与视频存储。
@@ -130,6 +143,8 @@ sequenceDiagram
 - [官方 API 文档](https://github.com/kaname-madoka18/codec4AI/blob/main/docs/API.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-189.md)
 
 - [论文归档与原文](../../sources/papers/codec4ai_arxiv_2610_33079.md)
 - [项目页归档](../../sources/sites/codec4ai.md)

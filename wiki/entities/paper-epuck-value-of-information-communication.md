@@ -17,6 +17,8 @@ sources:
   - ../../sources/repos/easagru.md
   - ../../sources/sites/easagru-zenodo.md
 summary: "arXiv:2610.13118：两台 PyBullet e-puck 用 1 比特信号找食物，Res-GRU 与 EASA 基底神经节架构演化对比；有指向食物的罗盘时信号消失（0.928），无罗盘时三次运行分化为指示信号/信标/不发信号，GRU 0.588 对 EASA 0.362；代码 MIT 已开源（easagru）。"
+original:
+  - ../../sources/papers/last500-20261212-rank-259.md
 ---
 
 # e-puck 通信价值演化：信号只在带来新信息时出现
@@ -160,3 +162,12 @@ sequenceDiagram
 - [easagru GitHub](https://github.com/ferdiex/easagru)
 - [Zenodo 归档](https://doi.org/10.5281/zenodo.23051976)
 - [e-puck 官方 Webots 模型](https://cyberbotics.com/doc/guide/epuck)
+
+
+## 一手证据核对：表 2–4 与通信条件
+
+表 2 定义情境，表 3 用每个冠军策略 100 个新回合评估小场地，而表 4 才比较演化选择的参数。
+
+演化出来的信息交换只在指定任务与可用输入条件下成立，不能无条件推广到任意多机器人部署。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-259.md)。

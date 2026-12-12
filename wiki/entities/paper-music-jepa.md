@@ -3,7 +3,7 @@ type: entity
 tags: [paper, jepa, world-models, audio, music, planning, nyu, mbzuai, mcgill, ami-labs]
 project_id: music-jepa
 status: complete
-updated: 2026-10-20
+updated: 2026-12-12
 arxiv: "2607.22000"
 code: https://github.com/ZZWaang/music-jepa
 related:
@@ -12,15 +12,21 @@ related:
   - ./paper-lpwm.md
   - ../concepts/video-as-simulation.md
 sources:
+  - ../../sources/papers/health-next500-425-music-jepa.md
   - ../../sources/papers/music_jepa_arxiv_2607_22000.md
   - ../../sources/repos/music-jepa.md
   - ../../sources/blogs/wechat_deepblue_lecun_jepa_11_papers_2026-10-20.md
 summary: "Music-JEPA（arXiv:2607.22000，NYU/MBZUAI/McGill/AMI）：把钢琴按键与踏板作为动作，在潜空间学习声音的动作条件动力学；训练代码与权重公开，规划与评测入口未发布。"
+original: ../../sources/papers/health-next500-425-music-jepa.md
 ---
 
 # Music-JEPA（从动作学习声音世界模型）
 
 **Music-JEPA** 把 JEPA 世界模型用于音乐：当前声音是状态，按键与踏板是动作，动作之后的声音是下一状态。模型在潜空间学习这一动作条件动力学，而不直接生成波形。
+
+## 一句话定义
+
+表 2 分开比较节拍、作曲者和音乐信息检索任务；节拍以 70/100 ms 两种起始窗评价，表 3 是转录与连续踏板预测。
 
 ## 英文缩写速查
 
@@ -99,6 +105,12 @@ Note over F: 规划与评测代码待后续发布
 3. **数字待核对** — 转录与分类结果以论文为准，本页未核对原表。
 4. **读法** — 更适合作为跨模态 JEPA 的参考实现，而非直接用于机器人控制。
 
+## 一手资料复核
+
+表 2 分开比较节拍、作曲者和音乐信息检索任务；节拍以 70/100 ms 两种起始窗评价，表 3 是转录与连续踏板预测。
+
+音乐世界模型只在所测乐器/动作数据验证，不能推出开放环境声音因果或物理操作通用性。
+
 ## 关联页面
 
 - [LeWorldModel](./paper-lewm.md) — 同属 JEPA 世界模型，视觉侧
@@ -109,6 +121,8 @@ Note over F: 规划与评测代码待后续发布
 - [Generative World Models (生成式世界模型)](../methods/generative-world-models.md)：与生成式世界模型在像素或波形空间预测不同，Music-JEPA 在潜空间学习动作条件动力学以支持下游推理与规划。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-425-music-jepa.md)
 
 - [Music-JEPA 论文归档](../../sources/papers/music_jepa_arxiv_2607_22000.md)
 - [ZZWaang/music-jepa 仓库归档](../../sources/repos/music-jepa.md)

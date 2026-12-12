@@ -17,6 +17,8 @@ sources:
   - ../../sources/papers/from_where_to_how_arxiv_2609_08636.md
   - ../../sources/blogs/wechat_embodied_station_visual_focus_10_papers_2026-09-09.md
 summary: "Coherent4D + HIGFlow（arXiv:2609.08636）：233K 样本连续 4D 交互预测数据集；先预测未来 3D 手部位点再条件化 residual flow matching 生成全身姿态。"
+original:
+  - ../../sources/papers/last500-20261212-rank-305.md
 ---
 
 # Coherent4D / HIGFlow
@@ -35,6 +37,14 @@ summary: "Coherent4D + HIGFlow（arXiv:2609.08636）：233K 样本连续 4D 交�
 | SMPL | Skinned Multi-Person Linear | 全身姿态参数化 |
 | ADE | Average Displacement Error | 交互位置误差 mm |
 | MPJPE | Mean Per Joint Position Error | 姿态误差 mm |
+
+## 工程实践
+
+来自第一视角的视频是预测数据不是动作执行；误差受遮挡、视角和动作类别划分影响。
+
+## 局限与风险
+
+来自第一视角的视频是预测数据不是动作执行；误差受遮挡、视角和动作类别划分影响。
 
 ## 为什么重要
 
@@ -129,3 +139,12 @@ flowchart TD
 
 - [原文 PDF](https://arxiv.org/pdf/2609.08636)
 - [项目/代码](https://corrineqiu.github.io/from-where-to-how/)
+
+
+## 一手证据核对：表 II–V 与交互预测
+
+表 II 评交互发生位置，表 III 评整身未来姿态；两者相对于数据域的表现差异说明不能只保留一种指标。
+
+来自第一视角的视频是预测数据不是动作执行；误差受遮挡、视角和动作类别划分影响。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-305.md)。

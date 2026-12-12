@@ -7,11 +7,13 @@ tags:
   - caa-cfd
   - engineering
 status: complete
-updated: 2026-10-07
+updated: 2026-12-12
 summary: "Vortex Funnel Generator（hooyao/vortex-funnel-gen）是用 AI 设计 3D 打印防咕咚涡流漏斗，贯通 CadQuery 参数建模、OpenFOAM interFoam VOF 多相计算、Docker 执行和多保真度贝叶斯优化"
 sources:
+  - ../../sources/repos/last500-20261212-0053-hooyao-vortex-funnel-gen.md
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/hooyao-vortex-funnel-gen.md
+original: ../../sources/repos/last500-20261212-0053-hooyao-vortex-funnel-gen.md
 ---
 
 # Vortex Funnel Generator（hooyao/vortex-funnel-gen）
@@ -113,6 +115,8 @@ sequenceDiagram
 - [Engineering Simulation and Verification Workflow · 工程仿真建模与验证流程](../methods/engineering-simulation-workflow.md)：将参数化几何接入 OpenFOAM 多相 CFD 仿真与多保真度贝叶斯优化，输出可核对物理指标。
 
 ## 参考来源
+
+- [一手原文核对](../../sources/repos/last500-20261212-0053-hooyao-vortex-funnel-gen.md)：150 mm 参考漏斗的迭代 22 经细网格复算后 reward 0.750；报道的空气核宽度是特定尺寸条件下的模拟结果。
 
 - [公众号文章原始资料归档](../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - [GitHub 仓库资料归档](../../sources/repos/hooyao-vortex-funnel-gen.md)

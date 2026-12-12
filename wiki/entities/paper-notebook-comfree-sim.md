@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub, contact-simulation, gpu-simulation, warp]
 status: complete
-updated: 2026-11-06
+updated: 2026-12-12
 arxiv: "2603.12185"
 code: "https://github.com/asu-iris/comfree_warp"
 related:
@@ -15,9 +15,11 @@ related:
   - ../entities/mujoco.md
   - ../entities/nvidia-warp.md
 sources:
+  - ../../sources/papers/health-next500-436-notebook-comfree-sim.md
   - ../../sources/papers/humanoid_pnb_comfree-sim.md
   - ../../sources/papers/comfree_sim_arxiv_2603_12185.md
 summary: "接触建模慢、难并行的老问题，根子在于经典 LCP/NCP 式求解把所有接触点拧成一个全局互补约束（接触处「要么速度为零、要么力为零」），必须整体迭代求解。ComFree-Sim 提出免互补的接触公式：在库仑摩擦锥的对偶锥里，用一次阻抗式（impedance-style）的预测—修正（prediction–correction）就能把每个接触冲量算成闭式解。这样接触在接触对之间解耦、并在摩擦锥面（cone facets）之间可分离，天然对应 GPU 上「一个接触 / 一个锥面 = 一个线程」的并行模式，于是运行时随接触数量近线性扩展。公式进一步推广为统一的 6D 接触模型（切向 + 扭转 + 滚动摩擦），并给出一个实用的对偶锥阻抗启发式。引擎对外兼容 MuJoCo API，底层基于 NVIDIA Warp。"
+original: ../../sources/papers/health-next500-436-notebook-comfree-sim.md
 ---
 
 # ComFree-Sim
@@ -197,7 +199,19 @@ sequenceDiagram
 - [Robot Simulation Integration · 机器人仿真环境集成](../methods/robot-simulation-integration.md)：ComFree-Sim 基于 NVIDIA Warp 实现兼容 MuJoCo API 的免互补 GPU 接触物理后端，支撑大规模接触密集型仿真验证。
 - [Model Predictive Path Integral (MPPI)](../methods/mppi.md)：ComFree-Sim 的接触对并行闭式求解显著提升了采样轨迹展开吞吐，使基于 MPPI 的接触控制与规划获得成倍加速。
 
+## 一手资料复核
+
+表 I 在真实 LEAP Hand 手内操纵中分别列控制与运行时指标，表 II 另列运动重定向的任务指标。
+
+简化解析接触模型的误差与任务、材料和接触模式相依，覆盖案例不是所有软接触的保真证明。
+
+## 关联页面
+
+- [机器人操作](../tasks/manipulation.md)
+
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-436-notebook-comfree-sim.md)
 
 - [comfree_sim_arxiv_2603_12185.md](../../sources/papers/comfree_sim_arxiv_2603_12185.md)（arXiv 原文归档）
 - [humanoid_pnb_comfree-sim.md](../../sources/papers/humanoid_pnb_comfree-sim.md)（Paper Notebooks 策展归档）

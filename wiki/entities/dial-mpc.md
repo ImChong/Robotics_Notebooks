@@ -10,7 +10,7 @@ tags:
   - jax
   - diffusion
 status: complete
-updated: 2026-11-01
+updated: 2026-12-12
 code: https://github.com/LeCAR-Lab/dial-mpc
 related:
   - ../entities/paper-notebook-full-order-sampling-based-mpc-for-torque-level-l.md
@@ -18,7 +18,10 @@ related:
   - ../methods/mppi.md
   - ../tasks/locomotion.md
   - ../overview/quadruped-open-source-projects-technology-map.md
+original:
+  - ../../sources/repos/rank500-20261212-592.md
 sources:
+  - ../../sources/repos/rank500-20261212-592.md
   - ../../sources/repos/dial_mpc.md
   - ../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md
 summary: "DIAL-MPC（Diffusion-Inspired Annealing for Legged MPC）是 training-free 的全阶、力矩级采样式 MPC，直接在 Brax 物理仿真中采样 rollout，不需要降阶建模、线性化或预设接触序列（ICRA 2025 Best Paper Finalist）。"
@@ -104,10 +107,27 @@ sequenceDiagram
 - [locomotion](../tasks/locomotion.md)
 - [quadruped-open-source-projects-technology-map](../overview/quadruped-open-source-projects-technology-map.md)
 
+## 核心原理
+
+DIAL-MPC 将同步仿真（规划结束才推进一步）与异步仿真分开；同步入口用于调试或不实时的任务。
+
+## 工程实践
+
+先固定公开版本与作者评测输入，再分别记录输出、运行环境和不满足的条件；本页只核对静态资料。
+
+## 局限与风险
+
+同步仿真跑通不等于机器人控制周期满足，不是与同类 MPC 在等算力条件下的测量。
+
+## 推荐继续阅读
+
+- [固定版本作者原文](<https://github.com/LeCAR-Lab/dial-mpc/blob/871c84f/README.md>)
+
 ## 参考来源
+
+- [固定版本原文核对](../../sources/repos/rank500-20261212-592.md)
 
 - [dial_mpc.md](../../sources/repos/dial_mpc.md)
 - [wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md](../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md)
 - [原文（微信公众号）](https://mp.weixin.qq.com/s/pRGoPm41qYCNyHPWR6Dl6A)
 - 源码核对（2026-11-02）：LeCAR-Lab/dial-mpc@871c84f，读过 README.md、setup.py、dial_mpc/core/dial_core.py、dial_mpc/envs/__init__.py、dial_mpc/examples/unitree_h1_jog.yaml；时序图依据以上文件，未运行代码。
-

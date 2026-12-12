@@ -8,13 +8,16 @@ tags:
   - cpp
   - esp32
 status: complete
-updated: 2026-11-03
+updated: 2026-12-12
 code: https://github.com/gin66/FastAccelStepper
 related:
   - ../entities/simplefoc.md
   - ../concepts/field-oriented-control.md
   - ../overview/cpp-motion-control-open-source-libraries-map.md
+original:
+  - ../../sources/repos/rank500-20261212-599.md
 sources:
+  - ../../sources/repos/rank500-20261212-599.md
   - ../../sources/repos/fastaccelstepper.md
   - ../../sources/blogs/wechat_qt_adventure_cpp_motion_control_libs_2026-11-02.md
 summary: "FastAccelStepper 是 AccelStepper 的高速替代库：为步进电机生成带加减速的脉冲，支持 AVR、SAM、SAMD51、ESP32 系列、Raspberry Pi Pico / Pico2 等，并（实验性）支持 Teensy 4.x。"
@@ -109,7 +112,25 @@ sequenceDiagram
 - [Time-Optimal Path Parameterization（TOPP）](../methods/time-optimal-path-parameterization.md)：对照步进电机加减速脉冲规划与受速度及加速度极限约束的时间最优路径参数化思路。
 - [Robot Control System Architecture · 机器人控制系统架构](../methods/robot-control-architecture.md)：作为嵌入式底层执行器驱动环节，承接上层位置或速度指令并输出精确步进脉冲。
 
+## 核心原理
+
+FastAccelStepper 区分单轴高速脉冲接口与实验性的 FasNAxis 多轴规划，文档明确后者 API 未稳定。
+
+## 工程实践
+
+先固定公开版本与作者评测输入，再分别记录输出、运行环境和不满足的条件；本页只核对静态资料。
+
+## 局限与风险
+
+不能从平台兼容表推断共享同一硬实时上限；未做电机或上位机运行。
+
+## 推荐继续阅读
+
+- [固定版本作者原文](<https://github.com/gin66/FastAccelStepper/blob/master/README.md>)
+
 ## 参考来源
+
+- [固定版本原文核对](../../sources/repos/rank500-20261212-599.md)
 
 - [fastaccelstepper.md](../../sources/repos/fastaccelstepper.md)
 - [wechat_qt_adventure_cpp_motion_control_libs_2026-11-02.md](../../sources/blogs/wechat_qt_adventure_cpp_motion_control_libs_2026-11-02.md)

@@ -2,13 +2,16 @@
 type: entity
 tags: [paper, humanoid, locomotion]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 arxiv: "2609.34782"
 related:
   - ../tasks/locomotion.md
   - ../tasks/loco-manipulation.md
   - ../overview/frontier-humanoid-quadruped-2026-09-28-10-02.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-190.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-190.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
 summary: "提供10项双人或三人协作任务，并通过多操作者VR遥操作采集同步示范"
 ---
@@ -92,6 +95,12 @@ flowchart LR
 | 方法主线 | 提供10项双人或三人协作任务，并通过多操作者VR遥操作采集同步示范 | 直接策略、模型/规划或学习式控制基线 |
 | 证据边界 | 综述提要；以原文评测表和消融为准 | 相同机器人、相同场景、相同成功标准 |
 
+### 原文核对：证据与适用边界
+
+Table 2 报完整任务成功，Table 6 逐项规定最后子目标 p3 的完成口径；Table 3 另做观测范围影响。
+
+仿真团队完成率不是多人协作数据或真实环境长期协调能力的替代指标。
+
 ## 关联页面
 
 - [【9.28–10.2 前沿论文动态】人形/四足49篇](../overview/frontier-humanoid-quadruped-2026-09-28-10-02.md)
@@ -99,6 +108,8 @@ flowchart LR
 - [Loco-manipulation](../tasks/loco-manipulation.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-190.md)
 
 - [【9.28–10.2 前沿论文动态】人形/四足49篇 综述条目](../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md)
 - [arXiv:2609.34782](https://arxiv.org/abs/2609.34782)

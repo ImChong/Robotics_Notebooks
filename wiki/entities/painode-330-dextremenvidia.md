@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, paper]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
 summary: "Sim-to-real dexterous in-hand manipulation on the Allegro hand using massively parallel GPU simulation."
 related:
   - ../entities/awesome-physical-ai-natnew.md
@@ -10,10 +10,12 @@ related:
   - ../concepts/sim2real.md
   - ../tasks/locomotion.md
 sources:
+  - ../../sources/papers/last500-20261212-0086-painode-330-dextremenvidia.md
   - ../../sources/repos/pai_awesome_paper_330_dextreme-nvidia.md
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/papers/last500-20261212-0086-painode-330-dextremenvidia.md
 ---
 
 # DeXtreme (NVIDIA)
@@ -99,6 +101,10 @@ flowchart LR
 - 同名 GitHub 仓（natnew vs aichr）条目链接可能不同；以本页主链接与技术地图为准。
 - 清单中的实验室 / 硬件 / 人物条目偶发链到错误 org，复现或引用前先打开官方页核对。
 
+## 工程实践：复核边界
+
+正方体旋转的可测奖励和已知目标较具体；不能推断各类非刚性物体以及任意相机可用。
+
 ## 关联页面
 
 - [awesome-physical-ai（natnew）](../entities/awesome-physical-ai-natnew.md)
@@ -110,6 +116,8 @@ flowchart LR
 - [视觉–语言–动作模型](../methods/vla.md)：用于理解视觉和语言条件化动作。
 
 ## 参考来源
+
+- [一手原文核对](../../sources/papers/last500-20261212-0086-painode-330-dextremenvidia.md)：任务以物体相对目标旋转误差落入 0.4 rad 阈值为成功条件；演示视频的长串成功不是独立试验均值。
 
 - [`sources/repos/pai_awesome_paper_330_dextreme-nvidia.md`](../../sources/repos/pai_awesome_paper_330_dextreme-nvidia.md) — 本条目策展摘录
 - [`sources/repos/awesome-physical-ai-union-catalog.md`](../../sources/repos/awesome-physical-ai-union-catalog.md) — 双清单并集目录

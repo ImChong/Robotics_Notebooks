@@ -5,14 +5,17 @@ tags:
   - quadruped
   - locomotion
 status: complete
-updated: 2026-11-02
+updated: 2026-12-12
 arxiv: "2610.36852"
 project_id: blackbox-policy-sensor-diagnosis-repair
 related:
   - ../overview/senlanke-weekly-2026-10-26-30-humanoid-quadruped-technology-map.md
   - ../tasks/locomotion.md
   - ../methods/reinforcement-learning.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-165.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-165.md
   - ../../sources/papers/blackbox-policy-sensor-diagnosis-repair_arxiv_2610_36852.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md
 summary: "黑箱策略传感器诊断修复：黑盒机器人策略失效时：基于透明代理的在线传感器诊断与修复（arXiv:2610.36852）：用显式分离周期步态与传感器修正项的透明代理近似策略，再利用代理梯度诊断并修正输入；在 Go2 上将故障条件成功数由 259/640 提高到 382/640。"
@@ -93,6 +96,20 @@ flowchart TD
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 工程实践
+
+用干净工况代理拟合做预检，再单列故障检测、误报与任务恢复的评测。
+
+## 局限与风险
+
+代理拟合良好不是安全认证，研究只能支持作者设定的故障和受测任务。
+
+### 原文核对：证据与适用边界
+
+Table 1 覆盖三种本体，Go2 的 R² 定义为在 16 个干净回合上的动作预测拟合，而不是故障恢复指标。
+
+代理拟合良好不是安全认证，研究只能支持作者设定的故障和受测任务。
+
 ## 关联页面
 
 - [senlanke-weekly-2026-10-26-30-humanoid-quadruped-technology-map](../overview/senlanke-weekly-2026-10-26-30-humanoid-quadruped-technology-map.md)
@@ -100,6 +117,8 @@ flowchart TD
 - [reinforcement-learning](../methods/reinforcement-learning.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-165.md)
 
 - [blackbox-policy-sensor-diagnosis-repair_arxiv_2610_36852.md](../../sources/papers/blackbox-policy-sensor-diagnosis-repair_arxiv_2610_36852.md)
 - [wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md)

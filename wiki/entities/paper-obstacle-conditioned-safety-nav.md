@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-10-28
+updated: 2026-12-12
 arxiv: "2610.34674"
 project: https://huggingface.co/ocsnav/groot-vlm-graft28
 related:
@@ -17,10 +17,12 @@ related:
   - ../tasks/vision-language-navigation.md
   - ../overview/embodied-station-2026-10-28-59-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-442-obstacle-conditioned-safety-nav.md
   - ../../sources/papers/obstacle_conditioned_safety_nav_arxiv_2610_34674.md
   - ../../sources/sites/obstacle-conditioned-safety-nav.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 summary: "Obstacle-Conditioned Safety Nav（arXiv:2610.34674）：用空间匹配、仅障碍类别不同的场景评测安全语义能否转为间距、速度和平滑性变化。"
+original: ../../sources/papers/health-next500-442-obstacle-conditioned-safety-nav.md
 ---
 
 # Obstacle-Conditioned Safety Nav（arXiv:2610.34674）
@@ -96,6 +98,20 @@ flowchart TD
 2. 核心机制：用空间匹配、仅障碍类别不同的场景评测安全语义能否转为间距、速度和平滑性变化。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+验收需同时看避障、安全任务完成和系统是否只是选择不动作；安全分不是普通成功率。
+
+## 局限与风险
+
+家用模拟的操作定义及障碍布置有限，未认证人在物理运行范围内时的安全。
+
+## 一手资料复核
+
+表 2 对 Qwen3.5-9B 的障碍安全表现按模块拆解，区分推断到安全控制量和整体动作是否符合预期。
+
+家用模拟的操作定义及障碍布置有限，未认证人在物理运行范围内时的安全。
+
 ## 关联页面
 
 - [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 本页可归入其 ③ 策略任务成功率评测层：在成功率之外检查安全语义是否落到间距/速度/平滑性
@@ -106,6 +122,8 @@ flowchart TD
 - [embodied-station-2026-10-28-59-papers-technology-map](../overview/embodied-station-2026-10-28-59-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-442-obstacle-conditioned-safety-nav.md)
 
 - [obstacle_conditioned_safety_nav_arxiv_2610_34674.md](../../sources/papers/obstacle_conditioned_safety_nav_arxiv_2610_34674.md)
 - [wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md](../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md)

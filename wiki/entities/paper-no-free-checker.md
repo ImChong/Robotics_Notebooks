@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, survey, verification, robot-policies, benchmark]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.09250"
 code: https://github.com/ZJUSCL/Awesome-Robot-Verifier
 related:
@@ -13,9 +13,11 @@ related:
   - ../queries/embodied-eval-benchmark-selection-loop.md
   - ../overview/hub-embodied-eval-benchmark.md
 sources:
+  - ../../sources/papers/health-next500-434-no-free-checker.md
   - ../../sources/papers/no-free-checker_arxiv_2609_09250.md
   - ../../sources/blogs/wechat_embodied_station_11_papers_vlm_manipulation_2026-09-10.md
 summary: "综述约 150 个 robot policy verifier；人类/规则/学习型/模型内生四类与九项可比指标；ZJUSCL/Awesome-Robot-Verifier 资源索引。"
+original: ../../sources/papers/health-next500-434-no-free-checker.md
 ---
 
 # No Free Checker（arXiv:2609.09250）
@@ -110,6 +112,20 @@ flowchart TD
 2. 开源结论：**部分开源** — 配套为论文资源索引仓，非策略训练/评测 harness。。
 3. 选型时对照 [11 篇地图](../overview/vlm-manipulation-11-papers-technology-map.md) 中相邻节点，避免重复造页。
 
+## 工程实践
+
+除通过率外记录验证的输入证据、错误负样本和计算预算，检查系统是否在对分数优化。
+
+## 局限与风险
+
+本综述没有通用验证器解决方案；非对抗选择的有效性不能外推到循环优化。
+
+## 一手资料复核
+
+表 5 区分验证器供选择与被优化器主动搜索两类完全不同的用途；表 7 列九个便于跨论文比较的指标。
+
+本综述没有通用验证器解决方案；非对抗选择的有效性不能外推到循环优化。
+
 ## 关联页面
 
 - [VLM 与操作 11 篇技术地图](../overview/vlm-manipulation-11-papers-technology-map.md)
@@ -120,6 +136,8 @@ flowchart TD
 - [Manipulation](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-434-no-free-checker.md)
 
 - [no-free-checker_arxiv_2609_09250.md](../../sources/papers/no-free-checker_arxiv_2609_09250.md)
 - [wechat 11篇盘点](../../sources/blogs/wechat_embodied_station_11_papers_vlm_manipulation_2026-09-10.md)

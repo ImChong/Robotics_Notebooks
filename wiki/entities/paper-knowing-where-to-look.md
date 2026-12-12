@@ -6,7 +6,7 @@ tags:
   - world-model
   - memory
 status: complete
-updated: 2026-11-03
+updated: 2026-12-12
 arxiv: "2611.00499"
 project: https://skymanaditya1.github.io/objsearch-website/
 related:
@@ -15,10 +15,12 @@ related:
   - ../methods/vla.md
   - ../overview/embodied-station-2026-11-03-49-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-375-knowing-where-to-look.md
   - ../../sources/papers/knowing_where_to_look_arxiv_2611_00499.md
   - ../../sources/sites/knowing-where-to-look.md
   - ../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md
 summary: "Knowing Where to Look（arXiv:2611.00499）：把视觉语言模型的物体位置判断与几何占据信息融合为三维信念场，驱动换视角、移动和开柜搜索。"
+original: ../../sources/papers/health-next500-375-knowing-where-to-look.md
 ---
 
 # Knowing Where to Look（arXiv:2611.00499）
@@ -81,6 +83,20 @@ flowchart LR
 2. 核心机制：把视觉语言模型的物体位置判断与几何占据信息融合为三维信念场，驱动换视角、移动和开柜搜索。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+同一动作预算下分开统计主动观察、交互、找对以及拿到目标四个事件；不能把一次图示当成全量平均。
+
+## 局限与风险
+
+§V-E 是特定轮式双臂平台的失败分析；如果底层交互技能失败或语义位置先验误导，信念更新不保证任务完成。
+
+## 一手资料复核
+
+§III 把占据射线与 VLM 语义先验合并成体素信念；§V 胶带示例里，系统先观察未知区域再开抽屉，几何基线则在预算内没找到。
+
+§V-E 是特定轮式双臂平台的失败分析；如果底层交互技能失败或语义位置先验误导，信念更新不保证任务完成。
+
 ## 关联页面
 
 - [world-action-models](../concepts/world-action-models.md)
@@ -89,6 +105,8 @@ flowchart LR
 - [embodied-station-2026-11-03-49-papers-technology-map](../overview/embodied-station-2026-11-03-49-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-375-knowing-where-to-look.md)
 
 - [knowing_where_to_look_arxiv_2611_00499.md](../../sources/papers/knowing_where_to_look_arxiv_2611_00499.md)
 - [wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md](../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md)

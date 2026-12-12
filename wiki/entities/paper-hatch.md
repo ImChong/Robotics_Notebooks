@@ -20,6 +20,8 @@ sources:
   - ../../sources/repos/hatch.md
   - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
 summary: "HATCH（arXiv:2610.27485）：HATCH提出由传感器确认任务完成、串联线索的实体密室评测，配套任务与搭建规范；目前主要是基准设计，自动评分和审计工具仍在路线图中。"
+original:
+  - ../../sources/papers/last500-20261212-rank-334.md
 ---
 
 # HATCH（arXiv:2610.27485）
@@ -35,6 +37,14 @@ summary: "HATCH（arXiv:2610.27485）：HATCH提出由传感器确认任务完�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | HATCH | HATCH: Hardware-Attested Task Chains for Verifiable Manipulation | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+讨论保持防御性：需要独立核查硬件与记录的可信前提，不依据纸面结果宣称安全认证。
+
+## 局限与风险
+
+讨论保持防御性：需要独立核查硬件与记录的可信前提，不依据纸面结果宣称安全认证。
 
 ## 为什么重要
 
@@ -107,3 +117,12 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.27485)
 - [https://github.com/shizacharania/hatch-benchmark](https://github.com/shizacharania/hatch-benchmark)
+
+
+## 一手证据核对：证据链设计、验证器与威胁边界
+
+作者将执行记录、硬件证明与任务步骤检查分层，能验证某份记录的来源不等于证明任务物理结果。
+
+讨论保持防御性：需要独立核查硬件与记录的可信前提，不依据纸面结果宣称安全认证。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-334.md)。

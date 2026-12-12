@@ -6,7 +6,7 @@ tags:
   - navigation
   - multi-robot
 status: complete
-updated: 2026-10-31
+updated: 2026-12-12
 arxiv: "2610.26852"
 project: https://coopuq.github.io/
 code: https://github.com/tasl-lab/CoopUQ
@@ -15,7 +15,10 @@ related:
   - ../tasks/locomotion.md
   - ../concepts/sim2real.md
   - ../overview/embodied-station-2026-10-31-50-papers-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-201.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-201.md
   - ../../sources/papers/coopuq_arxiv_2610_26852.md
   - ../../sources/repos/coopuq.md
   - ../../sources/sites/coopuq.md
@@ -90,6 +93,20 @@ sequenceDiagram
 2. 核心机制：CoopUQ融合多机观测预测占据与不确定性，将高风险区域纳入约束强化学习；仿真分布外与真机导航均评估，目前聚焦同类二维激光机器人。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+同一密度、起点和速度条件下，分别记录预测不确定性、通行效率与安全相关事件。
+
+## 局限与风险
+
+少量真实走行与占用预测不能替代复杂人流环境的安全认证。
+
+### 原文核对：证据与适用边界
+
+Table 1 对不同协作配置比较占用网格预测；Table 3 另按环境、人群密度列真实导航结果。
+
+少量真实走行与占用预测不能替代复杂人流环境的安全认证。
+
 ## 关联页面
 
 - [vision-language-navigation](../tasks/vision-language-navigation.md)
@@ -98,6 +115,8 @@ sequenceDiagram
 - [embodied-station-2026-10-31-50-papers-technology-map](../overview/embodied-station-2026-10-31-50-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-201.md)
 
 - [coopuq_arxiv_2610_26852.md](../../sources/papers/coopuq_arxiv_2610_26852.md)
 - [wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md](../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md)

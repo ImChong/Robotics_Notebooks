@@ -15,6 +15,8 @@ sources:
   - ../../sources/papers/internw0-physical-world-model_arxiv_2609_27656.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-09-21_25.md
 summary: "InternW0（arXiv:2609.27656）：非对称 Video Expert 低频预测 + Action Expert 高频动作；缓存 layer-wise K/V + context routing 修正，解耦世界预测与控制频率。"
+original:
+  - ../../sources/papers/last500-20261212-rank-361.md
 ---
 
 # InternW0（arXiv:2609.27656）
@@ -32,6 +34,14 @@ summary: "InternW0（arXiv:2609.27656）：非对称 Video Expert 低频预测 +
 | RL | Reinforcement Learning | 强化学习 |
 | WBC | Whole-Body Control | 全身控制 |
 | MPC | Model Predictive Control | 模型预测控制 |
+
+## 工程实践
+
+应锁定数据构成、视角、执行和测试分母，世界模型预测不等于机体控制质量。
+
+## 局限与风险
+
+应锁定数据构成、视角、执行和测试分母，世界模型预测不等于机体控制质量。
 
 ## 为什么重要
 
@@ -107,3 +117,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2609.27656)
+
+
+## 一手证据核对：表 1–3 与指定真机试验
+
+预训练数据、LIBERO Full 以及 RoboTwin 2.0 分表；报告的 LIBERO 98.6% 平均不能拿来与真机单项直接比较。
+
+应锁定数据构成、视角、执行和测试分母，世界模型预测不等于机体控制质量。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-361.md)。

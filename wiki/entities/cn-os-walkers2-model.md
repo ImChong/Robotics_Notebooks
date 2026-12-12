@@ -1,13 +1,16 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original:
+  - ../../sources/repos/rank500-20261212-575.md
 sources:
+  - ../../sources/repos/rank500-20261212-575.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/walkers2-model.md
 summary: "优必选 开源项目 WalkerS2-Model（本体模型资产）：官方本体模型资产（URDF/MJCF/USD），供仿真、训练与部署引用…"
@@ -38,6 +41,8 @@ institutions:
 
 ## 核心原理
 
+Walker S2 EDU 资源把 ROS/ROS2 建模可视化与 Omniverse/Isaac Sim 资产用途分列。
+
 | 字段 | 内容 |
 |------|------|
 | 机构 | 优必选 |
@@ -51,6 +56,8 @@ institutions:
 3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
 
 ## 局限与风险
+
+这是竞赛指定的仿真模型及相关描述，不是所有 Walker S2 配置或现场控制接口的通用合同。
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
 - **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
@@ -91,6 +98,8 @@ sequenceDiagram
 - [机器人软件系统集成](../methods/robot-software-integration.md)：对照模型在软件工具链中的接入。
 
 ## 参考来源
+
+- [固定版本原文核对](../../sources/repos/rank500-20261212-575.md)
 
 - [WalkerS2-Model 源码归档](../../sources/repos/walkers2-model.md)（<https://github.com/UBTECH-Robot/WalkerS2-Model>）
 

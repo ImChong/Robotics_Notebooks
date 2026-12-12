@@ -7,11 +7,13 @@ tags:
   - caa-cfd
   - mcp
 status: complete
-updated: 2026-10-07
+updated: 2026-12-12
 summary: "Lumerical FDTD MCP（leisymqaz/lumerical-fdtd-mcp）是控制 Ansys Lumerical FDTD 的 MCP 服务"
 sources:
+  - ../../sources/repos/last500-20261212-0061-leisymqaz-lumerical-fdtd-mcp.md
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/leisymqaz-lumerical-fdtd-mcp.md
+original: ../../sources/repos/last500-20261212-0061-leisymqaz-lumerical-fdtd-mcp.md
 ---
 
 # Lumerical FDTD MCP（leisymqaz/lumerical-fdtd-mcp）
@@ -101,6 +103,8 @@ sequenceDiagram
 - [Agent Tool-use Interface · 智能体工具调用接口](../methods/agent-tool-use-interface.md)：对应通过 MCP 协议把 Lumerical FDTD 时域仿真能力暴露给 AI 客户端的工具接口。
 
 ## 参考来源
+
+- [一手原文核对](../../sources/repos/last500-20261212-0061-leisymqaz-lumerical-fdtd-mcp.md)：持久 FDTD 会话可在多次工具调用之间保留对象；仓库只桥接已经授权安装的 Ansys Lumerical，不分发求解器或许可证。
 
 - [公众号文章原始资料归档](../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - [GitHub 仓库资料归档](../../sources/repos/leisymqaz-lumerical-fdtd-mcp.md)

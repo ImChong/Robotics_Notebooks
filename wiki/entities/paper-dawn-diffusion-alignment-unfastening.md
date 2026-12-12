@@ -5,14 +5,17 @@ tags:
   - long-horizon
   - manipulation
 status: complete
-updated: 2026-11-02
+updated: 2026-12-12
 arxiv: "2610.40537"
 project_id: dawn-diffusion-alignment-unfastening
 related:
   - ../overview/senlanke-weekly-2026-10-26-30-manipulation-technology-map.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-215.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-215.md
   - ../../sources/papers/dawn-diffusion-alignment-unfastening_arxiv_2610_40537.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
 summary: "DAWN：基于扩散策略的对准与螺钉拆卸流程网络（arXiv:2610.40537）：将任务分为对准插入和拆卸两个阶段。使用 Diffusion Policy 完成工具对准，利用多模态分类器判断阶段切换，再通过力控制完成螺钉拆卸，在 Franka 机器人上验证了完整流程。"
@@ -91,6 +94,20 @@ flowchart TD
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 工程实践
+
+把对准、稳定接合和拆卸阶段分开计数，并注明每一阶段的失败条件。
+
+## 局限与风险
+
+受测螺钉、表面和视角有限，不能直接外推至任意装配、紧固件或损伤风险。
+
+### 原文核对：证据与适用边界
+
+Table I 分开讨论安装相机与外观变化，Table II 则比较对准与插入及后续完整流程的表现。
+
+受测螺钉、表面和视角有限，不能直接外推至任意装配、紧固件或损伤风险。
+
 ## 关联页面
 
 - [senlanke-weekly-2026-10-26-30-manipulation-technology-map](../overview/senlanke-weekly-2026-10-26-30-manipulation-technology-map.md)
@@ -98,6 +115,8 @@ flowchart TD
 - [vla](../methods/vla.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-215.md)
 
 - [dawn-diffusion-alignment-unfastening_arxiv_2610_40537.md](../../sources/papers/dawn-diffusion-alignment-unfastening_arxiv_2610_40537.md)
 - [wechat_senlanke_weekly_manipulation_2026-10-26_30.md](../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md)

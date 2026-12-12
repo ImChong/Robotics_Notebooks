@@ -20,6 +20,8 @@ sources:
   - ../../sources/sites/execution-horizon-vs-sampling-depth.md
   - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
 summary: "Execution Horizon vs Sampling Depth（arXiv:2610.32102）：研究发现流匹配策略的采样深度与开环执行长度存在耦合；仿真及Franka实验提示，减少步数的效果随重规划频率变化，不能只看单次推理耗时。"
+original:
+  - ../../sources/papers/last500-20261212-rank-268.md
 ---
 
 # Execution Horizon vs Sampling Depth（arXiv:2610.32102）
@@ -36,6 +38,14 @@ summary: "Execution Horizon vs Sampling Depth（arXiv:2610.32102）：研究发�
 |------|----------|----------|
 | Execution Horizon vs Sampling Depth | Coupling Execution Horizon and Sampling Depth in Flow-Matching VLA Policies | 本文方法 / 基准的简称 |
 | VLA | Vision-Language-Action | 视觉–语言–动作策略 |
+
+## 工程实践
+
+复测需锁定频率、硬件、解码路径和动作置信条件；闭环性能取决于控制节奏，不仅取决于采样步数。
+
+## 局限与风险
+
+复测需锁定频率、硬件、解码路径和动作置信条件；闭环性能取决于控制节奏，不仅取决于采样步数。
 
 ## 为什么重要
 
@@ -109,3 +119,12 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.32102)
 - [项目页](https://jiabingyang01.github.io/Horizon-Depth-VLA/)
+
+
+## 一手证据核对：表 II–III 与分步采样控制
+
+原文将执行一个动作块的覆盖长度与流匹配积分/采样深度分别作为可调因素，而不是通用固定倍数关系。
+
+复测需锁定频率、硬件、解码路径和动作置信条件；闭环性能取决于控制节奏，不仅取决于采样步数。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-268.md)。

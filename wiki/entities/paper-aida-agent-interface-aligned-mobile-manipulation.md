@@ -8,7 +8,7 @@ tags:
   - demonstration
   - sim2real
 status: complete
-updated: 2026-10-14
+updated: 2026-12-12
 arxiv: "2610.15572"
 project: https://connerqiu.github.io/look-before-you-move/
 related:
@@ -17,10 +17,12 @@ related:
   - ../tasks/zero-shot-object-navigation.md
   - ../overview/embodied-station-2026-10-14-41-papers-technology-map.md
 sources:
+  - ../../sources/papers/last500-20261212-0109-paper-aida-agent-interface-aligned-mobile-manipulation.md
   - ../../sources/papers/aida_agent_interface_aligned_mobile_manipulation_arxiv_2610_15572.md
   - ../../sources/sites/aida-agent-interface-aligned-mobile-manipulation.md
   - ../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md
 summary: "AIDA（arXiv:2610.15572）：让教师通过部署时相同的技能接口采集示范，显式覆盖「保持目标可见」与「丢失后恢复」，仿真训练后真机迁移。"
+original: ../../sources/papers/last500-20261212-0109-paper-aida-agent-interface-aligned-mobile-manipulation.md
 ---
 
 # AIDA（arXiv:2610.15572）
@@ -95,6 +97,14 @@ flowchart TD
 2. 核心机制：接口对齐示范 + 主动视觉监督。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践：复核边界
+
+示范接口和实际执行协议绑定，不将表中可见目标的能力外推全部领域。
+
+## 局限与风险
+
+示范接口和实际执行协议绑定，不将表中可见目标的能力外推全部领域。
+
 ## 关联页面
 
 - [loco-manipulation](../tasks/loco-manipulation.md)
@@ -103,6 +113,8 @@ flowchart TD
 - [embodied-station-2026-10-14-41-papers-technology-map](../overview/embodied-station-2026-10-14-41-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手原文核对](../../sources/papers/last500-20261212-0109-paper-aida-agent-interface-aligned-mobile-manipulation.md)：表 2 的三组 AIDA 示范分别都用 28,480 例，加入保持目标可见及恢复后为 65.5% 和 69.6%；OWMM 重标注 152,478 例的 38.8% 对照样本数不同。
 
 - [aida_agent_interface_aligned_mobile_manipulation_arxiv_2610_15572.md](../../sources/papers/aida_agent_interface_aligned_mobile_manipulation_arxiv_2610_15572.md)
 - [wechat_embodied_station_41_papers_streamingwam_2026-10-14.md](../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md)

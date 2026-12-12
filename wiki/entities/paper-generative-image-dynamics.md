@@ -17,6 +17,8 @@ sources:
   - ../../sources/sites/generative-image-dynamics.md
   - ../../sources/blogs/wechat_shenlan_cv_best_papers_2023_2026_labs.md
 summary: "Generative Image Dynamics（arXiv:2309.07906）：Generative Image Dynamics 在傅里叶域学习图像空间的场景运动先验，由单张图预测频谱体并转成跨整段视频的运动纹理，让静图「动」起来。"
+original:
+  - ../../sources/papers/last500-20261212-rank-313.md
 ---
 
 # Generative Image Dynamics（arXiv:2309.07906）
@@ -33,6 +35,14 @@ summary: "Generative Image Dynamics（arXiv:2309.07906）：Generative Image Dyn
 |------|----------|----------|
 | GID | Generative Image Dynamics | 傅里叶域场景运动先验 |
 | FFT | Fast Fourier Transform | 频域表示的基础工具 |
+
+## 工程实践
+
+从视频看似自然不能反推出机器人轨迹可执行；需区分动态图像合成和物理预测。
+
+## 局限与风险
+
+从视频看似自然不能反推出机器人轨迹可执行；需区分动态图像合成和物理预测。
 
 ## 为什么重要
 
@@ -107,3 +117,12 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2309.07906)
 - [项目页](https://generative-dynamics.github.io/)
+
+
+## 一手证据核对：表 1 与运动场建模
+
+图像动态生成将静态图像条件映射到长时运动表示，表 1 对照运动生成方法与视觉质量。
+
+从视频看似自然不能反推出机器人轨迹可执行；需区分动态图像合成和物理预测。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-313.md)。

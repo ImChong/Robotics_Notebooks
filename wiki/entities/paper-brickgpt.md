@@ -6,14 +6,17 @@ tags:
   - computer-vision
   - generative
 status: complete
-updated: 2026-11-01
+updated: 2026-12-12
 arxiv: "2505.05469"
 project: https://avalovelace1.github.io/BrickGPT/
 code: https://github.com/AvaLovelace1/BrickGPT
 related:
   - ../methods/generative-world-models.md
   - ../overview/cv-best-papers-2023-2026-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-169.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-169.md
   - ../../sources/papers/brickgpt_arxiv_2505_05469.md
   - ../../sources/repos/brickgpt.md
   - ../../sources/sites/brickgpt.md
@@ -89,6 +92,20 @@ sequenceDiagram
 2. 核心机制：构建大规模物理稳定积木数据集与配套文本描述，next-token 预测下一块，推理时用物理定律与装配约束剪除不可行的 token（arXiv 摘要）。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+设计评测应保留结构有效性、稳定性与图文匹配的不同输出，不只看渲染。
+
+## 局限与风险
+
+积木约束下可组装不是任意制造材料、尺度或受力条件的机械认证。
+
+### 原文核对：证据与适用边界
+
+Table 1 同列几何有效性与物理稳定性；有效性排除未支持砖块、越界和碰撞，不等同重力下的结构稳定。
+
+积木约束下可组装不是任意制造材料、尺度或受力条件的机械认证。
+
 ## 关联页面
 
 - [generative-world-models](../methods/generative-world-models.md)
@@ -96,6 +113,8 @@ sequenceDiagram
 - [Manipulation](../tasks/manipulation.md)：对照文本生成物理稳定可搭建结构与机器人装配操作任务之间的可行性约束衔接。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-169.md)
 
 - [brickgpt_arxiv_2505_05469.md](../../sources/papers/brickgpt_arxiv_2505_05469.md)
 - [wechat_shenlan_cv_best_papers_2023_2026_labs.md](../../sources/blogs/wechat_shenlan_cv_best_papers_2023_2026_labs.md)

@@ -6,7 +6,7 @@ tags:
   - humanoid
   - tutorial
 status: complete
-updated: 2026-11-04
+updated: 2026-12-12
 arxiv: "2611.03975"
 code: https://github.com/rainazakir/dao
 related:
@@ -14,7 +14,10 @@ related:
   - ../concepts/motion-retargeting.md
   - ../tasks/manipulation.md
   - ../overview/embodied-station-2026-11-04-57-papers-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-166.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-166.md
   - ../../sources/papers/blockchain_dao_swarm_access_control_arxiv_2611_03975.md
   - ../../sources/repos/blockchain_dao_swarm_access_control.md
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
@@ -88,6 +91,20 @@ sequenceDiagram
 2. 核心机制：用智能合约规定机器人加入、移除与访问规则，研究开放集群治理；通过仿真和实物概念验证抑制恶意节点渗入，仍需结合通信和计算条件评估。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+只按防护层次比较资格确认、日志可审计性及已知受测条件，不把链上记录等同机械安全。
+
+## 局限与风险
+
+研究所设小规模实验不能证明开放环境下的网络、物理安全或大规模实时性。
+
+### 原文核对：证据与适用边界
+
+Table 1 分别列出不同实验案例的参数，访问准入治理与物理机器人执行是两个评估层。
+
+研究所设小规模实验不能证明开放环境下的网络、物理安全或大规模实时性。
+
 ## 关联页面
 
 - [locomotion](../tasks/locomotion.md)
@@ -96,6 +113,8 @@ sequenceDiagram
 - [embodied-station-2026-11-04-57-papers-technology-map](../overview/embodied-station-2026-11-04-57-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-166.md)
 
 - [blockchain_dao_swarm_access_control_arxiv_2611_03975.md](../../sources/papers/blockchain_dao_swarm_access_control_arxiv_2611_03975.md)
 - [wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md](../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md)

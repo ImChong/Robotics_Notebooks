@@ -13,16 +13,18 @@ tags:
   - manipulation
   - shanghaitech
 status: complete
-updated: 2026-10-29
+updated: 2026-12-12
 summary: "AdaOcc 用稀疏语义点、可调 query 和解码深度实现面向具身任务的自适应三维占据预测。"
 related:
   - ./paper-notebook-humanoid-occupancy-enabling-a-generalized-multim.md
   - ./paper-occanyscene.md
   - ../queries/robot-perception-stack-selection-loop.md
 sources:
+  - ../../sources/papers/last500-20261212-0096-paper-adaocc.md
   - ../../sources/papers/adaocc_arxiv_2609_38864.md
   - ../../sources/sites/adaocc.md
   - ../../sources/repos/adaocc.md
+original: ../../sources/papers/last500-20261212-0096-paper-adaocc.md
 ---
 
 # AdaOcc：自适应具身三维占据预测
@@ -39,6 +41,10 @@ AdaOcc 把多视角 RGB 与深度或 LiDAR 几何融合为稀疏语义点，再�
 | LiDAR | Light Detection and Ranging | 激光点云几何输入 |
 | IoU | Intersection over Union | 占据预测的交并比 |
 | mIoU | mean Intersection over Union | 各语义类别 IoU 的平均值 |
+
+## 为什么重要
+
+表 4 同用 EfficientNet、单张 NVIDIA H20 比较查询数；它是局部占据效率的受控对照，而不是所有视觉骨干或机器人控制时延。
 
 ## 核心机制
 
@@ -98,6 +104,14 @@ sequenceDiagram
 - 论文主要使用单帧或直接聚合设置，显式时序记忆仍待探索。
 - 官方公开 OccScanNet 代码和权重；项目演示的完整真机部署流程未确认公开。
 
+## 工程实践：复核边界
+
+公开图像/体素协议的局部占据指标不能代替实际机械运动安全。
+
+## 局限与风险
+
+公开图像/体素协议的局部占据指标不能代替实际机械运动安全。
+
 ## 关联页面
 
 - [Humanoid Occupancy](./paper-notebook-humanoid-occupancy-enabling-a-generalized-multim.md) — 侧重人形多模态与时序占据系统。
@@ -107,6 +121,8 @@ sequenceDiagram
 - [Robot Navigation Workflow · 机器人导航与路径执行](../methods/robot-navigation-workflow.md)：AdaOcc 输出的局部三维占据预测可直接服务于具身机器人导航中的可通行区域识别与路径规划。
 
 ## 参考来源
+
+- [一手原文核对](../../sources/papers/last500-20261212-0096-paper-adaocc.md)：表 4 同用 EfficientNet、单张 NVIDIA H20 比较查询数；它是局部占据效率的受控对照，而不是所有视觉骨干或机器人控制时延。
 
 - [论文归档](../../sources/papers/adaocc_arxiv_2609_38864.md)
 - [项目页归档](../../sources/sites/adaocc.md)

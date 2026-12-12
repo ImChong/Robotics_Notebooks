@@ -1,13 +1,16 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original:
+  - ../../sources/repos/rank500-20261212-581.md
 sources:
+  - ../../sources/repos/rank500-20261212-581.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/wiki-grx-pipeline.md
 summary: "傅利叶智能 开源项目 Wiki-GRx-Pipeline（部署运行时）：以模型准备、Isaac Gym训练、MuJoCo验证和真机部署四步连接Wiki-GRx-URDF、Wiki-GRx-MJCF、Wiki-GRx-Gym、Wiki-GRx-Mujoco与Wiki-GRx-Deploy，使读者能按同一机器人型号…"
@@ -38,6 +41,8 @@ institutions:
 
 ## 核心原理
 
+官方 FourierN1 README 将模型准备（URDF/MJCF）、Isaac Gym 训练、MuJoCo 验证、真机部署列成四步，四阶段分属不同仓库。
+
 | 字段 | 内容 |
 |------|------|
 | 机构 | 傅利叶智能 |
@@ -65,6 +70,8 @@ flowchart LR
 
 ## 局限与风险
 
+这个入口是指向各阶段的文档，不提供独立的运行入口，也不是一键部署工具。
+
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
 - **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
 
@@ -78,6 +85,8 @@ flowchart LR
 - [机器人控制系统架构](../methods/robot-control-architecture.md)：了解策略与执行接口。
 
 ## 参考来源
+
+- [固定版本原文核对](../../sources/repos/rank500-20261212-581.md)
 
 - [Wiki-GRx-Pipeline 源码归档](../../sources/repos/wiki-grx-pipeline.md)（<https://github.com/FFTAI/Wiki-GRx-Pipeline>）
 

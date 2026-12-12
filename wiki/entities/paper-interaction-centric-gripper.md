@@ -11,11 +11,17 @@ related:
 sources:
   - ../../sources/blogs/humanoid_motion_intelligence_day5_world_models_decision_2026_10_06.md
 summary: "交互中心表征用于缓解两指夹爪跨相机视角与夹爪域迁移的问题。"
+original:
+  - ../../sources/papers/last500-20261212-rank-358.md
 ---
 
 # Enabling a Unified Cross-Domain Representation for Two-Finger Gripper Manipulation via Interaction-Centric Modeling
 
 交互中心表征用于缓解两指夹爪跨相机视角与夹爪域迁移的问题。
+
+## 一句话定义
+
+25 个 RoboTwin2.0 任务的清洁/随机化条件与夹具形态 OOD 另表；论文用每个末端的交互表示支持跨域。
 
 ## 英文缩写速查
 
@@ -95,3 +101,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - [Day 5 导读](../overview/humanoid-motion-intelligence-day5-world-models-decision.md)
+
+
+## 一手证据核对：表 I–III 与夹具本体 OOD
+
+25 个 RoboTwin2.0 任务的清洁/随机化条件与夹具形态 OOD 另表；论文用每个末端的交互表示支持跨域。
+
+迁移要记录夹爪几何、开合定义和成功分母，仿真迁移不能替代真实夹具运行。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-358.md)。

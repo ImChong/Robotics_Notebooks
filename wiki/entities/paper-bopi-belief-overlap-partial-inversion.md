@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, humanoid, loco-manipulation, flow-matching, online-estimation, replanning, cart-pushing, mjlab, northwestern, multiply-labs]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2610.13087"
 project_id: bopi
 project: https://bopi-loco.github.io/
@@ -14,7 +14,10 @@ related:
   - ./paper-loco-manip-161-109-falcon.md
   - ./unitree-g1.md
   - ../methods/reinforcement-learning.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-167.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-167.md
   - ../../sources/blogs/wechat_embodied_station_34_papers_spatial_grounding_2026-10-12.md
   - ../../sources/papers/bopi_arxiv_2610_13087.md
   - ../../sources/sites/bopi.md
@@ -137,6 +140,12 @@ flowchart LR
 | [强化学习](../methods/reinforcement-learning.md) | 控制器用 PPO；规划层是生成式流，不是 RL 策略 |
 | 固定深度重规划（RDM） | 同样基于反演-重建，但深度固定，是最直接的消融对照 |
 
+### 原文核对：证据与适用边界
+
+§IV Table II 所列基准起始点离散在 0.5 m 间距网格；同任务内重规划对比按受测机器人、推车及环境固定。
+
+推车案例不能替代其他形态、接触状态或现场人群安全性能验证。
+
 ## 关联页面
 
 - [34 篇空间落地技术图谱（汇总页）](../overview/embodied-station-34-papers-spatial-grounding-technology-map.md)
@@ -146,6 +155,8 @@ flowchart LR
 - [Unitree G1](./unitree-g1.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-167.md)
 
 - [具身智能小站 34 篇盘点（2026-10-12）](../../sources/blogs/wechat_embodied_station_34_papers_spatial_grounding_2026-10-12.md)
 - [bopi_arxiv_2610_13087.md](../../sources/papers/bopi_arxiv_2610_13087.md) — 论文摘录与开源核查

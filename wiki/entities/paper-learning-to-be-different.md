@@ -6,7 +6,7 @@ tags:
   - vla
   - policy-learning
 status: complete
-updated: 2026-10-31
+updated: 2026-12-12
 arxiv: "2610.27194"
 project: https://al3cl1.github.io/robotics-score-decorrelation/
 code: https://github.com/Al3cL1/decorrelation_release
@@ -17,11 +17,13 @@ related:
   - ../methods/diffusion-policy.md
   - ../overview/embodied-station-2026-10-31-50-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-384-learning-to-be-different.md
   - ../../sources/papers/learning_to_be_different_arxiv_2610_27194.md
   - ../../sources/repos/learning_to_be_different.md
   - ../../sources/sites/learning-to-be-different.md
   - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
 summary: "Learning to Be Different（arXiv:2610.27194）：对各组件的噪声预测加入去相关损失，减少多个组件重复学习同一动作；多基准和真机检验支持分工效果，但惩罚过强会损害任务成功率。"
+original: ../../sources/papers/health-next500-384-learning-to-be-different.md
 ---
 
 # Learning to Be Different（arXiv:2610.27194）
@@ -91,6 +93,20 @@ sequenceDiagram
 2. 核心机制：对各组件的噪声预测加入去相关损失，减少多个组件重复学习同一动作；多基准和真机检验支持分工效果，但惩罚过强会损害任务成功率。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+对策略分解同时报告原子能力和组合能力；记录跨种子离散与组合协议。
+
+## 局限与风险
+
+§5 明确去相关惩罚仍有结构限制，不能保证任意强耦合目标都可组合。
+
+## 一手资料复核
+
+表 2 对 RLBench 与 RoboCasa 原子技能按 10 个种子报告成功率；与表 1 二维导航的分解及去相关量不同，原子技能成功也不等于复合任务成功。
+
+§5 明确去相关惩罚仍有结构限制，不能保证任意强耦合目标都可组合。
+
 ## 关联页面
 
 - [vla](../methods/vla.md)
@@ -100,6 +116,8 @@ sequenceDiagram
 - [embodied-station-2026-10-31-50-papers-technology-map](../overview/embodied-station-2026-10-31-50-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-384-learning-to-be-different.md)
 
 - [learning_to_be_different_arxiv_2610_27194.md](../../sources/papers/learning_to_be_different_arxiv_2610_27194.md)
 - [wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md](../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md)

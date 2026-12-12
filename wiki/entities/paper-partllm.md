@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [paper, 3d-vision, segmentation, multimodal]
-status: draft
-updated: 2026-10-28
+status: complete
+updated: 2026-12-12
 project_id: partllm
 arxiv: "2609.25832"
 project: https://czvvd.github.io/PartLLMPage/
@@ -14,9 +14,11 @@ related:
   - ../concepts/image-segmentation-taxonomy.md
   - paper-segment-anything.md
 sources:
+  - ../../sources/papers/health-next500-473-partllm.md
   - ../../sources/papers/partllm.md
   - ../../sources/sites/partllm.md
   - ../../sources/repos/partllm.md
+original: ../../sources/papers/health-next500-473-partllm.md
 ---
 
 # PartLLM：统一三维部件分割
@@ -82,6 +84,12 @@ sequenceDiagram
 
 官方入口以网格为输入；真实场景到网格的重建不在上述示例推理命令中。文本名称可能存在歧义；点提示需要正确的网格坐标。源码与权重链接已公开，但数据许可、硬件需求与实机效果需独立核实。
 
+## 一手资料复核
+
+表 2 给统一的输入输出模板；表 3 的无类目全形状报告 mask-only mIoU，不等于命名部件的语义准确率。
+
+不同数据标注粒度及语义不统一；几何分割不是支持碰撞或装配的物理模型。
+
 ## 关联页面
 
 - [机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md) — 本页可归入其 ③ 2D→3D 提升与语义建图层：意图条件的三维部件分割，为下游操作提供部件级语义
@@ -91,6 +99,8 @@ sequenceDiagram
 - [Visual 3D Reconstruction · 视觉三维重建流程](../methods/visual-3d-reconstruction.md)：以三维网格形状为输入执行意图条件下的结构分解与部件掩码预测，衔接三维重建后的物体部件语义解析。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-473-partllm.md)
 
 - [论文归档](../../sources/papers/partllm.md)
 - [项目页归档](../../sources/sites/partllm.md)

@@ -6,7 +6,7 @@ tags:
   - vla
   - policy-learning
 status: complete
-updated: 2026-10-28
+updated: 2026-12-12
 arxiv: "2610.37393"
 project: https://sinnnj.github.io/qcp
 related:
@@ -14,7 +14,9 @@ related:
   - ../methods/imitation-learning.md
   - ../methods/reinforcement-learning.md
   - ../overview/embodied-station-2026-10-28-59-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-505.md
 sources:
+  - ../../sources/papers/last500-20261212-505.md
   - ../../sources/papers/quality_controllable_policies_arxiv_2610_37393.md
   - ../../sources/sites/quality-controllable-policies.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
@@ -83,7 +85,7 @@ flowchart TD
 ## 实验与评测
 
 - 公众号转述：在仿真及传送带、酒杯搬运真机任务中验证。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -106,6 +108,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-505.md)
+
 - [quality_controllable_policies_arxiv_2610_37393.md](../../sources/papers/quality_controllable_policies_arxiv_2610_37393.md)
 - [wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md](../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md)
 - [arXiv:2610.37393](https://arxiv.org/abs/2610.37393)
@@ -115,3 +119,19 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.37393)
 - [项目页](https://sinnnj.github.io/qcp)
+
+
+## 原文边界核对
+
+原文把整条轨迹的质量分数作为条件；附录对短片段标签的实验指出，分数仍容易编码任务所处阶段。
+
+缩短分段不能据此视为更准确的细粒度执行质量，不用质量标签替代安全评测。
+
+## 工程实践
+
+缩短分段不能据此视为更准确的细粒度执行质量，不用质量标签替代安全评测。
+
+
+## 局限与风险
+
+缩短分段不能据此视为更准确的细粒度执行质量，不用质量标签替代安全评测。

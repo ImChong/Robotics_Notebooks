@@ -9,7 +9,7 @@ tags:
   - mini-pupper
   - sim2real
 status: complete
-updated: 2026-11-01
+updated: 2026-12-12
 code: https://github.com/mangdangroboticsclub/QuadrupedRobot
 related:
   - ../entities/quadruped-robot.md
@@ -17,9 +17,11 @@ related:
   - ../concepts/sim2real.md
   - ../overview/quadruped-open-source-projects-technology-map.md
 sources:
+  - ../../sources/repos/last500-20261212-0067-mangdang-quadruped-robot.md
   - ../../sources/repos/mangdang_quadruped_robot.md
   - ../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md
 summary: "mangdangroboticsclub/QuadrupedRobot 是 MangDang 的 Mini Pupper 系列软件仓库，README 当前主打 Mini Pupper 4：3-DoF coreless 智能舵机、ROS 2 Jazzy + micro-ROS、SLAM 与 Nav2。"
+original: ../../sources/repos/last500-20261212-0067-mangdang-quadruped-robot.md
 ---
 
 # MangDang QuadrupedRobot
@@ -70,6 +72,18 @@ flowchart LR
 
 **不适用**：经 GitHub API 核查，`mangdangroboticsclub/QuadrupedRobot` 当前已重定向至 `mangdangroboticsclub/mini_pupper`（`main` 分支）。该仓库 `main` 分支仅存放说明文档、执行器手册与图像资源（`README.md`、`docs/actuator/MD-300-150/README.md`、`docs/software/README.md`、`docs/software/servo_sdk/README.md`、`docs/software/servo_studio/README.md`、`docs/images/`），不包含可编译或可执行的控制/仿真源码。`README.md` 与 `docs/software/servo_sdk/README.md` 注明可运行代码位于外部配套仓库：`minipupper-4-mcu`（`main/robot/driver_board.c` 等固件与 Servo SDK）、`mini_pupper_ros`（ROS 2 Jazzy / micro-ROS）、`mini_pupper_4_sim`（MuJoCo / Isaac RL 训练与 ONNX 导出）和 `bam`。
 
+## 核心机制
+
+旧 QuadrupedRobot URL 目前指向同组织的 Mini Pupper 总入口；Mini Pupper 4 的仿真/硬件接口不能反向证明原各代兼容。
+
+## 工程实践：复核边界
+
+按机型、ROS 发行版和驱动器核对可用性；本次未启动仿真。
+
+## 局限与风险
+
+按机型、ROS 发行版和驱动器核对可用性；本次未启动仿真。
+
 ## 关联页面
 
 - [腿足运动控制](../tasks/locomotion.md) — 定位 Mini Pupper 的足式移动底座。
@@ -81,6 +95,12 @@ flowchart LR
 
 ## 参考来源
 
+- [一手原文核对](../../sources/repos/last500-20261212-0067-mangdang-quadruped-robot.md)：旧 QuadrupedRobot URL 目前指向同组织的 Mini Pupper 总入口；Mini Pupper 4 的仿真/硬件接口不能反向证明原各代兼容。
+
 - [mangdang_quadruped_robot.md](../../sources/repos/mangdang_quadruped_robot.md)
 - [wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md](../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md)
 - [原文（微信公众号）](https://mp.weixin.qq.com/s/pRGoPm41qYCNyHPWR6Dl6A)
+
+## 推荐继续阅读
+
+- [来源原文](https://github.com/mangdangroboticsclub/minipupper/blob/a9b77fc0707d9be6a2f9606f76de26472d9dff5c/README.md)

@@ -3,7 +3,7 @@ type: entity
 project_id: cmp-irrt-star-height-adaptive-planner
 tags: [paper, quadruped, path-planning, perception, mamba, sampling-based-planning, unitree-go2, sysu]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 arxiv: "2610.10470"
 code: https://github.com/MingfanZhao/height-adaptive-planner
 related:
@@ -12,7 +12,10 @@ related:
   - ../concepts/mamba.md
   - ../concepts/footstep-planning.md
   - ./unitree.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-188.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-188.md
   - ../../sources/papers/cmp_irrt_star_arxiv_2610_10470.md
   - ../../sources/repos/height-adaptive-planner.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
@@ -156,6 +159,12 @@ sequenceDiagram
 - **统计：** 复评差距小，无显著性检验；Center Block 数据仅在图中。
 - **动态场景：** 不支持第一视角感知与在线重规划。
 
+### 原文核对：证据与适用边界
+
+Table 3 是 150 张 Random World 地图上的配对重复试验，Table 4 另列 Unitree Go2 的受控试验。
+
+配对仿真与受控真机不是开放户外地形的安全证据。
+
 ## 关联页面
 
 - [Informed RRT*](../methods/informed-rrt-star.md) — 对照信息椭圆采样、学习引导与自由空间回退，几何路径还需经过高度碰撞规则检查。
@@ -168,6 +177,8 @@ sequenceDiagram
 - [机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md) — 本页对应其 ①→③→④ 链路：只有俯视 RGB 时用 Depth Anything V2 补深度、YOLOv11 出障碍框，提升为地面相对高度后供 IRRT* 规划消费
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-188.md)
 
 - [cmp_irrt_star_arxiv_2610_10470.md](../../sources/papers/cmp_irrt_star_arxiv_2610_10470.md) — 论文摘录与开源核查
 - [height-adaptive-planner.md](../../sources/repos/height-adaptive-planner.md) — 仓库归档

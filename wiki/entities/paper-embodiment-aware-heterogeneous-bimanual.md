@@ -20,6 +20,8 @@ sources:
   - ../../sources/sites/embodiment-aware-heterogeneous-bimanual.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
 summary: "Embodiment-Aware Heterogeneous Bimanual（arXiv:2610.23551）：从单次人类示范给出的物体轨迹出发，联合规划双臂分工、抓取兼容和交接；真实异构末端实验验证互补性，但仍依赖物体模型与既定轨迹。"
+original:
+  - ../../sources/papers/last500-20261212-rank-254.md
 ---
 
 # Embodiment-Aware Heterogeneous Bimanual（arXiv:2610.23551）
@@ -35,6 +37,14 @@ summary: "Embodiment-Aware Heterogeneous Bimanual（arXiv:2610.23551）：从单
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | Embodiment-Aware Heterogeneous Bimanual | Embodiment-Aware Planning for Heterogeneous Bimanual Manipulation | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+换臂成功不代表双臂都完成全程；需分开标注基座条件、持物和末端可达性。
+
+## 局限与风险
+
+换臂成功不代表双臂都完成全程；需分开标注基座条件、持物和末端可达性。
 
 ## 为什么重要
 
@@ -114,3 +124,12 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.23551)
 - [项目页](https://sukhvansh2004.github.io/Bimanual-Manipulation/)
+
+
+## 一手证据核对：表 I–II、切换与操作度消融
+
+表 I 的 520 次为仿真评测；任务完成与交接是不同指标，拿掉切换代价与操作度约束也属于独立对照。
+
+换臂成功不代表双臂都完成全程；需分开标注基座条件、持物和末端可达性。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-254.md)。

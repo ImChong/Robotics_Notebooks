@@ -20,6 +20,8 @@ sources:
   - ../../sources/repos/head_cam_umi_glove.md
   - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
 summary: "Head-Cam UMI Glove（arXiv:2610.27622）：头戴相机同时读取手套标记与工作区定位标记，减少采集硬件及同步链路；单任务真机对照呈现潜力，但小样本差异尚未达到常用显著性阈值。"
+original:
+  - ../../sources/papers/last500-20261212-rank-337.md
 ---
 
 # Head-Cam UMI Glove（arXiv:2610.27622）
@@ -36,6 +38,14 @@ summary: "Head-Cam UMI Glove（arXiv:2610.27622）：头戴相机同时读取手
 |------|----------|----------|
 | Head-Cam UMI Glove | A Head Camera Is (Almost) All You Need: An Electronics-Free UMI Glove Labelled and Observed by One Moving Camera | 本文方法 / 基准的简称 |
 | UMI | Universal Manipulation Interface | 手持通用操作采集接口 |
+
+## 工程实践
+
+无电子手套减少采集依赖；由头相机提供的稳定观测与闭环策略性能仍需分别检查。
+
+## 局限与风险
+
+无电子手套减少采集依赖；由头相机提供的稳定观测与闭环策略性能仍需分别检查。
 
 ## 为什么重要
 
@@ -108,3 +118,12 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.27622)
 - [https://github.com/YosubShin/head-cam-umi](https://github.com/YosubShin/head-cam-umi)
+
+
+## 一手证据核对：表 1 与装置标签对照
+
+八个策略用不同示范观测/标签组合，表 1 的 Val 是六个留出样本上的 ACT 损失，不属于现场任务成功。
+
+无电子手套减少采集依赖；由头相机提供的稳定观测与闭环策略性能仍需分别检查。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-337.md)。

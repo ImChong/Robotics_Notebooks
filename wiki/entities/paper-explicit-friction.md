@@ -13,11 +13,25 @@ related:
 sources:
   - ../../sources/papers/explicit-friction_arxiv_2610_33492.md
   - ../../sources/sites/explicit-friction-ngs.md
+original:
+  - ../../sources/papers/last500-20261212-rank-271.md
 ---
 
 # Explicit Frictional Contact Modeling in Neural Garment Simulation
 
 **一句话定义：** 神经布料预测器之后加入可调摩擦的接触算子，估计法向载荷、执行库仑修正并传播布料运动。
+
+## 一句话定义
+
+论文单独评价接触穿透及累计组件消融，显式摩擦并非统一替代数据拟合。
+
+## 英文缩写速查
+
+| 缩写 | 英文全称 | 简要说明 |
+|------|----------|----------|
+| GNN | Graph Neural Network | 图神经网络 |
+| MCO | Modular Contact Operator | 模块化接触算子 |
+| WACV | Winter Conference on Applications of Computer Vision | 论文标注会议 |
 
 ## 流程总览
 
@@ -41,13 +55,13 @@ flowchart LR
 
 图依据：论文 §3.3、§4.1-4.5 / Fig.2
 
-## 英文缩写速查
+## 为什么重要
 
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| GNN | Graph Neural Network | 图神经网络 |
-| MCO | Modular Contact Operator | 模块化接触算子 |
-| WACV | Winter Conference on Applications of Computer Vision | 论文标注会议 |
+论文单独评价接触穿透及累计组件消融，显式摩擦并非统一替代数据拟合。
+
+## 工程实践
+
+验证场景的布料与接触对象分布是边界；同轨迹更少穿透不等于机器人操作执行成功。
 
 ## 方法
 
@@ -95,3 +109,12 @@ flowchart LR
 ## 推荐继续阅读
 
 - [论文原文](https://arxiv.org/abs/2610.33492)
+
+
+## 一手证据核对：表 1–2 与摩擦消融
+
+论文单独评价接触穿透及累计组件消融，显式摩擦并非统一替代数据拟合。
+
+验证场景的布料与接触对象分布是边界；同轨迹更少穿透不等于机器人操作执行成功。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-271.md)。

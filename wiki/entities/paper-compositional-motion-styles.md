@@ -6,7 +6,7 @@ tags:
   - humanoid
   - locomotion
 status: complete
-updated: 2026-11-01
+updated: 2026-12-12
 arxiv: "2610.24008"
 project: https://www.proroklab.org/compositional-motion-styles/
 related:
@@ -15,7 +15,10 @@ related:
   - ../concepts/sim2real.md
   - ../methods/reinforcement-learning.md
   - ../overview/embodied-station-2026-11-01-56-papers-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-193.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-193.md
   - ../../sources/papers/compositional_motion_styles_arxiv_2610_24008.md
   - ../../sources/sites/compositional-motion-styles.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
@@ -92,6 +95,20 @@ flowchart TD
 2. 核心机制：CODES从运动记录中发现风格，再让控制器组合风格与独立速度指令；跨仿真器和四足真机展示迁移，风格保真与指令跟踪之间仍存在取舍。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+在相同动作目标下换风格，再在同一风格下换任务，避免将速度变化当成风格本身。
+
+## 局限与风险
+
+风格可组合不代表任意接触状态或硬件执行仍稳定。
+
+### 原文核对：证据与适用边界
+
+§III 讨论弱监督从动作录像提取风格，将风格与当前任务设置分开；控制实验检验风格能否与动作目标组合。
+
+风格可组合不代表任意接触状态或硬件执行仍稳定。
+
 ## 关联页面
 
 - [locomotion](../tasks/locomotion.md)
@@ -101,6 +118,8 @@ flowchart TD
 - [embodied-station-2026-11-01-56-papers-technology-map](../overview/embodied-station-2026-11-01-56-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-193.md)
 
 - [compositional_motion_styles_arxiv_2610_24008.md](../../sources/papers/compositional_motion_styles_arxiv_2610_24008.md)
 - [wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md](../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md)

@@ -4,14 +4,16 @@ tags:
   - paper
   - robotics
 status: complete
-updated: 2026-10-28
+updated: 2026-12-12
 project_id: rlmuscle
 arxiv: "2610.30033"
 code: https://github.com/chunleili/rlmuscleV2
 related:
   - ../concepts/motion-retargeting.md
   - ../methods/reactor-physics-aware-motion-retargeting.md
+original: ../../sources/papers/last500-20261212-534.md
 sources:
+  - ../../sources/papers/last500-20261212-534.md
   - ../../sources/papers/rlmuscle_arxiv_2610_30033.md
   - ../../sources/sites/rlmuscle-project.md
   - ../../sources/repos/rlmuscle.md
@@ -21,6 +23,10 @@ summary: "强化学习控制器在一维 Hill 肌肉模型中学习参考动作�
 # RLMuscle: Muscle-Driven Character Animation via Reinforcement Learning
 
 强化学习控制器在一维 Hill 肌肉模型中学习参考动作跟踪激活，再用相同本构规律驱动三维肌肉变形。
+
+## 一句话定义
+
+文中将肌肉驱动的控制与图形角色运动、骨架关键点约束分开，表 I 单列运行性能。
 
 ## 英文缩写速查
 
@@ -73,6 +79,12 @@ sequenceDiagram
 - **vs 运动学 / 物理重定向：** [ReActor](../methods/reactor-physics-aware-motion-retargeting.md) 等方法把参考动作迁移到刚体机器人上用 RL 跟踪；RLMuscle 的 RL 控制器输出的是 Hill 肌肉 **激活**，并以相同本构规律驱动三维肌肉变形，目标是角色动画而非机器人。
 - **两阶段解耦：** 先在一维替代模型中训练策略与肌肉网络，再在 XPBD + 几何多重网格中做三维体积变形；三维阶段不参与策略训练（论文报告全身 194 块肌肉 18 ms/帧，不含 USD 导出）。
 
+## 原文边界核对
+
+文中将肌肉驱动的控制与图形角色运动、骨架关键点约束分开，表 I 单列运行性能。
+
+动画稳定和物理启发控制是仿真图形结果，不能当成人体生理结论或实机运控测试。
+
 ## 工程实践与局限
 
 官方仓库提供 Warp/XPBD 仿真示例与单独下载的资产；README 未明确提供论文完整 RL 训练复现入口，不能据此认定完整训练已发布。
@@ -84,6 +96,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-534.md)
+
 - [论文归档](../../sources/papers/rlmuscle_arxiv_2610_30033.md)
 - [项目页归档](../../sources/sites/rlmuscle-project.md)
 - [代码归档](../../sources/repos/rlmuscle.md)
@@ -91,3 +105,18 @@ sequenceDiagram
 ## 推荐继续阅读
 
 - [原论文](https://arxiv.org/abs/2610.30033)
+
+
+## 为什么重要
+
+文中将肌肉驱动的控制与图形角色运动、骨架关键点约束分开，表 I 单列运行性能。
+
+
+## 核心原理
+
+文中将肌肉驱动的控制与图形角色运动、骨架关键点约束分开，表 I 单列运行性能。
+
+
+## 局限与风险
+
+动画稳定和物理启发控制是仿真图形结果，不能当成人体生理结论或实机运控测试。

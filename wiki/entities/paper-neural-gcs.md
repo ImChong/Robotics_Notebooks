@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'motion-planning', 'graph-neural-network', 'manipulation', 'gcs']
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.15440"
 code: https://github.com/RIVeR-Lab/neural-graphs-of-convex-sets
 related:
@@ -11,11 +11,13 @@ related:
   - ../tasks/locomotion.md
   - ../overview/vla-robustness-9-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-432-neural-gcs.md
   - ../../sources/papers/neural_gcs_arxiv_2608_15440.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_open_source_2026-08-23.md
   - ../../sources/sites/neural-gcs.md
   - ../../sources/repos/neural-graphs-of-convex-sets.md
 summary: "Neural GCS（arXiv:2608.15440）：GAT 替代 GCS 凸松弛；100% 成功率下最高两个数量级加速；RIVeR-Lab 仓已开源。"
+original: ../../sources/papers/health-next500-432-neural-gcs.md
 ---
 
 # Neural GCS
@@ -55,6 +57,10 @@ flowchart LR
   core --> act[动作/规划输出]
   act --> rob[仿真或真机闭环]
 ```
+
+## 核心原理
+
+机械臂部分图 4 是 7 自由度多步取放，图 5 是两种形状的平面推动；两者分别用表 II/III，不合并为空地平台部署结论。
 
 ## 评测
 
@@ -97,7 +103,27 @@ sequenceDiagram
 - [locomotion](../tasks/locomotion.md)
 - [vla-robustness-9-papers-technology-map](../overview/vla-robustness-9-papers-technology-map.md)
 
+## 工程实践
+
+仅在静态、已定义几何的普通机械臂规划范围比较求解时间与可行性。
+
+## 局限与风险
+
+学习排序不等于全局最优担保，机械臂示例不涵盖高速载具或未知环境部署。
+
+## 一手资料复核
+
+机械臂部分图 4 是 7 自由度多步取放，图 5 是两种形状的平面推动；两者分别用表 II/III，不合并为空地平台部署结论。
+
+学习排序不等于全局最优担保，机械臂示例不涵盖高速载具或未知环境部署。
+
+## 关联页面
+
+- [机器人操作](../tasks/manipulation.md)
+
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-432-neural-gcs.md)
 
 - [neural_gcs_arxiv_2608_15440](../../sources/papers/neural_gcs_arxiv_2608_15440.md)
 - [neural-gcs](../../sources/sites/neural-gcs.md)

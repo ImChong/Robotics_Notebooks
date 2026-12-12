@@ -20,11 +20,17 @@ sources:
   - ../../sources/papers/hrl_underactuated_biped_arxiv_2610_05855.md
   - ../../sources/sites/biped-hrl-locomotion.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
+original:
+  - ../../sources/papers/last500-20261212-rank-340.md
 ---
 
 # 欠驱动双足分层 RL 无碰撞运动
 
 **Hierarchical RL for Collision-Free Locomotion of an Underactuated Biped**（[arXiv:2610.05855](https://arxiv.org/abs/2610.05855)，Sahoo 等，署名 IIT Mandi）用 **高层 SAC 导航策略 + 低层 SAC 步态策略** 在 PyBullet 中联合训练一台 8 个腿关节主动、无髋/踝 roll 的欠驱动双足：高层按局部射线与动态障碍状态发布平面速度指令，低层负责把指令变成稳定的关节目标；100 次随机试验中静态 98.0%、动态 88.0% 到达目标。
+
+## 一句话定义
+
+作者将欠驱动双足的导航决策与底层运动分开；表 II 的对照只比较导航智能，不等同于全身控制系统直接对比。
 
 ## 英文缩写速查
 
@@ -152,3 +158,12 @@ sequenceDiagram
 - [论文 HTML 全文](https://arxiv.org/html/2610.05855v1)
 - [项目页](https://jaggu2606.github.io/biped-hrl-locomotion)
 - [Soft Actor-Critic（Haarnoja 等，arXiv:1801.01290）](https://arxiv.org/abs/1801.01290)
+
+
+## 一手证据核对：表 II 与分层导航验证
+
+作者将欠驱动双足的导航决策与底层运动分开；表 II 的对照只比较导航智能，不等同于全身控制系统直接对比。
+
+障碍检测、可行步态与实际无撞不是同一指标；模拟环境的结果不构成安全保证。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-340.md)。

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, legged, quadruped, climbing, simulation, matlab, open-source, gait-planning, stability-margin, tohoku]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2610.09315"
 project_id: climblab
 code: https://github.com/Space-Robotics-Laboratory/ClimbLab
@@ -11,7 +11,10 @@ related:
   - ../tasks/locomotion.md
   - ../concepts/whole-body-control.md
   - ./paper-ladderman-humanoid-perceptive-ladder-climbing.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-185.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-185.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
   - ../../sources/papers/climblab_arxiv_2610_09315.md
   - ../../sources/repos/climblab.md
@@ -137,6 +140,12 @@ sequenceDiagram
 | Isaac/MuJoCo 类仿真器 | 强项在并行 RL；ClimbLab 强项在夹持接触与稳定裕度可视化 |
 | 本周同周报其他论文 | 见汇总页 |
 
+### 原文核对：证据与适用边界
+
+§3 各小节把悬挂静力场景、腿式攀爬步态、落脚选择分成三个示例；Table 1 只总结示例二的统计量。
+
+MATLAB 例程可说明模拟接口和假设，不证明实际机器人可接触面或安全裕度。
+
 ## 关联页面
 
 - [逆动力学控制](../methods/inverse-dynamics-control.md) — 从浮动基座动力学和接触力角度阅读攀爬仿真与稳定性指标。
@@ -146,6 +155,8 @@ sequenceDiagram
 - [LadderMan](./paper-ladderman-humanoid-perceptive-ladder-climbing.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-185.md)
 
 - [climblab_arxiv_2610_09315.md](../../sources/papers/climblab_arxiv_2610_09315.md) — 论文摘录
 - [climblab.md](../../sources/repos/climblab.md) — 仓库核查

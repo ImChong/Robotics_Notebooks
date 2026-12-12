@@ -6,7 +6,7 @@ tags:
   - control
   - planning
 status: complete
-updated: 2026-10-28
+updated: 2026-12-12
 arxiv: "2610.34839"
 project: https://objective-mismatch-hri.github.io/supplementary/
 related:
@@ -14,7 +14,10 @@ related:
   - ../concepts/impedance-control.md
   - ../concepts/llm-robotics-control-interfaces.md
   - ../overview/embodied-station-2026-10-28-59-papers-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-156.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-156.md
   - ../../sources/papers/behavioural_quality_vs_learning_utility_arxiv_2610_34839.md
   - ../../sources/sites/behavioural-quality-vs-learning-utility.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
@@ -91,6 +94,20 @@ flowchart TD
 2. 核心机制：在驾驶与物体交接中，把人类行为生成质量与下游强化学习收益分别评测。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+用相同策略学习预算做模型对照，分别保存行为拟合误差和下游策略指标。
+
+## 局限与风险
+
+排序差异来自文中具体任务与建模条件，不能外推成保真度对一切机器人训练都无价值。
+
+### 原文核对：证据与适用边界
+
+Table II 对行为模型作拟合比较，而 Table V 与补充参数表记录后续策略学习的条件，行为逼真和训练效用不是同一因变量。
+
+排序差异来自文中具体任务与建模条件，不能外推成保真度对一切机器人训练都无价值。
+
 ## 关联页面
 
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，理解策略训练的优化目标。
@@ -100,6 +117,8 @@ flowchart TD
 - [embodied-station-2026-10-28-59-papers-technology-map](../overview/embodied-station-2026-10-28-59-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-156.md)
 
 - [behavioural_quality_vs_learning_utility_arxiv_2610_34839.md](../../sources/papers/behavioural_quality_vs_learning_utility_arxiv_2610_34839.md)
 - [wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md](../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md)

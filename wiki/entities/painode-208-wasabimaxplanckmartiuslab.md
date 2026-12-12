@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, paper]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
 code: https://github.com/martius-lab/wasabi
 summary: "Versatile skill learning for quadrupeds via unsupervised motion-prior discovery from unlabeled reference data."
 related:
@@ -11,10 +11,12 @@ related:
   - ../tasks/locomotion.md
   - ../concepts/sim2real.md
 sources:
+  - ../../sources/repos/last500-20261212-0084-painode-208-wasabimaxplanckmartiuslab.md
   - ../../sources/repos/pai_awesome_paper_208_wasabi-max-planck-martius-lab.md
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/repos/last500-20261212-0084-painode-208-wasabimaxplanckmartiuslab.md
 ---
 
 # WASABI (Max Planck / Martius Lab)
@@ -102,6 +104,10 @@ flowchart LR
     ENT -.->|"核对官方仓库"| REPO["GitHub (martius-lab/wasabi)"]
 ```
 
+## 工程实践：复核边界
+
+本次只核对公开仓说明与训练入口，不宣称复现成功率。
+
 ## 关联页面
 
 - [awesome-physical-ai（natnew）](../entities/awesome-physical-ai-natnew.md)
@@ -113,6 +119,8 @@ flowchart LR
 - [机器人策略学习](../methods/robot-policy-learning.md)：了解技能学习与评估。
 
 ## 参考来源
+
+- [一手原文核对](../../sources/repos/last500-20261212-0084-painode-208-wasabimaxplanckmartiuslab.md)：官方说明用粗粒度、部分演示建立 Wasserstein 风格判别训练，使 Solo 学习敏捷技能；不代表直接把示范当机器人关节命令。
 
 - [`sources/repos/pai_awesome_paper_208_wasabi-max-planck-martius-lab.md`](../../sources/repos/pai_awesome_paper_208_wasabi-max-planck-martius-lab.md) — 本条目策展摘录
 - [`sources/repos/awesome-physical-ai-union-catalog.md`](../../sources/repos/awesome-physical-ai-union-catalog.md) — 双清单并集目录

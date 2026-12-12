@@ -4,18 +4,24 @@ project_id: liber-0
 project: https://www.liberai.com/blog/liber0/
 tags: [robot-learning, world-action-model, manipulation, human-data, embodiment]
 status: complete
-updated: 2026-11-06
+updated: 2026-12-12
 related:
   - ../methods/vla.md
   - ./paper-gpt-6-astra-embodied-policy.md
 sources:
+  - ../../sources/sites/last500-20261212-0063-liber-0.md
   - ../../sources/sites/liber-0.md
 summary: "Liber-0 以人类视频、手套动作监督及本体条件训练世界动作模型，探索人类经验向机器人操作迁移。"
+original: ../../sources/sites/last500-20261212-0063-liber-0.md
 ---
 
 # Liber-0：从人类经验学习机器人操作
 
 LiberAI 的 Liber-0 是联合预测未来视觉帧和动作的世界动作模型，利用人类视频、测量的手部动作和跨本体数据学习机器人操作。
+
+## 一句话定义
+
+Liber-0 将第一人称人类视频、带动作测量的手套记录和视觉—语言条件用于机器人操作预训练。
 
 ## 英文缩写速查
 
@@ -25,6 +31,10 @@ LiberAI 的 Liber-0 是联合预测未来视觉帧和动作的世界动作模型
 | PnP | Pick and Place | 抓取并放置任务 |
 | VQA | Visual Question Answering | 视觉问答语义协同训练 |
 | MoT | Mixture of Transformers | 按模态组织的 Transformer 专家 |
+
+## 为什么重要
+
+作者报告把 60 个任务取样后做 600 次评测，总成功 36.0%；这里的零样本指未针对评测任务采集机器人示范，而非从未使用人类或任何机器人数据。
 
 ## 流程总览
 
@@ -58,6 +68,14 @@ flowchart TB
 
 暂不适用：本次核对的官方博客未提供可运行实现入口，无法依据源码绘制。
 
+## 工程实践：复核边界
+
+拟合规模效应按指定 PnP/Non-PnP 数据组，不能把 220 万小时视为逐时标注的手部真实动作。
+
+## 局限与风险
+
+拟合规模效应按指定 PnP/Non-PnP 数据组，不能把 220 万小时视为逐时标注的手部真实动作。
+
 ## 关联页面
 
 - [机器人操作](../tasks/manipulation.md) — 延伸阅读，对照机器人操作任务。
@@ -66,4 +84,10 @@ flowchart TB
 
 ## 参考来源
 
+- [一手原文核对](../../sources/sites/last500-20261212-0063-liber-0.md)：作者报告把 60 个任务取样后做 600 次评测，总成功 36.0%；这里的零样本指未针对评测任务采集机器人示范，而非从未使用人类或任何机器人数据。
+
 - [Liber-0 官方博客归档](../../sources/sites/liber-0.md)
+
+## 推荐继续阅读
+
+- [来源原文](https://www.liberai.com/blog/liber0/)

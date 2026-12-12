@@ -20,6 +20,8 @@ sources:
   - ../../sources/sites/interventional-memory-evaluation-vla.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
 summary: "Interventional Memory Evaluation VLA（arXiv:2610.23372）：IMEP在检索接口替换事实、保留事实或施加微小数值扰动，分开判断决策与执行；ChainBench补充历史依赖任务，强调用事实特异性证据验证记忆作用。"
+original:
+  - ../../sources/papers/last500-20261212-rank-362.md
 ---
 
 # Interventional Memory Evaluation VLA（arXiv:2610.23372）
@@ -35,6 +37,14 @@ summary: "Interventional Memory Evaluation VLA（arXiv:2610.23372）：IMEP在�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | Interventional Memory Evaluation VLA | Beyond Success Rate: Interventional Evaluation of Memory in Vision–Language–Action Systems | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+干预定义比同一模型总体成功率更重要；别把相关性当作记忆真实作用。
+
+## 局限与风险
+
+干预定义比同一模型总体成功率更重要；别把相关性当作记忆真实作用。
 
 ## 为什么重要
 
@@ -111,3 +121,12 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.23372)
 - [项目页](https://anonymous.4open.science/r/IMEP-ChainBench-DC83/)
+
+
+## 一手证据核对：表 1–3 与记忆干预
+
+原文用开关记忆和受控状态干预区分可检测性、因果贡献及任务收益；Shell Game 遮蔽实验的变化只属该条件。
+
+干预定义比同一模型总体成功率更重要；别把相关性当作记忆真实作用。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-362.md)。

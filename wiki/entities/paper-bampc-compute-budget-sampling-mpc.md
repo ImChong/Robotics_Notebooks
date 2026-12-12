@@ -8,7 +8,7 @@ tags:
   - contact-rich
   - compute-budget
 status: complete
-updated: 2026-10-14
+updated: 2026-12-12
 arxiv: "2610.14064"
 project: https://bampc-framework.github.io/
 code: https://github.com/bampc-framework/bampc-code
@@ -18,7 +18,10 @@ related:
   - ../concepts/contact-rich-manipulation.md
   - ../concepts/sim2real.md
   - ../overview/embodied-station-2026-10-14-41-papers-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-154.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-154.md
   - ../../sources/papers/bampc_compute_budget_sampling_mpc_arxiv_2610_14064.md
   - ../../sources/repos/bampc_compute_budget_sampling_mpc.md
   - ../../sources/sites/bampc-compute-budget-sampling-mpc.md
@@ -95,6 +98,20 @@ sequenceDiagram
 2. 核心机制：统一框架切换预算分配；接触操作真机实验。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+同时登记有限窗口内的模型误差、候选评估耗时和是否满足控制周期。
+
+## 局限与风险
+
+4.8 倍不代表任意接触任务、GPU 或整体传感到执行延迟的缩短倍数。
+
+### 原文核对：证据与适用边界
+
+§IV 的同设定时间比较报告 Hydrax 164.2 ms，而 BAMPC 对照约为其 1/4.8；这是作者具体实现与硬件的求解时间。
+
+4.8 倍不代表任意接触任务、GPU 或整体传感到执行延迟的缩短倍数。
+
 ## 关联页面
 
 - [model-predictive-control](../methods/model-predictive-control.md)
@@ -104,6 +121,8 @@ sequenceDiagram
 - [embodied-station-2026-10-14-41-papers-technology-map](../overview/embodied-station-2026-10-14-41-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-154.md)
 
 - [bampc_compute_budget_sampling_mpc_arxiv_2610_14064.md](../../sources/papers/bampc_compute_budget_sampling_mpc_arxiv_2610_14064.md)
 - [wechat_embodied_station_41_papers_streamingwam_2026-10-14.md](../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md)

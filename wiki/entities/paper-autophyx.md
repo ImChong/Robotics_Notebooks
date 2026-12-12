@@ -4,14 +4,17 @@ tags:
   - paper
   - robotics
 status: complete
-updated: 2026-10-28
+updated: 2026-12-12
 project_id: autophyx
 arxiv: "2610.29517"
 project: https://hb-pencil-zero.github.io/AutoPhyX/
 related:
   - ../methods/crisp-real2sim.md
   - ../comparisons/sim2real-vs-real2sim-fine-tuning.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-150.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-150.md
   - ../../sources/papers/autophyx_arxiv_2610_29517.md
   - ../../sources/sites/autophyx-project.md
 summary: "以三维资产和文本为条件预测空间变化的杨氏模量、泊松比与密度体素场，供物理仿真使用。"
@@ -19,7 +22,21 @@ summary: "以三维资产和文本为条件预测空间变化的杨氏模量、�
 
 # AutoPhyX: Automatic Text-Condition Physics Property Generation
 
+## 一句话定义
+
 以三维资产和文本为条件预测空间变化的杨氏模量、泊松比与密度体素场，供物理仿真使用。
+
+## 英文缩写速查
+
+| 缩写 | 英文全称 | 简要说明 |
+|------|----------|----------|
+| FEM | Finite Element Method | 有限元仿真
+| MPM | Material Point Method | 材料点法
+| VLM | Vision-Language Model | 数据构造中的语义推理 |
+
+## 为什么重要
+
+比较文本条件到可仿真资产的流程时，几何可视化与物性参数分别验收。
 
 ## 流程总览
 
@@ -44,14 +61,6 @@ flowchart TD
 ```
 
 图依据：论文 §3.1–3.3 / Fig. 2、Fig. 3。
-
-## 英文缩写速查
-
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| FEM | Finite Element Method | 有限元仿真
-| MPM | Material Point Method | 材料点法
-| VLM | Vision-Language Model | 数据构造中的语义推理 |
 
 ## 核心信息
 
@@ -90,12 +99,20 @@ flowchart TD
 
 项目页本次无法访问，未能核实代码、权重或数据的实际开放状态；论文中 Text2PhyX 含 1700 个资产及每个 8 组标注。参数预测不等于实物测量，应用前需校准。
 
+### 原文核对：证据与适用边界
+
+Table 1 针对 Text2PhyX 记录渲染及物理属性估计，Table 2 单列 ABO 条件；两表不是同一批对象。
+
+生成属性不是实测材料参数；补充部分的多采样策略也不能保证任意单次生成的动力学正确。
+
 ## 关联页面
 
 - [相关方法](../methods/crisp-real2sim.md)
 - [相关概念](../comparisons/sim2real-vs-real2sim-fine-tuning.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-150.md)
 
 - [论文归档](../../sources/papers/autophyx_arxiv_2610_29517.md)
 - [项目页归档](../../sources/sites/autophyx-project.md)

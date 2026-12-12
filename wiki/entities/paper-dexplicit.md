@@ -6,7 +6,7 @@ tags:
   - world-model
   - representation
 status: complete
-updated: 2026-10-29
+updated: 2026-12-12
 arxiv: "2610.30781"
 project: https://dexplicit.github.io
 code: https://github.com/Abecid/DeXplicit
@@ -15,7 +15,10 @@ related:
   - ../methods/generative-world-models.md
   - ../methods/vla.md
   - ../overview/embodied-station-2026-10-29-58-papers-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-224.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-224.md
   - ../../sources/papers/dexplicit_arxiv_2610_30781.md
   - ../../sources/repos/dexplicit.md
   - ../../sources/sites/dexplicit.md
@@ -108,6 +111,20 @@ sequenceDiagram
 2. 核心机制：DeXplicit先预测物体运动和形变，再以几何结果引导视频合成；多数据集对照支持这种拆分，生成加速来自特定配置比较，不宜当成统一硬件上的通用倍数。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+物理状态预测和视觉输出分别采集实际误差，统一输入和像素输出尺寸。
+
+## 局限与风险
+
+米制预测或视觉拟合不保证长期接触、力学与真实控制验证。
+
+### 原文核对：证据与适用边界
+
+Table 1 要求对照共享初始米制场景点与三维手关节轨迹，Table 2 则评估图像生成、手对齐和时延。
+
+米制预测或视觉拟合不保证长期接触、力学与真实控制验证。
+
 ## 关联页面
 
 - [world-action-models](../concepts/world-action-models.md)
@@ -116,6 +133,8 @@ sequenceDiagram
 - [embodied-station-2026-10-29-58-papers-technology-map](../overview/embodied-station-2026-10-29-58-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-224.md)
 
 - [dexplicit_arxiv_2610_30781.md](../../sources/papers/dexplicit_arxiv_2610_30781.md)
 - [wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md](../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md)

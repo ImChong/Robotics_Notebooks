@@ -2,13 +2,15 @@
 type: entity
 tags: [paper, humanoid, locomotion]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 arxiv: "2610.01260"
 related:
   - ../tasks/locomotion.md
   - ../tasks/loco-manipulation.md
   - ../overview/frontier-humanoid-quadruped-2026-09-28-10-02.md
+original: ../../sources/papers/last500-20261212-499.md
 sources:
+  - ../../sources/papers/last500-20261212-499.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
 summary: "把语义化目标偏好作为策略输入，使单一策略在运行时连续调整跟踪、稳定和能耗目标"
 ---
@@ -60,6 +62,12 @@ flowchart LR
 
 **源码运行时序图不适用。** 本次综述 PDF 未附该论文的官方项目页或代码仓库链接，当前无法核验可运行训练/推理入口；这不等于判定其未开源。
 
+## 原文边界核对
+
+表 III 的 Unitree Go2 每条件 5 次；Replay-round 的效率偏好是 102.3 J/m，均衡为 124.6 J/m，但位置平均绝对误差从 0.534 m 到 0.624 m。
+
+改变偏好是多目标权衡，不保证某偏好在每种速度或路线都最优。
+
 ## 工程实践
 
 | 环节 | 复现时需要核对 |
@@ -100,6 +108,8 @@ flowchart LR
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-499.md)
+
 - [【9.28–10.2 前沿论文动态】人形/四足49篇 综述条目](../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md)
 - [arXiv:2610.01260](https://arxiv.org/abs/2610.01260)
 
@@ -107,3 +117,8 @@ flowchart LR
 
 - [arXiv 原文](https://arxiv.org/abs/2610.01260)
 - [Locomotion任务页](../tasks/locomotion.md)
+
+
+## 核心原理
+
+表 III 的 Unitree Go2 每条件 5 次；Replay-round 的效率偏好是 102.3 J/m，均衡为 124.6 J/m，但位置平均绝对误差从 0.534 m 到 0.624 m。

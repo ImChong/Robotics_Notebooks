@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, paper]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
 summary: "Foundation world model that generates interactive, controllable 3D environments. <!-- tags: paper, framework -->"
 related:
   - ../entities/awesome-physical-ai-natnew.md
@@ -10,10 +10,12 @@ related:
   - ../methods/generative-world-models.md
   - ../methods/vla.md
 sources:
+  - ../../sources/sites/last500-20261212-0087-painode-374-genie2deepmind.md
   - ../../sources/repos/pai_awesome_paper_374_genie-2-deepmind.md
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/sites/last500-20261212-0087-painode-374-genie2deepmind.md
 ---
 
 # Genie 2 (DeepMind)
@@ -98,6 +100,10 @@ flowchart LR
 - 同名 GitHub 仓（natnew vs aichr）条目链接可能不同；以本页主链接与技术地图为准。
 - 清单中的实验室 / 硬件 / 人物条目偶发链到错误 org，复现或引用前先打开官方页核对。
 
+## 工程实践：复核边界
+
+这是实时可交互演示与未来训练方向，不能把虚拟环境视觉可信度当作真实物理准确度。
+
 ## 关联页面
 
 - [awesome-physical-ai（natnew）](../entities/awesome-physical-ai-natnew.md)
@@ -108,6 +114,8 @@ flowchart LR
 - [Video Generation and Editing Workflow · 视频生成与编辑流程](../methods/video-generation-workflow.md)：Genie 2 基于动作条件的时序生成模型实时合成交互式三维世界画面，与可控视频生成流程高度相关。
 
 ## 参考来源
+
+- [一手原文核对](../../sources/sites/last500-20261212-0087-painode-374-genie2deepmind.md)：官方报告自回归潜空间扩散按帧使用控制输入和历史 latent；部分样例能保持较长一致性，但所示交互持续时间和对象是发布选例。
 
 - [`sources/repos/pai_awesome_paper_374_genie-2-deepmind.md`](../../sources/repos/pai_awesome_paper_374_genie-2-deepmind.md) — 本条目策展摘录
 - [`sources/repos/awesome-physical-ai-union-catalog.md`](../../sources/repos/awesome-physical-ai-union-catalog.md) — 双清单并集目录

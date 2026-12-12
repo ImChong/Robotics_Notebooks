@@ -2,13 +2,16 @@
 type: entity
 tags: [paper, humanoid, locomotion, nvidia]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 arxiv: "2610.03395"
 related:
   - ../tasks/locomotion.md
   - ../tasks/loco-manipulation.md
   - ../overview/frontier-humanoid-quadruped-2026-09-28-10-02.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-161.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-161.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
 summary: "分别从目标向外扩展起始状态、从初始分布向外扩展目标，两端同时生长并训练同一目标条 件策略"
 ---
@@ -92,6 +95,12 @@ flowchart LR
 | 方法主线 | 分别从目标向外扩展起始状态、从初始分布向外扩展目标，两端同时生长并训练同一目标条 件策略 | 直接策略、模型/规划或学习式控制基线 |
 | 证据边界 | 综述提要；以原文评测表和消融为准 | 相同机器人、相同场景、相同成功标准 |
 
+### 原文核对：证据与适用边界
+
+Table 1 的样本效率比较定义为五种子平均成功率达到 75% 所需迭代数；未到阈值的配置标为无穷。
+
+达到固定阈值的迭代数不是同等墙钟时间，不能替代不同平台上的实时部署验证。
+
 ## 关联页面
 
 - [【9.28–10.2 前沿论文动态】人形/四足49篇](../overview/frontier-humanoid-quadruped-2026-09-28-10-02.md)
@@ -99,6 +108,8 @@ flowchart LR
 - [Loco-manipulation](../tasks/loco-manipulation.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-161.md)
 
 - [【9.28–10.2 前沿论文动态】人形/四足49篇 综述条目](../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md)
 - [arXiv:2610.03395](https://arxiv.org/abs/2610.03395)

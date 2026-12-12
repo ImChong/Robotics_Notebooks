@@ -2,7 +2,7 @@
 type: entity
 tags: [onnx, perception, deployment, edge-inference, classification, pinto0309, computer-vision]
 status: complete
-updated: 2026-09-29
+updated: 2026-12-12
 code: https://github.com/PINTO0309/OCEC
 related:
   - ./onnx.md
@@ -11,9 +11,11 @@ related:
   - ../comparisons/onnxruntime-vs-mnn-vs-tensorrt.md
   - ../tasks/teleoperation.md
 sources:
+  - ../../sources/repos/last500-20261212-0076-ocec.md
   - ../../sources/repos/ocec.md
   - ../../sources/datasets/closed-open-eyes.md
 summary: "OCEC 是 PINTO0309 的开/闭眼微分类器：24×40 输入、六档 ONNX（F1≈0.99、CPU 0.16–0.8 ms）、WholeBody34 眼框裁剪训练管线；demo 级联人体检测 ONNX 做实时 blink/wink 估计，适合边缘人机状态通道。"
+original: ../../sources/repos/last500-20261212-0076-ocec.md
 ---
 
 # OCEC（Open Closed Eyes Classification）
@@ -127,6 +129,8 @@ sequenceDiagram
 - [机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md)
 
 ## 参考来源
+
+- [一手原文核对](../../sources/repos/last500-20261212-0076-ocec.md)：项目的网络输入是局部眼睛裁图，闭眼/睁眼标签不是从全景跟踪人，更不等于疲劳、注意力或身份推断。
 
 - [OCEC 仓库归档](../../sources/repos/ocec.md)
 - [closed-open-eyes 数据集归档](../../sources/datasets/closed-open-eyes.md)

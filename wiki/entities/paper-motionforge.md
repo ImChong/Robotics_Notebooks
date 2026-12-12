@@ -2,20 +2,26 @@
 type: entity
 tags: [paper, robotics, robot-learning]
 status: complete
-updated: 2026-10-07
+updated: 2026-12-12
 project_id: motionforge
 arxiv: "2609.25689"
 related:
   - ../overview/humanoid-motion-intelligence-day6-engineering-deployment.md
   - ../concepts/sim2real.md
 sources:
+  - ../../sources/papers/health-next500-417-motionforge.md
   - ../../sources/blogs/humanoid_motion_intelligence_day6_engineering_deployment_2026_10_07.md
 summary: "MotionForge生成动态物体长程操作任务，改变速度、物体、背景和光照以测域偏移。"
+original: ../../sources/papers/health-next500-417-motionforge.md
 ---
 
 # MotionForge: A Data Generation Pipeline and Large-Scale Benchmark for Long-Horizon Manipulation of Dynamic Objects with Domain Shifts
 
 MotionForge生成动态物体长程操作任务，改变速度、物体、背景和光照以测域偏移。
+
+## 一句话定义
+
+表 I 对比动态操作基准覆盖的场景族，表 II 对四个场景族及长短时域分别报告仿真任务成功率与推理时延。
 
 ## 英文缩写速查
 
@@ -78,6 +84,12 @@ flowchart TD
 
 它把推理延迟纳入动态任务评估；低成功率反映任务仍具挑战。 当前导读以用户提供的文章和预印本题录为索引；详细配置与结果应核对论文全文。
 
+## 一手资料复核
+
+表 I 对比动态操作基准覆盖的场景族，表 II 对四个场景族及长短时域分别报告仿真任务成功率与推理时延。
+
+单个设定之下模型规模不能保证成功率提高；动态场景仿真不是物理装置全天候表现。
+
 ## 关联页面
 
 - [Day 6 导读](../overview/humanoid-motion-intelligence-day6-engineering-deployment.md)
@@ -87,6 +99,8 @@ flowchart TD
 - [模仿学习](../methods/imitation-learning.md)：对照示范数据与策略学习。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-417-motionforge.md)
 
 - [Day 6 原文归档](../../sources/blogs/humanoid_motion_intelligence_day6_engineering_deployment_2026_10_07.md)
 - [arXiv:2609.25689](https://arxiv.org/abs/2609.25689)

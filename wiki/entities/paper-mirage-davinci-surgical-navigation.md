@@ -1,9 +1,8 @@
 ---
-
 type: entity
 tags: [paper, surgical-robotics, da-vinci, navigation, augmented-reality, stereo-vision, ultrasound, preclinical, dartmouth]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2610.12780"
 project_id: mirage-surgical-navigation
 project: https://sites.google.com/dartmouth.edu/halter-lab/resources/mirage
@@ -13,10 +12,12 @@ related:
   - ./paper-humanoid-surgeon-in-vivo-laparoscopy.md
   - ./paper-sa-2510-16240-cosmos-surg-dvrk-world-foundation-model-based-au.md
 sources:
+  - ../../sources/papers/health-next500-409-mirage-davinci-surgical-navigation.md
   - ../../sources/blogs/wechat_embodied_station_34_papers_spatial_grounding_2026-10-12.md
   - ../../sources/papers/mirage_arxiv_2610_12780.md
   - ../../sources/sites/mirage-halter-lab.md
 summary: "MIRAGE（arXiv:2610.12780，Dartmouth）：把双目重建、AR 叠加、光学/电磁导航与术中超声集成进达芬奇 TilePro 控制台；S/Si/Xi/SP 模体上物理误差 0.1/0.3/0.6 mm（100/300/500 mm），配准 RMSE 0.9–1.2 mm，仅临床前验证，实现不公开。"
+original: ../../sources/papers/health-next500-409-mirage-davinci-surgical-navigation.md
 ---
 
 # MIRAGE：达芬奇控制台里的统一手术导航与可视化框架
@@ -122,6 +123,12 @@ flowchart LR
 | [Cosmos-Surg-dVRK](./paper-sa-2510-16240-cosmos-surg-dvrk-world-foundation-model-based-au.md) | 世界模型生成式仿真；MIRAGE 是真实多模态感知融合 |
 | [人形外科医生活体腹腔镜](./paper-humanoid-surgeon-in-vivo-laparoscopy.md) | 自主操作方向；MIRAGE 是人在回路的辅助可视化 |
 
+## 一手资料复核
+
+表 1 是文档功能覆盖对照，不是实测性能排名；跨 da Vinci S、Si、Xi、SP 的验证属于仿体实验。
+
+§6 无临床效益或实际手术安全认证，测得的像素和定位误差不能作临床操作依据。
+
 ## 关联页面
 
 - [34 篇具身论文空间落地技术地图](../overview/embodied-station-34-papers-spatial-grounding-technology-map.md)
@@ -132,6 +139,8 @@ flowchart LR
 - [Robot Sensor Interface and Integration · 机器人传感器接口与集成](../methods/robot-sensor-integration.md)：MIRAGE 通过单调时钟同步、位姿插值与 SE(3) 标定将双目内窥镜、光学/电磁追踪及术中超声集成到统一导航框架。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-409-mirage-davinci-surgical-navigation.md)
 
 - [微信盘点来源](../../sources/blogs/wechat_embodied_station_34_papers_spatial_grounding_2026-10-12.md)
 - [mirage_arxiv_2610_12780.md](../../sources/papers/mirage_arxiv_2610_12780.md)

@@ -18,6 +18,8 @@ sources:
   - ../../sources/sites/i2o2i-nav-project.md
   - ../../sources/repos/i2o2i-nav.md
 summary: "I2O2I-Nav（arXiv:2610.18307）：20 个真实复合场景、1374 个回合的室内-室外-室内长程导航基准，各阶段从上一阶段真实终点接续；MODULAR-Agent 用完成验证、阶段交接与有界恢复串联冻结导航策略，全任务成功率 1.15% 升至 4.02%；仓库目前仅含论文与文档，代码与数据待发布。"
+original:
+  - ../../sources/papers/last500-20261212-rank-349.md
 ---
 
 # I2O2I-Nav：把导航拆成阶段再接起来的长程基准
@@ -25,6 +27,10 @@ summary: "I2O2I-Nav（arXiv:2610.18307）：20 个真实复合场景、1374 个�
 **I2O2I-Nav 是一个"室内出门 → 室外行进 → 进入另一栋楼 → 找物体"的长程导航基准，每一阶段都从上一阶段实际到达的位置开始；配套的 MODULAR-Agent 用 VLM 协调冻结的导航策略，靠完成验证、阶段交接和有界恢复来串联。**
 
 论文 *I2O2I-Nav: A Benchmark with a Modular Agent for Long-Horizon Indoor-to-Outdoor-to-Indoor Navigation*（[arXiv:2610.18307](https://arxiv.org/abs/2610.18307)，[项目页](https://i2o2i-nav.github.io/)，[仓库](https://github.com/i2o2i-nav/i2o2i_nav)）。
+
+## 一句话定义
+
+基准依四类导航原语分别测试、两段跨域组合、完整室内–室外–室内四阶段；表 1 专门区分有楼层资产与任务要求实际跨层。
 
 ## 英文缩写速查
 
@@ -148,3 +154,12 @@ flowchart LR
 
 - [I2O2I-Nav 项目页](https://i2o2i-nav.github.io/)
 - [论文 HTML](https://arxiv.org/html/2610.18307)
+
+
+## 一手证据核对：arXiv v1 §§3–5、表 1 与分阶段导航
+
+基准依四类导航原语分别测试、两段跨域组合、完整室内–室外–室内四阶段；表 1 专门区分有楼层资产与任务要求实际跨层。
+
+单技能成功不能推出完整序列成功；模拟路线以及机器人动力学验证不同于真实部署。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-349.md)。

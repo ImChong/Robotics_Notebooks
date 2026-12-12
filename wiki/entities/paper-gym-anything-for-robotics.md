@@ -22,6 +22,8 @@ sources:
   - ../../sources/sites/gym-anything-for-robotics.md
   - ../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md
 summary: "Gym-Anything for Robotics（arXiv:2610.40565）：编码智能体按美国 GDP 加权选取物理工作场景，经创建与审计循环生成 25 个仿真与 200 个 RL 环境（RoboWorld）；前沿模型在测试集上成功率为 0，特权仿真状态可显著提升学习效率。"
+original:
+  - ../../sources/papers/last500-20261212-rank-329.md
 ---
 
 # Gym-Anything for Robotics（arXiv:2610.40565）
@@ -190,3 +192,12 @@ Table 2 将 RoboWorld 与 Meta-World、RLBench、LIBERO、ManiSkill2、SoftGym�
 - [arXiv PDF](https://arxiv.org/pdf/2610.40565)
 - [项目页](https://gym-anything.github.io/robotics/)
 - [官方代码仓库](https://github.com/gym-anything/robotics)
+
+
+## 一手证据核对：表 1–3 与仿真智能体评测
+
+论文比较 RoboWorld 任务与既有模拟器，表 3 把成功率按机器人自由度分层。
+
+生成的物理模拟任务能验证代码执行时的实验行为，不能用来证明真实装置达到同一性能。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-329.md)。

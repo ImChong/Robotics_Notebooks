@@ -2,15 +2,17 @@
 type: entity
 tags: [paper, humanoid, locomotion]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 arxiv: "2610.02728"
 related:
   - ../tasks/locomotion.md
   - ../tasks/loco-manipulation.md
   - ../overview/frontier-humanoid-quadruped-2026-09-28-10-02.md
 sources:
+  - ../../sources/papers/last500-20261212-0118-paper-around-the-world.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
 summary: "采用连续关节环面参考和重力条件变换，以单个小型策略统一完成正立行走、倒立行走和落 地恢复。"
+original: ../../sources/papers/last500-20261212-0118-paper-around-the-world.md
 ---
 
 # 环行世界：270克连续旋转四足机器人的统一学习式运动
@@ -99,6 +101,8 @@ flowchart LR
 - [Loco-manipulation](../tasks/loco-manipulation.md)
 
 ## 参考来源
+
+- [一手原文核对](../../sources/papers/last500-20261212-0118-paper-around-the-world.md)：表 III 在各类落下扰动报告 24/30 次成功；图 6 每个形状×表面格只有 3 次，不能据此保证任意脚型或新材质通用。
 
 - [【9.28–10.2 前沿论文动态】人形/四足49篇 综述条目](../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md)
 - [arXiv:2610.02728](https://arxiv.org/abs/2610.02728)

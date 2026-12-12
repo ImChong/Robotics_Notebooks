@@ -15,6 +15,8 @@ sources:
   - ../../sources/papers/humanoid-dodgeball-dynamic-obstacle-avoidance_arxiv_2610_40003.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md
 summary: "Humanoid Dodgeball：人形躲避球：快速动态障碍规避动作学习（arXiv:2610.40003）：使用威胁感知奖励训练反应式 RL 策略，并用多个方向特定的对抗动作先验约束闪避动作；在 EngineAI PM01 上验证跨速度、跨发射距离的前跨和后跳闪避。"
+original:
+  - ../../sources/papers/last500-20261212-rank-345.md
 ---
 
 # Humanoid Dodgeball：人形躲避球：快速动态障碍规避动作学习
@@ -31,6 +33,14 @@ summary: "Humanoid Dodgeball：人形躲避球：快速动态障碍规避动作�
 |------|----------|----------|
 | RL | Reinforcement Learning | 强化学习 |
 | WBC | Whole-Body Control | 全身控制 |
+
+## 工程实践
+
+这不是训练攻击或打击的研究证据；示范条件下的避让成功不等同任意真人环境安全。
+
+## 局限与风险
+
+这不是训练攻击或打击的研究证据；示范条件下的避让成功不等同任意真人环境安全。
 
 ## 为什么重要
 
@@ -112,3 +122,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.40003)
+
+
+## 一手证据核对：表 I–III 与被动避障评测
+
+论文研究来物情况下的避障动作，表按发送来物数量衡量避障成功率，同时考虑是否保持稳定。
+
+这不是训练攻击或打击的研究证据；示范条件下的避让成功不等同任意真人环境安全。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-345.md)。

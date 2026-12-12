@@ -2,15 +2,17 @@
 type: entity
 tags: [paper, humanoid, mpc, flying, utokyo]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 arxiv: "2609.07544"
 related:
   - ../concepts/whole-body-control.md
   - ../tasks/humanoid-locomotion.md
   - ./paper-golem-humanoid.md
 sources:
+  - ../../sources/papers/last500-20261212-0113-paper-anti-gravity-flying-humanoid-wbc-mpc.md
   - ../../sources/papers/anti_gravity_flying_humanoid_arxiv_2609_07544.md
 summary: "Anti-Gravity Flying Humanoid（arXiv:2609.07544）：thrust-rate as WBC-MPC input for continuous thrust at contact switch; smooth normal force lower bound; sim+real anti-gra；截至入库日未见官方代码。"
+original: ../../sources/papers/last500-20261212-0113-paper-anti-gravity-flying-humanoid-wbc-mpc.md
 ---
 
 # Anti-Gravity Flying Humanoid（arXiv:2609.07544）
@@ -101,6 +103,8 @@ flowchart LR
 - [./paper-golem-humanoid.md](./paper-golem-humanoid.md)
 
 ## 参考来源
+
+- [一手原文核对](../../sources/papers/last500-20261212-0113-paper-anti-gravity-flying-humanoid-wbc-mpc.md)：论文将接触可行性与身体姿态作为控制中的不同证据；已展示的接触序列受特定平台与环境约束，不能等同于一般室内飞行鲁棒。
 
 - [anti_gravity_flying_humanoid_arxiv_2609_07544.md](../../sources/papers/anti_gravity_flying_humanoid_arxiv_2609_07544.md)
 - [公众号周更策展](../../sources/blogs/wechat_shenlan_weekly_humanoid_quadruped_2026-09-14.md)

@@ -5,14 +5,17 @@ tags:
   - imitation-learning
   - manipulation
 status: complete
-updated: 2026-11-02
+updated: 2026-12-12
 arxiv: "2610.40430"
 project_id: demonstration-expansion-execution-design-fine-grained
 related:
   - ../overview/senlanke-weekly-2026-10-26-30-manipulation-technology-map.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-219.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-219.md
   - ../../sources/papers/demonstration-expansion-execution-design-fine-grained_arxiv_2610_40430.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
 summary: "通过示范扩展与执行设计改善精细机器人操作（arXiv:2610.40430）：提出 DEED，对同一物理轨迹生成不同语言指令、相机位置和光照条件下的训练示范。部署时结合逆运动学、任务专用夹爪映射和闭环动作块重规划，在 MetaFine 五项任务评测中取得 85.55% 的总体评"
@@ -92,6 +95,20 @@ flowchart TD
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 工程实践
+
+把示范扩展、策略微调和执行设置分层，必要时锁定策略后再扰动执行因子。
+
+## 局限与风险
+
+赛事配置和本地消融的任务与评测权重有别，不能将所有增益归为数据扩展。
+
+### 原文核对：证据与适用边界
+
+Table 2 是官方最终成绩，Table 3 是固定策略的本地执行消融，不能合并为一个归因。
+
+赛事配置和本地消融的任务与评测权重有别，不能将所有增益归为数据扩展。
+
 ## 关联页面
 
 - [senlanke-weekly-2026-10-26-30-manipulation-technology-map](../overview/senlanke-weekly-2026-10-26-30-manipulation-technology-map.md)
@@ -99,6 +116,8 @@ flowchart TD
 - [vla](../methods/vla.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-219.md)
 
 - [demonstration-expansion-execution-design-fine-grained_arxiv_2610_40430.md](../../sources/papers/demonstration-expansion-execution-design-fine-grained_arxiv_2610_40430.md)
 - [wechat_senlanke_weekly_manipulation_2026-10-26_30.md](../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md)

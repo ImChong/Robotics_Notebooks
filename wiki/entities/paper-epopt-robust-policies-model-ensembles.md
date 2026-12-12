@@ -17,6 +17,8 @@ sources:
   - ../../sources/papers/freedof_sim2real_44_catalog.md
   - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
 summary: "用模型集成中回报最差样本更新策略，把优化重点从期望移向尾部。"
+original:
+  - ../../sources/papers/last500-20261212-rank-258.md
 ---
 
 # EPOpt: learning robust neural network policies using model ensembles
@@ -34,6 +36,14 @@ summary: "用模型集成中回报最差样本更新策略，把优化重点从�
 | EPOpt | Epistemic Policy Optimization | 集成模型鲁棒策略优化 |
 | CVaR | Conditional Value at Risk | 条件风险价值 |
 | RL | Reinforcement Learning | 强化学习 |
+
+## 工程实践
+
+模型合集未覆盖的状态或硬件故障须另行验证；不要把试验范围内稳健解释成对所有误差不敏感。
+
+## 局限与风险
+
+模型合集未覆盖的状态或硬件故障须另行验证；不要把试验范围内稳健解释成对所有误差不敏感。
 
 ## 为什么重要
 
@@ -113,3 +123,12 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/1610.01283)
 - [44 篇 Sim2Real 技术地图](../overview/freedof-sim2real-44-papers-technology-map.md)
+
+
+## 一手证据核对：表 1、图 5 与训练/测试域
+
+训练模型集合覆盖不同质量与动力学，目标是提升性能较差样本上的鲁棒；图 5 具体改变若干环境物理参数。
+
+模型合集未覆盖的状态或硬件故障须另行验证；不要把试验范围内稳健解释成对所有误差不敏感。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-258.md)。

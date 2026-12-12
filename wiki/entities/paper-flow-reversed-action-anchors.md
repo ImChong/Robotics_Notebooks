@@ -19,6 +19,8 @@ sources:
   - ../../sources/sites/flow-reversed-action-anchors.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
 summary: "Flow-Reversed Action Anchors（arXiv:2610.22852）：AnchorQ把参考行为反向映射成潜动作锚点，再局部采样并按价值细化；仿真与真机比较固定交互预算，收益依赖参考动作覆盖和评论器判断准确度。"
+original:
+  - ../../sources/papers/last500-20261212-rank-288.md
 ---
 
 # Flow-Reversed Action Anchors（arXiv:2610.22852）
@@ -34,6 +36,14 @@ summary: "Flow-Reversed Action Anchors（arXiv:2610.22852）：AnchorQ把参考�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | Flow-Reversed Action Anchors | Sample-Efficient Reinforcement Learning for Policy Improvement via Flow-Reversed Action Anchors | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+结果需固定起点策略、在线更新量和任务预算；不能由低样本条件保证任意场景稳定。
+
+## 局限与风险
+
+结果需固定起点策略、在线更新量和任务预算；不能由低样本条件保证任意场景稳定。
 
 ## 为什么重要
 
@@ -111,3 +121,12 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.22852)
 - [项目页](https://anchorq-rl.com/)
+
+
+## 一手证据核对：表 1–2 与强化微调协议
+
+把流匹配策略的反向动作映射用作强化改进锚点；表 1 区分模拟任务表现，表 2 才按 250k 和 500k 环境步比较。
+
+结果需固定起点策略、在线更新量和任务预算；不能由低样本条件保证任意场景稳定。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-288.md)。

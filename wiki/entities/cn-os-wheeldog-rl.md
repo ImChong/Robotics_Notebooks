@@ -1,13 +1,16 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original:
+  - ../../sources/repos/rank500-20261212-577.md
 sources:
+  - ../../sources/repos/rank500-20261212-577.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/wheeldog_rl.md
 summary: "仙工智能 开源项目 wheelDog_RL（运动RL/技能训练）：仙工智能公开的第一阶段轮足机器人强化学习项目，为其轮足平台提供训练环境与策略实验入口。…"
@@ -38,6 +41,8 @@ institutions:
 
 ## 核心原理
 
+README 记录由 Isaac Lab 模板派生的外部项目组织；现有时序把 Python 训练入口与 wheelDog_RL 任务注册关联起来。
+
 | 字段 | 内容 |
 |------|------|
 | 机构 | 仙工智能 |
@@ -51,6 +56,8 @@ institutions:
 3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
 
 ## 局限与风险
+
+模板启动不证明该轮足策略已验证真机；比较训练时固定注册任务、资产和仿真参数。
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
 - **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
@@ -103,6 +110,8 @@ sequenceDiagram
 - [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md)
 
 ## 参考来源
+
+- [固定版本原文核对](../../sources/repos/rank500-20261212-577.md)
 
 - [wheelDog_RL 源码归档](../../sources/repos/wheeldog_rl.md)（<https://github.com/seer-robotics/wheelDog_RL>）
 

@@ -2,15 +2,17 @@
 type: entity
 tags: [paper, humanoid, locomotion]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 arxiv: "2609.35935"
 related:
   - ../tasks/locomotion.md
   - ../tasks/loco-manipulation.md
   - ../overview/frontier-humanoid-quadruped-2026-09-28-10-02.md
 sources:
+  - ../../sources/papers/health-next500-475-passive-dynamic-walking-inspired-dynamics.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
 summary: "训练早期使用倾斜重力构造类似下坡的动力学条件，再逐渐恢复正常重力，使策略先发现节 能步态、再适应平地"
+original: ../../sources/papers/health-next500-475-passive-dynamic-walking-inspired-dynamics.md
 ---
 
 # 受被动动态行走启发的节能人形运动动力学引导
@@ -92,6 +94,12 @@ flowchart LR
 | 方法主线 | 训练早期使用倾斜重力构造类似下坡的动力学条件，再逐渐恢复正常重力，使策略先发现节 能步态、再适应平地 | 直接策略、模型/规划或学习式控制基线 |
 | 证据边界 | 综述提要；以原文评测表和消融为准 | 相同机器人、相同场景、相同成功标准 |
 
+## 一手资料复核
+
+图 6 在匹配前进速度下比较步态周期关节功率；图 7 的 Unitree G1 展示约一跨步的四种策略，不是图 6 全条件真机量测。
+
+不能从给定速度带的优势推到侧向命令、其他速度或机身全功耗。
+
 ## 关联页面
 
 - [【9.28–10.2 前沿论文动态】人形/四足49篇](../overview/frontier-humanoid-quadruped-2026-09-28-10-02.md)
@@ -99,6 +107,8 @@ flowchart LR
 - [Loco-manipulation](../tasks/loco-manipulation.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-475-passive-dynamic-walking-inspired-dynamics.md)
 
 - [【9.28–10.2 前沿论文动态】人形/四足49篇 综述条目](../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md)
 - [arXiv:2609.35935](https://arxiv.org/abs/2609.35935)

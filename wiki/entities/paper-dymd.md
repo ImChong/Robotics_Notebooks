@@ -2,18 +2,23 @@
 type: entity
 tags: [paper, robotics, robot-learning]
 status: complete
-updated: 2026-10-07
+updated: 2026-12-12
 project_id: dymd
 arxiv: "2609.31349"
 related:
   - ../overview/humanoid-motion-intelligence-day5-world-models-decision.md
   - ../methods/generative-world-models.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-241.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-241.md
   - ../../sources/blogs/humanoid_motion_intelligence_day5_world_models_decision_2026_10_06.md
 summary: "DyMD压缩视频世界模型时着重保留抓取、搬运中的交互变化。"
 ---
 
 # DyMD: Preserving Interaction Dynamics through Distribution Matching Distillation in Few-Step Video World Models
+
+## 一句话定义
 
 DyMD压缩视频世界模型时着重保留抓取、搬运中的交互变化。
 
@@ -82,6 +87,12 @@ flowchart TD
 
 它优化预测模型的成本与动态保真，不增加运行时控制模块；生成视频分数不是实机策略成功率。 当前导读以用户提供的文章和预印本题录为索引；详细配置与结果应核对论文全文。
 
+### 原文核对：证据与适用边界
+
+Table 1 把教师及未蒸馏学生列作参考；Table 2 对采样与虚假评分跟踪做消融。
+
+生成视频的指标不直接证明物理接触或闭环策略在真实机器人上可用。
+
 ## 关联页面
 
 - [机器人操作](../tasks/manipulation.md) — 延伸阅读，理解操作任务与执行约束。
@@ -89,6 +100,8 @@ flowchart TD
 - [生成式世界模型](../methods/generative-world-models.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-241.md)
 
 - [Day 5 原文归档](../../sources/blogs/humanoid_motion_intelligence_day5_world_models_decision_2026_10_06.md)
 - [arXiv:2609.31349](https://arxiv.org/abs/2609.31349)

@@ -1,13 +1,16 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original:
+  - ../../sources/repos/rank500-20261212-573.md
 sources:
+  - ../../sources/repos/rank500-20261212-573.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/walker_tienkung_dex_urdf.md
 summary: "优必选 开源项目 Walker_TienKung_DEX_URDF（本体模型资产）：官方本体模型资产（URDF/MJCF/USD），供仿真、训练与部署引用…"
@@ -38,6 +41,8 @@ institutions:
 
 ## 核心原理
 
+固定英文说明发布灵巧手版本的 URDF 描述包；ROS 2 启动文件面向 RViz 显示。
+
 | 字段 | 内容 |
 |------|------|
 | 机构 | 优必选 |
@@ -51,6 +56,8 @@ institutions:
 3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
 
 ## 局限与风险
+
+本节点验证模型结构的发布和可视化入口，不将它计为驱动、安全控制器或动力学标定。
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
 - **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
@@ -91,6 +98,8 @@ sequenceDiagram
 - [机器人软件系统集成](../methods/robot-software-integration.md)：对照模型在软件工具链中的接入。
 
 ## 参考来源
+
+- [固定版本原文核对](../../sources/repos/rank500-20261212-573.md)
 
 - [Walker_TienKung_DEX_URDF 源码归档](../../sources/repos/walker_tienkung_dex_urdf.md)（<https://github.com/UBTECH-Robot/Walker_TienKung_DEX_URDF>）
 

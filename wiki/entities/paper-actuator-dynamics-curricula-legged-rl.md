@@ -2,15 +2,17 @@
 type: entity
 tags: [paper, quadruped, spot, curriculum]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 arxiv: "2609.09492"
 related:
   - ../tasks/locomotion.md
   - ./paper-ebert-nonlinear-normal-modes.md
   - ../queries/sim2real-closed-loop-engineering.md
 sources:
+  - ../../sources/papers/last500-20261212-0094-paper-actuator-dynamics-curricula-legged-rl.md
   - ../../sources/papers/actuator_dynamics_curricula_arxiv_2609_09492.md
 summary: "Actuator Dynamics Curricula（arXiv:2609.09492）：high joint stiffness early then anneal to identified stiffness; Spot stand-to-handstand sim2real；截至入库日未见官方代码。"
+original: ../../sources/papers/last500-20261212-0094-paper-actuator-dynamics-curricula-legged-rl.md
 ---
 
 # Actuator Dynamics Curricula（arXiv:2609.09492）
@@ -100,6 +102,8 @@ Spot stand-to-handstand 成功率；刚度 ablation。
 - [sim2real-closed-loop-engineering](../queries/sim2real-closed-loop-engineering.md)
 
 ## 参考来源
+
+- [一手原文核对](../../sources/papers/last500-20261212-0094-paper-actuator-dynamics-curricula-legged-rl.md)：Spot 倒立的表 1 按 10 个种子、每种子 1,000 次回合给均值和标准差；执行器课程的该受控消融不是 10,000 次真机尝试。
 
 - [actuator_dynamics_curricula_arxiv_2609_09492.md](../../sources/papers/actuator_dynamics_curricula_arxiv_2609_09492.md)
 - [公众号周更策展](../../sources/blogs/wechat_shenlan_weekly_humanoid_quadruped_2026-09-14.md)

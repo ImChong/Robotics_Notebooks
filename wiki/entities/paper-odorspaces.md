@@ -6,7 +6,7 @@ tags:
   - navigation
   - human-robot-interaction
 status: complete
-updated: 2026-11-05
+updated: 2026-12-12
 arxiv: "2611.05738"
 related:
   - ../tasks/vision-language-navigation.md
@@ -14,9 +14,11 @@ related:
   - ../tasks/manipulation.md
   - ../overview/embodied-station-2026-11-05-43-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-445-odorspaces.md
   - ../../sources/papers/odorspaces_arxiv_2611_05738.md
   - ../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
 summary: "OdorSpaces（arXiv:2611.05738）：泄漏的丙烷沿地面扩散，火源上方的气体则会上升。"
+original: ../../sources/papers/health-next500-445-odorspaces.md
 ---
 
 # OdorSpaces（arXiv:2611.05738）
@@ -81,6 +83,20 @@ flowchart LR
 2. 核心机制：泄漏的丙烷沿地面扩散，火源上方的气体则会上升。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+将其当虚拟环境的多传感导航基准，只对照数据与指标，不用于现实污染源排查部署。
+
+## 局限与风险
+
+结果依赖模拟气味场和传感器假设，不能替代真实应急、消防或气体分析。
+
+## 一手资料复核
+
+表 1 和表 2 是不同的模拟环境告警源场景；分别报告 Replica 和 Matterport3D 的 SPL 与最终距离，不把两列平均为一个安全指标。
+
+结果依赖模拟气味场和传感器假设，不能替代真实应急、消防或气体分析。
+
 ## 关联页面
 
 - [vision-language-navigation](../tasks/vision-language-navigation.md)
@@ -89,6 +105,8 @@ flowchart LR
 - [embodied-station-2026-11-05-43-papers-technology-map](../overview/embodied-station-2026-11-05-43-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-445-odorspaces.md)
 
 - [odorspaces_arxiv_2611_05738.md](../../sources/papers/odorspaces_arxiv_2611_05738.md)
 - [wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md](../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md)

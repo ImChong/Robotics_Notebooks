@@ -6,7 +6,7 @@ tags:
   - data-collection
   - demonstration
 status: complete
-updated: 2026-10-31
+updated: 2026-12-12
 arxiv: "2610.26762"
 project: https://fspinola.github.io/dexoak/
 related:
@@ -16,7 +16,10 @@ related:
   - ../concepts/dexterous-kinematics.md
   - ../concepts/motion-retargeting.md
   - ../overview/embodied-station-2026-10-31-50-papers-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-222.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-222.md
   - ../../sources/papers/dexoak_arxiv_2610_26762.md
   - ../../sources/sites/dexoak.md
   - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
@@ -91,6 +94,20 @@ flowchart TD
 2. 核心机制：DexOAK用手—物交互图保留相对几何，再学习可快速推理的重定向网络；结合动力学修正提升双手操作，并完成真机开环回放，不能只看手姿态相似。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+比较时同时保存物体相对位姿、关节误差、接触事件与源目标型号差异。
+
+## 局限与风险
+
+运动学轨迹不是闭环控制，也不保证实际接触力、摩擦或抓取稳定。
+
+### 原文核对：证据与适用边界
+
+Table III 在 ARCTIC 对照 IG 优化器和 DexOAK；正文区分物体状态约束下重定向和只比较手指关节。
+
+运动学轨迹不是闭环控制，也不保证实际接触力、摩擦或抓取稳定。
+
 ## 关联页面
 
 - [embodied-data-collection-four-layers-taxonomy](../concepts/embodied-data-collection-four-layers-taxonomy.md)
@@ -101,6 +118,8 @@ flowchart TD
 - [embodied-station-2026-10-31-50-papers-technology-map](../overview/embodied-station-2026-10-31-50-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-222.md)
 
 - [dexoak_arxiv_2610_26762.md](../../sources/papers/dexoak_arxiv_2610_26762.md)
 - [wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md](../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md)

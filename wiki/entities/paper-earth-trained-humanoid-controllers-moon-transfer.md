@@ -15,6 +15,8 @@ sources:
   - ../../sources/papers/earth-trained-humanoid-controllers-moon-transfer_arxiv_2610_30080.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md
 summary: "Moon Walk Transfer：在地球训练的人形控制器能在月球行走吗？重力、地形与土壤迁移研究（arXiv:2610.30080）：在刚性地面和三维阻力理论土壤上系统比较地球训练、月球训练、微调及重力随机化策略；发现重力迁移高度不对称，而粗糙月壤加重力随机化具有最佳跨环境鲁棒性。"
+original:
+  - ../../sources/papers/last500-20261212-rank-247.md
 ---
 
 # Moon Walk Transfer：在地球训练的人形控制器能在月球行走吗？重力、地形与土壤迁移研究
@@ -31,6 +33,14 @@ summary: "Moon Walk Transfer：在地球训练的人形控制器能在月球行�
 |------|----------|----------|
 | RL | Reinforcement Learning | 强化学习 |
 | WBC | Whole-Body Control | 全身控制 |
+
+## 工程实践
+
+论文是模拟迁移对照，不是实际月面试验；地质、接触模型和重力轴应分别表述。
+
+## 局限与风险
+
+论文是模拟迁移对照，不是实际月面试验；地质、接触模型和重力轴应分别表述。
 
 ## 为什么重要
 
@@ -119,3 +129,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.30080)
+
+
+## 一手证据核对：表 I–V 与重力/颗粒地面评测
+
+作者同时改变重力、地表以及颗粒接触模型；表 II 的含沙测试与刚性组合地块不是同一设置。
+
+论文是模拟迁移对照，不是实际月面试验；地质、接触模型和重力轴应分别表述。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-247.md)。

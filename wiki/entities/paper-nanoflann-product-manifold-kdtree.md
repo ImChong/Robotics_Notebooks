@@ -10,7 +10,7 @@ tags:
   - cpp
   - almeria
 status: complete
-updated: 2026-10-14
+updated: 2026-12-12
 arxiv: "2610.15215"
 code: https://github.com/jlblancoc/nanoflann
 related:
@@ -19,10 +19,12 @@ related:
   - ../concepts/configuration-space.md
   - ../overview/embodied-station-2026-10-14-41-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-427-nanoflann-product-manifold-kdtree.md
   - ../../sources/papers/nanoflann_product_manifold_kdtree_arxiv_2610_15215.md
   - ../../sources/repos/nanoflann_product_manifold_kdtree.md
   - ../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md
 summary: "nanoflann（arXiv:2610.15215）：把旋转、位姿等乘积流形的距离与剪枝规则编译期纳入精确 KD-tree 近邻搜索，避免对原始坐标直接用欧氏距离。"
+original: ../../sources/papers/health-next500-427-nanoflann-product-manifold-kdtree.md
 ---
 
 # nanoflann（arXiv:2610.15215）
@@ -94,6 +96,20 @@ sequenceDiagram
 2. 核心机制：编译期组合各因子流形的度量与包围盒剪枝；另提供动态索引。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+使用近邻库时验证角度/旋转距离契约、搜索精确性及比较所用线程。
+
+## 局限与风险
+
+现有结论只覆盖给定编译期乘积度量和实验硬件，不是所有高维或任意度量下的速度保证。
+
+## 一手资料复核
+
+表 III 在同一乘积流形度量、单线程和穷举真值上对比精确近邻；表 II 的规模达到百万点，另外统计召回。
+
+现有结论只覆盖给定编译期乘积度量和实验硬件，不是所有高维或任意度量下的速度保证。
+
 ## 关联页面
 
 - [trajectory-optimization](../methods/trajectory-optimization.md)
@@ -102,6 +118,8 @@ sequenceDiagram
 - [embodied-station-2026-10-14-41-papers-technology-map](../overview/embodied-station-2026-10-14-41-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-427-nanoflann-product-manifold-kdtree.md)
 
 - [nanoflann_product_manifold_kdtree_arxiv_2610_15215.md](../../sources/papers/nanoflann_product_manifold_kdtree_arxiv_2610_15215.md)
 - [wechat_embodied_station_41_papers_streamingwam_2026-10-14.md](../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md)

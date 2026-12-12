@@ -2,14 +2,16 @@
 type: entity
 tags: [paper, manipulation, synthetic-data, sim2real, visual-perception]
 status: complete
-updated: 2026-10-03
+updated: 2026-12-12
 arxiv: "2609.25653"
 related:
   - ../tasks/manipulation.md
   - ../concepts/sim2real.md
 sources:
+  - ../../sources/papers/health-next500-485-phyvisgen.md
   - ../../sources/blogs/humanoid_motion_intelligence_day1_data_retargeting_2026_10_02.md
 summary: "PhyVisGen 联合软夹爪接触仿真和路径追踪视觉渲染，从 RGB-D 场景造双臂操作示范，ACT 零真实示范迁移到 Franka。"
+original: ../../sources/papers/health-next500-485-phyvisgen.md
 ---
 
 # PhyVisGen：Physically and Visually High-Fidelity Robotic Manipulation Data Generation
@@ -84,6 +86,12 @@ flowchart TD
 
 **不适用**：官方可运行实现未获核实。
 
+## 一手资料复核
+
+表 II 渲染报告 23.87 PSNR、0.88 SSIM、0.17 LPIPS；表 III 另外检验软夹爪五种真实任务的 ACT 零样本迁移，每项 20 次。
+
+仅对指定场景和夹爪的五任务有效；上线追加的实物或摩擦参数需要重新核验。
+
 ## 关联页面
 
 - [模仿学习](../methods/imitation-learning.md) — 延伸阅读，理解示范数据如何用于策略训练。
@@ -92,6 +100,8 @@ flowchart TD
 - [机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-485-phyvisgen.md)
 
 - [Day 1 文章逐篇索引](../../sources/blogs/humanoid_motion_intelligence_day1_data_retargeting_2026_10_02.md)
 - [论文](https://arxiv.org/abs/2609.25653)

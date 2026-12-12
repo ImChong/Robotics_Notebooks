@@ -2,7 +2,7 @@
 type: entity
 tags: [physical-agent, mobile-manipulation, workflow, vla, wam, closed-source, manipulation, dyna-robotics]
 status: complete
-updated: 2026-09-30
+updated: 2026-12-12
 related:
   - ./dyna-2.md
   - ../concepts/world-action-models.md
@@ -12,7 +12,10 @@ related:
   - ./sunday-robotics-act2.md
   - ./current-robotics-curr0.md
   - ../concepts/embodied-scaling-laws.md
+original:
+  - ../../sources/repos/rank500-20261212-595.md
 sources:
+  - ../../sources/repos/rank500-20261212-595.md
   - ../../sources/blogs/dyna_2_1_physical_agent_taku.md
   - ../../sources/sites/dyna-co-dyna-2-1.md
   - ../../sources/sites/dyna-co.md
@@ -79,6 +82,8 @@ flowchart TB
 
 ## 核心原理
 
+官方长文将高层工作流调度与连续动作执行分开，展示一小时连续洗衣流程。
+
 ### 工作流 vs 静止任务
 
 - **Workflow** = 可异步交接的 **整班业务**；单任务自动化仍可能需要「第二个人」补料/清障。
@@ -124,6 +129,8 @@ flowchart TB
 
 ## 局限与风险
 
+连续单例不是通用成功率，不能推断其他场地、任务及班次都可无干预。
+
 - **非 peer-reviewed / 无 arXiv：** 一小时演示与 teachability 叙事均为 **公司自报**。
 - **确认未开源：** 无法审计 URR 实现、编排 prompt、WBC 仿真域与恢复策略库。
 - **垂直绑定：** 洗衣 running example 的恢复假设未必迁移到 **不可逆错误** 场景。
@@ -148,6 +155,8 @@ flowchart TB
 - [Sunday ACT-2](./sunday-robotics-act2.md) / [Curr-0](./current-robotics-curr0.md) — 闭源/产业对照
 
 ## 参考来源
+
+- [固定版本原文核对](../../sources/repos/rank500-20261212-595.md)
 
 - [dyna_2_1_physical_agent_taku.md](../../sources/blogs/dyna_2_1_physical_agent_taku.md) — 官方长文归纳
 - [dyna-co-dyna-2-1.md](../../sources/sites/dyna-co-dyna-2-1.md) — 项目页与开源核查

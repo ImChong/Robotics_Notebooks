@@ -5,14 +5,16 @@ tags:
   - long-horizon
   - manipulation
 status: complete
-updated: 2026-11-02
+updated: 2026-12-12
 arxiv: "2610.39319"
 project_id: proloop-progress-aware-closed-loop
 related:
   - ../overview/senlanke-weekly-2026-10-26-30-manipulation-technology-map.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
+original: ../../sources/papers/last500-20261212-498.md
 sources:
+  - ../../sources/papers/last500-20261212-498.md
   - ../../sources/papers/proloop-progress-aware-closed-loop_arxiv_2610_39319.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
 summary: "ProLoop：基于结构化状态关系的进度感知长程机器人闭环规划（arXiv:2610.39319）：提出 State-Relation Monitor，根据目标状态和实际执行状态之间的结构化关系，判断任务处于执行中、偏离目标还是已经完成。在 AgentBoard ALFWorld 和真实机器人实验中"
@@ -110,6 +112,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-498.md)
+
 - [proloop-progress-aware-closed-loop_arxiv_2610_39319.md](../../sources/papers/proloop-progress-aware-closed-loop_arxiv_2610_39319.md)
 - [wechat_senlanke_weekly_manipulation_2026-10-26_30.md](../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md)
 - [arXiv:2610.39319](https://arxiv.org/abs/2610.39319)
@@ -118,3 +122,19 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.39319)
+
+
+## 原文边界核对
+
+表 II 将 Qwen3-14B 在 AgentBoard ALFWorld OOD 的环境步数和每回合 token 量分别统计，且均值和标准差来自三次运行。
+
+环境交互效率不等于推理成本或真实控制周期，真实机器人演示不能替代这一协议。
+
+## 工程实践
+
+环境交互效率不等于推理成本或真实控制周期，真实机器人演示不能替代这一协议。
+
+
+## 局限与风险
+
+环境交互效率不等于推理成本或真实控制周期，真实机器人演示不能替代这一协议。

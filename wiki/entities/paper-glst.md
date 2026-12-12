@@ -16,6 +16,8 @@ related:
 sources:
   - ../../sources/papers/glst_arxiv_2610_17927.md
   - ../../sources/repos/glst.md
+original:
+  - ../../sources/papers/last500-20261212-rank-320.md
 ---
 
 # GLST：全局-局部时空记忆分解的在线链式目标导航
@@ -23,6 +25,10 @@ sources:
 **GLST 让四足机器人在目标随时被重定向或新增时，用「全局 / 局部空间 + 长 / 短期时间」四块记忆分别服务探索与回访，避免单一统一记忆在两种需求间互相拉扯。**
 
 论文 *GLST: Global-Local Spatio-Temporal Memory Decomposition Framework for Online Chained-Goal Navigation*（[arXiv:2610.17927](https://arxiv.org/abs/2610.17927)，[代码](https://github.com/Yousef-Liang/glst)，CoRL 2026 录用）。
+
+## 一句话定义
+
+GLST 将全局与局部时间记忆分开，图 5 为随指令序号变化的累计成功；它不是每个目标随机独立后再平均。
 
 ## 英文缩写速查
 
@@ -168,3 +174,12 @@ sequenceDiagram
 
 - [GLST 论文 HTML](https://arxiv.org/html/2610.17927v1)
 - [GLST 代码仓库](https://github.com/Yousef-Liang/glst)
+
+
+## 一手证据核对：表 1–3 与图 5
+
+GLST 将全局与局部时间记忆分开，图 5 为随指令序号变化的累计成功；它不是每个目标随机独立后再平均。
+
+比较需按链长、地面与成功条件分层；不能把单目标路线推泛化至任意长链。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-320.md)。

@@ -7,14 +7,16 @@ tags:
   - industry
   - humanoid-hardware
 status: complete
-updated: 2026-11-03
+updated: 2026-12-12
 related:
   - ../concepts/dexterous-hand-payload-core-metrics.md
   - ../concepts/dexterous-kinematics.md
   - ../concepts/dexterous-hand-industry-core-players.md
 sources:
+  - ../../sources/sites/last500-20261212-0056-inspire-robots-rh56-dexterous-hand.md
   - ../../sources/blogs/wechat_zane_hub_dexterous_hand_core_players_2026-11-03.md
 summary: "因时机器人（成立于 2016 年）把微型伺服电缸做成标准化产品，RH56 系列灵巧手是多根微型电缸加机构件的组合，主打「够用、可靠、买得到」。"
+original: ../../sources/sites/last500-20261212-0056-inspire-robots-rh56-dexterous-hand.md
 ---
 
 # 因时机器人 RH56 灵巧手
@@ -88,6 +90,8 @@ flowchart LR
 - [机器人操作系统与末端执行器](../methods/robotic-manipulation-systems.md)：了解机械臂、末端与控制接口。
 
 ## 参考来源
+
+- [一手原文核对](../../sources/sites/last500-20261212-0056-inspire-robots-rh56-dexterous-hand.md)：产品规格区分 12 个物理关节与 6 个自由度；表中 DF/BF 标注的抓力不同，不能把同系列任一参数套到所有型号。
 
 - [wechat_zane_hub_dexterous_hand_core_players_2026-11-03.md](../../sources/blogs/wechat_zane_hub_dexterous_hand_core_players_2026-11-03.md)
 - [原文（微信公众号）](https://mp.weixin.qq.com/s/GgZdcerpXldZ0C_KvwFBoA)

@@ -21,6 +21,8 @@ sources:
   - ../../sources/sites/flow-policies-skill-level-world-models.md
   - ../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md
 summary: "技能级世界模型的流策略动作（arXiv:2610.04767）：比较流策略噪声、学习编码与符号标签等技能接口；积木仿真显示长序列性能受搜索限制，符号方案优势部分来自适用性规则。"
+original:
+  - ../../sources/papers/last500-20261212-rank-287.md
 ---
 
 # 技能级世界模型的流策略动作（arXiv:2610.04767）
@@ -38,6 +40,14 @@ summary: "技能级世界模型的流策略动作（arXiv:2610.04767）：比较
 | WM | World Model | 世界模型 |
 | FM | Flow Matching | 流匹配 |
 | TAMP | Task and Motion Planning | 任务与运动规划 |
+
+## 工程实践
+
+离线抽象规划的成功不能代替真实机器人的技能环境一致性与失败恢复。
+
+## 局限与风险
+
+离线抽象规划的成功不能代替真实机器人的技能环境一致性与失败恢复。
 
 ## 为什么重要
 
@@ -127,3 +137,12 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.04767)
 - [项目页](https://andreumatoses.github.io/research/flow-skill-wm)
+
+
+## 一手证据核对：技能抽象、塔块交换与规划实验
+
+作者在相同任务比较不同抽象，区分一阶技能调用与更长的组合搜索；塔块换位与距离敏感结果分开。
+
+离线抽象规划的成功不能代替真实机器人的技能环境一致性与失败恢复。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-287.md)。

@@ -5,13 +5,15 @@ tags:
   - legged-robot
   - locomotion
 status: complete
-updated: 2026-10-26
+updated: 2026-12-12
 arxiv: "2610.26414"
 project_id: robommt-modulated-expressive-motion-tracking
 related:
   - ../overview/senlanke-weekly-2026-10-19-23-humanoid-quadruped-technology-map.md
   - ../tasks/locomotion.md
+original: ../../sources/papers/last500-20261212-541.md
 sources:
+  - ../../sources/papers/last500-20261212-541.md
   - ../../sources/papers/robommt-modulated-expressive-motion-tracking_arxiv_2610_26414.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md
 summary: "RoboMMT：调制式表达与交互机器人动作的稳定跟踪学习（arXiv:2610.26414）：在完整表达参数域上训练参考条件跟踪策略，再由轻量交互策略修改动作生成器的空间目标；在四足和两种人形平台上统一验证，并完成四足零样本实机迁移。"
@@ -103,6 +105,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-541.md)
+
 - [robommt-modulated-expressive-motion-tracking_arxiv_2610_26414.md](../../sources/papers/robommt-modulated-expressive-motion-tracking_arxiv_2610_26414.md)
 - [wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md)
 - [arXiv:2610.26414](https://arxiv.org/abs/2610.26414)
@@ -111,3 +115,19 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.26414)
+
+
+## 原文边界核对
+
+论文让条件化跟踪策略处理调制动作，而不是把训练时的参考运动固定为单一回放；稳定性与表现性分别讨论。
+
+参考动作能改变不自动意味着闭环操作完成，跨机器人适用性未由本文章配置给定。
+
+## 工程实践
+
+参考动作能改变不自动意味着闭环操作完成，跨机器人适用性未由本文章配置给定。
+
+
+## 局限与风险
+
+参考动作能改变不自动意味着闭环操作完成，跨机器人适用性未由本文章配置给定。

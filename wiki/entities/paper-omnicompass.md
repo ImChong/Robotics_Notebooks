@@ -19,22 +19,28 @@ tags:
   - sjtu
 topic: [evaluation]
 status: complete
-updated: 2026-10-25
+updated: 2026-12-12
 related:
   - ../overview/hub-embodied-eval-benchmark.md
   - ./paper-mmhu.md
   - ./paper-daily-omni.md
 sources:
+  - ../../sources/papers/health-next500-447-omnicompass.md
   - ../../sources/papers/omnicompass_arxiv_2610_18829.md
   - ../../sources/sites/omnicompass-netlify-app.md
   - ../../sources/repos/polyu-vclab-omnicompass.md
   - ../../sources/datasets/vclab-polyu-omnicompass.md
 summary: "OmniCompass（arXiv:2610.18829）是视频时空定位与理解基准：以文本 / 文本+图像配对规格评测视觉语言与原生音视频模型的 TG、SG、QA 及规格一致性。"
+original: ../../sources/papers/health-next500-447-omnicompass.md
 ---
 
 # OmniCompass（全模态视频定位与理解基准 · arXiv:2610.18829）
 
 **OmniCompass** 以配对的文本与文本+图像目标描述，评测视觉语言模型及音视频模型对视频的时序定位、空间定位和问答能力。
+
+## 一句话定义
+
+表 2 不供音频，表 3 供同步音频；两个表都将文本与图文条件分开，配对一致性要求答案正确且匹配。
 
 ## 英文缩写速查
 
@@ -133,6 +139,12 @@ sequenceDiagram
 - **分数受输入预算影响：** 帧采样、参考图像、音频、上下文窗口和模型图像上限均会影响结果；不同设置不宜直接混排。
 - **指标边界：** 标注答案匹配不能覆盖所有场景歧义、长尾情况或部署安全要求。
 
+## 一手资料复核
+
+表 2 不供音频，表 3 供同步音频；两个表都将文本与图文条件分开，配对一致性要求答案正确且匹配。
+
+基于抽样时间帧和指标定义；结果未验证持续闭环系统的视频理解。
+
 ## 关联页面
 
 - [具身评测基准选型闭环](../overview/hub-embodied-eval-benchmark.md) — 将 OmniCompass 定位于上游视频理解评测
@@ -142,6 +154,8 @@ sequenceDiagram
 - [Robot Visual Perception · 机器人视觉感知流程](../methods/robot-visual-perception.md)：OmniCompass 可用于评估上游视觉与音视频模型在时序和空间定位上的感知 grounding 能力。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-447-omnicompass.md)
 
 - [论文归档](../../sources/papers/omnicompass_arxiv_2610_18829.md)
 - [项目页归档](../../sources/sites/omnicompass-netlify-app.md)

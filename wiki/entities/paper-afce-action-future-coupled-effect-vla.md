@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, vla, dexterous-manipulation, bimanual, flow-matching, pi05, benchmark, sysu, yinwang]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2610.13212"
 project_id: afce
 project: https://afceproject.github.io/AFCE-Web/
@@ -16,11 +16,13 @@ related:
   - ./paper-pi0.md
   - ../concepts/world-action-models.md
 sources:
+  - ../../sources/papers/last500-20261212-0099-paper-afce-action-future-coupled-effect-vla.md
   - ../../sources/blogs/wechat_embodied_station_34_papers_spatial_grounding_2026-10-12.md
   - ../../sources/papers/afce_arxiv_2610_13212.md
   - ../../sources/sites/afce.md
   - ../../sources/repos/afce.md
 summary: "AFCE（arXiv:2610.13212，中山大学/Yinwang）：把动作、机器人实际响应与稀疏 DINOv3 视觉变化压成连续 Effect 令牌，让 π0.5 基座的流匹配 VLA 预测 Effect 再由状态条件解码器还原动作块；DexJoCo 11 任务总体 50.97%（π0.5 为 39.15%），双臂均值 37.33%；仅仿真，MIT 代码已开放。"
+original: ../../sources/papers/last500-20261212-0099-paper-afce-action-future-coupled-effect-vla.md
 ---
 
 # AFCE：让 VLA 预测「动作将产生的效果」而不只是动作
@@ -180,6 +182,8 @@ DexJoCo（Panda–Allegro，仿真），rand-obj，每任务每种子 50 episode
 - [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 本页属方法而非基准，其 DexJoCo 灵巧/双臂成功率对比落在③策略任务成功率层，且仅仿真、未经④层真机校准
 
 ## 参考来源
+
+- [一手原文核对](../../sources/papers/last500-20261212-0099-paper-afce-action-future-coupled-effect-vla.md)：图 4 的双臂失败组在 seed 0 从 76% 降到 26%，而精度组的失败率上升；该组两项与表 1 BA 的五项平均口径不同。
 
 - [具身智能小站 34 篇盘点（2026-10-12）](../../sources/blogs/wechat_embodied_station_34_papers_spatial_grounding_2026-10-12.md)
 - [afce_arxiv_2610_13212.md](../../sources/papers/afce_arxiv_2610_13212.md) — 论文摘录与开源核查

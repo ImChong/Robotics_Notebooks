@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-12
 venue: "IEEE/RSJ International Conference on Intelligent Robots and Systems"
 summary: "LongchaoDa AwesomeSim2Real 收录；分组 Robotics Environments。 本页是清单索引，细节以原文为准。"
 related:
@@ -12,11 +12,13 @@ related:
   - ../methods/reinforcement-learning.md
   - ../tasks/locomotion.md
   - ../tasks/manipulation.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-134.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-134.md
   - ../../sources/papers/lc_awesome_sim2real_noarxiv_095_design-and-use-paradigms-for-gazebo-an-o.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
-original: ../../sources/papers/lc_awesome_sim2real_noarxiv_095_design-and-use-paradigms-for-gazebo-an-o.md
 ---
 
 # Design and use paradigms for Gazebo, an open-source multi-robot simulator
@@ -103,6 +105,12 @@ flowchart LR
 1. 不要把 Awesome 条目的分组标签当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
 
+### 原文核对：证据与适用边界
+
+§II 区分 Player 网络设备服务器、Stage 大规模二维仿真与 Gazebo 三维刚体动力学，三维版本当时约支持十台机器人。
+
+§VI 限制明确不覆盖可变形物质、流体与热动力学，不能用早期论文推断现代 Gazebo 能力的全部范围。
+
 ## 关联页面
 
 - 列表实体：[AwesomeSim2Real](../entities/awesome-sim2real.md)
@@ -111,6 +119,8 @@ flowchart LR
 - [Robot Simulation Integration · 机器人仿真环境集成](../methods/robot-simulation-integration.md)：了解将机器人模型、传感器与多机物理仿真器组合为验证平台的仿真集成范式。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-134.md)
 
 - [`sources/papers/lc_awesome_sim2real_noarxiv_095_design-and-use-paradigms-for-gazebo-an-o.md`](../../sources/papers/lc_awesome_sim2real_noarxiv_095_design-and-use-paradigms-for-gazebo-an-o.md) — 本条目策展摘录
 - [`sources/papers/lc_awesome_sim2real_catalog.md`](../../sources/papers/lc_awesome_sim2real_catalog.md) — 列表总表

@@ -13,6 +13,8 @@ sources:
   - ../../sources/papers/fire-vla_arxiv_2608_13395.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part3.md
 summary: "FIRE-VLA（arXiv:2608.13395）：组内轨迹都很差时 GRPO 难找正确方向；挑出相似失败，用冻结旧模型作 teacher 沿新模型输出继续纠正，配合常规范 RL，减少严重出错与反复失败。…"
+original:
+  - ../../sources/papers/last500-20261212-rank-280.md
 ---
 
 # FIRE-VLA（arXiv:2608.13395）
@@ -32,6 +34,14 @@ summary: "FIRE-VLA（arXiv:2608.13395）：组内轨迹都很差时 GRPO 难找�
 | VLN | Vision-Language Navigation | 视觉–语言导航 |
 | GRPO | Group Relative Policy Optimization | 组内相对策略优化（FIRE-VLA / Temporal GRPO 语境） |
 | RL | Reinforcement Learning | 强化学习后训练 |
+
+## 工程实践
+
+驾驶预测评估不等于真实道路安全，复测不能把候选中最优轨迹算作每次实际可执行结果。
+
+## 局限与风险
+
+驾驶预测评估不等于真实道路安全，复测不能把候选中最优轨迹算作每次实际可执行结果。
 
 ## 为什么重要
 
@@ -104,3 +114,12 @@ flowchart TD
 
 - [VLA 方法页](../methods/vla.md)
 - [arXiv PDF](https://arxiv.org/pdf/2608.13395)
+
+
+## 一手证据核对：表 1–5 与随机采样评估
+
+单样本低温与 G=4 随机轨迹的比较分列；作者使用按场景聚类的配对置信区间另量化差值。
+
+驾驶预测评估不等于真实道路安全，复测不能把候选中最优轨迹算作每次实际可执行结果。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-280.md)。

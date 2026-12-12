@@ -8,7 +8,7 @@ tags:
   - task-planning
   - manipulation
 status: complete
-updated: 2026-10-14
+updated: 2026-12-12
 arxiv: "2610.04929"
 project: https://robotuse-team.github.io/
 code: https://github.com/robotuse-team/RobotUse
@@ -17,7 +17,9 @@ related:
   - ../tasks/manipulation.md
   - ./paper-hardware-aware-llm-vlm-zero-shot-task-planning.md
   - ../overview/embodied-station-2026-10-13-34-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-548.md
 sources:
+  - ../../sources/papers/last500-20261212-548.md
   - ../../sources/papers/robotuse_allocating_computation_context_decisions_arxiv_2610_04929.md
   - ../../sources/repos/robotuse_allocating_computation_context_decisions.md
   - ../../sources/sites/robotuse-allocating-computation-context-decisions.md
@@ -80,7 +82,7 @@ sequenceDiagram
 ## 实验与评测
 
 - 以原文为准。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -105,6 +107,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-548.md)
+
 - [robotuse_allocating_computation_context_decisions_arxiv_2610_04929.md](../../sources/papers/robotuse_allocating_computation_context_decisions_arxiv_2610_04929.md)
 - [wechat_embodied_station_34_papers_mulligan_2026-10-13.md](../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md)
 - [arXiv:2610.04929](https://arxiv.org/abs/2610.04929)
@@ -114,3 +118,19 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2610.04929)
 - [项目页](https://robotuse-team.github.io/)
 - [https://github.com/robotuse-team/RobotUse](https://github.com/robotuse-team/RobotUse)
+
+
+## 原文边界核对
+
+表 1 的 RoboLab 对语言代理采用每法 120 回合，直接输出动作的策略每法 400 回合，并按难度分组。
+
+不同回合分母的点估计精度不同；不要从运行配置推断每类方法均有相同资源成本。
+
+## 工程实践
+
+不同回合分母的点估计精度不同；不要从运行配置推断每类方法均有相同资源成本。
+
+
+## 局限与风险
+
+不同回合分母的点估计精度不同；不要从运行配置推断每类方法均有相同资源成本。
