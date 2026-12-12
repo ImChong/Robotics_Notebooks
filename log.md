@@ -569,6 +569,8 @@ op: ingest
 
 [2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
 
+## [2026-12-12] ingest | sources/papers/bodyharness_arxiv_2612_16041.md — 收录 BodyHarness，核对 iGPC、动作预演与真机表格不一致
+
 ## [2026-12-12] ingest | 收录 NVIDIA × Sharpa 的 Newton 水弹性触觉仿真，区分传感器回放、仿真训练与真机插装
 
 ## [2026-12-11] structural | docs/style.css & docs/company-roadmaps.json — 修复公司技术路线图高亮节点压住左侧标签列并更新英伟达 2026 年 4 月后七条主线 25 个节点
