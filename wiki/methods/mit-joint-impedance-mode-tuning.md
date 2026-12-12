@@ -11,7 +11,9 @@ related:
   - ../methods/joint-actuator-parameter-identification.md
   - ../overview/motor-drive-firmware-bus-protocols.md
   - ../entities/pinocchio.md
+original: ../../sources/blogs/suo-xudong-mit-mode-tuning-tencent-2744308.md
 sources:
+  - ../../sources/blogs/suo-xudong-mit-mode-tuning-tencent-2744308.md
   - ../../sources/blogs/wechat_mit_mode_parameter_tuning_2026-10-01.md
 summary: "MIT 关节阻抗模式 τ=Kp·e+Kd·ė+τ_ff 的工程整定：六关节差异、纯实验/Pinocchio 半模型/全 RNEA 三路径、J5→J3 优先序、阶跃验收与分阶段 Kp/Kd 调度。"
 ---
@@ -40,33 +42,32 @@ $K_p,K_d$ 塑造 **虚拟弹簧–阻尼**；$\tau_{ff}$ 承担重力、摩擦�
 
 ## 为什么重要
 
-- 上层 [阻抗控制](../concepts/impedance-control.md) / 导纳贴合任务依赖 **底层 $K_p,K_d$ 已临界阻尼**，否则接触力波动大、温升高。
+- 上层 [阻抗控制](../concepts/impedance-control.md) 或导纳回路的表现取决于关节伺服带宽、延迟、负载和限幅。单关节阶跃接近临界阻尼，不能单独证明整机接触稳定性。
 - **重力未补偿** 时 PD 必须用过大 $K_p$「硬扛自重」，易饱和、发热，且与 [重力补偿](../concepts/gravity-compensation.md) 理论分工相悖。
 - Sim2Real 与真机 bring-up 中，MIT 帧与 [私有 CAN 协议](../overview/motor-drive-firmware-bus-protocols.md) 的 **模式字与力矩限幅** 必须一并核对。
 
 ## 流程总览
 
 ```mermaid
-flowchart TD
-  A["路径选择\nA 纯实验 / B Pinocchio 重力 / C 全 RNEA"] --> B["按关节优先序整定\nJ5 → J3 → J1 → J2 → J6 → J4"]
-  B --> C["Step1: Kp 弹簧感\nKd=0, τ_ff=0"]
-  C --> D["Step2: Kd 临界阻尼\nKd ≈ (0.05~0.2) Kp"]
-  D --> E["Step3: τ_ff 重力/摩擦\n竖直/俯仰悬浮 + 恒速扫频"]
-  E --> F["阶跃验收 + 温升 + 力矩限幅"]
+flowchart LR
+  A["核对驱动器模式、方向与 SI 单位"] --> B["受限阶跃：确认基线反馈"]
+  B --> C["按需要加入重力、摩擦与惯性前馈"]
+  C --> D["空载复测，再按载荷与接触阶段验收"]
+  D --> E["记录温升、电流、限位及异常退出"]
 ```
 
 ## 主要技术路线
 
-- **A 纯实验整定**：$K_d=0,\tau_{ff}=0$ 找 $K_p$ → 临界阻尼 $K_d$ → 分关节标定重力/摩擦；不依赖 URDF，适合 bring-up。
+- **A 实验整定**：在受保护的测试条件下分别评估反馈、重力和摩擦；不要在通电机构上用手扶、拍击或靠人工托住负载作为调试措施。
 - **B Pinocchio 半模型（推荐）**：$\tau_{ff}$ 重力用 [RNEA](../formalizations/articulated-body-algorithms.md) / [Pinocchio](../entities/pinocchio.md) `rnea(q,0,0)`；摩擦仍恒速实验；$K_p$ 可低于 A。
 - **C 全模型前馈**：实时全逆动力学 + 小增益 PD；低速接触任务复杂度高、收益有限。
 
-## 参数分工
+## 工程实践：参数分工
 
 | 项 | 作用 | 整定要点 |
 |----|------|----------|
-| $K_p$ | 虚拟刚度 | 增大至明显「弹簧感」但不松手即抖 |
-| $K_d$ | 虚拟阻尼 | 拍击连杆，应一次回位无来回摆 |
+| $K_p$ | 虚拟刚度 | 在约束测试台观察稳定性、带宽和电流 |
+| $K_d$ | 虚拟阻尼 | 用小幅受限指令和记录的响应判断阻尼 |
 | $\tau_{ff}$ 重力 | 抵消 $g(q)$ | J3 升降、J5/J6 俯仰 **必做**；B 路径用 [Pinocchio](../entities/pinocchio.md) `rnea(q,0,0)` |
 | $\tau_{ff}$ 摩擦 | 库仑+粘滞 | 多档恒速正反转，拟合 $f_c,f_v$（见 [Joint Friction Models](../concepts/joint-friction-models.md)） |
 | $q_{des},\dot q_{des}$ | 轨迹 | 由 IK/差分提供；软限位与急停需独立守护 |
@@ -88,7 +89,7 @@ flowchart TD
 
 | 路径 | 适用 | 要点 |
 |------|------|------|
-| **A 纯实验** | 无动力学背景、快速 bring-up | 全程 $K_p,K_d,\tau_{ff}$ 手感+阶跃；约 1–2 h/关节 |
+| **A 实验辨识** | 尚无可用刚体模型 | 记录小幅阶跃、静态保持及匀速段；耗时不作承诺 |
 | **B 半模型（推荐）** | 有 URDF / Pinocchio | 重力用 RNEA；摩擦仍实验；$K_p$ 可比 A 略小 |
 | **C 全模型** | 高精度动态前馈 | 实时全 RNEA；低速接触任务 **收益有限**，复杂度高 |
 
@@ -113,15 +114,18 @@ $\tau_{ff}$ 若查表，应对角度 **插值平滑** 或 50–100 ms 一阶低�
 | 整臂轨迹 | 螺旋/弓字误差 $<0.2°$（文内清洁任务） |
 | 温升 | 连续 30 min 关节电机 $<60°C$ |
 
-**安全**：硬件急停、力矩 **80% 额定** 自动降 $K_p$、软限位停止 $q_{des}$ 更新。
+**安全**：急停、硬限位、限流、重力轴机械保护、故障态和失联策略按设备设计。本表数值是案例建议，不是通用安全限值。单纯降增益或停止刷新目标不等于可靠进入安全状态。
 
-## 常见误区
+## 局限与常见误区
+
+- 单轴近似 $I\ddot q+K_d\dot q+K_p q=0$ 时，临界阻尼 $K_d=2\sqrt{I K_p}$，不是取 $K_p$ 的固定无量纲倍数。闭环采样、摩擦和多轴耦合会改变实际响应。
+- 刚体动力学下前馈不能减少悬停所需的重力支撑力矩，主要减少反馈误差和无谓的振荡电流。RNEA 输出为关节广义力，须验证驱动端的方向、单位、传动折算及限幅。
 
 - **全臂一组 $K_p,K_d$** — 负载与传动差异要求 **分关节表**。
 - **先调轻关节再调 J5/J3** — 重关节振荡会破坏已调参数；应 **先重后轻**。
 - **把 PD 当重力补偿** — 长期大 $K_p$ 导致电流与发热；应把 $g(q)$ 放进 $\tau_{ff}$。
 
-## 与其他页面的关系
+## 关联页面
 
 - [Impedance Control（阻抗控制）](../concepts/impedance-control.md) — 任务空间虚拟弹簧–阻尼理论
 - [Gravity Compensation](../concepts/gravity-compensation.md) — $g(q)$ 与 RNEA
@@ -134,5 +138,7 @@ $\tau_{ff}$ 若查表，应对角度 **插值平滑** 或 50–100 ms 一阶低�
 - MIT 紧凑帧与总线：[motor-drive-firmware-bus-protocols.md](../overview/motor-drive-firmware-bus-protocols.md)
 
 ## 参考来源
+
+- [索旭东：作者署名的腾讯云同步全文](../../sources/blogs/suo-xudong-mit-mode-tuning-tencent-2744308.md)
 
 - [MIT模式参数整定的完整方法（微信公众号）](../../sources/blogs/wechat_mit_mode_parameter_tuning_2026-10-01.md)

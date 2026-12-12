@@ -1,25 +1,29 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+project_id: cn-os-elite-robots-cs-sdk
+code: https://github.com/Elite-Robots/Elite_Robots_CS_SDK
+original:
+  - ../../sources/repos/elite_robots_cs_sdk.md
 sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/elite_robots_cs_sdk.md
-summary: "艾利特机器人 开源项目 Elite_Robots_CS_SDK（SDK/驱动）：提供艾利特CS系列机器人C++访问与控制库，为ROS2驱动和自定义应用提供底层接口。…"
+summary: "为艾利特 CS 机械臂提供 C++ 控制接口，外部控制脚本反连主机接收指令，RTSI 侧用于读取状态。"
 institutions:
   - elite-robot
 ---
 
-# Elite_Robots_CS_SDK
+# Elite_Robots_CS_SDK：艾利特 CS 系列 C++ 通信与控制 SDK
 
 ## 一句话定义
 
-**Elite_Robots_CS_SDK** 是 [艾利特机器人](https://github.com/Elite-Robots) 公开的 **SDK/驱动** 开源项目：提供艾利特CS系列机器人C++访问与控制库，为ROS2驱动和自定义应用提供底层接口。
+**[Elite_Robots_CS_SDK](https://github.com/Elite-Robots/Elite_Robots_CS_SDK/tree/75bb7ea5d224ad3f4ada1c5f9012dc958020aad7)**：为艾利特 CS 机械臂提供 C++ 控制接口，外部控制脚本反连主机接收指令，RTSI 侧用于读取状态。
 
 ## 英文缩写速查
 
@@ -33,27 +37,43 @@ institutions:
 
 ## 为什么重要
 
-- 收录于 [国内具身智能开源全景（76 家 · 424 项）](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md) 的 **第五层** 分组。
-- 与 [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md) 同源策展；本页为 **独立详情节点**，便于从公司清单跳到机制与入口说明。
+servoj 例程把 RTSI 反馈用于初始化与终止判断，后续关节目标经 EliteDriver 的 reverse_server 写入。可从 [国内具身开源全景技术地图](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md) 查其在公司工具链中的位置。
 
 ## 核心原理
 
-| 字段 | 内容 |
-|------|------|
-| 机构 | 艾利特机器人 |
-| 类别 | SDK/驱动 |
-| 官方组织 | https://github.com/Elite-Robots |
+servoj 例程把 RTSI 反馈用于初始化与终止判断，后续关节目标经 EliteDriver 的 reverse_server 写入。主机与控制器侧脚本的连接方向，和读取 RTSI 状态的客户端路径不同。
+
+```mermaid
+flowchart LR
+    I["C++ 关节目标"] --> P["外部控制发送"] --> O["机器人动作"]
+```
 
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `Elite_Robots_CS_SDK` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+代码设置 4 ms 目标周期并按 sleep_until 等待；表述为示例的目标时序，而不是已测端到端时延或每个周期必达。非 headless 分支提示在机器人端启动外部控制任务。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+例程会请求上电、释放刹车并更改关节目标，不是硬件无关的连通性检查；协议正常也不等于轨迹或碰撞安全得到验证。
+
+这里是固定源码的阅读核对，未运行代码或连接机器人。固定提交根 LICENSE 为 MIT。
+
+## 源码运行时序图
+
+```mermaid
+sequenceDiagram
+    participant A as servoj_example
+    participant B as EliteDriver 与 reverse_server
+    participant C as 控制器外部控制脚本
+    A->>B: 读取 RTSI 实际关节位置
+    A->>B: 等待外部控制脚本反连
+    A->>B: writeServoj 发送关节目标
+    B->>C: 经反连流发送 SERVOJ
+    A->>B: 例程结束 stopControl
+    C->>C: 按模式接收并执行
+```
+
+图依据：[固定提交 75bb7ea5](https://github.com/Elite-Robots/Elite_Robots_CS_SDK/tree/75bb7ea5d224ad3f4ada1c5f9012dc958020aad7)。完整 README、根 LICENSE、servoj_example.cpp、EliteDriver、ReverseInterface、RTSI／Primary 相关实现以及外部控制脚本的对应分支。
 
 ## 关联页面
 
@@ -110,7 +130,7 @@ sequenceDiagram
 - [Elite_Robots_CS_SDK 源码归档](../../sources/repos/elite_robots_cs_sdk.md)（<https://github.com/Elite-Robots/Elite_Robots_CS_SDK>）
 
 - [国内具身智能开源全景（微信公众号）](../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md)
-- 源码核对（2026-11-02）：Elite-Robots/Elite_Robots_CS_SDK@75bb7ea，读过 example/servoj_example.cpp、source/Elite/EliteDriver.cpp、source/resources/external_control.script（部分行）；时序图依据以上文件，未运行代码。
+- [官方固定提交 75bb7ea5](https://github.com/Elite-Robots/Elite_Robots_CS_SDK/tree/75bb7ea5d224ad3f4ada1c5f9012dc958020aad7)
 
 ## 推荐继续阅读
 

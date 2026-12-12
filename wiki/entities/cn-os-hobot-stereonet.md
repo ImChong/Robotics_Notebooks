@@ -1,12 +1,15 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
+status: complete
 updated: 2026-09-06
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+project_id: hobot-stereonet
+code: https://github.com/D-Robotics/hobot_stereonet
+original: ../../sources/repos/hobot_stereonet.md
 sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/hobot_stereonet.md
@@ -38,17 +41,22 @@ institutions:
 
 ## 核心原理
 
-| 字段 | 内容 |
-|------|------|
-| 机构 | 地瓜机器人 |
-| 类别 | 工程与工具 |
-| 官方组织 | https://github.com/D-Robotics |
+ROS 2 组件接收组合双目和两侧内参，预处理后将 NV12 左右图送入 D-Robotics BPU，再从模型输出恢复视差。源码区分针孔、等距/柱面等投影模型的视差转深度；输出深度、相机参数及可选点云，不含避障决策或机器人控制。
+
+```mermaid
+flowchart LR
+  A[左右图与标定] --> B[尺寸与极线校正]
+  B --> C[BPU 双目网络]
+  C --> D[视差及可选不确定度]
+  D --> E[相机模型转深度]
+  E --> F[深度和可选点云话题]
+```
 
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `hobot_stereonet` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+- 先按 README 选择 RDK 机型、模型和相机路径；同步校验左右顺序、时间戳和 CameraInfo 再看点云。
+- 默认在线双线程限队列并丢帧，单线程在线走异步任务。发布前还会丢未严格递增的结果时间戳。
+- 量测要分清输入采集、BPU、发布三段，不能用显示帧率推导最坏时延。
 
 ## 局限与风险
 
@@ -91,7 +99,7 @@ sequenceDiagram
     N->>V: /StereoNetNode/stereonet_pointcloud2、stereonet_visual
 ```
 
-图依据：D-Robotics/hobot_stereonet@f74a612，读过 `README.md`、`CMakeLists.txt`、`launch/stereonet_model_web_visual.launch.py`、`launch/stereonet_model.launch.py`、`src/stereonet_component.cpp`、`src/stereonet_process.cpp`（`init`/`forward`/`forward_sync`/`forward_async` 及其调用处）；`mipi_cam` 与 `pointcloud_web_viewer` 为外部包，仅按 launch 引用画出，内部未读。`infer_thread_num=1` 时走 `forward_async` 路径，图中未画。
+图依据：D-Robotics/hobot_stereonet@9490cd7，读过 `README.md`、`CMakeLists.txt`、`launch/stereonet_model_web_visual.launch.py`、`launch/stereonet_model.launch.py`、`src/stereonet_component.cpp`、`src/stereonet_process.cpp`（`init`/`forward`/`forward_sync`/`forward_async` 及其调用处）；`mipi_cam` 与 `pointcloud_web_viewer` 为外部包，仅按 launch 引用画出，内部未读。`infer_thread_num=1` 时走 `forward_async` 路径，图中未画。
 
 ## 关联页面
 
@@ -107,7 +115,7 @@ sequenceDiagram
 - [hobot_stereonet 源码归档](../../sources/repos/hobot_stereonet.md)（<https://github.com/D-Robotics/hobot_stereonet>）
 
 - [国内具身智能开源全景（微信公众号）](../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md)
-- 源码核对（2026-11-02）：D-Robotics/hobot_stereonet@f74a612，读过 README.md、CMakeLists.txt、launch/stereonet_model_web_visual.launch.py、launch/stereonet_model.launch.py、src/stereonet_component.cpp、src/stereonet_process.cpp；时序图依据以上文件，未运行代码。
+- 源码核对（2026-12-12）：D-Robotics/hobot_stereonet@9490cd7，读过 README.md、CMakeLists.txt、launch/stereonet_model_web_visual.launch.py、launch/stereonet_model.launch.py、src/stereonet_component.cpp、src/stereonet_process.cpp；时序图依据以上文件，未运行代码。
 
 ## 推荐继续阅读
 

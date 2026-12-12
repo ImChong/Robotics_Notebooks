@@ -2,15 +2,17 @@
 type: entity
 tags: [paper, 3d-reconstruction, meta, sparse-attention, inverse-rendering, object-centric]
 status: complete
-updated: 2026-09-16
+updated: 2026-12-12
 arxiv: "2604.05182"
 venue: "ECCV 2026 Long Oral"
 code: https://github.com/facebookresearch/Large-Sparse-Reconstruction-Model
 summary: "NSA 稀疏注意力把物体/图像 token 上下文扩到 prior SOTA 的 20×/2×+；两阶段 coarse-to-fine 前馈重建高保真可重光照 3D 资产（Meta Reality Labs）。"
 related:
   - ../methods/generative-world-models.md
+  - ../methods/visual-3d-reconstruction.md
   - ../comparisons/cnn-vs-vit-backbones.md
   - ../entities/paper-aurora-hand-reconstruction.md
+original: ../../sources/papers/lsrm_object_reconstruction_arxiv_2604_05182.md
 sources:
   - ../../sources/papers/lsrm_object_reconstruction_arxiv_2604_05182.md
   - ../../sources/sites/lsrm-project.md
@@ -70,6 +72,8 @@ flowchart LR
     E --> F[3D 表示]
     F --> G[NVS / 逆渲染重光照]
 ```
+
+粗层用于定位物体并产生粗体积；精层不是简单复制体素，而是利用粗层筛选有效体素、图像前景 token，再按块压缩、路由及选择注意力。§3.3 的跨模态块路由使用相机射线与三维块几何，§3.4 的序列并行用于平衡训练显存与负载，不等于部署时每样本有同样加速。
 
 ## 评测与指标
 
@@ -135,12 +139,12 @@ sequenceDiagram
     Out->>Blender: mesh_rendering / video
 ```
 
-运行时对齐 README：`test_rgb.sh`（GSO NVS）、`test_brdf.sh`（ORB/DTC 逆渲染）、`test_brdf_video.sh`（无网络重渲染视频）。
+运行时按官方 [15fba9e 固定提交](https://github.com/facebookresearch/Large-Sparse-Reconstruction-Model/tree/15fba9e3987c08bc9d0081bc5aaef1460cfc7) 静态核对两个入口和 test_lrm_vol_sparse.py；RGB 和 BRDF 使用不同权重和输出：`test_rgb.sh`（GSO NVS）、`test_brdf.sh`（ORB/DTC 逆渲染）、`test_brdf_video.sh`（无网络重渲染视频）。
 
 ## 局限与风险
 
 - **CC BY-NC 4.0** 限制商业直接使用；机器人 sim 资产管线需合规审查。
-- DINOv3 权重 gated；Blender 路径需手动配置。
+- DINOv3 权重 gated；Blender 路径需手动配置。原文训练中每物体 12–16 个视图，8 视图 NVS 和 6 视图材料逆渲染是泛化实验；两种输出不能横比，且粗糙度、金属度和极小文字仍难恢复。
 
 ## 关联页面
 

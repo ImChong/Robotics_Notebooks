@@ -33,3 +33,9 @@
 
 - 实体页：[`wiki/entities/paper-sa-2512-01850-register-any-point.md`](../../wiki/entities/paper-sa-2512-01850-register-any-point.md)
 - 项目页：[`sources/sites/register-any-point.md`](../sites/register-any-point.md)
+
+## 本轮一手核对
+
+- **通读：** 已完成
+- [arXiv 2512.01850v2 原文](https://arxiv.org/html/2512.01850v2)：§1–5，补充材料 A–F，图/表含跨域 pairwise、multi-view、室内稀疏、严格阈值和离线 SLAM。核对对应官方仓 README 及 demo.py，固定 [876d48d](https://github.com/PRBonn/RAP/tree/876d48dda5ea6003911ce4b3ac43b4ac085e9502)。
+- §3.3 每步刚体投影与最终位姿恢复有不同职责；§4.5 即使在多视角规模占优也有全局注意力成本。A5000 表 2 的 test 8.9 秒/样本不能换算成在线里程计频率，附录的 SLAM 标为离线。

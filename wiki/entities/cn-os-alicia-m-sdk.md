@@ -1,25 +1,29 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+project_id: cn-os-alicia-m-sdk
+code: https://github.com/Synria-Robotics/Alicia-M-SDK
+original:
+  - ../../sources/repos/alicia-m-sdk.md
 sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/alicia-m-sdk.md
-summary: "玄雅科技 开源项目 Alicia-M-SDK（SDK/驱动）：Alicia-M 机械臂 SDK…"
+summary: "将 Alicia-M 的连接、PV 位置速度控制和 MIT 关节参数控制封装为 Python API。"
 institutions:
   - xuanya
 ---
 
-# Alicia-M-SDK
+# Alicia-M-SDK：Alicia-M 机械臂模式管理与执行 SDK
 
 ## 一句话定义
 
-**Alicia-M-SDK** 是 [玄雅科技](https://github.com/Synria-Robotics) 公开的 **SDK/驱动** 开源项目：Alicia-M 机械臂 SDK
+**[Alicia-M-SDK](https://github.com/Synria-Robotics/Alicia-M-SDK/tree/52dc617774a856fffa004cbf90f430e08f06ef29)**：将 Alicia-M 的连接、PV 位置速度控制和 MIT 关节参数控制封装为 Python API。
 
 ## 英文缩写速查
 
@@ -33,64 +37,45 @@ institutions:
 
 ## 为什么重要
 
-- 收录于 [国内具身智能开源全景（76 家 · 424 项）](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md) 的 **第五层** 分组。
-- 与 [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md) 同源策展；本页为 **独立详情节点**，便于从公司清单跳到机制与入口说明。
+创建对象后读取设备模式，关节 API 按当前模式分派 move_pv 或 move_mit。可从 [国内具身开源全景技术地图](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md) 查其在公司工具链中的位置。
 
 ## 核心原理
 
-| 字段 | 内容 |
-|------|------|
-| 机构 | 玄雅科技 |
-| 类别 | SDK/驱动 |
-| 官方组织 | https://github.com/Synria-Robotics |
+创建对象后读取设备模式，关节 API 按当前模式分派 move_pv 或 move_mit。位置目标用度作为输入时先转弧度；PV 路径由 JointController 调用设备层发送帧。
+
+```mermaid
+flowchart LR
+    I["模式与目标关节角"] --> P["PV 模式分派与发送"] --> O["反馈与退出"]
+```
 
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `Alicia-M-SDK` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+PV 关节示例发现当前非 PV 时要求用户确认再切换。示例的位置、速度与等待策略只对应这一入口，其他接口可选力矩相关参数。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+设备连接和切换模式需区分，后者不是每次发关节命令的必做步骤；示例中显式提示切换期间可能短暂失能。
+
+这里是固定源码的阅读核对，未运行代码或连接机器人。固定提交根 LICENSE 为 MIT。
 
 ## 源码运行时序图
 
-入口：`python examples/07_demo_move_joint.py --port <串口>`（Python SDK，PV 模式关节运动示例；所有示例均从 `alicia_m_sdk.create_robot()` 起步）。
-
 ```mermaid
 sequenceDiagram
-    participant EX as examples/07_demo_move_joint.py
-    participant CR as alicia_m_sdk.create_robot（__init__.py）
-    participant API as SynriaRobotAPI（api/synria_robot_api.py）
-    participant CN as _internal/connection.connect_once
-    participant DV as Device（hardware/device.py）
-    participant JC as JointController（execution/joint_control.py）
-    participant HW as Alicia-M（串口）
-    EX->>CR: create_robot(port=args.port)
-    CR->>CR: robocore.set_backend；非 "auto" 版本时 load_robot_model
-    CR->>API: SynriaRobotAPI(RobotConfig, robot_model)
-    CR->>API: connect()（port 为空时遍历 SerialPort.find_ports()）
-    API->>CN: connect_once(serial_port, device, codec, joint_ctrl, config)
-    CN->>DV: start()：启动 _read_loop 与 _poll_loop 线程
-    CN->>DV: auto_detect_aim / send_and_wait(CMD_VERSION)
-    CN->>CN: 按硬件版本 load_model_from_hw_version，按需 sync_control_mode
-    loop 后台线程
-        DV->>HW: _poll_loop：周期性发送 0x06 关节状态查询帧
-        HW-->>DV: _read_loop：read_frame → Frame.decode → _dispatch_response
-        DV->>DV: _handle_joint_state 更新 StateCache
-    end
-    EX->>API: switch_mode("pv")（若当前非 PV）
-    EX->>API: go_home(speed) 与 set_robot_state(target_joints, joint_format="deg", wait_for_completion=True)
-    API->>JC: move_pv(target_joints, ...)（mode 为 PV 时）
-    JC->>DV: send_pv(aim, positions, velocities)
-    DV->>HW: codec.encode_pv_control → send_frame → port.write
-    JC->>JC: _wait_for_target（读 StateCache 判断到位）
-    EX->>API: disconnect()
+    participant A as Alicia-M PV 示例
+    participant B as API 和 JointController
+    participant C as 设备和串口
+    A->>B: 建立连接并读取当前控制模式
+    A->>B: 非 PV 时经用户确认才请求切换
+    A->>B: 提交目标及单位速度
+    B->>B: 按当前模式分派 move_pv
+    B->>C: send_pv 由设备层封包
+    C-->>B: 提供关节反馈
+    B-->>A: 阻塞等待路径返回
+    A->>B: finally 断连
 ```
 
-图依据：Synria-Robotics/Alicia-M-SDK@52dc617，读过 docs/ARCHITECTURE.md（开头，标注为历史文档）、examples/07_demo_move_joint.py、alicia_m_sdk/__init__.py、api/synria_robot_api.py、execution/joint_control.py、hardware/device.py、_internal/connection.py（后四者为部分阅读，未读 serial_port.py、codec.py、frame.py）。
+图依据：[固定提交 52dc6177](https://github.com/Synria-Robotics/Alicia-M-SDK/tree/52dc617774a856fffa004cbf90f430e08f06ef29)。完整 README、根 LICENSE、关节 PV 示例、入口／门面、JointController 的模式与 move_pv、设备 PV 封包和连接接口。
 
 ## 关联页面
 
@@ -106,7 +91,7 @@ sequenceDiagram
 - [Alicia-M-SDK 源码归档](../../sources/repos/alicia-m-sdk.md)（<https://github.com/Synria-Robotics/Alicia-M-SDK>）
 
 - [国内具身智能开源全景（微信公众号）](../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md)
-- 源码核对（2026-11-02）：Synria-Robotics/Alicia-M-SDK@52dc617，读过 examples/07_demo_move_joint.py、alicia_m_sdk/__init__.py、alicia_m_sdk/api/synria_robot_api.py、alicia_m_sdk/execution/joint_control.py、alicia_m_sdk/hardware/device.py、alicia_m_sdk/_internal/connection.py（后四者为部分阅读）；时序图依据以上文件，未运行代码。
+- [官方固定提交 52dc6177](https://github.com/Synria-Robotics/Alicia-M-SDK/tree/52dc617774a856fffa004cbf90f430e08f06ef29)
 
 ## 推荐继续阅读
 

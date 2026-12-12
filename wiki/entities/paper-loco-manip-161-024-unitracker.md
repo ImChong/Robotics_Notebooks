@@ -2,7 +2,8 @@
 type: entity
 tags: [paper, humanoid, motion-tracking, whole-body-control, teacher-student, cvae, reinforcement-learning, sim2real, unitree-g1, loco-manipulation, loco-manip-161-survey, sjtu, shanghai-ai-lab, pku, zju, fudan, hkust-gz, shanghaitech]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-12
+project_id: humanoid-unitracker
 arxiv: "2507.07356"
 venue: arXiv
 related:
@@ -16,25 +17,23 @@ related:
   - ./paper-humanoid-gpt.md
   - ./paper-yahmp.md
   - ./unitree-g1.md
+original: ../../sources/papers/unitracker-arxiv-2507-07356v3.md
 sources:
+  - ../../sources/papers/unitracker-arxiv-2507-07356v3.md
   - ../../sources/papers/unitracker_arxiv_2507_07356.md
   - ../../sources/sites/humanoid-unitracker-github-io.md
   - ../../sources/repos/humanoid-unitracker.md
   - ../../sources/papers/loco_manip_161_survey_024_unitracker.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_loco_manip_161_survey.md
   - ../../sources/papers/humanoid_loco_manip_161_catalog.md
-summary: "UniTracker（arXiv:2507.07356）：SJTU/Shanghai AI Lab 等提出 Oracle（PPO 特权）→ CVAE 在线蒸馏的 G1 通才全身 tracker；partial/full 观测对齐 latent 缓解 MLP+DAgger 的朝向漂移与 OOD 退化；单策略跟 8k+ 动作并接 MDM/GVHMR 外部参考；截至 2026-09-18 训练代码未开源。"
+summary: "UniTracker v3 为 G1 提供特权教师、CVAE 学生和可选残差快速适应；手腕锁定后输出 23D 关节目标，真机学生只用本体与运动参考。"
 ---
 
-# UniTracker：通用全身运动跟踪（CVAE + 特权蒸馏）
-
-**UniTracker**（*Learning Universal Whole-Body Motion Tracker for Humanoid Robots*，[arXiv:2507.07356](https://arxiv.org/abs/2507.07356)，[项目页](https://yinkangning0124.github.io/Humanoid-UniTracker/)）由 **上海交通大学、上海人工智能实验室、上海创智学院、北京大学** 等联合提出：在 **Unitree G1** 上用 **两阶段** 管线——仿真 **Oracle 特权策略（PPO）** → **CVAE 在线蒸馏** 为可部署通才 tracker，在部分观测下仍保持动作多样性与全局一致性，并支持 **MDM 文本生成** 与 **GVHMR 视频估计** 等训练外参考源。
-
-本页同时收录于 [人形 Loco-Manip 161 篇长文](https://mp.weixin.qq.com/s/pACh9EhsISiyPGdiiR0C3A) **第 024/161** 篇（**01 运控基座与通用全身跟踪**）；161 清单早期摘要误写「相机/多视角观测」，**以 arXiv 正文为准：deploy 侧为 25 步本体历史 + 稀疏 goal，不依赖视觉**。
+# UniTracker: Learning Universal Whole-Body Motion Tracker for Humanoid Robots（通用全身运动跟踪）
 
 ## 一句话定义
 
-**用仿真特权 Oracle 训出高保真跟踪，再以 CVAE 把 full-observation 的全局意图对齐到 partial-observation prior，蒸馏成单策略 G1 tracker——相对 MLP+DAgger 更稳、更泛化，并可直接接文本/视频生成的参考流。**
+特权教师在仿真中学习跟踪，随后用 CVAE 在线蒸馏可部署学生；对特别困难的参考，arXiv v3 另增加冻结基座策略的残差解码器。部署侧用本体历史与运动参考，不用相机闭环。
 
 ## 英文缩写速查
 
@@ -54,110 +53,48 @@ summary: "UniTracker（arXiv:2507.07356）：SJTU/Shanghai AI Lab 等提出 Orac
 
 ## 为什么重要
 
-- **结构对症：** 指出 MLP 在 **部分观测** 下难以维持 **全局朝向/意图**，teacher–student 纯 DAgger 还会 **牺牲 motion diversity**；CVAE + prior/encoder 对齐是显式补 latent 多样性。
-- **161 地图坐标：** 属 **01 运控基座与通用全身跟踪**，与 [TWIST](./paper-twist.md)、[Humanoid-GPT](./paper-humanoid-gpt.md) 等同列「通才 tracker」线，但路线是 **CVAE 蒸馏** 而非 Transformer scaling 或遥操作数据环。
-- **下游可接：** 同一 deploy 策略可跟踪 **AMASS retarget**、**MDM 文本 motion**、**GVHMR 视频 motion**，适合作为 loco-manip 上层「参考从哪来都行」的底座。
-- **真机证据：** G1 上拉伸、武术、舞蹈、高踢、踢球、深蹲等 **单网络** 演示（项目页 + 论文 Fig. 1）。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号（161 清单） | 024/161 · 01 运控基座与通用全身跟踪 |
-| arXiv | [2507.07356](https://arxiv.org/abs/2507.07356)（2025-07-10） |
-| 项目页 | <https://yinkangning0124.github.io/Humanoid-UniTracker/> |
-| **机构** | 上海交通大学（SJTU）；上海人工智能实验室；上海创智学院；北京大学（PKU）；浙江大学（ZJU）；复旦大学（Fudan）；香港科技大学（广州）（HKUST-GZ）；上海科技大学（ShanghaiTech） |
-| 平台 | Unitree G1，29 DoF → **控 23 DoF**（6 腕关节锁定）；真机高约 1.3 m |
-| 仿真 | IsaacGym，**8192** 并行 env，domain randomization；MuJoCo sim-to-sim |
-| 数据 | AMASS → **11,313** SMPL 序列；H2O 风格两阶段 retarget；**PHC** 过滤过激动作 |
-| 开源（截至 2026-09-18） | **确认未开源**：GitHub 仅为项目页镜像；Code 按钮未启用；无权重 |
+纯 MLP 学生从部分观测模仿教师时，可能丢失全局朝向和对应参考的不同动作方式。CVAE 学生的可部署先验与特权后验做匹配，旨在保留这些差别；异常参考则可以选用单独的适应模块，而不是宣称基座网络总能跟踪。
 
 ## 核心原理
 
-### 两阶段训练（arXiv v1）
-
-| 阶段 | 输入观测 | 输出 | 要点 |
-|------|----------|------|------|
-| **Oracle（teacher）** | 仿真特权：刚体位姿/速度、关节量、goal 一帧差分等 | 23D 关节 PD 目标 | PPO + 课程奖励/终止/RSI |
-| **CVAE 蒸馏（student）** | Deploy：25 步本体历史 + 稀疏 goal | 同动作空间 | online distillation；**ε(z\|full)** 对齐 **ρ(z\|partial)** |
-
-> **项目页文案** 另述「第三阶段 adaptation module」微调难序列；**arXiv v1 正文以两阶段 CVAE 管线为主**。若后续版本或代码发布 third stage，以官方仓库为准更新。
-
-### Deploy 观测（与 161 清单纠偏）
-
-- **本体：** \(q_{t-25:t}, \dot q_{t-25:t}\)，根角速度、重力向量、历史动作（**无相机/多视角**）。
-- **Goal：** 参考高度、根朝向/速度差、相对根位移等稀疏目标量。
-- **CVAE：** Actor 输入 \((s^{p-deploy}, s^{g-deploy}, z)\)；若把 reference **再显式喂给 actor**，latent 作用消失，行为退化为普通 DAgger（论文消融）。
-
-### 流程总览
+- **Stage 1**：§II-B 的 AMASS 清洗和 PHC 过滤后得到 8,179 条训练动作；H2O 风格重定向到 G1。IsaacGym 中的教师以 PPO 训练，使用真实部署时不可直接取得的仿真刚体状态。29 DoF 是硬件规格，锁定六个腕自由度后策略动作是 23 维关节 PD 目标。
+- **Stage 2**：§II-D 在线蒸馏，学生走到的状态由教师给出动作监督；后验用特权观测、先验用部署观测并用 KL 项匹配。基座解码器用本体观测和 latent；显式参考再直接送给解码器是消融变体，不是默认接口。部署先验仍用参考信号。
+- **Stage 3**：§II-E 增加快速适应，冻结已训练参数，只用 RL 训残差解码器，再将残差与基座动作相加。难动作单独适应或批量适应，不能算同一未适应 checkpoint 的零样本成绩。
 
 ```mermaid
 flowchart TB
-  amass["AMASS 11,313\nSMPL 序列"]
-  retarget["H2O 风格 retarget\n→ G1 参考"]
-  phc["PHC 过滤\n去过激动作"]
-  oracle["Stage 1: Oracle PPO\n特权观测 · IsaacGym 8192"]
-  cvae["Stage 2: CVAE 在线蒸馏\nε(full) ↔ ρ(partial)"]
-  deploy["Deploy 策略\n25 步本体 + goal"]
-  sim2sim["MuJoCo 评测\nSR / MPKPE / Vel / Acc"]
-  real["Unitree G1 真机"]
-  mdm["下游: MDM 文本→SMPL"]
-  gvhmr["下游: GVHMR 视频→SMPL"]
-  amass --> retarget --> phc --> oracle --> cvae --> deploy
-  deploy --> sim2sim --> real
-  mdm --> retarget
-  gvhmr --> retarget
-  retarget --> deploy
+  S["AMASS 清洗与 PHC 过滤"] --> R["G1 重定向参考"]
+  R --> T["Stage 1：特权教师 PPO"]
+  T --> D["Stage 2：CVAE 在线蒸馏"]
+  D --> B["通用学生：本体历史与参考"]
+  B --> O["23D 关节目标"]
+  B --> A["困难参考：冻结基座训练残差"]
+  A --> O
 ```
-
-## 源码运行时序图
-
-**不适用**（截至 2026-09-18）：[yinkangning0124/Humanoid-UniTracker](https://github.com/yinkangning0124/Humanoid-UniTracker) 仅托管项目页静态文件，**无** `train` / `eval` / checkpoint 入口（归档见 [sources/repos/humanoid-unitracker.md](../../sources/repos/humanoid-unitracker.md)）。
-
-代码发布后预期路径：AMASS+retarget → IsaacGym Oracle PPO → CVAE distillation → MuJoCo 评测 → G1 真机 PD 环。
 
 ## 工程实践
 
-| 项 | 建议 / 论文设定 |
-|----|----------------|
-| **何时考虑 UniTracker** | 需要 **单策略** 跟大量 retarget 参考，且 deploy **只有本体+稀疏 goal**；怀疑 MLP+DAgger 在 OOD/朝向上漂移 |
-| **何时先用别的** | 今天要跑通复现 → [TWIST](./paper-twist.md) / [YAHMP](./paper-yahmp.md) / [Humanoid-GPT](./paper-humanoid-gpt.md) 等 **已开源** tracker；要极致 scaling → Humanoid-GPT；要消融试验台 → YAHMP |
-| **数据** | 务必 **PHC 过滤**；未过滤训练会过激、MPKPE 与 action rate 恶化（Fig. 4） |
-| **架构** | 第二段 **保留 CVAE latent**；勿把 reference 再堆进 actor 输入（latent 会被忽略） |
-| **开源** | 截至入库日 **无训练代码**；选型时按「方法可读、代码待发布」处理 |
+先用同一重定向参考对照基础学生、无 CVAE 学生和残差适应版本，不把后两阶段或上游 MDM/GVHMR 的效果混在一起。v3 的部署输入按论文口径包含 25 步本体历史，参考由已有运动序列提供；用于从视频提取人体参考的 GVHMR 不是执行时的视觉反馈回路。
 
-## 评测与指标
+## 实验与评测
 
-**仿真（Table I · All AMASS Train Dataset）：**
+v3 Table II 的 **All AMASS Train Dataset** 为仿真对照（不是留出集或真机）：UniTracker 91.82% 成功率，未用 CVAE 的 DAgger 为 88.03%，从头训练为 72.22%。MPKPE 对应 82.57、85.01、104.49，同表还分开报告成功回合子集。Table III 的噪声实验及 Fig. 4 的 MuJoCo 示例是鲁棒性证据；Fig. 5 适应实验比较训练曲线，不是零样本成功率。G1 另有定性动作演示，不能引用这些百分比作真机指标。
 
-| 方法 | SR↑ | MPKPE↓ | Vel-Dist↓ | Acc-Dist↓ |
-|------|-----|--------|-----------|-----------|
-| Train from Scratch | 58.32 | 145.59 | 12.35 | 10.11 |
-| DAgger w/o CVAE | 88.21 | 84.79 | 5.60 | 2.97 |
-| **UniTracker (Ours)** | **91.83** | **82.62** | **4.27** | **1.83** |
+## 与其他工作对比
 
-- 论文称 **单网络** 可跟 **8k+**  motions（含高动态）；指标另有 sim-to-sim、噪声级消融与 lateral squat 等 OOD 定性例（Fig. 3）。
-- **真机：** G1 多样动作；未在本页搬运全部逐条 benchmark。
-- **下游：** MDM 文本、GVHMR 视频 → retarget → 仿真/真机均可跟踪。
+[教师–学生 DAgger](../methods/teacher-student-dagger-training.md) 是训练过程；这里的关键是让后验与先验的 latent 对齐，再比较去掉 CVAE 的同类基线。与 [TWIST](./paper-twist.md) 同属全身执行层，而非动作语义规划层。
+
+## 源码运行时序图
+
+**不适用。** 作者站点和 [项目页镜像](https://github.com/yinkangning0124/Humanoid-UniTracker) 未见官方训练、残差快调或 G1 部署实现；上图为论文流程。未运行仿真或真机。
+
+## 局限与风险
+
+动作参考质量和重定向可行性仍决定上限，小样本实机演示不能覆盖训练集。旧版 v1 以两阶段为主，旧来源保留供历史对照；现有 v3 明确写了第三阶段，不能继续说它只有项目页提到。
 
 ## 结论
 
-**UniTracker 的价值在于用 CVAE 把「全局运动意图」锁进 latent，让 partial-observation 的 deploy 策略不必在 MLP+DAgger 里牺牲多样性——G1 上单策略 SR/MPKPE 全面优于无 CVAE 基线，但工程上仍等官方训练栈。**
-
-1. **真影响：CVAE + prior/encoder 对齐** — 相对 DAgger w/o CVAE，SR **+3.6 pt**、MPKPE **−2.2**（同表）；显式 reference 进 actor 则 latent 失效。
-2. **真影响：PHC 数据过滤** — 未过滤 AMASS 训练明显更过激、更不适合真机部署。
-3. **真影响：Oracle 特权阶段** — 相对 from-scratch，SR 自 58→92 量级，说明 distill 之前的高保真 teacher 是前提。
-4. **部署读法：** Deploy **不依赖视觉**；25 步本体历史 + 稀疏 goal，适合作为 loco-manip 低层 tracker。
-5. **下游读法：** 同一策略可吃 MDM/GVHMR 外部参考，适合「参考源多样化」系统栈。
-6. **工程读法：** **确认未开源**（2026-09-18）；复现前只能读论文/settings，不能假设 GitHub 仓可跑。
-7. **与 scaling 路线对照：** [Humanoid-GPT](./paper-humanoid-gpt.md) 走 **2B 帧 + Transformer**；UniTracker 走 **CVAE 结构 + 蒸馏**，数据规模论文未强调到 billion 级。
-
-## 常见误区
-
-1. **161 清单「相机/多视角」描述已过时** — 正文为 proprio + goal，不是 VLA 式视觉跟踪。
-2. **GitHub 仓 ≠ 训练代码** — 仅为 Nerfies 项目页；Code 按钮在 HTML 中被注释。
-3. **通才 tracker ≠ 任务语义** — 本工作解决 reference tracking，不替代上层 loco-manip 规划或操作意图。
-4. **项目页「三阶段」与 arXiv v1** — 以 PDF 两阶段为准；第三 adaptation 待代码/新版论文核实。
+先明确是否需要跨参考通用跟踪，或允许为困难动作增加适应训练；两者的训练预算和指标不同。
 
 ## 关联页面
 
@@ -173,7 +110,9 @@ flowchart TB
 
 ## 参考来源
 
-- [unitracker_arxiv_2507_07356.md](../../sources/papers/unitracker_arxiv_2507_07356.md) — arXiv 摘要、方法、Table I 与开源核查
+- [arXiv v3 全文核对](../../sources/papers/unitracker-arxiv-2507-07356v3.md)
+
+- [unitracker_arxiv_2507_07356.md](../../sources/papers/unitracker_arxiv_2507_07356.md) — 旧版 v1 历史归档，不与 v3 表格并用
 - [humanoid-unitracker-github-io.md](../../sources/sites/humanoid-unitracker-github-io.md) — 项目页与 Code 未启用结论
 - [humanoid-unitracker.md](../../sources/repos/humanoid-unitracker.md) — GitHub 镜像仓结构
 - [loco_manip_161_survey_024_unitracker.md](../../sources/papers/loco_manip_161_survey_024_unitracker.md) — 161 篇策展摘录

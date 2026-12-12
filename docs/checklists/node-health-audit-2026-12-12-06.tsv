@@ -23,13 +23,13 @@ wiki/formalizations/behavior-cloning-loss.md	1/3	3/3	已补至满分	0
 wiki/formalizations/contact-complementarity.md	1/3	3/3	已补至满分	0		
 wiki/formalizations/damped-systems.md	2/3	3/3	已补至满分	0		
 wiki/formalizations/foundation-policy-alignment.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	
-wiki/formalizations/generative-foundations.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限；未声明 original	
+wiki/formalizations/generative-foundations.md	1/3	3/3	已补至满分	0		
 wiki/formalizations/homogeneous-coordinates-transform.md	1/3	3/3	已补至满分	0		
 wiki/formalizations/kkt-conditions.md	2/3	3/3	已补至满分	0		
 wiki/formalizations/ode-solving-methods.md	2/3	2/3	本轮核对仍有证据缺口	4	未声明 original；仓内作者文抓取保留了解析与数值小节，但公式在抽取时脱落（例如 §1.1 的阶数示例无方程）；本轮未取得可核对公式的原始页面。官方数值接口文档不能替代这篇综合原文。	https://mp.weixin.qq.com/s/lwU-BERDRRKifsF7nr8wkg
-wiki/formalizations/symmetric-cone-programming.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践、局限、关联；未声明 original	
+wiki/formalizations/symmetric-cone-programming.md	1/3	3/3	已补至满分	0		
 wiki/formalizations/tan-norm-rotation.md	1/3	3/3	已补至满分	0		
-wiki/formalizations/variational-objective.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	
+wiki/formalizations/variational-objective.md	1/3	3/3	已补至满分	0		
 wiki/methods/adadelta.md	1/3	3/3	已补至满分	0		
 wiki/methods/adagrad.md	1/3	3/3	已补至满分	0		
 wiki/methods/adaptive-computed-torque-control.md	2/3	3/3	已补至满分	0		
@@ -37,8 +37,8 @@ wiki/methods/ams.md	1/3	3/3	已补至满分	0
 wiki/methods/bc-z.md	1/3	3/3	已补至满分	0		
 wiki/methods/bfgs.md	1/3	3/3	已补至满分	0		
 wiki/methods/conjugate-gradient-method.md	1/3	3/3	已补至满分	0		
-wiki/methods/contact-net.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/perception.md
-wiki/methods/dynamic-manipulation-mocap-hand-open-loop.md	2/3	2/3	待核对	4	未声明 original	
+wiki/methods/contact-net.md	1/3	1/3	本轮核对仍有证据缺口	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original；旧页归给 Qin 等（2020）的同名题名未能匹配出版商、DOI 或 arXiv；已核实的 Contact-GraspNet 是另一个已有独立节点的工作，不能借它给旧引用补分。	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/perception.md；https://arxiv.org/abs/2103.14127
+wiki/methods/dynamic-manipulation-mocap-hand-open-loop.md	2/3	3/3	已补至满分	0		
 wiki/methods/efgcl.md	1/3	3/3	已补至满分	0		
 wiki/methods/feedback-linearization-control.md	2/3	3/3	已补至满分	0		
 wiki/methods/fuzzy-logic-control.md	2/3	3/3	已补至满分	0		
@@ -48,7 +48,7 @@ wiki/methods/informed-rrt-star.md	1/3	3/3	已补至满分	0
 wiki/methods/iterative-learning-control.md	2/3	3/3	已补至满分	0		
 wiki/methods/line-search-steepest-descent.md	1/3	3/3	已补至满分	0		
 wiki/methods/mbpo.md	1/3	3/3	已补至满分	0		
-wiki/methods/mit-joint-impedance-mode-tuning.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限、关联；未声明 original	
+wiki/methods/mit-joint-impedance-mode-tuning.md	1/3	3/3	已补至满分	0		
 wiki/methods/mrac.md	2/3	3/3	已补至满分	0		
 wiki/methods/mt-opt.md	1/3	3/3	已补至满分	0		
 wiki/methods/mu-synthesis-control.md	2/3	3/3	已补至满分	0		
@@ -62,13 +62,13 @@ wiki/methods/recursive-least-squares-control.md	2/3	3/3	已补至满分	0
 wiki/methods/rmsprop.md	1/3	3/3	已补至满分	0		
 wiki/methods/sgd-momentum.md	1/3	3/3	已补至满分	0		
 wiki/methods/sgd.md	1/3	3/3	已补至满分	0		
-wiki/methods/skeleton-action-recognition.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践；未声明 original	
+wiki/methods/skeleton-action-recognition.md	1/3	3/3	已补至满分	0		
 wiki/methods/sliding-mode-control.md	2/3	3/3	已补至满分	0		
 wiki/methods/ssrm-steady-state-response-method.md	2/3	3/3	已补至满分	0		
 wiki/methods/switch-framework.md	1/3	3/3	已补至满分	0		
-wiki/methods/truncated-newton.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/second_order_optimizers.md
-wiki/methods/two-phase-cfd-volume-of-fluid.md	2/3	2/3	已有缺口记录	12	归档明确标记未通读；status=draft 限分	sources/blogs/wechat_freedof_two_phase_cfd_2026-12-05.md#L8（归档记录：用户提供的 ReadGZH 缓存可读至 §6.1；第 1–5 部分的文字可用，但部分公式缺失，后续正文和参考文献未获得。微信直链未能打开，不将缓存标为全文。）：归档明确标记未通读
-wiki/methods/unsupervised-clustering-fault-compensation.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
+wiki/methods/truncated-newton.md	1/3	3/3	已补至满分	0		
+wiki/methods/two-phase-cfd-volume-of-fluid.md	2/3	2/3	本轮核对仍有证据缺口	12	归档明确标记未通读；status=draft 限分；作者刊文的可用缓存缺公式且只截到 §6.1；本轮按题名和署名复查未取得同一全文。Hirt–Nichols、Hysing 与 Basilisk 是独立原文，不能作为这篇教程通读凭证。	sources/blogs/wechat_freedof_two_phase_cfd_2026-12-05.md#L8（归档记录：用户提供的 ReadGZH 缓存可读至 §6.1；第 1–5 部分的文字可用，但部分公式缺失，后续正文和参考文献未获得。微信直链未能打开，不将缓存标为全文。）：归档明确标记未通读；https://mp.weixin.qq.com/s/6R_vskBh9G6JL4VUk4LO4A
+wiki/methods/unsupervised-clustering-fault-compensation.md	2/3	3/3	已补至满分	0		
 wiki/overview/agibot-release-category-01-data-entry.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_ai_lab_agibot_june_2026_release.md
 wiki/overview/agibot-release-category-03-world-model.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_ai_lab_agibot_june_2026_release.md
 wiki/overview/agibot-release-category-04-execution-vla.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_ai_lab_agibot_june_2026_release.md

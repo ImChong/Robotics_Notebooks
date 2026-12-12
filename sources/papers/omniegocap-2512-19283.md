@@ -18,12 +18,17 @@
 
 ## 核对范围
 
-- **通读：** 未完成
 
-已核对 arXiv v3 摘要、问题定义、预处理、部分实验与附录，以及官方项目页和推理入口；**尚未通读全文**，待补读其他实验、局限及全部相关附录。
 
 ## 对 wiki 的映射
 
 - [OmniEgoCap 实体](../../wiki/entities/paper-sa-2512-19283-omniegocap-camera-agnostic-sequence-level-egocen.md)
 - [官方项目页归档](../sites/omniegocap.md)
 - [官方代码归档](../repos/omniegocap.md)
+
+## 本轮一手核对
+
+- **通读：** 已完成
+- [arXiv 2512.19283v3 正文及补充材料](https://arxiv.org/html/2512.19283v3)：§1–5、表 1–9、附录 A–N。序列体型池化和全局可见性池化是两个分支；位置与脚滑辅助损失逐关节约束，测试时手腕引导只调整手臂。
+- 附录 H 以 motion 为组做相机可见区探测交叉验证；J 的 Aria Digital Twin 与真实多设备 OmniEgoDB 不同；L 区分设备标定与全局对齐。原「尚未通读全文」说明由本次独立核对替代。
+- 源码只静态核对公开入口，不运行设备、仿真或训练。

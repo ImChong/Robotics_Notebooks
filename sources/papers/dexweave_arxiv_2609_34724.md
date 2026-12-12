@@ -9,6 +9,8 @@
 - **数据：** <https://huggingface.co/datasets/naichuan04/DexWeave>
 - **相关归档：** [项目页](../sites/dexweave.md) · [代码](../repos/dexweave.md)
 - **作者：** Naichuan Sun、Haotian Shen、Yizhang Zhang、Luying Feng、Haoze Wang、Yuanbo Xiangli、Yaochu Jin、Peidong Liu
+- **通读：** 已完成
+- **核对范围：** [arXiv v1](https://arxiv.org/html/2609.34724v1) 正文 §1–5、附录 A–E、Tables 1–13 和参考文献。代码以 12 月公开的重定向快照为准，不把 README 与研究训练代码等同。
 - **入库日期：** 2026-10-05
 - **摘要：** 交互一致重定向、解剖结构化策略与 G1/灵巧手部署。
 - **详情：** [DexWeave](../../wiki/entities/paper-dexweave-humanoid-loco-manipulation.md)

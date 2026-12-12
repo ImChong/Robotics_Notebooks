@@ -7,11 +7,14 @@ venue: "ICRA 2021"
 code: https://github.com/PRBonn/puma
 related:
   - ../methods/lidar-odometry-fusion.md
+  - ../methods/robot-visual-perception.md
   - ../comparisons/lidar-slam-lio-vio-selection.md
   - ../overview/navigation-slam-autonomy-stack.md
   - ./paper-scan2mesh-cvpr2019-dai.md
   - ./paper-points-as-tori.md
   - ./fast-lio.md
+project_id: puma-lidar-mesh-odometry
+original: ../../sources/papers/puma_icra_2021_vizzo.md
 sources:
   - ../../sources/papers/puma_icra_2021_vizzo.md
   - ../../sources/repos/puma.md
@@ -75,7 +78,7 @@ flowchart LR
 
 ### 地图：Poisson mesh
 
-- 从累积（或窗口）点云运行 **Poisson Surface Reconstruction**，得到 **三角 mesh** 全局地图。
+- 以最近 N 帧形成局部点云，重建三角网格并剪去密度最低的 10% 顶点。局部网格用于配准；每隔 M 帧才拼入用于输出的全局网格，论文设 N=M=30。全局网格不回馈定位，无回环。
 - 相对 **TSDF 体素**：mesh 表面更 **连续**；相对 **surfel**：更少碎片、更适合射线求交。
 
 ### 位姿：frame-to-mesh
@@ -100,30 +103,35 @@ flowchart LR
 
 ## 源码运行时序图
 
-节点对齐 [`sources/repos/puma.md`](../../sources/repos/puma.md)：
+对齐 [62a1837 固定发布树](https://github.com/PRBonn/puma/tree/62a1837c0f1fed37e0706304c8b25cfdf4d7277d) 的 SLAM 主入口；独立 ICP 脚本不是主入口的子进程。
 
 ```mermaid
 sequenceDiagram
-    autonumber
-    actor Dev as 开发者
-    participant Docker as docker-compose apps
-    participant Conv as bin2ply.py
-    participant Pipe as puma_pipeline.py
-    participant PSR as run_poisson.py
-    participant ICP as icp_frame_2_mesh.py
-    participant Emb as Embree raycast
-    participant Out as results/*.ply + *.txt
-    Dev->>Docker: make && export DATASETS
-    Dev->>Conv: KITTI .bin → .ply
-    Dev->>Pipe: --dataset ply --sequence 07
-    loop 每帧扫描
-        Pipe->>Emb: scan 点 → mesh 射线交
-        Emb->>ICP: scan-to-mesh 对应
-        ICP->>Pipe: P2L 更新 6DoF
-        Pipe->>PSR: 累积点云 → 更新 mesh
+  participant U as 本地调用
+  participant P as apps/pipelines/slam/puma_pipeline.py
+  participant R as puma.registration
+  participant M as puma.mesh
+  U->>P: 读取 YAML 与按序排列的 PLY 扫描
+  loop 每次迭代更新位姿及局部窗口
+    alt 局部网格为空
+      P->>R: run_icp 扫描到上一帧
+    else 已有局部网格
+      P->>R: register_scan_to_mesh
     end
-    Pipe->>Out: mesh .ply + 位姿 .txt + 配置 .yml
+    R-->>P: 估计位姿增量
+    P->>P: 累积位姿并将新扫描添入窗口
+    opt 局部窗口满足阈值或末帧
+      P->>M: create_mesh_from_map
+      M-->>P: 局部网格
+    end
+    opt 建图开启且达到全局更新间隔
+      P->>P: 合并局部网格，去重三角形与顶点
+    end
+  end
+  P-->>U: 写配置与相机坐标约定的位姿；建图开启时输出全局 PLY
 ```
+
+默认 config 的 method 为 p2l、strategy 为 raycasting、threshold 为 1.0 m；数值与论文实验一致不等于运行结果已复现。
 
 ## 工程实践
 
@@ -136,14 +144,14 @@ sequenceDiagram
 | **可视化** | Open3D / MeshLab / CloudCompare |
 | **注意** | 全序列较慢；非 ROS 实时节点；需自备 KITTI / Mai City |
 
-## 评测
+## 实验与评测
 
 | 项 | 内容 |
 |----|------|
 | **基准** | KITTI Odometry（如 seq `00`、`07`）；Mai City |
 | **传感器** | 64-beam Velodyne 类 |
 | **定性** | README 对比 surfel / TSDF / PUMA mesh（KITTI `00`） |
-| **读法** | 关注 **mesh 地图质量 + 里程计稳定性**；与 FAST-LIO 等需同协议数值对比时再查原论文表 |
+| **量化** | Mai City 共用真值位姿、3 cm 阈值时 F-score 为 95.91，surfel 85.48、TSDF 82.60（表 I）；KITTI 表 II 使用 100–800 m 轨迹片段。两者不可混作位姿指标 |
 
 ## 结论
 
@@ -163,6 +171,8 @@ sequenceDiagram
 - **退化几何：** 长廊、开阔平面等与点云 ICP 类似的退化仍可能发生。
 
 ## 关联页面
+
+- [机器人视觉感知流程](../methods/robot-visual-perception.md)：对照几何观测与位姿输出接口。
 
 - [Gauss-Newton（高斯-牛顿法）](../methods/gauss-newton.md) — scan-to-mesh 的点到平面配准可沿残差线性化分析，射线数据关联与网格质量仍会限制收敛。
 

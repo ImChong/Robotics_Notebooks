@@ -2,7 +2,8 @@
 type: entity
 tags: [paper, loco-manipulation, loco-manip-161-survey, loco-manip-contact-survey, heterogeneous-control, impedance-control, force-position-control, teleoperation, imitation-learning, humanoid, ucsd]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
+project_id: hmc-heterogeneous-meta-control
 arxiv: "2511.14756"
 venue: "ICRA 2026 / RSS 2025 WCBM Spotlight"
 related:
@@ -10,14 +11,16 @@ related:
   - ../overview/loco-manip-161-category-02-upper-body-interface.md
   - ../overview/loco-manip-contact-category-04-post-contact-stability.md
   - ../concepts/hybrid-force-position-control.md
+original: ../../sources/papers/hmc_arxiv_2511_14756.md
 sources:
+  - ../../sources/papers/hmc_arxiv_2511_14756.md
   - ../../sources/papers/loco_manip_161_survey_039_hmc.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_loco_manip_161_survey.md
   - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
-summary: "HMC（Learning Heterogeneous Meta-Control for Contact-Rich Loco-Manipulation）把 position、impedance、hybrid force-position 三类控制 profile 在 torque space 连续混合；HMC-Policy 用 MoE routing 从大量位置数据和少量力感知示范中学习，在擦白板、开抽屉等真机任务相对基线提升超过 50%。"
+summary: "HMC（Learning Heterogeneous Meta-Control for Contact-Rich Loco-Manipulation）把 position、impedance、hybrid force-position 三类控制 profile 在 torque space 连续混合；HMC-Policy 用 MoE routing 从大量位置数据和少量力感知示范中学习，G1 真机三项量化任务中，作者报告 93%、93%、87% 成功率，每个策略设置 15 次。"
 ---
 
-# HMC
+# HMC: Learning Heterogeneous Meta-Control for Contact-Rich Loco-Manipulation（接触丰富移动操作的异构元控制）
 
 **HMC**（*Learning Heterogeneous Meta-Control for Contact-Rich Loco-Manipulation*）关注一个工程上很真实的问题：同一个人形任务里，free-space 需要精准位置控制，擦拭/插入需要柔顺，抽屉/门又需要力位混合。HMC 用 torque-space blending 和 mixture-of-experts policy 学习何时切换/混合这些控制模式。
 
@@ -41,7 +44,7 @@ HMC 是一种异构元控制框架，用连续控制模式混合和专家路由�
 - **控制模式单一会失败**：高刚度插入会抖动/过力；低刚度又不能对齐/发力。HMC 把模式选择作为策略输出的一部分。
 - **遥操作和 policy 共用接口**：HMC-Controller 同时服务人类示范采集与自主策略部署，减少示范/执行接口不一致。
 - **数据利用更现实**：大量 position-only demonstrations + 少量 fine-grained force-aware demonstrations，比全量高质量力控示范更可获得。
-- **真机任务贴近接触本质**：螺母插入拧紧、peg-in-hole、擦白板、开门、整理椅子、微波炉、穿衣/拍背按摩等。
+- **真机量化任务**：擦拭、双臂无夹具举瓶、插入把手并拉开磁吸抽屉。其余演示不纳入 Table II。
 
 ## 流程总览
 
@@ -72,16 +75,14 @@ HMC-Controller 将 position、impedance、hybrid force-position controller 的 a
 
 ### 3. 为什么比 ACT(meta) 更合适
 
-ACT 适合动作 chunk imitation，但如果输出只落在单一控制 profile，遇到 contact-rich 任务时要么太硬，要么太软。HMC 把控制 profile 本身显式纳入动作空间，降低模仿策略承担的物理补偿难度。
+ACT (vanilla) 只用位置数据，ACT (meta) 则同时预测轨迹与控制模式，但使用硬路由。两者不是同一个对照。HMC 把控制 profile 本身显式纳入动作空间，降低模仿策略承担的物理补偿难度。
 
 ## 评测与结果
 
-> 论文与项目页 <https://loco-hmc.github.io> 未公开逐任务量化表，本节按可核实的定性结论整理，具体数字以原文为准（清单索引）。
-
-- **任务族：** 螺母插入拧紧、peg-in-hole、擦白板、开门 / 开抽屉、整理椅子、微波炉开关、穿衣 / 拍背按摩等接触丰富真机任务，覆盖 free-space、柔顺接触与力位混合三类物理需求。
-- **主对照：** 以 ACT(meta) 等单一控制 profile 的模仿基线为参照——单 profile 遇 contact-rich 任务要么太硬（抖动 / 过力）要么太软（对不齐 / 发不出力）。
-- **主结论：** 在上述 challenging 真机任务上，HMC 相对基线取得 **超过 50% 的相对提升**（论文口径）。
-- **配方取向：** 强调「大量 position-only 示范预训练 + 少量 force-aware 多专家数据微调 + soft router」的组合价值；论文未公开逐项消融数字，本页不臆造具体百分比。
+- **Table II，G1 真机：** 擦拭 / 双臂举瓶 / 开抽屉分别为 93% / 93% / 87%；ACT (meta) 为 47% / 67% / 47%。每个策略设置测试 15 次，百分比经四舍五入。
+- **主对照：** Table I 在未见配置上报告举瓶 80%（硬路由 53%）；抽屉插入、拉动均为 67%（硬路由 53% 和 47%）。插入和拉动列不能相加，也不充当端到端成功率。
+- **主结论：** 模式混合改善了这些特定配置的接触操作；不等于无条件稳定或通用力控制。
+- **配方取向：** 强调「大量 position-only 示范预训练 + 少量 force-aware 多专家数据微调 + soft router」的组合价值。Fig. 5 展示一条抽屉轨迹中路由和右手刚度的变化，没有给通用稳定性保证。
 
 ## 源码运行时序图
 
@@ -95,26 +96,26 @@ ACT 适合动作 chunk imitation，但如果输出只落在单一控制 profile�
 | 代码 | 未开放可运行训练/部署代码，仅见项目页仓库 |
 | 控制接口 | position / impedance / hybrid force-position torque-space blending |
 | 策略 | shared transformer trunk + multi-expert heads + soft router |
-| 报告效果 | 真机 challenging tasks 相对 baselines **over 50% relative improvement** |
+| 报告效果 | G1 真机成功率和分阶段消融见 Tables I–II |
 
 ## 结论
 
 **HMC 的关键判断是：contact-rich 任务的难点不在动作序列本身，而在控制模式——所以它把 position / impedance / hybrid 力位这三种 profile 显式放进动作空间，用 torque-space 连续混合替代硬切状态机。**
 
 - 真正起作用的是控制器与策略两侧同时改：controller 侧允许 stiffness/force profile 平滑变化，policy 侧用 soft router 在不同接触阶段混合专家输出，把物理补偿从「网络隐式承担」变成「显式建模」。
-- 数据配方比结构更具现实意义：大量 position-only 示范预训练 shared trunk 与 position expert 拿到 free-space prior，再用少量 force-aware 多专家数据微调全部参数与 router；论文口径是真机 challenging 任务相对基线 **超过 50% 相对提升**。
-- 同一套 HMC-Controller 同时服务人类示范采集与自主策略部署，减少示范接口与执行接口不一致——这是它比 ACT(meta) 类单 profile 模仿更适配接触任务的另一层原因。
+- 数据配方比结构更具现实意义：大量 position-only 示范预训练 shared trunk 与 position expert 拿到 free-space prior，再用少量 force-aware 多专家数据微调全部参数与 router。
+- 同一套 HMC-Controller 同时服务人类示范采集与自主策略部署，减少示范接口与执行接口不一致——这是它比 ACT(meta) 类硬路由模仿更适配接触任务的另一层原因。
 - 适用边界是低层力矩/阻抗可控的平台；高层任务分解不在本文范围，它回答「接触时怎么用力」，不回答「该做哪一步」。
-- 复现风险明确：项目页未公开逐任务量化表与可运行代码，profile blending 细节难以复核；与 [WT-UMI](./paper-loco-manip-07-wt-umi.md) 从触觉力监督与 admittance 执行侧切入是互补关系，不是替代。
+- 复现风险明确：论文给出量化结果，项目未开放可运行代码，仍不能复核实现；与 [WT-UMI](./paper-loco-manip-07-wt-umi.md) 从触觉力监督与 admittance 执行侧切入是互补关系，不是替代。
 
 ## 与其他工作对比
 
 对照本页 [核心原理](#核心原理详细) 中明确点名的基线与 [关联页面](#关联页面) 的相关工作，均为定性维度：
 
-| 维度 | HMC | ACT(meta) 单 profile 模仿 | [WT-UMI](./paper-loco-manip-07-wt-umi.md) |
+| 维度 | HMC | ACT(meta) 硬路由模仿 | [WT-UMI](./paper-loco-manip-07-wt-umi.md) |
 |------|-----|---------------------------|-------------------------------------------|
-| 控制模式 | position / impedance / hybrid 力位在 torque space **连续混合** | 单一控制 profile | tactile admittance 柔顺执行 |
-| 模式选择 | soft router **显式纳入动作空间** | 由网络隐式补偿物理 | 力监督参考 + admittance 修正 |
+| 控制模式 | position / impedance / hybrid 力位在 torque space **连续混合** | 离散 control profile | tactile admittance 柔顺执行 |
+| 模式选择 | soft router **显式纳入动作空间** | 单头预测，硬切控制模式 | 力监督参考 + admittance 修正 |
 | 数据配方 | 大量位置示范 + 少量力感知示范 | 单类示范 | 人类 / 遥操作触觉力数据 |
 | 力信息角色 | 混合控制目标之一 | 无显式力项 | planner 预测力 + 执行参考 |
 | 主要侧重 | **控制模式路由** | 动作 chunk 模仿 | 示范接口 + 力监督规划 |
@@ -130,6 +131,9 @@ ACT 适合动作 chunk imitation，但如果输出只落在单一控制 profile�
 
 ## 关联页面
 
+- [移动操作](../tasks/loco-manipulation.md)
+- [遥操作](../tasks/teleoperation.md)
+
 - [机器人操作](../tasks/manipulation.md) — 延伸阅读，对照机器人操作任务。
 - [Loco-Manip 接触分类 04：接触后如何稳住](../overview/loco-manip-contact-category-04-post-contact-stability.md)
 - [161 篇 · 02 上半身接口](../overview/loco-manip-161-category-02-upper-body-interface.md)
@@ -139,6 +143,8 @@ ACT 适合动作 chunk imitation，但如果输出只落在单一控制 profile�
 - [FALCON](./paper-loco-manip-161-109-falcon.md)
 
 ## 参考来源
+
+- [arXiv 原文归档](../../sources/papers/hmc_arxiv_2511_14756.md)
 
 - [loco_manip_161_survey_039_hmc.md](../../sources/papers/loco_manip_161_survey_039_hmc.md)
 - [humanoid_loco_manip_161_catalog.md](../../sources/papers/humanoid_loco_manip_161_catalog.md)

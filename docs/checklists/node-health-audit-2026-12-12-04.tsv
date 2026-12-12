@@ -212,7 +212,7 @@ wiki/entities/paper-promo.md	2/3	2/3	待核对	4	未声明 original	已有带完
 wiki/entities/paper-propra-fingertip-anchoring.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
 wiki/entities/paper-proxidex.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_12_papers_vla_deploy_2026-09-16.md
 wiki/entities/paper-puffin-world.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-puma-lidar-mesh-odometry.md	2/3	2/3	待核对	4	未声明 original	
+wiki/entities/paper-puma-lidar-mesh-odometry.md	2/3	3/3	已补至满分	0		
 wiki/entities/paper-pvra.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践、局限、关联；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_video_contact_control_10_papers_2026-08-22.md
 wiki/entities/paper-pyrua-datafarm.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
 wiki/entities/paper-qbd-vla.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md
@@ -349,20 +349,20 @@ wiki/entities/paper-sa-2409-16784-wmp-world-model-based-perception-for-visual-le
 wiki/entities/paper-sa-2505-11528-ladi-wm-a-latent-diffusion-based-world-model-for.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践；未声明 original	
 wiki/entities/paper-sa-2508-08706-omnivtla-vision-tactile-language-action-model-wi.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践；未声明 original	
 wiki/entities/paper-sa-2510-20808-the-reality-gap-in-robotics-challenges-solutions.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-sa-2512-01850-register-any-point.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-sa-2512-16793-physbrain-human-egocentric-data-as-a-bridge-from.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_9_papers_resources_effvla_2026-09-15.md
-wiki/entities/paper-sa-2512-19283-omniegocap-camera-agnostic-sequence-level-egocen.md	1/3	1/3	已有缺口记录	6	缺阅读骨架：为什么重要、工程实践、局限；归档明确标记未通读	sources/papers/omniegocap-2512-19283.md#L21：归档明确标记未通读
+wiki/entities/paper-sa-2512-01850-register-any-point.md	2/3	3/3	已补至满分	0		
+wiki/entities/paper-sa-2512-16793-physbrain-human-egocentric-data-as-a-bridge-from.md	2/3	3/3	已补至满分	0		
+wiki/entities/paper-sa-2512-19283-omniegocap-camera-agnostic-sequence-level-egocen.md	1/3	3/3	已补至满分	0		
 wiki/entities/paper-sa-2601-20321-taf-vla-tactile-force-alignment-in-vision-langua.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践；未声明 original	
 wiki/entities/paper-sa-2602-10098-vla-jepa-enhancing-vision-language-action-model.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/repos/lerobot.md
 wiki/entities/paper-sa-2603-26639-geosr.md	2/3	2/3	待核对	4	未声明 original	
 wiki/entities/paper-sa-2603-26661-gaussiangpt.md	2/3	2/3	待核对	4	未声明 original	
 wiki/entities/paper-sa-2603-27891-poppy-polarization-normal-estimation.md	2/3	2/3	待核对	4	未声明 original	
 wiki/entities/paper-sa-2604-03564-coprime-psi-wavefront-sensing.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-sa-2604-05182-lsrm.md	2/3	2/3	待核对	4	未声明 original	
+wiki/entities/paper-sa-2604-05182-lsrm.md	2/3	3/3	已补至满分	0		
 wiki/entities/paper-sa-2605-13335-ego2world-compiling-egocentric-cooking-videos-in.md	2/3	3/3	已补至满分	0		
 wiki/entities/paper-sa-2606-00829-the-right-inference-strategy-is-all-you-need-nea.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-sa-2606-22094-lays.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-sa-2607-01987-geosubprobe.md	2/3	2/3	待核对	4	未声明 original	
+wiki/entities/paper-sa-2606-22094-lays.md	2/3	3/3	已补至满分	0		
+wiki/entities/paper-sa-2607-01987-geosubprobe.md	2/3	3/3	已补至满分	0		
 wiki/entities/paper-sa-2607-25754-cooperative-multi-uav-navigation-madrl.md	2/3	2/3	待核对	4	未声明 original	
 wiki/entities/paper-sa-2608-13723-graph-mambanav.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、核心原理／核心机制／方法栈／流程总览；未声明 original	
 wiki/entities/paper-sa-ego-005-ego4d-privacy-ethics-framework.md	2/3	3/3	已补至满分	0		

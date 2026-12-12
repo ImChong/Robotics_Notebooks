@@ -18,3 +18,10 @@
 ## 对 wiki 的映射
 
 - [wiki/entities/cn-os-gloria-m-sdk.md](../../wiki/entities/cn-os-gloria-m-sdk.md)
+
+## 固定官方原始资料
+
+- **提交：** [f034f2632461e988c94c40d747aac8e7564591c6](https://github.com/Synria-Robotics/Gloria-M-SDK/tree/f034f2632461e988c94c40d747aac8e7564591c6)
+- **通读：** 已完成
+- **核对范围：** 完整 README、根 LICENSE、PV 示例、门面、MotorAPI/MotionAPI、CanController 及串口转 CAN 层代码。
+- **执行验证：** 未运行代码、仿真或真机；覆盖所述代码路径而非全仓。

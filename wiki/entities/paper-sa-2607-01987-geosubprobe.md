@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, representation-learning, dinov2]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2607.01987"
 venue: "ECCV 2026"
 code: https://github.com/Zhou-Weichen/Geosubprobe
@@ -11,6 +11,7 @@ related:
   - ../comparisons/cnn-vs-vit-backbones.md
   - ../methods/object-detection.md
   - ../methods/stereo-matching-foundation-models.md
+original: ../../sources/papers/geosubprobe_subspace_intervention_arxiv_2607_01987.md
 sources:
   - ../../sources/papers/geosubprobe_subspace_intervention_arxiv_2607_01987.md
   - ../../sources/sites/geosubprobe-project.md
@@ -97,6 +98,8 @@ flowchart LR
 - 与 [Stereo Matching Foundation Models](../methods/stereo-matching-foundation-models.md) 对照时，Geosubprobe 解释的是**表征几何性**而非立体匹配算法。
 - 探针需在目标数据集上收敛后再 SVD；未收敛 W 的子空间分析无意义。
 
+NYUv2 上固定 DINOv2、训练相同读出策略时，法向、深度、语义在第 18、21、24 层各达不同峰值（图 6/7）；三种初始化下低秩基方向相似度高（图 8，DINOv2 的 k≤16 时 >0.93）。图 5 与图 8 衡量的是性能与子空间稳定性，不是同一指标。
+
 ## 工程实践
 
 | 项 | 建议 |
@@ -115,21 +118,21 @@ sequenceDiagram
     participant Repo as Geosubprobe
     participant ViT as 冻结自监督 ViT
     participant Probe as 三层探针 Linear/MLP/DPT
-    participant SVD as 探针权重 SVD
+    participant SVD as eval_subspace.py 线性权重 SVD
     participant Eval as 子空间干预评测
     Dev->>Repo: conda env + 数据集
     ViT->>Probe: 冻结特征 Z
-    Probe->>SVD: 收敛权重 W
+    Probe->>SVD: 加载收敛的线性头权重 W
     SVD->>Eval: 对齐/随机/正交子空间投影
     Eval-->>Dev: 深度可读性/层间能量分布
 ```
 
-运行时节点对齐 `Zhou-Weichen/Geosubprobe` README 中的安装与评测脚本。
+静态核对 [b2425a7](https://github.com/Zhou-Weichen/Geosubprobe/tree/b2425a724050f5fb7d809f9e2d416e1715072dbe) 的 README 和 eval_subspace.py：对已收敛线性头权重做 SVD，投影冻结特征，仍用同一探针取输出；可分别跑尺度感知与尺度不变的深度指标。MLP/DPT 是可读性比较，不是此 SVD 入口的替代。
 
 ## 局限与风险
 
 - 论文设定与真实机器人传感器噪声、标定误差、算力预算可能存在差距。
-- 无公开代码时，仅能参考方法思想，难以端到端复现。
+- 线性干预只能检验指定冻结表征、数据与读出头下的可解码几何，不证明所有非线性或其他任务信息被删除。正文中 DINOv2 的层间峰值结论不能推广到全部 ViT；作者仓后补 DINOv3 实验显示全秩可读性近似持平而低秩表现明显下降。
 
 ## 关联页面
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, deepcybo, zhongguancun-academy, zgca, embodied-foundation-model, vla, qwen, ego, world-model, action-piece, awesome-egocentric-vision]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 arxiv: "2609.14973"
 code: https://github.com/DeepCybo-PhysAI/PhysBrainEvalKit
 related:
@@ -17,6 +17,7 @@ related:
   - ./awesome-egocentric-vision.md
   - ../overview/sun-awesome-ego-technology-map.md
   - ../overview/embodied-resources-10-papers-technology-map.md
+original: ../../sources/papers/physbrain_15_arxiv_2609_14973.md
 sources:
   - ../../sources/papers/physbrain_15_arxiv_2609_14973.md
   - ../../sources/papers/physbrain_1_5_technical_report_2026.md
@@ -25,12 +26,12 @@ sources:
   - ../../sources/sites/physbrain-1-5-github-io.md
   - ../../sources/repos/physbrain-1-5.md
   - ../../sources/repos/physbrain-eval-kit.md
-summary: "PhysBrain 1.5（DeepCybo / 中关村学院 / ZGCI，技术报告 2026）：Qwen3-VL 统一具身理解、ActionPiece 动作块与未来 RGB+depth+mask 预测；28 benchmark Overall 72.5 开源 SOTA；HF 2B/8B 权重 + PhysBrainEvalKit 已发布，训练栈未见。"
+summary: "PhysBrain 1.5（DeepCybo / 中关村学院 / ZGCI，技术报告 2026）：Qwen3-VL 统一具身理解、ActionPiece 动作块与未来 RGB+depth+mask 预测；报告 28 个具身理解榜整体平均 72.5，在受评开放模型中第一；HF 2B/8B 权重 + PhysBrainEvalKit 已发布，训练栈未见。"
 ---
 
 # PhysBrain 1.5：从通用 VLM 到物理基础模型
 
-**PhysBrain 1.5**（*From General VLMs to Physical Foundation Model*，[技术报告](https://github.com/DeepCybo-PhysAI/PhysBrain-1.5/blob/main/tech_report.pdf)，[项目页](https://deepcybo-physai.github.io/PhysBrain-1.5/)，**机智赛博（DeepCybo） / 北京中关村学院 / 中关村人工智能研究院（ZGCI）**）在前作 [PhysBrain（arXiv:2512.16793）](https://arxiv.org/abs/2512.16793) 的「人类 ego 视频 → 具身监督」脉络上，把 **具身理解、动作生成与未来状态预测** 收进 **单一 Qwen3-VL 自回归骨干**：语言、空间输出、末端轨迹与未来视觉状态均为离散 token，共享 next-token 目标、**无任务专用 head**。发布 **2B / 8B** 权重与 **PhysBrainEvalKit** 28 项 benchmark 复现工具。
+**PhysBrain 1.5**（*From Vision-Language Models to Physical Foundation Models*，[技术报告](https://github.com/DeepCybo-PhysAI/PhysBrain-1.5/blob/main/tech_report.pdf)，[项目页](https://deepcybo-physai.github.io/PhysBrain-1.5/)，**机智赛博（DeepCybo） / 北京中关村学院 / 中关村人工智能研究院（ZGCI）**）在前作 [PhysBrain（arXiv:2512.16793）](https://arxiv.org/abs/2512.16793) 的「人类 ego 视频 → 具身监督」脉络上，把 **具身理解、动作生成与未来状态预测** 收进 **单一 Qwen3-VL 自回归骨干**：语言、空间输出、末端轨迹与未来视觉状态均为离散 token，共享 next-token 目标、**无任务专用 head**。发布 **2B / 8B** 权重与 **PhysBrainEvalKit** 28 项 benchmark 复现工具。
 
 ## 一句话定义
 
@@ -52,7 +53,7 @@ summary: "PhysBrain 1.5（DeepCybo / 中关村学院 / ZGCI，技术报告 2026�
 | 字段 | 内容 |
 |------|------|
 | **机构** | 机智赛博（DeepCybo）；北京中关村学院（Zhongguancun Academy）；中关村人工智能研究院（ZGCI / ZGCA） |
-| **学术脉络** | 前作 [arXiv:2512.16793](https://arxiv.org/abs/2512.16793)（Awesome Egocentric Vision #192）；1.5 以技术报告 + 权重发布 |
+| **学术脉络** | 前作 [arXiv:2512.16793](https://arxiv.org/abs/2512.16793)（Awesome Egocentric Vision #192）；1.5 有独立报告 [arXiv:2609.14973v1](https://arxiv.org/abs/2609.14973v1) 与权重 |
 | **骨干** | 预训练 **Qwen3-VL**；扩展 action token 与 visual-state token |
 | **规模** | **2B**（Overall 66.6，参考档）/ **8B**（Overall **72.5**，开源榜主档） |
 | **开源（截至 2026-09-13）** | **部分开源**：HF 权重 + Demo + **PhysBrainEvalKit** 评测；**未见** 预训练/SFT 训练代码与数据 |
@@ -109,37 +110,38 @@ flowchart TB
 
 ## 源码运行时序图
 
-官方 **训练栈未发布**；可复现路径为 **Hugging Face 推理** 与 **PhysBrainEvalKit 评测**（归档见 [sources/repos/physbrain-eval-kit.md](../../sources/repos/physbrain-eval-kit.md)）：
+官方训练栈未发布。以下为 [PhysBrainEvalKit cf9bf30](https://github.com/DeepCybo-PhysAI/PhysBrainEvalKit/tree/cf9bf309c790ad0502708b25b2a8892b85da96a2) 评测入口的静态核对，不是机器人部署时序。
 
 ```mermaid
 sequenceDiagram
-  autonumber
-  actor U as 开发者
-  participant HF as Hugging Face Hub
-  participant CKPT as PhysBrain1.5-8B
-  participant EK as PhysBrainEvalKit
-  participant REG as scripts/benchmark_registry.py
-  participant RUN as scripts/eval_qwen3vl.sh
-  participant DS as HF Datasets（28 benchmarks）
-  participant M as HF 推理后端
-  U->>HF: 下载 DeepCybo/PhysBrain1.5-8B
-  HF-->>CKPT: config.json + tokenizer + 权重
-  U->>EK: pip install -r requirements.txt
-  U->>REG: 查阅默认 28 benchmark 计划
-  U->>RUN: --model-path CKPT --output-base results
-  RUN->>M: 常驻分片加载模型（--models-per-gpu）
-  loop 每个 benchmark
-    RUN->>DS: 首次自动下载 / 缓存数据集
-    DS-->>M: 样本 shard
-    M-->>RUN: 预测 + 原始结果 bundle
-  end
-  RUN-->>U: summarize_benchmark_scores 汇总 Overall
-  Note over U,M: 预训练/SFT 训练管线：官方未见发布
+    actor U as 开发者
+    participant SH as eval_qwen3vl.sh
+    participant PY as eval_qwen3vl.py
+    participant R as benchmark_registry.py
+    participant W as 常驻 worker
+    U->>SH: 模型本地路径与设备资源
+    alt dry-run
+        SH->>PY: 单 worker 校验评测计划
+        PY->>R: 读取官方默认 benchmark 表
+        PY-->>U: 返回计划，不加载模型
+    else 实际评测
+        SH->>SH: 检查资源并锁定输出目录
+        SH->>W: 每张卡按 slot 分批启动
+        W-->>SH: 写 ready 标志
+        SH->>W: 全部 ready 后开始评测
+        W-->>U: 输出各项结果和 summary.txt
+    end
 ```
 
 - **最短评测路径：** 配置 `HF_HOME` → `eval_qwen3vl.sh --dry-run` 验计划 → 去 `--dry-run` 并加 `--resume` 断点续跑。
 - **注意力实现：** 模型训练用 **FA4**；EvalKit 支持 FA2/FA4，FA2 分数可能有轻微波动。
 - **Demo 试玩：** [HF Space physbrain1-5-8b-demo](https://huggingface.co/spaces/hugging-apps/physbrain1-5-8b-demo)。
+
+### 读原文时最容易混淆的三点
+
+- §2.3 的每腕动作块为未来 16 步。每步是相对当前观测腕位姿的 3D 平移、6D 朝向和绝对夹爪闭合度；每步都用同一个当前观测锚点，不是从上一步逐项积分。人类数据不保留手指运动。
+- §2.4 的三个未来模态共享冻结 VQ 解码器，128×128 输入对应每模态 256 个索引；RGB、深度、掩码按同一空间位置交织，总共有 768 个内容 token 加 2 个边界 token，未推出这些输出已接入机器人控制反馈。
+- §3/表 1 中「具身预训练监督只来自人类交互视频」不意味着训练语料全部是人类视频，该阶段还混入通用多模态指令数据。§5.3 的动作图来自留出轨迹，在此前动作块条件下离线预测，不是真机执行；未来图例是约 1 秒预测。
 
 ## 工程实践
 
@@ -162,6 +164,8 @@ sequenceDiagram
 | Gemini 3.6 Flash（闭源参照） | 73.0 | — |
 | GPT-6-Astra（闭源参照） | 73.3 | — |
 
+附录 B.1 中 10 个点定位任务用微平均 F1；命中点用于精确率，而召回率需一对一匹配标注区域。RoboVQA 用 16 帧；两个轨迹任务用 100−NRMSE。这些是报告的统一口径，不是各榜原协议分数的直接合并。
+
 **五类 benchmark 覆盖：** 基础视觉–空间感知；空间与多视角理解；具身认知/推理/规划；空间指向与 affordance；视觉轨迹与轨迹推理。亮点项包括 VLABench **76.4**、Part-Affordance **84.0**、RoboRefit **89.6**、VABench-V.-Trace **89.8** 等（8B）。
 
 ## 结论
@@ -172,7 +176,7 @@ sequenceDiagram
 - **ActionPiece + 统一 codebook** 是跨本体部署的关键工程接口：一个 generalist checkpoint 可服务多样机械臂与控制配置，但真机闭环仍依赖各平台驱动层（本发布以理解与轨迹预测为主证据）。
 - **数据轴决定上限：** 预训练全来自人类交互视频，与 [RynnBrain 1.1](./paper-rynnbrain-1-1.md)「具身预训练决定 VLA 起点」、[ACE-Brain-0.5](./paper-ace-brain-0-5.md)「统一具身脑五功能」形成同代对照——PhysBrain 1.5 更强调 **未来态 token 与世界模型一体化**。
 - 适用边界：**训练栈与数据未开源**，复现止于 HF 推理 + EvalKit 榜单；动作真机成功率需读者自建后训练与 embodiment 层。
-- 与前作关系：arXiv:2512.16793 提出 ego 视频桥接叙事；1.5 是 **可下载权重 + 可跑评测** 的产品化发布，而非另一篇独立 arXiv 编号。
+- 与前作关系：arXiv:2512.16793 提出 ego 视频桥接叙事；1.5 是 **可下载权重 + 可跑评测** 的产品化发布，并有独立 arXiv 编号 2609.14973；历史节点路径保留，不将前作当作本报告。
 
 ## 常见误区或局限
 

@@ -1,5 +1,9 @@
 # Harmon: Whole-Body Motion Generation of Humanoid Robots from Language Descriptions（arXiv:2410.12773）
 
+- **原文版本：** [arXiv:2410.12773v1](https://arxiv.org/html/2410.12773v1)
+- **通读：** 已完成
+- **核对范围：** §1–5、附录 A–B 与参考文献；核对 Fig. 4 人评、Table 1 小型多选消融和 Fourier GR1 真机展示。项目页没有可核实的本工作实现，附录提到的 Pink 并不是 Harmon 发布。
+
 > 来源归档（ingest · arXiv + 项目页）
 
 - **标题：** Harmon: Whole-Body Motion Generation of Humanoid Robots from Language Descriptions

@@ -18,3 +18,10 @@
 ## 对 wiki 的映射
 
 - [wiki/entities/cn-os-alicia-d-ros2.md](../../wiki/entities/cn-os-alicia-d-ros2.md)
+
+## 固定官方原始资料
+
+- **提交：** [2c35df8879b82b3ee0009083970d995b4d7b882a](https://github.com/Synria-Robotics/Alicia-D-ROS2/tree/2c35df8879b82b3ee0009083970d995b4d7b882a)
+- **通读：** 已完成
+- **核对范围：** 完整中文 README、包清单、实机／独立节点 launch、控制器 YAML、ros2_control Xacro、硬件接口的初始化及读写、串口控制解析的对接。
+- **执行验证：** 未运行代码、仿真或真机；覆盖所述代码路径而非全仓。

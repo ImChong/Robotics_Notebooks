@@ -57,3 +57,9 @@
 - 实体页：[`wiki/entities/paper-sa-2604-05182-lsrm.md`](../../wiki/entities/paper-sa-2604-05182-lsrm.md)
 - 项目页：[`sources/sites/lsrm-project.md`](../sites/lsrm-project.md)
 - 仓库：[`sources/repos/facebookresearch-large-sparse-reconstruction-model.md`](../repos/facebookresearch-large-sparse-reconstruction-model.md)
+
+## 本轮一手核对
+
+- **通读：** 已完成
+- [arXiv 2604.05182v3 全文](https://arxiv.org/html/2604.05182v3)：§1–5、附录 A–C；核对原生稀疏注意力、粗到细筛选、3D 路由、训练序列并行、NVS 及逆渲染，后者的材料估计存在欠定。
+- [15fba9e](https://github.com/facebookresearch/Large-Sparse-Reconstruction-Model/tree/15fba9e3987c08bc9d0081bc5aaef1460cfc7) 官方命令 test_rgb.sh、test_brdf.sh 以及共享驱动 test_lrm_vol_sparse.py。RGB 路线从密集／稀疏 checkpoint 预测几何和纹理；BRDF 路线另有材质预测，渲染流程不等于机器人部署。20× 表示物体 token 上下文增幅，不是推理加速倍数。

@@ -1,5 +1,10 @@
 # StereoEngine 论文来源归档
 
+- **原文：** [arXiv:2610.12734v1 全文](https://arxiv.org/html/2610.12734v1)。
+- **通读：** 已完成
+- **核对范围：** v1 正文 §I–VIII、表 I–III、附录 A–C（真机配置、单目 PiPER 数据来源及已知失败），不是项目实现或数据的执行验证。
+- **关键边界：** S 不需要真实示范视频，但仍用工作空间的一张真实双目参考照片。480 次真机 rollout 是全部任务、策略与对照的合计，不等于某个模型的分母；L 的 50/60 是同一 ExStereo 的三项测试。50 段画质评价来自另采真实双目，不是补全模型的成对训练数据。
+
 ## 元数据
 
 - **题目：** StereoEngine: Scaling Stereo Bimanual Robot Data without Stereo Cameras
