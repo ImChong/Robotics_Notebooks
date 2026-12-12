@@ -3,7 +3,7 @@ type: entity
 project_id: vggt-visual-geometry-grounded-transformer
 tags: [paper, computer-vision, 3d-reconstruction]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-12
 arxiv: "2503.11651"
 project: "https://vgg-t.github.io/"
 code: "https://github.com/facebookresearch/vggt"
@@ -15,6 +15,9 @@ sources:
   - ../../sources/sites/vggt-visual-geometry-grounded-transformer.md
   - ../../sources/blogs/wechat_shenlan_cv_best_papers_2023_2026_labs.md
 related:
+  - ./paper-loopmap.md
+  - ../methods/visual-3d-reconstruction.md
+  - ../methods/robot-visual-perception.md
   - ../concepts/state-estimation.md
   - ../concepts/3d-spatial-vqa.md
   - ../overview/cv-best-papers-2023-2026-technology-map.md
@@ -98,6 +101,8 @@ sequenceDiagram
 - **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
+
+- [LoopMap](./paper-loopmap.md)：从后续的 VGGT-Ω 出发，用共享聚合器多轮修正隐状态。不是原版 VGGT 的另一份权重，也不是在内部调 COLMAP 的 BA。
 
 - [LingBot-Map (Streaming 3D Reconstruction Foundation Model)](../methods/lingbot-map.md) — 对照批式多视图几何输出与流式上下文维护，区分输入窗口和长期状态接口。
 - [立体匹配基础模型与基准生态](../methods/stereo-matching-foundation-models.md) — 比较多视图前馈深度与双目视差的相机假设和尺度来源，不直接横比评测数字。
