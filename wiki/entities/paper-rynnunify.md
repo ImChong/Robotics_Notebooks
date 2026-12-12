@@ -11,7 +11,7 @@ tags:
 - alibaba
 - damo-academy
 status: complete
-updated: 2026-12-11
+updated: 2026-12-12
 arxiv: '2610.32965'
 venue: arXiv 2026
 project: https://alibaba-damo-academy.github.io/RynnUnify.github.io/
@@ -141,6 +141,11 @@ sequenceDiagram
 | **RoboCasa365 Composite-Unseen** | **50.0%** | CMA 44.0% / Cosmos 3 39.0% / Xiaomi-Robotics-1 32.1% |
 | **RoboCasa365 Selected-20（200 回合）** | **51.5%** | CMA 47.0% / Xiaomi-Robotics-1 46.0% / Cosmos 3 45.0% |
 | **Astribot S1 真机均值（3 任务 × 20 试验）** | **46.7%**（Turn-and-Grasp **55.0%**、Block Swapping **35.0%**、Bowl×3 then Spoon **50.0%**） | GR00T N1.7（26.7%）/ `π0.5`（25.0%） |
+
+## 与其他工作的对比
+
+- **对比统一多模态与闭源推理基线**：10 项具身认知基准均分 **57.9** 高于 Cosmos 3 Nano（53.2）与 BAGEL（28.0）；启用 BCPO Agentic Thinking 后 Rynn-GEU 升至 **50.0**，超越闭源 GPT-5.6-Terra（45.1），而强制全生成基线（BAGEL / RxBrain / Cosmos 3 Nano）在 Rynn-GEU 上均出现下降；Rynn-VP 总体得分 **54.80** 高于 Cosmos 3 Nano（45.05）。
+- **对比仿真与真机策略基线**：RoboCasa365 Composite-Unseen（**50.0%** vs CMA 44.0% / Cosmos 3 39.0% / Xiaomi-Robotics-1 32.1%）与 Selected-20（**51.5%** vs CMA 47.0%）保持领先（Composite-Seen 为 52.0%，低于 CMA 的 57.1%）；Astribot S1 真机均值 **46.7%** 高于 GR00T N1.7（26.7%）与 `π0.5`（25.0%）。
 
 ## 工程实践与开源状态
 

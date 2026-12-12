@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, vln, vln-survey, navigation, embodied-ai, duke]
 status: complete
-updated: 2026-12-11
+updated: 2026-12-12
 arxiv: "2002.10638"
 summary: "首次在 VLN 引入预训练-微调：图像-文本-动作三元组上 Masked LM + 动作预测自监督，再下游微调。"
 related:
@@ -115,6 +115,10 @@ sequenceDiagram
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
+
+## 与其他工作的对比
+
+- **对比从零训练（From-Scratch）的 VLN 策略**：PREVALENT 首次在 VLN 中引入「图像-文本-动作三元组自监督预训练（Masked LM + 动作预测）+ 下游微调」范式，验证通用预训练表示对多任务微调的有效性；注意其实验基于离散图设定，与 VLN-CE 分数不可直接混比。
 
 ## 关联页面与关系
 

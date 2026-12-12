@@ -10,7 +10,7 @@ tags:
 - alibaba
 - amap-cvlab
 status: complete
-updated: 2026-12-11
+updated: 2026-12-12
 arxiv: '2607.10350'
 venue: arXiv 2026
 summary: 'ABot-AgentOS（arXiv:2607.10350，高德地图 AMAP CV Lab）提出面向物理机器人的通用智能体操作系统：以 Agent Harness 分离场景规划、技能执行与多阶段核验，以类型化可溯源多模态图记忆与跨分割门控自进化资产（evo-assets）支撑长期持续学习，配套推出 EmbodiedWorldBench 长程具身基准与沙盒小模型 SFT/RL+Meta-Judge 蒸馏管线；当前核心系统及项目页未开源。'
@@ -113,6 +113,11 @@ flowchart TB
 ### 2. EmbodiedWorldBench 与小模型蒸馏验证（§5.1）
 
 - 在 EmbodiedWorldBench 子集上的先导消融表明：启用完整层级规划调度、任务记忆模块、技能结构化反馈与任务结束独立核验（finish-time verification），相较缺少上述模块的消融版本显著提高长时程组合任务完成度，但论文指出**完整全量基准评测仍待后续报告与开放**。
+
+## 与其他工作的对比
+
+- **对比专用长程记忆与检索基线**：在相同底层模型配对下，ABot-AgentOS（Static）在 LoCoMo（**87.5** vs Mem0 85.6）、OpenEQA（**59.9** vs GaussExplorer 57.8 / 3D-Mem 57.2 / GraphPad 55.3）、Mem-Gallery（**88.6** vs MemGPT 87.6 / UniversalRAG 84.7）、NExT-QA（**76.5** vs GraphVideoAgent 73.3）与 EgoLifeQA（1FPS 仅检索 1 帧达 **65.4%** vs EGAgent-Gemini2.5 Pro 用 50 帧达 57.5%）上均优于对照基线，叠加 Self-evo 后继续提升 **+0.4 至 +4.1**。
+- **对比无完整编排的消融版本**：在 EmbodiedWorldBench 子集上，启用层级规划、任务记忆、技能结构化反馈与结束核验显著提升长时程组合任务完成度（全量基准仍待后续报告）。
 
 ## 工程实践与开源状态
 

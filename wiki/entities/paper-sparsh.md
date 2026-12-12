@@ -12,7 +12,7 @@ tags:
   - cmu
   - corl
 status: complete
-updated: 2026-11-14
+updated: 2026-12-12
 arxiv: "2410.24090"
 venue: "CoRL 2024"
 code: https://github.com/facebookresearch/sparsh

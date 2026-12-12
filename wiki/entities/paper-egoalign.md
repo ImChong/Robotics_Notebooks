@@ -14,7 +14,7 @@ tags:
 - shanghai-innovation-institute
 - alibaba
 status: complete
-updated: 2026-12-11
+updated: 2026-12-12
 arxiv: '2609.38046'
 venue: arXiv 2026
 project: https://lambdahumanoid.github.io/EgoAlign/
@@ -139,6 +139,11 @@ sequenceDiagram
 
 - **闭环延迟补偿误差（lag-compensated macro mean）：** NoAlign **`14.27 cm`** → Round 0（纯运动学）`6.48 cm` → Round 1 `3.60 cm` → **Round 2 `1.65 cm`**（在运动学对齐基础上再降 **74.5%**；GMR–SONIC 基线为 `14.17 cm` 且真机 S1 `0/20`）。
 - **无滞后补偿同拍误差：** NoAlign `14.43 cm` → Round 0 `7.14 cm` → Round 1 `4.76 cm` → Round 2 `3.59 cm`（GMR–SONIC `14.09 cm`）。
+
+## 与其他工作的对比
+
+- **对比无对齐 / 纯运动学对齐与 GMR–SONIC 基线**：在 G1 长程篮筐搬运（Direct）中，`Aligned` 取得 **82.5** Stage Score 与 **65%** 全程成功率，而 `NoAlign`、去状态重建及零历史均为 **0%**，`Kinematic Only` 仅达 S1 50% / S2 0%；右手掌滞后补偿误差由 `NoAlign` 的 `14.27 cm` 与 `GMR–SONIC` 的 `14.17 cm` 降至 Round 2 的 **`1.65 cm`**。
+- **对比单视角与无导航数据变体**：独立导航中双视角方案全程成功率 **65%–70%**，优于仅下视基线（Multi 跌至 35%–45%）；多位置长程搬运中去除 100 条持篮导航数据会使全程成功率由 **40%** 降为 **20%**。
 
 ## 工程实践与开源状态
 

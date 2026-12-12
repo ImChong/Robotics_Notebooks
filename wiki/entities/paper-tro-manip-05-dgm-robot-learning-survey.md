@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, manipulation, tro-manip-survey, survey, generative-models, diffusion-policy, fair, nvidia]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2408.04380"
 summary: "系统梳理 EBM/扩散/动作值图/GAN 及 VAE→流匹配在 LfD 中的应用、OOD 泛化设计与落地局限。"
 related:
@@ -116,6 +116,10 @@ flowchart TD
 ## 实验与评测
 
 - 综述文；以原文表格与引用链为准，无单一 benchmark 分数。
+
+## 与其他工作的对比
+
+- **对比单一范式方法页**：作为 T-RO 深度生成模型（DGM）机器人学习综述，横向对比 EBM、扩散模型（Diffusion）、动作值图（Action-Value Maps）、GAN 与 VAE→流匹配（Flow Matching）在示教学习（LfD）中的表达力、OOD 泛化设计与工程落地局限，用于选型定位而非替代单篇实测对比。
 
 ## 关联页面
 

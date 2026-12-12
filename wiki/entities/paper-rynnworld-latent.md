@@ -10,7 +10,7 @@ tags:
 - alibaba
 - damo-academy
 status: complete
-updated: 2026-12-11
+updated: 2026-12-12
 arxiv: '2610.36791'
 venue: arXiv 2026
 project: https://alibaba-damo-academy.github.io/RynnWorld-Latent.github.io
@@ -132,6 +132,11 @@ sequenceDiagram
 | **`π0.5` + RynnWorld-Latent-80M + Real** | **97.8% / 84.8%** | **94.29%** | **97.14%** | **60.00%** | **68.57%** |
 
 对照同组 Real+RynnWorld-Teleop（Marvin 两任务 85.71% / 82.86%）和 Real+Ego2Robot（88.57% / 91.43%），`π0.5 + RynnWorld-Latent-80M` 在 4 任务均取最高成绩；对 `π0` 在 LIBERO-Plus 抗扰动基准净提 **+25.8 个百分点**。
+
+## 与其他工作的对比
+
+- **对比视频世界模型基线（DreamDojo / Cosmos3 / RynnWorld-Teleop）**：EgoDex 公开集优于 DreamDojo-14B（PSNR **20.89** vs 20.53）；Marvin-WUJI（54-DoF）PSNR **21.86** 领先 Cosmos3-Edge（20.03）、Cosmos3-Nano（20.09）与 RynnWorld-Teleop（20.89）；Astribot-S1（含移动底盘）PSNR **15.96** 高于 Cosmos3-Nano（14.22），而 RynnWorld-Teleop 不支持底座移动。
+- **对比下游真实/仿真数据增强基线**：`π0.5 + RynnWorld-Latent-80M + Real` 在 4 项真机任务均取得最高成功率（Marvin **94.29% / 97.14%**、Astribot **60.00% / 68.57%**），高于 Real+RynnWorld-Teleop（Marvin 85.71% / 82.86%）与 Real+Ego2Robot（88.57% / 91.43%）；在 LIBERO-Plus 上对 `π0` 净提升 **+25.8 个百分点**。
 
 ## 工程实践与开源状态
 

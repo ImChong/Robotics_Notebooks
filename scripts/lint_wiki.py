@@ -305,6 +305,9 @@ MISSING_CONCEPT_STOPWORDS: set[str] = {
     # HF `generate` 推理 API 方法名（llada2-2-flash），是阶段/命令 token，非机器人
     # 概念/方法/形式化，不应建独立页；与 validate / export 同类阶段名停用词。
     "generate",
+    # analyze：各页正文里的 **Analyze** / `analyze` 均为流水线阶段标签或 CLI 子命令名
+    # （如论文/工具流程中的 Analyze 阶段），是通用阶段/命令 token，非独立机器人概念。
+    "analyze",
     # default：各页正文里的 `default` / **Default** 均为配置/档位名——roboparty 策略配置名、
     # MJCF `default` 类、WH0 多卡 `default` profile、SONIC 发布权重的 **Default** 档、
     # Exploy 的 **Default** 子图，是配置 token，非机器人概念/方法/形式化，不应建独立页。

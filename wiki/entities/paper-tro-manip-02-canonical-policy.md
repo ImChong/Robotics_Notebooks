@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, manipulation, tro-manip-survey, se3-equivariant, point-cloud, zju, purdue]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2505.18474"
 summary: "点云观测映射到规范化 3D 坐标系，使策略学习满足 SE(3) 等变；仿真 +18.0%、真机 +39.7%。"
 related:
@@ -113,6 +113,10 @@ flowchart TD
 ## 实验与评测
 
 - 仿真与真机多配置验证；完整消融与 baseline 以项目页 / PDF 为准。
+
+## 与其他工作的对比
+
+- **对比网络内嵌等变层与数据增强基线**：Canonical Policy 将点云观测先映射到规范化 3D 坐标系以实现 SE(3) 等变，用几何对称性替代对物体位姿的暴力数据覆盖或复杂等变网络层，在作者报告中取得仿真 **+18.0%**、真机 **+39.7%** 的相对提升；完整消融以原文 PDF 为准。
 
 ## 关联页面
 

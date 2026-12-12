@@ -2,7 +2,7 @@
 type: entity
 tags: [vla, inference, edge, jetson, open-source, infinigence, tsinghua, sjtu, rlinf, pi0, deployment]
 status: complete
-updated: 2026-11-07
+updated: 2026-12-12
 code: https://github.com/RLinf/APXinf-robo
 original:
   - ../../sources/repos/apxinf-robo.md

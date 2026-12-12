@@ -9,7 +9,7 @@ tags:
 - alibaba
 - amap
 status: complete
-updated: 2026-12-11
+updated: 2026-12-12
 arxiv: '2606.16993'
 venue: arXiv 2026
 project: https://www.dreamx-world.com
@@ -120,6 +120,11 @@ sequenceDiagram
 | **官方 README 单卡实测算力（1×H20 720p）** | 双向 5B-Cam 5s：**509 s / 38 GB**；自回归 5B 5s：**26 s / 40 GB**；5B 60s：**342 s / 72 GB** | 包含去噪 + VAE 解码总耗时 |
 
 注：关于 8×RTX 5090 的 16 FPS 为论文流式完整优化配方下的吞吐；单卡开源脚本默认未经全套量化剪枝时 1×H20 5s 720p 耗时 26 s。
+
+## 与其他工作的对比
+
+- **对比交互式世界模型基线（HY-WorldPlay 1.5 / LingBot-World）**：在 5s 短程综合评分上取得 **Overall 84.76**（Camera Control **73.75**），高于同测的 HY-WorldPlay 1.5（80.79）与 LingBot-World（80.45）；同时扩展至 30s 长程自回归评测（Overall 70.41）。
+- **对比无几何记忆的消融基线**：在 10s 重访记忆一致性测试中，启用几何记忆相对无记忆基线带来 **PSNR +3.92 dB / DINO-Sim +0.246** 的一致性提升。
 
 ## 工程实践与开源状态
 

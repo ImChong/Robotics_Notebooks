@@ -3,7 +3,7 @@ type: entity
 project_id: robot-daily-exam
 tags: [paper, robotics, robot-learning]
 status: complete
-updated: 2026-12-11
+updated: 2026-12-12
 arxiv: "2612.15352"
 project: https://robot-daily-exam.com/
 code: https://github.com/tapeo-ai/robot-daily-exam
@@ -71,6 +71,19 @@ sequenceDiagram
 ## 评测与证据
 
 同一 Codex harness 下，motors 设定中 GPT-6.2 Astra、Sol 的十天物理得分为 31.7%、31.5%，不是日均完成任务数。隔夜清空工作区的消融需按论文的餐厅、超市两场景及 nav 接口阅读。
+
+## 与其他工作的对比
+
+- **对比单回合/单日具身评测**：在六个环境中连续运行十个工作日并保留跨日备忘与程序工作区，直接检验跨日记忆、用户反馈学习与技能复用能力。
+- **对比不同控制接口与记忆消融**：区分低层 `motors` 与高层 `nav` 包装接口，并通过「隔夜清空工作区」消融分离跨日工作区积累与单日内推理能力；同 Codex harness 下 `motors` 设定 GPT-6.2 Astra 与 Sol 的十天物理得分分别为 **31.7%** 与 **31.5%**。
+
+## 结论
+
+长期部署型机器人智能体评测必须把「跨日记忆积累」与「单次执行接口层级」拆开度量，才能避免把高层封装或历史残留误判为模型自身泛化。
+
+- 横向比较不同模型时，必须锁定相同的 harness、控制接口层级（`motors` vs `nav`）、用户模拟器版本与跨日状态保留规则。
+- 读榜时注意十天物理得分（如 31.7%）反映 66 个评分单元的物理完成度，而非日均任务数或请求数。
+- 商业使用前须单独核对第三方仿真场景资产许可（仓库 MIT 不覆盖衍生仿真图像与第三方资产）。
 
 ## 工程实践
 

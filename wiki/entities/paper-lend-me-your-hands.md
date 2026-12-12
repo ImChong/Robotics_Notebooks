@@ -3,7 +3,7 @@ type: entity
 project_id: lend-me-your-hands
 tags: [paper, robotics, robot-learning]
 status: complete
-updated: 2026-12-11
+updated: 2026-12-12
 arxiv: "2612.15069"
 project: https://kevin2000a.github.io/lend_me_your_hands/
 code: https://github.com/kevin2000A/LendMeYourHands
@@ -71,6 +71,19 @@ sequenceDiagram
 ## 评测与证据
 
 MIT 训练代码和预训练/下游权重公开；数据仓只公开 OpenAoE 与 Gen-HumanEgo 两源的处理后注释，不打包原始视频。其余来源的处理后注释不可假定已发布。
+
+## 与其他工作的对比
+
+- **对比纯机器人数据预训练**：以受控对照方式量化第一视角人类视频在统一 80 维动作布局下可替代多少机器人预训练收益，而非假设纯人类视频可直接替代机器人示教。
+- **对比直接拼接异构数据**：在保持后训练流程固定的前提下，逐项消融动作参考系、关节监督与视频输入对迁移收益的贡献。
+
+## 结论
+
+第一视角人类数据在统一动作布局下可为世界动作模型提供可量化的预训练增益，但下游策略适配仍须依赖机器人示范数据。
+
+- 复现或迁移该预训练范式时，须严格锁定数据时间窗、80 维动作掩码（空输出槽不计损失）、相机视角与关节表示。
+- 不可将仿真环境中的预训练替代比例直接外推为真机数据成本节省，也不能省略机器人后训练。
+- 使用公开数据仓时注意仅 OpenAoE 与 Gen-HumanEgo 提供了处理后注释，原始视频需另行核对获取。
 
 ## 工程实践
 

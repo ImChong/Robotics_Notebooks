@@ -2,7 +2,7 @@
 type: overview
 tags: [overview, survey, vla, technology-map, duomo-space]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-12
 related:
   - ../entities/paper-galaxea-g05.md
   - ../entities/paper-stellavla-structured-icl-vla.md

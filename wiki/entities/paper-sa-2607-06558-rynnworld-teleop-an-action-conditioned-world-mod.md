@@ -9,7 +9,7 @@ tags:
 - alibaba
 - damo-academy
 status: complete
-updated: 2026-12-11
+updated: 2026-12-12
 arxiv: '2607.06558'
 venue: arXiv 2026
 project: https://alibaba-damo-academy.github.io/RynnWorld-Teleop.github.io/
@@ -126,6 +126,11 @@ sequenceDiagram
 | **300 Real + 600 Teleop** | **92.86%** | 合成扩展比例增至 2 倍带来稳定额外提升（+15.72 pp） |
 
 注：该系列工作随后被同团队扩展至 [RynnWorld-Latent](./paper-rynnworld-latent.md)，使用 RynnLAM 无标签潜在动作替换手工骨架实现更广的跨本体泛化，并在 Astribot-S1 移动底座平台对照 RynnWorld-Teleop 取得进一步增益。
+
+## 与其他工作的对比
+
+- **对比双向教师模型与无人类预训练基线**：Distilled Causal 学生模型经 FP8 + compile 在 1×H100 达到 **40.0 FPS**（相对双向教师推理提速约 **125×**），代价是 Robotic-Test 视觉保真度由教师的 PSNR 22.53 / FVD 763 降至 4 步学生模型的 18.66 / 1534；先经 EgoDex + VITRA 人类预训练再微调真机明显快于跳过人类阶段直接在 1,800 条真机上训练。
+- **对比纯真机与纯合成训练基线**：4 项真机任务上，纯真机（300 Real）`π0.5` 平均成功率 **77.14%**，纯遥操作合成无法单独替代真机，而 `300 Real + 300 Teleop` 升至 **86.43%**、`300 Real + 600 Teleop` 升至 **92.86%**（+15.72 pp）；后续工作 [RynnWorld-Latent](./paper-rynnworld-latent.md) 以潜动作进一步扩展到移动底座等跨本体场景。
 
 ## 工程实践与开源状态
 

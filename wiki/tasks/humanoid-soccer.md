@@ -2,7 +2,7 @@
 type: task
 tags: [humanoid, soccer, robocup, rl, perception, kicking]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-12
 related:
   - ../entities/paper-hrl-stack-26-learning-vision-driven-reactive-socc.md
   - ../entities/paper-joga-humanoid-soccer.md

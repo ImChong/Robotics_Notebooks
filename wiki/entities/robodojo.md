@@ -14,7 +14,7 @@ tags:
 - awesome-world-action-models-rcl
 - rcl-wam-catalog
 status: complete
-updated: 2026-11-25
+updated: 2026-12-12
 related:
 - ./physical-rsi.md
 - ./paper-gpt-6-astra-embodied-policy.md

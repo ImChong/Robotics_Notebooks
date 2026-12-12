@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, vln, vln-survey, navigation, embodied-ai, anu, adelaide]
 status: complete
-updated: 2026-12-11
+updated: 2026-12-12
 arxiv: "2011.13922"
 summary: "在 Transformer 中引入循环状态 token，将历史压缩后与当前可导航方向的视图 tokens、指令联合编码以输出下一步动作。"
 related:
@@ -122,6 +122,10 @@ sequenceDiagram
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
+
+## 与其他工作的对比
+
+- **对比无显式循环状态的静态单步 Transformer**：VLN-BERT 在 Transformer 中引入循环状态 token 压缩历史轨迹并与当前可导航方向视图及指令联合编码，兼顾长程历史记忆与跨模态注意力；结果基于离散图设定，与 VLN-CE 不可直接混比。
 
 ## 关联页面与关系
 
