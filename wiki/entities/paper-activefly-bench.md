@@ -7,16 +7,18 @@ tags:
   - benchmark
   - agent
 status: complete
-updated: 2026-09-19
+updated: 2026-12-12
 arxiv: "2607.10180"
 related:
   - ../methods/vla.md
   - ../overview/vla-weekly-trends-2026-08-10-part1-technology-map.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
 sources:
+  - ../../sources/papers/inbound-next200-086-paper-activefly-bench.md
   - ../../sources/papers/activefly-bench_arxiv_2607_10180.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md
 summary: "空中具身问答与 VLA 对齐基准：拆分问答、观察行为规划与语言引导控制三层，真实+仿真户外数据与实机验证。"
+original: ../../sources/papers/inbound-next200-086-paper-activefly-bench.md
 ---
 
 # ActiveFly-Bench（arXiv:2607.10180）
@@ -99,6 +101,20 @@ flowchart TD
 2. 开源结论：**待核实** — 以项目页/仓库实际链接为准。
 3. 横向对照见 [技术地图](../overview/vla-weekly-trends-2026-08-10-part1-technology-map.md)，避免与同 arXiv 重复造页。
 
+## 工程实践
+
+开发评测时固定飞行/环境模型、任务难度与成功判据，并单报找物与答案的成绩。
+
+## 局限与风险
+
+带人的上层或下层结果不是无人自主系统性能；数据含真实记录也不代表整套闭环基线都做了真实飞行。
+
+## 一手资料复核
+
+表 2 的探索 EP 下，人类端到端智能体为 97.3%；Gemini-2.5-Pro＋π₀.₅ 为 49.4%，人类高层＋π₀.₅ 为 60.3%。Air-EQA 答对与完成探索任务是不同指标。
+
+带人的上层或下层结果不是无人自主系统性能；数据含真实记录也不代表整套闭环基线都做了真实飞行。
+
 ## 关联页面
 
 - [VLA（Vision-Language-Action）](../methods/vla.md)
@@ -107,6 +123,8 @@ flowchart TD
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/papers/inbound-next200-086-paper-activefly-bench.md)
 - [wechat_duomo_vla_weekly_trends_2026-08-10_part1.md](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md)
 - [arXiv:2607.10180](https://arxiv.org/abs/2607.10180)
 - [arXiv PDF](https://arxiv.org/pdf/2607.10180)：已通读方法部分（实验与附录以略读为准）：摘要、§3 Problem Formulation、§4.3 OBP 数据构造、§5 ActiveFly Agent、§6.1 实验设置；§4 其余数据采集与 §6 结果略读

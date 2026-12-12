@@ -7,7 +7,7 @@ tags:
   - gaussian-process
   - fuzzy-logic
 status: complete
-updated: 2026-07-18
+updated: 2026-12-12
 summary: "机器学习控制离线/在线拟合残差动力学，为 PID/CTC 提供数据驱动补偿。"
 related:
   - ../comparisons/robot-control-eight-paradigms-taxonomy.md
@@ -16,7 +16,9 @@ related:
   - ../methods/fuzzy-logic-control.md
   - ../methods/unsupervised-clustering-fault-compensation.md
 sources:
+  - ../../sources/blogs/inbound-next200-068-robot-control-paradigm-ml-driven-control.md
   - ../../sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
+original: ../../sources/blogs/inbound-next200-068-robot-control-paradigm-ml-driven-control.md
 ---
 
 
@@ -76,6 +78,12 @@ flowchart LR
 
 依赖数据分布；外推差；与 RL 不同 **不需环境试错** 但需标注或仿真标签。
 
+## 一手资料复核
+
+文章用学习残差补偿解析模型未覆盖的摩擦、柔性或参数变化，同时把通过交互回报优化策略的强化学习单列一类。
+
+机器学习补偿与强化学习边界可在组合控制器中同时出现，分类是按模块功能，不是互斥架构或稳定性证明。
+
 ## 关联页面
 
 - [Neural Network Compensation](../methods/neural-network-compensation-control.md)
@@ -83,9 +91,10 @@ flowchart LR
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/blogs/inbound-next200-068-robot-control-paradigm-ml-driven-control.md)
 - [wechat_shenlan_robot_control_eight_paradigms.md](../../sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md) — 深蓝具身智能《机器人控制算法八大体系详解：从 PID 到强化学习》（<https://mp.weixin.qq.com/s/Kp12BMBiC7YiIiDPi_P8-g>）
 
 ## 推荐继续阅读
 
 - 深蓝具身智能原文：<https://mp.weixin.qq.com/s/Kp12BMBiC7YiIiDPi_P8-g>
-

@@ -2,7 +2,7 @@
 type: overview
 tags: [agibot, motion-control, whole-body-control, category-hub, survey, bfm]
 status: complete
-updated: 2026-06-26
+updated: 2026-12-12
 summary: "智元 2026-06 发布 · 05 身体能力底座 — BFM-2 运动小脑与 AGILE 感控闭环如何补身体层？"
 related:
   - ./agibot-june-2026-release-technology-map.md
@@ -13,8 +13,10 @@ related:
   - ../entities/agibot-agile.md
   - ../concepts/behavior-foundation-model.md
 sources:
+  - ../../sources/blogs/inbound-next200-061-agibot-release-category-05-body-foundations.md
   - ../../sources/blogs/wechat_embodied_ai_lab_agibot_june_2026_release.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
+original: ../../sources/blogs/inbound-next200-061-agibot-release-category-05-body-foundations.md
 ---
 
 # 智元发布分类 05：身体能力底座
@@ -83,6 +85,12 @@ flowchart TD
 - 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
 - 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
+## 一手资料复核
+
+原文把 BFM-2 列作动作执行底座，AGILE 列作视觉控制闭环底座；GO-2 位于语义规划到执行的接口，并没有因三者在同一发布中就处于同一层。
+
+这是策展文章的分层读法，不等于发布方提供了联合接口规范，也不等于 BFM-2 与 AGILE 均已开源。
+
 ## 关联页面
 
 - [运动小脑 64 篇地图](./humanoid-motion-cerebellum-technology-map.md)
@@ -90,6 +98,8 @@ flowchart TD
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/blogs/inbound-next200-061-agibot-release-category-05-body-foundations.md)
 - [wechat_embodied_ai_lab_agibot_june_2026_release.md](../../sources/blogs/wechat_embodied_ai_lab_agibot_june_2026_release.md)
 - [wechat_embodied_ai_lab_bfm_41_papers_survey.md](../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md)
 

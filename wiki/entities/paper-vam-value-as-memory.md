@@ -3,7 +3,7 @@ type: entity
 project_id: value-as-memory-online-robot-posttraining
 tags: [paper, reinforcement-learning, online-rl, memory, manipulation, sjtu, shanghai-innovation-institute]
 status: complete
-updated: 2026-11-01
+updated: 2026-12-12
 arxiv: "2610.22368"
 project: https://virlus.github.io/vam/
 code: https://github.com/Virlus/vam
@@ -13,11 +13,13 @@ related:
   - ./paper-dsp-supervised-play.md
   - ../overview/embodied-station-2026-11-01-56-papers-technology-map.md
 sources:
+  - ../../sources/papers/inbound-next200-055-paper-vam-value-as-memory.md
   - ../../sources/papers/vam_arxiv_2610_22368.md
   - ../../sources/sites/vam.md
   - ../../sources/repos/vam.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
 summary: "VaM 缓存近期价值预测作为任务进度记忆，并通过离线热启动、人工干预和在线 rollout 后训练通用机器人策略。"
+original: ../../sources/papers/inbound-next200-055-paper-vam-value-as-memory.md
 ---
 
 # VaM：把价值预测用作机器人策略的记忆
@@ -114,6 +116,12 @@ VaM 把“记忆”与“在线 RL 后训练”捆在一起报告；对比其他
 3. 对在线机器人训练保留人工干预、episode 切换和回放记录。
 4. 复现前匹配策略 checkpoint、history/normalization 配置及部署硬件栈。
 
+## 一手资料复核
+
+表 1 把最后三个在线 RL 检查点求均值，VaM 在装箱、叠衣、磁性汇流排装配为 96.7%、88.9%、76.7%；不缓存价值分别为 81.7%、48.9%、43.3%。表中的差异依赖同一数据采集协议。
+
+实际改善在三个指定真机任务和所用预算内成立；跨技能、硬件和物体的普遍增益还未说明。
+
 ## 关联页面
 
 - [强化学习](../methods/reinforcement-learning.md)
@@ -122,6 +130,8 @@ VaM 把“记忆”与“在线 RL 后训练”捆在一起报告；对比其他
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/papers/inbound-next200-055-paper-vam-value-as-memory.md)
 - [VaM 论文归档](../../sources/papers/vam_arxiv_2610_22368.md)
 - [项目页与方法说明](../../sources/sites/vam.md)
 - [官方仓库与运行入口](../../sources/repos/vam.md)

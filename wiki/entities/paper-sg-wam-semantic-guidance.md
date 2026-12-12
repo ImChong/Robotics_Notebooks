@@ -2,9 +2,11 @@
 type: entity
 tags: [paper, world-action-models, vlm, semantic-guidance, libero, hkust-gz]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 arxiv: "2608.08839"
 related:
+  - ../methods/vla.md
+  - ../tasks/manipulation.md
   - ../concepts/world-action-models.md
   - ./paper-4d-wam.md
   - ./paper-meco-wam-4d-geometry-cotraining.md
@@ -13,7 +15,9 @@ related:
   - ./paper-lamda-tsr.md
   - ./paper-shrimp.md
   - ../queries/robot-perception-stack-selection-loop.md
+original: ../../sources/papers/ranked-health-20261212-179.md
 sources:
+  - ../../sources/papers/ranked-health-20261212-179.md
   - ../../sources/papers/sg_wam_semantic_guidance_arxiv_2608_08839.md
   - ../../sources/sites/livfour-sg-wam.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_2026-08-17.md
@@ -114,6 +118,10 @@ flowchart LR
 - 规划器每视角独立前向，多相机成本随视角线性涨。
 - 与 Self-Guided SG-WAM 缩写碰撞，文献检索极易张冠李戴。
 
+### 原文实证边界
+
+LIBERO 平均 98.7% 对 LingBot-VA 98.5%；LIBERO-Plus 汇总 81.3%。论文另展示语言改变后的预测视频，视频中目标一致不能替代动作闭环。
+
 ## 关联页面
 
 - [World Action Models](../concepts/world-action-models.md)
@@ -128,6 +136,8 @@ flowchart LR
 - [Manipulation](../tasks/manipulation.md)：该方法在 LIBERO、LIBERO-Plus 及真机四项分心物体桌面操作任务上验证了语义对齐对抓取与操作执行成功率的提升。
 
 ## 参考来源
+
+- [固定版本论文原文及核对](../../sources/papers/ranked-health-20261212-179.md)
 
 - [SG-WAM 语义引导论文摘录](../../sources/papers/sg_wam_semantic_guidance_arxiv_2608_08839.md)
 - [项目页归档（404）](../../sources/sites/livfour-sg-wam.md)

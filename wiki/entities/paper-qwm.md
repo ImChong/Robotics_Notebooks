@@ -10,7 +10,7 @@ tags:
   - stanford
   - pku
 status: complete
-updated: 2026-09-21
+updated: 2026-12-12
 arxiv: "2608.17163"
 venue: "Preprint, 2026"
 related:
@@ -21,7 +21,9 @@ related:
   - ./paper-shenlan-wm-13-dreamerv3.md
   - ./paper-planet-latent-dynamics.md
   - ./paper-real-time-expo-ft.md
+original: ../../sources/papers/health-next200-117-qwm.md
 sources:
+  - ../../sources/papers/health-next200-117-qwm.md
   - ../../sources/papers/qwm_arxiv_2608_17163.md
   - ../../sources/sites/qwm-project.md
 summary: "QWM（arXiv:2608.17163，Stanford/PKU）：世界模型 + Q 函数做测试时树搜索选动作；策略与 critic 仅在海量真实转移上训练，避免想象 rollout 复合偏差；Robomimic 与 LIBERO 上显著优于 EXPO、TD-MPC2 等。"
@@ -160,6 +162,8 @@ flowchart TB
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-117-qwm.md)
+
 - [qwm_arxiv_2608_17163.md](../../sources/papers/qwm_arxiv_2608_17163.md)
 - [qwm 项目页归档](../../sources/sites/qwm-project.md)
 - [arXiv:2608.17163](https://arxiv.org/abs/2608.17163)
@@ -170,3 +174,13 @@ flowchart TB
 - [arXiv PDF](https://arxiv.org/pdf/2608.17163)
 - [EXPO-FT 项目页](https://pd-perry.github.io/expo-ft/) — RL 微调背景
 - [TD-MPC2 实体页](./paper-td-mpc2.md) — latent MBRL 对照
+
+## 核心原理
+
+在学习到的世界模型内对策略候选动作做分支搜索，再聚合 Q 值改进动作选择。
+
+## 原文核对：评测口径
+
+图 5 分开对照 RLPD、仅加入世界模型树搜索的 RLPD、以及 QWM，从而区分在线搜索与价值聚合步骤。
+
+作者明确树搜索在 rollout 与评估引入额外计算，学习效率并不等于部署推理快。

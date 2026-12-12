@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, vla, post-training, recap, retail, unitree-g1, gr00t, hive-robots, dtu]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2607.20345"
 related:
   - ./paper-hrl-stack-34-gr00t-n1.md
@@ -14,8 +14,10 @@ related:
   - ../tasks/loco-manipulation.md
   - ../tasks/manipulation.md
 sources:
+  - ../../sources/papers/inbound-next200-091-paper-deed.md
   - ../../sources/papers/deed_arxiv_2607_20345.md
 summary: "DEED（arXiv:2607.20345）：HIVE Robots + DTU 在 G1-Edu 超市薯片补货上，用 Data-Efficient 后训练把 GR00T N1.6 naive SFT 从 0% 拉到 32%，再以文本 advantage 前缀适配 RECAP 到 42%；强调系统集成与数据策展，代码未开放。"
+original: ../../sources/papers/inbound-next200-091-paper-deed.md
 ---
 
 # DEED：零售人形 VLA 的数据高效后训练与经验驱动学习
@@ -145,6 +147,12 @@ flowchart TB
 - **经验驱动非单调** — 第二轮掉点；高变异人形任务上 advantage 估计更噪。
 - **不是全身操作 VLA 天花板对比** — 基线是「同 ckpt 的 naive SFT」，不是 OpenHLM / 大规模全身采集配方的横向榜。
 
+## 一手资料复核
+
+补充薯片的 50 回合测试中，DE 初始策略成功 16/50；RECAP 第一轮 21/50，第二轮反而降到 11/50。首次改善的区间重叠，且两轮连放袋数均仅 1。
+
+这是一个补货工位和有限回合的结果，首次改善是趋势而非确定增益，不能据此认定再迭代必增益。
+
 ## 关联页面
 
 - [GR00T N1](./paper-hrl-stack-34-gr00t-n1.md) — 后训练所依赖的基础模型族
@@ -157,6 +165,8 @@ flowchart TB
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/papers/inbound-next200-091-paper-deed.md)
 - [deed_arxiv_2607_20345.md](../../sources/papers/deed_arxiv_2607_20345.md) — 论文摘录与开源核查
 - [arXiv:2607.20345](https://arxiv.org/abs/2607.20345) — 原文（HTML/PDF）
 

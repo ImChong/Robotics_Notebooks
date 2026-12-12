@@ -1,8 +1,9 @@
 ---
+original: ../../sources/notes/inbound-health-200-r173-grove-g1.md
 type: entity
 tags: [repo, humanoid, unitree, g1, ros2, navigation, manipulation, moveit, nav2, behavior-tree, simulation]
 status: complete
-updated: 2026-08-20
+updated: 2026-12-12
 related:
   - ./unitree-g1.md
   - ./unitree-g1-software-stack.md
@@ -15,13 +16,14 @@ related:
   - ../concepts/ros2-basics.md
   - ../tasks/manipulation.md
 sources:
+  - ../../sources/notes/inbound-health-200-r173-grove-g1.md
   - ../../sources/repos/grove-g1.md
-summary: "Grove-G1 是面向 Unitree G1 的 ROS 2 Humble 自主栈：unitree_mujoco 仿真同构 DDS，SLAM Toolbox + Nav2 导航，MoveIt + ros2_control 双臂/Dex3 操作，BehaviorTree 编排端到端 pick-and-place。"
+summary: "Grove-G1 是面向 Unitree G1 的 ROS 2 Lyrical 自主栈（当前官方主线）：unitree_mujoco 仿真同构 DDS，SLAM Toolbox + Nav2 导航，MoveIt + ros2_control 双臂/Dex3 操作，BehaviorTree 编排端到端 pick-and-place。"
 ---
 
 # Grove-G1
 
-**Grove-G1**（[Adyansh04/grove-g1](https://github.com/Adyansh04/grove-g1)）是面向 **Unitree G1** 的开源 **自主导航 + 操作** 集成栈，基于 **ROS 2 Humble** 与 **CycloneDDS**，以 **`unitree_mujoco` 仿真优先** 开发，使 DDS 话题与真机一致，上硬件时仅改 domain / 网卡而非重写栈。
+**Grove-G1**（[Adyansh04/grove-g1](https://github.com/Adyansh04/grove-g1)）是面向 **Unitree G1** 的开源 **自主导航 + 操作** 集成栈，基于 **ROS 2 Lyrical（当前主线）** 与 **CycloneDDS**，以 **`unitree_mujoco` 仿真优先** 开发，使 DDS 话题与真机一致，上硬件时仅改 domain / 网卡而非重写栈。
 
 ## 一句话定义
 
@@ -174,7 +176,7 @@ sequenceDiagram
 - **感知缺口：** **无真机目标检测**；物体位姿由仿真 source 提供，README 写明硬件上该节点拒绝运行——换真实 detector 不应改 pick/place **action** 接口。
 - **操作边界：** 结构化 pick-place 与 facility 地图任务已演示；**非结构化场景学习型操作** 为路线图下一里程碑，**尚未实现**。
 - **环境：** devcontainer 为 **privileged + host network**；生产部署需自行收紧权限与网络安全。
-- **版本：** 钉死 Humble + CycloneDDS loopback profile；与 [MoveIt 2 Humble](./moveit2.md) 分支一致。
+- **版本：** 官方当前主线为 Lyrical，Jazzy 有独立分支；旧版配置与新的发行版不能混用。另按对应版本核对 [MoveIt 2](./moveit2.md) 和 CycloneDDS 配置。
 
 ## 关联页面
 
@@ -190,6 +192,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [一手资料核对](../../sources/notes/inbound-health-200-r173-grove-g1.md)。当前主分支明确写 ROS 2 Lyrical，Jazzy 另有专用分支；canopy 和 NervROS 作为子模块，并非基础仿真接口的同义词。 README 自述共享 DDS 接口及实机演示，必须与对应版本和平台对齐；没有推断跨版本或所有动作均可直接上机。
+
 - [sources/repos/grove-g1.md](../../sources/repos/grove-g1.md)
 - 上游：<https://github.com/Adyansh04/grove-g1>
 
@@ -197,4 +201,4 @@ sequenceDiagram
 
 - 上游 README「Packages」「Quick start」「Development environment」
 - [Nav2 文档](https://docs.nav2.org/)
-- [MoveIt 2 Humble 文档](https://moveit.picknik.ai/humble/)
+- [MoveIt 2 文档](https://moveit.picknik.ai/)

@@ -26,6 +26,7 @@ sources:
   - ../../sources/repos/birdview.md
   - ../../sources/sites/birdview.md
 summary: "Birdview（Qiuner/birdview，MIT）是编码代理 Skill：改代码前先读仓库产出 architecture.json，可选 activity.jsonl 记录任务范围与验证，经 Node 校验渲染为自包含 HTML，在同一视图上对照系统图、计划变更与源码证据。"
+original: ../../sources/repos/birdview.md
 ---
 
 # Birdview
@@ -63,7 +64,7 @@ summary: "Birdview（Qiuner/birdview，MIT）是编码代理 Skill：改代码�
 - **与 Archify / Graphify 分工：** [Archify](archify.md) 从描述生成 **类型化展示图**（architecture / workflow / sequence 等）；[Graphify](graphify.md) 偏 **知识图自动构图**。Birdview 从 **真实仓库** 归纳 **architecture.json** 并跟踪 **activity.jsonl** — 更贴近 **改码前 scope 声明**，而非对外路演幻灯片。
 - **Architecture-first Coding 叙事：** 项目 slogan 把未来编程压缩为 **constraints + architecture**；与 [Agentic Coding 时代的软件工程基础](../concepts/agentic-coding-software-fundamentals.md) 中「人仍要用取舍语言 steer agent」同向 — Birdview 提供 **架构语境**，不替代人的架构判断。
 
-## 核心结构
+## 核心机制与结构
 
 | 层次 | 内容 |
 |------|------|
@@ -93,36 +94,36 @@ flowchart TD
 
 ## 源码运行时序图
 
-主仓 **已开源**（MIT）。下列时序对齐 README「How It Works」与 `scripts/validate.mjs` → `render.mjs` 路径；activity 为可选第二输入。
+固定提交中的 `src/birdview.mts` 与 `src/deliver.mts`，仅静态核对。
 
 ```mermaid
 sequenceDiagram
-  autonumber
-  actor User
-  participant Agent as Coding agent<br/>Skill birdview
-  participant FS as Project source
-  participant Arch as .birdview/architecture.json
-  participant Act as .birdview/activity.jsonl
-  participant Val as validate.mjs
-  participant Ren as render.mjs
-  participant HTML as architecture.html
-
-  User->>Agent: 显式调用 Birdview（默认 on-demand）
-  Agent->>FS: 读模块边界与源码
-  Agent->>Arch: 写/更新架构图 + evidence
-  Agent->>Val: validate architecture.json
-  Val-->>Agent: 结构一致性 OK / 诊断
-  Agent->>Ren: render architecture.json → HTML
-  Ren-->>HTML: 自包含查看器
-  User->>Agent: 确认 map；下达改码任务
-  Agent->>Act: 追加 scope / phase / check 事件
-  Agent->>Val: validate architecture + activity
-  Agent->>Ren: render 含 Changes / Side by Side
-  User->>User: 浏览器打开 HTML 对照范围
-  Agent->>FS: 在声明范围内改码
+  participant A as 编码智能体
+  participant C as birdview CLI
+  participant D as deliver
+  participant V as validate
+  participant R as renderArchitecture
+  participant F as 本地交付
+  A->>C: 提供架构图和可选活动记录
+  C->>D: 分派 deliver
+  D->>V: 校验图、可选记录及结构约束
+  V-->>D: 返回结构检查结果
+  alt 结构通过
+    opt 已提供受审规则及目录
+      D->>D: 编译约束并核对历史
+    end
+    D->>R: 生成架构 HTML
+    R-->>D: 返回 HTML 内容
+    D->>F: 准备产物后写入
+    D-->>A: 结构成功回执，仍待视觉与实现核验
+  else 校验未过
+    D-->>A: 返回诊断，不继续交付
+  end
 ```
 
 ## 工程实践
+
+**一手资料复核：** 固定版本的交付路径先读文件并校验，再按选择编译受审约束或走纯架构分支，提前准备所有产物后才写入。交付回执明确把视觉审查标注为未执行、实现验证标注为未核实；HTML 生成成功不代表范围之外无改动。
 
 | 场景 | 建议 |
 |------|------|
@@ -143,6 +144,8 @@ sequenceDiagram
 - **领域重心非机器人：** 通用编码代理工具；具身栈知识仍在本站 `wiki/tasks/`、`wiki/methods/` — Birdview 只服务 **改码前的架构可见性**。
 
 ## 关联页面
+
+- [编码智能体验证闭环](../methods/coding-agent-verification-loops.md)：把生成图谱与独立验证实际改动区分。
 
 - [Archify](archify.md) — 描述驱动的可校验系统图
 - [Open Code Review](open-code-review.md) — 改后 diff 级评审 CLI

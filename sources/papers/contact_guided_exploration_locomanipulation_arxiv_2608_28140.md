@@ -1,5 +1,11 @@
 # Contact-Guided Exploration for Non-Prehensile Locomanipulation with Multi-Critic RL（arXiv:2608.28140）
 
+- **核对范围：** [arXiv v1 PDF](https://arxiv.org/pdf/2608.28140v1)（8 页）全文 §§ I–V、表 I–II 与图 4–9；作者[补充材料](https://tolomeis.github.io/contact-guided-exp/assets/RAL_Contac_guidance_Supp.pdf)（1 页）含按三 critic 分列的五种子训练曲线。
+- **通读：** 已完成
+
+**复核要点：** §IV-C 对四种未见家具报告 40/58，但对象位姿由外部动捕跟踪，不是纯机载视觉。洗碗机把手、门板是给定候选接触位置；学到的是何时切换，不是从图像无先验发现任意新机构的接触点。
+
+
 > 来源归档：以 arXiv v1 正文、作者项目页和补充材料为主；本次于 2026-10-06 复核。
 
 - **作者：** Simone Tolomei, Mayank Mittal, Franco Angelini, Manolo Garabini, Paolo Salaris, Marco Hutter

@@ -3,7 +3,7 @@ type: entity
 project_id: soccerbot-latent-motion-priors
 tags: [paper, humanoid, soccer, latent-motion-prior, motion-tracking, distillation, residual-rl, sim2real, unitree-g1, corl-2026]
 status: complete
-updated: 2026-11-06
+updated: 2026-12-12
 arxiv: "2611.06564"
 venue: "CoRL 2026"
 project: https://soccerbot-humanoid.github.io/
@@ -28,7 +28,9 @@ related:
   - ../concepts/domain-randomization.md
   - ../concepts/sim2real.md
   - ../overview/embodied-station-2026-11-06-20-papers-technology-map.md
+original: ../../sources/papers/health-next200-128-soccerbot-latent-motion-priors.md
 sources:
+  - ../../sources/papers/health-next200-128-soccerbot-latent-motion-priors.md
   - ../../sources/papers/soccerbot-latent-motion-priors_arxiv_2611_06564.md
   - ../../sources/sites/soccerbot-latent-motion-priors.md
   - ../../sources/repos/soccerbot-latent-motion-priors.md
@@ -256,6 +258,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-128-soccerbot-latent-motion-priors.md)
+
 - [论文归档](../../sources/papers/soccerbot-latent-motion-priors_arxiv_2611_06564.md)：arXiv:2611.06564v1 全文 14 页（含附录 A–C，Table A.1–A.3）
 - [项目页归档](../../sources/sites/soccerbot-latent-motion-priors.md)
 - [项目页仓库归档](../../sources/repos/soccerbot-latent-motion-priors.md)
@@ -268,3 +272,13 @@ sequenceDiagram
 - SMGDiff（arXiv:2411.16216）：Soccer-X 数据的来源论文；其摘要称数据集超过 108 万帧（按 30 fps 约 10 小时是推测，帧率未核实），SoccerBot 过滤后保留约 2.5 小时
 - GMR（arXiv:2510.02252）：重定向工具
 - [SkillX](./paper-skillx-humanoid-soccer.md)：同期统一多技能的 AMP 路线
+
+## 工程实践
+
+足球运动评测按踢球、控球、停球、移动单列成功和误差。
+
+## 原文核对：评测口径
+
+表 1 仿真中统一策略的踢球、控球分别为 97.04%、89.88%，但停球 83.08% 低于 PPO 的 94.64%，并非每项都领先。
+
+这里是仿真运动技能数据，不是比赛胜率或与人同场安全证明。

@@ -2,7 +2,7 @@
 type: entity
 tags: [locomotion, rl, humanoid, motion-prior, hmi-opensource-table, repo, paper, hmi-papers, nvidia, berkeley]
 status: complete
-updated: 2026-07-31
+updated: 2026-12-12
 arxiv: "2310.04582"
 code: https://github.com/ZhengyiLuo/PULSE
 summary: "PULSE（arXiv:2310.04582）：把 PHC 等物理跟踪教师蒸馏为状态条件潜变量策略，下游只需输出潜动作即可复用运动技能；HMI P027 / 开源主表同入口。"
@@ -14,7 +14,9 @@ related:
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/hmi-opensource-projects-coverage.md
   - ../queries/hmi-papers-coverage.md
+original: ../../sources/papers/health-next200-144-pulse-physics.md
 sources:
+  - ../../sources/papers/health-next200-144-pulse-physics.md
   - ../../sources/repos/pulse-physics.md
   - ../../sources/repos/humanoid-motion-intelligence.md
 ---
@@ -124,6 +126,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-144-pulse-physics.md)
+
 - [PULSE 来源归档](../../sources/repos/pulse-physics.md)
 - [Humanoid Motion Intelligence 仓库归档](../../sources/repos/humanoid-motion-intelligence.md)
 - [开源项目主表（上游）](https://github.com/RealXiaoze/humanoid-motion-intelligence/blob/main/%E8%AE%BA%E6%96%87%E4%B8%8E%E9%A1%B9%E7%9B%AE/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E4%B8%BB%E8%A1%A8.md)
@@ -133,3 +137,9 @@ sequenceDiagram
 - [官方入口](https://github.com/ZhengyiLuo/PULSE)
 - [arXiv:2310.04582](https://arxiv.org/abs/2310.04582)
 - [Humanoid Motion Intelligence 知识库实体页](./humanoid-motion-intelligence.md)
+
+## 原文核对：评测口径
+
+表 1 的清洗后 AMASS 测试集为 138 条，PULSE 跟踪成功 97.1%、PHC+ 99.2%；训练集为另一组 11,313 条。
+
+PULSE 和 PHC+ 的严格模仿精度不能等同；VR 控制器试验是另一口径。

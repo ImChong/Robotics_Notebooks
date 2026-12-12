@@ -7,7 +7,7 @@ tags:
   - multi-agent
   - data-collection
 status: complete
-updated: 2026-09-23
+updated: 2026-12-12
 arxiv: "2609.26520"
 related:
   - ../tasks/loco-manipulation.md
@@ -15,7 +15,9 @@ related:
   - ../methods/vla.md
   - ./paper-me-u0.md
   - ../overview/collab-wm-12-papers-technology-map.md
+original: ../../sources/papers/health-next200-113-mate-virtual-teleop.md
 sources:
+  - ../../sources/papers/health-next200-113-mate-virtual-teleop.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md
   - ../../sources/papers/mate-virtual-teleop_arxiv_2609_26520.md
   - ../../sources/sites/mate-virtual-teleop.md
@@ -106,6 +108,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-113-mate-virtual-teleop.md)
+
 - [mate-virtual-teleop_arxiv_2609_26520.md](../../sources/papers/mate-virtual-teleop_arxiv_2609_26520.md)
 - [wechat_embodied_station_12_papers_collab_wm_2026-09-23.md](../../sources/blogs/wechat_embodied_station_12_papers_collab_wm_2026-09-23.md)
 - [arXiv:2609.26520](https://arxiv.org/abs/2609.26520)
@@ -116,3 +120,17 @@ flowchart TD
 - [arXiv PDF](https://arxiv.org/pdf/2609.26520)
 - [项目页](https://yerik-yu.github.io/MATE/)
 
+
+## 工程实践
+
+报告伙伴动作与本体完成事件的分母，并区别合作阶段和整个任务成功。
+
+## 局限与风险
+
+作者指出观测、物体几何与接触动力学的仿真差异仍是失败来源，不能外推到所有协作技能。
+
+## 原文核对：评测口径
+
+表 3 真机协作 Coke 任务中，ψ0 的均匀采样为 10%，EAIS 为 50%；Bottle Relay 则分别 40% 与 90%。
+
+作者指出观测、物体几何与接触动力学的仿真差异仍是失败来源，不能外推到所有协作技能。

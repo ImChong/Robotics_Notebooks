@@ -1,5 +1,11 @@
 # ARTiS（arXiv:2609.03362）
 
+- **核对范围：** [arXiv:2609.03362v2 全文](https://arxiv.org/pdf/2609.03362v2)（PDF 20 页）；§§ I–VI、表 I–IX 与随 PDF 提供的补充实验，重点核对 §VI 对握持、使用、教学的区分。
+- **通读：** 已完成
+
+**复核要点：** v2 补充的 YCB 实验只验证取得稳定抓握并抬升部分物体；作者明确没有评估 YCB 物件的广泛功能性工具使用。拆解场景里，工具的握持、沿工作方向传力和完成拆解三个条件应分别验收，不把静态抬起直接写成可用该工具进行拆解。
+
+
 > 来源归档（ingest）
 
 - **标题：** ARTiS: An Adaptive Robotic Gripper for Enhanced Tool Manipulation in Disassembly Applications

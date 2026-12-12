@@ -3,7 +3,7 @@ type: entity
 project_id: drive-diversity-rl-vla
 tags: [paper, vla, rl, post-training, generalization, ppo, manipulation, nju, hit-shenzhen, anu, uts]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2610.09943"
 summary: "DRIVE：在 Flow-SDE PPO 的 VLA 强化微调里，把“成功轨迹间的行为多样性”做成势函数塑形奖励（GAK 时间对齐 + 组内相似度），π0/π0.5 平均 OOD 成功率比 Vanilla RFT 高 5.3/2.0 点，AgileX PiPER-X 真机 OOD 64.1%→73.3%；无公开代码。"
 related:
@@ -18,12 +18,17 @@ related:
   - ./paper-rlinf-vla.md
   - ./paper-rcl-2510-13626-libero-plus-in-depth-robustness-analysis-of-visi.md
   - ./robotwin.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-201.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-201.md
   - ../../sources/papers/drive_arxiv_2610_09943.md
   - ../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md
 ---
 
 # DRIVE（多样性驱动的 VLA 强化微调）
+
+## 一句话定义
 
 **DRIVE**（*Diversity-driven RL fIne-tuning for VLA gEneralization*，论文 *Many Ways to Succeed*，arXiv:2610.09943，2026-10-07）认为 VLA 的 RL 微调虽提高训练分布内成功率，却把策略挤向少数成功动作模式，环境一变就没有替代方案；它把 **“成功 rollout 之间的行为多样性”** 作为显式 RL 目标，以势函数塑形的内在奖励加到 PPO 上，提升 OOD 泛化。
 
@@ -123,6 +128,12 @@ flowchart LR
 - **评测边界：** 仅 π0 / π0.5、两三个仿真基准、一个真机平台；作者将可学习多样性度量、更长视野、更多本体与在线真机微调列为未来工作。
 - 单位取自 HTML 正文：南京大学、哈尔滨工业大学（深圳）、澳大利亚国立大学、悉尼科技大学。
 
+### 原文核对：证据与适用边界
+
+真机统一采用从对齐仿真取得的共同 SFT 起点，Click Bell 与 Press Stapler 各在干净条件和三类偏移下逐条件测试 20 次；表 2 的 OOD 平均从 64.1% 提至 73.3%。
+
+两任务三类偏移的结果不等于跨机器人、跨技能泛化。
+
 ## 关联页面
 
 - [周报汇总：Manipulation 2026-10-05 至 10-09](../overview/frontier-manipulation-2026-10-05-10-09.md)
@@ -132,6 +143,8 @@ flowchart LR
 - [RoboTwin](./robotwin.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-201.md)
 
 - [drive_arxiv_2610_09943.md](../../sources/papers/drive_arxiv_2610_09943.md) — 论文归档
 - [frontier_manipulation_2026_10_05_10_09.md](../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md) — 周报线索

@@ -13,7 +13,7 @@ tags:
   - nus
   - sjtu
 status: complete
-updated: 2026-10-28
+updated: 2026-12-12
 project_id: robofoundry
 arxiv: "2609.32862"
 code: https://github.com/robofoundry2026/RoboFoundry
@@ -26,7 +26,9 @@ related:
   - ./paper-robo-harness.md
   - ./paper-baton-long-horizon-manipulation.md
   - ./paper-simplememvla.md
+original: ../../sources/papers/health-next200-121-robofoundry.md
 sources:
+  - ../../sources/papers/health-next200-121-robofoundry.md
   - ../../sources/papers/robofoundry_arxiv_2609_32862.md
   - ../../sources/sites/robofoundry-project.md
   - ../../sources/repos/robofoundry.md
@@ -184,6 +186,8 @@ RoboFoundry 还可作为 **context 演化插件** 提升 standalone π₀.₅ / 
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-121-robofoundry.md)
+
 - [robofoundry_arxiv_2609_32862.md](../../sources/papers/robofoundry_arxiv_2609_32862.md)
 - [robofoundry-project.md](../../sources/sites/robofoundry-project.md)
 
@@ -192,3 +196,9 @@ RoboFoundry 还可作为 **context 演化插件** 提升 standalone π₀.₅ / 
 - [RoboFoundry 项目页](https://jingsongliang.com/robofoundry/) — 全表、演化动画与真机录像
 - [arXiv:2609.32862 PDF](https://arxiv.org/pdf/2609.32862) — Algorithm 1 与 promote 条件
 - [Harness VLA 项目页](https://harnessvla.github.io/) — 冻结 VLA + 记忆 agent 对照基线
+
+## 原文核对：评测口径
+
+表 1 的 EmbodiedBench 总分是四个套件成功率的算术平均；表 9 中 GLM5.3-Flash 对照把预算从 4K 加到 16K，平均反而从 62.0% 到 61.3%。
+
+更高预算本身并不保证提升；结果检验系统级编排，不代表训练出新的低层通用控制策略。

@@ -9,7 +9,7 @@ tags:
   - horizon-robotics
   - unitree-g1
 status: complete
-updated: 2026-10-01
+updated: 2026-12-12
 arxiv: "2609.35709"
 related:
   - ../methods/vla.md
@@ -19,7 +19,9 @@ related:
   - ./paper-hrl-stack-30-wholebodyvla.md
   - ./unitree-g1.md
   - ./paper-pi05-open-world-vla.md
+original: ../../sources/papers/health-next200-103-holo-m.md
 sources:
+  - ../../sources/papers/health-next200-103-holo-m.md
   - ../../sources/papers/holo_m_arxiv_2609_35709.md
   - ../../sources/sites/holo-m-horizon-github-io.md
 summary: "Holo-M（arXiv:2609.35709，地平线）：首个离散 token 人形 loco-manipulation VLA；四部件 tokenizer + VLM 词表扩展 + 分组离散 diffusion；SIMPLE specialist 163/180、generalist 143/180；代码与权重待发布。"
@@ -156,6 +158,8 @@ flowchart LR
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-103-holo-m.md)
+
 - [holo_m_arxiv_2609_35709.md](../../sources/papers/holo_m_arxiv_2609_35709.md)
 - [holo-m-horizon-github-io.md](../../sources/sites/holo-m-horizon-github-io.md)
 - [arXiv:2609.35709](https://arxiv.org/abs/2609.35709)
@@ -164,3 +168,9 @@ flowchart LR
 
 - [Holo-M 项目页](https://horizonrobotics.github.io/gail/Holo-M/)
 - [SIMPLE 基准实体](./paper-loco-manip-161-075-simple.md)
+
+## 原文核对：评测口径
+
+表 3 中 Holo-M 143/180，Holo-M AR 138/180，Ψ0 为 114/180；每项任务分三个难度，整模型不是所有单任务都最佳。
+
+180 次是 SIMPLE 六项移动操作任务与难度的合计，不能据此外推至未覆盖的环境。

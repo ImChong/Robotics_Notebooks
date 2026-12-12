@@ -1,7 +1,11 @@
 # Mixamo（Adobe 在线角色与动画库）
 
-- **核对范围：** 受付费墙、登录/验证码拦截、访问失效或缺乏开放全文限制，暂未获取可核验的一手全文；仅保留既有元信息与公开摘要线索。
-- **通读：** 未完成
+- **核对范围：** Adobe 官方[常见问题](https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html)与[上传和绑定指南](https://helpx.adobe.com/creative-cloud/help/mixamo-rigging-animation.html)公开全文，覆盖可用性、资产许可、模型前提、上传、标记及导出；未登录使用服务、未访问受限库。
+- **通读：** 已完成
+
+**复核要点：** Adobe 官方材料说明自动绑定和动画库面向双足人形，不提供原始接触力或关节载荷。FAQ 当时明确中国区国家码和企业/联合账号有可用性限制；个人、商业项目里可用资产不等于可分发原始动画库。把 FBX 骨骼当作视觉参考，机器人落脚、限位与动力学另验。
+
+
 
 - **标题**: Mixamo
 - **类型**: commercial-web-service / character-animation

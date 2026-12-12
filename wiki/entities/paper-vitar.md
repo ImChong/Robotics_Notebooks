@@ -7,13 +7,15 @@ tags:
   - manipulation
   - bit
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.15816"
 related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../overview/clap-cross-embodiment-vla-wm-9-papers-technology-map.md
+original: ../../sources/papers/health-next200-137-vitar.md
 sources:
+  - ../../sources/papers/health-next200-137-vitar.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part4.md
   - ../../sources/papers/vitar_arxiv_2608_15816.md
   - ../../sources/blogs/wechat_embodied_station_clap_9_papers_open_source_2026-08-31.md
@@ -114,6 +116,8 @@ flowchart LR
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-137-vitar.md)
+
 - [vitar_arxiv_2608_15816](../../sources/papers/vitar_arxiv_2608_15816.md)
 - [icr-lab-vitar](../../sources/sites/icr-lab-vitar.md)
 - [wechat_embodied_station_clap_9_papers_open_source_2026-08-31](../../sources/blogs/wechat_embodied_station_clap_9_papers_open_source_2026-08-31.md)
@@ -122,3 +126,17 @@ flowchart LR
 
 - [arXiv:2608.15816](https://arxiv.org/abs/2608.15816)
 - [ViTaR 项目页](https://icr-lab.github.io/ViTaR)
+
+## 核心原理
+
+把视觉触觉残差叠加到冻结 VLA 上以改善接触操作。
+
+## 工程实践
+
+先配平残差控制坐标、触觉传感与底层 VLA，再比较成功及恢复质量。
+
+## 原文核对：评测口径
+
+表 1 在七个 UniVTAC 接触丰富任务中比较 ViTaR 与冻结 OpenVLA-OFT；表 2 比较同一基策略、残差坐标和决策点下的后训练方案。
+
+结果依赖触觉接触条件与恢复数据，不等同于换传感器或基模型仍然有效。

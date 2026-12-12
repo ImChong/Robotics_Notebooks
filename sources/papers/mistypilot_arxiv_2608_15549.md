@@ -1,5 +1,11 @@
 # MistyPilot（社交机器人多智能体 LLM 技能编排）
 
+- **核对范围：** [arXiv:2608.15549v1 全文](https://arxiv.org/pdf/2608.15549v1)（PDF 17 页）；v1 §§1–8 及引用，重点核对用户研究与 §7 跨会话状态限制。
+- **通读：** 已完成
+
+**复核要点：** §7 明确传感器与技能绑定、用户标记会跨会话持久化；共享机器人尚未实现按用户隔离，作者把身份验证与记忆隔离列为后续工作。现场验收不仅要测技能调用，也应测试新用户进入时能否发现、清除或隔离前一用户的持久配置。
+
+
 > 来源归档（ingest）
 
 - **标题：** MistyPilot: Enabling Social-Robot Control through Multi-Agent LLM Skill Orchestration

@@ -1,8 +1,9 @@
 ---
+original: ../../sources/notes/inbound-health-200-r178-microban-humanoid.md
 type: entity
 tags: [humanoid, open-source, 3d-printing, dynamixel, sim2real, rhoban]
 status: complete
-updated: 2026-11-02
+updated: 2026-12-12
 project_id: microban-humanoid
 code: https://github.com/Rhoban/microban
 summary: "Microban：Rhoban 团队（波尔多大学 LaBRI）的约 30 cm 开源人形，19 个 XL330 舵机 + Pi Zero 2W，全 PLA 打印，目标成本约 550–600 美元，附 MuJoCo RL 环境。"
@@ -13,6 +14,7 @@ related:
   - ../overview/robot-open-source-wechat-githubstore-18-projects.md
   - ../overview/open-source-buildable-humanoids-19-technology-map.md
 sources:
+  - ../../sources/notes/inbound-health-200-r178-microban-humanoid.md
   - ../../sources/blogs/wechat_githubstore_18_open_source_robot_projects.md
   - ../../sources/blogs/wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md
 ---
@@ -37,7 +39,7 @@ sources:
 - 低成本（<$600）+ 有真机可迁移的 RL 行走策略，是少见「从零自己做人形并做 sim-to-real」的学生/爱好者入口。
 - 在微信文章《想进入机器人领域吗？学习这18个开源项目就够了》中排第 **1** 位。
 
-## 核心要点（据文章）
+## 核心原理
 
 - 硬件：19 个 Dynamixel XL330-M288-T 舵机 + Raspberry Pi Zero 2W，全部结构件可在桌面 3D 打印机上用 PLA 打印。
 - 成本与文档：官方目标成本 550–600 美元，提供完整 BOM、购买链接、Onshape 装配模型和逐步组装指南。
@@ -114,5 +116,7 @@ sequenceDiagram
 - [Rhoban/microban](https://github.com/Rhoban/microban)
 
 ## 参考来源
+
+- [一手资料核对](../../sources/notes/inbound-health-200-r178-microban-humanoid.md)。作者区分硬件及文档的 CC BY-NC-SA 4.0 和软件 GPLv3，README 的 BOM 及 CAD 属于不同于训练策略的复现材料。 厂商/供应地相关成本仅是项目估算；具备 CAD/打印资料不等于复刻后的结构强度和电源容量经过独立测验。
 
 - [wechat_githubstore_18_open_source_robot_projects.md](../../sources/blogs/wechat_githubstore_18_open_source_robot_projects.md)

@@ -25,6 +25,7 @@ sources:
   - ../../sources/repos/bench2dex.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-09-14_18.md
 summary: "Bench2Dex（arXiv:2609.15726）：Isaac Lab 跨 12 灵巧手的 visuotactile 双臂基准；26 任务、~1.3K demo、四通道七扰动；训练/遥操作/评测已开源。"
+original: ../../sources/papers/bench2dex_arxiv_2609_15726.md
 ---
 
 # Bench2Dex（arXiv:2609.15726）
@@ -141,6 +142,10 @@ sequenceDiagram
 - [manipulation](../tasks/manipulation.md)
 - [paper-handedit](./paper-handedit.md)
 - [embodied-eval-benchmark-selection-loop](../queries/embodied-eval-benchmark-selection-loop.md) — 跨 12 灵巧手 × 四通道七扰动的成功率横评，属该闭环第 ③ 层「策略任务成功率评测」；「每 task–embodiment–channel 50 rollouts 是评估 episode 而非重训 replicate」正是该层要求交代的可复现性口径
+
+## 局限与风险
+
+§5 明确四个基线结果使用 RGB 与本体状态，不宜解读成加入触觉带来的增益。不同手型共用的是以接触几何重建的输入格式，模拟手与传感器没有和对应实机标定；应分别验证测量偏差、手型迁移和触觉消融。
 
 ## 参考来源
 

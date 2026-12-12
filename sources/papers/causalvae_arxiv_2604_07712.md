@@ -1,5 +1,11 @@
 # CausalVAE as a Plug-in for World Models: Towards Reliable Counterfactual Dynamics（arXiv:2604.07712 / ECCV 2026）
 
+- **核对范围：** [arXiv:2604.07712v1 全文](https://arxiv.org/pdf/2604.07712v1)（PDF 18 页）；§§1–6 与附录 A–D，重点核对表 1–3、反事实构造及可辨识假设。
+- **通读：** 已完成
+
+**复核要点：** §4.4 区分事实检索与反事实检索：Physics 上 GNN_NLL 的 CF-H@1 从 11.0 升至 41.0，但 Chemistry 中部分组合的事实检索下降。表 3 缺失对齐目标或融合门可明显损害事实检索，因此接入新骨干时要同时保留两组验证，不应仅按反事实均值选型。
+
+
 > 来源归档（ingest）
 
 - **标题：** CausalVAE as a Plug-in for World Models: Towards Reliable Counterfactual Dynamics

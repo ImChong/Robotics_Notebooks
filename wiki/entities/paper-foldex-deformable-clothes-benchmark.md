@@ -11,6 +11,7 @@ related:
 sources:
   - ../../sources/papers/foldex_deformable_benchmark_arxiv_2609_10243.md
 summary: "FolDeX（arXiv:2609.10243）：2000+ hours real data, 20+ tasks, 10+ robots; FoldChallenge; FoldScore metric；截至入库日未见官方代码。"
+original: ../../sources/papers/foldex_deformable_benchmark_arxiv_2609_10243.md
 ---
 
 # FolDeX（arXiv:2609.10243）
@@ -71,6 +72,8 @@ flowchart LR
 
 ## 工程实践
 
+**原文复核（[arXiv:2609.10243v2 全文](https://arxiv.org/pdf/2609.10243v2)）：** v2 表 2–3：在同一多任务 π0+RTC 设置中，加入恢复数据后成功率由 80.75% 升至 95.00%，FoldScore 由 75.59 升至 82.53。按从初始状态开始的完整回合比较；不能把从预铺平布料开始的补充 π0.5 实验混入同一横评。
+
 | 项 | 说明 |
 |----|------|
 | 开源状态 | 未见官方仓库；以 arXiv 为准 |
@@ -103,6 +106,8 @@ FolDeX 用千小时级真实数据与 FoldScore 建立可变形衣物长程操�
 数据获取成本高；衣物类别仍有限。
 
 ## 关联页面
+
+- [vla](../methods/vla.md)：可结合此入口区分任务、方法与实验边界。
 
 - [bimanual-manipulation](../tasks/bimanual-manipulation.md)
 - [./paper-crvae-deformable-manipulation-partial-obs.md](./paper-crvae-deformable-manipulation-partial-obs.md)

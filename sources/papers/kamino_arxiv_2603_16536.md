@@ -1,5 +1,11 @@
 # Kamino: GPU-based Massively Parallel Simulation of Multi-Body Systems with Challenging Topologies
 
+- **核对范围：** [arXiv:2603.16536v2 全文](https://arxiv.org/pdf/2603.16536v2)（PDF 26 页）；v2 §§1–5、附录 A（公式、求解器和训练参数），重点核对实验结果与 §4 边界。
+- **通读：** 已完成
+
+**复核要点：** v2 §4 指出在当前基准上，极大坐标 PADMM 为完整约束解重复求线性系统，吞吐通常低于 MJWarp 和 XPBD；仅支持线性三维库仑摩擦，不含滚动、扭转或关节静摩擦。闭链可用性不能推出仿真速度或摩擦模型全面占优。
+
+
 > 来源归档
 
 - **标题：** Kamino: GPU-based Massively Parallel Simulation of Multi-Body Systems with Challenging Topologies

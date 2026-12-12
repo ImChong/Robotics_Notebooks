@@ -2,9 +2,8 @@
 type: entity
 tags: [paper, humanoid, locomotion, perceptive-locomotion, depth, amp, motion-prior, mixture-of-experts, single-stage-rl, sim2real, sjtu, ieee-ral]
 status: complete
-updated: 2026-11-22
-original:
-  - ../../sources/papers/tramp_vision_assisted_bipedal_locomotion_ieee_lra_2026.md
+updated: 2026-12-12
+original: ../../sources/papers/next200-health-20261212-002-tramp.md
 doi: "10.1109/LRA.2026.3707326"
 venue: "IEEE RA-L 2026"
 related:
@@ -22,6 +21,7 @@ related:
   - ./paper-parkourformer.md
   - ./paper-cmoe.md
 sources:
+  - ../../sources/papers/next200-health-20261212-002-tramp.md
   - ../../sources/papers/tramp_vision_assisted_bipedal_locomotion_ieee_lra_2026.md
   - ../../sources/sites/tramp-researchgate-publication.md
 summary: "TRAMP（SJTU，IEEE RA-L 2026）：单阶段视觉辅助人形 RL——层次特征提取 + MoE actor + 平地/楼梯地形相关 AMP；机载本体与低成本深度；真机验证坡/楼梯/高台/宽沟与户外杂乱场景；代码未开源。"
@@ -42,7 +42,7 @@ summary: "TRAMP（SJTU，IEEE RA-L 2026）：单阶段视觉辅助人形 RL—�
 | TRAMP | Terrain-Related Adversarial Motion Priors | 本库简称；论文全名中的核心方法 |
 | AMP | Adversarial Motion Prior | 判别器约束状态转移接近专家运动分布 |
 | MoE | Mixture-of-Experts | 门控组合多专家子网络，做地形感知行为调制 |
-| RL | Reinforcement Learning | 单阶段 PPO 类 on-policy 训练（具体算法待 PDF 核实） |
+| RL | Reinforcement Learning | 单阶段 PPO on-policy 训练 |
 | PPO | Proximal Policy Optimization | 人形 locomotion 常用底层优化器 |
 | RA-L | IEEE Robotics and Automation Letters | 发表期刊 |
 | SJTU | Shanghai Jiao Tong University | 上海交通大学 |
@@ -50,7 +50,7 @@ summary: "TRAMP（SJTU，IEEE RA-L 2026）：单阶段视觉辅助人形 RL—�
 ## 为什么重要
 
 - **单阶段 vs 多阶段感知栈：** 相对 [MoRE](./paper-amp-survey-08-more.md)（先深度 base 再叠 AMP+MoE）、[DPL](./paper-notebook-dpl-depth-only-perceptive-humanoid-locomotion-vi.md)（重建模块 + 多教师蒸馏），TRAMP 把感知、地形调制与风格先验压进**一条 RL 训练链**，降低管线维护成本。
-- **地形相关 AMP 的示范设计：** 摘要用**平地 + 楼梯**两类示范构造先验，而非单一参考轨迹或全地形混合判别器——与 [T-GMP](./paper-motion-cerebellum-t-gmp.md) 的 CVAE 生成式多地形流形、[ParkourFormer](./paper-parkourformer.md) 的未来步 AMP 监督形成不同技术路线。
+- **地形相关 AMP 的示范设计：** 正文用**平地 + 楼梯**两类示范构造先验，而非单一参考轨迹或全地形混合判别器——与 [T-GMP](./paper-motion-cerebellum-t-gmp.md) 的 CVAE 生成式多地形流形、[ParkourFormer](./paper-parkourformer.md) 的未来步 AMP 监督形成不同技术路线。
 - **MoE 用于地形行为调制：** 与 [CMoE](./paper-cmoe.md) 等「对比学习防 MoE 塌缩」同期工作对照；TRAMP 强调**层次特征 → MoE actor** 与 AMP 的联合，而非分阶段 gait/terrain 分支。
 - **工程传感器栈克制：** 明确只要**低成本深度**而非 RGB-D/LiDAR 高程图，适合算力与硬件预算受限的双足平台部署。
 
@@ -64,7 +64,7 @@ summary: "TRAMP（SJTU，IEEE RA-L 2026）：单阶段视觉辅助人形 RL—�
 | **DOI** | [10.1109/LRA.2026.3707326](https://doi.org/10.1109/LRA.2026.3707326) |
 | **资助** | Mscape Technology Co. Ltd（Crossref） |
 | **感知** | 机载本体 + **低成本深度**（分辨率/频率等 **需读 PDF**） |
-| **平台** | **物理人形真机**（摘要未写型号；与 Mscape 资助相关，**待 PDF 核实**） |
+| **平台** | Unitree G1；训练在 Isaac Lab 仿真中进行 |
 | **验证地形** | 坡道、楼梯、高台、宽沟；户外杂乱场景 |
 | **开源** | **确认未开源**（截至 2026-08-20）：无项目页/官方仓；全文见 ResearchGate |
 
@@ -117,7 +117,7 @@ flowchart TB
   end
 ```
 
-> 图示依据摘要归纳；判别器是否显式条件于地形嵌入、专家数量与 critic 特权项 **需以 IEEE RA-L 正文为准**。
+> 图示据正文 Fig. 2；四个专家的门控分工是行为差异，不是四种地形一对一硬编码。
 
 ## 核心原理（归纳）
 
@@ -130,18 +130,18 @@ flowchart TB
 ### 2）MoE actor 与地形行为调制
 
 - 门控网络根据潜表示在多个 expert 间分配权重，使不同地形/接触模式激活不同子策略。
-- 与「单 MLP + 大深度 CNN」相比，MoE 提供**显式分工**接口，缓解多地形梯度干扰（具体 expert 数与门控损失待 PDF）。
+- 与「单 MLP + 大深度 CNN」相比，MoE 提供**显式分工**接口，缓解多地形梯度干扰（正文 Fig. 6 分析四个专家的门控权重）。
 
 ### 3）地形相关对抗运动先验
 
-- **示范来源：** **平地**与**楼梯**两类 locomotion 数据（摘要未说明 MoCap 或仿真专家策略）。
+- **示范来源：** **平地**与**楼梯**两类 locomotion 数据（AMASS 动作经 GMR 重定向，总长约 30 秒）。
 - **作用：** 在统一策略内鼓励**地形相容**的运动模式，而非用单一风格判别器约束所有场景。
-- **与标准 AMP 的差异：** 「terrain-related」暗示判别或奖励与地形类别/嵌入相关；细节（单判别器 vs 多判别器、状态定义）待全文。
+- **与标准 AMP 的差异：** 「terrain-related」指示范组成：同一个 MLP 判别器比较两帧相邻动作状态，不是按地形 ID 切换判别器。
 
 ### 4）训练与部署立场
 
 - **单阶段：** 不依赖「先盲走再蒸馏深度」或「先重建再高程策略」的常见两阶段拆分。
-- **摘要结论：** 仿真 + 真机均报告**鲁棒、节能**行走与稳定足–地形接触；**无量化表**收录于本库（需 PDF）。
+- **评测要分开读：** 仿真表评估通过率、足部穿透和功率；真机零样本有独立试验，不能将仿真指标混入真机。
 
 ## 源码运行时序图
 
@@ -155,39 +155,36 @@ flowchart TB
 | 与 MoRE 选型 | MoRE 两阶段 + gait command + 多判别器；TRAMP 单阶段 + 双地形示范 AMP —— 训练复杂度 vs 步态切换能力 trade-off |
 | 与 T-GMP 选型 | T-GMP 用 CVAE 生成地形条件流形；TRAMP 用更简单「平地/楼梯示范 + 地形相关 AMP」 |
 | 复现前置 | 全文 PDF（ResearchGate / IEEE）；确认仿真器、深度相机型号、MoE/AMP 超参与示范数据采集流程 |
-| 部署注意 | 低成本深度意味着域隙与噪声更敏感；摘要强调节能，部署时需同时看速度与功耗指标（正文） |
+| 部署注意 | 低成本深度意味着域隙与噪声更敏感；仿真机械功率与实机整机耗电不是同一指标 |
 
 ## 局限与风险
 
-- **摘要级入库：** Cloud 环境无法下载 ResearchGate PDF；本页**未收录** Table 级 benchmark、消融与网络维度，读者须以原文为准。
+- **正文限制：** 对支柱般离散的落脚面，作者认为需要更细的几何信息；室内三种标准化测试不能代表该类地形。
 - **开源状态：** 无代码/权重；工程复现只能自研或等待作者发布。
-- **平台未公开：** 真机型号与 DoF 在摘要中缺失，跨平台迁移（如 G1 / Oli / 自研双足）需谨慎。
-- **示范覆盖：** 仅明确平地 + 楼梯示范；跑酷级沟壑/高台是否靠任务奖励泛化，需读实验节。
+- **本体边界：** 原文真机是 Unitree G1，不能直接推断 Oli 或自研双足的部署结果。
+- **示范覆盖：** 仅明确平地 + 楼梯示范；高台、宽沟和户外是不同验证场景，不能反推这些场景具有对应示范。
 - **与 T-GMP 勿混淆：** 同为「地形 + AMP」主题，但机构、方法与发表载体均不同（HIT/Leju arXiv vs SJTU RA-L）。
 
-## 实验与评测（摘要可见）
+## 实验与评测
 
-| 维度 | 摘要信息 |
-|------|----------|
-| 仿真 | 有（细节待 PDF） |
-| 真机 | 物理人形机器人 |
-| 地形 | 坡道、楼梯、高台、宽沟、户外杂乱 |
-| 指标 | 鲁棒性、**能效**、足–地形接触稳定性（无数值） |
+- §IV-B 的仿真结果将成功率、足部穿透概率和机械功率分开；移除 TR-AMP 后，上下楼梯功耗和足部穿透指标恶化。
+- §IV-C 的标准化 G1 室内试验：15 cm 高／30 cm 深楼梯完整往返、30 cm 高台、70 cm 间隙，作者报告三项均 20/20。户外 30° 坡、43 cm 高台和 46 级楼梯为不同场景，不外推为相同的 20 次测试。
+- §IV-A 分开列出近 10 Hz 深度、50 Hz 策略与 500 Hz PD 环；频率不等于端到端延迟。
 
 ## 结论
 
 **TRAMP 的价值在于把「视觉感知 + 地形行为分工 + 风格先验」焊进单阶段 RL，用双地形 AMP 示范替代更重的几何中间表示或多阶段蒸馏。**
 
 - 若你的瓶颈是**管线阶段过多**，应优先对照 TRAMP 的单阶段设计与 [MoRE](./paper-amp-survey-08-more.md)/[DPL](./paper-notebook-dpl-depth-only-perceptive-humanoid-locomotion-vi.md) 的多模块方案。
-- **MoE + 层次潜特征**是摘要明确点名的两件套；是否在 MoE 上还需对比学习防塌缩（如 [CMoE](./paper-cmoe.md)），要看正文消融。
-- **平地/楼梯双示范 AMP** 是差异化假设：比「单参考 AMP」更贴楼梯，又比「每地形一判别器」更轻；实际是否覆盖宽沟/高台需读实验。
+- **MoE + 层次潜特征**是两件套；Fig. 6 报告各专家软门控激活，激活场景存在重叠。
+- **平地/楼梯双示范 AMP** 是差异化假设：比「单参考 AMP」更贴楼梯，又比「每地形一判别器」更轻；原文另外报告高台与宽沟试验，但并未以这些场景扩展示范覆盖。
 - 传感器侧押注**低成本深度**，适合预算型双足，但域随机化/延迟标定细节决定 sim2real。
 - **截至入库日未开源**；选型时按 IEEE RA-L + ResearchGate 全文评估，勿假设有官方复现仓。
 - 与 [T-GMP](./paper-motion-cerebellum-t-gmp.md) 并列阅读可看清「生成式地形流形」vs「判别式双示范先验」两条路。
 
 ## 与其他工作对比
 
-> 说明：因 IEEE RA-L / ResearchGate 原文 PDF 受付费墙与 Cloudflare 验证限制尚未通读，下表仅依据已核查的论文摘要、Crossref 引用脉络及知识库已有实体的结构定位差异进行对比，**不含**未核实的定量实验数值。
+> 说明：下表比较技术定位。跨论文评测协议不同，不作为性能排名。
 
 | 对照方法 | 训练阶段与感知管线 | 地形调度与风格先验机制 | 与 TRAMP 的定位差异 |
 |------|------|------|------|
@@ -205,6 +202,8 @@ flowchart TB
 - 对照实体：[MoRE](./paper-amp-survey-08-more.md)、[T-GMP](./paper-motion-cerebellum-t-gmp.md)、[CReF](./paper-cref.md)、[ParkourFormer](./paper-parkourformer.md)
 
 ## 参考来源
+
+- [一手资料核对归档](../../sources/papers/next200-health-20261212-002-tramp.md)
 
 - [tramp_vision_assisted_bipedal_locomotion_ieee_lra_2026.md](../../sources/papers/tramp_vision_assisted_bipedal_locomotion_ieee_lra_2026.md)
 - [tramp-researchgate-publication.md](../../sources/sites/tramp-researchgate-publication.md)

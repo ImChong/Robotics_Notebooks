@@ -6,12 +6,14 @@ tags:
   - efficiency
   - mamba
 status: complete
-updated: 2026-09-19
+updated: 2026-12-12
 arxiv: "2608.21407"
 related:
   - ../methods/vla.md
   - ../overview/vla-weekly-trends-2026-08-10-part1-technology-map.md
+original: ../../sources/papers/health-next200-112-mamba-smolvla-expert.md
 sources:
+  - ../../sources/papers/health-next200-112-mamba-smolvla-expert.md
   - ../../sources/papers/mamba-smolvla-expert_arxiv_2608_21407.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md
 summary: "用 Mamba 选择性状态空间替代 SmolVLA action expert 中的因果自注意力；逐步规划成功率接近 Transformer 且参数更少，连续多步执行时任务成功率保留更好，适合实时部署。"
@@ -110,6 +112,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-112-mamba-smolvla-expert.md)
+
 - [wechat_duomo_vla_weekly_trends_2026-08-10_part1.md](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md)
 - [arXiv:2608.21407](https://arxiv.org/abs/2608.21407)
 - [arXiv PDF](https://arxiv.org/pdf/2608.21407)：已通读方法部分（实验与附录以略读为准）：§I Introduction、§III Methods（A–D）、§IV-A 实现细节；§IV 其余与 §V 实验以略读为准
@@ -118,3 +122,17 @@ flowchart TD
 
 - [VLA 方法页](../methods/vla.md)
 - [arXiv PDF](https://arxiv.org/pdf/2608.21407)
+
+## 工程实践
+
+对照更换动作专家时应固定视觉骨干和已执行的动作窗口，分开量化采样速度。
+
+## 局限与风险
+
+增益取决于动作块执行长度，模拟评测不代表全平台真机控制刷新。
+
+## 原文核对：评测口径
+
+表 I 和图 3 的四套 LIBERO 平均结果中，N=50 时 Mamba 专家相对 Transformer 提升 7.8 个百分点，N=25 时提升 3.7 个百分点。
+
+增益取决于动作块执行长度，模拟评测不代表全平台真机控制刷新。

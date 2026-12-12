@@ -6,7 +6,7 @@ tags:
   - locomotion
   - control
 status: complete
-updated: 2026-11-04
+updated: 2026-12-12
 arxiv: "2610.38388"
 project: https://agentic-quad-elevate.github.io/public/
 related:
@@ -16,6 +16,7 @@ related:
   - ../overview/embodied-station-2026-10-30-28-papers-technology-map.md
   - ../overview/embodied-algorithm-stack-2026-vla-diffusion-rl-world-model.md
 sources:
+  - ../../sources/papers/inbound-next200-095-paper-elevate.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md
   - ../../sources/papers/elevate_arxiv_2610_38388.md
@@ -23,6 +24,7 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md
   - ../../sources/blogs/wechat_xinjiqishijue_embodied_algorithm_stack_2026-11-04.md
 summary: "ELEVATE（arXiv:2610.38388）：ELEVATE 将持续任务失败作为寻找缺失全身控制能力的信号，再获取新控制器并更新任务程序。"
+original: ../../sources/papers/inbound-next200-095-paper-elevate.md
 ---
 
 # ELEVATE（arXiv:2610.38388）
@@ -103,6 +105,20 @@ flowchart TD
 2. 核心机制：ELEVATE 将持续任务失败作为寻找缺失全身控制能力的信号，再获取新控制器并更新任务程序。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+保持高层模型一致，用有无新增底层控制器区分工作空间补全与程序合成能力。
+
+## 局限与风险
+
+新增能力的仿真成功率不能替代真机结果；真实四足两项零样本实测是单独的 18/20 与 16/20。
+
+## 一手资料复核
+
+论文训练与高层程序适配只对 ELEVATE 执行；七任务五次运行报告 99.0%，相对固定库 ASPIRE 28.4% 和 Code-as-Policies 23.0%。在初始控制器可达任务上，作者明确未见相对 ASPIRE 优势。
+
+新增能力的仿真成功率不能替代真机结果；真实四足两项零样本实测是单独的 18/20 与 16/20。
+
 ## 关联页面
 
 - [locomotion](../tasks/locomotion.md)
@@ -112,6 +128,8 @@ flowchart TD
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/papers/inbound-next200-095-paper-elevate.md)
 - [elevate_arxiv_2610_38388.md](../../sources/papers/elevate_arxiv_2610_38388.md)
 - [wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md](../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md)
 - [arXiv:2610.38388](https://arxiv.org/abs/2610.38388)

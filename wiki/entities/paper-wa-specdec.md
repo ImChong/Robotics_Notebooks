@@ -6,12 +6,14 @@ tags:
   - inference
   - speculative-decoding
 status: complete
-updated: 2026-09-19
+updated: 2026-12-12
 arxiv: "2608.08725"
 related:
   - ../methods/vla.md
   - ../overview/vla-weekly-trends-2026-08-10-part1-technology-map.md
+original: ../../sources/papers/health-next200-138-wa-specdec.md
 sources:
+  - ../../sources/papers/health-next200-138-wa-specdec.md
   - ../../sources/papers/wa-specdec_arxiv_2608_08725.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md
 summary: "世界感知 VLA 投机解码：按环境与接触风险调节猜测与校验标准，一次通过更多安全动作，在保持任务效果同时加速执行并减少近物体碰撞/抓偏。"
@@ -108,6 +110,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-138-wa-specdec.md)
+
 - [wechat_duomo_vla_weekly_trends_2026-08-10_part1.md](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md)
 - [arXiv:2608.08725](https://arxiv.org/abs/2608.08725)
 - [arXiv PDF](https://arxiv.org/pdf/2608.08725)：已通读方法部分（实验与附录以略读为准）：§1 Introduction、§2 Preliminaries（relaxed acceptance）、§3.1 Overview、§3.2 World-Aware Bias Module、§3.3 World-Aware Target Model；§4 实验仅读设定开头
@@ -116,3 +120,17 @@ flowchart TD
 
 - [VLA 方法页](../methods/vla.md)
 - [arXiv PDF](https://arxiv.org/pdf/2608.08725)
+
+## 工程实践
+
+对比应固定 verifier、目标策略与放宽参数，报告墙钟、成功率及动作指标。
+
+## 局限与风险
+
+放宽解码验收不等于输出与自回归逐 token 完全相同；并非所有方案有相同速度收益。
+
+## 原文核对：评测口径
+
+表 1 在 ρ 放宽设定下，WA-SpecDec 的 LIBERO 成功率 95.2%、墙钟加速 1.25×，标准推测解码为 88.6%、1.18×；加速含 WAB 开销。
+
+放宽解码验收不等于输出与自回归逐 token 完全相同；并非所有方案有相同速度收益。

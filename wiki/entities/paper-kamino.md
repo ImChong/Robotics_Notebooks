@@ -27,6 +27,7 @@ sources:
   - ../../sources/sites/newton-solvers-catalog.md
   - ../../sources/repos/newton-physics.md
 summary: "Disney Research + NVIDIA 的 Kamino：Warp 上 PADMM 约束刚体 GPU 求解器，原生闭链拓扑与异构并行世界，集成 Newton；DR Legs 双足 4096 环境 RL 行走为首个复杂闭链 GPU 训练案例。"
+original: ../../sources/papers/kamino_arxiv_2603_16536.md
 ---
 
 # Kamino（GPU 闭链约束多体仿真）
@@ -132,6 +133,8 @@ flowchart TB
 
 ## 工程实践
 
+**原文复核（[arXiv:2603.16536v2 全文](https://arxiv.org/pdf/2603.16536v2)）：** v2 §4 指出在当前基准上，极大坐标 PADMM 为完整约束解重复求线性系统，吞吐通常低于 MJWarp 和 XPBD；仅支持线性三维库仑摩擦，不含滚动、扭转或关节静摩擦。闭链可用性不能推出仿真速度或摩擦模型全面占优。
+
 | 项 | 说明 |
 |----|------|
 | **安装** | `pip install "newton[examples]"`；Kamino 开发需 Newton + Warp 源码 |
@@ -189,6 +192,8 @@ Kamino 把 **闭链约束刚体动力学** 落到 **GPU 批量 RL 可承受** �
 - **对照：** 与 [人形并联关节解算](../concepts/humanoid-parallel-joint-kinematics.md) 互补 — 该页讲机构层建模折衷，Kamino 提供「不折衷」的仿真后端选项。
 
 ## 关联页面
+
+- [locomotion](../tasks/locomotion.md)：可结合此入口区分任务、方法与实验边界。
 
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，理解策略训练的优化目标。
 - [Newton Physics](./newton-physics.md) — 八求解器总览与仿真循环

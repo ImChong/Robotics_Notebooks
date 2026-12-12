@@ -2,14 +2,16 @@
 type: entity
 tags: [paper, inference-acceleration, world-models, diffusion-cache, autonomous-driving, xpeng]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2604.20289"
 related:
   - ./paper-x-world.md
   - ../methods/generative-world-models.md
   - ../concepts/video-as-simulation.md
   - ./paper-x-foresight.md
+original: ../../sources/papers/health-next200-141-x-cache.md
 sources:
+  - ../../sources/papers/health-next200-141-x-cache.md
   - ../../sources/papers/x_cache_arxiv_2604_20289.md
   - ../../sources/sites/x-cache-1-github-io.md
 summary: "X-Cache（arXiv:2604.20289，小鹏）：面向少步自回归驾驶世界模型的免训练跨 chunk DiT block 缓存；在 X-World 上约 71% skip / 2.6–2.7× 加速且近无损；项目页截至入库日未开源。"
@@ -135,6 +137,8 @@ flowchart TB
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-141-x-cache.md)
+
 - [X-Cache 论文摘录（arXiv:2604.20289）](../../sources/papers/x_cache_arxiv_2604_20289.md)
 - [X-Cache 项目页归档](../../sources/sites/x-cache-1-github-io.md)
 
@@ -142,3 +146,9 @@ flowchart TB
 
 - 论文：<https://arxiv.org/abs/2604.20289>
 - 项目主页：<https://x-cache-1.github.io/en/>
+
+## 原文核对：评测口径
+
+表 2 的 7-cam 行基于七视角拼接图，不是七个单相机分数的均值；跳层率和 DiT 墙钟均排除了首块预热。
+
+跨块特征可复用性依赖连续画面的变化速率，不能外推到跳切或未评估的场景。

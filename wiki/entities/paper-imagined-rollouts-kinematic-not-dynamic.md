@@ -9,7 +9,7 @@ tags:
   - model-based-rl
   - tum
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2607.05966"
 related:
   - ../overview/world-model-physics-fidelity-outputs.md
@@ -20,7 +20,9 @@ related:
   - ./paper-thinking-in-video.md
   - ./paper-physcore.md
   - ../methods/model-based-rl.md
+original: ../../sources/papers/health-next200-106-imagined-rollouts-kinematic-not-dynamic.md
 sources:
+  - ../../sources/papers/health-next200-106-imagined-rollouts-kinematic-not-dynamic.md
   - ../../sources/papers/imagined_rollouts_kinematic_not_dynamic_arxiv_2607_05966.md
   - ../../sources/blogs/wechat_embodied_ai_lab_world_model_physics_fidelity.md
 summary: "Imagined Rollouts are Kinematic, Not Dynamic（arXiv:2607.05966，TUM，RSS WM Workshop 2026）：提出 iKCE 与摩擦扰动协议，在 DreamerV3/DMC walker-walk 上显示想象残差约 180× 于真物理且跨 gait-collapse 边界仍平坦；诊断代码未开源。"
@@ -172,6 +174,8 @@ flowchart TB
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-106-imagined-rollouts-kinematic-not-dynamic.md)
+
 - [Imagined Rollouts… 论文归档（arXiv:2607.05966）](../../sources/papers/imagined_rollouts_kinematic_not_dynamic_arxiv_2607_05966.md)
 - [具身智能研究室 · 世界模型物理保真度导读](../../sources/blogs/wechat_embodied_ai_lab_world_model_physics_fidelity.md)
 
@@ -180,3 +184,9 @@ flowchart TB
 - [arXiv:2607.05966](https://arxiv.org/abs/2607.05966)
 - [DreamerV3 实体页](./paper-shenlan-wm-13-dreamerv3.md)
 - [KineBench](./paper-kinebench.md) — 执行向诊断
+
+## 原文核对：评测口径
+
+表 I 中物理模拟与模型的 iKCE 差距随测量跨度而变：T=16 约 180 倍，T=64 约 30 倍；作者指出平均化可能稀释持续时间较短的误差。
+
+证据来自 DMC walker-walk 特定状态切片和预测器，不是所有世界模型无动力学的普遍结论。

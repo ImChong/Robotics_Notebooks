@@ -24,6 +24,7 @@ sources:
 project_id: anytouch2
 project: https://gewu-lab.github.io/AnyTouch2/
 code: https://github.com/GeWu-Lab/AnyTouch2
+original: ../../sources/papers/anytouch2_arxiv_2602_09617.md
 ---
 
 # AnyTouch 2：动态光学触觉通用表征（ICLR 2026）
@@ -37,6 +38,10 @@ code: https://github.com/GeWu-Lab/AnyTouch2
 | 论文 | [arXiv:2602.09617](https://arxiv.org/abs/2602.09617) · [ICLR 论文页](https://proceedings.iclr.cc/paper_files/paper/2026/hash/073c8584ef86bee26fe9d639ec648e28-Abstract-Conference.html) |
 | 项目与代码 | [项目、代码与数据入口](#项目资源与工程补充) |
 
+## 一句话定义
+
+AnyTouch 2 在多种光学传感器的动态接触序列上联合学习像素、语义和力变化表征。
+
 ## 英文缩写速查
 
 | 缩写 | 全称 | 含义 |
@@ -44,8 +49,11 @@ code: https://github.com/GeWu-Lab/AnyTouch2
 | MAE | Masked Autoencoder | 掩码自编码器 |
 | ToucHD | Tactile Understanding through Contact Hierarchy Dataset | AnyTouch 2 的动态触觉数据集 |
 | RMSE | Root Mean Squared Error | 均方根误差 |
-
 | HF | Hugging Face | 模型与数据托管平台 |
+
+## 为什么重要
+
+单帧难区分接触力正在增加还是减少；动态触觉编码保留相邻帧的变化，用于下游操控和力预测。
 
 ## ToucHD：由受控接触到真实操作
 
@@ -61,7 +69,7 @@ ToucHD 汇总 2,426,174 个触觉样本，划分为 Sim（1,118,896）、Mani（
 
 论文覆盖静态属性、动态物理属性、传感器泛化及真实操作场景，任务包含触觉抓取、白板擦拭、USB 插入和芯片移动。指标必须连同输入帧、传感器与数据划分一起比较。AnyTouch 2 的贡献是更丰富的动态数据和目标；它不等同于可直接部署的通用操作策略。
 
-## 方法流程
+## 核心机制：方法流程
 
 ```mermaid
 flowchart LR
@@ -137,6 +145,18 @@ sequenceDiagram
 - [触觉感知主题](../concepts/tactile-sensing.md)
 - [Manipulation](../tasks/manipulation.md) — 力与力变化预测应和下游操作结果分别验证，表征指标不替代任务成功率。
 - [Tactile Impedance Control（基于触觉反馈的阻抗控制）](../methods/tactile-impedance-control.md) — 动态触觉特征可供接触状态反馈研究参考，但本文表示模型本身不是阻抗控制器。
+
+## 局限与风险
+
+训练传感器与已测试传感器不能覆盖阵列型触觉，力配对采集也不是日常操作场景。
+
+## 推荐继续阅读
+
+[触觉阻抗控制](../methods/tactile-impedance-control.md)将接触反馈用于控制，与此处的表征预训练是不同环节。
+
+## 工程实践
+
+附录 K 的测试包括训练后单独更换 GelSight Mini 凝胶垫，以及更换传感器这两类扰动；后者并非等价扰动。附录 L 明确指出 DM-Tac W 与 GelStereo BioTip 虽已收集却未用于本研究，且框架未处理阵列型触觉传感器。因此不把跨传感器实验解释为任意光学或阵列硬件通用。
 
 ## 参考来源
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, benchmark, multi-view-tracking, 3d-point-tracking, google-deepmind]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.01899"
 related:
   - ../tasks/manipulation.md
@@ -11,11 +11,13 @@ related:
   - ../overview/embodied-resources-reliability-9-papers-technology-map.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
 sources:
+  - ../../sources/papers/inbound-next200-053-paper-tapvid-mv.md
   - ../../sources/papers/tapvid_mv_arxiv_2609_01899.md
   - ../../sources/sites/tapvid-mv.md
   - ../../sources/blogs/wechat_embodied_station_8_papers_open_source_2026-09-03.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_resources_2026-09-06.md
 summary: "TAPVid-MV（arXiv:2609.01899，Google DeepMind 等）：首个多同步移动相机长时 3D 任意点跟踪基准；284 序列、109,769 轨迹；30+ baseline 均未接近解决；基准/Perpetua 生成器经项目页部分发布。"
+original: ../../sources/papers/inbound-next200-053-paper-tapvid-mv.md
 ---
 
 # TAPVid-MV：多视角 3D 任意点跟踪基准
@@ -60,6 +62,10 @@ flowchart LR
   bench --> diag[重建误差 vs 对应误差联合诊断]
 ```
 
+## 核心原理
+
+表 4 复用 VGGT-Ω 重建时，TAPIP3D 的七子集世界系三维追踪准确率 δW 为 23.4、同套重建的 CoWTracker 为 21.5；使用真值深度的参考行仅覆盖部分子集，不能作为同口径整体分数。
+
 ## 评测
 
 - **规模**：七子集、每序列 3–8 相机；含 egocentric 与相机运动。
@@ -80,6 +86,10 @@ flowchart LR
 
 **不适用** — 无单一官方可运行训练/推理仓库；基准获取与 Rerun 查看经 [项目页 dataviewer](https://tapvidmv.github.io/dataviewer)。
 
+## 工程实践
+
+分开报告世界坐标、查询视角和非查询视角结果；固定重建与相机来源，再判断是深度误差还是追踪误差。
+
 ## 局限与风险
 
 - **许可复杂** — 子集源自 DROID、Waymo 等，需遵守各数据集协议。
@@ -94,6 +104,12 @@ flowchart LR
 | MV-TAP 等方法 | TAPVid-MV 提供 **评测基准** 而非单一模型 |
 | 单目点跟踪 | 多视角本应减歧义，但现方法未稳定兑现 |
 
+## 一手资料复核
+
+表 4 复用 VGGT-Ω 重建时，TAPIP3D 的七子集世界系三维追踪准确率 δW 为 23.4、同套重建的 CoWTracker 为 21.5；使用真值深度的参考行仅覆盖部分子集，不能作为同口径整体分数。
+
+结果是点跟踪准确率，而非场景端到端控制成功率；各子集的可用真值与深度来源不同。
+
 ## 关联页面
 
 - [Manipulation](../tasks/manipulation.md)
@@ -105,6 +121,8 @@ flowchart LR
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/papers/inbound-next200-053-paper-tapvid-mv.md)
 - [tapvid_mv_arxiv_2609_01899](../../sources/papers/tapvid_mv_arxiv_2609_01899.md)
 - [tapvid-mv 项目页](../../sources/sites/tapvid-mv.md)
 - [具身智能小站 2026-09-03 八篇盘点](../../sources/blogs/wechat_embodied_station_8_papers_open_source_2026-09-03.md)

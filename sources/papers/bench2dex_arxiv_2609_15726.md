@@ -1,5 +1,11 @@
 # Bench2Dex（arXiv:2609.15726）
 
+- **核对范围：** [arXiv:2609.15726v1 全文](https://arxiv.org/pdf/2609.15726v1)（PDF 43 页）；§§1–5、附录任务目录、手型清单、触觉重建、HDF5 结构及训练与泛化设置。
+- **通读：** 已完成
+
+**复核要点：** §5 明确四个基线结果使用 RGB 与本体状态，不宜解读成加入触觉带来的增益。不同手型共用的是以接触几何重建的输入格式，模拟手与传感器没有和对应实机标定；应分别验证测量偏差、手型迁移和触觉消融。
+
+
 > 来源归档（paper）
 
 - **标题：** Bench2Dex: Benchmarking Visuo-Tactile Bimanual Dexterous Manipulation Across Dexterous Hands

@@ -7,16 +7,18 @@ tags:
   - multi-agent
   - benchmark
 status: complete
-updated: 2026-09-19
+updated: 2026-12-12
 arxiv: "2608.07621"
 related:
   - ../methods/vla.md
   - ../overview/vla-weekly-trends-2026-08-10-part1-technology-map.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
 sources:
+  - ../../sources/papers/inbound-next200-088-paper-cmu-drive-v2v-vla.md
   - ../../sources/papers/cmu-drive-v2v-vla_arxiv_2608_07621.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md
 summary: "协作式多车 V2V-VLA 与 CMU-Drive 闭环基准：一次前向同时生成驾驶动作、未来轨迹、语言推理与通信策略。"
+original: ../../sources/papers/inbound-next200-088-paper-cmu-drive-v2v-vla.md
 ---
 
 # CMU-Drive / V2V-VLA（arXiv:2608.07621）
@@ -100,6 +102,20 @@ flowchart TD
 2. 开源结论：**待核实** — 以项目页/仓库实际链接为准。
 3. 横向对照见 [技术地图](../overview/vla-weekly-trends-2026-08-10-part1-technology-map.md)，避免与同 arXiv 重复造页。
 
+## 工程实践
+
+固定场景、车间通信、可见性与延迟设定，并按场景分组比较，不只看均值。
+
+## 局限与风险
+
+超车、让行等子集可重叠；这是仿真成绩，不是道路部署安全。
+
+## 一手资料复核
+
+表 2 的完整 250 条仿真路线，V2V-VLA 的驾驶分 65.81、成功率 39.20%，SimLingo 为 56.14/30.80%；50 条晴天子集的 40.00% 是不同消融协议。
+
+超车、让行等子集可重叠；这是仿真成绩，不是道路部署安全。
+
 ## 关联页面
 
 - [VLA（Vision-Language-Action）](../methods/vla.md)
@@ -108,6 +124,8 @@ flowchart TD
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/papers/inbound-next200-088-paper-cmu-drive-v2v-vla.md)
 - [wechat_duomo_vla_weekly_trends_2026-08-10_part1.md](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md)
 - [arXiv:2608.07621](https://arxiv.org/abs/2608.07621)
 - [arXiv PDF](https://arxiv.org/pdf/2608.07621)：已通读方法部分（实验与附录以略读为准）：§1 Introduction、§2 CMU-Drive 基准构建与评测指标、§3.1 V2V 通信算法、§3.2 模型架构、§3.3–3.5 训练数据与训练细节、§4 实验结果

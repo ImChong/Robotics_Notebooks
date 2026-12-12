@@ -1,8 +1,9 @@
 ---
+original: ../../sources/notes/inbound-health-200-r158-rl-inverse-kinematics-five-approaches.md
 type: comparison
 tags: [inverse-kinematics, reinforcement-learning, ddpg, ppo, embodied-ai, shenlan]
 status: complete
-updated: 2026-08-13
+updated: 2026-12-12
 related:
   - ../overview/shenlan-embodied-ai-fundamentals-series.md
   - ../formalizations/inverse-kinematics.md
@@ -14,6 +15,7 @@ related:
   - ../entities/mink-ik.md
   - ../entities/pink-ik.md
 sources:
+  - ../../sources/notes/inbound-health-200-r158-rl-inverse-kinematics-five-approaches.md
   - ../../sources/blogs/wechat_shenlan_rl_inverse_kinematics.md
   - ../../sources/raw/wechat_shenlan_rl_inverse_kinematics_2026-07-09.md
 summary: "RL 适合补 IK 的多解、多约束、奇异常驻和标定漂移；不适合替代工业臂闭式 FK。五类：DDPG 单臂、PPO/MAPPO 多约束、模型基学 FK 再反传、伪逆+零空间混合、分层全身 IK。混搭是默认。"
@@ -22,6 +24,10 @@ summary: "RL 适合补 IK 的多解、多约束、奇异常驻和标定漂移；
 # RL 求解逆运动学：五类方案怎么选
 
 **一句话选型：** 固定构型、要微秒级精度 → 解析/[数值 IK](../formalizations/inverse-kinematics.md)；冗余避障、非标软体、浮基全身 → 在传统 $J$ 旁边加 RL。RL **不替代** 雅可比精度兜底。
+
+## 一句话定义
+
+五类案例同时出现 DDPG、PPO/MAPPO、组合匹配、伪逆混合和分层全身 IK；这是按求解角色拆分，不是同一环境的算法排行榜。
 
 ## 英文缩写速查
 
@@ -33,7 +39,7 @@ summary: "RL 适合补 IK 的多解、多约束、奇异常驻和标定漂移；
 | MAPPO | Multi-Agent PPO | 双臂拆成两个智能体协同 IK |
 | FK | Forward Kinematics | 正模型；模型基 RL 先学它再反传 |
 
-## 为什么 IK 吃 RL、FK 基本不吃
+## 为什么重要
 
 [FK](../formalizations/forward-kinematics.md) 是固定几何映射，DH/PoE 一次算完。例外只有软体连续体、磨损到没准 DH 的非标臂，才用网络拟合正模型。
 
@@ -91,6 +97,8 @@ flowchart TB
 
 ## 参考来源
 
+- [一手资料核对](../../sources/notes/inbound-health-200-r158-rl-inverse-kinematics-five-approaches.md)。五类案例同时出现 DDPG、PPO/MAPPO、组合匹配、伪逆混合和分层全身 IK；这是按求解角色拆分，不是同一环境的算法排行榜。 比较成功率先固定可达目标、约束与初始位姿；探索带来的运行代价不能从相互独立案例直接排序。
+
 - [深蓝具身智能：RL 求解 IK 五类方案](../../sources/blogs/wechat_shenlan_rl_inverse_kinematics.md)
 - [抓取落盘](../../sources/raw/wechat_shenlan_rl_inverse_kinematics_2026-07-09.md)
 
@@ -98,3 +106,8 @@ flowchart TB
 
 - Lynch & Park, *Modern Robotics* Ch 6
 - [专栏 09 逆运动学五个关键点](../formalizations/inverse-kinematics.md)
+
+
+## 核心原理
+
+五类案例同时出现 DDPG、PPO/MAPPO、组合匹配、伪逆混合和分层全身 IK；这是按求解角色拆分，不是同一环境的算法排行榜。

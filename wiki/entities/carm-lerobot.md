@@ -2,7 +2,7 @@
 type: entity
 tags: [repo, cvte, maxhub, lerobot, imitation-learning, manipulator, teleoperation, open-source]
 status: complete
-updated: 2026-09-29
+updated: 2026-12-12
 related:
   - ./lerobot.md
   - ./unitree-lerobot.md
@@ -13,10 +13,12 @@ related:
   - ../tasks/teleoperation.md
   - ../concepts/lerobot-dataset-v3.md
 sources:
+  - ../../sources/repos/inbound-next200-076-carm-lerobot.md
   - ../../sources/repos/carm_lerobot.md
   - ../../sources/repos/pycarm.md
   - ../../sources/repos/cvte_robotics.md
 summary: "carm-lerobot 是视源 CARM 臂官方 LeRobot 0.5.1 改版：A3/D3 真机 + a3_leader 网页手柄遥操作，lerobot-record/train 覆盖 ACT、Diffusion、SmolVLA、π0.5 与 WALL-OSS 真机闭环。"
+original: ../../sources/repos/inbound-next200-076-carm-lerobot.md
 ---
 
 # carm-lerobot（CVTE CARM × LeRobot）
@@ -125,6 +127,12 @@ cd carm-lerobot && pip install -e . && pip install carm tensorboard
 - **双臂与 both 模式：** 双臂 `addr` 配置错误会在初始化阶段失败；`move_mode=both` 增加存储与训练口径复杂度，拆集脚本需纳入 CI 习惯。
 - **星标与社区：** 截至入库日组织仓较新、关注度低，Issue/Release 节奏需自行跟踪。
 
+## 一手资料复核
+
+README 按采集→回放→训练→部署组织入口，支持多种策略的不同数据及 checkpoint 参数；例如 ACT 和 Diffusion 按作者示例加载各自的 pretrained_model，不能交叉复用网络产物。
+
+README 是单个 SDK 与硬件集成的证据，不证明每个策略都有同一真机表现；本次未接入机械臂。
+
 ## 关联页面
 
 - [LeRobot](./lerobot.md) — 上游框架与 Hub 生态
@@ -138,6 +146,8 @@ cd carm-lerobot && pip install -e . && pip install carm tensorboard
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/repos/inbound-next200-076-carm-lerobot.md)
 - [sources/repos/carm_lerobot.md](../../sources/repos/carm_lerobot.md)
 - [sources/repos/pycarm.md](../../sources/repos/pycarm.md)
 - [sources/repos/cvte_robotics.md](../../sources/repos/cvte_robotics.md)

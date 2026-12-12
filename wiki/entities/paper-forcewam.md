@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-action-model, contact-rich, force-torque, inverse-dynamics, play-data, cosmos, flexiv, fudan, sjtu, seu, sustech, shanghai-innovation-institute]
 status: complete
-updated: 2026-10-30
+updated: 2026-12-12
 project_id: forcewam
 arxiv: "2610.18852"
 project: https://force-wam.github.io/
@@ -13,10 +13,12 @@ related:
   - ../concepts/contact-rich-manipulation.md
   - ../concepts/force-control-basics.md
 sources:
+  - ../../sources/papers/inbound-next200-100-paper-forcewam.md
   - ../../sources/papers/forcewam_arxiv_2610_18852.md
   - ../../sources/sites/forcewam-project.md
   - ../../sources/repos/forcewam.md
 summary: "ForceWAM（arXiv:2610.18852）：成功示教训练 ForceWM 预测腕部视频 + 六轴力矩未来，任务 + 无任务 play 数据训练 IDM 学「动作如何改变接触」，部署时慢-快执行器用新力反馈把未来转成动作；四个真机接触任务 85–95%，play 数据 +15–45 pp；官方仓库仅有 README，实现待发布。"
+original: ../../sources/papers/inbound-next200-100-paper-forcewam.md
 ---
 
 # ForceWAM：把「未来」与「响应」拆开学的力觉世界动作模型
@@ -24,6 +26,10 @@ summary: "ForceWAM（arXiv:2610.18852）：成功示教训练 ForceWM 预测腕�
 **ForceWAM 把接触密集操作拆成两个学习问题：用成功示教训练世界模型（ForceWM）预测未来视频与六轴力/力矩，再用任务数据加无任务 play 数据训练逆动力学模型（IDM），把预测未来转成动作，并在执行中吸收新的力反馈。**
 
 论文 *ForceWAM*（[arXiv:2610.18852](https://arxiv.org/abs/2610.18852)，[项目页](https://force-wam.github.io/)）。
+
+## 一句话定义
+
+ForceWAM 联合预测视觉与力觉的未来，再用逆动力学将预测解码为操作动作。
 
 ## 英文缩写速查
 
@@ -138,6 +144,12 @@ flowchart TB
 - 每任务需 200 条成功示教 + 200 条 play，采集成本未折算。
 - 页面无独立局限小节，失败案例分析未核实。
 
+## 一手资料复核
+
+表 1 的真机 Slide 任务必须全路径完成且接触力合规。ForceWAM 全量 play 版本为 85%，同法仅用任务逆动力学数据为 40%；其余三项应按各自成功条件读取。
+
+并非单纯视觉成功，也不是全部改进都可归于结构；训练数据与任务条件要一并披露。
+
 ## 关联页面
 
 - [World Action Models](../concepts/world-action-models.md) — 本文所属范式
@@ -151,6 +163,8 @@ flowchart TB
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/papers/inbound-next200-100-paper-forcewam.md)
 - [forcewam_arxiv_2610_18852.md](../../sources/papers/forcewam_arxiv_2610_18852.md) — 论文摘录与开源核查
 - [forcewam-project.md](../../sources/sites/forcewam-project.md) — 项目页归档
 - [官方仓库归档](../../sources/repos/forcewam.md) — 仓库发布状态

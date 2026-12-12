@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, ugv, navigation, path-planning, terrain, lidar, gazebo]
 status: complete
-updated: 2026-10-14
+updated: 2026-12-12
 arxiv: '2608.17038'
 venue: arXiv preprint 2026
 related:
@@ -11,7 +11,9 @@ related:
   - ../methods/smooth-navigation-path-generation.md
   - ../concepts/terrain-adaptation.md
   - ./paper-offroad-global-nav.md
+original: ../../sources/papers/health-next200-134-terrain-aware-ugv-dem-local-planning.md
 sources:
+  - ../../sources/papers/health-next200-134-terrain-aware-ugv-dem-local-planning.md
   - ../../sources/papers/terrain_aware_ugv_navigation_arxiv_2608_17038.md
   - ../../sources/sites/terrain-aware-ugv-dem-navigation.md
 summary: 将低分辨率 SRTM DEM 上的 A* 全局路径与实时 LiDAR 坡度/障碍分析和路径修正结合；仅在 Gazebo 的 Nanuk UGV 仿真验证，未提供公开代码或真机结果。
@@ -129,6 +131,8 @@ flowchart LR
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-134-terrain-aware-ugv-dem-local-planning.md)
+
 - [论文摘录与开源核查](../../sources/papers/terrain_aware_ugv_navigation_arxiv_2608_17038.md)
 - [作者与课题组页面核查](../../sources/sites/terrain-aware-ugv-dem-navigation.md)
 
@@ -137,3 +141,9 @@ flowchart LR
 - [arXiv HTML 正文](https://arxiv.org/html/2608.17038v1)
 - [A* 全局路径规划](../methods/a-star.md) 与 [DWA 局部路径规划](../methods/dwa.md) — 对照经典全局/局部规划分层
 
+
+## 原文核对：评测口径
+
+表 II 使用基于全局 DEM 的方案与直线基线比较，文中报告所列地形的路径偏离增加至 4.25 m。
+
+作者把 Nanuk UGV 野外实测列为后续工作；不能把仿真路径读作已实车验证。

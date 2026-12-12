@@ -3,12 +3,14 @@ type: query
 tags: [wbc, rl, mpc, locomotion, humanoid, control]
 status: complete
 summary: "> **Query 产物**：本页由以下问题触发：「人形机器人的主流控制架构有哪些，各有什么优劣和适用场景？」"
-updated: 2026-11-20
+updated: 2026-12-12
 sources:
+  - ../../sources/papers/inbound-next200-070-control-architecture-comparison.md
   - ../../sources/papers/whole_body_control.md
 related:
   - ../methods/robot-control-architecture.md
   - ../methods/robot-simulation-integration.md
+original: ../../sources/papers/inbound-next200-070-control-architecture-comparison.md
 ---
 
 > **Query 产物**：本页由以下问题触发：「人形机器人的主流控制架构有哪些，各有什么优劣和适用场景？」
@@ -79,7 +81,7 @@ related:
 ### 优劣
 | | 说明 |
 |-|------|
-| ✅ 稳定性理论保证 | ZMP 在支撑多边形内 = 不摔倒 |
+| ✅ 稳定性理论保证 | 只在指定动力学与接触假设内检验支撑条件，不能等同不会摔倒 |
 | ✅ 可解释、可调试 | 每个模块独立设计 |
 | ❌ 运动缓慢保守 | ZMP 约束过于保守 |
 | ❌ 无法应对非预期扰动 | 开环规划，动态响应差 |
@@ -161,7 +163,7 @@ RL High-Level Controller（50~100Hz）
 ### 优劣
 | | 说明 |
 |-|------|
-| ✅ 两层解耦，各自优化 | RL 处理策略，WBC 保证物理一致 |
+| ✅ 两层解耦，各自优化 | RL 处理策略，WBC 在已建模约束内求解，仍需测可行性和执行误差 |
 | ✅ 安全约束保留 | WBC 层可加入硬约束 |
 | ✅ 训练更高效 | RL 只需学高层策略，动作空间降维 |
 | ❌ 两层接口设计复杂 | 高层输出格式和低层输入需仔细对齐 |
@@ -284,6 +286,12 @@ flowchart TD
     C -->|通用语言驱动多任务| D1["D1: VLA 多模态大模型端到端输出"]
 ```
 
+## 一手资料复核
+
+Wensing §VI 的全身控制约束适用层和 Kim 等在四足上将足式 MPC 规划和全身脉冲控制串联，支持“架构是层级分工”的读法；在约束子空间解任务不等于真实稳定或安全的无条件保证。
+
+查询不是横评，源文并不为所有类别做同机型实证；四足 WBIC 也不等于人形商业产品实现。
+
 ## 关联页面
 
 - [WBC vs RL](../comparisons/wbc-vs-rl.md) — 两条路线详细对比和融合架构
@@ -300,6 +308,8 @@ flowchart TD
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/papers/inbound-next200-070-control-architecture-comparison.md)
 - Peng et al., *AMP: Adversarial Motion Priors for Stylized Physics-Based Character Control* (2021)
 - Peng et al., *ASE: Large-Scale Reusable Adversarial Skill Embeddings for Physically Simulated Characters* (2022)
 - Sentis & Khatib, *Synthesis of Whole-Body Behaviors through Contact and Collision Avoidance* — WBC 理论基础

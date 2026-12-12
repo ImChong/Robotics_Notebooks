@@ -2,9 +2,10 @@
 type: entity
 tags: [simulation, procedural-generation, openstreetmap, minecraft, rust, open-source, geospatial]
 status: complete
-updated: 2026-09-07
+updated: 2026-12-12
 summary: "Arnis（louis-e/arnis，Apache-2.0，~17.7k★）：Rust/Tauri 工具，将 OpenStreetMap + 真实高程转为 Minecraft Java/Bedrock/Luanti 体素世界；GUI 框选或 CLI --bbox；非 RL 物理引擎，可作真实地理锚定的开放世界关卡生成参考。"
 related:
+  - ../methods/robot-simulation-scene-generation.md
   - ../concepts/procedural-terrain-generation.md
   - ./drive-game.md
   - ./natural-disasters-abyssal.md
@@ -12,8 +13,10 @@ related:
   - ./open-dreamer.md
   - ../methods/generative-world-models.md
 sources:
+  - ../../sources/repos/inbound-next200-073-arnis.md
   - ../../sources/repos/arnis.md
   - ../../sources/sites/arnismc.md
+original: ../../sources/repos/inbound-next200-073-arnis.md
 ---
 
 # Arnis
@@ -82,6 +85,10 @@ sequenceDiagram
   U->>MC: 用官方客户端打开世界
 ```
 
+## 核心原理
+
+README 说明 GUI 选择地理范围后生成世界，而 CLI 用 bbox 限定批处理；主仓 Apache-2.0，但 Luanti 的 src/luanti_block_map.rs 映射来自 MC2MT，为 LGPL-2.1 或更高版本。
+
 ## 工程实践
 
 | 项 | 说明 |
@@ -103,8 +110,16 @@ sequenceDiagram
 - **一次性生成** — 不同于 [程序化地形](../concepts/procedural-terrain-generation.md) 的每 reset 随机；扩区需重新跑生成或接 mod。
 - **Luanti 映射** — 含第三方 LGPL 片段，分发时注意许可证叠加。
 
+## 一手资料复核
+
+README 说明 GUI 选择地理范围后生成世界，而 CLI 用 bbox 限定批处理；主仓 Apache-2.0，但 Luanti 的 src/luanti_block_map.rs 映射来自 MC2MT，为 LGPL-2.1 或更高版本。
+
+输出是游戏体素，不是机器人刚体/接触物理模型；上游地图也非实时现场测量。
+
 ## 关联页面
 
+
+- [robot-simulation-scene-generation](../methods/robot-simulation-scene-generation.md)
 - [Procedural Terrain Generation](../concepts/procedural-terrain-generation.md) — 仿真侧程序化地形 vs 真实 GIS 导入
 - [drive-game](./drive-game.md) — 同为 OSM+DEM 真实地理管线（赛车域）
 - [natural-disasters（ABYSSAL）](./natural-disasters-abyssal.md) — 浏览器程序化环境场（海洋/天气）
@@ -115,6 +130,8 @@ sequenceDiagram
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/repos/inbound-next200-073-arnis.md)
 - [Arnis 仓库摘录](../../sources/repos/arnis.md)
 - [arnismc.com 官方站点摘录](../../sources/sites/arnismc.md)
 - [GitHub README](https://github.com/louis-e/arnis/blob/main/README.md)

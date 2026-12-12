@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'cybersecurity', 'ros2', 'resilience', 'humanoid']
 status: complete
-updated: 2026-09-16
+updated: 2026-12-12
 arxiv: "2609.17349"
 code: https://github.com/mahyamkashani/RobResilience
 related:
@@ -11,7 +11,9 @@ related:
   - ../entities/ros2-control.md
   - ./paper-ressafe.md
   - ../overview/vla-deploy-12-papers-technology-map.md
+original: ../../sources/papers/health-next200-122-robresilience.md
 sources:
+  - ../../sources/papers/health-next200-122-robresilience.md
   - ../../sources/papers/robresilience_arxiv_2609_17349.md
   - ../../sources/repos/robresilience.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_vla_deploy_2026-09-16.md
@@ -96,6 +98,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-122-robresilience.md)
+
 - [robresilience_arxiv_2609_17349.md](../../sources/papers/robresilience_arxiv_2609_17349.md)
 - [wechat_embodied_station_12_papers_vla_deploy_2026-09-16.md](../../sources/blogs/wechat_embodied_station_12_papers_vla_deploy_2026-09-16.md)
 - [arXiv:2609.17349](https://arxiv.org/abs/2609.17349)
@@ -105,3 +109,17 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2609.17349)
 - [https://github.com/mahyamkashani/RobResilience](https://github.com/mahyamkashani/RobResilience)
 
+
+## 工程实践
+
+仅从防御评测角度记录检测、恢复和服务降级时的可用性；独立检查物理系统验收条件。
+
+## 局限与风险
+
+§6.5 的判据与仿真环境简化约束绑定，不能当作实际生产系统安全认证。
+
+## 原文核对：评测口径
+
+表 1 将状态性能与设备可用性作为不同判据，并用恢复前后 0→1 标明在测试窗口内恢复。
+
+§6.5 的判据与仿真环境简化约束绑定，不能当作实际生产系统安全认证。

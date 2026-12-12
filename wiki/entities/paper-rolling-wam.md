@@ -12,7 +12,7 @@ tags:
   - brown
   - tri
 status: complete
-updated: 2026-09-26
+updated: 2026-12-12
 arxiv: "2609.30247"
 venue: "arXiv 2026"
 related:
@@ -24,7 +24,9 @@ related:
   - ../tasks/manipulation.md
   - ../tasks/loco-manipulation.md
   - ./unitree-g1.md
+original: ../../sources/papers/ranked-health-20261212-178.md
 sources:
+  - ../../sources/papers/ranked-health-20261212-178.md
   - ../../sources/papers/rolling_wam_arxiv_2609_30247.md
   - ../../sources/sites/rolling-wam-github-io.md
   - ../../sources/repos/rolling-wam.md
@@ -121,6 +123,14 @@ flowchart TB
 | [DiT4DiT](./paper-dit4dit-video-action-model.md) | 双 DiT **联合训练**基线族；Rolling-WAM 改 **推理调度** 而非换骨干 |
 | π₀.₅ / GR00T N1.7 | 项目页 latency 对照中的 **VLA** 基线（**296 / 285 ms**），任务与噪声模型不同，**不可直接比 SR** |
 
+## 局限与风险
+
+未来预测视窗不是越长越好；表 V 的异构比较仅覆盖列出的基准和配置，不替代真机时延测量。
+
+### 原文实证边界
+
+表 III G1 三任务每法 20 回合，85.0% 是任务平均。表 V 的兼容变体规划时延 142 ms 对 Rolling-WAM 的 215 ms，但对应所选 RoboTwin 成功率 75.0% 对 78.2%。
+
 ## 关联页面
 
 - [机器人操作](../tasks/manipulation.md) — 比较异步重规划对操作任务延迟和闭环反馈的影响。
@@ -130,6 +140,8 @@ flowchart TB
 - [DiT4DiT](./paper-dit4dit-video-action-model.md)
 
 ## 参考来源
+
+- [固定版本论文原文及核对](../../sources/papers/ranked-health-20261212-178.md)
 
 - [rolling_wam_arxiv_2609_30247.md](../../sources/papers/rolling_wam_arxiv_2609_30247.md)
 - [rolling-wam-github-io.md](../../sources/sites/rolling-wam-github-io.md)

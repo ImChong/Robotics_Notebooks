@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, computer-vision, digital-human, 3dgs, gaussian-splatting, hair-dynamics, avatar, eccv-2026, eth, mpi, tum]
 status: complete
-updated: 2026-09-18
+updated: 2026-12-12
 arxiv: "2607.23861"
 venue: "ECCV 2026"
 related:
@@ -13,10 +13,12 @@ related:
   - ../methods/generative-world-models.md
   - ../concepts/visual-representation-for-policy.md
 sources:
+  - ../../sources/papers/inbound-next200-093-paper-dynhair.md
   - ../../sources/papers/dynhair_arxiv_2607_23861.md
   - ../../sources/sites/dynhair.md
   - ../../sources/repos/dynhair.md
 summary: "DynHair（ECCV 2026，arXiv:2607.23861，ETH/MPI 等）：多视角视频学习显式发丝动态人头化身——LSTM–FiLM 形变器（角速度/加速度/重力）+ 发丝对齐 3DGS，与 GHA 式上半身联合渲染；hair FID 37.51、tLPIPS_ex 0.0045；GitHub 占位仓待完整代码。"
+original: ../../sources/papers/inbound-next200-093-paper-dynhair.md
 ---
 
 # DynHair：显式动态发丝人头化身
@@ -134,6 +136,10 @@ flowchart TB
 | w/o FiLM / MLP 编码器 | 运动僵硬、tLPIPS_ex ≤ 0 |
 | 无形变模块 | 头发随头刚性运动（图 5） |
 
+## 对比
+
+表 1 的测试按三名被试平均。DynHair 的 FID 为 30.06，低于 GHA 的 36.25，但 PSNR 为 21.60，低于 GHA 的 22.33；应结合外观、头发区域和时序指标，而非只排单一分数。
+
 ## 结论
 
 **DynHair 用显式发丝 + 物理启发条件，把头发动力学从「头部 Gaussian 副产品」变成可学习、可编辑的主模块；评测上优先看 FID/tLPIPS_ex/头发速度，而非 PSNR  alone。**
@@ -161,7 +167,13 @@ flowchart TB
 | 局限 | 无显式发–身碰撞；依赖头发分割；发–脸边界 Gaussian 接缝 artifact |
 | 源码运行时序图 | **不适用**（见上节） |
 
-## 与其他页面的关系
+## 一手资料复核
+
+表 1 的自重演跨 3 位参与者，DynHair 的发区 IoU 为 0.878、FID 37.51，且 GHA 的全图 PSNR 22.33 高于 DynHair 21.60。
+
+表 1 是三人的自重演结果；不能代表任意发型和视角下的泛化。
+
+## 关联页面
 
 - Telepresence / 数字人任务：[Teleoperation](../tasks/teleoperation.md)
 - 多视角人头重建：[SHELLS](./paper-shells-layered-surface-sampling.md)、[UMA](./paper-uma.md)
@@ -177,6 +189,8 @@ flowchart TB
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/papers/inbound-next200-093-paper-dynhair.md)
 - [dynhair_arxiv_2607_23861.md](../../sources/papers/dynhair_arxiv_2607_23861.md) — arXiv 深读归档（主来源）
 - [dynhair 项目页](../../sources/sites/dynhair.md) — 开源核查与演示
 - [dynhair 仓库](../../sources/repos/dynhair.md) — GitHub 占位状态

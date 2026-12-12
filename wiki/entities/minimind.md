@@ -2,7 +2,7 @@
 type: entity
 tags: [entity, llm, pretraining, sft, rlhf, grpo, tutorial, pytorch, educational]
 status: complete
-updated: 2026-09-29
+updated: 2026-12-12
 code: https://github.com/jingyaogong/minimind
 summary: "MiniMind（jingyaogong/minimind）是 Apache-2.0 的「从 0 训练小 LLM」教程仓：PyTorch 原生实现 Pretrain/SFT/LoRA/DPO/PPO·GRPO·CISPO/Agentic RL，~64M 主线对齐 Qwen3，HF 权重与 jsonl 数据全链路开源。"
 related:
@@ -13,8 +13,10 @@ related:
   - ../methods/reinforcement-learning.md
   - ../concepts/ai-auto-research.md
 sources:
+  - ../../sources/repos/inbound-next200-083-minimind.md
   - ../../sources/repos/minimind.md
   - ../../sources/sites/minimind-github-io.md
+original: ../../sources/repos/inbound-next200-083-minimind.md
 ---
 
 # MiniMind
@@ -66,6 +68,10 @@ flowchart LR
   SFT --> INF[eval_llm.py / API / web_demo]
 ```
 
+## 核心原理
+
+MiniMind 的预训练、全参数 SFT 与评估示例分别加载不同数据文件及 checkpoint；README 的 agent_rl.jsonl 是多轮工具训练语料，和主线文本 SFT 数据用途不同。
+
 ## 工程实践
 
 | 场景 | 入口 |
@@ -103,6 +109,12 @@ sequenceDiagram
 - **版本迭代快：** minimind-3 与旧版 v1 权重 **不直接兼容**；复现须对齐 README 版本表与 `load_from` 参数。
 - **与具身 VLA 正交：** 不提供机器人 action head；若做 **语言层 planner**，仍需接 ROS/VLA/Gateway。
 
+## 一手资料复核
+
+MiniMind 的预训练、全参数 SFT 与评估示例分别加载不同数据文件及 checkpoint；README 的 agent_rl.jsonl 是多轮工具训练语料，和主线文本 SFT 数据用途不同。
+
+这是语言模型训练项目，不说明机器人动作能力。不同来源数据仍适用各自许可，代码 Apache-2.0 不为数据授权。
+
 ## 关联页面
 
 - [PyTorch](../entities/pytorch.md)
@@ -113,6 +125,8 @@ sequenceDiagram
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/repos/inbound-next200-083-minimind.md)
 - [`sources/repos/minimind.md`](../../sources/repos/minimind.md) — 主仓结构与训练脚本索引
 - [`sources/sites/minimind-github-io.md`](../../sources/sites/minimind-github-io.md) — GitHub Pages 项目页
 

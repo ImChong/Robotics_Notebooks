@@ -8,7 +8,7 @@ tags:
   - flow-matching
   - ntu
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.01596"
 code: https://github.com/PINE-Lab-NTU/FACET
 related:
@@ -17,7 +17,10 @@ related:
   - ../overview/contact-rich-manipulation-7-papers-technology-map.md
   - ./paper-peg-in-bench.md
   - ./paper-parcelstow.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-211.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-211.md
   - ../../sources/papers/facet_0_arxiv_2609_01596.md
   - ../../sources/sites/facet-0.md
   - ../../sources/repos/pine-lab-ntu-facet.md
@@ -142,6 +145,12 @@ flowchart LR
 - 与 [Peg-in-Bench](./paper-peg-in-bench.md) 是算法–基准互补，成功率不可横比。
 - 与 [ParcelStow](./paper-parcelstow.md) 不在一条轴：那边问模仿是否继承时间鲁棒性，这里问接触后果能否写进学习目标。
 
+### 原文核对：证据与适用边界
+
+完整方案在五项电子装配平均成功率 82%，最强对照 15%；语义接触对齐 16%，价值引导强化后 38%，加局部适配后 82%。
+
+三种训练本体不等于三种受控测试本体；五项评测用共享工装和腕部感知平行夹爪。
+
 ## 关联页面
 
 - [Manipulation](../tasks/manipulation.md)
@@ -157,6 +166,8 @@ flowchart LR
 - [ManuFacet-1K](https://huggingface.co/datasets/Pinelab/ManuFacet-1K)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-211.md)
 
 - [facet_0_arxiv_2609_01596](../../sources/papers/facet_0_arxiv_2609_01596.md)
 - [Facet-0 项目页](../../sources/sites/facet-0.md)

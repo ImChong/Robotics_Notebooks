@@ -1,4 +1,5 @@
 ---
+original: ../../sources/notes/inbound-health-200-r152-robot-control-paradigm-adaptive-control.md
 type: overview
 tags:
   - control
@@ -7,7 +8,7 @@ tags:
   - system-identification
   - parameter-estimation
 status: complete
-updated: 2026-07-18
+updated: 2026-12-12
 summary: "自适应控制主动辨识并修正模型参数，适配变负载与工况漂移。"
 related:
   - ../comparisons/robot-control-eight-paradigms-taxonomy.md
@@ -15,9 +16,9 @@ related:
   - ../methods/adaptive-computed-torque-control.md
   - ../methods/recursive-least-squares-control.md
 sources:
+  - ../../sources/notes/inbound-health-200-r152-robot-control-paradigm-adaptive-control.md
   - ../../sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
 ---
-
 
 # 自适应控制（体系④）
 
@@ -80,9 +81,10 @@ flowchart LR
 
 ## 参考来源
 
+- [一手资料核对](../../sources/notes/inbound-health-200-r152-robot-control-paradigm-adaptive-control.md)。MRAC 比对对象输出与参考模型输出并用自适应律更新；RLS 在文中承担辨识职责，不自动产生稳定控制力矩。 没有持续激励时，跟踪表现改善不代表物理参数辨识收敛；负载切换应与稳态阶段分别测量。
+
 - [wechat_shenlan_robot_control_eight_paradigms.md](../../sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md) — 深蓝具身智能《机器人控制算法八大体系详解：从 PID 到强化学习》（<https://mp.weixin.qq.com/s/Kp12BMBiC7YiIiDPi_P8-g>）
 
 ## 推荐继续阅读
 
 - 深蓝具身智能原文：<https://mp.weixin.qq.com/s/Kp12BMBiC7YiIiDPi_P8-g>
-

@@ -16,7 +16,10 @@ related:
   - ./paper-wholebodywam.md
   - ../concepts/sim2real.md
   - ../overview/contact-wm-10-papers-technology-map.md
+original:
+  - ../../sources/papers/health_20261212_rank_135_2609_19340.md
 sources:
+  - ../../sources/papers/health_20261212_rank_135_2609_19340.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md
   - ../../sources/papers/viloman_arxiv_2609_19340.md
   - ../../sources/sites/viloman.md
@@ -125,13 +128,24 @@ flowchart TD
 - [sim2real](../concepts/sim2real.md)
 - [10 篇技术地图](../overview/contact-wm-10-papers-technology-map.md)
 
+
+## 工程实践
+
+先在仿真中固定终止条件，分别统计不跌倒、到达可交互位置和任务做成；测试视觉消融时保持其余条件一致。
+
+## 局限与风险
+
+深度观测与场景遮挡影响操作，门和交接任务的成功定义不同；实机试验未穷尽光照、遮挡、物理扰动。
+
 ## 参考来源
+
+- [版本固定的原文核对](../../sources/papers/health_20261212_rank_135_2609_19340.md)：§IV 的门关闭任务与 Handoff 不宜只报同一个平均值；生存率和完成关门是不同指标。附录中的观测与奖励项区分深度视野/特征和训练约束，不能把移除视觉后的掉点解释为任意环境下的效果。
 
 - [viloman_arxiv_2609_19340.md](../../sources/papers/viloman_arxiv_2609_19340.md)
 - [viloman.md](../../sources/sites/viloman.md)
 - [wechat_embodied_station_10_papers_contact_wm_2026-09-18.md](../../sources/blogs/wechat_embodied_station_10_papers_contact_wm_2026-09-18.md)
 - [arXiv:2609.19340](https://arxiv.org/abs/2609.19340)
-- [arXiv PDF](https://arxiv.org/pdf/2609.19340)：已通读方法部分（实验与附录以略读为准）：摘要、§I 引言、§III 方法 A–D（实验与附录以略读为准）
+- [arXiv PDF](https://arxiv.org/pdf/2609.19340v1)：本次核对覆盖主文与随附材料。
 
 ## 推荐继续阅读
 

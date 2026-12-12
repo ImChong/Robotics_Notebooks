@@ -7,7 +7,7 @@ tags:
   - vla
   - manipulation
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.12549"
 related:
   - ../tasks/manipulation.md
@@ -15,9 +15,11 @@ related:
   - ./paper-artmanip.md
   - ../overview/vla-tamp-planning-11-papers-technology-map.md
 sources:
+  - ../../sources/papers/inbound-next200-052-paper-star-vtla.md
   - ../../sources/papers/star-vtla_arxiv_2609_12549.md
   - ../../sources/blogs/wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md
 summary: "200 小时双臂灵巧数据集 + VTLA 三部分配方：视触联合预训练、稀疏全局触觉 token、稀疏未来触觉预测；四任务平均 61% 成功率。"
+original: ../../sources/papers/inbound-next200-052-paper-star-vtla.md
 ---
 
 # STAR（arXiv:2609.12549）
@@ -101,6 +103,20 @@ flowchart TD
 2. 开源结论：**待发布** — 以项目页实际链接为准（入库日 2026-09-14）。
 3. 横向对照见 [11 篇技术地图](../overview/vla-tamp-planning-11-papers-technology-map.md)，避免与同 arXiv 重复造页。
 
+## 工程实践
+
+测试时单列完全完成的比例和分阶段进度，固定传感器、手部硬件、起始姿态及示范划分。
+
+## 局限与风险
+
+两任务消融和四任务主表口径不同；不能据此断言所有灵巧末端的通用优势。
+
+## 一手资料复核
+
+表 I 四任务平均成功率（SR）为 0.61，平均进度（TCR）为 0.79；π₀.₅-Dex 不用 STAR 时分别是 0.44、0.61。表 II 的完整方案 0.60 / 0.78 只平均了耳机翻转与书堆取书。
+
+两任务消融和四任务主表口径不同；不能据此断言所有灵巧末端的通用优势。
+
 ## 关联页面
 
 - [11 篇技术地图](../overview/vla-tamp-planning-11-papers-technology-map.md)
@@ -110,6 +126,8 @@ flowchart TD
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/papers/inbound-next200-052-paper-star-vtla.md)
 - [star-vtla_arxiv_2609_12549.md](../../sources/papers/star-vtla_arxiv_2609_12549.md)
 - [wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md](../../sources/blogs/wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md)
 - [arXiv:2609.12549](https://arxiv.org/abs/2609.12549)

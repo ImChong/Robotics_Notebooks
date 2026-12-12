@@ -1,4 +1,5 @@
 ---
+original: ../../sources/papers/inbound-health-200-r183-paper-argus-deepfake-forensics.md
 type: entity
 tags:
   - paper
@@ -12,7 +13,7 @@ tags:
   - tsinghua
   - ant-group
 status: complete
-updated: 2026-11-08
+updated: 2026-12-12
 arxiv: "2608.06865"
 code: https://github.com/XavierJiezou/ARGUS
 related:
@@ -25,6 +26,7 @@ related:
   - ../queries/embodied-eval-benchmark-selection-loop.md
   - ./deep-live-cam.md
 sources:
+  - ../../sources/papers/inbound-health-200-r183-paper-argus-deepfake-forensics.md
   - ../../sources/papers/argus_arxiv_2608_06865.md
   - ../../sources/sites/argus-deepfake-github-io.md
   - ../../sources/repos/argus-deepfake.md
@@ -216,6 +218,8 @@ sequenceDiagram
 - [GRPO](../methods/grpo.md)：用于理解组内相对策略优化。
 
 ## 参考来源
+
+- [一手资料核对](../../sources/papers/inbound-health-200-r183-paper-argus-deepfake-forensics.md)。表 2 OOD 的 F1 由不传视频给集成判别器的 51.01 提至传视频的 53.28；表 3 各观察者独自取证另列，不和表 2 混用。 针对作者所设视频伪造分布，不能据此认为能覆盖新型来源或代替人工事实核查。
 
 - [`sources/papers/argus_arxiv_2608_06865.md`](../../sources/papers/argus_arxiv_2608_06865.md)
 - [`sources/sites/argus-deepfake-github-io.md`](../../sources/sites/argus-deepfake-github-io.md)

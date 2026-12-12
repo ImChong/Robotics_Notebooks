@@ -2,8 +2,11 @@
 type: overview
 tags: [hub, hub-contact-force-control, contact, force-control, impedance, admittance, wrench, compliance, hybrid, manipulation]
 status: complete
-updated: 2026-08-03
+updated: 2026-12-12
 summary: "接触力控知识链汇总：从接触感知/估计 → 力旋量表示 → 阻抗/导纳/混合力位控制 → 接触丰富操作策略四层力控闭环的统一入口，串起各层对操作稳定性/安全性的贡献与带宽/刚度/时延取舍，收纳分散的接触估计/力控/力旋量概念页。"
+original: ../../sources/sites/next200-health-20261212-009-contact-force.md
+sources:
+  - ../../sources/sites/next200-health-20261212-009-contact-force.md
 ---
 
 # 接触力控（知识链汇总）
@@ -20,7 +23,7 @@ summary: "接触力控知识链汇总：从接触感知/估计 → 力旋量表�
 |------|----------|----------|
 | Wrench | Wrench (Force/Torque) | 六维力/力矩，接触作用的统一表示 |
 | Impedance | Impedance Control | 以「位移→力」因果调节交互刚度 |
-| Admittance | Admittance Control | 以「力→位移」因果，适合刚性环境 |
+| Admittance | Admittance Control | 以「力→运动响应」组织交互 |
 | Hybrid F/P | Hybrid Force/Position Control | 按方向分解力控与位控子空间 |
 | BW | Control Bandwidth | 力控环可达带宽，受时延/刚度约束 |
 
@@ -64,6 +67,23 @@ flowchart LR
 - **[物理保真度 (Physics Fidelity)](./hub-physics-fidelity.md)**：接触/摩擦建模是仿真侧的「建准」，本知识链是真机侧的「控稳」，共同决定接触任务能否 sim2real。
 - **[抓取 (Grasp)](./hub-grasp.md)**：稳定抓取与灵巧操作依赖力旋量闭环兜底。
 
+## 核心原理
+
+先将六维力旋量、速度旋量和雅可比放在相容坐标系；混合控制沿约束方向调力、在自由方向跟踪运动。阻抗规定运动偏差与作用力的动态关系，导纳据外力生成运动响应，均不能只凭环境刚度贴标签。
+
+## 工程实践
+
+按无接触偏置、已知接触方向、接触建立和释放四个阶段验收。记录传感器参考点、力尖峰、稳定值和接触期间的跟踪误差，不只记任务成功。比较执行周期、滤波和延迟时保持工具与接触材料不变。
+
+## 局限与风险
+
+教材中的静力近似和理想约束投影不覆盖快速撞击、摩擦滑移或接触模型突变。知识链四层是本库工程组织，不是一本原文的实机验证。
+
+## 推荐继续阅读
+
+- [Modern Robotics §11.6 混合运动力控制](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-6-hybrid-motion-force-control/)
+- [接触力旋量闭环知识链](../queries/contact-wrench-closed-loop.md)
+
 ## 关联页面
 
 - [接触力旋量闭环知识链](../queries/contact-wrench-closed-loop.md)
@@ -78,6 +98,8 @@ flowchart LR
 - [Contact Wrench Cone](../formalizations/contact-wrench-cone.md)
 
 ## 参考来源
+
+- [一手资料核对归档](../../sources/sites/next200-health-20261212-009-contact-force.md)
 
 - 本库归纳自 [接触力旋量闭环知识链](../queries/contact-wrench-closed-loop.md)、[Contact Force Loop Bandwidth](../concepts/contact-force-loop-bandwidth.md)、[Impedance Control](../concepts/impedance-control.md)
 - 知识链定义：[docs/depth-filters.js](../../docs/depth-filters.js)（`contact-force-control` 命中规则）

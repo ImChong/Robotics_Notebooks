@@ -2,16 +2,17 @@
 type: entity
 tags: [paper, vla, post-training, data-curation, tsinghua]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-12
 arxiv: "2609.10021"
 related:
   - ../tasks/manipulation.md
   - ./paper-openwam.md
   - ./paper-vla-precision.md
+original: ../../sources/papers/health-next200-120-robodrop-vla-post-training.md
 sources:
+  - ../../sources/papers/health-next200-120-robodrop-vla-post-training.md
   - ../../sources/papers/robodrop_vla_post_training_arxiv_2609_10021.md
 summary: "RoboDrop（arXiv:2609.10021）：gradient compatibility vs semantic/visual val samples; real robot SR 35%→67.5%；截至入库日未见官方代码。"
-original: ../../sources/papers/robodrop_vla_post_training_arxiv_2609_10021.md
 ---
 
 # RoboDrop（arXiv:2609.10021）
@@ -102,9 +103,17 @@ RoboDrop 用梯度兼容性策展 VLA 后训练数据，真机成功率近乎翻
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-120-robodrop-vla-post-training.md)
+
 - [robodrop_vla_post_training_arxiv_2609_10021.md](../../sources/papers/robodrop_vla_post_training_arxiv_2609_10021.md)
 - [公众号周更策展](../../sources/blogs/wechat_shenlan_weekly_manipulation_2026-09-14.md)
 
 ## 推荐继续阅读
 
 - [https://arxiv.org/abs/2609.10021](https://arxiv.org/abs/2609.10021)
+
+## 原文核对：评测口径
+
+表 5 给出每个真机任务 20 次试验，论文在对应对照的任务平均中报告成功率从 35.0% 提高到 67.5%。
+
+筛选分数由当前优化步观测得来，并不是真值质量标签；只在给定基准和退化下验证。

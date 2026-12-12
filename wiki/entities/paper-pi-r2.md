@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, flow-matching, action-chunking, real-time, deployment, gr00t, manipulation, dexterous-hand, cmu]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2607.26055"
 code: https://github.com/pi-r2-flow/pi-r2-flow
 related:
@@ -14,7 +14,9 @@ related:
   - ../queries/vla-deployment-guide.md
   - ../queries/vla-with-low-level-controller.md
   - ../tasks/manipulation.md
+original: ../../sources/papers/ranked-health-20261212-172.md
 sources:
+  - ../../sources/papers/ranked-health-20261212-172.md
   - ../../sources/papers/pi_r2_arxiv_2607_26055.md
   - ../../sources/sites/pi-r2-flow-github-io.md
   - ../../sources/repos/pi-r2-flow.md
@@ -158,6 +160,10 @@ sequenceDiagram
 - **硬件绑定：** 公开部署栈锚定 xArm6+XHand；换手需重做驱动与 modality config。
 - **许可：** GitHub API 未挂 SPDX；商用前核对仓库 LICENSE。
 
+### 原文实证边界
+
+表 1 同训练预算 xArm6 + XHand 的四项试验各 20 次，πR² 10/20、12/20、16/20、11/20；d 是 25 Hz 控制节拍折算的实测推理延迟，并非传感器到执行器的总延迟。
+
 ## 关联页面
 
 - [GR00T N1](./paper-hrl-stack-34-gr00t-n1.md) — 基座论文
@@ -169,6 +175,8 @@ sequenceDiagram
 - [Manipulation](../tasks/manipulation.md) — 操作任务入口
 
 ## 参考来源
+
+- [固定版本论文原文及核对](../../sources/papers/ranked-health-20261212-172.md)
 
 - [πR² 论文摘录（arXiv:2607.26055）](../../sources/papers/pi_r2_arxiv_2607_26055.md)
 - [项目页归档](../../sources/sites/pi-r2-flow-github-io.md)

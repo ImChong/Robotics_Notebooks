@@ -2,7 +2,7 @@
 type: entity
 tags: [infrastructure, gpu-cloud, training, international, notebook, google]
 status: complete
-updated: 2026-07-02
+updated: 2026-12-12
 related:
   - ./google-cloud-gpu.md
   - ./runpod.md
@@ -10,9 +10,10 @@ related:
   - ./mujoco-mjx.md
   - ./brax.md
 sources:
+  - ../../sources/sites/inbound-next200-077-google-colab.md
   - ../../sources/sites/google-colab.md
 summary: "Google Colab 是浏览器内 Jupyter GPU 环境：免费档可用有限 GPU，Pro/Pro+ 提供优先高端卡与更长会话；本库多项目 Colab 教程的默认托管算力入口。"
-original: ../../sources/sites/google-colab.md
+original: ../../sources/sites/inbound-next200-077-google-colab.md
 ---
 
 # Google Colab
@@ -38,14 +39,14 @@ original: ../../sources/sites/google-colab.md
 
 - **本库深度嵌入**：MuJoCo MJX、Brax、TSIL、RWM-Lite、dm_control 等均提供 Colab 入口。
 - **极低上手成本**：无 SSH、防火墙、安全组。
-- **Pro 性价比**：月费订阅换优先 V100/A100 与更长会话，适合反复试错。
+- **Pro 性价比**：付费计算单元可获得更高的资源优先级，但设备型号和持续时间不固定，适合反复试错。
 
 ## 核心结构 / 机制
 
 | 档位 | 要点 |
 |------|------|
 | **免费** | 随机 GPU、会话短、空闲易断 |
-| **Colab Pro / Pro+** | 优先高端 GPU、~24h 会话、更大内存/盘 |
+| **Colab Pro / Pro+** | 优先访问资源并取决于计算单元余额；具体 GPU/内存/时长不保证 |
 | **存储** | Google Drive 挂载；大文件走 Drive/GCS |
 | **限制** | 通常单卡；无多机分布式 |
 
@@ -53,7 +54,7 @@ original: ../../sources/sites/google-colab.md
 
 ```mermaid
 flowchart LR
-    Browser["浏览器零运维入口"] --> Runtime["选择单卡 Runtime (免费 GPU / Pro V100-A100 / TPU)"]
+    Browser["浏览器零运维入口"] --> Runtime["选择单卡 Runtime (GPU / TPU：按实际分配)"]
     Runtime --> NB["Jupyter Notebook (pip install + 算法验证 / MJX-Brax 教程)"]
     NB <-->|"定期保存防断连"| Storage["Google Drive / GCS 存储"]
     NB -.->|"长跑或多机训练迁移"| Cloud["GCP / RunPod / Lambda Cloud"]
@@ -78,6 +79,12 @@ Google Colab 是浏览器内 Jupyter GPU 环境：免费档可用有限 GPU，Pr
 - **会话会断**：长跑须定期保存到 Drive。
 - **多卡训练**：请迁移 [RunPod](./runpod.md) / [Lambda Cloud](./lambda-cloud.md)。
 
+## 一手资料复核
+
+Notebook 可与执行虚拟机分开分享。共享 Notebook 包含保存的代码、文本和输出，但不带上自定义系统文件或已安装依赖；runtime 空闲删除且有生命周期上限。
+
+免费或付费档的实际 GPU 型号和限额随资源分配变化，不能保证固定型号或不被终止；本次未启动付费会话。
+
 ## 关联页面
 
 - [国外 GPU 云平台选型](../comparisons/international-gpu-cloud-platforms.md)
@@ -93,4 +100,6 @@ Google Colab 是浏览器内 Jupyter GPU 环境：免费档可用有限 GPU，Pr
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/sites/inbound-next200-077-google-colab.md)
 - [Google Colab 归档](../../sources/sites/google-colab.md)

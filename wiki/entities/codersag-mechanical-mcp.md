@@ -1,4 +1,5 @@
 ---
+original: ../../sources/notes/inbound-health-200-r165-codersag-mechanical-mcp.md
 type: entity
 project_id: codersag-mechanical-mcp
 code: "https://github.com/codersag/mechanical-mcp"
@@ -7,9 +8,10 @@ tags:
   - caa-cfd
   - mcp
 status: complete
-updated: 2026-10-07
+updated: 2026-12-12
 summary: "Mechanical MCP（PyMechanical gRPC）（codersag/mechanical-mcp）是通过 PyMechanical gRPC 连接 ANSYS Mechanical，工具覆盖几何/材料、网格、边界条件、求解与结果、报告及 IronPython 脚本"
 sources:
+  - ../../sources/notes/inbound-health-200-r165-codersag-mechanical-mcp.md
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/codersag-mechanical-mcp.md
 ---
@@ -108,6 +110,8 @@ sequenceDiagram
 - [Agent Tool-use Interface · 智能体工具调用接口](../methods/agent-tool-use-interface.md)：参考通过 MCP 协议与 PyMechanical gRPC 向智能体暴露 CAE 求解能力的工具接口。
 
 ## 参考来源
+
+- [一手资料核对](../../sources/notes/inbound-health-200-r165-codersag-mechanical-mcp.md)。接口 ok 表示对象创建、作用域设置和回读成功；求解尚未进行时结果可明确标记 solved=false、上限和下限为空。 返回对象不是有限元正确性或模型收敛验证；应独立检查材料、边界条件、网格和求解报告。
 
 - [公众号文章原始资料归档](../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - [GitHub 仓库资料归档](../../sources/repos/codersag-mechanical-mcp.md)

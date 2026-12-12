@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, manipulation, benchmark, flat-objects, sim2real]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.14049"
 related:
   - ../tasks/manipulation.md
@@ -10,10 +10,12 @@ related:
   - ../overview/vla-predict-grasp-9-papers-technology-map.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
 sources:
+  - ../../sources/papers/inbound-next200-098-paper-flatlab.md
   - ../../sources/papers/flatlab_arxiv_2608_14049.md
   - ../../sources/sites/flatlab-web-github-io.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_vla_predict_grasp_2026-08-24.md
 summary: "FlatLab（arXiv:2608.14049）：策略生成器+动作原语执行解耦平面物体操作；Isaac Sim 基准 100+ 刚/可变形平面物体；代码待发布。"
+original: ../../sources/papers/inbound-next200-098-paper-flatlab.md
 ---
 
 # FlatLab：平面物体操作的统一框架与仿真基准
@@ -102,6 +104,12 @@ flowchart LR
 - **Isaac Sim 依赖** — 部署需 NVIDIA 仿真栈。
 - **真机规模** — 论文以仿真为主，真机案例为策略展示级。
 
+## 一手资料复核
+
+表 1 的 Train/Test α/Test β 分别为 81.1%/74.2%/69.0%；3D Diffusion Policy 为 66.2%/54.2%/51.2%。三个划分是单独评估对象。
+
+仿真分割上的宽裕优势不能当作真实机器人普适成功率；实机示例为另一协议。
+
 ## 关联页面
 
 - [Manipulation](../tasks/manipulation.md)
@@ -113,6 +121,8 @@ flowchart LR
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/papers/inbound-next200-098-paper-flatlab.md)
 - [flatlab_arxiv_2608_14049](../../sources/papers/flatlab_arxiv_2608_14049.md)
 - [flatlab-web-github-io](../../sources/sites/flatlab-web-github-io.md)
 - [具身智能小站 9 篇盘点（2026-08-24）](../../sources/blogs/wechat_embodied_station_9_papers_vla_predict_grasp_2026-08-24.md)

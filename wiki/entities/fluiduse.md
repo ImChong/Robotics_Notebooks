@@ -1,8 +1,9 @@
 ---
+original: ../../sources/notes/inbound-health-200-r170-fluiduse.md
 type: entity
 tags: [framework, computer-use, macos, accessibility, system-one, coreml, apple-silicon, open-source, llm-agents, fluidinference]
 status: complete
-updated: 2026-09-26
+updated: 2026-12-12
 related:
   - ./laya-coreml.md
   - ./laya.md
@@ -10,6 +11,7 @@ related:
   - ./cli-anything.md
   - ../concepts/llm-robotics-control-interfaces.md
 sources:
+  - ../../sources/notes/inbound-health-200-r170-fluiduse.md
   - ../../sources/repos/fluiduse.md
   - ../../sources/repos/laya-coreml-fluidinference.md
 summary: "FluidUse（Apache 2.0）是 FluidInference 的 Apple Silicon 本地计算机使用 harness：Accessibility API 读表填表 + on-device CUA-S1-FORMS / LayaManager（HF laya-coreml）在 Neural Engine 上毫秒级 typed 决策，数据不出机。"
@@ -121,6 +123,8 @@ sequenceDiagram
 - [AI Model Inference and Serving · AI 模型推理与服务部署](../methods/ai-model-serving-inference.md)：展示通过 Core ML 在端侧神经网络引擎运行毫秒级轻量模型推理的本地部署形态。
 
 ## 参考来源
+
+- [一手资料核对](../../sources/notes/inbound-health-200-r170-fluiduse.md)。第一个表单示范由 Accessibility API 观察字段，Core ML 在设备上匹配字段候选；README 另列不同模型和任务契约。 作者给的一次决策时延不等于填完表单的耗时；Mac 可访问性权限、字段支持和最终用户确认仍是独立条件。
 
 - [fluiduse.md](../../sources/repos/fluiduse.md)
 - [laya-coreml-fluidinference.md](../../sources/repos/laya-coreml-fluidinference.md)

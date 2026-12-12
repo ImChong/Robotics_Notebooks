@@ -2,8 +2,11 @@
 type: overview
 tags: [hub, hub-locomotion, gait, bipedal, walking, humanoid]
 status: complete
-updated: 2026-08-03
+updated: 2026-12-12
 summary: "Locomotion 步态知识链汇总：双足/人形/四足在不同地形上的稳定移动，覆盖步态生成、ZMP/LIP、MPC 与 RL 路线及感知式越障。"
+sources:
+  - ../../sources/papers/inbound-next200-063-hub-locomotion.md
+original: ../../sources/papers/inbound-next200-063-hub-locomotion.md
 ---
 
 # Locomotion 步态（知识链汇总）
@@ -67,6 +70,24 @@ flowchart TD
 - **[Sim2Real](./hub-sim2real.md)**：行走策略迁移是典型难题。
 - **[状态估计](./hub-state-estimation.md)**：感知式 locomotion 依赖里程计/地形估计。
 
+## 核心原理
+
+Rudin 等 §4.1 在约 4,000 台前观察到训练时间近线性下降，选 4,096 并行、批量约 98,304；再加环境会把每个环境的时间片段缩短，可能伤害训练。
+
+## 工程实践
+
+用这个原文复查并行训练分支，再沿本页落足规划和状态估计链接补齐物理控制前提；记录策略更新和控制周期，不只报 GPU 吞吐。
+
+## 局限与风险
+
+某四足训练设置的速度不代表人形真机部署的收敛时长或安全能力；经典步行路线属于本页并列索引。
+
+## 一手资料复核
+
+Rudin 等 §4.1 在约 4,000 台前观察到训练时间近线性下降，选 4,096 并行、批量约 98,304；再加环境会把每个环境的时间片段缩短，可能伤害训练。
+
+某四足训练设置的速度不代表人形真机部署的收敛时长或安全能力；经典步行路线属于本页并列索引。
+
 ## 关联页面
 
 - [Model Predictive Control](../methods/model-predictive-control.md)
@@ -75,6 +96,12 @@ flowchart TD
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/papers/inbound-next200-063-hub-locomotion.md)
 - 本库归纳自 [Locomotion 任务页](../tasks/locomotion.md) 及相关概念/方法页
 - 知识链定义：[docs/depth-filters.js](../../docs/depth-filters.js)（`locomotion` 命中规则）
 - 上游原始资料（本链概念页共同的 ingest 来源）：[模型预测控制（MPC）理论与机器人应用](../../sources/papers/mpc.md)、[步态规划与平衡恢复核心论文（ZMP / Capture Point / DCM）](../../sources/papers/footstep_and_balance.md)、[腿足 / 人形 RL 的「位置目标 + 底层 PD」动作接口](../../sources/papers/rl_pd_action_interface_locomotion.md)
+
+## 推荐继续阅读
+
+- [一手原文](https://arxiv.org/pdf/2109.11978v3)

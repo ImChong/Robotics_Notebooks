@@ -9,7 +9,7 @@ tags:
   - manipulation
   - kaist
 status: complete
-updated: 2026-09-30
+updated: 2026-12-12
 arxiv: "2609.34911"
 related:
   - ../methods/action-chunking.md
@@ -20,10 +20,12 @@ related:
   - ./paper-flashvla.md
   - ./paper-pi05-open-world-vla.md
 sources:
+  - ../../sources/papers/inbound-next200-085-paper-action-upcycling.md
   - ../../sources/papers/action_upcycling_arxiv_2609_34911.md
   - ../../sources/sites/acupcycling-github-io.md
   - ../../sources/repos/action-upcycling.md
 summary: "Action Upcycling（arXiv:2609.34911，SKKU/KAIST）：训练-free 复用 chunk tail，用动作速度波动门控拉长 execution horizon；四 VLA/WAM × 三基准 policy call 减 1.2–1.7× 且 11/11 格 SR≥baseline；Apache-2.0 已开源。"
+original: ../../sources/papers/inbound-next200-085-paper-action-upcycling.md
 ---
 
 # Action Upcycling（arXiv:2609.34911）
@@ -147,6 +149,12 @@ sequenceDiagram
 - **接触突变：** 速度波动门控在 **硬接触** 段应缩短执行；论文与 AutoHorizon 同轴 — 极端力控任务可能需更小 \(r\)。
 - **标量 \(\tau\)：** 一模型一基准一个 \(\tau\)；跨套件迁移未主打。
 
+## 一手资料复核
+
+表 1 在 LIBERO-Plus 上 π₀.₅ 的平均调用数由 38.5 降到 23.9 次/回合，单次 137 ms 不变，成功率从 83.7% 到 86.5%；速度收益来自少调用而非让一次解码变快。
+
+每回合累计推理时间不等于整回合实际墙钟时长，表 1 数据来自仿真。
+
 ## 关联页面
 
 - [Action Chunking](../methods/action-chunking.md)
@@ -158,6 +166,8 @@ sequenceDiagram
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/papers/inbound-next200-085-paper-action-upcycling.md)
 - [action_upcycling_arxiv_2609_34911.md](../../sources/papers/action_upcycling_arxiv_2609_34911.md)
 - [acupcycling-github-io.md](../../sources/sites/acupcycling-github-io.md)
 - [action-upcycling.md](../../sources/repos/action-upcycling.md)

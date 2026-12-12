@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, mpc, locomotion, quadruped, mit, heuristics, control]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 venue: "ICRA 2020"
 related:
   - ./paper-bledt-rpc-thesis.md
@@ -10,7 +10,10 @@ related:
   - ./mit-mini-cheetah.md
   - ../methods/model-predictive-control.md
   - ../concepts/gait-generation.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-210.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-210.md
   - ../../sources/papers/extracting_legged_locomotion_heuristics_rpc_icra_2020.md
   - ../../sources/papers/bledt_rpc_thesis_mit_2020.md
 summary: "Bledt & Kim ICRA 2020：离线探索代价空间提取 RPC 正则启发式，在线适应；Mini Cheetah 上不改控制结构即可增强能力。"
@@ -101,6 +104,12 @@ flowchart LR
 - 启发式可能过拟合离线任务分布。
 - IEEE 全文访问受限时以摘要+博士论文互补。
 
+### 原文核对：证据与适用边界
+
+图 10 逐个加入启发项，阴影是未跌倒的区域，原文说明未用它给动作质量分级；表 I 的简洁模型保留给优化器再搜索的空间。
+
+论文中的可行域只描述给定仿真测试；实机扰动展示不能改写成每个区域的真实成功率。
+
 ## 关联页面
 
 - [Model Predictive Control (MPC，模型预测控制)](../methods/model-predictive-control.md) — RPC 在预测控制代价中加入提取的正则启发式，先固定控制结构再评估在线适应。
@@ -112,6 +121,8 @@ flowchart LR
 - [Gait generation](../concepts/gait-generation.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-210.md)
 
 - [论文归档](../../sources/papers/extracting_legged_locomotion_heuristics_rpc_icra_2020.md)
 - [Bledt 论文归档](../../sources/papers/bledt_rpc_thesis_mit_2020.md)

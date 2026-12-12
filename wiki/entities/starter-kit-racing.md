@@ -2,13 +2,15 @@
 type: entity
 tags: [entity, racing, driving-game, three-js, open-source, arcade]
 status: complete
-updated: 2026-12-01
+updated: 2026-12-12
 related:
   - ./drive-game.md
   - ./nordschleife-racer.md
   - ./supertuxkart.md
   - ../overview/racing-drift-rl-open-source-landscape.md
+original: ../../sources/papers/health-next200-147-starter-kit-racing.md
 sources:
+  - ../../sources/papers/health-next200-147-starter-kit-racing.md
   - ../../sources/repos/starter_kit_racing.md
   - ../../sources/sites/starter_kit_racing_pages_dev.md
   - ../../sources/papers/racing_drift_rl_open_source_landscape.md
@@ -86,6 +88,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-147-starter-kit-racing.md)
+
 - [sources/repos/starter_kit_racing.md](../../sources/repos/starter_kit_racing.md)
 - [sources/sites/starter_kit_racing_pages_dev.md](../../sources/sites/starter_kit_racing_pages_dev.md)
 
@@ -94,3 +98,17 @@ sequenceDiagram
 - [Kenney Starter Kit Racing（Godot 原版）](https://github.com/KenneyNL/Starter-Kit-Racing)
 - [crashcat 物理库](https://github.com/isaac-mason/crashcat)
 - [mrdoob 移植 devlog（X）](https://x.com/mrdoob/status/2048358619985690935)
+
+## 核心原理
+
+以 Three.js 渲染、crashcat 做刚体物理的浏览器赛车移植。
+
+## 工程实践
+
+评估仿真用途时把静态浏览器分发、物理步进、输入事件和视觉渲染帧分别记录。
+
+## 原文核对：评测口径
+
+上游明确是 Kenney 游戏的 JavaScript/Three.js 移植，物理从 crashcat 来，素材由 Kenney 以 CC0 提供；这些是不同组件的出处。
+
+街机赛车项目不能替代有真实车辆动力学或统一机器人 RL 环境接口的基准。

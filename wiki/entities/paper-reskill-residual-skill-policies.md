@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, residual-learning, skill-learning, hierarchical-rl, vae, normalizing-flows, manipulation, mujoco, qut, csiro]
 status: complete
-updated: 2026-07-28
+updated: 2026-12-12
 arxiv: "2211.02231"
 code: https://github.com/krishanrana/reskill
 related:
@@ -11,7 +11,9 @@ related:
   - ../methods/reinforcement-learning.md
   - ../tasks/manipulation.md
   - ../concepts/foundation-policy.md
+original: ../../sources/papers/health-next200-119-reskill-residual-skill-policies.md
 sources:
+  - ../../sources/papers/health-next200-119-reskill-residual-skill-policies.md
   - ../../sources/personal/residual-policy-reading-list.md
   - ../../sources/sites/reskill-github-io.md
   - ../../sources/repos/reskill.md
@@ -21,6 +23,10 @@ summary: "Residual Skill Policies（ReSkill，Rana et al.，QUT/CSIRO Data61，C
 # Residual Skill Policies（ReSkill，CoRL 2022）
 
 **Residual Skill Policies: Learning an Adaptable Skill-based Action Space for Reinforcement Learning for Robotics**（Krishan Rana, Ming Xu, Brendan Tidd, Michael Milford, Niko Sünderhauf；QUT Centre for Robotics / CSIRO Data61，CoRL 2022，[arXiv:2211.02231](https://arxiv.org/abs/2211.02231)，[项目页](https://krishanrana.github.io/reskill/)，[代码](https://github.com/krishanrana/reskill)）把 Residual 思想搬进**技能空间**：高层策略在状态条件技能先验引导下采样技能 latent，技能解码器产生基础动作，**低层残差策略**在原子动作层做细粒度修正，使从普通脚本控制器提取的技能能适配**训练中没见过**的任务变体（障碍、物体变化、摩擦变化）。
+
+## 一句话定义
+
+在技能先验引导的潜动作上学习低层残差，以改进复用与下游探索。
 
 ## 英文缩写速查
 
@@ -150,7 +156,19 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-119-reskill-residual-skill-policies.md)
+
 - [Residual Policy / Residual RL 论文精读清单摘录](../../sources/personal/residual-policy-reading-list.md)
 - [ReSkill 项目页归档](../../sources/sites/reskill-github-io.md)
 - [ReSkill 代码仓库归档](../../sources/repos/reskill.md)
 - Rana et al., *Residual Skill Policies*, CoRL 2022. <https://arxiv.org/abs/2211.02231>
+
+## 工程实践
+
+评估技能先验时把有效探索交互比例和任务最终成功率分开，并固定在线步数。
+
+## 原文核对：评测口径
+
+表 1 统计前 2 万步的相关物体交互比例：技能先验 45.4%，技能空间 9.39%，行为先验 4.72%，高斯探索 0.560%。
+
+这些是早期探索行为频率，不能代替整任务成功率或跨环境鲁棒性。

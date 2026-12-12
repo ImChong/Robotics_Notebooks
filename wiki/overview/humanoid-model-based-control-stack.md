@@ -10,7 +10,10 @@ related:
   - ../methods/slip-vmc.md
   - ../concepts/srbd-convex-mpc-wbc.md
   - ../methods/centroidal-nmpc-wbc-stack.md
+original:
+  - ../../sources/blogs/health_20261212_rank_141_map_primary.md
 sources:
+  - ../../sources/blogs/health_20261212_rank_141_map_primary.md
   - ../../sources/papers/humanoid_motion_control_know_how.md
 summary: "飞书「传统运动控制方法（Model Base）」父节点：OCP→LIP/ZMP→SLIP/VMC→WBC/TSID→SRBD+凸MPC+WBC→CD+NMPC+WBC→状态估计七段主链索引。"
 ---
@@ -38,7 +41,7 @@ summary: "飞书「传统运动控制方法（Model Base）」父节点：OCP→
 | SRBD | Single Rigid Body Dynamics | 质心单刚体近似 |
 | NMPC | Nonlinear MPC | 高保真质心规划 |
 
-## 七段主链与 wiki 节点
+## 核心原理：七段主链与 wiki 节点
 
 | 序 | 飞书主题 | Wiki |
 |----|----------|------|
@@ -50,10 +53,18 @@ summary: "飞书「传统运动控制方法（Model Base）」父节点：OCP→
 | 6 | CD+NMPC+WBC | [Centroidal NMPC+WBC](../methods/centroidal-nmpc-wbc-stack.md) |
 | 7 | 状态估计 | [State Estimation](../concepts/state-estimation.md) |
 
+## 为什么重要
+
+Model Base 主线以 OCP 开篇，分别用 LIP+ZMP、SLIP+VMC、WBD+WBC、SRBD+凸 MPC、质心 NMPC 串起建模与控制；状态估计另列，并非第六种控制器。
+
 ## 学习路线
 
 - 纵深展开：[depth-classical-control](../../roadmap/depth-classical-control.md)
 - 工具链： [Pinocchio](../entities/pinocchio.md)、MuJoCo、[建模与求解](../concepts/modeling-and-solving-for-control.md)
+
+## 工程实践
+
+对照模型时固定测试接触与速度，分别记录求解超时、接触约束违背和跟踪误差；模型更精细不自动意味着时延预算内更稳定。
 
 ## 局限与风险
 
@@ -83,6 +94,8 @@ flowchart LR
 - [WBC vs RL](../comparisons/wbc-vs-rl.md)
 
 ## 参考来源
+
+- [原文快照与核对记录](../../sources/blogs/health_20261212_rank_141_map_primary.md)：Model Base 主线以 OCP 开篇，分别用 LIP+ZMP、SLIP+VMC、WBD+WBC、SRBD+凸 MPC、质心 NMPC 串起建模与控制；状态估计另列，并非第六种控制器。
 
 - [humanoid_motion_control_know_how.md](../../sources/papers/humanoid_motion_control_know_how.md)
 

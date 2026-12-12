@@ -1,8 +1,9 @@
 ---
+original: ../../sources/notes/inbound-health-200-r162-axis-composable-capability-library.md
 type: entity
 tags: [skill-library, expert-policy, sim2real, data-selection, scaling, axis-robotics, manipulation]
 status: complete
-updated: 2026-09-27
+updated: 2026-12-12
 topic: [manipulation]
 related:
   - ./axis-robotics.md
@@ -14,6 +15,7 @@ related:
   - ../methods/vla.md
   - ../methods/dagger.md
 sources:
+  - ../../sources/notes/inbound-health-200-r162-axis-composable-capability-library.md
   - ../../sources/blogs/axis_composable_library_robotic_capabilities_2026-09-25.md
   - ../../sources/sites/axisrobotics-ai.md
 summary: "Axis Robotics（2026-09-25）：三条实验结论——Grounded RSI 真机共训 22%→52%、轻量 proxy 筛选互补轨迹、单 A100 约 $5–10 的 near-100% Expert 可链成长 horizon；scaling 单位转向可组合能力库并可选蒸馏进 VLA。"
@@ -118,6 +120,8 @@ flowchart TB
 - [Multi-Expert Distillation](../methods/multi-expert-distillation.md) · [VLA](../methods/vla.md) · [DAgger](../methods/dagger.md)
 
 ## 参考来源
+
+- [一手资料核对](../../sources/notes/inbound-health-200-r162-axis-composable-capability-library.md)。作者报告 grounded RSI 真机成功率约 22% 到 52%，数据由部署策略收集后用于后续训练；此外独列轨迹筛选和可组合 Expert 例子。 这是公司公布的实验口径，不是可复核任意任务或机器人形态的通用验证，也不代表代码和训练语料一并发布。
 
 - [Composable Library 博客归档](../../sources/blogs/axis_composable_library_robotic_capabilities_2026-09-25.md)
 - [axisrobotics.ai 站点归档](../../sources/sites/axisrobotics-ai.md)

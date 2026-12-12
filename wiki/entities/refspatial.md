@@ -6,7 +6,7 @@ tags:
   - referring-expression
   - open-source
 status: complete
-updated: 2026-09-23
+updated: 2026-12-12
 related:
   - ../queries/embodied-eval-benchmark-selection-loop.md
   - ./paper-roborefer.md
@@ -14,10 +14,12 @@ related:
   - ./lightnav-er.md
   - ../overview/lightorigins-3blogs-technology-map.md
 sources:
+  - ../../sources/sites/inbound-next200-060-refspatial.md
   - ../../sources/papers/roborefer_arxiv_2506_04308.md
   - ../../sources/papers/refspatial_lightnav_2026.md
   - ../../sources/blogs/lightorigins_lightnav_0_2026-09-01.md
 summary: "RefSpatial-Bench：RoboRefer 空间指代 benchmark；LightNav-ER 八项之一；HF BAAI/RefSpatial-Bench 已发布。"
+original: ../../sources/sites/inbound-next200-060-refspatial.md
 ---
 
 # RefSpatial-Bench
@@ -79,6 +81,12 @@ flowchart TD
 
 - **局限与风险：** 本条目基于当前可公开访问的一手资料与策展归档编译，具体参数、接口开放度与长期维护状态仍以官方后续发布为准。
 
+## 一手资料复核
+
+数据卡列 location 100、placement 100、unseen 77，单条有 image、mask、object、prompt、suffix、step 等字段；扩展的 RefSpatial-Expand 是另一数据卡。
+
+图像掩码标注衡量指代选择，不提供机器人控制轨迹、抓取动作或物理任务执行率。
+
 ## 关联页面
 
 - [RoboRefer](./paper-roborefer.md)
@@ -91,6 +99,8 @@ flowchart TD
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/sites/inbound-next200-060-refspatial.md)
 - [roborefer_arxiv_2506_04308.md](../../sources/papers/roborefer_arxiv_2506_04308.md)
 - [refspatial_lightnav_2026.md](../../sources/papers/refspatial_lightnav_2026.md)
 

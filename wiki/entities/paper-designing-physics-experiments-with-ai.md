@@ -1,4 +1,5 @@
 ---
+original: ../../sources/papers/inbound-health-200-r198-paper-designing-physics-experiments-with-ai.md
 type: entity
 tags:
   - paper
@@ -11,7 +12,7 @@ tags:
   - university-of-tubingen
   - caltech
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 doi: "10.1038/s41586-026-10898-6"
 venue: "Nature 2026 (Review)"
 code: https://github.com/artificial-scientist-lab/Learn2Design-2026
@@ -22,6 +23,7 @@ related:
   - ./gymnasium.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
 sources:
+  - ../../sources/papers/inbound-health-200-r198-paper-designing-physics-experiments-with-ai.md
   - ../../sources/papers/designing_physics_experiments_with_ai_nature_s41586_026_10898_6.md
   - ../../sources/sites/learn2design_2026.md
   - ../../sources/repos/artificial_scientist_lab_learn2design_2026.md
@@ -191,6 +193,8 @@ sequenceDiagram
 - [Query：具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 本文案例属 **科学仪器设计** 基准，与具身 VLA 基准正交但可借鉴「隐藏测试集 + 算法提交」协议
 
 ## 参考来源
+
+- [一手资料核对](../../sources/papers/inbound-health-200-r198-paper-designing-physics-experiments-with-ai.md)。综述按搜索空间、仿真、目标和探索算法组织。图 4 的向量目标展示 Pareto 前沿，不能把它当作固定权重总分的极大值。 综述的物理实验案例说明设计方法，不能证明任一自动搜索产物已经制造或通过实验校准；应区分数值收益和可建造约束。
 
 - [Designing physics experiments with AI — Nature 2026 论文摘录](../../sources/papers/designing_physics_experiments_with_ai_nature_s41586_026_10898_6.md)
 - [Learn2Design-2026 竞赛站归档](../../sources/sites/learn2design_2026.md)

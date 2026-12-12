@@ -18,6 +18,7 @@ related:
 sources:
   - ../../sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
   - ../../sources/papers/receding_horizon_il_primary_refs.md
+original: ../../sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
 ---
 
 
@@ -69,6 +70,8 @@ flowchart TD
 
 ## 工程实践
 
+**一手资料复核：** 两者用不同的时间轴：MPC 在一次运动中按采样周期不断更新控制，ILC 在同一参考轨迹的下一次运行前更新整段前馈。验收 MPC 应记录求解超时、约束违反与兜底动作；验收 ILC 应固定任务相位、起始条件和负载，绘制逐批误差，区分可重复误差与偶发扰动。
+
 MPC 用 acados/forces/crocoddyl 等实时求解；ILC 需周期一致与初始条件重复；与 CTC 前馈叠加。
 
 ## 局限与风险
@@ -89,4 +92,3 @@ MPC 算力与建模成本；ILC 仅适用于 **重复轨迹**，对非重复任�
 ## 推荐继续阅读
 
 - 深蓝具身智能原文：<https://mp.weixin.qq.com/s/Kp12BMBiC7YiIiDPi_P8-g>
-

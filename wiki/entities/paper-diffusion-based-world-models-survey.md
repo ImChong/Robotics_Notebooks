@@ -1,4 +1,5 @@
 ---
+original: ../../sources/papers/inbound-health-200-r199-paper-diffusion-based-world-models-survey.md
 type: entity
 tags:
   - paper
@@ -11,7 +12,7 @@ tags:
   - embodied-ai
   - preprint
 status: complete
-updated: 2026-09-25
+updated: 2026-12-12
 doi: "10.20944/preprints202609.1022.v1"
 venue: "Preprints.org 2026"
 code: "https://github.com/energy588/Diffusion-based-World-Models"
@@ -23,6 +24,7 @@ related:
   - ../concepts/functional-taxonomy-world-models.md
   - ./paper-sa-2605-00080-world-model-for-robot-learning-a-comprehensive-s.md
 sources:
+  - ../../sources/papers/inbound-health-200-r199-paper-diffusion-based-world-models-survey.md
   - ../../sources/papers/diffusion_wm_survey_preprints_202609_1022.md
   - ../../sources/repos/diffusion_based_world_models_survey_github.md
 summary: "Preprints 2026 综述 + Living Survey GitHub：专聚焦 diffusion-based world models 的原理—方法—三分域 taxonomy（驾驶/具身/通用），360+ 文献与数据集 hub，并系统评估高保真/可控 vs 算力/长程/评测瓶颈。"
@@ -191,6 +193,8 @@ sequenceDiagram
 - [Functional Taxonomy of World Models](../concepts/functional-taxonomy-world-models.md)
 
 ## 参考来源
+
+- [一手资料核对](../../sources/papers/inbound-health-200-r199-paper-diffusion-based-world-models-survey.md)。综述把扩散生成的多假设覆盖和条件控制列为不同优势，并将长时一致性、计算与评估不足分列为问题。 配套 Living Survey 是会更新的策展索引，不是统一跑过的实证对照；文章为预印本。
 
 - [`diffusion_wm_survey_preprints_202609_1022.md`](../../sources/papers/diffusion_wm_survey_preprints_202609_1022.md)
 - [`diffusion_based_world_models_survey_github.md`](../../sources/repos/diffusion_based_world_models_survey_github.md)

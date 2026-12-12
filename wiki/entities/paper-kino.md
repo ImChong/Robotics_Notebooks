@@ -28,6 +28,7 @@ sources:
   - ../../sources/sites/kino-arxiv.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md
 summary: "KINO（arXiv:2609.18869，ETH Coros 组）：VLM 从预定义 whole-body keyframe 库选语义阶段 → 场景 IK 重定向 + Dubins 中间 locomotion goals → multi-critic PPO 跟踪；saliency 采样 44%→92%；Qwen3.6-27B + G1 真机 box/bucket loco-manip。"
+original: ../../sources/papers/kino_arxiv_2609_18869.md
 ---
 
 # KINO：关键帧接口连接 VLM 规划与人形全身控制
@@ -59,7 +60,7 @@ summary: "KINO（arXiv:2609.18869，ETH Coros 组）：VLM 从预定义 whole-bo
 - **G1 真机闭环：** pickup / transport / placement；单手 bucket 与双手 box；VLM 可 **失败检测与重试**（Fig. 9）。
 - **方法谱系：** 与 Coros 组 [RobotKeyframing](https://arxiv.org/abs/2407.11562)（dense+sparse reward 跟踪 keyframe）一脉；KINO 把 keyframe **来源** 换成 **VLM + 库检索**。
 
-## 核心方法结构
+## 核心机制与方法结构
 
 | 模块 | 作用 |
 |------|------|
@@ -138,6 +139,8 @@ flowchart TB
 - **真机：** G1 + 外部 mocap 物体相对位姿；box 双手 / bucket 单手均成功。
 
 ## 工程实践
+
+**原文复核（[arXiv:2609.18869v1 全文](https://arxiv.org/pdf/2609.18869v1)）：** 末段指出目前关键帧库须人工构建和标注，规划器看第三视角，物体相对位姿依赖外部动捕。重发关键帧是论文示范的失败恢复动作，不代表无人工标注或无外部感知也能覆盖相同任务。
 
 | 项 | 内容 |
 |----|------|

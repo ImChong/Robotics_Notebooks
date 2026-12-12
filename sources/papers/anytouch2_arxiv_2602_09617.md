@@ -1,5 +1,11 @@
 # AnyTouch 2 — 论文来源归档
 
+- **核对范围：** [arXiv:2602.09617v1 全文](https://arxiv.org/pdf/2602.09617v1)（PDF 36 页）；§§1–7、附录 A–M，重点核对 §5.3、附录 K 的跨传感器实验与附录 L 的限制。
+- **通读：** 已完成
+
+**复核要点：** 附录 K 的测试包括训练后单独更换 GelSight Mini 凝胶垫，以及更换传感器这两类扰动；后者并非等价扰动。附录 L 明确指出 DM-Tac W 与 GelStereo BioTip 虽已收集却未用于本研究，且框架未处理阵列型触觉传感器。因此不把跨传感器实验解释为任意光学或阵列硬件通用。
+
+
 ## 书目信息
 - **题名**：AnyTouch 2: General Optical Tactile Representation Learning For Dynamic Tactile Perception
 - **作者**：Ruoxuan Feng, Yuxuan Zhou, Siyu Mei, Dongzhan Zhou, Pengwei Wang, Shaowei Cui, Bin Fang, Guocai Yao, Di Hu

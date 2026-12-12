@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, motion-tracking, perceptive-locomotion, unitree-g1, sim2real, zju, nus]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.08511"
 related:
   - ../concepts/whole-body-tracking-pipeline.md
@@ -14,7 +14,9 @@ related:
   - ./unitree-g1.md
   - ./paper-wm-loco.md
   - ./paper-p3.md
+original: ../../sources/papers/health-next200-116-pgmt.md
 sources:
+  - ../../sources/papers/health-next200-116-pgmt.md
   - ../../sources/papers/pgmt_arxiv_2609_08511.md
   - ../../sources/sites/pgmt.md
 summary: "PGMT（arXiv:2609.08511，浙大/NUS/MirrorMe）：两阶段感知通用动作跟踪——平地 tracking/recovery 先验 + motion-conditioned terrain glimpses；G1 零样本过 37 cm 障碍；截至入库日代码未开源。"
@@ -139,6 +141,8 @@ flowchart TB
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-116-pgmt.md)
+
 - [`pgmt_arxiv_2609_08511.md`](../../sources/papers/pgmt_arxiv_2609_08511.md)
 - [`pgmt.md`](../../sources/sites/pgmt.md)
 - [arXiv:2609.08511](https://arxiv.org/abs/2609.08511)
@@ -147,3 +151,13 @@ flowchart TB
 
 - [PGMT 项目页](https://luyili.github.io/pgmt/)
 - [原文 PDF](https://arxiv.org/pdf/2609.08511)
+
+## 局限与风险
+
+L9 是固定最高难度的 960 回合，完成不等于移动任务成功或完全复现动作。
+
+## 原文核对：评测口径
+
+表 II 中 PGMT 以完整 30 秒且不中止计完成，整体为 87.81%，最高 L9 为 83.33%；只预训练基线相应为 40.02% 和 35.31%。
+
+L9 是固定最高难度的 960 回合，完成不等于移动任务成功或完全复现动作。

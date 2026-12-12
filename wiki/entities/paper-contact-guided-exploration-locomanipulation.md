@@ -14,6 +14,7 @@ related:
 sources:
   - ../../sources/papers/contact_guided_exploration_locomanipulation_arxiv_2608_28140.md
   - ../../sources/sites/contact-guided-exp.md
+original: ../../sources/papers/contact_guided_exploration_locomanipulation_arxiv_2608_28140.md
 ---
 
 # Contact-Guided Exploration 非抓取移动操作
@@ -91,6 +92,8 @@ flowchart TB
 
 ## 工程实践
 
+**一手资料复核：** §IV-C 对四种未见家具报告 40/58，但对象位姿由外部动捕跟踪，不是纯机载视觉。洗碗机把手、门板是给定候选接触位置；学到的是何时切换，不是从图像无先验发现任意新机构的接触点。
+
 | 项 | 说明 |
 |----|------|
 | 开源状态 | **未开源** — [项目页](https://tolomeis.github.io/contact-guided-exp/) 截至 **2026-09-28** 仍 **未见** GitHub |
@@ -142,6 +145,8 @@ flowchart TB
 - 测试集中在箱推、椅运及洗碗机开门；作者指出还需更广泛 domain shift 测试，且固定权重 schedule 存在超参数敏感性。
 
 ## 关联页面
+
+- [强化学习](../methods/reinforcement-learning.md)：对照按任务、探索和正则拆分学习信号的训练设计。
 
 - [loco-manipulation](../tasks/loco-manipulation.md)
 - [contact-rich-manipulation](../concepts/contact-rich-manipulation.md)

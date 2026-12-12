@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, visual-cot, world-models, predictive-world-model, autonomous-driving, efficiency, xpeng]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2606.28758"
 related:
   - ../methods/vla.md
@@ -12,9 +12,11 @@ related:
   - ./paper-x-world.md
   - ./paper-turingvit.md
 sources:
+  - ../../sources/papers/inbound-next200-056-paper-x-mind.md
   - ../../sources/papers/x_mind_arxiv_2606_28758.md
   - ../../sources/sites/xp-x-mind-github-io.md
 summary: "X-Mind（arXiv:2606.28758，小鹏）：把 PWM 内化为驾驶 VLA 的 Visual CoT；抽象 sketch + DC-AE（12 帧→96 token）与 Recurrent Block Diffusion 单次前向去噪；项目页截至入库日未开源。"
+original: ../../sources/papers/inbound-next200-056-paper-x-mind.md
 ---
 
 # X-Mind（Efficient Visual Chain-of-Thought via Predictive World Model）
@@ -125,6 +127,12 @@ RBD FID **9.59** vs 单步去噪 **67.30**；预测 12 帧未来比重建当前�
 - **未开源：** 无法验证车载延迟数字的可迁移性。
 - **误区：** 以为 Visual CoT = 再挂一个视频扩散器——本工作的关键是 **压缩思考画布 + 层内化扩散**。
 
+## 一手资料复核
+
+表 1 中 Base + Sketch 增加 96 个 token、相对推理耗时 1.1×；图像表示增加 3,584 个，耗时 22.0×。六秒横/纵向 ADE 还需一并检查，不可将推理倍率当绝对时延。
+
+这些数值来自论文中的模型与配置，不构成真车闭环部署或通用推理成本证明。
+
 ## 关联页面
 
 - [生成式世界模型](../methods/generative-world-models.md) — 延伸阅读，了解未来状态的建模。
@@ -137,6 +145,8 @@ RBD FID **9.59** vs 单步去噪 **67.30**；预测 12 帧未来比重建当前�
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/papers/inbound-next200-056-paper-x-mind.md)
 - [X-Mind 论文摘录（arXiv:2606.28758）](../../sources/papers/x_mind_arxiv_2606_28758.md)
 - [X-Mind 项目页归档](../../sources/sites/xp-x-mind-github-io.md)
 

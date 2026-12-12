@@ -1,14 +1,16 @@
 ---
+original: ../../sources/notes/inbound-health-200-r179-nordschleife-racer.md
 type: entity
 tags: [entity, racing, driving-game, three-js, open-source]
 status: complete
-updated: 2026-12-01
+updated: 2026-12-12
 related:
   - ./drive-game.md
   - ./starter-kit-racing.md
   - ../overview/racing-drift-rl-open-source-landscape.md
   - ../methods/reinforcement-learning.md
 sources:
+  - ../../sources/notes/inbound-health-200-r179-nordschleife-racer.md
   - ../../sources/repos/nordschleife_racer.md
   - ../../sources/sites/yassin_app_nordschleife.md
   - ../../sources/papers/racing_drift_rl_open_source_landscape.md
@@ -38,7 +40,7 @@ summary: "yassinsolim/nordschleife-racer：TypeScript 纽北 arcade-sim 引擎�
 2. **漂移作为一等公民**：速度相关漂移模型 + `DriftSmoke` 特效，与 RL 漂移研究可读性互补。
 3. **工程化测试**：Playwright 回归验证线上物理行为。
 
-## 核心结构/机制
+## 核心原理
 
 | 能力 | 实现 |
 |------|------|
@@ -95,6 +97,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [一手资料核对](../../sources/notes/inbound-health-200-r179-nordschleife-racer.md)。发布的是游戏引擎，宿主站与第三方车辆网格不是仓库交付；个人离线可用路径也与在线评分服务区分。 浏览器车辆模型和回归测试不等价于真实车辆控制验证或经认证动力学模型。
+
 - [sources/repos/nordschleife_racer.md](../../sources/repos/nordschleife_racer.md)
 - [sources/sites/yassin_app_nordschleife.md](../../sources/sites/yassin_app_nordschleife.md)
 
@@ -102,3 +106,8 @@ sequenceDiagram
 
 - [yassin.app 在线游玩](https://yassin.app)
 - 仓内 `Racing/Vehicle/RaceVehicle.ts` — 物理核心
+
+
+## 工程实践
+
+以[一手资料核对](../../sources/notes/inbound-health-200-r179-nordschleife-racer.md)为基准，先核对实验或接口配置，再比较结果。浏览器车辆模型和回归测试不等价于真实车辆控制验证或经认证动力学模型。

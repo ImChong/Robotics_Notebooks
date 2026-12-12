@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, grasp, vision-language-grasp, cross-hand, hust, keenon, bigai, pku, bytedance]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.04096"
 related:
   - ../tasks/manipulation.md
@@ -12,10 +12,12 @@ related:
   - ./paper-vtap-gripper.md
   - ../overview/open-source-reproducibility-9-papers-technology-map.md
 sources:
+  - ../../sources/papers/inbound-next200-087-paper-adarobovlg.md
   - ../../sources/papers/adarobovlg_arxiv_2609_04096.md
   - ../../sources/sites/adarobovlg.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_open_source_2026-09-04.md
 summary: "AdaRoboVLG（arXiv:2609.04096，HUST/KEENON/BIGAI/PKU）：物理抓取生成与任务语义解耦；基策略用运动学映射 + force-closure 做跨手型候选，基础模型先验按需组合；代码待发布。"
+original: ../../sources/papers/inbound-next200-087-paper-adarobovlg.md
 ---
 
 # AdaRoboVLG：可组合先验的自适应视觉语言抓取
@@ -41,7 +43,7 @@ summary: "AdaRoboVLG（arXiv:2609.04096，HUST/KEENON/BIGAI/PKU）：物理抓�
 - 换手型时优先保住物理可行，而不是重训整条 VLA。
 - 先验按任务组合，避免「一个新能力 = 一个新策略」。
 
-## 方法
+## 核心原理
 
 | 项 | 内容 |
 |----|------|
@@ -102,6 +104,12 @@ flowchart LR
 | [AnyGrasp](./anygrasp.md) | 检测式稠密抓取 SDK；本文强调语言条件 + 跨手型 |
 | [VTAP Gripper](./paper-vtap-gripper.md) | VTAP 做视触觉硬件；本文做抓取策略分层 |
 
+## 一手资料复核
+
+表 I 在 DexGraspNet 2.0 的 DH3 Dense 条件为 90.3%，标准 AnyDexGrasp 为 91.2%；Loose 则是 88.6% 对 78.2%，说明不是所有拥挤度都领先。表 II 的部位与抓型准确率是另外的任务。
+
+几何抓取基准、开放指令语义与真实末端部署不可混成同一成功率。
+
 ## 关联页面
 
 - [Manipulation](../tasks/manipulation.md)
@@ -111,6 +119,8 @@ flowchart LR
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/papers/inbound-next200-087-paper-adarobovlg.md)
 - [adarobovlg_arxiv_2609_04096](../../sources/papers/adarobovlg_arxiv_2609_04096.md)
 - [AdaRoboVLG 项目页](../../sources/sites/adarobovlg.md)
 - [具身智能小站 2026-09-04 九篇盘点](../../sources/blogs/wechat_embodied_station_9_papers_open_source_2026-09-04.md)

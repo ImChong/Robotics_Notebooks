@@ -1,4 +1,5 @@
 ---
+original: ../../sources/papers/inbound-health-200-r191-paper-compression-is-routing.md
 type: entity
 tags:
   - paper
@@ -9,7 +10,7 @@ tags:
   - continual-learning
   - routing
 status: complete
-updated: 2026-09-28
+updated: 2026-12-12
 arxiv: "2512.16963"
 related:
   - ../methods/vla.md
@@ -19,6 +20,7 @@ related:
   - ../concepts/retrieval-augmented-generation.md
   - ../comparisons/robot-foundation-model-company-paths-2026.md
 sources:
+  - ../../sources/papers/inbound-health-200-r191-paper-compression-is-routing.md
   - ../../sources/papers/compression_is_routing_arxiv_2512_16963.md
   - ../../sources/sites/sciencestack-2512-16963.md
 summary: "Compression is Routing（arXiv:2512.16963，Zhongpan Tang）：87M Transformer AE 64× 序列压缩；重建准确率 99.47% / 47.76% / 0.57% 三级阶梯作无门控 MoE 路由与增量专家信号；技术报告未发布代码。"
@@ -177,6 +179,8 @@ flowchart LR
 - arXiv PDF：<https://arxiv.org/pdf/2512.16963.pdf>
 
 ## 参考来源
+
+- [一手资料核对](../../sources/papers/inbound-health-200-r191-paper-compression-is-routing.md)。作者把文本自编码严格拆为编码与解码，中间用潜变量传输；表 1 代码域 99.47% 的指标是原词元重建准确率，不是生成推理准确率。 实验自身承认工作是基础结构验证；域外载入后失真，不等于已建立通用无损长上下文路由。
 
 - [Compression is Routing 论文归档（arXiv:2512.16963）](../../sources/papers/compression_is_routing_arxiv_2512_16963.md)
 - [ScienceStack 索引页归档](../../sources/sites/sciencestack-2512-16963.md)

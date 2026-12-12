@@ -10,7 +10,7 @@ tags:
   - mpc
   - icra
 status: complete
-updated: 2026-09-25
+updated: 2026-12-12
 arxiv: "2609.28393"
 venue: "ICRA 2027 submission"
 related:
@@ -19,7 +19,9 @@ related:
   - ../tasks/manipulation.md
   - ../concepts/latent-imagination.md
   - ./paper-ctrl-world.md
+original: ../../sources/papers/ranked-health-20261212-173.md
 sources:
+  - ../../sources/papers/ranked-health-20261212-173.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-09-21_25.md
   - ../../sources/papers/pointcast_arxiv_2609_28393.md
   - ../../sources/sites/pointcast-wm-github-io.md
@@ -134,6 +136,18 @@ sequenceDiagram
 | 材质 | rigid / deformable / articulated 统一 | 刚体操作场景为主 |
 | 下游 | **冻结 MPC** | VLA policy-in-the-loop |
 
+## 工程实践
+
+固定初始点集、输入动作和预测时域，再比较采样步数、点级对应和跨时序误差。
+
+## 局限与风险
+
+点位置误差不能直接当闭环操作性能；刚体和可变形物体收益不是同一单调趋势。
+
+### 原文实证边界
+
+表 I 刚体项误差 24.40 mm，高于 ParticleFormer 的 20.88 mm；绳索为 14.67 mm，带驱动关节的柜体为 6.84 mm。表 II 的 3 秒实景位移误差是另一协议。
+
 ## 关联页面
 
 - [Generative World Models](../methods/generative-world-models.md)
@@ -141,6 +155,8 @@ sequenceDiagram
 - [Manipulation](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [固定版本论文原文及核对](../../sources/papers/ranked-health-20261212-173.md)
 
 - [`pointcast_arxiv_2609_28393.md`](../../sources/papers/pointcast_arxiv_2609_28393.md)
 - [`pointcast-wm-github-io.md`](../../sources/sites/pointcast-wm-github-io.md)

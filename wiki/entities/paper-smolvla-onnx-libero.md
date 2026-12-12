@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, smolvla, libero, deployment, onnx, lerobot]
 status: complete
-updated: 2026-09-16
+updated: 2026-12-12
 arxiv: "2609.14146"
 code: https://github.com/rafiqul713/smolvla-libero-onnx
 related:
@@ -12,7 +12,9 @@ related:
   - ./paper-minerva-libero.md
   - ./libero-benchmark.md
   - ../entities/lerobot.md
+original: ../../sources/papers/health-next200-127-smolvla-onnx-libero.md
 sources:
+  - ../../sources/papers/health-next200-127-smolvla-onnx-libero.md
   - ../../sources/papers/smolvla_onnx_libero_arxiv_2609_14146.md
   - ../../sources/repos/smolvla-libero-onnx.md
 summary: "SmolVLA ONNX LIBERO 审计（arXiv:2609.14146）：RTX 2060 上 PyTorch 70/88% Spatial/Object vs ONNX width-16 41/89%；图审计揭示 FP16/INT8 同为 FP32 图；width-24 可恢复 Spatial；MIT 脚本已开源。"
@@ -147,5 +149,17 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-127-smolvla-onnx-libero.md)
+
 - [论文摘录](../../sources/papers/smolvla_onnx_libero_arxiv_2609_14146.md)
 - [smolvla-libero-onnx 仓库归档](../../sources/repos/smolvla-libero-onnx.md)
+
+## 工程实践
+
+做部署对比要固定 checkpoint、语言输入宽度、采样预算和重置规则，同时量尾延迟。
+
+## 原文核对：评测口径
+
+表 I 区分主评测和成对 rollout 的回合计数，表 II PyTorch+AMP 结果是 Spatial 70%、Object 88%；导出图的实际精度另做审计。
+
+请求 FP16 或 INT8 只是旗标，不能据此认定图和执行器的实际精度。

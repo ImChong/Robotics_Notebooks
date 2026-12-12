@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, offline-rl, iclr2026, mit, flow-matching, ogbench, rl, jax]
 status: complete
-updated: 2026-09-30
+updated: 2026-12-12
 venue: "ICLR 2026"
 openreview: YvFsyRReeN
 code: https://github.com/MIT-REALM/reform
@@ -14,10 +14,12 @@ related:
   - ../formalizations/probability-flow.md
   - ../concepts/behavioral-cloning-mysteries.md
 sources:
+  - ../../sources/papers/next200-health-20261212-044-reform.md
   - ../../sources/papers/reform_iclr_2026.md
   - ../../sources/sites/reform-mit-realm-github-io.md
   - ../../sources/repos/reform_mit_realm.md
 summary: "ReFORM（ICLR 2026）：BC flow（有界超球源）刻画 support，reflected flow 在 support 内操纵噪声最大化 Q；无需行为策略距离正则；OGBench 40 任务固定超参 profile 占优；MIT-REALM/reform 已开源。"
+original: ../../sources/papers/next200-health-20261212-044-reform.md
 ---
 
 # ReFORM：Support 约束的 Reflected Flow Offline RL
@@ -142,6 +144,8 @@ sequenceDiagram
 
 ## 实验与评测
 
+**协议核对（§5.1）：** 三个种子，每个收敛策略从 32 个初始条件评估；归一化回报基于每个任务中全部参评算法的最小最大值，不是绝对成功率。支撑包含关系针对拟合的行为克隆策略；它仍可能继承 BC 自身的分布外动作误差。
+
 - **任务：** 四类环境 × 多 task id × clean/noisy → **40 任务**（项目页 Tasks）。
 - **指标：** 跨算法 min–max **归一化回报**；**performance profile**（达到 ≥τ 的概率）与 **IQM** 柱状图。
 - **主结论（项目页）：** clean 集 profile **整体高于** hand-tuned flow 基线；noisy 集 **绝大多数 τ** 仍占优，**τ≈0.9** 附近与 **FQL(S)** 在误差带内接近。
@@ -172,6 +176,8 @@ sequenceDiagram
 - [Sergey Levine：表达力更强的连续动作策略](../overview/sergey-levine-diffusion-expressive-policies.md)
 
 ## 参考来源
+
+- [一手资料核对归档](../../sources/papers/next200-health-20261212-044-reform.md)
 
 - [reform_iclr_2026.md](../../sources/papers/reform_iclr_2026.md) — 论文摘录与 BibTeX
 - [reform-mit-realm-github-io.md](../../sources/sites/reform-mit-realm-github-io.md) — 项目页与开源核查

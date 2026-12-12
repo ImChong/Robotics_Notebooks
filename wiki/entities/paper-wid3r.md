@@ -16,7 +16,10 @@ related:
   - ../concepts/state-estimation.md
   - ../overview/hub-state-estimation.md
   - ../overview/navigation-slam-autonomy-stack.md
+original:
+  - ../../sources/papers/health_20261212_rank_137_2602_05321.md
 sources:
+  - ../../sources/papers/health_20261212_rank_137_2602_05321.md
   - ../../sources/papers/wid3r_arxiv_2602_05321.md
   - ../../sources/sites/wid3r-site.md
   - ../../sources/repos/jdk9405_wid3r.md
@@ -208,7 +211,10 @@ sequenceDiagram
 - [Navigation SLAM Autonomy Stack](../overview/navigation-slam-autonomy-stack.md) — 导航栈中的视觉几何选型
 - [VGGT 几何状态综述](../overview/vggt-geometric-state-survey.md) — S1 多样输入 strengthening 地图
 
+
 ## 参考来源
+
+- [版本固定的原文核对](../../sources/papers/health_20261212_rank_137_2602_05321.md)：§4 Tables 2–4 是姿态和定位，Table 5 则是点图，此外另行测试 360 单目深度；不能把 AUC 当作点云绝对误差。§5 的局限与 §4 的消融合读：无需去畸变不等于无需正确的相机模型或标定参数。
 
 - [Wid3R 论文摘录](../../sources/papers/wid3r_arxiv_2602_05321.md)
 - [Wid3R 项目页归档](../../sources/sites/wid3r-site.md)

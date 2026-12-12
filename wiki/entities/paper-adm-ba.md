@@ -1,4 +1,5 @@
 ---
+original: ../../sources/papers/inbound-health-200-r180-paper-adm-ba.md
 type: entity
 tags:
   - paper
@@ -8,7 +9,7 @@ tags:
   - robot-perception
   - edinburgh
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.01089"
 code: https://github.com/YiranZhou-Robotics/ADM-BA
 related:
@@ -18,6 +19,7 @@ related:
   - ../overview/contact-rich-manipulation-7-papers-technology-map.md
   - ./paper-pointdit.md
 sources:
+  - ../../sources/papers/inbound-health-200-r180-paper-adm-ba.md
   - ../../sources/papers/adm_ba_arxiv_2609_01089.md
   - ../../sources/blogs/wechat_embodied_station_7_papers_contact_manipulation_2026-09-02.md
   - ../../sources/repos/yiranzhou-robotics-adm-ba.md
@@ -135,6 +137,18 @@ sequenceDiagram
 
 ## 参考来源
 
+- [一手资料核对](../../sources/papers/inbound-health-200-r180-paper-adm-ba.md)。表 III 的 Scene 4 中，该法宽度误差 0.0025 m，但长度误差 0.0485 m，高于 3D Occ. 的 0.0433 m；不能把某个维度的领先写成全面最优。 表中星号表示注册视觉上失败而尺寸估计含混；对象边缘的错位和重影需结合图示另看。
+
 - [adm_ba_arxiv_2609_01089](../../sources/papers/adm_ba_arxiv_2609_01089.md)
 - [具身智能小站 2026-09-02 七篇盘点](../../sources/blogs/wechat_embodied_station_7_papers_contact_manipulation_2026-09-02.md)
 - [yiranzhou-robotics-adm-ba](../../sources/repos/yiranzhou-robotics-adm-ba.md)
+
+
+## 核心原理
+
+表 III 的 Scene 4 中，该法宽度误差 0.0025 m，但长度误差 0.0485 m，高于 3D Occ. 的 0.0433 m；不能把某个维度的领先写成全面最优。
+
+
+## 工程实践
+
+以[一手资料核对](../../sources/papers/inbound-health-200-r180-paper-adm-ba.md)为基准，先核对实验或接口配置，再比较结果。表中星号表示注册视觉上失败而尺寸估计含混；对象边缘的错位和重影需结合图示另看。

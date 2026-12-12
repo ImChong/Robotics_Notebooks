@@ -1,4 +1,5 @@
 ---
+original: ../../sources/notes/inbound-health-200-r169-ezrajay2333-openfoam-simulation.md
 type: entity
 project_id: ezrajay2333-openfoam-simulation
 code: "https://github.com/EzraJay2333/openfoam-simulation"
@@ -8,9 +9,10 @@ tags:
   - caa-cfd
   - cfd
 status: complete
-updated: 2026-10-07
+updated: 2026-12-12
 summary: "OpenFOAM Simulation（EzraJay2333/openfoam-simulation）是文章总结为 13 步从规划、建模、运行、验证到文档的流程，强调流道拓扑/形状优化的证据链"
 sources:
+  - ../../sources/notes/inbound-health-200-r169-ezrajay2333-openfoam-simulation.md
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/ezrajay2333-openfoam-simulation.md
 ---
@@ -99,6 +101,8 @@ sequenceDiagram
 图依据：EzraJay2333/openfoam-simulation@486e266，读过 `README.md`、`SKILL.md`（执行契约、Step 1/8/9/10/12）、`scripts/doctor.py`、`detect_environment.sh`（部分）、`validate_case.sh`（头部）、`create_run_manifest.py`、`parse_of_log.py`、`scaffold_learning_record.py`（参数部分）、`templates/internal-flow-pressure-loss/case-skeleton/run-baseline.sh`、`templates/_common-case/run-baseline.sh`、`scripts/model-viewer/server.py` 与 `pick_face.py`（路由与签名）。代理侧步骤来自 `SKILL.md` 的文字规程，由 LLM 代理执行，并非程序内硬编码调用链。
 
 ## 参考来源
+
+- [一手资料核对](../../sources/notes/inbound-health-200-r169-ezrajay2333-openfoam-simulation.md)。README 把输入校核、划网格、冒烟和完整求解分成不同阶段；识别 OpenFOAM 分发版后才选求解器。 预装模板或残差下降不等于求解结果真实，仍需看守恒、网格质量及物理合理性。
 
 - [公众号文章原始资料归档](../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - [GitHub 仓库资料归档](../../sources/repos/ezrajay2333-openfoam-simulation.md)

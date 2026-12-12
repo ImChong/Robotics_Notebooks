@@ -1,8 +1,9 @@
 ---
+original: ../../sources/notes/inbound-health-200-r155-g1-video-dance-gvhmr-gmr-beyondmimic-multi-motion.md
 type: query
 tags: [humanoid, unitree-g1, motion-retargeting, whole-body-tracking, beyondmimic, gvhmr, gmr, mjlab, practice]
 status: complete
-updated: 2026-11-06
+updated: 2026-12-12
 summary: "把视频里的舞蹈搬到 Unitree G1 的实操流水线：GVHMR 从视频恢复全局人体运动 → GMR 重定向 → CSV → NPZ → mjlab 上的 BeyondMimic 风格追踪训练，多动作按权重分配环境；含对一篇教程的一手核对（GVHMR 的 -s、GMR 的 pkl、BeyondMimic 官方库已退役）。"
 related:
   - ../entities/gvhmr.md
@@ -14,6 +15,7 @@ related:
   - ../entities/isaac-lab.md
   - ../concepts/motion-retargeting.md
 sources:
+  - ../../sources/notes/inbound-health-200-r155-g1-video-dance-gvhmr-gmr-beyondmimic-multi-motion.md
   - ../../sources/blogs/wechat_shenlan_g1_beyondmimic_31_dances_2026-11-06.md
   - ../../sources/papers/bfm_awesome_beyondmimic_arxiv_2508_08241.md
 ---
@@ -67,6 +69,9 @@ flowchart LR
 | 「基于 Isaac Lab / 在 Isaac Sim 做 FK 并上传 WandB Registry」 | 这是 whole_body_tracking 的 `csv_to_npz.py`（Isaac Lab）；文中实际用的 unitree_rl_mjlab 版用 MuJoCo 时间步长、没有 wandb / registry 字样（文章把两套工具链混在一起，推测） |
 | G1 有 23 或 29 个可控关节 | 成立：GMR 的 `unitree_g1` 为 29 DoF；unitree_rl_mjlab 另有 `Unitree-G1-23Dof-Tracking-No-State-Estimation` |
 
+## 一句话定义
+视频 → GVHMR → GMR → CSV → NPZ → 追踪训练：每一步的格式都不通用，`-s` 是静态相机、GMR 写的是 pickle、官方 BeyondMimic 库已退役，多动作训练是自己扩展的。
+
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
@@ -79,6 +84,10 @@ flowchart LR
 | PPO | Proximal Policy Optimization | 追踪策略的训练算法 |
 | WBT | Whole-Body Tracking | 全身动作追踪（BeyondMimic 的任务名） |
 
+## 为什么重要
+
+约 23 小时是作者的 RTX 5080 单次训练环境记录；没有固定对照、逐动作独立真机分母，不宜宣传为通用策略成功率。
+
 ## 落地时的取舍与风险
 
 - **视频质量决定上限：** 遮挡、多人、半身入镜会让腿部轨迹残缺，后面无法补救（作者表述）。
@@ -87,6 +96,8 @@ flowchart LR
 - **没有真机证据：** 文章只给仿真回放；上真机前仍需按 [Sim2Real 检查清单](./sim2real-checklist.md) 检查。
 
 ## 参考来源
+
+- [一手资料核对](../../sources/notes/inbound-health-200-r155-g1-video-dance-gvhmr-gmr-beyondmimic-multi-motion.md)。作者从 GVHMR 的人体轨迹，经 GMR 转机器人再转换为训练所需动作；31 个参考动作中困难动作权重为 2，普通动作权重为 1。 约 23 小时是作者的 RTX 5080 单次训练环境记录；没有固定对照、逐动作独立真机分母，不宜宣传为通用策略成功率。
 
 - [深蓝学院教程（微信归档，含一手核对）](../../sources/blogs/wechat_shenlan_g1_beyondmimic_31_dances_2026-11-06.md)
 - [BeyondMimic 论文来源归档（arXiv:2508.08241）](../../sources/papers/bfm_awesome_beyondmimic_arxiv_2508_08241.md)
@@ -103,6 +114,21 @@ flowchart LR
 - [Motion Retargeting](../concepts/motion-retargeting.md)
 - [Sim2Real 检查清单](./sim2real-checklist.md)
 
-## 一句话记忆
+## 核心原理
 
-视频 → GVHMR → GMR → CSV → NPZ → 追踪训练：每一步的格式都不通用，`-s` 是静态相机、GMR 写的是 pickle、官方 BeyondMimic 库已退役，多动作训练是自己扩展的。
+作者从 GVHMR 的人体轨迹，经 GMR 转机器人再转换为训练所需动作；31 个参考动作中困难动作权重为 2，普通动作权重为 1。
+
+
+## 工程实践
+
+以[一手资料核对](../../sources/notes/inbound-health-200-r155-g1-video-dance-gvhmr-gmr-beyondmimic-multi-motion.md)为基准，先核对实验或接口配置，再比较结果。约 23 小时是作者的 RTX 5080 单次训练环境记录；没有固定对照、逐动作独立真机分母，不宜宣传为通用策略成功率。
+
+
+## 局限与风险
+
+约 23 小时是作者的 RTX 5080 单次训练环境记录；没有固定对照、逐动作独立真机分母，不宜宣传为通用策略成功率。
+
+
+## 推荐继续阅读
+
+- [一手资料核对](../../sources/notes/inbound-health-200-r155-g1-video-dance-gvhmr-gmr-beyondmimic-multi-motion.md)，按核对范围定位原文条目。

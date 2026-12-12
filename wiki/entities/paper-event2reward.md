@@ -6,7 +6,7 @@ tags:
   - policy-learning
   - vla
 status: complete
-updated: 2026-10-30
+updated: 2026-12-12
 arxiv: "2610.39212"
 project: https://niejunnan25.github.io/Event2Reward/
 code: https://github.com/niejunnan25/Event2Reward
@@ -15,7 +15,10 @@ related:
   - ../methods/vla.md
   - ../methods/imitation-learning.md
   - ../overview/embodied-station-2026-10-30-28-papers-technology-map.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-208.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-208.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
   - ../../sources/papers/event2reward_arxiv_2610_39212.md
   - ../../sources/repos/event2reward.md
@@ -91,6 +94,20 @@ sequenceDiagram
 2. 核心机制：机器人探索时会停滞甚至倒退，把示范时间当作进度容易奖励错误动作。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+验收进度模型时同时报告次序判断和动态范围，再与固定交互预算的下游策略成功率分开。
+
+## 局限与风险
+
+关系满足率在 46 条未恢复回退轨迹上评估，不是完整任务成功率。
+
+### 原文核对：证据与适用边界
+
+表 1 联合监督的关系满足率为 54.47%、预测范围为 0.5097；只用关系时分别是 58.86%、0.0021，较高的关系指标可伴随预测近似常数。
+
+关系满足率在 46 条未恢复回退轨迹上评估，不是完整任务成功率。
+
 ## 关联页面
 
 - [reinforcement-learning](../methods/reinforcement-learning.md)
@@ -99,6 +116,8 @@ sequenceDiagram
 - [embodied-station-2026-10-30-28-papers-technology-map](../overview/embodied-station-2026-10-30-28-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-208.md)
 
 - [event2reward_arxiv_2610_39212.md](../../sources/papers/event2reward_arxiv_2610_39212.md)
 - [wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md](../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md)

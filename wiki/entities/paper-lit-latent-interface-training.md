@@ -10,7 +10,7 @@ tags:
   - scut
   - ntu
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.12641"
 code: https://github.com/MAGICLAB-NUS/LIT
 related:
@@ -19,7 +19,9 @@ related:
   - ./paper-dynin-robotics.md
   - ./paper-datafarm.md
   - ../overview/vla-tamp-planning-11-papers-technology-map.md
+original: ../../sources/papers/health-next200-108-lit-latent-interface-training.md
 sources:
+  - ../../sources/papers/health-next200-108-lit-latent-interface-training.md
   - ../../sources/papers/lit-latent-interface-training_arxiv_2609_12641.md
   - ../../sources/repos/lit-latent-interface-training.md
   - ../../sources/sites/lit-magiclab-nus.md
@@ -143,6 +145,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-108-lit-latent-interface-training.md)
+
 - [lit-latent-interface-training_arxiv_2609_12641.md](../../sources/papers/lit-latent-interface-training_arxiv_2609_12641.md)
 - [lit-latent-interface-training.md](../../sources/repos/lit-latent-interface-training.md)
 - [lit-magiclab-nus.md](../../sources/sites/lit-magiclab-nus.md)
@@ -154,3 +158,17 @@ sequenceDiagram
 - [项目页](https://magiclab-nus.github.io/LIT/)
 - [MolmoAct2-LIT 权重](https://huggingface.co/shailes-h/Molmoact2-LIT)
 - [YAM 双臂数据集](https://huggingface.co/datasets/shailes-h/yam_bimanual_manipulation)
+
+## 工程实践
+
+同时报告原 LIBERO 和 Plus 的 per-perturbation 分数，防止整体汇总遮挡局部退步。
+
+## 局限与风险
+
+图像扰动评测并不等于真实部署或任意视觉变化。
+
+## 原文核对：评测口径
+
+表 II 的 LIBERO-Plus 七类扰动汇总中，MolmoAct2 从 63.62% 到 71.92%，π0.5 从 68.97% 到 79.67%；是成对后训练消融。
+
+图像扰动评测并不等于真实部署或任意视觉变化。

@@ -1,8 +1,9 @@
 ---
+original: ../../sources/notes/inbound-health-200-r156-humanoid-joint-motor-topology-selection.md
 type: query
 tags: [humanoid, hardware, actuator, frameless-motor, coreless-motor, axial-flux, joint-module, selection]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
 summary: "人形关节电机没有通吃拓扑：无框力矩支撑量产大关节，空心杯占灵巧手末端，轴向磁通适合扁薄/直驱探索；选型先算转矩/响应/热三笔账，再按关节分级匹配减速链。"
 related:
   - ../concepts/joint-module-self-development-workflow.md
@@ -17,6 +18,7 @@ related:
   - ../entities/pcb-motor.md
   - ../../roadmap/depth-torque-motor-design.md
 sources:
+  - ../../sources/notes/inbound-health-200-r156-humanoid-joint-motor-topology-selection.md
   - ../../sources/blogs/wechat_zanehub_joint_motor_topology_selection_2026-09-20.md
 ---
 
@@ -134,9 +136,16 @@ flowchart TD
 
 ## 参考来源
 
+- [一手资料核对](../../sources/notes/inbound-health-200-r156-humanoid-joint-motor-topology-selection.md)。作者先按关节算扭矩、带宽及持续温升，再选无框力矩、空心杯或轴向磁通；减速比变化同时影响轴端和关节端的账。 文中的产品锚点不等于同环境曲线；比较温升曲线需固定安装散热、母线及占空条件。
+
 - [Zane Hub：无框力矩、空心杯、轴向磁通选型（2026-09-20）](../../sources/blogs/wechat_zanehub_joint_motor_topology_selection_2026-09-20.md)
 
 ## 推荐继续阅读
 
 - [Kollmorgen TBM2G 无框力矩产品资料](https://www.kollmorgen.com/en-us/products/motors/tbm2g) — 海外机座/连续堵转参数口径示例
 - [Unitree G1 官方文档](https://www.unitree.com/g1) — 自研关节峰值扭矩与中空轴配置
+
+
+## 局限与风险
+
+文中的产品锚点不等于同环境曲线；比较温升曲线需固定安装散热、母线及占空条件。

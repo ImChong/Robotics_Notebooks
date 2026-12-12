@@ -12,6 +12,7 @@ summary: "Ansys AEDT MCP（LaplaceYoung/ansys-aedt-mcp）是通过 PyAEDT/MCP �
 sources:
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/laplaceyoung-ansys-aedt-mcp.md
+original: ../../sources/repos/laplaceyoung-ansys-aedt-mcp.md
 ---
 
 # Ansys AEDT MCP（LaplaceYoung/ansys-aedt-mcp）
@@ -43,6 +44,8 @@ Ansys AEDT MCP（LaplaceYoung/ansys-aedt-mcp）是通过 PyAEDT/MCP 自动化 An
 
 ## 工程实践
 
+**一手资料复核：** 环境探针与会话启动不同：aedt_environment 不启动 AEDT，aedt_start_session 才通过 PyAEDT 管理会话。应先核查能力表和实际许可，有环境报告不代表求解器完成作业。源码许可为 PolyForm Noncommercial 1.0.0，不是商用求解器授权。
+
 1. 从目标问题识别所需的 Skill、MCP、CLI 或软件接口，不把指导文件当成求解器。
 2. 依照仓库 README 检查安装前提、软件/许可证、输入文件和输出证据。
 3. 小规模运行并逐项核对几何、网格、边界、求解状态和物理量，再决定是否扩大任务。
@@ -53,7 +56,7 @@ Ansys AEDT MCP（LaplaceYoung/ansys-aedt-mcp）是通过 PyAEDT/MCP 自动化 An
 
 Ansys Electronics Desktop 与相应产品许可必须由用户提供；不同应用工具的适用边界要按仓库能力表核对。
 
-源码状态核验：该 GitHub 仓库于 2026-10-07 可公开访问。仓库 API 报告许可证为 NOASSERTION。 涉及商业软件时，安装包和有效许可证需由使用者自行提供。
+源码状态核验：该 GitHub 仓库于 2026-10-07 可公开访问。固定提交中的 LICENSE.md 声明 PolyForm Noncommercial 1.0.0；GitHub 的 NOASSERTION 并非无许可限制。 涉及商业软件时，安装包和有效许可证需由使用者自行提供。
 
 ## 源码运行时序图
 
@@ -96,6 +99,8 @@ sequenceDiagram
 图依据：ansys-aedt-mcp@65e7064，读过 `pyproject.toml`、`README.md`、`src/ansysmcp/__main__.py`、`server.py`（main、aedt_start_session、aedt_create_setup、aedt_analyze、aedt_get_solution_data 等工具包装）、`session.py`、`operations.py`（create_setup、analyze、get_solution_data）、`serialization.py`（头部）。
 
 ## 关联页面
+
+- [机器人软件集成](../methods/robot-software-integration.md)：用分层的依赖和接口状态界定失败点。
 
 - [CAE / CFD 代理工具项目总览](../overview/cae-cfd-agent-skills-landscape.md)
 - [Ansys MCP Server（PyAnsys）](./vorobjewsen30-max-ansys-mcp-server.md)

@@ -1,14 +1,16 @@
 ---
+original: ../../sources/notes/inbound-health-200-r171-flux-3-action.md
 type: entity
 tags: [framework, wam, manipulation, open-source, black-forest-labs, huggingface]
 status: complete
-updated: 2026-09-24
+updated: 2026-12-12
 related:
   - ../concepts/world-action-models.md
   - ./lerobot.md
   - ../methods/vla.md
   - ../tasks/manipulation.md
 sources:
+  - ../../sources/notes/inbound-health-200-r171-flux-3-action.md
   - ../../sources/repos/flux-action.md
   - ../../sources/repos/lerobot.md
 summary: "FLUX 3 Action：BFL 7B world action model 训练/推理/tooling 已开源；HF 公开 DROID/SO-101/base 权重；SO-101 LoRA 走 LeRobot。"
@@ -167,5 +169,12 @@ sequenceDiagram
 
 ## 参考来源
 
+- [一手资料核对](../../sources/notes/inbound-health-200-r171-flux-3-action.md)。BFL 仓把训练与 BF16/FP8r 推理实现放到独立文件；模型以图像、机器人状态和文本为条件，联合去噪后续画面与动作。 未来画面连贯并不验证控制闭环可靠；LeRobot 接入及 standalone 仓的输入动作契约需分别核对。
+
 - [`sources/repos/lerobot.md`](../../sources/repos/lerobot.md) — LeRobot 固定提交上的 `flux3` 策略与文档
 - [FLUX 3 Action 仓库归档](../../sources/repos/flux-action.md)
+
+
+## 局限与风险
+
+未来画面连贯并不验证控制闭环可靠；LeRobot 接入及 standalone 仓的输入动作契约需分别核对。

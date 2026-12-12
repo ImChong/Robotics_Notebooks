@@ -15,14 +15,15 @@ related:
 sources:
   - ../../sources/repos/quasi_direct_drive_actuator.md
   - ../../sources/personal/open_source_qdd_actuator_learning_curator.md
-summary: "JeongSeoJin 开源双摆线 QDD：大直径 pancake BLDC（36N42P）+ 10:1 双盘 180° 相位摆线 + moteus-c1；峰值约 8.8 N·m / 22 rad/s @24V；Onshape CAD，适合与 BHL 摆线关节对照学平衡与紧凑集成。"
+summary: "JeongSeoJin 公开设计的双摆线 QDD：大直径 pancake BLDC（36N42P）+ 10:1 双盘 180° 相位摆线 + moteus-c1；峰值约 8.8 N·m / 22 rad/s @24V；Onshape CAD，适合与 BHL 摆线关节对照学平衡与紧凑集成。"
+original: ../../sources/repos/quasi_direct_drive_actuator.md
 ---
 
 # Cycloidal Quasi-Direct Drive Actuator（Jeong 双摆线 QDD）
 
 ## 一句话定义
 
-**Cycloidal Quasi-Direct Drive Actuator**（[JeongSeoJin/quasi-direct-drive-actuator](https://github.com/JeongSeoJin/quasi-direct-drive-actuator)）是面向动态腿足的开源 **QDD** 执行器：大直径 pancake 无刷电机 + **10:1** 内嵌双摆线盘（**180°** 相位差）+ [moteus-c1](./moteus.md) FOC，强调扭矩密度、紧凑性与可反驱透明性。
+**Cycloidal Quasi-Direct Drive Actuator**（[JeongSeoJin/quasi-direct-drive-actuator](https://github.com/JeongSeoJin/quasi-direct-drive-actuator)）是面向动态腿足的公开设计 **QDD** 执行器：大直径 pancake 无刷电机 + **10:1** 内嵌双摆线盘（**180°** 相位差）+ [moteus-c1](./moteus.md) FOC，强调扭矩密度、紧凑性与可反驱透明性。
 
 ## 英文缩写速查
 
@@ -49,7 +50,7 @@ summary: "JeongSeoJin 开源双摆线 QDD：大直径 pancake BLDC（36N42P）+ 
 | 结构 | Onshape CAD；原型齿轮/轴/转子为 **CNC 铝**（目标仍指向可打印低成本版） |
 | 驱动 | **moteus-c1**（10–51 V，峰值相电流约 20 A） |
 | 性能 | 最大力矩约 **8.8 N·m**；最大速度约 **22 rad/s**；标称约 **12.6 rad/s @ 24 V** |
-| 开源 | **已开源**（CAD / 文档 / 资产）；GitHub API 未标 SPDX，使用前核验 |
+| 公开资料 | CAD 入口、文档和示例可公开查看；未见可核对的仓库再分发授权 |
 
 ## 核心原理
 
@@ -71,7 +72,7 @@ flowchart TB
 
 ## 源码运行时序图
 
-以下时序图依据仓库 `JeongSeoJin/quasi-direct-drive-actuator`（`main` 分支）中核对到的 ESP32 + DRV8302 + AS5600 SimpleFOC 控制固件源码绘制，核对路径：`README.md`、`esp-and-arduino-control/C-QDD_impedance_control.ino`、`esp-and-arduino-control/C-QDD_angle_control.ino`、`esp-and-arduino-control/C-QDD_open_loop_control.ino`（注：主原型硬件集成的商业 `moteus-c1` 控制器固件位于上游 mjbots 闭源/外部生态，本仓可运行控制代码为 `esp-and-arduino-control/` 下的三套 `.ino` 示例）。
+以下时序图依据仓库 `JeongSeoJin/quasi-direct-drive-actuator`（提交 `5ca10b6e624df3f6ceb780adf208844b6bc8bd64`）中核对到的 ESP32 + DRV8302 + AS5600 SimpleFOC 控制固件源码绘制，核对路径：`README.md`、`esp-and-arduino-control/C-QDD_impedance_control.ino`、`esp-and-arduino-control/C-QDD_angle_control.ino`、`esp-and-arduino-control/C-QDD_open_loop_control.ino`（注：主原型硬件集成的商业 `moteus-c1` 控制器固件由外部 mjbots 项目维护，本仓可运行控制代码为 `esp-and-arduino-control/` 下的三套 `.ino` 示例）。
 
 ```mermaid
 sequenceDiagram
@@ -104,6 +105,8 @@ sequenceDiagram
 
 ## 工程实践
 
+**一手资料复核：** 当前固定提交删除了旧仓内 STEP 文件，不能再把默认分支称为附带 STEP；CAD 入口以作者 Onshape 列表为准。作者原型测试由独立商业控制器执行，仓库 ESP/Arduino 样例是另一实现路径，二者的采样率、力矩估计和追踪表现不能通用。未见仓库授权文件，公开可阅读不等于可修改再分发。
+
 | 学习点 | 做法 |
 |--------|------|
 | 双盘平衡 | 对照 Onshape：两盘 180°、偏心输入与输出机构 |
@@ -119,6 +122,8 @@ sequenceDiagram
 - 个人原型，缺工业级寿命/热循环公开数据。
 
 ## 关联页面
+
+- [参数化 CAD 工作流](../methods/parametric-cad-workflow.md)：区分浏览装配、保有源参数与导出中性格式。
 
 - [Joint Actuator Parameter Identification（关节执行器参数辨识）](../methods/joint-actuator-parameter-identification.md) — 负载传感器力矩试验可与反射惯量、摩擦等关节表征一起核对。
 - [MIT 关节阻抗模式参数整定](../methods/mit-joint-impedance-mode-tuning.md) — 反驱关节的增益和前馈应按输出端响应整定，驱动协议与力矩估计误差另行确认。

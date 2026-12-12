@@ -19,6 +19,7 @@ sources:
   - ../../sources/sites/wangxiaoshawn-mistypilot.md
   - ../../sources/repos/wangxiaoshawn-mistypilot.md
 summary: "MistyPilot（arXiv:2608.15549，SUNY Buffalo）：多智能体 LLM 编排 Misty 物理交互与社交对话技能；五组件套件 + 12 人用户研究；WangXiaoShawn/MistyPilot 已开源。"
+original: ../../sources/papers/mistypilot_arxiv_2608_15549.md
 ---
 
 # MistyPilot：社交机器人的多智能体 LLM 技能编排
@@ -65,7 +66,7 @@ flowchart TB
   skills --> misty[Misty 真机执行]
 ```
 
-## 评测
+## 核心机制与评测
 
 - 五组件套件：路由、传感器—技能绑定、任务状态解析、结果复用、技能扩展。
 - 真机执行传感器绑定与技能调用；用户研究报告可用性与交互质量积极。
@@ -124,10 +125,16 @@ sequenceDiagram
 
 ## 关联页面
 
+- [manipulation](../tasks/manipulation.md)：可结合此入口区分任务、方法与实验边界。
+
 - [VLA](../methods/vla.md)
 - [CLAP / 跨本体 9 篇技术地图](../overview/clap-cross-embodiment-vla-wm-9-papers-technology-map.md)
 
 - [机器人智能体执行框架](../methods/robot-agent-harness.md)：对照规划、工具调用与反馈的系统边界。
+
+## 工程实践
+
+§7 明确传感器与技能绑定、用户标记会跨会话持久化；共享机器人尚未实现按用户隔离，作者把身份验证与记忆隔离列为后续工作。现场验收不仅要测技能调用，也应测试新用户进入时能否发现、清除或隔离前一用户的持久配置。
 
 ## 参考来源
 

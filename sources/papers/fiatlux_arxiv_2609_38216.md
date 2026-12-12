@@ -1,5 +1,11 @@
 # Fiatlux：人形攀梯换灯长时程基准
 
+- **核对范围：** [arXiv v1 PDF](https://arxiv.org/pdf/2609.38216v1)（10 页）完整 §§ I–VI、原文评分协议与表 II–V，以及局限和部署适配范围。
+- **通读：** 已完成
+
+**复核要点：** §V-B 说明成功门通过的遥操作轨迹只覆盖八个非攀爬子任务；四个攀爬子任务没有达到门槛的轨迹，灯泡装配也以状态机而非真实连接几何建模。零动作与 GR00T N1.7 的难度加权分相近，不可把得分解释为完成换灯。
+
+
 - **标题：** Fiatlux: A Long-Horizon Benchmark for Humanoid Ladder Climbing and Light-Bulb Replacement
 - **类型：** paper
 - **论文：** <https://arxiv.org/abs/2609.38216>（2026-09-27，v1）

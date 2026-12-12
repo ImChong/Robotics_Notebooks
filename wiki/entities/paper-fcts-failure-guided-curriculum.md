@@ -3,7 +3,7 @@ type: entity
 project_id: fcts-failure-guided-curriculum-tree-search
 tags: [paper, locomotion, parkour, curriculum, reinforcement-learning, cmu, fieldai]
 status: complete
-updated: 2026-11-01
+updated: 2026-12-12
 arxiv: "2610.22619"
 venue: "arXiv 2026"
 project: https://narayananpp.github.io/fcts/
@@ -13,7 +13,10 @@ related:
   - ./paper-better-curriculum.md
   - ./paper-deep-whole-body-parkour.md
   - ../overview/embodied-station-2026-11-01-56-papers-technology-map.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-213.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-213.md
   - ../../sources/papers/fcts_failure_guided_curriculum_tree_search_arxiv_2610_22619.md
   - ../../sources/sites/fcts-project.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
@@ -21,6 +24,8 @@ summary: "FCTS（arXiv:2610.22619）用局部跑酷失败条件化生成地形�
 ---
 
 # FCTS：失败引导的地形课程树搜索
+
+## 一句话定义
 
 **FCTS**（Failure-Guided Curriculum Tree Search；[arXiv:2610.22619](https://arxiv.org/abs/2610.22619)，[项目页](https://narayananpp.github.io/fcts/)）让策略的局部穿越失败决定下一轮训练的地形，并在固定预算内搜索多条课程演进路线，目标是改善四足机器人在工业与灾害现场复杂组合地形中的跑酷泛化。
 
@@ -96,8 +101,16 @@ flowchart TB
 
 ## 参考来源
 
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-213.md)
+
 - [FCTS 官方论文摘录](../../sources/papers/fcts_failure_guided_curriculum_tree_search_arxiv_2610_22619.md)
 - [FCTS 官方项目页核查](../../sources/sites/fcts-project.md)
+
+### 原文核对：证据与适用边界
+
+28.4% 起点来自重建施工场景路径性能，不是实地连续通过比例；图 5 单独记录 Spot 真机迁移。
+
+重建场景路线统计不能替代开放工地的作业验证。
 
 ## 关联页面
 

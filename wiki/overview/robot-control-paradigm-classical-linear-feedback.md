@@ -1,4 +1,5 @@
 ---
+original: ../../sources/notes/inbound-health-200-r153-robot-control-paradigm-classical-linear-feedback.md
 type: overview
 tags:
   - control
@@ -7,7 +8,7 @@ tags:
   - lqr
   - linear-control
 status: complete
-updated: 2026-07-18
+updated: 2026-12-12
 summary: "经典线性反馈是机器人伺服底层：PID/LQR/极点配置面向弱耦合线性系统，无需完整动力学模型。"
 related:
   - ../comparisons/robot-control-eight-paradigms-taxonomy.md
@@ -15,9 +16,9 @@ related:
   - ../methods/lqr-ilqr.md
   - ../methods/pole-placement-control.md
 sources:
+  - ../../sources/notes/inbound-health-200-r153-robot-control-paradigm-classical-linear-feedback.md
   - ../../sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
 ---
-
 
 # 经典线性反馈控制（体系①）
 
@@ -80,9 +81,10 @@ flowchart LR
 
 ## 参考来源
 
+- [一手资料核对](../../sources/notes/inbound-health-200-r153-robot-control-paradigm-classical-linear-feedback.md)。原文区分 PID 的误差反馈、LQR 的状态反馈和极点配置；部分状态不可测时举出龙伯格观测器，而不是默认状态已知。 图示和举例不能替代离散采样、输入饱和或耦合下的闭环验证；连续极点与离散稳定域不可混用。
+
 - [wechat_shenlan_robot_control_eight_paradigms.md](../../sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md) — 深蓝具身智能《机器人控制算法八大体系详解：从 PID 到强化学习》（<https://mp.weixin.qq.com/s/Kp12BMBiC7YiIiDPi_P8-g>）
 
 ## 推荐继续阅读
 
 - 深蓝具身智能原文：<https://mp.weixin.qq.com/s/Kp12BMBiC7YiIiDPi_P8-g>
-

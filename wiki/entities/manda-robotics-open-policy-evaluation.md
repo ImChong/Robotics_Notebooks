@@ -1,8 +1,9 @@
 ---
+original: ../../sources/notes/inbound-health-200-r177-manda-robotics-open-policy-evaluation.md
 type: entity
 tags: [evaluation, benchmark, vla, robolab, open-source, manipulation, droid, manda-robotics, third-party-audit]
 status: complete
-updated: 2026-09-19
+updated: 2026-12-12
 related:
   - ./robolab.md
   - ./robodojo.md
@@ -14,6 +15,7 @@ related:
   - ../concepts/sim-vs-real-eval-gap.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
 sources:
+  - ../../sources/notes/inbound-health-200-r177-manda-robotics-open-policy-evaluation.md
   - ../../sources/blogs/mandarobotics_state_of_robot_policies_2026-09-17.md
   - ../../sources/sites/manda-robotics-state-of-policies.md
   - ../../sources/sites/manda-robotics.md
@@ -175,6 +177,8 @@ flowchart LR
 - [AI 模型与智能体基准评测](../methods/ai-benchmark-evaluation.md)：对照数据、评测协议与指标。
 
 ## 参考来源
+
+- [一手资料核对](../../sources/notes/inbound-health-200-r177-manda-robotics-open-policy-evaluation.md)。6,000 回合来自 RoboLab-120 仿真中五种 DROID 配置；1,150 段人工复核用于读失败原因，任务成功率和允许部分进度的 Score 分开。 评测集中于同一机体、稳定仿真场景及零样本接口；对照视频加速且不计在线推理，不能用于控制端到端延迟。
 
 - [`mandarobotics_state_of_robot_policies_2026-09-17.md`](../../sources/blogs/mandarobotics_state_of_robot_policies_2026-09-17.md)
 - [`manda-robotics-state-of-policies.md`](../../sources/sites/manda-robotics-state-of-policies.md)

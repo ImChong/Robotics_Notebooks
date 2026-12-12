@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, collaborative-intelligence, multi-robot, decentralized, foundation-model, whole-body, memory, world-model, closed-source, zeno-ai]
 status: complete
-updated: 2026-11-30
+updated: 2026-12-12
 venue: "Zeno AI Research Report 2026-09"
 related:
   - ../methods/imitation-learning.md
@@ -11,7 +11,9 @@ related:
   - ./paper-sai-sequential-asymmetric-imitation.md
   - ./paper-trace-causal-memory.md
   - ../methods/generative-world-models.md
+original: ../../sources/papers/health-next200-142-zeno-1-collaborative-intelligence.md
 sources:
+  - ../../sources/papers/health-next200-142-zeno-1-collaborative-intelligence.md
   - ../../sources/sites/zeno-1-collaborative-intelligence.md
 summary: "Zeno-1（Zeno AI 2026-09）：3B 去中心化协作物理智能基础模型；四阶段训练（视频预训练→40h 单体 SFT→4h CPI→靶向纠错）；>10 min / 8 子任务；WM 失败预测 AUC 0.94@0.5s；权重待发布。"
 ---
@@ -123,6 +125,8 @@ flowchart TB
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-142-zeno-1-collaborative-intelligence.md)
+
 - [Zeno-1 研究页归档](../../sources/sites/zeno-1-collaborative-intelligence.md)
 
 ## 推荐继续阅读
@@ -130,3 +134,13 @@ flowchart TB
 - [Zeno-1 研究页](https://www.zenobot.ai/research/zeno-1-collaborative-intelligence)
 - [SAI（arXiv:2606.16490）](https://arxiv.org/abs/2606.16490)
 - [TRACE（arXiv:2606.14551）](https://arxiv.org/abs/2606.14551)
+
+## 工程实践
+
+多人或多机协作测试应区分共享负载几何、伙伴时延、恢复条件与完成时长。
+
+## 原文核对：评测口径
+
+图 1 比较闭环伙伴交互与相当规模同步数据；图 2 明确隔离伙伴时序变化，说明独立部署不等于协作两个机器人之间没有通过环境交换可见反馈。
+
+这是公司研究文章与演示，不等同独立复现；未取得可重新训练的权重与完整测试协议。

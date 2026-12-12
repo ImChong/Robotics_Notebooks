@@ -1,4 +1,5 @@
 ---
+original: ../../sources/papers/inbound-health-200-r200-paper-dna.md
 type: entity
 project_id: dna
 tags:
@@ -6,7 +7,7 @@ tags:
   - reward-model
   - policy-learning
 status: complete
-updated: 2026-11-06
+updated: 2026-12-12
 arxiv: "2611.03622"
 project: https://weirdlabuw.github.io/dna
 code: https://github.com/memmelma/dna
@@ -17,6 +18,7 @@ related:
   - ../concepts/simulation-evaluation-infrastructure.md
   - ../overview/embodied-station-2026-11-04-57-papers-technology-map.md
 sources:
+  - ../../sources/papers/inbound-health-200-r200-paper-dna.md
   - ../../sources/papers/dna_arxiv_2611_03622.md
   - ../../sources/repos/dna.md
   - ../../sources/sites/dna.md
@@ -102,6 +104,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [一手资料核对](../../sources/papers/inbound-health-200-r200-paper-dna.md)。表 I 在 Gemini 3.7 Flash 的 RBM-EVAL-OOD 消融中，判据、描述/评估解耦和证据定位全开得到 Kendall τa 0.626，全关 0.486。 这是奖励排序一致性，不是闭环成功率或任意帧之正确性；闭源接口开销和语义误判仍存在。
+
 - [dna_arxiv_2611_03622.md](../../sources/papers/dna_arxiv_2611_03622.md)
 - [wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md](../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md)
 - [arXiv:2611.03622](https://arxiv.org/abs/2611.03622)
@@ -111,3 +115,13 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2611.03622)
 - [项目页](https://weirdlabuw.github.io/dna)
 - [https://github.com/memmelma/dna](https://github.com/memmelma/dna)
+
+
+## 工程实践
+
+以[一手资料核对](../../sources/papers/inbound-health-200-r200-paper-dna.md)为基准，先核对实验或接口配置，再比较结果。这是奖励排序一致性，不是闭环成功率或任意帧之正确性；闭源接口开销和语义误判仍存在。
+
+
+## 局限与风险
+
+这是奖励排序一致性，不是闭环成功率或任意帧之正确性；闭源接口开销和语义误判仍存在。

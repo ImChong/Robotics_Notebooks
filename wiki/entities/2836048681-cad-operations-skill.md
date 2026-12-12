@@ -1,4 +1,5 @@
 ---
+original: ../../sources/notes/inbound-health-200-r160-2836048681-cad-operations-skill.md
 type: entity
 project_id: 2836048681-cad-operations-skill
 code: "https://github.com/2836048681/cad-operations-skill"
@@ -7,9 +8,10 @@ tags:
   - caa-cfd
   - cad
 status: complete
-updated: 2026-10-07
+updated: 2026-12-12
 summary: "CAD Operations Skill（2836048681/cad-operations-skill）是便携 Codex 技能面向 CAD 操作、DXF/PDF 生成，含 AutoCAD/FreeCAD 说明和 SolidWorks MCP 工作流"
 sources:
+  - ../../sources/notes/inbound-health-200-r160-2836048681-cad-operations-skill.md
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/2836048681-cad-operations-skill.md
 ---
@@ -96,6 +98,8 @@ sequenceDiagram
 - [智能体技能封装](../methods/agent-skill-packaging.md)：了解任务指引、可复用资源与边界。
 
 ## 参考来源
+
+- [一手资料核对](../../sources/notes/inbound-health-200-r160-2836048681-cad-operations-skill.md)。单线图与路面剖面是两套生成入口；冒烟测试覆盖样例生成及 DXF 可读性。 DXF 可解析不代表电路、施工或制图规范已经工程签字；原作者把本地 CAD 集成列为可选。
 
 - [公众号文章原始资料归档](../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - [GitHub 仓库资料归档](../../sources/repos/2836048681-cad-operations-skill.md)

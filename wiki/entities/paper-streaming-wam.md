@@ -2,13 +2,15 @@
 type: entity
 tags: [paper, wam, manipulation, asynchronous-inference, sjtu]
 status: complete
-updated: 2026-09-27
+updated: 2026-12-12
 arxiv: "2609.28927"
 code: https://github.com/SJTU-DENG-Lab/Streaming-WAM
 related:
   - ../overview/embodied-research-12-papers-recover-wam-technology-map.md
   - ../tasks/manipulation.md
+original: ../../sources/papers/health-next200-130-streaming-wam.md
 sources:
+  - ../../sources/papers/health-next200-130-streaming-wam.md
   - ../../sources/papers/streaming_wam_arxiv_2609_28927.md
   - ../../sources/repos/streaming-wam.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_recover_wam_2026-09-27.md
@@ -104,6 +106,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-130-streaming-wam.md)
+
 - [论文归档](../../sources/papers/streaming_wam_arxiv_2609_28927.md)
 - [Streaming-WAM 仓库归档](../../sources/repos/streaming-wam.md)
 - [公众号 12 篇清单](../../sources/blogs/wechat_embodied_station_12_papers_recover_wam_2026-09-27.md)
@@ -114,3 +118,17 @@ flowchart TD
 - [arXiv:2609.28927](https://arxiv.org/abs/2609.28927)
 - [GitHub 仓库](https://github.com/SJTU-DENG-Lab/Streaming-WAM)
 
+
+## 工程实践
+
+同一评估应区别块推理用时、已承诺前缀实际执行、以及整回合耗时。
+
+## 局限与风险
+
+与 LingBot-FDM 的 Chunk Time 对照也改变骨干及推理配置，不能只归因于流式调度。
+
+## 原文核对：评测口径
+
+表 1 的 LIBERO 成功率为 98.35%，Fast-WAM-RTC 对照为 89.15%；图 3 的回合时间分别为 4.58 s 与 5.38 s，回合时间不同于单块计算。
+
+与 LingBot-FDM 的 Chunk Time 对照也改变骨干及推理配置，不能只归因于流式调度。

@@ -1,8 +1,9 @@
 ---
 type: entity
+arxiv: "2609.13984"
 tags: [paper, vla, efficient-policy, libero, li-auto, casia, ucas, bupt, ucl, edinburgh]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-12
 code: https://github.com/mindvla-team/EFFVLA
 related:
   - ../methods/vla.md
@@ -10,7 +11,10 @@ related:
   - ./paper-minerva-libero.md
   - ./paper-openvla.md
   - ../overview/embodied-resources-10-papers-technology-map.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-205.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-205.md
   - ../../sources/papers/effvla_2026.md
   - ../../sources/sites/effvla-mindvla-github-io.md
   - ../../sources/repos/mindvla-effvla.md
@@ -137,6 +141,12 @@ sequenceDiagram
 - SimplerEnv 样本量小（~96 trials/模型），标准误约 7 点。
 - 真机仅 feasibility，未在同一硬件上对比全部 substrate。
 
+### 原文核对：证据与适用边界
+
+同 L1 头初始化对照，LIBERO-Plus 从 72.7% 到 79.8%，实测推理 39.3 ms 与 39.2 ms；不是用更大的视觉模型换出来的收益。
+
+其中一些横向对比同时更换读出接口或模块结构；注意力观测不证明因果。
+
 ## 关联页面
 
 - [VLA](../methods/vla.md)
@@ -145,6 +155,8 @@ sequenceDiagram
 - [十篇资源技术地图](../overview/embodied-resources-10-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-205.md)
 
 - [EffVLA 论文/项目摘录](../../sources/papers/effvla_2026.md)
 - [EffVLA 项目页归档](../../sources/sites/effvla-mindvla-github-io.md)

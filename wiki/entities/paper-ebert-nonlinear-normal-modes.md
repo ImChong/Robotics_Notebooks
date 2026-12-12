@@ -11,6 +11,7 @@ related:
   - ./paper-qlaun.md
 sources:
   - ../../sources/papers/ebert_nonlinear_normal_modes_arxiv_2609_00539.md
+original: ../../sources/papers/ebert_nonlinear_normal_modes_arxiv_2609_00539.md
 ---
 
 # eBert：非线性正规模涌现四足步态
@@ -60,6 +61,8 @@ flowchart LR
 
 ## 工程实践
 
+**原文复核（[arXiv:2609.00539v4 全文](https://arxiv.org/pdf/2609.00539v4)）：** 讨论 §III-C/D 区分保守系统的非线性正规模与有间歇接触、摩擦和能量交换的真实步态。硬件在转折点注入能量可减轻瞬态扰动，但远离平衡时线性模态方向不再准确；实验验证的是有用的相位模板，不是两种动力学严格等价。
+
 | 项 | 说明 |
 |----|------|
 | 开源状态 | 见论文摘录与项目页核查结论 |
@@ -98,6 +101,8 @@ NNM 工具让 **非线性共振可设计、可预测**，为下一代 **具身�
 开环/弱反馈为主；工程鲁棒性与负载能力未对标工业四足。
 
 ## 关联页面
+
+- [reinforcement-learning](../methods/reinforcement-learning.md)：可结合此入口区分任务、方法与实验边界。
 
 - [locomotion](../tasks/locomotion.md)
 - [具身基础模型硬件共设计](../concepts/embodied-foundation-model-hardware-codesign.md)

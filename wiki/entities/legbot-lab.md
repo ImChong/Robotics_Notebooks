@@ -2,7 +2,7 @@
 type: entity
 tags: [repo, quadruped, ppo, teacher-student, moe, isaac-lab, mujoco, sim2real, onnx, open-source, legged-locomotion, robot-nav]
 status: complete
-updated: 2026-09-22
+updated: 2026-12-12
 code: https://github.com/Robot-Nav/legbot_lab
 summary: "Legbot Lab：Robot-Nav 开源四足 Isaac Lab PPO 训练 + MuJoCo sim2sim + C++ ONNX/CycloneDDS 真机部署；PPO 基线含非对称 AC 与 10 帧历史，PPO-CTS-MOE 扩展并发 Teacher–Student + 8 专家 MoE。"
 related:
@@ -13,13 +13,15 @@ related:
   - ../concepts/privileged-training.md
   - ../tasks/locomotion.md
 sources:
+  - ../../sources/repos/inbound-next200-080-legbot-lab.md
   - ../../sources/repos/legbot_lab.md
   - ../../sources/papers/legbot_cts_arxiv_2405_10830.md
+original: ../../sources/repos/inbound-next200-080-legbot-lab.md
 ---
 
 # Legbot Lab（四足 Isaac Lab RL 与 Sim2Real 部署）
 
-**Legbot Lab**（[Robot-Nav/legbot_lab](https://github.com/Robot-Nav/legbot_lab)，Apache-2.0）是面向自研 **Legbot** 四足（12 DoF、~14 kg、RobStride RS02）的 **NVIDIA Isaac Lab** 强化学习训练与 **Sim2Real** 部署框架。默认分支 **`PPO`** 提供文档完备的速度跟踪基线（非对称 Actor–Critic、10 帧历史、4096 并行）；扩展分支 **`PPO-CTS-MOE`** 实现 **MoE-CTS**（并发 Teacher–Student + 8 专家 MoE 学生编码器），与 [CTS 论文](./paper-cts-concurrent-teacher-student-locomotion.md) 及 [go2_rl_gym](https://github.com/wty-yy/go2_rl_gym) 工程线对齐。
+**Legbot Lab**（[Robot-Nav/legbot_lab](https://github.com/Robot-Nav/legbot_lab)，Apache-2.0）是面向自研 **Legbot** 四足（12 DoF、~14 kg、RobStride RS02）的 **NVIDIA Isaac Lab** 强化学习训练与 **Sim2Real** 部署框架。历史基线分支 **`PPO`** 提供文档完备的速度跟踪基线（非对称 Actor–Critic、10 帧历史、4096 并行）；扩展分支 **`PPO-CTS-MOE`** 实现 **MoE-CTS**（并发 Teacher–Student + 8 专家 MoE 学生编码器），与 [CTS 论文](./paper-cts-concurrent-teacher-student-locomotion.md) 及 [go2_rl_gym](https://github.com/wty-yy/go2_rl_gym) 工程线对齐。
 
 ## 一句话定义
 
@@ -120,7 +122,13 @@ sequenceDiagram
 - **MoE-CTS 与 CTS 原文：** MoE 与 env 比例划分是 **仓库扩展**，非 arXiv:2405.10830 原文全部细节；理论对照见 [CTS 论文页](./paper-cts-concurrent-teacher-student-locomotion.md)。
 - **RoboGauge 评测：** [RoboGauge](https://robogauge.github.io/) 为 XJTU 相邻 MoE 评测线，**非本仓库内置**。
 
-## 与其他页面的关系
+## 一手资料复核
+
+PPO 基线单帧策略观测 45 维、历史 10 帧展平得到 450 维；Critic 是单帧 45 测量加 218 特权维度。PPO-CTS-MOE 用八个学生编码专家，部署只跑学生。
+
+本次只读固定分支文档，并未启动 Isaac Lab、MuJoCo 或实体机器人。
+
+## 关联页面
 
 - [legbot-mpc-wbc.md](./legbot-mpc-wbc.md) — 同团队 MPC–WBC 四足参考
 - [paper-cts-concurrent-teacher-student-locomotion.md](./paper-cts-concurrent-teacher-student-locomotion.md) — MoE-CTS 理论来源
@@ -129,6 +137,8 @@ sequenceDiagram
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/repos/inbound-next200-080-legbot-lab.md)
 - [legbot_lab.md](../../sources/repos/legbot_lab.md)
 - [legbot_cts_arxiv_2405_10830.md](../../sources/papers/legbot_cts_arxiv_2405_10830.md)
 

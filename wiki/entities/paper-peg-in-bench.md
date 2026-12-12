@@ -8,14 +8,16 @@ tags:
   - high-precision
   - aist
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.00906"
 related:
   - ../tasks/manipulation.md
   - ./paper-facet-0.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
   - ../overview/contact-rich-manipulation-7-papers-technology-map.md
+original: ../../sources/papers/health-next200-115-peg-in-bench.md
 sources:
+  - ../../sources/papers/health-next200-115-peg-in-bench.md
   - ../../sources/papers/peg_in_bench_arxiv_2609_00906.md
   - ../../sources/blogs/wechat_embodied_station_7_papers_contact_manipulation_2026-09-02.md
 summary: "Peg-in-Bench（arXiv:2609.00906，AIST）：可 3D 打印模块化高精度插孔基准，支持空间/几何/任务组合泛化评测；论文声明 aistairc/peg-in-bench，截至入库日仓库 404。"
@@ -121,5 +123,21 @@ flowchart TB
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-115-peg-in-bench.md)
+
 - [peg_in_bench_arxiv_2609_00906](../../sources/papers/peg_in_bench_arxiv_2609_00906.md)
 - [具身智能小站 2026-09-02 七篇盘点](../../sources/blogs/wechat_embodied_station_7_papers_contact_manipulation_2026-09-02.md)
+
+## 核心原理
+
+用可重组部件与场景生成器构建细粒度插入能力测评。
+
+## 工程实践
+
+比较控制方法前固定配合公差、插入几何与生成器配置，逐档报告。
+
+## 原文核对：评测口径
+
+§III 将模块化插入测试区分为三个配合公差等级，同一套组件可重新组合，场景生成器给出场景配置。
+
+作者将建立基线结果列为后续工作，此稿不是现有策略的跑分排名。

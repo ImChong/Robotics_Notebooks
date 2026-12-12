@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-11-02
+updated: 2026-12-12
 arxiv: "2610.35385"
 code: https://github.com/HexaFuture/EmbodiedLab
 related:
@@ -16,7 +16,10 @@ related:
   - ../tasks/manipulation.md
   - ./paper-hexashell.md
   - ../overview/embodied-station-2026-10-28-59-papers-technology-map.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-207.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-207.md
   - ../../sources/papers/embodiedlab_arxiv_2610_35385.md
   - ../../sources/repos/embodiedlab.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
@@ -116,6 +119,20 @@ sequenceDiagram
 2. 核心机制：以物理实验室为评测场，智能体需自主选择实验步骤、操作仪器并从读数得出结论。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+在复核报告里分别统计得出答案、形成可追溯证据和恢复台面，且注明 T0/T1/T2 接口。
+
+## 局限与风险
+
+仿真任务和特权接口诊断不等于真实实验室自主操作能力；本页仅讨论通用评测设计。
+
+### 原文核对：证据与适用边界
+
+30 项实验分布于 14 种仿真装置；成功不仅要求给出仪器容差内的结果，还须有本回合观测证据并把台面恢复到任务指定状态。
+
+仿真任务和特权接口诊断不等于真实实验室自主操作能力；本页仅讨论通用评测设计。
+
 ## 关联页面
 
 - [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 本页可归入其 ① 具身大脑/MLLM 认知评测层：实验室场景下自主选步骤、操作仪器并从读数下结论
@@ -125,6 +142,8 @@ sequenceDiagram
 - [embodied-station-2026-10-28-59-papers-technology-map](../overview/embodied-station-2026-10-28-59-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-207.md)
 
 - [embodiedlab_arxiv_2610_35385.md](../../sources/papers/embodiedlab_arxiv_2610_35385.md)
 - [wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md](../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md)

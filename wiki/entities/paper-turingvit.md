@@ -11,7 +11,10 @@ related:
   - ../queries/perception-backbone-selection.md
   - ./paper-x-world.md
   - ./paper-x-foresight.md
+original:
+  - ../../sources/papers/health_20261212_rank_134_2606_24253.md
 sources:
+  - ../../sources/papers/health_20261212_rank_134_2606_24253.md
   - ../../sources/papers/turingvit_arxiv_2606_24253.md
   - ../../sources/sites/turingvit-github-io.md
 summary: "TuringViT（arXiv:2606.24253，小鹏）：VLM-native 高效 ViT，用 TLA+VISTA-Curation+动态分辨率四阶段预训练，以约 10% 数据量超越 SigLIP2 等开源骨干；项目页截至入库日未列代码/权重。"
@@ -133,7 +136,10 @@ flowchart LR
 
 - [视觉表征学习](../methods/visual-representation-learning.md)：对照相关方法与适用场景。
 
+
 ## 参考来源
+
+- [版本固定的原文核对](../../sources/papers/health_20261212_rank_134_2606_24253.md)：§3 Tables 2–3 分开测零样本检索/分类和冻结视觉特征的稠密任务；Tables 4–5 则用于查看配方和视频/图像 replay。§4–5 的应用与未来工作不能当作每个具体 VLA 真机任务都有同等提升。
 
 - [TuringViT 论文摘录（arXiv:2606.24253）](../../sources/papers/turingvit_arxiv_2606_24253.md)
 - [TuringViT 项目页归档](../../sources/sites/turingvit-github-io.md)

@@ -1,4 +1,5 @@
 ---
+original: ../../sources/papers/inbound-health-200-r186-paper-bifur-circuits.md
 type: entity
 tags:
   - paper
@@ -10,7 +11,7 @@ tags:
   - 3d-printing
   - mit
 status: complete
-updated: 2026-09-17
+updated: 2026-12-12
 venue: "UIST 2026"
 related:
   - ../tasks/manipulation.md
@@ -19,6 +20,7 @@ related:
   - ./paper-peg-in-bench.md
   - ../queries/dexterous-data-collection-guide.md
 sources:
+  - ../../sources/papers/inbound-health-200-r186-paper-bifur-circuits.md
   - ../../sources/papers/bifur_circuits_uist_2026.md
   - ../../sources/sites/bifur-circuits.md
 summary: "Bifur-circuits（UIST 2026，MIT HCIE）：机械+电气双模块化 auxetic 超材料积木，bifurcation 扩展构型、内嵌 I2C 拓扑感知；Fusion 360 + Java/C++ 工具链与多材料 3D 打印。截至 2026-09-17 项目页 Open Source 链待发布。"
@@ -164,6 +166,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [一手资料核对](../../sources/papers/inbound-health-200-r186-paper-bifur-circuits.md)。页面公开两种重构层级：装配层增减模块，构型层跨阈值后分岔；作者报告 10,000 次压缩后仍连通，20 单元识别约 5 秒。 这是作者项目技术正文而非已核对独立 ACM 出版 PDF；测试覆盖的规模和机械条件有限，不代表任意规模实时识别。
+
 - [bifur_circuits_uist_2026.md](../../sources/papers/bifur_circuits_uist_2026.md)
 - [bifur-circuits.md（项目页）](../../sources/sites/bifur-circuits.md)
 - [MIT News（2026-08-27）](https://news.mit.edu/2026/mit-engineers-create-system-for-building-shape-changing-smart-devices-0827)
@@ -173,3 +177,8 @@ sequenceDiagram
 - [Bifur-circuits 项目页](https://hcie.csail.mit.edu/research/Bifur-circuit/bifur-circuits.html) — 完整方法、BOM 与评测图
 - [演示视频](https://youtu.be/eCUYbfXCvME) — 家具 morph 与 tangible 控制器
 - [Meta-antenna（UIST 2025，同组前序）](https://doi.org/10.1145/3746059.3747760) — 可重构 auxetic 天线，构型仅 3 态，为本工作动机
+
+
+## 关联页面
+
+见页首的相关主题。

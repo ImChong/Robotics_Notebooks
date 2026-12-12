@@ -1,8 +1,9 @@
 ---
+original: ../../sources/notes/inbound-health-200-r167-engineai-native-sdk.md
 type: entity
 tags: [sim2real, tooling, deployment, hmi-opensource-table, repo, engineai]
-status: draft
-updated: 2026-11-18
+status: complete
+updated: 2026-12-12
 summary: "EngineAI Native SDK：配置文件定义FSM、机器人参数和策略资源，Runner把IMU与关节反馈整理成观测，再发送PD关节命令。MuJoCo回放、远程下发、ROS 2监测和紧急回退共同构成模型导出后的部署检查链。"
 related:
   - ../concepts/sim2real.md
@@ -10,6 +11,7 @@ related:
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/hmi-opensource-projects-coverage.md
 sources:
+  - ../../sources/notes/inbound-health-200-r167-engineai-native-sdk.md
   - ../../sources/repos/engineai-native-sdk.md
   - ../../sources/repos/humanoid-motion-intelligence.md
 ---
@@ -125,6 +127,8 @@ sequenceDiagram
 - [开源主表覆盖索引](../queries/hmi-opensource-projects-coverage.md)
 
 ## 参考来源
+
+- [一手资料核对](../../sources/notes/inbound-health-200-r167-engineai-native-sdk.md)。公开工具链分别提供 x86_64 原生构建与 aarch64 交叉构建，以及针对不同 ROS 2 发行版的构建选择。 原生编译或 MuJoCo 可运行不证明控制接口、底层通信或对应硬件状态机已经验收。
 
 - [EngineAI Native SDK 来源归档](../../sources/repos/engineai-native-sdk.md)
 - [Humanoid Motion Intelligence 仓库归档](../../sources/repos/humanoid-motion-intelligence.md)

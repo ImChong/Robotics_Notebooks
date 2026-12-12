@@ -1,4 +1,5 @@
 ---
+original: ../../sources/notes/inbound-health-200-r154-robot-control-paradigm-model-based-nonlinear-dynamics.md
 type: overview
 tags:
   - control
@@ -7,7 +8,7 @@ tags:
   - computed-torque
   - manipulation
 status: complete
-updated: 2026-07-18
+updated: 2026-12-12
 summary: "非线性动力学控制用模型前馈将复杂系统等效线性化，CTC 是机械臂经典方案。"
 related:
   - ../comparisons/robot-control-eight-paradigms-taxonomy.md
@@ -15,9 +16,9 @@ related:
   - ../methods/inverse-dynamics-control.md
   - ../methods/feedback-linearization-control.md
 sources:
+  - ../../sources/notes/inbound-health-200-r154-robot-control-paradigm-model-based-nonlinear-dynamics.md
   - ../../sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
 ---
-
 
 # 基于模型的非线性动力学控制（体系②）
 
@@ -79,9 +80,10 @@ flowchart LR
 
 ## 参考来源
 
+- [一手资料核对](../../sources/notes/inbound-health-200-r154-robot-control-paradigm-model-based-nonlinear-dynamics.md)。计算力矩以模型补偿惯量、科氏与重力等项并闭环修正；文中侧重前馈的逆动力学与计算力矩反馈不应按同一种配置比较。 模型误差不会因为代入补偿公式就消失；可实现反馈线性化还受系统条件及工作域约束。
+
 - [wechat_shenlan_robot_control_eight_paradigms.md](../../sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md) — 深蓝具身智能《机器人控制算法八大体系详解：从 PID 到强化学习》（<https://mp.weixin.qq.com/s/Kp12BMBiC7YiIiDPi_P8-g>）
 
 ## 推荐继续阅读
 
 - 深蓝具身智能原文：<https://mp.weixin.qq.com/s/Kp12BMBiC7YiIiDPi_P8-g>
-

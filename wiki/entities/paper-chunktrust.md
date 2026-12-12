@@ -1,4 +1,5 @@
 ---
+original: ../../sources/papers/inbound-health-200-r190-paper-chunktrust.md
 type: entity
 tags:
   - paper
@@ -13,7 +14,7 @@ tags:
   - baai
   - ruc
 status: complete
-updated: 2026-10-04
+updated: 2026-12-12
 arxiv: "2609.39754"
 code: https://github.com/hf618/ChunkTrust
 related:
@@ -29,6 +30,7 @@ related:
   - ./robotwin.md
   - ../queries/vla-deployment-guide.md
 sources:
+  - ../../sources/papers/inbound-health-200-r190-paper-chunktrust.md
   - ../../sources/papers/chunktrust_arxiv_2609_39754.md
   - ../../sources/sites/chunktrust-project.md
   - ../../sources/repos/chunktrust.md
@@ -197,6 +199,8 @@ sequenceDiagram
 - [VLA 部署指南](../queries/vla-deployment-guide.md)
 
 ## 参考来源
+
+- [一手资料核对](../../sources/papers/inbound-health-200-r190-paper-chunktrust.md)。表 1 RoboTwin2.0 的 π0.5 50 项任务共享同一 checkpoint，AHS 将 56.70% 提至 63.50%；QHA 是另有训练适配器的方案。 AHS 需动作块及生成时速度序列，无法视作对只返回最终动作的任意黑箱策略均可接入。
 
 - [chunktrust_arxiv_2609_39754.md](../../sources/papers/chunktrust_arxiv_2609_39754.md)
 - [chunktrust-project.md](../../sources/sites/chunktrust-project.md)

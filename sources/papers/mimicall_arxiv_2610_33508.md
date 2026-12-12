@@ -1,5 +1,11 @@
 # MimicAll: Structured Embodiment Conditioning for Cross-Humanoid Whole-Body Motion Tracking
 
+- **核对范围：** [arXiv:2610.33508v1 全文](https://arxiv.org/pdf/2610.33508v1)（PDF 19 页）；v1 正文、附录 I–V 与表 IX–XI，重点核对名义 G1、随机机体与外部参考动作设置。
+- **通读：** 已完成
+
+**复核要点：** 附录表 IX–XI 将同类随机 G1、名义 G1 与外部 100STYLE 动作拆开。共享预训练和名义机体专门化用了不同的阶段；专门化增益不能直接当作对任意新本体的零样本提升。建议按本体与动作来源分别报告跟踪结束与完成长度。
+
+
 - **类型：** paper
 - **论文：** <https://arxiv.org/abs/2610.33508>（2026-10-24 提交）
 - **作者：** Jia Li、Lingyun Xu、Yitang Li、Hao Zhao

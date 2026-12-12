@@ -9,7 +9,7 @@ tags:
   - locomotion
   - rss2026
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2506.05012"
 venue: RSS 2026
 code: https://github.com/RoboticExplorationLab/Aquarium.jl
@@ -17,7 +17,9 @@ related:
   - ../tasks/locomotion.md
   - ../concepts/sim2real.md
   - ../concepts/differentiable-simulation.md
+original: ../../sources/papers/health-next200-136-unified-fluid-robot-multiphysics-swimming.md
 sources:
+  - ../../sources/papers/health-next200-136-unified-fluid-robot-multiphysics-swimming.md
   - ../../sources/blogs/wechat_shenlan_rss2026_eight_papers_2026-07-24.md
   - ../../sources/blogs/wechat_qbitai_rss2026_awards_2026-07-16.md
   - ../../sources/papers/unified_fluid_robot_multiphysics_arxiv_2506_05012.md
@@ -175,6 +177,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-136-unified-fluid-robot-multiphysics-swimming.md)
+
 - [深蓝具身智能：RSS 2026 Final List 八篇盘点](../../sources/blogs/wechat_shenlan_rss2026_eight_papers_2026-07-24.md)
 - [量子位：RSS 2026 三项最佳论文报道](../../sources/blogs/wechat_qbitai_rss2026_awards_2026-07-16.md)
 - [Unified Fluid-Robot Multiphysics 论文摘录（arXiv:2506.05012）](../../sources/papers/unified_fluid_robot_multiphysics_arxiv_2506_05012.md)
@@ -187,3 +191,9 @@ sequenceDiagram
 - [项目页与演示视频](https://unified-fluid-robot-multiphysics.github.io/) — 波动游泳与 C-start 动作演示
 - [Aquarium.jl GitHub](https://github.com/RoboticExplorationLab/Aquarium.jl) — Julia 可微流固仿真框架
 - [Differentiable Simulation 概念页](../concepts/differentiable-simulation.md) — 可微仿真在机器人领域的系统归纳
+
+## 原文核对：评测口径
+
+表 II 对 Re=100 的完全发展流分别列出阻力、升力与 Strouhal 数，Aquarium 与本文积分形式 IB 的系数并非同一组。
+
+圆柱绕流的数值结果不等于游动机器人和任意流场都无模型误差。

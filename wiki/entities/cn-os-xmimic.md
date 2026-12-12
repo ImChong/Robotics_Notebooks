@@ -1,13 +1,15 @@
 ---
+original: ../../sources/notes/inbound-health-200-r164-cn-os-xmimic.md
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
 sources:
+  - ../../sources/notes/inbound-health-200-r164-cn-os-xmimic.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/xmimic.md
 summary: "北京人形机器人创新中心 开源项目 xMimic（全身动作跟踪/技能训练）：BVH动作由xGMR重定向为机器人PKL，再转换成含最大坐标信息的NPZ；Isaac Sim 5.1中以4096环境训练PPO跟踪器，随后通过MuJoCo和ROS 2检查策略，并把ONNX模型放入Deploy_Tienkung的Beyond…"
@@ -106,6 +108,8 @@ sequenceDiagram
 - [机器人策略学习流程](../methods/robot-policy-learning.md)：对照动作策略训练与评估。
 
 ## 参考来源
+
+- [一手资料核对](../../sources/notes/inbound-health-200-r164-cn-os-xmimic.md)。仓库区分动作转成供训练用的最大坐标表示和部署时的 ONNX 产物；MuJoCo 入口另用 xSIM_MUJOCO。 代码路径不能当作某个动作的实机成功率；保持骨架、关节顺序和节拍的原配置再做受控验收。
 
 - [xMimic 源码归档](../../sources/repos/xmimic.md)（<https://github.com/Open-X-Humanoid/xMimic>）
 

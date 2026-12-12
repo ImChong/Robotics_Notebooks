@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, loco-manipulation, reinforcement-learning, cluttered-navigation, sim2real, usc]
 status: complete
-updated: 2026-10-18
+updated: 2026-12-12
 arxiv: "2609.25363"
 related:
   - ../tasks/loco-manipulation.md
@@ -12,7 +12,9 @@ related:
   - ../entities/unitree-g1.md
   - ../methods/reinforcement-learning.md
   - ../overview/embodied-station-2026-10-18-26-papers-technology-map.md
+original: ../../sources/papers/health-next200-104-hotice.md
 sources:
+  - ../../sources/papers/health-next200-104-hotice.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md
   - ../../sources/papers/hotice_arxiv_2609_25363.md
   - ../../sources/sites/hotice2027-github-io.md
@@ -150,5 +152,17 @@ flowchart TB
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-104-hotice.md)
+
 - [HOTICE 论文归档](../../sources/papers/hotice_arxiv_2609_25363.md)
 - [HOTICE 项目页归档](../../sources/sites/hotice2027-github-io.md)
+
+## 局限与风险
+
+§VI 明确未建模碰撞发生后的恢复；本结果不是碰撞扰动或安全保证。
+
+## 原文核对：评测口径
+
+表 I 中 Dual-Agent 加 HOD-PF 的仿真成功率 88.5%，平均目标距离 0.130 m；表 III 真机侧方、上方和地面障碍各六回合，分别 6/6、5/6、5/6。
+
+§VI 明确未建模碰撞发生后的恢复；本结果不是碰撞扰动或安全保证。

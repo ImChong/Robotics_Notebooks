@@ -1,14 +1,16 @@
 ---
+original: ../../sources/notes/inbound-health-200-r161-asd-ste100-skill.md
 type: entity
 tags: [llm-agents, agent-skills, technical-writing, controlled-language, claude-code]
 status: complete
-updated: 2026-10-03
+updated: 2026-12-12
 related:
   - ../concepts/asd-ste100.md
   - ../overview/karpathy-asd-ste100-llm-outputs.md
   - ../concepts/llm-wiki-karpathy.md
   - ./mattpocock-skills.md
 sources:
+  - ../../sources/notes/inbound-health-200-r161-asd-ste100-skill.md
   - ../../sources/repos/danyuchn-asd-ste100-skill.md
   - ../../sources/sites/asd-ste100.md
 summary: "danyuchn/asd-ste100-skill 将 ASD-STE100 原则封装为 Claude Code Skill，提供 Strict 与 STE-flavored 两种模式及结构检查脚本；检查器不验证语义等价。"
@@ -30,6 +32,10 @@ summary: "danyuchn/asd-ste100-skill 将 ASD-STE100 原则封装为 Claude Code S
 | STE | Simplified Technical English | Skill 借鉴的受控语言规范 |
 | LLM | Large Language Model | 按技能要求分析并改写英文文本的模型 |
 | MIT | MIT License | 仓库采用的开源许可证名称 |
+
+## 为什么重要
+
+GitHub 仓是工具实现，不能用作航空航天标准全文或已通过正式合规的证据，也不代表中文或其他语言规则属于官方 STE。
 
 ## 流程总览
 
@@ -133,6 +139,8 @@ sequenceDiagram
 - [智能体技能封装](../methods/agent-skill-packaging.md)：了解任务指引、可复用资源与边界。
 
 ## 参考来源
+
+- [一手资料核对](../../sources/notes/inbound-health-200-r161-asd-ste100-skill.md)。此技能把英语输出改写为受约束的 STE 风格，并区分可读性和内容准确性。 GitHub 仓是工具实现，不能用作航空航天标准全文或已通过正式合规的证据，也不代表中文或其他语言规则属于官方 STE。
 
 - [项目来源档案](../../sources/repos/danyuchn-asd-ste100-skill.md)
 - [ASD-STE100 官方站档案](../../sources/sites/asd-ste100.md)
