@@ -21,6 +21,8 @@ sources:
   - ../../sources/repos/wheel_legged_robot_simulation.md
   - ../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md
 summary: "WheelLeggedRobotSimulation 是面向新手的五连杆轮腿机器人 MATLAB 仿真平台：含 PID、LQR、MPC 三种控制方式，运动学与动力学两种控制模型，LQR 结合 MRAC 做简单自适应控制。"
+original:
+  - ../../sources/repos/last500-20261212-rank-724.md
 ---
 
 # WheelLeggedRobotSimulation
@@ -37,6 +39,22 @@ summary: "WheelLeggedRobotSimulation 是面向新手的五连杆轮腿机器人 
 |------|----------|----------|
 | LQR | Linear Quadratic Regulator | 线性二次调节器 |
 | MRAC | Model Reference Adaptive Control | 模型参考自适应控制 |
+
+## 核心原理
+
+五连杆轮腿仿真把需手动运行的 MATLAB 设置放在 Init.m；作者对照 PID、LQR、MPC 并区分运动学与动力学。
+
+## 工程实践
+
+入门仿真原型不能代替实机动力学和鲁棒性验证；README 提醒实现可能有误。
+
+## 局限与风险
+
+入门仿真原型不能代替实机动力学和鲁棒性验证；README 提醒实现可能有误。
+
+## 推荐继续阅读
+
+[固定版本原文](https://github.com/Rengar-Yang/WheelLeggedRobotSimulation/blob/f1a90a7/README.md)
 
 ## 为什么重要
 
@@ -106,3 +124,12 @@ sequenceDiagram
 - [wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md](../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md)
 - [原文（微信公众号）](https://mp.weixin.qq.com/s/pRGoPm41qYCNyHPWR6Dl6A)
 - 源码核对（2026-11-02）：Rengar-Yang/WheelLeggedRobotSimulation@f1a90a7，读过 README.md、Init.m、LQR_VMC_Controller.m、LQRcontroller.m、MPCcontroller.m（部分）、Observer.m、LegForwardDynamic.m、LegInverseDynamic.m、RobotBody.slx 的块名与函数引用；时序图依据以上文件，未运行代码。
+
+
+## 一手证据核对：固定 f1a90a7 的 README、入口与控制方案
+
+五连杆轮腿仿真把需手动运行的 MATLAB 设置放在 Init.m；作者对照 PID、LQR、MPC 并区分运动学与动力学。
+
+入门仿真原型不能代替实机动力学和鲁棒性验证；README 提醒实现可能有误。
+
+- [原文核对归档](../../sources/repos/last500-20261212-rank-724.md)。

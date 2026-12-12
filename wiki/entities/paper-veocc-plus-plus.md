@@ -19,6 +19,8 @@ sources:
   - ../../sources/sites/veocc-plus-plus.md
   - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
 summary: "VEOcc++（arXiv:2610.27704）：VEOcc++用持久稀疏体素特征贯通在线语义占据建图与离线精修；基准和移动机器人验证迁移，仍依赖外部相机位姿，存储随场景增长。"
+original:
+  - ../../sources/papers/last500-20261212-rank-673.md
 ---
 
 # VEOcc++（arXiv:2610.27704）
@@ -34,6 +36,14 @@ summary: "VEOcc++（arXiv:2610.27704）：VEOcc++用持久稀疏体素特征贯�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | VEOcc++ | VEOcc++: Learning Persistent Voxel Feature Maps for Embodied Online Semantic Occupancy Mapping and Offline Refinement | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+在线与离线耗时采用不同单位，不应加成闭环控制频率；混合精度不保证换硬件可取得同增益。
+
+## 局限与风险
+
+在线与离线耗时采用不同单位，不应加成闭环控制频率；混合精度不保证换硬件可取得同增益。
 
 ## 为什么重要
 
@@ -109,3 +119,12 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.27704)
 - [项目页](https://wryzju.github.io/VEOccpp/)
+
+
+## 一手证据核对：表 2–3、部署及离线精炼；全文 v1
+
+VEOcc++ 的 RTX 3090 比较中，FP32 在线平均约 152 ms/帧、混合 FP16 约 120 ms/帧，地图内存从 424 到 232 B/体素；离线精炼指标另列。
+
+在线与离线耗时采用不同单位，不应加成闭环控制频率；混合精度不保证换硬件可取得同增益。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-673.md)。

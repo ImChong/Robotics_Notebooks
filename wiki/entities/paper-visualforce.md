@@ -16,6 +16,8 @@ sources:
   - ../../sources/sites/visualforce.md
   - ../../sources/repos/visualforce.md
 summary: "VisualForce 利用柔性夹爪视觉形变估计法向力，标注示范并通过动作与力联合采样选择动作。"
+original:
+  - ../../sources/papers/last500-20261212-rank-684.md
 ---
 
 # VisualForce：基于视觉预测力的机器人学习
@@ -31,6 +33,14 @@ summary: "VisualForce 利用柔性夹爪视觉形变估计法向力，标注示�
 | RGB | Red Green Blue | 相机图像 |
 | F/T | Force/Torque | 校准使用的力与力矩传感器 |
 | MAE | Mean Absolute Error | 平均绝对误差 |
+
+## 为什么重要
+
+VisualForce 在成功示范中得到任务目标力，用视觉估计法向夹力辅助执行。
+
+## 工程实践
+
+当前不恢复切向力，也未自动从物体、滑移或任务阶段推断恰当目标力。
 
 ## 核心信息
 
@@ -122,3 +132,12 @@ sequenceDiagram
 - [论文归档](../../sources/papers/visualforce_arxiv_2610_04741.md)
 - [项目页归档](../../sources/sites/visualforce.md)
 - [代码归档](../../sources/repos/visualforce.md)
+
+
+## 一手证据核对：§VI、闭环实验；全文 v2
+
+VisualForce 在成功示范中得到任务目标力，用视觉估计法向夹力辅助执行。
+
+当前不恢复切向力，也未自动从物体、滑移或任务阶段推断恰当目标力。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-684.md)。

@@ -15,6 +15,8 @@ sources:
   - ../../sources/sites/wla3.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_vla_deploy_2026-09-16.md
 summary: "WLA³（arXiv:2609.15870）：从相邻世界状态变化学 latent action，同一表征复用于语义、动力学与运动学；人类视频可参与预训练。"
+original:
+  - ../../sources/papers/last500-20261212-rank-694.md
 ---
 
 # WLA³（arXiv:2609.15870）
@@ -33,6 +35,14 @@ summary: "WLA³（arXiv:2609.15870）：从相邻世界状态变化学 latent ac
 | LAM | Latent Action Model | 潜动作模型 |
 | WM | World Model | 世界状态预测 |
 | IL | Imitation Learning | 异构示范预训练 |
+
+## 工程实践
+
+域内可解码性不等于原动作能跨本体执行；分类准确率与回归均方误差不可直接相加。
+
+## 局限与风险
+
+域内可解码性不等于原动作能跨本体执行；分类准确率与回归均方误差不可直接相加。
 
 ## 为什么重要
 
@@ -124,3 +134,12 @@ flowchart TD
 - [arXiv PDF](https://arxiv.org/pdf/2609.15870)
 - [项目页](https://wla-3.github.io/)
 
+
+
+## 一手证据核对：附录表 3、解码协议；全文 v1
+
+WLA³ 在 LARYBench 同时核对潜动作分类与控制回归，从不同域测试可否解码控制信息。
+
+域内可解码性不等于原动作能跨本体执行；分类准确率与回归均方误差不可直接相加。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-694.md)。

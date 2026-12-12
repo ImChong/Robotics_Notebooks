@@ -20,6 +20,8 @@ sources:
   - ../../sources/sites/vectile.md
   - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
 summary: "VecTile（arXiv:2610.31472）：VecTile以硅胶凸点将三轴接触转为可区分的压力分布，配合压阻层完成读出；单点力标定、弯曲测试和插头插入实验支持其应用，误差需对应测试载荷。"
+original:
+  - ../../sources/papers/last500-20261212-rank-671.md
 ---
 
 # VecTile（arXiv:2610.31472）
@@ -35,6 +37,14 @@ summary: "VecTile（arXiv:2610.31472）：VecTile以硅胶凸点将三轴接触�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | VecTile | VecTile: A Low-Cost Flexible Tactile Array for 3-DoF Force Sensing | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+传感电阻层的灵敏度并非恒定；示范不能代替循环磨损后的校准验收。
+
+## 局限与风险
+
+传感电阻层的灵敏度并非恒定；示范不能代替循环磨损后的校准验收。
 
 ## 为什么重要
 
@@ -111,3 +121,12 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.31472)
 - [项目页](https://jiannnh.github.io/VecTile/)
+
+
+## 一手证据核对：表 II–III、§V、局限；全文 v1
+
+VecTile 以柔性阵列测三自由度力；不同折曲和载荷在台架分开测试，后续示范检验剪切信号是否提供额外信息。
+
+传感电阻层的灵敏度并非恒定；示范不能代替循环磨损后的校准验收。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-671.md)。

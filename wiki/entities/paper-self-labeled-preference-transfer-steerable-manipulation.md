@@ -5,14 +5,16 @@ tags:
   - vla
   - manipulation
 status: complete
-updated: 2026-11-02
+updated: 2026-12-12
 arxiv: "2610.38000"
 project_id: self-labeled-preference-transfer-steerable-manipulation
 related:
   - ../overview/senlanke-weekly-2026-10-26-30-manipulation-technology-map.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
+original: ../../sources/papers/last500-20261212-589.md
 sources:
+  - ../../sources/papers/last500-20261212-589.md
   - ../../sources/papers/self-labeled-preference-transfer-steerable-manipulation_arxiv_2610_38000.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
 summary: "SPT 自标注偏好迁移：面向可控机器人操作的自标注偏好迁移（arXiv:2610.38000）：提出 Self-Labeled Preference Transfer（SPT）。首先联合训练偏好识别器和偏好条件策略，然后冻结识别器，为新任务的未标注示范自动生成偏好标签。在真实机器人任务迁移中，偏"
@@ -104,6 +106,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-589.md)
+
 - [self-labeled-preference-transfer-steerable-manipulation_arxiv_2610_38000.md](../../sources/papers/self-labeled-preference-transfer-steerable-manipulation_arxiv_2610_38000.md)
 - [wechat_senlanke_weekly_manipulation_2026-10-26_30.md](../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md)
 - [arXiv:2610.38000](https://arxiv.org/abs/2610.38000)
@@ -112,3 +116,19 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.38000)
+
+
+## 原文边界核对
+
+实验区分无反馈时学习与用户偏好组合，C4 让两条偏好以图像时间片段为输入。
+
+自标注偏好能形成定向信号不代表恢复用户全部真实意图，未测试偏好冲突下普遍收敛。
+
+## 工程实践
+
+自标注偏好能形成定向信号不代表恢复用户全部真实意图，未测试偏好冲突下普遍收敛。
+
+
+## 局限与风险
+
+自标注偏好能形成定向信号不代表恢复用户全部真实意图，未测试偏好冲突下普遍收敛。

@@ -2,14 +2,16 @@
 type: entity
 tags: ['paper', 'legged', 'blind-locomotion', 'rl', 'representation-learning', 'nwpu', 'sjtu']
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.30883"
 summary: "SWAQ（arXiv:2608.30883，西工大/上交/云睦）：单阶段 AC + 下一步特权物理重建塑造 LSTM 表征；部署仍 history→action；峰值地形 +15% vs DWAQ、MAC −44.4%；未见代码。"
 related:
   - ../methods/dreamwaq.md
   - ../tasks/locomotion.md
   - ./paper-fwbc-vla.md
+original: ../../sources/papers/last500-20261212-602.md
 sources:
+  - ../../sources/papers/last500-20261212-602.md
   - ../../sources/papers/sleepwalking_arxiv_2608_30883.md
 ---
 
@@ -59,6 +61,12 @@ flowchart TB
 ## 源码运行时序图
 
 **不适用** — 截至 **2026-09-07** 无可运行官方代码（或本文为硬件/协议类工作）。
+
+## 原文边界核对
+
+核心方法分开特权训练与无外感知执行：训练借助教师地形表征，部署策略不依赖实时外部地形观测。
+
+盲走不等于对未知障碍具备安全感知；保留不同场景的评测数据和限制。
 
 ## 工程实践
 
@@ -111,6 +119,8 @@ SWAQ 证明 **语义辅助目标** 可替代部分 **架构分解**；与 DWAQ �
 - [Teacher–Student DAgger 训练](../methods/teacher-student-dagger-training.md) — 两阶段蒸馏对照
 
 ## 参考来源
+
+- [固定一手资料核对](../../sources/papers/last500-20261212-602.md)
 
 - [sleepwalking_arxiv_2608_30883.md](../../sources/papers/sleepwalking_arxiv_2608_30883.md)
 - [公众号周更策展](../../sources/blogs/wechat_shenlan_weekly_papers_2026-09-04.md)

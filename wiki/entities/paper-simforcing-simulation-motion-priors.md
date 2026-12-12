@@ -8,7 +8,7 @@ tags:
   - distillation
   - video-prediction
 status: complete
-updated: 2026-10-14
+updated: 2026-12-12
 arxiv: "2610.06598"
 code: https://github.com/Wang-Xiaodong1899/SimForcing
 related:
@@ -16,7 +16,9 @@ related:
   - ../concepts/sim2real.md
   - ../concepts/world-action-models.md
   - ../overview/embodied-station-2026-10-13-34-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-598.md
 sources:
+  - ../../sources/papers/last500-20261212-598.md
   - ../../sources/papers/simforcing_simulation_motion_priors_arxiv_2610_06598.md
   - ../../sources/repos/simforcing_simulation_motion_priors.md
   - ../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md
@@ -78,7 +80,7 @@ sequenceDiagram
 ## 实验与评测
 
 - 以原文为准。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -103,6 +105,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-598.md)
+
 - [simforcing_simulation_motion_priors_arxiv_2610_06598.md](../../sources/papers/simforcing_simulation_motion_priors_arxiv_2610_06598.md)
 - [wechat_embodied_station_34_papers_mulligan_2026-10-13.md](../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md)
 - [arXiv:2610.06598](https://arxiv.org/abs/2610.06598)
@@ -111,3 +115,19 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.06598)
 - [https://github.com/Wang-Xiaodong1899/SimForcing](https://github.com/Wang-Xiaodong1899/SimForcing)
+
+
+## 原文边界核对
+
+表 1 是 Bridge 验证集的动作条件视频预测，表 5 是 LIBERO 下游策略成功率，消融单列数据与损失项。
+
+视频预测质量与策略成功率不可混用；未据此取得普遍真机复现。
+
+## 工程实践
+
+视频预测质量与策略成功率不可混用；未据此取得普遍真机复现。
+
+
+## 局限与风险
+
+视频预测质量与策略成功率不可混用；未据此取得普遍真机复现。

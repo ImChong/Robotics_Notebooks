@@ -18,6 +18,8 @@ sources:
   - ../../sources/repos/robotis_mini.md
   - ../../sources/blogs/wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md
 summary: "ROBOTIS MINI 在文中被描述为基于 DYNAMIXEL XL-320 的紧凑人形套件，官方设计文件（STL/STP）与文档位于 ROBOTIS-GIT/emanual 的 mini 页面。"
+original:
+  - ../../sources/sites/last500-20261212-rank-707.md
 ---
 
 # ROBOTIS MINI
@@ -94,3 +96,12 @@ flowchart LR
 - <https://github.com/ROBOTIS-GIT/emanual>
 - <https://github.com/japonophile/darwin>
 - <https://mp.weixin.qq.com/s/UUwUAcKdVrlo-N60Oar3Xg>
+
+
+## 一手证据核对：官方 e-manual 完整手册、装配与动作控制
+
+ROBOTIS MINI 的 R+ Task 与 R+ Motion 用途分列；普通停止按钮在进行中会等当前动作单元结束。
+
+软件按钮不是瞬时安全隔离，工程验收要与厂方安全距离和装配注意事项分开。
+
+- [原文核对归档](../../sources/sites/last500-20261212-rank-707.md)。

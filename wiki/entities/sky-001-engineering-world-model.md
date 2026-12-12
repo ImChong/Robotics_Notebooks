@@ -13,6 +13,8 @@ sources:
   - ../../sources/sites/skyfall-sky-001.md
   - ../../sources/blogs/skyfall_sky001_engineering_world_model.md
 summary: "SKY-001 是 Skyfall AI 发布的工程世界模型研究预览：用层级组合器拆解设计，再为 CAD 部件与 BIM 平面生成逐步构造序列；目前公开材料聚焦 CAD/BIM，公开页面未列源码、权重或数据入口。"
+original:
+  - ../../sources/sites/last500-20261212-rank-714.md
 ---
 
 # SKY-001（Skyfall AI 工程世界模型）
@@ -89,3 +91,12 @@ flowchart TB
 
 - [Introducing SKY-001: The First World Model for Engineering](https://skyfall.ai/blog/introducing-sky-001)
 - [SKY-001 官方产品页](https://skyfall.ai/sky-001)
+
+
+## 一手证据核对：官方 SKY-001 研究预览页面、CAD 与 BIM 展示
+
+工程模型分别展示 CAD 零件逐步构造与 BIM 楼层生成；两者数据、单位与评价分开。
+
+厂商报告速度和成本，并未公布同一可运行源码或全部权重；几何 IoU 不是结构工程验收。
+
+- [原文核对归档](../../sources/sites/last500-20261212-rank-714.md)。

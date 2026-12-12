@@ -20,6 +20,8 @@ sources:
   - ../../sources/sites/worldmirror.md
   - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
 summary: "WorldMirror（arXiv:2610.31834）：WorldMirror把真实到仿真建模写成可反复修订的世界程序，结合生成工具和验证反馈；DROID实验同时检查视觉、空间关系与轨迹回放的物理一致性。"
+original:
+  - ../../sources/papers/last500-20261212-rank-696.md
 ---
 
 # WorldMirror（arXiv:2610.31834）
@@ -35,6 +37,14 @@ summary: "WorldMirror（arXiv:2610.31834）：WorldMirror把真实到仿真建�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | WorldMirror | WorldMirror: Agentic Real-to-Sim Generation of Interactive Worlds from In-the-Wild Robot Demonstrations | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+可见表面质心并非完整实体几何或惯量；外观质量不能直接代表用模型做控制的成功率。
+
+## 局限与风险
+
+可见表面质心并非完整实体几何或惯量；外观质量不能直接代表用模型做控制的成功率。
 
 ## 为什么重要
 
@@ -111,3 +121,12 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.31834)
 - [项目页](https://worldmirror-page.github.io/)
+
+
+## 一手证据核对：表 2–3、DROID 重建实验；全文 v1
+
+WorldMirror 在十个 DROID 场景分别评估外部相机渲染与对象布局，三维量化使用可见表面质心。
+
+可见表面质心并非完整实体几何或惯量；外观质量不能直接代表用模型做控制的成功率。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-696.md)。

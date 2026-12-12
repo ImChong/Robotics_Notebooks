@@ -12,11 +12,17 @@ sources:
   - ../../sources/papers/wild_nav_arxiv_2608_16476.md
   - ../../sources/sites/wild-nav-author-publications.md
 summary: "WILD-Nav（arXiv:2608.16476）将约500小时、30城、15国的第一人称步行视频转为50万+带米制轨迹与结构化推理的城市导航样本；以Qwen3.5VL-4B预测5个waypoint与20类meta-action，并用稀有度、模型误差和特权反思构建WILD-LongTail。论文报告视频与真实导航迁移结果；截至2026-10-12未找到官方代码、权重或数据下载入口。"
+original:
+  - ../../sources/papers/last500-20261212-rank-692.md
 ---
 
 # WILD-Nav：野外视频驱动的城市导航与长尾诊断
 
 **WILD-Nav**（论文 *Exposing the Long-tail in Embodied Urban Navigation via Scalable Learning from In-the-Wild Videos*，[arXiv:2608.16476](https://arxiv.org/abs/2608.16476)）把网络第一人称街道步行视频变成有尺度的导航轨迹和结构化推理监督，训练点目标导航 VLA；其配套基准 **WILD-LongTail** 同时寻找低频感知–运动模式和当前模型容易犯错的样本。
+
+## 一句话定义
+
+WILD-Nav 在野外城市导航评估中区分常见难例和长尾类别，反思环节不看既有难例排序，并以固定样本 ID 比较增量微调数据。
 
 ## 英文缩写速查
 
@@ -29,6 +35,10 @@ summary: "WILD-Nav（arXiv:2608.16476）将约500小时、30城、15国的第一
 | ADE | Average Displacement Error | 预测 waypoint 与真实轨迹的平均位移误差 |
 | FDE | Final Displacement Error | 预测终点与真实终点的距离误差 |
 | MAOE | Maximum Angular Orientation Error | 每条 episode 的最大 waypoint 方向误差再取平均 |
+
+## 工程实践
+
+公开视频上的规划诊断不代表系统具备道路低延迟执行或行人交互安全能力。
 
 ## 为什么重要
 
@@ -166,3 +176,12 @@ WILD-Nav 输入当前图像、过去 4 帧、短程自我运动轨迹和局部�
 
 - [WILD-Nav 论文归档](../../sources/papers/wild_nav_arxiv_2608_16476.md)
 - [官方作者发表页与开放状态核查](../../sources/sites/wild-nav-author-publications.md)
+
+
+## 一手证据核对：表 2–3、长尾标注流程；全文 v1
+
+WILD-Nav 在野外城市导航评估中区分常见难例和长尾类别，反思环节不看既有难例排序，并以固定样本 ID 比较增量微调数据。
+
+公开视频上的规划诊断不代表系统具备道路低延迟执行或行人交互安全能力。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-692.md)。

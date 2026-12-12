@@ -12,6 +12,8 @@ related:
 sources:
   - ../../sources/papers/visible_reachable_workspace_humanoid_arxiv_2609_08905.md
 summary: "Visible-Reachable Workspace（arXiv:2609.08905）：visible-reachable workspace metric; Duke Humanoid V2 31-DoF dual RGB-D; coverage 38%→97%; less task time and energy；截至入库日未见官方代码。"
+original:
+  - ../../sources/papers/last500-20261212-rank-680.md
 ---
 
 # Visible-Reachable Workspace（arXiv:2609.08905）
@@ -107,3 +109,12 @@ VRW 指标驱动的 co-design 让人形在操作任务上同时获得感知与�
 ## 推荐继续阅读
 
 - [https://arxiv.org/abs/2609.08905](https://arxiv.org/abs/2609.08905)
+
+
+## 一手证据核对：正文工作空间定义、附录表 III–VI；全文 v1
+
+Visible-Reachable Workspace 将能被传感器看到和可被身体操作的空间取交集；动作策略的观测延迟、噪声和随机化另有明确实验表。
+
+空间交集是设计指标而非已经完成任务，仍需按机器人关节约束与感知盲区校核。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-680.md)。

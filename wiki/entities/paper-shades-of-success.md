@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-11-03
+updated: 2026-12-12
 arxiv: "2611.01250"
 project: https://spectra-manip.github.io/
 related:
@@ -15,7 +15,9 @@ related:
   - ../tasks/manipulation.md
   - ../overview/embodied-station-2026-11-03-49-papers-technology-map.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
+original: ../../sources/papers/last500-20261212-593.md
 sources:
+  - ../../sources/papers/last500-20261212-593.md
   - ../../sources/papers/shades_of_success_arxiv_2611_01250.md
   - ../../sources/sites/shades-of-success.md
   - ../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md
@@ -68,7 +70,7 @@ flowchart LR
 ## 实验与评测
 
 - 公众号转述：适合补充二元成功率，重点区分刚体操作的几何质量与任务是否完成。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -92,6 +94,8 @@ flowchart LR
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-593.md)
+
 - [shades_of_success_arxiv_2611_01250.md](../../sources/papers/shades_of_success_arxiv_2611_01250.md)
 - [wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md](../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md)
 - [arXiv:2611.01250](https://arxiv.org/abs/2611.01250)
@@ -100,3 +104,19 @@ flowchart LR
 
 - [arXiv PDF](https://arxiv.org/pdf/2611.01250)
 - [项目页](https://spectra-manip.github.io/)
+
+
+## 原文边界核对
+
+文章将物体中心约束评估与任务完成标签分离，报告与人工评判的一个 Spearman ρ=0.81。
+
+排序一致性不是成功率或物理安全检测，也不能仅凭这个指标推给所有动作质量标准。
+
+## 工程实践
+
+排序一致性不是成功率或物理安全检测，也不能仅凭这个指标推给所有动作质量标准。
+
+
+## 局限与风险
+
+排序一致性不是成功率或物理安全检测，也不能仅凭这个指标推给所有动作质量标准。

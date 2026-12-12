@@ -16,6 +16,8 @@ sources:
   - ../../sources/repos/tarcat-taxonomy.md
   - ../../sources/blogs/wechat_embodied_station_wam_vla_cross_embodiment_9_papers_2026-08-28.md
 summary: "TARCAT（arXiv:2608.25395）：41 动作原语 / 12 组 / 3 类连接建筑工种与机器人技能库；GitHub 发布分类 JSON 与视频标注。"
+original:
+  - ../../sources/papers/last500-20261212-rank-639.md
 ---
 
 # TARCAT
@@ -34,6 +36,10 @@ summary: "TARCAT（arXiv:2608.25395）：41 动作原语 / 12 组 / 3 类连接�
 | O\*NET | Occupational Information Network | 美国职业任务数据库 |
 | VLA | Vision-Language-Action | 通用策略，本文提供其任务词表前置 |
 | CRAFT | CRAFT robotic hand | DOBOT CR3 演示所用灵巧手 |
+
+## 核心原理
+
+TARCAT 把职业任务拆解为可观察的子技能，而不是直接把每项职业赋一个可自动化分数；实例如抓住物体后保持与另一件工具的协调。
 
 ## 为什么重要
 
@@ -120,3 +126,12 @@ flowchart LR
 
 - [arXiv:2608.25395](https://arxiv.org/abs/2608.25395)
 - [TARCAT-Taxonomy](https://github.com/AICPS/TARCAT-Taxonomy)
+
+
+## 一手证据核对：表 I–III、§VI；全文 v1
+
+TARCAT 把职业任务拆解为可观察的子技能，而不是直接把每项职业赋一个可自动化分数；实例如抓住物体后保持与另一件工具的协调。
+
+当前仅面向七个职业类别的材料，编码分类不代表物理策略学会对应技能或证明可替代岗位。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-639.md)。

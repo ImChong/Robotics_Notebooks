@@ -7,13 +7,15 @@ tags:
   - equivariance
   - flow-matching
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
 arxiv: "2609.16641"
 related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../entities/isaac-gr00t.md
+original: ../../sources/papers/last500-20261212-572.md
 sources:
+  - ../../sources/papers/last500-20261212-572.md
   - ../../sources/papers/savla_arxiv_2609_16641.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-09-14_18.md
 summary: "SAVLA（arXiv:2609.16641）：冻结 VLM backbone，Action Head 用 equivariant Flow Matching + learned canonicalizer；LIBERO 平均 +5.1pp，Goal 旋转测试 41.5%→90.4%。"
@@ -104,6 +106,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-572.md)
+
 - [savla_arxiv_2609_16641.md](../../sources/papers/savla_arxiv_2609_16641.md)
 - [wechat_senlanke_weekly_manipulation_2026-09-14_18.md](../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-09-14_18.md)
 - [arXiv:2609.16641](https://arxiv.org/abs/2609.16641)
@@ -112,3 +116,19 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2609.16641)
+
+
+## 原文边界核对
+
+论文把四套 LIBERO 的均值和 13 个旋转角的平均成绩分开，真机表每任务 20 回合。
+
+对称性实验依赖任务与机体约定，不能把旋转增强泛化理解为全部物理变换均不变。
+
+## 工程实践
+
+对称性实验依赖任务与机体约定，不能把旋转增强泛化理解为全部物理变换均不变。
+
+
+## 局限与风险
+
+对称性实验依赖任务与机体约定，不能把旋转增强泛化理解为全部物理变换均不变。

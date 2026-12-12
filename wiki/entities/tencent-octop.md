@@ -2,7 +2,7 @@
 type: entity
 project_id: tencent-octop
 tags: [repo, llm-agents, agent-infrastructure, orchestration, automation, tencent]
-status: draft
+status: complete
 updated: 2026-11-05
 code: https://github.com/TencentCloud/Octop
 related:
@@ -11,6 +11,8 @@ related:
 sources:
   - ../../sources/repos/tencent-octop.md
 summary: "Octop：面向多用户和多个专家智能体的自托管助手平台，统一 Web、即时通讯和定时任务入口。"
+original:
+  - ../../sources/repos/last500-20261212-rank-718.md
 ---
 
 # Octop：Self-hosted Multi-user AI Assistant（自托管多用户 AI 助手）
@@ -27,6 +29,10 @@ Octop 是腾讯云开源的自托管助手平台，在单个服务进程中组�
 | RAG | Retrieval-Augmented Generation | 文档检索增强生成 |
 | ACP | Agent Client Protocol | 与外部编码 Agent 的连接协议 |
 | JWT | JSON Web Token | 用户认证令牌 |
+
+## 为什么重要
+
+Octop 提供自托管的多用户、多智能体助手，应用与所选后端模型是不同角色。
 
 ## 核心信息
 
@@ -97,3 +103,12 @@ sequenceDiagram
 ## 推荐继续阅读
 
 - [Octop 官方 README](https://github.com/TencentCloud/Octop/blob/4811eb45996169e86006db1b6451264ff4758223/README.md)
+
+
+## 一手证据核对：官方 README 全文、文件对象 6e143a39
+
+Octop 提供自托管的多用户、多智能体助手，应用与所选后端模型是不同角色。
+
+自托管前端并不保证推理或接入渠道完全本地；数据存放、转发和权限看实际配置。
+
+- [原文核对归档](../../sources/repos/last500-20261212-rank-718.md)。

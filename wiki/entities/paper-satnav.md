@@ -15,7 +15,7 @@ tags:
   - idea
 topic: [navigation]
 status: complete
-updated: 2026-10-14
+updated: 2026-12-12
 arxiv: "2609.31507"
 project: https://eku127.github.io/SatNav/
 code: https://github.com/Eku127/SatNav
@@ -26,7 +26,9 @@ related:
   - ./paper-fsd-vln.md
   - ./paper-activefly-bench.md
   - ../overview/vln-open-source-repro-paradigms.md
+original: ../../sources/papers/last500-20261212-571.md
 sources:
+  - ../../sources/papers/last500-20261212-571.md
   - ../../sources/papers/satnav_arxiv_2609_31507.md
   - ../../sources/sites/satnav-eku127-github-io.md
   - ../../sources/repos/eku127_satnav.md
@@ -36,6 +38,10 @@ summary: "SatNav（NeurIPS 2026 E&D）：以卫星影像规模化构造长程 UA
 # SatNav（arXiv:2609.31507）
 
 **一句话定义：** SatNav 是一套以高分辨率卫星影像构造城市尺度长程 UAV 视觉–语言导航任务与评测的平台；它用卫星图局部裁剪近似 UAV 下视 RGB 观测，把地理空间路线、语言指令、记忆和执行后更新放在同一 benchmark 中。
+
+## 一句话定义
+
+SatNav 将飞行路径数据拆成视角与时域评测，表 1 报 SR、SPL 与 oracle success，且不混为一项。
 
 ## 英文缩写速查
 
@@ -119,6 +125,12 @@ sequenceDiagram
 | [FSD-VLN](./paper-fsd-vln.md) | 空中长程 VLN 的快慢双系统建模 | 关注推理/动作架构；SatNav 提供场景规模、长程评测与迁移入口 |
 | [ActiveFly-Bench](./paper-activefly-bench.md) | 空中具身问答、观察行为规划与语言控制评测 | 关注任务层级与主动观察；SatNav 重点评估卫星图城市导航任务及空间记忆 |
 
+## 原文边界核对
+
+SatNav 将飞行路径数据拆成视角与时域评测，表 1 报 SR、SPL 与 oracle success，且不混为一项。
+
+卫星数据生成的评测不是开放空域飞行或真实传感环境部署记录。
+
 ## 工程实践
 
 | 项目 | 状态 / 使用建议 |
@@ -151,6 +163,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-571.md)
+
 - [arXiv:2609.31507 摘录](../../sources/papers/satnav_arxiv_2609_31507.md)
 - [SatNav 项目页归档](../../sources/sites/satnav-eku127-github-io.md)
 - [SatNav 官方代码仓库归档](../../sources/repos/eku127_satnav.md)
@@ -160,3 +174,8 @@ sequenceDiagram
 - [arXiv 论文](https://arxiv.org/abs/2609.31507)
 - [项目页交互 demo 与真机视频](https://eku127.github.io/SatNav/)
 - [官方代码与文档](https://github.com/Eku127/SatNav)
+
+
+## 核心原理
+
+SatNav 将飞行路径数据拆成视角与时域评测，表 1 报 SR、SPL 与 oracle success，且不混为一项。

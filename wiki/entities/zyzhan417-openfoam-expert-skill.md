@@ -12,6 +12,8 @@ summary: "OpenFOAM Expert Skill（Zyzhan417/OpenFOAM_expert_SKILL）是面向源
 sources:
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/zyzhan417-openfoam-expert-skill.md
+original:
+  - ../../sources/repos/last500-20261212-rank-729.md
 ---
 
 # OpenFOAM Expert Skill（Zyzhan417/OpenFOAM_expert_SKILL）
@@ -103,3 +105,11 @@ sequenceDiagram
 ## 推荐继续阅读
 
 - [项目 README](<https://github.com/Zyzhan417/OpenFOAM_expert_SKILL/blob/main/README.md>)
+
+## 一手证据核对：固定 940d525 的 README、能力与环境边界
+
+OpenFOAM Expert Skill 优先 Foundation 13，默认只读；显式指定源码根而无效时不回退到另一个安装。
+
+技能可定位源码和错误，不负责物理求解验证；不同分支版本可能不兼容。
+
+- [原文核对归档](../../sources/repos/last500-20261212-rank-729.md)。

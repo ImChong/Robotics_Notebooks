@@ -7,12 +7,14 @@ tags:
   - language-alignment
   - cmu
 status: complete
-updated: 2026-10-03
+updated: 2026-12-12
 arxiv: "2608.10484"
 related:
   - ../methods/vla.md
   - ../overview/vla-weekly-trends-2026-08-10-part2-technology-map.md
+original: ../../sources/papers/last500-20261212-569.md
 sources:
+  - ../../sources/papers/last500-20261212-569.md
   - ../../sources/papers/salt-vla-action-language-alignment_arxiv_2608_10484.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part2.md
 summary: "SALT（arXiv:2608.10484）：动作编码需同时可重建轨迹且让 VLM 猜回语言指令，避免 L1/L2 把语义不同但数值相近的动作混为一谈。"
@@ -102,6 +104,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-569.md)
+
 - [wechat_duomo_vla_weekly_trends_2026-08-10_part2.md](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part2.md)
 - [arXiv:2608.10484](https://arxiv.org/abs/2608.10484)
 
@@ -109,3 +113,19 @@ flowchart TD
 
 - [VLA 方法页](../methods/vla.md)
 - [arXiv PDF](https://arxiv.org/pdf/2608.10484)
+
+
+## 原文边界核对
+
+表 1 研究语言目标和运动动态的探针，表 2 为 SimplerEnv 的 WidowX 策略回合结果。
+
+动作表示探针作为代理指标，不可将其直接当闭环到达率，且该部分不是实机。
+
+## 工程实践
+
+动作表示探针作为代理指标，不可将其直接当闭环到达率，且该部分不是实机。
+
+
+## 局限与风险
+
+动作表示探针作为代理指标，不可将其直接当闭环到达率，且该部分不是实机。

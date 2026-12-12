@@ -8,7 +8,7 @@ tags:
   - sampling-based-control
   - world-model
 status: complete
-updated: 2026-10-14
+updated: 2026-12-12
 arxiv: "2610.04896"
 project: https://sampling-based-dob.github.io/
 related:
@@ -16,7 +16,9 @@ related:
   - ../methods/model-predictive-control.md
   - ../concepts/physics-fidelity-sim2real-gap.md
   - ../overview/embodied-station-2026-10-13-34-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-581.md
 sources:
+  - ../../sources/papers/last500-20261212-581.md
   - ../../sources/papers/sdob_sampling_based_disturbance_observers_arxiv_2610_04896.md
   - ../../sources/sites/sdob-sampling-based-disturbance-observers.md
   - ../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md
@@ -85,7 +87,7 @@ flowchart TD
 ## 实验与评测
 
 - 以原文为准。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -110,6 +112,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-581.md)
+
 - [sdob_sampling_based_disturbance_observers_arxiv_2610_04896.md](../../sources/papers/sdob_sampling_based_disturbance_observers_arxiv_2610_04896.md)
 - [wechat_embodied_station_34_papers_mulligan_2026-10-13.md](../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md)
 - [arXiv:2610.04896](https://arxiv.org/abs/2610.04896)
@@ -119,3 +123,19 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.04896)
 - [项目页](https://sampling-based-dob.github.io/)
+
+
+## 原文边界核对
+
+表 2 倒立摆仿真数据为 20 个随机种子汇总，表 1 单列 SDOB 与控制器参数；分析模型与学习模型结果分别陈述。
+
+扰动估计的仿真优势不保证任意实际摩擦或硬件退化得到相同跟踪效果。
+
+## 工程实践
+
+扰动估计的仿真优势不保证任意实际摩擦或硬件退化得到相同跟踪效果。
+
+
+## 局限与风险
+
+扰动估计的仿真优势不保证任意实际摩擦或硬件退化得到相同跟踪效果。

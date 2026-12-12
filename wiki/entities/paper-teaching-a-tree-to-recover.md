@@ -19,6 +19,8 @@ sources:
   - ../../sources/repos/teaching_a_tree_to_recover.md
   - ../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md
 summary: "Teaching a Tree to Recover（arXiv:2610.39775）：利用反事实回放判断恢复动作是否必要或有害，在线更新决策树。"
+original:
+  - ../../sources/papers/last500-20261212-rank-646.md
 ---
 
 # Teaching a Tree to Recover（arXiv:2610.39775）
@@ -34,6 +36,14 @@ summary: "Teaching a Tree to Recover（arXiv:2610.39775）：利用反事实回�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | Teaching a Tree to Recover | Teaching a Tree to Recover: Online Distillation of an LLM Supervisor with Counterfactual Replay | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+“正确”还涵盖适当呼叫人工，非单纯到达率；研究不等于任意环境可以撤掉看门狗或人工接管。
+
+## 局限与风险
+
+“正确”还涵盖适当呼叫人工，非单纯到达率；研究不等于任意环境可以撤掉看门狗或人工接管。
 
 ## 为什么重要
 
@@ -105,3 +115,12 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.39775)
 - [https://github.com/kristianceder/Counterfactual-Tree-Teaching](https://github.com/kristianceder/Counterfactual-Tree-Teaching)
+
+
+## 一手证据核对：表 1–2、§6；全文 v1
+
+三个运行的留出布局中，冻结决策树无模型调用，平均 18.3/20 正确；直接 LLM 平均 16.3/20，脚本规则单次为 18/20。
+
+“正确”还涵盖适当呼叫人工，非单纯到达率；研究不等于任意环境可以撤掉看门狗或人工接管。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-646.md)。

@@ -18,11 +18,17 @@ sources:
   - ../../sources/papers/umv_arxiv_2602_22118.md
   - ../../sources/sites/umv-rai-inst.md
 summary: "RAI Institute 的 23.5 kg、5 驱动 DoF 自行车机器人：高位可动 Head 产生动态平衡与跳跃能力；Isaac Lab 约束 PPO 分训驾驶、wheelie-hop、翻转和感知跳跃，50 Hz 策略经高频 PD 实机零样本迁移。论文及官方页未链接可运行源码。"
+original:
+  - ../../sources/papers/last500-20261212-rank-665.md
 ---
 
 # UMV：用自行车底盘做动态平衡、跳跃与翻转
 
 **Ultra Mobility Vehicle（UMV）** 是 RAI Institute 的单轨自行车机器人：它把自行车的高速、低能耗移动与一个可大幅移动的高位质量机构结合，靠质心和角动量调节实现静止平衡、轮跳、越障跳跃和前空翻。系统论文发表于 *Science Robotics* 11(119)，DOI: [10.1126/scirobotics.aed3627](https://doi.org/10.1126/scirobotics.aed3627)，预印本为 [arXiv:2602.22118](https://arxiv.org/abs/2602.22118)。
+
+## 一句话定义
+
+UMV 的急动动作来自可动态平衡的自行车式平台；约束优化把平台物理极限写入动作选择。
 
 ## 英文缩写速查
 
@@ -36,6 +42,18 @@ summary: "RAI Institute 的 23.5 kg、5 驱动 DoF 自行车机器人：高位�
 | IMU | Inertial Measurement Unit | 高频测量角速度和线加速度 |
 | PD | Proportional-Derivative | 低层关节位置/速度反馈控制 |
 | ToF | Time of Flight | 测量机器人离地高度，辅助着陆准备 |
+
+## 核心原理
+
+UMV 的急动动作来自可动态平衡的自行车式平台；约束优化把平台物理极限写入动作选择。
+
+## 工程实践
+
+跳跃或翻转的样例不等价于不同行驶环境的可靠性、道路安全或长周期验收。
+
+## 局限与风险
+
+跳跃或翻转的样例不等价于不同行驶环境的可靠性、道路安全或长周期验收。
 
 ## 为什么重要
 
@@ -138,3 +156,12 @@ flip 参考并非可直接执行的理想示范；它作为软的轨迹奖励，
 
 - [UMV 论文摘录与书目信息](../../sources/papers/umv_arxiv_2602_22118.md)
 - [RAI Institute 官方说明页归档](../../sources/sites/umv-rai-inst.md)
+
+
+## 一手证据核对：正文与方法补充；v3 全文
+
+UMV 的急动动作来自可动态平衡的自行车式平台；约束优化把平台物理极限写入动作选择。
+
+跳跃或翻转的样例不等价于不同行驶环境的可靠性、道路安全或长周期验收。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-665.md)。

@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [paper, robot-learning, imitation-learning, reinforcement-learning, stanford, cmu]
-status: draft
-updated: 2026-11-04
+status: complete
+updated: 2026-12-12
 project_id: robot-policy-coverage-reliability
 arxiv: "2611.01565"
 project: https://zhanyisun.github.io/robot-policy-learning-dynamics/
@@ -11,7 +11,9 @@ related:
   - ../methods/diffusion-policy.md
   - ../tasks/manipulation.md
   - ../overview/embodied-station-2026-11-04-57-papers-technology-map.md
+original: ../../sources/papers/final331-20261212-71.md
 sources:
+  - ../../sources/papers/final331-20261212-71.md
   - ../../sources/papers/policy_coverage_reliability_arxiv_2611_01565.md
   - ../../sources/sites/policy_coverage_reliability.md
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
@@ -33,12 +35,16 @@ summary: "以固定起点 pass@k 区分生成式机器人策略的覆盖度和�
 | SFT | Supervised Fine-Tuning | 监督微调 |
 | MSE | Mean Squared Error | 评估生成动作与演示的均方误差 |
 
+## 为什么重要
+
+如果训练后还要用策略采数据、训练世界模型或做强化学习，最高的单次成功率未必给出最合适的起点。
+
 ## 核心信息
 
 | 项 | 内容 |
 |----|------|
 | 机构 | 斯坦福大学（Stanford University）；卡内基梅隆大学（Carnegie Mellon University） |
-| 论文 | [arXiv v1](https://arxiv.org/pdf/2611.01565v1)；正文与相关实现附录已核对，其余附录待通读 |
+| 论文 | [arXiv v1](https://arxiv.org/pdf/2611.01565v1)；正文与附录 A–H 已核对 |
 | 官方项目 | [项目页](https://zhanyisun.github.io/robot-policy-learning-dynamics/) |
 
 ## 流程总览
@@ -84,6 +90,12 @@ flowchart TD
 - **怎么选**：要一个可落地的离线选点规则看本页；只想确认“验证损失能否跨模型排名”看 Validation Loss vs Real-Robot Success（站内为索引级页）；已进入 RL 微调、担心行为收窄看 DRIVE。
 - **读法**：三者都提示单一平均成功率或验证损失会掩盖覆盖变化，但指标与实验协议各不相同。
 
+## 原文边界核对
+
+附录 G 图 22 中，作者用不同去噪步数和 η 的 DDIM、以及 DDPM 重跑评估，均观察到训练后段 pass@10 回落。表 4 固定每组 200 条专家示范与 1,000 条策略轨迹：Threading D2 用较早选点轨迹训练的世界模型在预测第三步时，潜空间 MSE 为 0.1186，最终检查点轨迹组为 0.1219。
+
+世界模型误差是开环潜空间误差，不是真机闭环成功率；采样器消融也不意味着对其他任务和策略架构普遍成立。公开项目未验证可运行代码。
+
 ## 结论
 
 选择预训练模型时，平均成功率应结合成功覆盖及后训练预算一起判断。
@@ -94,7 +106,7 @@ flowchart TD
 
 ## 局限与工程实践
 
-生成动作相对单个示范的 MSE 无法完整代表闭环多模态成功；较大 k 依赖重复采样和固定初始状态。论文主要使用仿真与一个真机 Push-T 任务，结果不保证迁移到所有策略或场景。联合生成器带来额外训练成本。项目页尚未提供可运行代码，论文其余附录尚待通读，故本条目为草稿。
+生成动作相对单个示范的 MSE 无法完整代表闭环多模态成功；较大 k 依赖重复采样和固定初始状态。论文主要使用仿真与一个真机 Push-T 任务，结果不保证迁移到所有策略或场景。联合生成器带来额外训练成本。公开项目未核实有可运行的官方实现；这里是原文核对，不是独立复跑。
 
 ## 关联页面
 
@@ -103,6 +115,8 @@ flowchart TD
 - [机器人操作](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [固定一手资料核对](../../sources/papers/final331-20261212-71.md)
 
 - [论文资料记录](../../sources/papers/policy_coverage_reliability_arxiv_2611_01565.md)
 - [官方项目页核查](../../sources/sites/policy_coverage_reliability.md)

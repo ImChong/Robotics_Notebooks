@@ -14,6 +14,8 @@ related:
 sources:
   - ../../sources/sites/unitree-uniuni.md
 summary: "UniUni 是宇树面向机器人编队演出的闭源桌面系统：用 2D/3D 轨迹、时间线、点云定位和动作市场组织多机表演，AI 辅助生成编排后仍可人工微调。"
+original:
+  - ../../sources/sites/last500-20261212-rank-720.md
 ---
 
 # UniUni（宇树智能集群控制系统）
@@ -105,3 +107,12 @@ flowchart LR
 
 - [UniUni 官方产品页归档](../../sources/sites/unitree-uniuni.md)
 - UniUni 官方页面：<https://uniuni.unitree.com/>（核查日期：2026-10-20）
+
+
+## 一手证据核对：宇树官方 UniUni 用户文档、七步编排流程
+
+点云用于三维定位地图，编排页可用俯视图描绘轨迹；文档把预览、同步和正式派发分为不同阶段。
+
+动画排练和地图预览不是实演安全保证，商业系统的可读文档也不等于底层源码开放。
+
+- [原文核对归档](../../sources/sites/last500-20261212-rank-720.md)。

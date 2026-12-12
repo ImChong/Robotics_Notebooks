@@ -24,6 +24,8 @@ sources:
   - ../../sources/sites/smolwam-vercel-app.md
   - ../../sources/repos/smolwam.md
 summary: "SmolWAM（arXiv:2610.13740，ML Collective）：保留 Cosmos Policy 预训练主干，单帧编码、缓存文本、保边界剪到 12/28 块并一步流读出，0.88B 参数、57 ms、LIBERO 95.5%（教师 98.2%）；仅仿真无真机，长时域受剪枝影响更大；代码与权重已开源。"
+original:
+  - ../../sources/papers/last500-20261212-rank-606.md
 ---
 
 # SmolWAM：把世界-动作模型压到边缘设备
@@ -172,3 +174,12 @@ sequenceDiagram
 - [SmolWAM GitHub](https://github.com/iitimii/SmolWAM)
 - [SmolWAM 权重](https://huggingface.co/timiiowolabi/SmolWAM)
 - [Cosmos Policy 仓库](https://github.com/NVlabs/cosmos-policy)
+
+
+## 一手证据核对：附录 A.3–A.5、表 2；全文 v1
+
+作者在 L4 的单次无争用查询中，累计去掉未来图像解码、改单帧编码并保留文本注意力效应，将未再训练的 Cosmos Policy 从 1.83 降到 0.23 秒每动作块。
+
+这是教师权重和整条推理管线的消融，不是 SmolWAM 本身的边缘设备延迟；闭环筛选样本不足以分辨细微差异。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-606.md)。

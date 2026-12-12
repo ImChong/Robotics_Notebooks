@@ -6,12 +6,14 @@ tags:
   - cpg
   - rl
 status: complete
-updated: 2026-10-03
+updated: 2026-12-12
 arxiv: "2609.25687"
 related:
   - ../tasks/locomotion.md
   - ../methods/reinforcement-learning.md
+original: ../../sources/papers/last500-20261212-592.md
 sources:
+  - ../../sources/papers/last500-20261212-592.md
   - ../../sources/papers/sg-cpg-actuator-degradation_arxiv_2609_25687.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md
 summary: "SG-CPG（arXiv:2609.25687）：冻结健康 CPG + 严重度门控残差协调 + 弱腿振幅门；Go2 最高 93% 小腿力矩退化仍多数通过。"
@@ -99,6 +101,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-592.md)
+
 - [sg-cpg-actuator-degradation_arxiv_2609_25687.md](../../sources/papers/sg-cpg-actuator-degradation_arxiv_2609_25687.md)
 - [wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md)
 - [arXiv:2609.25687](https://arxiv.org/abs/2609.25687)
@@ -106,3 +110,19 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2609.25687)
+
+
+## 原文边界核对
+
+表 I 对比连续退化下的 SG-CPG 和普通 CPG 等控制；论文把缓慢变化的执行器退化与二元故障设定区别。
+
+严重度条件下的步态模拟不是实物长期老化试验，不能推广所有驱动机构。
+
+## 工程实践
+
+严重度条件下的步态模拟不是实物长期老化试验，不能推广所有驱动机构。
+
+
+## 局限与风险
+
+严重度条件下的步态模拟不是实物长期老化试验，不能推广所有驱动机构。

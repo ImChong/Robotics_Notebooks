@@ -17,11 +17,17 @@ sources:
   - ../../sources/sites/streameval-ai.md
   - ../../sources/repos/streameval.md
 summary: "StreamEval（arXiv:2610.28402）：交互式流式视频生成基准，含 5 类任务、300 个 15–300 秒用例与 10 项指标；评测增量请求执行、状态一致性、视觉保真与视听协调。"
+original:
+  - ../../sources/papers/last500-20261212-rank-624.md
 ---
 
 # StreamEval：交互式流式视频生成评测基准
 
 **StreamEval** 评测模型在持续生成视频时响应逐步到达的请求、维持内容与状态一致性的能力（arXiv:2610.28402）。
+
+## 一句话定义
+
+StreamEval 把数字人对话、表演、世界生成和两类流式编辑分开；固定头像系统只能按各自开场帧评身份一致性。
 
 ## 英文缩写速查
 
@@ -134,3 +140,12 @@ StreamEval 面向生成式视频系统；它不能证明视频可供机器人策
 
 - [StreamEval Leaderboard](https://streameval.ai) — 查看分任务与分指标公开结果
 - [StreamEval 代码仓](https://github.com/StreamEval/StreamEval) — 查看评测协议、适配接口和运行说明
+
+
+## 一手证据核对：§3–4、表 1–4 及评测附录；全文 v1
+
+StreamEval 把数字人对话、表演、世界生成和两类流式编辑分开；固定头像系统只能按各自开场帧评身份一致性。
+
+开放头像和固定头像的身份分不可直当同口径，且编辑结果表有评测后选择展示子集，报告数不等于全部配置数。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-624.md)。

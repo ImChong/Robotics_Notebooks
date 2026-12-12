@@ -19,6 +19,8 @@ sources:
   - ../../sources/repos/spiking_periodic_orbit_stabilization.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 summary: "Spiking Periodic Orbit Stabilization（arXiv:2610.37310）：将欠驱动机器人的周期轨道稳定问题化为周期线性时变系统，再把基于李雅普诺夫的贪心设计扩展到脉冲控制。"
+original:
+  - ../../sources/papers/last500-20261212-rank-614.md
 ---
 
 # Spiking Periodic Orbit Stabilization（arXiv:2610.37310）
@@ -34,6 +36,14 @@ summary: "Spiking Periodic Orbit Stabilization（arXiv:2610.37310）：将欠驱
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | Spiking Periodic Orbit Stabilization | Spiking Neuromorphic Control for Periodic Orbits Stabilization in Underactuated Robots: A Greedy Lyapunov-Based Approach | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+测试中的邻域收敛不同于非线性闭环鲁棒稳定的完整证明；频繁触发还受未建模运动、测量噪声和延迟影响。
+
+## 局限与风险
+
+测试中的邻域收敛不同于非线性闭环鲁棒稳定的完整证明；频繁触发还受未建模运动、测量噪声和延迟影响。
 
 ## 为什么重要
 
@@ -106,3 +116,12 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.37310)
 - [https://gitlab.com/-/snippets/4807338](https://gitlab.com/-/snippets/4807338)
+
+
+## 一手证据核对：物理实验与图 3–4、结论；全文 v1
+
+作者将周期轨道附近的动力学做横向线性化，再用 Lyapunov 规则触发脉冲；物理平台测试中横向状态收敛到原点的邻域。
+
+测试中的邻域收敛不同于非线性闭环鲁棒稳定的完整证明；频繁触发还受未建模运动、测量噪声和延迟影响。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-614.md)。

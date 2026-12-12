@@ -19,6 +19,8 @@ sources:
   - ../../sources/repos/trails.md
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
 summary: "TRAILS（arXiv:2611.03254）：把室内布局、贝塞尔路径和速度曲线联合生成，控制运动约束与实验变量；适用于虚拟导航和遥临场研究，不应把场景生成能力等同真实导航成功率。"
+original:
+  - ../../sources/papers/last500-20261212-rank-661.md
 ---
 
 # TRAILS（arXiv:2611.03254）
@@ -34,6 +36,14 @@ summary: "TRAILS（arXiv:2611.03254）：把室内布局、贝塞尔路径和速
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | TRAILS | TRAILS: Trajectory Generation for Automated Indoor Locomotion Studies | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+依赖模块库与启发式优化，生成样本面向仿真；VIF 阈值只排除线性共线风险，未排除非线性关联。
+
+## 局限与风险
+
+依赖模块库与启发式优化，生成样本面向仿真；VIF 阈值只排除线性共线风险，未排除非线性关联。
 
 ## 为什么重要
 
@@ -105,3 +115,12 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2611.03254)
 - [https://github.com/JucciK/Trails](https://github.com/JucciK/Trails)
+
+
+## 一手证据核对：路径实验、表 I、局限；全文 v1
+
+TRAILS 可生成相同时长但曲率和离墙距离不同的室内轨迹，速度按恒速和恒加速度片段建模。
+
+依赖模块库与启发式优化，生成样本面向仿真；VIF 阈值只排除线性共线风险，未排除非线性关联。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-661.md)。

@@ -21,6 +21,8 @@ sources:
   - ../../sources/sites/veriflm.md
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
 summary: "VerifLM（arXiv:2611.03268）：将编辑图像里的目标关系转成六自由度物体位姿，再经多世界物理验证筛选；在几何与物理参数不确定时检查候选，避免只看图像觉得摆放合理。"
+original:
+  - ../../sources/papers/last500-20261212-rank-676.md
 ---
 
 # VerifLM（arXiv:2611.03268）
@@ -36,6 +38,14 @@ summary: "VerifLM（arXiv:2611.03268）：将编辑图像里的目标关系转�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | VerifLM | VerifLM: Physically Verified Image-Edit-Guided Goal Pose Generation for Robotic Manipulation | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+重建遗漏接触几何或编辑模型误解任务均会导致验证偏差；数字孪生通过不是真实接触保证。
+
+## 局限与风险
+
+重建遗漏接触几何或编辑模型误解任务均会导致验证偏差；数字孪生通过不是真实接触保证。
 
 ## 为什么重要
 
@@ -100,3 +110,12 @@ flowchart LR
 - [arXiv PDF](https://arxiv.org/pdf/2611.03268)
 - [项目页](https://veriflm.github.io/VerifLM-webpage/)
 - [https://github.com/trustworthyrobotics/VerifLM](https://github.com/trustworthyrobotics/VerifLM)
+
+
+## 一手证据核对：表 V–VI、结论；全文 v1
+
+VerifLM 对图像编辑产生的目标姿态，使用并行候选物理配置复核；作者在 Stack Cups 的消融中从单世界 4/24 到并行验证 13/24。
+
+重建遗漏接触几何或编辑模型误解任务均会导致验证偏差；数字孪生通过不是真实接触保证。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-676.md)。

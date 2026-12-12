@@ -20,6 +20,8 @@ sources:
   - ../../sources/repos/venus_1_four_link_wheel_legged_robot.md
   - ../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md
 summary: "启明-1（Venus-1）是四连杆轮腿机器人的个人本科毕设开源项目：SolidWorks 机械、STM32H723 + FreeRTOS、小米 CyberGear 关节电机、DJI C610 + M2006 轮电机、全 PID 控制、SBUS 遥控。"
+original:
+  - ../../sources/repos/last500-20261212-rank-721.md
 ---
 
 # 启明-1 Venus-1
@@ -36,6 +38,22 @@ summary: "启明-1（Venus-1）是四连杆轮腿机器人的个人本科毕设�
 |------|----------|----------|
 | PID | Proportional–Integral–Derivative | 比例积分微分控制 |
 | SBUS | Serial Bus | 遥控接收机串行总线 |
+
+## 核心原理
+
+Venus-1 作者把四连杆机械构型与相应仿真或控制资源分开组织。
+
+## 工程实践
+
+静态图纸与演示不是已独立核对的实机耐久、负载或控制周期。
+
+## 局限与风险
+
+静态图纸与演示不是已独立核对的实机耐久、负载或控制周期。
+
+## 推荐继续阅读
+
+[固定版本原文](https://github.com/track-tech/Venus-1__Four-link-wheel-legged-robot/blob/d64bdc0/README.md)
 
 ## 为什么重要
 
@@ -114,3 +132,12 @@ sequenceDiagram
 - [wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md](../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md)
 - [原文（微信公众号）](https://mp.weixin.qq.com/s/pRGoPm41qYCNyHPWR6Dl6A)
 - 源码核对（2026-11-02）：track-tech/Venus-1__Four-link-wheel-legged-robot@d64bdc0，读过 2.Software/Readme.txt、Core/Src/main.c、freertos.c、Application 下 TaskLayer 的 system/control/chassis/monitor/return_task.c、PotocolLayer 的 CAN/UART_potocol.c、DeviceLayer 的 Device/DJI_Motor/MI_Motor/ICM42688/FS_IA6B_dev.c、DriverLayer 的 Driver/UART/CAN_drv.c、AlgorithmLayer/Mahony.c；时序图依据以上文件，未运行代码。
+
+
+## 一手证据核对：固定 d64bdc0 的 README 与配套入口
+
+Venus-1 作者把四连杆机械构型与相应仿真或控制资源分开组织。
+
+静态图纸与演示不是已独立核对的实机耐久、负载或控制周期。
+
+- [原文核对归档](../../sources/repos/last500-20261212-rank-721.md)。

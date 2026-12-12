@@ -19,6 +19,8 @@ sources:
   - ../../sources/sites/tilde.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
 summary: "TILDE（arXiv:2610.25376）：TILDE同时学习示范、学生访问状态和教师恢复轨迹，用奖励模型触发接管；三项真机任务展示蒸馏收益，避免只在成功示范分布上模仿教师。"
+original:
+  - ../../sources/papers/last500-20261212-rank-656.md
 ---
 
 # TILDE（arXiv:2610.25376）
@@ -34,6 +36,14 @@ summary: "TILDE（arXiv:2610.25376）：TILDE同时学习示范、学生访问�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | TILDE | TILDE: Teacher-in-the-Loop Distillation from Embodied Foundation Models | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+使用新学生任务表现不能证明覆盖所有未见失效分布；采集恢复数据的额外成本也需单列。
+
+## 局限与风险
+
+使用新学生任务表现不能证明覆盖所有未见失效分布；采集恢复数据的额外成本也需单列。
 
 ## 为什么重要
 
@@ -115,3 +125,12 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.25376)
 - [项目页](https://hku-sail.github.io/TILDE/)
+
+
+## 一手证据核对：附录局限、表 12–15；全文 v1
+
+TILDE 分别统计真实操作的成功结果和恢复数据采集量，适应环节不是直接拿现有离线示范做单次训练。
+
+使用新学生任务表现不能证明覆盖所有未见失效分布；采集恢复数据的额外成本也需单列。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-656.md)。

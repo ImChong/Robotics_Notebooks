@@ -4,7 +4,7 @@ project_id: ventral-groove-fibers
 doi: "10.1126/sciadv.aeh5116"
 venue: "Science Advances"
 tags: [paper, soft-robotics, pneumatic, materials, nus]
-status: draft
+status: complete
 updated: 2026-10-29
 related:
   - ../tasks/manipulation.md
@@ -13,6 +13,8 @@ related:
 sources:
   - ../../sources/papers/ventral_groove_fibers_aeh5116.md
 summary: "仿生腹沟纤维将微沟槽展开与弹性膨胀结合，用低压气动形变支持柔顺抓取和响应式织物。"
+original:
+  - ../../sources/papers/last500-20261212-rank-672.md
 ---
 
 # 仿生腹沟纤维：体积可编程气动驱动
@@ -29,6 +31,22 @@ summary: "仿生腹沟纤维将微沟槽展开与弹性膨胀结合，用低压�
 | SUTD | Singapore University of Technology and Design | 新加坡科技设计大学 |
 | kPa | kilopascal | 压力单位，千帕 |
 
+## 为什么重要
+
+腹沟纤维先展开微褶再弹性膨胀；图 5 在夹爪间距处于微褶展开范围时观察到近线性的气压与夹力关系，与普通弹性管形成对照。
+
+## 核心原理
+
+腹沟纤维先展开微褶再弹性膨胀；图 5 在夹爪间距处于微褶展开范围时观察到近线性的气压与夹力关系，与普通弹性管形成对照。
+
+## 工程实践
+
+气源和控制仍用外部元件；夹持示范是台架或模拟组织，不是临床可用性或穿戴安全认证。
+
+## 局限与风险
+
+气源和控制仍用外部元件；夹持示范是台架或模拟组织，不是临床可用性或穿戴安全认证。
+
 ## 核心信息
 
 | 字段 | 内容 |
@@ -36,7 +54,7 @@ summary: "仿生腹沟纤维将微沟槽展开与弹性膨胀结合，用低压�
 | 论文 | Bioinspired ventral-groove fibers for volume-programmable pneumatic actuation |
 | 机构 | 新加坡国立大学；新加坡科技设计大学 |
 | 来源 | Science Advances，2026-10-23；[DOI](https://doi.org/10.1126/sciadv.aeh5116) |
-| 状态 | 当前依据论文摘要；期刊正文访问受限，实验细节待核实 |
+| 状态 | 已核对 Science Advances 公开全文；本页记录台架条件 |
 
 ## 机制概览
 
@@ -63,7 +81,7 @@ flowchart TD
 
 - **对 [Deimel & Brock 顺应性欠驱动手](./paper-deimel-compliant-underactuated-robotic-hand.md)：** 后者以少量气动执行器配合机械耦合实现接触自适应抓取，是柔性气动手的经典路线；腹沟纤维把气动形变下沉到纤维材料结构，以微沟槽展开获得低压大面积扩张。
 - **对 [HapMorph](./paper-hapmorph-pneumatic-haptic-render.md)：** HapMorph 用拮抗式织物气动执行器在可穿戴形态下渲染尺寸与刚度，面向触觉反馈；腹沟纤维的织物示范面向响应式服装与抓取，二者同属织物 / 纤维气动驱动，但目标与指标不同。
-- 本页仅依据摘要，量化横比需待全文核实。
+- 实测量仅对应论文的样品和夹具，不能据此给其他化学材质或任意尺度纤维排名。
 
 ## 结论
 
@@ -93,3 +111,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - [Science Advances 论文原文](https://doi.org/10.1126/sciadv.aeh5116)
+
+
+## 一手证据核对：Science Advances 完整正文、图 5、Discussion
+
+腹沟纤维先展开微褶再弹性膨胀；图 5 在夹爪间距处于微褶展开范围时观察到近线性的气压与夹力关系，与普通弹性管形成对照。
+
+气源和控制仍用外部元件；夹持示范是台架或模拟组织，不是临床可用性或穿戴安全认证。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-672.md)。

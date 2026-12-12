@@ -23,6 +23,8 @@ sources:
   - ../../sources/sites/trackeverything-project.md
   - ../../sources/repos/trackeverything.md
 summary: "TrackEverything（arXiv:2609.30222，CMU × Meta）把视频按滑窗还原为世界系持久 3D 点云，以端点优先、动态点轨迹细化、3D WAFT 与跨窗体素去重，将全可见点跟踪扩展到 1000+ 帧 / 40 GB 显存；官方代码仍待发布。"
+original:
+  - ../../sources/papers/last500-20261212-rank-660.md
 ---
 
 # TrackEverything（Long-Horizon Dense 3D Point Tracking）
@@ -159,3 +161,12 @@ TrackEverything 的主要贡献是用跨窗世界系去重，把全帧稠密 3D 
 
 - [TrackEverything: Long Horizon Dense Tracking via De-Duplicating 3D Scene Representations](https://arxiv.org/html/2609.30222v1) — 论文方法、全长视频指标与局限。
 - [TrackEverything 项目页](https://trackeverything.github.io/) — 长视频可视化、基线比较与失败案例。
+
+
+## 一手证据核对：附录 A.2、表 3–4；全文 v1
+
+TAPVid-3D 的全长设置下提前合并使平均速度从 12.6 到 23.1 FPS，所列三个数据集平均 APD-P 从 31.2 到 31.3。
+
+吞吐与跟踪精度需按相同跟踪器、视频长度和数据集比较；此对照不是部署机器人的观测到控制时延。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-660.md)。

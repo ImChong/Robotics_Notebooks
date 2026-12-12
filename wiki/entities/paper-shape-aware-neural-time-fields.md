@@ -6,7 +6,7 @@ tags:
   - motion-planning
   - planning
 status: complete
-updated: 2026-11-01
+updated: 2026-12-12
 arxiv: "2610.22762"
 code: https://github.com/Ymz2006/Shape-NTFields
 related:
@@ -14,7 +14,9 @@ related:
   - ../tasks/locomotion.md
   - ../concepts/sim2real.md
   - ../overview/embodied-station-2026-11-01-56-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-594.md
 sources:
+  - ../../sources/papers/last500-20261212-594.md
   - ../../sources/papers/shape_aware_neural_time_fields_arxiv_2610_22762.md
   - ../../sources/repos/shape_aware_neural_time_fields.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
@@ -74,7 +76,7 @@ sequenceDiagram
 ## 实验与评测
 
 - 公众号未给具体数字，本页不引用。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -97,6 +99,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-594.md)
+
 - [shape_aware_neural_time_fields_arxiv_2610_22762.md](../../sources/papers/shape_aware_neural_time_fields_arxiv_2610_22762.md)
 - [wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md](../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md)
 - [arXiv:2610.22762](https://arxiv.org/abs/2610.22762)
@@ -105,3 +109,19 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.22762)
 - [https://github.com/Ymz2006/Shape-NTFields](https://github.com/Ymz2006/Shape-NTFields)
+
+
+## 原文边界核对
+
+表 I、II 的任务成功定义为无碰撞到达指定目标，并单列规划耗时。
+
+配置空间到达不等价完整真实操作成功，不在未知几何上引申为安全保证。
+
+## 工程实践
+
+配置空间到达不等价完整真实操作成功，不在未知几何上引申为安全保证。
+
+
+## 局限与风险
+
+配置空间到达不等价完整真实操作成功，不在未知几何上引申为安全保证。

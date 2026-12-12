@@ -21,6 +21,8 @@ sources:
   - ../../sources/sites/tempoloco-motion-adaptive-temporal-receptive-fields.md
   - ../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md
 summary: "TempoLoco（arXiv:2610.14753）：从长深度历史学习互补时间视图，再按本体状态与地形动态融合，让视觉提前量适应运动能力。"
+original:
+  - ../../sources/papers/last500-20261212-rank-647.md
 ---
 
 # TempoLoco（arXiv:2610.14753）
@@ -38,6 +40,14 @@ summary: "TempoLoco（arXiv:2610.14753）：从长深度历史学习互补时间
 | TRF | Temporal Receptive Field | 时间感受野 |
 | B2 | Unitree B2 | 四足平台 |
 | RL | Reinforcement Learning | 强化学习 |
+
+## 工程实践
+
+完整课程仅三种子、一个运动骨干和一种前进指令速度；FIFO 取样不直接校正采图时刻和重复帧。
+
+## 局限与风险
+
+完整课程仅三种子、一个运动骨干和一种前进指令速度；FIFO 取样不直接校正采图时刻和重复帧。
 
 ## 为什么重要
 
@@ -113,3 +123,12 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.14753)
 - [项目页](https://capability-aware.github.io/)
+
+
+## 一手证据核对：表 II–IV、物理实验和局限；全文 v1
+
+TempoLoco 在有限的时序步幅组里按动作状态选择深度历史，在物理 Unitree B2 做了验证；仍在每个策略步编码四个时间视图。
+
+完整课程仅三种子、一个运动骨干和一种前进指令速度；FIFO 取样不直接校正采图时刻和重复帧。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-647.md)。

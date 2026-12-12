@@ -16,6 +16,8 @@ sources:
   - ../../sources/papers/which-hand-was-late-bimanual-failure-diagnosis_arxiv_2610_37533.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
 summary: "Which Hand Was Late：哪只手延迟了？双臂工具使用中的失败诊断与恢复（arXiv:2610.37533）：系统分析不同传感器配置能够识别哪些失败原因，并建立基于诊断结果的恢复策略。实验发现，部分失败原因在被动观测下无法唯一确定，因此恢复策略需要根据可观测性决定直接修正还是进一步获取信息。"
+original:
+  - ../../sources/papers/last500-20261212-rank-691.md
 ---
 
 # Which Hand Was Late：哪只手延迟了？双臂工具使用中的失败诊断与恢复
@@ -32,6 +34,14 @@ summary: "Which Hand Was Late：哪只手延迟了？双臂工具使用中的失
 |------|----------|----------|
 | VLA | Vision-Language-Action | 视觉–语言–动作模型 |
 | IL | Imitation Learning | 模仿学习 |
+
+## 工程实践
+
+同世界回放的可识别性不同于未知物理环境的一般错误归因；恢复结果不是任意双臂控制证明。
+
+## 局限与风险
+
+同世界回放的可识别性不同于未知物理环境的一般错误归因；恢复结果不是任意双臂控制证明。
 
 ## 为什么重要
 
@@ -111,3 +121,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.37533)
+
+
+## 一手证据核对：表 1–2、附录 A；全文 v1
+
+作者把 386 项受阻尝试放回同一虚拟世界复核，每项最多回放两轮；分别测诊断类别和矫正后的表现。
+
+同世界回放的可识别性不同于未知物理环境的一般错误归因；恢复结果不是任意双臂控制证明。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-691.md)。

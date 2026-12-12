@@ -19,6 +19,8 @@ sources:
   - ../../sources/sites/when-no-worries-went-wrong.md
   - ../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md
 summary: "When No Worries Went Wrong（arXiv:2610.38400）：从长期人机交互工程案例提炼注意、知识、承诺、具身时序与动作权限等设计经验。"
+original:
+  - ../../sources/papers/last500-20261212-rank-690.md
 ---
 
 # When No Worries Went Wrong（arXiv:2610.38400）
@@ -34,6 +36,14 @@ summary: "When No Worries Went Wrong（arXiv:2610.38400）：从长期人机交�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | When No Worries Went Wrong | When "No Worries" Went Wrong: HRI Lessons for Foundation-Model Robots | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+分析是案例和审阅框架，不应将政策合规或完成动作直接写作可验证的安全保证。
+
+## 局限与风险
+
+分析是案例和审阅框架，不应将政策合规或完成动作直接写作可验证的安全保证。
 
 ## 为什么重要
 
@@ -108,3 +118,12 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.38400)
 - [项目页](https://elikh.github.io/social-hri-framework/)
+
+
+## 一手证据核对：表 I、案例讨论；全文 v1
+
+作者用审核政策在决策案例中区分动作是否执行与这次执行是否仍达成任务目的，指出下游告警本身并不能证明上游信息因果传播。
+
+分析是案例和审阅框架，不应将政策合规或完成动作直接写作可验证的安全保证。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-690.md)。

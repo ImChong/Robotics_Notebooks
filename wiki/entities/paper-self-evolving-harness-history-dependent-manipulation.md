@@ -5,14 +5,16 @@ tags:
   - long-horizon
   - manipulation
 status: complete
-updated: 2026-10-26
+updated: 2026-12-12
 arxiv: "2610.29560"
 project_id: self-evolving-harness-history-dependent-manipulation
 related:
   - ../overview/senlanke-weekly-2026-10-19-23-manipulation-technology-map.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
+original: ../../sources/papers/last500-20261212-587.md
 sources:
+  - ../../sources/papers/last500-20261212-587.md
   - ../../sources/papers/self-evolving-harness-history-dependent-manipulation_arxiv_2610_29560.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md
 summary: "Self-Evolving Harness：从视觉语言规划器到机器人智能体：面向历史依赖操作的自演化执行框架（arXiv:2610.29560）：研究自演化机器人执行框架，使视觉语言规划能力与历史信息管理、动作执行和反馈更新结合，支持持续的任务决策。"
@@ -110,6 +112,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-587.md)
+
 - [self-evolving-harness-history-dependent-manipulation_arxiv_2610_29560.md](../../sources/papers/self-evolving-harness-history-dependent-manipulation_arxiv_2610_29560.md)
 - [wechat_senlanke_weekly_manipulation_2026-10-19_23.md](../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md)
 - [arXiv:2610.29560](https://arxiv.org/abs/2610.29560)
@@ -118,3 +122,19 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.29560)
+
+
+## 原文边界核对
+
+表 1 的 SERA 在 RoboMME 各配置 16 项、各任务 50 回合，完整框架总体 51.38%。
+
+均匀任务平均的仿真结果不等于单项最优或在真实机器人长期稳定；图 3 的例子另读。
+
+## 工程实践
+
+均匀任务平均的仿真结果不等于单项最优或在真实机器人长期稳定；图 3 的例子另读。
+
+
+## 局限与风险
+
+均匀任务平均的仿真结果不等于单项最优或在真实机器人长期稳定；图 3 的例子另读。

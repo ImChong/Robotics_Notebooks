@@ -18,6 +18,8 @@ sources:
   - ../../sources/repos/plen2.md
   - ../../sources/blogs/wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md
 summary: "PLEN2 是日本 PLEN Project 的可打印开源人形机器人，仓库含固件（arduino/firmware）与 STL 文件，README 自称「The world's first printable open-source humanoid」。"
+original:
+  - ../../sources/repos/last500-20261212-rank-702.md
 ---
 
 # PLEN2
@@ -33,6 +35,22 @@ summary: "PLEN2 是日本 PLEN Project 的可打印开源人形机器人，仓�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | STL | Stereolithography file | 3D 打印常用网格文件格式 |
+
+## 核心原理
+
+PLEN2 的关节归零由 PLEN Utils 配置，动作文件和 Arduino 固件分目录；README 将 ControlServer 与 MotionEditor 独立列作配套。
+
+## 工程实践
+
+套件可组装且带固件，不等同于传感闭环强度、步态稳定或运动安全验证。
+
+## 局限与风险
+
+套件可组装且带固件，不等同于传感闭环强度、步态稳定或运动安全验证。
+
+## 推荐继续阅读
+
+[固定版本原文](https://github.com/plenprojectcompany/PLEN2/blob/48d46cf/README.md)
 
 ## 为什么重要
 
@@ -120,3 +138,12 @@ sequenceDiagram
 - [wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md](../../sources/blogs/wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md)
 - [原文（微信公众号）](https://mp.weixin.qq.com/s/UUwUAcKdVrlo-N60Oar3Xg)
 - 源码核对（2026-11-02）：plenprojectcompany/PLEN2@48d46cf，读过 README.md、arduino/firmware/firmware.ino、arduino/firmware/Protocol.cpp、arduino/firmware/MotionController.cpp、arduino/firmware/JointController.cpp、arduino/firmware/Soul.cpp；时序图依据以上文件，未运行代码。
+
+
+## 一手证据核对：固定 48d46cf 的 README、Getting Started 与版本表
+
+PLEN2 的关节归零由 PLEN Utils 配置，动作文件和 Arduino 固件分目录；README 将 ControlServer 与 MotionEditor 独立列作配套。
+
+套件可组装且带固件，不等同于传感闭环强度、步态稳定或运动安全验证。
+
+- [原文核对归档](../../sources/repos/last500-20261212-rank-702.md)。

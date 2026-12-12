@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, llm-agents, coding-agents, performance-modeling, google-deepmind, google, mit, stanford]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2609.05364"
 project_id: smart-design-docs
 related:
@@ -10,7 +10,9 @@ related:
   - ../concepts/agentic-coding-software-fundamentals.md
   - ../concepts/recursive-self-improvement.md
   - ../concepts/ai-agent-evaluation.md
+original: ../../sources/papers/last500-20261212-604.md
 sources:
+  - ../../sources/papers/last500-20261212-604.md
   - ../../sources/blogs/waytoagi_feishu_top_ai_papers_2026-09-07-09-13.md
   - ../../sources/papers/smart_design_docs_arxiv_2609_05364.md
 summary: "SMART（arXiv:2609.05364，Google/DeepMind/MIT/Stanford）：ML 性能建模库的主分支只放约 50 篇自然语言设计文档，编码子智能体按文档 DAG 重新生成全部实现；符号 Op IR + 快速分析/模调度两种模式，复现 DeepSeek-V3 TPU 服务建模，重建约 1.5–3 小时、约 100 美元。"
@@ -91,6 +93,12 @@ sequenceDiagram
     Orc-->>Eng: 日志（卡点 / bug）用于改文档
 ```
 
+## 原文边界核对
+
+论文的方法是把自然语言设计说明当主维护对象，编码智能体据此生成性能模型实现，并以对照片段考察文档与代码的同步。
+
+这不是任意代码可自动生成无误或可替代统一性能基准，公开论文与公开可运行项目分开。
+
 ## 工程实践
 
 - 想借鉴时，先在小库上试“文档为源”：为每个模块写带逐步示例的文档，并附一个精确期望输出的对账用例。
@@ -139,6 +147,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-604.md)
+
 - [waytoagi_feishu_top_ai_papers_2026-09-07-09-13.md](../../sources/blogs/waytoagi_feishu_top_ai_papers_2026-09-07-09-13.md) — 周报线索
 - [smart_design_docs_arxiv_2609_05364.md](../../sources/papers/smart_design_docs_arxiv_2609_05364.md) — 论文归档
 - [arXiv:2609.05364](https://arxiv.org/abs/2609.05364)
@@ -147,3 +157,8 @@ sequenceDiagram
 
 - [arXiv HTML 全文](https://arxiv.org/html/2609.05364v1)
 - [DAIR Academy 论文页（周报线索）](https://academy.dair.ai/papers/design-docs-are-all-you-need-an-ai-native-machine-learning-performance-tool-2609.05364)
+
+
+## 核心原理
+
+论文的方法是把自然语言设计说明当主维护对象，编码智能体据此生成性能模型实现，并以对照片段考察文档与代码的同步。

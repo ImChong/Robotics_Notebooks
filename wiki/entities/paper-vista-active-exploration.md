@@ -17,6 +17,8 @@ sources:
   - ../../sources/repos/vista-agenticei.md
   - ../../sources/sites/vista-active-exploration.md
 summary: "VISTA：元智能体主动探索仿真、演化机器人 harness，并以冻结候选的自主评估选择版本。"
+original:
+  - ../../sources/papers/last500-20261212-rank-683.md
 ---
 
 # VISTA: Active Exploration for Self-Improvement in Embodied Agents / 具身智能体主动探索与自我改进
@@ -212,3 +214,12 @@ LIBERO-Pro 的 T 与 S 设定分别为 96.5%（由表 1 四列平均计算）与
 - [论文全文 v1（arXiv HTML）](https://arxiv.org/html/2610.35051v1)
 - [项目页（含视频与图示）](https://agenticei.github.io/VISTA-page/)
 - [官方 LIBERO-Pro 运行说明](https://github.com/AgenticEI/VISTA/blob/main/docs/libero.md)
+
+
+## 一手证据核对：表 2–3、局限；全文 v1
+
+VISTA 在复用执行证据的开发轮次中改善策略；作者表 3 的 RoboTwin 成功率从 48.5% 到 74.0%。
+
+论文明确所有评测为仿真，不能宣称真机可安全自主探索。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-683.md)。

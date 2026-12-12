@@ -19,6 +19,8 @@ sources:
   - ../../sources/sites/trajwam.md
   - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
 summary: "TrajWAM（arXiv:2610.25763）：TrajWAM用目标掩码轨迹引导未来表示，再分步蒸馏实现单步推理；动态仿真与传送带、转盘抓取验证，但主要处理目标独立运动的场景。"
+original:
+  - ../../sources/papers/last500-20261212-rank-662.md
 ---
 
 # TrajWAM（arXiv:2610.25763）
@@ -35,6 +37,14 @@ summary: "TrajWAM（arXiv:2610.25763）：TrajWAM用目标掩码轨迹引导未�
 |------|----------|----------|
 | TrajWAM | TrajWAM: An Efficient Trajectory-Guided World Action Model for Dynamic Robotic Manipulation | 本文方法 / 基准的简称 |
 | WAM | World Action Model | 世界–动作联合模型 |
+
+## 工程实践
+
+不能把专用子集结果推广到所有动态任务；蒸馏训练用的中间监督与部署管线必须区分。
+
+## 局限与风险
+
+不能把专用子集结果推广到所有动态任务；蒸馏训练用的中间监督与部署管线必须区分。
 
 ## 为什么重要
 
@@ -114,3 +124,12 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.25763)
 - [项目页](https://kevingeng3.github.io/TrajWAM/)
+
+
+## 一手证据核对：表 III / VII / VIII 与附录；全文 v1
+
+TrajWAM 将轨迹作为动作世界模型的条件；动作蒸馏比较中 CD/DMD 学生由教师检查点初始化，DOMINO 的 12 项子集只用于评估。
+
+不能把专用子集结果推广到所有动态任务；蒸馏训练用的中间监督与部署管线必须区分。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-662.md)。

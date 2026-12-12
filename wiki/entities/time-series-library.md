@@ -12,11 +12,17 @@ related:
   - ../concepts/sensor-fusion.md
 sources:
   - ../../sources/repos/time-series-library.md
+original:
+  - ../../sources/repos/last500-20261212-rank-719.md
 ---
 
 # Time-Series-Library（TSLib）
 
 TSLib 是面向深度时间序列分析的开源实验库，可用于比较模型及开发模型，覆盖长短期预测、缺失值补全、异常检测和分类。
+
+## 一句话定义
+
+TSLib 统一长短期预测、插补、异常和分类接口；维护者说明旧基准不再适合判断当前全部研究进展，建议新版基准。
 
 ## 英文缩写速查
 
@@ -26,6 +32,10 @@ TSLib 是面向深度时间序列分析的开源实验库，可用于比较模�
 | MSE | Mean Squared Error | 长期预测使用的均方误差 |
 | MAE | Mean Absolute Error | 预测评测中的平均绝对误差 |
 | DTW | Dynamic Time Warping | 可选的序列距离指标 |
+
+## 为什么重要
+
+TSLib 统一长短期预测、插补、异常和分类接口；维护者说明旧基准不再适合判断当前全部研究进展，建议新版基准。
 
 ## 流程总览
 
@@ -89,3 +99,12 @@ sequenceDiagram
 ## 推荐继续阅读
 
 - [官方 README 与实验脚本](https://github.com/thuml/Time-Series-Library/tree/4e938a1767106324dd753b2a44832bf870a0252e)
+
+
+## 一手证据核对：官方 README 全文、2026.04 维护说明
+
+TSLib 统一长短期预测、插补、异常和分类接口；维护者说明旧基准不再适合判断当前全部研究进展，建议新版基准。
+
+实现仍可作复现基线，不能把旧榜单细微提升当成现在方法的通用优势。
+
+- [原文核对归档](../../sources/repos/last500-20261212-rank-719.md)。

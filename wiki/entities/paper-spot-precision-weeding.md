@@ -17,6 +17,8 @@ sources:
   - ../../sources/papers/spot-precision-weeding_arxiv_2609_20048.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md
 summary: "Spot 精准除草（arXiv:2609.20048）：Boston Dynamics Spot 刚性安装铣削除草工具；足端不动、用本体 DoF 定位工具；集成检测、规划与室内外流程。"
+original:
+  - ../../sources/papers/last500-20261212-rank-616.md
 ---
 
 # Spot 精准除草（arXiv:2609.20048）
@@ -34,6 +36,14 @@ summary: "Spot 精准除草（arXiv:2609.20048）：Boston Dynamics Spot 刚性�
 | DoF | Degrees of Freedom | 自由度 |
 | SLAM | Simultaneous Localization and Mapping | 同步定位与建图 |
 | CV | Computer Vision | 计算机视觉 |
+
+## 工程实践
+
+表 4 的 82% 是室内已检出目标的触达率，不是真实农田物理除草率；不含感知漏检。
+
+## 局限与风险
+
+表 4 的 82% 是室内已检出目标的触达率，不是真实农田物理除草率；不含感知漏检。
 
 ## 为什么重要
 
@@ -105,3 +115,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2609.20048)
+
+
+## 一手证据核对：§4–5、表 4；全文 v1
+
+室内的 88 个已检出人工杂草目标中，末端正确触到 72 个，12 个因跟踪不佳失败、4 个超出工作区。
+
+表 4 的 82% 是室内已检出目标的触达率，不是真实农田物理除草率；不含感知漏检。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-616.md)。

@@ -18,6 +18,8 @@ sources:
   - ../../sources/sites/td-aug-project.md
   - ../../sources/repos/td-aug.md
 summary: "TD-Aug（arXiv:2610.19129）：用 flow matching 训练的几何视界模型（GHM）从离线数据采样可达的未来状态作想象目标，增广目标条件 BC；OGBench pointmaze stitch 平均 31 到 79、视觉 antmaze 29 到 56；代码 td-aug/td-aug（MIT）与 HF 数据集已公开。"
+original:
+  - ../../sources/papers/last500-20261212-rank-643.md
 ---
 
 # TD-Aug：想象可达目标来增广目标条件行为克隆
@@ -25,6 +27,10 @@ summary: "TD-Aug（arXiv:2610.19129）：用 flow matching 训练的几何视界
 **TD-Aug 训练一个几何视界模型（GHM）去逼近行为混合策略的后继测度，从中采样"从当前状态可达的未来状态"当作想象目标，与真实未来状态混合后训练目标条件行为克隆（BC），从而在离线数据上拼接出未见过的技能组合。**
 
 论文 *Imagining Goals with Geometric Horizon Models for Policy Generalization*（[arXiv:2610.19129](https://arxiv.org/abs/2610.19129)，[项目页](https://td-aug.github.io/)，[代码](https://github.com/td-aug/td-aug)）。
+
+## 一句话定义
+
+TD-Aug 用多步几何时域模型构造目标；pointmaze 的 giant-stitch 条件中行为克隆本身为 0%，加 TD-Aug 后三种子平均为 54%（标准差 17 点）。
 
 ## 英文缩写速查
 
@@ -156,3 +162,12 @@ sequenceDiagram
 
 - [TD-Aug 项目页](https://td-aug.github.io/)
 - [Hugging Face 数据集](https://huggingface.co/datasets/daniellawson9999/tdaug-datasets)
+
+
+## 一手证据核对：表 1、附录 A；全文 v1
+
+TD-Aug 用多步几何时域模型构造目标；pointmaze 的 giant-stitch 条件中行为克隆本身为 0%，加 TD-Aug 后三种子平均为 54%（标准差 17 点）。
+
+这一表现针对离线拼接测试和最后三个检查点平均，非通用长程推理证明；巨大场景仍有明显种子差异。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-643.md)。

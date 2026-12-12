@@ -23,11 +23,17 @@ sources:
   - ../../sources/papers/unitas_arxiv_2610_12099.md
   - ../../sources/sites/unitas-project.md
   - ../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md
+original:
+  - ../../sources/papers/last500-20261212-rank-666.md
 ---
 
 # UNITAS
 
 **UNITAS**（*A 3D-Native World Action Model for Embodied Manipulation*，arXiv:2610.12099，2026-10-08，Under review）是一个 **3D 原生的世界–动作模型（WAM）**：不再用视频/图像潜变量表示世界，而是把观测、机器人动作与场景动力学放进同一个度量 3D 坐标系，用 **点轨迹** 同时表示夹爪/人手运动（action flow）和场景点的响应运动（scene flow），1.7B 参数，既能直接输出动作，也能做动作条件的场景预测。
+
+## 一句话定义
+
+UNITAS 把 3D 场景与动作预测共同纳入世界动作模型；RoboTwin 另区分干净与随机化示范的运行条件，并报告闭环动作–场景一致性。
 
 ## 英文缩写速查
 
@@ -158,3 +164,12 @@ flowchart LR
 - [UNITAS 项目页](https://unitas-wam.github.io)
 - [UNITAS GitHub（推理/评测代码与权重）](https://github.com/DexForce/UNITAS)
 - [arXiv HTML 全文](https://arxiv.org/html/2610.12099v1)
+
+
+## 一手证据核对：附录表 10–13、正文架构；全文 v1
+
+UNITAS 把 3D 场景与动作预测共同纳入世界动作模型；RoboTwin 另区分干净与随机化示范的运行条件，并报告闭环动作–场景一致性。
+
+预测一致性并不等于任务成功，台架指标不能代替物理碰撞或传感误差测试。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-666.md)。

@@ -6,7 +6,7 @@ tags:
   - vla
   - policy-deployment
 status: complete
-updated: 2026-11-03
+updated: 2026-12-12
 arxiv: "2611.00158"
 project: https://robotlimp.github.io/
 code: https://github.com/benedictquartey/robotlimp
@@ -16,7 +16,9 @@ related:
   - ../methods/reinforcement-learning.md
   - ../concepts/llm-robotics-control-interfaces.md
   - ../overview/embodied-station-2026-11-03-49-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-575.md
 sources:
+  - ../../sources/papers/last500-20261212-575.md
   - ../../sources/papers/scaling_trusted_autonomy_arxiv_2611_00158.md
   - ../../sources/repos/scaling_trusted_autonomy.md
   - ../../sources/sites/scaling-trusted-autonomy.md
@@ -77,7 +79,7 @@ sequenceDiagram
 ## 实验与评测
 
 - 公众号转述：其保证仍依赖模型假设，不能等同无条件可靠。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -101,6 +103,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-575.md)
+
 - [scaling_trusted_autonomy_arxiv_2611_00158.md](../../sources/papers/scaling_trusted_autonomy_arxiv_2611_00158.md)
 - [wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md](../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md)
 - [arXiv:2611.00158](https://arxiv.org/abs/2611.00158)
@@ -110,3 +114,19 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2611.00158)
 - [项目页](https://robotlimp.github.io/)
 - [https://github.com/benedictquartey/robotlimp](https://github.com/benedictquartey/robotlimp)
+
+
+## 原文边界核对
+
+博士论文表 3.2 将一轮规划的时序对齐与计划满足空间和时间约束的成功率分列；§3.6 说明 NLMC 的隐含语义问题。
+
+高计划成功不代表最终实机执行或全部隐式偏好已处理，技术报告题名不等于新的统一基准。
+
+## 工程实践
+
+高计划成功不代表最终实机执行或全部隐式偏好已处理，技术报告题名不等于新的统一基准。
+
+
+## 局限与风险
+
+高计划成功不代表最终实机执行或全部隐式偏好已处理，技术报告题名不等于新的统一基准。

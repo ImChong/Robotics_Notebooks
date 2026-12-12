@@ -11,6 +11,8 @@ related:
 sources:
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
 summary: "调整Buehler时钟慢速相位的位置，使推进剪切力与足够的地形法向支撑在时间上重合，并用 颗粒阻力模型解释最佳时序随坡度变化的原因。 ·"
+original:
+  - ../../sources/papers/last500-20261212-rank-649.md
 ---
 
 # 面向颗粒斜坡有效运动的地形依赖周期内腿部时序
@@ -107,3 +109,12 @@ flowchart LR
 
 - [arXiv 原文](https://arxiv.org/abs/2610.04144)
 - [Locomotion任务页](../tasks/locomotion.md)
+
+
+## 一手证据核对：力测量实验、表 I、§V；全文 v1
+
+15° 颗粒坡上，恒角速度步态的上坡位移仅 0.71 cm，适配的 Buehler-clock 步态为 3.85 cm；两者按文中相同周期比较。
+
+百分比提升以很小基准为分母；松散颗粒地形和测力条件不代表刚性地面或全部速度。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-649.md)。

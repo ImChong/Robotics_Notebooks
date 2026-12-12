@@ -21,6 +21,8 @@ sources:
   - ../../sources/sites/vlda.md
   - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
 summary: "VLDA（arXiv:2610.25874）：VLDA以紧凑Delta表示任务相关变化，结合局部过滤、全局锚定与动作去噪；多仿真基准和双臂真机测试支持这条路线，减少完整未来预测的负担。"
+original:
+  - ../../sources/papers/last500-20261212-rank-686.md
 ---
 
 # VLDA（arXiv:2610.25874）
@@ -36,6 +38,14 @@ summary: "VLDA（arXiv:2610.25874）：VLDA以紧凑Delta表示任务相关变�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | VLDA | Vision-Language-Delta-Action: Learning Compact Deltas as Actionable Transition Interfaces for Robotic Manipulation | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+长程一致性仍是公开限制，不把短期仿真轨迹精度外推到难恢复的真机操作。
+
+## 局限与风险
+
+长程一致性仍是公开限制，不把短期仿真轨迹精度外推到难恢复的真机操作。
 
 ## 为什么重要
 
@@ -108,3 +118,12 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2610.25874)
 - [项目页](https://baidu-baige.github.io/LoongForge/projects/vlda.html)
 - [https://github.com/baidu-baige/LoongForge/tree/master/cookbook/loongforge-vlda](https://github.com/baidu-baige/LoongForge/tree/master/cookbook/loongforge-vlda)
+
+
+## 一手证据核对：附录表 12–14、§D.5；全文 v1
+
+VLDA 将紧凑的转移差分作为动作接口，分别消融注入策略、潜差分到动作流形的对应关系。
+
+长程一致性仍是公开限制，不把短期仿真轨迹精度外推到难恢复的真机操作。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-686.md)。

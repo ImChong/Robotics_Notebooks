@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, objectnav, zero-shot, semantic-navigation, habitat, uts, training-free]
 status: complete
-updated: 2026-09-23
+updated: 2026-12-12
 arxiv: "2607.25448"
 code: https://github.com/UTS-RI/RPV-SemNav
 related:
@@ -11,7 +11,9 @@ related:
   - ../concepts/embodied-semantic-cognitive-map.md
   - ../concepts/vision-language-feature-fusion.md
   - ./habitat-sim.md
+original: ../../sources/papers/last500-20261212-554.md
 sources:
+  - ../../sources/papers/last500-20261212-554.md
   - ../../sources/papers/rpv_semnav_arxiv_2607_25448.md
   - ../../sources/sites/rpv-semnav-uts-ri.md
   - ../../sources/repos/rpv-semnav.md
@@ -67,6 +69,12 @@ flowchart LR
   MAP --> FR["Frontier scoring"]
   FR --> PN["PointNav 局部规划"]
 ```
+
+## 原文边界核对
+
+原文指出 HM3D 验证集有 14.6% 的回合需要跨楼层，表 I 分列成功率与路径效率。
+
+拓扑跨层是具体基准难点，改善搜索优先级不自动证明真机运动和障碍处理。
 
 ## 工程实践
 
@@ -143,6 +151,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-554.md)
+
 - [rpv_semnav_arxiv_2607_25448.md](../../sources/papers/rpv_semnav_arxiv_2607_25448.md)
 - [rpv-semnav.md](../../sources/repos/rpv-semnav.md)
 - [arXiv:2607.25448](https://arxiv.org/abs/2607.25448)
@@ -152,3 +162,8 @@ sequenceDiagram
 - [RPV-SemNav 项目页](https://uts-ri.github.io/RPV-SemNav/)
 - [VLFM（arXiv:2306.14846）](https://arxiv.org/abs/2306.14846)
 - [zero-shot-object-navigation 任务页](../tasks/zero-shot-object-navigation.md)
+
+
+## 核心原理
+
+原文指出 HM3D 验证集有 14.6% 的回合需要跨楼层，表 I 分列成功率与路径效率。

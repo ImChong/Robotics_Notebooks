@@ -20,6 +20,8 @@ sources:
   - ../../sources/repos/synchec.md
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
 summary: "SyncHeC（arXiv:2611.02999）：以连续时间正运动学和可微渲染，联合估计手眼外参与图像时延；覆盖多臂与深度传感器，进一步检查时间补偿对下游策略成功率的影响。"
+original:
+  - ../../sources/papers/last500-20261212-rank-632.md
 ---
 
 # SyncHeC（arXiv:2611.02999）
@@ -35,6 +37,14 @@ summary: "SyncHeC（arXiv:2611.02999）：以连续时间正运动学和可微�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | SyncHeC | SyncHeC: Markerless Spatio-Temporal Hand-Eye Calibration via Differentiable Rendering and Continuous-Time Joint Optimization | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+仿真外参误差与真机十姿态触碰误差不是同一指标，共用时延也不是所有相机的默认成立条件。
+
+## 局限与风险
+
+仿真外参误差与真机十姿态触碰误差不是同一指标，共用时延也不是所有相机的默认成立条件。
 
 ## 为什么重要
 
@@ -107,3 +117,12 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2611.02999)
 - [https://github.com/hongzhengdong/SyncHeC](https://github.com/hongzhengdong/SyncHeC)
+
+
+## 一手证据核对：§3.5、§4.1、表 2–3；全文 v1
+
+SyncHeC 为不同相机保留独立外参与时间偏移；只有独立计时参考在 ±1 ms 内确认等效后，双相机实验才共享同一偏移。
+
+仿真外参误差与真机十姿态触碰误差不是同一指标，共用时延也不是所有相机的默认成立条件。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-632.md)。

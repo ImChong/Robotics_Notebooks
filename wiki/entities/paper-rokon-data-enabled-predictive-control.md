@@ -5,14 +5,16 @@ tags:
   - imitation-learning
   - manipulation
 status: complete
-updated: 2026-11-02
+updated: 2026-12-12
 arxiv: "2610.35458"
 project_id: rokon-data-enabled-predictive-control
 related:
   - ../overview/senlanke-weekly-2026-10-26-30-manipulation-technology-map.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
+original: ../../sources/papers/last500-20261212-550.md
 sources:
+  - ../../sources/papers/last500-20261212-550.md
   - ../../sources/papers/rokon-data-enabled-predictive-control_arxiv_2610_35458.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
 summary: "RoKON：面向机器人操作的高效自适应数据驱动预测控制（arXiv:2610.35458）：使用高斯核构建非线性数据预测器，并提出阻尼 Gauss–Newton 优化方法提高实时求解效率。通过混合数据缓存同时保留有用的离线经验和新采集的在线数据，使控制器能够适应变化的接触动力学。"
@@ -104,6 +106,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-550.md)
+
 - [rokon-data-enabled-predictive-control_arxiv_2610_35458.md](../../sources/papers/rokon-data-enabled-predictive-control_arxiv_2610_35458.md)
 - [wechat_senlanke_weekly_manipulation_2026-10-26_30.md](../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md)
 - [arXiv:2610.35458](https://arxiv.org/abs/2610.35458)
@@ -112,3 +116,19 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.35458)
+
+
+## 原文边界核对
+
+摩擦变化表 I 的完整运行速度误差 RoKON 为 0.00602 m/s，窗口 DeePC 为 0.02029 m/s；均值计算时间 3.81 对 4.37 ms。
+
+误差与延迟只属于实验中的材料、边界和历史缓冲，不是任意接触时的实时保证。
+
+## 工程实践
+
+误差与延迟只属于实验中的材料、边界和历史缓冲，不是任意接触时的实时保证。
+
+
+## 局限与风险
+
+误差与延迟只属于实验中的材料、边界和历史缓冲，不是任意接触时的实时保证。

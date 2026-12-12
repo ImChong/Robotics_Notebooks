@@ -11,6 +11,8 @@ related:
 sources:
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
 summary: "识别不可挽回点，先模仿失败前的有效动作，再通过任务完成奖励学习后续动作"
+original:
+  - ../../sources/papers/last500-20261212-rank-659.md
 ---
 
 # 跟踪并完成：从单段失败人体视频学习人形技能
@@ -107,3 +109,12 @@ flowchart LR
 
 - [arXiv 原文](https://arxiv.org/abs/2609.36924)
 - [Locomotion任务页](../tasks/locomotion.md)
+
+
+## 一手证据核对：§V–VI、表 IV–V；全文 v1
+
+Track-and-Complete 把失败人体视频中的可用前缀与其后的目标完成分开；表 V 以只用所选任务奖励的训练检验前缀引导价值。
+
+单段失败视频不是完整成功监督；任务奖励、机器人动力学和终止成功条件仍是独立前提。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-659.md)。

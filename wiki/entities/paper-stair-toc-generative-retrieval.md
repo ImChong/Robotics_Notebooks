@@ -14,6 +14,8 @@ sources:
   - ../../sources/papers/stair_arxiv_2609_03874.md
   - ../../sources/blogs/waytoagi_feishu_top_ai_papers_2026-09-07-09-13.md
 summary: "STAIR（arXiv:2609.03874，IBM）：用整本书目录作输入、叶节点章节标题作文档标识，对 Mistral-7B 做 LoRA 微调并约束解码的生成式检索器；SearchTome（18 本书/6 领域）上 Recall@1 82.6%（DSI 76.9%、DPR 68.7%、BM25 59.5%），非法标识符 0.05%；代码仅给匿名仓库，未核实。"
+original:
+  - ../../sources/papers/last500-20261212-rank-618.md
 ---
 
 # STAIR：用目录做寻址的生成式检索
@@ -141,3 +143,12 @@ flowchart TB
 
 - [arXiv HTML 全文](https://arxiv.org/html/2609.03874v1)
 - [DAIR Academy 论文页](https://academy.dair.ai/papers/stair-structure-aware-information-retriever-a-novel-dataset-and-llm-based-retrie-2609.03874)
+
+
+## 一手证据核对：§4、表 2–3、§8；全文 v1
+
+STAIR 训练模型根据查询生成目标在目录树中的位置，表 3 将正确叶节点和候选路径并列；目录结构本身是检索先验。
+
+评估限定在已有全局结构的语料，人工生成目录及百万级企业语料未由当前实验验证，不能外推为通用网页检索。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-618.md)。

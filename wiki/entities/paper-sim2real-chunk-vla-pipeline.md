@@ -7,7 +7,7 @@ tags:
   - deployment
   - manipulation
 status: complete
-updated: 2026-09-21
+updated: 2026-12-12
 arxiv: "2609.21817"
 code: https://gitlab.isir.upmc.fr/kappel/sim2real_public_chunk_control
 related:
@@ -15,7 +15,9 @@ related:
   - ../concepts/sim2real.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
+original: ../../sources/papers/last500-20261212-597.md
 sources:
+  - ../../sources/papers/last500-20261212-597.md
   - ../../sources/papers/sim2real_chunk_vla_pipeline_arxiv_2609_21817.md
   - ../../sources/repos/sim2real-public-chunk-control.md
   - ../../sources/blogs/wechat_embodied_station_contact_rich_sim_10_papers_2026-09-21.md
@@ -103,6 +105,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-597.md)
+
 - [sim2real_chunk_vla_pipeline_arxiv_2609_21817.md](../../sources/papers/sim2real_chunk_vla_pipeline_arxiv_2609_21817.md)
 - [wechat_embodied_station_contact_rich_sim_10_papers_2026-09-21.md](../../sources/blogs/wechat_embodied_station_contact_rich_sim_10_papers_2026-09-21.md)
 - [arXiv:2609.21817](https://arxiv.org/abs/2609.21817)
@@ -111,3 +115,19 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2609.21817)
 - [10 篇技术地图](../overview/contact-rich-sim-10-papers-technology-map.md)
+
+
+## 原文边界核对
+
+表 I 将仿真与真机推扫重放的末端轨迹差异同任务成功单列；研究强调动作块部署的集成链。
+
+重放闭环机械一致性与实际视觉策略泛化不同，单任务 100% 不是通用成功率。
+
+## 工程实践
+
+重放闭环机械一致性与实际视觉策略泛化不同，单任务 100% 不是通用成功率。
+
+
+## 局限与风险
+
+重放闭环机械一致性与实际视觉策略泛化不同，单任务 100% 不是通用成功率。

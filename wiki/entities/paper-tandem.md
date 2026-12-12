@@ -13,6 +13,8 @@ sources:
   - ../../sources/papers/tandem_arxiv_2609_28314.md
   - ../../sources/blogs/wechat_embodied_13_papers_forgetmimic_2026-09-24.md
 summary: "TANDEM（arXiv:2609.28314）：规划器能走的步骤交给 TAMP，只在能力缺口处按需遥操作，并把各阶段拼成完整 VLA 微调示范。"
+original:
+  - ../../sources/papers/last500-20261212-rank-637.md
 ---
 
 # TANDEM（arXiv:2609.28314）
@@ -31,6 +33,14 @@ summary: "TANDEM（arXiv:2609.28314）：规划器能走的步骤交给 TAMP，�
 | RL | Reinforcement Learning | 强化学习 |
 | TO | Trajectory Optimization | 轨迹优化 |
 | HITL | Human-in-the-Loop | 人在回路 |
+
+## 工程实践
+
+示范采集率、子目标达成率和端到端任务成功率是三个量，不能合并为一个部署成功率。
+
+## 局限与风险
+
+示范采集率、子目标达成率和端到端任务成功率是三个量，不能合并为一个部署成功率。
 
 ## 为什么重要
 
@@ -109,3 +119,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv:2609.28314](https://arxiv.org/abs/2609.28314) — 原文
+
+
+## 一手证据核对：正文评测和附录表 II–IV；全文 v1
+
+TANDEM 将采集成功与下游策略独立计数：130 次采集得到 100 条成功示范，另 30 次失败；下游按独立二元子目标评分。
+
+示范采集率、子目标达成率和端到端任务成功率是三个量，不能合并为一个部署成功率。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-637.md)。

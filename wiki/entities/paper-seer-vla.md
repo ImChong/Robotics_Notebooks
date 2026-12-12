@@ -5,11 +5,13 @@ arxiv: "2607.11498"
 project: https://davian-robotics.github.io/pointmap/
 tags: [paper, vla, manipulation, kaist]
 status: complete
-updated: 2026-11-01
+updated: 2026-12-12
 related:
   - ../tasks/manipulation.md
   - ../concepts/vision-language-feature-fusion.md
+original: ../../sources/papers/last500-20261212-584.md
 sources:
+  - ../../sources/papers/last500-20261212-584.md
   - ../../sources/papers/see_like_a_robot_arxiv_2607_11498.md
   - ../../sources/sites/seer-vla.md
 summary: "SeeR-VLA 将与图像对齐的机器人中心点图融入视觉语言动作模型，以提供夹爪相对三维几何。"
@@ -103,6 +105,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-584.md)
+
 - [论文归档：v2 全文](../../sources/papers/see_like_a_robot_arxiv_2607_11498.md)
 - [项目页归档](../../sources/sites/seer-vla.md)
 
@@ -110,3 +114,29 @@ flowchart TD
 
 - [论文全文](https://arxiv.org/html/2607.11498v2)
 - [项目主页与演示](https://davian-robotics.github.io/pointmap/)
+
+
+## 为什么重要
+
+表 1 按 D/K/E（深度、内参与外参）区分四种相机信息输入，并比较显式机器人中心点图与隐式学习。
+
+
+## 核心原理
+
+表 1 按 D/K/E（深度、内参与外参）区分四种相机信息输入，并比较显式机器人中心点图与隐式学习。
+
+
+## 原文边界核对
+
+表 1 按 D/K/E（深度、内参与外参）区分四种相机信息输入，并比较显式机器人中心点图与隐式学习。
+
+相机标定能改善特定评测，不代表所有坐标偏差已消除或点图可直接作为安全约束。
+
+## 工程实践
+
+相机标定能改善特定评测，不代表所有坐标偏差已消除或点图可直接作为安全约束。
+
+
+## 局限与风险
+
+相机标定能改善特定评测，不代表所有坐标偏差已消除或点图可直接作为安全约束。

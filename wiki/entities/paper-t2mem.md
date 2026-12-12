@@ -11,6 +11,8 @@ related:
 sources:
   - ../../sources/blogs/frontier_manipulation_2026_09_28_10_02.md
 summary: "T²Mem 不增加独立 Memory Model，也不要求额外 Memory Annotation，而是直接让预训练 VLA 自己在 Test Time 学习记忆。历史 observation 通过在线 self-supervised update 被写入一组 compact fast weights，之后 VLA 不需要每一步重新处理全部历史，而是从 fa"
+original:
+  - ../../sources/papers/last500-20261212-rank-633.md
 ---
 
 # T²Mem：面向机器人的测试时记忆学习
@@ -107,3 +109,12 @@ flowchart LR
 
 - [arXiv 原文](https://arxiv.org/abs/2609.36720)
 - [Manipulation任务页](../tasks/manipulation.md)
+
+
+## 一手证据核对：§4.2–4.3、局限与发布配方；全文 v1
+
+T²Mem 在直接回忆线索或重复事件的任务表现较强；换位任务则要求对物体与位置的关联随时间更新，表现仍较弱。
+
+记住记录不同于推导其变化；插销中识别目标与最终机械精度也需分开。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-633.md)。

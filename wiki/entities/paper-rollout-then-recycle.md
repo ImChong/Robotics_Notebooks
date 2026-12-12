@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-11-04
+updated: 2026-12-12
 arxiv: "2611.03168"
 related:
   - ../concepts/simulation-evaluation-infrastructure.md
@@ -14,7 +14,9 @@ related:
   - ../tasks/manipulation.md
   - ../overview/embodied-station-2026-11-04-57-papers-technology-map.md
   - ../overview/hub-embodied-eval-benchmark.md
+original: ../../sources/papers/last500-20261212-551.md
 sources:
+  - ../../sources/papers/last500-20261212-551.md
   - ../../sources/papers/rollout_then_recycle_arxiv_2611_03168.md
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
 summary: "Rollout then Recycle（arXiv:2611.03168）：汇集同一批任务上多种策略的演示与执行轨迹，保留成功、次优和失败标签；适合奖励模型与失效分析，使用时需留意低成本平台和任务范围。"
@@ -66,7 +68,7 @@ flowchart LR
 ## 实验与评测
 
 - 公众号未给具体数字，本页不引用。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -90,6 +92,8 @@ flowchart LR
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-551.md)
+
 - [rollout_then_recycle_arxiv_2611_03168.md](../../sources/papers/rollout_then_recycle_arxiv_2611_03168.md)
 - [wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md](../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md)
 - [arXiv:2611.03168](https://arxiv.org/abs/2611.03168)
@@ -98,3 +102,19 @@ flowchart LR
 
 - [arXiv PDF](https://arxiv.org/pdf/2611.03168)
 - [https://huggingface.co/collections/armnet/armnetbench-v01](https://huggingface.co/collections/armnet/armnetbench-v01)
+
+
+## 原文边界核对
+
+原文指出成功与次优回合裁到完成，失败由操作员停止，因此序列长度能泄漏标签；Robometer 各相机行要按 episode 分组切分。
+
+数据中的 next.done 并非所有回合的环境终止状态，单操作员标签也不是客观过程标准。
+
+## 工程实践
+
+数据中的 next.done 并非所有回合的环境终止状态，单操作员标签也不是客观过程标准。
+
+
+## 局限与风险
+
+数据中的 next.done 并非所有回合的环境终止状态，单操作员标签也不是客观过程标准。

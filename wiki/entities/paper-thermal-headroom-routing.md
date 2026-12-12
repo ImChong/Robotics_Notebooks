@@ -19,6 +19,8 @@ sources:
   - ../../sources/repos/thermal_headroom_routing.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 summary: "Thermal-Headroom Routing（arXiv:2610.35231）：用热模型预测温度，在选取检测器规模和分辨率前避开热降频区间。"
+original:
+  - ../../sources/papers/last500-20261212-rank-652.md
 ---
 
 # Thermal-Headroom Routing（arXiv:2610.35231）
@@ -34,6 +36,14 @@ summary: "Thermal-Headroom Routing（arXiv:2610.35231）：用热模型预测温
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | Thermal-Headroom Routing | Thermal-Headroom Routing for Efficient Robot Perception in Extreme Heat | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+高温路由收益取决于负载余量、环境和芯片热参数，不能把拟合或模拟不降频当成该台架已经验证同一热失效。
+
+## 局限与风险
+
+高温路由收益取决于负载余量、环境和芯片热参数，不能把拟合或模拟不降频当成该台架已经验证同一热失效。
 
 ## 为什么重要
 
@@ -105,3 +115,12 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.35231)
 - [https://github.com/ImSpxrsh/thermal-headroom-routing](https://github.com/ImSpxrsh/thermal-headroom-routing)
+
+
+## 一手证据核对：表 11、§7–8；全文 v1
+
+Apple M5 连续推理的实测用于核对热模型，拟合在文中评测曲线误差低于 1°C；风冷笔记本未复现热降频。
+
+高温路由收益取决于负载余量、环境和芯片热参数，不能把拟合或模拟不降频当成该台架已经验证同一热失效。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-652.md)。

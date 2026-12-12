@@ -22,6 +22,8 @@ sources:
   - ../../sources/sites/tartanmatch-universal-dense-correspondence.md
   - ../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md
 summary: "TartanMatch（arXiv:2610.14513）：单一网络适配 RGB、事件、热成像、深度与投影 LiDAR 之间的稠密匹配，混合真实与合成数据训练零样本跨模态对应。"
+original:
+  - ../../sources/papers/last500-20261212-rank-641.md
 ---
 
 # TartanMatch（arXiv:2610.14513）
@@ -39,6 +41,14 @@ summary: "TartanMatch（arXiv:2610.14513）：单一网络适配 RGB、事件、
 | RGB | Red-Green-Blue | 彩色图像 |
 | LiDAR | Light Detection and Ranging | 激光雷达 |
 | Dense corr. | Dense Correspondence | 稠密对应 |
+
+## 工程实践
+
+误差降低针对评测混合和传感模态；没有证明恶劣条件下任何单一模态必能恢复三维或闭环控制。
+
+## 局限与风险
+
+误差降低针对评测混合和传感模态；没有证明恶劣条件下任何单一模态必能恢复三维或闭环控制。
 
 ## 为什么重要
 
@@ -113,3 +123,12 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2610.14513)
 - [项目页](https://tartanmatch.github.io/)
 - [https://github.com/castacks/tartanmatch](https://github.com/castacks/tartanmatch)
+
+
+## 一手证据核对：表 VI–VII、跨模态消融；全文 v1
+
+TartanMatch 分别核对同模态与跨模态的对应端点误差；表 VII 的训练混合在作者测试里跨模态平均端点误差较相应对照下降 34.1%。
+
+误差降低针对评测混合和传感模态；没有证明恶劣条件下任何单一模态必能恢复三维或闭环控制。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-641.md)。

@@ -18,6 +18,8 @@ sources:
   - ../../sources/papers/source_resolved_collective_cognition_arxiv_2611_02693.md
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
 summary: "Source-Resolved Collective Cognition（arXiv:2611.02693）：围绕广义奇异值分解梳理多模态与群体估计，把信息归因、子空间几何和统计依赖分开讨论；偏数学基础与数值参考实现，不属于真机策略性能报告。"
+original:
+  - ../../sources/papers/last500-20261212-rank-609.md
 ---
 
 # Source-Resolved Collective Cognition（arXiv:2611.02693）
@@ -33,6 +35,14 @@ summary: "Source-Resolved Collective Cognition（arXiv:2611.02693）：围绕广
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | Source-Resolved Collective Cognition | Source-Resolved Collective Cognition in Robotics: Mathematical Foundations for Multimodal and Collective Estimation, and Their Reach across the Cognition Loop | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+相对贡献不能推断绝对信息强度；独立性未验证时不能直接相加 Fisher 信息，配对结论也并非一般多方同时对角化。
+
+## 局限与风险
+
+相对贡献不能推断绝对信息强度；独立性未验证时不能直接相加 Fisher 信息，配对结论也并非一般多方同时对角化。
 
 ## 为什么重要
 
@@ -101,3 +111,12 @@ flowchart LR
 
 - [arXiv PDF](https://arxiv.org/pdf/2611.02693)
 - [https://doi.org/10.5281/zenodo.23862358](https://doi.org/10.5281/zenodo.23862358)
+
+
+## 一手证据核对：§24、§34 及附录；全文 v1
+
+论文用广义奇异值分解区分配对信息子空间；§34 要求先对白化残差或说明度量，另用配对实际误差检验跨代理依赖。
+
+相对贡献不能推断绝对信息强度；独立性未验证时不能直接相加 Fisher 信息，配对结论也并非一般多方同时对角化。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-609.md)。

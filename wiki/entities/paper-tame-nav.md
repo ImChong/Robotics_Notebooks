@@ -18,6 +18,8 @@ sources:
   - ../../sources/papers/tame_nav_arxiv_2610_12877.md
   - ../../sources/sites/tame-nav-project.md
 summary: "TAME-Nav（arXiv:2610.12877，SJTU/宁波东方理工等）：特权教师→带噪历史学生的潜在蒸馏，8 专家时序软 MoE；Go2+MID-360 真机 20 次脱困/窄通道试验全成功，仿真组合场景 SR 81.64%；代码待发布。"
+original:
+  - ../../sources/papers/last500-20261212-rank-636.md
 ---
 
 # TAME-Nav：时序非对称 MoE 蒸馏的敏捷导航
@@ -133,3 +135,12 @@ flowchart TB
 
 - [TAME-Nav 项目页](https://tame-nav.github.io/)
 - [arXiv HTML 全文](https://arxiv.org/html/2610.12877v1)
+
+
+## 一手证据核对：仿真评测、表 I–II；全文 v1
+
+TAME-Nav 的顺序组合导航表 I 报告 81.64% 到达和 18.16% 碰撞；OM 行标识使用作者地图训练的参照，原地图参照分开。
+
+结果来自相应组合任务和地图，不能把跨训练地图结果视作严格同条件或当做实机安全保证。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-636.md)。

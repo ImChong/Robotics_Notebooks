@@ -11,11 +11,17 @@ related:
 sources:
   - ../../sources/blogs/humanoid_motion_intelligence_day5_world_models_decision_2026_10_06.md
 summary: "StarWM用注意力路由减少移动背景对任务相关预测的干扰。"
+original:
+  - ../../sources/papers/last500-20261212-rank-621.md
 ---
 
 # StarWM: Self-Supervised Trained Attention Routing for Robust World Models
 
 StarWM用注意力路由减少移动背景对任务相关预测的干扰。
+
+## 一句话定义
+
+StarWM 用自监督动力学训练注意力路由，双流解码使重建部分聚焦被关注区域，研究了重建监督与任务无关视觉细节间的权衡。
 
 ## 英文缩写速查
 
@@ -97,3 +103,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - [Day 5 导读](../overview/humanoid-motion-intelligence-day5-world-models-decision.md)
+
+
+## 一手证据核对：正文双流解码、§6、训练成本表与附录；全文 v1
+
+StarWM 用自监督动力学训练注意力路由，双流解码使重建部分聚焦被关注区域，研究了重建监督与任务无关视觉细节间的权衡。
+
+仅观测到的变化可为自监督提供判别信息；性能或算时不应外推到作者未覆盖的复杂场景和实机。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-621.md)。

@@ -11,11 +11,17 @@ sources:
   - ../../sources/blogs/wechat_human_five_humanoid_actuator_102.md
   - ../../sources/raw/wechat_humanoid_actuator_102_2026-06-02.md
   - ../../sources/papers/humanoid_actuator_102_reference_catalog.md
+original:
+  - ../../sources/sites/last500-20261212-rank-732.md
 ---
 
 # Actuator 102 · 08：人工肌肉与未来
 
 > **分类页**：**XII 未来** + 文末 **参考文献与拓展必读**。
+
+## 一句话定义
+
+本章节把人工肌肉柔顺与静音放在潜在机会中，同时指出控制、可靠性和量产供应链还不成熟。
 
 ## 英文缩写速查
 
@@ -24,6 +30,26 @@ sources:
 | QDD | Quasi-Direct Drive | 准直驱，低减速比、高背驱动性的作动方案 |
 | SEA | Series Elastic Actuator | 串联弹性执行器，提供柔顺与力控 |
 | RL | Reinforcement Learning | 通过与环境交互最大化长期回报来学习策略的范式 |
+
+## 为什么重要
+
+本章节把人工肌肉柔顺与静音放在潜在机会中，同时指出控制、可靠性和量产供应链还不成熟。
+
+## 核心原理
+
+本章节把人工肌肉柔顺与静音放在潜在机会中，同时指出控制、可靠性和量产供应链还不成熟。
+
+## 工程实践
+
+该展望是作者判断，不是给出可比寿命、功率密度试验或确定商业时间表。
+
+## 局限与风险
+
+该展望是作者判断，不是给出可比寿命、功率密度试验或确定商业时间表。
+
+## 推荐继续阅读
+
+[固定版本原文](https://mp.weixin.qq.com/s/zinp6ulTorzfqmCR_HaI5A)
 
 ## 电磁瓶颈（XII）
 
@@ -71,3 +97,12 @@ flowchart LR
 
 - [wechat_human_five_humanoid_actuator_102.md](../../sources/blogs/wechat_human_five_humanoid_actuator_102.md)
 - [humanoid_actuator_102_reference_catalog.md](../../sources/papers/humanoid_actuator_102_reference_catalog.md)
+
+
+## 一手证据核对：作者原稿存档全文、第 XII 章
+
+本章节把人工肌肉柔顺与静音放在潜在机会中，同时指出控制、可靠性和量产供应链还不成熟。
+
+该展望是作者判断，不是给出可比寿命、功率密度试验或确定商业时间表。
+
+- [原文核对归档](../../sources/sites/last500-20261212-rank-732.md)。

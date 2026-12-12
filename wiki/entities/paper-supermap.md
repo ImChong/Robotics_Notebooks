@@ -15,6 +15,8 @@ sources:
   - ../../sources/sites/supermap.md
   - ../../sources/repos/supermap.md
 summary: "SuperMap：CMU AirLab 的训练免费 4D 时空 SLAM，以稳定物体身份和查询式场景图支持语言导航；RSS 2026，官方仓库已公开但可运行源码待发布。"
+original:
+  - ../../sources/papers/last500-20261212-rank-628.md
 ---
 
 # SuperMap：面向语言导航的 4D 空间记忆
@@ -129,3 +131,12 @@ flowchart TD
 
 - [官方项目页与交互地图](https://superodometry.com/supermap)
 - [RSS 正式论文](https://www.roboticsproceedings.org/rss22/p052.pdf)
+
+
+## 一手证据核对：图 3、§IV.D–E、表 IV；全文 v1
+
+SuperMap 把同实例标识带到跨时刻地图，在图 3 分别展示出现与消失；子模块消融另在 41 个标注物体的一处场景量化。
+
+一致的实例 ID 不是断言手头每个对象仍在同位置；定性变化图与 41 个物体消融不能代表其他环境的跟踪率。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-628.md)。

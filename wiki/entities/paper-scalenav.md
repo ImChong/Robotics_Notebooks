@@ -6,7 +6,7 @@ tags:
   - embodied-agent
   - navigation
 status: complete
-updated: 2026-11-01
+updated: 2026-12-12
 arxiv: "2610.25690"
 project: https://zju3dv.github.io/ScaleNav/
 code: https://github.com/MachEmbodied/ScaleNav
@@ -15,7 +15,9 @@ related:
   - ../tasks/vision-language-navigation.md
   - ../tasks/manipulation.md
   - ../overview/embodied-station-2026-11-01-56-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-574.md
 sources:
+  - ../../sources/papers/last500-20261212-574.md
   - ../../sources/papers/scalenav_arxiv_2610_25690.md
   - ../../sources/repos/scalenav.md
   - ../../sources/sites/scalenav.md
@@ -76,7 +78,7 @@ sequenceDiagram
 ## 实验与评测
 
 - 公众号未给具体数字，本页不引用。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -100,6 +102,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-574.md)
+
 - [scalenav_arxiv_2610_25690.md](../../sources/papers/scalenav_arxiv_2610_25690.md)
 - [wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md](../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md)
 - [arXiv:2610.25690](https://arxiv.org/abs/2610.25690)
@@ -109,3 +113,19 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2610.25690)
 - [项目页](https://zju3dv.github.io/ScaleNav/)
 - [https://github.com/MachEmbodied/ScaleNav](https://github.com/MachEmbodied/ScaleNav)
+
+
+## 原文边界核对
+
+论文区分单视角开放词汇目标与语言导航的指标，单视角 OVON 成功为 86.5%；表 2 独立报告互联网视频条件。
+
+真机四足演示与仿真统计分开；互联网视频不自动提供带动作的机器人轨迹。
+
+## 工程实践
+
+真机四足演示与仿真统计分开；互联网视频不自动提供带动作的机器人轨迹。
+
+
+## 局限与风险
+
+真机四足演示与仿真统计分开；互联网视频不自动提供带动作的机器人轨迹。

@@ -19,6 +19,8 @@ sources:
   - ../../sources/repos/somaalign.md
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
 summary: "SomaAlign（arXiv:2611.02794）：用重建误差估计模态可靠性，再自适应调整对比学习并处理语义冲突；结合软抓取多模态数据评估检索与结果预测，预测准确率不等于抓取成功率。"
+original:
+  - ../../sources/papers/last500-20261212-rank-608.md
 ---
 
 # SomaAlign（arXiv:2611.02794）
@@ -34,6 +36,14 @@ summary: "SomaAlign（arXiv:2611.02794）：用重建误差估计模态可靠性
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | SomaAlign | SomaAlign: Reliability-Aware Multimodal Representation Learning for Soft Robotic Grasping | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+文本检索按同结构化描述定正例、纯传感交叉检索则按同时间窗配对，两协议不能混为同一对应关系。
+
+## 局限与风险
+
+文本检索按同结构化描述定正例、纯传感交叉检索则按同时间窗配对，两协议不能混为同一对应关系。
 
 ## 为什么重要
 
@@ -107,3 +117,12 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2611.02794)
 - [https://github.com/Hijackoo/SomaAlign](https://github.com/Hijackoo/SomaAlign)
+
+
+## 一手证据核对：§IV.A–B、图 8；全文 v1
+
+作者在固定 500 个测试样本上宏平均六模态间全部 30 个有向检索，R@1 为 63.04%；触觉→文本和 IMU→文本分别为 59.40% 和 50.40%。
+
+文本检索按同结构化描述定正例、纯传感交叉检索则按同时间窗配对，两协议不能混为同一对应关系。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-608.md)。

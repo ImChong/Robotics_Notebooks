@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-10-29
+updated: 2026-12-12
 arxiv: "2610.31829"
 project: https://sevi-safe.github.io/
 related:
@@ -15,7 +15,9 @@ related:
   - ../tasks/manipulation.md
   - ../overview/embodied-station-2026-10-29-58-papers-technology-map.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
+original: ../../sources/papers/last500-20261212-591.md
 sources:
+  - ../../sources/papers/last500-20261212-591.md
   - ../../sources/papers/sevi_arxiv_2610_31829.md
   - ../../sources/sites/sevi.md
   - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
@@ -83,7 +85,7 @@ flowchart TD
 ## 实验与评测
 
 - 公众号未给具体数字，本页不引用。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -107,6 +109,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-591.md)
+
 - [sevi_arxiv_2610_31829.md](../../sources/papers/sevi_arxiv_2610_31829.md)
 - [wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md](../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md)
 - [arXiv:2610.31829](https://arxiv.org/abs/2610.31829)
@@ -116,3 +120,19 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.31829)
 - [项目页](https://sevi-safe.github.io/)
+
+
+## 原文边界核对
+
+SEVI 把安全评估器的分布内外轨迹预测与闭环机器人任务分开；硬件报告安全事件、人工介入率和任务时间。
+
+最终成功不代表学习期间无违规；不确定性估计只能按其所测任务与风险定义解释。
+
+## 工程实践
+
+最终成功不代表学习期间无违规；不确定性估计只能按其所测任务与风险定义解释。
+
+
+## 局限与风险
+
+最终成功不代表学习期间无违规；不确定性估计只能按其所测任务与风险定义解释。

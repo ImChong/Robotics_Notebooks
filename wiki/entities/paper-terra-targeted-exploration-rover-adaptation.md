@@ -21,6 +21,8 @@ sources:
   - ../../sources/sites/terra-targeted-exploration-rover-adaptation.md
   - ../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md
 summary: "TERRA（arXiv:2610.38657）：TERRA 用奖励加权误差适配世界模型，再预测哪些探索能暴露任务相关缺陷。"
+original:
+  - ../../sources/papers/last500-20261212-rank-648.md
 ---
 
 # TERRA（arXiv:2610.38657）
@@ -36,6 +38,14 @@ summary: "TERRA（arXiv:2610.38657）：TERRA 用奖励加权误差适配世界�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | TERRA | Explore Where It Matters: Targeted Exploration for Efficient Rover Adaptation | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+表中噪声组不代表实地灾害与多坡面结果；综合 REL 同时汇总成功、奖励、耗时和能耗。
+
+## 局限与风险
+
+表中噪声组不代表实地灾害与多坡面结果；综合 REL 同时汇总成功、奖励、耗时和能耗。
 
 ## 为什么重要
 
@@ -108,3 +118,12 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2610.38657)
 - [项目页](https://terra-explore.github.io/)
 - [https://github.com/CLeARoboticsLab/terra](https://github.com/CLeARoboticsLab/terra)
+
+
+## 一手证据核对：附录 E–F、表 13；全文 v1
+
+在无坡第 5 次试验的 100 种子设定下，TERRA 的成功率为 0.91，人为噪声系数 0.10 时降到 0.57，还分别报告首次成功的时间和能耗。
+
+表中噪声组不代表实地灾害与多坡面结果；综合 REL 同时汇总成功、奖励、耗时和能耗。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-648.md)。

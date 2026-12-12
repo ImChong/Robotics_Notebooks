@@ -19,6 +19,8 @@ sources:
   - ../../sources/repos/star.md
   - ../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md
 summary: "STAR（arXiv:2610.41009）：STAR 对后层残差更新做指数滑动融合，并用近期本体状态调整混合强度，让动作表征继承较早层的物体信息。"
+original:
+  - ../../sources/papers/last500-20261212-rank-620.md
 ---
 
 # STAR（arXiv:2610.41009）
@@ -35,6 +37,14 @@ summary: "STAR（arXiv:2610.41009）：STAR 对后层残差更新做指数滑动
 |------|----------|----------|
 | STAR | STAR: Steering Action Representations with Proprioception for VLA Inference | 本文方法 / 基准的简称 |
 | VLA | Vision-Language-Action | 视觉–语言–动作策略 |
+
+## 工程实践
+
+只有黑箱动作输出的接口不能直接使用该办法，证据主要是单末端操作及文中评测设置。
+
+## 局限与风险
+
+只有黑箱动作输出的接口不能直接使用该办法，证据主要是单末端操作及文中评测设置。
 
 ## 为什么重要
 
@@ -106,3 +116,12 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.41009)
 - [https://github.com/PKU-VaLuE-Lab/STAR](https://github.com/PKU-VaLuE-Lab/STAR)
+
+
+## 一手证据核对：表 1、局限；全文 v1
+
+SimplerEnv 中 STAR 将 GR00T-N1.5 从 41.0% 提至 46.3%，将 OpenVLA 从 30.3% 提至 36.0%，无需再训练但需要访问中间 Transformer 表示。
+
+只有黑箱动作输出的接口不能直接使用该办法，证据主要是单末端操作及文中评测设置。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-620.md)。

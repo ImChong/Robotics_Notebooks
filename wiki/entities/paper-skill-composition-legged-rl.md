@@ -6,13 +6,15 @@ tags:
   - rl
   - skill-composition
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
 arxiv: "2609.14647"
 related:
   - ../methods/reinforcement-learning.md
   - ../methods/residual-policy-learning.md
   - ../tasks/locomotion.md
+original: ../../sources/papers/last500-20261212-601.md
 sources:
+  - ../../sources/papers/last500-20261212-601.md
   - ../../sources/papers/skill-composition-legged-rl_arxiv_2609_14647.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md
 summary: "腿式 RL 技能组合（arXiv:2609.14647）：区分连续加权「混合」与过渡控制器「桥接」；冻结已有专家；踢球残差叠加与走–跳过渡初步实验。"
@@ -102,6 +104,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-601.md)
+
 - [skill-composition-legged-rl_arxiv_2609_14647.md](../../sources/papers/skill-composition-legged-rl_arxiv_2609_14647.md)
 - [wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md)
 - [arXiv:2609.14647](https://arxiv.org/abs/2609.14647)
@@ -110,3 +114,19 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2609.14647)
+
+
+## 原文边界核对
+
+研究将多个腿式技能的强化学习组合与训练单个技能区分，分别给出相应任务和切换评估。
+
+可组合性限于给定技能与仿真协议，未把稳定性外推到任意真实机器人。
+
+## 工程实践
+
+可组合性限于给定技能与仿真协议，未把稳定性外推到任意真实机器人。
+
+
+## 局限与风险
+
+可组合性限于给定技能与仿真协议，未把稳定性外推到任意真实机器人。

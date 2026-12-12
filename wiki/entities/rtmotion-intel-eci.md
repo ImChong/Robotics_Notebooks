@@ -19,6 +19,8 @@ sources:
   - ../../sources/repos/rtmotion_intel_eci.md
   - ../../sources/blogs/wechat_qt_adventure_cpp_motion_control_libs_2026-11-02.md
 summary: "RTmotion 是 Intel 创建的开源 C++ 库，实现 PLCopen 运动控制标准第 1、2 部分；在 Intel ECI 中与 IgH EtherCAT Master 和 SoftPLC 配合构建通用运动控制应用。"
+original:
+  - ../../sources/sites/last500-20261212-rank-709.md
 ---
 
 # RTmotion（Intel ECI）
@@ -99,3 +101,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - <https://mp.weixin.qq.com/s/RIXXIltQ0ABoBO_OVLZTZw>
+
+
+## 一手证据核对：Intel Open Edge Platform 2026.0 RTmotion 说明、接口章节
+
+RTmotion 覆盖 PLCopen 第 1、2、3、5 部分的一些单轴功能块，ECI 内由 RTmotion 与 IgH 或 SoftPLC 构成组合。
+
+“覆盖部分功能块”不表示对所有标准功能完整一致，轴驱动器、操作系统和总线周期也须分别验证。
+
+- [原文核对归档](../../sources/sites/last500-20261212-rank-709.md)。

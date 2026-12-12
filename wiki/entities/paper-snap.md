@@ -19,6 +19,8 @@ sources:
   - ../../sources/sites/snap.md
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
 summary: "SNAP（arXiv:2611.03498）：以语义鸟瞰图统一表示地形与动态障碍，学习人群避让和语义通行；部署到四足机器人，关注随人流变化调整速度，同时遵守可通行区域约束。"
+original:
+  - ../../sources/papers/last500-20261212-rank-607.md
 ---
 
 # SNAP（arXiv:2611.03498）
@@ -34,6 +36,14 @@ summary: "SNAP（arXiv:2611.03498）：以语义鸟瞰图统一表示地形与�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | SNAP | SNAP: Semantic Navigation Among Pedestrians | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+两个实验分别控制速度和人数，不能用模拟成功率替代拥挤行人环境的安全证明。
+
+## 局限与风险
+
+两个实验分别控制速度和人数，不能用模拟成功率替代拥挤行人环境的安全证明。
 
 ## 为什么重要
 
@@ -97,3 +107,12 @@ flowchart LR
 
 - [arXiv PDF](https://arxiv.org/pdf/2611.03498)
 - [项目页](https://snap-navigation.github.io/)
+
+
+## 一手证据核对：正文表 3、附录表 4–5；全文 v1
+
+固定 13 名模拟行人时，作者报告行人速度从 0.5 升至 1.3 m/s，导航成功率从 84.43% 降至 45.20%；另一组在 0.5–0.8 m/s 采样下另测人数效应。
+
+两个实验分别控制速度和人数，不能用模拟成功率替代拥挤行人环境的安全证明。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-607.md)。

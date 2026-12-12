@@ -21,6 +21,8 @@ sources:
   - ../../sources/sites/livecookv2-streaming-interventions.md
   - ../../sources/repos/qualcomm-interactive-cooking-eval.md
 summary: "Streaming Interventions（2026）：Ego-MC-Bench 真机纠错基准 + Ego-CoMist 反事实合成数据；评测与 HF 数据已开源，合成/微调管线未发布。"
+original:
+  - ../../sources/papers/last500-20261212-rank-625.md
 ---
 
 # Streaming Interventions：Ego-MC-Bench 与 Ego-CoMist
@@ -39,6 +41,10 @@ summary: "Streaming Interventions（2026）：Ego-MC-Bench 真机纠错基准 + 
 | Ego-MC | Egocentric Mistake Corrections | 第一视角真机纠错基准（Ego-MC-Bench） |
 | CoMist | Counterfactual Mistakes | 反事实错误合成数据集（Ego-CoMist） |
 | IC-Acc | Instruction Completion Accuracy | 步骤完成判定准确率 |
+
+## 核心原理
+
+Ego-MC-Bench 把犯错识别与介入时机分开评测；Ego-CoMist 将非交互料理片段转为带反事实指令和定时反馈的监督样本。
 
 ## 为什么重要
 
@@ -150,3 +156,12 @@ sequenceDiagram
 - [Streaming Interventions 项目页](https://apratimbh.github.io/livecookv2/)
 - [arXiv:2606.09547](https://arxiv.org/abs/2606.09547)
 - [Ego-MC-Bench 博客导读](https://apratimbh.github.io/blogs/ego-mc-bench/)
+
+
+## 一手证据核对：表 1–3、§6、附录；全文 v1
+
+Ego-MC-Bench 把犯错识别与介入时机分开评测；Ego-CoMist 将非交互料理片段转为带反事实指令和定时反馈的监督样本。
+
+微调提升是料理域的离线评测结果，不能推断真实实时助手可无监督指导。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-625.md)。

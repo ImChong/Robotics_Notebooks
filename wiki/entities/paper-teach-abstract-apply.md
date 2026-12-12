@@ -20,6 +20,8 @@ sources:
   - ../../sources/repos/teach_abstract_apply.md
   - ../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md
 summary: "Teach, Abstract, Apply（arXiv:2611.00297）：将自然语言教学、流程抽象和技能复用串联起来，在协作搭建任务中检验交互成本与成功表现；人参与实验仍属初步验证，需关注任务范围。"
+original:
+  - ../../sources/papers/last500-20261212-rank-645.md
 ---
 
 # Teach, Abstract, Apply（arXiv:2611.00297）
@@ -35,6 +37,14 @@ summary: "Teach, Abstract, Apply（arXiv:2611.00297）：将自然语言教学�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | Teach, Abstract, Apply | Teach, Abstract, Apply: A Framework for Dialogue-Driven Task Learning with Collaborative Robots | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+受控虚拟环境没有纳入真机感知、规划或驱动缺陷；技能可靠性和复杂可组合性并未全面证明。
+
+## 局限与风险
+
+受控虚拟环境没有纳入真机感知、规划或驱动缺陷；技能可靠性和复杂可组合性并未全面证明。
 
 ## 为什么重要
 
@@ -107,3 +117,12 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2611.00297)
 - [https://github.com/clp-research/cobotprogsynthesis-coderep](https://github.com/clp-research/cobotprogsynthesis-coderep)
+
+
+## 一手证据核对：§6–7、表 1；全文 v1
+
+对话示范先被抽象成可复用技能，再用于新任务；文中用棋盘终态复现和结构指标评价优化器。
+
+受控虚拟环境没有纳入真机感知、规划或驱动缺陷；技能可靠性和复杂可组合性并未全面证明。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-645.md)。

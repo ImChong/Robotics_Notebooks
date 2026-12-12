@@ -18,6 +18,8 @@ sources:
   - ../../sources/repos/zowi.md
   - ../../sources/blogs/wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md
 summary: "Zowi 是西班牙 bq 公司推出的小型教育双足机器人；JavierIH/zowi 仓库存放 bq Zowi 的源文件，机械件用开源工具 FreeCAD 设计。"
+original:
+  - ../../sources/repos/last500-20261212-rank-728.md
 ---
 
 # Zowi
@@ -33,6 +35,22 @@ summary: "Zowi 是西班牙 bq 公司推出的小型教育双足机器人；Javi
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | FreeCAD | FreeCAD | 开源参数化 3D CAD |
+
+## 核心原理
+
+Zowi 把 FreeCAD/STEP/STL 硬件、GPL 固件、仿真和历史程序分区；硬件及文档是 CC BY-SA 4.0。
+
+## 工程实践
+
+仿真目录能浏览不表示旧硬件默认兼容新策略，二级子模块和各许可范围需分别查阅。
+
+## 局限与风险
+
+仿真目录能浏览不表示旧硬件默认兼容新策略，二级子模块和各许可范围需分别查阅。
+
+## 推荐继续阅读
+
+[固定版本原文](https://github.com/JavierIH/zowi/blob/2dad901/README.md)
 
 ## 为什么重要
 
@@ -101,3 +119,12 @@ sequenceDiagram
 - [wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md](../../sources/blogs/wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md)
 - [原文（微信公众号）](https://mp.weixin.qq.com/s/UUwUAcKdVrlo-N60Oar3Xg)
 - 源码核对（2026-11-02）：JavierIH/zowi@2dad901，读过 README.md、firmware/README.md、firmware/platformio.ini、firmware/lib/Zowi/Zowi.cpp、firmware/lib/Zowi/examples/zowi_walk/zowi_walk.ino；ArduSnake 子模块（Oscillator）未读；时序图依据以上文件，未运行代码。
+
+
+## 一手证据核对：固定 2dad901 的双语 README、目录和许可
+
+Zowi 把 FreeCAD/STEP/STL 硬件、GPL 固件、仿真和历史程序分区；硬件及文档是 CC BY-SA 4.0。
+
+仿真目录能浏览不表示旧硬件默认兼容新策略，二级子模块和各许可范围需分别查阅。
+
+- [原文核对归档](../../sources/repos/last500-20261212-rank-728.md)。

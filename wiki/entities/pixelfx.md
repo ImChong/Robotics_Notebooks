@@ -13,11 +13,17 @@ sources:
   - ../../sources/repos/pixelfx.md
   - ../../sources/sites/pixelfx-gallery.md
 summary: "pixelfx 是代码驱动的像素特效库，提供实时渲染、精灵图导出与视觉迭代 skill。"
+original:
+  - ../../sources/repos/last500-20261212-rank-701.md
 ---
 
 # pixelfx：代码驱动的像素特效库（Pixel Art Effects as Code）
 
 pixelfx 将像素特效写成可参数化的 JavaScript，并配套画廊、导出工具和 Claude Code skill。本文核对 [a841596](https://github.com/patch-gg/pixelfx/tree/a84159688af3ca37a4be05a0d422b94451b2e24e) 的 README、创作文档、skill 及渲染入口。
+
+## 一句话定义
+
+效果定义与浏览器画廊、导出 sprite sheet 是不同层；画廊能换色和镜像，输出可供游戏引擎导入。
 
 ## 英文缩写速查
 
@@ -27,6 +33,10 @@ pixelfx 将像素特效写成可参数化的 JavaScript，并配套画廊、导�
 | FPS | Frames Per Second | 渲染或播放帧率 |
 | PNG | Portable Network Graphics | 精灵图输出格式 |
 | JSON | JavaScript Object Notation | 精灵图帧和播放元数据 |
+
+## 为什么重要
+
+效果定义与浏览器画廊、导出 sprite sheet 是不同层；画廊能换色和镜像，输出可供游戏引擎导入。
 
 ## 核心机制
 
@@ -95,3 +105,12 @@ sequenceDiagram
 ## 推荐继续阅读
 
 - [官方创作文档](https://github.com/patch-gg/pixelfx/blob/a84159688af3ca37a4be05a0d422b94451b2e24e/docs/AUTHORING.md)
+
+
+## 一手证据核对：官方 README 全文、代码对象 7306bb34
+
+效果定义与浏览器画廊、导出 sprite sheet 是不同层；画廊能换色和镜像，输出可供游戏引擎导入。
+
+现有渲染参考不保证跨引擎色彩或动画时间一致；这是像素美术工具，不是机器人动作或现实效果。
+
+- [原文核对归档](../../sources/repos/last500-20261212-rank-701.md)。

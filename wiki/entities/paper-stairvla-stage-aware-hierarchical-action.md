@@ -24,6 +24,8 @@ sources:
   - ../../sources/sites/stairvla-stage-aware-hierarchical-action.md
   - ../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md
 summary: "StairVLA（arXiv:2610.07756）：重型 VLA 做粗规划、轻量模型做高频修正，用部分去噪轨迹衔接两层以摊薄昂贵推理。"
+original:
+  - ../../sources/papers/last500-20261212-rank-619.md
 ---
 
 # StairVLA（arXiv:2610.07756）
@@ -41,6 +43,14 @@ summary: "StairVLA（arXiv:2610.07756）：重型 VLA 做粗规划、轻量模�
 | VLA | Vision-Language-Action | 视觉–语言–动作策略 |
 | FM | Flow Matching | 流匹配 |
 | Hz | Hertz | 控制频率 |
+
+## 工程实践
+
+零样本和监督微调分组不可跨组作直接模型排名；局部视觉修正不保证能补偿陈旧全局计划。
+
+## 局限与风险
+
+零样本和监督微调分组不可跨组作直接模型排名；局部视觉修正不保证能补偿陈旧全局计划。
 
 ## 为什么重要
 
@@ -114,3 +124,12 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2610.07756)
 - [项目页](https://dicomsky.github.io/projects/stairvla)
 - [https://github.com/Dicomsky/StairVLA](https://github.com/Dicomsky/StairVLA)
+
+
+## 一手证据核对：表 2、长缓存复用消融；全文 v1
+
+LIBERO-Plus 零样本平均 70.4%，低于 Libra-VLA 的 79.5%；监督微调组 83.7%。过长缓存轨迹会让上层计划与新的闭环观测失配。
+
+零样本和监督微调分组不可跨组作直接模型排名；局部视觉修正不保证能补偿陈旧全局计划。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-619.md)。
