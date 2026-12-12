@@ -16,9 +16,24 @@ related:
 sources:
   - ../../sources/papers/terrain_traversal_arxiv_2610_14061.md
   - ../../sources/sites/terrain-traversal-without-motion-priors.md
+original:
+  - ../../sources/papers/last500-20261212-rank-650.md
 ---
 
 # Terrain Traversal Without Motion Priors：专家路由人形地形穿越
+
+## 一句话定义
+
+用地形分类器路由五个专家，并通过模型式连续落足优化，构建无需动作先验和蒸馏的人形感知行走系统。
+
+## 英文缩写速查
+
+| 缩写 | 英文全称 | 简要说明 |
+|------|----------|----------|
+| MoE | Mixture of Experts | 用门控组合多个专家 |
+| RL | Reinforcement Learning | 学习运动控制策略 |
+| Sim2Sim | Simulation-to-Simulation Transfer | 在另一仿真器中检验迁移 |
+| CI | Confidence Interval | 评测成功率的不确定性区间 |
 
 ## 流程总览
 
@@ -47,18 +62,13 @@ flowchart TD
 
 图依据：论文 §III-A–D / Fig. 1。
 
-## 一句话定义
+## 为什么重要
 
-用地形分类器路由五个专家，并通过模型式连续落足优化，构建无需动作先验和蒸馏的人形感知行走系统。
+有地形标签训练与无标签路由的专家专化证据不同：对无标签路由强制单专家并未复现前者的效果。
 
-## 英文缩写速查
+## 工程实践
 
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| MoE | Mixture of Experts | 用门控组合多个专家 |
-| RL | Reinforcement Learning | 学习运动控制策略 |
-| Sim2Sim | Simulation-to-Simulation Transfer | 在另一仿真器中检验迁移 |
-| CI | Confidence Interval | 评测成功率的不确定性区间 |
+潜空间可分性和路由的闭环价值要分别测试；不能从门控模型结构就推断已经学到可靠的地形识别。
 
 ## 核心信息
 
@@ -123,3 +133,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - [论文原文](https://arxiv.org/abs/2610.14061)
+
+
+## 一手证据核对：§IV–V、路由消融表；全文 v1
+
+有地形标签训练与无标签路由的专家专化证据不同：对无标签路由强制单专家并未复现前者的效果。
+
+潜空间可分性和路由的闭环价值要分别测试；不能从门控模型结构就推断已经学到可靠的地形识别。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-650.md)。

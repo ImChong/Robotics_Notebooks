@@ -6,7 +6,7 @@ tags:
   - vla
   - policy-learning
 status: complete
-updated: 2026-10-28
+updated: 2026-12-12
 arxiv: "2610.35817"
 project: https://zero-real.github.io/
 related:
@@ -14,7 +14,9 @@ related:
   - ../methods/imitation-learning.md
   - ../methods/reinforcement-learning.md
   - ../overview/embodied-station-2026-10-28-59-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-596.md
 sources:
+  - ../../sources/papers/last500-20261212-596.md
   - ../../sources/papers/sim_trained_compositional_agent_arxiv_2610_35817.md
   - ../../sources/sites/sim-trained-compositional-agent.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
@@ -80,7 +82,7 @@ flowchart TD
 ## 实验与评测
 
 - 公众号转述：作者报告真实任务迁移与新目标组合能力，结论依赖其工具接口、任务集和评测预算。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -103,6 +105,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-596.md)
+
 - [sim_trained_compositional_agent_arxiv_2610_35817.md](../../sources/papers/sim_trained_compositional_agent_arxiv_2610_35817.md)
 - [wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md](../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md)
 - [arXiv:2610.35817](https://arxiv.org/abs/2610.35817)
@@ -112,3 +116,19 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.35817)
 - [项目页](https://zero-real.github.io/)
+
+
+## 原文边界核对
+
+表 2 的 RoboLab-120 是针对双臂 YAM 的改编，表 3 的真机是每模型 30 次、每任务 3 次。
+
+不能把这些窄域结果推广到通用真机执行或所有指令措辞。
+
+## 工程实践
+
+不能把这些窄域结果推广到通用真机执行或所有指令措辞。
+
+
+## 局限与风险
+
+不能把这些窄域结果推广到通用真机执行或所有指令措辞。

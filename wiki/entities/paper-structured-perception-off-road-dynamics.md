@@ -22,6 +22,8 @@ sources:
   - ../../sources/sites/structured-perception-off-road-dynamics.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
 summary: "Structured Perception Off-road Dynamics（arXiv:2610.22900）：SpatialBEV随预测状态查询局部鸟瞰特征，让动力学模型显式利用地形结构；跨季节数据和高速实车验证，但更好的离线预测不总能直接转成闭环收益。"
+original:
+  - ../../sources/papers/last500-20261212-rank-626.md
 ---
 
 # Structured Perception Off-road Dynamics（arXiv:2610.22900）
@@ -37,6 +39,14 @@ summary: "Structured Perception Off-road Dynamics（arXiv:2610.22900）：Spatia
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | Structured Perception Off-road Dynamics | Structured Perception Representations for Off-road Dynamics Learning | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+论文称适于其 10 Hz 配置，但地图查询和插值挤压更长预测的余量；真实训练既昂贵也受硬件故障影响。
+
+## 局限与风险
+
+论文称适于其 10 Hz 配置，但地图查询和插值挤压更长预测的余量；真实训练既昂贵也受硬件故障影响。
 
 ## 为什么重要
 
@@ -110,3 +120,12 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2610.22900)
 - [项目页](https://theairlab.org/spatial-bev-dynamics/)
 - [https://github.com/castacks/spatial-bev-dynamics](https://github.com/castacks/spatial-bev-dynamics)
+
+
+## 一手证据核对：§5–7、表 2–3；全文 v1
+
+作者将有结构的地形感知引入越野动力学，并报告滚动 825 个粒子时普通 BEV 与该方法为 12.9/28.3 ms，全组件运行则为 40/82 ms。
+
+论文称适于其 10 Hz 配置，但地图查询和插值挤压更长预测的余量；真实训练既昂贵也受硬件故障影响。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-626.md)。

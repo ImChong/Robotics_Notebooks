@@ -17,6 +17,8 @@ sources:
   - ../../sources/papers/wrench-polytope-stability_arxiv_2609_17405.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md
 summary: "力旋多面体稳定（arXiv:2609.17405）：高效六维多面体交集与原点单纯形扩展；~49 Hz 计算各关节可实现力矩；LAURON VI 斜墙多接触稳定。"
+original:
+  - ../../sources/papers/last500-20261212-rank-697.md
 ---
 
 # 力旋多面体稳定（arXiv:2609.17405）
@@ -34,6 +36,14 @@ summary: "力旋多面体稳定（arXiv:2609.17405）：高效六维多面体交
 | Wrench | Wrench Polytope | 力旋多面体 |
 | MPC | Model Predictive Control | 模型预测控制 |
 | CoM | Center of Mass | 质心 |
+
+## 工程实践
+
+多面体可行边界依赖抓地、外力和接触假设，不能推出任意真实地面与姿态的全局稳定。
+
+## 局限与风险
+
+多面体可行边界依赖抓地、外力和接触假设，不能推出任意真实地面与姿态的全局稳定。
 
 ## 为什么重要
 
@@ -112,3 +122,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2609.17405)
+
+
+## 一手证据核对：表 I、轨迹实验；全文 v1
+
+力旋多面体方法在十类选定姿态测试可保持的支撑作用范围，另通过沿旋转轴轨迹检查特定构型。
+
+多面体可行边界依赖抓地、外力和接触假设，不能推出任意真实地面与姿态的全局稳定。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-697.md)。

@@ -6,7 +6,7 @@ tags:
   - data-collection
   - evaluation
 status: complete
-updated: 2026-10-30
+updated: 2026-12-12
 arxiv: "2610.39429"
 project: https://schedulegen.github.io/
 related:
@@ -16,7 +16,9 @@ related:
   - ../concepts/simulation-evaluation-infrastructure.md
   - ../tasks/bimanual-manipulation.md
   - ../overview/embodied-station-2026-10-30-28-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-578.md
 sources:
+  - ../../sources/papers/last500-20261212-578.md
   - ../../sources/papers/schedulegen_arxiv_2610_39429.md
   - ../../sources/sites/schedulegen.md
   - ../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md
@@ -83,7 +85,7 @@ flowchart TD
 ## 实验与评测
 
 - 公众号转述：研究覆盖仿真与真机迁移，数据生成成功率与策略成功率需要分开看。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -108,6 +110,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-578.md)
+
 - [schedulegen_arxiv_2610_39429.md](../../sources/papers/schedulegen_arxiv_2610_39429.md)
 - [wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md](../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md)
 - [arXiv:2610.39429](https://arxiv.org/abs/2610.39429)
@@ -117,3 +121,19 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.39429)
 - [项目页](https://schedulegen.github.io/)
+
+
+## 原文边界核对
+
+表 1 在 Robosuite 四种设置中三种改善数据生成成功，表 2 单独消融调度代价。
+
+数据可生成和训练后策略成功是两个量；现实试验另以每策略 20 回合报告。
+
+## 工程实践
+
+数据可生成和训练后策略成功是两个量；现实试验另以每策略 20 回合报告。
+
+
+## 局限与风险
+
+数据可生成和训练后策略成功是两个量；现实试验另以每策略 20 回合报告。

@@ -13,6 +13,8 @@ sources:
   - ../../sources/papers/stein-admm-contact_arxiv_2609_28299.md
   - ../../sources/blogs/wechat_embodied_13_papers_forgetmimic_2026-09-24.md
 summary: "Stein-ADMM（arXiv:2609.28299）：接触隐式 TO 易陷单一局部接触模式；Stein 排斥力加在 ADMM 分裂变量上可发现 **多样** 抓取/推/交接策略。"
+original:
+  - ../../sources/papers/last500-20261212-rank-623.md
 ---
 
 # Stein-ADMM（arXiv:2609.28299）
@@ -31,6 +33,14 @@ summary: "Stein-ADMM（arXiv:2609.28299）：接触隐式 TO 易陷单一局部�
 | RL | Reinforcement Learning | 强化学习 |
 | TO | Trajectory Optimization | 轨迹优化 |
 | HITL | Human-in-the-Loop | 人在回路 |
+
+## 工程实践
+
+环域可行率不是物理操作成功率，投影中的可行集合和接触模型需按任务核实。
+
+## 局限与风险
+
+环域可行率不是物理操作成功率，投影中的可行集合和接触模型需按任务核实。
 
 ## 为什么重要
 
@@ -105,3 +115,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv:2609.28299](https://arxiv.org/abs/2609.28299) — 原文
+
+
+## 一手证据核对：表 I、图 5、§IV.B；全文 v1
+
+十个随机种子的环域实验中，投影版本中位可行比例 100%，直接在 x/z 排斥的变体分别为 82.4%/77.3%；双指箱体枢转另展示约束与多样性。
+
+环域可行率不是物理操作成功率，投影中的可行集合和接触模型需按任务核实。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-623.md)。

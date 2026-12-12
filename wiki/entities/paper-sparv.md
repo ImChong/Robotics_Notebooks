@@ -20,6 +20,8 @@ sources:
   - ../../sources/repos/sparv.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
 summary: "SpaRV（arXiv:2610.25665）：SpaRV让激光深度和图像共同监督稀疏辐射体素，交替校正相机参数，并用分层子图控制显存；校园级重建验证规模，离轨几何也纳入评估。"
+original:
+  - ../../sources/papers/last500-20261212-rank-610.md
 ---
 
 # SpaRV（arXiv:2610.25665）
@@ -35,6 +37,14 @@ summary: "SpaRV（arXiv:2610.25665）：SpaRV让激光深度和图像共同监�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | SpaRV | SpaRV: Sparse Radiance Voxels for Scalable Geometrically Consistent LiDAR-Visual Mapping and Rendering | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+渲染外观、几何准确度和相机沿轨迹的定位误差是不同指标，不应把 FAST-LIVO2 外插示意当作带真值的定量分数。
+
+## 局限与风险
+
+渲染外观、几何准确度和相机沿轨迹的定位误差是不同指标，不应把 FAST-LIVO2 外插示意当作带真值的定量分数。
 
 ## 为什么重要
 
@@ -107,3 +117,12 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.25665)
 - [https://github.com/hku-mars/SpaRV](https://github.com/hku-mars/SpaRV)
+
+
+## 一手证据核对：§VII–VIII 与图 11；全文 v1
+
+SpaRV 的子图以不相交体素盒分区，子图训练只优化各自内部；模拟 Replica 的外插视角可与参考真值对照，FAST-LIVO2 外插部分则以定性比较。
+
+渲染外观、几何准确度和相机沿轨迹的定位误差是不同指标，不应把 FAST-LIVO2 外插示意当作带真值的定量分数。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-610.md)。

@@ -6,7 +6,7 @@ tags:
   - humanoid
   - dexterous
 status: complete
-updated: 2026-11-03
+updated: 2026-12-12
 arxiv: "2610.42097"
 project: https://lu-yidan.github.io/ROOF/
 related:
@@ -14,7 +14,9 @@ related:
   - ../concepts/motion-retargeting.md
   - ../concepts/dexterous-kinematics.md
   - ../overview/embodied-station-2026-11-03-49-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-552.md
 sources:
+  - ../../sources/papers/last500-20261212-552.md
   - ../../sources/papers/roof_arxiv_2610_42097.md
   - ../../sources/sites/roof.md
   - ../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md
@@ -66,7 +68,7 @@ flowchart LR
 ## 实验与评测
 
 - 公众号转述：真机实验覆盖多种障碍，说明仿真恢复率不能替代现场成功率。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -91,6 +93,8 @@ flowchart LR
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-552.md)
+
 - [roof_arxiv_2610_42097.md](../../sources/papers/roof_arxiv_2610_42097.md)
 - [wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md](../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md)
 - [arXiv:2610.42097](https://arxiv.org/abs/2610.42097)
@@ -99,3 +103,19 @@ flowchart LR
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.42097)
 - [项目页](https://lu-yidan.github.io/ROOF/)
+
+
+## 原文边界核对
+
+表 I 按低、中、高净空初始状态并按训练阶段分配；方法明确处理上方空间限制而非一般无障碍起身。
+
+能在作者设置的遮挡下恢复不代表任意顶部净空或真实障碍材质都安全。
+
+## 工程实践
+
+能在作者设置的遮挡下恢复不代表任意顶部净空或真实障碍材质都安全。
+
+
+## 局限与风险
+
+能在作者设置的遮挡下恢复不代表任意顶部净空或真实障碍材质都安全。

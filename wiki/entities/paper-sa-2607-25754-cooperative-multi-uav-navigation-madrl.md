@@ -13,7 +13,7 @@ tags:
   - maze-navigation
   - ctde
 status: complete
-updated: 2026-09-25
+updated: 2026-12-12
 arxiv: "2607.25754"
 venue: arXiv 2026
 related:
@@ -25,7 +25,9 @@ related:
   - ./paper-flap-fov-active-perception-3d-navigation.md
   - ./paper-commnav.md
   - ../concepts/sim2real.md
+original: ../../sources/papers/last500-20261212-557.md
 sources:
+  - ../../sources/papers/last500-20261212-557.md
   - ../../sources/papers/cooperative_multi_uav_madrl_arxiv_2607_25754.md
 summary: "arXiv:2607.25754（City St George's）：AirSim 双机迷宫协作 MADRL——局部最优干预、分层示范 BC、双条件安全课程、LiDAR 结构域 ω+MoE；maze_mix 零样本 η=0.75（含动态障碍）；无官方代码。"
 ---
@@ -125,6 +127,12 @@ flowchart TB
 
 **不适用**：截至 **2026-09-25**，arXiv 与 HTML 全文 **未提供** 官方仓库或可运行发布链接，无可对齐的训练/评测入口。若作者后续开源 AirSim 场景与 MASAC 训练脚本，应按 README 补 `sequenceDiagram`（建议节点：AirSim 步进 → 干预 override → replay/demo 采样 → critic/actor 更新）。
 
+## 原文边界核对
+
+论文将 AirSim 内的双机任务成功、碰撞与交互负载分开评分，并报告设定之外的场景变化。
+
+这里只核对仿真评测口径；不推断用于开放环境的真机部署能力或安全保证。
+
 ## 工程实践
 
 | 项 | 建议 / 论文设定 |
@@ -180,6 +188,8 @@ flowchart TB
 - [EGO-Planner Swarm](./ego-planner-swarm.md) · [FLAP](./paper-flap-fov-active-perception-3d-navigation.md) · [CommNav](./paper-commnav.md)
 
 ## 参考来源
+
+- [固定一手资料核对](../../sources/papers/last500-20261212-557.md)
 
 - [论文摘录（arXiv:2607.25754）](../../sources/papers/cooperative_multi_uav_madrl_arxiv_2607_25754.md)
 - Su & Aouf, *Cooperative Multi-UAV Navigation in Complex Environments via Systematic Multi-Agent Deep Reinforcement Learning*, arXiv:2607.25754, 2026. <https://arxiv.org/abs/2607.25754>

@@ -11,6 +11,8 @@ related:
 sources:
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
 summary: "视觉语言模型输出包含步态、速度和社交代价的行为token，同时控制导航代价图和低噪声运 动策略"
+original:
+  - ../../sources/papers/last500-20261212-rank-634.md
 ---
 
 # TACET：面向四足机器人的情境适配声学—社会导航
@@ -107,3 +109,12 @@ flowchart LR
 
 - [arXiv 原文](https://arxiv.org/abs/2610.03828)
 - [Locomotion任务页](../tasks/locomotion.md)
+
+
+## 一手证据核对：§V.B、表 I、局限；全文 v1
+
+TACET 用装在机身上方的声级计、不在人群中比较匹配速度的足音；目标 0.8 m/s 时，Go2 默认与本文方案的平均声级分别为 74.4 和 65.1 dBA。
+
+这些是十次受控机器声源测量而非旁观者噪声暴露；推理低频、快速场景变化未充分验证。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-634.md)。

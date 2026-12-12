@@ -6,7 +6,7 @@ tags:
   - navigation
   - planning
 status: complete
-updated: 2026-10-29
+updated: 2026-12-12
 arxiv: "2610.31762"
 project: https://wang-yinxi.github.io/representnav/
 related:
@@ -14,7 +14,9 @@ related:
   - ../tasks/vision-language-navigation.md
   - ../concepts/sim2real.md
   - ../overview/embodied-station-2026-10-29-58-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-585.md
 sources:
+  - ../../sources/papers/last500-20261212-585.md
   - ../../sources/papers/self_constructed_navigation_space_arxiv_2610_31762.md
   - ../../sources/sites/self-constructed-navigation-space.md
   - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
@@ -78,7 +80,7 @@ flowchart TD
 ## 实验与评测
 
 - 公众号未给具体数字，本页不引用。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -101,6 +103,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-585.md)
+
 - [self_constructed_navigation_space_arxiv_2610_31762.md](../../sources/papers/self_constructed_navigation_space_arxiv_2610_31762.md)
 - [wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md](../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md)
 - [arXiv:2610.31762](https://arxiv.org/abs/2610.31762)
@@ -110,3 +114,19 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.31762)
 - [项目页](https://wang-yinxi.github.io/representnav/)
+
+
+## 原文边界核对
+
+表 1 将 EVT-Bench 单目标与视觉语言导航分开；表 2 对点目标消融分别考察可见表征与构想模块。
+
+作者的跨基准结果不都采用同一目标设定，不把表征能力当作真实执行保证。
+
+## 工程实践
+
+作者的跨基准结果不都采用同一目标设定，不把表征能力当作真实执行保证。
+
+
+## 局限与风险
+
+作者的跨基准结果不都采用同一目标设定，不把表征能力当作真实执行保证。

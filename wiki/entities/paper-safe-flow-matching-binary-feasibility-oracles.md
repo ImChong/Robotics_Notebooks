@@ -5,14 +5,16 @@ tags:
   - imitation-learning
   - manipulation
 status: complete
-updated: 2026-11-02
+updated: 2026-12-12
 arxiv: "2610.40075"
 project_id: safe-flow-matching-binary-feasibility-oracles
 related:
   - ../overview/senlanke-weekly-2026-10-26-30-manipulation-technology-map.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
+original: ../../sources/papers/last500-20261212-567.md
 sources:
+  - ../../sources/papers/last500-20261212-567.md
   - ../../sources/papers/safe-flow-matching-binary-feasibility-oracles_arxiv_2610_40075.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
 summary: "二值可行性安全流匹配：通过二值可行性判定学习安全 Flow Matching 机器人策略（arXiv:2610.40075）：提出 Oracle-Guided Differentiable Safeguard。前向传播时，通过二值可行性查询修正不安全动作；反向传播时，从局部边界信息构造约束相关梯度，使安全修正能够参与策略训练"
@@ -104,6 +106,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-567.md)
+
 - [safe-flow-matching-binary-feasibility-oracles_arxiv_2610_40075.md](../../sources/papers/safe-flow-matching-binary-feasibility-oracles_arxiv_2610_40075.md)
 - [wechat_senlanke_weekly_manipulation_2026-10-26_30.md](../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md)
 - [arXiv:2610.40075](https://arxiv.org/abs/2610.40075)
@@ -112,3 +116,19 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.40075)
+
+
+## 原文边界核对
+
+表 1 的仿真中加入 safeguard 后步级判定从 78.25% 到 100%，任务端到端成功从 13/30 到 11/30。
+
+判定用仿真特权信息；100% 步级可行性不等于实机或任务安全。
+
+## 工程实践
+
+判定用仿真特权信息；100% 步级可行性不等于实机或任务安全。
+
+
+## 局限与风险
+
+判定用仿真特权信息；100% 步级可行性不等于实机或任务安全。

@@ -7,14 +7,16 @@ tags:
   - manipulation
   - bimanual
 status: complete
-updated: 2026-09-21
+updated: 2026-12-12
 arxiv: "2609.22085"
 related:
   - ../overview/contact-rich-sim-10-papers-technology-map.md
   - ../concepts/sim2real.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
+original: ../../sources/papers/last500-20261212-583.md
 sources:
+  - ../../sources/papers/last500-20261212-583.md
   - ../../sources/papers/seeq_arxiv_2609_22085.md
   - ../../sources/sites/seeq.md
   - ../../sources/blogs/wechat_embodied_station_contact_rich_sim_10_papers_2026-09-21.md
@@ -115,6 +117,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-583.md)
+
 - [seeq_arxiv_2609_22085.md](../../sources/papers/seeq_arxiv_2609_22085.md)
 - [wechat_embodied_station_contact_rich_sim_10_papers_2026-09-21.md](../../sources/blogs/wechat_embodied_station_contact_rich_sim_10_papers_2026-09-21.md)
 - [arXiv:2609.22085](https://arxiv.org/abs/2609.22085)
@@ -124,3 +128,19 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2609.22085)
 - [10 篇技术地图](../overview/contact-rich-sim-10-papers-technology-map.md)
+
+
+## 原文边界核对
+
+表 1 的策略 steering 是每任务 24 回合；衣服挂放从 10/24 到 22/24，盖盒从 10/24 到 15/24。
+
+价值模型辅助决策的增益随任务不同，不能把排序好看当作单独闭环控制器。
+
+## 工程实践
+
+价值模型辅助决策的增益随任务不同，不能把排序好看当作单独闭环控制器。
+
+
+## 局限与风险
+
+价值模型辅助决策的增益随任务不同，不能把排序好看当作单独闭环控制器。

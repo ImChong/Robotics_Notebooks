@@ -15,11 +15,17 @@ sources:
   - ../../sources/repos/rustgis.md
   - ../../sources/sites/rustgis-app.md
 summary: "RustGIS 是以 Rust 编写的跨平台 GIS 工作台，适合地理空间数据浏览、制图与分析；在机器人流程中属于数据处理工具，不是 SLAM 或实时导航栈。"
+original:
+  - ../../sources/repos/last500-20261212-rank-710.md
 ---
 
 # RustGIS
 
 **RustGIS** 是以 Rust 编写、可运行于 Windows、macOS、Linux 和浏览器的 GIS 工作台，用于地理空间数据制图、编辑与分析，并提供可脚本化命令。
+
+## 一句话定义
+
+RustGIS 把同一 GIS 工具编译到桌面与 WASM，默认文件在本地，但可按用户配置把数据交给 AI 模型。
 
 ## 英文缩写速查
 
@@ -29,6 +35,18 @@ summary: "RustGIS 是以 Rust 编写的跨平台 GIS 工作台，适合地理空
 | CRS | Coordinate Reference System | 坐标参考系，定义空间坐标的地理基准与投影 |
 | STAC | SpatioTemporal Asset Catalog | 时空资产目录，用于发现遥感和地理空间数据 |
 | MCP | Model Context Protocol | 让外部模型或代理调用工具的协议 |
+
+## 核心原理
+
+RustGIS 把同一 GIS 工具编译到桌面与 WASM，默认文件在本地，但可按用户配置把数据交给 AI 模型。
+
+## 工程实践
+
+“本地优先”不是任何 AI 提供商调用都离线；桌面和浏览器对数据与渲染的约束不同。
+
+## 局限与风险
+
+“本地优先”不是任何 AI 提供商调用都离线；桌面和浏览器对数据与渲染的约束不同。
 
 ## 为什么重要
 
@@ -122,3 +140,12 @@ sequenceDiagram
 - [RustGIS 支持的数据格式](https://rustgis.app/formats/)
 - [RustGIS 架构文档](https://rustgis.app/architecture/)
 - [RustGIS MCP Server 文档](https://rustgis.app/mcp/)
+
+
+## 一手证据核对：固定 f822ef0 的官方 README、隐私与运行端
+
+RustGIS 把同一 GIS 工具编译到桌面与 WASM，默认文件在本地，但可按用户配置把数据交给 AI 模型。
+
+“本地优先”不是任何 AI 提供商调用都离线；桌面和浏览器对数据与渲染的约束不同。
+
+- [原文核对归档](../../sources/repos/last500-20261212-rank-710.md)。

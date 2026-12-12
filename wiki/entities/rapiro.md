@@ -17,6 +17,8 @@ sources:
   - ../../sources/repos/rapiro.md
   - ../../sources/blogs/wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md
 summary: "Rapiro 是日本设计师 Shota Ishiwatari 设计的小型人形机器人套件：12 个舵机、Arduino 兼容主板，可加装 Raspberry Pi 扩展视觉与网络（文章说法）。"
+original:
+  - ../../sources/sites/last500-20261212-rank-705.md
 ---
 
 # Rapiro
@@ -32,6 +34,22 @@ summary: "Rapiro 是日本设计师 Shota Ishiwatari 设计的小型人形机器
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | Cylon.js | Cylon.js | JavaScript 机器人框架（仓库名所指） |
+
+## 核心原理
+
+Rapiro 厂方手册把预编程主板和可选的 Raspberry Pi／无线模块分开；兼容 Cylon 是另一层串口适配。
+
+## 工程实践
+
+模块只说明接口客户端；不能从示例推出基础套件已经包含视觉或网络组件。
+
+## 局限与风险
+
+模块只说明接口客户端；不能从示例推出基础套件已经包含视觉或网络组件。
+
+## 推荐继续阅读
+
+[固定版本原文](https://www.rapiro.com/assembly-manual/)
 
 ## 为什么重要
 
@@ -117,3 +135,12 @@ sequenceDiagram
 - [wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md](../../sources/blogs/wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md)
 - [原文（微信公众号）](https://mp.weixin.qq.com/s/UUwUAcKdVrlo-N60Oar3Xg)
 - 源码核对（2026-11-02）：hybridgroup/cylon-rapiro@a7e4bb5，读过 README.md、index.js、lib/adaptor.js、lib/driver.js、examples/rapiro/rapiro.js（前段）、package.json；时序图依据以上文件，未运行代码。
+
+
+## 一手证据核对：作者装配手册全文、Cylon 适配 README a7e4bb5
+
+Rapiro 厂方手册把预编程主板和可选的 Raspberry Pi／无线模块分开；兼容 Cylon 是另一层串口适配。
+
+模块只说明接口客户端；不能从示例推出基础套件已经包含视觉或网络组件。
+
+- [原文核对归档](../../sources/sites/last500-20261212-rank-705.md)。

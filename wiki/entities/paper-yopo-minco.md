@@ -15,6 +15,8 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_9_papers_open_source_2026-08-23.md
   - ../../sources/repos/yopo-minco.md
 summary: "YOPO-MINCO（arXiv:2608.15741，TJU Aerial Robotics）：两段 MINCO、多同伦预测与 ranking loss 改造 YOPO；YOPO-MINCO 分支已开源。"
+original:
+  - ../../sources/papers/last500-20261212-rank-700.md
 ---
 
 # YOPO-MINCO
@@ -32,6 +34,22 @@ summary: "YOPO-MINCO（arXiv:2608.15741，TJU Aerial Robotics）：两段 MINCO�
 | YOPO | You Only Plan Once | 学习式单阶段 UAV 规划器 |
 | MINCO | Minimum Control | 最小控制轨迹参数化 |
 | ESDF | Euclidean Signed Distance Field | 可微距离场代价 |
+
+## 关联页面
+
+[机器人操作](../tasks/manipulation.md)：对照具身策略输入、动作执行和任务指标。
+
+## 核心原理
+
+YOPO-MINCO 以深度图直接给轨迹候选，并把后续轨迹连续性约束与单次前向感知分开分析。
+
+## 工程实践
+
+这里只记录民用避障研究与实验口径，不由场内移动结果推断其它设备、动态障碍或安全域可用性。
+
+## 局限与风险
+
+这里只记录民用避障研究与实验口径，不由场内移动结果推断其它设备、动态障碍或安全域可用性。
 
 ## 为什么重要
 
@@ -106,3 +124,12 @@ sequenceDiagram
 
 - [arXiv:2608.15741](https://arxiv.org/abs/2608.15741)
 - [官方代码](https://github.com/TJU-Aerial-Robotics/YOPO/tree/YOPO-MINCO)
+
+
+## 一手证据核对：正文、轨迹约束与物理评测；全文 v1
+
+YOPO-MINCO 以深度图直接给轨迹候选，并把后续轨迹连续性约束与单次前向感知分开分析。
+
+这里只记录民用避障研究与实验口径，不由场内移动结果推断其它设备、动态障碍或安全域可用性。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-700.md)。

@@ -6,13 +6,15 @@ tags:
   - offline-rl
   - deployment
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.12749"
 related:
   - ../methods/reinforcement-learning.md
   - ../concepts/sim2real.md
   - ../overview/vla-tamp-planning-11-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-580.md
 sources:
+  - ../../sources/papers/last500-20261212-580.md
   - ../../sources/papers/scq-rl_arxiv_2609_12749.md
   - ../../sources/blogs/wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md
 summary: "用严格为正的 sigmoid-bounded 熵项稳定保守 Q 学习与 offline-to-online 策略更新；覆盖 D4RL、视觉任务与四类真机。"
@@ -109,6 +111,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-580.md)
+
 - [scq-rl_arxiv_2609_12749.md](../../sources/papers/scq-rl_arxiv_2609_12749.md)
 - [wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md](../../sources/blogs/wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md)
 - [arXiv:2609.12749](https://arxiv.org/abs/2609.12749)
@@ -118,3 +122,19 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2609.12749)
 - [项目页](https://scq-rl.github.io)
+
+
+## 原文边界核对
+
+表 I 汇报使用全示范的 Cal-QL、RLPD、FlashSAC 等基线，在线预算的曲线又将允许交互数作为横轴。
+
+在线交互数不同的结果不能作等资源横比；有界熵也不保证安全探索。
+
+## 工程实践
+
+在线交互数不同的结果不能作等资源横比；有界熵也不保证安全探索。
+
+
+## 局限与风险
+
+在线交互数不同的结果不能作等资源横比；有界熵也不保证安全探索。

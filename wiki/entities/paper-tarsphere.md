@@ -21,6 +21,8 @@ sources:
   - ../../sources/sites/tarsphere.md
   - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
 summary: "TARSphere（arXiv:2610.30043）：TARSphere将物理执行、角色对话与事件驱动任务状态统一进仿真框架；配对条件检验扰动、任务更新及意图理解，提醒成功率之外还要统计碰撞和跌倒。"
+original:
+  - ../../sources/papers/last500-20261212-rank-640.md
 ---
 
 # TARSphere（arXiv:2610.30043）
@@ -36,6 +38,14 @@ summary: "TARSphere（arXiv:2610.30043）：TARSphere将物理执行、角色对
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | TARSphere | TARSphere: A Robot-Oriented Full-Stack Framework for Long-Horizon Embodied Agents in Evolving Physical and Social Environments | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+只评估单机器人本体、两类室内服务任务的仿真，不能据此声称跨本体和实地泛化。
+
+## 局限与风险
+
+只评估单机器人本体、两类室内服务任务的仿真，不能据此声称跨本体和实地泛化。
 
 ## 为什么重要
 
@@ -108,3 +118,12 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2610.30043)
 - [项目页](https://xuyicheng-zju.github.io/TARSphere/)
 - [https://github.com/xuyicheng-zju/TARSphere](https://github.com/xuyicheng-zju/TARSphere)
+
+
+## 一手证据核对：表 1、§5；全文 v1
+
+TARSphere 把信息获取后的现场结果区分为检查结论、从来源获得的回答或物理任务完成，而不是访问位置即计成功。
+
+只评估单机器人本体、两类室内服务任务的仿真，不能据此声称跨本体和实地泛化。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-640.md)。

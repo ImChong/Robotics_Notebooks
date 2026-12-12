@@ -15,6 +15,8 @@ sources:
   - ../../sources/repos/veragmil.md
   - ../../sources/blogs/wechat_embodied_station_8_papers_world_model_memory_2026-08-21.md
 summary: "VERAGMIL（IROS 2025，SANO/USF/Verona）：VR+Isaac Sim 助残喂食颗粒仿真；BC/BC-RNN/BCQ；VR 示范优于 3D 鼠标，BCQ 综合最佳。GitHub 仅 README shell。"
+original:
+  - ../../sources/papers/last500-20261212-rank-674.md
 ---
 
 # VERAGMIL：VR 颗粒食物喂食仿真与模仿学习
@@ -132,3 +134,12 @@ flowchart LR
 
 - [arXiv:2608.18258 PDF](https://arxiv.org/pdf/2608.18258)
 - [GitHub: AmanuelErgogo/VERAGMIL](https://github.com/AmanuelErgogo/VERAGMIL)
+
+
+## 一手证据核对：表 II–III、讨论；全文
+
+VERAGMIL 分别比较 VR 与 3D 鼠标的演示训练，在仿真颗粒舀取中报告 BCQ、BC、BC-RNN 的成功与洒落。
+
+虚拟颗粒和舀取评测不是对真实喂食、吞咽或辅助医疗风险的验证。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-674.md)。

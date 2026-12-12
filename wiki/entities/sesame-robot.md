@@ -19,6 +19,8 @@ sources:
   - ../../sources/repos/sesame_robot.md
   - ../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md
 summary: "Sesame Robot 是基于 ESP32 的开源创客四足机器人：强调表情与动作，8 个舵机（每腿 2 个），含 CAD / STL、制作与接线指南、基础与扩展固件及调试固件。"
+original:
+  - ../../sources/repos/last500-20261212-rank-712.md
 ---
 
 # Sesame Robot
@@ -34,6 +36,22 @@ summary: "Sesame Robot 是基于 ESP32 的开源创客四足机器人：强调�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | ESP32 | ESP32 Microcontroller | 乐鑫 Wi-Fi/蓝牙 MCU |
+
+## 核心原理
+
+Sesame 的四条腿各用两个舵机，ESP32 固件、动画编辑器和 Python 伴侣应用分别说明。
+
+## 工程实践
+
+REST、串口与预制动画并非稳定移动的独立评测，未对真机进行长程控制或网络测试。
+
+## 局限与风险
+
+REST、串口与预制动画并非稳定移动的独立评测，未对真机进行长程控制或网络测试。
+
+## 推荐继续阅读
+
+[固定版本原文](https://github.com/dorianborian/sesame-robot/blob/f328ed3/README.md)
 
 ## 为什么重要
 
@@ -112,3 +130,12 @@ sequenceDiagram
 - [原文（微信公众号）](https://mp.weixin.qq.com/s/pRGoPm41qYCNyHPWR6Dl6A)
 - 源码核对（2026-11-02）：dorianborian/sesame-robot@f328ed3，读过 README.md、firmware/sesame-firmware-main.ino、firmware/movement-sequences.h、firmware/README.md；时序图依据以上文件，未运行代码。
 
+
+
+## 一手证据核对：固定 f328ed3 的官方 README、硬件和固件
+
+Sesame 的四条腿各用两个舵机，ESP32 固件、动画编辑器和 Python 伴侣应用分别说明。
+
+REST、串口与预制动画并非稳定移动的独立评测，未对真机进行长程控制或网络测试。
+
+- [原文核对归档](../../sources/repos/last500-20261212-rank-712.md)。

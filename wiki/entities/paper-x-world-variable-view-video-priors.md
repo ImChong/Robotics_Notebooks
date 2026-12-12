@@ -19,6 +19,8 @@ sources:
   - ../../sources/sites/x-world-variable-view-video-priors.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 summary: "X-World（arXiv:2610.34105）：用跨视角残差注意力和固定长度查询表示连接视频骨干与共享动作专家，并支持异构动作接口。"
+original:
+  - ../../sources/papers/last500-20261212-rank-698.md
 ---
 
 # X-World（arXiv:2610.34105）
@@ -34,6 +36,14 @@ summary: "X-World（arXiv:2610.34105）：用跨视角残差注意力和固定�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | X-World | X-World: Transferring Video Priors to Variable-View Robot Control | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+能处理视角变化不等于所有外部扰动稳健；单实机平台不能推出跨本体可靠性。
+
+## 局限与风险
+
+能处理视角变化不等于所有外部扰动稳健；单实机平台不能推出跨本体可靠性。
 
 ## 为什么重要
 
@@ -108,3 +118,12 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.34105)
 - [项目页](https://logosintelligencelab.github.io/X-World/)
+
+
+## 一手证据核对：表 3、限制及附录；全文 v1
+
+X-World 在 LIBERO-Plus 分项测试七种分布偏移，并另记录一套实机平台下的结果。
+
+能处理视角变化不等于所有外部扰动稳健；单实机平台不能推出跨本体可靠性。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-698.md)。

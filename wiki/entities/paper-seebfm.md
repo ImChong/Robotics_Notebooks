@@ -3,12 +3,12 @@ type: entity
 project_id: seebfm
 project: https://capfab.github.io/seebfm-media/
 tags: [paper, humanoid, behavioral-foundation-model, forward-backward, unsupervised-rl, terrain-adaptation, depth-perception, sim-to-real]
-status: draft
-updated: 2026-11-11
+status: complete
+updated: 2026-12-12
 venue: "2026 · preprint / under review (作者主页)"
-original:
-  - ../../sources/papers/seebfm_preprint_2026.md
+original: ../../sources/repos/last500-20261212-582.md
 sources:
+  - ../../sources/repos/last500-20261212-582.md
   - ../../sources/papers/seebfm_preprint_2026.md
   - ../../sources/sites/seebfm-project-page.md
   - ../../sources/repos/seebfm-media-page-source.md
@@ -88,6 +88,12 @@ flowchart TB
 ```
 
 **关键设计：** 高度扫描进入控制路径，但不进入 backward prompt 表征；感知学生训练独立于已冻结的控制策略。流程表示项目公开材料可核实的阶段，不承诺开放源码中存在可运行的对应入口。
+
+## 原文边界核对
+
+官方视频分镜完整说明 SeeBFM 的地形高度扫描、训练时深度学生和目标姿态评价；分镜中地形相对平地目标偏差增加 2–4 cm。
+
+这来自官方分镜的任务组说明，不是覆盖任意地形或真机部署的独立验收；没有以 BFM-Zero 替代 SeeBFM 原文。
 
 ## 工程实践
 
@@ -206,6 +212,8 @@ sequenceDiagram
 - [Teacher-Student 与 DAgger 训练](../methods/teacher-student-dagger-training.md)：该方法利用仿真地形高度扫描训练感知教师策略，再蒸馏为仅依赖双深度相机的可部署学生网络。
 
 ## 参考来源
+
+- [固定一手资料核对](../../sources/repos/last500-20261212-582.md)
 
 - [SeeBFM 论文来源与待补核查](../../sources/papers/seebfm_preprint_2026.md)
 - [SeeBFM 官方项目页逐节阅读、实验表格与口径差异](../../sources/sites/seebfm-project-page.md)

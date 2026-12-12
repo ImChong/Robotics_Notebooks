@@ -15,11 +15,17 @@ sources:
   - ../../sources/repos/tdv.md
   - ../../sources/blogs/wechat_deepblue_lecun_jepa_11_papers_2026-10-20.md
 summary: "TDV（arXiv:2606.15956）：去掉裁剪、色彩、掩码与对比损失等视觉归纳偏置，仅用时序因果做视频自监督；稠密空间任务有竞争力，语义任务明显落后；代码 Apache-2.0 已公开。"
+original:
+  - ../../sources/papers/last500-20261212-rank-644.md
 ---
 
 # TDV（仅用时序差分的视觉表示学习）
 
 **TDV** 只假设「过去导出未来」这一时序因果，不使用视觉领域常用的裁剪、色彩扰动、掩码或对比损失，直接从视频学习视觉表示。
+
+## 一句话定义
+
+TDV 用时间差分而非视觉增强或对比损失抽取视频表征；作者发现稠密空间任务有竞争力，但分类类语义不占优。
 
 ## 英文缩写速查
 
@@ -113,3 +119,12 @@ E->>E: 线性探针 光流 立体 分割
 
 - [TDV 项目页](https://temporal-difference-vision.github.io/)
 - [TDV 论文 PDF](https://temporal-difference-vision.github.io/static/pdfs/tdv.pdf)
+
+
+## 一手证据核对：实验与 §6；全文 v1
+
+TDV 用时间差分而非视觉增强或对比损失抽取视频表征；作者发现稠密空间任务有竞争力，但分类类语义不占优。
+
+时间一致性本身不提供全部语义，不能用几何任务结果代替通用 VLM 或语义识别评测。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-644.md)。

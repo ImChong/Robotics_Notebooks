@@ -20,6 +20,8 @@ sources:
   - ../../sources/sites/varepsilon4p.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_collab_wm_2026-09-23.md
 summary: "ε4P（arXiv:2609.26672）：按 flow-matching 噪声阶段分工：低精度目标任务数据在高噪声保留语境，高精度异任务数据在低噪声传递动作精度。"
+original:
+  - ../../sources/papers/last500-20261212-rank-669.md
 ---
 
 # ε4P（arXiv:2609.26672）
@@ -38,6 +40,14 @@ summary: "ε4P（arXiv:2609.26672）：按 flow-matching 噪声阶段分工：�
 | VLA | Vision-Language-Action | 视觉–语言–动作策略 |
 | FM | Flow Matching | 连续流匹配生成/策略训练 |
 | UMI | Universal Manipulation Interface | 常见异任务高精度示范来源 |
+
+## 工程实践
+
+只在一个机器人平台、小规模受控多相机数据上验证，跨本体与规模化复用还没有充分依据。
+
+## 局限与风险
+
+只在一个机器人平台、小规模受控多相机数据上验证，跨本体与规模化复用还没有充分依据。
 
 ## 为什么重要
 
@@ -111,3 +121,12 @@ flowchart TD
 - [arXiv PDF](https://arxiv.org/pdf/2609.26672)
 - [项目页](https://varepsilon4p.github.io/)
 
+
+
+## 一手证据核对：表 V、局限及附录；全文 v1
+
+ε4P 对不同来源的非完美示范分配不同纳入区域，同时用真机对比替换目标任务数据后的表现。
+
+只在一个机器人平台、小规模受控多相机数据上验证，跨本体与规模化复用还没有充分依据。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-669.md)。

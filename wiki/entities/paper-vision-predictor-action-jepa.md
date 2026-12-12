@@ -21,6 +21,8 @@ sources:
   - ../../sources/repos/vision_predictor_action_jepa.md
   - ../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md
 summary: "VPA（arXiv:2610.15556）：组合离散技能选择、JEPA 潜在预测与流匹配动作块生成，以潜在预测循环降低串行推理成本。"
+original:
+  - ../../sources/papers/last500-20261212-rank-681.md
 ---
 
 # VPA（arXiv:2610.15556）
@@ -38,6 +40,14 @@ summary: "VPA（arXiv:2610.15556）：组合离散技能选择、JEPA 潜在预�
 | JEPA | Joint-Embedding Predictive Architecture | 联合嵌入预测 |
 | VPA | Vision-Predictor-Action | 本文框架 |
 | FM | Flow Matching | 流匹配 |
+
+## 工程实践
+
+参考计时用单个 224×224 视角，LIBERO-10 检查点的图像及视角设置不同未单独计时；决策后还开环执行 15 步。
+
+## 局限与风险
+
+参考计时用单个 224×224 视角，LIBERO-10 检查点的图像及视角设置不同未单独计时；决策后还开环执行 15 步。
 
 ## 为什么重要
 
@@ -109,3 +119,12 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.15556)
 - [https://github.com/ylee-sling/Vision-Predictor-Action](https://github.com/ylee-sling/Vision-Predictor-Action)
+
+
+## 一手证据核对：§5.1、表 1、附录延迟口径；全文 v1
+
+VPA 在 Apple M4 上按 K=2、预测窗 16 的参考实施单次完整决策测得 12.1 ms。
+
+参考计时用单个 224×224 视角，LIBERO-10 检查点的图像及视角设置不同未单独计时；决策后还开环执行 15 步。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-681.md)。

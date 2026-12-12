@@ -17,9 +17,23 @@ sources:
   - ../../sources/papers/video_world_model_survey_2610_31668.md
   - ../../sources/sites/video-world-model-survey.md
   - ../../sources/repos/awesome-video-world-model.md
+original:
+  - ../../sources/papers/last500-20261212-rank-679.md
 ---
 
 # 视频世界模型综述：Reading, Writing, Sharing, and Interacting
+
+## 一句话定义
+
+这篇综述以世界建模为视角，将视频理解、视频生成、理解与生成的统一以及交互预测组织为四种互补操作。
+
+## 英文缩写速查
+
+| 缩写 | 英文全称 | 简要说明 |
+|------|----------|----------|
+| WM | World Model | 对世界状态及其演化进行建模 |
+| VWM | Video World Model | 基于视频的世界模型 |
+| VLA | Vision-Language-Action | 视觉、语言与动作模型 |
 
 ## 流程总览
 
@@ -39,17 +53,13 @@ flowchart TD
 
 图依据：综述组织结构图（论文 §2.3 四种操作、§3.4 与 Fig. 10 的 2 × 3 分类、目录中 §4–§8 的章节标题）。
 
-## 一句话定义
+## 为什么重要
 
-这篇综述以世界建模为视角，将视频理解、视频生成、理解与生成的统一以及交互预测组织为四种互补操作。
+综述把读、写、分享和交互分开归类，强调实时交互同时看控制到显示延迟、持续吞吐和延迟稳定性。
 
-## 英文缩写速查
+## 工程实践
 
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| WM | World Model | 对世界状态及其演化进行建模 |
-| VWM | Video World Model | 基于视频的世界模型 |
-| VLA | Vision-Language-Action | 视觉、语言与动作模型 |
+感知画质和局部一致性不是交互世界模型物理一致、跨观察者共享状态的充分证据。
 
 ## 核心信息
 
@@ -126,3 +136,12 @@ flowchart TD
 
 - [论文 HTML 全文](https://arxiv.org/html/2610.31668v1)
 - [官方资源库](https://github.com/vid-gen/awesome-video-world-model)
+
+
+## 一手证据核对：表 2、时序评测与开放问题；全文
+
+综述把读、写、分享和交互分开归类，强调实时交互同时看控制到显示延迟、持续吞吐和延迟稳定性。
+
+感知画质和局部一致性不是交互世界模型物理一致、跨观察者共享状态的充分证据。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-679.md)。

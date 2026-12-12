@@ -18,6 +18,8 @@ sources:
   - ../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md
   - ../../sources/papers/vidal_arxiv_2610_08150.md
 summary: "ViDAL（arXiv:2610.08150）：用 Action VAE 把动作块编码为与冻结 Wan VAE 未来视频潜变量对齐的动作潜空间，作为 OpenVLA-OFT / StarVLA-OFT / π0.5 的即插即用动作接口；LIBERO 98.1%，RoboTwin 2.0 π0.5 Clean 54.3→65.5、Random 33.2→43.1，真机 Franka +20.0%、ARX +23.4%；无公开代码。"
+original:
+  - ../../sources/papers/last500-20261212-rank-678.md
 ---
 
 # ViDAL：视觉动力学锚定的 VLA 动作潜空间
@@ -143,3 +145,12 @@ flowchart TB
 
 - [arXiv HTML 全文](https://arxiv.org/html/2610.08150v1)
 - [FAST 动作 tokenizer](https://arxiv.org/abs/2501.09747)
+
+
+## 一手证据核对：表 3、附录表 5；全文 v1
+
+ViDAL 用视觉动力学锚定动作潜空间，损失项在表 3 分拆消融；附录逐任务列 RoboTwin 2.0，便于核对平均值。
+
+潜空间消融不是通用动作语义证明；RoboTwin 的结果不能视作同指标真机部署。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-678.md)。

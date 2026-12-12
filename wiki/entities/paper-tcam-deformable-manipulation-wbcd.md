@@ -15,6 +15,8 @@ sources:
   - ../../sources/papers/tcam-deformable-manipulation-wbcd_arxiv_2608_10718.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part2.md
 summary: "TCAM（arXiv:2608.10718）：衣物操作：专用夹爪、腕部多相机、示教数据与闭环失败分析补采，多视角 VLA 一次输出末端动作段，完成取放对齐抚平。"
+original:
+  - ../../sources/papers/last500-20261212-rank-642.md
 ---
 
 # TCAM（arXiv:2608.10718）
@@ -33,6 +35,14 @@ summary: "TCAM（arXiv:2608.10718）：衣物操作：专用夹爪、腕部多�
 | VLM | Vision-Language Model | 视觉–语言多模态模型 |
 | RL | Reinforcement Learning | 强化学习 |
 | CoT | Chain-of-Thought | 链式推理 |
+
+## 工程实践
+
+赛事配置的任务质量不能外推为持续、通用的长程可变形操作能力。
+
+## 局限与风险
+
+赛事配置的任务质量不能外推为持续、通用的长程可变形操作能力。
 
 ## 为什么重要
 
@@ -108,3 +118,12 @@ flowchart TD
 
 - [VLA 方法页](../methods/vla.md)
 - [arXiv PDF](https://arxiv.org/pdf/2608.10718)
+
+
+## 一手证据核对：表 1、§10–11；全文 v1
+
+TCAM 按 WBCD 2026 Track 4 的任务阶段与成功判据组织可变形物体操作，另用消融确认视觉线索是否稳定。
+
+赛事配置的任务质量不能外推为持续、通用的长程可变形操作能力。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-642.md)。

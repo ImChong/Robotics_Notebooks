@@ -16,6 +16,8 @@ sources:
   - ../../sources/papers/vga-vision-geometry-action_arxiv_2604_12908.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part2.md
 summary: "VGA（arXiv:2604.12908）：用语义/视频预训练骨干难保 3D 精度；改用学过三维结构的骨干并联合学动作与物体 3D 属性，OOD 视角抓取更稳。"
+original:
+  - ../../sources/papers/last500-20261212-rank-677.md
 ---
 
 # VGA（arXiv:2604.12908）
@@ -34,6 +36,14 @@ summary: "VGA（arXiv:2604.12908）：用语义/视频预训练骨干难保 3D �
 | VLM | Vision-Language Model | 视觉–语言多模态模型 |
 | RL | Reinforcement Learning | 强化学习 |
 | CoT | Chain-of-Thought | 链式推理 |
+
+## 工程实践
+
+几何任务收益不能直接推广到需语言推理或隐藏常识的长任务，作者将此列为限制。
+
+## 局限与风险
+
+几何任务收益不能直接推广到需语言推理或隐藏常识的长任务，作者将此列为限制。
 
 ## 为什么重要
 
@@ -110,3 +120,12 @@ flowchart TD
 
 - [VLA 方法页](../methods/vla.md)
 - [arXiv PDF](https://arxiv.org/pdf/2604.12908)
+
+
+## 一手证据核对：正文与附录 G；全文 v1
+
+VGA 强调把视觉转换为用于操控的几何表示，且独立讨论跨视角泛化和语言／常识需求。
+
+几何任务收益不能直接推广到需语言推理或隐藏常识的长任务，作者将此列为限制。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-677.md)。

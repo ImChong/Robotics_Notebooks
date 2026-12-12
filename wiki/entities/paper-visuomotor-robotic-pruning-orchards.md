@@ -21,6 +21,8 @@ sources:
   - ../../sources/repos/visuomotor_robotic_pruning_orchards.md
   - ../../sources/blogs/wechat_embodied_station_26_papers_embodiedswe_2026-10-18.md
 summary: "Visuomotor Pruning（arXiv:2609.24906）：用腕部相机光流驱动闭环控制，混合离线示范与在线仿真学习，在平面整形果树上做修枝。"
+original:
+  - ../../sources/papers/last500-20261212-rank-685.md
 ---
 
 # Visuomotor Pruning（arXiv:2609.24906）
@@ -36,6 +38,14 @@ summary: "Visuomotor Pruning（arXiv:2609.24906）：用腕部相机光流驱动
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | RL | Reinforcement Learning | 强化学习 |
+
+## 工程实践
+
+模拟显著性与 28 次野外、10 次室内实机试验分开，不能说对全部对照显著领先或在一般果园可部署。
+
+## 局限与风险
+
+模拟显著性与 28 次野外、10 次室内实机试验分开，不能说对全部对照显著领先或在一般果园可部署。
 
 ## 为什么重要
 
@@ -107,3 +117,12 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2609.24906)
 - [https://github.com/OSUrobotics/lpy_treesim](https://github.com/OSUrobotics/lpy_treesim)
+
+
+## 一手证据核对：§8–10、表 1；HTML 全文 v1
+
+平面果园修剪仿真里 Hybrid-PPO 成功率为 47.7%；相对 PPO+BC 的差异为 5.1 个百分点，分层自助法区间不含零；相对标准 PPO 的区间含零。
+
+模拟显著性与 28 次野外、10 次室内实机试验分开，不能说对全部对照显著领先或在一般果园可部署。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-685.md)。

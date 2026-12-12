@@ -25,6 +25,8 @@ sources:
   - ../../sources/papers/vt_bridge_arxiv_2609_22606.md
   - ../../sources/sites/vt-bridge-project-page.md
   - ../../sources/repos/hoxnocha-vt-bridge-web.md
+original:
+  - ../../sources/papers/last500-20261212-rank-688.md
 ---
 
 # VT-Bridge：用轻量残差适配把预训练 VLA 接入触觉
@@ -44,6 +46,10 @@ sources:
 | LoRA | Low-Rank Adaptation | 先以低秩参数更新微调任务主干 |
 | MLP | Multi-Layer Perceptron | 把动作特征与接触反馈特征映射为残差动作 |
 | F/T | Force/Torque | 末端外力或关节外部力矩反馈 |
+
+## 工程实践
+
+条件完成率不能替代整任务成功率，残差适配表现也不证明可接任意触觉传感器。
 
 ## 核心信息
 
@@ -174,3 +180,12 @@ VLA 以较低频率解释语言指令和视觉场景，生成一段表达任务�
 - [arXiv:2609.22606](https://arxiv.org/abs/2609.22606) — 论文方法与实验
 - [VT-Bridge 项目页](https://hoxnocha.github.io/vt-bridge-web/) — 查看方法图与实验视频
 - [视触觉融合](../concepts/visuo-tactile-fusion.md) — 对比融合、在线适应与残差路线
+
+
+## 一手证据核对：表 III–IV、接触阶段实验；全文 v1
+
+VT-Bridge 用触觉轻量残差接入预训练 VLA；作者分别给出严格成功与满足先前阶段后续完成的条件率。
+
+条件完成率不能替代整任务成功率，残差适配表现也不证明可接任意触觉传感器。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-688.md)。

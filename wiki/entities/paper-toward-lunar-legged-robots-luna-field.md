@@ -18,6 +18,8 @@ sources:
   - ../../sources/papers/toward_lunar_legged_robots_arxiv_2610_12276.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
 summary: "Toward Lunar Legged Robots（arXiv:2610.12276，ETH RSL，iSpaRo 2026）：2025 年 LUNA 月面模拟设施中 ANYmal-D 与 Magnecko 的野外部署报告，记录月壤下沉/打滑、足端扬尘、过曝/阴影/低纹理感知失败，并列出月壤感知运动与任务级验证需求；无新算法、无代码。"
+original:
+  - ../../sources/papers/last500-20261212-rank-658.md
 ---
 
 # Toward Lunar Legged Robots：LUNA 月面模拟场的部署教训
@@ -155,3 +157,12 @@ flowchart LR
 
 - [arXiv HTML 全文](https://arxiv.org/html/2610.12276v1)
 - [ESA LUNA 设施介绍](https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Exploration/LUNA)
+
+
+## 一手证据核对：§IV.D–E、§V、表 I；全文 v1
+
+LUNA 月面模拟测试记录足端扰动造成扬尘，并发现不同足型表现有差异；人工铺设造成局部压实、滑移和沉降差异。
+
+这是地面设施模拟，不是月球部署，无线覆盖、墙体遮罩和场地准备都影响重复性。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-658.md)。

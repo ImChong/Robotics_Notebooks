@@ -19,6 +19,8 @@ sources:
   - ../../sources/sites/surgcast-surgical-world-model-skeletons.md
   - ../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md
 summary: "SurgCast（arXiv:2610.15645）：先由机器人状态与未来动作预测器械骨架，再把几何与运动描述注入视频生成器，提升手术视频预测的结构一致性。"
+original:
+  - ../../sources/papers/last500-20261212-rank-629.md
 ---
 
 # SurgCast（arXiv:2610.15645）
@@ -36,6 +38,14 @@ summary: "SurgCast（arXiv:2610.15645）：先由机器人状态与未来动作�
 | WM | World Model | 世界模型 |
 | dVRK | da Vinci Research Kit | 手术机器人平台 |
 | Skeleton | Instrument Skeleton | 器械骨架 |
+
+## 工程实践
+
+影像合成与轨迹对齐是研发评测，不构成手术控制、患者安全验证或临床有效性证据。
+
+## 局限与风险
+
+影像合成与轨迹对齐是研发评测，不构成手术控制、患者安全验证或临床有效性证据。
 
 ## 为什么重要
 
@@ -113,3 +123,12 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.15645)
 - [项目页](https://surgcast.netlify.app/)
+
+
+## 一手证据核对：§IV.C、表 II–III、图 5；全文 v1
+
+SurgCast 的双路径把未来器械骨架作为视频预测结构条件；三域宏平均中加入未来动作后，骨架 PCK@20px 从 57.65% 到 75.08%。
+
+影像合成与轨迹对齐是研发评测，不构成手术控制、患者安全验证或临床有效性证据。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-629.md)。

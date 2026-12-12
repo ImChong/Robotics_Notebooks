@@ -16,6 +16,8 @@ sources:
   - ../../sources/papers/swim-vla_arxiv_2609_17035.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-09-14_18.md
 summary: "SWIM（arXiv:2609.17035）：RGB+语言+tendon state → Diffusion Action Head 整段 tendon chunk；Visual Soft Proprioception 保留身体几何；仿真 packing/reaching/graspi"
+original:
+  - ../../sources/papers/last500-20261212-rank-631.md
 ---
 
 # SWIM（arXiv:2609.17035）
@@ -33,6 +35,14 @@ summary: "SWIM（arXiv:2609.17035）：RGB+语言+tendon state → Diffusion Act
 | VLA | Vision-Language-Action | 视觉–语言–动作 |
 | DoF | Degrees of Freedom | 自由度 |
 | BC | Behavior Cloning | 行为克隆 |
+
+## 工程实践
+
+共同接口不是动力学完全一致；按表 II 的训练条件、动作窗和设备分别核对，不能引申为一般软体机器人控制。
+
+## 局限与风险
+
+共同接口不是动力学完全一致；按表 II 的训练条件、动作窗和设备分别核对，不能引申为一般软体机器人控制。
 
 ## 为什么重要
 
@@ -116,3 +126,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2609.17035)
+
+
+## 一手证据核对：表 I–II、仿真和实机章节；全文 v1
+
+SWIM-VLA 的两维输出是两根腱驱动器的绝对力矩，同一接口用于仿真和物理系统；10 Hz 下预测 15 步，以 8 步为每次查询后执行窗口。
+
+共同接口不是动力学完全一致；按表 II 的训练条件、动作窗和设备分别核对，不能引申为一般软体机器人控制。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-631.md)。

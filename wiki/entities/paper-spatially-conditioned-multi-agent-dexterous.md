@@ -11,6 +11,8 @@ related:
 sources:
   - ../../sources/papers/spatially_conditioned_multi_agent_dexterous_arxiv_2609_06930.md
 summary: "Spatially Conditioned Multi-Agent Dexterous（arXiv:2609.06930）：8x8 Soft Delta Robot array; spatial contrastive embedding; action selection ~65% fewer robots; ~1.5cm error；截至入库日未见官方代码。"
+original:
+  - ../../sources/papers/last500-20261212-rank-611.md
 ---
 
 # Spatially Conditioned Multi-Agent Dexterous（arXiv:2609.06930）
@@ -105,3 +107,12 @@ flowchart LR
 ## 推荐继续阅读
 
 - [https://arxiv.org/abs/2609.06930](https://arxiv.org/abs/2609.06930)
+
+
+## 一手证据核对：§4.5–6、附录 9.2/9.8；全文 v1
+
+空间条件化多代理策略把末端平面位姿误差与可选单元启动成本分开；实验对十种物体沿 20 个子目标做准静态 SE(2) 闭环操作，每个子目标最多尝试三次。
+
+该成功口径不是首抓成功率或动态 6D 灵巧性，仿真训练与真机执行也必须分开记录。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-611.md)。

@@ -6,7 +6,7 @@ tags:
   - planning
   - optimization
 status: complete
-updated: 2026-11-03
+updated: 2026-12-12
 arxiv: "2610.40473"
 code: https://github.com/JeanLew01/reachapprox
 related:
@@ -14,7 +14,9 @@ related:
   - ../tasks/locomotion.md
   - ../concepts/sim2real.md
   - ../overview/embodied-station-2026-11-03-49-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-570.md
 sources:
+  - ../../sources/papers/last500-20261212-570.md
   - ../../sources/papers/sampling_based_reachability_limits_arxiv_2610_40473.md
   - ../../sources/repos/sampling_based_reachability_limits.md
   - ../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md
@@ -74,7 +76,7 @@ sequenceDiagram
 ## 实验与评测
 
 - 公众号转述：比较必须统一预算：相同 PPO 学生与环境步数下比较课程，分别看随机地形与保留结构化地形，避免用单一排名指导所有机器人。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -97,6 +99,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-570.md)
+
 - [sampling_based_reachability_limits_arxiv_2610_40473.md](../../sources/papers/sampling_based_reachability_limits_arxiv_2610_40473.md)
 - [wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md](../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md)
 - [arXiv:2610.40473](https://arxiv.org/abs/2610.40473)
@@ -105,3 +109,19 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.40473)
 - [https://github.com/JeanLew01/reachapprox](https://github.com/JeanLew01/reachapprox)
+
+
+## 原文边界核对
+
+分析区分初始集合覆盖的几何误差与流随时间扭曲导致的估计误差。
+
+结论是特定采样与动力系统假设下的可达集界，不是全部未知动力学的可验证安全声明。
+
+## 工程实践
+
+结论是特定采样与动力系统假设下的可达集界，不是全部未知动力学的可验证安全声明。
+
+
+## 局限与风险
+
+结论是特定采样与动力系统假设下的可达集界，不是全部未知动力学的可验证安全声明。

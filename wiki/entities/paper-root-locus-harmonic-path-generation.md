@@ -6,7 +6,7 @@ tags:
   - navigation
   - planning
 status: complete
-updated: 2026-10-29
+updated: 2026-12-12
 arxiv: "2610.31625"
 project: https://mfrascarelli.github.io/grl-certified-planning/
 code: https://github.com/mfrascarelli/grl-certified-planning
@@ -15,7 +15,9 @@ related:
   - ../tasks/vision-language-navigation.md
   - ../concepts/sim2real.md
   - ../overview/embodied-station-2026-10-29-58-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-553.md
 sources:
+  - ../../sources/papers/last500-20261212-553.md
   - ../../sources/papers/root_locus_harmonic_path_generation_arxiv_2610_31625.md
   - ../../sources/repos/root_locus_harmonic_path_generation.md
   - ../../sources/sites/root-locus-harmonic-path-generation.md
@@ -76,7 +78,7 @@ sequenceDiagram
 ## 实验与评测
 
 - 公众号未给具体数字，本页不引用。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -99,6 +101,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-553.md)
+
 - [root_locus_harmonic_path_generation_arxiv_2610_31625.md](../../sources/papers/root_locus_harmonic_path_generation_arxiv_2610_31625.md)
 - [wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md](../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md)
 - [arXiv:2610.31625](https://arxiv.org/abs/2610.31625)
@@ -108,3 +112,19 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2610.31625)
 - [项目页](https://mfrascarelli.github.io/grl-certified-planning/)
 - [https://github.com/mfrascarelli/grl-certified-planning](https://github.com/mfrascarelli/grl-certified-planning)
+
+
+## 原文边界核对
+
+表 1 核对基准示例的驻点残差和预测数，表 2 则是每域 50 个、N=5 的蒙特卡洛中位数。
+
+证书和有限样本仿真不是完整真实多机防碰撞或执行测试。
+
+## 工程实践
+
+证书和有限样本仿真不是完整真实多机防碰撞或执行测试。
+
+
+## 局限与风险
+
+证书和有限样本仿真不是完整真实多机防碰撞或执行测试。

@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'world-model', 'diffusion', 'object-centric', 'video-prediction']
 status: complete
-updated: 2026-09-16
+updated: 2026-12-12
 arxiv: "2609.17414"
 related:
   - ../methods/generative-world-models.md
@@ -10,7 +10,9 @@ related:
   - ../tasks/manipulation.md
   - ./paper-dido-wam.md
   - ../overview/vla-deploy-12-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-603.md
 sources:
+  - ../../sources/papers/last500-20261212-603.md
   - ../../sources/papers/slotdit_arxiv_2609_17414.md
   - ../../sources/sites/slotdit.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_vla_deploy_2026-09-16.md
@@ -109,6 +111,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-603.md)
+
 - [slotdit_arxiv_2609_17414.md](../../sources/papers/slotdit_arxiv_2609_17414.md)
 - [wechat_embodied_station_12_papers_vla_deploy_2026-09-16.md](../../sources/blogs/wechat_embodied_station_12_papers_vla_deploy_2026-09-16.md)
 - [arXiv:2609.17414](https://arxiv.org/abs/2609.17414)
@@ -120,3 +124,19 @@ flowchart TD
 - [arXiv PDF](https://arxiv.org/pdf/2609.17414)
 - [项目页](https://slot-dit.github.io/)
 
+
+
+## 原文边界核对
+
+表 1 的视频生成基准是 CLIPort 与合成 LanguageTable，表 2 为真实来源的视频数据；对应任务成功可由环境或评估器给出。
+
+不同来源的质量和成功标记机制不同，不能当成策略闭环的已验证表现。
+
+## 工程实践
+
+不同来源的质量和成功标记机制不同，不能当成策略闭环的已验证表现。
+
+
+## 局限与风险
+
+不同来源的质量和成功标记机制不同，不能当成策略闭环的已验证表现。

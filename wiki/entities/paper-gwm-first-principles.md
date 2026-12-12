@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-models, gwm, world-action-models, shengshu, tsinghua, position-paper]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
 venue: "Shengshu / Tsinghua manuscript 2026-08 (no arXiv)"
 related:
   - ../concepts/functional-taxonomy-world-models.md
@@ -15,7 +15,9 @@ related:
   - ./paper-data-pyramid-embodied-manipulation.md
   - ../methods/generative-world-models.md
   - ../overview/gwm-closed-loop-5-papers-technology-map.md
+original: ../../sources/papers/gwm-first-principles-exact-author-manuscript-2026.md
 sources:
+  - ../../sources/papers/gwm-first-principles-exact-author-manuscript-2026.md
   - ../../sources/papers/gwm_first_principles_shengshu_2026.md
   - ../../sources/sites/shengshu-general-world-model.md
   - ../../sources/blogs/wechat_embodied_station_gwm_closed_loop_2026-09-10.md
@@ -56,7 +58,7 @@ summary: "General World Models from First-Principles（生数/清华，2026 手�
 | **出处** | 2026 手稿；WRC 2026 发布；**无 arXiv** |
 | **架构** | MoT 统一理解 / 生成 / 行动专家 |
 | **L4–L5** | 报告 **明确承认尚无系统实现** |
-| **开源** | **手稿/演讲部分公开**；**无可运行官方训练栈**（L3 代码见 Motus 开源仓与 Motubrain 占位仓） |
+| **开源** | **该作者手稿全文公开存有副本**；**无可运行官方训练栈**（L3 代码见 Motus 开源仓与 Motubrain 占位仓） |
 
 ## 方法与核心结构
 
@@ -151,18 +153,24 @@ flowchart TB
 **生数 GWM 报告的价值是把产品线升格成可讨论的自主性分级与数据配方，而不是又一篇像素 WM 宣传。**
 
 1. **真影响：第二套坐标** — 与 Fei-Fei **输出三分** 正交；读 WM 文献应同时带 **功能格 + 闭环级** 两把尺子。
-2. **L3 已有实例、L4–L5 诚实留白** — Motubrain/Motus2 是 L3 证据；勿把 Motus2 自进化直接等同于 L4 自主体。
+2. **L3 已有实例、L4–L5 仍是路线图** — 正文 §4 的 L3 例子是 Motus 和 Motubrain；后续 Motus2 是独立工作；勿把 Motus2 自进化直接等同于 L4 自主体。
 3. **D 金字塔 ≠ PKU 金字塔** — 层号相似、语义不同；写 data recipe 必须注明引用哪一套。
 4. **MoT 解决「同一现在」** — 长程任务模块快照过期是闭环工程主矛盾之一。
 5. **实时是第三根支柱** — 没有 [RTC 类部署](./paper-wam-realtime-async.md)，L3 真机仍会卡在对齐与 chunk 跳变。
-6. **今日不可复现手稿数字** — 无 arXiv/官方 PDF 固定链接；定量以 Motus/Motubrain/Motus2 子论文为准。
+6. **今日不可复现手稿数字** — 存有第一作者分享所对应的手稿 PDF 及 SSRN 书目；定量以 Motus/Motubrain/Motus2 子论文为准。
 
 ## 局限与风险
 
-- **无 arXiv / 战略页重定向** — 手稿难以版本锁定；引用应以 WRC 稿与实例论文为准。
+- **区分版本**：2026 年 GensPI 署名 PDF 与 SSRN 同题记录交叉确认身份；本次读的是 GensPI PDF，不把 SSRN 视为已发表录用版本。
 - **L4–L5 仅为路线图** — 不应提前当作已交付能力。
 - **Vidu Q3/S1/S2：** Q3/S1 仍属产品映射；**[Vidu S2](./paper-vidu-s2.md)**（arXiv:2609.11638）已升格独立 paper 节点（Demo/API + [Vidu-S 文档仓](https://github.com/shengshu-ai/Vidu-S)；权重/本地推理未开源）。
 - **与 Data Pyramid 综述易混淆** — 写作与 ingest 必须显式区分 D1–D5 定义。
+
+## 工程实践
+
+复核时分开记录不同能力的验收条件。§2.2 表 1 中，L2 是互动下的下一步世界响应；L3 同时提出目标条件下的动作与动作条件下的状态演化；L4 还要求基于记忆和偏好产生中间目标。外部输入触发动作、系统完成固定任务及主动设立新目标三种证据不应混用。§3.1 图 2 同样区别数据层和增强方式：合成覆盖各层，而带动作的失败和恢复记录主要来自 D4–D5。
+
+本次没有运行作者系统；§4.3 Motubrain 的约 5 Hz 全模型与跳过视频解码的最高 11 Hz 是不同模式的报告口径，不是两项同条件端到端延迟对照。RoboTwin 2.0 的 95.8% / 96.1% 分别对应常规与随机化仿真设置，不当作真机成功率。
 
 ## 源码运行时序图
 
@@ -180,6 +188,8 @@ flowchart TB
 - [统一多模态 Token（Unified Multimodal Tokens）](../methods/unified-multimodal-tokens.md)：该报告提出用 Mixture-of-Transformers（MoT）在同一接口中统一理解、生成与行动专家，对应多模态统一表征与交互设计。
 
 ## 参考来源
+
+- [作者完整手稿、SSRN 书目与分节核对](../../sources/papers/gwm-first-principles-exact-author-manuscript-2026.md)
 
 - [gwm_first_principles_shengshu_2026.md](../../sources/papers/gwm_first_principles_shengshu_2026.md)
 - [shengshu-general-world-model.md](../../sources/sites/shengshu-general-world-model.md)

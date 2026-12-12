@@ -13,6 +13,8 @@ sources:
   - ../../sources/papers/ssp-syn2sim2phy-vla-eval_arxiv_2608_14024.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part3.md
 summary: "SSP（arXiv:2608.14024）：从同一安全关键事件出发，在合成视频、仿真与真车三域对齐道路结构、冲突与响应约束，统一语义与轨迹输出，公平跨域评测 VLA。…"
+original:
+  - ../../sources/papers/last500-20261212-rank-617.md
 ---
 
 # SSP（arXiv:2608.14024）
@@ -32,6 +34,14 @@ summary: "SSP（arXiv:2608.14024）：从同一安全关键事件出发，在合
 | VLN | Vision-Language Navigation | 视觉–语言导航 |
 | GRPO | Group Relative Policy Optimization | 组内相对策略优化（FIRE-VLA / Temporal GRPO 语境） |
 | RL | Reinforcement Learning | 强化学习后训练 |
+
+## 工程实践
+
+作者说明聚合分受方案和场景分布影响；物理域的得分不是车辆闭环安全结论。
+
+## 局限与风险
+
+作者说明聚合分受方案和场景分布影响；物理域的得分不是车辆闭环安全结论。
 
 ## 为什么重要
 
@@ -104,3 +114,12 @@ flowchart TD
 
 - [VLA 方法页](../methods/vla.md)
 - [arXiv PDF](https://arxiv.org/pdf/2608.14024)
+
+
+## 一手证据核对：§3–4、表 1–3；全文 v1
+
+SSP 先在合成、仿真和物理域对齐事件身份再比较模型；表 2 的有权综合分为 0.259、0.291 和 0.325，但仿真的轨迹质量分高于该物理数据。
+
+作者说明聚合分受方案和场景分布影响；物理域的得分不是车辆闭环安全结论。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-617.md)。

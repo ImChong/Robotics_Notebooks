@@ -15,6 +15,8 @@ sources:
   - ../../sources/papers/xcot-vla-driving_arxiv_2608_10976.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part2.md
 summary: "XCoT-VLA（arXiv:2608.10976）：智驾 VLA 用少量可执行内部行动提示替代冗长 CoT 文本，再交给轨迹生成模块，兼顾推理开销与实时规划。"
+original:
+  - ../../sources/papers/last500-20261212-rank-699.md
 ---
 
 # XCoT-VLA（arXiv:2608.10976）
@@ -33,6 +35,14 @@ summary: "XCoT-VLA（arXiv:2608.10976）：智驾 VLA 用少量可执行内部�
 | VLM | Vision-Language Model | 视觉–语言多模态模型 |
 | RL | Reinforcement Learning | 强化学习 |
 | CoT | Chain-of-Thought | 链式推理 |
+
+## 工程实践
+
+推理压缩和轨迹表现不等价于整车安全或无监督上路证据。
+
+## 局限与风险
+
+推理压缩和轨迹表现不等价于整车安全或无监督上路证据。
 
 ## 为什么重要
 
@@ -105,3 +115,12 @@ flowchart TD
 
 - [VLA 方法页](../methods/vla.md)
 - [arXiv PDF](https://arxiv.org/pdf/2608.10976)
+
+
+## 一手证据核对：表 2–3、推理接口实验；全文 v1
+
+XCoT 用 2–6 个 token 的执行相关接口替代长文本解释，对照变体列出不同监督及使用方式。
+
+推理压缩和轨迹表现不等价于整车安全或无监督上路证据。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-699.md)。

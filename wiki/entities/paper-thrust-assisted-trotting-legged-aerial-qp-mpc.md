@@ -15,6 +15,8 @@ sources:
   - ../../sources/papers/thrust-assisted-trotting-legged-aerial-qp-mpc_arxiv_2610_26810.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md
 summary: "Thrust-Assisted Trotting：基于实时 QP-MPC 的仿生推力辅助空地双足小跑（arXiv:2610.26810）：将推力辅助弹簧倒立摆动力学凝聚成 500 Hz QP-MPC，矢状面由 MPC 控制、侧向由级联姿态控制器稳定；平均速度可跟踪指令且单次求解约 0.18 毫秒。"
+original:
+  - ../../sources/papers/last500-20261212-rank-654.md
 ---
 
 # Thrust-Assisted Trotting：基于实时 QP-MPC 的仿生推力辅助空地双足小跑
@@ -31,6 +33,14 @@ summary: "Thrust-Assisted Trotting：基于实时 QP-MPC 的仿生推力辅助�
 |------|----------|----------|
 | RL | Reinforcement Learning | 强化学习 |
 | WBC | Whole-Body Control | 全身控制 |
+
+## 工程实践
+
+这是地面双足小跑实验的求解计时，非总端到端时延或腿空两模态任意切换验证。
+
+## 局限与风险
+
+这是地面双足小跑实验的求解计时，非总端到端时延或腿空两模态任意切换验证。
 
 ## 为什么重要
 
@@ -115,3 +125,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.26810)
+
+
+## 一手证据核对：图 10、§VII；全文 v1
+
+作者在推力辅助双足硬件的 25 步测试报告 QP 求解 0.18 ms、控制 500 Hz。
+
+这是地面双足小跑实验的求解计时，非总端到端时延或腿空两模态任意切换验证。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-654.md)。

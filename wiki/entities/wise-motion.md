@@ -16,6 +16,8 @@ related:
 sources:
   - ../../sources/repos/wise-motion.md
 summary: "Wise Motion 是面向 Agent 的动效参考与源码导出技能，提供可浏览目录、匹配脚本和组件接入示例。"
+original:
+  - ../../sources/repos/last500-20261212-rank-726.md
 ---
 
 # Wise Motion
@@ -31,6 +33,18 @@ summary: "Wise Motion 是面向 Agent 的动效参考与源码导出技能，提
 | AI | Artificial Intelligence | 由调用方设计字幕、分镜与整体组合 |
 | CLI | Command-Line Interface | 用 Node.js 命令检索、查看与导出 |
 | UI | User Interface | 动效可用于界面及产品演示 |
+
+## 为什么重要
+
+固定目录把 319 个单动作、105 个插画单图和 48 个组合片段分开，调用方负责字幕、分镜和成片编排。
+
+## 核心原理
+
+固定目录把 319 个单动作、105 个插画单图和 48 个组合片段分开，调用方负责字幕、分镜和成片编排。
+
+## 局限与风险
+
+472 项是版本快照，不是自动生成整片的能力，也不是机器人动作数据。
 
 ## 核心流程
 
@@ -99,3 +113,12 @@ sequenceDiagram
 ## 推荐继续阅读
 
 - [官方仓库与使用说明](https://github.com/WiseWong6/wise-motion)
+
+
+## 一手证据核对：固定 5385cd0 的 Wise Motion 官方说明
+
+固定目录把 319 个单动作、105 个插画单图和 48 个组合片段分开，调用方负责字幕、分镜和成片编排。
+
+472 项是版本快照，不是自动生成整片的能力，也不是机器人动作数据。
+
+- [原文核对归档](../../sources/repos/last500-20261212-rank-726.md)。

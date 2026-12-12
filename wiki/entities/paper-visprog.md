@@ -19,6 +19,8 @@ sources:
   - ../../sources/sites/visprog.md
   - ../../sources/blogs/wechat_shenlan_cv_best_papers_2023_2026_labs.md
 summary: "VisProg（arXiv:2211.11559）：VisProg 用大语言模型的上下文学习把自然语言指令写成 Python 式模块化视觉程序，调用现成视觉模型逐步求解，无需任务专门训练。"
+original:
+  - ../../sources/papers/last500-20261212-rank-682.md
 ---
 
 # VisProg（arXiv:2211.11559）
@@ -36,6 +38,14 @@ summary: "VisProg（arXiv:2211.11559）：VisProg 用大语言模型的上下文
 | VisProg | Visual Programming | 大模型生成视觉程序的神经符号系统 |
 | LLM | Large Language Model | 大语言模型 |
 | VQA | Visual Question Answering | 视觉问答 |
+
+## 工程实践
+
+工具视觉输入或程序有误都能影响结果，可读的中间输出不是形式证明。
+
+## 局限与风险
+
+工具视觉输入或程序有误都能影响结果，可读的中间输出不是形式证明。
 
 ## 为什么重要
 
@@ -108,3 +118,12 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2211.11559)
 - [项目页](https://prior.allenai.org/projects/visprog)
 - [https://github.com/allenai/visprog](https://github.com/allenai/visprog)
+
+
+## 一手证据核对：表 1–3、定性误差讨论；全文 v1
+
+VisProg 由语言模型生成模块程序，节点评估视觉查询、关系及变换；按 GQA、NLVRV2 等分别测量而非只报告一个聚合率。
+
+工具视觉输入或程序有误都能影响结果，可读的中间输出不是形式证明。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-682.md)。

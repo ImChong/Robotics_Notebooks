@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, computer-vision, segmentation, 4d, nvidia]
 status: complete
-updated: 2026-11-06
+updated: 2026-12-12
 project_id: s4vy
 arxiv: "2609.36875"
 code: https://github.com/Evergreen0929/S4VY
@@ -10,7 +10,9 @@ related:
   - ./paper-sam-v.md
   - ./paper-sam2.md
   - ../queries/robot-perception-stack-selection-loop.md
+original: ../../sources/papers/last500-20261212-556.md
 sources:
+  - ../../sources/papers/last500-20261212-556.md
   - ../../sources/papers/s4vy_arxiv_2609_36875.md
   - ../../sources/repos/s4vy.md
   - ../../sources/sites/s4vy.md
@@ -132,6 +134,12 @@ sequenceDiagram
 - **怎么选：** 需要无提示列出全部实例或语言定位时看 S4VY；已有单点提示、关心大视角变化下的单目标一致性时看 SAM-V；上游有可靠逐帧框提示时 SAM 2 仍可能更强（见上文表 6）。
 - **读法：** S4VY 的 4D-IoU 借用自身预测的深度和相机提升掩码，与 SAM-V 的 O-IoU / R@50 口径不同（SAM-V 指标定义未核实），不能直接横比。
 
+## 原文边界核对
+
+表 1 分别计训练场景、视频片段和 RGB 帧数；表 2 是不提供目标提示或首帧掩码的类无关实例分割评测。
+
+4D 分割结果是场景理解质量，不可直接推断操作或持续身份追踪可靠性。
+
 ## 工程实践
 
 | 项 | 论文 / 代码中的设置或数值 | 工程含义 |
@@ -176,6 +184,8 @@ S4VY 将动态场景的实例关联、提示选择和语言定位放在共享视
 - [Visual 3D Reconstruction · 视觉三维重建流程](../methods/visual-3d-reconstruction.md)：该方法基于前馈视觉几何骨干 VGGT-Ω 联合编码空间与时间观测，将动态场景三维几何线索融入跨帧实例关联。
 
 ## 参考来源
+
+- [固定一手资料核对](../../sources/papers/last500-20261212-556.md)
 
 - [论文归档](../../sources/papers/s4vy_arxiv_2609_36875.md)
 - [官方代码归档](../../sources/repos/s4vy.md)

@@ -21,6 +21,8 @@ sources:
   - ../../sources/sites/value-forcing.md
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
 summary: "Value Forcing（arXiv:2611.02160）：通过流匹配学习回报分布，并在每个噪声层施加贝尔曼一致性；形成两类离线学习算法，研究有限数据下的价值估计，实验属于长时仿真任务。"
+original:
+  - ../../sources/papers/last500-20261212-rank-668.md
 ---
 
 # Value Forcing（arXiv:2611.02160）
@@ -36,6 +38,14 @@ summary: "Value Forcing（arXiv:2611.02160）：通过流匹配学习回报分�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | Value Forcing | Value Forcing: Aligning Return Distributions at All Noise Levels | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+分布对齐是学习目标，不保证数据外回报刻画准确，也不代表机器人真机已评估。
+
+## 局限与风险
+
+分布对齐是学习目标，不保证数据外回报刻画准确，也不代表机器人真机已评估。
 
 ## 为什么重要
 
@@ -108,3 +118,12 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2611.02160)
 - [项目页](https://chongyi-zheng.github.io/value-forcing)
 - [https://github.com/chongyi-zheng/value-forcing](https://github.com/chongyi-zheng/value-forcing)
+
+
+## 一手证据核对：附录表 1–3及正文；全文 v1
+
+Value Forcing 约束不同噪声层的回报分布，而非只约束最终样本；附录另比较只用 10% 和 25% 训练数据的显式和隐式方案。
+
+分布对齐是学习目标，不保证数据外回报刻画准确，也不代表机器人真机已评估。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-668.md)。

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, character-animation, video-diffusion, in-context-learning, generative-animation, tsinghua]
 status: complete
-updated: 2026-09-17
+updated: 2026-12-12
 venue: arXiv 2025
 arxiv: "2606.10804"
 code: https://github.com/zai-org/SCAIL-2
@@ -13,7 +13,9 @@ related:
   - ./rigmo.md
   - ./generative-motion-rig.md
   - ./paper-sa-2512-05394-ssvae.md
+original: ../../sources/papers/last500-20261212-573.md
 sources:
+  - ../../sources/papers/last500-20261212-573.md
   - ../../sources/papers/scail2_arxiv_2606_10804.md
   - ../../sources/sites/scail-2-project.md
   - ../../sources/repos/scail-2.md
@@ -23,6 +25,10 @@ summary: "SCAIL-2（arXiv:2606.10804）在 latent 视频扩散上用 In-Context 
 # SCAIL-2：端到端 In-Context 受控角色动画
 
 **SCAIL-2**（*Unifying Controlled Character Animation with End-to-end In-Context Conditioning*，arXiv:2606.10804；[项目页](https://teal024.github.io/SCAIL-2/)，[代码](https://github.com/zai-org/SCAIL-2)，[权重](https://huggingface.co/zai-org/SCAIL-2)）由 **清华大学 / Z.ai（智谱）** 提出：在 **latent 视频扩散** 上构建统一 **motion transfer** 接口，用 **直接视觉 latent 拼接** 替代 skeleton / inpainting 等中间表示，并以 **In-Context Mask Conditioning**、**Mode-Specific RoPE** 与 **Bias-Aware DPO** 统一单角色动画、多角色交互与跨身份替换。
+
+## 一句话定义
+
+作者把角色驱动与同角色运动修改放入统一条件设定，MotionPair-60K 来源混合；附录人评用于跨身份生成。
 
 ## 英文缩写速查
 
@@ -162,6 +168,12 @@ sequenceDiagram
 
 复现路径：`pip install -r requirements.txt` → 下载 HF 权重 → `SCAIL-Pose` 预处理 → `python generate.py --model SCAIL-14B ...`。
 
+## 原文边界核对
+
+作者把角色驱动与同角色运动修改放入统一条件设定，MotionPair-60K 来源混合；附录人评用于跨身份生成。
+
+生成视觉一致性不等于骨架动作真实或运动能被机器人执行。
+
 ## 工程实践（速览）
 
 | 项 | 说明 |
@@ -192,6 +204,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-573.md)
+
 - [sources/papers/scail2_arxiv_2606_10804.md](../../sources/papers/scail2_arxiv_2606_10804.md)
 - [sources/sites/scail-2-project.md](../../sources/sites/scail-2-project.md)
 - [sources/repos/scail-2.md](../../sources/repos/scail-2.md)
@@ -203,3 +217,8 @@ sequenceDiagram
 - [Hugging Face zai-org/SCAIL-2](https://huggingface.co/zai-org/SCAIL-2) — 权重与 LoRA
 - [arXiv:2606.10804](https://arxiv.org/abs/2606.10804) — 论文全文
 - [SCAIL-1（arXiv:2512.05905）](https://arxiv.org/abs/2512.05905) — 前作 pose ICL 脉络
+
+
+## 核心原理
+
+作者把角色驱动与同角色运动修改放入统一条件设定，MotionPair-60K 来源混合；附录人评用于跨身份生成。

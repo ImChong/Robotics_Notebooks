@@ -19,6 +19,8 @@ sources:
   - ../../sources/repos/py_apple_quadruped.md
   - ../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md
 summary: "菠萝狗（Py-Apple Dog）是低成本、可 DIY 的大型全套四足机器人软硬件开源项目，主站聚合四个子项目：Dynamics 控制软件、Controller 万能控制器、Structure 机械结构、BLDC 无刷四足。"
+original:
+  - ../../sources/repos/last500-20261212-rank-704.md
 ---
 
 # 菠萝狗 Py-Apple Dog
@@ -34,6 +36,22 @@ summary: "菠萝狗（Py-Apple Dog）是低成本、可 DIY 的大型全套四�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | BLDC | Brushless DC Motor | 无刷直流电机 |
+
+## 核心原理
+
+Py-Apple Dog 主仓给出 Dynamics、Controller 与 Structure 的集合，另链 BLDC 分项目，模块各自更新。
+
+## 工程实践
+
+舵机四足与无刷四足不是同一机型或同一稳定性声明；模块组合须核对版本。
+
+## 局限与风险
+
+舵机四足与无刷四足不是同一机型或同一稳定性声明；模块组合须核对版本。
+
+## 推荐继续阅读
+
+[固定版本原文](https://github.com/ToanTech/py-apple-quadruped-robot/blob/d2bb34f/README.md)
 
 ## 为什么重要
 
@@ -113,3 +131,12 @@ sequenceDiagram
 - [wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md](../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md)
 - [原文（微信公众号）](https://mp.weixin.qq.com/s/pRGoPm41qYCNyHPWR6Dl6A)
 - 源码核对（2026-11-02）：ToanTech/py-apple-quadruped-robot@d2bb34f，读过 README.md、Py Apple Dynamics V6.8 下的 用前读我.md、main.py、padog.py、web_c.py、PA_STABLIZE.py，以及 PA_SERVO.py、PA_IK.py、PA_WALK.py 的开头部分；时序图依据以上文件，未运行代码。
+
+
+## 一手证据核对：固定 d2bb34f 的官方说明、模块与搭建范围
+
+Py-Apple Dog 主仓给出 Dynamics、Controller 与 Structure 的集合，另链 BLDC 分项目，模块各自更新。
+
+舵机四足与无刷四足不是同一机型或同一稳定性声明；模块组合须核对版本。
+
+- [原文核对归档](../../sources/repos/last500-20261212-rank-704.md)。

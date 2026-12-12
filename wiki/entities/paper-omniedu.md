@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [paper, education, language-model, open-source]
-status: draft
-updated: 2026-10-30
+status: complete
+updated: 2026-12-12
 project_id: omniedu
 arxiv: "2609.23088"
 project: https://haolpku.github.io/Omni-Edu/
@@ -10,7 +10,9 @@ code: https://github.com/haolpku/Omni-Edu
 related:
   - ./openmaic.md
   - ./openclaw.md
+original: ../../sources/papers/final331-20261212-68.md
 sources:
+  - ../../sources/papers/final331-20261212-68.md
   - ../../sources/papers/omniedu.md
   - ../../sources/sites/omniedu.md
   - ../../sources/repos/omniedu.md
@@ -102,6 +104,12 @@ sequenceDiagram
 | [OpenMAIC](./openmaic.md) | 多智能体课堂生成应用系统；OmniEdu 是模型层，可作为此类应用的底座之一 |
 | [OpenClaw](./openclaw.md) | 应用编排层参照；OmniEdu 通过 SDK 或 OpenAI 兼容服务被调用，本身不提供编排 |
 
+## 原文边界核对
+
+附录表 12 中，27B 教学均分从基座的 2.74 提高到 3.02，但同表诊断 F1 从 38.41% 降到 30.58%，诊断准确率反而从 51.78% 升到 54.04%。
+
+同一教育基准的子指标也会反向变化；这些分数不等于真实课堂学习收益。公开权重、数据与 SDK 入口不等于已复跑训练；上游数据仍需单独核对许可。
+
 ## 结论
 
 能力导向的教育数据整理与 SFT 在论文报告的基准上改善了多个教育任务。
@@ -112,7 +120,7 @@ sequenceDiagram
 
 ## 局限与风险
 
-论文对比中部分模型在含图题目上只接收文本，跨模型比较需考虑输入差异。LongTutor 知识状态诊断仍有明显错误。当前草稿尚需通读全文剩余部分和全部相关附录，并运行仓库完整 CI。
+论文对比中部分模型在含图题目上只接收文本，跨模型比较需考虑输入差异。LongTutor 知识状态诊断仍有明显错误。正文与附录已核对；未运行上游完整 CI 或复跑训练。
 
 ## 关联页面
 
@@ -122,6 +130,8 @@ sequenceDiagram
 - [AI Model Inference and Serving · AI 模型推理与服务部署](../methods/ai-model-serving-inference.md)：OmniEdu 官方 SDK 通过 OpenAIBackend 对接 vLLM 推理服务并提供 FP8 量化权重以支撑不同显存预算部署。
 
 ## 参考来源
+
+- [固定一手资料核对](../../sources/papers/final331-20261212-68.md)
 
 - [论文归档](../../sources/papers/omniedu.md)
 - [项目主页归档](../../sources/sites/omniedu.md)

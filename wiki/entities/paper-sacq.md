@@ -6,7 +6,7 @@ tags:
   - vla
   - policy-deployment
 status: complete
-updated: 2026-11-03
+updated: 2026-12-12
 arxiv: "2610.41408"
 project: https://haesunglee116.github.io/SACQ_page/
 code: https://github.com/haesunglee116/SACQ
@@ -16,7 +16,9 @@ related:
   - ../methods/reinforcement-learning.md
   - ../concepts/sim2real.md
   - ../overview/embodied-station-2026-11-03-49-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-564.md
 sources:
+  - ../../sources/papers/last500-20261212-564.md
   - ../../sources/papers/sacq_arxiv_2610_41408.md
   - ../../sources/repos/sacq.md
   - ../../sources/sites/sacq.md
@@ -78,7 +80,7 @@ sequenceDiagram
 ## 实验与评测
 
 - 公众号转述：表 1 中 GR00T N1.7 在四个 LIBERO 套件平均成功率 93.85%（BF16 为 94.10%）；1.50 位仅指语言与动作候选层，模型内存 1.175 GB，并非全部参数均为该位宽；方法为结构感知码本、动作敏感度位宽分配与两阶段校准，把不同投影层的下游作用引入码本拟合。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -102,6 +104,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-564.md)
+
 - [sacq_arxiv_2610_41408.md](../../sources/papers/sacq_arxiv_2610_41408.md)
 - [wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md](../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md)
 - [arXiv:2610.41408](https://arxiv.org/abs/2610.41408)
@@ -111,3 +115,19 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2610.41408)
 - [项目页](https://haesunglee116.github.io/SACQ_page/)
 - [https://github.com/haesunglee116/SACQ](https://github.com/haesunglee116/SACQ)
+
+
+## 原文边界核对
+
+表 1 的 GR00T N1.7，SACQ 2 bit 加权语言/动作权重为 LIBERO 平均 94.25%、1.310 GB，BF16 为 94.10%、5.677 GB。
+
+此 bit 数只对 338 层候选集合按参数数平均，不是全模型位宽或任意设备吞吐。
+
+## 工程实践
+
+此 bit 数只对 338 层候选集合按参数数平均，不是全模型位宽或任意设备吞吐。
+
+
+## 局限与风险
+
+此 bit 数只对 338 层候选集合按参数数平均，不是全模型位宽或任意设备吞吐。

@@ -16,6 +16,8 @@ sources:
   - ../../sources/papers/wing_arxiv_2610_03607.md
   - ../../sources/sites/wing-project.md
 summary: "WING（香港科技大学，arXiv:2610.03607）：从第一人称视频蒸馏去观察者运动的手物交互潜动作，再用低频 DCT 谱分量作为 WAM 动作生成引导；仿真 LIBERO 99.2%、RoboTwin 2.0 93.8%、RoboCasa-GR1 57.7%，代码尚未公开。"
+original:
+  - ../../sources/papers/last500-20261212-rank-693.md
 ---
 
 # WING：用交互中心的谱潜变量学习世界动作
@@ -154,3 +156,12 @@ flowchart TB
 
 - [论文 HTML 原文](https://arxiv.org/html/2610.03607v1)
 - [WING 项目页](https://mikuz12.github.io/wing/)
+
+
+## 一手证据核对：附录表 10–11、局限；全文 v1
+
+WING 利用对交互区域的谱潜特征给世界动作训练提供监督；RoboTwin 表分别公开干净和随机化设置。
+
+FastWAM 均值是作者复现口径；谱特征对当前数据的收益不能推出任意交互或传感器可迁移。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-693.md)。

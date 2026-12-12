@@ -16,6 +16,8 @@ sources:
   - ../../sources/papers/tops-flow-source-transport-multitask_arxiv_2610_36694.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
 summary: "TOPS：通过重构 Flow 源分布与传输路径实现多任务机器人操作（arXiv:2610.36694）：提出 Task-Oriented Priors and Schedules（TOPS）。首先从专家动作反向映射构建任务专用的多模态源分布，再根据源分布与目标动作分布的协方差差异，设计任务专用的 Flo"
+original:
+  - ../../sources/papers/last500-20261212-rank-657.md
 ---
 
 # TOPS：通过重构 Flow 源分布与传输路径实现多任务机器人操作
@@ -32,6 +34,14 @@ summary: "TOPS：通过重构 Flow 源分布与传输路径实现多任务机器
 |------|----------|----------|
 | VLA | Vision-Language-Action | 视觉–语言–动作模型 |
 | IL | Imitation Learning | 模仿学习 |
+
+## 工程实践
+
+已知任务的措辞变化并不是未见动作技能；离线为各任务构建和固定源与日程存在成本。
+
+## 局限与风险
+
+已知任务的措辞变化并不是未见动作技能；离线为各任务构建和固定源与日程存在成本。
 
 ## 为什么重要
 
@@ -122,3 +132,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.36694)
+
+
+## 一手证据核对：§5、表 2–3 / 10–11；全文 v1
+
+TOPS 给不同任务构建各自的流源分布与传输日程；CALVIN 按 ≥k 分解五任务链达成，语言检索另在 34 个已知任务的 358 句指令上评测。
+
+已知任务的措辞变化并不是未见动作技能；离线为各任务构建和固定源与日程存在成本。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-657.md)。

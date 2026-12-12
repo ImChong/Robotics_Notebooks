@@ -15,6 +15,8 @@ sources:
   - ../../sources/papers/steertuning_arxiv_2610_18711.md
   - ../../sources/sites/steertuning-project.md
 summary: "Steertuning（arXiv:2610.18711）：约 110 小时第一人称人类视频预训练 400M 扩散策略，新任务 5 条示范做 2 分钟 LoRA 微调，并在反向采样时向最近示范转向；12 任务 12 新环境 71%；项目页 Code/Model 按钮无链接。"
+original:
+  - ../../sources/papers/last500-20261212-rank-622.md
 ---
 
 # Steertuning：用几条人类视频给策略「微调 + 转向」
@@ -22,6 +24,10 @@ summary: "Steertuning（arXiv:2610.18711）：约 110 小时第一人称人类�
 **Steertuning 先在大规模第一人称人类交互视频上预训练一个扩散策略，部署新任务时仅用约 5 条人类示范做 LoRA 微调，并在反向采样的每一步把动作朝与当前场景最相似的那条示范拉近。**
 
 论文 *Steertuning Policies from a Few Human Videos*（[arXiv:2610.18711](https://arxiv.org/abs/2610.18711)，[项目页](https://steertuning.github.io/)）。
+
+## 一句话定义
+
+垃圾、花和面包任务均各试十次，Steertuning 合计 25/30；只转向 7/30，只短微调 0/30，全量微调 23/30。
 
 ## 英文缩写速查
 
@@ -151,3 +157,12 @@ flowchart TB
 
 - [Steertuning 项目页](https://steertuning.github.io/)
 - [Awesome Egocentric Vision](awesome-egocentric-vision.md)
+
+
+## 一手证据核对：表 I–III、结论；全文 v1
+
+垃圾、花和面包任务均各试十次，Steertuning 合计 25/30；只转向 7/30，只短微调 0/30，全量微调 23/30。
+
+结果只在这些小样本任务与相应硬件成立；视频没有接触标注，不能从视觉动作对齐推出接触力复现。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-622.md)。

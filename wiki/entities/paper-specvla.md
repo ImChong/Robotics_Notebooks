@@ -16,6 +16,8 @@ sources:
   - ../../sources/papers/specvla_arxiv_2608_15636.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part4.md
 summary: "SpecVLA（arXiv:2608.15636）：推测–验证共设计：低影响阶段 speculative 长序列、关键阶段轻量验证，配合残差建模与混合精度及 GPU/专用硬件并行。"
+original:
+  - ../../sources/papers/last500-20261212-rank-613.md
 ---
 
 # SpecVLA（arXiv:2608.15636）
@@ -35,6 +37,14 @@ summary: "SpecVLA（arXiv:2608.15636）：推测–验证共设计：低影响�
 | RL | Reinforcement Learning | 强化学习 |
 | PRM | Process Reward Model | 过程/进度奖励模型 |
 | OOD | Out-of-Distribution | 分布外场景或轨迹 |
+
+## 工程实践
+
+窗口收益有任务和硬件条件，不应把专用加速器的加速比当成端侧软硬全链或更长预测永远更好。
+
+## 局限与风险
+
+窗口收益有任务和硬件条件，不应把专用加速器的加速比当成端侧软硬全链或更长预测永远更好。
 
 ## 为什么重要
 
@@ -109,3 +119,12 @@ flowchart TD
 
 - [VLA 方法页](../methods/vla.md)
 - [arXiv PDF](https://arxiv.org/pdf/2608.15636)
+
+
+## 一手证据核对：§3、窗口长度消融、结论；全文 v1
+
+SpecVLA 在平稳阶段做预测与复核，在预测不可靠时退回更保守的执行模式；窗口由 4 增至 8 时加速更明显，超过 8 的实验则出现成功率下降。
+
+窗口收益有任务和硬件条件，不应把专用加速器的加速比当成端侧软硬全链或更长预测永远更好。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-613.md)。

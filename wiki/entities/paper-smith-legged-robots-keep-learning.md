@@ -6,13 +6,15 @@ tags:
   - real-world-rl
   - locomotion
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 arxiv: "2110.05457"
 related:
   - ../comparisons/sim2real-four-routes-identifiability.md
   - ../overview/freedof-sim2real-44-papers-technology-map.md
   - ../concepts/sim2real.md
+original: ../../sources/papers/last500-20261212-605.md
 sources:
+  - ../../sources/papers/last500-20261212-605.md
   - ../../sources/papers/freedof_sim2real_36_smith-legged-robots-keep-learning.md
   - ../../sources/papers/freedof_sim2real_44_catalog.md
   - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
@@ -107,6 +109,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-605.md)
+
 - [freedof_sim2real_36_smith-legged-robots-keep-learning.md](../../sources/papers/freedof_sim2real_36_smith-legged-robots-keep-learning.md)
 - [wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md](../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md)
 - [freedof_sim2real_44_catalog.md](../../sources/papers/freedof_sim2real_44_catalog.md)
@@ -116,3 +120,19 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2110.05457)
 - [44 篇 Sim2Real 技术地图](../overview/freedof-sim2real-44-papers-technology-map.md)
+
+
+## 原文边界核对
+
+§III–IV 将真实系统的微调、动作残差与机器人数据采集回路分开，并以不同地面/动态条件评估行走。
+
+单一平台的微调结果不能推出所有机械结构和地形的安全迁移。
+
+## 工程实践
+
+单一平台的微调结果不能推出所有机械结构和地形的安全迁移。
+
+
+## 局限与风险
+
+单一平台的微调结果不能推出所有机械结构和地形的安全迁移。

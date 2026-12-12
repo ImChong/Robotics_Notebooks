@@ -20,6 +20,8 @@ sources:
   - ../../sources/sites/verifine-scaling-verification-self-improvement.md
   - ../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md
 summary: "VeriFine（arXiv:2610.08761）：策略、课程与评分器共同演进；停滞时针对高信息量失败征求人类指导并校准评判规则。"
+original:
+  - ../../sources/papers/last500-20261212-rank-675.md
 ---
 
 # VeriFine（arXiv:2610.08761）
@@ -37,6 +39,14 @@ summary: "VeriFine（arXiv:2610.08761）：策略、课程与评分器共同演�
 | Verifier | Verifier model | 评分器 |
 | Curriculum | Curriculum Learning | 课程学习 |
 | RL | Reinforcement Learning | 强化学习 |
+
+## 工程实践
+
+学生评审改进是该任务和训练轮次下的统计结果，不保证任意分布上的评审等价于可靠验证器。
+
+## 局限与风险
+
+学生评审改进是该任务和训练轮次下的统计结果，不保证任意分布上的评审等价于可靠验证器。
 
 ## 为什么重要
 
@@ -121,3 +131,12 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.08761)
 - [项目页](https://veri-fine.github.io/)
+
+
+## 一手证据核对：表 2–3、附录 A.5；全文 v1
+
+VeriFine 比较固定改进回合里随机采样与评审排序的课程，并在同一 Qwen3-VL 骨干下比较学生评审变体。
+
+学生评审改进是该任务和训练轮次下的统计结果，不保证任意分布上的评审等价于可靠验证器。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-675.md)。

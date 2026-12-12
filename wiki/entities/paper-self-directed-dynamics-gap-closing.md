@@ -6,7 +6,7 @@ tags:
   - tactile
   - dexterous
 status: complete
-updated: 2026-11-04
+updated: 2026-12-12
 arxiv: "2611.02691"
 project: https://cue-dynamics.github.io/
 related:
@@ -14,7 +14,9 @@ related:
   - ../concepts/contact-rich-manipulation.md
   - ../concepts/dexterous-kinematics.md
   - ../overview/embodied-station-2026-11-04-57-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-586.md
 sources:
+  - ../../sources/papers/last500-20261212-586.md
   - ../../sources/papers/self_directed_dynamics_gap_closing_arxiv_2611_02691.md
   - ../../sources/sites/self-directed-dynamics-gap-closing.md
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
@@ -68,7 +70,7 @@ flowchart LR
 ## 实验与评测
 
 - 公众号未给具体数字，本页不引用。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -93,6 +95,8 @@ flowchart LR
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-586.md)
+
 - [self_directed_dynamics_gap_closing_arxiv_2611_02691.md](../../sources/papers/self_directed_dynamics_gap_closing_arxiv_2611_02691.md)
 - [wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md](../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md)
 - [arXiv:2611.02691](https://arxiv.org/abs/2611.02691)
@@ -101,3 +105,19 @@ flowchart LR
 
 - [arXiv PDF](https://arxiv.org/pdf/2611.02691)
 - [项目页](https://cue-dynamics.github.io/)
+
+
+## 原文边界核对
+
+实验把机器人自行交互得到的数据用于缩小动力学差距，再以新的轨迹和接触条件评价模型。
+
+减少预测误差是该交互与估计协议内的结果，并未覆盖任意工业设备或故障。
+
+## 工程实践
+
+减少预测误差是该交互与估计协议内的结果，并未覆盖任意工业设备或故障。
+
+
+## 局限与风险
+
+减少预测误差是该交互与估计协议内的结果，并未覆盖任意工业设备或故障。

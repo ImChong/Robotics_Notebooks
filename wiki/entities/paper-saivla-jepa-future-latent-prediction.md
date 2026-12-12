@@ -5,14 +5,16 @@ tags:
   - vla
   - manipulation
 status: complete
-updated: 2026-11-02
+updated: 2026-12-12
 arxiv: "2610.38508"
 project_id: saivla-jepa-future-latent-prediction
 related:
   - ../overview/senlanke-weekly-2026-10-26-30-manipulation-technology-map.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
+original: ../../sources/papers/last500-20261212-568.md
 sources:
+  - ../../sources/papers/last500-20261212-568.md
   - ../../sources/papers/saivla-jepa-future-latent-prediction_arxiv_2610_38508.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
 summary: "SaiVLA-JEPA：评估 JEPA 条件化 VLA 控制中的未来潜在表示预测（arXiv:2610.38508）：将冻结的 V-JEPA 特征引入 Flow-Based VLA，并增加两个训练期未来特征预测 Head。推理时移除辅助 Head，保持原有动作采样流程。实验发现，当前 JEPA 特征条件化使成功率从 "
@@ -104,6 +106,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-568.md)
+
 - [saivla-jepa-future-latent-prediction_arxiv_2610_38508.md](../../sources/papers/saivla-jepa-future-latent-prediction_arxiv_2610_38508.md)
 - [wechat_senlanke_weekly_manipulation_2026-10-26_30.md](../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md)
 - [arXiv:2610.38508](https://arxiv.org/abs/2610.38508)
@@ -112,3 +116,19 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.38508)
+
+
+## 原文边界核对
+
+表 2 的最终匹配协议 BaseFlow 为 71.63%、CurrentJEPA 82.45%、FutureJEPA 81.99%；另列原全 300 步报告。
+
+混合上限与原协议的置信区间不可共用，也不能把状态表征收益都归因于未来预测。
+
+## 工程实践
+
+混合上限与原协议的置信区间不可共用，也不能把状态表征收益都归因于未来预测。
+
+
+## 局限与风险
+
+混合上限与原协议的置信区间不可共用，也不能把状态表征收益都归因于未来预测。

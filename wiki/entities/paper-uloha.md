@@ -21,6 +21,8 @@ sources:
   - ../../sources/sites/uloha.md
   - ../../sources/blogs/wechat_embodied_station_10_papers_contact_wm_2026-09-18.md
 summary: "ULOHA（arXiv:2609.19200）：水下双臂 dry leader + 三相机 + LeRobot；评测 ACT / Diffusion / SmolVLA 在 9 任务；观察气泡与浮力对 IL 影响。"
+original:
+  - ../../sources/papers/last500-20261212-rank-664.md
 ---
 
 # ULOHA（arXiv:2609.19200）
@@ -40,6 +42,14 @@ summary: "ULOHA（arXiv:2609.19200）：水下双臂 dry leader + 三相机 + Le
 | SR | Success Rate | 任务成功率 |
 | IL | Imitation Learning | 模仿学习 |
 | GS | Gaussian Splatting | 高斯溅射三维表示 |
+
+## 工程实践
+
+试验更换介质会同时改变视觉和流体物理，不能隔离归因，也不是对不同平台或任务的泛化结论。
+
+## 局限与风险
+
+试验更换介质会同时改变视觉和流体物理，不能隔离归因，也不是对不同平台或任务的泛化结论。
 
 ## 为什么重要
 
@@ -127,3 +137,12 @@ flowchart LR
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2609.19200)
+
+
+## 一手证据核对：表 V–VI、§IV.E；全文 v1
+
+单臂 ACT 的十条单介质示范训练在本介质为 10/10、另一介质为 0/10；水和空气各五条混合训练后两端均 10/10。
+
+试验更换介质会同时改变视觉和流体物理，不能隔离归因，也不是对不同平台或任务的泛化结论。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-664.md)。

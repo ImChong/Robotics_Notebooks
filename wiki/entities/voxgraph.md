@@ -9,11 +9,17 @@ related:
 sources:
   - ../../sources/repos/voxgraph.md
 summary: "Voxgraph 基于 Voxblox TSDF 子图做位姿图优化，支持多会话建图与度量地图对齐。"
+original:
+  - ../../sources/repos/last500-20261212-rank-723.md
 ---
 
 # Voxgraph
 
 **Voxgraph** 在 **TSDF 子图** 上进行 **位姿图优化**，适合多会话对齐与稠密地图融合。
+
+## 一句话定义
+
+Voxgraph 在重叠距离场子图间注册并做位姿图优化；固定版说明全局回环来自外部 ROS 话题、内置检测还未提供。
 
 ## 英文缩写速查
 
@@ -25,6 +31,14 @@ summary: "Voxgraph 基于 Voxblox TSDF 子图做位姿图优化，支持多会�
 | LiDAR | Light Detection and Ranging | 激光雷达，地形感知与建图主传感器 |
 | VIO | Visual-Inertial Odometry | 视觉-惯性里程计，融合相机与 IMU 估计位姿 |
 | SLAM | Simultaneous Localization and Mapping | 同步定位与建图 |
+
+## 核心原理
+
+Voxgraph 在重叠距离场子图间注册并做位姿图优化；固定版说明全局回环来自外部 ROS 话题、内置检测还未提供。
+
+## 工程实践
+
+外部回环输入和内部地图优化是两种能力，不能据地图对齐声称自带全局回环。
 
 ## 为什么重要
 
@@ -102,3 +116,12 @@ sequenceDiagram
 ## 推荐继续阅读
 
 - https://arxiv.org/abs/1910.00229
+
+
+## 一手证据核对：固定 bd802b5 的 Voxgraph 官方 README
+
+Voxgraph 在重叠距离场子图间注册并做位姿图优化；固定版说明全局回环来自外部 ROS 话题、内置检测还未提供。
+
+外部回环输入和内部地图优化是两种能力，不能据地图对齐声称自带全局回环。
+
+- [原文核对归档](../../sources/repos/last500-20261212-rank-723.md)。

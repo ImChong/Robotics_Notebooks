@@ -2,12 +2,14 @@
 type: entity
 tags: [curated-list, curator, awesome-list, embodied-ai]
 status: complete
-updated: 2026-09-23
+updated: 2026-12-12
 code: https://github.com/luohongk/Embodied-AI-Daily
 related:
   - ../overview/embodied-frontier-algorithms-technology-map.md
   - ../methods/vla.md
+original: ../../sources/repos/final331-20261212-91.md
 sources:
+  - ../../sources/repos/final331-20261212-91.md
   - ../../sources/repos/embodied_ai_daily.md
   - ../../sources/blogs/wechat_robot_engineer_embodied_frontier_algorithms_2026-09-23.md
 summary: "具身智能每日顶会/arXiv 论文速递 issue 仓库；公众号盘点常作索引入口。"
@@ -19,7 +21,7 @@ summary: "具身智能每日顶会/arXiv 论文速递 issue 仓库；公众号�
 
 ## 一句话定义
 
-**具身智能每日顶会/arXiv 论文速递 issue 仓库；公众号盘点常作索引入口。**
+**按关键词更新的 arXiv 论文索引，可从仓库获得每日更新通知。**
 
 ## 英文缩写速查
 
@@ -52,6 +54,10 @@ summary: "具身智能每日顶会/arXiv 论文速递 issue 仓库；公众号�
 - [embodied-frontier-algorithms-technology-map](../overview/embodied-frontier-algorithms-technology-map.md)
 - [vla](../methods/vla.md)
 - [Manipulation](../tasks/manipulation.md)：仓库每日追踪的 VLA 与具身智能新论文大量聚焦机器人抓取与物体操作基准。
+
+## 核心机制
+
+维护者按关键词获取 arXiv 条目，再分流到 README 限量展示和分类长列表。单个论文的入库与论文结论核验是另一步。
 
 ## 源码运行时序图
 
@@ -101,7 +107,15 @@ sequenceDiagram
 
 图依据：luohongk/Embodied-AI-Daily@81a0eff，读过 `README.md`（前 30 行）、`main.py`（导入与配置段 1-120 行、README 与 keyword 循环段 176-190 与 258-367 行，`process_paper_summary` 段 grep）、`.github/workflows/update.yaml`（grep）、`utils.py`、`summary_cache.py`（grep 函数定义与 API 调用）。`verify_math_render.py` 未读。时序图依据以上文件，未运行代码。
 
+## 原文边界核对
+
+维护者说明按预设关键词拉取 arXiv，README 每关键词最多列 20 条，`papers/` 分类文件每关键词最多列 80 条。
+
+列表是受关键词和条数上限约束的动态索引，不是领域全集、顶会录用或技术有效性的证据；引用应回到对应论文。生成的论文行不等于当前项目自身的方法原文。
+
 ## 参考来源
+
+- [固定一手资料核对](../../sources/repos/final331-20261212-91.md)
 
 - [embodied_ai_daily.md](../../sources/repos/embodied_ai_daily.md)
 - [wechat_robot_engineer_embodied_frontier_algorithms_2026-09-23.md](../../sources/blogs/wechat_robot_engineer_embodied_frontier_algorithms_2026-09-23.md)

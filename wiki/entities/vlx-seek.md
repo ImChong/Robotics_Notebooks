@@ -21,6 +21,8 @@ sources:
   - ../../sources/repos/vlx-seek.md
   - ../../sources/sites/vlx-seek.md
 summary: "VLX-Seek（联汇 Om AI Lab）：边缘具身细粒度感知 VLM，用可寻址区域 token 做检索/引用式定位，替代 LLM 直接解码坐标串；1.5-10B 推理与权重已开源，proposal 默认 WeDetect。"
+original:
+  - ../../sources/repos/last500-20261212-rank-722.md
 ---
 
 # VLX-Seek（Om AI Lab）
@@ -151,3 +153,12 @@ sequenceDiagram
 - [GitHub: om-ai-lab/VLX-Seek](https://github.com/om-ai-lab/VLX-Seek)
 - [Hugging Face: omlab/VLX-Seek-1.5-10B](https://huggingface.co/omlab/VLX-Seek-1.5-10B)
 - [在线 Demo（OmAgent）](https://om-agent.com/#/front)
+
+
+## 一手证据核对：作者 README 完整文件、VLX-Seek 1.5/1.6 入口
+
+VLX-Seek 区分区域指代和坐标生成；固定读取的 README 同时提供较早 1.5 记录和 1.6 发布入口。
+
+不同版本的模型卡和评测不可互引；通用视觉定位也不证明具体机器人闭环可用。
+
+- [原文核对归档](../../sources/repos/last500-20261212-rank-722.md)。

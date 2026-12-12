@@ -24,6 +24,8 @@ sources:
   - ../../sources/papers/vq_bet_arxiv_2403_03181.md
   - ../../sources/repos/lerobot.md
 summary: "VQ-BeT（arXiv:2403.03181，ICML 2024）：用 Residual VQ-VAE 把动作 chunk 离散为两层码字，GPT 式 Transformer 预测码字加连续 offset；单次前向生成多峰动作，论文称相对扩散策略仿真快 5 倍、真机快 25 倍。LeRobot 内置实现为 policies/vqbet。"
+original:
+  - ../../sources/papers/last500-20261212-rank-687.md
 ---
 
 # VQ-BeT：用潜在动作码字做行为生成
@@ -43,6 +45,14 @@ summary: "VQ-BeT（arXiv:2403.03181，ICML 2024）：用 Residual VQ-VAE 把动�
 | VQ-VAE | Vector-Quantized Variational Autoencoder | 带离散码本的自编码器 |
 | RVQ | Residual Vector Quantization | 多层残差量化，本文用 2 层 |
 | GPT | Generative Pre-trained Transformer（此处指 minGPT 式因果 Transformer） | 序列骨干 |
+
+## 工程实践
+
+更多码字不是更多有效行为证据，也不能把具体训练数据下的多模态性推广到物理环境。
+
+## 推荐继续阅读
+
+[固定版本原文](https://arxiv.org/pdf/2403.03181v1)
 
 ## 为什么重要
 
@@ -184,3 +194,12 @@ sequenceDiagram
 - [arXiv:2403.03181](https://arxiv.org/abs/2403.03181)
 - [项目页](https://sjlee.cc/vq-bet/)
 - [LeRobot VQ-BeT 文档](https://github.com/huggingface/lerobot/blob/9e5ee9859480e425a97a6836bb3fee479539beb5/docs/source/policy_vqbet_README.md)
+
+
+## 一手证据核对：表 12–13与附录；全文 v1
+
+VQ-BeT 用离散码字及连续残差表示动作；把代码组合数扩大 10–250 倍的测试中，未作其他修改时表现变化很小。
+
+更多码字不是更多有效行为证据，也不能把具体训练数据下的多模态性推广到物理环境。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-687.md)。

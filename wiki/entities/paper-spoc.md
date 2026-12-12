@@ -21,6 +21,8 @@ sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_vla_wm_reading_roadmap_2026-09-02.md
   - ../../sources/repos/allenai-spoc-robot-training.md
 summary: "SPOC（arXiv:2312.02976，AI2）：在 ProcTHOR 中模仿最短路径专家，训练可零样本迁移真机的导航与抓取策略。allenai/spoc-robot-training 已开源。"
+original:
+  - ../../sources/papers/last500-20261212-rank-615.md
 ---
 
 # SPOC：模仿仿真最短路径，换真机导航与操作
@@ -39,6 +41,14 @@ summary: "SPOC（arXiv:2312.02976，AI2）：在 ProcTHOR 中模仿最短路径�
 | IL | Imitation Learning | 训练范式 |
 | Sim2Real | Simulation to Real | 零样本迁移目标 |
 | VLN | Vision-Language Navigation | 相邻任务族 |
+
+## 核心原理
+
+同为十万条训练轨迹时，将房屋从 100 个增至 10,000 个在作者配置中带来 13.5 个百分点的绝对增益；两处真机设置共 88 次测试。
+
+## 工程实践
+
+真机操作括号里的软成功只要求调用拾取时夹爪距物体约 6 cm，不代表真正抓起。
 
 ## 为什么重要
 
@@ -135,3 +145,12 @@ sequenceDiagram
 - [spoc_arxiv_2312_02976](../../sources/papers/spoc_arxiv_2312_02976.md)
 - [具身智能研究室 VLA/WM 阅读路线](../../sources/blogs/wechat_embodied_ai_lab_vla_wm_reading_roadmap_2026-09-02.md)
 - [allenai-spoc-robot-training](../../sources/repos/allenai-spoc-robot-training.md)
+
+
+## 一手证据核对：§7.1、表 7b / 9、附录；全文 v1
+
+同为十万条训练轨迹时，将房屋从 100 个增至 10,000 个在作者配置中带来 13.5 个百分点的绝对增益；两处真机设置共 88 次测试。
+
+真机操作括号里的软成功只要求调用拾取时夹爪距物体约 6 cm，不代表真正抓起。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-615.md)。

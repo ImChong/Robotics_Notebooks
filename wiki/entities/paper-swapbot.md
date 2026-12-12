@@ -20,6 +20,8 @@ sources:
   - ../../sources/sites/swapbot.md
   - ../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md
 summary: "SwapBot（arXiv:2610.40646）：SwapBot 通过统一连接接口和带触觉的低成本工具适配器支持自主换装，并配合遥操作采集示范。"
+original:
+  - ../../sources/papers/last500-20261212-rank-630.md
 ---
 
 # SwapBot（arXiv:2610.40646）
@@ -35,6 +37,14 @@ summary: "SwapBot（arXiv:2610.40646）：SwapBot 通过统一连接接口和带
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | SwapBot | SwapBot: Tool-Centric Robot Manipulation via Interchangeable End-Effectors and Tactile Sensing | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+不能将人工分段等同于自主技能编排；文中称触觉分辨率低、易磨损且布点由人指定。
+
+## 局限与风险
+
+不能将人工分段等同于自主技能编排；文中称触觉分辨率低、易磨损且布点由人指定。
 
 ## 为什么重要
 
@@ -102,3 +112,12 @@ flowchart LR
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.40646)
 - [项目页](https://personalrobotics.github.io/SwapBot)
+
+
+## 一手证据核对：§IV–V、表 I；全文 v1
+
+SwapBot 以集成触觉的可交换工具组织遥操示范和长程模仿；结论明确把预定义任务分段列为当前策略前提。
+
+不能将人工分段等同于自主技能编排；文中称触觉分辨率低、易磨损且布点由人指定。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-630.md)。

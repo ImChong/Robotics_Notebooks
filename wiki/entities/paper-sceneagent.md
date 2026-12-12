@@ -6,7 +6,7 @@ tags:
   - data-collection
   - demonstration
 status: complete
-updated: 2026-10-28
+updated: 2026-12-12
 arxiv: "2610.34745"
 project: https://computationalrobotics.seas.harvard.edu/SceneAgent/
 related:
@@ -14,7 +14,9 @@ related:
   - ../tasks/teleoperation.md
   - ../methods/imitation-learning.md
   - ../overview/embodied-station-2026-10-28-59-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-577.md
 sources:
+  - ../../sources/papers/last500-20261212-577.md
   - ../../sources/papers/sceneagent_arxiv_2610_34745.md
   - ../../sources/sites/sceneagent.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
@@ -82,7 +84,7 @@ flowchart TD
 ## 实验与评测
 
 - 公众号转述：支持多类三维与动态输入；真实策略迁移仍属初步展示，应区分重建指标与控制收益。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -105,6 +107,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-577.md)
+
 - [sceneagent_arxiv_2610_34745.md](../../sources/papers/sceneagent_arxiv_2610_34745.md)
 - [wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md](../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md)
 - [arXiv:2610.34745](https://arxiv.org/abs/2610.34745)
@@ -114,3 +118,19 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.34745)
 - [项目页](https://computationalrobotics.seas.harvard.edu/SceneAgent/)
+
+
+## 原文边界核对
+
+表 2 的抓放在仿真用 200 种物体布置、真机 50 种，图 22 分别展示真机成功与失败模式。
+
+仿真布局分母不可与真机合并，真实效果仍受相机、资产与下游策略限制。
+
+## 工程实践
+
+仿真布局分母不可与真机合并，真实效果仍受相机、资产与下游策略限制。
+
+
+## 局限与风险
+
+仿真布局分母不可与真机合并，真实效果仍受相机、资产与下游策略限制。

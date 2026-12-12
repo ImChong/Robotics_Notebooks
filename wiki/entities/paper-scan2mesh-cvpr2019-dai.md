@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, 3d-reconstruction, mesh-generation, deep-learning, cvpr, tum]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "1811.10464"
 venue: "CVPR 2019"
 related:
@@ -10,7 +10,9 @@ related:
   - ./paper-points-as-tori.md
   - ../concepts/embodied-perception-six-spatial-representations.md
   - ../tasks/manipulation.md
+original: ../../sources/papers/last500-20261212-576.md
 sources:
+  - ../../sources/papers/last500-20261212-576.md
   - ../../sources/papers/scan2mesh_cvpr_2019_dai.md
   - ../../sources/sites/niessnerlab-scan2mesh.md
 summary: "Scan2Mesh（CVPR 2019，TUM）：数据驱动将非结构化 range scan 分阶段生成 indexed face set mesh（顶点/边/面 proxy loss + CNN/GNN）；与 PUMA 几何 scan-to-mesh SLAM 同名不同物；截至入库日官方未开源。"
@@ -89,6 +91,12 @@ flowchart TB
 
 **不适用** — 截至 2026-09-15，[Nießner Lab 项目页](https://niessnerlab.org/projects/dai2019scan2mesh.html) **未提供** 官方可运行代码或权重；第三方课程复现（如 `sirine90/Scan2Mesh`）非官方实现。
 
+## 原文边界核对
+
+表 1 在合成 ShapeNet 扫描条件比较几何完成，表 2 单独看点云与 TSDF 输入。
+
+扫描形状补全是重建指标，不验证接触物理、碰撞网格或机器人任务效果。
+
 ## 工程实践
 
 | 项 | 内容 |
@@ -134,6 +142,8 @@ flowchart TB
 - [视觉三维重建流程](../methods/visual-3d-reconstruction.md)：对照相关方法与适用场景。
 
 ## 参考来源
+
+- [固定一手资料核对](../../sources/papers/last500-20261212-576.md)
 
 - [scan2mesh_cvpr_2019_dai.md](../../sources/papers/scan2mesh_cvpr_2019_dai.md)
 - [niessnerlab-scan2mesh.md](../../sources/sites/niessnerlab-scan2mesh.md)

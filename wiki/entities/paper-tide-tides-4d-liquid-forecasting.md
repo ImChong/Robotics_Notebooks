@@ -20,6 +20,8 @@ sources:
   - ../../sources/repos/tide_tides_4d_liquid_forecasting.md
   - ../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md
 summary: "TIDE/TIDES（arXiv:2610.16167）：根据已知未来固体运动预测稠密液体速度场，引入界面残差与粒子网格反馈；非双向闭环流固仿真。"
+original:
+  - ../../sources/papers/last500-20261212-rank-655.md
 ---
 
 # TIDE/TIDES（arXiv:2610.16167）
@@ -37,6 +39,14 @@ summary: "TIDE/TIDES（arXiv:2610.16167）：根据已知未来固体运动预�
 | 4D | 3D + time | 时空体积 |
 | PIC | Particle-In-Cell | 粒子网格方法 |
 | CFD | Computational Fluid Dynamics | 计算流体力学 |
+
+## 工程实践
+
+不确定外部运动、非凸物体和多个物体是作者明确的扩展点；现有数据上的精度不等于一般流体求解器精度。
+
+## 局限与风险
+
+不确定外部运动、非凸物体和多个物体是作者明确的扩展点；现有数据上的精度不等于一般流体求解器精度。
 
 ## 为什么重要
 
@@ -108,3 +118,12 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.16167)
 - [https://github.com/jongwonryu/TIDE-TIDES](https://github.com/jongwonryu/TIDE-TIDES)
+
+
+## 一手证据核对：正文与附录表 22–23；全文 v1
+
+液体预测用持续移动刚体驱动交互，作者按刚体族和旋转分组报告滚动误差，并额外控制运行时间重做精度比较。
+
+不确定外部运动、非凸物体和多个物体是作者明确的扩展点；现有数据上的精度不等于一般流体求解器精度。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-655.md)。

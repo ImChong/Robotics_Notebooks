@@ -15,6 +15,8 @@ sources:
   - ../../sources/papers/warping-workspace-adjustable-reach-teleop_arxiv_2610_28712.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md
 summary: "Warping the Workspace：工作空间扭曲：通过可调触达映射扩展人形遥操作视觉范围（arXiv:2610.28712）：联合设计全景方位角视觉扭曲和逆向手臂偏航映射，使侧后方目标被压缩到正面视野，同时保持机器人手臂指向真实目标。"
+original:
+  - ../../sources/papers/last500-20261212-rank-689.md
 ---
 
 # Warping the Workspace：工作空间扭曲：通过可调触达映射扩展人形遥操作视觉范围
@@ -31,6 +33,14 @@ summary: "Warping the Workspace：工作空间扭曲：通过可调触达映射�
 |------|----------|----------|
 | RL | Reinforcement Learning | 强化学习 |
 | WBC | Whole-Body Control | 全身控制 |
+
+## 工程实践
+
+偏好不等同于任务安全；按该映射放大范围也不等于增加机器人本体的可达空间。
+
+## 局限与风险
+
+偏好不等同于任务安全；按该映射放大范围也不等于增加机器人本体的可达空间。
 
 ## 为什么重要
 
@@ -111,3 +121,12 @@ flowchart LR
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.28712)
+
+
+## 一手证据核对：表 1、用户实验与讨论；全文 v1
+
+工作空间扭曲把视觉界面与可调触达映射配套，用户实验分别记录完成任务和整体偏好。
+
+偏好不等同于任务安全；按该映射放大范围也不等于增加机器人本体的可达空间。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-689.md)。

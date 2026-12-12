@@ -14,11 +14,17 @@ related:
 sources:
   - ../../sources/repos/somark-oxr.md
 summary: "SoMark OXR：结合可替换版面分析与文档识别的开源文档解析模型。"
+original:
+  - ../../sources/repos/last500-20261212-rank-715.md
 ---
 
 # OXR
 
 OXR 是 SoMark 的文档解析模型，将 PDF 和文档图像转换为包含版面坐标的 Markdown 或 JSON，可用于资料整理。
+
+## 一句话定义
+
+OXR 将布局检测器做成可替换模块，内容识别和阅读顺序仍由模型负责，Markdown 和 JSON 可含坐标。
 
 ## 英文缩写速查
 
@@ -28,6 +34,10 @@ OXR 是 SoMark 的文档解析模型，将 PDF 和文档图像转换为包含版
 | RSI | Recursive Self-Improvement | 递归自改进，官方用于后训练 |
 | OCR | Optical Character Recognition | 光学字符识别 |
 | PDF | Portable Document Format | 文档输入格式 |
+
+## 为什么重要
+
+OXR 将布局检测器做成可替换模块，内容识别和阅读顺序仍由模型负责，Markdown 和 JSON 可含坐标。
 
 ## 核心机制
 
@@ -101,3 +111,12 @@ sequenceDiagram
 
 - [OXR 官方仓库](https://github.com/SoMarkAI/OXR)
 - [模型卡](https://huggingface.co/SoMarkAI/OXR-1.0)
+
+
+## 一手证据核对：固定 c1a1dcb 的说明、布局和解析边界
+
+OXR 将布局检测器做成可替换模块，内容识别和阅读顺序仍由模型负责，Markdown 和 JSON 可含坐标。
+
+替换布局模型可能改变元素边界与阅读顺序，厂商基准不意味着任意文档可无损解析。
+
+- [原文核对归档](../../sources/repos/last500-20261212-rank-715.md)。

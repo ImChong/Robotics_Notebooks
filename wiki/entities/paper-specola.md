@@ -20,6 +20,8 @@ sources:
   - ../../sources/repos/specola.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 summary: "Specola（arXiv:2610.35730）：将信号时序逻辑接入仿真执行过程，除完成与否外检查满足余量、持续性和约束违反。"
+original:
+  - ../../sources/papers/last500-20261212-rank-612.md
 ---
 
 # Specola（arXiv:2610.35730）
@@ -35,6 +37,14 @@ summary: "Specola（arXiv:2610.35730）：将信号时序逻辑接入仿真执�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | Specola | Specola: A Tool for Specification Driven Robot Evaluation | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+STL 监测器描述指定信号和时间约束下的裕度；既有成功终止条件不保证结果持续，也不能由此宣称真机安全验证。
+
+## 局限与风险
+
+STL 监测器描述指定信号和时间约束下的裕度；既有成功终止条件不保证结果持续，也不能由此宣称真机安全验证。
 
 ## 为什么重要
 
@@ -107,3 +117,12 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.35730)
 - [https://github.com/specola-eval/specola](https://github.com/specola-eval/specola)
+
+
+## 一手证据核对：案例 4、图 7、§VI；全文 v1
+
+对 47 条已成功的 OpenVLA-OFT 双杯轨迹复跑，相同状态下额外执行 20 个控制步，只有 16 条把目标状态维持整整一秒。
+
+STL 监测器描述指定信号和时间约束下的裕度；既有成功终止条件不保证结果持续，也不能由此宣称真机安全验证。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-612.md)。

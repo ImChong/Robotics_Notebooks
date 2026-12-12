@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, manipulation, tactile-sensing, visuo-tactile-fusion, vla, imitation-learning, contact-rich]
 status: complete
-updated: 2026-10-27
+updated: 2026-12-12
 project_id: simpletouch
 arxiv: "2610.02784"
 project: https://simpletouch-robot.github.io/
@@ -14,7 +14,9 @@ related:
   - ../concepts/contact-rich-manipulation.md
   - ../methods/vla.md
   - ./paper-omnitactune-tactile-residual-adaptation.md
+original: ../../sources/papers/last500-20261212-599.md
 sources:
+  - ../../sources/papers/last500-20261212-599.md
   - ../../sources/papers/simpletouch_arxiv_2610_02784.md
   - ../../sources/sites/simpletouch.md
   - ../../sources/repos/simpletouch.md
@@ -87,6 +89,12 @@ sequenceDiagram
 3. 复现比较时应保持每任务示范量和评测条件一致。
 4. 不应将省去触觉策略预训练理解为不需要预训练触觉编码器。
 
+## 原文边界核对
+
+50 条示范每任务的设置下，论文报告 SimpleTouch 在六项 UniVTAC 平均 77.5%，另列四项真实任务。
+
+仿真触觉协议、真实传感状况与任务成功分开，不能用平均指标保证接触力。
+
 ## 工程实践与局限
 
 代码公开，README 列出训练和仿真评测流程及检查点地址；项目页和权重页面本次访问失败，下载状态未独立验证。训练示例默认 8 GPU，仿真评测依赖 Isaac Sim 和 UniVTAC 等组件。真机结论仅覆盖论文报告的四项任务。
@@ -106,6 +114,18 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-599.md)
+
 - [论文归档](../../sources/papers/simpletouch_arxiv_2610_02784.md)
 - [项目页归档](../../sources/sites/simpletouch.md)
 - [代码归档](../../sources/repos/simpletouch.md)
+
+
+## 为什么重要
+
+50 条示范每任务的设置下，论文报告 SimpleTouch 在六项 UniVTAC 平均 77.5%，另列四项真实任务。
+
+
+## 局限与风险
+
+仿真触觉协议、真实传感状况与任务成功分开，不能用平均指标保证接触力。

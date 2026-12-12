@@ -4,8 +4,8 @@ tags:
   - paper
   - cross-embodiment
   - manipulation
-status: draft
-updated: 2026-11-03
+status: complete
+updated: 2026-12-12
 arxiv: "2610.40207"
 project_id: roboatom-atomic-action-supervision
 related:
@@ -13,7 +13,9 @@ related:
   - ../tasks/manipulation.md
   - ../methods/vla.md
   - ../overview/embodied-station-2026-11-03-49-papers-technology-map.md
+original: ../../sources/papers/final331-20261212-72.md
 sources:
+  - ../../sources/papers/final331-20261212-72.md
   - ../../sources/papers/roboatom-atomic-action-supervision_arxiv_2610_40207.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
   - ../../sources/repos/roboatom.md
@@ -24,7 +26,7 @@ summary: "RoboAtom：面向机器人学习的大规模原子动作监督（arXiv
 
 # RoboAtom：面向机器人学习的大规模原子动作监督
 
-**RoboAtom**（*RoboAtom: Large-scale Atomic-Action Supervision for Robot Learning*，[arXiv:2610.40207](https://arxiv.org/abs/2610.40207)）收录于 senlanke「具身运控lab」10-26–10-30 前沿论文动态（Manipulation）。本页正在补充官方资料；论文全文及必要源码尚未完整核读，仍需继续核验。
+**RoboAtom**（*RoboAtom: Large-scale Atomic-Action Supervision for Robot Learning*，[arXiv:2610.40207](https://arxiv.org/abs/2610.40207)）收录于 senlanke「具身运控lab」10-26–10-30 前沿论文动态（Manipulation）。本页核对了固定版全文和公开仓库入口；未复跑官方端到端训练。
 
 ## 一句话定义
 
@@ -108,6 +110,12 @@ sequenceDiagram
 | **同周对照** | 见 [Manipulation周报技术地图](../overview/senlanke-weekly-2026-10-26-30-manipulation-technology-map.md)，按方向浏览同期论文 |
 | **开源状态** | 代码、数据与模型有官方发布入口；各数据来源许可及公开范围需分别核对 |
 
+## 原文边界核对
+
+表 4 中，LIBERO-Plus Overall 由 84.05% 升到 88.18%，分母是 10,030 项任务；同表标准 LIBERO-Spatial 则从 93.01% 降到 92.46%。
+
+结果是不同仿真任务集合的比较，不是跨套件普遍提升。论文总量不等于公开 12 个数据集的标注覆盖；发布入口不能替代各数据源许可、资产、训练及评测环境。
+
 ## 结论
 
 **RoboAtom：面向机器人学习的大规模原子动作监督。**
@@ -124,6 +132,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/final331-20261212-72.md)
+
 - [官方项目页归档](../../sources/sites/roboatom.md)
 - [官方代码归档](../../sources/repos/roboatom.md)
 
@@ -134,3 +144,13 @@ sequenceDiagram
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.40207)
+
+
+## 局限与风险
+
+结果是不同仿真任务集合的比较，不是跨套件普遍提升。论文总量不等于公开 12 个数据集的标注覆盖；发布入口不能替代各数据源许可、资产、训练及评测环境。
+
+
+## 工程实践
+
+结果是不同仿真任务集合的比较，不是跨套件普遍提升。论文总量不等于公开 12 个数据集的标注覆盖；发布入口不能替代各数据源许可、资产、训练及评测环境。

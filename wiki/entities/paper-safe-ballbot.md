@@ -6,7 +6,7 @@ tags:
   - mobile-manipulation
   - navigation
 status: complete
-updated: 2026-11-04
+updated: 2026-12-12
 arxiv: "2611.03307"
 project: https://safe-ballbot.github.io/
 related:
@@ -14,7 +14,9 @@ related:
   - ../tasks/locomotion.md
   - ../tasks/manipulation.md
   - ../overview/embodied-station-2026-11-04-57-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-566.md
 sources:
+  - ../../sources/papers/last500-20261212-566.md
   - ../../sources/papers/safe_ballbot_arxiv_2611_03307.md
   - ../../sources/sites/safe-ballbot.md
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
@@ -68,7 +70,7 @@ flowchart LR
 ## 实验与评测
 
 - 公众号未给具体数字，本页不引用。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -91,6 +93,8 @@ flowchart LR
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-566.md)
+
 - [safe_ballbot_arxiv_2611_03307.md](../../sources/papers/safe_ballbot_arxiv_2611_03307.md)
 - [wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md](../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md)
 - [arXiv:2611.03307](https://arxiv.org/abs/2611.03307)
@@ -99,3 +103,19 @@ flowchart LR
 
 - [arXiv PDF](https://arxiv.org/pdf/2611.03307)
 - [项目页](https://safe-ballbot.github.io/)
+
+
+## 原文边界核对
+
+表 I 将规划约束和安全功能分列，研究用倾角一致性把平衡约束与导航路径联系起来。
+
+形式约束只在已设模型、状态误差和环境假设下成立，不能作为任何碰撞场景的保证。
+
+## 工程实践
+
+形式约束只在已设模型、状态误差和环境假设下成立，不能作为任何碰撞场景的保证。
+
+
+## 局限与风险
+
+形式约束只在已设模型、状态误差和环境假设下成立，不能作为任何碰撞场景的保证。
