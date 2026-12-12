@@ -3,12 +3,14 @@ type: entity
 project_id: pyrua-coder-1-0
 tags: [paper, robot-use-agent, manipulation, reinforcement-learning, sim2real, pku, nvidia]
 status: complete
-updated: 2026-12-11
+updated: 2026-12-12
 arxiv: "2612.17172"
 project: https://dagroup-pku.github.io/PyRUA-Lean/coder/
+code: https://github.com/DAGroup-PKU/PyRUA-Lean/tree/Coder
 summary: "在仿真中后训练 27B 智能体，以带行间注释的 Python 操作机器人，在未见双臂真机上验证。"
 original: ../../sources/papers/pyrua_coder_arxiv_2612_17172.md
 sources:
+  - ../../sources/repos/pyrua_coder_harness_20261212.md
   - ../../sources/papers/pyrua_coder_arxiv_2612_17172.md
 related:
   - ../concepts/robot-use-agent.md
@@ -60,7 +62,26 @@ flowchart LR
 
 ## 源码运行时序图
 
-**不适用。** 论文指定的 [Coder 分支](https://github.com/DAGroup-PKU/PyRUA-Lean/tree/Coder)目前只核实到发布占位。旧版 4B 权重不是本文的 27B 模型；上图是论文流程。
+按 2026-12-12 发布的 [Coder 分支固定提交 `362ed7e4`](https://github.com/DAGroup-PKU/PyRUA-Lean/tree/362ed7e4421d0d3941fb07cf1d731a6f77c00a85) 静态走读。这里只画 LIBERO 的公开评测路径，不把官方托管端当作可本地复现的模型服务。
+
+```mermaid
+sequenceDiagram
+    participant Runner as eval/run.py
+    participant Session as pyrualean.play
+    participant Client as openai_runtime
+    participant Remote as 官方 27B API
+    participant Station as 本地 LIBERO 与 Robot API
+    Runner->>Session: 按任务和种子启动评测回合
+    Session->>Station: 初始化仿真并取观测
+    Session->>Client: 传入机体说明和会话
+    loop 决策轮
+        Client->>Remote: 提交观测和已有上下文
+        Remote-->>Client: 返回工具调用与可用计时
+        Client->>Station: 在本地执行受约束的机器人操作
+        Station-->>Client: 返回动作和观测结果
+    end
+    Session-->>Runner: 记录评测结果与结束状态
+```
 
 ## 评测与结果
 
@@ -74,11 +95,11 @@ flowchart LR
 
 ## 工程实践
 
-迁移先查坐标系、标定和不可达返回；分别计量模型生成、代码执行和机械臂到位。单独统计保护停机、执行回退与误报完成。
+迁移先查坐标系、标定和不可达返回；分别计量模型生成、代码执行和机械臂到位。单独统计保护停机、执行回退与误报完成。官方 API 可返回排队耗时和模型推理耗时；网络耗时是客户端估算值，不是仿真步时。托管推理会上传回合图像，复现时只使用获授权数据。
 
 ## 局限与风险
 
-真机仅验证一套工作站，重复成绩样本小；严重遮挡、反光表面与标定漂移尚未系统测试。未发现论文所用 27B 权重的公开下载。本次未运行模型、仿真或真机。
+真机仅验证一套工作站，重复成绩样本小；严重遮挡、反光表面与标定漂移尚未系统测试。已公开 Apache-2.0 评测 harness 和托管 27B API，未公开该 27B 模型权重、训练代码及数据、真机工作站实现或论文中的 FP8 服务栈。旧 4B 权重仍不等于此版本。本次未申请 API 密钥，也未运行模型、仿真或真机。
 
 ## 对比与选型
 
@@ -100,6 +121,7 @@ flowchart LR
 
 ## 参考来源
 
+- [官方 harness 与托管边界核对](../../sources/repos/pyrua_coder_harness_20261212.md)
 - [论文全文与发布核对](../../sources/papers/pyrua_coder_arxiv_2612_17172.md)
 
 ## 推荐继续阅读
