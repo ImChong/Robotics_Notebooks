@@ -4,6 +4,7 @@ tags: [imu, sensor-fusion, ahrs, vio, eis, embedded-linux, calibration, percepti
 status: complete
 updated: 2026-09-19
 related:
+  - ../entities/paper-vaic.md
   - ./embodied-data-collection-four-layers-taxonomy.md
   - ./sensor-fusion.md
   - ../queries/robot-perception-stack-selection-loop.md
@@ -163,6 +164,8 @@ flowchart LR
 - 磁力计、OIS 与 EIS 同时存在时，机身 IMU 与 **实际成像变化** 关系更复杂。
 
 ## 关联页面
+
+- [VAIC 人体佩戴 IMU 标定](../entities/paper-vaic.md)：在时间已同步的前提下，从短视频与惯性信号估计传感器位置、安装旋转和共享世界系对齐。
 
 - [传感器融合（Sensor Fusion）](./sensor-fusion.md)
 - [Kalman Filter](../formalizations/kalman-filter.md)
