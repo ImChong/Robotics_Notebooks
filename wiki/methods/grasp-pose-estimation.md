@@ -224,3 +224,7 @@ sequenceDiagram
 - [sources/repos/anygrasp-sdk.md](../../sources/repos/anygrasp-sdk.md) — GraspNet 生态资料索引
 - [sources/papers/transgraspnet_arxiv_2607_29567.md](../../sources/papers/transgraspnet_arxiv_2607_29567.md) — TransGraspNet：透明实验器皿几何–物理一致抓取
 - 项目页：<https://graspnet.net/>
+
+## 从姿态估计走到接触验证
+
+[DexReach](../entities/paper-dexreach.md) 在机械臂可达姿态上重算手指接触及可承受载荷，再规划转运和在线过滤。抓取位姿评分不等于在该姿态下能抗住任务力，也不等于全流程安全保证。
