@@ -2,7 +2,7 @@
 type: comparison
 tags: [path-planning, navigation, local-planning, motion-planning, mobile-robot, comparison, engineering-selection]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-12
 summary: "移动机器人分层导航规划选型：全局 A* 搜折线、局部 DWA 跟踪避障、平滑优化补动力学可行性三层如何各司其职并组合落地。"
 original: ../../sources/courses/shenlan_humanoid_system_theory_practice.md
 sources:

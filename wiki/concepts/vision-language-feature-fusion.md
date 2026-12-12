@@ -2,7 +2,7 @@
 type: concept
 tags: [concept, vision-language, feature-fusion, multimodal, alignment, vlm, blip2, embodied-ai]
 status: complete
-updated: 2026-10-22
+updated: 2026-12-12
 original:
   - ../../sources/papers/blip2_arxiv_2301_12597.md
 related:

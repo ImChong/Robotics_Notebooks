@@ -2,7 +2,7 @@
 type: overview
 tags: [autonomous-driving, end-to-end, planning, vlm, world-models, diffusion, shenlan]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-12
 summary: "深蓝AI《端到端自动驾驶：十大前沿算法盘点》技术地图：UniAD→VAD→DriveVLM→EMMA→GAIA-1→SparseDrive→Senna→MomAD→DriveTransformer→DiffusionDrive；每篇独立完整实体页。"
 original: ../../sources/papers/mm_future_arxiv_2609_20377.md
 sources:

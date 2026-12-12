@@ -2,7 +2,7 @@
 type: method
 tags: [localization, lidar, odometry, sensor-fusion, slam, navigation, ekf]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-12
 related:
   - ../concepts/sensor-fusion.md
   - ../formalizations/ekf.md

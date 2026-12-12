@@ -16,7 +16,7 @@ tags:
   - contact-rich-manipulation
   - xpeng
 status: complete
-updated: 2026-12-10
+updated: 2026-12-12
 arxiv: "2606.17011"
 venue: "arXiv 2026"
 summary: "ROVE（arXiv:2606.17011，XPENG Robotics 等）为人形 VLA 部署后训练提出人机闭环 RL：全身 MoCap 干预采集将轨迹分为 rollout/adaptation/recovery，以 OVE 状态价值 critic 与跨 embodiment 人类视频从混合质量经验中提取 advantage-conditioned 策略，真机接触丰富与精细操作任务上优于 SFT 与 HG-DAgger/Filtered BC/RECAP，并随三轮 rollout–intervention 迭代持续提升。"

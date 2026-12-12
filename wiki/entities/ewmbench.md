@@ -5,7 +5,7 @@ status: complete
 original:
   - ../../sources/papers/ewmbench_reading_arxiv_2505_09694_ewm1.md
 arxiv: "2505.09694"
-updated: 2026-11-22
+updated: 2026-12-12
 related:
   - ../methods/generative-world-models.md
   - ../concepts/video-as-simulation.md

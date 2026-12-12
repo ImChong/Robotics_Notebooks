@@ -4,7 +4,7 @@ type: entity
 project_id: maskedmimic
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, nvidia]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-12
 venue: "SIGGRAPH Asia 2024 · ACM TOG"
 project: https://research.nvidia.com/labs/par/maskedmimic/assets/SIGGRAPHAsia2024_MaskedMimic.pdf
 code: https://github.com/NVlabs/ProtoMotions

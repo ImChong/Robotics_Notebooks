@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, loco-manipulation, loco-manip-survey, loco-manip-contact-survey, tactile, force-control, admittance-control, teleoperation, whole-body-manipulation, humanoid, georgia-tech]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-12
 arxiv: "2606.13232"
 venue: "arXiv 2026"
 summary: "WT-UMI（arXiv:2606.13232）用可穿戴/可安装的全身触觉接口采集触觉图像、接触力与末端位姿，训练力监督 planner 与触觉 admittance controller；五类接触丰富任务中 Human Correction + Admittance 达 96.15% 平均成功率，代码截至核查日仍为 Coming Soon。"

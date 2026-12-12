@@ -2,7 +2,7 @@
 type: method
 tags: [residual-learning, reinforcement-learning, control, locomotion, manipulation, motion-tracking, sim2real, shared-autonomy]
 status: complete
-updated: 2026-12-11
+updated: 2026-12-12
 related:
   - ./reinforcement-learning.md
   - ./imitation-learning.md

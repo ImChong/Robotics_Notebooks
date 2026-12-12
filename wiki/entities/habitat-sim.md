@@ -2,7 +2,7 @@
 type: entity
 tags: [entity, simulator, embodied-ai, navigation, meta, habitat, gpu-rendering, habitat-lab, bullet]
 status: complete
-updated: 2026-11-21
+updated: 2026-12-12
 related:
   - ./matterport3d-simulator.md
   - ./igibson.md
