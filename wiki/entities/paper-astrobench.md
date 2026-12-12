@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-10-29
+updated: 2026-12-12
 arxiv: "2610.31064"
 project: https://astroup.com/astrobench/
 code: https://github.com/AstroUpLab/AstroBench
@@ -16,7 +16,10 @@ related:
   - ../tasks/manipulation.md
   - ../overview/embodied-station-2026-10-29-58-papers-technology-map.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-141.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-141.md
   - ../../sources/papers/astrobench_arxiv_2610_31064.md
   - ../../sources/repos/astrobench.md
   - ../../sources/sites/astrobench.md
@@ -91,6 +94,20 @@ sequenceDiagram
 2. 核心机制：AstroBench区分物体运动条件、捕获终点与空间工位任务；通用策略直接迁移和专用ACT来自不同实验配置，应分别解释，不能将两者当成严格同条件排名。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+横向评估前固定物体、初始运动、检测器、时域与动作接口，优先保留每种物体的分母。
+
+## 局限与风险
+
+两结果并非同台对比，空间工位资产与仿真捕获不构成实际在轨作业验证。
+
+### 原文核对：证据与适用边界
+
+§VIII 记录冻结 π0.5 DROID 配置捕获 6/400，另一个立方体专用 ACT 配置为 14/20；§V 把捕获事件设为主要终点。
+
+两结果并非同台对比，空间工位资产与仿真捕获不构成实际在轨作业验证。
+
 ## 关联页面
 
 - [simulation-evaluation-infrastructure](../concepts/simulation-evaluation-infrastructure.md)
@@ -100,6 +117,8 @@ sequenceDiagram
 - [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 评测基准在选型闭环中的定位与取舍
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-141.md)
 
 - [astrobench_arxiv_2610_31064.md](../../sources/papers/astrobench_arxiv_2610_31064.md)
 - [wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md](../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md)

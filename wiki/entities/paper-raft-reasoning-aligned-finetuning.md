@@ -6,7 +6,7 @@ tags:
   - reward-model
   - policy-learning
 status: complete
-updated: 2026-11-04
+updated: 2026-12-12
 arxiv: "2611.04368"
 project: https://princeton-prism.github.io/RAFT/
 code: https://github.com/princeton-prism/RAFT
@@ -15,7 +15,9 @@ related:
   - ../methods/imitation-learning.md
   - ../methods/reinforcement-learning.md
   - ../overview/embodied-station-2026-11-04-57-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-510.md
 sources:
+  - ../../sources/papers/last500-20261212-510.md
   - ../../sources/papers/raft_reasoning_aligned_finetuning_arxiv_2611_04368.md
   - ../../sources/repos/raft_reasoning_aligned_finetuning.md
   - ../../sources/sites/raft-reasoning-aligned-finetuning.md
@@ -77,7 +79,7 @@ sequenceDiagram
 ## 实验与评测
 
 - 公众号未给具体数字，本页不引用。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -100,6 +102,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-510.md)
+
 - [raft_reasoning_aligned_finetuning_arxiv_2611_04368.md](../../sources/papers/raft_reasoning_aligned_finetuning_arxiv_2611_04368.md)
 - [wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md](../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md)
 - [arXiv:2611.04368](https://arxiv.org/abs/2611.04368)
@@ -109,3 +113,19 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2611.04368)
 - [项目页](https://princeton-prism.github.io/RAFT/)
 - [https://github.com/princeton-prism/RAFT](https://github.com/princeton-prism/RAFT)
+
+
+## 原文边界核对
+
+图 5 将分布变化的抓放和开抽屉分任务；表 4 另外对齐共训练与冻结视觉两个控制设置。
+
+不能将不同训练数据、视觉冻结路径与分布变化叠加后只归因于推理监督。
+
+## 工程实践
+
+不能将不同训练数据、视觉冻结路径与分布变化叠加后只归因于推理监督。
+
+
+## 局限与风险
+
+不能将不同训练数据、视觉冻结路径与分布变化叠加后只归因于推理监督。

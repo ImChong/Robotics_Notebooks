@@ -6,7 +6,7 @@ tags:
   - manipulation
   - imitation-learning
 status: complete
-updated: 2026-11-06
+updated: 2026-12-12
 arxiv: "2611.06184"
 project: https://bingaochen.github.io/Astra-on-RoboMME/
 code: https://github.com/bingaochen/Astra-on-RoboMME
@@ -15,7 +15,10 @@ related:
   - ../tasks/manipulation.md
   - ../methods/vla.md
   - ../overview/embodied-station-2026-11-06-20-papers-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-140.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-140.md
   - ../../sources/papers/astra_on_robomme_arxiv_2611_06184.md
   - ../../sources/repos/astra_on_robomme.md
   - ../../sources/sites/astra-on-robomme.md
@@ -90,6 +93,20 @@ sequenceDiagram
 2. 核心机制：小模型检查子任务进度，必要时才请 Astra 看历史、派发下一步。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+评测时同时报告每任务成功次数与规划、验证调用，不能拿总 token 或动作块当成调用次数。
+
+## 局限与风险
+
+§4 只评估完整系统，不能据此隔离历史、规划器和监控器的因果贡献。StopCube 与 InsertPeg 各 9/50。
+
+### 原文核对：证据与适用边界
+
+§3 Table 1 的三层 Astra 整体成功率是 79.13%，对比使用真值子目标的 GroundSG+Oracle 为 84.08%；每回合平均调用 Astra 3.63 次。
+
+§4 只评估完整系统，不能据此隔离历史、规划器和监控器的因果贡献。StopCube 与 InsertPeg 各 9/50。
+
 ## 关联页面
 
 - [imitation-learning](../methods/imitation-learning.md)
@@ -98,6 +115,8 @@ sequenceDiagram
 - [embodied-station-2026-11-06-20-papers-technology-map](../overview/embodied-station-2026-11-06-20-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-140.md)
 
 - [astra_on_robomme_arxiv_2611_06184.md](../../sources/papers/astra_on_robomme_arxiv_2611_06184.md)
 - [wechat_embodied_station_20_papers_curobov2_fast_halo_humanwam_2026-11-06.md](../../sources/blogs/wechat_embodied_station_20_papers_curobov2_fast_halo_humanwam_2026-11-06.md)

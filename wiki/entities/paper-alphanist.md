@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, manipulation, assembly, reinforcement-learning, sparse-reward, isaac-lab, franka, nvidia, uw]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2610.13354"
 project_id: alphanist
 project: https://alpha-nist.github.io/
@@ -14,10 +14,12 @@ related:
   - ../entities/nvidia-isaac-lab-ur10e-industrial-assembly-sim2real.md
   - ../concepts/sim2real.md
 sources:
+  - ../../sources/papers/last500-20261212-0111-paper-alphanist.md
   - ../../sources/blogs/wechat_embodied_station_34_papers_spatial_grounding_2026-10-12.md
   - ../../sources/papers/alphanist_arxiv_2610_13354.md
   - ../../sources/sites/alphanist-project.md
 summary: "AlphaNIST（arXiv:2610.13354，NVIDIA/UW）：仅二元成功奖励，Isaac Lab 中单一 Franka 策略（64K 环境、410 GPU 小时）训练成功率 98.2% 覆盖 NIST 20 类装配，10 对连续装配 84%；纯仿真，代码待发布。"
+original: ../../sources/papers/last500-20261212-0111-paper-alphanist.md
 ---
 
 # AlphaNIST：只用二元奖励学会 NIST 装配
@@ -126,6 +128,8 @@ flowchart LR
 - [机器人操作](../tasks/manipulation.md)：对照抓取与物体操作任务。
 
 ## 参考来源
+
+- [一手原文核对](../../sources/papers/last500-20261212-0111-paper-alphanist.md)：训练中一套策略覆盖 ATB1 的 20 项任务取得 98.2%；图 5 的异质混合任务对照固定每次训练预算，用于分析样本规模，不等同于同一个真机评测。
 
 - [34 篇论文盘点（具身智能小站，2026-10-12）](../../sources/blogs/wechat_embodied_station_34_papers_spatial_grounding_2026-10-12.md)
 - [alphanist_arxiv_2610_13354.md](../../sources/papers/alphanist_arxiv_2610_13354.md) — 论文摘录

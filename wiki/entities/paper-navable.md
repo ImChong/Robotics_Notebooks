@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, dataset, perception, segmentation, accessibility, assistive-robotics, synthetic-data, isaac-sim, sam3d, go2]
 status: complete
-updated: 2026-10-17
+updated: 2026-12-12
 topic: perception
 project_id: navable
 arxiv: "2610.19330"
@@ -14,8 +14,10 @@ related:
   - ../entities/isaac-sim.md
   - ../concepts/sim2real.md
 sources:
+  - ../../sources/papers/health-next500-428-navable.md
   - ../../sources/papers/navable_arxiv_2610_19330.md
   - ../../sources/sites/navable-project.md
+original: ../../sources/papers/health-next500-428-navable.md
 ---
 
 # NavAble：盲人导航的无障碍关键物体数据集与合成管线
@@ -23,6 +25,10 @@ sources:
 **NavAble 把电梯按钮、门按钮、行人信号、扶手等稀有但安全攸关的物体做成 11 类分割数据集，并用「网页爬取 + VLM 过滤 + SAM 3D 资产 + Isaac Sim 重放」的管线补足类别和视角覆盖。**
 
 论文 *NavAble: A Large-Scale Dataset and Synthetic Data Generation Pipeline for Blind Navigation*（[arXiv:2610.19330](https://arxiv.org/abs/2610.19330)，[数据集](https://huggingface.co/datasets/NavAble/NeurIPS_2026_BLV)）。
+
+## 一句话定义
+
+表 2 的真实测试为 363 图、10 可评估类，闸机类留出；框 AP 和预测点落入掩码与表 1 的分割 mIoU 不是同一指标。
 
 ## 英文缩写速查
 
@@ -122,6 +128,12 @@ flowchart TB
 - 开源：数据集已公开；管线文件与数据卡细节未核实。
 - 未核实：HF 数据卡对许可证以外的使用限制。
 
+## 一手资料复核
+
+表 2 的真实测试为 363 图、10 可评估类，闸机类留出；框 AP 和预测点落入掩码与表 1 的分割 mIoU 不是同一指标。
+
+这是感知数据与定量基准，不是对盲人独立导航系统的可用性或安全验证。
+
 ## 关联页面
 
 - [图像分割分类](../concepts/image-segmentation-taxonomy.md) — 语义 / 实例分割背景
@@ -133,6 +145,8 @@ flowchart TB
 - [Robot Visual Perception · 机器人视觉感知流程](../methods/robot-visual-perception.md)：NavAble 针对电梯按钮、扶手等 11 类无障碍关键物体训练语义分割模型，并在辅助设备与 Go2 第一视角上评测视觉感知。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-428-navable.md)
 
 - [navable_arxiv_2610_19330.md](../../sources/papers/navable_arxiv_2610_19330.md) — 论文摘录与开源核查
 - [navable-project.md](../../sources/sites/navable-project.md) — HF 数据集页归档

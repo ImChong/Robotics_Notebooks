@@ -6,7 +6,7 @@ tags:
   - humanoid
   - locomotion
 status: complete
-updated: 2026-10-29
+updated: 2026-12-12
 arxiv: "2610.32439"
 code: https://github.com/ChangYuandao/R2E
 related:
@@ -14,7 +14,9 @@ related:
   - ../methods/reinforcement-learning.md
   - ../concepts/sim2real.md
   - ../overview/embodied-station-2026-10-29-58-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-507.md
 sources:
+  - ../../sources/papers/last500-20261212-507.md
   - ../../sources/papers/r2e_arxiv_2610_32439.md
   - ../../sources/repos/r2e.md
   - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
@@ -74,7 +76,7 @@ sequenceDiagram
 ## 实验与评测
 
 - 公众号未给具体数字，本页不引用。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -97,6 +99,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-507.md)
+
 - [r2e_arxiv_2610_32439.md](../../sources/papers/r2e_arxiv_2610_32439.md)
 - [wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md](../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md)
 - [arXiv:2610.32439](https://arxiv.org/abs/2610.32439)
@@ -105,3 +109,19 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.32439)
 - [https://github.com/ChangYuandao/R2E](https://github.com/ChangYuandao/R2E)
+
+
+## 原文边界核对
+
+表 2 用固定 5:5:6 调度作对照，FrankaCabinet 指标从 0.8157±0.0206 至 1.0000±0.0000。
+
+内置任务成功率与 Ant 奖励、手部任务评分不同，不可直接加总或推广到未测模型。
+
+## 工程实践
+
+内置任务成功率与 Ant 奖励、手部任务评分不同，不可直接加总或推广到未测模型。
+
+
+## 局限与风险
+
+内置任务成功率与 Ant 奖励、手部任务评分不同，不可直接加总或推广到未测模型。

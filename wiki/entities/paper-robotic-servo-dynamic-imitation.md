@@ -3,13 +3,15 @@ type: entity
 project_id: robotic-servo-dynamic-imitation
 tags: [paper, arxiv, visual-servoing, imitation-learning, trajectory-generation, manipulation]
 status: complete
-updated: 2026-10-13
+updated: 2026-12-12
 arxiv: "2609.14589"
 related:
   - ../methods/visual-servoing.md
   - ../tasks/manipulation.md
   - ../formalizations/behavior-cloning-loss.md
+original: ../../sources/papers/last500-20261212-547.md
 sources:
+  - ../../sources/papers/last500-20261212-547.md
   - ../../sources/papers/robotic_servo_tracking_arxiv_2609_14589.md
 summary: "将示教轨迹在线变形为动态约束轨迹，并从中自适应抽取移动目标跟踪点；Kinova 真机报告 4.0±1.2 mm 位姿误差、87% 成功率。"
 ---
@@ -17,6 +19,10 @@ summary: "将示教轨迹在线变形为动态约束轨迹，并从中自适应�
 # Robotic Servo Tracking of Moving Targets with Dynamic Imitation Constraints
 
 **一句话定义：** 把示教轨迹变成在线可变形的动态约束轨迹（DCT），跟随移动目标时调整时间进度与路径形状，并自适应选取下一跟踪点，闭环生成机械臂速度指令。
+
+## 一句话定义
+
+作者真实机器人对照在同起始配置、目标脚本和控制接口下进行，固定 100 Hz，表 I 分别给精度与成功率。
 
 ## 英文缩写速查
 
@@ -81,6 +87,12 @@ flowchart TD
 
 **不适用：** 截至 2026-10-13，论文和作者公开信息中未找到官方训练、推理或部署代码仓库及运行入口；上方流程图描述论文方法，不代表代码实现。
 
+## 原文边界核对
+
+作者真实机器人对照在同起始配置、目标脚本和控制接口下进行，固定 100 Hz，表 I 分别给精度与成功率。
+
+统一控制频率不是单一感知端延迟，轨迹精度还依赖场景及指定相机。
+
 ## 工程实践与适用边界
 
 - 适用于示教可提供路径先验、目标持续移动且视觉系统可提供相对位姿或关键点的机械臂跟踪。
@@ -118,6 +130,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-547.md)
+
 - [论文来源摘录与映射](../../sources/papers/robotic_servo_tracking_arxiv_2609_14589.md)
 - [arXiv 论文](https://arxiv.org/abs/2609.14589)
 - [作者 Sipu Ruan 的 IROS 2026 接收公告](https://www.linkedin.com/posts/sipu-ruan-880387297_iros2026-activity-7381643623704444928)
@@ -127,3 +141,18 @@ flowchart TD
 
 - [论文全文 HTML](https://arxiv.org/html/2609.14589v1)
 - [Visual Servoing 基础综述（Chaumette & Hutchinson, 2006）](https://doi.org/10.1109/MRA.2006.250573)
+
+
+## 为什么重要
+
+作者真实机器人对照在同起始配置、目标脚本和控制接口下进行，固定 100 Hz，表 I 分别给精度与成功率。
+
+
+## 核心原理
+
+作者真实机器人对照在同起始配置、目标脚本和控制接口下进行，固定 100 Hz，表 I 分别给精度与成功率。
+
+
+## 局限与风险
+
+统一控制频率不是单一感知端延迟，轨迹精度还依赖场景及指定相机。

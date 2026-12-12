@@ -1,13 +1,16 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original:
+  - ../../sources/repos/rank500-20261212-588.md
 sources:
+  - ../../sources/repos/rank500-20261212-588.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/xgmr.md
 summary: "北京人形机器人创新中心 开源项目 xGMR（动作重定向）：动作重定向：人体/MoCap 动作映射为目标本体训练参考…"
@@ -38,6 +41,8 @@ institutions:
 
 ## 核心原理
 
+固定版说明区分 BVH、SMPL-X/SMPL-H 输入及保存后重放，重定向和 MuJoCo 可视化是两阶段。
+
 | 字段 | 内容 |
 |------|------|
 | 机构 | 北京人形机器人创新中心 |
@@ -51,6 +56,8 @@ institutions:
 3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
 
 ## 局限与风险
+
+README 的 CPU FPS 是指定平台的变换处理速率，不是真机动作跟踪的稳定频率。
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
 - **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
@@ -98,6 +105,8 @@ sequenceDiagram
 - [GMR 动作重定向](../methods/motion-retargeting-gmr.md)：对照跨本体的运动映射。
 
 ## 参考来源
+
+- [固定版本原文核对](../../sources/repos/rank500-20261212-588.md)
 
 - [xGMR 源码归档](../../sources/repos/xgmr.md)（<https://github.com/Open-X-Humanoid/xGMR>）
 

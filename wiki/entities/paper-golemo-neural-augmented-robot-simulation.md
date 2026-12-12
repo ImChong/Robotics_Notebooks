@@ -17,6 +17,8 @@ sources:
   - ../../sources/papers/freedof_sim2real_44_catalog.md
   - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
 summary: "保留解析物理模型，用 RNN 学习残差修正不可建模的历史相关误差（回差、延迟等）。"
+original:
+  - ../../sources/papers/last500-20261212-rank-324.md
 ---
 
 # Sim-to-real transfer with neural-augmented robot simulation
@@ -34,6 +36,14 @@ summary: "保留解析物理模型，用 RNN 学习残差修正不可建模的�
 | RNN | Recurrent Neural Network | 循环神经网络 |
 | Sim2Real | Simulation to Real | 仿真到真机 |
 | CoRL | Conference on Robot Learning | 机器人学习会议 |
+
+## 工程实践
+
+仅在所用设备、状态和动力学范围内验证；学习残差不自动保证未采样任务的模型正确。
+
+## 局限与风险
+
+仅在所用设备、状态和动力学范围内验证；学习残差不自动保证未采样任务的模型正确。
 
 ## 为什么重要
 
@@ -105,3 +115,12 @@ flowchart LR
 ## 推荐继续阅读
 
 - [44 篇 Sim2Real 技术地图](../overview/freedof-sim2real-44-papers-technology-map.md)
+
+
+## 一手证据核对：CoRL 原版正文、§方法及表 1
+
+神经增强模拟器学习实机相对模拟过渡的残差；表 1 用 ErgoShield 轨迹差，与下游策略的任务完成是不同口径。
+
+仅在所用设备、状态和动力学范围内验证；学习残差不自动保证未采样任务的模型正确。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-324.md)。

@@ -7,7 +7,7 @@ tags:
   - manipulation
   - residual-policy
 status: complete
-updated: 2026-09-21
+updated: 2026-12-12
 arxiv: "2609.21788"
 related:
   - ../overview/contact-rich-sim-10-papers-technology-map.md
@@ -15,10 +15,12 @@ related:
   - ../tasks/manipulation.md
   - ../methods/vla.md
 sources:
+  - ../../sources/papers/health-next500-474-parts.md
   - ../../sources/papers/parts_arxiv_2609_21788.md
   - ../../sources/sites/parts.md
   - ../../sources/blogs/wechat_embodied_station_contact_rich_sim_10_papers_2026-09-21.md
 summary: "PARTS（arXiv:2609.21788）：冻结预训练策略，仅在抓取/插入等瓶颈子任务学 residual correction；YAM 32%→61%，Franka 50%→95%。"
+original: ../../sources/papers/health-next500-474-parts.md
 ---
 
 # PARTS（arXiv:2609.21788）
@@ -106,6 +108,20 @@ flowchart TD
 3. 若做工程选型，先对齐传感器栈、仿真器与任务是否匹配文内设定。
 4. 关注项目页/arXiv 版本更新与代码发布。
 
+## 工程实践
+
+分别统计局部残差策略的使用条件、交接状态与全任务完成。
+
+## 局限与风险
+
+真实 YAM/FR3 用的是已挑选的瓶颈及约束，不能读作无需任务分解和人工判断的普适自改进。
+
+## 一手资料复核
+
+图 2 由人定义子任务契约、识别瓶颈，编码智能体实现选择与接口；图 4 在匹配机器人预算下与 RL 微调做对照。
+
+真实 YAM/FR3 用的是已挑选的瓶颈及约束，不能读作无需任务分解和人工判断的普适自改进。
+
 ## 关联页面
 
 - [contact-rich-sim-10-papers-technology-map](../overview/contact-rich-sim-10-papers-technology-map.md)
@@ -114,6 +130,8 @@ flowchart TD
 - [vla](../methods/vla.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-474-parts.md)
 
 - [parts_arxiv_2609_21788.md](../../sources/papers/parts_arxiv_2609_21788.md)
 - [wechat_embodied_station_contact_rich_sim_10_papers_2026-09-21.md](../../sources/blogs/wechat_embodied_station_contact_rich_sim_10_papers_2026-09-21.md)

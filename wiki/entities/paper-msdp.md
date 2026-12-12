@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, contact-rich, representation-learning, rl, tactile, tu-darmstadt, iros-2026]
 status: complete
-updated: 2026-10-03
+updated: 2026-12-12
 arxiv: "2511.14427"
 related:
   - ../methods/reinforcement-learning.md
@@ -10,9 +10,11 @@ related:
   - ../tasks/manipulation.md
   - ../overview/iros-2026-awards-9-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-422-msdp.md
   - ../../sources/papers/msdp_arxiv_2511_14427.md
   - ../../sources/blogs/wechat_iros_2026_awards_9_papers_2026-10-02.md
 summary: "MSDP（arXiv:2511.14427，IROS 2026 IARL WS 最佳学生论文）：视觉+力+本体 masked 预训练，冻结表示 + 非对称 Actor–Critic；真机接触任务 ~6000 步在线 RL；代码待发布。"
+original: ../../sources/papers/health-next500-422-msdp.md
 ---
 
 # MSDP（MultiSensory Dynamic Pretraining）
@@ -94,6 +96,20 @@ flowchart TD
 3. 与 **VLA 触觉路线**（如 Uni-VLaT）对照：MSDP 是 **RL 表示预训练**，不是语言条件策略。
 4. 真机 **6000 步** 量级是论文报告；换任务/机器人需重估。
 
+## 工程实践
+
+比较同一感知组合下预训练与策略学习预算，并区分传感器信息与硬件任务完成率。
+
+## 局限与风险
+
+实机插销仅 5 次训练运行；不能代表跨手型或所有接触任务。
+
+## 一手资料复核
+
+图 4 累计评测插销、推块、轻关抽屉等指定任务的预训练方案，图 6 按传感器消融，图 10 是另外的实机训练。
+
+实机插销仅 5 次训练运行；不能代表跨手型或所有接触任务。
+
 ## 关联页面
 
 - [强化学习](../methods/reinforcement-learning.md) — 区分冻结多模态表征与训练非对称 actor–critic 的阶段。
@@ -102,6 +118,8 @@ flowchart TD
 - [HumanEgo](./paper-sa-2605-24934-humanego-zero-shot-robot-learning-from-minutes-o.md)（同盘点 · 人类视频学习）
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-422-msdp.md)
 
 - [IROS 2026 九篇获奖盘点（公众号）](../../sources/blogs/wechat_iros_2026_awards_9_papers_2026-10-02.md)
 - [MSDP sources 归档](../../sources/papers/msdp_arxiv_2511_14427.md)

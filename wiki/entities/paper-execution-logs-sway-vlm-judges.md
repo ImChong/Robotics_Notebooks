@@ -21,6 +21,8 @@ sources:
   - ../../sources/repos/execution_logs_sway_vlm_judges.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 summary: "Execution Logs Sway VLM Judges（arXiv:2610.34151）：在相同机器人视频旁加入相反进展声明，检验视觉语言裁判对文字的依赖。"
+original:
+  - ../../sources/papers/last500-20261212-rank-269.md
 ---
 
 # Execution Logs Sway VLM Judges（arXiv:2610.34151）
@@ -37,6 +39,14 @@ summary: "Execution Logs Sway VLM Judges（arXiv:2610.34151）：在相同机器
 |------|----------|----------|
 | Execution Logs Sway VLM Judges | Execution Logs Sway VLM Judges of Robot Progress | 本文方法 / 基准的简称 |
 | VLM | Vision-Language Model | 视觉语言模型 |
+
+## 工程实践
+
+研究只覆盖三个通用评审模型和指定起始提示；应保留独立观测，不能把日志当作可信进度标签。
+
+## 局限与风险
+
+研究只覆盖三个通用评审模型和指定起始提示；应保留独立观测，不能把日志当作可信进度标签。
 
 ## 为什么重要
 
@@ -110,3 +120,12 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.34151)
 - [https://github.com/sunnyadn/exec-logs-robot-judges](https://github.com/sunnyadn/exec-logs-robot-judges)
+
+
+## 一手证据核对：表 1–2 与文末局限
+
+实验将同一帧间隔配不同方向的日志文本；警告提示的对比另列，不是实际机器人动作发生变化。
+
+研究只覆盖三个通用评审模型和指定起始提示；应保留独立观测，不能把日志当作可信进度标签。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-269.md)。

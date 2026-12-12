@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-12
 venue: "IEEE transactions on neural networks and learning systems"
 summary: "LongchaoDa AwesomeSim2Real 收录；分组 Action / Action Delay。 本页是清单索引，细节以原文为准。"
 related:
@@ -13,15 +13,16 @@ related:
   - ../tasks/locomotion.md
   - ../tasks/manipulation.md
 sources:
+  - ../../sources/papers/last500-20261212-0122-paper-as-009-hierarchical-decision-and-control-for-continuous.md
   - ../../sources/papers/lc_awesome_sim2real_noarxiv_009_hierarchical-decision-and-control-for-co.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
-original: ../../sources/papers/lc_awesome_sim2real_noarxiv_009_hierarchical-decision-and-control-for-co.md
+original: ../../sources/papers/last500-20261212-0122-paper-as-009-hierarchical-decision-and-control-for-continuous.md
 ---
 
 # Hierarchical decision and control for continuous multitarget problem
 
-**Hierarchical decision and control for continuous multitarget problem: Policy evaluation with action delay** 收录于 [AwesomeSim2Real](https://github.com/LongchaoDa/AwesomeSim2Real) **第 009/139** 篇，分组 **Action / Action Delay**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+**Hierarchical decision and control for continuous multitarget problem: Policy evaluation with action delay** 收录于 [AwesomeSim2Real](https://github.com/LongchaoDa/AwesomeSim2Real) **第 009/139** 篇，分组 **Action / Action Delay**。本页据作者版全文核对分层决策、时延与场景验证范围。
 
 ## 一句话定义
 
@@ -111,6 +112,8 @@ flowchart LR
 - [Reinforcement Learning (RL, 强化学习)](../methods/reinforcement-learning.md)：了解存在动作延迟条件下的分层决策控制与策略评估方法。
 
 ## 参考来源
+
+- [一手原文核对](../../sources/papers/last500-20261212-0122-paper-as-009-hierarchical-decision-and-control-for-continuous.md)：原文结论明确：IARC 2017 只采用由论文导出的计时策略，现场传感不足，未部署完整分层系统；完整方法的性能结果主要来自牧羊博弈仿真。
 
 - [`sources/papers/lc_awesome_sim2real_noarxiv_009_hierarchical-decision-and-control-for-co.md`](../../sources/papers/lc_awesome_sim2real_noarxiv_009_hierarchical-decision-and-control-for-co.md) — 本条目策展摘录
 - [`sources/papers/lc_awesome_sim2real_catalog.md`](../../sources/papers/lc_awesome_sim2real_catalog.md) — 列表总表

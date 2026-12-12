@@ -11,6 +11,8 @@ related:
 sources:
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
 summary: "从机器人当前经验中估计示范转移的可行性，并随策略能力提升动态扩大可行区域"
+original:
+  - ../../sources/papers/last500-20261212-rank-270.md
 ---
 
 # 本体不匹配条件下基于经验可行性感知的生成式对抗观察模仿
@@ -107,3 +109,12 @@ flowchart LR
 
 - [arXiv 原文](https://arxiv.org/abs/2610.01171)
 - [Locomotion任务页](../tasks/locomotion.md)
+
+
+## 一手证据核对：表 I–IV 与可行性估计
+
+表 I–II 的点质量模型用于区分可行与不可行动作的权重，表 III–IV 才是仿真与真机物体操作。
+
+示范跨本体时既有视觉差距也有运动限制；仿真修正不能证明同法无适配适用所有实体。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-270.md)。

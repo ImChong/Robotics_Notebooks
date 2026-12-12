@@ -6,7 +6,7 @@ tags:
   - world-model
   - simulation
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 arxiv: "2610.27851"
 project: https://june-page.github.io/lala-world/
 code: https://github.com/junha1125/LaLa-World
@@ -16,11 +16,13 @@ related:
   - ../concepts/simulation-evaluation-infrastructure.md
   - ../overview/embodied-station-2026-10-31-50-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-377-lala-world.md
   - ../../sources/papers/lala_world_arxiv_2610_27851.md
   - ../../sources/repos/lala_world.md
   - ../../sources/sites/lala-world.md
   - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
 summary: "LaLa-World（arXiv:2610.27851）：LaLa-World用语言统一数值动作与视觉变化，在潜空间预测未来并支持规划、策略微调；匹配实验显示效率优势，不能外推为所有控制场景的加速。"
+original: ../../sources/papers/health-next500-377-lala-world.md
 ---
 
 # LaLa-World（arXiv:2610.27851）
@@ -90,6 +92,20 @@ sequenceDiagram
 2. 核心机制：LaLa-World用语言统一数值动作与视觉变化，在潜空间预测未来并支持规划、策略微调；匹配实验显示效率优势，不能外推为所有控制场景的加速。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+复核域是否参与训练并记录目标编码、评测指标和重新规划频率；不把动作分数抄成成功率。
+
+## 局限与风险
+
+语言动作模板和视觉表征依赖训练与数据定义；表 1 的平均值不能推出任意真机闭环迁移。
+
+## 一手资料复核
+
+§4 用预测终点与目标的潜在距离进行 MPC；表 1 的 RoboCasa 是零样本，而 DROID 采用的是动作分数，不是同口径成功率。
+
+语言动作模板和视觉表征依赖训练与数据定义；表 1 的平均值不能推出任意真机闭环迁移。
+
 ## 关联页面
 
 - [Model-Based RL（基于模型的强化学习）](../methods/model-based-rl.md) — 潜空间预测可服务规划和策略微调，需分别核对动作表示、模型误差与下游控制收益。
@@ -100,6 +116,8 @@ sequenceDiagram
 - [embodied-station-2026-10-31-50-papers-technology-map](../overview/embodied-station-2026-10-31-50-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-377-lala-world.md)
 
 - [lala_world_arxiv_2610_27851.md](../../sources/papers/lala_world_arxiv_2610_27851.md)
 - [wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md](../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md)

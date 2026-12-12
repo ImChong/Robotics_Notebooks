@@ -6,7 +6,7 @@ tags:
   - manipulation
   - contact-rich
 status: complete
-updated: 2026-11-01
+updated: 2026-12-12
 arxiv: "2610.22765"
 code: https://github.com/nitin-dominic/autonomous_strawberry_pedicel_harvesting
 related:
@@ -15,10 +15,12 @@ related:
   - ../concepts/tactile-sensing.md
   - ../overview/embodied-station-2026-11-01-56-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-479-pedicel-strawberry-harvesting.md
   - ../../sources/papers/pedicel_strawberry_harvesting_arxiv_2610_22765.md
   - ../../sources/repos/pedicel_strawberry_harvesting.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
 summary: "Pedicel Strawberry Harvesting（arXiv:2610.22765）：用遥操作示范训练ACT，在边缘设备上复现接近、对齐和果梗接触动作；这是低成本农业操作的初步流程，论文尚未可靠完成果梗脱离，不能当作完整采收成果。"
+original: ../../sources/papers/health-next500-479-pedicel-strawberry-harvesting.md
 ---
 
 # Pedicel Strawberry Harvesting（arXiv:2610.22765）
@@ -88,6 +90,20 @@ sequenceDiagram
 2. 核心机制：用遥操作示范训练ACT，在边缘设备上复现接近、对齐和果梗接触动作；这是低成本农业操作的初步流程，论文尚未可靠完成果梗脱离，不能当作完整采收成果。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+复现前需要作者代码或运行日志确认同一模型版本、采样帧率与测试控制率。
+
+## 局限与风险
+
+训练损失收敛不代表果柄已可靠分离；论文存在频率和步数口径不一致，目前只能分别标明。
+
+## 一手资料复核
+
+图 2 给 130 条示范、约 25 万帧；图注称 150k 步、15 Hz，正文 §II/III 分别报 25 Hz 和 160k 步，请勿合并为已确认的唯一设置。
+
+训练损失收敛不代表果柄已可靠分离；论文存在频率和步数口径不一致，目前只能分别标明。
+
 ## 关联页面
 
 - [模仿学习](../methods/imitation-learning.md) — 延伸阅读，理解示范数据如何用于策略训练。
@@ -97,6 +113,8 @@ sequenceDiagram
 - [embodied-station-2026-11-01-56-papers-technology-map](../overview/embodied-station-2026-11-01-56-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-479-pedicel-strawberry-harvesting.md)
 
 - [pedicel_strawberry_harvesting_arxiv_2610_22765.md](../../sources/papers/pedicel_strawberry_harvesting_arxiv_2610_22765.md)
 - [wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md](../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md)

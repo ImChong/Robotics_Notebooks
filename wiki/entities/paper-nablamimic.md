@@ -6,7 +6,7 @@ tags:
   - humanoid
   - reinforcement-learning
 status: complete
-updated: 2026-11-04
+updated: 2026-12-12
 arxiv: "2610.41654"
 project: https://sailab.ai/nablamimic/
 code: https://github.com/OamIcs/NablaMimic
@@ -15,12 +15,14 @@ related:
   - ../concepts/motion-retargeting.md
   - ../overview/embodied-station-2026-11-03-49-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-426-nablamimic.md
   - ../../sources/papers/nablamimic-2610-41654.md
   - ../../sources/papers/nablamimic_arxiv_2610_41654.md
   - ../../sources/repos/nablamimic.md
   - ../../sources/repos/nablaengine.md
   - ../../sources/sites/nablamimic.md
 summary: "∇Mimic 通过逐样本动作梯度裁剪、动作目标回归和 G1 专用可微仿真训练全身动作跟踪策略。"
+original: ../../sources/papers/health-next500-426-nablamimic.md
 ---
 
 # ∇Mimic: Ultra-Efficient Humanoid Control with Differentiable Simulation / 基于可微仿真的高效人形控制
@@ -37,6 +39,10 @@ summary: "∇Mimic 通过逐样本动作梯度裁剪、动作目标回归和 G1 
 | PODS | Policy Optimization by Differentiable Simulation | 利用梯度改进动作并回归策略 |
 | SHAC | Short-Horizon Actor-Critic | 短视界一阶 actor-critic 基线 |
 | PD | Proportional-Derivative | 关节位置执行器 |
+
+## 为什么重要
+
+分开报告仿真计算吞吐、学习用时和实体控制延迟；不要把批量吞吐折成真实关节周期。
 
 ## 核心信息
 
@@ -131,6 +137,20 @@ SuperMimic 的 1.2 小时数字来自其论文、使用 H100；原实现未公�
 3. 官方代码 Apache-2.0；README 指出默认配置约需 50 GB 显存，缩小批量会改变复现条件。LAFAN1 重定向数据为非商业许可。
 4. 稀疏奖励和长视界存在价值估计偏差与梯度累积之间的权衡，不能直接外推所有任务。
 
+## 工程实践
+
+分开报告仿真计算吞吐、学习用时和实体控制延迟；不要把批量吞吐折成真实关节周期。
+
+## 局限与风险
+
+§8 当前 NablaEngine 仅支持平地 Unitree G1，不是通用任意接触或机型的可微仿真。
+
+## 一手资料复核
+
+表 2 的 LAFAN1 消融在单 RTX PRO 6000 匹配约 1.6 小时，每配置三个种子；表 3 的 4096 个 G1 仿真世界每步耗时为另一项测量。
+
+§8 当前 NablaEngine 仅支持平地 Unitree G1，不是通用任意接触或机型的可微仿真。
+
 ## 关联页面
 
 - [运动控制](../tasks/locomotion.md)
@@ -138,6 +158,8 @@ SuperMimic 的 1.2 小时数字来自其论文、使用 H100；原实现未公�
 - [相关论文地图](../overview/embodied-station-2026-11-03-49-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-426-nablamimic.md)
 
 - [论文归档](../../sources/papers/nablamimic-2610-41654.md)
 - [训练代码归档](../../sources/repos/nablamimic.md)

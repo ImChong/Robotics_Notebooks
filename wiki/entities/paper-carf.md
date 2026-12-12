@@ -7,14 +7,17 @@ tags:
   - manipulation
   - failure-data
 status: complete
-updated: 2026-09-21
+updated: 2026-12-12
 arxiv: "2609.21982"
 related:
   - ../overview/contact-rich-sim-10-papers-technology-map.md
   - ../concepts/sim2real.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-176.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-176.md
   - ../../sources/papers/carf_arxiv_2609_21982.md
   - ../../sources/sites/carf.md
   - ../../sources/blogs/wechat_embodied_station_contact_rich_sim_10_papers_2026-09-21.md
@@ -104,6 +107,20 @@ flowchart TD
 3. 若做工程选型，先对齐传感器栈、仿真器与任务是否匹配文内设定。
 4. 关注项目页/arXiv 版本更新与代码发布。
 
+## 工程实践
+
+保留失败标注来源与轨迹内状态，对照不同权重时固定成功示范和评测预算。
+
+## 局限与风险
+
+标注失败不能证明其中每个动作错误；结果只覆盖受测任务和收集方式。
+
+### 原文核对：证据与适用边界
+
+§III 区分失败轨迹内关键误动作与其他过渡，利用过渡重要度决定对比信号，不把整段失败示范一律推远。
+
+标注失败不能证明其中每个动作错误；结果只覆盖受测任务和收集方式。
+
 ## 关联页面
 
 - [contact-rich-sim-10-papers-technology-map](../overview/contact-rich-sim-10-papers-technology-map.md)
@@ -112,6 +129,8 @@ flowchart TD
 - [vla](../methods/vla.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-176.md)
 
 - [carf_arxiv_2609_21982.md](../../sources/papers/carf_arxiv_2609_21982.md)
 - [wechat_embodied_station_contact_rich_sim_10_papers_2026-09-21.md](../../sources/blogs/wechat_embodied_station_contact_rich_sim_10_papers_2026-09-21.md)

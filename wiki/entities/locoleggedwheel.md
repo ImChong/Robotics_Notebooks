@@ -10,7 +10,7 @@ tags:
   - sim2real
   - go2w
 status: complete
-updated: 2026-11-01
+updated: 2026-12-12
 code: https://github.com/zhaozijie2022/LocoLeggedWheel
 related:
   - ../entities/isaac-lab.md
@@ -19,9 +19,11 @@ related:
   - ../tasks/locomotion.md
   - ../overview/quadruped-open-source-projects-technology-map.md
 sources:
+  - ../../sources/repos/last500-20261212-0066-locoleggedwheel.md
   - ../../sources/repos/locoleggedwheel.md
   - ../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md
 summary: "LocoLeggedWheel（LocoWheeledLegged）是基于 NVIDIA Isaac Lab 的轮足机器人 RL 运动控制项目，重点优化奖励函数与训练稳定性，并提供宇树 Go2W 的 sim2real 部署接口与配置。"
+original: ../../sources/repos/last500-20261212-0066-locoleggedwheel.md
 ---
 
 # LocoLeggedWheel
@@ -134,6 +136,18 @@ sequenceDiagram
 
 图依据：LocoLeggedWheel@015b823，实际读过 README.md、deploy_real/deploy_real.py、deploy_real/configs/go2w.yaml（检索关键字段）；未运行代码。
 
+## 核心机制
+
+维护者文档提醒 Isaac/MuJoCo 与真机的关节次序需要转换；同名配置不能直接代替动作索引映射。
+
+## 工程实践：复核边界
+
+文档安装节的 Isaac Sim 标注与命令版本不完全一致，跑实验前应重新固定版本；没有运行或部署。
+
+## 局限与风险
+
+文档安装节的 Isaac Sim 标注与命令版本不完全一致，跑实验前应重新固定版本；没有运行或部署。
+
 ## 关联页面
 
 - [isaac-lab](../entities/isaac-lab.md)
@@ -144,7 +158,13 @@ sequenceDiagram
 
 ## 参考来源
 
+- [一手原文核对](../../sources/repos/last500-20261212-0066-locoleggedwheel.md)：维护者文档提醒 Isaac/MuJoCo 与真机的关节次序需要转换；同名配置不能直接代替动作索引映射。
+
 - [locoleggedwheel.md](../../sources/repos/locoleggedwheel.md)
 - [wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md](../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md)
 - [原文（微信公众号）](https://mp.weixin.qq.com/s/pRGoPm41qYCNyHPWR6Dl6A)
 - 源码核对（2026-11-02）：LocoLeggedWheel@015b823，读过 README.md、locowheeledlegged/scripts/train.py、locowheeledlegged/scripts/play.py、locowheeledlegged/config/go2w/__init__.py、locowheeledlegged/config/go2w/locomotion_env_cfg.py、locowheeledlegged/config/go2w/agents/rsl_rl_ppo_cfg.py、loco_rl/runners/on_policy_runner.py、loco_rl/algorithms/ppo.py、deploy_real/deploy_real.py、deploy_real/configs/go2w.yaml；时序图依据以上文件，未运行代码。
+
+## 推荐继续阅读
+
+- [来源原文](https://github.com/zhaozijie2022/LocoWheeledLegged/blob/015b8230b1a21331ab6d2b054a2ef8f1e435db84/README.md)

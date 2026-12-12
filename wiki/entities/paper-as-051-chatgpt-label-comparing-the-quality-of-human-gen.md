@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-12
 venue: "IEEE Access"
 summary: "LongchaoDa AwesomeSim2Real 收录；分组 Observation / Foundation Models。 本页是清单索引，细节以原文为准。"
 related:
@@ -12,11 +12,13 @@ related:
   - ../methods/reinforcement-learning.md
   - ../tasks/locomotion.md
   - ../tasks/manipulation.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-129.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-129.md
   - ../../sources/papers/lc_awesome_sim2real_noarxiv_051_chatgpt-label-comparing-the-quality-of-h.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
-original: ../../sources/papers/lc_awesome_sim2real_noarxiv_051_chatgpt-label-comparing-the-quality-of-h.md
 ---
 
 # ChatGPT Label
@@ -103,6 +105,12 @@ flowchart LR
 1. 不要把 Awesome 条目的分组标签当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
 
+### 原文核对：证据与适用边界
+
+实验结果按土耳其语、印尼语、米南加保语及不同 NLP 任务分开；Table 2 把人工、众包、ChatGPT 与其他模型方案的精确率分别列出。
+
+不能把某类情感分析表现推广到复杂语用任务，也不是机器人操作与实时部署的实验证据。
+
 ## 关联页面
 
 - 列表实体：[AwesomeSim2Real](../entities/awesome-sim2real.md)
@@ -111,6 +119,8 @@ flowchart LR
 - [Auto-labeling Pipelines (自动化标注流水线)](../methods/auto-labeling-pipelines.md)：对照利用大语言模型或基础模型自动生成并评估数据标注质量的流水线。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-129.md)
 
 - [`sources/papers/lc_awesome_sim2real_noarxiv_051_chatgpt-label-comparing-the-quality-of-h.md`](../../sources/papers/lc_awesome_sim2real_noarxiv_051_chatgpt-label-comparing-the-quality-of-h.md) — 本条目策展摘录
 - [`sources/papers/lc_awesome_sim2real_catalog.md`](../../sources/papers/lc_awesome_sim2real_catalog.md) — 列表总表

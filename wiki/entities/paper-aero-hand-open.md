@@ -10,7 +10,7 @@ tags:
   - mujoco
   - humanoid-paper-notebooks
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 arxiv: "2608.28578"
 code: https://github.com/TetherIA/aero-hand-open
 related:
@@ -23,11 +23,13 @@ related:
   - ../../sources/papers/humanoid_pnb_aero-hand-open.md
   - ../../sources/papers/aero_hand_open_arxiv_2608_28578.md
 sources:
+  - ../../sources/papers/last500-20261212-0098-paper-aero-hand-open.md
   - ../../sources/papers/aero_hand_open_arxiv_2608_28578.md
   - ../../sources/sites/aero-hand-open.md
   - ../../sources/repos/aero-hand-open.md
   - ../../sources/papers/humanoid_pnb_aero-hand-open.md
 summary: "Aero Hand Open（arXiv:2608.28578，TetherIA/Chestnut）：$314 腱驱 7×16 手；MuJoCo 缆绳级模型 + 辨识作动映射 + mujoco_playground RL，in-hand 立方体旋转零样本 sim2real；CAD/SDK/ROS2 全开源。"
+original: ../../sources/papers/last500-20261212-0098-paper-aero-hand-open.md
 ---
 
 # Aero Hand Open：仿真就绪的腱驱灵巧手
@@ -143,7 +145,11 @@ sequenceDiagram
 - **开源边界分清：** 可买成品做商业集成；**自产克隆** 需商业许可。
 - **与 Paper Notebooks 占位页关系：** 已由 PROGRESS 占位升格为完整实体；深读细节见姊妹仓库笔记计划路径。
 
-## 与其他页面的关系
+## 局限与风险
+
+不同传动通道单位分别为 mm 与 mrad，不能直接合并趋势；没有操作设备。
+
+## 关联页面与其他工作的关系
 
 - [In-hand Reorientation (手内重定向)](../methods/in-hand-reorientation.md) — 立方体手内旋转需保留缆绳耦合、作动映射与编码器观测条件，不能套用独立关节模型。
 
@@ -152,6 +158,8 @@ sequenceDiagram
 - [Manipulation](../tasks/manipulation.md) — 灵巧操作任务语境
 
 ## 参考来源
+
+- [一手原文核对](../../sources/papers/last500-20261212-0098-paper-aero-hand-open.md)：表 2 以同一控制信号验证仿真和硬件传动，拇指 CMC 屈肌缆速上升时间为仿真 40 ms、硬件 80 ms；按中位数和匹配台阶计算，不等同于端到端延迟。
 
 - [aero_hand_open_arxiv_2608_28578.md](../../sources/papers/aero_hand_open_arxiv_2608_28578.md)
 - [aero-hand-open 项目页](../../sources/sites/aero-hand-open.md)

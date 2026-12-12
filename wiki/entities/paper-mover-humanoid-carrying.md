@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, loco-manipulation, imitation-learning, reinforcement-learning, motion-retargeting, sim2real, x-humanoid]
 status: complete
-updated: 2026-10-24
+updated: 2026-12-12
 project_id: mover-humanoid-carrying
 arxiv: "2610.14561"
 related:
@@ -11,8 +11,10 @@ related:
   - ./paper-whole-body-dexterity.md
   - ./x-humanoid.md
 sources:
+  - ../../sources/papers/health-next500-419-mover-humanoid-carrying.md
   - ../../sources/papers/from_video_to_vision_arxiv_2610_14561.md
 summary: "MOVER 把人类搬运视频重定向为对象与接触增强的人形参考动作，经教师–助教–学生式 PPO/DAgger-PPO 和 QuatNet，迁移到天工 3.0 机载 RGB-D 的无动捕搬运；真机样本仍小，视觉模式三位置成功率为 7/10、5/10、5/10。"
+original: ../../sources/papers/health-next500-419-mover-humanoid-carrying.md
 ---
 
 # MOVER：从人类搬运视频学习可泛化的人形搬运
@@ -124,6 +126,12 @@ GENMO 从 RGB 视频估计世界坐标人体运动，GMR 再将其映射到 29 �
 - **真机结果样本少：** 每个视觉放置点 10 次实验，且视觉策略成功率低于动捕观测设置。
 - **无法直接复现：** 未找到论文明确提供的 MOVER 项目页或实现代码，Isaac Lab、GENMO、GMR 的存在不等于训练配方已公开。
 
+## 一手资料复核
+
+图 2 将全观测教师、训练代价调整和视觉学生分开；图 4 展示阶段一与二的抓取差异，表 I–II 再区分实际搬运与视觉条件。
+
+§V 明示训练量有限；成功举例不代表任意物体质量、表面和未见场景都能搬运。
+
 ## 关联页面
 
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，理解策略训练的优化目标。
@@ -134,6 +142,8 @@ GENMO 从 RGB 视频估计世界坐标人体运动，GMR 再将其映射到 29 �
 - [X-Humanoid](./x-humanoid.md) — 北京人形机器人创新中心与天工平台资料入口
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-419-mover-humanoid-carrying.md)
 
 - [论文来源归档](../../sources/papers/from_video_to_vision_arxiv_2610_14561.md)
 - [arXiv:2610.14561](https://arxiv.org/abs/2610.14561) — 论文摘要与版本入口

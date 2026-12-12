@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, imitation-learning, manipulation, policy-steering, sjtu, shanghai-innovation-institute, noematrix]
 status: complete
-updated: 2026-10-15
+updated: 2026-12-12
 project_id: roboprompt
 arxiv: "2610.10534"
 summary: "RoboPrompt 用 0.77B Evo-1 将点、轨迹和方向提示转换为动作草案，再以扩散或流匹配策略细化；经 TOT 筛选的 rollout 用于 DAgger 改进基础策略。"
@@ -12,7 +12,9 @@ related:
   - ../methods/diffusion-policy.md
   - ../methods/action-chunking.md
   - ../tasks/manipulation.md
+original: ../../sources/papers/last500-20261212-543.md
 sources:
+  - ../../sources/papers/last500-20261212-543.md
   - ../../sources/papers/roboprompt_arxiv_2610_10534.md
   - ../../sources/sites/roboprompt-project.md
   - ../../sources/repos/roboprompt.md
@@ -104,6 +106,12 @@ sequenceDiagram
 | 语言指令 steering | 自然语言 | 视实现而定 | 语言难以精确表达空间位置；RoboPrompt 的点和轨迹提供更细的空间约束 |
 | [ViTaL](./paper-sa-2606-14981-inference-time-policy-steering-via-vision-and-to.md) | 稠密视触觉引导（非人工） | 否；推理时双层优化 | 引导信号来自传感器而非操作者；RoboPrompt 解决人工意图注入并接 DAgger 闭环 |
 
+## 原文边界核对
+
+迭代实验同时给训练改善和稀疏干预次数，其他结果分别在 DP、π0.5、FastWAM 之上验证。
+
+人工帮助与自主性能需分开报告；干预较少不是零人工或全部错误都可修复。
+
 ## 工程实践与局限
 
 - **开放代码与数据入口：** 官方仓库 README 提供 Evo-1 训练、提示标注、离线交互评测、策略服务和硬件配置；数据集页包含示例数据与检查点下载说明。
@@ -139,7 +147,19 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-543.md)
+
 - [RoboPrompt 论文来源归档](../../sources/papers/roboprompt_arxiv_2610_10534.md)
 - [RoboPrompt 项目页归档](../../sources/sites/roboprompt-project.md)
 - [RoboPrompt 官方仓库归档](../../sources/repos/roboprompt.md)
 - [arXiv HTML 全文](https://arxiv.org/html/2610.10534)
+
+
+## 核心原理
+
+迭代实验同时给训练改善和稀疏干预次数，其他结果分别在 DP、π0.5、FastWAM 之上验证。
+
+
+## 局限与风险
+
+人工帮助与自主性能需分开报告；干预较少不是零人工或全部错误都可修复。

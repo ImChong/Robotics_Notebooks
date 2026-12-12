@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, teleoperation, whole-body-control, motion-tracking, moe, codebook, teacher-student, unitree-g1, hkust, zju, tencent, hunan]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2610.07891"
 project_id: atomic-motion-primitives-teleoperation
 related:
@@ -14,7 +14,10 @@ related:
   - ./nvidia-sonic.md
   - ../methods/teacher-student-dagger-training.md
   - ../methods/motion-retargeting-gmr.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-143.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-143.md
   - ../../sources/papers/atomic_motion_primitives_teleop_arxiv_2610_07891.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
 summary: "Beyond Retargeting（arXiv:2610.07891）：HKUST/浙大/腾讯 Robotics X/湖南大学提出免重定向的人形全身遥操作——稀疏 MoE Teacher 蒸馏出 128×12 因子化码本 Student，G1 上策略前向 0.604 ms（仿真）、真机中位滞后 147.5 ms；0.30 m 关键点噪声下 SR 0.9487；未发现公开代码。"
@@ -140,6 +143,12 @@ flowchart LR
 - 并行环境数、部分超参含义原文未说明。
 - 「首个免重定向遥操作策略」为作者自述（未核实）。
 
+### 原文核对：证据与适用边界
+
+§IV Table I 在 σ=0.1 m 关键点扰动下，码本学生的跟踪完成率为 95.90%；图 1 另记录真机选定片段的 147.5 ms 光流响应中位滞后。
+
+147.5 ms 来自一段约 5 秒动作的局部光流，不是所有动作的平均值或尾延迟；未复现硬件。
+
 ## 关联页面
 
 - [人形/四足前沿周报 2026-10-05~10-09](../overview/frontier-humanoid-quadruped-2026-10-05-10-09.md)
@@ -148,6 +157,8 @@ flowchart LR
 - [Teacher-Student 蒸馏训练](../methods/teacher-student-dagger-training.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-143.md)
 
 - [atomic_motion_primitives_teleop_arxiv_2610_07891.md](../../sources/papers/atomic_motion_primitives_teleop_arxiv_2610_07891.md) — 论文来源归档
 - [人形/四足周报来源](../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md)

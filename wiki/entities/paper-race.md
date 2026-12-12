@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-11-05
+updated: 2026-12-12
 arxiv: "2611.05838"
 project: https://changyeon.site/race/
 related:
@@ -15,7 +15,9 @@ related:
   - ../methods/imitation-learning.md
   - ../overview/embodied-station-2026-11-05-43-papers-technology-map.md
   - ../overview/hub-embodied-eval-benchmark.md
+original: ../../sources/papers/last500-20261212-509.md
 sources:
+  - ../../sources/papers/last500-20261212-509.md
   - ../../sources/papers/race_arxiv_2611_05838.md
   - ../../sources/sites/race.md
   - ../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
@@ -69,7 +71,7 @@ flowchart LR
 ## 实验与评测
 
 - 公众号转述：RACE 用成功示范估计各状态可容忍的动作偏差，一旦偏得太远，就调低后续步骤的权重，据此给训练检查点排序。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -93,6 +95,8 @@ flowchart LR
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-509.md)
+
 - [race_arxiv_2611_05838.md](../../sources/papers/race_arxiv_2611_05838.md)
 - [wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md](../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md)
 - [arXiv:2611.05838](https://arxiv.org/abs/2611.05838)
@@ -102,3 +106,19 @@ flowchart LR
 - [arXiv PDF](https://arxiv.org/pdf/2611.05838)
 - [项目页](https://changyeon.site/race/)
 - [https://changyeon.site/race/data.json](https://changyeon.site/race/data.json)
+
+
+## 原文边界核对
+
+表 1 的 DexMimicGen 排名对照，所有准则每任务都给相同的十条成功参考轨迹。
+
+无 rollout 指检查点排序时不新增 rollout，不证明策略执行安全或在失配数据上仍准确。
+
+## 工程实践
+
+无 rollout 指检查点排序时不新增 rollout，不证明策略执行安全或在失配数据上仍准确。
+
+
+## 局限与风险
+
+无 rollout 指检查点排序时不新增 rollout，不证明策略执行安全或在失配数据上仍准确。

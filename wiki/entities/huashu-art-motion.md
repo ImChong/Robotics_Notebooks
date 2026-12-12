@@ -11,19 +11,25 @@ tags:
   - video
   - open-source
 status: complete
-updated: 2026-10-23
+updated: 2026-12-12
 related:
   - ./manim.md
   - ./math-to-manim.md
   - ./answer-me-with-html.md
 sources:
+  - ../../sources/repos/last500-20261212-0054-huashu-art-motion.md
   - ../../sources/repos/alchaincyf-huashu-art-motion.md
 summary: "huashu-art-motion 是面向编码代理的开源动画 Skill 与可复制代码工程，覆盖程序化艺术场景、解说动画语法、视频拆解和渲染验收；适合机器人技术讲解与项目传播，不承担仿真验证。"
+original: ../../sources/repos/last500-20261212-0054-huashu-art-motion.md
 ---
 
 # huashu-art-motion（编码代理艺术动画）
 
 **huashu-art-motion** 将面向编码代理的制作说明、艺术场景代码、解说动画语法和视频验收脚本组合成一个可安装 Skill。它主要服务于**动画制作与技术解释**，可用于机器人算法讲解、项目演示和教学视频；其输出不能作为机器人动力学或控制效果的验证证据。
+
+## 一句话定义
+
+huashu-art-motion 是把动画配方、素材和渲染入口一起管理的创作技能库。
 
 ## 英文缩写速查
 
@@ -40,6 +46,10 @@ summary: "huashu-art-motion 是面向编码代理的开源动画 Skill 与可复
 机器人研究常要解释控制状态、动作过程、系统架构或实验发现。这个项目把动画风格配方、场景代码和视频制作流程放在一起，可将抽象概念改写成可观看的技术演示，也能将既有仿真录像与代码绘制的标注或图示组合起来。它补充的是研究成果的**解释与传播层**，不进入机器人训练、仿真或控制闭环。
 
 选择工具时，可将它与 [Manim](./manim.md) 和 [Math To Manim](./math-to-manim.md) 对照：huashu-art-motion 提供多种艺术场景和解说视频制作方式；Manim 更适合用 Python 编排数学对象与精确时间线；Math To Manim 则把自然语言主题编排成数学讲解和 Manim 场景。三者的输出都需要核对技术内容，动画本身不构成正确性证明。
+
+## 为什么重要
+
+固定 README 区分 Canvas 画廊与可单独预览的 SVG 参考样式，许可中也明确将作者卡通形象、部分字体及衍生素材排除在统一 MIT 授权外。
 
 ## 工作结构
 
@@ -101,6 +111,10 @@ sequenceDiagram
 
 图依据：alchaincyf/huashu-art-motion@8a0d7d7，读过 README.md、SKILL.md、scripts/engine/render.py、scripts/engine/clip.html、scripts/engine/clip.js（头部与出口段）、scripts/engine/index.html、scripts/engine/engine.js（grep 部分）、scripts/deliver.py（头部）。
 
+## 核心机制
+
+固定 README 区分 Canvas 画廊与可单独预览的 SVG 参考样式，许可中也明确将作者卡通形象、部分字体及衍生素材排除在统一 MIT 授权外。
+
 ## 关联页面
 
 - [Manim（程序化数学动画引擎）](./manim.md) — 用代码编排数学与技术讲解动画
@@ -111,6 +125,8 @@ sequenceDiagram
 - [智能体技能封装](../methods/agent-skill-packaging.md)：了解任务指引、可复用资源与边界。
 
 ## 参考来源
+
+- [一手原文核对](../../sources/repos/last500-20261212-0054-huashu-art-motion.md)：固定 README 区分 Canvas 画廊与可单独预览的 SVG 参考样式，许可中也明确将作者卡通形象、部分字体及衍生素材排除在统一 MIT 授权外。
 
 - [项目仓库归档](../../sources/repos/alchaincyf-huashu-art-motion.md)
 - [上游 README](https://github.com/alchaincyf/huashu-art-motion#readme)

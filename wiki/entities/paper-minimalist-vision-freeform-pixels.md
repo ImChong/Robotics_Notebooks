@@ -6,15 +6,17 @@ tags:
   - computer-vision
   - computational-imaging
 status: complete
-updated: 2026-11-01
+updated: 2026-12-12
 arxiv: "2501.00142"
 related:
   - ../concepts/visual-representation-for-policy.md
   - ../overview/cv-best-papers-2023-2026-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-408-minimalist-vision-freeform-pixels.md
   - ../../sources/papers/minimalist_vision_freeform_pixels_arxiv_2501_00142.md
   - ../../sources/blogs/wechat_shenlan_cv_best_papers_2023_2026_labs.md
 summary: "Minimalist Vision（arXiv:2501.00142）：Minimalist Vision 用任意形状的自由形态像素（光电探测器 + 光学掩膜）构成极简相机，把相机硬件建模成神经网络第一层，用极少像素完成特定视觉任务。"
+original: ../../sources/papers/health-next500-408-minimalist-vision-freeform-pixels.md
 ---
 
 # Minimalist Vision（arXiv:2501.00142）
@@ -85,6 +87,20 @@ flowchart TD
 2. 核心机制：按任务训练网络得到各自由形态像素的形状；摘要称设计了监测室内空间（8 个像素）等极简相机原型（arXiv 摘要）。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+工程复核应把自由形态像素光学模型和逐件实际测量分别存档，先检查几何与辐射视角误差。
+
+## 局限与风险
+
+这是指定传感原型及任务的识别结果，不等于任意成像任务可不使用传统二维阵列。
+
+## 一手资料复核
+
+表 1 是实物原型零件；附录 C 指出实际自由形态像素与仿真传感器存在偏差，制造后用真人工采集数据重训识别网络。
+
+这是指定传感原型及任务的识别结果，不等于任意成像任务可不使用传统二维阵列。
+
 ## 关联页面
 
 - [visual-representation-for-policy](../concepts/visual-representation-for-policy.md)
@@ -93,6 +109,8 @@ flowchart TD
 - [Robot Visual Perception · 机器人视觉感知流程](../methods/robot-visual-perception.md)：该方案通过极少自由形态像素实现低功耗、特定任务的视觉感知与状态判别。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-408-minimalist-vision-freeform-pixels.md)
 
 - [minimalist_vision_freeform_pixels_arxiv_2501_00142.md](../../sources/papers/minimalist_vision_freeform_pixels_arxiv_2501_00142.md)
 - [wechat_shenlan_cv_best_papers_2023_2026_labs.md](../../sources/blogs/wechat_shenlan_cv_best_papers_2023_2026_labs.md)

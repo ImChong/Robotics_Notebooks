@@ -4,12 +4,15 @@ tags:
   - paper
   - vla
 status: complete
-updated: 2026-09-26
+updated: 2026-12-12
 arxiv: "2602.09430"
 related:
   - ../methods/vla.md
   - ../overview/vla-weekly-trends-2026-08-10-part3-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-142.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-142.md
   - ../../sources/papers/atombridge_arxiv_2602_09430.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part3.md
 summary: "AtomBridge（arXiv:2602.09430）：长程科学实验由多个原子任务串联，而在原子任务上微调的 VLA 前一任务的终止状态可能落在后一任务的有效初始状态分布之外（skill-chaining gap）；AtomBridge 是推理时外挂、VLA 权重冻结的 LLM agent 插件：Intervention Switch（冻结 CLIP）判定任务完成，ready-state 检索取下一任务的 pre-contact 状态，Planning Agent + Coding Agent 生成过渡动作代码，无需额外 VLA 微调或长程演示（依据 arXiv:2602.09430v2 摘要、§3）。…"
@@ -95,12 +98,28 @@ flowchart TD
 2. 开源结论：**待核实** — 以项目页/仓库实际链接为准。
 3. 横向对照见 [第三篇技术地图](../overview/vla-weekly-trends-2026-08-10-part3-technology-map.md)。
 
+## 工程实践
+
+只在评测层区分逐步骤统计与完整序列，明确基础策略和固定试验分母。
+
+## 局限与风险
+
+限定基准结果不证明对未测序列或现场的可靠性；本次不整理任何实验操作细节。
+
+### 原文核对：证据与适用边界
+
+§4.2 Table 1 分开统计各动作阶段与整条序列，五步组 A–D 中不适用的后三步留空，不能把中途成功计作全序列成功。
+
+限定基准结果不证明对未测序列或现场的可靠性；本次不整理任何实验操作细节。
+
 ## 关联页面
 
 - [VLA（Vision-Language-Action）](../methods/vla.md)
 - [一周 VLA 趋势技术地图（第三篇）](../overview/vla-weekly-trends-2026-08-10-part3-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-142.md)
 
 - [wechat_duomo_vla_weekly_trends_2026-08-10_part3.md](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part3.md)
 - [arXiv:2602.09430](https://arxiv.org/abs/2602.09430)

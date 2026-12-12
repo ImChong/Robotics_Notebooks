@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-model, video-prediction, diffusion, uncertainty, controlnet, bridgedata, pusht, umich, nvidia]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 topic: [world-models]
 project_id: d3wm
 arxiv: "2610.19212"
@@ -12,13 +12,18 @@ related:
   - ../concepts/diffusion-model.md
   - ../concepts/functional-taxonomy-world-models.md
   - ../concepts/world-action-models.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-214.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-214.md
   - ../../sources/papers/d3wm_arxiv_2610_19212.md
   - ../../sources/sites/d3wm-project.md
 summary: "D3WM（arXiv:2610.19212）：Transformer 预测确定性下一帧与逐像素方差图，方差图门控 ControlNet 扩散模型只在不确定区域（如遮挡揭开）采样；Real PushT 的 ADE 12.864 对 iVideoGPT 45.134；代码标注 coming soon。"
 ---
 
 # D3WM：用不确定性图把确定性漂移与随机扩散分开
+
+## 一句话定义
 
 **D3WM 让一个 Transformer 先预测"确定会发生什么"（均值帧）和"哪里不确定"（逐像素方差图），再让方差图去门控条件扩散模型：确定区域锚定在预测上，不确定区域（如被遮挡后露出的背景）才由扩散采样。**
 
@@ -131,6 +136,12 @@ flowchart TB
 - 代码与数据未发布，所有数字无法独立复现。
 - 论文 HTML 末尾约 6k 字符未读，附录细节可能遗漏（未核实）。
 
+### 原文核对：证据与适用边界
+
+Table 2 测 BridgeData V2 开环生成，Table 4 另测冻结 Octo 对生成图像的策略一致性。
+
+控制一致性是特定固定策略下的比较，不证明生成图像可安全闭环执行任意计划。
+
 ## 关联页面
 
 - [Model Predictive Control (MPC，模型预测控制)](../methods/model-predictive-control.md) — 候选动作选择要对齐初态、预测时域与成本，单帧预测误差不能直接等同任务回报。
@@ -141,6 +152,8 @@ flowchart TB
 - [World Action Models](../concepts/world-action-models.md) — 动作条件世界模型对照
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-214.md)
 
 - [d3wm_arxiv_2610_19212.md](../../sources/papers/d3wm_arxiv_2610_19212.md) — 论文摘录与开源核查
 - [d3wm-project.md](../../sources/sites/d3wm-project.md) — 项目页归档

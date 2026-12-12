@@ -9,20 +9,26 @@ tags:
   - context-database
   - agent-infrastructure
 status: complete
-updated: 2026-10-15
+updated: 2026-12-12
 related:
   - ./hermes-agent.md
   - ./agent-reach.md
   - ../concepts/agentic-coding-software-fundamentals.md
 sources:
+  - ../../sources/repos/last500-20261212-0078-openviking-context-database.md
   - ../../sources/repos/volcengine-openviking.md
   - ../../sources/sites/openviking-ai.md
 summary: "OpenViking 是火山引擎 Viking 团队开源的 AI Agent 上下文数据库：以 viking:// 虚拟文件系统统一组织知识资源、跨会话记忆和技能，通过目录浏览、分层摘要与范围检索按需提供上下文。"
+original: ../../sources/repos/last500-20261212-0078-openviking-context-database.md
 ---
 
 # OpenViking 上下文数据库
 
 OpenViking 是面向 AI Agent 的开源上下文数据库，将知识资源、用户记忆和技能统一组织为可浏览、可检索的 viking:// 虚拟文件系统。
+
+## 一句话定义
+
+OpenViking 用目录结构给智能体的记忆、知识和技能定义可搜索范围。
 
 ## 英文缩写速查
 
@@ -128,6 +134,8 @@ sequenceDiagram
 - [智能体规划与反馈执行](../methods/agent-planning-feedback.md)：了解任务分解、行动与反馈。
 
 ## 参考来源
+
+- [一手原文核对](../../sources/repos/last500-20261212-0078-openviking-context-database.md)：README 将本地自托管 AGPLv3 服务与另行启用许可的企业发行分开；目录范围可帮助限定检索，但多租户访问控制仍需单独配置。
 
 - [OpenViking 仓库源归档（本站）](../../sources/repos/volcengine-openviking.md)
 - [OpenViking 官方项目页归档（本站）](../../sources/sites/openviking-ai.md)

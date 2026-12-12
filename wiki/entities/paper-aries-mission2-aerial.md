@@ -4,15 +4,17 @@ tags:
   - paper
   - vla
 status: complete
-updated: 2026-09-26
+updated: 2026-12-12
 arxiv: "2608.12763"
 related:
   - ../methods/vla.md
   - ../overview/vla-weekly-trends-2026-08-10-part3-technology-map.md
 sources:
+  - ../../sources/papers/last500-20261212-0117-paper-aries-mission2-aerial.md
   - ../../sources/papers/aries-mission2-aerial_arxiv_2608_12763.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part3.md
 summary: "ARIES-Mission2（arXiv:2608.12763）：LLM 理解任务、VLM 定位目标转 GPS，专用路线算法重排访问顺序生成省路闭环航线，比直接 VLA 顺序更短、规划更快。…"
+original: ../../sources/papers/last500-20261212-0117-paper-aries-mission2-aerial.md
 ---
 
 # ARIES-Mission2（arXiv:2608.12763）
@@ -93,12 +95,22 @@ flowchart LR
 2. 开源结论：**待核实** — 以项目页/仓库实际链接为准。
 3. 横向对照见 [第三篇技术地图](../overview/vla-weekly-trends-2026-08-10-part3-technology-map.md)。
 
+## 工程实践：复核边界
+
+仅归档研究评测口径，不提供导航目标、现场控制设置或操作指南。
+
+## 局限与风险
+
+仅归档研究评测口径，不提供导航目标、现场控制设置或操作指南。
+
 ## 关联页面
 
 - [VLA（Vision-Language-Action）](../methods/vla.md)
 - [一周 VLA 趋势技术地图（第三篇）](../overview/vla-weekly-trends-2026-08-10-part3-technology-map.md)
 
 ## 参考来源
+
+- [一手原文核对](../../sources/papers/last500-20261212-0117-paper-aries-mission2-aerial.md)：表 II 的 30 个任务主要比较理解和次序规划的计算时延；VLM 是主要开销。计划生成速度不是飞行时安全、故障处置或现场执行性能。
 
 - [wechat_duomo_vla_weekly_trends_2026-08-10_part3.md](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part3.md)
 - [arXiv:2608.12763](https://arxiv.org/abs/2608.12763)

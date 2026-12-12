@@ -2,19 +2,24 @@
 type: entity
 tags: [paper, robotics, robot-learning]
 status: complete
-updated: 2026-10-07
+updated: 2026-12-12
 project_id: dualmanip
 project: https://lichengxi1.github.io/Dualmanip
 arxiv: "2609.31112"
 related:
   - ../overview/humanoid-motion-intelligence-day5-world-models-decision.md
   - ../methods/generative-world-models.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-239.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-239.md
   - ../../sources/blogs/humanoid_motion_intelligence_day5_world_models_decision_2026_10_06.md
 summary: "DualManip面向动态物体操作，以双路径语义推理和几何适配协调任务理解与动作。"
 ---
 
 # DualManip: Agentic Dynamic Manipulation via Dual-Path Semantic Reasoning and Geometric Adaptation
+
+## 一句话定义
 
 DualManip面向动态物体操作，以双路径语义推理和几何适配协调任务理解与动作。
 
@@ -82,6 +87,12 @@ flowchart TD
 
 相对纯视觉语言规划，显式加入几何适配；需分别评估目标理解、轨迹可达性和接触执行。 当前导读以用户提供的文章和预印本题录为索引；详细配置与结果应核对论文全文。
 
+### 原文核对：证据与适用边界
+
+Table II 的 single-change 与多变更对照分别统计；局限说明仍依赖预构建模板。
+
+模板测得的鲁棒性不能外推到无模板的新任务、遮挡和所有机械动态。
+
 ## 关联页面
 
 - [机器人操作](../tasks/manipulation.md) — 延伸阅读，对照机器人操作任务。
@@ -89,6 +100,8 @@ flowchart TD
 - [生成式世界模型](../methods/generative-world-models.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-239.md)
 
 - [Day 5 原文归档](../../sources/blogs/humanoid_motion_intelligence_day5_world_models_decision_2026_10_06.md)
 - [项目页](https://lichengxi1.github.io/Dualmanip)

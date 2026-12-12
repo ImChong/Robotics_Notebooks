@@ -1,13 +1,16 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original:
+  - ../../sources/repos/rank500-20261212-578.md
 sources:
+  - ../../sources/repos/rank500-20261212-578.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/wiki-grx-deploy.md
 summary: "傅利叶智能 开源项目 Wiki-GRx-Deploy（部署运行时）：策略部署运行时：加载训练策略、下发关节命令…"
@@ -38,6 +41,8 @@ institutions:
 
 ## 核心原理
 
+官方 README 将傅利叶 GRx 的开发部署资源归于独立仓库；现有源码时序进一步限定到 developer_radian 样例和本体配置。
+
 | 字段 | 内容 |
 |------|------|
 | 机构 | 傅利叶智能 |
@@ -51,6 +56,8 @@ institutions:
 3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
 
 ## 局限与风险
+
+开发者样例与本体配置并不能代替控制权、固定版本和逐机实测。
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
 - **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
@@ -98,6 +105,8 @@ sequenceDiagram
 图依据：FFTAI/Wiki-GRx-Deploy@4de1420，读过 `README.md`、`developer_radian/README.md`、`developer_radian/demo_walk.py`（全文）、`developer_radian/config_N1__developer.yaml`（头部）、`user/demo_walk.py` 与 `pubsub_radian/demo_walk.py`（仅 import 与头部注释）。`fourier_grx` 内部（`ControlSystem` 如何与硬件 / Zenoh 通信）未读，图中 CS 到机器人一段为按 API 命名与 yaml 中 `zenoh` / `hardware_layer` 字段的推断。`user/` 与 `pubsub_radian/` 两套接口的调用流程未画。
 
 ## 参考来源
+
+- [固定版本原文核对](../../sources/repos/rank500-20261212-578.md)
 
 - [Wiki-GRx-Deploy 源码归档](../../sources/repos/wiki-grx-deploy.md)（<https://github.com/FFTAI/Wiki-GRx-Deploy>）
 

@@ -20,6 +20,8 @@ sources:
   - ../../sources/repos/functional_specialisation_bimanual.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 summary: "Functional Specialisation Bimanual（arXiv:2610.33947）：在双循环控制器的肌骨系统中，比较共享与差异目标、固定与变化手部角色。"
+original:
+  - ../../sources/papers/last500-20261212-rank-307.md
 ---
 
 # Functional Specialisation Bimanual（arXiv:2610.33947）
@@ -35,6 +37,14 @@ summary: "Functional Specialisation Bimanual（arXiv:2610.33947）：在双循�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | Functional Specialisation Bimanual | Learning Functional Specialisation for Bimanual Robotic Control | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+应把分工偏好和动作可行性分开；仅相应双臂协议支持结果。
+
+## 局限与风险
+
+应把分工偏好和动作可行性分开；仅相应双臂协议支持结果。
 
 ## 为什么重要
 
@@ -107,3 +117,12 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.33947)
 - [https://github.com/jingwen-ava-li/code202609](https://github.com/jingwen-ava-li/code202609)
+
+
+## 一手证据核对：表 1–4 与责任分工消融
+
+表 1 固定右跟踪、左保持而表 3 跨完整的 64 个约束格；组件损伤测试不是同一任务平均。
+
+应把分工偏好和动作可行性分开；仅相应双臂协议支持结果。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-307.md)。

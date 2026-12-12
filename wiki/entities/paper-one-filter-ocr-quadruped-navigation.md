@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, quadruped, navigation, safety, reachability, lidar, tro, usc]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 venue: "IEEE TRO 2026"
 code: https://github.com/albertklin/observation-conditioned-reachability
 related:
@@ -11,10 +11,12 @@ related:
   - ../concepts/sim2real.md
   - ../methods/reinforcement-learning.md
 sources:
+  - ../../sources/papers/health-next500-450-one-filter-ocr-quadruped-navigation.md
   - ../../sources/sites/one-filter-deploy-them-all.md
   - ../../sources/repos/observation-conditioned-reachability.md
   - ../../sources/blogs/wechat_pinkrobot_one_filter_ocr_tro_2026_2026-09-15.md
 summary: "TRO 2026 OCR：离线 HJ 可达性监督 OCR-VN（LiDAR+降阶状态+扰动界），在线估计动力学误差并用 QP 最小修改 nominal twist；控制器无关安全盾，适配多种高层规划器与低层 locomotion policy。"
+original: ../../sources/papers/health-next500-450-one-filter-ocr-quadruped-navigation.md
 ---
 
 # One Filter to Deploy Them All：OCR 四足安全导航
@@ -166,6 +168,12 @@ sequenceDiagram
 - LiDAR 分布偏移会使 conformal 保证失效。
 - 计算与传感依赖：需可靠状态估计与 100 束 LiDAR 流。
 
+## 一手资料复核
+
+表 III 的模拟按 100 次试验，表 V 的 Go1 真机按 10 次；表 IV 单列安全裕度和表现之间的权衡。
+
+约化模型、扰动覆盖和场景限制仍存在；兼容不同控制器不是任意使用场景的安全认证。
+
 ## 关联页面
 
 - [Optimal Control](../concepts/optimal-control.md)、[Locomotion](../tasks/locomotion.md)
@@ -176,6 +184,8 @@ sequenceDiagram
 - [官方代码](https://github.com/albertklin/observation-conditioned-reachability)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-450-one-filter-ocr-quadruped-navigation.md)
 
 - [sources/sites/one-filter-deploy-them-all.md](../../sources/sites/one-filter-deploy-them-all.md)
 - [sources/repos/observation-conditioned-reachability.md](../../sources/repos/observation-conditioned-reachability.md)

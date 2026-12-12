@@ -1,13 +1,16 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original:
+  - ../../sources/repos/rank500-20261212-570.md
 sources:
+  - ../../sources/repos/rank500-20261212-570.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/uf-gym.md
 summary: "众为创造 开源项目 uf-gym（运动RL/技能训练）：在panda-gym基础上加入UFACTORY机器人模型和到达、抓取放置等任务，用于机械臂强化学习的快速仿真实验。…"
@@ -38,6 +41,8 @@ institutions:
 
 ## 核心原理
 
+项目在 panda-gym 上接入 UFACTORY 模型，固定 README 仅列支持 xArm6 与 xArm7 加抓手。
+
 | 字段 | 内容 |
 |------|------|
 | 机构 | 众为创造 |
@@ -51,6 +56,8 @@ institutions:
 3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
 
 ## 局限与风险
+
+训练演示属于 PyBullet 路线，不是 xArm 实机部署、力安全或其他型号适用性的说明。
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
 - **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
@@ -104,6 +111,8 @@ sequenceDiagram
 - [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md)
 
 ## 参考来源
+
+- [固定版本原文核对](../../sources/repos/rank500-20261212-570.md)
 
 - [uf-gym 源码归档](../../sources/repos/uf-gym.md)（<https://github.com/xArm-Developer/uf-gym>）
 

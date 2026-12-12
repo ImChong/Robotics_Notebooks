@@ -19,6 +19,8 @@ sources:
   - ../../sources/repos/havana.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
 summary: "HAVANA（arXiv:2610.24122）：HAVANA把语言条件潜计划与反应式局部轨迹分开，异步运行以减少重复预测；导航基准及不同形态实机展示效果，推理阶段无需生成未来视频。"
+original:
+  - ../../sources/papers/last500-20261212-rank-335.md
 ---
 
 # HAVANA（arXiv:2610.24122）
@@ -34,6 +36,14 @@ summary: "HAVANA（arXiv:2610.24122）：HAVANA把语言条件潜计划与反应
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | HAVANA | HAVANA: A Hierarchical Video-Action Model for Vision-Language Navigation | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+导航规划与机载控制有不同延迟，三本体比较只覆盖作者所用路线及模型条件。
+
+## 局限与风险
+
+导航规划与机载控制有不同延迟，三本体比较只覆盖作者所用路线及模型条件。
 
 ## 为什么重要
 
@@ -106,3 +116,12 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.24122)
 - [https://github.com/Anastasiawd/HAVANA](https://github.com/Anastasiawd/HAVANA)
+
+
+## 一手证据核对：arXiv v3 表 1、§4 与跨本体协议
+
+表 1 分列 NVIDIA Carter、Unitree Aliengo 与 H1；各机器人的有序成功、子目标完成、路径指标不能合并成一个分数。
+
+导航规划与机载控制有不同延迟，三本体比较只覆盖作者所用路线及模型条件。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-335.md)。

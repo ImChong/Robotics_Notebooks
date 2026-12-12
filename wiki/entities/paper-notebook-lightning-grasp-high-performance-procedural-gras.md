@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, manipulation, dexterous-manipulation, grasp-synthesis, gpu, berkeley]
 status: complete
-updated: 2026-09-28
+updated: 2026-12-12
 arxiv: "2511.07418"
 code: https://github.com/zhaohengyin/lightning-grasp
 related:
@@ -14,8 +14,10 @@ related:
   - ./shadow-hand.md
   - ./paper-arm-aware-dexgrasp.md
 sources:
+  - ../../sources/papers/health-next500-438-notebook-lightning-grasp-high-performance-procedural-gras.md
   - ../../sources/papers/humanoid_pnb_lightning-grasp.md
 summary: "多年研究后，灵巧手的实时多样抓取合成仍是机器人与计算机图形学的未解核心难题。本文提出一个程序化算法，相比 SOTA 取得数量级（orders-of-magnitude）的提速，并能为不规则物体生成抓取。关键创新是：用一个简单高效的数据结构——「接触场（Contact Field）」，把复杂几何计算与搜索过程解耦。由此实现快速抓取合成，无需精心调的能量函数与敏感的初始化，并能在不规则、工具类物体上无监督生成。代码开源。"
+original: ../../sources/papers/health-next500-438-notebook-lightning-grasp-high-performance-procedural-gras.md
 ---
 
 # Lightning Grasp
@@ -123,12 +125,22 @@ sequenceDiagram
 - 定位上它说明程序化方法在抓取问题上仍具竞争力，不必事事交给学习。
 - 工程落地友好：代码已发布（CUDA 内核目前为预编译二进制），A100 上 Allegro 截尾均值约 1091 个有效抓取 / 秒，可作为抓取模块或离线数据生成器嫁接进更大的灵巧操作系统。
 
+## 工程实践
+
+抓取生成速率须同时标对象、手型、样本有效判据和批量规模。
+
 ## 局限与风险
 
 - **非凸物体效率下降**：杯子类物体会产生全局穿透，需要新的剪枝数据结构（论文列为开放问题）。
 - **只做合成、不含执行**：未报告真机抓取成功率，也不处理抓取后的操作与动力学稳定性以外的因素。
 - **需要 NVIDIA GPU + CUDA 12**：发布的是预编译 CUDA 内核，CUDA C++ 源码尚未开放，定制内核受限。
 - **物体网格需米制单位**；新手型需按 README 配置模型。
+
+## 一手资料复核
+
+表 1 在 A100 上报告摊销后的有效样本率，图 10 才是单次前向剖析；图 11 展示被拒绝的抓取形态。
+
+几何可行及高吞吐不自动等于实体抓取成功或材质、滑移条件下的稳定性。
 
 ## 关联页面
 
@@ -145,6 +157,8 @@ sequenceDiagram
 - 灵巧抓取合成的另一路线：[paper-arm-aware-dexgrasp](./paper-arm-aware-dexgrasp.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-438-notebook-lightning-grasp-high-performance-procedural-gras.md)
 
 - [humanoid_pnb_lightning-grasp.md](../../sources/papers/humanoid_pnb_lightning-grasp.md)
 - 深读笔记：<https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/06_Manipulation/Lightning_Grasp__High_Performance_Procedural_Grasp_Synthesis_with_Contact_Fields/Lightning_Grasp__High_Performance_Procedural_Grasp_Synthesis_with_Contact_Fields.html>

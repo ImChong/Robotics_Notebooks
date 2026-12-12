@@ -16,6 +16,8 @@ sources:
   - ../../sources/papers/handprior-score-humanoid-dual-arm_arxiv_2608_11769.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part2.md
 summary: "HandPriorScore（arXiv:2608.11769）：诊断 VLA 在双手起始姿态不同下的「用手先验」：策略与姿态交互导致选错手；扩姿态覆盖与薄弱姿态补数据可提稳健性。"
+original:
+  - ../../sources/papers/last500-20261212-rank-333.md
 ---
 
 # HandPriorScore（arXiv:2608.11769）
@@ -34,6 +36,14 @@ summary: "HandPriorScore（arXiv:2608.11769）：诊断 VLA 在双手起始姿�
 | VLM | Vision-Language Model | 视觉–语言多模态模型 |
 | RL | Reinforcement Learning | 强化学习 |
 | CoT | Chain-of-Thought | 链式推理 |
+
+## 工程实践
+
+应先锁定初始姿态分布，再比较任务控制和左右手偏好，不把少量姿态推广为已覆盖全部机体。
+
+## 局限与风险
+
+应先锁定初始姿态分布，再比较任务控制和左右手偏好，不把少量姿态推广为已覆盖全部机体。
 
 ## 为什么重要
 
@@ -108,3 +118,12 @@ flowchart TD
 
 - [VLA 方法页](../methods/vla.md)
 - [arXiv PDF](https://arxiv.org/pdf/2608.11769)
+
+
+## 一手证据核对：表 II–III 与初始姿态分析
+
+表 II 区分四个因素；原文展示某一策略的扰动让成功率从 61.5% 到 76.8%，但不同策略的失败模式并不相同。
+
+应先锁定初始姿态分布，再比较任务控制和左右手偏好，不把少量姿态推广为已覆盖全部机体。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-333.md)。

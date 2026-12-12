@@ -6,7 +6,7 @@ tags:
   - humanoid
   - dexterous
 status: complete
-updated: 2026-11-03
+updated: 2026-12-12
 arxiv: "2611.00243"
 project: https://sail-research-lab.github.io/omnipiano/
 code: https://github.com/SAIL-Research-Lab/omnipiano
@@ -17,11 +17,13 @@ related:
   - ../concepts/contact-rich-manipulation.md
   - ../overview/embodied-station-2026-11-03-49-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-448-omnipiano.md
   - ../../sources/papers/omnipiano_arxiv_2611_00243.md
   - ../../sources/repos/omnipiano.md
   - ../../sources/sites/omnipiano.md
   - ../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md
 summary: "OmniPiano（arXiv:2611.00243）：OmniPiano 在同一任务族中覆盖多手协作、扰动和安全约束，适合比较强化学习方法。"
+original: ../../sources/papers/health-next500-448-omnipiano.md
 ---
 
 # OmniPiano（arXiv:2611.00243）
@@ -91,6 +93,20 @@ sequenceDiagram
 2. 核心机制：OmniPiano 在同一任务族中覆盖多手协作、扰动和安全约束，适合比较强化学习方法。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+比较钢琴任务时固定曲谱和时序；把命中键/漏键的 F1 与策略受到的约束分开。
+
+## 局限与风险
+
+平台为模拟的指定琴键与手型，安全/鲁棒子基准不是对实体乐器或操作者的安全认证。
+
+## 一手资料复核
+
+表 2 按乐曲报步数、音符密度及 F1；表 3 区分多智能体可见手指与动作/观测子集。
+
+平台为模拟的指定琴键与手型，安全/鲁棒子基准不是对实体乐器或操作者的安全认证。
+
 ## 关联页面
 
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，理解策略训练的优化目标。
@@ -101,6 +117,8 @@ sequenceDiagram
 - [embodied-station-2026-11-03-49-papers-technology-map](../overview/embodied-station-2026-11-03-49-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-448-omnipiano.md)
 
 - [omnipiano_arxiv_2611_00243.md](../../sources/papers/omnipiano_arxiv_2611_00243.md)
 - [wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md](../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md)

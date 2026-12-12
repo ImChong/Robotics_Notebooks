@@ -2,16 +2,23 @@
 type: entity
 tags: [paper, open-source-hardware, bimanual-manipulation, teleoperation, imitation-learning, mujoco, ros]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2607.17970"
 related: [../tasks/bimanual-manipulation.md, ./aloha.md, ../tasks/teleoperation.md]
 sources: [../../sources/papers/mevion_arxiv_2607_17970.md, ../../sources/sites/mevion-hardware.md, ../../sources/repos/mevion.md]
 summary: "MEVION 是约 1.4 万美元的开源四臂双臂数据采集系统，单臂最大 60 Nm，以统一 Python 栈连接 MuJoCo 与 ROS/CAN 实机并支持 ACT 模仿学习。"
+sources:
+  - ../../sources/papers/health-next500-403-mevion.md
+original: ../../sources/papers/health-next500-403-mevion.md
 ---
 
 # MEVION：高力高速双臂数据采集系统
 
 **MEVION** 是面向重载、高速双臂模仿学习的开源 leader–follower 数据采集平台，用四条 6-DoF 机械臂与平行夹爪扩展 ALOHA 的力速工作区。
+
+## 一句话定义
+
+MEVION 图 9 与物料清单列出可订购零件；作者指出板件焊接能减少零件数和成本，但更换、修复和厂商差异会随规模放大。
 
 ## 英文缩写速查
 
@@ -21,6 +28,10 @@ summary: "MEVION 是约 1.4 万美元的开源四臂双臂数据采集系统，�
 | ACT | Action Chunking with Transformers | 论文采用的模仿学习策略 |
 | ROS | Robot Operating System | 实机消息与可视化接口 |
 | CAN | Controller Area Network | 关节驱动通信总线 |
+
+## 为什么重要
+
+比较物料成本时将选定执行器与端执行器、制造服务和装配校准分开核算。
 
 ## 核心设计与方法栈
 
@@ -99,6 +110,12 @@ sequenceDiagram
 - 14,000 美元不等同于交钥匙成本；还需计入焊接装配、电气安全、相机、工装和维护。
 - **成熟度：中高。** 软硬件入口已开放，但仍是需要机电集成能力的研究原型。
 
+## 一手资料复核
+
+MEVION 图 9 与物料清单列出可订购零件；作者指出板件焊接能减少零件数和成本，但更换、修复和厂商差异会随规模放大。
+
+作者的美元物料估算依赖采购条件；硬件展示不是寿命、重复定位精度或安全认证。
+
 ## 关联页面
 
 - [Bimanual Manipulation](../tasks/bimanual-manipulation.md)
@@ -113,7 +130,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [一手资料与原文核对](../../sources/papers/health-next500-403-mevion.md)
+
 - [论文归档](../../sources/papers/mevion_arxiv_2607_17970.md)
 - [项目页归档](../../sources/sites/mevion-hardware.md)
 - [仓库归档](../../sources/repos/mevion.md)
-

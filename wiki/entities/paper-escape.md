@@ -21,6 +21,8 @@ sources:
   - ../../sources/sites/escape.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
 summary: "ESCAPE（arXiv:2610.23943）：ESCAPE聚合分布式近场深度，以流匹配生成避障轨迹，仿真训练后迁移真机；适合检查外部相机依赖，当前实验主要是单臂静态杂乱环境到达。"
+original:
+  - ../../sources/papers/last500-20261212-rank-261.md
 ---
 
 # ESCAPE（arXiv:2610.23943）
@@ -36,6 +38,14 @@ summary: "ESCAPE（arXiv:2610.23943）：ESCAPE聚合分布式近场深度，以
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | ESCAPE | ESCAPE: Egocentric Sensing for Collision Avoidance and Policy Execution | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+碰撞避免仅是评测内示范；真实部署应另查人和障碍变化、刹停和漏检。
+
+## 局限与风险
+
+碰撞避免仅是评测内示范；真实部署应另查人和障碍变化、刹停和漏检。
 
 ## 为什么重要
 
@@ -110,3 +120,12 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2610.23943)
 - [项目页](https://escape-policy.github.io/)
 - [https://github.com/weiqingshen/ESCAPE](https://github.com/weiqingshen/ESCAPE)
+
+
+## 一手证据核对：表 1–2 与六场景实测
+
+表 1 区分硬任务与总设置，表 2 真机零样本为 84/92 的六场景汇总；两类分母不能混用。
+
+碰撞避免仅是评测内示范；真实部署应另查人和障碍变化、刹停和漏检。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-261.md)。

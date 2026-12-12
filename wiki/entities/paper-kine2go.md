@@ -6,21 +6,27 @@ project: "https://nomagiclab.github.io/kine2go-pipeline/"
 code: "https://github.com/nomagiclab/kine2go-pipeline"
 tags: [quadruped, unitree-go2, motion-retargeting, imitation-learning, dataset, genesis]
 status: complete
-updated: 2026-10-27
+updated: 2026-12-12
 summary: "Kine2Go 将多来源四足动作重定向到 Unitree Go2，并以 Genesis 中的 PPO 模仿生成 800 条运动学 rollout。"
 related:
   - ../concepts/motion-retargeting.md
   - ./go2-motion-imitation.md
   - ./genesis-world-10.md
 sources:
+  - ../../sources/papers/health-next500-369-kine2go.md
   - ../../sources/papers/kine2go_arxiv_2606_14433.md
   - ../../sources/sites/kine2go-project.md
   - ../../sources/repos/kine2go-pipeline.md
+original: ../../sources/papers/health-next500-369-kine2go.md
 ---
 
 # Kine2Go：Unitree Go2 多步态运动学数据集
 
 Kine2Go 是面向 Unitree Go2 的四足运动学数据集与生成管线：将狗、马和合成机器人动作重定向到 Go2，在 Genesis 中训练逐动作 PPO 模仿策略，再采集扰动 rollout。它提供动作先验及其策略生成的状态—电机命令轨迹，适合模仿学习与运动数据建模。
+
+## 一句话定义
+
+§6 的 Kine2Go 由 40 个策略生成 800 条 Unitree Go2 状态—动作轨迹；§3 分离形态重定向、运动模仿、采集与筛选。
 
 ## 英文缩写速查
 
@@ -45,6 +51,14 @@ flowchart LR
 ```
 
 数据卡提供读取接口：参考动作数组为 (T, 61) 的 float32；片段元数据包含来源、许可、频率与帧数，另有配置和 rollout 逐步记录。请以数据集的实际文件与 schema 为准，使用前检查所需字段。
+
+## 为什么重要
+
+数据字段要先核对；同一形态下可用不同来源的策略轨迹作步态学习，不能把它们当成实机采样。
+
+## 核心原理
+
+§6 的 Kine2Go 由 40 个策略生成 800 条 Unitree Go2 状态—动作轨迹；§3 分离形态重定向、运动模仿、采集与筛选。
 
 ## 评测与质量控制
 
@@ -97,6 +111,20 @@ Kine2Go 的主要价值是提供一条可复现的「跨形态动作重定向 �
 - 复现或扩展时，优先检查逐帧重定向质量、仿真跟踪误差与过滤规则；论文的总量不能替代这些质量指标。
 - 商用或再分发时，逐片段按上游许可处理，不能仅依据 pipeline 的 BSD-3-Clause 许可证。
 
+## 工程实践
+
+数据字段要先核对；同一形态下可用不同来源的策略轨迹作步态学习，不能把它们当成实机采样。
+
+## 局限与风险
+
+§7.1 说明仅覆盖平地，未纳入质量较低的跳跃轨迹，仿真不提供 Go2 足压。
+
+## 一手资料复核
+
+§6 的 Kine2Go 由 40 个策略生成 800 条 Unitree Go2 状态—动作轨迹；§3 分离形态重定向、运动模仿、采集与筛选。
+
+§7.1 说明仅覆盖平地，未纳入质量较低的跳跃轨迹，仿真不提供 Go2 足压。
+
 ## 关联页面
 
 - [动作重定向](../methods/motion-retargeting-gmr.md) — 延伸阅读，理解跨本体运动映射。
@@ -106,6 +134,8 @@ Kine2Go 的主要价值是提供一条可复现的「跨形态动作重定向 �
 - [Locomotion](../tasks/locomotion.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-369-kine2go.md)
 
 - [Kine2Go 论文摘录](../../sources/papers/kine2go_arxiv_2606_14433.md)
 - [Kine2Go 项目页](../../sources/sites/kine2go-project.md)

@@ -2,18 +2,23 @@
 type: entity
 tags: [paper, robotics, robot-learning]
 status: complete
-updated: 2026-10-07
+updated: 2026-12-12
 project_id: causeway
 arxiv: "2609.30913"
 related:
   - ../overview/humanoid-motion-intelligence-day5-world-models-decision.md
   - ../methods/generative-world-models.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-180.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-180.md
   - ../../sources/blogs/humanoid_motion_intelligence_day5_world_models_decision_2026_10_06.md
 summary: "Causeway恢复VLA执行中途切换指令时的任务可达性。"
 ---
 
 # Causeway: Restoring Task Accessibility for Instruction Switching in VLA Policies
+
+## 一句话定义
 
 Causeway恢复VLA执行中途切换指令时的任务可达性。
 
@@ -78,6 +83,12 @@ flowchart TD
 
 无需重训或外部动作生成器，但解决的是已覆盖状态邻域内的任务重接。 当前导读以用户提供的文章和预印本题录为索引；详细配置与结果应核对论文全文。
 
+### 原文核对：证据与适用边界
+
+Table I 切换不同步数时给出仿真成功率，Table II 对 xArm 上 π0.5 的真实指令切换另外统计。
+
+方法恢复已有任务的可达性，不是给冻结 VLA 学会新任务。
+
 ## 关联页面
 
 - [视觉–语言–动作模型](../methods/vla.md) — 延伸阅读，了解视觉与语言条件化动作。
@@ -85,6 +96,8 @@ flowchart TD
 - [生成式世界模型](../methods/generative-world-models.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-180.md)
 
 - [Day 5 原文归档](../../sources/blogs/humanoid_motion_intelligence_day5_world_models_decision_2026_10_06.md)
 - [arXiv:2609.30913](https://arxiv.org/abs/2609.30913)

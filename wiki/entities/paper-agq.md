@@ -6,7 +6,7 @@ tags:
   - vla
   - policy-learning
 status: complete
-updated: 2026-10-28
+updated: 2026-12-12
 arxiv: "2610.33074"
 code: https://github.com/Qiuxu00/AGQ
 related:
@@ -15,10 +15,12 @@ related:
   - ../methods/reinforcement-learning.md
   - ../overview/embodied-station-2026-10-28-59-papers-technology-map.md
 sources:
+  - ../../sources/papers/last500-20261212-0107-paper-agq.md
   - ../../sources/papers/agq_arxiv_2610_33074.md
   - ../../sources/repos/agq.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 summary: "AGQ（arXiv:2610.33074）：联合动作敏感度与权重恢复开销分配矩阵位宽，辅以校准、无损编码和分块恢复。"
+original: ../../sources/papers/last500-20261212-0107-paper-agq.md
 ---
 
 # AGQ（arXiv:2610.33074）
@@ -89,6 +91,14 @@ sequenceDiagram
 2. 核心机制：联合动作敏感度与权重恢复开销分配矩阵位宽，辅以校准、无损编码和分块恢复。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践：复核边界
+
+标出量化设定、同一骨干与硬件，不把 W1.5* 的模型压缩比当作普适链路加速。
+
+## 局限与风险
+
+标出量化设定、同一骨干与硬件，不把 W1.5* 的模型压缩比当作普适链路加速。
+
 ## 关联页面
 
 - [vla](../methods/vla.md)
@@ -97,6 +107,8 @@ sequenceDiagram
 - [embodied-station-2026-10-28-59-papers-technology-map](../overview/embodied-station-2026-10-28-59-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手原文核对](../../sources/papers/last500-20261212-0107-paper-agq.md)：LIBERO 的 W2.5 在校准对照下最优整体 70.5%，随机分配 8.2%；所报损失压缩大小不同于推理时间，数据编码仍会增加时延。
 
 - [agq_arxiv_2610_33074.md](../../sources/papers/agq_arxiv_2610_33074.md)
 - [wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md](../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md)

@@ -20,6 +20,8 @@ sources:
   - ../../sources/sites/frontier-llms-robocoliseum.md
   - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
 summary: "Frontier LLMs RoboColiseum（arXiv:2610.27865）：Agent2Act在RoboColiseum统一观测、动作和反馈接口，对比指令、空间、操作与鲁棒性；结果显示模型各有长处，控制框架本身也影响表现。"
+original:
+  - ../../sources/papers/last500-20261212-rank-306.md
 ---
 
 # Frontier LLMs RoboColiseum（arXiv:2610.27865）
@@ -35,6 +37,14 @@ summary: "Frontier LLMs RoboColiseum（arXiv:2610.27865）：Agent2Act在RoboCol
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | Frontier LLMs RoboColiseum | Frontier LLMs Enter the World of Robotics: A Cross-Model Evaluation on RoboColiseum | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+不将线上模型名次外推到其他具身评测；应锁定任务清单、模型版本和可用输入。
+
+## 局限与风险
+
+不将线上模型名次外推到其他具身评测；应锁定任务清单、模型版本和可用输入。
 
 ## 为什么重要
 
@@ -108,3 +118,12 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.27865)
 - [项目页](https://robocoliseum.ai/leaderboard?metric=overall)
+
+
+## 一手证据核对：表 I–V 与任务级得分
+
+四模型对比按总分及四个方向分别统计，同一报告还将任务级指令遵循和空间推理表使用不同分组。
+
+不将线上模型名次外推到其他具身评测；应锁定任务清单、模型版本和可用输入。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-306.md)。

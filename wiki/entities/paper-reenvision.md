@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, manipulation, long-horizon, action-chunking, replanning, diffusion-policy, calvin, rlbench, hkust-gz, nju]
 status: complete
-updated: 2026-10-17
+updated: 2026-12-12
 topic: manipulation
 project_id: reenvision
 arxiv: "2610.17977"
@@ -13,7 +13,9 @@ related:
   - ../entities/calvin-benchmark.md
   - ../methods/defi-decoupled-dynamics-vla.md
   - ../tasks/manipulation.md
+original: ../../sources/papers/last500-20261212-523.md
 sources:
+  - ../../sources/papers/last500-20261212-523.md
   - ../../sources/papers/reenvision_arxiv_2610_17977.md
   - ../../sources/sites/reenvision-project.md
 summary: "ReEnvision（arXiv:2610.17977）：用执行反馈修订未来-动作联合信念，只修复缓存动作块中受影响的动作，严重偏离才整体重规划；CALVIN 5 步 86.6%、L-CALVIN 10 步 63%、RLBench 88.8%、ARX X5 真机 82.8%；代码宣称录用后公开，截至入库日无仓库。"
@@ -24,6 +26,10 @@ summary: "ReEnvision（arXiv:2610.17977）：用执行反馈修订未来-动作�
 **ReEnvision 在长程操作中维护「未来 + 动作」的联合信念，执行偏离时用反馈修订该信念，预测缓存动作块里哪些未执行动作受影响，只修复这些动作、保留仍有效的部分，偏离严重才整体重规划。**
 
 论文 *ReEnvision: Future-Guided Selective Action Repair for Long-Horizon Manipulation*（[arXiv:2610.17977](https://arxiv.org/abs/2610.17977)，[项目页](https://reenvision.pages.dev/)）。
+
+## 一句话定义
+
+表 1 报告 CALVIN ABC→D 连续完成不同长度任务链的结果；RLBench 表 3 的 18 项各 50 回合。
 
 ## 英文缩写速查
 
@@ -91,6 +97,12 @@ flowchart TB
 - **相对 Diffusion Policy / receding horizon：** 后者按固定前缀长度整体重规划；ReEnvision 只改受影响动作，消融中整段后缀重生成 4.50 低于选择性修复 4.65。
 - 表中数字均取自 ReEnvision 论文；DeFI、Diffusion Policy 原文口径未逐条核对。
 
+## 原文边界核对
+
+表 1 报告 CALVIN ABC→D 连续完成不同长度任务链的结果；RLBench 表 3 的 18 项各 50 回合。
+
+五项真机结果不能与 CALVIN 连续任务或 RLBench 的逐任务成功率合并。
+
 ## 工程实践
 
 | 项 | 建议 |
@@ -135,6 +147,8 @@ flowchart TB
 - [操作任务](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [固定一手资料核对](../../sources/papers/last500-20261212-523.md)
 
 - [reenvision_arxiv_2610_17977.md](../../sources/papers/reenvision_arxiv_2610_17977.md) — 论文摘录与开源核查
 - [reenvision-project.md](../../sources/sites/reenvision-project.md) — 项目页归档

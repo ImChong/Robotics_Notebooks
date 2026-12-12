@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, multimodal, hallucination, audio-visual, inference, nju, ucas]
 status: complete
-updated: 2026-10-28
+updated: 2026-12-12
 project_id: omni-woodpecker
 arxiv: "2610.27103"
 code: https://github.com/ZiiJianLiu/Omni-Woodpecker
@@ -11,8 +11,10 @@ related:
   - ../concepts/multimodality-basics.md
   - ../overview/multimodal-llm-development.md
 sources:
+  - ../../sources/papers/health-next500-446-omni-woodpecker.md
   - ../../sources/papers/omni_woodpecker_arxiv_2610_27103.md
   - ../../sources/repos/omni-woodpecker.md
+original: ../../sources/papers/health-next500-446-omni-woodpecker.md
 ---
 
 # Omni-Woodpecker：音视频跨模态幻觉纠正
@@ -29,6 +31,10 @@ OWP 是无需训练的推理干预方法，通过识别音视频模态冲突并�
 | OLLM | Omni Large Language Model | 联合处理多模态输入的大语言模型 |
 | AVQA | Audio-Visual Question Answering | 音视频问答 |
 
+## 为什么重要
+
+多模态验证先判应依哪种证据，再比较正确率和幻觉；不将矫正一次当覆盖所有输入。
+
 ## 核心信息
 
 | 项 | 内容 |
@@ -39,7 +45,7 @@ OWP 是无需训练的推理干预方法，通过识别音视频模态冲突并�
 | 骨干 | Qwen2.5-Omni-7B、VideoLLaMA2-AV |
 | 开源 | [官方实现](../../sources/repos/omni-woodpecker.md)已公开，MIT；权重和数据许可另计 |
 
-## 方法
+## 核心原理：方法
 
 1. **冲突诊断：** 用冻结模型的四个互补视图识别问题所需模态和竞争模态。
 2. **证据与先验分解：** 在隐藏状态中通过正交分解区分接地证据与竞争先验。
@@ -90,6 +96,20 @@ OWP 在作者测试的两个音视频模型上改善跨模态幻觉基准，代�
 - **跨骨干差异：** 同一方法在 Qwen2.5-Omni-7B 上 CMM 提升 12.9 个百分点，在 VideoLLaMA2-AV 上为 4.6，收益依赖骨干；两者 CMM 感知准确率均有下降（89.5 → 86.7、87.2 → 83.8）。
 - **定位：** 属 [多模态 LLM](../overview/multimodal-llm-development.md) 推理期干预，而非机器人闭环方法；论文未提供机器人实验。
 
+## 工程实践
+
+多模态验证先判应依哪种证据，再比较正确率和幻觉；不将矫正一次当覆盖所有输入。
+
+## 局限与风险
+
+§V 说明对冻结模型内部可访问性和单目标模态的依赖；开放组合任务超出部分设定。
+
+## 一手资料复核
+
+图 3 用三种指标拆开总体准确、定向音视频幻觉和跨模态失真，图 4 的个例则分别以音频或视觉为问答证据。
+
+§V 说明对冻结模型内部可访问性和单目标模态的依赖；开放组合任务超出部分设定。
+
 ## 关联页面
 
 - [多模态基础概念](../concepts/multimodality-basics.md)
@@ -98,6 +118,8 @@ OWP 在作者测试的两个音视频模型上改善跨模态幻觉基准，代�
 - [AI Model Inference and Serving · AI 模型推理与服务部署](../methods/ai-model-serving-inference.md)：Omni-Woodpecker 通过四次诊断前向与一次干预前向在推理服务阶段重平衡隐藏表征，需评估其额外推理时延。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-446-omni-woodpecker.md)
 
 - [论文归档](../../sources/papers/omni_woodpecker_arxiv_2610_27103.md)
 - [官方代码归档](../../sources/repos/omni-woodpecker.md)

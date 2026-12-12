@@ -13,6 +13,8 @@ sources:
   - ../../sources/papers/infinova_arxiv_2609_27734.md
   - ../../sources/blogs/wechat_embodied_13_papers_forgetmimic_2026-09-24.md
 summary: "InfiNoVA（arXiv:2609.27734）：用时变 3D Gaussian 重建轨迹并渲染无限新视角，提升 VLA 对 **未见相机位姿** 的鲁棒性。"
+original:
+  - ../../sources/papers/last500-20261212-rank-356.md
 ---
 
 # InfiNoVA（arXiv:2609.27734）
@@ -31,6 +33,14 @@ summary: "InfiNoVA（arXiv:2609.27734）：用时变 3D Gaussian 重建轨迹并
 | RL | Reinforcement Learning | 强化学习 |
 | TO | Trajectory Optimization | 轨迹优化 |
 | HITL | Human-in-the-Loop | 人在回路 |
+
+## 工程实践
+
+评估视角鲁棒需匹配策略和测试相机；实际动作成功不能被单一图像指标所代替。
+
+## 局限与风险
+
+评估视角鲁棒需匹配策略和测试相机；实际动作成功不能被单一图像指标所代替。
 
 ## 为什么重要
 
@@ -102,3 +112,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv:2609.27734](https://arxiv.org/abs/2609.27734) — 原文
+
+
+## 一手证据核对：表 I–IV 与视角消融
+
+渲染质量、合成时间、跨帧一致性、图像多样性分别统计；画面能补齐不可见区域并不意味着生成的是实景真值。
+
+评估视角鲁棒需匹配策略和测试相机；实际动作成功不能被单一图像指标所代替。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-356.md)。

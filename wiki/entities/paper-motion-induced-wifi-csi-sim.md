@@ -6,7 +6,7 @@ tags:
   - navigation
   - mobile-robot
 status: complete
-updated: 2026-10-28
+updated: 2026-12-12
 arxiv: "2610.34034"
 code: https://github.com/baharhaghighat/DARS_2026_Dijkstra_et_al
 related:
@@ -15,10 +15,12 @@ related:
   - ../methods/reinforcement-learning.md
   - ../overview/embodied-station-2026-10-28-59-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-416-motion-induced-wifi-csi-sim.md
   - ../../sources/papers/motion_induced_wifi_csi_sim_arxiv_2610_34034.md
   - ../../sources/repos/motion_induced_wifi_csi_sim.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 summary: "Motion-Induced WiFi-CSI Sim（arXiv:2610.34034）：把 WiFi 信道状态与机器人运动结合，在 Gazebo 中生成信号，支持虚拟天线阵列方位估计。"
+original: ../../sources/papers/health-next500-416-motion-induced-wifi-csi-sim.md
 ---
 
 # Motion-Induced WiFi-CSI Sim（arXiv:2610.34034）
@@ -89,6 +91,20 @@ sequenceDiagram
 2. 核心机制：把 WiFi 信道状态与机器人运动结合，在 Gazebo 中生成信号，支持虚拟天线阵列方位估计。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+只在授权的实验机器人之间比较方位估计，按轨迹类型以及仿真、实物分层统计。
+
+## 局限与风险
+
+模拟噪声及限定实验条件下的方位结果不是泛场景覆盖，不用于推断未参与者的行为。
+
+## 一手资料复核
+
+图 3 对照 TurtleBot3 Waffle 实体与仿真，图 5 单列二维圆轨迹、图 6 报随机轨迹随信号噪声的方位误差。
+
+模拟噪声及限定实验条件下的方位结果不是泛场景覆盖，不用于推断未参与者的行为。
+
 ## 关联页面
 
 - [locomotion](../tasks/locomotion.md)
@@ -97,6 +113,8 @@ sequenceDiagram
 - [embodied-station-2026-10-28-59-papers-technology-map](../overview/embodied-station-2026-10-28-59-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-416-motion-induced-wifi-csi-sim.md)
 
 - [motion_induced_wifi_csi_sim_arxiv_2610_34034.md](../../sources/papers/motion_induced_wifi_csi_sim_arxiv_2610_34034.md)
 - [wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md](../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md)

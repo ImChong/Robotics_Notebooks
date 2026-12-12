@@ -4,7 +4,7 @@ tags:
   - paper
   - humanoid
 status: complete
-updated: 2026-11-02
+updated: 2026-12-12
 arxiv: "2610.34740"
 project_id: networked-humanoid-intelligence-survey
 related:
@@ -12,9 +12,11 @@ related:
   - ../tasks/humanoid-locomotion.md
   - ../methods/reinforcement-learning.md
 sources:
+  - ../../sources/papers/health-next500-431-networked-humanoid-intelligence-survey.md
   - ../../sources/papers/networked-humanoid-intelligence-survey_arxiv_2610_34740.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md
 summary: "Networked Humanoid Intelligence：网络化人形智能：通信、协调、协作与社会交互（arXiv:2610.34740）：按通信、协调、协作和社会智能四个功能梳理网络化人形系统，并从交互架构、交换信息、物理耦合、时间尺度、系统规模和机器人形态六个维度建立分类体系。"
+original: ../../sources/papers/health-next500-431-networked-humanoid-intelligence-survey.md
 ---
 
 # Networked Humanoid Intelligence：网络化人形智能：通信、协调、协作与社会交互
@@ -101,6 +103,20 @@ flowchart TD
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 工程实践
+
+设计分布式人形系统时应先拆清状态共享、决策分派和对人的沟通目标。
+
+## 局限与风险
+
+表 1 是综述覆盖范围而非真实性能排名；文中分类不能担保具体网络的时延、可靠性或隐私。
+
+## 一手资料复核
+
+表 2 在同维度比较通信、协调、协作和社会互动四类功能；表 3 专门列人形通信与通用多机通信的区别。
+
+表 1 是综述覆盖范围而非真实性能排名；文中分类不能担保具体网络的时延、可靠性或隐私。
+
 ## 关联页面
 
 - [senlanke-weekly-2026-10-26-30-humanoid-quadruped-technology-map](../overview/senlanke-weekly-2026-10-26-30-humanoid-quadruped-technology-map.md)
@@ -108,6 +124,8 @@ flowchart TD
 - [reinforcement-learning](../methods/reinforcement-learning.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-431-networked-humanoid-intelligence-survey.md)
 
 - [networked-humanoid-intelligence-survey_arxiv_2610_34740.md](../../sources/papers/networked-humanoid-intelligence-survey_arxiv_2610_34740.md)
 - [wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md)

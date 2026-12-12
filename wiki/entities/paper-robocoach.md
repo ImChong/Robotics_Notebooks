@@ -2,13 +2,15 @@
 type: entity
 tags: [paper, manipulation, vla, tsinghua]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 arxiv: "2609.39685"
 related:
   - ../tasks/manipulation.md
   - ../methods/vla.md
   - ../overview/frontier-manipulation-2026-09-28-10-02.md
+original: ../../sources/papers/last500-20261212-537.md
 sources:
+  - ../../sources/papers/last500-20261212-537.md
   - ../../sources/blogs/frontier_manipulation_2026_09_28_10_02.md
 summary: "RoboCoach 让 World Model 不只是预测未来，而是承担 Active Coach （主动教练）。提出 RIDI： Route → Imagine → Diagnose → Improve。先在共享 Action-Conditioned World Model CoachWorld 中 运行各个 Skill Expert，想象整个任务执行过程"
 ---
@@ -60,6 +62,12 @@ flowchart LR
 
 **源码运行时序图不适用。** 本次综述 PDF 未附该论文的官方项目页或代码仓库链接，当前无法核验可运行训练/推理入口；这不等于判定其未开源。
 
+## 原文边界核对
+
+表 1 用匹配的视觉历史和动作比较整回合预测；表 2 把 RoboMeter 在观测与世界模型输出下的可靠性分列。
+
+预测看似合理不等于进度判分可靠，也不能替代真实执行复测。
+
 ## 工程实践
 
 | 环节 | 复现时需要核对 |
@@ -100,6 +108,8 @@ flowchart LR
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-537.md)
+
 - [【9.28–10.2 前沿论文动态】Manipulation 综述条目](../../sources/blogs/frontier_manipulation_2026_09_28_10_02.md)
 - [arXiv:2609.39685](https://arxiv.org/abs/2609.39685)
 
@@ -107,3 +117,8 @@ flowchart LR
 
 - [arXiv 原文](https://arxiv.org/abs/2609.39685)
 - [Manipulation任务页](../tasks/manipulation.md)
+
+
+## 核心原理
+
+表 1 用匹配的视觉历史和动作比较整回合预测；表 2 把 RoboMeter 在观测与世界模型输出下的可靠性分列。

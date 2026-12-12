@@ -6,7 +6,7 @@ tags:
   - planning
   - perception
 status: complete
-updated: 2026-10-30
+updated: 2026-12-12
 arxiv: "2610.39454"
 code: https://github.com/PlanSys2/kairos
 related:
@@ -16,10 +16,12 @@ related:
   - ../tasks/manipulation.md
   - ../overview/embodied-station-2026-10-30-28-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-366-kairos-pddl-planning-engine-orchestration.md
   - ../../sources/papers/kairos_pddl_planning_engine_orchestration_arxiv_2610_39454.md
   - ../../sources/repos/kairos_pddl_planning_engine_orchestration.md
   - ../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md
 summary: "Kairos（arXiv:2610.39454）：运行时规划既要覆盖时序、数值与连续变化，又要解释失败意味着什么。"
+original: ../../sources/papers/health-next500-366-kairos-pddl-planning-engine-orchestration.md
 ---
 
 # Kairos（arXiv:2610.39454）
@@ -89,6 +91,20 @@ sequenceDiagram
 2. 核心机制：运行时规划既要覆盖时序、数值与连续变化，又要解释失败意味着什么。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+接口应保留未找到、不可解与计划有效三种结果；不能把求解超时提升为不可解证明。
+
+## 局限与风险
+
+PDDL+ 的非线性动态检查是数值验证，不是经认证的形式验证；对模型有效不等同物理可执行。
+
+## 一手资料复核
+
+§9 对引擎生成的候选计划独立验证。表 3 区分有证据的不可解与未找到；§14 明确 M2、M3 和时间步引擎在时序任务上不是完备的。
+
+PDDL+ 的非线性动态检查是数值验证，不是经认证的形式验证；对模型有效不等同物理可执行。
+
 ## 关联页面
 
 - [locomotion](../tasks/locomotion.md)
@@ -98,6 +114,8 @@ sequenceDiagram
 - [Query：机器人视觉感知栈选型](../queries/robot-perception-stack-selection-loop.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-366-kairos-pddl-planning-engine-orchestration.md)
 
 - [kairos_pddl_planning_engine_orchestration_arxiv_2610_39454.md](../../sources/papers/kairos_pddl_planning_engine_orchestration_arxiv_2610_39454.md)
 - [wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md](../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md)

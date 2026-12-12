@@ -3,7 +3,7 @@ type: entity
 project_id: replanmem-vla
 tags: [paper, vla, manipulation, long-horizon, memory, action-chunking]
 status: complete
-updated: 2026-10-20
+updated: 2026-12-12
 arxiv: "2610.22556"
 venue: "arXiv 2026"
 project: https://vika787.github.io/RePlanMem/
@@ -13,7 +13,9 @@ related:
   - ../tasks/manipulation.md
   - ./paper-eventvla-visual-evidence-memory.md
   - ./paper-kemo-event-driven-keyframe-memory-vla.md
+original: ../../sources/papers/last500-20261212-531.md
 sources:
+  - ../../sources/papers/last500-20261212-531.md
   - ../../sources/papers/replanmem_vla_arxiv_2610_22556.md
   - ../../sources/sites/replanmem-project.md
 summary: "RePlanMem-VLA（arXiv:2610.22556）把滚动动作 chunk 对重叠未来的预测分歧作为视觉关键帧写入信号；在 OpenVLA-OFT、π₀.₅ 上评估，项目页未列代码或数据集。"
@@ -22,6 +24,10 @@ summary: "RePlanMem-VLA（arXiv:2610.22556）把滚动动作 chunk 对重叠未�
 # RePlanMem-VLA：用计划修订触发视觉记忆
 
 **RePlanMem-VLA**（[When Plans Change, Remember](https://arxiv.org/abs/2610.22556)，[项目页](https://vika787.github.io/RePlanMem/)）将相邻滚动动作计划对同一重叠未来的预测分歧转化为关键帧信号，把少量任务相关视觉观察保存在有界记忆中，供长程 VLA 后续决策使用。
+
+## 一句话定义
+
+表 1 区分用于重规划判定的特征和最终视觉记忆检索；实验另列该判定器的简化组合。
 
 ## 英文缩写速查
 
@@ -84,6 +90,12 @@ flowchart LR
 5. 真机 replay evidence 与在线硬件闭环不同，不能用它替代真实执行安全与可靠性验证。
 6. 截至 2026-10-20，项目页未列代码或数据集链接；目前可复核论文和方法展示，但不能据此声称公开实现已可运行。
 
+## 原文边界核对
+
+表 1 区分用于重规划判定的特征和最终视觉记忆检索；实验另列该判定器的简化组合。
+
+发生重规划时检索历史的收益不能直接推广到每帧都检索或真机安全。
+
 ## 工程实践与局限
 
 - **分歧量需要任务校准：** 不同动作维度、策略采样温度和 chunk 长度会改变尺度，阈值应在目标任务上验证。
@@ -96,6 +108,8 @@ flowchart LR
 **不适用：** 截至 2026-10-20，项目页未列代码仓库，无法从官方实现核对训练或推理入口。
 
 ## 参考来源
+
+- [固定一手资料核对](../../sources/papers/last500-20261212-531.md)
 
 - [RePlanMem-VLA 官方论文摘录](../../sources/papers/replanmem_vla_arxiv_2610_22556.md)
 - [RePlanMem 官方项目页核查](../../sources/sites/replanmem-project.md)
@@ -112,3 +126,8 @@ flowchart LR
 
 - [RePlanMem 项目页](https://vika787.github.io/RePlanMem/)
 - [arXiv 论文](https://arxiv.org/abs/2610.22556)
+
+
+## 局限与风险
+
+发生重规划时检索历史的收益不能直接推广到每帧都检索或真机安全。

@@ -6,13 +6,16 @@ tags:
   - locomotion
   - quadruped
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
 arxiv: "2609.20035"
 related:
   - ../methods/model-predictive-control.md
   - ../tasks/locomotion.md
   - ../entities/autonomy-stack-go2.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-233.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-233.md
   - ../../sources/papers/dr-mpc_arxiv_2609_20035.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md
 summary: "DR-MPC（arXiv:2609.20035）：动力学等式与仿射输入约束转二次惩罚，保留盒约束；专用内点法；Go1 中位求解 4.4 ms。"
@@ -89,6 +92,20 @@ flowchart TD
 2. 指标须连同实验条件解读（仿真/真机、平台、成功阈值）。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 工程实践
+
+固定步态、模型、预测窗口与求解硬件，然后比较可行性、求解时间和真实控制。
+
+## 局限与风险
+
+放松模型的优化可行性不自动保证实际力矩、接触约束和闭环稳定。
+
+### 原文核对：证据与适用边界
+
+§IV 描述针对该结构的内点求解器；图 1 的实体四足案例与数值比较中的可行性属于不同证据。
+
+放松模型的优化可行性不自动保证实际力矩、接触约束和闭环稳定。
+
 ## 关联页面
 
 - [model-predictive-control](../methods/model-predictive-control.md)
@@ -96,6 +113,8 @@ flowchart TD
 - [autonomy-stack-go2](../entities/autonomy-stack-go2.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-233.md)
 
 - [dr-mpc_arxiv_2609_20035.md](../../sources/papers/dr-mpc_arxiv_2609_20035.md)
 - [wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md)

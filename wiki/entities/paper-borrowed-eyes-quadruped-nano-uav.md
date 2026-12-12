@@ -3,7 +3,7 @@ type: entity
 project_id: borrowed-eyes-quadruped-nano-uav
 tags: [paper, quadruped, uav, perception, mpc, localization, boston-dynamics, spot, crazyflie]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2610.09967"
 related:
   - ../overview/frontier-humanoid-quadruped-2026-10-05-10-09.md
@@ -11,7 +11,10 @@ related:
   - ../methods/model-predictive-control.md
   - ./crazyflie-firmware.md
   - ./boston-dynamics.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-168.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-168.md
   - ../../sources/papers/borrowed_eyes_arxiv_2610_09967.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
 summary: "arXiv:2610.09967 Borrowed Eyes：Boston Dynamics Spot 的臂载 RGB-D 相机用 YOLO11-seg 加最近深度带无标记定位 Crazyflie 纳米无人机（在线中位 3D 误差 49 mm），感知感知型 NMPC 联合调整机身与机械臂保持视角；视线丢失时无人机靠 IMU 续航，无公开代码。"
@@ -127,6 +130,12 @@ flowchart LR
 - **统计：** 飞行活动展示可行性，非统计认证；延迟/噪声/丢包研究为初步。
 - **原文不一致：** 遮挡次数 36 vs 25。
 
+### 原文核对：证据与适用边界
+
+正文将四足观察端、微型飞行端和定位测量分开描述；评估依赖观察端能够获取相对目标的视线。
+
+研究中的小型平台、观察几何和试验条件不能证明一般环境、户外或任务安全性。
+
 ## 关联页面
 
 - [人形/四足前沿周报（2026-10-05~10-09）](../overview/frontier-humanoid-quadruped-2026-10-05-10-09.md)
@@ -137,6 +146,8 @@ flowchart LR
 - [机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md) — 本页横跨其 ② 2D 检测/分割与 ③ 2D→3D 提升层：YOLO11-seg 掩码配最近深度带得到无人机 3D 位置，远距/视线丢失时深度与检测失效需靠 IMU 兜底
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-168.md)
 
 - [borrowed_eyes_arxiv_2610_09967.md](../../sources/papers/borrowed_eyes_arxiv_2610_09967.md) — 论文摘录与开源核查
 - [周报来源归档](../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md)

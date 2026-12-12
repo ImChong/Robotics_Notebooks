@@ -6,7 +6,7 @@ tags:
   - world-model
   - adaptation
 status: complete
-updated: 2026-11-01
+updated: 2026-12-12
 arxiv: "2610.23156"
 project: https://hitsz-wyy.github.io/ORD-WM/
 related:
@@ -15,10 +15,12 @@ related:
   - ../methods/vla.md
   - ../overview/embodied-station-2026-11-01-56-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-460-ord-wm.md
   - ../../sources/papers/ord_wm_arxiv_2610_23156.md
   - ../../sources/sites/ord-wm.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
 summary: "ORD-WM（arXiv:2610.23156）：ORD-WM把物体形状编码为几何潜表示，再解析施加预测的刚体运动；仿真与真实闭环推动展示几何保持，目前不覆盖铰接物体、柔性形变和复杂高速动力学。"
+original: ../../sources/papers/health-next500-460-ord-wm.md
 ---
 
 # ORD-WM（arXiv:2610.23156）
@@ -94,6 +96,20 @@ flowchart TD
 2. 核心机制：ORD-WM把物体形状编码为几何潜表示，再解析施加预测的刚体运动；仿真与真实闭环推动展示几何保持，目前不覆盖铰接物体、柔性形变和复杂高速动力学。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+把预测误差、刚体形状保持和 MPC 真机最终表现都独立记录。
+
+## 局限与风险
+
+刚体推动结果不涵盖可变形物体的建模或任意碰撞和操纵任务，步数和时间依赖测试协议。
+
+## 一手资料复核
+
+表 1 的移动/静态点误差与形状漂移是不同指标；表 3 的真机平面推动成功定义为终点物体误差不足 2 cm。
+
+刚体推动结果不涵盖可变形物体的建模或任意碰撞和操纵任务，步数和时间依赖测试协议。
+
 ## 关联页面
 
 - [world-action-models](../concepts/world-action-models.md)
@@ -102,6 +118,8 @@ flowchart TD
 - [embodied-station-2026-11-01-56-papers-technology-map](../overview/embodied-station-2026-11-01-56-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-460-ord-wm.md)
 
 - [ord_wm_arxiv_2610_23156.md](../../sources/papers/ord_wm_arxiv_2610_23156.md)
 - [wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md](../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md)

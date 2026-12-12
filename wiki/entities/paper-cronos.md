@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-11-05
+updated: 2026-12-12
 arxiv: "2611.05080"
 project: https://embodiedai-ntu.github.io/cronos/
 related:
@@ -15,7 +15,10 @@ related:
   - ../methods/imitation-learning.md
   - ../overview/embodied-station-2026-11-05-43-papers-technology-map.md
   - ../overview/hub-embodied-eval-benchmark.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-206.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-206.md
   - ../../sources/papers/cronos_arxiv_2611_05080.md
   - ../../sources/sites/cronos.md
   - ../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
@@ -84,6 +87,20 @@ flowchart LR
 2. 核心机制：CRONOS 让下一项仿真任务从上一项留下的桌面开始。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+对非回合训练分别记录场景、末端重置频率和交互预算，以解释效率变化。
+
+## 局限与风险
+
+依赖仿真特权的触发条件不能直接部署真机；免全场景重置不保证无人工干预。
+
+### 原文核对：证据与适用边界
+
+§4.1 说明末端重置影响初始分布漂移；限制指出启发式场景重置用特权仿真状态识别不可恢复情况。
+
+依赖仿真特权的触发条件不能直接部署真机；免全场景重置不保证无人工干预。
+
 ## 关联页面
 
 - [simulation-evaluation-infrastructure](../concepts/simulation-evaluation-infrastructure.md)
@@ -93,6 +110,8 @@ flowchart LR
 - [具身评测基准选型闭环（知识链）](../overview/hub-embodied-eval-benchmark.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-206.md)
 
 - [cronos_arxiv_2611_05080.md](../../sources/papers/cronos_arxiv_2611_05080.md)
 - [wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md](../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md)

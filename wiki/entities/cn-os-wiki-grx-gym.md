@@ -1,13 +1,16 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original:
+  - ../../sources/repos/rank500-20261212-580.md
 sources:
+  - ../../sources/repos/rank500-20261212-580.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/wiki-grx-gym.md
 summary: "傅利叶智能 开源项目 Wiki-GRx-Gym（运动RL/技能训练）：并行 RL 运动训练框架（含仿真任务与策略导出链路）…"
@@ -38,6 +41,8 @@ institutions:
 
 ## 核心原理
 
+N1 训练和测试共用任务标识；作者区分训练日志与播放自动导出的 TorchScript 策略产物。
+
 | 字段 | 内容 |
 |------|------|
 | 机构 | 傅利叶智能 |
@@ -51,6 +56,8 @@ institutions:
 3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
 
 ## 局限与风险
+
+导出权重并不能单独保证 MuJoCo 或机载映射接对；须保持关节排列、观测及控制周期一致。
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
 - **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
@@ -105,6 +112,8 @@ sequenceDiagram
 图依据：FFTAI/Wiki-GRx-Gym@25693a5，读过 `README.md`、`legged_gym/legged_gym/scripts/train.py`、`play.py`（部分）、`legged_gym/legged_gym/utils/task_registry.py`（make_env、make_alg_runner）、`legged_gym/legged_gym/envs/n1/__init__.py`、`n1_config_main_body.py`（runner_class_name / class_name 行）、`envs/base/legged_robot_code.py`（step、post_physics_step 及相邻片段）、`rsl_rl/rsl_rl/runners/on_policy_runner.py` 与 `on_policy_runner_mirror.py`（learn 循环）、`algorithms/ppo_mirror.py`（头部）。`PPO.update` 内部、`ActorCriticMLP`、奖励函数与 `IsaacGym_Preview_4_Package`（NVIDIA 闭源二进制包）未读；`update_mirror()` 内部（及 `mirror_coef` 为 0 时的行为）未读。
 
 ## 参考来源
+
+- [固定版本原文核对](../../sources/repos/rank500-20261212-580.md)
 
 - [Wiki-GRx-Gym 源码归档](../../sources/repos/wiki-grx-gym.md)（<https://github.com/FFTAI/Wiki-GRx-Gym>）
 

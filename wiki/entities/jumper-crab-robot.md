@@ -2,7 +2,7 @@
 type: entity
 tags: [robot, hexapod, locomotion, reinforcement-learning, simulation, sim2real, kingkong-robotics]
 status: complete
-updated: 2026-10-04
+updated: 2026-12-12
 related:
   - ../tasks/locomotion.md
   - ./mjlab.md
@@ -11,10 +11,12 @@ related:
   - ../methods/ppo.md
   - ../concepts/sim2real.md
 sources:
+  - ../../sources/repos/last500-20261212-0058-jumper-crab-robot.md
   - ../../sources/repos/kingkong_jumper.md
   - ../../sources/sites/kingkong_jumper.md
 summary: "Jumper 是 KingKongRobotics 的开源仿蟹六足机器人及 MuJoCo/mjlab 强化学习栈：覆盖多任务 PPO 训练、CPU/GPU 仿真、ONNX 导出和统一部署包；项目文档仍将板端推理与 1 kHz 真机闭环列为待验证边界。"
 code: https://github.com/KingKongRobotics/jumper
+original: ../../sources/repos/last500-20261212-0058-jumper-crab-robot.md
 ---
 
 # Jumper 六足机器人与训练部署栈
@@ -160,6 +162,8 @@ sequenceDiagram
 - [Sim2Real](../concepts/sim2real.md) — 仿真模型、执行器与真机验证边界
 
 ## 参考来源
+
+- [一手原文核对](../../sources/repos/last500-20261212-0058-jumper-crab-robot.md)：官方仓把皮肤、训练策略及场景资产放在独立工具入口；导出 .skin 只更改视觉外观，不会自动生成匹配的运动策略。
 
 - [Jumper 仓库归档](../../sources/repos/kingkong_jumper.md)
 - [Jumper 官方产品页归档](../../sources/sites/kingkong_jumper.md)

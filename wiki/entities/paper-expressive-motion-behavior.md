@@ -21,6 +21,8 @@ sources:
   - ../../sources/sites/expressive-motion-behavior.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 summary: "Expressive Motion Behavior（arXiv:2610.35615）：把动画原则写入动态运动基元，再由多模态基础模型生成和调节全身手势。"
+original:
+  - ../../sources/papers/last500-20261212-rank-272.md
 ---
 
 # Expressive Motion Behavior（arXiv:2610.35615）
@@ -36,6 +38,14 @@ summary: "Expressive Motion Behavior（arXiv:2610.35615）：把动画原则写�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | Expressive Motion Behavior | Context-Aware Generation and Modulation of Expressive Motion Behavior using Multimodal Foundation Models | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+动作的可理解性依赖任务、用户与机体形态；观察到偏好不证明运动动力学或社交安全。
+
+## 局限与风险
+
+动作的可理解性依赖任务、用户与机体形态；观察到偏好不证明运动动力学或社交安全。
 
 ## 为什么重要
 
@@ -110,3 +120,12 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2610.35615)
 - [项目页](https://gen-mod-expressive-motion-behavior.github.io/)
 - [https://github.com/TillHielscher/gen-mod-expressive-motion-behavior](https://github.com/TillHielscher/gen-mod-expressive-motion-behavior)
+
+
+## 一手证据核对：表达动作生成、情境调节与评测
+
+研究把多模态情境用于选择/调制表达性动作，并分开观察产生行为与人对表达的解读。
+
+动作的可理解性依赖任务、用户与机体形态；观察到偏好不证明运动动力学或社交安全。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-272.md)。

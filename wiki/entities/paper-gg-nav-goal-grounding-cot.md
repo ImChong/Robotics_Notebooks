@@ -22,6 +22,8 @@ sources:
   - ../../sources/sites/gg-nav-goal-grounding-cot.md
   - ../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md
 summary: "GG-Nav（arXiv:2610.14541）：结构化推理先把中间帧转为目标证据，再结合当前观察决定行动或追问；覆盖目标导航基准与 Go2 真机。"
+original:
+  - ../../sources/papers/last500-20261212-rank-317.md
 ---
 
 # GG-Nav（arXiv:2610.14541）
@@ -39,6 +41,14 @@ summary: "GG-Nav（arXiv:2610.14541）：结构化推理先把中间帧转为目
 | CoT | Chain-of-Thought | 思维链 |
 | ObjNav | Object Navigation | 目标导航 |
 | NFM | Navigation Foundation Model | 导航基础模型 |
+
+## 工程实践
+
+空间指令成功受观测与候选历史影响，不能把同一模型跨基准分数当普适导航性能。
+
+## 局限与风险
+
+空间指令成功受观测与候选历史影响，不能把同一模型跨基准分数当普适导航性能。
 
 ## 为什么重要
 
@@ -110,3 +120,12 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2610.14541)
 - [项目页](https://duangzhu.github.io/GG-Nav-Project-Page/)
 - [https://github.com/DuangZhu/GG_Nav](https://github.com/DuangZhu/GG_Nav)
+
+
+## 一手证据核对：表 1–5 与对话帧保留
+
+作者将定位目标与阶段推理误差拆分，表 2 同时包含 HM3D ObjectNav 及两个交互基准，表 5 专测对话帧预算。
+
+空间指令成功受观测与候选历史影响，不能把同一模型跨基准分数当普适导航性能。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-317.md)。

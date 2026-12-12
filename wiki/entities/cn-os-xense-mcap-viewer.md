@@ -1,13 +1,16 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original:
+  - ../../sources/repos/rank500-20261212-586.md
 sources:
+  - ../../sources/repos/rank500-20261212-586.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/xense-mcap-viewer.md
 summary: "千觉机器人 开源项目 xense-mcap-viewer（工程与工具）：触觉数据 MCAP 可视化工具…"
@@ -38,6 +41,8 @@ institutions:
 
 ## 核心原理
 
+查看器读 MCAP、ROS1 bag、ROS2 db3、HDF5 和 BVH，区分独立网页与嵌入 TacFlow 两种形态。
+
 | 字段 | 内容 |
 |------|------|
 | 机构 | 千觉机器人 |
@@ -51,6 +56,8 @@ institutions:
 3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
 
 ## 局限与风险
+
+HTTP Range 是远端文件读取机制，不意味着远端资源不接触网络；格式支持也不验证记录时钟与标定。
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
 - **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
@@ -117,6 +124,8 @@ sequenceDiagram
 - [机器人传感器接口与集成](../methods/robot-sensor-integration.md)：对照相关方法与适用场景。
 
 ## 参考来源
+
+- [固定版本原文核对](../../sources/repos/rank500-20261212-586.md)
 
 - [xense-mcap-viewer 源码归档](../../sources/repos/xense-mcap-viewer.md)（<https://github.com/XenseRobotics-AI/xense-mcap-viewer>）
 

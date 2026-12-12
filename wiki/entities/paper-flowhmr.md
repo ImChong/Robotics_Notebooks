@@ -16,11 +16,17 @@ sources:
   - ../../sources/sites/flowhmr-project.md
   - ../../sources/repos/flowhmr.md
 summary: "单目视频经条件流匹配生成全局人体、手部及轨迹，再以物理跟踪奖励进行 GRPO 后训练。"
+original:
+  - ../../sources/papers/last500-20261212-rank-289.md
 ---
 
 # FlowHMR: Physically Plausible Motion Capture from Video
 
 单目视频经条件流匹配生成全局人体、手部及轨迹，再以物理跟踪奖励进行 GRPO 后训练。
+
+## 一句话定义
+
+Wild-4K 表 1 区分人类盲评及 PHC+ 中的仿真物理跟踪，其中作者报告 82.47% 对 GVHMR 的 62.82%；RICH 的重建指标另列。
 
 ## 英文缩写速查
 
@@ -29,6 +35,14 @@ summary: "单目视频经条件流匹配生成全局人体、手部及轨迹，�
 | FM | Flow Matching | 条件动作生成
 | GRPO | Group Relative Policy Optimization | 物理奖励后训练
 | PHC | Physics-based Humanoid Control | 仿真跟踪控制器 |
+
+## 为什么重要
+
+Wild-4K 表 1 区分人类盲评及 PHC+ 中的仿真物理跟踪，其中作者报告 82.47% 对 GVHMR 的 62.82%；RICH 的重建指标另列。
+
+## 核心原理
+
+Wild-4K 表 1 区分人类盲评及 PHC+ 中的仿真物理跟踪，其中作者报告 82.47% 对 GVHMR 的 62.82%；RICH 的重建指标另列。
 
 ## 核心信息
 
@@ -93,3 +107,12 @@ Wild-4K 上 PHC+ 仿真跟踪成功率从 base 的 78.79% 提升至 82.47%；这
 ## 推荐继续阅读
 
 - [原论文](https://arxiv.org/abs/2610.03691)
+
+
+## 一手证据核对：表 1–2 与重建/执行验证
+
+Wild-4K 表 1 区分人类盲评及 PHC+ 中的仿真物理跟踪，其中作者报告 82.47% 对 GVHMR 的 62.82%；RICH 的重建指标另列。
+
+视频重建与动作可执行性不是同一结论；仿真物理跟踪也不代表真机已经成功重放。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-289.md)。

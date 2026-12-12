@@ -6,7 +6,7 @@ tags:
   - world-model
   - perception
 status: complete
-updated: 2026-11-04
+updated: 2026-12-12
 arxiv: "2611.02884"
 project: https://hwanggb.github.io/AnchorHEC/
 related:
@@ -16,10 +16,12 @@ related:
   - ../overview/embodied-station-2026-11-04-57-papers-technology-map.md
   - ../queries/robot-perception-stack-selection-loop.md
 sources:
+  - ../../sources/papers/last500-20261212-0112-paper-anchorhec.md
   - ../../sources/papers/anchorhec_arxiv_2611_02884.md
   - ../../sources/sites/anchorhec.md
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
 summary: "AnchorHEC（arXiv:2611.02884）：结合RGB重建和正运动学，先精化腕相机，再用度量场景点定位固定相机；围绕无标靶联合标定处理重建尺度误差，并保留物理机器人验证。"
+original: ../../sources/papers/last500-20261212-0112-paper-anchorhec.md
 ---
 
 # AnchorHEC（arXiv:2611.02884）
@@ -82,6 +84,14 @@ flowchart LR
 2. 核心机制：结合RGB重建和正运动学，先精化腕相机，再用度量场景点定位固定相机；围绕无标靶联合标定处理重建尺度误差，并保留物理机器人验证。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践：复核边界
+
+手眼误差与基座坐标配准应分测，结果非导航/操作成功率。
+
+## 局限与风险
+
+手眼误差与基座坐标配准应分测，结果非导航/操作成功率。
+
 ## 关联页面
 
 - [world-action-models](../concepts/world-action-models.md)
@@ -91,6 +101,8 @@ flowchart LR
 - [机器人视觉感知栈选型闭环（知识链）](../queries/robot-perception-stack-selection-loop.md)
 
 ## 参考来源
+
+- [一手原文核对](../../sources/papers/last500-20261212-0112-paper-anchorhec.md)：表 IV 把房间与桌面分别报告，同时区分腕部与固定相机以及姿态预算；少姿态时部分对照缺输出，不能把跳过的样本直接当作零误差。
 
 - [anchorhec_arxiv_2611_02884.md](../../sources/papers/anchorhec_arxiv_2611_02884.md)
 - [wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md](../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md)

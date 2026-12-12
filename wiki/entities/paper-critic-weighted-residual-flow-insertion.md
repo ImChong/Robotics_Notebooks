@@ -5,14 +5,17 @@ tags:
   - imitation-learning
   - manipulation
 status: complete
-updated: 2026-10-26
+updated: 2026-12-12
 arxiv: "2610.29117"
 project_id: critic-weighted-residual-flow-insertion
 related:
   - ../overview/senlanke-weekly-2026-10-19-23-manipulation-technology-map.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-205.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-205.md
   - ../../sources/papers/critic-weighted-residual-flow-insertion_arxiv_2610_29117.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md
 summary: "Critic-Weighted Residual Flow：学习吸收纠正：面向视觉插入任务的 Critic 加权残差 Flow（arXiv:2610.29117）：将 Critic 加权与残差 Flow 结合，研究利用纠正反馈优化视觉插入策略，使策略能够学习更有效的误差补偿行为。"
@@ -109,6 +112,20 @@ flowchart TD
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 工程实践
+
+联合看成功率、学习曲线面积、失败类别及每任务试验次数，而非只看最佳检查点。
+
+## 局限与风险
+
+校正被吸收的结果限于这五类实际任务和原基策略，不能外推到新材料与未验证接触。
+
+### 原文核对：证据与适用边界
+
+§V 说明成功率由最后三个预先指定的评测时间点平均，表中的 Power、USB、Key、Cable、Thread 是分项任务。
+
+校正被吸收的结果限于这五类实际任务和原基策略，不能外推到新材料与未验证接触。
+
 ## 关联页面
 
 - [senlanke-weekly-2026-10-19-23-manipulation-technology-map](../overview/senlanke-weekly-2026-10-19-23-manipulation-technology-map.md)
@@ -116,6 +133,8 @@ flowchart TD
 - [vla](../methods/vla.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-205.md)
 
 - [critic-weighted-residual-flow-insertion_arxiv_2610_29117.md](../../sources/papers/critic-weighted-residual-flow-insertion_arxiv_2610_29117.md)
 - [wechat_senlanke_weekly_manipulation_2026-10-19_23.md](../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md)

@@ -1,13 +1,16 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original:
+  - ../../sources/repos/rank500-20261212-584.md
 sources:
+  - ../../sources/repos/rank500-20261212-584.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/wuji-retargeting.md
 summary: "舞肌科技 开源项目 wuji-retargeting（动作重定向）：把Vision Pro获得的人手追踪结果映射为Wuji Hand可执行关节目标，为遥操作和示范采集提供人手到机器人手的映射入口。…"
@@ -38,6 +41,8 @@ institutions:
 
 ## 核心原理
 
+作者推荐 Wuji Glove 的实时路径，并提供可重放记录与关键向量优化；输入姿态先改写为机械手关节目标。
+
 | 字段 | 内容 |
 |------|------|
 | 机构 | 舞肌科技 |
@@ -51,6 +56,8 @@ institutions:
 3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
 
 ## 局限与风险
+
+重定向目标不是力控命令或已校准安全边界；换输入设备需区分坐标系、关节约束和时间戳。
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
 - **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
@@ -111,6 +118,8 @@ sequenceDiagram
 - [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md)
 
 ## 参考来源
+
+- [固定版本原文核对](../../sources/repos/rank500-20261212-584.md)
 
 - [wuji-retargeting 源码归档](../../sources/repos/wuji-retargeting.md)（<https://github.com/wuji-technology/wuji-retargeting>）
 

@@ -6,13 +6,16 @@ tags:
   - humanoid
   - sim2real
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 code: https://github.com/YanjieZe/awesome-humanoid-robot-learning
 related:
   - ../comparisons/sim2real-four-routes-identifiability.md
   - ../overview/freedof-sim2real-44-papers-technology-map.md
   - ../concepts/sim2real.md
+original:
+  - ../../sources/repos/last500-inbound-health-20261212-152.md
 sources:
+  - ../../sources/repos/last500-inbound-health-20261212-152.md
   - ../../sources/papers/freedof_sim2real_44_awesome-humanoid-robot-learning.md
   - ../../sources/papers/freedof_sim2real_44_catalog.md
   - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
@@ -89,6 +92,20 @@ sequenceDiagram
 2. 机制要点：社区策展 README + 分类链接。…
 3. 部署/复现前请对照原文与项目页，勿直接外推公众号数字。
 
+## 工程实践
+
+将清单用作发现入口；阅读每篇论文时另核对作者原文、代码范围及重复收录。
+
+## 局限与风险
+
+开源符号是维护者的索引标记，不替代执行、复现或代码许可核验。
+
+### 原文核对：证据与适用边界
+
+Basic Info 说明按任务分组、优先收录有真实机器人试验者，用星号标记维护者认定的公开代码；分类含模拟基准和人体动作分析。
+
+开源符号是维护者的索引标记，不替代执行、复现或代码许可核验。
+
 ## 关联页面
 
 - [Sim2Real 四条路线（可辨识性）](../comparisons/sim2real-four-routes-identifiability.md)
@@ -99,6 +116,8 @@ sequenceDiagram
 - [机器人策略学习流程](../methods/robot-policy-learning.md)：了解任务、训练信号与策略评估。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/repos/last500-inbound-health-20261212-152.md)
 
 - [freedof_sim2real_44_awesome-humanoid-robot-learning.md](../../sources/papers/freedof_sim2real_44_awesome-humanoid-robot-learning.md)
 - [wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md](../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md)

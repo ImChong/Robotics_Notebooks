@@ -6,13 +6,15 @@ tags:
   - data-collection
   - cross-embodiment
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
 arxiv: "2609.18650"
 related:
   - ../concepts/data-flywheel.md
   - ../methods/imitation-learning.md
   - ../tasks/manipulation.md
+original: ../../sources/papers/last500-20261212-497.md
 sources:
+  - ../../sources/papers/last500-20261212-497.md
   - ../../sources/papers/project-kitchen_arxiv_2609_18650.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-09-14_18.md
 summary: "Project Kitchen（arXiv:2609.18650）：VR 游戏化无机器人数据采集；Game2Policy 提取 embodiment-invariant affordance 预训练，再 few-shot 真机联合微调；仿真 +10pp、真机 +18.3pp。"
@@ -100,6 +102,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-497.md)
+
 - [project-kitchen_arxiv_2609_18650.md](../../sources/papers/project-kitchen_arxiv_2609_18650.md)
 - [wechat_senlanke_weekly_manipulation_2026-09-14_18.md](../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-09-14_18.md)
 - [arXiv:2609.18650](https://arxiv.org/abs/2609.18650)
@@ -108,3 +112,19 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2609.18650)
+
+
+## 原文边界核对
+
+表 III 的少样本实机协议中，游戏数据预训练使论文所列一组策略总体成功从 30/60 到 41/60。
+
+游戏控制的运动变量不是实机关节观测；结果只覆盖作者指定的任务、相机和训练设置。
+
+## 工程实践
+
+游戏控制的运动变量不是实机关节观测；结果只覆盖作者指定的任务、相机和训练设置。
+
+
+## 局限与风险
+
+游戏控制的运动变量不是实机关节观测；结果只覆盖作者指定的任务、相机和训练设置。

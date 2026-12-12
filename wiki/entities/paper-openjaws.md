@@ -6,7 +6,7 @@ tags:
   - data-collection
   - demonstration
 status: complete
-updated: 2026-10-28
+updated: 2026-12-12
 arxiv: "2610.36598"
 project: https://open-jaws.github.io/
 related:
@@ -15,10 +15,12 @@ related:
   - ../methods/imitation-learning.md
   - ../overview/embodied-station-2026-10-28-59-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-453-openjaws.md
   - ../../sources/papers/openjaws_arxiv_2610_36598.md
   - ../../sources/sites/openjaws.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 summary: "OpenJaws（arXiv:2610.36598）：用低成本双目相机恢复有尺度的手持轨迹，配合模块化夹爪减少采集到部署的接口变化。"
+original: ../../sources/papers/health-next500-453-openjaws.md
 ---
 
 # OpenJaws（arXiv:2610.36598）
@@ -92,6 +94,20 @@ flowchart TD
 2. 核心机制：用低成本双目相机恢复有尺度的手持轨迹，配合模块化夹爪减少采集到部署的接口变化。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+先核对手持采集器标定和示范轨迹时间对齐，再比较下游策略。
+
+## 局限与风险
+
+物料价不含不同地区制造、装配和重复标定；不能当作闭环复现保证。
+
+## 一手资料复核
+
+表 I 的成本为大致物料价，而 OpenJaws 的明细在附录 D；双目定位为示范时获得轨迹，不是自主策略的结果。
+
+物料价不含不同地区制造、装配和重复标定；不能当作闭环复现保证。
+
 ## 关联页面
 
 - [embodied-data-collection-four-layers-taxonomy](../concepts/embodied-data-collection-four-layers-taxonomy.md)
@@ -101,6 +117,8 @@ flowchart TD
 - [embodied-station-2026-10-28-59-papers-technology-map](../overview/embodied-station-2026-10-28-59-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-453-openjaws.md)
 
 - [openjaws_arxiv_2610_36598.md](../../sources/papers/openjaws_arxiv_2610_36598.md)
 - [wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md](../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md)

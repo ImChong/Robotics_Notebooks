@@ -6,7 +6,7 @@ tags:
   - manipulation
   - contact-rich
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 arxiv: "2610.33852"
 project: https://janebek.github.io/AdaDexTrack/
 code: https://github.com/Janebek/AdaDexTrack
@@ -17,11 +17,13 @@ related:
   - ../concepts/motion-retargeting.md
   - ../overview/embodied-station-2026-10-28-59-papers-technology-map.md
 sources:
+  - ../../sources/papers/last500-20261212-0095-paper-adadextrack.md
   - ../../sources/papers/adadextrack_arxiv_2610_33852.md
   - ../../sources/repos/adadextrack.md
   - ../../sources/sites/adadextrack.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 summary: "AdaDexTrack（arXiv:2610.33852）：先蒸馏通用灵巧追踪器，再用闭环调制器持续调整参考轨迹、物体表征和位置目标。"
+original: ../../sources/papers/last500-20261212-0095-paper-adadextrack.md
 ---
 
 # AdaDexTrack（arXiv:2610.33852）
@@ -91,6 +93,14 @@ sequenceDiagram
 2. 核心机制：先蒸馏通用灵巧追踪器，再用闭环调制器持续调整参考轨迹、物体表征和位置目标。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践：复核边界
+
+没有运行真实灵巧手；模型同类任务的手—物轨迹跟踪不保证任意物体都能重现。
+
+## 局限与风险
+
+没有运行真实灵巧手；模型同类任务的手—物轨迹跟踪不保证任意物体都能重现。
+
 ## 关联页面
 
 - [Imitation Learning (IL, 模仿学习)](../methods/imitation-learning.md) — 通用追踪器蒸馏与闭环调制分别承担示范技能转移和参考适配，需检查接触误差是否累积。
@@ -102,6 +112,8 @@ sequenceDiagram
 - [embodied-station-2026-10-28-59-papers-technology-map](../overview/embodied-station-2026-10-28-59-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手原文核对](../../sources/papers/last500-20261212-0095-paper-adadextrack.md)：表 1 消融区别通用跟踪器、调制组件和训练条件；表 2 的零样本迁移另报完成率，不能用同一分母混算。
 
 - [adadextrack_arxiv_2610_33852.md](../../sources/papers/adadextrack_arxiv_2610_33852.md)
 - [wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md](../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md)

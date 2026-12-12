@@ -6,7 +6,7 @@ tags:
   - data-collection
   - demonstration
 status: complete
-updated: 2026-10-29
+updated: 2026-12-12
 arxiv: "2610.28880"
 project: https://real2sem2real.github.io/
 related:
@@ -14,7 +14,9 @@ related:
   - ../methods/imitation-learning.md
   - ../tasks/teleoperation.md
   - ../overview/embodied-station-2026-10-29-58-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-518.md
 sources:
+  - ../../sources/papers/last500-20261212-518.md
   - ../../sources/papers/real2sem2real_arxiv_2610_28880.md
   - ../../sources/sites/real2sem2real.md
   - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
@@ -83,7 +85,7 @@ flowchart TD
 ## 实验与评测
 
 - 公众号未给具体数字，本页不引用。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -106,6 +108,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-518.md)
+
 - [real2sem2real_arxiv_2610_28880.md](../../sources/papers/real2sem2real_arxiv_2610_28880.md)
 - [wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md](../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md)
 - [arXiv:2610.28880](https://arxiv.org/abs/2610.28880)
@@ -115,3 +119,19 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.28880)
 - [项目页](https://real2sem2real.github.io/)
+
+
+## 原文边界核对
+
+图 8 将 xArm7 与 Franka Panda 两套真实评测分开，图 10 另考察 xArm7 放置任务的数据规模效应。
+
+单条人类示范不代表只使用一条训练轨迹，合成增强后再训练，不同机体和任务协议要单列。
+
+## 工程实践
+
+单条人类示范不代表只使用一条训练轨迹，合成增强后再训练，不同机体和任务协议要单列。
+
+
+## 局限与风险
+
+单条人类示范不代表只使用一条训练轨迹，合成增强后再训练，不同机体和任务协议要单列。

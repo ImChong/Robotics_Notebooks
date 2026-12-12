@@ -7,15 +7,17 @@ tags:
   - industry
   - humanoid-hardware
 status: complete
-updated: 2026-11-03
+updated: 2026-12-12
 related:
   - ../concepts/dexterous-hand-payload-core-metrics.md
   - ../entities/cn-os-rohand-gen2-urdf-ros2.md
   - ../entities/cn-os-rohand-ros2-pkg.md
   - ../concepts/dexterous-hand-industry-core-players.md
 sources:
+  - ../../sources/sites/last500-20261212-0080-oymotion-ohand.md
   - ../../sources/blogs/wechat_zane_hub_dexterous_hand_core_players_2026-11-03.md
 summary: "傲意科技从假肢与康复场景切入灵巧手，OHand 系列整手负载 30 kg、单指负载 10 kg，运动控制响应快。"
+original: ../../sources/sites/last500-20261212-0080-oymotion-ohand.md
 ---
 
 # 傲意科技 OHand 系列
@@ -88,6 +90,8 @@ flowchart LR
 - [机器人操作系统与末端执行器](../methods/robotic-manipulation-systems.md)：了解机械臂、末端与控制接口。
 
 ## 参考来源
+
+- [一手原文核对](../../sources/sites/last500-20261212-0080-oymotion-ohand.md)：OHand 官方页面归类为面向上肢使用的肌电假肢产品，手部模式/产品系列用途与工业机械臂版本的 ROHand 不等同。
 
 - [wechat_zane_hub_dexterous_hand_core_players_2026-11-03.md](../../sources/blogs/wechat_zane_hub_dexterous_hand_core_players_2026-11-03.md)
 - [原文（微信公众号）](https://mp.weixin.qq.com/s/GgZdcerpXldZ0C_KvwFBoA)

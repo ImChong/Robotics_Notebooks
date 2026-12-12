@@ -19,6 +19,8 @@ sources:
   - ../../sources/papers/ecl_arxiv_2610_12861.md
   - ../../sources/sites/ecl-project.md
 summary: "ECL（arXiv:2610.12861，河海大学）：用指令×动作注意力定位决策证据 token，遮挡后做反事实对比监督并按任务示范频次加权；LIBERO-Core-LT 上 MiniVLA 40.8→53.0、π0.5 40.3→47.2，真机 PIPER/xArm6 同向提升，部署零额外计算；代码仅匿名镜像。"
+original:
+  - ../../sources/papers/last500-20261212-rank-249.md
 ---
 
 # ECL：证据引导的反事实学习，缓解 VLA 长尾任务被头部动作压制
@@ -150,3 +152,12 @@ flowchart TB
 
 - [ECL 项目页](https://krlozhilderman287-creator.github.io/EVIDENCE-GUIDED-COUNTERFACTUAL-LEARNING-FOR-LONG-TAILED-ROBOTIC-POLICIES/)
 - [arXiv HTML 全文](https://arxiv.org/html/2610.12861v1)
+
+
+## 一手证据核对：表 1–2 与反事实数据消融
+
+LIBERO-Core-LT 用十项任务统计成功率，表 2 才分 AGILEX PIPER、xArm6 的真实测试；作者按证据挑选可补充的反事实示例。
+
+不能把合成反事实看作观察到的真机经验；需固定任务尾部分布、基本策略与评价样本。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-249.md)。

@@ -6,7 +6,7 @@ tags:
   - vla
   - policy-deployment
 status: complete
-updated: 2026-11-03
+updated: 2026-12-12
 arxiv: "2610.42141"
 project: https://roboarchitect-ai.github.io/
 code: https://github.com/roboarchitect-ai/RoboArchitect
@@ -15,7 +15,9 @@ related:
   - ../methods/imitation-learning.md
   - ../methods/reinforcement-learning.md
   - ../overview/embodied-station-2026-11-03-49-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-536.md
 sources:
+  - ../../sources/papers/last500-20261212-536.md
   - ../../sources/papers/roboarchitect_arxiv_2610_42141.md
   - ../../sources/repos/roboarchitect.md
   - ../../sources/sites/roboarchitect.md
@@ -76,7 +78,7 @@ sequenceDiagram
 ## 实验与评测
 
 - 公众号转述：评估区分优化用回合与保留场景，避免把接口调优误作零适配。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -99,6 +101,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-536.md)
+
 - [roboarchitect_arxiv_2610_42141.md](../../sources/papers/roboarchitect_arxiv_2610_42141.md)
 - [wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md](../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md)
 - [arXiv:2610.42141](https://arxiv.org/abs/2610.42141)
@@ -108,3 +112,19 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2610.42141)
 - [项目页](https://roboarchitect-ai.github.io/)
 - [https://github.com/roboarchitect-ai/RoboArchitect](https://github.com/roboarchitect-ai/RoboArchitect)
+
+
+## 原文边界核对
+
+论文指出 VLABench 表格采用进展分数，其他基准多用跨任务平均成功率，尽管文中统称 success rates。
+
+读跨基准表时须保留指标差异，不能把进度分误写成完成概率。
+
+## 工程实践
+
+读跨基准表时须保留指标差异，不能把进度分误写成完成概率。
+
+
+## 局限与风险
+
+读跨基准表时须保留指标差异，不能把进度分误写成完成概率。

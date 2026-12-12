@@ -6,16 +6,18 @@ tags:
   - system-identification
   - loco-manipulation
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
 arxiv: "2609.17832"
 related:
   - ../methods/model-predictive-control.md
   - ../tasks/loco-manipulation.md
   - ../methods/reinforcement-learning.md
 sources:
+  - ../../sources/papers/last500-20261212-0097-paper-adaptive-mhe.md
   - ../../sources/papers/adaptive-mhe_arxiv_2609_17832.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md
 summary: "Adaptive-MHE（arXiv:2609.17832）：滑动窗并行采样物理参数，以预测–实测误差在线辨识，再反馈给采样式 MPC；无需可微仿真或力传感。"
+original: ../../sources/papers/last500-20261212-0097-paper-adaptive-mhe.md
 ---
 
 # Adaptive-MHE（arXiv:2609.17832）
@@ -91,6 +93,14 @@ flowchart TD
 2. 指标须连同实验条件解读（仿真/真机、平台、成功阈值）。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 工程实践：复核边界
+
+该非平稳质量仿真不证明任意材质地面真机恢复。
+
+## 局限与风险
+
+该非平稳质量仿真不证明任意材质地面真机恢复。
+
 ## 关联页面
 
 - [model-predictive-control](../methods/model-predictive-control.md)
@@ -98,6 +108,8 @@ flowchart TD
 - [reinforcement-learning](../methods/reinforcement-learning.md)
 
 ## 参考来源
+
+- [一手原文核对](../../sources/papers/last500-20261212-0097-paper-adaptive-mhe.md)：表 I 的扰动推箱仿真中，15 个种子下固定参数基线 13.33%，在线估计 86.7%，参数真值参考 100%；三个是不同可见信息的对照。
 
 - [adaptive-mhe_arxiv_2609_17832.md](../../sources/papers/adaptive-mhe_arxiv_2609_17832.md)
 - [wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md)

@@ -6,7 +6,7 @@ tags:
   - vla
   - policy-learning
 status: complete
-updated: 2026-11-01
+updated: 2026-12-12
 arxiv: "2610.24674"
 project: https://nise-robotics.github.io/
 related:
@@ -15,10 +15,12 @@ related:
   - ../methods/reinforcement-learning.md
   - ../overview/embodied-station-2026-11-01-56-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-435-noise-invariant-spatial-encoding.md
   - ../../sources/papers/noise_invariant_spatial_encoding_arxiv_2610_24674.md
   - ../../sources/sites/noise-invariant-spatial-encoding.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
 summary: "Noise-Invariant Spatial Encoding（arXiv:2610.24674）：NISE结合跨视角监督和带位置不确定性的注意力，应对缺失深度与错误表面；仿真及透明、反光物体真机验证，但多视角共同错误仍难消除。"
+original: ../../sources/papers/health-next500-435-noise-invariant-spatial-encoding.md
 ---
 
 # Noise-Invariant Spatial Encoding（arXiv:2610.24674）
@@ -97,6 +99,20 @@ flowchart TD
 2. 核心机制：NISE结合跨视角监督和带位置不确定性的注意力，应对缺失深度与错误表面；仿真及透明、反光物体真机验证，但多视角共同错误仍难消除。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+实际验收须记录传感器故障类型和程度，不能以干净深度平均代表抗干扰。
+
+## 局限与风险
+
+结果依赖注噪模型和所选模拟任务，未证明真实传感器各种掉线、遮挡的鲁棒性。
+
+## 一手资料复核
+
+表 1 是干净深度下 PerAct-18 逐任务；表 2 把轻度、饱和深度破坏与干净对照分开；表 3 固定冻结视觉编码器作消融。
+
+结果依赖注噪模型和所选模拟任务，未证明真实传感器各种掉线、遮挡的鲁棒性。
+
 ## 关联页面
 
 - [vla](../methods/vla.md)
@@ -105,6 +121,8 @@ flowchart TD
 - [embodied-station-2026-11-01-56-papers-technology-map](../overview/embodied-station-2026-11-01-56-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-435-noise-invariant-spatial-encoding.md)
 
 - [noise_invariant_spatial_encoding_arxiv_2610_24674.md](../../sources/papers/noise_invariant_spatial_encoding_arxiv_2610_24674.md)
 - [wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md](../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md)

@@ -19,6 +19,8 @@ sources:
   - ../../sources/repos/gpu_incremental_edt.md
   - ../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md
 summary: "GPU Incremental EDT（arXiv:2610.41667）：通过 GPU 并行计算局部距离信息，并将新观测融合进全局距离场，服务移动机器人规划。"
+original:
+  - ../../sources/papers/last500-20261212-rank-326.md
 ---
 
 # GPU Incremental EDT（arXiv:2610.41667）
@@ -34,6 +36,14 @@ summary: "GPU Incremental EDT（arXiv:2610.41667）：通过 GPU 并行计算局
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | GPU Incremental EDT | GPU-accelerated Incremental Euclidean Distance Transform for Online Motion Planning of Mobile Robots | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+距离场更新与整条避障控制链的延迟分开测，并记录地图增量和硬件配置。
+
+## 局限与风险
+
+距离场更新与整条避障控制链的延迟分开测，并记录地图增量和硬件配置。
 
 ## 为什么重要
 
@@ -105,3 +115,12 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.41667)
 - [https://github.com/JINXER000/GIE-mapping](https://github.com/JINXER000/GIE-mapping)
+
+
+## 一手证据核对：表 I–II 与在线距离场
+
+表 I 比较批处理 EDT 的内存访问，表 II 测不同分辨率的全局集成；两者的计时范围不同。
+
+距离场更新与整条避障控制链的延迟分开测，并记录地图增量和硬件配置。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-326.md)。

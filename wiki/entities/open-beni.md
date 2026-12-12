@@ -6,21 +6,27 @@ project: https://huggingface.co/spaces/mondo-robotics/open-beni
 code: https://github.com/Mondo-Robotics/open-beni
 tags: [repo, mondo-robotics, humanoid, wheeled-legged, reinforcement-learning, mjlab, mujoco, locomotion, recovery, jumping]
 status: complete
-updated: 2026-10-16
+updated: 2026-12-12
 related:
   - ./mjlab.md
   - ../methods/reinforcement-learning.md
   - ../tasks/locomotion.md
   - ../tasks/balance-recovery.md
 sources:
+  - ../../sources/repos/last500-20261212-0077-open-beni.md
   - ../../sources/sites/open-beni.md
   - ../../sources/repos/mondo-robotics-open-beni.md
 summary: "Open-BENI 是 BENI 轮式双足机器人的开源强化学习与仿真项目，使用 mjlab / MuJoCo Warp 训练速度跟踪、恢复和跳跃策略，并提供 MuJoCo + ONNX 浏览器游戏及 ONNX/MNN 导出路径。"
+original: ../../sources/repos/last500-20261212-0077-open-beni.md
 ---
 
 # Open-BENI（BENI 轮式双足机器人训练与仿真）
 
 **Open-BENI** 由摩多机器人（Mondo Robotics）发布，是一个围绕 BENI 轮式双足机器人的开源项目：用 mjlab 和 MuJoCo Warp 训练速度跟踪、跌倒恢复与跳跃策略，并提供 Viser 回放、ONNX/MNN 导出和浏览器端 MuJoCo + ONNX 游戏。
+
+## 一句话定义
+
+OpenBENI 在浏览器里把机器人策略与虚拟赛道及操作输入组合成互动模拟。
 
 ## 英文缩写速查
 
@@ -111,6 +117,10 @@ uv run python -m beni_rl.train Beni-Jump-Flat \
 
 仓库公开了训练和仿真入口，但这不能单独证明策略已在真实 BENI 硬件上完成验证，也不等于提供了完整的真机部署驱动与安全认证。训练结果受 GPU、依赖版本和 checkpoint 影响；复现实验时应以仓库当前 README、配置和具体 checkpoint 为准。
 
+## 核心机制
+
+公开仓将浏览器里的 MuJoCo WebAssembly 仿真、ONNX 推理、训练源码及模型资产分别列出；交互成功是游戏内表现。
+
 ## 关联页面
 
 - [mjlab](./mjlab.md) — Open-BENI 使用的训练仿真框架
@@ -119,6 +129,8 @@ uv run python -m beni_rl.train Beni-Jump-Flat \
 - [Balance Recovery](../tasks/balance-recovery.md) — 与跌倒恢复行为相关的任务知识
 
 ## 参考来源
+
+- [一手原文核对](../../sources/repos/last500-20261212-0077-open-beni.md)：公开仓将浏览器里的 MuJoCo WebAssembly 仿真、ONNX 推理、训练源码及模型资产分别列出；交互成功是游戏内表现。
 
 - [Open-BENI 项目页与在线演示](../../sources/sites/open-beni.md)
 - [Mondo-Robotics/open-beni 仓库归档](../../sources/repos/mondo-robotics-open-beni.md)

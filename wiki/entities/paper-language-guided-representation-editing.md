@@ -6,7 +6,7 @@ tags:
   - vla
   - policy-learning
 status: complete
-updated: 2026-10-29
+updated: 2026-12-12
 arxiv: "2610.28893"
 project: https://mit-clear-lab.github.io/FLEX/
 related:
@@ -15,10 +15,12 @@ related:
   - ../methods/reinforcement-learning.md
   - ../overview/embodied-station-2026-10-29-58-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-379-language-guided-representation-editing.md
   - ../../sources/papers/language_guided_representation_editing_arxiv_2610_28893.md
   - ../../sources/sites/language-guided-representation-editing.md
   - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
 summary: "Language-Guided Representation Editing（arXiv:2610.28893）：FLEX用语言反馈添加缺失特征、泛化过窄特征并屏蔽无关项；二维导航、Franka操作及真实用户研究检验交互修正，目前主要面向准静态刚体任务。"
+original: ../../sources/papers/health-next500-379-language-guided-representation-editing.md
 ---
 
 # Language-Guided Representation Editing（arXiv:2610.28893）
@@ -87,6 +89,20 @@ flowchart TD
 2. 核心机制：FLEX用语言反馈添加缺失特征、泛化过窄特征并屏蔽无关项；二维导航、Franka操作及真实用户研究检验交互修正，目前主要面向准静态刚体任务。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+分别建立缺失特征、泛化特征和应忽略特征的同协议对照；归一化奖励不写成成功率。
+
+## 局限与风险
+
+§6 明示操作部分聚焦准静态刚体；不据此证明动态或可变形任务可迁移。
+
+## 一手资料复核
+
+表 1 的 2D 导航同时含添加、泛化和屏蔽三类错配时，FLEX 平均归一化奖励 0.99 ± 0.01（标准误），MFE 0.83 ± 0.02。
+
+§6 明示操作部分聚焦准静态刚体；不据此证明动态或可变形任务可迁移。
+
 ## 关联页面
 
 - [vla](../methods/vla.md)
@@ -95,6 +111,8 @@ flowchart TD
 - [embodied-station-2026-10-29-58-papers-technology-map](../overview/embodied-station-2026-10-29-58-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-379-language-guided-representation-editing.md)
 
 - [language_guided_representation_editing_arxiv_2610_28893.md](../../sources/papers/language_guided_representation_editing_arxiv_2610_28893.md)
 - [wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md](../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md)

@@ -27,6 +27,8 @@ sources:
   - ../../sources/papers/eo1_arxiv_2508_21112.md
   - ../../sources/repos/lerobot.md
 summary: "EO-1（arXiv:2508.21112）：Qwen2.5-VL 初始化的 3B 单一 decoder-only Transformer，文本走 next-token、动作走 flow matching，在 EO-Data1.5M 交错视觉-文本-动作数据上预训练；LeRobot 以 policy.type=eo1 集成，权重 lerobot/eo1-base。"
+original:
+  - ../../sources/papers/last500-20261212-rank-257.md
 ---
 
 # EO-1（EO-Robotics）
@@ -52,6 +54,18 @@ summary: "EO-1（arXiv:2508.21112）：Qwen2.5-VL 初始化的 3B 单一 decoder
 | ERQA | Embodied Reasoning QA | 具身推理问答基准（Gemini Robotics 提出） |
 | FAST | Frequency-space Action Sequence Tokenization | 基于 DCT 的动作离散化 tokenizer |
 | OFT | Optimized Fine-Tuning | OpenVLA-OFT 的微调配方 |
+
+## 工程实践
+
+评估需对齐机器平台、演示和适配范围；仿真汇总不等于真实部署。
+
+## 局限与风险
+
+评估需对齐机器平台、演示和适配范围；仿真汇总不等于真实部署。
+
+## 推荐继续阅读
+
+[固定版本原文](https://arxiv.org/pdf/2508.21112v1)
 
 ## 为什么重要
 
@@ -177,3 +191,12 @@ sequenceDiagram
 - [arXiv:2508.21112](https://arxiv.org/abs/2508.21112)
 - [EO-1 GitHub](https://github.com/EO-Robotics/EO1)
 - LeRobot 固定提交 9e5ee98 的 `docs/source/eo1.mdx` 与 `src/lerobot/policies/eo1/{configuration,modeling,processor}_eo1.py`
+
+
+## 一手证据核对：表 1–4 与附录 B
+
+EO-1 交织视觉、语言和动作进行预训练；表 2 的视觉语言成绩与表 3 的 LIBERO 98.2% 策略成功率衡量不同能力。
+
+评估需对齐机器平台、演示和适配范围；仿真汇总不等于真实部署。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-257.md)。

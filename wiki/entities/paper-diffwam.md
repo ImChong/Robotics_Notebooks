@@ -4,7 +4,7 @@ project_id: diffwam
 project: https://zzmmzzm.github.io/diffwam.github.io/
 arxiv: "2609.39763"
 date: 2026-09-30
-updated: 2026-10-12
+updated: 2026-12-12
 status: complete
 venue: "arXiv / Technical Report 2026"
 tags: [paper, world-action-model, navigation, uav, geometry, distillation, latency, zju]
@@ -12,7 +12,10 @@ related:
   - ../concepts/world-action-models.md
   - ./paper-fast-wam.md
   - ../overview/navigation-slam-autonomy-stack.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-228.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-228.md
   - ../../sources/papers/diffwam_arxiv_2609_39763.md
   - ../../sources/sites/diffwam.md
 summary: "DiffWAM 用冻结 H3 早期预测特征和首帧几何直接读出 UAV 相机轨迹；FastDreamer 处理异步交接。区分标准四次/Flash 一次骨干计算、轨迹候选与飞控命令、端点 SR 与闭环成功，以及 archived Thor 延迟和当前解码器。"
@@ -198,6 +201,12 @@ Flash 优势是所报延迟下降，峰值内存未下降。Orin NX 16 GB 平台
 
 GPD 会继承生成与尺度偏差；动态障碍、安全过渡及 fallback 依赖实际飞行栈。本文未提供足以从精选演示计算真机总体成功率的完整记录。模型实现、权重和 benchmark 发布入口未找到；论文所称配套初始批次数据开放不等于全部 510K+ 样本可获取，第三方骨干许可也需分别核查。
 
+### 原文核对：证据与适用边界
+
+Table 2 按 IndoorUAV-VLA、UAV-FLOW-Sim 和 DiffWAM-1000 分开列成功率，Table 3 列历史 FastDreamer 管线的不同延迟条件。
+
+基准分数和隔离时延均不能作为真实复杂环境、避碰或安全保证。
+
 ## 关联页面
 
 - [世界–动作模型](../concepts/world-action-models.md)
@@ -208,6 +217,8 @@ GPD 会继承生成与尺度偏差；动态障碍、安全过渡及 fallback 依
 - [Generative World Models](../methods/generative-world-models.md)：对照相关方法与适用场景。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-228.md)
 
 - [论文归档](../../sources/papers/diffwam_arxiv_2609_39763.md)
 - [项目页及开放核查](../../sources/sites/diffwam.md)

@@ -11,6 +11,8 @@ related:
 sources:
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
 summary: "CoFiT在安全过滤器启用状态下微调跟踪策略，并输入约束信息和干预历史，使策略主动减少 过滤器修正"
+original:
+  - ../../sources/papers/last500-20261212-rank-279.md
 ---
 
 # 面向安全人形全身跟踪的过滤器感知微调
@@ -107,3 +109,12 @@ flowchart LR
 
 - [arXiv 原文](https://arxiv.org/abs/2610.02341)
 - [Locomotion任务页](../tasks/locomotion.md)
+
+
+## 一手证据核对：表 II–III 与受限跟踪
+
+训练把过滤器行为纳入微调；表 II 是生成场景的受约束跟踪，表 III 才是重复硬件测试。
+
+保持约束与保持跟踪是不同目标；报告内的硬件条件不是任意环境的防撞保证。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-279.md)。

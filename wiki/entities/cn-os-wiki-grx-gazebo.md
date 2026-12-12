@@ -1,13 +1,16 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original:
+  - ../../sources/repos/rank500-20261212-579.md
 sources:
+  - ../../sources/repos/rank500-20261212-579.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/wiki-grx-gazebo.md
 summary: "傅利叶智能 开源项目 Wiki-GRx-Gazebo（仿真环境）：官方仿真环境与模型接入：联调、策略回放与 Sim2Sim 验证…"
@@ -38,6 +41,8 @@ institutions:
 
 ## 核心原理
 
+作者把 Isaac Gym 训练策略载入 Gazebo 的 ROS Noetic 环境检验，README 明确列有 gr1t1 与 gr1t2 启动配置。
+
 | 字段 | 内容 |
 |------|------|
 | 机构 | 傅利叶智能 |
@@ -51,6 +56,8 @@ institutions:
 3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
 
 ## 局限与风险
+
+该后端仅验证仿真模型与策略连接，不是实机部署或可替代模型的传感闭环验收。
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
 - **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
@@ -105,6 +112,8 @@ sequenceDiagram
 图依据：FFTAI/Wiki-GRx-Gazebo@3617042，读过 `README.md`、`src/rl_sim/launch/gazebo_gr1t1.launch`、`src/rl_sim/config.yaml`（gr1t1 段）、`src/rl_sim/src/rl_sim.cpp`、`src/rl_sim/library/rl_sdk/rl_sdk.cpp`（StateController、KeyboardInterface、ReadYaml 部分）、`src/robot_joint_controller/src/robot_joint_controller.cpp`（update 与订阅部分）、`src/robots/gr1t1_description/config/robot_control.yaml`（头部）。`ComputePosition`/`ComputeTorques` 内部、`rl_sdk.hpp`、`loop.hpp` 与 gr1t2 的差异未读；STATE_RL_RUNNING 之后的 GETDOWN 分支未读完。
 
 ## 参考来源
+
+- [固定版本原文核对](../../sources/repos/rank500-20261212-579.md)
 
 - [Wiki-GRx-Gazebo 源码归档](../../sources/repos/wiki-grx-gazebo.md)（<https://github.com/FFTAI/Wiki-GRx-Gazebo>）
 

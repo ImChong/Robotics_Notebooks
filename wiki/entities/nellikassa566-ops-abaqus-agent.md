@@ -7,11 +7,13 @@ tags:
   - caa-cfd
   - fea
 status: complete
-updated: 2026-10-07
+updated: 2026-12-12
 summary: "Abaqus Agent（nellikassa566-ops/abaqus-agent）是以自然语言描述驱动 Abaqus 建模、网格、边界、提交作业和结果提取"
 sources:
+  - ../../sources/repos/last500-20261212-0075-nellikassa566-ops-abaqus-agent.md
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/nellikassa566-ops-abaqus-agent.md
+original: ../../sources/repos/last500-20261212-0075-nellikassa566-ops-abaqus-agent.md
 ---
 
 # Abaqus Agent（nellikassa566-ops/abaqus-agent）
@@ -95,6 +97,8 @@ sequenceDiagram
 - [Agent Tool-use Interface · 智能体工具调用接口](../methods/agent-tool-use-interface.md)：参考智能体工具调用接口设计，理解该代理如何经 MCP server 与插件接口调用 Abaqus 求解器并回收报错反馈。
 
 ## 参考来源
+
+- [一手原文核对](../../sources/repos/last500-20261212-0075-nellikassa566-ops-abaqus-agent.md)：Abaqus 输入文件生成、核对、提交作业及 odb 提取是不同阶段；无许可证、求解器或未开放项目时仅能检查接口边界。
 
 - [公众号文章原始资料归档](../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - [GitHub 仓库资料归档](../../sources/repos/nellikassa566-ops-abaqus-agent.md)

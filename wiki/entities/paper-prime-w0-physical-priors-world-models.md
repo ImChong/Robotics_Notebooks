@@ -5,14 +5,16 @@ tags:
   - world-action-model
   - manipulation
 status: complete
-updated: 2026-11-02
+updated: 2026-12-12
 arxiv: "2610.39528"
 project_id: prime-w0-physical-priors-world-models
 related:
   - ../overview/senlanke-weekly-2026-10-26-30-manipulation-technology-map.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
+original: ../../sources/papers/last500-20261212-494.md
 sources:
+  - ../../sources/papers/last500-20261212-494.md
   - ../../sources/papers/prime-w0-physical-priors-world-models_arxiv_2610_39528.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
 summary: "PRIME W0：利用世界模型物理先验进行具身操作（arXiv:2610.39528）：提出分层条件 Flow Matching 框架，结合 VLM 逐层 KV 注入、自适应 MoE 动作专家和异步世界模型子目标图像预测。同时引入历史视觉特征桥接和协方差结构噪声，使 Flow Match"
@@ -117,6 +119,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-494.md)
+
 - [prime-w0-physical-priors-world-models_arxiv_2610_39528.md](../../sources/papers/prime-w0-physical-priors-world-models_arxiv_2610_39528.md)
 - [wechat_senlanke_weekly_manipulation_2026-10-26_30.md](../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md)
 - [arXiv:2610.39528](https://arxiv.org/abs/2610.39528)
@@ -125,3 +129,19 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.39528)
+
+
+## 原文边界核对
+
+表 1 的 PRIME W0 在 LIBERO 平均 99.1%；表 2 的同硬件内部真机套件五类平均 78.1%，π0.5 为 69.1%。
+
+仿真和厂内真机任务协议不同，不将两组数字合成通用能力或安全保证。
+
+## 工程实践
+
+仿真和厂内真机任务协议不同，不将两组数字合成通用能力或安全保证。
+
+
+## 局限与风险
+
+仿真和厂内真机任务协议不同，不将两组数字合成通用能力或安全保证。

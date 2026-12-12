@@ -22,6 +22,8 @@ sources:
   - ../../sources/sites/gnomon4d.md
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
 summary: "Gnomon4D（arXiv:2611.02474）：联合预测视频、动作与四维几何运动场，把注意力集中到交互区域和抓放转换；借此连接无动作的人类视频预训练与机器人训练，关注几何表征的作用。"
+original:
+  - ../../sources/papers/last500-20261212-rank-322.md
 ---
 
 # Gnomon4D（arXiv:2611.02474）
@@ -37,6 +39,14 @@ summary: "Gnomon4D（arXiv:2611.02474）：联合预测视频、动作与四维�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | Gnomon4D | Gnomon4D: Learning Where and When to Focus for Geometric Motion-Grounded World-Action Modeling | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+首次完成与重新规划多次后的成功不宜混用；不能把生成几何一致当执行的安全证明。
+
+## 局限与风险
+
+首次完成与重新规划多次后的成功不宜混用；不能把生成几何一致当执行的安全证明。
 
 ## 为什么重要
 
@@ -110,3 +120,12 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2611.02474)
 - [项目页](https://droliven.github.io/Gnomon4D/)
 - [https://github.com/Droliven/Gnomon4D/blob/main/codes/](https://github.com/Droliven/Gnomon4D/blob/main/codes/)
+
+
+## 一手证据核对：表 1–3、10–11 与真机视觉扰动
+
+作者对模拟 RoboTwin/VLABench/RoboDojo 分开评价；实机任务计数与单独的视觉 OOD 计数置于两表。
+
+首次完成与重新规划多次后的成功不宜混用；不能把生成几何一致当执行的安全证明。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-322.md)。

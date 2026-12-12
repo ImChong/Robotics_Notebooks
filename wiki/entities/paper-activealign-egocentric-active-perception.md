@@ -4,7 +4,7 @@ tags:
   - paper
   - humanoid
 status: complete
-updated: 2026-11-02
+updated: 2026-12-12
 arxiv: "2610.36859"
 project_id: activealign-egocentric-active-perception
 related:
@@ -12,9 +12,11 @@ related:
   - ../tasks/humanoid-locomotion.md
   - ../methods/reinforcement-learning.md
 sources:
+  - ../../sources/papers/last500-20261212-0092-paper-activealign-egocentric-active-perception.md
   - ../../sources/papers/activealign-egocentric-active-perception_arxiv_2610_36859.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md
 summary: "ActiveAlign（主动感知）：ActiveAlign：通过主动感知对齐第一视角机器人操作（arXiv:2610.36859）：利用主动挥手动作和可微渲染完成手眼标定，再通过主动触碰及触觉反馈细化物体位姿；在 Unitree G1 上完成按钮和滑块等毫米级操作。"
+original: ../../sources/papers/last500-20261212-0092-paper-activealign-egocentric-active-perception.md
 ---
 
 # ActiveAlign（主动感知）：ActiveAlign：通过主动感知对齐第一视角机器人操作
@@ -103,6 +105,14 @@ flowchart TD
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 工程实践：复核边界
+
+仿真界面的相机姿态优化与真机带遮挡操作应分别评估。
+
+## 局限与风险
+
+仿真界面的相机姿态优化与真机带遮挡操作应分别评估。
+
 ## 关联页面
 
 - [senlanke-weekly-2026-10-26-30-humanoid-quadruped-technology-map](../overview/senlanke-weekly-2026-10-26-30-humanoid-quadruped-technology-map.md)
@@ -110,6 +120,8 @@ flowchart TD
 - [reinforcement-learning](../methods/reinforcement-learning.md)
 
 ## 参考来源
+
+- [一手原文核对](../../sources/papers/last500-20261212-0092-paper-activealign-egocentric-active-perception.md)：表 3 的 G1 留出视角 PSNR 为 33.13，Franka 为 27.63；不同机身在同图像指标上的结果不代表物理抓取成功率。
 
 - [activealign-egocentric-active-perception_arxiv_2610_36859.md](../../sources/papers/activealign-egocentric-active-perception_arxiv_2610_36859.md)
 - [wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md)

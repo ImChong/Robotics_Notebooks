@@ -16,6 +16,8 @@ sources:
   - ../../sources/papers/focusvla-future-intent-view-routing_arxiv_2610_31423.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md
 summary: "FocusVLA：基于未来意图引导的视觉语言动作模型动态视角路由（arXiv:2610.31423）：将未来操作意图引入视角路由，根据即将执行的动作动态选择视觉信息，使视觉处理与后续操作需求相匹配。论文已被 CoRL 2026 接收。"
+original:
+  - ../../sources/papers/last500-20261212-rank-293.md
 ---
 
 # FocusVLA：基于未来意图引导的视觉语言动作模型动态视角路由
@@ -32,6 +34,14 @@ summary: "FocusVLA：基于未来意图引导的视觉语言动作模型动态�
 |------|----------|----------|
 | VLA | Vision-Language-Action | 视觉–语言–动作模型 |
 | IL | Imitation Learning | 模仿学习 |
+
+## 工程实践
+
+不应把视角遮蔽对照当部署中的自动容错；多摄像头依赖标定与时序。
+
+## 局限与风险
+
+不应把视角遮蔽对照当部署中的自动容错；多摄像头依赖标定与时序。
 
 ## 为什么重要
 
@@ -119,3 +129,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.31423)
+
+
+## 一手证据核对：表 2–3、真机与视角遮蔽对照
+
+未来意图引导动态视角路由；作者用遮蔽全局视角区分不同信息来源，真机三任务均值 85.0% 与 RoboTwin 另分列。
+
+不应把视角遮蔽对照当部署中的自动容错；多摄像头依赖标定与时序。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-293.md)。

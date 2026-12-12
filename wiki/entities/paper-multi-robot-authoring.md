@@ -7,7 +7,7 @@ tags:
   - task-allocation
   - planning
 status: complete
-updated: 2026-11-01
+updated: 2026-12-12
 arxiv: "2610.22670"
 project: https://sites.google.com/view/multirobotauthoring/home
 related:
@@ -16,10 +16,12 @@ related:
   - ../concepts/sim2real.md
   - ../overview/embodied-station-2026-11-01-56-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-423-multi-robot-authoring.md
   - ../../sources/papers/multi_robot_authoring_arxiv_2610_22670.md
   - ../../sources/sites/multi-robot-authoring.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
 summary: "Multi-Robot Authoring（arXiv:2610.22670）：把图画表示成笔画图，比较整块分配与块内拆分的多机器人执行；仿真显示收益取决于图结构和路由，速度提升并不随机器人数线性增长。"
+original: ../../sources/papers/health-next500-423-multi-robot-authoring.md
 ---
 
 # Multi-Robot Authoring（arXiv:2610.22670）
@@ -92,6 +94,20 @@ flowchart TD
 2. 核心机制：把图画表示成笔画图，比较整块分配与块内拆分的多机器人执行；仿真显示收益取决于图结构和路由，速度提升并不随机器人数线性增长。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+比较并行作画时保留笔画连通结构、换区时间和同策略的单机时间。
+
+## 局限与风险
+
+速度收益与画的拓扑、机器人定位及等待相关；访谈或用户作画流程未由物理台验证。
+
+## 一手资料复核
+
+图 4 对每一种笔画分配策略使用各自单机基线；图 6/7 分解绘画与非绘画时间；表 II 将仿真与三个 HamsterS 机器人分开。
+
+速度收益与画的拓扑、机器人定位及等待相关；访谈或用户作画流程未由物理台验证。
+
 ## 关联页面
 
 - [manipulation](../tasks/manipulation.md)
@@ -100,6 +116,8 @@ flowchart TD
 - [embodied-station-2026-11-01-56-papers-technology-map](../overview/embodied-station-2026-11-01-56-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-423-multi-robot-authoring.md)
 
 - [multi_robot_authoring_arxiv_2610_22670.md](../../sources/papers/multi_robot_authoring_arxiv_2610_22670.md)
 - [wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md](../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md)

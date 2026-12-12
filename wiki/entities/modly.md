@@ -12,16 +12,18 @@ tags:
   - local-first
   - open-source
 status: complete
-updated: 2026-10-28
+updated: 2026-12-12
 related:
   - ./3dgenstudio.md
   - ./img2threejs.md
   - ./articraft.md
   - ../concepts/sim2real.md
 sources:
+  - ../../sources/repos/last500-20261212-0070-modly.md
   - ../../sources/repos/modly.md
   - ../../sources/sites/modly.md
 summary: "Modly 是本地运行模型扩展的开源桌面网格生成工具；图片生成的视觉资产进入机器人仿真前仍需验证尺度、碰撞与物理属性。"
+original: ../../sources/repos/last500-20261212-0070-modly.md
 ---
 
 # Modly
@@ -40,6 +42,10 @@ summary: "Modly 是本地运行模型扩展的开源桌面网格生成工具；�
 | GLB | GL Transmission Format Binary | 二进制三维资产交换格式 |
 | CLI | Command Line Interface | 通过命令行调用运行中的 Modly |
 | API | Application Programming Interface | 程序之间调用服务的接口 |
+
+## 为什么重要
+
+扩展清单可把共享权重下载一次并供同扩展节点使用；可安装变体仍应分别核对权重、文件检查和许可。
 
 ## 核心信息
 
@@ -62,6 +68,10 @@ summary: "Modly 是本地运行模型扩展的开源桌面网格生成工具；�
 - **仿真准备：** 导入 Isaac 或 MuJoCo 前应检查尺度、坐标、碰撞网格、质量与惯量；导出网格本身不证明具有关节语义或可靠物理参数。
 - **资源与许可：** 模型权重需下载并占用本地存储与显存；应用许可不替代单个模型和扩展的许可检查。
 - **与其他工具对照：** [3D Gen Studio](./3dgenstudio.md) 面向更广的网格生产编排；[img2threejs](./img2threejs.md) 侧重生成可编辑 Three.js 代码。
+
+## 核心机制
+
+扩展清单可把共享权重下载一次并供同扩展节点使用；可安装变体仍应分别核对权重、文件检查和许可。
 
 ## 关联页面
 
@@ -119,6 +129,8 @@ sequenceDiagram
 图依据：lightningpixel/modly@a471509，读过 `README.md`、`api/main.py`（路由注册与 lifespan 的导入）、`api/routers/generation.py`（`generate_from_image`、`_run_generation_impl`、status 与 cancel 相关代码）、`api/services/generator_registry.py`（`get_generator`、`activate_ready_generator` 等的引用处）、`api/services/extension_process.py`（`_start`、`load`、`generate_artifact`、`_read_loop` 等）、`api/runner.py`（`main` 的消息循环）、`electron/main/python-bridge.ts`（启动参数）、`src/shared/hooks/useApi.ts`、`tools/modly-cli/agent.py`（生成与轮询调用）；部分文件仅按函数名与关键行检索，未逐行通读；未运行代码。
 
 ## 参考来源
+
+- [一手原文核对](../../sources/repos/last500-20261212-0070-modly.md)：扩展清单可把共享权重下载一次并供同扩展节点使用；可安装变体仍应分别核对权重、文件检查和许可。
 
 - [官方仓库归档](../../sources/repos/modly.md)
 - [官网归档](../../sources/sites/modly.md)

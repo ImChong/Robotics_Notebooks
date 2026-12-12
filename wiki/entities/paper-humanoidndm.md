@@ -13,8 +13,9 @@ related:
 sources:
   - ../../sources/papers/humanoidndm_arxiv_2610_34126.md
   - ../../sources/sites/humanoidndm.md
+
 original:
-  - ../../sources/papers/humanoidndm_arxiv_2610_34126.md
+  - ../../sources/papers/last500-20261212-rank-347.md
 ---
 
 # HumanoidNDM：以真机神经动力学模型微调动作跟踪
@@ -156,3 +157,12 @@ flowchart TB
 
 - [HumanoidNDM 论文（arXiv）](https://arxiv.org/abs/2610.34126)
 - [HumanoidNDM 项目页](https://pku-epic.github.io/HumanoidNDM/)
+
+
+## 一手证据核对：表 1–4 与生效负载扰动
+
+五次随机试验的均值离散度与附加配重等扰动表是不同协议；运动神经动力模型用于缩小训练及执行差异。
+
+底层执行频率的影响需与任务本身分开，论文中的扰动不覆盖所有真实摩擦或模型误差。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-347.md)。

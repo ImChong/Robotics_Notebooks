@@ -8,14 +8,17 @@ tags:
   - digital-twin
   - hri
 status: complete
-updated: 2026-10-14
+updated: 2026-12-12
 arxiv: "2610.15001"
 code: https://github.com/kenanalperen/NPP-Digital-Twin
 related:
   - ../tasks/teleoperation.md
   - ../concepts/humanoid-multi-robot-coordination.md
   - ../overview/embodied-station-2026-10-14-41-papers-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-191.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-191.md
   - ../../sources/papers/collaborative_teleoperation_multi_operator_multi_robot_arxiv_2610_15001.md
   - ../../sources/repos/collaborative_teleoperation_multi_operator_multi_robot.md
   - ../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md
@@ -91,6 +94,20 @@ sequenceDiagram
 2. 核心机制：用户实验；不能替代真实灾害现场验证。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+验证协作时分别记录分组、经验、操作负荷与任务完成，避免仅凭完成时间判断有效性。
+
+## 局限与风险
+
+受控人因试验不证明紧急环境中的实际安全、强网络延迟或大规模团队效果。
+
+### 原文核对：证据与适用边界
+
+§III 的共享遥操作界面把多机器人视图与操作员角色分开；§V 把工作量与信任等人因假设分开检验。
+
+受控人因试验不证明紧急环境中的实际安全、强网络延迟或大规模团队效果。
+
 ## 关联页面
 
 - [teleoperation](../tasks/teleoperation.md)
@@ -100,6 +117,8 @@ sequenceDiagram
 - [具身智能体评测方法](../methods/embodied-agent-benchmarking.md)：对照相关方法与适用场景。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-191.md)
 
 - [collaborative_teleoperation_multi_operator_multi_robot_arxiv_2610_15001.md](../../sources/papers/collaborative_teleoperation_multi_operator_multi_robot_arxiv_2610_15001.md)
 - [wechat_embodied_station_41_papers_streamingwam_2026-10-14.md](../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md)

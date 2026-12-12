@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-11-05
+updated: 2026-12-12
 arxiv: "2611.05249"
 project: https://mot-vla-gradient-routing.github.io/
 related:
@@ -16,10 +16,12 @@ related:
   - ../overview/embodied-station-2026-11-05-43-papers-technology-map.md
   - ../overview/hub-embodied-eval-benchmark.md
 sources:
+  - ../../sources/papers/last500-20261212-0090-paper-action-token-supervision.md
   - ../../sources/papers/action_token_supervision_arxiv_2611_05249.md
   - ../../sources/sites/action-token-supervision.md
   - ../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
 summary: "Action-Token Supervision（arXiv:2611.05249）：作者分别开关动作标记监督和梯度回传，再比较驾驶与操作策略。"
+original: ../../sources/papers/last500-20261212-0090-paper-action-token-supervision.md
 ---
 
 # Action-Token Supervision（arXiv:2611.05249）
@@ -85,6 +87,14 @@ flowchart LR
 2. 核心机制：作者分别开关动作标记监督和梯度回传，再比较驾驶与操作策略。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践：复核边界
+
+动作 token 监督与专家梯度是分别改变的因素，不能只用开环 ADE 得出闭环行为优势。
+
+## 局限与风险
+
+动作 token 监督与专家梯度是分别改变的因素，不能只用开环 ADE 得出闭环行为优势。
+
 ## 关联页面
 
 - [simulation-evaluation-infrastructure](../concepts/simulation-evaluation-infrastructure.md)
@@ -94,6 +104,8 @@ flowchart LR
 - [具身评测基准选型闭环（知识链）](../overview/hub-embodied-eval-benchmark.md)
 
 ## 参考来源
+
+- [一手原文核对](../../sources/papers/last500-20261212-0090-paper-action-token-supervision.md)：AlpaSim 表 3 用同一 827 个场景各 5 次 rollout，先按场景平均再比较路线进度；操作表 4 是三个 PolaRiS 任务等权进度，不能将两表合并为统一成功率。
 
 - [action_token_supervision_arxiv_2611_05249.md](../../sources/papers/action_token_supervision_arxiv_2611_05249.md)
 - [wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md](../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md)

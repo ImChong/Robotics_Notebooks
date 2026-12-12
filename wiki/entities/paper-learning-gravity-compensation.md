@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, control, gravity, adaptive-control, sapienza]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 venue: "IJACSP 1993"
 related:
   - ../concepts/gravity-compensation.md
@@ -10,9 +10,11 @@ related:
   - ../concepts/system-identification.md
   - ../concepts/friction-compensation.md
 sources:
+  - ../../sources/papers/health-next500-383-learning-gravity-compensation.md
   - ../../sources/papers/de_luca_learning_gravity_compensation_1993.md
   - ../../sources/papers/gravity_compensation.md
 summary: "De Luca / Panzieri IJACSP 1993：未知重力时用关节 PD + 离散更新的常值前馈学习设定点补偿；刚臂、弹性关节、柔性杆均可全局收敛。"
+original: ../../sources/papers/health-next500-383-learning-gravity-compensation.md
 ---
 
 # 迭代学习重力补偿（De Luca & Panzieri, 1993）
@@ -127,6 +129,12 @@ flowchart LR
 | Atkeson 1986 SysID | 先辨识惯性再算 $g(q)$；负载频繁更换时迭代学习更便宜 |
 | PAL / Pinocchio | 模型基工程实现；负载已知时不必上本文 |
 
+## 一手资料复核
+
+论文定理覆盖设定点迭代重力补偿；图 2–10 的 3R 刚臂与图 11–18 的柔性杆用于展示收敛和降增益后的异常行为。
+
+文中降低反馈增益的示例可持续振荡；保证依赖文中增益与静稳前提，不适用任意 PD 或动态接触。
+
 ## 关联页面
 
 - [重力补偿](../concepts/gravity-compensation.md)
@@ -137,6 +145,8 @@ flowchart LR
 - [Iterative Learning Control（迭代学习控制，ILC）](../methods/iterative-learning-control.md)：对照通过迭代更新前馈控制量补偿未建模重力项的经典学习控制路线。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-383-learning-gravity-compensation.md)
 
 - [De Luca & Panzieri 1993 归档](../../sources/papers/de_luca_learning_gravity_compensation_1993.md)
 - [重力补偿论文簇](../../sources/papers/gravity_compensation.md)

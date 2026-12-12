@@ -10,11 +10,26 @@ related:
 sources:
   - ../../sources/blogs/wechat_lumina_embodied_practice_part1_llm_planner_2026-09-20.md
 summary: "EmbodiedGPT（arXiv:2305.15021）：面向具身场景的 GPT 式规划模型。"
+original:
+  - ../../sources/papers/last500-20261212-rank-253.md
 ---
 
 # EmbodiedGPT
 
 **EmbodiedGPT**（[arXiv:2305.15021](https://arxiv.org/abs/2305.15021)）收录于 Lumina [Embodied-AI-Guide 微信专辑](../../wiki/overview/embodied-ai-guide-wechat-album-curator.md)。本页为独立详情节点；实验数字以原文为准。
+
+## 一句话定义
+
+**在具身数据上微调 LLM，输出可交给下游控制器的计划。**
+
+## 英文缩写速查
+
+| 缩写 | 英文全称 | 简要说明 |
+|------|----------|----------|
+| VLA | Vision-Language-Action | 视觉–语言–动作策略 |
+| LLM | Large Language Model | 大语言模型 |
+| IL | Imitation Learning | 模仿学习 |
+| BC | Behavior Cloning | 行为克隆 |
 
 ## 流程总览
 
@@ -45,18 +60,17 @@ flowchart TD
 
 图依据：论文 §3 / Fig.2、§3.1 三阶段训练、§3.2 模型架构
 
-## 一句话定义
+## 为什么重要
 
-**在具身数据上微调 LLM，输出可交给下游控制器的计划。**
+表 1 衡量图像输入的生成品质，表 2 才是从计划到低层控制的闭环消融，表 3 另列用户研究评分项。
 
-## 英文缩写速查
+## 工程实践
 
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| VLA | Vision-Language-Action | 视觉–语言–动作策略 |
-| LLM | Large Language Model | 大语言模型 |
-| IL | Imitation Learning | 模仿学习 |
-| BC | Behavior Cloning | 行为克隆 |
+文字任务理解、人工偏好和实际成功是不同证据，不能用一个评分替代。
+
+## 局限与风险
+
+文字任务理解、人工偏好和实际成功是不同证据，不能用一个评分替代。
 
 ## 核心信息
 
@@ -106,3 +120,12 @@ EmbodiedGPT 代表具身专用 LM 规划器方向。
 ## 推荐继续阅读
 
 - [arXiv:2305.15021](https://arxiv.org/abs/2305.15021)
+
+
+## 一手证据核对：表 1–3 与模型架构
+
+表 1 衡量图像输入的生成品质，表 2 才是从计划到低层控制的闭环消融，表 3 另列用户研究评分项。
+
+文字任务理解、人工偏好和实际成功是不同证据，不能用一个评分替代。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-253.md)。

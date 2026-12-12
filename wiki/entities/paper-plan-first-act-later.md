@@ -6,7 +6,7 @@ tags:
   - vla
   - policy-learning
 status: complete
-updated: 2026-10-29
+updated: 2026-12-12
 arxiv: "2610.29329"
 project: https://qinghangliu.github.io/pal-webpage/
 related:
@@ -15,7 +15,9 @@ related:
   - ../methods/reinforcement-learning.md
   - ../concepts/llm-robotics-control-interfaces.md
   - ../overview/embodied-station-2026-10-29-58-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-487.md
 sources:
+  - ../../sources/papers/last500-20261212-487.md
   - ../../sources/papers/plan_first_act_later_arxiv_2610_29329.md
   - ../../sources/sites/plan-first-act-later.md
   - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
@@ -79,7 +81,7 @@ flowchart TD
 ## 实验与评测
 
 - 公众号未给具体数字，本页不引用。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -103,6 +105,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-487.md)
+
 - [plan_first_act_later_arxiv_2610_29329.md](../../sources/papers/plan_first_act_later_arxiv_2610_29329.md)
 - [wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md](../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md)
 - [arXiv:2610.29329](https://arxiv.org/abs/2610.29329)
@@ -112,3 +116,19 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.29329)
 - [项目页](https://qinghangliu.github.io/pal-webpage/)
+
+
+## 原文边界核对
+
+表 1 的 RoboMME 四子组平均为 56.05%，FrameSamp-Modul 为 44.51%；表 3 在四项真实任务上为 60.83%，各项 10 个情景重跑三次。
+
+仿真子组与真机四项不合并，重复回合不是独立机体或场景扩展。
+
+## 工程实践
+
+仿真子组与真机四项不合并，重复回合不是独立机体或场景扩展。
+
+
+## 局限与风险
+
+仿真子组与真机四项不合并，重复回合不是独立机体或场景扩展。

@@ -2,13 +2,16 @@
 type: entity
 tags: [paper, humanoid, locomotion]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 arxiv: "2610.03196"
 related:
   - ../tasks/locomotion.md
   - ../tasks/loco-manipulation.md
   - ../overview/frontier-humanoid-quadruped-2026-09-28-10-02.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-158.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-158.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
 summary: "统一分析四类代理目标的偏离条件，并提出L1代价、峰值门控、异步相位评估和可行性优先 参考等修正方法"
 ---
@@ -92,6 +95,12 @@ flowchart LR
 | 方法主线 | 统一分析四类代理目标的偏离条件，并提出L1代价、峰值门控、异步相位评估和可行性优先 参考等修正方法 | 直接策略、模型/规划或学习式控制基线 |
 | 证据边界 | 综述提要；以原文评测表和消融为准 | 相同机器人、相同场景、相同成功标准 |
 
+### 原文核对：证据与适用边界
+
+§V 的课程代理目标与 §VII 的参考代理目标分别变化；§VIII 讨论策略规模变化后代理信号与任务目标进一步背离。
+
+案例说明可观察到多级错位，不能据此推断所有人形学习管线共享同一触发原因。
+
 ## 关联页面
 
 - [【9.28–10.2 前沿论文动态】人形/四足49篇](../overview/frontier-humanoid-quadruped-2026-09-28-10-02.md)
@@ -99,6 +108,8 @@ flowchart LR
 - [Loco-manipulation](../tasks/loco-manipulation.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-158.md)
 
 - [【9.28–10.2 前沿论文动态】人形/四足49篇 综述条目](../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md)
 - [arXiv:2610.03196](https://arxiv.org/abs/2610.03196)

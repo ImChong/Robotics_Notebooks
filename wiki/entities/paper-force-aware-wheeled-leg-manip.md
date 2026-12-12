@@ -17,6 +17,8 @@ sources:
   - ../../sources/papers/force-aware-wheeled-leg-manip_arxiv_2609_13779.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md
 summary: "力感知轮足 loco-manip（arXiv:2609.13779）：广义动量观测 + 接触约束投影 + 时序残差估计末端力；显式输入带力/位选择器的全身 RL；覆盖自由运动、纯力控与混合力位控。"
+original:
+  - ../../sources/papers/last500-20261212-rank-297.md
 ---
 
 # 力感知轮足 loco-manip（arXiv:2609.13779）
@@ -34,6 +36,14 @@ summary: "力感知轮足 loco-manip（arXiv:2609.13779）：广义动量观测 
 | RL | Reinforcement Learning | 强化学习 |
 | WBC | Whole-Body Control | 全身控制 |
 | EE | End-Effector | 末端执行器 |
+
+## 工程实践
+
+工作空间与估计器标定会影响真机；不将传感替代方案看作安全力限或通用负载证明。
+
+## 局限与风险
+
+工作空间与估计器标定会影响真机；不将传感替代方案看作安全力限或通用负载证明。
 
 ## 为什么重要
 
@@ -111,3 +121,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2609.13779)
+
+
+## 一手证据核对：表 I–II 与接触型任务
+
+估计向量误差和下游接触任务完成分开汇报；表 I 的力估计结果与表 II 的运动/力趋势是不同验证。
+
+工作空间与估计器标定会影响真机；不将传感替代方案看作安全力限或通用负载证明。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-297.md)。

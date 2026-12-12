@@ -8,7 +8,7 @@ tags:
   - streaming
   - coaching
 status: complete
-updated: 2026-09-16
+updated: 2026-12-12
 arxiv: "2511.21998"
 venue: NeurIPS 2025
 code: https://github.com/Qualcomm-AI-research/qualcomm_interactive_cooking_eval
@@ -18,11 +18,13 @@ related:
   - ./paper-streaming-interventions.md
   - ./awesome-egocentric-vision.md
 sources:
+  - ../../sources/papers/health-next500-389-livecook.md
   - ../../sources/papers/livecook_arxiv_2511_21998.md
   - ../../sources/sites/livecook.md
   - ../../sources/repos/qualcomm-interactive-cooking-eval.md
   - ../../sources/repos/ai-coach-cooking-2026.md
 summary: "LiveCook（NeurIPS 2025）：Qualcomm Interactive Cooking 流式烹饪指导基准 + LiveMamba 基线；评测与 HF 数据集已开源，模型训练栈未发布。"
+original: ../../sources/papers/health-next500-389-livecook.md
 ---
 
 # LiveCook：流式多模态烹饪指导与 LiveMamba
@@ -70,6 +72,10 @@ flowchart LR
   replan -->|是| planner[Re-planner 更新后续步骤]
   planner --> out
 ```
+
+## 核心原理
+
+表 2 分开 Followed Feedback 与 Divergent Feedback，并据实际视频里用户是否遵循反馈标注；不只是菜谱文字匹配。
 
 ## 评测与指标
 
@@ -138,6 +144,12 @@ sequenceDiagram
 - **域窄：** 以烹饪 procedural activity 为主，迁移到其他技能需新标注。
 - **依赖 CaptainCook4D：** 竞赛入门需额外下载原始 GoPro 视频并抽帧。
 
+## 一手资料复核
+
+表 2 分开 Followed Feedback 与 Divergent Feedback，并据实际视频里用户是否遵循反馈标注；不只是菜谱文字匹配。
+
+§6 指出适用场景是烹饪视频；次序和漏步错误仍难，视觉处理可能收集非任务所需的人体信息。
+
 ## 关联页面
 
 - [Streaming Interventions / Ego-MC-Bench](./paper-streaming-interventions.md) — 续作：真机纠错基准与 Ego-CoMist
@@ -146,6 +158,8 @@ sequenceDiagram
 - [Awesome Egocentric Vision](./awesome-egocentric-vision.md) — 第一视角视觉策展索引
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-389-livecook.md)
 
 - [livecook_arxiv_2511_21998.md](../../sources/papers/livecook_arxiv_2511_21998.md)
 - [LiveCook 项目页](../../sources/sites/livecook.md)

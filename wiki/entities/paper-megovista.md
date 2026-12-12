@@ -3,7 +3,7 @@ type: entity
 project_id: megovista
 arxiv: "2609.16684"
 date: 2026-09-15
-updated: 2026-10-12
+updated: 2026-12-12
 status: complete
 venue: "Maniformer Technical Report 001 / arXiv 2026"
 tags: [paper, egocentric, motion-reconstruction, hand-tracking, metric-scale, nwpu, xjtu]
@@ -12,9 +12,11 @@ related:
   - ../tasks/teleoperation.md
   - ../methods/imitation-learning.md
 sources:
+  - ../../sources/papers/health-next500-399-megovista.md
   - ../../sources/papers/megovista_arxiv_2609_16684.md
   - ../../sources/sites/megovista-mego-view.md
 summary: "MEgoVista 从已标定三鱼眼与 IMU 录制离线重建公制双手和头部轨迹；区分手归属、基线尺度、重力对齐及参考审核。4.29 mm 为对齐后的手指 articulation 误差，不是绝对世界位置误差；未发现公开可运行实现。"
+original: ../../sources/papers/health-next500-399-megovista.md
 ---
 
 # MEgoVista: Multi-view Ego-aware Motion Estimation for Metric 4D Hands and Head in the Wild（真实场景中公制四维手部与头部运动的多视角自我感知估计）
@@ -150,6 +152,10 @@ HaPTIC 在该多人场景无法提供有效结果。F1=1 是该评测集结果�
 
 **工程推论：** 接到 [重定向管线](../concepts/motion-retargeting-pipeline.md) 前，应保留手归属、可见性/置信度、时钟和坐标约定；若只导出 MANO 参数而丢掉标定与头位姿，就会失去其公制世界坐标优势。此为使用建议，不是论文已发布的数据格式。
 
+## 工程实践
+
+记录比例对齐、离线修正及人手身份，区分轨迹抖动与真值误差。
+
 ## 局限与开放状态
 
 - 原文 §3.2 明确完整序列优化，§4.4 又称平滑性结果无 test-time optimization；边界未解释，不据此写“免优化”或“实时”。
@@ -157,6 +163,12 @@ HaPTIC 在该多人场景无法提供有效结果。F1=1 是该评测集结果�
 - 深度与优化仍依赖有效图像、标定、可用观测；软解剖罚项不保证所有接触都物理正确。
 - 官方硬件页未列 MEgoVista 专属代码、权重或评测数据；项目名检索也未找到可运行实现。记录为“未发现公开入口”，不是永久不开源判断。
 - 论文 CC BY-SA 4.0 不代表其他资源可商用；MANO 与第三方模型/采集数据须逐项核查许可。
+
+## 一手资料复核
+
+表 2 的头部轨迹在每个采集日做手眼对齐；ORB-SLAM3 行使用离线精化轨迹，表 3 双手与头部不是同一误差口径。
+
+同传感器、同分段和同动作捕捉条件才可比较；不能把世界坐标重建误差等同闭环政策成功率。
 
 ## 关联页面
 
@@ -170,6 +182,8 @@ HaPTIC 在该多人场景无法提供有效结果。F1=1 是该评测集结果�
 - [MEgo 系列硬件页面](https://www.maniformer.ai/en/mego)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-399-megovista.md)
 
 - [论文与核验摘要](../../sources/papers/megovista_arxiv_2609_16684.md)
 - [硬件官方页及开放边界核查](../../sources/sites/megovista-mego-view.md)

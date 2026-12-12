@@ -2,11 +2,12 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-12
 arxiv: "2608.06994"
 summary: "We propose PILOT (Physical Inference for Latent Optimized Trajectories), whose core Representational Deduction (RD) bridges this gap by integrating motion thought-of-chain (CoT) guidance as a native model capability."
-original: ../../sources/papers/rcl_awesome_wam_2608_06994_decoupling-intention-from-trajectory-a-r.md
+original: ../../sources/papers/last500-20261212-515.md
 sources:
+  - ../../sources/papers/last500-20261212-515.md
   - ../../sources/papers/rcl_awesome_wam_2608_06994_decoupling-intention-from-trajectory-a-r.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
@@ -76,6 +77,12 @@ We propose PILOT (Physical Inference for Latent Optimized Trajectories), whose c
 
 本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
 
+## 原文边界核对
+
+PILOT 使用不同的意图和轨迹表示，表 1 的 5.4B 版本在 LIBERO 平均 97.9%，表 10 另表列 RoboCasa-GR1 的 24 项。
+
+不同仿真本体和任务不汇总；模型参数与推理耗时是各自口径。
+
 ## 工程实践
 
 ### 源码运行时序图
@@ -125,6 +132,8 @@ We propose PILOT (Physical Inference for Latent Optimized Trajectories), whose c
 - 方法/任务：[generative-world-models.md](../methods/generative-world-models.md)、[manipulation.md](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [固定一手资料核对](../../sources/papers/last500-20261212-515.md)
 
 - [`sources/papers/rcl_awesome_wam_2608_06994_decoupling-intention-from-trajectory-a-r.md`](../../sources/papers/rcl_awesome_wam_2608_06994_decoupling-intention-from-trajectory-a-r.md) — 本条目策展摘录
 - [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — 列表总表

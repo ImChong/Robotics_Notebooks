@@ -7,7 +7,7 @@ tags:
   - diffusion
   - open-source
 status: complete
-updated: 2026-09-28
+updated: 2026-12-12
 arxiv: "2609.06490"
 code: https://github.com/dipta007/OracleZoom
 related:
@@ -15,10 +15,12 @@ related:
   - ../concepts/vision-backbones.md
   - ../methods/unet.md
 sources:
+  - ../../sources/papers/health-next500-458-oraclezoom.md
   - ../../sources/papers/oraclezoom_arxiv_2609_06490.md
   - ../../sources/sites/oraclezoom-project.md
   - ../../sources/repos/oraclezoom.md
 summary: "OracleZoom（arXiv:2609.06490，UMBC）：参考约束的递归图像超分——on-policy 训练自身 zoom 链，用最后一档 GT 做跨尺度对齐，KL+质量+EMA 约束无 GT 细节；7 数据集 CLIPIQA 均值 0.713，256× 相对 Chain-of-Zoom 显著降幻觉；代码/权重/Demo 已开源。"
+original: ../../sources/papers/health-next500-458-oraclezoom.md
 ---
 
 # OracleZoom（Reference-Constrained Recursive Image Super-Resolution）
@@ -137,6 +139,10 @@ sequenceDiagram
 - **推理权重形态：** 发布为 **merged transformer**，需 `--full_transformer`；勿按 LoRA adapter 路径加载。
 - **SD3-medium** 需在 Hugging Face 接受 gated license 后首次自动下载。
 
+## 核心原理
+
+表 1 只有 4KLSDB/DIV8K 在 4× 有真值，可计算 LPIPS/DISTS；更深倍数不是同样有真值的测量。
+
 ## 工程实践
 
 | 项 | 说明 |
@@ -177,6 +183,12 @@ sequenceDiagram
 5. **小适配器可打深 zoom** — 7.1M LoRA + 1k 图仍达 0.713 mean CLIPIQA，适合作为 **轻量递归 SR 插件** 评估起点。
 6. **复现路径短** — `infer.py` 四步出 256×；full 数字走 prepare → train_final → eval_final 与 REPRODUCE.md。
 
+## 一手资料复核
+
+表 1 只有 4KLSDB/DIV8K 在 4× 有真值，可计算 LPIPS/DISTS；更深倍数不是同样有真值的测量。
+
+额外细节可能只符合可见约束，不代表还原了真实看不见的内容。
+
 ## 关联页面
 
 - [机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md) — 感知增强与一致性在栈中的位置
@@ -185,6 +197,8 @@ sequenceDiagram
 - [Robot Visual Perception · 机器人视觉感知流程](../methods/robot-visual-perception.md)：对照将该递归超分能力作为远距观测上游增强环节的机器人视觉感知流程。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-458-oraclezoom.md)
 
 - [OracleZoom 论文摘录（arXiv:2609.06490）](../../sources/papers/oraclezoom_arxiv_2609_06490.md)
 - [OracleZoom 官方项目页归档](../../sources/sites/oraclezoom-project.md)

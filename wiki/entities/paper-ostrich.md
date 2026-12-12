@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, differentiable-simulation, contact, gpu-simulation, nvidia, trajectory-optimization]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.08800"
 code: https://github.com/aleskucera/ostrich
 related:
@@ -12,10 +12,12 @@ related:
   - ../concepts/sim2real.md
   - ../tasks/locomotion.md
 sources:
+  - ../../sources/papers/health-next500-461-ostrich.md
   - ../../sources/papers/ostrich_arxiv_2609_08800.md
   - ../../sources/sites/ostrich.md
   - ../../sources/repos/ostrich.md
 summary: "Ostrich（arXiv:2609.08800，CTU Prague）：GPU 硬接触可微刚体仿真——大步长非光滑 Newton + 隐函数伴随 O(1) 记忆；相对 MJX/Newton Semi-Implicit 更高精度与并行；GitHub 已开源。"
+original: ../../sources/papers/health-next500-461-ostrich.md
 ---
 
 # Ostrich：硬接触可微动力学
@@ -131,6 +133,16 @@ sequenceDiagram
 | 安装 | `uv` + CUDA 12+；记得 `apply_newton_patch.sh` |
 | 对照 | MJX（tape）、Newton Semi-Implicit（小步）、平滑代理模型 |
 
+## 局限与风险
+
+较大的积分步不能保证对任意刚性或强非线性接触同样准确；勿代替实际机器人安全试验。
+
+## 一手资料复核
+
+图 2 为实机托盘经过的 14 次运行，图 3 的误差对时间步曲线只取四次留出运行；图 5 则是优化吞吐和内存。
+
+较大的积分步不能保证对任意刚性或强非线性接触同样准确；勿代替实际机器人安全试验。
+
 ## 关联页面
 
 - [可微仿真](../concepts/differentiable-simulation.md)
@@ -139,6 +151,8 @@ sequenceDiagram
 - [Robot Simulation Integration · 机器人仿真环境集成](../methods/robot-simulation-integration.md)：Ostrich 作为高并行 GPU 可微刚体仿真引擎，可与 MJX 和 Newton 对比并接入梯度优化与控制验证流程。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-461-ostrich.md)
 
 - [`ostrich_arxiv_2609_08800.md`](../../sources/papers/ostrich_arxiv_2609_08800.md)
 - [`ostrich.md`](../../sources/sites/ostrich.md)

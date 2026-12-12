@@ -6,7 +6,7 @@ tags:
   - vla
   - policy-learning
 status: complete
-updated: 2026-10-29
+updated: 2026-12-12
 arxiv: "2610.32022"
 code: https://github.com/CEMIR-Project/CEMIR
 related:
@@ -14,7 +14,10 @@ related:
   - ../methods/imitation-learning.md
   - ../methods/reinforcement-learning.md
   - ../overview/embodied-station-2026-10-29-58-papers-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-181.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-181.md
   - ../../sources/papers/cemir_vs_fiser_arxiv_2610_32022.md
   - ../../sources/repos/cemir_vs_fiser.md
   - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
@@ -105,6 +108,20 @@ sequenceDiagram
 2. 核心机制：CEMIR与FISER在HandMeThat v2上对比图文扩充与结构化推理；多重比较校正后未见显著差异，提示文本派生图像未必带来新的意图信息。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+比较语用识别时按不同难度和模型报告分层结果，并区分未显著与效果相同。
+
+## 局限与风险
+
+单模型消融并不证明所有骨干与数据里的优势，成功率指标不是实际物理机器人完成率。
+
+### 原文核对：证据与适用边界
+
+Table 1 是总体成功率，Table 3 对每种模型采用显著性检验，Table 4 的消融仅针对 Qwen2.5-Omni-3B。
+
+单模型消融并不证明所有骨干与数据里的优势，成功率指标不是实际物理机器人完成率。
+
 ## 关联页面
 
 - [vla](../methods/vla.md)
@@ -113,6 +130,8 @@ sequenceDiagram
 - [embodied-station-2026-10-29-58-papers-technology-map](../overview/embodied-station-2026-10-29-58-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-181.md)
 
 - [cemir_vs_fiser_arxiv_2610_32022.md](../../sources/papers/cemir_vs_fiser_arxiv_2610_32022.md)
 - [wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md](../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md)

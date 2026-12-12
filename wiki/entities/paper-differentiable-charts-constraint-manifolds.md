@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, motion-planning, inverse-kinematics, trajectory-optimization]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.10905"
 code: https://github.com/cohnt/constraint-manifold-charts-ift
 related:
@@ -10,7 +10,10 @@ related:
   - ../methods/generative-world-models.md
   - ../tasks/manipulation.md
   - ../overview/dexterous-wm-humanoid-14-papers-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-226.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-226.md
   - ../../sources/papers/differentiable-charts-constraint-manifolds_arxiv_2609_10905.md
   - ../../sources/blogs/wechat_embodied_station_14_papers_dexterous_wm_humanoid_2026-09-11.md
 summary: "增广正运动学 + 逆函数定理从黑盒 IK 恢复梯度，接入可微约束流形规划。"
@@ -94,6 +97,20 @@ sequenceDiagram
 2. 开源结论：**已开源** — 以项目页实际链接为准（入库日 2026-09-11）。
 3. 横向对照见 [14 篇技术地图](../overview/dexterous-wm-humanoid-14-papers-technology-map.md)，避免与同 arXiv 重复造页。
 
+## 工程实践
+
+锁定轨迹约束、通用 IK 的收敛准则和初值，再比较图表构造与优化的耗时。
+
+## 局限与风险
+
+局部隐函数图表不能覆盖奇异点或证明全局存在解，也不等于机器人实时安全。
+
+### 原文核对：证据与适用边界
+
+Table I 汇报通过微分图表和逆运动学解算器的运行时；文中与有特定可达约束的简化求解分开讨论。
+
+局部隐函数图表不能覆盖奇异点或证明全局存在解，也不等于机器人实时安全。
+
 ## 关联页面
 
 - [14 篇技术地图](../overview/dexterous-wm-humanoid-14-papers-technology-map.md)
@@ -102,6 +119,8 @@ sequenceDiagram
 - [Manipulation](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-226.md)
 
 - [differentiable-charts-constraint-manifolds_arxiv_2609_10905.md](../../sources/papers/differentiable-charts-constraint-manifolds_arxiv_2609_10905.md)
 - [wechat 14篇盘点](../../sources/blogs/wechat_embodied_station_14_papers_dexterous_wm_humanoid_2026-09-11.md)

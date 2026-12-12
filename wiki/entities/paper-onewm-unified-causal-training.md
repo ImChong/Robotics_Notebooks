@@ -3,7 +3,7 @@ type: entity
 project_id: onewm-unified-causal-world-action-modeling
 tags: [paper, world-action-models, wam, world-models, embodied-ai, robot-manipulation, hku, sjtu, thu, shanghai-innovation-institute, ucas]
 status: complete
-updated: 2026-10-19
+updated: 2026-12-12
 arxiv: "2610.21095"
 project: https://selen-suyue.github.io/OneWMNet/
 code: https://github.com/Interactive-Active-AI/OneWM
@@ -14,15 +14,21 @@ related:
   - ./paper-dreamwam.md
   - ./paper-uniwam-unified-world-action-model.md
 sources:
+  - ../../sources/papers/health-next500-451-onewm-unified-causal-training.md
   - ../../sources/papers/onewm_arxiv_2610_21095.md
   - ../../sources/sites/onewm-project.md
   - ../../sources/repos/onewm.md
 summary: "OneWM（arXiv:2610.21095）在因果视频—动作 MoT 中联合动作条件世界预测与动作生成；同架构对照显示两种监督可互相增益，但策略收益依赖条件化比例与基准设置。"
+original: ../../sources/papers/health-next500-451-onewm-unified-causal-training.md
 ---
 
 # OneWM：世界预测与动作生成的因果协同训练
 
 **OneWM** 在共享的因果视频—动作架构中同时学习“给定动作后世界如何变化”与“根据当前观测生成动作”，用三种动作条件化方式检验两类监督能否互相促进。
+
+## 一句话定义
+
+表 1 比较仿真策略成功，表 2 比较世界预测；表 3 的默认三种条件组合为 60/25/15，并分别计两类指标。
 
 ## 英文缩写速查
 
@@ -129,6 +135,12 @@ LIBERO 想象 rollout 连续 16 轮，每轮预测 32 个动作和 8 个未来�
 - **评测有边界：** benchmark 总成功率依赖各自任务划分和试验协议；LIBERO-Plus 的照明与机器人初始化扰动上，收益没有其它扰动类别稳定。
 - **世界预测指标互补：** PSNR、SSIM、LPIPS 衡量配对预测质量；FID、FVD 则衡量边际视频分布，不能单独证明视频严格遵循控制动作。
 
+## 一手资料复核
+
+表 1 比较仿真策略成功，表 2 比较世界预测；表 3 的默认三种条件组合为 60/25/15，并分别计两类指标。
+
+内部变体最优的列并不对所有公开模型取得统一优势，不等同真实机器人验证。
+
 ## 关联页面
 
 - [World Action Models（WAM）](../concepts/world-action-models.md) — 联合世界预测与动作生成的模型路线。
@@ -138,6 +150,8 @@ LIBERO 想象 rollout 连续 16 轮，每轮预测 32 个动作和 8 个未来�
 - [机器人操作](../tasks/manipulation.md) — 主要任务与评测背景。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-451-onewm-unified-causal-training.md)
 
 - [OneWM 论文归档](../../sources/papers/onewm_arxiv_2610_21095.md)
 - [OneWM 项目页与开源状态核查](../../sources/sites/onewm-project.md)

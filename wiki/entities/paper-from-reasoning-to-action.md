@@ -22,6 +22,8 @@ sources:
   - ../../sources/sites/from-reasoning-to-action.md
   - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
 summary: "From Reasoning to Action（arXiv:2610.30051）：LLM-LIBERO让通用模型通过工具执行闭环操作，并比较推理强度、调用开销和任务表现；评测属于仿真工具接口设定，可用于定位失败而非代表所有机器人能力。"
+original:
+  - ../../sources/papers/last500-20261212-rank-304.md
 ---
 
 # From Reasoning to Action（arXiv:2610.30051）
@@ -37,6 +39,14 @@ summary: "From Reasoning to Action（arXiv:2610.30051）：LLM-LIBERO让通用�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | From Reasoning to Action | From Reasoning to Action: Benchmarking Frontier AI Models on LIBERO-10 Robot Manipulation Tasks | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+API 费用与成功率由所列任务及模型版本决定，不能推广为其他机器人价格或能力排名。
+
+## 局限与风险
+
+API 费用与成功率由所列任务及模型版本决定，不能推广为其他机器人价格或能力排名。
 
 ## 为什么重要
 
@@ -110,3 +120,12 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2610.30051)
 - [项目页](https://irvlutd.github.io/LLM-LIBERO/)
 - [https://github.com/IRVLUTD/LLM_LIBERO](https://github.com/IRVLUTD/LLM_LIBERO)
+
+
+## 一手证据核对：表 1 与推理预算对照
+
+技术报告在同一评测里列 18 种模型/努力设置；高推理并不总是增益，同模型某设定从中等努力 12% 降至高努力 6%。
+
+API 费用与成功率由所列任务及模型版本决定，不能推广为其他机器人价格或能力排名。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-304.md)。

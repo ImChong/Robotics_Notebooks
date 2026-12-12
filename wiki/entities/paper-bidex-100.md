@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-11-01
+updated: 2026-12-12
 arxiv: "2610.25459"
 project: https://robbyant-research.github.io/BiDex-100/
 code: https://github.com/robbyant-research/BiDex-100
@@ -17,7 +17,10 @@ related:
   - ../tasks/bimanual-manipulation.md
   - ../overview/embodied-station-2026-11-01-56-papers-technology-map.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-160.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-160.md
   - ../../sources/papers/bidex_100_arxiv_2610_25459.md
   - ../../sources/repos/bidex_100.md
   - ../../sources/sites/bidex-100.md
@@ -92,6 +95,20 @@ sequenceDiagram
 2. 核心机制：BiDex-100用双臂多指手任务分别测记忆、长程、指令、少示范和泛化，并配对域内外布局；统一评测多种VLA，结果仍属于刚体仿真范围。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+追踪时先固定任务 ID 与能力轴，然后分别保存成功、过程分和随机种子。
+
+## 局限与风险
+
+这是仿真基准，过程分也不是成功率，不能抹掉域外分布或直接推论真实灵巧手性能。
+
+### 原文核对：证据与适用边界
+
+Tables III–IV 将域内与域外分开，各能力轴成功率与过程分均按 2 个种子、每种子 25 回合平均；Table V 描述 106 个基础任务规格、42 个规范类型。
+
+这是仿真基准，过程分也不是成功率，不能抹掉域外分布或直接推论真实灵巧手性能。
+
 ## 关联页面
 
 - [simulation-evaluation-infrastructure](../concepts/simulation-evaluation-infrastructure.md)
@@ -102,6 +119,8 @@ sequenceDiagram
 - [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 评测基准在选型闭环中的定位与取舍
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-160.md)
 
 - [bidex_100_arxiv_2610_25459.md](../../sources/papers/bidex_100_arxiv_2610_25459.md)
 - [wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md](../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md)

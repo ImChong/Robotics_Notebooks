@@ -5,16 +5,18 @@ tags:
   - legged-robot
   - locomotion
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 arxiv: "2610.29438"
 project_id: a2i-calib-plus-multi-imu-legged-calibration
 related:
   - ../overview/senlanke-weekly-2026-10-19-23-humanoid-quadruped-technology-map.md
   - ../tasks/locomotion.md
 sources:
+  - ../../sources/papers/last500-20261212-0088-paper-a2i-calib-plus-multi-imu-legged-calibration.md
   - ../../sources/papers/a2i-calib-plus-multi-imu-legged-calibration_arxiv_2610_29438.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md
 summary: "A2I-Calib++：面向腿式机器人全身多 IMU 的运动学驱动抗噪主动标定（arXiv:2610.29438）：设计噪声各向同性激励轨迹，以带滚动接触奖励的 AMP 控制器执行；再利用小腿 IMU、关节运动学和接触约束构造虚拟参考 IMU，同时估计时间偏移、旋转、平移和惯性偏置。"
+original: ../../sources/papers/last500-20261212-0088-paper-a2i-calib-plus-multi-imu-legged-calibration.md
 ---
 
 # A2I-Calib++：面向腿式机器人全身多 IMU 的运动学驱动抗噪主动标定
@@ -96,6 +98,14 @@ flowchart TD
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 工程实践：复核边界
+
+标定质量依赖动作激励与足底接触，滑移会污染伪观测；没有运行校准。
+
+## 局限与风险
+
+标定质量依赖动作激励与足底接触，滑移会污染伪观测；没有运行校准。
+
 ## 关联页面
 
 - [AMP & HumanX: 判别器驱动的风格学习](../methods/amp-reward.md) — AMP 控制器执行带滚动接触奖励的激励轨迹，运动执行与后续多 IMU 时空参数标定应分阶段核对。
@@ -104,6 +114,8 @@ flowchart TD
 - [locomotion](../tasks/locomotion.md)
 
 ## 参考来源
+
+- [一手原文核对](../../sources/papers/last500-20261212-0088-paper-a2i-calib-plus-multi-imu-legged-calibration.md)：表 II 把接触模式与基座线速度作为可用于训练侧的特权量而不输入策略；下肢伪 IMU 构造与标定控制器是不同环节。
 
 - [a2i-calib-plus-multi-imu-legged-calibration_arxiv_2610_29438.md](../../sources/papers/a2i-calib-plus-multi-imu-legged-calibration_arxiv_2610_29438.md)
 - [wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md)

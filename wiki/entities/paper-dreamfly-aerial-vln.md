@@ -4,12 +4,15 @@ tags:
   - paper
   - vla
 status: complete
-updated: 2026-09-26
+updated: 2026-12-12
 arxiv: "2608.12308"
 related:
   - ../methods/vla.md
   - ../overview/vla-weekly-trends-2026-08-10-part3-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-234.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-234.md
   - ../../sources/papers/dreamfly-aerial-vln_arxiv_2608_12308.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part3.md
 summary: "DreamFly（arXiv:2608.12308）：因果记忆只回看已见画面；滚动 horizon 扩散规划多步但只执行第一步；独立机制判断到达与停车，提升熟悉/陌生环境导航与停准。…"
@@ -94,12 +97,28 @@ flowchart TD
 2. 开源结论：**待核实** — 以项目页/仓库实际链接为准。
 3. 横向对照见 [第三篇技术地图](../overview/vla-weekly-trends-2026-08-10-part3-technology-map.md)。
 
+## 工程实践
+
+仅用于区分语言导航基准的停止判定与路径成功口径。
+
+## 局限与风险
+
+划分结果不意味着复杂空域可安全飞行，未获普遍硬件验证。
+
+### 原文核对：证据与适用边界
+
+Table 1 用先导实验选择停止判定阈值，Table 2 独立列已见与未见划分，Table 3 作组件消融。
+
+划分结果不意味着复杂空域可安全飞行，未获普遍硬件验证。
+
 ## 关联页面
 
 - [VLA（Vision-Language-Action）](../methods/vla.md)
 - [一周 VLA 趋势技术地图（第三篇）](../overview/vla-weekly-trends-2026-08-10-part3-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-234.md)
 
 - [wechat_duomo_vla_weekly_trends_2026-08-10_part3.md](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part3.md)
 - [arXiv:2608.12308](https://arxiv.org/abs/2608.12308)

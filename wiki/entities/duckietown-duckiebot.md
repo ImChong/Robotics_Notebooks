@@ -2,7 +2,7 @@
 type: entity
 tags: [mobile-robot, education, ros, autonomous-driving, open-source]
 status: complete
-updated: 2026-10-27
+updated: 2026-12-12
 project_id: duckietown-duckiebot
 code: https://github.com/duckietown/dt-duckiebot-interface
 summary: "Duckiebot：Duckietown 生态的标准化开源小车，Raspberry Pi + ROS，配 gym-duckietown 仿真与真实道路系统，用于自主驾驶教育与研究。"
@@ -12,7 +12,10 @@ related:
   - ../concepts/sim2real.md
   - ./paper-as-130-duckietown-an-open-inexpensive-and-flexible-plat.md
   - ../overview/robot-open-source-wechat-githubstore-18-projects.md
+original:
+  - ../../sources/repos/rank500-20261212-594.md
 sources:
+  - ../../sources/repos/rank500-20261212-594.md
   - ../../sources/blogs/wechat_githubstore_18_open_source_robot_projects.md
 ---
 
@@ -85,6 +88,8 @@ sequenceDiagram
 
 ## 局限与风险
 
+底层接口负责设备侧数据交换，不是控制策略，也不保证同一容器跨所有本体工作。
+
 - 本页仅基于一篇第三方公众号文章，规格数字可能随版本变化。
 - 仓库迁移、分叉和许可证以官方当前状态为准。
 
@@ -102,6 +107,12 @@ sequenceDiagram
 
 - [Duckietown 组织](https://github.com/duckietown)
 
+## 核心原理
+
+Duckiebot 底层容器将相机共享内存和 DTPS 的 HTTP 路径分开；Jetson 所需 L4T 相机库来自宿主挂载。
+
 ## 参考来源
+
+- [固定版本原文核对](../../sources/repos/rank500-20261212-594.md)
 
 - [wechat_githubstore_18_open_source_robot_projects.md](../../sources/blogs/wechat_githubstore_18_open_source_robot_projects.md)

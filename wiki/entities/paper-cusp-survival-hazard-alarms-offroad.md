@@ -8,14 +8,17 @@ tags:
   - safety
   - anomaly-detection
 status: complete
-updated: 2026-10-14
+updated: 2026-12-12
 arxiv: "2610.07882"
 project: https://in-uk.github.io/cusp-project/
 related:
   - ../concepts/safety-filter.md
   - ../concepts/robot-safety-state-machine.md
   - ../overview/embodied-station-2026-10-13-34-papers-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-212.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-212.md
   - ../../sources/papers/cusp_survival_hazard_alarms_offroad_arxiv_2610_07882.md
   - ../../sources/sites/cusp-survival-hazard-alarms-offroad.md
   - ../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md
@@ -105,6 +108,20 @@ flowchart TD
 2. 核心机制：CUSUM + 生存分析。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+使用报警时同时记录误报预算、提前量和定义风险事件的时间点。
+
+## 局限与风险
+
+固定告警口径的站点结果不是野外驾驶的安全保证，报警也不等于回避动作成功。
+
+### 原文核对：证据与适用边界
+
+Table II 在共同每小时 10 次报警预算下比较五个站点；Table III 将训练目标消融另列。
+
+固定告警口径的站点结果不是野外驾驶的安全保证，报警也不等于回避动作成功。
+
 ## 关联页面
 
 - [safety-filter](../concepts/safety-filter.md)
@@ -115,6 +132,8 @@ flowchart TD
 - [机器人自主探索](../tasks/autonomous-exploration.md)：论文面向未知与多变野外越野环境下的自主行进安全，在五个未见场地评测统一误报率下的提前接管报警性能。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-212.md)
 
 - [cusp_survival_hazard_alarms_offroad_arxiv_2610_07882.md](../../sources/papers/cusp_survival_hazard_alarms_offroad_arxiv_2610_07882.md)
 - [wechat_embodied_station_34_papers_mulligan_2026-10-13.md](../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md)

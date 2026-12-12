@@ -17,6 +17,8 @@ sources:
   - ../../sources/papers/freedof_sim2real_44_catalog.md
   - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
 summary: "提出机器人惯性参数基参数（base parameters）概念：部分参数只能成组辨识。"
+original:
+  - ../../sources/papers/last500-20261212-rank-311.md
 ---
 
 # On the identification of the inertial parameters of robots
@@ -34,6 +36,14 @@ summary: "提出机器人惯性参数基参数（base parameters）概念：部�
 | SysID | System Identification | 系统辨识 |
 | QR | QR decomposition | 矩阵分解求基参数 |
 | DOF | Degrees of Freedom | 自由度 |
+
+## 工程实践
+
+设计辨识激励需查可辨识参数组合和数据矩阵，不可仅凭拟合残差声称参数唯一；文中仿真示例不等于整机验证。
+
+## 局限与风险
+
+设计辨识激励需查可辨识参数组合和数据矩阵，不可仅凭拟合残差声称参数唯一；文中仿真示例不等于整机验证。
 
 ## 为什么重要
 
@@ -103,3 +113,12 @@ flowchart LR
 ## 推荐继续阅读
 
 - [44 篇 Sim2Real 技术地图](../overview/freedof-sim2real-44-papers-technology-map.md)
+
+
+## 一手证据核对：1988 CDC 原版页 2264–2268、§§7–8
+
+能量定理得到对惯性与摩擦参数线性的模型；两转动关节速度成比例时，两列能量增量不独立，参数无法分别识别。
+
+设计辨识激励需查可辨识参数组合和数据矩阵，不可仅凭拟合残差声称参数唯一；文中仿真示例不等于整机验证。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-311.md)。

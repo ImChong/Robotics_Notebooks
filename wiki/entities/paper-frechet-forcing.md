@@ -21,6 +21,8 @@ sources:
   - ../../sources/sites/frechet-forcing.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
 summary: "Fréchet Forcing（arXiv:2610.25666）：Fréchet Forcing用真实短片段的统计约束自生成历史，无需额外教师或长视频；两类视频世界模型实验显示漂移减轻，但不等于长期物理一致性。"
+original:
+  - ../../sources/papers/last500-20261212-rank-301.md
 ---
 
 # Fréchet Forcing（arXiv:2610.25666）
@@ -36,6 +38,14 @@ summary: "Fréchet Forcing（arXiv:2610.25666）：Fréchet Forcing用真实短�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | Fréchet Forcing | Fréchet Forcing: Training Long-Horizon Streaming World Models from Short Clips | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+图像真实感与跟随动作不可互代；生成验证不能直接作为机器人动力学正确性证据。
+
+## 局限与风险
+
+图像真实感与跟随动作不可互代；生成验证不能直接作为机器人动力学正确性证据。
 
 ## 为什么重要
 
@@ -108,3 +118,12 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2610.25666)
 - [项目页](https://zhao-yian.github.io/Frechet_Forcing)
 - [https://github.com/zhao-yian/Frechet_Forcing](https://github.com/zhao-yian/Frechet_Forcing)
+
+
+## 一手证据核对：表 1–5 与长时生成协议
+
+表 2 的保真分桶以每域 32 个留出 rollout；表 3 在相同留出集合检查动作响应，表 4 另记录 chunk 边界闪烁。
+
+图像真实感与跟随动作不可互代；生成验证不能直接作为机器人动力学正确性证据。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-301.md)。

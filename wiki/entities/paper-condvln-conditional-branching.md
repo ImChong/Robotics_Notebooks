@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vln, vision-language-navigation, conditional-reasoning, benchmark, ut-austin]
 status: complete
-updated: 2026-10-13
+updated: 2026-12-12
 project_id: condvln
 arxiv: "2608.17318"
 project: https://condvln.github.io/
@@ -10,7 +10,10 @@ code: https://anonymous.4open.science/r/condvln_bench/README.md
 related:
   - ../tasks/vision-language-navigation.md
   - ../methods/vla.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-194.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-194.md
   - ../../sources/papers/if_then_otherwise_condvln_2608_17318.md
   - ../../sources/sites/condvln-project-page.md
   - ../../sources/repos/condvln-benchmark-artifact.md
@@ -18,6 +21,8 @@ summary: "CondVLN（arXiv:2608.17318）是一个场景图接地的条件分支 V
 ---
 
 # CondVLN：条件分支视觉语言导航诊断基准
+
+## 一句话定义
 
 **CondVLN** 是从四类室内 3D 环境的可验证场景图谓词生成条件导航指令的评测基准，用来区分智能体是否识别场景条件、选对逻辑分支，以及最终按分支完成导航。
 
@@ -153,6 +158,12 @@ flowchart TB
 4. **oracle 结果只能作为分支选择对照：** 它依赖数据生成时真值，不应当作可部署系统的能力上限以外的结论。
 5. **数据入口与材料状态分开标注：** 项目页链接匿名代码和数据镜像，但实际文件、许可与复现步骤待核验。
 
+### 原文核对：证据与适用边界
+
+Table 2 独立报告分支选择与导航结果；Table 3 的条件深度 d 与串联长度 l 以 d=1、l=1 为基线。
+
+模拟条件分支诊断不等同实际导航定位或道路安全。
+
 ## 关联页面
 
 - [Vision-Language Navigation](../tasks/vision-language-navigation.md)
@@ -168,6 +179,8 @@ flowchart TB
 - [官方项目页与代码/数据开放状态核查](../../sources/sites/condvln-project-page.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-194.md)
 
 - [arXiv 论文来源归档](../../sources/papers/if_then_otherwise_condvln_2608_17318.md)
 - [CondVLN 官方项目页核查](../../sources/sites/condvln-project-page.md)

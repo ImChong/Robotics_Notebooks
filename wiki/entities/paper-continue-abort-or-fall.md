@@ -2,13 +2,16 @@
 type: entity
 tags: [paper, humanoid, locomotion]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 arxiv: "2610.01397"
 related:
   - ../tasks/locomotion.md
   - ../tasks/loco-manipulation.md
   - ../overview/frontier-humanoid-quadruped-2026-09-28-10-02.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-197.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-197.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
 summary: "分别训练任务、终止和跌倒策略，再用短时域可行性预测器逐控制周期选择策略"
 ---
@@ -92,6 +95,12 @@ flowchart LR
 | 方法主线 | 分别训练任务、终止和跌倒策略，再用短时域可行性预测器逐控制周期选择策略 | 直接策略、模型/规划或学习式控制基线 |
 | 证据边界 | 综述提要；以原文评测表和消融为准 | 相同机器人、相同场景、相同成功标准 |
 
+### 原文核对：证据与适用边界
+
+Table I 衡量各专用策略在域随机化下表现，Table III 采用随机扰动和五种子对继续、终止与受控跌倒的闭环选择作对照。
+
+仿真扰动通过不证明实体人形不会损坏、不会伤及人员或可省略急停。
+
 ## 关联页面
 
 - [【9.28–10.2 前沿论文动态】人形/四足49篇](../overview/frontier-humanoid-quadruped-2026-09-28-10-02.md)
@@ -99,6 +108,8 @@ flowchart LR
 - [Loco-manipulation](../tasks/loco-manipulation.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-197.md)
 
 - [【9.28–10.2 前沿论文动态】人形/四足49篇 综述条目](../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md)
 - [arXiv:2610.01397](https://arxiv.org/abs/2610.01397)

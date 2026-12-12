@@ -8,7 +8,7 @@ tags:
   - latent-dynamics
   - reinforcement-learning
 status: complete
-updated: 2026-10-14
+updated: 2026-12-12
 arxiv: "2610.14159"
 project: https://ditarr.github.io/
 related:
@@ -16,7 +16,10 @@ related:
   - ../methods/inverse-reinforcement-learning.md
   - ../concepts/robot-data-supervision-signal-types.md
   - ../overview/embodied-station-2026-10-14-41-papers-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-231.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-231.md
   - ../../sources/papers/ditar_task_relevant_latent_dynamics_reward_arxiv_2610_14159.md
   - ../../sources/sites/ditar-task-relevant-latent-dynamics-reward.md
   - ../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md
@@ -119,6 +122,20 @@ flowchart TD
 2. 核心机制：仿真及真机离线重标注。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+判断奖励有效性时分别记录潜空间变化、任务成功和预训练数据范围。
+
+## 局限与风险
+
+视频上的得分排序不是实体机器人执行，不能据此推断跨模态或执行安全。
+
+### 原文核对：证据与适用边界
+
+§3.4 的时序差分流奖励与 §4 的策略表现区分；Table 2 比 MetaWorld 与真实视频的趋势，非真机实时控制。
+
+视频上的得分排序不是实体机器人执行，不能据此推断跨模态或执行安全。
+
 ## 关联页面
 
 - [reinforcement-learning](../methods/reinforcement-learning.md)
@@ -127,6 +144,8 @@ flowchart TD
 - [embodied-station-2026-10-14-41-papers-technology-map](../overview/embodied-station-2026-10-14-41-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-231.md)
 
 - [ditar_task_relevant_latent_dynamics_reward_arxiv_2610_14159.md](../../sources/papers/ditar_task_relevant_latent_dynamics_reward_arxiv_2610_14159.md)
 - [wechat_embodied_station_41_papers_streamingwam_2026-10-14.md](../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md)

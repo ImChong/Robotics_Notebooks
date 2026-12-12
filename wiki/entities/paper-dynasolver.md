@@ -6,7 +6,7 @@ tags:
   - world-model
   - perception
 status: complete
-updated: 2026-11-06
+updated: 2026-12-12
 arxiv: "2611.03595"
 project: https://made-gpt.github.io/DynaSolver-ProjectPage/
 code: https://github.com/Made-Gpt/DynaSolver
@@ -16,7 +16,10 @@ related:
   - ../methods/vla.md
   - ../overview/embodied-station-2026-11-04-57-papers-technology-map.md
   - ../queries/robot-perception-stack-selection-loop.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-244.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-244.md
   - ../../sources/papers/dynasolver_arxiv_2611_03595.md
   - ../../sources/sites/dynasolver.md
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
@@ -95,6 +98,20 @@ flowchart LR
 2. 核心机制：面向关节运动引起的动态边界，建立机器人四维流场基准；结合物理token与回放增强训练，研究长时自回归误差，主要价值在流体仿真代理。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+验收固定流场边界、空间网格和时域，分开未来误差与单帧误差。
+
+## 局限与风险
+
+自回归算子只在文中设定的动力学和边界上评估，不能代替实体流体测量。
+
+### 原文核对：证据与适用边界
+
+Table 7 按原实验列 16 种预设风况，附录 D 讨论动态边界外推依然有限。
+
+自回归算子只在文中设定的动力学和边界上评估，不能代替实体流体测量。
+
 ## 关联页面
 
 - [world-action-models](../concepts/world-action-models.md)
@@ -104,6 +121,8 @@ flowchart LR
 - [机器人视觉感知栈选型闭环（知识链）](../queries/robot-perception-stack-selection-loop.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-244.md)
 
 - [dynasolver_arxiv_2611_03595.md](../../sources/papers/dynasolver_arxiv_2611_03595.md)
 - [wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md](../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md)

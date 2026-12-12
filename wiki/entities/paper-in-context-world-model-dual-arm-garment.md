@@ -16,6 +16,8 @@ sources:
   - ../../sources/papers/in-context-world-model-dual-arm-garment_arxiv_2610_30988.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md
 summary: "In-Context Garment WM：面向部分可观测柔性衣物双臂操作的上下文学习世界模型（arXiv:2610.30988）：将 In-Context Learning 引入柔性衣物世界模型，研究如何利用上下文中的交互信息预测衣物状态变化，并支持部分可观测条件下的双臂操作。"
+original:
+  - ../../sources/papers/last500-20261212-rank-353.md
 ---
 
 # In-Context Garment WM：面向部分可观测柔性衣物双臂操作的上下文学习世界模型
@@ -32,6 +34,14 @@ summary: "In-Context Garment WM：面向部分可观测柔性衣物双臂操作�
 |------|----------|----------|
 | VLA | Vision-Language-Action | 视觉–语言–动作模型 |
 | IL | Imitation Learning | 模仿学习 |
+
+## 工程实践
+
+像素相似不代表折叠状态或接触力正确；跨材料需检查变形范围和计分协议。
+
+## 局限与风险
+
+像素相似不代表折叠状态或接触力正确；跨材料需检查变形范围和计分协议。
 
 ## 为什么重要
 
@@ -115,3 +125,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.30988)
+
+
+## 一手证据核对：表 II 与软衣物双臂验证
+
+世界模型用上下文适配布料和动作，表 II 的观察一致性与实际动作完成需分别判断。
+
+像素相似不代表折叠状态或接触力正确；跨材料需检查变形范围和计分协议。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-353.md)。

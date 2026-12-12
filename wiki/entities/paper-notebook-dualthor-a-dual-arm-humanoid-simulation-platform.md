@@ -2,17 +2,18 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-12
 arxiv: "2506.16012"
 summary: "开发能在真实场景做复杂交互任务的具身智能体，仍是具身 AI 的根本挑战。DualTHOR 是一个面向复杂双臂人形机器人的物理仿真平台，构建在扩展版 AI2-THOR 之上。它包含：真实世界机器人资产、双臂协作任务套件、以及面向人形形态优化的逆运动学（IK）求解器；并引入一个纳入执行失败的「意外（contingency）」机制，让仿真更贴近现实的不确定性。论文用它评测视觉语言模型（VLM）在家务任务上的表现，发现当前 VLM 在双臂协调上能力有限、面对现实意外时鲁棒性下降，凸显该平台对发展更强具身 AI 的价值。"
-original: ../../sources/papers/humanoid_pnb_dualthor.md
 sources:
+  - ../../sources/papers/health-next500-437-notebook-dualthor-a-dual-arm-humanoid-simulation-platform.md
   - ../../sources/papers/humanoid_pnb_dualthor.md
 related:
   - ../overview/paper-notebook-category-11-simulation-benchmark.md
   - ../overview/humanoid-paper-notebooks-index.md
   - ./ai2-thor.md
   - ../concepts/sim-vs-real-eval-gap.md
+original: ../../sources/papers/health-next500-437-notebook-dualthor-a-dual-arm-humanoid-simulation-platform.md
 ---
 
 # DualTHOR
@@ -176,6 +177,12 @@ DualTHOR 要做的是：一个**双臂人形、含意外机制**的物理仿真�
 - **评测口径**：结果依赖具体模型版本与提示设置（temperature 0、500×500 输入、最多 50 步），跨模型或跨提示的推广需谨慎。
 - **源码状态未核实**：代码链接来自 arXiv 摘要，仓库本次不可访问，不能据此断言已开源或可复现。
 
+## 一手资料复核
+
+表 2 在每任务 50 回合分别报告 X1 和 H1；表 3 的难度按底层技能成功率分层，不是模型参数规模分级。
+
+实验发生在 DualTHOR 仿真，不能当成真实双臂失效覆盖或家庭机器人安全性证据。
+
 ## 关联页面
 
 - [机器人操作](../tasks/manipulation.md) — 延伸阅读，对照机器人操作任务。
@@ -186,6 +193,8 @@ DualTHOR 要做的是：一个**双臂人形、含意外机制**的物理仿真�
 - 评测背景：[sim-vs-real 评测差距](../concepts/sim-vs-real-eval-gap.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-437-notebook-dualthor-a-dual-arm-humanoid-simulation-platform.md)
 
 - [humanoid_pnb_dualthor.md](../../sources/papers/humanoid_pnb_dualthor.md)
 - 深读笔记：<https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/11_Simulation_Benchmark/DualTHOR__A_Dual-Arm_Humanoid_Simulation_Platform_for_Contingency-Aware_Planning/DualTHOR__A_Dual-Arm_Humanoid_Simulation_Platform_for_Contingency-Aware_Planning.html>

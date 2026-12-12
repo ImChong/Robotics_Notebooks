@@ -6,7 +6,7 @@ tags:
   - data-collection
   - demonstration
 status: complete
-updated: 2026-10-29
+updated: 2026-12-12
 arxiv: "2610.32969"
 project: https://amberxie88.github.io/dexport/
 related:
@@ -15,7 +15,10 @@ related:
   - ../tasks/teleoperation.md
   - ../concepts/dexterous-kinematics.md
   - ../overview/embodied-station-2026-10-29-58-papers-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-225.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-225.md
   - ../../sources/papers/dexport_arxiv_2610_32969.md
   - ../../sources/sites/dexport.md
   - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
@@ -89,6 +92,20 @@ flowchart TD
 2. 核心机制：DexPort复用采集与部署的手部硬件，用少量参数化技能协调手指；四项真机任务显示，接触时应记录指令而非仅记录关节状态。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+对数据接口验收时分开记录采集时长、可用轨迹数与迁移后机器人表现。
+
+## 局限与风险
+
+采集更快不等于所有轨迹成功，也不意味着直接适配其他构型、任务或操作者。
+
+### 原文核对：证据与适用边界
+
+Table II 统计固定 30 分钟采集窗口的轨迹数量，Table I 则比较不同演示接口的能力。
+
+采集更快不等于所有轨迹成功，也不意味着直接适配其他构型、任务或操作者。
+
 ## 关联页面
 
 - [embodied-data-collection-four-layers-taxonomy](../concepts/embodied-data-collection-four-layers-taxonomy.md)
@@ -98,6 +115,8 @@ flowchart TD
 - [embodied-station-2026-10-29-58-papers-technology-map](../overview/embodied-station-2026-10-29-58-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-225.md)
 
 - [dexport_arxiv_2610_32969.md](../../sources/papers/dexport_arxiv_2610_32969.md)
 - [wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md](../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md)

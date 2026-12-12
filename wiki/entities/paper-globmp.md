@@ -22,6 +22,8 @@ sources:
   - ../../sources/sites/globmp.md
   - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
 summary: "GlobMP（arXiv:2610.30607）：GlobMP用分段多项式与梯度投影联合处理规划及策略轨迹修正；实验覆盖多机器人和双臂操作，全局收敛结论依赖细网格起点、分段增长等理论条件。"
+original:
+  - ../../sources/papers/last500-20261212-rank-319.md
 ---
 
 # GlobMP（arXiv:2610.30607）
@@ -37,6 +39,14 @@ summary: "GlobMP（arXiv:2610.30607）：GlobMP用分段多项式与梯度投影
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | GlobMP | Continuous-Time Motion Planning and Steering with Global Convergence | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+合成场景的安全分数取决于状态、障碍和动力学假设，不等于现场机器人已有安全认证。
+
+## 局限与风险
+
+合成场景的安全分数取决于状态、障碍和动力学假设，不等于现场机器人已有安全认证。
 
 ## 为什么重要
 
@@ -110,3 +120,12 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2610.30607)
 - [项目页](https://globalmotionplanning.github.io)
 - [https://github.com/GlobalMotionPlanning/GlobMP](https://github.com/GlobalMotionPlanning/GlobMP)
+
+
+## 一手证据核对：表 1–5 与安全/完成分解
+
+连续时间规划验证不仅统计走到目标，还分开记录安全约束；窄障碍通道与多机器人设置使用不同基准。
+
+合成场景的安全分数取决于状态、障碍和动力学假设，不等于现场机器人已有安全认证。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-319.md)。

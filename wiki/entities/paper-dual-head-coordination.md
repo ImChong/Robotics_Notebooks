@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'flow-matching', 'robot-monitoring', 'manipulation']
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.15748"
 code: https://github.com/kimo423/dual-head-coordination
 related:
@@ -10,7 +10,10 @@ related:
   - ../tasks/manipulation.md
   - ../comparisons/online-vs-offline-rl.md
   - ../overview/vla-robustness-9-papers-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-238.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-238.md
   - ../../sources/papers/dual_head_coordination_arxiv_2608_15748.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_open_source_2026-08-23.md
   - ../../sources/repos/dual-head-coordination.md
@@ -37,6 +40,10 @@ summary: "Dual-Head Coordination（arXiv:2608.15748）：双 flow-matching 头�
 
 - 纳入 [具身智能小站 2026-08-23 九篇盘点](../../sources/blogs/wechat_embodied_station_9_papers_open_source_2026-08-23.md) 的「长视野 VLA → 动作分布 → 真实交互」主线。
 - 开源状态（入库日）：**已开源**。
+
+## 核心原理
+
+文中 chance model 采用各头的边际分布计算一致性基线，§8.5 单独讨论所定义崩塌证书的局限。
 
 ## 核心信息
 
@@ -99,6 +106,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-238.md)
+
 - [dual_head_coordination_arxiv_2608_15748](../../sources/papers/dual_head_coordination_arxiv_2608_15748.md)
 - [dual-head-coordination](../../sources/repos/dual-head-coordination.md)
 - [wechat_embodied_station_9_papers_open_source_2026-08-23](../../sources/blogs/wechat_embodied_station_9_papers_open_source_2026-08-23.md)
@@ -107,3 +116,24 @@ sequenceDiagram
 
 - [arXiv:2608.15748](https://arxiv.org/abs/2608.15748)
 - [官方代码](https://github.com/kimo423/dual-head-coordination)
+
+## 工程实践
+
+比较两动作头时同时保留边际频率、独立基线和绝对控制成功。
+
+## 局限与风险
+
+头部一致性或证书不是全局正确性，两个头也可能一致地产生错误结果。
+
+
+### 原文核对：证据与适用边界
+
+文中 chance model 采用各头的边际分布计算一致性基线，§8.5 单独讨论所定义崩塌证书的局限。
+
+头部一致性或证书不是全局正确性，两个头也可能一致地产生错误结果。
+
+## 关联页面
+
+- [关联条目](../formalizations/probability-flow.md)
+- [关联条目](../tasks/manipulation.md)
+- [关联条目](../comparisons/online-vs-offline-rl.md)

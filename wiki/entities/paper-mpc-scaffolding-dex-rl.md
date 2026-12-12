@@ -7,16 +7,18 @@ tags:
   - mpc
   - allegro
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
 arxiv: "2609.14878"
 related:
   - ../methods/reinforcement-learning.md
   - ../tasks/manipulation.md
   - ../methods/model-predictive-control.md
 sources:
+  - ../../sources/papers/health-next500-420-mpc-scaffolding-dex-rl.md
   - ../../sources/papers/mpc-scaffolding-dex-rl_arxiv_2609_14878.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-09-14_18.md
 summary: "MPC 脚手架灵巧 RL（arXiv:2609.14878）：Sampling MPC 初始化 buffer 并预训练；在线 SAC 与 MPC 共训，逐渐交权；16-DoF Allegro 手内旋转 7 min 达 5/5，20 min 速度超 MPC 5×、1000 次旋转。"
+original: ../../sources/papers/health-next500-420-mpc-scaffolding-dex-rl.md
 ---
 
 # MPC 脚手架灵巧 RL（arXiv:2609.14878）
@@ -92,6 +94,20 @@ flowchart TD
 2. 指标须连同实验条件解读（仿真/真机、平台、成功阈值）。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 工程实践
+
+评估数据效率时分开记录实机探索中的掉落和最后策略能否完成动作。
+
+## 局限与风险
+
+实验为特定手内几何和接触设置，引导改善不等同任意物体的可靠操纵。
+
+## 一手资料复核
+
+表 I 独立消融 MPC 回放、演员/评论器预训练及在线引导；图 3 除旋转成绩外还记录掉落，图 7 是目标朝向任务。
+
+实验为特定手内几何和接触设置，引导改善不等同任意物体的可靠操纵。
+
 ## 关联页面
 
 - [reinforcement-learning](../methods/reinforcement-learning.md)
@@ -99,6 +115,8 @@ flowchart TD
 - [model-predictive-control](../methods/model-predictive-control.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-420-mpc-scaffolding-dex-rl.md)
 
 - [mpc-scaffolding-dex-rl_arxiv_2609_14878.md](../../sources/papers/mpc-scaffolding-dex-rl_arxiv_2609_14878.md)
 - [wechat_senlanke_weekly_manipulation_2026-09-14_18.md](../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-09-14_18.md)

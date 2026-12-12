@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, paper]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
 code: https://github.com/martius-lab/cassi
 summary: "Self-supervised adversarial imitation of unlabeled mixed motions for versatile quadruped skill control (ICRA 2023)."
 related:
@@ -11,10 +11,12 @@ related:
   - ../tasks/locomotion.md
   - ../concepts/sim2real.md
 sources:
+  - ../../sources/repos/last500-20261212-0082-painode-188-cassimaxplanckmartiuslab.md
   - ../../sources/repos/pai_awesome_paper_188_cassi-max-planck-martius-lab.md
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/repos/last500-20261212-0082-painode-188-cassimaxplanckmartiuslab.md
 ---
 
 # CASSI (Max Planck / Martius Lab)
@@ -102,6 +104,10 @@ flowchart LR
     ENT -.->|"核对官方仓库"| REPO["GitHub (martius-lab/cassi)"]
 ```
 
+## 工程实践：复核边界
+
+区分训练谱系、仿真与真实四足数据，未执行训练。
+
 ## 关联页面
 
 - [awesome-physical-ai（natnew）](../entities/awesome-physical-ai-natnew.md)
@@ -113,6 +119,8 @@ flowchart LR
 - [模仿学习](../methods/imitation-learning.md)：对照示范数据与策略训练。
 
 ## 参考来源
+
+- [一手原文核对](../../sources/repos/last500-20261212-0082-painode-188-cassimaxplanckmartiuslab.md)：CASSI 从未标记混合动作中分解多技能，再在 Solo/Isaac Gym 设置中评估；没有每条参考序列的预定义技能标签不是不使用动作示范。
 
 - [`sources/repos/pai_awesome_paper_188_cassi-max-planck-martius-lab.md`](../../sources/repos/pai_awesome_paper_188_cassi-max-planck-martius-lab.md) — 本条目策展摘录
 - [`sources/repos/awesome-physical-ai-union-catalog.md`](../../sources/repos/awesome-physical-ai-union-catalog.md) — 双清单并集目录

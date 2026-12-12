@@ -6,7 +6,7 @@ tags:
   - perception
   - planning
 status: complete
-updated: 2026-11-01
+updated: 2026-12-12
 arxiv: "2610.23899"
 project: https://microsplat.github.io/
 related:
@@ -16,10 +16,12 @@ related:
   - ../overview/embodied-station-2026-11-01-56-papers-technology-map.md
   - ../queries/robot-perception-stack-selection-loop.md
 sources:
+  - ../../sources/papers/health-next500-404-microsplat.md
   - ../../sources/papers/microsplat_arxiv_2610_23899.md
   - ../../sources/sites/microsplat.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
 summary: "MicroSplat（arXiv:2610.23899）：MicroSplat用机械臂搭载消费级显微镜，自动规划视点、焦点堆叠与分割后重建高斯场；真实和合成实验显示主动获取清晰图像的价值，流程仍较耗时。"
+original: ../../sources/papers/health-next500-404-microsplat.md
 ---
 
 # MicroSplat（arXiv:2610.23899）
@@ -92,6 +94,20 @@ flowchart TD
 2. 核心机制：MicroSplat用机械臂搭载消费级显微镜，自动规划视点、焦点堆叠与分割后重建高斯场；真实和合成实验显示主动获取清晰图像的价值，流程仍较耗时。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+验证时分开渲染指标、实际尺度与可见性；先核对原始图像和合成数据如何生成。
+
+## 局限与风险
+
+合成可控光照和材料下的优势不能推出任意显微照明、组织或采集装置的重建精度。
+
+## 一手资料复核
+
+表 1 汇总作者合成数据集全部样本的多个指标；真实显微图像的定性对比不与同表有真值的合成像素误差混用。
+
+合成可控光照和材料下的优势不能推出任意显微照明、组织或采集装置的重建精度。
+
 ## 关联页面
 
 - [manipulation](../tasks/manipulation.md)
@@ -101,6 +117,8 @@ flowchart TD
 - [机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md) — 本页感知能力在机器人视觉感知栈中的位置与选型
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-404-microsplat.md)
 
 - [microsplat_arxiv_2610_23899.md](../../sources/papers/microsplat_arxiv_2610_23899.md)
 - [wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md](../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md)

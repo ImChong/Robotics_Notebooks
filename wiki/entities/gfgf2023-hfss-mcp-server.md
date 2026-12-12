@@ -7,9 +7,12 @@ tags:
   - caa-cfd
   - mcp
 status: complete
-updated: 2026-10-07
+updated: 2026-12-12
 summary: "HFSS MCP Server（gfgf2023/hfss-mcp-server）是面向 HFSS 天线和 PCB 仿真的 MCP 服务，涉及天线几何、边界与激励、远场方向图等任务"
+original:
+  - ../../sources/repos/rank500-20261212-602.md
 sources:
+  - ../../sources/repos/rank500-20261212-602.md
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/gfgf2023-hfss-mcp-server.md
 ---
@@ -34,6 +37,8 @@ HFSS MCP Server（gfgf2023/hfss-mcp-server）是面向 HFSS 天线和 PCB 仿真
 
 ## 核心原理
 
+HFSS 版本和连接协议通过兼容矩阵对应，2023 R1+ 列 gRPC；仓库做请求编排而不重做求解器。
+
 **项目自身范围：** MCP server for Ansys HFSS antenna design and PCB simulation.
 
 **工作流：** 将代理指令转为 PyAEDT/HFSS 建模与求解操作，再导出场图、远场或 PCB 仿真结果。
@@ -50,6 +55,8 @@ HFSS MCP Server（gfgf2023/hfss-mcp-server）是面向 HFSS 天线和 PCB 仿真
 文章所述的项目特征：面向 HFSS 天线和 PCB 仿真的 MCP 服务，涉及天线几何、边界与激励、远场方向图等任务；文章只用“hfss-mcp”描述此类工具，仓库映射据名称与领域匹配。
 
 ## 局限与风险
+
+工具返回成功不可直接作为电磁设计验证；许可证、求解器版本和模型设置各是独立前提。
 
 “hfss-mcp”是通用项目名；此页面归到 gfgf2023 仓库是基于当前公开仓库匹配，文章未给出明确 owner 链接；仍需软件许可证。
 
@@ -115,6 +122,8 @@ sequenceDiagram
 - [Engineering Simulation and Verification Workflow · 工程仿真建模与验证流程](../methods/engineering-simulation-workflow.md)：服务天线几何、边界激励设定与远场方向图求解等高频电磁仿真建模与核查流程。
 
 ## 参考来源
+
+- [固定版本原文核对](../../sources/repos/rank500-20261212-602.md)
 
 - [公众号文章原始资料归档](../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - [GitHub 仓库资料归档](../../sources/repos/gfgf2023-hfss-mcp-server.md)

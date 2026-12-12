@@ -19,6 +19,8 @@ sources:
   - ../../sources/sites/fr-vla.md
   - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
 summary: "FR-VLA（arXiv:2610.25981）：FR-VLA先由视觉语言上下文估计力反馈的重要性，再调节动作侧的力令牌通路；两平台接触任务验证阶段相关门控，细微力控修正仍是难点。"
+original:
+  - ../../sources/papers/last500-20261212-rank-300.md
 ---
 
 # FR-VLA（arXiv:2610.25981）
@@ -35,6 +37,14 @@ summary: "FR-VLA（arXiv:2610.25981）：FR-VLA先由视觉语言上下文估计
 |------|----------|----------|
 | FR-VLA | FR-VLA: Implicit Force Reasoning VLA for Contact-Rich Manipulation | 本文方法 / 基准的简称 |
 | VLA | Vision-Language-Action | 视觉–语言–动作策略 |
+
+## 工程实践
+
+任务成功和接触期定位为不同指标；控制条件不同不得把感知贡献外推。
+
+## 局限与风险
+
+任务成功和接触期定位为不同指标；控制条件不同不得把感知贡献外推。
 
 ## 为什么重要
 
@@ -110,3 +120,12 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.25981)
 - [项目页](https://fr-vla.pages.dev/)
+
+
+## 一手证据核对：表 1–5 与真机消融
+
+作者区分接触阶段推断与最终操作成功；五个任务的 58.3% 均值在表 2 分别消融力准入与力表示。
+
+任务成功和接触期定位为不同指标；控制条件不同不得把感知贡献外推。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-300.md)。

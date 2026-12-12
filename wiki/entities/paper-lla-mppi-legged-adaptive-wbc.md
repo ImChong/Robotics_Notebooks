@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, legged, quadruped, mppi, whole-body-control, online-adaptation, gpu-simulation, mujoco-warp, unitree-go2, cmu]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2610.10465"
 project_id: lla-mppi
 project: https://lla-control.github.io
@@ -15,10 +15,12 @@ related:
   - ./mujoco-warp.md
   - ./paper-legged-load-adapt-unknown-dynamic-load.md
 sources:
+  - ../../sources/papers/health-next500-390-lla-mppi-legged-adaptive-wbc.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
   - ../../sources/papers/lla_mppi_arxiv_2610_10465.md
   - ../../sources/sites/lla_control_github_io.md
 summary: "LLA-MPPI（arXiv:2610.10465）：把 MuJoCo Warp 批量接触仿真器库当作模型假设，用滑窗预测误差选出当前最佳模型，再交给全身 MPPI 规划；无需离线训练，4 个仿真任务 97.5% 成功率（Oracle 98.5%），Go2 真机演示加载/断腿/变质量推箱；代码截至 2026-10-12 未发布。"
+original: ../../sources/papers/health-next500-390-lla-mppi-legged-adaptive-wbc.md
 ---
 
 # LLA-MPPI：用 GPU 并行仿真做腿式全身控制的在线自适应
@@ -142,6 +144,12 @@ sequenceDiagram
 | DOB / CPE 基线 | DOB 只估外力；CPE 在连续参数上滤波，论文中分别 42.5% / 74.0% |
 | PPO-DR | 需离线训练与覆盖随机化范围；LLA-MPPI 在线计算更重 |
 
+## 一手资料复核
+
+表 I 每种方法四任务共 200 模拟回合，LLA-MPPI 成功 97.5%，带真值 Oracle 98.5%；图 5 到达时间只统计成功回合。
+
+零跌倒统计排除了跌倒无定义的锁腿任务；单机模拟数字不等于实机闭环验收。
+
 ## 关联页面
 
 - [人形/四足前沿周报 2026-10-05~10-09](../overview/frontier-humanoid-quadruped-2026-10-05-10-09.md) — 本文所在周报汇总页
@@ -152,6 +160,8 @@ sequenceDiagram
 - [未知动态载荷下的腿式适应](./paper-legged-load-adapt-unknown-dynamic-load.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-390-lla-mppi-legged-adaptive-wbc.md)
 
 - [lla_mppi_arxiv_2610_10465.md](../../sources/papers/lla_mppi_arxiv_2610_10465.md) — 论文摘录
 - [lla_control_github_io.md](../../sources/sites/lla_control_github_io.md) — 项目页核查（coming soon）

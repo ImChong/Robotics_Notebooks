@@ -11,6 +11,8 @@ related:
 sources:
   - ../../sources/papers/freqfm_vla_arxiv_2609_10405.md
 summary: "FreqFM（arXiv:2609.10405）：FreqFM; DCT frequency-conditioned source; LIBERO-Plus +9.3; 6 real tasks；截至入库日未见官方代码。"
+original:
+  - ../../sources/papers/last500-20261212-rank-302.md
 ---
 
 # FreqFM（arXiv:2609.10405）
@@ -107,3 +109,12 @@ FreqFM 用频率条件 flow matching 提升 VLA 动作质量与真机成功率�
 ## 推荐继续阅读
 
 - [https://arxiv.org/abs/2609.10405](https://arxiv.org/abs/2609.10405)
+
+
+## 一手证据核对：表 2–5 与频域条件分析
+
+作者在 LIBERO-Plus 分七类扰动、VLA-Arena 分任务类别汇报；真机还单列子任务成功。
+
+带宽配置应在相同本体与控制周期比较；细分成功不会自动转化为整任务安全性。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-302.md)。

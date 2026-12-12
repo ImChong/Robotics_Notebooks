@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-12
 venue: "IEEE Access"
 summary: "Erica Salvato 等（IEEE Access 2021）：面向强化学习机器人控制器的现实差距（Reality Gap）综述，提出离散时间动力学形式化检验闭环与四步 RG 检测流程，并将现有方法系统划分为域随机化（DR）、对抗强化学习（ARL）与迁移学习（TL，按内容/时机/方向/真机主体四维刻画）三大类，指出缺少跨任务统一基准与定量 RG 指标是当前核心瓶颈。"
 related:
@@ -12,11 +12,13 @@ related:
   - ../methods/reinforcement-learning.md
   - ../tasks/locomotion.md
   - ../tasks/manipulation.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-137.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-137.md
   - ../../sources/papers/lc_awesome_sim2real_noarxiv_106_crossing-the-reality-gap-a-survey-on-sim.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
-original: ../../sources/papers/lc_awesome_sim2real_noarxiv_106_crossing-the-reality-gap-a-survey-on-sim.md
 ---
 
 # Crossing the reality gap
@@ -132,6 +134,12 @@ flowchart TB
 3. **零样本优先选 DR/ARL，真机可采数据时结合 TL 或贝叶斯自适应 DR** — 纯仿真鲁棒策略无法兜底未知结构误差，用少量真机轨迹校准仿真参数分布（2D-TL / 混合路线）往往更稳妥。
 4. **建立可量化的 RG 评估口径** — 研究与工程落地时应同时记录仿真测试表现、真机零样本表现与真机微调步数，避免只报 Sim-to-Sim 扰动分数掩盖真实迁移成本。
 
+### 原文核对：证据与适用边界
+
+§IV 要求文献直接针对现实差距、采用机器人控制和强化学习；Table 2 将 DR/ARL/TL 与 S2S/S2R 验证列分开。
+
+原文明确任务与指标缺乏共同理论框架，不能从文献表直接按成功率排名。
+
 ## 关联页面
 
 - 列表实体：[AwesomeSim2Real](../entities/awesome-sim2real.md)
@@ -141,6 +149,8 @@ flowchart TB
 - [策略优化](../methods/policy-optimization.md)：对照策略训练、仿真内验证与真机微调三个环节。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-137.md)
 
 - [`sources/papers/lc_awesome_sim2real_noarxiv_106_crossing-the-reality-gap-a-survey-on-sim.md`](../../sources/papers/lc_awesome_sim2real_noarxiv_106_crossing-the-reality-gap-a-survey-on-sim.md) — 本条目策展摘录
 - [`sources/papers/lc_awesome_sim2real_catalog.md`](../../sources/papers/lc_awesome_sim2real_catalog.md) — 列表总表

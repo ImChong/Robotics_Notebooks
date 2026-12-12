@@ -24,6 +24,8 @@ sources:
   - ../../sources/sites/fdm-logosroboticsgroup-github-io.md
   - ../../sources/repos/fdm.md
 summary: "FDM（arXiv:2610.13117，复旦/上海创智/帝国理工/萨里）：让生成专家读取动作专家的隐状态预测未来、动作支路读不到未来，训练时用真实未来监督策略、部署时跳过未来生成；VLM(π0.5)与VGM(Wan2.2-5B)两版，LIBERO 99.4% / 98.1%，ARX-X5 真机 5 任务 96% / 83%；代码已开源，无权重。"
+original:
+  - ../../sources/papers/last500-20261212-rank-276.md
 ---
 
 # FDM：动作到未来的前向动力学策略
@@ -176,3 +178,12 @@ sequenceDiagram
 - [FDM arXiv 原文](https://arxiv.org/abs/2610.13117)
 - [FDM 官方仓库](https://github.com/LogosRoboticsGroup/FDM)
 - [FDM 项目页](https://logosroboticsgroup.github.io/FDM/)
+
+
+## 一手证据核对：表 1–4 与真实操作消融
+
+前向动力学设计中同时建模动作与未来；表 4 用五项真机任务区分是否给未来监督、动作读入等因素。
+
+新模型在某仿真套件的表现不能作为新本体的效果；结果需按表示与执行设定分列。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-276.md)。

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, stanford, realab, manipulation]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2606.19586"
 venue: "CoRL 2025"
 code: https://chuerpan.com/1001-demos.github.io/
@@ -12,9 +12,11 @@ related:
   - ../tasks/manipulation.md
   - ../overview/realab-14-papers-technology-map-2026.md
 sources:
+  - ../../sources/papers/last500-20261212-0091-paper-action-view-augmentation.md
   - ../../sources/papers/action_view_augmentation_arxiv_2606_19586.md
   - ../../sources/blogs/wechat_shenlan_realab_14_papers_2026.md
 summary: "Action-View Augmentation（CoRL 2025）：单次鱼眼手眼示范→鱼眼 3DGS 场景编辑+轨迹优化→千条增广轨迹；提升 OOD 位姿/避障成功率。"
+original: ../../sources/papers/last500-20261212-0091-paper-action-view-augmentation.md
 ---
 
 # One Demo Is Worth a Thousand Trajectories（arXiv:2606.19586）
@@ -91,6 +93,10 @@ flowchart TD
 
 相对 sim 随机化，视觉更逼真；相对纯 sim 增广，锚定真实一次示范。
 
+## 工程实践：复核边界
+
+先区分增广轨迹、渲染观察及真实 rollout，不能把合成样本数解释为有效独立测量。
+
 ## 关联页面
 
 - [diffusion-policy](../methods/diffusion-policy.md)
@@ -99,6 +105,8 @@ flowchart TD
 - [REALab 14 篇技术地图](../overview/realab-14-papers-technology-map-2026.md)
 
 ## 参考来源
+
+- [一手原文核对](../../sources/papers/last500-20261212-0091-paper-action-view-augmentation.md)：附录图 A2 的障碍试验给出了全部 10 个初始状态；这是小规模真实障碍泛化示例，并非训练正式用 1,000 条真机轨迹。
 
 - [action_view_augmentation_arxiv_2606_19586.md](../../sources/papers/action_view_augmentation_arxiv_2606_19586.md)
 - [wechat_shenlan_realab_14_papers_2026.md](../../sources/blogs/wechat_shenlan_realab_14_papers_2026.md)

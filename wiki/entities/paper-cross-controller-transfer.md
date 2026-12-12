@@ -6,7 +6,7 @@ tags:
   - policy-learning
   - vla
 status: complete
-updated: 2026-11-04
+updated: 2026-12-12
 arxiv: "2610.39280"
 project: https://controller-transfer.github.io/
 code: https://github.com/JonathanYang0127/icl_cross_controller
@@ -15,7 +15,10 @@ related:
   - ../methods/vla.md
   - ../methods/imitation-learning.md
   - ../overview/embodied-station-2026-10-30-28-papers-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-207.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-207.md
   - ../../sources/papers/cross_controller_transfer_arxiv_2610_39280.md
   - ../../sources/repos/cross_controller_transfer.md
   - ../../sources/sites/cross-controller-transfer.md
@@ -90,6 +93,20 @@ sequenceDiagram
 2. 核心机制：以动作指令及实际运动组成交互上下文，让统一策略适配不同控制模式与增益。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+横比时固定底层控制器集合、动作语义与识别所需的数据长度。
+
+## 局限与风险
+
+适配既有实验控制器不等同通用本体迁移，样本内识别不保证真实系统实时稳定。
+
+### 原文核对：证据与适用边界
+
+§V 单独报告跨控制器试验，§VI 分析如何用最近交互行为识别所接控制器，而不是把控制器标签当成给定。
+
+适配既有实验控制器不等同通用本体迁移，样本内识别不保证真实系统实时稳定。
+
 ## 关联页面
 
 - [reinforcement-learning](../methods/reinforcement-learning.md)
@@ -98,6 +115,8 @@ sequenceDiagram
 - [embodied-station-2026-10-30-28-papers-technology-map](../overview/embodied-station-2026-10-30-28-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-207.md)
 
 - [cross_controller_transfer_arxiv_2610_39280.md](../../sources/papers/cross_controller_transfer_arxiv_2610_39280.md)
 - [wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md](../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md)

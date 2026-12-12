@@ -6,7 +6,7 @@ tags:
   - data-collection
   - demonstration
 status: complete
-updated: 2026-10-29
+updated: 2026-12-12
 arxiv: "2610.32676"
 project: https://mllab.snu.ac.kr/projects/learned_speed_prior/
 related:
@@ -15,10 +15,12 @@ related:
   - ../tasks/teleoperation.md
   - ../overview/embodied-station-2026-10-29-58-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-382-learned-speed-prior.md
   - ../../sources/papers/learned_speed_prior_arxiv_2610_32676.md
   - ../../sources/sites/learned-speed-prior.md
   - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
 summary: "Learned Speed Prior（arXiv:2610.32676）：学习式速度先验为不同轨迹分配局部节奏，再以约束控制器执行动作块；仿真与真机支持效率收益，比较时需同时观察成功率和运动平滑度。"
+original: ../../sources/papers/health-next500-382-learned-speed-prior.md
 ---
 
 # Learned Speed Prior（arXiv:2610.32676）
@@ -101,6 +103,20 @@ flowchart TD
 2. 核心机制：学习式速度先验为不同轨迹分配局部节奏，再以约束控制器执行动作块；仿真与真机支持效率收益，比较时需同时观察成功率和运动平滑度。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+普通物料操作对比时分别记录成功率、吞吐和只在共同成功回合统计的平滑度。
+
+## 局限与风险
+
+共同成功子集不能代表所有失败回合，且不能泛化到人与机器人共享空间的运行安全。
+
+## 一手资料复核
+
+图 3 的 YUBI 任务区分示范微调（叠杯、叠毛巾、清理垃圾）与零样本（摆香蕉、收方块）；表 1 在共同完成的 RoboLab 回合统计运动质量。
+
+共同成功子集不能代表所有失败回合，且不能泛化到人与机器人共享空间的运行安全。
+
 ## 关联页面
 
 - [embodied-data-collection-four-layers-taxonomy](../concepts/embodied-data-collection-four-layers-taxonomy.md)
@@ -109,6 +125,8 @@ flowchart TD
 - [embodied-station-2026-10-29-58-papers-technology-map](../overview/embodied-station-2026-10-29-58-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-382-learned-speed-prior.md)
 
 - [learned_speed_prior_arxiv_2610_32676.md](../../sources/papers/learned_speed_prior_arxiv_2610_32676.md)
 - [wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md](../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md)

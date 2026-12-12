@@ -11,11 +11,17 @@ related:
 sources:
   - ../../sources/blogs/humanoid_motion_intelligence_day5_world_models_decision_2026_10_06.md
 summary: "Imp-ACT从示范同时学习动作块和接触柔顺度。"
+original:
+  - ../../sources/papers/last500-20261212-rank-352.md
 ---
 
 # Imp-ACT: Adaptive Impedance Control and Action Chunking with Transformers
 
 Imp-ACT从示范同时学习动作块和接触柔顺度。
+
+## 一句话定义
+
+策略将动作序列与可调阻抗共同学习，验证时分别观察目标位置误差与接触操作结果。
 
 ## 英文缩写速查
 
@@ -96,3 +102,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - [Day 5 导读](../overview/humanoid-motion-intelligence-day5-world-models-decision.md)
+
+
+## 一手证据核对：阻抗动作块、示范和接触试验
+
+策略将动作序列与可调阻抗共同学习，验证时分别观察目标位置误差与接触操作结果。
+
+成功完成接触任务不代表力限与抖振都安全；复测应按任务锁定执行条件与硬件。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-352.md)。

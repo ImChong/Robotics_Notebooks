@@ -7,12 +7,15 @@ tags:
   - industry
   - humanoid-hardware
 status: complete
-updated: 2026-11-03
+updated: 2026-12-12
 related:
   - ../concepts/tactile-sensing.md
   - ../overview/humanoid-hardware-101-sensing-end-effectors.md
   - ../concepts/dexterous-hand-industry-core-players.md
+original:
+  - ../../sources/repos/rank500-20261212-604.md
 sources:
+  - ../../sources/repos/rank500-20261212-604.md
   - ../../sources/blogs/wechat_zane_hub_dexterous_hand_core_players_2026-11-03.md
 summary: "汉威科技在文中被描述为在柔性传感与气体传感上有长期积累的企业（文章仅一句话）。"
 ---
@@ -71,6 +74,8 @@ flowchart LR
 
 ## 局限与风险
 
+官方公告不提供整机误差、长期漂移和最终采购价，不能代替具体产品规格和实测。
+
 - 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
 - 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
 
@@ -83,6 +88,8 @@ flowchart LR
 - [Manipulation](../tasks/manipulation.md)：触觉感知元件支撑灵巧手在物体抓取与接触交互操作中的精细力与接触感知。
 
 ## 参考来源
+
+- [固定版本原文核对](../../sources/repos/rank500-20261212-604.md)
 
 - [wechat_zane_hub_dexterous_hand_core_players_2026-11-03.md](../../sources/blogs/wechat_zane_hub_dexterous_hand_core_players_2026-11-03.md)
 - [原文（微信公众号）](https://mp.weixin.qq.com/s/GgZdcerpXldZ0C_KvwFBoA)

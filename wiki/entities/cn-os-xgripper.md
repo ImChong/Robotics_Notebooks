@@ -1,13 +1,16 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original:
+  - ../../sources/repos/rank500-20261212-589.md
 sources:
+  - ../../sources/repos/rank500-20261212-589.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/xgripper.md
 summary: "千觉机器人 开源项目 XGripper（SDK/驱动）：Xense 数据采集夹爪 SDK…"
@@ -38,6 +41,8 @@ institutions:
 
 ## 核心原理
 
+README 将串口夹爪与触觉读数分开，作者报告单触觉约 33 Hz，串行读取两只约 16 Hz。
+
 | 字段 | 内容 |
 |------|------|
 | 机构 | 千觉机器人 |
@@ -51,6 +56,8 @@ institutions:
 3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
 
 ## 局限与风险
+
+这些是该接口的更新率，不是 ROS 2 端到端保证；串口、腕相机、视触觉通道分别核对。
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
 - **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
@@ -108,6 +115,8 @@ sequenceDiagram
 - [机器人操作](../tasks/manipulation.md)：了解物体抓取与操作任务。
 
 ## 参考来源
+
+- [固定版本原文核对](../../sources/repos/rank500-20261212-589.md)
 
 - [XGripper 源码归档](../../sources/repos/xgripper.md)（<https://github.com/XenseRobotics-AI/XGripper>）
 

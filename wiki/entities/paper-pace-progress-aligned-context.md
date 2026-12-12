@@ -3,7 +3,7 @@ type: entity
 project_id: pace-progress-aligned-context
 tags: [paper, manipulation, long-horizon, imitation-learning, diffusion-policy, in-context, memory, libero, zju]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2610.07917"
 venue: "arXiv 2026"
 related:
@@ -16,14 +16,20 @@ related:
   - ./libero-benchmark.md
   - ./paper-pi05-open-world-vla.md
 sources:
+  - ../../sources/papers/health-next500-462-pace-progress-aligned-context.md
   - ../../sources/papers/pace_arxiv_2610_07917.md
   - ../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md
 summary: "PACE（arXiv:2610.07917，浙江大学）：把示范压成有序提示 token，训练期用双边阶段注意力监督，运行期用本回合快权重记忆调制注意力，驱动共享扩散动作策略；Block Routing 四步仿真 37.8% 对 BPP 3.3%，真机两步 90.0% 对 40.0%；无公开代码。"
+original: ../../sources/papers/health-next500-462-pace-progress-aligned-context.md
 ---
 
 # PACE
 
 **PACE**（*Progress-Aligned Context for Execution*，arXiv:2610.07917，浙江大学）针对示范条件长程操作中的**阶段混淆**：相似观测出现在不同阶段时，策略不知道自己做到哪一步。它把一条示范压成有序提示 token，训练期用阶段边界注意力监督暴露结构，运行期用只含本回合已发生动作与观测的快权重记忆，把注意力对齐到当前进度，再交给共享的扩散动作策略。
+
+## 一句话定义
+
+图 5 报整段完成成功；图 6 分解两段积木路由的完成/失败组成；图 8 通过固定当前观测、改变历史来检验上下文。
 
 ## 英文缩写速查
 
@@ -121,6 +127,12 @@ flowchart TB
 - [π0.5](./paper-pi05-open-world-vla.md)：大规模 VLA，在 Block Routing 仿真上很低（0.2%–13.3%）；任务设置是少量示范，不代表其开放世界能力。
 - [LIBERO](./libero-benchmark.md)：评测基础；Gen 两个分割继承自 BPP 协议。
 
+## 一手资料复核
+
+图 5 报整段完成成功；图 6 分解两段积木路由的完成/失败组成；图 8 通过固定当前观测、改变历史来检验上下文。
+
+§VII 说明任务族与 rollout 数量有限，不代表任意长程操作。
+
 ## 关联页面
 
 - [Manipulation 周报汇总（2026-10-05 至 10-09）](../overview/frontier-manipulation-2026-10-05-10-09.md)
@@ -128,6 +140,8 @@ flowchart TB
 - [模仿学习](../methods/imitation-learning.md)、[扩散策略](../methods/diffusion-policy.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-462-pace-progress-aligned-context.md)
 
 - [pace_arxiv_2610_07917.md](../../sources/papers/pace_arxiv_2610_07917.md) — 论文归档
 - [frontier_manipulation_2026_10_05_10_09.md](../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md) — 周报线索

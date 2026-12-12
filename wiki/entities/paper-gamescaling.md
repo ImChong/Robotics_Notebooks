@@ -21,6 +21,8 @@ sources:
   - ../../sources/sites/gamescaling-project.md
   - ../../sources/repos/thusi-lab-gamescaling.md
 summary: "GameScaling 系统比较游戏持续预训练的数据量、多样性与模型规模：数据和多世界混合能提升语料内及相近世界表现，但远域泛化仍有限；官方公开推理代码与模型权重，未公开训练代码和游戏语料。"
+original:
+  - ../../sources/papers/last500-20261212-rank-309.md
 ---
 
 # GameScaling：虚拟世界具身智能体的持续预训练
@@ -140,3 +142,12 @@ sequenceDiagram
 - [论文：Scaling in Games](https://arxiv.org/abs/2610.28698)
 - [项目主页与演示](https://gamescaling.github.io/)
 - [官方代码与检查点说明](https://github.com/THUSI-Lab/GameScaling)
+
+
+## 一手证据核对：表 1–5 与合成游戏训练
+
+多种游戏继续预训练后，对比 30 项 MCU 任务及另外四个基准；表 3–4 才描述数据多样性与库存映射。
+
+视频游戏上的成功率、回合步数及 OOD 验证与实体机器人动作迁移需分别检验。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-309.md)。

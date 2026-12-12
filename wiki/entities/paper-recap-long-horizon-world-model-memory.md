@@ -8,7 +8,7 @@ tags:
   - long-horizon
   - video-prediction
 status: complete
-updated: 2026-10-14
+updated: 2026-12-12
 arxiv: "2610.14583"
 project: https://alexander-wu.github.io/recap-project-page/
 related:
@@ -16,7 +16,9 @@ related:
   - ../concepts/world-action-models.md
   - ../concepts/functional-taxonomy-world-models.md
   - ../overview/embodied-station-2026-10-14-41-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-520.md
 sources:
+  - ../../sources/papers/last500-20261212-520.md
   - ../../sources/papers/recap_long_horizon_world_model_memory_arxiv_2610_14583.md
   - ../../sources/sites/recap-long-horizon-world-model-memory.md
   - ../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md
@@ -79,7 +81,7 @@ flowchart TD
 ## 实验与评测
 
 - 长时视频预测指标；以原文为准。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -103,6 +105,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-520.md)
+
 - [recap_long_horizon_world_model_memory_arxiv_2610_14583.md](../../sources/papers/recap_long_horizon_world_model_memory_arxiv_2610_14583.md)
 - [wechat_embodied_station_41_papers_streamingwam_2026-10-14.md](../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md)
 - [arXiv:2610.14583](https://arxiv.org/abs/2610.14583)
@@ -113,3 +117,19 @@ flowchart TD
 - [arXiv PDF](https://arxiv.org/pdf/2610.14583)
 - [项目页](https://alexander-wu.github.io/recap-project-page/)
 - [https://huggingface.co/easylearning/recap-robot-models](https://huggingface.co/easylearning/recap-robot-models)
+
+
+## 原文边界核对
+
+表 1 同回合、种子及动作序列下，BridgeV2 上 RLVR-World 的 LPIPS 从 0.390 至 0.143，nDTW 从 0.199 到 0.590。
+
+视频质量与轨迹对齐是预测代理指标，不代表闭环策略成功率。
+
+## 工程实践
+
+视频质量与轨迹对齐是预测代理指标，不代表闭环策略成功率。
+
+
+## 局限与风险
+
+视频质量与轨迹对齐是预测代理指标，不代表闭环策略成功率。

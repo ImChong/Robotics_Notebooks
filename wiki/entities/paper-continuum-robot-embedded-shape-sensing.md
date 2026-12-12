@@ -6,7 +6,7 @@ tags:
   - planning
   - perception
 status: complete
-updated: 2026-10-30
+updated: 2026-12-12
 arxiv: "2610.39055"
 code: https://github.com/sunroboticslab/Embedded_Shape_Sensing_Tmech2027
 related:
@@ -15,7 +15,10 @@ related:
   - ../tasks/vision-language-navigation.md
   - ../tasks/manipulation.md
   - ../overview/embodied-station-2026-10-30-28-papers-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-199.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-199.md
   - ../../sources/papers/continuum_robot_embedded_shape_sensing_arxiv_2610_39055.md
   - ../../sources/repos/continuum_robot_embedded_shape_sensing.md
   - ../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md
@@ -89,6 +92,20 @@ sequenceDiagram
 2. 核心机制：融合 IMU 与执行器反馈，用神经网络重建连续体机器人形状并闭环控制。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+复核须同时留存传感安装、坐标标定和受限空间中的重建误差。
+
+## 局限与风险
+
+限定原型实验不能证明任意曲率、负载、形变或医疗安全。
+
+### 原文核对：证据与适用边界
+
+§III 分开列嵌入式传感硬件与形状重建分析，研究联合使用 IMU 和执行器反馈而非仅根据控制输入推断形状。
+
+限定原型实验不能证明任意曲率、负载、形变或医疗安全。
+
 ## 关联页面
 
 - [locomotion](../tasks/locomotion.md)
@@ -98,6 +115,8 @@ sequenceDiagram
 - [Query：机器人视觉感知栈选型](../queries/robot-perception-stack-selection-loop.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-199.md)
 
 - [continuum_robot_embedded_shape_sensing_arxiv_2610_39055.md](../../sources/papers/continuum_robot_embedded_shape_sensing_arxiv_2610_39055.md)
 - [wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md](../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md)

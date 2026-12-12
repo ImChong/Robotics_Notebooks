@@ -2,16 +2,18 @@
 type: entity
 project_id: mika-android-agent
 tags: [repo, llm-agents, automation, android, mobile-agent, independent-maintainer]
-status: draft
-updated: 2026-11-05
+status: complete
+updated: 2026-12-12
 code: https://github.com/wangzan101/Mika
 related:
   - ./agent-autoloop.md
   - ./langgraph.md
   - ./elephant-goldfish-model.md
 sources:
+  - ../../sources/repos/last500-20261212-0068-mika.md
   - ../../sources/repos/mika.md
 summary: "Mika：在 Android 上运行、可操作应用与网页的开源智能体，模型可连接外部服务。"
+original: ../../sources/repos/last500-20261212-0068-mika.md
 ---
 
 # Mika（Android 手机智能体）
@@ -30,6 +32,10 @@ Mika 是运行在 Android 手机上的开源助手，通过模型与工具循环
 | CLI | Command-Line Interface | 电脑侧命令行入口 |
 
 项目由 GitHub 用户 [wangzan101](https://github.com/wangzan101) 发布，所属机构未注明。
+
+## 为什么重要
+
+作者区分 Android 10 起的聊天、网页、文件能力和 Android 12 起的应用操作，推荐 Android 14+；不能把安装成功当作任意设备上 DMA/系统后台能力可用。
 
 ## 流程总览
 
@@ -87,6 +93,8 @@ sequenceDiagram
 - [Agent Tool-use Interface · 智能体工具调用接口](../methods/agent-tool-use-interface.md)：对照智能体通过手机端动作接口或 MCP 协议调用外部应用与服务的集成方式。
 
 ## 参考来源
+
+- [一手原文核对](../../sources/repos/last500-20261212-0068-mika.md)：作者区分 Android 10 起的聊天、网页、文件能力和 Android 12 起的应用操作，推荐 Android 14+；不能把安装成功当作任意设备上 DMA/系统后台能力可用。
 
 - [源码归档与核查范围](../../sources/repos/mika.md)
 - [README 固定版本](https://github.com/wangzan101/Mika/blob/8d97468a75917a7966792dc486a5632971f26e7e/README.md)

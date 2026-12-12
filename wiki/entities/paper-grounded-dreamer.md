@@ -20,6 +20,8 @@ sources:
   - ../../sources/papers/grounded_dreamer_arxiv_2610_13164.md
   - ../../sources/sites/grounded-dreamer-github-io.md
 summary: "Grounded-Dreamer（arXiv:2610.13164，北大/光轮/港科广）：少量真实初始图→SAM 3D 重建仿真场景→仿真轨迹微调 Cosmos-Predict 2.5 与 IDM→生成视频与动作→仿真回放仅留成功轨迹；Franka 7 任务只用验证后合成数据训练，OOD 下 DP 4.3%→36.4%、π0.5 16.4%→48.6%（表内平均）；代码待发布。"
+original:
+  - ../../sources/papers/last500-20261212-rank-328.md
 ---
 
 # Grounded-Dreamer：带物理验证的世界模型合成示范
@@ -160,3 +162,12 @@ Franka 七个任务（Pick / Button / Close Drawer / Pick&Place / Sweep Trash / 
 - [Grounded-Dreamer arXiv 原文](https://arxiv.org/abs/2610.13164)
 - [Grounded-Dreamer 项目页](https://fffstrong.github.io/Grounded-Dreamer/)
 - [NVIDIA Cosmos 项目](https://github.com/nvidia-cosmos)
+
+
+## 一手证据核对：表 1–4 与交互/回放边界
+
+作者区分七任务主结果、OOD 结果和两类消融；世界模型生成的候选仍经回放验证筛选。
+
+合成初始图像通过筛选不等于实机任务成功；闭环结果还受下游策略与任务分布。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-328.md)。

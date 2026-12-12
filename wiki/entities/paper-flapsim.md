@@ -19,6 +19,8 @@ sources:
   - ../../sources/repos/flapsim.md
   - ../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md
 summary: "FlapSim（arXiv:2610.40902）：FlapSim 将机器人描述、翼几何和多层次气动模型组合进 MuJoCo，支持可重复实验。"
+original:
+  - ../../sources/papers/last500-20261212-rank-283.md
 ---
 
 # FlapSim（arXiv:2610.40902）
@@ -34,6 +36,14 @@ summary: "FlapSim（arXiv:2610.40902）：FlapSim 将机器人描述、翼几何
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | FlapSim | FlapSim: A Composable MuJoCo Simulation Platform and Reduced-Order Aerodynamic Model Hierarchy for Flapping-Wing Robotics | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+拟合的周期/形态有其范围，仿真力学准确性不能当作任意设备的真机验证。
+
+## 局限与风险
+
+拟合的周期/形态有其范围，仿真力学准确性不能当作任意设备的真机验证。
 
 ## 为什么重要
 
@@ -105,3 +115,12 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.40902)
 - [https://github.com/MingshanHe/FlapSim](https://github.com/MingshanHe/FlapSim)
+
+
+## 一手证据核对：表 II–VI 与留出力学对照
+
+论文用可组合的 MuJoCo 框架对比不同复杂度的降阶空气动力模型，表 III 与图 3 评价没有参与拟合的条件。
+
+拟合的周期/形态有其范围，仿真力学准确性不能当作任意设备的真机验证。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-283.md)。

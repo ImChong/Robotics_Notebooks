@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'vlm', 'perception', 'manipulation', 'rgb-d']
 status: complete
-updated: 2026-09-24
+updated: 2026-12-12
 arxiv: "2609.28184"
 code: https://github.com/idra-lab/plantorv
 related:
@@ -10,7 +10,9 @@ related:
   - ../methods/vla.md
   - ../concepts/2d-to-3d-semantic-lifting-gap.md
   - ../overview/embodied-13-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-488.md
 sources:
+  - ../../sources/papers/last500-20261212-488.md
   - ../../sources/papers/plantorv_arxiv_2609_28184.md
   - ../../sources/blogs/wechat_embodied_13_papers_forgetmimic_2026-09-24.md
   - ../../sources/repos/plantorv.md
@@ -93,9 +95,27 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-488.md)
+
 - [13 篇盘点（公众号）](../../sources/blogs/wechat_embodied_13_papers_forgetmimic_2026-09-24.md)
 - [VLMs Can Describe, But Not Measure: Object-Centric Scene Understanding for Robotic Manipulation](../../sources/papers/plantorv_arxiv_2609_28184.md)
 
 ## 推荐继续阅读
 
 - [arXiv:2609.28184](https://arxiv.org/abs/2609.28184) — 原文
+
+
+## 原文边界核对
+
+受测六种 VLM 后端中，直接 VLM 深度估计的平均分配置中位误差 192.0 mm；分解为分割、语义与 RGB-D 后为 12.1 mm。
+
+毫米数是该协议的深度误差，不是端到端抓取成功率；DA3 的无深度传感器结果应另读。
+
+## 工程实践
+
+毫米数是该协议的深度误差，不是端到端抓取成功率；DA3 的无深度传感器结果应另读。
+
+
+## 局限与风险
+
+毫米数是该协议的深度误差，不是端到端抓取成功率；DA3 的无深度传感器结果应另读。

@@ -2,20 +2,37 @@
 type: entity
 tags: [paper, robotics, research]
 status: complete
-updated: 2026-10-28
+updated: 2026-12-12
 project_id: cadonatello
 arxiv: "2610.33575"
 summary: "多部件参数化 CAD 重建：先对真实三维扫描分割部件，再用截面驱动草图参数化和拉伸重建各部件。"
 related:
   - ./zero-to-cad.md
   - ../concepts/robot-simulation-three-layers.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-172.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-172.md
   - ../../sources/papers/cadonatello_arxiv_2610_33575.md
 ---
 
 # CADonatello: Towards Real-World Multi-Part 3D CAD Reconstruction
 
+## 一句话定义
+
 **一句话定义：** 先对真实三维扫描分割部件，再用截面驱动草图参数化和拉伸重建各部件。
+
+## 英文缩写速查
+
+| 缩写 | 英文全称 | 简要说明 |
+|------|----------|----------|
+| CAD | Computer-Aided Design | 计算机辅助设计 |
+| 3D | Three-Dimensional | 三维 |
+| CC3D | CC3D Cross-Sections | 论文提出的截面配对数据集 |
+
+## 为什么重要
+
+把零件划分、几何形状与可编辑构造分别评分，并区分合成和真实输入。
 
 ## 流程总览
 
@@ -35,14 +52,6 @@ flowchart TB
 ```
 
 图依据：论文 Proposed Method（Part Decomposition / Part Reconstruction / Part Assembly）/ Fig.2
-
-## 英文缩写速查
-
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| CAD | Computer-Aided Design | 计算机辅助设计 |
-| 3D | Three-Dimensional | 三维 |
-| CC3D | CC3D Cross-Sections | 论文提出的截面配对数据集 |
 
 ## 方法
 
@@ -69,9 +78,19 @@ flowchart TB
 
 不适用：尚未核实可运行的官方实现。
 
+## 工程实践
+
+把零件划分、几何形状与可编辑构造分别评分，并区分合成和真实输入。
+
 ## 局限与开放状态
 
 结果依赖部件分割与截面、拉伸表示；未核实到官方代码或数据下载入口。
+
+### 原文核对：证据与适用边界
+
+Table 1 比较 CC3D 和 CC3D-Complex，Table 2 换为 Fusion 360 Assembly 及相应设定；补充 Table 5 独立分析部件分割。
+
+重建 CAD 的外观与部件指标不能证明装配公差或加工可用。
 
 ## 关联页面
 
@@ -81,6 +100,8 @@ flowchart TB
 - [Visual 3D Reconstruction · 视觉三维重建流程](../methods/visual-3d-reconstruction.md)：该方法从真实三维三角网格扫描出发恢复带几何约束的多部件 CAD 结构，连接视觉三维重建与工程可用几何资产生成。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-172.md)
 
 - [论文归档](../../sources/papers/cadonatello_arxiv_2610_33575.md)
 - [arXiv PDF](https://arxiv.org/pdf/2610.33575)：已通读方法部分（实验与附录以略读为准）：摘要、Introduction、Problem Statement、Proposed Method 全部小节、CC3D Cross-Section Dataset、Experiments 起首的评测数据集设定

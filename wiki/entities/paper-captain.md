@@ -6,7 +6,7 @@ tags:
   - vla
   - policy-deployment
 status: complete
-updated: 2026-11-03
+updated: 2026-12-12
 arxiv: "2610.40799"
 project: https://waltstephen.github.io/captain/
 code: https://github.com/waltstephen/CaPtain
@@ -16,7 +16,10 @@ related:
   - ../methods/reinforcement-learning.md
   - ../concepts/llm-robotics-control-interfaces.md
   - ../overview/embodied-station-2026-11-03-49-papers-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-174.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-174.md
   - ../../sources/papers/captain_arxiv_2610_40799.md
   - ../../sources/repos/captain.md
   - ../../sources/sites/captain.md
@@ -91,6 +94,20 @@ sequenceDiagram
 2. 核心机制：CaPtain 将监督微调与多轮强化学习用于代码策略智能体，使小型视觉语言模型学习调用机器人接口。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+用一致任务分母对比训练阶段；把模拟器判定、真机反馈和程序执行安全分别审查。
+
+## 局限与风险
+
+仿真 critic 的判定与覆盖范围不等价于任意真机状态可安全执行。
+
+### 原文核对：证据与适用边界
+
+§3.2/3.3 分开描述监督微调和基于模拟器 critic 的 RL；§4.4 单独列真机迁移，§4.5 对 critic 作分析。
+
+仿真 critic 的判定与覆盖范围不等价于任意真机状态可安全执行。
+
 ## 关联页面
 
 - [vla](../methods/vla.md)
@@ -100,6 +117,8 @@ sequenceDiagram
 - [embodied-station-2026-11-03-49-papers-technology-map](../overview/embodied-station-2026-11-03-49-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-174.md)
 
 - [captain_arxiv_2610_40799.md](../../sources/papers/captain_arxiv_2610_40799.md)
 - [wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md](../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md)

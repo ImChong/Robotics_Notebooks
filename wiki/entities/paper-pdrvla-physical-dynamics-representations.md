@@ -5,7 +5,7 @@ tags:
   - vla
   - manipulation
 status: complete
-updated: 2026-11-02
+updated: 2026-12-12
 arxiv: "2610.37381"
 project_id: pdrvla-physical-dynamics-representations
 related:
@@ -13,9 +13,11 @@ related:
   - ../tasks/manipulation.md
   - ../methods/vla.md
 sources:
+  - ../../sources/papers/health-next500-478-pdrvla-physical-dynamics-representations.md
   - ../../sources/papers/pdrvla-physical-dynamics-representations_arxiv_2610_37381.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
 summary: "PDRVLA：具有物理动力学表示的视觉语言动作模型（arXiv:2610.37381）：提出轻量化 Physical Dynamics Module，从视觉语言特征中提取物理 Token，并预测未来 RGB、深度和光流特征。训练时使用冻结的视频世界模型提供辅助监督，推理时无需生成未来视频"
+original: ../../sources/papers/health-next500-478-pdrvla-physical-dynamics-representations.md
 ---
 
 # PDRVLA：具有物理动力学表示的视觉语言动作模型
@@ -98,6 +100,20 @@ flowchart TD
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 工程实践
+
+记录训练阶段物理监督来源与部署实际输入；别把预训练额外表征混为实时控制边路。
+
+## 局限与风险
+
+训练语料规模和物理辅助预测不保证未见实机环境的控制成绩。
+
+## 一手资料复核
+
+表 1 分训练语料，表 2 分合成/增强，表 3 标来源原生子任务标签；论文将预测约束用于紧凑表征的训练而非在线必须渲染视频。
+
+训练语料规模和物理辅助预测不保证未见实机环境的控制成绩。
+
 ## 关联页面
 
 - [senlanke-weekly-2026-10-26-30-manipulation-technology-map](../overview/senlanke-weekly-2026-10-26-30-manipulation-technology-map.md)
@@ -105,6 +121,8 @@ flowchart TD
 - [vla](../methods/vla.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-478-pdrvla-physical-dynamics-representations.md)
 
 - [pdrvla-physical-dynamics-representations_arxiv_2610_37381.md](../../sources/papers/pdrvla-physical-dynamics-representations_arxiv_2610_37381.md)
 - [wechat_senlanke_weekly_manipulation_2026-10-26_30.md](../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md)

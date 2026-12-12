@@ -3,7 +3,7 @@ type: entity
 project_id: robopace
 tags: [paper, manipulation, bimanual, vla, action-chunking, retiming, contact-aware, pi05, openarm]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2610.09696"
 project: https://robopace.airoa.io/
 venue: "arXiv 2026"
@@ -15,7 +15,9 @@ related:
   - ../methods/action-chunking.md
   - ./paper-pi05-open-world-vla.md
   - ./paper-umi-ft.md
+original: ../../sources/papers/last500-20261212-542.md
 sources:
+  - ../../sources/papers/last500-20261212-542.md
   - ../../sources/papers/robopace_arxiv_2610_09696.md
   - ../../sources/sites/robopace-project.md
   - ../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md
@@ -24,6 +26,10 @@ sources:
 # RoboPace
 
 **RoboPace**（arXiv:2610.09696，Shirasaka / Ohkawa / … / Ota）是一个**在线接触感知重定时层**：保持 VLA 输出动作块的几何路径不变，只改变时间参数化——自由空间尽量按机器人运动学/动力学极限加速，预测到接触时限速，无需重训，实时运行。
+
+## 一句话定义
+
+五项指令合并时 RoboPace 为 32 次成功，减速的匀速执行 22 次；图 5 完成时间只统计成功回合。
 
 ## 英文缩写速查
 
@@ -72,6 +78,12 @@ flowchart LR
 
 不适用：论文未声明代码或权重发布，项目页（robopace.airoa.io）在 2026-10-12 域名解析失败，未能核实；无官方入口可对齐。
 
+## 原文边界核对
+
+五项指令合并时 RoboPace 为 32 次成功，减速的匀速执行 22 次；图 5 完成时间只统计成功回合。
+
+更快或成功次数更多并不构成所有接触速度都安全的结论，须保留分指令设置。
+
 ## 工程实践
 
 - 接入点在“策略输出之后、控制器之前”：策略 → IK → 重定时 → 关节指令。
@@ -112,6 +124,8 @@ flowchart LR
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-542.md)
+
 - [robopace_arxiv_2610_09696.md](../../sources/papers/robopace_arxiv_2610_09696.md)
 - [robopace-project.md](../../sources/sites/robopace-project.md) — 项目页核查（抓取失败）
 - [frontier_manipulation_2026_10_05_10_09.md](../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md) — 周报线索
@@ -121,3 +135,8 @@ flowchart LR
 
 - [TOPP-RA（Pham & Pham）](https://arxiv.org/abs/1707.07239)
 - [Universal Manipulation Interface](https://umi-gripper.github.io/)
+
+
+## 核心原理
+
+五项指令合并时 RoboPace 为 32 次成功，减速的匀速执行 22 次；图 5 完成时间只统计成功回合。

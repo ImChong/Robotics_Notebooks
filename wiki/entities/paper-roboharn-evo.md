@@ -12,7 +12,7 @@ tags:
   - tsinghua
   - xyz-corp
 status: complete
-updated: 2026-10-16
+updated: 2026-12-12
 arxiv: "2609.37583"
 project: https://ruckbreasoning.github.io/RoboHarn-Evo/
 code: https://github.com/RUCKBReasoning/RoboHarn-Evo
@@ -22,7 +22,9 @@ related:
   - ./paper-harness-vla.md
   - ./paper-robo-harness.md
   - ./paper-asena-self-evolving-agents.md
+original: ../../sources/papers/last500-20261212-538.md
 sources:
+  - ../../sources/papers/last500-20261212-538.md
   - ../../sources/papers/roboharn_evo_arxiv_2609_37583.md
   - ../../sources/sites/roboharn-evo-project.md
   - ../../sources/repos/roboharn-evo.md
@@ -32,6 +34,10 @@ summary: "RoboHarn-Evo（arXiv:2609.37583，中国人民大学 / 清华大学 / 
 # RoboHarn-Evo（可演化分层物理知识 · arXiv:2609.37583）
 
 **RoboHarn-Evo**（[论文](https://arxiv.org/abs/2609.37583)、[项目页](https://ruckbreasoning.github.io/RoboHarn-Evo/)、[代码](https://github.com/RUCKBReasoning/RoboHarn-Evo)；中国人民大学、清华大学与 XYZ Embodied AI）通过交互积累可复用的物理知识，让机器人在后续操作回合中减少重复犯错。它更新的是外置知识结构，基础 VLM 与低层执行器保持固定。
+
+## 一句话定义
+
+表 1 报 RMBench 六项成功率，表 3 的 RoboDojo 零样本迁移另外分列 Score 和成功率。
 
 ## 英文缩写速查
 
@@ -143,6 +149,12 @@ sequenceDiagram
 - **相对 ASENA：** ASENA 演化的是可执行程序，RoboHarn-Evo 演化的是结构化知识条目；前者更依赖 coding agent 与安全检查，后者更依赖检索粒度设计。
 - 各文基准与 agent 模型不同，表中成功率不可横向比较。
 
+## 原文边界核对
+
+表 1 报 RMBench 六项成功率，表 3 的 RoboDojo 零样本迁移另外分列 Score 和成功率。
+
+任务中间得分不等同终局通过；知识迁移不能推及未覆盖硬件。
+
 ## 工程实践
 
 - **代码可得性：** 官方仓库已开源（Apache-2.0），实现与运行脚本分别见[repo 归档](../../sources/repos/roboharn-evo.md)。
@@ -162,6 +174,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-538.md)
+
 - [RoboHarn-Evo 论文归档](../../sources/papers/roboharn_evo_arxiv_2609_37583.md)
 - [RoboHarn-Evo 官方项目页归档](../../sources/sites/roboharn-evo-project.md)
 - [RoboHarn-Evo 官方代码仓归档](../../sources/repos/roboharn-evo.md)
@@ -179,3 +193,13 @@ sequenceDiagram
 - [论文 arXiv 页面](https://arxiv.org/abs/2609.37583)
 - [官方 RMBench / LIBERO-PRO benchmark 说明](https://github.com/RUCKBReasoning/RoboHarn-Evo/tree/main/benchmarks)
 - [VLA 方法页](../methods/vla.md)
+
+
+## 核心原理
+
+表 1 报 RMBench 六项成功率，表 3 的 RoboDojo 零样本迁移另外分列 Score 和成功率。
+
+
+## 局限与风险
+
+任务中间得分不等同终局通过；知识迁移不能推及未覆盖硬件。

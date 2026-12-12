@@ -2,13 +2,16 @@
 type: entity
 tags: [paper, vla, action-chunking, imitation-learning, ant-group]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 arxiv: "2609.08638"
 related:
   - ../tasks/manipulation.md
   - ./paper-tfgca-chunked-vla.md
   - ./paper-robodrop-vla-post-training.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-177.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-177.md
   - ../../sources/papers/casd_chunk_semantic_distillation_arxiv_2609_08638.md
 summary: "CASD（arXiv:2609.08638）：offline VLM stage labels; chunk-level weighted semantic targets; no online VLM at inference；截至入库日未见官方代码。"
 ---
@@ -91,6 +94,12 @@ CASD 离线蒸馏阶段语义到 action chunk，推理无需 VLM。
 
 新阶段需重新标注；VLM 偏见传入策略。
 
+### 原文核对：证据与适用边界
+
+§4.3 与 Table 3 的 LIBERO-Plus pooled 是 10,030 个变体的微平均，不是各任务组等权平均。
+
+teacher 的局部匹配与下游闭环成功不是同一指标，仿真得分也不意味着部署成功。
+
 ## 关联页面
 
 - [Action Chunking（动作块输出）](../methods/action-chunking.md) — 语义蒸馏以动作块为单位，块长度与阶段边界对齐会影响监督质量。
@@ -100,6 +109,8 @@ CASD 离线蒸馏阶段语义到 action chunk，推理无需 VLM。
 - [paper-robodrop-vla-post-training](./paper-robodrop-vla-post-training.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-177.md)
 
 - [casd_chunk_semantic_distillation_arxiv_2609_08638.md](../../sources/papers/casd_chunk_semantic_distillation_arxiv_2609_08638.md)
 - [公众号周更策展](../../sources/blogs/wechat_shenlan_weekly_manipulation_2026-09-14.md)

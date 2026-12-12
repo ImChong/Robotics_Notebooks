@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, manipulation, long-horizon, vla, pi05, task-planning, spatial-grounding, benchmark, rmbench]
 status: complete
-updated: 2026-10-17
+updated: 2026-12-12
 topic: vla
 project_id: orchestra-long-horizon-manipulation
 arxiv: "2610.18352"
@@ -15,9 +15,11 @@ related:
   - ../entities/paper-sam3.md
   - ../tasks/manipulation.md
 sources:
+  - ../../sources/papers/health-next500-459-orchestra.md
   - ../../sources/papers/orchestra_arxiv_2610_18352.md
   - ../../sources/sites/orchestra-project.md
   - ../../sources/repos/orchestra.md
+original: ../../sources/papers/health-next500-459-orchestra.md
 ---
 
 # Orchestra：让「心」构想、让「手」执行的长程多模态指令操作
@@ -25,6 +27,10 @@ sources:
 **Orchestra 是一个 agent harness：任务智能体把多模态指令拆成有序子任务并落地对象，改造后的 π0.5 只负责当前子任务的动作生成，单独训练的进度评估器决定何时切换；配套 RMBench-Compose 测短轨迹训练后的长序列组合能力。**
 
 论文 *Let the Mind Conceive, Let the Hand Achieve: Following Multimodal Instructions for Long-Horizon Robotic Manipulation*（[arXiv:2610.18352](https://arxiv.org/abs/2610.18352)，[代码](https://github.com/youpengwen/Orchestra)，[项目页](https://youpengwen.github.io/Orchestra)）。
+
+## 一句话定义
+
+表 2 以完整任务单位从子任务采集量核算；表 3 刻意以两倍于最低采集长度的序列施压，区别于基本 RMBench 成功统计。
 
 ## 英文缩写速查
 
@@ -125,6 +131,12 @@ flowchart TB
 - 开源：HF 资源 coming soon；仓库入口、许可证未核实。
 - 推测：外置 LLM 规划的延迟与成本会影响真机闭环频率，论文抓取内容未给出（未核实）。
 
+## 一手资料复核
+
+表 2 以完整任务单位从子任务采集量核算；表 3 刻意以两倍于最低采集长度的序列施压，区别于基本 RMBench 成功统计。
+
+视觉参照、记忆及预设技能适用于论文输入与场景；不能作为任意自然话语的操作保证。
+
 ## 关联页面
 
 - [VLA](../methods/vla.md) — 动作生成骨干（π0.5）
@@ -134,6 +146,8 @@ flowchart TB
 - [操作任务](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-459-orchestra.md)
 
 - [orchestra_arxiv_2610_18352.md](../../sources/papers/orchestra_arxiv_2610_18352.md) — 论文摘录与开源核查
 - [orchestra-project.md](../../sources/sites/orchestra-project.md) — 项目页归档

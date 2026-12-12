@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-10-28
+updated: 2026-12-12
 arxiv: "2610.33807"
 project: https://huggingface.co/datasets/doanh25032004/vgp_datasets
 code: https://github.com/ltdoanhwork/RoboWorM
@@ -16,7 +16,9 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../overview/embodied-station-2026-10-28-59-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-549.md
 sources:
+  - ../../sources/papers/last500-20261212-549.md
   - ../../sources/papers/roboworm_arxiv_2610_33807.md
   - ../../sources/repos/roboworm.md
   - ../../sources/sites/roboworm.md
@@ -77,7 +79,7 @@ sequenceDiagram
 ## 实验与评测
 
 - 公众号转述：进一步审计加速后的物理质量，提醒读者画面观感不等于可部署的交互保真度。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -101,6 +103,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-549.md)
+
 - [roboworm_arxiv_2610_33807.md](../../sources/papers/roboworm_arxiv_2610_33807.md)
 - [wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md](../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md)
 - [arXiv:2610.33807](https://arxiv.org/abs/2610.33807)
@@ -110,3 +114,19 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2610.33807)
 - [项目页](https://huggingface.co/datasets/doanh25032004/vgp_datasets)
 - [https://github.com/ltdoanhwork/RoboWorM](https://github.com/ltdoanhwork/RoboWorM)
+
+
+## 原文边界核对
+
+表 1 对比视频世界模型的评测覆盖，表 2 将同一预测器在两种设置下比较，报告表现依条件变化。
+
+图像拟真、轨迹一致和加速度信号是不同判据，不能推断能作为闭环策略。
+
+## 工程实践
+
+图像拟真、轨迹一致和加速度信号是不同判据，不能推断能作为闭环策略。
+
+
+## 局限与风险
+
+图像拟真、轨迹一致和加速度信号是不同判据，不能推断能作为闭环策略。

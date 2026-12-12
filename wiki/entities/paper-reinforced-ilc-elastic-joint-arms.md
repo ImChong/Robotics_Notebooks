@@ -6,7 +6,7 @@ tags:
   - vla
   - policy-learning
 status: complete
-updated: 2026-10-31
+updated: 2026-12-12
 arxiv: "2610.28329"
 code: https://github.com/yursds/RILC_training
 related:
@@ -15,7 +15,9 @@ related:
   - ../methods/reinforcement-learning.md
   - ../methods/diffusion-policy.md
   - ../overview/embodied-station-2026-10-31-50-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-525.md
 sources:
+  - ../../sources/papers/last500-20261212-525.md
   - ../../sources/papers/reinforced_ilc_elastic_joint_arms_arxiv_2610_28329.md
   - ../../sources/repos/reinforced_ilc_elastic_joint_arms.md
   - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
@@ -75,7 +77,7 @@ sequenceDiagram
 ## 实验与评测
 
 - 公众号未给具体数字，本页不引用。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -99,6 +101,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-525.md)
+
 - [reinforced_ilc_elastic_joint_arms_arxiv_2610_28329.md](../../sources/papers/reinforced_ilc_elastic_joint_arms_arxiv_2610_28329.md)
 - [wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md](../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md)
 - [arXiv:2610.28329](https://arxiv.org/abs/2610.28329)
@@ -107,3 +111,19 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.28329)
 - [https://github.com/yursds/RILC_training](https://github.com/yursds/RILC_training)
+
+
+## 原文边界核对
+
+结论用学习到的前馈控制与每回合迭代规则共同解释跨轨迹泛化，分析限定于弹性关节系统的模型不确定性。
+
+由条件性保证不能推出未建模硬件故障或任意未知对象的性能。
+
+## 工程实践
+
+由条件性保证不能推出未建模硬件故障或任意未知对象的性能。
+
+
+## 局限与风险
+
+由条件性保证不能推出未建模硬件故障或任意未知对象的性能。

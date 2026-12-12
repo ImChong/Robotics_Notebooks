@@ -8,7 +8,7 @@ tags:
   - noise-scheduling
   - consistency
 status: complete
-updated: 2026-10-14
+updated: 2026-12-12
 arxiv: "2610.06090"
 project: https://embodied.magiclab.top/works/eapn/index.html
 related:
@@ -17,7 +17,10 @@ related:
   - ./paper-freebar-barrier-guidance-async-vla.md
   - ./paper-streamingwam.md
   - ../overview/embodied-station-2026-10-13-34-papers-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-245.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-245.md
   - ../../sources/papers/eapn_execution_aligned_progressive_noise_arxiv_2610_06090.md
   - ../../sources/sites/eapn-execution-aligned-progressive-noise.md
   - ../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md
@@ -105,6 +108,20 @@ flowchart TD
 2. 核心机制：高低延迟实验采用各自训练协议。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+同时记录推理周期、已执行前缀与动作接缝误差，保留控制策略成功率分母。
+
+## 局限与风险
+
+动作连贯性不等同物理约束满足或实际低延迟安全。
+
+### 原文核对：证据与适用边界
+
+§III 的对照在推理时处理已执行动作与尚未执行动作的衔接，核心问题是异步重规划一致性，不是离线轨迹合成。
+
+动作连贯性不等同物理约束满足或实际低延迟安全。
+
 ## 关联页面
 
 - [action-chunking](../methods/action-chunking.md)
@@ -114,6 +131,8 @@ flowchart TD
 - [embodied-station-2026-10-13-34-papers-technology-map](../overview/embodied-station-2026-10-13-34-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-245.md)
 
 - [eapn_execution_aligned_progressive_noise_arxiv_2610_06090.md](../../sources/papers/eapn_execution_aligned_progressive_noise_arxiv_2610_06090.md)
 - [wechat_embodied_station_34_papers_mulligan_2026-10-13.md](../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md)

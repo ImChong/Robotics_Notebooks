@@ -20,6 +20,8 @@ sources:
   - ../../sources/sites/inertia-mismatch.md
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
 summary: "When Robots Outweigh Objects（arXiv:2611.03501）：通过受控仿真改变机器人、物体质量与传动反射惯量，发现接触惯量失配会影响行为克隆；也讨论在既有硬件上选择更低惯量的示教姿态。"
+original:
+  - ../../sources/papers/last500-20261212-rank-354.md
 ---
 
 # When Robots Outweigh Objects（arXiv:2611.03501）
@@ -35,6 +37,14 @@ summary: "When Robots Outweigh Objects（arXiv:2611.03501）：通过受控仿�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | When Robots Outweigh Objects | When Robots Outweigh Objects: How Inertia Mismatch Shapes Robot Policy Learning | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+跨硬件还涉及传感、摩擦与控制约束；不以一组惯量比例证明任意机器人更优。
+
+## 局限与风险
+
+跨硬件还涉及传感、摩擦与控制约束；不以一组惯量比例证明任意机器人更优。
 
 ## 为什么重要
 
@@ -99,3 +109,12 @@ flowchart LR
 
 - [arXiv PDF](https://arxiv.org/pdf/2611.03501)
 - [项目页](https://younghyopark.me/inertia-mismatch/)
+
+
+## 一手证据核对：惯量失配实验、任务曲线与讨论
+
+论文独立改变物体和机械臂惯量，比较不匹配程度与策略训练结果，而非把大质量调整等同于任务更难。
+
+跨硬件还涉及传感、摩擦与控制约束；不以一组惯量比例证明任意机器人更优。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-354.md)。

@@ -16,6 +16,8 @@ sources:
   - ../../sources/papers/jamb-bimanual-diffusion_arxiv_2609_25322.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-09-21_25.md
 summary: "JAMB（arXiv:2609.25322）：同一 Transformer 联合去噪双臂 action + 未来 3D point tracks，denoising 中互相修正。"
+original:
+  - ../../sources/papers/last500-20261212-rank-364.md
 ---
 
 # JAMB（arXiv:2609.25322）
@@ -33,6 +35,14 @@ summary: "JAMB（arXiv:2609.25322）：同一 Transformer 联合去噪双臂 act
 | RL | Reinforcement Learning | 强化学习 |
 | WBC | Whole-Body Control | 全身控制 |
 | MPC | Model Predictive Control | 模型预测控制 |
+
+## 工程实践
+
+任务的同步条件和两臂负载不宜省略；模拟协调与真实接触/时序误差须独立检查。
+
+## 局限与风险
+
+任务的同步条件和两臂负载不宜省略；模拟协调与真实接触/时序误差须独立检查。
 
 ## 为什么重要
 
@@ -106,3 +116,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2609.25322)
+
+
+## 一手证据核对：表 II–III 与真实双臂任务
+
+联合扩散使动作和运动相互约束；同步双臂任务的模拟成功率为 85.2%，实机试验则放表 III。
+
+任务的同步条件和两臂负载不宜省略；模拟协调与真实接触/时序误差须独立检查。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-364.md)。

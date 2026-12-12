@@ -8,13 +8,16 @@ tags:
   - animation
   - 3d-printing
 status: complete
-updated: 2026-11-02
+updated: 2026-12-12
 code: https://github.com/johnchoi313/Halley-Ambassador-Robot-001
 related:
   - ../entities/humanoid-robot.md
   - ../entities/open-source-humanoid-hardware.md
   - ../overview/open-source-buildable-humanoids-19-technology-map.md
+original:
+  - ../../sources/repos/rank500-20261212-603.md
 sources:
+  - ../../sources/repos/rank500-20261212-603.md
   - ../../sources/repos/halley_ambassador_robot.md
   - ../../sources/blogs/wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md
 summary: "Halley（Halley-Ambassador-Robot-001）是约 2.6 英尺高、用于动画研究的开源人形机器人，文章称可用手机作脸、用于人机交互与表情表达。"
@@ -115,7 +118,25 @@ sequenceDiagram
 - [Robot Control System Architecture · 机器人控制系统架构](../methods/robot-control-architecture.md)：采用 Unity 上位机姿态调度经串口驱动 Arduino 多路舵机的分层控制结构。
 - [Robot Software System Integration · 机器人软件系统集成](../methods/robot-software-integration.md)：通过 Unity 骨骼动画、UDP/OSC 表情同步与 Arduino 串口舵机固件实现人机交互系统集成。
 
+## 核心原理
+
+固定版 Unity 示范把姿态处理与 ArduinoJointControl 串口边界分开，后者显式保存舵机关节与对应的端口状态。
+
+## 工程实践
+
+先固定公开版本与作者评测输入，再分别记录输出、运行环境和不满足的条件；本页只核对静态资料。
+
+## 局限与风险
+
+顶层 README 仅描述项目名；配套示例不证明量产能力或稳定运行，不以出处的价格当作实测。
+
+## 推荐继续阅读
+
+- [固定版本作者原文](<https://github.com/johnchoi313/Halley-Ambassador-Robot-001/blob/efdfead/README.md>)
+
 ## 参考来源
+
+- [固定版本原文核对](../../sources/repos/rank500-20261212-603.md)
 
 - [halley_ambassador_robot.md](../../sources/repos/halley_ambassador_robot.md)
 - [wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md](../../sources/blogs/wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md)

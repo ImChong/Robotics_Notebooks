@@ -7,13 +7,15 @@ tags:
   - in-context
   - sjtu
 status: complete
-updated: 2026-10-01
+updated: 2026-12-12
 arxiv: "2603.24060"
 code: https://github.com/LZY-1021/RoboHarness
 related:
   - ../methods/vla.md
   - ../overview/vla-weekly-trends-2026-08-10-part2-technology-map.md
+original: ../../sources/papers/last500-20261212-535.md
 sources:
+  - ../../sources/papers/last500-20261212-535.md
   - ../../sources/papers/robo-harness-memory-ic-adaptation_arxiv_2603_24060.md
   - ../../sources/repos/robo-harness-memory-ic-adaptation.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part2.md
@@ -94,6 +96,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-535.md)
+
 - [wechat_duomo_vla_weekly_trends_2026-08-10_part2.md](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part2.md)
 - [arXiv:2603.24060](https://arxiv.org/abs/2603.24060)
 
@@ -101,3 +105,19 @@ sequenceDiagram
 
 - [VLA 方法页](../methods/vla.md)
 - [arXiv PDF](https://arxiv.org/pdf/2603.24060)
+
+
+## 原文边界核对
+
+表 II 的 LIBERO-PRO 分别报告扰动场景，表 III 单独消融 RAG 与推理组合。
+
+恢复能力是所测故障类别与执行代理共同结果，不是全部策略安全保证。
+
+## 工程实践
+
+恢复能力是所测故障类别与执行代理共同结果，不是全部策略安全保证。
+
+
+## 局限与风险
+
+恢复能力是所测故障类别与执行代理共同结果，不是全部策略安全保证。

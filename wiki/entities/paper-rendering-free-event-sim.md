@@ -6,7 +6,7 @@ tags:
   - navigation
   - mobile-robot
 status: complete
-updated: 2026-10-28
+updated: 2026-12-12
 arxiv: "2610.37543"
 code: https://github.com/tudelft/rendering-free-event-nav
 related:
@@ -14,7 +14,9 @@ related:
   - ../concepts/sim2real.md
   - ../methods/reinforcement-learning.md
   - ../overview/embodied-station-2026-10-28-59-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-530.md
 sources:
+  - ../../sources/papers/last500-20261212-530.md
   - ../../sources/papers/rendering_free_event_sim_arxiv_2610_37543.md
   - ../../sources/repos/rendering_free_event_sim.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
@@ -74,7 +76,7 @@ sequenceDiagram
 ## 实验与评测
 
 - 公众号转述：把闭环事件观测本身做成可并行解析近似，而非仅优化渲染或用特权状态替代事件输入；再将传感近似、策略训练与机载部署放在同一验证链条中。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -97,6 +99,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-530.md)
+
 - [rendering_free_event_sim_arxiv_2610_37543.md](../../sources/papers/rendering_free_event_sim_arxiv_2610_37543.md)
 - [wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md](../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md)
 - [arXiv:2610.37543](https://arxiv.org/abs/2610.37543)
@@ -105,3 +109,19 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.37543)
 - [https://github.com/tudelft/rendering-free-event-nav](https://github.com/tudelft/rendering-free-event-nav)
+
+
+## 原文边界核对
+
+原文用事件帧仿真提高训练吞吐，并在同一 Isaac 协议中单列表 III 的事件生成与训练负荷。
+
+事件外观与真实传感系统时序不同；只记录室内实验和吞吐口径，不外推到户外安全。
+
+## 工程实践
+
+事件外观与真实传感系统时序不同；只记录室内实验和吞吐口径，不外推到户外安全。
+
+
+## 局限与风险
+
+事件外观与真实传感系统时序不同；只记录室内实验和吞吐口径，不外推到户外安全。

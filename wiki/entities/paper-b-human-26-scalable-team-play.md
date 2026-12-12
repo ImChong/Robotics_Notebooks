@@ -8,14 +8,17 @@ tags:
   - multi-robot
   - team-play
 status: complete
-updated: 2026-10-22
+updated: 2026-12-12
 arxiv: "2610.14733"
 code: https://github.com/bhuman/BHumanCodeRelease
 related:
   - ../tasks/humanoid-soccer.md
   - ../concepts/humanoid-multi-robot-coordination.md
   - ../overview/embodied-station-2026-10-14-41-papers-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-153.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-153.md
   - ../../sources/papers/b_human_26_scalable_team_play_arxiv_2610_14733.md
   - ../../sources/repos/bhuman_code_release_2026.md
   - ../../sources/repos/b_human_26_scalable_team_play.md
@@ -114,6 +117,20 @@ sequenceDiagram
 - 与 [人形足球](../tasks/humanoid-soccer.md) 关联：这是一个从感知、队员通信到行为与运动控制的完整竞赛系统实例。
 - 与 [人形多机器人协调](../concepts/humanoid-multi-robot-coordination.md) 关联：11v11 案例把角色/位置分配的实时计算成本带入大规模实体机器人足球。
 
+## 工程实践
+
+复核时明确每队规模、比赛规则与底层技能是否一致，不将站位策略单独视为全队测量。
+
+## 局限与风险
+
+真实赛事逐场结果不是受控的单组件消融，不能把胜负全部归因于 11 对 11 可扩展设计。
+
+### 原文核对：证据与适用边界
+
+§3 把角色分配、站位与传球分开描述；Table 1 列的是 B-Human 2026 HSL Middle Division 实际赛事逐场成绩。
+
+真实赛事逐场结果不是受控的单组件消融，不能把胜负全部归因于 11 对 11 可扩展设计。
+
 ## 关联页面
 
 - [人形足球](../tasks/humanoid-soccer.md)
@@ -121,6 +138,8 @@ sequenceDiagram
 - [具身智能小站 2026-10-14 论文技术地图](../overview/embodied-station-2026-10-14-41-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-153.md)
 
 - [arXiv 预印本与摘要](../../sources/papers/b_human_26_scalable_team_play_arxiv_2610_14733.md)
 - [B-Human Code Release 2026 官方文档](../../sources/sites/bhuman_code_release_2026.md)

@@ -5,16 +5,18 @@ tags:
   - legged-robot
   - locomotion
 status: complete
-updated: 2026-11-02
+updated: 2026-12-12
 arxiv: "2610.38502"
 project_id: omniquad-wheeled-legged-omnidirectional
 related:
   - ../overview/senlanke-weekly-2026-10-26-30-humanoid-quadruped-technology-map.md
   - ../tasks/locomotion.md
 sources:
+  - ../../sources/papers/health-next500-449-omniquad-wheeled-legged-omnidirectional.md
   - ../../sources/papers/omniquad-wheeled-legged-omnidirectional_arxiv_2610_38502.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md
 summary: "OmniQuad：采用全向轮的轮腿混合机器人（arXiv:2610.38502）：设计安装麦克纳姆轮的轮式足端，并与 EM-Act 腿部执行器组成 OmniQuad；机器人可在不改变机身朝向的情况下完成前后、横向和斜向移动，并保留腿式越障能力。"
+original: ../../sources/papers/health-next500-449-omniquad-wheeled-legged-omnidirectional.md
 ---
 
 # OmniQuad：采用全向轮的轮腿混合机器人
@@ -92,6 +94,20 @@ flowchart TD
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 工程实践
+
+在普通移动平台上把地表、行走/驱动模式和速度都固定再比较通行表现。
+
+## 局限与风险
+
+地形验证覆盖论文原型与有限条件，性能不能直接迁移到其他轮型或失效边界。
+
+## 一手资料复核
+
+表 1/2 单列轮足与整机规格，表 3 按地形评价轮性能；不是通用足式控制策略基准。
+
+地形验证覆盖论文原型与有限条件，性能不能直接迁移到其他轮型或失效边界。
+
 ## 关联页面
 
 - [混合运动](../tasks/hybrid-locomotion.md) — 对照麦克纳姆轮端平移与腿式越障两类能力。
@@ -99,6 +115,8 @@ flowchart TD
 - [locomotion](../tasks/locomotion.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-449-omniquad-wheeled-legged-omnidirectional.md)
 
 - [omniquad-wheeled-legged-omnidirectional_arxiv_2610_38502.md](../../sources/papers/omniquad-wheeled-legged-omnidirectional_arxiv_2610_38502.md)
 - [wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md)

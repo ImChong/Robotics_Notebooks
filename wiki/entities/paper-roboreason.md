@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-10-28
+updated: 2026-12-12
 arxiv: "2610.33778"
 project: https://sagnikanupam.com/papers/roboreason/
 related:
@@ -16,7 +16,9 @@ related:
   - ../tasks/manipulation.md
   - ../concepts/llm-robotics-control-interfaces.md
   - ../overview/embodied-station-2026-10-28-59-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-544.md
 sources:
+  - ../../sources/papers/last500-20261212-544.md
   - ../../sources/papers/roboreason_arxiv_2610_33778.md
   - ../../sources/sites/roboreason.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
@@ -86,7 +88,7 @@ flowchart TD
 ## 实验与评测
 
 - 公众号转述：排序规模可控，适合低成本检查空间时间推理，再单独验证下游机器人收益。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -111,6 +113,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-544.md)
+
 - [roboreason_arxiv_2610_33778.md](../../sources/papers/roboreason_arxiv_2610_33778.md)
 - [wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md](../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md)
 - [arXiv:2610.33778](https://arxiv.org/abs/2610.33778)
@@ -120,3 +124,19 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.33778)
 - [项目页](https://sagnikanupam.com/papers/roboreason/)
+
+
+## 原文边界核对
+
+表 1 的时间排序和表 2 的深度排序采用不同的排序问题，与后续综合机器人推理任务分开。
+
+视觉推理准确率不能替代物理操作成功率，训练数据构造也不能由这些指标判定完全无偏。
+
+## 工程实践
+
+视觉推理准确率不能替代物理操作成功率，训练数据构造也不能由这些指标判定完全无偏。
+
+
+## 局限与风险
+
+视觉推理准确率不能替代物理操作成功率，训练数据构造也不能由这些指标判定完全无偏。

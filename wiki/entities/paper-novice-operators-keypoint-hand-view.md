@@ -6,7 +6,7 @@ tags:
   - data-collection
   - demonstration
 status: complete
-updated: 2026-10-31
+updated: 2026-12-12
 arxiv: "2610.27907"
 project: https://omron-sinicx.github.io/point-hand/
 related:
@@ -15,10 +15,12 @@ related:
   - ../methods/imitation-learning.md
   - ../overview/embodied-station-2026-10-31-50-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-440-novice-operators-keypoint-hand-view.md
   - ../../sources/papers/novice_operators_keypoint_hand_view_arxiv_2610_27907.md
   - ../../sources/sites/novice-operators-keypoint-hand-view.md
   - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
 summary: "Novice Operators Keypoint Hand View（arXiv:2610.27907）：PointHand让操作者与策略共享稀疏手部关键点，研究视觉强调如何影响采集和学习；新手实验显示两者需联合设计，证据限于单一仿真装杯任务。"
+original: ../../sources/papers/health-next500-440-novice-operators-keypoint-hand-view.md
 ---
 
 # Novice Operators Keypoint Hand View（arXiv:2610.27907）
@@ -95,6 +97,20 @@ flowchart TD
 2. 核心机制：PointHand让操作者与策略共享稀疏手部关键点，研究视觉强调如何影响采集和学习；新手实验显示两者需联合设计，证据限于单一仿真装杯任务。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+同时记录操作者工作负荷、示范多样性和最终策略成功，不能只监控采样效率。
+
+## 局限与风险
+
+研究限于杯子入盒等指定条件和新手界面，结果不是所有遥操任务的普遍排序。
+
+## 一手资料复核
+
+图 4 的采集成功按 22 个参与者量化；图 8 是由各组数据训练的模仿策略在仿真假设下按 200/400/600 步统计，不是同一被试成功率。
+
+研究限于杯子入盒等指定条件和新手界面，结果不是所有遥操任务的普遍排序。
+
 ## 关联页面
 
 - [embodied-data-collection-four-layers-taxonomy](../concepts/embodied-data-collection-four-layers-taxonomy.md)
@@ -103,6 +119,8 @@ flowchart TD
 - [embodied-station-2026-10-31-50-papers-technology-map](../overview/embodied-station-2026-10-31-50-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-440-novice-operators-keypoint-hand-view.md)
 
 - [novice_operators_keypoint_hand_view_arxiv_2610_27907.md](../../sources/papers/novice_operators_keypoint_hand_view_arxiv_2610_27907.md)
 - [wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md](../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md)

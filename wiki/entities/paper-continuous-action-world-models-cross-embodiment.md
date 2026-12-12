@@ -5,14 +5,17 @@ tags:
   - world-action-model
   - manipulation
 status: complete
-updated: 2026-11-02
+updated: 2026-12-12
 arxiv: "2610.40401"
 project_id: continuous-action-world-models-cross-embodiment
 related:
   - ../overview/senlanke-weekly-2026-10-26-30-manipulation-technology-map.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-198.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-198.md
   - ../../sources/papers/continuous-action-world-models-cross-embodiment_arxiv_2610_40401.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
 summary: "连续动作世界模型：学习跨本体时空动力学先验（arXiv:2610.40401）：提出 CoAWM，将动作轨迹表示为连续时间函数。首先通过动作重建和跨采样频率一致性学习共享潜在函数空间，再将该空间连接到世界模型。模型根据视觉、语言和机器人状态预测潜在动作函数，最后通过任意时间查询生"
@@ -104,6 +107,20 @@ flowchart TD
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 工程实践
+
+对照时保留各机器人动作坐标和标定，分别报告未来观测预测与下游策略结果。
+
+## 局限与风险
+
+跨本体预测训练不保证共享关节空间、同一控制频率或目标机体零样本接触。
+
+### 原文核对：证据与适用边界
+
+方法明确以连续动作作为条件，评测将预训练跨本体先验同目标机器人后续数据条件区分。
+
+跨本体预测训练不保证共享关节空间、同一控制频率或目标机体零样本接触。
+
 ## 关联页面
 
 - [senlanke-weekly-2026-10-26-30-manipulation-technology-map](../overview/senlanke-weekly-2026-10-26-30-manipulation-technology-map.md)
@@ -111,6 +128,8 @@ flowchart TD
 - [vla](../methods/vla.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-198.md)
 
 - [continuous-action-world-models-cross-embodiment_arxiv_2610_40401.md](../../sources/papers/continuous-action-world-models-cross-embodiment_arxiv_2610_40401.md)
 - [wechat_senlanke_weekly_manipulation_2026-10-26_30.md](../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md)

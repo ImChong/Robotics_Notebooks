@@ -6,7 +6,7 @@ tags:
   - vla
   - policy-learning
 status: complete
-updated: 2026-11-01
+updated: 2026-12-12
 arxiv: "2610.22951"
 code: https://github.com/giakhuyendihoc/MambaAct
 related:
@@ -15,10 +15,12 @@ related:
   - ../methods/reinforcement-learning.md
   - ../overview/embodied-station-2026-11-01-56-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-396-mambaact.md
   - ../../sources/papers/mambaact_arxiv_2610_22951.md
   - ../../sources/repos/mambaact.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
 summary: "MambaAct（arXiv:2610.22951）：MambaAct保留视觉语言骨干，以紧凑Mamba专家和上下文压缩生成动作；多种子仿真与真机显示延迟收益，去噪部分的加速不应等同整机控制加速。"
+original: ../../sources/papers/health-next500-396-mambaact.md
 ---
 
 # MambaAct（arXiv:2610.22951）
@@ -89,6 +91,20 @@ sequenceDiagram
 2. 核心机制：MambaAct保留视觉语言骨干，以紧凑Mamba专家和上下文压缩生成动作；多种子仿真与真机显示延迟收益，去噪部分的加速不应等同整机控制加速。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+分开记录实验重复与测延迟的部署快照；对腕相机加第三视角的 UR5 真机结果单独看位置留出。
+
+## 局限与风险
+
+真机只覆盖放管和倒螺母；未证明更多传感配置或机器人上的延迟、成功率不变。
+
+## 一手资料复核
+
+表 I 的标准 LIBERO 比较以 3 个独立微调种子每任务 50 回合报告成功率；延迟只在种子 42 的权重测量。
+
+真机只覆盖放管和倒螺母；未证明更多传感配置或机器人上的延迟、成功率不变。
+
 ## 关联页面
 
 - [vla](../methods/vla.md)
@@ -97,6 +113,8 @@ sequenceDiagram
 - [embodied-station-2026-11-01-56-papers-technology-map](../overview/embodied-station-2026-11-01-56-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-396-mambaact.md)
 
 - [mambaact_arxiv_2610_22951.md](../../sources/papers/mambaact_arxiv_2610_22951.md)
 - [wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md](../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md)

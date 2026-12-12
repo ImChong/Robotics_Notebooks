@@ -7,7 +7,7 @@ tags:
   - reconstruction
   - interactive
 status: complete
-updated: 2026-09-23
+updated: 2026-12-12
 arxiv: "2609.26795"
 code: https://github.com/insait-institute/PhiRIE
 related:
@@ -17,11 +17,13 @@ related:
   - ./paper-triworldbench.md
   - ../overview/collab-wm-12-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-483-phi-rie.md
   - ../../sources/papers/phi-rie_arxiv_2609_26795.md
   - ../../sources/repos/phi_rie.md
   - ../../sources/sites/phi-rie.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_collab_wm_2026-09-23.md
 summary: "ϕ-RIE（arXiv:2609.26795）：选定物体转可移动 simulator asset，移除并补全原高斯，解决 3DGS 不支持独立运动与遮挡后景暴露。"
+original: ../../sources/papers/health-next500-483-phi-rie.md
 ---
 
 # ϕ-RIE（arXiv:2609.26795）
@@ -90,6 +92,20 @@ sequenceDiagram
 2. 核心机制：高斯场景分解 + 物体 sim asset + 背景补全；ScanNet++ 50 场景评测。…
 3. 部署前核对任务协议与硬件条件，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+将外观一致、接触可交互和闭环执行三者各自测试，关注资产兼容失败。
+
+## 局限与风险
+
+补齐被遮挡区域只是构造互动近似，不是几何真值；渲染改善与策略成功无因果等价。
+
+## 一手资料复核
+
+图 3 同时展示 ScanNet++ 与 LIBERO 场景转换，图 5 是互动扰动；图 6 的外观协调是可选，不构成隐藏表面唯一恢复。
+
+补齐被遮挡区域只是构造互动近似，不是几何真值；渲染改善与策略成功无因果等价。
+
 ## 关联页面
 
 - [sim2real](../concepts/sim2real.md)
@@ -98,6 +114,8 @@ sequenceDiagram
 - [paper-triworldbench](./paper-triworldbench.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-483-phi-rie.md)
 
 - [phi-rie_arxiv_2609_26795.md](../../sources/papers/phi-rie_arxiv_2609_26795.md)
 - [wechat_embodied_station_12_papers_collab_wm_2026-09-23.md](../../sources/blogs/wechat_embodied_station_12_papers_collab_wm_2026-09-23.md)
@@ -108,4 +126,3 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2609.26795)
 - [项目页](https://insait-institute.github.io/PhiRIE/)
 - [https://github.com/insait-institute/PhiRIE](https://github.com/insait-institute/PhiRIE)
-

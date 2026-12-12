@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, whole-body-control, compliant-control, motion-tracking, unitree-g1]
 status: complete
-updated: 2026-10-27
+updated: 2026-12-12
 project_id: compliant-gmt-residual-reference-adaptation
 arxiv: "2610.22119"
 project: https://venki1899.github.io/c-gmt/
@@ -11,14 +11,32 @@ related:
   - ./paper-gmt.md
   - ./paper-oclo-online-posture-compliant-loco-manipulation.md
   - ../concepts/whole-body-control.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-192.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-192.md
   - ../../sources/papers/compliant_gmt_arxiv_2610_22119.md
   - ../../sources/sites/compliant-gmt.md
 ---
 
 # Compliant GMT：残差参考适配的全身柔顺运动跟踪
 
+## 一句话定义
+
 **一句话定义**：C-GMT 为预训练通用运动跟踪器加入参考动作残差，使机器人在跟踪多样动作时对外力产生全身柔顺响应。
+
+## 英文缩写速查
+
+| 缩写 | 英文全称 | 简要说明 |
+|------|----------|----------|
+| C-GMT | Compliant General Motion Tracking | 柔顺通用运动跟踪框架 |
+| GMT | General Motion Tracking | 通用运动跟踪 |
+| IK | Inverse Kinematics | 逆运动学，用于教师的柔顺参考求解 |
+| G1 | Unitree G1 humanoid robot | 真机实验平台 |
+
+## 为什么重要
+
+同一参考轨迹下分别记录未扰动跟踪和受扰后的任务可完成性。
 
 ## 流程总览
 
@@ -47,15 +65,6 @@ flowchart TD
 ```
 
 图依据：论文 §III（Fig.2）
-
-## 英文缩写速查
-
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| C-GMT | Compliant General Motion Tracking | 柔顺通用运动跟踪框架 |
-| GMT | General Motion Tracking | 通用运动跟踪 |
-| IK | Inverse Kinematics | 逆运动学，用于教师的柔顺参考求解 |
-| G1 | Unitree G1 humanoid robot | 真机实验平台 |
 
 ## 核心机制
 
@@ -90,6 +99,16 @@ C-GMT 提供了把柔顺性加入通用动作跟踪器的模块化思路。
 
 不适用：项目页目前仅标注代码待发布。
 
+## 工程实践
+
+同一参考轨迹下分别记录未扰动跟踪和受扰后的任务可完成性。
+
+### 原文核对：证据与适用边界
+
+Table II 测无外力的 LAFAN1 行走和动态动作，Table III 的 VLA 任务另施加外扰，两个结果不能互相替代。
+
+残差使参考更柔顺并不等同力矩或接触安全认证，不外推到未经验证的机器人。
+
 ## 关联页面
 
 - [GMT：通用全身动作跟踪](./paper-gmt.md)
@@ -99,6 +118,8 @@ C-GMT 提供了把柔顺性加入通用动作跟踪器的模块化思路。
 - [Teacher-Student 与 DAgger 训练](../methods/teacher-student-dagger-training.md)：论文先用真实接触力与柔顺 IK 构造特权教师动作，再蒸馏为仅依赖本体感知历史的学生适配器以支持真机部署。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-192.md)
 
 - [论文资料归档](../../sources/papers/compliant_gmt_arxiv_2610_22119.md)
 - [项目页归档](../../sources/sites/compliant-gmt.md)

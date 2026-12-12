@@ -6,13 +6,16 @@ tags:
   - autonomous-driving
   - memory
 status: complete
-updated: 2026-10-01
+updated: 2026-12-12
 arxiv: "2608.10413"
 code: https://github.com/ZebinX/DriveVLA-M0
 related:
   - ../methods/vla.md
   - ../overview/vla-weekly-trends-2026-08-10-part2-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-235.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-235.md
   - ../../sources/papers/drivevla-m0-failure-aware-memory_arxiv_2608_10413.md
   - ../../sources/repos/drivevla-m0-failure-aware-memory.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part2.md
@@ -86,12 +89,28 @@ sequenceDiagram
 2. 开源结论：**已开源** — 以项目页/仓库实际链接为准。
 3. 横向对照见 [第二篇技术地图](../overview/vla-weekly-trends-2026-08-10-part2-technology-map.md)。
 
+## 工程实践
+
+分开报告不同版本数据与失败记忆命中条件，固定规划评分器再比较。
+
+## 局限与风险
+
+基准规划分数与真实道路闭环风险不同；相似失败案例不保证现场安全。
+
+### 原文核对：证据与适用边界
+
+Table 1 是 NAVSIMv1 的 Navtest，Table 2 改用 NAVSIMv2 的 Navhard，Table 3 另比较检索策略。
+
+基准规划分数与真实道路闭环风险不同；相似失败案例不保证现场安全。
+
 ## 关联页面
 
 - [VLA（Vision-Language-Action）](../methods/vla.md)
 - [一周 VLA 趋势技术地图（第二篇）](../overview/vla-weekly-trends-2026-08-10-part2-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-235.md)
 
 - [wechat_duomo_vla_weekly_trends_2026-08-10_part2.md](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part2.md)
 - [arXiv:2608.10413](https://arxiv.org/abs/2608.10413)

@@ -2,14 +2,16 @@
 type: entity
 tags: [paper, llm, planning, manipulation]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
 arxiv: "2311.17842"
 related:
   - ./paper-saycan.md
   - ./paper-voxposer.md
 sources:
+  - ../../sources/papers/health-next500-393-look-before-you-leap.md
   - ../../sources/blogs/wechat_lumina_embodied_practice_part1_llm_planner_2026-09-20.md
 summary: "LBYL / ViLa（arXiv:2311.17842）：GPT-4V 零样本看图生成逐步计划并闭环重规划。"
+original: ../../sources/papers/health-next500-393-look-before-you-leap.md
 ---
 
 # Look Before You Leap（LBYL）
@@ -28,6 +30,10 @@ summary: "LBYL / ViLa（arXiv:2311.17842）：GPT-4V 零样本看图生成逐步
 | LLM | Large Language Model | 大语言模型 |
 | IL | Imitation Learning | 模仿学习 |
 | BC | Behavior Cloning | 行为克隆 |
+
+## 为什么重要
+
+判断失败先看所选物体和目标是否正确，再核对抓取执行；两种结果不可互代。
 
 ## 流程总览
 
@@ -79,6 +85,20 @@ LBYL（ViLa）强调计划必须可被观测修正。
 
 **不适用**
 
+## 工程实践
+
+判断失败先看所选物体和目标是否正确，再核对抓取执行；两种结果不可互代。
+
+## 局限与风险
+
+真实机器人演示依赖预设技能与相机条件；不代表模型可直接执行图示之外的任意动作。
+
+## 一手资料复核
+
+Fig. 4 的误差分解将任务理解错误与后续技能执行错误分开；表 I 与表 II 分别评价常识物件任务和多模态目标。
+
+真实机器人演示依赖预设技能与相机条件；不代表模型可直接执行图示之外的任意动作。
+
 ## 关联页面
 
 - [paper-saycan](./paper-saycan.md)
@@ -87,6 +107,8 @@ LBYL（ViLa）强调计划必须可被观测修正。
 - [Manipulation](../tasks/manipulation.md)：论文在 8 项真实世界机器人操作任务上对比 SayCan 与开环基线，验证视觉闭环重规划对多步操作成功率的作用。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-393-look-before-you-leap.md)
 
 - [wechat_lumina_embodied_practice_part1_llm_planner_2026-09-20.md](../../sources/blogs/wechat_lumina_embodied_practice_part1_llm_planner_2026-09-20.md)
 - 核对（2026-11-02）：对照 arXiv:2311.17842v2（24 Dec 2023）摘要、§I、§III、§IV，ViLa 为 GPT-4V 零样本闭环逐步规划，论文无「感知动作计入任务成本 / 感知主动化」说法，已改为论文口径并补数字；流程图与论文一致，未改。

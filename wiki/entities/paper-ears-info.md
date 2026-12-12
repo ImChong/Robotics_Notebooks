@@ -19,6 +19,8 @@ sources:
   - ../../sources/repos/ears_info.md
   - ../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md
 summary: "EARS-Info（arXiv:2610.38040）：EARS-Info 在城市地图栅格上结合边际感知收益、可行迁移和返程约束。"
+original:
+  - ../../sources/papers/last500-20261212-rank-246.md
 ---
 
 # EARS-Info（arXiv:2610.38040）
@@ -34,6 +36,14 @@ summary: "EARS-Info（arXiv:2610.38040）：EARS-Info 在城市地图栅格上�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | EARS-Info | EARS-Info: Information-Aware Event-Driven Reallocation for Multi-Robot Exploration | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+覆盖率、到达时间及故障恢复必须在相同代理数和连通设定下比较；仿真失联不对应已验证的野外通信可靠性。
+
+## 局限与风险
+
+覆盖率、到达时间及故障恢复必须在相同代理数和连通设定下比较；仿真失联不对应已验证的野外通信可靠性。
 
 ## 为什么重要
 
@@ -105,3 +115,12 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.38040)
 - [https://github.com/vtavakkoli/SafeSwarm-CityTwin](https://github.com/vtavakkoli/SafeSwarm-CityTwin)
+
+
+## 一手证据核对：冻结地图、表 2–5 与事件触发消融
+
+表 3 针对八个机器人和 3% 退出条件汇总 160 回合的均值；表 4 才比较其他规模与失联面板。
+
+覆盖率、到达时间及故障恢复必须在相同代理数和连通设定下比较；仿真失联不对应已验证的野外通信可靠性。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-246.md)。

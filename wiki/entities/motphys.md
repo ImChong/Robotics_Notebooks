@@ -3,7 +3,7 @@ type: entity
 tags: [company, motphys, simulation, physics-engine, robot-learning, infrastructure, mjcf]
 title: Motphys（谋先飞）
 status: complete
-updated: 2026-10-17
+updated: 2026-12-12
 institutions: [motphys]
 summary: "Motphys 以自研实时物理引擎起家，向上做 MotrixSim 仿真、MotrixLab 训练框架与数据/资产工具链，属具身仿真与训练基础设施公司；不训练机器人基础模型，公开研究为与高校联合的 GS-Playground 与 UniLab。"
 related:
@@ -13,8 +13,10 @@ related:
   - ./lightwheel.md
   - ../comparisons/robot-foundation-model-company-paths-2026.md
 sources:
+  - ../../sources/sites/last500-20261212-0073-motphys.md
   - ../../sources/sites/motphys.md
   - ../../sources/repos/motphys-motrix.md
+original: ../../sources/sites/last500-20261212-0073-motphys.md
 ---
 
 # Motphys（谋先飞）
@@ -101,6 +103,10 @@ sequenceDiagram
 
 图依据：Motphys/MotrixLab@8a1b6c3，读过 README.md、motrixlab/src/motrixlab/cli.py、motrixlab/pyproject.toml（scripts）、motrix_rl/src/motrix_rl/commands/train.py、motrix_rl/src/motrix_rl/runner.py（函数列表与 train/create_training_handle 片段）、motrix_rl_builtin/src/motrix_rl_builtin/fastsac/framework.py（函数列表与 create_trainer）。Trainer 内部、MotrixSim 环境实现未读。
 
+## 核心机制
+
+官方把 MotrixSim 的物理仿真、MotrixLab 的训练以及 MotrixGen 的数据合成分作不同工具；导出训练数据不是求解器力接触精度的独立实测。
+
 ## 关联页面
 
 - [Motrix（MotrixSim / MotrixLab）](./motrix.md)
@@ -112,6 +118,8 @@ sequenceDiagram
 - [Robot Simulation Scene Generation · 机器人仿真场景生成](../methods/robot-simulation-scene-generation.md)：参考机器人仿真场景生成方法，了解 MotrixGen、MotrixStudio 与 SimReady 资产如何构建可重置的仿真场景。
 
 ## 参考来源
+
+- [一手原文核对](../../sources/sites/last500-20261212-0073-motphys.md)：官方把 MotrixSim 的物理仿真、MotrixLab 的训练以及 MotrixGen 的数据合成分作不同工具；导出训练数据不是求解器力接触精度的独立实测。
 
 - [Motphys 官网首页、关于、研究与版本日志核查（2026-10-17）](../../sources/sites/motphys.md)
 - [Motrix 仓库归档](../../sources/repos/motphys-motrix.md)

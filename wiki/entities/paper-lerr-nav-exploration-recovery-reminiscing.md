@@ -8,7 +8,7 @@ tags:
   - vlm
   - recovery
 status: complete
-updated: 2026-10-14
+updated: 2026-12-12
 arxiv: "2610.15362"
 code: https://github.com/kim-os/LERR-Nav
 related:
@@ -16,10 +16,12 @@ related:
   - ../tasks/autonomous-exploration.md
   - ../overview/embodied-station-2026-10-14-41-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-386-lerr-nav-exploration-recovery-reminiscing.md
   - ../../sources/papers/lerr_nav_exploration_recovery_reminiscing_arxiv_2610_15362.md
   - ../../sources/repos/lerr_nav_exploration_recovery_reminiscing.md
   - ../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md
 summary: "LERR-Nav（arXiv:2610.15362）：高层视觉语言策略协调探索、停滞恢复与记忆回访，结合文字执行摘要与地图历史；HM3D / MP3D。"
+original: ../../sources/papers/health-next500-386-lerr-nav-exploration-recovery-reminiscing.md
 ---
 
 # LERR-Nav（arXiv:2610.15362）
@@ -91,6 +93,20 @@ sequenceDiagram
 2. 核心机制：仿真基准。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+同报成功率与成功加权路径效率；排查错误时区分探索、恢复和记忆三个环节。
+
+## 局限与风险
+
+这两组是模拟环境及其数据划分内的结果，不能据此预期现实楼宇的安全或成功率。
+
+## 一手资料复核
+
+表 1 的 LERR-Nav 在 HM3D 为 SR/SPL 72.3/35.6，MP3D 为 47.9/18.7；表 2 另外拆分同层和跨层。
+
+这两组是模拟环境及其数据划分内的结果，不能据此预期现实楼宇的安全或成功率。
+
 ## 关联页面
 
 - [zero-shot-object-navigation](../tasks/zero-shot-object-navigation.md)
@@ -98,6 +114,8 @@ sequenceDiagram
 - [embodied-station-2026-10-14-41-papers-technology-map](../overview/embodied-station-2026-10-14-41-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-386-lerr-nav-exploration-recovery-reminiscing.md)
 
 - [lerr_nav_exploration_recovery_reminiscing_arxiv_2610_15362.md](../../sources/papers/lerr_nav_exploration_recovery_reminiscing_arxiv_2610_15362.md)
 - [wechat_embodied_station_41_papers_streamingwam_2026-10-14.md](../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md)

@@ -9,14 +9,17 @@ tags:
   - rl
   - ral
 status: complete
-updated: 2026-11-01
+updated: 2026-12-12
 code: https://github.com/ZhichengSong6/FLORES
 related:
   - ../tasks/locomotion.md
   - ../concepts/sim2real.md
   - ../methods/reinforcement-learning.md
   - ../overview/quadruped-open-source-projects-technology-map.md
+original:
+  - ../../sources/repos/rank500-20261212-600.md
 sources:
+  - ../../sources/repos/rank500-20261212-600.md
   - ../../sources/repos/flores_wheel_legged_robot.md
   - ../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md
 summary: "FLORES 对应 RA-L 2026 论文「A Reconfigured Wheel-Legged Robot for Enhanced Steering and Adaptability」：通过关节 DoF 与可重构腿设计增强转向与适应性。"
@@ -107,7 +110,25 @@ sequenceDiagram
 - [reinforcement-learning](../methods/reinforcement-learning.md)
 - [quadruped-open-source-projects-technology-map](../overview/quadruped-open-source-projects-technology-map.md)
 
+## 核心原理
+
+FLORES 将训练分为两个阶段，并展示横移、直行、转向与路径跟踪，不用一条视频代替比较。
+
+## 工程实践
+
+先固定公开版本与作者评测输入，再分别记录输出、运行环境和不满足的条件；本页只核对静态资料。
+
+## 局限与风险
+
+扰动与越障速度图包含仿真协议，不能与实机视频混为一类，也不是未见地形安全验收。
+
+## 推荐继续阅读
+
+- [固定版本作者原文](<https://github.com/ZhichengSong6/FLORES/blob/814db43/README.md>)
+
 ## 参考来源
+
+- [固定版本原文核对](../../sources/repos/rank500-20261212-600.md)
 
 - [flores_wheel_legged_robot.md](../../sources/repos/flores_wheel_legged_robot.md)
 - [wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md](../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md)

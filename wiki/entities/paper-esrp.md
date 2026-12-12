@@ -19,6 +19,8 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_clap_9_papers_open_source_2026-08-31.md
   - ../../sources/sites/pie-lab-esrp.md
 summary: "ESRP（arXiv:2608.27371，BIT）：仅 egocentric 观察 + 俯视目标布局的三维家具重排；ESRP-Bench 5400+ 场景对；现有 TAMP/VLM/IL/RL 基线仍难高效完成。"
+original:
+  - ../../sources/papers/last500-20261212-rank-262.md
 ---
 
 # ESRP：具身场景家具重排规划
@@ -37,6 +39,14 @@ summary: "ESRP（arXiv:2608.27371，BIT）：仅 egocentric 观察 + 俯视目�
 | TAMP | Task and Motion Planning | 分层任务—运动规划基线 |
 | IL | Imitation Learning | 模仿学习基线 |
 | RL | Reinforcement Learning | 强化学习基线 |
+
+## 核心原理
+
+论文将按场景难度的结果与失败类型分开；每次回合在表 III 指定一种失败类，使失败频次有明确分母。
+
+## 工程实践
+
+重排完成依赖对象姿态、障碍与操作器条件；不能看一次成功重排就推断能在新场景保持可靠。
 
 ## 为什么重要
 
@@ -122,3 +132,12 @@ flowchart TB
 - [机器人论文阅读笔记：CLAP](https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/11_Simulation_Benchmark/CLAP__Cross-Embodiment_Video_World_Models_are_Zero-Shot_Physical_Simulators/CLAP__Cross-Embodiment_Video_World_Models_are_Zero-Shot_Physical_Simulators.html)
 - [arXiv:2608.27371](https://arxiv.org/abs/2608.27371)
 - [ESRP 项目页](https://pie-lab.cn/ESRP/)
+
+
+## 一手证据核对：表 I–III 与测试分层
+
+论文将按场景难度的结果与失败类型分开；每次回合在表 III 指定一种失败类，使失败频次有明确分母。
+
+重排完成依赖对象姿态、障碍与操作器条件；不能看一次成功重排就推断能在新场景保持可靠。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-262.md)。

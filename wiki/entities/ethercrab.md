@@ -3,14 +3,17 @@ type: entity
 project_id: ethercrab
 code: "https://github.com/ethercrab-rs/ethercrab"
 tags: [ethercat, fieldbus, open-source, master, embedded, realtime]
-status: draft
-updated: 2026-10-14
+status: complete
+updated: 2026-12-12
 related:
   - ./soem.md
   - ./igh-ethercat-master.md
   - ../concepts/ethercat-protocol.md
   - ../overview/ethercat-opensource-libs-wechat.md
+original:
+  - ../../sources/repos/rank500-20261212-598.md
 sources:
+  - ../../sources/repos/rank500-20261212-598.md
   - ../../sources/blogs/wechat_ethercat_opensource_libs_qt_adventure.md
   - ../../sources/raw/wechat_ethercat_opensource_libs_qt_adventure_2026-10-14.md
 summary: "EtherCrab：纯 Rust 实现的 EtherCAT 主站，面向 Rust 嵌入式开发。"
@@ -36,6 +39,8 @@ summary: "EtherCrab：纯 Rust 实现的 EtherCAT 主站，面向 Rust 嵌入式
 - 技术栈已是 Rust 的机器人/嵌入式团队；成熟度低于 [SOEM](./soem.md)，上生产前应自行评估。
 
 ## 核心原理
+
+EtherCrab 的 xdp 开关只适用部分 Linux 系统；README 区分普通异步 Linux 与嵌入接入。
 
 文章对该项目的描述（以下均为文章声明，未独立核查）：
 
@@ -104,6 +109,8 @@ sequenceDiagram
 
 ## 局限与风险
 
+协议栈特性与 OS 调度不保证 EtherCAT 毫秒级抖动或现场驱动器兼容，应按目标拓扑验收。
+
 - **开源状态：** 文章声明为公开仓库；**本次会话无法访问该仓库，开源程度/许可证未独立核查**，待后续按 ingest 步骤 2.5 补查。
 - **推测/待核查：** 「无 unsafe」为文章原话，未独立核查；是否 no_std、是否支持具体 RTOS 需读仓库（待核查）。
 - EtherCAT 协议本身不开源，协议栈代码开源，ESC 硬件芯片需单独购买（文章避坑提醒）。
@@ -118,6 +125,8 @@ sequenceDiagram
 - [Robot Control System Architecture · 机器人控制系统架构](../methods/robot-control-architecture.md)：为底层关节控制环提供确定性周期通信与执行器数据通道。
 
 ## 参考来源
+
+- [固定版本原文核对](../../sources/repos/rank500-20261212-598.md)
 
 - [sources/blogs/wechat_ethercat_opensource_libs_qt_adventure.md](../../sources/blogs/wechat_ethercat_opensource_libs_qt_adventure.md)
 - [sources/raw/wechat_ethercat_opensource_libs_qt_adventure_2026-10-14.md](../../sources/raw/wechat_ethercat_opensource_libs_qt_adventure_2026-10-14.md)

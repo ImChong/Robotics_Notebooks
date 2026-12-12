@@ -16,6 +16,8 @@ sources:
   - ../../sources/papers/hrl_gait_adaptation_arxiv_2610_10297.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
 summary: "arXiv:2610.10297：50 Hz 低层关节策略（Walk These Ways 框架）+ 2 Hz 高层策略输出 11 维步态参数以最小化运输成本（CoT），三阶段训练后零样本迁移到 Unitree AlienGo；Go1 平地 CoT 比 AER/WTW/F&E 平均低 27.7%/33.5%/70.5%，无公开代码。"
+original:
+  - ../../sources/papers/last500-20261212-rank-339.md
 ---
 
 # 分层强化学习节能步态适配（四足多地形）
@@ -156,3 +158,12 @@ flowchart TB
 
 - [arXiv HTML 全文](https://arxiv.org/html/2610.10297v1)
 - [Walk These Ways 项目页](https://gmargo11.github.io/walk-these-ways/)
+
+
+## 一手证据核对：表 I、III–IV 与步态消融
+
+表 III 按速度区间对比单位运输成本，表 IV 则是 AlienGo 高层策略消融；不能只比较总体平均。
+
+测量能耗需固定同一硬件、速度、地面和任务时长，模拟训练结果不保证部署节能。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-339.md)。

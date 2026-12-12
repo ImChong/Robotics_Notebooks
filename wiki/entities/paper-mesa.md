@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-11-05
+updated: 2026-12-12
 arxiv: "2611.05567"
 project: https://www.pair.toronto.edu/MESA/
 code: https://github.com/pairlab/mesa-env
@@ -17,11 +17,13 @@ related:
   - ../overview/embodied-station-2026-11-05-43-papers-technology-map.md
   - ../overview/hub-embodied-eval-benchmark.md
 sources:
+  - ../../sources/papers/health-next500-402-mesa.md
   - ../../sources/papers/mesa_arxiv_2611_05567.md
   - ../../sources/repos/mesa.md
   - ../../sources/sites/mesa.md
   - ../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
 summary: "MESA（arXiv:2611.05567）：分项测试组合、语义与空间泛化的机器人操作评测框架（MESA-Gen + MESA-Bench）。"
+original: ../../sources/papers/health-next500-402-mesa.md
 ---
 
 # MESA（arXiv:2611.05567）
@@ -93,6 +95,20 @@ sequenceDiagram
 2. 核心机制：单臂与双臂仿真里分别改变摆位、物体实例、类别和子任务组合，让人看清是哪一种变化拖低成绩；官方仓库基于 MimicGen、OpenPI、LeRobot、RoboCasa、LIBERO 等（README 致谢）。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+分开显示分布内、类目留出及语言一致性，避免只用一个成功百分比描述泛化。
+
+## 局限与风险
+
+MESA 基于受控仿真，未见类目也影响视觉定位，不能解释为语言模块单独退化或真实任务验收。
+
+## 一手资料复核
+
+表 2 报告单臂和双臂两个套件，π0.5 在文中两组平均最强；表 3 的语言遵循是与操作成功不同的指标。
+
+MESA 基于受控仿真，未见类目也影响视觉定位，不能解释为语言模块单独退化或真实任务验收。
+
 ## 关联页面
 
 - [simulation-evaluation-infrastructure](../concepts/simulation-evaluation-infrastructure.md)
@@ -102,6 +118,8 @@ sequenceDiagram
 - [具身评测基准选型闭环（知识链）](../overview/hub-embodied-eval-benchmark.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-402-mesa.md)
 
 - [mesa_arxiv_2611_05567.md](../../sources/papers/mesa_arxiv_2611_05567.md)
 - [wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md](../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md)

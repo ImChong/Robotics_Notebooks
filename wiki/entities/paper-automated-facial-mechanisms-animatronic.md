@@ -10,14 +10,17 @@ tags:
   - mechanism-design
   - rss2026
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2607.11688"
 venue: RSS 2026
 code: https://github.com/ZZongzheng0918/automated-facial-mechanisms-synthesis
 related:
   - ../tasks/manipulation.md
   - ../entities/midas-hand.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-148.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-148.md
   - ../../sources/blogs/wechat_shenlan_rss2026_eight_papers_2026-07-24.md
   - ../../sources/blogs/wechat_qbitai_rss2026_awards_2026-07-16.md
   - ../../sources/papers/automated_facial_mechanisms_rss2026.md
@@ -160,6 +163,12 @@ sequenceDiagram
 - **舵机数量上限：** 现有模板针对典型头部舵机布局（~10–16 路），超大自由度需求仍需手工扩展模板。
 - **社会化机器人交互局限：** Animatronic 面部能传达表情，但与 LLM 对话驱动的实时表情映射（AU 时序生成）不在本文范围内，需外部接口。
 
+### 原文核对：证据与适用边界
+
+Table II 把说话者和聆听者模式分开比较，Table IV 另外拆分机构自动设计与运行时动作映射的耗时。
+
+附录 J 讨论机构局限；观感或评分不等于对任意材质、面部形状与执行器组合都可直接复用。
+
 ## 关联页面
 
 - [Manipulation（操作任务）](../tasks/manipulation.md) — 机构设计与运动控制的工程基础
@@ -167,6 +176,8 @@ sequenceDiagram
 - [Parametric CAD Workflow · 参数化 CAD 建模流程](../methods/parametric-cad-workflow.md)：对照参数化几何模板、运动学约束优化与可制造 CAD 导出之间的工程设计流程。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-148.md)
 
 - [深蓝具身智能：RSS 2026 Final List 八篇盘点](../../sources/blogs/wechat_shenlan_rss2026_eight_papers_2026-07-24.md)
 - [量子位：RSS 2026 三项最佳论文报道](../../sources/blogs/wechat_qbitai_rss2026_awards_2026-07-16.md)

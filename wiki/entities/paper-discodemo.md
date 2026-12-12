@@ -6,7 +6,7 @@ tags:
   - data-collection
   - demonstration
 status: complete
-updated: 2026-11-06
+updated: 2026-12-12
 arxiv: "2610.32093"
 project: https://davian-robotics.github.io/DiscoDemo/
 code: https://github.com/DAVIAN-Robotics/DiscoDemo
@@ -15,7 +15,10 @@ related:
   - ../methods/imitation-learning.md
   - ../tasks/teleoperation.md
   - ../overview/embodied-station-2026-10-29-58-papers-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-229.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-229.md
   - ../../sources/papers/discodemo_arxiv_2610_32093.md
   - ../../sources/repos/discodemo.md
   - ../../sources/sites/discodemo.md
@@ -109,6 +112,20 @@ sequenceDiagram
 2. 核心机制：模仿学习缺的往往不是更多相似轨迹，而是多种可成功的解法。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+报告示范条数、过滤前后通过率和下游策略成功率，保持环境与重置预算相同。
+
+## 局限与风险
+
+方法依赖精确模拟、特权状态和重置入口，不可直接理解为无需真实数据或安全约束。
+
+### 原文核对：证据与适用边界
+
+§3 分开训练多样示范生成器与用该数据拟合下游模仿策略；Table 1 单独检验安全塑形与过滤。
+
+方法依赖精确模拟、特权状态和重置入口，不可直接理解为无需真实数据或安全约束。
+
 ## 关联页面
 
 - [embodied-data-collection-four-layers-taxonomy](../concepts/embodied-data-collection-four-layers-taxonomy.md)
@@ -117,6 +134,8 @@ sequenceDiagram
 - [embodied-station-2026-10-29-58-papers-technology-map](../overview/embodied-station-2026-10-29-58-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-229.md)
 
 - [discodemo_arxiv_2610_32093.md](../../sources/papers/discodemo_arxiv_2610_32093.md)
 - [wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md](../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md)

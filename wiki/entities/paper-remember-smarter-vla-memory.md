@@ -7,12 +7,14 @@ tags:
   - long-horizon
   - manipulation
 status: complete
-updated: 2026-09-27
+updated: 2026-12-12
 arxiv: "2608.15269"
 related:
   - ../methods/vla.md
   - ../overview/vla-weekly-trends-2026-08-10-part4-technology-map.md
+original: ../../sources/papers/last500-20261212-527.md
 sources:
+  - ../../sources/papers/last500-20261212-527.md
   - ../../sources/papers/remember-smarter-vla-memory_arxiv_2608_15269.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part4.md
 summary: "Remember Smarter（RS）（arXiv:2608.15269）：近期多视角压缩为短记录 + 双曲空间经验库后台检索转提示，扩大可用历史而不拖慢 chunk 推理。"
@@ -104,6 +106,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-527.md)
+
 - [wechat_duomo_vla_weekly_trends_2026-08-10_part4.md](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part4.md)
 - [arXiv:2608.15269](https://arxiv.org/abs/2608.15269)
 - [arXiv PDF](https://arxiv.org/pdf/2608.15269)：已通读方法部分（实验与附录以略读为准）：§4.1–4.3（含 Fig. 1/2 与异步检索、测地线经验 token 段）
@@ -112,3 +116,19 @@ flowchart TD
 
 - [VLA 方法页](../methods/vla.md)
 - [arXiv PDF](https://arxiv.org/pdf/2608.15269)
+
+
+## 原文边界核对
+
+完整 LIBERO-Plus 严格成功率从 53.6% 变到 70.6%；表 2 另列含顺序或重复按压的实机试验。
+
+记忆帮助重访场景，但严格成功分数不能与长程任务的子步骤完成率混算。
+
+## 工程实践
+
+记忆帮助重访场景，但严格成功分数不能与长程任务的子步骤完成率混算。
+
+
+## 局限与风险
+
+记忆帮助重访场景，但严格成功分数不能与长程任务的子步骤完成率混算。

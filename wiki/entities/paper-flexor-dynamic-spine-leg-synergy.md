@@ -24,6 +24,8 @@ sources:
   - ../../sources/papers/flexor_dynamic_spine_leg_synergy_sciadv_2026.md
   - ../../sources/sites/bit-flexor-sciadv-2026.md
 summary: "Science Advances 2026（DOI aed5603）：北理工 FLEXOR 微小型四足以象鼩为原型，双关节耦合脊柱+弹性腿捕获动态脊-腿协同；最优相位对齐脊柱伸展与后腿后摆，实机相对同规格单关节脊柱机速度+31.6%、CoT−32.2%。确认未开源。"
+original:
+  - ../../sources/papers/last500-20261212-rank-286.md
 ---
 
 # FLEXOR：动态脊-腿协同与微小型四足高速推进
@@ -180,3 +182,12 @@ flowchart TB
 
 - [DOI 10.1126/sciadv.aed5603](https://doi.org/10.1126/sciadv.aed5603) — 期刊全文与补充材料
 - [北理工科研成果稿](https://www.bit.edu.cn/xww/xzw/xsjl1/d3c4735d43a24b14ba71eca2693a73a2.htm) — 中文机制导读与团队背景
+
+
+## 一手证据核对：Science Advances 最终正文、图 5 与能耗对照
+
+原文在指定小型四足平台比较脊柱与腿的相位，图 5 F 的 0.784 m/s 是实验条件下的最高平均速度；图 5 G 单列运输成本。
+
+人体/动物仿生只是设计启发；不同体重和地面的速度与能耗不可直接比较。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-286.md)。

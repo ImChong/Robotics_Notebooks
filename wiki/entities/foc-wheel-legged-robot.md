@@ -10,7 +10,7 @@ tags:
   - esp32
   - hardware
 status: complete
-updated: 2026-11-01
+updated: 2026-12-12
 code: https://github.com/Skythinker616/foc-wheel-legged-robot
 related:
   - ../entities/simplefoc.md
@@ -18,7 +18,10 @@ related:
   - ../tasks/locomotion.md
   - ../overview/quadruped-open-source-projects-technology-map.md
   - ../queries/actuator-drive-chain-selection-loop.md
+original:
+  - ../../sources/repos/rank500-20261212-601.md
 sources:
+  - ../../sources/repos/rank500-20261212-601.md
   - ../../sources/repos/foc_wheel_legged_robot.md
   - ../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md
 summary: "foc-wheel-legged-robot 是完整的双轮腿机器人开源项目：SolidWorks 机械、MATLAB/Simulink/Simscape 算法仿真、STM32 CAN 无刷电机驱动板（FOC）、ESP32 + MPU6050 主控、Linux 图传与 Android 遥控 APP。"
@@ -102,7 +105,25 @@ sequenceDiagram
 - [quadruped-open-source-projects-technology-map](../overview/quadruped-open-source-projects-technology-map.md)
 - [执行器驱动链选型闭环](../queries/actuator-drive-chain-selection-loop.md) — FOC 驱动与执行器选型在驱动链闭环中的位置
 
+## 核心原理
+
+仓库区分 ESP32 运动控制、STM32/CAN 无刷电机驱动、Linux 图传及 Android 遥控。
+
+## 工程实践
+
+先固定公开版本与作者评测输入，再分别记录输出、运行环境和不满足的条件；本页只核对静态资料。
+
+## 局限与风险
+
+Simscape 验证与真实轮腿稳定性不是同一证据；BOM 不能保证移植后的实时周期与力矩边界。
+
+## 推荐继续阅读
+
+- [固定版本作者原文](<https://github.com/Skythinker616/foc-wheel-legged-robot/blob/e244439/README.md>)
+
 ## 参考来源
+
+- [固定版本原文核对](../../sources/repos/rank500-20261212-601.md)
 
 - [foc_wheel_legged_robot.md](../../sources/repos/foc_wheel_legged_robot.md)
 - [wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md](../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md)

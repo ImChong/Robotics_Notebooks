@@ -11,6 +11,8 @@ related:
 sources:
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
 summary: "用物质点法生成腿—土壤交互样本，再通过高斯过程代理模型和贝叶斯反演估计土壤内摩擦 角"
+original:
+  - ../../sources/papers/last500-20261212-rank-355.md
 ---
 
 # 从机器人足—地力历史推断土壤内摩擦角
@@ -107,3 +109,12 @@ flowchart LR
 
 - [arXiv 原文](https://arxiv.org/abs/2609.36582)
 - [Locomotion任务页](../tasks/locomotion.md)
+
+
+## 一手证据核对：表 1–3、离网验证与推断
+
+表 2 用实测峰到峰力值归一化 MPM 偏差，表 3 才列直腿模拟库和未在网格中的测试。
+
+反演置信应受接触模型及传感误差限制；推断摩擦角不等同于获得土壤完整性质。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-355.md)。

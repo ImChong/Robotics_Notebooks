@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'teleoperation', 'haptics', 'human-robot-interaction']
 status: complete
-updated: 2026-09-24
+updated: 2026-12-12
 arxiv: "2609.27938"
 code: https://github.com/kenanalperen/Remote-Surfaces-at-Your-Fingertips
 related:
@@ -10,7 +10,9 @@ related:
   - ../tasks/teleoperation.md
   - ../tasks/vision-language-navigation.md
   - ../overview/embodied-13-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-529.md
 sources:
+  - ../../sources/papers/last500-20261212-529.md
   - ../../sources/papers/remote-surfaces-electrovibration_arxiv_2609_27938.md
   - ../../sources/blogs/wechat_embodied_13_papers_forgetmimic_2026-09-24.md
   - ../../sources/repos/remote-surfaces-electrovibration.md
@@ -93,9 +95,27 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-529.md)
+
 - [13 篇盘点（公众号）](../../sources/blogs/wechat_embodied_13_papers_forgetmimic_2026-09-24.md)
 - [Remote Surfaces at Your Fingertips: Electrovibration-Based Tactile Feedback for Robot Teleoperation via Touchscreen Interfaces](../../sources/papers/remote-surfaces-electrovibration_arxiv_2609_27938.md)
 
 ## 推荐继续阅读
 
 - [arXiv:2609.27938](https://arxiv.org/abs/2609.27938) — 原文
+
+
+## 原文边界核对
+
+研究用触摸屏电振动产生远端表面反馈，与机械触觉接触分开；用户试验比较触摸屏接口条件。
+
+电振动输出是界面反馈，非在机器人手端测得的接触力或材料安全状态。
+
+## 工程实践
+
+电振动输出是界面反馈，非在机器人手端测得的接触力或材料安全状态。
+
+
+## 局限与风险
+
+电振动输出是界面反馈，非在机器人手端测得的接触力或材料安全状态。

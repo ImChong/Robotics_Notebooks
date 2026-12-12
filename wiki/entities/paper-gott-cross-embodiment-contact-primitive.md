@@ -21,6 +21,8 @@ sources:
   - ../../sources/sites/gott-cross-embodiment-contact-primitive.md
   - ../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md
 summary: "GOTT（arXiv:2610.03861）：把操作拆成靠近、建立接触与移动，用共享闭环原语连接物体轨迹和灵巧手；仿真、真机及未见手型实验。"
+original:
+  - ../../sources/papers/last500-20261212-rank-325.md
 ---
 
 # GOTT（arXiv:2610.03861）
@@ -38,6 +40,14 @@ summary: "GOTT（arXiv:2610.03861）：把操作拆成靠近、建立接触与�
 | GOTT | Grasp-Object-Then-Transport | 论文原语缩写（推测） |
 | Dex | Dexterous Hand | 灵巧手 |
 | Cross-emb. | Cross-Embodiment | 跨本体 |
+
+## 工程实践
+
+需按末端形态、可达空间和闭环控制条件确认，不能把抓住物体等同于操作完成。
+
+## 局限与风险
+
+需按末端形态、可达空间和闭环控制条件确认，不能把抓住物体等同于操作完成。
 
 ## 为什么重要
 
@@ -123,3 +133,12 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.03861)
 - [项目页](https://dex-gott.github.io/)
+
+
+## 一手证据核对：表 1–4 与真机手型实验
+
+作者区分仿真三种左手的抬升成功、未见 Allegro 变体和四项实机任务；表 3 同时给出抓持与整任务结果。
+
+需按末端形态、可达空间和闭环控制条件确认，不能把抓住物体等同于操作完成。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-325.md)。

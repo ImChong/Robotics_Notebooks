@@ -15,6 +15,8 @@ sources:
   - ../../sources/papers/flycns-connectome-communication_arxiv_2609_28816.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md
 summary: "FlyCNS（arXiv:2609.28816）：果蝇连接组启发局部模块+上下行路径；RL 联合学信息内容与发送时机；~21% 通信量保跟踪性能。"
+original:
+  - ../../sources/papers/last500-20261212-rank-291.md
 ---
 
 # FlyCNS（arXiv:2609.28816）
@@ -32,6 +34,14 @@ summary: "FlyCNS（arXiv:2609.28816）：果蝇连接组启发局部模块+上�
 | RL | Reinforcement Learning | 强化学习 |
 | WBC | Whole-Body Control | 全身控制 |
 | MPC | Model Predictive Control | 模型预测控制 |
+
+## 工程实践
+
+只对机器人信息流作比较，不能从仿生连接推论生物神经元如何控制动作。
+
+## 局限与风险
+
+只对机器人信息流作比较，不能从仿生连接推论生物神经元如何控制动作。
 
 ## 为什么重要
 
@@ -105,3 +115,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2609.28816)
+
+
+## 一手证据核对：表 II、限通信对照及讨论
+
+此文把果蝇连接组中的组织理念当作分布式机器人控制抽象，评估分区通信预算及控制质量。
+
+只对机器人信息流作比较，不能从仿生连接推论生物神经元如何控制动作。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-291.md)。

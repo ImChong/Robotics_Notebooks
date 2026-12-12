@@ -6,7 +6,7 @@ tags:
   - planning
   - optimization
 status: complete
-updated: 2026-11-03
+updated: 2026-12-12
 arxiv: "2610.41548"
 code: https://github.com/jankammeth/sci
 related:
@@ -14,7 +14,10 @@ related:
   - ../tasks/locomotion.md
   - ../concepts/sim2real.md
   - ../overview/embodied-station-2026-11-03-49-papers-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-196.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-196.md
   - ../../sources/papers/contact_based_million_robot_planning_arxiv_2610_41548.md
   - ../../sources/repos/contact_based_million_robot_planning.md
   - ../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md
@@ -88,6 +91,20 @@ sequenceDiagram
 2. 核心机制：顺序插入冲突接触约束，减少直接离散优化整条轨迹的负担。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+分别报告总对象数、问题规模、几何假设和墙钟时间；规模不是机器编队硬件数。
+
+## 局限与风险
+
+模型层不碰撞不能替代通信延时、感知不确定、执行器偏差和真实安全验证。
+
+### 原文核对：证据与适用边界
+
+§V 明确是数值实验，标题中的百万量级来自计算中的规划场景，不是百万台实体并行运行；图 (c) 单绘 1,000 个体的示例。
+
+模型层不碰撞不能替代通信延时、感知不确定、执行器偏差和真实安全验证。
+
 ## 关联页面
 
 - [manipulation](../tasks/manipulation.md)
@@ -96,6 +113,8 @@ sequenceDiagram
 - [embodied-station-2026-11-03-49-papers-technology-map](../overview/embodied-station-2026-11-03-49-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-196.md)
 
 - [contact_based_million_robot_planning_arxiv_2610_41548.md](../../sources/papers/contact_based_million_robot_planning_arxiv_2610_41548.md)
 - [wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md](../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md)

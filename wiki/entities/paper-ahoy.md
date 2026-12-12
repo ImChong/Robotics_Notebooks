@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, 3dgs, gaussian-splatting, human-avatar, video-diffusion, monocular-video, eccv, university-of-tubingen, max-planck, imperial-college, kaust]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2603.17975"
 venue: "ECCV 2026"
 project: https://miraymen.github.io/ahoy/
@@ -15,9 +15,11 @@ related:
   - ../queries/humanoid-training-data-pipeline.md
   - ../methods/generative-world-models.md
 sources:
+  - ../../sources/papers/last500-20261212-0108-paper-ahoy.md
   - ../../sources/papers/ahoy_arxiv_2603_17975.md
   - ../../sources/sites/ahoy-miraymen-github-io.md
 summary: "AHOY（ECCV 2026，arXiv:2603.17975）：从重度遮挡单目 YouTube 视频重建完整可动画 3DGS 数字人；身份微调 Wan 2.2 + RF-Inversion 幻觉监督 + map/LBS pose 解耦；BEHAVE novel view PSNR 24.12；截至 2026-09-06 项目页无代码。"
+original: ../../sources/papers/last500-20261212-0108-paper-ahoy.md
 ---
 
 # AHOY：遮挡 YouTube 视频也能重建可动画 3D 数字人
@@ -159,6 +161,10 @@ flowchart TB
 - **伦理与深度伪造：** YouTube 级身份重建需关注同意与滥用风险（论文未展开产品化合规）。
 - **机器人误读：** splat 动画 ≠ 可部署人形控制策略。
 
+## 核心机制
+
+方法借视频扩散推断被遮挡的姿态与表面，再形成可动画 Gaussian 资产；不可见区域是生成式假设，不能当作观测到的真实人体几何。
+
 ## 关联页面
 
 - [SMPL-X](../concepts/smpl-x.md) — 人体中间表征与 LBS 语境
@@ -169,6 +175,8 @@ flowchart TB
 - [Generative World Models](../methods/generative-world-models.md) — 视频扩散先验语境
 
 ## 参考来源
+
+- [一手原文核对](../../sources/papers/last500-20261212-0108-paper-ahoy.md)：方法借视频扩散推断被遮挡的姿态与表面，再形成可动画 Gaussian 资产；不可见区域是生成式假设，不能当作观测到的真实人体几何。
 
 - [AHOY 论文摘录（arXiv:2603.17975）](../../sources/papers/ahoy_arxiv_2603_17975.md)
 - [AHOY 项目页归档](../../sources/sites/ahoy-miraymen-github-io.md)

@@ -17,6 +17,8 @@ sources:
   - ../../sources/papers/echo-coupled-action-task-status-denoising_arxiv_2610_31569.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md
 summary: "Echo-VLA：Echo：面向视觉语言动作模型的动作与任务状态信号联合去噪（arXiv:2610.31569）：Echo 将动作与任务状态信号放入耦合去噪框架，使动作生成过程能够利用任务状态信息，并建立动作预测与任务进度估计之间的联系。"
+original:
+  - ../../sources/papers/last500-20261212-rank-248.md
 ---
 
 # Echo-VLA：Echo：面向视觉语言动作模型的动作与任务状态信号联合去噪
@@ -33,6 +35,14 @@ summary: "Echo-VLA：Echo：面向视觉语言动作模型的动作与任务状�
 |------|----------|----------|
 | VLA | Vision-Language-Action | 视觉–语言–动作模型 |
 | IL | Imitation Learning | 模仿学习 |
+
+## 工程实践
+
+局部任务评分和完成状态预测不是全部策略的现场可靠性；应区分真机、长尾扰动与仿真恢复。
+
+## 局限与风险
+
+局部任务评分和完成状态预测不是全部策略的现场可靠性；应区分真机、长尾扰动与仿真恢复。
 
 ## 为什么重要
 
@@ -123,3 +133,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.31569)
+
+
+## 一手证据核对：表 1–5、10 与恢复实验
+
+动作块与任务完成状态去噪共享条件，表 4 将插花场景的 ID/OOD 划分，表 10 则是固定 LIBERO-Recovery 模拟场景。
+
+局部任务评分和完成状态预测不是全部策略的现场可靠性；应区分真机、长尾扰动与仿真恢复。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-248.md)。

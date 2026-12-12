@@ -1,13 +1,15 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original: ../../sources/repos/rank500-20261212-556.md
 sources:
+  - ../../sources/repos/rank500-20261212-556.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/rynnvla-001.md
 summary: "阿里巴巴 开源项目 RynnVLA-001（VLA/操作模型）：把语言任务、视觉观测和机器人状态映射为动作序列，构成Rynn系列早期的通用操作基线；保留该版本有助于比较002在数据、结构和长时任务上的改动。…"
@@ -44,6 +46,12 @@ institutions:
 | 类别 | VLA/操作模型 |
 | 官方组织 | https://github.com/amap-cvlab、https://github.com/alibaba-damo-academy |
 
+## 原文边界核对
+
+官方指南将预训练模型、数据准备和 ActionVAE 阶段分开组织。
+
+数据与动作编码的兼容性需要按配置单独核对；没有实机复现。
+
 ## 工程实践
 
 1. 从官方 GitHub/Gitee 组织检索 `RynnVLA-001` 仓库并核对 README 许可与依赖。
@@ -53,7 +61,7 @@ institutions:
 ## 局限与风险
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+- 本轮按固定提交核对公开资料；不将文档示例视为独立复现。
 
 ## 源码运行时序图
 
@@ -96,6 +104,8 @@ sequenceDiagram
 - [机器人策略学习流程](../methods/robot-policy-learning.md)：对照策略输入、训练与评估。
 
 ## 参考来源
+
+- [固定一手资料核对](../../sources/repos/rank500-20261212-556.md)
 
 - [RynnVLA-001 源码归档](../../sources/repos/rynnvla-001.md)（<https://github.com/alibaba-damo-academy/RynnVLA-001>）
 

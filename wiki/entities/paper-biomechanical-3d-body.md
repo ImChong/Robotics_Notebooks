@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, perception, human-mesh-recovery, biomechanics, sam-3d-body, mujoco, jax, umich, clinical]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.29928"
 related:
   - ./sam-3d-body.md
@@ -13,7 +13,10 @@ related:
   - ./mujoco.md
   - ../methods/motion-retargeting-gmr.md
   - ../queries/robot-perception-stack-selection-loop.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-163.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-163.md
   - ../../sources/papers/biomechanical_3d_body_arxiv_2608_29928.md
 summary: "Biomechanical 3D Body（arXiv:2608.29928）：在 SAM-3D-Body 上增加生物力学预测头，单张 RGB 回归生物力学模型关节角与尺度；用 mesh 预测经 MuJoCo+JAX/Equinox 的 LM 逆运动学生成 in-loop 监督，在公开 SAM-3D-Body 数据上蒸馏；验证 MoVi、BioCV 与临床 cohort。"
 ---
@@ -128,6 +131,12 @@ flowchart LR
 - **选型口径：** 在线机器人管线（吞吐敏感）优先本文这一档；离线临床分析（精度敏感）仍应把轨迹级优化列为基线。
 - **读法：** 以上为 **路线级** 对照；与各 baseline 的逐项定量比较以 **原文 PDF** 为准（[参考来源](#参考来源)）。
 
+### 原文核对：证据与适用边界
+
+Table 1 对 BML-MoVi 与 BioCV 的基于标记参考评估，Table 2 另以多相机无标记参考汇总临床队列。
+
+运动参数精度不是实测接触力或人体动力学辨识；两个表的参考协议不可直接合并。
+
 ## 关联页面
 
 - [SAM 3D Body](./sam-3d-body.md)
@@ -150,6 +159,8 @@ flowchart LR
 6. **SAM-3D-Body 数据集已公开** —— 复现训练面的数据侧可行。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-163.md)
 
 - [Biomechanical 3D Body arXiv 2608.29928 归档](../../sources/papers/biomechanical_3d_body_arxiv_2608_29928.md)
 

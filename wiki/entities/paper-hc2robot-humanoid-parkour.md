@@ -15,6 +15,8 @@ sources:
   - ../../sources/papers/hc2robot-humanoid-parkour_arxiv_2610_36825.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md
 summary: "HC2Robot：基于超连接 Transformer 与预测前瞻的人形多地形跑酷（arXiv:2610.36825）：前瞻模块从可部署观测预测下一次落脚的时间、位置和支撑质量，将特权监督转化为部署 latent；超连接 Transformer 使用多流路由增强时间推理，在楼梯、沟隙、高台和斜坡上平均成功率达到 97."
+original:
+  - ../../sources/papers/last500-20261212-rank-336.md
 ---
 
 # HC2Robot：基于超连接 Transformer 与预测前瞻的人形多地形跑酷
@@ -31,6 +33,14 @@ summary: "HC2Robot：基于超连接 Transformer 与预测前瞻的人形多地�
 |------|----------|----------|
 | RL | Reinforcement Learning | 强化学习 |
 | WBC | Whole-Body Control | 全身控制 |
+
+## 工程实践
+
+跨地形结果取决于地形类别、观察与机体；真实地面安全需另外验证。
+
+## 局限与风险
+
+跨地形结果取决于地形类别、观察与机体；真实地面安全需另外验证。
 
 ## 为什么重要
 
@@ -123,3 +133,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.36825)
+
+
+## 一手证据核对：表 II、IV–VI 与地形评测
+
+定长视域和预测视域分别在表 IV 对比，多地形中 97.60% 是指定仿真遍历平均，不是真机成功率。
+
+跨地形结果取决于地形类别、观察与机体；真实地面安全需另外验证。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-336.md)。

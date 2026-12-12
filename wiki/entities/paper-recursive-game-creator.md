@@ -6,14 +6,16 @@ code: https://github.com/IMBALDY/RecursiveGameCreator
 arxiv: "2610.08621"
 tags: [hku, shenzhen-loop-area, coding-agents, agent-evaluation, game-development, software-engineering]
 status: complete
-updated: 2026-10-19
+updated: 2026-12-12
 summary: "Recursive Game Creator 把游戏开发组织为 Designer、Builder、coding-native Player、Reviewer 四角色闭环，以可复用策略轨迹、视觉证据和用户偏好迭代体验；MIT 代码公开，评测对象是游戏而非机器人。"
 related:
   - ../concepts/agentic-coding-software-fundamentals.md
   - ./threejs-game-skills.md
   - ./aether-rsiagent.md
   - ./open-source-games.md
+original: ../../sources/papers/last500-20261212-521.md
 sources:
+  - ../../sources/papers/last500-20261212-521.md
   - ../../sources/papers/recursive_game_creator.md
   - ../../sources/sites/recursive-game-creator.md
   - ../../sources/repos/recursive-game-creator.md
@@ -105,6 +107,12 @@ sequenceDiagram
 
 RGC 把代码生成后的游戏体验纳入闭环；它不是通用 coding agent 基准，也未展示物理机器人操作。GameCraft-Bench 分数应按论文所用任务、模型和评分设置解读。
 
+## 原文边界核对
+
+论文把代码原生玩家、可编程运行时检查与体验评审分开；体验评审同时查看通过率和停留时间。
+
+运行时检查通过不表示可玩性，过高通过率也不等于合适的游戏难度。
+
 ## 工程实践与开放状态
 
 官方 [GitHub 仓库](https://github.com/IMBALDY/RecursiveGameCreator) 已公开，许可证为 MIT。README 给出 setup、HTML/Godot quick start、run resume 和导出入口；依赖 Docker、Node.js 22/npm、Python 3.12，真实生成需要模型认证。项目页另提供可试玩样例。此次仅核对公开源码和运行文档，未安装或复现完整流程。
@@ -139,6 +147,8 @@ RGC 把代码生成后的游戏体验纳入闭环；它不是通用 coding agent
 - [Agent Planning and Feedback Loops · 智能体规划与反馈执行](../methods/agent-planning-feedback.md)：将软件开发拆分为 Designer、Builder、Player 与 Reviewer 四角色协作，依据试玩反馈闭环持续优化目标产物。
 
 ## 参考来源
+
+- [固定一手资料核对](../../sources/papers/last500-20261212-521.md)
 
 - [论文归档](../../sources/papers/recursive_game_creator.md)
 - [项目页归档](../../sources/sites/recursive-game-creator.md)

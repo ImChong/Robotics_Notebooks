@@ -19,6 +19,8 @@ sources:
   - ../../sources/sites/expressive-swarm-perceptual-gaps.md
   - ../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
 summary: "Expressive Swarm Perceptual Gaps（arXiv:2611.05244）：同一套分散控制程序被搬上桌面小车、无人机和人形尺度的移动平台。"
+original:
+  - ../../sources/papers/last500-20261212-rank-273.md
 ---
 
 # Expressive Swarm Perceptual Gaps（arXiv:2611.05244）
@@ -34,6 +36,14 @@ summary: "Expressive Swarm Perceptual Gaps（arXiv:2611.05244）：同一套分�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | Expressive Swarm Perceptual Gaps | Reality and Perceptual Gaps in Expressive Swarm Robotics | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+模拟群体指标接近并不保证观察者能同样理解其意图；还应记录场地、可视化条件和样本。
+
+## 局限与风险
+
+模拟群体指标接近并不保证观察者能同样理解其意图；还应记录场地、可视化条件和样本。
 
 ## 为什么重要
 
@@ -98,3 +108,12 @@ flowchart LR
 - [arXiv PDF](https://arxiv.org/pdf/2611.05244)
 - [项目页](https://initrobots.ca/dessaim/)
 - [https://git.initrobots.ca/aimran/buzz_unified](https://git.initrobots.ca/aimran/buzz_unified)
+
+
+## 一手证据核对：表 1–3 与现实差距分析
+
+群体动作通过回转半径、极化和环游等指标表征，定位的不确定性在表 2 单独报告。
+
+模拟群体指标接近并不保证观察者能同样理解其意图；还应记录场地、可视化条件和样本。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-273.md)。

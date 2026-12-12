@@ -19,6 +19,8 @@ sources:
   - ../../sources/sites/gems.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 summary: "GEMS（arXiv:2610.33158）：以持续更新的高斯地图只记录变化区域，再按需渲染视角，支持跨时间问答与物体定位。"
+original:
+  - ../../sources/papers/last500-20261212-rank-312.md
 ---
 
 # GEMS（arXiv:2610.33158）
@@ -34,6 +36,14 @@ summary: "GEMS（arXiv:2610.33158）：以持续更新的高斯地图只记录�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | GEMS | Gaussian Episodic Memory for Long-Term Spatiotemporal Reasoning | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+场景重建是否正确与长时问答是否答对是两个指标；复访时间点及对象变化需固定。
+
+## 局限与风险
+
+场景重建是否正确与长时问答是否答对是两个指标；复访时间点及对象变化需固定。
 
 ## 为什么重要
 
@@ -112,3 +122,12 @@ flowchart TB
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.33158)
 - [项目页](https://abwerby.github.io/GEMS/)
+
+
+## 一手证据核对：表 II 与场景重访实验
+
+论文用增量重建形成高斯事件记忆，复访的时空推理与直接检索基线按多个评价项对照。
+
+场景重建是否正确与长时问答是否答对是两个指标；复访时间点及对象变化需固定。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-312.md)。

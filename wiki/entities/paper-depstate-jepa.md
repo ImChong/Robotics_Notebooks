@@ -6,7 +6,7 @@ tags:
   - world-model
   - representation
 status: complete
-updated: 2026-10-29
+updated: 2026-12-12
 arxiv: "2610.29246"
 project: https://shawnleung-sii.github.io/depstate-jepa/
 code: https://github.com/ShawnLeung-SII/depstate-jepa
@@ -15,7 +15,10 @@ related:
   - ../methods/generative-world-models.md
   - ../methods/vla.md
   - ../overview/embodied-station-2026-10-29-58-papers-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-220.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-220.md
   - ../../sources/papers/depstate_jepa_arxiv_2610_29246.md
   - ../../sources/repos/depstate_jepa.md
   - ../../sources/sites/depstate-jepa.md
@@ -109,6 +112,20 @@ sequenceDiagram
 2. 核心机制：DepState-JEPA把视觉、深度和动作条件预测连接到共同潜在状态，并加入运动学一致性监督；表征及操作实验支持几何作用，应分别看预测质量与控制收益。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+选择评测前确定是测试表征、时序动态还是动作闭环，并让对应的视觉输入协议可复核。
+
+## 局限与风险
+
+预测潜变量与机器人任务成功不同；结果只覆盖论文所列的模型、任务和条件。
+
+### 原文核对：证据与适用边界
+
+Tables 1–3 依次区分冻结空间迁移/深度补全、同一特征空间的多步预测、策略学习/仿真到真机控制。
+
+预测潜变量与机器人任务成功不同；结果只覆盖论文所列的模型、任务和条件。
+
 ## 关联页面
 
 - [world-action-models](../concepts/world-action-models.md)
@@ -117,6 +134,8 @@ sequenceDiagram
 - [embodied-station-2026-10-29-58-papers-technology-map](../overview/embodied-station-2026-10-29-58-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-220.md)
 
 - [depstate_jepa_arxiv_2610_29246.md](../../sources/papers/depstate_jepa_arxiv_2610_29246.md)
 - [wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md](../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md)

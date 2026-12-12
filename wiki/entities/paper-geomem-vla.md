@@ -21,6 +21,8 @@ sources:
   - ../../sources/sites/geomem-vla.md
   - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
 summary: "GeoMem-VLA（arXiv:2610.29866）：GeoMem-VLA以几何教师监督专用词元，并随时间检索与整合关键观察；经过各基准下游适配后在仿真和真机验证，推理阶段无需调用三维教师或重建完整场景。"
+original:
+  - ../../sources/papers/last500-20261212-rank-315.md
 ---
 
 # GeoMem-VLA（arXiv:2610.29866）
@@ -38,6 +40,14 @@ summary: "GeoMem-VLA（arXiv:2610.29866）：GeoMem-VLA以几何教师监督专�
 | GeoMem-VLA | GeoMem-VLA: Internalizing 3D Scene Understanding into Temporal Memory for Vision-Language-Action Models | 本文方法 / 基准的简称 |
 | VLA | Vision-Language-Action | 视觉–语言–动作策略 |
 | 3D | 3D | 三维 |
+
+## 工程实践
+
+相邻节点空间重建质量与实机完成率不等价；固定传感回放、序列和回合数进行比较。
+
+## 局限与风险
+
+相邻节点空间重建质量与实机完成率不等价；固定传感回放、序列和回合数进行比较。
 
 ## 为什么重要
 
@@ -110,3 +120,12 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2610.29866)
 - [项目页](https://geomem-vla.github.io/)
 - [https://github.com/GeoMem-VLA/GeoMem-VLA](https://github.com/GeoMem-VLA/GeoMem-VLA)
+
+
+## 一手证据核对：表 1–4 与短/长记忆消融
+
+LIBERO 表 1 的平均 98.9% 与 RoboTwin 2.0 的 Clean/Randomized 分列；几何和记忆组件也在相同预算中分别消融。
+
+相邻节点空间重建质量与实机完成率不等价；固定传感回放、序列和回合数进行比较。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-315.md)。

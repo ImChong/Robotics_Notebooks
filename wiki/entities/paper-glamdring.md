@@ -16,6 +16,8 @@ sources:
   - ../../sources/papers/glamdring_arxiv_2609_19452.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md
 summary: "GLAMDRING（arXiv:2609.19452）：同时选连杆尺寸、关节执行器与 Hopf CPG 策略；跨形态 RL 推断执行器工作包络。"
+original:
+  - ../../sources/papers/last500-20261212-rank-318.md
 ---
 
 # GLAMDRING（arXiv:2609.19452）
@@ -33,6 +35,14 @@ summary: "GLAMDRING（arXiv:2609.19452）：同时选连杆尺寸、关节执行
 | CPG | Central Pattern Generator | 中枢模式发生器 |
 | RL | Reinforcement Learning | 强化学习 |
 | Co-design | Co-design | 形态–控制联合设计 |
+
+## 工程实践
+
+比较时必须同时记录负载、扭矩、速度及形态范围，不用跑得快直接替代执行可行性。
+
+## 局限与风险
+
+比较时必须同时记录负载、扭矩、速度及形态范围，不用跑得快直接替代执行可行性。
 
 ## 为什么重要
 
@@ -112,3 +122,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2609.19452)
+
+
+## 一手证据核对：表 II–IV、形态共设计与限制
+
+研究同时优化 CPG 步态与机体形态，速度带达标的方案仍可能超出执行器可行性，文中单列此边界。
+
+比较时必须同时记录负载、扭矩、速度及形态范围，不用跑得快直接替代执行可行性。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-318.md)。

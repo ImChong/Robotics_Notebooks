@@ -2,20 +2,26 @@
 type: entity
 tags: [paper, robotics, robot-learning]
 status: complete
-updated: 2026-10-07
+updated: 2026-12-12
 project_id: kintsugi-vla
 arxiv: "2609.31048"
 related:
   - ../overview/humanoid-motion-intelligence-day5-world-models-decision.md
   - ../methods/generative-world-models.md
 sources:
+  - ../../sources/papers/health-next500-371-kintsugi-vla.md
   - ../../sources/blogs/humanoid_motion_intelligence_day5_world_models_decision_2026_10_06.md
 summary: "Kintsugi-VLA从仿真失败轨迹中筛选适合学习恢复行为的起始状态。"
+original: ../../sources/papers/health-next500-371-kintsugi-vla.md
 ---
 
 # Kintsugi-VLA: Turning Failed Robot Rollouts into Recovery Data through Interventional Recoverability
 
 Kintsugi-VLA从仿真失败轨迹中筛选适合学习恢复行为的起始状态。
+
+## 一句话定义
+
+Kintsugi-VLA 按仿真干预下的专家可恢复性挑选失败状态。§V Protocol B 中，扰动成功率从 V2 59.5% 到 V3 63.4%，干净场景 V3 74.7% 而名义 V0 为 76.8%。
 
 ## 英文缩写速查
 
@@ -78,6 +84,12 @@ flowchart TD
 
 这是恢复数据选择方法，不是部署时在线故障控制器；应单独报告干净任务与受扰任务。 当前导读以用户提供的文章和预印本题录为索引；详细配置与结果应核对论文全文。
 
+## 一手资料复核
+
+Kintsugi-VLA 按仿真干预下的专家可恢复性挑选失败状态。§V Protocol B 中，扰动成功率从 V2 59.5% 到 V3 63.4%，干净场景 V3 74.7% 而名义 V0 为 76.8%。
+
+§VI：只有一项仿真 Franka 任务；VLA 聚合比较没有足够的跨训练种子离散数据来确立显著性。
+
 ## 关联页面
 
 - [视觉–语言–动作模型](../methods/vla.md) — 延伸阅读，了解视觉与语言条件化动作。
@@ -85,6 +97,8 @@ flowchart TD
 - [生成式世界模型](../methods/generative-world-models.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-371-kintsugi-vla.md)
 
 - [Day 5 原文归档](../../sources/blogs/humanoid_motion_intelligence_day5_world_models_decision_2026_10_06.md)
 - [arXiv:2609.31048](https://arxiv.org/abs/2609.31048)

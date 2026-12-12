@@ -8,7 +8,7 @@ tags:
   - world-generation
   - navigable
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 arxiv: "2610.14685"
 project: https://hanxinzhu-lab.github.io/demiurge_project_page/
 code: https://github.com/HanxinZhu-lab/Demiurge
@@ -16,7 +16,10 @@ related:
   - ../methods/generative-world-models.md
   - ../concepts/video-as-simulation.md
   - ../overview/embodied-station-2026-10-14-41-papers-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-218.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-218.md
   - ../../sources/papers/demiurge_navigable_4d_worlds_arxiv_2610_14685.md
   - ../../sources/repos/demiurge_navigable_4d_worlds.md
   - ../../sources/sites/demiurge-navigable-4d-worlds.md
@@ -93,6 +96,20 @@ sequenceDiagram
 2. 核心机制：尚不等同机器人闭环控制。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+同时记录相机路径、新视角帧、几何重建条件；实际可导航核验还需物理交互。
+
+## 局限与风险
+
+视觉上可从新视角渲染不代表碰撞、物理一致性或真机通行已验证。
+
+### 原文核对：证据与适用边界
+
+Table 1 比新视角视频生成，Table 2 比从视频重建的 3D Gaussian Splatting，二者评价对象不同。
+
+视觉上可从新视角渲染不代表碰撞、物理一致性或真机通行已验证。
+
 ## 关联页面
 
 - [机器人自主探索](../tasks/autonomous-exploration.md) — 跨轨迹 4D 缓存若用于探索，还需补度量、碰撞与在线状态验证，不能把视觉可导航直接当机器人安全路径。
@@ -102,6 +119,8 @@ sequenceDiagram
 - [embodied-station-2026-10-14-41-papers-technology-map](../overview/embodied-station-2026-10-14-41-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-218.md)
 
 - [demiurge_navigable_4d_worlds_arxiv_2610_14685.md](../../sources/papers/demiurge_navigable_4d_worlds_arxiv_2610_14685.md)
 - [wechat_embodied_station_41_papers_streamingwam_2026-10-14.md](../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md)

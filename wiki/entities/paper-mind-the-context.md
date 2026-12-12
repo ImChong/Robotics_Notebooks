@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, social-robot, continual-learning, hri, cambridge]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.13448"
 code: https://github.com/Cambridge-AFAR/Mind-the-Context
 related:
@@ -11,10 +11,12 @@ related:
   - ./paper-nav-ps-balance.md
   - ../overview/contact-predict-adapt-10-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-407-mind-the-context.md
   - ../../sources/papers/mind_the_context_arxiv_2608_13448.md
   - ../../sources/repos/mind-the-context.md
   - ../../sources/blogs/wechat_embodied_station_contact_predict_adapt_10_papers_2026-08-18.md
 summary: "Mind the Context / EDD（剑桥 AFAR，IROS 2026）：社交适当动作的 domain-incremental 持续学习，环境/社会双分支 + replay。Notebook 已开源，数据集需自备。"
+original: ../../sources/papers/health-next500-407-mind-the-context.md
 ---
 
 # Mind the Context：同样的房间布局，社交规则可以完全不同
@@ -120,6 +122,12 @@ sequenceDiagram
 - 图像基准不是真机闭环控制。
 - 标注适当性带文化与标注者偏差。
 
+## 一手资料复核
+
+表 III 做环境/社会线索分解；表 V 是领域分层五折留出上的适切性回归，不是实机任务完成率。
+
+适切性分数受标注人、环境和呈现顺序限制，不能外推为任意文化、地点或人群的规范。
+
 ## 关联页面
 
 - [HUI360](./paper-hui360.md)
@@ -130,6 +138,8 @@ sequenceDiagram
 - [AI Model and Agent Benchmark Evaluation · AI 模型与智能体基准评测](../methods/ai-benchmark-evaluation.md)：该工作在 MANNERSDB+ 与 OFFICE 等多场景数据集上采用域增量持续学习协议评测抗遗忘性能。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-407-mind-the-context.md)
 
 - [论文摘录](../../sources/papers/mind_the_context_arxiv_2608_13448.md)
 - [官方仓归档](../../sources/repos/mind-the-context.md)

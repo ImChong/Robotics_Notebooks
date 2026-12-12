@@ -1,13 +1,16 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original:
+  - ../../sources/repos/rank500-20261212-587.md
 sources:
+  - ../../sources/repos/rank500-20261212-587.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/xense-openpi.md
 summary: "千觉机器人 开源项目 xense-openpi（工程与工具）：触觉数据接入 OpenPI（pi0）训练与推理链路…"
@@ -38,6 +41,8 @@ institutions:
 
 ## 核心原理
 
+README 把本分叉的适配范围明确写为 BiARX5、BiFlexiv 和 XTac-UMI 双臂平台，并区分专用策略与各平台预处理；旧 ALOHA、LIBERO 依赖不是本分叉重点。
+
 | 字段 | 内容 |
 |------|------|
 | 机构 | 千觉机器人 |
@@ -51,6 +56,8 @@ institutions:
 3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
 
 ## 局限与风险
+
+上游 OpenPI 的结果不直接继承到这里；数据模式、设备校准与模型产物需逐例匹配。
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
 - **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
@@ -112,6 +119,8 @@ sequenceDiagram
 - [π₀ 策略](../methods/pi0-policy.md)：对照相关方法与适用场景。
 
 ## 参考来源
+
+- [固定版本原文核对](../../sources/repos/rank500-20261212-587.md)
 
 - [xense-openpi 源码归档](../../sources/repos/xense-openpi.md)（<https://github.com/XenseRobotics-AI/xense-openpi>）
 

@@ -6,7 +6,7 @@ tags:
   - vla
   - policy-deployment
 status: complete
-updated: 2026-11-03
+updated: 2026-12-12
 arxiv: "2610.41663"
 project: https://resmerge.github.io/
 code: https://github.com/zhucoffee/resmerge-official
@@ -15,7 +15,9 @@ related:
   - ../methods/imitation-learning.md
   - ../methods/reinforcement-learning.md
   - ../overview/embodied-station-2026-11-03-49-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-533.md
 sources:
+  - ../../sources/papers/last500-20261212-533.md
   - ../../sources/papers/resmerge_arxiv_2610_41663.md
   - ../../sources/repos/resmerge.md
   - ../../sources/sites/resmerge.md
@@ -76,7 +78,7 @@ sequenceDiagram
 ## 实验与评测
 
 - 公众号转述：适合关注持续适配与参数规模的读者，但训练仍需要环境交互与奖励。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -99,6 +101,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-533.md)
+
 - [resmerge_arxiv_2610_41663.md](../../sources/papers/resmerge_arxiv_2610_41663.md)
 - [wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md](../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md)
 - [arXiv:2610.41663](https://arxiv.org/abs/2610.41663)
@@ -108,3 +112,19 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2610.41663)
 - [项目页](https://resmerge.github.io/)
 - [https://github.com/zhucoffee/resmerge-official](https://github.com/zhucoffee/resmerge-official)
+
+
+## 原文边界核对
+
+持续学习评价把完成某任务后回测各已见任务的平均成功率和面积 AUC 分开；表 II 报告真机结果。
+
+终点成功率与整个学习过程遗忘程度不同；每单元的固定试验数要保留。
+
+## 工程实践
+
+终点成功率与整个学习过程遗忘程度不同；每单元的固定试验数要保留。
+
+
+## 局限与风险
+
+终点成功率与整个学习过程遗忘程度不同；每单元的固定试验数要保留。

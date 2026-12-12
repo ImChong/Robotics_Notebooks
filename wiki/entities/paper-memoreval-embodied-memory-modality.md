@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, embodied-agent, memory, benchmark, scene-graph, llm-agent, mobile-manipulation, dexmate, cmu, purdue]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2610.12561"
 project_id: memoreval
 project: https://MeMoREval.github.io/
@@ -14,10 +14,12 @@ related:
   - ./genesis-sim.md
   - ../methods/vla.md
 sources:
+  - ../../sources/papers/health-next500-400-memoreval-embodied-memory-modality.md
   - ../../sources/blogs/wechat_embodied_station_34_papers_spatial_grounding_2026-10-12.md
   - ../../sources/papers/memoreval_arxiv_2610_12561.md
   - ../../sources/sites/memoreval.md
 summary: "MeMoREval（arXiv:2610.12561，Dexmate/CMU/Purdue）：在 Genesis 的四个室内场景 53 任务上隔离比较文字、描述、原始帧、帧+场景图四类记忆模态；Gemini 3.7 Flash 上帧+场景图任务成功 75%、文字仅 39%，存帧写入成本不高于存描述；代码仓库截至 2026-10-12 为空。"
+original: ../../sources/papers/health-next500-400-memoreval-embodied-memory-modality.md
 ---
 
 # MeMoREval：具身智能体该记文字、图像还是场景图？
@@ -143,6 +145,12 @@ flowchart LR
 | [VLA](../methods/vla.md) | VLA 把记忆压在模型权重/短上下文；本文是外挂记忆、开环技能计划的分层智能体 |
 | [世界-动作模型](../concepts/world-action-models.md) | 世界模型预测未来；MeMoREval 是回溯性事实记忆，不预测 |
 
+## 一手资料复核
+
+表 3 对 53 个任务、五种记忆后端、三个种子按每条件 795 次聚合；问答和动作分别统计。
+
+成本依赖文中模型及单价，不代表未来 API 开支；该协议下的回忆不等于长期真机操作。
+
 ## 关联页面
 
 - [34 篇空间落地技术图谱（汇总页）](../overview/embodied-station-34-papers-spatial-grounding-technology-map.md)
@@ -153,6 +161,8 @@ flowchart LR
 - [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 本页介于①认知层与③任务成功率层：隔离比较 LLM 智能体的记忆模态，以仿真任务成功率而非 QA 分衡量
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-400-memoreval-embodied-memory-modality.md)
 
 - [具身智能小站 34 篇盘点（2026-10-12）](../../sources/blogs/wechat_embodied_station_34_papers_spatial_grounding_2026-10-12.md)
 - [memoreval_arxiv_2610_12561.md](../../sources/papers/memoreval_arxiv_2610_12561.md) — 论文摘录与开源核查

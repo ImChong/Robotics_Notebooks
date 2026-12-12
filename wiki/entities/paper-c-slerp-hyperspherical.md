@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, reinforcement-learning, goal-conditioned, contrastive-learning, planning, exploration, manipulation, locomotion, jaxgcrl, builderbench]
 status: complete
-updated: 2026-10-15
+updated: 2026-12-12
 project_id: c-slerp-hyperspherical
 arxiv: "2610.20409"
 code: https://github.com/jonghaepark/c-slerp
@@ -13,13 +13,18 @@ related:
   - ../methods/hierarchical-reinforcement-learning.md
   - ../overview/bfm-category-02-goal-conditioned-learning.md
   - ../methods/imitation-learning.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-171.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-171.md
   - ../../sources/papers/c_slerp_arxiv_2610_20409.md
   - ../../sources/raw/wechat_embodied_station_robot_31_papers_2026-10-15.md
 summary: "C-Slerp（arXiv:2610.20409）：超球面对比表示上用闭式 slerp 生成路标、按任务难度自适应路标数的自监督目标条件 RL；在 BuilderBench 与 JaxGCRL 上对 CRL 等基线；官方仓库已开源（MIT，含训练脚本）。"
 ---
 
 # C-Slerp：超球面对比表示上的规划与探索
+
+## 一句话定义
 
 **C-Slerp 是一种自监督目标条件强化学习方法：把对比表示当作可复用的构件，在超球面上用球面线性插值闭式生成通向目标的中间路标，无需额外的高层策略或图搜索。**
 
@@ -135,6 +140,12 @@ sequenceDiagram
 - 对于较短、较简单的任务，方法优势不明显，不应期望全面超越。
 - 论文中的表示几何假设（超球面、正交旋转）可能限制其对更复杂动力学的适用性（推测）。
 
+### 原文核对：证据与适用边界
+
+§4.3 给出路点推断闭式构造；§4.4 针对每组起终状态讨论需求路点数量，而 Table 1 只记录训练超参。
+
+表征空间插值不保证物理可行，实验不能代替对真实障碍与动态约束的安全验证。
+
 ## 关联页面
 
 - [强化学习](../methods/reinforcement-learning.md)
@@ -143,6 +154,8 @@ sequenceDiagram
 - [目标条件学习类别（BFM）](../overview/bfm-category-02-goal-conditioned-learning.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-171.md)
 
 - [C-Slerp 来源归档](../../sources/papers/c_slerp_arxiv_2610_20409.md)
 - [公众号综述摘录（31 篇论文）](../../sources/raw/wechat_embodied_station_robot_31_papers_2026-10-15.md)

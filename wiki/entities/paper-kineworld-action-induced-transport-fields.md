@@ -8,7 +8,7 @@ tags:
   - loss-weighting
   - bimanual
 status: complete
-updated: 2026-10-14
+updated: 2026-12-12
 arxiv: "2610.06349"
 project: https://modaxiansheng.github.io/KineWorld/
 code: https://github.com/modaxiansheng/KineWorld
@@ -18,11 +18,13 @@ related:
   - ../tasks/bimanual-manipulation.md
   - ../overview/embodied-station-2026-10-13-34-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-370-kineworld-action-induced-transport-fields.md
   - ../../sources/papers/kineworld_action_induced_transport_fields_arxiv_2610_06349.md
   - ../../sources/repos/kineworld_action_induced_transport_fields.md
   - ../../sources/sites/kineworld-action-induced-transport-fields.md
   - ../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md
 summary: "KineWorld（arXiv:2610.06349）：把机器人运动学映射为相机对齐的输运场，对未来视频监督加权，让损失关注动作引起的局部变化。"
+original: ../../sources/papers/health-next500-370-kineworld-action-induced-transport-fields.md
 ---
 
 # KineWorld（arXiv:2610.06349）
@@ -94,6 +96,20 @@ sequenceDiagram
 2. 核心机制：双臂仿真数据评测。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+工程对比应先用本地同协议诊断（正文表 2），把动作一致性、图像质量、控制成功分开。
+
+## 局限与风险
+
+附录 A.10 要求已校准机械臂和相机模型；这些指标不是实机闭环任务成功率。
+
+## 一手资料复核
+
+表 1 的单视角 EWMScore-P 为 68.95；表 3 多视图 TWB 总分 54.82。作者明确两张表都不是共享 RoboTwin 2.0 同协议评测。
+
+附录 A.10 要求已校准机械臂和相机模型；这些指标不是实机闭环任务成功率。
+
 ## 关联页面
 
 - [generative-world-models](../methods/generative-world-models.md)
@@ -102,6 +118,8 @@ sequenceDiagram
 - [embodied-station-2026-10-13-34-papers-technology-map](../overview/embodied-station-2026-10-13-34-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-370-kineworld-action-induced-transport-fields.md)
 
 - [kineworld_action_induced_transport_fields_arxiv_2610_06349.md](../../sources/papers/kineworld_action_induced_transport_fields_arxiv_2610_06349.md)
 - [wechat_embodied_station_34_papers_mulligan_2026-10-13.md](../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md)

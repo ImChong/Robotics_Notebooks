@@ -8,14 +8,16 @@ tags:
   - help-seeking
   - libero
 status: complete
-updated: 2026-10-14
+updated: 2026-12-12
 arxiv: "2610.14117"
 project: https://kykgeek.github.io/Pi05_CALL_Astra/
 related:
   - ../methods/vla.md
   - ../methods/pi0-policy.md
   - ../overview/embodied-station-2026-10-14-41-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-486.md
 sources:
+  - ../../sources/papers/last500-20261212-486.md
   - ../../sources/papers/pi05_learn_to_call_astra_arxiv_2610_14117.md
   - ../../sources/sites/pi05-learn-to-call-astra.md
   - ../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md
@@ -83,7 +85,7 @@ flowchart TD
 ## 实验与评测
 
 - 以原文为准。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -105,6 +107,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-486.md)
+
 - [pi05_learn_to_call_astra_arxiv_2610_14117.md](../../sources/papers/pi05_learn_to_call_astra_arxiv_2610_14117.md)
 - [wechat_embodied_station_41_papers_streamingwam_2026-10-14.md](../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md)
 - [arXiv:2610.14117](https://arxiv.org/abs/2610.14117)
@@ -114,3 +118,19 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.14117)
 - [项目页](https://kykgeek.github.io/Pi05_CALL_Astra/)
+
+
+## 原文边界核对
+
+表 3 的四套 LIBERO 各 50 回合；纯 π0.5 为 191/200，带 Astra 帮助为 195/200；表 4 的移交为 61 回合，有实际 Astra 动作为 13 回合。
+
+调用回合与实际控制不是同一口径；结果基于冻结策略的仿真，没有真机安全结论。
+
+## 工程实践
+
+调用回合与实际控制不是同一口径；结果基于冻结策略的仿真，没有真机安全结论。
+
+
+## 局限与风险
+
+调用回合与实际控制不是同一口径；结果基于冻结策略的仿真，没有真机安全结论。

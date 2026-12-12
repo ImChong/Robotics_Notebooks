@@ -1,13 +1,16 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original:
+  - ../../sources/repos/rank500-20261212-576.md
 sources:
+  - ../../sources/repos/rank500-20261212-576.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/wheel-legged.md
 summary: "达妙科技 开源项目 wheel-legged（工程与工具）：提供达妙轮足机器人控制与开发资料，用于平衡、移动和执行器系统联调。…"
@@ -38,6 +41,8 @@ institutions:
 
 ## 核心原理
 
+固定版 FreeRTOS 入口给姿态估计、左右底盘、观测和手柄输入创建独立线程；它不是单一 while 循环式应用。
+
 | 字段 | 内容 |
 |------|------|
 | 机构 | 达妙科技 |
@@ -51,6 +56,8 @@ institutions:
 3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
 
 ## 局限与风险
+
+顶层 README 只是发行入口；本次核对驱动入口静态分工，不将线程优先级当作控制时延、硬件稳定性或接触安全证明。
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
 - **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
@@ -114,6 +121,8 @@ sequenceDiagram
 - [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md)
 
 ## 参考来源
+
+- [固定版本原文核对](../../sources/repos/rank500-20261212-576.md)
 
 - [wheel-legged 源码归档](../../sources/repos/wheel-legged.md)（<https://github.com/dmBots/wheel-legged>）
 

@@ -5,7 +5,7 @@ tags:
   - deformable-manipulation
   - manipulation
 status: complete
-updated: 2026-11-02
+updated: 2026-12-12
 arxiv: "2610.35103"
 project_id: language-of-deformation-semantic-failure-analysis
 related:
@@ -13,9 +13,11 @@ related:
   - ../tasks/manipulation.md
   - ../methods/vla.md
 sources:
+  - ../../sources/papers/health-next500-380-language-of-deformation-semantic-failure-analysis.md
   - ../../sources/papers/language-of-deformation-semantic-failure-analysis_arxiv_2610_35103.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
 summary: "形变语义失败分析：形变的语言：可变形物体灵巧操作中的语义失败分析（arXiv:2610.35103）：提出针对可变形物体的语义失败分析框架，将不同物理失败现象组织为可识别的事件类型，并通过触觉实验研究其可检测性。"
+original: ../../sources/papers/health-next500-380-language-of-deformation-semantic-failure-analysis.md
 ---
 
 # 形变语义失败分析：形变的语言：可变形物体灵巧操作中的语义失败分析
@@ -94,6 +96,20 @@ flowchart TD
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 工程实践
+
+把触觉信号示例、人工语义标签、分类器/闭环控制器的真实验证分开。
+
+## 局限与风险
+
+论文为概念验证，观察到的可辨识信号不是跨材料失败分类精度或闭环挽救成功率。
+
+## 一手资料复核
+
+§4 记录三磁体嵌入式触觉指尖在气球、黏土和细丝事件中的不同信号；式 (4) 的约 0.74 N 是由磁场变化和已标定灵敏度换算。
+
+论文为概念验证，观察到的可辨识信号不是跨材料失败分类精度或闭环挽救成功率。
+
 ## 关联页面
 
 - [senlanke-weekly-2026-10-26-30-manipulation-technology-map](../overview/senlanke-weekly-2026-10-26-30-manipulation-technology-map.md)
@@ -101,6 +117,8 @@ flowchart TD
 - [vla](../methods/vla.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-380-language-of-deformation-semantic-failure-analysis.md)
 
 - [language-of-deformation-semantic-failure-analysis_arxiv_2610_35103.md](../../sources/papers/language-of-deformation-semantic-failure-analysis_arxiv_2610_35103.md)
 - [wechat_senlanke_weekly_manipulation_2026-10-26_30.md](../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md)

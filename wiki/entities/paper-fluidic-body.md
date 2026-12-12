@@ -18,6 +18,8 @@ sources:
   - ../../sources/repos/fluidic_body.md
   - ../../sources/blogs/wechat_embodied_station_20_papers_curobov2_fast_halo_humanwam_2026-11-06.md
 summary: "Fluidic Body（arXiv:2611.06068）：张手时，桌面小车群散开绕障。"
+original:
+  - ../../sources/papers/last500-20261212-rank-290.md
 ---
 
 # Fluidic Body（arXiv:2611.06068）
@@ -33,6 +35,14 @@ summary: "Fluidic Body（arXiv:2611.06068）：张手时，桌面小车群散开
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | Fluidic Body | Fluidic Body: Swarm Robots as a Fluid Extension of the Hand | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+屏幕/桌面交互条件下的主观具身体验不能解释为真实物理可靠控制。
+
+## 局限与风险
+
+屏幕/桌面交互条件下的主观具身体验不能解释为真实物理可靠控制。
 
 ## 为什么重要
 
@@ -103,3 +113,12 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2611.06068)
 - [https://github.com/omron-sinicx/maru](https://github.com/omron-sinicx/maru)
+
+
+## 一手证据核对：表 1–4 与用户实验
+
+作者用小机器人群的视觉交互呈现像流体的手部外延，任务完成与主观具身问卷在不同表。
+
+屏幕/桌面交互条件下的主观具身体验不能解释为真实物理可靠控制。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-290.md)。

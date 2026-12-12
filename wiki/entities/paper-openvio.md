@@ -6,7 +6,7 @@ tags:
   - planning
   - optimization
 status: complete
-updated: 2026-11-03
+updated: 2026-12-12
 arxiv: "2610.41671"
 code: https://github.com/93won/openvio
 related:
@@ -15,10 +15,12 @@ related:
   - ../concepts/sim2real.md
   - ../overview/embodied-station-2026-11-03-49-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-454-openvio.md
   - ../../sources/papers/openvio_arxiv_2610_41671.md
   - ../../sources/repos/openvio.md
   - ../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md
 summary: "OpenVIO（arXiv:2610.41671）：OpenVIO 支持针孔、鱼眼及拼接全景相机，并讨论系统各模块的设计取舍。"
+original: ../../sources/papers/health-next500-454-openvio.md
 ---
 
 # OpenVIO（arXiv:2610.41671）
@@ -88,6 +90,20 @@ sequenceDiagram
 2. 核心机制：OpenVIO 支持针孔、鱼眼及拼接全景相机，并讨论系统各模块的设计取舍。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+部署前检查图像/IMU 时钟和多镜头曝光同步；失败序列与完成子集误差分开。
+
+## 局限与风险
+
+共同完成子集会掩盖鲁棒性差异；实时外推到不匹配的镜头和姿态不成立。
+
+## 一手资料复核
+
+图 4/5 分开双镜头拼接误差与各自曝光时刻；图 6 的 ATE 只在同面板各系统都完成的序列上汇总。
+
+共同完成子集会掩盖鲁棒性差异；实时外推到不匹配的镜头和姿态不成立。
+
 ## 关联页面
 
 - [manipulation](../tasks/manipulation.md)
@@ -96,6 +112,8 @@ sequenceDiagram
 - [embodied-station-2026-11-03-49-papers-technology-map](../overview/embodied-station-2026-11-03-49-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-454-openvio.md)
 
 - [openvio_arxiv_2610_41671.md](../../sources/papers/openvio_arxiv_2610_41671.md)
 - [wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md](../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md)

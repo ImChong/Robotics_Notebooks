@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'multi-robot', 'communication', 'steganography']
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.08920"
 venue: "arXiv 2026"
 related:
@@ -13,9 +13,11 @@ related:
   - ../concepts/humanoid-multi-robot-coordination.md
   - ../concepts/robot-safety-state-machine.md
 sources:
+  - ../../sources/papers/health-next500-415-motion-based-messaging.md
   - ../../sources/papers/motion_based_messaging_arxiv_2609_08920.md
   - ../../sources/blogs/wechat_embodied_station_visual_focus_10_papers_2026-09-09.md
 summary: "Motion-based messaging（arXiv:2609.08920）：在预训练策略动作噪声中编码短消息，远程传感（视频/mocap）可解码；真机 50 Hz、四机联合恢复 8-bit 消息：v1 0.67 bits/s、v2 0.8 bits/s。"
+original: ../../sources/papers/health-next500-415-motion-based-messaging.md
 ---
 
 # Motion-based messaging
@@ -99,6 +101,20 @@ flowchart TD
 2. **次要代价：** 预印本/待开源项需独立复现验证。
 3. **部署读法：** 部分开源 — 先读 README 或项目页再接真机/智能体栈。
 
+## 工程实践
+
+比较身体动作的消息可辨性时同时报告信道数、噪声条件及误码，而非任务成绩。
+
+## 局限与风险
+
+§8 假设离散消息且在符号窗内不变，不能外推自然人机沟通或不停更新的指令语义。
+
+## 一手资料复核
+
+附录表 2 的单信道发现口径是 8 个目标每回合、50 次测试；表 3 单独测多信道同消息。
+
+§8 假设离散消息且在符号窗内不变，不能外推自然人机沟通或不停更新的指令语义。
+
 ## 关联页面
 
 - [视觉聚焦与数据效率 10 篇技术地图](../overview/visual-focus-data-efficiency-10-papers-technology-map.md)
@@ -109,6 +125,8 @@ flowchart TD
 - [机器人安全状态机](../concepts/robot-safety-state-machine.md) — 动作注噪的安全核查入口
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-415-motion-based-messaging.md)
 
 - [motion_based_messaging_arxiv_2609_08920.md](../../sources/papers/motion_based_messaging_arxiv_2609_08920.md)
 - [具身智能小站 10 篇盘点（2026-09-09）](../../sources/blogs/wechat_embodied_station_visual_focus_10_papers_2026-09-09.md)

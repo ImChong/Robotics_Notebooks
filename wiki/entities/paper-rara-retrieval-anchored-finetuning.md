@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, manipulation, vla, diffusion-policy, fine-tuning, representation-learning, retrieval, generalization, robotwin, robocasa, franka, uva-virginia]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2610.13578"
 project_id: rara-retrieval-anchored-alignment
 project: https://shua-kang.github.io/RARA_robot/
@@ -16,7 +16,9 @@ related:
   - ./paper-diffusion-policy.md
   - ./robotwin.md
   - ./robocasa.md
+original: ../../sources/papers/last500-20261212-514.md
 sources:
+  - ../../sources/papers/last500-20261212-514.md
   - ../../sources/blogs/wechat_embodied_station_34_papers_spatial_grounding_2026-10-12.md
   - ../../sources/papers/rara_arxiv_2610_13578.md
   - ../../sources/sites/rara-github-io.md
@@ -128,6 +130,12 @@ sequenceDiagram
     Ev-->>Dev: 成功率
 ```
 
+## 原文边界核对
+
+表 2 的 RoboTwin 四项 OOD 平均为 RARA 58.3±1.2%，直接微调为 47.3±2.4%。
+
+RoboTwin 的扩散策略不能和 RoboCasa 的 GR00T N1.7 结果混成统一基线。
+
 ## 工程实践
 
 - **开源核查（2026-10-12）：** 项目页实际链接了 GitHub，仓库存在（MIT，约 25 个文件，最新提交 2026-10-11），属**部分开源**：仅 RoboTwin 药瓶 + Diffusion Policy；GR00T / RoboCasa / 真机实现未见于 README。
@@ -171,6 +179,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-514.md)
+
 - [具身智能小站 34 篇盘点（2026-10-12）](../../sources/blogs/wechat_embodied_station_34_papers_spatial_grounding_2026-10-12.md)
 - [RARA 论文来源归档](../../sources/papers/rara_arxiv_2610_13578.md)
 - [RARA 项目页核查](../../sources/sites/rara-github-io.md)
@@ -181,3 +191,8 @@ sequenceDiagram
 - [RARA arXiv 原文](https://arxiv.org/abs/2610.13578)
 - [RARA 官方仓库](https://github.com/Shua-Kang/RARA)
 - [RoboTwin 2.0](https://github.com/RoboTwin-Platform/RoboTwin)
+
+
+## 核心原理
+
+表 2 的 RoboTwin 四项 OOD 平均为 RARA 58.3±1.2%，直接微调为 47.3±2.4%。

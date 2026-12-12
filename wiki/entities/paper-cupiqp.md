@@ -6,7 +6,7 @@ tags:
   - planning
   - optimization
 status: complete
-updated: 2026-11-03
+updated: 2026-12-12
 arxiv: "2610.41021"
 code: https://github.com/PREDICT-EPFL/cupiqp
 related:
@@ -14,7 +14,10 @@ related:
   - ../tasks/locomotion.md
   - ../concepts/sim2real.md
   - ../overview/embodied-station-2026-11-03-49-papers-technology-map.md
+original:
+  - ../../sources/papers/last500-inbound-health-20261212-210.md
 sources:
+  - ../../sources/papers/last500-inbound-health-20261212-210.md
   - ../../sources/papers/cupiqp_arxiv_2610_41021.md
   - ../../sources/repos/cupiqp.md
   - ../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md
@@ -88,6 +91,20 @@ sequenceDiagram
 2. 核心机制：CuPIQP 支持稠密、稀疏和多阶段问题，并对各问题独立更新和停止，服务机器人学习中的批量优化。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+对比求解器时固定 QP 维度、稀疏结构、容差、硬件和 batch，分别报告单步与批吞吐。
+
+## 局限与风险
+
+大批处理吞吐不是小批闭环延迟，也不保证优化器对任意问题可微或收敛。
+
+### 原文核对：证据与适用边界
+
+§IV 描述 GPU 批处理执行；Table I 按不同批量拆分每一 Adam 更新步的各组件耗时。
+
+大批处理吞吐不是小批闭环延迟，也不保证优化器对任意问题可微或收敛。
+
 ## 关联页面
 
 - [manipulation](../tasks/manipulation.md)
@@ -96,6 +113,8 @@ sequenceDiagram
 - [embodied-station-2026-11-03-49-papers-technology-map](../overview/embodied-station-2026-11-03-49-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/last500-inbound-health-20261212-210.md)
 
 - [cupiqp_arxiv_2610_41021.md](../../sources/papers/cupiqp_arxiv_2610_41021.md)
 - [wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md](../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md)

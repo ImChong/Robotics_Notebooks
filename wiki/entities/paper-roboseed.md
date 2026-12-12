@@ -6,7 +6,7 @@ tags:
   - data-collection
   - evaluation
 status: complete
-updated: 2026-10-30
+updated: 2026-12-12
 arxiv: "2610.40026"
 code: https://github.com/PrimitiveX/RoboSeed
 related:
@@ -15,7 +15,9 @@ related:
   - ../methods/imitation-learning.md
   - ../concepts/simulation-evaluation-infrastructure.md
   - ../overview/embodied-station-2026-10-30-28-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-545.md
 sources:
+  - ../../sources/papers/last500-20261212-545.md
   - ../../sources/papers/roboseed_arxiv_2610_40026.md
   - ../../sources/repos/roboseed.md
   - ../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md
@@ -76,7 +78,7 @@ sequenceDiagram
 ## 实验与评测
 
 - 公众号转述：对协议不同或测量缺失的模型保留空缺，不输出缺乏可比性的总排名，适合选型时参考。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -101,6 +103,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-545.md)
+
 - [roboseed_arxiv_2610_40026.md](../../sources/papers/roboseed_arxiv_2610_40026.md)
 - [wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md](../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md)
 - [arXiv:2610.40026](https://arxiv.org/abs/2610.40026)
@@ -109,3 +113,19 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.40026)
 - [https://github.com/PrimitiveX/RoboSeed](https://github.com/PrimitiveX/RoboSeed)
+
+
+## 原文边界核对
+
+表 1 将能力、部署、开销及证据属性分维度陈述，并在表 2 另列建议的发布包。
+
+一项任务得分和复现资料齐全是两项问题；作者明确把组合分数与其他回合成功率分开。
+
+## 工程实践
+
+一项任务得分和复现资料齐全是两项问题；作者明确把组合分数与其他回合成功率分开。
+
+
+## 局限与风险
+
+一项任务得分和复现资料齐全是两项问题；作者明确把组合分数与其他回合成功率分开。

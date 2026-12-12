@@ -8,16 +8,18 @@ tags:
   - community
   - freecad
 status: complete
-updated: 2026-11-02
+updated: 2026-12-12
 code: https://github.com/assadollahi/kayra
 related:
   - ../entities/humanoid-robot.md
   - ../entities/open-source-humanoid-hardware.md
   - ../overview/open-source-buildable-humanoids-19-technology-map.md
 sources:
+  - ../../sources/repos/last500-20261212-0059-kayra.md
   - ../../sources/repos/kayra.md
   - ../../sources/blogs/wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md
 summary: "Kayra 是 Ramin Assadollahi 发起、由社区演进的易改装 3D 打印开源人形，目标是行走接近人类幼儿速度、手臂能举起玩具，并支持 Arduino、ESP32 等多种控制器。"
+original: ../../sources/repos/last500-20261212-0059-kayra.md
 ---
 
 # Kayra
@@ -91,6 +93,18 @@ sequenceDiagram
 
 图依据：assadollahi/kayra@100f3b7，读过 `README.md`、`software/README.md`、`software/host/README.md`、`software/host/interactiveServo.py`（函数定义与命令发送部分）、`software/robot/body/usbServosCluster.py`（启动加载与两种模式主循环）、`mujoco/readme.md`。
 
+## 核心机制
+
+作者把步速接近幼童、举玩具列为设计目标，不是测得的速度或承载；Arduino、ESP32 和主机承担不同角色。
+
+## 工程实践：复核边界
+
+组装及驱动前应核对换用舵机后机械与供电额定值；未执行，也不把视频当定量评估。
+
+## 局限与风险
+
+组装及驱动前应核对换用舵机后机械与供电额定值；未执行，也不把视频当定量评估。
+
 ## 关联页面
 
 - [腿足运动控制](../tasks/locomotion.md) — 延伸阅读，理解腿足移动任务。
@@ -101,7 +115,13 @@ sequenceDiagram
 
 ## 参考来源
 
+- [一手原文核对](../../sources/repos/last500-20261212-0059-kayra.md)：作者把步速接近幼童、举玩具列为设计目标，不是测得的速度或承载；Arduino、ESP32 和主机承担不同角色。
+
 - [kayra.md](../../sources/repos/kayra.md)
 - [wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md](../../sources/blogs/wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md)
 - [原文（微信公众号）](https://mp.weixin.qq.com/s/UUwUAcKdVrlo-N60Oar3Xg)
 - 源码核对（2026-11-02）：assadollahi/kayra@100f3b7，读过 README.md、software/README.md、software/host/README.md、software/host/interactiveServo.py、software/robot/body/usbServosCluster.py、mujoco/readme.md；时序图依据以上文件，未运行代码。
+
+## 推荐继续阅读
+
+- [来源原文](https://github.com/assadollahi/kayra/blob/100f3b7b447109989253179a5547fc84471deaa4/README.md)

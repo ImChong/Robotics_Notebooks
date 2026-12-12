@@ -16,6 +16,8 @@ sources:
   - ../../sources/papers/ecovla_arxiv_2608_15502.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part4.md
 summary: "EcoVLA（arXiv:2608.15502）：端–边协同推理：按段拆分 VLA 计算并在网络波动时动态分工，压缩传输量以兼顾实时与能耗。"
+original:
+  - ../../sources/papers/last500-20261212-rank-250.md
 ---
 
 # EcoVLA（arXiv:2608.15502）
@@ -35,6 +37,14 @@ summary: "EcoVLA（arXiv:2608.15502）：端–边协同推理：按段拆分 VL
 | RL | Reinforcement Learning | 强化学习 |
 | PRM | Process Reward Model | 过程/进度奖励模型 |
 | OOD | Out-of-Distribution | 分布外场景或轨迹 |
+
+## 工程实践
+
+实际收益受传输、时延波动及设备负载制约；计算时间降低不等于闭环时间和能耗都降低。
+
+## 局限与风险
+
+实际收益受传输、时延波动及设备负载制约；计算时间降低不等于闭环时间和能耗都降低。
 
 ## 为什么重要
 
@@ -116,3 +126,12 @@ flowchart TD
 
 - [VLA 方法页](../methods/vla.md)
 - [arXiv PDF](https://arxiv.org/pdf/2608.15502)
+
+
+## 一手证据核对：架构、端边实测与资源分析
+
+论文用边缘与设备分担推断来减轻端侧预算，并同时比较耗能与时延，实时约束是设定的部署条件。
+
+实际收益受传输、时延波动及设备负载制约；计算时间降低不等于闭环时间和能耗都降低。
+
+- [原文核对归档](../../sources/papers/last500-20261212-rank-250.md)。

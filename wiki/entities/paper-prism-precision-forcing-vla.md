@@ -8,7 +8,7 @@ tags:
   - precision-manipulation
   - loss-weighting
 status: complete
-updated: 2026-10-14
+updated: 2026-12-12
 arxiv: "2610.14704"
 project: https://seen-e.github.io/PRISM/
 code: https://github.com/seen-e/PRISM
@@ -17,7 +17,9 @@ related:
   - ../concepts/flow-matching-embodied-policy.md
   - ../tasks/manipulation.md
   - ../overview/embodied-station-2026-10-14-41-papers-technology-map.md
+original: ../../sources/papers/last500-20261212-495.md
 sources:
+  - ../../sources/papers/last500-20261212-495.md
   - ../../sources/papers/prism_precision_forcing_vla_arxiv_2610_14704.md
   - ../../sources/repos/prism_precision_forcing_vla.md
   - ../../sources/sites/prism-precision-forcing-vla.md
@@ -80,7 +82,7 @@ sequenceDiagram
 ## 实验与评测
 
 - 以原文为准。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 入库线索来自策展；本轮已按固定版本原文复核关键实验与边界。本页只摘记关键口径，完整比较见原文各表。
 
 ## 与其他工作对比
 
@@ -103,6 +105,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/papers/last500-20261212-495.md)
+
 - [prism_precision_forcing_vla_arxiv_2610_14704.md](../../sources/papers/prism_precision_forcing_vla_arxiv_2610_14704.md)
 - [wechat_embodied_station_41_papers_streamingwam_2026-10-14.md](../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md)
 - [arXiv:2610.14704](https://arxiv.org/abs/2610.14704)
@@ -112,3 +116,19 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2610.14704)
 - [项目页](https://seen-e.github.io/PRISM/)
 - [https://github.com/seen-e/PRISM](https://github.com/seen-e/PRISM)
+
+
+## 原文边界核对
+
+MSSM 表 3 在 0.15 mm 的驱动连接器插入中，π0.5+PRISM 端到端成功率 0.95，π0.5+DAgger 为 0.65。
+
+完成时间只在成功试验统计；单项装配的间隙不能推广为通用精度。
+
+## 工程实践
+
+完成时间只在成功试验统计；单项装配的间隙不能推广为通用精度。
+
+
+## 局限与风险
+
+完成时间只在成功试验统计；单项装配的间隙不能推广为通用精度。

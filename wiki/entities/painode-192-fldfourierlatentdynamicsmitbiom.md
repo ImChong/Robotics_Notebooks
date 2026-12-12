@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, paper]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
 code: https://github.com/mit-biomimetics/fld
 summary: "Periodic motion latent representation for learning agile, natural-looking legged locomotion (ICLR 2024)."
 related:
@@ -11,10 +11,12 @@ related:
   - ../tasks/locomotion.md
   - ../concepts/sim2real.md
 sources:
+  - ../../sources/repos/last500-20261212-0083-painode-192-fldfourierlatentdynamicsmitbiom.md
   - ../../sources/repos/pai_awesome_paper_192_fld-fourier-latent-dynamics-mit-biom.md
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original: ../../sources/repos/last500-20261212-0083-painode-192-fldfourierlatentdynamicsmitbiom.md
 ---
 
 # FLD — Fourier Latent Dynamics (MIT Biomimetics)
@@ -101,6 +103,10 @@ flowchart LR
     ENT -.->|"核对官方仓库"| REPO["GitHub (mit-biomimetics/fld)"]
 ```
 
+## 工程实践：复核边界
+
+没有执行 CUDA、仿真或真机轨迹。
+
 ## 关联页面
 
 - [awesome-physical-ai（natnew）](../entities/awesome-physical-ai-natnew.md)
@@ -112,6 +118,8 @@ flowchart LR
 - [机器人策略学习](../methods/robot-policy-learning.md)：了解运动策略的训练与评估。
 
 ## 参考来源
+
+- [一手原文核对](../../sources/repos/last500-20261212-0083-painode-192-fldfourierlatentdynamicsmitbiom.md)：连续潜在参数表示周期与准周期运动，作者在 MIT Humanoid 运动跟踪任务展示；采样器的可表示性和实际追踪稳定性不是同一条件。
 
 - [`sources/repos/pai_awesome_paper_192_fld-fourier-latent-dynamics-mit-biom.md`](../../sources/repos/pai_awesome_paper_192_fld-fourier-latent-dynamics-mit-biom.md) — 本条目策展摘录
 - [`sources/repos/awesome-physical-ai-union-catalog.md`](../../sources/repos/awesome-physical-ai-union-catalog.md) — 双清单并集目录

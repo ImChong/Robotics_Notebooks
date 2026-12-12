@@ -5,8 +5,8 @@ tags:
   - paper
   - ntu
   - policy-learning
-status: draft
-updated: 2026-11-05
+status: complete
+updated: 2026-12-12
 arxiv: "2611.01729"
 project: https://ntumars.github.io/ODE/
 code: https://github.com/NTUMARS/ODE-POLICY
@@ -16,11 +16,13 @@ related:
   - ../methods/reinforcement-learning.md
   - ../overview/embodied-station-2026-11-04-57-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-next500-444-ode-policy-action-dynamics.md
   - ../../sources/papers/ode_policy_action_dynamics_arxiv_2611_01729.md
   - ../../sources/repos/ode_policy_action_dynamics.md
   - ../../sources/sites/ode-policy-action-dynamics.md
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
 summary: "ODE Policy 学习动作的物理时间向量场，从上一目标动作积分生成下一目标动作。"
+original: ../../sources/papers/health-next500-444-ode-policy-action-dynamics.md
 ---
 
 # ODE Policy: Robot Learning via Action Dynamics, Not Actions（基于动作动力学的机器人学习）
@@ -46,6 +48,10 @@ summary: "ODE Policy 学习动作的物理时间向量场，从上一目标动�
 | ACT | Action Chunking with Transformers | 动作块 Transformer 策略 |
 | DMP | Dynamic Movement Primitives | 动态运动基元 |
 | PPO | Proximal Policy Optimization | 近端策略优化 |
+
+## 为什么重要
+
+指标应分开动作块推理时间、动作平滑度和任务成功，明确与扩散基线的匹配设置。
 
 ## 核心机制与流程
 
@@ -95,6 +101,20 @@ flowchart TB
 3. 数字适用于论文对应实验协议，部署前应在目标硬件上测延迟和跟踪质量。
 4. 当前为草稿：论文全文和源码调用链尚未全部核验，补齐后才能完成收录。
 
+## 工程实践
+
+指标应分开动作块推理时间、动作平滑度和任务成功，明确与扩散基线的匹配设置。
+
+## 局限与风险
+
+第一个 epoch 的仿真优势不能替代跨种子收敛结论或实机完整控制延迟。
+
+## 一手资料复核
+
+表 S2 仅为 π0.5 在 epoch 1、一种种子、每任务 10 回合的探索性结果；S5/S6 另在 4090 上测两个实物任务的块推理开销。
+
+第一个 epoch 的仿真优势不能替代跨种子收敛结论或实机完整控制延迟。
+
 ## 关联页面
 
 - [vla](../methods/vla.md)
@@ -103,6 +123,8 @@ flowchart TB
 - [embodied-station-2026-11-04-57-papers-technology-map](../overview/embodied-station-2026-11-04-57-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-444-ode-policy-action-dynamics.md)
 
 - [ode_policy_action_dynamics_arxiv_2611_01729.md](../../sources/papers/ode_policy_action_dynamics_arxiv_2611_01729.md)
 - [wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md](../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md)

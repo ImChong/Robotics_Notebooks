@@ -5,7 +5,7 @@ tags:
   - vla
   - manipulation
 status: complete
-updated: 2026-10-26
+updated: 2026-12-12
 arxiv: "2610.28019"
 project_id: pact-vla-speculative-action-chunk-verification
 related:
@@ -13,9 +13,11 @@ related:
   - ../tasks/manipulation.md
   - ../methods/vla.md
 sources:
+  - ../../sources/papers/health-next500-464-pact-vla-speculative-action-chunk-verification.md
   - ../../sources/papers/pact-vla-speculative-action-chunk-verification_arxiv_2610_28019.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md
 summary: "PACT-VLA：利用执行前观测进行推测式动作块验证（arXiv:2610.28019）：将执行前观测与动作块验证结合，在提交动作之前检查候选动作与当前环境状态的一致性，研究降低动作块执行风险的方法。"
+original: ../../sources/papers/health-next500-464-pact-vla-speculative-action-chunk-verification.md
 ---
 
 # PACT-VLA：利用执行前观测进行推测式动作块验证
@@ -96,6 +98,20 @@ flowchart TD
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 工程实践
+
+复核对照固定观测频率与动作缓冲大小；分别记录模型端预测开销和真实控制迟滞。
+
+## 局限与风险
+
+模拟注入延迟不覆盖实物执行器总延时或丢包等异常。
+
+## 一手资料复核
+
+表 1 在 Kinetix 按四个离散延迟档报告成功率；表 2 测与其他延迟方法组合，表 3 在 LIBERO 区分 π0.5 与 GR00T N1.7。
+
+模拟注入延迟不覆盖实物执行器总延时或丢包等异常。
+
 ## 关联页面
 
 - [senlanke-weekly-2026-10-19-23-manipulation-technology-map](../overview/senlanke-weekly-2026-10-19-23-manipulation-technology-map.md)
@@ -103,6 +119,8 @@ flowchart TD
 - [vla](../methods/vla.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-next500-464-pact-vla-speculative-action-chunk-verification.md)
 
 - [pact-vla-speculative-action-chunk-verification_arxiv_2610_28019.md](../../sources/papers/pact-vla-speculative-action-chunk-verification_arxiv_2610_28019.md)
 - [wechat_senlanke_weekly_manipulation_2026-10-19_23.md](../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md)
