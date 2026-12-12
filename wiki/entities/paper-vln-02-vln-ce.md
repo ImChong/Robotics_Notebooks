@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, vln, vln-survey, navigation, embodied-ai, meta, georgia-tech, oregon-state]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-12
 arxiv: "2004.02857"
 summary: "基于 Habitat 将 VLN 从离散导航图迁移到连续 3D 环境，智能体以底层前进/转向在物理空间移动。"
 related:
@@ -110,6 +110,10 @@ flowchart TD
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
+
+## 与其他工作的对比
+
+- **对比离散导航图 R2R 设定**：VLN-CE 将 R2R 从离散导航图节点跳转迁移到 Habitat 连续 3D 环境（底层前进/转向控制），弥合了离散图与真实机器人连续运动间的差距；两者因动作与环境协议不同，评测分数不可直接混比。
 
 ## 关联页面
 

@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, vln, vln-survey, navigation, embodied-ai, inria]
 status: complete
-updated: 2026-12-11
+updated: 2026-12-12
 arxiv: "2202.11742"
 summary: "在线拓扑建图 + 粗粒度全局规划与细粒度局部动作编码动态融合，双尺度图 Transformer 输出决策。"
 related:
@@ -128,6 +128,10 @@ sequenceDiagram
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
+
+## 与其他工作的对比
+
+- **对比仅靠局部视角或单一全局图编码器**：DUET 通过在线拓扑建图与双尺度图 Transformer 动态融合「粗粒度全局规划」与「细粒度局部动作编码」，在离散图长程回溯与多步规划上优于仅依赖局部观测的基线（成绩不可直接迁移至连续环境 VLN-CE）。
 
 ## 关联页面与关系
 

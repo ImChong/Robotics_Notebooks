@@ -2,7 +2,7 @@
 type: concept
 tags: [rl, control, policy, ppo, amp, humanoid, locomotion, deployment]
 status: complete
-updated: 2026-06-14
+updated: 2026-12-12
 original:
   - ../../sources/personal/amp_mjlab_policy_training_essence.md
 summary: "RL 训练产出的 Policy 本质是状态反馈神经控制器 π(x)：把仿真经验压缩进 MLP 权重，PPO 逐步强化高奖励的状态→动作关联；典型 locomotion 策略推理仅 1–5M FLOPs/步，真机算力瓶颈 seldom 在 policy 本身。"

@@ -66,7 +66,7 @@ VLA 部署前除 P99 延迟外，应估算 **GPU VRAM 能否常驻权重 + 解�
 
 ### TensorRT 部署
 不要直接在 Python 环境下跑原始的 PyTorch Checkpoint。
-- **量化 (Quantization)**：官方教程的实测路线是 **BF16 → FP8 → FP8 + NVFP4**（NVIDIA ModelOpt 导出 ONNX，再用 `trtexec` 编译 TensorRT engine），而**不是 FP16/INT8**：教程明确写「π₀.₅ 原生使用 BF16，纯 FP16 不支持，会在 Gemma 注意力层溢出并在去噪循环里累积」。AGX Thor（JetPack 7.2，MAXN）、`pi05_libero`、action horizon 10 下：PyTorch BF16 约 132 ms，TensorRT FP8 约 54 ms（2.4×），FP8 + NVFP4 约 49 ms（≈2.7×）；精度方面 FP8 与 PyTorch 的余弦相似度约 0.9995，FP8 + NVFP4 约 0.99，最快但精度略降。（早期版本写的"INT8 视觉编码器 2–3 倍提速、精度损失极小"为经验值，非来源给出，已删除。）
+- **量化 (Quantization)**：官方教程的实测路线是 **BF16 → [FP8](../concepts/fp8.md) → FP8 + NVFP4**（NVIDIA ModelOpt 导出 ONNX，再用 `trtexec` 编译 TensorRT engine），而**不是 FP16/INT8**：教程明确写「π₀.₅ 原生使用 BF16，纯 FP16 不支持，会在 Gemma 注意力层溢出并在去噪循环里累积」。AGX Thor（JetPack 7.2，MAXN）、`pi05_libero`、action horizon 10 下：PyTorch BF16 约 132 ms，TensorRT FP8 约 54 ms（2.4×），FP8 + NVFP4 约 49 ms（≈2.7×）；精度方面 FP8 与 PyTorch 的余弦相似度约 0.9995，FP8 + NVFP4 约 0.99，最快但精度略降。（早期版本写的"INT8 视觉编码器 2–3 倍提速、精度损失极小"为经验值，非来源给出，已删除。）
 - **层融合**：TensorRT 会自动合并 Transformer 中的 LayerNorm 和线性层。
 - **算子插件 / 运行时钩子**：教程的 engine 用 `trtexec --useCudaGraph` 捕获 CUDA graph；运行时默认开启 tokenizer 缓存与跳过观测校验（环境变量可关）；engine 以**固定 208 个语言 token** 构建，短提示补齐、长提示截断。（自定义 TensorRT Plugin 一条为经验值，教程未涉及。）
 

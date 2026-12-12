@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, world-models, shenlan-survey, open-source, microsoft, tsinghua]
 status: complete
-updated: 2026-12-11
+updated: 2026-12-12
 arxiv: "2507.23682"
 venue: —
 summary: "ViLLA 框架改进潜在动作与 VLA 整合；零样本潜在动作计划。"
@@ -121,6 +121,10 @@ sequenceDiagram
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
+
+## 与其他工作的对比
+
+- **对比无对齐潜在动作与直接 VLA 映射**：ViLLA-X 通过改进潜在动作表征与 VLA 的整合方式支持零样本潜在动作计划，相较未对齐潜在动作空间或纯端到端直接映射方案更易于跨视频/示范迁移；具体定量对比以原文 PDF 与同栈总览页为准。
 
 ## 关联页面与关系
 

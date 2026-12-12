@@ -139,7 +139,7 @@ flowchart TD
 | **RDK X5** | **`.onnx`** + ORT CPU（A55 较弱，需实测余量） | **`.bin`**（BPU） | OpenExplorer Docker：`hb_mapper makertbin` → 板端 BPU 推理库 | BPU 只走 **INT8 PTQ** | 格式为官方；小网放 CPU 为 **推断** |
 | **RDK S100 / S100P** | **`.onnx`** + ORT CPU（A78AE） | **`.bin`（PTQ）/ `.hbm`（QAT）**（BPU；官方口径不一，见下） | OpenExplorer（S 系列）→ 板端 BPU 推理库 | INT8 PTQ；精度掉得多时改 QAT | 格式为官方；小网放 CPU 为 **推断** |
 | **Jetson Orin Nano / NX / AGX** | **`.onnx`** + ORT（CPU 或 CUDA EP）即可 | **TensorRT engine（`.engine` / `.plan`）**，在目标板上由 `.onnx` 编译；亦可 TorchScript + LibTorch（PredActor 即如此，FP32） | `trtexec` / TensorRT Builder；或 ORT 的 TensorRT EP（TensorRT 11.x 须配 ORT ≥1.27）；engine 不可跨 GPU 架构 / TensorRT 版本移植 | 感知 / 扩散 **FP16** 起步；INT8 需校准（VLA 引擎里 Orin 走 W8A8 INT8）；**Orin 无 FP8** | 实测：instinct_onboard README（G1 Orin NX、自动检测 GPU/CUDA 后装 ONNX Runtime）；PredActor（LibTorch FP32）；[Booster demo](../entities/booster-robocup-demo.md) 真机 Orin 用 TensorRT、仿真用 ORT（二手） |
-| **Jetson Thor** | 同上 | TensorRT engine；VLA 用专用引擎（[APXInf](../entities/apxinf.md)，Rust + 定制 CUDA 算子） | TensorRT / APXInf（在目标 GPU 上编译，`sm_110`） | **FP8** 最快（需校准）；BF16 为精度基线 | 实测：APXInf Thor FP8 41.16 ms / BF16 72.45 ms，LIBERO-10 成功率 92.2% / 92.8% |
+| **Jetson Thor** | 同上 | TensorRT engine；VLA 用专用引擎（[APXInf](../entities/apxinf.md)，Rust + 定制 CUDA 算子） | TensorRT / APXInf（在目标 GPU 上编译，`sm_110`） | **[FP8](../concepts/fp8.md)** 最快（需校准）；BF16 为精度基线 | 实测：APXInf Thor FP8 41.16 ms / BF16 72.45 ms，LIBERO-10 成功率 92.2% / 92.8% |
 | **x86 工控机** | **`.onnx`** + ORT CPU；或 LibTorch 加载 TorchScript `.pt` | Intel 核显 / NPU 用 [OpenVINO](../entities/openvino.md) IR（`.xml` + `.bin`） | ORT / OpenVINO | FP32 / FP16 | 实测：[wbc-fsm](../../sources/repos/wbc_fsm.md) 纯 C++ ORT（x64 / aarch64） |
 
 **为什么小网默认 `.onnx` + CPU（维护者判断，非厂商结论）：**

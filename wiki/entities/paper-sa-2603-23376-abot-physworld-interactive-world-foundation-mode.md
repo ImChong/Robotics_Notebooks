@@ -10,7 +10,7 @@ tags:
 - alibaba
 - amap-cvlab
 status: complete
-updated: 2026-12-11
+updated: 2026-12-12
 arxiv: '2603.23376'
 venue: arXiv 2026
 code: https://github.com/amap-cvlab/ABot-PhysWorld
@@ -119,6 +119,10 @@ sequenceDiagram
 | **A2V 动作可控评估（Table 3）** | 给定 3D 动作的视觉响应精确度 | **PSNR 21.09 / Traj Consistency 0.8522** | Enerverse（0.8157） |
 
 另注：官方团队后续在 [ABot-M0.5](./paper-abot-m05-mobile-manipulation-wam.md) 与 [ABot-World-0.5](./paper-abot-world-05.md) 中把世界预测继续对接至动作头与更高速流式（21–24 FPS）演化。
+
+## 与其他工作的对比
+
+- **对比通用视频与世界模型基线（Wan2.5 / Cosmos / WoW / Enerverse）**：在 PAI-Bench Robot 子集上取得 **Domain 0.9306 / Avg 0.8491**，高于 Wan2.5（0.8644）与 Cosmos 等基线；在免训练重叠的 EZSbench 上取得 **Domain 0.8366 / Avg 0.8030**，高于 WoW（Domain 0.7951）；在 A2V 动作可控评估中轨迹一致性达 **0.8522**（PSNR 21.09），高于 Enerverse（0.8157）。
 
 ## 工程实践与开源状态
 
