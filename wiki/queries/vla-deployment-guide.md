@@ -163,3 +163,7 @@ flowchart TD
 - [sources/repos/cyclo_intelligence.md](../../sources/repos/cyclo_intelligence.md) — BT 编排 VLA 推理相位的工程参考
 - [sources/papers/fluxvla_arxiv_2609_17210.md](../../sources/papers/fluxvla_arxiv_2609_17210.md) — FluxVLA Engine：RTC、远程推理与端侧部署的工程平台
 - [sources/blogs/wechat_llm_inference_vram_estimation_2026-10-01.md](../../sources/blogs/wechat_llm_inference_vram_estimation_2026-10-01.md) — LLM 推理 VRAM 五块拆账与 TP 公式
+
+## 用预测帧对齐动作块
+
+[WM4VLA](../entities/paper-wm4vla.md) 根据已提交的动作预测下一动作块开始时的画面，再从预测帧规划。比较异步方案时，将预测模块、VLA 规划和真机执行分开计时；论文的 31.3 ms 是预测图像的时延，不是整条控制链的时延。
