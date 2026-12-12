@@ -40,6 +40,9 @@ original:
 | 论文 | [arXiv:2502.12191](https://arxiv.org/abs/2502.12191) · [ICLR 论文页](https://proceedings.iclr.cc/paper_files/paper/2025/hash/4d893f766ab60e5337659b9e71883af4-Abstract-Conference.html) |
 | 项目与代码 | [项目、代码与数据入口](#项目资源与工程补充) |
 
+## 一句话定义
+AnyTouch 用成对的静态、动态和多模态观测预训练视触觉编码器，检验单一表示能否适配不同传感器。
+
 ## 英文缩写速查
 
 | 缩写 | 全称 | 含义 |
@@ -154,9 +157,6 @@ sequenceDiagram
 - [arXiv](https://arxiv.org/abs/2502.12191) · [ICLR 2025](https://proceedings.iclr.cc/paper_files/paper/2025/hash/4d893f766ab60e5337659b9e71883af4-Abstract-Conference.html)
 
 - [官方项目页](https://gewu-lab.github.io/AnyTouch/) · [代码仓库](https://github.com/GeWu-Lab/AnyTouch) · [TacQuad 数据卡](https://huggingface.co/datasets/xxuan01/TacQuad)
-
-## 一句话定义
-AnyTouch 用成对的静态、动态和多模态观测预训练视触觉编码器，检验单一表示能否适配不同传感器。
 
 ## 为什么重要
 传感器更换不只是换分辨率，也会改变照明与接触形貌；统一表征应在独立传感器设定下测，而不是仅随机切分同一台设备的样本。

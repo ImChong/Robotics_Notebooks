@@ -25,6 +25,10 @@ original:
 
 **Open Duck Mini Runtime** 负责在 **Raspberry Pi Zero 2W** 上将 [Open Duck Playground](./open-duck-playground.md) 导出的策略部署到真机：舵机总线、IMU 融合、手柄遥操作与上机前 checklist。
 
+## 一句话定义
+
+Open Duck Mini Runtime 是面向小型双足真机的板载运动策略运行时，负责组织传感器、ONNX 行走策略与电机指令；训练与仿真资产由配套仓库提供。
+
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
@@ -116,10 +120,6 @@ sequenceDiagram
 ```
 
 图依据：apirrone/Open_Duck_Mini_Runtime@376de65，`scripts/v2_rl_walk_mujoco.py`（RLWalk 构造、start、run、get_obs 与 __main__）、`mini_bdx_runtime/mini_bdx_runtime/onnx_infer.py`、`mini_bdx_runtime/mini_bdx_runtime/rustypot_position_hwi.py`（类与 set_position_all）、`README.md`（运行步骤）；`raw_imu.py`、`rl_utils.py` 仅据调用点推断，未读源码；未运行代码。
-
-## 一句话定义
-
-Open Duck Mini Runtime 是面向小型双足真机的板载运动策略运行时，负责组织传感器、ONNX 行走策略与电机指令；训练与仿真资产由配套仓库提供。
 
 ## 工程实践
 

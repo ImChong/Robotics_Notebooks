@@ -153,6 +153,10 @@ sequenceDiagram
 | **真机长程** | **+18.3%** vs baselines | 论文/项目页 |
 | **真机持续学习** | **+21%** vs baselines | routing + 新 expert |
 
+## 对比
+
+π₀ / π₀.₅ 是同类视觉语言动作基线。AtomicVLA 在同一策略中额外显式预测计划与原子技能，使用技能引导的专家路由。应在同一个基准内比较；LIBERO 任务成功与 CALVIN 平均连续完成项数不是同一指标。
+
 ## 局限与风险
 
 - **标注成本：** 原子技能 **reasoning JSON** 需额外管线（InternVideo 等）；复现训练门槛高于纯 BC VLA。
