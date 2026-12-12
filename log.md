@@ -569,6 +569,8 @@ op: ingest
 
 [2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
 
+## [2026-12-12] ingest | sources/blogs/deeplanauto_transformer_2026.md — 按 arXiv 身份收录 Transformer 架构十篇一手论文
+
 ## [2026-12-12] ingest | sources/papers/motion2force_arxiv_2612_12764.md — 收录按动作相位生成双手力轨迹的全身控制论文
 
 ## [2026-12-12] ingest | sources/papers/bodyharness_arxiv_2612_16041.md — 收录 BodyHarness，核对 iGPC、动作预演与真机表格不一致
