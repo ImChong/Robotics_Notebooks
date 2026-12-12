@@ -10,7 +10,7 @@ tags:
   - neurips
   - sjtu
 status: complete
-updated: 2026-12-10
+updated: 2026-12-12
 original: ../../sources/papers/forcevla_arxiv_2505_22159.md
 arxiv: "2505.22159"
 venue: "NeurIPS 2025"

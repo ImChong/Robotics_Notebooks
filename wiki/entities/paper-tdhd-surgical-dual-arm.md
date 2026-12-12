@@ -7,7 +7,7 @@ tags:
   - dual-arm
   - safety
 status: complete
-updated: 2026-12-10
+updated: 2026-12-12
 arxiv: "2608.09125"
 related:
   - ../methods/vla.md

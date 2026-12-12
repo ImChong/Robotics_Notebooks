@@ -124,6 +124,7 @@ sequenceDiagram
 - [具身智能体评测方法](../methods/embodied-agent-benchmarking.md)
 - [机器人智能体执行框架](../methods/robot-agent-harness.md)
 - [具身评测纵深路线](../../roadmap/depth-embodied-eval.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 归入其 ③ 策略任务成功率评测层，补充固定对手复赛与版本交叉赛口径
 
 ## 参考来源
 

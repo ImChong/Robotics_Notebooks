@@ -2,7 +2,7 @@
 type: overview
 tags: [uav, multirotor, px4, simulation, planning, swarm, mavlink, reinforcement-learning]
 status: complete
-updated: 2026-12-01
+updated: 2026-12-12
 related:
   - ../entities/paper-swarmnxt.md
   - ../entities/betaflight.md

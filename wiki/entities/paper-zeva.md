@@ -9,7 +9,7 @@ tags:
   - manipulation
   - tsinghua
 status: complete
-updated: 2026-10-11
+updated: 2026-12-12
 arxiv: "2608.30880"
 code: https://github.com/air-embodied-brain/Zeva
 related:

@@ -10,7 +10,7 @@ tags:
 - deep-learning
 - foundation-model
 status: complete
-updated: 2026-12-10
+updated: 2026-12-12
 arxiv: '2103.00020'
 code: https://github.com/openai/CLIP
 original:
